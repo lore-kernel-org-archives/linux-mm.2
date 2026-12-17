@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9EB70606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 06:56:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 402AA606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 06:56:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fRCefPjr
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fvoARgzZ
 Received: by kanga.kvack.org (Postfix)
-	id 85F776B05B2; Thu, 17 Dec 2026 01:56:01 -0500 (EST)
+	id 6644C6B05B7; Thu, 17 Dec 2026 01:56:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 836BD6B05B7; Thu, 17 Dec 2026 01:56:01 -0500 (EST)
+	id 63BDD6B05B8; Thu, 17 Dec 2026 01:56:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 74CBA6B05B8; Thu, 17 Dec 2026 01:56:01 -0500 (EST)
+	id 52AED6B05B9; Thu, 17 Dec 2026 01:56:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 4E7BE6B05B2
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 01:56:01 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id DF4F91201DE
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 06:55:59 +0000 (UTC)
-X-FDA: 85552565238.15.37B3AAB
-Received: from mta1.migadu.com (out-100.mta1.migadu.com [95.215.58.100])
-	by imf01.hostedemail.com (Postfix) with ESMTP id EAA9A40008
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 06:55:57 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=fRCefPjr;
-	spf=pass (imf01.hostedemail.com: domain of hui.zhu@linux.dev designates 95.215.58.100 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 262686B05B7
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 01:56:17 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 1CF7F40205
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 06:56:15 +0000 (UTC)
+X-FDA: 85552565910.08.D618663
+Received: from mta0.migadu.com (out-67.mta0.migadu.com [91.218.175.67])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 19085120006
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 06:56:12 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=fvoARgzZ;
+	spf=pass (imf29.hostedemail.com: domain of hui.zhu@linux.dev designates 91.218.175.67 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797490558;
-	b=crCj8I2FVKVeGvVNE2aMOk0RD7lLnGpEJf4WnhMwX1YM8xzR5WH1sJaP9DrhLJXuik+yum
-	PgNgq78PdmmLRY1vH1wrHtbt8poM4oyp2KA4TcgPEvS3b5AP//9gtY01maYDf/rbDwysyE
-	lHjcVyCR+Ux9MQBnz5FnDYqJ8eRcRP8=
+	t=1797490573;
+	b=avNxk+9GD4fDgabSp/2BVA+0uTUnlbEngmcWSmSWiyOm2jqtvIpcIIWQvW6fujxfqZaP5Y
+	10B9e82UWeAhJFkhZpywDMOLMCDl4JSl0eWBvo7d/dpCQU2vrQ2xg7XOfRtURtNHZrwKFs
+	ItUJaRAa8Z7WHps9MYlQk55DjBb7YKg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797490558;
+	s=arc-20220608; t=1797490573;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=dT/GHNdZQM+GyGOhOYIRZiDDXBo8E8ZuUFUu5musghQ=;
-	b=VS0nREuz95elTDChpuPrzg5YbfRJeLlGIZPn9BuJlVw54cSs3I9rE3xWnKIuPUjsnJ10b9
-	QMqC0OS6l6cRE6jqU0D2wh8MOMmRBG0ZF3TPH6AiCw+CJ32JzEENwFpLjtV1h5WqgBjzLB
-	knrms65MmGDLogOyO6jeUf2pGmwPW/0=
+	bh=bf3zJ9i3cijzEjF1crVzNJTHRTo7MgrjrjMAsUx6UXI=;
+	b=o6UA5M4UibJBoQQ8UXSK7uTdtn1fEy5lEBJ4qUJf8HK0utG1wxuvgZ91lEHkqSnOofEMRR
+	XX1OdOM2er0eGUUcbbC/uSAHo1JY1lk04PMLfqJDhMQits8RIio7aEsJ78hEIbrI0BzfFr
+	i5U12r7GDhyDWZyvnLTo4rjVXWSbFe0=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=fRCefPjr;
-	spf=pass (imf01.hostedemail.com: domain of hui.zhu@linux.dev designates 95.215.58.100 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev;
+	imf29.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=fvoARgzZ;
+	spf=pass (imf29.hostedemail.com: domain of hui.zhu@linux.dev designates 91.218.175.67 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=BbYieMtRtUm+L0WuwQZM0rmm2+5NGxwZQcqONZGXDjA=;
+DKIM-Signature: a=rsa-sha256; bh=rKI7Bj/x9w3kiqD89CLVfZMxLeBP3jY06ggjPzKzaUI=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797490556; v=1; x=1798095356;
- b=fRCefPjrZnMt2k1tz5HDXc+AJxU41xqusCDTnQ7BSVTH2wvVIy4nvwpDB3LCM5R+bD7/pTI+
- 3a5FU/uoEC2K3DJrGbjYXhyut4LlS9EI7F5G0gVWJcw429YI7mjtBjGK9BTqOxhHzKP7MjrC071
- CZdj1DqzFrJAajxlRl3HCp6E=
+ t=1797490571; v=1; x=1798095371;
+ b=fvoARgzZKdIEo6g5HLUheVorjbn5kiyCxazoWeuPCQv7P2cAJ2ASO/+I652WKQ38tYhQYYYN
+ bxO3OcxDNjcpeDeNjX6dWSLwBweIOMrkW97MVbFxj7Fktl3NGsff0iDjJQCpJ2FyBU/ajAUzMmw
+ K3P5eiQydNDJlZ+0SLVIojys=
 X-Envelope-To: linux-mm@kvack.org
-Received: by mta10.migadu.com with ESMTPS id 09f649f8f602385e;
-	Thu, 17 Dec 2026 06:55:55 +0000
-X-Mizu-Trace-ID: 09f649f8f602385e
+Received: by mta10.migadu.com with ESMTPS id 49e6849d70ecd925;
+	Thu, 17 Dec 2026 06:56:11 +0000
+X-Mizu-Trace-ID: 49e6849d70ecd925
 X-Migadu-Flow: FLOW_OUT
 From: Hui Zhu <hui.zhu@linux.dev>
 To: Alexei Starovoitov <ast@kernel.org>,
@@ -119,27 +119,27 @@ To: Alexei Starovoitov <ast@kernel.org>,
 	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
 Cc: Yafang Shao <laoar.shao@gmail.com>
-Subject: [RFC PATCH bpf-next v3 1/6] memcg_ext: add cgroup-attached bpf_memcg_ops
-Date: Thu, 17 Dec 2026 14:55:12 +0800
-Message-ID: <4f6c05ba14665ee6acb542aae7e3c4a395ac0434.1797488932.git.zhuhui@kylinos.cn>
+Subject: [RFC PATCH bpf-next v3 2/6] memcg_ext: allow BPF to defer memory.high enforcement
+Date: Thu, 17 Dec 2026 14:55:13 +0800
+Message-ID: <5ad999babc97492ddb2cf461f569af93ed138e7f.1797488932.git.zhuhui@kylinos.cn>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1797488932.git.zhuhui@kylinos.cn>
 References: <cover.1797488932.git.zhuhui@kylinos.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: m67z3498accwwkjny11myicr5u9fqeiz
+X-Stat-Signature: 7sq6tpcu4p4td4ctjn4fho7g18y1m3s4
 X-Rspam-User:
-X-Rspamd-Queue-Id: EAA9A40008
+X-Rspamd-Queue-Id: 19085120006
 X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797490557-630598
-X-HE-Meta: U2FsdGVkX1823U8eOpsRq6DRmUZ9ZT5I+TnxgK3FSMqbsAGZVSGLoD1jrqmyUZgaRraV9RKNbYMUx16p7T4nET2IkXiUF8/b6HuT89Q2MtvhN5e/n60EXX6iC3J7AVfJyhQQ9kyKRuUTXcOlqkvzfzGMGQRHPKhI7JX3efm0KbS911b5/1E2xJpWqgVJJkhpBIRQC6hbWcMXnvcswD9mbJEROlRxZ1Bqk17Whw3iECRNuhYQMfZ6Piyvicde70sMdg2DEBo6pQSoLMj7hiIWnDVQc1+5B2CV7LexNVss49/W6+bnJ1Sui0wJQXfXfsQqWXz2UiEEWqZTyw1xDv5EYAPM2F/gOp4P/DVpNMbzEavcG6QcVgSz6l/ERHhy/tFlY5kfnwRUJtRHL2jPlUJ/l1li6tU/TSVrIp70QZD5pvh0qmHPjhiSLNUyIY7eQSdXxzDjOorAVroL1imWJAKFfqVbvydn7h5ITBfJ6bJgkrv5ESC6U89Srz8U/GLgS51vaxCL+ttS/k5k9flu5pRsIsaeeaHX3EAwR4I6FutN+cAcMh4uk/FAACxxrDSzMdO1Xeuvrb+LePEaX6D/EE3q5XCMXCTsBBOhpVLop0NPq5mqPwwwp5QNI+/Dj9ykYok65quhossKjZyFa2vLBa1mXb9cKsxYoue5P5GpBXMwqGzG6tURXfNhWBBM3rlw0JzHpsqCZvpnNmRfodbQagP/IvXPoSh5wS/0sZBCf1Gp8bs+nv321qevFheb8k8L7C40Kdu5AnV0p9y24qnb7XoZWlPy/yUKP3j4U8aqJDTy9asM/Ba2Ml67CWtIqjBBETGHyZy9jPEq5sxwu8wteoCD9w30JeSt/fC1it7fEPoyN0B9QJkkNZ8+6twllbs2dbgCXJCgaBJLKkDl5w1dM/HjGVqAJLYA8S8kHHsikqlFdzO/InwyoMkI28cYiU98w/cG+aoUvyBrj0giEqrp3jo
- hRcPut17
- GVe/ic9ZMVk3QyiKHgs/58JZ5BpGUsevRjSLz0zDnU0cwWKmgH419vsteJeKpIiwQjlLOryG8U6t6KDaH7m5EqIudqBxijpvsFA54DBg8r4WAXCR8TdbuQ9zx3kja+Dj7icObm3fNvdQOclJOgXvyvToNnh4Q5KHMAs1BSOPtDuGi6+k2WuQ+OGHenlNzGpgiqcoC7KlrTbq8ODqYru+XyZK92GFNnlI47rnGvvTCVf5qLCLyWkItmei/wYs/ovw/FWL3wHUpZYzbuQLP5yjTPXhxlN3eoMIvmXM2AxMupy6v7SF8VFvJdHo3QT8o//0RnayNp7yahkmEH/ifmgcw1Uf+iUUV0duxjWnpexOz2urUe7a7zdM2FkeZY7TLdhfIQxQyJXKbbZQrh8Ln+/iIfv5FXzEjQKAkzz3QJFM4a8uRWqbBvECsNfPnOMHbdh/QvckPBYBYWi/M/ithuLxPkF2Ox4JTJTxJCTfhY6agt3mjzUyiIredviyqjJCAjx8kPM62SxO/5CVDV0g1z0DtQFtgF++pGQONbDiF
+X-HE-Tag: 1797490572-161299
+X-HE-Meta: U2FsdGVkX18nQPlZPKa4A4blDLg5WPcpuZ/TKcm/WB6HrizeN+0uicZryyXzYm811Jkqu8aIVTJyxHjVkT+0ZQ//U7Cs3EQ5VtK/jPbQGPeQA79r8OvB7xfShEjJ3nt8HQCjNSiaHd8LvTa4DMKBzKrTMqdbzrWfT4DD756ofmnTwlYqAgnBAuc9lxhHpglV2mylwYQmow8ZDP14UbpplSUfKhrCGT7yc9SjZaq2uwVjsOD5zXSlEV2iI7MArp87Z5S6iWathF2IZYT/ml4s10DgMiZemuypy4FWS35gz7wY8++SVm0qdJywmJ1wqfqD+QLSCdqb/zixrYGDNNkZQXx57NkV2gvYOaOxeTkVvk34np/usFa3RHOZxGG/shQlUFAlLDnD5j/u8hhg5aPldMRLFV/7I4KeRfhUBgWlzp1UmWTDnnYPNIhuW+bMcaDUuCuAM/QAOr2HoD1QL/dRYvSnrqXS3lOJjoKLmHwREN8iWvF4va+ce+Am+eGlFr220mCyeXLIAFACJ0ZAN6oC48MrET0u9ae9UYGsvx4eNT8AekTiRw48atKP2yU8cFnvZroDlfV2v73+eymZYMpArIjMhUsuhobnhLOK2VE3x3pgvXsMgNwuLwbdyjbVIlLK5zBFOZDvySgS+JiAjXGdeAJMTCYVGbbZQf+bn1oNCAgJginLKV5rOjb8/zmmL6xyWhH07J39TJnVEFKKQ7r9HMeHk2Kfm9YpQhcBeY7SRkDWm/krPaE0EQRNY8mCxRcu3/2581mWVrIDXulrlUW1mRJN3XW+8H93RxjZ1uHwl+vNJIUHDCebEuBz8fcuU0yel+MAtnTG2d+F+XtV1cDXbIpLf1OQHCv3za3h/fdG1LFkMZL/McC8Cx5FEvJeGqWvasgRcXC4u9evojoDo7k0in+L686uiMwRkep1GZDf/kiib14N7DbaC8uPWbwOl7FDqTkJWNtB3v1GQoNdZzN
+ /n5xy2gq
+ 08ijlj/FXnHpGCz6Q5vxEUx4fhuYw1XZf1jQ02NvSi5v6Cy+MxhYj8RPpRlEmz7gChxPrDDucMpjV8TdJfiY9WmyX5Skyz/9hblfFlGqLMVYLXUgBGqBFji6Z+FlirS+voBSaI4KqmQvXLOjwk2w73f7tvVsOGQXCw/AHeYeJaiYNYggvdgRX/N2C0UaaQ1KoOm9gp+w6xZlV9noqsHM0+XFJ1HeAS4e6YxdKBmGGsCDO+J2Je+2s2DYLM9qXmCgU2F+2ST021getnC9LYEGm/YfefDG5WBe3JZnbxC855dsHknRSZt6kLl0IiLHABGpelhaXR26FmYvTQ81uCH+2r8UI3SMu3eJvnSmoi15yMjFpKDhzpzNcdBATnIZMHwDeVVcklqaDf5UK2O3Ccl3FN2qSbpvuYfDA7S3RsB+vMrSZvz6BB8MGEpvkBmCO0QYW0Aoi6Ec+6Kk6tUKwTcK5qDP/Cm66BlxOcvB95AuLwoidOBw17ifFrthLxwZkpEp80BHmduMKA6xWShKl++A9Wu5lFDYT2T9+zjljAk+bTqXXsFpCEcJpfs2ef7hDWAjiISW7EeI9xiclByginP1azKQFxRmqEUhwbG6MGuB3eq9M7ptbVVuq3xsSdw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,261 +150,326 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Shakeel Butt <shakeel.butt@linux.dev>
 
-Add an empty bpf_memcg_ops type for attaching memory policies to
-cgroups.  This is the first patch of memcg_ext, which makes memcg
-enforcement programmable one hook at a time.  Policy hooks will be added
-later.
+Before it returns, try_charge_memcg() calls __mem_cgroup_handle_over_high(),
+which reclaims and can throttle the task.  That happens wherever the charge
+happens, so a task holding a kernel lock can be stuck there, and everything
+waiting on the lock is stuck behind it.
 
-Move the cgroup BPF attach types outside CONFIG_CGROUP_BPF and fix the
-struct_ops registration stub so all supported configurations build.
+Let's add high_policy ops through which a program gets a read-only snapshot
+of the charge and returns a request.  There is one so far:
+BPF_MEMCG_HIGH_DEFER_INLINE skips the inline call.
 
-This does not change behavior yet.
+A charge runs the policies of its cgroup and of every ancestor.
+task_struct::in_bpf_memcg stops a program that allocates from re-entering
+the charge path and the dispatcher with it.
+
+A memcg outlives its cgroup while it has charges, and cgroup_bpf_release()
+frees the arrays when the cgroup goes. Take the reference for the walk.
 
 Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 Tested-by: Yafang Shao <laoar.shao@gmail.com>
 ---
- include/linux/bpf-cgroup-defs.h |  21 ++++---
- include/linux/bpf-cgroup.h      |   2 +-
- include/linux/bpf.h             |   2 +-
- include/linux/bpf_memcontrol.h  |  17 +++++
- mm/bpf_memcontrol.c             | 108 +++++++++++++++++++++++++++++++-
- 5 files changed, 139 insertions(+), 11 deletions(-)
- create mode 100644 include/linux/bpf_memcontrol.h
+ MAINTAINERS                    |  1 +
+ include/linux/bpf-cgroup.h     |  3 ++
+ include/linux/bpf_memcontrol.h | 53 +++++++++++++++++++++-
+ include/linux/cgroup.h         |  7 +++
+ include/linux/sched.h          |  4 ++
+ mm/bpf_memcontrol.c            | 82 +++++++++++++++++++++++++++++++++-
+ mm/memcontrol.c                | 31 ++++++++++++-
+ 7 files changed, 176 insertions(+), 5 deletions(-)
 
-diff --git a/include/linux/bpf-cgroup-defs.h b/include/linux/bpf-cgroup-defs.h
-index 671f27ba6a62..7480b9633b8b 100644
---- a/include/linux/bpf-cgroup-defs.h
-+++ b/include/linux/bpf-cgroup-defs.h
-@@ -2,14 +2,6 @@
- #ifndef _BPF_CGROUP_DEFS_H
- #define _BPF_CGROUP_DEFS_H
+diff --git a/MAINTAINERS b/MAINTAINERS
+index b430b29e3878..26f14e9f36e8 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -5178,6 +5178,7 @@ L:	bpf@vger.kernel.org
+ L:	linux-mm@kvack.org
+ S:	Maintained
+ F:	mm/bpf_memcontrol.c
++F:	include/linux/bpf_memcontrol.h
  
--#ifdef CONFIG_CGROUP_BPF
--
--#include <linux/list.h>
--#include <linux/percpu-refcount.h>
--#include <linux/workqueue.h>
--
--struct bpf_prog_array;
--
- #ifdef CONFIG_BPF_LSM
- /* Maximum number of concurrently attachable per-cgroup LSM hooks. */
- #define CGROUP_LSM_NUM 10
-@@ -17,6 +9,10 @@ struct bpf_prog_array;
- #define CGROUP_LSM_NUM 0
- #endif
- 
-+/*
-+ * Plain constants, so a subsystem can name its attach type without
-+ * depending on CONFIG_CGROUP_BPF.
-+ */
- enum cgroup_bpf_attach_type {
- 	CGROUP_BPF_ATTACH_TYPE_INVALID = -1,
- 	CGROUP_INET_INGRESS = 0,
-@@ -48,11 +44,20 @@ enum cgroup_bpf_attach_type {
- 	CGROUP_UNIX_GETSOCKNAME,
- 	CGROUP_INET_SOCK_RELEASE,
- 	CGROUP_TCP_SOCK_OPS,
-+	CGROUP_MEMCG_OPS,
- 	CGROUP_LSM_START,
- 	CGROUP_LSM_END = CGROUP_LSM_START + CGROUP_LSM_NUM - 1,
- 	MAX_CGROUP_BPF_ATTACH_TYPE
- };
- 
-+#ifdef CONFIG_CGROUP_BPF
-+
-+#include <linux/list.h>
-+#include <linux/percpu-refcount.h>
-+#include <linux/workqueue.h>
-+
-+struct bpf_prog_array;
-+
- /* Locking: see cgroup_bpf_mutex in kernel/bpf/cgroup.c */
- struct cgroup_bpf {
- 	/* array of effective progs in this cgroup */
+ BPF [MISC]
+ L:	bpf@vger.kernel.org
 diff --git a/include/linux/bpf-cgroup.h b/include/linux/bpf-cgroup.h
-index 0b63c2cc1399..ba0862d61d6e 100644
+index ba0862d61d6e..16ba47fa7230 100644
 --- a/include/linux/bpf-cgroup.h
 +++ b/include/linux/bpf-cgroup.h
-@@ -119,7 +119,7 @@ struct bpf_prog_list {
- 
- static inline bool cgroup_bpf_is_struct_ops_atype(enum cgroup_bpf_attach_type atype)
- {
--	return atype == CGROUP_TCP_SOCK_OPS;
-+	return atype == CGROUP_TCP_SOCK_OPS || atype == CGROUP_MEMCG_OPS;
+@@ -505,6 +505,9 @@ static inline int cgroup_bpf_struct_ops_attach(struct bpf_map *map,
  }
- void cgroup_bpf_struct_ops_register(int atype, u32 type_id, void *cfi_stubs, bool mult_trace);
- int cgroup_bpf_struct_ops_attach(struct bpf_map *map, const union bpf_attr *attr);
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index 2b2d7df14575..5778967a8758 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -2544,7 +2544,7 @@ int bpf_struct_ops_desc_init(struct bpf_struct_ops_desc *st_ops_desc,
- void bpf_map_struct_ops_info_fill(struct bpf_map_info *info, struct bpf_map *map);
- void bpf_struct_ops_desc_release(struct bpf_struct_ops_desc *st_ops_desc);
- #else
--#define register_bpf_struct_ops(st_ops, type) ({ (void *)(st_ops); 0; })
-+#define register_bpf_struct_ops(st_ops, type) ({ (void)(st_ops); 0; })
- static inline bool bpf_try_module_get(const void *data, struct module *owner)
- {
- 	return try_module_get(owner);
+ 
+ #define cgroup_bpf_enabled(atype) (0)
++/* Nothing can be attached, so the walk has nothing to walk. */
++#define bpf_cgroup_struct_ops_foreach(var, item, cgrp, atype)		\
++	for ((void)(cgrp), (item) = NULL, (var) = NULL; 0; )
+ #define BPF_CGROUP_RUN_SA_PROG_LOCK(sk, uaddr, uaddrlen, atype, t_ctx) ({ 0; })
+ #define BPF_CGROUP_RUN_SA_PROG(sk, uaddr, uaddrlen, atype) ({ 0; })
+ #define BPF_CGROUP_PRE_CONNECT_ENABLED(sk) (0)
 diff --git a/include/linux/bpf_memcontrol.h b/include/linux/bpf_memcontrol.h
-new file mode 100644
-index 000000000000..8204d894761e
---- /dev/null
+index 8204d894761e..76ea5d1c3d32 100644
+--- a/include/linux/bpf_memcontrol.h
 +++ b/include/linux/bpf_memcontrol.h
-@@ -0,0 +1,17 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * BPF policy hooks for the memory controller.
-+ *
-+ * A bpf_memcg_ops is attached to a cgroup.  A charge runs the policies of
-+ * that cgroup and of every ancestor, and the kernel combines what they
-+ * return.  BPF only picks between things the kernel already does.
-+ *
-+ * The type has no members yet; they come with the policies that use them.
-+ */
-+#ifndef _LINUX_BPF_MEMCONTROL_H
-+#define _LINUX_BPF_MEMCONTROL_H
+@@ -5,13 +5,62 @@
+  * A bpf_memcg_ops is attached to a cgroup.  A charge runs the policies of
+  * that cgroup and of every ancestor, and the kernel combines what they
+  * return.  BPF only picks between things the kernel already does.
+- *
+- * The type has no members yet; they come with the policies that use them.
+  */
+ #ifndef _LINUX_BPF_MEMCONTROL_H
+ #define _LINUX_BPF_MEMCONTROL_H
+ 
++#include <linux/types.h>
++#include <linux/gfp_types.h>
 +
-+struct bpf_memcg_ops {
++struct mem_cgroup;
++struct task_struct;
++
++/*
++ * What a policy can ask for when a cgroup is over memory.high.  The kernel
++ * ORs them, so one policy cannot undo another.
++ */
++enum bpf_memcg_high_request {
++	BPF_MEMCG_HIGH_NO_OPINION	= 0,
++	/*
++	 * Skip the inline reclaim and throttle.  The debt is kept and paid on
++	 * the way back to userspace, where no kernel locks are held.
++	 */
++	BPF_MEMCG_HIGH_DEFER_INLINE	= 1U << 0,
 +};
 +
-+#endif /* _LINUX_BPF_MEMCONTROL_H */
-diff --git a/mm/bpf_memcontrol.c b/mm/bpf_memcontrol.c
-index d8f579c28560..fd6dff150f01 100644
---- a/mm/bpf_memcontrol.c
-+++ b/mm/bpf_memcontrol.c
-@@ -7,6 +7,12 @@
- 
- #include <linux/memcontrol.h>
- #include <linux/bpf.h>
-+#include <linux/bpf-cgroup.h>
-+#include <linux/bpf_memcontrol.h>
-+#include <linux/bpf_verifier.h>
-+#include <linux/btf_ids.h>
-+#include <linux/cgroup.h>
-+#include <linux/sched.h>
- 
- #include "internal.h"
- 
-@@ -235,6 +241,100 @@ static const struct btf_kfunc_id_set bpf_memcontrol_reclaim_kfunc_set = {
- 	.set            = &bpf_memcontrol_reclaim_kfuncs,
++#define BPF_MEMCG_HIGH_VALID_MASK	BPF_MEMCG_HIGH_DEFER_INLINE
++
++/* Read-only snapshot.  Only values the caller already has. */
++struct bpf_memcg_ctx {
++	struct mem_cgroup	*memcg;			/* charged memcg */
++	struct mem_cgroup	*memcg_over_limit;	/* NULL if none found */
++	struct task_struct	*task;			/* current */
++	u64			cgroup_id;
++	u64			over_limit_cgroup_id;	/* 0 if none */
++	u64			nr_pages_over_high;
++	u32			gfp_flags;
++};
++
+ struct bpf_memcg_ops {
++	/**
++	 * high_policy - say where memory.high should be enforced
++	 * @ctx: snapshot of the charge
++	 *
++	 * Return: bits from enum bpf_memcg_high_request, or 0.  Other bits
++	 * are dropped.
++	 */
++	u32 (*high_policy)(const struct bpf_memcg_ctx *ctx);
  };
  
 +/*
-+ * bpf_memcg_ops: memcg policy attached to a cgroup.  A program returns a
-+ * request and the kernel acts on it.  Nothing here reclaims or sleeps.
++ * Run every high_policy on @memcg's cgroup and its ancestors, and return the
++ * combined request for the caller to act on.
++ *
++ * @memcg:	the memcg being charged, never NULL
++ * @over_limit:	first memcg found over memory.high or swap.high, or NULL
++ * @gfp_mask:	the charge's gfp mask
 + */
++u32 bpf_memcg_high_policy(struct mem_cgroup *memcg,
++			  struct mem_cgroup *over_limit, gfp_t gfp_mask);
 +
-+/* CFI stubs.  A slot points at these while its policy is being detached. */
-+static struct bpf_memcg_ops __bpf_memcg_ops = {
-+};
-+
-+static const struct bpf_func_proto *
-+bpf_memcg_get_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
-+{
-+	/*
-+	 * The base set is all a policy needs today, and none of it sleeps.
-+	 * Anything added here must be safe from the charge path.
-+	 */
-+	return bpf_base_func_proto(func_id, prog);
-+}
-+
-+static bool bpf_memcg_is_valid_access(int off, int size,
-+				      enum bpf_access_type type,
-+				      const struct bpf_prog *prog,
-+				      struct bpf_insn_access_aux *info)
-+{
-+	/* The context is read-only. */
-+	if (type != BPF_READ)
-+		return false;
-+
-+	return bpf_tracing_btf_ctx_access(off, size, type, prog, info);
-+}
-+
-+static int bpf_memcg_init_member(const struct btf_type *t,
-+				 const struct btf_member *member,
-+				 void *kdata, const void *udata)
-+{
-+	/* Mandatory: the core calls it without a NULL check. */
-+	return 0;
-+}
-+
-+static int bpf_memcg_check_member(const struct btf_type *t,
-+				  const struct btf_member *member,
-+				  const struct bpf_prog *prog)
-+{
-+	/* Members run from the charge path, which cannot sleep. */
-+	if (prog->sleepable)
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+static int bpf_memcg_init(struct btf *btf)
-+{
-+	return 0;
-+}
-+
-+static int bpf_memcg_validate(void *kdata)
-+{
-+	return 0;
-+}
-+
-+static const struct bpf_verifier_ops bpf_memcg_verifier_ops = {
-+	.get_func_proto		= bpf_memcg_get_func_proto,
-+	.is_valid_access	= bpf_memcg_is_valid_access,
-+};
-+
-+static struct bpf_struct_ops bpf_memcg_ops_desc = {
-+	.verifier_ops	= &bpf_memcg_verifier_ops,
-+	.init		= bpf_memcg_init,
-+	.init_member	= bpf_memcg_init_member,
-+	.check_member	= bpf_memcg_check_member,
-+	.validate	= bpf_memcg_validate,
-+	.name		= "bpf_memcg_ops",
-+	.cgroup_atype	= CGROUP_MEMCG_OPS,
-+	.cfi_stubs	= &__bpf_memcg_ops,
-+	.owner		= THIS_MODULE,
-+	/*
-+	 * .reg/.unreg stay NULL: the cgroup layer does attach and detach, and
-+	 * registration fails if a cgroup_atype comes with either.
-+	 *
-+	 * .free_after_mult_rcu_gp stays false while no member sleeps.  A
-+	 * sleepable one would also need a tasks-trace RCU version of
-+	 * bpf_cgroup_struct_ops_foreach().
-+	 */
-+};
-+
-+static int __init bpf_memcg_ops_register(void)
-+{
-+	/*
-+	 * register_bpf_struct_ops() is a no-op without struct_ops support, so
-+	 * this needs no guard of its own.
-+	 */
-+	return register_bpf_struct_ops(&bpf_memcg_ops_desc, bpf_memcg_ops);
-+}
-+
- static int __init bpf_memcontrol_init(void)
- {
- 	int err;
-@@ -248,8 +348,14 @@ static int __init bpf_memcontrol_init(void)
+ #endif /* _LINUX_BPF_MEMCONTROL_H */
+diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
+index 2afb4cb2bb4f..1a85afe6975d 100644
+--- a/include/linux/cgroup.h
++++ b/include/linux/cgroup.h
+@@ -962,10 +962,17 @@ static inline void cgroup_bpf_put(struct cgroup *cgrp)
+ 	percpu_ref_put(&cgrp->bpf.refcnt);
+ }
  
- 	err = register_btf_kfunc_id_set(BPF_PROG_TYPE_SYSCALL,
- 					&bpf_memcontrol_reclaim_kfunc_set);
--	if (err)
-+	if (err) {
- 		pr_warn("error registering bpf reclaim kfuncs: %d\n", err);
-+		return err;
++/* Fails once the cgroup is gone and its bpf state has been freed. */
++static inline bool cgroup_bpf_tryget_live(struct cgroup *cgrp)
++{
++	return percpu_ref_tryget_live_rcu(&cgrp->bpf.refcnt);
++}
++
+ #else /* CONFIG_CGROUP_BPF */
+ 
+ static inline void cgroup_bpf_get(struct cgroup *cgrp) {}
+ static inline void cgroup_bpf_put(struct cgroup *cgrp) {}
++static inline bool cgroup_bpf_tryget_live(struct cgroup *cgrp) { return false; }
+ 
+ #endif /* CONFIG_CGROUP_BPF */
+ 
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 691a1e322985..b282eca7d6d9 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -1034,6 +1034,10 @@ struct task_struct {
+ #ifdef CONFIG_MEMCG_V1
+ 	unsigned			in_user_fault:1;
+ #endif
++#ifdef CONFIG_MEMCG
++	/* A bpf_memcg_ops program is running; do not recurse into policy */
++	unsigned			in_bpf_memcg:1;
++#endif
+ #ifdef CONFIG_LRU_GEN
+ 	/* whether the LRU algorithm may apply to this access */
+ 	unsigned			in_lru_fault:1;
+diff --git a/mm/bpf_memcontrol.c b/mm/bpf_memcontrol.c
+index fd6dff150f01..cfd0f1d443c9 100644
+--- a/mm/bpf_memcontrol.c
++++ b/mm/bpf_memcontrol.c
+@@ -246,8 +246,17 @@ static const struct btf_kfunc_id_set bpf_memcontrol_reclaim_kfunc_set = {
+  * request and the kernel acts on it.  Nothing here reclaims or sleeps.
+  */
+ 
+-/* CFI stubs.  A slot points at these while its policy is being detached. */
++/*
++ * CFI stubs.  These really run: a slot points at them while its policy is
++ * being detached.  Return 0, the identity for the kernel's OR.
++ */
++static u32 high_policy_stub(const struct bpf_memcg_ctx *ctx)
++{
++	return BPF_MEMCG_HIGH_NO_OPINION;
++}
++
+ static struct bpf_memcg_ops __bpf_memcg_ops = {
++	.high_policy = high_policy_stub,
+ };
+ 
+ static const struct bpf_func_proto *
+@@ -326,6 +335,77 @@ static struct bpf_struct_ops bpf_memcg_ops_desc = {
+ 	 */
+ };
+ 
++static void bpf_memcg_ctx_init(struct bpf_memcg_ctx *ctx,
++			       struct mem_cgroup *memcg,
++			       struct mem_cgroup *over_limit, gfp_t gfp_mask)
++{
++	ctx->memcg = memcg;
++	ctx->memcg_over_limit = over_limit;
++	ctx->task = current;
++	ctx->cgroup_id = cgroup_id(memcg->css.cgroup);
++	ctx->over_limit_cgroup_id = over_limit ?
++		cgroup_id(over_limit->css.cgroup) : 0;
++	ctx->nr_pages_over_high = current->memcg_nr_pages_over_high;
++	ctx->gfp_flags = (__force u32)gfp_mask;
++}
++
++u32 bpf_memcg_high_policy(struct mem_cgroup *memcg,
++			  struct mem_cgroup *over_limit, gfp_t gfp_mask)
++{
++	const struct bpf_prog_array_item *item;
++	const struct bpf_memcg_ops *ops;
++	struct bpf_memcg_ctx ctx;
++	u32 acc = BPF_MEMCG_HIGH_NO_OPINION;
++	struct cgroup *cgrp;
++
++	if (!cgroup_bpf_enabled(CGROUP_MEMCG_OPS))
++		return acc;
++
++	/*
++	 * Only the default hierarchy has a cgroup_bpf, and the static key is
++	 * global, so one policy anywhere turns this on for v1 memcgs too.  A
++	 * v1 memcg still cannot get here, because memory.high and swap.high
++	 * are both v2-only and so it never builds the debt that leads to this
++	 * call.  A hook on a path v1 can reach needs its own cgroup_on_dfl()
++	 * test: a v1 cgroup has no effective array and an uninitialised
++	 * cgrp->bpf.refcnt.
++	 */
++	cgrp = memcg->css.cgroup;
++
++	/*
++	 * A program can allocate and re-enter the charge path.  Skip the
++	 * nested call.  This guards the callbacks only.
++	 */
++	if (current->in_bpf_memcg)
++		return acc;
++	current->in_bpf_memcg = 1;
++
++	rcu_read_lock_dont_migrate();
++
++	/*
++	 * A memcg outlives its cgroup while it has charges, and
++	 * cgroup_bpf_release() frees the arrays when the cgroup goes.
++	 */
++	if (!cgroup_bpf_tryget_live(cgrp))
++		goto out;
++
++	bpf_memcg_ctx_init(&ctx, memcg, over_limit, gfp_mask);
++
++	bpf_cgroup_struct_ops_foreach(ops, item, cgrp, CGROUP_MEMCG_OPS) {
++		if (ops->high_policy)
++			acc |= ops->high_policy(&ctx) &
++			       BPF_MEMCG_HIGH_VALID_MASK;
 +	}
 +
-+	err = bpf_memcg_ops_register();
-+	if (err)
-+		pr_warn("error while registering bpf_memcg_ops: %d", err);
- 
- 	return err;
++	cgroup_bpf_put(cgrp);
++out:
++	rcu_read_unlock_migrate();
++
++	current->in_bpf_memcg = 0;
++
++	return acc;
++}
++
+ static int __init bpf_memcg_ops_register(void)
+ {
+ 	/*
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index afbb638e7e1c..d57cd9243fda 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -28,6 +28,7 @@
+ #include <linux/cgroup-defs.h>
+ #include <linux/page_counter.h>
+ #include <linux/memcontrol.h>
++#include <linux/bpf_memcontrol.h>
+ #include <linux/cgroup.h>
+ #include <linux/cpuset.h>
+ #include <linux/sched/mm.h>
+@@ -2705,9 +2706,26 @@ void __mem_cgroup_handle_over_high(gfp_t gfp_mask)
+ 	css_put(&memcg->css);
  }
+ 
++/*
++ * Ask the attached bpf_memcg_ops whether to skip the inline memory.high
++ * reclaim and throttle.
++ *
++ * @memcg:	the memcg being charged
++ * @over_limit:	first memcg found over memory.high or swap.high, starting at
++ *		the charged one, or NULL if the walk found none
++ */
++static bool bpf_memcg_high_defer(struct mem_cgroup *memcg,
++				 struct mem_cgroup *over_limit, gfp_t gfp_mask)
++{
++	u32 req = bpf_memcg_high_policy(memcg, over_limit, gfp_mask);
++
++	return req & BPF_MEMCG_HIGH_DEFER_INLINE;
++}
++
+ static int try_charge_memcg(struct mem_cgroup *memcg, gfp_t gfp_mask,
+ 			    unsigned int nr_pages)
+ {
++	struct mem_cgroup *leaf_memcg = memcg;
+ 	unsigned int batch = max(MEMCG_CHARGE_BATCH, nr_pages);
+ 	int nr_retries = MAX_RECLAIM_RETRIES;
+ 	struct mem_cgroup *mem_over_limit;
+@@ -2916,8 +2934,17 @@ static int try_charge_memcg(struct mem_cgroup *memcg, gfp_t gfp_mask,
+ 	 */
+ 	if (current->memcg_nr_pages_over_high > MEMCG_CHARGE_BATCH &&
+ 	    !(current->flags & PF_MEMALLOC) &&
+-	    gfpflags_allow_blocking(gfp_mask))
+-		__mem_cgroup_handle_over_high(gfp_mask);
++	    gfpflags_allow_blocking(gfp_mask)) {
++		/*
++		 * The loop above left @memcg as the first memcg it found over
++		 * memory.high or swap.high -- possibly the charged one itself
++		 * -- or NULL if it found none.  Note the debt can be left over
++		 * from an earlier charge, so NULL does not mean no pressure.
++		 * The policy wants the memcg we charged.
++		 */
++		if (!bpf_memcg_high_defer(leaf_memcg, memcg, gfp_mask))
++			__mem_cgroup_handle_over_high(gfp_mask);
++	}
+ 	return ret;
+ }
+ 
 -- 
 2.43.0
 
