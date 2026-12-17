@@ -1,108 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B4D6F606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 12:17:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DEC8B606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 12:17:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmqxYt/q
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eSRcE0R9
 Received: by kanga.kvack.org (Postfix)
-	id 962CA6B05B5; Thu, 17 Dec 2026 07:17:35 -0500 (EST)
+	id A54396B05B8; Thu, 17 Dec 2026 07:17:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 939D36B05B7; Thu, 17 Dec 2026 07:17:35 -0500 (EST)
+	id 9FFBC6B05B9; Thu, 17 Dec 2026 07:17:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 850C76B05B8; Thu, 17 Dec 2026 07:17:35 -0500 (EST)
+	id 8EE406B05BA; Thu, 17 Dec 2026 07:17:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 5B09D6B05B5
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:17:35 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id E6C251401FC
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:17:34 +0000 (UTC)
-X-FDA: 85553375628.13.9B319CA
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
-	by imf17.hostedemail.com (Postfix) with ESMTP id E5A864000B
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:17:32 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="ZmqxYt/q";
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf17.hostedemail.com: domain of zoucaox@gmail.com designates 209.85.216.49 as permitted sender) smtp.mailfrom=zoucaox@gmail.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 69CCC6B05B8
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:17:45 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id ECBC0C0283
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:17:44 +0000 (UTC)
+X-FDA: 85553376048.14.0C64989
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	by imf25.hostedemail.com (Postfix) with ESMTP id F1936A0012
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:17:42 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=eSRcE0R9;
+	spf=pass (imf25.hostedemail.com: domain of zoucaox@gmail.com designates 209.85.215.175 as permitted sender) smtp.mailfrom=zoucaox@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797509853;
-	b=YqAW7S/u7aKuKhV7r24t8Q65UIqyz+zPLgOr4YY+XD6pXh7W5BOCzUfhmo8Bo+JLXhQlM9
-	y6PeGGDSYhnuIUwVK8PUnmMIBflRTbqen1mMi/7rKWnGZrK6M7fUs1goWifDzMyZdNpLej
-	NEWofr1/mLC8XqkD3RvbnLOus/5Tu5E=
+	t=1797509863;
+	b=U9S+exFrQfZTDP+CcryD428i7FyCPBJKXeK8xvMaQA/bz3gm/qCXBpFcqcV5RH8FfRvWC/
+	pLADRokwf0qjLqlx5jV09gEjkt2FaQ+vf3e3uIznLZOdIghB7mZYUa6dZerntuSy0jhRgM
+	YYO5E350nlQgUNQr/EFO0A5yTNvcSbs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797509853;
+	s=arc-20220608; t=1797509863;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=Z5GIbw81R/nh35+/iDQQDfWl9SKfAvgzjANQ9JiBZ1Q=;
-	b=wDTqyV7f94tiSmmw3lhaA9PChLf7+j8RzBmifMYBwGlxFH0oZourxvFx+rVm+95K7Fojxt
-	Fz65VzvLik4SrNaFDZLtszFbkO1XeWZ9t0IoqhtC6Svo8Se/dkKPY5bsGyN5FcvAJ3422I
-	hq9W3SYtYkRCd6S++YAb96mSDc8ZR3M=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=aURJUWcxBcYMgMqHiBjVoi1R6LuykJ7CqumR2qcVmoU=;
+	b=N7/c4wfBMEe/+r2PjNa4Z2z0J1V3Z60CJNxHjYI5+Kf2u55Am5IdGD9CHjt7qC4jZkg7ib
+	Ut18UMmq1cAzoT9djrkI+lJNva6etXBlMAEyD04PyEPCFG6yZb1GRhzh2DToaWchnbEvdu
+	F6hS8owD+j6TGBgsBVT4022V63/fr80=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="ZmqxYt/q";
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf17.hostedemail.com: domain of zoucaox@gmail.com designates 209.85.216.49 as permitted sender) smtp.mailfrom=zoucaox@gmail.com
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b83df6b9baso343886a91.3
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:17:32 -0800 (PST)
+	imf25.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=eSRcE0R9;
+	spf=pass (imf25.hostedemail.com: domain of zoucaox@gmail.com designates 209.85.215.175 as permitted sender) smtp.mailfrom=zoucaox@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce3ecf37de5so519781a12.1
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:17:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797509852; x=1798114652; darn=kvack.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Z5GIbw81R/nh35+/iDQQDfWl9SKfAvgzjANQ9JiBZ1Q=;
-        b=ZmqxYt/qnlRqbXd5Q85C5dpB/fL1+ljmBrJ+rvefU+SoO+ncBPKVZpUoGmvNKueDpe
-         cBMyhq4M/ByAsfF8qMRLLv0JKuJ3aDZxuEFHijsdRR2ctN9GwUNGywMV8jze4+fnD3ox
-         znPNZiRlT/h9XLNTjrT9bARSYgz4s8ZtT8ugoNRv4z0h9IGHQ0PW9owJLSP06GH8dE5d
-         MaCUj4bU4kMzj7n2sCtyAE5HTNf5LNQVgUNVfaDdeXhsj5ooDoo4bnGdVjTdkLssYbZ6
-         LsQ+PQ2uYOrp4vMG4o4OK57p7F/U8keB6uerNcQ4d7PGmxcoJ9gCIZFOoikO85eEY1l6
-         Zn1w==
+        d=gmail.com; s=20260707; t=1797509861; x=1798114661; darn=kvack.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aURJUWcxBcYMgMqHiBjVoi1R6LuykJ7CqumR2qcVmoU=;
+        b=eSRcE0R914pNM1eLwbVvk/4qHqrDDWSth2v71zzANajM+mhJteljxmZ38TDfztyMQC
+         L91c3QtZlnKItOcfJXyZ0FZwuhBN+9Vtdg8JSnuNHh/wCk6sZQCd58hH8cKMUOEC3XU2
+         WrPL5XwErHOUVuAAzM5XcaarTBuQWfL+L81N1k2t8PB6fFqcajnRnaIWCw2KhY4ozSZw
+         KQkWtuX6eUfCoqAn5kOCGqDsUuYIeDqxi5qjyXIVTRoJjnQtS/oSCvYLKE9GntYAI9ig
+         FevnV935w6TR7NosPTPW1zMwAxAfcsIGHrbPHWNah+gId0AbOzPrKem2qxfMAChpcwd/
+         gy3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797509852; x=1798114652;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Z5GIbw81R/nh35+/iDQQDfWl9SKfAvgzjANQ9JiBZ1Q=;
-        b=2eIrvX9LOy/yW7AXuHb/YIOfj7m+SUOc+e7maYbyBlNYn3gOax7g8P3sjrq74/9RnU
-         +GHyOAl+KX5gEMCdoea1Cl0VvAM/axt7oHl+X9HGEm2T3lSHiUsX3XphSBd4mwGQywzp
-         OLtQfW3TFmZJPg865CFZcAaOqVz5iYOlsSE0DxebMOV9Wb30BG6tO3N09F4dqi4CcH0Q
-         N+86N42Zd2HZzCh9lZQH9KjKUeh+Bfrqm5N1jlfYmK3oFaT7kN12pDkdWHty2cCLRI0F
-         aHkhJ45Ob+xizZ+HFN8o/lHjD1oojRlYlBM6VLN+O4Lo9MQHV1JrIgOQ11mLtAIZGCyw
-         zr6w==
-X-Forwarded-Encrypted: i=1; AL+hErFDCcWA6ECfL76Rz/LJ3vvQ/4rzU794v7NSFnAyPbKqdjMxQC1lvGYfYBhQp36HJQg8e9NZe/mG+g==@kvack.org
-X-Gm-Message-State: AB4q+uFIMTwaJ/fnW1lnuxQzdM+ynbfinLXkSRA5bJD++2Q1Opxfr2j9
-	O4heZ6BJRkHjq9KQg0jVlYveaqbrBwflUdI0/G0qRcCckVpi0XaQip5e
-X-Gm-Gg: AZFdTZc51xPmSaqaMnLEVkN0BN0fXIlt4glVJoyOar2wZVcdOOIPh29EfGV2QjxuNPG
-	h853juu7/Jo1H84nYTTRZp5xx7VZ8RGeTGx1TKDNiHjwJfP8IAss0nHJQUsUvlbbTpNlO0wi8Vg
-	DoN5WXg++jjAXwa/6ox5JjAwF/gEolvnlg2aQkTXn3VCr15HgwvrXcQ4NK/ws34qb+8wX3LVq5f
-	SUeQMc7rKcfM0/3UountDOi6/6TZJ0hMne6+2KkGwhB5K3summfc3caTqj1QBPC9YFvppKH8IDM
-	wUz3VsVPj8f3BOM/GS1fuOm11rCtbQ/HzeEI0nHbooKA5nuS53BXuVnbS1IfxmgDIi39VvdSqke
-	FACIwq1St3iI72wL0ZxGvuom7uU2UudAeBnwQ1zGrgShyUcqTW9OHXC3daU62pi+fAYhsYucwlW
-	XfHbQJ7Yg0I4qeB2GK6ANJhTRh69t8kzXm6mBv4egK7LgJDuQms8AMwBbeWJYj4Hg1wzi/sPxft
-	B3iIxRirNeeyMAh9bLVQ255yIhYBsY3uGVBNJk+Ai5hTcwAb0d3Te23ZntlGIh2ucw0/KfXGaow
-	ww18I0kqj30Yg7sedzYjFtatN0kgmm7zrvAEcA6fthn2AlFFu9d8uxswuHC6d10=
-X-Received: by 2002:a17:90b:4d86:b0:3b5:b5f3:52fa with SMTP id 98e67ed59e1d1-3b97013ddb2mr1301855a91.10.1797509851563;
-        Thu, 17 Dec 2026 04:17:31 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797509861; x=1798114661;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aURJUWcxBcYMgMqHiBjVoi1R6LuykJ7CqumR2qcVmoU=;
+        b=LDfTDAHmOCQRYwdiE1xcnwBQ+v0i4yqRPjMOnyyOl0wjKOik/VcBN5/XNz/RweY+CE
+         kDu+dmMLl9ZEaBwxAOFjz+Wl3vpUnFYnv4TOE5xKlVYcsHb5knuxb1fhQu3dFCfW5T88
+         Glh95zXez5EEK58W0H4N1C1Rkt6Ft43F4Ij1DHd/ZR0O7b3ms9SO6/3fPQu2XpS36xba
+         t69ceyNIbMQcfREmQSNuCmpkYd70GdaYNLCWs2GYaBCoKrxmgqSVSCzS/6V2bd22e3Ue
+         rhhCuoZBizdy0vT/EV1Bhi5eEm5Zhrsq6dpLlQbTg3JoDUenwZwzNJv4qmLeCENtCOMG
+         I5Kw==
+X-Forwarded-Encrypted: i=1; AL+hErEF/ybQIDcaqY+1fSRDsxhdhCqr0UL5Fuf74SfE53xIE+5vBjiDGOKN09SdTinsm2jQtGrj/gmouw==@kvack.org
+X-Gm-Message-State: AB4q+uE8zSp1zWh/AHQNGYOHS/83M1g0o+HU1//CdigbmoxtpbaYKZ2s
+	L75iZel0QvBash0sTb2jnlWQ+PsNtvQk1KzTBtkMvmU3f/PCvtDLXMXX
+X-Gm-Gg: AZFdTZePFThZCsqC1QbooLxxhidr1Il5Ma9bNesgYnHNLpc0jXir9eZ69VuNUaWvvGL
+	+60bwGlP/4Jp1U8tpQXkZG0EeFhO2wWPj8iltl64Vpj9HOWp/KFK/7uLTt1FRThtjoK+wBDoXLf
+	sH782pWNUO5FkbLRJN5ZkyHawobuszHQwXm54yb82MSWtsGkhfpQ6aR9aHMYji+Hnh8KwjaSmn6
+	pnZ1meZKhyGhzjLJe8qeo4jBoqzTSz5ZJePLOW7BZ0aVbaNI9gPopxUygU9iWpm9cdfhy3UXGR9
+	3bmE/3vykdatCn2pALwNFvHY95ALoiWtrOeSxZTqYDJDrCR+0CCVcL8g0JtL/GLfEMufBMrL1e+
+	s5LFwkyj/ADnmHajMt7rd0sd4yELlkfgbzWG2E5BYudweEHAd5qqBvBdlPqimZ6JzebrL9qWoDA
+	pvjsHIlZvS3cYneRxzNqoQWgMgW4Zvd6gJz5ysWq+OtSckwJD9OUXUBJyIweGoUWuUbO4+4i7d8
+	Vau3ZOYNT7GMc4FHDOYDaINBkozEqmOHDjJkn8BZho7dV5fIAYIQmytpjuFFdeB9ax0yDj8boKD
+	3LxYDa151VmMIKPFkIdrJ2ftDPXtUI+Md2TF8PKBMHc=
+X-Received: by 2002:a05:6a21:820b:b0:414:2a07:9549 with SMTP id adf61e73a8af0-429e8d98c32mr2005273637.28.1797509861375;
+        Thu, 17 Dec 2026 04:17:41 -0800 (PST)
 Received: from [30.26.58.38] ([119.147.10.200])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3da80d88esm6111913a12.1.2026.12.17.04.17.19
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3da80d88esm6111913a12.1.2026.12.17.04.17.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:17:31 -0800 (PST)
+        Thu, 17 Dec 2026 04:17:40 -0800 (PST)
 From: Olice Zou <zoucaox@gmail.com>
 X-Google-Original-From: Olice Zou <olicezou@tencent.com>
-Subject: [PATCH RFC 0/5] partial huge: early-reserved, lossless promotion
- to huge pmd
-Date: Thu, 17 Dec 2026 20:17:01 +0800
-Message-Id: <20261217-partial-huge-v1-0-9a3fbb223444@tencent.com>
+Date: Thu, 17 Dec 2026 20:17:02 +0800
+Subject: [PATCH RFC 1/5] mm: thp: add PARTIAL_THP base operation and
+ configuration
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAL3SI2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Nz3YLEopLMxBzdjFKgnFFiSpKpRYp5qmWShRJQS0FRalpmBdi4aKU
- gN2elWIhgcWlSVmpyCcggpdpaAH441aJ1AAAA
-X-Change-ID: 20261217-partial-huge-2adb58d7e9b8
+Message-Id: <20261217-partial-huge-v1-1-9a3fbb223444@tencent.com>
+References: <20261217-partial-huge-v1-0-9a3fbb223444@tencent.com>
+In-Reply-To: <20261217-partial-huge-v1-0-9a3fbb223444@tencent.com>
 To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
  Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
  x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
@@ -127,21 +127,19 @@ To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
 Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
  linux-trace-kernel@vger.kernel.org, Olice Zou <olicezou@tencent.com>
 X-Mailer: b4 0.15.2
-X-Stat-Signature: g3rhmoixtq68ihobmfyreyo4bnfzkuzw
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: F1936A0012
+X-Rspam-User:
+X-Stat-Signature: dj9755ssiaug8zh69rgic7ahmcyue3me
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: E5A864000B
-X-HE-Tag: 1797509852-803242
-X-HE-Meta: U2FsdGVkX19Rs5HCRW3dx2A4AYYvLKDC20rGLZjOZEl6drfPcfIfRyz8O0Oy61QoIlvJU2Cgk9u00tp805X5/S9epwTw324ljH1p6vheC9WtDNJ0NZOidetr8ucSZPjDwgWH0c7l4JIl7Fy6j6NDycZPRCIMPM0lhyxYPodw4HbIChcFGSa7d7Kb4lyMltTRGGTfuEYNlwmBoSdn31AtlN5MSr5Z0U8lwZ3ptfo9h66P4FpvtS/ocK3enz4KJ5LveIq8StQT0r99+h9cyCfwrYm5TubvtPy82vfHhzRfyU6Mhryf4TpdyWc2Qk/yUQ8vSZFckQcR7Is/I3nf4U33b9ZcNbg25L8Ee73eiIj81+M0oosEwKwY6OfQR197+zTltUHeX7uY55pkA10lNPB+7H3uqqpbIj3m9qIBfPK6di67J7kg/ZHauw55ObH0gsSU59BgZOzg0OybPjrA9B+cQxLf0SbeLN9CWfRDyx4lTW07yPF5SjQ0QKH0+2qnOhG6dc0vc3UjR/QY8ASpZzuN9zi98em+RYul5jfm0RuwaExrxV+/aAy5G2ZLb6ikDiViC4GtVBCYQ9UulLWztDsSiPqb4N6J+z+s7TjLr9cUqX+C8GHYY0tX41D8CaBZfdjuFtjcu/BPIUAodN+VQwTZHIzjJE4YICT5/IUGdj6DeybcSnuG5wc4zS32bYHbAxXHB4lqQxqDXCj0JteJIT2E4BsJzMFEnkhKGlakjUe4N1j4YQmgNbfUWqhytsC+C02C1ZiEMlRu0hE7m5a7OoauQaiquMxTsDDOuzwiuz9UWvsONHeMpBg/vr7fjv1to7sggxD5hef+k/DPG4Zd5fvOsTEK7tiRbdZlfz/GCUPG2io+Vqi12el3tasWBljWUTXch1EdoUBQM8iVZaUAkLa1rlsMPhWlO4J4RPzRnE5Fh+O2KW/Psy12nBtY/NX8atnrNLhlzhkcTVRutA0JCqx
- w8ENZidt
- DdOlsqchQsGRENhAYrxRjpLJfiMBT+bilaED46J152H/X6uOj+veZME9wOHtnCuqxWrJe/IdyQ+s294o4u0Kv3VVFitBw1jbgE89955fsBs6HBMphXpGE9FC8ObmZsWCSqBV8eIvh5UlvDVBVj39/ed6kXW1pBoUD1sUznWpT8It2eQlOZ3DiCnB1TiNp5lD3vEhTAAUQxSrpUIqAvm/D/hiLE3G0JV7Xi03cB/yiR2KCTVAipZLOC6EqNxVhAYczmzkmPIFvmUHGalFDEkFuzrtPmIMBH/ktNyjvb15WPKVGsPA33Fd2edHTdnWDq7eOTT36KmyEOMDWgKtu5RX2hlPkXxsr3hfb050W7wz+9XQh2Gqcufgp5A9n7fc81AU93sk8pzdFC2q1+mTpQg5IzbU3DaCeKj21uNcoVWpkpafMPchqTs8WldT9h/ooNAsZJhSZmqJs58iA2guxc4xQz6TUWhewdaGyK8KCtvYja0rOucP7qLr06JlSykBsNVNiHD56riGIgXJnP/t2v4WNdgpEfn7QMiFyUFwzjRGr/GjtrUpaUqs3h4kV39fa5eidBjbEhRKPSAFoeTseLMBTNy87vcKzWQ7jcM0E+mv8opvhECWxPkDbFGGpOOUs445ZoXwbVC4jvuKm8t3ZsL2J+ufoPVw+OHl4JWu/C6rqQBs4n3EvNOLGJ8yn8H+jD9YSbnF/4peJc1edbl5eW5mJm7kbi7Mfj4DQniqon6sdX1XoBr0BriV1P2T1zCPHDnZd0WKeZMpo8uBDICQMpSl+NBrSU+/z/0ApgQK2l+VCs7+nAxp0dsyuPClDMii8WkTszFitpGF9I/AhgdHgjVPR+FixkxHLciIIjsSIFJRH/WfkZ6XiJP1LeG9l8ZaPrsg5NbdyOPyidzIrekG6T/OrqpD2SpuQhXiRpaBChQw/OD/xrXckrbDJqc3cQsQPNJl00zbgH2wJ+eIxurQLu+wVR3zptvqF
- QZL3EGJ6
- FKfP2Bm/1Wxc/Ak9ovWxbcZ2wyFvcboqXjHSzoIsK2tnNjIn8GKyzU8gwEtoNfeRULWYIk1S6hmOOY9HpbFxdbhjIvC6vOEop7wD85wNgQEuB8jvYchRnG75xe+qj2DrA4aaNR/iYPwc/vbeC1/C69sIYXX/1vlxIiGwyN9cpgbg6t1pkj9RiHYQmdIINSe+SjZ487Dx9kmDDrhaTEQwQvEnUsFCLRdtMFSHHZbVb6BYD2d+UFFgehzTP2BTDlq4/PwbvlDEMYpBJSQrm9awnqAuueS1lrBpWCe1CWTJveZ+wL8LDPjrPnjedtJAl+W5WkYALgAdNdNuFbYo3ibg0G4SqcCGAgW/LKZ0XX0f//dDjFalKI4XVg==
+X-HE-Tag: 1797509862-801349
+X-HE-Meta: U2FsdGVkX19XnGu0cwDxTpzdon0bIEmQeCwa3+M/rugpVF9JivABUmU7A38VUtQDRSkl4/ASJT1nX1LuXZKguo/867AW+fit/PDSgBA+lj1W4WEMhYCQCuswf4OFlYDyk4By20jkV2URLAtKf9/f1TArMwC3/iOogiXPOtMHTPuMSufXO26OghE5Hek/MC9E8AtUmIjIgY62UmWvGS9HPBwFqfZmEK8UN+OwM90Oewvr0PSkev4NMa7d+KW6PsKkTo8xsZE8xpdFM0oyy5lIzSmime0kyxXKuDZu9IEFTwG1aIUJhYmiVLgCPkQgcx+OlGq3ahocehwOWgdkWGjkb+Za5AVHlHDC7nN52w6KdSXtGmKTghPTSRO18kM4w+eOaW5nBi7AdCuy3fZY18/QGOCYmREKF1iEfzjciyOUAB7VD3cb+rOXapRTzwa+j7ONCFvPbtOe01YXqUga6xw1+uSMblRHkIwS9r9BduaGPGE36q6eKUxyl78YlAKMOKj6QeduiJsOlfUTyU/a48052g1vzt3Bq2SQR1jRPAGK3FTQ+44xKX2A8RpCvDOyRZZfqztRThoSIqdl/MqIqa6NyoaBjXOrgV30G6B0NH1Lb9umWwYKDPp04oXtWL4NS5o+m6ilBm2nnJwekn9wDCVFD0t82eT0xXZFAfCzh2b05a05CNvBupgMoXhnWxAk+2b91Y3EzmvCnF0hLLd9Isrd19VEd/4+OIfUbqt10T3TXPiZ9IcnbQk9EMFSbNMA00qXjxLGmrnxQ5wDnDlkUKbNlRpW1SVXSJtYZ5Y7jLNEZbUsx7fmBQSN3luOhZtr2R4D/aEHWzJxxiyWt8x8fbWhB12ltIRGRwBIAqf02YARsglaH4lWuPoEyYEGOiYkhlLaO67aoKGsFFvy9GAYigw0lXX+aGk9vxw+aqwbb0t7e0ZSwo+JFPbZse0LT80J9wy0UM1W9QArmrLFkwKMidY
+ j57sFFcH
+ bMdHXRugktjo2ikkGVoZ2fpmyO4XtrWBMlmNHcM0zc5H3TKjn6c0LPa9E2tAshYoInSbrDRJgTLEoQxxdPp5lnO604ZqAYCET7OPAO66zJWz0tx2AGl/SIGPxC5CylxgMcnYNZY6PEu0NKI/rZOtqtmXijJU2lDty8V0zxXsgkwPHctG9UEMSJwdM46UFTCvHkZc3c74MLsKyIgwIOH6aw9hiUTw5GkE/tYtqEFiNfH5T0BubUJCUuam9RBUDXt0FQKLM473H5UZ9YRzI0llvoo4LoAhyv/N6ISdBMOa8FJ/UP5O5lhRi12rFuZ/K29Fjbu3XObcwQgnl4G5QOIieLv54WL87FhPDb8RHD//y9BbtMNUpfLLpRbzwRH1RQWOe60ArZNQzCQ25yf6Rpupb7SAzcuUDXwTH4ROcLa63axvQ1Itse02Bbb7cAK3blUMaFd60rKCIcnKSTnAmqpHdWwT+FY0k2GzBB6ShpImJUZGZVruGSnBZU6qitmGzaNMh8sRZnGXPyY4pPcdLTvasbrqHGsHELL2wNY0thmzBNHnQoFOitettSo/6DTT86QBopNELUtyz4LaNA0fMIH/ECBn0VoENOe8Q23hBkXhNcmBy67pgzBtQ/DP0H3I+GMZYzZtfjrqHD+SU4ix+ah78bsnpqQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,155 +148,399 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This patchset implements early allocation of 2M huge pages with deferred
-promotion. It was motivated by vLLM workloads where large amounts of memory
-get pinned, leading to severe memory fragmentation and eventually OOM. To
-address this problem, the following approach is taken:
+Partial THP prepares to allocate a 2M folio for anonymous page
+mappings. It waits for all 512 pages to be ready, then transfers them
+into a huge pmd with a lazy TLB flush; the lazy TLB flush reduces the
+IPI interrupt storm.
 
-1. Aggregate huge pages early, instead of waiting until the khugepaged
-   conditions are met and then doing migration. When all 4K pages on the
-   machine are heavily consumed, khugepaged can no longer allocate 2M huge
-   pages.
-2. Promote to a 2M huge page losslessly, without sending TLB flush IPI
-   broadcasts, while still guaranteeing TLB coherency across multiple CPUs.
-3. When the machine is short on huge pages, perform a huge split after
-   memory shrink to reduce intra-page fragmentation.
-4. Compact multiple partial huge pages that are in a half-filled state to
-   free up 2M huge pages (TODO).
+On the first anonymous page fault in a PMD range where the VMA is
+2M-aligned, a single PMD-sized (2M) compound page is allocated and
+split into 512 individual 4K pages. Once all 512 pages are mapped, it
+is transferred into a huge pmd. A large folio can also be split and
+reclaimed by deferred shrink.
 
-Real-world test results in production:
-1. The supply rate of 2M huge pages increased by 30%.
-2. Machine-wide memory fragmentation dropped by 50%.
+This improves physical memory contiguity for anonymous mappings while
+retaining normal 4K PTE granularity, which is compatible with swap,
+migration, mprotect, and other per-page operations. The pmd SOFTW4 bit
+is used to mark a partial pmd.
 
-Core implementation:
+This patch only adds the configuration items and the MMU page table
+flags for PMD/SWAP_PTE; these page table flags are used to mask the
+partial state for allocate, free, split and merge of the huge pmd.
 
-    write(0x200000, 0, 14)
-	     |
-	     V
-	------------
-	| pmd none | ---> partial fault -> 1. allocate pmd with partial flag
-	------------                       2. allocate huge folio
-	     |                             3. set pte0 with swap partial and
-	     V				      map folio index 0 page
-	other fault
-    -------------------------------------
-    |pte0 swap| null | null | ... | null| <=  512 ptes
-    -------------------------------------
-		    |   page fault in index 2
-		    V   folio_page()
-    ------------------------------------
-    |pte0 swap| null | pte | ... | null|  <=  partial folio fault map
-    ------------------------------------
-		    |   page fault in index 2
-		    V   map the offset page by folio_page(folio, index);
-    ------------------------------------
-    |pte0|pte1|pte2||pte3| ... | pte511| <=  512 pages of huge folio mapped
-    ------------------------------------
-		    |
-		    V  later it will be lazy transferred into a huge pmd
-                ----------
-                |huge pmd|
-                ----------
+Add a "partial" switch into the THP operation modes.
 
-Olice Zou (5):
-  mm: thp: add PARTIAL_THP base operation and configuration
-  mm:thp:partial: add partial large folio fault and partial huge pmd
-    transfer
-  mm:thp:partial: support transfer huge pmd
-  mm: thp: partial: support deferr split partial huge
-  mm: thp: partial: fixed some pte leaks of partial folio
+Signed-off-by: Olice Zou <olicezou@tencent.com>
+---
+ arch/x86/include/asm/pgalloc.h       | 18 +++++++++++++++
+ arch/x86/include/asm/pgtable.h       | 21 ++++++++++++++++++
+ arch/x86/include/asm/pgtable_types.h |  5 +++++
+ include/linux/huge_mm.h              |  6 +++++
+ include/linux/page-flags.h           |  3 +++
+ include/linux/swap.h                 | 10 +++++++--
+ include/linux/swapops.h              | 20 +++++++++++++++++
+ include/trace/events/mmflags.h       |  9 +++++++-
+ mm/Kconfig                           | 16 ++++++++++++++
+ mm/huge_memory.c                     | 43 ++++++++++++++++++++++++++++++++++++
+ 10 files changed, 148 insertions(+), 3 deletions(-)
 
-arch/x86/include/asm/pgalloc.h       |  18 +
- arch/x86/include/asm/pgtable.h       |  21 +
- arch/x86/include/asm/pgtable_types.h |   5 +
- include/linux/huge_mm.h              |  31 ++
- include/linux/page-flags.h           |  16 +
- include/linux/rmap.h                 |   8 +
- include/linux/swap.h                 |  10 +-
- include/linux/swapops.h              |  20 +
- include/trace/events/mmflags.h       |   9 +-
- mm/Kconfig                           |  17 +
- mm/huge_memory.c                     | 764 +++++++++++++++++++++++++++
- mm/madvise.c                         |  14 +
- mm/memory.c                          | 113 ++++
- mm/mremap.c                          |  11 +
- mm/rmap.c                            |  74 ++-
- 15 files changed, 1127 insertions(+), 4 deletions(-)
+diff --git a/arch/x86/include/asm/pgalloc.h b/arch/x86/include/asm/pgalloc.h
+index c88691b15f3c..01bcd04b2882 100644
+--- a/arch/x86/include/asm/pgalloc.h
++++ b/arch/x86/include/asm/pgalloc.h
+@@ -82,6 +82,24 @@ static inline void pmd_populate(struct mm_struct *mm, pmd_t *pmd,
+ 	set_pmd(pmd, __pmd(((pteval_t)pfn << PAGE_SHIFT) | _PAGE_TABLE));
+ }
+ 
++#ifdef CONFIG_PARTIAL_THP
++/**
++ * pmd_populate_partialthp - Install PTE table with _PAGE_PARTIAL_THP in
++ * single store, Like pmd_populate(), but sets _PAGE_PARTIAL_THP along
++ * with _PAGE_TABLE in a single set_pmd() store.  This ensures lockless
++ * page table walkers never see a non-none PMD without _PAGE_PARTIAL_THP.
++ */
++static inline void pmd_populate_partialthp(struct mm_struct *mm, pmd_t *pmd,
++					struct page *pte)
++{
++	unsigned long pfn = page_to_pfn(pte);
++
++	paravirt_alloc_pte(mm, pfn);
++	set_pmd(pmd, __pmd(((pteval_t)pfn << PAGE_SHIFT) |
++			  _PAGE_TABLE | _PAGE_PARTIAL_THP));
++}
++#endif /* CONFIG_PARTIAL_THP */
++
+ #if CONFIG_PGTABLE_LEVELS > 2
+ extern void ___pmd_free_tlb(struct mmu_gather *tlb, pmd_t *pmd);
+ 
+diff --git a/arch/x86/include/asm/pgtable.h b/arch/x86/include/asm/pgtable.h
+index 000fc6c1ca37..9fb07cfd174c 100644
+--- a/arch/x86/include/asm/pgtable.h
++++ b/arch/x86/include/asm/pgtable.h
+@@ -588,6 +588,23 @@ static inline pmd_t pmd_mkwrite_novma(pmd_t pmd)
+ pmd_t pmd_mkwrite(pmd_t pmd, struct vm_area_struct *vma);
+ #define pmd_mkwrite pmd_mkwrite
+ 
++#ifdef CONFIG_PARTIAL_THP
++static inline unsigned long pmd_partial_thp(pmd_t pmd)
++{
++	return pmd_flags(pmd) & _PAGE_PARTIAL_THP;
++}
++
++static inline pmd_t pmd_mk_partthp(pmd_t pmd)
++{
++	return pmd_set_flags(pmd, _PAGE_PARTIAL_THP);
++}
++
++static inline pmd_t pmd_clear_partial(pmd_t pmd)
++{
++	return pmd_clear_flags(pmd, _PAGE_PARTIAL_THP);
++}
++#endif /* CONFIG_PARTIAL_THP */
++
+ /* See comments above mksaveddirty_shift() */
+ static inline pud_t pud_mksaveddirty(pud_t pud)
+ {
+@@ -1024,7 +1041,11 @@ static inline unsigned long pmd_page_vaddr(pmd_t pmd)
+ 
+ static inline int pmd_bad(pmd_t pmd)
+ {
++#ifdef CONFIG_PARTIAL_THP
++	return (pmd_flags(pmd) & ~(_PAGE_USER | _PAGE_ACCESSED |  _PAGE_PARTIAL_THP)) !=
++#else
+ 	return (pmd_flags(pmd) & ~(_PAGE_USER | _PAGE_ACCESSED)) !=
++#endif
+ 	       (_KERNPG_TABLE & ~_PAGE_ACCESSED);
+ }
+ 
+diff --git a/arch/x86/include/asm/pgtable_types.h b/arch/x86/include/asm/pgtable_types.h
+index b1a669e775f4..d37c2770eb3a 100644
+--- a/arch/x86/include/asm/pgtable_types.h
++++ b/arch/x86/include/asm/pgtable_types.h
+@@ -126,6 +126,11 @@
+ #define _PAGE_SOFTW4	(_AT(pteval_t, 0))
+ #endif
+ 
++#ifdef CONFIG_PARTIAL_THP
++#define _PAGE_PARTIAL_THP	(_AT(pteval_t, 1) << _PAGE_BIT_SOFTW4)
++#else
++#define _PAGE_PARTIAL_THP	(_AT(pteval_t, 0))
++#endif
+ /*
+  * The hardware requires shadow stack to be Write=0,Dirty=1. However,
+  * there are valid cases where the kernel might create read-only PTEs that
+diff --git a/include/linux/huge_mm.h b/include/linux/huge_mm.h
+index fac05120ab77..f24a8bf8ceb3 100644
+--- a/include/linux/huge_mm.h
++++ b/include/linux/huge_mm.h
+@@ -55,6 +55,9 @@ enum transparent_hugepage_flag {
+ 	TRANSPARENT_HUGEPAGE_DEFRAG_REQ_MADV_FLAG,
+ 	TRANSPARENT_HUGEPAGE_DEFRAG_KHUGEPAGED_FLAG,
+ 	TRANSPARENT_HUGEPAGE_USE_ZERO_PAGE_FLAG,
++#ifdef CONFIG_PARTIAL_THP
++	TRANSPARENT_HUGEPAGE_PARTIAL_MAPPED_FLAG,
++#endif
+ };
+ 
+ struct kobject;
+@@ -185,6 +188,9 @@ extern unsigned long transparent_hugepage_flags;
+ extern unsigned long huge_anon_orders_always;
+ extern unsigned long huge_anon_orders_madvise;
+ extern unsigned long huge_anon_orders_inherit;
++#ifdef CONFIG_PARTIAL_THP
++extern unsigned long huge_anon_orders_partial;
++#endif
+ 
+ static inline bool hugepage_global_enabled(void)
+ {
+diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
+index b0ddc652e76c..a1580df86e00 100644
+--- a/include/linux/page-flags.h
++++ b/include/linux/page-flags.h
+@@ -122,6 +122,9 @@ enum pageflags {
+ #endif
+ #ifdef CONFIG_ARCH_USES_PG_ARCH_3
+ 	PG_arch_3,
++#endif
++#ifdef CONFIG_PARTIAL_THP
++	PG_partial_thp,
+ #endif
+ 	__NR_PAGEFLAGS,
+ 
+diff --git a/include/linux/swap.h b/include/linux/swap.h
+index a3a98dc474c3..65d57ea9417b 100644
+--- a/include/linux/swap.h
++++ b/include/linux/swap.h
+@@ -48,7 +48,7 @@
+  */
+ #define SWP_PTE_MARKER_NUM 1
+ #define SWP_PTE_MARKER     (MAX_SWAPFILES + SWP_HWPOISON_NUM + \
+-			    SWP_MIGRATION_NUM + SWP_DEVICE_NUM)
++			    SWP_MIGRATION_NUM + SWP_DEVICE_NUM + SWP_THP_PARTIAL_NUM)
+ 
+ /*
+  * Unaddressable device memory support. See include/linux/hmm.h and
+@@ -69,6 +69,12 @@
+ #define SWP_DEVICE_EXCLUSIVE (MAX_SWAPFILES+SWP_HWPOISON_NUM+SWP_MIGRATION_NUM+2)
+ #else
+ #define SWP_DEVICE_NUM 0
++#ifdef CONFIG_PARTIAL_THP
++#define SWP_THP_PARTIAL_NUM 1
++#define SWP_THP_PARTIAL_FLAG (MAX_SWAPFILES+SWP_HWPOISON_NUM+SWP_MIGRATION_NUM)
++#else
++#define SWP_THP_PARTIAL_NUM 0
++#endif
+ #endif
+ 
+ /*
+@@ -102,7 +108,7 @@
+ #define MAX_SWAPFILES \
+ 	((1 << MAX_SWAPFILES_SHIFT) - SWP_DEVICE_NUM - \
+ 	SWP_MIGRATION_NUM - SWP_HWPOISON_NUM - \
+-	SWP_PTE_MARKER_NUM)
++	SWP_THP_PARTIAL_NUM - SWP_PTE_MARKER_NUM)
+ 
+ /*
+  * Magic header for a swap area. The first part of the union is
+diff --git a/include/linux/swapops.h b/include/linux/swapops.h
+index 603f9e3f909c..8b301dad21d3 100644
+--- a/include/linux/swapops.h
++++ b/include/linux/swapops.h
+@@ -167,6 +167,13 @@ static inline swp_entry_t make_device_exclusive_entry(pgoff_t offset)
+ 
+ #endif /* CONFIG_DEVICE_PRIVATE */
+ 
++#ifdef CONFIG_PARTIAL_THP
++static inline swp_entry_t make_thp_partial_private_entry(pgoff_t offset)
++{
++	return swp_entry(SWP_THP_PARTIAL_FLAG, offset);
++}
++#endif
++
+ #ifdef CONFIG_MIGRATION
+ 
+ static inline swp_entry_t make_readable_migration_entry(pgoff_t offset)
+@@ -250,6 +257,19 @@ static inline swp_entry_t make_migration_entry_dirty(swp_entry_t entry)
+ 
+ #endif	/* CONFIG_MIGRATION */
+ 
++#ifdef CONFIG_PARTIAL_THP
++/**
++ * softleaf_is_thp_partial() - Is this leaf entry a partial THP placeholder?
++ * @entry: Leaf entry.
++ *
++ * Returns: true if the leaf entry is a partial THP entry, otherwise false.
++ */
++static inline bool softleaf_is_thp_partial(swp_entry_t entry)
++{
++	return swp_type(entry) == SWP_THP_PARTIAL_FLAG;
++}
++#endif
++
+ #ifdef CONFIG_MEMORY_FAILURE
+ 
+ /*
+diff --git a/include/trace/events/mmflags.h b/include/trace/events/mmflags.h
+index 3c153b3ad845..4cd422c7b937 100644
+--- a/include/trace/events/mmflags.h
++++ b/include/trace/events/mmflags.h
+@@ -105,6 +105,12 @@ TRACE_DEFINE_ENUM(___GFP_LAST_BIT);
+ #define IF_HAVE_PG_MLOCK(_name)
+ #endif
+ 
++#ifdef CONFIG_PARTIAL_THP
++#define IF_HAVE_PARTIAL_THP(_name) ,{1UL << PG_##_name, __stringify(_name)}
++#else
++#define IF_HAVE_PARTIAL_THP(_name)
++#endif
++
+ #ifdef CONFIG_MEMORY_FAILURE
+ #define IF_HAVE_PG_HWPOISON(_name) ,{1UL << PG_##_name, __stringify(_name)}
+ #else
+@@ -157,7 +163,8 @@ IF_HAVE_PG_HWPOISON(hwpoison)						\
+ IF_HAVE_PG_IDLE(idle)							\
+ IF_HAVE_PG_IDLE(young)							\
+ IF_HAVE_PG_ARCH_2(arch_2)						\
+-IF_HAVE_PG_ARCH_3(arch_3)
++IF_HAVE_PG_ARCH_3(arch_3)						\
++IF_HAVE_PARTIAL_THP(partial_thp)
+ 
+ #define show_page_flags(flags)						\
+ 	(flags) ? __print_flags(flags, "|",				\
+diff --git a/mm/Kconfig b/mm/Kconfig
+index afff1b25b543..05500b95a43c 100644
+--- a/mm/Kconfig
++++ b/mm/Kconfig
+@@ -867,11 +867,27 @@ choice
+ 	  memory footprint of applications without a guaranteed
+ 	  benefit.
+ 
++	config PARTIAL_THP
++		bool "partial"
++	help
++	  When enabled, on the first anonymous page fault in a PMD range
++	  where the VMA is 2M-aligned, the kernel will allocate a single
++	  PMD-sized (2M) compound page, split it into 512 individual 4K
++	  pages, wait for all 512 pages to be mapped, then transfer them
++	  into a huge pmd; pages can also be reclaimed by deferred shrink.
++
++	  This improves physical memory contiguity for anonymous mappings
++	  while retaining normal 4K PTE granularity, which is compatible
++	  with swap, migration, mprotect, and other per-page operations.
++
++	  If unsure, say N.
++
+ 	config TRANSPARENT_HUGEPAGE_NEVER
+ 		bool "never"
+ 	help
+ 	  Disable Transparent Hugepage by default. It can still be
+ 	  enabled at runtime via sysfs.
++
+ endchoice
+ 
+ choice
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index d065b26a94df..bac80f0efdcc 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -90,6 +90,7 @@ static struct shrinker *huge_zero_folio_shrinker;
+ unsigned long huge_anon_orders_always __read_mostly;
+ unsigned long huge_anon_orders_madvise __read_mostly;
+ unsigned long huge_anon_orders_inherit __read_mostly;
++unsigned long huge_anon_orders_partial __read_mostly;
+ static bool anon_orders_configured __initdata;
+ 
+ static inline bool file_thp_enabled(const struct vm_area_struct *vma)
+@@ -421,12 +422,29 @@ static ssize_t enabled_show(struct kobject *kobj,
+ 	const char *output;
+ 
+ 	if (test_bit(TRANSPARENT_HUGEPAGE_FLAG, &transparent_hugepage_flags))
++#ifdef CONFIG_PARTIAL_THP
++		output = "partial [always] madvise never";
++#else
+ 		output = "[always] madvise never";
++#endif
+ 	else if (test_bit(TRANSPARENT_HUGEPAGE_REQ_MADV_FLAG,
+ 			  &transparent_hugepage_flags))
++#ifdef CONFIG_PARTIAL_THP
++		output = "partial always [madvise] never";
++#else
+ 		output = "always [madvise] never";
++#endif
++#ifdef CONFIG_PARTIAL_THP
++	else if (test_bit(TRANSPARENT_HUGEPAGE_PARTIAL_MAPPED_FLAG,
++			  &transparent_hugepage_flags))
++		output = "[partial] always madvise never";
++#endif
+ 	else
++#ifdef CONFIG_PARTIAL_THP
++		output = "partial always madvise [never]";
++#else
+ 		output = "always madvise [never]";
++#endif
+ 
+ 	return sysfs_emit(buf, "%s\n", output);
+ }
+@@ -448,13 +466,22 @@ static const char * const anon_enabled_mode_strings[] = {
+ enum global_enabled_mode {
+ 	GLOBAL_ENABLED_ALWAYS	= 0,
+ 	GLOBAL_ENABLED_MADVISE	= 1,
++#ifdef CONFIG_PARTIAL_THP
++	/* PARTIAL must match its slot in thp_flags[] below. */
++	GLOBAL_ENABLED_PARTIAL	= 2,
++	GLOBAL_ENABLED_NEVER	= 3,
++#else
+ 	GLOBAL_ENABLED_NEVER	= 2,
++#endif
+ };
+ 
+ static const char * const global_enabled_mode_strings[] = {
+ 	[GLOBAL_ENABLED_ALWAYS]		= "always",
+ 	[GLOBAL_ENABLED_MADVISE]	= "madvise",
+ 	[GLOBAL_ENABLED_NEVER]		= "never",
++#ifdef CONFIG_PARTIAL_THP
++	[GLOBAL_ENABLED_PARTIAL]	= "partial",
++#endif
+ };
+ 
+ static bool set_global_enabled_mode(enum global_enabled_mode mode)
+@@ -462,6 +489,9 @@ static bool set_global_enabled_mode(enum global_enabled_mode mode)
+ 	static const unsigned long thp_flags[] = {
+ 		TRANSPARENT_HUGEPAGE_FLAG,
+ 		TRANSPARENT_HUGEPAGE_REQ_MADV_FLAG,
++#ifdef CONFIG_PARTIAL_THP
++		TRANSPARENT_HUGEPAGE_PARTIAL_MAPPED_FLAG,
++#endif
+ 	};
+ 	enum global_enabled_mode m;
+ 	bool changed = false;
+@@ -1155,11 +1185,24 @@ static int __init setup_transparent_hugepage(char *str)
+ 		set_bit(TRANSPARENT_HUGEPAGE_REQ_MADV_FLAG,
+ 			&transparent_hugepage_flags);
+ 		ret = 1;
++#ifdef CONFIG_PARTIAL_THP
++	} else if (!strcmp(str, "partial")) {
++		clear_bit(TRANSPARENT_HUGEPAGE_FLAG,
++			  &transparent_hugepage_flags);
++		clear_bit(TRANSPARENT_HUGEPAGE_REQ_MADV_FLAG,
++			&transparent_hugepage_flags);
++		set_bit(TRANSPARENT_HUGEPAGE_PARTIAL_MAPPED_FLAG, &transparent_hugepage_flags);
++		ret = 1;
++#endif
+ 	} else if (!strcmp(str, "never")) {
+ 		clear_bit(TRANSPARENT_HUGEPAGE_FLAG,
+ 			  &transparent_hugepage_flags);
+ 		clear_bit(TRANSPARENT_HUGEPAGE_REQ_MADV_FLAG,
+ 			  &transparent_hugepage_flags);
++#ifdef CONFIG_PARTIAL_THP
++		clear_bit(TRANSPARENT_HUGEPAGE_PARTIAL_MAPPED_FLAG,
++			&transparent_hugepage_flags);
++#endif
+ 		ret = 1;
+ 	}
+ out:
+
 -- 
 2.34.1
-
-To: Thomas Gleixner <tglx@kernel.org>
-To: Ingo Molnar <mingo@redhat.com>
-To: Borislav Petkov <bp@alien8.de>
-To: Dave Hansen <dave.hansen@linux.intel.com>
-To: x86@kernel.org
-To: "H. Peter Anvin" <hpa@zytor.com>
-To: David Hildenbrand <david@kernel.org>
-To: Zi Yan <ziy@nvidia.com>
-To: Baolin Wang <baolin.wang@linux.alibaba.com>
-To: "Liam R. Howlett" <liam@infradead.org>
-To: Nico Pache <nico.pache@linux.dev>
-To: Ryan Roberts <ryan.roberts@arm.com>
-To: Dev Jain <dev.jain@arm.com>
-To: Barry Song <baohua@kernel.org>
-To: Lance Yang <lance.yang@linux.dev>
-To: Usama Arif <usama.arif@linux.dev>
-To: Kiryl Shutsemau <kas@kernel.org>
-To: Vlastimil Babka <vbabka@kernel.org>
-To: Mike Rapoport <rppt@kernel.org>
-To: Michal Hocko <mhocko@suse.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-To: Chris Li <chrisl@kernel.org>
-To: Kairui Song <kasong@tencent.com>
-To: Kemeng Shi <shikemeng@huaweicloud.com>
-To: Nhat Pham <nphamcs@gmail.com>
-To: Baoquan He <baoquan.he@linux.dev>
-To: Youngjun Park <youngjun.park@lge.com>
-To: Steven Rostedt <rostedt@goodmis.org>
-To: Masami Hiramatsu <mhiramat@kernel.org>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: Lorenzo Stoakes <ljs@kernel.org>
-To: Rik van Riel <riel@surriel.com>
-To: Harry Yoo <harry@kernel.org>
-To: Jann Horn <jannh@google.com>
-To: Suren Baghdasaryan <surenb@google.com>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-To: Pedro Falcato <pfalcato@suse.de>
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-mm@kvack.org
-Cc: linux-trace-kernel@vger.kernel.org
-Signed-off-by: Olice Zou <olicezou@tencent.com>
-
----
-Olice Zou (5):
-      mm: thp: add PARTIAL_THP base operation and configuration
-      mm: thp: partial: add partial large folio fault and huge pmd transfer
-      mm: thp: partial: support transfer to huge pmd
-      mm: thp: partial: support deferred split of partial huge
-      mm: thp: partial: fix some pte leaks of partial folio
-
- arch/x86/include/asm/pgalloc.h       |  18 +
- arch/x86/include/asm/pgtable.h       |  21 +
- arch/x86/include/asm/pgtable_types.h |   5 +
- include/linux/huge_mm.h              |  31 ++
- include/linux/page-flags.h           |  16 +
- include/linux/rmap.h                 |   8 +
- include/linux/swap.h                 |  10 +-
- include/linux/swapops.h              |  20 +
- include/trace/events/mmflags.h       |   9 +-
- mm/Kconfig                           |  16 +
- mm/huge_memory.c                     | 764 +++++++++++++++++++++++++++++++++++
- mm/madvise.c                         |  14 +
- mm/memory.c                          | 113 ++++++
- mm/mremap.c                          |  11 +
- mm/rmap.c                            |  74 +++-
- 15 files changed, 1126 insertions(+), 4 deletions(-)
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261217-partial-huge-2adb58d7e9b8
-
-Best regards,
---  
-Olice Zou <olicezou@tencent.com>
 
 
