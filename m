@@ -1,178 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6AF2B606A321
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 04:13:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EF9F8606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 04:25:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VNEht9RJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1aCL0o3
 Received: by kanga.kvack.org (Postfix)
-	id A75F76B05B6; Wed, 16 Dec 2026 23:13:30 -0500 (EST)
+	id 5FCDF6B05B1; Wed, 16 Dec 2026 23:25:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A29196B05B7; Wed, 16 Dec 2026 23:13:30 -0500 (EST)
+	id 5AD606B05B4; Wed, 16 Dec 2026 23:25:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8EFE46B05B8; Wed, 16 Dec 2026 23:13:30 -0500 (EST)
+	id 49D006B05B5; Wed, 16 Dec 2026 23:25:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 44E896B05B6
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 23:13:30 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 12C0CA01BE
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:13:28 +0000 (UTC)
-X-FDA: 85552155696.07.D7824E0
-Received: from mta0.migadu.com (out-196.mta0.migadu.com [91.218.175.196])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 0014F180005
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:13:25 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=VNEht9RJ;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf16.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.196 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id D54766B05B1
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 23:25:38 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 51069120110
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:25:38 +0000 (UTC)
+X-FDA: 85552186356.04.632D531
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 9A6124000E
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:25:36 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S1aCL0o3;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797480806;
-	b=F6hjWpOdV3z7Dh+edqv41pGJTziycTzWOFNJ+DV6GhUO1vYDjjFQRa9qjFUyrQaVgX5r6p
-	OmLumgLbqVYJdaEmxaiyB4zlTNrpn7zz+wEvLtZlt2bjWrMaUscTa3mSNGoftRy6ha0EkG
-	EoNM441NpQrZLUsNTtohd/sJwVOAYbw=
+	t=1797481536;
+	b=1+Wo/k3PLLhXL0+V9p00RrrcAdpreUWa8CUcbCpmDoI1dXbkfFtEmgG4NSa8QA0I4KB+MU
+	TLRfSqjNDQfum69rTQXWmKw/FBZX41/9fkPZoUVi5dG66zXkMRdH+4XeaGv8zc6Qe7XyBU
+	tJp/Xjyq1wAgfcXjMmXmBYC0DbU74Ys=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797480806;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797481536;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=LgtpfHHhIFbwzhMamil49XNpXfK1GQN1kunROjlsWw4=;
-	b=Tjov11fMRMe1t5ByZkCOZgGB9ZJLii5kiE9m5iL7WEBjfcN9T6zLjPv+PDVhHaCKh20kbq
-	monFz9TyGDpC0Mk0sKbpJDYJ8QLbSxXuV3pPmYPEP82bSJG0zFIPLqeFUArT/cn9A9x64Y
-	2Mo8sZjtKKTRsoLDW2+I7vgfvQVcCiQ=
+	bh=mLdH4z2yzGxgwedMB1OIa7sLkO4Gr5/XYZh1rpvKkVA=;
+	b=hwwsbwsFfQQIdjfPvIiFSMG460sPwi7GyBwZAkrDQQ0ar/S5jY79C1clw1ZEC2pxdC++by
+	KqmLNNlmSRd/lFFpKXkwSeANpdhiCPDLfXtcD7T4HJnstXxB0xQX0W2/gmsLFuy46dTa8P
+	tTimHIr88/LLHlnpeKU3lEm+9NNS86g=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=VNEht9RJ;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf16.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.196 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=LgtpfHHhIFbwzhMamil49XNpXfK1GQN1kunROjlsWw4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797480804; v=1; x=1798085604;
- b=VNEht9RJVvSDxZpXJ9nTCORkwPighlRSqoYf1oEW7hsZQmm/yF7O45DMML+0z1qOu6/GUo3o
- 4AEbYucT2/ksL2jXeHRFjb7lIL0KaiC3OA8RbVKLSpOX+bnWb7AtcU+az8YKcwpjf2N/+4M5Zvh
- u9ScctVvsW2D0EuXuF2GBvqk=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 931437447141a998;
-	Thu, 17 Dec 2026 04:13:23 +0000
-X-Mizu-Trace-ID: 931437447141a998
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=utf-8
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
- and their pages
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <4857F316-E9B3-406E-83AA-4A1155890D09@nvidia.com>
-Date: Thu, 17 Dec 2026 12:12:45 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>,
- Hugh Dickins <hughd@google.com>,
- Oscar Salvador <osalvador@suse.de>,
- Alistair Popple <apopple@nvidia.com>,
- Balbir Singh <balbirs@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Barry Song <baohua@kernel.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Byungchul Park <byungchul@sk.com>,
- Dev Jain <dev.jain@arm.com>,
- Gregory Price <gourry@gourry.net>,
- Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>,
- Kiryl Shutsemau <kas@kernel.org>,
- Lance Yang <lance.yang@linux.dev>,
- Matthew Brost <matthew.brost@intel.com>,
- Nico Pache <nico.pache@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>,
- Rakie Kim <rakie.kim@sk.com>,
- Rik van Riel <riel@surriel.com>,
- Ryan Roberts <ryan.roberts@arm.com>,
- Usama Arif <usama.arif@linux.dev>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- linux-mm@kvack.org,
- linux-kernel@vger.kernel.org,
- kexec@lists.infradead.org,
- dri-devel@lists.freedesktop.org,
- nouveau@lists.freedesktop.org,
- linux-btrfs@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org,
- kvm@vger.kernel.org,
- amd-gfx@lists.freedesktop.org,
- linux-cxl@vger.kernel.org,
- linux-fsdevel@vger.kernel.org,
- nvdimm@lists.linux.dev,
- linux-mips@vger.kernel.org,
- linux-sh@vger.kernel.org,
- linux-doc@vger.kernel.org,
- Phillip Lougher <phillip@squashfs.org.uk>,
- Pratyush Yadav <pratyush@kernel.org>,
- Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>,
- David Sterba <dsterba@suse.com>,
- Chris Mason <mason@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Nicholas Piggin <npiggin@gmail.com>,
- Michael Ellerman <mpe@ellerman.id.au>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>,
- Dan Williams <djbw@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>,
- Jan Kara <jack@suse.cz>,
- Vishal Verma <vishal.l.verma@intel.com>,
- Dave Jiang <dave.jiang@intel.com>,
- Alison Schofield <alison.schofield@intel.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Yoshinori Sato <ysato@users.sourceforge.jp>,
- Rich Felker <dalias@libc.org>,
- John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
- Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Pasha Tatashin <tatashin@kernel.org>,
- Lyude Paul <lyude.paul@maintainer.cc>
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S1aCL0o3;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 1AA0E61934;
+	Thu, 17 Dec 2026 04:25:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 386811F00936;
+	Thu, 17 Dec 2026 04:25:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797481534;
+	bh=mLdH4z2yzGxgwedMB1OIa7sLkO4Gr5/XYZh1rpvKkVA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=S1aCL0o3G3ELJsNQBVNJg9BFDs6oQLN17UbCHIT41qw7fDtOmH2JAKH7Bcz4HfJ2t
+	 gj4ytU12dpScQ+v+s8m3g9fv43Wxa8zauRzUQ3e6DocS+Pa9jaGCQWNeTlrfCHyZJ2
+	 i9VQVPnkr+15oVLy0kI6ZHSKt38114xhO29f6xvd9SnK64ujrbvBfxl8rXovTUuzW+
+	 oXZeZdFLLRK0xhXbBkI+m+AuLRek08w+XyS9LvXj9/J3WdXqCF6qWxbQLJoLDgrmh6
+	 Um43lr8oNqU1PZh9zdH77sL7BUkexCJMjHPUcFvTqX8RcZpvQwhoURwachlArpNvgF
+	 Bn3mMaQyqFzBw==
+Message-ID: <sashiko-outbox-274465@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/3] mm/migrate: skip mlocked folios during
+ compaction migration
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Wandun Chen" <chenwandun1@gmail.com>, david@kernel.org, vbabka@kernel.org, rostedt@goodmis.org, hannes@cmpxchg.org, akpm@linux-foundation.org, ljs@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org, hughd@google.com, Alexander.Krabler@kuka.com
+Cc: liam@infradead.org, rppt@kernel.org, mhocko@suse.com, mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, surenb@google.com, brendan.jackman@linux.dev, ziy@nvidia.com, matthew.brost@intel.com, joshua.hahnjy@gmail.com, byungchul@sk.com, gourry@gourry.net, apopple@nvidia.com, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, riel@surriel.com, harry@kernel.org, lance.yang@linux.dev, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261216042430.3383748-1-chenwandun1@gmail.com>
+References: <20261216041725.3378564-1-chenwandun1@gmail.com>
+ <20261216042430.3383748-1-chenwandun1@gmail.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <D28F2AEA-B037-433B-9A2A-D189089805E0@linux.dev>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
- <0F796BAD-D4C2-4857-BCAE-B134D5E780BB@linux.dev>
- <4857F316-E9B3-406E-83AA-4A1155890D09@nvidia.com>
-To: Zi Yan <ziy@nvidia.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Stat-Signature: ewxgokdrafxbt1cwdkfxpga3xmzx5gb3
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Date: Thu, 17 Dec 2026 04:25:32 +0000
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 0014F180005
-X-HE-Tag: 1797480805-470540
-X-HE-Meta: U2FsdGVkX1+2cnXGH5dUUJ9QwkpY6rhhl+3BMP2AoFmaLNSIwuXdkD5ncnkvzt5r6C1fGIFzBtC8VddmTUmKFqJJIT7xEeJoi1b7427npFvJgeXyXh/OqDZLnfBv2vGyUW8PDZpvsJfGoIG2n087+uvCFeUZhWeksKyuZLR+cwNWScQAb8nIT+ybHEI/T+eX4Ed8+NJ5Hxq6f9OmKAvXWGU2sSOqO46SOIO1gNBo5MNTvjhX1N1cw78X+28JeUd0nHnBb6X90voNqrutsm3hQkqFNUAlVl5wxV/nXFVVaSCb+2wjPkr7oD5pzoddZlkGhlYZXCdIyDRwanfVBwRU7tONpyfA8mRkUdqYA5glFKRUk3NZgKCMd/jDHD/Kwk+mzw8GNfGovyDxrgK4iQ3qyIEFPFQb7n8st6TNKWMb9dyDe1vfY+JLoTrNWtoqe2d4waCiB5jV0QTKSwEZv3YKn+9P0LUJf/ucxNioc4Vag5oOaMWKaxfArl4kLGu1RKuRUT1x5RveSbfnOD6ea4N29U8vLSEU7xzLaG2Y1HfNlKV8MmzokxOc4w7a9zlCIa4Dj1v4hxSohFkqTbxde4+TAcQhZWqPMcCCOE5rWiaXk0cFXlxvmjkD1aMwtj3goQF5NLu6bmyVHhpeGmVTSH6Df6/sQwhmbVbAwpxy2kdBM6JCEvpGc99UaKQ67Evdwa7m3c9+gYNmZ/RICZLVWf+gca4grf4gMVegl5yuvZiKqAveBfxVznoT6P7K5HYPZmF/b3yZvW2+Ak5w7aqjvJXCiGjdXan+6ZvE1EqNIfxLBj9XLCY3h5pScBS2nyo0sUJv1UV9bQx/ay69+K25kWl2p0YNHfHuV1vS4FnGcpz0XXzcfGK+vnCl2mvUglLOBpAKHVMFFXVcB2jnwMSC8J/kCfH7fPGWmDRMrzgIzbuXIXhkkCd+UmNRAzGpAmUExNK+GCGGD5RrbpCfgDh6+ZL
- FGUUeK72
- K2n3nzPQoKNtlHaN0DEnE3Jq27cLOZlUZKRE/fd/SkaqnoT6pyP/dwO93+5vwoHDNz6xAYqjJPtAgsjujsllqiden+S6Dfyk8Y67kOiX7gFk4In4nzBbGoONi7up5wjv7g/YKkqrKMqC27pDLftz1WrlejgrxKEbBZ+MH4WGMy9y3P2aYi4fK3yy/nQrRYjs3Sbw5+q7wDAzfsUv5R2P4tJsnImKMjeoj0uUuTbe40en7aiEhFo4q7s6V3e6GLxpVch0bOm9CPARpBB6T/wb6fmO0A+alM3ZdD8WyEVYkSDZ0YYmlGHbolRpIHPhlwi6dQrQ+3W2kRS2e8TjqxjKK+EyTOinxfAGxmrekRD3nFQK8NcjiKPZ4bigK4fctL/YmrFhyu181GKcDwjsIf8p+6mhbo16Hw54hCvMec2emoCjhZYpX/1FlgYTlEsAwna0QoMw+S9LnzdYdetiJAGkuL2MP6t4CHydrzzdofskKNxJ1cqQECmpiv2avGXVR2y0NwH8MFCua3kxoDJzyWHr4gbjrsU8goP2c8yB3hFu4WwYMp+hKL2+0mXMLnNYtg/1GDYzDGOsyAnlq+yFMKXavWFhi60yvc6guXfZwGw9D3khw9ynJjB1afxKQtjLzXo0lOuUHDP90emwsy92nyvBrPuUXYU9mWAf2nfMYRzzOsGpLRzs=
+X-Stat-Signature: wb3nn9e3apxop64shmu36hryuw4gwe6r
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 9A6124000E
+X-HE-Tag: 1797481536-507188
+X-HE-Meta: U2FsdGVkX1+h6h50Nw/s/jSETzwBIDtdBI9QsMIvM76DwHLcsQbmGIzRwrjtrtqzEqVGtMe3TQRMdJ7q/cwUalnO4Ijaj6z8YRD0CP1ryvXh7uJnCI8e8qblsThvwLvt//5gLBIdG5tP0v6aiX5MI/g4wmIbPlXR54ib29JrmCOB1hqHcOUBGGAwCvLwZVg6rK25WJuXsOupnl7h139jFyB7nlkBPUtDJRJvxGI7wyfAj1nkeR2u50Hz2VdfjsbEznDfXze/89tjlDqKZfDIy8LF//wo+ZKPfnGfZ3PaT75p5jE/WahVD8ad/uiCPiBc5UKQ8/nuOAgZlF5PhVwXf6GQA1YYY/bW5e+HEy/Oa1Ph36P4vMyD6ruY1vOEGCNPD7W+XGSMhBJ6YcqfVl8geRNjJ6v/xFj+mFDQqVwttNKWphxz/8Uu8PSfXoybdOB7fiYTg9dqESuEOajS8jPILDz45BS4WIaf221GcmGMS9ZIPiDHL9gCjOtdAmR9O/13fR+h9uRPMg5EjrrPwV3DXLmtJ0PcXg+S1KPiehxopL+/QEIzvtTF/suqhv9Yj8HqelUGBSqQSsMZFByd/26VmYOVYJrL7NCBEzQRYNrGB4iKr8E3ZWFQ+gwVHaiJbLcvniA1Uz5J8J3+BgVkEOeVz+K33RcDfCTCx176hzd01l1Ho4VMT8TPg0XxFMVjpzO88p1OcXNOi0Hq1O1A3rvLiJWSLXac7Cl9doH8+4YdNdHYr4OEAPgzFH0Ax+YW5b6lar5bjLOAq5qxODV818bW6JUFBnEBMsItGA+Eb6MVaj1IM10mHUntwjvCcxp8suO600JTUGUGOD3QiAdlClkMvunJU922yujni8fRguoURXNYqLgjmDS7xTNsZVTROqdKtcWX9WISSaxQr2IUdje7HvoPUXYvW9LK+IHNAUcy1FH+5Ok4iNJXoEEp5lDX6XV3oMt7zhyMTriESbN7ZI9
+ e9Ib9LgJ
+ CCgEkDUKmXjXpDFf2Ceef+FNP5sWCuPALfmzOPSzM8L1kTzs8n/1+HDpPfoOwaIiT6ahtJb+l+ZNLXUbEMTYk0RCbhb45qGGTCtH6idI5W02yKS9dc+0c5e+n3fJiw23y1PCpg6oDN14nX0hJgZqZhK8AhiQuyuRKHUAkZ4UNf5N7tw1xcoxmFfrcvj6XVg3a6WO+EbJtVk3QDXV7qMkZSLFC9YpMzmLEArXqfeSHKus/cvsg/Mpzfn+wSn9uT96hPyZJd9Pmxrc+fCCDKv67V1/juyS6+gY4FY0ahVxYD8faRADwYDVikO1kRrz03SizsWG6Yt1MpCL2PxXVxVICHtI2UYGNQwyN/ZV2hNV+Y4P1nwApgkZW7iO1QQ7I/nJVVDrkW6wMy/Om16K6luPvwvfFlIE8BuzN+mF5XMb9MO3QPioim/JWVwejMVzIu6c3hgPL5NHvQCb9X9EFjo84+1zaPE66qD81p/tGm4aIMKTe8aW5FXBKo6xO0gisoTdojY7qr7uwTltAh0KEp8mAxbx5WrILBO2K6AJe1s5fEVUklWloEuIdusVhW9XhaGxygTvg5Iqh9AqorJY9y0Ncl8dKgE2k6D0Oj2o65zBgdRVVigWEaHCxvhYI25DBkK3UUOHzr0cSnmPQzmBoXB2SrIdQiYFH5ybmR0gq/wrV2UiRUywqi46+G8eZ/xUGN44FAMIY/WDBpvrRfm+rUVj3du/G37FJkG4bThoZjYC0RFHKnVDy6v8ihxFVndH5lbQJHUfrdBdaVm7l7zHts+BoXV0Bnz59/0j243QN8g5RXgT8JndgEQe/bxoHLg+40WWpSN5n/kq5C2lJugrheIvwVN09Hv4oMRT96Dt3fRn6dTzDMUfzkw7eLekmijvtNp5WBmeEKF80Kb2GWinhbwM6c7OMvgLpd8fXUoSGSSCVTH8u1RU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -181,119 +96,182 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [Medium] mm: compaction split still unmaps file/shmem large folios in
+  mlocked VMAs
+- [Medium] mm/migrate: try_split_folio() mlocked skip aborts
+  compact_zone() with -ENOMEM
+- [Medium] mm/rmap: try_to_migrate_one() fires mmu_notifier before
+  VMA_LOCKED_MASK check
+- [Medium] mm/migrate: VMA_LOCKED_MASK abort in try_to_migrate_one()
+  retries 10 times
+- [Medium] mm: try_to_migrate_one() mlock abort returns -EAGAIN instead
+  of -EBUSY
+- [Medium] mm: mlocked skip in try_split_folio() aborts compaction with
+  -ENOMEM
+- [Low] mm/rmap: stale try_to_migrate() comment and missing
+  VMA_LOCKED_MASK comment
+--
 
+commit 9dd728a0eda278e665f222cdd7c2669a617eb204
+Author: Wandun Chen <chenwandun@lixiang.com>
 
-> On Dec 17, 2026, at 12:03, Zi Yan <ziy@nvidia.com> wrote:
->=20
-> On 16 Dec 2026, at 22:20, Muchun Song wrote:
->=20
->>> On Dec 17, 2026, at 04:02, Zi Yan <ziy@nvidia.com> wrote:
->>>=20
->>> This series uses the PG_folio page flag (reserved by commit =
-b26c65bedbff4
->>=20
->> Hi Zi Yan,
->>=20
->> I'd like to understand the semantics of the PG_folio page flag, both
->> currently and in the future.
->>=20
->> Judging by its name, my impression is that it marks whether a page =
-(or
->> a contiguous memory block) is part of a folio. I understand that's =
-not
->> what it does today =E2=80=94 it seems more narrowly scoped. Is the =
-intent that
->> it will become a general "this page belongs to a folio" marker in the
->> future, or will it remain a specialized flag for a specific subset of
->> folios?
->=20
-> I want to clarify the definition of =E2=80=9Cfolio=E2=80=9D first. =
-folio was added by
-> willy to represent a chunk of memory managed as a whole (order-0 or
-> compound pages), but as willy converted more and more struct page,
-> we discovered that the initial definition of folio is too broad and
-> wanted to limit it to only rmappable memory, i.e., anonymous memory
-> and pagecache memory and give other kinds of folio different names.
-> More details can be found at: =
-https://kernelnewbies.org/MatthewWilcox/Memdescs.
->=20
-> To answer your question, PG_folio is going to identify rmappable =
-memory
-> only. For other types of pages, we are planning to have different
-> structs for them. For example, we already have struct slab and
-> struct ptdesc, where the former can be a compound page. There will be
-> more struct page types coming.
+mm/migrate: skip mlocked folios during compaction migration
 
-Thank you very much for sharing.
+This commit checks PG_mlocked during compaction isolation, migration setup,
+and folio splitting, and checks VMA_LOCKED_MASK under the page table lock in
+try_to_migrate_one() when compact_unevictable_allowed is 0.
 
->=20
->>=20
->>> "mm/page-flags: remove PG_private") to identify pages belonging to
->>> non-hugetlb rmappable folios, and stops calling into rmap for =
-user-mapped
->>> non-folio pages (e.g., driver buffers mapped via vm_insert*(),
->>> remap_vmalloc_range*(), or driver ->fault(), and vDSO).
->>>=20
->>> It is on top of mm-next-2026-12-16.
->>>=20
->>> It is almost the end of the year, but I would like to push this out, =
-so
->>> that people are aware of the fundamental changes in MM.
->>>=20
->>> Happy New Year! :)
->>>=20
->>> Background and design
->>> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->>>=20
->>> User-mapped driver/kernel pages have no anon_vma or page-cache =
-mapping for
->>> reverse-mapping walks; calling into rmap only maintains mapcount,
->>> NR_FILE_MAPPED, and per-folio mlock state while preventing enforcing
->>> rmappable-folio invariants in rmap (see the TODO in
->>> __folio_rmap_sanity_checks() in the base tree).
->>>=20
->>> For ordinary buddy-allocated folios, PG_folio is set at allocation =
-time in
->>> page_rmappable_folio() on every page of a non-hugetlb rmappable =
-folio
->>=20
->> This is really frustrating. HugeTLB is getting singled out for =
-special
->> treatment again. I haven't looked deeply into the code =
-implementation, so
->> I just wanted to ask: can't we really unify this?
->=20
-> It is the other way around. HugeTLB has its own code path in rmap =
-code,
-> that is why it does not get PG_folio. HugeTLB even does not have
-> PG_large_rmappable set in current code base, so a lot more effort will
-> be required to bring PG_folio, which can be seen as PG_rmappable for
-> any order, to hugetlb.
->=20
-> There were discussions on removing hugetlb special code and merging =
-hugetlb
-> into core-mm, but none got into real code changes. Adding PG_folio
+Link: https://lore.kernel.org/lkml/c372e68f-2bfc-45b6-a431-01bf55717247@gma=
+il.com/
 
-This is a wonderful vision.
+[ ... ]
 
-> to hugetlb in current code base would add more !folio_test_hugetlb()
-> checks in core-mm.
+> diff --git a/mm/migrate.c b/mm/migrate.c
+> index da41c092b19ae..3e5bf0ea88202 100644
+> --- a/mm/migrate.c
+> +++ b/mm/migrate.c
 
-Again, this is really frustrating.
+[ ... ]
 
->=20
-> Why do you want hugetlb to get PG_folio?
+> @@ -1643,7 +1649,11 @@ static inline int try_split_folio(struct folio *fo=
+lio, struct list_head *split_f
+> =20
+>  	if (!migrate_try_lock_folio(folio, mode))
+>  		return -EAGAIN;
+> -	rc =3D split_folio_to_list(folio, split_folios);
+> +
+> +	if (folio_test_mlocked(folio) && should_skip_mlocked())
+> +		rc =3D -EBUSY;
+> +	else
+> +		rc =3D split_folio_to_list(folio, split_folios);
+>  	folio_unlock(folio);
+>  	if (!rc)
+>  		list_move_tail(&folio->lru, split_folios);
 
-Just curious. Because as you said PG_folio is meant to rmappable memory, =
-but
-hugetlb is also rmappable.
+[Severity: Medium]
+Can splitting a large file-backed or shmem folio still unmap PTEs in an
+mlocked VMA when PG_mlocked is clear?
 
-Thanks.
+After a partial munlock() or when allow_mlock() skips setting PG_mlocked
+on a partially mapped large folio, try_split_folio() proceeds into
+split_folio_to_list() -> unmap_folio():
 
->=20
->=20
-> Best Regards,
-> Yan, Zi
+mm/huge_memory.c:unmap_folio() {
+	...
+	if (folio_test_anon(folio))
+		try_to_migrate(folio, ttu_flags);
+	else
+		try_to_unmap(folio, ttu_flags | TTU_IGNORE_MLOCK);
+	...
+}
 
+Because try_to_unmap_one() skips its VMA_LOCKED_MASK check when
+TTU_IGNORE_MLOCK is set and does not check should_skip_mlocked(), the
+folio is unmapped from the locked VMA, split, and left to demand-fault on
+subsequent RT accesses.
 
+[Severity: Medium]
+Does returning -EBUSY from try_split_folio() cause migrate_pages_batch()
+to abort the batch and exit compact_zone() with COMPACT_CONTENDED?
+
+When compaction_alloc_noprof() returns NULL because free lists lack a
+contiguous block of folio_order(folio), migrate_pages_batch() falls back
+to try_split_folio().  For MR_COMPACTION, any non-zero return falls
+through to rc_saved =3D -ENOMEM and breaks out of the batch, abandoning
+remaining non-mlocked folios and causing compact_zone() to return
+COMPACT_CONTENDED without updating pageblock skip hints or calling
+defer_compaction().
+
+The deferred-split call site in migrate_pages_batch() also ignores -EBUSY
+and falls through to get_new_folio(), either hitting the same -ENOMEM
+abort or allocating a destination folio that migrate_folio_unmap() then
+rejects.
+
+[Severity: Medium]
+Can a single partially-munlocked large anonymous folio near the start of a
+fragmented zone prevent whole-zone compaction from making progress?
+
+With PG_mlocked clear, isolate_migratepages_block() isolates the folio,
+and if compaction_alloc_noprof() only finds lower-order free pages before
+scanners meet, migrate_pages_batch() calls try_split_folio().
+try_to_migrate_one() aborts on VMA_LOCKED_MASK so split_folio_to_list()
+returns -EAGAIN, which migrate_pages_batch() turns into -ENOMEM;
+compact_zone() then aborts with COMPACT_CONTENDED before reaching the rest
+of the zone.  Skipping just the mlocked folio onto ret_folios and
+continuing would avoid stalling whole-zone compaction.
+
+> diff --git a/mm/rmap.c b/mm/rmap.c
+> index 93355f0768544..498f9764fe2a8 100644
+> --- a/mm/rmap.c
+> +++ b/mm/rmap.c
+
+[ ... ]
+
+> @@ -2524,6 +2525,12 @@ static bool try_to_migrate_one(struct folio *folio=
+, struct vm_area_struct *vma,
+>  	mmu_notifier_invalidate_range_start(&range);
+> =20
+>  	while (page_vma_mapped_walk(&pvmw)) {
+> +		if (skip_mlocked && vma_test_any_mask(vma, VMA_LOCKED_MASK)) {
+> +			ret =3D false;
+> +			page_vma_mapped_walk_done(&pvmw);
+> +			break;
+> +		}
+> +
+>  		/* PMD-mapped THP migration entry */
+>  		if (!pvmw.pte) {
+>  			__maybe_unused unsigned long pfn;
+
+[Severity: Medium]
+Does calling mmu_notifier_invalidate_range_start() before checking
+VMA_LOCKED_MASK zap secondary MMU page tables for already-locked VMAs?
+
+For KVM guests, kvm_mmu_notifier_invalidate_range_start() handles
+MMU_NOTIFY_CLEAR by unmapping SPTEs and flushing secondary TLBs during
+range_start even when try_to_migrate_one() aborts on the first iteration
+without touching host PTEs, causing secondary page-fault VMEXITs and RT
+latency stalls.  Checking skip_mlocked && vma_test_any_mask(vma,
+VMA_LOCKED_MASK) before mmu_notifier_invalidate_range_start() (while
+keeping the check under the page table lock) would avoid this for
+already-locked VMAs.
+
+[Severity: Medium]
+Does aborting here cause migrate_pages_batch() to retry the same locked
+folio up to NR_MAX_MIGRATE_PAGES_RETRY times?
+
+Because try_to_migrate() returns void, migrate_folio_unmap() sees
+folio_mapped(src) still true and falls through with its initial rc =3D
+-EAGAIN instead of -EBUSY.  On a partially-munlocked large folio where
+PG_mlocked stays clear, migrate_pages_batch() keeps dst allocated and
+repeats the rmap walk, secondary MMU invalidations, and migration-PTE
+churn in any unlocked sibling VMAs across all 10 retry passes.
+
+[Severity: Medium]
+Can the -EAGAIN retry loop from this abort repeatedly contend on the
+locked VMA's page table lock and delay other folios in the batch?
+
+On each failed pass, migrate_folio_undo_src() calls
+remove_migration_ptes() -> remove_migration_pte() with PVMW_SYNC, which
+unconditionally takes the locked VMA's page table lock a second time per
+pass, while other already-unmapped folios in the same batch remain locked
+with migration entries across the retry passes until migrate_folios_move()
+runs.  Propagating a permanent -EBUSY from try_to_migrate() would abort on
+the first pass.
+
+[Severity: Low]
+As reported by Lorenzo Stoakes on v2 [1], this VMA_LOCKED_MASK check under
+the page table lock still lacks a comment explaining why the earlier
+PG_mlocked checks are not sufficient (concurrent mlock_vma_pages_range()
+and partial munlock() on large folios).
+
+In addition, the comment in try_to_migrate() still states that migration
+always ignores mlock, which now contradicts try_to_migrate_one().
+
+[1] https://lore.kernel.org/r/ak-2VAwNNuCD98Jv@lucifer
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216041725.3378=
+564-1-chenwandun1@gmail.com?part=3D2
 
