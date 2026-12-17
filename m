@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1303A606A323
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 20:07:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4BD7E606A32F
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 20:07:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mY+SiyN+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yz8waYY6
 Received: by kanga.kvack.org (Postfix)
-	id 0FD206B05CA; Thu, 17 Dec 2026 15:07:36 -0500 (EST)
+	id 6EFFD6B05CD; Thu, 17 Dec 2026 15:07:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0D4BF6B05CD; Thu, 17 Dec 2026 15:07:36 -0500 (EST)
+	id 6A7376B05D0; Thu, 17 Dec 2026 15:07:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F2AEE6B05CF; Thu, 17 Dec 2026 15:07:35 -0500 (EST)
+	id 5654B6B05CD; Thu, 17 Dec 2026 15:07:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id C9BEF6B05CA
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:07:35 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 57A8C16042C
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 283B36B05CD
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:07:38 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 93829A7B7F
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 20:07:37 +0000 (UTC)
+X-FDA: 85554560154.13.806C550
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf15.hostedemail.com (Postfix) with ESMTP id D0923A001A
 	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 20:07:35 +0000 (UTC)
-X-FDA: 85554560070.26.14C70A5
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 9BE1620016
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 20:07:33 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mY+SiyN+;
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Yz8waYY6;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797538053;
-	b=qpOYctZLacOhr1INOulvTsIgGgMQ+MlYQW/JLX/7SX1xqYuz6GNQmm0XGk3ZPVx8NpzlY7
-	dGsLCEGm9MQ6F+ax13JtvahzI4mN+tOBnXjSEhRi5wW1k5BrHmfchPSoOwWBHuLHga8Jvx
-	1II1gJvHe792BfudBLPy9Umf0ppW0uQ=
+	t=1797538056;
+	b=YLENgyQ/Ma+7DTFw0hPuNGcxByh15X7Gts6IIhdkx60PlI4F8rLcIQhBBJvyIbAaNrvQSl
+	JdCXxL9P0DducurFZuLN6lZNS+PbbIRXpZBrMsP5rCSHuIkwytLeLtO8iYjCGjoEq51Ild
+	kLdFARRLnFkykKUqsJR2erD++XW0XSY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797538053;
+	s=arc-20220608; t=1797538056;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=UkbApr7zb6aCXk1EI9VWoi4BITAIHkspAcIA1RVReq8=;
-	b=3xh21v7V8BlSFOPN8fwK35H4b2MgJcO7Jin5Y8t2kagHrCW4PacGLxZxu2NKuC/30sv0GW
-	fE/xuW9Iz2ZHfhkpCj0+xlAOAs+69hhlDWf29H8RKe0PXWEVQNQ+oBrfa5GfqfEpkwgGRP
-	Gcm7YaLzzORyXvIC4WhPdVynN8UBGlk=
+	bh=f93Ahvu0YtwSLR8nmY6o0dzGY81lvWqo6bfuuO6yhV8=;
+	b=u5hDzstiXZbb5YOpj/pwY9kgxU7gGr/4Eea/FLaWANaeGV4takAlo15+MyBLvWW1/qDRHI
+	tRQHdxMM7UbojIUFsoYQGcUPo0AeYtIdYR3XlACckPFG5cO8xKDPYV0Sgmkybw6kQMnZ9W
+	RkWw+gp4jOtL5fPEU8x7/sAL9QLcK/E=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mY+SiyN+;
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Yz8waYY6;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CE1B9605C4;
+	by sea.source.kernel.org (Postfix) with ESMTP id 0C08143D97;
+	Thu, 17 Dec 2026 20:07:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 086851F000D9;
 	Thu, 17 Dec 2026 20:07:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 209861F000D9;
-	Thu, 17 Dec 2026 20:07:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538052;
-	bh=UkbApr7zb6aCXk1EI9VWoi4BITAIHkspAcIA1RVReq8=;
+	s=k20260515; t=1797538054;
+	bh=f93Ahvu0YtwSLR8nmY6o0dzGY81lvWqo6bfuuO6yhV8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mY+SiyN+LC/WXUGWoe10MF7f91mf+SSnPHfx6jnjWGp0pneVjiYB5ZfCPmJFhoQd9
-	 cpSu3hyArcZxVqXqolTUzBSgb8D0aQ3jbZbLyxcnih0QmdUTQka4wpElxP64ncOM9v
-	 /lnmX17r9AB/rx7FF9/RobOzDKFjxFiPNqdBePKs5jTwzDdd27oeBRTNJWsKpelp17
-	 250hQ+8Ynsdj10Qk0PoCSjfs7FqzGAsv+nCTZVHdE1xIXGlfCVF6/3/qyCk61/cfGI
-	 mBf7b7KrWj6aKcP01eAvamJvPJVr+8cZjUA4wXvV67W/diGw7ZznEIaViy/YGHXfjt
-	 kark0oeV0nspg==
-Message-ID: <sashiko-outbox-276117@kernel.org>
+	b=Yz8waYY6yVFAnSf4CFX9ZgmWDPtfOBykMgP1rFgbK7MMqkabnIwDIKvdyqdT3/j+I
+	 AspE211jdGgbdLq5VjfdW/ujUnQwMoqGIT98ZpVQgPCtSi7u5ILYjLyj8P5sz5bG3Y
+	 ukoftH6pLhZR5XFNo1fzhRnVjyqD7KmoJfJM7r2V/2w5CW0LcuPiRwFf9FckoFvCHS
+	 ZlNsoHkJ9vRxtLUhmxnp1h4jS6kquIFOWskOqBBmTc+iOHVaM5G0VH2Q09lw7aHhqp
+	 GK+S2eM2zyj+tYzcsRq09F3U6P+MDlXrxibHirKhhOEsdXJxC7EYEL7f7cBuQANnQl
+	 5yjCNM2KutGRg==
+Message-ID: <sashiko-outbox-276120@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH for 7.6 05/26] mm/memfd_luo: mark restored memfd folio
- rmappable
+Subject: Re: [PATCH for 7.6 08/26] btrfs: use btrfs_alloc_folio_array() for
+ folio allocation
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Zi Yan" <ziy@nvidia.com>, "Andrew Morton" <akpm@linux-foundation.org>
 Cc: "David Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
@@ -82,28 +82,28 @@ Cc: "David Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, 
  Brost" <matthew.brost@intel.com>, "Nico Pache" <nico.pache@linux.dev>, "Pedro
  Falcato" <pfalcato@suse.de>, "Rakie Kim" <rakie.kim@sk.com>, "Rik van Riel" <riel@surriel.com>, "Ryan
  Roberts" <ryan.roberts@arm.com>, "Usama Arif" <usama.arif@linux.dev>, "Ying
- Huang" <ying.huang@linux.alibaba.com>, linux-mm@kvack.org, kexec@lists.infradead.org, dri-devel@lists.freedesktop.org, kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org, linux-cxl@vger.kernel.org, nvdimm@lists.linux.dev, "Pratyush
- Yadav" <pratyush@kernel.org>, "Pasha Tatashin" <tatashin@kernel.org>, dsterba@suse.cz
-In-Reply-To: <20261216-add_pg_folio-v1-5-ee31b3b253a3@nvidia.com>
+ Huang" <ying.huang@linux.alibaba.com>, linux-mm@kvack.org, kexec@lists.infradead.org, dri-devel@lists.freedesktop.org, kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org, linux-cxl@vger.kernel.org, nvdimm@lists.linux.dev, "David
+ Sterba" <dsterba@suse.com>, "Chris Mason" <mason@kernel.org>, dsterba@suse.cz
+In-Reply-To: <20261216-add_pg_folio-v1-8-ee31b3b253a3@nvidia.com>
 References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
- <20261216-add_pg_folio-v1-5-ee31b3b253a3@nvidia.com>
+ <20261216-add_pg_folio-v1-8-ee31b3b253a3@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 20:07:29 +0000
-X-Stat-Signature: 3mi7hkkwkt9jhmfkores8udgss5bbp3d
+Date: Thu, 17 Dec 2026 20:07:32 +0000
+X-Rspamd-Queue-Id: D0923A001A
+X-Stat-Signature: 7w4aoenzwqzwxrbz44tewgc634586y3u
+X-Rspam-User:
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: 9BE1620016
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797538053-572192
-X-HE-Meta: U2FsdGVkX19JTPU95WzuySFZHUiYIHcjClTcqLX7lw66xFTAAtd1yKb16POpdzS3HAZuTZ8xC/dSzSii2V4yuBOQdEpwr5gg3C5b6bnzbb0TsrkSaHlbokmVqmVdmZz2Lsr/EPLj8MHUxPtfGQm2ziPYGDuq5OFu7CBrWFrZ13L5O8rq73qsnN6iIK0nUTX2XHMwFJO5yeRDrQIXr3wubV06vCkjmSoUYCcuj6NNBD78cfg7HR7/adDCd75XIwfpc8sXU83nkARhPgXFenlH6SSWb6y3OADHvQINxAQSGDvZQmD8mNYYscHuYnLoypdpRt59g9HrAdJCGE9tlC7mnSqfc3WVIDHdyEnxERdT2QDYKzEwfXPEZAMg/Vrs96o7peGbybQfY6Kqh36pW7dL6qMSGBNty5uyC/RcGYbFxezxHn1wkD+cuqw/qYK5lnyQwURzGaOLG1i1d+suNYQ8rj7/a2ANe47l9o/dx11eFO77V+glOTmQe9yfddEtRyneOkDR1ZHsWBHZZ3xw43MoEQv2L1S0db87s9XwTLLhCefQer7Pi9BIsBmRZjP5lhTVxzsU//AyS53zEHMIC6A0VJvK0m4/wht/tHOQ/m5aVPkt4Wszi5rtVh1xz+MlsdKqwUy4YIzePHv2m4Pg/8bzCKniexa5q4ZkTfGf6/YZYM75D9RClOnCazeUkhrq6vhQkcum3NdSi4B8i/Vst/1otyMC5iOqP8JBFXlsrvzNvC3vb6Amlf0W14dfWizYcZuXtuQwm+GSd48tr9sDSIj/8OM9eezj+twboIt7SkJvWad97K/5z4vm/AJPESzQEUdBYxOLz1JysDLFQ+qV0ym2fkYOb9wbc8bL38eYxHiPMtGDIxD//ddV7vVM15bv93/+5OzETsTiEEvX7Qbn/rjEBMfS5glMBvLvjDpwoi/TsRGaU5reEcoCd0G5pvy2QCJ3agBMf3Mx/QobkVXY3Gu
- WI9IIjK3
- ZmxoI6NDR8tQiQXDFD8peISbXH1Vu5nwak7CyOHEd7g+D5XOMXLRU1cMsLWvSGGJqu3LkoBevr0dyWdgzJlSMvX4bqJyls4J6ujq6K/N4AnLWPSLC8/JGqxqVNDcZr5PYxD+pz96bNRvFDtFSgoAZ/XBA0GjanwbCnOZPDrZ9JBMBpuATLbX26fXYvIzG2obpa4b2ZMQWMKboMiUfSkbp26W34eCtT5DqtkGGqqjvQh8uwAHBjDgc8KadfrnAIT3Ee74rDek8RZse+ohShgKS/4WXaXvNfZ+HaqV48yskkU06ybvOSnbb3QbUvcIoLm9UfnVPfvG2UhM0VH8SUSgQcqzqhu9TfKKMJDo+bN13kYJiKoKVSf5GiA4wgdq1fCkWRJ7Iu3QHArnuEMHkb3hJhaWF9vnNE2vcU1PD66JLfHB1IUGb9RACBu+MP+nyOj9/EbWRjIVjJ46ckxvvv/fy5XM/jpNYeKmSCC8Dxqf2MP/DRYh+7JwSOJeNZ+oyoT8Q2V5TE63sAADs+gZh4MOQsUSNLmOSlCZIf+BKKEb6p6QQLB6pk0jeyYdmU78Ssn8DrGJTPtE8I/dOMm5bzos9r1cvOSFVYciQ+mzHTsvsdeJYNjZNFucwcsBeJoHCVZPOr0nLobWFMiY8yh75T7aUClWIyCPlbityGKTPo9JrruAEQXFExFd2sl3mOEuHJKEPJ4BMEl7z/1ZvyrQ9CCUQQV5Ib2c1e9gSrLv+5pfBICvNXtdNofnXQPovIH3pYDY4sJ8b3R0Vif3Jbc5DH7sJTHUPGrEv/j70PDOb+mk5bjP4jy+IWMgqmlSbbIgCftLw60X7otzd0yOlaEqL0tvlVPwaKwy/m6qw9NKnPFRv5TgVrjqrBZqnYlDP/rkOI60kfqv8iitpMa5X2xM1C7G0DApNhvIJZYhX5bzRZVp2K8YrRQhr5Cv1wdr8Mg==
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797538055-968511
+X-HE-Meta: U2FsdGVkX1/i6WW0ElOnZGdSxMKlgB2a6jrkU6UAY+FNcWTxFvJOyoIDKWmykBplU8TPG1VvqG1/s9lncEg8VIvSomMtRkjdUKUAFgsZMAG0YwbIM5gVB2VWvR/kCe8TvL0jiwJ8fkQfw8jdID7cfngyr2vV93tkfQq/UvAUFP6PLw9STs+4KdqjPqnZNBdEuu02zg7fV7R29zlvGCH3/is7DgEnTDcnjZrFWPyVR9jJFdxp1eH+dYl4TPJbCogzERcaThkDBJfUYW7bi4xfE0ZGWsDhAeEBrVYZtTh49AcvRKIoh38xfkX6J59ySiWJz87Z+FREPE09KwQAJZsoyfTz1/DyLnQi3WKHd0NI1ZZunw98fCyl9rvsSscNq/zz+8mKHhBIgJe5TRO6s7PHypZqIEmpI/62rs7F5v+yJ8r9hBwhMjQ0aOqX39WwjQkVHhfbL8wpE7Rkc+tM5q4A17xoh698c0VeoDAErtgvSiHnhbsDGp1FXnSrPCJRM7GzsisW+lsmVL5LZK0v4QvP2XnfZrComHnMDV/OkigwyTnmkJhF/LwKW7eAulcxQxRRJlJWVCcazqhv6o3etn5bKO8FkEZsdDDTHZKCnytgXwd3mCk6evkQx1Wim840HhsBPODt1i0s/xYDA5jIkafR6U6BC6f15Q6xhCSX9jQnrhkxFLj/HmlU10kXcZBSduUJ2kZ9ss3ZOr6Ce2dfOpUAwqdSVixyhnFVNFiXVhGcnN2w6f+eKaUIAIWDWS8iZDifa7XspVw9SG0asH+48qF240rGIlPVAEQQdMAuk7cZr0yaKdZwlksgaZOB14zs72c1KONeDXOFVmKM9ZV2XN1kM8jkuye+SpCNMHCKjUTy297fWWgp+kiFEqkfoOTCXmaZlRIcPL7AlqOJOwjy7mPDFVlITlG4B7mXoBLNL8uq5BSjEO1tLoIhtTNrfZr3krnEOtfkLavk988hRwghqDn
+ lSsg/pSQ
+ 8ejqvPzIkeWTq3Y218SJMobqgvdha33XAoGG1ol+Ul7qi5S10WvNBPgdqdJPPjzDyBcIkbuLeqUkbI/bDyddRaggYmijJngIRNZVlZTddggBTDLlgyKPggEht8b2JOIo7j6TdEs+EdHwZ6Q5ijHgdIFs8a/1Iqb8RQkgD+fm5ITpPnweoOahAcYcUwZoH9Svoq6MghQCccA24IN3qF7YCv5ZVqxhamAceAbqPHm6Jgc3iZuSr4saR3UVrQkG34xy0x2rZ2nyGvP58Wbfhb5NRqsDYm0kXip3EDnSRXHbcOpKteMb7cfbMd8nDeRCsYKVOWJGJ8WJKzCFmIK9GtvkB+jVrElrkGh5ZDOMbqI5W2c4JEsnJqWfHt0vEJcKUr78HTmIzlwqjcffOuUBhKikZYp/ReBUwli521U+gcUOppmeGpuXNZ4cMrDSoEN5ahK37idPN8xtVfTw3z0ilmvMv96+pru8jGi011A40gVw8dt4BoMv4hdS+jBfBqO09235850Udr5AhsT8El1ChJJgRVeNAelYlC0ssCLRSzA9EpMQ68RYiVGI1dujqBj+jaOaL3Pmi102p4aroPNKZnQ5y5nqc6iwhoryjNF+FWU28etZ5JVcvGDr235XQot4HhwpFczkOr4XAe2KWJyytu/JKrbj+kZPSrrTs73IpNJ/zPHVhJPPHNqfh3IZKJY3p7r1YQEpCnwFXH4cpy3QlKc4ev6RMJHybfhgF0DNC64nL9xu5LqFScH2ldNrRv5UDoe5uhkusAaYK1Veexkut3dGswtbV7m1MaDK6VqsWj+MnYAA9JgtvnA5zbBtXPE3jXi8S27QEE+nPvP183p55ibwmrRccMrsgzABWvsV2Va4yaNNppxjHXoMFCJXsmCPZmy5vzxV9vkU5mZFWU81/LsU4uWxJe5vYFvclSEy8vqvj+gD0N3Ru6OaDrSpIqg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,57 +112,74 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm/memfd_luo: call page_rmappable_folio() on unfrozen folio
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] btrfs: alloc_eb_folio_array() drops bulk allocation and
+  changes NUMA policy
+- [Low] btrfs: redundant stack folio_array and copy loop in
+  alloc_eb_folio_array()
 --
 
-commit cd077d435727e4964839ee786fded0cbf4cc16f6
+commit 29c0f887eb8b0ebe6d5a3267496a845fe85746c5
 Author: Zi Yan <ziy@nvidia.com>
 
-mm/memfd_luo: mark restored memfd folio rmappable
+btrfs: use btrfs_alloc_folio_array() for folio allocation
 
-This commit calls page_rmappable_folio() on folios restored by
-kho_restore_folio() in memfd_luo_retrieve_folios() before inserting them in=
-to
-the shmem page cache.
+This commit changes alloc_eb_folio_array() to allocate order-0 folios
+directly via btrfs_alloc_folio_array() instead of calling
+btrfs_alloc_page_array() and converting pages with page_folio().
 
-> diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
-> index 6b68220275ebe..52051dfb5d53e 100644
-> --- a/mm/memfd_luo.c
-> +++ b/mm/memfd_luo.c
-> @@ -441,6 +441,7 @@ static int memfd_luo_retrieve_folios(struct file *fil=
-e,
->  			err =3D -EIO;
->  			goto put_folios;
->  		}
-> +		folio =3D page_rmappable_folio(&folio->page);
+> diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
+> index b2739838c6462..8b88164c6b48e 100644
+> --- a/fs/btrfs/extent_io.c
+> +++ b/fs/btrfs/extent_io.c
+> @@ -708,16 +708,16 @@ int btrfs_alloc_page_array(unsigned int nr_pages, s=
+truct page **page_array, gfp_
+>   */
+>  static int alloc_eb_folio_array(struct extent_buffer *eb, gfp_t gfp)
+>  {
+> -	struct page *page_array[INLINE_EXTENT_BUFFER_PAGES] =3D { 0 };
+> +	struct folio *folio_array[INLINE_EXTENT_BUFFER_PAGES] =3D { 0 };
+>  	int num_pages =3D num_extent_pages(eb);
+>  	int ret;
+> =20
+> -	ret =3D btrfs_alloc_page_array(num_pages, page_array, gfp);
+> +	ret =3D btrfs_alloc_folio_array(num_pages, 0, folio_array, gfp);
 
 [Severity: Medium]
-Can a concurrent PFN walker observe this folio before page_rmappable_folio()
-finishes setting it up?
+Does switching to btrfs_alloc_folio_array() regress metadata allocation by
+dropping bulk allocation?
 
-kho_restore_folio() calls kho_init_folio(), which sets the head page refcou=
-nt
-to 1 with relaxed set_page_count(page, 1).  Calling page_rmappable_folio()
-afterwards leaves the folio unfrozen without a release barrier, breaking the
-contract from commit "mm: mark folios rmappable before unfreezing them":
+btrfs_alloc_page_array() uses alloc_pages_bulk() to grab all order-0 pages
+under one PCP lock on numa_mem_id().  btrfs_alloc_folio_array() loops over
+folio_alloc() per page, repeating mempolicy lookup, watermark checks, and
+PCP locking on every uncached multi-page extent buffer.
 
-CPU0                                 CPU1
-memfd_luo_retrieve_folios()
-  kho_restore_folio()
-    kho_init_folio()
-      set_page_count(page, 1)
-                                     __damon_get_folio()
-                                       folio_try_get()  <-- missing flags
-  page_rmappable_folio(&folio->page)
+Because folio_alloc() also honors current->mempolicy per page,
+MPOL_INTERLEAVE scatters an extent buffer's pages across NUMA nodes.  That
+forces page_contig to false in alloc_extent_buffer(), leaving eb->addr
+NULL and disabling the contiguous access fast paths.
 
-A speculative PFN walker such as __damon_get_folio() can acquire a reference
-before PG_large_rmappable (and later PG_folio across subpages) is published.
-Keeping the folio frozen until page_rmappable_folio_unfreeze() runs would
-close this window.
+Neither change is mentioned in the commit message; preserving bulk
+allocation would require a bulk folio allocator.
+
+>  	if (ret < 0)
+>  		return ret;
+> =20
+>  	for (int i =3D 0; i < num_pages; i++)
+> -		eb->folios[i] =3D page_folio(page_array[i]);
+> +		eb->folios[i] =3D folio_array[i];
+
+[Severity: Low]
+Can folio_array and this copy loop be dropped by passing eb->folios
+directly to btrfs_alloc_folio_array()?
+
+All callers allocate eb with kmem_cache_zalloc(), so eb->folios is already
+zeroed, and btrfs_alloc_folio_array() resets entries to NULL on failure.
+Passing eb->folios directly avoids 128 bytes of stack usage on 64-bit
+4 KiB-page systems and the redundant copy loop.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-add_pg_fol=
-io-v1-0-ee31b3b253a3@nvidia.com?part=3D5
+io-v1-0-ee31b3b253a3@nvidia.com?part=3D8
 
