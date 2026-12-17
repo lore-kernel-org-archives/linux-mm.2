@@ -1,131 +1,178 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8F0A606A332
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 14:43:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1D53D606A333
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 14:51:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LArpFGPY
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XAXBJTNw
 Received: by kanga.kvack.org (Postfix)
-	id D67D26B05B3; Thu, 17 Dec 2026 09:43:08 -0500 (EST)
+	id 2CC706B00EF; Thu, 17 Dec 2026 09:51:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CF16F6B05B8; Thu, 17 Dec 2026 09:43:08 -0500 (EST)
+	id 27C7D6B05B1; Thu, 17 Dec 2026 09:51:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BD0916B05B9; Thu, 17 Dec 2026 09:43:08 -0500 (EST)
+	id 144E56B05B2; Thu, 17 Dec 2026 09:51:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 0CC106B05B3
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 09:43:08 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 8E15C80302
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 14:43:07 +0000 (UTC)
-X-FDA: 85553742414.08.59A0BD0
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 96EF9140021
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 14:43:05 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=LArpFGPY;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf09.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.214.177 as permitted sender) smtp.mailfrom=ryncsn@gmail.com
+	by kanga.kvack.org (Postfix) with ESMTP id D0DA66B00EF
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 09:51:25 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 64851140238
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 14:51:25 +0000 (UTC)
+X-FDA: 85553763330.17.AE06885
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 976A31C000F
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 14:51:22 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=XAXBJTNw;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf18.hostedemail.com: domain of dave.hansen@intel.com designates 192.198.163.10 as permitted sender) smtp.mailfrom=dave.hansen@intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797518585;
-	b=M/xd1x3UwyWY0AYlUqpS2CjJxWt67BGZ+dsv375A977AE57K7MMDofTog+bcKLUV6jJ1il
-	s7tRhusVzoVaIKx7SGp5yPlB3gkpiA9R9cuzgrc89NsP0M9MSeHrwjjQH4l91N4TiW03WR
-	7UEMYZuAY1t2MiOTo+l1TyqcqhxSAIc=
+	t=1797519083;
+	b=ujaTbrebsDTDBaBbLQErwJcnlrdR1rzy3heObchV0imgoRhkBNHz9tUym8iYRn76A5P+5T
+	3uGl5T/sP0G6kygGwp+DeCRLqPGCuDIlYmbmnHmwcpq/qYgA4tVfjqr5fsWeCS2uB08XaV
+	lp+t7q/9V//I1q7Y1S9WDdG0i4a/fgQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797518585;
+	s=arc-20220608; t=1797519083;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Ubkx3ZUWMc/v33H2ENWj7ldEKNlYdv3qWI8doWLOA/w=;
-	b=Fedn2BCrpeUvbJ9W8wBC5faBnVPO7z0hKr434SQ3JpFAzqsD2cdZgWPTPjy3zDc+hPFUEk
-	3Hx3od2Uy3kDSMk3lB9MZssxSb4xjIdEIZj+JaQq0Lv3PurSbKlsulc/LBPBXLzfJFPKy/
-	K6qIwtirm6ToNLbX/JWWnkFLgGWD5vo=
+	bh=NLyJDCrQWzj35Ic2yB54sQstlDsy6pZPdqsdTQT07Lc=;
+	b=qVyN9Gzf9Pi+AWMsy9s8Qz99MXdM32+GYNV0x7l+Z8U8ex4+BXnUlI/FsJw8+JRgF2x7wK
+	63w5i1VlNbF9O6aG4Ua9f8klljMhTTTZW2LBwjv558nCr9EV2r10iEUvTSt2bwK8j1CdJ9
+	obrURSABLO6oTF7fiAxgRPzZqGdCwSs=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=LArpFGPY;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf09.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.214.177 as permitted sender) smtp.mailfrom=ryncsn@gmail.com
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f06ff94acfso5030115ad.0
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 06:43:05 -0800 (PST)
+	imf18.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=XAXBJTNw;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf18.hostedemail.com: domain of dave.hansen@intel.com designates 192.198.163.10 as permitted sender) smtp.mailfrom=dave.hansen@intel.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797518584; x=1798123384; darn=kvack.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ubkx3ZUWMc/v33H2ENWj7ldEKNlYdv3qWI8doWLOA/w=;
-        b=LArpFGPYwlnb4U2HoHJuQGb/fkBrx/2Imd4zBP9vDa630JPt23qXEOPDPrxhkRTZKt
-         tyR+F2J0wFjPpBf7ykqd3Zt7159Ol43YdDzYrfC2atTDIA0rr/r9EU26+dFsrmzwmua/
-         eK6kfvxcpvfAKVd0zyonCquFjl/AW1yVuBavmr68F9+kg0BAsfGFuKifrhXD1hqv+zQs
-         2volV/zjhmAa7SZ1d8PYGegh0ZccZ0OM/KpepRT8/Ss0hvjU90HX9OTo2Fif8BO/R7El
-         FunuftkNRPeQs/mf/x0+Na51VadFYFVosiya0mBFm93HTVXhIqmMGy1maJ6hfiheH9OX
-         4RhA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797518584; x=1798123384;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Ubkx3ZUWMc/v33H2ENWj7ldEKNlYdv3qWI8doWLOA/w=;
-        b=kiH6sbkBiwb1YBMD4rjFwEuKVxcE9+rQ6CNs/DLcgN9hPFOzqjeiaR7hRwDHPlTO45
-         E2Jn+LTzUD1+iMI9N8eky17z3qupeMkU/ntEC+HN74GVKjEx2wjeb2DxN+87yytA0Y/p
-         RJ84qJ8ct+BI//UM2Uj6ASWC87W46P8KFzcBk2XU3Apo55f7+3ySoGUvMWO4B2AMjoYN
-         IPEkr1rR9o6hIX/Fguw2sGqVhuyPH2R6Lczj2Yzz6qVFh41dS+z9p8F3GBsx4ImwCwMW
-         fDsdHZUA5B5kJPv+M9HL4DsZI/7R/qzc8wcq3QMPqG0QQr3T0unj5UPibW0IZm+Gq+4G
-         W3MA==
-X-Forwarded-Encrypted: i=1; AL+hErHCPK9tO9+vdVYELZLJuwEvamVaiGN17Zpl3HzrqI+8JVmXjmmQP7sslpbb6RopJaSbCDXDehh+Lg==@kvack.org
-X-Gm-Message-State: AB4q+uES8I+DKY2F7dZfkLUfJUtk0TCFHWQOeVp2epvcEp0MJuTD3Mzz
-	Hn7VoYP/Iu4m4kxPW//N6906EuF41g+Z9LhWnN4apG0p/5bzylQmKgIx
-X-Gm-Gg: AZFdTZdX9wYCCAFSBBQSTn6eJTuDw1jwQvJ6z/7syJz1Y948Cjey+EsG9D/HmPAkVRQ
-	YBSIttm+9DQAIsHtpqukHJwkMsrbGbtddCBTIvI0PDjkRH82QoLTm4c8p4f4bSSiTG6NAOD385z
-	JGtPfjTA46eEjRbK4lwTzhydLR6ruoeTqnp+SPyytwrNpkoQO1QpvTqeUOpAUeB7g6Q0K/VmYV/
-	LerPwvF8YRL3yrKHgPQiTx1gJhWizO3WehrKTFBwgqVPl1bB+YqyQb430eiJbbDwbJcR1HZBeN4
-	xLkEtZ6Od47XupKiYoZZLnevvkSME0b9e8DmuI8mJCJ2SC3EFJKMK3uff5UIBtwK3cckuZYZwjx
-	MjQ4dzaubZwWNKRXg3mau1cLePcyNp5QXWIwRPXtlqpioTCw5jJawBCJkbTP6YHs4ijpXRT3NtJ
-	jW82eQFkpH6ndexVIkE1FEao2mQ6xkQgHjdz8hh0TujZKXoEeHe4cyfQfs/8It+FxIPd7Z8HQyO
-	PfxJQRyoqa7J8EMUCiumyOS6rMYNTitcUTcfkow2mfM7iwJVMrv3pdNDSpCFYLgmULWjgWR05mi
-	3M6wywRmbDvXqXlFQRHmf7gIir0eES4nI/qJMwS7r/59lgWN2cbBJfIg6WHp0jOxalCNZZ43sBv
-	blqR1I3RHpR45RalXu8yYMC8iP7AWHLZyCOIf
-X-Received: by 2002:a17:903:2389:b0:2f0:7254:f400 with SMTP id d9443c01a7336-2f548ede82emr19319945ad.67.1797518584295;
-        Thu, 17 Dec 2026 06:43:04 -0800 (PST)
-Received: from KASONG-MC4 ([101.32.222.185])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a6e197sm75342975ad.37.2026.12.17.06.42.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 06:43:02 -0800 (PST)
-Date: Thu, 17 Dec 2026 22:42:54 +0800
-From: Kairui Song <ryncsn@gmail.com>
-To: Barry Song <baohua@kernel.org>, Ridong Chen <ridong.chen@linux.dev>
-Cc: Zicheng Wang <wangzicheng@honor.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Ji Zhang <zhangji1@honor.com>, Tao Wang <tao.wangtao@honor.com>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Hugh Dickins <hughd@google.com>, linux-mm@kvack.org
-Subject: Re: [PATCH] mm/mglru: guard the raw PG_referenced helpers
-Message-ID: <ayPAIgHwz5mZ7zEY@KASONG-MC4>
-References: <20261215094233.2328761-1-wangzicheng@honor.com>
- <CAGsJ_4x=+Aas6Q0wv_QCZbtnJD0xDKMwcCvB+_TPsxFAOLk+yA@mail.gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797519083; x=1829055083;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=NLyJDCrQWzj35Ic2yB54sQstlDsy6pZPdqsdTQT07Lc=;
+  b=XAXBJTNwGCbBkIUMEC6m0UyiuNX92L7q0B9W9/3t77I47acTlHl17krA
+   zG/mA42iM8Ex/lhzL0+k6XWd1sbVVkgASPApIRGC9qtR2qqnKVC1OVqXH
+   hDjAY8OV6r7Cap9ffKGOolLDYWxZ72s/GYkp8IAx6Tct9yYRO5ROYaiXs
+   hbylGdedcgLDcpzk/Gx3VsAu4b2x8uFikS0QcQGBLp5hh39jXoOmajj5T
+   6lBDPxJjwlYIinlZgpezvdi7xNqVSdoqfKdog7GbzxXp8Yp3amINodDkB
+   3spL3pBsCK4RlqB2kxZfh5PptPk/MdMiQpJEr3dvty12Ryow65SSmt9vW
+   g==;
+X-CSE-ConnectionGUID: 76eDqKrWSfK1Tu2J2LaLWA==
+X-CSE-MsgGUID: yDv5ez7tRc+u+yhaeEbDZg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6532162"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6532162"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 06:51:21 -0800
+X-CSE-ConnectionGUID: EgsYphWMRPG2t8pBM5nfUQ==
+X-CSE-MsgGUID: ICZa4hJNTvyuX9lpNGBgLg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17549546"
+Received: from iherna2-mobl4.amr.corp.intel.com (HELO [10.125.110.135]) ([10.125.110.135])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 06:51:20 -0800
+Message-ID: <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
+Date: Thu, 17 Dec 2026 06:51:12 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAGsJ_4x=+Aas6Q0wv_QCZbtnJD0xDKMwcCvB+_TPsxFAOLk+yA@mail.gmail.com>
-X-Stat-Signature: 7e53i51sfqrruzee9dbjts1gpkir85wn
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+To: Borislav Petkov <bp@alien8.de>, "Aneesh Kumar K.V"
+ <aneesh.kumar@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+ Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
+ Andrew Morton <akpm@linux-foundation.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: cnykdw8wwc87eukzy4hahgna475yp1eo
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 96EF9140021
+X-Rspamd-Queue-Id: 976A31C000F
 X-Rspamd-Server: rspam07
-X-HE-Tag: 1797518585-230111
-X-HE-Meta: U2FsdGVkX18TrzZSivgPjhyihGC8wPax8CoMQ0ZkNoQJ7Qg9/w9W+vCcqgWtLGXA24z+ELT+7TSFzfxcSf7I1n4ugXLBSxzrwJaHonuup4bT+gH2ET8A088yLaHMGlEpvbkyn10mnXEsNZuSOKC+75wPolFKL0zyka5k30fu3e7io4cSb27E56HYsKITaha2dCiqcrlTh5K1ODBVoehbdVtoZAsT+iMIorZdmsqC3brIKqxCFjUJN3h7Ujr/ShNTs3/VN6AANKtFFrmvwPY7Zc46inTC8K0rycn207G2e31ibvRx5CHaVwInQdx89uu+npRz/ADo1fV5ut1bNg/sp4g/toT56gSLttUmCmTieUdyO8YOQ5Nrqowx9KUqda6gelGX6ZY1h7nZopeET1S79R7H84aQnGCqICFDbAOFZBSYEwRVr5G1u35ojXrkKgs/6Q8MhXcI8G0sS+102+bNHHO4MoPq1VFmeSEAVTXvYmqENPW2eubPnhOK4OJwb34WjC3qoQ/ewFxvuEV7LCXACIy+PyoPCeRUwWRXw2UAtBUGTSRlM9Gebgl2IdFKylVv2rs2uYDhn+7eQSGHaTRcpAjK5lvAUxO3moPdJHZiuU0wcQ9QxUv2+MQ0pbSzPr3FJQtyYtVFid+meVhVetjUkQL3G6TIWzgzHoAeR/fNBmqh68O39JdD92MI1+W7l9cjkGneyoamoZc9QbNmOcIyJtDEGoUhq/RxDpo0twi1QC+OwqrexKqaJCRl376F7VeWpoKYqu10hl/jxFt3buIOwocuKwPlQKxLEzAdrGxSvh1J7h2Qr6SpYH6RsT9joZ8LCZ69iZwQAHEyhi/Trf+xFOCQLgYrUEGP+ywDBvVpkKSBFYKz2yK5a7dhHoI/wbAtrQRP8nKB31bLI83cDz5x7m2gkG1/qvmYFyW80HadwiA3VipIyfT+wPD6sMCuhe2Oov4yo/aIxkpvgKry4on
- yztb3KXa
- val324oADSlNIV3KyvPaUQVRtaYqD73Dqz5VTrQoL5JoR4gNeaQrjwGEsYiHeTh7HcPvtAuionuSouKyuLXNnk9cLlnIKb53MC2QuUs+9CcCDM/BbqHlDIILiR3dwBzEsBPQbh/zGawqMe8iUQWdYoAKSbA7oa21lJhxizprmsAHw6sCRI8HEUeZB7gNs3lMvwQVO1l01IUPpmX5Q4YBfRci+uKpiXPfP7y0Q0/Uz5tZE8QgJoPb5fZDilkyjtTvyyVojxGKNUVHFydZ4udHcdM+QfWLnImd3ZXGj1meYe48HqB/z+/5ouq7Y/9DEBxd2NGdXs+Wnp+TefGsYbQDBv+gMccT+/okhu/5UGiJ3AXGRRNTBAlfe3CO9jqJpCpabmq4B5OAavOWSIEFPVQn2QdLGgsQpovWzNhSkQ9vCZ85zSvtrcHutxvG1ak2qi0/VpWOXHO/kRerWNwE8zNuSCY2NE3Z5UPkQ1DUnAg7teQlsK1j+kUApDYWSSirS+V+exQzNXiUwBxJ+nkLEErB1nz1TqtvBcL52Yy7eVFmhh+QfvcZLsJhUZRQbFJEW8zYig+RvIr/Wyut3gHlWWSuNTMhBO50mlRIT2em6ZBEFuG88cgNbcEsqIffnq/Nn1x6bKbz/QxNomfBUotJcz4pAigajeBDkSHfhtkDOSxiM84j8/QZcfmfbh+0s8J8/L8lYvlAbRMtZvsmMPM4RdUYX+er1q3yEK8v13wzVSaQuADtsUslh4pWdI4EfeTAI/HpQMzxD8RvH1ib5ZRbxYlk44cmlzxBUULD53c3VF80QC53CNWpUmsUsi+KWtUw61It3CvHoeoAZScTMa6Y=
+X-HE-Tag: 1797519082-272139
+X-HE-Meta: U2FsdGVkX18DrLlLHwaRgKSuoEPlqYe6hueq8VQIzkOci5z01Sfh3h7sIERtpXvNqzw7d7YG+d7LarVEpIyPNXREMNz12DZy8WsMQtF2bdTrZzYRBdISfrR3nWn6Ur6cCXc1mxBV2EifJLq3CSuGRcEjgP7ZC8W/OLykcfydeGI9CqvC777CmDPzelFxGr4KYJM5htqyley2i9edqGQPBUQR61rADn7UM57pvtED+zNUb+RTRr7Hgjya82HYLJoA/J6582xgXU5B7a2joybnbo6FRmYZqgZ0Vn9j1+q+WZvQNpuMu6FystqVDK6/etK9nIS7Q9MGGeGf955jmUYnwMZG4CvUNjEtREZwZM5il3WN3nMnoMbQmdRMIBJExoc52y1+W8xocKZma22UD2V4s0PO2h+heqNsvmuy68qSor7NGmV0+g2P8fn/fEwds7vPFafNs0crKM6fbNr9FroWdxRlZI3BFYFlqbIEKNEjUoldHgNB9AjiIaGfWUsOLBV1eaSkSBBLA1JkS4d3DkN84ccacQLEpJ+jZfy1+J2Y3h4xTN4JhDf3YBKPVV3vBnBBjvwEAWfGMdThsNYsR6NiAkEpOhSa0EeyBg5h906iuv3M892ftGBLsFm9PUTwjUohTIsBJjPGNLOGylLljgcy759RaxJvAGLBT5xH38i63v8VKqbK10H+NvZ9Mgof1VN8DpMBu2vKfgdVqZDlykleILcBCHSDbXh8763uSUM4owAx7/UXt2zvMZM0Pms7w2/1iPRuvYX8EnthSsLTJRdhwgoryncgKDZaVRcF32WTwgz5EsZzdYywfznsLY8KWkP1V8Bc1tfsK1FSJtBBrB97g7iTPg6tQYFUaW9Z0Uzo6FXZyv98aoRdwMwVKguMQXJWq0W7xL9MoxVEEEMmpDks4FfK8XDCStan0QgXnDK3oUEbSGKBCI6j9F89wk2GpFP31ndZNYlFJczyyuufuP+
+ yxL24v43
+ huB62hReK0zxPNTFyrds2Sw0c8AVzaGD9ug55/htzx/bIZMpbqNqvRJor0z2Fnc+KbGRxlHG+Lc8BoqLYoF4UEL1lyTnQfuHU7991/IYApzqHDU5zXwh1/8fjM4M7s3e7MZxXsMxMrWZ7FNeNS/V77y2bsyO9IpQWQ9/GAgGIO0BJ9hRYfn8cZ6eeI/dnl9fLjH4VyVtlzoXXcRtdtAJ8onyw0rogtg0bIivKTvF6olCDHNiNWfU8N6VETWnNCIF02f4Kiyb/z+92RfbtFLkWjgJvaMfo9Pp/oe96A/RU++PsGM6NnPDllM25i8Lq2sEFW8kNnEKa2ZmpKkTBJ2/3V1tvE1nAXuprsQsKemj+crBJIzftMRcQn3ldmkTucIYgJCegquSnP/38Z58+7vaaH9Kym+81vZyf2osq/3ltQMUduNU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -134,151 +181,27 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 04:36:00AM +0800, Barry Song wrote:
-> On Tue, Dec 15, 2026 at 5:43 PM Zicheng Wang <wangzicheng@honor.com> wrote:
-> >
-> > Under MGLRU, PG_referenced and PG_workingset are the low two bits of
-> > the per-folio LRU refs count, so both bits clear does not mean the
-> > folio was not accessed: refs 4 is 0b100.  Treating them as independent
-> > flags has already bitten twice [1][2].
-> >
-> > folio_set_workingset() already warns when called on a folio still on a
-> > gen list, where the raw bit is part of the count [3].  Do the same for
-> > the PG_referenced helpers: move them from page-flags.h into mm_inline.h
-> > and give the four mutators the same guard.  folio_test_referenced()
-> > keeps reading bit 0 alone, warning free: it is the classical LRU test,
-> > folio_test_lru_refs() is the refs-aware one.
-> >
-> > shmem_get_folio_gfp() marks a freshly allocated SGP_WRITE folio
-> > referenced, but folio_add_lru() may already have put the folio on a gen
-> > list by then, so convert it to folio_inc_lru_refs_fast(), which raises
-> > refs from 0 to LRU_REFS_REFERENCED without promoting and does not warn.
-> >
-> > lru_get_gen_flags() is built with CONFIG_LRU_GEN off as well, where it
-> > returns -1 unconditionally, so the guard is a no-op there.  The other
-> > callers never see a folio on a gen list.
-> >
-> > [1]
-> > https://lore.kernel.org/linux-mm/20261202-mglru-fg-v7-13-5965a96d86d0@tencent.com
-> > [2]
-> > https://lore.kernel.org/linux-mm/20261202-mglru-fg-v7-12-5965a96d86d0@tencent.com
-> > [3]
-> > https://lore.kernel.org/linux-mm/20261209-mglru-fg-v9-17-9a20fce0c70d@tencent.com
-> >
-> > The changelog was prepared with AI assistance. Verified with x86_64
-> > builds across CONFIG_LRU_GEN/CONFIG_DEBUG_VM and QEMU testing.
-> >
-> > Signed-off-by: Zicheng Wang <wangzicheng@honor.com>
-> >
-> > ---
-> >  include/linux/mm_inline.h  | 44 ++++++++++++++++++++++++++++++++++++++
-> >  include/linux/page-flags.h |  3 ---
-> >  mm/shmem.c                 |  3 ++-
-> >  3 files changed, 46 insertions(+), 4 deletions(-)
-> >
-> > diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-> > index 01cc4da50da9..b09b2054458a 100644
-> > --- a/include/linux/mm_inline.h
-> > +++ b/include/linux/mm_inline.h
-> > @@ -261,6 +261,50 @@ static inline unsigned int folio_lru_refs(const struct folio *folio)
-> >         return lru_get_refs_flags(READ_ONCE(*const_folio_flags(folio, 0)));
-> >  }
-> >
-> > +/*
-> > + * Raw PG_referenced accessors.  Under MGLRU this bit is only bit 0 of the
-> > + * folio LRU refs count, so the mutators below warn on a folio still on a
-> > + * gen list, like folio_set_workingset() does.  For the classical LRU the
-> > + * bit is the whole referenced state.
-> > + */
-> > +static __always_inline bool folio_test_referenced(const struct folio *folio)
-> > +{
-> > +       /* Under MGLRU use folio_test_lru_refs(): this misses refs 2, 4 and 6. */
-> > +       return test_bit(PG_referenced, const_folio_flags(folio, 0));
-> > +}
-> > +
-> > +static __always_inline void folio_set_referenced(struct folio *folio)
-> > +{
-> > +       set_bit(PG_referenced, folio_flags(folio, 0));
-> > +
-> > +       VM_WARN_ON_ONCE(lru_get_gen_flags(READ_ONCE(*const_folio_flags(folio, 0))) != -1);
-> > +}
-> > +
-> > +static __always_inline void __folio_set_referenced(struct folio *folio)
-> > +{
-> > +       __set_bit(PG_referenced, folio_flags(folio, 0));
-> > +
-> > +       VM_WARN_ON_ONCE(lru_get_gen_flags(READ_ONCE(*const_folio_flags(folio, 0))) != -1);
-> > +}
-> > +
-> > +static __always_inline void folio_clear_referenced(struct folio *folio)
-> > +{
-> > +       clear_bit(PG_referenced, folio_flags(folio, 0));
-> > +
-> > +       VM_WARN_ON_ONCE(lru_get_gen_flags(READ_ONCE(*const_folio_flags(folio, 0))) != -1);
-> > +}
-> > +
-> > +static __always_inline bool folio_test_clear_referenced(struct folio *folio)
-> > +{
-> > +       bool referenced;
-> > +
-> > +       referenced = test_and_clear_bit(PG_referenced, folio_flags(folio, 0));
-> > +
-> > +       VM_WARN_ON_ONCE(lru_get_gen_flags(READ_ONCE(*const_folio_flags(folio, 0))) != -1);
-> > +
-> > +       return referenced;
-> > +}
-> 
-> I'd prefer not to increase the LOC in mm_inline.h any further.
-> 
-> Assuming the shmem.c change below is handled in a separate patch,
-> there will be only one remaining caller of folio_set_referenced()
-> in mm/vmscan.c. Could we convert that caller and get rid of
-> folio_set_referenced() altogether?
-> 
-> Many of the remaining helpers could probably be moved to mm/vmscan.h
-> as well.
+On 12/16/26 18:42, Borislav Petkov wrote:
+> On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
+>> I meant the CoCo firmware stack. As you can see from the existing x86
+>> callers that need zeroed memory, they do memset() after a
+>> private-to-shared conversion because the conversion can modify the
+>> contents.
+> What CoCo firmware stack and what does that have to do with zeroed memory?
 
-Hi Barry, Zicheng,
+IIRC, there are SEV (or maybe it was SME) variants that don't hide
+ciphertext. They change the memory encryption key on conversions. Reads
+after this see the old contents, but decrypted with the wrong key.
 
-I remember Ridong once mentioned he is working on splitting out the
-MGLRU & LRU content out of mm_inline.h, that would make things much
-cleaner, let me add Ridong here see if he have any 
+It's not quite right to say that the conversion modifies the contents,
+though. It _looks_ that way, but there was no actual write to memory.
 
-> 
-> > +
-> >  /*
-> >   * Referenced at least twice. Unlike lru_refs_is_active() this is not
-> >   * bounds-checked: folio_inc_lru_refs() evaluates refs unclamped.
-> > diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
-> > index 0da1f1ec2e23..e9ffee7f5e2b 100644
-> > --- a/include/linux/page-flags.h
-> > +++ b/include/linux/page-flags.h
-> > @@ -544,9 +544,6 @@ static inline int TestClearPage##uname(struct page *page) { return 0; }
-> >
-> >  __PAGEFLAG(Locked, locked, PF_NO_TAIL)
-> >  FOLIO_FLAG(waiters, FOLIO_HEAD_PAGE)
-> > -FOLIO_FLAG(referenced, FOLIO_HEAD_PAGE)
-> > -       FOLIO_TEST_CLEAR_FLAG(referenced, FOLIO_HEAD_PAGE)
-> > -       __FOLIO_SET_FLAG(referenced, FOLIO_HEAD_PAGE)
-> >  PAGEFLAG(Dirty, dirty, PF_HEAD) TESTSCFLAG(Dirty, dirty, PF_HEAD)
-> >         __CLEARPAGEFLAG(Dirty, dirty, PF_HEAD)
-> >  PAGEFLAG(LRU, lru, PF_HEAD) __CLEARPAGEFLAG(LRU, lru, PF_HEAD)
-> > diff --git a/mm/shmem.c b/mm/shmem.c
-> > index eba2a22af9a0..ea824ae5c513 100644
-> > --- a/mm/shmem.c
-> > +++ b/mm/shmem.c
-> > @@ -2826,8 +2826,9 @@ static int shmem_get_folio_gfp(struct inode *inode, pgoff_t index,
-> >  alloced:
-> >         alloced = true;
-> >
-> > +       /* folio_add_lru() may have already put the folio on a gen list */
-> >         if (sgp == SGP_WRITE)
-> > -               folio_set_referenced(folio);
-> > +               folio_inc_lru_refs_fast(folio);
+TDX also _must_ write to the memory as a part of the private=>shared
+conversion process. You get machine checks without them because TDX
+endeavors to hide ciphertext.
 
-Looks good. It could only be 0 -> 1 here though so it seems fine before,
-but good to keep the convention tight.
-
-In the long term we can just delete PG_workingset & PG_referenced, things
-could be much cleaner by then.
+Aneesh, I also think it would be a valuable exercise to collect all of
+the "encryption" users you are targeting here and explain what their
+properties and constraints are. That seems like excellent cover letter
+fodder.
 
