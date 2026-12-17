@@ -1,97 +1,114 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D949A606A323
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 13:55:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F5D7606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 13:57:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDYHsCge
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=pJwJxauE
 Received: by kanga.kvack.org (Postfix)
-	id 1431B6B05B7; Thu, 17 Dec 2026 08:55:39 -0500 (EST)
+	id 6238C6B05BF; Thu, 17 Dec 2026 08:57:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0EE046B05B8; Thu, 17 Dec 2026 08:55:39 -0500 (EST)
+	id 5F9886B05C1; Thu, 17 Dec 2026 08:57:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 002F56B05BB; Thu, 17 Dec 2026 08:55:38 -0500 (EST)
+	id 510756B05C2; Thu, 17 Dec 2026 08:57:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id CCB1F6B05B7
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 08:55:38 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 6CF484020B
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:55:38 +0000 (UTC)
-X-FDA: 85553622756.25.182BE8B
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf23.hostedemail.com (Postfix) with ESMTP id A066A14000F
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:55:36 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JDYHsCge;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 1EF796B05BF
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 08:57:01 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 5C7A3802EC
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:57:00 +0000 (UTC)
+X-FDA: 85553626200.29.CE06280
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 54B6D80005
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:56:58 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=pJwJxauE;
+	spf=pass (imf30.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797515736;
-	b=QWSfvTqsix8qsfYtDGAbFsM2kiv69BA/o/Zq6dyRena7dVb1n96i/1F6e4RteRoiXoBGM8
-	IAbq7Ds9CggjWwgAVqGnPtuk+s/AaQiwyuYjIbFeHsxA4W6vKXakOISaRGlWggwjMytw3s
-	LJjN17/vg5JXYRhOYMbB1A3LHp5ygH8=
+	t=1797515818;
+	b=QyyFfqIAv+rRXAAWFsBDZ3MYqcausj9sLTxWpuA4x8W9nCGa4rKYV0YjZB9J/3gtsmLiAs
+	OMycuPm0XogEp+3z6enzLUJmxk94+BXznYl9W3nJeZpfSFfGl9mVZ+V5VW9vKATncUE7/w
+	TP2WJTgC/4iD/P5gXvvTCR+H6B0UxQg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797515736;
+	s=arc-20220608; t=1797515818;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=2IGLOODRMNvg9ZMNUKK6IQ1OesfNrjd+MmHMGOlQrcY=;
-	b=gDibyR8Tqb9w5jQVjIW+3KQDWmiQWzkB2zzag7MbgggEyNmoz8KNTbFIXtD/lvTiJsakxI
-	pkU7Le8sW54jkfXTZ0htJzF2NH4tGt0DAXpPZsV2IBPY6bmhQVEM5ZYA7qr6tefwOJaXwB
-	vjpK0Xd3ULejKZ8EIguX555y2rPFI1w=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=QghLxpH3XAswb6Ai80i0Mw0UJtIh54R+jqlNkjvmRuY=;
+	b=cF323FuVGd37Rfyj1qDlhx/E4QMA76Q580PABTMcWWqVZ0mU/hmaHlXDo8MVVmC8X84jHl
+	n/iKLGTflaXPHFxM2tqPc3q9M/IOu+9D4bCYXiJjls2ja+lUrDdwB+ACKDgCj0wf97b+CB
+	kzECuN0D0ZSlnQ1ke5lSckhR240VbzE=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JDYHsCge;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BDB0B43C29;
-	Thu, 17 Dec 2026 13:55:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 449DA1F00936;
-	Thu, 17 Dec 2026 13:55:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797515735;
-	bh=2IGLOODRMNvg9ZMNUKK6IQ1OesfNrjd+MmHMGOlQrcY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JDYHsCgercmTEf1dyFga0UbiJsME6EzMI/uSOac6h7BY61qJd7WpayR4N41KnztdT
-	 l6e07DwtAnx4BJDG/dwEBbKKswkEWyjhNVGbmtf460cFN7AFTxjw6dl+M/zKDrnhZG
-	 THS4RIFMmxf1I/ZYyJEghrGV6A67vKFKPN4flVmIxGMlBXxM3izumptz/4CmIUCPlj
-	 s0Ub9RqVvPWqDca7/X7vSfb9RXTnaG1RORX2l4B8sCG4D1dKpTDNjMA7dSv1E1B8sa
-	 axlV3yAEuHx5wB2HbVyemckvaTW5Marb9lLQ9PHKUYZZSPJFPsHicgnfeouW4ABw3Z
-	 wlVdAB2/b2KXA==
-Date: Thu, 17 Dec 2026 15:55:29 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Suseendran Bhaskaran <suseendranb@google.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Pasha Tatashin <tatashin@kernel.org>,
-	Mukesh Pilaniya <mpilaniy@redhat.com>, kexec@lists.infradead.org,
-	kernel-team@meta.com
-Subject: Re: [PATCH] memblock: keep KHO preserved memory out of free range
- walks
-Message-ID: <ayPp0TtJqktNFyEa@kernel.org>
-References: <21a9ce57421b8b8ed1989300da1bfce6cdecd994.1796965745.git.chris@chrisdown.name>
+	imf30.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=pJwJxauE;
+	spf=pass (imf30.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 91874143D;
+	Thu, 17 Dec 2026 05:56:54 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B70BE3F632;
+	Thu, 17 Dec 2026 05:56:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797515817; bh=iCE31XMqSei4UCfCN5q6wnLpsmAhaDWd+z7do6pgxoQ=;
+	h=From:Subject:Date:To:Cc:From;
+	b=pJwJxauEpj45aEtR8OlqWucFzmdqa1PL3oBkKwro9KzoxK8pMoYTJT0HA63tof1Av
+	 NeJOOkTpCm167rV5hfwR9qYBdCI5Qi+I7JhiGiiS7ePf+TnaxfZAAdPfALMSWL9Xqv
+	 eK0uu0W+ZkvUBjvRQmgoL9linxxmreQ1grJNXBnk=
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+Subject: [PATCH v3 0/5] mm: gup: handle fault retries in __mm_populate()
+Date: Thu, 17 Dec 2026 13:56:41 +0000
+Message-Id: <20261217-infinite_mm_populate-v3-0-240e400d76e4@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <21a9ce57421b8b8ed1989300da1bfce6cdecd994.1796965745.git.chris@chrisdown.name>
-X-Rspamd-Server: rspam11
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIABnqI2sC/4WOyw6CMBBFf4V0bc20tTxc+R/GkNKHTCKFFCQaw
+ r9biFE36vJMcs6difQ2oO3JPplIsCP22PoIYpMQXSt/thRNZMKBp4wDo+gdehxs2TRl13bXixo
+ sTU0qC1FAWkhDotoF6/C2Zo+nyDX2Qxvu68rIluuf4Mgo0Bw07FyWVZC7gwrNVrfNUn+q4odql
+ HSs0roSir/U5ZORf6wz+JLgMWHzQnIBBjIj34l5nh/LZ5E4NAEAAA==
+To: Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+ Peter Xu <peterx@redhat.com>, linux-mm@kvack.org, Jan Kara <jack@suse.cz>, 
+ Josef Bacik <josef@toxicpanda.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+ Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>
+Cc: David Hildenbrand <david@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Harrison Crosse <harrison@crosse.dev>, stable@vger.kernel.org, 
+ Yeoreum Yun <yeoreum.yun@arm.com>, 
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3096; i=yeoreum.yun@arm.com;
+ h=from:subject:message-id; bh=iCE31XMqSei4UCfCN5q6wnLpsmAhaDWd+z7do6pgxoQ=;
+ b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrI+ojZJuQozUFLxG/BdB1ljGteQRoFtK1vC+VX
+ GCpMmrIygeJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCayPqIwAKCRBt1cPRWsUx
+ MyNlDADYGTDjuGyQGqMDa9w0Rprm2GOphbaU3tT9OOHseZRgf7RZXD5DApsDUIXo2xlv8s0HAUz
+ VP4OP4LE/PtdkvbxJM+u5qrqeMNmWgtmKikNAG2svoyn56QBr748lG1hIUfZbkwKb7f+cY1Wfa5
+ 0Erb0zUIzKTKe7mCXMquPKQnBl0aomGgd7sSmAh/CM53zoLcJ3dyvnX5oDfXFNkEuIreImxTr0N
+ Ilbdm0IsOjkwSKmKVZRrr47ck8BcShEAfeXfpUauQ7G0MSUwYuI2TcF+uf+LCF/ucj8lI06cijh
+ mpvbbq42rOoVvXsslQpcNvkp483JiCE2NY/srDq6uLseuPvAm7XEOXFggpm/t8b1zafS/D5foCN
+ oD/A6JQZiaqk+/xy2gnpnmxU+mAcGD7XlkgKR7YfF3x951lrDLXGEvVVR5odhhbUTJlgIRGdkMn
+ nVXObOjbk1OWGRLOpb79liQftX0D0WdfJTe/N7OeApv+lCkdztRY3iiGNONMgv9jkDjPs=
+X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
+ fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 54B6D80005
 X-Rspam-User:
-X-Stat-Signature: 3yar6js9yu9rgsixdw9ou84g64kiu7db
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: A066A14000F
-X-HE-Tag: 1797515736-806285
-X-HE-Meta: U2FsdGVkX1+B7SIdhVQFb11I+ZWqT8Sn+rr7sX42WMVoqNAXRxbtugN8r9w9mpVDGVVhhMgSBFhRT0Wb2kMK2U/THnZ1nZZONp7xc2Xa/Tvom4bPHhC7L17uqp8cFuTE9SUOOSIqVp4ICFfrnA8ZH+nfWsZJXm1ntYp2wXpLGFOgQi9bFzdWy1+uGg7cTHMOCw8yyo/1o/F6BW43bh7gfy8SVGrRFu2WHQmyX20UmZDWxYXlXzkvf9y7NVaw9Xfb8cYqxrlFoK70+XdxcLoVm0G5JkJFspt8XQK+jijh+tahVS//acM0X3M8YEqG1oc8G9/3blPK1uxzlChsLix9Mrb4oN0+IBrOXzzH1U2g30bJW9V4wpkElW154kbl2+y3LQzZqDzKT/oleuTh6tVBOjIbWEzgU6wasZMg/BzyyaNyGC/06qXB/0Kh3V+ldxECom92lDayVVaY7CSb44WJY1ochh5y5SYpkOJx8K5fO09IEOqKDbJLZA9ASVWTXL86NNhZw8mPOuA9DOuCZxDR1M6P4Q9gkcddQ5waFJDdndfZJCoW6TiQSld0GqQtbDPFmAjq65KQ2S4czGN33elXu/oX1Q6SIgvPjI7q6lKVJHGh0WBDGNy92lTps5Dhxyhm6r4v7sVDAZc5CU0vyMATQcPRX/eSE/4Y3m/gCSjNFH72tNJdTV9LYSxXWEZsiqp4PbGIaN5wkxVOvne25q1mNNttuMKxY12T7mMNRodzA0v1qGI6aAqB81jWYs4/3gIGOf5j72b7BxsWsb+/CjlPLjoWhA2+OXsmdvopYP8dgznJhct9SzdCmA7B+kYcYdBtN14T8fp4iIPvssU9A/rXSgQUVo1t7bfU78bERY4hZ6ko0ccSC4ex9jPenW/cVavTwtxPvRpUU9oYxprakfT1H/r1z1n+HY0Nlgon9xh8/AZFeY7EsBvcY2U4Ze4VZEqW8KgpclX0hrLhuQcxgr+
- d6qRv045
- jEoF5sOCphFlaVdE5mMKCbxtJ0Dz+EEq+GDxnvXFg1vdb9g9G6sEpIEUp3nhut9Sb+mXUi32IWZHFTN1gESuDXWAjSslbT7tJe+6dD6ImMJSXsD9AQog7uOclmLWhbf+6/qkATzlFG42DP2TOLauogsH6V/q1td8EoT+GDvu+tPUoBM46WcV4lQBBHiwdohiAdZFd4SrJzl4QCQlB5mRwgPzz4LZXdaEdDkZYYjC1AVgdq+3fK3EV6CU3d7xopNBxrpRnKin9+wYNDanaldslXdif6cMn13B/HYe+Jm4fMuSL8vGv0qVHJmVLK3YwfeChVWjpik1yf/LDyo7ENlaH//NQgcV3c8Q73rr20mg3NX3tpmfMFVNK1afw6VZBLt1NCyfg/YVqdzR4MzWPKwD/tA6lXYf0pAq0nWffPxTjjtyLF4hJSzcUor5idO03QuB8KUnuFoX87DKdjhXktsVtu/UL/kiRs+/WoCJb2IChdsKm5lbRPVDelfi25chn4Ehsx9/zjRcC4/5CBDvSyBM6rlfbCg==
+X-Stat-Signature: jm3a6yhkf45nifcrcygqiroy3su39rzk
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797515818-880163
+X-HE-Meta: U2FsdGVkX18TaewOhRPruknQhR+qGCRmoRBZjLmiUvggltoVRXTYNAwRNwSnixal5zIYznu8WkxMj1isoLnpuAujSBXXGrZ9fkLCbVWSfZtwBbQBNnb/IkxD//jwH0oyroPRI/sUytzJXNcITWVVvqs9DBHu1v1H0ESnVI1RvHnohHo77cGQdrK1aOv5AuJj3DfVS+GhL2Pa4wSFaVdoF8aSbkqtmhHryr9TKgUTXGtBblppXm8FB+0Dt4aZYZZSyEfCAnzfJM9qUe8JgkTzOwNo6KZ2eGC/kxgtiOz5SwNrcR8KxssQZeGBqoQE4b0gXP7fR0NFsWIUXeHih39OeFOWVtijP2+yPMJpyznjsG4Wk35m2zV9B+km9d7Cz1VZHqXe5wGmXIqjwD+7Xxzz6Iud5LZ+RSRxhDO2/PCWBdV/InTxNfdApNnMs2X9zt0aT5/mcdPr7mo2fUnXykua5zj3s0h+vd9NqKrkO886LFZAaWMxIYtcuwvE0WdX5GXrSTvZbhx/hwYVKRqOjvyiFSOoHcOn4CWQNch0DIaXfLhHgUBtucpPSzFyiJAhIEpBe5KE81BgtcuYfXUVczNh46xgNzK9PHLirVMvK4H1a/grrwo+qgJrXCKAdosWpV5JaMSdPpmyC1jGiZtmXoTcCPaoBwOhCch4ZMCcoed19em5xZaJvVUPKsPF6YWJBkPbbJVfQvucOvCKOYDG618qftYIrI1ErKEg4SDVZhMZAfXPPNvexj29XNlVSiluHAgbQD0sQTUS4B5+nxDIiKs44TldXrxnvm5hzJOisGf38V93B8yhoT64zqUG3wAUe6sJlzNL9ZKDC0+PKCpWoJOMaKHUyPEAle5QtbsKU9NoQth0RNkfJHUR2JR0g1OlOAst5yt4o09kg1d8xyWxewkTTYLGMaH9mON2WVICIrRXkgmWp5DLqbLO3aTa38ugoVJYr7XgC0W5rcTSy+Jz/Ei
+ nBZNT49G
+ OZfJDEtpoLowgohDnNNxUuk9+KH+vqiRbWsW1cZbRbNCaEgkYFNV+xUMljd2NpnzNQ8KT49Z0fy8kFOsGbN9q6h6wo4O8VXioSHUfZ9JW4HG4qKYGH+7+ofPI/0n2lvAJ6vnGAAUmyqytGUTHkBV3SM0Zk3SdFnUTl6veHfGKbhFFZureLgseCq3J1LAXofhCXVPRDg7IVeiRiwO9/EyHOahC5GKNMOfwyvxvmwcUL0slBBaNxvKbQaFFFNrLt6mJNa253casNMDgyO09XerW58J4ItShN3sxuHjCiCTQCckdotPRb9G82qmxwIiOJhdJfzQNRW0CFDrb0KgH9A8MvXwJmeTKJINmIUgsvZjUO/FTu3NgJVbvtbYmXmXOaLdokOAUs8Bskbw5M2DIoAUXEpoz3hbILosHxfL81jtye9j7YaXzRLpWsywDkCQk+TjCtgzppIApxUk/iCKAZ7sBeX0X7PhOU75WiGt7YkLJYG7ksNuh8rspmx1ucrK8+XsNAMzFk59E2a7WeJyA0OTF56v2DMHo15qYA+xCSWUG0Jd1uqLaYK7OCQLsSU1xzpVhd3oxx0T1rDtbT86Myd3Dnmq1YeIdWD35dc3G/VXmzgkqlVfnigctjoJ/C0H8IzDlWUoynj9gX1cBE3t4KQx02M25xUHtdhcmP4nUxti4UsGonc2cDgX2RS8/qQMeVbLOJ4lUQ1ciPrVStSUta9QZ2kM++xGenGsAff2+s1HQ0hjZ9DX2kOcjpHkkelRkeo5q6fDwmkEILZGiUj1887dNgZaZOIu0tpOaybKPqbOPK7F+7Moy7tLhooJQzz9kqIH7uTt8mRvcjmxUxQn29jU+eND9nWtbAS2QLicHuu+jabgdrsopWSKkM0TTMLNR3EE5NNBT1RW0Q/SK+bH4vZzrNqOndKU9hmAAiD/ueTug5yeI4+E/vCoOvTpCqYnZcXQeuZRRf+hI3iObL0ELa9icJ7/zQ9d5
+ o+XOPSxz
+ HnB1i6bOpArYOTX93aAaQbLRCq8HYmnATeYALD9wu7yLFlFBMZuxfA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,113 +117,82 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Chris,
+When populating a file mapping whose reads repeatedly fail,
+ __mm_populate() can retry the same page indefinitely [1].
 
-On Fri, Dec 11, 2026 at 12:18:45AM -0500, Chris Down wrote:
-> After a KHO kexec, the memory that the previous kernel preserved isn't
-> reserved in memblock until kho_memory_init(). Until then memblock only
-> allocates MEMBLOCK_KHO_NOPRSRV memory. for_each_free_mem_range() and co
-> are not constrained to that however, so code walking free memory also
-> gets this listed.
-> 
-> This happens for example in cma_declare_contiguous_multi(), which
-> Suseendran found [0]. When the hugetlb_cma area doesn't fit in one
-> range, the fallback can build it on top of preserved memory, and the
-> pages are then handed out as HugeTLB or movable pages. For example with
-> a 2G reservation and test_kho's test ranges:
-> 
->     hugetlb_cma: reserve 2048 MiB, up to 2048 MiB per node
->     cma: Reserved 2048 MiB in 2 ranges
->     hugetlb_cma: reserved 2048 MiB on node 0
->     [...]
->     WARNING: kernel/liveupdate/kexec_handover.c:529 at kho_restore_page+0x137/0x150, CPU#0: swapper/0/1
->     test_kho: KHO restore failed
-> 
-> early_memtest() is another such case, and with memtest= it writes its
-> patterns over the preserved memory before any of it has been restored.
-> 
-> Let's try to fix this more systemically than previous patches by having
-> both iterators only walk what memblock considers allocatable.
-> 
-> Note that calc_nr_kernel_pages() is an exception since it needs the
-> whole list of ranges, otherwise the hash tables will come out too small.
-> 
-> With this applied the reservation above correctly fails (because the
-> fallback no longer finds 2G free), and test_kho restores its data.
+On the first fault, filemap_fault() may drop mmap_lock before reading
+the page and return VM_FAULT_RETRY without reporting the read error.
+__get_user_pages() then returns the number of pages processed, which
+may be zero. However, __mm_populate() retries the faulting page without
+FOLL_TRIED, allowing this sequence to repeat indefinitely.
 
-I ranted a lot about related stuff here:
+Also, There is no need to drain at each VMA boundary while mmap_lock
+remains held in __mm_populate(). The batches hold folio references,
+and mlocked folios are marked PG_mlocked before being queued.
+Therefore, let __mm_populate() call lru_add_drain().
 
-https://lore.kernel.org/linux-mm/ayPnKKOKxFps9886@kernel.org/
+This patch series addresses this problem including small cleanup and
+based on mm-core/for-next
 
-so let's have a link for completeness :)
+To: Jason Gunthorpe <jgg@ziepe.ca>
+To: John Hubbard <jhubbard@nvidia.com>
+To: Peter Xu <peterx@redhat.com>
+To: linux-mm@kvack.org
+To: Jan Kara <jack@suse.cz>
+To: Josef Bacik <josef@toxicpanda.com>
+To: Johannes Weiner <hannes@cmpxchg.org>
+To: Lorenzo Stoakes <ljs@kernel.org>
+To: Liam R. Howlett <liam@infradead.org>
+To: Vlastimil Babka <vbabka@kernel.org>
+To: Mike Rapoport <rppt@kernel.org>
+To: Suren Baghdasaryan <surenb@google.com>
+To: Michal Hocko <mhocko@suse.com>
+To: Jann Horn <jannh@google.com>
+To: Pedro Falcato <pfalcato@suse.de>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Harrison Crosse <harrison@crosse.dev>
 
-> Link: https://lore.kernel.org/r/20261202001946.1226273-2-suseendranb@google.com [0]
-> Fixes: d59f43b57480 ("memblock: add support for scratch memory")
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
-> This is the memblock change that I asked about in [0]. If we go this
-> way then "mm/memtest: don't overwrite KHO preserved memory" [1] isn't
-> needed any more, since memtest= on a KHO boot then tests the KHO bootmem
-> instead of being skipped.
-> 
-> [0]: https://lore.kernel.org/r/axmdfizO_6qL_Hgy@chrisdown.name
-> [1]: https://lore.kernel.org/r/c703bd46244910a2af6dda58277c4bb101204103.1796785170.git.chris@chrisdown.name
-> 
->  include/linux/memblock.h | 16 ++++++++++++++--
->  mm/memblock.c            |  9 +++++++++
->  mm/mm_init.c             |  4 +++-
->  3 files changed, 26 insertions(+), 3 deletions(-)
-> 
-> diff --git a/include/linux/memblock.h b/include/linux/memblock.h
-> index 40e6e0aa2f8d..d3a5c3779d0f 100644
-> --- a/include/linux/memblock.h
-> +++ b/include/linux/memblock.h
-> @@ -336,10 +336,14 @@ void __next_mem_pfn_range(int *idx, int nid, unsigned long *out_start_pfn,
->   *
->   * Walks over free (memory && !reserved) areas of memblock.  Available as
->   * soon as memblock is initialized.
-> + *
-> + * The walk only covers memory that memblock itself can allocate.
->   */
->  #define for_each_free_mem_range(i, nid, flags, p_start, p_end, p_nid)	\
->  	__for_each_mem_range(i, &memblock.memory, &memblock.reserved,	\
-> -			     nid, flags, p_start, p_end, p_nid)
-> +			     nid,					\
-> +			     (flags) | memblock_free_range_flags(),	\
+Link: [1] https://lore.kernel.org/all/20261118-mmpop-populate-v1-1-9c561d178d11@crosse.dev/
+---
+Changes in v3:
+- add r-b tags.
+- reparse commit message.
+- move lru_add_drain() out of __populate_vma_page_range().
+- Link to v2: https://lore.kernel.org/r/20261210-infinite_mm_populate-v2-0-e895230d07d5@arm.com
 
-I don't like this.
-I really hope we can hide these details inside memblock.c.
+Changes in v2:
+- fix modified vma case after unlocked.
+- reparsing commit message.
+- add missing testcase.
+- Link to v1: https://lore.kernel.org/r/20261203-infinite_mm_populate-v1-0-da5f1bccb3a2@arm.com
 
-> +			     p_start, p_end, p_nid)
+---
+Harrison Crosse (1):
+      selftests/mm: add a test for populating a page that cannot be read
 
-...
-  
-> diff --git a/mm/mm_init.c b/mm/mm_init.c
-> index 0744c433cfd2..0609ec6b46a8 100644
-> --- a/mm/mm_init.c
-> +++ b/mm/mm_init.c
-> @@ -1342,7 +1342,9 @@ static void __init calc_nr_kernel_pages(void)
->  	unsigned long high_zone_low = arch_zone_lowest_possible_pfn[ZONE_HIGHMEM];
->  #endif
->  
-> -	for_each_free_mem_range(u, NUMA_NO_NODE, MEMBLOCK_NONE, &start_addr, &end_addr, NULL) {
-> +	__for_each_mem_range(u, &memblock.memory, &memblock.reserved,
-> +			     NUMA_NO_NODE, MEMBLOCK_NONE, &start_addr,
-> +			     &end_addr, NULL) {
+Yeoreum Yun (4):
+      mm: gup: handle fault retries in __mm_populate()
+      mm: gup: remove unused argument in populate_vma_page_range()
+      mm: gup: make mmap_lock acquisition in __mm_populate() killable
+      mm: gup: move LRU draining out of __populate_vma_page_range()
 
-As I said in another thread, I'm not sure calc_nr_kernel_pages() should
-rely on for_each_free_mem_range() at all.
+ mm/gup.c                                  |  50 +++-
+ mm/internal.h                             |   2 +-
+ mm/mmap.c                                 |   4 +-
+ mm/mprotect.c                             |   2 +-
+ tools/testing/selftests/mm/Makefile       |   1 +
+ tools/testing/selftests/mm/config         |   1 +
+ tools/testing/selftests/mm/populate_eio.c | 412 ++++++++++++++++++++++++++++++
+ tools/testing/selftests/mm/run_vmtests.sh |   1 +
+ 8 files changed, 460 insertions(+), 13 deletions(-)
+---
+base-commit: 315da16fd4ae9b962979eb9909a241b5381886dd
+change-id: 20261201-infinite_mm_populate-6d659390695d
 
->  		start_pfn = PFN_UP(start_addr);
->  		end_pfn   = PFN_DOWN(end_addr);
->  
-> 
-> base-commit: ac7c811188aff9c65e9ae64d876a5a7146e26fa2
-> -- 
-> 2.56.1
-> 
-
+Best regards,
 -- 
-Sincerely yours,
-Mike.
+Sincerely,
+Yeoreum Yun
+
 
