@@ -1,97 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 65948606A32C
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 12:43:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 742D0606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 12:46:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BHKrbePj
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yEFKi0JN
 Received: by kanga.kvack.org (Postfix)
-	id 57F056B00EF; Thu, 17 Dec 2026 07:43:34 -0500 (EST)
+	id 6487A6B05B2; Thu, 17 Dec 2026 07:46:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 52F416B05B1; Thu, 17 Dec 2026 07:43:34 -0500 (EST)
+	id 5F8A06B05B3; Thu, 17 Dec 2026 07:46:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 41D6B6B05B2; Thu, 17 Dec 2026 07:43:34 -0500 (EST)
+	id 4E7906B05B4; Thu, 17 Dec 2026 07:46:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 1D6206B00EF
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:43:34 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id B2205A7944
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:43:33 +0000 (UTC)
-X-FDA: 85553441106.16.389B970
-Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
-	by imf07.hostedemail.com (Postfix) with ESMTP id E4B2040015
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:43:31 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=BHKrbePj;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 13BA76B05B2
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:46:05 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 7C406401E4
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:46:04 +0000 (UTC)
+X-FDA: 85553447448.18.8EF5ADB
+Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
+	by imf25.hostedemail.com (Postfix) with ESMTP id A47EEA000B
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:46:02 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=yEFKi0JN;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf07.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.219.48 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
+	spf=pass (imf25.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.219.52 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797511412;
-	b=NI6Nim9HpDKeVDEiP8n65jvghvaFsoIxDDVzsj0G23V5zNgEcJIQQhHxNFsCKjYKemmDTM
-	yUOxTyGdu/3DVQygkL7b7ZjOLcQki7RqiivqyGVY8hdNnbmvgAXzNYuuUdGQFzLvUGwiQ+
-	fFvfTmm/QPCNx5Ov1sZCChJs8kreej8=
+	t=1797511562;
+	b=xHexTvOe+00aKBu/clIdcG1vtHZjQ4iXmE1BA6HgnF3/m7qf4+hJ//Da0kGH0+RfD9W36+
+	e8XEPbiFBmIBCtH0gbjWGtzyfdipXdqIqkCJmYGkQKAbR4V9SGjqVlpsrgdpnczezH7t6q
+	3xil0xMHFGVdauL+n8xwvBo20Kizk90=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797511412;
+	s=arc-20220608; t=1797511562;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Yo0qiwl/x71UHhzp4QTN8BttZ/chUgAfzgFs32KO3dA=;
-	b=HUUa8WuZgRn0M54aOxqcNJ6XwQuApmnfF3BcDEJT2izG3OJ8LTONfplfljk+IW/tWrAL70
-	xEyjX0hzI+g1uM6JLfgKrQaDm2vthDhPlF5IGUwUY4iRST8WXMdrOaVWMN7I/+VnSbVXdV
-	Yjh7T1jSC0/qbTgLXJCoguuBIDnFk0w=
+	bh=sfPubs9eGPEIByNoF1FV9OoMaqqkQ5ppEQrr2C/6evo=;
+	b=AM02grwJogPMKHy//nrR14WHkPZ4IKxB1dS2octkfVidNlui2YNevnAGfnA15neO/WOTjx
+	FKwyVyABbMXEZAD8en8ab2hiPtmJSGVnls8VNjJ5wDALoIyP0lDD37qxZxViNSyWkSBYHN
+	SwaU7w0iY1c0zCvIt0hWUCPv0mMv8w8=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=BHKrbePj;
+	imf25.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=yEFKi0JN;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf07.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.219.48 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
-Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-92446832f5cso5468456d6.3
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:43:31 -0800 (PST)
+	spf=pass (imf25.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.219.52 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
+Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-9215934a14cso7369896d6.0
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:46:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797511411; x=1798116211; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1797511562; x=1798116362; darn=kvack.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Yo0qiwl/x71UHhzp4QTN8BttZ/chUgAfzgFs32KO3dA=;
-        b=BHKrbePjkgjoMXbmbXWUgd60YbkYx9TtkBN1rCFv/sw+D9mCf7WWKcyNaLPyeJrZCr
-         aTrfBmLmkOYMkzbOXwPtrcDC2aMRQLRMzbXCl8yr6BdMkPzpvdeCYhGdrb7QB5CASDgc
-         RiesI0DQs9/coRZ0/bjnwprme7jv1XWRlEJXQP8ryCi+lENrTcEVWPjfyURgMrKHvYL+
-         0dftREj2WWs4vqUAQRpBwcV6ZakJM7msCTdCwXdNCEfR0ZcYVePjKxNsjz8VWaqbQ+hB
-         OurNFKgR4xIdjfiC9ti94gfm4nvrFtPZVjlFUu60XNueC/OJEiW4os6L7hswXcZx5W3X
-         4IfQ==
+        bh=sfPubs9eGPEIByNoF1FV9OoMaqqkQ5ppEQrr2C/6evo=;
+        b=yEFKi0JNlZrO5B+Bhx6jZoP/Oum/3uAiWJXtv/xDoAqEDySEZ2QoBPM2dSqPHAFTr/
+         HnZZiGUavB80TsayK0o2b/ifteqjKW70U2thUw6eY6uCAOgcVCAdYB4xpAOI4oJm2IZ9
+         KT83SBnhEH4MjdFscYGrY/2uUc1Ob1Q70nIqF+nKJB1U5b8Ujv604+sGocwHYyAlEeyC
+         yw/mZUkhD7EdYj4Ucbd2PQ86BfDqn5qETzu3QZ/B02B8UZXXmRLaarrhZIkyHj9kurTY
+         x6G13XlthAE1b8s2hre7E0qKUkfO4+pEbqYPjSzeQQKGkbOkLm2JELLeYELmlRkUvwcg
+         3RqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797511411; x=1798116211;
+        d=1e100.net; s=20260707; t=1797511562; x=1798116362;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Yo0qiwl/x71UHhzp4QTN8BttZ/chUgAfzgFs32KO3dA=;
-        b=h4D5TJltq/rhQI+LF1I6leZFbQmantvTkREVwt5yCt6mtXYhuymAvR9boiJGe5XQF4
-         RxLnAh0Zk7MVK946S9dGNmiVD65kpAdhy6XaMwQEnShjrtRbkfKXW8ye4etfw8VRo9oM
-         zd790d6yx7piUxgvTSmgMRYegTS9sGPXCKTq92H8lJH4dKg4thIjECCvIUol0fGwQpnb
-         Um2/r2aFMpQ+GIzRFkFvvLbGdqzBUJ26J5lR1sS9wPn54av6r6YR50/BAF/+cegXM6mq
-         Yi8B7bSH6N5BtBhD+uu5ghvP9n9n2U25usTGJbzO3zb/nrUOA6so0Sg6aaHjlK8CM+1c
-         XK6A==
-X-Forwarded-Encrypted: i=1; AL+hErHNipVHZngjrMGS/cHrsFEwG7AIfwLNE3/A8rmO7wiTuq/2UK2p2eVz0zox/0NT90sX9wN80IWGSA==@kvack.org
-X-Gm-Message-State: AB4q+uEWzqsK9Ol4C6+TvpSwazZFfYBrdF5m2VGFH5uHI9V9PBrJsd8H
-	BoOJh6lw4NhFHrI5r0qAiBdR/c+d+kyLYl2EMuPuLiYZvXZCbFdd6S75
-X-Gm-Gg: AZFdTZdg/84322Giveyp4YIf1ln2c4AT3iMIRPxzswjiztiVI8LZHYPlYwqTfxqHlu/
-	oEKm4URqM1gy/i8xNGmKV/+oLo/S06+JHJ15CGUKAgHA+fk7y4Kpuds3bUPAfo1/FOYFqISQC0/
-	ZnwxrUcXAXj/WPjPTRvDK+GVrnj2T5CpiCiWy5WpyetKj5XZSdU0NtjRHcn/dNTPNBXwzT3y4ba
-	B57ZDTCwMG0k5sfP+WZBgVM6W7O12nBrkYcIRujgvtPJTWwwh4yL0jLJpCClzMvOtpTyaGXrGjK
-	5avNnF+1gE7MpAk4gFz0hAAJYT95KxPsW74J/J6GZCLT2pljoIe5B44o2sEIIkKY4SNbKtd1pA1
-	PY3R9KMOHXIk6ZIWSMxvV6DXch8UXegkmgu5DD2e8wxtZmFjY3MIwDocybFa/ml2EYvj5Zc6Et+
-	FnQB3X5QYOXtMg8U+COG6o09JYb/0nozdeAhEssPUH/2nGE2kSFFo4s3J/mxe4HK838zHQVSUQa
-	iIO+ezayHFhRLmo4vDl4WFW2RrZj2bHCUY4uhDUqdI7laqhzmHjnbp+g9i4t3HmVuXPj8Ed4vCe
-	7M0F3SoqGbWwgu0TKgCIY2hREl/qYblqVxi9p3FF5hX3Y14RGgKKvktUfTA0qO+d1nCXYFX3uMT
-	3mvM20CyGTb9rVPebD88t2/wzPX8=
-X-Received: by 2002:a05:6214:e85:b0:923:c228:f9b5 with SMTP id 6a1803df08f44-9245335e902mr31112156d6.10.1797511410899;
-        Thu, 17 Dec 2026 04:43:30 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:59::])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9243581c88bsm43233406d6.26.2026.12.17.04.43.30
+        bh=sfPubs9eGPEIByNoF1FV9OoMaqqkQ5ppEQrr2C/6evo=;
+        b=Tr1W2fMI4tBDPAFyOeve7xf6dZoEi1KSNSJuCTdHQUrSeEXpX/HoHkPBfsk+iAx6pJ
+         nT3Y1fSX2utR7x5bUWt1wDiK81jRjdy5nARgV8YwRWFDLpDzTyPJMfwyjgpKs/h+a7F7
+         Pb6+CiWYLP6C03d5FGfQbti45EcQ4BluVqi3sOMNrPmd6TJKEzFWqCtbDTVWcZCLWDc0
+         P8o06pZs/aqGENW53l04DvYrrH99EBal/pqE8CHP//mf1lpPzyyquuvFlLLnur8O0jgb
+         nyHpfi469jX4a6lFuRu+u54Fxp5L1V4htOWlA6QrghegpPD5ECSvQTJkdOMdHjIoElb6
+         b7hw==
+X-Forwarded-Encrypted: i=1; AL+hErH7NTbgoTERI1WllQQo+pfC/Y7/4vboigm8Ip9oKXJ9qMAN8MV9JlvUrAf7cGFPHA6RkK175XhUMQ==@kvack.org
+X-Gm-Message-State: AB4q+uHwTyXPWFywYzqldBh6eZ59tqumF68dN6e5YpjIKexs01iR0fue
+	DV4KbdlpSMWRISw1ZD9tSRLK1XrliLnsB9KjL/bx2PUmUAgHSu2Urtai
+X-Gm-Gg: AZFdTZdKihBffMZVoVh04FbZNVcPPGk5sQTPzBRsvIpb88MBmMuqzZGQf8F5VzWjW6S
+	ZWdfCPFO/U/ckw4+Jq6pG2KboyxgdVaGauvWHFKHH0ZXfrTBp82acqkkSYKBdjnohoNaE7E9Jdr
+	sTJxGl7c9okfzGPF4TvKjC4q6lDAMjmeZf3OU58ll+0JyVsbZGYAOqNF7eoO71tS2j2xFE5/u18
+	nts3Qn53m69aauddko6xxDbm16khgDhx0EYSESt7BYPg8voz9ZVJXr2Qb7TRSxvDTD03mNRufYc
+	Ov5y6z2LKmuotSieWJBhMpZoRxwxXk9UqVB5tKqWAI+vBFQV5SSp3I6Ya42xmtFavmsEW7SFFOm
+	ob4v+glZR/1X9h4wK5PzQhn2APlUzcRUeMs7Nii6YpzFGyJT1ckQwTcPda1e/cRU2pObO4Q7ybW
+	oHJ+b4NVscRblX7esF4xEntYdQlwPZDtb4IudskQOhZtG7OE3BaIGHO/4FrK9PkN+XgGCfFnyWN
+	BWRV3N7HTgOF7VTpBgQIR243p8CfrmhbgSGJ5Tg8dLLI8+e+iT0rscIoCqN8yq859jtg+85nfwT
+	hh9GnVe07X+Yg1zZo6/2tCtdMSP2cTTC9aVRQqRh9e948Uw5+lRQQXl3abQNiUwbZL1SGCaVEgX
+	mY+PcsA==
+X-Received: by 2002:a05:620a:a705:b0:93e:f97f:f245 with SMTP id af79cd13be357-94f122e60ebmr191072985a.30.1797511561721;
+        Thu, 17 Dec 2026 04:46:01 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:5f::])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3e650327sm406375585a.24.2026.12.17.04.46.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:43:30 -0800 (PST)
-Date: Thu, 17 Dec 2026 04:43:29 -0800
+        Thu, 17 Dec 2026 04:46:01 -0800 (PST)
+Date: Thu, 17 Dec 2026 04:46:00 -0800
 From: Joshua Hahn <joshua.hahnjy@gmail.com>
 To: "Gregory Price (Meta)" <gourry@gourry.net>
 Cc: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
@@ -107,29 +107,29 @@ Cc: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
 	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Shuah Khan <shuah@kernel.org>, 
 	linux-mm@kvack.org, linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
 	Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH 2/6] mm/mempolicy: preserve the user mask when rebinding
- preferred policies
-Message-ID: <20261217124227.500509-11-joshua.hahnjy@gmail.com>
+Subject: Re: [PATCH 3/6] mm/memory-tiers: set the node bit after creating its
+ tier
+Message-ID: <20261217124417.500509-12-joshua.hahnjy@gmail.com>
 References: <20261211-mempolicy-fixes-v1-0-25d5529aa0d6@gourry.net>
- <20261211-mempolicy-fixes-v1-2-25d5529aa0d6@gourry.net>
+ <20261211-mempolicy-fixes-v1-3-25d5529aa0d6@gourry.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211-mempolicy-fixes-v1-2-25d5529aa0d6@gourry.net>
-X-Rspamd-Queue-Id: E4B2040015
-X-Stat-Signature: 1jzhi818dkw8gtdim1bqxhwa94gzextw
+In-Reply-To: <20261211-mempolicy-fixes-v1-3-25d5529aa0d6@gourry.net>
+X-Rspamd-Server: rspam11
 X-Rspam-User:
+X-Stat-Signature: c98s7ifhr8ydfa9rja7m1kpwd9frfnmo
 X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797511411-695295
-X-HE-Meta: U2FsdGVkX19XJnIOs1AkOqY1wtjR59FTbl7iomMbwstdw3I474zvzr5eSfA/wRPzS2cavpyAlWDXRuWEariJL6nqLLrC0fQjnJ3OBDb1zjWlOfHluz8FDYXCI8gLRG3/Q5bVELL2Y9l+beTU/qvc4dHr/LTuQ49hxanr9A9s1VB0eb7Hc96y0L8p7d288vmZ/MPYJxkiX6zhRrEnxT94FzvROqJjnBHr4ztzn3Dgp35YqL+JKc8neDKjBA2H2n8bwrR3NrNwdtdGEWo5RGVsetUj/6MqPnkY2RJ85NqTYGg2cJ+9V/ZsNVOh27dQR6YN3P+ijNmSNwz6qBxa2hbYnaoJcxBmbUN59fcG+WxpfGFW5krObThjOGbIURajECaEqVV2+ZIufLleVCFZmBN9AVkVoLFBQOkWNchmtgWg5vWH4Y8v6OwHi8ePkjroOoN0njPoJPDc+aPvbc7FwH8He1BCv/nxBZwSswgZpOv2qeHg+NaooxqcJ5U5ohsiVzv7RHxFSa9TSOJxxZ4d+2jeLJe0QEO4R7JFjfNLJoAc4wFJDiCjSRr0OCzqJHq1piPHcN98d2HkZftcsOfEH6ndaTUbL5N4aSZrvLooPfrYE1SpiuzMz45p414FjuKnQ9a9r0cui4+hmlzprnTsWoH9XloPcSpSV/3KUm5kdg7RQI436U6pi0jgM8kRqZ4fmDZc0Ke6eAm6ysI6lxneY7nR69VAq/q3n/i7pmsFydAjFtPtiVwJvQ7zUKwy8vPSPTe+nLPqKIEX01+03xWPW7qgue/OlbnaPbgNheQUXV0tEdaMHjZxLpyCPOGT8dmDlCeTijqzDelf9v0de88hz8LyMMfOiuRe91kzMIsrTCR8a2f5IW6hD1G6k79BRDAMWQvLvpy5kq4LBcjYvAV64C7kR21boutvq9l32rK3AKywNm+L1lzSc9WB187LwkFBABcpsV8N8Ytyz8rVB8s38Kd
- xERT149D
- 34XuIIauItuj+TxN/pmD5HT3TUid33SQYnlIG74u5lPtNhP4bsGPdGep8uMfSs2GwdwHYfLRAYjMZHAiMkFZVaR+7+59/Xh4yf24dQGUwuCtozYDUtsEMGCisJdJCtr6FxH7dcGZne2rAT07tkCDpF7XKA+LwJtZrmLEsSNHD4oPKrkM8GFK5NgutNFeScJeVkysKn2D/FYP9vKgy9qbXFpq1KYdUpfn0qURp65mEJHHrSlh68KMnYV6UC44E6vDaYC71tLX2RWpLqLUR5Px9O4N5F1Vm/PoatniymbcRMw0RWLeMd9wAca6z6aZQ8mMgg60yThEOP0dpPTaxPLqqrZWbNpRmya7F1KdRlWI251DUUREQcUegiTqSLvoOeJoEc8eZcQxulox7//vZqwiEkr1LkWN1ah7m5nXlbswp8Tg+PNR2twEi/egzoit8QrTdXctv2rNEJdryMQI352hN2MZzGK0J+82tpCG1moRSdhUgLGbXS42yFXT6n6d5TboHBy5lqjiJeRpakmlX9LjWYLg9Mb/VWkLeysKoTAX4LoXDqi5YIyX9VHvw4kjBxwxfYG4Svcf82pEPxYMkvNuaZX6B+2HKJSO230UAvcXR3jlRHBORnkNyN+w22AbYP9zU+IbF7wkoJYEEkRHNEyexrf9eh7Iz1v9o5jzVungxlPKiv1ywWPL5Wy4zehIt3o91Z4/DR5Frklfjf6FlPxT8f8pIqDj84Wp/urULWmRlRPvs9fwXsoaB0+U0G6jUmg3ZOvzLOAhsfjaM/K07eAyR76AVvUAKv6FSYUn2U6pg8bwfCZOKHdJINXENp8nvR+d8ys9sFOhRzMyf0yleC1SglNUDfr3YzK/+7LsUxu/hLXuYS0m7VCSTwdev+gM8a4keDUFy6n//OrPNICVBZOhtZbxSaQoJsrd+RnLY0L5y9zyDciZClWSSvkJzOqO9xkWeOCKW
+X-Rspamd-Queue-Id: A47EEA000B
+X-HE-Tag: 1797511562-577505
+X-HE-Meta: U2FsdGVkX1/tdRuJYfC/nxrZsXzOs+iKmxn3HpQ4RZzdn4U09uUKqipsgZwtitDF7TqIExBfSyUx0vwEFtUb46BJFY86UHcPKfb8bTKQmI/FOvTIsYg6/D05+cGqcRjaDYjGcJNpsM76kG6OUPyF5TTLaqYWxvVPsH83bYjy3HzLczZjnEk80GRxE9f1XQyObDIfFV3ppZoD8QgEE6gBvoAvCgU6gzg7xE9MgsBPyXEpg28SIHbbsOKPg3zV3lUnh6QcfrYAyCVXZ2ysauepVgr3N7quevfxEGc4yCvSuvJpICJymFzEkxqbbnfDNvK/F5ftRGkrZRn+nZ6u5cWXNCvtSOydkPQEqm2flksldbUyI9hEFEtqB1ggP7YsfzeExIWrahQ1yQ9Zg4Y6F6YvXdWVzwC4c8van9nLW+OQ8E7Vd/iVNF4UNwz+XF/6g1d4FGuLBjtOB9tNLiiBDhZFBppKrTrrzWfPKvlz+AhaJBWA8z1nd8owiXC1pwldJV3Gz5h4B6Lp0plwnhmdR2UAzWS0bJCf8lOOs/JzrrT8JKmrHZ5/9c/1v3jPkM5tuikgmPnWs1KW6cREurDNbArpHDWFaC36yVFqSQkd9TMa2TswfgSB7iXpWFKHFhCdFjJhsLXEXYN12P5rPh3xyVdfz8i+6ToKfwDeBTfSakXsmS6tpj/exaR65Z4C4vRocC1ZCevdanjk21tGprKQg7qAJUVL4TO8gykwlhAHtfTy3bA+jGgji4n4HheNH0X2EH3x6Gcy0U4Ic5DRkQrdgKz4m+wd4t206BVPv6BS44HzcMCNB4rKcEE4rz6MjpxBnmt/fnkBTdWrSWoYRQXu1KbilPb/41/E0/v9dqEtRq8wNHyG0IYVOjrPaZQNMAnJcb6QdslYfewjhgoCTB2+IKm7a2tInYplaGqmXxf05lF5rVsby5GUvNGGwaXGVoe7bLI8hqDnrMXoU8Q7X6nd9MI
+ W7jneM2l
+ UW7GTAg0P+g9vTFjwOnTAsrns8ZgbFtSnelXNN/YIXwfm+HZh7jOueN4b8dWC5zbBGyVy7H6Rxpu4GoSgNrI+rEwx1ubRXDFKlDEbsKtaGTgsW8OKtgbEYUo/0zDF4Sbx2678OR2qMjMxMFKGVLpd033+933OQueRJ2DvJk0wXTpwq7gDuRTcgET2X6nfTQwj7WUkMLhqLiv6EhDLOlA/8hthOcaHOIfSsHHnHpdt+gJh/H/nrtRK5GvZSsFb5J7Z6/eODDTjVvNj6GA8CFN+BDcYZ+DuM0i78E/dgYAMo7cPEBMO2CJwMv7V3LSaCRdp5nMlnLOkPH/j9TRCRlszNsGBCwjyjb4boHdqE2HXVMojEC7eew7HLk7m8r+/vD6BkO+xDz2poPBymf75XoC2pPYD6IpiABMgalw/sqn/Dqry7P34WNWdCMItezijpOZXWXQ81N3+AV6tLutEq77qFI3QZ9ypg8Ad53K0ajOHDoLjFxQFEzKA67gk09vgF9wj7OF8RSEyay1MC5snZVAXLDMwBeltn537DlP/gK/+eMQy3tJNYHGEjYEFNi/Qk9KwnMQVzADpvE4foY0FSTaXyxbaxA6c2c/4nT3o2zcigs6NrFvrE4NGG8lbN/XJhCxLCpQuzb/Wrwnzsy0uN8I2tPwOZWxAgi7byCPQqExHAGxA70It7zjLZkesJMYFgoYxNLor0WTlYcNSX+8KvnCq6wpR1zrZrYj8e6/xP051oo3lRuMmA5TNOFkyoNa6eKGOg9AyyE5X0eqYguldr51lglAWhmidSA4SJ4TeLbnNvJP+hBAhzpInOxilamBr8oujAaycXBVTqsAJwT7A12iqW9hPGox0elhH9i+nAjCAxJ8EQ8Sk+uNGp3dlj+hJwfzotntL9NZOdP1m7j2vGhTpmQhWGF5lda+lrpcfp/M+aD8vzuWwZkF/lAKQgtJr2rurwnjV
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -138,46 +138,58 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 11:38:38AM -0500, Gregory Price (Meta) wrote:
-> After cpuset.mems changes, get_mempolicy() returns the cpuset mask
-> instead of the application's saved mask for MPOL_PREFERRED and
-> MPOL_PREFERRED_MANY with MPOL_F_STATIC_NODES or MPOL_F_RELATIVE_NODES.
-> Rebinding overwrites the union containing that saved mask.
-
-Wow, compared to the other fixes this ones seems to be pretty easy to
-reproduce and also dangerous.
-
-> Update the cpuset snapshot only for policies that store one, preserving
-> the user mask and the existing preferred-placement hints.
+On Fri, Dec 11, 2026 at 11:38:39AM -0500, Gregory Price (Meta) wrote:
+> If tier creation fails during memory hot-add and that node is offlined,
+> a tier created for another node of the same memory type includes the
+> failed node in its sysfs nodelist. It remains registered after its last
+> online node is offlined.
+> 
+> This requires a new tier and an allocation or registration failure.
+> 
+> Set the memory-type node bit only after tier creation succeeds, under
+> memory_tier_lock and before publishing pgdat->memtier, so failure leaves
+> no stale membership.
 > 
 > Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/bug/linux-d2dfc928-c826-4137-bdde-085c94c24f79
-> Fixes: 7858d7bca7fb ("mm/mempolicy: don't handle MPOL_LOCAL like a fake MPOL_PREFERRED policy")
+> Closes: https://sashiko.dev/bug/linux-c0ebdd0f-eb2d-480f-91e1-a7d5f1954223
+> Fixes: 992bf77591cb ("mm/demotion: add support for explicit memory tiers")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 
-I reproduced this in a VM and verified that the fix works.
+Reproduced this in a VM by creating a tier with two memoryless nodes
+(but still giving them slower memory type the way dax/kmem does)
+and failslab to fail the tier allocation. Without this patch the tier
+created remained in the nodelist and the tier remained active when the
+other successfully created tier went offline. The tier works as intended
+with this fix.
+
 Tested-by: Joshua Hahn <joshua.hahnjy@gmail.com>
 Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
 
 > ---
->  mm/mempolicy.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+>  mm/memory-tiers.c | 8 +++++---
+>  1 file changed, 5 insertions(+), 3 deletions(-)
 > 
-> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-> index 3e751ebe1337..a126c3292727 100644
-> --- a/mm/mempolicy.c
-> +++ b/mm/mempolicy.c
-> @@ -549,7 +549,8 @@ static void mpol_rebind_nodemask(struct mempolicy *pol, const nodemask_t *nodes)
->  static void mpol_rebind_preferred(struct mempolicy *pol,
->  						const nodemask_t *nodes)
->  {
-> -	pol->w.cpuset_mems_allowed = *nodes;
-> +	if (!mpol_store_user_nodemask(pol))
-> +		pol->w.cpuset_mems_allowed = *nodes;
+> diff --git a/mm/memory-tiers.c b/mm/memory-tiers.c
+> index 8eda313cf619..72a2e6841ff1 100644
+> --- a/mm/memory-tiers.c
+> +++ b/mm/memory-tiers.c
+> @@ -565,10 +565,12 @@ static struct memory_tier *set_node_memory_tier(int node)
+>  	__init_node_memory_type(node, memtype);
+>  
+>  	memtype = node_memory_types[node].memtype;
+> -	node_set(node, memtype->nodes);
+>  	memtier = find_create_memory_tier(memtype);
+> -	if (!IS_ERR(memtier))
+> -		rcu_assign_pointer(pgdat->memtier, memtier);
+> +	if (IS_ERR(memtier))
+> +		return memtier;
+> +
+> +	node_set(node, memtype->nodes);
+> +	rcu_assign_pointer(pgdat->memtier, memtier);
+>  	return memtier;
 >  }
 >  
->  /*
 > 
 > -- 
 > 2.56.1
