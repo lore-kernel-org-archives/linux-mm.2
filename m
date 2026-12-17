@@ -1,121 +1,109 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F16D7606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:07:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ADFBF606A332
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:21:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m9PSyYBt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Em87IEMG
 Received: by kanga.kvack.org (Postfix)
-	id D181C6B0601; Thu, 17 Dec 2026 18:07:10 -0500 (EST)
+	id 680436B06AC; Thu, 17 Dec 2026 18:21:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CF0266B0602; Thu, 17 Dec 2026 18:07:10 -0500 (EST)
+	id 630FF6B06AD; Thu, 17 Dec 2026 18:21:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C04486B0603; Thu, 17 Dec 2026 18:07:10 -0500 (EST)
+	id 5471B6B06AE; Thu, 17 Dec 2026 18:21:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 3DB5F6B0601
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:07:10 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id A96A31404EE
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:07:09 +0000 (UTC)
-X-FDA: 85555012578.02.7AD29B6
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
-	by imf15.hostedemail.com (Postfix) with ESMTP id E648FA0020
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:07:07 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=m9PSyYBt;
-	spf=pass (imf15.hostedemail.com: domain of rientjes@google.com designates 209.85.214.172 as permitted sender) smtp.mailfrom=rientjes@google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 2C2806B06AC
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:21:38 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 929B3160409
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:21:37 +0000 (UTC)
+X-FDA: 85555049034.30.2AB3730
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf17.hostedemail.com (Postfix) with ESMTP id B145C4000F
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:21:35 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Em87IEMG;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797548828;
-	b=B72A52lBr0wOqd9YCB/IQAp2E1lKUUAX+raKf9wGnA+LLQL/maZKDTj3V+QOeQdlyjDxcR
-	P/TN6bE3gIZd5XSWZxIA4PP/JgBhBurkgGEIS1XzuxlL0eiTi8HGL0WFY9Jl5TKkjDukMY
-	WamIZREUyMiqjYgJJNQmx82OwV555kA=
+	t=1797549695;
+	b=WoxORluDoQb+k24wJi3Tk30B6yYz3pQ65TglUWlb95Xp7SMWLqy5ynA0eoZQLEsHEBwZwh
+	hyOrfojD41n2AFDP5Tnmy4cwR3F+ADhE/NNxsWpNUQXaPVAsMe6bswxa0aG6Kqzug7vHOe
+	US3Bp+WiQ+Zt2kM+Gm1y9ZPMDJ/rRmw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797548828;
+	s=arc-20220608; t=1797549695;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=HhPQMfVu6Qwkc43u4FLWhLXWx/2vPz0KvKCaZ/JUSzc=;
-	b=K5ibsSVLiUzxDxUfu1q357iPlrpKvq5DJXvhhXxdeD/n4Rmx7PN0hBq3u603GR9y/VGRWM
-	cdir/AYlYbgLvFJvPq5OQCtCQBCUdE4lRx1MlGBYqueChzX4YgiO2iNDguvOdlDIaWsHTp
-	RKIrKiSN5TXgAluno/I9yGZwKyK3Kic=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=vOTT1ys79wNIp33rnt7/Ktsc4+FHAge+IfMC8R9q1n0=;
+	b=Zc1DctoqpI8E+0ZLaKt+KAdCuehDzyYzjhZyEl34mhk0omoVCW8imzPFEh8IqpB2kwPjxu
+	1gvdYPS2DE4eLQ+aXd45bglP3/4xKYzV1vqJgwBv24QXEKlWEj/9xB307ueUls36RlL0cW
+	xW4y9/b9L0nFUSsB1WTs6Q0VdVw5KlQ=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=m9PSyYBt;
-	spf=pass (imf15.hostedemail.com: domain of rientjes@google.com designates 209.85.214.172 as permitted sender) smtp.mailfrom=rientjes@google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f146d5607aso33075ad.0
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:07:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797548827; x=1798153627; darn=kvack.org;
-        h=content-type:mime-version:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HhPQMfVu6Qwkc43u4FLWhLXWx/2vPz0KvKCaZ/JUSzc=;
-        b=m9PSyYBtQRrwh+aygnyAS/FPz5Kb33x+5Hb0KbI/95kplTPfkhYvPhRoy4p2ENYgxd
-         TDZZAkng3dcI0YMmt6IU/OgO+IgQlNvnAVs1IxDTGb9q13KuqoBIJEBiT04XQVTuAwyA
-         mw1SbjB2BKecauUrYCBYJLk3oNmTS7CgVf5xTBnA/BIXYoiZ6Ncvzkj8Idjm4dYiKvlt
-         BdYfFeRBAa6ZbV6UYIcaXyb3a8pPGeqii7tscXhPdbb/b1aYVgThej2LPnzOa6Y1C6dA
-         eawD96Y1a/F5+vFH+/gxAdl6iLoXB0B0kDZ4jJfkDVHJfFtLCnF5zxBGMuYRrIkBZbye
-         cEPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797548827; x=1798153627;
-        h=content-type:mime-version:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=HhPQMfVu6Qwkc43u4FLWhLXWx/2vPz0KvKCaZ/JUSzc=;
-        b=bJZNiVxlR6mpxMVRRtmlNnxNfpjunwZDETnFb+Hu0V/Lahh5024rqlJBomWgkJ46uB
-         J7xlPXyB+5U49Y4Hn+nHjBgonlqQ68TnRFFskI+YRfJqu9u/4hNzMzFIuVsA/UOboBHe
-         iBtA4E+R05KJ2HKLCRg3QCkEZcWujldhOY29wCxTR8Tzt3jyK5o6QZ9ub/J+rWxnSz0I
-         uw8xgXlSl/3y6YPcynlc01s1rbnWa3aLTTdS0p9RwFfFEDW//tDYYNSIbygPD9QqiFP7
-         OihhFLNh4K2qiB0G7xL0bKbwgnWRQ61jgw+/DItT3Bmy0u1ZRlALH+zQOOmHZoRD1QaB
-         Mnuw==
-X-Gm-Message-State: AB4q+uFGDLV9WOwllfZVWEwPWGy0Rp5XxqqYLlDEfj91YM+UWVFjNawh
-	L9wHkIdpdRJQFDiI9tL/ii3Z9eKVzzZueCqT97cn5GJ6CjGQ0oIOK9OOL113JmAL7Q==
-X-Gm-Gg: AZFdTZde9vBrU8uWWSxKLIPHcRYIWb0d+F9EQwpwXYFuDoHkqgCFSpT9LlNOdFSTNU/
-	Zear3bMBIZuWDJ8bQY3ebGkxod207g8+OsgZPtOcAaZWdL+C5CwdfpEHDFYozXSjr5aIL1pcPZF
-	nITZgbB7+cC5JDMz0tOXO0nKf9ShraWO7S+n82KeZVUMTl7huUZ2RfuSj0lIUTrn9eOKfHy9MIo
-	5qlJ9zq62zdAdTkE1Z1KMd1ITsOhwJSgB5hKoXBwCndJ4oHeO9LIOTtjq/bruZi0qvfMuo3ru+J
-	B9SBWAry7qKBKIMBpJ73p6Jt1rHf20rRLSx9h/wO7I7umoMtRkQPFWlaBu+QmRGbhURUHJ0BU2H
-	eWm5TcbZiYYcw2VSZtC4ThA115bkvVyxwGBHM9RmlzOSZizsAAmjcGT8rre1yPEV0WzshmF5quJ
-	hAir5vTAQ77u5r6X+qaWdhWJ368/UADzjenJJoqSbDe5zSt0onn4JE8z0kFPe0zohwvwNNMrrDz
-	b9/LMHm3AZsMzEIq9mdK9o7N7sSfoNyRGwwTkXQ3Ousdo4wDpVc6kzIqmvmy2bsnpRBGjp6iDR7
-	SuoPBd3uA2jSsKwnD1OVr/0h3fztDkg1hgBCe5GSKIlPkBgCpVGvFR1Dfp2w017jpmQOE073HxR
-	KcD0hBJlbbIGMohFqgaWkPi6WqdmJPf8y7bymJBF2q83xR35QWj5VhOfue5RDWn+qaw9n2+71Ev
-	tEDRtC49FB86LiijeiK1V5TlRcmh2AIzklSPjBk+wsrPb3Pv1MyJ9xRHCusCHqQfWxuZ0ygr7GV
-	q+hryrGfpmXHywP
-X-Received: by 2002:a17:902:dac1:b0:2ef:d8bd:38fa with SMTP id d9443c01a7336-2f56cff7e01mr76635ad.16.1797548825980;
-        Thu, 17 Dec 2026 15:07:05 -0800 (PST)
-Received: from [2a00:79e0:2eb4:9:323e:5013:aba7:54f7] ([2a00:79e0:2eb4:9:323e:5013:aba7:54f7])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf7897bsm7090183a12.18.2026.12.17.15.07.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 15:07:05 -0800 (PST)
-Date: Thu, 17 Dec 2026 15:07:04 -0800 (PST)
-From: David Rientjes <rientjes@google.com>
-To: Davidlohr Bueso <dave@stgolabs.net>, Fan Ni <nifan.cxl@gmail.com>, 
-    Frank van der Linden <fvdl@google.com>, Gregory Price <gourry@gourry.net>, 
-    Jonathan Cameron <jic23@kernel.org>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
-    Raghavendra K T <rkodsara@amd.com>, 
-    "Rao, Bharata Bhasker" <bharata@amd.com>, SeongJae Park <sj@kernel.org>, 
-    Wei Xu <weixugc@google.com>, Xuezheng Chu <xuezhengchu@huawei.com>, 
-    Yiannis Nikolakopoulos <yiannis@zptcorp.com>, Zi Yan <ziy@nvidia.com>
-cc: linux-mm@kvack.org
-Subject: [Linux Memory Hotness and Promotion] Notes from December 17, 2026
-Message-ID: <e03c6829-6d33-4cde-4ad0-4dc4d1553b2e@google.com>
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Em87IEMG;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id AF2606118C
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:21:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6903F1F000DB
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:21:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797549694;
+	bh=vOTT1ys79wNIp33rnt7/Ktsc4+FHAge+IfMC8R9q1n0=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Em87IEMGXWHEo5XR5sXP7dNJIYDwSR89UTPh1Dp1RCM0uloxqZCc9Mp4S27xgQBGu
+	 KR4B9vnEOHGTxMRpEWXgo5YOkyOF+20j6gNsqBpXSDQp1ZIw116azChxuSRoHP6tU0
+	 ni+XXF1SFgartw8QgPbOo4/rzU4uPiV3aTrKGzEVAV6Dre0wp1aOzjJBJXqnkD9Kad
+	 DVZOwHxw3GoxomcW+uQeBAXO9zGas5oSiagWpsUpXOiBrtkPgAaJazrOejji41e1GP
+	 OQ7+lxYaebL8nLBhJtU/EIs+TlpTnjrGi8ql1tf7NKpxFb0jjZMjYm3am0wQdcuGqT
+	 W1dUqo+d97c+w==
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94b0803169eso151212385a.3
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:21:34 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEIVinyfNe0IBj2YfF0kn45OwgqnJE2zTYIxmQ04m4XPxXUZ7/nCe0/V+xp6ZTvUIbqdcztY9SIMA==@kvack.org
+X-Gm-Message-State: AB4q+uFLDTECNCJV4DOdllpcPLXw7536L5ke6l5GLYNCGm3LBpGTVKnb
+	rTfxD58E3YHTnQZsmmrlJadcwmrX+gCdeP93feV5TVvRkb8dMXTepZwzDlwbMBRIukq420aL0Mg
+	orQLXtD797q9zUEWZI3+8JvZP1u3PjrM=
+X-Received: by 2002:a05:620a:a29b:20b0:949:730b:53e9 with SMTP id
+ af79cd13be357-94f11621837mr502968085a.31.1797549693800; Thu, 17 Dec 2026
+ 15:21:33 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: E648FA0020
-X-Stat-Signature: ad4a7rce9exifq3h4ikis6k51abyym8u
-X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+References: <cover.1797540904.git.chris@chrisdown.name> <aecb4711f69942b318211b87becbd12accf42f87.1797540904.git.chris@chrisdown.name>
+In-Reply-To: <aecb4711f69942b318211b87becbd12accf42f87.1797540904.git.chris@chrisdown.name>
+From: Barry Song <baohua@kernel.org>
+Date: Fri, 18 Dec 2026 07:21:22 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4y_5wLjg9EXB4_K69R_r_Xz+HjvGQQ+LgiZ5ijNiErzRg@mail.gmail.com>
+X-Gm-Features: Aa3M54pMYiPASvQ_jYB5wJgEeSn9oTNCRIaOdMcn65ZQh3LfJ28CKtg7S1xwDHo
+Message-ID: <CAGsJ_4y_5wLjg9EXB4_K69R_r_Xz+HjvGQQ+LgiZ5ijNiErzRg@mail.gmail.com>
+Subject: Re: [PATCH 1/2] mm/mglru: actually full walk on memcg_full_walk
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+	"Liam R. Howlett (Google)" <liam@infradead.org>, "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Michal Hocko <mhocko@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	David Stevens <stevensd@google.com>, Ridong Chen <ridong.chen@linux.dev>, 
+	Thomas Andersson <thomas.andersson@gmail.com>, Yuanchu Xie <yuanchu@google.com>, kernel-team@meta.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: fydof1m3c6qo1kybkannnfsqsgws4qq5
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1797548827-380757
-X-HE-Meta: U2FsdGVkX1+jVnOKHz19F3QGjwnbG0O9F+38DHswulIlkMpU3kjt4Gc5ffHsLbXZaUQenP4AGURSdsSR0ImVLWxQ6sGUy+tSPilBGW+np8Yf6WIqKlFSOj8PHPgE7lTQCGg97uAw/l/k82tj0d5SImBlCWiPcoTcOWAJ3VVR/hZAsLmbbH8yhpBfJ4n+dariinP0n91dWZGT8bjcpWQzEJhhxi1czf1/17nqIrD12LAyk3p6l0l0x92Mikg1pOpJ1osMR+/PQ+feukGP5I46DneJGahFfwwCu8dOyAWXTJpFyf1uYczt1wA8puD9ID2sIBuRE1BNjO92zyoW7sKkjWVDBgWU7pBVkCswqx28vtfakmHj3UEIusdG0/7MqVFvWZY1Y9VABlupiTIgaYhSBzTLUGoz4tR1k81KPql1KtfbYqEjBUGFPjGgqbQRSFYACUh//aToa67oKKQ9ZYjatYqn+tZ4P3qhS/f64U+VP+6lgvj8Y9J6EEA1Xf8noscsyqa1u5a467ev4r3hv2k5Z87XUcH5EZ4lWMwe+2lUuRRv7zBRgb/Wu6ucMwRD3N1X2sv495z8tjmI6J3ij3lPXLCjhpcaXTtB1vqwAno1qZlAespsV2npw71Db7GzJy+C83T2utQ2jcC3S9tln+dcGNQ6hpX0mpZjZFoHXmUeWSNEP93ZgZAb3RPQw9NRlZ9jbKX/uV+ksqSlIv5pdrgNYHKcyMRDqRj5s4+yT2M32CKclzi5DoWqs3tuyHoKATXDe9YlYE85/M8JJrGire9DZ1KY5Agf5AwlBiTz3imfHFfXIDUc+biHVYlVw6mfpWFYH/RtwI54Py1J1Q6SUQd3NdrxA4V5SlIKGRJW9gYYV4GnxHSlvn4M4osxmv5T1dlchSYeoJqmDKq0FFxvfVJrTGTluW6LHk8FBzl9xfRzFl32q4ioRwM8YvopGN8AEjzy7xvRic2z2IjRNABouPG
- gDqy8JIb
- Un/OFJYg/axMhoGtxbGNnRIYwl+MA0n05clI52X1nTvokQlNGdUksYXHFPCCuqC8qEGrVXjnusOS5vcz1TZjtTI1idYU0s/zW70tMoW57LjoksS3Xg0t/Td0ay5ymbY3PtJ8pAEUfmkj0nsd906+mnU7QjnH7hdwr5tuviPMnsmG6DLsW8JG93LDSaXy4Ty6U3xRQz5gZ6G7kOz4k8rMRsdWLHF2Tb6sIXc9Y8vDd7IHK6RiAB1CkiGa2257zlMyougIt0EhjAY3SRMdkv3cJgzklVYtcRJVU1Nve8C88SeSTu0aTPjm9gW+zyukny/8fQdLohjXMUdpFGdpXTHXCujwO02RLwlTGo1e2iI3OjMPtM8+jOrEnwrNrxFog8mbTadExwjwhAi8geLZUpmTaI6I+XpGAQzhvgHu6yl/vQ1f0FHxPFoTrDoNat/pZ4txtK8eFelW1xFc/rwMVRF9ZloDh2RlzqGIOKouoToKdmyq8H80/VSyfQWtjlseKMOIkm8AzmNGwaU4ws1Vd6VaJINN8bCePamQNaUzLGDaUWLs2900cu4ULlhxICqbgDmJsICT+XKaVqJzToUyCcE6rPEUj7VLDsigr9jkRXFJqiIbh7WoiIahrv+7QW3Mos+Wx5+5/q0c0xFvL9vE9PwlUYL+c7w==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: B145C4000F
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797549695-347374
+X-HE-Meta: U2FsdGVkX1+WXBdk1qQN60Qsln9ojtKX7r4hwUdwe5+McGB52F0dG1qvEJ4/7mKqYExdKHSdR+/6MpQFPPmyUGEnZbEF19h8tlCxsjHTreVQlfltHx0O7cHGwnA8wg+VnnM3tikDUPXbX5hgCw+GVN4UOKRDXlfiErrgoVbVx1TbTmZNwv6mDa8TfDeEuCGd+P9VZaoWw1qigU0GzOZELVq/aJxasCSwc1aHNHSDTtwt1TGF6JVupnaL6vKhoR7pG04IJ3LEfKJAKQJlF3jrlVCXvBmK6xYuMxkfhJGWEHzPIeo3Spwb24+whZqe5oMcO8Xb6umt5GX2esMsJ6cXqvlhAHIwqKQrsue6IReZwHayhGft2b4BfXkWUWpsZvb1jkAx47W2xw2ENbvIFxp4z9LsmO9W6K1evUSw5iPjTnWveTG90b3TUP1iOoyF9x7AgT+mtvNnSIhBap8FWBTA6/sJLci8oTpw0p4ociy/GxQ2vEFXwRA298aln//xyK4tESayFiu3wALx4XuFYuTyJ0UoWlwoILPskyfF7uAuNqxoYieACcm6rwWI6YDTj1z+R/GHojftyUx/CWygb6pJpbJp61LXxEVC7bnbYRBW1UnH8pKQnUHFypRYryGz8OhLDXr8nqQo2M/SOmLcUtpBhHmUwtMUvRREboeDC4wciqfqsaTZ4bhnZgZTFMjhVsjjA7WO6HgARNLkJetFvYFfSsK8BpWcBuxncyHE8l+n3o0OY1rRsNQWbmdLqJcjzALlbbN1NyQrv7HMLMbyI+KwcEyf2mhb3HafrtN64a3Lx5uhJsyqrYxb0mo8WfwvkIk6Y8RNg0CeuNJZEEQlKdV01bxSNrsP9B3P7jRdM1lgHMbOlMMHROHn669/lUyUQBmqXLo5ZGwT5z6sNXlRvvrF8TEKuAdEZjHzBbHlhJQDJNTvFDuELyOB0GgCEh/n81uyqxnm6i3obGqRrAN+MR+
+ vxINrM8O
+ 8gmj8BQ8n/YRF5kre1c2kDRZf7xLHWrvgA6gPqgER5bSG7ko7ToXDFxfdCN5hBE9oei+RZ4JmpyN3ivCB/FNbCpJXcHiTsvLAkbwtKA39irUsB+R9pQeff9d6rQMVF5bHSQCWkk8eV+H9/+Dru7crSJFzdmd0LaDQufhTF5QkHvA3z6viZDs4imO+AcFdT61IMXLWQ37z1TFXDMWLczBZrMOzFWZm2I1gEkLmCTU8K0nLFhUC1HSkZPgCpTZgSMYUV7raqzEMuaTFNx64WMvyquZnII+jj2uLnqECACzS2QlX7bDXRhtR9xgmXxr8M7FlOp38sYvXLM3U3fXNO7S+Uen+dG74SZRaxgpnoVapIuySLaGl0X6c/egAhgD62V6yaPKlOshCBLIHm6rxKplEeDOX3rN84V88jHVjoL+OZWL0ItWqsZJ1Bqhl15w5oxSYVMh5NVyonOA0vFpZiGaXC9zhvFxN8n3ovUuS/9pCFVLE7W/JsiwvxGzsrMDgBwhgXc2hcNq22KTA199IALTLuJbo1MwZK/ny8Mf2tykH7MadfjU7309pEP29tfVoVSHwf15vdGFGp6+d6iYDQARwU7fVaCB3NxZ+1AGTZpIbkCrPgtWdJyp7C4xooAQdwUsC8dELow3HDoQF0hO3WblI11RDrmUIoNo0dGi9k0Ffbv6/ofU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,107 +112,62 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi everybody,
+On Fri, Dec 18, 2026 at 5:01=E2=80=AFAM Chris Down <chris@chrisdown.name> w=
+rote:
+>
+> When direct reclaim has gone through all of its priorities without
+> reclaiming anything, do_try_to_free_pages() sets memcg_full_walk and
+> tries again. Only after that does it override memory.low or report
+> that it has failed. On the classic LRU the first attempt may have
+> walked only part of the memcg tree, and the second visits every memcg.
+>
+> Under MGLRU, root reclaim instead takes its memcgs from the memcg LRU,
+> and the flag is completely ignored, so subsequent attempts simply repeat
+> the first.
+>
+> shrink_many() only walks the old generation, so a memcg which has been
+> moved to the young generation is out of reac. It also walks without
+> memcg_lru.lock, so it can find no memcg at all while
+> lru_gen_rotate_memcg() is moving the out of the old generation.
+>
+> This is not so easy to hit right now, but the next patch will move every
+> memcg below memory.low to the young generation when it is skipped, so as
+> you can imagine this is fairly important to fix now :-)
+>
+> Fixes: b82b530740b9 ("mm: vmscan: restore incremental cgroup iteration")
+> Cc: stable@vger.kernel.org # prerequisite for the next one
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-Here are the notes from the last Linux Memory Hotness and Promotion call
-that happened on Thursday, December 17.  Thanks to everybody who was 
-involved!
+Hi Chris,
 
-These notes are intended to bring people up to speed who could not attend 
-the call as well as keep the conversation going in between meetings.
+I'd prefer to avoid introducing shrink_all(), as it could hurt the
+tail latency of direct reclaim. The current memcg LRU is designed to
+reduce reclaim latency while maintaining fairness across memcgs.
+Having both kswapd and direct reclaim follow the same memcg LRU also
+keeps the design flat and simple.
 
------>o-----
-Bharata updated offline that he posted the v0 async migration patch set 
-last week, addressed review comments from Shashiko, and plans to release 
-v1 with additional benchmark numbers in early January.  Gregory noted that 
-early numbers in that patch series make it look very compelling.
+One question: we already have a memcg aging mechanism that advances
+the sequence when the old generation becomes empty:
 
-I asked about workload testing for the v1.  Davidlohr stated they used 
-sysbench, xfsbench, and database workloads for testing, emphasizing that 
-high-level benchmarks trying to use maximum memory are ideal.  He also 
-suggested database workloads.
+        if (!pgdat->memcg_lru.nr_memcgs[old] &&
+            old =3D=3D get_memcg_gen(pgdat->memcg_lru.seq))
+                WRITE_ONCE(pgdat->memcg_lru.seq, pgdat->memcg_lru.seq + 1);
 
------>o-----
-Gregory questioned whether CPU cycles for async migration should be 
-charged to root or individual jobs, while I noted that a system-wide 
-approach similar to kswapd is worth considering.  Frank stated that 
-charging to the system avoids high complexity, noting their own daemons 
-charge to the system container.
+So I'm not quite sure how reclaim could get stuck with an empty old
+generation. Could you elaborate on the scenario where this happens?
 
-Gregory argued that charging root acts as a counterbalance to kswapd, but 
-raised concerns about fairness and preventing a large workload from 
-starving smaller VMs.  Joshua suggested charging root while letting 
-kpromoted handle throttling and fairness, though Wei and Jonathan 
-emphasized that second-layer bandwidth is a more precious resource than 
-CPU time.
+I'm aware that concurrent reclaim may delay the detection of generation
+changes, and David has a patch addressing this:
 
-Gregory proposed making folio registration failable to fall back to 
-synchronous promotion and enforce per-cgroup limits during bandwidth 
-contention.  I concluded that the group should initially charge 
-kpromoted's container and address more complex solutions later.
+[PATCH 1/3] mm/mglru: rotate memcgs as soon as aging is observed
+https://lore.kernel.org/all/20261208-mglru-aging-fixes-v1-1-7005cc8d3f9f@go=
+ogle.com/
 
------>o-----
-Davidlohr shared a link to their CHMU branch prototype utilizing perf 
-auxiliary buffers and DAMON frontends.  Frank raised concerns about 
-hardware reporting false hits and high churn during prefetching, where 
-copying a page causes prefetched subsequent pages to be incorrectly marked 
-as hot.  Davidlohr and Jonathan noted that hardware lacks visibility to 
-filter prefetches natively, requiring potential post-processing software 
-solutions.  Despite these challenges, Davidlohr reported solid numbers 
-without observing migration ping-ponging.
+Does the problem still occur with David's series applied?
 
------>o-----
-Gregory provided an update on a coordination meeting for private nodes and 
-noted a newly posted series addressing compressed RAM extensions with 
-writable region dynamicity.  He stated that the private nodes series is 
-facing review hurdles and is unlikely to make the 7.5 release, targeting 
-7.6 instead.  Jonathan suggested possibly splitting cleanups and logical 
-renames into smaller initial patches to ease the review process for David 
-Hildenbrand and other reviewers.  I committed to following up internally 
-to assign a dedicated reviewer for the private nodes series.
+I'd really prefer to address the forward progress issue within the
+existing memcg LRU rather than introduce a separate reclaim path.
 
------>o-----
-Joshua discussed a recent patch set skipping migration during memory 
-control group limit reclaim when DRAM is free, prompting a broader 
-community discussion on cross-tier LRU management.  Joshua and I agreed on 
-the need to prioritize memory reclamation over migration, while I offered 
-to share Google's real-world policy experiences.  Joshua also mentioned 
-Zi's suggestion of a weighted charging mechanism where DRAM and CXL incur 
-different proportions of charges, which Gregory viewed as an interesting 
-thought experiment.
-
------>o-----
-NOTE!!  The next meeting will be canceled in favor of New Year's Eve.
-We'll meet again starting in 2027, happy new year!
-
-Next meeting will be on Thursday, January 14 at 8:30am PST (UTC-8),
-everybody is welcome: https://meet.google.com/jak-ytdx-hnm
-
-Topics for the next meeting:
-
- - discuss current status of CHMU driver and its integration with DAMON
-   or any other generic backend as needed
- - update on Bharata's asynchronous promotion mechanism now at v1 and
-   benchmarking results
-   + discuss CPU charging for kpromoted and whether we want to do
-     something different than charging to the thread's container
- - update on private node support and CRAM
- - discuss userspace approaches for handling memory tiering fairness
-   proposed by Joshua
-   + discuss adding source node and swap parameters to memory.reclaim
-   + do we need a different tiering interface?
- - update on combined patch series for supporting non-temporal stores in
-   migrate_pages() with memory error handling (series from Yiannis +
-   Huan)
- - discuss Shivank's series for enlightening migrate_pages() for hardware
-   assists and competition between the kernel and user use cases
- - update on Bharata's support for sources of page hotness and hardware
-   support
- - Teja's update on SDXI page migration based on AMD patches and hardware
-   issues being encountered that do not result in page migration
- - update on tier-aware memcg limits status and production testing based
-   on the latest major overhaul
-
-Please let me know if you'd like to propose additional topics for
-discussion, thank you!
+Thanks,
+Barry
 
