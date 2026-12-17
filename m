@@ -1,102 +1,150 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DCBB5606A322
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 06:12:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F0CCD606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 06:15:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=EmFgJHG7
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hSUDFR8p
 Received: by kanga.kvack.org (Postfix)
-	id B5A826B00EF; Thu, 17 Dec 2026 01:11:59 -0500 (EST)
+	id 065456B05B2; Thu, 17 Dec 2026 01:15:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B0D286B05B1; Thu, 17 Dec 2026 01:11:59 -0500 (EST)
+	id 015EC6B05B3; Thu, 17 Dec 2026 01:15:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9F8D86B05B2; Thu, 17 Dec 2026 01:11:59 -0500 (EST)
+	id E468B6B05B4; Thu, 17 Dec 2026 01:15:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 712996B00EF
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 01:11:59 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id E7D851401FA
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 06:11:58 +0000 (UTC)
-X-FDA: 85552454316.28.528C259
-Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 4C0B040007
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 06:11:56 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=EmFgJHG7;
-	dmarc=pass (policy=quarantine) header.from=huawei.com;
-	spf=pass (imf07.hostedemail.com: domain of longwei27@huawei.com designates 113.46.200.224 as permitted sender) smtp.mailfrom=longwei27@huawei.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id C68416B05B2
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 01:15:50 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 40AFBC01FB
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 06:15:50 +0000 (UTC)
+X-FDA: 85552464060.21.533DA9D
+Received: from mta0.migadu.com (out-100.mta0.migadu.com [91.218.175.100])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 2281B1A000B
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 06:15:47 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=hSUDFR8p;
+	spf=pass (imf19.hostedemail.com: domain of lance.yang@linux.dev designates 91.218.175.100 as permitted sender) smtp.mailfrom=lance.yang@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797487917;
-	b=bt0Y1UtlHpCECXVwTcvQiSaa9YTEbZbgHjI2Xng4wkv44qnSXufUM1sYxzjbdZHiS4nEd+
-	TgT7yxjQ8rsxgssxjnMDLgi4PHt4MlUTewNi9ULR2/piAoUAztWNdHWxrUCxFNc0Xq/3Q6
-	qEjGHSuIxIot9v6onG4quQ2AHFuiow8=
+	t=1797488148;
+	b=W/IuTQlw4U62NrYLdl3YWtBtWakrmdUqqTUSaXWhUk3q02xJ8JhBHHyOs0OiXt1e66Kec9
+	sxPOAxt7bMPjxCdV23rbPwnZpiAU86FabFgRQdZArNHppd4vtzkYsYIZ3MIBA6nJmEc1yz
+	NpyBra0/ux0cZLoh7OfyOBeGjN3HUrA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797487917;
+	s=arc-20220608; t=1797488148;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=cVYIyI9hXI7iI4oMvdMGgEnlGS5YNE3RxLc6vi2Uue8=;
-	b=rc3rKirp0bX6uEbWMNvNCcfnF++MC6ozflNwkmi0jU/dSL7ffnqsW+ukjh/NxLhQk+6o3P
-	F3UYAJSgeVYKSUcc5tldXvQFvxS7ZXDCZF0glmFYW0hbvTRyutdtxmcPzz9XJvM6Jlbv7R
-	D0nKqqRgvVzz1bfY5QXgnutmj2kpKo0=
+	bh=Z8j2koAsjR5VLkUQH7e3MSyN15HjnnIDnZAk4kIfyqU=;
+	b=IJrCX5TlJL2k+Dg9i0kBfQHNW3SjvaV81XE5s9wYzt0DUTbdvvrbkkCKU9zwxPh/Spjtdt
+	045ObnPjKOsboYhtbOSiYG9x5BcN447leCjDssf+Ix0eNHvaI0FGEWNTWPy4foAV3Akccu
+	byoh2T9CrQvH+LE8Ejq149rceeB/xvo=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=EmFgJHG7;
-	dmarc=pass (policy=quarantine) header.from=huawei.com;
-	spf=pass (imf07.hostedemail.com: domain of longwei27@huawei.com designates 113.46.200.224 as permitted sender) smtp.mailfrom=longwei27@huawei.com
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=cVYIyI9hXI7iI4oMvdMGgEnlGS5YNE3RxLc6vi2Uue8=;
-	b=EmFgJHG7d+f4tTQpkiy6EPh4Z6IbBSTcNkKZxHeP8mOy8JwGfTG4+UTuNUlJfqPb2KpJsjlv9
-	OJu9SM5IolkzbHMSvFLxJDg5YAQBWWS0/OAwWnhPn+x5lg0kBI5ZQFRPTaYRlNoknkpmoyzX3FV
-	j9nMC28IEFGJWuTMSMoMWXk=
-Received: from mail.maildlp.com (unknown [172.19.163.214])
-	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jqgPF4hsvz1cySj;
-	Thu, 17 Dec 2026 14:10:09 +0800 (CST)
-Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
-	by mail.maildlp.com (Postfix) with ESMTPS id EB2774057C;
-	Thu, 17 Dec 2026 14:11:48 +0800 (CST)
-Received: from [10.174.185.4] (10.174.185.4) by kwepemo200009.china.huawei.com
- (7.202.195.26) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 17 Dec
- 2026 14:11:48 +0800
-Message-ID: <1bf02c0c-f60f-4610-aa08-94cda08b8bb9@huawei.com>
-Date: Thu, 17 Dec 2026 14:11:47 +0800
+	imf19.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=hSUDFR8p;
+	spf=pass (imf19.hostedemail.com: domain of lance.yang@linux.dev designates 91.218.175.100 as permitted sender) smtp.mailfrom=lance.yang@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=eVDPwLHbQMSqAYPO4CGxdSahotC8xY+HIMB9AQOWPDw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797488146; v=1; x=1798092946;
+ b=hSUDFR8pVxihgERAwhKmN5TDwTNu20e4cRmGOU6U+LEeW2eU801xAGLf2l3WbgD4k4GcMQHo
+ EAGdYvdV5JjBnqDBBJan9y/rZhk4VRHUCbJhc4Rp7btobI7riJ9RzjZprw4XCftdZe7FiEjBD/E
+ cSzRHSLxFUBhN3hUwOfnoPs8=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 1613460a3e6866a4;
+	Thu, 17 Dec 2026 06:15:45 +0000
+X-Mizu-Trace-ID: 1613460a3e6866a4
+X-Migadu-Flow: FLOW_OUT
+From: Lance Yang <lance.yang@linux.dev>
+To: david@kernel.org
+Cc: ziy@nvidia.com,
+	matthew.brost@intel.com,
+	joshua.hahnjy@gmail.com,
+	byungchul@sk.com,
+	gourry@gourry.net,
+	ying.huang@linux.alibaba.com,
+	apopple@nvidia.com,
+	akpm@linux-foundation.org,
+	balbirs@nvidia.com,
+	yang.yang29@zte.com.cn,
+	xu.xin@linux.dev,
+	ran.xiaokai@zte.com.cn,
+	osalvador@suse.de,
+	djbw@kernel.org,
+	ryabinin.a.a@gmail.com,
+	rppt@kernel.org,
+	peterx@redhat.com,
+	surenb@google.com,
+	chengming.zhou@linux.dev,
+	hughd@google.com,
+	jgg@ziepe.ca,
+	jhubbard@nvidia.com,
+	ssengar@linux.microsoft.com,
+	wei.liu@kernel.org,
+	namjain@linux.microsoft.com,
+	mhklinux@outlook.com,
+	romank@linux.microsoft.com,
+	airlied@redhat.com,
+	kraxel@redhat.com,
+	baolin.wang@linux.alibaba.com,
+	liam@infradead.org,
+	nico.pache@linux.dev,
+	ryan.roberts@arm.com,
+	dev.jain@arm.com,
+	baohua@kernel.org,
+	lance.yang@linux.dev,
+	usama.arif@linux.dev,
+	kas@kernel.org,
+	anshuman.khandual@arm.com,
+	vbabka@kernel.org,
+	mhocko@suse.com,
+	axboe@kernel.dk,
+	dhowells@redhat.com,
+	willy@infradead.org,
+	jack@suse.cz,
+	muchun.song@linux.dev,
+	dave.jiang@intel.com,
+	steven.price@arm.com,
+	rakie.kim@sk.com,
+	mgorman@suse.de,
+	rientjes@google.com,
+	aneesh.kumar@kernel.org,
+	shikemeng@huaweicloud.com,
+	linux-mm@kvack.org,
+	linux-cxl@vger.kernel.org,
+	vivek.kasireddy@intel.com,
+	ljs@kernel.org,
+	richard.weiyang@gmail.com,
+	linux-fsdevel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	sashiko-bot@kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 09/28] mm/ksm: don't merge a migrated KSM folio into another KSM folio
+Date: Thu, 17 Dec 2026 14:15:38 +0800
+Message-ID: <20261217061538.60478-1-lance.yang@linux.dev>
+X-Mailer: git-send-email 2.49.0
+In-Reply-To: <20261216-fixes_core_4-v1-9-294d43c772ab@kernel.org>
+References: <20261216-fixes_core_4-v1-9-294d43c772ab@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/2] mm: memfd_luo: pick up seals added after preserve
- at freeze
-To: Pasha Tatashin <tatashin@kernel.org>
-CC: <rppt@kernel.org>, <pasha.tatashin@soleen.com>, <pratyush@kernel.org>,
-	<shuah@kernel.org>, <akpm@linux-foundation.org>, <linux-mm@kvack.org>,
-	<kexec@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <hewenliang4@huawei.com>
-References: <20261130023247.2728481-1-longwei27@huawei.com>
- <179721961025.2127881.7900370718141885444.b4-review@b4>
- <6e2e475d-6e95-4baf-a531-5b76d8e992b7@huawei.com>
- <179746008421.365485.9323261742568399381.b4-reply@b4>
-From: "longwei (I)" <longwei27@huawei.com>
-In-Reply-To: <179746008421.365485.9323261742568399381.b4-reply@b4>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- kwepemo200009.china.huawei.com (7.202.195.26)
-X-Rspamd-Server: rspam11
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Stat-Signature: rb94fxfrqjcn9ggwy36635mcxdd6hjgo
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 2281B1A000B
+X-Stat-Signature: kxho183335mz3hynwswcygrqdirksom3
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 4C0B040007
-X-HE-Tag: 1797487916-314443
-X-HE-Meta: U2FsdGVkX1+XOscOTCsZ2wXBgc6BlJNv6s14K6nOr/FXBahp4rxfdkLYasmcOM2QXB9bmF70PPT7/HGkkIMOxW9PapVQNCqGFDu5ofTyDQnr8gUXLwleeLFrNzHizT/RLMN4aQgpxuR8FoTlpFBWkGYJOaHxrNeCjxBtwFEkjayPXA5koT5gR0Q18XSLjPDsVtnchfk0bWtqauCSvqbqNANYSVy1d7xgkhL/TrIsZ+aVepu9/m3IwH033vnZsz5KEJF9vyUQko2FXN+MXKSVtKlM+zZQameBPreQ6FUXFuoMM7r/1R5hospLORm+O28ufwr6s4+Cd1uTq8XCi5cAbg4gKUsyLGgxMEio3HSJ0VacvYv+dnylJJBp7T5OxJV46ZLmICRO4h+3qPH+CUm+FhuygpTz78L0uJ5mWjbfi0CM1Xc54wQt4EO19WWRCAEOBTh+oWa6VVEcF4U1qj279+XkbLf7YpnlGISGX+VtDlcI71OGwH1Fc0LcEk78t6QJJiSTJObeRYeL/CEXZPjuM+L4T/WwEwpAvfuA+93KQSzinouNCiTTGFKjZbkUCChg7PM8Z8Vo5cLNdW0TDL2tzcLL44xD1dnWSw88F/P/4YV8uX5Me7T9FY0/jRju1r4vLCyVvO4bMiZpDoh9BFSmgQEXvr08giPp6+rfl4m6GALlyJoEjsvERx+ejaP3ZEnlVwDecTLXs5OfQm7e8zhD76LdDfl90UFg2te1CVAi83VszrkDSMyGvdSrmeasoAOvp3LuQOYJBdc/uWyndIiq11JKyVCMQ8ww6Sp0UVuaRblhD7exrJlKEgONovdIRoxZmZwryoXpTRDEH1tYDm/fV3GfUqJRcxzqggA+Eb13eWkBKkR728lynqrzhp4T630tqrlKlGxfXK9WiTs/1XzIre6CST5BSxkZ2wCGWxTWOgSKQ7e4Cqa/Smy44BF6I0AJ0WmApG4FC8JsUORV/qX
- 4IU59jqP
- bKo8DvX/FRppbnOxOgD9QGX1lA9F4uwkUzzpPXpQUd1qdWWG7ADZok0UrLrw9e2mu/Beb+0KOHdO2ICeIVeJDoOsaL4fEkww7MkGFv4BFi+b0kaW39wETWtbm7Hbnkc7yQ1DL3sW7A035XZ4LQYobSwOGQ1zEYShf9qra4NpMrpGAhoIXmi2JhFxBgJMlThHFYDjgINCa2U43pUvBYNAYSshrWvGeBkHkl3kYz2xfV8mDIJvF6UnNd+99FRWouQ29DbZJv6dMrto6OCta86Opu5geohEM0GKZ3SPCZKe687p6GCD4h51cILRoIWYO1tjC5QaiQzuUcPeElN/pQzPfq4LoUwtDgQfhkMzJPlDrik1WkqoM2G7TQA0Ex0mNhxruFU7KGLVhWhhIY+rzswrNNffGEkGCXyU8JmmNk1cjdBATTuFBFSdyzJhQ5DluGTyLszpOgAeF484bKZAI8QtkAExT0b3gIjn42iRecxsshdCi+vNYxbdtJ7LWEtvZRkV7AykhxNYzTWfBzQR4651BO5BaTrMXFOw6LB4w
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797488147-571690
+X-HE-Meta: U2FsdGVkX181XaOjOu7t2h18CV8XN7nNuMIrgksObzlMmw5ut5A8Q58KJvtDOREJC5JdCmv/XrFpfG0Wf/39l9fQ4RbHqx11gyMqsYLcF/YupvIPd+h/qT0wGj8eAOEz7CwyGB9jAMxetoQw8lYdRONOOAtbk8lCcUuL/PSonA9fJLir7PeyRBBpU/decDStg+6yG/9J2k3J9yhCH/Ssmxsstd4ijqCr5ILtvxjSL6VzubQ99tmTmIQ+hv5OhQPCLB5+bfe56/XRSW+JnelGaWXY8OU63PIA9p5KqJDCxyX9o6GXEJEc5RajHe/km8CMCOVR1L6nUNpmHk0ybmG5PUP+9BxsVi49TMNc/7mO73MBBr0gDSBbpx2JhZQwn7dBYAsTqvJiL/KRGIC5ZWdtE/mcbLvlKvxBAJ2tpZIjY3MMd8p+ODEl6L2/j1+5Dz/7jT2YZCXJZ1Gxvbp7mCiOomZ38UuxSOSv4RLKr0eU0puMi8x5t09tigq9W602JbUbn736r8ObGeQ/ozoE82bP/E0Qh/qt+O2pJUpmYsnUEJtMeq0ESCFGGmW4KwwzUsp1rG2UAeu+NjVdnvz3QzUnaIIrZNUFvv5KMNpvOYYSOKuVUagEa56vt/SNdgIwRPqhYeTfeQAXNauLOjYpkuQCaTN9mmTatG33dWfcokPtI2ntvAbmwFH+FVTy3m3gL4D7iWXb7aiwbQv6sgD6SVREDdtjTdyQgU35O9pZ28++jPgmys5Mv2okYnAU2GCsi/n6nePL+cWLn4ZReXva4X99crvj2bSsfoMP45F02sBnKtYHzh+rVo/Bpw60XTsnNHsIbIAAsvxM132JRdkfgJDISA068vftDTS42rqzRQ7FGnJgGJDKYKnIqVubjiMHWQcHCB/hGbK4HQTw2pYDOr3DhGCt+5Rp1MnlCM3noUjucc4iZRmtyhWaDUv1OYticnQ8rSk9IaTMZDizr+UqVya
+ wFuBx7/I
+ Dnz8yVTpmPq991D/PkcsgN3e04z0bXoKfgU7pRmrVdKH4bmUVI8NxlVm3lsWG8GEyXIY6490f5x4XdinQhkZX/dQXj0vaaSRNf7Q6eUCjW0rdmDmI4StGKj9dW+oVM2X7QeU/wTvwsQrLorfwUSUaYZKFQL92WchQjMv1EFKGIYb4rL6Px2C2F9kefrcOqHZEidVmo4HlTIKrvQJbE5rb70HGsmdHua/0P4tjLxj26/3+4oXSjHz4MUoVSDKQR+7Ub+JwGVcbnl6uZQ0G8h5PS/9b0ZeHBhRldbdIosjuDJx2bqznaEATBYiIhz/6JTHw82Rr0G0nZ1BV5pvxh3fCzXhBeqklkIyS4IK/sw1Sd3GkNhGKjU9kzZff8A/k1Gc1GvDsTl4rqkrYkagM53iD+Zn1Ac0tYj6qk+5fV2XqIZALr3JS5uvOzAZbgG9OdBIAW1MsPf4cNJwi9PtMPplfeJX2BIUmJX3iEk/tmuZYllQJ21S46cCTMa+B0vANTWvCdr3ugs+6sZp8FmcSEgx1J1HWqngCNYX39oaRZpx4nP2bRXo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,89 +153,87 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Pasha,
 
-Thanks for the detailed answers.
+On Wed, Dec 16, 2026 at 09:03:09PM +0100, David Hildenbrand (Arm) wrote:
+>With merge_across_nodes disabled, stable_tree_search() inserts the stable
+>node of a KSM folio that was migrated to another NUMA node into the
+>stable tree of the new node.
+>
+>If it finds an identical KSM folio and the migrated folio is mapped at
+>most once, it returns that KSM folio, so the caller will try merging
+>the migrated folio into it.
+>
+>However, that never worked as intended: try_to_merge_one_page() always
+>fails for a KSM folio, because it has no anon_vma. While that wouldn't
+>be the end of the world, cmp_and_merge_page() already removed the rmap_item
+>from our stable node.
+>
+>Consequently, the folio stays mapped without the stable node tracking
+>it, so rmap walks no longer find the mapping; it can no longer get
+>reclaimed, migrated, ... Further, the KSM statistics will be imprecise.
+>
+>Reproduce in a VM with two NUMA nodes: merge two identical folios on node
+>0 and two on node 1, zap one of the mappings on node 1 and migrate the
+>remaining folio (mapcount == 1) from node 1 to node 0. After ksmd scanned
+>it, pages_shared drops from 2 to 1 and migrating the folio back to node 1
+>fails.
+>
+>Let's fix it by always adding the stable node of a migrated KSM folio to
+>the chain, like we already do if it is mapped more than once.
+>
+>This has low urgency, but let's CC stable.
+>
+>Fixes: 4146d2d673e8 ("ksm: make !merge_across_nodes migration safe")
+>Reported-by: Sashiko <sashiko-bot@kernel.org>
+>Cc: stable@vger.kernel.org
+>Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+>---
+> mm/ksm.c | 15 +++++----------
+> 1 file changed, 5 insertions(+), 10 deletions(-)
+>
+>diff --git a/mm/ksm.c b/mm/ksm.c
+>index 251aa801483d2..58490a1a0e5e3 100644
+>--- a/mm/ksm.c
+>+++ b/mm/ksm.c
+>@@ -1975,18 +1975,13 @@ static struct folio *stable_tree_search(struct page *page)
+> 			new = &parent->rb_right;
+> 		else {
+> 			if (page_node) {
+>-				VM_BUG_ON(page_node->head != &migrate_nodes);
+>+				VM_WARN_ON_ONCE(page_node->head != &migrate_nodes);
+> 				/*
+>-				 * If the mapcount of our migrated KSM folio is
+>-				 * at most 1, we can merge it with another
+>-				 * KSM folio where we know that we have space
+>-				 * for one more mapping without exceeding the
+>-				 * ksm_max_page_sharing limit: see
+>-				 * chain_prune(). This way, we can avoid adding
+>-				 * this stable node to the chain.
+>+				 * We cannot merge a migrated KSM folio into
+>+				 * another KSM folio, so add its stable node to
+>+				 * the chain.
+> 				 */
+>-				if (folio_mapcount(folio) > 1)
+>-					goto chain_append;
+>+				goto chain_append;
 
-We'll go with your suggestions and send a v3 shortly: reject
-seal additions with -EBUSY while the mapping is frozen, keep
-in-range content writes as they are, and replace the kexec
-round-trip selftest with a non-kexec case.
+Hm, what if alloc_stable_node_chain() fails?
 
-Thanks again for the review,
-Long Wei
+We'd still end up removing the rmap_item from the stable node in
+cmp_and_merge_page(), leaving us with a mapped KSM folio that
+rmap_walk_ksm() can no longer find any mappings for ...
 
-=E5=9C=A8 2026/12/17 6:28, Pasha Tatashin =E5=86=99=E9=81=93:
-> On 2026-12-14 14:37:14+08:00, longwei (I) wrote:
->> Hi Pasha,
->>
->> Thanks for the suggestion. I agree with the general direction: consist=
-ently restricting what can be done to a preserved memfd would remove this=
- class of corner cases altogether, instead of chasing each of them indivi=
-dually.
->>
->> Looking at the current tree, much of this is already in place: SHMEM_F=
-_MAPPING_FROZEN (set at preserve, cleared at unpreserve or, across kexec,=
- at finish) already makes ftruncate, fallocate and writes past EOF fail w=
-ith -EPERM while a memfd is preserved. So the remaining gaps are seals ad=
-ded after preserve, and in-range writes / writable mappings.
->>
->> Before I start on an implementation, a few points to confirm:
->>
->> Should in-range writes and writable mappings also be blocked while pre=
-served, or stay allowed? The folios are already captured at preserve, so =
-later in-range writes would be carried over naturally; I want to know whe=
-ther the intended invariant covers content as well, or only properties li=
-ke size and seals.
->=20
-> The invariant is about keeping the index-to-folio mapping and serialize=
-d=20
-> properties (size, seals) immutable while preserved, not freezing the=20
-> contents. Workloads (e.g., VMs backed by memfd) preserve their memory=20
-> while still running and need to keep reading and writing the existing=20
-> folios right up until kexec (and after retrieve before finish). Since=20
-> the folios are already preserved in place and marked dirty, content=20
-> writes carry over naturally.
->=20
->>
->> Should F_ADD_SEALS on a preserved memfd return -EPERM for all seals? N=
-ote that adding F_SEAL_WRITE already fails today with -EBUSY because pres=
-erve holds references on the folios; if the frozen check comes first, tha=
-t errno becomes -EPERM. I'd lean toward -EPERM for consistency with the o=
-ther frozen-path failures, unless you prefer otherwise.
->=20
-> Actually, -EBUSY is better than -EPERM for F_ADD_SEALS. On F_ADD_SEALS,=
-=20
-> -EPERM would signal a permanent condition.
->=20
->=20
->>
->> Since the restriction rides on the same frozen flag, it would also app=
-ly after retrieve() until finish(), like the existing restrictions. I ass=
-ume that interval is intended for seals too, and will make the selftest c=
-over it; please confirm.
->=20
-> Yes, that interval is intended too.
->=20
->>
->> For implementation I would put the check in memfd_add_seals() itself, =
-keyed on the shmem frozen flag (generic shmem state, so no LUO internals =
-leak into mm/memfd.c). Any preference against that?
->=20
-> I would say, that's the right place.
->=20
-> A small memfd_file_is_frozen() helper in mm/memfd.c (mirroring
-> memfd_file_seals_ptr() and calling a shmem helper in
-> include/linux/shmem_fs.h) keeps LUO internals out of mm/memfd.c.
->=20
->> Once the scope is clear, I'll replace the freeze-time re-sampling patc=
-h with one that rejects these operations while preserved, and convert the=
- selftest to a non-kexec case in liveupdate.c as you suggested.
->>
->> I've also replied to Mike's review of the current patches separately a=
-nd mentioned this direction.
->=20
-> Sounds good, thanks!
->=20
+Can't we simply leave the stable node on the migrate_nodes list with its
+rmap_items intact and retry on the next scan?
 
+Cheers, Lance
+
+> 			}
+> 
+> 			if (!is_page_sharing_candidate(stable_node_dup)) {
+>
+>-- 
+>2.56.1
+>
+>
 
