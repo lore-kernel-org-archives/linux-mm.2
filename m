@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 248F9606A695
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 10:20:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1AC9D606A68A
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 10:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KiJ0zzXY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHalDK0h
 Received: by kanga.kvack.org (Postfix)
-	id 3EFD86B05B5; Thu, 17 Dec 2026 05:19:50 -0500 (EST)
+	id E56C86B05B6; Thu, 17 Dec 2026 05:19:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3A6D96B05B6; Thu, 17 Dec 2026 05:19:50 -0500 (EST)
+	id DB3036B05B7; Thu, 17 Dec 2026 05:19:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 241936B05B7; Thu, 17 Dec 2026 05:19:50 -0500 (EST)
+	id CC83B6B05B8; Thu, 17 Dec 2026 05:19:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id A3BFA6B05B5
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:19:49 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 9451880278
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:19:48 +0000 (UTC)
-X-FDA: 85553078856.25.73354DF
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf08.hostedemail.com (Postfix) with ESMTP id E4AC716000F
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:19:46 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KiJ0zzXY;
+	by kanga.kvack.org (Postfix) with ESMTP id 9FFC76B05B6
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:19:53 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id DAEC980269
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:19:51 +0000 (UTC)
+X-FDA: 85553078982.19.24DE2D0
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 102241C0015
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:19:49 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dHalDK0h;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797502787;
-	b=0BPFJRnpyFP0ix8fQaLhS4s6gEQqnNei8mGD/WIrgfF4cZeF4lX5yaBcXBG1/JG7Rh9iqW
-	1lEt/QMyFrlA9bulBvwOFCZz062lRO6GLzvJ5RYOuEmWnL7FK3p1h12aCtjFNFyR3i/Rqw
-	ql/trkh1F+7esYKuQzMPP1l1Rwza2Yo=
+	t=1797502790;
+	b=iKd1nloAmf0pIcmpy9qznRbMSOdXl5acaw2Atw++tQsH+zo29Pt3e+IGGoz3XAOmGidFov
+	S9G7M/GRAYm+OS/4iZ1gNXzurrVRIdejFSlgllgVHar8Tobdcv3uLq/MKOpuJOTg89u9i5
+	03L1/GkEkJiafFxqoKgHWFBvOvTg2ys=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797502787;
+	s=arc-20220608; t=1797502790;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=rNjkiVxC+dI89sinwGpYNsVMLMwZ0oefs0fCX9db50k=;
-	b=tfW/z9CKLxu3BnDJ6IzfS4bSJNNlTGqj9/3D5ANhTefEZX1+D/LmEfBnuNMHp3LpCdqVNq
-	q3/9hCc8/2/9n1rbgQhfDdlouCWZFbXzfAYI5JI77TJfj65uGk+86ZwOqz74HV7aoGtI3E
-	r+L9QvogdtM0t1+RiJjTMNHxahHG/xY=
+	bh=HBU+mtcNOWJdYLGlVr7GpkLM5n+dnL6WX28jsA5F0NA=;
+	b=RAEEM9CsdaePxgbZNVrFBFGjNcL6M5U/z8vgpdq3NSi0SDg3ZfQqm6JHP2d9mHAtTwhzar
+	Ce5Lq3KfdYQCIynvngcnnkitlyRoRqQYXLnkaKFzjDmSdDHXEWhfo053l5Fcxopy2VV39l
+	V4p3boIP805j3tt2WbUYMJEPzalbpzs=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KiJ0zzXY;
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dHalDK0h;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7D05462335;
-	Thu, 17 Dec 2026 10:19:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42BB91F00936;
-	Thu, 17 Dec 2026 10:19:45 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5453A44669;
+	Thu, 17 Dec 2026 10:19:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EC1E1F00936;
+	Thu, 17 Dec 2026 10:19:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502786;
-	bh=rNjkiVxC+dI89sinwGpYNsVMLMwZ0oefs0fCX9db50k=;
+	s=k20260515; t=1797502789;
+	bh=HBU+mtcNOWJdYLGlVr7GpkLM5n+dnL6WX28jsA5F0NA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KiJ0zzXYgBM+T9bryH2Ts6KPs++s7Kk2UqmhdiKUqFHwEv3uLMilxjp56kp5j5sWA
-	 UID/cdkKR6ULnVDA7xKIfX+gm+Hir/rg5T5H2OsKAKScAJA6f6M8KsFUrtNYSTbuHU
-	 pkOXVVa4n49z+u9Qee9ZqXUAeGxC+Zneza8Xdq1lSErISe+Rz5Ja0fs/DWBjX36V5L
-	 TL2ZpfkQccVwTGKeZ+iQ+ZbGWxq7/SrtYY0+Qx1LARZdqc6FTPaD2s/zv6WH5ynGpu
-	 +XksyCVblLsNEz0gC8NTaACLlS/GAtyqMSBBnmeZUMbE8om9P5siIvi/OaoALpRvTh
-	 E9iYUaP+da8kQ==
-Message-ID: <sashiko-outbox-274978@kernel.org>
+	b=dHalDK0hKYspl/8TYC0SMHP0y5GjbITtHRohBGzgInRsDrusfzY9rbQCg5ygpLYLr
+	 Gt3WzQJMdZ3O9nMmm+JNFwQS53oE5iOjGF3MYytLJPvcVU58Q+QH7eoSF06iQFZCc0
+	 k0CRwuX+4gwEAEZ69d0JTv6dIvX70OIP/02ckWsVP02aPng3HrzPrOtjtaQpQ2jzWo
+	 Pk7+RPNbHVifxAzW/yPWug9Ha/HkWD6CsNADFfO5d0Zi3AhtFiNFyablP6qbZ0zJKZ
+	 WpWh6H7v0LHMouawhpKxhvIHRMHSeaOw2XWOwFRFV7KFb1jv83M3oK0YiiDUWH5j+j
+	 kSiuTKdOSHTLg==
+Message-ID: <sashiko-outbox-274980@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 06/40] nitro_enclaves: Add NE_ALLOC_MEMORY ioctl
+Subject: Re: [PATCH v2 08/40] nitro_enclaves: Add NE_ADD_MEMORY_REGION
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexander Graf" <graf@amazon.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Arnd
  Bergmann" <arnd@arndb.de>
@@ -75,26 +75,26 @@ Cc: "The AWS Nitro Enclaves Team" <aws-nitro-enclaves-devel@amazon.com>, "Jonath
  Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Mike
  Rapoport" <rppt@kernel.org>, diapop@amazon.com, mancio@amazon.com, mknaust@amazon.com, nh-open-source@amazon.com, kvm@vger.kernel.org, virtualization@lists.linux.dev, linux-mm@kvack.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <7814c212530ca37e35232f57cbcebf692f1060d1.1797067767.git.graf@amazon.com>
+In-Reply-To: <8ccef6a5623092198c5137b7d82f401f2180879f.1797067767.git.graf@amazon.com>
 References: <cover.1797062402.git.graf@amazon.com>
- <7814c212530ca37e35232f57cbcebf692f1060d1.1797067767.git.graf@amazon.com>
+ <8ccef6a5623092198c5137b7d82f401f2180879f.1797067767.git.graf@amazon.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 10:19:44 +0000
-X-Rspamd-Server: rspam02
-X-Rspam-User:
+Date: Thu, 17 Dec 2026 10:19:47 +0000
+X-Stat-Signature: rpciyndxtonujq9hyzxejck53om8fecj
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: 6amg893y77dmii97kwceuwawonniw9y9
-X-Rspamd-Queue-Id: E4AC716000F
-X-HE-Tag: 1797502786-884382
-X-HE-Meta: U2FsdGVkX1+ILGA72m4VGMZ9WlWS4ST0NtejTBLmH5/+2yYDCy5/AGO1BPe/GY9mmyusWJx9aMVNBGnDJOPY4mqg+xOqoMnaV1b32AawUltzYn8xUJGHa59PBi3i1zVHXDy1F5Ro3k8DenfD7N6UVNezAOiN2gPQzmCkkFG7NZTQ987tAPFmBBbFiggWLGuWhmU2HK75sixmh/SPDJTAhjBGoobtd71s/5/sg0uNDn8slQObz0xVBYK+T9WHLtJP98u+0Sun6LshH5e61dsocXIPJD7SJNM2WaeSiEvyjM0ttZTYyZiThsfqH56DyJBo3bfluRBHcnQPpcA7NuqrgNyd181KznHEqxtnmFNVbwake7qWOimQNLiH+xRFLUXZK29PjrptL8kK8SFLvPiV7DgqWBm2+V3b/Pep00G5NPMvsIrbSDGJYAKZekJYKkvDiDuQOS9fi0eyPcO+M/YWnwVS7VvszAQEJ/CI4DAFq49Cp+S4D/tQ8hh8Kjz9w3R85QI/pMCWUV1xW0f2J839q55nVJAK+LFSlnVkZyrf8LwZ8DpdMgVS0zfQd+TpLAZxDBynCCo3/rIwxQ8hDdp7Y6n/bzpXuCIc/CgAGwXSvV4hotBlYmWyltDwKJxTRIW4Z0uQY6H4KmwnBO4COfRSBRJk0SavPcEFjVdwnNrFpQ1BllnlcP+RU7P8AXHbEx/jqJbLPsVIsAiYGMe+02Jz72jNavdl6QqHi73zwU5wIpxSZiMDutqIrdQE/cV5XicvYMNssDy/SUnXiZ/cXHXD3lkrWw4TIzr+jgVnQZgJpfsUuzvACVnQQYNDiHAFkjMxor51r16mLv4KyI2JRDaevOLPTztl58aZX66nLn+r1jwIsapg2N7pmHY6wgSgrP9zrd2MEG+UfKdMYVdJbLnjM13rtDFpnv+5Zqvg+zcaOEhmGGMeiMN6KFmwM/pj1ZJMjH4QmwxCTk4D00zQCvC
- uyS7RJEK
- 19+djd6UtO2G0HDbN20zENF4+SIJyMhDjwe4Bxzt50MTctFi5HT/XJvO7bVVB6xiC7m4jcGOCFGDzBpAvWlyp5rMwGjAtt+fWNExIr2fVD3AitgPey2l6vLA+XiHAxUv4ewgybwDwbaONK4WWQ2lU1ZZe4DmkDnijK1yqUUtpmclnVFKTetK81ILr5qH9il8REdKba6JDasovj/w7P3mC8FDgLTznqnuAS9xPS6dx2Ct1pzePSKMeQNfe/zpAOJVV+iASHm7GO4dscSEg0dEUeIWnpcHTiVp3Q/BFq3BUWLjPdD87MnP6lvflY+dGSif0El26jdrZGtecf5tH4jh6ufEsjZnB3mzz3EcBLgdTyTVO3y1T09F/yOBfVFayLJtMi2j2FTEUuJurqM3Ztkz2qZxOtakzpEa34gtSyFT1V/yplD5X6nFtJ9dTrp2smlmxtIJ3ZTu1jSJghkZMvvF/O0tWrN10o6Ycsom0+NhI/GsYiTSEE3eswa6GOpgYh1vAjU/V+au4Im5IUyY2wfDxj6QvbsbvetIslWbz7jGZRoI26e7kfepycwEKKo0uBY7JYZmDmWJaKyApr8vCnilvkaM1cLBidmTV/1HaIB64IcHSJ5OfVYsQymVG9mDVXIv3XsT3/3+Oa9RxpsxCoeXU9kYyUCZwUYUiRcKYmW1Hr/uT975kcIzMo3sIGQjufQz7S7FfEv1Dn2FKc591WknemDcoarKJl/SCEpuy1DiZJXaMcNydiZM0ChIDULP4wG0xLaDqnCtnHiTSRplBOXTrUQFRtIpc6ZBwubtm+6MEM6Auo1KDW8YeVKQ5I/2gjYbD8YKW
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 102241C0015
+X-HE-Tag: 1797502789-770620
+X-HE-Meta: U2FsdGVkX1+o7DveghuhfxiLuiVdDdcmltxm/SxX+Ju8mCh/TUqDKrMi0rxCG7t8VuvPwCkAKKUujhFwlpNO+i5h7uQwDbpLLK5VTMKTKPeiS6n3fLt8LGoiDNm0LA3Zd4YUGvPncLFAZV7fr5OT+5a2P/tuzGTLvOIHbR+rrnhMrimCktP6+N1K1E4Q+pK+HcUmuyjKjii3Oh6NG6Khehf0VSqduwB1DTIclDlKA9Qkjz280EHNusgxk+kGhJNMtYfGEoSydOCIAfzRstNoL0CM1kf/2VeEpbJ5nrJcZi6yAyeagxHdGqgeP54Tudl/MmxNoxl8UBdkOkDP/Xy0HdAW+z/YpDxGGzQjHXa7SfBHwRMUcX16h3rkjdIKF3aoYrnDTK2hmmNKIikD3mig9m/HCpdu6ej02eMnbu/8Ns24qxnGqsQDY3VCnw6/Pt4HExRmQENFtDt2FtUmf64oLrs4020Uk+c3puJmjZSkuVTr7r0/QUxj3ZkD8uow5Pag42otf0PLWP6dnLKUaygLtoXdS3/9/d0uZaDfZjMJu0cWf0e0Tr7/EHO4KfPCzYC8Y9De84yqPfSlV3xZjY7I+0RDnvY6YhetYSFz2pNqMH6X+eK1dz/LNGvlPYp2bsDcn5baffOB8O2Ld8h7H35MtLa7cvX/vp3xvy6yU//BgAgBSO+mOu39/vBksX9DyTJ/CfwSmgCDMwxnfOo3GvCk8PfxnEGVkC5xuMwhCJjx7lrts/sLj2sLrYpcGH6Z3MlHTj38n/p3k++PBnpS/ieTTV8GsoRmsO95Pv3B4m8jq03IhGRQBK5mk2RBV6ywZ+NWApSxuSmkxz/WI52IWaPJVEL2NoIVjIIraKpkqXuK++/s2cjNiP/hLkKqNnraRLk9g9Ptm6d8wIETpbZru7dRdalw9QUV/z1oKMTtRx94SgEht0aEtCb6Oa3+dlw+jzb1jsTu3HqFyAZJwGd+zaz
+ virFDgKe
+ 62HGZw9ejO8Cm6b8zp/n2oC1G2SEp0ayGqNruEcTrTVw5UrjP0t0AfUJSLDgbt8M4zM7x7PSc0dUSwDqejOiAwx9n8gpNmU2xCrX5UxXBxKx9v9wcB3pdS2g5LYHQxSragPJBot9ePntNUvitSvPuCaWN8jOk1cSzhXZLaye+0RnY3osOSRcny7xvs9UjtCujU/y8MYTXElSdqB5YAdTEbgdGFfKPtQ2C2v3wVE6xYZpeMiGou+Toz7Z10xNeV+XvuBaxHDbRQIRsP+F0zlQQD90gdiSAdgMkg8b+Y5zEiZDPM2ko1tq/u24aa54KQA67/EN7RgUgI2ovwZG9c3KfdSZjMMwr/VnlumryLn+JJ9GVGj6Ws4u6yyCBzTt/6/OVsMFNOQi0EAxgRKmFkQvUJsvQ0NhtY7OmZNVZmRp07doB2sziiX90Th9C7jzNEgOGdlosyXVUGqC4Xfn/iRC/XSbTPva1jH7q5ECBVkR+PPLfIt3vtcoVA/JBndX5K9oqQtJdu/BKzXoS54sgReU999VLILuAs1gGL08gTHyNNOrTbmC0rFi9ixAf5KCJ0SeSWg0AP1t7A7O0Q5yNKhkXMhR6bQfZBgtl+LE+ax29xfW5scklIFnsIYzTIr5UZEwgBEnIiC7JIviLnkmInyhlm55rnhxtiqygjUc4EmUdzMgSbFB4DucRuBWxUgBRVVa65+BfDwHDP9KTgWNBCmmDvpHuU75DMHLb8f7cY7MWhR2gRGQ3IMU8Ko0aDIX8NEn0tA++3z9nTUpaxZABTG5zOaeEP20mcA0NYHA9lBQs+uPL/Mgi6TWmBWX8eI5IWxBEXoOO
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,248 +103,232 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [High] nitro_enclaves: build failure from undefined
-  PROCESS_PAGES_NON_PREEMPT_BATCH
-- [High] nitro_enclaves: ne_alloc_memory_ioctl() resets CMA chunk size
-  every iteration
-- [High] nitro_enclaves: unbounded CMA run size causes non-preemptible
-  alloc/free
+- [Medium] nitro_enclaves: uncapped GFP_KERNEL array in
+  ne_add_memory_region_ioctl()
 - [Medium] nitro_enclaves: missing FMODE_ATOMIC_POS in
   ne_contig_create_file()
-- [Medium] nitro_enclaves: ne_enclave_ioctl() holds ne_devs.lock during
-  CMA alloc/zero
-- [Medium] nitro_enclaves: global ne_contig_search_mutex serializes
-  across NUMA nodes
-- [Low] nitro_enclaves: ne_alloc_memory_ioctl() omits GFP_KERNEL_ACCOUNT
-- [Low] nitro_enclaves: NE_ALLOC_MEMORY UAPI doc contradicts ENODEV and
-  EINTR returns
+- [Medium] nitro_enclaves: unaccounted bounce buffer in
+  ne_contig_write_iter()
+- [Medium] nitro_enclaves: dropped non-highmem fast path in
+  ne_write_span()
+- [Medium] nitro_enclaves: per-write 256 KiB kvmalloc churn in
+  ne_contig_write_iter()
+- [Low] nitro_enclaves: mix cleanup.h and gotos in
+  ne_add_memory_region_ioctl()
+- [Low] nitro_enclaves: signed %lld for u64 in
+  ne_add_memory_region_ioctl()
 --
 
-commit 908c51ed7505a474dea7372a3ad12f0bb0fd5cf9
+commit f320dedbaf47fb563c0fb2995054b3410b90661b
 Author: Alexander Graf <graf@amazon.com>
 
-nitro_enclaves: Add NE_ALLOC_MEMORY ioctl
+nitro_enclaves: Add NE_ADD_MEMORY_REGION
 
-This commit adds the NE_ALLOC_MEMORY ioctl to allocate physically contiguous
-enclave memory from a host NUMA node's CMA area, exposed as a writable
-anonymous file descriptor charged against RLIMIT_MEMLOCK.
+This commit adds the NE_ADD_MEMORY_REGION ioctl to donate a private
+NE_ALLOC_MEMORY allocation to an enclave and updates ne_contig_write_iter()
+to copy user data through a bounce buffer while serializing writes against
+donation with mem->lock.
 
 > diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nit=
 ro_enclaves/ne_misc_dev.c
-> index 7ab89f36dd024..7ec6ce2d72f53 100644
+> index fa4ab67a8d10e..3aa63c09434ed 100644
 > --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
 > +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
 
 [ ... ]
 
-> @@ -2167,6 +2204,22 @@ static long ne_enclave_do_ioctl(struct file *file,=
- unsigned int cmd, unsigned lo
->  		return 0;
->  	}
+> @@ -3191,49 +3255,40 @@ static int ne_contig_mmap_prepare(struct vm_area_=
+desc *desc)
+>  static int ne_write_span(void *arg, struct page *page, u64 off, u64 len)
+>  {
+>  	struct ne_write_ctx *ctx =3D arg;
+> -	size_t n =3D 0;
+> +	u64 n =3D 0;
 > =20
-> +	case NE_EA_IOCTL(NE_ALLOC_MEMORY): {
-> +		struct ne_alloc_memory_args __user *uargs =3D (void __user *)arg;
-> +		unsigned int usize =3D _IOC_SIZE(cmd);
-> +		struct ne_alloc_memory_args args;
-> +		int rc;
-> +
-> +		if (usize < offsetofend(struct ne_alloc_memory_args, flags))
-> +			return -EINVAL;
-> +
-> +		rc =3D copy_struct_from_user(&args, sizeof(args), uargs, usize);
-> +		if (rc)
-> +			return rc;
-> +
-> +		return ne_alloc_memory_ioctl(ne_enclave, &args);
+> -	if (!IS_ENABLED(CONFIG_HIGHMEM)) {
+> -		n =3D copy_from_iter(page_address(page) + off, len, ctx->iter);
+> -	} else {
+> -		while (n < len) {
+> -			u64 pos =3D off + n;
+> -			size_t this;
+> -
+> -			this =3D min_t(size_t, len - n,
+> -				     PAGE_SIZE - (pos & ~PAGE_MASK));
+> -			this =3D copy_page_from_iter(page + (pos >> PAGE_SHIFT),
+> -						   pos & ~PAGE_MASK, this,
+> -						   ctx->iter);
+> -			if (!this)
+> -				break;
+> +	while (n < len) {
+> +		u64 pos =3D off + n;
+> +		size_t this =3D min_t(size_t, len - n, PAGE_SIZE - (pos & ~PAGE_MASK));
+> =20
+> -			n +=3D this;
+> -		}
+> -	}
+> +		memcpy_to_page(page + (pos >> PAGE_SHIFT), pos & ~PAGE_MASK,
+> +			       ctx->src, this);
+> =20
+> -	ctx->copied +=3D n;
+> +		ctx->src +=3D this;
+> +		n +=3D this;
 > +	}
+> =20
+> -	return n < len ? -EFAULT : 0;
+> +	return 0;
+>  }
 
 [Severity: Medium]
-Should ne_alloc_memory_ioctl() run without holding ne_devs.lock across the
-CMA search and page zeroing?
+Why drop the !IS_ENABLED(CONFIG_HIGHMEM) fast path here?  On 64-bit x86 and
+arm64 hosts where CONFIG_HIGHMEM is disabled, this splits every contiguous
+CMA span into 4 KiB memcpy_to_page() calls while holding mem->lock.
 
-ne_enclave_ioctl() holds ne_devs.lock for reading across the entire
-ne_enclave_do_ioctl() call, even though ne_alloc_memory_ioctl() drops
-enclave_info_mutex before the search and touches no enclave or device state
-afterwards.  While a large allocation searches or zeroes for minutes, an
-uninterruptible down_write(&ne_devs.lock) in ne_pci_remove() or
-ne_pci_shutdown() will block, risking hung-task warnings and stalling all
-other ne_devs.lock readers via rwsem writer fairness.
+memcpy_to_page() also invokes flush_dcache_page() on every page, which on
+arm64 is an out-of-line exported call touching folio flags.  Keeping the
+!IS_ENABLED(CONFIG_HIGHMEM) branch with a single memcpy() into
+page_address(page) + off avoids that overhead on 64-bit hosts.
 
 [ ... ]
 
-> +/*
-> + * Free every run of an allocation. A 512 GiB allocation made of 2 MiB r=
-uns is a
-> + * quarter of a million entries and cma_release() does not reschedule, s=
-o this
-> + * walk needs a preemption point of its own. It runs from ->release, whi=
-ch can
-> + * land on a workqueue.
-> + */
-> +static void ne_contig_free_allocs(struct ne_contig_mem *mem)
-> +{
-> +	unsigned int i;
+> @@ -3265,13 +3332,61 @@ static ssize_t ne_contig_write_iter(struct kiocb =
+*iocb, struct iov_iter *from)
+>  	if (pos >=3D mem->size || count > mem->size - pos)
+>  		return -EFBIG;
+> =20
+> -	rc =3D ne_walk_allocs(mem, pos, count, NE_WRITE_SPAN_PAGES, ne_write_sp=
+an,
+> -			    &ctx);
+> +	bounce =3D kvmalloc(min(count, NE_WRITE_CHUNK_SIZE), GFP_KERNEL);
+> +	if (!bounce)
+> +		return -ENOMEM;
 > +
-> +	for (i =3D 0; i < mem->nr_allocs; i++) {
-> +		cond_resched();
+> +	while (done < count) {
+> +		size_t this =3D min(count - done, NE_WRITE_CHUNK_SIZE);
+> +		struct ne_write_ctx ctx =3D { .src =3D bounce };
+> +		size_t got, copied;
 > +
-> +		ne_contig_free_alloc(&mem->allocs[i]);
-> +	}
-
-[Severity: High]
-Can a single huge CMA run trigger soft lockups or RCU stalls during
-allocation or release on non-preemptible kernels?
-
-ne_alloc_memory_ioctl() does not cap the chunk size passed to cma_alloc(),
-so a large request can produce a single run of tens or hundreds of GiB.
-ne_contig_free_allocs() only calls cond_resched() between runs, while
-cma_release() -> __cma_release_frozen() -> __free_contig_range_common()
-loops over every page calling page_ref_freeze() and free_pages_prepare()
-(including zeroing under init_on_free=3D1) with no cond_resched().
-cma_alloc() similarly walks all pages in split_free_frozen_pages() and
-set_pages_refcounted() without rescheduling.
-
-Capping the maximum single-run chunk size in ne_alloc_memory_ioctl() would
-bound the unpreempted work in both cma_alloc() and cma_release().
-
-[ ... ]
-
-> +/*
-> + * NE_ALLOC_MEMORY searches the CMA areas for all of its runs under this=
- lock,
-> + * so one request claims everything it needs before the next one searche=
-s.
-> + * Without it, two requests that do not both fit split the free space be=
-tween
-> + * them and both fail.
-> + */
-> +static DEFINE_MUTEX(ne_contig_search_mutex);
+> +		got =3D copy_from_iter(bounce, this, from);
 
 [Severity: Medium]
-Should ne_contig_search_mutex be per NUMA node instead of driver-global?
-
-With CONFIG_DMA_NUMA_CMA, dma_get_numa_cma_area() returns a distinct CMA
-area per node, so allocations targeting different nodes cannot split each
-other's free space.  A single global mutex serializes CMA searches and
-failed-search rollbacks across unrelated nodes, degrading parallel enclave
-startup on multi-socket hosts.
+Should this bounce buffer be allocated with GFP_KERNEL_ACCOUNT?
+/dev/nitro_enclaves is mode 0660, so a non-root user with access can stall
+concurrent write() threads in copy_from_iter() (for example via userfaultfd
+or FUSE) and pin 256 KiB of unaccounted kernel memory per thread outside
+memcg limits, even on an already-donated descriptor.
 
 [ ... ]
 
-> +static unsigned long ne_zero_span_pages(void)
-> +{
-> +	if (preempt_model_preemptible())
-> +		return NE_ZERO_SPAN_PAGES;
+> +		rc =3D mutex_lock_killable(&mem->lock);
+> +		if (!rc) {
+> +			if (mem->donated)
+> +				rc =3D -EPERM;
+> +			else
+> +				rc =3D ne_walk_allocs(mem, pos + done, got,
+> +						    NE_WRITE_SPAN_PAGES,
+> +						    ne_write_span, &ctx);
 > +
-> +	return min_t(unsigned long, NE_ZERO_SPAN_PAGES,
-> +		     PROCESS_PAGES_NON_PREEMPT_BATCH);
-> +}
-
-[Severity: High]
-Does this fail to build because PROCESS_PAGES_NON_PREEMPT_BATCH no longer
-exists in the tree?
-
-PROCESS_PAGES_NON_PREEMPT_BATCH is not defined anywhere in the repository,
-breaking compilation of ne_misc_dev.c whenever CONFIG_NITRO_ENCLAVES is
-enabled.  clear_contig_highpages() in mm/memory.c now clears one page at a
-time with cond_resched() on non-preemptible kernels.
-
-[ ... ]
-
-> +	file->f_mode |=3D FMODE_PREAD | FMODE_PWRITE;
-> +	file->f_flags |=3D O_LARGEFILE;
-
-[Severity: Medium]
-Should FMODE_ATOMIC_POS also be set in file->f_mode here?
-
-anon_inode_create_getfile() does not set FMODE_ATOMIC_POS, so
-file_needs_f_pos_lock() returns false and fdget_pos() skips acquiring
-file->f_pos_lock for write(), writev(), and lseek().  Concurrent write()
-calls on a shared descriptor then race on file->f_pos, causing overlapping
-writes into the enclave buffer, lost offset updates, and races against
-lseek(SEEK_CUR) (which only takes file->f_lock in
-generic_file_llseek_size()).
-
-[ ... ]
-
-> +	mem->allocs =3D kvmalloc_array(args->size / NE_MIN_MEM_REGION_SIZE,
-> +				     sizeof(*mem->allocs),
-> +				     GFP_KERNEL | __GFP_NOWARN);
-
-[Severity: Low]
-Should this allocation use GFP_KERNEL_ACCOUNT | __GFP_NOWARN to match
-ne_set_user_memory_region_ioctl()?
-
-mem->allocs is sized from userspace args->size (up to 8 MiB for a 512 GiB
-request) and retained for the lifetime of the file descriptor, so omitting
-GFP_KERNEL_ACCOUNT leaves it uncharged against the caller's memory cgroup.
-
-[ ... ]
-
-> +	remaining =3D args->size;
-> +	while (remaining) {
-> +		struct ne_contig_alloc *alloc;
-> +		struct cma *cma =3D NULL;
-> +		struct page *page =3D NULL;
-> +		unsigned long chunk;
-> +
-> +		for (chunk =3D remaining; chunk >=3D NE_MIN_MEM_REGION_SIZE;
-> +		     chunk >>=3D 1) {
-> +			if (fatal_signal_pending(current)) {
-> +				rc =3D -EINTR;
-> +				goto err_unlock;
-> +			}
-> +
-> +			chunk =3D rounddown_pow_of_two(chunk);
-> +			page =3D ne_alloc_contig_node(chunk >> PAGE_SHIFT,
-> +						    args->nid, &cma);
-> +			if (page)
-> +				break;
+> +			mutex_unlock(&mem->lock);
 > +		}
 
-[Severity: High]
-Can resetting chunk to remaining on every outer iteration cause quadratic
-CMA search overhead on a fragmented CMA area?
+[Severity: Medium]
+Can concurrent write() calls on a shared or duplicated ne-mem descriptor
+race on file->f_pos and overwrite each other?
 
-Once a larger power-of-two cma_alloc() has failed, restarting the inner
-loop from remaining retries every failed larger size on every subsequent
-run.  Each failed cma_alloc() where count <=3D cma->available_count scans t=
-he
-CMA bitmap (one bit per 4 KiB page for dma_pernuma_cma_reserve()) under
-spin_lock_irq(&cma->lock) and can repeatedly trigger
-alloc_contig_frozen_range() isolation, drain_all_pages(), and page
-migration while holding ne_contig_search_mutex.
-
-Tracking the last successful chunk size and starting each iteration at
-min(remaining, max_chunk) avoids retrying sizes that already failed.
-
-> diff --git a/include/uapi/linux/nitro_enclaves.h b/include/uapi/linux/nit=
-ro_enclaves.h
-> index e266b8a611c92..317db972c0e37 100644
-> --- a/include/uapi/linux/nitro_enclaves.h
-> +++ b/include/uapi/linux/nitro_enclaves.h
+ne_contig_create_file() sets FMODE_PREAD | FMODE_PWRITE without
+FMODE_ATOMIC_POS, so file_needs_f_pos_lock() returns false and ksys_write()
+reads and updates file->f_pos without holding f_pos_lock.  Because mem->lock
+is only held per 256 KiB chunk, two concurrent write() calls can sample the
+same starting offset, interleave chunks, corrupt the enclave image, and race
+on file->f_pos updates.  Setting FMODE_ATOMIC_POS in ne_contig_create_file()
+enables VFS f_pos_lock serialization.
 
 [ ... ]
 
-> + * * EINTR			- A fatal signal arrived while zeroing.
-> + * * ENODEV			- The kernel has no contiguous allocator.
-> + * * ENOMEM			- No contiguous run of the requested size is
+> +	kvfree(bounce);
+
+[Severity: Medium]
+Does allocating a 256 KiB bounce buffer with kvmalloc() on every write()
+cause vmalloc fallback churn on fragmented hosts?
+
+NE_WRITE_CHUNK_SIZE is an order-6 allocation, and kmalloc_gfp_adjust()
+strips __GFP_DIRECT_RECLAIM for sizes above PAGE_SIZE, so fragmented parent
+hosts fall back to vmalloc() and vfree(), triggering vmap lock contention
+and periodic cross-CPU flush_tlb_kernel_range() shootdowns during image
+writes.  A 256 KiB chunk also exceeds typical L1d cache size (32-64 KiB) so
+copy_from_iter() evicts early lines before ne_write_span() reads them, and
+re-entering ne_walk_allocs() per chunk repeats bsearch() over mem->allocs.
+Capping the chunk to a low-order L1-sized kmalloc (such as 16-32 KiB) avoids
+the vmalloc fallback and TLB shootdowns.
+
+[ ... ]
+
+> @@ -3596,11 +3714,195 @@ static int ne_alloc_memory_ioctl(struct ne_encla=
+ve *ne_enclave,
+> +	phys_contig_mem_regions.regions =3D kvzalloc_objs(*phys_contig_mem_regi=
+ons.regions,
+> +							mem->nr_allocs);
+> +	if (!phys_contig_mem_regions.regions) {
+> +		rc =3D -ENOMEM;
+> +
+> +		goto free_contig_region;
+> +	}
+> +
+> +	for (i =3D 0; i < mem->nr_allocs; i++) {
+> +		struct ne_contig_alloc *alloc =3D &mem->allocs[i];
+> +
+> +		rc =3D ne_merge_phys_contig_memory_regions(&phys_contig_mem_regions,
+> +							 page_to_phys(alloc->page),
+> +							 (u64)alloc->nr_pages << PAGE_SHIFT);
+> +		if (rc < 0)
+> +			goto free_regions;
+> +	}
+> +
+> +	if ((ne_enclave->nr_mem_regions + phys_contig_mem_regions.num) >
+> +	    ne_enclave->max_mem_regions) {
+
+[Severity: Medium]
+Should phys_contig_mem_regions.regions be bounded by the remaining region
+slots and allocated with GFP_KERNEL_ACCOUNT | __GFP_NOWARN?
+
+Unlike ne_set_user_memory_region_ioctl(), this allocates up to 4 MiB of
+unaccounted GFP_KERNEL memory for the full mem->nr_allocs and merges every
+run before checking max_mem_regions.  Repeated rejected calls on a large
+fragmented allocation can repeatedly trigger multi-MiB unaccounted vmalloc
+and vfree cycles while holding ne_devs.lock and enclave_info_mutex.
+
+> +		dev_err_ratelimited(ne_misc_dev.this_device,
+> +				    "Reached max memory regions %lld\n",
+> +				    ne_enclave->max_mem_regions);
 
 [Severity: Low]
-Are the documented descriptions of ENODEV and EINTR accurate here?
+ne_enclave->max_mem_regions is u64, so this should use %llu instead of %lld.
 
-Kconfig unconditionally selects CMA and DMA_CMA, and a node without a CMA
-area returns -ENOMEM in ne_alloc_memory_ioctl() rather than -ENODEV.
-Instead, -ENODEV is returned by ne_enclave_ioctl() when the enclave is
-detached because the NE PCI device went away.
+[ ... ]
 
--EINTR is also returned if a fatal signal arrives during the CMA search
-loop or while waiting on ne_devs.lock, enclave_info_mutex, or
-ne_contig_search_mutex, not only while zeroing.
+> +	scoped_guard(mutex, &mem->lock)
+> +		mem->donated =3D true;
+
+[ ... ]
+
+> +free_regions:
+> +	kvfree(phys_contig_mem_regions.regions);
+> +free_contig_region:
+> +	kfree(ne_contig_region);
+> +
+> +	return rc;
+> +}
+
+[Severity: Low]
+ne_add_memory_region_ioctl() mixes cleanup.h helpers (CLASS(fd, f) and
+scoped_guard()) with goto-based error unwinding and three separate kvfree()
+calls for phys_contig_mem_regions.regions.  Per Cleanup API conventions,
+this new function should either convert ne_contig_region and
+phys_contig_mem_regions.regions to __free() cleanup or use explicit
+fdget()/fdput() and mutex_lock()/mutex_unlock() with goto throughout.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797062402.gi=
-t.graf@amazon.com?part=3D6
+t.graf@amazon.com?part=3D8
 
