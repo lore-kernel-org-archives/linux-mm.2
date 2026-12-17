@@ -1,67 +1,68 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C9B7C606A33C
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 11:41:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B9584606A329
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 11:41:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=u08d6oLG
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=y9Qu8pTL
 Received: by kanga.kvack.org (Postfix)
-	id 89B396B00EF; Thu, 17 Dec 2026 06:41:31 -0500 (EST)
+	id 9AC496B05B2; Thu, 17 Dec 2026 06:41:32 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 873516B05B2; Thu, 17 Dec 2026 06:41:31 -0500 (EST)
+	id 984BE6B05B5; Thu, 17 Dec 2026 06:41:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7898C6B05B5; Thu, 17 Dec 2026 06:41:31 -0500 (EST)
+	id 8C12B6B05B6; Thu, 17 Dec 2026 06:41:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 57E2A6B00EF
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 06:41:31 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id E969E802AB
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 11:41:30 +0000 (UTC)
-X-FDA: 85553284740.18.C2ECC76
-Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 0A2E68000F
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 11:41:26 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=u08d6oLG;
-	spf=pass (imf02.hostedemail.com: domain of longwei27@huawei.com designates 113.46.200.216 as permitted sender) smtp.mailfrom=longwei27@huawei.com;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 252C26B05B2
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 06:41:32 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id B7066A0288
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 11:41:31 +0000 (UTC)
+X-FDA: 85553284782.16.6F99049
+Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 65F1940008
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 11:41:27 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=huawei.com header.s=dkim header.b=y9Qu8pTL;
+	spf=pass (imf01.hostedemail.com: domain of longwei27@huawei.com designates 113.46.200.226 as permitted sender) smtp.mailfrom=longwei27@huawei.com;
 	dmarc=pass (policy=quarantine) header.from=huawei.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
 	t=1797507689;
-	b=Thvg6fCoEqeKUXF2GXDgBkXbAFQIy6dRbY33CzVEVvq686ARxxBlOeqMZlN1WrQ1OislMT
-	fwzJ8idkoIAdL97NDri+dm+Q5lSRgejVGy/5eCPjOpg/y0cYGh3I8Or7/ozcah2AW3msf1
-	bD21bvU3QclBNRQW9EABqA9Zg/LHkoo=
+	b=Grr3qLFeHfOe5HBvKOkKZLM4c+4UQfzfoOXTKYiRAqHUkZWUC0DKK76q4TiwSXW6MXVXet
+	uWcPPlR0pjLA9eyXhC/76EQFzaTRHETgIHWB4IIMqc2JoxFkE03Y1XWxsYDLaMhd/fZKU4
+	emfQh2+38CqMVvpwbE/jHc6MPOic2Bw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1797507689;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=ivmYuf9YJbSSg8UdYX8h3WpHn9TAcywxSFKrXMjaItU=;
-	b=aZpxSebuPcV5/aLPVZyql/Oa5pOJK8Lz9xLdffuu629BElwTUGXDBTmISam7P26CggckPG
-	DjCzrvUyVzJ7HJDYPiD43uNVVC8mG/KdVq5vVYrMWvEnBNv0HcVSGFTxRhsrfDJnv5eMT0
-	GKwlONCTIU69FmS3F5fx2qJrHVYR7lA=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=OmBwxXNCW2+1MBF9y4iZ2FTXdecnevU+sQGmkdVZAl0=;
+	b=kPU/jhx7qhp/c6U4H9FfVX83lzHwZj/E/9uFtWbuON1hstgpyEWLNSJB0QiZddxuZLej6t
+	rRxvRf2buEtj6J+eXl6Qbtm1qehJBBeKz82XfVjWguuEjPBfPAtw5hC5xDVBHHCA1wmNzr
+	otqpuif/Xg0gzZ3OJZWEfA3vb4XBODk=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=u08d6oLG;
-	spf=pass (imf02.hostedemail.com: domain of longwei27@huawei.com designates 113.46.200.216 as permitted sender) smtp.mailfrom=longwei27@huawei.com;
+	imf01.hostedemail.com;
+	dkim=pass header.d=huawei.com header.s=dkim header.b=y9Qu8pTL;
+	spf=pass (imf01.hostedemail.com: domain of longwei27@huawei.com designates 113.46.200.226 as permitted sender) smtp.mailfrom=longwei27@huawei.com;
 	dmarc=pass (policy=quarantine) header.from=huawei.com
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=ivmYuf9YJbSSg8UdYX8h3WpHn9TAcywxSFKrXMjaItU=;
-	b=u08d6oLGFF3vqWvRFcQgcQRQZmk9iuHQKd4YhBzPwNeNQoy83Uh3IHBqIm0Q7s4fFPfEeHQ0d
-	64/Lf+u4g5gJqACzJjq4sTGXB/uXZ27ZJ2hSTP5szvP7uWRCB0k4obqkEMiyZ9apYFPwYcyvbNm
-	Kp7BtxOgRQbWFp4QdnioemM=
-Received: from mail.maildlp.com (unknown [172.19.162.197])
-	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jqpjk6wzlz1T4Fl;
-	Thu, 17 Dec 2026 19:39:54 +0800 (CST)
+	bh=OmBwxXNCW2+1MBF9y4iZ2FTXdecnevU+sQGmkdVZAl0=;
+	b=y9Qu8pTLzLJuN1DCHcUoptiNKDxGPXi1L1eWHqeGVlddAjo+YF8IRytesXDpg6WP19YeAWBW+
+	2hu0MtrNaV7gX5wL6b7XFSLRlEF98VeNE7F5F26NRbQHckN+uRGpOpYtCG9jxnRzmJ6OT49EXza
+	8VG+q68zyUgS6ocCntzU+mM=
+Received: from mail.maildlp.com (unknown [172.19.163.214])
+	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jqpjX123DzKm79;
+	Thu, 17 Dec 2026 19:39:44 +0800 (CST)
 Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
-	by mail.maildlp.com (Postfix) with ESMTPS id 60D5140579;
-	Thu, 17 Dec 2026 19:41:16 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 8C5F240580;
+	Thu, 17 Dec 2026 19:41:18 +0800 (CST)
 Received: from localhost.localdomain (10.50.159.234) by
  kwepemo200009.china.huawei.com (7.202.195.26) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 17 Dec 2026 19:41:13 +0800
+ 15.2.2562.56; Thu, 17 Dec 2026 19:41:17 +0800
 From: Long Wei <longwei27@huawei.com>
 To: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>,
 	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>,
@@ -71,28 +72,31 @@ CC: Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton
 	<linux-mm@kvack.org>, <kexec@lists.infradead.org>,
 	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
 	<hewenliang4@huawei.com>, Long Wei <longwei27@huawei.com>
-Subject: [PATCH v3 0/2] mm: memfd_luo: reject seal additions while the memfd is preserved
-Date: Thu, 17 Dec 2026 19:38:18 +0800
-Message-ID: <20261217113820.220143-1-longwei27@huawei.com>
+Subject: [PATCH v3 1/2] mm/memfd: reject seal additions while the mapping is frozen
+Date: Thu, 17 Dec 2026 19:38:19 +0800
+Message-ID: <20261217113820.220143-2-longwei27@huawei.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217113820.220143-1-longwei27@huawei.com>
+References: <20261217113820.220143-1-longwei27@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
  kwepemo200009.china.huawei.com (7.202.195.26)
-X-Stat-Signature: ggdcuiaqpsi4c47oxugtwrtsd4gcboz5
 X-Rspam-User:
-X-Rspamd-Queue-Id: 0A2E68000F
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797507686-541534
-X-HE-Meta: U2FsdGVkX18kckfatafhGj3wgPSrnvs4xLjwaRs/NfDcEQQy6Aoi7UW8Kx5phbjDBYQ1YEFDYd5LEJE8WOurx8Nz7qonh7zyxjSJJQQ6vQdATylHIo0WudQjcVMKKU08w/Uk6xnB1kNzmYTcXLX6MLEE9qxa+jL1Vi8hEkCrV9CUwOpnYMmp+bmefQ6KWRpoyGr38jvCHVGCXH9ITLZQ/HCPXXqdIuj21O16uwo0CRx/nT+SVxZPGPRnfK6ynI+BYXCDoOcL2cVu5HLHXTkqMH/0bb0J/Oep3lxe3nUsCneVQuKmo++0DLkwI3ScNqavZe7IRqgjQp1U79vIbdt6J7/ffrSm9KQMsjWVEHpYqGL0VCr7WdUbxlYjqzyz7a5bWhQGcpG+Du9p7PJyU9D/hj1KmuLVU1y59AKBeF2L7c9NlNOZKEYYO/210WIPqfwR4JA44EiNmmjE9HsRxXuwwxHleOw8oOlpDLK7LHwRkr2Bl8JnPEENV2XUUTNxjmV1duEfnZZc/fzJgjXrmzJMYdgWlMOMyqaczB0A32d6vEDjd2GnutOVEFCgC++dbLCl82JYTvqa6W/M/VdcyQn7CAUkqxnWiZtZf3Jgr/Raura0V5KniRD6t1zyZEkF/JAQG+XRgg7q5hOoQ+idm9JIOptKA+c5weFtRY6tu1uvpQ8Im7wyOkW6MurWiWCrU/Tcsp4qfdZzbOw7fRmiFakgk2ey3FDx8mcJREtzpxyIsecetgEK0gDHyOww+Ce2PO6B34GDBsl3u3Abve2MgPSkcL7kTpNwwBsiwR2znT8Lm2dJYgmb5QDL+P330oHXMEsmXRIJdyaJcWjSd6FMnA/4FRQwAYool0zuwN5Ko3yMqEFz+hp8lDn1MDzdOMsf69XW3JBuBDB4LRWSTPtCfxWHYwPVsgYqCZIfvanN+tpvWheVAhe8fLXno5FjsXHa98jOS/vIrmtNLN2citcmREa
- 786itiZt
- waFWuAJjE0J+6TB7U2uRp+cXWLPMlcMYGT4Q2uOyRjM5XpUKTrWkiNJXJmCBk1TkAGoUy2aYc1ZxZFsQhWZPYobmbUP8g5CMldTOIlGDd68VsWE/TlJ/1mbbV6eqxXG7CbEch+QVIK/12k9x5VFfPKPKDKmAAGu51xxeIg7CivZDzQjwgsYGhgvEWgdpFifUYs/uw8RONZhuDCh7V+5kbE9oJQ9rMewzSvTCyb0q0xMwIeeLUf9iUC2Ws9yyVpk5tyLjLPcnFGnCu2k50iQ7s5aejqMW0+hMKX25rCbz1MuipI/0rouRO61OVEEiIRgoyylGESsrSNUD6n4VHOXrXDrvPt22HaXqetS3g8DZbq6Lwqg9voSY949fGdFrOeFe4v5yFPnnOxV2Urj3e7sOPBB2UpNf4FmwCCLO2RTwm8FUFPL3KjGOSNKuYh5yNMCIF8gfbQNEEsxHQPwmC5MLDPQwcOQ==
+X-Rspamd-Queue-Id: 65F1940008
+X-Rspamd-Server: rspam03
+X-Stat-Signature: omz6aq1tx5koqyqdqhc1hqwizzwr8zk4
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1797507687-584875
+X-HE-Meta: U2FsdGVkX1/K6OBvHvRnGkKXGNq5KARi8nHpx4RlEUZDtOUHKoTWSPkOK3CbGs02Q2z4AlhyTbRCxiFnz9S63QLcqg4bSPVMwgQ2UfpLTsfJyqHYsBhG9KFkUVXzYYXgbmnTt+HOUSQUg4sKlUR3V2pobN5NkeTwqWWxp8G2z4Q55DBqAEImcQLXLf6XdZnmRH+BGm47qWS1PCxAB8jNCzV5e+/usRshthyhX1hgq1gQpq83ksN1E04qBlkPe0pE9DbC/meFvgaGPaaS+Q2bKcdo25wx5/1EZJj1sKzf3oxpgmxHi0lXr89nAmSwGISPER1BmgBE1rFjlnJ+J+7Yij81voaiyaQb/FcV6c54hbZjAjV6SGWx91r3f9LSR1FxApsn5RVJMBGH/VFKw8lwxEiCnK6WMpemg/1/CF3RFAdJOOHFIk0g+DCVya5VGgpOkuEktljXnjRaYxcsMb0prlYmSdpW4GeAb15z4+7h1weK7wI6pKZPh2yOUU4hMWbku7cww9Ob2WqiUg8k7SmqlWXRWiUwmPewzHE2FvG8btF2b37TRjd0jbsiJZtUrs+SzU3a1bx0CEnP7PjtriMWV1aGvj+p81WrbFzRThyP/bPOI8TIpr2t65f2H1Fk70v5TBTSzoPdt6vJTDkrVrRSabPDvIBFaAGFMCEzOhg0BIxSKPR3KxPDr2HanuGXnLhCVRJsEUSmTH28ehxwSi33wkyWCFi1utQXUe73AP9EJvGcbF2K7wsHBFqb+WAIeH0+WA7svujT777c/p4vTQKEOZOU6X+Z3QPOWFfl9RF7XN00tSrA5/dFwlighZ5IPt/RyIaSCPf/HD3LTb3KzOXaJmeGpw5+X9mBdpR5xiueE9AthDPoutHRpWBYjASmLakl3WZsvq5Fs/mVRU3EvGib2qPPfcSjb5d2947xUDFEj2eMfYaqUjYis7wob7rNDVShy+7PVD7+tzYFZ03/01S
+ wbp7oCZc
+ BJxE4BREZZarL+24X5p1FpZpY1D7FZMbgI1z7CMOIElKuajejqA+kGDLQDTDJc/0Y3gTF5s0tA1ipgX1HC2CFoPeeRW8ozvQ1KnNfroMlvhSP9PP3kpNvgAKS0YAM8A80j74b3aPUQO/7VSBpJ7zwXKgO1T3nbd7sMh5IHHw70JlcxPiQIizqQdyt1SnPssz2Um4ZUna263LuL4AptuVOWygUWG74T16/3wr3KuNcIgYBZPR4KZsoD6pHvbO8zSsTooVWbucfrcS/lBNDyMRgCOWKLM3QIzXRfVWF/uYU3cF1RH88Vi8oIKoz4xMAVtxXfFwgGo0dnT+angYrBwh5CpC79LQEAgSE8dz8TbiyGe0v5f0FYOSTBDco+jxKUd8zGWNYf9KaJdM8DwUgmsT6/NevhBpxpnfTvQh5qAUojPYSyoriOeh/P3xlxnIv8lvbPFGHjR/YC2cdS6CkvdqGD5PU60SQzGaXxuGiTj2P/tAdiR4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,53 +105,102 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-v2 tried to paper over the loss by resampling the seals at freeze time.
-Following Pasha's suggestion, v3 drops that approach and instead makes
-the preserved state consistent: memfd_add_seals() now rejects seal
-additions with -EBUSY whenever the shmem mapping is frozen, the same
-mechanism that already rejects ftruncate, fallocate and past-EOF writes
-while a memfd is preserved.
+A seal added to a memfd after the memfd was preserved with a
+liveupdate session is accepted without any error, but the seal is
+silently gone once the kexec handover is over: the retrieved memfd
+no longer has it.
 
-The interval matches the existing restrictions: from preserve() until
-unpreserve(), and after retrieve() until finish(). In-range content
-writes remain allowed: the folios are preserved in place, so writes to
-them carry over naturally up to the kexec.
+memfd_luo_preserve() snapshots the file seals into the serialized
+state, but userspace may keep operating on the memfd until the
+handover, so the preserve-time snapshot can diverge from the file:
+seals can be added at any point in the window between preserve()
+and kexec.  Operations that SHMEM_F_MAPPING_FROZEN already rejects
+(ftruncate, fallocate, writes past the end of the file) cannot
+diverge from the snapshot in the first place; the seal set is the
+one preserved property with a change path still open.
 
-Patch 2 replaces the v2 kexec round-trip selftest binary with a
-non-kexec case in liveupdate.c, per Pasha's suggestion: while a memfd
-is preserved F_ADD_SEALS must fail with -EBUSY, and sealing must work
-again once the session is closed and the memfd unpreserved.
+Reject the change at the source instead of resampling the seals at
+freeze time: memfd_add_seals() now fails with -EBUSY whenever the
+shmem mapping is frozen, i.e. from preserve() until unpreserve(),
+and after retrieve() until finish().  -EBUSY rather than -EPERM,
+because the condition is temporary: it goes away once the live
+update is cancelled or completes, or the session is finished.
 
-This applies on the current next branch of liveupdate.git, at
-commit 175f2dcb87f9 ("Merge branch 'luo-internal-api' into next").
+In-range content writes are unaffected: the folios are preserved
+in place, so writes to them still carry over naturally.
 
-Changes in v3:
-- Rework the fix per Pasha's direction: reject seal additions in
-  memfd_add_seals() via the shmem frozen flag instead of resampling
-  the seals at freeze time. The -EBUSY errno keeps the condition
-  reversible, as it goes away when the live update completes, is
-  cancelled, or the session finishes (Pasha Tatashin).
-- Drop the kexec round-trip selftest binary and the syscall fallback
-  macros Mike reviewed; add a non-kexec case directly to the
-  liveupdate.c test suite, built on the existing liveupdate test
-  framework and helpers (Pasha Tatashin, Mike Rapoport).
+Fixes: 8a552d68a86e ("mm: memfd_luo: preserve file seals")
+Signed-off-by: Long Wei <longwei27@huawei.com>
+---
+ include/linux/shmem_fs.h |  6 ++++++
+ mm/memfd.c               | 13 +++++++++++++
+ mm/memfd_luo.c           |  5 +----
+ 3 files changed, 20 insertions(+), 4 deletions(-)
 
-Changes in v2:
-- Add an __NR_fcntl64 fallback to LUO_FCNTL_NR in the selftest so it also
-  builds on 32-bit architectures using the generic syscall table (riscv32,
-  csky, nios2), where __NR_fcntl does not exist.
-
-
-Long Wei (2):
-  mm/memfd: reject seal additions while the mapping is frozen
-  selftests/liveupdate: verify seals cannot be added while preserved
-
- include/linux/shmem_fs.h                      |  6 +++
- mm/memfd.c                                    | 13 +++++++
- mm/memfd_luo.c                                |  5 +--
- .../testing/selftests/liveupdate/liveupdate.c | 38 +++++++++++++++++++
- 4 files changed, 58 insertions(+), 4 deletions(-)
-
+diff --git a/include/linux/shmem_fs.h b/include/linux/shmem_fs.h
+index f89b4b151133..ecc319766a3c 100644
+--- a/include/linux/shmem_fs.h
++++ b/include/linux/shmem_fs.h
+@@ -208,6 +208,12 @@ static inline void shmem_freeze(struct inode *inode, bool freeze)
+ 		SHMEM_I(inode)->flags &= ~SHMEM_F_MAPPING_FROZEN;
+ }
+ 
++/* Must be called with inode lock taken exclusive. */
++static inline bool shmem_is_mapping_frozen(struct inode *inode)
++{
++	return SHMEM_I(inode)->flags & SHMEM_F_MAPPING_FROZEN;
++}
++
+ /*
+  * If fallocate(FALLOC_FL_KEEP_SIZE) has been used, there may be pages
+  * beyond i_size's notion of EOF, which fallocate has committed to reserving:
+diff --git a/mm/memfd.c b/mm/memfd.c
+index 05088ab210ba..ab0731967a42 100644
+--- a/mm/memfd.c
++++ b/mm/memfd.c
+@@ -229,6 +229,14 @@ static unsigned int *memfd_file_seals_ptr(struct file *file)
+ 	return NULL;
+ }
+ 
++static bool memfd_file_is_frozen(struct file *file)
++{
++	if (!shmem_file(file))
++		return false;
++
++	return shmem_is_mapping_frozen(file_inode(file));
++}
++
+ #define F_ALL_SEALS (F_SEAL_SEAL | \
+ 		     F_SEAL_EXEC | \
+ 		     F_SEAL_SHRINK | \
+@@ -281,6 +289,11 @@ int memfd_add_seals(struct file *file, unsigned int seals)
+ 
+ 	inode_lock(inode);
+ 
++	if (memfd_file_is_frozen(file)) {
++		error = -EBUSY;
++		goto unlock;
++	}
++
+ 	file_seals = memfd_file_seals_ptr(file);
+ 	if (!file_seals) {
+ 		error = -EINVAL;
+diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
+index b8b995f65e8c..277582211aab 100644
+--- a/mm/memfd_luo.c
++++ b/mm/memfd_luo.c
+@@ -63,10 +63,7 @@
+  * ``ftruncate()`` and writes past the end of the file fail. ``fallocate()``
+  * fails in all modes.
+  *
+- * Adding ``F_SEAL_WRITE`` also fails with ``-EBUSY`` while the memfd is
+- * preserved, and after it is retrieved until the session is finished.
+- * memfd_luo holds an extra reference on the memfd's folios, which the seal
+- * treats as outstanding pins.
++ * Adding seals also fails with ``-EBUSY`` during that interval.
+  *
+  * Non-Preserved Properties
+  * ========================
 -- 
 2.43.0
 
