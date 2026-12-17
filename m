@@ -1,144 +1,119 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AA75F606A6AB
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 18:59:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4408E606A323
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 19:03:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=QzrUrjxk
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=csoxA8yg
 Received: by kanga.kvack.org (Postfix)
-	id 746756B05BF; Thu, 17 Dec 2026 13:59:15 -0500 (EST)
+	id 489436B05FC; Thu, 17 Dec 2026 14:03:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6EFB86B05FA; Thu, 17 Dec 2026 13:59:15 -0500 (EST)
+	id 45EE16B05FD; Thu, 17 Dec 2026 14:03:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5DDA96B05FB; Thu, 17 Dec 2026 13:59:15 -0500 (EST)
+	id 39C7A6B05FE; Thu, 17 Dec 2026 14:03:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 2F9D26B05BF
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:59:15 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 3729D16030D
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:59:14 +0000 (UTC)
-X-FDA: 85554387828.05.8787A84
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 487D4120013
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:59:12 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=QzrUrjxk;
-	spf=pass (imf29.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.51 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
+	by kanga.kvack.org (Postfix) with ESMTP id 128346B05FC
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 14:03:06 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 958C51C3B5B
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 19:03:05 +0000 (UTC)
+X-FDA: 85554397530.17.E2E8189
+Received: from mail-ed1-f72.google.com (mail-ed1-f72.google.com [209.85.208.72])
+	by imf27.hostedemail.com (Postfix) with ESMTP id AADF040003
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 19:03:03 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=csoxA8yg;
+	spf=pass (imf27.hostedemail.com: domain of 35TEkawkKCDopWnqjoWdqckkcha.Ykihejqt-iigrWYg.knc@flex--tarunsahu.bounces.google.com designates 209.85.208.72 as permitted sender) smtp.mailfrom=35TEkawkKCDopWnqjoWdqckkcha.Ykihejqt-iigrWYg.knc@flex--tarunsahu.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797533952;
-	b=kt2pGNYdf6ugHezkqo868fCRpqEtDgFU7kypOe2Ksd0bZyf6Wt+cNBZq0w+qqmXclsWaJy
-	oj697o/2Vs90ADtNmKQtn3hQ9DVy8xJHYsGV+O/xVcSOEmnRTY2G3m57BO4Tc8GSZwUhzq
-	T3GYJLW2on6YVB4rXkiFArdNCfGdj5U=
+	t=1797534183;
+	b=Y/9wGJBc/JoMJIyQUmNw4gP26NP4TBvoumJ8PxtcUotjhCq0vKrXL6/wq6TBSjA8qzfFCH
+	K2Zo65NUBTAHVg7edxr3LjNQhsHVlEOzwOsG1nmxNWG9egGviL5AjUHKjpA2DZ+A/p8kbB
+	MgEcKS5hb3Xuvp58UuZQOAGQi8LQxyk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797533952;
+	s=arc-20220608; t=1797534183;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=YsTheFGcVML+iOD7tfoaQB4z08926GZaLRFvbq/po48=;
-	b=2iglTpLpVu1k7QS7t1Yjule8yoMW97jYf3obuMvG1CaGmBAe6iyPLTrTSpIp4F5Z49APLh
-	L6P2gJ/t6hwDQxawlA9AXsP3Sc2eM8FuuEMt1TCcM/hHSOPLQxVjfKwIGEWjvv2InLkRwI
-	97cEYBsISn+s5KZkP6guHTK2UhtiiWw=
+	bh=rrdv0MiEuDxkCIXQ/BM4NNTtRctGx2OI5gVZ06V75gY=;
+	b=1jt7bPRvUTHYzrGtXBo5rLYyzzBjUAW4RKBjNICiwifKq39t++kssEVa3xOBqzgHNDw2ey
+	xb42kaJ6lvyMpX3bjgUhmWj8ENhp/rXUbl1SxE5I3APxZOp8gUsoa9LWLBHPzboy/tV9kb
+	cUFgPj6QoKHRrgUVKvG5MvECqALPrGk=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=QzrUrjxk;
-	spf=pass (imf29.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.51 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-923e8083cc7so8376126d6.0
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:59:12 -0800 (PST)
+	imf27.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=csoxA8yg;
+	spf=pass (imf27.hostedemail.com: domain of 35TEkawkKCDopWnqjoWdqckkcha.Ykihejqt-iigrWYg.knc@flex--tarunsahu.bounces.google.com designates 209.85.208.72 as permitted sender) smtp.mailfrom=35TEkawkKCDopWnqjoWdqckkcha.Ykihejqt-iigrWYg.knc@flex--tarunsahu.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-ed1-f72.google.com with SMTP id 4fb4d7f45d1cf-6c69c71b515so1213112a12.1
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 11:03:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797533951; x=1798138751; darn=kvack.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=YsTheFGcVML+iOD7tfoaQB4z08926GZaLRFvbq/po48=;
-        b=QzrUrjxkAJ7Eclyo8TSPMYBa7rhSBRa9JJi9JF8FMyBQoiSIMgTNdx4MYNtQWEEeCL
-         NFBdXQJ5JeGcmLDAMrOE1rj1x9PWUr351WXg569qB1x1y5VX181zTx2sxvydhseTuLlo
-         AIJifZGHomGp0kwsRUG3gZt7rWmDvZta/qGikhm6YfoO29WZckfCWxC5qLDL0AtlEdGW
-         IkCNviowOw4bo1txqx/io2tJ7RaXf4ETOvoqhlQTxXB5vJVK6XFmaKlHw+HTPBOiOe2z
-         g/Qzqum2OkI+P/R3AHk2zQ9/FH6NZ5jSEuUeNlzr48GcTBM48JvMSeL39ahytmb8RXUA
-         82ew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533951; x=1798138751;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797534182; x=1798138982; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YsTheFGcVML+iOD7tfoaQB4z08926GZaLRFvbq/po48=;
-        b=zjlpojsb3n83Ea34Sb7O1RXb8Orh7spkpxeWHsuXETQy1sS7W15OYiL49BrdQjUWN1
-         v/6Xj2p0OzziD0QsYQsIcxCWO9zHSCAOfTIpISdyzuSba5w1nbS0EtHCCGZ5/Z4uN5RR
-         j7vdU4ctIn6l3sOE5ahAjf2FZ7tbX/d4pooxUCTk5GcNKJ9BYFHWEGdbs4ANR4Gpd82E
-         r/s/F8U3KnEWXmbpFUx+DroLQbD02SjiJpm+UYOERtlgOU9WpKzT8XKgqr0lMjDj1eLG
-         BHTb89v62Dls8Y3JnSxMidDAnhXUHnT/XTAtXzBIZ+wW3gr8pBz1REwqcjQY5NhC1QxP
-         YGzQ==
-X-Forwarded-Encrypted: i=1; AL+hErFo7X6RHTbtF5SeWIEWt1Ls0BWBh/yB09PFgVO9ddVa6rgunf4d1SAoTa7cTzUnEAPTtkKOmurcHw==@kvack.org
-X-Gm-Message-State: AB4q+uGyaZZtJSRjWOGn/E30sWnqIkA2lCgu1mO0M+v5Wfe3nYg8IKet
-	AXIx05STiysKwmTZ39Z9ChR45CHxghTF9NnnHnkuwvJVoI5RVJ39J8j4ITcqPFmf6xQ=
-X-Gm-Gg: AZFdTZfPs/Yzcvm8vphr0hVpbY9hsbe/zV3hfdHlyykWSbIh3nRT6+ciaBUmN6G8xFk
-	/pPoIkjvdmj/b/UXRzoFlnbtyMdQCdoSb1OiyH2hFD2C3D8qT3Xm1MJkF9IENE9G/huI+3TJWgX
-	PVP6ExvWXmhYYDWc3LPWRtJB8/f1r/jN4b5qPW1gqTjpHqiQiXHTMaEa39Xcl5c5/IcmYs4D6Qx
-	RjzQ5+jjCbeOujGUHAUpLH/pCdaScEipF4Ek8bLbqlg9TFbmg6DsnWj21po2cwUwMchi3tbOZAd
-	ji2vml7xmDzDIGbV6WzqhZ39GIcb3NZ5K26Xkshba+FOK1KjBgVBIeKBhJsOL/lyFQnpF43ISUh
-	7S4uMvGqgyF5s49Kg4CQjtsgdUYov8cSO67ahPp5nwogwW97SnUqMqa6jUt8o/bH8bqKHsFjUCf
-	TcvWjyxTRX3ftNW3JC4l2pf/sKm3xFgdBI1lgwIgQE34cY+hlBn8+WyRhW6HSo+JeSzQMWzM3gL
-	+IIUjZYPhgSceYIeaoClR+bZuZw+gMz87Q/G4zaUAo26r88JbNd5lmBG6Cxpgbc9h/CbUblIdam
-	F2IDXUaS2RPmoZUSYYmaMsZjVONQ25HcG6dZwJ6Ewyf6oNPdfoH12kEgO0K3gTYApN7qVwXSTS9
-	1EXxKevsbQtObgnQKOvK/5rkuUgQ=
-X-Received: by 2002:ad4:5ce7:0:b0:924:51c9:dbee with SMTP id 6a1803df08f44-924535fe240mr55923776d6.47.1797533951347;
-        Thu, 17 Dec 2026 10:59:11 -0800 (PST)
-Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d3d17sm51488666d6.11.2026.12.17.10.59.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:59:10 -0800 (PST)
+        bh=rrdv0MiEuDxkCIXQ/BM4NNTtRctGx2OI5gVZ06V75gY=;
+        b=csoxA8ygcsKoYkLPGOykRAiP7zwJrGWY2LfrENJoubdZ6czwZFld2Kuw4Ryt03Jkkj
+         drSvdclwBqh4vbhfG488wktwP47wu/AJtW9SJGu1jh3Kms7somSOpuutTuMJGPm+Vs8z
+         LhlWwCCQChAQuKpYkmhBVUYz6WpBy3AUmJ7RTP935SGgLtCSonr4LFQxefFWk+30Ntuo
+         dPwm2/m+LJhGZuqIxm6m4fr30UdbCSmwIiwgDLJgGIyetWpREBeCDI6RsuablxW57tmN
+         ryfcTVfxTDCj0+ks0BJeQh+uyWbF/6gp67vOwumgUC8C6SRGmkLU1qhAWTMNWgf5+vwn
+         GMQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797534182; x=1798138982;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rrdv0MiEuDxkCIXQ/BM4NNTtRctGx2OI5gVZ06V75gY=;
+        b=RfztQ7tX4xy3gVg3G0KbRje34TvnxwwMUXqlEjiBqTP2Lu+A+HWPpnpAlSGezZ0Vyb
+         Oc9s0PKSBemBHzrkh/PQfvxfS7p/SDQoiH3Y8ZUIJSzrZqtMkwoC5HpEVq7JMa+9LP4l
+         NNlu1pvYYGUMaZTgb26JBsHka8Zr2Qsi+1N3a0xD4KAOdVmO/RHWKOC3LikhqA8ypoqZ
+         MKFjzx/R9AbL18WUGjQiB7zWjuE35pReaNYgoGrE7r/3yB0zRDTz4/56mn+BtyQuDJUp
+         SCQioPwFagM8eR3tuVehdi80Dvp4IO4Z9H87L+YGde0TtU6Dgk0RnBEnFnGPS6uMMk3U
+         hL3Q==
+X-Gm-Message-State: AB4q+uFFnzhKUPK+Lz2o+7Uqw6wXpPH3/gAA70f/XRpOaXdh8B3GjC0y
+	bYbGUrqVJPoiIdkePTzgfGZnWJiNWHelmWBngf8Xys8uWaL54AQaz+ZRqYvp/kNXSW1C/7tELq3
+	5L2q2X1ndMlbkWUgOwg==
+X-Received: from edfg4-n2.prod.google.com ([2002:a05:6402:a244:20b0:6cc:60a1:19f6])
+ (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6402:2747:b0:6c6:292f:53d2 with SMTP id 4fb4d7f45d1cf-6cb35f2aa4fmr1752137a12.26.1797534181973;
+ Thu, 17 Dec 2026 11:03:01 -0800 (PST)
+Date: Thu, 17 Dec 2026 19:03:01 +0000
+In-Reply-To: <CAJBmuSizR_UREyFTY-rcRpA0D2Wj7LaCXZTJD3hmdcCJkGjP3Q@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/6] mm/mempolicy: preserve the user mask when
- rebinding preferred policies
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
- David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Arnd Bergmann <arnd@arndb.de>, 
- Feng Tang <feng.79.tang@gmail.com>, Michal Hocko <mhocko@suse.com>, 
- Wei Xu <weixugc@google.com>, 
- "Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>, 
- Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
- Juri Lelli <juri.lelli@redhat.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, 
- Dietmar Eggemann <dietmar.eggemann@arm.com>, 
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
- K Prateek Nayak <kprateek.nayak@amd.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Shuah Khan <shuah@kernel.org>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
- stable@vger.kernel.org
-In-Reply-To: <20261217124227.500509-11-joshua.hahnjy@gmail.com>
-References: <20261211-mempolicy-fixes-v1-0-25d5529aa0d6@gourry.net>
- <20261211-mempolicy-fixes-v1-2-25d5529aa0d6@gourry.net>
- <20261217124227.500509-11-joshua.hahnjy@gmail.com>
-Date: Thu, 17 Dec 2026 13:59:09 -0500
-Message-Id: <179753394975.2329398.4308574667562335915.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Mime-Version: 1.0
+References: <9huzfqwent4i.fsf@tarunix.c.googlers.com> <66478b7e-d265-4842-b20e-76985341fb56@kernel.org>
+ <CAJBmuSizR_UREyFTY-rcRpA0D2Wj7LaCXZTJD3hmdcCJkGjP3Q@mail.gmail.com>
+Message-ID: <9huzecbfu3ve.fsf@tarunix.c.googlers.com>
+Subject: Re: [RFC] OOM on unmovable kernel allocations with large free CMA (no
+ non-CMA -> CMA migration)
+From: tarunsahu@google.com
+To: Jin Jo <jinjooo0321@gmail.com>, david@kernel.org
+Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, 
+	Pratyush Yadav <pratyush@kernel.org>, dmatlack@google.com, 
+	Chris Down <chris@chrisdown.name>, linux-kernel@vger.kernel.org, 
+	Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, David Rientjes <rientjes@google.com>, 
+	Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, Kairui Song <kasong@tencent.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Wei Xu <weixugc@google.com>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, kexec@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+X-Stat-Signature: ukc1bhafeo4yjy7ds6kyd1rmxjfyxgsc
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 487D4120013
-X-Stat-Signature: 5s6pnxrztodxkrn6q7fizxnz7g7ycq8c
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797533952-231168
-X-HE-Meta: U2FsdGVkX18N01NpR5H91BKmQflb/gGWa4aJl3m8Cpx/OTXwAA0cpuOesFH+PT9QrXWa8tuMSnLZ5dD/K/pzvPR8MtBFpwNz7vLj05g057He4eobCwIiWVIC/iysqOUC8JX+Pt3Wm7Owy95qBmMQY/xvAyf76xU4B/6FwR+BcBl+1+EC+TfdxGEFVtW8ggc8Cw1J07bvCYpTynSxj3vfwuj01tEKd7y+e/ySdNw8mGTNQexSt879WXvHWFm3UTv60/Z5n/ahjrAh3rimPNmWuMibGUQy40yEoZ0r6aElcMhQsuz5q/wJljjbrrXC0l1R9MaViJJl4Z/7RoqAN9ei8HgzC/1OAWlSggc08L5pOML/7WNvPVKXKEqhSfmhbt7eeODRPqV95p6+ERdyLdo4UKbEPtAOnDUuPzy0OIZZJV1PJI8ij87pEugTuHwESv+C+8kr2K7fYD9cF5fBCZWFX9MqszqnfOMAvoX95w/lPvPDQGuQVqBnP8NxSaC+6/PSTSVjsUpBCiir4rNvq0ir7iS/wkCvfDkOpRQsIX7ImNlm/vJPnIYgkTW53UF3iEUmH+SFMgJ1zJPi+Cbo9Y5k9XsB9cdusxfO2ycD/CYCymc/0Wi41+MMRFuXbTpII6TPrDHcG7rX6h3Pi9CNke2nGHsepU2yeIdvF+Gd/IlVwXkm0BtJ0i3Bn/eYtmDTLDh+X+s5QaE849khhrEODrJ5xYKreO1womyjmZYb0p9K+NRido8PjQ6ZwQy8sjy1qsN9HKe3kLd6EgJp5wBHhEl1cvQn6WyGNMUwjBE+zItmvw0xrtJi2QM+VNsUZ0anlhocm0BtdJZ6j5LczUYuBDQWSqbfH6VhUJShny104xKfa+WF3mzJFNi9SBffkqiASYupPIZRcnLzsQORfL6UKsErWEyE6MbQ6tpOiceVhFTLy/s/L8Lc9pTSA3nU8FB4f6ad9i4h6lDTSeKnCnSeQP0
- ZEnagEYS
- ZLK+QgZwd9zzRHvTgtggBwOyO7Chgtjcut6JoCydffF5/fnZqyyUYbeTGogFm+t0+d+quPdahYHLWFlI25JxD4CSVvY0W1HNsKMj5ZLMZHvX1qPfDdjh1OAuqc5TDqnUPW3ysEX78ifhFwEqZOLPZlgW+dsk6au8iPd2RGYynHlU1RzhxgT+E7WhS94GllYtxk7hlj507lB+lu8/wuRt7eYyHC4WIoNtuXFzqeRFUIOHE5XnX3NjtDkJNlQdhcwhXdVzt1dIQdMr6fh0emuu2sBg5cBpjF5b7rmiAXVzU4WK6Mkte0JCrgPqIw4jB0DFvcAGGdHcBjlcmoUjTWlXgLhtUHjjs5+RWwXAHQLNd5UmrUCrpZR35MC9EyzlphER1dOVfOSUiHInyX3Y21O2hC/zQNVxtSHoa6f62i5RUiZuHUGLYQuloI2PtSpfWChmbOAXPY24yPz+15U+6ufZuV2QigAUBp/lU1bP81Q4ox26xj7tuKh5tMnPD9p4i5c/2p7I+ycxJn8nieSSXxvwFU7fyQSO6JMKo04r1LcA1VVYDFNLmorX/HRMoQUqLxNbJpW64
+X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: AADF040003
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797534183-75313
+X-HE-Meta: U2FsdGVkX1/k4p+pTuYRVe5agWIbRuqJjHFZBsuO9HyvVICsDHm2GNhZBKvrixQdkwnAj9VZcTycRPsWxiu+gNXsq7aEkPacYzr1SAXHm4Xbnednl77/XU410zOEKCSVG5m26jMJ7skNYqbcyEhrta2ccM5VeVWFt2n6UEsVaIt44G6rgaxMUcRR/zmL3ovJtRQcqHi9s64iDYzmn2ZKfCv1JEqwFIgcDpX0ASwWsduSedT3kdpeVLZGgIuxFWU1XecVvaiGWwPulSrdiHT1T1tZy3TtNWb6lqPQiZOkzIYnXNcKJya9XYiezasWDNTsqKuOw9JCRsL9FTa4pXF+Wvmfv2lTlI1rO9d2Sgi9l0nj5cPYzeEM+8LGCLJbqlUn6oiw8641J4I5TK/qRc+I5+N96l/Cofpv5ZhmHT/367VGcxV63lJRKumKjP4ZoLAfYoO71diRheFJ2SVQdEwKp9Qq7Th4Cp8JI7YYumPEXNil4ghSv4ExIEICeTl+hO4ZmGuBKb857gY/nPyg0EENOkhAady+UMtokdHezYUv6iB+8NbeOswAoNPBAnVTVppJfE9lLrcyAmVKuIcKpqgwu/QKKGE5u4gSRARgacKgqVLNMx7ztXDYswvuRazgrkK5eMjTaiDeQp01ollkGX6VnF6W0QsUSAvhXc2CcqRBvOHsTPM1mTsAnTHEk/0FCk6WfPezG+uD/xmohFH5KAijyN8r/eMGGBNDdQ2lqOH/yVrxqXE30fojZqJYgiTxEtPwEyzImTkzopTjHmJRJrkZ+Yumi67/EkT23tXHMY5sbnQU6Ps7JQoJ85MUV4Et2mCOn6Y6k9IG5LYOgeFy5ee4BjqhMfYwILT7xzlh/APEKgiET0gP4NGJg+43b7r2ig88LzV/Xa91e+tdH9VpnpGaqdIDgx5u9QCDwj4ihcqSuLlGAMnHgxliVX8owTWbxQrnRIVBctOho4qUduEjbVN
+ mGGn5k9W
+ Qy+PkFoVwtbF5b80zOhMZFXYjrzXXVxkFEpFd9Ez7ZRHm6cFJeCwsCPd3KRtd8ZjIM4eIGpkzCpTEMWvaDuiURgsUO+0EI6iuERXdUtkul/Eak0gWuQvvH4XWNJeWGn7o1fKz+EQA8X0dX8dbZvDdjGftyFyZbOtQmjUXP6nQBqzXNsedjkmfHjov63VOlm8IXzWx/naXlXnSvKBo5656gW7wxvCB9A2Ry+A6POH3+muTfExuQfnIn9rEmw+KcQMfI9kxjHtBFskJdsjQ0MHiF5zIkfEndqXwPlk/GHkLMfaESpKj6W8qCwWJy5kfEBHe6XfDapOtB6CaGAc7HaI/uqFtadhjZDVs+fh7DwkNzryQH8+RdoEx+Cb/O6CVVmpnPYZYVDF4rt6sf6hfSFpaZIu49jmX7UZ+e27Pi1+rEjFnl9Vz6Y0/1X6+mA03zamxFOZl8oIqdaHFADznl80ZeF2+q41Vsz09gV0ACoPmW733NkLcfOuLXyO60UXCdZ26ajannGt+UGuiliD8QtC/84asCwnvE7PXEBNtK9cxLOJN2Pifz1U/DOnid/HdzV9fn0TRKnIkQWRRlZQgAgAzmRo4J8YF0cJp7mKb650bwB0pSdAWpHID6AktHzblf+XALre0M1RtgCrdUdbJZkxzDE5dl899DrVyl7OvfZw85dxSp6shwDURFcV6FcZO9PnYkxDA4Mmq6rhvgMbI54nnB4TFcoDHvDe/8lFIyaXZXRwue+uJw5kwebpUv6PwIAKCSF1KEoPn1ELP0J9mO2O+Nj3kemNa0lFtjOKOry0M4LErYL9dKRLLsotLbzjLTSod35J9AzghX8qZiepHaJJHhkrsWg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -147,25 +122,99 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-17 04:43 -0800, Joshua Hahn wrote:
-> On Fri, Dec 11, 2026 at 11:38:38AM -0500, Gregory Price (Meta) wrote:
-> > After cpuset.mems changes, get_mempolicy() returns the cpuset mask
-> > instead of the application's saved mask for MPOL_PREFERRED and
-> > MPOL_PREFERRED_MANY with MPOL_F_STATIC_NODES or MPOL_F_RELATIVE_NODES.
-> > Rebinding overwrites the union containing that saved mask.
-> 
-> Wow, compared to the other fixes this ones seems to be pretty easy to
-> reproduce and also dangerous.
+Jin Jo <jinjooo0321@gmail.com> writes:
+
+> Hi David,
 >
+>
+>> BTW, is that also a problem with ZONE_MOVABLE or are we already migrating
+>> movable memory from ZONE_NORMAL etc to ZONE_MOVABLE when we are tight on
+>> unmovable memory?
+>>
+>> Or is this really only a CMA problem?
+>
+> This does not appear to be specific to CMA.
+>
+> A similar issue was reproduced on an unmodified v7.4-rc7
+> kernel with CMA disabled (x86-64 QEMU, 3 GiB RAM, one NUMA
+> node, movablecore=1G, no swap and THP disabled).
+>
+> After anonymous allocations fell back to ZONE_NORMAL, the
+> initial allocations in ZONE_MOVABLE were released. Memory
+> pressure was then induced through page table allocations.
 
-eh, i wouldn't say particularly dangerous.
+Sorry for the late replies. I am on leave and only checking mail
+occasionally in my spare time.
 
-annoying enough for stable, but it's a pretty narrow bug that just
-causes some unintended imbalances / data outside the assigned set.
+Thanks Jin for reproducing the ZONE_MOVABLE case.
+Here is my $2 cents on this:
 
-But this already happens with pagecache, so it's kind of just an
-inaccuracy more than anything.
+OOM case is indeed the same underlying problem for both
+ZONE_MOVABLE and MIGRATE_CMA, just reached in slightly different ways:
 
--- 
-Gregory Price (Meta) <gourry@gourry.net>
+Movable allocations always try ZONE_MOVABLE first and only spill into
+ZONE_NORMAL once ZONE_MOVABLE is full. Once ZONE_MOVABLE is freed
+or when a user (perhaps via automated memory manager which observes
+low-memory counters) hot-plugs new memory into ZONE_MOVABLE on a
+running system expecting to increase the system memory. But movable
+pages that already reside in ZONE_NORMAL stay there because there is
+no path to migrate them to ZONE_MOVABLE. So subsequent unmovable
+allocations can still hit OOM even with plenty of free
+ZONE_MOVABLE. New movable allocation will land in FREE ZONE_MOVABLE
+so Pressure on CMA will be released for MOVABLE allocation.
+
+With MIGRATE_CMA, Having ZONE_MOVABLE, the OOM problem is completely
+due to above issue. CMA must be last resort for movable page
+migration. But if there is no ZONE_MOVABLE (mostly case) available
+or it is full, then we must rely on CMA for migration.
+
+>
+> All three runs hit OOM during an order-0 page table allocation.
+> The last complete samples before OOM showed:
+>
+>  - ZONE_NORMAL free:               2-3 MiB
+>  - ZONE_MOVABLE free:          953-966 MiB
+>  - Tracked anon in ZONE_NORMAL:  ~500 MiB
+>
+> No migration of the tracked anonymous pages to ZONE_MOVABLE
+> was observed via /proc/self/pagemap.
+>
+> Georgi recently proposed an RFC [1] addressing a similar zone
+> imbalance after memory hotplug. The above reproduces a similar
+> imbalance without memory hotplug.
+>
+> [1] https://lore.kernel.org/linux-mm/20261215113757.1239042-1-georgi.djakov@oss.qualcomm.com/
+>
+I agree to David, This is Core MM migration issue should not depend on
+something (like DAMON) which is default N and not everybody uses it.
+
+~Tarun
+
+> Thanks,
+> Jin Jo
+>
+>
+>
+> On Mon, 07 Dec 2026 10:36:42 +0100, "David Hildenbrand (Arm)"
+> <david@kernel.org> wrote:
+>> On 12/3/26 18:58, tarunsahu@google.com wrote:
+>> >
+>> > Hi all,
+>>
+>> Hi,
+>>
+>> >
+>> > I would like to start a discussion on whether migration of movable
+>> > memory to CMA area support is useful for others or not.
+>>
+>> BTW, is that also a problem with ZONE_MOVABLE or are we already migrating
+>> movable memory from ZONE_NORMAL etc to ZONE_MOVABLE when we are tight on
+>> unmovable memory?
+>>
+>> Or is this really only a CMA problem?
+>>
+>> --
+>> Cheers,
+>>
+>> David
 
