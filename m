@@ -1,92 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1D40D606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:35:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2198D606A331
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:35:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=My5mpKEW
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JylUSA/6
 Received: by kanga.kvack.org (Postfix)
-	id 0A56B6B0625; Thu, 17 Dec 2026 18:32:58 -0500 (EST)
+	id 671D26B062C; Thu, 17 Dec 2026 18:32:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 036016B0628; Thu, 17 Dec 2026 18:32:57 -0500 (EST)
+	id 623E06B062D; Thu, 17 Dec 2026 18:32:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DEB476B062C; Thu, 17 Dec 2026 18:32:57 -0500 (EST)
+	id 4EB106B062F; Thu, 17 Dec 2026 18:32:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id AE8116B0625
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:32:57 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 30F3BC04F8
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:32:57 +0000 (UTC)
-X-FDA: 85555077594.21.EDCF49C
-Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 6A5C840006
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:32:55 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=My5mpKEW;
-	spf=pass (imf27.hostedemail.com: domain of 3JnEkawcKCPkchbsepohpphmf.dpnmjovy-nnlwbdl.psh@flex--bgardon.bounces.google.com designates 209.85.161.71 as permitted sender) smtp.mailfrom=3JnEkawcKCPkchbsepohpphmf.dpnmjovy-nnlwbdl.psh@flex--bgardon.bounces.google.com;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 142C96B062C
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:32:59 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 92934A7FD6
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:32:58 +0000 (UTC)
+X-FDA: 85555077636.01.69BE117
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 9FBA6120012
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:32:56 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b="JylUSA/6";
+	spf=pass (imf29.hostedemail.com: domain of 3J3EkawcKCPodictfqpiqqing.eqonkpwz-oomxcem.qti@flex--bgardon.bounces.google.com designates 209.85.210.71 as permitted sender) smtp.mailfrom=3J3EkawcKCPodictfqpiqqing.eqonkpwz-oomxcem.qti@flex--bgardon.bounces.google.com;
 	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797550375;
-	b=t8WIQWnA5WE6HveAeE1WLTaV7bR9K0mrRIEJ85IW1jA/bVx3CEwJsyQlAO0/fJY5za3AMp
-	27aXbC314thvlCgPXOwG7Q/gReontThnmYGazOHNhNZ8zEDkA8U6jTXvXPKFHRcp5r13kL
-	ON7xMuvgk68Ty2xeVDdqDXytn1L4NXs=
+	t=1797550376;
+	b=Kn4+QTOhLxPeYyubbBAGhhSNNBAP2gPafYzDVrf8FkUDCKdI/H1IHNULHOxFTTkpf0HmEL
+	Rx+e28HL5E9KCQ2ODO910359qN0ct6E3plhxUKMrtI9af/gXKu3XIJNtzDzKzZK/0lh4tW
+	is2hejDLjNeL4TkB7rWstYEG09Npvwc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797550375;
+	s=arc-20220608; t=1797550376;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=fTnxnAdu3m3cyaZ0Hf7CeexjRYPygpZaxUm5oM+MD78=;
-	b=gvcpZup+cpWLmHjlEfoB4KDXiEvu6oqLMPLmQq4FfK+lDjppS3EUgjVdq06pFOOOgBS1+a
-	nVBV621Nd4g3F8s5/bM1LtPnIfGCyxT4oOigRvNZeEqNF/PGMKgTOozzxgQrrDL9xpP5hG
-	KS/PIKU2MWaZaaVuwd+uuUX9jAGkScc=
+	bh=zPv4w+tK9zJP0gS6e6mV0/EkOqpiL1eQe3MxXEqWEJU=;
+	b=F+OIIFePl5teiHAxjElN+1BI6Vxyg9ffx3GGtxLEMEIsOwuFU0l2Lpw5UTRrhOrt5X81pi
+	pJG21Hr4nXR/pQbX1/q8bJp85gGgLIC2FEjPhHiV0VZQht6nVBszBvKa21s/6r1Ndj5HCu
+	6qDiqYG4xm9ucsx+btclEUFHKDKuYmo=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=My5mpKEW;
-	spf=pass (imf27.hostedemail.com: domain of 3JnEkawcKCPkchbsepohpphmf.dpnmjovy-nnlwbdl.psh@flex--bgardon.bounces.google.com designates 209.85.161.71 as permitted sender) smtp.mailfrom=3JnEkawcKCPkchbsepohpphmf.dpnmjovy-nnlwbdl.psh@flex--bgardon.bounces.google.com;
+	imf29.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b="JylUSA/6";
+	spf=pass (imf29.hostedemail.com: domain of 3J3EkawcKCPodictfqpiqqing.eqonkpwz-oomxcem.qti@flex--bgardon.bounces.google.com designates 209.85.210.71 as permitted sender) smtp.mailfrom=3J3EkawcKCPodictfqpiqqing.eqonkpwz-oomxcem.qti@flex--bgardon.bounces.google.com;
 	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-721c2283991so1137491eaf.0
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:32:55 -0800 (PST)
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-86444ed2eb4so766278a34.3
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:32:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797550374; x=1798155174; darn=kvack.org;
+        d=google.com; s=20260707; t=1797550376; x=1798155176; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fTnxnAdu3m3cyaZ0Hf7CeexjRYPygpZaxUm5oM+MD78=;
-        b=My5mpKEWb5daFzpkg3fyHOVQHeoYJZn9+rHTMEsb/cM2UwiTBGI9yj73TojePHcHX/
-         SsWgfyyz4EEqx8MpYW183oQMTMhfksvftzslPuA/S5TKw3hAnPu5lsJqoQY6FjJmUxlV
-         G/186wiPDxUxmg8Q0Qn9beAFfIy9maLWgyUOBo+zF+XaeR3y8qLcYkAhLLkAtDxEPeHB
-         1+pATxCWW/e9IRpmqxhwen4xrNFhkerOrYYaiOXQHfW/XnIKXidRCX8SK86z6nrxJe6v
-         wg1NnhGsohPRoxwlSaDJyIqab2Met7+A4KuixM3P6qZizHYzk01BL/SylZ4qSbC5Np0u
-         JMdA==
+        bh=zPv4w+tK9zJP0gS6e6mV0/EkOqpiL1eQe3MxXEqWEJU=;
+        b=JylUSA/6qK754XXHE9Pfy5UXeA5FJvdWbPPeqPzKrUQaeA1yCVsWXUwE0OGYC33aha
+         a1U7aeXsdCHGQEKF+VaL9ZK7VV4FEOGV0pBSvihDFePxw4E864rVOgMVF7zhZprppWxE
+         pyN5lY/3lijdEm2SAiO0tX+qKaeJQo9+aquQMdEif0j+erdYq/H1/RGLbGsHyMxfP7nd
+         XS+qJwN3+xyR1nAK/kz9A/U/6HbdHHzLhj8U0EkEZtNstwH9Esi4Lb2GHFNYTwtQWoew
+         xf7/67YfW+aIPtYaLxoj8lJWe3aOU8EVxV0E6J8ja5yle7SbKZiuXBE037LMbibaOonA
+         2PuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797550374; x=1798155174;
+        d=1e100.net; s=20260707; t=1797550376; x=1798155176;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fTnxnAdu3m3cyaZ0Hf7CeexjRYPygpZaxUm5oM+MD78=;
-        b=Ndbl2fowbBSRD5gEVmQJAgmntomT6jqkh2mT1a5k/wkoD4Ojw7gtqrGxvpJCM9KMIS
-         /muLmMnwe5IBy/yTrCaNdg//qH7ADSbKJdmZDbySDGNBmQnjp2CZV4hFTAE5f5TSqLTV
-         P+bYObc8cNXVmbmog3JR1yDorYZRziUSR4OEcleuypyQwR7sPpzxlczrEh16xMTd2D4O
-         vOzm6mGN8hyGJOf/uiX5afSLGiMggXn1+10XZfdLnW6Ce1FU3hG+Tw90eOhZ6f0AmWCQ
-         +yIfMEaJKxvhQAgrGL0NSVr/KAWT4sGMa8PBWxHRC+esqA0V+ZPfo9MVxJjZzliZZI9B
-         +lsg==
-X-Forwarded-Encrypted: i=1; AL+hErH/NnWE7dO8MGfJgoTJlHjAt9tTLB0fFuT8qIM6KO9oHjYGEZcfsTZRN/QAPP1WAbHhFwFowckqGg==@kvack.org
-X-Gm-Message-State: AB4q+uFINLUNPMMYSOqPJh+XVMSyPh22aoXyDZEw1GwoCnS04OP8A4dM
-	8XgP3QevB2Ab6df2VoIzhmgEmWetMjNkyUGcF6/WT9oWtTBvsf/AmDCjlml9sJ7Nvt5bwT+IB5I
-	/y45iJNxwfQ==
-X-Received: from iopp11.prod.google.com ([2002:a05:6602:a1eb:b0:9eb:6433:315])
- (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:c85:b0:71e:183:4d37
- with SMTP id 006d021491bc7-725cd414dffmr2486384eaf.2.1797550374152; Thu, 17
- Dec 2026 15:32:54 -0800 (PST)
-Date: Thu, 17 Dec 2026 15:31:55 -0800
+        bh=zPv4w+tK9zJP0gS6e6mV0/EkOqpiL1eQe3MxXEqWEJU=;
+        b=WzFDRMnEmI4rbHRiRmTvqGb1fzdIfECCtacUSxKmIbedYOHvAehvOqDl9pYKMkV+55
+         Q6DEovQjOuKYmXwppiAGIHPZcCDHckxliDEHyOrD0dsqTBcW7+3vUlkhYrdvlN2Yleqe
+         PxTOmMP6yVzS5JdUEzHBtdjVLTE1feNbbQHLtnYTeoGKgIlrIDZZbfgH/5OQedQXJnt7
+         bIhOK5mT21sDmK4pqO9OOCBkUSPJTUXUkQCL+9S+WtIn+VxSfRX525CnINRD7nBhf3mr
+         mVKQT80RGjn6507zQI2yG/KjrQd6VK6DgKjBmHwFJYunnNVzTUulOv/b5u+htZzykqBM
+         ZVHw==
+X-Forwarded-Encrypted: i=1; AL+hErEiUBF8N9YBHzL6fD6COjYSkC9NvKf/tue6VOcbpXvYqcxXSY0l863iMUYR6msXdX+/pd4zN9dMKw==@kvack.org
+X-Gm-Message-State: AB4q+uEKBoMPUs/HP5U7bH0jdOti0VYdreXqx9+q8juXjrtIq0It+GHN
+	aQqHeNZAioYVvp8SVJLj139ixkrCg0hP8Fu7MalSdJL8Qq8xQ1B/KHP1iXPCetKdTAleoYI2+kh
+	0MXOOUYcwag==
+X-Received: from jabgn24.prod.google.com ([2002:a05:6638:2c18:b0:61c:b6b7:f372])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1a28:b0:4fa:8d48:3a6a
+ with SMTP id 5614622812f47-58272976e91mr2818171b6e.18.1797550375304; Thu, 17
+ Dec 2026 15:32:55 -0800 (PST)
+Date: Thu, 17 Dec 2026 15:31:56 -0800
 In-Reply-To: <cover.1797549893.git.bgardon@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <cover.1797549893.git.bgardon@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <f7267acfaf71a5dd4b844cfb901e908b5333ddae.1797549893.git.bgardon@google.com>
-Subject: [PATCH bpf-next v6 26/36] sched/psi: add cgroup_id field to psi_group structure
+Message-ID: <9e7847d80bd7df382289951d8ef34c08a35f1276.1797549893.git.bgardon@google.com>
+Subject: [PATCH bpf-next v6 27/36] selftests/bpf: Enable CONFIG_PSI
 From: Ben Gardon <bgardon@google.com>
 To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
@@ -105,21 +105,21 @@ Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>,
 	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
 	Ingo Molnar <mingo@redhat.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, 
 	linux-mm@kvack.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Ben Gardon <bgardon@google.com>
+	JP Kobryn <inwardvessel@gmail.com>, Ben Gardon <bgardon@google.com>
 Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 6A5C840006
+X-Stat-Signature: xnkn1m94cdqwt9ftba1fmwmpxkpea81k
 X-Rspam-User:
-X-Stat-Signature: x6dq7gu3em3uopgg5k9j9nn5n9rkm6m6
 X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797550375-492189
-X-HE-Meta: U2FsdGVkX18rDMb8PXbFqbzimdFeB7ec5IRjIedM1lRlqTDCLlSXqco5y0KK9hEwFyAT9nyIIhqbKpLOeBG/JQIsvBxE/h9/XWM+TgbjQCDYOMZ9Io7jMjAECkY4RQ69xPJGnaIpD2y5fxtc2f8QSLudtRJ/e7Pr4UNqm5VM5sU6hkUQuFxJjzP8iG+XyECNynS4w7hFyqgeRWNe7Xl51OuIANvmXnvCvUsAPm3sLz4nrCPldYKjQlRUcVeEWnAC/o5Y91t9fL/4kO9UwPyzqIbMNdWDMGK4bqCOTqloM9tr4bAWyRLBHdPjeJxMxvmHiK5c1UBXnfYbysNPfz2Qkqy7WItrDQIhbQMLdplT3evAFCgjFU5FPZrpTj88qTICiNPOZD4HtnxgOs6QNMWtru00sSDMfLBnDdmKkV22p+pKSip4yyYG/1nEckKD+QKGW2wp1+BNNJ9EeHf391B0bIdTTqOEd+SlM1oje+4JRZV2T1BQDB9E44JgKSPrIRLa11+VX/NlMjSNAdSrs9o1PoLFJD5Sg1nU1YJu8GxS2TiI2p3NNxKEOv278URBrTvkhEC7FhveBHRrA0fyqazxujuh92Gn4P2Bpui/5FwbT/3K9d3fBGicWYjtryA8rrnV2FdGbek8z/dreOzZ+qZSY204biUOtv1DQEAH7TbBufBOuIRyRpMaiHF8aL8tCHO9MKLudOl2OorI/0A3ZCNsbdZlOzwM+l7u1Dyid+S0b/TbdfzwkXnNWoCAMn8dpZnPXjXFMD4T8mX4jzV0IiKrRVgPfj6JSs2UjRV4vLF3KhZoBgxoyudFgmICIu/CvYV96mSy6S3wzVvIWhEjAl8es7R8I27KdXLAQ2zzONh7GbIBWxurWLRk91o6lPZ1glxBGX1TuxGUip2pcwET7IcSowhom33oA6STX1S/C6COrDVVCJCh3mggpVcBtvFXk6ZX98Fvkt/P2B+/Oy3+Zcq
- HyvyM9sp
- BGJqIva6h/MopcLisNv+dsofnyadHW/8g6w5Tjvlh9IGZBEkxht/EHiy54JP9tLRW74DYV1T1CX+ysZNGdE9/uDYPxJAXyscusMwD9T9cCcTQKxZy/iBtZCrgBgJjz60rBYoYDqY/z0JROPdsYy1FLG8mTgaoGQjeH+/tYCEIQuePN7Ef2r4te0Y/WSRkJB/rnK+GDR2RBF7yho2c88ZToXZSImQ0pMDyi5iyxcstVwB4AIJ69s0udr104QLAMOpLUPa7eNIDNvUgHSx9fKcbgMq1eM4W3oY1zL9MHH1mmcVg/mizUiVDFP/9RQwhubh9gGuhOqrZHiZCvMimHY9xIDVGVjs0YkIjETilj8jh2tqwcbkvn/nb1gseS4iGXlTCLh5Nq60VDmXpPLwiFJ25vbd2t8TEG7xpxEgrsUkIDIlkFcHf6rIC3pX3NTTBQaicWMwmFPO+afDOzk9MFSfuQqGUyU83MTzny7fvTAmyUt1S4Q9koLQWiyFKdrIsBYCE6bqLk2Ue/MqN6y1TbxboKVQ2bWjS+s4lp4L0x333sZBEeRd7sqX/M5CL3M2UiSoYAtwEPTF1Y0JuJNNfdBLwZ3j/1L7ffY8AyRifjcYldaZygASeNdUxDjsI9S02YKpMboCpHrIu7jYYX0Aafu1Y/OFaPbZjON1CAkVDaCQLpJnBCZQqTbpYxga8YMIa3ah8XA9ggVCDbQX6ho9jRt0DYLP5Xwkgm7uog+r1cKMQ4Ek9oIvi0FlTxJm223Yk1hDsp4EssBbov9r/XLZJ0n/6v8fnWnh19SYH68OYDGFqUFkDaBW8MA1NiVj9W8PdKSkFRlOjd2LLwcLIQ87jsx7G0kH5FooaZpAEhNcbk0uIV/9LLb4LWOnQzRuXRP9HtQsijB+LygQ2gxKS2yOsDX7PWglW5fg202umswB9
+X-Rspamd-Queue-Id: 9FBA6120012
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797550376-162284
+X-HE-Meta: U2FsdGVkX18GLI5RN/RjZzuModN6NEItY5ElC0gUWfu+DC7pc9srXwStgDNZVFwVk4Eq/PWUtBFqCUbbApt0QuHR+qsTxD04GsBlf3ruBjtohjokre+6IDxKZgsC6uhJ0F2Kv/RlGxUjIv/+q0FyzWp208/OubK5j5f/opENd5qKu7YZHRVKSFZwCXSKHlVhr9pQDFy2P3G4OSQJP+czvFpcbrEsCOdn/UAhOkZqmtotd1iaBhPEcu24Nhm/xxtWtDYAxM/R3TH7e1QeqJyr3d9Hc2639L4CDALn970Ii+bj4gPKHZOzUdEJ7ddk+Bkh3En2lWjNki1dGB6K0aRu+/UemxR/SglRIBaXhHEPHc7dkCxv1vSsgWqM0y3MFgFjh2CdxM8iFURcYZCZhNgUWTze8tpr0pmX9j/wdPXGwc4KqyyjSg6H3WICZJ2Xi3iyr7rUQKjfrvS287s/v2C6wHDehXd5MwzBUp9tSQUovySR+F+yH2xP0y36ubrwqGi5Ztim/xyEUUPgyna+9ZFR+J9deVO2OqBt+Axy+3Kg4nciiokP2RqL3y4ksrEZhoRVRu3Q4VMg/QaLopi+PrLlyxjJ6/12t0fn5QD5XkErjpq1/oB4M9DyxurE7luCUNodIM1UGA6RxZ/B7yVPMcfXGulleWkzo/WclmntUNO6aac6N78GAEOpgsGKgyEKZZkg/KfvzSKyH2RY0oyrRNvbjISBGdxT4mS+hwGsz1G3uPdPUuhBlbGupnWhdJiCYLPtb7oik2grdLYtgejx+WFgLlNcb/iWFjPJbMWCEgY9YcshSOAnyhqMRt377CnWW1IqsVLhMYTno1PAmoOUVKLcguWw3CnQnOMhdTCzlD/wcUjejfX+WT2qbk64KYS0ck7ib7PSohowxrzei5scqEkmIJSZrNank9JBhaRydEJNHhOoTnOT00YtYombzn8hSYKYyDdOrRMbs8spnHGuPRT
+ B3hHhjjn
+ Y5uxIPblQrcBSyUNvkWRWaKKa5QwGj/Qdzd1NpTlBboZWYlr/Vz7XbK3iEOQcPF6DDV1ZkRg8igK9ECfpV5YCJBAKvSh6BC5lRDatand/zfd/fxSSe8UYellccumDL7S6DaxlRSZ3dXHdUQ3B/cOf0/9UX1Bm2LF5+Yjl752JU840LfJ7wDNdN2DcZA4oKBEfRACNnEegPHQ9MVmjukB3cXJrO7TFjYlvAVmq+X9Ksh5IAOyCEtNO/p5TTpl1vyij7KtUuVxSRdymNEK+qYpGocG9xJH19w/sPc2/aX6Qi3MqGmxJ7T6Oj5RFDWCXG5F+N5+4Xvxl5sZ+QsqwBCkaT/GI+TExiDnK8lbPfwXrEDsRcFOPvMuvAjRODN38CQfXXX7uQ4/tlPvxkGRdnZmSI06EP0UcfbyrxGu1pJ4Q+Tnm+1N9/eCqJ9ejXlUjHjx6xiXUEq3Cav30nEPwzIIMnM7D3FW5AlSOczvVy36a1opDOEV5+QZDdF8cR4i0FMk+haqedt9KU2YXv5bDbG1knKUiTg929yl8Zra5eRMFAZhzD+8hWHFe5IGJTU7OKfCIcZFwwQ7LDThb12hrZt8PogjQLed/KO/ye2D8ZYZD/IgCi1+aeC+AT4NyuMAjbUn6DsjwYSXQMoWO+bDPpgkK20wIAdh5bKZZX7rp0Rp3fyQXVCtKTb6OdlYSHsZWN6uUevbcjtZK0wZ4IWYWSXKGK2JxAhcqhMRSKAs2IqJIfWl1RJy+XEct5TkLHdKVKVpuaNkcbDAbzicmCsenOU1H8GGbmsf2JrKAp2Z7PZ+u8/ehlezS4Rf1TbgOqflb659AyDUzn2lmIDKd9uWqBJTC1drIzYWYtF2Ba6/ZCDc1j3R9qF7BEG664yBIaj1Cdw7f8tOwnvWpZnKCeHKJuCezcesJajzDFSbhAxp3x1UtiHVJJfi3RA143QE4mu+2PIGBapH1
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -128,13 +128,12 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Roman Gushchin <roman.gushchin@linux.dev>
+From: JP Kobryn <inwardvessel@gmail.com>
 
-Allow a BPF program attached to a PSI tracepoint to identify the associated
-memory cgroup, store cgroup_id inside struct psi_group.
+Include CONFIG_PSI to allow dependent tests to build.
 
-Note that the root cgroup aliases psi_system and keeps cgroup_id == 0.
-
+Suggested-by: Song Liu <song@kernel.org>
+Signed-off-by: JP Kobryn <inwardvessel@gmail.com>
 Signed-off-by: Roman Gushchin <roman.gushchin@linux.dev>
 Signed-off-by: Ben Gardon <bgardon@google.com>
 ---
@@ -142,44 +141,25 @@ v5 -> v6:
 - Re-merged from proactive follow-up series.
 
 v3 -> v4:
-- Guard cgroup_id with #ifdef CONFIG_CGROUPS and note root/psi_system
-  aliasing (cgroup_id == 0).
+- Standardized subject prefix.
 
-v3: https://lore.kernel.org/all/20260127024421.494929-15-roman.gushchin@linux.dev/
+v3: https://lore.kernel.org/all/20260127024421.494929-17-roman.gushchin@linux.dev/
 ---
- include/linux/psi_types.h | 6 ++++++
- kernel/sched/psi.c        | 1 +
- 2 files changed, 7 insertions(+)
+ tools/testing/selftests/bpf/config | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/include/linux/psi_types.h b/include/linux/psi_types.h
-index dd10c22299ab..597f6fabf688 100644
---- a/include/linux/psi_types.h
-+++ b/include/linux/psi_types.h
-@@ -159,6 +159,12 @@ struct psi_trigger {
- 
- struct psi_group {
- 	struct psi_group *parent;
-+
-+#ifdef CONFIG_CGROUPS
-+	/* Cgroup id for non-root cgroups; 0 for root (aliases psi_system) */
-+	u64 cgroup_id;
-+#endif
-+
- 	bool enabled;
- 
- 	/* Protects data used by the aggregator */
-diff --git a/kernel/sched/psi.c b/kernel/sched/psi.c
-index d89c40902492..571266028a50 100644
---- a/kernel/sched/psi.c
-+++ b/kernel/sched/psi.c
-@@ -1119,6 +1119,7 @@ int psi_cgroup_alloc(struct cgroup *cgroup)
- 	if (!cgroup->psi)
- 		return -ENOMEM;
- 
-+	cgroup->psi->cgroup_id = cgroup_id(cgroup);
- 	cgroup->psi->pcpu = alloc_percpu(struct psi_group_cpu);
- 	if (!cgroup->psi->pcpu) {
- 		kfree(cgroup->psi);
+diff --git a/tools/testing/selftests/bpf/config b/tools/testing/selftests/bpf/config
+index fcf6d71287a9..6ed35468e892 100644
+--- a/tools/testing/selftests/bpf/config
++++ b/tools/testing/selftests/bpf/config
+@@ -124,6 +124,7 @@ CONFIG_IP6_NF_IPTABLES=y
+ CONFIG_IP6_NF_FILTER=y
+ CONFIG_NF_NAT=y
+ CONFIG_PACKET=y
++CONFIG_PSI=y
+ CONFIG_RC_CORE=y
+ CONFIG_SAMPLES=y
+ CONFIG_SAMPLE_LIVEPATCH=m
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
