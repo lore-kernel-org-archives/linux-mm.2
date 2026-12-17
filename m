@@ -1,95 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8219F606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 12:03:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AEAB0606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 12:03:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m65ErEDW
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sG6lkubr
 Received: by kanga.kvack.org (Postfix)
-	id 94A3D6B05B5; Thu, 17 Dec 2026 07:03:30 -0500 (EST)
+	id 9229E6B05B6; Thu, 17 Dec 2026 07:03:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8F2566B05B6; Thu, 17 Dec 2026 07:03:30 -0500 (EST)
+	id 8A4B76B05B7; Thu, 17 Dec 2026 07:03:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 793766B05B7; Thu, 17 Dec 2026 07:03:30 -0500 (EST)
+	id 71E3D6B05B8; Thu, 17 Dec 2026 07:03:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 4F0CA6B05B5
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:03:30 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id DDB061C3414
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:03:29 +0000 (UTC)
-X-FDA: 85553340138.11.E6C6061
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 0B3BD80018
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:03:27 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=m65ErEDW;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 496E06B05B6
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:03:39 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id DA644A02B4
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:03:38 +0000 (UTC)
+X-FDA: 85553340516.07.10A0D3E
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 0058CC001E
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:03:36 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=sG6lkubr;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf02.hostedemail.com: domain of hanchuanhua802@gmail.com designates 209.85.216.42 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com
+	spf=pass (imf10.hostedemail.com: domain of hanchuanhua802@gmail.com designates 209.85.210.174 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797509008;
-	b=QBmL5+WQxowFK2Bsfi742QAnAPFFoi2IGTAJ7YGBNtGfDgoBA9yH6JnVDUey5wid1pr/CY
-	4JgIsxw4g0PlzltlV8jMDinIarkhLlOxC9rhkV04hunPPYh4Ob8+Bykk2UWpVeMkGCzTLW
-	ztEuknJz48+c6ZdP9gkmhFWJvjkHv6o=
+	t=1797509017;
+	b=R2BqiJF3ApY/scVMQsHh6XoCr0Rx1vM8tdRecX24T2+lteXsDS5fmp6Ffy9JZ2X0Nx7lA+
+	vz63chRj/QUzxznydU2CPnDkj9Its71hFrMHzGSSjd73Aeqf1LSv81iBrmBpKMxF8KrX6k
+	UzY+GLRhKgDApUndkJFVs4geIm8kDbs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797509008;
+	s=arc-20220608; t=1797509017;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=S0i7J18z61CzV/pUhNaMG6sMyCcQHXu5t+EswWxLky8=;
-	b=inFMIqM6Fv0nrayI6XZSpXzTT+THNjLaN4r0QPVDewPuNYmyECcoYlu/7Mjhl5f0USBr8c
-	ZshBYbMPfhhhunF2VMGhb3Z89mOhKi3srtKdrWN6ahVGFp/bMZwn+Dy2HtSQcyV+GDrQMn
-	k8N+EEfTUNDtTRegVROVOj7co+Il+U8=
+	bh=ugLKv//9rVZx567zfnbx353zzBJlb1YSaZ+Uz55k7FA=;
+	b=ENUirCa+sLiEHkLEICrWfPtL3yxVNX/ovg1usdEWXhxjx+EbOA0ZacXaTBp+iiPZRtq+fO
+	XOpvva/9cQEerxaDbmh7YQ39NV8OTHRuoxGXVMDTziA55ni9FIQLMWYT7Vw43MOB5QiyDw
+	Xlrani470ZxUBe+EpmfGNYb0G4zEs0I=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=m65ErEDW;
+	imf10.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=sG6lkubr;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf02.hostedemail.com: domain of hanchuanhua802@gmail.com designates 209.85.216.42 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b9538fd000so121159a91.1
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:03:27 -0800 (PST)
+	spf=pass (imf10.hostedemail.com: domain of hanchuanhua802@gmail.com designates 209.85.210.174 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e42d1a7eccso66467b3a.3
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:03:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797509007; x=1798113807; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1797509016; x=1798113816; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=S0i7J18z61CzV/pUhNaMG6sMyCcQHXu5t+EswWxLky8=;
-        b=m65ErEDWnBty7SpQQw81rBuZCBpvTb7yw9gK++GVzcnmkoN9v14cUeE01OBvnv+w3w
-         JRNCpCigGKN72rE5t31a7ocCLvZ1uM/Pj5EQTJTCplBFk514nn7bM9vN78HKM2Ic+wSw
-         4vBffT1OzDsuANb7rPLBlTLsVelhgnKlltrrwrCq0SHNSj7DAxWtfyH9Ra4fqNQiblxL
-         F9p9hm3BxpgiUj3B3aj7jYDW/EjwkwK5GtwEDfxDPdKVBM43zQDtHUX5ACHO0pq77PIS
-         zqs0IvF9ZrOh9NF9RNRstKR+tIqvGe6PUWF6VH4wCqYoFxWIcJp6ILhUxFhELdjWBKkw
-         1OOA==
+        bh=ugLKv//9rVZx567zfnbx353zzBJlb1YSaZ+Uz55k7FA=;
+        b=sG6lkubrDDXhzcjfk/Lh40n1Qvs1rTeQuc6ZakMleaOXrq7wuRl3aE47kblgJeyA1/
+         FECbflRGpengepLc4wdy+2HGdVkWg+pjtg98RYPXSKGI6zxHNZcJhyl4ekSX0/kxXpPr
+         y0jx9Ke6yOQ+IbFTigwlyBtxt0JyY8EE8Wum9Vi28Jue8uwTfgay+1G/CU4sNaW4oUcT
+         aANUxAAay7sJlQ44IsMnEjj6+2afthOVF1UiKXdCDh25/uDZgCl05MSneq8smM3ezgEi
+         yLsQp+GhF6cXaC6uHk8j7slSscwsnRxYlqSrN1yw/VNuWIB0R9WnLaOzG3X92Vf2Fz8k
+         X1Jg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797509007; x=1798113807;
+        d=1e100.net; s=20260707; t=1797509016; x=1798113816;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=S0i7J18z61CzV/pUhNaMG6sMyCcQHXu5t+EswWxLky8=;
-        b=JcBEM9cLZqF4xTe3Xyv4Hp6qCFA9p4PfbSSVx/G4DykNYSDsy0ItWD/HWyfzPvXlWI
-         eZxi0fwrq5TPL6mtEboVc08sNuQJ3hbSqyjW8JgpgMmQhLgrsBdUfoEsUPQ5c1sOikWH
-         gAL0sH6cow/Eg599E/OjtJj9cpd3fPy1/uz3LerBIMWnnonq9KN97C1Zxt2IXG+LVk+S
-         qS8ccIVL7GZoROxqhAwR0b4khlwJSm3UfalSvE/xykNzBoxc2DIMVKdb94+fPcEHJFmX
-         Cy8bL1HsIyUMKapSO6HEx7cfUif+bWO7AouM0u4cmNG5cPhX6mR/+3hpGZiy+z//XcMf
-         TO9w==
-X-Forwarded-Encrypted: i=1; AL+hErFN2CjfY8FbHNiNMt5RW1IRfrpxdvvYLGAFjmnsgGk/S1six1jCt7Ma3t6uSZ+/hxy46TsS49efYw==@kvack.org
-X-Gm-Message-State: AB4q+uEkkJNtgDb2uyXwYC94VtCWTlx7P+v8W2DWoLrdAe1xFmOe6h5x
-	g01/2f9p9QyR+lzg23mwoIzWwlGz9Igb2eGUU8FUPuSK+fRsRfmGdYUo
-X-Gm-Gg: AZFdTZcGWkD2NZVm3p9L5HMWXzEBGbcbs/nzxlE6g5bwU98uYRWBtJRvFB5Q2VjBrHB
-	1Ov9Yo+XYSx/wtCS8Ic5WYyXoC2AvX9QCDT0wAsYYykpdEGn8YjgXdKCCm1dRC9AU5Fg1adJUOe
-	Qazd52PORKE3oh/B3aD8c6RVG1OaU2SE3yImkSmvAMS61Tm1HB3I5a57qf6Id0q8fSt7BjuYvp2
-	af7L2kOpZ8TiyS8I6y7Aqm+oRwFxSm2jnQKKYMOpJpqsgvgXHe78ssh3WJkkc4bCWp4nI4cxmq6
-	Sx1uo7EuFhOi7qxz0WXvupQ7gMrXv89l3IkPj2EihrIBPvSM22RBYZM/c7rVq6nwDMqnLWo3Wtm
-	cM+qpuZR/A/nkev1Ya+nQpucgCF60vhV7AU4fQ3ol7PRmW9dHtJsFPAKNuOM3Cjj59WF9MPMrDi
-	Gh7YXWovDUKY6oXdDPbB+EjhBEx+K3sxNX/LDD7vGCgm/42ZbL4Y/35MFRdLnNUisZomJvtrfOg
-	t0ZDh2LcmaTcoBOu+xL4GZ1UZpQ4h9aEsx2V68XDnojaVFuAFwrkF5lbgpBvb80e1+j3FW+q8sl
-	geY+p2nOL38pICoy1zP7mjiuhpTtiexW8HlEjkIPPIh57izyNWMVAVMFTmqDfx339RhlssclmGj
-	ZsCKJF4O3
-X-Received: by 2002:a17:90b:1802:b0:3b0:9a3e:bf8b with SMTP id 98e67ed59e1d1-3b97013b327mr2273638a91.6.1797509006795;
-        Thu, 17 Dec 2026 04:03:26 -0800 (PST)
+        bh=ugLKv//9rVZx567zfnbx353zzBJlb1YSaZ+Uz55k7FA=;
+        b=yd/YS2/asGjV+aQRtjDpvQsVioJpfwRPH6iXsz1aneO3TPwqHtxNHXpXI1Dd/Oal5I
+         FPVi+hnVm8ia6UUmOBCTykaDMf84qR+Agza9QwmvXO3q3e+GKjvuHRRxSmLETK29BJcR
+         kT6M0qDFMAzUUID3YGm8i2v3Hva87fIfQZBm/Bn13iw47rm/pqYaHhvA8/OPaCXrrI7X
+         /wVCdrS13SF9DSXvYD7yFR6rSfDr5nnDS2I/c+rBOr6W++ZIDckiQEL4et8RhBr+qS8p
+         XhVwafacnhklkv4xg2Ym0Y0bmV4koBqXqFWobvtePG9bIpI1Waat9GknelUXZ2sFdfLD
+         itSg==
+X-Forwarded-Encrypted: i=1; AL+hErEgi8ykKRRuxThfAqnPd0Qz1wv39TYv9vjhRtw1cmg10zEW0BXYHGX2w6bia1HV7fG/WwiMylx3qA==@kvack.org
+X-Gm-Message-State: AB4q+uG7XvMTqw9ACb5/RIg+YxDbuY1vRKtxTwyl7GtEFssvfIdmhexY
+	nVuc8+aj+TXWK+I4gF5Q43jUuWk3BuNqRh3HtEGYEw8DnqYFJVORil9X
+X-Gm-Gg: AZFdTZdmTAbpuCaMwshfm953dhfUZh8mK0oSnfrsjQo79etFiPNYj0prd2bfTDt9myB
+	/S82SskrEgxenN9NC/3D15wl/J08nclK6/2aOPL+SL4+UqyPo7RmbCDu9LhTfW3kzLIu47T5aRm
+	8mLxzmIa+kXABZ+4oVGiXAiyXsJfWduqSNkcPtK+IOHFUoefTVtlQvha3c2sqcjnMIyVjvcjt97
+	uYecDUuA68p06fbWbghc6EgLvpmga+2vvPc30DanwTah7lbFVltOPbx9UBzjaG0OKLypo+ieSa5
+	Zz7eW0rW5D3hwFxvui+kJ1SKS9yJnVdNCQjtmyDuPZ9tv4g7Z1GiDvGVGtGP52H5m4ccPfZoIYI
+	HXcxdVSMBOAA07ZHa5VT9URTi7uCYS2HRXxtuc+SZox6HqdT6fPQBNXcx5BHtAZsFIPEDo2+zmB
+	9Pc71nWpaE9F2HD6fGu/3vihT4vXsTidzpd84mVYvEgxaiE2Df3xXQIFDsRDeXKlUERH84XmCjU
+	liOztwKyl9lr3Qr0Qoi+TuX5BnnZ9aDyG3Rw75fMrjFpKVbd4eMwf4ZbyTcuSK+h89HXcq8htgB
+	2tNP6vTyrTS9ZYb7ZQJiz4JFeJBiVDH3wt4aAT6JtyTiIRZreOmigYkQRnQIZBIlkBAV1mG2XED
+	fferB447b
+X-Received: by 2002:a17:90b:2243:b0:3a8:9db2:a59 with SMTP id 98e67ed59e1d1-3b96f3c0d6amr2228500a91.0.1797509015725;
+        Thu, 17 Dec 2026 04:03:35 -0800 (PST)
 Received: from mi-ThinkCentre-M760t.mioffice.cn ([43.224.245.178])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934b9a35csm15400537a91.0.2026.12.17.04.03.18
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934b9a35csm15400537a91.0.2026.12.17.04.03.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:03:26 -0800 (PST)
+        Thu, 17 Dec 2026 04:03:35 -0800 (PST)
 From: Chuanhua Han <hanchuanhua802@gmail.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	linux-mm@kvack.org
@@ -125,28 +125,28 @@ Cc: Chuanhua Han <hanchuanhua@xiaomi.com>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v2 3/4] mm/mglru: hand off VMA locks without dropping the PTE lock
-Date: Thu, 17 Dec 2026 20:02:20 +0800
-Message-Id: <20261217120221.4124777-4-hanchuanhua802@gmail.com>
+Subject: [RFC PATCH v2 4/4] mm/mglru: update the docs for the per-VMA lock walk
+Date: Thu, 17 Dec 2026 20:02:21 +0800
+Message-Id: <20261217120221.4124777-5-hanchuanhua802@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
 References: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 0B3BD80018
-X-Stat-Signature: mfg8gay4tmpqac9z5q7jrqh57mfu3tms
+X-Rspamd-Server: rspam04
 X-Rspam-User:
+X-Rspamd-Queue-Id: 0058CC001E
+X-Stat-Signature: 5e6erdy5ijyo73no3ftzofh5awm3unep
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797509007-496268
-X-HE-Meta: U2FsdGVkX1+4Hsc3EN5hEBJWbd/Y3y9Ro8z8mcnvF2T8cHwOzMlzl7f0BK8Xc53lW08FnLhj3oQ3zS3iTYlShRN3GSW951jFb0GuO9A1luaNqSRVAQc/g/ir+ybnSj9eVQss7jepE6Jo+S2KvFYUgOSxHJdhT/ZdBOS4e8+ZrRTn1wGh3Jic6Z8GUTKs9jTUAkV4BQ24EUtSOp1YFK9qleOUEagCGSYjrPZZMgljTnDkxgP25R/edU+XhQv8t0HNkLH70AmBpSQBQWu6cZxsXJCVSG3cbxAnY1WUnU9AfyRLYc8jEWCWXr6j+u2SIaBaNTvqtgZCUToiAVL3r5U+E8C++dbCSriH42kUfsEuAbpWKS4FxBq3btDyUNrfDs+Qwbw2HwqnPkPW5jyQIdwygUU5AwKnafWXp+pyYWk6bKnufrFqGWMFTjeD5ju0KJm9SNJoZi5C5SZFii0bXJ90d2k9STgCpaRf4bWs+AQWQIfbIOTbl/MGhWQ71hNhvpSRReE0wkImKNUJjuP+qXS8qf9qX6ry5+lQ58U/FcaOsN0iB3bcosx3uKQls3VB30zso4Gjc+56z4EU3vjK38sXUy01tAfkHV9Mhbn3UYTuk/tNNQ+QNc8SIxH/InRrgCSHEVsiOelkwLYRS/w+Q7v1DWshtv6BY/4cYhqnjkFqAgH/ZfL2vzncpH22snCaFGAlgiE7ckYVfR65bSIkCtBg1ijlVpvmjb3YhOjKFyF67ODdHM9FTawSvE16WqJ0qVPXjvFyVsx8LpzbqxgChG16fsEq4kbLugUVn7sUKDDOUOnOGHcBUbznN+iNRtt2VX6gLm/yadyq3B1ghu8FrPGU8c93OMA8puf6/P1/71rP2cW2XBzYcg+rtzewThuVCKt7CnQcg7WCwmv8Aqf3tp4tlyjUnRV1nc2uXUoDvTsYFrVA230FtVa3KLRAgQvTue24W1gTMd7dy9A0v6d9eoE
- iPp44Voq
- W8A0tHhNV2v+nMdoe1QuCxVjbaF6vHInEeqmQ7qB2UPWqaiPuuRqUX3xB+gvHHnOZQhk/+d0Ajj1Lg+DDFg+R4uvtrJF1Is2LH3ygJrraYsCsKJzL7mX0tBNosiu5PL7Gh7d+J2p6bZwu9zQUIbopSqbDySfhHjPXlOQvLo9Eq894uszHHdWuSfn5xuOwje6YuWlOxAY8O1onobtmItrs1AtObQRXbQZbcBLbFNdQBkXWpE4PP7+ORxQnDqQMDl+5udlb5wtSbABW383LsEY6+G2oMSnl94LOCb5slMsxzgkHmp+PhwSlDvdpJXBEJvZ3HLnD54o4YoWxpSRo81DOyClkzoMcZkFAEhkhIfGArZPBjEKpKiLg8BvFsS1GmhqPJg8s5q1a5+vWq3ZWeH1RFu6LzJGumNCMEQ6nr7vMzoK9YGpMmHhwy92Wq5wkMMqFCvkhZvYUC9TJLf09/FJuWpx4qs2DmJhen+X+iHnayLkOx7whg4C+UL9tJry7WO76H8JgYFABytr0A0Ce8nT0s5LvCQODzCkSIl0rjpn5b4frBMHdigMTD7Th0KWEpnTxs/t/sYlf1eCvUpv9Kqiun3//UlKrNtglrEVPjD5uN5u2Z7wjp9b12skvcjACmKtrBhPHZni/LO4dGiDdVb2V/DxC6ildyQNjxGUBYtzvuoR5Y5dbHCsnIBwJ6Geo1+6nrG7kwu0uMEYuiFXRW4Uh2ztiOnfeJ/+fBx7u5LFEIvPLYVI1H7vnz3icIw==
+X-HE-Tag: 1797509016-770534
+X-HE-Meta: U2FsdGVkX1+JxW+s8dbd0waSe+yL72EH+z9xoY4UUt3vCOG9yqYsKNVh922gQMFcfNbWXMk3eZVBm2WBiZGTjEJMFkPdkZcCZ3rVDuIbDxUS94LYTmn+IbHI+MP2HS5gHy29t++N7wq+Fqn4XS25xHP6uuQfoylooLBIHiNsXE7FjNI9EDOWgzKCkiFeiSRf6kKLR/45qcIc1DkRh2d8/tq/FBTs8lAmp7PEZmLIyUz+jZzeW/+nW0elyA4QV3p7eHWnEklRxuvLfMwkGJMi3xm5RHRSOZM/iPngGNq8Gvi/v/c++qumBXgurYMJH68DR2C/Gqav9gbG/P1/qnVwiS4+rXKG4wii+WnokqmfyqD3EiQei8N2d4miqJPuPCv+5by7aoB8txXCeY1/DMQ5EtdWuNQGLDqakmYZv+o6S1rIRWQ78Q0DrwUHXm/MR3IcoUVmJRC6QeyzAV4lfZb5v/1eGeGjfYyxaODE2OIP4XBfKTJSWKchv/wgBS+7puZeqHGVC7P+IHAN+FHRjaRgFNZ0+oWg1npeLlIKQD1OgcvHO5MvgcL8S9diboi5vgzWtD2WciEHbZJJigBqDh/3dpwHZY3RElUrtMPKT559aiRpVUOXUk8MuCmcYP1Fn6JwDvSLWuuvNwJN1W39PrKvRdY/izCbc/04lgzTe7F7Ja/ok2mSgf77EeMMcRBNIzejsSqhoa7LdRnLnVBC54grhS0mXWpI3PIHu+SeM/h0bzBElCndW+pCUawcXw5tFevobyF2ddYENpH8AqIg1hiAhhgIBM21XrfpF4sWDNLLE50JNo71kXd3XCLcBVNL/N/3XBeSKCl8FARumUIQhyqlUQiiItxfY7ZdwcHtVhqInbwisw77L1TMOsIiMr7wIg4zJ5cTqc6FCfic4IJzxAnSy1l4Q2o3oASWna6FIrHWZxgdqxYEk9lEbCaXKLwyk9ITzWwtXZhNkPDeqKDBLi6
+ OQru8f38
+ 97h9PGKpXwP/eZtrre7Wo41CA5vNonPkalRlFaS6bVa4l94ZRZSGPXsgTJWMDkGpOqis4SrWsPWoH7uPNQ49v4wQxBjtqZFCgGUATvZDSV2IyXxRbdM/ra4tFKExIqLGSln7xPZt7bKn1JG5ku+Jz2NMvQatpzBkhWnaBeoelfG8lSo6yV7RbnjVv7TQLa4wX9Ji065e4Kjn+VWw9ejwmzMgsXCOPbKTsDRQlcc/PLyuw+yVcNVBoX89OI/54xG+Ap3VKwuJwz7/vc1JxxZVTVX5ys//UNvHLfVhJz4aV7aaZ9yVw1UBpgjBXHH5JccaS/HYfvb0Fm6kNw7Q4aoZrbw6nCI3l1NqIIh5HMfCLk9k1me7OimeUAxTI19W8fAHb9VpEiUwk9P2+mCOSC62WgLvztFLqWu9CQ7qSfTZZd6mt2cUyclwasNhkQn3cKwgrKMZIk7cOIqBkWvxpl7mNaBhACJqf2BC63wlmndUwld6MrcrxsxZvxSuCmHRsxqHAN8VwIFnh8TNRDJ1G4nazszJpWIoKuxPdvZhBwIeMxPqOMHhVBV8Td5eoEqHgv9DJLeYpeu9VG8d5DAm7NmTt7g2VmVitdIWx8FTOe8ZcgBWEAV39RYbqh2hRILrZrzAKTzJZBWRSsCHMtsjL0at7fCRluobGXCOGqIHy
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -157,192 +157,73 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chuanhua Han <hanchuanhua@xiaomi.com>
 
-Under mmap_lock, walk_pte_range() moved on to the next VMA in the same
-PTE table while holding the PTE lock. Since the previous patch, it
-drops the PTE lock at each such handoff, looks the next VMA up from
-the root of the VMA tree, locks it, and then maps, locks and
-revalidates the table again. Userspace allocators often map many
-small adjacent VMAs, for example Scudo [1], the default allocator on
-Android, so one PTE table can span many VMAs, and the walk pays this
-for each of them.
+The aging walk no longer takes mmap_lock, and walks each VMA under
+its per-VMA read lock instead.
 
-In the worst case, 512 one-page VMAs in one PTE table, the walk does
-little but hand off. On x86_64, aging this layout takes 48 us with
-this patch instead of 88 us with the previous patch alone, about
-79 ns less per VMA boundary, as the handoff keeps the PTE lock and
-continues the VMA iterator instead of searching the tree from the
-root at each boundary. Aging 5000 VMAs of mixed sizes, as in an app,
-takes about 5% less time, and the other layouts tested do not change
-beyond run-to-run variation.
-
-The handoff does not need to drop the PTE lock:
-
- - The current VMA stays locked until the next one is, and the next
-   one lies in the same PTE table, so munmap() cannot free the table,
-   as at the other levels.
-
- - khugepaged collapses an anonymous PMD range under the write lock of
-   the VMA that covers it, and collapse_pte_mapped_thp(),
-   retract_page_tables() and MADV_DONTNEED with CONFIG_PT_RECLAIM take
-   the PTE lock to clear the PMD entry, so none of them can free the
-   table while the walk holds the current VMA lock and the PTE lock.
-   They also free it only after an RCU grace period, and the handoff
-   runs in the RCU read side critical section of pte_offset_map().
-
-So keep the PTE lock, continue a VMA iterator from the current VMA
-within the RCU read side critical section of pte_offset_map(), and
-read-lock the next walkable VMA with trylock_next_vma() before
-releasing the current one. trylock_next_vma() keeps the RCU read
-side critical section of pte_offset_map() held, along with the PTE
-lock, and does not drop an mm synchronously when the VMA was recycled
-for another mm, so it can be called under the PTE lock. A VMA that
-should_skip_vma() rejects is unlocked right away: the table is
-protected by the lock of the current VMA, not by the skipped one.
-
-The lock is only tried, never waited for. A writer such as mprotect()
-holds the VMA write lock and then takes the PTE lock in
-change_pte_range(). If the walk waited for the VMA lock while holding
-the PTE lock, the two would deadlock. A VMA that cannot be locked is
-skipped, as at the other levels. If the address space changed under
-the lookup, the handoff stops for this table instead of repeating the
-lookup under the PTE lock.
-
-[1] https://llvm.org/docs/ScudoHardenedAllocator.html
+Update the design doc, which says the walk calls walk_page_range()
+with each mm_struct, and describe the VMA lock handoff. In the admin
+guide, the page table walk no longer worsens mmap_lock contention,
+but it can still delay a writer to the VMA it walks: say so instead.
 
 Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
 ---
- mm/vmscan.c | 92 +++++++++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 83 insertions(+), 9 deletions(-)
+ Documentation/admin-guide/mm/multigen_lru.rst |  2 +-
+ Documentation/mm/multigen_lru.rst             | 22 +++++++++++++------
+ 2 files changed, 16 insertions(+), 8 deletions(-)
 
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 11781fb1eb6d..5413b467b9fe 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -3850,6 +3850,80 @@ static bool get_next_vma(unsigned long mask, unsigned long size,
- 	return true;
- }
+diff --git a/Documentation/admin-guide/mm/multigen_lru.rst b/Documentation/admin-guide/mm/multigen_lru.rst
+index e59621fb052f..c36e6de1a010 100644
+--- a/Documentation/admin-guide/mm/multigen_lru.rst
++++ b/Documentation/admin-guide/mm/multigen_lru.rst
+@@ -38,7 +38,7 @@ Values Components
+ 0x0001 The main switch for the multi-gen LRU.
+ 0x0002 Clearing the accessed bit in leaf page table entries in large
+        batches, when MMU sets it (e.g., on x86). This behavior can
+-       theoretically worsen lock contention (mmap_lock). If it is
++       delay a writer to the VMA being walked. If it is
+        disabled, the multi-gen LRU will suffer a minor performance
+        degradation for workloads that contiguously map hot pages,
+        whose accessed bits can be otherwise cleared by fewer larger
+diff --git a/Documentation/mm/multigen_lru.rst b/Documentation/mm/multigen_lru.rst
+index b532ce961371..c0b3a8e36a4d 100644
+--- a/Documentation/mm/multigen_lru.rst
++++ b/Documentation/mm/multigen_lru.rst
+@@ -118,8 +118,8 @@ generation when it finds them accessed through page tables; the
+ demotion of cold pages happens consequently when it increments
+ ``max_seq``. The aging uses page table walks and rmap walks to find
+ young PTEs. For the former, it iterates ``lruvec_memcg()->mm_list``
+-and calls ``walk_page_range()`` with each ``mm_struct`` on this list
+-to scan PTEs, and after each iteration, it increments ``max_seq``. For
++and walks the page tables of each ``mm_struct`` on this list to scan
++PTEs, and after each iteration, it increments ``max_seq``. For
+ the latter, when the eviction walks the rmap and finds a young PTE,
+ the aging scans the adjacent PTEs. For both, on finding a young PTE,
+ the aging clears the accessed bit and updates the gen counter of the
+@@ -163,11 +163,19 @@ An ``mm_struct`` list is maintained for each memcg, and an
+ ``mm_struct`` follows its owner task to the new memcg when this task
+ is migrated.
  
-+/*
-+ * PTE level variant of get_next_vma() that keeps the PTE lock, so the table
-+ * needs no remap. The PTE lock pins the tables, so skipped VMAs are not kept
-+ * locked, and the VMA lock is only tried, so it cannot deadlock against a writer.
-+ *
-+ * trylock_next_vma() runs in the RCU read side critical section of
-+ * pte_offset_map(), which stays held, along with the PTE lock.
-+ *
-+ * @rvmi is only valid within the RCU read side critical section of
-+ * pte_offset_map(). On success, it is left at the VMA handed off to, where the
-+ * next call continues.
-+ *
-+ * Return false if nothing is left, or if the address space changed under the
-+ * lookup. In the latter case, the rest of the table is not walked this time,
-+ * as for a VMA that cannot be locked.
-+ */
-+static bool get_next_vma_rcu(struct mm_walk *args, struct vma_rcu_iter *rvmi,
-+			     unsigned long *vm_start, unsigned long *vm_end)
-+{
-+	struct lru_gen_mm_walk *walk = args->private;
-+	unsigned long start = *vm_end;
-+	unsigned long end = (*vm_start | ~PMD_MASK) + 1;
-+	struct vm_area_struct *vma;
+-A page table walker iterates ``lruvec_memcg()->mm_list`` and calls
+-``walk_page_range()`` with each ``mm_struct`` on this list to scan
+-PTEs. When multiple page table walkers iterate the same list, each of
+-them gets a unique ``mm_struct``, and therefore they can run in
+-parallel.
++A page table walker iterates ``lruvec_memcg()->mm_list`` and walks
++each ``mm_struct`` on this list one VMA at a time, calling
++``walk_page_range_vma()`` on each VMA it locks to scan PTEs. When
++multiple page table walkers iterate the same list, each of them gets a
++unique ``mm_struct``, and therefore they can run in parallel.
 +
-+	VM_WARN_ON_ONCE(walk->locked_vma != args->vma);
-+
-+	/*
-+	 * Nothing is left in this PTE table, or this is the last table in the
-+	 * address space and end wrapped to 0, which means no limit below. No
-+	 * user memory lies in that table.
-+	 */
-+	if (!end || start >= end)
-+		return false;
-+
-+	for (;;) {
-+		vma = trylock_next_vma(rvmi, start);
-+		if (IS_ERR(vma)) {
-+			if (PTR_ERR(vma) == -EAGAIN)
-+				return false;
-+
-+			/* skip a VMA which cannot be locked */
-+			start = vma_rcu_iter_last_end(rvmi);
-+			if (start >= end)
-+				return false;
-+			continue;
-+		}
-+
-+		if (!vma)
-+			return false;
-+
-+		if (vma->vm_start >= end) {
-+			vma_end_read(vma);
-+			return false;
-+		}
-+
-+		if (!should_skip_vma(vma, walk))
-+			break;
-+
-+		start = vma->vm_end;
-+		vma_end_read(vma);
-+		if (start >= end)
-+			return false;
-+	}
-+
-+	vma_end_read(walk->locked_vma);
-+	walk->locked_vma = vma;
-+	args->vma = vma;
-+
-+	*vm_start = max(start, vma->vm_start);
-+	*vm_end = min(end - 1, vma->vm_end - 1) + 1;
-+
-+	return true;
-+}
-+
- static unsigned long get_pte_pfn(pte_t pte, struct vm_area_struct *vma, unsigned long addr,
- 				 struct pglist_data *pgdat)
- {
-@@ -3967,8 +4041,9 @@ static bool walk_pte_range(pmd_t *pmd, unsigned long start, unsigned long end,
- 	struct pglist_data *pgdat = lruvec_pgdat(walk->lruvec);
- 	unsigned int nr;
- 	pmd_t pmdval;
-+	struct vma_rcu_iter rvmi;
-+	struct vma_iterator vmi;
++A page table walker holds the per-VMA read lock of the VMA it walks,
++not ``mmap_lock``, so a writer to an ``mm_struct`` only waits for the
++walk of the VMA it modifies. It skips a VMA that it cannot lock
++instead of waiting for it, and a later walk may age it. Within a
++page table, it hands the VMA lock off to the next VMA in that table:
++it locks the next VMA before it releases the current one, so the
++page table stays valid.
  
--remap:
- 	pte = pte_offset_map_rw_nolock(args->mm, pmd, start & PMD_MASK, &pmdval, &ptl);
- 	if (!pte)
- 		return false;
-@@ -3983,7 +4058,11 @@ static bool walk_pte_range(pmd_t *pmd, unsigned long start, unsigned long end,
- 		return false;
- 	}
- 
-+	/* only valid in the RCU read side critical section of pte_offset_map() */
-+	vma_rcu_iter_init(&rvmi, args->mm, &vmi, end);
-+
- 	lazy_mmu_mode_enable();
-+restart:
- 	for (i = pte_index(start), addr = start; addr != end; i += nr, addr += nr * PAGE_SIZE) {
- 		unsigned long pfn;
- 		struct folio *folio;
-@@ -4031,17 +4110,12 @@ static bool walk_pte_range(pmd_t *pmd, unsigned long start, unsigned long end,
- 	walk_update_folio(walk, args->vma, walk->lruvec, last, dirty);
- 	last = NULL;
- 
-+	if (i < PTRS_PER_PTE && get_next_vma_rcu(args, &rvmi, &start, &end))
-+		goto restart;
-+
- 	lazy_mmu_mode_disable();
- 	pte_unmap_unlock(pte, ptl);
- 
--	/*
--	 * Hand the VMA lock off to the next VMA in this PTE table. The table
--	 * may be retracted while the PTE lock is not held: map it again.
--	 */
--	if (i < PTRS_PER_PTE &&
--	    get_next_vma(PMD_MASK, PAGE_SIZE, args, &start, &end))
--		goto remap;
--
- 	return suitable_to_scan(total, young);
- }
- 
+ Page table walkers ignore any misplaced pages, e.g., if an
+ ``mm_struct`` was migrated, pages left in the previous memcg will be
 -- 
 2.34.1
 
