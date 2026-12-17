@@ -1,96 +1,147 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2293A606A32D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 12:10:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B4D6F606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 12:17:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LpWc9Ps0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmqxYt/q
 Received: by kanga.kvack.org (Postfix)
-	id 3B3E66B05B8; Thu, 17 Dec 2026 07:10:21 -0500 (EST)
+	id 962CA6B05B5; Thu, 17 Dec 2026 07:17:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 384E96B05B9; Thu, 17 Dec 2026 07:10:21 -0500 (EST)
+	id 939D36B05B7; Thu, 17 Dec 2026 07:17:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 29DEA6B05BA; Thu, 17 Dec 2026 07:10:21 -0500 (EST)
+	id 850C76B05B8; Thu, 17 Dec 2026 07:17:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 06A7D6B05B8
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:10:21 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 8B0DBC0202
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:10:19 +0000 (UTC)
-X-FDA: 85553357358.02.8DD527C
-Received: from mta0.migadu.com (out-228.mta0.migadu.com [91.218.175.228])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 602392000F
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:10:17 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=LpWc9Ps0;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf31.hostedemail.com: domain of ridong.chen@linux.dev designates 91.218.175.228 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 5B09D6B05B5
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:17:35 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id E6C251401FC
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:17:34 +0000 (UTC)
+X-FDA: 85553375628.13.9B319CA
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	by imf17.hostedemail.com (Postfix) with ESMTP id E5A864000B
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:17:32 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="ZmqxYt/q";
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf17.hostedemail.com: domain of zoucaox@gmail.com designates 209.85.216.49 as permitted sender) smtp.mailfrom=zoucaox@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797509417;
-	b=75g8aQ+t57EaHbaEMBkMomFSe3flY9UNtme0pLVdyEHc6WA8mb2qZN0TRRE+HZaMENdgU6
-	FE9QAgKk8cWBB8J5Ju/PrPgGAkmVJbDDn3AopjgrXHlTc42VYJY17icuqZV0gfiCN8JVbv
-	qENPrhloski3CQJCjgmUtaR4ViIB1kw=
+	t=1797509853;
+	b=YqAW7S/u7aKuKhV7r24t8Q65UIqyz+zPLgOr4YY+XD6pXh7W5BOCzUfhmo8Bo+JLXhQlM9
+	y6PeGGDSYhnuIUwVK8PUnmMIBflRTbqen1mMi/7rKWnGZrK6M7fUs1goWifDzMyZdNpLej
+	NEWofr1/mLC8XqkD3RvbnLOus/5Tu5E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797509417;
+	s=arc-20220608; t=1797509853;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=MDdMWWx6ykr/BXuEYII8rWBTgUzZAmyfyaNvbpnQNLc=;
-	b=1IIHxig+63gpk85sTSswMsjdOqSHprCKJHkTSZytQ3+2ywle5ROXvmrmDqWr9d6P4rpZ80
-	0SoMXTvWaZ8DGU5c6rQMblWBLcj42L3D4F+KEm458B35/2pJlQlMxpCEicbp3dsh6EVJmV
-	75q4JSy8SpClISYu6d/0B4pf/HYA+g4=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=Z5GIbw81R/nh35+/iDQQDfWl9SKfAvgzjANQ9JiBZ1Q=;
+	b=wDTqyV7f94tiSmmw3lhaA9PChLf7+j8RzBmifMYBwGlxFH0oZourxvFx+rVm+95K7Fojxt
+	Fz65VzvLik4SrNaFDZLtszFbkO1XeWZ9t0IoqhtC6Svo8Se/dkKPY5bsGyN5FcvAJ3422I
+	hq9W3SYtYkRCd6S++YAb96mSDc8ZR3M=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=LpWc9Ps0;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf31.hostedemail.com: domain of ridong.chen@linux.dev designates 91.218.175.228 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=23QXzBhCQ2il3G1VI13DY4DpNMVm9HmDjOFICUiHmCo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797509415; v=1; x=1798114215;
- b=LpWc9Ps0xXKnTWhVWNPteTWV0quCD7YWr1kJGojKdRTChhH+SY5Msgkpmz/i/OLzPYyxeaBb
- //egl6p5b8hf9CYh6Vb4eLhGfDFtWn53fEJ8I2xVqs+gA6zBfzMBkC+KPvF7Nk0NVASdSfmi31A
- 7NsNILBMLzxOjeYgKRFGDhFE=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id afd3bb40d1e89ab5;
-	Thu, 17 Dec 2026 12:10:14 +0000
-X-Mizu-Trace-ID: afd3bb40d1e89ab5
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <699d6c31-d999-4ac5-998c-e0068d1346b1@linux.dev>
-Date: Thu, 17 Dec 2026 20:10:01 +0800
+	imf17.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="ZmqxYt/q";
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf17.hostedemail.com: domain of zoucaox@gmail.com designates 209.85.216.49 as permitted sender) smtp.mailfrom=zoucaox@gmail.com
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b83df6b9baso343886a91.3
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:17:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797509852; x=1798114652; darn=kvack.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Z5GIbw81R/nh35+/iDQQDfWl9SKfAvgzjANQ9JiBZ1Q=;
+        b=ZmqxYt/qnlRqbXd5Q85C5dpB/fL1+ljmBrJ+rvefU+SoO+ncBPKVZpUoGmvNKueDpe
+         cBMyhq4M/ByAsfF8qMRLLv0JKuJ3aDZxuEFHijsdRR2ctN9GwUNGywMV8jze4+fnD3ox
+         znPNZiRlT/h9XLNTjrT9bARSYgz4s8ZtT8ugoNRv4z0h9IGHQ0PW9owJLSP06GH8dE5d
+         MaCUj4bU4kMzj7n2sCtyAE5HTNf5LNQVgUNVfaDdeXhsj5ooDoo4bnGdVjTdkLssYbZ6
+         LsQ+PQ2uYOrp4vMG4o4OK57p7F/U8keB6uerNcQ4d7PGmxcoJ9gCIZFOoikO85eEY1l6
+         Zn1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797509852; x=1798114652;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Z5GIbw81R/nh35+/iDQQDfWl9SKfAvgzjANQ9JiBZ1Q=;
+        b=2eIrvX9LOy/yW7AXuHb/YIOfj7m+SUOc+e7maYbyBlNYn3gOax7g8P3sjrq74/9RnU
+         +GHyOAl+KX5gEMCdoea1Cl0VvAM/axt7oHl+X9HGEm2T3lSHiUsX3XphSBd4mwGQywzp
+         OLtQfW3TFmZJPg865CFZcAaOqVz5iYOlsSE0DxebMOV9Wb30BG6tO3N09F4dqi4CcH0Q
+         N+86N42Zd2HZzCh9lZQH9KjKUeh+Bfrqm5N1jlfYmK3oFaT7kN12pDkdWHty2cCLRI0F
+         aHkhJ45Ob+xizZ+HFN8o/lHjD1oojRlYlBM6VLN+O4Lo9MQHV1JrIgOQ11mLtAIZGCyw
+         zr6w==
+X-Forwarded-Encrypted: i=1; AL+hErFDCcWA6ECfL76Rz/LJ3vvQ/4rzU794v7NSFnAyPbKqdjMxQC1lvGYfYBhQp36HJQg8e9NZe/mG+g==@kvack.org
+X-Gm-Message-State: AB4q+uFIMTwaJ/fnW1lnuxQzdM+ynbfinLXkSRA5bJD++2Q1Opxfr2j9
+	O4heZ6BJRkHjq9KQg0jVlYveaqbrBwflUdI0/G0qRcCckVpi0XaQip5e
+X-Gm-Gg: AZFdTZc51xPmSaqaMnLEVkN0BN0fXIlt4glVJoyOar2wZVcdOOIPh29EfGV2QjxuNPG
+	h853juu7/Jo1H84nYTTRZp5xx7VZ8RGeTGx1TKDNiHjwJfP8IAss0nHJQUsUvlbbTpNlO0wi8Vg
+	DoN5WXg++jjAXwa/6ox5JjAwF/gEolvnlg2aQkTXn3VCr15HgwvrXcQ4NK/ws34qb+8wX3LVq5f
+	SUeQMc7rKcfM0/3UountDOi6/6TZJ0hMne6+2KkGwhB5K3summfc3caTqj1QBPC9YFvppKH8IDM
+	wUz3VsVPj8f3BOM/GS1fuOm11rCtbQ/HzeEI0nHbooKA5nuS53BXuVnbS1IfxmgDIi39VvdSqke
+	FACIwq1St3iI72wL0ZxGvuom7uU2UudAeBnwQ1zGrgShyUcqTW9OHXC3daU62pi+fAYhsYucwlW
+	XfHbQJ7Yg0I4qeB2GK6ANJhTRh69t8kzXm6mBv4egK7LgJDuQms8AMwBbeWJYj4Hg1wzi/sPxft
+	B3iIxRirNeeyMAh9bLVQ255yIhYBsY3uGVBNJk+Ai5hTcwAb0d3Te23ZntlGIh2ucw0/KfXGaow
+	ww18I0kqj30Yg7sedzYjFtatN0kgmm7zrvAEcA6fthn2AlFFu9d8uxswuHC6d10=
+X-Received: by 2002:a17:90b:4d86:b0:3b5:b5f3:52fa with SMTP id 98e67ed59e1d1-3b97013ddb2mr1301855a91.10.1797509851563;
+        Thu, 17 Dec 2026 04:17:31 -0800 (PST)
+Received: from [30.26.58.38] ([119.147.10.200])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3da80d88esm6111913a12.1.2026.12.17.04.17.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 04:17:31 -0800 (PST)
+From: Olice Zou <zoucaox@gmail.com>
+X-Google-Original-From: Olice Zou <olicezou@tencent.com>
+Subject: [PATCH RFC 0/5] partial huge: early-reserved, lossless promotion
+ to huge pmd
+Date: Thu, 17 Dec 2026 20:17:01 +0800
+Message-Id: <20261217-partial-huge-v1-0-9a3fbb223444@tencent.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 05/13] cgroup: Move the css_set iteration state of
- css_task_iter into its own struct
-To: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-mm@kvack.org, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- Oleg Nesterov <oleg@redhat.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>,
- Zhan Xusheng <zhanxusheng1024@gmail.com>
-References: <20261215205342.1042564-1-tj@kernel.org>
- <20261215205342.1042564-6-tj@kernel.org>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <20261215205342.1042564-6-tj@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam11
+X-B4-Tracking: v=1; b=H4sIAL3SI2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Nz3YLEopLMxBzdjFKgnFFiSpKpRYp5qmWShRJQS0FRalpmBdi4aKU
+ gN2elWIhgcWlSVmpyCcggpdpaAH441aJ1AAAA
+X-Change-ID: 20261217-partial-huge-2adb58d7e9b8
+To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
+ David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+ Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>, 
+ Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
+ Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Youngjun Park <youngjun.park@lge.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>
+Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ linux-trace-kernel@vger.kernel.org, Olice Zou <olicezou@tencent.com>
+X-Mailer: b4 0.15.2
+X-Stat-Signature: g3rhmoixtq68ihobmfyreyo4bnfzkuzw
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Stat-Signature: 4gqiadmp5msfau6oxydrmm799iy1ofe9
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Rspamd-Queue-Id: 602392000F
-X-HE-Tag: 1797509417-697356
-X-HE-Meta: U2FsdGVkX193/Zkycalikg9Noa4VCqwTqp7UxfIswedqYNeBkB0VVIqgphKO9ysM9TWZhTlD46LUHqkMtq00abC3UDdROdUEppdwQMCo7PxfBM7qJ3s/5mgFRscvHjlaKy2O2G4ibkIgLvaInB4YTkP/glxUf8osa3EmguObuBcUG3SwrhNUx5/LqgbnS9NiVSKOSd42egwQXeSA2TNfLm0uFw6il+MvSkomcZ9lfJJJMYG1aoPZBtAs4BLC2I9dQ6MfHG+VddoFgcoGXRP+tC6K2AYcY8Ld4oXHJjQ5TANi24E5gj3WtBmMyK+htBtNwBONxmZBwuOFQTo1Fdcvj2MwGXcm3/WLYH4OLY81FMP+jBwJIaMDK7yTsM6BUn0cI+W/Mw6gvS/+cZGJi+QGTLoNmuLs+xVKt+7BChedwsOzo29OaUUXEq9Ky9k6eFr39a1R0ChhLqSAm28X0sC7EWJ/t4Hjb0Om/bQ3p2RWU31kjPx17DHf6JjN+nJkgG2zgiqrGI2+R6ixMZICx2RzX/o2vtJ+ecAfYZeA3SX9cSEQFjSV4Q9yG3/wjoSpMW6HcEKvVFLN299XCYr/d2jwQCor0MKHz2kKw/8WDkcTb5sfcdijxhW7H3C4oAkcPA0NTR8xJSB/OdoaUoksp8sZUpMwN2Eeeu2FcqO01KYC4Jgz1YJxL8639IhnY6f5RnQ6cvkUsJeCMu6mMTjeOkn/3TmtSdvWc3/r6jXfCvfkAsiysNnUUDiF3iFRytJpC2tTVbzM32j8qdpsgxo5Ig9GktR7MlORTXivD4CdqZaUjDmlHMEhw56cFZASdSR6jebOiZWMnwoz51/APxZhfMyhwUA32atGPBQuOaPy6zc9VDxFii6N3lMvKkCx7QgCxXSGDlvn8bl6I77mJoppbedNYXh2lgt3AqYUF5KkfxW18EbyxFafamQJyhD6oONNQwU9V7zqDbmQEHXqmnLRlPH
- jtEAFgIV
- 8DChlKJICp6UGgao6s69sMSMDJdesHwU1uqIK4ORYr0LtZGSvQ9zR13LOAIX2KdAjM7EOCTVALVhT+9w+o7H625MVKG2Mpj1mR/1Nkqaj5OHzsKX/SW47LINxwsOLkKp6Q5uBPDm9h+vM1rsNM8/x3bnKz70fNpT99mlK7OdBFssQJtOzdgjqXVNSqj/KN/YtFdpcPIUcuHkKc0785b4hQ294Xj1kxn6SVTD3qr4BDpoLHz+lbTOeFPWwAspeMklCo0WNk4oKE5gfiKlYOmZq1ORHz+rcwshO9WYafQlWVuaeTJiknH1Io7Uw484eOa0X7xaxYv5W6Hbj4hk4GzOH8GFD0mITL5eK6BpgY0N3Xci9ugCWW6+KhTt/HWjB2KSGDRNShZYyFFX3SeWy8+e92vKKobwW3H2Odt05bink1sXnyfVGI4emu5ys5rj/+1mQ6UEpP+qbdNJxY8Gt/sDLrf4J73KoA3UIgod6pLJ5rb6sG+n+5Fi7JMpqT0jQzXvCMfwQgYmZutsDh3eTc+gNRqpVOdBBrZay2Ln6x90TGO+0Y1grICIlKDuWM3EHVIzJ+AQSB8+piecB8B4=
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: E5A864000B
+X-HE-Tag: 1797509852-803242
+X-HE-Meta: U2FsdGVkX19Rs5HCRW3dx2A4AYYvLKDC20rGLZjOZEl6drfPcfIfRyz8O0Oy61QoIlvJU2Cgk9u00tp805X5/S9epwTw324ljH1p6vheC9WtDNJ0NZOidetr8ucSZPjDwgWH0c7l4JIl7Fy6j6NDycZPRCIMPM0lhyxYPodw4HbIChcFGSa7d7Kb4lyMltTRGGTfuEYNlwmBoSdn31AtlN5MSr5Z0U8lwZ3ptfo9h66P4FpvtS/ocK3enz4KJ5LveIq8StQT0r99+h9cyCfwrYm5TubvtPy82vfHhzRfyU6Mhryf4TpdyWc2Qk/yUQ8vSZFckQcR7Is/I3nf4U33b9ZcNbg25L8Ee73eiIj81+M0oosEwKwY6OfQR197+zTltUHeX7uY55pkA10lNPB+7H3uqqpbIj3m9qIBfPK6di67J7kg/ZHauw55ObH0gsSU59BgZOzg0OybPjrA9B+cQxLf0SbeLN9CWfRDyx4lTW07yPF5SjQ0QKH0+2qnOhG6dc0vc3UjR/QY8ASpZzuN9zi98em+RYul5jfm0RuwaExrxV+/aAy5G2ZLb6ikDiViC4GtVBCYQ9UulLWztDsSiPqb4N6J+z+s7TjLr9cUqX+C8GHYY0tX41D8CaBZfdjuFtjcu/BPIUAodN+VQwTZHIzjJE4YICT5/IUGdj6DeybcSnuG5wc4zS32bYHbAxXHB4lqQxqDXCj0JteJIT2E4BsJzMFEnkhKGlakjUe4N1j4YQmgNbfUWqhytsC+C02C1ZiEMlRu0hE7m5a7OoauQaiquMxTsDDOuzwiuz9UWvsONHeMpBg/vr7fjv1to7sggxD5hef+k/DPG4Zd5fvOsTEK7tiRbdZlfz/GCUPG2io+Vqi12el3tasWBljWUTXch1EdoUBQM8iVZaUAkLa1rlsMPhWlO4J4RPzRnE5Fh+O2KW/Psy12nBtY/NX8atnrNLhlzhkcTVRutA0JCqx
+ w8ENZidt
+ DdOlsqchQsGRENhAYrxRjpLJfiMBT+bilaED46J152H/X6uOj+veZME9wOHtnCuqxWrJe/IdyQ+s294o4u0Kv3VVFitBw1jbgE89955fsBs6HBMphXpGE9FC8ObmZsWCSqBV8eIvh5UlvDVBVj39/ed6kXW1pBoUD1sUznWpT8It2eQlOZ3DiCnB1TiNp5lD3vEhTAAUQxSrpUIqAvm/D/hiLE3G0JV7Xi03cB/yiR2KCTVAipZLOC6EqNxVhAYczmzkmPIFvmUHGalFDEkFuzrtPmIMBH/ktNyjvb15WPKVGsPA33Fd2edHTdnWDq7eOTT36KmyEOMDWgKtu5RX2hlPkXxsr3hfb050W7wz+9XQh2Gqcufgp5A9n7fc81AU93sk8pzdFC2q1+mTpQg5IzbU3DaCeKj21uNcoVWpkpafMPchqTs8WldT9h/ooNAsZJhSZmqJs58iA2guxc4xQz6TUWhewdaGyK8KCtvYja0rOucP7qLr06JlSykBsNVNiHD56riGIgXJnP/t2v4WNdgpEfn7QMiFyUFwzjRGr/GjtrUpaUqs3h4kV39fa5eidBjbEhRKPSAFoeTseLMBTNy87vcKzWQ7jcM0E+mv8opvhECWxPkDbFGGpOOUs445ZoXwbVC4jvuKm8t3ZsL2J+ufoPVw+OHl4JWu/C6rqQBs4n3EvNOLGJ8yn8H+jD9YSbnF/4peJc1edbl5eW5mJm7kbi7Mfj4DQniqon6sdX1XoBr0BriV1P2T1zCPHDnZd0WKeZMpo8uBDICQMpSl+NBrSU+/z/0ApgQK2l+VCs7+nAxp0dsyuPClDMii8WkTszFitpGF9I/AhgdHgjVPR+FixkxHLciIIjsSIFJRH/WfkZ6XiJP1LeG9l8ZaPrsg5NbdyOPyidzIrekG6T/OrqpD2SpuQhXiRpaBChQw/OD/xrXckrbDJqc3cQsQPNJl00zbgH2wJ+eIxurQLu+wVR3zptvqF
+ QZL3EGJ6
+ FKfP2Bm/1Wxc/Ak9ovWxbcZ2wyFvcboqXjHSzoIsK2tnNjIn8GKyzU8gwEtoNfeRULWYIk1S6hmOOY9HpbFxdbhjIvC6vOEop7wD85wNgQEuB8jvYchRnG75xe+qj2DrA4aaNR/iYPwc/vbeC1/C69sIYXX/1vlxIiGwyN9cpgbg6t1pkj9RiHYQmdIINSe+SjZ487Dx9kmDDrhaTEQwQvEnUsFCLRdtMFSHHZbVb6BYD2d+UFFgehzTP2BTDlq4/PwbvlDEMYpBJSQrm9awnqAuueS1lrBpWCe1CWTJveZ+wL8LDPjrPnjedtJAl+W5WkYALgAdNdNuFbYo3ibg0G4SqcCGAgW/LKZ0XX0f//dDjFalKI4XVg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,352 +150,155 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+This patchset implements early allocation of 2M huge pages with deferred
+promotion. It was motivated by vLLM workloads where large amounts of memory
+get pinned, leading to severe memory fragmentation and eventually OOM. To
+address this problem, the following approach is taken:
 
+1. Aggregate huge pages early, instead of waiting until the khugepaged
+   conditions are met and then doing migration. When all 4K pages on the
+   machine are heavily consumed, khugepaged can no longer allocate 2M huge
+   pages.
+2. Promote to a 2M huge page losslessly, without sending TLB flush IPI
+   broadcasts, while still guaranteeing TLB coherency across multiple CPUs.
+3. When the machine is short on huge pages, perform a huge split after
+   memory shrink to reduce intra-page fragmentation.
+4. Compact multiple partial huge pages that are in a half-filled state to
+   free up 2M huge pages (TODO).
 
-On 12/16/2026 4:53 AM, Tejun Heo wrote:
-> css_task_iter walks the css_sets of a css and the tasks on each. Most of its
-> state is about the former and about holding a position on a list of the
-> css_set being walked, neither of which is specific to tasks.
-> 
-> An iterator over the processes of a css is going to be added and needs the
-> same. To prepare for sharing it, move that state into struct css_set_iter
-> and embed it in css_task_iter as ->csi. ->task_pos becomes ->csi.pos. No
-> functional change.
-> 
-> Signed-off-by: Tejun Heo <tj@kernel.org>
-> Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
-> ---
->   include/linux/cgroup.h |  24 ++++++---
->   kernel/cgroup/cgroup.c | 119 +++++++++++++++++++++--------------------
->   2 files changed, 77 insertions(+), 66 deletions(-)
-> 
-> diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
-> index 98b9e194a654..a01f47485bf9 100644
-> --- a/include/linux/cgroup.h
-> +++ b/include/linux/cgroup.h
-> @@ -57,10 +57,12 @@ enum css_task_iter_flags {
->   	CSS_TASK_ITER_WITH_DEAD = (1U << 2),  /* include exiting tasks */
->   };
->   
-> -/* a css_task_iter should be treated as an opaque object */
-> -struct css_task_iter {
-> +/*
-> + * Walks the css_sets of a css and, in each, the entries on one of its lists.
-> + * Embedded in the iterators below.
-> + */
-> +struct css_set_iter {
->   	struct cgroup_subsys		*ss;
-> -	unsigned int			flags;
->   
->   	struct list_head		*cset_pos;
->   	struct list_head		*cset_head;
-> @@ -68,15 +70,23 @@ struct css_task_iter {
->   	struct list_head		*tcset_pos;
->   	struct list_head		*tcset_head;
->   
-> -	struct list_head		*task_pos;
-> +	struct css_set			*cur_dcset;
->   
-> -	struct list_head		*cur_tasks_head;
-> +	/* the css_set being walked and the next entry to look at in it */
->   	struct css_set			*cur_cset;
-> -	struct css_set			*cur_dcset;
-> -	struct task_struct		*cur_task;
-> +	struct list_head		*pos;
->   	struct list_head		iters_node;	/* css_set->task_iters */
->   };
->   
-> +/* a css_task_iter should be treated as an opaque object */
-> +struct css_task_iter {
-> +	struct css_set_iter		csi;
-> +	unsigned int			flags;
-> +
-> +	struct list_head		*cur_tasks_head;
-> +	struct task_struct		*cur_task;
-> +};
-> +
->   enum cgroup_lifetime_events {
->   	CGROUP_LIFETIME_ONLINE,
->   	CGROUP_LIFETIME_OFFLINE,
-> diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-> index 5268f430bf37..f23782536702 100644
-> --- a/kernel/cgroup/cgroup.c
-> +++ b/kernel/cgroup/cgroup.c
-> @@ -871,7 +871,7 @@ static void css_set_skip_task_iters(struct css_set *cset,
->   {
->   	struct css_task_iter *it;
->   
-> -	list_for_each_entry(it, &cset->task_iters, iters_node)
-> +	list_for_each_entry(it, &cset->task_iters, csi.iters_node)
->   		css_task_iter_skip(it, task);
->   }
->   
-> @@ -895,9 +895,9 @@ static void css_set_splice_mg_tasks(struct css_set *cset)
->   		return;
->   
->   	/* an iterator which is done with ->tasks is at its head */
-> -	list_for_each_entry(it, &cset->task_iters, iters_node)
-> -		if (it->task_pos == &cset->tasks)
-> -			it->task_pos = cset->mg_tasks.next;
-> +	list_for_each_entry(it, &cset->task_iters, csi.iters_node)
-> +		if (it->csi.pos == &cset->tasks)
-> +			it->csi.pos = cset->mg_tasks.next;
->   
->   	list_splice_tail_init(&cset->mg_tasks, &cset->tasks);
->   }
-> @@ -2159,12 +2159,12 @@ int rebind_subsystems(struct cgroup_root *dst_root, u32 ss_mask)
->   			 * all css_sets of scgrp together in same order to dcgrp,
->   			 * patch in-flight iterators to preserve correct iteration.
->   			 * since the iterator is always advanced right away and
-> -			 * finished when it->cset_pos meets it->cset_head, so only
-> -			 * update it->cset_head is enough here.
-> +			 * finished when cset_pos meets cset_head, so only
-> +			 * update cset_head is enough here.
->   			 */
-> -			list_for_each_entry(it, &cset->task_iters, iters_node)
-> -				if (it->cset_head == &scgrp->e_csets[ss->id])
-> -					it->cset_head = &dcgrp->e_csets[ss->id];
-> +			list_for_each_entry(it, &cset->task_iters, csi.iters_node)
-> +				if (it->csi.cset_head == &scgrp->e_csets[ss->id])
-> +					it->csi.cset_head = &dcgrp->e_csets[ss->id];
->   		}
->   		spin_unlock_irq(&css_set_lock);
->   
-> @@ -5336,16 +5336,17 @@ static void css_task_iter_clear_cur_cset(struct css_task_iter *it)
->   {
->   	lockdep_assert_held(&css_set_lock);
->   
-> -	if (it->cur_cset) {
-> -		list_del(&it->iters_node);
-> -		put_css_set_locked(it->cur_cset);
-> -		it->cur_cset = NULL;
-> +	if (it->csi.cur_cset) {
-> +		list_del(&it->csi.iters_node);
-> +		put_css_set_locked(it->csi.cur_cset);
-> +		it->csi.cur_cset = NULL;
->   	}
-> -	it->task_pos = NULL;
-> +	it->csi.pos = NULL;
->   }
->   
->   static struct css_set *css_task_iter_next_css_set(struct css_task_iter *it)
->   {
-> +	struct css_set_iter *csi = &it->csi;
->   	struct list_head *l;
->   	struct cgrp_cset_link *link;
->   	struct css_set *cset;
-> @@ -5353,44 +5354,44 @@ static struct css_set *css_task_iter_next_css_set(struct css_task_iter *it)
->   	lockdep_assert_held(&css_set_lock);
->   
->   	/* find the next threaded cset */
-> -	if (it->tcset_pos) {
-> -		l = it->tcset_pos->next;
-> +	if (csi->tcset_pos) {
-> +		l = csi->tcset_pos->next;
->   
-> -		if (l != it->tcset_head) {
-> -			it->tcset_pos = l;
-> +		if (l != csi->tcset_head) {
-> +			csi->tcset_pos = l;
->   			return container_of(l, struct css_set,
->   					    threaded_csets_node);
->   		}
->   
-> -		it->tcset_pos = NULL;
-> +		csi->tcset_pos = NULL;
->   	}
->   
->   	/* find the next cset */
-> -	l = it->cset_pos;
-> +	l = csi->cset_pos;
->   	l = l->next;
-> -	if (l == it->cset_head) {
-> -		it->cset_pos = NULL;
-> +	if (l == csi->cset_head) {
-> +		csi->cset_pos = NULL;
->   		return NULL;
->   	}
->   
-> -	if (it->ss) {
-> -		cset = container_of(l, struct css_set, e_cset_node[it->ss->id]);
-> +	if (csi->ss) {
-> +		cset = container_of(l, struct css_set, e_cset_node[csi->ss->id]);
->   	} else {
->   		link = list_entry(l, struct cgrp_cset_link, cset_link);
->   		cset = link->cset;
->   	}
->   
-> -	it->cset_pos = l;
-> +	csi->cset_pos = l;
->   
->   	/* initialize threaded css_set walking */
->   	if (it->flags & CSS_TASK_ITER_THREADED) {
-> -		if (it->cur_dcset)
-> -			put_css_set_locked(it->cur_dcset);
-> -		it->cur_dcset = cset;
-> +		if (csi->cur_dcset)
-> +			put_css_set_locked(csi->cur_dcset);
-> +		csi->cur_dcset = cset;
->   		get_css_set(cset);
->   
-> -		it->tcset_head = &cset->threaded_csets;
-> -		it->tcset_pos = &cset->threaded_csets;
-> +		csi->tcset_head = &cset->threaded_csets;
-> +		csi->tcset_pos = &cset->threaded_csets;
->   	}
->   
->   	return cset;
-> @@ -5417,9 +5418,9 @@ static void css_task_iter_advance_css_set(struct css_task_iter *it)
->   		 * freed.
->   		 */
->   		css_task_iter_clear_cur_cset(it);
-> -		if (it->cur_dcset) {
-> -			put_css_set_locked(it->cur_dcset);
-> -			it->cur_dcset = NULL;
-> +		if (it->csi.cur_dcset) {
-> +			put_css_set_locked(it->csi.cur_dcset);
-> +			it->csi.cur_dcset = NULL;
->   		}
->   		return;
->   	}
-> @@ -5441,15 +5442,15 @@ static void css_task_iter_advance_css_set(struct css_task_iter *it)
->   	 */
->   	css_task_iter_clear_cur_cset(it);
->   	get_css_set(cset);
-> -	it->cur_cset = cset;
-> -	list_add(&it->iters_node, &cset->task_iters);
-> +	it->csi.cur_cset = cset;
-> +	list_add(&it->csi.iters_node, &cset->task_iters);
->   
->   	/*
->   	 * Start on ->tasks whether it has tasks or not. css_task_iter_advance()
->   	 * moves on from an empty list like it does from one it is done with.
->   	 */
->   	it->cur_tasks_head = &cset->tasks;
-> -	it->task_pos = it->cur_tasks_head->next;
-> +	it->csi.pos = it->cur_tasks_head->next;
->   }
->   
->   static void css_task_iter_skip(struct css_task_iter *it,
-> @@ -5457,8 +5458,8 @@ static void css_task_iter_skip(struct css_task_iter *it,
->   {
->   	lockdep_assert_held(&css_set_lock);
->   
-> -	if (it->task_pos == &task->cg_list)
-> -		it->task_pos = it->task_pos->next;
-> +	if (it->csi.pos == &task->cg_list)
-> +		it->csi.pos = it->csi.pos->next;
->   }
->   
->   /**
-> @@ -5468,7 +5469,7 @@ static void css_task_iter_skip(struct css_task_iter *it,
->    * Return the next task which @it should visit and move @it past it, or %NULL if
->    * the walk is over.
->    *
-> - * ->task_pos is the next entry to look at. It isn't looked at until this
-> + * ->csi.pos is the next entry to look at. It isn't looked at until this
->    * function gets to it, so it may be a task which is going to be filtered out or
->    * the head of a list which @it is done with. This is what allows
->    * css_task_iter_skip() to just move it to the next entry.
-> @@ -5479,28 +5480,28 @@ static struct task_struct *css_task_iter_advance(struct css_task_iter *it)
->   
->   	lockdep_assert_held(&css_set_lock);
->   repeat:
-> -	if (!it->task_pos)
-> +	if (!it->csi.pos)
->   		return NULL;
->   
->   	/*
->   	 * We go through cset tasks, mg_tasks and dying_tasks, when consumed we
->   	 * move onto the next cset.
->   	 */
-> -	if (it->task_pos == &it->cur_cset->tasks) {
-> -		it->cur_tasks_head = &it->cur_cset->mg_tasks;
-> -		it->task_pos = it->cur_tasks_head->next;
-> +	if (it->csi.pos == &it->csi.cur_cset->tasks) {
-> +		it->cur_tasks_head = &it->csi.cur_cset->mg_tasks;
-> +		it->csi.pos = it->cur_tasks_head->next;
->   	}
-> -	if (it->task_pos == &it->cur_cset->mg_tasks) {
-> -		it->cur_tasks_head = &it->cur_cset->dying_tasks;
-> -		it->task_pos = it->cur_tasks_head->next;
-> +	if (it->csi.pos == &it->csi.cur_cset->mg_tasks) {
-> +		it->cur_tasks_head = &it->csi.cur_cset->dying_tasks;
-> +		it->csi.pos = it->cur_tasks_head->next;
->   	}
-> -	if (it->task_pos == &it->cur_cset->dying_tasks) {
-> +	if (it->csi.pos == &it->csi.cur_cset->dying_tasks) {
->   		css_task_iter_advance_css_set(it);
->   		goto repeat;
->   	}
->   
-> -	task = list_entry(it->task_pos, struct task_struct, cg_list);
-> -	it->task_pos = it->task_pos->next;
-> +	task = list_entry(it->csi.pos, struct task_struct, cg_list);
-> +	it->csi.pos = it->csi.pos->next;
->   
->   	/*
->   	 * Hide tasks that are exiting but not yet removed by default. Keep
-> @@ -5517,12 +5518,12 @@ static struct task_struct *css_task_iter_advance(struct css_task_iter *it)
->   			goto repeat;
->   
->   		/* and dying leaders w/o live member threads */
-> -		if (it->cur_tasks_head == &it->cur_cset->dying_tasks &&
-> +		if (it->cur_tasks_head == &it->csi.cur_cset->dying_tasks &&
->   		    !atomic_read(&task->signal->live))
->   			goto repeat;
->   	} else {
->   		/* skip all dying ones */
-> -		if (it->cur_tasks_head == &it->cur_cset->dying_tasks)
-> +		if (it->cur_tasks_head == &it->csi.cur_cset->dying_tasks)
->   			goto repeat;
->   	}
->   
-> @@ -5549,15 +5550,15 @@ void css_task_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
->   
->   	spin_lock_irqsave(&css_set_lock, irqflags);
->   
-> -	it->ss = css->ss;
-> +	it->csi.ss = css->ss;
->   	it->flags = flags;
->   
-> -	if (CGROUP_HAS_SUBSYS_CONFIG && it->ss)
-> -		it->cset_pos = &css->cgroup->e_csets[css->ss->id];
-> +	if (CGROUP_HAS_SUBSYS_CONFIG && it->csi.ss)
-> +		it->csi.cset_pos = &css->cgroup->e_csets[css->ss->id];
->   	else
-> -		it->cset_pos = &css->cgroup->cset_links;
-> +		it->csi.cset_pos = &css->cgroup->cset_links;
->   
-> -	it->cset_head = it->cset_pos;
-> +	it->csi.cset_head = it->csi.cset_pos;
->   
->   	css_task_iter_advance_css_set(it);
->   
-> @@ -5608,14 +5609,14 @@ void css_task_iter_end(struct css_task_iter *it)
->   {
->   	unsigned long irqflags;
->   
-> -	if (it->cur_cset) {
-> +	if (it->csi.cur_cset) {
->   		spin_lock_irqsave(&css_set_lock, irqflags);
->   		css_task_iter_clear_cur_cset(it);
->   		spin_unlock_irqrestore(&css_set_lock, irqflags);
->   	}
->   
-> -	if (it->cur_dcset)
-> -		put_css_set(it->cur_dcset);
-> +	if (it->csi.cur_dcset)
-> +		put_css_set(it->csi.cur_dcset);
->   
->   	if (it->cur_task)
->   		put_task_struct(it->cur_task);
+Real-world test results in production:
+1. The supply rate of 2M huge pages increased by 30%.
+2. Machine-wide memory fragmentation dropped by 50%.
 
-Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
-Thanks.
+Core implementation:
 
+    write(0x200000, 0, 14)
+	     |
+	     V
+	------------
+	| pmd none | ---> partial fault -> 1. allocate pmd with partial flag
+	------------                       2. allocate huge folio
+	     |                             3. set pte0 with swap partial and
+	     V				      map folio index 0 page
+	other fault
+    -------------------------------------
+    |pte0 swap| null | null | ... | null| <=  512 ptes
+    -------------------------------------
+		    |   page fault in index 2
+		    V   folio_page()
+    ------------------------------------
+    |pte0 swap| null | pte | ... | null|  <=  partial folio fault map
+    ------------------------------------
+		    |   page fault in index 2
+		    V   map the offset page by folio_page(folio, index);
+    ------------------------------------
+    |pte0|pte1|pte2||pte3| ... | pte511| <=  512 pages of huge folio mapped
+    ------------------------------------
+		    |
+		    V  later it will be lazy transferred into a huge pmd
+                ----------
+                |huge pmd|
+                ----------
+
+Olice Zou (5):
+  mm: thp: add PARTIAL_THP base operation and configuration
+  mm:thp:partial: add partial large folio fault and partial huge pmd
+    transfer
+  mm:thp:partial: support transfer huge pmd
+  mm: thp: partial: support deferr split partial huge
+  mm: thp: partial: fixed some pte leaks of partial folio
+
+arch/x86/include/asm/pgalloc.h       |  18 +
+ arch/x86/include/asm/pgtable.h       |  21 +
+ arch/x86/include/asm/pgtable_types.h |   5 +
+ include/linux/huge_mm.h              |  31 ++
+ include/linux/page-flags.h           |  16 +
+ include/linux/rmap.h                 |   8 +
+ include/linux/swap.h                 |  10 +-
+ include/linux/swapops.h              |  20 +
+ include/trace/events/mmflags.h       |   9 +-
+ mm/Kconfig                           |  17 +
+ mm/huge_memory.c                     | 764 +++++++++++++++++++++++++++
+ mm/madvise.c                         |  14 +
+ mm/memory.c                          | 113 ++++
+ mm/mremap.c                          |  11 +
+ mm/rmap.c                            |  74 ++-
+ 15 files changed, 1127 insertions(+), 4 deletions(-)
 -- 
-Best regards
-Ridong
+2.34.1
+
+To: Thomas Gleixner <tglx@kernel.org>
+To: Ingo Molnar <mingo@redhat.com>
+To: Borislav Petkov <bp@alien8.de>
+To: Dave Hansen <dave.hansen@linux.intel.com>
+To: x86@kernel.org
+To: "H. Peter Anvin" <hpa@zytor.com>
+To: David Hildenbrand <david@kernel.org>
+To: Zi Yan <ziy@nvidia.com>
+To: Baolin Wang <baolin.wang@linux.alibaba.com>
+To: "Liam R. Howlett" <liam@infradead.org>
+To: Nico Pache <nico.pache@linux.dev>
+To: Ryan Roberts <ryan.roberts@arm.com>
+To: Dev Jain <dev.jain@arm.com>
+To: Barry Song <baohua@kernel.org>
+To: Lance Yang <lance.yang@linux.dev>
+To: Usama Arif <usama.arif@linux.dev>
+To: Kiryl Shutsemau <kas@kernel.org>
+To: Vlastimil Babka <vbabka@kernel.org>
+To: Mike Rapoport <rppt@kernel.org>
+To: Michal Hocko <mhocko@suse.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+To: Chris Li <chrisl@kernel.org>
+To: Kairui Song <kasong@tencent.com>
+To: Kemeng Shi <shikemeng@huaweicloud.com>
+To: Nhat Pham <nphamcs@gmail.com>
+To: Baoquan He <baoquan.he@linux.dev>
+To: Youngjun Park <youngjun.park@lge.com>
+To: Steven Rostedt <rostedt@goodmis.org>
+To: Masami Hiramatsu <mhiramat@kernel.org>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: Lorenzo Stoakes <ljs@kernel.org>
+To: Rik van Riel <riel@surriel.com>
+To: Harry Yoo <harry@kernel.org>
+To: Jann Horn <jannh@google.com>
+To: Suren Baghdasaryan <surenb@google.com>
+To: Shakeel Butt <shakeel.butt@linux.dev>
+To: Pedro Falcato <pfalcato@suse.de>
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-mm@kvack.org
+Cc: linux-trace-kernel@vger.kernel.org
+Signed-off-by: Olice Zou <olicezou@tencent.com>
+
+---
+Olice Zou (5):
+      mm: thp: add PARTIAL_THP base operation and configuration
+      mm: thp: partial: add partial large folio fault and huge pmd transfer
+      mm: thp: partial: support transfer to huge pmd
+      mm: thp: partial: support deferred split of partial huge
+      mm: thp: partial: fix some pte leaks of partial folio
+
+ arch/x86/include/asm/pgalloc.h       |  18 +
+ arch/x86/include/asm/pgtable.h       |  21 +
+ arch/x86/include/asm/pgtable_types.h |   5 +
+ include/linux/huge_mm.h              |  31 ++
+ include/linux/page-flags.h           |  16 +
+ include/linux/rmap.h                 |   8 +
+ include/linux/swap.h                 |  10 +-
+ include/linux/swapops.h              |  20 +
+ include/trace/events/mmflags.h       |   9 +-
+ mm/Kconfig                           |  16 +
+ mm/huge_memory.c                     | 764 +++++++++++++++++++++++++++++++++++
+ mm/madvise.c                         |  14 +
+ mm/memory.c                          | 113 ++++++
+ mm/mremap.c                          |  11 +
+ mm/rmap.c                            |  74 +++-
+ 15 files changed, 1126 insertions(+), 4 deletions(-)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261217-partial-huge-2adb58d7e9b8
+
+Best regards,
+--  
+Olice Zou <olicezou@tencent.com>
 
 
