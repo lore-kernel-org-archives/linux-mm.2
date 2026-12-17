@@ -1,69 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 61616606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 22:49:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AE191606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 22:49:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTh3jnGh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GxAfH6L7
 Received: by kanga.kvack.org (Postfix)
-	id 4B3436B0696; Thu, 17 Dec 2026 17:49:18 -0500 (EST)
+	id 920A76B06A4; Thu, 17 Dec 2026 17:49:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 48B106B0697; Thu, 17 Dec 2026 17:49:18 -0500 (EST)
+	id 8F8176B06A5; Thu, 17 Dec 2026 17:49:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3A2246B0698; Thu, 17 Dec 2026 17:49:18 -0500 (EST)
+	id 8347C6B06A6; Thu, 17 Dec 2026 17:49:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 04BA36B0696
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:49:17 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 76D7F1C3C68
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 511EA6B06A4
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:49:25 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id CA747A8039
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 22:49:19 +0000 (UTC)
+X-FDA: 85554967638.06.A6A5543
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 153EC16000F
 	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 22:49:17 +0000 (UTC)
-X-FDA: 85554967554.02.E71FEBC
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf13.hostedemail.com (Postfix) with ESMTP id C92462000E
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 22:49:15 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TTh3jnGh;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GxAfH6L7;
+	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797547755;
-	b=eeMd1E4vApajT/T3qXf7RCqxT1nZyUKuLKXc6ZqAYKUYN/T8YriFLBPewxXtGesyT2qOnZ
-	k7mtVAA8A/BAfdEoUlBp4orz5vMif1vOsQZ9RRkgvLVjQpw3xiNBOz4k+ROprcB1BCNXnN
-	g4VeffXP+2lzZAChUgVRlqsIeOe4k0s=
+	t=1797547758;
+	b=7RWFMz12rCFboi65qVrzcnRLyIwXpvJEiu7+u9i9i9sKbUyJVEEa8kRfDZoR75i/PaGde0
+	Uiz2DYKsJp7QmAVj3HWkDt1ByVnthPy4w3epNgDs90uUEIAfSCd+gRp/q8/3h/ZP8VIlnt
+	Jwhw1u+aP59pa3lwRQvHg2yu+RHRAvE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797547755;
+	s=arc-20220608; t=1797547758;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1LSLFpjbQjQ8ouWab8AZcOBDACn1e3i5Tds8bb+41CQ=;
-	b=Om/09uLf6RiPs776kI8Bg9HloW1jJvup7wx3S7M+MKaCuJnetFVHENXSVcKr9iENgADStl
-	nBjxehyWn8iQDLdsrYjewg33vDt0Lko7LYc4x2VoKuGUId5ImVKq1dOqeOHxdheyUs6fqt
-	3b8dnPNUv45Q5uuXHrE4qw/waXfwEnw=
+	bh=l6PPklpjxFI0yBYboIUrkYdsHyK7l6IyS3v3be7B/MU=;
+	b=aazOSO+iC7ijZGUWut40bnMn2kFXDJl3vkK1LM7JzgiP7T7DlkEMpP2PczP9n28Lrjhqiz
+	J0qO5u1/sn/pNvSIbNw31dzm5jsW+N2FyYzRtTrO2VOLRen2k9/hGMkicJSSkdcGhsG/Z8
+	wzDXzjhA2cyo5Hqa3YkUjIc0iFQZXJo=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TTh3jnGh;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GxAfH6L7;
+	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4D21960DEC;
+	by sea.source.kernel.org (Postfix) with ESMTP id 90049433A4;
+	Thu, 17 Dec 2026 22:49:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 792671F000D9;
 	Thu, 17 Dec 2026 22:49:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A9CE1F000D9;
-	Thu, 17 Dec 2026 22:49:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797547755;
-	bh=1LSLFpjbQjQ8ouWab8AZcOBDACn1e3i5Tds8bb+41CQ=;
+	s=k20260515; t=1797547756;
+	bh=l6PPklpjxFI0yBYboIUrkYdsHyK7l6IyS3v3be7B/MU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TTh3jnGhnIkhlW2IiFOGuIBi1YP8RncvVWvPfI+rvxXzgsJbUzPWNOfOzFG3fFHzq
-	 DGzFHnJJoMPa3KW/KTnbd6Phz/16DfXhQan/yzn3TrGo/A7TeaO3Ypr3wBWBWaqIdX
-	 +abXoWGJ7blqoLrEKH1qAyJ9W7QFYXH8KcwViJQL+fIaQNSTy9lBnyE8q7uG2NkHgD
-	 ctxmjZbqpYBoqzspxfNpBf+8NJMDrdjXmb3/lkpQJLAlpRPeJ6J7PZF4S/GvabTfQ0
-	 GlaJpbxhB2G0RzRr00NAl4YcmJt800JeIajTTdHUtDsJXsJFF0mChnstUZNkmJVefY
-	 rnGo12XUNEe+Q==
-Message-ID: <sashiko-outbox-276352@kernel.org>
+	b=GxAfH6L7fnYXFQcRIXfzXOQ7jGIFjCbP7YHFQ1Qi3Vzm7D0c+aXd/mjZnsnub6B5T
+	 1dHPt6OWM9M4Th4wtRtQ0TT7uWhbl5DxDtpw2GBZavyEm1xnpLuDxMcN+jGS1k/0hA
+	 CTBF3dD9P7BAmVONc1jmMd9PzzsB0XGI6VjELXw1JRQBDFUiydBCQ99Mi0HXbN6RWD
+	 5f7iMiYnNBCy99DKf3ggXcf37QB4IU75Qi0/5VgiuRB2tTFx+Xn/fTWYFOK1JW9OI1
+	 WsZdao0um9xgn4PEKi4UDZz2w9+P2Mqgy1RhCBUxl9KnzZNF2N6+bLaws0K6aSJfYy
+	 NNwIFuJD6m/hw==
+Message-ID: <sashiko-outbox-276353@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/4] mm/vmscan: reset kswapd hopeless in root reclaim
+Subject: Re: [PATCH v2 4/4] mm/page_alloc: always clear kswapd hopeless when
+ above wmark
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "David Stevens" <stevensd@google.com>, "Andrew Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org
 Cc: "Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, "Qi
@@ -76,26 +77,26 @@ Cc: "Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, "Qi
  Jackman" <brendan.jackman@linux.dev>, "Zi Yan" <ziy@nvidia.com>, "Michal
  Hocko" <mhocko@kernel.org>, "Harry Yoo" <harry@kernel.org>, "Gregory Price" <gourry@gourry.net>, "Jiayuan
  Chen" <jiayuan.chen@linux.dev>
-In-Reply-To: <20261216-fix-kswapd-v2-3-0e72f8810727@google.com>
+In-Reply-To: <20261216-fix-kswapd-v2-4-0e72f8810727@google.com>
 References: <20261216-fix-kswapd-v2-0-0e72f8810727@google.com>
- <20261216-fix-kswapd-v2-3-0e72f8810727@google.com>
+ <20261216-fix-kswapd-v2-4-0e72f8810727@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 22:49:13 +0000
-X-Stat-Signature: qukpq8bbf1inf7erff9n6ywpounweyer
+Date: Thu, 17 Dec 2026 22:49:15 +0000
+X-Stat-Signature: q8dupzqgxpriibnffycp5hwchc1pd7m9
 X-Rspam-User:
-X-Rspamd-Queue-Id: C92462000E
+X-Rspamd-Queue-Id: 153EC16000F
 X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797547755-592774
-X-HE-Meta: U2FsdGVkX1/8tmtkVUFJjZMUHsmf/Fb5d+FaN3MIL4HuY0wZEn8SO/uCry5K2tTYzjjWAvrZXrgr1abT3fNx9LuTxgxHyzfyUhQW9mFCwJ5Bzi6af7vhxfcnFBIhGxPF3UcL6+tQBYLGUqMokw6jneBf1oy+XNlaUkN7bVhELEV0ZGBK9vZDP8BM/WLsrBxLYl5MxZBy9DlPY2C4M1qnAQ9N4Wq//O8uJURNYdL6V0eZHuJPS6Hq1zZHkuyqOjaYl9ujvIvbDFNPEQf4TaD7Aq+EP9DD8Urs5N88wbSzTU88x25kzbw+x25W4NpievGYA6PjXoInXdRK2uovojcEC3o8rxPRsZAjnJA35QHJ3HZq1i0jOdpuOop4J0W1EzfEGd5GpIJm0/Jxt7LPs+4eBqIhJI1ClUR3F3u1GrrUAKhb8I0VazsTmTsfR1XG/WK0lA6QYEAzhgBYzN7/1DXE/BuBJc9IlYZ3qRI7lkC5kyCi0KejYzDwg3vsUlFkPrk9ADss/NRFv2X2684C4mumSJFcsgZ/3GZevXsvqXm/HsXDovDNgnNAyBPkrGPJ3ZV+mmDXRWQnopexegKTyCoHOfcp1AZ576Sy4qKl1FdPgOTxQ2VloUF5Kw3lfO0ENpd+vWXSyCa5+D0kpwGqkPkX9SO4oNJ49Hzas/cdznKCsclsFjUFEn6pOIybLtngcEFeXmLgAOcxP3JR2RGzs2M5bU3hOiIGc/lmLma7p3MnkfOf/+LHTkJINCRPrRqxnkAwMUcCb+MESvpqFOjzZDpNdv2ySJP8JfXnXp+B34lC45cem1rVOy4PrMTFDkBPNPk4Xa3Ty0XckGBVlNSp1RSOPZXU2IrL6RqcVt2fo7VwGy1iP6xggsOnn4mLFdeHh7Ey9PTkb2WaA/obxCjPo1UWKWkPp2iBiqNmgp4+LE0jQR5iTo4LlQaIOFr7wW1VQQFvIJCahPVInIGGaBVikXC
- 5kWThgPe
- r1JXnjuj4pYGvY4LtRjy97Ehh1ZHeI6FtrPWtl/J4T0JmDqpbsbUXvdaQ2hbd4hQW5CQ5L9shwlVBLAlEXjU2VgWG46JiQDwBltHD83XPPe74LW7+8eVPOFRoRg3W4QuQCR2yWFasaKFcpqYnpM5ywi4k0ZMcEni9i5S8BD8AuAix5SqI9gVDIr38JE19oBBCXY60VPqMcHUmxSY9zlu5ojgAZSWnfWRcDXzArNzGAtqP6Va32yvHBceOJFOLRJBw/HI4CYPLfLReWJUT84SHzZ+dviI6ZhyNCFeikXbHQjZoM2avOY6z2/Wk6049qB+MB9KRf2QX/fcMTeNA5g4jHX4M/Hfr00u2McajEwGBZSJNOjiCQa91MfTHOt8tO/LAgmiqTcYgaPlpS2EaZCQrhVN2G6/y0PPIhdyZsyM7WRqJN+RWrY5jKG/HkfZ66I3VXw47F/DRaGW0O1iayJDoGC0E85BZhcKGXXXTybB6qMNOOnpvOi/bgY27NVcSIuHh6ch6mPzIw4IhTyueU96StmxnrLtvw5VlMgZ53BAxJhJE1+CfxNla2w5sgG6qli3MwoanmZRwND8V5Wk0/fhwDwWLD5PCHSEnEiNlwQWGk3WXhSdeLhhhehM6AAEt73NzLkj/LmsRaL1uynQql29LRdjDF6JzR7m943T56pF4+Cis39IhL8VFA/+Zse9zhZDbG3Ou+fGUOP2gGj0BG6nqx5tKCGrMhr6LuzmmF7CcgeV2oEg/1Fm6DRiQEagEbvTeigXhU3vqF/RnuyM=
+X-HE-Tag: 1797547757-765242
+X-HE-Meta: U2FsdGVkX1+GhBIlVFj53k1HbqKUrUHdeMSXsUf4PGERABbj0bCou6+EJcl+SKpFknhUj7Wz69Ky6sS/Swlhaxp71HW7y74pCUgZ5RgmQ0e5hZfH2/B8+xx3ZXBFB+6jVOaKBLbFmm1nd51EUdSndztSvPQmMmFBjKuF6kkyLg2r440avxlUpT+3mKZaumWegM3QwcIy72zdB6/ZbLhln+mmGPjztF2lmNLKVXaI69w6LRt+UZg50b6e4iCQTP5EJpfu7P4V7HNO4Nh79UVmjopfsm1qrIHtYx97jctNQA8B1YT7urmoFVVQgCrwSfKRbdw8nYtwePQa8wNcQqYGTgMn/kIOBoRMGEsCMa0dkY4Ig0+vPNFIIceQF/FUFxDtz0eOwrlN1/Zphkq4E7fuRkru0sejXUZmO3XrgSMdAKuk9oomVxhoHIm+vOdhSQCmkuMGihke22jc2IuO3/QcVUihO3PDU/w05s5kEGGNBD9ctEF7Adm5mc95b/jn4pVa3zIbdGPzroPhMNp31MhbK+opjBRDHJeDeJmFor8pl41ZWqjH1YNroJKdg+zmFiTsJJl7jaK6PVtNdx9/GycMP375q6SkDf/k2wOnKDaFj5mjVendOV2n5X9kNfpG0O9CrC9unhpClmKcn33wToBMmy5kLserqNMEwsueG5wlKyZjnWax6bWDWKWOvy0KAuCT9xVLmCLcKHBTFkgGgVpqRPtcfv2l+EX6szTdymiHMU8zToE1AAg4gX991YL4Ewice1ST7M5JkBoOfx0UD7CYkDqdWiDNrtMqGz+d+gRKmbbKlPIJxJZGxP4NvV2ViDpNDUDhnvPas/TLOlZ+nbG8GOBkc4O4wd3eoeb/v/m+yuc+u66a4W4j1xpaNq3fq2C+d89IUjeDlHCARaDATNqpShy8ESVsl7oXGFefzBgGqvbX/srn7rqkL+44DpwobVNkqkouy8ol7OBRSZxVpQF
+ BSMqU63h
+ sDGk6up+9n5lzG+6k2qxsNgLXal5iKQeOOpqJ6+ZDWAY0woQrcfrMTOYKOpk7qlcIdp89HQdaHD70FF6BDbzJmkUqR5X5ufmkUskYojgVcK9VsA/DZE+cdLzrcpRxntcqC+gDlUDHw9Tw/D2dzObsB9a4Ef4PZQDAC+8y+mNoRBS/Tp3OT96Br+Wo4z45Ah83m5CjgewAjzguL4XsIa23Un0NFNT5ioLC0gWjkL7YSqxTlUc7lEVD8T9cDYHeLNo3Wii2y/URQu1yp1FXY4hI5tvkOhLZHq0D/OL7DLILiKpiTRfwrrl80VemQM/S/W6vSmYx/T5xd4wSNaVu4SwDfMngsuCtMhSkPoEhXYQFJt0j1wiuhAPUJFeIsuzj4x0vVQJYy1FnJzkNakHOWVSiCEroITzcSUVRgyMpANCR+ZQYtawiPisaaSkXnNuiysdr5wLY+VUwwQ4b7Qz24etXhlu3RK6O3w4/3zlgTY9Iba6DY24TAMxSkSwDjei1Tvw/OS3MVSyGV8iw5ekzAKu3hqLZicH7+dJ+aEvxbtApKukfvCOa6u9CZPKIViGYh23CdAVzQc3dDhZJytH077CmF/vwsMq82AEHNpjE6avCohKVqtsZZ/bwulLZxJmRlWpu8SVfES5vfaN6tSjhZxPqWPxoXr6MhKz7GE3ZCNcTMZQWTFBonjg2Y64vwp6jzgdgowf5B+Sc+f52yeSiqLNiHlJOdPgVQqNR6i88B10691aY8WqjjstBrhejpbOs+vrqBajEW8/5BUPkCnnrGIpEvGSmy64g8zUTM2aKdAJBr2JD7ki2hBYAq9rOilS/HSEweo+H
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,85 +107,60 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm: kswapd_try_clear_hopeless() ignores priority 0 and
-  force_deactivate
+- [Low] mm: free_one_page() bypasses hopeless reset, breaking
+  CONFIG_SMP=3Dn and non-PCP frees
 --
 
-commit 8b673a79d4af27fdc5eab6702a0bca51db211b7b
+commit d8d96b454067b985306ab9a891b102e9e284321d
 Author: David Stevens <stevensd@google.com>
 
-mm/vmscan: reset kswapd hopeless in root reclaim
+mm/page_alloc: always clear kswapd hopeless when above wmark
 
-This commit relaxes kswapd_try_clear_hopeless() to reset
-pgdat->kswapd_failures on unbalanced nodes whenever root reclaim makes
-progress without breaching memory.low or running proactively.
+This commit removes the num_node_state(N_MEMORY) > 1 guard in
+free_frozen_page_commit() so that kswapd hopeless state is also cleared
+on single-node systems when freeing pages brings a zone above the high
+watermark.
 
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index b3c2c9203793e..23621f8bd14a8 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-
-[ ... ]
-
-> @@ -8155,7 +8156,8 @@ static void kswapd_try_clear_hopeless(struct pglist=
-_data *pgdat,
->  	if (likely(!atomic_read(&pgdat->kswapd_failures)))
->  		return;
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index aa1ed599c7c6b..f4f6658d4e67a 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+> @@ -2938,14 +2938,11 @@ static bool free_frozen_page_commit(struct zone *=
+zone,
+>  		clear_bit(ZONE_BELOW_HIGH, &zone->flags);
 > =20
-> -	if (pgdat_balanced(pgdat, sc->order, sc->reclaim_idx))
-> +	if ((root_reclaim(sc) && !sc->memcg_low_reclaim && !sc->proactive) ||
-> +	    pgdat_balanced(pgdat, sc->order, sc->reclaim_idx))
->  		kswapd_clear_hopeless(pgdat, current_is_kswapd() ?
->  			KSWAPD_CLEAR_HOPELESS_KSWAPD : KSWAPD_CLEAR_HOPELESS_DIRECT);
->  }
+>  		/*
+> -		 * Assume that memory pressure on this node is gone and may be
+> -		 * in a reclaimable state. If a memory fallback node exists,
+> -		 * direct reclaim may not have been triggered, causing a
+> -		 * 'hopeless node' to stay in that state for a while.  Let
+> -		 * kswapd work again by resetting kswapd_failures.
+> +		 * Assume that memory pressure is gone and this node may be in
+> +		 * a reclaimable state. Let kswapd start the next time we fall
+> +		 * below the low wmark by resetting kswapd_failures.
+>  		 */
+> -		if (kswapd_test_hopeless(pgdat) &&
+> -		    num_node_state(N_MEMORY) > 1)
+> +		if (kswapd_test_hopeless(pgdat))
+>  			kswapd_clear_hopeless(pgdat, KSWAPD_CLEAR_HOPELESS_PCP);
+>  	}
+>  	return ret;
 
-[Severity: Medium]
-Can global direct reclaim still reset pgdat->kswapd_failures on an
-unbalanced node when it only made progress via escalations that kswapd
-never performs, namely sc->priority =3D=3D 0 or sc->force_deactivate?
+[Severity: Low]
+Can freeing memory above the high watermark still fail to clear kswapd
+hopeless state when pages go through free_one_page()?
 
-balance_pgdat() stops at sc.priority >=3D 1, whereas do_try_to_free_pages()
-reaches sc->priority =3D=3D 0 with root_reclaim(sc), !sc->memcg_low_reclaim,
-and !sc->proactive still true.  At priority 0, get_scan_count() overrides
-sc->file_is_tiny:
+On CONFIG_SMP=3Dn, pcp_spin_trylock() always returns NULL, so
+__free_frozen_pages() and free_unref_folios() fall back to free_one_page()
+and never reach free_frozen_page_commit().  On SMP, !pcp_allowed_order()
+frees also go directly to free_one_page().
 
-mm/vmscan.c:get_scan_count() {
-    ...
-	if (!sc->priority && swappiness) {
-		scan_balance =3D SCAN_EQUAL;
-		goto out;
-	}
-
-	/*
-	 * If the system is almost out of file pages, force-scan anon.
-	 */
-	if (sc->file_is_tiny) {
-		scan_balance =3D SCAN_ANON;
-		goto out;
-	}
-    ...
-}
-
-On a classic-LRU node with swap enabled, if protected cgroups hold
-inactive anon pages while unprotected cgroups hold only file cache,
-prepare_scan_control() sets sc->file_is_tiny when file + free <=3D
-total_high_wmark.  kswapd then scans only anon and goes hopeless.
-
-Direct reclaim then reaches priority 0, reclaims unprotected file pages,
-and resets pgdat->kswapd_failures while sc->file_is_tiny remains set and
-the node stays unbalanced.  The next allocation wakes kswapd again for
-another 16 futile balance_pgdat() cycles.
-
-Similarly, do_try_to_free_pages() retries with sc->force_deactivate set
-before setting sc->memcg_low_reclaim, which balance_pgdat() never does,
-so a force-deactivation pass that leaves no reclaimable inactive pages
-can also wake kswapd into futile scans.
-
-Gating the root_reclaim(sc) reset on sc->priority > 0 and
-!sc->force_deactivate would match what balance_pgdat() can actually
-reclaim.
+Because free_one_page() never clears ZONE_BELOW_HIGH or calls
+kswapd_clear_hopeless(), kswapd remains disabled on CONFIG_SMP=3Dn (and on
+SMP until a pcp bulk drain occurs) until free pages fall to the min
+watermark and direct reclaim succeeds.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-fix-kswapd=
--v2-0-0e72f8810727@google.com?part=3D3
+-v2-0-0e72f8810727@google.com?part=3D4
 
