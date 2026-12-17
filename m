@@ -1,90 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9FF84606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 04:06:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BBD4D606A322
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 04:06:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePmyRODV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHWKRFFD
 Received: by kanga.kvack.org (Postfix)
-	id A671C6B05B2; Wed, 16 Dec 2026 23:06:17 -0500 (EST)
+	id BC6DF6B05B4; Wed, 16 Dec 2026 23:06:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9F0396B05B3; Wed, 16 Dec 2026 23:06:17 -0500 (EST)
+	id B77D36B05B5; Wed, 16 Dec 2026 23:06:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8DECE6B05B4; Wed, 16 Dec 2026 23:06:17 -0500 (EST)
+	id A8DDA6B05B6; Wed, 16 Dec 2026 23:06:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 6276C6B05B2
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 23:06:17 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id A53FA1A0197
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:06:16 +0000 (UTC)
-X-FDA: 85552137552.07.2E7967D
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 0E1D9C0002
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:06:14 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ePmyRODV;
-	spf=pass (imf10.hostedemail.com: domain of kees@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=kees@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 8090F6B05B4
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 23:06:48 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 156421A01CD
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:06:48 +0000 (UTC)
+X-FDA: 85552138896.04.0F3EDAA
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 72809100004
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:06:46 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IHWKRFFD;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of kees@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kees@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797480375;
-	b=PG6th5pc/wTEV4FrVhiQgo6zkzdyuu7AamN7dbYmoabBoZltuvjFopA3xgi4ZVTWLXU1+I
-	l4Sjv2PMfC2QAuB+zo+CbNXr3FPou6opFhJURhmkCKAzb2WRsiVPAMKTzDXQKRnRYhnL0p
-	UI47sV4SCkNsBNy73AXE0C/VxJGx168=
+	t=1797480406;
+	b=57cpDKWYaLBJxc5430flxwBzBXc+w3S5/HIlV73iyVLnCbV5GRgPQZqLFckm1u9WucW4ZY
+	rk/nqH7PTNASu8vIeL1yBGM5Omxgr467KVW78AJtxylGG/+4LVSLK0vQec84eWmKD47DwF
+	eVmxBOnrMo3z9dvrZsHmgvRIZfTlS3w=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797480375;
+	s=arc-20220608; t=1797480406;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=wZA2PNTUESPC4806JNHbAf1XPu58UIUaiuVMCXGG1vA=;
-	b=MzMTN6AuxOLbDEfuRsQpQEffQc1QV0vRhehIInqL5RmU0EQkn/c/7VjjNR95Me9bMErOlX
-	rQLjblS34wDlrfKZhmNRuMDAg7eREYYMiOtvUlw0puQ2POwHoWkctgprGZrHFqYkxtI+Uf
-	a5NJBx9Wcp5F/Ny4e6xbJEp//0xWYlo=
+	bh=IYp9WyPhUBjm+AlwVp+BwNDK3CmX+HZpgCJuYQI4HZI=;
+	b=e/MM3NWXZ1/wDs+cURXHV0z9gjFJiuKNW6o5zFbzJwywP+G69sc/ERlQdkzx8kVx9eNEqS
+	wAPKmkWg6mhOFpgFy3yfAQDfZMKF7+ZuuLKIKpJa1+UFqmggc36+ml6vBPl85vtwbcaOv7
+	86RMYH+36dBCpxPoPfxjVlNUwi4HdmM=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ePmyRODV;
-	spf=pass (imf10.hostedemail.com: domain of kees@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=kees@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IHWKRFFD;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of kees@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kees@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D1093447BB;
-	Thu, 17 Dec 2026 04:06:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B47071F00936;
-	Thu, 17 Dec 2026 04:06:13 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id CC073601F6;
+	Thu, 17 Dec 2026 04:06:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 843561F00936;
+	Thu, 17 Dec 2026 04:06:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797480373;
-	bh=wZA2PNTUESPC4806JNHbAf1XPu58UIUaiuVMCXGG1vA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ePmyRODV1iBToUezqe2sEQ3MDLTRX+ymY0AOO0R+OqGS31Llpif2yN8XvtYv8CkmL
-	 YTNb+NZVGYNUHGvN9KqweKmNGJu+mru8/l+l2w/bUUxkKT1mdLC8EAhAdGhnkH3h15
-	 /NvUrBCjtT0VCVXr7ICHvIVYMvokmQNv+Ll3lmn7HNukDuWr7j+12q02bNxgx4ktcl
-	 M9hA7KqlJLVPEYFvt43V8+UMJxAAJpxu8v0vRdkFkZMpDrS3YmL+9+TPioYZuZyPXd
-	 9zsb6MOiaj699/zkOEjvSPe0rsnf7ThKyjAwaDw1etsCUD8/he2zBNpjAlRv3ba5fh
-	 3TLIcgHEXavtw==
-Date: Wed, 16 Dec 2026 20:06:13 -0800
+	s=k20260515; t=1797480405;
+	bh=IYp9WyPhUBjm+AlwVp+BwNDK3CmX+HZpgCJuYQI4HZI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=IHWKRFFDs2Qubj9pbuew+u1eEWrLVQbH5DDsFd6B+Xv+d+HXvnuKVjBgBUMIGsRkR
+	 +k7O6g+pDnYaa65uHHOlK0xd0Qjx1/0AM2ExpVprD5V1j4wqp49Uii6c+zkMqJxaIf
+	 waygv04c54yNKuMfYP01LZcDTN+Houvtp0DLodhSN8CRtFBT8St1+JeZSBr0oH2Vu9
+	 XKqi8Y+oau7ShYslL+w0fNrlT3BxnOiDpsTCLJB7aerMMTdfYMVmrJqGHNGqCk7AJ6
+	 sHjgAIhCzm+RYhEJgtjn0TN0FCkuwXxJy4KBqhbPaq2A5mSgGEw+AoB66Sy/O9LWr0
+	 S+dxriEsd1GGw==
 From: Kees Cook <kees@kernel.org>
 To: Josef Bacik <josef@toxicpanda.com>
-Cc: linux-mm@kvack.org, linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH 0/2] binfmt_elf: don't ignore a failed unmap while
- loading an image
-Message-ID: <20261217040609.30c1ce-kees@kernel.org>
+Cc: Kees Cook <kees@kernel.org>,
+	linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org
+Subject: Re: [PATCH 0/2] binfmt_elf: don't ignore a failed unmap while loading an image
+Date: Wed, 16 Dec 2026 20:06:36 -0800
+Message-ID: <179748039510.56421.2479121047935768436.b4-ty@kernel.org>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261030-b4-binfmt-elf-trim-v1-0-dbd8683bccf9@toxicpanda.com>
 References: <20261030-b4-binfmt-elf-trim-v1-0-dbd8683bccf9@toxicpanda.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261030-b4-binfmt-elf-trim-v1-0-dbd8683bccf9@toxicpanda.com>
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 0E1D9C0002
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 72809100004
+X-Stat-Signature: ztcb7najku3415z1fz35jj87rr8sew6c
 X-Rspam-User:
-X-Stat-Signature: o5xbu61j1uyasxxa41u9sxmjatx5msdj
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797480374-744670
-X-HE-Meta: U2FsdGVkX1+ov/XNzyMxrwNuUjFqJ4na2QCJJSQtfPCr5bFeqXRXDpNadm7hIW+iY+L0XpDqdnv6Njk1A5od5HfD79UjC5U7/jpi/zBWlLa+o/puVP5sYrvPk8fegNu3wts1CAcaO/gOjnxRDja9ov4LDh/txiHADfs66vcm42ZrCybLjlePdq5fpkAIsxBQvsOI8xNpRq5NMu4fWsJwUoStHLuIp7np6jP3Yl9GJMgixtipDT1RCCpoRXAPkdar5Nrof1HmfCIpBHrZo1KSF7hsU1WiuLliAmaOdPF9h3nIwrrgcDgetHR7Goe+phSJQvZGoiE+uZFat47CYAmNe2KYThFPFycD2GcwwYeQJQ/zfmmAaO+heU4DxRdif4QnSyKUpdPm1lTfIo369nMXi7PUbwjh8wLwHUXivlzWHb+Bxm5noSLBqOkdg7JpVewrq7tmBrS5vQD4XaDq8CFuS5bYhjHlTqLGfOvzH+BeLhPvkXBLDAsTS6UdxEyMZNhGKAmI3KAJZXrhroNaHHPEC5PMu1AJPF0j/yB7/6mNlHYuwBV2f7ZO87U31gb39XomRBYfDD9cBz/CKjO2C1lM6WFTXa2DM4gyCsTBtMAC+DD7OTZ2RT0IOqUOVvR0jtOhTNIBBIC4xy2LdEZiGirPfeyVjQVR8gFw9CGErMImWkvxAbB4KwwUPSQWl7FFSc3NeWCDrviVuu1yzrcxuKtrx6KNzTVjR15NlMgy3Z/Qy2tzKEh3Miry9SWoNuttES0q0NPUFQ9Q/mfkBquvBrw7qy26ClXl+teAASi1drTL/9ig9jCOBvoz82W8TxWM6Ps/mnnOrZZSnNmngpkO/iSdQMZkuJOVidXrUfPkgC8xEZ1IFRYVe6JtUPVUZmodpFEpiGK9qE45SsfiM6BvBa2Kd+sHCH0HnvcOvi7KgaZpQEQwERh58ieeSR/h+7lW2PY9yf+vuGuTqqZ+KvFAXCw
- 2XQ/Vd+2
- YwSixytTFFqYFYe+QxYsnIz6RdJT7z3kGap//9iJMt9P5UhhdFCFKPlLKJxy+aT2EWzcWfit0GCXVMfD4Qbd6Sapt+UQ1n7K2BsERhU2OBcaX4lZK91HdXm0e7zz780BhjqQ4NYPFiHvEAncg3dPxtOCKpkVf++co83ftGvwxjJeIwsunIYUItG6ItpokIml8C4tso6EivTx9OLWGdXyVk61KX5NPK73U/t+roiZ/Lgaxda3nCH1bJiqbeSE4dd14KiTPxWSfLaf3UOXBGWLaQJ8cy+xvaLRYpF7jYQoEYPBo2w2bJcWTzJa7E36qu4/HmWjH9dWptAlhEkOXpPhZpxCFetRhMkSpx/9nBlEWoAfmXxuxcVw31TxTiwtJDIeElbcpIm/CAUtFoQ5fvcGAxjFjCLZz7iu9VjXV6hZEyL6TKoFlJwM6IipsqI2ob8UvOMPK0111MTF5qdampblezCvALOPaqs73OyxwFDW06No00URvvcbo4VtTKuArIVv27/kGw5dE6QqKZAEzEptJmuYDYg==
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797480406-610891
+X-HE-Meta: U2FsdGVkX1/kA3rF8ZVj3MouAxiptAbDwek7oSLEs1VzlogTBvkAFaTkyO4/3Ygu63IqECRRsqLFtTqtbsc/N9aaGaDX/sNRNYU6QMhfzR6tcN729OmSm8JsgD6ClUQ1kKy5rmI8BRfm9BQ6gzAxPnIN9gHSW73asRiySKO1IKkQtSlok4nOofchuTpX4jNda99GX6lzFsAcGG9Bdfll8Sp2KvS5U4/piiiU3KAfrQQ3JtF2cKUuM6+89zN9uiZU9G1SBSXgyJMICXNKGqQSOKTwLBX8Sh2lK/V2G3HKcZZcxb/HhNjUFP8DzZjldTeRZpz4IxFtROFh22e4qnqmGy4sRAg2EXLJDIcnZis0vVjKlVTxKnHQGE8E+OyL0eILlx+xAoOlD12P1mVpn0elj6bspGSOQp9Ewiowr8SNmTpR1yM69PWjBZBw635Ht09ViefUSiSwDQuh0+DXfi16ZUsbc1bRE9SivLg3tWEM0MCQF8ndFA4kqHiw6tY/5fvC56B1ddIRy5m9DvuedEb547E8cLF4ZXlyVfL0h/WRmFLT/RATcYlcDdFy9oNxQPOpQeqnN8/jJdGsoKLB05aRO3Nsfbu0QX2pPxXeJKPOJVWLuv1BraTwX8rwWZzK09OJ3/c3nF55dJ0GIDgACph4bqHQoTIfxDpwKAA+c75dqDc7khJaGBoPM0T40iJhkXnvaqIhHIHcK1VB4xqszPCKIYP8BDCL6sImTNHwrSR8BAnA4SMyl4/D8awz3cT3SIyjcCxttux+Txal8IkgFtwQkMGuLUfU22MV0HehKavUXY9GulFiGmsGIM11tcUogyLwpWeSm8qnN/KaHBgI3EN3w92VonYX5zuPpTq9BP3GpWFkWkjb+r6c5d0UfI+jRmElm2KmWj2owXi/5sXk9dboIgF4SAX/9c3OJTKRtHvIIaLflKgKWQoUq5faXjPIkPpkeeCyl1q19Th1EL/E2TA
+ FVfOvXBh
+ yBlNTM6qt3ftoRhgpbeebCj6y9fUpkZS0wbOEfzZstpUEmOuIBSdt8XcwlkwlBsgiQd5BVltLmmRQTbPFrzGLbgkxsItaSnct/XUiE73/OvzpeZLEBLdCexKT1XN+g20b8w8wfrfv+U7SyRiHPCdkOMa47tCA1A18lvQXmoNXOtydRcAgtL5zwicXpLlKLCbx5U5czdY11M8ClsCsiNuXgH05cFNZ454sE5TWlGZeQtD7gKOsd/zMg2vgLFpCQgmZUtd/vrqCACsuJEMT2Cwj8BwK5GlOzYQPKQe1qOOr2jCQP6yy+NmRErEDjSrii9GaRHn9Z03qb4gvlfV6df1NTmAIbwFpeIP5BzznH+VdvI7jpbgTadFcRGzWqBczYDSHijuwI48bsD4vIA0PjdBmvWmuauAC0LKm1e7IrkC3NR4chlMiYUn0t+NYIO9LSCUXee3sV1IU3Qr2nGn0f1d8Sz71RsqMfoRtB5+HINdmqhF20A2573cCT0y/HRo5HAACGu4AyNlXcCLocBs=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -93,20 +96,29 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Oct 30, 2026 at 02:46:03PM +0000, Josef Bacik wrote:
-> I tested the first one with a loop that fails each allocation inside
-> execve() in turn and compares the layout of the new image.  Thanks,
+On Fri, 30 Oct 2026 14:46:03 +0000, Josef Bacik wrote:
+> I went through everybody who ignores the return value of the munmap
+> family to see who can't cope with a VMA split failing, and the ELF
+> loader is the one that stood out.  elf_map() maps the whole image and
+> trims it down to the first segment, and if the trim fails we carry on
+> and run the image with its holes filled in.
+> 
+> The second patch is the same thing for the mapping we use to probe for
+> an aligned address for a static PIE.  That one doesn't need a split, I
+> only found it by reading.
+> 
+> [...]
 
-Thanks, and sorry for the delay! I did the same with fail-nth on v7.4-rc2:
-a static PIE with 2 MiB aligned segments came up with parts of the image
-mapped outside its segments 3 times in 3000 execs, and never with your
-patches, where those execs are correctly killed instead.
+Applied to for-next/execve, thanks!
 
-I'll add a Fixes tag for 3545deff0ec7a ("binfmt_elf: Honor PT_LOAD
-alignment for static PIE") to the second patch, and Cc stable on both.
+[1/2] binfmt_elf: fail the exec if the image can't be trimmed
+      https://git.kernel.org/kees/c/f76267cec9ff
+[2/2] binfmt_elf: don't leave the alignment probe mapped
+      https://git.kernel.org/kees/c/ea226bded98f
 
--Kees
+Take care,
 
 -- 
 Kees Cook
+
 
