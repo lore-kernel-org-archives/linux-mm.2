@@ -1,99 +1,154 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 81332606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 18:40:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 04644606A680
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 18:47:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEJv1O4+
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kwm0fBPy
 Received: by kanga.kvack.org (Postfix)
-	id EB6BD6B05EF; Thu, 17 Dec 2026 13:40:56 -0500 (EST)
+	id E50C16B05F8; Thu, 17 Dec 2026 13:47:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E672E6B05F6; Thu, 17 Dec 2026 13:40:56 -0500 (EST)
+	id E27E86B05F9; Thu, 17 Dec 2026 13:47:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D56876B05F7; Thu, 17 Dec 2026 13:40:56 -0500 (EST)
+	id D3CF16B05FA; Thu, 17 Dec 2026 13:47:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 669F96B05EF
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:40:56 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 8AB4914041A
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:40:55 +0000 (UTC)
-X-FDA: 85554341670.16.228CBD3
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 8B9C4180012
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:40:53 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nEJv1O4+;
-	spf=pass (imf24.hostedemail.com: domain of helgaas@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=helgaas@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797532853;
-	b=5Qgsbhr1W55sr5CTTkq5LoUd/bGtGmtiHAKHq6tMJedPOtCq2lz2wSCuPQYowAxxcmxQg9
-	1RKdfv5RoquJcsCk63wIsBtoQLsYhwWaLZ1E16Qi9i9iBe8qjIpUXaoHv84tzRVfvZij57
-	Q3mmlASgvnRpJ9v8A1/d/Qg/xVxu7+g=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797532853;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 6EA266B05F8
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:47:47 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 126701A03E7
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:47:47 +0000 (UTC)
+X-FDA: 85554358974.15.BB077CC
+Received: from mail-vk1-f180.google.com (mail-vk1-f180.google.com [209.85.221.180])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 16196140013
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:47:44 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=kwm0fBPy;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf09.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.221.180 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797533265;
+	b=gxA68MecwlTEkOxefflCh+qqpnBdq8qsMk34/CIiEp2vGVVMlj35A6HTN01+PPBjyJyPTr
+	ZzRDrvduHavJFK7r9nlfipbpGw9QfJKcw5kyjPzwXExsa3RJyl5iVt9er8yVsjtyKWvYG0
+	APVEkvgMVEsfPWzq47StTYFE8OowUyo=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797533265;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:dkim-signature;
-	bh=h+OerIDjiJ0YXIJX/nlxAwEojUFY/TBBNmQWR+sfTBs=;
-	b=NFoMXHAvySv3J1CcR8RtQWYgCqyASw7JrSQ9gyVWAFuw+o0PnXxcgpxqEI28+yE57jQtUb
-	A/8mMkGV6YJqsB/e0ohhEZZ/QYDX6qgkSYDKslKQj9CuozyL5gV4pcZyxMr4sBaugXi+ov
-	8OWCfPViLZNMd/G+nBkjU7N+/oRBBkQ=
-ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nEJv1O4+;
-	spf=pass (imf24.hostedemail.com: domain of helgaas@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=helgaas@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BCD424073B;
-	Thu, 17 Dec 2026 18:40:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 753A81F000D9;
-	Thu, 17 Dec 2026 18:40:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797532822;
-	bh=h+OerIDjiJ0YXIJX/nlxAwEojUFY/TBBNmQWR+sfTBs=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=nEJv1O4+mUhCgy0So6VTWISnmwDGK/al7wASfIZRH8al/qvj3bho9F2v91PDZU2QN
-	 3IOlZmT/nSw98nMoKtmOT+46eFK6ky5nb9zpnvUlljuEQ+vBNUma/+0NGOeYIHsBby
-	 rAC1qtEbSHxhISwr7Soa/J34Pj9GHAbNKd1wGpRy08XM743Ot4jcEVKre7HxKFI6JA
-	 oZCrwb3HeKcquovyNEMiS19XA+QmJoa9MJotyNM6QjuOUiO2X64FhYuWXODkfSjCKk
-	 I/M1EZZpY1pocmCHJd0pRiZre37+IelZr2tzBFuzRUy9AP+FqoJYWg+vLnTKxDAltD
-	 IK93CXbdty5Ng==
-Date: Thu, 17 Dec 2026 12:40:21 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Stuart Summers <stuart.summers@intel.com>
-Cc: intel-xe@lists.freedesktop.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, linux-block@vger.kernel.org,
-	linux-mm@kvack.org, thomas.hellstrom@linux.intel.com,
-	rodrigo.vivi@intel.com, alan.previn.teres.alexis@intel.com,
-	fei.yang@intel.com, anoop.c.vijay@intel.com, riana.tauro@intel.com,
-	matthew.d.roper@intel.com, matthew.brost@intel.com,
-	Leon Romanovsky <leonro@nvidia.com>,
-	Logan Gunthorpe <logang@deltatee.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Lukas Wunner <lukas@wunner.de>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>
-Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
- DMA mask
-Message-ID: <20261217184021.GA2764435@bhelgaas>
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=kYh184frc1uylrWctKAyOGsmGaau+CK4u6S/ATHN9Pg=;
+	b=rMSKB3PqzLkFtl+Rrn/qfXT5LunG3nFy82KmkZmnCmMqf0txAAeu5VE8zrVEFRlsB6VWL+
+	2bhNBfcpbsXiqXCR8bn5cax369XXc2XpEBdx//M+uUJwr4kCNvKbb7EkHQtbZTj07VAqRV
+	9CihLc9CNAm/5PTRoIXbfExBb+PHZc4=
+ARC-Authentication-Results: i=2;
+	imf09.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=kwm0fBPy;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf09.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.221.180 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-vk1-f180.google.com with SMTP id 71dfb90a1353d-5f03f54a003so695001e0c.1
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:47:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797533264; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bfjYSjhYFaWlFvIcW4Jf5UqgdYEqwT/DJuNhluACDQyO/UBcqZKc27gcLfBwKGxZI8
+         BSr8nvVlnTQF6hFR1g72rNoGtsR/DIc8JviZ0zs7bqCpjF9vK7QIZ+Ao3+wyTkjfGI/F
+         NjlxoKnJTBpsbdukVO5dRIfsSP1bOcbUpq+ZknylvsuHB2Gbkyl6yeSQ3rGYdfpWWhU3
+         t8/5hA9TXg58PGryfE2Gs73ra4vyBfN34efl6oVMK/N8WSOdZHPQdrvx+MDavrvPhQnZ
+         CLDM0cMQCgS8FPs1xEhWes6VIoHmXg4NyhWfElhz3VpHh20uLRjRW7ssBh2RoN77Qjwm
+         czwg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=kYh184frc1uylrWctKAyOGsmGaau+CK4u6S/ATHN9Pg=;
+        fh=0AHtZSO1T04IJv5ku4ritrwmZeM6Funwj5rN6Yt9VpM=;
+        b=nX/oHZIRshjD5iY778KRbp3qU+SSfZ7iYhV8Jl0Gb8UHJt9b2tkELcysvFuT3Ah9uP
+         huoE5srqVoRgTB+LPB89tIN4zXWOgMwLuzWnnPiy/XG6SisaL15nrs7TV2LosXExC31k
+         8SLmCmk3I1ID79u7B2GOKSnztmZSuu8iEXGHxUKzmDzuuj4F55tU5sMNtGIJ4r47Q0dV
+         eCuoJfj/pJEzJH73mj2guBR+c11gPOQLvb/BEsNHN8mnDmtVg9gmkDXqKMzyr7ZO181z
+         XZ6gEg2t8CcmDDEk7bIoUNVtEPjcO2xGI13ZsvdI4K24DyvzM6/eZ03vYrE3rkGHqaBr
+         PU6A==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797533264; x=1798138064; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kYh184frc1uylrWctKAyOGsmGaau+CK4u6S/ATHN9Pg=;
+        b=kwm0fBPypY9qAjuqFs6LtZ5gdMD4MBxKcD3PjEcYIt0K9bVlteqD6IoQuXBgBFuU6R
+         M8yTGCTqQvl1BHdZeQQX2nC4ANBJVJkwGzIcuKzbPhOJgzkLAiI6T0IyiSQiDplP+xeZ
+         nL3D1Sfq4j5RISSNlJOWxe7eCLoV3bWbTcxkUKsKdlXt40+cTMkLoH9GNSIxrqe5w3+C
+         P9D7c3rVezrOQvIbNfo6ns01RQLjng5xEtbkvw4reiuiwSEA5UCgFSeKF3SaOCRg5RYt
+         ZipWyKjZ14BmCCSHRb6k43CGsUpNUYb9cSOATOCT/vEqMZAS+vu7cuF28Qa+XImrrB4o
+         k65w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797533264; x=1798138064;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kYh184frc1uylrWctKAyOGsmGaau+CK4u6S/ATHN9Pg=;
+        b=2RVC/iKr/2jWCNq1JAyEtNYNr+thlPukbHTc6cgySNAuCwmlAKV8D/HBnhniqS3CvL
+         U/L+ss2F/ifdaznn2AxClClIYU1ieKkLDF8iCYPb01T+YGcEuDTZqnNc7uDNkM9giKmw
+         7RSHCdiSEzg+JR/ztDlfRA+8pl6+2z1QjZn/yf2PCXq25lNG0e9TNlGl7/z9VJRRj+R/
+         a/mWeoIJJNd8W3Lf0MPxb+8CUXuIIYsEJbMlCbXjfQ2OB0qpYoPHY68pMV7MIEdOBgrP
+         UyICt6tdrtFzRBgDFn3D332yBn01nyuJ140kMLxoZnViSx6N2ciGD6bZG7U1KNkkhKBO
+         9+Bg==
+X-Forwarded-Encrypted: i=1; AL+hErHtfIEQ8JB1lwtVYd8dc+T0R9sWbX4/xVIX9UMpBBKvC1xqA0DQnAgkEm2jyuBgPp4LxJX1MW81Lw==@kvack.org
+X-Gm-Message-State: AB4q+uFs58FVd+LGRY1fnXq6CW+JL3Qz4/jq7EHU7n4kTR3Z4kny90it
+	dF5g2/Q1aN/ePTW5RkrR1fZsxzPVt9fAlCklG0+RF6DNqk5fGo1bbL33s/MgVjEFPvvG1d3ixdS
+	/RiqkKSZJppkOPYN5nYe7smxGbUx5oc8=
+X-Gm-Gg: AZFdTZcr5GB6Lge2zDBsdIN/Omvb1ih+uGNssnaFchcy5TrusjEvtSo3JKdnczx9IFy
+	89zrJYNR40TogjSDpqj3EBss0fTfCuICg/zt9yM3vf5m35mZpSGNQs0tz6ge2PmwyvGQWQPwNws
+	0RV35lkcJCSSxcH1+MOsxveoXc66u3OpeIiCRDgUapthhgH0MlLum6v9HcTIh7WV7rD80GtWljs
+	zM0h0jLXCjbRH309y7AVRUtaZT4EVfjCaHQ99enwQh1sQ9IOoaxmkFEWYxc4fU9je2iRDSWZPvX
+	4tytBT95DiBnqHVeELjCVWd1pNHXaLQGBtNcfhfs29cTDqqFAAg8XmyQI9g37WwaiR9pFLuu0nD
+	JoUwKo29SKF9whg2Nm7VsM7ebbG31hAH6ECfv4OIXjryOexAhmWYTAZ2jJMaBm3X4V9EvZoMTZI
+	vplpFwjF4n11gUHpU0
+X-Received: by 2002:a05:6122:3303:b0:5f0:d45:46c with SMTP id
+ 71dfb90a1353d-5f1bfcd33camr1645017e0c.15.1797533264183; Thu, 17 Dec 2026
+ 10:47:44 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216215837.89235-8-stuart.summers@intel.com>
-X-Stat-Signature: 938j395q85e9uik1iqfuore5bw6rphs1
+References: <20261211-mempolicy-fixes-v1-0-25d5529aa0d6@gourry.net>
+ <20261211-mempolicy-fixes-v1-5-25d5529aa0d6@gourry.net> <20261217124932.500509-14-joshua.hahnjy@gmail.com>
+ <179752627825.2329398.1424373411132672183.b4-reply@b4>
+In-Reply-To: <179752627825.2329398.1424373411132672183.b4-reply@b4>
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+Date: Fri, 18 Dec 2026 03:47:33 +0900
+X-Gm-Features: Aa3M54qGgHw57EOKSzmBzlYCi5zQRD67XlXHLIVrQinXTiGQMdWMEnQvSpdXb4c
+Message-ID: <CAN+CAwNKUPC3XoWc995veExP9Y1diG+k5xrXvj4zzdvZkdJF7A@mail.gmail.com>
+Subject: Re: [PATCH 5/6] mm/memory-tiers: mark the access-time mode read
+To: "Gregory Price (Meta)" <gourry@gourry.net>
+Cc: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, Rakie Kim <rakie.kim@sk.com>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Arnd Bergmann <arnd@arndb.de>, Feng Tang <feng.79.tang@gmail.com>, Michal Hocko <mhocko@suse.com>, 
+	Wei Xu <weixugc@google.com>, "Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>, 
+	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 16196140013
 X-Rspam-User:
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 8B9C4180012
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797532853-243092
-X-HE-Meta: U2FsdGVkX19gxmFld4SCp7nGIz97sq0J72y2qlMuiByIztJKjfca74yXXxv7u76XXwjv2Hi1qzhz5+D/J6NXwN0uAMV3CsdcBnqtAvgPCZgupJE/Zc4F1k5obFR+/70/EKIc/yCvL0TBxwwgQcLYs7fXJ3bk3gvCMpfK6XqVz6nu5pKgbvNWO9/ihr6TP+Fyv9XnweCtK58ZfaK8Ob0Znw1sEVwDrh8oeLRuDUxOyVE7+BqsB7rARjOFoigRQRZY1bJMnTQ4ci1ao+OrIIimqGypOVo8vyVU6IWVm2ZlDYg4EmrpF8KqorSaWE/gu74+yV9l+66Iq7TOP1uJ3bELSwfP31U6AD9ixg6mFP1tJ/dhrVISVe3H0U8Ez8opkwaxM9YkfUES7UInzm+72Z0QMyLpLhIXepgOEjBLBpFLrVHbuP4eENpM/S+cUgGz28uI9HmC0HnGvsf3b0oUoLpNIXIvWrRzYgGG52C7qlbRLfnSXyESgakDwoFFQnBx3jqT2f8pONMZ01w81fSVm+bhjo8XUUTpVFU29NMKlzkT/D4yj0gY4nA/NtnO/2prfXe3O/ScziMKui+N8C31YqBPyPhcQbIMMDzBBqFz8A510p1b2BMkF2DeZuFpinEYPb/WzoJwiFUIYRdhhjmdMsPOOP5ZsYaptzAQpN+LMo9km82V9K6l/Nv+8XkVZMGSXoclOUOwhkOfj3+y50rn5ZLjT5I9ddJdMXjWyjWdHt4NwadACitQMaOmOXbt5oR+wnQWWZkOP11rCR/1OGy46+8WxMcDMD5HgLdQPThOS6qHXccygDLG7GYgln/eQ5gOAIY5++PgDonqqgZeeI85mA3OdfKhOzuDlKXd0cGvmH6Jyygb0T3+cN4LBy8HnLauXNLSy2NFJ3qyvANnHleWn3CTL3KsQOf0gWNQY3fmxiZyM0FiG+Q/OXzkkqWuhbkOWJazj60cQiiYXpBhJ6cFMi1
- UtxppaoZ
- Q7reCThjHoC6Mz2SfpXB/0XB9tn9F8S0RmaBOFR1UXuJNe8xhiyWSCq/hKezuKiAPFL2VYzFubt8JLTuR/6y5VKgPO6u8E3glsYFH8teb+ITeB4wihtnbzt2yHyvIjV1ZKAoLnGlW0d5WN0eOf2wPnWgtm/qMK/3H9tQY6rZH6KSuQVZX2EhAzu2xX4dfyghANM2Gsk0BHl27FBFx97pib+oH+01AIKBSlmhDyT0P9yrOw48dKXM9HrMKtMpS1tBoJwMxsgybz//2bAiTgpVt/3OoS7Mz+PpSpiRaqpw+Z9jITaJ5JLGbi9e33CvAHekrcbpAyYy2ZtQfaBFhbimH751FD1IwbuBsj18sSXnuYedX4pOICWNjG7YaZYaXx3+2X1A6EVnJQ2i4zc5mxrAQnE/bJH66wQWnqRjAtpU8Z4zHfep+brIbHMHc3qpjmnxFptYusQJrc4avPA62FNjB/B8GCS8fduA2j9Giz0thn4aQlxzaZsLa86u+azM6whNQB4MB
+X-Stat-Signature: qg7p8uto96y51fnego58e861hzsti37b
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797533264-50630
+X-HE-Meta: U2FsdGVkX19Ir4k2S1HfHn/5I2woLe3LlWdJYM3lr22idgr4UkkhZEXs00WbudahHZE33AzL7k9sZTp/8CpDZ+U1p+ukWdobqG1L9VPiwmApQxgoKXRZOZJFSAOFUMcyzlfO1Wrfj9PpckM0zlEyCTecy5EbEazKM/+EwzKFS+2jm3xnBqyObnfZVK/nzUhzwOkF29/E1qd8QSlt1uzNIRMkl9PBeXVjSA501NuSHySN2YUx2O8x9SCUNS5wMtKlxmAvcj18wgMab7l/JlxK3TgvJhyU6cjY0vgN5zTIXJVLREmwAsxG1H4aXx49CFBQFR2lii+b9FIjsedbnIhhf7dpD8L1cLd91631osjFUKNxJDXHJovfatMGciNoaVyVuQVye2QYKOa6xhgNfjOVEjwAAi0j/VW7ChJx3N0m9C5xnAAopmEXsm8YUz5uCaEUmkW6NAp9joleOh0/rqnvJ9AhKmhEqaaBEGxkxQaDYLNMcRlLhjuFU9JDYX9ysNEUa11iIWBdpJrKa2qNeGL4Uu0oFuj9u2ILenxMtzd4k/NWWNa6X7jsNWTYMIClg1gK6uEp18+hbVIkBlB/dnIimfMiZvkucRhu2PI77B1DGvmty+n6Q1eeprSmho3TC2XGY1L6JlTNyEK2ljO3hROYiZ+Kum0Dt1vUQdpUnHaTB5JUQucNcIHh2Ps1oVZVso7v2xebDYsAc9TCIt6zqG4BTpafOziQRbvx0WQ/vVrjX9qgWIA9h5vSDJBUdLUgUqqOc3Zy7RoW69tzDSrnBU4/NyIVeja+k3z/6HRsR8XhMoYLQkeqUi7molyrUAUh7z+JChBfEUcwMvV8hm+wBIgV0UMfp/WSUhPQa/xnriDzch5/D6Di0s4kAJG5QQ/UOicIJSwCFYkQLZF0cJluK+t/nQ01H+E9O6ceoOIuVNR+dm6ICupMCLLm1meMn+3diG0SYfBQwsmUfpo36lcR9vj
+ L21Qp0nM
+ lsVRlJ4al1a0hfJbBUpJlr6xdz6Mtxk1hsSAke403N9CN+VoeFtwjjkrbSgoEDDs3Vv2s3dxAKkaQAmQilUaA6Ty2OA9KcF1QV5R7r9rZ/yatWlM7u48IeP1CPhhrpJ4OMmgFXZq0b5BhsyJ0Smy9Wefgf6YePM1eBqeVR68MdJguc9ykg3LUWf+5D8/g6l+xZUZAxKm+X0udwlOj15q7ra1eiX5rIdZWMjjiTJE8GALY1lKX3J+K66312Zun1IIexU7u2E6xG9C98bXm2eWzs/BDrwkgVhc3mEBgW5RAjKfP5/0goj1zcgGJmrdapuQry2sZzqZv0VYiCzN1Ygwh7A2hPqxDwJkQ5DZT4UrRYO5nPRuJWOwuyKQrWFl+u+aiJQbZJIRM8qlwL+7qKSvwfAXYF3WawL3IeTOG13UcFRuJ8MJZOI5jmLrivAMlbmH8LQC1wofvvoM+MoREB63KOX8QL/R5WRf59G1HgbNVtkaZRK6ffas2iAnFN34PzntYe/QVClTAD0m9Jla7jbgTIrnJyPwjCZpjVkZzchoa+ItzHJuL41OWxckpOT+DFRiqDa1pcoo2rlZwVXQhEhMiz7PugFd5dQ1waqi4G6+0DOtz4lDp6i+nY+Jm2ETOYX8dA778crXD1YZXcrcxzyUzoXgdK/ZEFOi9yauY0aSUIZwT/SMk1oIrFtPMikr0rWL8YMMESBdJfd4zPw48HQuX6uOm+/j8Sh1zTzWUf3u3y4UdJqf3hKo+nGsJRmMT1Gqr2ZUCb48Ejb+mzjCW69K9YyNxO5ZioGh+wSzMzJwLSbQu50Ny7+AFUAiXZQ3muDGhWxstWDreMhdvoXtRCgbyJuCKVT7gu8/3k8K5DiNo28xtW0M=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,203 +157,39 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-[+cc other P2PDMA and DMA mapping folks]
+On Fri, Dec 18, 2026 at 1:51=E2=80=AFAM Gregory Price (Meta) <gourry@gourry=
+.net> wrote:
+>
+> On 2026-12-17 05:25 -0800, Joshua Hahn wrote:
+> > > Use READ_ONCE() for the mode test and WRITE_ONCE() for the sysctl sto=
+re.
+> > > The test needs a single mode value, not ordering against another fiel=
+d.
+> > >
+> > > Reported-by: Sashiko <sashiko-bot@kernel.org>
+> > > Closes: https://sashiko.dev/bug/linux-1857714f-15f3-4df1-94d1-d4bc147=
+052ca
+> > > Fixes: 33024536bafd ("memory tiering: hot page selection with hint pa=
+ge fault latency")
+> > > Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+> >
+> > Tested-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+> > Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+> >
+> > Not to be all "this isn't caused by your patch but I found
+> > another bug"... but  I did run into the same data race in
+> > folio_can_map_prot_numa() with the same value changed: 0x3 -> 0x1
+> > warning as well. Maybe we can fold that into here as well?
+> >
+>
+> I'll see about adding another patch if i can reproduce, unless you
+> already have one?
 
-On Wed, Dec 16, 2026 at 09:58:40PM +0000, Stuart Summers wrote:
-> PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address directly,
-> with no IOVA allocation or dma_capable() check. A client with a DMA mask
-> narrower than the provider's BAR bus address is handed an address it cannot
-> reach, and silently truncates it.
-> 
-> Return DMA_MAPPING_ERROR if the client can't support the address width
-> requested.
-> 
-> Signed-off-by: Stuart Summers <stuart.summers@intel.com>
-> ---
->  block/blk-mq-dma.c                | 16 +++++++++++-----
->  drivers/dma-buf/dma-buf-mapping.c |  9 +++++++--
->  drivers/iommu/dma-iommu.c         | 16 +++++++++++++---
->  include/linux/pci-p2pdma.h        | 19 +++++++++++++++++--
->  kernel/dma/direct.c               |  6 +++++-
->  mm/hmm.c                          |  6 +++++-
->  6 files changed, 58 insertions(+), 14 deletions(-)
-> 
-> diff --git a/block/blk-mq-dma.c b/block/blk-mq-dma.c
-> index b89f4e6a17c3..c732560ee186 100644
-> --- a/block/blk-mq-dma.c
-> +++ b/block/blk-mq-dma.c
-> @@ -77,9 +77,15 @@ static inline bool blk_can_dma_map_iova(struct request *req,
->  	return !(req_phys_gap_mask(req) & dma_get_merge_boundary(dma_dev));
->  }
->  
-> -static bool blk_dma_map_bus(struct blk_dma_iter *iter, struct phys_vec *vec)
-> +static bool blk_dma_map_bus(struct device *dma_dev, struct blk_dma_iter *iter,
-> +			    struct phys_vec *vec)
->  {
-> -	iter->addr = pci_p2pdma_bus_addr_map(iter->p2pdma.mem, vec->paddr);
-> +	iter->addr = pci_p2pdma_bus_addr_map(iter->p2pdma.mem, dma_dev,
-> +					     vec->paddr, vec->len);
-> +	if (iter->addr == DMA_MAPPING_ERROR) {
-> +		iter->status = BLK_STS_INVAL;
-> +		return false;
-> +	}
->  	iter->len = vec->len;
->  	return true;
->  }
-> @@ -183,7 +189,7 @@ static bool blk_dma_map_iter_start(struct request *req, struct device *dma_dev,
->  	case PCI_P2PDMA_MAP_BUS_ADDR:
->  		/* don't leave the state of an earlier mapping to the caller */
->  		memset(state, 0, sizeof(*state));
-> -		return blk_dma_map_bus(iter, &vec);
-> +		return blk_dma_map_bus(dma_dev, iter, &vec);
->  	case PCI_P2PDMA_MAP_THRU_HOST_BRIDGE:
->  		/*
->  		 * P2P transfers through the host bridge are treated the
-> @@ -260,7 +266,7 @@ bool blk_rq_dma_map_iter_next(struct request *req, struct device *dma_dev,
->  		return false;
->  
->  	if (iter->p2pdma.map == PCI_P2PDMA_MAP_BUS_ADDR)
-> -		return blk_dma_map_bus(iter, &vec);
-> +		return blk_dma_map_bus(dma_dev, iter, &vec);
->  	return blk_dma_map_direct(req, dma_dev, iter, &vec);
->  }
->  EXPORT_SYMBOL_GPL(blk_rq_dma_map_iter_next);
-> @@ -385,7 +391,7 @@ bool blk_rq_integrity_dma_map_iter_next(struct request *req,
->  		return false;
->  
->  	if (iter->p2pdma.map == PCI_P2PDMA_MAP_BUS_ADDR)
-> -		return blk_dma_map_bus(iter, &vec);
-> +		return blk_dma_map_bus(dma_dev, iter, &vec);
->  	return blk_dma_map_direct(req, dma_dev, iter, &vec);
->  }
->  EXPORT_SYMBOL_GPL(blk_rq_integrity_dma_map_iter_next);
-> diff --git a/drivers/dma-buf/dma-buf-mapping.c b/drivers/dma-buf/dma-buf-mapping.c
-> index 5167cda7ea21..5f7aca8a648e 100644
-> --- a/drivers/dma-buf/dma-buf-mapping.c
-> +++ b/drivers/dma-buf/dma-buf-mapping.c
-> @@ -152,8 +152,13 @@ struct sg_table *dma_buf_phys_vec_to_sgt(struct dma_buf_attachment *attach,
->  
->  	for (i = 0; i < nr_ranges; i++) {
->  		if (!dma->state) {
-> -			addr = pci_p2pdma_bus_addr_map(provider,
-> -						       phys_vec[i].paddr);
-> +			addr = pci_p2pdma_bus_addr_map(provider, attach->dev,
-> +						       phys_vec[i].paddr,
-> +						       phys_vec[i].len);
-> +			if (addr == DMA_MAPPING_ERROR) {
-> +				ret = -EREMOTEIO;
-> +				goto err_unmap_dma;
-> +			}
->  		} else if (dma_use_iova(dma->state)) {
->  			ret = dma_iova_link(attach->dev, dma->state,
->  					    phys_vec[i].paddr, mapped_len,
-> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
-> index 78742aeba932..aef0020173c5 100644
-> --- a/drivers/iommu/dma-iommu.c
-> +++ b/drivers/iommu/dma-iommu.c
-> @@ -1458,17 +1458,27 @@ int iommu_dma_map_sg(struct device *dev, struct scatterlist *sg, int nents,
->  			break;
->  		case PCI_P2PDMA_MAP_NONE:
->  			break;
-> -		case PCI_P2PDMA_MAP_BUS_ADDR:
-> +		case PCI_P2PDMA_MAP_BUS_ADDR: {
-> +			dma_addr_t bus_addr;
-> +
-> +			bus_addr = pci_p2pdma_bus_addr_map(p2pdma_state.mem,
-> +							   dev, sg_phys(s),
-> +							   s->length);
-> +			if (bus_addr == DMA_MAPPING_ERROR) {
-> +				ret = -EREMOTEIO;
-> +				goto out_restore_sg;
-> +			}
-> +
->  			/*
->  			 * iommu_map_sg() will skip this segment as it is marked
->  			 * as a bus address, __finalise_sg() will copy the dma
->  			 * address into the output segment.
->  			 */
-> -			s->dma_address = pci_p2pdma_bus_addr_map(
-> -				p2pdma_state.mem, sg_phys(s));
-> +			s->dma_address = bus_addr;
->  			sg_dma_len(s) = s->length;
->  			sg_dma_mark_bus_address(s);
->  			continue;
-> +		}
->  		default:
->  			ret = -EREMOTEIO;
->  			goto out_restore_sg;
-> diff --git a/include/linux/pci-p2pdma.h b/include/linux/pci-p2pdma.h
-> index 873de20a2247..942674d9c058 100644
-> --- a/include/linux/pci-p2pdma.h
-> +++ b/include/linux/pci-p2pdma.h
-> @@ -202,14 +202,29 @@ pci_p2pdma_state(struct pci_p2pdma_map_state *state, struct device *dev,
->   * pci_p2pdma_bus_addr_map - Translate a physical address to a bus address
->   *			     for a PCI_P2PDMA_MAP_BUS_ADDR transfer.
->   * @provider:	P2P provider structure
-> + * @dev:	client device performing the DMA
->   * @paddr:	physical address to map
-> + * @size:	length of the range
->   *
->   * Map a physically contiguous PCI_P2PDMA_MAP_BUS_ADDR transfer.
-> + *
-> + * Such a transfer bypasses IOVA allocation and DMA address translation, so
-> + * nothing else ensures that the provider's bus address fits within the
-> + * client's DMA mask.
-> + *
-> + * Return: the bus address, or %DMA_MAPPING_ERROR if @dev cannot reach it.
->   */
->  static inline dma_addr_t
-> -pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider, phys_addr_t paddr)
-> +pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider, struct device *dev,
-> +			phys_addr_t paddr, size_t size)
->  {
-> -	return paddr + provider->bus_offset;
-> +	dma_addr_t addr = paddr + provider->bus_offset;
-> +
-> +	if (addr + size - 1 > min_not_zero(dma_get_mask(dev),
-> +					   dev->bus_dma_limit))
-> +		return DMA_MAPPING_ERROR;
-> +
-> +	return addr;
->  }
->  
->  #endif /* _LINUX_PCI_P2P_H */
-> diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
-> index 25e9a86835fd..7442d6fc8726 100644
-> --- a/kernel/dma/direct.c
-> +++ b/kernel/dma/direct.c
-> @@ -616,7 +616,11 @@ int dma_direct_map_sg(struct device *dev, struct scatterlist *sgl, int nents,
->  			break;
->  		case PCI_P2PDMA_MAP_BUS_ADDR:
->  			sg->dma_address = pci_p2pdma_bus_addr_map(
-> -				p2pdma_state.mem, sg_phys(sg));
-> +				p2pdma_state.mem, dev, sg_phys(sg), sg->length);
-> +			if (sg->dma_address == DMA_MAPPING_ERROR) {
-> +				ret = -EREMOTEIO;
-> +				goto out_unmap;
-> +			}
->  			sg_dma_mark_bus_address(sg);
->  			break;
->  		default:
-> diff --git a/mm/hmm.c b/mm/hmm.c
-> index 2b307992f86c..dfb991bd4fe6 100644
-> --- a/mm/hmm.c
-> +++ b/mm/hmm.c
-> @@ -961,8 +961,12 @@ dma_addr_t hmm_dma_map_pfn(struct device *dev, struct hmm_dma_map *map,
->  		pfns[idx] |= HMM_PFN_P2PDMA;
->  		break;
->  	case PCI_P2PDMA_MAP_BUS_ADDR:
-> +		dma_addr = pci_p2pdma_bus_addr_map(p2pdma_state->mem, dev,
-> +						   paddr, map->dma_entry_size);
-> +		if (dma_addr == DMA_MAPPING_ERROR)
-> +			return DMA_MAPPING_ERROR;
->  		pfns[idx] |= HMM_PFN_P2PDMA_BUS | HMM_PFN_DMA_MAPPED;
-> -		return pci_p2pdma_bus_addr_map(p2pdma_state->mem, paddr);
-> +		return dma_addr;
->  	default:
->  		return DMA_MAPPING_ERROR;
->  	}
-> -- 
-> 2.43.0
-> 
+No plans for me ; -) Please feel free to send a new one if you would like t=
+o!
+
+> Thanks!
+>
+> --
+> Gregory Price (Meta) <gourry@gourry.net>
 
