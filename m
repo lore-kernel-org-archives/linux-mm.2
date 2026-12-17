@@ -1,93 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 74787606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:36:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 914C9606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:36:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GH3/mKuP
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=H4O9tLbm
 Received: by kanga.kvack.org (Postfix)
-	id A1B936B0630; Thu, 17 Dec 2026 18:33:05 -0500 (EST)
+	id C663A6B0631; Thu, 17 Dec 2026 18:33:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9A5F36B0631; Thu, 17 Dec 2026 18:33:05 -0500 (EST)
+	id C15AF6B0633; Thu, 17 Dec 2026 18:33:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 845B26B0633; Thu, 17 Dec 2026 18:33:05 -0500 (EST)
+	id ADE586B0634; Thu, 17 Dec 2026 18:33:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 3382A6B0630
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:33:05 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id B0EB7140512
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:33:04 +0000 (UTC)
-X-FDA: 85555077888.17.20A1F25
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
-	by imf14.hostedemail.com (Postfix) with ESMTP id E663310001D
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:33:02 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b="GH3/mKuP";
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf14.hostedemail.com: domain of 3LXEkawcKCAIdictfqpiqqing.eqonkpwz-oomxcem.qti@flex--bgardon.bounces.google.com designates 209.85.167.199 as permitted sender) smtp.mailfrom=3LXEkawcKCAIdictfqpiqqing.eqonkpwz-oomxcem.qti@flex--bgardon.bounces.google.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 5A9676B0631
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:33:06 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id A91541A04BF
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:33:05 +0000 (UTC)
+X-FDA: 85555077930.13.B8BEAEB
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	by imf20.hostedemail.com (Postfix) with ESMTP id E643D1C000A
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:33:03 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=H4O9tLbm;
+	spf=pass (imf20.hostedemail.com: domain of 3LnEkawcKCAMejdugrqjrrjoh.frpolqx0-ppnydfn.ruj@flex--bgardon.bounces.google.com designates 209.85.210.69 as permitted sender) smtp.mailfrom=3LnEkawcKCAMejdugrqjrrjoh.frpolqx0-ppnydfn.ruj@flex--bgardon.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797550383;
-	b=qoENXXGDqNwHA7K82QT2v1eWdvKIv8jsJNkHBtE5LVCOEXoNX7AcDnx9nrbbdqXo4rbiYz
-	KVG4gF4tlxMqppLjEFHzJNQ+ofek5VAO9bbhvVcQ0+CT3bb+yZvPoj22EBwj2vpBIOBt4Y
-	cvTVwSJ2B7is3UimM77K081j14sBqiU=
+	t=1797550384;
+	b=RWX7LNwnWs71MaWE9+/TtcqTj4rARFVXfbj2d13rnP6H3z4O8wcLKKsKfqgBplCojPQ6c5
+	eC+fGVlXu0CJtvgT929esNZ4KZBtDBrbBpidk0OB4kr5nNCTvM7oidtiLsuXm/sFka5Ao5
+	N8HAZw73qIWJMqusIGGKk2LeZYlOXfg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797550383;
+	s=arc-20220608; t=1797550384;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ak3m3CjPXnpYJ9DrXqnSMpvwj4RBfPlBx70Q6d4Xcpc=;
-	b=ICd7A2JpucfZZ/637+WixzcAa93WOpHzEb/WEtMkuBfWacy2oqop8Hx2Rf20nQFbtjTJ0S
-	evN8l2icdYMQrZopl6GBfpSViznMO15izwmJuETHC/nyEWSLbLuemTEih4HswYnO8VNv+1
-	hLEc2JSq+722xvp2w9qOOoCkn4odsB8=
+	bh=VAjLROGtBVkAV3IwCfy5cG+Rldr7Sj5qP0W9Z/QusTs=;
+	b=1mf5eJiOmvEct+zewV84CjJ3acUSgc9OmsQmhItYw3xzXqvTzdNZMXJdqneOQfKY0sTH7P
+	aTjnHfjF9pKisDsWicN+PlHfU8FtUfvH9oTxOkSACreNU9FweEZj9RqEPAmpM2kVrv83sQ
+	4lzBSfsauVu5XRbnANgHHS4zaoEeOZA=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b="GH3/mKuP";
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf14.hostedemail.com: domain of 3LXEkawcKCAIdictfqpiqqing.eqonkpwz-oomxcem.qti@flex--bgardon.bounces.google.com designates 209.85.167.199 as permitted sender) smtp.mailfrom=3LXEkawcKCAIdictfqpiqqing.eqonkpwz-oomxcem.qti@flex--bgardon.bounces.google.com
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-5824dae3648so170019b6e.0
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:33:02 -0800 (PST)
+	imf20.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=H4O9tLbm;
+	spf=pass (imf20.hostedemail.com: domain of 3LnEkawcKCAMejdugrqjrrjoh.frpolqx0-ppnydfn.ruj@flex--bgardon.bounces.google.com designates 209.85.210.69 as permitted sender) smtp.mailfrom=3LnEkawcKCAMejdugrqjrrjoh.frpolqx0-ppnydfn.ruj@flex--bgardon.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-8255327a28fso1414691a34.0
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:33:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797550382; x=1798155182; darn=kvack.org;
+        d=google.com; s=20260707; t=1797550383; x=1798155183; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ak3m3CjPXnpYJ9DrXqnSMpvwj4RBfPlBx70Q6d4Xcpc=;
-        b=GH3/mKuP8FqzMnWOTinQ29RIcZmGnWkhmfdNvzcafp2WvBToSzsw5XEcRKrMJQk+1j
-         TVfHhiw1kI76OvbQ4X8xDX2Pq0+5r/E2QaPaS9QJgYjSXCoAvBqT2ThnyXA5sgPI9lz3
-         E1+T3il1PhoPIHfxgDBzOW3hOLzmGAq07nQePwgLKUV3aoa6J7jNUNviAbUjrTeVjO7T
-         LSiL/lsHBw6az24CaEGs83J1IMhbSfqmdCEQlb8ulErsEPtfOFHPnKlIhfZrzD67cW2n
-         RgIIcxFjdeTCO8eSLezBif0Mri2hD7OoIt2Q2gaBIR8fSo0Vt4GQKCB6r4i25yoVx0jK
-         Kq0w==
+        bh=VAjLROGtBVkAV3IwCfy5cG+Rldr7Sj5qP0W9Z/QusTs=;
+        b=H4O9tLbmFvO6Ot0BypnorjGUduC8Fxjs9ttsnVFKy84EJdXf7jx2roFzOLO9o/y13P
+         JqOoGTPQyyIM7fBlCnALPkSKoewCVvI3oq4QXk75/IHQAE1OdnHwl9TYMCqDp00fAcdt
+         K8KdN7gU5NUEguSUmDJS2c80m0ldN61WoWaEEHj1jmPZdu6uMC5DRWqhghfmq07UUrGP
+         XuDRPcUhghxR//vozSCWC2Oa/nQ7HRCnxIzP2LnRif4qAxTo7dzigVmG5SUt68S+bOQI
+         AnSCFF857oj3QLHnj0IX0RPEi6ir1vVi8Cm6nvj6oBR1a07O8Y9yZd6oKPsUKlw3hxVS
+         sx2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797550382; x=1798155182;
+        d=1e100.net; s=20260707; t=1797550383; x=1798155183;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ak3m3CjPXnpYJ9DrXqnSMpvwj4RBfPlBx70Q6d4Xcpc=;
-        b=G2uoU6BZsfT3Rn109a0Xu2qPptWRvIzGfmnuXXuPAvEecWAOmw9uo4nLtjsnICtleM
-         PQzAX3V1IFWk8AFVi+xMaoUiUPBehbkuLWQd/KGIabypo2+KOzRZ0A+bN9djpTagCD+g
-         j2ttJfG3r8JxK0TAXfO2875504EkodD2XeMcFFywMaKKvqejI+jgqjfnKfPOGUtRGOIA
-         kAPhrNUnT/IpDPxKzDtKfpwY69LjvToghtyVE8kPwieZPUDgC1bgse911DVCYS7k5mBP
-         uM23MKC/LC/GZUT4gqRqkmkwXX6aP7cV2Z7Ie5iFDPgpmvebdtA3xWyiHdWPDpL6ff7r
-         rdpw==
-X-Forwarded-Encrypted: i=1; AL+hErHU4ma1xmXKVvjk2/bZ1TWKEcXzRzawGfMyaxLPurvlLg0OkEjb9TtD6k77+v5FW1dCivJYtL2ptg==@kvack.org
-X-Gm-Message-State: AB4q+uEqWY358pc7W/5j+lPaVuppVgmddGvmrj/iWe9WsWWid7xeb/k9
-	I+PgVMLF6BrtO3fj5+lYtcXDDb2ScFIp06oTLl67/on1GxQ7ier3s1qtgIyxaSWZV3VCQGgo6v7
-	s4EdSxeXFiw==
+        bh=VAjLROGtBVkAV3IwCfy5cG+Rldr7Sj5qP0W9Z/QusTs=;
+        b=jmMqCePbD7+noO9uMhCQKkjeXtuk7OMANmek09ZfbRIlPzIDsZMTLQf6R0VSejnQJh
+         9ERN+znS4tDs73PuUkjKxaGXdJA4pYQCTx+9d0YOR6Kwl4rqLy+gmaMUGPgUFEq/xZ0c
+         WfHPtYh8gXNkE06xZPbTpMNSAYCQMnp2uZ7zoVlCYGuB6QHDfDTnx6P77kzjmkQ0Beuy
+         bhkPUIn+WI9M9o1iJrZl/ylwSZEioM5TktIj62SHKqmtTHJcgCYCemLPSn6JfDxMP6Sb
+         NByDMYFRhYudJ2PGrB4KdsNXwxtw7VCtGEvEP7R7h0PVnlc1ipYBL8mBXgnxGHvDA/2Y
+         uAuw==
+X-Forwarded-Encrypted: i=1; AL+hErGxUqoZKyq/mwjKpGIfks1Il70N8uveAnYtgpL+JLt5H2lzvIaaO3i7EENd1FdO+6r6bravP0ULEg==@kvack.org
+X-Gm-Message-State: AB4q+uF9ufu2B7JArZpStzMTGjk1RHCtmSaQaupf6wj9vQL3Oy8AcwEl
+	JDwWqCX6FLr0WjGvBbtI8St0p6rt3q+I/9grwkszjki2YF66o8mKAWy8OIlTj06Pm8HC8+y4i3Q
+	WqWu3fW9QKQ==
 X-Received: from ilnt13.prod.google.com ([2002:a92:dc0d:0:b0:53c:2374:b4f7])
- (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1512:b0:53a:1c29:cb37
- with SMTP id 5614622812f47-5825397ccefmr3179255b6e.38.1797550381562; Thu, 17
- Dec 2026 15:33:01 -0800 (PST)
-Date: Thu, 17 Dec 2026 15:32:01 -0800
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:4f11:b0:549:572c:fd42
+ with SMTP id 5614622812f47-583c05cc6damr398220b6e.47.1797550382782; Thu, 17
+ Dec 2026 15:33:02 -0800 (PST)
+Date: Thu, 17 Dec 2026 15:32:02 -0800
 In-Reply-To: <cover.1797549893.git.bgardon@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <cover.1797549893.git.bgardon@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <d9e14dcc0702a7a7765f25a0a21e5537665a7349.1797549893.git.bgardon@google.com>
-Subject: [PATCH bpf-next v6 32/36] bpf, preload, oomd: add bpf_preload_oomd_psi
- boot loader
+Message-ID: <ee9bd9c7dce7aee91e314e7f44480b6f3088fe13.1797549893.git.bgardon@google.com>
+Subject: [PATCH bpf-next v6 33/36] bpf, preload, oomd: support runtime disable
+ via enabled parameter
 From: Ben Gardon <bgardon@google.com>
 To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
@@ -108,19 +108,19 @@ Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>,
 	linux-mm@kvack.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	Ben Gardon <bgardon@google.com>
 Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam02
+X-Stat-Signature: iphbnqeradexorxydraoip1dr66xjuaw
 X-Rspam-User:
 X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: hy1a7jb1ho4q5mwbyzu5c4nki5aa17dz
-X-Rspamd-Queue-Id: E663310001D
-X-HE-Tag: 1797550382-902461
-X-HE-Meta: U2FsdGVkX19lKmYWYNLgXi58KT491RVHKKO8KUpz74dB1eTxaZ+NxLXxLHq+nQDdXjDTIyGa82E9K1O7nG3KzKbMxZwymQFSoEXFK53hAs2+EuciC6OGNvPbB4LzKq0pYkf/Z+2OtBSHBf7GL2/JOwWQQjBmZqnHTjgNuaf/Z5x0srLKr2EP9+vksJ0FOeFcV7TtkxVAmI3+cRb8WVLCofG6LyLv3S0XNWXICR8NplEQ6gIjX/EdbyDJSsqIrCSCESi0rHiloW5doII4TzbnX3YiJ2eSuOf8unNB6jkPs+Tz1qMug8tIDZg/hWqfc25TH7GkRMR31phYYyvswFkJq8NEL8HHM1xsxlxyqZ2BgMCVoPWDL7d3v6VadlJPIaO5HfT7SgYpwLsimQQYxABzvdkg81mFHrcgCrEpWPEVvaBGv9JrbWQEBzFmI5cMzTvQDfbPvC1AHOoOTYOpsgL6kgpSVmxZMLlJlNCMw4epT41IJuvv3b/iBHffGRmNHMkaMDZ3qaU5H3ZtUoLOIZi4AVpzgW4gnuHwz+pSsgO3zsI9agTJSllUyJlu2fY2OnqwAnd/XmZ8lCvk9n7/Y1ip9KdRUNcAuyncaWgZbh34oErYRrtv3CcayOYftptkrY0YBG91ZlT+hJl2vPhpLV9FZU/JCiGJoO7lPhjGia/JZR8W+as7ftehkrqNSPDtpot7k8BKjcQD/plQr09keXvZACcRdNUquk0ewlq3/IrH1e5uy8ZHJ5opybYYZZkfHRtHck5wIVk7bogMYxYX39AoiDMh5b8CAvFazT46hqgb1njao7AX+1uVLmXRRONM+nzz3Vm+oVuFBHP36wwQpy6hm28wUHxCoOQpFhMygYffBh/bQEp3WDG2xZQRHlImodxVi2Rbusrw3eqU0kIRFRuK4rHKmuJlwY2KzP/o2fTHpMLu/KhzQjF1E1phg0F9nRBnlC323/9TLaul1Gv4Ggj
- EsHyoxk9
- 6Ro1r80sVqfTrInXWKr2QZvYwEYV3qSc7dIuvdAlK4ipyCEMTD6C4Jw8u/EHEvBf+hGM94+mkWYh/yKr/To47Nl1ap9MT0N2ZMDlNFEcm2SX1togOiuDFAw3deNDBFKnrZOtbpa/tWRRQm51OkYB+MjyDkw95zb6XufNYagHDIQU+sgUzFJw6Bn3cdAm/LTe2hQXyA05xwviahPz2yiL9+lBBofAgPb4OkrQw9dzixLq/Asicm+yWUkMN/0zW58W0KgDA8wYJyQxNT2J2H4gr7qi/BVMe5qyKn+VWQJpJxsCdTXJgdjqAlWTJnQEhSiB84kR/CsI1AWm5wzqD1jmIgAYxbwzpc62ptC0Y4T4v07LEF8e7T6Q0T8vEjef04LzlzeMLxpfKz2FAEYthGM3EkxRV+I8Kofp2Dl0CfTMGPiY8jYQoVu0mTHbJPrFY53r1RePEEjxyBnJk7rqGuIDpln9SSkyo8HQ62NfKysi1NWbRERMz959A8iDbV2a+6WKshVBhVDIl/Lr7mMAvDrq7MdxIHgyf4EEx7g9PA8P94HxjGVq4s7L4fUuYEgAOIZXwtRGA/ef7SERIb0HbR/k6aLiZB3DvrrprX2isEsBfummz6Kplk9XNQKOW8m89rJCYqjfwztTUb25QjzCCU86t1rlDcBptR7tQiMYbLEU/uCjyDgekA7H0k502/C6+hZWa6z8pfFHscBHsYq2vhWXWk1gczO9LvJx+ta8OecRM95dcan+TANswrK2uzyjeMhwGd0adN+wrTr7uZ7jDtdu4bO76Fu6p+EagVyEfMWyVYegF5S/M52QKKggVPfRwdAY+eWno+6zUjN/hf+/ccuNdNckEHZzipL0bNucwAbY7zuWxOspyFitH0j8QptAbxQbqsme+dXdhO7wm8mYUOXt9xyXw7Ncx8j+8I6ded1ynvD3yjZNdXksm7XFv1OP7Tg3g1jztPngaQ0Ay3bw=
+X-Rspamd-Queue-Id: E643D1C000A
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797550383-804546
+X-HE-Meta: U2FsdGVkX18Li7V5ra4z+N4zi5u7qZGYF42LzfsFAFfYzhFTO2ExrYmumoWsNRJ+IzCqwCkNgn55IivkJ0fPE841wJCm99+EupIjeVfvGhD2aydAe6xg3GlAvqlf4QXgCS6GjyYlV3t4QijOJL2r66jp1THGMFBAP6oZ0wypOqIJyEDXcqV3D1MVNBAALwq4GRUax9qgV2zXZT4lDSuYvBMzTZPYb3IKKtBxe4mEHDaHP9Zz3bQJnUbFJ5fO+JkSCrmXHloBoVXLbI2FJ3+cOwtKIpMy3csw7UwmPTBMszfNGVpQjP29pE36wYPbxeBO0VUNivagFqLymA093YatdDComj2uw+PB/isLfWUva5Q/lEbfsRtdj9ppTDxQ33by+KaZQrhijP/smdvTPU0GuSgivbRHhOj6N3yMfBTfz9uL1h+Cx74dNrDlUycYdH7uz5AwbcouSSSdXZ/RcTmJUnah9UvCYG/1Xmbk7pfoOZ5PkjSsULuwcXGoMOe/benieJ8ZwUp4EsQ7BDFpGrmhuq20jSz361VOQT0UofSaVYgpkty1zv4m2pKxFwOkCMeC+ggk23BmVkz8vV8MRvAGqSUbdNrdiavxZpKvmYAWkj1HTRDi3jGpomKLO4Ng155S0DOVRlPpMHmeM5DFJam+DDcJTy0dZDKYJggkfxWVTmo0N3H7m4/djP2FQAv6F+mg5MqgzjdGf37bVWX3yve7z1Qi6fcgfxhJiWCDpiupFOVUxT79NdXgnCQUZd0ET/0rxhvipaEqQZ54aykshzb3rFtY3Nj5I0BLR/0W2QHMRTQnWXN0TGTXOGiKamqwAgvNeishWP/2xiWlssEKKkWRHLrEFvz2VRdXXYPlcHk5YRUST3xr0mo65rzLR1DoHFdfhwDGPr15YoTVku7e9DDi1otR1ekSdcBO5Ij4w/kjirS43YTO4M7Ig4d8D0x0i/BHany7MDEojI9yBV3hRE0
+ h7bFvWNu
+ QZjfx5zNkBnOTMO0epsQSGZjCEK9lPCi+LUCU4q7YYgAzQeo08OMVRSJJJFZlE1F9Uer5Wpx3dNPp/I/M0/odvYM6gXO+SGh3CRRWmzmAv+1lQ7gkR0+bfwPg7H4mDGHpAc4kpq3vGyH1PjDcXb1L9zTURy5UiJJxT4BeDa+7W/GxMVCaJKuLPH+O0J907Tkg/1vaE6HlS3e5BUpD0bBOG1WQOdJI9YBed7t6ehkYo1PmGMMGMkgV66GldI43jhf6N6bVo+uBvN7LRD1IDtWl6b5z1nrG0pNYRPxw9ZTamK25EVLXJHjaDoTte1bZUJAF0vPv1p8DnpppS1WXamhqdIE/lEuuzub+o3aeGwzERWNYQo8Cx4005RBNkx7PV1N0qzg8Dmy20xTzywhAdxeZC5LNA0KrC8/jBBZhNpsze5hbmjCQfx9NA63CuUgz2WXxp9+H0abuojRJsxUqANfCvEPi7CB1accBvxUV3ztuMj3cvXeQocJwscPctcb6arqu/POhbtU6VRQC633k4noH3WLCBhohnSs6WHg4h7M0G2eEwC53Bll4SD+kllkg5fSO1Eo6fOlpg3Qpf7h1g3s4C7yLWHKzM5ZEXHR1vJvp39I0Yw93xBLkB3cYlQH9H7l5fXPwAQozUx7/lnuhd2e6Y9osIHiiV+G4I08xSkFGgsEyZNYVXAe8mQwicCtLDi3gNCi6yVQGO3JvN0n9rkw06ypQ9pzQ5qCRhmaPtQk+B1fJo+yerpX/B4JciRyl9hLZYV6C9z5GPXLDjPqsX3Rg8JeXByofKi47dd9bgwTbS1aSgDtyb5142FkZacmzA2/Wr415163Y9vsBepA5WV5sOQvMktsbRGF7nseY
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,449 +129,468 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add CONFIG_BPF_PRELOAD_OOMD_PSI to load and attach the precompiled BPF
-OOMd proactive PSI trigger to tp_btf/psi_avgs_work_tp at boot during
-late_initcall_sync() and register its 4 configuration and stats maps
-(oomd_psi_*) via bpf_preload_maps_register() for automatic bpffs
-pinning.
+Make the enabled module parameter writable (0644) on
+bpf_preload_oomd_reactive, bpf_preload_oomd_threshold, and
+bpf_preload_oomd_psi via a shared kernel_param_ops callback in
+oomd_preload.h.
 
-pressure_threshold_pct starts at 0 (safe no-op until configured), and
-operators can disable boot attachment with
-bpf_preload_oomd_psi.enabled=0. Enable CONFIG_BPF_PRELOAD_OOMD_PSI=y in
-the BPF selftest config and add the builtin_oomd_psi selftest subtest.
+Writing 0 (with CAP_SYS_ADMIN) cleanly tears down the boot-loaded
+policy at runtime:
+- unregisters its bpffs map preload provider so new bpffs mounts stop
+  pinning its maps;
+- detaches and puts the kernel bpf_link reference (reactive and PSI),
+  freeing the link_idr entry instead of leaving a zombie link;
+- invokes the policy's stop syscall program (reactive and threshold)
+  and drops the timer/wq map uref so periodic bpf_timer and bpf_wq
+  callbacks are cancelled and freed;
+- releases all remaining kernel map references.
+
+Writing 1 after boot returns -EOPNOTSUPP (re-enabling via
+kern_sys_bpf() from userspace sysfs write would install temporary fds
+into the caller's fd table). Boot-time kernel command-line arguments
+(bpf_preload_oomd_*.enabled=0) continue to work identically.
 
 Signed-off-by: Ben Gardon <bgardon@google.com>
 ---
 v5 -> v6:
-- New patch adding the boot loader for the lightweight PSI trigger (no
-  separate bpf_oom_ops link).
+- New patch supporting clean runtime disable and teardown of built-in
+  BPF OOMd policies via /sys/module/bpf_preload_oomd_*/parameters/enabled.
 ---
- .../admin-guide/kernel-parameters.txt         |   6 +
- kernel/bpf/preload/Kconfig                    |  13 ++
- kernel/bpf/preload/Makefile                   |   3 +
- kernel/bpf/preload/bpf_preload_oomd_psi.c     | 137 +++++++++++++
- tools/testing/selftests/bpf/config            |   1 +
- .../selftests/bpf/prog_tests/test_oomd_psi.c  | 188 ++++++++++++++++++
- 6 files changed, 348 insertions(+)
- create mode 100644 kernel/bpf/preload/bpf_preload_oomd_psi.c
+ kernel/bpf/preload/bpf_preload_oomd_psi.c     | 39 ++++++----
+ .../bpf/preload/bpf_preload_oomd_reactive.c   | 65 +++++++++++-----
+ .../bpf/preload/bpf_preload_oomd_threshold.c  | 52 +++++++++----
+ kernel/bpf/preload/oomd_preload.h             | 76 +++++++++++++++++++
+ 4 files changed, 184 insertions(+), 48 deletions(-)
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 0e222357029c..8ff5f719f93d 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -676,6 +676,12 @@ Kernel parameters
- 
- 			See Documentation/bpf/signing.rst
- 
-+	bpf_preload_oomd_psi.enabled=
-+			[BPF] Control whether the built-in BPF OOMd proactive
-+			PSI trigger (CONFIG_BPF_PRELOAD_OOMD_PSI) is attached at
-+			boot.
-+			Format: <bool> (default: 1)
-+
- 	bpf_preload_oomd_reactive.enabled=
- 			[BPF] Control whether the built-in BPF OOMd reactive
- 			policy (CONFIG_BPF_PRELOAD_OOMD_REACTIVE) is attached
-diff --git a/kernel/bpf/preload/Kconfig b/kernel/bpf/preload/Kconfig
-index 28a2c91534a7..fe57d4eb50e1 100644
---- a/kernel/bpf/preload/Kconfig
-+++ b/kernel/bpf/preload/Kconfig
-@@ -38,4 +38,17 @@ config BPF_PRELOAD_OOMD_THRESHOLD
- 	  free_mem_target starts at 0 (inactive until configured via bpffs or
- 	  bpftool map). bpf_preload_oomd_threshold.enabled=0 on the kernel
- 	  command line turns it off.
-+
-+config BPF_PRELOAD_OOMD_PSI
-+	bool "Built-in BPF OOMd proactive PSI trigger"
-+	depends on 64BIT && NET && CGROUP_BPF && MEMCG && BPF_JIT && BPF_JIT_DEFAULT_ON && PSI && BPF_EVENTS && DEBUG_INFO_BTF
-+	help
-+	  Attach the BPF OOMd proactive PSI trigger to tp_btf/psi_avgs_work_tp
-+	  at boot. When a cgroup's 10s full memory PSI reaches
-+	  pressure_threshold_pct, it invokes bpf_out_of_memory() so attached
-+	  bpf_oom_ops policies (such as CONFIG_BPF_PRELOAD_OOMD_REACTIVE)
-+	  select and terminate a cgroup. pressure_threshold_pct starts at 0
-+	  (inactive until configured via bpffs or bpftool map).
-+	  bpf_preload_oomd_psi.enabled=0 on the kernel command line turns it
-+	  off.
- endif
-diff --git a/kernel/bpf/preload/Makefile b/kernel/bpf/preload/Makefile
-index 988d1699d2e9..8a63c53fec2e 100644
---- a/kernel/bpf/preload/Makefile
-+++ b/kernel/bpf/preload/Makefile
-@@ -11,3 +11,6 @@ CFLAGS_bpf_preload_oomd_reactive.o += -I$(LIBBPF_INCLUDE)
- 
- obj-$(CONFIG_BPF_PRELOAD_OOMD_THRESHOLD) += bpf_preload_oomd_threshold.o
- CFLAGS_bpf_preload_oomd_threshold.o += -I$(LIBBPF_INCLUDE)
-+
-+obj-$(CONFIG_BPF_PRELOAD_OOMD_PSI) += bpf_preload_oomd_psi.o
-+CFLAGS_bpf_preload_oomd_psi.o += -I$(LIBBPF_INCLUDE)
 diff --git a/kernel/bpf/preload/bpf_preload_oomd_psi.c b/kernel/bpf/preload/bpf_preload_oomd_psi.c
-new file mode 100644
-index 000000000000..f7878877c7a8
---- /dev/null
+index f7878877c7a8..0d8c26386115 100644
+--- a/kernel/bpf/preload/bpf_preload_oomd_psi.c
 +++ b/kernel/bpf/preload/bpf_preload_oomd_psi.c
-@@ -0,0 +1,137 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-+#include <linux/bpf.h>
-+#include <linux/init.h>
-+#include <linux/memcontrol.h>
-+#include <linux/module.h>
-+#include "bpf_preload.h"
-+#include "oomd_preload.h"
-+#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
-+#include "oomd/oomd_psi.lskel-little-endian.h"
-+#else
-+#include "oomd/oomd_psi.lskel-big-endian.h"
-+#endif
+@@ -12,15 +12,13 @@
+ #include "oomd/oomd_psi.lskel-big-endian.h"
+ #endif
+ 
+-static bool enabled = true;
+-module_param(enabled, bool, 0444);
+-MODULE_PARM_DESC(enabled, "Attach built-in BPF OOMd proactive PSI trigger at boot (default: 1)");
+-
++static struct bpf_link *tp_link;
+ static struct bpf_map *threshold_map;
+ static struct bpf_map *monitored_cgid_map;
+ static struct bpf_map *cooldown_map;
+ static struct bpf_map *stats_map;
+ static struct bpf_map *wq_map;
++static bool maps_registered;
+ 
+ static int psi_preload_maps(struct bpf_preload_map_info *maps)
+ {
+@@ -41,24 +39,35 @@ static struct bpf_preload_map_ops psi_preload_ops = {
+ 	.num_maps = 4,
+ };
+ 
+-static void free_maps(void)
++static void psi_teardown(void)
+ {
++	if (maps_registered) {
++		bpf_preload_maps_unregister(&psi_preload_ops);
++		maps_registered = false;
++	}
++	oomd_preload_detach_and_put_link(&tp_link);
++	oomd_preload_put_map_uref(&wq_map);
+ 	oomd_preload_put_map(&threshold_map);
+ 	oomd_preload_put_map(&monitored_cgid_map);
+ 	oomd_preload_put_map(&cooldown_map);
+ 	oomd_preload_put_map(&stats_map);
+-	oomd_preload_put_map_uref(&wq_map);
+ }
+ 
++DEFINE_OOMD_PRELOAD_STATE(psi_state, psi_teardown);
++module_param_cb(enabled, &oomd_preload_enabled_ops, &psi_state, 0644);
++MODULE_PARM_DESC(enabled, "Attach built-in BPF OOMd proactive PSI trigger at boot (default: 1; write 0 to disable and detach)");
 +
-+static bool enabled = true;
-+module_param(enabled, bool, 0444);
-+MODULE_PARM_DESC(enabled, "Attach built-in BPF OOMd proactive PSI trigger at boot (default: 1)");
+ static int __init bpf_preload_oomd_psi_init(void)
+ {
+-	struct oomd_psi_bpf *skel;
+-	struct bpf_link *tp_link = NULL;
++	struct oomd_psi_bpf *skel = NULL;
+ 	int tp_fd = -1;
+-	int err;
++	int err = 0;
+ 
+-	if (!enabled || mem_cgroup_disabled()) {
+-		enabled = false;
++	mutex_lock(&psi_state.lock);
++	if (!psi_state.enabled || mem_cgroup_disabled()) {
++		psi_state.enabled = false;
++		psi_state.initialized = true;
++		mutex_unlock(&psi_state.lock);
+ 		return 0;
+ 	}
+ 
+@@ -89,7 +98,7 @@ static int __init bpf_preload_oomd_psi_init(void)
+ 
+ 	/*
+ 	 * Keep usercnt >= 1 on wq_map so bpf_wq callbacks can be initialized
+-	 * and scheduled after the skeleton fds are closed.
++	 * and scheduled until runtime disable.
+ 	 */
+ 	wq_map = bpf_map_get_with_uref(skel->maps.wq_map.map_fd);
+ 	if (IS_ERR(wq_map)) {
+@@ -112,6 +121,7 @@ static int __init bpf_preload_oomd_psi_init(void)
+ 	}
+ 
+ 	bpf_preload_maps_register(&psi_preload_ops);
++	maps_registered = true;
+ 
+ out_close:
+ 	/*
+@@ -128,10 +138,11 @@ static int __init bpf_preload_oomd_psi_init(void)
+ out:
+ 	oomd_psi_bpf__destroy(skel);
+ 	if (err) {
+-		oomd_preload_detach_and_put_link(&tp_link);
+-		free_maps();
++		psi_teardown();
+ 		pr_warn("failed to attach PSI OOM trigger: %d\n", err);
+ 	}
++	psi_state.initialized = true;
++	mutex_unlock(&psi_state.lock);
+ 	return err;
+ }
+ late_initcall_sync(bpf_preload_oomd_psi_init);
+diff --git a/kernel/bpf/preload/bpf_preload_oomd_reactive.c b/kernel/bpf/preload/bpf_preload_oomd_reactive.c
+index 847f20fdbf23..6cbeceb2e698 100644
+--- a/kernel/bpf/preload/bpf_preload_oomd_reactive.c
++++ b/kernel/bpf/preload/bpf_preload_oomd_reactive.c
+@@ -12,13 +12,12 @@
+ #include "oomd/oomd_reactive.lskel-big-endian.h"
+ #endif
+ 
+-static bool enabled = true;
+-module_param(enabled, bool, 0444);
+-MODULE_PARM_DESC(enabled, "Attach built-in BPF OOMd reactive policy at boot (default: 1)");
+-
++static struct bpf_link *policy_link;
++static struct bpf_prog *stop_prog;
+ static struct bpf_map *proactive_min_priority_map;
+ static struct bpf_map *decisions_map;
+ static struct bpf_map *pgscan_timer_map;
++static bool maps_registered;
+ 
+ static int reactive_preload_maps(struct bpf_preload_map_info *maps)
+ {
+@@ -37,22 +36,38 @@ static struct bpf_preload_map_ops reactive_preload_ops = {
+ 	.num_maps = 2,
+ };
+ 
+-static void free_maps(void)
++static void reactive_teardown(void)
+ {
++	if (maps_registered) {
++		bpf_preload_maps_unregister(&reactive_preload_ops);
++		maps_registered = false;
++	}
++	oomd_preload_detach_and_put_link(&policy_link);
++	if (stop_prog) {
++		oomd_preload_run_syscall_prog(stop_prog);
++		bpf_prog_put(stop_prog);
++		stop_prog = NULL;
++	}
+ 	oomd_preload_put_map(&proactive_min_priority_map);
+ 	oomd_preload_put_map(&decisions_map);
+ 	oomd_preload_put_map_uref(&pgscan_timer_map);
+ }
+ 
++DEFINE_OOMD_PRELOAD_STATE(reactive_state, reactive_teardown);
++module_param_cb(enabled, &oomd_preload_enabled_ops, &reactive_state, 0644);
++MODULE_PARM_DESC(enabled, "Attach built-in BPF OOMd reactive policy at boot (default: 1; write 0 to disable and detach)");
 +
-+static struct bpf_map *threshold_map;
-+static struct bpf_map *monitored_cgid_map;
-+static struct bpf_map *cooldown_map;
-+static struct bpf_map *stats_map;
-+static struct bpf_map *wq_map;
+ static int __init bpf_preload_oomd_reactive_init(void)
+ {
+-	struct oomd_reactive_bpf *skel;
++	struct oomd_reactive_bpf *skel = NULL;
+ 	struct bpf_prog *start_prog;
+-	struct bpf_link *link = NULL;
+-	int err;
++	int err = 0;
+ 
+-	if (!enabled || mem_cgroup_disabled()) {
+-		enabled = false;
++	mutex_lock(&reactive_state.lock);
++	if (!reactive_state.enabled || mem_cgroup_disabled()) {
++		reactive_state.enabled = false;
++		reactive_state.initialized = true;
++		mutex_unlock(&reactive_state.lock);
+ 		return 0;
+ 	}
+ 
+@@ -77,7 +92,7 @@ static int __init bpf_preload_oomd_reactive_init(void)
+ 
+ 	/*
+ 	 * Keep usercnt >= 1 on pgscan_timer so the periodic pgscan sampler's
+-	 * bpf_timer and bpf_wq stay active after the skeleton fds are closed.
++	 * bpf_timer and bpf_wq stay active until runtime disable.
+ 	 */
+ 	pgscan_timer_map = bpf_map_get_with_uref(skel->maps.pgscan_timer.map_fd);
+ 	if (IS_ERR(pgscan_timer_map)) {
+@@ -92,15 +107,23 @@ static int __init bpf_preload_oomd_reactive_init(void)
+ 		goto out_close;
+ 
+ 	/*
+-	 * This reference keeps the policy attached. The link has an ID so
+-	 * userspace can inspect it via bpftool link, detach it via
+-	 * BPF_LINK_DETACH, or replace it via BPF_LINK_UPDATE.
++	 * This reference keeps the policy attached until runtime disable. The
++	 * link has an ID so userspace can also inspect it via bpftool link or
++	 * replace it via BPF_LINK_UPDATE.
+ 	 */
+-	link = bpf_link_get_from_fd(skel->links.oomd_react_ops_fd);
++	policy_link = bpf_link_get_from_fd(skel->links.oomd_react_ops_fd);
+ 	oomd_preload_close_and_clear_fd(&skel->links.oomd_react_ops_fd);
+-	if (IS_ERR(link)) {
+-		err = PTR_ERR(link);
+-		link = NULL;
++	if (IS_ERR(policy_link)) {
++		err = PTR_ERR(policy_link);
++		policy_link = NULL;
++		goto out_close;
++	}
 +
-+static int psi_preload_maps(struct bpf_preload_map_info *maps)
++	stop_prog = bpf_prog_get_type(skel->progs.stop.prog_fd,
++				      BPF_PROG_TYPE_SYSCALL);
++	if (IS_ERR(stop_prog)) {
++		err = PTR_ERR(stop_prog);
++		stop_prog = NULL;
+ 		goto out_close;
+ 	}
+ 
+@@ -116,6 +139,7 @@ static int __init bpf_preload_oomd_reactive_init(void)
+ 		goto out_close;
+ 
+ 	bpf_preload_maps_register(&reactive_preload_ops);
++	maps_registered = true;
+ 
+ out_close:
+ 	/*
+@@ -136,10 +160,11 @@ static int __init bpf_preload_oomd_reactive_init(void)
+ out:
+ 	oomd_reactive_bpf__destroy(skel);
+ 	if (err) {
+-		oomd_preload_detach_and_put_link(&link);
+-		free_maps();
++		reactive_teardown();
+ 		pr_warn("failed to attach the reactive OOM policy: %d\n", err);
+ 	}
++	reactive_state.initialized = true;
++	mutex_unlock(&reactive_state.lock);
+ 	return err;
+ }
+ late_initcall_sync(bpf_preload_oomd_reactive_init);
+diff --git a/kernel/bpf/preload/bpf_preload_oomd_threshold.c b/kernel/bpf/preload/bpf_preload_oomd_threshold.c
+index 1719e6380b7e..192138bde728 100644
+--- a/kernel/bpf/preload/bpf_preload_oomd_threshold.c
++++ b/kernel/bpf/preload/bpf_preload_oomd_threshold.c
+@@ -12,13 +12,11 @@
+ #include "oomd/oomd_threshold.lskel-big-endian.h"
+ #endif
+ 
+-static bool enabled = true;
+-module_param(enabled, bool, 0444);
+-MODULE_PARM_DESC(enabled, "Start built-in BPF OOMd free memory threshold trigger at boot (default: 1)");
+-
++static struct bpf_prog *stop_prog;
+ static struct bpf_map *config_map;
+ static struct bpf_map *stats_map;
+ static struct bpf_map *reclaim_timer_map;
++static bool maps_registered;
+ 
+ static int threshold_preload_maps(struct bpf_preload_map_info *maps)
+ {
+@@ -37,21 +35,37 @@ static struct bpf_preload_map_ops threshold_preload_ops = {
+ 	.num_maps = 2,
+ };
+ 
+-static void free_maps(void)
++static void threshold_teardown(void)
+ {
++	if (maps_registered) {
++		bpf_preload_maps_unregister(&threshold_preload_ops);
++		maps_registered = false;
++	}
++	if (stop_prog) {
++		oomd_preload_run_syscall_prog(stop_prog);
++		bpf_prog_put(stop_prog);
++		stop_prog = NULL;
++	}
++	oomd_preload_put_map_uref(&reclaim_timer_map);
+ 	oomd_preload_put_map(&config_map);
+ 	oomd_preload_put_map(&stats_map);
+-	oomd_preload_put_map_uref(&reclaim_timer_map);
+ }
+ 
++DEFINE_OOMD_PRELOAD_STATE(threshold_state, threshold_teardown);
++module_param_cb(enabled, &oomd_preload_enabled_ops, &threshold_state, 0644);
++MODULE_PARM_DESC(enabled, "Start built-in BPF OOMd free memory threshold trigger at boot (default: 1; write 0 to stop and release)");
++
+ static int __init bpf_preload_oomd_threshold_init(void)
+ {
+-	struct oomd_threshold_bpf *skel;
+-	struct bpf_prog *start_prog = NULL;
+-	int err;
++	struct oomd_threshold_bpf *skel = NULL;
++	struct bpf_prog *start_prog;
++	int err = 0;
+ 
+-	if (!enabled || mem_cgroup_disabled()) {
+-		enabled = false;
++	mutex_lock(&threshold_state.lock);
++	if (!threshold_state.enabled || mem_cgroup_disabled()) {
++		threshold_state.enabled = false;
++		threshold_state.initialized = true;
++		mutex_unlock(&threshold_state.lock);
+ 		return 0;
+ 	}
+ 
+@@ -73,7 +87,7 @@ static int __init bpf_preload_oomd_threshold_init(void)
+ 
+ 	/*
+ 	 * Keep usercnt >= 1 on reclaim_timer so bpf_timer and bpf_wq stay
+-	 * active after the skeleton fds are closed.
++	 * active until runtime disable.
+ 	 */
+ 	reclaim_timer_map = bpf_map_get_with_uref(skel->maps.reclaim_timer.map_fd);
+ 	if (IS_ERR(reclaim_timer_map)) {
+@@ -82,11 +96,18 @@ static int __init bpf_preload_oomd_threshold_init(void)
+ 		goto out_close;
+ 	}
+ 
++	stop_prog = bpf_prog_get_type(skel->progs.stop.prog_fd,
++				      BPF_PROG_TYPE_SYSCALL);
++	if (IS_ERR(stop_prog)) {
++		err = PTR_ERR(stop_prog);
++		stop_prog = NULL;
++		goto out_close;
++	}
++
+ 	start_prog = bpf_prog_get_type(skel->progs.start.prog_fd,
+ 				       BPF_PROG_TYPE_SYSCALL);
+ 	if (IS_ERR(start_prog)) {
+ 		err = PTR_ERR(start_prog);
+-		start_prog = NULL;
+ 		goto out_close;
+ 	}
+ 	err = oomd_preload_run_syscall_prog(start_prog);
+@@ -95,6 +116,7 @@ static int __init bpf_preload_oomd_threshold_init(void)
+ 		goto out_close;
+ 
+ 	bpf_preload_maps_register(&threshold_preload_ops);
++	maps_registered = true;
+ 
+ out_close:
+ 	/*
+@@ -110,9 +132,11 @@ static int __init bpf_preload_oomd_threshold_init(void)
+ out:
+ 	oomd_threshold_bpf__destroy(skel);
+ 	if (err) {
+-		free_maps();
++		threshold_teardown();
+ 		pr_warn("failed to start threshold OOM trigger: %d\n", err);
+ 	}
++	threshold_state.initialized = true;
++	mutex_unlock(&threshold_state.lock);
+ 	return err;
+ }
+ late_initcall_sync(bpf_preload_oomd_threshold_init);
+diff --git a/kernel/bpf/preload/oomd_preload.h b/kernel/bpf/preload/oomd_preload.h
+index 0da8f3c22a3d..2a07eaaeec2b 100644
+--- a/kernel/bpf/preload/oomd_preload.h
++++ b/kernel/bpf/preload/oomd_preload.h
+@@ -3,9 +3,85 @@
+ #define _BPF_PRELOAD_OOMD_PRELOAD_H
+ 
+ #include <linux/bpf.h>
++#include <linux/capability.h>
+ #include <linux/fdtable.h>
+ #include <linux/filter.h>
++#include <linux/moduleparam.h>
++#include <linux/mutex.h>
+ #include <linux/rcupdate_trace.h>
++#include <linux/sysfs.h>
++
++struct oomd_preload_state {
++	struct mutex lock;
++	void (*teardown)(void);
++	bool enabled;
++	bool initialized;
++};
++
++#define DEFINE_OOMD_PRELOAD_STATE(name, teardown_fn)	\
++	static struct oomd_preload_state name = {	\
++		.lock = __MUTEX_INITIALIZER(name.lock),	\
++		.teardown = (teardown_fn),		\
++		.enabled = true,			\
++	}
++
++static inline int oomd_preload_param_set_enabled(const char *val,
++						 const struct kernel_param *kp)
 +{
-+	strscpy(maps[0].map_name, "oomd_psi_threshold_pct", sizeof(maps[0].map_name));
-+	maps[0].map = threshold_map;
-+	strscpy(maps[1].map_name, "oomd_psi_monitored_cgid", sizeof(maps[1].map_name));
-+	maps[1].map = monitored_cgid_map;
-+	strscpy(maps[2].map_name, "oomd_psi_cooldown_ms", sizeof(maps[2].map_name));
-+	maps[2].map = cooldown_map;
-+	strscpy(maps[3].map_name, "oomd_psi_stats", sizeof(maps[3].map_name));
-+	maps[3].map = stats_map;
++	struct oomd_preload_state *st = kp->arg;
++	bool new_val;
++	int err;
++
++	if (!val) {
++		new_val = true;
++	} else {
++		err = kstrtobool(val, &new_val);
++		if (err)
++			return err;
++	}
++
++	mutex_lock(&st->lock);
++	if (!st->initialized) {
++		st->enabled = new_val;
++		mutex_unlock(&st->lock);
++		return 0;
++	}
++	if (!capable(CAP_SYS_ADMIN)) {
++		mutex_unlock(&st->lock);
++		return -EPERM;
++	}
++	if (new_val == st->enabled) {
++		mutex_unlock(&st->lock);
++		return 0;
++	}
++	if (new_val) {
++		mutex_unlock(&st->lock);
++		return -EOPNOTSUPP;
++	}
++
++	st->teardown();
++	st->enabled = false;
++	mutex_unlock(&st->lock);
 +	return 0;
 +}
 +
-+static struct bpf_preload_map_ops psi_preload_ops = {
-+	.preload = psi_preload_maps,
-+	.owner = THIS_MODULE,
-+	.num_maps = 4,
++static inline int oomd_preload_param_get_enabled(char *buffer,
++						 const struct kernel_param *kp)
++{
++	struct oomd_preload_state *st = kp->arg;
++	bool val;
++
++	mutex_lock(&st->lock);
++	val = st->enabled;
++	mutex_unlock(&st->lock);
++	return sysfs_emit(buffer, "%c\n", val ? 'Y' : 'N');
++}
++
++static const struct kernel_param_ops oomd_preload_enabled_ops = {
++	.flags = KERNEL_PARAM_OPS_FL_NOARG,
++	.set = oomd_preload_param_set_enabled,
++	.get = oomd_preload_param_get_enabled,
 +};
-+
-+static void free_maps(void)
-+{
-+	oomd_preload_put_map(&threshold_map);
-+	oomd_preload_put_map(&monitored_cgid_map);
-+	oomd_preload_put_map(&cooldown_map);
-+	oomd_preload_put_map(&stats_map);
-+	oomd_preload_put_map_uref(&wq_map);
-+}
-+
-+static int __init bpf_preload_oomd_psi_init(void)
-+{
-+	struct oomd_psi_bpf *skel;
-+	struct bpf_link *tp_link = NULL;
-+	int tp_fd = -1;
-+	int err;
-+
-+	if (!enabled || mem_cgroup_disabled()) {
-+		enabled = false;
-+		return 0;
-+	}
-+
-+	skel = oomd_psi_bpf__open();
-+	if (!skel) {
-+		err = -ENOMEM;
-+		goto out;
-+	}
-+	err = oomd_psi_bpf__load(skel);
-+	if (err)
-+		goto out;
-+
-+	err = oomd_preload_take_map_ref(skel->maps.pressure_threshold_pct.map_fd,
-+					&threshold_map);
-+	if (err)
-+		goto out_close;
-+	err = oomd_preload_take_map_ref(skel->maps.monitored_cgid.map_fd,
-+					&monitored_cgid_map);
-+	if (err)
-+		goto out_close;
-+	err = oomd_preload_take_map_ref(skel->maps.cooldown_ms.map_fd,
-+					&cooldown_map);
-+	if (err)
-+		goto out_close;
-+	err = oomd_preload_take_map_ref(skel->maps.stats.map_fd, &stats_map);
-+	if (err)
-+		goto out_close;
-+
-+	/*
-+	 * Keep usercnt >= 1 on wq_map so bpf_wq callbacks can be initialized
-+	 * and scheduled after the skeleton fds are closed.
-+	 */
-+	wq_map = bpf_map_get_with_uref(skel->maps.wq_map.map_fd);
-+	if (IS_ERR(wq_map)) {
-+		err = PTR_ERR(wq_map);
-+		wq_map = NULL;
-+		goto out_close;
-+	}
-+
-+	tp_fd = skel_raw_tracepoint_open(NULL, skel->progs.oomd_psi_avgs.prog_fd);
-+	if (tp_fd < 0) {
-+		err = tp_fd;
-+		goto out_close;
-+	}
-+	tp_link = bpf_link_get_from_fd(tp_fd);
-+	close_fd(tp_fd);
-+	if (IS_ERR(tp_link)) {
-+		err = PTR_ERR(tp_link);
-+		tp_link = NULL;
-+		goto out_close;
-+	}
-+
-+	bpf_preload_maps_register(&psi_preload_ops);
-+
-+out_close:
-+	/*
-+	 * Close all temporary fds explicitly because fd 0 may be allocated
-+	 * early during init and skel_closenz() skips 0 (see bpf_preload_kern.c).
-+	 */
-+	oomd_preload_close_and_clear_fd(&skel->progs.oomd_psi_avgs.prog_fd);
-+	oomd_preload_close_and_clear_fd(&skel->maps.pressure_threshold_pct.map_fd);
-+	oomd_preload_close_and_clear_fd(&skel->maps.monitored_cgid.map_fd);
-+	oomd_preload_close_and_clear_fd(&skel->maps.cooldown_ms.map_fd);
-+	oomd_preload_close_and_clear_fd(&skel->maps.stats.map_fd);
-+	oomd_preload_close_and_clear_fd(&skel->maps.cooldown_state.map_fd);
-+	oomd_preload_close_and_clear_fd(&skel->maps.wq_map.map_fd);
-+out:
-+	oomd_psi_bpf__destroy(skel);
-+	if (err) {
-+		oomd_preload_detach_and_put_link(&tp_link);
-+		free_maps();
-+		pr_warn("failed to attach PSI OOM trigger: %d\n", err);
-+	}
-+	return err;
-+}
-+late_initcall_sync(bpf_preload_oomd_psi_init);
-diff --git a/tools/testing/selftests/bpf/config b/tools/testing/selftests/bpf/config
-index 6ed35468e892..d292dfc20ffd 100644
---- a/tools/testing/selftests/bpf/config
-+++ b/tools/testing/selftests/bpf/config
-@@ -11,6 +11,7 @@ CONFIG_BPF_LSM=y
- CONFIG_BPF_PRELOAD=y
- CONFIG_BPF_PRELOAD_OOMD_REACTIVE=y
- CONFIG_BPF_PRELOAD_OOMD_THRESHOLD=y
-+CONFIG_BPF_PRELOAD_OOMD_PSI=y
- CONFIG_BPF_STREAM_PARSER=y
- CONFIG_BPF_SYSCALL=y
- # CONFIG_BPF_UNPRIV_DEFAULT_OFF is not set
-diff --git a/tools/testing/selftests/bpf/prog_tests/test_oomd_psi.c b/tools/testing/selftests/bpf/prog_tests/test_oomd_psi.c
-index b8db4f54e9ed..b9a082c71822 100644
---- a/tools/testing/selftests/bpf/prog_tests/test_oomd_psi.c
-+++ b/tools/testing/selftests/bpf/prog_tests/test_oomd_psi.c
-@@ -1,7 +1,9 @@
- // SPDX-License-Identifier: GPL-2.0-only
- #include <errno.h>
-+#include <fcntl.h>
- #include <stdio.h>
- #include <string.h>
-+#include <sys/mount.h>
- #include <sys/wait.h>
- #include <sys/xattr.h>
- #include <unistd.h>
-@@ -270,6 +272,190 @@ static void run_user_oomd_psi_slice_test(void)
- 	cleanup_cgroup_environment();
- }
  
-+static bool param_enabled(const char *path)
-+{
-+	char c = 0;
-+	int fd = open(path, O_RDONLY);
-+
-+	if (fd < 0)
-+		return false;
-+	if (read(fd, &c, 1) != 1)
-+		c = 0;
-+	close(fd);
-+	return c == 'Y';
-+}
-+
-+static void run_builtin_oomd_psi_test(void)
-+{
-+	const char *vip_path = TEST_PSI_SLICE "/builtin_vip";
-+	const char *victim_path = TEST_PSI_SLICE "/builtin_victim";
-+	struct memory_holder vip, victim;
-+	struct oomd_decision dec;
-+	int slice_fd = -1, vip_fd = -1, victim_fd = -1;
-+	int thresh_fd = -1, mon_fd = -1, cool_fd = -1, stats_fd = -1, dec_fd = -1;
-+	char bpffs_dir[] = "/tmp/oomd_psi_bpffs_XXXXXX";
-+	char path_buf[PATH_MAX], buf[64];
-+	bool created_bpffs = false, mounted_bpffs = false;
-+	unsigned long long slice_id, victim_id;
-+	__u32 key = 0;
-+	__u64 base_oom, def_thresh = 1;
-+
-+	memory_holder_init(&vip);
-+	memory_holder_init(&victim);
-+
-+	if (access("/proc/pressure/memory", R_OK) != 0) {
-+		printf("%s:SKIP: /proc/pressure/memory is not available\n",
-+		       __func__);
-+		test__skip();
-+		return;
-+	}
-+	if (!param_enabled("/sys/module/bpf_preload_oomd_psi/parameters/enabled")) {
-+		printf("%s:SKIP: bpf_preload_oomd_psi is not enabled\n",
-+		       __func__);
-+		test__skip();
-+		return;
-+	}
-+	if (!param_enabled("/sys/module/bpf_preload_oomd_reactive/parameters/enabled")) {
-+		printf("%s:SKIP: bpf_preload_oomd_reactive is not enabled\n",
-+		       __func__);
-+		test__skip();
-+		return;
-+	}
-+
-+	if (!ASSERT_OK(setup_cgroup_environment(), "setup_cgroup_env"))
-+		goto cleanup;
-+
-+	slice_fd = create_and_get_cgroup(TEST_PSI_SLICE);
-+	if (!ASSERT_GE(slice_fd, 0, "create_slice"))
-+		goto cleanup;
-+	if (read_cgroup_file(TEST_PSI_SLICE, "memory.pressure",
-+			     buf, sizeof(buf))) {
-+		printf("%s:SKIP: cgroup memory.pressure is not available\n",
-+		       __func__);
-+		test__skip();
-+		goto cleanup;
-+	}
-+	snprintf(buf, sizeof(buf), "%lu", 48 * MB);
-+	if (!ASSERT_OK(write_cgroup_file(TEST_PSI_SLICE, "cgroup.subtree_control",
-+					 "+memory"), "enable_memory") ||
-+	    !ASSERT_OK(write_cgroup_file(TEST_PSI_SLICE, "memory.high", buf),
-+		       "set_slice_high"))
-+		goto cleanup;
-+	write_cgroup_file(TEST_PSI_SLICE, "memory.swap.max", "0");
-+	slice_id = get_cgroup_id(TEST_PSI_SLICE);
-+	if (!ASSERT_GT(slice_id, 0, "slice_id"))
-+		goto cleanup;
-+
-+	vip_fd = create_and_get_cgroup(vip_path);
-+	victim_fd = create_and_get_cgroup(victim_path);
-+	if (!ASSERT_GE(vip_fd, 0, "create_vip") ||
-+	    !ASSERT_GE(victim_fd, 0, "create_victim") ||
-+	    !ASSERT_OK(fsetxattr(vip_fd, "user.oomd_omit", "1", 1, 0),
-+		       "omit_vip"))
-+		goto cleanup;
-+	victim_id = get_cgroup_id(victim_path);
-+	if (!ASSERT_GT(victim_id, 0, "victim_id"))
-+		goto cleanup;
-+
-+	if (!ASSERT_OK_PTR(mkdtemp(bpffs_dir), "mkdtemp_bpffs"))
-+		goto cleanup;
-+	created_bpffs = true;
-+	if (!ASSERT_OK(mount("bpf", bpffs_dir, "bpf", 0, NULL), "mount_bpffs"))
-+		goto cleanup;
-+	mounted_bpffs = true;
-+
-+	snprintf(path_buf, sizeof(path_buf), "%s/oomd_psi_threshold_pct", bpffs_dir);
-+	thresh_fd = bpf_obj_get(path_buf);
-+	snprintf(path_buf, sizeof(path_buf), "%s/oomd_psi_monitored_cgid", bpffs_dir);
-+	mon_fd = bpf_obj_get(path_buf);
-+	snprintf(path_buf, sizeof(path_buf), "%s/oomd_psi_cooldown_ms", bpffs_dir);
-+	cool_fd = bpf_obj_get(path_buf);
-+	snprintf(path_buf, sizeof(path_buf), "%s/oomd_psi_stats", bpffs_dir);
-+	stats_fd = bpf_obj_get(path_buf);
-+	snprintf(path_buf, sizeof(path_buf), "%s/oomd_reactive_decisions", bpffs_dir);
-+	dec_fd = bpf_obj_get(path_buf);
-+	if (!ASSERT_GE(thresh_fd, 0, "open_thresh") ||
-+	    !ASSERT_GE(mon_fd, 0, "open_monitored") ||
-+	    !ASSERT_GE(cool_fd, 0, "open_cooldown") ||
-+	    !ASSERT_GE(stats_fd, 0, "open_stats") ||
-+	    !ASSERT_GE(dec_fd, 0, "open_decisions"))
-+		goto cleanup;
-+
-+	/* Default threshold must be 0 (safe no-op until configured). */
-+	if (!ASSERT_OK(bpf_map_lookup_elem(thresh_fd, &key, &def_thresh),
-+		       "read_default_thresh") ||
-+	    !ASSERT_EQ(def_thresh, 0, "default_thresh_zero"))
-+		goto cleanup;
-+
-+	if (!ASSERT_OK(memory_holder_spawn(&vip, 20 * MB, 0, 0, false),
-+		       "spawn_vip") ||
-+	    !ASSERT_OK(memory_holder_spawn(&victim, 500 * MB, MB, 0, false),
-+		       "spawn_victim"))
-+		goto cleanup;
-+
-+	snprintf(buf, sizeof(buf), "%d", vip.pid);
-+	if (!ASSERT_OK(write_cgroup_file(vip_path, "cgroup.procs", buf),
-+		       "place_vip") ||
-+	    !ASSERT_OK(memory_holder_start(&vip), "start_vip") ||
-+	    !ASSERT_OK(memory_holder_wait_ready(&vip), "wait_vip"))
-+		goto cleanup;
-+
-+	snprintf(buf, sizeof(buf), "%d", victim.pid);
-+	if (!ASSERT_OK(write_cgroup_file(victim_path, "cgroup.procs", buf),
-+		       "place_victim"))
-+		goto cleanup;
-+
-+	base_oom = read_stat_fd(stats_fd, OOMD_PSI_STAT_OOM_DECLARED);
-+	if (!ASSERT_OK(set_u64_map(mon_fd, slice_id), "set_pinned_mon") ||
-+	    !ASSERT_OK(set_u64_map(cool_fd, 500), "set_pinned_cool") ||
-+	    !ASSERT_OK(set_u64_map(thresh_fd, 5), "set_pinned_thresh"))
-+		goto cleanup;
-+
-+	if (!ASSERT_OK(memory_holder_start(&victim), "start_victim"))
-+		goto cleanup;
-+	if (!ASSERT_OK(wait_pid_sigkill(&victim), "builtin_victim_killed"))
-+		goto cleanup;
-+
-+	set_u64_map(thresh_fd, 0);
-+	ASSERT_TRUE(wait_stat_above(stats_fd, OOMD_PSI_STAT_OOM_DECLARED,
-+				    base_oom),
-+		    "builtin_psi_stat_incremented");
-+	assert_survived(&vip, "builtin_vip_survived");
-+	if (ASSERT_OK(read_decision(dec_fd, &dec), "read_builtin_psi_decision"))
-+		ASSERT_EQ(dec.target_cgid, victim_id, "builtin_psi_victim");
-+
-+cleanup:
-+	if (thresh_fd >= 0) {
-+		set_u64_map(thresh_fd, 0);
-+		close(thresh_fd);
-+	}
-+	if (mon_fd >= 0) {
-+		set_u64_map(mon_fd, 0);
-+		close(mon_fd);
-+	}
-+	if (cool_fd >= 0) {
-+		set_u64_map(cool_fd, 0);
-+		close(cool_fd);
-+	}
-+	if (stats_fd >= 0)
-+		close(stats_fd);
-+	if (dec_fd >= 0)
-+		close(dec_fd);
-+	if (mounted_bpffs)
-+		ASSERT_OK(umount(bpffs_dir), "umount_bpffs");
-+	if (created_bpffs)
-+		rmdir(bpffs_dir);
-+	memory_holder_cleanup(&victim);
-+	memory_holder_cleanup(&vip);
-+	if (victim_fd >= 0)
-+		close(victim_fd);
-+	if (vip_fd >= 0)
-+		close(vip_fd);
-+	if (slice_fd >= 0)
-+		close(slice_fd);
-+	cleanup_cgroup_environment();
-+}
-+
- /*
-  * Serialized because this test attaches to the global psi_avgs_work_tp
-  * tracepoint and drives real memory pressure under memory.high.
-@@ -278,4 +464,6 @@ void serial_test_oomd_psi(void)
+ static inline int oomd_preload_run_syscall_prog(struct bpf_prog *prog)
  {
- 	if (test__start_subtest("user_oomd_psi_slice_selection"))
- 		run_user_oomd_psi_slice_test();
-+	if (test__start_subtest("builtin_oomd_psi"))
-+		run_builtin_oomd_psi_test();
- }
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
