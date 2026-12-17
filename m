@@ -1,70 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 30F17606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 16:19:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E1CE1606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 16:19:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PjrIH9NA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHLZfY2D
 Received: by kanga.kvack.org (Postfix)
-	id 16B7C6B05B6; Thu, 17 Dec 2026 11:19:39 -0500 (EST)
+	id 33FC76B05B7; Thu, 17 Dec 2026 11:19:40 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0F4AB6B05B7; Thu, 17 Dec 2026 11:19:39 -0500 (EST)
+	id 316816B05B8; Thu, 17 Dec 2026 11:19:40 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EFDDD6B05B8; Thu, 17 Dec 2026 11:19:38 -0500 (EST)
+	id 22D996B05B9; Thu, 17 Dec 2026 11:19:40 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id C67D06B05B6
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 11:19:38 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 408E8C0204
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 16:19:38 +0000 (UTC)
-X-FDA: 85553985636.22.1DDB268
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id EF8D66B05B7
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 11:19:39 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 75CF11C2784
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 16:19:39 +0000 (UTC)
+X-FDA: 85553985678.26.0D4709E
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 801E38000D
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 16:19:36 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PjrIH9NA;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by imf18.hostedemail.com (Postfix) with ESMTP id 9E6931C001B
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 16:19:37 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XHLZfY2D;
+	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797524376;
-	b=munw92gZtDw6QYD8EJZtnhjMvLUXLf2zAKEz8qiBH3e+z/VoGLNtSCqiDW0PWcATP82Re/
-	ULIPfeIzn48FswdEfpvMAEDU/+RxzFFnnisS16w5lE1JyfIhrYLXDsy7MzYr+jC/2ENNEb
-	6PNGalmIMA1BO7E3luS5+VkIMf0MlAY=
+	t=1797524377;
+	b=2TGnZ56oz0Yqn4o6fqpE2bRNMVvUBwfCjwEknAT7zdagxZAdvxlYPdRHQDFTRpJQrpHEGN
+	Q9rHIVeDXHIO7NQUZnh6s+xZv4DuTovR6dFti9Yc83cgKRopun5fECryMQd7Loj3MdCYZl
+	noafuC5Ifj2xpxM+7gICTHB8/LUdce8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797524376;
+	s=arc-20220608; t=1797524377;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0LecEcDsIq4iIuTAfJnaOy93IcCj+I5hM8nr+aRkbAw=;
-	b=ZVfKeMWCI4ZgnB6B3MnuHVoH8qPoDLDe5cZdtHTEu1WBzUlrts0oPjLN0DZ4CnfoPzXe1q
-	TCMs2YfCF2o3k4/aXTnGaVSGtR8zWfK8YjCg6pbgL/Y5LJvgMMDmrtwZr7HscOrrzTN/sq
-	gLJMBAL5u74dy58NzzLQhaE66Uw7Aw8=
+	bh=oDbv/4LqaYkAh+G/t2W03T1PjqjDZ+4G8ZxAfjf7oK0=;
+	b=58mw65WxqXmcIVGKWdiK6RvVIsdK5fBd4kUklwqSbsp5IR/FASNuO7KS02wb3+peCm4Dex
+	1M8brHarF287th66J6LDfgq7WheIjHnf0VjTDptNyQ9E/qoJaxsKnDasemTaFSaD7qGTIM
+	E8ARXIU1VGLhdHfszM3LRWdMw2a3P2g=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PjrIH9NA;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XHLZfY2D;
+	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D036F41401;
-	Thu, 17 Dec 2026 16:19:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F24B1F000D9;
-	Thu, 17 Dec 2026 16:19:35 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id F1706438B8;
+	Thu, 17 Dec 2026 16:19:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35BC41F000D9;
+	Thu, 17 Dec 2026 16:19:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797524375;
-	bh=0LecEcDsIq4iIuTAfJnaOy93IcCj+I5hM8nr+aRkbAw=;
+	s=k20260515; t=1797524376;
+	bh=oDbv/4LqaYkAh+G/t2W03T1PjqjDZ+4G8ZxAfjf7oK0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PjrIH9NAqMKDa8+rr0Z2vvCDKR+h5qkgVI0CyhARh2H3ujjb0gsJ4t5hjpCQnasOt
-	 g9N4CO0TDNbP/9Grjkokqk7oM+rZiyLLVdPHzGilZ2PuAqhaP+umN16sHfgJFqO+dT
-	 8xcpNUwL0AEByRkI5SWUck8Z6XOu5shxA9LMHL8gxSv5VeAutmxYYCmuyzoP5dBMv4
-	 rrdLERo35A70SYeXUPm2+G4hSMN5/7CQpTWdkoDyh9qAxxE2JIwKNMLa8o6u3/C1K2
-	 bCnLOkVfvOoXGRxIw/gi3uw2B32JOs3Zcci6yo0daBm8c10emh+8CQf22ZUHIbHWNh
-	 wyZ9Z5W4tR48A==
-Message-ID: <sashiko-outbox-275639@kernel.org>
+	b=XHLZfY2DMBAPhBr3/1BWRQJvUM5JOzbK5tC+ZZvp7oXA9s+ac2XEwCxb9YJ9dGiNM
+	 5R7khBiYtSSZZU/umEQRk2c/T8V02SzZfHcgob98/xZoZU7SjD/zMcWmVAnjinJvfS
+	 HTlL5cbmfr0H/xND6YGB5xCHsM19zZ3+vVE2FkgqYvkVDv72NftOWS/17gbt/1VomN
+	 vSOYgh7tArbSHLgTY2Id4PjyV27/zcO5h8SpqAa83WSiYvTk903+tJAbaUKsQ6x0Ps
+	 EXYo/sOieiIkAB22z215KAYO7T5IaEHdFOul9HcRKcI6rv36ZNwrp7HOcFc0GYAJsh
+	 B2/dHdU9X/JNA==
+Message-ID: <sashiko-outbox-275640@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 3/4] mm/slab: add a kunit test for
- __krealloc_node_track_caller()
+Subject: Re: [PATCH RFC v2 4/4] devres: add kunit tests for devm_krealloc()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>, "Greg
  Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Danilo
@@ -74,26 +73,26 @@ To: "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>, "Greg
  Shevchenko" <andriy.shevchenko@linux.intel.com>
 Cc: "Hao Li" <hao.li@linux.dev>, "Christoph Lameter" <cl@gentwo.org>, "David
  Rientjes" <rientjes@google.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, linux-mm@kvack.org
-In-Reply-To: <20261216-devm-krealloc-gfp-zero-v2-3-a0d88554d3ef@oss.qualcomm.com>
+In-Reply-To: <20261216-devm-krealloc-gfp-zero-v2-4-a0d88554d3ef@oss.qualcomm.com>
 References: <20261216-devm-krealloc-gfp-zero-v2-0-a0d88554d3ef@oss.qualcomm.com>
- <20261216-devm-krealloc-gfp-zero-v2-3-a0d88554d3ef@oss.qualcomm.com>
+ <20261216-devm-krealloc-gfp-zero-v2-4-a0d88554d3ef@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 16:19:34 +0000
+Date: Thu, 17 Dec 2026 16:19:35 +0000
+X-Stat-Signature: y5ja8x7ay4xmj4aou7jhao8itddkukmx
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 801E38000D
-X-Stat-Signature: h1r4qseotddbbtfa8qk9ebygnqwaykrp
+X-Rspamd-Queue-Id: 9E6931C001B
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797524376-638361
-X-HE-Meta: U2FsdGVkX18hT8OjxHgn4DZVE80cYmtmIVa0ddQc6rXMyPZ/sWvFhXtDSq2RDg/s89s11yR4FGkbYPn3dpoaZc8uWrgiHXBQLe9luBC971YG8aG9UaL9aRFy4XRes5BhHILXfUlj4K3SOOKq7nOvjCisOR4MxpGyWI94FZNe94sjb1MnIpnd1Ao6gdMChTLnU0bxG8i712rmZUrRudNki0Ve5iHy0v6KsJx9YEb9ezYpU6QauIMNHhbNCWTF+Y7GlG9wG0GiDq+29TSJpo1eyY8jL1li+TXy8AriwfStT9wq7haj/tiGW7NwKwNpme5gl4FqlMyMlXliUMgiNgvSggVgobrhCdFKbpRszTwLuVmaeq26gscc6G9bHiPrM/5mzsaxOonlKhPiQHaXmlWcmeajg9xGWr+txyHd1I6NXfuMenqehFGHmXWAhUIeWH5LsYorV6R++cLOJbpb3ogNmYorgIcjz+OQx8GDva+KmFFUK/9WHG0u4FklrqXF/ce5eKRQwWCO6ih0OJunZ8u+MDAZ/tet5eE4fIqERE9R/tgXbbf0ioDyrgdCKaLKvJ4V9kmlqQ3h+keDMhGN1bXS6ReDBdwYD1UeFMdZLy6rCDaFL+UJXQwci3IpUMLcQaf+1uZPn9OrgFw0jYWyxNB9CI+kBVIeXnx4dzCyBVi3Zldl1oB2iX/v/2w6aUo/TCiNO6gnEehUfq5ziUYG/B7v4+K8jsPaaeGWiU338v5lvWyfrxb6Xaq+fDCvRVF3yAa/YTnsatszKrfjh133ZWEBBqkA+cOmImwfsZ25EN3740F7pgZQjiVILQ41kapW4zz4AI1E8AQFrfCyHu6VYIcoeGSGB5CR2llsSoZWtpnzdX0n9uqjWdT8o1ZOus3a+b7ePbsMozb0OXkIuDYVeG/Ne133mgODGAw8O2T5BRjoO2QpaYi4PPWgdBdMuAjX9GjJ8LxtZKMOc9D1xk3z8Y5
- l7qcUjSx
- nVVCRw7O8g7FT7IAl8vZjgF58AEzoYjc+zUscqcLr/yaQLjglGeUuHGYnV/kjwIpgO4pfzz4JqUGVHaLw3lnmlPwmvU69k4phQj7Ov1QX9tDVIGgz5hxHee+vbCQXWlWZFYz0Lu7YyhZ8h5hN5R1Ir4tjcoy4cSut2x9QZG4hn5HkWNMrWnJmCA9Dpj2MQDCrlADOtq+ZalQETUugnR2EfG2Am6Bzg0W26tsbpLm5UOqb5PvunjfZoXQGSkYNAVD0Ph/PR2EOZV5IDF4OOoy5oPEfryTU0mKNYKoykZuqmixcfdRIkQHN9WBZ+s+rVRoyGzIEt+83OFhkQvUSV/meoWowbqc5MMbJ2fNuYnY5Ip5kIqRkzSlVT/KvHMWe/YYedxEz4BCCLc1iSc0kvCsLeIUm47OFoZ25GASNTebwdUkGGsPNMccNgPQzxdUO2mJirkzXmvS6xd2uThyujcmfun8B85lhjhJ+SI+ULBI0JE4ZSQpMUQNAxFW0DndaruqbKhI+wfYZ0bouAGjekR1lGGcH4thkIJViZovdcTWg65lGOAPrn1SzRUu34IU6ow+0gVus1gVUvRrjuI+OtSxpiGOaJpNEOQeUKFVZxHnvPaFjf7pz2RvEAXgws20A+mN80w4PhXXVRW5bA59tsTgda00/BMhtdr8HX679azptOhAU1Q+jP1j8JLOtNgaSs0Szyyvtb6t/gsAoIUsImZRdEDV0OxuzDNQyah1ylzeY3KsVSLbnIDcic8v7jbnCrcpy4W5LqHn3qrMLBfp16ct0dda518Tg+PrzkVCx3x06YkTBlAskgAeFAypPQdOQCUobyGyG
+X-HE-Tag: 1797524377-718088
+X-HE-Meta: U2FsdGVkX1+66xJcPFRCKoSTbhGqNoHj7PPvJsV0XblUuKz8gkzDqU09fGgrLZ24fBTSMcfasGXps/kPi13A3SdB76VDZik+HcjN7H2u+3inFAcy8zqFdIqwIngdaIWpzExy2OvWvpuYVUHHnNeL8FIEfyggRfr+j5m99AiEveqwFESBTcmjwPys+Mq9aRpxM6Ku+eKJ4fJ+B9SLCHomqg97IJMdji/qNDKI0oHlmXxYkVOMHX1fx1mulelv78kd6wtyqdFD+sR6jGaLYWucYEjzxLySWapnKKZ2k5vMfrwertd1oFwmE3qb+UqfmJ2PWvjphDxFRdM3Y7IB8ST3MGufq3LgfYXJYBIZlC4/MM2qEa8lvB96i2m+LHRVY3XUQ6k5+ajC3ULH9RoW+XEhAJK8sWyiFqrzBNEw8/2p639a6bqodcCvn6dkzs1aXQWTu6QP9wU5RF087CO3YpiwWPBHtrowNSTvtA+ltL41g6Fh+0kc4x0vMdXNOlcZcq80mDpboNFc7rAmVWQbX1GfbX6WCDCVPyNG+QlxhnYrTKV9b9CBoccPiaPxkn+cDt8609C+2j4FCyKv98C6GHc717rnlbJFEDYKzMd2PDJZF4Nt8us2tHnSSc7guwbklm8TlnoQhZ1RDWVGy+jcSU33rdiTeUrTS9TVLFIAx+mMR8gSwofS1vQA83CAEZgtNZMmbaUInr1DyOPokmMbIEbO8z4oTweiYYfErguK5c9jUGxEppbs7LlKS29NqCCAR3bREQuPt1c75Wla8WHp4FyELxOW+mYDREHd6Bgjrn2UFgOtVBDFRkg16FUFvZyavzvIZJ6QOEUCm16MhpyQnVOCKvhK2korcYAJvx4PC9RUDxze9UkorpOeQG+aTUcKDiZq///P0knnT5cVWAsTXr9hym1W9b6XRnRvTYvGFoReyVjQl0/0zEtcck4M3htGTfIWbSiEQjc5wdluUv58C7w
+ lP6wBWfS
+ P6pgD2OdiWtt7VCscJRgBtxSa8/f17MIJjaimdru75wi+MPiBFh+d2eaSdG4BunHjjl8k6iHLOCVVPY7+e/Fcz4WaG+myVrx+7ktJXAONPq5Pfg64mpK/Asm+namB29lFkeR5IKReqzsKFEV1zXIh3/C7awsBBZe3MDL52RztDKmQlZDSw8zhrOX2Cf3YBY3xiCCwcW2C2uznE59821Z68FP84MseQySNfpmTgYOTZ7oQffldt0FtxdO1/l+ASnrc+sMWM4krxtSgcQ9dj1NjxlnqrqOQfB/b4sVj6uIPhk41FhAWhZ7zK7BbkXuhzZ7Xc6LNZBxPgnYu3pDFDisy9wnsGIrP+iYJpmX4LTWlxsdv9MyFAGCn1uwIRuNhKFnPoZUPLivzDcezA9HFCFM3uzl3z5AQ6xpzMMLiT0W0quKdzSuFZYHxPntSxFwvulOpw1p1AJWxidBgblf2/djg941QXNmhIgZBgfgC9efahMdVXzclIbplne2Rl0UcDGEOX7n+C6aysxhq9QVMCoE4PMDZWxOzK4/r4Mx2g/9E2YHfK78GIA9lsTorzXWcYPpvDgBKt5sE2NjbVIwfCKgfU4zkCqgZEQ3JJj0ZulMoSQaXnvjrxRQVc+8oPnEdjzsHzkFRr8a9R7otOEQdOzoK3y4b1K6Jahkvp5FY5Y9NM38HCneJdDbzcYHkBHktXKjMzNN/Wd2d4zG8UUJCy+LVWPZmKvB6vAqlDcSQP0VnxFC6a9CMB1Q/k3bi3td+yHLoLRiGQlyNZu6VKrUMx5zjmq2hR0JSLLmuUjRjxDjZLeWcKaHAvEbGhb+f24YetPUwRGy4
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,85 +101,144 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Low] mm/slab: tagged redzone read in
-  test_krealloc_track_caller_no_free()
-- [Low] mm/slab: slab object and cache leak on assert abort in
-  slub_kunit
+- [Low] devres: unlocked memcpy of node.entry in devm_krealloc() races
+  with list
+- [Low] devres: devres-test warning count checks fail when CONFIG_BUG is
+  disabled
+- [Low] devres: uninitialized pointer q read in devres-test when
+  suppression fails
 --
 
-commit 42b264d190b2b7b4997937ed90f32e873e0f443c
+commit e8ca07298b0dd8d96a3b0140a5f256cdafda817c
 Author: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-mm/slab: add a kunit test for __krealloc_node_track_caller()
+devres: add kunit tests for devm_krealloc()
 
-This commit exports __krealloc_node_track_caller_noprof() for KUnit and
-adds a test case verifying in-place and moving reallocations without
-freeing the old object.
+This commit adds a KUnit test suite covering devm_krealloc(), including
+in-place shrinking and growing with __GFP_ZERO, moving chunks, NULL and
+zero-size arguments, and rejecting unmanaged or foreign-device chunks.
 
-> diff --git a/lib/tests/slub_kunit.c b/lib/tests/slub_kunit.c
-> index 40427f7edf4cc..c0464fbf33f33 100644
-> --- a/lib/tests/slub_kunit.c
-> +++ b/lib/tests/slub_kunit.c
-> @@ -324,6 +324,79 @@ static void test_krealloc_redzone_zeroing(struct kun=
-it *test)
->  	kmem_cache_destroy(s);
->  }
-> =20
-> +static void test_krealloc_track_caller_no_free(struct kunit *test)
-> +{
-> +	u8 *p, *q;
-> +	int i;
-> +	struct kmem_cache *s =3D test_kmem_cache_create("TestSlub_krealloc_nofr=
-ee", 64,
-> +				SLAB_KMALLOC|SLAB_STORE_USER|SLAB_RED_ZONE|
-> +				SLAB_POISON|SLAB_CONSISTENCY_CHECKS);
-> +
-> +	p =3D alloc_hooks(__kmalloc_cache_noprof(s, GFP_KERNEL, 48));
-> +	memset(p, 0xff, 48);
-> +
-> +	kasan_disable_current();
-> +	OPTIMIZER_HIDE_VAR(p);
-> +
-> +	/* Shrink: must be done in place, same rules as krealloc(). */
-> +	q =3D __krealloc_node_track_caller(p, 40, GFP_KERNEL | __GFP_ZERO,
-> +					 NUMA_NO_NODE);
-> +	KUNIT_EXPECT_PTR_EQ(test, q, p);
-> +	for (i =3D 0; i < 40; i++)
-> +		KUNIT_EXPECT_EQ(test, p[i], 0xff);
-> +	for (i =3D 40; i < 64; i++)
-> +		KUNIT_EXPECT_EQ(test, p[i], SLUB_RED_ACTIVE);
-
-[Severity: Low]
-Will reading the redzone bytes through p trigger a hardware tag-check
-fault under CONFIG_KASAN_HW_TAGS?
-
-kasan_disable_current() is a no-op under Hardware Tag-Based KASAN, while
-__kasan_krealloc() tags [48, 64) with KASAN_SLAB_REDZONE.  Reading
-p[48..63] via the tagged pointer faults on arm64 MTE systems; reading
-through kasan_reset_tag(p) avoids this across all KASAN modes.
+> diff --git a/drivers/base/test/devres-test.c b/drivers/base/test/devres-t=
+est.c
+> new file mode 100644
+> index 0000000000000..6a5a4d68ca94c
+> --- /dev/null
+> +++ b/drivers/base/test/devres-test.c
+> @@ -0,0 +1,199 @@
 
 [ ... ]
 
-> +	/* Grow into a bigger 128B object: the object must be moved... */
-> +	q =3D __krealloc_node_track_caller(p, 112, GFP_KERNEL | __GFP_ZERO,
-> +					 NUMA_NO_NODE);
-> +	KUNIT_ASSERT_NOT_NULL(test, q);
+> +static void devm_krealloc_grow_move_test(struct kunit *test)
+> +{
+> +	struct device *dev =3D devres_test_device(test, "devres-test");
+> +	u8 *p, *q;
+> +	int i;
+> +
+> +	p =3D devm_kzalloc(dev, 16, GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_NULL(test, p);
+> +	for (i =3D 0; i < 16; i++)
+> +		p[i] =3D i;
+> +
+> +	q =3D devm_krealloc(dev, p, 2048, GFP_KERNEL | __GFP_ZERO);
 
 [Severity: Low]
-Does this assertion leak p and the slab cache s if the 112-byte
-reallocation fails?
+Can the moving path exercised here trigger a KCSAN data race on
+old_dr->node.entry in devm_krealloc()?
 
-KUNIT_ASSERT_NOT_NULL() aborts the test kthread immediately via
-kthread_exit(), skipping kfree(p) and kmem_cache_destroy(s).  That
-permanently leaks both and leaves TestSlub_krealloc_nofree registered in
-slab_caches, causing duplicate cache-name warnings on subsequent runs.
+In commit "devres: use __krealloc_node_track_caller() in devm_krealloc()",
+devm_krealloc() drops dev->devres_lock while old_dr is still linked on
+dev->devres_head and then passes old_dr to __krealloc_node_track_caller().
+Because struct list_head entry sits at offset 0 of struct devres_node and
+struct devres, __do_krealloc() copies old_dr->node.entry with an unlocked
+memcpy() when moving to a larger slab:
 
-Registering cleanup via kunit_add_action_or_reset() would ensure p and s
-are freed even when an assertion aborts the test.
+CPU0                              CPU1
+devm_krealloc()
+  spin_unlock(&dev->devres_lock)
+  __krealloc_node_track_caller()
+    __do_krealloc()
+      memcpy(ret, old_dr, ...)
+        reads old_dr->node.entry  <-- data race
+                                  add_dr() / devres_remove()
+                                    spin_lock(&dev->devres_lock)
+                                    writes old_dr->node.entry
+
+Although devm_krealloc() overwrites new_dr->node.entry with
+INIT_LIST_HEAD() before linking it, the concurrent unlocked read against
+list updates on an adjacent devres entry will report a data race under
+CONFIG_KCSAN.
+
+[ ... ]
+
+> +/* NULL pointer: equivalent of devm_kmalloc(), the result must be manage=
+d. */
+> +static void devm_krealloc_null_test(struct kunit *test)
+> +{
+> +	struct device *dev =3D devres_test_device(test, "devres-test");
+> +	u8 *p, *q;
+> +	int i;
+> +
+> +	p =3D devm_krealloc(dev, NULL, 32, GFP_KERNEL | __GFP_ZERO);
+> +	KUNIT_ASSERT_NOT_NULL(test, p);
+> +	for (i =3D 0; i < 32; i++)
+> +		KUNIT_EXPECT_EQ(test, p[i], 0);
+> +
+> +	kunit_warning_suppress(test) {
+> +		q =3D devm_krealloc(dev, p, 16, GFP_KERNEL);
+> +		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 0);
+> +	}
+> +	KUNIT_EXPECT_PTR_EQ(test, q, p);
+> +}
+
+[Severity: Low]
+Can q be read uninitialized here if kunit_start_suppress_warning() fails?
+
+kunit_warning_suppress() expands to a for loop that executes zero times
+when kunit_start_suppress_warning() returns NULL (for example if
+kunit_kzalloc() fails, which only calls non-aborting KUNIT_FAIL()).  The
+same uninitialized read of q occurs in devm_krealloc_wrong_device_test()
+and devm_krealloc_unmanaged_test(), which can trigger KMSAN reports or
+-Wmaybe-uninitialized warnings.  Initializing q before the block or
+checking it inside the block would avoid this.
+
+[ ... ]
+
+> +static void devm_krealloc_wrong_device_test(struct kunit *test)
+> +{
+> +	struct device *dev1 =3D devres_test_device(test, "devres-test-1");
+> +	struct device *dev2 =3D devres_test_device(test, "devres-test-2");
+> +	u8 *p, *q;
+> +	int i;
+> +
+> +	p =3D devm_kmalloc(dev1, 48, GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_NULL(test, p);
+> +	memset(p, 0xff, 48);
+> +
+> +	kunit_warning_suppress(test) {
+> +		q =3D devm_krealloc(dev2, p, 40, GFP_KERNEL | __GFP_ZERO);
+> +		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
+> +	}
+> +	KUNIT_EXPECT_NULL(test, q);
+> +
+> +	kunit_warning_suppress(test) {
+> +		q =3D devm_krealloc(dev2, p, 2048, GFP_KERNEL | __GFP_ZERO);
+> +		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
+> +	}
+
+[Severity: Low]
+Do these KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1) checks fail when
+CONFIG_BUG is disabled?
+
+CONFIG_DM_KUNIT_TEST only depends on KUNIT, which does not require
+CONFIG_BUG.  With CONFIG_BUG=3Dn, WARN() expands to a no_printk() stub that
+never invokes KUnit warning suppression, leaving the count at 0 and
+failing both checks here as well as the one in
+devm_krealloc_unmanaged_test().  Guarding these expectations with
+IS_ENABLED(CONFIG_BUG) would keep the tests passing in that configuration.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-devm-kreal=
-loc-gfp-zero-v2-0-a0d88554d3ef@oss.qualcomm.com?part=3D3
+loc-gfp-zero-v2-0-a0d88554d3ef@oss.qualcomm.com?part=3D4
 
