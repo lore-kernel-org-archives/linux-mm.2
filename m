@@ -1,160 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2DCDD606A327
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 05:47:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 844ED606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 05:47:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=Ahx3Om93
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7ZIjDOR
 Received: by kanga.kvack.org (Postfix)
-	id 94BEB6B05B4; Thu, 17 Dec 2026 00:47:11 -0500 (EST)
+	id 6DBFE6B05B5; Thu, 17 Dec 2026 00:47:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8FC296B05B5; Thu, 17 Dec 2026 00:47:11 -0500 (EST)
+	id 68D246B05B6; Thu, 17 Dec 2026 00:47:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7EBB86B05B6; Thu, 17 Dec 2026 00:47:11 -0500 (EST)
+	id 57C786B05B7; Thu, 17 Dec 2026 00:47:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 5A2B06B05B4
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 00:47:11 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 1D9E61A01FF
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:47:10 +0000 (UTC)
-X-FDA: 85552391820.09.1F760E6
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 407A71A000B
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:47:08 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=Ahx3Om93;
-	spf=pass (imf19.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.169 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 2F6236B05B5
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 00:47:49 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id B5169A01E7
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:47:48 +0000 (UTC)
+X-FDA: 85552393416.20.B4DF1D8
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf03.hostedemail.com (Postfix) with ESMTP id E9E3920015
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:47:46 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=L7ZIjDOR;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797486428;
-	b=TF5YPRII6hzH+P2+bl0UAd39EC98Oxn9SyTRhQ5sMcuXNsH0mcOO108kjJRj7mSqp33KTp
-	yqusycrKyOJSu9zccNuvjSEVi7hYhkzLsOv34B2+z2ylk1IcPHj9feB7hKgYjzaH6zQd7O
-	av/GDjpyZK94c7S+0Hw6xbcwc3w7668=
+	t=1797486467;
+	b=ydIqBdHEEI0irP8sm6IKWUmApCv1SStqu68xDDZSkPMQE6ptHaS6m5dbSSiZH29hgO5VYF
+	ST44S7l5M8LhX2v0qRHMx9LftnXYiWbuGDiywhka0UIqd47LuYL5souSeCRD1XsZDhfP1b
+	NbPm/Fik9Uv3MEDnSVd78oMI6V01M3g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797486428;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797486467;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=exWge0Cxo8kzFelAuqNHrvEqzqTx/A0PwgXRYhOOiPU=;
-	b=wKtqNqr58Mm08wyjmjUmOyjhhOxN2BXIKyhkTTg6c/JLOS+AmNOvMumcHq31vwrDrNUPsx
-	0PD3ANg9VZmHUmqjF8MOThaIAAfYoYPv50rpbZltUysqEwzwYxm84clLgC/AK8bNCoCzw4
-	OVffjeeZAbXlkPDkyHe5Oq7sI1tywcY=
+	bh=U/+7LSOUlZ8u9i72wfMwbdUhzUmlnrscf0UcLhrQEyA=;
+	b=y9s3cntJVPZTrrHRF/f6cE47cjJHbFiCxkbfFyytlyLQDQTkcltCND2I1H5XuEglvRDlLb
+	c1O/jneqc4RLJZTPbhEediQs+z+rYeBHgdOCS4BpUNgeK2Uv41VIdaAdxAZ272d74eDHDY
+	oGez5TnvyBna9THCSVjqdaClPMM46Mo=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=Ahx3Om93;
-	spf=pass (imf19.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.169 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94a08e4f95eso41270385a.1
-        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 21:47:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797486427; x=1798091227; darn=kvack.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=exWge0Cxo8kzFelAuqNHrvEqzqTx/A0PwgXRYhOOiPU=;
-        b=Ahx3Om93RZ+a6sTp06+j2px9DP18+7ZDoZXdxSdYVh6PNJtkdw58Bt56MNig7pYkgK
-         QNtaWf4FV4qnv3uyqJu7LN20wNqH52GpmIMBV+IJhUKJE15EE32xCyX42RnGzNIvCRxn
-         8U97bNI7kY20cV8qYCp+8io6fUN7eHZaH8XSGe9RVpWkuF3zUEfJuQ2W5jSUeRk8ok7S
-         qkoobh67sU80XKbeFIzcH6cjXGdtzd3O8sbgM6uDq/9jioPXFmgWpjvXXo6fKpMHXREU
-         6JyJA8OTNBUsmyN2ozeeede08zeaUhMb55Gs38v6w5PFv8GRqhDG5rmWgu1FJgwI87vX
-         x06g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797486427; x=1798091227;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=exWge0Cxo8kzFelAuqNHrvEqzqTx/A0PwgXRYhOOiPU=;
-        b=EcZYtR/QZYW4AXgBoHpwlFQPObE4ng0kgaAkumbPQc2JTEYZrlsguoQjB93iEaqROk
-         C8QBG99jN4kYtLoPlD0tnPoVqaXv0BlzCQ+hBBj6SFVn7NPjFnwxjckUsjfEa3DDU/oc
-         BL7OUO+eWGX0/K9pwr7mbP02e0TgrtAJqsfDQbpss1qLy8CBReWS+H8jgbJQ6C2+4gpP
-         ME0Ig3cG5IInLbEL6v1wIchDQDQ2U983uFqQ1b1sDwfgmc758vnn6HHyJQMlA5q/9xMH
-         l13inXQCjHmQ0GKEIMCoKQiDpL2SnB7EeB59kDL+EKpxlUr6NvUiRRpFHZvpysj3M8yB
-         zJtw==
-X-Forwarded-Encrypted: i=1; AL+hErGD4ARGqR2fAxJA9Ro2uY+cNLKemwoSmgMBNgJTNlv6hoqsakzjIgx5dqBbEcTCKEdqOEhvGUxUqQ==@kvack.org
-X-Gm-Message-State: AB4q+uHZT8cPoze4/vpNQKie95WM6ytR+a2M7gcsJ/APHati3zkfo6HQ
-	FcodxyjQW2dFLtkaJ6BE+2d06HrpaMNKdfY8HddG6vvAQWlOh9yqNOEvOIBuAsUJjNU=
-X-Gm-Gg: AZFdTZfk50MpdOT9j+aj95aWguX74PVf4N34S9/FcnRW01XCVlPcQCua22ntBSvhaJN
-	gvC/GZQg9AIM0SyVDol7NYNQ3PTPQC0zD6mUJmcUyiIHpOEXNTlfCShxmKqf3VEUCzjHF/x7a53
-	SCPSyWkz1Wwy4DnWIxYR4/l+j669wXtq8unrEcerO9Lc/qV+sZ9mocIn3vNzcZUk8QEHmyvx0xy
-	qVKF2uI+QvZxXaPIkt/koSCz9+z8eq94xutLaorUK+nclI2IeVJoV+rymGu2UCg5WH2PJQzg666
-	tA1j8MOxevwXgvZI2BH/yp4nym6tEbWEcuZZgVAF3m9mYNgW128vZ7Y3WVf0YzkwKZ3bGW96epH
-	7eOcdTgB1x7nkzfq1NeNahq9LEEc6Q0cCntTeWJDeHSWZZFI1hxoFPPsv6tgqRo1wDvjIm1XeaG
-	ANEwJvDBxefanU8Elu7q4HUdZYWCtQu96KIqUqAA69Ia4It7l8Sze34TtxEvvIqpqrKdBoexIAZ
-	jY6uy0wE+4zOZplq2uVoSPYvj40srEKo+OI03P4bQkld3B/q3BVHrWEaktfPuQzgDageu4GXBwA
-	xR6SEELaz7YMM6Ok8DrUb0V1v3HeQUXgqftP9IRaY7Jw211sPSPyybrwqbqmfkwMs0Nwq82HStz
-	dPm7M46q5Rk3IKKn/jd+/4zaBcLI33Ji08WX4mnHISqewlyai
-X-Received: by 2002:a05:620a:4544:b0:949:75de:b22b with SMTP id af79cd13be357-94f0f3280bfmr118339285a.2.1797486427284;
-        Wed, 16 Dec 2026 21:47:07 -0800 (PST)
-Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3de6aec5sm343984685a.10.2026.12.16.21.47.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 21:47:06 -0800 (PST)
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=L7ZIjDOR;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 4434361FFE;
+	Thu, 17 Dec 2026 05:47:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CB021F01568;
+	Thu, 17 Dec 2026 05:47:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797486466;
+	bh=U/+7LSOUlZ8u9i72wfMwbdUhzUmlnrscf0UcLhrQEyA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=L7ZIjDORocl2V6P0G+DGMUAx9Qei/cdahhJ6XPSkWykcjxi66bSMcnr6Fn4p6M9Q5
+	 NH6zAHP2G2zEuzwCZ+i6TzZqRfaA+1Kop0DV+spUylYlJDZ3kOo6qxONjvahBRdmlM
+	 FIPRJItBFBWSuWIBCv7TBTTFp+mK7Jn6InQbTLXO3xHOouAj4jryJk8cpqGWyS8DKz
+	 6yXAtu4mzragHMFl+SJf58J2lgTJWSri/HMnjlJe5Xt+5qGHQqk4UBORqMCW0Rgt6c
+	 Gty34AgU94G+Vyn0IhbDpsummZ0Bsncvz7yvPb3VwbUDwSLdnf4sdBuQPdGnEO3R2T
+	 4CnDMIvR5G+dw==
+Message-ID: <sashiko-outbox-274528@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v12 02/37] mm: Add an allocator for CoCo shared memory
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?QW5lZXNoIEt1bWFyIEsuViAoQXJtKQ==?= <aneesh.kumar@kernel.org>
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Catalin Marinas" <catalin.marinas@arm.com>,
+ =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, "Joerg Roedel" <joro@8bytes.org>, "Marc Zyngier" <maz@kernel.org>, "Marek
+ Szyprowski" <m.szyprowski@samsung.com>, "Robin Murphy" <robin.murphy@arm.com>, "Steven
+ Price" <steven.price@arm.com>, "Sumit Semwal" <sumit.semwal@linaro.org>, "Suzuki
+ K Poulose" <suzuki.poulose@arm.com>, "Will Deacon" <will@kernel.org>, "T.J.
+ Mercier" <tjmercier@google.com>, "Madhavan Srinivasan" <maddy@linux.ibm.com>, "Heiko
+ Carstens" <hca@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>, "Sven
+ Schnelle" <svens@linux.ibm.com>, "Dave Hansen" <dave.hansen@linux.intel.com>, "Kiryl
+ Shutsemau" <kas@kernel.org>, "Rick Edgecombe" <rick.p.edgecombe@intel.com>, "Paolo
+ Bonzini" <pbonzini@redhat.com>, "Thomas Gleixner" <tglx@kernel.org>, "Ingo
+ Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>, "Haiyang
+ Zhang" <haiyangz@microsoft.com>, "Wei Liu" <wei.liu@kernel.org>, "Dexuan
+ Cui" <decui@microsoft.com>, "Andy Lutomirski" <luto@kernel.org>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Gerald
+ Schaefer" <gerald.schaefer@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, x86@kernel.org, dri-devel@lists.freedesktop.org, linux-mm@kvack.org, kvmarm@lists.linux.dev, "Oliver
+ Upton" <oupton@kernel.org>, media-ci@linuxtv.org
+In-Reply-To: <20261216053807.127524-3-aneesh.kumar@kernel.org>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-3-aneesh.kumar@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 09/28] mm/ksm: don't merge a migrated KSM folio into
- another KSM folio
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
- Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, 
- Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, 
- Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, 
- Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
- Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
- Naman Jain <namjain@linux.microsoft.com>, 
- Michael Kelley <mhklinux@outlook.com>, 
- Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>, 
- Gerd Hoffmann <kraxel@redhat.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
- Anshuman Khandual <anshuman.khandual@arm.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
- Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>, 
- Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>, 
- Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
- Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, 
- linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-In-Reply-To: <179748524767.2329398.3161392343075495502.b4-reply@b4>
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-9-294d43c772ab@kernel.org>
- <179748524767.2329398.3161392343075495502.b4-reply@b4>
-Date: Thu, 17 Dec 2026 00:47:05 -0500
-Message-Id: <179748642568.2329398.9929616419284630670.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Date: Thu, 17 Dec 2026 05:47:44 +0000
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 407A71A000B
-X-Rspamd-Server: rspam03
-X-Stat-Signature: amdou1wh1zgsisxmauk3u1nyf1jkfnf1
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
-X-HE-Tag: 1797486428-52504
-X-HE-Meta: U2FsdGVkX1/EDIZw5m3uWFsc5jJGY7MfmEgiHffs2LGgUKSMQjT5iYmzwpaZbHOGOayHuGdzeeSLYmqa23rb3wYDu57xyyQVm/K8Ory469DnEQrWIv+58TaRHOYECMPiaguc9IB9zNqdQSJywD9R3Zp75JsBqStyIlfgfCAQtGLutgK5z3fOpg7crl4wSuQO2qRfUFjZnUjDXhMkHCP0HGB321M9NLrSs6dnNAIERg8b0s40JfOw2JLvTV4K5yP5EesuHsjo2Y4oe5j02JWmXYUK+yyg6f/Upn3XaOeLclVCyFgliVJSjTlbsKhWbEi8PKOiv/YcWK7oOGocW4KFW1bvS7oKOuUtl9cZ/lPCfeDJKy81w+bCLp/TMV0UwTI1GfU3lObmJMhBdlcfwgaQoVFDDmjX1JsTr8RWZYM5R84T7aT7AeM9dGGvbeKRf+0pcBuahmCVTqRq3T+67InxLfA75Bdo+6dZqZ0JZSPhSy8hGRMHoZa0XxGqI04bO78LTKWFyq178K3kpYTHtEUDjka59/Blq0+JSLInCA0Ed9nY4MfarBKPCipPYs9QNdgSiIcNyNX8P2UYuotBG54vJElKy6yPHB/JtPVBbOpg8o8mixdw7dqd50jTIS8QyqyoQB5GskasEKUODZlc3842jtrLrE3YB3Xg5qKNnOHeocHj+rF1Wf0Je8EfNrGUmtHTy2O+rCseCd+UiNBCs4ujLJ3DJAMrY38nMKFdyaE1la1dXoRfXd6psou1zuAAf7gWSx4R5XFEpioyA6vxzMy3y62zCBpKNpAnU4zffPl87axV/W/R3phncYQ8gQ4UAWRgNt/KdlngDp7/O+HqX5cNP2AdUSfopkX2oygQzCbFk8ZECEkXcrA6L4+pTcv4G64gJvmbP2OFFRzH1EuQGeo/8fv4FshlwSx796MjV2G+Lg96aTfNAVlNQWGku9yuFN81UBrNxnoBvcbEbdJdxys
- qHh+dcYH
- TRHRmsrcBrDc1GBvcQXcf+/Ix85bUiUcYxzdU9TFAXVHY2+k56HFN0nUvdy/YqrQqLq6DipEdsDXvHZUKXFbYG1iul3B2iSeh8VWQku/upJRv9fW+R7gTpjnwAwDElynu4QV3URePPByZ+4I3Wq+NSGYuU0vZXNlUvhtzcsfq4zhPYsm+PkzgH85NzytOPqHFS/zx8G1eDTHkNgJzg3ScYY7TDou1s9LOe6vOFDJywTU+3UgiyS9a4zP8f09nye1iEgT8ph+G+dOnBgb+xyoznJF1GWmheBbEHSRb0O5FRqUv6OYxJONNMSvr6LFcP19IAtvIoCENGnw3qHMVEYQhRkDadmLHYsNGcV9635S4+UIAJaU4ixon3M90lrEKM2sP0OPeLRw3fin92RdNxRSz/8OKHVpcXe0h/7+eWZ4/757rdKjU0P8CKGNZmH+ehObsp4YqIietUQi8N5fupssDns1W4B488sAzbXHJqpwn3f8x2R/E2P7w8TTi5nDq1cBlI1Zd0eF0zwqNScP1Lm1Vnqqa4SlnYAGgBMJ1K6a0hfDz1GQO6kuwypVW22c+qTN1/0HQesVyWaxwwl4p4kY3KoIBuVUe4bH7PCTP+JzJnnC6C4+7AQSV3hUJbHv2fn71x+y43wfX8mhyF8U=
+X-Rspamd-Queue-Id: E9E3920015
+X-Stat-Signature: b9smux7rbqyeicmh6xuuno3tsoxgwndi
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797486466-719565
+X-HE-Meta: U2FsdGVkX1/fPX0SS/eLCmQvb5rY8CgAn1U7iVlYuCl1o9ILtqkypq34A8j1f5rbWilfjORTXirv2Uzd8SQbH87ffcQ5h4XUvxsS/kZY2FOkD0dbLFKb7UUd+Xp3D8k8wonjXlL5PBiEyoYrle1CebUrweeGp6DyDWPFAptV/HCG5Vr02iR9nZNrWf85CHB3bwO79B7RFrZDizs/p0G23QzkZat5noyMHXlHouLdI/Qsx1VkS4xg35iK2lUd9m4EmxGq+Spg1qccjLmzrfMy0cpa4zA5SQOd+IyfaZlPBevDLNlH2vh7/wrmarfvhSOVV94GeJpT+27bVYuzkT+uQdwTzSDcKsZHMMlRgeRU7pXAd2ojsAkiVXV+FX0T07da7FqNIqD5IAoDx9TRoalUbC0Z8khcd8imLa8YM2I5p22X0wS/U4zT3DQjGtsif+v5eLNATt43PHXPW+UyU/l+N+CKxPekkSwzMst0SGWzj5Y0mHthxRgNMmerB501vu2sRbbg2XL8pc+hw9k0ZE1DyrTJ4moViZIUAp55d2xk0aNlu/EUEqMGTrYS9bfqMysCNOw54Lc5gxvlEIyQplZHEI+tTo8nPLw6OGYs5+DVjyIys9xne+8x9KTkLHNxU9UWownaJnwlivZzjd2tiXh1GQX4sr//6X2nxY077+Y/Vmf8jf1r4EuQ06lcwhWOoaPBv5P/KyoL1VIruhdcaHJjfpzbUv95qA3iNygF+z87M1/vSZ0dMcllkCiikEiKzyVEpPva1gJzn8ZVGdYq4uW9L6EqxK4gUcxqe+E0fUcQ078HlwItXRRMgQ+oqy3tbxs23Y9cAW7onVUDmiTZycbk+glMRQj3Gu0D73+fa4KFrpRZj2Lq3Mwo9eAKp9w0rx36QKTDpGtk3xbdtSLOVJH1fwAxgDi5U3oc+LSRDPm2IzEKWQA+iOYe2YsoA+kaN3/UamJ47Ji2AyKRyUR3jLP
+ 9EGdwcgi
+ p2IwBKxWqHChXW3C718AfuGyCYoHqvcoK78CzWcQWwRiIwER8q3j0XeA265rD15LaAxx/rd8ahQpZtDm2tHXLUKrrcIwOTv0xUlrTssJHCGvzRDLw4BkrzbyP0RzbtjVwQSW1I2oglCWERYkL8lYbQRNbJnZqctvNzEywS9UC6RwcDl6F+soVyzbelCJEhyIfUtp5Tcu+WowF6WzmrrGlwUWajNxvQ0VUsEiczUGEwdhWFMsb2zATFUgDtTLEEldgmBc2XtaEBu81WOkwpa7IOYGDpFJKekXfRmJeqT4gOtFh0rfipnKN5bFaIPE87mc/E6txfpWi/SwCxFn+7UqJAW0R75EVfNynelAfmixUPKEfpfO0WXV33dGT3R48umam/P+E660/VB9RqsBLuBbmAzVhBnafJsRzD8xRAQrfQegUX3MZ+XsNMd/Qq4RqLakC2V9p5RWFGhcUlMfu6ZLMNaGPf6HsMUlpVLmJjkMB71mAmkbK/WHTkYHZxvAyyPYTgxqm4qvB7yCiV8uglQGnlVubJo4IkTQGRtuk0Cifc5bqsscEYC77WQsVKEONs1YBhp7POw9qU311u/bl5qB/ylbAz2CYWoNWlUIKp2YEE11aEvC6JDlT54DZ7FAJAxWNhetNqmnmsTrTQr6wwzMqxY7J5GmoM7eY9C+yP4UdgIPUnCPhtUamm3drQHwIDUHay5pudYUVsIyqSBaWcYsG9MdK3ZriIBoj9Z/J0cj7n1ebFBg6gcDBH7INOkVencPwyf3N5T+PgGWlL0SmCoF5ttV3Z17gYsaROGDNnSQ3ljVy7QE0oh8NpalOiXC3+2Ke13KWUNW8c/TcFQN4QjERzk0Mgpeepg7BjOSs7BqexjQAEmI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -163,23 +111,132 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-17 00:27 -0500, Gregory Price (Meta) wrote:
-> On 2026-12-16 21:03 +0100, David Hildenbrand (Arm) wrote:
-> > Fixes: 4146d2d673e8 ("ksm: make !merge_across_nodes migration safe")
-> > Reported-by: Sashiko <sashiko-bot@kernel.org>
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> 
-> 
-> bit of cleanup below, but 
-> 
-> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
->
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] mm: KASAN-tagged addr in cc_make_shared() leaks memory on
+  arm64 CCA
+- [Medium] mm: alloc_cc_shared_node() ignores caller GFP_NOFS/NOIO in
+  cc_make_shared()
+- [Low] mm: commit message contradicts unconditional zeroing in
+  alloc_cc_shared_node()
+- [Low] mm: alloc_cc_shared() lacks _noprof and alloc_hooks() profiling
+  wrappers
+- [Low] mm: cc_make_shared() and cc_make_private() lack might_sleep()
+  and docs
+--
 
-after another attempt - reproduced and validated as well
+commit fa162e3ec344b9f2fec27da0a7b7cd1ef50df107
+Author: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+mm: Add an allocator for CoCo shared memory
 
--- 
-Gregory Price (Meta) <gourry@gourry.net>
+This commit adds alloc_cc_shared(), alloc_cc_shared_node(),
+free_cc_shared(), and supporting granule and transition helpers in
+mm/cc_shared.c for allocating physically contiguous CoCo shared memory.
+
+> support. Preserve task NUMA policy for NUMA_NO_NODE. Defer requested
+> zeroing until after the transition, which may modify memory contents.
+
+[Severity: Low]
+Does this description match the implementation?  alloc_cc_shared_node()
+strips __GFP_ZERO and unconditionally zeroes the allocation with memset(),
+matching its kernel-doc ("The entire allocation is shared and zeroed.")
+even when __GFP_ZERO was not passed.
+
+> diff --git a/mm/cc_shared.c b/mm/cc_shared.c
+> new file mode 100644
+> index 0000000000000..e60e2269adb61
+> --- /dev/null
+> +++ b/mm/cc_shared.c
+
+[ ... ]
+
+> +int cc_make_shared(void *addr, size_t size)
+> +{
+> +	int ret =3D cc_validate_transition(addr, size);
+> +
+> +	if (ret)
+> +		return ret;
+> +
+> +	return set_memory_decrypted((unsigned long)addr, size >> PAGE_SHIFT);
+> +}
+
+[Severity: Medium]
+Does passing a KASAN-tagged addr to set_memory_decrypted() and
+set_memory_encrypted() fail and leak memory on arm64 CCA Realm guests?
+
+Under CONFIG_KASAN_SW_TAGS or CONFIG_KASAN_HW_TAGS, page_address(page)
+returns a linear-map pointer with a non-0xff top-byte tag.  On arm64,
+cc_validate_transition() succeeds because virt_addr_valid() and
+virt_to_page() strip the tag, but __set_memory_enc_dec() checks
+__is_lm_address(addr) without stripping it and returns -EINVAL.
+alloc_cc_shared_node() and free_cc_shared() then permanently leak the
+compound allocation.
+
+Under CONFIG_KASAN_HW_TAGS, hardware MTE tags written during alloc_pages()
+are also not preserved across a destructive private-to-shared transition,
+risking tag check faults on subsequent accesses.  Passing
+(unsigned long)kasan_reset_tag(addr) in cc_make_shared() and
+cc_make_private(), and accounting for MTE tags under CONFIG_KASAN_HW_TAGS,
+would avoid both issues.
+
+> +
+> +int cc_make_private(void *addr, size_t size)
+> +{
+> +	int ret =3D cc_validate_transition(addr, size);
+> +
+> +	if (ret)
+> +		return ret;
+> +
+> +	return set_memory_encrypted((unsigned long)addr, size >> PAGE_SHIFT);
+> +}
+
+[Severity: Low]
+As reported by Catalin Marinas on RFC v7 [1], should cc_make_shared() and
+cc_make_private() call might_sleep() and document their sleepable context
+requirement?
+
+Both call set_memory_decrypted() or set_memory_encrypted(), which take
+mutexes and allocate page tables on CoCo platforms (such as
+vmap_purge_lock on x86 and pgtable_split_lock on arm64).  Unlike
+alloc_cc_shared_node() and free_cc_shared(), neither helper has a
+might_sleep() check, so atomic-context misuse would go undetected under
+CONFIG_DEBUG_ATOMIC_SLEEP on non-CoCo hosts.
+
+[ ... ]
+
+> +	if (nid =3D=3D NUMA_NO_NODE)
+> +		page =3D alloc_pages(gfp, order);
+> +	else
+> +		page =3D alloc_pages_node(nid, gfp, order);
+
+[Severity: Low]
+Should alloc_cc_shared_node() and alloc_cc_shared() use _noprof variants
+wrapped with alloc_hooks() in include/linux/cc_shared.h?
+
+Calling alloc_pages() and alloc_pages_node() directly attributes all CoCo
+shared allocations in /proc/allocinfo to mm/cc_shared.c rather than the
+calling driver or subsystem when CONFIG_MEM_ALLOC_PROFILING is enabled.
+
+[ ... ]
+
+> +	if (encrypted && cc_make_shared(addr, size)) {
+
+[Severity: Medium]
+Can cc_make_shared() perform GFP_KERNEL reclaim even when the caller
+passed GFP_NOIO, GFP_NOFS, or a non-reclaiming gfp mask?
+
+set_memory_decrypted() can split large direct-map mappings with hardcoded
+GFP_PGTABLE_KERNEL (for example in x86 split_large_page() and arm64
+split_kernel_leaf_mapping_locked()).  Callers such as DMA pool allocations
+with GFP_NOIO or DRM TTM with GFP_NOFS can then recurse into block-I/O or
+filesystem reclaim while holding locks.  Wrapping cc_make_shared() with
+memalloc_apply_gfp_scope(gfp) and memalloc_restore_scope(), as in
+__pcpu_map_pages(), would preserve the caller's reclaim constraints.
+
+[1] https://lore.kernel.org/r/arOlmBBWdZTi8Xre@arm.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216053807.1275=
+24-1-aneesh.kumar@kernel.org?part=3D2
 
