@@ -1,241 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 51B93606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 23:57:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2ABF9606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 00:14:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=lyHeR/cf;
-	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=xP1zpdG6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcG92QtU
 Received: by kanga.kvack.org (Postfix)
-	id DB81F6B00EF; Wed, 16 Dec 2026 18:57:17 -0500 (EST)
+	id 2954A6B00EF; Wed, 16 Dec 2026 19:14:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D695A6B05B1; Wed, 16 Dec 2026 18:57:17 -0500 (EST)
+	id 245EA6B05B1; Wed, 16 Dec 2026 19:14:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C0A4D6B05B2; Wed, 16 Dec 2026 18:57:17 -0500 (EST)
+	id 135546B05B2; Wed, 16 Dec 2026 19:14:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 860126B00EF
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 18:57:17 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id E7D4D1A0161
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 23:57:16 +0000 (UTC)
-X-FDA: 85551510072.27.DF200C5
-Received: from mx0a-00069f02.pphosted.com (mx0a-00069f02.pphosted.com [205.220.165.32])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 286314000F
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 23:57:12 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=oracle.com header.s=corp-2026-11-19 header.b="lyHeR/cf";
-	dkim=pass header.d=oracle.onmicrosoft.com header.s=selector2-oracle-onmicrosoft-com header.b=xP1zpdG6;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	spf=pass (imf12.hostedemail.com: domain of michael.christie@oracle.com designates 205.220.165.32 as permitted sender) smtp.mailfrom=michael.christie@oracle.com;
-	dmarc=pass (policy=reject) header.from=oracle.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797465433;
-	b=HJ2BckoDVqr8+MlqG3aDLoyCeFO1hHWMtmYAUCIyduvdBrPVYyebmDbRZtgDMQMZ0uE+Mw
-	d0vSdeM2Cx9kfovHPBWpEtO92Bd1t09WUTXTOy9rjXrW1/0iSx6R2ktGigyJOZBYAYh2V8
-	AeEqTS4DcZ98VYelHh20FxLELVjGjUA=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797465433;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id A44CB6B00EF
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 19:14:49 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 2D6341C1D7E
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 00:14:49 +0000 (UTC)
+X-FDA: 85551554298.25.8416DAC
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 0F83B80011
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 00:14:45 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IcG92QtU;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf02.hostedemail.com: domain of netdev-bot+sashiko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=netdev-bot+sashiko@kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797466486;
+	b=nZrrdp88iH+K9/uNSRht0Cvg57Gki1fYBv1JmgDODhoo5R/PPnd/6aqFDsV+oCkUJJK5kd
+	WSup7FK4CzmyefnKQk+3YfV7tSNwizXrz1pgvBcUKfOeojALAfRA7axf2q6YXp9SKHNGC+
+	Hdotc4wDFmmiCeKEc1ehOhBh4CSpRtc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797466486;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=7E4h194Rff5Njbe0IeXpAYWl4nMrkS1R4OvclY9894E=;
-	b=6AfTn+ITaLODkNMB35S47tjQUGqwef6DUx35qjIgXk/0QTpqIAvng9tle8T/c6xCWgy+2n
-	FkKxFte55LkY7uuVTG3sEiuVvkbrhAW7QR66DQzY8RpUtKx4C/Cwxj3xqUau3HeiE0yHed
-	dSj4qROtwyNsKOAc8eIaXco7Nz3Tb2w=
-ARC-Authentication-Results: i=2;
-	imf12.hostedemail.com;
-	dkim=pass header.d=oracle.com header.s=corp-2026-11-19 header.b="lyHeR/cf";
-	dkim=pass header.d=oracle.onmicrosoft.com header.s=selector2-oracle-onmicrosoft-com header.b=xP1zpdG6;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	spf=pass (imf12.hostedemail.com: domain of michael.christie@oracle.com designates 205.220.165.32 as permitted sender) smtp.mailfrom=michael.christie@oracle.com;
-	dmarc=pass (policy=reject) header.from=oracle.com
-Received: from pps.filterd (m0246617.ppops.net [127.0.0.1])
-	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGNK4SZ2236454;
-	Wed, 16 Dec 2026 23:57:11 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	corp-2026-11-19; bh=7E4h194Rff5Njbe0IeXpAYWl4nMrkS1R4OvclY9894E=; b=
-	lyHeR/cflCriYi1PpgKbhdlVo7pXuGXv+uAfDT12sCCFCscwp+H0/aHDha5gxF27
-	z7+6InSDW3Wb/Bd3bhB33ZKvju+ArH756yZWGkPBKlUYGgGU/BV45LZGgK1dBdgm
-	4rBYizz3jvbOCteAt+mA1+bhuPGrMlYbw91j+4Ki+Orm016b5lBPxtM6C0rMGmyx
-	UUY97q3Se9e+GiwEqjTs4yMpo04aBqQQJN7WvNzKpvBYyE0AC/9g8OukBIqGM1z9
-	ll6rScofFzZHRFBm68XnKgb6F/Ca6YIqz9HWavjXxHUbGROW2GMr76TRiOQtWU3d
-	v5q4bdC0H3D4MPQRc/3B4A==
-Received: from iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (iadpaimrmta01.appoci.oracle.com [130.35.100.223])
-	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jgyhbq936-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 23:57:10 +0000 (GMT)
-Received: from pps.filterd (iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
-	by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGNsg4J2127393;
-	Wed, 16 Dec 2026 23:57:09 GMT
-Received: from mw6pr02cu001.outbound.protection.outlook.com (mail-westus2azon11012004.outbound.protection.outlook.com [52.101.48.4])
-	by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id 4jm2fmkrwr-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=FAIL);
-	Wed, 16 Dec 2026 23:57:09 +0000 (GMT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VTc0EFodmvLfKJFCm9FRb98ErW+vIMEkGU+a4PwkVWTc3CRoohIuY86DXY8vv0ZEjRzsZLEpslilrDlrdqgod52Lv/+oIzyEMjsDBfK9623T2/Dv5pcFyW1o2kid+jrUj0yh3n8dw42WcKxyMaXtsX7iTwdOhMH0saGsoaryVmex30yuy7/PL0196ss+HtCyPzjCEv3UB1rLQoS8m+GkErqaWKbkRwYgZN+roN4zImJZIIbj0FU+7gQ4KgrdxkykLo3BdNhXDuJult6OcY7x/F0qAYT+GT1xg0QIJGDzvyP7kq6HH5sZp2HEoHEQVvwtiayuq9YV9lygFQ8lRr4MfQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7E4h194Rff5Njbe0IeXpAYWl4nMrkS1R4OvclY9894E=;
- b=kou30RGEg+Sz2EJFbM8ZIxIhbguc2CTdjFW8og4t0DLttrxZhg9Hwn4Ygnv6i/HgN/VcAOmje2jJAYfZChPNTfN2tSeeCgv+bkvFJwoE5kI7mB+ygNNs4JiLHsTeMoJw0Xrw+Df7v6znuG5mCAR8GPySQd/pVJKN+uiO+XiBNESEdc6CnPqcva8irtjEqL3cepmEgZkQkdZtywuXlg0SX5DAz1BnkqANKPiGZKz2FSv5Hl2CXg2a9775S2k+atkXbsCKG9sFakFHhHdanSyRZXieRJQMR0JM269S8ltPesXpPn2rhE6VfyE7AalWQ3wzZg7QNvmNJNB+yaHCu3iitw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
- dkim=pass header.d=oracle.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7E4h194Rff5Njbe0IeXpAYWl4nMrkS1R4OvclY9894E=;
- b=xP1zpdG6BrvgGbcsCwUHSUCIIcVI6LscVfkGYTeOMx9/qWCrTOXa1R+n039rh7TO0LyptevccgXs19J+G5VM4aujGgBor2kze35njIo/zcVW9UDWeX6r7e5sElMTOBYs9FulLrPkeHXUAqk3VZ+CkwyJbCw3XloDjiTT5pyODMM=
-Received: from DM3PPF905D77450.namprd10.prod.outlook.com
- (2603:10b6:f:fc00::c37) by LY0PR10MB202953.namprd10.prod.outlook.com
- (2603:10b6:404:22e::15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
- 2026 23:57:07 +0000
-Received: from DM3PPF905D77450.namprd10.prod.outlook.com
- ([fe80::11f0:5557:25a3:6645]) by DM3PPF905D77450.namprd10.prod.outlook.com
- ([fe80::11f0:5557:25a3:6645%7]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 23:57:07 +0000
-Message-ID: <be762f60-09b6-40be-8718-fa83e7d8e6c9@oracle.com>
-Date: Wed, 16 Dec 2026 17:57:05 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] vhost: account the per-device kernel allocations to
- memcg
-To: Tao Cui <cui.tao@linux.dev>, "Michael S. Tsirkin" <mst@redhat.com>
-Cc: Jason Wang <jasowangio@gmail.com>,
-        =?UTF-8?Q?Eugenio_P=C3=A9rez?=
- <eperezma@redhat.com>,
-        Stefan Hajnoczi <stefanha@redhat.com>,
-        Stefano Garzarella <sgarzare@redhat.com>,
-        Bobby Eshleman <bobbyeshleman@meta.com>,
-        virtualization@lists.linux.dev, kvm@vger.kernel.org,
-        linux-mm@kvack.org, cuitao@kylinos.cn
-References: <20261203120106.2607381-1-cui.tao@linux.dev>
- <20261203124505.2613641-1-cui.tao@linux.dev>
- <d5046f1c-6a04-45dd-b46d-47e21cefd6d3@oracle.com>
- <ad84020b-eb2c-4707-ad3f-264e1fe1d27c@linux.dev>
-Content-Language: en-US
-From: Mike Christie <michael.christie@oracle.com>
-In-Reply-To: <ad84020b-eb2c-4707-ad3f-264e1fe1d27c@linux.dev>
-Content-Type: text/plain; charset=UTF-8
+	bh=ATGVTtDQLaM0xi4lHrx6zAiJnBFmeO3CaOam9yHW144=;
+	b=rzWOYZyYzp7w4UfkGxInoQumf6WzYqrECSAtckZa5MeRjKzGrNrKisyjeKAG0Xj/vaJdV/
+	cLkoI55BBrfdxt3oFiJKnOZDUsL1EbCc6tQlJyasblnvxDdmSJKUiZbRW7Eyu4wTifH9Cv
+	VtbT2aoOAwR43xngZ3vltwFExbrCy0I=
+ARC-Authentication-Results: i=1;
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IcG92QtU;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf02.hostedemail.com: domain of netdev-bot+sashiko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=netdev-bot+sashiko@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id CF3A460D3D;
+	Thu, 17 Dec 2026 00:14:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A34D1F01564;
+	Thu, 17 Dec 2026 00:14:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797466479;
+	bh=ATGVTtDQLaM0xi4lHrx6zAiJnBFmeO3CaOam9yHW144=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=IcG92QtU77KzSQ2qFu1YotdclDfC+DKnMx/NqjgKNejUJQkOTxDohHuuc5FTfZNtE
+	 Tzf6eJdFItR8zEiVQM4AsvTwvLk6TIGjKpf45AcWZhTgoWW82U+LYUn/Z4msUDf7oK
+	 dbrA4nVKrVqws1LQNzoMM5jDTs0uk5bdeKkqLh1n/ewz4im99LTW04+tHgHlpFKbaF
+	 2D0/9+tSFoSC56Wy134l+bMCo4OVq2Zuq+OC00dEqTrSC27W+MzNP39zj+IachzyaY
+	 OszpSL2iAib6DUHEWVTJ+B1iDP+je5qAecMowQ7FlidHvW+tvys+v/QGkT1KuZqWE7
+	 UMyfZ38JVLzwA==
+Subject: Re: [PATCH net-next] inet: frags: charge reassembly queues to the
+ netns memory cgroup
+From: netdev-bot+sashiko@kernel.org
+To: flashhhhha@gmail.com
+Cc: edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ davem@davemloft.net, dsahern@kernel.org, idosch@nvidia.com,
+ willemb@google.com, horms@kernel.org, fw@strlen.de, hannes@cmpxchg.org,
+ mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev,
+ muchun.song@linux.dev, netdev@vger.kernel.org,
+ netfilter-devel@vger.kernel.org, cgroups@vger.kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 17 Dec 2026 00:14:38 +0000
+Message-ID: <179746647810.3147.4254481929577127743@kernel.org>
+In-Reply-To: <20261213081138.2237272-1-flashhhhha@gmail.com>
+References: <20261213081138.2237272-1-flashhhhha@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: DS7PR06CA0020.namprd06.prod.outlook.com
- (2603:10b6:8:2a::21) To DM3PPF905D77450.namprd10.prod.outlook.com
- (2603:10b6:f:fc00::c37)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM3PPF905D77450:EE_|LY0PR10MB202953:EE_
-X-MS-Office365-Filtering-Correlation-Id: f359827b-acf9-468e-d1b4-08df5bd04a54
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|4143699003|56012099006|261009223027099003|6133799003|22082099003|18002099003|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261022105027099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	t3k9v1vjCtBDB/sV5Vvba7fGXX0B/cISwHkPyEQCCGYYYOIy0Ieis66fzxPDg0LHB/NmC9XyIFLodv7j73BFJRPG/tD8vbci4zKhU1YM6w8uWIlEawu1WphmJYN1rd7S2Lv+9dk9GqyflkTAIQ7pXfCQ6JwhYOGwcRL0R386PaFHBh7/PG3gDSM/x/bhBOupWYRyAwWRhqejrSOnkD4yezsguV+h9vkFNXTM7TCJGFHIxhcDYFe9OsxrIaqQvXTJ5kcN129zeTM9Yq2W3BhjagvWwi/n8hOeXqvtGJ86afPb8harqMQ5qkJMFAbB27Eo1bpHhbBn/muk+RSzhDuQM5E1SIaQzLpEuEd0APBbqkNQ5yjssxiIvWWKPCX0W7wyq1lga/5iThRSM1hn5gw4Tdt9crdpGT3JjTS89k0SBw6hiWIjhe3XPGEN/xzphozWwCzeZC0FwCdqOixl+e0DFtpw0D3oezfKd57pZ9ytbimfT7ACK7Dc47gMllcJZpe6/IDjQLCwiNS6dkz9Ti4OEu0o8AvMu1mCstybdbhfM9wHl8QtTrAtx9bY7YKy2apdiNTiBlK0kvhpDZVO0cvLjdP8CLIVWlXMtO61AEiFfIL+V+XQA2eZ5tILf82gOHulC7ym8Xv+cKesFoBPv2YNMeydJs/qBa0zhSipAvZapeQ=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM3PPF905D77450.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(4143699003)(56012099006)(261009223027099003)(6133799003)(22082099003)(18002099003)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261022105027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MExodUQ5c0ZGRWRMTVZsNHJqTjh1YkxjZ28xMW1NdURJVU10Qjc1Y3p1Q1ZQ?=
- =?utf-8?B?clE0OGUvWTFTTmcyUDI5cmFxUnJRRmFIVDQ0VkgyN2pDR0s5SVFxZVh3cDYr?=
- =?utf-8?B?MmEyM2pFbUNxeUIzVkJ2blF3cVRaUUhFVnNWY1M4V0JTN3U3ZWdqYm4xTHBG?=
- =?utf-8?B?WVQwd1pkK1ZjSG1sUDY5Q0l6QWhHTFZUcjkxK0FSUlhUem4wRjJJVFk3Tmlh?=
- =?utf-8?B?NVNoUHFHZ2ZWcm9lVFNjSk5Vc0N5cDFYeEVJWGFYLzBEblB4RituT1FvN3Rm?=
- =?utf-8?B?TG9lcDJVVmFncDNhN0dtOUh5NnYyMFNMSjgya3d0YVFQL1NoQW5ka1IzNjZR?=
- =?utf-8?B?QXUrelduZzcrWkFvRE00S2V3ZUZmUHVaVTIvOFVMZ1hYY3p4T0lORldsUDBw?=
- =?utf-8?B?QVEwS0FRZ3lvSHd1ZW9nZkZvelQ3ZVBJU3grZmJ4VE1YOHNzM05NTENIclJa?=
- =?utf-8?B?TkRGaVZPRkZQNUh0d0FSa2psYjNXNzFvNnREQW9sTHByNE9wdmVWTDNreDZS?=
- =?utf-8?B?bDBwUTBtRUZuWXhJV3FkODRhaDBXNFZMNXBkSlJDV25CeG5xTEhBZ08yQTUx?=
- =?utf-8?B?M1pFV1JrRm1BSXZNbCs1YjZuOGRRRVpFcjdNZGNYSUZ0YURFQXY1dDB3QjZW?=
- =?utf-8?B?T0F1RkZ0ZGxOYUJUSzhLVVhxdWN6ZDB6b2c0Z3VjdFVqZjY5ZUpZVUVlOGhu?=
- =?utf-8?B?cXJ0Q2ZjdzdVZitaZWcyNGJXcEJSYmNWNWZEN2c0QzVwUUJESnRBMitZWVFp?=
- =?utf-8?B?YkE1UGtBYXRNdTEyNGRlTjBpd3hJNnRiM0g2TlpHdnV0NHJGUjRkRVJTcFVT?=
- =?utf-8?B?NUJvUnIxSFR1dzJ2QzRIbDJZNVgwYkdid2JKbGczcHhlSTVydFVuMWZpN0Vj?=
- =?utf-8?B?TUFZc2tlMUpveEZHR3lwNFBObEpwU29CblJUUi9QaEFFYk10VHA3am5FMHhG?=
- =?utf-8?B?eXhmOWRQRWI1OE0wQllGeDRSSHp1aEJDSytMb0hhMGx0UVFRVWJacjZOUDI2?=
- =?utf-8?B?ZWwzS0F2NUZJNnNOU2J3K2JJS0g3ODF2M2ZVNTNQM2ZRY3Fobk5lbEpCQlZo?=
- =?utf-8?B?U1RuS3NSZFRGTFhMK3QvZjNEYmdwMXZXUHFMUEVyeGJBWDNXTWNCZU1yZndR?=
- =?utf-8?B?a05yREN3dDlIaVJ0TFNaTmlwTm12Q0UxN1ZMYWdLaFlSUUdVcDVFb2tmL2Vp?=
- =?utf-8?B?WEw3OVZEamNOUEwzT2g0cXFlMnNjMGYwOEZDR2RNc3hsd1I2OFJXaWorQ3RK?=
- =?utf-8?B?b1NTbTlRTm5EcmpaYW5MdnVONjBQUGxDWExjUFhLWG1Na01FaG9Hdmkwcnha?=
- =?utf-8?B?V0NvRVBUeDBPVXVlaTNHSndiaU5hd2pTbEF1MjFYOVlYMDFrNTJQRkJLclRy?=
- =?utf-8?B?SlQwWXpGY0o0MXJOZW9WUlBtT2xpTkRGWmk0TmRDVXF1TzNyeWRXTmhNSk9B?=
- =?utf-8?B?Q3prV293SHFTVU5GVFR6RFpQbHRzTGZDZmFSYkxvRExGdGY5QWp3alg1enJp?=
- =?utf-8?B?ekx1QkUyRjErL09qYmMwRjNmV0kyTGVGb0ZScmlTckhpT0VRa2QydzVNcWsz?=
- =?utf-8?B?SjBxZEtWS0hLNUlCQTYwa1BoVzQrSTdVSEd4bnB6Rkg3ZXZKNHdjcjlHK3ZK?=
- =?utf-8?B?cmluODZvMUZlMENVRThUbkRVT2JJMmUzTEZZNTQ2MzFTNFpFTUVBK1dSY0p6?=
- =?utf-8?B?WGpOK0crcjdFa1JuTVM5TDVYbkJQOExkemY3VzY0ZlZZUjFzOGVWQ3RubCtB?=
- =?utf-8?B?Z3Azam43TUptdmxhRCs4dlhZakVaSUpqMHlOeitKOE8yclhNdlUyMzhWVGdO?=
- =?utf-8?B?VUhmSWg0cUFzTU9aVURZYnpCR3BpS3pLeEhUMUNKOExvWVBKbE5LbWo5Mm5v?=
- =?utf-8?B?VUpMWWFvbkEvMU50QnZFMmoxNXhCNCt6YzBQTUZvbVBycDFSa3dzcTdiaU1u?=
- =?utf-8?B?b2J2aGo1VHF3ZkIwdjdVK0tTdGFVU0tRWmdjcFhja1AyVUZhWElxUmwxN29Y?=
- =?utf-8?B?aXlKTUNQY2ZtcDRZN2V0aDY1U1IvNitYMEJRUHc2REVUUHE4MXFubkphbk1y?=
- =?utf-8?B?a0kyWTVFV2xSRmsyaHNWNllLUG1CWnBtZzNXYXRHSmlDNlVyTUFEc1phK1FC?=
- =?utf-8?B?UkF0bHhFODVCdEh3SU5qTmlpMUljeFduQ0txQnVvK3dYRlJBTXJrSVY1TkU2?=
- =?utf-8?B?Rkt2SVE0b0hBb2UzVGxCeXlrSDdnTHJ3STluNUZmcGVicGZmdkp1VW1GWkEv?=
- =?utf-8?B?M1F4VVd5bTk2bUJHUDQxSWJFcmgvankyckRBU09wRndndEFvOHRyeGd6bkUx?=
- =?utf-8?B?alZycEpweGM5U085aVNTQ0ZOVElVZkRBWlAxNG9uYkRFRUY2Y21XZ3RROGVz?=
- =?utf-8?Q?+97Rs6G13UU60s/4=3D?=
-X-Exchange-RoutingPolicyChecked:
-	f00zcH/K4vXx67112vmDtDAzW+H8pUrRERKvvpyHGPLLx/UtafHI2pLSWg0hF/7xrTnIIjY36Mgv9JdcKLIbQ2yq5pJlXGPZHTx5/peUJvFOmBfVMKh0vUOuDAFQ3t4vCUiECRI6zAzyYQDU/phZ3KgrhQxftcEVqNl94YiKBuDTrB+BWAawB6k63Rf8LjS8LARsq0t+cFWN5jRcGGx3rRTahD1W9Ke8j1dn0zUD4aSZZ32ZuzAlqcEuy02+QbmoXaHbS1hiNCrPvfSyGj/CXUpzSOw4jPuAepupti8wB8yQGN6dthHyjuM63joBWISc90Ri49GTX7Gxa7O4B5Ucpg==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	oBhqT8gqXHhyi8uOQe/U23WhGQbeFDPGNDzLUs+KiWA7G0isqheEAF6Sz+gGWou0Ua87W83WdLCgXQvTsHifkWZ6kQecnOA9+6pkhS96gVPAH6sj64S+22FAuWi1SyKOKAvz+sCGPzFbcFLf6HM3U0Zqhzl3t07d2nEFjiPI/sONkd5v80WOxIlo9Qn4TPPi3ehLFNjVSaZwllc6p8AaxMNoVSCuT3K3f0Y+8h731KBVQLBDMrgG3zi1vfuBMN5leWFw8wjFbxaZWV9mNP6ocvyanhCjaRF1XBOd5QV8ZSqjSLJZQCKG/VpPsP3Ynt8HpYbe7xMjTJuTBz8CiM0BdEtKTYeiX2DpvvxUws1B0HEvvN2M7Zi8h1UDo8dYzMFeYHNRXPHvOgsvyYu8PzRdswonKmILDFOiPvZPyF4dwIwECwcM9dW4fpG1hDIUEuLyOBF2Q23uMc4Hf73GKRT9133aWzJbcrsmQTrcI/GmuPzC1tVKBS7B0PhsIp1CYZOXdBx5rV8753Nz9F7za/IH7FZjWLtI3g7VxAQpftv0y0KTHNK8uRLXqvvzZFFNyUUIHerH36YNupXMdIYUFwvrKhZt6RS4BN14n4QPaBsoBoI=
-X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f359827b-acf9-468e-d1b4-08df5bd04a54
-X-MS-Exchange-CrossTenant-AuthSource: DM3PPF905D77450.namprd10.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 23:57:07.0505
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: y6L39sWSy8fk7xvuugf+pjZYYItSEeFnMuE1/gvZRuaBr02BrPTRAsAzfiP715C+LQgYziZkD/ciHYyBz0sIV/Ts6xg0A5ktmFMnRGbw94U=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR10MB202953
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_06,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxscore=0
- bulkscore=0 lowpriorityscore=0 spamscore=0 malwarescore=0 mlxlogscore=999
- suspectscore=0 adultscore=0 phishscore=0 classifier=spam adjust=0 reason=mlx
- scancount=1 engine=8.22.0-2612040000 definitions=main-2612160095
-X-Proofpoint-ORIG-GUID: idsG3ypD0IhTDnQ9P2fTTlTtPL66fChH
-X-Authority-Analysis: v=2.4 cv=I7Lw19gg c=1 sm=1 tr=0 ts=6b232556 b=1 cx=c_pps
- a=zPCbziy225d3KhSqZt3L1A==:117 a=zPCbziy225d3KhSqZt3L1A==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=GoEa3M9JfhUA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=jiCTI4zE5U7BLdzWsZGv:22 a=7Gl3-_t3PgB9XO-mQDs3:22 a=yPCof4ZbAAAA:8
- a=7ZFnxk9iAxfMiVXNwB4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=5yU3S35YU4bGjq-dph-N:22 a=Bho9c0fBagfJEIQBS7DQ:22 cc=ntf awl=host:12091
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA5NSBTYWx0ZWRfX6XBp78JP1o6m
- 7Dydj786ePUiQa5/+NZNJI6dOL3AK5VNvQUQHDRDvNUKvufKxDS3VLgiP6qWX+qfXEIh9eGsRNk
- 2vfwGlMGthGbZbGO55/hl7ySJoqgD2dcc70izYYbu7K1oPxoKIwi
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA5NSBTYWx0ZWRfX7kZIZMw88gq7
- KhGxzr4+BRScHbOKPewsiZ5KKidPnrEHsBab3Ppj+k4Wx0zie+69Q5d3ibgVcWw0zhQl43j6+CM
- 0BgHsHbJ1itlR+WJTfA8QNMrEjlPqgh3661dfYJqnbpho098g/B3JHzz3xjMHKrLodqMWXUhe66
- rjv+gqSksdAmWDBhybWi2poU9RFL98lsxiU2ToBPcmw93YBrgGYWMUOVbPrylETfk9GDrJWjMgh
- XCKeMpd+ThtDK7NMmE9MFBvurE0XoPMc1EEgv0OZuMt3jI0PKsNr4eFGEEFrFCXNcY2g4CAHfqu
- CFRXnl3umfZ10ghuRdU2+2cA2WT4iy1YXL3uWu3aYcy27wncDWThnH5JUQg8mVSDTGw2J4nwDGj
- 2T4ThJgBtvc5WOrzRvye4xcQQ45qkkXKDk7hVytPXm9LHI8ZAsGH/09U/9+q3n43iV8ywgGzS81
- rw6LOeRUO/yWtoJ0deNmYFiqdb6x/glyrjNN+8HM=
-X-Proofpoint-GUID: idsG3ypD0IhTDnQ9P2fTTlTtPL66fChH
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 286314000F
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: z3zccj6cu7bjux375unipjdxzdubb5xc
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797465432-47936
-X-HE-Meta: U2FsdGVkX19RoaZWqxNNAqAzZWs6jlk4WyXPlBRG0k3pOXfEFMaYbJoQF8kuvILI2LRkcgdYdPHkiaPE+aGbmUII1hjRqWNmrhi5SxGhw6zExFyYhzAXRIJvZOZJavvDB38T7Be1h4bNsBAa0+9/qOWQQ8ccviYj3EhQXRh0RFRWhQoQzTop/itiwaxdATbW+KnrUKiXbt0pxeEzKIkAmUXqfrS0I3qzlQDjj3jigTrrcLgPqhOTdZmFU2vKsNCk7qzHEuBzzX3U02mMdHaqoyuW5OFnedv5Krl4sj3dcga9RcmgHxt9kDRrwcFfGWCG6e6auGqMcIQxoLJapPKRZ6dbgtZG7v8voQt5xFtg6oo2YwNfLDigZVerANEziUo8Td1F0t7i75fMOvb7dcGGMTWQOGxoguGWN+98KpWRD2AY6noeY7WP3R8irsKTnB/rYgSV8pgfzJEdshGN795n+bRmZWYhMFPMZ97dk9CfV0iG6WmITaUfaLlwPWTUypCdl6quS2KJXcby3WqImjrSH+jrkG1NqB3Z5s8M/hXmer+cpB7PzBEsbSgpomU2+uNeMvTu/OwVjRN/Wfp4EGHuULlHN7qjOZqltX98kjTS8BsBGfEFyHs/qwpFqiFEgDUVN9YPLi4J5HFzgUY14JXpsMFVDLb0S5/Ry9iwo72Ld2Y89C4+agn6vaURwEZ73a80rElwjc4lcKqlR5mkCmxmS/l9rnwuLy8CjxH4bWHeliKUdzlL5FlrNfxkQU7VwdTYZ1pXd30G5BivR7421QWrSnktLEAr64IJHtCqivSyXYwjQVK2QIzbH1hQ7vOukEv1PxRB/BbUjlHCvF9y+3/UQ/Q4MGHYKNogCSKLlqCDTHP7O2mnYGiTn64H+kulLKwJx86XwBp33se+Ebei0vStojoeRykuvYKzy4nnAON75uqDDgHb2N0AH1whwDb1bf6TqxZ+DVe9AnmweW80Iwe
- 0JHMMhYK
- Vqp0PKOlR9KnDAJex3UJFnEvhMYEv4mmigr05Q2QPxWl0OXF7b5kLvbZiagBiQzCQknQSxokFzXvRVP89//4AOSxAAXHuJFjzc9hHtoRSP8XgWf5j91I1YzNuUWaUmxIVVTlMNnsRJtk75ZP8tByg6HSj201LBTLS2kuZKa2iwy5xY+K+XOST9eMCz3yzDMAvBTFevI+9fkNQXwm0MYpWgxcWeln4FNClnU59l45SAbMhWxdAgI6j01sqi4N8BTg+JOsFs3cJAfL4F495UwmlXqUfENFYQvsBunxR5qevVT3j6SkhaO3jLNctkyka6U/AcRum6nOTlVvYfNd8skjaltydf+zNEOAN3wZmv+YamAuWG+GulLvMC7MjKyZ5P1HB/mfECrboSg3IVBZn8VSciAns8rTCYKVuON37B8a4lHDCa7hojvlpSIA35SlQw2RcNqJU1/EfXANjhLX7wBv/pD3BY4yrV3RB6DTEJdl7d1jBrLTvJW2phyfHGlCvda22aHz7eG0sg/Ii8QoZ0h8DhDavk0qZKrJBXyYBEo/yTYKAPBhPQxORK+yCh4HIcDLOFa7+TzVZg5yazEmBnKnfM3k64LTNXoO4k9Pe8FC5ro6h3hfrVFd5Qt5RSdYUQdcA095CbefCN94gEFRkNf0JMtf+evZj0tG9OkXdZsm4u0Gr3TadIZ8xtZotwwprl4iqMyb20iugD7WPtkQgxxjPTn6sJNQGY2HOd823CYKCqnzrkr9UwXOO/blvNejMOUXpYuOXErIM/bZo8jHQBDpRxrLEpHi7IOZVl22Yn+F9QIGL6St/SUBQy+X6PpSlTQEM7Y4X91ZgDaMzls8MZx/nPq2G/GD10oLAphibfZgL5PIerWb2kQFHHJ9/2oranLlrqTqilVq2MdZHWNhcrWf+/N3JfHixpSqNNn+06An8RdUC0Paxeh8fVw+edQ==
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: kuuc3poru96wgwjpnfn5uo94shw1yddo
+X-Rspamd-Queue-Id: 0F83B80011
+X-HE-Tag: 1797466485-159491
+X-HE-Meta: U2FsdGVkX18yV85Rt8zfCizoLX1/EfYJBoOH6fV869a1xTFCwmPJqHPH2/nIjkfl6XOH8YwWim8juLehgCJnCj9kdWXglVsAkdE+2SVhJq+IFNqiAe9qTbgbNy1H+bwSzHEJbYqp/mg4pziC3TLl3cWlHw30Xf8EKwI58fzynGDsD9cesyN4at2IZ4414Y8O0XorwuSeyHzUSomsaRfdOyLEAY8L7ELfXTd0E9P4cL1lGlTG9yBrGUOhLnvVRX8sQmRapMM5wJT0OQsyWj+oAwYnJT3DVaxiW3VloK+E/CH61LTmGihTuvA53exK58vwgy7t32Klyz45BErSWvil++f/wWGKQoPqPgGTOdJBvOrn7Q6rDjQ7RSVmBVg8GZMw/KQyQn5DSmhw/pN17q1JjNkjXFVv5bkL+cgZywDfvo3LrnogB9M0r4ovNbjzlc6UlZ3PFPATBAE4pYAR149qWDBC1iP9IsFx5U12uU0k6ftROlsrYaiZOrWLbIngVYfFnf/bGny3m4CKo2Vnn8htvmbdKunj7W/cwBzbe7ZvNf8aVzbvm4c59y6gqG4Tpb+OYjmFVn3L0bsyk54cU6Bt+sLexsNJ+lw8SyBuw3m9cF0dMLq4xmrADKX3BobDYgzG3mwtks1TUi2TfZG6k07fPaO8v+lqvpZiEuhEsGXuzsQzYG+hqpYnBX9POiSBHk4f4tnDxBBd73rg6/DDahWE1a9cUU1Z/1S6ki7FRG8CBJTsLfgYsQ/btnCgdEBhiXiYKL4KTMGMXPzdKldy6qpv0gU6ED9tWlq5NVid4dkWfDdNNmXNmUgdkNYNdncv95kNKpvIcfKhVk4IYW/zLX4DkhO1p91eMEAjhDAv7VV4U1Cx8HAPBk2DSpSu/k9wCte03kLewWDwGTi4+S8+u6GcqEXtpVdUWrbMP8JziuyNMahq+Y8o6uEkYzO7EqCKHneQESD52m+SNKLYi7rAKm6
+ RK6IhYkk
+ nWjeth3Bg+zOo3PlE6NRlALJK+aapEdRD3XfuBZT4/d3Tl2cNeVufcHdyYoeTnenIh4wjXBr+1KoQcECsVa/TQOA9zSvtVdpzX0rasGUZ69BX6QA0AMVklMeMuUtLYNUJbUqPOwb9tZ+yo+UHzUpc9A6jgt8scmZTyhhDpv/D2VevYayHz6rKugxXD2dtTFD3Cxe9ZGczwK6+dGuXHgdovmXdYpr7PTb89AjNIFE9CgzwNQYJsTfx66KfOdZbeTgbYh6C/gotGBb10H6T6OpEEMHcJalarYwASqeuUhCFssair4HVzD22+nf03Sfjc6oS5DYPbEgS0GEAUfKyEhi8/Eq5Xk8J2Xw+PAKU8JloTsMVQb5uKZA1dWrhHUp1RaToB+rJJw9Sg4hGzRtgL2JnYWoLvtdOc4wLMCf/5TT1GJj27Ilzc3vVuNgUSPj9qzRy4yE5CmJMmrs0TA8iLYt1A6Y0TJKGvJwEoGmeTicCLKuSymG+mQQSDLmiTVsu45ZKjukrVOvPGut5czNukV833+TfPz5M6lugwBrcYjM+MyRhkHCBDoPO7v3SpR2rA1rbHO+wTsI3sltYSnt8IgPEXlcqP0nAhNh2EIes/TzeeOdnQacqXPFHEYpkvFGDGEDADrXdPhrzfdUomjLiBvupxMVXfkj4zUcan1u+
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -244,48 +101,236 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/8/26 7:09 AM, Tao Cui wrote:
-> Hello, Mike,
-> 
-> 在 2026/12/4 06:11, Mike Christie 写道:
->> On 12/3/26 6:45 AM, Tao Cui wrote:
->>> From: Tao Cui <cuitao@kylinos.cn>
->>>
->>> Everything except the worker struct is allocated with plain GFP:
->>> the per-vq iovec and log arrays at VHOST_SET_OWNER, the memory table
->>> at VHOST_SET_MEM_TABLE whose size follows the user supplied region
->>> count, the pending message nodes, the vhost_net/vhost_vsock device
->>> structs with their fallback to vmalloc, the vhost-scsi device struct
->>> and its vq arrays at open, the per-vq tag bitmap and command pools
->>> sized by max_cmds and inline_sg_cnt, the target array at
->>> VHOST_SCSI_SET_ENDPOINT, the vhost-vdpa device struct and vq array,
->>> the per-asid allocations, the mapping file, and the GET_CONFIG buffer
->>> sized by config.len.  The worker has been accounted since the
->>> vhost_task conversion.
->>>
->>> A container that can open /dev/vhost-net, /dev/vhost-vsock,
->>> /dev/vhost-scsi or /dev/vhost-vdpa, which device plugins hand out
->>> with passthrough, holds roughly 150KB of resident kernel memory per
->>> device after SET_OWNER, and a vhost-scsi device holds a few hundred
->>> KB more once its per-vq command pools are built.  Charge the rest the
->>> same way the worker already is.  Per-command allocations in the
->>> request path, the per-entry IOTLB map nodes, and vhost_iotlb_alloc(),
->>> which drivers/vdpa also calls, stay uncharged.
->>>
->> Why aren't some of the IO path allocations changed? For example for
->> vhost-scsi vhost_scsi_copy_iov_to_sgl()'s alloc_page? If that uses
->> GFP_KERNEL_ACCOUNT will it be charged to the cgroup the vhost task
->> thread is in?
-> 
-> Yes, I think the vhost task is created by the device owner at SET_OWNER and inherits their cgroup, so an ACCOUNT charge from the worker would land in the opener's memcg.
-> 
-> The I/O path allocations I left out on purpose: the copy_iov_to_sgl() bounce pages are transient (freed when the command completes) and they only hold a kernel copy of data that is already accounted on the user side, so charging them would roughly double-count a command's footprint while it is in flight. This patch was really about the buffers that stay behind per device.
-> 
-> Please correct me if I got the reasoning wrong. And if you'd rather see the payload side accounted too, a small follow-up is easy enough.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-I fine with the vhost-scsi parts as is. I can add a patch to cover our
-IO paths. It will require changes to some other code so don't worry about
-it.
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
-Reviewed-by: Mike Christie <michael.christie@oracle.com>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] Legitimate fragmented traffic can be dropped when the netns
+  memcg is at memory.max only because of reclaimable page cache.
+- [Medium] Any host that can send packets to a netns, including remote
+  hosts, can now put unreclaimable memory into a memcg that does not…
+- [Low] Drops caused by the new memcg limit are indistinguishable from
+  malformed-datagram failures.
+
+--
+
+inet: frags: charge reassembly queues to the netns memory cgroup
+
+This patch charges the memory held by IP fragment reassembly queues
+(fqdir->mem) to the memory cgroup of struct net, and keeps an obj_cgroup
+reference in the fqdir. New queues and queued fragments are charged with
+GFP_NOWAIT and dropped when the charge fails. Memory added during
+reassembly is force charged with GFP_ATOMIC.
+
+> diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
+> index f809ba8b5f7d2..cd1a25abcd4fc 100644
+> --- a/net/ipv4/inet_fragment.c
+> +++ b/net/ipv4/inet_fragment.c
+
+[ ... ]
+
+> @@ -102,6 +104,84 @@ const u8 ip_frag_ecn_table[16] = {
+>  };
+>  EXPORT_SYMBOL(ip_frag_ecn_table);
+>  
+> +#ifdef CONFIG_MEMCG
+> +/* Queued fragments are orphaned, and might have been sent by someone else.
+> + * Charge the memory of the queues of a netns to the memory cgroup which
+> + * struct net is charged to, i.e. the one of the task which created the
+> + * netns, so that raising the per netns limits does not let the netns use
+> + * memory outside of this cgroup. Do not use the current task: fqdir_init()
+> + * also runs when a module registers its pernet operations, for all the
+> + * existing netns, in the context of the task loading the module.
+> + */
+> +static void fqdir_memcg_init(struct fqdir *fqdir)
+> +{
+> +	struct obj_cgroup *objcg = NULL;
+> +	struct mem_cgroup *memcg, *old;
+> +
+> +	if (!memcg_kmem_online() || net_eq(fqdir->net, &init_net))
+> +		return;
+> +
+> +	rcu_read_lock();
+> +	memcg = mem_cgroup_from_virt(fqdir->net);
+
+[Severity: Medium]
+Can remote senders now put unreclaimable memory into a cgroup that has
+nothing to do with them?
+
+struct net comes from net_cachep, which net_ns_init() creates with
+SLAB_ACCOUNT. That means this lookup returns the cgroup of whichever task
+created the netns:
+
+net/core/net_namespace.c:net_ns_init() {
+    ...
+	net_cachep = kmem_cache_create("net_namespace", sizeof(struct net),
+					SMP_CACHE_BYTES,
+					SLAB_PANIC|SLAB_ACCOUNT, NULL);
+    ...
+}
+
+Every queue created in inet_frag_alloc() and every fragment linked in
+inet_frag_queue_insert() is then charged to that objcg. Both happen only
+because packets were received. The only bounds are fqdir->high_thresh
+(4 MiB per fqdir by default, unbounded if the userns owner raises it) and
+a reassembly timeout that the sender can keep refreshing.
+
+In the usual case, a flood of incomplete fragments can hold up to the sum
+of high_thresh over ipv4, ipv6 and nf_conntrack ipv6 inside the
+container's budget. This memory has no shrinker. The container's own
+GFP_KERNEL allocations then have to reclaim other memory or hit memcg OOM.
+
+Some runtime daemons create the pod netns from their own process (for
+example a CRI runtime). In that case the queues of every tenant are
+charged to the daemon's cgroup, e.g. containerd.service. Before this patch
+that memory was not charged to any memcg.
+
+If that cgroup or one of its ancestors is limited (for example by an
+enforced system-reserved), could traffic to many pods push the daemon
+into reclaim or memcg OOM?
+
+The commit message says:
+
+    When a daemon creates the netns on behalf of a container, the queues
+    are charged to the daemon's cgroup, as struct net already is.
+
+struct net and the other per-netns objects are bounded and cannot be
+grown remotely, but fragment memory can. Should the commit message
+mention this difference?
+
+> +	for (; memcg && !mem_cgroup_is_root(memcg);
+> +	     memcg = parent_mem_cgroup(memcg)) {
+
+[ ... ]
+
+> @@ -372,9 +456,14 @@ static struct inet_frag_queue *inet_frag_alloc(struct fqdir *fqdir,
+>  {
+>  	struct inet_frag_queue *q;
+>  
+> +	if (!frag_memcg_charge(fqdir, f->qsize, GFP_NOWAIT))
+> +		return NULL;
+> +
+
+[Severity: Medium]
+Can this drop legitimate fragmented traffic when the cgroup is at
+memory.max only because of reclaimable page cache?
+
+GFP_NOWAIT has neither __GFP_DIRECT_RECLAIM nor __GFP_HIGH. Once
+page_counter_try_charge() fails, try_charge_memcg() goes straight to
+nomem and returns -ENOMEM. It does no reclaim and queues no async
+reclaim:
+
+mm/memcontrol.c:try_charge_memcg() {
+    ...
+	if (!gfpflags_allow_blocking(gfp_mask))
+		goto nomem;
+    ...
+nomem:
+	...
+	if (!(gfp_mask & (__GFP_NOFAIL | __GFP_HIGH))) {
+		ret = -ENOMEM;
+		goto out;
+	}
+    ...
+}
+
+A container doing file IO usually sits at memory.max, full of reclaimable
+page cache. For such a container, the queue charge here and the
+per-fragment charges in inet_frag_queue_insert() only succeed when
+consume_obj_stock() or consume_stock() find bytes or pages already in the
+receiving CPU's per-cpu stock. Otherwise the queue is not created, or the
+fragment gets IPFRAG_NOMEM, and the datagram is lost.
+
+Whether that happens depends on which CPU last charged the memcg, on
+RSS/RPS spreading, and on other memcgs evicting the stock.
+
+The notes below the --- say that refusing the charges at memory.max
+dropped 5-10% of the datagrams in this same page cache case. The "no
+loss" result reported for that case seems to depend on the per-cpu stock
+leakage, which the commit message only describes as weaker enforcement.
+
+The existing socket code behaves differently. mem_cgroup_sk_charge() uses
+gfp_memcg_charge():
+
+include/net/sock.h:gfp_memcg_charge() {
+	return in_softirq() ? GFP_ATOMIC : GFP_KERNEL;
+}
+
+In softirq, socket RX memory is force charged and pressure is applied
+afterwards. The packet is not refused.
+
+Should the commit message at least say that containers at memory.max can
+lose fragmented UDP, DNS or tunnel traffic this way?
+
+>  	q = kmem_cache_zalloc(f->frags_cachep, GFP_ATOMIC);
+> -	if (!q)
+> +	if (!q) {
+
+[ ... ]
+
+> @@ -471,13 +570,17 @@ int inet_frag_queue_insert(struct inet_frag_queue *q, struct sk_buff *skb,
+>  	 * Duplicates, however, should be ignored (i.e. skb dropped, but the
+>  	 * queue/fragments kept for later reassembly).
+>  	 */
+> -	if (!last)
+> +	if (!last) {
+> +		if (!frag_memcg_charge_skb(q, skb))
+> +			return IPFRAG_NOMEM;
+
+[Severity: Low]
+Can drops caused by the new memcg limit be told apart from drops of
+malformed datagrams?
+
+ip_frag_queue() only special-cases IPFRAG_DUP. IPFRAG_NOMEM therefore
+falls through to discard_qp, and the skb is freed with the default
+SKB_DROP_REASON_NOT_SPECIFIED. Overlap, too-big and mixed-secpath errors
+get the same reason:
+
+net/ipv4/ip_fragment.c:ip_frag_queue() {
+    ...
+insert_error:
+	if (err == IPFRAG_DUP) {
+		SKB_DR_SET(reason, DUP_FRAG);
+		err = -EINVAL;
+		goto err;
+	}
+	...
+discard_qp:
+	inet_frag_kill(&qp->q, refs);
+	__IP_INC_STATS(net, IPSTATS_MIB_REASMFAILS);
+err:
+	kfree_skb_reason(skb, reason);
+    ...
+}
+
+ip6_frag_queue() in net/ipv6/reassembly.c follows the same pattern.
+
+The new-queue path has the same gap. When frag_memcg_charge() fails in
+inet_frag_alloc(), inet_frag_create() returns NULL without setting
+*reason, and ip_defrag() frees the skb as NOT_SPECIFIED.
+
+Killing the queue on IPFRAG_NOMEM is described in the commit message, and
+nf_ct_frag6_queue() does the same. lowpan_frag_queue() only frees the skb
+for all insertion errors, and that predates this patch. What remains is
+the drop reason.
+
+The existing per-netns limit in inet_frag_find() reports
+SKB_DROP_REASON_FRAG_MEM_LIMIT. Could the memcg failures use that reason,
+or a new one?
+
+>  		fragrun_create(q, skb);  /* First fragment. */
+> -	else if (FRAG_CB(last)->ip_defrag_offset + last->len < end) {
+> +	} else if (FRAG_CB(last)->ip_defrag_offset + last->len < end) {
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213081138.2237272-1-flashhhhha%40gmail.com
 
