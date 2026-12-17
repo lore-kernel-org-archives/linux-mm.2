@@ -1,104 +1,123 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 236CE606A32C
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 18:09:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 070D2606A33B
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 18:11:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h78QMlSy
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e3FVZ/u8
 Received: by kanga.kvack.org (Postfix)
-	id 288146B05D7; Thu, 17 Dec 2026 13:09:09 -0500 (EST)
+	id 092396B05DA; Thu, 17 Dec 2026 13:11:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2391E6B05D9; Thu, 17 Dec 2026 13:09:09 -0500 (EST)
+	id 01CE16B05DB; Thu, 17 Dec 2026 13:11:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1509F6B05DA; Thu, 17 Dec 2026 13:09:09 -0500 (EST)
+	id E25B56B05DC; Thu, 17 Dec 2026 13:11:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id DD6F26B05D7
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:09:08 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 57C6B8040A
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:09:08 +0000 (UTC)
-X-FDA: 85554261576.05.6463603
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 9C2E240013
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:09:06 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=h78QMlSy;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id BD7DC6B05DA
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:11:37 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 5B5171A03DD
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:11:37 +0000 (UTC)
+X-FDA: 85554267834.16.34E149B
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 89B4BC000D
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:11:35 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="e3FVZ/u8";
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf28.hostedemail.com: domain of heyheyco@gmail.com designates 74.125.82.49 as permitted sender) smtp.mailfrom=heyheyco@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797530946;
-	b=LzZQZelVLzrX26uhFUj/s1Z1d23K8VKNGAXbJ/lVPD0HM3Jxj3C6NSzjOsAIUz6iAESbqP
-	skRBhztm00BulD1Fq8jsRGOpEOYJMwxLCwcvxn20MI52flGwF9nQ414hbEPPp7yCSGouhz
-	ART946jbIuneQohRAkxW26Uswe1z/1A=
+	t=1797531095;
+	b=KHOurSDbp1a+8glZH0j3K4dxOOnArVvz1rd592gwWOU30mqHMFDE6OjfMNgResLuPCycXC
+	gyzAwBb1LEhIbHFTFqhN4ICFue2E5AvQIaw+PrA2JiGs6ujS/MMIHsQz3fXQfVbmb75L9v
+	w+6uVukfVzGHRQb+MmSju5zx2nTWgOQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797530946;
+	s=arc-20220608; t=1797531095;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=/mR0blHC8ld6ySdkwcx2sKaZ8drEoqLMrMSKhlhAtqg=;
-	b=FYlEiLgcpUN13JEFXTuF/2Zj8P7s0WL9e3La3DfEKL4OVnAEZ0X/4ivxkbQPs/3faoSb2+
-	MsfQa2e9iBlowwCJPbbbpGqMOpCZbSyB1WxQi8VkldOfrTUsYKJt7UAaQ4iJwyoJVYnBsc
-	67eSipwt//3VpLm6nD+RLzWyqlnb+A4=
+	bh=oJvVJavdaR+s/xWJkdndFwcWoGdoG3GO9g+FqH94dIo=;
+	b=Uv58KtSOOhQ6ot5GcU2IXS8/XXtcxoHicHP0o+7ew4UxV9E2EtWETCy4QSKWkQNcye0Z3b
+	ypnBuKc7KVBzRJKiwzOjuWHms6roY73GhRmtOSgl7vtMSQeLRG3qbbwEV4fwQJ++nKz6mH
+	OIPVbC6XEUuvPuP7F9sbYGkjF/7QMhE=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=h78QMlSy;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 29DC261C72;
-	Thu, 17 Dec 2026 18:09:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FFA21F000D9;
-	Thu, 17 Dec 2026 18:08:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530945;
-	bh=/mR0blHC8ld6ySdkwcx2sKaZ8drEoqLMrMSKhlhAtqg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=h78QMlSyH2F8jEiBYMrtxOvtZQdbKfje3mH2L3jiffEGIGLSLYyi9l/8vQpDBEFxT
-	 OYtVDhFuhpWplgwZbGZm8XdfdVtpqyCIoBdxAQQd4ZthUgeME01j1uuKMDZ1XmMAzI
-	 4klRblXEQ4h+rCdHOvO/oXW6IDP9Lqusf9+IRJfj/p/2NQg0hHv3JhnB5Kzuup0xID
-	 jhXHqhdL8oPmDLGqQwYBqJNzSZoX0ZQt10Egyhq5yNdn8tbdaObolmziegO83u1llj
-	 1R36yz3WQJoXr7K5LngIIRd2NY8fVqjxWJdi0Z3JAw4PthxN3wjD4Q8r0FRavMjVDI
-	 OHNpOFfZe7fDA==
-Date: Thu, 17 Dec 2026 19:08:53 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Chris Mason <mason@kernel.org>, ljs@kernel.org, linux-mm@kvack.org, liam@infradead.org, 
-	vbabka@kernel.org, rppt@kernel.org, surenb@google.com, mhocko@suse.com, 
-	jannh@google.com, pfalcato@suse.de, shakeel.butt@linux.dev, oleg@redhat.com, 
-	kees@kernel.org, peterz@infradead.org, mingo@redhat.com, juri.lelli@redhat.com, 
-	vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org, 
-	bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
-	tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, 
-	hpa@zytor.com, ning.sun@intel.com, ardb@kernel.org, ilias.apalodimas@linaro.org, 
-	tboot-devel@lists.sourceforge.net, linux-efi@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm: make mm_count an atomic_long_t
-Message-ID: <20261217-tannenwald-medium-elegant-b8894a080777@brauner>
-References: <20261209214808.21440-1-mason@kernel.org>
- <5a40575a-3340-4daf-a711-f702f6e5f8bc@kernel.org>
- <20261210104516.95c9db0b756099b8c0d9dc6a@linux-foundation.org>
- <7b2c23cb-12d3-45ee-8235-81bde37dcdbf@kernel.org>
+	imf28.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="e3FVZ/u8";
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf28.hostedemail.com: domain of heyheyco@gmail.com designates 74.125.82.49 as permitted sender) smtp.mailfrom=heyheyco@gmail.com
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1a3c08d6928so1519746c88.0
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:11:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797531094; x=1798135894; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oJvVJavdaR+s/xWJkdndFwcWoGdoG3GO9g+FqH94dIo=;
+        b=e3FVZ/u8F0jKY4vdeguySHwv6DcrOxL5YbQbf9Axgt8uMUJWHGwsMFfs9vNZpq1ZqU
+         v6IeWWaKq+iv/JCFMeU96TqdXOAU8vrc2OiJtyzYQZ+neFNlR6z9BZaI26AIbbgODMFa
+         1PEqAG4FOb1cpoI917PQoyBr69XbYs3WHLjG9QDA5zP3IzHNFBDbgofggI8Q3rXbeIAM
+         hM0wnkofQyZmWVw0Gezo+GRSDKTAwsR1VMiK2EP6MEQAeNrupFAG8Mv5Pp1nBIb38KL5
+         yQWlL50Sa+m9Sci7FZtXd1Sp6M3/IVazhvwmef0ni5NE5xNfyX7JFXfhTwebf4EBWuSS
+         K/Tg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797531094; x=1798135894;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oJvVJavdaR+s/xWJkdndFwcWoGdoG3GO9g+FqH94dIo=;
+        b=MtSh1qJR6BxSyEQf7i6kLWn9ti3CnPhxScPxvApvtuW2uSjHJXizIhaR0q4dP+ZUFx
+         a4gXrVqZw4A5NB1MQ2t4NRzmdoLxVqhbuaKdgdcqvfQqAxPGvSJFTsFibzHoqiCmh3Ly
+         2Vvaq+8jbNcmTIrZHefKJsvggJTSQIEicnUrvG47SrzWm8MDqbMUlLD+s0wT0ur1CNZf
+         T8EfUAnB9jEZh9UL+f9qNIGEp19yCoZajIpDtQKQpGxSZQgjpvij0wSoKEescD3dYtJl
+         /LF0qQ6J+M6nqlNgYoNZpWQh0gKwk9y8XXslAmHEpn+al5Up62x4mQzizFEawRBO4n/6
+         YPxg==
+X-Forwarded-Encrypted: i=1; AL+hErGh1ZBHQF0+F5Cr3HO7LGlMCOFgQpU+TCa1hO+CAmOIRartIGvQO33bShH3WVMYU4/X2VSmqwXZEw==@kvack.org
+X-Gm-Message-State: AB4q+uH3ZoKiizqD9MQbSBMctUE1NBP4h/19s8R3mxBIvJi9WDJmgDOJ
+	+0mdYy3G7EVcGWkevX5vhyruutBDIPecSeLjt9Zmidpk1tq3cUXVMzZX
+X-Gm-Gg: AZFdTZfuSL7BXmlljRY5NAaWp1C8Al2ZH4vNDdToN1dBYpBdz3CDLvF2bB11hVisUfO
+	GkXjEHILGO2dIIi5up5pHSRNtNIpw0+vtC9aoE57ToD8di4y7ySaKsm8GymrwLZ1Aw/mQXQ6p/E
+	G99zTJW+x1qPs8uI+EL2BdN2UAGDZ5YKuMknSYq3zMKiH6vGcqidEaRcY2037NwzCVG9CMsf1BX
+	UiSCQ69ZdyrVzTFCmBtaU2E73bE3G2obK8fGg9hiure+nthZrpCFafsrmzT1Ybn5bRezpV1d0IK
+	/48UNoHY+ql4uELWw7UsqZRqfCtcYvk8j7xy0p/D0z0fR5o7IdatfxMSnQcy9avxOuaXNcv++XB
+	ayfSatIQf62NFflTcUbVV81UVzw2XNnLCbZVCJ/lo7GnIJ1ZK234kmOhmflIwcZ2uQZp8GFAF5J
+	S5LaDWSdyXr+Zd2ptPEUpBUfKnVqVsnDxF/GHFiVhmiucJBs9JmtWOdwLuwSGxCrUq2m13WK2eV
+	m7rdo7JL+gATCKdsCkWqPWP8kh1hjSqiGQOnwcB+gYCfVxTwu+KxA48obIGTPDRzgukYfGzxgKN
+	tcjGcoorKdBizOJmjGfiIxW8R7MfTw5XCvjQO2nG6QUsvf2lgQmo5FxGJ5DMzhCqPxn3lk4Ll+l
+	iJ5OtWo6ltciI72eViRpi+fmROu7bN2KS
+X-Received: by 2002:a05:701a:ccc5:20b0:1b7:7922:68b8 with SMTP id a92af1059eb24-1bc0a2201ebmr2368824c88.5.1797531094141;
+        Thu, 17 Dec 2026 10:11:34 -0800 (PST)
+Received: from dev-oss-0.tail8d7c7c.ts.net (c-73-70-201-200.hsd1.ca.comcast.net. [73.70.201.200])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d92absm19416808c88.13.2026.12.17.10.11.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 10:11:33 -0800 (PST)
+From: Qian Xiao <heyheyco@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Matthew Wilcox <willy@infradead.org>,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Krystian Kaniewski <krystianmkaniewski@gmail.com>
+Subject: Re: [PATCH v3] xarray: fix index jumping backwards in xas_find_marked()
+Date: Thu, 17 Dec 2026 10:11:31 -0800
+Message-ID: <20261217181132.2249852-1-heyheyco@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202170644.8b79f3de9e4e9c1df1b85e0f@linux-foundation.org>
+References: <20261124213424.2224554-1-heyheyco@gmail.com> <20261126190847.3064508-1-heyheyco@gmail.com> <20261127222110.3755894-1-heyheyco@gmail.com> <20261128191203.6d8a42b8a55809048367f903@linux-foundation.org> <20261129235255.848478-1-heyheyco@gmail.com> <20261202170644.8b79f3de9e4e9c1df1b85e0f@linux-foundation.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <7b2c23cb-12d3-45ee-8235-81bde37dcdbf@kernel.org>
-X-Rspamd-Server: rspam04
+X-Stat-Signature: 8ohcjxniu8wzbgf7rmzjur1x1zuirqgu
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9C2E240013
-X-Stat-Signature: 6qtbinntet3k9y6w7ni67ukryo48w3fp
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797530946-431010
-X-HE-Meta: U2FsdGVkX18kTIYLMWZ+r1JcTqb8nS9OZIieLaFnMjWe9hcc6oyRfio0lxdj55vLgRyYSvByHciuSYZ78XLheVwPIDKWiZ17Mpzozwy50mcdXQyVdXsL4qNeNxa88MjEJhHmFBv9gbcN/mw81YTIJZHAfYyHl8eehXWSfK9Ozm68kC75XdMSJL/C36OUKqCS1yxgW+JRkwM6lgz/xGSTCg+LcNRy0iV5njNlh8woWvcRwCO6cxL9f7r/YEc+YRf5iou+9XTRTK5m1pgV15Fo+R8SrhaLXxFpQBXMM1E/JCkBhh/mgMQksG+fkPHKRmRZWgqy96bx2zEdnoTzoMG/rQCmwvse9oCaPLUKeegzSedRkP+ePDsaJam8/Tc8q6BwW5hM24oa8rRMySZxdKGcNYUJV0COSwr1mbeFObb2lumPSAlMA5E22FmQSqppcqgyUI7TbbBRuzs7Sg4BFICK23Xcr6A9rawGCziLYFFni98YCpjlw37u3QykpUbr3aG0MkufPIaNfKkoPBhhinqxSZLjuKW9QhUIYg1nqBrWW60L6txbwnDBfLo3A5TEI5TQjHeiqNxJ1N3iaZhhKzf5IbZXN5PfKxbzGeHjWHt82Ng7qXcRNPzALcLA9uWYY9Q7WId0uXFmgPLI4dKvye97AS3o0jOoq0WgHWD9p9jIQz/n7LJ2yjSuJirsSetJowPhpcL51zKc3aPJoPIW5QKG+oMB47ZkBEwjVRliAwzRiS7JXIA08JeKwxnyFuX8kJhVFxxqjkCCy2g9nbD0r3/RHoVjnqHjy1pPBErgtCJJtdnsBGZo96qmXRtSBPUC/1ZQk8kXJijAPqWWypOIkd6nOiU47xR8s3X1ZW2DnX50ECbEDPxEEV6Yvv1y/xFy8XGAyGp81vmNIqaMTA6KtJw9GEJSu5bwsp0SSyWG4wG7AUn0h09wVsULHzxjb5GmfBD33vfPa3IzDlHMA/ZEn0I
- dWmuGxp4
- 3cKdYmwzxrdg7tbsKSt8Z4QXoZYYW+D9DPCCAQ4jzodWOiPlKj+fCRDeIg3u1KguxsIZvbTeNxRG8dLKTSU844AdT2dbu8/pDcIKBeC+Me8Z4VpzSbeqOcSPoisX7z2Zmt7E5otkmM3J0zdfDSCC+66jkGmqYz+RaRUOxQ14LDCHcOOunCZFhV/HtDDRnvEu5K5Qz7W3UBtGatSWxt6U/nPazQlM8BCRSj8J9YlwoXck6QD0MOVFrp6UBIpahijYywhc6oin3bM5LEScdetJeUAd6DtxRNAvpqYdXB6+W+FfEYHWzlEpuezPenHqHzyedBLAilzbGJzVEzTvLV8sd0KbaRY0BSrarIu9qYVuKgv/MfRLzZ3FD8xuistQpbzdA8Jpps04lyKQvjHLTE1Ago9qUBHblBMIx+GEv8IcEAI7bZ9ypFKapK1ZtgeL9CQxWCMibxMKg5SGcn8M48Ex48R5IEMhy6Oz4eQjOYMxO0p/n4Qx/d6MH9TqDq0psW+4l1v9ZD8NiXq2jadc49N11OfKsHFFYqFX4h1BtZVPIqAfEceFWq3y3FkYhoE6DD8vrZPyDFPSalsDmrXGCQLRRjXVyKW0zQaYTxePe
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 89B4BC000D
+X-HE-Tag: 1797531095-68117
+X-HE-Meta: U2FsdGVkX18JTZj6kYiQp8Ch00v82vJQ2qZnwnBuq3Kc0JIFjaLTGqMuCuVdFFOZSHRYoZbYdVsImegnCmtgv14AVGzcYC0sfbRCzI2ryDxzc5edWlZmqRAe/FzJJ5hiPEuMQY5Nl9ZS2b38q2fEuswY8DDr5tHb0C5cYCi+AfA/mnjmlKqMUL+JEe2lDZQlXIaJHnsOMEGmSol445lV1a7aOI2rZ+x0o1ss7FqpdgBTICIQXjZG1mkbgi/x7N/e3s++QkKULlVasengXEWmtOlLfZhLJLe0emtQutCIbhJsF/y8CsK77uLywtEuvXn1HN68j/PYCIVOPeg+kIu1My1pSyU2uIur0yCaVd856A281LgulbTPLqmwvD74/HOoW3o2a0nWHc7OBIWp31wSwzmwJZAosKivFeSXF+x+R/Rqh7CL+1o8qrN31QvsZszokoHA6RK4jPA7LxYCE5O2eibjF/han2KgpC4ZpB3rOjR81Uml2l+VFNTGwx9CzwrsrCFkAMgHJMpopX19icu2ijupORGo5S80ueytCZ/SosVx+qoeOTvECu8YDiDVb/cuyQrYsLBem2LtvwypDlcRQ7DabJTk5unrx9OJuN5B/H1BJ0RIw+hK2WHEhv7MPFTPInHmWjPtGjLH4ScyeYObo/E2xEhKHA+erqsGVdb/hURRKGZrYYUSM366sqP8H8SQj0qlYVZFg9Wh4989U5nkDyuUDvz6Xs6Q8XSngg0oMrEtiZZRjbErPtVjz9g79zkmpfa7WafAlNLU3p4U1pFwUy6K+gqIPBlRYKMqNhogNF3P3A6NfjFIFgP7WPY7fSmsi5Nuuy7JS7iTyX9OYMAUpVYATC12m1o6REPiFDxGLgtT0+ZFDD+Fe14YYcTnx/edTr/Kh18AxfcrhTo9Pm5+J9wPOsyjhkUPBQX3W4ECAOTH4cBuqKCbCIDWAKTYM9iMNFtYEv9Wcp/l9SeOVrL
+ TLV6F+kj
+ upnnuGYKfKr/f4NN4hOX5jFhjQtWrl8vTt6uNbroehJPvJmeSIbDrVejdutHkQtC0q00LwLKsWb3Gf2Z9zf6wHiyJSdk/V05sIPaSuzPHl6bRjO8b53+XgASE7y5n0kRsi2MsYnfcWLeU4xMKQQdpZPnaXdFw4LN/zaWYrryxwXmTf1/cDt2rg09vzd2xHNsFkoPNkfIiRs2hIFhNMo5BmVFSJC0FLWYq92hh8IB0Lrjn4f1IEaOHuKRtyvp0WqfaCjQqc7iuyJVVWKcUwOyrO/4MiuB43bm+byEFaqGjY8IjK/8PObHDxQDdBsCz2hdNB06rII27clJeBNuD3k/L2W0nF88rYhNIua/Lf3ep/IVhh7mglrz+fqL9ZNoYxOAPNSWnpRDlpy6v4ytOCfjyXrAWuZ8AMFXzH2jq7XRG6XxzZMkBL72F6cc4gagWJq//v6Fn5hh7Xh1q3jJkAwDdXoBYfaAo0fUogp0J1M3mIYR7R+IYEgRVYMd3cQgppXYzRWcsffupFF5Pe5oMH0O5HLZABJik4yHKo/BNtuN18No8TW4HcoVrJbyFVQzVDeJ6/shHVjGD2PbOM/EZfcNqMl//ynxOF79+jCNr6PanBzj6jcT+LkSqDuWBIL5p64wGptTIYAtCanjEEG7GdDyuUSepRYcwEEw+xgZFFnB1w5XVHJY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,61 +126,14 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> > and if someone is permitted to open that
-> > many files then they can blow up 32-bit counters in vfs (dget(),
-> > mnt_get()).
-> 
-> The dentry's are per file and multiple ones can target the same MM. But yeah,
-> maybe they need similar care? @Christian?
+On Wed, 2 Dec 2026 17:06:44 -0800 Andrew Morton wrote:
+> I've temporarily turned your patch into a series of three:
+>
+> 1: add the test
+> 2: add your fix
+> 3: add a (needed) -fix for the Sashiko thing
 
-For dentries we have know about this for a very long time and it was
-never as straightforward as just widening the count because the spinlock
-and the int share one cmpxchg'd u64 and struct dentry is exactly 192 B.
-
-And you will all notice very very quickly if we just widen that. The
-problem is that our unbounded source used to be trivial due to negative
-dentries. I have patches from Neil in vfs-7.5.lookup which changes the
-rules so the number of children no longer touches the parent's count at
-all - something we've done for mounts years ago.
-
-Other sources are references per struct file and references due to mount
-copies. Mount copies cost twice as struct file in terms of memory.
-Practically it's limited by RLIMIT_NOFILE, file-max, and nr-open. Even
-with that completely lifted you'd be looking at 1 TB of files to wrap
-it twice that for mounts. So I'm assuming worst case: every unprivileged
-user has no limits whatsoever.
-
-TL;DR for dentries it's not a convenient "just widen" it but the problem
-is a little less pronounced and we're fixing the one direct source.
-
-Then:
-
-(1) mnt->mnt_count (per-cpu, 32-bit sum)
-   Cheapest unprivileged avenue: files open on a mount you own in a
-   userns ~1 TiB and only if all limits are completely lifted
-
-(2) pipe->files (unsigned int)
-    Cheapest unprivileged way, cost: FIFO opens ~1 TiB and only if all
-    limits are completely lifted 
-
-(3) inode->i_count (atomic_t)
-    Cheapest unprivileged way, cost: tmpfs hard links in a userns tmpfs
-    ~1 TiB the shared anon inode ~2 TiB
-
-(4) sb->s_active
-    Cheapest unprivileged way cost: 2–15 TiB
-
-(5) inode->i_readcount
-    Cheapest unprivileged way, cost: 2^31+1 read-only opens with similar
-    costs as above.
-
-(6) struct file, cred, pid, namespaces, ucounts, fs_struct, files_struct
-    unaffected
-
-Easy fixes - even though it's unlikely to be a problem - for the
-non-dentry case: s_active, i_count, pipe->files and the mount counts can
-just widen without incurring cost (at least on 64-bit).
-
-Now please all go away for Christmas Holidays and leave the LLM
-spectacle alone for a couple of weeks.
+I noticed the xas_find_marked() series is no longer in mm-unstable. Is
+it on hold, and would you like me to look into the races flagged in the
+follow-up review?
 
