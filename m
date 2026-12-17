@@ -1,70 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 02F2F606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 10:21:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B851A606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 10:21:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6j7i/Qp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9vdZ5LE
 Received: by kanga.kvack.org (Postfix)
-	id 837856B05CD; Thu, 17 Dec 2026 05:20:21 -0500 (EST)
+	id 306A96B05CE; Thu, 17 Dec 2026 05:20:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 80DE56B05CE; Thu, 17 Dec 2026 05:20:21 -0500 (EST)
+	id 2B6776B05CF; Thu, 17 Dec 2026 05:20:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6D5776B05CF; Thu, 17 Dec 2026 05:20:21 -0500 (EST)
+	id 1CC786B05D0; Thu, 17 Dec 2026 05:20:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 439A56B05CD
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:20:21 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id C548FA0272
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:20:20 +0000 (UTC)
-X-FDA: 85553080200.08.AC59C47
+	by kanga.kvack.org (Postfix) with ESMTP id E5D246B05CE
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:20:22 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id E58B0A0264
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:20:21 +0000 (UTC)
+X-FDA: 85553080242.01.257F7D6
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 213F420004
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:20:19 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Q6j7i/Qp";
+	by imf04.hostedemail.com (Postfix) with ESMTP id 49AE34000F
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:20:20 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=a9vdZ5LE;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797502819;
-	b=U8dRwSvL993iVT77wL4iSisepgWiEYtXkPZowxb3gJp4XXYVR55yf2a9rqJGfkcB03Ndo6
-	NN2NyK3WK86EQllcVsh+em49JXmT2LK1/LW5GApomVxavts21m8l8Htu5yiTNk2Eujsebd
-	mnrWc8RhEjR4xVKPjFX7oAASJtLcJ7U=
+	t=1797502820;
+	b=kbUvpHoQUbEfA8ZkkaKbPOb4r8o+/Vvc1gzCnvhw3u36w6iP18v++uzdA4qhSV5wKXdRFo
+	Cn0ILy27PypHgSncvWDP2qhAoNvq9iCg7gQUvjXIf2twhyCr7Y/dm65RlErFXOXUySDQAi
+	wfgaMUsUsD2OVIBOxcTqeJFumeEHX8I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797502819;
+	s=arc-20220608; t=1797502820;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Vj223EjfRLb96uiJdNgKoa8+IoHMb1u8zc02jhbh/2c=;
-	b=cL1makSb6tg2fFsty8g/iPdkxTY1f9NrOh4GPYkRVOKZZF5HVDCdQ4qBBcBvN66E37m+YV
-	dTQ6tLIWRu6FEybrYTs4TcaZXuTOaqusuxaswgor/of00NyZKLVTgLs4hvrZhL5LMZtbLH
-	bXPGBm7f+FZtlUta/+5KKpwVEiVXu0o=
+	bh=q1C59g3bo9jM7GB8zH2hRJW/k95f2+2yab+om6CpehY=;
+	b=hxWFYkGoZsbuUz5aI8xcI3yLpg3oc8ZoFnu5o55KwNgZOU+aLROhsiBfqbrtGd4axJrwoo
+	hHIjqx59WySu2YjCwo0Dydg4usxQNNkUyNgb3+EHTWisz/UOGiV21wkWsAiA7Ux7v3ei9U
+	WLh73hU0SH9ca4GKH1uFkLAoxIs1xso=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Q6j7i/Qp";
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=a9vdZ5LE;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2CF5741418;
+	by sea.source.kernel.org (Postfix) with ESMTP id 9FC3341A86;
+	Thu, 17 Dec 2026 10:20:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 865F31F00936;
 	Thu, 17 Dec 2026 10:20:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04DCC1F00936;
-	Thu, 17 Dec 2026 10:20:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502818;
-	bh=Vj223EjfRLb96uiJdNgKoa8+IoHMb1u8zc02jhbh/2c=;
+	s=k20260515; t=1797502819;
+	bh=q1C59g3bo9jM7GB8zH2hRJW/k95f2+2yab+om6CpehY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q6j7i/QpuPRJ1JpDADQNjm52JZulH9NxmsCxNzohrF6r/Vfj18epJ/GQH/4it9wHN
-	 fg+DI6Wubc4fAPx5APn2+FZUqoP8406l6uBoELxtFfcZWqJeD7MQWz4QvMugJCyVoK
-	 FjkPJHB+Kd07dD/alQ3iAJ/jp5hFRSz+vQ7CngaPZB0Kp6D/zDn/qDOjyqaFWwDkO8
-	 YJ2yDxr1UiGR2AxRs5QqpW0M4jaJ3EsN2YRCTHS9woHSABfGX++2gJ0Z3DwlU7iGvk
-	 lCUkECurxJDM+G+jWhnRsUeKIz4loGoIhhH5wbSwXIEJZ2ANMRWfLZ3/yrCKoUQcwm
-	 NHxfGRMZWDzAg==
-Message-ID: <sashiko-outbox-275009@kernel.org>
+	b=a9vdZ5LEXkjeYTTsA9uHV/sAA8+9EoQDpd+lST59vQNbWz2vyzs+l324hkKFEQ4YT
+	 IE72OHNOJ+RkHtyPvFAtoFLmTRr+3cEgyV2+aUxnyDFDAn9VV+kLxtULRyyCjaw5H2
+	 bocxpYwYqn9uWZ1TW6cwN5OVo0Lkx05GlW+CAKT8SzHC8Ga9KoEuDXsO/kZdiEUySb
+	 yRWhD2Ik+7dJb7kk15/tYBbyvf4c+g0dJMf1GBp9vZvwSUM4eJg/GgZS4zv07is2yZ
+	 sHr2ElfakHr4rleukm13EeQUDUrv7wcNGf8FCcm8IBH6Xx4Y2HG9D8gN5gxMC4ZwGN
+	 +j5cjzie3Y9Mg==
+Message-ID: <sashiko-outbox-275011@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 37/40] nitro_enclaves: Add
- NE_ENCLAVE_CPU_OVERCOMMIT_MODE
+Subject: Re: [PATCH v2 39/40] nitro_enclaves: Add NE_UPDATE_DEVICE_CONFIG
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexander Graf" <graf@amazon.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Arnd
  Bergmann" <arnd@arndb.de>
@@ -76,26 +75,26 @@ Cc: "The AWS Nitro Enclaves Team" <aws-nitro-enclaves-devel@amazon.com>, "Jonath
  Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Mike
  Rapoport" <rppt@kernel.org>, diapop@amazon.com, mancio@amazon.com, mknaust@amazon.com, nh-open-source@amazon.com, kvm@vger.kernel.org, virtualization@lists.linux.dev, linux-mm@kvack.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <4c23890bf614cdc762281af3a6fc6047da54e8a6.1797067768.git.graf@amazon.com>
+In-Reply-To: <3af757f1a9cbf82eabd265201456f1205b771314.1797067768.git.graf@amazon.com>
 References: <cover.1797062402.git.graf@amazon.com>
- <4c23890bf614cdc762281af3a6fc6047da54e8a6.1797067768.git.graf@amazon.com>
+ <3af757f1a9cbf82eabd265201456f1205b771314.1797067768.git.graf@amazon.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 10:20:16 +0000
-X-Rspamd-Server: rspam02
+Date: Thu, 17 Dec 2026 10:20:18 +0000
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: pjm64s8xh1api9ti9xk7fo3ojikrr5zj
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: r4ccjf1ugiauxpa7zws1dk1oznej1b9o
-X-Rspamd-Queue-Id: 213F420004
-X-HE-Tag: 1797502819-430386
-X-HE-Meta: U2FsdGVkX18hB9p89FKsxJGHu1885+u4fdjefzg0mJoWwVvXhO+w8itHfKoMsaMrZdZCGOkWzP/UIBH1lSizD5zxIllSqxsrJTMoAhzzrfeYMRfCrauziHjAaHO3w93SyKLbEBUHPXAEx1M19dytTKvZZig6OXTm9EzjT5lyQOEWNVawpOg/VEQImN+V4CvFvi7sqcw9KStnpLoMsfKHkYDkAQCxTV67l992uSg6ZJ/U638+MJ+qeKCSaCSiNzW32y4iI1Z4EMiiXkEQsWAuKNT95ZK3zRjSYrMs6Iv7ZyyJdH0rCjq2aFPvT/2rrIaj9v/vBGgLqmngyyNy9pVQYJNQ+OhAjNN4v0Vmiko352GjXBz6UPBkvK+Tl7/2V3T80pYGgsX5/ydovorIo07+j2Yw8JyQbOGml1vlw5JHfKh6SbHm66l7gTf3jKgH/wIvlvZeZfT9UxerJWucMNzGnxnjARNN4SIfvOBeyv3uG3/mOpEztNxx2LTUorNpcZLBhYz8un1+XjLiLEF2UDTgMxJd4OCwVJMRbOKRCrhaw5DJleMxhVgdU9ImGPtMxxM8bHj4h9MHfZFe92/7hrtfH3fvkunG2OKir9czZcpgDuC76z3WAjZSqm4TnYqSPYfM0peQ7KiTa1NqOT6yrxW2wN5lNASd3P5Zt4+fjyXwco+rQaGfzYYm3RncOLBl8A6lrKzfRe4QvNN05kCskajoMd0Y8Z4lYcCrj0jlcuIU+2fPBeJCt/x9wOAVo8inH6osc2GkS2Z1IhCWha23r4TMrZP0dxO/dkVytOfY9bSEg7YElINyrj0nLMAKmCwPGtk65NeHbaPFFkHdhZZ96DTUcGbZlWEIbYMXIOtQY/40Ykr1dyCezcqZWRPXsSX9R51OdVbbtUPLaAkkhchVYgbWmF5dp8/YP7ueYzoOrZKe1LhNKsGXdAMsFIjrnXqsd+vp/NrEzFWrC0eaxZpHV4F
- zYrtob/Q
- MTQstv4qKEuTj1yD2mYSS2dIRIDvC/c8ukxVgAh07R035fPLo3DtfWYinMfmPNpMFbiLrcJbpLLcWSZmL+8Rk5Dta3krnj47QwNI3YFE1Ip8v3iSzCgQXM28DH2UE/nGS9WUdN0RS86dt/1hTYeSiVDOTHtTVyvxgMacPfEbRvVMq8I8+a+S3wMHZgh2qtPDYaKLJHXsD0PXdKW3wIquLjz0b/FbG7ogbWMQYqCMEg4nZVg3wfBKapM0qUMACZhUvrF84yjfW3rjc7ZWJSfdIKVoGA9WhCgeFqKnL58RZmqt68VoRJvwNtaYgUdhndllv4Duavd3Boexd3CBIMhrFD/uuh64dHRW8Y4lZH62D0m1aTqNP0U3cBO6As5pqFdJ9L6cEmFyHC5pC+CSNLwDqkB/Gcg/GNSTPGJOhn83IroSL5mS4fdc8Sa3BT3rQgudz9KBE4GOjBktgeg/VDEPetCxXXUIA7jEwA+OXAjDVorO/g+p6u2Ejyp9NiENjbIh/QxnXawfCVi8+B++BYlEBRsSMgTG34UiwE8vhjsSfbiI5snDjqTlxgyvk7xB8UHJ+YgauhjvSBrFI8xict+dWHCKHv6mn4s4aTk18aSBO20v4lAOBhbEJhi9xA7ih3gi/ovlAxXW4mlk5/6vQaML77qebdpZn81dSr+KnojMkABILt9ONSqtxR6m305+cnM4UFDc1nl1iRKcFYNFwRsEcx3zlmcY0xLKUlE2+oM5XhsgpXWcLMqeH1dl7HC5/f4sSFGKCfCaY5KECcf91EZMRsvlQgOdurgblTayAjUHmN2AFbs86MP/gwRaczlqxPLfLAETZ
+X-Rspamd-Queue-Id: 49AE34000F
+X-HE-Tag: 1797502820-378378
+X-HE-Meta: U2FsdGVkX1+5nxjE1Y/Gwu+BgRzsnRa+sT6rrMffiTCBmjHfiaKPh6IYWy2pGarvkME+sCV+IFUwa7pQrSX0jRMUKaT6ILvIF+YuvkSgDOvrRU2IbXLXtk2ASJN11xOE/+3/LQdreIx6rXwFuj/FVrMcNQ09ngxLRgR2ETwQvAFjtm4sh08TFFQqA1B0wxtfwGr3ZK1uFPV/GDNSSRwbNXuWOqGYJlgDTp9Bp3/0rnMGK+TgFi1MzHzivquGZ/nJQxh+gvHnOB7C2lvRPbR2eQJtEp/dPgG2pnyTAivLhXXVAeUZyawmmvcxkMBg+ZIRvLCc5U14X5Ta3QVEySlccyppgyTPMaxvY12PbqFvozbQ7ikKPDhyLxkDJ5/hMUeLq5Gdpq1K9yvsrLSVXaeFgj9Oba26d9uupK55D827NE+vrRSYZj4NH3IdupHi006OHWyIp50MTlVitgVbVxU490V7l1pH5G5J2ggWwleUDWHDF5VTEWPaY9HnMtz+xOhNRoKuPy8yHw6vxIcTh+iqrDzit38LkkrBjmzfN55ZxkqJBB2EwMhcxfpyjCFWxsxyCTDtdmJi66JvFC7iBiDW9xsExKK8pgsa6rRQHqZRW4xi3OZcWmRI326vcnNOlLTjyITrU+7+Rg5EfAOG2HwNlcEBr/VBy5++TPpyKEnuYiTELW6zYuwN3kD5WR6ZwouYRk1tya+0t0YQ5svlOyPMOhqZI8kfEGsRi5mir35NKLVzPWjT/js/HgP52OcYsSUWNNGkYuO17Z3YgZ/RVlSVapI8vwewHJdndrkO/WZjbSwgHGo1GprddTVy3dRylLbE0S3t6HE+YagcmRnBE3E4RCwUXnCSW/X1F46mNYoItewVqzjaauvRulCeB/X/jg93XLoZ9pZAGV0Bng4FfqzLHoiuITLzet+sOAtgfT9gcsj8eFJN7WpY8BuZsb6nXuzZ3PRRgH21W+Mc3ifLXzr
+ j9b6t/pH
+ vTBIoqQg0P8oLWjvr2JXEc4TVaIieSdsPbHHV6NRL4/gA6oaPC0rfxpo5G+qvw+DswyeFk3xhBRL7ayORcK/OacY0TWrjuCFnSr2qE1hx5fJhypASoJO80uKdtDztmXI5D7cnU4nravmeFTGmiWYqHTxMKlfVXJuWiMSf2wZLRdwRHDkkiR8xXza+7P3b0cFWG321EbNesHAaOJ4rqy4fBYtDlI4wcSlYXwOQ/wNoTs85T9D+QVWPp8R+y5LIs37XUDVgim7xZNmFp9pmnbgGt2DowTFu2WD0wlXMEdS4RCW2SGrXrHMYIhwy7dHAY2NFyyhtGoqDlOWwcZ5zX/G9CTVc6c18cxqPyyHJ3M9m650bu/YVDTqQUNAsTFLflLM+XH69OYU4XY5NB2dj4ye7lVwOFypTRz2xeJZR8tVCuS1oD8KBakvN4SRbwvWFGeTiq4VgtOe5eqCpVgHtq5Ko2L8aCQPMhNKVwyJmAAHgFw3XH3AQ/GSIMtRoD2pAj3CzezL8SJnsdpNKiVljtO6aquJ2BxoIbCGPSP39FqYGBZ6g4hkIYcPCR9C0BosBW4Gm5xbP/QCnAX7sEWOELn2yLfUAVqbsI9TMUHzMkDbZnWPjkYyGDWic7jgS4BP9UkhV5mMV9trc/+KyBEDUFUAJz3W4/KZ/eAv5GBi/Vl8FbGYLLsTthTHdVbzbL0rHVk/pQMlq3aOCtvsdQTQNzFjWCM58C5dlRF6JvWe/EhG474cYSoKpe5oNCe8npRv0+Knm4o6KhtEdHAXiy5uXIxr2yELFSqOVyJv/EJQVw9TuCSjPix7uv+v7eBWfmMUjFp7fIg0Z
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,289 +103,38 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] nitro_enclaves: overcommit enclaves increment nr_enclaves,
-  blocking ne_cpus
-- [Medium] nitro_enclaves: unlocked topology/NUMA reads in
-  ne_get_floating_vcpu_id()
-- [Medium] nitro_enclaves: overcommit enclave creation races with
-  ne_replace_cpu_pool()
-- [Low] nitro_enclaves: non-possible CPUs picked before possible ones in
-  ne_get_floating_vcpu_id()
-- [Low] nitro_enclaves: quadratic pool scan under global mutex in
-  ne_get_floating_vcpu_id()
-- [Low] nitro_enclaves: unused threads_per_core allocations for
-  overcommit enclaves
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] nitro_enclaves: commit message misstates NE_UPDATE_DEVICE_CONFIG
+  as full update
 --
 
-commit 29b4875896253ac8f02ded6417e464d227eae36d
+commit efe319ea8b3ad51c87f398f26bc36dc5597a8823
 Author: Alexander Graf <graf@amazon.com>
 
-nitro_enclaves: Add NE_ENCLAVE_CPU_OVERCOMMIT_MODE
+nitro_enclaves: Add NE_UPDATE_DEVICE_CONFIG
 
-This commit adds the NE_ENCLAVE_CPU_OVERCOMMIT_MODE launch flag so an
-enclave slot can have its vCPUs scheduled by the host alongside the
-parent VM's CPUs without taking dedicated cores from the NE CPU pool.
+This commit adds the NE_UPDATE_DEVICE_CONFIG enclave ioctl and the
+SLOT_UPDATE_DEVICE_CONFIG PCI device command, and reports
+max_config_update_size via NE_GET_CAPS.
 
-> diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nit=
-ro_enclaves/ne_misc_dev.c
-> index c54a3aa1fd3be..b720f00971bf3 100644
-> --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
-> +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-
-[ ... ]
-
-> @@ -1286,6 +1327,118 @@ static bool ne_donated_cpu(struct ne_enclave *ne_=
-enclave, unsigned int cpu)
->  	return false;
->  }
-> =20
-> +static int ne_cpu_pool_core(unsigned int cpu)
-> +{
-> +	unsigned int i =3D 0;
-> +
-> +	if (!cpumask_test_cpu(cpu, &ne_cpu_pool.total_cpus))
-> +		return -1;
-> +
-> +	for (i =3D 0; i < ne_cpu_pool.nr_parent_vm_cores; i++)
-> +		if (cpumask_test_cpu(cpu, ne_cpu_pool.core_cpus[i]))
-> +			return i;
-> +
-> +	return -1;
-> +}
-
-[ ... ]
-
-> +static int ne_get_floating_vcpu_id(struct ne_enclave *ne_enclave, u32 *v=
-cpu_id,
-> +				   unsigned int lowest_id, int nid)
-> +{
-> +	const struct cpumask *siblings;
-> +	unsigned int first =3D nr_cpu_ids;
-> +	unsigned int cpu;
-> +	int core;
-> +
-> +	mutex_lock(&ne_cpu_pool.mutex);
-> +
-> +	for (cpu =3D lowest_id; cpu < nr_cpu_ids; cpu++) {
-> +		if (cpumask_test_cpu(cpu, ne_enclave->vcpu_ids))
-> +			continue;
-> +
-> +		if (!cpu_possible(cpu)) {
-> +			if (nid !=3D NUMA_NO_NODE)
-> +				continue;
-> +
-> +			if (first =3D=3D nr_cpu_ids)
-> +				first =3D cpu;
-> +
-> +			continue;
-> +		}
+> A virtio device reports state that changes while the guest runs, such as
+> a network link going down, through its configuration space. Nitro
+> Sandboxes let the device backend in the parent write that space while
+> the sandbox runs through an explicit full-config-update call, which also
+> raises the virtio configuration-change notification inside the sandbox.
 
 [Severity: Low]
-Can this pick a non-possible CPU id ahead of free possible CPUs?
+Is "full-config-update call" accurate here?
 
-On a host with a hole in cpu_possible_mask below nr_cpu_ids, NE_ADD_VCPU
-with vcpu_id =3D=3D 0 records the non-possible id in first and returns it
-whenever no SMT sibling matches.
-
-If the hypervisor rejects a non-existent parent CPU id in SLOT_ADD_VCPU,
-ne_enclave->vcpu_ids is never updated and subsequent NE_ADD_VCPU(0) calls
-keep failing on the same id.  Keeping non-possible ids in a separate
-last-resort fallback (or skipping them) would avoid this.
-
-> +		core =3D ne_cpu_pool_core(cpu);
-> +		if (core >=3D 0)
-> +			siblings =3D ne_cpu_pool.core_cpus[core];
-> +		else
-> +			siblings =3D topology_sibling_cpumask(cpu);
-> +
-> +		if (nid !=3D NUMA_NO_NODE &&
-> +		    (core >=3D 0 ? ne_cpu_pool.core_nid[core] : cpu_to_node(cpu)) !=3D=
- nid)
-> +			continue;
-> +
-> +		if (first =3D=3D nr_cpu_ids)
-> +			first =3D cpu;
-> +
-> +		if (cpumask_intersects(ne_enclave->vcpu_ids, siblings))
-> +			break;
-> +	}
-
-[Severity: Medium]
-Does reading topology_sibling_cpumask() and cpu_to_node() without
-cpus_read_lock() race with CPU hotplug?
-
-CPU0                              CPU1
-ne_get_floating_vcpu_id()         cpu_down()
-  mutex_lock(&ne_cpu_pool.mutex)    cpus_write_lock()
-  ...                               ...
-                                    remove_siblinginfo()
-                                      cpumask_clear(
-                                        topology_sibling_cpumask(cpu))
-  cpumask_intersects(...,
-    siblings)  <-- data race
-
-CPU hot-unplug mutates topology_sibling_cpumask(cpu) with plain stores
-under cpu_hotplug_lock (remove_siblinginfo() on x86, clear_cpu_topology()
-on arm64), while ne_get_floating_vcpu_id() reads it with plain bitmap
-loads and may read cpu_to_node() on a CPU going offline.
-
-This can trigger a KCSAN data race or yield mispaired SMT siblings and
-wrong NUMA placement.  Acquiring cpus_read_lock(), as ne_setup_cpu_pool()
-does, would serialize against hotplug.
-
-> +	mutex_unlock(&ne_cpu_pool.mutex);
-
-[Severity: Low]
-Is this O(nr_cpu_ids * nr_parent_vm_cores) scan under ne_cpu_pool.mutex
-avoidable?
-
-Whenever ne_enclave->vcpu_ids is empty or has no free SMT sibling left
-(every odd vCPU on 2-way SMT x86 and every vCPU on non-SMT arm64), the
-loop scans all the way to nr_cpu_ids and calls ne_cpu_pool_core() for
-every free pool CPU while holding the global ne_cpu_pool.mutex.
-
-On large hosts this holds the global pool mutex unnecessarily against
-concurrent enclave and sysfs operations.  Checking siblings only for CPUs
-already in ne_enclave->vcpu_ids or indexing cores by CPU avoids the
-quadratic scan.
-
-[ ... ]
-
-> @@ -3581,22 +3787,31 @@ static int ne_create_vm_ioctl(struct ne_pci_dev *=
-ne_pci_dev, u64 flags,
->  		slot_alloc_req.flags =3D flags;
->  	}
-> =20
-> -	mutex_lock(&ne_cpu_pool.mutex);
-> +	/*
-> +	 * The pool hands out the cores a slot runs its vCPUs on, and it has
-> +	 * none left once every core in it has had its threads taken, which is
-> +	 * also where a parent that never set one up starts. A slot the host
-> +	 * schedules the vCPUs of takes no core out of the pool, so what the
-> +	 * pool has left says nothing about it.
-> +	 */
-> +	if (!(flags & NE_ENCLAVE_CPU_OVERCOMMIT_MODE)) {
-> +		mutex_lock(&ne_cpu_pool.mutex);
-> =20
-> -	for (i =3D 0; i < ne_cpu_pool.nr_parent_vm_cores; i++)
-> -		if (!cpumask_empty(ne_cpu_pool.avail_threads_per_core[i]))
-> -			break;
-> +		for (i =3D 0; i < ne_cpu_pool.nr_parent_vm_cores; i++)
-> +			if (!cpumask_empty(ne_cpu_pool.avail_threads_per_core[i]))
-> +				break;
-> =20
-> -	if (i =3D=3D ne_cpu_pool.nr_parent_vm_cores) {
-> -		dev_err_ratelimited(ne_misc_dev.this_device,
-> -				    "No CPUs available in CPU pool\n");
-> +		if (i =3D=3D ne_cpu_pool.nr_parent_vm_cores) {
-> +			dev_err_ratelimited(ne_misc_dev.this_device,
-> +					    "No CPUs available in CPU pool\n");
-> =20
-> -		mutex_unlock(&ne_cpu_pool.mutex);
-> +			mutex_unlock(&ne_cpu_pool.mutex);
-> =20
-> -		return -NE_ERR_NO_CPUS_AVAIL_IN_POOL;
-> -	}
-> +			return -NE_ERR_NO_CPUS_AVAIL_IN_POOL;
-> +		}
-> =20
-> -	mutex_unlock(&ne_cpu_pool.mutex);
-> +		mutex_unlock(&ne_cpu_pool.mutex);
-> +	}
-
-[Severity: Medium]
-Can an overcommit enclave now be created and add vCPUs in the unlocked
-window of ne_replace_cpu_pool()?
-
-CPU0                              CPU1
-ne_replace_cpu_pool()
-  ne_detach_cpu_pool()
-  unlock(enclaves_list_mutex)
-  up_read(&ne_devs.lock)
-  ne_online_core_slots()
-                                  ne_create_vm_ioctl(OVERCOMMIT)
-                                  ne_get_floating_vcpu_id()
-                                    ne_cpu_pool_core(cpu) =3D=3D -1
-                                    topology_sibling_cpumask(cpu)
-                                      <-- CPU still offline, mask cleared
-  ne_setup_cpu_pool()
-    remove_cpu(cpu)
-    publish ne_cpu_pool
-
-Before this patch, detaching the pool blocked concurrent enclave creation
-because ne_create_vm_ioctl() rejected nr_parent_vm_cores =3D=3D 0.  With th=
-at
-check bypassed for NE_ENCLAVE_CPU_OVERCOMMIT_MODE, a new enclave can run
-ne_get_floating_vcpu_id() while pool CPUs are offline but not yet in
-ne_cpu_pool.total_cpus.
-
-In that gap ne_cpu_pool_core() returns -1 and the lookup falls back to
-cleared topology_sibling_cpumask() and offline cpu_to_node(), defeating
-the core_cpus/core_nid snapshot.  Even with cpus_read_lock(), each
-add_cpu()/remove_cpu() drops cpu_hotplug_lock between CPUs, leaving the
-gap open.
-
-> @@ -3607,7 +3822,17 @@ static int ne_create_vm_ioctl(struct ne_pci_dev *n=
-e_pci_dev, u64 flags,
->  	mutex_lock(&ne_cpu_pool.mutex);
-> =20
->  	ne_enclave->nr_parent_vm_cores =3D ne_cpu_pool.nr_parent_vm_cores;
-> -	ne_enclave->numa_node =3D ne_cpu_pool.numa_node;
-> +
-> +	/*
-> +	 * The node an enclave takes its memory from is the node its cores
-> +	 * are on. A slot the host schedules the vCPUs of holds no core, so
-> +	 * it has no node of its own and its memory can come from any of
-> +	 * them.
-> +	 */
-> +	if (flags & NE_ENCLAVE_CPU_OVERCOMMIT_MODE)
-> +		ne_enclave->numa_node =3D NUMA_NO_NODE;
-> +	else
-> +		ne_enclave->numa_node =3D ne_cpu_pool.numa_node;
-> =20
->  	mutex_unlock(&ne_cpu_pool.mutex);
-
-[Severity: Low]
-Does an overcommit enclave need to snapshot nr_parent_vm_cores and
-allocate threads_per_core[]?
-
-Because NE_ENCLAVE_CPU_OVERCOMMIT_MODE never consults the CPU pool,
-ne_enclave->threads_per_core stays empty.  On a host with a CPU pool
-configured, ne_create_vm_ioctl() still allocates nr_parent_vm_cores
-cpumasks under enclaves_list_mutex.
-
-ne_start_enclave_ioctl() then scans those empty masks, and
-ne_enclave_remove_all_vcpu_id_entries() frees them while holding both
-global mutexes.  Leaving nr_parent_vm_cores at 0 and threads_per_core at
-NULL for overcommit enclaves avoids this overhead.
-
-[Severity: Medium]
-Should ne_create_vm_ioctl() skip incrementing ne_cpu_pool.nr_enclaves for
-overcommit enclaves?
-
-Later in ne_create_vm_ioctl(), the pool enclave counter is still
-incremented unconditionally:
-
-drivers/virt/nitro_enclaves/ne_misc_dev.c:ne_create_vm_ioctl() {
-    ...
-	mutex_lock(&ne_cpu_pool.mutex);
-	ne_cpu_pool.nr_enclaves++;
-	mutex_unlock(&ne_cpu_pool.mutex);
-    ...
-}
-
-Because ne_replace_cpu_pool() fails with -EPERM whenever nr_enclaves is
-non-zero, running an overcommit enclave blocks setting, resizing, or
-clearing ne_cpus even though it holds no pool cores.  If
-ne_enclave_free_slot() fails on release, nr_enclaves stays stuck non-zero.
-
-Skipping both the increment in ne_create_vm_ioctl() and the matching
-decrement in ne_enclave_remove_all_vcpu_id_entries() for
-NE_ENCLAVE_CPU_OVERCOMMIT_MODE enclaves would keep ne_cpus usable.
+Both struct ne_update_device_config and struct slot_update_device_config_req
+take an explicit config_offset and config_size (up to 64 bytes per call), a=
+nd
+the UAPI and kernel-doc comments describe NE_UPDATE_DEVICE_CONFIG and
+SLOT_UPDATE_DEVICE_CONFIG as writing part of the configuration space at that
+offset rather than requiring a full configuration update.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797062402.gi=
-t.graf@amazon.com?part=3D37
+t.graf@amazon.com?part=3D39
 
