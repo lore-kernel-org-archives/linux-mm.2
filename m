@@ -1,133 +1,115 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B3857606A32E
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 17:07:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 78DC9606A69D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 17:08:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XL1PQWsw
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YppniGhl
 Received: by kanga.kvack.org (Postfix)
-	id 950546B00EF; Thu, 17 Dec 2026 12:07:05 -0500 (EST)
+	id 66EBE6B05B4; Thu, 17 Dec 2026 12:08:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 927B76B05B3; Thu, 17 Dec 2026 12:07:05 -0500 (EST)
+	id 61E8D6B05B5; Thu, 17 Dec 2026 12:08:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 83D7E6B05B4; Thu, 17 Dec 2026 12:07:05 -0500 (EST)
+	id 50DC96B05B6; Thu, 17 Dec 2026 12:08:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 5A7F06B00EF
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:07:05 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id CC40AA7AE5
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:07:04 +0000 (UTC)
-X-FDA: 85554105168.22.4FF5FA2
-Received: from mail-qk2-f8.google.com (mail-qk2-f8.google.com [74.125.230.200])
-	by imf06.hostedemail.com (Postfix) with ESMTP id D6EF518001F
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:07:02 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=XL1PQWsw;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf06.hostedemail.com: domain of memxor@gmail.com designates 74.125.230.200 as permitted sender) smtp.mailfrom=memxor@gmail.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id DCF0C6B05B4
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:08:54 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 7CBC44038C
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:08:54 +0000 (UTC)
+X-FDA: 85554109788.03.0687B22
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	by imf05.hostedemail.com (Postfix) with ESMTP id C4FEA10000D
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:08:52 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=YppniGhl;
+	spf=pass (imf05.hostedemail.com: domain of 3IxckawkKCEItirklyerkksskpi.gsqpmry1-qqozego.svk@flex--penghuang.bounces.google.com designates 209.85.167.197 as permitted sender) smtp.mailfrom=3IxckawkKCEItirklyerkksskpi.gsqpmry1-qqozego.svk@flex--penghuang.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797527223;
-	b=DfPpHgVlDbvPOs2UVu13aOA4ps8xYfzl1lDy6j6yjMnZ9kF9yLudStyn9vLObB1L6b6MiQ
-	o1kxXzCBiAwJ3ppUqxKvMXXuDCOyRPPuukhfkcyD7gR0Wd2ItsQZhfQAWhHfFNaSCVgB8d
-	I8MDFqWELQEVwAuNG8afNIgrZxRIWO4=
+	t=1797527332;
+	b=U9tkBZoEdxjxZIPS3SbnCrJS3lQwMeMd2oImky/RbGtb8GsOh08JlUCukqCkQa12F7kPi5
+	4MvqjsXj2Ar54sH/9M+wu/3g87fYauJKf9Z5gWMFP5vCYK2I2oAS6i/q4cqdE25ma1h1T3
+	6qW1L3CbTRiIZaa69KhcrGca/Xjm/zM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797527223;
+	s=arc-20220608; t=1797527332;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tSAQiNahX5t6AknfT7rtk9mE0FQ5DugUdgeN3FsIsQ0=;
-	b=UDd/vrbDCOpKmXp6pWcbtM/Ar5T9QhtfBSO+kKJda1RJ65c0JyZGQsyolHQWr/5n8V7D+U
-	qp/SMh/O95gXJd74YlZIazKpCH75WTmyFnI0uEjgxi+IU++zCxVT/Z98JsZhgd7sZwQe+/
-	X47/5c04PeJD7qXJgPrU+ON12J2/lg8=
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=LFhF0HGn7K3hLiGiB4uT8JhclXQ0jOVzBzpQYD+BeuM=;
+	b=AbnqLWdb3M5h2EFIL7nFg2fnVZthG9EYMAyF58YvBB8cn1RPKRSEuixu9JJc73hJM2mweO
+	52q/QgXpK2FjCvHpq00jIa0wMiQbd5Hd7jEJ+xlWjjwPF/SjHDsEFADk6E6xrK4zPgaazU
+	WFUK+tlA4/sSt/G9XKvI1pAzXW+ntsE=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=XL1PQWsw;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf06.hostedemail.com: domain of memxor@gmail.com designates 74.125.230.200 as permitted sender) smtp.mailfrom=memxor@gmail.com
-Received: by mail-qk2-f8.google.com with SMTP id af79cd13be357-94968d4ab7aso57988485a.1
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 09:07:02 -0800 (PST)
+	imf05.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=YppniGhl;
+	spf=pass (imf05.hostedemail.com: domain of 3IxckawkKCEItirklyerkksskpi.gsqpmry1-qqozego.svk@flex--penghuang.bounces.google.com designates 209.85.167.197 as permitted sender) smtp.mailfrom=3IxckawkKCEItirklyerkksskpi.gsqpmry1-qqozego.svk@flex--penghuang.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4dab94dc3e7so1185092b6e.0
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 09:08:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527222; x=1798132022; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tSAQiNahX5t6AknfT7rtk9mE0FQ5DugUdgeN3FsIsQ0=;
-        b=XL1PQWswotlumtwOhozNiAtaYBFeR7kmY70v9Ouzt8TfvY9UH/Fy7s1LvvJWSxaZtr
-         oZDtL4GN/uM2Z60aPYtb9mitVSHzZpsh8pLT7wugEeMng8YrS4W8SEiGOIieiPE/nfiY
-         o1k48yzMZ5tZ/K8y7dtwl44ClSFQP+0ON7IofYyEj9JMjEYsvJ4T26mklV7vdwvEiF7U
-         7RreimX8Z3uK0fJYmJyZX2+1osRsKF/IA+DZkVscI+o2aK92yFxfUmQkK5T6qtACbqda
-         j88StjZbmvKN6OLAwrzwf2+am4OzfxDKW1RtOLWze66oc4nSI0FZ507e66E5oOakHoX4
-         tngA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527222; x=1798132022;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+        d=google.com; s=20260707; t=1797527332; x=1798132132; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tSAQiNahX5t6AknfT7rtk9mE0FQ5DugUdgeN3FsIsQ0=;
-        b=X78+PRK7KrxixmuHA5NFctCc+XvGE2ASArE6PWRCxp4rZZtDkYMhcTHF1CuYQDAFME
-         IeZ1szudnU5KWp57iTQ5w1Q9jf63tfUNM/zZSB7Aoa4d3nbmqZ+9SSrGgx9SQgbrxx0j
-         ycBO626DidVT4lxhQCV3+3p1ux4GwLrH3yZoMF9gmmETYrsuCk17DD8rtiyrnr208cfB
-         tq4sC4EYVe2IcxT6Jmx8zp+9G4PahGi8mi48+TBEvUarpq9fck3zLOAw2VabHcK0rsLU
-         haZhZzCl29l827k/A5ahsGMlPkyAHT36nMlx9+WBDrChIDfUlkiiDqOjF+5+04B55XdZ
-         /X9A==
-X-Forwarded-Encrypted: i=1; AL+hErFaYEQgbeZqvmUDkH4pZHRiFqzoTjaBkfYvaQyD00VtF5Ef96dWiSC6ObFUCCN32JQN2QJgIUd8sA==@kvack.org
-X-Gm-Message-State: AB4q+uGTGXdsUBlX9zZY/KWo9wEK3jqixqsy7btjMltwlEkU24vdkBIL
-	9ptLfDsz+jAQ9ITdhJjj0BfWgDWOD+gC6WTNTxqeQuhDHKWBgyw50AW9
-X-Gm-Gg: AZFdTZe+cDt2PwsVRabM5bPcRUt4mrlfwh73gR5H3k1zWVpvX4C/G4Q01/8LT8D8m6a
-	7awNawX3rQu1APafuFu5IfEuOznwNIkJppVVv39mq+c+IuHGEBe1ix1dlf4MerJeLW8JipEZ9Nl
-	tqNH+fffsSo5JLdt1dKsKKSLJ3ReViiBqbQJe5qbsOgYHZntYhKCWQ2cItoWi8hUDPFopNM5xxp
-	7RZqF4o/YOP2JK6vQXJVcMMsfBS9YSeJ/gOQ7dU+G8BuQqvXhUBOTtIf/61r0phJn4GVbqBbYNA
-	JEkbZPAbvtUsreKkyCLq2EgR9tzhEp4a1oU6gOo+TC33FkNK8MgUH/L8PpEUW057CrXvZSBE0sp
-	OMqDS/CUG3nmv2faOYNjgMxGUJUOvj0RP+zdkCn3ayT8LW9L9OvuK2hs+kCNzeyAXcp/81Tvo/h
-	Pi3AHIQF09iDc0zryOO9+3QvUkA2d/pLos3c+iRRiGIzKJeYGxa/hJUkBvc8rPUThqSvYNvlvph
-	lAJc1NHpocF5qZsI3Oq/tE9t4tM451uTSoYZE0D87ujy1VUOKd0y90ckucmbzdkB6TXYERZQhZ2
-	Q9VwMf6TsQux5UWgckh3NixbIpi8PNb3VcO7HesNIsTmYL5XKUh3oB5D8U2AHokHo0IE7pGXpXg
-	67KfPZsM3eAs9Hta1F4GC0AKC+MYF4aAKtVFjfcm58o8xs24pMV75CnkSdA==
-X-Received: by 2002:a05:620a:178c:b0:949:78c0:e186 with SMTP id af79cd13be357-94f10f576f2mr440255085a.25.1797527221896;
-        Thu, 17 Dec 2026 09:07:01 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:54::])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3e554c0dsm463324885a.20.2026.12.17.09.07.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:07:01 -0800 (PST)
-From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-To: bpf@vger.kernel.org
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	David Hildenbrand <david@kernel.org>,
-	linux-mm@kvack.org,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	kkd@meta.com,
-	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 10/36] mm/vmalloc: Add get_vm_area_align()
-Date: Thu, 17 Dec 2026 18:06:12 +0100
-Message-ID: <7fa8d3dc32b5344a0e5202ceaa8ef6f9d563b47e.1797527075.git.memxor@gmail.com>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <cover.1797527075.git.memxor@gmail.com>
-References: <cover.1797527075.git.memxor@gmail.com>
+        bh=LFhF0HGn7K3hLiGiB4uT8JhclXQ0jOVzBzpQYD+BeuM=;
+        b=YppniGhlNHONm3Bz60y7KQuKBRM0+PUNazJv1dq9KcSedl+WKyP64ZiC16wkk0jPMr
+         in9l98QS1mA1597fZVI56LJWscTEsNGkvM3Wxjv3yPSX9GnE8DfaY4XIf0VexzGEouCL
+         u66By49kQtloQPw6cwtl0tZ2+1j8ftMQVlkLIy+XCGnxuu2a5gjCjE187mdPXxB6yZjB
+         9DoxsBdAbSCPLYKgOxE958xXgOgcaWkSzmZJEJ1tBYU2pXYALrOD0Tw61SkqNG40lQi2
+         3pbWyg6hTsGrXXXd3Sk4QNtyjBz7d4VxiZrAkOS5fVbAunn6xe80lB7lltAeahH+LkPc
+         WtJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797527332; x=1798132132;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LFhF0HGn7K3hLiGiB4uT8JhclXQ0jOVzBzpQYD+BeuM=;
+        b=gHzFEn/KmX3L/ZJmqnUacZDOfBaje14yUf1Vi64H5yqOHSruIsDZ0NiTj3c67XyyXD
+         G3Un3UmVP48UDKicXZ/WfpUAbcNVDQkEeLbe9qlcnvIZ+HkM0JJe+abanFUiBxCzRpR5
+         27PgFt1cNf5ZzKMrkpAmM7u55It1WTZ5Uhn8rzxJ+w0uJIxTcFKinGJKo+8m5Oxbz9CX
+         mDHaz8jXkdtw/uN4tJ/oL5oo+LxdpYF7GsRuL3d9Bt7uN0/XwvUcm4/a077V4i1syZDN
+         4cXdSo5oDDL6UC7r2lENXzVVhenL3bCt0XyhdUNYMIisHU9hG05zbn6U6Bifb6fnf9Hs
+         uK/w==
+X-Forwarded-Encrypted: i=1; AL+hErEheFZnuha4LJrU4oW15EFtsjbrHikJVFqQlkMMeeAV/FX7k7Ayr6eghtCyWsQVXSCwQHFkmhO18A==@kvack.org
+X-Gm-Message-State: AB4q+uEYeySMakx1UIEwoY1f8C/o8pfBARoZ3JtjH6WVJ9gyr8IoxM3K
+	diUyyMdEKbbzgrlJzGjKbafCF1YZy8vpe8+smcGMTQRYREf6dyXmXKABBLS9i+8n2Kx6zkolQK9
+	r+LxLZO0Y5SANo/tSOg==
+X-Received: from iocrb22-n2.prod.google.com ([2002:a05:6602:a596:20b0:9c4:2037:88e2])
+ (user=penghuang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:1481:b0:576:4595:982e with SMTP id 5614622812f47-58272b9cb7dmr1846280b6e.34.1797527331310;
+ Thu, 17 Dec 2026 09:08:51 -0800 (PST)
+Date: Thu, 17 Dec 2026 09:08:39 -0800
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2929; h=from:subject:message-id; bh=hETFOYL9H2bmTH+QoZRbjKNjPtGfkB25qha3R3ttLK0=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVtFTPXOfuUZdguOT7cQ82vOZzzm0y53VLIgOMnw1P5rf3+l J97vKGVhEONikBVTZCn5v4/J+ETl70DbZdwwc1iZQIYwcHEKwEQmdTL8L/v79d5FRscN4Us0bl7c7v kp9WjM/fU94udUBHpjC+eG7GVk6NWb8q36mWK5NofkY42cJr+a87vXqc15f7FcdvZ/Zf057AA=
-X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: th19fjj6ktazzrpe1qxbnjkz5fim3sut
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261217170850.3003141-1-penghuang@google.com>
+Subject: [RFC PATCH v3 0/6] rwsem: priority boost for holders blocking
+ high-priority waiters
+From: Peng Huang <penghuang@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, Juri Lelli <juri.lelli@redhat.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Waiman Long <longman@redhat.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	John Stultz <jstultz@google.com>, Suren Baghdasaryan <surenb@google.com>, 
+	Christoph Hellwig <hch@infradead.org>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-btrfs@vger.kernel.org, Peng Huang <penghuang@google.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	linux-rt-devel@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+X-Stat-Signature: s3d6nbbqtno1z9cenrf136i3poauj1xe
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: D6EF518001F
-X-HE-Tag: 1797527222-249373
-X-HE-Meta: U2FsdGVkX1/DKEoCq/RmUvJvbsNeV1PRoX4QLQVD3LGc0C8txYH6grpm6r+JVKaFqetxQswjOPOWVbcqS06UQbxvHxgNRhC0B4aaCMNvOY0SZMgT6DtFII5UaxBdPLKa8IK0L86C6xUJTYr7B2qHzxCChrBW1+zg9D8nftcFkuoJWbVO2+JUKj6QAhqjWzrO8CNRJg7Uhj31dyXUW513VgTEXXws0mi+BWuYiy73Y5By+IPL+mhfLRKu+HcQhyGY76gVbMQSPLi/XxKQqAKTSk8yliQkxYivKjIvT2gOUjcc8TNdCLGtS85m42i3Mo9prBeDeb5K7UkchXtzPk1kuomcN4UAEhgR1xDWA/J8sUbgokiInnJQIFe9g+YWkcy52FUMmZ01ysy/DeD+9uSaqqMc9SbIM+cianGUy1xE8LnJxymFylFnMM7tGPlCC3wIh5nF4ltT0vgNoQriJYfYnZqzqqT2Qg/hZ76hNhnxRezWX3nxMCzxIxJoAyJiPkguR0XfUaPxj86mbZeMzoPU902ZUuTPiw+bHv/BHTG6q/jRj7yVz0DzyeyfzwczHKfSH1t6GcCkF38xeZkF/+lZalpNWATSHoZ8nihJqA74npoBB5KSPr6fO3ckBS81Xdq7aH0d34oqroBYMKww50htVmIGTUCdbXLAgmrwfTPVwPbnpOYRL6QteDmGVVv/JkE4V3d21y5kpaiNZm6e72kmmq6MVTaMRyuzt7sBF4ST3ne447pEjZu5wpsBmnQeQgs6K7PSW1wGXmvbXTxGw3dyzhd1p3Rl5r2vhYvq86160RlyFIoxnHhdlhoW4tM5pw9ne5kqZX8IAchWEQT2aVYXq5If6VNzRO2D4QK1/RUDQ/UK1aLQNuEmor9tqUR4A32U9dwzDgv73w2J62ZfDs4yA756CV3iauYwKQx9s2NUrvBl9BvuvZavL5/ioAe1hSwgCgxxha4h7pPABXppi9s
- 0YFgUkMz
- mEYTK0ASYMp8gPgoo6y9+g6GiKKXOsGsN0adZsZDGxNfNinOHcmXh0BlVV2oLze/YMFQhsHCGBLRPR66QWMiXiwVmS8uct5aJ+ixJ3iMZ2ao2q8aa2BDTKobUhfMQP+qFpow+svvpDjWyV0ANr05VXSI0TEdrhkKiTil9he7DkElMyt7O7++oGAwbaYPvXV/2I41eq4E+jmxVV99RG2A8zgO0MOO/UZg0j4+MORtskorIx6JX0WdyvoBe3iHNdhzJaHr63qcjX+WdRlHUmlSCaiQEr6NKtv29ij4HHHZUPSaTy32S3tn78uz6/BFhGJ/HIHxVzf9T3J+aM76Erae7i5iexMeWFkqqVtuyVv8Do5bOCfqivZOr/ZVGvGaSCJrjjhjxQ2sN41ZVVSI9SGDyjYtl/ySE3JZ/daccg8CPPQyQpWuQG+pOp9TPTNCi5zPssQ3EPynmnya63vGUWMDK7KVscGAIwjh8jaaV83Mm80vMFZiqxmp6z5AOaey0GROEKnRaYsxxT8X/gUVq8GGDmG8L8x2PRLaotl5iDux9eulZIkeTzQRvVqbxBurip/Nz+tud/PtYFLUvMfwbXfXzdzhqlHAseFFWNGaUwbwwK7vtI+qgxt+GCgwc90avXe61VgdaAU3hj71o3B4fHhjDvW8P1lxH4+WRdAvkJsNrbV0ha86W2rhEmfSShjJCScE0/im8htYIGcGBGJtomL9W8L+LLPfAow+ViQDdJXnXBqEx60SEf1iVJju18KHBxLvcLlZFeclI8T/6ZZqE6nFIwzv/ZXC9CtEU0Mb1oTBWS6jVeoNPeWT1swqQfXHzjlqDhqSIlLVblVURo2uUKvvGuRGqWEaHFPk2NYPoXJFjW8wL2EyBcMfBLwIdkA==
+X-Spam-Status: No, score=-21.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: C4FEA10000D
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797527332-612896
+X-HE-Meta: U2FsdGVkX18ZLWVbM5KBZQ4G81MSGDpmBI4W5t38zbhq8Bq6uOsS46nbO/8eKfHWpMkQzbJ4XRo4hyAoUs1jhrLLhjzSaxOedGnObR4VfpbjFJDb/AzMPeSro5+u4QLYGqE3P447CXNH/9WhtU2j0Cb15tcjGmOA6i9VCkZcILyGCG0CdD4WfDhyIYxA/jh/plY5zDIpdHU5cyaRs5wzcCb7ylfagaMqmg7lS5RsRFpDTterUt2bkNsP5mOKeplMm97W2I0Ll3eq5FXcb6mEiac/xls4KfAghwqljE5w8M3GRlyM9faXa5j/2le4RjyeeEMfZyReXgvEl3OvQtKwiOrQ6JMcTz9Yn8ejLxgTVwMl5I7hy07/XT1lS4Pmeh423+FmzUy6qlVadzBUQsyr9wYZ7jstSolM1jESABbPihQQN8Bt+dU/Jh10ueYQRqvboapMFiEdZs4vG+4uvxgASHGvSQknhfccnUkVt2aFGnbE9txBynOTe1OvQdS9XrMFQ0thejJpWbgWMyghHQwO+XRCSUpKYBsze78bb3Glexp6+YIDvQnwDNF3cB13Y+KlL63MPXw/iKPg/MyQo8hh0EfHIhOSDVr2M75LCmjs26dSTN6BQv7DdCc9/jmx9Uh8IaER1hfM4CXtrt3bvWGgOt/bhPRfPCPMj50sXOgyK1fB1Sm47SDPdgTkazP/gRUzSgGmXiUEWMYYI25E2vGWbjms0dyfCEwFIGWCXn2J+ka9TmApM7TLCgw+a4ix1/31isX9VHs2jl+y9SDjSZBjZXxetHktB3iGSQ75oto1bv2BEVZ8aQdaog5G2sj7VEkt2JiqAQ5dTOHTf7kUQQMOxI3mQ4QEM6KcSosHSstT76SeX8gXfpF2k+cWI3xKW1zgShV+1OQR9Msj2peKdxnK++oBtyoHqoHhupx69JOaF3oMoLENF4DXy6N/iSm9p9j8igXDuTOj/Edz0/uT1hI
+ wMJnGtLA
+ aD299SNc2kljNmpNT7u0fad43ydJUJqURBVmXC+b/w13Cadl0206zjSXnfUt1sG28JktPrN2mBk4BJyD7CmYIXM0CMVVou89n67TADecjWc9GxQ9D6Z9ak/XOAdpMqVvlck36D7jj27ltpdivn6F/1GIuJkX4WdkzclHLvl48UPy9Yef3wFllB7NOnoPo1LQgmWEKKAJUUN4Kvwea6qqfFpNxGdrfWpJL6k7mleuK7KfbE0cLzYVEnhGVY959PVWgHQ7gCnxn/0Ctm6QtYY0gjoAmsCTYqNLbE9jlbv+eRIDn/6gF0+s5DLRzRHO/Uyl78Zj2UYP5SyFulOTUkK3Ywkfmf+GQifx4eo3SqYH5QU/qE5DKS9su48BVY4dlnr86/6DkCIgE0Usz3rPSlL7BKh+KQQM2E9578pzNGn4eYPyQhBYQYAJuxiOvmL6lU0mffjKO4XXujkat4WN2rQFxO2EpMflRAN5zUUF90ZuIhipEbkdtOqYLFeSgGtKsTOG4bXmTo8ro0aP/de2imkDzVrDTm2j2usxm5AYGxIzhY7Nmwy6i4CwiSV/zrU9aGWm1Zogx2BSYMmwGCQsGR+05kuMaC28iVEtlvdJKA4xFOALZtAg8Pvr5JHzVrNVI83l/TK6YB3sU5OTkJh1PKecd/yPrTZXhU38b6Kmm77tuaD9g5vUbQqijDhqlsItOVGu1xIkawXpOnz2aUAE/QZ2mXpDRzHiF0XOve33EBt32TP8h09CX9E7IG2zv5ORwTgZ5igjWwYJYE3yRlE3P41E+70WuMVm7agm4/MnrAk+VkrmRloSPPCMHTHWqdg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -136,74 +118,158 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-get_vm_area() does not let its caller choose the alignment of the area.
-Subsequent patches add BPF typed arenas, which reserve 4 GiB VM_SPARSE
-areas and need each one to start on a 4 GiB boundary. The low 32 bits
-of an address in such an area are then its offset from the start.
+Hi,
 
-Add get_vm_area_align(), which passes the caller's alignment to
-__get_vm_area_node(). Reserving 8 GiB and aligning within it would
-waste 4 GiB of kernel address space per area. Reject an alignment that
-is not a power of two or is below PAGE_SIZE, and VM_IOREMAP, for which
-__get_vm_area_node() replaces the requested alignment with one derived
-from the size of the mapping.
+High-priority threads (e.g. UI/render) can stall for tens to hundreds
+of milliseconds on shared rw_semaphores like mmap_lock or i_rwsem when
+preempted low-priority or SCHED_IDLE readers block a writer.  Outside
+PREEMPT_RT, rwsems have no PI, Proxy Execution covers only mutexes,
+and read-owners are anonymous.  This hits both servers (/proc/pid/
+cmdline, background MADV_COLD) and phones (nice -10 UI vs. background
+MADV_PAGEOUT on small cores, where we found it).
 
-Cc: Andrew Morton <akpm@linux-foundation.org>
-Cc: Uladzislau Rezki <urezki@gmail.com>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: linux-mm@kvack.org
-Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
----
- include/linux/vmalloc.h |  2 ++
- mm/vmalloc.c            | 21 +++++++++++++++++++++
- 2 files changed, 23 insertions(+)
+This RFC raises the fair load weight of contended rwsem holders:
+- Patches 1-2: per-task tracking of up to 4 held rwsems (no atomics)
+  plus rwsem_disown_read()/rwsem_own_read() for cross-task read
+  handoff, used by btrfs io_uring encoded reads.
+- Patch 3: pack top waiter priority into sem->count bits 3..8 (no
+  struct rw_semaphore growth).
+- Patches 4-5: apply boost in set_load_weight() (p->prio and PI
+  untouched); re-check queued holders on enqueue, preemption, and
+  tick; drop on unlock.
+- Patch 6: KUnit suite (16 cases, 20 tests).
 
-diff --git a/include/linux/vmalloc.h b/include/linux/vmalloc.h
-index 034a693777ca..54e32b76c208 100644
---- a/include/linux/vmalloc.h
-+++ b/include/linux/vmalloc.h
-@@ -250,6 +250,8 @@ static inline size_t get_vm_area_size(const struct vm_struct *area)
- extern struct vm_struct *get_vm_area(unsigned long size, unsigned long flags);
- extern struct vm_struct *get_vm_area_caller(unsigned long size,
- 					unsigned long flags, const void *caller);
-+extern struct vm_struct *get_vm_area_align(unsigned long size,
-+					unsigned long align, unsigned long flags);
- extern struct vm_struct *__get_vm_area_caller(unsigned long size,
- 					unsigned long flags,
- 					unsigned long start, unsigned long end,
-diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-index a4c22c569b1d..95f9e6ae5cdb 100644
---- a/mm/vmalloc.c
-+++ b/mm/vmalloc.c
-@@ -3334,6 +3334,27 @@ struct vm_struct *get_vm_area_caller(unsigned long size, unsigned long flags,
- 				  NUMA_NO_NODE, GFP_KERNEL, caller);
- }
- 
-+/**
-+ * get_vm_area_align - reserve a contiguous kernel virtual area at an aligned start
-+ * @size:	 size of the area
-+ * @align:	 alignment of the start of the area, a power of two of at least %PAGE_SIZE
-+ * @flags:	 vmalloc flags other than %VM_IOREMAP, which sets its own alignment
-+ *
-+ * Like get_vm_area(), with the start of the area aligned to @align.
-+ *
-+ * Return: the area descriptor on success or %NULL on failure.
-+ */
-+struct vm_struct *get_vm_area_align(unsigned long size, unsigned long align,
-+				    unsigned long flags)
-+{
-+	if (!is_power_of_2(align) || align < PAGE_SIZE || (flags & VM_IOREMAP))
-+		return NULL;
-+	return __get_vm_area_node(size, align, PAGE_SHIFT, flags,
-+				  VMALLOC_START, VMALLOC_END,
-+				  NUMA_NO_NODE, GFP_KERNEL,
-+				  __builtin_return_address(0));
-+}
-+
- /**
-  * find_vm_area - find a continuous kernel virtual area
-  * @addr:	  base address
+Opt-in via CONFIG_RWSEM_SCHED_BOOST; disable at boot with
+rwsem_sched_boost=0 (sticky static key keeps CFS hotpaths untouched).
+
+Questions for this RFC
+----------------------
+- Is per-task tracking + weight boost acceptable for readers, or
+  should this wait for Proxy Execution to cover rwsems?
+- Track readers and writers, or readers only (leaving writers to PE)?
+- Raw pointer slots (+64 B/task cacheline-aligned, disown/own) or a
+  hash table?
+- Reweight via set_load_weight() (stays in cgroup share, moves PELT)
+  or a floor on flattened EEVDF weight (crosses cgroups, skips PELT)?
+
+Known limits
+------------
+- Weight is not PI; only runnable holders benefit (not I/O-blocked).
+  Queued holders wait up to one tick; at most 4 rwsems/task tracked.
+- Waiter priority is sampled on queue (so rwsem-to-rwsem propagates
+  when a boosted holder queues, but not across mutexes or futexes);
+  concurrent readers share the boost.
+- Under FAIR_GROUP_SCHED, boost stays within the holder's cgroup
+  share; a boosted SCHED_IDLE holder still yields to non-idle wakeups.
+- Under Proxy Execution, a fair task running for a non-fair donor is
+  linked only on its next enqueue or preemption.
+
+Results (mean high-priority waiter latency, measured on v2)
+-----------------------------------------------------------
+- KUnit (UML, nice +19 reader + 4 nice 0 hogs, nice -10 writer):
+  1813 -> 50 ms (-97.2%, median of 3; control 1.77-1.81 s).
+- QEMU x86_64 -smp 4 (TCG), mmap_lock, same setup (10 runs):
+  445.8 -> 8.7 ms within one image (-98.1%, max 14.9 ms, 0/200 > 16 ms;
+  BASE 394.4 ms, TCG shifts up to 20% across images).
+- ARM64 phone (older 6.18 backport), mmap_lock, nice -10 vs. 7 hogs:
+  46.95 -> 8.89 ms (-81.1%) unpinned, 229.5 -> 19.4 ms (-91.5%) mid.
+
+Costs and non-results
+---------------------
+- UML uncontended fastpath (v2, boost=0 -> 1, median of 3): read
+  16.9 -> 20.2, write 17.1 -> 19.8, nested read 16.9 -> 21.8 ns/op;
+  boosted holder cycling an unrelated rwsem: 28.5 ns/op (v3 skips
+  recomputation on unrelated inner unlocks via cached boost_slot).
+- Tick scan: walks up to 16 queued holders per tick under rq->lock
+  (round-robin, up to 4 sem->count reads each); not measured alone.
+- Waiter prio rescan: O(1) when waiters share priority; losing a sole
+  top waiter rescans at most 64 remaining waiters under wait_lock.
+- QEMU (v2, boost=0 -> 1, 10 runs): madvise +2.4%, mprotect +1.4%
+  (+0.4% median); equal-priority contention -4.3% mean, -5.6% median
+  (196-240 ms on vs. 195-268 ms off).
+- ARM64 (same backport): madvise -2.2%, mprotect +0.2%; boot-time
+  hackbench +6.6% and pipe +0.2% (settled -8.7% and -0.7%);
+  equal-priority contention -10.6% mid-pinned, -2.8% mean / +12.1%
+  median unpinned.
+- Browser warm launch from zRAM (same backport, 22 vs. 23 runs):
+  +2.4% (p=0.45); holders spent 91-96% of inversion in D state (I/O).
+- Reader count loses 1 bit (22 bits on 32-bit, > PID_MAX_LIMIT).
+  Memory: +64 B/task_struct (cacheline-aligned), +0 B/rq
+  (rwsem_holders fits in existing alignment padding in struct cfs_rq).
+
+Changes in v3
+-------------
+- Add rwsem_disown_read()/rwsem_own_read() combining lockdep and boost
+  slot handoff per Christoph Hellwig's review; convert btrfs io_uring
+  encoded reads and drop btrfs_lockdep_inode_{release,acquire}().
+- Cacheline-align struct rwsem_sched_boost (+64 B/task_struct); add a
+  sticky rwsem_boost_used_key (serialized by rwsem_boost_lock) so
+  rwsem_sched_boost=0 keeps CFS hotpaths untouched; move rwsem_holders
+  into existing cfs_rq alignment padding (+0 B/rq, hot cacheline).
+- Cap rwsem_waiter_prio_recalc_delta() at 64 waiters (lowering to
+  prefix max on cap and O(1)-checking first_waiter when top_bits==0);
+  coalesce waiter prio publishing in rwsem_down_write_slowpath() and
+  rwsem_mark_wake(); set owner before __rwsem_del_waiter() in
+  rwsem_try_write_lock().
+- Cache boost_slot to skip unrelated inner unlocks; share
+  calc_load_weight() for a single cgroup hierarchy walk and single
+  reweight_eevdf() call; rescale load_avg when last_update_time==0 in
+  rwsem_boost_clear_fair(); handle sched_delayed sleepers in
+  rwsem_boost_should_resched_fair(); unlink on pick and reweight
+  before __enqueue_entity() in put_prev_task_fair(); compare h_load
+  weight in rwsem_boost_should_preempt_fair().
+- Harden KUnit tests (disown/own coverage, tear-free 32-bit reads,
+  KCSAN-clean helpers, Proxy Execution blocked-donor test, HZ=100
+  margin, clean rwsem_sched_boost=0 skip) and document
+  rwsem_sched_boost_test.benchmark= in kernel-parameters.txt.
+
+Changes in v2
+-------------
+- Boost fair load weight only (leave p->prio, static_prio, PI alone).
+- Pack waiter prio into sem->count (32 B rwsem); lockless drop check.
+- Move all hooks into fair.c; drop idle-balance pull; handle Proxy
+  Execution donors and delayed dequeue.
+- Split into 6 patches, opt-in Kconfig, fixed 4 slots, 16 KUnit cases.
+
+Based on tip/sched/core (74ce3843347b).
+v2: https://lore.kernel.org/all/20261201062738.1047159-1-penghuang@google.com/
+v1: https://lore.kernel.org/all/20261119224954.196990-1-penghuang@google.com/
+
+Tool disclosure (Documentation/process/generated-content.rst): an
+LLM-based coding assistant (Gemini, via Google-internal tooling) helped
+draft parts of the code, changelogs, KUnit tests, and this letter, and
+ran review, refactoring, and test passes.  I reviewed and edited all of
+it and take full responsibility for the series.
+
+
+Peng Huang (6):
+  locking/rwsem: Track held rwsems per task
+  btrfs: Use rwsem_disown_read()/rwsem_own_read() for io_uring reads
+  locking/rwsem: Publish the top waiter priority
+  sched: Apply rwsem holder boost to the fair load weight
+  sched/fair: Boost rwsem holders with contended high-priority waiters
+  locking/rwsem: Add KUnit tests for scheduler priority boost
+
+ .../admin-guide/kernel-parameters.txt         |   11 +
+ fs/btrfs/ioctl.c                              |   21 +-
+ fs/btrfs/locking.h                            |   10 -
+ include/linux/rwsem.h                         |   84 +
+ include/linux/sched.h                         |   36 +
+ init/init_task.c                              |    7 +
+ kernel/Kconfig.locks                          |   15 +
+ kernel/locking/Makefile                       |    1 +
+ kernel/locking/rwsem.c                        |  546 +++++-
+ kernel/locking/rwsem_sched_boost_test.c       | 1619 +++++++++++++++++
+ kernel/sched/core.c                           |  114 +-
+ kernel/sched/fair.c                           |  405 +++++
+ kernel/sched/sched.h                          |   65 +
+ lib/Kconfig.debug                             |   17 +
+ 14 files changed, 2890 insertions(+), 61 deletions(-)
+ create mode 100644 kernel/locking/rwsem_sched_boost_test.c
+
+
+base-commit: 74ce3843347b0fe192e9bf29f46e1a266515defa
 -- 
-2.53.1-Meta
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
 
