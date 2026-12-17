@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7C116606A32E
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:49:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE057606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:49:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QBfWZEf8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aNwnhzB/
 Received: by kanga.kvack.org (Postfix)
-	id ED4D26B061B; Thu, 17 Dec 2026 18:49:42 -0500 (EST)
+	id C150A6B061D; Thu, 17 Dec 2026 18:49:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EAC206B061D; Thu, 17 Dec 2026 18:49:42 -0500 (EST)
+	id BEC546B0638; Thu, 17 Dec 2026 18:49:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DE9A16B0638; Thu, 17 Dec 2026 18:49:42 -0500 (EST)
+	id ADA336B0639; Thu, 17 Dec 2026 18:49:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id AF1C86B061B
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:49:42 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 801BA1C3C10
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:49:41 +0000 (UTC)
-X-FDA: 85555119762.20.BD7042B
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf14.hostedemail.com (Postfix) with ESMTP id B9B07100010
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:49:39 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QBfWZEf8;
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 6AD816B061D
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:49:46 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id A413B8013B
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:49:45 +0000 (UTC)
+X-FDA: 85555119930.05.937C1DE
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 0CFE620004
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:49:43 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="aNwnhzB/";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797551379;
-	b=tmkA46asngvtrUTsHYcTlekaY1LqgSYPX6vJaGO+EgZ3FIhnMm1VQZB/abp4vv9kHlak3Z
-	w2veRozKhWzSvH2NGT0cGHKO2Aa2qkUk0JxGa+UX0ddzG+iwxs5i6FAUz7FcGlMvt5d7jw
-	hc6JpRCRzH8pZy7saEADzr0O9kg9xY8=
+	t=1797551384;
+	b=1k0bplSUyrt6Z5AB2y/dpsJiOFJV02cN8dQn2vwrtFSR5eWZtJsuIXXWVl66+MZ8hgRkR1
+	qlPfQniTHKjd4LDbPLz1o6ckpoc0b+aa1vmkb2iEKEBDDrWoLATxUfHV6PJ2NvV2Cj6zRM
+	OrMmiddeDkAPcgzp9ovG7r1oGcADKWg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797551379;
+	s=arc-20220608; t=1797551384;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=BcLsCUYmYT0khfHUgrxkcf6eAABkTWT8j3Bes1njEHQ=;
-	b=OuGCRnaIxmGLrLA2qMCB6N/2gofOO1sG9DKMKjb0SQinWUwdU9W2EM+46J73Fs3ZkQJaah
-	38hWF2HrashYTer1K8QlV4iWzYtatjX3kFXABec8sn7g1EziXZCd+6OYpr3gNiOd0QAGqf
-	zGM5c4abA0njGSH9Sck8IAOg84o5Vc8=
+	bh=cL6xDHA5tzXRIOK9owJO2MzJspuVvbgT+81gG1hoXaQ=;
+	b=jTYVr0rvfT/oSdNXEzpvzu4TEmo4A7UaHuEG6jt4gFp3vTTa4I0NiT8ggIVdtpVb3p7hvh
+	wgYdAYD+0h9hV5H4nUSJhrFonJsGM0MXiPElnz9RA3wElXDQFv2uF8puPgbi5t/o23BXr5
+	H9IZNJj4rLZ2oqOWKigLnkiJeeRakNM=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QBfWZEf8;
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="aNwnhzB/";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id F2E0044D8A;
-	Thu, 17 Dec 2026 23:49:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4985F1F000D9;
-	Thu, 17 Dec 2026 23:49:37 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 96EF561217;
+	Thu, 17 Dec 2026 23:49:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1D201F000DA;
+	Thu, 17 Dec 2026 23:49:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797551378;
-	bh=BcLsCUYmYT0khfHUgrxkcf6eAABkTWT8j3Bes1njEHQ=;
+	s=k20260515; t=1797551383;
+	bh=cL6xDHA5tzXRIOK9owJO2MzJspuVvbgT+81gG1hoXaQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QBfWZEf8IXIu7Jw8Sv7Q8JMFWSQsENENJA1Fh97qKQa0NKoIgxmXTBXE9an4rjG7T
-	 rUx9cUMPxo67fVkp1DjMwJo1yUiOPg2mGsKMTJmHKILaZxR17RUx/FDTqpfqxSC0bH
-	 w47AYf5VmMl6LVOyE/wbrrwwSkrgZI6jGSTM7y/6XJVdu7nznMCZPj6LH1KQO6dIe8
-	 eTKBtNJhpAtVxIBe7sQqjSfB4i8efsCkMAulZPOoxx64I5JymAjYWnDyH7ZgW0xJEe
-	 PDNU1GdwbDSnbQK29K06MM6FoyDGCiIiFaBwClIlo5tlGp+ZaXwTphCAtQ1W5hgXXH
-	 syKIltYKHMnnA==
-Message-ID: <sashiko-outbox-276410@kernel.org>
+	b=aNwnhzB/h6Lu54eSitpEGOrLT4ZQHUiapb4lK5B2H32F6PysYXy7ksgi/dn85fg09
+	 2jvNrOrBQQIy3SzcNo/eyxlvobi89v2rzkiGQT9o8abmwjBpQfkt6KbV4COJBq8qWi
+	 MOY5/nkV49TfuABIRSTJLH5YmXAypSAhTuxmwXJVu9cbGo4pbNUdsTcA8pylt7kimF
+	 Pr41cfMm4Nc7j7KI9W74RgjX0ruw9KCdELpAA/I9icVpDGQ5W5x+rHb6UoHoxxpEvE
+	 B8It+7gmczT/KqssPvIVZpf+RMDthjDm6luwIFf+H0eUIVYnwnS4fC7SIll2ZWL0yn
+	 2bTwM7mAswJaA==
+Message-ID: <sashiko-outbox-276413@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v6 21/36] bpf, preload, oomd: add free memory
- threshold policy
+Subject: Re: [PATCH bpf-next v6 14/36] bpf, preload, oomd: add generated
+ lskel headers for reactive policy
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
@@ -83,26 +83,26 @@ Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "
  Down" <chris@chrisdown.name>, "Peter Zijlstra" <peterz@infradead.org>, "Steven
  Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, "Mathieu
  Desnoyers" <mathieu.desnoyers@efficios.com>, "Ingo Molnar" <mingo@redhat.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
-In-Reply-To: <263fd05aa80fb435eb4ac29fc72303ab272d3b07.1797549893.git.bgardon@google.com>
+In-Reply-To: <dd1106fb3be264f3bb2eb7201bb3ba6130c5c867.1797549893.git.bgardon@google.com>
 References: <cover.1797549893.git.bgardon@google.com>
- <263fd05aa80fb435eb4ac29fc72303ab272d3b07.1797549893.git.bgardon@google.com>
+ <dd1106fb3be264f3bb2eb7201bb3ba6130c5c867.1797549893.git.bgardon@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 23:49:36 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: B9B07100010
+Date: Thu, 17 Dec 2026 23:49:41 +0000
+X-Rspamd-Queue-Id: 0CFE620004
+X-Stat-Signature: knn65irbp5wzr3sdng8h65r1143gcyzx
 X-Rspam-User:
-X-Stat-Signature: eor44zsnbjba5uyi6opsa89ecwss7ti3
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797551379-870510
-X-HE-Meta: U2FsdGVkX1/uq7YNvnVoSz0wsTRdJwzb2QbELz7yXdL0Mkli8uGks3jJAdac1X5/TSEXGau3ZVUuL5VIiyU/8CGiFfcFN5hGf5ibTBKX5eLd8W2ZkSXyAof+CZDj3VjxSInEDtQHmN3SA0Jb+CMHl41Up3Cgsz3a/dSu9yFiXdXVcaqt9Za3JshcDpcNLnJ/KiipixwF6dCkOtTxHneaaWfGnkRbC1LZfTp1kc7qBgRgGwrLaYvz3wfc9iv8m3kuORWq5bM0KVFBYZQn0WXR8w86TCplsesPGXNtvn/V4j0FcuXsFh20DsRMWmI3LIYJG8wa7kQaF19N5+1/R/dD1Sc/q2JL/uhAvjnQdSKaHqwzsJ6/U9exF35+6qzm/UCMVx2g9pJxMHbXaHl5XqTlFvcbOOf8qTkXYvUJRvZ8DVeCYw+0zOO6lAyOBVdpqkBcskah+JoFRZwEe1V0M0RUDaszkau4uTzecImzyC14lld0UkSNP4BP6GWNRfAaBv1/Nkb08SxjqXiROvRDNOlcjjajW4tz71iV+QpCZngeP5rd20hGSV3BLpATC78iXgGi76TGfoo3YmtU2rnEmJ7/cc4dq4mcvQ4cUeVeU2ZYzTzQsbWMEgPZxieo8+Cy8y7QgaSYyzWbeoeJVoAVr6PyUfjwFsxQQ0EP8uY1exlbXf2NbXBqeg/KUE8hAbtvtrUmYd+7uPjzylPQHloZLiEy74odzF1T4ABX7FOstX7mNqlBUgyYYqgPkmYBDPjg5ax/zKm86edLgbYuXXECcHONeUU4/aOTG+ywhCqLKf44xUdKheFBU9RgRDUKaRKuuTTcjsBjEcZhARNE+0kcmwXc+tOSk6LtGL/i4f9ujoYkjKhUx4U3MhJQa7uYG0UsRpY73QxNiMkKaihgO2gKKukRJ/l3WSP1j5PIdhFFcSXCIg1utTThKjO5fO+0xtACpnXTCqvsZlNmtmLrMW9cReS
- 8mvG5TSC
- BeKwovpeXiRGhOt+1ukOEaeYcFiUyMUfWNUewmKE0U23aqocoGs29HeOPiTMvR0nQ0OD6+oWBJph1Vo85vd5eRGstNUEyAS+usaBbozdLgYLmnfm1glUa7XkEFzm6B1SRLAdVBQzHp+V7yhZAmM7AZytTMcbqnoxWlf1etk67mi3hTFCN+pvtkKBzpTMJmXyCCGbBYgOWRRv5Yd5ivhfOwMFEKXG2KFPyzhzZfifOhpd9IMV7J3qMeUBxpUjLjc0//a4c+k0PfeS8yG3GJuJXuWIPAGSPIT++mykQMJsnSk52+wtLffIApUjJcCcnAoaU6AuRe20eg65Z58aVgqeiwIoI9Sf3GLQH8hRAJHMq1+tp3uOb+p0OLh6a0vR++mP6oa4YIe188O+jJfiqIkQkepYcFz3ob73T9RGOONL8V3c98XGG9Xei7ZZSCwfkDQpy7JR3BtyPdEUgQd0TrkAIcVp2zUWpp0cxOoXDHzl3FGnIZORkGPDdp/Gj4ynS3Dn+q4xOvPlTmfYWn7bc155j9PNgl52uv/Ieh5uucDqfOTr+CKkmpVRWNoeEvv5ccwAcQL2qFF85XqdyTCpP89QB4wn2Gp8FXList1Ce5H9RJL9uMGk7UFbd/mjICvTl1HdJ23daBmi3Pu7gedOViyClJ/Pjhj5sPSnEFRk2JvEAQ8ELxR2H1qgGRX0cnWmQ2LNKitxyW5gsn7O1N3LgEew/wzlnVod9uhETC2t5LiKsa+xWqoX2YGdfLjNJuXDGwZRF6h2X3ZbGKKpr5m6B5YIXidHF3u7RINNZ6fGaG+mqVXo/rkUrbcgM3lZf8UvN3xwsMs1Xf7Kk1PlYf96eLRqfgkADJSBcMLs7S7EB
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797551383-870602
+X-HE-Meta: U2FsdGVkX1/efeXt+iazsBI0Or8fqDpJUnj00NhnLsOdpmAy9tGlHS82Oisz07g5rEFg833lwp2iNvhueThmdssBGNyCbF9S4pfZz+lf36/EQY2Exo0F01dqpod+SBhObd/D/t6rpGflSKrjPD7MMFMwe0sXQsdGXKIrHAFNOnDW86Dq2Yrokt3SFJ3s1Y+qNxWuAiLVekJRCaCWodN2FU0JBrcMpjFbkes2/ovvVVrdVp2qvedeN1rBJsYKAkjKhKByUO0Et6m/AcsoCXrSE+Zc77gx7HnJDWpAMgV39gN2QzOJIqFFv30etmAoyO9qpbmS3+V3IR2fkED2jeZ94Q1WUYG+fOvgxv6NxX5jqfEyGLVDNALDw6FrZIgHF/EcQNxn3xlWGZ1UYkC7h97T7AQv1YfjSkADZ7SdxdbO7dhfaxKhckcHWWnSOOjZV6HCgX5TGjEwccFwhRqr8Gr5ukHG9dwu1qyGYyQhmQ2FqKcEA0/V7HIn9YoR5AebjLQ3MAO2RfEHoGIOQ16qj2hdAzIqh7JJDqnZxxOTjW6LNXzTwhqPphPC40Vp4oyHjNi8RJ4d0fQiDcd/xU18Z+d37lTMMQolRhfGRIr+ra+vJP/cKeGAlqxiYfcKHNd36EUvmKbAS17cNpuYiS1cqnXzGnViG+qld4EsIdOMM8GeC94eamSjC5+6IX6v4u+FgHun6VZjFSpuJE6VL0IlQODoOHLWoUBlrd7kLN3YTjXP89MC0vJgsCgMLsoypolfy6uXqI0xZESDSI1VAuaoSgf43uD8X1me/dP0S1FalwMpfoeZ503kD7iHhYSUSh2tLt+PEbYz28Xb+623YMYuZRYIDRacGPWHExSlsALEveUVDgNvidHVSTi8ybjKSiux0+4vQxFvsjDm47CTH88DvyFOapVW3EzrBeSVTElwgH3zf6KGAaw5DCOlDb8l5FURknyUQRByQjeed3+3XoyaNb5
+ aG+3TFpM
+ 7DLQHYzqMgUoy/OaXBahgMHHBC3MxwvEYkmGcz10/lKrMjojD+cOv6waZV+ZG6/wyK4TpqKWNpxMmc7H6JL8J05gDd2AX8u/+C9Lp+QRogftsngxgXV9zCYp4ABrBGv58n1UrdLjlXI9UejHzLNXYsOs92inb71q6brW0R10Q9GWy5H/ZxtX/eCoovy18RNAEYX3vDALzOGvf2caGjU5X/FUtZT3jNyPR0pWtToflIssnAuKt/y8qqY5GJw2u50ROd4UrE+3RYWbgm5blIUdCwjxhtGVwXAv+wPEX2joI0OIUf7t6TET1fXAaeA30yqksIK8V6rC2s/LPWNMzx7QMXZWU4+TA6Ll+mgSTqMFls3XpDX3GEhl+wV/NXVdCuv+Hc4gi/ij9tK+EJ/Ro6tb4Gq2kiH1uMTdGRh82Xu3c3CQMEpUb0ux10LsC0O/ffmwJAXQFzGMGzvOmkCM8X1CGX4jzPcteC36aAe5zcvwL9PxpQIqgP6CtfKpizTxRsSBm3M5Jn8Slpsh0nGf4dgsAUbA95OBncqVQ6A1lf8I5y4RzwSd6B3hYKV//o7sxJkXU1FBN/qo/7U8SMF+gCVQcYqdUqG27SFNXd1WVZudWpQYnR2vLHhVOZGOQjmmOOglm4Q8PzIs8MeITX8XaSL1ZxOouZScxlryuZbp56Wp55F7WGwNKhUmROz2HLtnTX9pQIS2DC764eGoAo6u6regkCW8kTVW8Bs1L+WtYNLEGo9lQCT+QFeR3pe+CkciZmH0YMqzjI3ns3JX/ya69aaSFb8fFuTTnomXB1qi2Mkwx2KOVkPZoo5DD0aEEasu+f7iO91huw1H553hv1M8DHAxgOVvGKw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,263 +111,83 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] bpf: typed const char ksym for vm_zone_stat breaks host
-  free-memory polling
-- [Medium] bpf: oomd_threshold: stop() does not drain in-flight
-  reclaim_wq_cb()
-- [Medium] bpf: oomd_threshold: 32-bit wrap in bpf_mem_cgroup_usage()
-  breaks headroom
-- [Low] bpf: oomd_threshold: unconsumed queued_gen allows duplicate OOM
-  triggers
-- [Low] bpf: oomd_threshold: TOCTOU on timer rearm in reclaim_wq_cb()
-  across restarts
-- [Low] bpf: oomd_threshold: unserialized start() and stop() can wedge
-  polling
-- [Low] selftests/bpf: hardcoded sample count race in
-  test_pgscan_delta_ranking()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] bpf: oomd_reactive skips depth-31 cgroups enabling OOM evasion
 --
 
-commit 8fce7c836394c911d1df8e0f69c5c9a3d7a166a5
+commit 4ce23cc5b38f12616accb80126bd526f949b797e
 Author: Ben Gardon <bgardon@google.com>
 
-bpf, preload, oomd: add free memory threshold policy
+bpf, preload, oomd: add generated lskel headers for reactive policy
 
-This commit adds the oomd_threshold BPF policy, which polls free memory on
-a 1-second timer and invokes bpf_out_of_memory() from a sleepable workqueue
-callback when free memory drops below a configured threshold, along with
-selftests in test_oomd_threshold.c.
+This commit adds the precompiled big-endian and little-endian light skeleton
+headers generated from oomd_reactive.bpf.c so kernels can embed the reactive
+BPF OOM policy without clang or kernel sources on target machines.
 
-> diff --git a/kernel/bpf/preload/oomd/oomd_threshold.bpf.c b/kernel/bpf/pr=
-eload/oomd/oomd_threshold.bpf.c
+> diff --git a/kernel/bpf/preload/oomd/oomd_reactive.lskel-big-endian.h b/k=
+ernel/bpf/preload/oomd/oomd_reactive.lskel-big-endian.h
 > new file mode 100644
-> index 0000000000000..ca9ceddaffe87
+> index 0000000000000..993ccfc364a6c
 > --- /dev/null
-> +++ b/kernel/bpf/preload/oomd/oomd_threshold.bpf.c
-> @@ -0,0 +1,344 @@
+> +++ b/kernel/bpf/preload/oomd/oomd_reactive.lskel-big-endian.h
+> @@ -0,0 +1,2837 @@
 
 [ ... ]
 
-> +extern const char vm_zone_stat __ksym __weak;
+> +static inline int
+> +oomd_reactive_bpf__load(struct oomd_reactive_bpf *skel)
+> +{
+> +	struct bpf_load_and_run_opts opts =3D {};
+> +	int err;
+> +	static const char opts_data[] __attribute__((__aligned__(8))) =3D "\
 
 [Severity: High]
-Should vm_zone_stat be declared as extern const void rather than extern
-const char?
+Can the bytecode embedded in both generated lskel headers allow cgroups at
+depth 31 or deeper to evade OOM victim selection?
 
-In libbpf's bpf_object__collect_externs(), a non-void extern gets a
-non-zero ext->ksym.type_id, which makes both libbpf and light-skeleton
-gen_loader resolve it via vmlinux BTF_KIND_VAR lookup instead of kallsyms.
-Default kernel BTF builds in scripts/Makefile.btf omit global_var, so
-vm_zone_stat is absent from vmlinux BTF and __weak leaves it unresolved (0);
-bpf_ksym_exists(&vm_zone_stat) in base_free_bytes() then always returns
-false and -ENOENT, disabling host-wide (base_cgid =3D=3D 0) and
-unlimited-memcg monitoring.
+In oomd_select_victim_memcg(), reaching depth 31 (OOMD_MAX_DFS_DEPTH is 32)
+sets is_depth_cap to true.  When memory.oom.group is not enabled on that
+cgroup, child traversal is skipped and !is_depth_cap also excludes the
+cgroup from terminal selection:
 
-Conversely, on kernels built with global_var BTF enabled,
-bpf_object__resolve_ksym_var_btf_id() rejects the type mismatch between
-char and atomic_long_t[] with -EINVAL, causing program load to fail even
-for memcg-scoped configurations.  Declaring extern const void vm_zone_stat
-__ksym __weak and casting (const char *)&vm_zone_stat for offset
-arithmetic avoids both failures.
+kernel/bpf/preload/oomd/oomd_cgroup_selection.bpf.h:oomd_select_victim_memc=
+g() {
+	...
+		is_oom_group =3D !(depth =3D=3D 0 && opts->skip_base) &&
+			       BPF_CORE_READ(cur, oom_group);
+		is_depth_cap =3D depth + 1 >=3D OOMD_MAX_DFS_DEPTH;
 
-[ ... ]
+		/* If oom.group is not set and the depth cap not reached, traverse down a=
+ level. */
+		if (!is_oom_group && !is_depth_cap)
+			oomd_select_best_child(cur, cur_prio, gen, st, opts,
+					       stats, &best);
+	...
+		/* Terminal candidate (oom.group or leaf within depth cap): select if eli=
+gible. */
+		if ((is_oom_group ||
+		     (!is_depth_cap && !best.has_child &&
+		      !(depth =3D=3D 0 && opts->skip_base))) &&
+		    cur_prio >=3D opts->min_priority) {
+	...
+}
 
-> +			if (!oomd_read_memcg_max(m, long_sz, &max) &&
-> +			    max < pc_max) {
-> +				__u64 usage =3D bpf_mem_cgroup_usage(m);
-> +				__u64 limit =3D max * page_size;
-> +				__u64 avail =3D limit > usage ? limit - usage : 0;
+The depth-31 cgroup is then marked visited and DFS backtracks.  Because
+oomd_select_best_child() sets best->has_child =3D true before checking
+visited_map, every ancestor up to depth 0 is also skipped, causing the
+policy to kill unrelated sibling cgroups instead.
 
-[Severity: Medium]
-Can bpf_mem_cgroup_usage() wrap modulo 4 GiB here on 32-bit kernels?
+Since init_cgroup_housekeeping() initializes max_depth to INT_MAX by
+default, an unprivileged user in a memory-delegated cgroup subtree can nest
+cgroups to depth 31 to evade kills and repeatedly trigger OOM kills in other
+users' or system cgroups.
 
-base_free_bytes() explicitly supports long_sz =3D=3D 4 and computes limit in
-64-bit __u64, but bpf_mem_cgroup_usage() in mm/bpf_memcontrol.c multiplies
-page_counter_read(&memcg->memory) * PAGE_SIZE in unsigned long and returns
-unsigned long.  On 32-bit PAE/LPAE kernels, a cgroup with memory.max and
-usage at or above 4 GiB wraps usage modulo 4 GiB, inflating avail by
-multiples of 4 GiB and causing base_free_bytes() to miss proactive OOM
-triggers.
-
-[ ... ]
-
-> +static int reclaim_wq_cb(void *map, int *key, void *value)
-> +{
-> +	struct timer_elem *elem =3D value;
-> +	struct mem_cgroup *base;
-> +	__u64 gen =3D *(volatile __u64 *)&elem->queued_gen;
-
-[Severity: Low]
-Can reading elem->queued_gen without clearing it allow a duplicate
-immediate bpf_out_of_memory() call across a stop()/start() restart?
-
-kworker                           CPU1
-reclaim_wq_cb() (gen 1)
-  <preempted before queued_gen>
-                                  stop() -> active_gen =3D 0
-                                  start() -> active_gen =3D 2
-                                  timer_cb() (gen 2)
-                                    queued_gen =3D 2
-                                    bpf_wq_start()  (queues 2nd run)
-  gen =3D elem->queued_gen (=3D=3D 2)
-  bpf_out_of_memory()
-  rearm timer
-reclaim_wq_cb() (2nd run)
-  gen =3D elem->queued_gen (=3D=3D 2)
-  bpf_out_of_memory()  <-- duplicate immediate trigger
-
-Because WORK_STRUCT_PENDING is cleared when the first worker dequeues the
-work item, generation 2's bpf_wq_start() queues a second run.  Since
-reclaim_wq_cb() does not atomically consume elem->queued_gen (for example
-via __sync_lock_test_and_set(&elem->queued_gen, 0)), both runs observe
-gen =3D=3D 2 and invoke bpf_out_of_memory() back to back without waiting for
-the 1-second poll interval.
-
-[ ... ]
-
-> +rearm:
-> +	if (current_gen() =3D=3D gen)
-> +		bpf_timer_start(&elem->timer, OOM_THRESHOLD_POLL_INTERVAL_NS, 0);
-> +	return 0;
-
-[Severity: Low]
-Is there a TOCTOU race between current_gen() =3D=3D gen and bpf_timer_start=
-()
-when polling is restarted via stop() and start()?
-
-kworker                           CPU1
-reclaim_wq_cb() (gen 1)
-  if (current_gen() =3D=3D 1)  (true)
-  <preempted>
-                                  stop() -> bpf_timer_cancel()
-                                  start() -> bpf_timer_set_callback()
-                                    active_gen =3D 2, start timer
-                                  timer_cb() (gen 2)
-                                    bpf_wq_start()  (timer disarmed)
-  bpf_timer_start()  <-- rearms timer while gen 2 work is pending
-
-Because start() restores the timer callback on the same timer object, the
-stale worker's bpf_timer_start() succeeds and leaves elem->timer armed
-while generation 2's reclaim_wq_cb() is pending (or resets generation 2's
-deadline), breaking the single-in-flight alternation between timer and
-workqueue.
-
-[ ... ]
-
-> +	gen =3D __sync_add_and_fetch(&next_gen, 1);
-> +	if (!gen)
-> +		gen =3D __sync_add_and_fetch(&next_gen, 1);
-> +	__sync_lock_test_and_set(&active_gen, gen);
-> +	err =3D bpf_timer_start(&elem->timer, OOM_THRESHOLD_POLL_INTERVAL_NS, 0=
-);
-> +	if (err) {
-> +		__sync_bool_compare_and_swap(&active_gen, gen, 0);
-> +		return err;
-> +	}
-> +	return 0;
-> +}
-
-[Severity: Low]
-Can concurrent start() and stop() calls wedge periodic polling while both
-return 0?
-
-CPU0                              CPU1
-                                  stop()
-                                    active_gen =3D 0
-start()
-  bpf_timer_set_callback()
-  active_gen =3D gen
-  bpf_timer_start()
-  return 0
-                                    bpf_timer_cancel()  <-- disarms timer
-                                    return 0
-
-active_gen remains non-zero while elem->timer is cancelled with a NULL
-callback, silently stopping polling.  Two concurrent start() calls can also
-interleave between incrementing next_gen and writing active_gen,
-overwriting active_gen with a lower generation.
-
-> +
-> +/* Cancel the periodic polling timer and prevent pending callbacks from =
-rearming. */
-> +SEC("syscall")
-> +int stop(void *ctx)
-> +{
-> +	struct timer_elem *elem;
-> +	__u32 key =3D 0;
-> +
-> +	__sync_lock_test_and_set(&active_gen, 0);
-> +	elem =3D bpf_map_lookup_elem(&reclaim_timer, &key);
-> +	if (!elem)
-> +		return 0;
-> +	bpf_timer_cancel(&elem->timer);
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does stop() fail to drain an in-flight reclaim_wq_cb(), allowing a late
-proactive OOM after oomd_reactive is detached?
-
-kworker                           CPU1
-reclaim_wq_cb()
-  if (current_gen() !=3D gen) (false)
-                                  stop()
-                                    active_gen =3D 0
-                                    bpf_timer_cancel()
-                                    return 0
-                                  test_oomd_threshold__destroy()
-                                  bpf_link__destroy(react_link)
-  bpf_out_of_memory()  <-- falls through to select_bad_process()
-
-bpf_timer_cancel() only synchronizes with timer_cb(), and destroying the
-map runs bpf_async_process_op() -> cancel_work(), which does not wait for
-an already-running work item.  If the caller immediately detaches the
-bpf_oom_ops link (as ctx_cleanup() does in test_oomd_threshold.c), the
-in-flight bpf_out_of_memory() falls through to select_bad_process() and
-kills an arbitrary process without honoring user.oomd_omit,
-user.oomd_avoid, or proactive_min_priority.
-
-> diff --git a/tools/testing/selftests/bpf/prog_tests/test_oomd_threshold.c=
- b/tools/testing/selftests/bpf/prog_tests/test_oomd_threshold.c
-> new file mode 100644
-> index 0000000000000..af88394cb0ad6
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/test_oomd_threshold.c
-> @@ -0,0 +1,642 @@
-
-[ ... ]
-
-> +	if (!ASSERT_OK(run_syscall_prog(ctx.react_skel->progs.start),
-> +		       "resume_pgscan"))
-> +		goto out;
-> +	for (i =3D 0; i < 100 &&
-> +	     __atomic_load_n(&ctx.react_skel->bss->pgscan_samples,
-> +			     __ATOMIC_ACQUIRE) < 2; i++)
-> +		usleep(20000);
-> +	if (!ASSERT_GE(__atomic_load_n(&ctx.react_skel->bss->pgscan_samples,
-> +				       __ATOMIC_ACQUIRE), 2,
-> +		       "post_trigger_sample"))
-> +		goto out;
-> +	/* Freeze the recorded delta so a quiet next tick cannot clear it befor=
-e the 1s poll. */
-> +	if (!ASSERT_OK(run_syscall_prog(ctx.react_skel->progs.stop),
-> +		       "stop_pgscan"))
-> +		goto out;
-
-[Severity: Low]
-Can waiting for the hardcoded count 2 here make test_pgscan_delta_ranking()
-flaky under load?
-
-Because oomd_reactive's pgscan_wq_cb() rearms every 1 second until stop()
-runs, pgscan_samples can already reach 2 before pause_pgscan cancels the
-timer.  The loop after resume_pgscan then exits immediately and stop_pgscan
-cancels the sampler before the post-trigger delta is recorded, causing
-oomd_reactive to break ties by memory usage and kill idle_big instead of
-thrash_small.  Capturing the sample count after pause_pgscan and waiting
-for baseline + 1 avoids this race.
+Treating a depth-capped cgroup as a selectable subtree unit rather than
+excluding it via !is_depth_cap, and regenerating both lskel headers, would
+allow oomd_terminate_memcg() to terminate its descendants.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797549893.gi=
-t.bgardon@google.com?part=3D21
+t.bgardon@google.com?part=3D14
 
