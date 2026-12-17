@@ -1,106 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 533C1606A323
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 13:37:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1E2C6606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 13:44:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=honor.com header.i=@honor.com header.a=rsa-sha256 header.s=dkim header.b=SjUsSsq8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+DBTRs1
 Received: by kanga.kvack.org (Postfix)
-	id 5A8606B05C9; Thu, 17 Dec 2026 08:37:13 -0500 (EST)
+	id 36DA46B05B4; Thu, 17 Dec 2026 08:44:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 57FCC6B05CA; Thu, 17 Dec 2026 08:37:13 -0500 (EST)
+	id 31E2D6B05B5; Thu, 17 Dec 2026 08:44:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 41FF26B05CC; Thu, 17 Dec 2026 08:37:13 -0500 (EST)
+	id 233CC6B05BB; Thu, 17 Dec 2026 08:44:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id CE9DD6B05C9
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 08:37:12 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 3BC2CC0303
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:37:12 +0000 (UTC)
-X-FDA: 85553576304.04.DFFFED7
-Received: from mta21.hihonor.com (mta21.hihonor.com [81.70.160.142])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 1F156C000D
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:37:09 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=honor.com header.s=dkim header.b=SjUsSsq8;
-	dmarc=pass (policy=none) header.from=honor.com;
-	spf=pass (imf28.hostedemail.com: domain of wangzicheng@honor.com designates 81.70.160.142 as permitted sender) smtp.mailfrom=wangzicheng@honor.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 07E2C6B05B4
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 08:44:19 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 761351602D6
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:44:19 +0000 (UTC)
+X-FDA: 85553594238.11.9A6347D
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf27.hostedemail.com (Postfix) with ESMTP id D884B40011
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:44:17 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=G+DBTRs1;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf27.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797514630;
-	b=AQndbA2Lp6odQliaRLRBXiAujUJL7h1Up46vfCzrOFDHL5CaTvfsguxVia6hOWT5kF0tQw
-	ARvnO+OtrMHxtAWtDgV46ayadRbAuEWno83/G/BZJKy6gu4sxblZ8SWECOpNRtcU4f9ipo
-	rp+XuxoXyso/jNFUI4XmzcJOisEBfHE=
+	t=1797515058;
+	b=MoVdlcsLoM3l4nUzjyyXFi5SFU/q0HZOXMGQxzD3Os5SbqfXH3fbAWTdTMALniHIS3Ystd
+	Yzrz0pcmg5unGRQdJFD2oQg/G+go4VWcc4dpDvIwykW9ueOisKOovtKpXdHu6HfPZikvpZ
+	liB5tY7tnxcX3tgzTG5V9ytg+pHCLZI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797514630;
+	s=arc-20220608; t=1797515058;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=GZLQL4YcOnhbsKcL/exEvXBg1M7+7Wn6WrO+CiPih7g=;
-	b=PWijZgkWJApOo6+zV6ELhbZmEEtM+14wb+k1gXZlkMY1n1YVOv10XCK9nuDbHyOVa2UzPN
-	Pm/dgEcxy4+6EQDKCljqqexBpuQMPTKpdiPHPMd42/MceF07LftF0AwOqlxJJ8uQSf5xRw
-	+8zxrOWfr+VHy3IlWrkmq/QDu5EMUYw=
+	bh=jtN2Az5F1bZ8MFiT7ooPVFCtfYFL7iWKuOE9C0a9V5s=;
+	b=dqE+09E5VYKAz0IKqhjBj/L5MhjHAFpx5bjcCGV3M1gJyCn6qvsK5RaWkJhWG06pvPJZ4l
+	vzyB5CsMtKF6nccYIGrkusTed42zGjU/jw77xbrw0IgkuKlfyBpC8sgR+6PxuXT99a9bK9
+	UGamhl5XRc9+Mtw9OSDiKxGsWILz2Eo=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=honor.com header.s=dkim header.b=SjUsSsq8;
-	dmarc=pass (policy=none) header.from=honor.com;
-	spf=pass (imf28.hostedemail.com: domain of wangzicheng@honor.com designates 81.70.160.142 as permitted sender) smtp.mailfrom=wangzicheng@honor.com
-dkim-signature: v=1; a=rsa-sha256; d=honor.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=To:From;
-	bh=GZLQL4YcOnhbsKcL/exEvXBg1M7+7Wn6WrO+CiPih7g=;
-	b=SjUsSsq8fRNGJQYuNq4+zKSodtYdDNg8aK3wyrOT6KVQRP7lMuGinTvwwqRiuB/kC+QNOgc29
-	4TJuBnASqLWCdLg/DwbJalnIAUsaHcxGB1ivTn6wewXreuZTmobhkt99HF7Tw/gDeYE49q1HSfL
-	CkkSX2uzCk3DJQJaa+1TcKU=
-Received: from TW006-1.hihonor.com (unknown [10.77.215.153])
-	by mta21.hihonor.com (SkyGuard) with ESMTPS id 4jqsJy14djzYky7M;
-	Thu, 17 Dec 2026 21:37:06 +0800 (CST)
-Received: from TA012-1.hihonor.com (10.77.199.132) by TW006-1.hihonor.com
- (10.77.215.153) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 17 Dec
- 2026 21:37:05 +0800
-Received: from hihonor.com (10.148.22.188) by TA012-1.hihonor.com
- (10.77.199.132) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 17 Dec
- 2026 21:36:54 +0800
-From: Zicheng Wang <wangzicheng@honor.com>
-To: David Hildenbrand <david@kernel.org>, Andrew Morton
-	<akpm@linux-foundation.org>
-CC: Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng
-	<qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen
-	<axelrasmussen@google.com>, Baoquan He <baoquan.he@linux.dev>, Baolin Wang
-	<baolin.wang@linux.alibaba.com>, "Liam R . Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Michal
- Hocko" <mhocko@suse.com>, Matthew Wilcox <willy@infradead.org>, Jan Kara
-	<jack@suse.cz>, Hugh Dickins <hughd@google.com>, Johannes Weiner
-	<hannes@cmpxchg.org>, Ji Zhang <zhangji1@honor.com>, Tao Wang
-	<tao.wangtao@honor.com>, Kunli Lin <linkunli@honor.com>, <linux-mm@kvack.org>
-Subject: [PATCH v2 1/2] mm/shmem: use folio_inc_lru_refs_fast() for SGP_WRITE folios
-Date: Thu, 17 Dec 2026 21:36:59 +0800
-Message-ID: <20261217133700.659986-2-wangzicheng@honor.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217133700.659986-1-wangzicheng@honor.com>
-References: <20261215094233.2328761-1-wangzicheng@honor.com>
- <20261217133700.659986-1-wangzicheng@honor.com>
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=G+DBTRs1;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf27.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 5357862582;
+	Thu, 17 Dec 2026 13:44:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3BD31F00936;
+	Thu, 17 Dec 2026 13:44:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797515057;
+	bh=jtN2Az5F1bZ8MFiT7ooPVFCtfYFL7iWKuOE9C0a9V5s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=G+DBTRs1VYFlFuoaqOS7p5NLCtZErTJz8KIl4alEDQ6oZgr0SIgoxJ56CayEA/6+i
+	 xgTOCkxjhw9ayzDFc2xwWKndx9Fx6biHX2R78FjrgDZaUHQJMF3gkiE+L4BrTYd225
+	 d9zNvmdLt8eJ1qNJEvBBshnGLpPUEjkzMfTysSfXLRf9gS64JXrzbctUJaPGagySMo
+	 eCVbZ+yRBUV0dZ21FZ/Msfz72jtcC181V/CFxb89nMnP/wR9oQDj/04uz0tJbMqIJ7
+	 ePjNltakNMwidK5Wfz8Elq20dJLpWoM6+7snydoYc04hQzDFXi/wigjJ02XHWLbVHO
+	 DmgXvrQsx5CnQ==
+Date: Thu, 17 Dec 2026 15:44:08 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Mukesh Pilaniya <mpilaniy@redhat.com>, Jonathan Corbet <corbet@lwn.net>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	kexec@lists.infradead.org, kernel-team@meta.com
+Subject: Re: [PATCH] mm/memtest: don't overwrite KHO preserved memory
+Message-ID: <ayPnKKOKxFps9886@kernel.org>
+References: <c703bd46244910a2af6dda58277c4bb101204103.1796785170.git.chris@chrisdown.name>
+ <17071821-3202-4010-9e69-11786b35192e@redhat.com>
+ <axmSHD658nhKrC8r@chrisdown.name>
+ <6ec93cc3-c6a0-42b1-9e01-23526ee7e13a@redhat.com>
+ <axxK87BxpolmhEgv@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: TW001.hihonor.com (10.77.229.151) To TA012-1.hihonor.com
- (10.77.199.132)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axxK87BxpolmhEgv@chrisdown.name>
 X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: ybjcnt8r6py6dnbcps1fhe46hc8e59ud
-X-Rspamd-Queue-Id: 1F156C000D
-X-HE-Tag: 1797514629-791018
-X-HE-Meta: U2FsdGVkX1+VxgEq//Ii5nLXehcKvBpym4pUVcXWXfW+D582+AEmRz4QOtlXinOzwZ2481403hl1GgEQmxgozybtH5uKHKvLPhnTzK1rssi7QNZyDSs6cSJ+ruPcHJhxai9KS9a7Mn8rYlbypS7KdJzKrY13e9trTgYkvv1XkoRiugBI1omONj/d8yeIpbyy80KHcGRXoDkFV5ffH3C5QVKVevBc6QPVc7SskQPDBDF9fAHb4XRow5qRdZn2knueQySyfZN7BcHYV3pmtCOhP9najkGQYXvqYzz17T5C0lHja6PrxHA3fbedUMdNFM3O55p7WSXTTlZaQdEPA2gafuuDYzGOTCamlJMvazOqawMeJ6x9qpgfeTb/TQz+cEOg3NGMaXfRrVOnFJEFvWHn1P6M++71FwdVvJFYC7/NQ6CU9kQDxuVxsokdHDnRTDt/RF0eH0B7b9WubpjhqSkcj0cR5zmv3TOEGzQSXpbbHHEMmtAJAK1QFIliKzvylPywhth5aEiZ2mtsFl4xdo7AQMNk0pOlqwAp+oGoTFLijfyq/3sZ+GTnkIEcIvN2jChxYEFL+FKWDgShk/70beJBLzxscgOEVLLnAuaf4BtB7+FPyunnNpr7lS0jJAPoYk76E2D0FC+y0aqtM6tu1RhovgCGVYW0x8tXTnH90zp6ZHordud0f2BwYDlR8C1qjVfNioOnr624Bw+EwnxIL+RmfBWkLoEYo2I5pvFYbb5dZdPlYcN9631VSmAyee1yhbMlXFLSwAQVMGvovbYmrzZ193GdJNZdiIiFfdkmyVWR0Qb+MBBsEqVa4ZjI5zM9hMFsHJBAgUsk/hz/rv56K6lP9yh+x+iYUuymVzxw5hF6gvEKEhhVWJ+DeCEg2nNEFlUz9Qz9JXQslwvMC9B+rlnk4BvFwQTY0wvNYJQlRo0ICi6js4Fj93ynvQQCvBpfOXk8h8sHcAiA6a+B8Y6o2fc
- F+7GfZiB
- 0vC11hdB4SuQTOyWeC6XMDP1divLMD4tzqSvsWNU8mniVac8sNPP8DDSWLUirREZfkraXBzsUXv3QPMzCx9i14xs1CtD7sE+OO60va/6vUtb12gA/aKaUZwWQ7Y0KovSpFIqQxj/7hqTt9CpvfGi3xCaUW3kbirTr0oLVZjLTiK67kApzZ/1jxaxGfE0fgxRrCAmMasjNxKs3zT+1z6a59lIERsjN6ckhwkgwHJCLTylY+bRCOcjsPJPCFGVCTJEQgtjiPEp/3jy9eoP0E6WDKQUdOBNWa0+FG94gWp1vWVCv/nrXUMl0r1AFjZj95FvzNXMw3XKzs7GwkP0oPyCRF2oSOR3wCVjv93Xn9IUjq9RU1I1OBQ7vpW+IkOwtmu+lypf6myT5usd8BhpekEC475ja8o5/JSP5PAXRTrraA30CVoZP1lPfwQsZNnSftDFVkw0jn+5kT6vbE5o3qmAhtvv4beHq8EYLRLTXVaAvwwzQCqs+eCG5NMTw4lEdoYfCVf9lTg/gpXxiIrUqpIXnd6HS7A5i7a0wH8YWUKGqH0plfHZYP9Rwgw4dwenb2OTPW0+B6QTwMx0QxmI=
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Stat-Signature: pj9mu1xwajw38tcoc9oen15gqepz7kpz
+X-Rspamd-Queue-Id: D884B40011
+X-HE-Tag: 1797515057-862410
+X-HE-Meta: U2FsdGVkX1/MfnT3oaavTNOb82rYiGv7A8sKUQLt2AbvuGMuAaiB9tbyjWCLk5fCkGu48SGKLUqed345ObH/ffZ8/E+QCNytnuLpTziUExMHi6CniRd0ZhkvN6P+XpZySlQSr03aB36uRV6okHswGzXG0YOWeV0KjFHM5Cwt9JlNkoLFux9uC1VOT0pDPjhTpb5f1obYffQnjgkvy3ozRlEpmq6Y+DzGomJFzH5v3tMV/7C5Z9w8xiJK2RlZLjzn7gR2eprIenk8CwVc5Ky0uESIOM2W2kUh82ikaU6BdCdjXATPYsD+SdYrK7seLesJVuZmul4NlhaQNxkxb/FMgp2uQ7aZBwh+FGukVY+0vVteHLVu9HY43bD76OkhPcU3c0Tduy5LUOz1F0MNKZHBwYMbT0OpTJMQco04QIhiVAxAFhgaibFiFCTUQRnSmVfI0dlfQweyFIGP10sRF3iNYbdfMnhj9h/j67As4ItBkX5Z5FILiC21HFMY0LgD2cdQtC9ymGen/RhdUq8vh8lf3lRxU5s7eaC1EIOsTzBNDsRRWDHPaIUMs1xKs7V88cOW31WLL7vQd9/1YBlWH+9wzDaW7zNjWyTikaDcbqZvhvflV8iDdGJifzqHJNhVB49JcvDRdWPg9xQG23kZiRqtqIJxaLnspE+u9cNLzVo4TM6v680OmF/ujdNUYhxwPgxI4Ewlujbi1zID6nyDO6yRotRqpIihfHdfPmAoV3vOy2NzC0bIUqpgn0Xc9y1RwD43uAIpPOU3GyeeEvdPRolToof8Ro21QfrGxaamiWzkBViiePi6Xg34hA+52z0+eVokDvXhYyK8HD+wpF1A0fkhj7tsZcfhVTrnAiyX8764lTZsqj0c38N+96V1K//d1VmesjvNAQihXJKAQv95QbU0Lutmdi8x+JRdkgOktEHHo0nw9SG6Ni2vHnzZyE1lXdYmOkBtTKNKKmOsqxdSPdq
+ hHdea4BJ
+ YoGRxmF523Y6ONOURwOGGwaabgEs+qUdbBpP3KedirXGrAbfbRNIxqxlKjch5GfLKIRmActkZD555LRXmS5vfNFb1mON0VRp8UZSdG0GXLM0svcnYEBNykcOjylsl3ytWcBoozuoScoCXFREKOOtZnR5y4e7/VBi7D/qLaubx0/xdqsRmCtnmfPj8A2WAgyf4waMLU9fce6xAg7czd72hKJKLamfjvhhDsJbpu+G/LPbttqp+ZBSJ5/m2YRglvSxv93LlYSHOtTTapB10gbAvrm8IuBZFCgxd/aRnpqRDhx5fSvdz6P6LvgqNIoUxMYw12wrejky6xF3WEu+VIrH/5DVe50R8n5yOZ0A6Cq0lERUgUkjgLIlDb6J8978EbgezX7zq/m2Jh/gFWxRRgQJFZ5FEQ9+yZlCh864w7frGvt7x/Y1jVNJY8W6QBba+l1qz18Eurx4Lt0+gP9Gcm6eh/oPidwrCMPYN0ZWQokVPOLU6HjfvMVJF3N3HhPinlHVfjDdfDUtGNjVaKVVjUUNYCqCokA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,37 +103,62 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-shmem_get_folio_gfp() marks a freshly allocated SGP_WRITE folio
-referenced with folio_set_referenced().  Under MGLRU that bit is bit 0
-of the folio LRU refs count, and shmem_alloc_and_add_folio() has already
-passed the folio to folio_add_lru() by then, so the raw set bypasses the
-refs count.
+On Fri, Dec 11, 2026 at 02:11:47PM -0500, Chris Down wrote:
+> Hi Mukesh,
+> 
+> Mukesh Pilaniya writes:
+> >I hadn't checked your other patch at the time. Feel free to use
+> >Reviewed-by: Mukesh Pilaniya <mpilaniy@redhat.com>
+> 
+> Thanks for the review!
+> 
+> We may also want to hold to see what people think about my other patch [0].
+> It makes for_each_free_mem_range() only walk memory that memblock itself
+> can allocate, so it fixes this for everything that uses the walk rather
+> than only for memtest, and then memtest.c doesn't need to know about KHO at
+> all.
+> 
+> If we go that way then this patch isn't needed, so I think it should wait
+> until Mike has said which way to go.
+>
+> The two do behave differently for users, but not in a way that matters too
+> much: with this patch memtest= is skipped on a KHO boot and with the other
+> it still runs, but it only tests the KHO bootmem.
 
-folio_inc_lru_refs_fast() raises refs from 0 to LRU_REFS_REFERENCED
-without promoting and without touching the lruvec.  The folio is new
-here, so its refs are 0 and the result is the same.
+I don't think it makes sense to memtest KHO bootmem, but OTOH a KHO
+condition in early_memtest goes against David's preferences.
 
-Signed-off-by: Zicheng Wang <wangzicheng@honor.com>
----
- mm/shmem.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+I like the idea to have a free memory iterator that walks the same regions
+as memblock uses for allocation, but I wasn't happy with the proposed
+implementation [1].
 
-diff --git a/mm/shmem.c b/mm/shmem.c
-index eba2a22af9a0..ea824ae5c513 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -2826,8 +2826,9 @@ static int shmem_get_folio_gfp(struct inode *inode, pgoff_t index,
- alloced:
- 	alloced = true;
+Let's revisit it next year :)
+
+And I think there are other related issues that we need to solve so that we
+won't be piling fixes on fixes on fixes.
+
+- cma_declare_contiguous_multi() is quite a hack and we need to deal with
+  it so that we could abstract hugetlb_cma allocations similarly to how
+  Pratyush abstracted "normal" hugetlb.
+
+- It's not entirely clear what calc_nr_kernel_pages() should count. The
+  only user of the counters it sets is alloc_large_system_hash() that's
+  supposed to scale the large hashes according to system capacity. But that
+  capacity does not take into account things like hugetlb or ZONE_MOVABLE
+  that could significantly reduce the amount of memory available to the
+  kernel. I'm looking into cleanups in that area and will post something
+  after the merge window. This might eliminate memblock scan from
+  calc_nr_kernel_pages() or whatever it becomes.
+
+[1] https://lore.kernel.org/all/ax6gvorystz9ohV6@kernel.org/
  
-+	/* folio_add_lru() may have already put the folio on a gen list */
- 	if (sgp == SGP_WRITE)
--		folio_set_referenced(folio);
-+		folio_inc_lru_refs_fast(folio);
- 	/*
- 	 * Let SGP_FALLOC use the SGP_WRITE optimization on a new folio.
- 	 */
--- 
-2.43.0
+> Thanks!
+> 
+> Chris
+> 
+> [0]: https://lore.kernel.org/r/21a9ce57421b8b8ed1989300da1bfce6cdecd994.1796965745.git.chris@chrisdown.name
 
+-- 
+Sincerely yours,
+Mike.
 
