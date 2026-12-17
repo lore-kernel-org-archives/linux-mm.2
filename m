@@ -1,89 +1,89 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 17212606A338
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 17:22:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BD27E606A323
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 17:28:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I4JkKFf0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GeJmVD8n
 Received: by kanga.kvack.org (Postfix)
-	id CD6D66B05B2; Thu, 17 Dec 2026 12:22:42 -0500 (EST)
+	id AB8426B05CC; Thu, 17 Dec 2026 12:28:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C80436B05C2; Thu, 17 Dec 2026 12:22:42 -0500 (EST)
+	id A69706B05CD; Thu, 17 Dec 2026 12:28:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BBD5E6B05C6; Thu, 17 Dec 2026 12:22:42 -0500 (EST)
+	id 97FAF6B05CE; Thu, 17 Dec 2026 12:28:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 96BCF6B05B2
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:22:42 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 2EAD6A7EDC
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:22:42 +0000 (UTC)
-X-FDA: 85554144564.02.057D184
-Received: from mta0.migadu.com (out-238.mta0.migadu.com [91.218.175.238])
-	by imf26.hostedemail.com (Postfix) with ESMTP id EA081140012
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:22:39 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=I4JkKFf0;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf26.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.238 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 792466B05CC
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:28:43 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 39979A03A6
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:28:42 +0000 (UTC)
+X-FDA: 85554159684.07.894CF30
+Received: from mta1.migadu.com (out-245.mta1.migadu.com [95.215.58.245])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 8EE98180013
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:28:38 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=GeJmVD8n;
+	spf=pass (imf06.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.245 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797528160;
-	b=gIyNDUjdGPPKeAE9ceaPR2grXYIsvnJGogIK1qut6tW4wyGsOzlzOSWjVek/XeKN9D3WhN
-	xLWj3+Luyo/wOVUj1dvNCNZEccLE33obMLMoFe/BfceuBcUPXaJDkO+8ZwbSiF+wnf5Noq
-	AD8lkJKQb1X3lvHbytXVaAeGcJDhcd8=
+	t=1797528520;
+	b=ZL2YmIf1kVzq7qGPoFlCWx8O5j4IwJA7gHyLLtbe2n25sqa7aWWTldWvuzUDxCbz7j8Apy
+	bkYP7mgnPTokvtPm4SXjHPWz9yCy2NSvUpkbaiJm3d6Y1AALrple0Ernep0vqDNa7rDdKX
+	xP9oZw5TZlyFpQ3ODeG0hKH2Jx7jgY8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797528160;
+	s=arc-20220608; t=1797528520;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Qn55dsP3vGNhrnRXjlnmPLzY2rmw0gs9ycKttnxmuuo=;
-	b=NZaZCQiCPOw0VIIGrPYdA5kuskfnTtB6JBhAo1zNSI0CzliUeZbYiGZ2VVPISbsRv6RD19
-	hmyN7aWWZLl8qMLhz9qMahvPt/W9gB59tKp2vmVaqWh3xRycSPjox+Dlqm6Wu/Ew+ILPkX
-	mrgtWucaYtKhuM/MZSw+eJtJvRP9bF0=
+	bh=PIETPk3Atnbui81HmXnwvuNyhhp4mgYh3Vqpxsehvz4=;
+	b=1j59JcMPfQcMgSVVPJv9FlTJA5Lns1UxW96bcBEahij4HKPuF6XwPmrnXNLQ0RsZqz8+lW
+	R/zN4/kG6hhjTS7g5Xnea6oLKMeNPrT2b+pDQZfACghdzFjzvjJucx85dsBw4a6jTCS+u3
+	mX++G9PFoZsISJ0zh019SUYiPHgHIv0=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=I4JkKFf0;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf26.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.238 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+	imf06.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=GeJmVD8n;
+	spf=pass (imf06.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.245 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=xG088Bg+f55YJBSg5Y4mQY5eXUdS+F4cfSnRQbJufkA=;
+DKIM-Signature: a=rsa-sha256; bh=iR0zUvYQTy42tHMuOhf6Oc5/oj8MKjBn2kgxahtu5Vk=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797528157; v=1; x=1798132957;
- b=I4JkKFf0OmPUYdgyO2yeJIh2vsk6juMAMfZ/4bkJY0Ae7/2IAdkuw8xcjy1PgAYS/BS8f120
- 4lJYYKibWfMYvr0ya5JuhEe7WOW/roP6NYfC3jpRW684JYMoEyqEl+jOwj639UhGjBxss2SGpBK
- kIri8RZTI7JKJV3N3LLBJRe8=
+ t=1797528516; v=1; x=1798133316;
+ b=GeJmVD8nJ60l/8NXBPWe5q/BHvSuq/oFjehlFmrzktBrk2rFrI7Zew7pNmIxW8ig23jn7nr6
+ sQAPsjzzmjiIfboZUdoijkrhETsAWCW+Q2dPVqIQ4uiCFOiMsz5kHPLhO/U1S4zBKOu4VrOA3U9
+ G98IGbav/To1VBQsBSqaZh2o=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 89f13267f0f0affe;
-	Thu, 17 Dec 2026 17:22:37 +0000
-X-Mizu-Trace-ID: 89f13267f0f0affe
+Received: by smtp.migadu.com with ESMTPS id 79a7b38db4d8013e;
+	Thu, 17 Dec 2026 17:28:36 +0000
+X-Mizu-Trace-ID: 79a7b38db4d8013e
 X-Migadu-Flow: FLOW_OUT
-Date: Thu, 17 Dec 2026 09:22:32 -0800
+Date: Thu, 17 Dec 2026 09:28:31 -0800
 From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Michal Hocko <mhocko@kernel.org>
+To: Josef Bacik <josef@bacik.io>
 Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, David Rientjes <rientjes@google.com>, linux-mm@kvack.org, 
-	LKML <linux-kernel@vger.kernel.org>, Michal Hocko <mhocko@suse.com>
-Subject: Re: [PATCH] oom: oom patches will be routed through a git tree
-Message-ID: <ayQaHTWYG0j9oAkR@linux.dev>
-References: <20261217153404.454039-1-mhocko@kernel.org>
+	Michal Hocko <mhocko@suse.com>, David Rientjes <rientjes@google.com>, 
+	Alexander Mikhalitsyn <alex@amutable.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm/oom_kill: don't trace the raw value of a kuid_t
+Message-ID: <ayQbpVgBT-EuG05i@linux.dev>
+References: <20261215-b4-oom-trace-uid-v1-1-848fe92db73e@bacik.io>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217153404.454039-1-mhocko@kernel.org>
-X-Stat-Signature: zh8zj5mjo6z45bkuci6cben67u8mhe5o
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+In-Reply-To: <20261215-b4-oom-trace-uid-v1-1-848fe92db73e@bacik.io>
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 8EE98180013
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: EA081140012
-X-HE-Tag: 1797528159-631876
-X-HE-Meta: U2FsdGVkX195ZZ19LfQaaMJfTT17Bu185Kb0sO/UfmFPK8zrMjKUoVbamhDCeIYQXubHb6NIW64IhPOkX53S6yjcCMW2lyq7wfmHqk3NMDF27gi0jjIzlRUxQ/BCUKqjVYikVr5rutJvlfC5bC/IWWdw5pb84Ynv786gKRQafK9Cc8nSZlSfiUO2uLyMo10CppBtO1ZqZeRjUQL5775gxKa4/pJrbZ3mWC1tuO5exSYnkplgKNrkDx/+zc7/0JE/4f8G1SlRPWRFNOE/QEkiAj4F+iYrmA08wmMs79ZoHFFL2EuENZ7gqAYN8y74zdUUJ60p1mGmSG0PHkH/4Lr23XOrJ/VKOpBTCxYngTKBCifpzM8t3rTxxEznNKBxrykYNxnWzyVb917W2emBAqGQsbqeVqFi+6PA6oX4yeam3XEv1MhIM6aguPxd4YnqEBx0zJk73YTGzHHPhXiE6G77dBPaniObAv+x/e04A74joXWs3SaO/LqofMPkaBhIWY3rJMYvYK96uqr4kPJPy1NowiA9XETdLlclFjY1NboRL00LJJV66IRsrj7aENGmnVsj4KblCPrstJe11QcAmKGwjOiuE9nHk4a7CT1MYT/pb4HnI+KELG1rB/8jeTzKTRpjSfKTnAgajO/x1yYf2KHozhVP/zk1oHmqhT0peyheA82LaYe5CI3sigLBvnqcJBPo7e5uEG5t/G2j/mRf49d8487fSJHSADrL+j18Yi27e1RSe052vTrpLuJ5Z48v8rLKMfJoKGKOZWZOOrANTZJQH3K9FqvNw7h/ZvX3cv0/zFrWnujJecDmse7B1r4fBaLW7E4awi+SYGJswnYOH45MBf4T9++Bzkl9IoNY6GBD0VlfFIBtYryx114c+eeRGXjM5BEsemnyolkf2Xl2fsv+31Me2MKbXxMZlAdnUVWywZOkUlF6gtSlt1OFFZS3wfiCJGDAHcQwOo/fk62fkXH
- 7Z8D0Y3Q
- QZGAmuPCOVooEbSY5Kfpi+2kGms16cNBml5vfwT1b7k5Jkvl8gk1K2uyOPXnoF2ycfx5S4gdz4aOn0mkt6U0sTG8o39dmv9KSeVp83Xo4/kX8FE1/tLxGQx1mdT/zdgeg2JLwVWjS/mPF6QAd99wFPlTOLFCifD57/z1kb/iOiSvkd/nZ4wN9OAFgj8yUm9rjyNSyuXE8zcNr492VF5ZmbP2xywjIGKsi7jxP3j910Iv/q54k16CusdlKvK29kQH9TPP8KNBnNkk1koIm9bfm0vYhXDP/CURSM4qwDFGRf5QnqXaG0b0bWuykfXedsNwtoEcn83s+tip5fSUo6FYDkGskmVsKu4jvPqnwAAuCnmE4btbmUu4pLGuGSdUU/x8TQkV9kndJ0oWaLUwHZiQHxz/7ybcyg41crpnbw/mbH+wQKjfWi09kS43TFP0NbQxCpYPdmocIEwxPriNYMflY0sHRm5iFGb/Bmn6x5X69To0nsvG6swZB3z6CWdwCSDLl7FyfB7GG1oD/Sp1/fYNtdWZOviEFQ1GpAublANXAQoW9/Xgnlmke+tsv98B2B1nX9LQ86T5aXy+BfHXGMS+uG4LOFQ==
+X-Stat-Signature: fhqtyr93bk7iaygkygri5t1yxqin6s8t
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797528518-543986
+X-HE-Meta: U2FsdGVkX19UwVM2fw0+KsrK+nDRW1wJzuK0YxWMy9hrCDRvzvOSZNl+EAH2GjvGAo4pQOLul5OSWHv3YEFpYV76xfLvG1QkHrUFe+653wU84JiT/DD0+R2gOZIPVT/8n9iaW9HoA2uz3nmSg/b2d3CXBsdaFeQr4clQYzOBFZDarc7Y7+meRBRk6aDQcWDd/7It0qFQwJWmm4wSmQdq+RwhSymMUvq2uQFoHpvPNSOdg3b3n+btZREeNRMaUVtRp1G8aoO1PrM5LoDevZoIGn0oyBsEdi0TvCwbApEJue8Y+yo2B7aS0ntEWeue3zYBQGPbWg4Ha0/VZVa+ovnXVyHhGgRBTiP0pL8nUdjXBVZ+RUWX3R+WlYJU7+DfMBZzRoRfgyLjQm0XZs5ekiSh8T4VJzDmD3ATd5Irz+mJYwNSYwM47VtCdrNIqWx7n40qOpmEYfFDsnIkyzZ8Q8FIkPHEKPOvzV+sOxyqTaRLuvJ6Il4We6i3HaO3PT+EqXiCJP6cJ0roNSG1DsOpgiUL0dWONUkLDZMOgmX0TvZ1gr9PlHS2oy6g3MVE1PbelBNCJ1NBY0rdBa9lOjsziIIzezrNC7V+BqIAp6zFkuNo1EiswYEVmzvcIk4wr4DdOplN5MNn7hBZtSjNxx3lr+c/JPYvsBPD8jb5+sBmCo7P5R77OXgrUjLqL/O5i5+kqQopsbx8bIBNxWYf2us+i1yVEwj+poreC+jqJNQDgH8cofFASiD3TEJSwXz/jRuxu5WVZERdpOwKIHDV0YagF30zIeFtIH20q/5EXcOvW9F/if/BP+Euj+lvln7NPbVdE0wyNPsvb7gbCcQzHRXbA+vmiEuor8/H4pYrthW84cnKUB5qsY7dLQAbR6P9JUz4YJQYuXp/i7IFS7/UVtnPylBDDdcS631CP58C4HaGj5iefncpowMHDJdo4r4VL9HY1ngT6hF4zrPS88Z3grq1LX5
+ z9fetZ1h
+ Ot05sdvhbKimeqjPsmd0ckCeUNw7u6rT5ZqCYxu4QJnrKZ86RjK9vKKVdgYbAAXNpHQovLzmatqPYb0aNnOrFciOWPF5FyH0VI6bBT3m+HdaBEsKgZEbkbkcyJUiA3L63JATQbNqjs/pSXs1RcPuKi7NRmNhGyELKuz71bPu1kQ9fLap/2oLbOPMDjfsvRwRol+tYql9mt77W1VimiUKAvSg2P+69uLjIZ973WOEf5YTzy3p1fS9uIc712W6VTmzB5PhiTpAGn8rg8ZEpevs+9q7l5uD8vtT1BdQSbKFReYpFz2eobGJGSbm5xua9flDL2hjZRA3gv614nzNrzYVWZM0eKHDcKtxzBQf0Lg7g9ghrYccf6diE8xE9DFBTpkaruEI+l/ea1CtSFGsUitGa/kq7ATFmdBQsEgr5GbZ+m3MSPDiSmMKJc9KnobudF+ZKamVgDfuM76Uv+eAaOcIEPROuYtNDahDqIIAxp85kdukcLuoOELN1xErSo4++wQEtKktPoC2DEHzsF9mgzEduZbMSXA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -92,20 +92,13 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 04:34:04PM +0100, Michal Hocko wrote:
-> From: Michal Hocko <mhocko@suse.com>
+On Wed, Dec 16, 2026 at 03:17:53PM -0500, Josef Bacik wrote:
+> The mark_victim tracepoint has the raw value of a kuid_t, which only
+> happens to be the uid in the initial user namespace.
 > 
-> related changes (those that are covered by "MEMORY MANAGEMENT - OOM KILLER"
-> entries) are maintained through a dedicated git branch in the memch git
-> tree (git://git.kernel.org/pub/scm/linux/kernel/git/mm/memcg.git oom/for-next)
-> PRs will then be routed through David's mm tree.
+> Use from_kuid() instead, like the rest of the file.  No functional change.
 > 
-> There are not that many changes to warrant a dedicated tree so this will
-> piggy back on the memcg tree I have access to already.
-> 
-> This is effective since 7.4 release cycle concludes.
-> 
-> Signed-off-by: Michal Hocko <mhocko@suse.com>
+> Signed-off-by: Josef Bacik <josef@bacik.io>
 
 Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
 
