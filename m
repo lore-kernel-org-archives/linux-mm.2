@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 584CC606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:50:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 232D1606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:50:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mxzx0l6v
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8Qcl+eN
 Received: by kanga.kvack.org (Postfix)
-	id 168A16B0641; Thu, 17 Dec 2026 18:50:11 -0500 (EST)
+	id D292A6B070C; Thu, 17 Dec 2026 18:50:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 13EED6B0644; Thu, 17 Dec 2026 18:50:11 -0500 (EST)
+	id D00196B070D; Thu, 17 Dec 2026 18:50:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 054C46B0645; Thu, 17 Dec 2026 18:50:11 -0500 (EST)
+	id C3E5F6B070E; Thu, 17 Dec 2026 18:50:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id B59A26B0641
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:50:10 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 2FD8FC0504
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:50:10 +0000 (UTC)
-X-FDA: 85555120980.26.E983AA4
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 958306B070C
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:50:55 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 534F31603F9
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:50:54 +0000 (UTC)
+X-FDA: 85555122828.18.DE8E5F4
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 6AAB640002
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:50:08 +0000 (UTC)
+	by imf11.hostedemail.com (Postfix) with ESMTP id 9542A4000C
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:50:52 +0000 (UTC)
 Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mxzx0l6v;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=A8Qcl+eN;
 	spf=pass (imf11.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797551408;
-	b=DoE5z6diFaLmfZoffESXs5VkabLOrCfIbkxk6O1CfcI6nEQQJiRi3QvLJmAkxzVIrmNkGJ
-	WqdxFGP3BeNcIMQTDGufu/JQnNrD5ah+/i0iw5YvHNJAAtbWmVzigH0G5NeF12ZzOUl4o3
-	ndcYJovSDZagnX7i7FDuVQegH519ceY=
+	t=1797551452;
+	b=FtNrL0Frqv7M322gXkNaqkLR824eH50P4nKl+6C0muJulmatZmLZEjO0Z2rB9R3/GAU2Cy
+	FjbigWmUAZGGa75GWBizRUhLaeZDK33wBtILwCoWLUCb8G6LRNRvMKbCp1oqrIDxdlBK/O
+	aFFVpvHrPBKPnR888F+/yiEaq0NmvUA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797551408;
+	s=arc-20220608; t=1797551452;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=SX6OUAggODMqZMq2zMZZwq8JdMeOoZN4zd/+bWziw+k=;
-	b=rTNW4xfqkT1nm7mwNtqkgPTOEb+e8aZ33qScAwW3E9Sqc435YNunzIS1Jjqmc02hZagzvj
-	Qb7Hy7Y4LToV22RPnW5rt8fEEgAgsl+utdxAMzS4OiC//Dem/4m1KgXHfbOAyDhWJsSp8h
-	Z2WATzvsSxis+K2g3Sbpch1lORzIDQo=
+	bh=JIq29xf+UxBlaVSUl/zoZFdiKCDk6iYwvODQUTqb25M=;
+	b=zlDozpGaSGylLZEC0OtEaqxWFGEsWxRSftiIFNvvPNCsBxhnPxAueY4H5dNG5hc40c2HcQ
+	8G0AnXZG3sXIDrqbQREurieLRJkPqp01kwsCojqf6ICMimFBUHxqxOn3U7E9nmhV4BDzFG
+	J7SubEHehRIjdjcFyt5v8p0PypcFEMI=
 ARC-Authentication-Results: i=1;
 	imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mxzx0l6v;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=A8Qcl+eN;
 	spf=pass (imf11.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A1F8641FCB;
-	Thu, 17 Dec 2026 23:50:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BD381F000DB;
-	Thu, 17 Dec 2026 23:50:06 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D4AC440C54;
+	Thu, 17 Dec 2026 23:50:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CDE01F000D9;
+	Thu, 17 Dec 2026 23:50:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797551407;
-	bh=SX6OUAggODMqZMq2zMZZwq8JdMeOoZN4zd/+bWziw+k=;
+	s=k20260515; t=1797551451;
+	bh=JIq29xf+UxBlaVSUl/zoZFdiKCDk6iYwvODQUTqb25M=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mxzx0l6vR4exAXGMWJtN/R/QYn5+mte+0dfdR6v0G5IGiS0KQWtqpwl8Z3tphgOEN
-	 9mUsrJVPJzpZo9Ps7rNLqVeKGQx3NGjEkVELWdwn/KLDd8RYn506oJ8NhzDZLstDBZ
-	 jaLSsZUDpG4vOrAHN8NHAiAo7NYlOlu+jWntL9WXiNqNq71LkWEtgEphatBYgYz9JW
-	 26kIywB1VB9awmmJ5wQTdxD/verpJ5xDvb+sM6iGfwBJxWBlLZSVD3N8NuvtEjQW7g
-	 KaeykQkdATv31JVFc6RDxNgYxZ8UNWGX4bn8+Sw0mYZ18XO3EQawnfSEUCie08UB3k
-	 SBhm9rg7Sf7EA==
-Message-ID: <sashiko-outbox-276419@kernel.org>
+	b=A8Qcl+eNqy1IPjOxzfxpQFqqZuysS4HfK2DAzh4eF8wwzjDrMK/4WnnJ3MhUcucU0
+	 8pqn3KEG8/xEZ+j0YB4m2k4uqhm4JTmB6dAO+wuo2FaM75pFYVkLbVyuBglJRoFLd2
+	 HwE05NuDM7roeH9WkmDHVDspu5rW9hxO7juISfV4HlDTUOEKT+SmOv8mGifTdS0gjt
+	 GAYkJFb/cXnWiHlZ5gYxlBNtxFK6yHCrEHfNutMNtRcdXk9Pdo/xIRngnyP1JxVaro
+	 hCmWm70kghnNa0oHrsqOaKBVlhGFVWBdVIuEpawxw5q76riybJg5c8vimYxvHUArqY
+	 xx3wBxueXJS5A==
+Message-ID: <sashiko-outbox-276420@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v6 15/36] bpf, preload, oomd: add
- bpf_preload_oomd_reactive boot loader
+Subject: Re: [PATCH bpf-next v6 20/36] bpf, preload, oomd: add
+ proactive_min_priority to reactive policy
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
@@ -83,26 +83,26 @@ Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "
  Down" <chris@chrisdown.name>, "Peter Zijlstra" <peterz@infradead.org>, "Steven
  Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, "Mathieu
  Desnoyers" <mathieu.desnoyers@efficios.com>, "Ingo Molnar" <mingo@redhat.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
-In-Reply-To: <be749f9790856461a927bc3188ba5a749de0e5e1.1797549893.git.bgardon@google.com>
+In-Reply-To: <54901b519da26f9328ab786035ba1864825d3869.1797549893.git.bgardon@google.com>
 References: <cover.1797549893.git.bgardon@google.com>
- <be749f9790856461a927bc3188ba5a749de0e5e1.1797549893.git.bgardon@google.com>
+ <54901b519da26f9328ab786035ba1864825d3869.1797549893.git.bgardon@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 23:50:05 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 6AAB640002
+Date: Thu, 17 Dec 2026 23:50:49 +0000
+X-Stat-Signature: qz9jdoq8zmk7ri8y15mxngke7yrxp6kk
 X-Rspam-User:
-X-Stat-Signature: hr6qiok3gku8icgq73asxc8zkigtaqgy
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797551408-459753
-X-HE-Meta: U2FsdGVkX18RKH8ACwXix53R19XFDRvJhDeAtUq4EnJYHLTUHlP4gz4dQ2O3mvgOnaLM60DPLM3KZdR2CyDXsK+e208sKCZt056qVHw4xcO8anu8P1XM18BRlV+8/J1x3Xchc8YFVNq2jFIqyGYAyvm65szLrCmDMGa90jOXXOspTZxRTfIyzAveJJVvdSn2PUikVUldsW57NkletrsCXQfP7sHLaZjohOW3p2Kgab1t6/QWE/Iz3uNlChiq7qT/xQuhzwop7GSEbVDLuj8ZLrXUqKPp5gCtLuJdkWGX33JJUGoTSNa0onH0kQ6A12Jc2VQn0WVEojqkzj4ZZzYyYnqkRt/kUk6emgYTrVfFOEUeclupAymkSkw6TW7osYfKntzCyVARSkJBQ/dmt+qvCDeeFJeOQWlu2ir9gYnt1M338ySalf8YiuvmIQbl52UiNx9NIMjXPqWEftd9sGh0zJSmjk9JBxU8x6UVdlhoLu0HPdWVM2VAE/Cytnrm0Tj785DBE3elTembaEqDSuwnlJuWsg8l2NlUQnse3tlBduUolKoKf54VpmVqRaGQscgXey2ZqKlQrQEIIH6L0hRQdLfHgkHb6NfEZY3URgQcXq7RF2kgDplpzZRJbY2pPLQpYysCFC3JrpmHJ0SCgpdbPwUjid59PQJ6nMPFdBfDn1lKqnXifF71Gk01Ja3S9S0slw9GyBviB45i8C4kmaGLyyFw5j2mp4zoFfrsQTqT0W9Wma5Z9Dy3C/NSH8Qa+CQECN9JA2z6N3aXOcKD26zfgZDKQbM+PO6ZWMZnXi37/8tFQMP7sYKAIROnZfF/dtujH0Yz02cK0vmzIv0W0gU2LUhh4zv3E1/YjlQxE75GnJypZkwnH5EM524ZnEp1yzW35HakzTG1q9Y+u3iGJSXdakwvxyK49ueutA5ZgKVC8LFt9aGMm5L+HBtvFAQk9KpeCkb6u76QzUwfjskqm5H
- MsN+lTOS
- n3s2bTKEw6fDz5NgNE3nIgx9cSW1yp8Mfav22TujymgwRgs5GIuthh7MIzgS0oVF3ne1Vxqs0ag8O19BAszm2IuBguJlnlBg8UNcAPtmFN9cA4NeCig2iYByOwNprQDfvQaJ8jI7pU+So1QVfvnl5H4DRjG21F7t/o/BGXOruWRCAHeO4HFoAZTEO4Ak6I00n2kZS01ytdTCq9uid5tMLMoT8gflRoPUIZBWjXbvb8e6vkojxmazHgwIp3rcl7cpVXPbuYYY1iEGUC3Eox3kL3B6/W/OArLUAnBJFGsvUHB9FVaUg3iZS8qCZgpZGwrJ2WwM1taY8NBY/vmnMltJV7V+F1h4D1Fual2wGukUQdp3XrPoA5lCsdXwq/HVNC/Tbg66YUM/lB/1B5TYufjPTjOC21RAsPEmQtV+V8SOSYyUMZ+lt6YVTL2aD4H44aV8ByccrUIjxdfxMigLK4Y5s7D5oU0t7KTX3yFmKVjoPsdYhclNK9xNWbnujwp3gkUQCoFLyfEFirmC2gy3805pK3UzkcaNrKybQGkNbFpBxGOb2u8T7ZOl3/TcmVAhlJQ63Hq32E9z7IjlqSQ3ZOr4J/atnspYjp1lm+7OxjlPI+/MzcO95FVgu+WMtwDf2EKuL7g5G6q4pipOqtwWmTASKTcwx7vAGtIVIBJmSXzHQEjo5uPBZFzMDq799ZlKfm/Cr6GnpOfTF7ZoGsxd+dejJwIqjXdi528wSZGeQiRWgAHquCvKeSx90bwuVppfjGYoRZNgCoIIXG0I1TCi+kU64G8pZwaSZzf2e5Ja0j0qPTwk9AqxRRGlmHIBOwab5fj3SlVXXIBEzJzkZ0WHCq4olS7/STwy0/9TGfAupUOzRp7dadzLd+mQjacdIECszf2v+cTkkZoYrQF8+1Vw=
+X-Rspamd-Queue-Id: 9542A4000C
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797551452-792390
+X-HE-Meta: U2FsdGVkX18CkrtGapiCVj1t07C7NMDEmAGW326Ks0GpNPhp93SSGeq8/lv9yvoWOMrJ1ijA2MhiUqhMZS+62E+Q/fuhi5lqNSm8HUrHbHDVP8ggwH2nHJs+0xFS9Zk0L8Q6qQ+S3S/Pw+b+fXFSpUJ7Nv2r4CtsLaUPN/uA/g4GS4Y+YVbthRnVS1Wnjg/3IaWiqI/63z1gJ3tI5bRjp1tUNA3Ej2dDLkeSRqjfMnNXU+ns3rnWBURq90fb933H8mbc91a6PjLcXW60DvKSzvNI0srmr84ONtY9fWqf7kyMFwvXdLeM2t3QhTxIzmcqwVw8AcCezR+kraGJF2LJ8oGgpPBZoR/PrJd29MlWtjuq2W1MIMw/2s9PXNCouYjL3b7OCQ/EaGAE+4T7kXAGy9DgHt4Wc8CWf3Bc4UnyNyfquSNB83ne/A4FP056vWyRa/mVyMK2+gjbbdq/wv3NTIe3RMH8LgXCKOHjBieIJTcXm6TrynTyK2y4Mlpx6+yFsFHshpegIl3SQtoZDS3Ew5Khq9a2cuXS36WLq+R226LxNYWqbY7F2bkjOpysn9fikvioqvT8bPDR33gsQd4eNFwBR5TTxLXsyuGEyAv/rrv9332qCNLN0fpT46fLFKfayCxb5Iwjadu9bvxnWWs6TeBsQ+a78cer5NlEHx1FnW8TQ9EuzE/FI/kbvCgI89GvTSchFSolaT+HSZlNo8f6OLyIW3rYI8D9p1v9HA2s/rtdzvOZnNPKiY5XUplxyBRTG9TKzGCE2pjV7dGkG0GWf0ilaLdso59a/uwPmEz+W4/DbIUjglI09TPHpZx2NGDGT3NejB/SLOObf+6UR5nujToi3JXIAjaTQTLhRAClAG7Idn9Muu0PR7OrBknef4OpKRVY01//GFGTzk5sRjOkf4kdEzl+Y7+zx9bCi6wARccPjj9GjYApOoY/E+e5haSAt7rKGfA1wVkfiiRknaV
+ mvVpvyYN
+ B624tDZWTIeHPCwhXZ9crle9J+VfDaULg/qMxRj0JF9U+WluW8oyKO2RBnxdvBAIWIMSn6wtBJjetw1msVwDM5gBvqqLFyGiQgqhAJ7zZ7W0UmurFLMvo/qzxt3wUxJEm/C3XcQQ+65QeEdHslCwS7fHaMBCisYm9qJDBo1L2StYH727xoOexSFl288SptaFih2Xm1pKlO+dGjaldPl3LbLhZk0qjymqrwnnAZgDxtltxWKDTfriGNEVI/+O49X65wYOILvHhgoIN5TlwED0MLQGOoxsVmFSbi31Nbv80YzRth4aEiEZx0fwkCdm97dgJd4OMJ5DSI4JpcDVId4ky9DYkj4uuUUmrer7bV9JX2NBuoRX7bkiH3mRRjo8/6a2PagCKdJsZQG/Befpd6WblTinrSAejfWfwsg2zkdnhJbw7bHOPPG4cY6PC30JbHHvfRwx1h2e3KIUgeKHpudJYy8kGG29hCZajLoTNJ17T0UlGvKQpEEEHG+ASJDnbyq2zTa94fdr2ykGuj2eiwWLRVUX1ufR4iwDEdsYxOrCrkJhmnSJGOA33DOqX824YG+PFPfIRYrpANLzqPW4ywfZfo6xwiHsP33mFjV3d+Ap2iWj/Db93cu0OuN4/UlYtMY16hV4sFFfhFJyvdwlITXhjnickQd/rzxKG0ef9Q8GMxSNITVb+sFhVc9MQA68P9QoHlm6IDTJjZFjawUUNal4Oj8WQf3p54y95w8Hxp5y/v3nGO4Sf7hq++izlx0uPIqJZXYI25GFTp0ZW7aqC4f2YOsl0rqi1wuOQjqEnqX6r/McrYcPVxpDZJWywPkEHYn2O3BOtMBtd7W+he7dD/VVgbYA9jrFOsgsclILhN4YDzgcHSBhV0CbKokGfuAQw+2vKTdxX97erqUkq+fM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,142 +111,192 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] bpf: boot reactive OOM policy allows depth-cap OOM evasion via
-  nested cgroups
-- [Medium] bpf: BPF_LINK_UPDATE leaves boot pgscan_timer_map uref and
-  sampler running
-- [Medium] bpf: unconditional 1 Hz memcg tree walk and hrtimer wakeup
-  from boot
+- [High] bpf: depth >=3D 31 cgroups bypass oomd_select_victim_memcg() and
+  proactive OOM
+- [Medium] bpf: oomd_reactive_oom() returns 1 on proactive no-kill,
+  violating contract
+- [Medium] bpf: TOCTOU race on base_populated check in
+  oomd_reactive_oom()
+- [Medium] bpf: quadratic sibling rescans and DFS exhaustion under
+  oom_lock
 --
 
-commit 34d514ac97324bc5e94e1c9f140f9cb9a12cf29e
+commit ccdcdadc0557cb12e074cdf030f3a9ed76b22ce1
 Author: Ben Gardon <bgardon@google.com>
 
-bpf, preload, oomd: add bpf_preload_oomd_reactive boot loader
+bpf, preload, oomd: add proactive_min_priority to reactive policy
 
-This commit adds a built-in boot loader (CONFIG_BPF_PRELOAD_OOMD_REACTIVE)
-that loads and attaches the precompiled reactive BPF OOMd policy to the root
-cgroup during late_initcall_sync and starts its pgscan sampling timer.  It
-also enables the option in the BPF selftest config and adds a corresponding
-selftest subtest.
+This commit adds a configurable proactive_min_priority map applied when
+oc->bpf_declared is set, tracks skipped_min_priority in selection stats
+and decisions, and returns 1 on populated proactive OOMs that select no
+victim so out_of_memory() does not fall through to select_bad_process().
 
-> diff --git a/kernel/bpf/preload/bpf_preload_oomd_reactive.c b/kernel/bpf/=
-preload/bpf_preload_oomd_reactive.c
-> new file mode 100644
-> index 0000000000000..cf4bb3b0876ee
-> --- /dev/null
-> +++ b/kernel/bpf/preload/bpf_preload_oomd_reactive.c
+> diff --git a/kernel/bpf/preload/oomd/oomd_cgroup_selection.bpf.h b/kernel=
+/bpf/preload/oomd/oomd_cgroup_selection.bpf.h
+> index 0fa14611a1e49..bca365c606c28 100644
+> --- a/kernel/bpf/preload/oomd/oomd_cgroup_selection.bpf.h
+> +++ b/kernel/bpf/preload/oomd/oomd_cgroup_selection.bpf.h
 
 [ ... ]
 
-> +static int __init bpf_preload_oomd_reactive_init(void)
-> +{
-> +	struct oomd_reactive_bpf *skel;
-> +	struct bpf_prog *start_prog;
-> +	struct bpf_link *link =3D NULL;
-> +	int err;
-
-[ ... ]
-
-> +	/*
-> +	 * Keep usercnt >=3D 1 on pgscan_timer so the periodic pgscan sampler's
-> +	 * bpf_timer and bpf_wq stay active after the skeleton fds are closed.
-> +	 */
-> +	pgscan_timer_map =3D bpf_map_get_with_uref(skel->maps.pgscan_timer.map_=
-fd);
-> +	if (IS_ERR(pgscan_timer_map)) {
-> +		err =3D PTR_ERR(pgscan_timer_map);
-> +		pgscan_timer_map =3D NULL;
-> +		goto out_close;
-> +	}
-
-[Severity: Medium]
-When userspace replaces the boot policy via BPF_LINK_UPDATE or detaches it
-via BPF_LINK_DETACH, what drops this pgscan_timer_map uref?
-
-cgroup_struct_ops_link_update() only puts old_map, leaving
-pgscan_timer_map->usercnt >=3D 1.  Because array_map_free_internal_structs()
-only cancels bpf_timer and bpf_wq when usercnt reaches zero, the replaced
-policy's 1 Hz sampler keeps running and pinning its maps indefinitely.
-
-Even with commit "bpf, preload, oomd: support runtime disable via enabled
-parameter", writing 0 to enabled also detaches policy_link, so it cannot st=
-op
-the orphaned sampler without detaching the replacement policy.
-
-> +
-> +	/* bpftool generates it with target_fd =3D=3D 0 (root of cgroup ns) */
-> +	err =3D oomd_reactive_bpf__attach(skel);
-> +	if (err)
-> +		goto out_close;
+> @@ -438,26 +439,30 @@ oomd_select_victim_memcg(struct mem_cgroup *base_me=
+mcg,
+>  		}
+> =20
+>  		/* Terminal candidate (oom.group or leaf within depth cap): select if =
+eligible. */
+> -		if ((is_oom_group ||
+> -		     (!is_depth_cap && !best.has_child &&
+> -		      !(depth =3D=3D 0 && opts->skip_base))) &&
+> -		    cur_prio >=3D opts->min_priority) {
+> -			bool has_elig;
+> -
+> -			bpf_rcu_read_lock();
+> -			has_elig =3D oomd_mem_cgroup_has_eligible_task(cur);
+> -			bpf_rcu_read_unlock();
+> -
+> -			if (has_elig) {
+> +		if (is_oom_group ||
+> +		    (!is_depth_cap && !best.has_child &&
+> +		     !(depth =3D=3D 0 && opts->skip_base))) {
 
 [Severity: High]
-Does attaching oomd_reactive_oom() to the root cgroup at boot let an
-unprivileged user in a delegated cgroup2 subtree evade OOM termination by
-nesting 31 or more cgroups?
+Can an unprivileged user in a delegated cgroup v2 subtree bypass proactive
+OOM enforcement by nesting child cgroups 31 levels deep?
 
-cgroup.max.depth defaults to INT_MAX.  In oomd_select_victim_memcg(), once
-the walk reaches depth 31 (OOMD_MAX_DFS_DEPTH - 1) on a cgroup with
-memory.oom.group=3D0, is_depth_cap prevents both descending further and
-selecting that cgroup as a terminal candidate:
+At depth 31 (OOMD_MAX_DFS_DEPTH - 1) with memory.oom.group unset,
+is_depth_cap is true and is_oom_group is false, so oomd_select_victim_memcg=
+()
+skips both child traversal and terminal candidate selection.  Because cgroup
+v2 leaves max_depth at INT_MAX by default, workloads placed at depth >=3D 31
+become invisible to selection.
 
-kernel/bpf/preload/oomd/oomd_cgroup_selection.bpf.h:oomd_select_victim_memc=
-g() {
-	...
-		if (!is_oom_group && !is_depth_cap)
-			oomd_select_best_child(cur, cur_prio, gen, st, opts,
-					       stats, &best);
-	...
-		if ((is_oom_group ||
-		     (!is_depth_cap && !best.has_child &&
-		      !(depth =3D=3D 0 && opts->skip_base))) &&
-		    cur_prio >=3D opts->min_priority) {
-	...
-}
+With oomd_reactive_oom() now forcing ret =3D 1 on any populated proactive O=
+OM
+that kills nothing, out_of_memory() no longer falls back to
+select_bad_process().  That lets deeply nested unprivileged workloads evade
+proactive OOM completely and redirects kills onto sibling cgroups at
+shallower depth.  Treating a depth-capped cgroup as a selectable terminal
+unit (or not suppressing fallback on depth truncation) would close this
+bypass.
 
-The walk then marks the depth-31 cgroup visited and backtracks to root
-because oomd_select_best_child() sets best->has_child before checking
-visited_map.  From root, it SIGKILLs an unrelated sibling cgroup belonging =
-to
-another user or service and returns 1, bypassing select_bad_process().
+> +			if (cur_prio < opts->min_priority) {
+>  				if (stats)
+> -					stats->scanned_candidates++;
+> -				if (out_cgid)
+> -					*out_cgid =3D cur_cgid;
+> -				chosen =3D cur;
+> -				break;
+> +					stats->skipped_min_priority++;
+> +			} else {
 
-Should a depth-capped subtree be treated as a selectable candidate, or retu=
-rn
-0 to fall back to the kernel OOM killer?
+[Severity: Medium]
+Can many leaf or memory.oom.group siblings below opts->min_priority cause
+quadratic rescans under oom_lock and exhaust OOMD_MAX_DFS_STEPS?
+
+oomd_select_best_child() only filters OOMD_PRIORITY_OMIT, so terminal
+children with cprio < opts->min_priority are still evaluated (xattr lookups,
+usage, page state, and pgscan spinlock), selected, and descended into before
+being rejected here.  Backtracking then rescans all siblings on the parent,
+producing O(min(N, 255) * N) sibling evaluations while bpf_out_of_memory()
+holds the global oom_lock.
+
+With 256 or more such siblings, the 512-step OOMD_MAX_DFS_STEPS budget is
+exhausted before reaching eligible descendants in lower-usage sibling
+subtrees.  configured_proactive_min_priority() also leaves values above
+OOMD_PRIORITY_MAX (1000) unclamped, so an impossible threshold still runs a
+full rstat flush and DFS walk.  Pruning terminal children below
+opts->min_priority in oomd_select_best_child() and short-circuiting when
+min_priority > OOMD_PRIORITY_MAX would avoid both.
+
+> diff --git a/kernel/bpf/preload/oomd/oomd_reactive.bpf.c b/kernel/bpf/pre=
+load/oomd/oomd_reactive.bpf.c
+> index 8d95a05284bab..281f16d8ae011 100644
+> --- a/kernel/bpf/preload/oomd/oomd_reactive.bpf.c
+> +++ b/kernel/bpf/preload/oomd/oomd_reactive.bpf.c
 
 [ ... ]
 
-> +	start_prog =3D bpf_prog_get_type(skel->progs.start.prog_fd,
-> +				       BPF_PROG_TYPE_SYSCALL);
-> +	if (IS_ERR(start_prog)) {
-> +		err =3D PTR_ERR(start_prog);
-> +		goto out_close;
-> +	}
-> +	err =3D oomd_preload_run_syscall_prog(start_prog);
-> +	bpf_prog_put(start_prog);
+> @@ -169,19 +196,25 @@ int BPF_PROG(oomd_reactive_oom, struct oom_control =
+*oc,
+> =20
+>  	/* Back off without overwriting decision while a prior target exits */
+>  	bpf_rcu_read_lock();
+> -	if (oomd_mem_cgroup_has_oom_target(base_memcg)) {
+> +	base_cgrp =3D BPF_CORE_READ(base_memcg, css.cgroup);
+> +	base_populated =3D base_cgrp && oomd_cgroup_populated(base_cgrp);
+> +	if (base_populated && oomd_mem_cgroup_has_oom_target(base_memcg)) {
+>  		bpf_rcu_read_unlock();
+>  		ret =3D 1;
+>  		goto out_put_base;
+>  	}
+>  	bpf_rcu_read_unlock();
+> =20
+> +	if (!base_populated)
+> +		goto out_record;
 
 [Severity: Medium]
-Can starting the 1 Hz pgscan sampler unconditionally at boot cause continuo=
-us
-overhead on large hosts and prevent deep idle on tickless systems?
+Can a concurrent task migration into base_cgrp race with this base_populated
+check and let select_bad_process() kill a protected task?
 
-start_prog arms a non-deferrable CLOCK_MONOTONIC hrtimer
-(HRTIMER_MODE_REL_SOFT) whose system_wq callback runs
-oomd_pgscan_sample_tree() on root_memcg every second even with no memory
-pressure.
+CPU0                                CPU1
+bpf_out_of_memory()
+  mutex_lock(&oom_lock)
+  out_of_memory() -> bpf_handle_oom()
+    oomd_reactive_oom()
+      base_populated =3D false
+      return 0
+                                    cgroup_migrate_execute()
+                                      spin_lock_irq(&css_set_lock)
+                                      css_set_move_task(...)
+  select_bad_process(oc)            <-- kills protected task
 
-Each tick calls bpf_mem_cgroup_flush_stats() (twice the 2-second cadence of
-deferrable stats_flush_dwork in mm/memcontrol.c) and walks all populated
-cgroups with css refcounts, cgroup local storage allocations, and per-cgroup
-spinlocks.
+cgroup_migrate_execute() serializes task attachment with css_set_lock rather
+than oom_lock.  If a proactive OOM fires on a transiently empty cgroup with
+residual charged memory while a task attaches to base_cgrp or a descendant,
+returning 0 here bypasses the proactive fallback guard and lets
+select_bad_process() kill a task protected by user.oomd_omit,
+user.oomd_avoid, or proactive_min_priority.
 
-On hosts with thousands of cgroups this adds steady O(N) kworker work and
-global rstat_lock contention, while on NO_HZ_IDLE systems the non-deferrable
-timer wakes idle CPUs every second.
+[ ... ]
+
+> @@ -191,6 +224,16 @@ int BPF_PROG(oomd_reactive_oom, struct oom_control *=
+oc,
+>  					   &local.terminate_ret, NULL);
+>  		bpf_put_mem_cgroup(chosen);
+>  	}
+> +	if (!ret && is_proactive) {
+> +		/*
+> +		 * Never fall through to select_bad_process() on a populated
+> +		 * proactive OOM: kernel fallback ignores oomd xattrs and
+> +		 * proactive_min_priority.
+> +		 */
+> +		ret =3D 1;
+> +	}
+
+[Severity: Medium]
+Does unconditionally setting ret =3D 1 here violate the return contract of
+struct bpf_oom_ops and bpf_out_of_memory()?
+
+include/linux/bpf_oom.h documents a positive return from
+handle_out_of_memory as indicating that memory was freed/expanded or an
+already-exiting victim is in progress, and bpf_out_of_memory() documents
+returning 1 only when forward progress was made.  Returning 1 when no task
+was terminated makes bpf_out_of_memory() report false forward progress to
+callers and breaks out of bpf_handle_oom(), shadowing any later root
+post-order bpf_oom_ops handler.
+
+Because this triggers for every !ret && is_proactive case, it also fires
+when all tasks are ineligible, when bpf_oom_kill_process() fails on every
+task, or on a global proactive OOM with tasks only in the root cgroup
+(skip_base).  Using a dedicated no-fallback mechanism (such as a flag on
+bpf_out_of_memory() or a distinct veto return in bpf_handle_oom() that skips
+select_bad_process() while returning 0 from out_of_memory()) would preserve
+the kfunc contract and handler chaining.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797549893.gi=
-t.bgardon@google.com?part=3D15
+t.bgardon@google.com?part=3D20
 
