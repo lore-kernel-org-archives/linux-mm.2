@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B4D66606A32E
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 22:18:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 968FD606A323
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 22:18:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lLGLKBZk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQCCznk+
 Received: by kanga.kvack.org (Postfix)
-	id 9A1146B05D9; Thu, 17 Dec 2026 17:18:40 -0500 (EST)
+	id 46F5E6B05DD; Thu, 17 Dec 2026 17:18:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9774A6B05DD; Thu, 17 Dec 2026 17:18:40 -0500 (EST)
+	id 447616B05E8; Thu, 17 Dec 2026 17:18:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8B40D6B05E8; Thu, 17 Dec 2026 17:18:40 -0500 (EST)
+	id 384596B05EB; Thu, 17 Dec 2026 17:18:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 5CABB6B05D9
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:18:40 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id D96BE4046A
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id DE1206B05DD
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:18:41 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 36E3D804C9
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 22:18:41 +0000 (UTC)
+X-FDA: 85554890442.26.7D2CF65
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 7667410000C
 	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 22:18:39 +0000 (UTC)
-X-FDA: 85554890358.17.2B62DBE
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 313D5A0017
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 22:18:38 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lLGLKBZk;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RQCCznk+;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797545918;
-	b=qtEY1B/5S/JbIW4b5eZkUjtmUYKMdtpAOKJZHaKiu6nqteSONV42P4NmZLJkPNL7PB4ilx
-	Ux59JwrkB4Wh2lQSaVr9Kon8yz9xj4Gueb9IqJ4BtwSLfRy7V1bK1i7oookz0JOEFxZwkQ
-	uaRcpf33gtkkwTfVI7WwMM4a0Qk2W8U=
+	t=1797545919;
+	b=aR5uvCzwpgzdRMmQW+18lVkr2DBX1otKPoqVh/yPYo9yaE1+UJ8lbJdIRVbFxzJ/BSyRt0
+	6y0AzJQzx/er+75s9xxahME3PPcQkzGMWc975bZR1UM76+FprLp7l0KJJSVkGSgMDwZago
+	sC10dO9SfTG8hc0JsyQNxJyB9gYYRFM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797545918;
+	s=arc-20220608; t=1797545919;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=2RQkEUByZqUD5FB8nfEj2pYTqCI6GvKMQ1Cva4BZHE8=;
-	b=tCE8VPjo5/8zPkzDCXjsoYdpE7OAzL5kxbbem2MELF4RUv3MohNr7LUfpQhiYtCYI7kcf6
-	swedj4ofnYEiZnTtw82/p0wL176HIK6XMTjZQWBSS/cF8PVBPqKHTdMULQzUP0zSXrPQ5I
-	Wd4Y2696rDtbAwoucxKP5mYhJoMua0E=
+	bh=oT+/hfzykaRRg00I0hiJCXP3oK+unIve6PPXgrmAoeQ=;
+	b=a9I2CUnX0zW75NtpaOh7VSiIhBMqqGLOtQIzynCDipvGRDYYzBbd5XwgYVEB7v8BrWmGna
+	l5V1ov2jQP33jFbYpvVG4Gh8dubcU5s255MXbDmzclVHzwG3rcJESABKbg051FcsUILrfk
+	O1/wLCpzU9KvPZ3vZrgEz7PjJvU8CbU=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lLGLKBZk;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RQCCznk+;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2440F60CFB;
+	by sea.source.kernel.org (Postfix) with ESMTP id 52548405D2;
+	Thu, 17 Dec 2026 22:18:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FEE81F000D9;
 	Thu, 17 Dec 2026 22:18:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE5641F000D9;
-	Thu, 17 Dec 2026 22:18:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797545916;
-	bh=2RQkEUByZqUD5FB8nfEj2pYTqCI6GvKMQ1Cva4BZHE8=;
+	s=k20260515; t=1797545918;
+	bh=oT+/hfzykaRRg00I0hiJCXP3oK+unIve6PPXgrmAoeQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lLGLKBZktpt/ZeMnNAoG+ancaDUjHUo9zoCAm7fYVU/Tki8W+hrPIz/tFCswWlXru
-	 IPMDdaVN1W3wgeSkMT7pSo0goD96onUAgdPKr8WbHShOmdx77qpACMt9B8FvTHqTj+
-	 9EE+vmwxCbVrVj75dCcZZ3ItGXsgv0qa/uY2QqBvpvs4aWDc42jY+G5JXO7BfeWurv
-	 wjFMDmSrDFon7KmAzI7dPCZt0z/eDwE/AhN7orC1WQnAXziKu1aJ56H32Rh/bnAujF
-	 lXNRSp+xVICtslqQUzFZURo5W9f9YpzKUh64HNnXi96+41CZdDfvy6oUGr4GffI5Yi
-	 qn3rF+ZkAcl4g==
-Message-ID: <sashiko-outbox-276318@kernel.org>
+	b=RQCCznk++N7cEXNUGzZF9LILf7Kea7UA+9mAqqxYsoqHNg5QLO+teVXc7SqAVYEQX
+	 Hjo/BnoBD5+QpizXsT9IIKTLfyS0RKbFKv4AwqvfxHsfjYoD00KmUWDD8xLAEhi2eJ
+	 zV8mWjtLJ7SikPclSFPUvoVfKrNUp3jNfyTnw+Z7de+pvDSLhCxyTWe+BIHGCmTJjt
+	 J4EdjkkjGwD6P+kVMBX7VfFOscuSSW9FIuHkmgSG6gXIb984EE5DFTh4KqkKjswsmU
+	 0FCF9EPC4aTODMZvh4a4cmxWr1QQR6gAajpb5YEDij++utNT53EmR8AsMytSLCjprr
+	 D3qQqsm20LzZg==
+Message-ID: <sashiko-outbox-276319@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] mm/mglru: actually full walk on memcg_full_walk
+Subject: Re: [PATCH 2/2] mm/mglru: fix memory.low under MGLRU
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chris Down" <chris@chrisdown.name>, "Andrew Morton" <akpm@linux-foundation.org>,
  =?utf-8?b?RGF2aWQgSGlsZGVuYnJhbmQgKEFybSk=?= <david@kernel.org>, "Kairui
@@ -76,26 +76,26 @@ Cc: =?utf-8?b?TGlhbSBSLiBIb3dsZXR0IChHb29nbGUp?= <liam@infradead.org>,
  Wang" <baolin.wang@linux.alibaba.com>, "Michal Hocko" <mhocko@kernel.org>, linux-mm@kvack.org, "David
  Stevens" <stevensd@google.com>, "Ridong Chen" <ridong.chen@linux.dev>, "Thomas
  Andersson" <thomas.andersson@gmail.com>, "Yuanchu Xie" <yuanchu@google.com>, kernel-team@meta.com
-In-Reply-To: <aecb4711f69942b318211b87becbd12accf42f87.1797540904.git.chris@chrisdown.name>
+In-Reply-To: <325c292375541c019afee13668cac90529c5cc1c.1797540904.git.chris@chrisdown.name>
 References: <cover.1797540904.git.chris@chrisdown.name>
- <aecb4711f69942b318211b87becbd12accf42f87.1797540904.git.chris@chrisdown.name>
+ <325c292375541c019afee13668cac90529c5cc1c.1797540904.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 22:18:35 +0000
+Date: Thu, 17 Dec 2026 22:18:36 +0000
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 313D5A0017
-X-Rspamd-Server: rspam03
-X-Stat-Signature: xoruqdknpn9qi95spp1s1rh8spp7ajjg
+X-Rspamd-Queue-Id: 7667410000C
+X-Stat-Signature: j9y33udyhs8e9xi19exbmw6r1hggebuk
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797545918-863316
-X-HE-Meta: U2FsdGVkX193bQuwSI4o7VOgEPYuBw49VGPmJlYDtT6BqCuQEU721Jcr3VnMGr/rNREBwlAR6fsuDbmc2N5mrXD2/NcS7h2/jufghbjgmgV8rJk8DSQyhq3rS+gDnxudnhDWbIeX/zz9UOgNQxiztsD+1tOZpVXhWzSjun/BfcDtALozfkAASxyPoCbk2Eo4+c45lqCGj7o7alOa4pr0me1ibztCWZgO3wTmrTNl0SByg7kVfYyCL9+TfTd0UQioU0Xv8I6Lij2gnxKB7YbJqLeNrNC5Q12s0AZmGCsRdKq3Iw3KdvB9uDlL5wUxKDCcp2H4FYpSZUS8JvurzCVdyXderURRgd2CX3wBo28iwRRJVODhFokN8wnG+EMkNR6Qzr0jgMXeLDimStWeBrhqdWSppXSFpO0phwn6XLUWSJFp2NKus0VULTntv/5f/5+qOOnkcYWYzS7HOxgC4KlgrGzj2zsqsUxUUQnDI9/OsTlpivlxDnm/Zh3C9rX05PgH10WIx0J4I0Hn7sQhzQrybTjiiocRnb8gXszF+8KWPYmka02b3hydViTW3SrryBZohTVRK+thZnpYot0i3J3iyTlwTyA5dBWWC/jbiDBC3urSk7kP9KyXrWsuDBuCz5I9uTvCZpz9kkGw3OO74+Qn045z0V7LM3joKinzcLrR30dvRicJsPulbnH1g2c7JDZUzIGqSSYMOduzv3GycYTENpyZaLfU2SlAYVVEd/bReG7L1eEjc0Iqbz9eFcqF1kcNOkDlVreU9UQ2KZrO8KKc4TQLXyWbHE3KfAPZcRJ44l2l/xeI/xZ7EV0mv5tKUBo4MnWPNa3sXjH2hZktJHI67WNVjJdjby7Yk43uzEpI/hSOJ1eCLb9U5C6Nmo8El/eLuSbgp7xh29EFfIX46ABD9xmaPxZYp/BWbwrvr1sXYkL2piZUiBX+NBGpIPy/i2/mESRpeThSRjHp+DhsmTL
- N+sGc7hg
- rh3dhBbthIuxhN0c1AG8ChIhhjoVNmN/a/3bmRJ07yuKIRv0z8lAxgUx/goajRrdu2ZxM0H/0YPG52gikC7Ih88xW5sNEFK93Zli0c/cAeZfKuIpsyedly3I64Yy2C3bU7B53Grl2pKsddenELzfOvKEJBYuoYO/d0OoCMhAnIv3bvteUXC/l22aC/M03PD5sITPyJ/4rVi9rrWt3bovjcSdVWQpKWWNzepUxRVNGf0B0InNOzb+r/ZNlDFCWholW5LrSLNdQgnAXez+0LCdGMsNepq+go3htP9si4IB1NeZaG3AIWBSgh6d7kbdockYdsQQjxUHh36v+eZXd3D6NPuxdn1RG1IedTU32/W2ngZ8sP5bX0fy8u700HlM9XMrtx4kJ2LSvTaybuoF4mo76cL6WlA8yW+eXQtg6oUknoqsibiVdmCyegd7+i4a/dAol0jXYs+0BZpoR2LoxfnlFgd7FfsxY7kUiFjAZSM/dyuv4Kv2I2qwvicltbBhRS0KDGEmmxHWK/w4Zwa0Xa3dmmHx4OiXmMSxxAzw5pMnPVyPEw4CHsAluNcc9WARvdDUcrAnJn6B6Wfq0D0MwV7s3iEiwovQIleJPOiB11uiIN9NVjrHGeJmkwW1WD/O0l99s7tOhrB0KU0ZE4+Z80C+s2xTP8I8ksXubAbjLrPaFm//uGOxIXvVjnHkkP3xZZZECH2ocBOdB5+Dve2tFaqNVmfhWj0SM7qGix4OVQ1bZGTS04edaCXNu5uEhTiGhvUvas3q81MbofB0AW0kLkjjqScX8vG1jdvlg5JQpENwDunwownP7ajLVVjRL624JR6SUONBJV9Wl5a+nNUJ+MDTgf0aK45sFuZdpyZsLgEPi8X5piI4XyloNizO0u4tmxvf4DALPptczx+OgWBNKD+0rJnBu/BtO+nrYqwc3Hmmedk5e2OfQ6uS6Wmio0ayTVPY0/f2T
+X-HE-Tag: 1797545919-10101
+X-HE-Meta: U2FsdGVkX1/X6y5382Bi/oXerlgwq2JA+spmOI6TiNyl+MzC1T/SatPXPYxvYO6dP5xJ18+CakRVFY7qFaNVPUL9LoI5JaH1gG/to39+WVszmbqW0wH+/8W5WrSAI6FRY4Y3jP2PeqstnLGq6qW6u6VuKmD6D94rGNDb1boG12y71ciJYH0NVL3kW8lILERZWuMU0eyqgY/vknt6pkvwlmKSruE8Qpk+sCb3akHOgMF8o34xMs2JzQYds/L6hnsx3kw1QwEVGlGGGlt32S3kUpWbOFDztwygvrpvjHAWLq7peVe7WygVjDvYhuPaSlaodKQcnx9UexL6V7YCXAvTsiCv0BhEP0elCZNGewFp7sbBZA7anOQp7N+vo9PvPf8B5oniLAdovPI1HMj1o2Q6OclCv+4IrjVJgaWE3iRn2yg1otux/BpXoRX7uIoqvmVlMOgU9j20sy5kFQfsNtwo2HLRAGUftjQmrM8Pn5G3/wvYJFM6HUXzYQqN/T/p+9/NSMSwoPh0sLLmbvMzFujaMKsugjfS4xfO+ulCoim0x//1kbfdch8m/JS3PVhgw/a2IwZxpuFnNpntR06m3KiUSbSWx5spj7erCNAMqBBEFhgiV2qNkdzCANvD6/KvP/P8qvpFvjRqk17awMYR01LMDLSW1HhvOvbA3fmmJrvtCVAm9FL2BaEmhJuPWsZoiFF3CvHHUd8C2XU4g44W182WiIeAHFUHiaPkj5NcCIXdOgLarZ5SY3pX9hKgjduL3c6u+iDd+WzTzq1CydRHdkYHfIm3BFGX1kEvEsg/HVgVmO+xliuDzjOwva9bsGIVZD3rH6hQFKKS0uDjQ2rozkRUzJ5qwYXE/mDk0PU1RsfIGemPin5Jxn56TxsaMmX6Tvk94s2dOYFpSQ1CQIqkUpKN3lL9yQJYiw4CIqFvTeIA9IBGRaQnl2UNTTaZH+E3SjKdSQRu+oVxFYW361D7wQy
+ TW7W3rHX
+ mPDe24/PdTSRoWs8s/Be0HzTh6KGI/gvgDkhKlIduytPzDEtSp/b059dGmqgOYWfMIBHhxTqzgrI/Y84cmFYyzHZVzLT6fG+UR3Ihl7ojEX5rEUyed+ASvlmKMxI9i4Zz9K6ECE8IEJAk2lq4pRNs7tqvYXc06Wzhmrf7SAbQ7xcw+zWew+BHdkAFeR2KSXOYuwUHRp1m0CVmEbpY8b4aGXD4iPfNRk8PoIQrTMlTexoNk7GsjvHmFxsIN4/B7qiPjzbY77x3fs8u9H3Xn/lQDQlFHpCz/h5Eo1EHqqZd4mzQ317UffIszy/ImWklgzMnCtjgIpSNw4kvGwtAtDl+W3JgAUG2llqqISifh0Q8W/iUAr1s6j7vDXwVh48ING5+H7HS7qYS1QvIzVFvoWWM3aR5TZ+Pw0hmIgm23JWIWjPP04qD7D+r5gYI2Df766fJ6P9qVHK5f0l946tuhDbYmBG/yVa/pY5okys0138GkznhiU6VJj66U3fYO7g9J0ZjnNHeZvfpMMY0OPPQVlHyEFRq9eFBu2Iaonr5A+PuXMkDgZxl7UfGc3x3uivnMiGGR1hNNPSzzjsXP6zKYdOyW7HdgceK4Ucyk6aA1DrZjwX99rsMKTsHJCwnjtPkPsmsS07H3mlnDA2ErODk9cUgEbXeJn7ajNqRR8lwr7xw43fiK4xOQpTOjB58o1jg7MZtbNlqukZdL/RWOSUbrRK497f84eC2KGbnBQ9V1Z/2N07PNgoULCdjf3stXADHXggqSDkAd7SUDRweb7B3MNb0dOPVNenRMEEwiLYiR4mNkshGRX1ZPGONMD0os10lyQ5CYkCnBeA9kG1zcmCa3iCGeeIrMLoBjTVZz3KAR28ASylVg+C9UIQzpSCTFtLaUKd6Dg1bCc4KIO8Fn2c=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,87 +104,74 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] mm/mglru: shrink_all() omits should_abort_scan() and
-  mem_cgroup_iter_break()
-- [Medium] mm: shrink_all() omits RCU-tasks quiescent states via
-  cond_resched()
-- [Medium] mm: shrink_all() triggers O(N*D) ancestor protection writes
-  via shrink_one()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm: memcg_lru.lock contention and wasted sweeps in
+  shrink_one() below low
 --
 
-commit a93b6d29e3d0e5b5ea6ae742b458d606e589b43f
+commit 66abf047ec944c3b90d23ffbb58841f397785a74
 Author: Chris Down <chris@chrisdown.name>
 
-mm/mglru: actually full walk on memcg_full_walk
+mm/mglru: fix memory.low under MGLRU
 
-This commit adds shrink_all() to walk all memcgs via mem_cgroup_iter() and
-calls it from lru_gen_shrink_node() when sc->memcg_full_walk is set.
+This commit changes shrink_one() to skip memcgs below memory.low when
+sc->memcg_low_reclaim is not set, recording sc->memcg_low_skipped and
+returning MEMCG_LRU_YOUNG instead of reclaiming on the second visit.
 
 > diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index ca2b39ccb1f35..5bf826741bde8 100644
+> index 5bf826741bde8..3804cbd37b0e8 100644
 > --- a/mm/vmscan.c
 > +++ b/mm/vmscan.c
-> @@ -5698,6 +5698,18 @@ static void shrink_many(struct pglist_data *pgdat,=
- struct scan_control *sc)
->  		goto restart;
->  }
+> @@ -5590,8 +5590,10 @@ static int shrink_one(struct lruvec *lruvec, struc=
+t scan_control *sc)
 > =20
-> +static void shrink_all(struct pglist_data *pgdat, struct scan_control *s=
-c)
-> +{
-> +	struct mem_cgroup *memcg;
-> +
-> +	memcg =3D mem_cgroup_iter(NULL, NULL, NULL);
-> +	do {
-> +		cond_resched();
+>  	if (mem_cgroup_below_low(NULL, memcg)) {
+>  		/* see the comment on MEMCG_NR_GENS */
+> -		if (READ_ONCE(lruvec->lrugen.seg) !=3D MEMCG_LRU_TAIL)
+> -			return MEMCG_LRU_TAIL;
+> +		if (!sc->memcg_low_reclaim) {
+> +			sc->memcg_low_skipped =3D 1;
+> +			return MEMCG_LRU_YOUNG;
+> +		}
+> =20
+>  		memcg_memory_event(memcg, MEMCG_LOW);
+>  	}
 
 [Severity: Medium]
-Should this be cond_resched_tasks_rcu_qs() to match shrink_many()?
+Can returning MEMCG_LRU_YOUNG here cause severe contention on
+pgdat->memcg_lru.lock and wasted reclaim sweeps when all reclaimable
+cgroups on a node are below memory.low?
 
-On CONFIG_PREEMPTION kernels, cond_resched() is a no-op and does not report
-an RCU-tasks quiescent state.  Walking a large cgroup hierarchy full of emp=
-ty
-or protected memcgs where shrink_one() returns without sleeping can stall
-synchronize_rcu_tasks() callers and trigger rcu_tasks stall warnings.
+In that regime, balance_pgdat() never sets sc->memcg_low_reclaim, so
+kswapd hits MAX_RECLAIM_RETRIES and becomes hopeless, shifting steady-state
+reclaim to concurrent direct reclaimers in do_try_to_free_pages().
 
-> +
-> +		shrink_one(mem_cgroup_lruvec(memcg, pgdat), sc);
+Because try_to_free_pages() sets nr_to_reclaim to SWAP_CLUSTER_MAX (32),
+which is below MIN_LRU_BATCH (64 on 64-bit), set_initial_priority() leaves
+sc->priority at DEF_PRIORITY (12).  Direct reclaim then runs 13 priority
+sweeps in shrink_many() before falling back to shrink_all().
 
-[Severity: Medium]
-Can calling shrink_one() directly here cause O(N * D) protection
-recalculations and ancestor cacheline contention?
+On every protected memcg, shrink_many() calls lru_gen_rotate_memcg(),
+which takes pgdat->memcg_lru.lock with interrupts disabled even if the
+memcg is already young.  Once the old generation empties, memcg_lru.seq
+advances and the next priority sweep rotates every memcg again.
 
-Because shrink_all() runs in direct reclaim (!current_is_kswapd()),
-shrink_one() calls mem_cgroup_calculate_protection_path() on every visited
-memcg even though mem_cgroup_iter() already walks the hierarchy top-down.
-Each call rewrites emin and elow on every ancestor page_counter, bouncing
-the cacheline shared with min_usage, low_usage, and watermarks against
-concurrent page charges.
+Rotating memcgs across generations also changes the hlist_nulls sentinel
+for concurrent reclaimers paused on those memcgs, causing them to see
+gen !=3D get_nulls_value(pos) and jump to restart to rescan the bin.
 
-Computing protection once per memcg with mem_cgroup_calculate_protection()
-during the top-down walk, as shrink_node_memcgs() does, would avoid the
-redundant ancestor walks and writes.
+do_try_to_free_pages() then sets sc->memcg_full_walk and runs 13 more
+full-tree sweeps in shrink_all() at DEF_PRIORITY, calling
+mem_cgroup_calculate_protection_path() on every memcg and dirtying shared
+ancestor page_counter cachelines before Pass 3 sets sc->memcg_low_reclaim.
 
-> +	} while ((memcg =3D mem_cgroup_iter(NULL, memcg, NULL)));
-> +}
-
-[Severity: Medium]
-Does this loop need to check should_abort_scan(lruvec, sc) and stop early?
-
-Unlike shrink_many(), shrink_all() visits every remaining memcg even after
-sc->nr_reclaimed satisfies the reclaim target or a signal arrives during
-root proactive reclaim.  Because try_to_shrink_lruvec() evicts a batch
-before checking should_abort_scan() and shrink_one() calls shrink_slab()
-unconditionally, this over-reclaims across the rest of the hierarchy and
-delays signal handling on root memory.reclaim.
-
-Breaking out on should_abort_scan(lruvec, sc) with
-mem_cgroup_iter_break(NULL, memcg) would stop the walk and drop the
-iterator's css reference.
+Unlike classic LRU, where shrink_node_memcgs() skips protected memcgs
+locklessly, allocating CPUs on multi-core hosts with many cgroups will
+serialize on pgdat->memcg_lru.lock across 26 wasted priority sweeps on
+every 32-page direct reclaim stall before reclaiming any memory.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797540904.gi=
-t.chris@chrisdown.name?part=3D1
+t.chris@chrisdown.name?part=3D2
 
