@@ -1,96 +1,159 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C0732606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 05:10:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED615606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 05:10:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mvJSqLnG
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=lkwjT4GX
 Received: by kanga.kvack.org (Postfix)
-	id B931F6B05B5; Thu, 17 Dec 2026 00:10:08 -0500 (EST)
+	id B6CB36B00EF; Thu, 17 Dec 2026 00:10:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B69E56B05B6; Thu, 17 Dec 2026 00:10:08 -0500 (EST)
+	id B446C6B05B1; Thu, 17 Dec 2026 00:10:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A80646B05B7; Thu, 17 Dec 2026 00:10:08 -0500 (EST)
+	id A5A946B05B6; Thu, 17 Dec 2026 00:10:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 803106B05B5
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 00:10:08 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 0C450801F4
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:10:08 +0000 (UTC)
-X-FDA: 85552298496.28.EBEF271
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 7CC05C0017
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:10:06 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mvJSqLnG;
-	spf=pass (imf28.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 7B3126B00EF
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 00:10:55 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 0D0851C2708
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:10:55 +0000 (UTC)
+X-FDA: 85552300470.10.BA8591B
+Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 24A4F18000E
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:10:52 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=lkwjT4GX;
+	spf=pass (imf06.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.170 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797484206;
-	b=mTGvu9RRr3IxTE6hHOon0E9iMpoI6GeTUWw0E1MTmlzH2It4hCHtAa1goP0bFN1ZA/+r3o
-	H5cov4QMcTu4r+lE64AMIVSVpSYLJ7ktOfVRa4lp0whZ8YtYIXCh30LgSeUkBWF9Bj21pm
-	TSmAwwpnKKJB7i+IHxBNFfs0Ilr/ufs=
+	t=1797484253;
+	b=C41f+yfcvVbFLwlUXPsDEhySda7Zdq3Tp4zXBcbCWFh8KR7PfUo8JEUeal9lfpheqHjT2g
+	hP9b/KJsmLLJTM40s6r/nZqXxFZJdLBfOn7OmrOWZaLlA2KFZ5SdsajLQqrf+fD0qkjLNI
+	fJCyBx/RyferrtFAV8A/fVraF/YesEM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797484206;
+	s=arc-20220608; t=1797484253;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=kNLTQV1+BrAn6KBzoSH35G87/M/WtMYOhhnC/aRFEpA=;
-	b=KxDskFXfvjZa8pKFxYDbYdsddYFrjhfM3bjq85ndtEuw0+KldqQ1FioFN9AEFoID/Fj8J3
-	XAuJnIy4Mg3Lwe3/cxc5Q2VjAsGW2uRHQh8OdoQ3EdeqTJzgoLv6bwy5/UqPTJZ08pbIqE
-	x+lNiB9P7lRns6QLeXhkuTZl1jMjElk=
+	bh=xIUlQ2UOE1XsMLhtm1GHQjMEWfBsIe4RaCJioinGJTw=;
+	b=uq2+xKhuWipxFOpne+aCfHq0bMVnxGa97sQG9h0p4X8u9S5s56PdkGvR4a0ysGezp/Dy2B
+	reIMZ6AL2KhMHS2ZAAB1cSmqgVhowL6a+y+VwpzO9baMxJauIN02tzbBV/yIPCNnHUVcO9
+	/ckGn51UgCJ3O9yI74pCvanLIRwHKSE=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mvJSqLnG;
-	spf=pass (imf28.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0141461B2A;
-	Thu, 17 Dec 2026 05:10:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 680431F00936;
-	Thu, 17 Dec 2026 05:10:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797484205;
-	bh=kNLTQV1+BrAn6KBzoSH35G87/M/WtMYOhhnC/aRFEpA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mvJSqLnGuduMqYhPelCdMETaNbjofEQsMXSDDwb1kIY8YEU5qjpDo2ByeYcjWUime
-	 mDCrUdj9eUDsNF/ZWayBbRUG+aTc2GcMhJMIDph6HLXtMGT5KlequNonBkEefXt+3d
-	 frmE26/ccaA/iUHKP7j0trn0Qw2+9HhL2lehE/4vc/0NU1X7MIV5SUanf+bX0Q+oxB
-	 QPvmYYWJf3dGksx7v0oagBD3cAFUGmBYNQEyDVgQ+qfDvw+kTkYz8pZPKwuFay+54p
-	 S1cftgU0PbRbD5vvoRpq9gph+ylj3wxZm81FSgW0LYmPC+1BIQVsoaDjWI4Y3CO9u6
-	 Ms98lUSeKDCWQ==
-From: SJ Park <sj@kernel.org>
-To: samera liu <liusamera@gmail.com>
-Cc: SJ Park <sj@kernel.org>,
-	david@kernel.org,
-	peterz@infradead.org,
-	mgorman@suse.de,
-	ying.huang@linux.alibaba.com,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	damon@lists.linux.dev
-Subject: Re: [BUG] sched/numa: GPF in task_numa_group after disabling memory tiering
-Date: Wed, 16 Dec 2026 21:09:47 -0800
-Message-ID: <20261217050948.160703-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <CAPPqa9=kRy7uJhAeMC+3G23nPgEfaf1+Fr4xEip=fh0bQffhUA@mail.gmail.com>
-References: 
+	imf06.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=lkwjT4GX;
+	spf=pass (imf06.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.170 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+	dmarc=none
+Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-55eafee7931so5391911cf.3
+        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 21:10:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1797484252; x=1798089052; darn=kvack.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=xIUlQ2UOE1XsMLhtm1GHQjMEWfBsIe4RaCJioinGJTw=;
+        b=lkwjT4GX0OrmD9LQgWXCHpy4U10VmnK2YfknZU+rtL1QzOvydJbnrXEeBDw168xEL3
+         Ig33s1Igx6RHM6sgvQUE/9gpgyUMO/OVl2LAROXCwyxuqV3x7Qe05JbGyn0JuEGD63OU
+         SpqcU9AFUSEJcWFl6zmq3PX8V13WFDdxtyK5Nskv7zRmLSOlbYe7UaK5etminCAM/Zvn
+         flAQbq07SNnWhFjryAdgf9NhX+9O/4Z6k5c15DRaBAUbm5+p4Q5epMjF2dWw7LKGFOr1
+         FzYuAxWXCNPkL5Ftqnj99faMEdwFcmnOoPgj1KA4pP59KXnCPMc46zjXrAYw+X/viry5
+         KWYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797484252; x=1798089052;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xIUlQ2UOE1XsMLhtm1GHQjMEWfBsIe4RaCJioinGJTw=;
+        b=r9cfeAnJCBOLuTUhqBYjwOOzeE1+bEvq6+VrGvYSV6iDujQjssiJq4y3gpXzkXN+PH
+         X00qXoDOuxyDKkB6TfJlbphpJHZivjkkXNVDZYYVLOKY3iLFi18tZ2B5cpKoNFIbpLBv
+         2QyNikYjdCkXJk4v4IWoVw4UAGVWuS9ct3l8Dg02pEg/O4CHqseALwD3eeZw/36tWpEd
+         Ek97bZXX8vYkZaBedEiVk91E7Oa/6RCRM1Afr0BkY2PoWOl0O7Z7BRySa51o8lBYS3kh
+         SIy4panfUScs4rhFjot/XqyUutY8PCmfVIfpdk2rWgwPZQtHU57nMr4v9YN+zYABA7Fo
+         +vOQ==
+X-Forwarded-Encrypted: i=1; AL+hErHfYnoKgl741ApQW8Jiqom14rqD8HjkGIYAPNm3xmCX8lUJ4y6STGtXqTuwhr995fW4NUwIusjAVg==@kvack.org
+X-Gm-Message-State: AB4q+uGzEoTgXzJpgfm3S7GLeV7JRZRNZQR9Qi021+SS+LopKrqvKXDE
+	iYv588E5lxt1hA9O94Lto9vTxQeaaWkTy1GUboMLlQEj07rXthtcZvJyzO9P3TKVksc=
+X-Gm-Gg: AZFdTZdERGxBowyY7JZ/6CLQ4gvdMTPPfkSqvhcMKG1ZyoLWV2cBN7x9k2AThfCELZT
+	ZuFzohUKAEeTrDW2vKoagEmeicW50IxqRC2csYhrUBwkUKRvvU4GGmvXyhZvjBvAGYG/HDKITMU
+	RDfNvQQoidSRJFE8YIMvoNq4Y3XoJwhCJVZDjF2ogL5Y8esIunvls44G6fVncl+sVAMxLRTwN73
+	D5zXheVF248Dbx5brsepKL5u7BV1siepk1Fi30oQxZ4Xvz/JSjJeOTeYVzQZ54G/DxqbCY30UtK
+	hHWtWp8SqUJwiuguYYG7fUh4QcQbxOnF4qt+3LJ8fDVatvHg7BFR1eWsowjqW8qN53XwAUwmP8V
+	VoNchEh1xUuX1ejvkK4vsVByngrKjvH61FA0NXdTKTa/gOKVQpZLW7vNhYOy1aea59Dd2SyYi2o
+	CPXGPd4TlCwrzdEF/yAJEymug+gTYTJ4Bhh8XyW6h+LYaN9m80gZViB4DczvLT7cRCaU3AbT37i
+	eUhdvDvsVjgZtMTZHgRiO7biPPyYI+42zxoGDetQbF6fQspl70DIDAEOUvjO/e4xgMYZrMt8D+D
+	umvkgObsCk7yg7+eyhTkFIEuw1lPWmv1rQI4S5CnvZGWGZcUdolpFnP6XOhc9mrrY/XJ2/TmYp1
+	jTWHUAceu/2kqeDhLzuKfMVvUyiU=
+X-Received: by 2002:a05:622a:350:b0:560:4001:cc1 with SMTP id d75a77b69052e-56050afb590mr9030511cf.29.1797484252066;
+        Wed, 16 Dec 2026 21:10:52 -0800 (PST)
+Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0d0a31sm36946591cf.26.2026.12.16.21.10.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 21:10:51 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 23/28] mm/memory_hotplug: abort offlining when the
+ system goes down
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, 
+ Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, 
+ Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, 
+ Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>, 
+ Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+ Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+ Naman Jain <namjain@linux.microsoft.com>, 
+ Michael Kelley <mhklinux@outlook.com>, 
+ Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>, 
+ Gerd Hoffmann <kraxel@redhat.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+ Anshuman Khandual <anshuman.khandual@arm.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+ Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>, 
+ Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>, 
+ Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>, 
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
+ Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, 
+ linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ Chris Mason <mason@kernel.org>
+In-Reply-To: <20261216-fixes_core_4-v1-23-294d43c772ab@kernel.org>
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-23-294d43c772ab@kernel.org>
+Date: Thu, 17 Dec 2026 00:10:50 -0500
+Message-Id: <179748425053.2329398.16556641939539473639.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Stat-Signature: khzww3w3cszzgfcj476xpcgsmjfxtzmj
 X-Rspam-User:
-X-Rspamd-Queue-Id: 7CC05C0017
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 7uof9rkoan9dreseneggpeun8sd5ze6d
-X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797484206-331521
-X-HE-Meta: U2FsdGVkX18gPdqFrNjyX81gfYYPQ0ImXGC0Cq3m4dUZggP1FYzcgLZHK9A7vAkxpWj83qpzlOeCtwYFSKCmudpA/z1KLOgW8K+F2w/9ru4cIGjrrx+zLETwop4oRggC6guJYr+yrNPFHZslXds7BzfEO4bgmOYBegtvYyfWgnBMVciY9zzDCr9d+Q3/GEay10bNdJo5AhqKvOXuWfIC0PwBja074/fVWJKeVruUyWUiQN0S/Efol/atBmyRRO15B8duz7HuF4VgfUT8kADI0HVV0G9JFdG9bH+N0W+RrBIZ7BwLg96P/6H2gGQIBkR7Sxqu20FvaYEnbFSi+yjt0xEpWGLd2Mw6iqkjRSil51EegHtpanfpVtnUc/22xWCaH2a02E8J6oERHsn4oLuVC2T7HDgdGvLPKjFfd8acIGa6c1gAMHkeWmaGwyiV892nIZbeI33+KmmmK56JCgJkZypDZ21brsDbLxykOVk05TIVRJizqVXap1JZUbrC33MCv26QLsycusC4kVBGbtBI43EqTjM860/AC3vHjMJTWYLIibk8NXmACluXOBOexc3bcfkO1qvgdB2lgtgt5aj5cNvE2F8WbIuCsCeCYaaxbdFah01VWgDQKFI2y68tpao6yITYoJGG1LIiOYM0nsEC0oDF6ZVDU1GzL3lav8h07SrDUFuuLHgJaQUJch7JuvqH2mlcquYwhkyvZCbh9J/P0UC6yhwe2T5yab5wPS6xBkyk9tmx4qydv4VMCZN7aR7YyQEzbtQPHvn/njqoAwBis7jzByZatdvaP2/z20VzpTMBHNRbJ+dcYOheHuc9xtZ6WtpHYXA01RwOVUIb8X1qGAO76lcc4/+3GSRGMtRRw1XJQDD/S6/wQ5Kytthk9B2sZ4lO1VTza6v1UjWZ1thDn4vAjOIyvjmoi3yTk5gxBTyiGJgM0Cjj11EAaCIZ/UKFc/Eb3g5sEWDxfhy6nJI
- APYhDWdC
- BeexmPlMPC9U+VX242koe5f96wXJALL3SZh/Tp776Aez77qYNqAS2lZegU8b9mSlIzp6/gtNxnGg+s5T1If2B9+rG33Jx6zlQ1LBxStp6pE8POjUUdbN5KKy3akY3vlfCmZrW23u1iiP54Fy6sg7v+BvHYVf2M8qy8436fSpKkU4MzXTIjDyNG5b1ql6emOIwbdSOl4TSWS1rD3DEqpH/NguAdyBW87fGZRde5zy92ZNum7zmyTY+qjThOvcp7/0iASqcRuQIwc30SepmdlZMMU0ieeV8RZimKBryQICDJWNcvuz/fn35qZIazMYqW4RwMium0WHFMWCdcXW3p3lTTzLf9oqcZVislGKxXSJA+0uLVqL9aHHt/Cu8fpJUVwHr3jeVpHMSB/84+8WrOeTooWF8mhUmj1YyL6LLWeRtLUOl+x1Yb5mtJRf3LBfXFcq+d70EyzHpJ5CI6k2qxBBRWNmSEL6kJhAHxgdkCBripKaXuruvEgHY/X5FRm0jZ0MjxT5M
+X-Rspamd-Queue-Id: 24A4F18000E
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-HE-Tag: 1797484252-610454
+X-HE-Meta: U2FsdGVkX1/UKuJGmfNsTPTKMy1wlctD+0dswjZNNEmvesoSB0TDjfGjYuo/W9hLLQ8FihbXwXNnZZQ/fVx3iXmCtfx/G7Js4rWS+9ZBvW8+8t/IgP1yBTC+QJywWyjwqykq0yA0oEKHvf02DsHZx8OEev17Qv0x+TauqKTjfXeh5Huu9PiXvQaZbesgnrTemdM4Ge8yXHUncIdTpa6wELSiH860GXqAiSTx2aRXoSBORDVnGhLrs7uvy0dhbihX7GB8gAwN9x5MINGN//CDG4EzeOxF4KY7+AC0BSeDqMIW+Nt3oGuqYIPMIZyC7eAGfxaeihSgXfYmOHgHmlVjER7x+YooqrVfY+qChBnTRBvPyNC5UMRaakSJiE1EIzgmyETepsmPbakvfS6FAWxAatcjmk16voWHVr+g2+cZ05xdcrGiyV6kUiU2/hbt5MMar4xf5H4rTbWxqlMMfVdo1BBNt596guaLquZMh2l2ReGRWLntT3V9D4Bnq1DVliT7SmjCY30bntJdRZuk5H4msR//coxfpDwg3hRMdzSPhICF/G2+sZyas9y3/W22c4rYQvtIZZA1QuwazaDyEarkqALF647VFm9XiWL3emq73+wJ5ITvrCHo+c8kXV/IldfBuhBTF/Zoc9C44qcWYZZW9iFs7iRceRe2Q1PMNd+lFKAfIDvM6zqL3CgkUVkqGATfgLBrnViEDVROWHcrCqryWO5wIwDJLsIzRBBE4pxOfZLSUadqll0z27uU231i8MtonL1b+JRx2MjhIsi/9RBWV5KM9k3mi3lyyNhJIfNd7Atq/WAmeySmg0+ZvTLDsPgEZ+L9VYqISAi5PF3o1qVQuDSyZkno5Pn9aj8fsSF64d+aYTA2BlKJCnkp7TyOVMFWHRBxhvRAOO56xuX11KfYEhGBV1hdHGV5xk/c/cVs+1/ypgJy1H03pIULpoEZnWz+5R/oEDb8ceH1Sxc2f4M
+ 52xoTmwC
+ TZT8Ip6tqFC5WLosnGfMrBzz9X8TZvIK21Fy2gUHbvDRHA2bLCu4ZO25z1nUhy1PZmP9YIdrHH5uTv1QCvO0cglI0wDsdisPR55QBNp0G/M0Io3g36/dANesjcptQRozKPl1EXWanovXwRRlfb239sAhg8jhpHpPngEI4q0lx/iWiJL6Pa8bL4KRg0kmJLd50h2Kbtc/REZWJVl/mJePCuTgfBl/Y1I4dERXPfG1ZzNu0CabSZxPy3/1cNKGaxSG2mp+TtvsklaEfKyvkUAgRzbTnp42D33YMK9vKmPdfiIm2VJSJg4X+LM0glnI70dI6g0Eo5oDZdJgbFVq4NPLFFf7I40+XqvNV2pJT/eE4inv30ZBADnu73tVHgH3wIFwm/6SO+AnuxbChe+utUo2oq8C8DX0KqQ5PwXCcsXWkoHmyCHJbiMTLD832fGVrEkV3x6HJTBBlcmjWhOVrQpFHImP8bb4ydfYUDSzFuS7u2fIWeZ6Fk8UYQHr+ff/izkX2rqVzTgQ6hMqRZw+30CMBrKEVZvfDzvY7fbSZza8RCtf8kthMZmSFfCCW5Jv0xvGrHY1faomEVx88+oObHm8z3oJx2G7ZLmOsYVTFilI8uBvM3qJvMB1ula+OPoM23TR4xDMZcr10ou7Ki4Q=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,39 +162,36 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 17 Dec 2026 11:15:52 +0800 samera liu <liusamera@gmail.com> wrote:
-
-> Hi,
+On 2026-12-16 21:03 +0100, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
 > 
-> We hit a general protection fault in task_numa_group() on an x86-64 KVM
-> host running a vendor kernel based on Linux 6.6. We had changed
-> kernel.numa_balancing from 3 to 1 while two DAMOS migrate_hot schemes
-> targeting DRAM nodes 0 and 1 from CXL node 2 remained enabled. This
-> kernel includes a downstream implementation of DAMOS migration.
-[...]
->   - DAMOS can call migrate_pages() independently of
->     should_numa_migrate_memory(). A slow-tier folio could therefore move
->     before normal NUMA balancing replaces its timestamp.
-
-I'm not sure how the downstream implementation of DAMOS migration is made.
-But, it sounds like according to the theory, the issue can happen with not only
-DAMOS but also any should_numa_migrate_memory()-independent migrate_pages()
-callers.  For example, move_pages() syscall.  Am I correctly understanding the
-theory?
-
-[...]
-> We have no per-folio trace linking the faulting page to DAMOS and have
-> not confirmed mem_node at the fault. The migration sequence above is a
-> hypothesis. We have not reproduced the crash on an unmodified upstream
-> kernel or tested an upstream fix.
-
-If my above guess is not incorrect, I think trying to reproduce the issue with
-otheer migrate_pages() callers such as move_pages() syscall could help proving
-the theory.
+> offline_pages() runs under the device lock of the memory block, and can
+> take an unbounded time trying to migrate pages, until a signal arrives.
+> A concurrent reboot, power-off, halt or kexec can therefore hang waiting
+> for that device lock in device_shutdown().
+> 
+> Offlining triggered by user space is usually not affected, as user space
+> gets killed first, and virtio-mem is not affected either, as it
+> fake-offlines all memory before offlining it. However, ACPI eject and
+> pseries DLPAR hotplug events offline memory from kernel workers, which
+> are not killed.
+> 
+> Let's fix it by just aborting offline_pages() when we detect a system
+> shutdown.
+> 
+> This has low urgency, as we haven't hit it in practice yet. No need to
+> CC stable.
+> 
+> Fixes: ecde0f3e7f9e ("mm, memory_hotplug: remove timeout from __offline_memory")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: simplify comment and description ]
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
 
-Thanks,
-SJ
+This bug made me chuckle. Didn't bother trying to reproduce.
 
-[...]
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+
+-- 
+Gregory Price (Meta) <gourry@gourry.net>
 
