@@ -1,93 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9D7B5606A690
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:33:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 917C4606A32D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:33:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=orLLuZBT
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ilAwiA11
 Received: by kanga.kvack.org (Postfix)
-	id 69A5F6B0606; Thu, 17 Dec 2026 18:32:36 -0500 (EST)
+	id 8BB9C6B0605; Thu, 17 Dec 2026 18:32:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6226B6B0607; Thu, 17 Dec 2026 18:32:36 -0500 (EST)
+	id 86E7B6B0609; Thu, 17 Dec 2026 18:32:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4C31B6B0609; Thu, 17 Dec 2026 18:32:36 -0500 (EST)
+	id 698B96B0605; Thu, 17 Dec 2026 18:32:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 0FC5E6B0605
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 1D6AB6B0606
 	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:32:36 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 94A3C16047E
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:32:35 +0000 (UTC)
-X-FDA: 85555076670.19.E0C2EF1
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
-	by imf06.hostedemail.com (Postfix) with ESMTP id C8C0F180005
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:32:33 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=orLLuZBT;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf06.hostedemail.com: domain of 3EHEkawcKCOMGLFWITSLTTLQJ.HTRQNSZc-RRPaFHP.TWL@flex--bgardon.bounces.google.com designates 209.85.167.198 as permitted sender) smtp.mailfrom=3EHEkawcKCOMGLFWITSLTTLQJ.HTRQNSZc-RRPaFHP.TWL@flex--bgardon.bounces.google.com
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 321A4C04F6
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:32:25 +0000 (UTC)
+X-FDA: 85555076250.04.AF0710C
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 63237A0005
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:32:23 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=ilAwiA11;
+	spf=pass (imf25.hostedemail.com: domain of 3BnEkawcKCNk6B5M8JIBJJBG9.7JHGDIPS-HHFQ57F.JMB@flex--bgardon.bounces.google.com designates 209.85.210.70 as permitted sender) smtp.mailfrom=3BnEkawcKCNk6B5M8JIBJJBG9.7JHGDIPS-HHFQ57F.JMB@flex--bgardon.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797550353;
-	b=ah/LedHgO/k9RsBwE0FUffNR3TWSfynSDXZ27is4lJdMgFko5Nfq6tU0NVEJ/OfgHCdbiF
-	iRaj5JTteiMBtYzS4XY2mwGYt1SixAiA+aMntOiIdEN1anzyJKHWl9K0RDFY604KJAjpTG
-	mhY4gHRN/3pONtISxXzj1+63KnxD8BA=
+	t=1797550343;
+	b=JnhnDDufcTm2mEdN+RBkQNQp2eRnyL40zthPuZkfZV/aSNDdAQA8OtxLkn0jKoSaZLqHDf
+	1Kfmv1/BUCpJeVCUPBLPA6KqB1h3uPE1UgHMgCb3/2tBsLNbpBWxpgVTqkStYrkEyzyWtY
+	J2XBJtDW1pw/vI8nWmXiKy5xc40AyQc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797550353;
+	s=arc-20220608; t=1797550343;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=oe90tAEuKXwhMYWbt53f55oSgxg3rhAS+NkCYLVWqxw=;
-	b=FD211N22i/CSqxQ/PsYMMWGP8sGaHMPrXaaU3rwzR8/5cYazUDdyzK2Kb5B+tppHqIDv/9
-	0pceel1JvQv+qSy5YKweRilJARvSOAZPyVvXnEvleCXartWSWGFw8w3ivuU0qE+Hmlp/Ho
-	kVcr392sNuXUnWypbFj7I6SlyPZXGOU=
+	bh=80YwD+wBDEWhIJzNlByCgOoZybRq/UCAkvsOpMK6pGI=;
+	b=DRORKIHRUlPgcQASpZCxGYmZNtlZyJwEGbioiEecJwtbhxdiK2PctYIDg0wv8Q2nreS1x5
+	lfwJLwK0twRLzgQ3xHZzcrlLWDMqviYHAQsQMqWSH27BbxUYEGHTuLmIdm5FJLU1MR5Gid
+	+EkspHEZIyKTIC63FvcYkneOvMoFqpc=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=orLLuZBT;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf06.hostedemail.com: domain of 3EHEkawcKCOMGLFWITSLTTLQJ.HTRQNSZc-RRPaFHP.TWL@flex--bgardon.bounces.google.com designates 209.85.167.198 as permitted sender) smtp.mailfrom=3EHEkawcKCOMGLFWITSLTTLQJ.HTRQNSZc-RRPaFHP.TWL@flex--bgardon.bounces.google.com
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-5804db92640so1973933b6e.2
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:32:33 -0800 (PST)
+	imf25.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=ilAwiA11;
+	spf=pass (imf25.hostedemail.com: domain of 3BnEkawcKCNk6B5M8JIBJJBG9.7JHGDIPS-HHFQ57F.JMB@flex--bgardon.bounces.google.com designates 209.85.210.70 as permitted sender) smtp.mailfrom=3BnEkawcKCNk6B5M8JIBJJBG9.7JHGDIPS-HHFQ57F.JMB@flex--bgardon.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-86452e0ce56so1525623a34.0
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:32:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797550353; x=1798155153; darn=kvack.org;
+        d=google.com; s=20260707; t=1797550342; x=1798155142; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=oe90tAEuKXwhMYWbt53f55oSgxg3rhAS+NkCYLVWqxw=;
-        b=orLLuZBTBXAS1T01xo9hocubsicMNzC5JkEUnu7DLG8L/C2HuM4qkll0NFNnCjgdBm
-         4EHW6k+TmR4hC9FgcUMTnn8N8Xq+RUAkt/117EhLx87o3EqOd66vgxEYsYCh1BkNlgA0
-         2UfWCxGYAlD6SQWH6m8Zl0b+4bILQsxRgdJLvLKzzJPzQHHyKwDrEVinSw2O501l8Jqb
-         S+5e2+9uljZSGZo53+pvkos3+Fpm6yDwR71WWMlEbw9GGk3E9jxxKOltePwZOySx+c2C
-         cqEtH6XuO2S1t57IH/PtAAMnurYKjvojhYAGu4CAyNR3c6iS6FYl5RQpwc0Wi7c4xDpF
-         QnPg==
+        bh=80YwD+wBDEWhIJzNlByCgOoZybRq/UCAkvsOpMK6pGI=;
+        b=ilAwiA111br7/9EQXN7qbjK6yUTHKu9vkxRqtUqUQFgH+YfeFJpxsm8vHneZvgvCHU
+         YjaMJQoZsHJ4Ss3oWeyUQFgb3+Jbm5cGgFcFQTvJmswMHwBCqYhI6VYet50rFAS8T4Y+
+         7Brzdu5TANiqRbW6fnJtzxOlWdD42vC+hx0qaQH0tQirwvHMulmdLi1t4l4uMGfGVAVY
+         pP/I8/1OAHqO0txq9dKrzyD2dL7ghndua4CLauDe26TAuC2uQqNunMqDu0VIOfoYW7+p
+         MA0uOB/I2yI18guVGTdXlGDfiutndcX/pb1UO3qeKCSYEnqUGT0+JO+Ys4BYWwRCGWoy
+         rrvg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797550353; x=1798155153;
+        d=1e100.net; s=20260707; t=1797550342; x=1798155142;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oe90tAEuKXwhMYWbt53f55oSgxg3rhAS+NkCYLVWqxw=;
-        b=IfvwB+0fo/lTVVH67qZmTOG6u22R55NQqagKGuTnBZPZ/rS9Oxv32zz+Sm99luc2IP
-         hCTgXCPD3kwKa4nHw9s6Agvbtq1eaICa3ukZ4mQcd8ZLOxArkWGLKOdR3CzvdXSNe/Pd
-         GM3V9ZctLyv4LFAZnEbYyBegEItcAbLXfoNrIEd2CdhITNYO0kqpefVMO06OF0R6NHWq
-         KvLMwW5gEEQqbiHOvNEMaNqaMcdq++K9l1lWg2J/Djnwod0Y9flhmwkT2RbD0zHk+baq
-         e4p91eR6tgV5Jl9VDFi3Z89b5G/+pKBTR3RLVVmelluNr1JJvG3KkqoEJPAQRfk4qGhs
-         N9MA==
-X-Forwarded-Encrypted: i=1; AL+hErH8uHiht90iQeZ80icqz2dKoCYZaJYzuQXvcJpLPgnPRhfE8kwX4rq89vSIgy/isV+0vvXobwmh+g==@kvack.org
-X-Gm-Message-State: AB4q+uGkmoooeHDe13pV2tAD9KH8gdokUBpFRAKomndA9fx26AQvFGhJ
-	4EviwR4cV2HoyrjbvElexWbrSEMQLttXsZGDNb80ZxL7zAfjpaEC4EgCjhHEQYvO3evgZp3PNvN
-	zr+2XzrXt0Q==
-X-Received: from iobep22.prod.google.com ([2002:a05:6602:41d6:b0:9ea:3f2b:7a16])
- (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:17a9:b0:57e:581f:f2df
- with SMTP id 5614622812f47-583bcc421famr414245b6e.3.1797550352545; Thu, 17
- Dec 2026 15:32:32 -0800 (PST)
-Date: Thu, 17 Dec 2026 15:31:38 -0800
+        bh=80YwD+wBDEWhIJzNlByCgOoZybRq/UCAkvsOpMK6pGI=;
+        b=ez/9PtdiyzeUtur6w3su3g0XYtl5A9gNykWxYnluM+MfxKtPIRF1FVVb7lDPUgaxnI
+         i3LUG8V0I///RaUE9+R6wx/6Z0JKAiFvM0dVdZLKnWn9dWDZk5odKOuF1XDs4lFQ/8It
+         C5L0W4qSfVGcoaHuf9hMshc3AE4SDF5YTCUog1xHsR9SSGdVm1Jr05TiVZtOPfO4nU/3
+         LFBDSFB7SQMfQ9Ze82iL5lOq9xtMR9VISeekKpxNt8FpfajzE/zuseu+jcadIPtdqRM8
+         p26DWUlOIuYddwmKRW0DmDtRZEgVkJcliQuQP2uHcVPO9S7vWWjK+KHbI3yfHbaUTB6g
+         ayeA==
+X-Forwarded-Encrypted: i=1; AL+hErGG4hd/Z9JZGaHz0yOiy3sL16cWP1XPcvdGVYKcWa14zrTy9QLE27XTLy7rU8ltmuYOcivGcCsFOQ==@kvack.org
+X-Gm-Message-State: AB4q+uGWsYQ+cZUevAQXs+OmcCGPrY3kaPkhoYZHJmQs5nSVO1SLk3x9
+	yZF1stJr6Nam+8QarJY7rQkB3Q6GxUCtlpKtAf2awrgQFsd+njtxSuCbxjyjcX9lt9oaObgZdY5
+	bpTVIpJmpKg==
+X-Received: from jabda8.prod.google.com ([2002:a05:6638:4a48:b0:624:7c64:5767])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:f05:b0:4e4:627a:e0a5
+ with SMTP id 5614622812f47-582732bbd9cmr2808913b6e.40.1797550342225; Thu, 17
+ Dec 2026 15:32:22 -0800 (PST)
+Date: Thu, 17 Dec 2026 15:31:30 -0800
 In-Reply-To: <cover.1797549893.git.bgardon@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <cover.1797549893.git.bgardon@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <9063de083da8b9c9cde69d8b097605fb21db05e5.1797549893.git.bgardon@google.com>
-Subject: [PATCH bpf-next v6 09/36] bpf, cgroup: default target_fd 0 to caller
- cgroup ns root for struct_ops
+Message-ID: <ebf1e0d13a0f4347e927be434ff6fac4aa492122.1797549893.git.bgardon@google.com>
+Subject: [PATCH bpf-next v6 01/36] bpf: mark struct oom_control's memcg field
+ as TRUSTED_OR_NULL
 From: Ben Gardon <bgardon@google.com>
 To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
@@ -108,19 +108,19 @@ Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>,
 	linux-mm@kvack.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	Ben Gardon <bgardon@google.com>
 Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: rmxqpcdmsfccnfa7t34w8ycnrq1ckck9
+X-Rspam-User:
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 63237A0005
+X-Stat-Signature: mjxz4kkckp3ghdch5bsjeazuxeqcr1gd
 X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: C8C0F180005
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797550353-636867
-X-HE-Meta: U2FsdGVkX1+6B3gfZljDK0V0KERzGwxsQFKvdgEwLX0QPRJcaL8tKfxwyXproA0LmSRr9TUNYBTUYu7sdNbXtKMjTwW8Uf9GFlwcFaod4MmNm90x6SHBNJMfFl28XPJQwagiksIXrMwqIxqz6EbxXj/I7VL3KSV2YthAJiWLJj0jNNcRJPICqJfhdE8fusvzrOLOLUP9qsLSrUo9VKwvpjetfMx+8s10YFWiagN+c6l2q9JxEzzSM+q0r1VckwbSDACULBeTaTPDDNvcqzUvvdBbXMnZQyZZq3cnahBvxZQZc4Zt2vkZLoegTd9hkYD30/WUGidxNUMR1lpFbI/la9UtOCsV+AcwT5CFA12/2pfRqJZEDVnfevdahhl2c9wY48t49dHf3Kq8SBO4YCIbr/UbkabvbXlIbXwjVMNCtjMMriwNsqu8Obju89l186f4di0VTTYR4xkEKlFWzDlLfXvDth66vgAK/puHSljnNQi1kMlOt9AluVpCtR59m/c1XyM3qnL9pIDbWJPyyv3N/5oQdcMcy6/irIjizZJQ8t+Fi67ZulOu7RF0tDF1HgPGC8tGDymjQSCLJuNh8s5qPlWugyuZLeoT0LypM92TxHrMlIP2OXyCJu9xWCvEhzchIee0yIskg8wJ8TaCVHo8FrnpiIX4eqt5UFHtA+gMuihen8V5uThXm0uEmHqteY3NN/8BBJfWKWFr0cIla7/4069jeG/wLSA/fAetKegi5jYekK/cDgTOQmozL+OEOk6mPvFvxlLhd2nsxiijeSvPzaOTwpHuultrCVou94UHtb+2xuUda1/K9jK3Gbbjq3UvKP1nPE/wCdBaK0ZeVyVwcNhwvKt0DuvcnmIS4Ey2RwW+EF4v5YlcJq9NNOkaKwFHJrKgb6P2tqyHtBth/kM5dDNKrDNGmHzXZZhYzL8ElytVR13kS4lWgRK6DWUpBwNbjswmiSNVRGTq3fuj9ZR
- tZf2oPAX
- aMe8C0wt8BgVFAOlxPu6zDOfwWIxzslzcyhtOfDZMS5FghTGf5UsTqcPKZ2BpFj3B83VfVUag0Kfr+UxF+glwFSUMz2vff4cDWoLsZVhMH8pSdC2lT9FxFsLyFdJxCap1J2iUj75boFJ6KuAP9/qRQKp7qa+kh53Mf2Tq8zQFjofHv3XIYuLM1SYV/zbTAVYl/tjj5cpML0ajXLgPGgv8ebrqIueBuuOdH/i0DXHv6kjIqWe1GBeOY+9FO7xfmdvJ+IWrnw3nhpfDFPxuIZY44OlVg9WHfeVYVY0uBeXyH6g20aUnN5H0dUic9QBUnayKlJ+MJ8RWgtpbXYs9ZwIWMUsJbq8UV5IYePtI7pEzo5LHA1MKy7ItK3Xrsm3SgMIqRa0lyr6Kt7AG/tGYFQWXA8ql/QJHd5H1yv/ex5GC6MNtTQqakYuqkBCGyKCxpi+AoMaIKTz0CKhImK5GEG5DJxH6J7h2vB/IZjKQRieLeZcXnZkRB3/LdPyoZGLlG0aElge2udnoOfcKPPvJmNv9s/zekxGKQPYkPOPbHfn7cvkr+OkFS9wloRZv518pQ4nJmT6+pxP9OewwfdTXewtWm5n+w075DuI796sBYZx7zekj5kVCAFFenEVKxvKeWoqEupJlNMYFrSMCbtiNTiJlz0JKXRYdLifrjfnf52RFZYSX4AyV4azYOvX0n+nqnn63oNW4zhxGIRYeJ966O4mFJbuMBhP4XVqNzyGYZTUfZ9Kf3w9G5t2Nl3TaDmW3zNd+MD+tYSGD/QOQUM5ez5XFcrsEx7663UVDDXI//kY8prbPGbYQIyq5Ne1ZLCUK3JVGKmU2N30hXs76ApjqIkBm9ws/eZdfIRvk+KaP1hXrYl0EOYVCptZf1HR3QGu40cfZd8huBPwNZyrupph/OzWfXjlsHiCj/vxeA9tX
+X-HE-Tag: 1797550343-206915
+X-HE-Meta: U2FsdGVkX19/hKrljGh8LOl2C5lyoi59JvpeS7dtY1zp99zfsN+Md4L5tJpFQhw949PfG5H0cvjHgDBpGCBHcEOoark82mzWTS96r6iGiKMilvtxPrWeEOeJTN1eCW1M/S1oD2ie0GMIhhng9aY/u6yLcMoYrWTGJzOvVxt0tbW9gzAgs3Y1v8LmcHeF7jzZjNPmTfk0iHXYC8YdFy5i7d0Fw8TO2Z1t+xaueHrG1VzT2dFlBcaARyhxj5byqNj0TTtm7inWgCKhVoStIuUg11LduhajT1GUGOeqwSdNVWJkeI4YSDGsPCZ+9pK3romwfaa07dna5ioLNsDoT2SLk63EOsrGfNF5mxW5IXTwW4UhijaOZLlm8jhAFnUUIMqnsnmP1l7ee5qNME8pBc1wMkxxaswVcEcD/zeuwVow5FQ1pzajZIIqvywk8bh6flKA6UdIHaiRDUYUxVFmXCGbXk7RrEC4ujelsaqNoZ3DfYJHfmQBZrWJmytVk67CtlCZbht4X+35PRbsuU0uvFINlONNG0jTq55IF7sSwuwgcL8a0KycZEHw3A+ybe0wiFdWmx5dIxz/ATcvq12MovJh44WHqfJtYtVyVquOn7jl8+rbUv9ebJbh+FfE8snEalclQ50ToP70PQ6k7K/JZI3Bph08UaVUIlvIn6ZMGmwx/EvDEvBSz/S343jsNbsCzZN5ov5GM/BjCiHfrvd+IFNN6lGfPHlUg6WtxZfEP/2/SYBlIQtUdOZEBR0suWvX520WEhepPmcL3XinLMSBi08D6Upg1kdvJGdJLLClxE7p1irhrc6dlZrvqt61UQVvoK8vNsZ6wwQ+v0Nz3fCyORljZ+/cUURFfoxI26NRn1t0zGK/z7L7JuRXLUSnlUzo5IwijzcS1ShAt+vvllEoH/JUGbqRNYpOxeLxJW5Pa+6aWpsAuQuPNBBOOOXkvhqlhmUEpIddbmI6xnrynebFXuD
+ DUXnaEXb
+ x0UDebgOHOCPfxTfCjCsftdlB3d3GAyQZp09AKbfrCoiWUkqW1kEEXSO6LC2lvq1RlU8mzUJeo/ZrtGNfWlptDNpGsX/WwapPCplHvXlsg/aZGqp0jpRJft58hrciS8a2ypghLEC1nG73j8czGQDFPg46TBYtTp6mVcp5sS5v9MbsFLm60q4lPoJd7Xa3o7RCZcga0bE58Gu/h9vURP5qLPLQIjluP47CXrCAGsIsmKtHgU76OGmBSbuzoU9laKtRoKfLCJwiRiN7+R3vcXhfguGiWBuY+CAZsTKnZzdj/csLByesOtN1yrJ5rNphWdh3aYLWwFcfppwM1keGYCqr7I3Y1q2lsZprJUywb3XUphg/lbVz6TUTnbrRaRUWb4kWa5O0TwXR+Ig+5G2RHfA4EWWgDpTxPSqCu68o3Fb9Lax2KbItHcRP7HCabcS9YY1WSjyMsNSShBRtpFuUUN5ZopUUe5z92+j85mQg99b52atwYiGqLLLEBzJZ6LR2te2CAes+4CEwXJHqi5g95GMYB6H9xznzwD12N08urpCgza23qUXkBnryTEmFaTDW01XcFIU4UBXA8BhI+MUTMOXidKMDbg3yGOtBMCfepNBf/P/vhmyqLQ38e0y67Xg3C0WSSUgVTIKqIYCZSZv58SiO0k5Oc/FGdGVxQZsL2a1Lpcx7Go5r2KRklHR4G+CbOWaHkCogkOy77O3m4zH9jmuqLQIH2/7vq5MPR1QF01XLgmjHfhn/rmauXfsynUBpLDwZiiWF1jK2Sai8KJb0absFUt4KoqflbcK+wbu+4KDMt852976gfHxYgRRurzcRx7Id08OnOVL+fgxvkhW7uNu7zhLtGwKVCoMehFc3SkZ8D3Ux1DrJ4QIX5ApCpXvV+iH7xDRyINRqcG8Sh1bJC1x19dPw56CWh8CcNhSObkh5lhoa1dC9K/k6YmDAhA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,48 +129,52 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a target fd is not provided (0) in cgroup_bpf_struct_ops_attach(),
-use the root of the caller's cgroup namespace instead of interpreting
-the 0 as an fd.
+From: Roman Gushchin <roman.gushchin@linux.dev>
 
-This lets bpftool's generated light-skeleton attach helper attach
-preloaded cgroup struct_ops policies through the standard
-BPF_LINK_CREATE path without needing to look up the fd of the root
-cgroup.
+Struct oom_control is used to describe the OOM context.
+Its memcg field defines the scope of OOM: it's NULL for global
+OOMs and a valid memcg pointer for memcg-scoped OOMs.
+Teach bpf verifier to recognize it as trusted or NULL pointer.
+It will provide the bpf OOM handler a trusted memcg pointer,
+which for example is required for iterating the memcg's subtree.
 
-Based on a prototype patch from Alexei Starovoitov.
-
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Roman Gushchin <roman.gushchin@linux.dev>
+Acked-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Acked-by: Yafang Shao <laoar.shao@gmail.com>
+Acked-by: Matt Bobrowski <mattbobrowski@google.com>
 Signed-off-by: Ben Gardon <bgardon@google.com>
 ---
-v5 -> v6:
-- Replaced kernel-internal cgroup_bpf_struct_ops_attach_cgroup() helper
-  with target_fd == 0 defaulting to cgroup_get_from_path("/").
----
- kernel/bpf/cgroup.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+v3 -> v4:
+- Fix commit message typo ("It's" -> "Its").
 
-diff --git a/kernel/bpf/cgroup.c b/kernel/bpf/cgroup.c
-index dba22e99197d..7e0cb8390bdb 100644
---- a/kernel/bpf/cgroup.c
-+++ b/kernel/bpf/cgroup.c
-@@ -3266,7 +3266,15 @@ int cgroup_bpf_struct_ops_attach(struct bpf_map *map, const union bpf_attr *attr
- 		return err;
- 	}
+v3: https://lore.kernel.org/all/20260127024421.494929-6-roman.gushchin@linux.dev/
+---
+ kernel/bpf/verifier.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index cc2aa0391b43..81ad79307b77 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -7109,6 +7109,10 @@ BTF_TYPE_SAFE_TRUSTED_OR_NULL(struct vm_area_struct) {
+ 	struct file *vm_file;
+ };
  
--	cgrp = cgroup_get_from_fd(attr->link_create.target_fd);
-+	/* If no target_fd is given, use the root of the caller's cgroup namespace */
-+	if (attr->link_create.target_fd) {
-+		cgrp = cgroup_get_from_fd(attr->link_create.target_fd);
-+	} else if (!capable(CAP_SYS_ADMIN)) {
-+		err = -EPERM;
-+		goto cleanup;
-+	} else {
-+		cgrp = cgroup_get_from_path("/");
-+	}
- 	if (IS_ERR(cgrp)) {
- 		err = PTR_ERR(cgrp);
- 		goto cleanup;
++BTF_TYPE_SAFE_TRUSTED_OR_NULL(struct oom_control) {
++	struct mem_cgroup *memcg;
++};
++
+ static bool type_is_rcu(struct bpf_verifier_env *env,
+ 			struct bpf_reg_state *reg,
+ 			const char *field_name, u32 btf_id)
+@@ -7156,6 +7160,7 @@ static bool type_is_trusted_or_null(struct bpf_verifier_env *env,
+ 	BTF_TYPE_EMIT(BTF_TYPE_SAFE_TRUSTED_OR_NULL(struct dentry));
+ 	BTF_TYPE_EMIT(BTF_TYPE_SAFE_TRUSTED_OR_NULL(struct linux_binprm));
+ 	BTF_TYPE_EMIT(BTF_TYPE_SAFE_TRUSTED_OR_NULL(struct vm_area_struct));
++	BTF_TYPE_EMIT(BTF_TYPE_SAFE_TRUSTED_OR_NULL(struct oom_control));
+ 
+ 	return btf_nested_type_is_trusted(&env->log, reg, field_name, btf_id,
+ 					  "__safe_trusted_or_null");
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
