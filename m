@@ -1,78 +1,78 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3BACF606A329
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 07:51:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 69662606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 07:52:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qrv7prsW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbSbWNTM
 Received: by kanga.kvack.org (Postfix)
-	id 5F9156B05B1; Thu, 17 Dec 2026 02:51:47 -0500 (EST)
+	id 696566B05CB; Thu, 17 Dec 2026 02:52:08 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5AA3F6B05D1; Thu, 17 Dec 2026 02:51:47 -0500 (EST)
+	id 6478E6B05CD; Thu, 17 Dec 2026 02:52:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 472F66B05D2; Thu, 17 Dec 2026 02:51:47 -0500 (EST)
+	id 536576B05D1; Thu, 17 Dec 2026 02:52:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 209706B05B1
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:51:47 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 1C4A84020F
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:51:46 +0000 (UTC)
-X-FDA: 85552705812.09.39F8826
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 4DA5C2000E
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:51:44 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Qrv7prsW;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id DF5766B05CB
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:52:07 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id C7BABC023B
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:52:06 +0000 (UTC)
+X-FDA: 85552706652.20.C41F381
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 11B054000E
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:52:04 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RbSbWNTM;
+	spf=pass (imf04.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797493904;
-	b=vLSvRDRN8InU10nhEXuXIZJnarHvdn+dluFKpUzaZ2VVUp+T5AyK8StfMwxsgUZDcaXUcU
-	RN/lqSejmZ7leQEf4PHQ+psuW5HmKl0Fs4fpvQb6wIBTCOM+NdCtMpH4dwy2VRUauHYwR9
-	4umogwThHIVGazcPnJ5tDTwbUe/mW0s=
+	t=1797493925;
+	b=6zYUUwloplZQe2v4UpFWwEMRcDuvVtAHBmPZxoZppjNZeIwxyw8pxN8d+2wTMvTA35JGyC
+	knxeomVGvdk4Up6GZzzrpZkoVeGGDh8hWRRemMFFqMPqD8FcYyjzR694FVd7pKGkdMJlam
+	z7c8LonHjmKNC30kXCtfElPAxjNI38Q=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797493904;
+	s=arc-20220608; t=1797493925;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=wb3+GiF2+1qMcgdAqve6BUpdPuSuOKQoi8+FnukREQQ=;
-	b=1n805d2uTUcLrRJThE76lEg1qWIKxx4mJq+BwIo+oL707wHL7GPBYJNzQc6nHLa83a7wrU
-	ZFhwAec67aGxUJvDoCbWsvAu9x8egGG2d0EKGFJQtKpNonHiXNySZ7hLaKGplTjlhWwMXm
-	m0nSV5o8GEH0smcHIjPyWYcBxFn6bMs=
+	bh=zKWMgitjhVzl7etz0Zmeo1OPKHWyZtn0UC8ALo+J0Ew=;
+	b=gaNsFIb28k7fNvGCnV0sbVfLVGrPdZloPlxWQxcHdawTqPVjm3Gl8vJDkjgApflj7BFVah
+	HrU5moa/7A0ECgkgwvFC5SaqqAQ7EO/hzYesl/O5iQxInmc83w5gZE3N71oBpZQGBlZlyv
+	OAatsF+SZ9LYHHIEqbx0AcUI2/7f4HQ=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Qrv7prsW;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RbSbWNTM;
+	spf=pass (imf04.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6D86240F0E;
-	Thu, 17 Dec 2026 07:51:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B65161F00936;
-	Thu, 17 Dec 2026 07:51:20 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9466460E5E;
+	Thu, 17 Dec 2026 07:52:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 427361F01564;
+	Thu, 17 Dec 2026 07:51:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493903;
-	bh=wb3+GiF2+1qMcgdAqve6BUpdPuSuOKQoi8+FnukREQQ=;
+	s=k20260515; t=1797493924;
+	bh=zKWMgitjhVzl7etz0Zmeo1OPKHWyZtn0UC8ALo+J0Ew=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Qrv7prsWJPvTJA9RAX6qhTFGhZFKwJP4PNxKYfNiDN4o3Ikk6se0IIsFpAcawTcYH
-	 YWLHSmkPPsKwu4Cqb6q1sv1LjhPCBe2gUTOxIfSteEXB2UAo6vQGosZzL3mUUm+0lk
-	 Hs6OIssPoRBtoLiNvohjji9YJSYPWyKVUmG2XvbPC/85LQbYIOb1+NeNYfm+7ueSKy
-	 Tj+16vN6KGTUMMOQdunYWgWd+3QJBc2aarYn1/k6UrwpyXKiqZ2ux0vi6gIk9EKc5C
-	 0vOA1WrebNfgB2ichOGV+QSREABqLDZDhHPPKN3e11HehGTmkyJnhhqx+iOydTD6V4
-	 q8ApA5YFFFvSA==
-Message-ID: <887ede06-ae72-48aa-9928-7e9b0287093c@kernel.org>
-Date: Thu, 17 Dec 2026 08:51:16 +0100
+	b=RbSbWNTMmKJz6EdI5HytzPEmRB6tZBFRyamnJpHO2TyAEBbx+/QltiX1zik9lT9pL
+	 GIXdngOpIsiX83crUsyvPOhmxnwgJsC6M1qKmR7VaQhY6MrzXgQek0Hty3PcifyrCy
+	 Nz0lYhVLp5LWLOlOjfho37lqOSV28LRB+PA0u27WjzLZJPG8hcJXrox9UeNFndPhzD
+	 bKCbIv2kjCy3yWcdsqSOw72wldU17g7VcOSK0nOFEH7Zt0HDKk88M6jD04mTDzYYBN
+	 RQjq8pBOjmQmwn1K37aKoov0mw9behU6StB09qHKmHT8a4eGEP3MAKYBkohYTejHqi
+	 Slfp+uqXD6K1A==
+Message-ID: <a9d48838-9f3d-4005-8e56-0b99190f1131@kernel.org>
+Date: Thu, 17 Dec 2026 08:51:41 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 16/28] mm/huge_memory: read i_size after unmap in file
- splits
-To: sashiko-reviews@lists.linux.dev, Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>,
+Subject: Re: [PATCH 09/28] mm/ksm: don't merge a migrated KSM folio into
+ another KSM folio
+To: "Gregory Price (Meta)" <gourry@gourry.net>
+Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
  Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Alistair Popple <apopple@nvidia.com>,
  Andrew Morton <akpm@linux-foundation.org>, Balbir Singh
  <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>,
  Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>,
@@ -99,14 +99,14 @@ To: sashiko-reviews@lists.linux.dev, Zi Yan <ziy@nvidia.com>,
  Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
  Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
  "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
- <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
- Chris Mason <mason@kernel.org>
+ Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org,
+ linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-16-294d43c772ab@kernel.org>
- <sashiko-outbox-274708@kernel.org>
+ <20261216-fixes_core_4-v1-9-294d43c772ab@kernel.org>
+ <179748524767.2329398.3161392343075495502.b4-reply@b4>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -153,21 +153,22 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <sashiko-outbox-274708@kernel.org>
+In-Reply-To: <179748524767.2329398.3161392343075495502.b4-reply@b4>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam02
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 11B054000E
 X-Rspam-User:
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: 37qq5tudyqipyktepswsm5yai3k88y5g
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: qadx3mgyf79frgqzujqz4a6nf9jby6hr
-X-Rspamd-Queue-Id: 4DA5C2000E
-X-HE-Tag: 1797493904-975243
-X-HE-Meta: U2FsdGVkX1/0tEmVoUjMAN87apVQnpI9DehW4A+47baM6YgokEkFzjShb/3w/XvjOqTtHIaMpHNoifkojmY/w4aHxWjLqqCObpkanssU+RgDaWFjd7Axaj1YVudixfR7pqacYxx8oC8Nw0Mvddqq/vQ9ABG3bTt7OsNkHBjX9/YLwLq0cR0FK7/mY+XqsxnjUOc4GbKmA2Y9emCw/ftUEqgqLitJzPc5+YKShRCQX60gAWPKSq/7kFgNH7HuhL7F0VN4nsJ7QsT9+AgpJRMOAJe8iGVoVIgPAbHbIaOsGtoiWRaDwF0Ebdr98INLJNGIa/FgyC4+VN3/LI995KJgl6/OsCabHuZTyTXuLrmeomGH/BKzUb9rqXKLyIAnt9ZvfRE3vZgapxqJolnq1EFUCRN74Z2W78MeOMd/nhp3ORA8FaFf5TZrD2RzTYVGFCf8+xaTQR6//L/HVyGRPnZT7aXUrH1u6hAoCK3OcHH/4UgMlJeK7B21VTuu/FE/JSlY/Baom25+jV6aPw3Jaoxm3XK+b/0Adf0UyOnReqVE9seWOy809sIsdpmyFG03Z7MTFP/ypwXUAgkht+cjl7aWf+UP2m2JZ9qxp7LcnyFkl1Gv90yqt8bAvFhOcswjtwk9FTgMkze+pN0ddfFToRjWkdQcSMpTyLPfZEw2Fb1Bg2GZ8rMRTeiiLrfA0HBKUDO6X/YSsZn/RBpjGuKP3VHMeRYkbRMcNAahQRfczos9Pui0vi8rPsRHpOtHfAjbIBnLRdaZdICE6odMQpqanIKrOQIp2oRztycKsE6c9Spl25X1dsrKhGQRJqfkjrCmdHvkP2XTNlI0n1iSt9FRT8VBBUP/w4WqDCdDa5qmGyjPr7iYSTZ/LIbzorDevrThWFhLYwSxMtUsqRf9VPL15YH0IcFETnCGpiUBElQ4rvFsOsHf4TkhL4C9/rr2ZCYpadIDjz8CrB2kFm/pPDeW409
- ayYI6nGQ
- PV10brSdoxD/nIv5sd8WNobo/au885bPSiKPuIx4bFd47ILxcNgxwXuR71lL3X0V2hwTdILddsILR+dgfQXpTASzgQ1sDQBxe7mSx13m+N6dxRsB77YJkUEi0y2vBs/9rT5xQfjm40c+Dk9ItKUy+SDeT497D9Wn2RGawyGY32aL5z5ktwBJRWLH6mQn5Xf772Qgltun9pwKuBRc9aH72iYky9/bTSn3QPGuQM/XNqb817PrinXkld6stluIh6q8NaQ6UquvJk9+iG9C+/L7YPbqOcNDih882PPFiVpXA1f71SpP2ngS6Tb6eewWzL7IrO3CVKPDIMltPG+rdxcUtcRAxBBv4oo28UGSBvf8hXBrs3d9ks0iNbp+bpxVUtcrDLxhEFlTcIxZPLqMwOy+FQCfZ0rTqcUmRiI7ywtn2oU/B/3Ni5s8FlAsyMfjiI0jw5w/pahfkHV1xiSM95QfJnTHTjVPlAoQ+DAwSAncaiFDDHmmSCjqP1UWl/tI+XcgtV18tsqvZjW9+jJJMpK5qb6GfxLRRJoaWwOYZFGCapi0n1/71RkLiZY5PLhDawp9sm68woIIsgH5iPdHNhblQYjGlteKKIBo0XjToJLfcjMQBq9OjUmgnnHG1hN0IEAIMEUOI
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1797493924-124758
+X-HE-Meta: U2FsdGVkX19FgHsA8ac7g+y8QaRVs7LxaMeFjxKwsDs3rTUakZ0iBi+UqiJvTEpBDHJevL7cFB9TO4x/PRGjrkU6u6aHVjvSyzcmMO++cYhj1+r5bUkOAEprafU/Lt3wiJ61L3aNnH3SQpExNqjv9LZUVQUy5aO4yZW2n0UHd+l6zXk95qSRFRK4yCg5UZr1Aye1UbLOG1QcLYZYKxxZjhy4NkPDfbF0t//s9NMpXp7fIvj8rngKUivwHFoi8BVDMxasajREz+KZKLnXBrLLdIw8rZIVMy8U0snxM+LjB5aMCmKtYJAci9cdUUP0qZjbkwOG0j2zLoklHrjBQZ0n23H3sWbMgnYR3MScGbfqYBNNh2JMzRUDpgVxvh6TPXl4rKg5pIBwwRr9uur/uy0QrD8tGlMwGnHO44apSyfU0LwU5gLI51ih+zF76yM+d1S1EZErHMJbmb5ZTexB87xcCKpntJKgNT3sogm4qGp4y/QHxLqtDVAGCi7XstzCdv5t3u1fakpmFk+AznE29cbKJD4WENgc6CScew0J0GSQbu10FYTfcH50NQakaAfa9BtW3pYrQ9IEQhGm4EupOdb04R6ha8BhfKY/e7xEcG/oriYxi4VJtl40XJGCpvokk7jRh5HaVlD5w/fgbo2dLElCehXalBkeXYjFYZnJQbQys2AZMBgxVqV5dBt5nrSiq+rVDquW2NpHYFu9GFwnQitTW1nm31zs3sTJnzBI4vlljRVjxAVukmhVfbyd4Qj/AF1TRAFb+xuInjsMpFXlauQ07HVSpph0BHJIKS5yYw3IuHRpyI5GZvaUs+kqNR2Ke0ybIXvG0+0LBn/mWz6YGtgxtji71+IrSnXCSQQlb4PRZD5K65l87CcmPhWVdxoCy4fCHLI5qDF+AIxULQG+bvt5MfilUXKG8AxOznlsxZRXmK7san5gg3qQvRyUgUWMv8amFYU6/S8D3Fe7+O8UYIF
+ GdIJvRVw
+ 7hzVqKpGT3xw2D01m27F2hCur6k129gOmNH+R23TbqeLeDzd63qprpX26ek6Gg1/OCE8DWhzZ2lELeuUnx+AQ0odovMcu0V16VmtXQ4NOnPGZRFnLDi6TjKdBxnmWozOrL8e6G0x35UJjq2C71HZ1uZB0qBTDwJU39xH6yI7WODHV31iLTuTFCe12muLuEkLdWIGUTXmWvzrZDfPbty+GdF7chNUx43ZNoF1DbZ6O9Wgo4ROC9+bZOVTMBojONVfMAoQnpSHnNcgA6sLUvQhoOn6cAJ+ko13s+Zs7JqrgbTzoVrI1QjpI5U5cYDBsKikR6hrNBKtBBf80lIZJjj+7UuP/yVNjNK+NqpUsbKdTA9fpJXnXN6NoUPchbFl7grQ/sX5BsSPiJ3Gl3fMH9WlZVoP7wTMO90JqBMIjlJTpV44RCrOY52WA5A9M+rMc4+XAR9h0ny8MPhrWNhSFujmr5XR0Fcd2TbLaC7Gsx4us6s9uwPi2yGF0W+L/2A64wGsBV5Vx1Jtx8KiemRnv6KcP7bJZNBRaHhGULH4fYMHHavj/FLNvlzTFB8nbp/uPUwjqzVjidf8tw/q8r+BtYb4yn+isGMh9Qo6jNDMzXT2whFofwxvlJgfdduFINc4CZ3UHcWXdYbPKWy7+skk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -176,76 +177,110 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/17/26 08:39, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mm: __folio_freeze_split_file() freezes folio before
->   acquiring xa_lock
-> --
+On 12/17/26 06:27, Gregory Price (Meta) wrote:
+> On 2026-12-16 21:03 +0100, David Hildenbrand (Arm) wrote:
+>> With merge_across_nodes disabled, stable_tree_search() inserts the stable
+>> node of a KSM folio that was migrated to another NUMA node into the
+>> stable tree of the new node.
+>>
+>> If it finds an identical KSM folio and the migrated folio is mapped at
+>> most once, it returns that KSM folio, so the caller will try merging
+>> the migrated folio into it.
+>>
+>> However, that never worked as intended: try_to_merge_one_page() always
+>> fails for a KSM folio, because it has no anon_vma. While that wouldn't
+>> be the end of the world, cmp_and_merge_page() already removed the rmap_item
+>> from our stable node.
+>>
+>> Consequently, the folio stays mapped without the stable node tracking
+>> it, so rmap walks no longer find the mapping; it can no longer get
+>> reclaimed, migrated, ... Further, the KSM statistics will be imprecise.
+>>
+>> Reproduce in a VM with two NUMA nodes: merge two identical folios on node
+>> 0 and two on node 1, zap one of the mappings on node 1 and migrate the
+>> remaining folio (mapcount == 1) from node 1 to node 0. After ksmd scanned
+>> it, pages_shared drops from 2 to 1 and migrating the folio back to node 1
+>> fails.
+>>
+>> Let's fix it by always adding the stable node of a migrated KSM folio to
+>> the chain, like we already do if it is mapped more than once.
+>>
+>> This has low urgency, but let's CC stable.
+>>
+>> Fixes: 4146d2d673e8 ("ksm: make !merge_across_nodes migration safe")
+>> Reported-by: Sashiko <sashiko-bot@kernel.org>
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > 
-> commit 87742be97cdec0982a7a293620d842cb7d93906f
-> Author: Chris Mason <mason@kernel.org>
 > 
-> mm/huge_memory: read i_size after unmap in file splits
+> bit of cleanup below, but 
 > 
-> This commit moves i_size_read() after unmap_folio() and folio_ref_freeze()
-> in __folio_freeze_split_file() so that EOF trimming cannot drop pages
-> written after an ftruncate() growth.
+> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 > 
->> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
->> index 49660d86b7df2..cd79003e8e7b8 100644
->> --- a/mm/huge_memory.c
->> +++ b/mm/huge_memory.c
->> @@ -4340,33 +4340,41 @@ static int __folio_freeze_split_file(struct folio *folio,
->>  	/* Currently device private folios can only back anonymous memory. */
->>  	VM_WARN_ON_ONCE_FOLIO(folio_is_device_private(folio), folio);
->>  
->> +	ret = unmap_folio(folio);
->> +	if (ret)
->> +		goto fail_mmap_unlock;
->> +
->> +	/*
->> +	 * Page cache lookups spin on a frozen folio, so we must not get
->> +	 * preempted while the folio is frozen. Disable IRQs, which the
->> +	 * i_pages lock below keeps disabled until we unfreeze the folio.
->> +	 */
->> +	local_irq_disable();
->> +
->> +	if (!folio_ref_freeze(folio, old_nr_pages + 1)) {
->> +		local_irq_enable();
->> +		ret = -EAGAIN;
->> +		goto fail_mmap_unlock;
->> +	}
->> +
->>  	/*
->> -	 * The loop below may need to trim off pages beyond
->> -	 * EOF: but on 32-bit, i_size_read() takes an irq-unsafe
->> -	 * seqlock, which cannot be nested inside the page tree lock.
->> -	 * So note end now: i_size itself may be changed at any moment,
->> -	 * but folio lock is good enough to serialize the trimming.
->> +	 * Read i_size only once nobody can write to the folio anymore, as
->> +	 * i_size can grow without the folio lock (e.g., shmem). On 32-bit,
->> +	 * i_size_read() cannot nest inside the i_pages lock, so read it
->> +	 * before taking the i_pages lock.
->>  	 */
->>  	end = DIV_ROUND_UP(i_size_read(mapping->host), PAGE_SIZE);
->>  	if (shmem_mapping(mapping))
->>  		end = shmem_fallocend(mapping->host, end);
->>  
->> -	ret = unmap_folio(folio);
->> -	if (ret)
->> -		goto fail_mmap_unlock;
->> -
->> -	xas_lock_irq(&xas);
->> +	xas_lock(&xas);
+>>  		else {
+>>  			if (page_node) {
+> ... snip ...
+>> -				if (folio_mapcount(folio) > 1)
+>> -					goto chain_append;
+>> +				goto chain_append;
+>>  			}
 > 
-> [Severity: Medium]
-> Can freezing the folio before taking xas_lock(&xas) cause lockless
-> page-cache lookups to spin while splitters queue on
-> mapping->i_pages.xa_lock?
+> since `goto chain_append` is unconditional now, this kills two
+> checks in the later `replace:` label.
+> 
+> basically if you make it to replace: now, page_node is always
+> NULL.  It's a bit non-obviously because of the out: guarding the exit
+> 
+> tl;dr: i think you can delete more code here
+> 
+> diff --git a/mm/ksm.c b/mm/ksm.c
+> index d24b129932bf..3b211e58bba5 100644
+> --- a/mm/ksm.c
+> +++ b/mm/ksm.c
+> @@ -2004,36 +2004,12 @@ static struct folio *stable_tree_search(struct page *page)
+>                 VM_BUG_ON(is_stable_node_chain(stable_node_dup));
+>                 VM_BUG_ON(is_stable_node_dup(stable_node_dup));
+>                 /* there is no chain */
+> -               if (page_node) {
+> -                       VM_BUG_ON(page_node->head != &migrate_nodes);
+> -                       list_del(&page_node->list);
+> -                       DO_NUMA(page_node->nid = nid);
+> -                       rb_replace_node(&stable_node_dup->node,
+> -                                       &page_node->node,
+> -                                       root);
+> -                       if (is_page_sharing_candidate(page_node))
+> -                               folio_get(folio);
+> -                       else
+> -                               folio = NULL;
+> -               } else {
+> -                       rb_erase(&stable_node_dup->node, root);
+> -                       folio = NULL;
+> -               }
+> +               rb_erase(&stable_node_dup->node, root);
+> +               folio = NULL;
+>         } else {
+>                 VM_BUG_ON(!is_stable_node_chain(stable_node));
+>                 __stable_node_dup_del(stable_node_dup);
+> -               if (page_node) {
+> -                       VM_BUG_ON(page_node->head != &migrate_nodes);
+> -                       list_del(&page_node->list);
+> -                       DO_NUMA(page_node->nid = nid);
+> -                       stable_node_chain_add_dup(page_node, stable_node);
+> -                       if (is_page_sharing_candidate(page_node))
+> -                               folio_get(folio);
+> -                       else
+> -                               folio = NULL;
+> -               } else {
+> -                       folio = NULL;
+> -               }
+> +               folio = NULL;
+>         }
+>         stable_node_dup->head = &migrate_nodes;
+>         list_add(&stable_node_dup->list, stable_node_dup->head);
+> 
 
-We indeed want to minimze the time we freeze folios. Let me see if we can
-improve that without making the code a mess.
+
+Oh nice, thanks!
 
 -- 
 Cheers,
