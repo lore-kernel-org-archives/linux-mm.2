@@ -1,70 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C193D606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 10:21:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9BCD1606A329
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 10:21:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n0pBM+4z
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+LpQRPM
 Received: by kanga.kvack.org (Postfix)
-	id 613036B05C4; Thu, 17 Dec 2026 05:20:09 -0500 (EST)
+	id 5C4D66B05C6; Thu, 17 Dec 2026 05:20:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5A6436B05C5; Thu, 17 Dec 2026 05:20:09 -0500 (EST)
+	id 5755E6B05C7; Thu, 17 Dec 2026 05:20:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3C7E26B05C6; Thu, 17 Dec 2026 05:20:09 -0500 (EST)
+	id 41CCD6B05C8; Thu, 17 Dec 2026 05:20:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 0E53E6B05C4
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:20:09 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 0D885A027A
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:20:07 +0000 (UTC)
-X-FDA: 85553079696.25.26FF409
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 37A251C0012
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:20:06 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=n0pBM+4z;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 0C4F36B05C6
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:20:11 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 987371C2C48
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:20:10 +0000 (UTC)
+X-FDA: 85553079780.30.1F56403
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf28.hostedemail.com (Postfix) with ESMTP id DF43EC0019
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:20:08 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=N+LpQRPM;
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797502806;
-	b=fCrgNKhk5WnX4MANn94LefNT2Qig1HoMSSokCyR2SRk+AIoD8ZPwsfJ43sxkqCCCbaoJW9
-	r9SAk6avFY39uNH9hfigTFu2BS3BJfjSEfgUJN2blxnTQSncNSu9R5UqL316G9UhK8IRdO
-	IcaUG8dBPLBSG6P/BTEXZKTo0E3JDis=
+	t=1797502809;
+	b=0ANCOzAmub2gEc5d+mAgrO26aDmQag8+/SH2oQ5lzIDXmLL4wMmgVHcQqvCP4QGvmnjAUL
+	9NBq5DzeOzPYQL52IXHfeX/vHiYlQ+ydEexVLh9x0RyPfZ3rBwhjgTDjmOZr5UKIjikpHn
+	u9i/6Cx1Dms7uRlG8vud6lHf4Ba1sPM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797502806;
+	s=arc-20220608; t=1797502809;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=lcHKlQvPPyncYw48qG8280YH6rQiU6pOl2rr5S18EPU=;
-	b=n8CFQn7FknamDXNPur2mHGjKxtaQpmzLmwfkt6bSW5vQgEYDfRkc9sjazkk8qEHqP+jGgG
-	I0NQ182hlHVVIpl1W632Vmjv/S8J7/PjAhpMDSSEnX94U4lDN1Thdh/V8bdId8YOKGIV07
-	eYf3enfCawjPFZPe8qhGtztDPsDKc0k=
+	bh=7ME4BUA58IiRVZyqX3BBOdLlEJp72UNqAIJraaKRFng=;
+	b=SFoOK5u9zWT0Qr16zrdq0gfmNGXF8hOHvXlQXOAcE4L/OpWDTJecjLQrQTwSJUu99t6ZHH
+	3rZvUMyIBFY1I8hMku6Lgu4tKR3R26MeF+GqLTP73Vatn959KDfRMmvLGCYNZxCt3w3Tbv
+	9W1FWr74VkeAjozQd1mQ6CX/1ITZ0Wo=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=n0pBM+4z;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=N+LpQRPM;
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 81D8D41F17;
+	by tor.source.kernel.org (Postfix) with ESMTP id 805DC60619;
+	Thu, 17 Dec 2026 10:20:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D95C71F01564;
 	Thu, 17 Dec 2026 10:20:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75DA01F01566;
-	Thu, 17 Dec 2026 10:20:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502805;
-	bh=lcHKlQvPPyncYw48qG8280YH6rQiU6pOl2rr5S18EPU=;
+	s=k20260515; t=1797502808;
+	bh=7ME4BUA58IiRVZyqX3BBOdLlEJp72UNqAIJraaKRFng=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n0pBM+4z1CWUC0Y2oqq8MjykdHrar+yRIYLBnXbu9DxPnencatiNf2VdQJ5aOxe1e
-	 3RpH2ZS+mXwXOV/m8zb+PA+nOjEtddzzQkOT3d0//kDJY5dsSYHsj7xkH9QleGBdet
-	 IbBFxvNKGNaRphtmUfpNwXmw3Wd9U/nwoyyoJOU6k68CYx4vg+qI09eOg9EJ5do1mR
-	 YXfocFKDqPMJpdtZBs62V7K0ae5LeJihEuQ+LJ3fS2aWZyOaJ2vUNdMz5EJuQO9AbB
-	 +4J7zBHuK9MKu7bBdxcEI9n0k8Ufre9n4oa2Lq9e44Jx7ZDG2Uhk6gctQKJ1t42cEp
-	 BJodlVG4HglwQ==
-Message-ID: <sashiko-outbox-274999@kernel.org>
+	b=N+LpQRPMovTx8VB2GAECrubport9PTSwKJ4/mVFnZ8og4rAWgy6EceXD+FuaANdaS
+	 SWzF8bu57dsXOaD/RtCf/BQiu3VvB7/t5qJ34+tKqPBm6/biLtpgmTiC+EpvDmt5yX
+	 KTPnxYb6gv7q8LkAxMBRWTJ84RnOKL3NZX9fR00Q7hh2CY3vtS43JpvYuz4lpQkS1T
+	 c1e8rwzd8Nga64KAOhq9TbYf+PtO4BGPjRqB1mSqNVFSqP0YumyVoLlcbYJmhnNz+M
+	 Mis+AG4eABgcFIXYFUNj1jFFAsM871Ki5BAjs9YByq8VF9TeXPo5NIPsFzChjcVjS/
+	 vQrp3No+uO4RQ==
+Message-ID: <sashiko-outbox-275000@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 27/40] nitro_enclaves: Dispatch multiplexed
- interrupts to per-queue bindings
+Subject: Re: [PATCH v2 28/40] nitro_enclaves: Add NE_SET_NOTIFY_EVENTFD
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexander Graf" <graf@amazon.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Arnd
  Bergmann" <arnd@arndb.de>
@@ -76,26 +75,26 @@ Cc: "The AWS Nitro Enclaves Team" <aws-nitro-enclaves-devel@amazon.com>, "Jonath
  Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Mike
  Rapoport" <rppt@kernel.org>, diapop@amazon.com, mancio@amazon.com, mknaust@amazon.com, nh-open-source@amazon.com, kvm@vger.kernel.org, virtualization@lists.linux.dev, linux-mm@kvack.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <8c83227f3d195f9126924fd91a1f808eba5c5982.1797067768.git.graf@amazon.com>
+In-Reply-To: <c982b19cc2eac242d9c47e1c4db0ba8dfa4c5dbb.1797067768.git.graf@amazon.com>
 References: <cover.1797062402.git.graf@amazon.com>
- <8c83227f3d195f9126924fd91a1f808eba5c5982.1797067768.git.graf@amazon.com>
+ <c982b19cc2eac242d9c47e1c4db0ba8dfa4c5dbb.1797067768.git.graf@amazon.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 10:20:04 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 37A251C0012
+Date: Thu, 17 Dec 2026 10:20:05 +0000
 X-Rspam-User:
-X-Stat-Signature: 7njuoojnas7z1e7j9qrs9bxripgm4bqb
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: DF43EC0019
+X-Stat-Signature: ybpynqbrmkogax4ap89xo8po69kuoo5s
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797502806-613018
-X-HE-Meta: U2FsdGVkX19S09Pp+CE6INQyap3TS585ZqFrt70Q6/GcAWYHtneOAvTcqPAp/y/ym9K/GnbMzjk2sb+gIU2GlbxAl+DBblyuvlWtC/MhJnpGu8tyywuEYwegHzSrCpJDz8SOERs2uqVWdMTFckd3R8VWB6fy57pB5PwlmjBjsSamDc5aM8K8ARrBMoRGSVuc19Un7dg6KAkFfJ5qKLaHrdep/wWUOZapHYDHVRiWzWqBTrfWhiiGxLi0kNCWwVTTkHksET00c5y1Bmko9ZYNtBFP1zcYY6FKifspg9V22EekORVzJhY1l1EsiazwK/rOTvfXE4C15REeLqu5lSijopCRudvmBAb+REFxZAVAdfcCKfFwnTWH3ZzaZe71QAF3w6YXjygZTSsvB0pOGfVYOC7DlBs++rhXChYJl3A8JjXTkoooBhlOgseIc2kkMpwlfIAHwSYXtGXZli+trqa4XdOuSRWXvSi7P94r8Zk2fLWZX150nBmu0euRltEk8FKsH5B5jZfH+X3lS5vbHyuCXEowZgvN9VHPvh80UEykEzjQ0RQRJWcbs5E9JpmJMyR+COtzDkjOhB6xc27nqEKDrjCfKoNiAd0vbKUAHK1nUJdkJ5tosvHNHwNRsRHZwfcfuJD9zVQb9aRe6wurBhiVzdNxrbH0GqwbfS3LYE5V56hcAhmZDd7JJUA4kd7PedtQMvvsWrnhjrMPUoTBgh+sTa39BSbFwsZFYFlqUDCHCRYHMOwhouRRtvh1GDL/ox2pYB/Dg2XBl1zvTCJi0MujLjkU3GiAc+c6t+SO8ShnQirmvu530BlqFKpKL7Ga9ilarlxOJWnkUJIOOkwgYCFP8nalbKV8gQ8c3e25AoZYpIDUc71uIonJkDsKe5rFufaXFNbNrn97qi3+efaKH2iulgP6zAeOfG4ETA/4McP0Pm4RRlhg8HgzvvQ/M1Ctm1DcykoWRVtH1Kv4jcuOK5M
- e5XTgVi1
- gvYFO5zDIfT9Rs9MOk1kkOHk79THfEo07ToizZkA+m8FFmuoKnNzcMDcX12WEZjN+yPP4lsscfqFqPm7LpeHeXZZbFvOdyvkCkoUYsjEs8QSbuwlue8aqPYtCWESw7tKhjGHxSeGiB5TJbgBNI+PQD+vjfpvpIvKWobfZ2SecNR569e9pbeWwldxuHG4vgZaLonxP7P0uEWdJt4pO2jIxZwhWn9iVnvI/jBpgscRUFn8yMQTaYysIMuV6LEmonqVVw2Pr7ynDgTy1keg65n5O5yEjY5bzMzeid72zyiIyxovywWNt/ix5K0Lai9kXs/5gfN4Iv/4FK5clm7Q2f9B/6t76CPWwLbtjpvWcBLYwNjKCrc/g1ADiOxLC07VSgSwa0enQ/qZ4NGygEo+fehGJmrLVhUQ24KsApTYa4Ar3pF9ygxq0cHNiFotXsDLzSXC2pm/fEAlop1KhT7TzL2R89ElgglY/bsAtOmseGhi7y6oOly8GDr4cLZScMfao10kIsCSgIjNSB2jvt+tzgVwTDCx7XS6Hsh1Ty7JsNzdE4fdDKRne5uJtQSMGZTPa94GFS4VFC4CRKLYtFt/h+G4pXi5g3BLuf0OlbdDwheZ5KMOYfqZx11ut8Q4QoM+r025x0ceRnBTO/jzkBhetYC+pPRnjKzhAr+icdzhaL+mcfxovZN2UbsFbad8niJDeHq/Vh1BRLimmtsCLuJHtEgx8Q5rbH5JuaMWbGEQ+Wn/T7K9qHc9voFh/BQ0dYvbGBEtHpLLPMhy1+O38EXEzEh0BZZJCP3kGIU51qGIxsQ4o5oW1HqAhbslTAoBLwyy8X67dhjEq
+X-HE-Tag: 1797502808-302456
+X-HE-Meta: U2FsdGVkX19WCa95cGoRRSXWa+m47b2pee4rEZ+87RhBifcPQhWP8itRH2e5obWloovBG1Xk4WM4qqzTI4qwGvWvZkFm68NoD3ed3Ty/Kf6anu9CBcAK/fMd8iSf2MPDcurYb2YC1Aw9tE9fVZPvBQUusvL+JFfdcnleyqRMRmJBl6RdfLcIkLnec//AuuZh/Iji+lZ6JGZBTq+KtLFpLS8BeF27HhXmDJ3nE+m3GX/R1UFJlC3aAXQ2CPZmPMNJbGO5md+DYceMTSpU+hN8r9Kfp5qrRq3mtUztG3KMFeevT78ZAyMCHHujsMnS1Zu1eVZC3TxgO2uw8Zt7Jw4er3wpbyHg0acovU1OQj13GKyYszWj17I2eLJDJ7EfaV+xQCYTXNEa5eQkaBVwZ4DD7lQqyD35Nk80m2QE4z0tHU1LjTM315ybcEzsjT4SABwE/kEVN6AhXqb8mB0EWJL8SiNKSfptVMN6GQ9tGj+MvJkHQk5TawuNaITAGZayEJAcluO9+Gr4o3HJUj7YvGGSE1Y72iY3w2QpKpZ1ecKEU6lUHVDQQRi4Nxz8WNxWT8oqh5Ty0IvCA5aapVcAizU4sMDI+OpmX5EwsQNaBUJb+h2SLgiK2XKiedmk5bWtRbEERnb/uhCoO0vCFmWbNdAioNZ0eCBJT0pRPkYbv/rM7R0hldUOnWb4hCf3czIWpsOi4P97dBlxMORKykGQshKcwg55xMWEoTzdKOifW7OGDMVOetDij1ucTmOZKWH8zhWyxvOzGaK/hIHm57S7GDa20yykEM8CbsP+Vk7Q47MhE67O/kQopcG/tk4pcXyQc3XTTrrwX+PqcvGDNwLGpMrk/KoDiCR2fPknX/pwU80gvBy7d3HGlGRauz2PeRB0y5wod3Wns6yPDd5xTVJNDWo8YHsFvH4NySbm6N6ZzxebKsUPlC2xk6gAzqAw7Kl/23wXk3QPAhol3kTDzqiwkc6
+ lF/GhXs9
+ w6iOqcFtW+ur6RtPbcR3UcBQtZS4mUQpXoySWsVUpmCB+yM0d4zLVULpzMZxlh+1QEvp7xCcD9F/XvgP6LfIYb9PpVKgj1hKewHHbioQXblObcSXCGm+5G9EaUZ39it9wsi2xJ9DEcHSyUOoc1cMWNWlzqzxpizUJH1VussPkjUv3q7qrCPe6/kl2ktHwRohH8kvLfCdMFfbXYzCNJQnYB/tSC9Lh2rmkJw3/D2kvoLzbZek7Ug3Rf/rsAmmxYfuiQDfw8G87XH+jH6PAAA8D872Ev6elMA4nj8n9FHETCE2vKlqngtaydDC83xplkvi32yJAmerI9U9bdDhVFWHABl+ToILX6+rKoqjuKWbgFPrmwIw1J1haotdhGwmcp8YCjS9ULMgtuR/uKA7Kdp3wggc9tYDG7XzPlxzMZOSmBRs74lk3fjDVHaVt5vlZQv3O77gYbsQiiAs5Rk2zf1m1hdMw+CKz7jKML/D4SSBFn7Zm+Nux/A6x1LyYVyq5QM3OWRIhjbY0APFOKsYSy26f58/Rm56U3TEOK/dncq6g03vdXV0qn4Dgozlz8gVLQfaryGfBJ9byAIMrjOx4D1P70BBHF+49oAaN6prg3GbgIzBEKfLoXL4mhtywupAPhZiaP9RGLmwPR7kI06Drp+1Py89JSv+1sk4SMWweQfcuJ+sqmVyNY37kE21u52jvHOGzmsHvk4ATNe4c7CzWQ9L6IyfasQcZKGF+9bxJYLqRq7VzOZqqAv0qqjsmMIzMNBqWkVXUxQlfQKd74ZbWeTXd+zGfJKRsLfE+2zcwaupfdyae8r9ZDnxU5h0H3sr84HoX4IUb
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,164 +103,136 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] nitro_enclaves: repeated xa_load() in ne_mux_scan() for
-  unbound set bits
-- [Medium] nitro_enclaves: unflushed NE_MUX_SHUTDOWN write in
-  ne_mux_teardown()
-- [Medium] nitro_enclaves: global strided notify_xa hurts ne_mux_scan()
-  hardirq locality
-- [Low] nitro_enclaves: host-endian bitmap access in ne_mux_scan() on
-  big-endian ARM64
+- [Medium] nitro_enclaves: ne_enclave_free_slot() leaves unbound mux
+  bitmap bits set
+- [Medium] nitro_enclaves: synchronize_rcu() stalls under mutexes on
+  unbind and teardown
 --
 
-commit 685cab7bf898ef406e0afeb616d87869e6cbd050
+commit b120fda0bd9ead576e559dfdd675337cd432b34e
 Author: Alexander Graf <graf@amazon.com>
 
-nitro_enclaves: Dispatch multiplexed interrupts to per-queue bindings
+nitro_enclaves: Add NE_SET_NOTIFY_EVENTFD
 
-This commit adds the interrupt handler, binding xarray, and teardown
-logic to dispatch multiplexed MSI-X interrupts from pooled vector
-bitmaps to per-queue eventfds.
+This commit adds the NE_SET_NOTIFY_EVENTFD ioctl on the enclave fd to bind,
+rebind, or unbind an eventfd for an enclave virtqueue's notify index, and
+updates the interrupt multiplexer scan and slot teardown paths accordingly.
 
-> diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitr=
-o_enclaves/ne_pci_dev.c
-> index fbee1bca520cc..1b0b866f9f6d7 100644
-> --- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
-> +++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
+> diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nit=
+ro_enclaves/ne_misc_dev.c
+> index e4e74008da52c..5281b9d3ae2ca 100644
+> --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
+> +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
 
 [ ... ]
 
-> +static bool ne_mux_scan(struct ne_mux_vec *mux_vec)
+> @@ -1909,6 +1912,357 @@ static int ne_start_enclave_ioctl(struct ne_encla=
+ve *ne_enclave,
+
+[ ... ]
+
+> +static int ne_del_notify_eventfd(struct ne_enclave *ne_enclave,
+> +				 struct ne_pci_dev *ne_pci_dev, u32 notify_index)
 > +{
-> +	struct ne_pci_dev *ne_pci_dev =3D mux_vec->ne_pci_dev;
-> +	u32 bits_per_word =3D BITS_PER_TYPE(*mux_vec->bitmap);
-> +	u32 nr_words =3D READ_ONCE(mux_vec->max_bit) / bits_per_word + 1;
-> +	bool empty =3D true;
-> +	u32 i =3D 0;
+> +	struct ne_notify_binding *notify_binding =3D NULL;
+> +	struct ne_mux_binding *binding =3D NULL;
+> +	struct ne_notify_binding *entry =3D NULL;
+> +	int rc;
 > +
-> +	for (i =3D 0; i < nr_words; i++) {
-> +		u64 word =3D READ_ONCE(mux_vec->bitmap[i]);
-> +
-> +		while (word) {
-> +			u32 bit =3D i * bits_per_word + __ffs64(word);
-> +			unsigned long notify_index =3D bit * ne_pci_dev->mux_nr_vecs +
-> +						     mux_vec->vec_rel;
-> +			struct ne_mux_binding *binding =3D NULL;
-> +
-> +			word &=3D word - 1;
-> +
-> +			binding =3D xa_load(&ne_pci_dev->notify_xa, notify_index);
-> +			if (!binding)
-> +				continue;
-
-[Severity: Medium]
-Can unbound set bits in mux_vec->bitmap cause repeated xa_load() lookups on
-every later interrupt for this vector?
-
-When a sandbox kicks a queue that user space never bound, or kicks after an
-unbind, that bit stays set in mux_vec->bitmap.  Every subsequent hardirq on
-the shared pooled vector then walks ne_pci_dev->notify_xa for each stale bit
-on every scan pass (up to NE_MUX_MAX_PASSES), adding hardirq latency to
-unrelated sandboxes sharing the vector.
-
-Maintaining a per-vector mask of bound bits and masking word with it before
-scanning would avoid walking notify_xa for unbound bits in hardirq context.
-
-> +
-> +			empty =3D false;
-> +
-> +			if (test_and_clear_bit(bit, (unsigned long *)mux_vec->bitmap))
-> +				eventfd_signal(binding->ctx);
-> +		}
-> +	}
-> +
-> +	return empty;
-> +}
-
-[Severity: Low]
-Does ne_mux_scan() decode and clear mux_vec->bitmap with host-endian
-operations instead of little-endian ones?
-
-drivers/virt/nitro_enclaves/Kconfig allows building on ARM64 without
-excluding CPU_BIG_ENDIAN.  On big-endian ARM64, reading the little-endian
-device bitmap without le64_to_cpu() and clearing with test_and_clear_bit()
-instead of test_and_clear_bit_le() swizzles the bit index by 56 (bit ^ 56),
-producing the wrong notify_index and either dropping virtqueue interrupts or
-signalling the wrong eventfd.
+> +	rc =3D mutex_lock_killable(&ne_enclave->enclave_info_mutex);
+> +	if (rc)
+> +		return rc;
 
 [ ... ]
 
-> @@ -577,13 +704,40 @@ static void ne_mux_teardown(struct pci_dev *pdev)
-> =20
->  	iowrite32(NE_MUX_SHUTDOWN_ON, ne_pci_dev->iomem_base + NE_MUX_SHUTDOWN);
-> =20
-> -	for (i =3D 0; i < ne_pci_dev->mux_nr_vecs; i++)
-> +	for (i =3D 0; i < ne_pci_dev->mux_nr_vecs; i++) {
-> +		if (!ne_pci_dev->mux[i].bitmap)
-> +			continue;
+> +	binding =3D xa_erase(&ne_pci_dev->notify_xa, notify_index);
+> +	if (binding) {
+> +		/*
+> +		 * A handler that looked the binding up before the erase can
+> +		 * take the bit after it and then look the index up again. A
+> +		 * bind of the index can run as soon as the unbind returns, so
+> +		 * wait for that handler first. Otherwise its second lookup
+> +		 * finds the new binding and signals a kick the unbind drops.
+> +		 */
+> +		synchronize_rcu();
 > +
-> +		if (ne_pci_dev->mux[i].irq_requested)
-> +			free_irq(pci_irq_vector(pdev,
-> +						ne_pci_dev->mux_vec_base + i),
-> +				 &ne_pci_dev->mux[i]);
-> +
->  		free_page((unsigned long)ne_pci_dev->mux[i].bitmap);
+> +		ne_mux_binding_free_rcu(binding);
 > +	}
 
 [Severity: Medium]
-Is the posted MMIO write to NE_MUX_SHUTDOWN flushed before free_irq() and
-free_page() release the donated bitmap pages?
+Can calling synchronize_rcu() here under ne_enclave->enclave_info_mutex
+stall other enclaves and device operations?
 
-ne_mux_teardown() runs while the PCI device is still enabled, before
-ne_pci_dev_disable() waits for device disablement.  Without a non-posted
-MMIO readback to flush the posted write and confirm shutdown completion, the
-device can still DMA into a bitmap page after it is returned to the page
-allocator or raise spurious MSI-X interrupts after free_irq().
+ne_event_work_handler() holds the device-wide enclaves_list_mutex while
+locking each running enclave's enclave_info_mutex, so waiting on a grace
+period here blocks enclave creation, release, and slot-pool sysfs calls acr=
+oss
+the device.  Unbinding multiple queues also pays one grace period per queue.
+
+ne_enclave_free_slot() has a similar stall: ne_pci_dev_detach_enclaves()
+calls it per enclave during PCI remove and shutdown under enclaves_list_mut=
+ex,
+adding one synchronize_rcu() per enclave right before ne_mux_teardown() fre=
+es
+the IRQs and runs rcu_barrier().
+
+In addition, ne_mux_binding_free_rcu() queues a redundant call_rcu() after
+synchronize_rcu() has already finished here, and
+ne_enclave_remove_all_notify_binding_entries() queues per-binding call_rcu()
+callbacks right before ne_enclave_free_slot() calls synchronize_rcu().
 
 [ ... ]
 
-> diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitr=
-o_enclaves/ne_pci_dev.h
-> index 35388fa1aed6d..eeea9573926b0 100644
-> --- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
-> +++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-
-[ ... ]
-
-> @@ -708,6 +745,7 @@ struct ne_pci_dev {
->  	struct workqueue_struct	*event_wq;
->  	bool			has_vendor_cap;
->  	void __iomem		*iomem_base;
-> +	struct xarray		notify_xa;
->  	struct ne_mux_vec	*mux;
->  	u32			mux_nr_vecs;
->  	u32			mux_vec_base;
+> @@ -2557,6 +2927,27 @@ int ne_enclave_free_slot(struct ne_pci_dev *ne_pci=
+_dev,
+>  	rc =3D ne_do_request(pdev, ENCLAVE_STOP,
+>  			   &enclave_stop_request, sizeof(enclave_stop_request),
+>  			   &cmd_reply, sizeof(cmd_reply));
+> +
+> +	/*
+> +	 * The notify index of a queue belongs to the slot, so the device is fr=
+ee
+> +	 * to give it to another enclave once the slot is freed. Take the
+> +	 * bindings of this enclave out of the xarray the handler looks them up
+> +	 * in before that, or a bind for the reissued index finds the entry
+> +	 * still taken. This happens whether or not the stop went through,
+> +	 * because an unbind of the device tears the multiplexer down next.
+> +	 *
+> +	 * A handler that looked up a binding of this enclave before it was
+> +	 * erased here can still be running. Were the index reissued under it,
+> +	 * it would take the bit of a notification the device raises for the
+> +	 * next owner and signal this enclave's eventfd instead, so wait for it
+> +	 * before the slot goes.
+> +	 */
+> +	if (!list_empty(&ne_enclave->notify_bindings)) {
+> +		ne_enclave_remove_all_notify_binding_entries(ne_enclave, ne_pci_dev);
+> +
+> +		synchronize_rcu();
+> +	}
+> +
+>  	if (rc < 0)
+>  		return rc;
 
 [Severity: Medium]
-Does storing all bindings in a single device-wide notify_xa keyed by
-bit * mux_nr_vecs + vec_rel hurt hardirq lookup locality and cacheline
-sharing in ne_mux_scan()?
+Can this leave stale mux bitmap bits set for queues that are not currently
+in ne_enclave->notify_bindings?
 
-When mux_nr_vecs is 64 or more (up to NE_MUX_MAX_VECTORS =3D 256), consecut=
-ive
-bits in one vector's bitmap stride across distinct 64-slot xa_nodes and
-inflate radix-tree height to 3 levels by bit 16, whereas a per-vector xarray
-in struct ne_mux_vec keyed by bit fits all 64 bits of bitmap[0] in a single
-leaf node.
+ne_mux_scan() leaves a set bit in mux_vec->bitmap when xa_load() finds no
+binding.  If an enclave kicks a virtqueue that was never bound, or kicks one
+after NE_EVENTFD_UNBIND and before ENCLAVE_STOP finishes, that bit is not
+cleared here because only ne_enclave->notify_bindings is walked.
 
-In addition, notify_xa.xa_lock shares a cacheline with xa_head and the
-adjacent read-mostly iomem_base, mux, and mux_nr_vecs fields, so concurrent
-bind/unbind churn dirties cachelines read by every pooled MSI-X hardirq
-handler.
+Once SLOT_FREE lets the device reissue the notify index to another enclave,
+ne_set_notify_eventfd() consumes the leftover bit and delivers a spurious
+eventfd_signal() to the new enclave.  Until then, an orphaned bit within
+max_bit also causes a wasted xa_load() in ne_mux_scan() on every interrupt.
 
-Separately, ne_mux_scan() calls xa_load(), which redundantly enters and
-exits rcu_read_lock() on every set bit even though ne_mux_handler() already
-holds the RCU read lock across all scan passes; using XA_STATE with
-xas_load() avoids that per-bit overhead.
+Walking ne_enclave->devices to call ne_mux_drop_bit() for every notify index
+the slot owns before SLOT_FREE would clear these bits too.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797062402.gi=
-t.graf@amazon.com?part=3D27
+t.graf@amazon.com?part=3D28
 
