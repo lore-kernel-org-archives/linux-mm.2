@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CB26F606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 21:22:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 44E08606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 21:22:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BU9UJ9aT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NurSdTEK
 Received: by kanga.kvack.org (Postfix)
-	id C055B6B0666; Thu, 17 Dec 2026 16:22:22 -0500 (EST)
+	id A7B766B0667; Thu, 17 Dec 2026 16:22:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BDDEE6B0667; Thu, 17 Dec 2026 16:22:22 -0500 (EST)
+	id 96CEF6B0668; Thu, 17 Dec 2026 16:22:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AF3AA6B0668; Thu, 17 Dec 2026 16:22:22 -0500 (EST)
+	id 8AA8D6B0669; Thu, 17 Dec 2026 16:22:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 3793E6B0666
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 16:22:22 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 7E8F61404A2
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:22:21 +0000 (UTC)
-X-FDA: 85554748482.14.549AD99
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf12.hostedemail.com (Postfix) with ESMTP id D715640003
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:22:19 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BU9UJ9aT;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 58FF76B0667
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 16:22:23 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id E64F6160439
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:22:17 +0000 (UTC)
+X-FDA: 85554748314.15.E8A508C
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 548CC1A0007
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:22:16 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NurSdTEK;
+	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797542540;
-	b=W6HhY+rG4QQKj5nwGmuVZM0v44ux6TzYvID/k7zZPeEtzPxhFoeZefZlW8096GK9WRIp65
-	6WyH6IoCwIMnoDfJMWPKG2gUrL1rPLQ3YCMP3fmlNb4NlW0haglRtrwPHXUqukTCRQoLu8
-	EzrudNw9u6dj1NfI2Q1H+aJ9OyaWNeI=
+	t=1797542536;
+	b=2ZAfzGseKFuqsNswe1SJf2XTeetaCfnBGWwfsX/Wryk5FKj0abzw6tbdz5kl7htCkec0TN
+	YvBfdN9MkhCLG+1FkStdB46BGAm2i3E38wxww6RyQfO4fv2UVAxweixL+gFLQpsIaW+u0n
+	zi7/3X/aG1u72v9ZHlkJ4UTOF6mm370=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797542540;
+	s=arc-20220608; t=1797542536;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jDDm8gc8aeqDn8y0z78JJ0/XiU7sKuLzBR4obu8goho=;
-	b=ldYmpC225U74iba8qSi+Hd6E1UElvf+6I9qh2EaaIsevfWaoWQy2IgGF4OGF8lKbCmAxTh
-	F3RMcdQYghx/qnpuE9mWXJ/WxhrpFreYDp+Qp8mk/fjafUJ2/Wszz4um8Ot+Lg7RA9KQ3r
-	eAIiMubbNxGJg9xN06Dl+UVrTGplH8c=
+	bh=r7RupVjknlhsjTuMzV3+DuLn1D929a8pQm0ii/b2NPE=;
+	b=3X8XklIP/92D15h6GbzWGlSEXluPddv0ecdVO3IhwGU91baoo+RX/DsP74ZHkIA5jYqZOW
+	AtiBcjHF9k604Kkx+IrUIXAXJpKolVx+LWP0wapGz3hEtMHQBsHMzlOxYnvpVl7DjaZDx8
+	00AzOuCGxSVjVsv8lEkS2yq+PtHJXKY=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BU9UJ9aT;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NurSdTEK;
+	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6F18661108;
-	Thu, 17 Dec 2026 21:22:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7B491F000DC;
-	Thu, 17 Dec 2026 21:22:16 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 51F8B42307;
+	Thu, 17 Dec 2026 21:22:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68BFF1F000D9;
+	Thu, 17 Dec 2026 21:22:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797542539;
-	bh=jDDm8gc8aeqDn8y0z78JJ0/XiU7sKuLzBR4obu8goho=;
+	s=k20260515; t=1797542535;
+	bh=r7RupVjknlhsjTuMzV3+DuLn1D929a8pQm0ii/b2NPE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BU9UJ9aTD6iof99aw2YqDbFSqje6kLPFg0rJ6VymQ126+9pW0D5n32paRD7FRry9o
-	 YPUURzivoqfn45euj/3EF5Jr6Dj5nD8evX78wlq48btxwk4/GsSxsXIsFVAiaiX/5h
-	 c4S9n16cAWYlxMdPtlv5xiVRAF/TR6FBYNopAMO5eNibAGpdSbYSqH45BcHIoedKz2
-	 5NdclFff2uDZCVBVSlIbigyAuTumSV2yU7CIViozp8GNqcBPsBG3zqtbHzxmMV4mqr
-	 y82mweVja2WKQghWVSezCf0fc+lO3T/DQlvWlpKrELCC4QgD4gEaDQV5nBpvIDgPEP
-	 jDW7zkzul8vRQ==
-Message-ID: <sashiko-outbox-276236@kernel.org>
+	b=NurSdTEKCALJT42MhsB5SZ2lKXiaXu1SK1bY7BU3uKmR2CHy70r9bc6cotJpd9OR6
+	 a0kWPhA0aPJ5W0Luw2yrwEKvKnQ8YkLZ85EJFvfJF1RhdUGoFGShfj4/JQmOblZuUA
+	 On7Slel4FIlRfeWjcP4sV5R4jkT+6Rsdh7agAcWw91ymMT6lAvNOgQxoz5Rj+jCvv9
+	 LdxVdLbYX+lMplY8hX6Y3g2F5fADGEjCVFHg7QLJ5ZPu6t6ct7FE18nH4N0ARf1AJy
+	 aLIr42h9iDGyTO10A7ZvtdYnzNWui5s4VNmo/nY8+Z0bIAPwfBBhIP0R5QvO+S2qgs
+	 sGMtULKumyDLw==
+Message-ID: <sashiko-outbox-276234@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 6/9] prctl: Add support for long user thread names
+Subject: Re: [PATCH v10 4/9] lib/string_kunit: Add test for copy_task_comm()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QW5kcsOpIEFsbWVpZGE=?= <andrealmeid@igalia.com>, "Peter
  Zijlstra" <peterz@infradead.org>, "Juri Lelli" <juri.lelli@redhat.com>, "Vincent
@@ -73,26 +73,26 @@ To: =?utf-8?b?QW5kcsOpIEFsbWVpZGE=?= <andrealmeid@igalia.com>, "Peter
  Shao" <laoar.shao@gmail.com>, andrii.nakryiko@gmail.com, arnaldo.melo@gmail.com, "Petr
  Mladek" <pmladek@suse.com>
 Cc: kernel-dev@igalia.com, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261216-tonyk-long_name-v10-6-84c6c6e7172c@igalia.com>
+In-Reply-To: <20261216-tonyk-long_name-v10-4-84c6c6e7172c@igalia.com>
 References: <20261216-tonyk-long_name-v10-0-84c6c6e7172c@igalia.com>
- <20261216-tonyk-long_name-v10-6-84c6c6e7172c@igalia.com>
+ <20261216-tonyk-long_name-v10-4-84c6c6e7172c@igalia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 21:22:16 +0000
-X-Stat-Signature: z6b1krf7swpozdtn7j785dijx8uebfyn
+Date: Thu, 17 Dec 2026 21:22:14 +0000
 X-Rspam-User:
-X-Rspamd-Queue-Id: D715640003
-X-Rspamd-Server: rspam09
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 548CC1A0007
+X-Stat-Signature: 9r1dpqwf3cpqgbdatah5jjwso9g8o6wx
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797542539-446034
-X-HE-Meta: U2FsdGVkX188LUSnmdRh1Q14PG0151CmEY3bZer+FcyxOgqZ92gU9wPW9AQoMui1vUljvyLErDGmbgX4IjlzHUczjdYjJCNQzf1wM1ihgVhZrMw41fGq7L/nsEQUl8q2zY1G77XWhr159YFXgpT3b1mY+1yTzCXJf6DCBCOFLubmPQccUzM37+VrCX2VF8J4wMzNosMNlAqR0WDU/zlVsIVJ4yCfTG1mIW+Lv3jbfY4eFfZ13lEOE9qdZN8PlpJgAuLOHQ/G1gsuCgdeLItiRhMzO6E6Z3DAr4xSoGXC5jBWPnblHDwL/h98BZ6ydKHZMBto+sqiQiInYRPYkwGXSZFpMZRmaKl6xCw5FDQFXJZkuKTsBfLHl9xYnweZfUJsMax4YFKfQB65fBatg5Eez1o9jvI3HN4JyCkrmMsjFRIfDyPwkb5RkHBb3Ks1ygR2XUe1SSZJk43U6CypJ977xQ2zY+znu6lsrr9yeCmUw0UoOavsE8xKYO5xZGLadjJFDDOAe6YCpKt9GuE2kDkIY7QsA39WKgTnsatMvsD5a3o3dis58H9laZQIGFj9MH+vwCX7VcjXPJKJK1pVOKIWLUCKOAVHUv0+a6o2Ds1+QPM/dI9DDSKoih8txaJlUGEig6kIHnHEqPBH7n/BiYD2f/4HlhHwNlNCWbp+7QMuzndAiZIqIaA0WjsQvhyJdF4ydlKe3o/LsYseyL7WsBRxyvvjkBj6qlf3Tqua9F50NhxRdY2QHfyx43i91Zmw42E3okRUgaROc2u1NqNOGwXi3tgFkvx3+ScffXEg+FgerAbAqWpDRUP5KKvD95z923h3KasmkEYC7ubjqu2qpuLc7ADJcAii+j9iIhn/cqnbb7cj9sC+OGbfOQXm/oF0/XQxlwAkOqGRtqTZX/5iX+rX/J5jbt+hmu5Zlx8Oclg9muDuuBTQvH/DEdo1pG/O9jBNZE7/ZTfJMqgXFrFE4dl
- NSTt2K6z
- CpZZ/tof2dvFtbdUoHnfQi5l7GQV9tDhV1EyQe4Q8zeclHTp2h1nsSn6WqNtKO2j/IEd1BiuLlK0INQfm64zw85bjA7UvsyOgEsaTdur5HEa1QBmsAf77GSM2+8bThugfjoNgw4AJk0GnTUqiiMbrii8rf3yq3vWUP02QSmQ7o22aceeyZst15gSzM68ZoStdB+MUGSufYh01hsZSLXFlYTv4oVGyN6Y0OPmX0vzUFOlSN7/CjD4cv/8EIjodcHraXhvEvgdp8nSl+yVV5Ns9hd+C4ma0h1UGqggfhOmG1HhnMz7X6ipdoydRYO/wASZ26BrU0pDSpLKsc/e9RMhFva6DOGOsXEk/pHqOWn7mbiZxWDSu8OVJBIEOAAsJatR+jfdfal2czgPlqs4pxkWdTSE2mH6Zo/OIpztC2YZZ5F7x6rAlGRjKH/nJYxKP8QWGwaYJhH1knZcdvHdyxrx+xOWSxUIpR8IOYpW+5sNzaE1BVbvoHr07sopSE8lw85/XIM2cX+xBZtbqaS5++98HomK2OaXAX7m1HzfhLShuNukZTJ9USl+ZYdITSEfnX7qe7DDFjMEK9C6S8l/MMB5hirzIA1w8eEWFZKcG/PI+8wugot+8wW6LV0liGGOL/lksnoUx2npt0KE4/VskbmyEgGdStuewAGtmiqwRarYuBCYa848R1tlJ0/5MceJxO/1kbpzdikLiwIYL+IB4ZLEuMcBjq6wo7Kx9qYUHG2XK4SBw5TZrCg0Wl1l6LLVwFi+kG2D6PMkkD5/kEFkHtxIVXpiefwOhPeP/oSxc6m0mICrVHq0lvcXD2uvA+osWB3djJPp9MmUO8UPunybMdcaKIkaa1c3W9NdNx77EbkhLwMC3DQVa7EmQRPsxHoJjnYXyjV2q
+X-HE-Tag: 1797542536-604860
+X-HE-Meta: U2FsdGVkX1/ylcRm1HxWSpSTfqrx4vrR8YjOjqer63ovyEN3xZ9RRgryAJhiJT5Uz2vZGKM4rfV7fcreGydnN/Q3TTbTvcfCovWhHcK+36E4cz6l3Xi6exk/9204ceCeqrhHG9ob/F9yUGu7Z0DxHurWnTiwbYpp6lp7fsy7tm0+1J+JtcUodKb6NkjiWwdaN2qjzo1PoYXk6PgCjr8b2kO1zwClw0IpvDB2XrTOWOuzzfF0p06DPGizHWYhwviwxlAOR6bQKNlVUUT3Y7X3Wv//69qCp95Jk9YltECgFbkUkIlJXKbtR0ogVIiXO81gvab/m8jxkroki2QeTmm67VtFxRbjJzv73pD2ZoXiGdangcxjS6s3vQv2ityFVRAJ2nGJCzZV9CSzqUknKmB/9gFg4uSDyrsmzc+SkArTNG9DfZj7RaanG6vzsmHALC+nDObCZ2HY/erxtH79yWr1yKgf22kFW5zEJQEH16k6cdfrusHjvnZQW+UmChV+f5HX4mamT255bKxq7V0RckJytu91if/31ey9YrEQgIWxNSgPwm6T3tWgDPOxgE5gpYsoDzYZyLlKzGx1/y/b79SUZAKmSWwzHFDPEPU3BPDhccVqvkqEzp41R3TfVOthgWqrmmhPfMkSnSGO3P3lj47V5yaYoSPMnKAUSAZWZcxQwn+zf7JI16GbYoXUNAop/o7DjN0R/019TaI2/G+7Mod0oBr+n5K7TWyayHYBM1NGAui4VquPreDpCkW41kyZi9BJbYsPfRM12++x3ODjhH/2S9OF/W8Sn104YgbPkvVYtHwC11UP2wdD3E4TZR9+3KYXKQbNQu1j2mcEMmLNigGDmsdB7DLyMBqND0WgEiUr3aHAC1gvhNGY8TWAuTEbxKlcXK2z7LU58HiGwlWcSROAW5A5Ffd9/bwc7V6JyrQ+BBdHKo7BfGdbTbWHWpOXJjxCqlEkldM6Wgvrt46MeSe
+ RIC8MnRJ
+ L12WPQ+70RsdUT93D04echIv7aMB9D0PTcZN+MEi28FpQ5cI7qiaBBW2y82uLRBRQf7nfVbC2esjMSSSkNZ97FTXNlRgN1uPUA09MTO5do53j7HeZEy6rrwCAcw+ZT1B6sEHeCc2VhiFWNjsYQe7PGJJP7dv3sPnmc+C1Mu4XDvAWVzjSzw6PksCPT15MhfHSKRPS0CAjJcBFIS+2d5gWKwwxGfGVVeF38F+CaUeNQ9HV7T3S8Nh3G0+0DvKl+uD89PI7clzd7oaZSrtmtCdBCjoFVSCVrpBAPSRY7O437YM8G4zeSCX7HetvXThuLLIDfCDUad4Z+jNz91Oo1I7LNqrZE0GEjNUMzUavYfC96C7mCR5fULrOUI5conmRnzhAcGhF5n2+7GS8Rn5DFIxnQY52lG1wgch6poCa7ILcQ9QlhiO9/m8nf0vTCXubbQ55q1lkNminzKFZi13OyNM3JtXQayx+ShRtuAIhROZc/5od9Lh0ujVkcrKmEnZ0UTt1rVQDquEnFdRIdyUlWwADqqK3qbTPQyu3T+OQB+XEl9r4jC11i1+wR2MaMaGvujKrQt4R8vbleEj9rwxQ38ChXpO9D0ixxwEttzr6MWTFNPng90kmV34+l1Lx6V9yud0q8aEoTtq5BpQm4roBaxDcJGfn8Wi7COO/sKayf4H/tTGiDz4n0+CzIZhIz18uFITRRt9u99yoKlwgrMZoQsS7O1geNEf83FzGhdlaw8Gge58L0lQw0p8WNQiV1EtF0Ty4MyH4vCAxg9jMu4RnW8Te4hr80v7dzj7HUC4GvhYvDWVcroQclOsituvFeKVVck2qUGKzhsE4eRJuh4pqcMPSHHYfqftn/GhypmE4B0oGeX5ZNFQVXxAa3PeneypDYJ2Dev9QDUpT4pY7ev6M/pwaRVg5Zd/lXHgcqg/8gBh3t7m45aQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,118 +101,50 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] prctl: PR_{SET,GET}_EXT_NAME backfill skipped UAPI numbers 17
-  and 18
-- [Medium] prctl: PR_GET_EXT_NAME omits buffer length and unguarded size
-  coupling
-- [Low] prctl: unnecessary top-level 64-byte comm zero-init in
-  sys_prctl()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] lib/string_kunit: static task_struct in
+  string_test_copy_task_comm()
 --
 
-commit 2314bda6691221924661599ad01d45ca88a27c16
+commit ddbb13bfaeea27931c56d7e1a50e784632d86b4b
 Author: Andr=C3=A9 Almeida <andrealmeid@igalia.com>
 
-prctl: Add support for long user thread names
+lib/string_kunit: Add test for copy_task_comm()
 
-This commit adds the PR_SET_EXT_NAME and PR_GET_EXT_NAME prctl options to
-set and retrieve thread names up to 64 bytes, relaxes the set_task_comm()
-size assertion, and enlarges and zero-initializes the comm buffer in
-sys_prctl().
+This commit adds a KUnit test for copy_task_comm() covering equal,
+smaller, and larger destination buffer sizes.
 
-> diff --git a/include/uapi/linux/prctl.h b/include/uapi/linux/prctl.h
-> index b6ec6f6937195..7fe4afd30926d 100644
-> --- a/include/uapi/linux/prctl.h
-> +++ b/include/uapi/linux/prctl.h
-> @@ -56,6 +56,10 @@
->  #define PR_SET_NAME    15		/* Set process name */
->  #define PR_GET_NAME    16		/* Get process name */
+> diff --git a/lib/tests/string_kunit.c b/lib/tests/string_kunit.c
+> index 0819ace5b0275..caa407b360736 100644
+> --- a/lib/tests/string_kunit.c
+> +++ b/lib/tests/string_kunit.c
+> @@ -881,6 +881,51 @@ static void string_bench_strrchr(struct kunit *test)
+>  	STRING_BENCH_BUF(test, buf, len, strrchr, buf, '\0');
+>  }
 > =20
-> +#define PR_SET_EXT_NAME    17		/* Set extended process name */
-> +#define PR_GET_EXT_NAME    18		/* Get extended process name */
-
-[Severity: Medium]
-Should PR_SET_EXT_NAME and PR_GET_EXT_NAME be appended after PR_SET_CFI
-instead of backfilling 17 and 18?
-
-Those numbers have been unused since commit 651d765d0b2c ("[PATCH] Add a
-prctl to change the endianness of a process."), and newer options have
-been allocated sequentially at the end of the range.
-
-Reusing 17 and 18 lets existing seccomp-BPF policies that filter prctl
-options by numeric range (such as option <=3D PR_SET_ENDIAN) silently
-permit the new calls, and collides with tooling expecting unassigned low
-numbers to return -EINVAL.
-
-[ ... ]
-
-> diff --git a/kernel/sys.c b/kernel/sys.c
-> index 6a72c7e644e70..019e64841fc58 100644
-> --- a/kernel/sys.c
-> +++ b/kernel/sys.c
-> @@ -2538,7 +2538,7 @@ SYSCALL_DEFINE5(prctl, int, option, unsigned long, =
-arg2, unsigned long, arg3,
->  		unsigned long, arg4, unsigned long, arg5)
->  {
->  	struct task_struct *me =3D current;
-> -	unsigned char comm[TASK_COMM_LEN];
-> +	unsigned char comm[TASK_COMM_EXT_LEN] =3D {0};
->  	long error;
+> +#define TASK_NAME "task_name"
+> +#define TASK_NAME_LEN 9
+> +#define TASK_MAX_LEN TASK_COMM_LEN
+> +#define SMALLER_LEN (TASK_NAME_LEN - 3)
+> +#define BIGGER_LEN (TASK_MAX_LEN + 3)
+> +
+> +static void string_test_copy_task_comm(struct kunit *test)
+> +{
+> +	char str[TASK_MAX_LEN] =3D TASK_NAME, copy[TASK_MAX_LEN],
+> +	     smaller_buf[SMALLER_LEN], bigger_buf[BIGGER_LEN];
+> +	static struct task_struct task, *tsk =3D &task;
 
 [Severity: Low]
-Does comm need to be zero-initialized at the top level of sys_prctl()?
+Should tsk be allocated with kunit_kzalloc() instead of declaring a
+static struct task_struct?
 
-The commit message says =3D {0} prevents PR_GET_EXT_NAME from leaking stack
-memory without CONFIG_INIT_STACK_ALL_ZERO, but strscpy_pad() already
-writes all TASK_COMM_EXT_LEN bytes (zero-padding after the NUL, and
-writing every byte on truncation).
-
-Keeping a 64-byte zero-initialized array here adds 48 bytes of stack
-frame and redundant zeroing to all unrelated prctl options.  Moving the
-PR_{SET,GET}_{EXT_,}NAME handlers into static helpers (like
-prctl_get_auxv()) and dropping =3D {0} avoids both.
-
-[ ... ]
-
-> @@ -2616,6 +2616,23 @@ SYSCALL_DEFINE5(prctl, int, option, unsigned long,=
- arg2, unsigned long, arg3,
->  		if (copy_to_user((char __user *)arg2, comm, TASK_COMM_LEN))
->  			return -EFAULT;
->  		break;
-> +	case PR_SET_EXT_NAME:
-> +		if (arg3 | arg4 | arg5)
-> +			return -EINVAL;
-> +		comm[TASK_COMM_EXT_LEN - 1] =3D 0;
-> +		if (strncpy_from_user(comm, (char __user *)arg2,
-> +				      TASK_COMM_EXT_LEN - 1) < 0)
-> +			return -EFAULT;
-> +		set_task_comm(me, comm);
-> +		proc_comm_connector(me);
-> +		break;
-> +	case PR_GET_EXT_NAME:
-> +		if (arg3 | arg4 | arg5)
-> +			return -EINVAL;
-> +		strscpy_pad(comm, me->comm, TASK_COMM_EXT_LEN);
-> +		if (copy_to_user((char __user *)arg2, comm, TASK_COMM_EXT_LEN))
-> +			return -EFAULT;
-> +		break;
-
-[Severity: Medium]
-Should PR_GET_EXT_NAME take a buffer length in arg3 instead of
-unconditionally copying TASK_COMM_EXT_LEN bytes?
-
-Permanently binding arg3 =3D=3D 0 to a fixed 64-byte write repeats the
-extensibility limitation of PR_GET_NAME instead of taking (addr, len)
-like prctl_get_auxv() and returning the full length.  PR_SET_EXT_NAME
-likewise rejects arg3 and silently truncates names past 63 bytes.
-
-In addition, PR_TASK_COMM_EXT_LEN in include/uapi/linux/prctl.h is only
-linked to internal TASK_COMM_EXT_LEN by a comment, with no static_assert
-or BUILD_BUG_ON.  If TASK_COMM_EXT_LEN is ever increased, PR_GET_EXT_NAME
-will compile cleanly and overflow 64-byte userspace buffers.
+Declaring task and tsk as static keeps a full struct task_struct
+(several kilobytes) in .bss and a pointer in .data for the lifetime of
+the kernel when CONFIG_STRING_KUNIT_TEST=3Dy.  Allocating it with
+kunit_kzalloc() lets KUnit free the memory when the test finishes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-tonyk-long=
-_name-v10-0-84c6c6e7172c@igalia.com?part=3D6
+_name-v10-0-84c6c6e7172c@igalia.com?part=3D4
 
