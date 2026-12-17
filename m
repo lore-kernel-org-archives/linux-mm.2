@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BCBCB606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 05:48:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6A643606A320
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 05:48:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KnbenrRD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrivkK6W
 Received: by kanga.kvack.org (Postfix)
-	id E7F066B05CA; Thu, 17 Dec 2026 00:48:16 -0500 (EST)
+	id 15F936B05CE; Thu, 17 Dec 2026 00:48:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E56B86B05CC; Thu, 17 Dec 2026 00:48:16 -0500 (EST)
+	id 137016B05D0; Thu, 17 Dec 2026 00:48:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D92E96B05CD; Thu, 17 Dec 2026 00:48:16 -0500 (EST)
+	id 074066B05D1; Thu, 17 Dec 2026 00:48:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id A043C6B05CA
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 00:48:16 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 2C054A01F2
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:48:16 +0000 (UTC)
-X-FDA: 85552394592.23.46223AF
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id DBC6A6B05CE
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 00:48:20 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 66F04C01FC
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:48:20 +0000 (UTC)
+X-FDA: 85552394760.27.16CCDC2
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 6497518000E
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:48:14 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KnbenrRD;
-	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf03.hostedemail.com (Postfix) with ESMTP id B67C520005
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:48:18 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UrivkK6W;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797486494;
-	b=tP2yivqQH0xU+2XyBQjqJkpHTGT07FKE6d1B1kXkm+LV5MKsjcOzRUXy6PbJRpbue4czfZ
-	zD23oUSfbgJc2VKxxS1i84D1HCTGb2ZOmLEEP4uqbFtJC2f2ti5Rakrk0Cft31l46hUgXa
-	zeVSUmrEb6kptx/ZfxNETXKL3RlXCiA=
+	t=1797486498;
+	b=USmn1+70vELEsvIWkIxnG+qY51FE12yK+s+fTuCDjZnyQCQe9EnQmT5PYafWB1OSe7Ir1I
+	p63YI5h4Y6BdFvatNDmqGRWK3oU4B6mcqjbV6E4W+0h8qVuarjmeJEb/XDZrLMWlxfTYed
+	2ZyeiLu9g372sweHROyPaUBkiWMDn4Q=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797486494;
+	s=arc-20220608; t=1797486498;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=kXSmm7y1FRV9kxWIamVNM15qjEkDYYqLx/ctresl+1M=;
-	b=HMM5PKl38W/eB4HHMwv0NeBdhnn7cHDtnyQ1E790BFaRJ+R5PWPJ5hQOzgnzv4jUO0Bjwr
-	x0ejvwGcdQgpjgysxSCgqpR8aDryMKidflCPsxDoaMz6IMu4NbC8QfMnS+LOzdPzGKliKW
-	zzoC8R7kl6qFQGUq4g6HqqpfJ7JD2Oc=
+	bh=fqlXIrnR3JuPcGMPYLbQpGhZe1yEAWepcc+SIbSA4C4=;
+	b=Am7x2BS89sBJDMArZmsWcws44xdyWQHKZ6zwuwRMH4U18yDraX1XbK2BV27rTv21XvmYl1
+	iVwjLmFhBxSjz4q6iacU+QISMRctK7cBqTDLGN1a4wW0fMbUmLLK/wGz4yvhjKpmq8xfEy
+	FMgwk3VVW+gJ+Nbwv3xmvGObJpuEhhc=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KnbenrRD;
-	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UrivkK6W;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A339440360;
-	Thu, 17 Dec 2026 05:48:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D5651F01565;
-	Thu, 17 Dec 2026 05:48:11 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0D57440991;
+	Thu, 17 Dec 2026 05:48:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F5921F01564;
+	Thu, 17 Dec 2026 05:48:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797486493;
-	bh=kXSmm7y1FRV9kxWIamVNM15qjEkDYYqLx/ctresl+1M=;
+	s=k20260515; t=1797486497;
+	bh=fqlXIrnR3JuPcGMPYLbQpGhZe1yEAWepcc+SIbSA4C4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KnbenrRDWuuC4dy2FclrJTBT/5+q/tfQIACFXKCBgcVlQ2KmPCoCxmOY7CncDa4uD
-	 kB7pUqu2hnBQ8PS+kevSxDsSDLFe6qa4uVW1kMxxlOFY5NC/Fa7KcNYGtKQWQ6Lj2E
-	 trro5l/sgAmk4egMe1qqKBN1lQEuFzDP4K8fAsyNduLix7jIKd+uLQDo36Aa0EiyNA
-	 3DQi98Y6N5EcDixfJ8dktetqjfTyvYig0J1ggHQ3V2me3mzqGJc9cMIwTfHpr3TtUU
-	 jaTzwEfOjIlmLV6kpIlw+jgGNQUDL+9oaJ6yY8QMvA5EP54O2oyR0jjT/xmdWgjFyK
-	 hytCBC9tWoe8g==
-Message-ID: <sashiko-outbox-274559@kernel.org>
+	b=UrivkK6WXiBmRMUf77BAaDOLDFrVuAH+YGnf/VTUezcIkDq2LD2Yo3CI16KCx8dWN
+	 VP/SVNrAkJWVTcI98eFL8RufeUgRetShxwkS1UIl7rGctzc9L0Da9q+banu72A1Ny4
+	 JAKzJnqKwOAqEqh0HZ/xixs5nbQ+HeeMwV3lt3NRQcE91jBp3/GEsRpRSijQIguuDc
+	 LwYjnwUfZEDsqP9Uc8gk89k6Iyxqgs0CA7FAlCAmzI44Yecxbn7IqmKAm764skNcCk
+	 MAxuhz96SyZlPue2W1A0i2jderEG0Yezx1wUO898tdG1LxUvknmda6TTsALtPPjrqO
+	 9F4EM+z60CqcQ==
+Message-ID: <sashiko-outbox-274563@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 33/37] swiotlb: Avoid redundant clearing of shared
- pools
+Subject: Re: [PATCH v12 37/37] swiotlb: Make rounded early pool capacity
+ allocatable
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QW5lZXNoIEt1bWFyIEsuViAoQXJtKQ==?= <aneesh.kumar@kernel.org>
 Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Catalin Marinas" <catalin.marinas@arm.com>,
@@ -84,26 +84,26 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Catalin Marinas" <catalin.mari
  Zijlstra" <peterz@infradead.org>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Gerald
  Schaefer" <gerald.schaefer@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, x86@kernel.org, dri-devel@lists.freedesktop.org, linux-mm@kvack.org, kvmarm@lists.linux.dev, "Oliver
  Upton" <oupton@kernel.org>, media-ci@linuxtv.org
-In-Reply-To: <20261216053807.127524-34-aneesh.kumar@kernel.org>
+In-Reply-To: <20261216053807.127524-38-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-34-aneesh.kumar@kernel.org>
+ <20261216053807.127524-38-aneesh.kumar@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 05:48:10 +0000
+Date: Thu, 17 Dec 2026 05:48:15 +0000
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 6497518000E
-X-Stat-Signature: rd36931syk115b7ibhbpb6hags1wa556
+X-Stat-Signature: 4txyw17tsmmrsr58zz8nsuqbiqj1138q
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797486494-57025
-X-HE-Meta: U2FsdGVkX1/ZnOX8vUzC9xBFH7qOpH30vyrpM+o2EtAbtfGtde0vDBM1ppaHnlPbbsGpBpJRWADiqqBZuSs+Xmp1rPg4jYyfm01omGvg3sKtSEjquIXsATNnOlDBZNl4cCh3/gi19JoNc4z0Dzj0ibdasOA6AzS6nNKfo8CeDd+/99Ui9Fin0DxMGHt7odV/+rygwpM2ASu6l4+FWw1GreBnUIPMUkvmZErOXIvFTorT95YllX8j55GozA5mo6qpa1kdLInm8ECedtIeQjaA0VbKpiEUBrBDqOU6zrrdmiadzo8vcQ3v/y/jfnDiGZkbWqlxNKwpt/+GEHjIDngoVpOWDxhbOdcmKyH1QWX81BIGAU3Geu0VEW5MNNza1Rc5WljxOGp8l76IIhFWkNo3k3bJcw85kuzSw7ITb7RHNVv7rzSfTeBvkGhFYitUj2WHPRmWneEKAnUd406EzAJWxJepoKJuZEkgML2uAF17X9bO+gjg1wOpkaNQ1WWRZ3GrmMT2Ha18vo3pWY6/eiiDmgbMnL30JolkF1fiD2EZdKDfwTjk1+HsWazyK4Y77sjhgXoD12jW/E52g6Xxebp1GogXa4rls3zlMVZ5EKghZr5JzzeF/vd0gfs8CzJQXj3HSmQxXZ7lOQ/DFGd3nr2Ik1sv/1W7M5AGyLMi0dr1PQXSHNSBL4RqRzyQvmXF0FgNBgh4dvQY5oM1srWk89j1gznA8z2Mr9rHMi268nlHqJHauEROc0ZrcgezFUC4SjBwkc5u19lBajZr+eRbbsYA7+9+DKaZtixOIdxArL5WOwczGqgOEEiuFL/4oVSDDriLGVFfmmcjIE+zED80CHLM8xl8hSM6LNYeKDEAZUZp80SxEdykihF6Fa6z1LLTfMsbuZBqeajEDraiPnagtWRbvzx3Ob3twh7bhmrQkL3uT6ltiAB3IsPiLD0Y2iFFmJkDvFJFQYp6iPj22WE6UPZ
- O5Y2ySob
- wZ94N/liLqgw+neb4kq9+hq5WZv5KghC6dpbHWozBrhU7wvKtxOFGwVwmiih9SSxigBglU2bkBb+9KxQrd18ufbECwyA5yoqDMjoe1y8PAMln/btJc+Gd022rOxP8i1CWbrc+V8vbgYrOZCDEac23erxGcOsCDvO8h0zc7PsaAcLffTRPSsQ8ilGnZXsKDEmAOiQR43JQLJPTXGeS6+34eNA9SqKVi9aH3jWY4hnCy7IBQJvAnfvm68MB8BCdp4n+bdonqvokk2Ay8XlJJOXbyFQ82abguGK6avst8svZ0Qt6w44+hZrQTRwWtZoakGYIjJTsZEy58ObBx6ne0CnjKObOrbQ6qbTDrQB6dTl4mFohpwYPnTYNX2dSQWAqjD0v6FzjA87h3Tiz5Yp3mxxCX7zAdFxxgACGOX63n/9Q+y1W7PNUYt/Hedow/Y9vn43tjlSPtwu39lyJObT02kmTe0KMCisxOU6fOy86aKF78qXoIbLuJUmHoDvqWps+mza3Y7SIrmBuRWHBhq89weX9dtr5Z03gnCOXOXFfqo1BhK6H0EJotd4WsTxbFx+ETujkfFygJ8SXrXvT47TAKV28rrGHaEtpcHlp/2Etr0WV5SwLxeQqF6xYAoLGLLGcywv/FDm0qtS61BSbu+T1IE2bPq5sfCspm5QLyUK3qwPgN2BGxdV7hXPAYCFBYfW+nPk0jcUNd+bTVAND7Yqyqk3C6p1ECPU/hX3j4jDleN0aWS9fzbNm0sg9PyyRGuWerJpsip1gsvfXwqqCXXtSl6cRJFYGksnBrTe43tv6tEAERXmGVkKg+Yii//HDBg==
+X-Rspamd-Queue-Id: B67C520005
+X-HE-Tag: 1797486498-599033
+X-HE-Meta: U2FsdGVkX1+b4SIgvI3ZYC19X3P5ZqlEPOSBma0BYja54LOvvsekWy/NH0uLyEdGgejt7VQdUTLRfRDEjW8ThDjU8O0NhrKg3M1l9oMnwh1LRffRS5mUKpRa5z6fq9VaY1QAgGV7nhTMhaH/I0u4iGNgvMQx0Y/KyazctkQfEIq2B7mCj5DkWVjx6rMne9PVpHe3Vw3xvG6rCVprtmP2+dASHWstDhBhxgoQrrmaPpo7LuURKUvA7HaJ3YQON/tZ7MK21Zh5a5MjJG1QSvH/rTa1P+ruwKQXF+dKNETHh1r42n/AYQm8X6M//wLQLkfkt+XXAmLkjnuhbj03e8s21fQa2X8WdTEy0HKfehgX3qDqACP/lu/xTihw9pvLJD0REgOgA5AFpAdOPF7ZRqAEHaI698DlNtqK3ShOQq89uXYb04+zHvENUVcn7BkTlekjiwWSFwnRnand8ODoym+Y8PBOEI/aTRCBn8LgXQODyN7vvYwJzRnBbzuF4yyjN6dWEBxxMD9hylYkBzD978W52pKrap8gApg0CbGR/ESsrH5uUWIuz7WFy1NfiWcd3168ByDTyck9+Hf/vZ39DugwjuYmDZ0jBEGrur481fxImN6p9/V5TGfPBCxt0bhjPjdUgeFWGH/As5CKyXx3vzhf/MgxzxpjvPEM1j4V6zXg5bRzzRHmUdmL3S/irn1n0FBuJ8JtL4p2bcDXyupBg/BrPhBkvJ9/QKxgcxrgbs3JSiWS4X3ItW58BAjhzRcFaVgFi4pHglpSzW8LbiZ7edSBakJvDbb1cM6jkK1OviS8dJ+jUuz1CA4j5+wQyj+SMdXY95iBnd5t/7tqfEaj4QuX4vZIM/WSNrWsnMQYwwGaT3gwas5eSNsNAw3sy9gtt59fhmgB7iThrWZKri/p41zVS3EdA5TxX+SEY8b/Ad2nJVh3lMB2i532plIlHsWNJT95TWEc9Dt18Uayt+PVTAC
+ RI8rps9T
+ umiyWgNism9eVzwzEx8vGr6t+oznErrrKSiQ6MwzRZqmRf7tlQfagBiIpger/B8+G++482wcTuFO0HbEhv1gYyD76clccX/vc98jHwKwXgTUA12jll+xg1xBf8MHMUPsYCLyqAnciMCssSItnyBRMa+cnWJg3jlXuRDMJT29wVqOX6axj32kmPwsAXY+MCf2zO/48C/HnzyN7AK94peVqjOTO9mDfpcwo36r5l3BPLjKWxcTkYoa4nlZkbOe5NfzlIfYfUdvmxAlGt1GQljhF97nOecca7cngMt/4d6YGTNBc2UJgg1kAPHhd/zRdnfT+ZmtJRzCB1WAxNKrY+MZXDdjR5L2qduD+KS0XFB/2Sx8OhkV3UOFriY80Sj8aRmOf62Xe5WjHE7QE6yjeFwYia3VnE5cYvOsJMnjqk8IWi2vUAibI1TMrGEnrA+as+M6MsjK8I0Fn/M+P6WHO/Rr35UkmrlJeFl8sSmfZWJwoUKVFgZVtWjK8v3gJOuE8uy1m+xe5GAC1mZUBvTqDV/lOmWADJwYExuVNw/+vdh8gAGU+hC59FCPdELU/QUrjvWW3FqI65M5kaUsEYM7KqiChdW8zzjtJVwwIvJWgupDT/y6WWP83giAOfxSX3fYI78otT6MznST4Zv0fPJE1L7SP0a6xnZtDW4+WaCjUhy+hqnUJ6eULDnxYFNSeTg6z2fLv+BBET0lzut6FMl99SCdp0SjNMVxrl0KAXmM9SnMW/HS99Sci8/K/QvxmMDWT8idKdisqTQwKj80B57g+9LCmjfjQeuN3bsA2g0HgFXkSYJ1aTmnnLNZDaXRVfg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -114,50 +114,57 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] swiotlb: swiotlb_memblock_alloc() still eagerly zeroes early
-  shared pools
+- [Medium] swiotlb: unchecked overflow in swiotlb_align_nslabs() causes
+  div-by-zero
 --
 
-commit 7b61c31e61e595a33d9e0a1d696237e7f0f61e71
+commit f524b62bf8a78a4441e1ba25d1d644f0a7bfe4db
 Author: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 
-swiotlb: Avoid redundant clearing of shared pools
+swiotlb: Make rounded early pool capacity allocatable
 
-This commit passes the pool's shared state to swiotlb_init_io_tlb_pool()
-so that shared pools skip the redundant memset() during initialization.
+This commit returns the granule-aligned slab count from
+swiotlb_memblock_alloc() and uses it for the remap callback, pool
+metadata, area count, and subsequent pool transitions and teardown.
 
 > diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-> index 87902ae26a40e..18ed9652aeb12 100644
+> index 9df16ac47c44c..32908a559bcfc 100644
 > --- a/kernel/dma/swiotlb.c
 > +++ b/kernel/dma/swiotlb.c
-[ ... ]
-> @@ -526,7 +529,8 @@ void __init swiotlb_init_remap(bool addressing_limit,=
- unsigned int flags,
->  		return;
->  	}
+> @@ -329,6 +329,15 @@ static inline unsigned long nr_slots(u64 val)
+>  	return DIV_ROUND_UP(val, IO_TLB_SIZE);
+>  }
 > =20
-> -	swiotlb_init_io_tlb_pool(mem, __pa(tlb), tlb, nslabs, false, nareas);
-> +	swiotlb_init_io_tlb_pool(mem, __pa(tlb), tlb, nslabs, false, nareas,
-> +				 cc_platform_has(CC_ATTR_MEM_ENCRYPT));
+> +static unsigned long swiotlb_align_nslabs(unsigned long nslabs)
+> +{
+> +	unsigned long bytes =3D nslabs << IO_TLB_SHIFT;
+> +
+> +	bytes =3D ALIGN(bytes, cc_shared_granule_size());
+> +
+> +	return bytes >> IO_TLB_SHIFT;
+> +}
 
 [Severity: Medium]
-Does swiotlb_memblock_alloc() still eagerly zero early shared pools before
-this call?
+Can swiotlb_align_nslabs() overflow and wrap to 0, leading to a
+divide-by-zero panic during early boot?
 
-Earlier in swiotlb_init_remap(), swiotlb_memblock_alloc() allocates the
-bounce buffer with memblock_alloc() or memblock_alloc_low().  Both call
-memblock_alloc_try_nid(), which unconditionally zeroes the entire buffer.
+Neither the left shift nor ALIGN() checks for overflow.  On 32-bit
+kernels, passing swiotlb=3D2097024 on the command line causes
+swiotlb_adjust_nareas() to round default_nslabs up to 0x200000
+(1UL << 21), which wraps bytes and the returned slab count to 0.
 
-When swiotlb_update_mem_attributes() later calls cc_make_shared(), the
-full buffer (up to 1 GiB on confidential computing guests) is zeroed a
-second time during boot.
+swiotlb_memblock_alloc() then passes 0 to memblock_alloc() or
+memblock_alloc_low(), which returns a non-NULL pointer because
+memblock_add_range() succeeds immediately when size is 0.
 
-Using memblock_alloc_raw() or memblock_alloc_try_nid_raw() in
-swiotlb_memblock_alloc() would defer clearing of early shared pools until
-cc_make_shared(), while private pools remain cleared by
-swiotlb_init_io_tlb_pool().
+swiotlb_init_remap() propagates alloc_nslabs =3D 0 into nslabs and gets
+nareas =3D 0 from limit_nareas().  swiotlb_init_io_tlb_pool() then
+triggers a divide-by-zero in nslabs / mem->nareas.
+
+Checking for overflow (or rejecting aligned_nslabs =3D=3D 0 in
+swiotlb_memblock_alloc()) would prevent this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216053807.1275=
-24-1-aneesh.kumar@kernel.org?part=3D33
+24-1-aneesh.kumar@kernel.org?part=3D37
 
