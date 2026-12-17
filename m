@@ -1,92 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E636C60A380C
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 17:09:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A6454606A329
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 17:09:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ark97+7P
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c8LDJs3G
 Received: by kanga.kvack.org (Postfix)
-	id 843046B05B7; Thu, 17 Dec 2026 12:09:00 -0500 (EST)
+	id 891D36B05B9; Thu, 17 Dec 2026 12:09:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 817F66B05B8; Thu, 17 Dec 2026 12:09:00 -0500 (EST)
+	id 841F36B05BA; Thu, 17 Dec 2026 12:09:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6E2556B05B9; Thu, 17 Dec 2026 12:09:00 -0500 (EST)
+	id 6E2936B05BD; Thu, 17 Dec 2026 12:09:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E2EE26B05B7
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:08:59 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 5A1CD14029F
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:08:59 +0000 (UTC)
-X-FDA: 85554109998.11.999A23C
-Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 8DCD44000F
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:08:57 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=Ark97+7P;
-	spf=pass (imf04.hostedemail.com: domain of 3KBckawkKCEcynwpq3jwppxxpun.lxvurw36-vvt4jlt.x0p@flex--penghuang.bounces.google.com designates 209.85.161.72 as permitted sender) smtp.mailfrom=3KBckawkKCEcynwpq3jwppxxpun.lxvurw36-vvt4jlt.x0p@flex--penghuang.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 278EB6B05B9
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:09:04 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id B6DC540363
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:09:03 +0000 (UTC)
+X-FDA: 85554110166.20.F8B8CD6
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	by imf18.hostedemail.com (Postfix) with ESMTP id A98791C0019
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:09:01 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=c8LDJs3G;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf18.hostedemail.com: domain of 3LBckawkKCEs2r0tu7n0tt11tyr.p1zyv07A-zzx8npx.14t@flex--penghuang.bounces.google.com designates 209.85.167.197 as permitted sender) smtp.mailfrom=3LBckawkKCEs2r0tu7n0tt11tyr.p1zyv07A-zzx8npx.14t@flex--penghuang.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797527337;
-	b=Fc+q/lQhlsSqHGoKWfE75eXpwegDnRRhelRBd9H3yZ1LMH53rzGHcJpQuPry6c87b6yygE
-	+mO90nRdwuS/27eRG9LUAgVPuIrKZiEbRRWxLAuemoBUdfEnWPZqkZxaemfeeNY8NsF/WD
-	H4UHII+fVzEKYf22HZPoWMAxcHJI3xY=
+	t=1797527341;
+	b=uYkF+dlaqLZo2NgzjW07sFQCLCntBezIUFEULbtQhzOGGVwvnJ2yz4UGKKPH5xBXi2RE+p
+	6zMLPT7CINrkMDVPK6EUz9FwdPEuTVKnMwHlK5c2l8MjwJn63TkCGtE47TshFNsxE5Xz2q
+	VqMjkrYOWppO4v3u3VpbDwJh4DJXx80=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797527337;
+	s=arc-20220608; t=1797527341;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nOZCoAD+aGRhu4q7Y1pSNljZ3zRjGWbSX9iohk7/+Zc=;
-	b=lx4XVXQEtwwEhDLVw6kE4oHjBWga+zEpWH3pgpglSPoggmG+Q8HiqA/iwuagI3+KEeA/mU
-	G2dSKVjGGtalJAq5NPr9Qnyrq+G5777d6OjlRjytlKWur1Ux97Aq3IDDQZ+DsGlMcnp8P5
-	lStK7FcVVfSI4xf5J5RNKZV6fe3I01U=
+	bh=xeINmtoSlFcsyW8vwzCc3PPJObFoZr3+VJOerGioSUA=;
+	b=L+IIB2Ixie19GwIMFbmQ9SMqHiLTwwxRis/UcwRlZvAhfGplY+WV1m7qQdRpEt9SMfDdPh
+	jQT//nKX75pbuRpeio1aczHW2niPrXVlJsCBx1y2LHOZ7zRq+xs1MrtEN9NEwGajbQxZ1E
+	64B613h/uBa/aMSQKQw5ynmpxN/oyKM=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=Ark97+7P;
-	spf=pass (imf04.hostedemail.com: domain of 3KBckawkKCEcynwpq3jwppxxpun.lxvurw36-vvt4jlt.x0p@flex--penghuang.bounces.google.com designates 209.85.161.72 as permitted sender) smtp.mailfrom=3KBckawkKCEcynwpq3jwppxxpun.lxvurw36-vvt4jlt.x0p@flex--penghuang.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-72738a1bea3so705700eaf.2
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 09:08:57 -0800 (PST)
+	imf18.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=c8LDJs3G;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf18.hostedemail.com: domain of 3LBckawkKCEs2r0tu7n0tt11tyr.p1zyv07A-zzx8npx.14t@flex--penghuang.bounces.google.com designates 209.85.167.197 as permitted sender) smtp.mailfrom=3LBckawkKCEs2r0tu7n0tt11tyr.p1zyv07A-zzx8npx.14t@flex--penghuang.bounces.google.com
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4fb73e868aaso1180464b6e.0
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 09:09:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797527337; x=1798132137; darn=kvack.org;
+        d=google.com; s=20260707; t=1797527341; x=1798132141; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nOZCoAD+aGRhu4q7Y1pSNljZ3zRjGWbSX9iohk7/+Zc=;
-        b=Ark97+7PBeLhhdImr7HZ/adfNI7s9rtdqZJXKqWtswCfyuI9uzfFuXxg0qq4evWPyJ
-         mBcTHBidpa+kv/PX0X1gbZrzkCASqJviao01n74U4qYTKEmFE/qvyS8DUxiNMArbjC+w
-         t0pwZ4ior0xpmNbMpvK3/3FKDXWgVHh8o7e5xU5YPfGq2FRBSvvuSxUzEq4uCJBYffQc
-         eRo+VL6Ucq2GLXcgiuPCzJ0k1gi7TIlMxCx98WUWHJRyJYktGfJfFFiux+JF5Ug8lfKL
-         Ps2xaC2fdb4eQjnV5YacpxWTpP4+y7NLmpWiLSDEGg9Ygsbelz5KHbMAtI7Odk5iuHYo
-         EyeA==
+        bh=xeINmtoSlFcsyW8vwzCc3PPJObFoZr3+VJOerGioSUA=;
+        b=c8LDJs3G5pdTkgNRNNBD63pj80gdzJ2QkHBkJWJj0xM3/x0Jq5m3N33Uu/TFDR/fkM
+         66eaY7y8MWNV9h5K4WUrAUXmCmxtta5j4T5EqfAMmROM+osZmZmeiU7RNWArXtsBVqRA
+         rLiVMWXMZBf6Xy5zbqth5jUw1rBtL5ziHj9C+sMFUumTnpJCy0QkxjOEv9gDumisZ6ET
+         /liSJW7wJ3HZ2x9AqyK8vZ2Ud0LdxDY+BVdqyWcut9QeOTLQtHYXobREhe/eNXEBbYLS
+         Tpe5wY9NoUW/+stqvvYCkHiNAJX1zDnGCbKR1Ka6/A1iG/d9E0akmYocQ28chtkMUDQT
+         0+Hg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527337; x=1798132137;
+        d=1e100.net; s=20260707; t=1797527341; x=1798132141;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nOZCoAD+aGRhu4q7Y1pSNljZ3zRjGWbSX9iohk7/+Zc=;
-        b=kxCmbS/r+8tUkbNzJ3u1aKd4VuZS4Y6T3C/nK99WIGOEBOdyjfTmuXl6EOGYuLffe5
-         3cC2DHBs8eYB6GIqcKpTFAJ7ag3jTpsPCDCic1mK+hRJPfdMyLfkiUSpyeY5YM4Cz0M8
-         Qzf4nKsSIg+xax61jurBpejOZX7P3i2TPTJmbRSs1ZUzHTBP22JjwWE2ziOezb2/QgBh
-         sVF1430v41At0B42qMli/Bqtn+Ambr4WOl5XWDqHWImds72fFec/R8ecXWYYp3OjmQzR
-         R9jg/AR7F1PevCgJ2H5m0NfpxwYOpTMtWr/JVh25aKV10IpydKhtVAGkdNZ7jpPLETIk
-         zIww==
-X-Forwarded-Encrypted: i=1; AL+hErFpVZ3G4sYbbGzEE2r81b93rr+9h872vzvWUHGRxT6k0EAAaaGv20uNq/+x/sRkrMQ9DRd14+lqyg==@kvack.org
-X-Gm-Message-State: AB4q+uF7yB9LJRgupTh0t8nTDEBacRLwjnbzL1c4msKc0NqruA7vZf47
-	iJashkvF7h4IoGyygE3/WId7pt5KrJsAZMk6eZaxYix5fdsz9GLdjpoWM6v9uUfvHXXR0mYwiK5
-	eJMaXCBGTlO7upfNyjw==
-X-Received: from oobhz13-n2.prod.google.com ([2002:a05:6820:4d4d:20b0:71a:ef5f:73d])
+        bh=xeINmtoSlFcsyW8vwzCc3PPJObFoZr3+VJOerGioSUA=;
+        b=VMTFR1k5wNnHCvieq7vy17S3i8bBfg7gFNw41wP26nDpzoN72PK9n/A0dbRdxH8Yt+
+         jjAt9Ajjda0aXSFcZzz2jA27ElDTiIa5HnCa6x1uzsSW26Ry4q5V1eiCiHvGryZc/Ev0
+         gBnU19kNu5El5me1qpNAbGb56+fKAfphTM6Iht8+xK0FBc3qIZe2VJ/j9vUE8xIS7+pg
+         k4hJQtjdu8j7CZC70Efj9KDb39zAUAPJaYS6epV//rlYPEIQcOuBJNxcR2Ep50p/G/jy
+         hDB9BqggUhXQ4qUL2dYsKeHbXejKjjHDG/xxSzL8q+44bzswrvgT8GoLPO0+KBA22Dqi
+         XUKA==
+X-Forwarded-Encrypted: i=1; AL+hErFrE+j/LLju7UW+gon9Ko3BmRCCxLSROTb9UmApt44FPNRRm6Y2rFrPXQsdd2xeOyVi6fLgZKayfA==@kvack.org
+X-Gm-Message-State: AB4q+uFH1f+Anl0QU4vRkLo5iZzfTuLPuEm7ZIQrPN8NBPGSdPiPtAGX
+	TZt2a4jWcw3bU7OEdpaUpkBO9xICmAQkjr6epNEflKa5S0c1WOVcZLOUWq45HF5D+Tma4uqbiBy
+	IuQFxWaLPbRDnRXaoIg==
+X-Received: from iocrd2-n2.prod.google.com ([2002:a05:6602:a682:20b0:9c7:7dbd:f35a])
  (user=penghuang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a4a:d418:0:b0:714:b51d:f512 with SMTP id 006d021491bc7-725d542ebb0mr1533693eaf.17.1797527336249;
- Thu, 17 Dec 2026 09:08:56 -0800 (PST)
-Date: Thu, 17 Dec 2026 09:08:42 -0800
+ 2002:a05:6808:251a:b0:53a:65aa:152e with SMTP id 5614622812f47-582716e2881mr1708562b6e.35.1797527340465;
+ Thu, 17 Dec 2026 09:09:00 -0800 (PST)
+Date: Thu, 17 Dec 2026 09:08:44 -0800
 In-Reply-To: <20261217170850.3003141-1-penghuang@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261217170850.3003141-1-penghuang@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217170850.3003141-4-penghuang@google.com>
-Subject: [RFC PATCH v3 3/6] locking/rwsem: Publish the top waiter priority
+Message-ID: <20261217170850.3003141-6-penghuang@google.com>
+Subject: [RFC PATCH v3 5/6] sched/fair: Boost rwsem holders with contended
+ high-priority waiters
 From: Peng Huang <penghuang@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, Juri Lelli <juri.lelli@redhat.com>, 
@@ -98,19 +99,19 @@ Cc: Waiman Long <longman@redhat.com>, Dietmar Eggemann <dietmar.eggemann@arm.com
 	Christoph Hellwig <hch@infradead.org>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
 	linux-btrfs@vger.kernel.org, Peng Huang <penghuang@google.com>
 Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: f9kkqua3yu8tjquxh36wq6qmzb1aw85j
-X-Rspam-User:
+X-Stat-Signature: wdsbmo7d1nfmqfhoi9d73mmkc3a9mx5h
 X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 8DCD44000F
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797527337-356998
-X-HE-Meta: U2FsdGVkX1/N3tpw3j63sIdDDh/pn3BJm61Yys7NnSQ7jTY4Lam2vOEO44inpenF+8lhHsir6tk1r2MWILT/BrG3O6jDqv78Bf1Ij7WFPApKoYLLVda7wLMXuVqMY2fC/4/NJX8Xv1ykRyOY3EQ5QBy6Qscj7wem3AIMaXOxtOlOTKWIt8g2laYkhh3rT2OcsQgVQW3f9GZ7TUf5WkM7Uay2/kNqv0Rtifts5evObeKepIYLzanS1WiwFG7o3djRfctGd31mAos4Vio076p84taop7uNC1p+FiUp06kywjMLKOWySRVxESfxI27nsrfhE/OAQ22255LWMkmK/tFdbZqJzak7O3Z5F6Vce03HjhnRSYS5bxl2pzYCcKh9x3q1j0Wd8fm/V1m7t/suF7JiIEe7y1gcq/zfY/2Sj9thB4HFM/PkmO7kcpnyXCTZG7lC35XJsUo4VQFOrqXmyTfnnjJK1BaC9FrUqSiszQhEQ8rJwQYuPHzm1WyWR6ecnQ4fv1ni66XSvyGfLWAW2RajYcj4n7uWkk4OOxyAyS4dnN7iGo/27O5FZUsFPhjTEY62R1ZqlhQDQRSWMR3CHreJ0etrZzxqgmeCGx7yIqW4GG26oNc4NJgrIN58wNEMUBewZdcCUIoz1PgkB0FmnqyCax1Gim/U3EmPeB2L+NqnJ4rk5YMkMK+p5TtZy6TuEOkIr/R3K/kLyESyCY3HDFWFvlX8tsRgZbDGgQ0YGLPHd/p+mCkuMLvyeBwhn0KG12ZqE3Nw04hIAeK+S5OMwYcE7dHaTQjAXGIE5wcQ3wwPPpADyN8JhOXC2LobbTiYmuZupPVkjD+N12686OlSpNfmmaZEVCtnHn/1xQPvFwPyr99KPG7PCbJ2lg1f3coTlLk18wiEi9kawsnRiIAtwjLXs30IpL19VGNu9D3fSsUpB0ilK9rp7AsQP68fuc9qgUAdJ7CqRGsuQkkg2e2O1wt
- EG2VLOgF
- h3VQgQJ9rB9GZAVoJxWiF0/Iwsj1OO15l8U7N75k0rimGyJOtw1fO6MNPYg5FPp1NpAm3RVhWflNUgWBQC2+p5M66nPl3dLbZqaE7dHWNmzU1fxQyH018TUwrrDMQvkLZ3VpulXh/bTzu6nTC66LSZai2meruD96LZGNykLDADBc7URxUTDf1fgrpD/dmuOnV9sowO8FzbTsQ6XDF9BZCh8ezliJOd7ZhWClFS89BroKh7vzyFPb+JKvVtIfolppbx6OevHvpH9a1bFQiESCK3ZsQhOsNoVLoh8EMULAlj/ndndTQl/Q/9/BMevyUbeox5xawsZ+d3uv7DQP9K/B7g0TKO9OTWTcYvskWBlQgHFLwvXg9qh0ElE7wEkt9bP+XRRmB0ZfCBvGEjROSIQAQHrm9nSK4lhBJLYxasgwJ8X1PYmJgfly9t94kwsU3D6oDwRV9g3xatClCAFuBzorHMCbWscizdzy4ymBrjOTsZISPj5sW3DStjf/pM1mVVovNx3PzJuMDcLtBZo4fLgLbAzPS12IHfZUtzAtUMEQ7Ur2AE5dYvauLZn2xXclWGHbFJgTBvTBugkdFXXPNSa4EfiJGd7x1Lxx5UqIpUQes/5F5Q2dNq0gVBRW7ogFrUAUdgvMsLsgIyZWsTGlyJXFyKLAYI5MCI1qOY6YX+4uc3dvzOWQVIOn43sHCUjaNaWE7MRofrMFoslH5iD/apZgecwiIWyMeHEac1zstAc6CN75FO485NnoGJzeuC/5iznCVnOq2sy1Md/EIaAd0YTxosTeAXQKjdprrLH3AIeh249Phm8KZPMkJf49rMffON0gYs6UAJNcS5JF24AM/JrPEC7AQS4igdu7ZaEab
+X-Rspam-User:
+X-Rspamd-Queue-Id: A98791C0019
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797527341-976371
+X-HE-Meta: U2FsdGVkX19A9ZT+a0otpP/pSlQdvy1lLJ64EYRNaGJ5uAyWVDA/lCKeEir8Vc/aNCM+tgntvNYJ8PRwPOqC/OBJS8mn2Jx2/N8DL7MpQppoGg4KyN1SXbH/zBV2btwsyjqgdwyyYZhTKDOm3fq+OUO3eA6wTT4vEpOMDsX4hFURNcLF19QVJ3NuoYX7amqEjDybDY8Cxkfl2Ik9lHK4CJKw9ZzTm6G3KwE3n3wiz4jtcUIe9esRcV9sdRkcLZz9rotprwAXd6yya92vbTiBOd2im15SmEHeE3DU6H+KOFPt1xpBj3jzv6YkaQOL0/oiTemV7SiC7BDpJZgKdegfwu9XWzcUcwHKpgZfE4waz82PCMgidpQRqvt9G48guMTyGzbiGuFvs8DejggfGRU9LbxZxW8AuloDitk/oF4MeTGmOs5FuRM6nh+ZztFJYwjWelWxHHjuq14tUndCtYvAq92MOzwDjrEsARCWxusTEq2r7t3n5TE4y0J3ig2Uw94ufiSO0A2ZpTeo1W1CVf41TSOhCt22JA5wbqcUbUMZS+N1KzpwhkYTUdop25h/pyfzH0MCo3KJuWvS41QgmxUh0ari3yDnBzOFwlPBZVXrOdC6wK8O/n5c9dIb1oszf+HYeLELljj4nqEGyCQqeuyPFUHod5f4mucob3ObSUM/aMY33IsSwXYxWmjmG9+aCblQbu2Iq+JB/T3qyBXeWJoR990bStFEN/hLtos6HPgN2iyMxtClyhVcXX6qrOFx2mCPi9VMepIKbtAhSHhHJyFwwK6VQHqn60q9s0E+K6bZKs38tAImezoBgVefePKvV9RY8loMJkTy4LfGoKkmrHXNt2bzQJy1h/NQ+8KTrcGhrplYZUkyVudJqRnVP+tn5E+f2EQa4sB8GiLFHIWMw2hn1htFzgFcA/5iZWB6aP9PzJn+TA9KP223IvcG83BzUI0dCevDsj4VG8hzS4amsd/
+ 7jyzkxGB
+ lUFxwT67DRZmzI30m2ipMVw9tn3B8m0ns2dlUnd4uMoTOjw0d1GBJliCdVgt1bHFKdXi+EI7bNtogk0L5taVwABIok7+2MlxntqrkSJv5F4ivKM5SBC9uKQu85mxDOTudR1Ry3aTkh8f0CnkyxnE1596e8HbuLtjyxyrCt8YIgGbdq1rLHUgZmhvus1ChjMRhEKFKJzC6GCOt9ufes91bHCUeNDPiLObKTa2bzQVBwGvizGHCdVVY0LsxshF8uyaPMB7Gso7n5Cg01tEgQX8zEy4ECaiXEOZOCWkYoB25wBOVilLYzRBrsaPDUVhiV9e3QhBNfkbqGinGNI4p2RGFsfOqLC0cLSOQx1YC2eE6QcIgc22kbrqq7bkoim6KZFuVQmwHwIyoUNtC/ds6sYAgKtZzvLMXNdKz6GgaLzxpFLfASSJuD+yizyJwEu/6dhu2IhEto/bLUeNpuB3jHcv3JmxV3P+tsO/1uW41q47hv4pb4XGCxl4GYjXEyODQKUSUD/S3JB86IKVKKRu9TxnjDyzniBtbdbRlKvUUvp+bz1RBcfbURLSktrEYFe39wrWYp2jy8BQI6m6RE9qcyjXHSk0h4j4CVQBa9vYBG8svbaoTSz6SSkBHuV7RfhJSmb5zsnhxFMPaNU8ADe9eXETYu3C44/GWIHyGMU0od/FoXKIcbCZTbdGe8pVUk15R1EYejyuo+tU5tTuz4xsXJNns2YFUI1NIICSvda5pSB1rZiNcskXpmquhU4V1bPD4BHapBECicaqhGrA9hXLcG+dHWt9xnUHSbgWXihkiirNIej8QE7ESt+6LBbeCHByysBkkAYt2MxVgOEeY71P5jrenYB+xGShhMIyiOu4X35FhZG2Q7mNnv38CzLHBhQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -119,465 +120,457 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Holders need to know how urgent their waiters are without walking the
-wait list.  Pack the top waiter priority into sem->count bits 3..8
-(encoded as MAX_PRIO - prio, 0 = no demand) and expose
-rwsem_top_waiter_prio(), shifting the reader count up by one bit so
-struct rw_semaphore stays 32 bytes (54 reader bits on 64-bit, 22 on
-32-bit).
+A preempted fair task holding an rwsem keeps higher-priority waiters
+blocked until it runs again, and for readers the waiters cannot even
+tell whom to boost.
 
-Each waiter samples its priority before taking wait_lock: RT/DL
-waiters cap at MAX_RT_PRIO (nice -20) and SCHED_IDLE waiters ask for
-no boost.  The field is maintained under wait_lock alongside existing
-sem->count updates; rwsem_mark_wake() tracks skipped writers in pass
-1 to avoid a second scan when it reaches the tail, and
-rwsem_waiter_prio_recalc_delta() stops on the first remaining match
-and caps scans at 64 waiters so IRQ-off wait_lock hold time stays
-bounded.  Nothing reads it yet.
+Track queued fair holders on per-CPU rq->cfs.rwsem_holders when
+enqueued or preempted, unlink them when picked in set_next_task_fair(),
+and refresh their boost on enqueue, preemption, and each tick, all
+within fair.c so uncontended lock paths never touch the list.  A tick
+that raises a queued holder's boost reschedules current if the holder
+now outranks it and is eligible.
+
+Another task's held[] is read only under its rq->lock while it is not
+running elsewhere, so its rwsems cannot be released meanwhile.
+Holders unlink on pick and on any dequeue (including delayed dequeue,
+throttling, and class switches).  Tasks entering fair, mutex-blocked
+Proxy Execution donors, and remotely running tasks are linked without
+reweighting so the tick boosts them once runnable.  Under Proxy
+Execution, put_prev_task() also links a fair execution context when
+its donor is fair; under a non-fair donor, it waits for its next
+enqueue or preemption.
+
+Each tick scans at most 16 queued holders (rotating the list for
+fairness) to keep rq->lock work bounded, so a queued holder normally
+waits up to one tick.
 
 Signed-off-by: Peng Huang <penghuang@google.com>
 ---
- include/linux/rwsem.h  |  31 ++++++
- kernel/locking/rwsem.c | 245 ++++++++++++++++++++++++++++++++++++++---
- 2 files changed, 259 insertions(+), 17 deletions(-)
+ include/linux/sched.h |   8 +-
+ init/init_task.c      |   1 +
+ kernel/sched/core.c   |   1 +
+ kernel/sched/fair.c   | 259 ++++++++++++++++++++++++++++++++++++++++++
+ kernel/sched/sched.h  |   8 ++
+ 5 files changed, 275 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/rwsem.h b/include/linux/rwsem.h
-index 4bd533bc74f4..9385a721ddcd 100644
---- a/include/linux/rwsem.h
-+++ b/include/linux/rwsem.h
-@@ -16,6 +16,9 @@
- #include <linux/atomic.h>
- #include <linux/err.h>
- #include <linux/cleanup.h>
-+#ifdef CONFIG_RWSEM_SCHED_BOOST
-+#include <linux/sched/prio.h>
-+#endif
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 55e9f624ab8c..8479a3d3617c 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -842,6 +842,7 @@ struct task_ipi_mask { };
+  * @nr_held:	number of non-NULL entries in @held
+  * @prio:	fair priority lent by waiters on @held, MAX_PRIO if none
+  * @boost_slot:	@held slot that set @prio, or RWSEM_SCHED_BOOST_SLOTS
++ * @rq_node:	entry on rq->cfs.rwsem_holders, protected by rq->lock
+  * @held:	rw_semaphores held, one slot per tracked acquisition
+  *
+  * Only the task itself writes @nr_held and @held, so the lock
+@@ -850,13 +851,16 @@ struct task_ipi_mask { };
+  * before the rwsem is released or the wait is abandoned, so a
+  * non-NULL slot always names an rwsem the task holds or waits for.
+  *
+- * @prio and @boost_slot are written under rq->lock; the task itself
+- * also reads them locklessly.
++ * Other tasks read @held only under the task's rq->lock while it is
++ * not running, so none of those rwsems can be released or freed
++ * meanwhile.  @prio and @boost_slot are written under rq->lock; the
++ * task itself also reads them locklessly.
+  */
+ struct rwsem_sched_boost {
+ 	u8				nr_held;
+ 	u8				prio;
+ 	u8				boost_slot;
++	struct list_head		rq_node;
+ 	struct rw_semaphore		*held[RWSEM_SCHED_BOOST_SLOTS];
+ } ____cacheline_aligned;
+ #endif
+diff --git a/init/init_task.c b/init/init_task.c
+index f0cb5e2c4bec..e88cbaa384b2 100644
+--- a/init/init_task.c
++++ b/init/init_task.c
+@@ -138,6 +138,7 @@ struct task_struct init_task __aligned(L1_CACHE_BYTES) = {
+ 	.rwsem_boost	= {
+ 		.prio		= MAX_PRIO,
+ 		.boost_slot	= RWSEM_SCHED_BOOST_SLOTS,
++		.rq_node	= LIST_HEAD_INIT(init_task.rwsem_boost.rq_node),
+ 	},
+ #endif
+ #ifdef CONFIG_SMP
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 2e0e27641ed1..a3ac87d6fb6f 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -1571,6 +1571,7 @@ static inline void rwsem_boost_fork(struct task_struct *p)
+ 	memset(&p->rwsem_boost, 0, sizeof(p->rwsem_boost));
+ 	p->rwsem_boost.prio = MAX_PRIO;
+ 	p->rwsem_boost.boost_slot = RWSEM_SCHED_BOOST_SLOTS;
++	INIT_LIST_HEAD(&p->rwsem_boost.rq_node);
  
- #ifdef CONFIG_DEBUG_LOCK_ALLOC
- # define __RWSEM_DEP_MAP_INIT(lockname)			\
-@@ -87,6 +90,34 @@ static inline void rwsem_assert_held_write_nolockdep(const struct rw_semaphore *
- 	WARN_ON(!(atomic_long_read(&sem->count) & RWSEM_WRITER_LOCKED));
+ 	/*
+ 	 * dup_task_struct() copied current->se.load without rq->lock;
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 1ef33739679f..500d7d1230e0 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -50,6 +50,7 @@
+ #include <linux/profile.h>
+ #include <linux/psi.h>
+ #include <linux/ratelimit.h>
++#include <linux/rwsem.h>
+ #include <linux/task_work.h>
+ #include <linux/rbtree_augmented.h>
+ 
+@@ -8319,6 +8320,32 @@ static inline bool rwsem_boost_should_resched_fair(struct rq *rq,
+ 	return best && best != &p->se;
  }
  
-+#ifdef CONFIG_RWSEM_SCHED_BOOST
-+/*
-+ * Top waiter priority packed into sem->count bits 3..8: 0 = MAX_PRIO,
-+ * 1..NICE_WIDTH = MAX_PRIO - prio (no extra struct rw_semaphore bytes).
-+ */
-+#define RWSEM_BOOST_PRIO_SHIFT	3
-+#define RWSEM_BOOST_PRIO_BITS	6
-+#define RWSEM_BOOST_PRIO_MASK	(((1UL << RWSEM_BOOST_PRIO_BITS) - 1) << \
-+				 RWSEM_BOOST_PRIO_SHIFT)
-+
-+/**
-+ * rwsem_top_waiter_prio - Priority of the most urgent waiter on @sem
-+ * @sem: the rw_semaphore
-+ *
-+ * Lockless snapshot; RT and deadline waiters count as MAX_RT_PRIO.
-+ *
-+ * Return: the lowest waiter priority, or MAX_PRIO if no waiter asks
-+ * for a boost.
-+ */
-+static inline int rwsem_top_waiter_prio(const struct rw_semaphore *sem)
++/* Link runnable rwsem holder @p onto rq->cfs.rwsem_holders. */
++static inline void rwsem_boost_rq_add(struct rq *rq, struct task_struct *p)
 +{
-+	unsigned long count = atomic_long_read(&sem->count);
-+
-+	return MAX_PRIO - ((count & RWSEM_BOOST_PRIO_MASK) >>
-+			   RWSEM_BOOST_PRIO_SHIFT);
++	if (list_empty(&p->rwsem_boost.rq_node))
++		list_add_tail(&p->rwsem_boost.rq_node, &rq->cfs.rwsem_holders);
 +}
-+#endif
 +
- /* Common initializer macros and functions */
- 
- #ifdef CONFIG_DEBUG_RWSEMS
-diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
-index dbad91bb6f47..15275a0822ed 100644
---- a/kernel/locking/rwsem.c
-+++ b/kernel/locking/rwsem.c
-@@ -274,6 +274,13 @@ static inline bool __rwsem_boost_untrack(struct rw_semaphore *sem)
-  * Bits 8-30 - 23-bit reader count
-  * Bit  31   - read fail bit
-  *
-+ * With CONFIG_RWSEM_SCHED_BOOST, bits 3-8 hold the priority of the
-+ * most urgent waiter (see rwsem_top_waiter_prio()) and the reader
-+ * count starts at bit 9: 54 bits on 64-bit, 22 bits on 32-bit.  Like
-+ * the handoff bit, the priority bits only change with wait_lock held.
-+ * They are non-zero only while the waiters present bit is set and are
-+ * cleared by the same atomic operation.
-+ *
-  * It is not likely that the most significant bit (read fail bit) will ever
-  * be set. This guard bit is still checked anyway in the down_read() fastpath
-  * just in case we need to use up more of the reader bits for other purpose
-@@ -296,7 +303,12 @@ static inline bool __rwsem_boost_untrack(struct rw_semaphore *sem)
- #define RWSEM_FLAG_HANDOFF	(1UL << 2)
- #define RWSEM_FLAG_READFAIL	(1UL << (BITS_PER_LONG - 1))
- 
-+#ifdef CONFIG_RWSEM_SCHED_BOOST
-+#define RWSEM_READER_SHIFT	(RWSEM_BOOST_PRIO_SHIFT + RWSEM_BOOST_PRIO_BITS)
-+#else
-+#define RWSEM_BOOST_PRIO_MASK	0UL
- #define RWSEM_READER_SHIFT	8
-+#endif
- #define RWSEM_READER_BIAS	(1UL << RWSEM_READER_SHIFT)
- #define RWSEM_READER_MASK	(~(RWSEM_READER_BIAS - 1))
- #define RWSEM_WRITER_MASK	RWSEM_WRITER_LOCKED
-@@ -304,6 +316,13 @@ static inline bool __rwsem_boost_untrack(struct rw_semaphore *sem)
- #define RWSEM_READ_FAILED_MASK	(RWSEM_WRITER_MASK|RWSEM_FLAG_WAITERS|\
- 				 RWSEM_FLAG_HANDOFF|RWSEM_FLAG_READFAIL)
- 
-+#ifdef CONFIG_RWSEM_SCHED_BOOST
-+static_assert(NICE_WIDTH < (1UL << RWSEM_BOOST_PRIO_BITS));
-+static_assert((RWSEM_BOOST_PRIO_MASK &
-+	       (RWSEM_WRITER_LOCKED | RWSEM_FLAG_WAITERS |
-+		RWSEM_FLAG_HANDOFF | RWSEM_READER_MASK)) == 0);
-+#endif
++/* Unlink @p from rq->cfs.rwsem_holders when leaving the rq or picked. */
++static inline void rwsem_boost_rq_del(struct rq *rq, struct task_struct *p)
++{
++	if (!static_branch_likely(&rwsem_boost_used_key))
++		return;
++	/* Check CPU-local list head first to avoid loading p->rwsem_boost. */
++	if (likely(list_empty(&rq->cfs.rwsem_holders)))
++		return;
++	if (!list_empty(&p->rwsem_boost.rq_node))
++		list_del_init(&p->rwsem_boost.rq_node);
++}
++
++/* True if @p holds an rwsem and could still be boosted by the tick. */
++static inline bool rwsem_boost_needs_scan(const struct task_struct *p)
++{
++	return READ_ONCE(p->rwsem_boost.nr_held) != 0 &&
++	       rwsem_boost_has_headroom(p);
++}
 +
  /*
-  * All writes to owner are protected by WRITE_ONCE() to make sure that
-  * store tearing can't happen as optimistic spinners may read and use
-@@ -516,6 +535,10 @@ struct rwsem_waiter {
- 	struct list_head list;
- 	struct task_struct *task;
- 	enum rwsem_waiter_type type;
-+#ifdef CONFIG_RWSEM_SCHED_BOOST
-+	/* Fits in the 4-byte padding hole after @type on 64-bit. */
-+	u8 boost_prio;
-+#endif
- 	unsigned long timeout;
- 	bool handoff_set;
- };
-@@ -526,6 +549,174 @@ enum rwsem_wake_type {
- 	RWSEM_WAKE_READ_OWNED	/* Waker thread holds the read lock */
- };
+  * Refresh running @p's boost.  Return true if it lost the boost while
+  * other fair tasks wait, so the caller should reschedule.
+@@ -8328,6 +8355,8 @@ static bool rwsem_boost_refresh_curr_fair(struct rq *rq,
+ {
+ 	int old_prio = rwsem_boost_effective_prio(p);
  
-+static inline
-+struct rwsem_waiter *next_waiter(const struct rw_semaphore *sem,
-+				 const struct rwsem_waiter *waiter)
-+	__must_hold(&sem->wait_lock)
++	if (!rwsem_boost_needs_scan(p))
++		rwsem_boost_rq_del(rq, p);
+ 	if (!rwsem_boost_reweight_fair(rq, p))
+ 		return false;
+ 	return rwsem_boost_should_resched_fair(rq, p, old_prio);
+@@ -8339,9 +8368,226 @@ void rwsem_boost_drop_fair(struct rq *rq, struct task_struct *p)
+ 	if (rwsem_boost_refresh_curr_fair(rq, p))
+ 		rwsem_boost_resched_fair(rq, p);
+ }
++
++/* True if @p holds any rwsem or still carries an active boost. */
++static inline bool rwsem_boost_holding_or_active(const struct task_struct *p)
 +{
-+	struct rwsem_waiter *next = list_first_entry(&waiter->list,
-+						     struct rwsem_waiter, list);
-+	if (next == sem->first_waiter)
-+		return NULL;
-+	return next;
++	return unlikely(READ_ONCE(p->rwsem_boost.nr_held) != 0 ||
++			rwsem_boost_active(p));
 +}
 +
-+#ifdef CONFIG_RWSEM_SCHED_BOOST
 +/*
-+ * Sample current's priority for boost decisions before taking
-+ * wait_lock, so recalc never chases w->task.  SCHED_IDLE ranks below
-+ * nice 19 unless PI-boosted into RT, and nice -20 caps it to protect
-+ * RT/DL.
++ * True if @p is runnable on_rq, not sleeping-delayed, not proxy-blocked
++ * on a mutex, and not running remotely.  Test se.on_rq rather than
++ * task_on_rq_queued(): sched_change_begin() dequeues the task before
++ * put_prev_task() without clearing p->on_rq.
 + */
-+static inline void rwsem_waiter_init_prio(struct rwsem_waiter *waiter)
++static inline bool rwsem_boost_can_inspect_fair(struct rq *rq,
++						struct task_struct *p)
 +{
-+	int prio;
++	if (!p->se.on_rq)
++		return false;
++	if (p->se.sched_delayed)
++		return false;
++	if (task_is_blocked(p))
++		return false;
++	if (p != current && task_on_cpu(rq, p))
++		return false;
++	return true;
++}
 +
-+	waiter->boost_prio = MAX_PRIO;
-+	if (!static_branch_likely(&rwsem_boost_key))
++/*
++ * Link queued holder @p onto rq->cfs.rwsem_holders without reweighting:
++ * a class switch before attach_task_cfs_rq(), a mutex-blocked proxy
++ * donor, or a proxy execution context that may run elsewhere.  Reads
++ * only @p's nr_held, never held[].
++ */
++static inline void rwsem_boost_link_fair(struct rq *rq, struct task_struct *p)
++{
++	if (!p->se.on_rq)
++		return;
++	if (p->se.sched_delayed)
++		return;
++	if (!rwsem_boost_needs_scan(p))
++		return;
++	rwsem_boost_rq_add(rq, p);
++}
++
++/* Sync @p on rq->cfs.rwsem_holders and refresh its boosted weight. */
++static bool rwsem_boost_update_fair(struct rq *rq, struct task_struct *p)
++{
++	if (rwsem_boost_needs_scan(p))
++		rwsem_boost_rq_add(rq, p);
++	else
++		rwsem_boost_rq_del(rq, p);
++	return rwsem_boost_reweight_fair(rq, p);
++}
++
++/* True if boosted, queued fair task @p should preempt @curr. */
++static inline bool
++rwsem_boost_should_preempt_fair(struct rq *rq, struct task_struct *p,
++				struct task_struct *curr,
++				unsigned long old_h_weight)
++{
++	if (p->rwsem_boost.prio >= rwsem_boost_effective_prio(curr))
++		return false;
++	/*
++	 * Verify @p's propagated EEVDF weight actually increased (not
++	 * cancelled by a cgroup cap) and its deadline beats @curr,
++	 * without comparing against @curr's stale h_load.weight.
++	 */
++	if (p->se.h_load.weight <= old_h_weight)
++		return false;
++	/* Only task entities are on the EEVDF timeline, &rq->cfs. */
++	if (!entity_eligible(&rq->cfs, &p->se))
++		return false;
++	return entity_before(&p->se, &curr->se) ||
++	       !entity_eligible(&rq->cfs, &curr->se);
++}
++
++/*
++ * Track held-rwsem task @p on enqueue and refresh its load weight;
++ * called at the end of enqueue_task_fair(), once PELT and a delayed
++ * requeue are settled.
++ */
++static inline void rwsem_boost_enqueue_fair(struct rq *rq,
++					    struct task_struct *p,
++					    int flags)
++{
++	if (!static_branch_likely(&rwsem_boost_used_key))
++		return;
++	if (!rwsem_boost_holding_or_active(p))
 +		return;
 +
-+	prio = READ_ONCE(current->prio);
-+	if (READ_ONCE(current->policy) == SCHED_IDLE && prio >= MAX_RT_PRIO)
-+		prio = MAX_PRIO;
-+	waiter->boost_prio = max_t(int, prio, MAX_RT_PRIO);
-+}
-+
-+static inline unsigned long
-+rwsem_waiter_prio_bits(const struct rwsem_waiter *waiter)
-+{
-+	return (unsigned long)(MAX_PRIO - waiter->boost_prio) <<
-+	       RWSEM_BOOST_PRIO_SHIFT;
-+}
-+
-+/*
-+ * Return the sem->count delta that publishes @waiter's priority, or 0
-+ * if it does not outrank the queued waiters.  The published value is
-+ * the maximum over the queue; wait_lock serializes all its updates.
-+ */
-+static inline long
-+rwsem_waiter_prio_add_delta(struct rw_semaphore *sem,
-+			    const struct rwsem_waiter *waiter)
-+	__must_hold(&sem->wait_lock)
-+{
-+	unsigned long cur_bits, new_bits;
-+
-+	cur_bits = atomic_long_read(&sem->count) & RWSEM_BOOST_PRIO_MASK;
-+	new_bits = rwsem_waiter_prio_bits(waiter);
-+	if (new_bits <= cur_bits)
-+		return 0;
-+	return (long)(new_bits - cur_bits);
-+}
-+
-+#define RWSEM_PRIO_RECALC_LIMIT	64
-+
-+/*
-+ * Waiters whose best encoded priority is @gone_bits left while others
-+ * remain.  Only losing a top waiter can lower the published maximum,
-+ * so stop at the first remaining waiter that still matches (or beats)
-+ * @top_bits.  Scan from @start with @bits already accumulated from
-+ * earlier remaining waiters, capping at RWSEM_PRIO_RECALC_LIMIT nodes
-+ * under wait_lock: if capped, publish the max of the scanned prefix so
-+ * @top_bits never stays pinned stale, and allow later rescans to raise
-+ * it back if a higher-priority waiter enters the prefix.
-+ * Return the sem->count delta relative to @cur_count.
-+ */
-+static long rwsem_waiter_prio_recalc_delta(struct rw_semaphore *sem,
-+					   long cur_count,
-+					   unsigned long gone_bits,
-+					   struct rwsem_waiter *start,
-+					   unsigned long bits)
-+	__must_hold(&sem->wait_lock)
-+{
-+	unsigned long top_bits = cur_count & RWSEM_BOOST_PRIO_MASK;
-+	struct rwsem_waiter *w;
-+	int scanned = 0;
-+
-+	if (top_bits == 0 || gone_bits < top_bits) {
-+		/*
-+		 * O(1) check of the new head waiter heals @top_bits if a
-+		 * prior capped scan dropped it below a waiter that now
-+		 * reached the front (including after 64 SCHED_IDLE waiters).
-+		 */
-+		unsigned long first_bits =
-+			rwsem_waiter_prio_bits(sem->first_waiter);
-+
-+		if (first_bits > top_bits)
-+			return (long)first_bits - (long)top_bits;
-+		return 0;
-+	}
-+
-+	for (w = start; w && bits < top_bits; w = next_waiter(sem, w)) {
-+		if (++scanned > RWSEM_PRIO_RECALC_LIMIT)
-+			break;
-+		bits = max(bits, rwsem_waiter_prio_bits(w));
-+	}
-+	return (long)bits - (long)top_bits;
-+}
-+
-+/* Publish @waiter's priority if it outranks the queued waiters. */
-+static inline void rwsem_waiter_prio_add(struct rw_semaphore *sem,
-+					 const struct rwsem_waiter *waiter)
-+	__must_hold(&sem->wait_lock)
-+{
-+	long delta = rwsem_waiter_prio_add_delta(sem, waiter);
-+
-+	if (delta != 0)
-+		atomic_long_add(delta, &sem->count);
-+}
-+
-+/* Republish the top priority after @waiter left; others remain. */
-+static inline void rwsem_waiter_prio_del(struct rw_semaphore *sem,
-+					 const struct rwsem_waiter *waiter)
-+	__must_hold(&sem->wait_lock)
-+{
-+	long delta;
-+
-+	delta = rwsem_waiter_prio_recalc_delta(sem,
-+					       atomic_long_read(&sem->count),
-+					       rwsem_waiter_prio_bits(waiter),
-+					       sem->first_waiter, 0);
-+	if (delta != 0)
-+		atomic_long_add(delta, &sem->count);
-+}
-+#else
-+static inline void rwsem_waiter_init_prio(struct rwsem_waiter *waiter)
-+{
-+}
-+
-+static inline unsigned long
-+rwsem_waiter_prio_bits(const struct rwsem_waiter *waiter)
-+{
-+	return 0;
-+}
-+
-+static inline long
-+rwsem_waiter_prio_add_delta(struct rw_semaphore *sem,
-+			    const struct rwsem_waiter *waiter)
-+{
-+	return 0;
-+}
-+
-+static inline long rwsem_waiter_prio_recalc_delta(struct rw_semaphore *sem,
-+						  long cur_count,
-+						  unsigned long gone_bits,
-+						  struct rwsem_waiter *start,
-+						  unsigned long bits)
-+{
-+	return 0;
-+}
-+
-+static inline void rwsem_waiter_prio_add(struct rw_semaphore *sem,
-+					 const struct rwsem_waiter *waiter)
-+{
-+}
-+
-+static inline void rwsem_waiter_prio_del(struct rw_semaphore *sem,
-+					 const struct rwsem_waiter *waiter)
-+{
-+}
-+#endif
-+
- /*
-  * The typical HZ value is either 250 or 1000. So set the minimum waiting
-  * time to at least 4ms or 1 jiffy (if it is higher than 4ms) in the wait
-@@ -555,6 +746,7 @@ bool __rwsem_del_waiter(struct rw_semaphore *sem, struct rwsem_waiter *waiter)
- 						     struct rwsem_waiter, list);
- 	}
- 	list_del(&waiter->list);
-+	rwsem_waiter_prio_del(sem, waiter);
- 
- 	return true;
- }
-@@ -573,22 +765,11 @@ rwsem_del_waiter(struct rw_semaphore *sem, struct rwsem_waiter *waiter)
- 	lockdep_assert_held(&sem->wait_lock);
- 	if (__rwsem_del_waiter(sem, waiter))
- 		return true;
--	atomic_long_andnot(RWSEM_FLAG_HANDOFF | RWSEM_FLAG_WAITERS, &sem->count);
-+	atomic_long_andnot(RWSEM_FLAG_HANDOFF | RWSEM_FLAG_WAITERS |
-+			   RWSEM_BOOST_PRIO_MASK, &sem->count);
- 	return false;
- }
- 
--static inline
--struct rwsem_waiter *next_waiter(const struct rw_semaphore *sem,
--				 const struct rwsem_waiter *waiter)
--	__must_hold(&sem->wait_lock)
--{
--	struct rwsem_waiter *next = list_first_entry(&waiter->list,
--						     struct rwsem_waiter, list);
--	if (next == sem->first_waiter)
--		return NULL;
--	return next;
--}
--
- /*
-  * handle the lock release when processes blocked on it that can now run
-  * - if we come here from up_xxxx(), then the RWSEM_FLAG_WAITERS bit must
-@@ -609,6 +790,7 @@ static void rwsem_mark_wake(struct rw_semaphore *sem,
- {
- 	struct rwsem_waiter *waiter, *next;
- 	long oldcount, woken = 0, adjustment = 0;
-+	unsigned long woken_bits = 0, rem_bits = 0;
- 	struct list_head wlist;
- 
- 	lockdep_assert_held(&sem->wait_lock);
-@@ -704,10 +886,13 @@ static void rwsem_mark_wake(struct rw_semaphore *sem,
- 	INIT_LIST_HEAD(&wlist);
- 	do {
- 		next = next_waiter(sem, waiter);
--		if (waiter->type == RWSEM_WAITING_FOR_WRITE)
-+		if (waiter->type == RWSEM_WAITING_FOR_WRITE) {
-+			rem_bits = max(rem_bits, rwsem_waiter_prio_bits(waiter));
- 			continue;
-+		}
- 
- 		woken++;
-+		woken_bits = max(woken_bits, rwsem_waiter_prio_bits(waiter));
- 		list_move_tail(&waiter->list, &wlist);
- 		if (sem->first_waiter == waiter)
- 			sem->first_waiter = next;
-@@ -731,13 +916,27 @@ static void rwsem_mark_wake(struct rw_semaphore *sem,
- 		adjustment -= RWSEM_FLAG_WAITERS;
- 		if (oldcount & RWSEM_FLAG_HANDOFF)
- 			adjustment -= RWSEM_FLAG_HANDOFF;
-+		adjustment -= oldcount & RWSEM_BOOST_PRIO_MASK;
- 	} else if (woken) {
-+		unsigned long top_bits = oldcount & RWSEM_BOOST_PRIO_MASK;
-+
- 		/*
- 		 * When we've woken a reader, we no longer need to force
- 		 * writers to give up the lock and we can clear HANDOFF.
- 		 */
- 		if (oldcount & RWSEM_FLAG_HANDOFF)
- 			adjustment -= RWSEM_FLAG_HANDOFF;
-+		if (next)
-+			rem_bits = max(rem_bits,
-+				       rwsem_waiter_prio_bits(sem->first_waiter));
-+		if (!next || rem_bits > top_bits)
-+			adjustment += (long)rem_bits - (long)top_bits;
-+		else if (rem_bits < top_bits)
-+			adjustment += rwsem_waiter_prio_recalc_delta(sem,
-+								     oldcount,
-+								     woken_bits,
-+								     next,
-+								     rem_bits);
- 	}
- 
- 	if (adjustment)
-@@ -840,7 +1039,8 @@ static inline bool rwsem_try_write_lock(struct rw_semaphore *sem,
- 			new &= ~RWSEM_FLAG_HANDOFF;
- 
- 			if (list_empty(&first->list))
--				new &= ~RWSEM_FLAG_WAITERS;
-+				new &= ~(RWSEM_FLAG_WAITERS |
-+					 RWSEM_BOOST_PRIO_MASK);
- 		}
- 	} while (!atomic_long_try_cmpxchg_acquire(&sem->count, &count, new));
- 
-@@ -855,13 +1055,19 @@ static inline bool rwsem_try_write_lock(struct rw_semaphore *sem,
- 		return false;
- 	}
- 
 +	/*
-+	 * Publish ownership before __rwsem_del_waiter() so optimistic
-+	 * spinners do not observe OWNER_NULL while wait-list priority
-+	 * recalculation runs.
++	 * A class switch attaches PELT only in switched_to_fair(): link
++	 * the task now and let the tick apply the boost.
 +	 */
-+	rwsem_set_owner(sem);
++	if (flags & ENQUEUE_CLASS) {
++		rwsem_boost_link_fair(rq, p);
++		return;
++	}
++	/*
++	 * Link a mutex-blocked proxy donor or remotely running task
++	 * without reading held[], so the tick catches it once runnable.
++	 */
++	if (!rwsem_boost_can_inspect_fair(rq, p)) {
++		rwsem_boost_link_fair(rq, p);
++		return;
++	}
 +
- 	/*
- 	 * Have rwsem_try_write_lock() fully imply rwsem_del_waiter() on
- 	 * success.
- 	 */
- 	__rwsem_del_waiter(sem, waiter);
++	rwsem_boost_update_fair(rq, p);
++}
++
++/*
++ * Under PROXY_EXEC with a fair donor, @prev is the donor and rq->curr
++ * ran on its behalf.  Link that execution context if it took an rwsem
++ * while running, so the tick can boost it once it waits for the CPU.
++ * Non-fair donors dispatch put_prev_task() through their own class, so
++ * a fair proxy context waits for its next enqueue or own preemption.
++ */
++static inline void rwsem_boost_put_proxy_fair(struct rq *rq,
++					      struct task_struct *prev)
++{
++	struct task_struct *exec = rq->curr;
++
++	if (!sched_proxy_exec())
++		return;
++	if (exec == prev)
++		return;
++	if (exec->sched_class != &fair_sched_class)
++		return;
++	rwsem_boost_link_fair(rq, exec);
++}
++
++/*
++ * Track a preempted task that acquired an rwsem while running (so
++ * enqueue_task_fair() never saw nr_held > 0) and apply any boost.
++ */
++static inline void rwsem_boost_put_prev_fair(struct rq *rq,
++					     struct task_struct *prev)
++{
++	if (!static_branch_likely(&rwsem_boost_used_key))
++		return;
++	rwsem_boost_put_proxy_fair(rq, prev);
++
++	if (!rwsem_boost_holding_or_active(prev))
++		return;
++	/*
++	 * A PROXY_EXEC mutex-blocked task stays on_rq: link it without
++	 * reweighting, so the tick sees it after an in-place wakeup.
++	 */
++	if (task_is_blocked(prev)) {
++		rwsem_boost_link_fair(rq, prev);
++		return;
++	}
++	if (rwsem_boost_can_inspect_fair(rq, prev))
++		rwsem_boost_update_fair(rq, prev);
++}
++
++#define RWSEM_BOOST_TICK_BUDGET		16
++
++/* Refresh boost for running @curr and queued rwsem holders on tick. */
++static void rwsem_boost_tick_fair(struct rq *rq, struct task_struct *curr)
++{
++	int budget = RWSEM_BOOST_TICK_BUDGET;
++	struct task_struct *p, *next;
++	bool resched = false;
++
++	if (!static_branch_likely(&rwsem_boost_used_key))
++		return;
++
++	/*
++	 * Refresh running @curr without linking it: preemption links
++	 * it if it is preempted while still holding an rwsem.
++	 */
++	if (rwsem_boost_holding_or_active(curr) &&
++	    rwsem_boost_can_inspect_fair(rq, curr))
++		resched = rwsem_boost_refresh_curr_fair(rq, curr);
++
++	list_for_each_entry_safe(p, next, &rq->cfs.rwsem_holders,
++				 rwsem_boost.rq_node) {
++		unsigned long old_h_weight;
++		int old_prio;
++
++		if (budget-- == 0) {
++			/* Resume from @p next tick; keeps rq->lock O(1). */
++			list_rotate_to_front(&p->rwsem_boost.rq_node,
++					     &rq->cfs.rwsem_holders);
++			break;
++		}
++
++		if (unlikely(p == curr)) {
++			rwsem_boost_rq_del(rq, curr);
++			continue;
++		}
++		if (!rwsem_boost_can_inspect_fair(rq, p))
++			continue;
++
++		old_prio = p->rwsem_boost.prio;
++		old_h_weight = p->se.h_load.weight;
++		if (rwsem_boost_update_fair(rq, p) &&
++		    p->rwsem_boost.prio < old_prio &&
++		    !task_current(rq, p) &&
++		    rwsem_boost_should_preempt_fair(rq, p, curr, old_h_weight))
++			resched = true;
++	}
++
++	if (resched)
++		rwsem_boost_resched_fair(rq, curr);
++}
+ #else
+ static inline void rwsem_boost_clear_fair(struct rq *rq,
+ 					  struct task_struct *p) { }
++static inline void rwsem_boost_rq_del(struct rq *rq,
++				      struct task_struct *p) { }
++static inline void rwsem_boost_enqueue_fair(struct rq *rq,
++					    struct task_struct *p,
++					    int flags) { }
++static inline void rwsem_boost_put_prev_fair(struct rq *rq,
++					     struct task_struct *prev) { }
++static inline void rwsem_boost_tick_fair(struct rq *rq,
++					 struct task_struct *curr) { }
+ #endif
  
--	rwsem_set_owner(sem);
- 	return true;
+ /*
+@@ -8375,6 +8621,7 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+ 
+ 	if (flags & ENQUEUE_DELAYED) {
+ 		requeue_delayed_entity(cfs_rq, se);
++		rwsem_boost_enqueue_fair(rq, p, flags);
+ 		return;
+ 	}
+ 
+@@ -8432,6 +8679,7 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+ 	assert_list_leaf_cfs_rq(rq);
+ 
+ 	hrtick_update(rq);
++	rwsem_boost_enqueue_fair(rq, p, flags);
  }
  
-@@ -1240,6 +1446,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
- 	waiter.type = RWSEM_WAITING_FOR_READ;
- 	waiter.timeout = jiffies + RWSEM_WAIT_TIMEOUT;
- 	waiter.handoff_set = false;
-+	rwsem_waiter_init_prio(&waiter);
+ static void dequeue_hierarchy(struct task_struct *p, int flags)
+@@ -8563,6 +8811,9 @@ static bool __dequeue_task(struct rq *rq, struct task_struct *p, int flags)
+  */
+ static bool dequeue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+ {
++	/* Unlink first: throttled and delayed dequeues return early. */
++	rwsem_boost_rq_del(rq, p);
++
+ 	if (task_is_throttled(p)) {
+ 		dequeue_throttled_task(p, flags);
+ 		return true;
+@@ -10562,6 +10813,8 @@ static void put_prev_task_fair(struct rq *rq, struct task_struct *prev, struct t
+ 	cfs_rq = &rq->cfs;
+ 	se = &prev->se;
+ 	WARN_ON_ONCE(cfs_rq->curr != se);
++	/* Reweight before enqueueing so reweight_eevdf() skips an rb round-trip. */
++	rwsem_boost_put_prev_fair(rq, prev);
+ 	cfs_rq->curr = NULL;
+ 	if (se->on_rq)
+ 		__enqueue_entity(cfs_rq, se);
+@@ -15554,6 +15807,8 @@ static void task_tick_fair(struct rq *rq, struct task_struct *curr, int hrtick)
+ 	update_misfit_status(curr, rq);
+ 	check_update_overutilized_status(task_rq(curr));
  
- 	raw_spin_lock_irq(&sem->wait_lock);
- 	first = sem->first_waiter;
-@@ -1264,6 +1471,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
- 	} else {
- 		list_add_tail(&waiter.list, &first->list);
- 	}
-+	adjustment += rwsem_waiter_prio_add_delta(sem, &waiter);
++	rwsem_boost_tick_fair(rq, curr);
++
+ 	task_tick_core(rq, curr);
+ }
  
- 	/* we're now waiting on the lock, but no longer actively locking */
- 	count = atomic_long_add_return(adjustment, &sem->count);
-@@ -1340,6 +1548,7 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
- 	waiter.type = RWSEM_WAITING_FOR_WRITE;
- 	waiter.timeout = jiffies + RWSEM_WAIT_TIMEOUT;
- 	waiter.handoff_set = false;
-+	rwsem_waiter_init_prio(&waiter);
+@@ -15720,6 +15975,7 @@ static void set_next_task_fair(struct rq *rq, struct task_struct *p, enum snt_e
+ 	if (type == SNT_REPICK)
+ 		goto repick;
  
- 	raw_spin_lock_irq(&sem->wait_lock);
++	rwsem_boost_rq_del(rq, p);
+ 	clear_buddies(cfs_rq, se);
  
-@@ -1348,6 +1557,7 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
- 		list_add_tail(&waiter.list, &first->list);
- 		rwsem_cond_wake_waiter(sem, atomic_long_read(&sem->count),
- 				       &wake_q);
-+		rwsem_waiter_prio_add(sem, &waiter);
- 		if (!wake_q_empty(&wake_q)) {
- 			/*
- 			 * We want to minimize wait_lock hold time especially
-@@ -1360,7 +1570,8 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
- 	} else {
- 		INIT_LIST_HEAD(&waiter.list);
- 		sem->first_waiter = &waiter;
--		atomic_long_or(RWSEM_FLAG_WAITERS, &sem->count);
-+		atomic_long_or(RWSEM_FLAG_WAITERS |
-+			       rwsem_waiter_prio_bits(&waiter), &sem->count);
- 	}
+ 	if (on_rq)
+@@ -15784,6 +16040,9 @@ void init_cfs_rq(struct cfs_rq *cfs_rq)
+ 	cfs_rq->tasks_timeline = RB_ROOT_CACHED;
+ 	cfs_rq->zero_vruntime = (u64)(-(1LL << 20));
+ 	raw_spin_lock_init(&cfs_rq->removed.lock);
++#ifdef CONFIG_RWSEM_SCHED_BOOST
++	INIT_LIST_HEAD(&cfs_rq->rwsem_holders);
++#endif
+ }
  
- 	/* wait until we successfully acquire the lock */
+ #ifdef CONFIG_FAIR_GROUP_SCHED
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index dd6d5973cc44..22fe3e13e350 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -715,6 +715,14 @@ struct cfs_rq {
+ 	 * CFS load tracking
+ 	 */
+ 	struct sched_entity	*h_curr;
++#ifdef CONFIG_RWSEM_SCHED_BOOST
++	/*
++	 * Queued fair tasks holding rwsems on the root cfs_rq (rq->cfs),
++	 * protected by rq->lock.  Fits in the alignment hole before @avg
++	 * so it shares the tasks_timeline/curr cacheline at zero size cost.
++	 */
++	struct list_head	rwsem_holders;
++#endif
+ 	struct sched_avg	avg;
+ #ifndef CONFIG_64BIT
+ 	u64			last_update_time_copy;
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
