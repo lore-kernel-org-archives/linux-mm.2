@@ -1,93 +1,184 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 95A8E606A682
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 08:57:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 99445606A333
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 09:10:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LvGnXQvM
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=T0z2Clcj
 Received: by kanga.kvack.org (Postfix)
-	id 357486B05B9; Thu, 17 Dec 2026 03:57:22 -0500 (EST)
+	id 793A16B00EF; Thu, 17 Dec 2026 04:10:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2E0586B05BA; Thu, 17 Dec 2026 03:57:22 -0500 (EST)
+	id 7445E6B05B1; Thu, 17 Dec 2026 04:10:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1A7CD6B05BB; Thu, 17 Dec 2026 03:57:22 -0500 (EST)
+	id 60BC36B05B2; Thu, 17 Dec 2026 04:10:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id F026F6B05B9
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 03:57:21 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 9AAF71C1CFD
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 08:57:20 +0000 (UTC)
-X-FDA: 85552871040.28.72E1A38
-Received: from mta0.migadu.com (out-143.mta0.migadu.com [91.218.175.143])
-	by imf02.hostedemail.com (Postfix) with ESMTP id E478B8000C
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 08:57:16 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 326B86B00EF
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:10:19 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 9FA72140271
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 09:10:18 +0000 (UTC)
+X-FDA: 85552903716.12.2227C67
+Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012027.outbound.protection.outlook.com [40.107.200.27])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 8E94F80012
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 09:10:15 +0000 (UTC)
 Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=LvGnXQvM;
-	spf=pass (imf02.hostedemail.com: domain of qiliang.yuan@linux.dev designates 91.218.175.143 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797497839;
-	b=tc6mc9uqN0SqMFl/wpfI3S/UALlI8Hoky6DBptm9YnD9IeUqISp/wXr5AtE53aEmMs/7sp
-	ArcR7Z/Izu4Spx43z5BfSl3sGCM1MF+3gEd/WfE0D7YaADVeQoT/FhKBe0qXWXtv8MND2v
-	fTu5GAYWxBtlXId2wwv0+xPsXUmNhsM=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797497839;
+	dkim=pass header.d=amd.com header.s=selector1 header.b=T0z2Clcj;
+	spf=pass (imf02.hostedemail.com: domain of Christian.Koenig@amd.com designates 40.107.200.27 as permitted sender) smtp.mailfrom=Christian.Koenig@amd.com;
+	dmarc=pass (policy=quarantine) header.from=amd.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797498615;
+	b=tyqNAyVddGHeD+a5tfvKnjhUmAbWtLe2evAjkOs2IpZ/xch/XFtEEd7gkCmT5md8IY771X
+	e3nOWfxgP1KOvidRmKt7t6LIQa2Q7iKwARMSuT0ezFCnY+Kr10kTryu3vuRwululvu3OY/
+	AZn6YAxj4eiXaO1bejIo6L+2l1Pqy/w=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797498615;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=ijSsCyPslQ/cK0ahTOEmlwEgYyYY2LWpL0jYi5RMCDU=;
-	b=M0/J6nQn/XnvOJfQEKaBDZObHxuCNUy1weh4HBMv6hFV0imxdIDitoBWd6f5KbZuP2b0nc
-	jqk8WFXtJl41F5q690HnVyEZ3o+HN0uLh63IZAmXCVf9EGRVBkWDbIrjUS3NyIWmUt8hKU
-	Tk1GCo34ZYsv20Cr6a2HsA2SP0vIvn8=
-ARC-Authentication-Results: i=1;
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=cCOptrznv9Mr8h4LGTN/6DCjV6rjDXbLz6I/xLXgiP0=;
+	b=BO+wrP+AS29ApeGzuk2hW+XNgzoolZxAh5fMusEL8tMpGRjQTdbTZe1fT7BAF1FOI/mk8L
+	qxrvR3IQ1lLFucAsfpm36M4n3eBHbztufPiThi77Z9/vbh08Qk5dABiQ8dFfyDU3LsFAdW
+	0tP/LLvI5Yx39D7zNj61zdm8aWUMx0s=
+ARC-Authentication-Results: i=2;
 	imf02.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=LvGnXQvM;
-	spf=pass (imf02.hostedemail.com: domain of qiliang.yuan@linux.dev designates 91.218.175.143 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=hwzAILLGPTuZAPrFZRu3yrD9nI9dkrbgBGO18qJd+js=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797497835; v=1; x=1798102635;
- b=LvGnXQvMm7DnP8rnA58Y1H/0pCQMDzQtN2bJoeuHiRr6aXrg0iLYojIXUJEw7JyrgYVUczDV
- WWoJVTXNSuTneXzpoDqchmuWe2zITeBmWwbX80ftzfhMGcWO1i82xgHAFosTxQ1i5knqngmuHKb
- RcSYwxNLz+7GatJPsoXfexVE=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 0e78a68d6332c051;
-	Thu, 17 Dec 2026 08:57:15 +0000
-X-Mizu-Trace-ID: 0e78a68d6332c051
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Thu, 17 Dec 2026 03:57:10 -0500
-Subject: [PATCH] lsm: skip the vm_enough_memory hooks outside
- OVERCOMMIT_NEVER
+	dkim=pass header.d=amd.com header.s=selector1 header.b=T0z2Clcj;
+	spf=pass (imf02.hostedemail.com: domain of Christian.Koenig@amd.com designates 40.107.200.27 as permitted sender) smtp.mailfrom=Christian.Koenig@amd.com;
+	dmarc=pass (policy=quarantine) header.from=amd.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fxel+I4AYkD6f5QXRGzJrpq8lDCtnpHnwraGOE6Vv8ZlyzPYtDZRZgSD04X+vkPywb//bHj0HUTgtsCafHSgnxMOrOCyqP5PLJd1HV9GAi5MT1hniB/b6Du2SGdzry16wARf475nrIfQayD9oO5aS7t2r8fzG6Svs/RBVtHVLqMLrrbxbhkRbC3hl0INON741zmEZIEGaGuu/DFRykarLi9vqihS9tOdbrHFSizg01KAKTsdX7JPnRtual0591URGLgl2U4L7DMbYd0uUpirR5FcF+6d8Gq5SzgHsRD605/UbVlRWoyR5FrlnmGt32pXG9bH93GDcOWeHW43MhhWLg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cCOptrznv9Mr8h4LGTN/6DCjV6rjDXbLz6I/xLXgiP0=;
+ b=JpB5Vbt3I6lpHlYnEg/a4h/D7pPbxNmv+QrLlQz3cUik+0Z5aNnBnWAeYrD2CYDxqgdjqUSf+BnOve87ptdmZ+8tAsduXvsBmuXbw8YMmwcS+NfOSMUd3c1CNaZ00iZebrG14t9H79DHeWW0zze2bRxeRKEGUwpt60HJbvWXDibC3HN0z/hMPWUdzA73S1QgYBYoXItW/ZuHqakAed7kFIgB8AyvvHvhQL4yFCV/LLRmZamv8cnHyw8gYb60urdWSdAw7kPsTQgNMWXqPN960WP9i5XcYw/CBFIGrwj4IWf2aADmWzkEltCMVrlldqmIKwAGr5VY7XcqBubaglosgA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cCOptrznv9Mr8h4LGTN/6DCjV6rjDXbLz6I/xLXgiP0=;
+ b=T0z2ClcjD20WJARI442MrnN1L5VcmBe3lGsAIQkSznaDL9GIPbUjXjF4ORuuFDVOL7ynN8Wn3ZXSTqyN8D35+soICQkAsVXJemsmP6u19wyvb3USfWQViMjkr6qPU28pCwjRR6vT1llkEL0+92DdEppsNM9ewwygp9wN1vK53U4=
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by DS7PR12MB8370.namprd12.prod.outlook.com (2603:10b6:8:eb::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
+ 2026 09:10:11 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Thu, 17 Dec 2026
+ 09:10:11 +0000
+Message-ID: <b5114247-0b80-499a-9980-420d931fcda1@amd.com>
+Date: Thu, 17 Dec 2026 10:10:02 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] mm/gup: check write access in memfd_pin_folios()
+To: Ding Feng <dingf3ng@gmail.com>, Andrew Morton
+ <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>,
+ Jason Gunthorpe <jgg@nvidia.com>
+Cc: Yiming Qian <yimingqian591@gmail.com>,
+ Keenan Dong <keenanat2000@gmail.com>, John Hubbard <jhubbard@nvidia.com>,
+ Peter Xu <peterx@redhat.com>, "Liam R . Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
+ Kevin Tian <kevin.tian@intel.com>, Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+ linux-mm@kvack.org, iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261216181137.9736-1-dingf3ng@gmail.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261216181137.9736-1-dingf3ng@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: FR4P281CA0162.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:ba::16) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-feat-lsm-vm-enough-memory-v1-1-8374dda97f3c@linux.dev>
-X-B4-Tracking: v=1; b=H4sIAOWjI2sC/x3MywqDMBBG4VeRWTvgBDHSVyldePmNAyYpiUqL+
- O4NXX6Lcy7KSIpMj+qihFOzxlAgdUXTOgQH1rmYTGM6MWJ5wbDzlj2fnhHi4Vb28DF9eWxkRD8
- bK11LpX8nLPr5v5+v+/4B1Um+AGsAAAA=
-To: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
- "Serge E. Hallyn" <serge@hallyn.com>
-Cc: =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
- linux-security-module@vger.kernel.org, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DS7PR12MB8370:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1d5856fd-202b-44bb-702e-08df5c1d8dbd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|56012099006|11063799006|261009223027099003|6133799003|13003099007|22082099003|18002099003|261026140227099003|261102130727099003|261022075727099003|261022115727099003|261026130827099003|261022113327099003|261022105027099003|261026121527099003|261028144727099003|261021121427099003|261021123027099003|261021135927099003|261021130227099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	HnvdPU7dNi1ggLC98hE2Rakhe4LJEa0TP4bDF+l6mq3CED7JvCBGhZPL6sxByshnJsfNCUxJ0OfGjdgejdtkVOhb5KCp26+xUg2RKUGwSXPNz4swP0wIRipKHWOr++Ieq4uFIjxe6p00sX3v6JHmCf1EjpF1A5+Jzt0T6DH/J5JlV9VTBZpl67c2eBw4giQoENjgw7giqdFfQUvnpo8TFGQKbbCh4Z+qAf1+vOmdo8PPUpQN7b6/cXK6Q8H8zlrN6/ilS4u0uKxQc6cpnJXJ+QMga5HjgFu78OOukBj5bj7R6AzFDNbstKWIDX8E7znJzejS87/1V4xm1XGXMQ06Fu/JpprcYZ4TLI4jqTQxb4IoIgt/MuPqkISMNrSILMDdOCaEwGomTHFt6Wfns9qJnrv/cfwzw3DVjnHOVp8Fspa/RNBN82ynWz9UtZ6m6fCAIBEQHixj/cQCXLJCXSCqxHWXe9xK7bKhAPXTryAvZxUCsKOZeLsFVqoM/q5j5ZY5uQpnvsH5OKRjy/dzVAJA1NG5J12bEwVzIUGc0bwx5k/lSlqvJzmbBLu8dhFTUX2MZRWVEp5fGJ8PXL9X84DszxBAtTTfLAl0MGiRXDCY5eM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(56012099006)(11063799006)(261009223027099003)(6133799003)(13003099007)(22082099003)(18002099003)(261026140227099003)(261102130727099003)(261022075727099003)(261022115727099003)(261026130827099003)(261022113327099003)(261022105027099003)(261026121527099003)(261028144727099003)(261021121427099003)(261021123027099003)(261021135927099003)(261021130227099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TlVVVzJxMjJLT3QwYkJTN3ZtNWdPV2NnMzZjMzJJRkZ4QjlsL3krL1JHbWZz?=
+ =?utf-8?B?Slpwc1g2V1BmcXllY29rdDAySU9CdDVvaHU4bWlVbjd1dUM5d3FtR3VuajlN?=
+ =?utf-8?B?eTJWdzdCTnNWNXpSNnBkb2s3Sis4c01QNGFqbU44cnBablcrbkhjS2Z4WFM0?=
+ =?utf-8?B?REpZRVBEY1J5M2N5QUpiQUtyaXlTRXZsOUN5VTV6VGd3eUhFOER6bkJBaTlW?=
+ =?utf-8?B?V0Z3Zy9JMTdFT2t3d2VxTlJ4amE2Tlg1akhSQ2lMNWxsRzNPdCtBanZhSWRu?=
+ =?utf-8?B?clUyN3NJdU9RVHE3WUM5ZzJMa1dTUlM0elZYY0NGaTNxMHB5TnQwQlVWRi9n?=
+ =?utf-8?B?V01kdkMwK3ZBeUs0eDNJZGZ1a0hVT3U2WkFKSG5XM3F2RFpmRzJLaUxGeWgz?=
+ =?utf-8?B?Y2VqdFA5UHlkZU9tQWk0L0dLdmhtUnllOXVETUNOdUoza1laRlBHdlFOS0hq?=
+ =?utf-8?B?RHNLSHE2YjBSemJNTE9wUVhncmNZRVd3clBRSGh3TjJrSGgvbkkvcWFlZXBo?=
+ =?utf-8?B?c1EycDMrdk9PUi9LMk5wMkt0N05iV2JObCtRcnpRT2JrR29lOWt1WGNQOVN0?=
+ =?utf-8?B?NWR5bTdhVFBxUEh2VVdQSk1vbURYWHREcFFMTUlrVjFDaUd0NW55amxmV2Zq?=
+ =?utf-8?B?NjBaTEVuUWlUWmM3aHljZkpRb2FWeG5HUnJIQmRJODBiNVRKcEZ0eGJyUkov?=
+ =?utf-8?B?ZDFSU25GcEVtdCtnYXpnUE1NaWpRRkR3NlJLb0k2QkpRVHFiT2hmakgzVHFO?=
+ =?utf-8?B?RkM1MTBhMk9mOTMxc3JWcEJ1L05kSlNKb0xuWjBnNkR4ZGNuR0pUaW9jYU8y?=
+ =?utf-8?B?QnJ2a0FWeGpiZVlkR2JPRVBMMU1ocms4V1JsZjlyQzB4bUlBR2RucklaenBT?=
+ =?utf-8?B?QXRwMU0zcGFueTZqYVlJejhXUnhiS0VNbTNCZkwxSDlidFkwZ25nbVpGN1Vs?=
+ =?utf-8?B?T2JVZE9FL0g5NWNtNDI4RWYvS3kwT3c2TkdJakdGZzRoMHVCUzdtNm5KWTV0?=
+ =?utf-8?B?QklPM0l5Q2djNjEwYjQxMUZoS0xFcWwxNXRDQTFUQnBJTzZNbm8rblJQS1h0?=
+ =?utf-8?B?QnRlS2NWT0ljY04rKzI5enVkVjVuOHlrcUUxQ1gxdEo3cDJJTE1hbFQ5WkhJ?=
+ =?utf-8?B?ZUVITS9GR3ZDL3ozZ0pVOUVFREVITDhPandkWWE3RzRsS0NxdGdjaU9WU1VM?=
+ =?utf-8?B?ZU4wRmhjOEZuYjFuVU5Ia01sYkdkOXN1dThVSjFXRUFHcmJLOXAvMVpRaTdT?=
+ =?utf-8?B?V0hqZitvNzR5c0NtN3poQXlkZkxPMWQzOUVObTFVWEoxWlduamRXNDE5cGx6?=
+ =?utf-8?B?eFlQN0w3UE9Qb240TFBjb1ZwUEhxTnlOcDFpREZudFZNdGFsSC9tMmM5d1Rl?=
+ =?utf-8?B?aWowYXlPaHFpL0lJSTFEWXZJTkRGYk1UVUtjbThuTis5Y09QQlFlMUxvWmJ4?=
+ =?utf-8?B?a3Uzd1Z3WFNsWFp0bmNHeDYwdENUaDFEcHVIYnl0WmVPdm9LR3dmZzZGQjJN?=
+ =?utf-8?B?bXRLaVlUWEMwYkt5R0pvV3NOVVUzZ3YvWjdNYkFteFVzK3BaMzJ1SFU0KzJT?=
+ =?utf-8?B?T2h4eURwUGVrN0M4SzJVRHJnSk9OSUduOFl3R3B4SFQ5LzZPM0M3ejZ2N1d1?=
+ =?utf-8?B?NWdmY1NEam9OWlZhMW1FbVRYdnRBNjhtZ3EvZkcvK1g5TWVkVjNQclVLYWZW?=
+ =?utf-8?B?TFpEa0o0dXJzRVNDV29qS3pIWTBDNmxPc2NUaGNqYnJIS0NxY0JjZ3FqNTYy?=
+ =?utf-8?B?Qk55bW5SSjZVQ2NYMnBUTW5MVzQxSU1ZUGIzaVpLMzdBdXVqMDF2VFpaZWtX?=
+ =?utf-8?B?YjBYWnQrTi9VeGFSaXpCKzlTR0JheFBCSU9OZTFvMHorZ21UQWRDVjBPRTBB?=
+ =?utf-8?B?V3VTaVNQT3B1NDFkcmVIRHI4eXRzYUc0aFoyR3hueEhlaUFSY2xrY3FVcWdQ?=
+ =?utf-8?B?OVIrNmpHOUVLNEdDbkZidkhxTkt2VWhweWpoMWkzSTNLc3daYlJaN2t5ZDZN?=
+ =?utf-8?B?NTVkdjQ5YWtrcVc4Sm1TN3B3WkFHcFNBSlJvd2poTDJvVFFoOFJYbGFpUlVT?=
+ =?utf-8?B?VllRRWhlZVN1MnV6MFhpZ1M1K2VmRk1QdW5LODMxYm9WS0RBU29BaG5vdDFW?=
+ =?utf-8?B?cGFzY21EOWc4UEVWTFpCOThDWnlXTUp0Q2txUVFBa0J0S2o5NVNYdGp5TVh6?=
+ =?utf-8?B?NTBkd1ppMEVPQ25HbStJbDFwaHM1YkJabVluREhtNlFpajNkM0MvOWFJUktO?=
+ =?utf-8?B?NVphR0ZseWgrM1VkNWtWSitGNXdSdk1XTW9RVHVKOUV3dW9RdVFWeHhJOGFj?=
+ =?utf-8?Q?4ycSOnxNe2dRFWvQE7?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1d5856fd-202b-44bb-702e-08df5c1d8dbd
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 09:10:11.3206
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 3/OxCPlyTRVyzfcdnqCv2ptZ3JpSAe+bu07+0IxXYRzFcPb6CAJum/S+E4RzhUrs
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB8370
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 8E94F80012
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: E478B8000C
-X-Stat-Signature: rc333dqxdd643kfsxt9nbfpuoqbcumr1
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Stat-Signature: 4m87mqqk9a9w3gqipb6enmg8znrxdq5o
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797497836-329079
-X-HE-Meta: U2FsdGVkX1/J/8G/PHixoXs9tltguVXMjHkurx4F28KqmzIWlDUbQS0zFgw4ZK3V8Kac1VYIPLfBtnIW4+RolHMDjmRE/fZbS9Igdxeb9xb4JtiMWX9FtNBtpBJjZETDRrop23QpssannnZl0zb282ePuJpg5e6861HClF8uQdUc2qdY4zGnLVPImNz1gkyfKSUql5j6fXiQtfZbzEL4+4EJqYAwXdBFW6GrAmZSnjE5/eo9O+/vskHqWbsgcNteFFyqaewZMiCLwsNArtpwlu3bAYeg3XKOv0o+QNZ9XCbDseplBBjc2hvmZN/YTA+hKPdzGxisH5v2uic4pWfWW+DL6sBOGlptqVhzq8DAWvEj2iIIFT2ajivMgsijjWzjWxKB7E+mMyC5aaFAlxLurFzemFFUbaOPScW1Um4OBKtI5YRILIf6+7rcCqfOxX1bgWkKnm1bUuPT7AUSYcQkH2e+Geuv5ujSF4PCTdLEBu9BeM/xPUajEXr+8xjjGmtxP9283J9gZha6TYNrcwynA1+zfVL5jm/arzh65+APg3ndr8Wkk4Bsf0MXjKfGabyH+V+19V+/F5GdLZmysxLaeH3YKXZOWLozLCZCwtKvRDI8ZpsUbcM+Er4IowSDzjb8qav/ROUV/UsCco5AJpKDqata3ItL9a0MA778H8Y93jHUXsOoGpQ1btgKHiXfZY39tpEYMH9h4vNM7YWZ/f8Yw56YH8Kj6NsFQutD6EQVHa1o9GMcjDaWp8+S6RRvX2QuFNihNjDWK3Mmx80poNACUZR5MPxc7CslcwBdk7ZtZJexiwMvxDvz9f+PgkscXNp8EFs79F7HVwnG02EjJmWolze7FIZbFoHlGOYqw0VDyTLyb+x4khENXFfRbIEPa6hDdBEE7URRd9HTfRF596J0z61uCGl930fklCKdU9iF8D6nlETch7kjuGkca0NfmJYCXBCU/7Za4ckJWC880dA
- EpG1Xfge
- CddgeqXwqdW0lhQAYEHrNFc2glrvUT2LupZBvtmuKjaCmlunaZakdQCqeL0T1X1iPOiCiitjhFU2lta8PNJYGZJQxR2lyHy7oUEAWKeoHOAIiuOf3iB97BHPN7R8WUg5aebLT4L1k5clUmcEJSP+y3b+pb6dh42yjpJgYNB/AjTSwziCf8ciQ9zXs0JKYlWN0+icE/oAmt7m1UGPnKrLGYXKQ8vzNJdfCEUJ+vQIMkRIPxnkbcFNlQ2s2oe1SHeCzzyVZqkqhvkU74/OVkMzr7RamXc/SkqFawdOgM0n0arQtgAryQo+ou1R6xrIBwz14m03I7qOial0UM3RnzEiMUc/isD5YiMSWxFd/dU98gWcMHdLrvE1lKWR0LzKJLrC/TYZXE0SilnPyduCmT792luAf6OgCKaCtK+WCNf9nQOM9JK/odLaCnnSnj1b0Nwec2UHxCb3Sn8Gw0ZnHLC0SUeC9fPd5epzxF5idw2LB11GW3n5HHdXVDmCHLA==
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1797498615-141938
+X-HE-Meta: U2FsdGVkX1+faAbnnWoG+IGE5lxFZJq6YvwLSHh83B4SFgskF4jG5UAjJBvzZjLyIO7Uy0UaIIU8P0EhKeYMpPkCneA80qKBeb6BraZzXQu6pKaTbhzvVSAX2kPy+0FvNy2EL6jinMIJwLyQ6ZcC3yvPI2/8F6BR2wkql/lki20jwIqGJcRAj4se7hQM0GCW+P3tZv7sV28kCHI9PCRw45W2X7hypmckEKgybr8p5jlNlbUv/irKdB/2Tv/i6qkQ7xCRIfZjQH1B6ifZ1CIF9rwZm0b6ByL4t5oWc1tY0fsyIHaSd/qvhSgkJUU2skR4T+h6FfybIjDnNCvqRx2tmIZLpFhemCzS4bKbkKvJdxZzRrS+DrxfLc4hPHxphjsk6yL86qM/bB3ZhdyO/Dbv3RDwCraaVKZI1J88+wg2EVJUJXUOkaE0+3IsRu6fefQcy6+L9pGn9icv2xOyq2+aKUrJiZE6MvoIMlHhKMtynC7AJafKKqtQTy0BIzz6f+DVW3AzJHNvLWlAfm5QL0H1IhKUEDV8G85N5U0MCnBYC2RjdYH+XgaLd1ft2O+V7acPUN2UPDJJYCh+1gE9H5nZ+9ThLALalAudG4JGNCi/WAABFf0xYfCQ8lLjDSGGOKJL53b7g3M95Fi3D3HG2DUM1NA1Ga5iNuhVAMgKIOUcIYaTW4/aksywtjxEyKcAi5HF2niHygXSS6X/cRU0nycJCr+dyxKNnhf2udoHdtEEBRnj3sNWWNYnL0Mgi015H/CjHiIz9DE29zCcp+GgvC0lmJtn7hzq1KF2Hiy9c03KrtIIc6vtecw6dzhPBcfUl9zrXD3KkmqiUiur95GSfHQmtQjzgirl6ujZNPZjJzYXBtip7oJUVEtmR0aw63t3lSTdTUuXNKFGkyJLB525Tkbdmjc0LS91tdCDH+WqTp1y5FcgauVnfoFgabBihj28rchXSMoUxWIWjcpvEzOLdkF
+ WFY4c/kz
+ ZZ4AWOkyuh158vgRcfIS8ye2MbcMlg3r0g/7IEmi9f91LRvRlrEgbMfPa8vLkF/2rlF4kYLeNusT4wymwavEN5NlLIrNQVjLjaYCyYeOQ0VAAloyT81/aD1M1CC/qcJiJBBNJGaTeVFJJAJ9jzntiG8a7Y9COTfUOINqeFcmX4+u0DTdRfiZdhXf0KwTtTYS8WNsTCC2lGrdGH2nwj766PNpcPzC579/TGbG+x3sPQ+VMeqlLqiivBf4JnCu95A1mbUgvgPqqqnHBOy8OucQlJl857zn+c8Df+q0daJJh1uVBfqZ0sa0g4An/ZVMy0kDMpOMQ5D5jM3b+QAXIm6IylZK6Gk7SSLdovi3kXB4kUkb0yXT+69p0GVbBLxW11QNp7VMeMGGrCDwMcJ8PjTtGdezoR0sP8JB6uVzio6ISxkibI8iDOZsXaAKTwP65w+G1DVgzELlxZj3jHmBwZaYwSy8AbRexEtflw/s01pDYUbjSvNXDAkfyqvwPNDY7yehAugYLwkXaIYbt/0kQOjTZm0+uEt1aVW8YGyxELpjA6dFpQOjTpKZgRwq3xt0W5jydl0sDMMRzUmh0BluMusR9TTCCIA5q/QLoGFCsp8TuAwzXYCTgDmSX+jer9FQMUqdAzQL4mAD3rF1CBpkb2IL7TeMBGqH7HUJIpi21RyxxRnUQcgpcuBWUNMaff8PGGlzVZmRtqye4++jAqUZSHV8O+pcodYIdlrqfY0bnXvuq8yyHWKic/nYsf00bbdzUq45zttqiN0MRCn9/TMH+Z/iVHdHliMpgjjakCcyaYtcF99L5U0lHW1xs2WejS3PdVEhxGHuFTE46IW8W7cJ1eXAldfXPcuBp4hsqoVVt03dlRATl8QUUGzSmktH/h9fE4ZypvDTRX2ZoB1QwFINDwNUw7SPfHKfEq2HxkWa3e3YcxqnXDuQyCgJh7rK1tuwPzG1WaFUslh8DiQbW0LFkPYR6SSNOC47a
+ 6PcgcSza
+ 5n/lSHvULpDCBmqCPRePsw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,82 +187,165 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-security_vm_enough_memory_mm() runs the vm_enough_memory hook of every
-LSM, which commoncap, SELinux and Landlock use to check CAP_SYS_ADMIN,
-and passes the result to __vm_enough_memory().  The result only decides
-whether the caller may use the admin reserve, which only
-vm.overcommit_memory=2 (OVERCOMMIT_NEVER) keeps.
+On 12/16/26 19:11, Ding Feng wrote:
+> memfd_pin_folios() pins the folios of a shmem or hugetlbfs file without
+> checking that its caller may write to them. udmabuf and a writable
+> IOMMU_IOAS_MAP_FILE both let the pinned folios be written, yet neither
+> checks that the file is open for writing, and iommufd ignores the write
+> seals.
+> 
+> Treat every pin as a write and apply the checks of a new shared writable
+> mapping: EACCES if the file is not open for reading and writing or is
+> append-only, EPERM if it is sealed against writing. i_mmap_writable
+> stays raised for the duration of the call, so F_SEAL_WRITE cannot be
+> added before the folios are pinned. After that, memfd_add_seals() sees
+> the pins.
+> 
+> udmabuf exports a dma-buf that its importers may write, and already
+> refuses write-sealed memfds. For iommufd, a read-only
+> IOMMU_IOAS_MAP_FILE of a file that is not open for writing, is
+> append-only or is write-sealed now fails too.
+> 
+> memfd_luo_preserve_folios() does not use memfd_pin_folios(). It takes
+> its own references to hand the contents to the next kernel and never
+> writes through them.
+> 
+> Yiming Qian and Keenan Dong reported the iommufd case and sent a fix
+> there, where Jason Gunthorpe asked for the check to live in
+> memfd_pin_folios(). David Hildenbrand and Christian König asked for
+> every pin to count as a write.
+> 
+> The udmabuf case was found with the AI coding assistant Claude, which
+> was also used to write the patch and this text.
+> 
+> Fixes: fbb0de795078 ("Add udmabuf misc device")
+> Fixes: f4986a72d6e4 ("iommufd: Add IOMMU_IOAS_MAP_FILE")
+> Reported-by: Yiming Qian <yimingqian591@gmail.com>
+> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
+> Reported-by: Keenan Dong <keenanat2000@gmail.com>
+> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
+> Suggested-by: Jason Gunthorpe <jgg@nvidia.com>
+> Suggested-by: David Hildenbrand <david@kernel.org>
+> Suggested-by: Christian König <christian.koenig@amd.com>
+> Cc: stable@vger.kernel.org # 6.11.x
+> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
 
-The default heuristic mode and OVERCOMMIT_ALWAYS still run the
-capability checks, and shmem charges NORESERVE files such as memfds one
-page at a time, so allocating 4 GiB of a memfd runs them a million
-times.  This takes about a tenth of a memfd fallocate().
+I'm seriously not an expert for this code, so I don't think I can judge the correctness of this change.
 
-Run the hooks only with OVERCOMMIT_NEVER.  For the other modes, withhold
-the reserve in case the mode changes to OVERCOMMIT_NEVER meanwhile.  BPF
-LSM programs cannot attach to this hook and the checks are not audited,
-so the cap_capable tracepoint no longer firing for them is the only
-visible change.
+But feel free to add:
 
-Allocating 4 GiB of a memfd with fallocate(), or with
-MADV_POPULATE_WRITE on a mapping of it followed by process exit, on a
-32 vCPU VM with the capability and SELinux LSMs and
-vm.overcommit_memory=0, median of the per-boot medians of 10 runs over
-3 boots of each kernel, range of the per-boot medians in parentheses:
+Acked-by: Christian König <christian.koenig@amd.com>
 
-  step                before (ms)             after (ms)             change
-  fallocate()          895.1 (885.5-900.0)     798.4 (786.6-814.0)   -10.8%
-  populate and exit   2881.8 (2853.6-2973.6)  2687.2 (2660.5-2743.4)  -6.8%
+Regards,
+Christian.
 
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
- security/security.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/security/security.c b/security/security.c
-index c50f833d55a6a..20d83458a6619 100644
---- a/security/security.c
-+++ b/security/security.c
-@@ -30,6 +30,7 @@
- #include <linux/overflow.h>
- #include <linux/perf_event.h>
- #include <linux/fs.h>
-+#include <linux/mman.h>
- #include <net/flow.h>
- #include <net/sock.h>
- 
-@@ -741,7 +742,8 @@ int security_settime64(const struct timespec64 *ts, const struct timezone *tz)
-  * Check permissions for allocating a new virtual mapping.  If all LSMs return
-  * a positive value, __vm_enough_memory() will be called with cap_sys_admin
-  * set. If at least one LSM returns 0 or negative, __vm_enough_memory() will be
-- * called with cap_sys_admin cleared.
-+ * called with cap_sys_admin cleared.  The LSMs are only consulted with
-+ * OVERCOMMIT_NEVER, the only mode that uses cap_sys_admin.
-  *
-  * Return: Returns 0 if permission is granted by the LSM infrastructure to the
-  *         caller.
-@@ -752,6 +754,14 @@ int security_vm_enough_memory_mm(struct mm_struct *mm, long pages)
- 	int cap_sys_admin = 1;
- 	int rc;
- 
-+	/*
-+	 * This runs for every page charged to a NORESERVE shmem file.  Withhold
-+	 * the admin reserve in case the mode changes to OVERCOMMIT_NEVER
-+	 * meanwhile.
-+	 */
-+	if (READ_ONCE(sysctl_overcommit_memory) != OVERCOMMIT_NEVER)
-+		return __vm_enough_memory(mm, pages, 0);
-+
- 	/*
- 	 * The module will respond with 0 if it thinks the __vm_enough_memory()
- 	 * call should be made with the cap_sys_admin set. If all of the modules
-
----
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
-change-id: 20261217-feat-lsm-vm-enough-memory-b01be8d27164
-
-Best regards,
--- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
+> ---
+> v3:
+> - no flag: every pin is checked as a write, so udmabuf, iommufd and
+>   include/linux/mm.h are unchanged (Christian, David)
+> - EACCES for an append-only file (Sashiko) and, as in do_mmap(), for a
+>   file not open for reading
+> - argument checks run first (Sashiko)
+> - v2: https://lore.kernel.org/all/20261215142008.23424-1-dingf3ng@gmail.com/
+> - v1: https://lore.kernel.org/all/20261213005548.9685-1-dingf3ng@gmail.com/
+> 
+> Jason, this means a read-only IOMMU_IOAS_MAP_FILE fails for a file that
+> is not open for writing, is append-only or is write-sealed. QEMU's
+> iommufd backend maps every shared, fd-backed RAM block with
+> IOMMU_IOAS_MAP_FILE, readable only for read-only sections, so a guest
+> with memory-backend-file,share=on,readonly=on on tmpfs or hugetlbfs
+> would fail to map its devices. If that has to keep working, I'll bring
+> back v2's flag.
+> 
+> Based on next-20261211 and tested in QEMU. The udmabuf and iommufd
+> selftests give the same results with and without the patch: udmabuf
+> passes tests 1 to 5 and stops in the hugetlb test, and iommufd passes
+> 236 tests, every file mapping test among them, and fails 5
+> (area_auto_iova in four variants and reserved_overflow).
+> 
+> I have more tests, which I can send privately. udmabuf refuses a file
+> not open for reading, a file not open for writing and an append-only
+> memfd with EACCES. iommufd refuses a read-only file with EACCES and a
+> file sealed with F_SEAL_FUTURE_WRITE or F_SEAL_WRITE with EPERM, and
+> F_SEAL_WRITE fails with EBUSY while a mapping pins the file. All pass
+> with the patch. Without it, the udmabuf cases and the read-only iommufd
+> case fail.
+> 
+> The check runs at pin time, so on an IOAS without a domain
+> IOMMU_IOAS_MAP_FILE still succeeds for a read-only file, and the error
+> comes when a domain is attached. An error from the ioctl itself would
+> need a separate check in iommufd.
+> 
+> Kernels before v6.11 have no memfd_pin_folios(), so udmabuf needs a
+> different fix there.
+> 
+>  mm/gup.c | 29 +++++++++++++++++++++++++++++
+>  1 file changed, 29 insertions(+)
+> 
+> diff --git a/mm/gup.c b/mm/gup.c
+> index ace9e68..6b920da 100644
+> --- a/mm/gup.c
+> +++ b/mm/gup.c
+> @@ -3598,6 +3598,24 @@ bool file_is_memfd_compatible(struct file *file)
+>  }
+>  EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
+>  
+> +/*
+> + * Applies the access and seal checks of a new shared writable mapping of
+> + * @memfd. On success, i_mmap_writable is raised, so F_SEAL_WRITE cannot be
+> + * added until the caller lowers it with mapping_unmap_writable(). After that,
+> + * memfd_add_seals() fails with -EBUSY while the folios stay pinned.
+> + */
+> +static int memfd_pin_writable(struct file *memfd)
+> +{
+> +	int seals = memfd_get_seals(memfd);
+> +
+> +	if (!(memfd->f_mode & FMODE_READ) || !(memfd->f_mode & FMODE_WRITE) ||
+> +	    IS_APPEND(file_inode(memfd)))
+> +		return -EACCES;
+> +	if (seals > 0 && (seals & F_SEAL_FUTURE_WRITE))
+> +		return -EPERM;
+> +	return mapping_map_writable(memfd->f_mapping);
+> +}
+> +
+>  /**
+>   * memfd_pin_folios() - pin folios associated with a memfd
+>   * @memfd:      the memfd whose folios are to be pinned
+> @@ -3620,6 +3638,11 @@ EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
+>   * would be controlled by the userspace. This behavior is effectively the
+>   * same as using FOLL_LONGTERM with other GUP APIs.
+>   *
+> + * The folios are pinned for writing, so the rules of a new shared writable
+> + * mapping apply: the call fails with -EACCES if @memfd is not open for reading
+> + * and writing or is append-only, and with -EPERM if it is sealed against
+> + * writing.
+> + *
+>   * Returns number of folios pinned, which could be less than @max_folios
+>   * as it depends on the folio sizes that cover the range [start, end].
+>   * If no folios were pinned, it returns -errno.
+> @@ -3648,6 +3671,10 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+>  	if (end >= i_size_read(file_inode(memfd)))
+>  		return -EINVAL;
+>  
+> +	ret = memfd_pin_writable(memfd);
+> +	if (ret)
+> +		return ret;
+> +
+>  	if (is_file_hugepages(memfd)) {
+>  		h = hstate_file(memfd);
+>  		pgshift = huge_page_shift(h);
+> @@ -3746,10 +3773,12 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+>  	} while (ret == -EAGAIN);
+>  
+>  	memalloc_pin_restore(flags);
+> +	mapping_unmap_writable(memfd->f_mapping);
+>  	return ret ? ret : nr_folios;
+>  err:
+>  	memalloc_pin_restore(flags);
+>  	unpin_folios(folios, nr_folios);
+> +	mapping_unmap_writable(memfd->f_mapping);
+>  
+>  	return ret;
+>  }
 
 
