@@ -1,93 +1,178 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BBD4D606A322
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 04:06:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6AF2B606A321
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 04:13:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHWKRFFD
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VNEht9RJ
 Received: by kanga.kvack.org (Postfix)
-	id BC6DF6B05B4; Wed, 16 Dec 2026 23:06:48 -0500 (EST)
+	id A75F76B05B6; Wed, 16 Dec 2026 23:13:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B77D36B05B5; Wed, 16 Dec 2026 23:06:48 -0500 (EST)
+	id A29196B05B7; Wed, 16 Dec 2026 23:13:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A8DDA6B05B6; Wed, 16 Dec 2026 23:06:48 -0500 (EST)
+	id 8EFE46B05B8; Wed, 16 Dec 2026 23:13:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 8090F6B05B4
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 23:06:48 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 156421A01CD
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:06:48 +0000 (UTC)
-X-FDA: 85552138896.04.0F3EDAA
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 72809100004
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:06:46 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IHWKRFFD;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of kees@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kees@kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 44E896B05B6
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 23:13:30 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 12C0CA01BE
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:13:28 +0000 (UTC)
+X-FDA: 85552155696.07.D7824E0
+Received: from mta0.migadu.com (out-196.mta0.migadu.com [91.218.175.196])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 0014F180005
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:13:25 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=VNEht9RJ;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf16.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.196 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797480406;
-	b=57cpDKWYaLBJxc5430flxwBzBXc+w3S5/HIlV73iyVLnCbV5GRgPQZqLFckm1u9WucW4ZY
-	rk/nqH7PTNASu8vIeL1yBGM5Omxgr467KVW78AJtxylGG/+4LVSLK0vQec84eWmKD47DwF
-	eVmxBOnrMo3z9dvrZsHmgvRIZfTlS3w=
+	t=1797480806;
+	b=F6hjWpOdV3z7Dh+edqv41pGJTziycTzWOFNJ+DV6GhUO1vYDjjFQRa9qjFUyrQaVgX5r6p
+	OmLumgLbqVYJdaEmxaiyB4zlTNrpn7zz+wEvLtZlt2bjWrMaUscTa3mSNGoftRy6ha0EkG
+	EoNM441NpQrZLUsNTtohd/sJwVOAYbw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797480406;
+	s=arc-20220608; t=1797480806;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=IYp9WyPhUBjm+AlwVp+BwNDK3CmX+HZpgCJuYQI4HZI=;
-	b=e/MM3NWXZ1/wDs+cURXHV0z9gjFJiuKNW6o5zFbzJwywP+G69sc/ERlQdkzx8kVx9eNEqS
-	wAPKmkWg6mhOFpgFy3yfAQDfZMKF7+ZuuLKIKpJa1+UFqmggc36+ml6vBPl85vtwbcaOv7
-	86RMYH+36dBCpxPoPfxjVlNUwi4HdmM=
+	bh=LgtpfHHhIFbwzhMamil49XNpXfK1GQN1kunROjlsWw4=;
+	b=Tjov11fMRMe1t5ByZkCOZgGB9ZJLii5kiE9m5iL7WEBjfcN9T6zLjPv+PDVhHaCKh20kbq
+	monFz9TyGDpC0Mk0sKbpJDYJ8QLbSxXuV3pPmYPEP82bSJG0zFIPLqeFUArT/cn9A9x64Y
+	2Mo8sZjtKKTRsoLDW2+I7vgfvQVcCiQ=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IHWKRFFD;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of kees@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kees@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CC073601F6;
-	Thu, 17 Dec 2026 04:06:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 843561F00936;
-	Thu, 17 Dec 2026 04:06:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797480405;
-	bh=IYp9WyPhUBjm+AlwVp+BwNDK3CmX+HZpgCJuYQI4HZI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IHWKRFFDs2Qubj9pbuew+u1eEWrLVQbH5DDsFd6B+Xv+d+HXvnuKVjBgBUMIGsRkR
-	 +k7O6g+pDnYaa65uHHOlK0xd0Qjx1/0AM2ExpVprD5V1j4wqp49Uii6c+zkMqJxaIf
-	 waygv04c54yNKuMfYP01LZcDTN+Houvtp0DLodhSN8CRtFBT8St1+JeZSBr0oH2Vu9
-	 XKqi8Y+oau7ShYslL+w0fNrlT3BxnOiDpsTCLJB7aerMMTdfYMVmrJqGHNGqCk7AJ6
-	 sHjgAIhCzm+RYhEJgtjn0TN0FCkuwXxJy4KBqhbPaq2A5mSgGEw+AoB66Sy/O9LWr0
-	 S+dxriEsd1GGw==
-From: Kees Cook <kees@kernel.org>
-To: Josef Bacik <josef@toxicpanda.com>
-Cc: Kees Cook <kees@kernel.org>,
-	linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH 0/2] binfmt_elf: don't ignore a failed unmap while loading an image
-Date: Wed, 16 Dec 2026 20:06:36 -0800
-Message-ID: <179748039510.56421.2479121047935768436.b4-ty@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261030-b4-binfmt-elf-trim-v1-0-dbd8683bccf9@toxicpanda.com>
-References: <20261030-b4-binfmt-elf-trim-v1-0-dbd8683bccf9@toxicpanda.com>
+	imf16.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=VNEht9RJ;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf16.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.196 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=LgtpfHHhIFbwzhMamil49XNpXfK1GQN1kunROjlsWw4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797480804; v=1; x=1798085604;
+ b=VNEht9RJVvSDxZpXJ9nTCORkwPighlRSqoYf1oEW7hsZQmm/yF7O45DMML+0z1qOu6/GUo3o
+ 4AEbYucT2/ksL2jXeHRFjb7lIL0KaiC3OA8RbVKLSpOX+bnWb7AtcU+az8YKcwpjf2N/+4M5Zvh
+ u9ScctVvsW2D0EuXuF2GBvqk=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 931437447141a998;
+	Thu, 17 Dec 2026 04:13:23 +0000
+X-Mizu-Trace-ID: 931437447141a998
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=utf-8
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 72809100004
-X-Stat-Signature: ztcb7najku3415z1fz35jj87rr8sew6c
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
+ and their pages
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <4857F316-E9B3-406E-83AA-4A1155890D09@nvidia.com>
+Date: Thu, 17 Dec 2026 12:12:45 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+ Hugh Dickins <hughd@google.com>,
+ Oscar Salvador <osalvador@suse.de>,
+ Alistair Popple <apopple@nvidia.com>,
+ Balbir Singh <balbirs@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Barry Song <baohua@kernel.org>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Byungchul Park <byungchul@sk.com>,
+ Dev Jain <dev.jain@arm.com>,
+ Gregory Price <gourry@gourry.net>,
+ Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Nico Pache <nico.pache@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>,
+ Rakie Kim <rakie.kim@sk.com>,
+ Rik van Riel <riel@surriel.com>,
+ Ryan Roberts <ryan.roberts@arm.com>,
+ Usama Arif <usama.arif@linux.dev>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org,
+ kexec@lists.infradead.org,
+ dri-devel@lists.freedesktop.org,
+ nouveau@lists.freedesktop.org,
+ linux-btrfs@vger.kernel.org,
+ linuxppc-dev@lists.ozlabs.org,
+ kvm@vger.kernel.org,
+ amd-gfx@lists.freedesktop.org,
+ linux-cxl@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org,
+ nvdimm@lists.linux.dev,
+ linux-mips@vger.kernel.org,
+ linux-sh@vger.kernel.org,
+ linux-doc@vger.kernel.org,
+ Phillip Lougher <phillip@squashfs.org.uk>,
+ Pratyush Yadav <pratyush@kernel.org>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>,
+ David Sterba <dsterba@suse.com>,
+ Chris Mason <mason@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Nicholas Piggin <npiggin@gmail.com>,
+ Michael Ellerman <mpe@ellerman.id.au>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Dan Williams <djbw@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>,
+ Jan Kara <jack@suse.cz>,
+ Vishal Verma <vishal.l.verma@intel.com>,
+ Dave Jiang <dave.jiang@intel.com>,
+ Alison Schofield <alison.schofield@intel.com>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Yoshinori Sato <ysato@users.sourceforge.jp>,
+ Rich Felker <dalias@libc.org>,
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+ Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Pasha Tatashin <tatashin@kernel.org>,
+ Lyude Paul <lyude.paul@maintainer.cc>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <D28F2AEA-B037-433B-9A2A-D189089805E0@linux.dev>
+References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+ <0F796BAD-D4C2-4857-BCAE-B134D5E780BB@linux.dev>
+ <4857F316-E9B3-406E-83AA-4A1155890D09@nvidia.com>
+To: Zi Yan <ziy@nvidia.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-Stat-Signature: ewxgokdrafxbt1cwdkfxpga3xmzx5gb3
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797480406-610891
-X-HE-Meta: U2FsdGVkX1/kA3rF8ZVj3MouAxiptAbDwek7oSLEs1VzlogTBvkAFaTkyO4/3Ygu63IqECRRsqLFtTqtbsc/N9aaGaDX/sNRNYU6QMhfzR6tcN729OmSm8JsgD6ClUQ1kKy5rmI8BRfm9BQ6gzAxPnIN9gHSW73asRiySKO1IKkQtSlok4nOofchuTpX4jNda99GX6lzFsAcGG9Bdfll8Sp2KvS5U4/piiiU3KAfrQQ3JtF2cKUuM6+89zN9uiZU9G1SBSXgyJMICXNKGqQSOKTwLBX8Sh2lK/V2G3HKcZZcxb/HhNjUFP8DzZjldTeRZpz4IxFtROFh22e4qnqmGy4sRAg2EXLJDIcnZis0vVjKlVTxKnHQGE8E+OyL0eILlx+xAoOlD12P1mVpn0elj6bspGSOQp9Ewiowr8SNmTpR1yM69PWjBZBw635Ht09ViefUSiSwDQuh0+DXfi16ZUsbc1bRE9SivLg3tWEM0MCQF8ndFA4kqHiw6tY/5fvC56B1ddIRy5m9DvuedEb547E8cLF4ZXlyVfL0h/WRmFLT/RATcYlcDdFy9oNxQPOpQeqnN8/jJdGsoKLB05aRO3Nsfbu0QX2pPxXeJKPOJVWLuv1BraTwX8rwWZzK09OJ3/c3nF55dJ0GIDgACph4bqHQoTIfxDpwKAA+c75dqDc7khJaGBoPM0T40iJhkXnvaqIhHIHcK1VB4xqszPCKIYP8BDCL6sImTNHwrSR8BAnA4SMyl4/D8awz3cT3SIyjcCxttux+Txal8IkgFtwQkMGuLUfU22MV0HehKavUXY9GulFiGmsGIM11tcUogyLwpWeSm8qnN/KaHBgI3EN3w92VonYX5zuPpTq9BP3GpWFkWkjb+r6c5d0UfI+jRmElm2KmWj2owXi/5sXk9dboIgF4SAX/9c3OJTKRtHvIIaLflKgKWQoUq5faXjPIkPpkeeCyl1q19Th1EL/E2TA
- FVfOvXBh
- yBlNTM6qt3ftoRhgpbeebCj6y9fUpkZS0wbOEfzZstpUEmOuIBSdt8XcwlkwlBsgiQd5BVltLmmRQTbPFrzGLbgkxsItaSnct/XUiE73/OvzpeZLEBLdCexKT1XN+g20b8w8wfrfv+U7SyRiHPCdkOMa47tCA1A18lvQXmoNXOtydRcAgtL5zwicXpLlKLCbx5U5czdY11M8ClsCsiNuXgH05cFNZ454sE5TWlGZeQtD7gKOsd/zMg2vgLFpCQgmZUtd/vrqCACsuJEMT2Cwj8BwK5GlOzYQPKQe1qOOr2jCQP6yy+NmRErEDjSrii9GaRHn9Z03qb4gvlfV6df1NTmAIbwFpeIP5BzznH+VdvI7jpbgTadFcRGzWqBczYDSHijuwI48bsD4vIA0PjdBmvWmuauAC0LKm1e7IrkC3NR4chlMiYUn0t+NYIO9LSCUXee3sV1IU3Qr2nGn0f1d8Sz71RsqMfoRtB5+HINdmqhF20A2573cCT0y/HRo5HAACGu4AyNlXcCLocBs=
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 0014F180005
+X-HE-Tag: 1797480805-470540
+X-HE-Meta: U2FsdGVkX1+2cnXGH5dUUJ9QwkpY6rhhl+3BMP2AoFmaLNSIwuXdkD5ncnkvzt5r6C1fGIFzBtC8VddmTUmKFqJJIT7xEeJoi1b7427npFvJgeXyXh/OqDZLnfBv2vGyUW8PDZpvsJfGoIG2n087+uvCFeUZhWeksKyuZLR+cwNWScQAb8nIT+ybHEI/T+eX4Ed8+NJ5Hxq6f9OmKAvXWGU2sSOqO46SOIO1gNBo5MNTvjhX1N1cw78X+28JeUd0nHnBb6X90voNqrutsm3hQkqFNUAlVl5wxV/nXFVVaSCb+2wjPkr7oD5pzoddZlkGhlYZXCdIyDRwanfVBwRU7tONpyfA8mRkUdqYA5glFKRUk3NZgKCMd/jDHD/Kwk+mzw8GNfGovyDxrgK4iQ3qyIEFPFQb7n8st6TNKWMb9dyDe1vfY+JLoTrNWtoqe2d4waCiB5jV0QTKSwEZv3YKn+9P0LUJf/ucxNioc4Vag5oOaMWKaxfArl4kLGu1RKuRUT1x5RveSbfnOD6ea4N29U8vLSEU7xzLaG2Y1HfNlKV8MmzokxOc4w7a9zlCIa4Dj1v4hxSohFkqTbxde4+TAcQhZWqPMcCCOE5rWiaXk0cFXlxvmjkD1aMwtj3goQF5NLu6bmyVHhpeGmVTSH6Df6/sQwhmbVbAwpxy2kdBM6JCEvpGc99UaKQ67Evdwa7m3c9+gYNmZ/RICZLVWf+gca4grf4gMVegl5yuvZiKqAveBfxVznoT6P7K5HYPZmF/b3yZvW2+Ak5w7aqjvJXCiGjdXan+6ZvE1EqNIfxLBj9XLCY3h5pScBS2nyo0sUJv1UV9bQx/ay69+K25kWl2p0YNHfHuV1vS4FnGcpz0XXzcfGK+vnCl2mvUglLOBpAKHVMFFXVcB2jnwMSC8J/kCfH7fPGWmDRMrzgIzbuXIXhkkCd+UmNRAzGpAmUExNK+GCGGD5RrbpCfgDh6+ZL
+ FGUUeK72
+ K2n3nzPQoKNtlHaN0DEnE3Jq27cLOZlUZKRE/fd/SkaqnoT6pyP/dwO93+5vwoHDNz6xAYqjJPtAgsjujsllqiden+S6Dfyk8Y67kOiX7gFk4In4nzBbGoONi7up5wjv7g/YKkqrKMqC27pDLftz1WrlejgrxKEbBZ+MH4WGMy9y3P2aYi4fK3yy/nQrRYjs3Sbw5+q7wDAzfsUv5R2P4tJsnImKMjeoj0uUuTbe40en7aiEhFo4q7s6V3e6GLxpVch0bOm9CPARpBB6T/wb6fmO0A+alM3ZdD8WyEVYkSDZ0YYmlGHbolRpIHPhlwi6dQrQ+3W2kRS2e8TjqxjKK+EyTOinxfAGxmrekRD3nFQK8NcjiKPZ4bigK4fctL/YmrFhyu181GKcDwjsIf8p+6mhbo16Hw54hCvMec2emoCjhZYpX/1FlgYTlEsAwna0QoMw+S9LnzdYdetiJAGkuL2MP6t4CHydrzzdofskKNxJ1cqQECmpiv2avGXVR2y0NwH8MFCua3kxoDJzyWHr4gbjrsU8goP2c8yB3hFu4WwYMp+hKL2+0mXMLnNYtg/1GDYzDGOsyAnlq+yFMKXavWFhi60yvc6guXfZwGw9D3khw9ynJjB1afxKQtjLzXo0lOuUHDP90emwsy92nyvBrPuUXYU9mWAf2nfMYRzzOsGpLRzs=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,29 +181,119 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 30 Oct 2026 14:46:03 +0000, Josef Bacik wrote:
-> I went through everybody who ignores the return value of the munmap
-> family to see who can't cope with a VMA split failing, and the ELF
-> loader is the one that stood out.  elf_map() maps the whole image and
-> trims it down to the first segment, and if the trim fails we carry on
-> and run the image with its holes filled in.
-> 
-> The second patch is the same thing for the mapping we use to probe for
-> an aligned address for a static PIE.  That one doesn't need a split, I
-> only found it by reading.
-> 
-> [...]
 
-Applied to for-next/execve, thanks!
 
-[1/2] binfmt_elf: fail the exec if the image can't be trimmed
-      https://git.kernel.org/kees/c/f76267cec9ff
-[2/2] binfmt_elf: don't leave the alignment probe mapped
-      https://git.kernel.org/kees/c/ea226bded98f
+> On Dec 17, 2026, at 12:03, Zi Yan <ziy@nvidia.com> wrote:
+>=20
+> On 16 Dec 2026, at 22:20, Muchun Song wrote:
+>=20
+>>> On Dec 17, 2026, at 04:02, Zi Yan <ziy@nvidia.com> wrote:
+>>>=20
+>>> This series uses the PG_folio page flag (reserved by commit =
+b26c65bedbff4
+>>=20
+>> Hi Zi Yan,
+>>=20
+>> I'd like to understand the semantics of the PG_folio page flag, both
+>> currently and in the future.
+>>=20
+>> Judging by its name, my impression is that it marks whether a page =
+(or
+>> a contiguous memory block) is part of a folio. I understand that's =
+not
+>> what it does today =E2=80=94 it seems more narrowly scoped. Is the =
+intent that
+>> it will become a general "this page belongs to a folio" marker in the
+>> future, or will it remain a specialized flag for a specific subset of
+>> folios?
+>=20
+> I want to clarify the definition of =E2=80=9Cfolio=E2=80=9D first. =
+folio was added by
+> willy to represent a chunk of memory managed as a whole (order-0 or
+> compound pages), but as willy converted more and more struct page,
+> we discovered that the initial definition of folio is too broad and
+> wanted to limit it to only rmappable memory, i.e., anonymous memory
+> and pagecache memory and give other kinds of folio different names.
+> More details can be found at: =
+https://kernelnewbies.org/MatthewWilcox/Memdescs.
+>=20
+> To answer your question, PG_folio is going to identify rmappable =
+memory
+> only. For other types of pages, we are planning to have different
+> structs for them. For example, we already have struct slab and
+> struct ptdesc, where the former can be a compound page. There will be
+> more struct page types coming.
 
-Take care,
+Thank you very much for sharing.
 
--- 
-Kees Cook
+>=20
+>>=20
+>>> "mm/page-flags: remove PG_private") to identify pages belonging to
+>>> non-hugetlb rmappable folios, and stops calling into rmap for =
+user-mapped
+>>> non-folio pages (e.g., driver buffers mapped via vm_insert*(),
+>>> remap_vmalloc_range*(), or driver ->fault(), and vDSO).
+>>>=20
+>>> It is on top of mm-next-2026-12-16.
+>>>=20
+>>> It is almost the end of the year, but I would like to push this out, =
+so
+>>> that people are aware of the fundamental changes in MM.
+>>>=20
+>>> Happy New Year! :)
+>>>=20
+>>> Background and design
+>>> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>>>=20
+>>> User-mapped driver/kernel pages have no anon_vma or page-cache =
+mapping for
+>>> reverse-mapping walks; calling into rmap only maintains mapcount,
+>>> NR_FILE_MAPPED, and per-folio mlock state while preventing enforcing
+>>> rmappable-folio invariants in rmap (see the TODO in
+>>> __folio_rmap_sanity_checks() in the base tree).
+>>>=20
+>>> For ordinary buddy-allocated folios, PG_folio is set at allocation =
+time in
+>>> page_rmappable_folio() on every page of a non-hugetlb rmappable =
+folio
+>>=20
+>> This is really frustrating. HugeTLB is getting singled out for =
+special
+>> treatment again. I haven't looked deeply into the code =
+implementation, so
+>> I just wanted to ask: can't we really unify this?
+>=20
+> It is the other way around. HugeTLB has its own code path in rmap =
+code,
+> that is why it does not get PG_folio. HugeTLB even does not have
+> PG_large_rmappable set in current code base, so a lot more effort will
+> be required to bring PG_folio, which can be seen as PG_rmappable for
+> any order, to hugetlb.
+>=20
+> There were discussions on removing hugetlb special code and merging =
+hugetlb
+> into core-mm, but none got into real code changes. Adding PG_folio
+
+This is a wonderful vision.
+
+> to hugetlb in current code base would add more !folio_test_hugetlb()
+> checks in core-mm.
+
+Again, this is really frustrating.
+
+>=20
+> Why do you want hugetlb to get PG_folio?
+
+Just curious. Because as you said PG_folio is meant to rmappable memory, =
+but
+hugetlb is also rmappable.
+
+Thanks.
+
+>=20
+>=20
+> Best Regards,
+> Yan, Zi
+
 
 
