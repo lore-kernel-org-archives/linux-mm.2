@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A7D78606A329
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 07:39:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BAEF7606A329
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 07:39:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cVFCl0gy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZcyTIwCy
 Received: by kanga.kvack.org (Postfix)
-	id A712F6B05BC; Thu, 17 Dec 2026 02:39:11 -0500 (EST)
+	id C6C2B6B05BE; Thu, 17 Dec 2026 02:39:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9FA166B05BD; Thu, 17 Dec 2026 02:39:11 -0500 (EST)
+	id BF6CB6B05C0; Thu, 17 Dec 2026 02:39:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 89B1F6B05BE; Thu, 17 Dec 2026 02:39:11 -0500 (EST)
+	id ABDE96B05BF; Thu, 17 Dec 2026 02:39:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 5CF486B05BC
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:39:11 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 5CA78120219
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:39:10 +0000 (UTC)
-X-FDA: 85552674060.10.A107496
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf28.hostedemail.com (Postfix) with ESMTP id A9040C0019
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:39:08 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cVFCl0gy;
-	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 66B8A6B05BD
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:39:13 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id D88D2C022E
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:39:12 +0000 (UTC)
+X-FDA: 85552674144.20.DAE4B2F
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 470171A000C
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:39:11 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZcyTIwCy;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797493148;
-	b=V6DczaAjuhXMLrXJcSoN8GjuE2ZJhWX67V18eSt1xvjO92JF4ZDtUN2GmQkKGYGKlvvsoJ
-	/wksxgB6ckUjrkPyyp68Wfimc0O3dunHrMTScUnc99p/YiEqpg3dZnHkVp0pGPvxWfJPtb
-	FvNhss0Dlf8+RJrcHsCLrm2tt7ctHkU=
+	t=1797493151;
+	b=E0OO/yIDH63ESfgnRB0lcWDuF210yygyTTbuAGnkdM4eDxICLX00fJz7Qa8H9e3y/q8728
+	MHCTjII4DnaKPJrmfyACINZI4xr/9vpL0+yFlj8KR6oFdt9mNQJTsDNCvEoMcQtlFxCs8I
+	+Ri7upP0j5BX2en4pQ6eSlNo++37HM8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797493148;
+	s=arc-20220608; t=1797493151;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=sEqXuAnhdRyYeI+DxXRXP9De1mLJgufXXGNcJsI0UDc=;
-	b=HbaqFz4lwzm1d7itU/h2huNtyw0IIPJOytV90VLIAD1N0kc54qWfYXY6mvgjw+091Qu6Km
-	te4irVM7nx3mjU8+3Dm3giKvtPuVzBQ1qt6AINf+XhKZJDoM1bn2M23cm1TWt7MTZFqdDF
-	zNMnMtfUQqUl6HVtcZuRfL9vijVSnoU=
+	bh=qv37EgpV8S15kJrx+I2zstVsXno9hbiQwtaxWC9WdqU=;
+	b=2ZAkZ78T9MC0up/U8KWtGcVahudjOylUKM92kA/0BSt6QOX0S4JIM9OlQVo+J/JwCJg+wz
+	fR98f1doFdtn2g9ln7a42VXGJPATEwuCYhUID85of68tpJvro812kNppYnpAG4ycDw4hB0
+	+iog6eTWNV5nDVk/gwoquFw1xyS9FkE=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cVFCl0gy;
-	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZcyTIwCy;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DC3CD43396;
-	Thu, 17 Dec 2026 07:39:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61E001F0156E;
-	Thu, 17 Dec 2026 07:39:05 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id CCC4A61F46;
+	Thu, 17 Dec 2026 07:39:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CC501F01564;
+	Thu, 17 Dec 2026 07:39:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493147;
-	bh=sEqXuAnhdRyYeI+DxXRXP9De1mLJgufXXGNcJsI0UDc=;
+	s=k20260515; t=1797493150;
+	bh=qv37EgpV8S15kJrx+I2zstVsXno9hbiQwtaxWC9WdqU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cVFCl0gywk9SOuvgCD5g9JPWg+60lwHaYLXjG3O7uUH7T/Bz3uPwAKzJFhf9R5cNd
-	 ScSqyCgmmEG0YpQwu6dYQpngiCcP/MkTLdGx0KDSu6rf///H1mOL3IeuTkD9nTriOM
-	 BRgx/8NywQUUc5t4u+1zdnj+Z0hiKnef+yuhXaZPF7ZW1AmZqenQH5zSYZNMpjoL7a
-	 4Lozg1Zt5eUqUdNzMJM5LpzxsHnXJkHBTJtGOCdjdbtJBqPc5GKDVjm8mb63meruwC
-	 8TCQ7I3IyrY6iaqDqEojX3vEzk7mTWFvLFtcFk3QyfUBnc90MgdoTwDgrbjKGMxpbM
-	 AVJsJo1HKrc+g==
-Message-ID: <sashiko-outbox-274708@kernel.org>
+	b=ZcyTIwCyr/F1j8ETJQvMvns5esoJtigRTjvyAUoGyWW9+ry25wXEfiRiiQDuV23+K
+	 bqmmrTrNnq4FiCW2wqMLCNybhtt5jVzIsdAnY8cfH7hPLiG7hA58rxZzGLY6HfzS3m
+	 elvZ7hbHy38a5UZQ419ZyR7cMI5/E5WJU3odPlZweeFv3eA0XI2B1V7khRp6xYfPIA
+	 gtIKt4OvCF4sdXegiOCZ2EU8249Y7H5fqnPvrdxbi+TtEy+EdS0/vXiF0hpkZZ924G
+	 62iWUe4/87xu8ro+lJO72gKtAvXXLG7SdnIC7whRIKc76Jx+wJ7jLFhIQB0cchJxt6
+	 rOBQjM/uijJJQ==
+Message-ID: <sashiko-outbox-274709@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 16/28] mm/huge_memory: read i_size after unmap in file
- splits
+Subject: Re: [PATCH 17/28] mm/util: don't copy a third page of an unaligned
+ folio in snapshot_page()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?RGF2aWQgSGlsZGVuYnJhbmQgKEFybSk=?= <david@kernel.org>, "Zi Yan" <ziy@nvidia.com>, "Matthew
  Brost" <matthew.brost@intel.com>, "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Byungchul
@@ -92,28 +92,27 @@ To: =?utf-8?b?RGF2aWQgSGlsZGVuYnJhbmQgKEFybSk=?= <david@kernel.org>, "Zi Yan" <z
  Rientjes" <rientjes@google.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, "Kemeng
  Shi" <shikemeng@huaweicloud.com>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, "Vivek Kasireddy" <vivek.kasireddy@intel.com>, "Lorenzo
- Stoakes" <ljs@kernel.org>, "Wei Yang" <richard.weiyang@gmail.com>, "Chris
- Mason" <mason@kernel.org>
-In-Reply-To: <20261216-fixes_core_4-v1-16-294d43c772ab@kernel.org>
+ Stoakes" <ljs@kernel.org>, "Wei Yang" <richard.weiyang@gmail.com>
+In-Reply-To: <20261216-fixes_core_4-v1-17-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-16-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-17-294d43c772ab@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 07:39:05 +0000
-X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: A9040C0019
-X-Stat-Signature: kh1pgfxz3f7hnnpcknzunto6uwnn7doa
+Date: Thu, 17 Dec 2026 07:39:07 +0000
+X-Stat-Signature: e61fqqe3ir8pb8ph47xosuo1ffn7bbfo
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797493148-971112
-X-HE-Meta: U2FsdGVkX1+C/u2o3ucYLxNgh102mDKL1FTKXoKWupqX54PGjICe9RyCm1+H1Hj1lauAL8BjGE+WqCX+S83lySy2YR+CMfTExwX6K5oyykeCTG9BMQCDRjoS/IvC7TJoF24d145u981ze+fAiVzeqQfzjQZ320hLxesneLvZT2Mu3Gr0devFg8vr2JbxpLKUNwBr05/3oSi3E2tcCShmUgxkwakGlcyPb562oF4er7E3cyG2hOqFgEyDMAvvW4/LKZZk4FRCTfTsUNOSjaKV7EvROa/S6siSwQLPVj96O6jqVBlT/Yh+aZi7Z/ZMQoIHbEcw+vPG7vjcgdffuetJKy5MW3/iKoSvnc/TWHemuRX5Q3UEpf/U5uBb7W7Mz5xCMjyc9YMo9/edGGDdh3atjH3wQNBJfdL4lgrX/1J9pehSyznsPgnRwUx+3QQtmLAJDZuwzSvYDlVQlx4mAoHwDJKPjA2K/+EOw1KjmbQexqqNPBnPUEJAKx17ehgbP2qxPXSxTXzYXYKpDs9+VpPPD+5L+Jom7BOXE8nm/YpQAsv3zOYHDAbV8x0OsTR54oJBtyqJCI/OFRIjJdTtb6M2NjLwdo1tQj0nk5UopTddgaXR3h6URS2wsq18bNsT5Kqnu5G2K7UvrdTZChq0K8Fcz3HD9ut2PXSEQeWOmio4EJ7z2K0m++2srkQNUoyw0wqBc33HOnNMutsH2WD/4y7g+yhAraCBv5mwiOScE+4jwxTEI8tmElBoOHSjMvQvcBCb9zPAe4xP/9ISoC/EIljhyhNvtRrRagbmAmFwyGt/nrojWr6ULiOxMbQsQiYXAvuJXfTttLovvyjklSJaBFYtG38bo9AnIqhHyxWwvrILr1DzjP6XZl4Z23iqeZ2LWkOovHb571VHAyktrJSZoqoB/maZ8f0eJgOH7EnuTM0OmeCvDVUQcTOSyJJQBjhAyhPjUHYehsWpcsWy3X0JRBH
- qYS9R7ii
- WQEGRit4hWB659YjTqFCkk6RFQAU7jeFpvA7X9w6Y7WdDhPOWnKvQ+01Ec3YLdtQGsJDDRmbHqxF+ILQ+rsCmkQx2TJOLFZFG2Bd/9ZZbKgsNBcZds1qe5zaQPIsXIitbQNJlmn9//QzcMA43tIgzlHAprKsq5k3uI4HOl/MrHS4GgVuKu2dKLkRG9+CHaIFaDKLJK/6jr7cMJdVsDvHWMrfxoKuc9mCyfhnj9XxqoyugKeGU0K2G/QuVsfhGoe7EPvwFnBYLMhCpNx3FvAWzmLjeSzXLs026+tcCcs1+do1UnObUInnn6Mxqxzvn8E90ID0w3h8/k25dUDHXXra8XGlUnkYH43Cn9F3mLktpdRy71jpi4GQTtxiLgbZncLT1gS/QNdcu2BLg+5Yy2831KvwjiDI+tHUIORSvMO1p2KY6pGx/yMYdDv5294GUkvqO9Jff9IJ3tzKfu030XlR/E3IcteAEJn969+eP0BUJzTNDU/Ud1RPskB/MIi4NSW4rI35awkipt2f5AmaZOV3F1EHqE02l2KlimAUDtifaDP2psWfhw/MCTCLb4SnWRDHg0gsUeUFWh5Rg0Dzp7bwb5FpQXCHS7R9Afty4+1knKoEW3Li6TOqKYV4/3ZUCs9grZDlZfGeqykWcm56tdi1EEyoYr/owBgT4qXThYR1TdkiiGjg75WbordFOtoTWSDOAWADPm1oyeL0LmIYaCW3jGPH5nKL76i5oe/B0mBJSdXeHPUWl8EcAFGnANzNNOO/u8MwGi6f7XIqOmPOSW6XCqBrNG4CIzaspq85OEWJaz8O1KcUTi47b2LSymdrPwIE8vhzV5wzkyucQWSzlOCv9crASYIrvj+S01xdVo3+YAq/WmnpRTkdDEdnEaJGbL7qL9XwEk/ejfaizeV/r59MzMhMZpJr8iGnGqPnNnVoDhI9Ww6TuoUXQEOT30w==
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 470171A000C
+X-HE-Tag: 1797493151-134849
+X-HE-Meta: U2FsdGVkX1/8BrodD87PKX7h0X339J9ZF9lVQnV8Mx0h5aAl923SjFcIaxqQFWAZIp/HCDv3y8F+d7EvX+v8k7ysu7UhgrD1q23IUONclziCamDQONCM8e65BEX+pfNcVAMr3V8goRw3cqKH+NeN8rdDc3yBqtyQaXHdWMIZIRoQv0qxouLE8c2I56snULxHmL5mMcx0nkVX2aFMx/fv593aOQlZcKOhU4J2L6kWFJHEpXZGJpPA+FRc6n4kDuevZdUD4omPsY1cso1by1t2l0VRuyM8MFayrnTY3jHGsmqEJFRKZdATn3NiLUxAWmXg3r+2dK64SVG8bNgBYjpSTgElUr66eTJbFtwyStWkoJtOvKxq5VFWJeV8AJhnA0M6S7sDsmKEwcr/wf2zMkKqAEqNMa3IP6cxmUXB8Z3emG5W2AIKAPGMFdUKeO+0oWc5r69KOfu5PZT3qAz62kTED2wzHNOC+1hb58WrKDTwqUh3mYeu6kDGh2s0voclZr0htXbftJz9b95886DwAJworNK3K222vcWp9zdjX0lz/Yy+8lOlgGKYlDvO8DIfGMconvrrCuYAUkxT0kibeyYRfXVODwXZjsOawTE2/N69YDMPRvJJClXQCIzSnkQcHqXzm0a2dQCsH19VaDC6vPpSOavsn7DkBrnbUYqIA4fXIDE36PLqxCMKgSytc0T8fHSX93Ux+w9Ep/XsLsw8uccSgO9Hcff5cE+rSK1Elnyl4ZCdC9urrsm18RekdjuPjVUKx7HSxlmWuhuOSJxTHARg7H9yBPmsmOhKl0xWpER2DTbTBFGew40CPZhelPJxgNEjbacguN2nGhwyU5o9zYU8kDd+CClJJq8Q54ExHcMauJug9ICEjyiJ6bL1E1ye+UjU6qvV6yMzf42mfXqEmbKI3x1mI6AepD9yHX45VJaRIx4uIb4NESrADNc+G2LOHZEfUGg6WV2d8rRZATcdlrx
+ KZH9+4S3
+ JlwTBVJsmoFM3zMNpDj4QjLv2qzxGj2ab07lKIksMNa/yyhiNaPrrjyqAWqL/Qwg5W2P/4/oB+3DVMVHnlHPbl8KJuj8yMQglYgqf5jWYmgaFfLOD7XkdpTdheWCRg7g/MO8MvwYd7Rkez1EF6PPAmpf1j4++vc4Qp0/62dosfNmO4I9NOEf8GHWXcCbb15x8giW+1dg718bj6hdKzE7Nvp2x25cnEelU6QPv5ZzlGWyekFEUHIn9ydmwdUvXQF0B93zXSi24KikZitGeDUofrqdyk5Ne8DHJAPIQaxNOCOaNM1T9W4pT4WMyUb2PrGJ9IB6j4zW2FvnMwQkEAiCUGEDVuyMdpuBuQX/P481Yfogy8XSa4JNYRmJwofj/H5/r4F+dXMBDJNIKLkFJSrqsbyp0eAkJ51VWb2fMmrKOV9nCasPjjSJInOHkMg3kgvm4Fnleb68ru3poJ4d9435HC5jlCLlYzoo6SzoxzHnA8gMmov/Irr/BhgUvMI+CsnIBUxHs1A1/x5B/R6JQomzBODEL7NF2SBHSIO0q2Y6CtddLPHHhlsDX5Wqr+/eO2j98terUmCQD3f9Z8AqiHmB1QdNjJ6z416U9iQsn7i4GJxC55SstKg9L579+EFMdFYNoythec6xb7sj88ttTWRf3Ar++GYIIcjBcIerlajDJqvNO0lF8vzD7ahB49TBw1wohD+hCeoKANUlBZ8tm+9RwYX6EaRnBrSyN6xikk1ejd5+ftWC7xmnB1AEtT7yhDhjTo/l+BzJ2u15kxcwpMOfGBso5uQ7L50y4tyVZ2cORmbwNb+D40p6ZO3hbsKobh8rhb1IkLXmSQGkzUT2IVl/j03Vfkjm1sMGNDIuj4I3g5ngf2DjPGFlFihRLXKeZ8USnB5Vgf8BMPxyVTp7K47UGYYBLi/wJN8aHw9aNL5yMj5y26aI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,88 +123,49 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm: __folio_freeze_split_file() freezes folio before
-  acquiring xa_lock
+- [Low] mm: snapshot_page() skips retry when unaligned folio fails
+  nr_pages > 2 check
 --
 
-commit 87742be97cdec0982a7a293620d842cb7d93906f
-Author: Chris Mason <mason@kernel.org>
+commit c542510f3862cb6a0f67100e7b8656c83b667398
+Author: David Hildenbrand (Arm) <david@kernel.org>
 
-mm/huge_memory: read i_size after unmap in file splits
+mm/util: don't copy a third page of an unaligned folio in snapshot_page()
 
-This commit moves i_size_read() after unmap_folio() and folio_ref_freeze()
-in __folio_freeze_split_file() so that EOF trimming cannot drop pages
-written after an ftruncate() growth.
+This commit avoids copying the third struct page in snapshot_page() when the
+folio's head PFN is not aligned to four pages, preventing an out-of-bounds
+read during a concurrent split of an order-1 folio.
 
-> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> index 49660d86b7df2..cd79003e8e7b8 100644
-> --- a/mm/huge_memory.c
-> +++ b/mm/huge_memory.c
-> @@ -4340,33 +4340,41 @@ static int __folio_freeze_split_file(struct folio=
- *folio,
->  	/* Currently device private folios can only back anonymous memory. */
->  	VM_WARN_ON_ONCE_FOLIO(folio_is_device_private(folio), folio);
-> =20
-> +	ret =3D unmap_folio(folio);
-> +	if (ret)
-> +		goto fail_mmap_unlock;
-> +
-> +	/*
-> +	 * Page cache lookups spin on a frozen folio, so we must not get
-> +	 * preempted while the folio is frozen. Disable IRQs, which the
-> +	 * i_pages lock below keeps disabled until we unfreeze the folio.
-> +	 */
-> +	local_irq_disable();
-> +
-> +	if (!folio_ref_freeze(folio, old_nr_pages + 1)) {
-> +		local_irq_enable();
-> +		ret =3D -EAGAIN;
-> +		goto fail_mmap_unlock;
-> +	}
-> +
->  	/*
-> -	 * The loop below may need to trim off pages beyond
-> -	 * EOF: but on 32-bit, i_size_read() takes an irq-unsafe
-> -	 * seqlock, which cannot be nested inside the page tree lock.
-> -	 * So note end now: i_size itself may be changed at any moment,
-> -	 * but folio lock is good enough to serialize the trimming.
-> +	 * Read i_size only once nobody can write to the folio anymore, as
-> +	 * i_size can grow without the folio lock (e.g., shmem). On 32-bit,
-> +	 * i_size_read() cannot nest inside the i_pages lock, so read it
-> +	 * before taking the i_pages lock.
->  	 */
->  	end =3D DIV_ROUND_UP(i_size_read(mapping->host), PAGE_SIZE);
->  	if (shmem_mapping(mapping))
->  		end =3D shmem_fallocend(mapping->host, end);
-> =20
-> -	ret =3D unmap_folio(folio);
-> -	if (ret)
-> -		goto fail_mmap_unlock;
-> -
-> -	xas_lock_irq(&xas);
-> +	xas_lock(&xas);
+> diff --git a/mm/util.c b/mm/util.c
+> index 8073af6708fbc..ef572bdff4a1c 100644
+> --- a/mm/util.c
+> +++ b/mm/util.c
+> @@ -1438,7 +1438,7 @@ void snapshot_page(struct page_snapshot *ps, const =
+struct page *page)
+>  		memcpy(&ps->folio_snapshot, foliop, 2 * sizeof(struct page));
+>  		/* On races, or when freeing pages, we can read 0. */
+>  		nr_pages =3D folio_nr_pages(&ps->folio_snapshot) ?: 1;
+> -		if (nr_pages > 2)
+> +		if (nr_pages > 2 && IS_ALIGNED(ps->pfn - ps->idx, 4))
+>  			memcpy(&ps->folio_snapshot.__page_2, &foliop->__page_2,
+>  			       sizeof(struct page));
+>  		set_ps_flags(ps, foliop, page);
 
-[Severity: Medium]
-Can freezing the folio before taking xas_lock(&xas) cause lockless
-page-cache lookups to spin while splitters queue on
-mapping->i_pages.xa_lock?
+[Severity: Low]
+Should snapshot_page() also retry when nr_pages > 2 fails the 4-page
+alignment check?
 
-While a folio is frozen in mapping->i_pages, lockless RCU readers such as
-filemap_get_entry() busy-spin on folio_try_get() inside rcu_read_lock().
-When multiple CPUs concurrently split large folios in the same file or
-shmem inode, each freezes its folio before queueing on xa_lock.
+When nr_pages > 2 and !IS_ALIGNED(ps->pfn - ps->idx, 4), the second page
+was already overwritten by a concurrent split, so leaving nr_pages > 2
+skips the ps->idx >=3D nr_pages retry check (for an order-1 folio, ps->idx
+is 0 or 1).
 
-Because the lock holder takes folio_lruvec_lock() and loops over up to 511
-split sub-folios in __folio_freeze_split_file(), the frozen window for
-queued splitters scales linearly with contention instead of staying bounded
-to a single split.
-
-On 32-bit SMP, i_size_read() also spins on i_size_seqcount with IRQs
-disabled and the folio frozen while a concurrent i_size_write() can be
-interrupted.  On 64-bit, i_size_read() is a lockless smp_load_acquire()
-that could run inside xas_lock_irq(&xas) after folio_ref_freeze().
+snapshot_page() then returns the torn snapshot with PAGE_SNAPSHOT_FAITHFUL
+set and __page_2 still zeroed.  On 32-bit kernels, folio_entire_mapcount()
+reads atomic_read(&folio->_entire_mapcount) + 1 from that zeroed __page_2
+and reports 1 instead of 0 for /proc/kpagecount and dump_page().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-fixes_core=
-_4-v1-0-294d43c772ab@kernel.org?part=3D16
+_4-v1-0-294d43c772ab@kernel.org?part=3D17
 
