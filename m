@@ -1,69 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 648AF606A6A4
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 10:20:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2453E606A68D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 10:20:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkUl3Ib+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfUZ0wsa
 Received: by kanga.kvack.org (Postfix)
-	id F14416B05B8; Thu, 17 Dec 2026 05:19:55 -0500 (EST)
+	id E82EF6B05B9; Thu, 17 Dec 2026 05:19:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E4E616B05B9; Thu, 17 Dec 2026 05:19:55 -0500 (EST)
+	id DD6D76B05BA; Thu, 17 Dec 2026 05:19:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D15E46B05BA; Thu, 17 Dec 2026 05:19:55 -0500 (EST)
+	id CA0816B05BB; Thu, 17 Dec 2026 05:19:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 9A1E26B05B8
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:19:55 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 1AEBAC01AE
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:19:50 +0000 (UTC)
-X-FDA: 85553078940.02.55A064B
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 759CE180010
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:19:48 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KkUl3Ib+;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 17B1C6B05B9
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:19:56 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id CAD8E4027F
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:19:54 +0000 (UTC)
+X-FDA: 85553079108.21.736C167
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 11F4A180004
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:19:52 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mfUZ0wsa;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797502788;
-	b=b5Ip0QQq+ksnM2uRjF/RRR3kYOVNkgA+prdKNCNs4pRldyH4tY2oFHC/BjFGtFg1xVywvz
-	2DuUI2qD4Z8G84DzEfxjmFQ1W3n2Ur+jkmTnZDjtOofV4dJJgWhmdYZeGykTqzEZpcd9vV
-	bakjNOegvyyMlYG+nINDpSlAiJsGHas=
+	t=1797502793;
+	b=B0nigqU9VIxX0yQjsDVgMMI+L8AQuSDGVHUno0uC9gZGrMRf7na/PU65Q+RpJRYIcS5C7I
+	i+NZiHLHJtpHpvdolcXjG6+F/kdb1M+mecOlP7gHfREZ+eBk3pvvoOqcQg/TJyUHTNr+oV
+	oVCTlmECPAfNqnQgBb8qd1XH/HH1o9s=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797502788;
+	s=arc-20220608; t=1797502793;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=onKP16IRQT4RURCBQ91QVMsynkXJMbkvHRsJDWdpzNs=;
-	b=CfNFjQzoP3Qf5OVTvZB1evIoQsCxpY8OZVCXn6tEdm4xTEkvhXHJ8vqf4hInPaAZ8vDWiv
-	j70UO5LIl2lKQODxJyYX5QdLOTRxTXQJTghC+ew5rh8gC9Cl9lXg04lAKzIFhmvI4t/0DD
-	hrjFkM4onS9kNgxYWEF9MUdCCdxpVQI=
+	bh=RJQSiu2BsZd+CE/TPnivFm2MxRQoFWx2rep1opwFs08=;
+	b=DT0NJLgQ2m+tVXAhjWXtrGoq8hLxAiaCM1fm1MHs1jMndq75icENKzCvCtO5aXhHTO8YkN
+	19QeJh7ba1TCV9VpC8e+7TpqoNZC231q+c51SNo+ROC4YeeGkBCPjBwZ8Jn7nAY9/IRi5T
+	M7U2u1CgqgKrNmfE43WaJLLucyog44s=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KkUl3Ib+;
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mfUZ0wsa;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1444060619;
-	Thu, 17 Dec 2026 10:19:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD2731F01564;
-	Thu, 17 Dec 2026 10:19:46 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 64D8C40914;
+	Thu, 17 Dec 2026 10:19:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B6AE1F01567;
+	Thu, 17 Dec 2026 10:19:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502787;
-	bh=onKP16IRQT4RURCBQ91QVMsynkXJMbkvHRsJDWdpzNs=;
+	s=k20260515; t=1797502792;
+	bh=RJQSiu2BsZd+CE/TPnivFm2MxRQoFWx2rep1opwFs08=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KkUl3Ib+BL5Okn49KGzofr/CLZRwoRRFn1gXrUNutcl31+fcsrMLF9eDykubzML8+
-	 cSM5IeIhPHVT1aQKuNcaMz03NhcYkWSA61iiub+zGtIGHqlrLV+i1P8hJPDqf1FC0u
-	 Q2DMtnLpoRuYFlVMXxpaQW3YmCd3q4eEG0/UrYbtQ7nRkW9JAsWdqSy/1DAx7Hd//b
-	 XHrcTuawRf+FqXacUYw1RE4lybzSeKXdCdfpJ8EGw9d0mp5WPtHhiikI9yf7IQFcHH
-	 1ZujIxbUuGp8PFPBgtONklS14+dixiy5aDbBe4MV9Yc0s3VqNqg6ubz46OAa71sRUu
-	 Iz0IWut5T0CtQ==
-Message-ID: <sashiko-outbox-274979@kernel.org>
+	b=mfUZ0wsadRTw05HBLzrjLEjELoFE5fs4GDeFBioy+0pRfDWMvs3Lov5k21YJ0K2X1
+	 7yE9iDjXtiC3MYwgJYf1sxwMGXX1PQp1N52qdbuJojZaDWE9eEYpa3yOPdVY3oOEei
+	 QHxf8EJJ9nlP4eRO7NXeNPEk3RSbNeKA3XDcUAtWGZ5ixjrcvrPt9LVFc0MbJHBtKT
+	 VwqJSXCzYXyO6SxEZ61kbaYJmQFUGjnnBhN+0/w19Rl5dLheKPQd5jwIj9RjeJpExG
+	 he//+/NH2MY7UboYxVVtKimZBMTXutGkmLlBA4esCzUOlEfJrE1aIDbuzk0OyKBi8I
+	 bOxzJEs09grzg==
+Message-ID: <sashiko-outbox-274982@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 07/40] nitro_enclaves: Add NE_MEMORY_SHARED
+Subject: Re: [PATCH v2 10/40] nitro_enclaves: Add NE_CREATE_VM2 with a
+ launch flag word
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexander Graf" <graf@amazon.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Arnd
  Bergmann" <arnd@arndb.de>
@@ -75,26 +76,26 @@ Cc: "The AWS Nitro Enclaves Team" <aws-nitro-enclaves-devel@amazon.com>, "Jonath
  Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Mike
  Rapoport" <rppt@kernel.org>, diapop@amazon.com, mancio@amazon.com, mknaust@amazon.com, nh-open-source@amazon.com, kvm@vger.kernel.org, virtualization@lists.linux.dev, linux-mm@kvack.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <61d9b2fc154e50e3ca3637d067ff6276992fe9cd.1797067767.git.graf@amazon.com>
+In-Reply-To: <988d9332a9e21acffbfb3d19537233900e454fa1.1797067767.git.graf@amazon.com>
 References: <cover.1797062402.git.graf@amazon.com>
- <61d9b2fc154e50e3ca3637d067ff6276992fe9cd.1797067767.git.graf@amazon.com>
+ <988d9332a9e21acffbfb3d19537233900e454fa1.1797067767.git.graf@amazon.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 10:19:46 +0000
-X-Rspamd-Server: rspam11
+Date: Thu, 17 Dec 2026 10:19:50 +0000
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: fohw1hqtqe365qo1amc5kr3ei5kau756
+X-Rspamd-Queue-Id: 11F4A180004
+X-Stat-Signature: n7en4gckjumuafgj8355ye6m1kbx4qya
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 759CE180010
-X-HE-Tag: 1797502788-25778
-X-HE-Meta: U2FsdGVkX19Z2ZR9PcNY23NjrxSvm3n64jZ6R4y6kqyFwrEkUSgFVFqufMX6uzFITA6RjP/9LQhVTc+AWxffSCIMGnUOb2leOMgFgxFLdUjD4ehdn0ViFu8jfXZNmaxtD/YsjKCpX73dqrlB1mwaYfvZABmnY8MtOXUd65vFxrZZx6w5ZWkjAGD6jkAkVahWUDIRB0QQw0Zwjzqt2MEvaxBMb1PnICtuZdsol3mQdV5Rwq1cvIOcn1xvwtvH/xn1PLOhUa9kMiNDdcsoCDpp0kf/ZhOQqKtkuVzgbVApBNdNGn5QGWwekblfNxmaaglxv9Zio5nVorL5Nfje9N4CFWhN/a7OqbBgW+UI6MpvH4QDgwb4gLO+0RT6sbZAyKueTXmHtJuTmaVMRhbXTF3sFJjzYky18qG1prQVeI6LyeJXiyxhZN2zrVDaFWD7a/NBdGSf6h7wcYlRJWNxUq+dPTXc00KuhKMnLpf2EG8avC640VMt1vZHhGbhhe45BvCTR79JdTn8BoxE3MvY3RjkpoQIdT4vbke/bxXzqVGQcfjkrqNdyeRIAwRiPgk1808ACarMfSwuy1TGnsvAQjJOTg5R1SgqM2HBMFKCbZcelsPQw6Slj1d9HnLEEmg9C4xYt1mEcan9Um5W8zwJ+laK94hGQb78CsBjMfDDjz5imB7NMAe1+Kk4k5UT2nVVIW6pMBOUaVC3C/D0guN7nyUmbrr75fLZVJRVWEvwIrvKIJakhDqXmU2V60QiB+aF3bRkmWQiUlDghUsibezyI5qPJ3vEkF9QWv7Quy+KgtzM2f/BDQZjeWXOCyG84w/OP/hTLgzEVyt/wuAEq71MempOMRfKCP5jZ7oWGNmGTrGDIIwaa7Utq/m6+gAM9FWGhb0rcINKm9AGz9jOZFngooD7xSRLJ4ZyblDANid2nh+McF2BmjoDxMgmllxHKK/u46yzfWmjLcOObALoi1pqte4
- bjI4EOvo
- YzEDUPuNI5hMpRUTaIVknXHJFtGLj9+TtXQiFhHqfoSMgty7xDqJn5WAiKj27oH8GgGn0eBRTCnjUOCcCu9BwWW4UFy+I6nnl8G+uV9RVNbpNx9/bLiZD4M1VUI27ycyyqItmbWIWixfKf2RlgF6jVYlvY73zG5RMEdJs94fjDBBX+BaFBKj/P2SbJqwK9XDfVjdxJcMeoP/LCV0t9G+gDVkDx1Gaz829XL/6hlngnYzfMtVyEeEWPl3zClIQ3d0NdWb+IAmPz0ckpDxLWY0M0iv5MHFG44aeZ8mz560bRKy/xqVAo77aVzhINebjGWD7yg8MXXOMCzhBbQm9ueoia7YHUUoIGwAR3xe9HHQvAtVvLXG5f7JDO+5C/ppLd75AJr52tGaf2M7z26xJTuq1Egx4BGTO370xGYx8ND6lfggG8g+ZGwiNcZhRloP3QpAI4swulVOc0gALXNkoV9QoIy2S/MBi+HYPSgjt+smTz4BGmmF0bvHoH/WcAKT9KXoXJ8D5UE2c1XSvuDVo0onW4bOkltb0mpWbU6UPSKWcoXjsujlb+1XuXFfSJJdZUzHYwdWPs7o+QRvJDn4TyZDZ8z3HqYGpiA35ej38l9aiMI8Pi59ZDKmaV4whr5S3jp0kianamHkMqNNt+EB49AkgfVRfKLJBfpayVSoeXpthNle1qVpCoaDvz+9fWoYlLANJOh8zAC2L3YBODttxVBG0suFhIAzegZkIDs7XKKyOqYiMQQ5gRibzxP0PYON7AATaDjkmfPWehsphrpyH4q0/1FoSEZnzXgi53tweu7Gtlg41r9tf7Yq9OcBWVHjJ3uwAt2Ph
+X-HE-Tag: 1797502792-139180
+X-HE-Meta: U2FsdGVkX1/knuZ/ieLGxS/7/k+uWL2oh6Cjc8JXDKQK4GeRVokSusdb24CP9qvNinFZVe6oqaWEQ/gxL98z6VIvanKFa0E6p0+chhVK47FLbvhkvkaMyXl/9H+iRDinOJ595EUeLmaaeUZAc5hwXpBoRv+k3ptOROqjQMZVp/gnJuKk17n8JbDYdYo5Lf9Jm5KQ+hOa1B+O0O9Hu8iI8Dh8H3FMZC1frGn/Op3L+CmF8gTJDKYRSaqAgxV0oAmACIyuwE9bb90w8GLVAOoqk74pWgdUzUObS5AzQ2Uz38vL4n8UsBdhe9HvlhzO9Scv+FKMkgZrUjuctv7kd096GRvplNSIWYKJ3Az8j/QC/IVs56iUobfV94NN6fSxgT2pve0sbYwLvSCqQcOykBXur/B4ezNB1ymlSQ8RAVdAXR7XQVH4J/ci9DhlIF98BUhnSK4fJ26sdiXF+M+hK980sSxEvPMBoXY3R+QJkm//8secCyE6oeObrFH+DFjhMAbZfB+hwttc+4l9FD4Sfrd7YOwdt9goU0TlwCiWQR/MPJ0yhp+J7VXY10JCJrFE6phpZYH8Adgy6+gA0pKJYNoF+Lj5SruvMpY+3YpY2ExXr2UjZXicFAQ3LCKgSsu61dAKBxAZlp/ASeqomspDska5SGFKCdux8/gvSCpQr5WqRyckYaFYxNE+WJHfAB7BlsCns59FUXje8nA1Me4Ou4SR7WwxQC7hNY5dUu1Z1pwpADcVzJ+q4R02WB9u5jP9DqUIXE3LBT0T31IOQGAG56klsH5NfApIXDy9c+W25Uy22XpW7GlTKVqY5Hp7WGuQqzfCwcIMAmdWPnkvy2nDUNrbYFSGE7A6N8yHXtP1pzvReCWJuxmMUwBN6+o00XEEy7WT0wv0kQ4/v1B1tCvNtL5YYDbRT3j0n6dferh3CQ40dfm+FiCfWmyDa0cucBrJNIZcf6gYSfmbAKArjMbO16Y
+ Tao+bVit
+ NHPXSlsALYpKenhUwyEZk8tpVtLfh8bG6IhmQzZrG4ipY1eI8PRAXF+DYc11po2Srr9jpFVnUczk8acJWUo8BXsBiCc7Vcpiop0OKPvgjO7ZHESTxuN3dlDm6DlToG+FGEdUfenGtRUW8zXfWhej2L2rSp34LAMc3p3qsi0A6uF0DlcYrAvOpMhYmHHCeWzY7aWxA/ATrDzWZPenCKExipG4n7R39PNpI9oF4R7gGbCnJQzZfWQ01LJs+g6Djg78/WfeoITv2/c1TfyRFfKL6xttoqq38vwdwgsdYLPQRaNXgvouOdf2Hkgox9JwN2OBP8YPSbp+RMA33zSV9mP3wl9u7mcqZ0t+dO+YIAbjg4yTXN7IFgqyGO9pPwHALpwO0qUzln9KmWpM61MtSGDY415/Klub2Vw7IapaN5s0CghvRSDS8wD3PXD2SCskYVZ8dzHNbp7bHSEXlPaOEqo6ALe4fTbflHtY5V7FqGknzsoOHMTQV4YUz4nfi+O1uoqWH4eamTO1xvaI/7bX5Gve0G4GDLYpCrr9SDOVrp4i8954G+PZCC55VpGi8jkblEhi0PR0XJGrpfemdyPS3A2woDUV3xiFLtGu1x9OjIOxHovzJnDCgqMMlnhc3YT5Q4ZJtNf9/MT7cnij4+FSf8DNJLZXM3/yJgBCQ+JHphh0d/Z1sqszMPDAhI6mVgq9J8d8XThBMAVIOnwIcYhFUAlcCyPi/ZG4KTcuP5zoiUZ541nFH7CiFErWzWjgM1A7aeq0hTWeA1DPvom3pCrQi2nbnf3CfA0aT6uNTKkTtXzIwqBRUifkslB020Dt0fs7SKgEsaZ4V
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,119 +104,85 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] nitro_enclaves: 2 MiB CMA align breaks arm64 16K/64K PMD huge
-  faults
-- [Low] nitro_enclaves: unnecessary VMA_HUGEPAGE_BIT and outdated THP
-  comment
-- [Low] nitro_enclaves: PUD_ORDER huge faults defeated by 2 MiB VA and
-  CMA align
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] nitro_enclaves: duplicated locking and dispatch logic in
+  ne_ioctl()
 --
 
-commit d9adec8ef450690a93fe893b392b38b9475e36d3
+commit 5336b5505ca434ce23d399a4ef95317a52ff2591
 Author: Alexander Graf <graf@amazon.com>
 
-nitro_enclaves: Add NE_MEMORY_SHARED
+nitro_enclaves: Add NE_CREATE_VM2 with a launch flag word
 
-This commit adds the NE_MEMORY_SHARED flag to NE_ALLOC_MEMORY so
-allocations can be mapped via mmap() with demand-faulted VM_PFNMAP
-entries, including PMD and PUD huge faults.
+This commit adds the extensible NE_CREATE_VM2 ioctl accepting a launch
+flags word alongside the returned slot_uid, rejecting any non-zero flags
+with -NE_ERR_INVALID_FLAG_VALUE for now.
 
 > diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nit=
 ro_enclaves/ne_misc_dev.c
-> index 7ec6ce2d72f53..fa4ab67a8d10e 100644
+> index 3aa63c09434ed..9b0b31ab6214d 100644
 > --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
 > +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
 
 [ ... ]
 
-> @@ -2912,6 +2916,82 @@ static int ne_walk_allocs(struct ne_contig_mem *me=
-m, u64 off, u64 len,
-
-[ ... ]
-
-> + * An entry of @order needs that much of one run behind it, at a matching
-> + * physical alignment. A run is a power-of-two multiple of 2 MiB aligned=
- to at
-> + * least 2 MiB, so a PMD sized entry fits inside one whenever the addres=
-s it
-> + * lands at is aligned too, and anything that does not fit falls back to=
- the
-> + * next order down.
-
-[ ... ]
-
-> +	pfn =3D page_to_pfn(alloc->page) + ((off - alloc->off) >> PAGE_SHIFT);
-> +	if (!IS_ALIGNED(pfn, len >> PAGE_SHIFT))
-> +		return VM_FAULT_FALLBACK;
-
-[Severity: Medium]
-Can PMD huge faults silently fall back to base PTEs on arm64 kernels
-with 16K or 64K pages?
-
-On arm64, PMD_SIZE is 32 MiB with 16K pages and 512 MiB with 64K pages,
-not 2 MiB as the comment assumes.  ne_alloc_contig_node() always passes
-2 MiB alignment to cma_alloc(), so runs do not reliably land on a
-PMD_SIZE boundary.
-
-When a run is misaligned, IS_ALIGNED(pfn, len >> PAGE_SHIFT) fails at
-every PMD-aligned address and demotes the whole run to order-0 PTEs,
-multiplying faults, PTE allocations, and TLB misses.  Aligning runs of
-PMD_SIZE or larger to PMD_SIZE would avoid the fallback.
-
-[ ... ]
-
-> +	if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PUD_PFNMAP) && order =3D=3D PUD_ORD=
-ER)
-> +		return vmf_insert_pfn_pud(vmf, pfn,
-> +					  vmf->flags & FAULT_FLAG_WRITE);
-
-[Severity: Low]
-Can the PUD_ORDER path actually be used for normal mmap(NULL, ...)
-mappings?
-
-ne_contig_fops uses thp_get_unmapped_area(), which in mm/huge_memory.c
-aligns the virtual address only to PMD_SIZE (2 MiB on x86_64), and
-ne_alloc_contig_node() aligns CMA runs only to 2 MiB even for >=3D 1 GiB
-chunks.
-
-As a result, 1 GiB PUD faults almost always fail either the VMA bounds
-check or the PFN alignment check and fall back to 2 MiB PMDs.
-
-[ ... ]
-
-> @@ -3048,6 +3128,69 @@ struct page *ne_alloc_contig(unsigned long nr_page=
-s, int nid,
-
-[ ... ]
-
-> + * ne_contig_fault_order() populates the mapping as it is touched. The m=
-apping
-> + * asks for VM_HUGEPAGE because a fault on a VM_PFNMAP mapping without i=
-t only
-> + * reaches ->huge_fault where the transparent_hugepage policy is "always=
-".
-
-[ ... ]
-
-> +	desc->vm_ops =3D &ne_contig_vm_ops;
-> +	vma_desc_set_flags(desc, VMA_IO_BIT, VMA_PFNMAP_BIT, VMA_DONTEXPAND_BIT,
-> +			   VMA_DONTDUMP_BIT, VMA_DONTCOPY_BIT, VMA_HUGEPAGE_BIT);
+> @@ -2750,7 +2760,44 @@ static long ne_ioctl(struct file *file, unsigned i=
+nt cmd, unsigned long arg)
+>  		if (ne_pci_dev) {
+>  			rc =3D mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
+>  			if (!rc) {
+> -				rc =3D ne_create_vm_ioctl(ne_pci_dev, slot_uid);
+> +				rc =3D ne_create_vm_ioctl(ne_pci_dev, 0, slot_uid);
+> +				mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
+> +			}
+> +		}
+> +
+> +		up_read(&ne_devs.lock);
+> +
+> +		return rc;
+> +	}
+> +	}
+> +
+> +	/* Extensible Argument ioctls */
+> +	switch (NE_EA_IOCTL(cmd)) {
+> +	case NE_EA_IOCTL(NE_CREATE_VM2): {
+> +		struct ne_create_vm_args args;
+> +		struct ne_create_vm_args __user *uargs =3D (void __user *)arg;
+> +		unsigned int usize =3D _IOC_SIZE(cmd);
+> +		struct ne_pci_dev *ne_pci_dev;
+> +		int rc;
+> +
+> +		if (usize < offsetofend(struct ne_create_vm_args, slot_uid))
+> +			return -EINVAL;
+> +
+> +		rc =3D copy_struct_from_user(&args, sizeof(args), uargs, usize);
+> +		if (rc)
+> +			return rc;
+> +
+> +		rc =3D down_read_killable(&ne_devs.lock);
+> +		if (rc)
+> +			return rc;
+> +
+> +		rc =3D -ENODEV;
+> +		ne_pci_dev =3D ne_devs.ne_pci_dev;
+> +		if (ne_pci_dev) {
+> +			rc =3D mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
+> +			if (!rc) {
+> +				rc =3D ne_create_vm_ioctl(ne_pci_dev, args.flags,
+> +							&uargs->slot_uid);
+>  				mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
+>  			}
+>  		}
 
 [Severity: Low]
-Is VMA_HUGEPAGE_BIT needed here?
-
-In mm/huge_memory.c, vma_file_bypass_thp_tuneables() already returns true
-for VM_PFNMAP mappings with ->huge_fault, so huge faults run regardless
-of the global transparent_hugepage policy.
-
-Setting VMA_HUGEPAGE_BIT unconditionally advertises hg in smaps without
-MADV_HUGEPAGE and causes vma_thp_disabled() to override
-PR_THP_DISABLE_EXCEPT_ADVISED.  Dropping VMA_HUGEPAGE_BIT (or updating
-the comment if that override is intended) would keep them consistent.
+Can the locking and dispatch sequence for ne_devs.lock,
+ne_pci_dev->enclaves_list_mutex, and ne_create_vm_ioctl() be shared
+between NE_CREATE_VM and NE_CREATE_VM2 instead of duplicating it?  Moving
+the device lookup and locking into a helper (or into ne_create_vm_ioctl()
+itself) avoids keeping two copies in sync in ne_ioctl().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797062402.gi=
-t.graf@amazon.com?part=3D7
+t.graf@amazon.com?part=3D10
 
