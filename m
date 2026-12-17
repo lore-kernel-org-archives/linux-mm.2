@@ -1,110 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E2CEA606A6A7
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 08:36:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 312D0606A33D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 08:37:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Itm047+L
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xiy7zwhU
 Received: by kanga.kvack.org (Postfix)
-	id BDB956B05B3; Thu, 17 Dec 2026 03:36:47 -0500 (EST)
+	id 2B6026B05B8; Thu, 17 Dec 2026 03:37:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B8C716B05B8; Thu, 17 Dec 2026 03:36:47 -0500 (EST)
+	id 28CE96B05BA; Thu, 17 Dec 2026 03:37:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A7A236B05BA; Thu, 17 Dec 2026 03:36:47 -0500 (EST)
+	id 1CDBE6B05BB; Thu, 17 Dec 2026 03:37:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 844CA6B05B3
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 03:36:47 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 178BB14025E
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 08:36:47 +0000 (UTC)
-X-FDA: 85552819254.14.1C74EF4
-Received: from mta0.migadu.com (out-24.mta0.migadu.com [91.218.175.24])
-	by imf13.hostedemail.com (Postfix) with ESMTP id EC6272000A
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 08:36:44 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=Itm047+L;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf13.hostedemail.com: domain of hongfu.li@linux.dev designates 91.218.175.24 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id EBDA26B05B8
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 03:37:49 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 8CB9B16023A
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 08:37:49 +0000 (UTC)
+X-FDA: 85552821858.15.E917186
+Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 095CB180004
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 08:37:44 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=xiy7zwhU;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf16.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.99 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797496605;
-	b=cqT/eqN0yniqoMPFMDX3tTUVnQuhChHKt9NKPbWpEQeDjEMFIQDTM1WeJzQtkjToqKrGsm
-	FjPiaKDS5kJroy9XKq3ViLCiTvFhMbQTHWus5lqfoHmL+ii6el85+r2HS7T4E1trETT89Q
-	Q+KFfPBqILp6sbtWe9DVRCtSbaGePhg=
+	t=1797496666;
+	b=VLPr2T3L2KqjASa6ovGQWYgA8QJfmH8H/lzI/65b8c2gHVnGOI++EdBslAS0Z1C/adPMqV
+	RmbCPgdliUj1OU6VLkgDFbZMvZefqK4Ec6njGIuivHGnaedI5Fk9DlE9YL/mjLCqhZyvHr
+	GpfWmYwL9ifCwKq1wFNdI1NALYotVhw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797496605;
+	s=arc-20220608; t=1797496666;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1szom4HNSdyonqVgIEDLfbfge4cjB8kF6xrIBxEakLM=;
-	b=ptMekI1kg3QzsrCU2CZ82IbpY50J9RABZJya2xLFNDnrCc63vE2ER/P7dwed/mYgdYudHq
-	cr+Qj43covmibJCX/IKdEr2vYYDJ1HVZV0PmR3LhuGKD21sJSie/cESHeNcKiSubCd4P8a
-	6eK/FOZFJkAfl7HzsDnI2TeDoEW03YU=
+	bh=kbu8E0mvY2wfRRikFeeVRvV5RYxF+kW87dqZkbHk4bM=;
+	b=rphf7CL7Bo3xfLF2UODGPrTR99vTAgEK7NMkWkNVTtZ+XUnZMQqsP7qPNKIFoo/BCf0fED
+	+uR4t49XeVg3sWN1xguhmNM8WmgqA2zuECXNZMuDl8MIk6QlsEQ8i2bJpzka4CCQdmBrLC
+	JEem7jFnGH3YH4gqpiOxSHYYvVdKKj4=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=Itm047+L;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf13.hostedemail.com: domain of hongfu.li@linux.dev designates 91.218.175.24 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=2RwVXaopR7/k8saT4jR3bgIycgfEo4c7OFGzdnzvRRg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797496603; v=1; x=1798101403;
- b=Itm047+LipPEmGmMO+pl9FXPz0OuRf016Lrr5C1u7TVPmTKpp4DleVu6daggRsUriDoQIsoQ
- Wpii4/2bVZlivfDG6jEs/ONnewv6LdxyDu8V66czkhOEFgNTWYugIeaypi/eOkwFG5b3ud+etIK
- lT1qTIc6JFGAF8HKlx9gYG/w=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id c80744b3b917c86b;
-	Thu, 17 Dec 2026 08:36:42 +0000
-X-Mizu-Trace-ID: c80744b3b917c86b
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9c324260-0022-4d1a-9318-d430e118249d@linux.dev>
-Date: Thu, 17 Dec 2026 16:36:34 +0800
+	imf16.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=xiy7zwhU;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf16.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.99 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797496661; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=kbu8E0mvY2wfRRikFeeVRvV5RYxF+kW87dqZkbHk4bM=;
+	b=xiy7zwhUypl9nnPiVCiojCTdp1a3c9M5FnprvfsI2+5NIYPCZ/LglqwGZu0PpeOfZUIh6FmKTge7UWhGDGVtbjNHm6K98yyuq4V9ZLVqT7H7FGv+q8V9Q7DMfDCluckht2p7/O582k7v7f1Z07R2RqAdC3eIkIeAMPTjm7DFVM8=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R871e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XHb6BLQ_1797496657;
+Received: from 30.74.144.142(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XHb6BLQ_1797496657 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 17 Dec 2026 16:37:39 +0800
+Message-ID: <d2dbe0fb-0a9b-41d6-a5c0-7063077c6de9@linux.alibaba.com>
+Date: Thu, 17 Dec 2026 16:37:37 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: hongfu.li@linux.dev, dri-devel@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- iommu@lists.linux.dev, linux-mm@kvack.org, kexec@lists.infradead.org,
- linux-kernel@vger.kernel.org, Hongfu Li <lihongfu@kylinos.cn>
-Subject: Re: [PATCH 0/3] iommufd: charge memfd folios to the mapping owner's
- cgroups
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, Andrew Morton <akpm@linux-foundation.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>,
- "Gregory Price (Meta)" <gourry@gourry.net>, Dave Airlie <airlied@redhat.com>
-References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
- <a970129a-57eb-4771-82d9-5089b0464b9a@kernel.org>
-From: Hongfu Li <hongfu.li@linux.dev>
-In-Reply-To: <a970129a-57eb-4771-82d9-5089b0464b9a@kernel.org>
+Subject: Re: [PATCH] mm/mglru: account refaults regardless of the evicting
+ memcg
+To: Ridong Chen <ridong.chen@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>,
+ Barry Song <baohua@kernel.org>
+Cc: Michal Hocko <mhocko@kernel.org>, David Hildenbrand <david@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Yu Zhao <yuzhao@google.com>,
+ Kalesh Singh <kaleshsingh@google.com>, Suren Baghdasaryan
+ <surenb@google.com>, Charan Teja Kalla <quic_charante@quicinc.com>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ Ridong Chen <chenridong@xiaomi.com>
+References: <20261211073611.3162162-1-ridong.chen@linux.dev>
+ <4c75cd3a-b8c4-40dc-a029-6e23fbfdb6f0@linux.alibaba.com>
+ <a7559979-0ec6-4220-ac96-3afaa8583ca8@linux.dev>
+ <76e8151e-6ad8-44ef-a9f9-7fe3ce0f8e8f@linux.dev>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <76e8151e-6ad8-44ef-a9f9-7fe3ce0f8e8f@linux.dev>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam02
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Queue-Id: 095CB180004
+X-Stat-Signature: 5n7qn7p6qz4bqhozd7k7k9m51cm57c3x
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: 5pxfzthkg8s9iytxweh8wxtnhz6nopbc
-X-Rspamd-Queue-Id: EC6272000A
-X-HE-Tag: 1797496604-531061
-X-HE-Meta: U2FsdGVkX18JPg7R5xqTBCJEyKpAdDGH7RXjqGpkmbBq3sE4c+3EUzPR48KhnuQ5IENBdSB2Txzco4p/ajI50fEkKgl4RQNs6swLHb7hKAd9pXQAJklqURrk90XiUrgq9id7NpMWv3pXpZbN/g06TMEVEBLOOroPwKatsUAcZVzgU8UVvFoMS7Re6fdxi2EblNU3aJutWccqg8euxRfIG/nlLj+Yc0+Fwg7yRsDYPTGlArK2dd16o5q/eHAfkbAm5/h75MFR45tx6Rxa9BxJ/X9xX3dJ0wTG1p/wdbNOn7QCQQb7vmXBY37o820yXOksBoa5i38GW2MQArfQ6sLHZ6iQsHZ/+tYM/3ImhDu48Wy9b9dY9NUj5T+9sivhlj+uq6vipDfi9yabY1PV+xk6vLmrqL3t1s1EW5j3wfqj5qiLAj91qnb0XrGGgOHa7/PyT9acKuRUWgPrdAz5WILYrpI9DOSOQAcEjzxducCY2nh9LHdfliwRfmJptR+2Sz5Ic9m+xAexQRrcDYovhFc/Djmghrq43y2I066Tll37HjgWaSgVVQGNkVAWYd8z1WcyQ12bKJvA9G73Rg+BY5nI2IeZs3dT08A4+Vr97HHk3E4A7h2SUkjCR6HGVBOTEqSqBz/IifkSz4be6ZqST03UoQMydvsa1qrg02BXEnUKf1IHjtrlYJNnwLbhfmG97NSUuUndduYmg138UnlyjgBthhIvC5IDapm66s8Dq7iGg8nJP3MkixuTwvqlZvurvnJHPYBM7vEdjn9f+takZvFQVxoyC3PHldHSU2dX6P7TTmKQcq3Wmi4nKnl70uSP0T38r3bB5GP8GNkdPJLBr1EeJBI4JLaQfQXEOa1aBwgLTua7HwHdsiu4JoEUBikCWl2KTgv+4Nz4Bs/ka9P0GGOuK4nUWlBdk00vwAjpLMYMzTxV58bbmKA4ZpnDeL22JIL+J/fonSrRjMgDVs/egj7
- Cszje9fV
- VbUw43snDJgj3SwvcroKFO30T9juUY9dX4P4iVJcTTnBJ7fsWSfH5MeJd9X0qmUUEVEDHeLph98eOr+Hpil5QdEEJPtJQQ56puMOAaBZkdNsNcCmn7YqAyXIdfTPV8MaaJhp9Og27a8qav0ZrIvM1Y4bM2xqA+Grslaq6WTXWnWYSc8MwSe9WX049KeAvQ7o5LIzfYv020LCsUIKJ2jLfmlH6K7U3QSyB3B7XR28EGCMuvaGcxx67h5mvBEGS39/3tQwuXYqdr3l5ZXTPHZn8Md+WFdrQSu74tnx2YtGWvQpbL29RD8SWNxk1GGBgc43H2EIyf7vywxf/FXqbR5q7GqEiqPi67DAmcPRonk5DGM1yienWURSHHa4dP+REgoNAFx/IqtTuH8ADl0tkX87JJC7c3sIKzYrWeo3Kk8iORKVvSV63hy4YQ2UXbao77UBXjixeVfTgdrdAkbrQWt0fUkMG86HtyIvTgq5bGgjlE+jWmMxD8dLW2an18zNCP6Mc1HjfKJB2gmERBGU=
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797496664-356634
+X-HE-Meta: U2FsdGVkX1981KGpQUIwijFiutwfCHuN531PDG14to7Mmy1lfSejPesWvoQ0EStBmHctSXcAzNYUnzDKQwQ4pBo7gaxothcMZLuS+duhQEDhfWeeJxHMN7c0AOeV0myPUbA0hALW+SNIBUBnlu46HrGwIDt4KrImKjRAL2nnc77dsyr01WNnlpEs3W/zXK/txffqp/JZgkTVu3EXsllKPkiKUP8IVhmyM/dH20HuV9+OdA3DiaxPGl+gr/d6fXdpctMv5yTdwfT1g+w3Nsyz7Cmi1UDMb8RxoGEFQ6QhpgQKgsYR64UV/Xg0cZ1Iwr182YtNcCjWPYD2XTrVEPdpoPAhEsc1HS9K0aShOP+hJRxuGzU/JARwo2h3fqarbvOJ2/4foxQxaLRflPCRGy+PNi7s1G6m/kjvydmfixGd5sF5dE6GJmjU48RnB+8mE4PypNn6eHw5hSkniG5mEYGS7loGPtWURfHmHpU1LP9kZ8LYqY6S14rLECSpoqS22zIwVX1vzYyTbLbTuGKaQCtn71SJ+OTIE8/SKvHUEKUlThBihXTrhvF2CjSlPFW/U7koEs3Jr/85vFXAlTb9t3rNn8jRLbllicE0OpwV+9/8cRDDcMQ76+OPRHtJd5ezyp0kx9fYflsURxfib7DBVjMsTA8+xpx7J9jeJAP2CE3PnZz0Ovru7be+hnHsHkaJPsGEAsAmbyi904Mla2OVTVIuPXeyZW0+YCU2LUzwIx7GYYX6vhEZNItUBAQnL1iNbtsV6M2gBbD6e/TX0GTw8snsnezu0y2doVpw68L4gzI1fhw/qnNhI+CrKxwgmJadPvVL61DXn/KZYnlODpmXWz0I/1XH7qfs6n5Yd4uZR9AqtRCIqjwH6fa+iKas+PiVHmoHx4WZGPkXS/coDcpRisgZuRp44twdbDxt40Qqyxe5mVIYYrBQ31tMxs6lNzGlcmvd5Nk8U0ITHY3IrXC4KLg
+ btMnX5hg
+ rLOdzoDBeuzzDxzSs/Lb2iQsbsHZxNGbLPjHTk169tgFjhA6ZHdy9vYCCANYC3pK5IDV7/rwhbMBnYJqlNMAHAbgvVYJ1rNQE4tdwXWdmH744ZKf1MA8cFL4k19YiFvUIPJcwgC1wUsHT6wHzBF9fDh71HgMNPJeAKNmwPOCtGmX+pe0wJC3IFF2+REkmYytEFGDWUZFrQBe3nNEcTO1GRnn7ieIoKrwL4VTwA9FcrBoLzxDBlprHemaCA+Z8Dq6emsr82YPsZuQ1Y/DckPGoY9ewP60AvDhOOtkYjx3EKYZxSYrdRkQrQK9DIDl4ZX9As0rXJmtDt0GP+bJPyKQ7KbBrF3deUWeq1DVHPy4nbgecGdEcAH4BVu5dyJ564jHMFqndbKS8I/Kr+f7AqvGCDD+owkeN99iNlxGJtgBAL2Mo22V2lowE9xXLfjDRYRUcRtQ6DAn1xDGfNYKYs0yi6UYRydgSJvvbfB77BxnJAug5yLVV7LhqJADbVBfN3gijftnDbiowrpMIbIWDII6KGUTxdmq1nHxRh9MVUiqldp7D8wBgAuh2GCMnZ0xK6568CGuJ9NqKaq+snNE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -114,41 +105,76 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-在 12/17/26 16:05, David Hildenbrand (Arm) 写道:
-> On 12/15/26 11:29, Hongfu Li wrote:
->> A memfd mapped with IOMMU_IOAS_MAP_FILE remains unpopulated when its
->> IOAS has no iommu_domain attached. An IOAS that only serves emulated-IOMMU
->> devices, such as an mdev, has no such domain, so the first access can come
->> from a kernel thread instead, for example vfio_dma_rw() in the i915 GVT-g
->> worker.
+
+On 12/16/26 8:57 PM, Ridong Chen wrote:
+> 
+> 
+> On 12/16/2026 8:28 PM, Ridong Chen wrote:
 >>
->> memfd_alloc_folio() then allocates the missing folios, and the hugetlb
->> reservation and folio charges resolve their target cgroups from
->> current->mm. For a kernel thread current->mm is NULL, so the memcg charge
->> lands in root_mem_cgroup and the hugetlb cgroup charge in the worker's own
->> hugetlb cgroup (usually root), instead of the mapping owner's cgroups. A
->> process confined to a hugetlb or memory cgroup can then bypass
->> hugetlb.<size>.rsvd.max, hugetlb.<size>.max and memory.max.
 >>
->> The series makes the folio charges use the mm that owns the mapping:
-> Is that only a hugetlb problem or also an ordinary memfd->shmem problem?
+>> On 12/14/2026 4:11 PM, Baolin Wang wrote:
+>>>
+>>>
+>>> On 12/11/26 3:36 PM, Ridong Chen wrote:
+>>>> From: Ridong Chen <chenridong@xiaomi.com>
+>>>>
+>>>> lru_gen_refault() only counts WORKINGSET_REFAULT when the lruvec
+>>>> decoded from the shadow entry matches the lruvec of the refaulting
+>>>> folio.  When a folio is evicted from one memcg and faulted back in from
+>>>> another, the refault is dropped from the statistics entirely.  This
+>>>> happens whenever file pages are shared between memcgs, and also when
+>>>> the evicting memcg has been removed in the meantime: its private ID is
+>>>> gone, so the shadow resolves to the root lruvec.
+>>>>
+>>>> The classic LRU accounts the refault to the memcg that owns the folio
+>>>> now and only uses the shadow's memcg for the activation decision.
+>>>> Reading a 200M file in memcg A, reclaiming it, then reading it again
+>>>> from a sibling memcg B gives:
+>>>>
+>>>>                                workingset_refault_file
+>>>>                             classic   MGLRU   MGLRU, patched
+>>>>    A kept                    +48648      +0          +48643
+>>>>    A removed                 +48648      +0          +48643
+>>>>    read back in A            +48648  +48643          +48643
+>>>>
+>>>> Userspace that watches refaults to detect thrashing, such as Android's
+>>>> LMKD, does not see these refaults.
+>>>>
+>>>> Account the refault to the folio's lruvec before looking at the shadow,
+>>>> like workingset_refault() does.  The per-tier refault stats and the
+>>>> workingset handling still require the lruvec the folio was evicted
+>>>> from, since they feed that lruvec's PID controller together with its
+>>>> eviction stats.
+>>>>
+>>>> Fixes: 3af0191a594d ("Multi-gen LRU: fix workingset accounting")
+>>>> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+>>>> ---
+>>>
+>>> Good catch. But I don't think the right Fixes tag is 3af0191a594d, as 
+>>> the problem already existed before that commit. So I think it should be:
+>>>
+>>> Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
+>>>
+>>
+>> Hi Baolin,
+>>
+>> You're right. I built ac35a4902374 and ran the same test on it: a file
+>> read in memcg A, reclaimed, then read back from a sibling memcg B
+>> (with A kept or removed) gives +0 workingset_refault_file, while
+>> reading it back in A gives about +33K. So the refault was already
+>> dropped there, and 3af0191a594d only moved the counter before the
+>> recency check.
+>>
+>> I'll change the tag to
+>>
+>> Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
+>>
+>> in the next version. Thanks for the review!
 
-It is also an ordinary shmem memfd problem. Patch 1 handles the hugetlb
-case, and patch 2 handles the shmem memfd case.
+Thanks for confirming this.
 
-> Charging to the owner is just like what we do during ordinary GUP, right?
+> Andrew has already updated the Fixes tag to ac35a4902374 in
+> mm-unstable, so there is no need for a next version.
 
-Yes, charging to the owner is what ordinary GUP/faults do: when a
-fault or GUP faults in a page for an mm, the charge is resolved from that
-mm (vma->vm_mm / mm->owner), not from the task that triggers it.
-
-The memfd folios are populated without going through a VMA fault, so the
-series uses the mapping owner's mm recorded in iopt_pages->source_mm:
-patch 1 passes it down for the hugetlb charge, and patch 2 sets the active
-memcg to the memcg of its owner for the shmem charge.
-
--- 
-Best regards,
-Hongfu
-
+Great.
 
