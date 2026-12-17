@@ -1,125 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 08841606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 18:38:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 81332606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 18:40:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYq2ROXI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEJv1O4+
 Received: by kanga.kvack.org (Postfix)
-	id B7E6A6B05EA; Thu, 17 Dec 2026 13:38:36 -0500 (EST)
+	id EB6BD6B05EF; Thu, 17 Dec 2026 13:40:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B2E396B05F4; Thu, 17 Dec 2026 13:38:36 -0500 (EST)
+	id E672E6B05F6; Thu, 17 Dec 2026 13:40:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A1E226B05F5; Thu, 17 Dec 2026 13:38:36 -0500 (EST)
+	id D56876B05F7; Thu, 17 Dec 2026 13:40:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6DA366B05EA
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:38:36 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 0128B140399
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:38:35 +0000 (UTC)
-X-FDA: 85554335832.08.2D1D7AB
+	by kanga.kvack.org (Postfix) with ESMTP id 669F96B05EF
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:40:56 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 8AB4914041A
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:40:55 +0000 (UTC)
+X-FDA: 85554341670.16.228CBD3
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 1EB6FA0014
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:38:33 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IYq2ROXI;
-	spf=pass (imf25.hostedemail.com: domain of jlayton@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jlayton@kernel.org;
+	by imf24.hostedemail.com (Postfix) with ESMTP id 8B9C4180012
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:40:53 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nEJv1O4+;
+	spf=pass (imf24.hostedemail.com: domain of helgaas@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=helgaas@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797532714;
-	b=Zh1A5ovMQam7BKjQXwrApKczDGRov0txL6JSdNAitoi41EC+4QTjtcskLe/8CCm0JDyECd
-	s3WXugy8c4h3trACmOb8RRM+8sdPmCksRjOPgO2BtpT5BOu2bNP1m5fQOiQXqVfgqPpzlt
-	GiHEIJJzVLT1zmQlNPKjNfYt/ZyyzjI=
+	t=1797532853;
+	b=5Qgsbhr1W55sr5CTTkq5LoUd/bGtGmtiHAKHq6tMJedPOtCq2lz2wSCuPQYowAxxcmxQg9
+	1RKdfv5RoquJcsCk63wIsBtoQLsYhwWaLZ1E16Qi9i9iBe8qjIpUXaoHv84tzRVfvZij57
+	Q3mmlASgvnRpJ9v8A1/d/Qg/xVxu7+g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797532714;
+	s=arc-20220608; t=1797532853;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=MUpHmjxfoF8hvNNDubKkF8QZ4NZ5sympuz8WWJlBFTM=;
-	b=24JBOSq3e4F9eoj8CmVQNygqudqvcC2JSOQOwCx51Iijh2SQo8Gzddq8wqIUi13V//yZhu
-	TguEGS3JiURR36C9VTXDOGItmoe8UCZL6bUQu5KB0rUCg5Nn2ArzTtFDRHMCF3nNp/riSL
-	49/S3JuDSAxaPjslJL+5gpSox3ji2CE=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:dkim-signature;
+	bh=h+OerIDjiJ0YXIJX/nlxAwEojUFY/TBBNmQWR+sfTBs=;
+	b=NFoMXHAvySv3J1CcR8RtQWYgCqyASw7JrSQ9gyVWAFuw+o0PnXxcgpxqEI28+yE57jQtUb
+	A/8mMkGV6YJqsB/e0ohhEZZ/QYDX6qgkSYDKslKQj9CuozyL5gV4pcZyxMr4sBaugXi+ov
+	8OWCfPViLZNMd/G+nBkjU7N+/oRBBkQ=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IYq2ROXI;
-	spf=pass (imf25.hostedemail.com: domain of jlayton@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jlayton@kernel.org;
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nEJv1O4+;
+	spf=pass (imf24.hostedemail.com: domain of helgaas@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=helgaas@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4480045083;
-	Thu, 17 Dec 2026 18:38:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B5C11F000D9;
-	Thu, 17 Dec 2026 18:38:30 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BCD424073B;
+	Thu, 17 Dec 2026 18:40:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 753A81F000D9;
+	Thu, 17 Dec 2026 18:40:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797532713;
-	bh=MUpHmjxfoF8hvNNDubKkF8QZ4NZ5sympuz8WWJlBFTM=;
-	h=From:Date:Subject:To:Cc;
-	b=IYq2ROXIyPCsop4cPPLiYZKluocLFD7cWWERWSqhVsRA8nDtzVU+EH5R8eETZogZ6
-	 LS7irMnd2kLCAR0PsK8k/XOCZn0F7WJTFeF6/Hd61qU8csnxwkAbvn8YcAkzPH9EJs
-	 PUUZ9P94SrpeU1lR6/xRPB+p7ugipA25i8jInjqNy/6HatxMDYo4DJtsvLOHKclhWO
-	 NERPA+QX2ifF5k2xgeA87lRYugjAfeL+4psGAhY6h5VqqdwuPhej2VQ9wbPICqTya9
-	 QqklVUi5C6ydn0/92FkJIfpDKRzbHg2gjZPLqFRfntK8k1shT9QJI8Bu+WhzYGL/4S
-	 kUVbBkYLNEUIw==
-From: Jeff Layton <jlayton@kernel.org>
-Date: Thu, 17 Dec 2026 13:38:11 -0500
-Subject: [PATCH] nfsd: grant timestamp delegations only where writes honor
- FMODE_NOCMTIME
+	s=k20260515; t=1797532822;
+	bh=h+OerIDjiJ0YXIJX/nlxAwEojUFY/TBBNmQWR+sfTBs=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=nEJv1O4+mUhCgy0So6VTWISnmwDGK/al7wASfIZRH8al/qvj3bho9F2v91PDZU2QN
+	 3IOlZmT/nSw98nMoKtmOT+46eFK6ky5nb9zpnvUlljuEQ+vBNUma/+0NGOeYIHsBby
+	 rAC1qtEbSHxhISwr7Soa/J34Pj9GHAbNKd1wGpRy08XM743Ot4jcEVKre7HxKFI6JA
+	 oZCrwb3HeKcquovyNEMiS19XA+QmJoa9MJotyNM6QjuOUiO2X64FhYuWXODkfSjCKk
+	 I/M1EZZpY1pocmCHJd0pRiZre37+IelZr2tzBFuzRUy9AP+FqoJYWg+vLnTKxDAltD
+	 IK93CXbdty5Ng==
+Date: Thu, 17 Dec 2026 12:40:21 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Stuart Summers <stuart.summers@intel.com>
+Cc: intel-xe@lists.freedesktop.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-block@vger.kernel.org,
+	linux-mm@kvack.org, thomas.hellstrom@linux.intel.com,
+	rodrigo.vivi@intel.com, alan.previn.teres.alexis@intel.com,
+	fei.yang@intel.com, anoop.c.vijay@intel.com, riana.tauro@intel.com,
+	matthew.d.roper@intel.com, matthew.brost@intel.com,
+	Leon Romanovsky <leonro@nvidia.com>,
+	Logan Gunthorpe <logang@deltatee.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Lukas Wunner <lukas@wunner.de>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>
+Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
+ DMA mask
+Message-ID: <20261217184021.GA2764435@bhelgaas>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-delegts-gate-v1-1-3de69649d638@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQqAIBAFwKss71shhQq8SvRhutpCVKhEEN09a
- A4wDyoX4QpHDwpfUuXY4cgoQlj9nllLhCPYzg7GmlFH3ji3qrNvrM24DMFG3yXfQxHOwknuv5v
- m9/0Ae6+MJl4AAAA=
-X-Change-ID: 20261217-delegts-gate-17b6c2da0fa5
-To: Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
- NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
- Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, 
- Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Theodore Ts'o <tytso@mit.edu>, 
- Andreas Dilger <adilger.kernel@dilger.ca>, 
- Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
- Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>, 
- Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-fsdevel@vger.kernel.org, linux-nfs@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-ext4@vger.kernel.org, 
- linux-xfs@vger.kernel.org, linux-mm@kvack.org, 
- Jeff Layton <jlayton@kernel.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8036; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=0OyI/DDTsRsM/TNl8te1jTrRCE4+t/alqtUY296WUJk=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJCwmXqoy7w0xdPKCzNwmUIJPv5YCPx6eIB9IB
- /qAtHV7KX2JAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayQsJgAKCRAADmhBGVaC
- Ff6dD/434Qx5HynjY10aRYCItuVYU6YnG296oBzp+THATRlkEHbG53ui95GeCxy5r3+5aTOsuHu
- g6zoPv2odaOeEV2c0vj6dQUFl4jTMJ3lVktaBBokCyF6CQufQAVzvBT0tSttKEFPsIpSQwO5Vvk
- 1LOu5XKDg6TyEeG1yyI+h+bimiJKoYDlw8cJWLW51WFyVhFHmm+9Xv39CogQJdoNmHm6UAEjJQT
- PRS/uKaOVly+vS6e6ulSerSV/JKDRnmBey08kdbPQMcsJODyAoIXv2eh/b0WTEz4nudJtcYu16h
- F5dDZTKW9tCWGqXlTlpEWgQga0j2XkX8cofxs0fzhJgm+VM1v+pwKk0lSSlodMatBIrfVn/AkHk
- jeEaLEiGrNKgbPRjjuOs5tQJm1a0YaYj7X1GIkEzojHKuOAT5UTqZWXT4tZQyK77U1R3lwcRNiq
- EjNCi1hpflMRXnMa3Al+DV5xvANdXTHrQNkLsSfiPGJY+ThRcHqHl7DwC7wTqDwUyXMzlY5mdlG
- l9Nqc92v0HqepfPWN7ZXlpJ4LgoGmYOzfj6bAmlgMv4FcLDmEHuKwW0yK+aZu7bgctPP9b/24K7
- WRCGgoEzhtKN+Ks47BX96ulNzH0GdfRKnBcoucJ25OzzSsX4vKQIdO6icR2rEqLIs+YaFXKTQny
- sZp7rBH48Z2W9Kg==
-X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
- fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 1EB6FA0014
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216215837.89235-8-stuart.summers@intel.com>
+X-Stat-Signature: 938j395q85e9uik1iqfuore5bw6rphs1
 X-Rspam-User:
-X-Stat-Signature: 5zjtkf5qnfbxjn6pk5qktrab9y39tt1k
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797532713-31042
-X-HE-Meta: U2FsdGVkX199tONN33M4YQyJZSc0FQRecFMisBYHmcEq5Ci0YF4MnNHxdgV0BaUVOWppNpd9kz9WtQ6eKuYiHTisqcuh09wXPYDP3aELS5SOwO6wRgQJaPmGMbOhBqRoIiDWoztZyRP9RJcJigWz9zF2kyzY+S+hSUvi0oEpgzUE3MuadvviLyeNCSGhkbtmltawgBWaj8EBoJ5gtyAwNdlUSD6nU2wJwKGawEgIynOdTaI+cFhzoUCN2N73/HuBaDXoeiAbIwZlwlSnv/grKoZb/LDLNrT7/76VJtIcHv7fZP5EHF9r5YgzCZrMCit5sWG+Vdwi3Mf9Ta7j+iRGlnHW2dbtF1taRic0UpL6rz6EXFdZ/8xZPyeHfD4B+0bu4f4UGpEONsR0JS8hzacMeHe2k/I26PAfSft0I/TBiVMq7XlN9ibUvEne+jWMgJY7enAeIuNu8EAIoAEygcgtuCqGQVSJ4nWRVSoWuXg4jvgqdXVg6lhcJ/Hbl3UthMtdfc56bXG8OUWYxXrGnhL7SmTm69fBCQbIqngBe2EXjitS1jHIl4qeIbxyPoaF7lrGX1zlCaGItJrvdF6eBmSotLLJunFVQ6AK35geUblPeVJU6MvNaRac2WkgkUn0ZOKso4sRB6zOTGwg7LJMz7rx2PZn6eqDC5p2PChpW/SPUrHlf/danC26n3d3zs6LZ2CW2ilGJwB5jJ7PFwSsss7Ejfp08yjiH2/byPKzW0lPVXN8IByvX/WC3jEgTKvqrcYHxhrhoAdjBco5Rq6uurhPpF0jqKKJ/EBJDfGGwz/cIXJfC0ckNNkAHsdgXACQheS2PFjyTt5vKq85VKfb4OXe7j/Kndx1QhKTGL0V0FLc9SNnsPzk7dkab4YfgY/f7lXMgepFWNJllNGRGBW/PuqTjzg4bSoxMhpx0J88LLg1vRH+yRjFUl9nTsqhlzcNB0Tv2iTnieV8AsZIxKr7ki/
- cjEF/rFZ
- 2+h83XgDu0TNzcRONUAUZu0jsWVN/5/YhgQSgbCNZRLi8fM9bGS/QsEJNbU/qy+WQO3zpWxEnCcbeeGW5OXllfgf/hPxykw/YFAT3weq9AFMoWyBTDQScL+cai3ERHgnqdn7vuT1kKYyB8dkWKtcSlaluxC7AC92QVU9pYUvA7vbwOcwYYVOvHhv3LhrER5dFzNqzmSm2JVl6uIb4+H1y+KiBfBWs/nqkE/T+ghVCb7QqhAmgkGk2GLtrR10UVOp+8xbM2iTEioMcY8mLo8l+aLRdYUiz3YX1nMDE6zt56KyH7v2pMO42KWoaUPN7QqFVXG96gHhbejOfnD2JBF+P31KyssrxYkmTZdd5Abc/1FQP1wn9wpoYATvuz2E6GYQ1CRciMWzwHDQG0UWcHkNrlsBSeijn4dux/fxQTOP8UETwOvRC9fUZsscMmgm39ieMWdyduIpfIoaVgV80vadiGO41FZNl+iHrMPTc8qu8eDDIo+DHbcgSuT1jr95yy11xrSGCYPkl5fA3qQjVDixmyBnxgHTlJ1Zi+32ZWKUMhempe3f3bDBtZAqbfVspsdMoVDEd2HS7U4ZnOzR2AkG43YUEAQ==
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 8B9C4180012
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797532853-243092
+X-HE-Meta: U2FsdGVkX19gxmFld4SCp7nGIz97sq0J72y2qlMuiByIztJKjfca74yXXxv7u76XXwjv2Hi1qzhz5+D/J6NXwN0uAMV3CsdcBnqtAvgPCZgupJE/Zc4F1k5obFR+/70/EKIc/yCvL0TBxwwgQcLYs7fXJ3bk3gvCMpfK6XqVz6nu5pKgbvNWO9/ihr6TP+Fyv9XnweCtK58ZfaK8Ob0Znw1sEVwDrh8oeLRuDUxOyVE7+BqsB7rARjOFoigRQRZY1bJMnTQ4ci1ao+OrIIimqGypOVo8vyVU6IWVm2ZlDYg4EmrpF8KqorSaWE/gu74+yV9l+66Iq7TOP1uJ3bELSwfP31U6AD9ixg6mFP1tJ/dhrVISVe3H0U8Ez8opkwaxM9YkfUES7UInzm+72Z0QMyLpLhIXepgOEjBLBpFLrVHbuP4eENpM/S+cUgGz28uI9HmC0HnGvsf3b0oUoLpNIXIvWrRzYgGG52C7qlbRLfnSXyESgakDwoFFQnBx3jqT2f8pONMZ01w81fSVm+bhjo8XUUTpVFU29NMKlzkT/D4yj0gY4nA/NtnO/2prfXe3O/ScziMKui+N8C31YqBPyPhcQbIMMDzBBqFz8A510p1b2BMkF2DeZuFpinEYPb/WzoJwiFUIYRdhhjmdMsPOOP5ZsYaptzAQpN+LMo9km82V9K6l/Nv+8XkVZMGSXoclOUOwhkOfj3+y50rn5ZLjT5I9ddJdMXjWyjWdHt4NwadACitQMaOmOXbt5oR+wnQWWZkOP11rCR/1OGy46+8WxMcDMD5HgLdQPThOS6qHXccygDLG7GYgln/eQ5gOAIY5++PgDonqqgZeeI85mA3OdfKhOzuDlKXd0cGvmH6Jyygb0T3+cN4LBy8HnLauXNLSy2NFJ3qyvANnHleWn3CTL3KsQOf0gWNQY3fmxiZyM0FiG+Q/OXzkkqWuhbkOWJazj60cQiiYXpBhJ6cFMi1
+ UtxppaoZ
+ Q7reCThjHoC6Mz2SfpXB/0XB9tn9F8S0RmaBOFR1UXuJNe8xhiyWSCq/hKezuKiAPFL2VYzFubt8JLTuR/6y5VKgPO6u8E3glsYFH8teb+ITeB4wihtnbzt2yHyvIjV1ZKAoLnGlW0d5WN0eOf2wPnWgtm/qMK/3H9tQY6rZH6KSuQVZX2EhAzu2xX4dfyghANM2Gsk0BHl27FBFx97pib+oH+01AIKBSlmhDyT0P9yrOw48dKXM9HrMKtMpS1tBoJwMxsgybz//2bAiTgpVt/3OoS7Mz+PpSpiRaqpw+Z9jITaJ5JLGbi9e33CvAHekrcbpAyYy2ZtQfaBFhbimH751FD1IwbuBsj18sSXnuYedX4pOICWNjG7YaZYaXx3+2X1A6EVnJQ2i4zc5mxrAQnE/bJH66wQWnqRjAtpU8Z4zHfep+brIbHMHc3qpjmnxFptYusQJrc4avPA62FNjB/B8GCS8fduA2j9Giz0thn4aQlxzaZsLa86u+azM6whNQB4MB
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -128,192 +102,203 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-While a client holds an OPEN_DELEGATE_WRITE_ATTRS_DELEG delegation, it
-sets the file's mtime and ctime, and NFSD sets FMODE_NOCMTIME on the
-delegation's file so that the holder's WRITEs don't stamp the server's
-time over the client's. The VFS checks that flag only in
-file_update_time() and its file_modified() and kiocb_modified()
-wrappers, and not every filesystem stamps its writes through them:
+[+cc other P2PDMA and DMA mapping folks]
 
-- overlayfs writes through the real file, which doesn't have the flag,
-  so the upper filesystem stamps the time.
-- On a re-exported FUSE or orangefs mount, the server stamps the time.
-- btrfs_write_check() checks only the inode's S_NOCMTIME.
-
-On those, the file's mtime moves with each WRITE under the delegation,
-and moves back to the holder's time when the delegation is returned.
-Over an overlayfs export, a local process saw the mtime go from
-.931 to .930.
-
-Add EXPORT_OP_HONOR_NOCMTIME, for a filesystem whose writes through a
-file with FMODE_NOCMTIME leave mtime and ctime alone, and grant
-timestamp delegations only on those. Elsewhere the client gets a plain
-write delegation, as it does when it doesn't ask for timestamps.
-
-Set the flag for ext4, xfs and tmpfs, whose writes stamp the time
-through file_update_time(), file_modified() or kiocb_modified(). The
-flag is opt-in, so that a filesystem nobody has checked doesn't get
-timestamp delegations.
-
-Fixes: 6ae30d6eb26b ("nfsd: add support for delegated timestamps")
-Signed-off-by: Jeff Layton <jlayton@kernel.org>
----
-We should also be able to enable this for btrfs once this patch series
-lands:
-
-https://lore.kernel.org/linux-btrfs/20261105-delegts-btrfs-v1-0-a42a2b93cdc2@kernel.org/
----
- Documentation/filesystems/nfs/exporting.rst | 14 ++++++++++++++
- fs/ext4/super.c                             |  1 +
- fs/nfsd/nfs4state.c                         | 14 +++++++++++---
- fs/xfs/xfs_export.c                         |  1 +
- include/linux/exportfs.h                    | 14 ++++++++++++++
- mm/shmem.c                                  |  1 +
- 6 files changed, 42 insertions(+), 3 deletions(-)
-
-diff --git a/Documentation/filesystems/nfs/exporting.rst b/Documentation/filesystems/nfs/exporting.rst
-index 4aa59b0bf253..72798fbe50f6 100644
---- a/Documentation/filesystems/nfs/exporting.rst
-+++ b/Documentation/filesystems/nfs/exporting.rst
-@@ -207,6 +207,20 @@ following flags are defined:
-     way should set EXPORT_OP_FLUSH_ON_CLOSE so that NFSD knows to skip
-     waiting for writeback when closing such files.
- 
-+  EXPORT_OP_HONOR_NOCMTIME - Writes honor FMODE_NOCMTIME
-+    NFSD grants an NFSv4 client a delegation of a file's timestamps
-+    (RFC 9754) only on filesystems that set this flag. While the client
-+    holds it, the client sets the file's mtime and ctime, and NFSD sets
-+    FMODE_NOCMTIME on the file it writes through, so that its writes do
-+    not stamp the server's time over the client's. A filesystem should
-+    set this flag only if writes through such a file leave mtime and
-+    ctime alone: if it stamps them itself (as remote filesystems' servers
-+    do) or writes through a different file (as stacking filesystems do),
-+    a local process sees the file's times jump and then go back when the
-+    delegation is returned. Changes to the file's size that the
-+    filesystem stamps regardless, such as by truncate(2), are not
-+    covered.
-+
- Signed Filehandles
- ------------------
- 
-diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index 880f664d6c04..4a5ef30d0a10 100644
---- a/fs/ext4/super.c
-+++ b/fs/ext4/super.c
-@@ -1774,6 +1774,7 @@ static const struct export_operations ext4_export_ops = {
- 	.fh_to_parent = ext4_fh_to_parent,
- 	.get_parent = ext4_get_parent,
- 	.commit_metadata = ext4_nfs_commit_metadata,
-+	.flags = EXPORT_OP_HONOR_NOCMTIME,
- };
- 
- enum {
-diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index 45c105a1fd2b..f3618b2e0c60 100644
---- a/fs/nfsd/nfs4state.c
-+++ b/fs/nfsd/nfs4state.c
-@@ -7067,11 +7067,19 @@ nfsd4_verify_setuid_write(struct nfsd4_open *open, struct nfsd_file *nf)
- /*
-  * Timestamp delegation was introduced in RFC7862. Runtime switch for disabling
-  * this feature is /sys/kernel/debug/nfsd/delegated_timestamps.
-+ *
-+ * The holder's times are the file's only if the holder's WRITEs don't stamp
-+ * the server's: FMODE_NOCMTIME on the delegation's file keeps them from
-+ * doing so, on filesystems that honor it. Elsewhere the client gets a plain
-+ * delegation.
-  */
--static bool nfsd4_want_deleg_timestamps(const struct nfsd4_open *open)
-+static bool nfsd4_want_deleg_timestamps(const struct nfsd4_open *open,
-+					const struct nfs4_file *fp)
- {
- 	if (!nfsd_delegts_enabled)
- 		return false;
-+	if (!exportfs_honors_nocmtime(fp->fi_inode->i_sb->s_export_op))
-+		return false;
- 	return open->op_deleg_want & OPEN4_SHARE_ACCESS_WANT_DELEG_TIMESTAMPS;
- }
- 
-@@ -7126,7 +7134,7 @@ nfs4_set_delegation(struct nfsd4_open *open,
- 		    struct svc_fh *currentfh, u32 *held_type,
- 		    u64 *grant_change)
- {
--	bool deleg_ts = nfsd4_want_deleg_timestamps(open);
-+	bool deleg_ts = nfsd4_want_deleg_timestamps(open, stp->st_stid.sc_file);
- 	struct nfs4_client *clp = stp->st_stid.sc_client;
- 	struct nfsd_net *nn = net_generic(clp->net, nfsd_net_id);
- 	struct nfs4_file *fp = stp->st_stid.sc_file;
-@@ -7413,7 +7421,7 @@ nfs4_open_delegation(struct svc_rqst *rqstp, struct nfsd4_open *open,
- {
- 	struct nfsd4_compoundres *resp = rqstp->rq_resp;
- 	struct nfs4_openowner *oo = openowner(stp->st_stateowner);
--	bool deleg_ts = nfsd4_want_deleg_timestamps(open);
-+	bool deleg_ts = nfsd4_want_deleg_timestamps(open, stp->st_stid.sc_file);
- 	struct nfs4_client *clp = stp->st_stid.sc_client;
- 	struct svc_fh *parent = NULL;
- 	struct nfs4_delegation *dp;
-diff --git a/fs/xfs/xfs_export.c b/fs/xfs/xfs_export.c
-index 9dd6dd8c27c8..127729bb1c21 100644
---- a/fs/xfs/xfs_export.c
-+++ b/fs/xfs/xfs_export.c
-@@ -243,6 +243,7 @@ const struct export_operations xfs_export_operations = {
- 	.fh_to_parent		= xfs_fs_fh_to_parent,
- 	.get_parent		= xfs_fs_get_parent,
- 	.commit_metadata	= xfs_fs_nfs_commit_metadata,
-+	.flags			= EXPORT_OP_HONOR_NOCMTIME,
- #ifdef CONFIG_EXPORTFS_BLOCK_OPS
- 	.block_ops		= &xfs_export_block_ops,
- #endif
-diff --git a/include/linux/exportfs.h b/include/linux/exportfs.h
-index c835bc64f4fa..f3c74cac2f19 100644
---- a/include/linux/exportfs.h
-+++ b/include/linux/exportfs.h
-@@ -294,6 +294,7 @@ struct export_operations {
- 						*/
- #define EXPORT_OP_FLUSH_ON_CLOSE	(0x20) /* fs flushes file data on close */
- #define EXPORT_OP_NOLOCKS		(0x40) /* no file locking support */
-+#define EXPORT_OP_HONOR_NOCMTIME	(0x80) /* writes honor FMODE_NOCMTIME */
- 	unsigned long	flags;
- 
- #ifdef CONFIG_EXPORTFS_BLOCK_OPS
-@@ -313,6 +314,19 @@ exportfs_cannot_lock(const struct export_operations *export_ops)
- 	return export_ops->flags & EXPORT_OP_NOLOCKS;
- }
- 
-+/**
-+ * exportfs_honors_nocmtime() - check if writes honor FMODE_NOCMTIME
-+ * @export_ops:	the nfs export operations to check
-+ *
-+ * Returns true if a write through a file with FMODE_NOCMTIME set leaves
-+ * the inode's mtime and ctime alone.
-+ */
-+static inline bool
-+exportfs_honors_nocmtime(const struct export_operations *export_ops)
-+{
-+	return export_ops->flags & EXPORT_OP_HONOR_NOCMTIME;
-+}
-+
- extern int exportfs_encode_inode_fh(struct inode *inode, struct fid *fid,
- 				    int *max_len, struct inode *parent,
- 				    int flags);
-diff --git a/mm/shmem.c b/mm/shmem.c
-index a5713109c843..021f200b674f 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -4718,6 +4718,7 @@ static const struct export_operations shmem_export_ops = {
- 	.get_parent     = shmem_get_parent,
- 	.encode_fh      = shmem_encode_fh,
- 	.fh_to_dentry	= shmem_fh_to_dentry,
-+	.flags		= EXPORT_OP_HONOR_NOCMTIME,
- };
- 
- enum shmem_param {
-
----
-base-commit: 70b4a5412c602c818fd56003d094a852d819a629
-change-id: 20261217-delegts-gate-17b6c2da0fa5
-
-Best regards,
--- 
-Jeff Layton <jlayton@kernel.org>
-
+On Wed, Dec 16, 2026 at 09:58:40PM +0000, Stuart Summers wrote:
+> PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address directly,
+> with no IOVA allocation or dma_capable() check. A client with a DMA mask
+> narrower than the provider's BAR bus address is handed an address it cannot
+> reach, and silently truncates it.
+> 
+> Return DMA_MAPPING_ERROR if the client can't support the address width
+> requested.
+> 
+> Signed-off-by: Stuart Summers <stuart.summers@intel.com>
+> ---
+>  block/blk-mq-dma.c                | 16 +++++++++++-----
+>  drivers/dma-buf/dma-buf-mapping.c |  9 +++++++--
+>  drivers/iommu/dma-iommu.c         | 16 +++++++++++++---
+>  include/linux/pci-p2pdma.h        | 19 +++++++++++++++++--
+>  kernel/dma/direct.c               |  6 +++++-
+>  mm/hmm.c                          |  6 +++++-
+>  6 files changed, 58 insertions(+), 14 deletions(-)
+> 
+> diff --git a/block/blk-mq-dma.c b/block/blk-mq-dma.c
+> index b89f4e6a17c3..c732560ee186 100644
+> --- a/block/blk-mq-dma.c
+> +++ b/block/blk-mq-dma.c
+> @@ -77,9 +77,15 @@ static inline bool blk_can_dma_map_iova(struct request *req,
+>  	return !(req_phys_gap_mask(req) & dma_get_merge_boundary(dma_dev));
+>  }
+>  
+> -static bool blk_dma_map_bus(struct blk_dma_iter *iter, struct phys_vec *vec)
+> +static bool blk_dma_map_bus(struct device *dma_dev, struct blk_dma_iter *iter,
+> +			    struct phys_vec *vec)
+>  {
+> -	iter->addr = pci_p2pdma_bus_addr_map(iter->p2pdma.mem, vec->paddr);
+> +	iter->addr = pci_p2pdma_bus_addr_map(iter->p2pdma.mem, dma_dev,
+> +					     vec->paddr, vec->len);
+> +	if (iter->addr == DMA_MAPPING_ERROR) {
+> +		iter->status = BLK_STS_INVAL;
+> +		return false;
+> +	}
+>  	iter->len = vec->len;
+>  	return true;
+>  }
+> @@ -183,7 +189,7 @@ static bool blk_dma_map_iter_start(struct request *req, struct device *dma_dev,
+>  	case PCI_P2PDMA_MAP_BUS_ADDR:
+>  		/* don't leave the state of an earlier mapping to the caller */
+>  		memset(state, 0, sizeof(*state));
+> -		return blk_dma_map_bus(iter, &vec);
+> +		return blk_dma_map_bus(dma_dev, iter, &vec);
+>  	case PCI_P2PDMA_MAP_THRU_HOST_BRIDGE:
+>  		/*
+>  		 * P2P transfers through the host bridge are treated the
+> @@ -260,7 +266,7 @@ bool blk_rq_dma_map_iter_next(struct request *req, struct device *dma_dev,
+>  		return false;
+>  
+>  	if (iter->p2pdma.map == PCI_P2PDMA_MAP_BUS_ADDR)
+> -		return blk_dma_map_bus(iter, &vec);
+> +		return blk_dma_map_bus(dma_dev, iter, &vec);
+>  	return blk_dma_map_direct(req, dma_dev, iter, &vec);
+>  }
+>  EXPORT_SYMBOL_GPL(blk_rq_dma_map_iter_next);
+> @@ -385,7 +391,7 @@ bool blk_rq_integrity_dma_map_iter_next(struct request *req,
+>  		return false;
+>  
+>  	if (iter->p2pdma.map == PCI_P2PDMA_MAP_BUS_ADDR)
+> -		return blk_dma_map_bus(iter, &vec);
+> +		return blk_dma_map_bus(dma_dev, iter, &vec);
+>  	return blk_dma_map_direct(req, dma_dev, iter, &vec);
+>  }
+>  EXPORT_SYMBOL_GPL(blk_rq_integrity_dma_map_iter_next);
+> diff --git a/drivers/dma-buf/dma-buf-mapping.c b/drivers/dma-buf/dma-buf-mapping.c
+> index 5167cda7ea21..5f7aca8a648e 100644
+> --- a/drivers/dma-buf/dma-buf-mapping.c
+> +++ b/drivers/dma-buf/dma-buf-mapping.c
+> @@ -152,8 +152,13 @@ struct sg_table *dma_buf_phys_vec_to_sgt(struct dma_buf_attachment *attach,
+>  
+>  	for (i = 0; i < nr_ranges; i++) {
+>  		if (!dma->state) {
+> -			addr = pci_p2pdma_bus_addr_map(provider,
+> -						       phys_vec[i].paddr);
+> +			addr = pci_p2pdma_bus_addr_map(provider, attach->dev,
+> +						       phys_vec[i].paddr,
+> +						       phys_vec[i].len);
+> +			if (addr == DMA_MAPPING_ERROR) {
+> +				ret = -EREMOTEIO;
+> +				goto err_unmap_dma;
+> +			}
+>  		} else if (dma_use_iova(dma->state)) {
+>  			ret = dma_iova_link(attach->dev, dma->state,
+>  					    phys_vec[i].paddr, mapped_len,
+> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+> index 78742aeba932..aef0020173c5 100644
+> --- a/drivers/iommu/dma-iommu.c
+> +++ b/drivers/iommu/dma-iommu.c
+> @@ -1458,17 +1458,27 @@ int iommu_dma_map_sg(struct device *dev, struct scatterlist *sg, int nents,
+>  			break;
+>  		case PCI_P2PDMA_MAP_NONE:
+>  			break;
+> -		case PCI_P2PDMA_MAP_BUS_ADDR:
+> +		case PCI_P2PDMA_MAP_BUS_ADDR: {
+> +			dma_addr_t bus_addr;
+> +
+> +			bus_addr = pci_p2pdma_bus_addr_map(p2pdma_state.mem,
+> +							   dev, sg_phys(s),
+> +							   s->length);
+> +			if (bus_addr == DMA_MAPPING_ERROR) {
+> +				ret = -EREMOTEIO;
+> +				goto out_restore_sg;
+> +			}
+> +
+>  			/*
+>  			 * iommu_map_sg() will skip this segment as it is marked
+>  			 * as a bus address, __finalise_sg() will copy the dma
+>  			 * address into the output segment.
+>  			 */
+> -			s->dma_address = pci_p2pdma_bus_addr_map(
+> -				p2pdma_state.mem, sg_phys(s));
+> +			s->dma_address = bus_addr;
+>  			sg_dma_len(s) = s->length;
+>  			sg_dma_mark_bus_address(s);
+>  			continue;
+> +		}
+>  		default:
+>  			ret = -EREMOTEIO;
+>  			goto out_restore_sg;
+> diff --git a/include/linux/pci-p2pdma.h b/include/linux/pci-p2pdma.h
+> index 873de20a2247..942674d9c058 100644
+> --- a/include/linux/pci-p2pdma.h
+> +++ b/include/linux/pci-p2pdma.h
+> @@ -202,14 +202,29 @@ pci_p2pdma_state(struct pci_p2pdma_map_state *state, struct device *dev,
+>   * pci_p2pdma_bus_addr_map - Translate a physical address to a bus address
+>   *			     for a PCI_P2PDMA_MAP_BUS_ADDR transfer.
+>   * @provider:	P2P provider structure
+> + * @dev:	client device performing the DMA
+>   * @paddr:	physical address to map
+> + * @size:	length of the range
+>   *
+>   * Map a physically contiguous PCI_P2PDMA_MAP_BUS_ADDR transfer.
+> + *
+> + * Such a transfer bypasses IOVA allocation and DMA address translation, so
+> + * nothing else ensures that the provider's bus address fits within the
+> + * client's DMA mask.
+> + *
+> + * Return: the bus address, or %DMA_MAPPING_ERROR if @dev cannot reach it.
+>   */
+>  static inline dma_addr_t
+> -pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider, phys_addr_t paddr)
+> +pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider, struct device *dev,
+> +			phys_addr_t paddr, size_t size)
+>  {
+> -	return paddr + provider->bus_offset;
+> +	dma_addr_t addr = paddr + provider->bus_offset;
+> +
+> +	if (addr + size - 1 > min_not_zero(dma_get_mask(dev),
+> +					   dev->bus_dma_limit))
+> +		return DMA_MAPPING_ERROR;
+> +
+> +	return addr;
+>  }
+>  
+>  #endif /* _LINUX_PCI_P2P_H */
+> diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
+> index 25e9a86835fd..7442d6fc8726 100644
+> --- a/kernel/dma/direct.c
+> +++ b/kernel/dma/direct.c
+> @@ -616,7 +616,11 @@ int dma_direct_map_sg(struct device *dev, struct scatterlist *sgl, int nents,
+>  			break;
+>  		case PCI_P2PDMA_MAP_BUS_ADDR:
+>  			sg->dma_address = pci_p2pdma_bus_addr_map(
+> -				p2pdma_state.mem, sg_phys(sg));
+> +				p2pdma_state.mem, dev, sg_phys(sg), sg->length);
+> +			if (sg->dma_address == DMA_MAPPING_ERROR) {
+> +				ret = -EREMOTEIO;
+> +				goto out_unmap;
+> +			}
+>  			sg_dma_mark_bus_address(sg);
+>  			break;
+>  		default:
+> diff --git a/mm/hmm.c b/mm/hmm.c
+> index 2b307992f86c..dfb991bd4fe6 100644
+> --- a/mm/hmm.c
+> +++ b/mm/hmm.c
+> @@ -961,8 +961,12 @@ dma_addr_t hmm_dma_map_pfn(struct device *dev, struct hmm_dma_map *map,
+>  		pfns[idx] |= HMM_PFN_P2PDMA;
+>  		break;
+>  	case PCI_P2PDMA_MAP_BUS_ADDR:
+> +		dma_addr = pci_p2pdma_bus_addr_map(p2pdma_state->mem, dev,
+> +						   paddr, map->dma_entry_size);
+> +		if (dma_addr == DMA_MAPPING_ERROR)
+> +			return DMA_MAPPING_ERROR;
+>  		pfns[idx] |= HMM_PFN_P2PDMA_BUS | HMM_PFN_DMA_MAPPED;
+> -		return pci_p2pdma_bus_addr_map(p2pdma_state->mem, paddr);
+> +		return dma_addr;
+>  	default:
+>  		return DMA_MAPPING_ERROR;
+>  	}
+> -- 
+> 2.43.0
+> 
 
