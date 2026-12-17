@@ -1,106 +1,123 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CD496606A323
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 15:03:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0E36B606A32C
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 15:29:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGc7Z6FJ
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=EM/D52G5
 Received: by kanga.kvack.org (Postfix)
-	id F40A56B05B6; Thu, 17 Dec 2026 10:03:00 -0500 (EST)
+	id A3AB36B00EF; Thu, 17 Dec 2026 10:29:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F18BF6B05B7; Thu, 17 Dec 2026 10:03:00 -0500 (EST)
+	id 9D3236B05B1; Thu, 17 Dec 2026 10:29:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E2E466B05B8; Thu, 17 Dec 2026 10:03:00 -0500 (EST)
+	id 8C2076B05B2; Thu, 17 Dec 2026 10:29:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C8B0C6B05B6
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:03:00 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 5B8071A0346
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:03:00 +0000 (UTC)
-X-FDA: 85553792520.15.BE87CA1
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 2F3FFA001E
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:02:57 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bGc7Z6FJ;
-	spf=pass (imf25.hostedemail.com: domain of robh@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=robh@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 22AB56B00EF
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:29:02 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id A81BA1A0355
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:29:01 +0000 (UTC)
+X-FDA: 85553858082.24.68FC550
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 82F401A0007
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:28:59 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=suse.com header.s=google header.b="EM/D52G5";
+	spf=pass (imf19.hostedemail.com: domain of mhocko@suse.com designates 209.85.128.43 as permitted sender) smtp.mailfrom=mhocko@suse.com;
+	dmarc=pass (policy=quarantine) header.from=suse.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797519778;
-	b=PUac9HCezPXoVCKEg6X4x6V7EjEUV9nuz9gx27AQQWhlyqb7wj6U3nQUc6LS154akhTbbK
-	sxFkq4lI80n58XKSWZKAAM4iGlD4BJZxSM8KEqOwt+iGh3kq9XD2RwxaVTpKXcCp/s61K/
-	YhOn5/PVXFXgx6uWGRZHsp7a1rg2zuE=
+	t=1797521340;
+	b=z4pLMbvmZ7JdUou3MH8/io9Zbsy+9Dl4Nk3co+i/4PIh+IJ8DbkXRMJkCAMAR9VtM9mur2
+	20f6S71UYJwvQOwCY5avAM+scI10KzgHu7fnq4g4vKcrFgB3s+iSoU2w2VnohPq0T/I9KJ
+	RnQZqTTPkZ4LTb5iFea7nFCnQcaI+k4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797519778;
+	s=arc-20220608; t=1797521340;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=RjukrjeN5h0NuPU8bzgoM4b8x1fm8P+mrKbtftgBmDE=;
-	b=l75HBtfQAN+6EtoeULXG0DYSGN0soMUDXeJawOnOaLyJvy9fSMaNxnOUAiFielFUfJPjey
-	orLps4aSFySwIC5NK84V0367+BMjb9ErpwYg5KXEVznOhEJOJ/9qzKgTqrCO8cvwhDXbiO
-	DiHM2x8zFUJBrvmHoPDU/gQmwHz1S9o=
+	bh=FsTL03aWtHJnaRq9MVSAQTOV738ES9yd79cqKXR9pWU=;
+	b=VVWYTAhmxwot15OMAIsF0YHayBAvqN+yfMgoE9YWQiXOVdhAbC5RC3jxx8+eppuPMNRGPs
+	GJRLSc5+JBMsp+h18wvj10veqj6gL7tpLcrGq10cPYWRddyqreHZdj2nqelYrLlYBP64Hy
+	YQKlifaFX9zhebIStp5y6fqCjfSpE+Y=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bGc7Z6FJ;
-	spf=pass (imf25.hostedemail.com: domain of robh@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=robh@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 111FC442C2
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:02:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E554D1F01568
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:02:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797519776;
-	bh=RjukrjeN5h0NuPU8bzgoM4b8x1fm8P+mrKbtftgBmDE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=bGc7Z6FJ14LXtQMqX/gRlLUmDoAkWQv+ACdxHXfQ1gO3C40BEk1RQS8ELWHgFw0i1
-	 cBI7WpEPr8+IHKsryyoVRB4cnNbTj6MWR5vL1UcrF9vJZtwG+ap1ccJ4ZR9Xj6FMUp
-	 13UXo7ckev/pmTmnwutUup6LKifVNHXJzYzHmTdXOvKNVxi6QWT7zeYAxHAa5h+AZM
-	 vbawBu7sEs7zX5AvWVyBeEoaDWCQOI0Y4a6RIP8LB5av/KXMA42EwajaR2yBXHSil1
-	 h07MqHdGjyP4hnBqVfZLv2BYAHy4EHLE2oP2zB51Z+FOOGtD4pJEy/orWUtv422iF0
-	 VtiMRMGn8sL3A==
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6c930481f2cso1260875a12.0
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:02:56 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGssYr1iaNs7uAmWbZkkIy/NqiAvh310z2NR6zq1DuFbK7sll5As1jNedhplArb4B2po3oYa5GwMA==@kvack.org
-X-Gm-Message-State: AB4q+uFD8vm4I913eDEOpA2VpplDumL9jXmyELFDlgjIAhRMsn2Fxqsp
-	ql7FAG5hzwntLUvKpv4vhKJRTZD+hICmclwKbP7UdHtdHTd2+LJVeu8DUvk7CAO0Ii7CyK9ZLo0
-	KLfB1C7zb+xanie2U0ssbGqoWGrITPQ==
-X-Received: by 2002:a05:6402:2710:b0:6bc:a8dc:54d9 with SMTP id
- 4fb4d7f45d1cf-6cb345d6ad2mr1192111a12.22.1797519775598; Thu, 17 Dec 2026
- 07:02:55 -0800 (PST)
+	imf19.hostedemail.com;
+	dkim=pass header.d=suse.com header.s=google header.b="EM/D52G5";
+	spf=pass (imf19.hostedemail.com: domain of mhocko@suse.com designates 209.85.128.43 as permitted sender) smtp.mailfrom=mhocko@suse.com;
+	dmarc=pass (policy=quarantine) header.from=suse.com
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso8634595e9.3
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:28:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797521338; x=1798126138; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FsTL03aWtHJnaRq9MVSAQTOV738ES9yd79cqKXR9pWU=;
+        b=EM/D52G5tttcdEnIrKoEbbh2uJRFlm06ykuFdm4eNC3oVbgamGHGwxvxLUAguO8K3f
+         95eWQSBWRnsnZqKxTpfPn7m9+MxZq1CYjjIqt2DdmD8XZmLH1QIwyYG+vYGdd4NIv1lj
+         EG3WgwII9rDCKU9NMvYy62u+cB6WZNSAyrJdcCwErJcqZlzNHekQ/VNaxOBrvzwRXdWy
+         pEW+0P5F80QQff5qQcbLt9F2VADwaRHhBX2Ahyly1bhMuqZUXZxhntFADkDhRFse1AKC
+         j2d5cPAZXgkkHql5sNO+avDscF1UOqUB6P5d0bFJ/ExYpddSaFSqV5daUB3RqGW8YyE+
+         YoUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797521338; x=1798126138;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FsTL03aWtHJnaRq9MVSAQTOV738ES9yd79cqKXR9pWU=;
+        b=Zw4pNA1X0gqR+Wj5q05xuE7L4Yh2e+YTNel80N/6t1l0JwwoIiKWaLSUwIEeNP1y84
+         e5MI2EjMSOv0uPXaOnrzxeD0T5lLF/bBw6H2kljwPvRYJZzJuBENFu6hri7n23SdrzFA
+         GLKOc5/0LuoyO1aDHLPnfXO6cxEZ5jhfErvU6BLPkKrs8YhdA8X65r33dcVzA1j71upb
+         TOzCdcKWyA7pEDC4tnXkEONQS8w+lIA81Uayp1eftO4QXQSBxVj5OsGS6WcPQn+DaDbO
+         951Jh/5Nivw8noHxFK60y7K0qx9HGmxC8kdveUJqVLUdorG3o0OrtxexUAra7D4MGKgj
+         ZMJg==
+X-Forwarded-Encrypted: i=1; AL+hErGVbkclDz4ya+751I/PCzJedD7IgxywrL8xYLr3OlkhYOHxReqnh/rRmFFMpXDNbHSufZRpfFQQbA==@kvack.org
+X-Gm-Message-State: AB4q+uEQ/LwvOO4s9xM+N9jeMGCwJnUCzzHNSQ8deRDS7KB6hBmQCpyh
+	2d1PRfzmUmUxgTE7XOzuxec7iAKNOl8TUJwqvRUzTn9oNkRBwRQyd4grFKXeF4eEcbY=
+X-Gm-Gg: AZFdTZeYtxeeYcgLuUMuY3ovbY7AyipeUzVKuY5kGhhrYrRvzZuZ4iWp7bazle/2vOU
+	qZfPj2tdPbh8ybvuoj0/AH07REuCmxSxNVdmxCb2JTpzyYKoZ1tVAkln/u7at5x+St5CuTyZ5ib
+	hki/3RFKIHnTaf5gkzd6BbtCghaVg5NWwHQIeRk8GVK9Xg5clGgkSEH3VJHQKsc2da+3rqFElSc
+	D7O5C3WRTzYhR6Ua0N1OcrEs3CR6suEecf1tVJq1nbDT7J3k8v/skeRQGi/3PJEF2NRY+diUfmA
+	qejnS12lE1kYd78OAZBwdZdbKePZ6F+u0P5fv4ROf4G7KGmHqLM6XaTkbbD2JRZNW1XuIZDFpXH
+	K6JY7F3gVqLugAs0c39+u2XYvGCk/vBiKiIh2RZtKfY5tinKhm1uJ7YvE0rboAE+3t0O0mpKyeu
+	hkUNlXSxSaaZkRn++yQYUEBvUokkM8vQ8Zh5mYs1bfiZWpp96zNLflK5p8XkL2my6ryv9cGeBtk
+	zfdNoQvxrm096MnnRrjv4rGLIwvE8pb1K/dKjbxfnbVlJUksIfK3d3DhwAbXlxejL1GAxsLmUON
+	WUcXh94+35PXRo36unV6WwjcnuSRR2IqlWg1ia0dqLQ2Z7zwLvS7EMlVIyuCEYI5
+X-Received: by 2002:a05:600c:354c:b0:4a8:cb23:f71b with SMTP id 5b1f17b1804b1-4bd9e0baca7mr42419425e9.18.1797521337988;
+        Thu, 17 Dec 2026 07:28:57 -0800 (PST)
+Received: from localhost (109-81-27-207.rct.o2.cz. [109.81.27.207])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd7dbb6sm211522695e9.1.2026.12.17.07.28.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 07:28:57 -0800 (PST)
+Date: Thu, 17 Dec 2026 16:28:55 +0100
+From: Michal Hocko <mhocko@suse.com>
+To: Josef Bacik <josef@bacik.io>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	David Rientjes <rientjes@google.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Alexander Mikhalitsyn <alex@amutable.com>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm/oom_kill: don't trace the raw value of a kuid_t
+Message-ID: <ayP_t6sx_bRHmOWI@tiehlicka>
+References: <20261215-b4-oom-trace-uid-v1-1-848fe92db73e@bacik.io>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261216102159.1434-1-kazuruuni@gmail.com>
-In-Reply-To: <20261216102159.1434-1-kazuruuni@gmail.com>
-From: Rob Herring <robh@kernel.org>
-Date: Thu, 17 Dec 2026 09:02:43 -0600
-X-Gmail-Original-Message-ID: <CAL_Jsq+3MBrU14r+Zr1XvvqHc_0nSR-+sAPWCQ0q-7xree9L2w@mail.gmail.com>
-X-Gm-Features: Aa3M54qUiNoYaPa3HnDqLZs3V2C7gLPvsiDIeewj5bCLoUuaYMnuVAMsLQu30Nc
-Message-ID: <CAL_Jsq+3MBrU14r+Zr1XvvqHc_0nSR-+sAPWCQ0q-7xree9L2w@mail.gmail.com>
-Subject: Re: [PATCH] kho: restore the linux,kho-scratch device tree property name
-To: Seke Kazuru <kazuruuni@gmail.com>
-Cc: Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
-	Pratyush Yadav <pratyush@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
-	Alexander Graf <graf@amazon.com>, Chen Pei <cp0613@linux.alibaba.com>, kexec@lists.infradead.org, 
-	linux-mm@kvack.org, devicetree@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, regressions@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215-b4-oom-trace-uid-v1-1-848fe92db73e@bacik.io>
+X-Stat-Signature: 7sir6msfxbmsqm5b4oujb5wf6rf7b4rh
 X-Rspam-User:
-X-Rspamd-Queue-Id: 2F3FFA001E
-X-Rspamd-Server: rspam03
-X-Stat-Signature: i19otgp9dtgajk531yowbahjxix74td1
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797519777-264288
-X-HE-Meta: U2FsdGVkX1+Q1sz0P9Kc7TN2LZkN9zhrlC++q45ugncwLbMj9ChxMvTOCNzLj41FYEbFBjVYDMXnEytEk/Ekeq5afyZF8Di3dw48J89pWuxtHqmuACERJW2EonPWstdvCLLlU8i3grU4nJMYagbChGMmlz2bHcg9e0zDS7pkxcGDKPmjZd9koBv8vm7maT/mepvdzeEi9kwdtIda6Mj20YfUKfURvCPsMp5T24RGdamn0FGvTDWe7AcMTeEA6BNqiSa/v5x4sg+d6PCxL1AW1/PlGqKV5sJGoYy86a/i1M6+xk5xl6BBIuP/+IOIjx4jK+ClX5bTqGBVAKg/4u9T7LjPqB7JVN2Op0azY+a8Q2UebDTeuPW6NKfoSbdL9IdWcX0Vxe4hjSvpa4bpZtw/q4iAVgQwaf8Y++GNiuqqlx3qCbsDOVA7IVK31OqrwvIti1Z04YYn/Sjpd4zWgtjVq9PAF/XtDebCBGrCzmOhbhghYCoadBJCw80XbWLl1OPBVcBk/deKxle4J47nr6WNc1zZsGJGI4Swl+D4th3JxFaB47nnpIHEE+OS5ZGN3rw++GYHDdNtpwRDVP4oNu/2oWv4M1v0atQIY8cZLLIkRrrNYom2PH+bSgms8DkXcSmyNrY78Psu7qKbRa3EcpE7xiGuypKIvA/9y3KKXiqhT1akuug3c44BUSndrwy0lxM2WZcybIrSlhK4oUyx4wABqdhYO1jRggZCCxISZ+aY1eiaj0uw0QZI1U+vGDK5bNYuUs6ovvAvHILnBm1nGISJSPlur9OxTTy7BTKUBzbzVEOe+F9nDieN/z7WPKhfI8ePGVfR22tJOdLLK1mN7wFttV6D1ja/NaLbuQT1fsZ9sYqDUnM6yYRGLowrF6JxjThfh3zISosIanmCbR7HTOpNGs8nggYvITJ+F595WGKo608a6pb6S2jKRaMmJZDYr2LNU41E41tLWaV0/Yjc4Im
- 1dbualqi
- QzOoiIrnuMcSJGdFqGID3ab1aipqEIMULA25wrGC95rO/AHOZA0z1MncJUDVvCmiW3YNpCJA9/ma6XcAnAIGDAi9ErTPN0m7AubG5/q44lX7CPl6vlzW66F3LRt6zlwyO4WH6NM95ys7b30FD+oSwybzs1rnNxytQAQ2sjDm46QqjZPHnxu8lGcFfTb0+efN7p+h3mzcPNyQqOogvklh7mh814iHC26gkMwTnhv86h/wzazVhq+6A7SrgAP3dGH7JZ1mlJ35qfPvzO+ftvCS60HKaawF48r0wmhehCGk922zap8QXBTyGfG1oWJOEShWdSaSw9ujx8g7u053daa9ctgD37G5Ih+dH9NgqhYrbNR2u2o2psBkI6cw4OPbr7XM7ZTD+7nhzHz47ODRhoccTv8JYXJ/bzlw+sTNWsXGcwTgEcpn8LjuewJdbNk2HjraE8gyjoW9toC8Orpv57jDXpPwgSiHB1RZtFxFPpxf3p36J79uhmfEiSmSgIYysg3PV/+xkwc7pEwZFMUiRpVVJHtLfczYwbMThkbYp
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 82F401A0007
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797521339-85577
+X-HE-Meta: U2FsdGVkX1/NFkQUOv/AU2f3LX4nEPWRYWDYHXezqUZY2r0kkmT8ZMCYtqg6972OTmU+VftdH+an9pTYtNF70A00+rl5dhVQoa2H7hEbC7KZH6nYkQwClx8iYVvm9dQJK3AnHJyEiLlIYBIhrBVDrPyw7kSfIg4bYVDRhxfN9fK24T81329NL7Rkf77s491FRg5RinSTGlAsry1cbhuboH1nxtMvz/rLywPgeC2Wfen8nS9TTONl2HV5HmKKKbcS6nFXnVnEHGl/5hxPEM0VHMiYtoCH5TvPkG3Pzyh+R1ppHffQx79dxERcsUEI4Ek735RAtP159IJoYk+kzQOJXPe4t3C33kg1Msmcn/Lm+VIXviOPQ30ufSnlDdbpWNxFo5dnG6VusdCOL/9vg7CQVWsuQM4JMn6512P10dmCCucWi+smhuAas/uVUc+NOe+6hSNwMWZ9Q+OHJitucyPZ/sJrGo+OJe4/omBCl7jzsb36YkJOMvxEtgwL4rx9fI0kEoziqsqrMHspxwZQNRO1s/MgkVwiSOkfol7dQS8NVv08b4fRHGQ940K29iW9Ffv6rxq0GeDXu6DEGEKWzD9RHfch+kS0ZjEGtuBYxgQykoZhc36rF5WDA+8fCC72CGwIasN6bsTwB+TuO0PgxrQsb1aafS5zvFKHJ/9Kj8CBXVEQLJg9DBRVBv1+ogwb1/JhXrEe3/mNgc85ic+8fJ9rx8Bhj879Pt3v0ok1dnKSNBp6YQ09szpJPYONwJH5b3owHEYhLlQBXDhRw4zyt3I9Gn/klKv+7Bkwav5NBmp93oVo5LHSn1Aq+JQMH51P0mREdSSgqBJaeFtKpT+w5muQ+Nmcrhx+1EJ0RHjVKjD15txwapd0e9sKSg4+2Due9Icr5TLyn82jin4MYiyKv//oJArfKNKRi76k1mokJDkNTZhiMd53yULu6jnlxhLjcvJmPuyrga1ypwNdaX1i1ZV
+ 2z+MOeL6
+ qHAxvV5RcxI3nHt/DEad7V/G+LSYxRY8behSfT5/L9CzK5+WlB2Z45vA/BhRUO6GtxymmC9TqHtcbGVsHsPVuOTj5gN3FTTBhaKZ8EPknZ4deiyhnExKU3l0QCRkmJJk89cCmSNPZhE0G0WPKyGghqkkS5rUpqOrawVQ0yo7/7RbFNVVCEIXOlibVLGsWpauKaQkrlA+8WU3ZC1boD7EBJ0F32LqYgR1r7OQ7mgJBeigzmCi7gPfn1CBJAIEQ9GSDxegb/ARkWRaRj70RV5MAScZLj3mJ9tADxz4WGqaUoi/kOUXWzDPGR8BkHsjoTVdxtJO48ydF0WNpoSzoOs6r6fku1KOjZAi9mBB44tHSkCE1Okn3gwvly7oGDKIjKcTvaubrR8pDCR3qHlv8rYA8rGlEYD510nbu+10f41kE93MXjidMvNbreqDsTAPsasoebaUhmtR9jRzQkBoINnOfTHJEb4QFf+UEfClbv6vX2WiUa5Hp7ftdgsOGKDvNqVE+h77T/eqiwK1REV6F7HsDtdDdlHL+zPG8rXj3N0jada2jtnrVRdFlTUukX4DRuSQkaDpeBB+0/wuEIYSCSJ+q0UQWH6Ma0NHTMz9mpllvbaXEpteZWJxZqogGc28cS8WRrV+sP+367TUu1A/ZulcMCoe4PX2k0hD2RZbttxfW49NkafU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,44 +126,39 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 4:22=E2=80=AFAM Seke Kazuru <kazuruuni@gmail.com> w=
-rote:
->
-> Commit 8ebd2eb87f50 ("kho: rename KHO scratch to KHO bootmem") also
-> renamed the /chosen property that carries the KHO boot memory range,
-> from "linux,kho-scratch" to "linux,kho-bootmem". The writer
-> (drivers/of/kexec.c) and the reader (drivers/of/fdt.c) were changed
-> together, so a kernel only finds the range when the previous kernel
-> uses the same name.
->
-> The property is part of the handover between two different kernels.
-> A v7.3 kernel writes "linux,kho-scratch". v7.4-rc7 looks only for
-> "linux,kho-bootmem", does not find it, and early_init_dt_check_kho()
-> returns without calling kho_populate(). The new kernel then boots as
-> if from a cold boot, and the preserved state is lost without a
-> message. A kexec from v7.4-rc7 back to v7.3 fails in the same way.
-> The KHO and LUO compatible strings are equal in both kernels, so
-> nothing refuses the pair. x86 is not affected, since it passes the
-> range in setup_data.
->
-> The /chosen binding in dt-schema documents "linux,kho-scratch", and
-> no released kernel writes "linux,kho-bootmem". Restore the old name in
-> both places, with a comment so that the name is not changed again. The
-> rest of the rename stays.
->
-> Tested on QEMU arm64 (virt) with the liveupdate selftest
-> luo_kexec_simple: with this patch the preserved session is retrieved
-> after a kexec from v7.3.8 into v7.4-rc7 and back; without it, neither
-> direction retrieves it.
->
-> The fault was found with a cross-version live update test harness
-> written for an ongoing study. The harness, this patch and its
-> changelog were prepared with an AI coding assistant (Claude Code,
-> Anthropic) and reviewed by the submitter.
+On Wed 16-12-26 15:17:53, Josef Bacik wrote:
+> The mark_victim tracepoint has the raw value of a kuid_t, which only
+> happens to be the uid in the initial user namespace.
+> 
+> Use from_kuid() instead, like the rest of the file.  No functional change.
+> 
+> Signed-off-by: Josef Bacik <josef@bacik.io>
 
-The incompatibility was discussed during review of the rename and it
-was a conscious decision that compatibility was not needed. Are you
-saying that was wrong and there's real users in production?
+Acked-by: Michal Hocko <mhocko@suse.com>
+Thanks
 
-Rob
+> ---
+>  mm/oom_kill.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/mm/oom_kill.c b/mm/oom_kill.c
+> index 5d48bd862c27b..55804b3aa2d2e 100644
+> --- a/mm/oom_kill.c
+> +++ b/mm/oom_kill.c
+> @@ -764,7 +764,7 @@ static void mark_oom_victim(struct task_struct *tsk)
+>  	thaw_process(tsk);
+>  	atomic_inc(&oom_victims);
+>  	cred = get_task_cred(tsk);
+> -	trace_mark_victim(tsk, cred->uid.val);
+> +	trace_mark_victim(tsk, from_kuid(&init_user_ns, cred->uid));
+>  	put_cred(cred);
+>  }
+>  
+> ---
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+> change-id: 20261215-b4-oom-trace-uid-f7d694a2038e
+
+-- 
+Michal Hocko
+SUSE Labs
 
