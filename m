@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E677B606A32D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:48:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9373E606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:49:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mn71U32U
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QfNFhGws
 Received: by kanga.kvack.org (Postfix)
-	id 5D1456B06FE; Thu, 17 Dec 2026 18:48:53 -0500 (EST)
+	id 22A276B061A; Thu, 17 Dec 2026 18:49:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5A99A6B06FF; Thu, 17 Dec 2026 18:48:53 -0500 (EST)
+	id 200F26B061B; Thu, 17 Dec 2026 18:49:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4E5B46B0700; Thu, 17 Dec 2026 18:48:53 -0500 (EST)
+	id 13F546B061D; Thu, 17 Dec 2026 18:49:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 21D5D6B06FE
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:48:53 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id E8F0F12049F
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:48:51 +0000 (UTC)
-X-FDA: 85555117662.30.8B06B78
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id DFCBB6B061A
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:49:29 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 51FA8C04B8
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:49:29 +0000 (UTC)
+X-FDA: 85555119258.12.A1750B9
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 1859D4000A
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:48:49 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mn71U32U;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf12.hostedemail.com (Postfix) with ESMTP id 944BC40003
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:49:27 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QfNFhGws;
+	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797551330;
-	b=rfDzZPZRpbS1Gk0OVIVGQ9PHMmr10Jc23MmiDQ2dU3EW0gZ9DIsrOQS+yVJDTBs0ojp3kI
-	LQu0JyvoIOoOcqtbeUc8+5FxRa7OUXerk5YPbIdB/pypmIYZAF/HWhuftFxo3ubH8JU8xM
-	6+4QBTxPYh4A996EEopWI12nqRTKAn0=
+	t=1797551367;
+	b=yPyo11YxzjezIj7FLwpMTKGAwQPozHbWPUDBaD8dheBMA/PrfbgpSbQneCLWcw7soi7E1k
+	TYBPDlvRBB42vnS7Dkoh1u0PQVvRT2dMQF0oyZoNl9y6ac6H1ZP9cwD46yTzKGv/BE6UYo
+	ePVAsjr2BcFfLjZRFTfRqjjv1jsToj4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797551330;
+	s=arc-20220608; t=1797551367;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=e7Hp9Md01zSINigJovOqscp8coFK7sAXHcMPaMwlwWg=;
-	b=2gI50ygmZ+0xzgZWTlsukpQdKB9jYV4oTkyBUd9SvW2eQvpLtB+Yhw5pzEjgZdGlycKpyM
-	O7Zvr7QWLO4B0yH1fbJ5kML//FOqnCZaYhJjWRG9fb5hibIE5pCIsDczNUDitW4XmSnpV+
-	e1EOnilY4kXWzo1qgMoxbrPu5SuyXwI=
+	bh=OTsKHPS4t5WkexpUbal+bp+sNjjGOyn7yHyKa2dKQuw=;
+	b=KQnTkJ5x5BgptVOUmFUxoG39jZXJ1TRjZBTONqWO5KFgQk4aD7dTJgBoN8f2iK7wu2pzlD
+	yl5SDzFStNQL9RlLOjv6GSRhy1q2/skj+NrmTAUuNxQN+jXll1m//5uEkvNWw3qu+9QcsC
+	Aeq0WERKfhIZX3haASNt9J2l5sGtq9A=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mn71U32U;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QfNFhGws;
+	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 31A3D419BE;
-	Thu, 17 Dec 2026 23:48:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91A1E1F000D9;
-	Thu, 17 Dec 2026 23:48:47 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E2A26404CB;
+	Thu, 17 Dec 2026 23:49:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A9E91F000D9;
+	Thu, 17 Dec 2026 23:49:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797551329;
-	bh=e7Hp9Md01zSINigJovOqscp8coFK7sAXHcMPaMwlwWg=;
+	s=k20260515; t=1797551366;
+	bh=OTsKHPS4t5WkexpUbal+bp+sNjjGOyn7yHyKa2dKQuw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mn71U32UoF3dvZamxWCv7zeK//e+L9PI4LJQmkd3sFh3/fIHJU8LHyDNgLTdSRX1D
-	 f1PCoGNxRgt12oztfGsawAH9ps8t9+8zd65dt0hHqgMccZ39j1nmVfP63KE9V2oLlV
-	 UrGdyE82brecehbP3ECKLGMG4KhRsY082oaBJPWuBcxaaErrWsUivcG9B1+6WyzBG/
-	 D5EOQOTABHXI3qNGlOXJWu6F0g83V+4J5KtTs8XyeoIEtdTJnc+ms3JVrU5I5xsUkb
-	 PnSEdSCmd01LLqoMM+ix9gVNzMx6lpFWeA5BK7ynlhJwaYCBKcAlOo9cNIxqMDwpWN
-	 yySvNN4JF+jIg==
-Message-ID: <sashiko-outbox-276408@kernel.org>
+	b=QfNFhGwsDYuScQ3kWRZMmjfLK6JA33c7zc403dxYS7Q2PUxHbf9sCAOkRI1fEBWyu
+	 WK9nU1NdnIAwOduLokzHnnMOTE/CoIsCy3nVv2D5W87aW41t5dJshJpDtA4ozRXK0x
+	 ftTHlc+g3QfVnTHjtZCH6iwiR6SNBtq7l6J0EM1Ip4L19mU9Hx+udg8rJQ2qKqPB9y
+	 LP7v9mZRbgnzIkSmIa1z7itMhORcjjUWOaUm0pTCIxXPrHtzZTPQfUeDWRS7RQXHVT
+	 I3dao/chYegPHjBjItSPCNA/ZqZLp1aSjOPW7vnuyKtIKnMBAlkJHXpZkU/vvO0ChQ
+	 uacKt3Vk0I9CA==
+Message-ID: <sashiko-outbox-276409@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v6 13/36] bpf, preload, oomd: generalize oomd
- xattrs to OOM_SCORE_ADJ scale
+Subject: Re: [PATCH bpf-next v6 03/36] bpf: add is_kfunc_allowed() hook to
+ struct bpf_verifier_ops
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
@@ -83,26 +83,26 @@ Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "
  Down" <chris@chrisdown.name>, "Peter Zijlstra" <peterz@infradead.org>, "Steven
  Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, "Mathieu
  Desnoyers" <mathieu.desnoyers@efficios.com>, "Ingo Molnar" <mingo@redhat.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
-In-Reply-To: <70e826f4e892c4a9fcd3707b3f8b3e76c14a42f1.1797549893.git.bgardon@google.com>
+In-Reply-To: <237811ec7c4d4f119919a522e4485725987a93c9.1797549893.git.bgardon@google.com>
 References: <cover.1797549893.git.bgardon@google.com>
- <70e826f4e892c4a9fcd3707b3f8b3e76c14a42f1.1797549893.git.bgardon@google.com>
+ <237811ec7c4d4f119919a522e4485725987a93c9.1797549893.git.bgardon@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 23:48:47 +0000
-X-Rspamd-Server: rspam02
+Date: Thu, 17 Dec 2026 23:49:20 +0000
+X-Stat-Signature: y3zckoho677e46u1wps5he1kwx3pfj1i
 X-Rspam-User:
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: 6sjwpwqo1sbbg89shxbtgfzmr4ndwsom
-X-Rspamd-Queue-Id: 1859D4000A
-X-HE-Tag: 1797551329-466392
-X-HE-Meta: U2FsdGVkX1+/v0Dmy9su9hfLVvLDvbfWtQr+FQGaG/lY6mGVjf3CZgaQ6Eb5POXuDxH/VMy3ioXhmThXVmIBSe0UUnUWpwuOuHncKSEi5leUw1AU9zt3WYo56i6sTgb4E5dyQANWIsC7v6iu2SjUhI+eKr/E9QJeDGNwtr2KOqYrs2oIzV5FpEZYULv3Obn7swElL6cJ9klomhifnqOpu8IurCc7BsiOC31pFqZylymYT25tKSOyYYbSCqkPPwqwoOB5ssco+oLRCTgTZt0iSbzKc2scGXD8s5KNxKY5DcQJyJ9bZvVAig+vlM8EA4dxIxyJ27tn+N31plyluDhGmChwtwRJCsL9AbaRjeJ4a3AYzeERUnp2eVb2sMXIwIXgg99Qb74kPZHZhLkMxqVQNzLg3C4BLQ1HLJLJnfuzCSDvQmucHbmkF2/lxLH39Zbpz6yf8BYZv2d+7cN2POd8wkQIot1GygiHX7NpGpH4zJU8k1ZlStGol5KVtdpw8OOgTgyaGNOoHkleexIVJ6au248AJhrrlHD1grCS3lcXj0gEDhvycKS6s1poO1MHQBxt++Otu1sWYN2RemzMUFpnjldpfB1Mizp9VTiOw8tSsrQPHpD4qBP6tbb8r1F5yJUrqb0AQaa+RqNYEz8dZnXH6+XywnK/DEh1Hh9TAJibjmJ17nRXtWXNORJYpTbZoymyzCJ0/EXlOAHw1KLD2N6z9UxjRT7UVTQZ8DMStmOBc0VtVJO1EhnCiVE6quRy4bucbK96Um7V9rvrwCfev6D/79XVyo7qI209oQpHl3EUtrPGxzFSvtw/UuFmobyQA6s5NrKFr+kSxCQDBpY7fUnahGbDMaFz5bUQAClDd6oQiPgzGwOypHenh5BkAgyjrPeQ0oY1eyWvoZWAGGhPTHRX6k7ces1TwBDhbnmCvjQcI2ObckOWCEz39+gNrv1o5whfslvLmmbM4hwsmeoLwED
- xrZkXWZD
- ro8OTvN4vl0G9o07Yc/Wl2MyCE8JxQJPmdY+KFZEhJjRmZbhRwXQfAj4VUAZxG/bjli7wFH+YCCI2vPwtc1C8Y7hBZyeXBa7tH7qrnFUlYGb8P8lb2Tlopqo7pHtV2ke4WowWktuMpEa91B5x+61vGd+weT1iQO6OAqFiqLgEhTELs6tkwVMcKW1TXlT4yWAYJRu0m85m016W324jdIPeIOxCEwajhBp9u7bqEqhPXIOsa5hr4Sq6l3bdwOamK1fTf1Di44vtM7K9r+EZTZ3R1+GWvUwy2Zs3bC4+t7BfLLiWbI3pOJEwYx39UJYg/nQyP9b5j8T1RB1OeYgOYPPemEMZqImA0ogeAhnFog+Nl3kysJyuA/jkTjMnBYqMky4PI2sNEtfjPVwzPCQ/L0ZoDUTNmg4eqQHNyQetP4VfEjFB6wVDjoCxVQtWo95gxv9XlmtO07bgEqxOM5XLnQ9aGquSOCiJ2YIETof6PO8fpNJwcC5NupOxRfGkgdbktvlkwivCSM1xerpxFgG0ET+1/ydlppBNEKs3JiVRzAemSDMfhSpicDjmsP3G58eZzDxuDoGGugpGvFXR3e19mfhOKbvapcdUJSOsatzQgkzCdGkLvJZ1ZfdiJB7cn8/iYW65EEFbeZLhgu8W3gyuBcsukYtaoxl14bKtlsa9Sg5IAUitV4sT2fs7yE9mldtiswusPYPT1yI4jkRA4AkCBLY4eyJAVwmigOw6uuqlK0PUfka9vna8ih4bf9Cjn8nYILps8Wq0/yWziLYePpJhHvqrzGFYOkMZEMmIDqBpDSOPJHshgmNshoo88wNQmkuY62EamMe40DRR/0X6wfqw2DRrwB6sGTPrQXsAJwxtypvHA3L/xMBApsM7IYV4eqA5qYXh+jcAvBBWYFpw3tM=
+X-Rspamd-Queue-Id: 944BC40003
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797551367-681312
+X-HE-Meta: U2FsdGVkX18pTnGDih3ZLmzuKtfmur6uB+J/TiyGswqH+KV7ZSpaibAw7mBOWyUNk12x6G7ZCbs09+IbH3bcuKBeXhkdBQd9kh5fL5CU6x1IpeNFbQJshTBF31oYgyLfTvNYF33Mx9+VqFAAY3WsjqAbTnQw48NZ+cfesGWL4gMjjt5joJwprKnJjdA18CTgjNiIFABYHdt8VemPyr8RITL9HYgTmwQGIq7/ITc4v5csqGmnyb5LJoe0Bolm73pKPmq/HzGrFwCqYokTrofcniXyGk7nUGEpakWzyVvGCBJ+IjSmwVjnC5FLpDpU+cmsFAz4QyQ7kuUzaQkJUX4o9vT+e7mBVE+URoyRGo02GDtS+Z+USI/W7uFJp/KYyiyHs3N5TMZYImFT72ZLyZCARyOLwSdfFQODxa3TNket9P9tOY3lv2vN6fG1Yg7YInTFxEby+huizuVfHK6GghH7qArHKCWwhcrp9Ia5yMqTSkf0Ow62UdZjOZoNc1vpAdqpK1bhigfUzfAVHisPsh3wWFpi5vUegogQAk3VGJdwT8AMJ6kFPqYAozIbF3pUMZudR0U4rBjIx6oSVRbGa/QgjU6hxGh5AJJq0LII7TGkLHIO7ElUyxuiZcdkBih4QcgyDLKe7sf/C7WdmjrK1kCywnl6aBRBtu0wyUI5GYBzuW2yUYiGSVD5pDIcBjxdGpCA40l0KaaHlJ4WDk8kJY5YMTCCD+cnkQREMZt8jFfG5kUcv8u7Ky02qSaFIbXt+MGMzTTReGK7D8aZCEhpA8du9gV1Om/98yB/BNBmHD7VMCQ2oksU40s2AiHEoD7/JvydwYRO9k5JvNizDrC1rzJbw5hM/muaBIxCEJngp8mBgyNxgH/B6BPj/5gIxnzsXiyij88jIMsimaBr0653GpxeoLjEWC/YWLvbLfAvkkV8kBBM8HDqhtw6+zcLjhGmH7LmX1mw4N7+7KxFSY9oDBQ
+ BIFuT4W/
+ NII9JsEoOEoLRzvSf6nAdxTlMnEnOpx/LBdaXzGBQgxEgQTcmKB5DSWNW8A/3RlBC05ynWa6w79rNaFFQrbYU8OntcEBnIOxk9UACPXc8vShF69lKOoZSS/xEUlYGJG6q9qgt5C66TVhfD81lusaTOYC822uu5oHhZPVWoMBtqLJYZeDfXSpchS1+hD4wW1rb7ocXHTuUoChqJCo1mgVlFLe98hYE/CUSmp0HET8005D88lP/chc/CNCRjdKxz8WjHv9QsSf8IP2fBmSTOjCaBr8w2q+NtDhs/TwAehpD8UlBqfr0i1jPHVWo7RtplggIovzRlWe7stHviOmv5Aw8iI9yJ77l4XuOpjysjTnIpFE6oW+EF5TkRDxE9/we3DrIYAt6XnM+oT2DfmjtFV1P8fsnIwI/267iG1AF6cnnp/N+ffwZbK1dgZvz+DIOx0B/wU/sut6a625OMe2OPLNDQNeJr2niEvO6r+H6iAj4J5NNcfyWviuYfcoeUOZ7sMYH7PLdCZ9vMHBnu6DZvE7Q029RS39r16HTRkzZ55qrzPavi5diICh0akbC2xwi3Nq55K2jaMtXdKcnBD1JvixQTkBoRdlDWTLMf3HLse6MGjbRIlNHcCxtDghbRK+SuSLk7ThX1eK4nJlO/M/FDbhcaom3EosrsYSUtOj/DmDLGQ5gz39sFtl+QYfZJ7lvucHqNYSOya5CvdJnx5+nGAvb5Y/Mbbz3R51ru8Fb/fy8wdlvZt5rBEhMV1ZjCro4RAnd7KjfGmh3Z9ahDSFFZmMP4C+Rg/sNlpf9vReecgRLwtxZ/g24K63tHDUWN59iFD0T0lQCoxKa9GS0wVzsKMKxL4kXp5djEP+cHZ1h5NuvkP4W61i22W2ks1ja/z3lhEQg9N7/pTTl7DiCw88=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -113,61 +113,71 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] bpf: oomd_select_victim_memcg() skips depth-capped delegated
-  cgroups
+- [Medium] bpf: landing pads bypass is_kfunc_allowed() in multi-entry
+  programs
 --
 
-commit 65941b27d20a240b48c736f5ed51e53e226b474e
+commit 0c65b370d3cbf830e9842e61ab0ef10a8033c0c4
 Author: Ben Gardon <bgardon@google.com>
 
-bpf, preload, oomd: generalize oomd xattrs to OOM_SCORE_ADJ scale
+bpf: add is_kfunc_allowed() hook to struct bpf_verifier_ops
 
-This commit maps root-owned cgroup OOM xattrs (user.oomd_omit,
-user.oomd_avoid, and a new user.oomd_priority) onto the [-1000, 1000]
-oom_score_adj scale and adds a min_priority filter to
-oomd_select_victim_memcg().
+This commit adds an is_kfunc_allowed() callback to struct bpf_verifier_ops
+so struct_ops programs can enforce a kfunc allowlist, and tags dual-mode
+sleepable kfuncs with KF_SLEEPABLE in sleepable contexts.
 
-> diff --git a/kernel/bpf/preload/oomd/oomd_cgroup_selection.bpf.h b/kernel=
-/bpf/preload/oomd/oomd_cgroup_selection.bpf.h
-> index 9148f94e8e2d4..0fa14611a1e49 100644
-> --- a/kernel/bpf/preload/oomd/oomd_cgroup_selection.bpf.h
-> +++ b/kernel/bpf/preload/oomd/oomd_cgroup_selection.bpf.h
+> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+> index 81ad79307b777..76a2328469b5d 100644
+> --- a/kernel/bpf/verifier.c
+> +++ b/kernel/bpf/verifier.c
 
 [ ... ]
 
-> @@ -435,9 +438,10 @@ oomd_select_victim_memcg(struct mem_cgroup *base_mem=
-cg,
->  		}
+> @@ -16100,7 +16129,9 @@ int bpf_fetch_kfunc_arg_meta(struct bpf_verifier_=
+env *env,
 > =20
->  		/* Terminal candidate (oom.group or leaf within depth cap): select if =
-eligible. */
-> -		if (is_oom_group ||
-> -		    (!is_depth_cap && !best.has_child &&
-> -		     !(depth =3D=3D 0 && opts->skip_base))) {
-> +		if ((is_oom_group ||
-> +		     (!is_depth_cap && !best.has_child &&
-> +		      !(depth =3D=3D 0 && opts->skip_base))) &&
-> +		    cur_prio >=3D opts->min_priority) {
+>  	/* The analyses of the code are for all main progs. check_kfunc_call() =
+asks for each. */
+>  	if (!kfunc.flags ||
+> -	    (env->main_cnt =3D=3D 1 && !btf_kfunc_is_allowed(kfunc.btf, kfunc.i=
+d, env->prog)))
+> +	    (env->main_cnt =3D=3D 1 &&
+> +	     (!btf_kfunc_is_allowed(kfunc.btf, kfunc.id, env->prog) ||
+> +	      !ops_kfunc_is_allowed(env, kfunc.btf, kfunc.id, *kfunc.flags))))
+>  		return -EACCES;
+> =20
+>  	meta->kfunc_flags =3D *kfunc.flags;
 
-[Severity: High]
-Does requiring !is_depth_cap here let an unprivileged user exempt a
-delegated cgroup subtree from OOMd selection by nesting it to depth 31?
+[Severity: Medium]
+Can unwinding landing pads in multi-entry programs bypass
+ops_kfunc_is_allowed()?
 
-When depth reaches OOMD_MAX_DFS_DEPTH - 1, is_depth_cap becomes true and
-oomd_select_best_child() is skipped.  With memory.oom.group at its default
-of 0, this check also rejects cur as a terminal candidate, so DFS marks it
-visited and backtracks out of the subtree even when cur is a leaf.
+Multi-entry struct_ops programs share subprograms with env->main_cnt > 1
+via can_share_subprogs().  When env->main_cnt > 1, bpf_fetch_kfunc_arg_meta=
+()
+skips both btf_kfunc_is_allowed() and ops_kfunc_is_allowed(), relying on
+check_kfunc_call() and valid_for_main() to enforce per-entry allowlists.
 
-Because cgroup max_depth defaults to INT_MAX and memory.oom.group is
-delegatable, an unprivileged user can evade root-only user.oomd_priority
-enforcement and force OOMd to kill another user's cgroup or a
-lower-priority service instead.
+However, unwinding landing pads synthesize release and critical-section
+kfunc calls and check permission solely through get_release() in
+kernel/bpf/pads.c, which calls bpf_add_kfunc_call() and
+bpf_fetch_kfunc_arg_meta().
 
-Dropping !is_depth_cap here would treat a depth-capped cgroup as a
-terminal candidate, letting oomd_mem_cgroup_has_eligible_task() and
-oomd_terminate_memcg() handle it and its descendants.
+Neither bpf_add_kfunc_call() nor btf_find_release_kfunc() checks
+ops->is_kfunc_allowed(), and the settled calls are emitted after
+verification by bpf_insert_sites() -> collect_pads() -> emit_pad() without
+passing through check_kfunc_call() or valid_for_main().
+
+A multi-entry struct_ops program with an unwind or cancellation site can
+therefore emit and execute release or critical-section kfuncs rejected by
+ops->is_kfunc_allowed(), violating restrictive locking or sleepability
+invariants.
+
+Since check_pass() settles landing pads after do_check_main() has restored
+enter_main(env, 0), get_release() would need to validate synthesized kfuncs
+against all main entries that can reach the pad rather than only env->prog.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797549893.gi=
-t.bgardon@google.com?part=3D13
+t.bgardon@google.com?part=3D3
 
