@@ -1,159 +1,109 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D3C8B606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 07:44:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 37763606A329
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 07:44:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=ExyGZVAZ
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J7hNAvCj
 Received: by kanga.kvack.org (Postfix)
-	id DFEE56B05C8; Thu, 17 Dec 2026 02:44:00 -0500 (EST)
+	id 4FFA06B05B5; Thu, 17 Dec 2026 02:44:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DAF0A6B05C9; Thu, 17 Dec 2026 02:44:00 -0500 (EST)
+	id 4AF0D6B05C3; Thu, 17 Dec 2026 02:44:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C77BF6B05CA; Thu, 17 Dec 2026 02:44:00 -0500 (EST)
+	id 377D66B05CA; Thu, 17 Dec 2026 02:44:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 9B2856B05C8
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:44:00 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 363BA140237
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:44:00 +0000 (UTC)
-X-FDA: 85552686240.30.4AE85BD
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 53BE140006
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:43:58 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=ExyGZVAZ;
-	spf=pass (imf04.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.179 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 0C0ED6B05B5
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:44:26 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 91B6816021A
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:44:26 +0000 (UTC)
+X-FDA: 85552687332.17.B366279
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 13562100010
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:44:24 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=J7hNAvCj;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf14.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797493438;
-	b=b3RTCDHSAo4mzYUVKJmkGMSjaGQEWfxTPAwcXwlFiTBzjvfr9csB8b6OC8E28CKCc+qr0D
-	zauZ+oe5v6/OFsPvUxoUDelRerM/fRUqLmeppNiqZxGZ91uIprozMebLkHnEXqia5zGTJo
-	n8E7eX1lFtAU9C+mMRbAUcamuG8pH5w=
+	t=1797493465;
+	b=BRgqGqWpodurV0ajGIzZILG6Nd6GjbI/r3I3Axa8/cFlsJPZNPgfc26Kzi4mtIuXW6o2rF
+	Id+ORtML8zFPNYS+KQHNsl8inNZ9pRi89B3Qn148ZEKS2kYZ9MB7Xup3Gdwtbk9f3RjL6a
+	e2OkMOnynpLlGPGHnkLor/h480QYYC0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797493438;
+	s=arc-20220608; t=1797493465;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6BIpc5ppcs3sEkr28F9NDgVZvjbakQtqwULzDmvfECI=;
-	b=wiqz0IBl+ejkI4bZFfEaQL5+0cYAIipSqerMktOt26OjObTg3jtAeqY1xTB31tbidPxeN/
-	c/pw1vZqt6LVpIvXFuml+almublrGT4lrUfpCxdsEtanLhvH78MP7KSP85GJ5pOOtmBxsX
-	MRUuZbcj0cqxAnmSnRvhWHkvbzSCztQ=
+	bh=5WRrdNMv4d3DgqDDyr2aavc6Jzjyh+2zTDfK7RX5Rtg=;
+	b=Ak1l9YJ0fD0pw2H2wSnsW2ODUO/p8nKgjIy+3uEHqVRnlI/zyNPv0wGDjc3sZljPwsR1rt
+	TTCb92BB5zlWwmjUQVNsxtfjwvt31J17elN6/kkiJjCGPSNgdQ4Jds0QfGb1uE1q7oK2w4
+	Qav96ArLO42hweCTitDOzTQG1Q1S++A=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=ExyGZVAZ;
-	spf=pass (imf04.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.179 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-5604006459aso4075871cf.0
-        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 23:43:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797493437; x=1798098237; darn=kvack.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=6BIpc5ppcs3sEkr28F9NDgVZvjbakQtqwULzDmvfECI=;
-        b=ExyGZVAZpfirpYF7X+J621qVBH4ueZH5b94KNa7ZhGKyxxQDEPy3WKOrh7GTimZwv1
-         8ohCd9TA8Ik2QaB7cO4UpdB3IcIvHC5oMb61iyD3sy5OXs6EYxwbPlxac7XhYxGrw9ck
-         0ZJ2aGWv5uUj23nrR3asWISld8v2/mq910RVgqYCAtI4i0A766ENRVEuGJOFnTHrLnHY
-         MouoJeeFQ87ReNMZqVVOoJLKOQxbL5QFEj7rNnj58ChF375ip5+6liUoQ5cht1g7oLqz
-         1QAI1pY4jexMaAGvKQiXZ2YPK1JSr3BgtpnEdeLVnOn8pVSyZEYrwHuOe7zC3DLo2CEK
-         P2/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797493437; x=1798098237;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6BIpc5ppcs3sEkr28F9NDgVZvjbakQtqwULzDmvfECI=;
-        b=JFGuHGiHuAyuFYlGDMeVLiou4crzCrEmVyaVfUqVhvNe4sNcYkCQsOGCmnug1tnAPL
-         N7J1wJTGWQnYstbhUztXXbG8J8cK8zNXmutOs+9x/oTnZXsnHYTDuvh6+EIeSFkpvA8n
-         T8uFlG4iy0oux5FU1MidDlfFSjn/I1fOeILRsdm9PJVHhfbHyIID9iZU1TIcqvJZzKSm
-         O3e2//WuDE8A0pLQx+sanOIaUyxIxwufKbGbYoSzZ+lDO4nCOq0iBbQeHV5NPxbSE1lk
-         3qy9SZtlqgsjeDPGpEBY3ZOMBUpnCeJ5NoohhXYKWUSFAca4f6hLyG3ReLqgUFAMJOXO
-         1vJg==
-X-Forwarded-Encrypted: i=1; AL+hErF95yTXo8igJEAlJcFWqBsaK+ruZ+C6bfmiotd6uISfk+o4C+hd560BE7kvsA91olZA4UbRSB6W8w==@kvack.org
-X-Gm-Message-State: AB4q+uH/le2iG4+UTKfEejliTRSO/+Rjgjd2Cm38jSkjYrL5RiYYJsqX
-	c/8qOYapG5V9nkHN9yleV0TcHZpY249FhvKKX473t7dMfiUvbFQMZMlzvdbKIVhtnV8=
-X-Gm-Gg: AZFdTZdZH79jABZ1c2QqhH6TpWWqlFwPTBF+ioaYXU7V+FCRmsZQOQi9pzqtJZwF+34
-	k6f8LweTfCntC0EoIC0GaAnlk5stYyg6r75vR5KpHKFdnPOdINgC5WpDFF9z3pqJj/6Cqlnsueo
-	kac2qZVGeycsjNo6pwLOm1C1t8Yp3daPTPgWfqrTLEH4QvF+ByGugwOJUukaUpboS5fVyWwcyc7
-	rqAcXJed0lqd9TLezwGF9j1/4M8zFZvF+KcLHNJtF5pwOB0HnX5timtrL4dMMNM7gSgXG/uV1uA
-	1Qf0SUKiNIChb1G/CTtrOpofuGvwkQPYF6tNRCRPWJfUQzDeOqed+lLlSv6+zZUjY1HcAjpTrGh
-	0SSF6uu1PNNGRjSCpnjIGe9KrUX4Onn6KdbuwiTwThGkQ4X58p/bvP4psBZ7nvTfhTwH2UVv1Hl
-	+zbB7c5BJgEJOEiDp8p7WSUddvEu5iFENA3yp1u1sBFJOCbEfqiIghN9TBd8GFSmxwUzL4BPzam
-	AZMex79fdcuTwp0xy08lt8F8T6ySBSPAe1g/DnQsWfqbhqVmea9R4qmT2XH1ZlWJQGL/rBRkvpP
-	KKZE60KigYzwaHPnU/qe7rPj75rOu3S/578aiUB3YIlEHStMII3QaFbo14rDUDO+aEfypSBME/J
-	lYcRmultYP3RK/mkQbu1xPZjBinU=
-X-Received: by 2002:a05:622a:7e09:b0:55d:2e72:1a03 with SMTP id d75a77b69052e-56050aad391mr10350591cf.27.1797493437321;
-        Wed, 16 Dec 2026 23:43:57 -0800 (PST)
-Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e08702fsm39016331cf.7.2026.12.16.23.43.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 23:43:56 -0800 (PST)
+	imf14.hostedemail.com;
+	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b=J7hNAvCj;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf14.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 9E44660F97;
+	Thu, 17 Dec 2026 07:44:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CF641F00936;
+	Thu, 17 Dec 2026 07:44:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797493464;
+	bh=5WRrdNMv4d3DgqDDyr2aavc6Jzjyh+2zTDfK7RX5Rtg=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=J7hNAvCjMOTfYvfrsZOpYOOAU026p4DoIDbXeTte0+qu1Kztug6eTxvkG/h8t8zef
+	 2QhNR3TqS562LJoRnxbNvyan5+ejFH3U3WUUG26uhI59zP6xOLdJ8ZVp7/ztZKDyYW
+	 yyJw0JfYyMARWu/QLanpkAC76JUN1rtyOIc/9fLtaNRc3Vawk9HogOyPSdy9beWpNJ
+	 QwFvLNERNMkacBK380tLRaGfNIBB130Au56V+1uv4iUWntaKt8p4LpaP7QFhqzpheV
+	 OqBZiwsnBEFuUzF6VxF9dVbrMaQSmEAH2j/0TuIqrETo1gAKdd1+oVQU1oFibKpqRI
+	 Kcm3KfuLKWmSA==
+Content-Type: multipart/mixed; boundary="===============2554955128313523933=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 20/28] mm/shmem: don't read zeros for a hole filled by
- a racing write
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, 
- Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, 
- Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, 
- Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
- Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
- Naman Jain <namjain@linux.microsoft.com>, 
- Michael Kelley <mhklinux@outlook.com>, 
- Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>, 
- Gerd Hoffmann <kraxel@redhat.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
- Anshuman Khandual <anshuman.khandual@arm.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
- Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>, 
- Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>, 
- Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
- Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, 
- linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- Chris Mason <mason@kernel.org>
-In-Reply-To: <20261216-fixes_core_4-v1-20-294d43c772ab@kernel.org>
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-20-294d43c772ab@kernel.org>
-Date: Thu, 17 Dec 2026 02:43:55 -0500
-Message-Id: <179749343573.2329398.12160304307245022865.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Message-Id: <86d32937f56bb94a32c132f54c9158dbe0b449c644cf4e2b12e4799586542992@mail.kernel.org>
+In-Reply-To: <5b2a777c529037f08214f136e2ceb1dcc2193a09.1797488932.git.zhuhui@kylinos.cn>
+References: <5b2a777c529037f08214f136e2ceb1dcc2193a09.1797488932.git.zhuhui@kylinos.cn>
+Subject: Re: [RFC PATCH bpf-next v3 6/6] selftests/bpf: Add bpf_memcg_ops protection test
+From: bot+bpf-ci@kernel.org
+To: hui.zhu@linux.dev, ast@kernel.org, daniel@iogearbox.net,
+	john.fastabend@gmail.com, andrii@kernel.org, martin.lau@linux.dev,
+	eddyz87@gmail.com, memxor@gmail.com, song@kernel.org,
+	yonghong.song@linux.dev, jolsa@kernel.org, hannes@cmpxchg.org,
+	mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev,
+	muchun.song@linux.dev, jp.kobryn@linux.dev,
+	akpm@linux-foundation.org, shuah@kernel.org, davem@davemloft.net,
+	kuba@kernel.org, hawk@kernel.org, sdf@fomichev.me,
+	kpsingh@kernel.org, chen.dylane@linux.dev, yatsenko@meta.com,
+	leon.hwang@linux.dev, a.s.protopopov@gmail.com, ameryhung@gmail.com,
+	tklauser@distanz.ch, eyal.birger@gmail.com, rongtao@cestc.cn,
+	haoluo@google.com, peterz@infradead.org, ojeda@kernel.org,
+	nathan@kernel.org, kees@kernel.org, tj@kernel.org,
+	jeffxu@chromium.org, mkoutny@suse.com, kernel@jfarr.cc,
+	brauner@kernel.org, rdunlap@infradead.org, brgerst@gmail.com,
+	masahiroy@kernel.org, willemb@google.com, kerneljasonxing@gmail.com,
+	paul.chaignon@gmail.com, lance.yang@linux.dev,
+	jiayuan.chen@linux.dev, emil@etsalap.kvack.org, atis.com@kvack.org,
+	ihor.solodrai@linux.dev, baohua@kernel.org, geliang@kernel.org,
+	linux-kernel@vger.kernel.org, bpf@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-mm@kvack.org, netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Cc: zhuhui@kylinos.cn,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Thu, 17 Dec 2026 07:44:18 +0000 (UTC)
+X-Stat-Signature: iagj6h3k84qix9k51616cqie5qbz8379
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 53BE140006
-X-Stat-Signature: abd6jnaecixdwhgsigqm8qenrbqqzc44
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797493438-235884
-X-HE-Meta: U2FsdGVkX1/SlR7o9OKZKHL+HgHzc61PRJnejSfiK0SH/d7AszGFRoUZan1e+wlzXRi57oPzdoYZFboqTK8kc8DbpcI/eje/JM2lVyU429lsvazeNMHqd80KfIa3zh//A2eDTRhOtdoYDlHZYDIEngD9o7A4b1YJS1PIKOBMjw9OH042uUKqjKlLKCQwddN8yNX7SOJ3w6oqMpgzNsqnSLeRX1bizAsUjjETkWVdiKdvmCNcJ/E1u31CAEpwxbFjmUyoC9hsE1DpZSyaFrt2b7tUapqXknBthwWxq/03Afi6zjCeIIOIDyKiPTPiN58cS1dbpRQKbKx3Y018299oGImWgyaZbb2gMcvW+5DqzwpwacenEnnEq8ZmqcjSMnXow0AVd22Vc7FSTIi5WBur/jvHlXLaW05poOP3c9X+xRSwQl6f0KB3a2pqESdQ1GV+T9JUvS5j92AtOqR2RON8y46lDxR4ngcLjtX3lvQH7GRyLXJWFQUE7j7fxCW0kYdmDFWhz0vuUgsdx2DciCrr3e1BEBu5WWpngDJmN3c6ak275FceCX7nSPCzhx9evs1p5YAooZB0BDrz5c8wAOQjW9lpvzzhxMEXfORes+e3UjPz1SufAdrkqA4UBNpFs4yvcPnbo9F9xJLAjSyqtHOgiaX+7PDIcBDVUmV5agn922+9pK6qvryyGSuJfCZmVUAZ76fEjYhfK/4N53aVrSpawRRo6BevO3yE/g70ZpuHHzdWTLXpWFmTm99R8q++KuNGVRtgazmMi4S7K2buWgO8jOPiwxJhRJGAp6Nj5gn5uL86CHNCu0FNUMZdkozWGcnJbJrutjs499J4GzOSe8psXjalnTECQD0J8U8tUbiRYG01vs/uoebuIh3M94El6aM1ME1YNbHdTVUp1MGF5+gVQy2fbY548nuHtYCxpdDH9T1cBboWfDPIIE6aDs4ahBR92tM8wjG9kg115QR23BK
- kk4KhTQg
- nv2TUzi5Ds2236UxhRhW/FBj9Li1QgTGlXlx/bwVrdBZPQ2YAOtBKRkb3UHgaJZS8mH/lxPOLnBrD2W8az2Zv6rZn0ZS3PnGb2s1K6DnfuPLuqeE+3YXk5+FKjmdh2z2oywZSDsJN0l8qIGYVPXeGhYL9+ltNWDznpXwbbekg5Td97My2UTLLJXQaBiMPFpaZfqNvNpBVWGt3ZFOC9BfWiWNsPyukpT1CGadrUU+fhmVHrKFY0w4p2bKgA5AM2YJJpRyEk/UFPx6v1j6PH98vpMpm9cMDBSTZkTzBbMMvmYZUYACugKx7ncJgU7mzKUJeDup23KHt00sYN1GHE+CsqgPESV7tBjXyMFOJoFxyz8br8P9gmQUA3Fx+YCE72RTmRqGb8lFBL7gJ11Z4V0aHSZxcs7sPk+9yjovMgSv/XrlfMVBzIR3wXl2nKGZGyVKgZsGyPkoAPOR63MPZM3/opcyhs7JRq5jehHsuJmxYijknGf/3LhmAu4ksanXOJLmZ8qdcGEin4ZryZlQFADsYvOQghyVH6FNGCOBrwtdnobZJY9lWtPwgWdMOxbcZx9NbprTqWZSXviFRvh9JDAARXaWhcw==
+X-Rspamd-Queue-Id: 13562100010
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797493464-471018
+X-HE-Meta: U2FsdGVkX1/ST+Z72+Aeoyty5qmjmdQv77pMr130UNEuIXrRtAohPeA3NEH8ZrXf2PGrs+3NjYlbVVooaX1OI12OsGFq2lbVcbilzuGioA5IF4ZRjkvEYOGdgDHLF8sjzHFihGVZDSyrcq0+BV+ZOiJfTcLS1Vy9UuUOSJ8SUatomaX3l9Cp/cj3e/DQDw8gVclo+0eV2kY6Zz5Dqd5Wn5CNDIT6tQQvVRnfKIr7lndvVtaUzaR7numT5aLwp91301scg4CsfGJ9yUMZLgI0kj1HwRX9y5PtRpl0ZEQRDwwQlOVpSWh3EsA7qDCbRagPoeAZwck6l76w2QJp2njSwr06igAdTkrAGalv6K0HIv+e5iV4vMTgjfL+pDBbmzlbvo/k+hnTTaXrZ6zyH4BXnupZ11No16oRjB/PGrrMMZ+h/5n7r+f77FF/bre/ajF6pa4VFseq4acIfbeptGkA3gew5sIk7d3SOAa7ZSZmiyO8Ql31xMwepXxwDqTP4oBYz3+p1Tqhrg0YSb3Nagro7HlHTRT6kbo3yNGUND0PZHZ79ioYznrZC29A8ODZkMu1C0NsP9mdD2CyHvCPnqtK83x3XKDWVUQGMu+/BEOkRIgfTPKL4tAM4/UjeniZYdmmm47tVgGb+O9vUtsQ/D5kp9XV1/y9noNco2buSUQ9BqXibKs8ZpjMxmkdyQYn3YQjEsiV3yai/AdPMlIyEhvcI7AaWlJtn5gpP6cKa5iQVdoNKRlBWnkGVroXnDYhuTynMxbERORDwASU+0NtiBE7yElNzEVLgTequY6R/xOsAEJlIvshYpoQlRu+2JqYt+5Tko+D6v5/k7lHd1BJOEWyxNAfjtGIay2XQ91sK2pZyh8lP7Im+jbNd7rVYQzzHIlDhxfTxR9Mycl9umzTrV79752KRdRLHOBir+Jmsz7UqJCK+eUjMROa/S2ZIHDCtGTvKpu5+erqXlFOHEYbize
+ z+HDJCrm
+ GMCxSyTOHDq4Mpbj5LNEwjBatozkC/Ee1dvRbnGg5p0jfUE3tedbd0ptSje3Mj4h07SXcFaewW12mVwyYafegpjdSNZBK1h3fbg+RQEkglwuHFWVf1les4KOSJf/yYL3zf3oxRVKRWuIAGQSPB0wL+C9vg9q28N+mIhVPGaVI/vYyeKwIoYXX/fh9UOTViZYXQW3SRkpcIwABsoJpgSzSN1toZM+AbDUmekk8R9tTcS2u84+MM02j6Yq8oqeQ6z+jiJ2pvNrm4PgsTkJqvigMqYwlp/H5oSfe+c4cbtFwB8o0ovw6CJORDE0bRZTU/tCAEia+sO3wkdqhZs+Hkidehlunmol28hFuyY0rfirc2FSKU/bgiB/kraSNHG6VH7rkdQ9d8zx5vlB8J9mPOkMAjLH4HhrkN9PJhuwPTUp6FPCRj+Iecu7UuHhimcqiNQm2RwdBvKxeNb5CD2DSRYl3lynHW2mx2Vcra5PluWOv0CvXNLvw+KTLu4TjX9ZxxiqXCSeRucZRH3b7cXOsObUHTEFiiPWSEOWFM+EQ+0hNYc+IJoK/TjuC/9K3IMY4VKUUfPJB4PteHpyYA7ZoZPQJAF1pVAxhjGug2qy5meLrjCk4qWFNvXQDAYKYn3ovS9SChQo89wk6mCCsrspAu8X664/j38Lerogtzo71kXwig+8ixySdgC1xIZalGI09OBDMKEjZS3Oa++z9Pq9Cx+E3KjZYekRK0w929wTsRpCdMliLpWc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -162,146 +112,75 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-16 21:03 +0100, David Hildenbrand (Arm) wrote:
-> When shmem_file_read_iter() finds a hole, it zero-fills the buffer up to
-> i_size. It runs without i_rwsem; therefore, it re-reads i_size after
-> looking up the folio. If the file was truncated concurrently, it will
-> not return zeros beyond EOF.
-> 
-> However, a concurrent write can fill the hole and grow the file after
-> the folio lookup. Consequently, we return zeros up to the new i_size,
-> within the hole's page, instead of the data that was just written,
-> although these bytes were never zero: they were either beyond EOF or
-> contained the new data.
-> 
-> For example, if a file was grown using ftruncate(), a reader racing
-> with a write that crosses the old end of the file can end up with zeros
-> instead of the written data.
-> 
-> Let's fix it by limiting the zeros for a hole to the i_size we read
-> before the lookup, using shmem_reread_isize() like splice does.
-> 
-> This has low urgency, as it requires racing with a write that both
-> fills a hole and grows the file. No need to CC stable.
-> 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
->  mm/shmem.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
+--===============2554955128313523933==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-to make it easy - auto-generated by my testing harness
+> selftests/bpf: Add bpf_memcg_ops protection test
 
-the comments are slop but the code is straight forward.
-It just deconstructs shmem_reread_isize() into the two relevant spots
+TL;DR: Test issue: comments and commit message say memory.events "low" counts
+skips of a protected cgroup, but it counts reclaim breaking into protection.
+The check may pass only by accident, and could be fragile.
 
-this passes all the reproducers (patch 19, patch 20, and the race i
-mentioned in my last email)
+> diff --git a/tools/testing/selftests/bpf/prog_tests/memcg_ops_protection.c b/tools/testing/selftests/bpf/prog_tests/memcg_ops_protection.c
+> new file mode 100644
+> --- /dev/null
+> +++ b/tools/testing/selftests/bpf/prog_tests/memcg_ops_protection.c
 
--- >8 --
+[ ... ]
 
-diff --git a/mm/shmem.c b/mm/shmem.c
-index 8b0bd5ae8804..f6c1c18f5bdb 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -3728,18 +3728,6 @@ shmem_write_end(const struct kiocb *iocb, struct address_space *mapping,
- 	return copied;
- }
- 
--static loff_t shmem_reread_isize(struct inode *inode, struct folio *folio,
--		loff_t isize)
--{
--	if (folio)
--		return i_size_read(inode);
--	/*
--	 * Without a folio, a write might have filled the hole and grown the
--	 * file since the lookup: don't return zeros beyond the old i_size.
--	 */
--	return min(isize, i_size_read(inode));
--}
--
- static ssize_t shmem_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
- {
- 	struct file *file = iocb->ki_filp;
-@@ -3769,6 +3757,15 @@ static ssize_t shmem_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 			break;
- 		}
- 		if (folio) {
-+			/*
-+			 * Re-evaluate i_size after shmem_get_folio(), since
-+			 * reads (unlike writes) are called without i_rwsem
-+			 * protection against truncate. Do this while folio is
-+			 * still locked so a concurrent truncate + extending
-+			 * write cannot detach this folio and grow i_size past
-+			 * its valid data.
-+			 */
-+			i_size = i_size_read(inode);
- 			folio_unlock(folio);
- 
- 			page = folio_file_page(folio, index);
-@@ -3781,13 +3778,15 @@ static ssize_t shmem_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 			if (folio_test_large(folio) &&
- 			    folio_test_has_hwpoisoned(folio))
- 				fallback_page_copy = true;
-+		} else {
-+			/*
-+			 * Without a folio, a write might have filled the hole
-+			 * and grown the file since the lookup: don't return
-+			 * zeros beyond the old i_size.
-+			 */
-+			i_size = min(i_size, i_size_read(inode));
- 		}
- 
--		/*
--		 * We must evaluate after, since reads (unlike writes)
--		 * are called without i_rwsem protection against truncate
--		 */
--		i_size = shmem_reread_isize(inode, folio, i_size);
- 		if (unlikely(iocb->ki_pos >= i_size)) {
- 			if (folio)
- 				folio_put(folio);
-@@ -3955,6 +3954,13 @@ static ssize_t shmem_file_splice_read(struct file *in, loff_t *ppos,
- 			break;
- 		}
- 		if (folio) {
-+			/*
-+			 * i_size must be checked after we know the folio is
-+			 * Uptodate, and while it is still locked so a
-+			 * concurrent truncate + extending write cannot detach
-+			 * this folio and grow i_size past its valid data.
-+			 */
-+			isize = i_size_read(inode);
- 			folio_unlock(folio);
- 
- 			page = folio_file_page(folio, index);
-@@ -3966,17 +3972,15 @@ static ssize_t shmem_file_splice_read(struct file *in, loff_t *ppos,
- 			if (folio_test_large(folio) &&
- 			    folio_test_has_hwpoisoned(folio))
- 				fallback_page_splice = true;
-+		} else {
-+			/*
-+			 * Without a folio, a write might have filled the hole
-+			 * and grown the file since the lookup: don't return
-+			 * zeros beyond the old i_size.
-+			 */
-+			isize = min(isize, i_size_read(inode));
- 		}
- 
--		/*
--		 * i_size must be checked after we know the pages are Uptodate.
--		 *
--		 * Checking i_size after the check allows us to calculate
--		 * the correct value for "nr", which means the zero-filled
--		 * part of the page is not copied back to userspace (unless
--		 * another truncate extends the file - this is desired though).
--		 */
--		isize = shmem_reread_isize(inode, folio, isize);
- 		if (unlikely(*ppos >= isize))
- 			break;
- 		/*
+> +	/*
+> +	 * Phase 2 - the same request, but now M affords all of it: elow(C)
+> +	 * reaches usage, reclaim skips C as protected, and the skip shows
+> +	 * up in C's memory.events.  Together with phase 1 this pins the
+> +	 * request to the arbitration: same ask, different budget,
+> +	 * different outcome.
+> +	 */
 
--- 
-Gregory Price (Meta) <gourry@gourry.net>
+This isn't a bug, but does memory.events "low" count skips of a protected
+cgroup?  The comment here, the header comment ("C's memory.events "low"
+counts the passes that skipped C as protected") and the commit message
+("granted in full (reclaim skips the victim)") all describe it that way.
+
+In shrink_node_memcgs() the skip path records no event:
+
+    } else if (mem_cgroup_below_low(target_memcg, memcg)) {
+        if (!sc->memcg_low_reclaim) {
+            sc->memcg_low_skipped = 1;
+            continue;
+        }
+        memcg_memory_event(memcg, MEMCG_LOW);
+    }
+
+MEMCG_LOW is counted only after do_try_to_free_pages() finds nothing was
+reclaimed, sees memcg_low_skipped, and retries with memcg_low_reclaim = 1.
+Documentation/admin-guide/cgroup-v2.rst describes the counter as the number
+of times the cgroup is reclaimed even though its usage is under the low
+boundary.
+
+The ASSERT_GT(low_after, low_before, "granted_events") check below passes
+only because P's subtree holds no unprotected reclaimable memory, so the
+first round reclaims nothing and the memcg_low_reclaim fallback always
+runs.  If another child or page cache in M ever gave the first round
+something to reclaim, C would still be skipped but the counter would not
+move.
+
+Could the comments and commit message say that the counter records reclaim
+breaking into C's protection after the protected round was skipped?
+
+[ ... ]
+
+> +	low_after = events_low(VICTIM_PATH);
+> +	ASSERT_GT(low_after, low_before, "granted_events");
+
+[ ... ]
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49999737771
+--===============2554955128313523933==--
 
