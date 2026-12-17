@@ -1,70 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CFEF0606A32C
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 07:39:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E2AD8606A32D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 07:39:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ekt2FRYi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R0TWM4rr
 Received: by kanga.kvack.org (Postfix)
-	id 14A3A6B05C0; Thu, 17 Dec 2026 02:39:20 -0500 (EST)
+	id 73D406B05C1; Thu, 17 Dec 2026 02:39:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0FB276B05C1; Thu, 17 Dec 2026 02:39:20 -0500 (EST)
+	id 6ED7C6B05C2; Thu, 17 Dec 2026 02:39:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F2B326B05C2; Thu, 17 Dec 2026 02:39:19 -0500 (EST)
+	id 5B4C06B05C4; Thu, 17 Dec 2026 02:39:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id C9AFE6B05C0
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:39:19 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 59BA6C01EE
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:39:19 +0000 (UTC)
-X-FDA: 85552674438.22.842541B
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 3694D6B05C1
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:39:23 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 54C738022B
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:39:22 +0000 (UTC)
+X-FDA: 85552674564.24.19071FC
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf03.hostedemail.com (Postfix) with ESMTP id AA20920019
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:39:17 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ekt2FRYi;
-	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf24.hostedemail.com (Postfix) with ESMTP id 9A693180016
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:39:20 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=R0TWM4rr;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797493157;
-	b=hLsJHZDMybgaxri7pKDOVNS46K6XPKanHhjXoMQo7KK0ao+Lcewy2TbP4Y3jLAevmnqWAb
-	/eUgmKck/Dc7jQbdtiraRjh7LqcLDj0+V5EpvY75ARfHuD5lByEyuFoQt24WzOuuVO8GiV
-	0UwA/hBc+aeAwfjvrv8D1bFa0ic9aHE=
+	t=1797493160;
+	b=U2PJrsApV/qODvr1I297CgTJMuexAyLjnzoWch2l5lVlx22oujfEtvc48FtFeUzXt1mKnn
+	Yg9m04+XqC+sXOv+fBYo3oTr5mjfZlCmbAXuDeT1cDfHS7XKW8V6nqcZp1ThJC1xgTrIXz
+	Z5kFiG/ytKBSrmYOtjeYiGHO+riEMyQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797493157;
+	s=arc-20220608; t=1797493160;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=E7n35/fXaAtsVlJq69L2fe/aED2OVol8yutqnMahNbA=;
-	b=xckfJDfR1HaMoCaPHpagk6OVBRZwgxd0+VMmhXbOvo7RwEacU8+zQoBckokvzbrugmSHoL
-	bVVakR/fzKE7rsuNHu9RWKigM//oZ3Cpfi7m/ZTfapcd7a4LJT++eUMh2JKZAAhPlR6eNx
-	3NmewZFInt21nPvkPVSvyjqUSRjhjXM=
+	bh=JCxhyxCHhBHRdDcriR/F6Fd+nj9VyRBAaWd8qQUydYo=;
+	b=qIFUOAKn0xz96vJmLO99ILN3JFO/nMlSAq2QXNylpgL2yipqmrMQmSl9lW7iWSeGa1HK6m
+	aBI4tnVr1BX5GuifxF0cfOcEMtqm35pdbNCVOzt9r+efi7Qmk/hbCGLHU+BZcjoT0xzwL1
+	LeGXKJISZqh9scyMJswBV+ZsdPzR1CM=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ekt2FRYi;
-	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=R0TWM4rr;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E8A83416DB;
-	Thu, 17 Dec 2026 07:39:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A22A1F00936;
-	Thu, 17 Dec 2026 07:39:14 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E4797401A2;
+	Thu, 17 Dec 2026 07:39:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C4E61F01564;
+	Thu, 17 Dec 2026 07:39:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493156;
-	bh=E7n35/fXaAtsVlJq69L2fe/aED2OVol8yutqnMahNbA=;
+	s=k20260515; t=1797493159;
+	bh=JCxhyxCHhBHRdDcriR/F6Fd+nj9VyRBAaWd8qQUydYo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ekt2FRYiO/8TJpri4JqJ1XttUXrgz+CV8BqKfqhe3vP6Xae2/+4mOsT5NQBdT01F1
-	 Rx9IP1OeyBVmCXTpncr5l+DYvF8sO949W2rAooeEhCnNjmxOrubnQBAFWGQm+ikFSX
-	 rEzcPno3OJxpqHLJdkAv2p1eba6Q+ysX0EXoFIOfKexc6CX9iiaw5/bcK9eGldZVZq
-	 YQ8e3gG++ZvWKOcV08g9DzdWie7XyGwoqAgUpU65RHHIvtK06zGV8ELNZ0L8Yskjgk
-	 y6zzSGiftEL/PJcxifbwfIQRYBYSkk8fYYuU1yGOM0KYVCnv87CIv3cAcGiTH9cKdY
-	 JLHzySAj8LR1w==
-Message-ID: <sashiko-outbox-274715@kernel.org>
+	b=R0TWM4rrTmo7WJGLeqGefMhOGbmAxg8mBjBzj0HcQz7gipRyiRip8FJpv8eZcsRNe
+	 +nTT4Z8kHKs9hljAhvVDVFvFJ15D5DcmqMMcqfwjGCpVqok5PLRyCtkbvqMvnkAFLz
+	 WFyaAaOmBNbSd0D8fM2+cpeHPFSifqOASdKR9UXlwv/h8Js2wD70piAaJT9cbmmGNn
+	 cel0ezv4q/g8P2pi/cTLlOhLxoq0munyIkDZ90wPOMasqmwDEDGrNafxMtzo9GOY1c
+	 41J35UwuF9kgBAwUJxc36lnPiVpVFM8E9an3nqKex2QESF6WRxnB8nr+9U1hRLxPgW
+	 Y5ajcEwKC2UDA==
+Message-ID: <sashiko-outbox-274716@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 23/28] mm/memory_hotplug: abort offlining when the
- system goes down
+Subject: Re: [PATCH 24/28] mm/memory: compute vmf.pmd after checking the PUD
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?RGF2aWQgSGlsZGVuYnJhbmQgKEFybSk=?= <david@kernel.org>, "Zi Yan" <ziy@nvidia.com>, "Matthew
  Brost" <matthew.brost@intel.com>, "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Byungchul
@@ -94,26 +93,26 @@ To: =?utf-8?b?RGF2aWQgSGlsZGVuYnJhbmQgKEFybSk=?= <david@kernel.org>, "Zi Yan" <z
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, "Vivek Kasireddy" <vivek.kasireddy@intel.com>, "Lorenzo
  Stoakes" <ljs@kernel.org>, "Wei Yang" <richard.weiyang@gmail.com>, "Chris
  Mason" <mason@kernel.org>
-In-Reply-To: <20261216-fixes_core_4-v1-23-294d43c772ab@kernel.org>
+In-Reply-To: <20261216-fixes_core_4-v1-24-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-23-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-24-294d43c772ab@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 07:39:14 +0000
-X-Stat-Signature: ijwiwpxkfijgp99tcp4rdej47a7kh9uq
+Date: Thu, 17 Dec 2026 07:39:16 +0000
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: AA20920019
-X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 9A693180016
+X-Stat-Signature: 9fbni1yb1j78yyb78uimxdd1k8n5ubna
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797493157-610512
-X-HE-Meta: U2FsdGVkX1/iTVqU/njJGNTqYX29QSZLuiIoTDOnfJ5pdE08Iqu2banDrv3P3g4fqe1nsqsupsIPFuYyU6fGUosBT6U3M2JDm+oO0L6KzAa5zgbp3VXEJCrEO1ak9BlZ9zhxMhIRh6pgWg0Yri3gdp+ScvVUXStguunHXwk8H9zwqpN9Hup6VzqrDy9bzfwogJ9Pkcyyg5KYpoRf7ErEqFbNQAv4HIJSqoJGNCwuOp9c1Zr4seLLCRQwXKlKS/j5PCwSYPNj/1uYpmzyeNuVoPXFjBj2C+yoT2TKiS9DCF+TW1cjWZiMB3BIoE/+his9qRVt9UJMcw/TECwM0Sh3+S0LgriE41dqF63yfOPNJ3hlw8G0mH0pLInYbNMa7FO9iitPfP1Iwo6baqKn4afeF3cVjbUdq0ekKpbr4u62pMKmhfcAzO7IXHLO5E3j1UWPn3p2WROoSClSR/DYMjrTtDOlWJlu+PYBqJCV7miDZllvY9s1Gn/CTbc+4sI9YRvkmwoZPO5GsQ91VxCBye5B4TEdUuSWYZbBltS/qLzYpDln7AJcdwFgHJdYBPo/vqeaMyyBjo7xOXfUrPpSPdgbBGuOWc9HuDqukm60lguK1CjK92uy9zeqrsqy1jdmm9eWnn+UthMjMNg61QfvdlACJeYACKny97E8kZAL+u3K5DNs4BdI7jJdxZ9zEm+egP5U/TriLBRPlZnHHSl29Az+qxwlNKMw3H0Q9ZSdzIOs4CIijHICpKGvx+WzNjbSeUGQDzvODS6kcsMKFKZIYF90c9se12EF2Ii0U9gEKfK9Akb6OiQFC4tdwPWYOvId4pIqXLzPGckujvHYZjIl+dcPvGRgY0PgkwchLEtrrUlfY48fXrwzYnC6ahCivy3xIlZKMe/lOR6Q6DXJBqB2SxC1cQ6LQxoYuj+MX+5gLIJz+eZ0U4FZfnKoqjfgo/pvGmgkcBEkoAOAea6Kj77BldF
- lI6MU4mj
- SAWhf1oxvRQufKf927ZU0mSOTWvbWteNQXj4FOGz9RkKmPbZ8kUFkfudTGX7KL8KFqfWqdOscpAyc8yciEjkzzCvKOR5Z4SyBIZwpo5H8iE+EWAh4M1uXeo5Bab2YJYkDSK9c5TLRR5DpyrNkggF09WJqO2MKprUSa0U2P7vOBtOCJS6RSj9DC1QzB0skB2rTnwlcI6uuzRWWTGxm3wPJLWEdlRwZeFYkB8IsNgU1S09rNWxYF5f1Z6q1vf8jclXqfjUaWdMqkZtBhEiE1YIjJY3T5hOiuopSmGUH14AG9SejlWG1NqpQGKh/7KbzXpjvR6szYUkaTRlqHIF5LPsALRAAfi4/tHEMNCKjyQPQztSY/9M3KegZtvDEJB24TWygJWzofIzFt7IgUjF53HJp7IeePLlyxVXDNAXJf/xLOSu8cLLNDc2N2/9KJ7BVHDesEgiXcNeHUwdoOZv8gGTPq/5NPLuMJ6zHhwjw8vWAGMijatxv2YQIVEb6tc3/CQwdS4zZtt6OmkyDmtZO4QmDPw8lBeSSmiE/EqZWll7VxEB/M7IBLkK4p18qKcZ9V5VwH94f5VWtRDBnsZj67iKC7k6VPowc5nevCtoc+QIY/KWDiUd1yWxyvxZG4G/3dDBvBgGeIHl5eaIvQJjQOhvg5QzcoHAmUn+i+lkA+3FILZXCroO8p8sUmEgRq2BRmz+TxaZL4vyqPuLOiw1exXdTpKKKBHc8r4uekTVpjHZ9l5+lsqXfAN/nKaZJZovRyCBVxmJw7PtSsxSbHbjG5c5jbvrQ+BJMeFy813WwjhHQ5FhAqStcrG3w3bmg8C8G/RxO5te1lT19//oL04tL2S6okCNSWTGtv8UXT/tqKMbpDxRF+01L0tKdI8fAei3weRCezQiJld+PVd4UxHwJK9webG0FNLTOlNkya1/Vc/4kRepABZO2Z/PuVm15FQ==
+X-HE-Tag: 1797493160-95741
+X-HE-Meta: U2FsdGVkX1++driNjJgX+I7R8WHxtmIdrLofrumAXk0U4sDvPjYgYatLe7rMwN0JFtFfs4NEldPIBRQfFVvAl8mICA9IkJQ5M4bF/LmvePvByfQgM4ui9y40zPYEaA0NWmPoRm5sm3fpRT6rbNjnRaaB/MT8WgYkFt/7eFpKT4rPH9JkCdSu97XUADB0ePXjncLhPESHl12SXMFTTGEgm4aP71TAyPoC0WQ3HROk15O+RhasQEsWE9M0Yg38lvXnUeenGuIMxIpjmtGhSsERGhCel4gG7/CtKe2jtiVpZmTNKzC/rKV6rVv6G3HKnFoJXL+6IvKmQMSyNQn3zpJ4Lamo3ucjp3gyGZ0g51qlVFFk5l+c1rKfphp+KoGLJ1u+NeIohapoWHzXg+XSUZ4qna7DL0jJ6lWbo1CYcwG7NT0QBZk1F2NeYJ6/26krdycFaLKgsPmBzNEdBhrqJprj4oMYthcwNLup7slF+gJ+StNHw1QKEQEP5J+wIw1bxljtChjrmzBSmRX4hR5CDrCbRjwmoOGlt2TT0Ju97IoBjAbeJzIzZVTXS1+yvjP6msDi1CBjKzON3rzMiwc8IcQeBx+s6BinOCJCGYsXurMD7c0h+KOlnqiyDyYHQ7Ta/estW6n8FHPEPuqN/lR/Jqs0nSvATQl1gLXtlwSfalqt5Bz8bP6S5oc2Zpp89rng1dbF+hoM3yDO1m61GxF1wCl2KGjh+ljKKWhfjy250ace1FlyGy4fgNAxtgGuh0M7QfnekuYTBO795ahL4x1Y8R9YORPAkIIr/GWVCS9Q1RVNys9uWHYFfMYnkUiF5ZBKa80LY0YB41zVlZgT/kfEhqCjKoAooG2r5xVuW0+B8YZ3PycJctLh+ILz6JMygbvHHnh+Vly3fnCSPd6SB2xv6soczsbXKBK/XtXfNcX1UmK0opoTkOgzzmXcY+6bN/aRkaFr/iIy5aeNOrbECB03/ck
+ kIrNTLsB
+ /V85+jIWJHCCpKtLSjSLoklJWUW7m11revc7a70rQ/y4XAAx2IY92ULrCMUAsQL+ZHy9DZDfxWMXgu6h3T5D5GodBMch5mIKcfFn66FUSEAqfSPedHlBQ0Hm7q1iAiB1+zEiv3QZRHTF8zI0DW9I7JHFZwcmXB8q5Yg996pldk2MhplJfDnAecVS+ulWp+mHQaTuC1DbSnFpC23F27yq1gw6wCwi6TOyW5+582RaXt9/UTd/H1oeT9fOuvunZ7oNBFBrUh37utxQd+df0L5BOSdJd9pFt+Ky0ez5TYnvS+7dbWrg3M5SQcQgCP3ZZKcNt79dFtpayPBsS1n6x0oTTUpjrI424QwpcHY5vlkPxGOVmdpEsHgbDAvYb4ID/sGtGZHLGYhhMUxu1nbMVppugHMoqpqf8WEIYLNBB1UJcgrj4T2Zb2oQF6zg4kYeuw4KNXk++9XqYTEkmlwrUEPLEZbfAdR13S6oF/JEPu7GEyYOYgqd+Qd8H1xQ0frXOa2I6pcElzf7umGzP/AOxMSdteW8Vf/8bzdkFwUghd1t5QuGtExuJ9r3miHwasovQBhWEgw2pZiOtCDs4RDcoqvrU/XmkfJ6Zs45gdDFO4gfv7vY4pj3auAOcYtb3j6HuEXIppB81MeXkUbBdDuLJAORzwPVOL8jFtAVfUpwuzzxWPkRvMWG2S3tW7GfqahjaUakhg/AYfZ2hEyWATtwFK+O4H4u7kmfLTlWu1jnAD6OlIh3sBBYljw2Y1koqnnxf+yZPlihN6qZOJN9MJjMSr2UsdYSq9bHhSiNk0QgtY62S1fk5P80xjCfvwTVHZIOTmpMPCcxKQkP4XpZgrkrawr1H55RVAsOs2D2o8y3c+rPsru8r+nrM1SJUTMx3Nd0zJiszz627
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,54 +123,63 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm: late shutdown check in offline_pages() repeats per-block
-  global drains
+- [Medium] mm: pmd_offset() can reuse stale PUD load in
+  __handle_mm_fault()
 --
 
-commit 9a91a0919512e278a0c798429b823ab906caaf66
+commit 5d7531d1b7d17566129b2c88b0ee7669bca0307a
 Author: Chris Mason <mason@kernel.org>
 
-mm/memory_hotplug: abort offlining when the system goes down
+mm/memory: compute vmf.pmd after checking the PUD
 
-This commit adds a system_state > SYSTEM_RUNNING check inside the
-migration retry loop of offline_pages() so memory offlining aborts with
--EBUSY when the system is shutting down.
+This commit moves the vmf.pmd calculation in __handle_mm_fault() after the
+pud_trans_unstable() check so that vmf.pmd is computed only after confirming
+the PUD entry points to a PMD table.
 
-> diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-> index 2db2df0e70fe0..a1c4cc48e2176 100644
-> --- a/mm/memory_hotplug.c
-> +++ b/mm/memory_hotplug.c
-> @@ -2079,6 +2079,13 @@ int offline_pages(unsigned long start_pfn, unsigne=
-d long nr_pages,
->  				goto failed_removal_isolated;
->  			}
+> diff --git a/mm/memory.c b/mm/memory.c
+> index 94d9ef5135690..917dfcd041132 100644
+> --- a/mm/memory.c
+> +++ b/mm/memory.c
+> @@ -6886,14 +6886,15 @@ static vm_fault_t __handle_mm_fault(struct vm_are=
+a_struct *vma,
+>  		}
+>  	}
 > =20
-> +			/* shutdown may be waiting for device locks. */
-> +			if (system_state > SYSTEM_RUNNING) {
-> +				ret =3D -EBUSY;
-> +				reason =3D "system shutdown";
-> +				goto failed_removal_isolated;
-> +			}
-> +
->  			cond_resched();
+> -	vmf.pmd =3D pmd_alloc(mm, vmf.pud, address);
+> -	if (!vmf.pmd)
+> +	if (!pmd_alloc(mm, vmf.pud, address))
+>  		return VM_FAULT_OOM;
 > =20
->  			ret =3D scan_movable_pages(pfn, end_pfn, &pfn);
+>  	/* Huge pud page fault raced with pmd_alloc? */
+>  	if (pud_trans_unstable(vmf.pud))
+>  		goto retry_pud;
+> =20
+> +	vmf.pmd =3D pmd_offset(vmf.pud, address);
 
 [Severity: Medium]
-Should offline_pages() also check system_state > SYSTEM_RUNNING before
-zone_pcp_disable() and lru_cache_disable()?
+Can the compiler still reuse the stale *vmf.pud load from pmd_alloc() when
+computing pmd_offset(vmf.pud, address)?
 
-Multi-block kernel callers like dlpar_memory_remove_by_count() ignore
--EBUSY and keep calling offline_pages() for every remaining block.
-Because the check only runs inside the migration loop, each block still
-performs global page and LRU drains, pageblock isolation, and notifiers.
+When *vmf.pud holds a huge PUD leaf, pmd_alloc() skips __pmd_alloc() and
+reads *vmf.pud via plain non-volatile loads in pud_none() and pmd_offset().
+If a concurrent MADV_DONTNEED and racing fault replace the leaf with a PMD
+table, pud_trans_unstable() sees the new PMD table and returns 0.
 
-In particular, lru_cache_disable() runs synchronize_rcu_expedited() and
-drains every CPU before offline_pages() immediately aborts and unwinds
-the state, slowing down shutdown on large systems.  Adding an early
-system_state check before disabling per-CPU lists would avoid this work.
+However, on x86_64, powerpc64, and riscv64, pud_trans_unstable() reads
+*vmf.pud via pudp_get() (READ_ONCE()), which is a volatile load without a
+compiler memory barrier.  pmd_offset() then performs another plain
+non-volatile load of *vmf.pud.
+
+Because a volatile load does not prevent reusing an earlier non-volatile
+load, the compiler can reuse the stale PUD leaf value from pmd_alloc().
+That defeats this fix and causes handle_pte_fault() to treat the leaf
+backing memory as a PMD table, leading to an oops or memory corruption.
+
+Computing vmf.pmd from a single pudp_get(vmf.pud) snapshot using
+pmd_offset_lockless(), or adding a barrier() before pmd_offset(), would
+prevent the compiler from reusing the pre-check load.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-fixes_core=
-_4-v1-0-294d43c772ab@kernel.org?part=3D23
+_4-v1-0-294d43c772ab@kernel.org?part=3D24
 
