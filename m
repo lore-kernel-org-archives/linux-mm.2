@@ -1,112 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4BE46606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 13:52:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D949A606A323
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 13:55:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BfCqRwBg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDYHsCge
 Received: by kanga.kvack.org (Postfix)
-	id 72AAE6B05B5; Thu, 17 Dec 2026 08:52:52 -0500 (EST)
+	id 1431B6B05B7; Thu, 17 Dec 2026 08:55:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6DB356B05BF; Thu, 17 Dec 2026 08:52:52 -0500 (EST)
+	id 0EE046B05B8; Thu, 17 Dec 2026 08:55:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5C9F06B05C0; Thu, 17 Dec 2026 08:52:52 -0500 (EST)
+	id 002F56B05BB; Thu, 17 Dec 2026 08:55:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id E86566B05B5
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 08:52:51 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 70421C02CB
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:52:51 +0000 (UTC)
-X-FDA: 85553615742.28.FE442CE
-Received: from mail-ed1-f71.google.com (mail-ed1-f71.google.com [209.85.208.71])
-	by imf12.hostedemail.com (Postfix) with ESMTP id B175640009
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:52:49 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=BfCqRwBg;
-	spf=pass (imf12.hostedemail.com: domain of 3L-kjawkKCPAlSjmfkSZmYggYdW.Ugedafmp-eecnSUc.gjY@flex--tarunsahu.bounces.google.com designates 209.85.208.71 as permitted sender) smtp.mailfrom=3L-kjawkKCPAlSjmfkSZmYggYdW.Ugedafmp-eecnSUc.gjY@flex--tarunsahu.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id CCB1F6B05B7
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 08:55:38 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 6CF484020B
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:55:38 +0000 (UTC)
+X-FDA: 85553622756.25.182BE8B
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf23.hostedemail.com (Postfix) with ESMTP id A066A14000F
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:55:36 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JDYHsCge;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797515569;
-	b=dcc6BgWhy5+wi+VekmJGQNxvrh7ylOQtPyBehelrAVV9lpMAV6FvUxV/1dd2s26m0G/W99
-	/14b5neIkkTO9fnLYywfDVBeSvlLbhV6lqQxbmkcIf98L1K7QEnxqge6SK7colMC1XBfbt
-	U8PB+dVQU0oGd9EYXt42tKu+phDP+Uk=
+	t=1797515736;
+	b=QWSfvTqsix8qsfYtDGAbFsM2kiv69BA/o/Zq6dyRena7dVb1n96i/1F6e4RteRoiXoBGM8
+	IAbq7Ds9CggjWwgAVqGnPtuk+s/AaQiwyuYjIbFeHsxA4W6vKXakOISaRGlWggwjMytw3s
+	LJjN17/vg5JXYRhOYMbB1A3LHp5ygH8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797515569;
+	s=arc-20220608; t=1797515736;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=7k4/ZnoUJO2xDlrmhPZNlGu2o6Q/T03oMYx4HekHjSg=;
-	b=osG5wQvPE+xVE4jJNs//PNQmDaNflUfeqJ5G79VBkQDc/nBLFMseF2OKH8iGJAdeVfvbLK
-	d1JwNHIzAT//cScvrDjrEhCxGKRCOaCOXKg7c3Deg2AJpU4y84zklxOaecD2Zd6srBXjZ+
-	4Ep7jc40DQ5ivNEVSgzu69hmQCgWn4E=
+	bh=2IGLOODRMNvg9ZMNUKK6IQ1OesfNrjd+MmHMGOlQrcY=;
+	b=gDibyR8Tqb9w5jQVjIW+3KQDWmiQWzkB2zzag7MbgggEyNmoz8KNTbFIXtD/lvTiJsakxI
+	pkU7Le8sW54jkfXTZ0htJzF2NH4tGt0DAXpPZsV2IBPY6bmhQVEM5ZYA7qr6tefwOJaXwB
+	vjpK0Xd3ULejKZ8EIguX555y2rPFI1w=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=BfCqRwBg;
-	spf=pass (imf12.hostedemail.com: domain of 3L-kjawkKCPAlSjmfkSZmYggYdW.Ugedafmp-eecnSUc.gjY@flex--tarunsahu.bounces.google.com designates 209.85.208.71 as permitted sender) smtp.mailfrom=3L-kjawkKCPAlSjmfkSZmYggYdW.Ugedafmp-eecnSUc.gjY@flex--tarunsahu.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-ed1-f71.google.com with SMTP id 4fb4d7f45d1cf-6bc4889feefso669354a12.3
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:52:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797515568; x=1798120368; darn=kvack.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7k4/ZnoUJO2xDlrmhPZNlGu2o6Q/T03oMYx4HekHjSg=;
-        b=BfCqRwBgevcx5Q2ugXMrwiKEkw3JWOSQHQzGyru2TvILRs2aqeaRLak+02TwaQXYCr
-         fbvB0ZGpPGObUlt26mi74nV74kbIaLJGbL7JWKfPU8P6wI94Y593F3oDgkmz8ZP1ib4s
-         H35zTQu3F6em3STagobqZ6HjWIn+zRXCH/dIa2TZ0d1lnrrqJTZqmWOAROq02nlhcVrG
-         PY3oqgWYBGHzG2cu4SS9+2o7bzMT512ohBCm49jugsN8fiydCrrp710UrObjBRee8j52
-         wlYnt/q3oqETViZ8Txg+WURvQ/5TfvtNwoWcM6QLL+/Bmzm5ZuMyIIXL+3m7oaAXS8DF
-         ZACg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797515568; x=1798120368;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7k4/ZnoUJO2xDlrmhPZNlGu2o6Q/T03oMYx4HekHjSg=;
-        b=KPrLcdqHJfgl+TDUJo80ID779LrI4adFgjV4q03dhWRhdAVgNfsBA7QT56ktGPvxln
-         sQHtCUGifEHdeXTS7DgzeEOuD95UCOvSczuc+iXvR1pLVYMGGVPpUhYPKy1vpTZAndDl
-         qSA+rHf1TK+V1qyhhYl70gilMRROh7eGpYRt6XaDOCpiQpmERiWLFirxkSzmVNw8AtSE
-         vbMSTuo6IRnQlrURqipwf4BZOmOrlhYJ23OBfjqZljgJQVVQbVrdWKPN+1JZt2aG+r67
-         uF0FqumLhhUqv0f4VVVGriw1xKNONv6eiICfwxXukd+/0ObheLYWD67Yr5AZj3IvrqON
-         gJ2g==
-X-Forwarded-Encrypted: i=1; AL+hErHYOtsplE/o/t8WvHgE4JVhYUlg55TPEQRysoXGHCGhdx6BN4CuoGwyOy5r2AJ4hiuLdWnpMDX1Vw==@kvack.org
-X-Gm-Message-State: AB4q+uG6eYjsN+Vyx1D5UVx3NqydX96MTSbI3Ml+fgIbjclg414L9/Nw
-	8TB0GC0euvTQQsIWvKxHpsyKOTiF8sydGOxWankbO1jbwf/Fx0uEc/W+VgihxA0tk0g6ZdshwUl
-	9Na1f6o71A1HLp7DODw==
-X-Received: from edcqb14-n1.prod.google.com ([2002:a05:6402:c4ce:10b0:6bd:6f34:6fbd])
- (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6402:1d4a:b0:6bd:2ed4:d0fd with SMTP id 4fb4d7f45d1cf-6cb3576c7dcmr1181398a12.26.1797515567284;
- Thu, 17 Dec 2026 05:52:47 -0800 (PST)
-Date: Thu, 17 Dec 2026 13:52:46 +0000
-In-Reply-To: <f92620d2-8349-43e1-a1e5-8f5dd2a04ca4@redhat.com>
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JDYHsCge;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id BDB0B43C29;
+	Thu, 17 Dec 2026 13:55:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 449DA1F00936;
+	Thu, 17 Dec 2026 13:55:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797515735;
+	bh=2IGLOODRMNvg9ZMNUKK6IQ1OesfNrjd+MmHMGOlQrcY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JDYHsCgercmTEf1dyFga0UbiJsME6EzMI/uSOac6h7BY61qJd7WpayR4N41KnztdT
+	 l6e07DwtAnx4BJDG/dwEBbKKswkEWyjhNVGbmtf460cFN7AFTxjw6dl+M/zKDrnhZG
+	 THS4RIFMmxf1I/ZYyJEghrGV6A67vKFKPN4flVmIxGMlBXxM3izumptz/4CmIUCPlj
+	 s0Ub9RqVvPWqDca7/X7vSfb9RXTnaG1RORX2l4B8sCG4D1dKpTDNjMA7dSv1E1B8sa
+	 axlV3yAEuHx5wB2HbVyemckvaTW5Marb9lLQ9PHKUYZZSPJFPsHicgnfeouW4ABw3Z
+	 wlVdAB2/b2KXA==
+Date: Thu, 17 Dec 2026 15:55:29 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Suseendran Bhaskaran <suseendranb@google.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Pasha Tatashin <tatashin@kernel.org>,
+	Mukesh Pilaniya <mpilaniy@redhat.com>, kexec@lists.infradead.org,
+	kernel-team@meta.com
+Subject: Re: [PATCH] memblock: keep KHO preserved memory out of free range
+ walks
+Message-ID: <ayPp0TtJqktNFyEa@kernel.org>
+References: <21a9ce57421b8b8ed1989300da1bfce6cdecd994.1796965745.git.chris@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261210074617.442306-1-tarunsahu@google.com> <f92620d2-8349-43e1-a1e5-8f5dd2a04ca4@redhat.com>
-Message-ID: <9huzjyl8t3o1.fsf@tarunix.c.googlers.com>
-Subject: Re: [PATCH] mm/memfd_luo: avoid invoking OOM killer when migrating
- folios out of CMA
-From: tarunsahu@google.com
-To: Mukesh Pilaniya <mpilaniy@redhat.com>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
-	Pratyush Yadav <pratyush@kernel.org>, Mike Rapoport <rppt@kernel.org>
-Cc: kexec@lists.infradead.org, chris@chrisdown.name, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org
-Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: B175640009
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <21a9ce57421b8b8ed1989300da1bfce6cdecd994.1796965745.git.chris@chrisdown.name>
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: f7yofffaz7gpkwadxstjssr848z9qcri
-X-Spam-Status: No, score=-23.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Stat-Signature: 3yar6js9yu9rgsixdw9ou84g64kiu7db
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1797515569-643834
-X-HE-Meta: U2FsdGVkX18U86BQAlfxtSi+gNBn2giinVOUlNcFqtv9KreyhwwMAIGSxSuZ1epEeKqhYoXI8JCuk3rN2trkYSEuq5Bu5aJDZARD1gJirahhPs3NXbbq91QQLmxPzX+55tNTXmpJ4Y6NV4XyIMe1iFJhceBmWjulwpc+9sh90VXJwrXss5UzIce40Q2n9vUis6bX3qwPLosyJy8k7BY8Aer65qK8eCLestM75t36K2DB0RHrlb1r5hT88SmftcX24jf1OY5hgY3GguMWMQxdpOAUnDJiqj+oeEeBZOJQZeLusm1XHTJ685EU2BEqAK98mqq9gqDmvggE5H1ZWdrVaMJlCwjJZPi/LWSgKsqCfoD8iE07Dfh4FOSKbzpehrnTnQHZJ16DtzlRRXiAENe50gFR4kj2ZOMyvaEQnlFpTBFcbm/UcB8LMiSURDUxrumAuKGjkZdzgc33OO1J7LECdreeA45NKc5x2Nw2R1pH7/KWJCZX+20kp+dags3DqT4hqY8hm+SW2kvI9m9nIFXQpDUs806IrzSAGvELgnHbwv3YDWhzxemX42wzGVwE0yjMxqcouO9uqazF2vJjUpRfWHoFhFhj17g3u3vGojs/++JapAR98Y0ROf3DQLiHMoo2iYd4vHYWKQCyswQ3Ktv/6EapE2V+XJUwxFLLl05rgAIzlKBtjlizoSscVaj7cNVksYyUwEBP4deXf9HTW/7yn6VicARyBG728LpCkOB+HRjDLsY1r1wXGhgn2ct9xy6jhTsw0TNXigqQvSlOYfk2OaoB9K/UNYo+jWQzXuaeYifAwbMq3EG8PUVI3krCt6XO5l9526bh4NyLbHMlRy/eORvjNNDQh3YQ31IHPgeTaL5uRPNhxcv9pB3P3wEBU6O2zL3o42rKUfE9PZBOG4DlrmAYNb6C8N9TaF6k4hew3p8QuqH/XlHjdYot9Vf5N8cwY8etIZYt4HjAp3yYM3U
- gcvmpqdU
- x+9inyD0rnTUw1G5rrt/JJKHdrCDf4ksGFGpZCRJoVzjlhlQqYbVdEyZKlXbb6pDMiAeRsyWcTGHS1oU4sX9FCvXPjG8tyghlxGM+aafpIS734gUNgk8o66LAlwL3rgA+1ACF/W/Bzd52vNRv8nOHa7SD5LKbbbH3S//N72XnHDt65QSyB9SG3yf00StfJoaA1bBrgvfMSTGrbVQ97CKG5vIfCsVAvBm/b+Cpt+s6lTH6F4AHTwnMdWiN3VBHsCmiNMufr8TG9E0+OfnpibgH4G8WZAB8m1FN1AOFIZFl1n4na7e5wqNmhh5nGO7m54eUi1DwaPdOf6Agph7xlxd5GbyQ2kAuBv8nZvCW669gaeXbD2fRXypjsvJ4JuHi65vB5sE9s7Q1yYBbiY/oFZaFxRQgKAd+1mfkSzUl6KycYKulNc+o1zbfCTnmwT64fGhfHTcKXEgLY1W1wOEj8lwANymJ0RdYsXF7aWfXM2ey3ig6Mzg4WYJ+LoEAvuJB1mcGZXtVc8VQHxsZ4ikechv0OtJTA1vY+iFT7RdnQVakmGtGWTAieix5cndQb0W3++0EMd+sJyIi2vBUV/zThPRr4AHrQB/CigfOLr65dxxEm5vwFez3X5lY4ICPINudhU/hGCpJyBXNw7RZdnfPbvhnybmSu3X6xPu9li2cxk0Ld0G0rB4TfT6+9GFn5jdVMx6Pa8kBjzxrgiaVCMctFomMKOAyPg5zfe26HTPCtZv88x6JloqeqLdpNBzJmN4boWxmTyMDHv/F71lve5rCDhhkUdYRIUQshB83FcUsT8KKcDECABAuOka6WhFbc5GSc+oWIuustCFmZpsjhfhh1NrFJlN2hw==
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: A066A14000F
+X-HE-Tag: 1797515736-806285
+X-HE-Meta: U2FsdGVkX1+B7SIdhVQFb11I+ZWqT8Sn+rr7sX42WMVoqNAXRxbtugN8r9w9mpVDGVVhhMgSBFhRT0Wb2kMK2U/THnZ1nZZONp7xc2Xa/Tvom4bPHhC7L17uqp8cFuTE9SUOOSIqVp4ICFfrnA8ZH+nfWsZJXm1ntYp2wXpLGFOgQi9bFzdWy1+uGg7cTHMOCw8yyo/1o/F6BW43bh7gfy8SVGrRFu2WHQmyX20UmZDWxYXlXzkvf9y7NVaw9Xfb8cYqxrlFoK70+XdxcLoVm0G5JkJFspt8XQK+jijh+tahVS//acM0X3M8YEqG1oc8G9/3blPK1uxzlChsLix9Mrb4oN0+IBrOXzzH1U2g30bJW9V4wpkElW154kbl2+y3LQzZqDzKT/oleuTh6tVBOjIbWEzgU6wasZMg/BzyyaNyGC/06qXB/0Kh3V+ldxECom92lDayVVaY7CSb44WJY1ochh5y5SYpkOJx8K5fO09IEOqKDbJLZA9ASVWTXL86NNhZw8mPOuA9DOuCZxDR1M6P4Q9gkcddQ5waFJDdndfZJCoW6TiQSld0GqQtbDPFmAjq65KQ2S4czGN33elXu/oX1Q6SIgvPjI7q6lKVJHGh0WBDGNy92lTps5Dhxyhm6r4v7sVDAZc5CU0vyMATQcPRX/eSE/4Y3m/gCSjNFH72tNJdTV9LYSxXWEZsiqp4PbGIaN5wkxVOvne25q1mNNttuMKxY12T7mMNRodzA0v1qGI6aAqB81jWYs4/3gIGOf5j72b7BxsWsb+/CjlPLjoWhA2+OXsmdvopYP8dgznJhct9SzdCmA7B+kYcYdBtN14T8fp4iIPvssU9A/rXSgQUVo1t7bfU78bERY4hZ6ko0ccSC4ex9jPenW/cVavTwtxPvRpUU9oYxprakfT1H/r1z1n+HY0Nlgon9xh8/AZFeY7EsBvcY2U4Ze4VZEqW8KgpclX0hrLhuQcxgr+
+ d6qRv045
+ jEoF5sOCphFlaVdE5mMKCbxtJ0Dz+EEq+GDxnvXFg1vdb9g9G6sEpIEUp3nhut9Sb+mXUi32IWZHFTN1gESuDXWAjSslbT7tJe+6dD6ImMJSXsD9AQog7uOclmLWhbf+6/qkATzlFG42DP2TOLauogsH6V/q1td8EoT+GDvu+tPUoBM46WcV4lQBBHiwdohiAdZFd4SrJzl4QCQlB5mRwgPzz4LZXdaEdDkZYYjC1AVgdq+3fK3EV6CU3d7xopNBxrpRnKin9+wYNDanaldslXdif6cMn13B/HYe+Jm4fMuSL8vGv0qVHJmVLK3YwfeChVWjpik1yf/LDyo7ENlaH//NQgcV3c8Q73rr20mg3NX3tpmfMFVNK1afw6VZBLt1NCyfg/YVqdzR4MzWPKwD/tA6lXYf0pAq0nWffPxTjjtyLF4hJSzcUor5idO03QuB8KUnuFoX87DKdjhXktsVtu/UL/kiRs+/WoCJb2IChdsKm5lbRPVDelfi25chn4Ehsx9/zjRcC4/5CBDvSyBM6rlfbCg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -115,166 +100,113 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Mukesh Pilaniya <mpilaniy@redhat.com> writes:
+Hi Chris,
 
-> Hi Tarun,
->
-> I read the patch against linux-next; I did not run it.  The flag looks
-> right for the migration target, but the comment and changelog promise a
-> bit more than the patch does.
->
-> On 10/12/26 1:16 pm, Tarun Sahu wrote:
->> memfd_luo_migrate_folio() migrates existing folios out of ZONE_MOVABLE
->> and MIGRATE_CMA (including KHO bootmem) before preservation using
->> GFP_USER | __GFP_NOWARN.
->> 
->> Because neither __GFP_RETRY_MAYFAIL nor __GFP_NORETRY is set, an order-0
->> migration target allocation (including order-0 folios produced after
->> splitting a large folio) can enter __alloc_pages_may_oom() and invoke
->> the global OOM killer when non-CMA ZONE_NORMAL has no reclaimable pages
->> left.
->> 
->> Preservation is a recoverable control-plane operation. If non-CMA memory
->> cannot be freed through direct reclaim and compaction, failing
->> preservation with -ENOMEM allows userspace to handle the failure
->> gracefully instead of killing unrelated tasks.
-> I think that is true for the migration target, not for preservation as
-> a whole.  memfd_luo_get_folio() fills every hole with an order-0
-> shmem_get_folio(..., SGP_CACHE) allocation; under PF_MEMALLOC_PIN it is
-> GFP_HIGHUSER with direct reclaim and no __GFP_RETRY_MAYFAIL, so both
-> OOM paths are still reachable.
->
-> The vmalloc array/realloc and the KHO metadata allocations are
-> GFP_KERNEL and OOM-eligible too.  If OOM picks the caller there,
-> .preserve() never returns and a memfd that another task still has open
-> stays frozen (SHMEM_F_MAPPING_FROZEN).  Could the changelog be narrowed
-> to the migration target, or the other sites covered too?  Skipping holes
-> with SGP_NOALLOC would also remove the biggest source.
+On Fri, Dec 11, 2026 at 12:18:45AM -0500, Chris Down wrote:
+> After a KHO kexec, the memory that the previous kernel preserved isn't
+> reserved in memblock until kho_memory_init(). Until then memblock only
+> allocates MEMBLOCK_KHO_NOPRSRV memory. for_each_free_mem_range() and co
+> are not constrained to that however, so code walking free memory also
+> gets this listed.
+> 
+> This happens for example in cma_declare_contiguous_multi(), which
+> Suseendran found [0]. When the hugetlb_cma area doesn't fit in one
+> range, the fallback can build it on top of preserved memory, and the
+> pages are then handed out as HugeTLB or movable pages. For example with
+> a 2G reservation and test_kho's test ranges:
+> 
+>     hugetlb_cma: reserve 2048 MiB, up to 2048 MiB per node
+>     cma: Reserved 2048 MiB in 2 ranges
+>     hugetlb_cma: reserved 2048 MiB on node 0
+>     [...]
+>     WARNING: kernel/liveupdate/kexec_handover.c:529 at kho_restore_page+0x137/0x150, CPU#0: swapper/0/1
+>     test_kho: KHO restore failed
+> 
+> early_memtest() is another such case, and with memtest= it writes its
+> patterns over the preserved memory before any of it has been restored.
+> 
+> Let's try to fix this more systemically than previous patches by having
+> both iterators only walk what memblock considers allocatable.
+> 
+> Note that calc_nr_kernel_pages() is an exception since it needs the
+> whole list of ranges, otherwise the hash tables will come out too small.
+> 
+> With this applied the reservation above correctly fails (because the
+> fallback no longer finds 2G free), and test_kho restores its data.
 
-Good point. I will narrow the commit message to specifically cover the
-migration target allocation in memfd_luo_migrate_folio() rather than
-preservation as a whole.
+I ranted a lot about related stuff here:
 
-Regarding hole-filling during preservation: rather than changing
-existing sparse-memfd preservation behavior with SGP_NOALLOC, I agree it
-would be better if hole allocations in memfd_luo_get_folio() also fail
-with -ENOMEM instead of invoking the OOM killer when no memory is
-available. Since memfd_luo.c already uses internal shmem helpers
-via mm/internal.h, we could expose shmem_get_folio_gfp() internally
-and pass __GFP_RETRY_MAYFAIL, e.g.:
+https://lore.kernel.org/linux-mm/ayPnKKOKxFps9886@kernel.org/
 
-diff --git a/mm/internal.h b/mm/internal.h
-index ...
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -1463,6 +1463,9 @@ int shmem_add_to_page_cache(struct folio *folio,
- 			    pgoff_t index, void *expected, gfp_t gfp);
- int shmem_inode_acct_blocks(struct inode *inode, long pages);
- bool shmem_recalc_inode(struct inode *inode, long alloced, long swapped);
-+int shmem_get_folio_gfp(struct inode *inode, pgoff_t index, loff_t write_end,
-+			struct folio **foliop, enum sgp_type sgp, gfp_t gfp,
-+			struct vm_fault *vmf, vm_fault_t *fault_type);
+so let's have a link for completeness :)
 
-diff --git a/mm/shmem.c b/mm/shmem.c
-index ...
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -2689,9 +2689,9 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
-  *
-  * vmf and fault_type are only supplied by shmem_fault: otherwise they are NULL.
-  */
--static int shmem_get_folio_gfp(struct inode *inode, pgoff_t index,
--		loff_t write_end, struct folio **foliop, enum sgp_type sgp,
--		gfp_t gfp, struct vm_fault *vmf, vm_fault_t *fault_type)
-+int shmem_get_folio_gfp(struct inode *inode, pgoff_t index, loff_t write_end,
-+			struct folio **foliop, enum sgp_type sgp, gfp_t gfp,
-+			struct vm_fault *vmf, vm_fault_t *fault_type)
+> Link: https://lore.kernel.org/r/20261202001946.1226273-2-suseendranb@google.com [0]
+> Fixes: d59f43b57480 ("memblock: add support for scratch memory")
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+> This is the memblock change that I asked about in [0]. If we go this
+> way then "mm/memtest: don't overwrite KHO preserved memory" [1] isn't
+> needed any more, since memtest= on a KHO boot then tests the KHO bootmem
+> instead of being skipped.
+> 
+> [0]: https://lore.kernel.org/r/axmdfizO_6qL_Hgy@chrisdown.name
+> [1]: https://lore.kernel.org/r/c703bd46244910a2af6dda58277c4bb101204103.1796785170.git.chris@chrisdown.name
+> 
+>  include/linux/memblock.h | 16 ++++++++++++++--
+>  mm/memblock.c            |  9 +++++++++
+>  mm/mm_init.c             |  4 +++-
+>  3 files changed, 26 insertions(+), 3 deletions(-)
+> 
+> diff --git a/include/linux/memblock.h b/include/linux/memblock.h
+> index 40e6e0aa2f8d..d3a5c3779d0f 100644
+> --- a/include/linux/memblock.h
+> +++ b/include/linux/memblock.h
+> @@ -336,10 +336,14 @@ void __next_mem_pfn_range(int *idx, int nid, unsigned long *out_start_pfn,
+>   *
+>   * Walks over free (memory && !reserved) areas of memblock.  Available as
+>   * soon as memblock is initialized.
+> + *
+> + * The walk only covers memory that memblock itself can allocate.
+>   */
+>  #define for_each_free_mem_range(i, nid, flags, p_start, p_end, p_nid)	\
+>  	__for_each_mem_range(i, &memblock.memory, &memblock.reserved,	\
+> -			     nid, flags, p_start, p_end, p_nid)
+> +			     nid,					\
+> +			     (flags) | memblock_free_range_flags(),	\
 
-diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
-index ...
---- a/mm/memfd_luo.c
-+++ b/mm/memfd_luo.c
-@@ -173,11 +173,13 @@ static int memfd_luo_migrate_folio(struct folio *folio)
- static int memfd_luo_get_folio(struct inode *inode, pgoff_t index,
- 			       struct folio **foliop)
- {
-+	gfp_t gfp = mapping_gfp_mask(inode->i_mapping) | __GFP_RETRY_MAYFAIL;
- 	int err, retries = 0;
- 	struct folio *folio;
- 
- 	for (;;) {
--		err = shmem_get_folio(inode, index, 0, &folio, SGP_CACHE);
-+		err = shmem_get_folio_gfp(inode, index, 0, &folio, SGP_CACHE,
-+					  gfp, NULL, NULL);
- 		if (err)
- 			return err;
+I don't like this.
+I really hope we can hide these details inside memblock.c.
 
->
-> FWIW, migrate_longterm_unpinnable_folios() in mm/gup.c uses the same
-> mask, and before that commit memfd_luo went through memfd_pin_folios(),
-> so this was OOM-eligible before the Fixes commit too.
+> +			     p_start, p_end, p_nid)
 
-I will remove the Fixes tag, Agree, It does not make sense.
+...
+  
+> diff --git a/mm/mm_init.c b/mm/mm_init.c
+> index 0744c433cfd2..0609ec6b46a8 100644
+> --- a/mm/mm_init.c
+> +++ b/mm/mm_init.c
+> @@ -1342,7 +1342,9 @@ static void __init calc_nr_kernel_pages(void)
+>  	unsigned long high_zone_low = arch_zone_lowest_possible_pfn[ZONE_HIGHMEM];
+>  #endif
+>  
+> -	for_each_free_mem_range(u, NUMA_NO_NODE, MEMBLOCK_NONE, &start_addr, &end_addr, NULL) {
+> +	__for_each_mem_range(u, &memblock.memory, &memblock.reserved,
+> +			     NUMA_NO_NODE, MEMBLOCK_NONE, &start_addr,
+> +			     &end_addr, NULL) {
 
->> 
->> Add __GFP_RETRY_MAYFAIL to mtc.gfp_mask so the allocator still attempts
->> full direct reclaim, compaction, and retries, but skips the OOM killer
->> and returns -ENOMEM to the caller.
-> -ENOMEM is right, since migrate_pages() failing does return it. But the
-> comment makes reclaim sound more complete than it is;
-> __GFP_RETRY_MAYFAIL just retries while reclaim is making progress.
->
-Okay I will reword it. I am just trying to say
+As I said in another thread, I'm not sure calc_nr_kernel_pages() should
+rely on for_each_free_mem_range() at all.
 
-"__GFP_RETRY_MAYFAIL retries direct reclaim and compaction while
-progress is made, then fails with -ENOMEM when MAX retries are done with
-no progress instead of invoking the OOM killer."
-
-So will also add it in inline msg.
-
->> 
->> Fixes: db8da4fd667e ("mm/memfd_luo: don't use memfd_pin_folios()")
->> Signed-off-by: Tarun Sahu <tarunsahu@google.com>
->> ---
->>  mm/memfd_luo.c | 8 ++++++--
->>  1 file changed, 6 insertions(+), 2 deletions(-)
->> 
->> diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
->> index b8b995f65e8c..91aa938299b8 100644
->> --- a/mm/memfd_luo.c
->> +++ b/mm/memfd_luo.c
->> @@ -138,8 +138,12 @@ static int memfd_luo_migrate_folio(struct folio *folio)
->>  {
->>  	struct migration_target_control mtc = {
->>  		.nid = NUMA_NO_NODE,
->> -		/* Not movable, so the target is neither in ZONE_MOVABLE nor CMA. */
->> -		.gfp_mask = GFP_USER | __GFP_NOWARN,
->> +		/*
->> +		 * Not movable, so the target is neither in ZONE_MOVABLE nor
->> +		 * CMA. Exhaust reclaim and compaction, but fail with -ENOMEM
->> +		 * instead of invoking the OOM killer.
->> +		 */
->> +		.gfp_mask = GFP_USER | __GFP_NOWARN | __GFP_RETRY_MAYFAIL,
-> For an order-0 source this holds.  For a large one,
-> alloc_migration_target() swaps in GFP_TRANSHUGE, which carries
-> __GFP_MOVABLE; the target stays out of ZONE_MOVABLE/CMA only because the
-> memalloc_pin_save() scope in memfd_luo_preserve_folios() strips it.
-> Could the comment say so?  The OOM part still holds
-> (__GFP_RETRY_MAYFAIL is not in __GFP_RECLAIM), and moving the pin scope
-> here would be worse: the hole allocations before it need the same scope.
-
-Good catch. I will update the comment to note that for large folios
-alloc_migration_target() ORs in GFP_TRANSHUGE (which includes
-__GFP_MOVABLE), and the caller's memalloc_pin_save() scope is what keeps
-the target out of ZONE_MOVABLE and CMA.
-
-~Tarun
-
->>  		.reason = MR_LONGTERM_PIN,
->>  	};
->>  	LIST_HEAD(source);
->
+>  		start_pfn = PFN_UP(start_addr);
+>  		end_pfn   = PFN_DOWN(end_addr);
+>  
+> 
+> base-commit: ac7c811188aff9c65e9ae64d876a5a7146e26fa2
 > -- 
-> Regards,
-> Mukesh Pilaniya
+> 2.56.1
+> 
+
+-- 
+Sincerely yours,
+Mike.
 
