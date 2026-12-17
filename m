@@ -1,103 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D60BA606A329
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 21:05:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AA3DF606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 21:07:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ej1Hjdkx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FG4C28vd
 Received: by kanga.kvack.org (Postfix)
-	id A31C46B0659; Thu, 17 Dec 2026 16:05:11 -0500 (EST)
+	id B480A6B065C; Thu, 17 Dec 2026 16:07:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9BB2E6B065A; Thu, 17 Dec 2026 16:05:11 -0500 (EST)
+	id B1F386B065D; Thu, 17 Dec 2026 16:07:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8F7D86B065B; Thu, 17 Dec 2026 16:05:11 -0500 (EST)
+	id A5BCA6B065E; Thu, 17 Dec 2026 16:07:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 5E8EE6B0659
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 16:05:11 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 855871C3C4F
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:05:10 +0000 (UTC)
-X-FDA: 85554705180.12.908B1CF
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 7D28D40012
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:05:08 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=Ej1Hjdkx;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf01.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 852626B065C
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 16:07:07 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 1176BA7F54
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:07:07 +0000 (UTC)
+X-FDA: 85554710094.09.E998F91
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 6A99E1C0013
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:07:05 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FG4C28vd;
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797541508;
-	b=ct/6559ta3J7lu3Kf7GhTlvnVjAHxfCoybnc0cuYvr7DSMzCqB8y5Sbyp+gVO4gglKRuwV
-	kKklgjL8T1N6F4kPOWVBpupbjs+6pk6Zqsrwe/+e+eOSpnbmzEvl4j5Fw/PKxKwW1N1yc1
-	nO+ceWlqXZqMOZZaqF7Qq9WczgVd45M=
+	t=1797541625;
+	b=X1eReopYbTMaQ2eoQGpRYzUEEMeZXa927/86SwLhNOawcNoBfIxgimkfp/JYVWfXf8iJvb
+	x2rsCMtdYqC2pSTMPo6v8nwijmc8NfxFXNIQTGy8J4wdUcqAlxUCadwFMdw/5YX+AekZkg
+	CX+zPHGy+r4MNtAqwD9EwZFzw7zVym0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797541508;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797541625;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Xn8W8G3DBwXP1XDSu7fFI2DhwtCaOUdBebiWP8avOdM=;
-	b=uZ6q3BJeo7P+q98GapfYLmzdsDo4wNb4uspHuWXKis57pS25xP5LdrVbGpw5nkpq56FjiH
-	X6DduvadME1MHUwoXkJNyjtuE48srE+4g8Wdl71bX/gXGONAckuNhGlPszXXSIgH3ZA/95
-	1vkkQ3YWOatFSeNfbqoxdBOJXYyzT+U=
+	bh=K0PsG2bOW2TO3szdRR5Sgf/L6a+XNs8LJRSKMi7GBrw=;
+	b=WAav0MUUtauyaTmFrNrqmRULPkwZAbXbCMjfhQf+/kPnbaHOPoVRL48Q2EOfRB4BRFXutZ
+	XYbK8ykvrUz9pMe6ooyIpGD8H01m33P//XORUtJ/fVNEQhvf8I8rrSLjWDjSHVOIhNlqkz
+	8+oOAs/zDFMs149vQ4q0yhKhwVT9Kxk=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=Ej1Hjdkx;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf01.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D6B68143D;
-	Thu, 17 Dec 2026 13:05:04 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 08A2D3F632;
-	Thu, 17 Dec 2026 13:05:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797541507; bh=CcdC2bXAYxn9rCPy0dQSmERY+DlCqlkxhB8QKyAbY4U=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Ej1Hjdkx6vhWS5DB+0tgREixkohdkcQ5JIWEUDg1WU6Q5F8IMUHJcMbmB986gO6bS
-	 KueKxOGXXkaJnvvfe93VY4h0Qiy775WznO3h+Oq2x4fsEAlAnuWHmp/05FgIunlQWh
-	 vZVAILyYCTbynGhckpUGevzMy7zNTbHEUFQ/owO4=
-Date: Thu, 17 Dec 2026 21:05:02 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: John Hubbard <jhubbard@nvidia.com>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Peter Xu <peterx@redhat.com>, linux-mm@kvack.org,
-	Jan Kara <jack@suse.cz>, Josef Bacik <josef@toxicpanda.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>,
-	David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Harrison Crosse <harrison@crosse.dev>,
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Subject: Re: [PATCH v3 3/5] mm: gup: make mmap_lock acquisition in
- __mm_populate() killable
-Message-ID: <ayROfrE0uAdSbhLO@e129823.arm.com>
-References: <20261217-infinite_mm_populate-v3-0-240e400d76e4@arm.com>
- <20261217-infinite_mm_populate-v3-3-240e400d76e4@arm.com>
- <02854069-e927-4bdd-a379-488657530d43@nvidia.com>
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FG4C28vd;
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 962904570C;
+	Thu, 17 Dec 2026 21:07:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2862D1F000DA;
+	Thu, 17 Dec 2026 21:07:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797541624;
+	bh=K0PsG2bOW2TO3szdRR5Sgf/L6a+XNs8LJRSKMi7GBrw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=FG4C28vdgkhT9LMc80rAvcUPlj7hvdBD6dWlwmJyr4kbH5+Kb0MY9lTchq7GHGvh1
+	 UcfEkWcz0A0wMtHO8uwd0UjfBkke/quYykxPPgmixkQEwYBulyEwx0dNm0+uhovOpw
+	 DjLj7ZlHIXjaCUqDTVt1fKxnYikyWbR38uUhuuW8nUJSNrHpAQmnDSdnJjiEishO5K
+	 g/n5UrNZWbop5yRbdysK9YB0hOBI5tfoPC8Nrh8HbL4vGXSvfOMkkWWM3VpIZVNqF1
+	 m7cjamwAld2Mb4dSvs5vEjRCODExJtDdCtqn3NisasgAJ+O1NXgb6XINuhxiRQ87jH
+	 Xa6laqFXIJQew==
+Message-ID: <sashiko-outbox-276222@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] mm/damon/core: add damos_quota_goal tracepoint
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ravi Jonnalagadda" <ravis.opensrc@gmail.com>, sj@kernel.org, akpm@linux-foundation.org
+Cc: damon@lists.linux.dev, linux-mm@kvack.org, rostedt@goodmis.org, kunwu.chan@gmail.com, linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261217205838.42752-1-ravis.opensrc@gmail.com>
+References: <20261217205838.42752-1-ravis.opensrc@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <02854069-e927-4bdd-a379-488657530d43@nvidia.com>
-X-Rspamd-Server: rspam11
+Date: Thu, 17 Dec 2026 21:07:03 +0000
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 6A99E1C0013
 X-Rspam-User:
-X-Stat-Signature: kermwb7wxqxaobo4jkgab8rgw8mdgg8j
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 7D28D40012
-X-HE-Tag: 1797541508-360727
-X-HE-Meta: U2FsdGVkX19BpX7BzQo1CnTveQxk5/qqjpfrelHFw36U43jR/+82FHhFmxGQzO4We1/oH/Gi+Fj9yQokUtiKjGRjgRAFLsj6JbxhODFBGM6QaNkG3tJK88EPZHbvcN5a5AF8Y+mV5kMy8jT/UTkZowG1H83JXZv/b5Q6NjrbO8rrkzm/ve+KOhfhnJWbJgHDEeyYflq8qYhinIJJg1dY+XbEgHJjXvnIkeGzsdiIbRPZhq/My4IxQsvCrbOf7tIk3ikrF0PcixO3Su6TY2UQv0Xi/39yALtwqOSwNmwKw3r3p89iz1aZBmfyjBK4sv9Q3t22yF53w9zMHUcxR84krG2z7UaFnzPbOqnIrr3fx4QBGQ/VJ1i/Ciy+i0QMiF77QmgHhkVS9VJ8moo2U/cRZE5NYnIA6fAi7YDH0I/at55BQ00eAciWcX5CqfItldC4MEICA0ONXpEBNFs23majYTjHrihSDLE2eUK+lSq4pA02V8fNuXxSgsmMF2663T6noWa4ZGy7ZVlTLg2tNXzOT8S9WLuv7QzZ4Q5+WM9wPqYfmyNlK6uzkY+xg/zYG46x4+MBYo35glXXTrO3MW4HoxgKvxxJ3WaxB/7yWtALne0KjphJ9vw47vy5NOWAjx9gx9Lw066ffhtyg0WMfVtDiFKzz6J5aKYR6dovZ7GPqU7QHlA4v9TjfMPiAuafs55S+pnc4yAgVKPWW9KvKnm1o8At5ciZLWo3VRE5rEbOSfDSqIgaNQehjLFZerJu0C+uzoQ/zKRlru4MpWfb5YucRvM7NpvDp8+P6x75sW9GZW6MFTvthASP9yY5j/bGvLKaWfQdRCHek+4OUZZs50eiBfuzw3fBz6V0s+WaQtWpMnbnbMbZhTEjLqXAMaHquk/n+4N6vxYZrr7bw/NMVkpohi0Vnda8nMUS79vdb2xvbYh0NHdy4yiC1e1p9mktHu3HfBAljKUbQ/8aGeLqNHN
- 2xdcSUm5
- UUKcPnLoQvlIKiwHnkLOAptMj8ts/8IPw3jMbvd9BsBw31aAikb0XzeMLTabe+jzRb31VFdE75zOx2tnidVAICaKmaYP6M9ydS70SVUzdRPdlZqwiuWcFnRiC/QoHfdiATYP70qz3qgamOUNUpbMUXee2ys6MukF8X0XmDdOJkUtFy9bLrzt9jwcF6qcuNq53Cm5WoWK8B8h+5iAIr6ZUSOoa6KlQzYxpZ79Et3x6CtCHdRlCTVZxRzUNERBaTcCC8kd2gvlpclvtDz8rHb8PFu78YiUuqo9hZfbbpMP8XezsDQq3obWEdBRKBnkZks/pFj8s20Ug+tA90o73sU6KC4XjA4XEB64wYnLpgFkjcyzSXANBXVKaVvfe/qwstuCfgcaOoCmnrbACZ3jNFOhyn7vdzVd24hHpQoSEhcIQuMFZXMKJJuVFfCQpNOt9yMSWUSmmxMUpM5YK6m+P3FcrlWh9NA+r6M69tceRnGLg4RPDxFsJb79ealpLKJmLfoEOs0gucmyLoG63M9ji3DPi4DKir0KAw5J7VO3Xw7ZWh3Rb8hgAkElUBiD6sGCGLh6b3NPKT0LrV1rSpzgpGOlZPms9kA==
+X-Stat-Signature: 6qu7cweakzhp9fyst5x8dagp3pnnt8d5
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797541625-946797
+X-HE-Meta: U2FsdGVkX1/YL7Az588pdvyj8nkWv6soU6xlgtqaGDG6RU7MwCt55NDFRiUVh05nJU6fQddUKo21oM24Pb7KGC03qDTeNEy3i7a2+pgNXG5NBT+s+rC1Ai7yeTZYPz0PvELEuEj7gDpMIjQtPbhyj2KWQhHqAdrZwz1JHHXyu06UiSdDVKiAfEF+bqJh1+YL2Xi/peSlN+B56F2ik4cPyYF4y2MpSxMuJ1M+6QpuT8DAjdnTCSimL97tWy+uq4aYBiSCHHfxA45eUSk9FEhL1IGxtHgD06YlFYJUt92+yOWjuUCNTqYw+cHdzUqew8OvaWC9fsYdCPUBiZPfHL4vbf56eUbNLseHdx7eeeT2+NTezGSLUGv8xpUTCqyB8VL7yVdNl8vmyrlsFG0lybEvwdBXBxLP0xVrc6al1KWinQLkveR+LGjgXWHwer976jMzsc2M82AFhUzj0Ep1OufXeN69hNA0Pv4IqCciJzjgmopuqbQNKHgpY6vlK0GmLvpM0e2Wefh3j8cEFv5bzxvBWaABylasur6AexNWiGxa82/kUh16gcpLx42ajCdM/4KfZR72I87qT+IFxNJlfSqw0Comz961AE4LUqyZblsF9jGS301FQ+L4qzbskhs8HKEo3nVPMmhNxq6AJYh3fDwHoRT/yeiBOjAmL0pxzKbQ9Eg/MGFrLxg07n+tVVQlQZrSEPcWfsNrNmrdLKE3S99iisahXfnDCAfpBGlk0lz9kF8OBA8SbQ/0gpMzkVDfd3bXXrGiF10R0W+EF7V+lFOgYOMziMKsQaeh1C48PEJBeESzk2w+hQUgaO7uc4gG0lhgxser2+hRqBmZqfcSkyVZxj58ffFeWuyPAZ38SO019A0g8CCDttDmlkoQN/xV6SWbPkkpJ8n8y6GoW/AJXxLtZ5IjRJFZ2AwiI55GIlVhZLx/x6Cqa3/rD0YEKdjp3ETS54BNTRum60BAF+4ZSsF
+ DROiUP2u
+ j9y9E19IVGEDCZ2LrI/uzKpezQUNdHZ/7rKgUulr8pFAMQjLMtGm+IONVnqmCruIHdFhzpElBuX5JQ9RYbwO+Iffolo+Cjq8EkDEE5RPXPD5FkRSEnQLWhmckXh5kRMYlj4nJbhG3+d6EDwJhwic6vP3LlDflAL5S1gn3ZZSrm70U+pKQDAx/Rsf3n2Ex+IhTj9wQ3BduQFnI6oIZUxo9H3e7k3WbJyuy51mu+x5yTfxCH3UUqNBim4W0S6ewKIFTOwf+7hqVcgMjzp+m4kD2/zyH4U8mVBb7La4Z1rt5bvApUYV9dXnISAqA0W8J46SNyoMU+z7HMAI1tFR0jgLZjVTeMqfYBkFWAdgtG2023sXbM0uuxUXWkuPzDPN3TwQmh4wOLcARj9l6FRDyxS+Wddto/pGaC7lvNZsNl5rqT0V2X1abuRXY8ZKzE1ATf1Q49mYx8BBUlm8jT7KPZPZ4Lez0KkFsZDgq1txsrpjR1eZN5YpHANWtRK2uA3o9RcQG/uGuVc9sesyqUdkhpFdcO7Hu0pMik/yqc6RAX/IpEGmI+T3+5WyM8V9CmEpy5x7YYGnNvft858sV4Vb12LOH1PNbZ1hYtghpa+tUXoDGa/S5e7eUQib1GyrJw4uZ6J6Js6cmbUuahH3Ol5n/Ooa0DvmBP+jqd43kZ5ngDjKkGkeAZ2bXKDq5rSzocrpSk43cYgg8W9vWmMkA6VOc2FrmLEUN1U0qL7pFbjsWt+znyGccKFEkVuob2sypTdqk4pKPgHr++AwFoHw/HUbhzzHYOwPM6mf47+jHiCcTkONFmQjgM/4A1SeJV0sTjHlLq+0mD0dKF08eAQoGHzISh+Gh6eQbYrmMnRXE+EzN1Y1pB0ZBw5fSWOvj7nuGB7VpKCqWDrQeIE98waPQJ+M=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,51 +94,53 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> On 12/17/26 5:56 AM, Yeoreum Yun wrote:
-> > __mm_populate() acquires mmap_lock with an uninterruptible wait.
-> > Under contention, this can delay task termination even when a fatal
-> > signal is pending.
-> > 
-> > Make the lock acquisition killable so that a pending fatal signal
-> > can abort the wait and make the locking behavior consistent with the
-> > retry path.
-> > 
-> > Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-> > Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
-> > ---
-> >  mm/gup.c | 3 ++-
-> >  1 file changed, 2 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/mm/gup.c b/mm/gup.c
-> > index 2e564167c72d9..331c0ece3a6c8 100644
-> > --- a/mm/gup.c
-> > +++ b/mm/gup.c
-> > @@ -2051,8 +2051,9 @@ int __mm_populate(unsigned long start, unsigned long len, int ignore_errors)
-> >  		 * Find first corresponding VMA.
-> >  		 */
-> >  		if (!locked) {
-> > +			if (mmap_read_lock_killable(mm))
-> > +				return -EINTR;
-> 
-> It's a fine point, but I think it's better to return what
-> mmap_read_lock_killable() has returned, rather than hard-coding
-> what we think it probably returned.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm/damon: damos_quota_goal tracepoint prints raw internal metric
+  enum
+--
 
-I think it is better to keep this as-is, since
-mmap_read_lock_killable() returns -EINTR on failure. This is also
-consistent with __get_user_pages(), which returns -EINTR when it
-aborts due to a fatal pending signal.
+commit 8b5d60701a7520d983d21a1402cf85abe2fde268
+Author: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 
-On a related note, continuing __mm_populate() after
-__populate_vma_page_range() returns -EINTR seems unnecessary for
-the same reason. We should stop on -EINTR even when ignore_errors
-is set and I'll apply this in the next-spin.
+mm/damon/core: add damos_quota_goal tracepoint
 
-Thanks!
+This commit adds the damos_quota_goal tracepoint and emits it from
+damos_quota_score() for each quota-goal evaluation.
 
-[...]
+> diff --git a/include/trace/events/damon.h b/include/trace/events/damon.h
+> index 8851727ae1627..19c4b1529ae14 100644
+> --- a/include/trace/events/damon.h
+> +++ b/include/trace/events/damon.h
+> @@ -74,6 +74,43 @@ TRACE_EVENT(damos_esz,
+>  			__entry->esz)
+>  );
+> =20
+> +/* Per quota-goal evaluation. */
+> +TRACE_EVENT(damos_quota_goal,
+[ ... ]
+> +	    TP_printk("ctx_idx=3D%u scheme_idx=3D%u goal_idx=3D%u metric=3D%u n=
+id=3D%d memcg_id=3D%llu target_value=3D%lu current_value=3D%lu",
+> +		      __entry->context_idx, __entry->scheme_idx,
+> +		      __entry->goal_idx, __entry->metric, __entry->nid,
+> +		      __entry->memcg_id, __entry->target_value,
+> +		      __entry->current_value)
+> +);
 
--- 
-Sincerely,
-Yeoreum Yun
+[Severity: Low]
+Should metric be formatted symbolically instead of printing the raw
+enum damos_quota_goal_metric value?
+
+enum damos_quota_goal_metric is a kernel-private enum with implicit
+ordinals, whereas DAMON sysfs (damos_sysfs_qgoal_metric_names[]) exposes
+metrics by string name.  Printing raw enum numbers couples user-space
+consumers to the internal enum layout if values are ever reordered.
+
+Using TRACE_DEFINE_ENUM() and __print_symbolic() on __entry->metric keeps
+the 4-byte ring-buffer field while emitting readable names and exporting
+the mapping in tracefs format metadata.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217205838.4275=
+2-1-ravis.opensrc@gmail.com?part=3D1
 
