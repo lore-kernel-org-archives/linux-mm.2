@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9DACA606A320
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 05:48:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 871DF606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 05:48:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DTOrTvgv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ceWBZ878
 Received: by kanga.kvack.org (Postfix)
-	id 0C2286B05BC; Thu, 17 Dec 2026 00:48:00 -0500 (EST)
+	id 83C976B05BF; Thu, 17 Dec 2026 00:48:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 09BF56B05BF; Thu, 17 Dec 2026 00:48:00 -0500 (EST)
+	id 7ED096B05C0; Thu, 17 Dec 2026 00:48:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F16EF6B05BC; Thu, 17 Dec 2026 00:47:59 -0500 (EST)
+	id 6DCA46B05C1; Thu, 17 Dec 2026 00:48:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C32DA6B05BC
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 00:47:59 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 2AABF1A01FF
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 355116B05BF
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 00:48:02 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 7F3BAC01FD
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:48:01 +0000 (UTC)
+X-FDA: 85552393962.13.82043AA
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf29.hostedemail.com (Postfix) with ESMTP id CBAB9120012
 	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:47:59 +0000 (UTC)
-X-FDA: 85552393878.06.8AB6B1D
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 7D8654000A
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:47:57 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DTOrTvgv;
-	spf=pass (imf11.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ceWBZ878;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797486477;
-	b=RC1fCdA3VFxJREVSThNeMIHFtnX9t6kHPD/ZmvSbBeddY39k7Vy51DxgU0twN/52588MfG
-	wqbdD2nbnYyuqzlT/jjLfZ7/FAt5JrjxXGtmUDiMjREVoeC9oMjHgwX4u86a17l3sKn6XH
-	Ry9kdMrSo+WJ3fCNkk8B856Orzj/ZOE=
+	t=1797486480;
+	b=N7v/9OkOm8Pa8NmCFdIa9sihzZqH5rFURTWZsHAbjU3X3BDfaODC2xi29Ex7uDoXk46erA
+	ajwg2CHRDokB2Biy7JBvpgz5t3vXDMw5mmBLVSvnIgRD9GBNa9yNkEosgUmoe+Hc9vZVzF
+	OXCK99zQkZVy1vS/UxWjwW6bHYO0So4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797486477;
+	s=arc-20220608; t=1797486480;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0DsoP6m2I9aqdAYqJXOXlHkHu8r6JmelSLHs2KYf8Nw=;
-	b=mQm1GvhLyzrVgkBUtv7XsPRmT6pzqXKsJ+ka3Z4JP5195m2wp3ZM3E1we5JLRKLNeFISAz
-	CyPv+o52I8AUhXZ2JDcVglQHeFGRN3QW4XnfMP8LfYTvI+kSLNOAgfeDuIwEIfSnvXmvEv
-	NIAbPGrY3Awn7qzRnJphYVCKiW6q7eM=
+	bh=9ZOUJ/Q67kavfsjkhvWRQnOpOBnHfSBpT7qNZMX50u4=;
+	b=J371jUTfSkp8o5uF4RtSQsqxL3vJqinESMuMlVplQjM71ZVtMYez459e7gfCHw7+WGmWBu
+	xR6/AvzBEdkI0M/mIMHVgwtPWRy9okTy4S/7KNZNSBvQf4TGGS6Ua2xEoVdG0x5VQdBsMp
+	mADBHZ2evqjZmRfVsmnW4EKBqZRD0ZE=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DTOrTvgv;
-	spf=pass (imf11.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ceWBZ878;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 27F0261FA5;
+	by sea.source.kernel.org (Postfix) with ESMTP id 1E52F40713;
+	Thu, 17 Dec 2026 05:47:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66DD81F01568;
 	Thu, 17 Dec 2026 05:47:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16EA61F0156C;
-	Thu, 17 Dec 2026 05:47:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797486476;
-	bh=0DsoP6m2I9aqdAYqJXOXlHkHu8r6JmelSLHs2KYf8Nw=;
+	s=k20260515; t=1797486479;
+	bh=9ZOUJ/Q67kavfsjkhvWRQnOpOBnHfSBpT7qNZMX50u4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DTOrTvgvDgdCvGIJ7Hx/3j+iEU58oMetjMJHdqSeZMSve1ev4wi0b15Ki5X+K6RGq
-	 C8jee5r9sXYREeBO4TPOCCcMsKcnw44lcFad2ZTdimr20PhrPrFuo0s3LTGQzs6MwI
-	 H2YzmiPakxfwhz5LRuX19SqmkU97qO45VnrTj3Ixusewo/nPPkpWLD6P8/84mbsy6p
-	 x8eRM2lRXXX8HXzC2s/4uyY3aM7VRLSQhrTjqNfLT30K3rvNLsy9uCQEcW2bBPUiwr
-	 H2Ok6qIDW6xukHlJl7nvqPQx+7d085jF8wjcITFSjb69yeGzUJ3ggrJoraFlIhWIyt
-	 QQNhN9MWiLe5g==
-Message-ID: <sashiko-outbox-274541@kernel.org>
+	b=ceWBZ878MYJG9Pn9cBU+3Pi5CiYtbiIxGl0LlqXnoPfULlf5wM+nS/C0tEOOAo0un
+	 8NKy0A2dWA50DloTMRXglEkbmqtTfvVnPLQVN2nKqlpNZk1lLxdBH9nQUFnA84mvnN
+	 W6WJPMEOVI7r+i1/wVLxGOQ1827hovHrHI/mXZof+QuBxVWNuLZANQ2IERd6EfYH3x
+	 qySyHkhHsnooNvWTx/hvuGFKc618pfhDlGrzHUaHzgHguI7x/2atcrtbndceNFHZJ/
+	 0fI6Sxcipd9CDWYDvehp0642VB2se8Jt1RgvcEfise6retqwEsDvlfnHrmjeEdWGje
+	 96782MqE67H8w==
+Message-ID: <sashiko-outbox-274546@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 15/37] virt: tdx-guest: Allocate quote buffer with
- alloc_cc_shared
+Subject: Re: [PATCH v12 20/37] irqchip/gic-v3-its: Allocate shared tables
+ using CoCo shared memory allocator
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QW5lZXNoIEt1bWFyIEsuViAoQXJtKQ==?= <aneesh.kumar@kernel.org>
 Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Catalin Marinas" <catalin.marinas@arm.com>,
@@ -84,26 +84,26 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Catalin Marinas" <catalin.mari
  Zijlstra" <peterz@infradead.org>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Gerald
  Schaefer" <gerald.schaefer@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, x86@kernel.org, dri-devel@lists.freedesktop.org, linux-mm@kvack.org, kvmarm@lists.linux.dev, "Oliver
  Upton" <oupton@kernel.org>, media-ci@linuxtv.org
-In-Reply-To: <20261216053807.127524-16-aneesh.kumar@kernel.org>
+In-Reply-To: <20261216053807.127524-21-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-16-aneesh.kumar@kernel.org>
+ <20261216053807.127524-21-aneesh.kumar@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 05:47:54 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 7D8654000A
+Date: Thu, 17 Dec 2026 05:47:56 +0000
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: uow8ea83zz41orc1baeemic4ncaxph9d
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797486477-98484
-X-HE-Meta: U2FsdGVkX18SY9YiwLCegaUwwecsC2FTtGy804EeeQuKiD39GuD/3556ow4yXGsC0D7bAFYd8aYCD6Er55QBeAG0cr+ICSOKByiUa1Vwe+r59/xrmfJxUzEIFsLrf2k7hAzLp9FhC5bl3XQ8/JkG9/hnRTi0FHSQDxZvCoyqpERUdlnQzOu7O8+y9w/FRDV1DZx18ErlCORh7MZj+NsCrB5n1edgK85JTwi+dNRfmTlIEc5QCs1DLkCQrsyB0a16qERTe4yYa0P5QD+2PjRK2DWpaAVejLNc1aJ37Tb04Ib6L2AZxYnJS3GfYaQwYTV2np7exijCtdQUZZ+5FjfCZ5s6LwPz87GcGsBcAUoqXVs80u7jny6TfwNxYiEAiClxwAQs1TFaM+Fh//vIfsPI07pMobdqEvgVfmZ8PIYD4tI6SCr2ARuL+vIpHwlmbwRz/fF4hGKUtfNg4guktAD2w37NlAfROCPPr4JSIgI4PxXkHZCznR5KVtm+w/nM6vqHL7uorfTsDl37R5LDP2NA7/3QAIQymTRZqRoyzbwd9m/ONuGS4jyAi/IUsKKAab61x/fsZ2MnnroHTaO+3XCX00hMevks+svwcb8wE5iGFjSiOILGJJsj6wHkGIFpvHVYziNbnjgq0YFbwTNywsJcf3KfCxmMjjdSlYJFJfdKIZIPLa+iOuuuVaJJTVmenPe4/bvx57mfoHQagCh0+72+geWkPeud7OgEu+ygr/IwF0R4jIFsiSkyX43dT4pBarCySJnZ1EWdrOwzKb3MvysRMNUh7KYhh7jbohzJyTaR75XJjfSyJO1swtg4JQrj6VQQCGnW4lsEMTbbNn0eExvtKD5Qhy0NVWzCAQNRzgkuAip5EoSfzpuEsLTVxg7nHgrpMIZU1HrIi23qo6A1IxdK5XSBp7NyIClPJrA9TKMTS4spi6EK1aCplm/aneHxEjiS/njp92NVPEENYsLfnZQ
- YeJviCZT
- DtvARPsbPgwXx+DRpDsUeDq+MYk7GTHT57P3DvT/ZlFUPzaiqmQ6lnVbEw3e13DwkYNsmqLnDjzet3+P9X7+9kpRna7UMxYNRo6iQfIBrceJYY8Nl+Sr/NMuQA6jYYjitxR6sHrtPDyarwH61D+7cJp9oPgMNnB1NqcP/TFk3tNeBGDUS73B1jawdDYQG8uRZnX7GclVh65Bs98zmJndZ0XmZHXrNzNOf8RtmlgW6Cdtz4rszp39KYjiP636Iu9B//hhEeaBuT8Ke8Dqr6hV2ujqqFF6SLJZwsJjVMXJ8GRXrfR6aVwf2DaADfaFPIWMuG4jLu8M7LMcBz1kOuy8BtY3xBawxkzmZZ7Fnx+ao3hRNgaqzLfm2+hbx9haoceEj7GNppwYp6ZTemsvlgamgtNN5AFGAOVf7W3UcIEKfvfT7nTPAr+IuBnAm/zqx2fdd/kWdNDkPsp1nCrRdZFCiJB/M4ZEcgijiwii0EfdD2jRPzzRQpDRmcKkN1VWUbMH9Ty3bec+eMNPWWH3n7rTCWKWg/YVc/PDHoWzZpEPF5uyCCVIlVFAf21Myqpav0/j5uIf/IOdbzueElFR38xDAqvOyYlT/wAInSWzdF550d64IfW4GJTsZfBZrTTWq2//hppXCHZ8JCZROzHcovnU6PFeGZPtPbM3LsyIsnNBR05Ac4IOBakLVj7ptt+3SocTpWELPn0n8CuhM5/oQ9M/Il28J6FpHqK8hwPPUw5iIVaXjoZHxvNGvsEPkGbHfBbfcyFXdQX790tdMi4yFYnyBXVAln3ktqZGlDIU4yjuDftHeVmCYkYS23uZYfsF33MA5JF47/OrnWdf0Dktm00ZESbaxX9/1FuTdfO8k
+X-Stat-Signature: jmfamcrs7s6u7inwjnnpyaiw8jwqw8me
+X-Rspamd-Queue-Id: CBAB9120012
+X-HE-Tag: 1797486479-643537
+X-HE-Meta: U2FsdGVkX18+SVKDzCRWKYLoQPfHS1oug/jr9NQMpRAQbK9u89hY+1K/Oued6L+mG2cBnByU17L2oCQElpLvScNIqMMzVjOc49xn4+n4C7TVRCrGrEb8y+WzYL9GmTXJV/aGj0Wrus0xTmNjaw+pMk2o+4kkH6kF6nIj1xUDb5ivInQKTtob5aWwIWxHGmgQx5NsqCcTcjmErBTUaQGmwpvBf+lAMgAaYjtX2XyYMNIbvZ2mwx2+r3J5j6hrsVfPIG++masyxJey6ltXkF99CgcORl7Ir9zaKej15DgPEuqWq3G1NHH/7YaUfQXW1UzW+VdSi/yUOWQmel5kLiszZycx/8IMQHwLzuUSmaV0TzkC51+8b7+S2esnH/HIvODxqwC1eMwf8mSaTc6ivPm0FZNFxyNKHZakfDvg2IMYR+QKYHSyV7uXytYliBKI7EUsyX2PkG0+pmXPbScnM9E0qkja8PPIpC6lAaw21KtPn+JX2+csx/Sf1WlUrpGPssQOwGFGgMyNjZrQde71ffZABniPWoBYmGc4PpYmKdni53tqP2JwU76tyZhdSa0wGWVy98k6ZWqR2VS8L934kFeuAlx+Qbeak7wFP3RZWJXN5q6Q2trbfjNQIsRlBXlhactqurR1+myAO75typs7RNRpbIa2JjsOrzlL0s/4FNQBhFBv+FozXzCGNXLmTShjKw7xdtJ69c8Js0wBeff3MFOfrxL8xHXJey9/EubOVOBfrobeCsMLWhjjbcRJMPSKyh0zo9gJQQu1m//16ymkcCcnzyrQDNbknzdflfF4v2YskvJp2rCvvFt/NSWFsN9GVlKeHzQx5958brDz8lk+6Nj4ChFd5q2nxJNKyV/JhaHlKJ2HE2fk/OctzYrpz7s2tH2UE3PJraA0oyOKUeP21cTCKKkWaPBsC/aJlYAqbwajCdKRqfQq9rSl/m3Q3m+k1eYLMFZmdlk33mXNTrZJihf
+ 3Y9enUWL
+ /8RSy/2vMcoHNzb5tKQSCGmiHtR0H1V/sdemfYVQiRWfVSHRBqsgJv7rC5bzWdUpJ2WZzTo/u5Q8JscKCxCieYom0VDTYI+1A7pco1n4d2anXMkR9FYpg4YcUuLNN0u8VRHvveYYA1If548MhU+UZf/E/bntmaAFuPCDXUwO8ufDUD8jIdFqQHKCcterCZ0YojZeOcGw7pW9fpMJFAp3rp+O3ij7Lyqmi7v1O3m/9tkZtBLWxtJfevQiDHq2vh+dOo+PLAtMVSwOachNT/5JQfCGQYOzdo2XcU71bPbXCFJuXpajs/BvztDFwPPvAErpJe5iTVOabL6bhXaylYFegxE8SUSHLuQDHleVozv403KKKKKz//6Fuk27GpCwqFlP36Ak0dboTV0ioYrTqChzS/dtJiiP8BnNHVvMi6oK42Gz2lzoF+KxaqXdiBbrwVOtlNjE6SmfP+kuJFWkvyc0OPhAvo5SFHvXnd457SBDHSTnNzJGtkLGNtCEyVXZxXwC/hzGOgNrRsqjEbqVOOOL8MuoHcF+vJ5OTHoDh7SG/2v+sFRrvdU1H4w8pClM2Eb+w/b9t3n6Fv13SIDeCU69IOMaWTJ1LOcla2lWlAeUr9lwHyUc7kJFFJN2B8ugFSfJIeWCI4cnI0P3sTtjS1XPXky8+9CfqqTgP38jcTAQOS5jQj0WBKtXBK2t6e/d2aK6toE9mHrfraONvxuGq+VvZsCJ+G6lCWRhV94zyJqvfv+XvSGcynSs/PkJQZFsVvtS+IaQEGeycPcZaGhLF619YDuMCFSdiroIjHoJ4P662yrZfbckZ5lBttGo0iw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,62 +112,185 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] virt: tdx-guest: power-of-two over-allocation in
-  alloc_quote_buf()
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] irqchip/gic-v3-its: sleepable alloc_cc_shared_node() called in
+  atomic context
+- [Medium] irqchip/gic-v3-its: LPI kexec reservation omits
+  granule-rounded shared size
+- [Low] irqchip/gic-v3-its: itt_alloc_pool() bypasses pool at PAGE_SIZE,
+  not granule
 --
 
-commit 1f7f2500e937a19e08261db6a1442414f4f8f82a
+commit 1012cf8981d70c8c8934fc6d7fba5fb64891d8ac
 Author: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 
-virt: tdx-guest: Allocate quote buffer with alloc_cc_shared
+irqchip/gic-v3-its: Allocate shared tables using CoCo shared memory allocat=
+or
 
-This commit replaces alloc_pages_exact()/free_pages_exact() and manual
-set_memory_decrypted()/set_memory_encrypted() calls for the TDX guest quote
-buffer with alloc_cc_shared() and free_cc_shared().
+This commit switches GICv3 ITS table and command queue allocations from
+alloc_pages_node() and set_memory_decrypted() to alloc_cc_shared_node()
+and free_cc_shared(), and adds the granule-rounded allocation size to
+itt_pool.
 
-> diff --git a/drivers/virt/coco/tdx-guest/tdx-guest.c b/drivers/virt/coco/=
-tdx-guest/tdx-guest.c
-> index 11d741da3b35f..a7c1cf71f7a6a 100644
-> --- a/drivers/virt/coco/tdx-guest/tdx-guest.c
-> +++ b/drivers/virt/coco/tdx-guest/tdx-guest.c
+> diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v=
+3-its.c
+> index ada5c30af41ea..cc64384109def 100644
+> --- a/drivers/irqchip/irq-gic-v3-its.c
+> +++ b/drivers/irqchip/irq-gic-v3-its.c
 
 [ ... ]
 
->  static struct tdx_quote_buf *alloc_quote_buf(void)
+> @@ -213,47 +212,18 @@ static DEFINE_IDA(its_vpeid_ida);
+> =20
+>  static gfp_t gfp_flags_quirk;
+> =20
+> -static struct page *its_alloc_pages_node(int node, gfp_t gfp,
+> -					 unsigned int order)
+> +static void *its_alloc_node(int node, gfp_t gfp, unsigned int order)
 >  {
-> -	size_t alloc_size =3D PAGE_ALIGN(get_quote_buf_size());
-> -	struct tdx_quote_buf *buf;
-> -	unsigned int count;
+> -	struct page *page;
+> -	int ret =3D 0;
 > -
-> -	count =3D alloc_size >> PAGE_SHIFT;
+>  	if (node =3D=3D NUMA_NO_NODE)
+>  		node =3D numa_mem_id();
+> =20
+> -	page =3D alloc_pages_node(node, gfp | gfp_flags_quirk, order);
 > -
-> -	buf =3D alloc_pages_exact(alloc_size, GFP_KERNEL | __GFP_ZERO);
-> -	if (!buf)
+> -	if (!page)
 > -		return NULL;
 > -
-> -	if (set_memory_decrypted((unsigned long)buf, count))
+> -	ret =3D set_memory_decrypted((unsigned long)page_address(page),
+> -				   1 << order);
+> -	/*
+> -	 * If set_memory_decrypted() fails then we don't know what state the
+> -	 * page is in, so we can't free it. Instead we leak it.
+> -	 * set_memory_decrypted() will already have WARNed.
+> -	 */
+> -	if (ret)
 > -		return NULL;
 > -
-> -	return buf;
-> +	return alloc_cc_shared(GFP_KERNEL, get_quote_buf_size());
+> -	return page;
+> -}
+> -
+> -static struct page *its_alloc_pages(gfp_t gfp, unsigned int order)
+> -{
+> -	return its_alloc_pages_node(NUMA_NO_NODE, gfp, order);
+> +	return alloc_cc_shared_node(node, gfp | gfp_flags_quirk,
+> +				    PAGE_SIZE << order);
 >  }
 
+[Severity: High]
+Can its_alloc_node() be called from atomic context here?
+
+alloc_cc_shared_node() unconditionally calls might_sleep(), but
+allocate_vpe_l1_table() invokes its_alloc(GFP_ATOMIC | __GFP_ZERO, ...)
+from the CPUHP_AP_IRQ_GIC_STARTING callback with interrupts disabled:
+
+  gic_starting_cpu() -> its_cpu_init() -> its_cpu_init_lpis() ->
+    allocate_vpe_l1_table()
+
+On GICv4.1 systems where a secondary CPU cannot inherit a VPE L1 table,
+this hits a sleeping-in-atomic-context splat under
+CONFIG_DEBUG_ATOMIC_SLEEP even on non-CoCo hosts, and can sleep in
+cc_make_shared() when CC_ATTR_MEM_ENCRYPT is active.
+
+its_setup_lpi_prop_table() and allocate_lpi_tables() also pass GFP_NOWAIT
+into alloc_cc_shared_node().
+
+[ ... ]
+
+> @@ -261,24 +231,27 @@ static struct gen_pool *itt_pool;
+>  static void *itt_alloc_pool(int node, int size)
+>  {
+>  	unsigned long addr;
+> -	struct page *page;
+> +	void *table_base;
+> =20
+> -	if (size >=3D PAGE_SIZE) {
+> -		page =3D its_alloc_pages_node(node, GFP_KERNEL | __GFP_ZERO, get_order=
+(size));
+> -
+> -		return page ? page_address(page) : NULL;
+> -	}
+> +	if (size >=3D PAGE_SIZE)
+> +		return its_alloc_node(node, GFP_KERNEL | __GFP_ZERO, get_order(size));
+> =20
+>  	do {
+>  		addr =3D gen_pool_alloc(itt_pool, size);
+>  		if (addr)
+>  			break;
+> =20
+> -		page =3D its_alloc_pages_node(node, GFP_KERNEL | __GFP_ZERO, 0);
+> -		if (!page)
+> +		table_base =3D its_alloc_node(node, GFP_KERNEL | __GFP_ZERO, 0);
+> +		if (!table_base)
+>  			break;
+> =20
+> -		gen_pool_add(itt_pool, (unsigned long)page_address(page), PAGE_SIZE, n=
+ode);
+> +		/*
+> +		 * Sharing-granule rounding may allocate more than PAGE_SIZE.
+> +		 * Add the entire shared allocation to the pool so the extra
+> +		 * space can be used for other ITTs.
+> +		 */
+> +		gen_pool_add(itt_pool, (unsigned long)table_base,
+> +			     cc_shared_alloc_size(table_base), node);
+>  	} while (!addr);
+> =20
+>  	return (void *)addr;
+> @@ -290,7 +263,7 @@ static void itt_free_pool(void *addr, int size)
+>  		return;
+> =20
+>  	if (size >=3D PAGE_SIZE) {
+> -		its_free_pages(addr, get_order(size));
+> +		free_cc_shared(addr);
+>  		return;
+>  	}
+
 [Severity: Low]
-Can switching from alloc_pages_exact() to alloc_cc_shared() permanently pin
-nearly twice as much shared memory for the quote buffer?
+Should itt_alloc_pool() and itt_free_pool() compare size against
+cc_shared_granule_size() instead of PAGE_SIZE?
 
-When tdx_get_max_quote_size() reports a power-of-two size such as 128 KiB,
-get_quote_buf_size() adds the 24-byte struct tdx_quote_buf header, pushing
-the request just past a power-of-two boundary.
+When the sharing granule is larger than PAGE_SIZE, any device with an ITT
+size between PAGE_SIZE and cc_shared_granule_size() bypasses itt_pool and
+takes a full-granule shared allocation and transition of its own instead
+of suballocating from the shared chunks already in the pool.
 
-Unlike alloc_pages_exact(), alloc_cc_shared() rounds up to a compound order
-and retains the unused tail pages until module unload.  That converts and
-pins 256 KiB instead of 132 KiB, even though tdx_report_new_locked() only
-passes PAGE_ALIGN(quote_buf_size) to tdx_hcall_get_quote().
+[ ... ]
+
+> @@ -2270,21 +2243,20 @@ static void gic_reset_prop_table(void *va)
+> =20
+>  static struct page *its_allocate_prop_table(gfp_t gfp_flags)
+>  {
+> -	struct page *prop_page;
+> +	void *addr;
+> =20
+> -	prop_page =3D its_alloc_pages(gfp_flags,
+> -				    get_order(LPI_PROPBASE_SZ));
+> -	if (!prop_page)
+> +	addr =3D its_alloc(gfp_flags, get_order(LPI_PROPBASE_SZ));
+> +	if (!addr)
+>  		return NULL;
+> =20
+> -	gic_reset_prop_table(page_address(prop_page));
+> +	gic_reset_prop_table(addr);
+> =20
+> -	return prop_page;
+> +	return virt_to_page(addr);
+>  }
+
+[Severity: Medium]
+Should its_setup_lpi_prop_table() and its_cpu_memreserve_lpi() pass
+cc_shared_alloc_size() to gic_reserve_range() instead of LPI_PROPBASE_SZ
+and LPI_PENDBASE_SZ?
+
+alloc_cc_shared_node() rounds up and shares a full sharing granule, which
+can exceed the 64 KiB LPI table sizes.  Across kexec in an EFI CoCo guest,
+the unreserved tail pages of those granules can be handed out as normal
+private RAM while the granule remains shared with the untrusted host.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216053807.1275=
-24-1-aneesh.kumar@kernel.org?part=3D15
+24-1-aneesh.kumar@kernel.org?part=3D20
 
