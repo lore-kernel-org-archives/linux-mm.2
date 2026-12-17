@@ -1,139 +1,140 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 17FF2606A33D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 07:23:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F6C6606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 07:29:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zP7tx2u8
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=xX3ZavOR;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Xr2KXnAS;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=xX3ZavOR;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Xr2KXnAS
 Received: by kanga.kvack.org (Postfix)
-	id 1E83E6B05BB; Thu, 17 Dec 2026 02:23:17 -0500 (EST)
+	id 949A26B05B6; Thu, 17 Dec 2026 02:29:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1C03F6B05BD; Thu, 17 Dec 2026 02:23:17 -0500 (EST)
+	id 920FA6B05B9; Thu, 17 Dec 2026 02:29:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0AE496B05C2; Thu, 17 Dec 2026 02:23:17 -0500 (EST)
+	id 80F236B05BA; Thu, 17 Dec 2026 02:29:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id DEFEC6B05BB
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:23:16 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 7E64014023B
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:23:16 +0000 (UTC)
-X-FDA: 85552633992.28.4B18471
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 8C9741A0007
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:23:14 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=zP7tx2u8;
-	spf=pass (imf19.hostedemail.com: domain of martin.ankerl@gmail.com designates 209.85.208.47 as permitted sender) smtp.mailfrom=martin.ankerl@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797492194;
-	b=0rEySWtwA+lhFhtHv8L2vPzpBl0DLKxtH5BLxa/6scakZjcE/xA+WwOJe4y5mkXcig+rNX
-	SnAA+ojm/9FLMch5b7msdYKAx7ByPkw57uyTZ+TGkIX+JJRTur+GHGX/sbZ/5X1x0gin2l
-	PLOb9vjzf7VzCFLzKiWN7oIMNol8D2I=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797492194;
+	by kanga.kvack.org (Postfix) with ESMTP id 5AC7F6B05B6
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:29:30 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id EEBF580220
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:29:29 +0000 (UTC)
+X-FDA: 85552649658.04.D3989D3
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	by imf01.hostedemail.com (Postfix) with ESMTP id E15424000B
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:29:27 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=xX3ZavOR;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=Xr2KXnAS;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=xX3ZavOR;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=Xr2KXnAS;
+	dmarc=pass (policy=none) header.from=suse.de;
+	spf=pass (imf01.hostedemail.com: domain of bdas@suse.de designates 195.135.223.131 as permitted sender) smtp.mailfrom=bdas@suse.de
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797492568;
+	b=1bn4eua0m01LwtHDHyyLiX3zJoMOy6pEYdrB76cjQSFEs2kjVB/lMAviHu350FBdoUgns7
+	v/6PanQW01c4GKeWEuehxyjrNJtW3+oGkZ6wS7KY5ogDtPgZJU7KtKrQLvYiZzebIqA4uR
+	eBXYWITk/21F5hxeUVOX/TZsySiyhuc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797492568;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ohXiXdtDQsnOcju9RF529uBsgBoDr5+nr4UAiD2vJ64=;
-	b=WGGvgBodYckyjSi2CHW1kw7eoBHTwWEWQCaIu43vr3fzRZm3Gp3q95iFA3ty9dNrdhaFJX
-	o76QAJZCFxay7Q6GkH96XdS54ZVQpgqcAevyt+gXQlP2TXI6sej/Kbjw9+inUXKAvm51kZ
-	5ltrlVQxIxEtFIFZNs6ifd8NSOb/7iY=
-ARC-Authentication-Results: i=2;
-	imf19.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=zP7tx2u8;
-	spf=pass (imf19.hostedemail.com: domain of martin.ankerl@gmail.com designates 209.85.208.47 as permitted sender) smtp.mailfrom=martin.ankerl@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6c92a83cbb1so594307a12.1
-        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 23:23:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797492193; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SqIr+4sNLM3IEjLsKuyAl1njSbWxzfyZZtmAqvnVvblnI4vb9vIYxww2kXAIAK4JxX
-         EHQGxlYSZgwx+bKQj0YLXfsTy7DmXWDnJkmNHqptjqVo1IAY27wWrJ6sXrM6EOb8ocnz
-         QpdqSuAK/P2Rc6MXBnb3/2H4WTO1Yp5Ir66NVmhdTctUkz0WBC0yIvFwhYs7s1twfkxC
-         ebwtkJzOHp0xwZJ5JZgjIlFJYoACNtdEPd2+SDn7622q1x8D6nmOGmeBjXeqBY5DHqQI
-         io8mwWTKNIpL9s1nsXcNN3UPmY69xQS+0TvXGn9yqqWUn67IrKZww6wWFD+cEQ8i63DU
-         eNdA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ohXiXdtDQsnOcju9RF529uBsgBoDr5+nr4UAiD2vJ64=;
-        fh=dFuC5GLmzuMvGcy78Ol9w6B6B6Lu2obxBINzxRzWCIU=;
-        b=js/+zRYDKMmIYdP/VEqFrJDy8NR6jNU4CG7+GsTAsSskg4pT+k7C0bom0cY5Ue/rQ6
-         Af+CBwckTOSBN1DtzXczZFvls2irOXMpfqJAh9BATymhW5Xu6MQEwXpBdAwszFu5cQSj
-         atysYi0VYWuwvK43hujje3R9C3LXGQJIsLnoIq6ojo6BrB55NAazMMoJQ5q+AfmO+ikB
-         hQTTVWvou2ImHIb3fKTpKWM2QSX0qKO/nekHkxPDc2I/i1PBgGYxONOhu4WR87iIvY+k
-         WdJoYTGC7nWl+5fYNeuNtzONY0X1wL9GbBDmhQ0DUfhaLXkjPlvZSLExmSlL7EynsvIm
-         boTg==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797492193; x=1798096993; darn=kvack.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ohXiXdtDQsnOcju9RF529uBsgBoDr5+nr4UAiD2vJ64=;
-        b=zP7tx2u8pLJoC0AQMDFPQrI3YI9hEp65vOJRNY5/cgGar9QCP3auQ2U3nmgEZFVVq1
-         eify9pTVV5xmF3XuTo9l6lp3YtHARK9jKqDe9Ha38vfPirQn0nmRM1J2vSfOvmXKcUU9
-         TVSUwou8+DTayGcstpfkA8iUGpofrkDzTRfwbZJ90eRzZhhJlBYlIDn159J8Jic2C4NC
-         3wkvpfa31d+LFHVZak9VPRuOoGjX63Hs6fU+vp9ufSz3sNkj3I3LhgyAUIQr488ycKyl
-         zjsCdQ54tdpI842VY0rqefBAlgiEe56Rv2TOKJJv/l6HOiGXawtfhEcaNGYAhiLUHQ8X
-         Yqfw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797492193; x=1798096993;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ohXiXdtDQsnOcju9RF529uBsgBoDr5+nr4UAiD2vJ64=;
-        b=uuy+JQ9l/X1gHHwdjqU9nzkzCafzskaCK9SJSc0YNf//OaI7j59Byb7xBmnqGJOUFR
-         Fkg6hXpEOKFPRQJly/L0vCCLavj5zgdrnOO2ECRhZS1/6EAG+2jtxPMIr7tjzPVcSRQO
-         y/B+cCO45009ct1h43GlPjIBD6hdd3Pft/sVzkT4SbqcpoQIQJofCdRhxLgJLVjCYjAa
-         gdFKMqLn4UMbmQdz2Cgs81lahjg95H2d4WXLUch1nhRHWWyMLEqc9xC/Z2fWOUX8Rpje
-         AQmOLRyymkDjVFNW9v1z6qdQP3r3OUow9yoJ9tqdvX/qiegVRWxu0TxItwOCu7D5iLa5
-         TJqg==
-X-Forwarded-Encrypted: i=1; AL+hErEY/BIsGQAzFNnk01pgg5g02vsqHZI2Hm5vjT5qiT8dtwXYwFXqxd4qzyh7sAp2iHX9DRTFFiI2FA==@kvack.org
-X-Gm-Message-State: AB4q+uEw9gK2QiUW4rvT0MYSi5uf3SU8uGD3LixuyqJ6waRydnALvdlC
-	NxlvD6OL9FRpHTL7a90CU2FDE7ZL1jUvzivyTKE8UqPJ5ij4a5Uva9m7RGt3ORrPI0JyuEkfiLW
-	TQ9NlBMywwAKkkwIDPEDDISF9Uqqj1zg=
-X-Gm-Gg: AZFdTZe69C/9UmOFXPm/kuIZ7IAc95Y86jiQq6RLud4ZG0KWIHghZWzf/KEPSTXPEfm
-	CiUq8ck8OkoZq6QsdIHG84ufsXBTNzKwKXF0kgAUc6fHFUVZtXSO+8UCclsi+brRNgcooGH/rK4
-	iVgbRnNVlwUsET0uWD2ihJwzifoY2IxkhO2rj3j3MuxfexYTzdzlFuxVDzC6GaJ+6otLlVLPpF0
-	2b/ENxwFcMvNm6k39ndFrCNbiftTx80r4QTb8Gi9CQobbeNaAQObFOJ5mtniZxerZ5mwa0FSCG0
-	LbU9idKBExlmfGkpaMo/OZsz4p/UMm9QvS2NVvOsovIrM9aemPR/2rQ4vWcc+leQoWLflNYkATH
-	pwUdJ581qwv6dd1UtLZKa6ATVDD0nBNE2hFWDRQ0PKkbFYjjG+yIeLB1h37GI0IdduadLNrh0GJ
-	d3JY9VS1qTUB58
-X-Received: by 2002:a05:6402:c4d3:10b0:6c3:7712:af71 with SMTP id
- 4fb4d7f45d1cf-6cb33921641mr346332a12.7.1797492192938; Wed, 16 Dec 2026
- 23:23:12 -0800 (PST)
+	bh=flLTG0LzUnJxhDmzw51VI4VSmI2Urn5sS5GEOeGwv1g=;
+	b=nkh7wL3JrWUcTNq4vM8HDzknB50spXzWWN7c9up47ufxpvm24OyP9jrjYAThLk+o3Zb9Xn
+	ueSpToHsmriWwY3hQaZu89GWhm5u6+WoQp3iYezr3yAWyA+7LA/IQXWBQgmxeUNCb5T8BR
+	oT3sWj8SxHAu1l0VIP9VLSCkwyt2Erk=
+ARC-Authentication-Results: i=1;
+	imf01.hostedemail.com;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=xX3ZavOR;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=Xr2KXnAS;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=xX3ZavOR;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=Xr2KXnAS;
+	dmarc=pass (policy=none) header.from=suse.de;
+	spf=pass (imf01.hostedemail.com: domain of bdas@suse.de designates 195.135.223.131 as permitted sender) smtp.mailfrom=bdas@suse.de
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 63A4B1F44F;
+	Thu, 17 Dec 2026 07:29:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797492566; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=flLTG0LzUnJxhDmzw51VI4VSmI2Urn5sS5GEOeGwv1g=;
+	b=xX3ZavOR73br7tLgtEDw70xuLVn+/vfqE28PktEOUCzxpLoUHi/wGx4B9e3sOkY4GLIFWr
+	TQSV6jrlQftc144B33foecOJk5ewYvTnGA+eSPGKQHPqwqW/R7IT6htE7ml8wot+0biK/R
+	cmwfH2yGdJLuNELfZ3cfQ3JFLTOEobk=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797492566;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=flLTG0LzUnJxhDmzw51VI4VSmI2Urn5sS5GEOeGwv1g=;
+	b=Xr2KXnASJHtGDsmZgbtldv8u9hgAIzJpJPh/q2KizmsIuDGPLsS00NC+9a2cIQckuSEIce
+	5B7lJXOnCz6ewvAw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797492566; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=flLTG0LzUnJxhDmzw51VI4VSmI2Urn5sS5GEOeGwv1g=;
+	b=xX3ZavOR73br7tLgtEDw70xuLVn+/vfqE28PktEOUCzxpLoUHi/wGx4B9e3sOkY4GLIFWr
+	TQSV6jrlQftc144B33foecOJk5ewYvTnGA+eSPGKQHPqwqW/R7IT6htE7ml8wot+0biK/R
+	cmwfH2yGdJLuNELfZ3cfQ3JFLTOEobk=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797492566;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=flLTG0LzUnJxhDmzw51VI4VSmI2Urn5sS5GEOeGwv1g=;
+	b=Xr2KXnASJHtGDsmZgbtldv8u9hgAIzJpJPh/q2KizmsIuDGPLsS00NC+9a2cIQckuSEIce
+	5B7lJXOnCz6ewvAw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id EA0A41348F;
+	Thu, 17 Dec 2026 07:29:25 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id R/KfIVWPI2v0XgAAD6G6ig
+	(envelope-from <bdas@suse.de>); Thu, 17 Dec 2026 07:29:25 +0000
+Date: Thu, 17 Dec 2026 12:59:19 +0530
+From: Brahmajit Das <bdas@suse.de>
+To: Josef Bacik <josef@bacik.io>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
+	syzbot+31ecad7f62245b251cc1@syzkaller.appspotmail.com, Jens Axboe <axboe@kernel.dk>, akpm@linux-foundation.org, 
+	david@kernel.org, edumazet@google.com, jannh@google.com, kartikey406@gmail.com, 
+	liam@infradead.org, pfalcato@suse.de, shakeel.butt@linux.dev, surenb@google.com, 
+	vbabka@kernel.org, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-mm@kvack.org, nbd@other.debian.org, syzkaller-bugs@googlegroups.com
+Subject: Re: [syzbot] [nbd?] possible deadlock in hugetlb_vma_lock_read (3)
+Message-ID: <ayOPAJ39rhKzLKoj@suse.de>
+References: <6b2160e3.7c4039fe.7e963.0177.GAE@google.com>
+ <ayFielH3MWeSmOK1@gremlin>
+ <1797350932.b611530326074063@bacik.io>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <CAAFOosa2WLf--T17cujJu5CUsN12NNjgTitOvno2LY7jAr1gfw@mail.gmail.com>
- <CAGsJ_4zMbunpn8XbqvNSr5zfM2i23eAZMQX-e9aO6xNhu3Ps8Q@mail.gmail.com>
-In-Reply-To: <CAGsJ_4zMbunpn8XbqvNSr5zfM2i23eAZMQX-e9aO6xNhu3Ps8Q@mail.gmail.com>
-From: Martin Leitner-Ankerl <martin.ankerl@gmail.com>
-Date: Thu, 17 Dec 2026 08:23:01 +0100
-X-Gm-Features: Aa3M54qc4MDGutvdpRhXM2B8SuKktNotvJceFaJ_HajP_aQvS7tnxFTv-dngU7g
-Message-ID: <CAAFOosbzkvpuaGazJjFWbH7wE5tHtQ2PD4=mEo9A-Sjwj3D3vQ@mail.gmail.com>
-Subject: Re: [RFC] seqlz: a compressor for zram, between lz4 and zstd
-To: Barry Song <21cnbao@gmail.com>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Minchan Kim <minchan@kernel.org>, linux-mm@kvack.org, 
-	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1797350932.b611530326074063@bacik.io>
+X-Spam-Score: -11.80
+X-Spam-Level: 
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 8C9741A0007
-X-Stat-Signature: rmkdzeuawzzmh7w5ck7cya7gpb15idiy
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1797492194-122651
-X-HE-Meta: U2FsdGVkX195ZP0rRIav/oS0/lTx9QtYO/m+oKlhhRxfSHyA9Gnr9LrkN7JK7uR48IjDgPuAuaMcKhktN3xltt/lilZUiovpneLCnzIU7yJNuiXNQmBBC0L1SBM3cYOPcsJtYANPaAplp/oN7UPy4vFpp+oqZ+elFy97NedDQATiU2CBLp3pc6AKW5c6ro9e55fHbhlNqq6q4wBEpk3oAX40U26cpd5wBJQRIRY9MQEcCLdFGX+X6la667UctAo7MXBCWBM1AywCysnbepaPfor4cTrtybMOZ9Udgt8vB3DxHSRS1AaoECR5I8sFyuaM6SaaLCjvidtdskEtQIxV6sq4vsm08Rx4sZAuooR82isKf1Yg0A5q+jGc/scfEqfSGVUbI00Zl+6UiaO6AxLP1XDmeeWGcD6joS33aT9NkH9B4+AKgHCkTGLWpPVEotBn0nGVqKkS55++64E7Nso5IPhruhop8eFMQBNb9OZeBLC0tNrdhjpl0K4HhOkoK7BPKgl+Lcb2zLyj9iFenj9+uvrftR5/OouEZ0KAG/G6USAK3m/lS8bNRoVhCxTyeRiPHM+1aPAT3QDI65cRXsUq5MulTfNvjuLDiH3UJtq3fTMENjf7X5DEgaSv9o+TAOGk6s6KzwZitAvzikub4bTGjpd2nwyM5ISW1Ma2BkhAj2sHGICLORckERiQLMFotbHX/4ll2WTQsFJtCjY9D2MW6Vg9Z05x+4AfFwGh3TSBs+9CErknhDod4GySFv2V57LhQXsa6pdurIgOOwmMFJ1NggCoViGSIuEaSkQMtve2UhfRJjyq5XyOOi67TOnCwGxkTj/CY4Ficotdthx8djBHyGybbgsUGZffTg2dfuo1Ee5DDI2M5/AzdjjkXKHT+nCQGUx5+4loL/aZFAsQUh4OME4IU+psghIS4RNJkwyG6c7ZNEsw0kRI2zGcBILQtQ85ZHW+gxs1Uj0UHgOsenl
- BOw7HPhH
- j4uODLauiJrX2XGK7xX4swUjzw26dCUyWgpsTTSOhjzDxCzjH+77i5ZvH2QAinKU8wwcoyp/nmSDc7Ov8BpP1NNxq9GYbMihvw7UZ0VK9wiIWT3O16NAHBVnpm1vAtleT5SIVn7DbDp9y0K2HyLh4tTVPvcYNV0rxnkIps+QMOyxGMBjB1GFMq0JpdVh14Z0+tEjM4szlcnoOY9iKBJuGGEoJDC/WNISfhQ9kRApWjWSwlk8mtzLrbQxl5PuvPVkXwwIgQGQETNnAltuW4M4Bv4SRkWGrPdOp+snBDT0F4SnXTfeXOjYCVtgld5Nbz03BTusCfp9M2FWyFF+paTQoqbVhb3r6RujRuzY2abQ/bI+W6zHENfrcwzcA1QDHNpA/N71E9D0+99Rt7AIX1rYZmNC/nIC69ZFdtNyQHt8BDI87S7PLmd6NkYgd1ZNYDnR7maFjUe20xq8lXrjDkuTezF/ZqiV40h3PuqBtJc/EcM4BH/7pfGDdATFeT9zdYPz9NmpSn8kx3rLyjzGH3Xk3YMsnrcU44MmB1ddJvpIjBiWP2MdAs2eTZNVsj+gMqqFTQxX8L+MruQYev6BkVKWvFriQ4oLQMxHMRa6zwc2sbkmj6IfknQv5DARddyealECtN4C2odGD/kM8KXShlnNAtH5Ofd7igorLSMh43e4f67PguUJtwwqu5hXiVywOgFYvRnnxODd8YETFua3CC9aeQSPJJg==
+X-Stat-Signature: wk3y71zfb3h86z36smc6su16ujfzh6cp
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: E15424000B
+X-HE-Tag: 1797492567-816575
+X-HE-Meta: U2FsdGVkX1/Y0ITFCeifK+HuE/ntFei+1lAVE/hQAeHXSE+1+hstHX1RWfqnPhqbuufJXzFQz/tbxRPlR3lbHf+IEIGPagzXsVqWkYQp2yo3WE34/gKctqsylVyrcN8T0aA269gVaw/2S0Jctfd2uCN9ZqkWqcZ4ABcuSlMWfdhtdcMKiM0P/ljbh655W9N/5hL4uHVytiYXtnGkM6rrC2grD0Oz3tzatR8G8awHUKZTFNZWxhbwwq5yRWPhGzJfl2L2kusE2syTH/6mi4l06d2N/al8YJVWvFMUdOW3QSS8PakYb648QINepI2PPFBITFhcTMVKBvwtleV+2zFtUJlPvsB9YVFLZoXaQpNmJWVSjGnTea9TqKbe9lJcrnSFpM4klZVUf1dyIjH1KuGK2ExkQMFMYXGzmxaCfiXvJHJQSXdhWxcDyfb8MqesZ/GU++pgtgcTyqg5zS2QL6E/EzQRVSlvRgUkjAu8PpONgMDAT8fKCPlrrFQeev8A6xGYl0d9+mYJaHZSB2VXGJS1wKTYwvf/sjj59O0H+lHdxYXGAqmDkx6ugonXUOhLM/Yqj4IY1xlN6OkJfXsvLsRuY1USHctlqPMMCqJcmyz4EidRn2UukeQl/igf17S+yCjFoDYGwvcLidXQd4fF5wTvplIS+sdCWWpkY9aky/1yBaJhruEerryxsE/61hhFFZuM7gSiXwxhWw/MakCMQH6L3yWV9WQaAeD1efXIRReo5F42RWgaX1XTrvnmf8ijo9FV5ti0YubmgiqLXNlCqagWVohojWLNDUFxVn0lhOiP3PT+r/hDnA2G/hmMFUoSYhh5DE1FthoO8RPWFLtxTeFJVIbpKNdEb+Qd7mcXuzweVgZ7vBeUXxVx8k273AsKsri73pAuIfgonf9l2yQwaV+po+CaRmKe/f1/07THjlb9l3mq3y0Fkp/GU3X8+dOr6rery1vnaAiN9QlRadRXF6U
+ FRA52+O5
+ Ckipc5WMC0xoX8foQb9GqySy2Eu7qWvnnUWrlh3TUZSCZgNzPq9U96d/S+zBsSeIX7oKQ/pZ5s2l4hL9ErQ1SRQYoD1Fnh8uDvQ7vqj6OCEuDLDDg5wNkm2eLOQKOgWNqGhjWuVPkCtqRgSjeDkoxi2+NJw6OuS8fk2RJfViwARyYXYo7Nq10Jt+AhLdPRhBAv31UzdaKiqnc7OTZvOTQeTh3qKO5HiZAYzs8nkTFBu/sdnsILxHh7o+3qIHNysW86YwYfFH6Aa6xShUPkRWXU/H83ya6vGhSHv0+1/5tgo57JLpFb2kkQgw0sC1zJKWErsYvy8Y8+ZjyDzpWi2FAtOUX5WKgMihuEZSeu+XDojOElPQ7iAEapwSjHcL0fK2zCVowk92vDgNQtwOovT7auFumutmjHjoI5KlaSdsBRvaFIsgscInj/m4xVBTQNUwk5OmHeTwW7Qie5w096peDSegVTP0OfXRCRYdSjQ0iZpOl5QVRLcqQesRl3lZjGFYXbA5kim9K1//v9PpXk50RXlt0oD/eMAR+gApVc+LxWBkO0LkFH0V4BbPU3nfoOlWt2/O/Ig7IdabW9pDVj2s9D+AzHh8XM9Lm3Ur3C5Ggfx+/dLjAep7d1bUsA6qgwJnbgkRhEEhtSfWu599buHYHSwjt83S373PFJRIFODSwgCTogJKrYLIxlYZ4XKgZZWO9tWS4RijWMLv6R7TtneEj63vcBQArA+N+trItXwP3E/Ss/qtWJ2GFEpt8TemPNXzlPRxNqeOGssrE5jKPiBG7lJvbBlJCqVlBOMy7
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -142,53 +143,29 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Nice results! Has this algorithm been evaluated or deployed in any
-> commercial products yet?
+On Wed, Dec 16, 2026 at 15:17:24 -0500, Josef Bacik wrote:
+> On Tue, Dec 15, 2026 at 03:55:30PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > But it says spurious - 'they share a class because reclassification was
+> > skipped. The class name has no -NBD suffix, so nbd_reclassify_socket() bailed
+> > out on !sock_allow_reclassification(), i.e. the user-supplied fd was busy at
+> > that instant.'
+> 
+> Yup, that's NBD, sorry about that.  It's the same thing as syzbot's other
+> report, and Brahmajit is already fixing it
+> 
+> https://lore.kernel.org/all/20261214084930.204893-1-listout@listout.xyz/
+> 
+> #syz dup: possible deadlock in btrfs_search_slot (4)
+> 
+> Thanks,
+> 
+> Josef
 
-Thanks! unfortunately not, this is just a personal project of mine and
-so far I could only evaluate it on 2 different phones and my PC.
+Hi all, if anyone want to take over please feel free to. I'm clearly not
+experienced enough to fix it properly and taking AI is taking far too
+long and at the moment generating wrong results.
 
-> I'm also curious about how extensively the correctness and robustness
-> of the algorithm have been tested. Have you done any fuzz testing
-> or long-term stress testing with data integrity checks?
-
-I'm a big fan of fuzzing, so I've invested quite some time in this. I've
-mostly used AFL++ and spent in total about 25 billion inputs on these
-targets:
-
-* decoding, with exactly allocated data so ASan can see when a byte that
-  went too far
-* roundtrip for all compression levels, where the exact input has to
-  come back after encoding & decoding
-* differential fuzzing: I let a clean-room AI agent write a decoder
-  based on just the specification document [1] and checked that
-  this decoder matches the output of the optimized one
-* A generator, written from the spec alone, uses fuzz input to generate
-  blocks that are valid according to the spec but would most likely
-  never be generated by the compressor alone. The generator knows the
-  expected output for that input and checks that the decoder produces
-  the same.
-* Adversarial search: I tried a fuzz search for inputs that cost the most
-  time, by counting instructions and turn that into coverage. I did this
-  for encoding, decoding of any input, and decoding of only valid input.
-  That didn't find much, it seems the worst case is pretty well bounded.
-
-As for stress testing, I use a script [2] that builds the kernel with
-KASAN, lockdep, DEBUG_ATOMIC_SLEEP and UBSan, boots it in a VM and puts
-heavy load on the memory with a mix of pages from a real zram dump and
-new content. After roundtrip every page is compared. KUnit and the zram
-selftests run at the same time.
-
-What I think is missing:
-* Stress tests swapped out about 35 million pages, but ran only for
-  about one hour. The format changed after the run, so I have not yet
-  extensively stress tested the latest changes like e.g. level 3
-  compression.
-* Nothing ran on a real phone with current kernel, as I only have one
-  relatively old Mi 9T phone that I can root.
-
-Martin
-
-[1] https://github.com/martinus/seqlz/blob/main/docs/format.md
-[2] https://github.com/martinus/seqlz/blob/main/tools/kernel-port/stress.sh
+-- 
+Brahmajit Das
+SUSE L3
 
