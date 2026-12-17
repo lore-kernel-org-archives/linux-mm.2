@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3CE87606A322
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 05:47:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9103B606A321
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 05:47:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvWfH+cp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROEaDOFQ
 Received: by kanga.kvack.org (Postfix)
-	id 296E76B05B6; Thu, 17 Dec 2026 00:47:51 -0500 (EST)
+	id 94EDE6B05B8; Thu, 17 Dec 2026 00:47:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2479E6B05B7; Thu, 17 Dec 2026 00:47:51 -0500 (EST)
+	id 924E46B05B9; Thu, 17 Dec 2026 00:47:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 15E516B05B8; Thu, 17 Dec 2026 00:47:51 -0500 (EST)
+	id 83B286B05BA; Thu, 17 Dec 2026 00:47:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E5D416B05B6
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 00:47:50 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 78141140203
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:47:50 +0000 (UTC)
-X-FDA: 85552393500.13.2CEFF3E
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 9008F6B05B8
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 00:47:53 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 0F2A6A01F1
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:47:53 +0000 (UTC)
+X-FDA: 85552393626.03.2D68965
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf29.hostedemail.com (Postfix) with ESMTP id CFF5F120005
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:47:48 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IvWfH+cp;
+	by imf25.hostedemail.com (Postfix) with ESMTP id 64798A0011
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:47:51 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ROEaDOFQ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797486468;
-	b=tS8MQ33eilVBnEKgDAiVqPeVzUjm6/cp4hehlnxniPsFyIC924yGLPhDeFGVTyNp5XRQrj
-	JzcXoGKiO1s4+lVT+CJ0gKN4lUN4YZWJA7MfmpAk1GAvkDXMylZCnNt2eH6RhJSTSImdvO
-	Wxl7Ev5b9fwMzpvRZGvrmik6GuXi0Sk=
+	t=1797486471;
+	b=lDtxPDhyQuAAbwCfnuXhJ+i7gkM5HtnINmOBvbVS69pIYzi5HYfC3D+3vECCcuS6dHyYrl
+	XUcQERGuTAFvK0NGHpt4Gt7Bs4/fWqqVgUUyu3ZXMtOXpQTOQco9U58+93xGOOR75YbcLF
+	MbBerEPkg6fHjQD5h/mVDAM7cXAUY9A=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797486468;
+	s=arc-20220608; t=1797486471;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=NYZ5vW3goZo8y1MkAolq2Ssg6CmkO2dmYHfzPftfwCo=;
-	b=RsfdqTwZhr94yOrwLlABkmBeaFdzbYgtcJok0GxZGjfdqZ5SDekPyHhZsyb0V4Kd8PuUy8
-	KF8gB1JiYEPjMKWAI203N6sx7RdyX8q/EIVR4MRN/lpioy4dyKlWvqOeJT6juAsID5HY6D
-	cQZICPEZW05dW3McpEd138SQ0hiEUzs=
+	bh=oNaI+SuETvGkGa8VGu6LvdW9FKIaQewLpIuh6JO6G0A=;
+	b=BWjKbPTpp/a2crkUg27haRNWxcXkGrkJN6xwZn01W0c4TdBjOt1bz0qCooGWqDNsH9Tztd
+	o51s0AE2fJxQy3XH2238X8NOXnRN9F+FECWS2J4hriAGm6kMELhSCkeipnQpCABUmnBZ/9
+	fu8LEjKfA2VD9Kt8VN/xUxi5sKL99lE=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IvWfH+cp;
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ROEaDOFQ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7809661FC4;
+	by tor.source.kernel.org (Postfix) with ESMTP id E8B4F61FA9;
+	Thu, 17 Dec 2026 05:47:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A23D01F01568;
 	Thu, 17 Dec 2026 05:47:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C4C51F0156F;
-	Thu, 17 Dec 2026 05:47:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797486468;
-	bh=NYZ5vW3goZo8y1MkAolq2Ssg6CmkO2dmYHfzPftfwCo=;
+	s=k20260515; t=1797486470;
+	bh=oNaI+SuETvGkGa8VGu6LvdW9FKIaQewLpIuh6JO6G0A=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IvWfH+cppK9slZ4cejarAMKAiPuaOsCW715apu6CqSnd07e7zOZ05oCV6X3VheT+4
-	 uhqvwV+95mjx/IxaPK4H73Qm7BCd0hAxZhQwncT3zTQZfVJaZOrKHWIfoHWO2xZEFs
-	 AbEsi22i6VTZ7EJZ4WO0iogp0MEhGdkVN4+7388sE4sqbCnAfpuZGJSBknSMIumuN/
-	 4jXlQxZw2jfKtCia5VwLgY+1ahml8NCBBdbRJtldLLqpw8QAtpTSwO7spfgQWf/szg
-	 bZ822sPnv3CYs1WY7YNLYCqHWLOigssyLmoLlM91ESdIq+qQL4iExzuc2PUg9imY8G
-	 SIRVfXB2Jog1Q==
-Message-ID: <sashiko-outbox-274535@kernel.org>
+	b=ROEaDOFQiXKpACUHeJa7oXYLdqD1jUCvrhcwFD8knOmOgybgm5xULfAyemzChtEKD
+	 AXm3PWcJuoB8Wea82zPVDzr+Zk1WJeCYBoVK+ajiIg/WDvAA6q3VwAsSIzLqGJHbJI
+	 Ny8UEQbRQQeZSXFQKiax/myB9QSgSABFUh5ipEvURfNhxjxhXIeE/+YCKFLQ2sBRPX
+	 k16b7Lklwpr2AFvNE4lFQsBUDwt6IwND6Cc6zJAU0XbBrLMwgc0qqryXm4sWqEVyjH
+	 Tk0wLpEhTscYvWEsCnuWrWlGBiaQ2dlVfRF2Bh4RnPcwe/56lm6p7+0IcMNoiRLa1R
+	 IEj4bByOl3rMg==
+Message-ID: <sashiko-outbox-274536@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
+Subject: Re: [PATCH v12 10/37] mm: Document zeroing by
+ set_memory_decrypted() and update the fallback
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QW5lZXNoIEt1bWFyIEsuViAoQXJtKQ==?= <aneesh.kumar@kernel.org>
 Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Catalin Marinas" <catalin.marinas@arm.com>,
@@ -84,26 +84,26 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Catalin Marinas" <catalin.mari
  Zijlstra" <peterz@infradead.org>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Gerald
  Schaefer" <gerald.schaefer@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, x86@kernel.org, dri-devel@lists.freedesktop.org, linux-mm@kvack.org, kvmarm@lists.linux.dev, "Oliver
  Upton" <oupton@kernel.org>, media-ci@linuxtv.org
-In-Reply-To: <20261216053807.127524-10-aneesh.kumar@kernel.org>
+In-Reply-To: <20261216053807.127524-11-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216053807.127524-11-aneesh.kumar@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 05:47:46 +0000
+Date: Thu, 17 Dec 2026 05:47:48 +0000
 X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: 7aaztxcmjfo48exojcucjd3kmags5xu9
+X-Stat-Signature: r3oz4cz4r4gj6689ryhtz58k5eb9hmro
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: CFF5F120005
-X-HE-Tag: 1797486468-269851
-X-HE-Meta: U2FsdGVkX19iV6prhJTQKwoHaJcT7pPRB8MxhO2MxWhds8cQL3HHfjAb6yx5njfveD5MMlrEMo5k3hXXsKXhL5DpUGsn7AcXO77dKHDUT/mAS61iyILlsEijUhC0p9MyXvwaB764qFMpM0YCBzdLY9DID8PuX1Jkefuey6f6fUwZyiiK7n8z3hPfG2Wr/Lg/jc4sBUKo06X4ceSjJUsJXAIhn/J1uTz6zlysQu3UGkImoefCr2yPbFF81HuSGzKrEJMade2BYeEshTh4UHZUl4IOAWKsA062lzzqL1xWCubfxYemPTslwQs1gz8XC5kw+IxhBLPVR1SIAJbnJBIvYCg2gmSDNRFqN6/1MucrCJTesLXiAZNJcMjQW7q6aCRBDZvGkb8Rq+TuWiWenNpPqEjvHcn2tdwbpto4jSj0xk0LXRtypeZEf9KE+obKXOo2+BwCTGz8GBOH5Ab2CagA1hPgCI9kUysbVujnLl5iSIUHG7VU3KAmULLbNi1pH5bFrAsb/VNjdyh7ar+LEu0ohhDXn6Bv+JVob8x24x2nlnaH3mIEPDKIElREh0BikD55AYbHuOVefZPY9JjoDyvvKf2l1WjoazFgvlM9utOw3OppM4xh6nnrY0U0Wv+v2m41nf4o6pE0s0/wIv7fci3z/dLfy7Kx3IfKNNa/IbE/0rfPqPXBzKfGbwIVSs/rA+jJuXVoEOy8MnDiFtHV6VFxsiitfbaltN8+NeDB5GO0yh5m6hBNgR8pThoKEZg2Ao733FWxWkw6bnKTXWB01wgACyx21G4bF+nz5c5uo5OhnwIUtjSwBuqvRogtSWbyxQMUAm1vlUmtcBBfuzlKJQD6mWbhSwNzruOqoM84rFxYXaXBSC3gqdm841cZakEdAWIeuCC0jzdb3vYWapfOfwNe208SmFLA0AmT+iL2B6AbC6RM1Dv+gE2f8HV56Pq0F+wlESyXpWrSXlmAG/B/urJ
- Jpkf8j0R
- 36Br0hnf2Czwyz+3Enf4tPKJwbW48/BvWaJWhU65JV4Zrm5bpHg1rzO0aK2nza5504k/Ro8dVjCxi+9hLX6ddwmb4SBfI5OCUX7Qrb4iwzIKbFrGr8n1ss1EIipYsXGrhTR55M3OmCTN7iF68zNhsuUvaGwpcr1YxyNQzg7yGANi6dUJ0moCosHibpo2oVrU2vNQBtLuZeJNDFMCRpQnF4Df4w2EiaC+zz50DCCrZ4DUkrDlQ7IRzkxjpxjBm1K98I8W+vcBmx26PyvzHLSAllBpEqtoZRD8SV6T8faEIpqQKlTA+pnTH+HCj11pt4M7G6dEgiHmM25cI/WqwDkkDck879Xkf5JJ1oXW9RV6RP6+bIUJkjUacOqyYl9/M21a9N+jKcr2MR6cMsiEO/2ZGdFhshOP6uo5fYCCZgapfS+P2S8TeHknrnGYXgQUg8gI4jmJ98adSnN0UXX7TGrKur7ThYU0KiC6X2kJpUh2L5rjOwCePawaWTqVnsF0RL0d5R8L3qxeM/fnyvNj/O3iBOUcLzmcv4VK90noCVq+wIGO+SLHRIBF+iKHlet/Koo0j86ySyhQruDzT/MApB7cHARGXeve4tWogfAsfUJlRHQXvaY4Ao4CIvhFQGaG2ner7F00yUlh9Y9EY/WDyhLSClRYdQALcNNldndfHbARWntOBAPAUYwdVhf4PdvKiAWNj/c/zvdcL+dhhYNgIOt7V4ugszEqNivfUk2yR65Ki53R8vKVP9O4d9de9yU/ZRgRfgELyghiyq1TxZrcjgXFNt52Fi1VZdDxt8S5vn/DuaUfDFeZpIzqnR0n+DA==
+X-Rspamd-Queue-Id: 64798A0011
+X-HE-Tag: 1797486471-970804
+X-HE-Meta: U2FsdGVkX19MIT9zH3iaFPlbJzfZY93Yh4mApm80IA414QLLim9m30NKRoI3tbeCc/93pndr3p0BGi7P7uitm31P4Loitmjsqwzmh4FjbyvGnZiEXZ7WJ/0CT0F8WAYFBBixQNiFzUniOw/APT7dsVOAk89pHd0Z2U5usxKySmDC2L/UF+jQW9K670OWZ1ZTdR2N43lSx5OLOmcAyXwnafsC5iz0Si7P4U4bjnZXHdY2bGNP/OvXMFyPv/TknRWS0gQ3JE/VBabvQBHvTeVG8xJGYMosUhF2G4Rhw2VqmfEmN8wJjnOtzvkrtC5GrJmwV1/6YvNqMLqUG+BJeYm6SbtX6lPs+gIla5aHT8Az60HvJfTMDhgFxYj1O3yphewB64UI6xuJM0DtR3R72lhTS9ZDxwsEHjInCTA/e/brjR6hVeQHHO6oMBveeOrny0m092ca+mDUMvyp34847sr+yRUabF2cDpfp8b/v5ZpwJpUN+yzVUl1nWzt8oOXw1+kjGoXCLgOdAnvEFdEh5WXaVbLt+7ThDao9dKIIQsNo+0sqShAby2YZrnKOaW8V+YDWKOai4EoL73I6vZ2a+ZY2cdNvdNonxcj4xPLDr4vhOST97FVG+BgUCHScl2U9boMMqjItji2U2AR74dXPiOSexDjA5pN7rJvyzO2cCxbLbcc8pGVeXWE8zCqGJAur7X0M5GnH2B0TIB+M4pr/tz2Rj6UxjsfTn1W28KdK1SA9h3Vz+2+TcOKujzPDEQNCWVBq/eWrs32t/lZI0Ru/U4NPZk/KIgmZLfh33UWJI+pL9M+hQ2ykZD52Zcsi8K+sUnIsp45wuC7h1AuSSN8TVWoj1Etc7bWoBn76qkPlE4k68yEt2ZHMU0+VHyW8jQTPIXG3bZ2u/w/Dp22MD23heDK6k9KqTdOoCrH0zbIvC6wCSWdyGW14jyEhkgbj7jrEuWlW4RLmn3tHUy5Ochw0bz8
+ yOsjhEZl
+ nHhfEOr0tb0zhYPFqm4dOc3qoo6uq71ouC0SSTHOmAGOn7TkkXQEgDGhSL+Ds9uFZkXBsJyfYS//zQUYe4oARztO7zx9yiuo7iPZ55Pdco4aaBDu9JTxLskvr9ZD4HKBepPLiZEootIbhXr706OgqK27J7v54GDAl70jSbBxbuIGXb13l6aplFyhG7ocXaWV+xxMW2B70NL0DSkuEW+LTCgSY3H+tUFshqCBkFILvuo9RR1rYz4b46ezrsVB/NHIA9e+4XrBHR5kck9DqYxFESU5Al343Pdp1kzU589R/5+z7c1Glnj7PTvm3E6NNYBAUjHX1FwadUjKrzhAQTYeUA8eHUN6wiBsZ+mAMjeygBSYUpcZyYZEjwf72WWBRgwfTzNYeaKJtjXo7/WyEuGXa5bsziJYUXkNYkFRSHi1QutGr1F6jWhhGqSHWUQf8TlMLjMJoF5Jmv3kL7hzoVwuQ2TVuaVhMDTKz8PSqFdgewpiXaNq/ivmNhshGOF7oyW1BJZ5r+hdi/l8BW1EZ3FdJkqdorRchV8wI6j/RjjP/9DrBQDaQEEwWjo9PqVHtWvZ9CFcADHu5/+jFIMSn2IFH18YPO6boYdWPtTPmKaDGaRx7X9Sj/Ms3YwVjrURgfpc7l0cVzl5Ba8jldIIZ7/8bj0Q9qPTFV91ICZyEaTaMDVRMpQ0/cnE7QRMHjEAxU83cYCAXOiAM3iNrYVUzUZ5VBe34xHAxM+otNvj0rr6KGJ362SEIxunGqVswuWhCMSvPde+XnUHtJ0OGjCLt2Dj2XXfDiCpTUHSzcABk3jaGA6AOCCDSTtqSWjNe5TMbGZhF6ANjXUhd35gaMAW+2XgnTnbhzDcvg71Q4eEp107Njm5pm00=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,94 +112,70 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] x86/mm: redundant zeroing in set_memory_decrypted() on
-  non-CoCo x86
-- [Medium] x86/mm: CoCo boot stall from up-to-1 GiB SWIOTLB clear in
-  set_memory_decrypted()
-- [Medium] x86/mm: redefining set_memory_decrypted() to zero ignores
-  maintainer NAK
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm: stale no-op and arm64 notes in kernel-page-tables.rst
 --
 
-commit 4eba249dff11565d23644e88419e6a6952404acf
+commit 5f3f82d7eb675de7408ad0c1862ea41635d549de
 Author: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 
-x86/mm: Clear memory after successful decryption transitions
+mm: Document zeroing by set_memory_decrypted() and update the fallback
 
-This commit updates set_memory_decrypted() on x86 to zero the memory
-range with memset() whenever __set_memory_enc_dec() returns 0.
+This commit updates the kernel-doc comment in include/linux/set_memory.h to
+state that set_memory_decrypted() clears the range even when no encryption
+change is needed, and makes the generic fallback zero the memory with
+memset().
 
-> diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
-> index 2aea3c72dd75a..17379586093ef 100644
-> --- a/arch/x86/mm/pat/set_memory.c
-> +++ b/arch/x86/mm/pat/set_memory.c
-> @@ -2545,7 +2545,17 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
+> diff --git a/include/linux/set_memory.h b/include/linux/set_memory.h
+> index 27c32fbabfec9..43ab0d62b87e4 100644
+> --- a/include/linux/set_memory.h
+> +++ b/include/linux/set_memory.h
+
+[ ... ]
+
+> @@ -21,7 +25,8 @@
+>   *
+>   * When an architecture does not implement these APIs they succeed witho=
+ut
+>   * doing anything, so a return value of 0 does not mean that the permiss=
+ions
+> - * were actually changed.
+> + * were actually changed. set_memory_decrypted() also clears the range,
+> + * including when no encryption change is needed.
+>   *
+>   * Callers that depend on the permissions being applied must ensure that=
+ the
+>   * architecture supports the required operation for the target addresses=
+. The
+
+[ ... ]
+
+> @@ -186,6 +191,7 @@ static inline int set_memory_encrypted(unsigned long =
+addr, int numpages)
 > =20
->  int set_memory_decrypted(unsigned long addr, int numpages)
+>  static inline int set_memory_decrypted(unsigned long addr, int numpages)
 >  {
-> -	return __set_memory_enc_dec(addr, numpages, false);
-> +	int ret =3D __set_memory_enc_dec(addr, numpages, false);
-> +
-> +	/*
-> +	 * Firmware may scrub pages with nonzero values during private-to-shared
-> +	 * conversion. Clear the final shared mapping after the transition so
-> +	 * that callers receive zeroed memory.
-> +	 */
-> +	if (!ret)
-> +		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
-> +
-> +	return ret;
+> +	memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
+>  	return 0;
 >  }
+>  #endif /* CONFIG_ARCH_HAS_MEM_ENCRYPT */
 
-[Severity: Medium]
-As reported by Borislav Petkov on v11 [1], should set_memory_decrypted()
-retain its existing non-zeroing semantics instead of unconditionally
-zeroing the range?
+[Severity: Low]
+Should Documentation/mm/kernel-page-tables.rst be updated alongside
+include/linux/set_memory.h?
 
-Redefining set_memory_decrypted() and adding the opt-out
-set_memory_decrypted_nozero() helper leaves the x86 maintainer's API
-objection unaddressed and forces untouched callers such as
-__vmbus_establish_gpadl() to pay for redundant zeroing.
+The "Unimplemented APIs silently succeed" section still states that the
+generic stubs in include/linux/set_memory.h return 0 without doing any work,
+which now contradicts set_memory_decrypted() zeroing the range.
 
-Keeping set_memory_decrypted() unchanged and adding a separate helper
-(such as cc_decrypt_memory() or arch_make_cc_shared()) for callers that
-need decryption plus zeroing would avoid changing the existing interface.
-
-[Severity: Medium]
-Does this unconditionally zero the buffer even when memory encryption is
-inactive?
-
-When cc_platform_has(CC_ATTR_MEM_ENCRYPT) is false, __set_memory_enc_dec()
-returns 0 without touching page tables or memory, yet this memset() still
-runs.
-
-On standard non-confidential x86 Hyper-V guests, hv_uio_probe() allocates
-47 MiB of receive and send buffers with vzalloc() and passes them through
-__vmbus_establish_gpadl() to set_memory_decrypted(), adding 47 MiB of
-redundant vmalloc writes per device probe.
-
-[Severity: Medium]
-Can synchronously zeroing the full range here cause a boot-time latency
-regression on confidential-computing x86 guests?
-
-mem_encrypt_setup_arch() sizes the default SWIOTLB pool up to 1 GiB,
-which swiotlb_memblock_alloc() already zeroes via memblock_alloc().
-Calling set_memory_decrypted() in swiotlb_update_mem_attributes() during
-single-threaded early boot now writes up to 1 GiB of newly shared memory.
-
-On SEV-SNP and TDX guests, touching every newly shared page forces host
-EPT/NPT page-fault VM exits across the entire bounce pool even though
-bounce slots are overwritten on DMA use.
-
-Separately, atomic_pool_expand() zeroes up to 4 MiB upfront via
-set_memory_decrypted() even though __dma_alloc_from_pool() still zeroes
-every sub-allocation returned from the pool.
-
-[1] https://lore.kernel.org/r/20261209160359.GAaxl774VMtTFOAMH-@fat_crate.l=
-ocal
+Its arm64 section also still states that the memory encryption helpers are
+effective only when the kernel runs as a confidential guest, whereas
+set_memory_decrypted() in arch/arm64/mm/mem_encrypt.c (updated in commit
+"arm64: Zero memory during private-to-shared transitions") now clears the
+range even when crypt_ops is NULL.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216053807.1275=
-24-1-aneesh.kumar@kernel.org?part=3D9
+24-1-aneesh.kumar@kernel.org?part=3D10
 
