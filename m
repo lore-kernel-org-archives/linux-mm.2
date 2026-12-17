@@ -1,80 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E24D3606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 13:10:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BCE9A606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 13:14:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XIrOtvPT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6WWH6vL
 Received: by kanga.kvack.org (Postfix)
-	id F31AF6B05B3; Thu, 17 Dec 2026 08:10:39 -0500 (EST)
+	id 994206B05B2; Thu, 17 Dec 2026 08:14:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EE22D6B05B4; Thu, 17 Dec 2026 08:10:39 -0500 (EST)
+	id 96BCA6B05B5; Thu, 17 Dec 2026 08:14:03 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DA9C66B05B5; Thu, 17 Dec 2026 08:10:39 -0500 (EST)
+	id 881B46B05B6; Thu, 17 Dec 2026 08:14:03 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id B4FC06B05B3
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 08:10:39 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 432CAA02AB
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:10:39 +0000 (UTC)
-X-FDA: 85553509398.19.E196994
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 5E7B26B05B2
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 08:14:03 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id E85D61201F8
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:14:02 +0000 (UTC)
+X-FDA: 85553517924.27.78100AD
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 886D3A000C
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:10:37 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XIrOtvPT;
+	by imf30.hostedemail.com (Postfix) with ESMTP id 2E0AD80012
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:14:01 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=O6WWH6vL;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf30.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797513037;
-	b=EnhnmQ4tPPPhy19xke3X+HuADZlyF0IuDv8vlOzwzCUwrdvx9e7fCg+dxqhtKF+2sAC4jQ
-	2akXN5Vrt6zR2R9t4H6WnVXLRztD00FhDBwBLlGoCOgJ+h8yiN8W9Xt24feZ7bDj6x+4De
-	3NqqbbLMPgXQQi4xUt40wfsMoqRl/hc=
+	t=1797513241;
+	b=uRLLtwZkyj1WnbJvjPDsjwceTlEpuB6yxAIJTm2tXXqnssW7Q1raVnriYfNsNdNsF30u7p
+	enDpBlM6IajovL/7rdcNET07+iDlXjYhegOBTIDl5YL93BgApZu3FDbpgOaJmL1YZfqZDH
+	TFXLvILyJ4lE6L0btp67ZkEt/v5O7Y8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797513037;
+	s=arc-20220608; t=1797513241;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=s/xL+HqVSjm5WGFxk4djRb2GXLDwHm/qIJbDNXb0Wuc=;
-	b=qPz5s1TyS3RrjF0HuDoa5YDGx3B+E4dQkT/Xu4sBb+KJeF1dP9ubgXGFhVdUw2KHFl1jYK
-	j1eoV7YIE/QTE7PW7ZlLAORBqLu+hXCV+dKMKkwc2GThyaoNGqU0NE2l/+SDKZNY+iHuZd
-	lYN+v4pj8BztP3l+IVBIayIVKZbPD20=
+	bh=wDVFavIkuigJb/0G7hlLCQl3kp+41vOHGwJIReZVHqw=;
+	b=QGm0JlhJaQVirvkN4IyNyN5lj2ydM7IsY1qrzqev7p3+dekdrYXMALWVUyrir/0ZH36KZk
+	CFudVbubYM7OgDQ/wGAWlPMsB0pk3B+oNnwRkPd3Xj1NN8WvbSSWQBPCnq/F7On8qFDSj9
+	1KVdLCFGZiCM7lPGr8EqNd5zRw/A2TM=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XIrOtvPT;
+	imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=O6WWH6vL;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf30.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DCD09618C1;
-	Thu, 17 Dec 2026 13:10:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22A2D1F00936;
-	Thu, 17 Dec 2026 13:10:31 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A651E6230F;
+	Thu, 17 Dec 2026 13:14:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D60611F00936;
+	Thu, 17 Dec 2026 13:13:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797513036;
-	bh=s/xL+HqVSjm5WGFxk4djRb2GXLDwHm/qIJbDNXb0Wuc=;
+	s=k20260515; t=1797513240;
+	bh=wDVFavIkuigJb/0G7hlLCQl3kp+41vOHGwJIReZVHqw=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=XIrOtvPTlDUSO9wAlGGaQ7ed91vaO7rN6CRQDmccgw6uOtb4v5Iiy7qvnVMBIRa+r
-	 D8CkggSVibGzZw+Q/Dg88PwjmaQheUqbY6kC0NoR186eKhC2s+inqxDejkycOmvaVS
-	 eRjvjCJBUMQeTargePxUEw16ocsKQPyqWQGQhEWnK8oWhv1V5tOzOxVxCGTF6f02uP
-	 klHuxBWTgToxZiHScoW7pMn++Vjxvz1971mwhPVvIUbKe3cBT9KYTQ30H+JtL22qEw
-	 a8Ih9Yuhn+nWOk2C9cU9haMjYHH9CEUyRMmPByMxktLu8T7CbFSQGt3dfrktXHShxP
-	 s1ugZxjHWSTeA==
-Message-ID: <c105b76f-50f9-4820-a40e-6e868f07c30a@kernel.org>
-Date: Thu, 17 Dec 2026 14:10:23 +0100
+	b=O6WWH6vL2OTXCAfcDxO7vPzZDaydeXnXJW9KmQAiGVzy7bE7aYHYPXzxS3h1PkCcj
+	 tfIbf9Mq6KA/fDauevgZjNDEr9eFIhDp1jXh/OUHfsmCD0LlIgOme06p2NeRYtEkd0
+	 q3BtwYVm1eHGcR8fIoA1agf1FIbbpOHypBUXzX7vvFrvqWQcnbm6MS+zMKXeodPZLy
+	 oV0TQ5rooOTvciUFrMSZTynUQ+eVubbSU37SemGzCzp+xpaS8c5wxYH+2BGNsQ8Q/Y
+	 KeMahvmebedWz8vTCe499ltuw35rMcLc2KRUM4cODJoBudEzFY1qmDTFebPIbc0dnA
+	 GQggreWKzPLew==
+Message-ID: <1d2b0181-f3a1-4799-bdf4-e6f22706b0c9@kernel.org>
+Date: Thu, 17 Dec 2026 14:13:47 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 00/14] cxl: Add support for credit-controlled CRAM (a
- poison-proof thin-provisioned CXL compressed memory)
-To: Arun George <arun.george@samsung.com>, linux-cxl@vger.kernel.org,
- linux-mm@kvack.org, gourry@gourry.net, jic23@kernel.org, dave@stgolabs.net,
- ljs@kernel.org
-Cc: arungeorge05@gmail.com, vickey.nitt@gmail.com, gost.dev@samsung.com,
- Vikash Kumar <vikash.k5@samsung.com>
-References: <CGME20261217100644epcas5p49f8e333e0c63471c9a221ef170536290@epcas5p4.samsung.com>
- <20261217175353.3734845-1-arun.george@samsung.com>
+Subject: Re: [PATCH RFC 0/5] partial huge: early-reserved, lossless promotion
+ to huge pmd
+To: Olice Zou <zoucaox@gmail.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, Zi Yan <ziy@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
+ Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>,
+ Baoquan He <baoquan.he@linux.dev>, Youngjun Park <youngjun.park@lge.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>
+Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-trace-kernel@vger.kernel.org, Olice Zou <olicezou@tencent.com>
+References: <20261217-partial-huge-v1-0-9a3fbb223444@tencent.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -121,21 +137,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261217175353.3734845-1-arun.george@samsung.com>
+In-Reply-To: <20261217-partial-huge-v1-0-9a3fbb223444@tencent.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: nt7yocmnjjjmpdcsqnkjpeqhgwc8t5na
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 2E0AD80012
+X-Stat-Signature: ejhnhzabfzzbt6eqmnkw3ee47r4xyzhg
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 886D3A000C
-X-HE-Tag: 1797513037-266856
-X-HE-Meta: U2FsdGVkX1+DH2AY7CrpX+dEwWGOp4clHGlbjBNzqRQpOGw2j7yy2n3ARkrioRgHV4pD372lxTdYTU1+1FXZ4OyUME9HTaBXQQW7zdVhuT24Z9R/zJbFbS0DDjMCqGWjqKJmOHhzhSjL/yK2+fSYPGEfVYAruKf6kGfLE8g7EPY3jVmP2koZJ8+en0fR+d9+TjH2dvp7FoV/MLmmKY7g/UGXcUMqFxD2C5N61BBU+4+nhaQYvN/y+i5/wuQWZC3Rgc/W5xd8on+01EZkR22Ru4UynlK6ulTPvFr6C/yrFp/v2zqn+qodIaJChPlDHKFZ5eFXdBwr4NuQr/r9rH6eJkaFylTgRco0cYU+FciXWukT0tHnS9594AWpzHSZh5HsVDJVJNFW3fQXrtHt7QjTybFE6XskRhGl/7CESOPFSGByfGdAfS63OA1brLQbpy0Vj23Xy+lPZyoe0xK+N1E2rpzRC/iBbDcKfJ7vk5fI7qMoPdqY2k+clY9WzOsYlJhENqBaqA6gzCo4FM+NwGTBqlQ3rus53EaRrhtMpn3CJ7OpYMETyFFoalFazarCU/7zEQDvKoOKfeY9G6FQ1Ty+bvwBkOAeyGDdH9diGEz+hmJxmHuKA1Bq4cF/6SjEDTqc/Lk2fLlHLtZBT7TzUNUrSsmKWzIJpotp3wFPZz3UEoy1iAh9tKgWp6wR7B4orYg+GcSvglDP5+CL1J6MelTsLwJS3zz1kGJmmkWIrs6dDMi1SqXxt455arhEMyZRvcFFDsoaQAc61NR+Wm72ENVo9vmCf5Sc1KH5k++aWmke/yZXfJRLSpH30EiJCWz2bL0754X7rA0r3raSm16YkcXndTvsc2C2eInfaychm1BRG9D6n+S9DA6hFnYcqSYyIAFqNNiJqi8ZhduLYYdq+oa1IG4QsidUa+rcUbceedpZnlGK5ombHf7xiXswCZfoMyC0Ptb2lLEGRBJK9fYqnzw
- gpWjKQ8B
- /a1GOSS6vV2WtBYda8OXdxM3rLGjPjCHISEHvnhHTh07NA0vbxK3ebMz48+4FDEH3vvrvd25sBUa5X0UGwvOV3xeUrmNhxirmMWAuLtn8Ahvn0hHUqFH8G0wAkXfKlPAh1f8hBIbtcGtYlyz8AoYlEiAAQ6Cfhb1LER4rJ12qCdMjzJVYoRAfBKtvz8EaKYKhUqGx/kPQexGx4anxvYQZ+SpfWOqO1mMRyCinyrgRL4kSmh733aF682g6MtA0ZVQMiLOXpwmEDG2rix1KoxdFvgsJUAnr6DjGSC9E23UP2DMjSP4xxKHjc646L1lTW+dbJGgeFdLBukHIbIwXXU9REWil0XVI5AoMl+IPYPz5bdtgp2HNSUW/D9hu965XeBiAOlwIm+ExKyUipe5GXuGTYWJrURcXAeW7jJkYJn3cxtt+TtxxM2nJcNy4ZkaH5kUupt6/1aenMBDVX6XZYgqAh9ylBzC9MZDdw/6FBGy1ZDhxvwWLrkTzx/jmwijQ91E853L0+uqzNcG445jpVvh5ctDoR3s8mBxTKV4Gj5pHXCtcPmWgw06gebbr2XRxBKtzMPyT2kjdhD+S0DhzWh6ilfpnyjLK5QCqsIWOhxGRf+BlVvo=
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797513241-844711
+X-HE-Meta: U2FsdGVkX1+3Zy8r1A083DG02O8boY14E3jYQV6K6PEOrm2FAuWZzwsJYScsDmnP9q5vi4oCrsrh0DJ6XpA1AF9Qgi55l1ZQTtsJsT0++lpR7HnOQHL+26fT8QoDKsUns3qR/gl+CZ+hP/y4NTeRfMDS9mjBqw/9Vkjej7zinb742PJ87fbDn3J/wsAbHH7h0s6FlScw0Ab35zxe2k9cWRe5nAadOQDJwi/I2O1//PMkmWvIuo6MAn1DUeD5t1oW6dv3xAIgccUHl/qLmCl8cud1iM7orQ+zwTBY+aRzyCLJQrlNZoLV+FxWHrDNmxi30LMo2OFEtqJZFIUCbrRE7p5xFcnMsVJ9klmdLdnn/8qkLZrTmy7SzLmTOoR6ltzJpiHCcCElrhD/gYS4rgbV/dJYhQumVDq10lf+zFHd/efmYzkiOjz/BthpIj+qoKdveH3iQ5HjGBEDjxaFJHFIjr2P9381IL+MDqsSZI6nmnKR9eQoWaj29e2KTpVEVLJDVFKFDGuqig7gccd19neJs/nHjxAOSRmfJCvYhg3OmsDA6Tz2HKB0BCCvMU+M6rTULFdzrq1ebyhDiZhkQd+yNjQ9PqCGf8zbeA4PX/eq6yYILrHmKRv3E3RDJgnckAdb1LIFfO+L0NOHBPx1M86Ry8TBYpBgai4C60cDiw4zHquHwxs7sH95jTT9EQsrH2t0FOha0M9kP8GspTCX8zRicMHHgSkB9rrLDu1o84J0UlaZoZJxncOtzEsEtaEGd9/uH6GpbF3/q7012yLdl13iBk4JUNjB0ouys+QzmSBgd0FmgTqk6j9PeYQF0pe8RKIES+zL4G3GA/o+YePyARf0R79XC5sROaehulGGFvz2W3m500u2OVhqUB/qliC/1cKZaaKEO2NxJAeEA8qNqy1gfBvCkZEpVwuTOs9TFfalcTf9tdMZ5jvkGC8WZONTQdE0kTIp3PYTppE2YfbFGmH
+ NGOoEfB6
+ MDVgkeRQv+RnGdkdWED3OrndHDvcaLUTxYnGWnyAZDN6/Hiz9vOx7hUeBmTDSrsg4kq1u3+4UjZUfsRa/o59AMWRDeiVYF4zZm49gaZjqhdlyJI0cF4KSQf5rgp7svqEUUoizjnc0RtQbiGNhMnVHEqtDz6ELMWtnGQDdMS0nB1o+v0bTbT9ICFSbSr78hH/JiN3+G/q6FwRjS2vYJnJ1KB7khezyIDjQdUxRv3J32/rGE2Z7o+VhZHC4P9EK9Ig15JlPdUdDT2LwHG/alhpThotIYeiWg1pyisZoTyy0vPsNcq4nfioovpqM2gk7s3jQxr1wKxJ13lz70uZttAnE1V6ba14NmtMUei+a45nwWFmadFFH9pFkEg6rITv7ihbFvNDl2POCTMHV6sugNQOpqE5zZP0abYOo4dhvAAT2ifuv571mA1OrjKKIwb2z02yDWWbHmzwV5HDAh3nWhny3HjYOyxZHjRDNSkex4W6h0VAyvb0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -144,20 +160,93 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/17/26 18:53, Arun George wrote:
+On 12/17/26 13:17, Olice Zou wrote:
+> This patchset implements early allocation of 2M huge pages with deferred
+> promotion. It was motivated by vLLM workloads where large amounts of memory
+> get pinned, leading to severe memory fragmentation and eventually OOM. To
+> address this problem, the following approach is taken:
+> 
+> 1. Aggregate huge pages early, instead of waiting until the khugepaged
+>    conditions are met and then doing migration. When all 4K pages on the
+>    machine are heavily consumed, khugepaged can no longer allocate 2M huge
+>    pages.
+> 2. Promote to a 2M huge page losslessly, without sending TLB flush IPI
+>    broadcasts, while still guaranteeing TLB coherency across multiple CPUs.
+> 3. When the machine is short on huge pages, perform a huge split after
+>    memory shrink to reduce intra-page fragmentation.
+> 4. Compact multiple partial huge pages that are in a half-filled state to
+>    free up 2M huge pages (TODO).
+> 
+> Real-world test results in production:
+> 1. The supply rate of 2M huge pages increased by 30%.
+> 2. Machine-wide memory fragmentation dropped by 50%.
+> 
+> Core implementation:
+> 
+>     write(0x200000, 0, 14)
+> 	     |
+> 	     V
+> 	------------
+> 	| pmd none | ---> partial fault -> 1. allocate pmd with partial flag
+> 	------------                       2. allocate huge folio
+> 	     |                             3. set pte0 with swap partial and
+> 	     V				      map folio index 0 page
+> 	other fault
+>     -------------------------------------
+>     |pte0 swap| null | null | ... | null| <=  512 ptes
+>     -------------------------------------
+> 		    |   page fault in index 2
+> 		    V   folio_page()
+>     ------------------------------------
+>     |pte0 swap| null | pte | ... | null|  <=  partial folio fault map
+>     ------------------------------------
+> 		    |   page fault in index 2
+> 		    V   map the offset page by folio_page(folio, index);
+>     ------------------------------------
+>     |pte0|pte1|pte2||pte3| ... | pte511| <=  512 pages of huge folio mapped
+>     ------------------------------------
+> 		    |
+> 		    V  later it will be lazy transferred into a huge pmd
+>                 ----------
+>                 |huge pmd|
+>                 ----------
+> 
+> Olice Zou (5):
+>   mm: thp: add PARTIAL_THP base operation and configuration
+>   mm:thp:partial: add partial large folio fault and partial huge pmd
+>     transfer
+>   mm:thp:partial: support transfer huge pmd
+>   mm: thp: partial: support deferr split partial huge
+>   mm: thp: partial: fixed some pte leaks of partial folio
+> 
+> arch/x86/include/asm/pgalloc.h       |  18 +
+>  arch/x86/include/asm/pgtable.h       |  21 +
+>  arch/x86/include/asm/pgtable_types.h |   5 +
+>  include/linux/huge_mm.h              |  31 ++
+>  include/linux/page-flags.h           |  16 +
+>  include/linux/rmap.h                 |   8 +
+>  include/linux/swap.h                 |  10 +-
+>  include/linux/swapops.h              |  20 +
+>  include/trace/events/mmflags.h       |   9 +-
+>  mm/Kconfig                           |  17 +
+>  mm/huge_memory.c                     | 764 +++++++++++++++++++++++++++
+>  mm/madvise.c                         |  14 +
+>  mm/memory.c                          | 113 ++++
+>  mm/mremap.c                          |  11 +
+>  mm/rmap.c                            |  74 ++-
+>  15 files changed, 1127 insertions(+), 4 deletions(-)
+
 Hi,
 
-> This RFC series adds a credit-controlled infrastructure in driver layer
-> for thin-provisioned CXL compressed memory (CRAM) devices. This approach
-> introduces a device credit based write control for thin-provisioned
-> memories. This work complements the 'private node' series [1] by Gregory
-> Price and together they make it possible to access thin-provisioned CXL
-> compressed memory safely. 
+please explain to me why THP maintainers and reviewers should dedicate even a
+second in these busy times in looking a hacked up, way to big RFC implementation
+from some random person that never contributed to MM before?
 
-Didn't one of Gregory's earlier series include some CXL compressed memory prototype?
+Especially just before a well earned break?
 
-Anyhow, it's not a good use of our time to look at this driver here until the
-private node work is in safe waters.
+You are correct, it doesn't make any sense.
+
+So happy holidays and /me marks thread as read.
 
 -- 
 Cheers,
