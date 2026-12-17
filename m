@@ -1,173 +1,111 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8A202606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 17:19:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 17212606A338
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 17:22:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=k+WWSMZt
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I4JkKFf0
 Received: by kanga.kvack.org (Postfix)
-	id F39A96B05C8; Thu, 17 Dec 2026 12:19:56 -0500 (EST)
+	id CD6D66B05B2; Thu, 17 Dec 2026 12:22:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EEA746B05C9; Thu, 17 Dec 2026 12:19:56 -0500 (EST)
+	id C80436B05C2; Thu, 17 Dec 2026 12:22:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DDBFC6B05CA; Thu, 17 Dec 2026 12:19:56 -0500 (EST)
+	id BBD5E6B05C6; Thu, 17 Dec 2026 12:22:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id ACE846B05C8
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:19:56 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 3C5D1A7EDC
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:19:56 +0000 (UTC)
-X-FDA: 85554137592.30.8DB7BFC
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 57EAB1C0013
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:19:54 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=linux.microsoft.com header.s=default header.b=k+WWSMZt;
-	spf=pass (imf18.hostedemail.com: domain of namjain@linux.microsoft.com designates 13.77.154.182 as permitted sender) smtp.mailfrom=namjain@linux.microsoft.com;
-	dmarc=pass (policy=none) header.from=linux.microsoft.com
+	by kanga.kvack.org (Postfix) with ESMTP id 96BCF6B05B2
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:22:42 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 2EAD6A7EDC
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:22:42 +0000 (UTC)
+X-FDA: 85554144564.02.057D184
+Received: from mta0.migadu.com (out-238.mta0.migadu.com [91.218.175.238])
+	by imf26.hostedemail.com (Postfix) with ESMTP id EA081140012
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:22:39 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=I4JkKFf0;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf26.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.238 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797527994;
-	b=VHma0UQKBE1oV0wiW+mmfqoBO1+ajUcn9FeMk6WwV2z/6bbkgDE3n+7eGCiQqN/7UomQSi
-	750OxdH7k2virSg7K8tpMFsQzBhvGKtswccEoVopbnzmqhQQyS5Je9JUCHpr0+5SMwO7PF
-	elQSKUqpdIMghnzQrynYFrTxmiYwNno=
+	t=1797528160;
+	b=gIyNDUjdGPPKeAE9ceaPR2grXYIsvnJGogIK1qut6tW4wyGsOzlzOSWjVek/XeKN9D3WhN
+	xLWj3+Luyo/wOVUj1dvNCNZEccLE33obMLMoFe/BfceuBcUPXaJDkO+8ZwbSiF+wnf5Noq
+	AD8lkJKQb1X3lvHbytXVaAeGcJDhcd8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797527994;
+	s=arc-20220608; t=1797528160;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=s1l/VJuQWdNo7ld2aF/MKPnlZ8YxhGIQ6UKfewgeAVQ=;
-	b=4dQrBXCg8uPA8JRVe4knwGrHQwijYb/R/M19O52xKtle5+e9szCqbh2nTeEEdbC423jt0G
-	oH0L+DW546CcHl/ElOO+lMPu4TUkuOvx/8ala1HCrZjqOhSXLL0BDNGdJKW0OVZ9sZDLKp
-	zZjCz4eFwmA+hjLFmfMc7wycNQmsbpY=
+	bh=Qn55dsP3vGNhrnRXjlnmPLzY2rmw0gs9ycKttnxmuuo=;
+	b=NZaZCQiCPOw0VIIGrPYdA5kuskfnTtB6JBhAo1zNSI0CzliUeZbYiGZ2VVPISbsRv6RD19
+	hmyN7aWWZLl8qMLhz9qMahvPt/W9gB59tKp2vmVaqWh3xRycSPjox+Dlqm6Wu/Ew+ILPkX
+	mrgtWucaYtKhuM/MZSw+eJtJvRP9bF0=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=linux.microsoft.com header.s=default header.b=k+WWSMZt;
-	spf=pass (imf18.hostedemail.com: domain of namjain@linux.microsoft.com designates 13.77.154.182 as permitted sender) smtp.mailfrom=namjain@linux.microsoft.com;
-	dmarc=pass (policy=none) header.from=linux.microsoft.com
-Received: from [192.168.1.70] (unknown [52.172.102.187])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 7120320B716C;
-	Thu, 17 Dec 2026 09:19:32 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 7120320B716C
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797527989;
-	bh=s1l/VJuQWdNo7ld2aF/MKPnlZ8YxhGIQ6UKfewgeAVQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=k+WWSMZtVOWRrBNcyl9Jsc/72dXu/3cFMt1/Uc1AdMHlmzt21Drtwf4kppcbCAZgH
-	 0E+NsBmeOkMAqKjIGgidOG4+22usxizxyrhqqirLe3CA0QXjQuCOUk2ErUUAFftBwQ
-	 txeutTokWR3YsMoUrpEAgfWJka80A8QJNVlBoM4w=
-Message-ID: <898a81ae-ef7e-4111-977a-557c8aa459fd@linux.microsoft.com>
-Date: Thu, 17 Dec 2026 22:49:29 +0530
+	imf26.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=I4JkKFf0;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf26.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.238 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=xG088Bg+f55YJBSg5Y4mQY5eXUdS+F4cfSnRQbJufkA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797528157; v=1; x=1798132957;
+ b=I4JkKFf0OmPUYdgyO2yeJIh2vsk6juMAMfZ/4bkJY0Ae7/2IAdkuw8xcjy1PgAYS/BS8f120
+ 4lJYYKibWfMYvr0ya5JuhEe7WOW/roP6NYfC3jpRW684JYMoEyqEl+jOwj639UhGjBxss2SGpBK
+ kIri8RZTI7JKJV3N3LLBJRe8=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 89f13267f0f0affe;
+	Thu, 17 Dec 2026 17:22:37 +0000
+X-Mizu-Trace-ID: 89f13267f0f0affe
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 17 Dec 2026 09:22:32 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Michal Hocko <mhocko@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, David Rientjes <rientjes@google.com>, linux-mm@kvack.org, 
+	LKML <linux-kernel@vger.kernel.org>, Michal Hocko <mhocko@suse.com>
+Subject: Re: [PATCH] oom: oom patches will be routed through a git tree
+Message-ID: <ayQaHTWYG0j9oAkR@linux.dev>
+References: <20261217153404.454039-1-mhocko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 10/28] mm/gup: don't follow special PMDs and PUDs
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Andrew Morton <akpm@linux-foundation.org>, Balbir Singh
- <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>,
- Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>,
- Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>,
- Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>,
- Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
- Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>,
- Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Michael Kelley <mhklinux@outlook.com>,
- Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>,
- Gerd Hoffmann <kraxel@redhat.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Anshuman Khandual <anshuman.khandual@arm.com>,
- Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
- Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>,
- Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
- Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
- <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-10-294d43c772ab@kernel.org>
-Content-Language: en-US
-From: Naman Jain <namjain@linux.microsoft.com>
-In-Reply-To: <20261216-fixes_core_4-v1-10-294d43c772ab@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
-	aws-us-west-2-korg-listserv-alma10-1
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 57EAB1C0013
-X-Rspam-User:
-X-Stat-Signature: g9uc7s9ex8r8h9zsh9smetcwzn91auky
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217153404.454039-1-mhocko@kernel.org>
+X-Stat-Signature: zh8zj5mjo6z45bkuci6cben67u8mhe5o
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1797527994-205140
-X-HE-Meta: U2FsdGVkX18mCSfbLIXBe93AuIWLI+F7UqM1/l25BacFWVKBdjBnVdmJy/sFlZIQY45gPpRTSlk88yt6yDRW5hbRXUFnddYhEM6setTwJUnwG/1ed4y5G1ngAI84i3Y6IJngk6FK8IAHfnfEJOPglE1SfPb/h7x/xbfPfmjTwdcE4cds9nrm+KMYxcoPoNQnpFQDEQ8wvbFU8wM2/9eoAOgxWejCkdrCb9ZLNjGjZ0gkf/VHmmJ1W5K/QFIcqYZi9s5vYc4gnAY7E/5vIdFNiy0OrUe6IpCarsnTwdZu6vtwdKn9YA4SrtTj170EHQzmipI/JVgDCAom3qmCI44GoEoso+jlZHxvXTs+xuzymQnOEBJhbo6xVGD0id4rhHxUrHgwWXV+Oui+ubdh2PhXClU9E37jdWsLKfmXswkTtun9Ua8lbMboT6XO/XzhTkJ2w/kyfWCLce7lE1ED05zWvtfLVTzOezDm9CAUzcgarUNM2gJM+CR7r8sEsT33TjZnHJkbbw8PCtRRTSmNdJ0lCDIpb5wzFrjWELfOjEBhc1icY3KjEPZoYkkpPuy58VyuDBKFjcRY/Nn72HFwQAkE5nVFzNSfgUf2pgVPeH5w1YKWrw/3tUjcWnU29XLhPbJJ6IihywSxpFSbDVnYP0vYyQvMg8m6pSZTWW1kNsQEImDE4rmpyQR7fzRbqrLwtdKcjKh5SiZP5b7LEQvUpmn7yZQUkhTJfOSsyjKJ42yq172h5xQaqIorhbqbwSNZbScKT4SF1+fGEbC5P2hQYf4Fq3z/uhXtLN0DHFtVE9JvgDaMKF8Kkowg7xppZbjQsPFVb+5t15cdCeFShwgdjWXlJcVt4bxcv8pXLYIt9kIILhGqk7MhX8BTEFhbLetICzIP5j8pVLEnH7VqkUNHhJ5jnwMelvZpzz6X4Ln1eeUuFrRzGTd9YfMmNftOo/tzBEQ1PUlNKCtselkbQ+Qe1zX
- OvAzj7UX
- wGToyXTBlJCuXoBGYpvoNmLSQn9Tythh8RrB+d/LQJn+ccRqSueToqvIBdAfThnmE4oPOEgYYkTxNYpLM/7d3J6PvYW5TGYInc+N/0F22kd+4tOIz/jmdB5qCRvYIWYw2VCVyTew+or+yRxQYiBX3QSbXtgO9pOQSEVoPbjgjC3f+cIDIzF60dTn+dD6vtMK3rzGcLeSM5VC3idSdODpuZphIdcIuZQ1vxkNQlme8q8XYtr+yIR1e0JX1x1FUEutGVXagTmI7xwCeryDT6IWhIS7cRmCoO2gVvballU4rPY+Na4+N7GsLMIEi28Hj/g+RJE7uwMLz4/va2tTd6eVQfhc71EaH2due8qxe5qTssxGIy7hWq0W6BlTAMlExxomnYF2SLwBZXAyIlRqc7ka+lZzwSPqbntAh+2juzgLafk4sdYvOlZvoIJb5gDonEzg5h5attkOr5M5VWNtpKrDDJKeMCHpN7VmV3TdCbEvULQNDxznZF6llIGMqS9YUx/xcrb6n19itzQ/1mGYYaWYjUznfQetoY7heHuR7xJmrTX/0RRC77MqPfnRqgMiDdscU6nCQR1iriuR3uDA=
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: EA081140012
+X-HE-Tag: 1797528159-631876
+X-HE-Meta: U2FsdGVkX195ZZ19LfQaaMJfTT17Bu185Kb0sO/UfmFPK8zrMjKUoVbamhDCeIYQXubHb6NIW64IhPOkX53S6yjcCMW2lyq7wfmHqk3NMDF27gi0jjIzlRUxQ/BCUKqjVYikVr5rutJvlfC5bC/IWWdw5pb84Ynv786gKRQafK9Cc8nSZlSfiUO2uLyMo10CppBtO1ZqZeRjUQL5775gxKa4/pJrbZ3mWC1tuO5exSYnkplgKNrkDx/+zc7/0JE/4f8G1SlRPWRFNOE/QEkiAj4F+iYrmA08wmMs79ZoHFFL2EuENZ7gqAYN8y74zdUUJ60p1mGmSG0PHkH/4Lr23XOrJ/VKOpBTCxYngTKBCifpzM8t3rTxxEznNKBxrykYNxnWzyVb917W2emBAqGQsbqeVqFi+6PA6oX4yeam3XEv1MhIM6aguPxd4YnqEBx0zJk73YTGzHHPhXiE6G77dBPaniObAv+x/e04A74joXWs3SaO/LqofMPkaBhIWY3rJMYvYK96uqr4kPJPy1NowiA9XETdLlclFjY1NboRL00LJJV66IRsrj7aENGmnVsj4KblCPrstJe11QcAmKGwjOiuE9nHk4a7CT1MYT/pb4HnI+KELG1rB/8jeTzKTRpjSfKTnAgajO/x1yYf2KHozhVP/zk1oHmqhT0peyheA82LaYe5CI3sigLBvnqcJBPo7e5uEG5t/G2j/mRf49d8487fSJHSADrL+j18Yi27e1RSe052vTrpLuJ5Z48v8rLKMfJoKGKOZWZOOrANTZJQH3K9FqvNw7h/ZvX3cv0/zFrWnujJecDmse7B1r4fBaLW7E4awi+SYGJswnYOH45MBf4T9++Bzkl9IoNY6GBD0VlfFIBtYryx114c+eeRGXjM5BEsemnyolkf2Xl2fsv+31Me2MKbXxMZlAdnUVWywZOkUlF6gtSlt1OFFZS3wfiCJGDAHcQwOo/fk62fkXH
+ 7Z8D0Y3Q
+ QZGAmuPCOVooEbSY5Kfpi+2kGms16cNBml5vfwT1b7k5Jkvl8gk1K2uyOPXnoF2ycfx5S4gdz4aOn0mkt6U0sTG8o39dmv9KSeVp83Xo4/kX8FE1/tLxGQx1mdT/zdgeg2JLwVWjS/mPF6QAd99wFPlTOLFCifD57/z1kb/iOiSvkd/nZ4wN9OAFgj8yUm9rjyNSyuXE8zcNr492VF5ZmbP2xywjIGKsi7jxP3j910Iv/q54k16CusdlKvK29kQH9TPP8KNBnNkk1koIm9bfm0vYhXDP/CURSM4qwDFGRf5QnqXaG0b0bWuykfXedsNwtoEcn83s+tip5fSUo6FYDkGskmVsKu4jvPqnwAAuCnmE4btbmUu4pLGuGSdUU/x8TQkV9kndJ0oWaLUwHZiQHxz/7ybcyg41crpnbw/mbH+wQKjfWi09kS43TFP0NbQxCpYPdmocIEwxPriNYMflY0sHRm5iFGb/Bmn6x5X69To0nsvG6swZB3z6CWdwCSDLl7FyfB7GG1oD/Sp1/fYNtdWZOviEFQ1GpAublANXAQoW9/Xgnlmke+tsv98B2B1nX9LQ86T5aXy+BfHXGMS+uG4LOFQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
 List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
+X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+	aws-us-west-2-korg-listserv-alma10-1
 
+On Thu, Dec 17, 2026 at 04:34:04PM +0100, Michal Hocko wrote:
+> From: Michal Hocko <mhocko@suse.com>
+> 
+> related changes (those that are covered by "MEMORY MANAGEMENT - OOM KILLER"
+> entries) are maintained through a dedicated git branch in the memch git
+> tree (git://git.kernel.org/pub/scm/linux/kernel/git/mm/memcg.git oom/for-next)
+> PRs will then be routed through David's mm tree.
+> 
+> There are not that many changes to warrant a dedicated tree so this will
+> piggy back on the memcg tree I have access to already.
+> 
+> This is effective since 7.4 release cycle concludes.
+> 
+> Signed-off-by: Michal Hocko <mhocko@suse.com>
 
-
-On 12/17/2026 1:33 AM, David Hildenbrand (Arm) wrote:
-> follow_huge_pmd() and follow_huge_pud() are so far not aware of special
-> mappings that don't map a normal folio; they only handle the huge zero
-> folio correctly. vmf_insert_pfn_pmd() and vmf_insert_pfn_pud() can
-> install such special mappings.
-> 
-> GUP-fast rejects such entries (special PTE/PMD/PUD bit set), but ordinary
-> GUP only rejects VM_PFNMAP, not VM_MIXEDMAP.
-> 
-> With VM_MIXEDMAP, as used by /dev/mshv_vtl_low with large PMD/PUD,
-> GUP can end up grabbing a reference on whatever pfn_to_page() returns.
-> If the PFN has no memmap, we can crash. Otherwise, we might grab
-> references on free or frozen folios. If the PMD/PUD spans multiple
-> folios, we take all references on the first folio, but unpinning drops
-> references of the other folios: we leak references on the first folio
-> and underflow the refcounts of the others.
-> 
-> Let's fix it by using vm_normal_page_pmd() and vm_normal_page_pud(), and
-> handling special entries just like follow_page_pte(): fail with -EFAULT
-> for FOLL_DUMP, keep allowing the huge zero folio, and return -EEXIST
-> otherwise.
-> 
-> This has medium urgency, as it can corrupt folio refcounts, but only
-> privileged user space on OpenHCL can trigger it through
-> /dev/mshv_vtl_low.
-> 
-> Fixes: 7bfe3b8ea6e3 ("Drivers: hv: Introduce mshv_vtl driver")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
->   mm/gup.c | 22 +++++++++++++++-------
->   1 file changed, 15 insertions(+), 7 deletions(-)
-> 
-
-LGTM.
-
-Reviewed-by: Naman Jain <namjain@linux.microsoft.com>
-
-Regards,
-Naman
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
 
