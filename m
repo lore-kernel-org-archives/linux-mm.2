@@ -1,70 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 334BC606A334
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 10:19:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CA722606A32E
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 10:19:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epNQJckj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h27xnJYG
 Received: by kanga.kvack.org (Postfix)
-	id 48B2D6B00EF; Thu, 17 Dec 2026 05:19:42 -0500 (EST)
+	id 06CC76B05B1; Thu, 17 Dec 2026 05:19:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 43B8E6B05B1; Thu, 17 Dec 2026 05:19:42 -0500 (EST)
+	id F11A46B05B2; Thu, 17 Dec 2026 05:19:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 352846B05B2; Thu, 17 Dec 2026 05:19:42 -0500 (EST)
+	id E01256B05B3; Thu, 17 Dec 2026 05:19:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id CB97C6B00EF
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:19:41 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 5E4681A0294
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:19:41 +0000 (UTC)
-X-FDA: 85553078562.17.4662899
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 6C2DE6B05B1
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:19:43 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id DF047140295
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:19:42 +0000 (UTC)
+X-FDA: 85553078604.11.A88F8F3
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf15.hostedemail.com (Postfix) with ESMTP id B6C9FA0019
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:19:39 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=epNQJckj;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf20.hostedemail.com (Postfix) with ESMTP id 493F61C0016
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:19:41 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=h27xnJYG;
+	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797502779;
-	b=2ADvhuCQ5YN4ZseVpjWThO1G4igxuQloiMAACdNFMeCzKE9SsxOcTaNQHD1DsoRXzUwK0W
-	9SCR5+Fkz4jtZzNVZcs3FJ02oaozwHEO4jLtBPppuSJWmJoRWg4iYjdTjiEGjTHC3Qwku/
-	/zfU6XgRFLeRJsN++75qDRiO3XTJ5GA=
+	t=1797502781;
+	b=ST0JqLbaOzhh2e5bwol+oEGAAZ4fWJlFQYEnt6yMhYCi4lybp+W8fVosIihi+TZwu+ar/t
+	ZMlUl4ycSWE/sod8nhvb50bR4EGNnQ8Rs0DbiTzI0Ku4wqHGcCOIuFtt/O5NZlHZvLWjmW
+	i8sAvSfSXEVJiIKbgLzDT2xt+FbPZ8U=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797502779;
+	s=arc-20220608; t=1797502781;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6Y7oHWM2fJcHVgIa5v3yEFRqRtqBXeNMzILo55XvqVA=;
-	b=T49ZGpgn4S8vefi2lZsT+OWIllBRngUMNQG5SqqTH/9LxK1ZY43/kV6g/B/779VQuFX1X1
-	rCyCu6mNjo1+iL+6TeenAUlccnPeXrQY9IA0LUOTDmuGF7LCY9e6Hc45gJm77DokWrq/dl
-	sKY1C68f1QYaCkF9FOIiCl2axRFwv1U=
+	bh=9CnNvE/VdDQL5KH016k0LSHUsOsqA97uF9BEBvRqkfI=;
+	b=jFWTx2K6iHGr3DcWsNtSCVXullK6oryl6ttQqnlb48ttE5GkRCUHUWBe774lOCQjKCpwQY
+	se3bu1StmK41NaoQ+sj72l3RHk725mjZmW6UuMb66Qtz2FQDbxazxuVUSDqyPCnJ3KcFNG
+	T9m3CoiL+k6PkMyUIIr5KzeGFl+maB0=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=epNQJckj;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=h27xnJYG;
+	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 44D4C60619;
+	by tor.source.kernel.org (Postfix) with ESMTP id C990E621EC;
+	Thu, 17 Dec 2026 10:19:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74DA01F01564;
 	Thu, 17 Dec 2026 10:19:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAA3C1F00936;
-	Thu, 17 Dec 2026 10:19:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502779;
-	bh=6Y7oHWM2fJcHVgIa5v3yEFRqRtqBXeNMzILo55XvqVA=;
+	s=k20260515; t=1797502780;
+	bh=9CnNvE/VdDQL5KH016k0LSHUsOsqA97uF9BEBvRqkfI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=epNQJckjMJY73MGkSCEnrzE8bbKQ4c0+ntI46e5TySdwF55TyD1o/r8yB2s0/aJiZ
-	 g0y09a1aRCJr5Of87SrnQgi6S30Ss51rq3fo3cv7HvEKQtXFpCahpr/QbksysMpzEe
-	 IJMg+Dy23nmEX8Bqjeaaifd6amculVN3frA5SOF656BIiBnYr7QWlDcfc/8q5Is7tS
-	 djBM+mObclqGkYEym1Ddj/FFv9ynDZn/8C/GVDIfb3NV9HIRgst6Ht+7FNvO4VEG2l
-	 66uty4h/XdatE9rPWUIaYa/zWWd8u8y3CZE+eAhOKUlBubZYUc22QfWxix1EqAtVOF
-	 6PUSwZ4zej28w==
-Message-ID: <sashiko-outbox-274973@kernel.org>
+	b=h27xnJYGj2xMFx1gBDPzBb2iHOSC/JLgtgqLZGzT9xkw3APd6gvaVowjCVM2BqtiN
+	 I4DGR1NUqBR5ftXFurNvxYCPf6o5EF0YMxh+fcdBtELODXP4iod2jJ3IvNQMtCAf7c
+	 MogE7fudtZXLmS6bDRTC8TjiILphfR0L20GJQ3YmWPGQf9WAYRUKrmDEk89ifwIVvu
+	 rGymGZ80ou2PfhFF7nTo6K0KvNgB3s6DDxzz1U793j24q0sQ5h0K5VRMPLeK85VPuQ
+	 G85bZDzcZyFiujnZ9bPPG4n1Mis/CLvma5TDdUFOnZrnJjPG8g4U8YyeTzxYF4/A3J
+	 yd14xn4BX1yIg==
+Message-ID: <sashiko-outbox-274974@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 01/40] nitro_enclaves: Allow the CPU pool to span
- NUMA nodes
+Subject: Re: [PATCH v2 02/40] nitro_enclaves: Add NE_ADD_ANY_VCPU
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexander Graf" <graf@amazon.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Arnd
  Bergmann" <arnd@arndb.de>
@@ -76,26 +75,26 @@ Cc: "The AWS Nitro Enclaves Team" <aws-nitro-enclaves-devel@amazon.com>, "Jonath
  Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Mike
  Rapoport" <rppt@kernel.org>, diapop@amazon.com, mancio@amazon.com, mknaust@amazon.com, nh-open-source@amazon.com, kvm@vger.kernel.org, virtualization@lists.linux.dev, linux-mm@kvack.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <a9e41994a4e2ea6dc662c31f36bf72236b084723.1797067767.git.graf@amazon.com>
+In-Reply-To: <60eff6bd78ab07ef423375e6f4f86e5cf4ceeb12.1797067767.git.graf@amazon.com>
 References: <cover.1797062402.git.graf@amazon.com>
- <a9e41994a4e2ea6dc662c31f36bf72236b084723.1797067767.git.graf@amazon.com>
+ <60eff6bd78ab07ef423375e6f4f86e5cf4ceeb12.1797067767.git.graf@amazon.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 10:19:37 +0000
-X-Rspamd-Queue-Id: B6C9FA0019
-X-Stat-Signature: shd3w6mfw7g8n1nknxba7t6osuiefscr
+Date: Thu, 17 Dec 2026 10:19:39 +0000
+X-Stat-Signature: 8yg7khemsptnebmhf98g6br6yt9oucbi
 X-Rspam-User:
+X-Rspamd-Queue-Id: 493F61C0016
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797502779-782739
-X-HE-Meta: U2FsdGVkX1+Ml0YYqUW+N0fP/YGIMyPEHNZc39ytAPElYnJo0inxAgGlBAdETUT+BJjH/W1GkPwHi5cZJkkVHmiQfxCehshcOZrjC35Ieh7ELXEB/V51IWzE69gOgFm9zqeqho3YrGZREXXkJ77FwBn34oRs2GjYf5zblst+iC6B9j78Ontu66nCYRxt7q2MKNsIy7w03D4I/TjnkvI5gN4mggD+gHUYp6QMnOIw5629Ho3urakcNiWhI/hrLa8JsMcri5wZYAiTIWjai+Ab1hbBXVURpdePLe56xYRdUCcrA1I/Ik4b+Dq0yDKLaUEhBCxV9R0gaq1g6fX+KRdGi65LrEGpZ+seArjncX6zwDW8WwQHcv4S7g+Kw6bOUQ9MyyAeaehGhnmnxjdtEsxsfwoB8vPT1gofY/v9dLKWp4+ehFblVE6qdJzsWij8B8ZARUjBHCNr3IeJ3jC21g6Utyap3oW/ZkNxkmjSrH01sCMfMKdd/OMrKy1YOS8lzAkrBzqIvMdjJVetHprq/1tIgjjr6oHZCAZcBvTwddtES740lQzeDheg5csJdrZS7rwQo6vlvqVMdbPNoCzXJPaD2gtaLDWjNbIJQOzMOKQJhihfxqTs//aQS6ZLTuq/HaX2miJ1ghb9/YicMo7COzmYH8IcwwRHQiMRgeAu2N1pq37kBMt41Ve+YOa/DIw8kY567xzKwKHCOuHQDdreRBfXgbaCEEDqoLJtIwBQsC+D/VFzSDE0E3Fl7EGL/vlsuv2JtvLHjrZYbbXO153SKxqkWXH/VujfPJUeTjdxHtwVPXT4hSEVh6wBEyBkrodCv/gGosxJ9IoiTjDIJatRxKucDlJ+8q2NF5o0N+m5u1Dz9R+XsYbiFDd5QpxYDUJOLqFpyksMvPYjslXQyaK8ZuYbmBrsr6c+qF7HnX2sFouLENHvFRZ1qBhpmxHZL2Vd/qny80FEiBqApIWToWNYHFj
- YkWk23ed
- vTbMFlTrQDA2/IPS0cRHuXHYMLVclxgcIwQr9GVht6hPtoQVVVoYd43uWUOHamEZBQwrMzUL1NSmqZKW2AU7wt7ZpreuUecNb8NCa2lTrkLZG8ObOFu8alzmw7kX4P1hM4xZFk4DGTfTCbQD3tezsQCW8y82ioGRyd2aeGd/e3lJu7rAS/F+SJtiwfDGiGt/OwmHxtT36OD6mccmZOth8TOmLzylPhjb1+uIhnPxjtTLt26VeaAgp3ms+7H7yhSUA7iiggrfV24IXKE1YiRdB6TuUDxprL8+GN1GB9bHb1eVVSoR5dVjPKiAx93UMKNX13ZCAAooOkx9L2qrFrtSXp5KTPpp2PQnaT/G6bc2oJD7nDgNiGmzsRyEhTqbRIUpOlC8ZTE6OjC3/dd9zanyEY/E5rRVHu5e06xqgGpJJuDqZsjBKrEXxrN+0+3s6V4dW3GzUGdEzZbN59gD9f3Xc8/f3gLOgnH/lryOb0NYx5W5BSV/VaJ+YePvDz2PYwGUDuKI4msOQMJ/Wc/LPIcQrbZ+msmRe67cIQHeJ+x7yOAgbTZF0sbEMWzFC/U2b4E5ufrOnMf97i3db0+IHjZD+3ma4BYn6PHsuN8XyqMb1XaqniBGpM+lHXQukg2MRoSxtXaNU8PEm9wA6xKsbnMRleEFjyYxTyuyc+vLitZMDXZ6FLQSqaVrhtN5T5JpMwYzDhKXeCPGMfpu96mJFrGo45X4Gc3FGZmILW3SA1x/v2nSbH+3QFk97CU3FiASwnSDM4rU4TXegK7j+Lg3HePb7WKZA7Q9SQ0kac7ieSRQWeZH7/tAViWEnYaW6U8ZB24GvfmqV
+X-HE-Tag: 1797502781-831452
+X-HE-Meta: U2FsdGVkX1+H+OIqUxn+iEANlclqoHUAR3ASFveYOjvzkxB6w9fE23aiPmKVS0YMJLyIS8LvrUQKdVuLPTbw+CmjBBtNYrtyyZStOG0SEctzUpS9kqvM5CcHfYr5UJL9v9zu28nDS/dev1LY1b2QqNUMWSyl09zw3gM72eZjjrXOpQz2EB1QXw7vWt/vGrN29NRGkTWcA0YDkDH+3GZ/vdoE7Fc5HlPgzlGMey38yyFEGnirwN2Rqhsl5xkSNkzUm+ufewl6s8A97ao6c4iCTeGVtLiWGzwYopmkv2G1P3kGQxOeWF0l2dTjJ1sfNm92O6nsDat/KtAaAaIZd+3I8kVSgOWag2Atbilc1TMPk37ZtwcQExL0CiAejgX0k4o1HkUD3Wb7UL5q8yWveOJXrZKtL1N0mScjX58JFMmzY7VaQ4dySOD427mfH4cstytXFeS5KZ5EY76UGQko319NHMjC9ZzbqrsGhwfHYl1O6hLop8MsbPN5onF7Y1PmTCl6xiSVTRRjCBkVXksKWppbRNgkTGccNahILDXikPB9TT330vee4zMhtFe5mbGViaL8My1NqEbSoLjp0PbXbKead9iNvyJ/vUxWFpnFPDs/FN3MmrQXDZr3af+9X7ir1zhzEpNrCFH/I6LQ5knGCPiSnxgzEYnWemulue9BASBqVfbUL7oqOooAD/kWmWeffDeJ9gMIm1NhVo6g07l/51KTeyval42pJx0NTqI18QbWO3C/xsZrgGLzZvBD9RulfyVVTMP9+s9JNMlptaHPf8Iz3OC0l3pXh1yigk/0tZ931Vw3YLkvWOXSjubO27AFXPM75hCg/vogsRSaJmyXz99tytSladLF/BgFuqQu2BMH4VlJ66QXBj3BJDgbzylAlBoeYAedVZqMlLGCCU3lzk3AMMOOwLud74MjWkZCxt0DGOZy5/LIRbgOaBbSxVQcit3nDqJZIJGikhmOx4MXVJA
+ CYtQHH0J
+ y33ih3h/odjXKDTXVrPpnJ6hWvzmXy6oEmrDOJY8XzYNXHYhHjzeNQMtEMChdjANxNGrCcTKqb012Tg/1czC+CusWL0xvsboQ4FYETp5bQecwHfGQ4HxeiGfCZVEPibeK7odIdoI0VpHIcpX2DSzwB8AH2oQObwZ3BjjHGTlWAG1LbFSOjqWy5QmRJLdP+W3bz/Q105Iv0bZSw63HoZPrSIvnhuWEJODH0SfToj7Cb0TUeCAJFi0r+XqoN6PjVg8UuQXCSUHCNHljdk75dodOqdKo4egC2+5ChlFj+L/tXf1ndNwDUM1orDVyxEd3pbAl2a/YmyWjL9hMhhk9lls526j+mm1V5UKjvvpibJeyQIztPf6CFJTomH5p7iX9LlVc10SknvXdnVu8lfAewi0Xj+B2LpYZRpsmHCm7dG/e0ocuB13c30KFdcrRS+5YRGKiBiaiQIMGfyuR7HTw6rVkpNJPIweUQcPetl+KyEjf8G/reoTSgjCvHcuu9FDiyzY24ZPy1CGG0T6oY50dbZRO/xuJVYIJKD5tC6futdDTOe+W4yVsbZaH8OoPwWUUdLNkpxR9AfuJFYNnQ+lQLVrlM1ZsPpUr9d8kJsgyC7kPJtOrMvujSRS5yoQOQAv5Lyfl4MWRTf/SNv+TeUljhI1/kZt3sVdbi+Lclk8ssnsQMykrBoO9/uBNsNzMyCahxvcEQu8CY0vAVt2NjcXaf2oyG/ekqyV2LcdHkr3m8JJdb5zeYmfO7ANIM4uCcd+tVYMGeO8qZ16h6pEEu1CIZ9pGsq4AdFmfvFkA2vs9CEEMfGwHwOF9LptYIONs5kTlN8hbfIAc
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,66 +105,75 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] nitro_enclaves: ne_cpu_pool static init omits .numa_node =3D
-  NUMA_NO_NODE
+- [Medium] nitro_enclaves: missing core rollback on NE_ADD_ANY_VCPU
+  failure
 --
 
-commit e6033ad4d21f5c2f32f2ee089997e6b706507180
+commit 32a66dce1e878f33792123392ff0d5b40fa932d0
 Author: Alexander Graf <graf@amazon.com>
 
-nitro_enclaves: Allow the CPU pool to span NUMA nodes
+nitro_enclaves: Add NE_ADD_ANY_VCPU
 
-This commit allows the Nitro Enclaves CPU pool to span multiple NUMA
-nodes, recording each core slot's NUMA node and setting
-ne_cpu_pool.numa_node to NUMA_NO_NODE when the pool spans nodes.
+This commit adds the NE_ADD_ANY_VCPU extensible-argument ioctl to allocate
+a vCPU for an enclave from a specific NUMA node (or any node via
+NE_NUMA_ANY) and return the chosen vCPU id to userspace.
 
 > diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nit=
 ro_enclaves/ne_misc_dev.c
-> index 574439ef67de7..18521e68493bb 100644
+> index 18521e68493bb..8c3e8d0354e51 100644
 > --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
 > +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
 
 [ ... ]
 
-> @@ -128,13 +129,27 @@ static const struct kernel_param *ne_cpus_kp;
->   *				from the pool rather than derived from a thread
->   *				count, so a machine whose cores do not all have
->   *				the same number of threads is sized correctly.
-> - * @numa_node:			NUMA node of the CPUs in the pool.
-> + * @numa_node:			NUMA node of the CPUs in the pool, or
-> + *				NUMA_NO_NODE if the pool spans multiple nodes or
-> + *				no pool is set up.
-> + * @core_nid:			The NUMA node of each core slot, indexed the
-> + *				same way as @avail_threads_per_core. Every slot
-> + *				holds a core, so every entry names a node. A slot
-> + *				keeps its node after its core is handed to an
-> + *				enclave, because ne_get_cpu_from_cpu_pool()
-> + *				still reads it when it reuses a sibling of that
-> + *				core. Read while
-> + *				the pool CPUs are still online, before
-> + *				ne_setup_cpu_pool() offlines them, because
-> + *				cpu_to_node() is not documented to answer for an
-> + *				offline CPU.
->   */
->  struct ne_cpu_pool {
->  	cpumask_var_t	*avail_threads_per_core;
->  	struct mutex	mutex;
->  	unsigned int	nr_parent_vm_cores;
->  	int		numa_node;
-> +	int		*core_nid;
->  };
-> =20
->  static struct ne_cpu_pool ne_cpu_pool =3D {
+> @@ -1711,6 +1734,73 @@ static long ne_enclave_do_ioctl(struct file *file,=
+ unsigned int cmd, unsigned lo
 
-[Severity: Low]
-Should ne_cpu_pool also initialize .numa_node =3D NUMA_NO_NODE?
+[ ... ]
 
-The static initializer only sets .mutex, leaving numa_node implicitly 0
-(a valid NUMA node) from module load until the first pool setup or
-detach.  That disagrees with the updated @numa_node comment above and
-with ne_detach_cpu_pool(), which resets it to NUMA_NO_NODE.
+> +	/* Extensible Argument ioctls */
+> +	switch (NE_EA_IOCTL(cmd)) {
+> +	case NE_EA_IOCTL(NE_ADD_ANY_VCPU): {
+
+[ ... ]
+
+> +		rc =3D ne_get_cpu_from_cpu_pool(ne_enclave, &vcpu_id, args.numa_node);
+> +		if (rc < 0) {
+> +			dev_err_ratelimited(ne_misc_dev.this_device,
+> +					    "Error in get CPU from pool [rc=3D%d node=3D%d]\n",
+> +					    rc, args.numa_node);
+> +
+> +			mutex_unlock(&ne_enclave->enclave_info_mutex);
+> +
+> +			return rc;
+> +		}
+> +
+> +		rc =3D ne_add_vcpu_ioctl(ne_enclave, vcpu_id);
+> +		if (rc < 0) {
+> +			mutex_unlock(&ne_enclave->enclave_info_mutex);
+> +
+> +			return rc;
+> +		}
+
+[Severity: Medium]
+Does this leave a newly reserved core stuck in
+ne_enclave->threads_per_core[] if ne_add_vcpu_ioctl() fails?
+
+When no undonated sibling remains on the requested node,
+ne_get_cpu_from_cpu_pool() -> ne_set_enclave_threads_per_core() moves a
+core out of ne_cpu_pool.avail_threads_per_core[] into
+ne_enclave->threads_per_core[].
+
+If ne_add_vcpu_ioctl() then fails (for example, on a SLOT_ADD_VCPU error),
+the core is never returned to ne_cpu_pool and vcpu_id is not set in
+ne_enclave->vcpu_ids.  The core stays unavailable to other enclaves until
+fd close, and ne_start_enclave_ioctl() fails with -NE_ERR_FULL_CORES_NOT_US=
+ED.
+
+Rolling back a freshly claimed core on ne_add_vcpu_ioctl() failure would
+keep the enclave and pool state consistent.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797062402.gi=
-t.graf@amazon.com?part=3D1
+t.graf@amazon.com?part=3D2
 
