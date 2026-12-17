@@ -1,101 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4A575606A33A
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 04:43:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E0079606A324
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 04:43:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NsYae7fc
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VzGQ81xi
 Received: by kanga.kvack.org (Postfix)
-	id 64BEE6B05C0; Wed, 16 Dec 2026 23:43:19 -0500 (EST)
+	id 4ED226B05C3; Wed, 16 Dec 2026 23:43:24 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 624606B05C1; Wed, 16 Dec 2026 23:43:19 -0500 (EST)
+	id 49E076B05C4; Wed, 16 Dec 2026 23:43:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5398A6B05C2; Wed, 16 Dec 2026 23:43:19 -0500 (EST)
+	id 33DBC6B05C5; Wed, 16 Dec 2026 23:43:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 01CF06B05C0
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 23:43:18 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 170AF801DB
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:43:18 +0000 (UTC)
-X-FDA: 85552230876.28.99E9F29
+	by kanga.kvack.org (Postfix) with ESMTP id 0B8AF6B05C3
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 23:43:24 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 81E2C1401D6
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:43:23 +0000 (UTC)
+X-FDA: 85552231086.24.F8A35DC
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	by imf03.hostedemail.com (Postfix) with ESMTP id CEE6720015
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:43:15 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=NsYae7fc;
+	by imf15.hostedemail.com (Postfix) with ESMTP id 4C6DDA0007
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:43:21 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=VzGQ81xi;
 	dmarc=pass (policy=quarantine) header.from=redhat.com;
-	spf=pass (imf03.hostedemail.com: domain of mpenttil@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=mpenttil@redhat.com
+	spf=pass (imf15.hostedemail.com: domain of mpenttil@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=mpenttil@redhat.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797482596;
-	b=QfJ6vZsaZwKV3hVj6ct3KfYgVZ/zzABuqf66TMtJo1qhlPzzbBNePliYgppsUf2M9jSFhQ
-	nRHvCGUsvSyTObO59tSzbJ8tWid/BP82h5+igT4u1ceIRz5oHp+c+ALsoTm+JKgv1OjUKD
-	s/8U7Qqkd/0QlXC+/Pkj1rJMqP/A3sM=
+	t=1797482601;
+	b=eouZPYAs9GBynEAHeMB4vziLnLZzrr2jmqUr/OUtP1gn1el2kQ5Yf2+h5LsVGmzB52Y3WA
+	SvuyCcdifKnK5RHzP0dzizYeaLdh0vtLZLa2ZBgqRVkEtjEGY2HUWIhtgoJMtPdGKRxyHM
+	tGyp+0Qkaemffwm1DMxISb/pp/uMzZA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797482596;
+	s=arc-20220608; t=1797482601;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Q/XDDoZXMiU+fmq91fLmkQtKvLvtjUMd2CEt/kz9y2g=;
-	b=JDYrCLKqIkio/2Sw7ookrtHt4mAsnNVZY2jYICHNSyysT+SBTR4Ot0E0dVn54fvL0g/Sym
-	J/7FxOH4nY11xSYsCLEw/iqRl8laI6GguL1kp9NxXm5xPvcClSqnbIBTuTXxZ2+TNjSgf8
-	WIsE7ZPj1PNyfjcWVqwQ0YgoIstLyl0=
+	bh=sIcZEKLS8A4qYWH+Nvm+atiY3+xflz0SkGHt2VcqoF0=;
+	b=S/28QPlUbqwbVyYJr97+/S82MXKtdM5Y20WGFv/+7rJ0RgcDiLHuGmhOKAKaQapfPWYZae
+	GEI4Ac7dT3FQSMq6vNYQaIaV8LC8wnbSy6LNbZv9oiy8ckhlv7xrrpylTyrKTwI1iVMXGm
+	qRIhhmFZ4ppjyV+OeqK6Nd3QPM0LSss=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=NsYae7fc;
+	imf15.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=VzGQ81xi;
 	dmarc=pass (policy=quarantine) header.from=redhat.com;
-	spf=pass (imf03.hostedemail.com: domain of mpenttil@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=mpenttil@redhat.com
+	spf=pass (imf15.hostedemail.com: domain of mpenttil@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=mpenttil@redhat.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797482595;
+	s=mimecast20190719; t=1797482600;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Q/XDDoZXMiU+fmq91fLmkQtKvLvtjUMd2CEt/kz9y2g=;
-	b=NsYae7fc08Ti3H2JBhLcHAFO/AiPydzgCSSdTYREa72ydXw4D6ySK4r7CabmlM65QPiGc8
-	m+IVuIrUCqjuK2OErFK90J6tAzgqFw5HnPL0O2b82mHdpB0GKTE82KicjXm9G3vACV+9Xm
-	p3GgDkaTZl5451yIlPLYXxxbR7vqQwc=
-Received: from mail-lf1-f70.google.com (mail-lf1-f70.google.com
- [209.85.167.70]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=sIcZEKLS8A4qYWH+Nvm+atiY3+xflz0SkGHt2VcqoF0=;
+	b=VzGQ81xioIU/j0+l31PEwbzp6+Z3we8WR8HxJCAF6fg/BqM6OvX0F+qtfoFBF6M/UZT1P/
+	rCvojlxjo6bgFfrEpkW9jw0kDVtn9joQbthw6/Yoyp/Py5EbLjZKVxbeu5XK85uDVmvuzl
+	vihYPpmKTEj/VgOyeJrXA5VYaBHClp8=
+Received: from mail-lf1-f69.google.com (mail-lf1-f69.google.com
+ [209.85.167.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-611-r8MZ3GqcOkqLoG6Kc2_aSg-1; Thu, 17 Dec 2026 04:43:13 +0000
-X-MC-Unique: r8MZ3GqcOkqLoG6Kc2_aSg-1
-X-Mimecast-MFC-AGG-ID: r8MZ3GqcOkqLoG6Kc2_aSg_1797482592
-Received: by mail-lf1-f70.google.com with SMTP id 2adb3069b0e04-5c161d05adfso90300e87.1
-        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:43:13 -0800 (PST)
+ us-mta-661-U1a87l85O3O7CiNmBmzBxQ-1; Thu, 17 Dec 2026 04:43:16 +0000
+X-MC-Unique: U1a87l85O3O7CiNmBmzBxQ-1
+X-Mimecast-MFC-AGG-ID: U1a87l85O3O7CiNmBmzBxQ_1797482595
+Received: by mail-lf1-f69.google.com with SMTP id 2adb3069b0e04-5c3b24a8b89so83279e87.2
+        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:43:16 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797482592; x=1798087392;
+        d=1e100.net; s=20260707; t=1797482595; x=1798087395;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Q/XDDoZXMiU+fmq91fLmkQtKvLvtjUMd2CEt/kz9y2g=;
-        b=A6EnxAo3ZoZ9ML2PLyOj5wyWyJNTkdN/Um2x5TpVV/wyaq5a5hcDBaGZwR4sjeg+MR
-         MaWK5PJ5HYHKvi+hpQTNdSPw6ioQ68o7615Wbq39UpN+JFr0YAwlmsDzqxly2dhAacXF
-         QIBhwcWysQsO0bGIWsDlrFWdjnCL3eYiwuiJkGp7SdCOYMpeoOWxQ2jAVsmxnmAW+g9K
-         pSgRaWqpmiD7fGI39FAKAVDyUsaG3V5r1J2QlhWqZJ7Mr8RTFDlEjIh3a8hc9UkCWQUc
-         FNYW4WEq/ochn5mkxhjRUlX0MUHjzc/oNNxgddjeRAkjQgmmnZYw8LJStwaG73Vyq5Rf
-         js7Q==
-X-Gm-Message-State: AB4q+uFdUDPZXwIEZyhZ/oY5IzgHIhUuhUyZjPEjaYQga5OTha1N7Ru0
-	1Z6EH+STpW86ZChLspgfEsayLDKRW0CLGhD1Na0qQNbCeNMbcmF1Q4qs0v1UfOuDe0sxkLfJq+Q
-	or2IwAi9up4T+dFdNi2D/OjfMf3DAOnwzWluFHwGRplQDbJdHUH57XVBh2hQDjGOQ0gt0oKEv8B
-	JkIWlYfV3mG/E2gnq0uVKkFaVc6zKkTjo8HhTZlg==
-X-Gm-Gg: AZFdTZd0ARyMLecRMxaOtf8i1Qm6/uU1/RCYqJ9+lkT3f1w8PLbielHX24XvN31GV4j
-	aQzsUEV4XVkGJC3fGT4ZMi3pXA9NihSsJIht2xezN2dOiduHKZuGzO485enaMtWiwQwtlveGlvs
-	QRTfrvTew0itGfA/Exw6qlVz/5uotL61cbX+I50uLJBAigLgMyqzti5gpdjFHxB5EapubRRDMMe
-	o7bWun4Zqg5S48c0f9BP9MSbgltqqluiTwxlvfah5Cap4hRLJhHVWzRVp7z+TxznIJEM+oQUeLh
-	XYHN3wF//GCsXT56T7fbTBexznS+H+MHMdWbs1TTC5W3toGHKMas5wqG0LBI+BBltoCYeCDVzNW
-	/2HUniBE2dkMLCsC4gKyFECInyiEQLeSsgV+tIpPuANc9TIPDg/qoU7r6hlefsDcUx8ot5aQQJ+
-	YnGgsE
-X-Received: by 2002:a05:6512:3d8e:b0:5c5:1c97:6502 with SMTP id 2adb3069b0e04-5c55ac765a2mr169442e87.2.1797482591961;
-        Wed, 16 Dec 2026 20:43:11 -0800 (PST)
-X-Received: by 2002:a05:6512:3d8e:b0:5c5:1c97:6502 with SMTP id 2adb3069b0e04-5c55ac765a2mr169415e87.2.1797482591375;
-        Wed, 16 Dec 2026 20:43:11 -0800 (PST)
+        bh=sIcZEKLS8A4qYWH+Nvm+atiY3+xflz0SkGHt2VcqoF0=;
+        b=fiho26pwzIsxWRfEXctT2SlYjuTq7W3emVb0ovmuNkK0r5Ov/A77lFmyAqYpkHJygc
+         4VvZJXo5T5NTx7V29y+M4BnRvMcQoHowr84ShnvfjVCeK6eJv6QMC3OfKst8VB8dmX7v
+         VT3cglj1XMI/2MxeDqYmzHY44VTDx+TruQD2Wg+8Ri1Bhbwrieg8Bul+qGSfjPg5aHKT
+         ZOP7EYrHk46M3gI8wy4398tJhLp3czX+KoX54Py/kVICxp4SAttl7Qtw5nR4u1AoxXY9
+         G3zzhpp/Lp8xsbDHqR28kHOfILh9ZvfD/T4MjFqYCfhgAq82RD5njpx5ed00NmuboA6v
+         kDCA==
+X-Gm-Message-State: AB4q+uH/SEnT9nL6ajyrnKm457L9rJsozQCfXO/L18XLCSvD1RMhgOee
+	r3WfJcLDAZcm9DSGQD61cfoyW4vZ5B1nN/FoX/MQliE+XgNTZ8zW8Uzqh2B+rfLu2ckilmjnl/y
+	eNgFrjAjdmB4AKLD1ezy3Ci/bD+sQA9ZC7P2mr1nMVUfjjZQbwZ3uNFCllwO+FQEGjGa5VOnhH4
+	Wc+C4iRKWlvRtTu2ON563qgN1Vvp8224e5NbcCuA==
+X-Gm-Gg: AZFdTZdLp5Adlt2o5LPtXJOEH3TAVkOQWYEP5BP1s9D06Iv3Kbph9cuMRGrtH65vz0x
+	biCqwIVPWsc7+jX6vQd626UNkqyLnxDDwPHJjijTHcmLkcpmhwWj6imgoac4ocPhRE7Df14zMVi
+	8quZSaXOMrjSCtLEqEhdSMzRna27+PbiFt2Ubt8aV/XBo90DHigWuPM3wchnWuu/9BbqVOPP024
+	bxXt+FK7BgqXB5c76sMRUqYmIKaZS04AoI7hiXqrTJ2yId5qrjsxRBbXlIiL+RVbHntxwR7csZR
+	JSCqbHhdqZZ+vAF87wvCiFZpUv4jUauQBzSm9TEfP/MJSuzT1a2f6mC96RIeiD77iBlsm/J7XfT
+	h3NlS15zamE7ezUNUr1PAcrweGus+3DlfHU3ophXcujM6yiwLLfCQYm9MS1hv+4jYGUmjEFuPU+
+	7d67qy
+X-Received: by 2002:a05:6512:b98:b0:5c3:3776:a345 with SMTP id 2adb3069b0e04-5c55af1f37dmr188711e87.61.1797482595181;
+        Wed, 16 Dec 2026 20:43:15 -0800 (PST)
+X-Received: by 2002:a05:6512:b98:b0:5c3:3776:a345 with SMTP id 2adb3069b0e04-5c55af1f37dmr188684e87.61.1797482594615;
+        Wed, 16 Dec 2026 20:43:14 -0800 (PST)
 Received: from fedora (89-27-86-246.bb.dnainternet.fi. [89.27.86.246])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54027220bsm1561933e87.4.2026.12.16.20.43.07
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54027220bsm1561933e87.4.2026.12.16.20.43.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 20:43:08 -0800 (PST)
+        Wed, 16 Dec 2026 20:43:13 -0800 (PST)
 From: mpenttil@redhat.com
 To: linux-mm@kvack.org
 Cc: dri-devel@lists.freedesktop.org,
@@ -120,31 +120,31 @@ Cc: dri-devel@lists.freedesktop.org,
 	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <shuah@kernel.org>,
 	Madhavan Srinivasan <maddy@linux.ibm.com>
-Subject: [PATCH v19 11/19] lib/test_hmm: skip only a dmirror's own MIGRATE invalidations
-Date: Thu, 17 Dec 2026 06:42:00 +0200
-Message-ID: <20261217044208.3464597-12-mpenttil@redhat.com>
+Subject: [PATCH v19 12/19] selftests/mm: hmm-tests: read through a second mirror after fault back
+Date: Thu, 17 Dec 2026 06:42:01 +0200
+Message-ID: <20261217044208.3464597-13-mpenttil@redhat.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261217044208.3464597-1-mpenttil@redhat.com>
 References: <20261217044208.3464597-1-mpenttil@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: YUWTS-i0jsfs22XAMykMDfbGhPmsLC9ja8s2mcbqhYk_1797482592
+X-Mimecast-MFC-PROC-ID: p3P-Hd1_icbAhvUCnSDzXi83dDooM_hAcLr8aKWz3BE_1797482595
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam04
+X-Rspamd-Queue-Id: 4C6DDA0007
+X-Stat-Signature: n35t17pzqk839uekr9qrexxhct4g81hc
 X-Rspam-User:
-X-Rspamd-Queue-Id: CEE6720015
-X-Stat-Signature: o6ixkgifxpigr7ytgpoz6awasmot59jk
 X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797482595-885516
-X-HE-Meta: U2FsdGVkX1/SnySLLmUv/07m0RNj5dhuzi/iTejJdYXQLSjXdwUrkyI6igEGIeCufAWhwguZraNUTraHHN/Y5kvvSmwfbhUKGcVou8HW8czlvaZtrb4CktEvYk5dozw4OjLRD+tGxhb5WEWTZKD6y3Q99EwKTFOzoxK3F66q5NtwIW56WSdjAI9lEMdT30k5CdJ5cRbd8RT+KcepQgSrKIfzD0Sh3eWJijQdbBvH2qHED2iyOk5hPgvLHxwoBU/K1sZDw0sGTuxOhvO8QI3rmujbxg7lPjpwekTDw/ASCHUWK13YqiR7IVMrCA2wJDMDhd+WX75vUngWFyiMg88ukzk0FGq1mbEDhp6c/kYSmyBxAehaQ+25JaUm8d+h+kfNsslVMujFyWtMs6iqjTJlvUBQdi0EXSuU9BhBSz8fqFLnCimmgfiTr+nkN6VooYj0v+ZhNuTpqNvRfXAex9VRtMg2s7Z8pUAUJTxc2Wn03X1ZgPP/gLThImX0IJB6f5UiCy/KImvB8bcrzWtoA3ZWYpQbqTURCmgLLlaSIaAazkWxM+tI7XdwVD6vNSAHbgJEd0U2rguZdpJaM6ifIE2MqfQnpr7Y+IkNmVOqJFNdzWg0oQEX2d1BoZuH2Gqk6HWAtiESvlSX0AhIMGUFyEa8UvVtZ8O5QvPRAEr9tmVeBu4ybo0x7/Dwi7gSvhnjqLYna6FyH1sYXoyFA05csXxQVANqDTWa7nDxJFFxnfiUALyQgo4xsPo6cfvHWZwCmMMj4TrJWwstV1Yh7xei5oXYeKjAktQxoGqGqQZ7xIYemqOL0Z+16qRJZSQfF4xvnOLPXQCnNnEsLuW/NAT9Ns3hWkBoT0aYLjCbY0OhL9QGAYz6kPeGuOuW9kfyE4byM/f2a9OTTA0j5KvSgK6xrFYMk8MF3fsZs0fp7vulTRdUd4Ff0qw8b6dFJma/E9wIFfGQ93OZMgN3ITcJp+A6MeP
- Fo4XqJBP
- C4hOltfJBSfD5BG3k+JXxLX/6COMUKKWIxWucQ1tLgaMoHoeOODGEayH7Apm1dZJ7Gx/BqpMGypshonXZJtVHctoYhuNHE1VLwLkvnCmj63852e5++/fy8fpsy/puKhp5tWUuECjG/Psq03idg4rm4V4HeD2K5k8Na2kBGMHYvYviH7mVp5OIMavyAMcGm/wKZbuh9qpW+nj2kbZYgWDgG1uw14Xc3lJqcTMCf+8jyOAllAGfkAJS1nfrfwqz++w9MA4A9qF2OJ5FA2+Kt8LhdxHll16m7XNVm/Mdwn+XtqEKHE6u4rEokeGyMK/QWelQe8IgDD2uATZMHX8eSCylTt6Bb2KVXZsbDEav0jW3R1fTkMgbhSE2Dw78PaEWAl1XCtCVnCLXm++YDWyfdwtlsoZM2/CKBWaL62obwh3rh8iuTXfmaKz7GYaJWbMOUdxV3nBDprOd3W186md7iX7RtljUGJQoHO05TrSr2ELUtbqNf7xaIoWGD7bnE8CJ6ZhTBfqR1vvdNbjG4Ug9DPf6bANBVT1eDNEMp5OPZR5uFf7/c36WcFwSEqckA/13LeyRH2xWWz2nBd5VMSyCDH8R5IxAAU9mnAee47thqn0R2MyGiErKDyCaZuxia/w74RkN918mE5ntV+DUEbj0q5uMaWGb4g==
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797482601-28123
+X-HE-Meta: U2FsdGVkX1+G6V69E7GDLXcOUlXwINkeG+UjBQSDGFqqcipupAyYy1zEMLnZ3OkeiZfjpeNX09j+XBQK2NA0Gw/5GUPt16KK2g4ugCekC50pmA1jwc/btBXmUZcWgDrVPVnEdVGuTQIH26FS3aKLa9GPTEG1Jo6osVcejkwgFtY8zE81c1bxQLoi8IAj6i8PYDSEYsz8wqzFlqipZ5ixvg+n9sTHMJxL08qwKp/L+weJyyIX6CsOs5OYxFyyyngvjXeSkv8M8+voqmKkZ2GNsGSMZC3FOb/JNiWMY1hOLygPuTlf1HZvlNgSfRTR9VDOLL74TwJ/L96T2HFVJOIX4ISgF7Trfl0cWCKZ+cT17Chmmafla1WOo+kruomd2v6BTkLXlPviL750LbZ/Q0iXYJHZLNgjhrVwmBA1n4arp1IjyxXu+YPu8kWA3/oCbWTvk+wJk0+CJPzlGrH6msUrY1o2sDH914yvDpBlISXtY500nexpTPmq3J353pLhz7DKVWqjlG0PG2AB756/VXrTth3ulEy1dJWy8g978g6lGaldjwefLeFVqxuLBY+AFZynco+pFb1AJw5ciMUNt8NQtJ90GBNIyGtNQzdzQFY35Zm+zRmr3faXLE+KPNJuj5Flini2AWNasYm2/JZJJFeAIM3rhHJFyc0OEOqgjjkyp3XEjGtoeeyHcXLEEVzSolA3XHDg1kH+3cA1k29widBEOmM/RxVS8f5vKdzcC7NzNwrVG3QWqUbY+LZDo6LWT+ahTwPaQjRCBpfhyPIPimC1raTg/BWKX5y6JOUmabHeggOECGq7cWsaVm4iOqKFFGwtyb5JeDiwSgHEIbhkmuTw2fpp9varf16qUpmhUTdAKCelkZ4ZkQTkUiED2H90KNFxFoMVxIVhhYkoVTf776beeLL9UrXOcFB+PWjyXVMRbNHCH+y60wY42fl/cXk+EDFYTJxxphl+4RCXXhe6Om5
+ 2O8vrsQZ
+ D6V1pK72Hzjb8q9MV2bzmpdFx0504Pkvj+r5Q77RAJdLM1hGGf885tDKETMPEwj4WQhdD/aIejo1ks0JwTNrqbAlMtgigGQ2Ljx6I1HrKqfwqwJxQ9zlXds9cB97QjpENVHU2Q2UYtC1P6uJXsM7lozN2BlQq/94ga0mqf/WNjzlmdnFu4/MWKlxzQbI6wSv5lo6rhAR+dE4hOCBNE2S1DSP8vG1SuVRZV33Qf6JBu7uMa7trtKuf8wM0Wd6NOM73NLnLyUBgfWURChXkt2XbW7p9kRaYQjoGJ701Kay9aa4fhto3mOwuS2in3qB2vKZK4GmVZ5rIiE00GhmmPDtQ5ppaqMPFmFJKu7k7KkziE56UuVuma8srOEif648GDAbEBZoRwiQUNC1nEukcoqH3rBgs6tz+oet9udZ9ZIy3u+CeFdgSi9TLhjOQm79yGlA3nFJs3lcqmYDoUcE71ucRdCkfHvyrDqnd4mAUludAdmy127bhd/Q6quTWmoM55VpvIn9nR9hUmNuCwQEsQ6NyHPhzmzZLbcAbLXVI2Jqwr+kuV4NE6fs15NVyynRL11qACHa+
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -155,163 +155,87 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mika Penttilä <mpenttil@redhat.com>
 
-Every dmirror of a device skips MMU_NOTIFY_MIGRATE invalidations owned
-by the device, since the migrating dmirror updates its page table
-itself. But a second dmirror of the same device (a second open) never
-updates its page table on a migration it doesn't run: after a CPU fault
-migrates a device private page back, its entry still points at the
-freed backing page, and a read through it is a use after free.
+Migrate pages to device memory through the fixture's mirror, read them
+through a second open of the device, fault them back from the CPU and
+change them, then read again through the second mirror. It has to
+fault the pages again and see the new data, not keep the backing pages
+of the device memory that was freed.
 
-Record the task running a migration in the dmirror, and skip only the
-invalidations of that migration; a dmirror's ioctls now run one at a
-time, so no other thread on the same fd overwrites the record, or fills
-the page table while the migration skips its invalidation. Other
-dmirrors, and every dmirror for a CPU fault back, now invalidate.
-Migrations back to system memory don't skip at all: the invalidation
-clears the range from every dmirror, so the xa_erase() of
-dmirror_devmem_fault_alloc_and_copy() is no longer needed. That clearing
-shows in hmm-tests' benchmark_thp_migration: about 0.13 ms per 2 MB
-migrated back to system memory.
-
-A second dmirror reads the device's own device private pages through
-hmm_range_fault(), and dmirror_do_fault() stored the device private page
-itself, which has no memory behind it: dmirror_do_read() and
-dmirror_do_write() would access a pfn without RAM. Map its backing page
-instead, as dmirror_migrate_finalize_and_map() does.
-
-Fixes: 7d17e83abec1 ("mm/hmm/test: use the new migration invalidation")
 Signed-off-by: Mika Penttilä <mpenttil@redhat.com>
 ---
- lib/test_hmm.c | 43 +++++++++++++++++++++++++++++++++++--------
- 1 file changed, 35 insertions(+), 8 deletions(-)
+ tools/testing/selftests/mm/hmm-tests.c | 59 ++++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
 
-diff --git a/lib/test_hmm.c b/lib/test_hmm.c
-index 545e4d39e621..914dc212f53e 100644
---- a/lib/test_hmm.c
-+++ b/lib/test_hmm.c
-@@ -93,6 +93,10 @@ struct dmirror {
- 	struct mmu_interval_notifier	notifier;
- 	struct mutex			mutex;
- 	__u64			flags;
-+	/* Task running a migration for this dmirror, see invalidate */
-+	struct task_struct		*migrating;
-+	/* One ioctl at a time: none runs during a migration of this dmirror */
-+	struct mutex			ioctl_mutex;
- };
+diff --git a/tools/testing/selftests/mm/hmm-tests.c b/tools/testing/selftests/mm/hmm-tests.c
+index e5f273ca84c1..6f2b1950376e 100644
+--- a/tools/testing/selftests/mm/hmm-tests.c
++++ b/tools/testing/selftests/mm/hmm-tests.c
+@@ -937,6 +937,65 @@ TEST_F(hmm, migrate)
+ 	hmm_buffer_free(buffer);
+ }
  
++/*
++ * A second open of the device is a second mirror. After reading device
++ * private pages migrated by the first one, it must not keep their backing
++ * pages once the CPU faults the pages back: it has to fault them again.
++ */
++TEST_F(hmm, migrate_second_fd)
++{
++	struct hmm_buffer *buffer;
++	unsigned long npages;
++	unsigned long size;
++	unsigned long i;
++	int *ptr;
++	int fd2;
++	int ret;
++
++	if (hmm_is_coherent_type(variant->device_number))
++		SKIP(return, "CPU accesses don't migrate device coherent pages back");
++
++	npages = 4;
++	size = npages << self->page_shift;
++
++	buffer = hmm_buffer_alloc(size, size,
++				  PROT_READ | PROT_WRITE,
++				  MAP_PRIVATE | MAP_ANONYMOUS, -1);
++	ASSERT_NE(buffer, NULL);
++
++	for (i = 0, ptr = buffer->ptr; i < size / sizeof(*ptr); ++i)
++		ptr[i] = i;
++
++	/* Migrate to device memory through the first mirror. */
++	ret = hmm_migrate_sys_to_dev(self->fd, buffer, npages);
++	ASSERT_EQ(ret, 0);
++	ASSERT_EQ(buffer->cpages, npages);
++
++	/* Read the device private pages through a second mirror. */
++	fd2 = hmm_open(variant->device_number);
++	ASSERT_GE(fd2, 0);
++	ret = hmm_dmirror_cmd(fd2, HMM_DMIRROR_READ, buffer, npages);
++	ASSERT_EQ(ret, 0);
++	ASSERT_EQ(buffer->cpages, npages);
++	for (i = 0, ptr = buffer->mirror; i < size / sizeof(*ptr); ++i)
++		ASSERT_EQ(ptr[i], i);
++
++	/* Fault the pages back to system memory and change them. */
++	for (i = 0, ptr = buffer->ptr; i < size / sizeof(*ptr); ++i)
++		ptr[i] = -i;
++
++	/* The second mirror must fault again and see the new data. */
++	ret = hmm_dmirror_cmd(fd2, HMM_DMIRROR_READ, buffer, npages);
++	ASSERT_EQ(ret, 0);
++	ASSERT_EQ(buffer->cpages, npages);
++	ASSERT_EQ(buffer->faults, 1);
++	for (i = 0, ptr = buffer->mirror; i < size / sizeof(*ptr); ++i)
++		ASSERT_EQ(ptr[i], -i);
++
++	ASSERT_EQ(close(fd2), 0);
++	hmm_buffer_free(buffer);
++}
++
  /*
-@@ -172,6 +176,7 @@ static int dmirror_fops_open(struct inode *inode, struct file *filp)
- 
- 	dmirror->mdevice = container_of(cdev, struct dmirror_device, cdevice);
- 	mutex_init(&dmirror->mutex);
-+	mutex_init(&dmirror->ioctl_mutex);
- 	xa_init(&dmirror->pt);
- 
- 	ret = mmu_interval_notifier_insert(&dmirror->notifier, current->mm,
-@@ -290,6 +295,20 @@ static int dmirror_do_fault(struct dmirror *dmirror, struct hmm_range *range)
- 		page = hmm_pfn_to_page(*pfns);
- 		WARN_ON(!page);
- 
-+		/*
-+		 * Device private pages are backed by system pages: map those.
-+		 * The entry holds no reference: when the page migrates away,
-+		 * every dmirror but the one running the migration invalidates
-+		 * it, and that one updates its page table itself.
-+		 */
-+		if (is_device_private_page(page)) {
-+			struct folio *folio = page_folio(page);
-+			struct page *rpage = BACKING_PAGE(folio_page(folio, 0));
-+
-+			page = folio_page(page_folio(rpage),
-+					  folio_page_idx(folio, page));
-+		}
-+
- 		entry = page;
- 		if (*pfns & HMM_PFN_WRITE)
- 			entry = xa_tag_pointer(entry, DPT_XA_TAG_WRITE);
-@@ -326,11 +345,15 @@ static bool dmirror_interval_invalidate(struct mmu_interval_notifier *mni,
- 	struct dmirror *dmirror = container_of(mni, struct dmirror, notifier);
- 
- 	/*
--	 * Ignore invalidation callbacks for device private pages since
--	 * the invalidation is handled as part of the migration process.
-+	 * Ignore the invalidation of a migration this dmirror is running
-+	 * itself: its page table is updated as part of that migration. Every
-+	 * other dmirror of the device, and every migration this dmirror isn't
-+	 * running (another dmirror's, a CPU fault back), still invalidates,
-+	 * so no dmirror keeps a page that is migrated away and freed.
- 	 */
- 	if (range->event == MMU_NOTIFY_MIGRATE &&
--	    range->owner == dmirror->mdevice)
-+	    range->owner == dmirror->mdevice &&
-+	    READ_ONCE(dmirror->migrating) == current)
- 		return true;
- 
- 	if (mmu_notifier_range_blockable(range))
-@@ -1194,7 +1217,6 @@ static vm_fault_t dmirror_devmem_fault_alloc_and_copy(struct migrate_vma *args,
- 
- 			src_page = pfn_to_page(page_to_pfn(spage) + i);
- 
--			xa_erase(&dmirror->pt, addr >> PAGE_SHIFT);
- 			addr += PAGE_SIZE;
- 			copy_highpage(dst_page, src_page);
- 		}
-@@ -1320,6 +1342,7 @@ static int dmirror_migrate_to_device(struct dmirror *dmirror,
- 
- 	ret = 0;
- 	mmap_read_lock(mm);
-+	WRITE_ONCE(dmirror->migrating, current);
- 	for (addr = start; addr < end; addr = next) {
- 		vma = vma_lookup(mm, addr);
- 		if (!vma || !(vma->vm_flags & VM_READ)) {
-@@ -1348,6 +1371,7 @@ static int dmirror_migrate_to_device(struct dmirror *dmirror,
- 		dmirror_migrate_finalize_and_map(&args, dmirror);
- 		migrate_vma_finalize(&args);
- 	}
-+	WRITE_ONCE(dmirror->migrating, NULL);
- 	mmap_read_unlock(mm);
- 	mmput(mm);
- 
-@@ -1371,6 +1395,7 @@ static int dmirror_migrate_to_device(struct dmirror *dmirror,
- 	goto free_mem;
- 
- out:
-+	WRITE_ONCE(dmirror->migrating, NULL);
- 	mmap_read_unlock(mm);
- 	mmput(mm);
- free_mem:
-@@ -1634,6 +1659,7 @@ static long dmirror_fops_unlocked_ioctl(struct file *filp,
- 	cmd.cpages = 0;
- 	cmd.faults = 0;
- 
-+	mutex_lock(&dmirror->ioctl_mutex);
- 	switch (command) {
- 	case HMM_DMIRROR_READ:
- 		ret = dmirror_read(dmirror, &cmd);
-@@ -1676,8 +1702,9 @@ static long dmirror_fops_unlocked_ioctl(struct file *filp,
- 		ret = dmirror_read_unlocked(dmirror, &cmd, 0);
- 		break;
- 	default:
--		return -EINVAL;
-+		ret = -EINVAL;
- 	}
-+	mutex_unlock(&dmirror->ioctl_mutex);
- 	if (ret)
- 		return ret;
- 
-@@ -1820,9 +1847,9 @@ static vm_fault_t dmirror_devmem_fault(struct vm_fault *vmf)
- 	}
- 	migrate_vma_pages(&args);
- 	/*
--	 * No device finalize step is needed since
--	 * dmirror_devmem_fault_alloc_and_copy() will have already
--	 * invalidated the device page table.
-+	 * No device finalize step is needed: the MMU_NOTIFY_MIGRATE
-+	 * invalidation of migrate_vma_setup() already cleared the range from
-+	 * the page table of every dmirror.
- 	 */
- 	migrate_vma_finalize(&args);
- err:
+  * Migrate private file memory to device private memory.
+  */
 -- 
 2.55.0
 
