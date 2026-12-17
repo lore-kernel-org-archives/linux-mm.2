@@ -1,126 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 19C5B606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 10:06:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 334BC606A334
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 10:19:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vl1rjxeI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epNQJckj
 Received: by kanga.kvack.org (Postfix)
-	id 09DD46B00EF; Thu, 17 Dec 2026 05:06:48 -0500 (EST)
+	id 48B2D6B00EF; Thu, 17 Dec 2026 05:19:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 076596B05B1; Thu, 17 Dec 2026 05:06:48 -0500 (EST)
+	id 43B8E6B05B1; Thu, 17 Dec 2026 05:19:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id ECEE46B05B2; Thu, 17 Dec 2026 05:06:47 -0500 (EST)
+	id 352846B05B2; Thu, 17 Dec 2026 05:19:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C57336B00EF
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:06:47 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 460FD40270
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:06:45 +0000 (UTC)
-X-FDA: 85553045970.25.0861AB9
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 5496D1A0019
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:06:43 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=vl1rjxeI;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf19.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.48 as permitted sender) smtp.mailfrom=azpijr@gmail.com
+	by kanga.kvack.org (Postfix) with ESMTP id CB97C6B00EF
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:19:41 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 5E4681A0294
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:19:41 +0000 (UTC)
+X-FDA: 85553078562.17.4662899
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf15.hostedemail.com (Postfix) with ESMTP id B6C9FA0019
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:19:39 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=epNQJckj;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797502003;
-	b=6w3Soa31f73Qn/ifNrnHbro3QotJMaF1gXc+4StArnVTH10MpblP62ST1nhstsU1Rd+XBt
-	GvtjXhPvUoeNWB93mHV5Zq3kTL3nKutIqpy7WXhpypwNWGKsC0xKFD4tnGAJL2ZHBCzZq8
-	fHgB1+ss9Uvns9UeiZNv1ItqHxcZA1s=
+	t=1797502779;
+	b=2ADvhuCQ5YN4ZseVpjWThO1G4igxuQloiMAACdNFMeCzKE9SsxOcTaNQHD1DsoRXzUwK0W
+	9SCR5+Fkz4jtZzNVZcs3FJ02oaozwHEO4jLtBPppuSJWmJoRWg4iYjdTjiEGjTHC3Qwku/
+	/zfU6XgRFLeRJsN++75qDRiO3XTJ5GA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797502003;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797502779;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=3PaRd11evWmk5Ak7Cieq+cY5MgvvjHbz3mNvtoQA3XI=;
-	b=4IJUhbSxDj8dZr2/nHLpynsyzBgoOp1zySmvpz9KrJpQsrJGV3XbiW5M9N/7XgJXJDie4o
-	oGSGzfA/i5RQxSrkYKaxEmry0Sp5xUKr6t7xP30xMYQ67qBTVbLAf75bkvXtdfHJVunr2R
-	UJi8Rx/QqgdXcSwpYNoSOO+OWwu2HXQ=
+	bh=6Y7oHWM2fJcHVgIa5v3yEFRqRtqBXeNMzILo55XvqVA=;
+	b=T49ZGpgn4S8vefi2lZsT+OWIllBRngUMNQG5SqqTH/9LxK1ZY43/kV6g/B/779VQuFX1X1
+	rCyCu6mNjo1+iL+6TeenAUlccnPeXrQY9IA0LUOTDmuGF7LCY9e6Hc45gJm77DokWrq/dl
+	sKY1C68f1QYaCkF9FOIiCl2axRFwv1U=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=vl1rjxeI;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf19.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.48 as permitted sender) smtp.mailfrom=azpijr@gmail.com
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc28257948so4343855e9.3
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:06:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797502002; x=1798106802; darn=kvack.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3PaRd11evWmk5Ak7Cieq+cY5MgvvjHbz3mNvtoQA3XI=;
-        b=vl1rjxeImNuccMCRDNJEqdkJAs8ItxHO10KWdGm0JAh/mc/vWQPTN42YJNI03icpOv
-         hjMVpbwVtooyOsL5MVEGM5VIhiWQdfldo5XXCxSn0HJUHqD3fW10lKZWylZbHRPV8OdH
-         ZKT8ogOvrMrY8hLh+54w8RTUVn85IcRy32GEVgg9J7LGDTzyvD8/41cOol+sCQL6p5dF
-         WTIcgJS8rzwuspAJ/PQoepmc+eXDUPoPWO4R2M5YS1BCjs3AwG307YFHFMfxaP1RQ4+H
-         s+nqefY3VyR+JfOrYXfotcv9g847JW3S6/KZbO6MegM03vUj74FZpheoLox+qMvYXgvS
-         hd7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797502002; x=1798106802;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3PaRd11evWmk5Ak7Cieq+cY5MgvvjHbz3mNvtoQA3XI=;
-        b=MYauzs3pGRLSlmWUUU0K6IyARsopxuT4q9bVlA3ddeucs3/bGHpp4iGmEq4FGsXuax
-         0R9PV7x/5NBSVfYgg4IggzariYYMf+9tFOUzVUEUp4MGGwhDhGWOzfynLEdoah0dfu8s
-         rWi0sKLHYAINnKQRMFfF0r3ZL/i6cRm2APUnpFAKJ2hWHM3/1w7B+c1+Zq9168QeI9kT
-         8+wassxB7QrtH2oLXet/8wv9fOWuKAyvAr55dK+XXP8KQZreNatAtj+tVsz1CI+YQzR6
-         9CZBU8TYNWxflyMiYgqh2t2piMKWajUyA/J04ts3y62j+r8eG3s2l9nlM95VxaSBIO5i
-         7ecQ==
-X-Forwarded-Encrypted: i=1; AL+hErHyqitRkcAz8w2lGWsxYrgIXKcfpsCYFX0ZrtDYIux/6AW4SOpRT8+7wXXlxF4ZBnHzwY6/NDs4sQ==@kvack.org
-X-Gm-Message-State: AB4q+uGBiRIOTpNXVuo0JoKr2zDmaW7rBeqP3/k/26EUX8WWD86MLtId
-	oDhtBF70K7BkRph5iTog4sZNmPHw+XN2ODQLGrrI85bEbCWua96eLAPcGGd64D09
-X-Gm-Gg: AZFdTZeVKyAqLF8ox20D4h3wB9DPfwFb9THfXNyYETGUxrKOvwFOyQPAPPFyFfPqgvP
-	+Tef+7Azu5y9doyTaXo/SPI179Ju9AHLkoa3Nsh/07jvm/7QWOzHil/h66Rw/EbQwdrNkyIrwlW
-	P1i0/fjPUmBpvVamXATMKMdfeoeGSy8Y7INUlzqktQ1X+a4sZrt/92II0cNIPp1nvNre7swLU2J
-	rg3sGcYjsz5ctmnhSiSxId4pvHx4UMBbLocrfDa4/XlkN1ukRnxag0mBHnh9Ngll4v4YA3moiBR
-	FZ5oJ3sx7gftN2ds/5q+ZmAVVnf+WCy7qIjP1fZu9k7a82bGrnPFrrCL8e7u6FKeOnPA50NLaxN
-	RyB36fUlSFX5uHEzdJvaEAKJ/dmUTcfamUFrCM3DR6Eqp/kM6PWIK9hb43Su+r/v1YQ+E0g3f/Q
-	iyPENf520D6KaulbMTMx1ASzpTaOaR0ZaiU2XwRFuC15FlSYiBcfC+OUIUSEZccQ6g5OMmxLMG2
-	YT5d6aVR3Apf70Kqnhfb2GU1rQ4O4icXKUdL30llltgFEh9MTAeuJsI6+YAATpYtSfT3/1VRV/2
-	zLPL2Hy8iS/4UjUu0TnmeGl/tBWzK8el5/yib23EV/NOj2AEeUFHs866MR/vxX0O6NqCDVbd4c/
-	zLQ==
-X-Received: by 2002:a05:600c:4f89:b0:4bc:21d1:6aed with SMTP id 5b1f17b1804b1-4bd9e0dc31bmr24484615e9.24.1797502001852;
-        Thu, 17 Dec 2026 02:06:41 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ebec508575sm3730646f8f.5.2026.12.17.02.06.40
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 02:06:41 -0800 (PST)
-Message-ID: <c61769d9-72ff-4726-8b90-f25e0815328c@gmail.com>
-Date: Thu, 17 Dec 2026 11:06:40 +0100
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=epNQJckj;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 44D4C60619;
+	Thu, 17 Dec 2026 10:19:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAA3C1F00936;
+	Thu, 17 Dec 2026 10:19:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797502779;
+	bh=6Y7oHWM2fJcHVgIa5v3yEFRqRtqBXeNMzILo55XvqVA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=epNQJckjMJY73MGkSCEnrzE8bbKQ4c0+ntI46e5TySdwF55TyD1o/r8yB2s0/aJiZ
+	 g0y09a1aRCJr5Of87SrnQgi6S30Ss51rq3fo3cv7HvEKQtXFpCahpr/QbksysMpzEe
+	 IJMg+Dy23nmEX8Bqjeaaifd6amculVN3frA5SOF656BIiBnYr7QWlDcfc/8q5Is7tS
+	 djBM+mObclqGkYEym1Ddj/FFv9ynDZn/8C/GVDIfb3NV9HIRgst6Ht+7FNvO4VEG2l
+	 66uty4h/XdatE9rPWUIaYa/zWWd8u8y3CZE+eAhOKUlBubZYUc22QfWxix1EqAtVOF
+	 6PUSwZ4zej28w==
+Message-ID: <sashiko-outbox-274973@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 01/40] nitro_enclaves: Allow the CPU pool to span
+ NUMA nodes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexander Graf" <graf@amazon.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Arnd
+ Bergmann" <arnd@arndb.de>
+Cc: "The AWS Nitro Enclaves Team" <aws-nitro-enclaves-devel@amazon.com>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, "Marek Szyprowski" <m.szyprowski@samsung.com>, "Robin
+ Murphy" <robin.murphy@arm.com>, "Paolo Bonzini" <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, "Stefan Hajnoczi" <stefanha@redhat.com>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, diapop@amazon.com, mancio@amazon.com, mknaust@amazon.com, nh-open-source@amazon.com, kvm@vger.kernel.org, virtualization@lists.linux.dev, linux-mm@kvack.org, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <a9e41994a4e2ea6dc662c31f36bf72236b084723.1797067767.git.graf@amazon.com>
+References: <cover.1797062402.git.graf@amazon.com>
+ <a9e41994a4e2ea6dc662c31f36bf72236b084723.1797067767.git.graf@amazon.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/hugetlb: fix HPAGE_RESV_UNMAPPED race during fork
-To: Jianyue Wu <wujianyue000@gmail.com>, linux-mm@kvack.org
-Cc: akpm@linux-foundation.org, muchun.song@linux.dev, osalvador@suse.de,
- david@kernel.org, Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-References: <20261214124938.10926-1-wujianyue000@gmail.com>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261214124938.10926-1-wujianyue000@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 5496D1A0019
-X-Stat-Signature: d84g5eb4xssus84j4tbh39zmoz1q7cu6
+Date: Thu, 17 Dec 2026 10:19:37 +0000
+X-Rspamd-Queue-Id: B6C9FA0019
+X-Stat-Signature: shd3w6mfw7g8n1nknxba7t6osuiefscr
 X-Rspam-User:
-X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Rspamd-Server: rspam08
-X-HE-Tag: 1797502003-950830
-X-HE-Meta: U2FsdGVkX1/GHsa3ZJssQj2j0HNnWicYkDMAQzgkejIEV9pML88mc4RNSxZsrkCl6w1/IYDViAJ62vy1YiyothjeHAbXu1ogzuvRA6k+j69J09j6jIz53VU+pm9vxOBYsPgrP3J7FN1Y0gTycVc579GSpMsMFnQzKinsVKKiG8PaNNEYctCT3QMNBFmfmC/1aEwp4KkvlUzM8ZQR3Kq1UdZ+Fhk33isIVvxD6XXm1gPZ2rBjNaNGWHMnbwAdGPVNcTszqpvVc2J/jTW8jsVu3vFS4hxSPtei4nc4T+1etC7Y1x12YjqnG2xSMkyciivTJwi9IFEVXI+8NWfULazn1KyXU50T4WZ+tb3+ouPofHB63Dkc9h3UGKR4NvhL0TDPZw0V1tj8NB/BNgPnMCrF5A0D3aNfLfA4S8X+VBUZf2IqWa4KE2KzFBKONEcgN+OZ93CNvlM5FGS50Drmp3DW3NixdbNZvmUawzzYljULqkhVfGGhfMuy4I4t9zGmdZJWQBrbDDPJoa9TBDqBthLu/P6jR54VOKIWiu7jtdMTTfg/vPFuerWpjQNVMq18J5FNTKN30ulbSB77B8q1LN81xyR+eJ1whodD6bZ3MAtkItQNcAajkdjqgPpERQ0tBRzvoWecCo0qgx6k7qK1zt4OSbSE8FqeqyL2ysZ7PQeKIWyx9dXVsFIARpc23RK0+SjHlneR/1wFv7ONCin3xOviSfW6RAoVboaxjD+VGHve/N3CraJGzrOofH0qvfMoNLmNRb47RNI+Q5WZOnLx4TrLOqZ7utH0Qq5PZqYBJahMdBd93SruKi/qpm9uXvFgKjWC1qM++l8w9mKa4vycyluxcQuJ7jIK3AQdf9C/+DY83gpuqOAhPZLs71t4831HfTOFFkNTcNyVhreq81Xv9T0znRmDaXorSCHadkQIJz83JT4UtF294Rxg1ETIKM4NPfyO1WaZO7SoDIku5HzbFE5
- e9oLb5x9
- rFJM0bZzVDnZxeZl0g1qcaSFLl7lKBC2NvWb0D6fowFleYVFD9Z2jmPb4gIaJ1+Jc0yeUojJ7jj4HxDjh2ejMYxS+vipkaK/cDbyJ7N7Gmk5wmwZXit7KZS6n/AivrFBvee7XbbFUhyG9PhhDRL87V2O+fwy7XmEp4hEAy/I54Jpe9o8VD4TLPZELlOPNP04N0Qwf6foJm3ew8D+tXiTNtN9nLo8ZFiKYNlndzsYSz9/dgme/AnSpwLQx6sc9zafubk7f74pmGd4rOsXzB5ZAEFiL0cOnYSO6/Bi+rh34gPsvrKQVlFeeiEPZRjdjsg+WXFzNKRUgB7Sb+Snead4i/cv38tc1rfKhuNcajqYj6WhVjZ2aG2JA5rKKvwbfWPAhP9TuzAifhNn1NiZp+ev3JnecGlP/BVaCmjdtXXFAtElkr8+ZCKulW+QlLhohRwTCFgXyoLBWUmJedObwkUCQH6TaJyejRomVSYAHYBWwRXkHE9pRxUVOHPoTCcNdv4N9TiI7FOM6o0Sfq/seYx2bQb0KKrmkvxLJ2rs33T7Cin4yh6z+d0MoVFRGfahJwXOpP6Co0RnYIz6OFdvQkN/GFAD08MrlsBBHaNhQNKX2oqsbCoKlYgM4V9aXdY1obQA9DGEkU/1zgAtWbGty93Xb8wfkStn1r0woAbwDs1wkCpKRBWBIWwKEZa4srxsCb7dbxf23B3RUGTr/OoDO6/w0No3DPQ3JNqAqf1M+6jSH+6n/Ips/je8yb1pbcahCNb6+0zPNmd3MN37WlICqeVCLqs8KElecKQ/xbealuCcCwZICvmY/dcJMBH8+nw==
+X-HE-Tag: 1797502779-782739
+X-HE-Meta: U2FsdGVkX1+Ml0YYqUW+N0fP/YGIMyPEHNZc39ytAPElYnJo0inxAgGlBAdETUT+BJjH/W1GkPwHi5cZJkkVHmiQfxCehshcOZrjC35Ieh7ELXEB/V51IWzE69gOgFm9zqeqho3YrGZREXXkJ77FwBn34oRs2GjYf5zblst+iC6B9j78Ontu66nCYRxt7q2MKNsIy7w03D4I/TjnkvI5gN4mggD+gHUYp6QMnOIw5629Ho3urakcNiWhI/hrLa8JsMcri5wZYAiTIWjai+Ab1hbBXVURpdePLe56xYRdUCcrA1I/Ik4b+Dq0yDKLaUEhBCxV9R0gaq1g6fX+KRdGi65LrEGpZ+seArjncX6zwDW8WwQHcv4S7g+Kw6bOUQ9MyyAeaehGhnmnxjdtEsxsfwoB8vPT1gofY/v9dLKWp4+ehFblVE6qdJzsWij8B8ZARUjBHCNr3IeJ3jC21g6Utyap3oW/ZkNxkmjSrH01sCMfMKdd/OMrKy1YOS8lzAkrBzqIvMdjJVetHprq/1tIgjjr6oHZCAZcBvTwddtES740lQzeDheg5csJdrZS7rwQo6vlvqVMdbPNoCzXJPaD2gtaLDWjNbIJQOzMOKQJhihfxqTs//aQS6ZLTuq/HaX2miJ1ghb9/YicMo7COzmYH8IcwwRHQiMRgeAu2N1pq37kBMt41Ve+YOa/DIw8kY567xzKwKHCOuHQDdreRBfXgbaCEEDqoLJtIwBQsC+D/VFzSDE0E3Fl7EGL/vlsuv2JtvLHjrZYbbXO153SKxqkWXH/VujfPJUeTjdxHtwVPXT4hSEVh6wBEyBkrodCv/gGosxJ9IoiTjDIJatRxKucDlJ+8q2NF5o0N+m5u1Dz9R+XsYbiFDd5QpxYDUJOLqFpyksMvPYjslXQyaK8ZuYbmBrsr6c+qF7HnX2sFouLENHvFRZ1qBhpmxHZL2Vd/qny80FEiBqApIWToWNYHFj
+ YkWk23ed
+ vTbMFlTrQDA2/IPS0cRHuXHYMLVclxgcIwQr9GVht6hPtoQVVVoYd43uWUOHamEZBQwrMzUL1NSmqZKW2AU7wt7ZpreuUecNb8NCa2lTrkLZG8ObOFu8alzmw7kX4P1hM4xZFk4DGTfTCbQD3tezsQCW8y82ioGRyd2aeGd/e3lJu7rAS/F+SJtiwfDGiGt/OwmHxtT36OD6mccmZOth8TOmLzylPhjb1+uIhnPxjtTLt26VeaAgp3ms+7H7yhSUA7iiggrfV24IXKE1YiRdB6TuUDxprL8+GN1GB9bHb1eVVSoR5dVjPKiAx93UMKNX13ZCAAooOkx9L2qrFrtSXp5KTPpp2PQnaT/G6bc2oJD7nDgNiGmzsRyEhTqbRIUpOlC8ZTE6OjC3/dd9zanyEY/E5rRVHu5e06xqgGpJJuDqZsjBKrEXxrN+0+3s6V4dW3GzUGdEzZbN59gD9f3Xc8/f3gLOgnH/lryOb0NYx5W5BSV/VaJ+YePvDz2PYwGUDuKI4msOQMJ/Wc/LPIcQrbZ+msmRe67cIQHeJ+x7yOAgbTZF0sbEMWzFC/U2b4E5ufrOnMf97i3db0+IHjZD+3ma4BYn6PHsuN8XyqMb1XaqniBGpM+lHXQukg2MRoSxtXaNU8PEm9wA6xKsbnMRleEFjyYxTyuyc+vLitZMDXZ6FLQSqaVrhtN5T5JpMwYzDhKXeCPGMfpu96mJFrGo45X4Gc3FGZmILW3SA1x/v2nSbH+3QFk97CU3FiASwnSDM4rU4TXegK7j+Lg3HePb7WKZA7Q9SQ0kac7ieSRQWeZH7/tAViWEnYaW6U8ZB24GvfmqV
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,44 +104,68 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/14/26 1:49 PM, Jianyue Wu wrote:
-> When a reservation owner fails to allocate a HugeTLB CoW folio, it
-> unmaps that folio from other private VMAs and sets HPAGE_RESV_UNMAPPED
-> on them so later faults fail with SIGBUS.
-> 
-> A concurrent fork() in a non-owner process can cause silent data loss
-> in userspace: the child VMA is left without HPAGE_RESV_UNMAPPED, so
-> instead of receiving SIGBUS on a page unmapped after an earlier write,
-> the child silently faults in a zeroed or page-cache folio and continues
-> running with lost data.
-> 
-> Fork copies HPAGE_RESV_UNMAPPED when it duplicates the VMA, before it
-> links the child VMA into the file rmap tree and copies the PTEs. If the
-> owner unmaps the folio in that interval, it cannot mark the child VMA
-> while it is absent from the rmap tree or its PTE is still empty. Fork
-> then skips the cleared source PTE and leaves the child VMA without the
-> flag.
-> 
-> Propagate HPAGE_RESV_UNMAPPED under the file rmap write lock after
-> copying the page tables and releasing the PTE locks. Because
-> unmap_ref_private() takes the same lock, an unmap either sets the
-> source flag before the check or observes the child mapping afterward.
-> 
-> Tests with widened race windows reproduced the bug in both fork
-> windows: without the patch the child read zeroed data instead of
-> receiving SIGBUS, and with the patch the fault delivered SIGBUS.
-> 
-> Fixes: 04f2cbe35699 ("hugetlb: guarantee that COW faults for a process that called mmap(MAP_PRIVATE) on hugetlbfs will succeed")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/bug/linux-8d49b487-32a2-4224-a715-3a64aecb3fdb
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] nitro_enclaves: ne_cpu_pool static init omits .numa_node =3D
+  NUMA_NO_NODE
+--
 
-makes sense to me. with sashiko's issue fixed:
+commit e6033ad4d21f5c2f32f2ee089997e6b706507180
+Author: Alexander Graf <graf@amazon.com>
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+nitro_enclaves: Allow the CPU pool to span NUMA nodes
 
--- 
-cheers,
-jose a. p-a
+This commit allows the Nitro Enclaves CPU pool to span multiple NUMA
+nodes, recording each core slot's NUMA node and setting
+ne_cpu_pool.numa_node to NUMA_NO_NODE when the pool spans nodes.
+
+> diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nit=
+ro_enclaves/ne_misc_dev.c
+> index 574439ef67de7..18521e68493bb 100644
+> --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
+> +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+
+[ ... ]
+
+> @@ -128,13 +129,27 @@ static const struct kernel_param *ne_cpus_kp;
+>   *				from the pool rather than derived from a thread
+>   *				count, so a machine whose cores do not all have
+>   *				the same number of threads is sized correctly.
+> - * @numa_node:			NUMA node of the CPUs in the pool.
+> + * @numa_node:			NUMA node of the CPUs in the pool, or
+> + *				NUMA_NO_NODE if the pool spans multiple nodes or
+> + *				no pool is set up.
+> + * @core_nid:			The NUMA node of each core slot, indexed the
+> + *				same way as @avail_threads_per_core. Every slot
+> + *				holds a core, so every entry names a node. A slot
+> + *				keeps its node after its core is handed to an
+> + *				enclave, because ne_get_cpu_from_cpu_pool()
+> + *				still reads it when it reuses a sibling of that
+> + *				core. Read while
+> + *				the pool CPUs are still online, before
+> + *				ne_setup_cpu_pool() offlines them, because
+> + *				cpu_to_node() is not documented to answer for an
+> + *				offline CPU.
+>   */
+>  struct ne_cpu_pool {
+>  	cpumask_var_t	*avail_threads_per_core;
+>  	struct mutex	mutex;
+>  	unsigned int	nr_parent_vm_cores;
+>  	int		numa_node;
+> +	int		*core_nid;
+>  };
+> =20
+>  static struct ne_cpu_pool ne_cpu_pool =3D {
+
+[Severity: Low]
+Should ne_cpu_pool also initialize .numa_node =3D NUMA_NO_NODE?
+
+The static initializer only sets .mutex, leaving numa_node implicitly 0
+(a valid NUMA node) from module load until the first pool setup or
+detach.  That disagrees with the updated @numa_node comment above and
+with ne_detach_cpu_pool(), which resets it to NUMA_NO_NODE.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797062402.gi=
+t.graf@amazon.com?part=3D1
 
