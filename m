@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 21E76606A323
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:43:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9EEFE606A323
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:45:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aFCUXw8t
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiGX77r3
 Received: by kanga.kvack.org (Postfix)
-	id 63B2D6B06F8; Thu, 17 Dec 2026 18:43:53 -0500 (EST)
+	id C595A6B0618; Thu, 17 Dec 2026 18:45:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5C4CD6B06F9; Thu, 17 Dec 2026 18:43:53 -0500 (EST)
+	id C315C6B0619; Thu, 17 Dec 2026 18:45:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4DAEB6B06FA; Thu, 17 Dec 2026 18:43:53 -0500 (EST)
+	id B6E326B061A; Thu, 17 Dec 2026 18:45:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 150696B06F8
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:43:53 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id E6248160486
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:43:51 +0000 (UTC)
-X-FDA: 85555105062.03.07E478D
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 44AA72000A
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:43:50 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aFCUXw8t;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by kanga.kvack.org (Postfix) with ESMTP id 982276B0618
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:45:20 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 1E88F160488
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:45:20 +0000 (UTC)
+X-FDA: 85555108800.07.0A37636
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 59F5814000F
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:45:18 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FiGX77r3;
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797551030;
-	b=cnhaamJUsUCXmE00yUAxb/J8252wf2rL+T+1Fi6SrTbRx6mDWVfoK/BOaP0cu3tx8W0h9+
-	qTC6wD/Kjkl35EVDcqm8yylDdEHxn0YolHljrRJwnPeH62CkojvbDDuFIokZWLYfeQ1SDA
-	w1ITtYimSThELJ9p3KkmsMiHfmxFOgA=
+	t=1797551118;
+	b=5RtXl0CY0n4F/+Di7aO1ydZHZrrs+NjWOVw8PjjGCBbrSJ0MR0dJ+i3CaPA6Czl+6tPuDy
+	GmAXJOlKUljp6T4vgG+aQH9398WFJJpsbm9zjLa/8l0RfML4dqLQHtDnGTy5qBucGbIv4h
+	FLtCWvQKT/OYDEZ1q1tQ23wjtdXQ5hI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797551030;
+	s=arc-20220608; t=1797551118;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Tym80FtvX4ANHnR/9BGpVyiyAmd/aVhW0B4zkzYbxXQ=;
-	b=BcOAvDqRylXf4hTru6B+3Ya0+EFidTUWm0h5p6e0oJ0/VyVImMAfnjBRCMKC9IPjzn3H3t
-	lzFonmRL0Wa2TsPV40WLqRSei8uOBIx2R/PziQN8E5v+bu9pJlXk8AC8Gj3ALgnpNuvucE
-	FF+U5abum5oMd1lvHerRi7A8YGtUKRI=
+	bh=vKwidsp4PRZY10AS9gfhJt3x6BScqSB3SVrGQwEIgXA=;
+	b=gnsaWwS7pwINhUmD5o6c3WzwH1MZmwgMQ/YD88R9LWgbpojtKPDkPXopsg9Qf+Mf5jRvH4
+	4kBm4visJZdBPmtDOcV4cSUhS+JOdJ1hPGXCod/oIVDFARNJHcJxWi4g2n2uDN4V3DjCEK
+	N0Gc0u+svXd4r5+Xnmi5BkmY4L9u4hE=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aFCUXw8t;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FiGX77r3;
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 938456141E;
-	Thu, 17 Dec 2026 23:43:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE6611F000DA;
-	Thu, 17 Dec 2026 23:43:47 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3E0B444121;
+	Thu, 17 Dec 2026 23:45:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 877641F000D9;
+	Thu, 17 Dec 2026 23:45:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797551029;
-	bh=Tym80FtvX4ANHnR/9BGpVyiyAmd/aVhW0B4zkzYbxXQ=;
+	s=k20260515; t=1797551117;
+	bh=vKwidsp4PRZY10AS9gfhJt3x6BScqSB3SVrGQwEIgXA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aFCUXw8tcImb2yzDtaqe2JeSrvwYBdOcxgOEg7RBlWFm2khM5Pke1XA4mrYftlEs/
-	 wHITugo5gJIUJi+01BHAXwAOiG/ukjRBqDQ3g2EGOIsqShDETh1o9x1cAhI6luVzKF
-	 D7lWvY0k4eJVlg70VlybLPIIZTovxaEHL+1cEwGKdAJZpyz1zCWuqfMBZaH9uYnrCg
-	 3r/DIFcirWJjbwfF625n32R8gz4P9FuNer+U/TNYxtktQEwNWkeSh4seFIvNnoGxJ9
-	 iZWSv2EJYOrpdAFWWXAdpiqJxjnz7GnCSzDFpz1NlIOo95Lplc3Yl9IT7ulINECqlk
-	 LY/YBdKtDQe6g==
-Message-ID: <sashiko-outbox-276403@kernel.org>
+	b=FiGX77r3ElqzWO5CpG2+bGlLdrRakKdaG8PbWA/O/fuwKxsc7NSuACCHp8MJlxQht
+	 jzcFEVkoMjk7Y8n057G66xdUgv391KDwtI/t5GNrkrrTq4OOMNHkN1iWtMcnQMcvWh
+	 rPF68zmYjQIXMR4B3XZWz3s0BqJA+2e/MDS+SK92thg9a7n42Kv6a9l1qOsiW7EHrM
+	 2+8fK1bcGkOD/ztd7JZwyhEvs8wjfNjCnsRW+EBnpG5ApeJsq14Ytjtetwv8Y1mj3t
+	 6+M2E6LXW7D4eDOY7XZWwRHM4aWwf5Eji6pTFWTqVKX9EuN40mQCKUkfP2PKElxuGb
+	 f2w3tS+TXjQEA==
+Message-ID: <sashiko-outbox-276405@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v6 08/36] selftests/bpf: Add verifier negative
- tests for BPF OOM ops
+Subject: Re: [PATCH bpf-next v6 16/36] mm, oom: clamp oc->totalpages in
+ constrained_alloc()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
@@ -83,26 +83,26 @@ Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "
  Down" <chris@chrisdown.name>, "Peter Zijlstra" <peterz@infradead.org>, "Steven
  Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, "Mathieu
  Desnoyers" <mathieu.desnoyers@efficios.com>, "Ingo Molnar" <mingo@redhat.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
-In-Reply-To: <79a103dd95cdd12a44f1eb0ff16e9f4eab2c5606.1797549893.git.bgardon@google.com>
+In-Reply-To: <7d08587213f818bb20bb0a7929fb2e151bfacf71.1797549893.git.bgardon@google.com>
 References: <cover.1797549893.git.bgardon@google.com>
- <79a103dd95cdd12a44f1eb0ff16e9f4eab2c5606.1797549893.git.bgardon@google.com>
+ <7d08587213f818bb20bb0a7929fb2e151bfacf71.1797549893.git.bgardon@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 23:43:47 +0000
-X-Stat-Signature: zdwaimb5g1oykbteiyqpggnp9zfupwje
+Date: Thu, 17 Dec 2026 23:45:15 +0000
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 59F5814000F
 X-Rspam-User:
-X-Rspamd-Queue-Id: 44AA72000A
-X-Rspamd-Server: rspam09
+X-Stat-Signature: uobpobqqa5japmhbnnzfr14hc5a5tbq1
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797551030-551158
-X-HE-Meta: U2FsdGVkX1+kOxCOC+gpSBbTClp2urIhZIHk0YBCwutJItwyUgL+dPXxBCNU9qm4dyOLgIPYPS5gEpd4NNvFfOzV76pfqXwkIDns9+EP/2BJxrV4RlJFCT7WKOAm2TqQMZT/hukq+8Ey04s0Bf4mwFszSob0mNdu6HpbxMZQhdc3gf2IrA7h4EX4L7wzciAmp/B1fH7mNA2N8tncLSQwbWzBvdRdHMBn1+a/BbreEitnXqFHDtehPAdP6ltIAcya7pTPoE92FA8TwXCetuoreWyxR0N67flvGt4p7Hi2E6NMAFETAdSKP92PzzFn8p94UGx2URTClczks4yP0XzRvSqPIdgZEniUHafR39EbuTTy0l/KZptC8SQ3R+V5E6yGRwXfbB+9icTqcEm2GkHCDgN8/EBQHlnrmS0qAoXyQAS243ca8sMHImlh5e+WhwWVt0J+BQtyMj/BYQJj0lpyzaB8fVYcWyNu1n83Qr4KqDYik3EDYaKtRqxhQ3vV8P9aA/++L9TjLasuN6m31uX0kBo6QiUDLo5Gelk5eiWaHPT+TWUOhd91aKESJpNJ124VvyIqz1ovfytAyci9uEOQgPitoDeY0RbZE4B7s/oOVC/DP7HdrvBBE8OZMuIK4UDnnwrUAbZSpuDcFw1gB300rlKlZBjhsKKJk9Lt5dKICFRREdkqS5aVp4JdkwjJtde51tJMdJExY4qyTiEQnW/UVLqT5t3o3QC0qaWpdHxpSDLZA0SYN7zbLQSaKjmh8rawIT/ZxTfDrXjOdJmniSoaxfALRFVsQKoyMqOxgeiyu4jd3SCKm/aKhhAeHfwD58KjMzpRS2xrskzXsSvyWaM+1DXpX/Z36iY7696Gwm/fq0tvVp0NSdLlTSwhxcROQnIC3yYp7eZr97T2w2dpnkloJgMUf9SwDMwS3OwhZmuD3D0SLit1k1F4YcUZc2qBiZm7QBtqytBRPjiCON5TkRu
- 0wvGYvgs
- C5JO7GB2rVLlHgj8ihP4UIYRvbPBQ4MGjkpyx207P7viGagjWCP9G7r7TScXDJt4Ob0fKNM1FskwE0G98ihbMVlhIKJw0BZ9dFmrN749SNoSgDQBJOGwxMSBVjq4B9WB9u/B12a029eZBZc+vsZkIOqzi6u7Kum+RzVZiKyI4BN52fwmeitHMaP2nw5Jrzv+DSycE1B7CCeDY+9L6GzH3gmB7ArlBzPGESI7C4webI8UVdw+BAodCvO+FI17+zDd3FLefDHY0a+wyY6JG4jfl0O8Ue5oCcE2Mft3IdRqk6Z0BPaKo1r7EK5xhplKvdcq1ve49sOjiJxvnRUN1HzTxDEKgCCUQFB+KUXYmKKypOZmUtLKXxv7v9WJ4RFlZx5HMJBE7ZJ2BBIJWy+tUTqhEvOOOQ65VIVd4L6EM6ChmrQalGxQQwnJ+dfRXQ/J20Oz+BHpn2mLzgo7MKdJ5idtZwkY+EBUN5ekfLmKt6DTqxnUS6YG44CEnztevu7prIzZ6dgEjXH9GSpmDp0vKLnXmIc5qQjdz+aiaLwlfADNfZVw17bhq3n5qGZtWN75jOaUG/NH2ETgnhmKvQ38cds1UQ2n6XXqaWjUqzXqIZ0WuG4sExym7wxcmcShioPxj+COHClTY40H6e4Si0MLgYzoN34BMPm5CRhlB7wbC5BpJ07QzSB2MZ6s/Kh9Tc3TGMeGiQaKy5cvqOpy9zEoeJ0ZRcs5a0uDy1jXybMUrz0wzrIs23qwYkOfRMi9Xel5l/mtpCCDxdLDLPM9QkTzkk2dniUXZgKnaNg+lysg1M2kOMbWjupPGQMTIlTGJZr1cFuO+HuwYSZEk0BKKgA7F9EdWCIicXA==
+X-HE-Tag: 1797551118-89998
+X-HE-Meta: U2FsdGVkX1+TVUlJ8+58tusXNXj/WFeOJxvUNbTxPk+AwQfFB7rw8MWzxCGGsZ75s7WSRRvZx0DflS9JgfGOux1MG+Ez8257CJmxnC1+Rd8ytWI9STyxrDhGOtW4lYArcDrmnOUz4tzHztRtb+b3YgaPCvyarPj5WYIRooX26sva68I/q4y7XYHWmbrvds433+nPh7ABTQw+Li4VkfNZxvUMOVJjYyjcGKHGEtK0BQhLStHqQo7I/+XfBpcj7W1AB5YiAmXOzZ9tjLk9V8F0vqCF8tgoYFY1RwJszK6ETFhQgPBAJ9ZhGqi0DcJkFFkfiefhF4RjZruGzEZBiHS8BuKSJP/zqIcETX0rP6rQ2RtoO8KEGC49L1kKfPiwz67qxg0HjfWbeOe0/fDMLzaiNVjXySjNeBL0vD0g3pNofdzw6S51bXm1+xfJB/RrbxK3/gJIYyf285CcB3dIu3K1SfycJoRlGVkX0KtbIu7fxO97hWmqZygIRP7CqEhXILRFOm5vDRMPV2si5Tz2+AwqhifOxVG5gMxR+f8FY8RLmi9DodvZ9RSt7PLxemeZTobqBkNVDSgKBzgBmw8deC48IEEulx/9bqEKblCcZra9KuZrZvHhn3y1z4bXGpzK3U8/5YO5Fo793LF+dCUUiHhj3nnVJhZVE6AUti+sZh4Zv7qp/S3LmADQAu8KuLNHYL+hea370P9swnyfdLMCj4wdvyIdYTff/aIGhfpAhCaxWZALPpyw2epKRrCuxI1XBmPaEQJ2NjMCj7+x49y3IyVxLmb6N0/ha9SOAS6z/oVWTQoJJBFGU6c+ZRq08xiDcw75MyqJi6UAGU/8J7CINDkN4+55bwCGMd4Beyr77OSVPvp0VmIwEt3/5o7udUj8/kpXN1amA9YrkSFtozDD+JSOMPFjWD8bQQrGAbg2EXy7sRUHLtxpmkSCt3zg3cANepJVcOkySdNDhDMK/pTnKFm
+ nLFuhY+Z
+ 8gi5+4QT/3NEGXVelYgp6ytDf2U6GWVBD8RWLgI9rHwnKMEuAarX+hOn/Vqr7/lIc1ATdr2XBzN+09T3wH/gHP2tN/eC3/oUdyKXInmHitZfk692zq7yV2r1TpOqmXPOX/TBGpJweuQCmpuw2OecXWPgQEjpyY/rFIqJrTZTwconaHQo+Yx9CTNqlTlDe3OohRL3ueOarKfeyk6/uS927JSTZyUBtwJzZ7Z+RgoZvkKDOhXtTO4xHcBRMoROICZ/J66kgoOaof1NjslmTKy5fldOJ7WMsDwZtbfMPv96etx4kn0l9Dkoravhz1A81fiNzjbEfKhKbb2GzXsB/FGisNviaR+O+m661UN8c/xv2yvpX+S25xq6U7fDF5ivNUesKNZXiSUmU5CinI57kTpkGxoWWteWgQv2xHIAWQz3A2G90gr+Bc/KinfTBbQBhXRVDK9S+3hWZcndAb5GWmN6vJEneMrMN5qyAEPZ+HnHhJ6TYPNpe90J2bdVwBP/MzIsrjop5bUG1pNNWEoCTkO6xl92WFipqZbF0p56N9nmp3Z1UAVHsqNzJyC9Pj5lU4kHeybeIfAK0ynxc0gZ3FvPivLuMFdSqA91pZchEOMfASL6RFDZj3ya8LA/Pcd2n4k//iN+ii3mhxh84N+lv1vsXqNlv7ywwQxioNGr4e72W6ptkvKGPiRqyNyEh5arZzvnYmBU2g/5uOY5f9EXIN7d4EZ1pN/diLt+iN9GTEk8MIYxCKb6JtPL0CxvL9WNDDfFd93xs9UQmbbdR6s57OIRSV/HABtgSAAvPr0p9Ytcol2ElcheKhTnYb/7sMVVge3KnxGSuXN1gj46e/drAXlJkc0PmksZbvxFlH2dLDG91538DmRWZoz/MWP7uM//849NLDTOFjEs30aOnuBA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,54 +111,68 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/bpf: fold test_oom_neg() into existing
-  prog_tests/test_oom.c
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm, oom: constrained_alloc() clamp adds swap when memcg swap
+  is disabled
+- [Medium] mm, oom: constrained_alloc() ignores tighter ancestor
+  memory.max limits
 --
 
-commit ae64dcdbf4aa19e0bb3ebf84da8ae1aaab33b93b
+commit 1d8e1e0141ef314313158f7f70f73088a5a2beff
 Author: Ben Gardon <bgardon@google.com>
 
-selftests/bpf: Add verifier negative tests for BPF OOM ops
+mm, oom: clamp oc->totalpages in constrained_alloc()
 
-This commit adds verifier negative selftests checking that
-bpf_oom_kill_process() is rejected from syscall and dummy struct_ops
-programs, and that non-allowlisted and dual-mode sleepable kfuncs are
-rejected from bpf_oom_ops callbacks.
+This commit clamps oc->totalpages in constrained_alloc() to
+totalram_pages() + total_swap_pages for memcg OOMs so that unlimited
+memcgs do not overflow or distort oom_badness() calculations.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/test_oom_neg.c b/tool=
-s/testing/selftests/bpf/prog_tests/test_oom_neg.c
-> new file mode 100644
-> index 0000000000000..51390d08d17d4
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/test_oom_neg.c
-> @@ -0,0 +1,14 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +#include <test_progs.h>
-> +#include "test_oom_fail_syscall.skel.h"
-> +#include "test_oom_fail_dummy_ops.skel.h"
-> +#include "test_oom_fail_ops_sleepable.skel.h"
-> +#include "test_oom_fail_ops_dual_mode.skel.h"
+> diff --git a/mm/oom_kill.c b/mm/oom_kill.c
+> index 438e440486be7..a3075412a78b0 100644
+> --- a/mm/oom_kill.c
+> +++ b/mm/oom_kill.c
+> @@ -256,7 +256,9 @@ static enum oom_constraint constrained_alloc(struct o=
+om_control *oc)
+>  	int nid;
+> =20
+>  	if (is_memcg_oom(oc)) {
+> -		oc->totalpages =3D mem_cgroup_get_max(oc->memcg) ?: 1;
+> +		unsigned long max =3D mem_cgroup_get_max(oc->memcg);
 > +
-> +void test_oom_neg(void)
-> +{
-> +	RUN_TESTS(test_oom_fail_syscall);
-> +	RUN_TESTS(test_oom_fail_dummy_ops);
-> +	RUN_TESTS(test_oom_fail_ops_sleepable);
-> +	RUN_TESTS(test_oom_fail_ops_dual_mode);
-> +}
+> +		oc->totalpages =3D min(max, totalram_pages() + total_swap_pages) ?: 1;
+>  		return CONSTRAINT_MEMCG;
+>  	}
 
-[Severity: Low]
-Could test_oom_neg() live in the existing prog_tests/test_oom.c instead of
-a separate standalone file?
+[Severity: Medium]
+Does clamping the combined value to totalram_pages() + total_swap_pages
+add unavailable swap to oc->totalpages when a memcg disables swap?
 
-tools/testing/selftests/bpf/Makefile discovers both test_*() and
-serial_test_*() entry points from the same file, so placing test_oom_neg()
-alongside serial_test_oom() keeps the BPF OOM test runners together while
-still allowing test_oom_neg to run in parallel under test_progs -j.
+mem_cgroup_get_max() already caps its swap addition to total_swap_pages
+and omits swap when memory.swap.max is 0, leaving memory.max unclamped.
+
+With unlimited memory.max and memory.swap.max set to 0, this clamp pulls
+total_swap_pages into oc->totalpages and inflates the oom_score_adj
+scaling in oom_badness().  Clamping memory.max to totalram_pages() in
+mem_cgroup_get_max() (after cgroup v1 memsw swap accounting) avoids this.
+
+[Severity: Medium]
+Can oc->totalpages still be inflated to host size when a proactive OOM
+targets an unlimited descendant cgroup under a smaller ancestor limit?
+
+Unlike reactive memcg OOMs that run on the ancestor whose limit was hit,
+a proactive BPF OOM can target a child whose memory.max is unlimited
+while an ancestor enforces a much smaller limit.
+
+mem_cgroup_get_max() only reads memcg->memory.max without walking
+parent_mem_cgroup(), so clamping solely to host RAM + swap scales
+oom_score_adj in oom_badness() by host memory and swamps task RSS inside
+the bounded subtree.
+
+Walking parent_mem_cgroup() in mem_cgroup_get_max() to take the minimum
+ancestor limit would keep oc->totalpages accurate for nested cgroups.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797549893.gi=
-t.bgardon@google.com?part=3D8
+t.bgardon@google.com?part=3D16
 
