@@ -1,95 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 00833606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 20:59:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5F0FB606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 20:59:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YECipV2S
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wFvD441A
 Received: by kanga.kvack.org (Postfix)
-	id 4CD6A6B05E1; Thu, 17 Dec 2026 15:58:53 -0500 (EST)
+	id 1E6086B05E2; Thu, 17 Dec 2026 15:58:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 47CDA6B05E2; Thu, 17 Dec 2026 15:58:53 -0500 (EST)
+	id 19E1D6B05E3; Thu, 17 Dec 2026 15:58:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 36CEE6B05E3; Thu, 17 Dec 2026 15:58:53 -0500 (EST)
+	id F2B216B05E4; Thu, 17 Dec 2026 15:58:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id BC4ED6B05E1
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:58:52 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 43D7214048E
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 20:58:52 +0000 (UTC)
-X-FDA: 85554689304.30.C6B0142
-Received: from mail-yx2-f8.google.com (mail-yx2-f8.google.com [74.125.224.136])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 73627A0017
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 20:58:50 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=YECipV2S;
-	spf=pass (imf25.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.136 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id BB5D26B05E2
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:58:53 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 5B1911C3B71
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 20:58:53 +0000 (UTC)
+X-FDA: 85554689346.24.F122BB2
+Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 885AE100013
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 20:58:51 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=wFvD441A;
+	spf=pass (imf05.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.132 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com;
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797541130;
-	b=byy3PhvwSibnKfn0h5L00i/YbMphX4zD2tKREp/a1B7sURTGBVj5a8ec7LfavJHuUeMK7f
-	4nw5tpRf6H8uVeFzQ3MZZEp8KibSO+Rx8a/6MSls0OsqowjB4UMn6Blkslq2su5Qdi5js1
-	jV9o2j/n/wHzmXZJgAjFvhk30xUC4Lo=
+	t=1797541131;
+	b=5QJrGHRS1lwASqcHtNtIh5nFne53tUXJ0fzYJAIlv7jjGlU6Z/W5C2oQk37uG+tI5tkmPq
+	5e3DQQ2GvPj2OPMUr4YSyDXykqGf0z9QVra4+4mW1tRigS+rp98wpXW42Uw9Vm5ULCgj7x
+	kGG3EAeHMD4ltjlFTx+QfIh8NSzT+WU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797541130;
+	s=arc-20220608; t=1797541131;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FeiRSn9LI9QMoUv6LSTI1ctprd5sGTfnXfV3CACPhgg=;
-	b=FDb5cmtzWucpe7BWnDcfP3aHqOc2FineM6bVe1jMuUuZ0+TUyetBkAtlPEgJkBfQD7wNme
-	K4Dk2x0tkzuVU+aZmbhbIbzywtR34WZvV4qhsep0X/3APm76istDyXP9ikAKJ8MQqfgIe0
-	+In1cXLI7UXqCjJF9/EU5hSktav8xK8=
+	bh=UnOoEFPx/j4FKlKsYe0174KYzACKBexuAD1nr+BzKwo=;
+	b=k3Ze6xwtFG0j4TqO44MfXLgEgX6MEdkianoNOlE6Dg0FLW4m6/F6ranc5S5z7HWBEZtkfw
+	ibVsgQ0GlH3Ij2EuYZTFBDsdztzhUVWnVxRFzD84XEK2mgEokmFEL7/zdUsUWUiqBM8IcA
+	888qcw6oo3TCED1yQkk/YD14RelGDnk=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=YECipV2S;
-	spf=pass (imf25.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.136 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com;
+	imf05.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=wFvD441A;
+	spf=pass (imf05.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.132 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com;
 	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-yx2-f8.google.com with SMTP id 956f58d0204a3-67dadb25d08so424862d50.0
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:58:50 -0800 (PST)
+Received: by mail-yx2-f4.google.com with SMTP id 00721157ae682-8b7aeda37d0so5198767b3.0
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:58:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797541129; x=1798145929; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1797541131; x=1798145931; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FeiRSn9LI9QMoUv6LSTI1ctprd5sGTfnXfV3CACPhgg=;
-        b=YECipV2Sa1T+IOpkSfR6yqbRvsDXbqt1K16RKhcn4N24qv0rEea1g9KoVMoy+GmFh7
-         ZGKHeGY21XfvG+Sg0M5PT2xIQiHuM7L8fSYKnVlbiBBlKdarDRJyJa7blYR8JP6Qd2Zk
-         OMGkOQBZ9WGeN9GdsnaV12u/mHThYfCCUaiuBxe6fX3YUaPykWLfT2RhRTCKw26Npe80
-         LKcve9UW5q88O78hXcMZzPUlJFgjvOl9lN//BYhoMdT6Iligry0v6LcngDvkDSnPfZDF
-         s437cKuqS5evJrr5UV4Wxool4J6l2nb52N0WEIrALy+BCW94y+obwhrBD7tAiaNABXIr
-         lFbQ==
+        bh=UnOoEFPx/j4FKlKsYe0174KYzACKBexuAD1nr+BzKwo=;
+        b=wFvD441AByEV+8D7m3ku1VY3LzwFgh9kccQ6F6cngTTNPZmRAuIYbF/PUEoyZD5HUv
+         hXREPBjIade6ohIhyVL9FHRihvQ4bZpXl9nbAQk+WykyLQaojD/pWpeVtAPaL8KVU4Ru
+         l6yw4fshE2ckJhqxiCynG4+bY4yCEk+Q0TLeQrFCGXhx/+wX/ZZcVlUYy3i4s7jWi28T
+         awzB3mJjVvrEofaZ6qj26jU4SZVBXbAuQ6K+Pkkf9op/vzVCrFiRBtakLBE8H0tVfAB5
+         kgmy0XCY/NNHBjEDhb3M08G7CMUhnenwA200iK3haXmILgYeFQW7KWeDuBYDC6pJssQV
+         liVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797541129; x=1798145929;
+        d=1e100.net; s=20260707; t=1797541131; x=1798145931;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FeiRSn9LI9QMoUv6LSTI1ctprd5sGTfnXfV3CACPhgg=;
-        b=CyPkyUngC0uidJYNLsmBdg9YXdcurVmBqWy9PP29pocYhmCfN6U5LKpm7bw7wL8CS+
-         fXPpuGSgzkn8286WJRz3URfbhjtije/4jQCYUbm1c/QbDFzqh4Hod+SlOh7rmL3PriW4
-         v5ET15qw+A7z2DvetGElnwg7rQz/AVO/AP572slDPexN2vZ5rK0CJZQTSYiggIjiaa3P
-         sjH/uxkoU51eLbm69/DmgXZeqiYQrXUE5vUt63wUmx6DIgh/ot1kLIi05enjD1qOHK+s
-         D9b+F917/0qlwaGfRd5G42a/UtEiDev306T6fisk8+hsn9HgGt2gy5UAVC5Q8GjoQg0i
-         bEfw==
-X-Forwarded-Encrypted: i=1; AL+hErFGXml4mKaPCf4spzuxpAGXXCrMph0oGM4s5RCllEoKG6Ax8EzzgxAKTp7m+DXIXyOFA2zuix7aHg==@kvack.org
-X-Gm-Message-State: AB4q+uGdC+p+4x/PzXxheO68iN7egBQ+7H04roZmK9dFR1BK9N4BCIk5
-	9Osv4bI3qdqMRuM2ADyCV9+eFEvABV08ByECbAhznpUwNwzRfqfqDfo=
-X-Gm-Gg: AZFdTZdldJ92KiZhNbWfDjD9dUZ6rtTR3eX4avXRGrnOKdB4zc+w4KzvQNC0QvXbEW/
-	13BlyfO1o/Q2W+yuivZf76e4U+sZ3U2kWarOxMWxylZQwtDsdkZ3S3usUP6fLGIfATDh7mYCy8O
-	jaMSyNANPFkebLVwRkpnmxytMdOZDnsAbUvH5roOg8UqqVMAGO3jGalsETKrRfuK77fKdUCECZ6
-	Hma/zjdxmq71WkysytVdV9hfxbV0StFYj8GQrVQj3sElQJbg+eQLEp22WcJXG7FdZbATejq8yks
-	S5LLtWxqcgQKG0HuNSxCslAmpjSwonc7aMZYWg++wDO8r9g+fVUjXdxh2wKi6TninQf5j7fZNoz
-	CoWJo2tseVHfY8K2KoYuUPLwXr/lMVfglqoiHUUZwtR2dNhKj9Nt8q+S6wwqcIPD8GhFqyAm418
-	64I5UnLI297StbjBxEeDJaD47Dyvdaqxa8Qb01hEzU+mWS1cso319ZwCaEWEvctJxal3CFDuN14
-	TGPo7pVplled/37dzJ03y/2CqT+m7MSKcJimnNwzFrN6XFRQpi6cvoRp/XT6/kQnwS0Lj2/ZFce
-	twr1kDQMZwZ4KKc7GAJU73hJiiOCaI59U1iwDPcWvnzhWgttMYuti9CpRv5KeQkrRfYoHVI9QYG
-	8+phpxseM9DDY8jsFqHuTHIk5P2q4S+OlXh3/5Cg=
-X-Received: by 2002:a05:690e:4792:20b0:67b:efba:9b8c with SMTP id 956f58d0204a3-680bd5cf777mr884736d50.90.1797541129416;
-        Thu, 17 Dec 2026 12:58:49 -0800 (PST)
+        bh=UnOoEFPx/j4FKlKsYe0174KYzACKBexuAD1nr+BzKwo=;
+        b=cc3QwU8dSMkqtVXLN3eAKBIx1mwRhB1jPVLC8OyS0AdOF6uGHcI6EPfRec4jw9POrM
+         E9haKYOSQv5VvxB4XlfyZLBZ1TAi4Avm/H1LYGZxWX9P9Vi1WA+NAGWYTRjSARpO02lQ
+         qea02vLLFnYoBQEKi9N6YqSkp9a7tKZe2gdXlhd016v6nrJN8wuWOFigNYmWoDoNkGf0
+         efadDB2/tuFWlNqz9RXhA20fUQq0wUeaNwM+bSb10Z6nqaCStnNoOxmEYQZBNM5Yjlzm
+         CLRfBQSWgkPBxymBBC4zueAjBEXX06iFRfV+AMyrZ6Mq8/KCBUUiVI2Ock+6WN8xUBFO
+         insA==
+X-Forwarded-Encrypted: i=1; AL+hErHbS0GesGtjDQGYFX3D0EAIVX7U/ftd3k9rswVzKARx+9sWHbFgM/1HfSYA0JfpzA307pC8xPISiw==@kvack.org
+X-Gm-Message-State: AB4q+uF78hNC+b1nJxAnWJdAqV/BnkCx2IhdAuiruT8wTNFhCHrr6O7p
+	+AjROJE8tfPPT/w75Lq9qGE7LYoh8nxGVzg4aGwiznbpK3XQmeJtVL+XtN3XZjrpUw==
+X-Gm-Gg: AZFdTZdOLDrZsi/A4+V7XE8tZ/zg4tfybcsOnXZTqm9yRukmr9QoxaT9fK+faWCdvR5
+	vEl9tGaWFH+Br+NK/zpsdeoOcYSyHaFuawBs6r5v+U5G0eN/zFaxN2gpFJefjPdVJlvnrtGTrH7
+	t2thUUT4hWkyIokH7hh3JBNa1Bq5WcBt9TX4c7omIQ/SROLryuESLRS56IV3dI0Tm7fnUkFjD7W
+	e1amJb8T6QJgGO1QPi/YwLx+xpnmS4ZO0fOjVacgOkkULLjCVPEtTV4sZz+GL51z7ITvQDedA5D
+	MHV+bOJQhL4/nzUzptVbrIJtqB2oWJb1yPBW7m0tHXqAtW4d5YRbeDooYrU5rPhApGBM2qdEOYt
+	zX1iw7hMUxzzLF4G3bFNUR/eKqCIyhowRQA/5FAiKE2h5n1+PC7ttqhV0sBRKJrRDbdEeu5zUbV
+	+sv7opIVekuofRltq/vVOw9IA9QaoU0vOMXiY7ADlQ2/KzGAGoNhH5Yk7UhIcsd+bucV7itnV9F
+	XT7gKmPAv7YXL6q2jRsVJecSbRcKvKeKOX1MdYW6v52vhUXIUt+TPiL5lkX10J8JlKeRB9tw9vg
+	T0472teaYeGvRBUlh98CTib2c69xjwd35WVFdefyrVsY3LrKFu6aAOt+YKXiI8mqfGakDDb1oNl
+	TiWR1Rjg2PbTTgJtMCg==
+X-Received: by 2002:a05:690e:450d:20b0:67c:ffe:aa06 with SMTP id 956f58d0204a3-680bd49d927mr1060302d50.55.1797541130676;
+        Thu, 17 Dec 2026 12:58:50 -0800 (PST)
 Received: from localhost.localdomain ([2600:1700:4577:1050:24ea:629f:b005:f95b])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-680a76a7dcesm2435802d50.23.2026.12.17.12.58.48
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-680a76a7dcesm2435802d50.23.2026.12.17.12.58.49
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 12:58:49 -0800 (PST)
+        Thu, 17 Dec 2026 12:58:50 -0800 (PST)
 From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 To: sj@kernel.org,
 	akpm@linux-foundation.org
@@ -97,28 +97,28 @@ Cc: damon@lists.linux.dev,
 	linux-mm@kvack.org,
 	linux-kselftest@vger.kernel.org,
 	Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Subject: [PATCH 2/4] mm/damon: reject empty and inverted report ranges
-Date: Thu, 17 Dec 2026 12:58:43 -0800
-Message-ID: <20261217205845.42772-3-ravis.opensrc@gmail.com>
+Subject: [PATCH 3/4] mm/damon: factor report queue helpers behind an explicit queue argument
+Date: Thu, 17 Dec 2026 12:58:44 -0800
+Message-ID: <20261217205845.42772-4-ravis.opensrc@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261217205845.42772-1-ravis.opensrc@gmail.com>
 References: <20261217205845.42772-1-ravis.opensrc@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 47ui9tp91omsmp5sym5fbd1wji71r8p3
 X-Rspam-User:
-X-Rspamd-Queue-Id: 73627A0017
-X-Rspamd-Server: rspam09
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 885AE100013
+X-Stat-Signature: ny31dxndybufsnatqkb7h7mdezi851kt
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797541130-49247
-X-HE-Meta: U2FsdGVkX1+9tAQ5X6caeqlazfugP3sNdEhNhx1wCd4XCeL6CVYPfwoAGAYux8bwYKF3falR5WpbF5LZ0w6v7o64OvAoi7sOV4o5JOklR4GIbC2KRwvSbtr4ZFVvjmo7sYDxJaO86vmtOBh5EFs8Uq0hkIhT74CFJK9mjIPZHYZn0TDLyswk4nWd40c16Z8aOnhtCcvMnDlEzHrdwE8XIvhf2oWx7Th2RUQrre3j4afkZXv2fdAtpwm8nSe47JWO/5leKCVBx9jI5k6lC74w8FRDLx+iCMvvjwvRmS/Y9JcGE2IdyVUmISv/IP4yAsngUiCZPUB1ja4+89eHLA24ie0vvq4yx8nXFV7hBhQpjYFbWhs1tUddEIm2ZCJQ4Iz5lD8p/MNh8pvJKsYFRqzXw8dib1s6yoslku/b1u3T7jJQ1n9MWZyfmUYHQ9nXlCyJ4vh9tNobe/EP5/HaG5TuOXipfm9qbcFjQ4/U2Evnc2dNlcGW6quzCozcXBejG6MqMHoxNIGRSjfAJQVi3DRn2z5qbeQOxYMS1IJFzHsk1ZxuV8Sl9nmbCEkTwlFqrhrW8+OZui/LZsxWBRS0tUP1bRVO/arUXEvhKbggHRFPhv6o+o/ycRI1dQIx+PzdX7dt/86fJCp8bvUZWMcSOtlyZ6rTTWQESxOnF3Mf189r4Yan+BoPd9Soy/nOW5klYzgr9FN/S6MBZV+awhnHxHUbZ1j3Sfx0r5T4Wc831kJD688HzxXTmUzZgN5mu9kHxzz72Kachij3xpZxWPEOabauC/ZoRTBfFGYy/UXKj+kuLhCUh0+cXsjVj7rWIAx9kJIt9nA8T2Lpzy7BZSGQNyD3qsWXKnTVgtN6rtvlWeM6Aw3qb4+Y51YInjhFDjJsYX8afJE7aujy+0S8WfhVeGq8hcxC9Znp8Zul1Y8nb8o/ACLQWeAZ9VWTI0oWKWvRycb9xrlT2nM6FSBS0eUmyDf
- hgXm1aQV
- GMLhnq4e0nUDguw7POAVWy2NHefa6AaQWTfM3oEo/1tfEZhung3eUq0h/gMQF3inh9eCIDgXI9I5SLB09G/0UFXgYhMfMacNCpnzXekHOCokWvj8eOOGE8X30aTGgQT+BAsdaqR4DbNWeekKEN5xZhTZqgJD9MDCaDNUwX7ojDbdLH+Bihibk+NG8F7OTf/N9iHBOZL8gf3llDNNwuyC5FC/clIi/YAcKoFInoynTMbn56q2h5D5zlGqatbP8uH6jjH8uL+EMDDd+cIqHwGBTjdKhCWhxJ4omoG22C22hKeVSEtgscChV1tOe8cmlz2iSEvRlkUFTZLge8pm07QsLg89QVdf7fmoll6lyJfSzWuYYD1JJFGFhVGN/WvBZ3zmd14shr+WXOCQCle3TgvGi3v48rwOFQZy3Gmob79jQvNcE5pqhB5vgv1TtW4ueiuDAiw9pHGmJjH3vV9a6PlrMJdsvwRvDGKcXeJ/yb5i+9SQM5v5x3mLJ1Z/9PY8B4Okf1XvSsCmCIW+hWGasg9+DsOHlJwslk5NN4duMNPlYx9JHojdDtXd+Q4GzSe440dwgL+WYkBHEwTL/7FGusowJuLospE2rNTx/2GdbbxqEvK7WK1e4g9AmfdG2HCmz8vO+BYKr11azN5pNIktv3dYUycNvs07FKFj3ZIbeH3Q4bCwGfDeAr8XQgAP2uwV2u+kri8iFP7cch8rngQE=
+X-HE-Tag: 1797541131-768732
+X-HE-Meta: U2FsdGVkX18bBdQLdaRcmTgYylwF0EIDvaLxBgnX7AF6BekjbaW87pd7xx3+wcosT1UqBztzjTGFLh8GiMMgPk1NNbrTeWkZMjsTE+JhvHYGAcAZSaJpstqX6zxopowzq4Ex7TPkdaZSdWBLoWYtd2XxSG7Bo5QWh1TxYeeTiWoy4aL8gtuzZvLQ0XsnvzNDhIbwRwnyVgxOpW96ZrFY63+UNIlkbnLcxkYohV9fYOxblhQYbTJv1BXyqQSdnr2L/Y8zyIa7yP9d8Y+WK+p5KU6jMgxiFoUq95zc+kfinFMi/knSWZEZ9EXtYY4twAzRHBw0Hyj3t0JPhsaNM0KmSjCsFxmbpDTt6kwtvAa0L6n+eupdhBEF7Mxa5SM8v/ZLTX0ISoaRe9/0bOGS0KaYWUn3/ZxVs8MBsetd1L+lnCNMJYkneLEAv027kpEve01TfJBeLT9Jgih3ihH/hn77u45V6vKvfqUfcJcG/Ns91AzubYlmlKCPZLLbmvG/k22zInaaZzdbcqKmmxBiL3/HSLgZ4FXc7k2S5jVl+aT2NML1UaTEV7tWb5kdzBgsKmysa19pye4LbritqiThL4t718sOVwgPCwjzYbxFJkhHGg4cAV+QHT6zXLwtGqh2sOeMQ/Bhqvs5aFbfU1Nnvn3eoUOlelpiJLcfSGZX1zklX4dyUOp/GNLJem3/7jPVcBW0qFHEKo7JubRMZgh8uNGgSHCO9s+DYbileLwzSF/fYXNkOP+4A3fa4+Jg/MKW8TBUUB7pzpNTdqa5ySy/360cNdKLr6597yepEK+u8G2v1vPqhtx3vbEU/ou5SZhDHsW1bvT6skXXHXzQNW5e4IjnZ06SCbdpTk9OR36VgGETATyTfaCyHfMtD1yMyc2AioUoFpDtweKoS+ivQdSwNVMxusKSyv8btHuWOBXfqgY6xFE+ucETsB1i9cKVI5jeX87pHfNAYvS25SnaoMXD+X0
+ q7vVTvIV
+ qCwr48G/20ZtOtOS9+TRaA0Ywj5d6ioBPxA/rPpOCEVnDYB2HMGtbZJiOTqdFiTmFEXyt4fw/3oAAByJO5ExIKD/vVukV1UNNgxTLDx0xX1PTsWGrlqzcZhQZjahwx0vC1mxpCSPAgOAiGzdQcWesoimS4NTa7sldYgnDOqfAi3TdrFqC8i4SifBz0VpZNuHKn4lbdf8xNBcSk/9whOvL0fdcMUP/WOYjg+taGNCztlHqVLI4E7A/mYnRh8qv43Sst/aTdFSnXoUnmezo3skDj8sUx1SLil01jyG93Ks43N6x/b51j94ta6Kmvh5m/saOJX8FfSnyeFKMndA5hYyDyMuo3uYjEmzeEbNyyOXxV4mNRu1yrHWVBvEWSQcjkmhbSgiIEQsYfWbPeSoifUkTSGKgbKsLCZMje+2HjhkWbNjqaeVSbWzc1IaMQCjxApL14IsGLywnQfXFWbxpxU5gja3W/d1odte+O8vQhaWG79h2+GTzV6llwSfaEmmSz7xdSg7vnS5pezS4TP2J08whfS26cB65WruuGApsesuHjxYY8V0pcVrQTEdPsk2/HbEwZ/G2/SBiSkTeWQuW/zAzFe1fUbEj9j7EwWRtBJwMQpINZSMQcCcR/Jpd6UGEphhwcfiMlS2LcWDSYHOFOb1pWQAJ6+vxpTuTMPsmGScNS1ZNo/9xlfh8R4iAbi5cFI5PGP/ZTOJHSz650qw=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,71 +127,125 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Report submission accepts ranges whose end is not greater than their
-start.  These do not describe a nonempty interval, yet consume queue
-entries.  The manual sysfs producer does not validate their ordering.
+Report submission and lookup currently operate directly on the global
+damon_report_queue instance.  Unit tests need to exercise queue
+ordering, wraparound, and busy accounting without disturbing active
+producers on the global queue.
 
-Reject such reports with -EINVAL before stamping their time or taking
-the queue lock.  A range starting at zero with a greater end remains
-valid; this check does not validate physical address resolution.
-
-Update the DAMON sysfs selftest so submitting from an untouched [0, 0)
-producer, an equal [start, start) range, or an inverted range is
-expected to fail, and verify submission succeeds once addr_start <
-addr_end is set.
+Extract damon_report_queue_submit() and damon_report_queue_exist()
+helpers that accept a struct damon_report_queue pointer, and implement
+damon_submit_report() and damon_report_exist() as wrappers around the
+global queue with no behavior change.
 
 Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 ---
- mm/damon/core.c                        |  3 +++
- tools/testing/selftests/damon/sysfs.sh | 14 ++++++++++++--
- 2 files changed, 15 insertions(+), 2 deletions(-)
+ mm/damon/core.c | 60 +++++++++++++++++++++++++++++--------------------
+ 1 file changed, 36 insertions(+), 24 deletions(-)
 
 diff --git a/mm/damon/core.c b/mm/damon/core.c
-index a80fd1425d94..9e3dfbc54753 100644
+index 9e3dfbc54753..6f098a60860c 100644
 --- a/mm/damon/core.c
 +++ b/mm/damon/core.c
-@@ -2378,6 +2378,9 @@ int damon_submit_report(struct damon_report *report)
- 	struct damon_report_queue *queue;
+@@ -2365,23 +2365,14 @@ struct damon_report_queue {
+ 
+ static struct damon_report_queue damon_report_queue;
+ 
+-/**
+- * damon_submit_report() - Enqueue a given report to DAMON internal buffer.
+- * @report:	The report to enqueue.
+- *
+- * This function can be called from any context including the NMI context.
+- *
+- * Return: 0 on success, negative error code otherwise.
+- */
+-int damon_submit_report(struct damon_report *report)
++static int damon_report_queue_submit(struct damon_report_queue *queue,
++				     struct damon_report *report)
+ {
+-	struct damon_report_queue *queue;
  	int lock_old_val;
  
-+	if (report->addr_range.end <= report->addr_range.start)
-+		return -EINVAL;
-+
- 	queue = &damon_report_queue;
+ 	if (report->addr_range.end <= report->addr_range.start)
+ 		return -EINVAL;
+ 
+-	queue = &damon_report_queue;
  	report->jiffies = jiffies;
  	lock_old_val = atomic_cmpxchg(&queue->lock, 0, 1);
-diff --git a/tools/testing/selftests/damon/sysfs.sh b/tools/testing/selftests/damon/sysfs.sh
-index 8a090b73c4e1..d18fff859356 100755
---- a/tools/testing/selftests/damon/sysfs.sh
-+++ b/tools/testing/selftests/damon/sysfs.sh
-@@ -520,8 +520,8 @@ test_producer()
- 
- 	ensure_file "$producer_dir/producer_state" "exist" "600"
- 	ensure_write_succ "$producer_dir/producer_state" "on" "valid input"
--	ensure_write_succ "$producer_dir/producer_state" "submit" "valid input"
--	ensure_write_succ "$producer_dir/producer_state" "off" "valid input"
-+	ensure_write_fail "$producer_dir/producer_state" "submit" \
-+		"empty range"
- 	ensure_write_fail "$producer_dir/producer_state" "foo" "invalid input"
- 
- 	ensure_file "$producer_dir/addr_start" "exist" "600"
-@@ -533,6 +533,16 @@ test_producer()
- 	ensure_write_succ "$producer_dir/addr_end" 123 "valid input"
- 	ensure_write_fail "$producer_dir/addr_end" foo "uinvalid input"
- 	ensure_write_fail "$producer_dir/addr_end" "1.23" "uinvalid input"
-+
-+	ensure_write_fail "$producer_dir/producer_state" "submit" \
-+		"empty range"
-+	ensure_write_succ "$producer_dir/addr_end" 122 "valid input"
-+	ensure_write_fail "$producer_dir/producer_state" "submit" \
-+		"inverted range"
-+	ensure_write_succ "$producer_dir/addr_end" 456 "valid input"
-+	ensure_write_succ "$producer_dir/producer_state" "submit" \
-+		"valid input"
-+	ensure_write_succ "$producer_dir/producer_state" "off" "valid input"
+ 	if (lock_old_val) {
+@@ -2400,6 +2391,19 @@ int damon_submit_report(struct damon_report *report)
+ 	return 0;
  }
  
- test_producers()
++/**
++ * damon_submit_report() - Enqueue a given report to DAMON internal buffer.
++ * @report:	The report to enqueue.
++ *
++ * This function can be called from any context including the NMI context.
++ *
++ * Return: 0 on success, negative error code otherwise.
++ */
++int damon_submit_report(struct damon_report *report)
++{
++	return damon_report_queue_submit(&damon_report_queue, report);
++}
++
+ /**
+  * damon_report_drops_count() - Read the number of busy report submissions.
+  *
+@@ -2410,25 +2414,16 @@ unsigned long damon_report_drops_count(void)
+ 	return (unsigned long)atomic_long_read(&damon_report_queue.drops);
+ }
+ 
+-/**
+- * damon_report_exist() - Find if a report of a given condition exists.
+- *
+- * @report_type:	Type of the report.
+- * @addr_range:		Address range of the report.
+- * @jiffies_old:	Oldest jiffies to find the report for.
+- *
+- * Returns true if the report is found, false otherwise.
+- */
+-bool damon_report_exist(enum damon_report_type report_type,
+-		struct damon_addr_range *addr_range, unsigned long jiffies_old)
++static bool damon_report_queue_exist(struct damon_report_queue *queue,
++				     enum damon_report_type report_type,
++				     struct damon_addr_range *addr_range,
++				     unsigned long jiffies_old)
+ {
+-	struct damon_report_queue *queue;
+ 	int lock_old_val;
+ 	unsigned int idx, nr_read;
+ 	struct damon_report *report;
+ 	bool found = false;
+ 
+-	queue = &damon_report_queue;
+ 	lock_old_val = atomic_cmpxchg(&queue->lock, 0, 1);
+ 
+ 	if (lock_old_val)
+@@ -2456,6 +2451,23 @@ bool damon_report_exist(enum damon_report_type report_type,
+ 	return found;
+ }
+ 
++/**
++ * damon_report_exist() - Find if a report of a given condition exists.
++ *
++ * @report_type:	Type of the report.
++ * @addr_range:		Address range of the report.
++ * @jiffies_old:	Oldest jiffies to find the report for.
++ *
++ * Returns true if the report is found, false otherwise.
++ */
++bool damon_report_exist(enum damon_report_type report_type,
++			struct damon_addr_range *addr_range,
++			unsigned long jiffies_old)
++{
++	return damon_report_queue_exist(&damon_report_queue, report_type,
++			addr_range, jiffies_old);
++}
++
+ /*
+  * Reset the aggregated monitoring results ('nr_accesses' of each region).
+  */
 -- 
 2.56.1
 
