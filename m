@@ -1,121 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F206606A336
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 16:27:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CE320606A323
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 16:27:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=YFVdU9UV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8e5pAE3
 Received: by kanga.kvack.org (Postfix)
-	id DDE776B05BB; Thu, 17 Dec 2026 11:27:03 -0500 (EST)
+	id 6FA616B00EF; Thu, 17 Dec 2026 11:27:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D876F6B05BC; Thu, 17 Dec 2026 11:27:03 -0500 (EST)
+	id 682DA6B05BD; Thu, 17 Dec 2026 11:27:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C76CF6B05BD; Thu, 17 Dec 2026 11:27:03 -0500 (EST)
+	id 5717C6B05BE; Thu, 17 Dec 2026 11:27:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 9FBEB6B05BB
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 11:27:03 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 1E48D12034F
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 16:27:03 +0000 (UTC)
-X-FDA: 85554004326.10.C5CB5F4
-Received: from serval.cherry.relay.mailchannels.net (serval.cherry.relay.mailchannels.net [23.83.223.163])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 922DC14000F
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 16:27:00 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=stgolabs.net header.s=dreamhost header.b=YFVdU9UV;
-	dmarc=none;
-	spf=softfail (imf23.hostedemail.com: 23.83.223.163 is neither permitted nor denied by domain of dave@stgolabs.net) smtp.mailfrom=dave@stgolabs.net
+	by kanga.kvack.org (Postfix) with ESMTP id 2D7F46B00EF
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 11:27:11 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id B50CC120359
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 16:27:10 +0000 (UTC)
+X-FDA: 85554004620.03.8BAF032
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 0F196100013
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 16:27:08 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=U8e5pAE3;
+	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797524821;
-	b=wE0xZ56fY87mMCg+dHNcGnZp790E7wpSRptOdRDEBcCtFH3ivi3bnkMye2IJ1GTVe3wKbr
-	YJtiv2hcna4UnU3gwWhXGugNZdUx2Ko+hop1undakJCbjl3ZUJGjMCnjzVZbWypS1u5/xm
-	M46wYP3Aupi+hG8qr5es9Afjew9SfX0=
+	t=1797524829;
+	b=Pamq47fgz4xGmd8T99RfA8DWXHMTVOp0M70KeeJuWrzZ/jWIXaNK+qEoVsBwJH1DXZR2IQ
+	Zt2cdPHTsT4+wmexxBMo6mbCY4PgQh3uKmmp7upDhO89xIBXPMpk5h4rj8wFep8G7fZLUV
+	UmaiaMwxquCNUPxqVi3VJFndkEYB8Sk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797524821;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797524829;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+ohPKBwknL5O0sqOf91QkNf2oAmj9knPp+ERRM8l0CA=;
-	b=8r7wg5zsUpW/be2x4Y7HCMHrzlrhHDRL6JKxxgJZsxdTANCQGLSNHJtWf2eu9VUOXOuY3L
-	EJgTb4fLaSG0bP/SDxzcio9nXu+wX05i84TnjOeIvh1qQWJbgEhz4QmA8DGNsrde20j/p1
-	wTGY9tHzDT32xxVW8bD/6JbUhNgUlts=
+	bh=dL8wigP78ya67ijqVR8cNDsIOXs7qTLPkFRcbmMPJUs=;
+	b=OFFEcoTHV/YUvFnsJRQ2NZ7Dvr7ZSZ+xbfk5QmFwGwL+Qz4BVefXOnIS4dYsXbpDLgawvl
+	kVv3dbKlrM85c6O2DEPRMLMJFcdaV3seMGW4EcZ9aBQNp1wb4ANGc+ZnEXi4ZRLn8SAGuz
+	wiVDFvcY+JLKopp58fHGN/GeVYdB64c=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=stgolabs.net header.s=dreamhost header.b=YFVdU9UV;
-	dmarc=none;
-	spf=softfail (imf23.hostedemail.com: 23.83.223.163 is neither permitted nor denied by domain of dave@stgolabs.net) smtp.mailfrom=dave@stgolabs.net
-X-Sender-Id: dreamhost|x-authsender|dave@stgolabs.net
-Received: from relay.mailchannels.net (localhost [127.0.0.1])
-	by relay.mailchannels.net (Postfix) with ESMTP id 93896803222;
-	Thu, 17 Dec 2026 16:26:58 +0000 (UTC)
-Received: from pdx1-sub0-mail-a203.dreamhost.com (trex-green-0.trex.outbound.svc.cluster.local [100.100.223.91])
-	(Authenticated sender: dreamhost)
-	by relay.mailchannels.net (Postfix) with ESMTPA id 1300A800452;
-	Thu, 17 Dec 2026 16:26:58 +0000 (UTC)
-X-Sender-Id: dreamhost|x-authsender|dave@stgolabs.net
-X-MC-Relay: Neutral
-X-MailChannels-SenderId: dreamhost|x-authsender|dave@stgolabs.net
-X-MailChannels-Auth-Id: dreamhost
-X-Thread-Abortive: 1b6233fe46d0c141_1797524818379_1996269584
-X-MC-Loop-Signature: 1797524818379:977772853
-X-MC-Ingress-Time: 1797524818379
-Received: from pdx1-sub0-mail-a203.dreamhost.com (pop.dreamhost.com
- [64.90.62.162])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
-	by 100.100.223.91 (trex/8.0.2);
-	Thu, 17 Dec 2026 16:26:58 +0000
-Received: from offworld (unknown [76.167.199.67])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: dave@stgolabs.net)
-	by pdx1-sub0-mail-a203.dreamhost.com (Postfix) with ESMTPSA id 4jqx4w74FQzQS;
-	Thu, 17 Dec 2026 08:26:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=stgolabs.net;
-	s=dreamhost; t=1797524817;
-	bh=+ohPKBwknL5O0sqOf91QkNf2oAmj9knPp+ERRM8l0CA=;
-	h=Date:From:To:Cc:Subject:Content-Type;
-	b=YFVdU9UVbGffqDSez1Yrnqwk+hrDc+HTY3/63hmBGewOjn3EVaFni7/uBP0N54Uvt
-	 k8hRLMFDtFyt5fHQuTxmYGL7mgRPh23HnVIv28m6rzeW+uYEJG340PLjfgMu9DKhb7
-	 Gfdz78AHjIljDDQR+Juig4zVcfHA3JIUzb0g8dWcRSQ1XzDxEcgsluohlCNDrrDQYK
-	 JR6IZmMMCfJmZf2n/tVoh6hLWtyPrQPKx0V+siOChDBZv5IVrJ1C+UfqqKt/Fc19vo
-	 yYhq3c8zZxNoxACi7z1pSe6YELd11hDrnK7HPPAdp8glZqhZ+vo3xH7cwGazW/zSve
-	 /tnxS/nCeLWBg==
-Date: Thu, 17 Dec 2026 08:26:53 -0800
-From: Davidlohr Bueso <dave@stgolabs.net>
-To: David Rientjes <rientjes@google.com>
-Cc: Fan Ni <nifan.cxl@gmail.com>, Frank van der Linden <fvdl@google.com>,
-	Gregory Price <gourry@gourry.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Raghavendra K T <rkodsara@amd.com>,
-	"Rao, Bharata Bhasker" <bharata@amd.com>,
-	SeongJae Park <sj@kernel.org>, Wei Xu <weixugc@google.com>,
-	Xuezheng Chu <xuezhengchu@huawei.com>,
-	Yiannis Nikolakopoulos <yiannis@zptcorp.com>,
-	Zi Yan <ziy@nvidia.com>, linux-mm@kvack.org
-Subject: Re: [Linux Memory Hotness and Promotion] Notes from December 3, 2026
-Message-ID: <20261217162653.zdyplmjw2grjpz3p@offworld>
-References: <d229982e-2d9e-6a05-daea-935c39ecb350@google.com>
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=U8e5pAE3;
+	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id E4EF34192C;
+	Thu, 17 Dec 2026 16:27:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BCE21F000DB;
+	Thu, 17 Dec 2026 16:27:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797524827;
+	bh=dL8wigP78ya67ijqVR8cNDsIOXs7qTLPkFRcbmMPJUs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=U8e5pAE3ue327Pz7zlxjLB0Ohujap24uVtK2gtnVd7GeoYW6Xqq3Clw0keFvTNen8
+	 46BBrds9wZoSUUp9aLctnDnFHOc58j+j7O0q3FYClKBpiGOj8RyZIevEY6KRIYlOZI
+	 yK3VSu85Lcfbcsm8QD3X/IHmH7AbU2uP/uOfUSsfvKz6ArRqwOuin7t7GCsFf9Bj22
+	 gXRt7r2K3F5gA5x9ucGccc1L+Kpy1ZQu7UMPQIYDWX2uFrFW6AoW/dfGTrajmKXZqY
+	 SFshIBTK3IydJf8lnh5RXspyiVSwOhYn9z9KYZJE0zSjA1a+mQj/ipy89adC+M9bnW
+	 AZDCtn+qPV1AA==
+Message-ID: <sashiko-outbox-275650@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mm/mmap: reset page offsets of MADV_WIPEONFORK VMAs on
+ fork
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Liam R.
+ Howlett" <liam@infradead.org>, "Suren Baghdasaryan" <surenb@google.com>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Pedro
+ Falcato" <pfalcato@suse.de>, "David Hildenbrand" <david@kernel.org>, "Jann
+ Horn" <jannh@google.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Gregory
+ Price" <gourry@gourry.net>
+Cc: linux-mm@kvack.org, Manas <manas@hacktron.ai>
+In-Reply-To: <20261216-fix-dup-mmap-pgoff-v1-1-3d7c14aa1340@kernel.org>
+References: <20261216-fix-dup-mmap-pgoff-v1-1-3d7c14aa1340@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
-In-Reply-To: <d229982e-2d9e-6a05-daea-935c39ecb350@google.com>
-User-Agent: NeoMutt/20220429
-X-Rspamd-Server: rspam02
+Date: Thu, 17 Dec 2026 16:27:06 +0000
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 0F196100013
 X-Rspam-User:
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: u66zf7gjwzbni3c7uq51xyu467g4rnz9
-X-Rspamd-Queue-Id: 922DC14000F
-X-HE-Tag: 1797524820-30944
-X-HE-Meta: U2FsdGVkX18+nSboWeJATsJ/CvqA43aopN5UnVY/9pBoZZ/q11NZe6RSMa/85qH/e0kNr4WnADaO/UHWyny3A/Nova0zyrZv9viD9MXwX5vuN7U6JWUbvPx61S6M56Txn1eA8aDBvTVdUc1vHGFqmqSyH9MVLVDkL90yIC3DK9dWaRfeCOfOPd+U+np+Kjc+XOAqIKpz9kbNZ5YBBrUGrWAsHY/H33OBDahBmaISf+xYdS2y2GHwdZ7bI2i2Ht/Di6U+0bvFYVWNoaEo1L79QSvmvP8JmEK57Spn7jOmT+ROB5y+mFdZc+I5SMFGAwsdCKJGIbEU3DUIt4+rRavn5FyC8dZdAeBoiBIU5KjeKQ6IrJp+46PCFSUTSSfFyu2MvieYkiBAzVRfIWFA0WmLJdZfePFlCUtu9S5plm5TdXT0E3D3XBcVyte+kBmAOTNl/CqB/0fgSYC4dMYqG7UEVrCzoJiC0vitvDqRCSAV6eQ7a3uVZy4tXMQvIySEN9TrHymtwAH/4s7iFvHdDM2/vEUA1bAEeqiDUqbJ8h9eIISZp6mH/ESaQBtHQ4mFxxS8np+CM8S+RIyyhWgEiYfxvB5As8Hrqbu1AiLHyAqShw+7Tl8q7nQ2eGi3AttEZvEzcw+c3IAW/ZJEuRimVq+KXronLGILTKUeBon57IFhCCTD+apK7DLJ0PBf3bI4TXIBoKNqcpipK4yp80nFIdrklJeJyK0AF0gCcG+S4JmQqH1Sp+oceSesWg9k9gDjicx5Hym9+KWSbgR8ClS2RnEHXCXYbZsI/bM1vfXisfSwDIGEbJgTb3ACjYnvr7+1xlCFrP8aW/UWlxE2nOAguiH+UbWoScPh/g3eUvSuvPJRSG12X1IDmgrx9HESZWoE6HdvZA8wjQDHaoyrlb0k7MYfYy3jcpfSD3/Kk1HNmTYiQ8+OOdDLpEceo1RsZndvN7JGOLQ7L8RwUhEVvQQzcMr
- FGmBk4x6
- PU1AiwyP0DIYoZCqql5BRKZu6ue1Z2mf1nD+bjbHCkjrvn0IKx7RuR1UlkpVy0cOVWmmmHXYy+IbaUYUXqPDat0M/cgVXYxxisyx69JI1ojjWd7nQqyv+XO2P8yZg/rN+53vq3InVB3KCNshLT0z9C/sHOoz+htutxbNP8rz0HFgEd46G68vKsK9uw0yy/KRpjAugni9OAy5Ft0UHaob1DneF6lJEppyO6XEh8OF4bHbltdlwDJNj/YvFqagf8kss4MJmdKx8CfuJUUXfsAbXMhUtR9vKzJVb2tkGsyms+SyhxoMhhIA6v17aMMw8znFysEAHbySqDcr90Vjg43sBKNMKzwhfW/aI6+hWsYue/btkq3v1OlwPXD43DnxqORHgoNY+66ABjGzWvPMYhRAZWRA9aPVvGpDmdWDGeC56zhHfiSmK2Y3ABV7M5NZe1alH2tkoURvV1T+WTz+NbbYGvHanCLNU29f6hTdxFsGSibBY7EHoPZnOvBSQ88ob+Mf6dN2dLHHzZBij1rpmysbP1Kc8+MyFKQ3nRkHcgzlxs3syXRM=
+X-Stat-Signature: mmxjw6ssddmne5mrtb1i3bfzq864hdim
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797524828-770249
+X-HE-Meta: U2FsdGVkX1/16iV2AhcJDQtUwWIB/p2+ugBnDY20MuNROWprVzTRdwedLoZr7NkaCdXumpHUly/cmM9HWMI9+6OACyE8bNfd9mZtpPeJUW2eEFPxGqRjyl2apQQtNxzJc0yVHFBsQx36UzNV5CxNWJtHw4Wxgn8HCwca1yeOEIFKlf+hu+2++btYNwybI4lMmk3EKlvPdZ59BAEtfW0EvcChmrzHmLcelfw/nGexf4AUOgMtuFjvUdAq7d16oAzUVBSJzJ8AHNXl4t4yQABxwySMTCGLIokil1WTjVetEQ+mkKNHLZH0c/uoQ6W3mbLM9mvXkPpoDRGgMUk65MfgiWCHmfmY3ImH4kJ6VTQqOoydixxaS8YPmK+LEQrlwkYLpxN55dGPj8ZQhJ1M48LzA+k+IP8yVNafv5sO8tk/KZcVAzrp4ZsJ18k2wErI1gZwbxWzey6U3uKRbE+QaB42rsHBcOqsqyqJuzzppdxAP0q7bbYtMNPOQ74ESi5b7JJatedLXju02vrW14lbdVZ856q7UU1e+8lM/YxXf69mKKG5c2P8Uwqr5LUMdZOStBCTIvI2jAPY5aHZt/v83Q35SvSCSK+e8jILjr0uz5+Iy5BMV1iteCTcED3noY4f1W/kbsG4iwVJkUxQyEjKCwZlvxCv/QbxkB2umjpX1BjKs/wNL0nNRaxdBqD5zXV3/z3NCZiFZ9N4Pa01Y7tyYC3hoKqPTv2HnxZ2iBUmvYaektqt4qZAF0pttb+VNX1UQIQjpdHP8Es1xLXQANpYIO9ohx1eLK/GIBYW6xcQPiMEqWt3U0BgWnuRY2huSefNnA7Sg3deVKPMw/7zRtRMabbfxNklksr3pnkA28oDuBnDjOMwJp0tfrnWSnj+9AB9puDgA5j/0T1jYrYllyyuBz5+HEYaLCKOSPImW7V5BQTSgFuAP0nulXCI92DU11RUyhsG+x0wqBYl/LA2xRO/A6y
+ stMIqgOB
+ L+BsuDeDVvZpBhQlWjq4/NEVZkf0DUiRvRHfVd8nqW0be9ST5ilZBLDCOHrIc4L+2yDN5xRkct6tbD0NSINhoZY3zjc0P/UCK+wIK+gok3g1yHGBfgiFSYY8JL92rchE7wobKlzzJkCMx+jnDL6J6n+O9LHVhV5U7GRAz3cPnO/bmKe2ST7nIm8mEtA3L3IEX9dIHd3sS2RJ7Ks2lzK1f6m+asa1bnEtAJL8Z7OXZtfN+6YS/G1ex9I0Sfq62ZCU8yjdDReKQRaM2qIzL7HBjaJ+Hik+a39gCTtJKuAsUw4xHsztLhlgJaTYdCX8iU4Ozj1tFgIXemXkdR1pdIpmThqRnIGOu/fYdFwSTHSP4xoqUrVOLFUjWkeWfMpkcCOGy4ErKfgiw3Si+ap9tuz26p9/jLmq26+M0G3AltAqpx5c7T1GucMGEmWbp4i6CRR8fPbmirIws47EQA5+E2/clEe3XZK4hK8xW6JmPYUS8JYsjpYteIuVNsI2KPIiCXuttE5kmdctEaqlnEMShoT2y6LyunCJ5HLxG3XCQU5KRGIBMUbTxCjLLr4EpYk9u2sihbGql9/mSaY0JvnBBqMTW2KqfPzhx+B25Ing8rvv/6emmVJm9wnLLK52u15U2IGHAg6BJr+QEpaZ+aMYHSRePdXGZlBIy2d0Y0G2Z8XELc8DCyGRb9VQeVJOwFgkAH1ysgEqjDaCzu3OsbnVygk/wxfPSWWqnD3LmzO6Yb2rOStyizpBUiKriK3IVYSW+MvhdUZNYYiOTJ7E07qzYsebNRoUngLkJ2OaxQX8bQFrSbQeoFDhp5ImorCB6/Uh4P0giRKXVvAH88aROfe9sMI+oiMIuA81T49jx+hA86ehvHbG3opo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,23 +100,58 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 04 Dec 2026, David Rientjes wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Critical] mm/mmap: dup_mmap() corrupts vm_pgoff on non-anonymous
+  wipeonfork VMAs
+--
 
->----->o-----
->Davidlohr provided an update on integrating the CHMU driver with DAMON,
->noting that the CXL portion is complete.  A recent DAMON patch set from SJ
->enables external information collection and saves approximately 1500 lines
->of code, though it alters the request-response workflow from Davidlohr's
->original approach.  Davidlohr plans to publish an RFC in the coming weeks
->and hopes to present it for discussion at the next meeting in two weeks.
+commit 1952c993644e8c9ac375abb73e72731cd6249df0
+Author: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-Because of time contraints I uploaded the series here first, but I am
-running benchmarks on a real device, and will report them as well as send
-out an rfc with a proper cover letter. The branch carries SJ's reporting
-patches from mm-new.
+mm/mmap: reset page offsets of MADV_WIPEONFORK VMAs on fork
 
-https://github.com/davidlohr/linux/tree/chmu-damon-rfc
+This commit resets vm_pgoff and the anonymous page offset to
+tmp->vm_start >> PAGE_SHIFT for VMA_WIPEONFORK_BIT VMAs in dup_mmap().
 
-Thanks,
-Davidlohr
+> diff --git a/mm/mmap.c b/mm/mmap.c
+> index 7618e72766a52..0471c8d41b713 100644
+> --- a/mm/mmap.c
+> +++ b/mm/mmap.c
+> @@ -1772,6 +1772,8 @@ __latent_entropy int dup_mmap(struct mm_struct *mm,=
+ struct mm_struct *oldmm)
+>  			 * don't copy pages for the current vma.
+>  			 */
+>  			tmp->anon_vma =3D NULL;
+> +			vma_set_pgoff(tmp, tmp->vm_start >> PAGE_SHIFT);
+> +			vma_set_anon_pgoff(tmp, tmp->vm_start >> PAGE_SHIFT);
+>  		} else if (anon_vma_fork(tmp, mpnt))
+>  			goto fail_nomem_anon_vma_fork;
+
+[Severity: Critical]
+Can calling vma_set_pgoff() unconditionally here corrupt vm_pgoff on
+non-anonymous special mappings?
+
+madvise_vma_behavior() only checks vma->vm_file and VM_SHARED for
+MADV_WIPEONFORK, not vma_is_anonymous(vma).  An unprivileged user can
+therefore set VM_WIPEONFORK on special mappings like [vdso] (installed
+with vm_pgoff =3D=3D 0 and non-NULL vm_ops), even when sealed.
+
+On fork, dup_mmap() then overwrites tmp->vm_pgoff with
+tmp->vm_start >> PAGE_SHIFT and skips copy_page_range().  When the child
+faults on the mapping, special_mapping_fault() walks sm->pages for
+vmf->pgoff entries.
+
+On architectures where sm->pages is not NULL-terminated (such as arm64's
+vdso_pagelist in __vdso_init()), this walks out of bounds into adjacent
+kernel memory and can pass an arbitrary kernel word to get_page(),
+causing kernel memory corruption or a crash.
+
+Guarding vma_set_pgoff() with if (vma_is_anonymous(tmp)), matching
+dontunmap_complete() in mm/mremap.c, would avoid corrupting non-anonymous
+VMAs here.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-fix-dup-mm=
+ap-pgoff-v1-1-3d7c14aa1340@kernel.org?part=3D1
 
