@@ -1,109 +1,171 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E174C606A331
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 07:45:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DBF69606A329
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 07:45:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wzq3/tln
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6yP5F0x
 Received: by kanga.kvack.org (Postfix)
-	id 044CB6B05CC; Thu, 17 Dec 2026 02:45:00 -0500 (EST)
+	id E016C6B05CF; Thu, 17 Dec 2026 02:45:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F37836B05CD; Thu, 17 Dec 2026 02:44:59 -0500 (EST)
+	id DB1D36B05D0; Thu, 17 Dec 2026 02:45:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DD89D6B05CE; Thu, 17 Dec 2026 02:44:59 -0500 (EST)
+	id C79846B05D1; Thu, 17 Dec 2026 02:45:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B19656B05CC
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:44:59 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 39008140223
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:44:59 +0000 (UTC)
-X-FDA: 85552688718.22.4E1331E
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 9FDFC4000E
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:44:57 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b="Wzq3/tln";
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 9B8466B05CF
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:45:16 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id B8BBF1A022E
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:45:15 +0000 (UTC)
+X-FDA: 85552689390.05.DFBF54B
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf14.hostedemail.com (Postfix) with ESMTP id DF2BF100016
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:45:13 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=O6yP5F0x;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
+	spf=pass (imf14.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797493497;
-	b=LHkgMJUpZf266jSJSnB5n2WZjFuJ66XVy574tnXqo1KnlcFj726D1Vvas3ij75S0nroIxY
-	sRmkk6l5wxERaQyx8EKgXF0xLqYKudnCIortGi8eEsKfongNFAVGOySCWTf5KNyxB4uuPe
-	5UQex44bENFNIWZTIT8IqHcXVXNo0x4=
+	t=1797493514;
+	b=hcr4+7BHE7O+lpEx+y6HdqKB+eNr6hXz12IjvDpr+JTASfIbbf+xWCAh94Vsj+KKyzNwCm
+	RLuU4UnASUqE8dizcpf6qpK2FA4wMPHkdNxN84o7pnBAy7OyOH7xNZZqkxiiak7gacUdyC
+	hW/yobPk9NpLWKvxVnRPXG/YRJAX6mQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797493497;
+	s=arc-20220608; t=1797493514;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=aY/KT+YkMOazR6PiI36Lfe4loGLS+nqW6td+p3Kw9Ms=;
-	b=wwSOAVlPeZ+jA6xfapJAQZim77oNdFlMbLdUV7UdfUlP7aSV2dmMlK0PRqV9QTxiGjQ5sz
-	tbPhDpTCZ7kHLJiknOGHMP9OuDt8k02yTCKOl9Zf/48PIG+7vR850A3oR1o/n6fpt42eCW
-	yciPGkvz9St0bOGdZnwoR5Vj6MKp9wo=
+	bh=PMi8rlMaudW3c0RKKEC9k6Rw9nT4kwu8YeBl/W9Mu74=;
+	b=7FSt1++SMjoSzvMzT+60s+YvUa9uIDewyKlku52gzjbvpdPqUOPnJ93trrt5yYbX24hDo7
+	tBMpk4FZR5mF4b65DOdMdvUc4QQUiS2qy1CgLn5fynm0ri0a5MnqauliYKuxprmCqceBk4
+	AhXApr07CGgziSD/PA6DhS0bTXhuhBk=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=fail ("headers rsa verify failed") header.d=kernel.org header.s=k20260515 header.b="Wzq3/tln";
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=O6yP5F0x;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
+	spf=pass (imf14.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3CD416156C;
-	Thu, 17 Dec 2026 07:44:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 705E01F01564;
-	Thu, 17 Dec 2026 07:44:50 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2E28740AB5;
+	Thu, 17 Dec 2026 07:45:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 634161F00936;
+	Thu, 17 Dec 2026 07:44:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493496;
-	bh=aY/KT+YkMOazR6PiI36Lfe4loGLS+nqW6td+p3Kw9Ms=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=Wzq3/tlnp2ghzLv2jujZKX8kbEeYDOl1mgopZl8oo0c4y8XGKC9AEKAcR2uPTHNMT
-	 ON8P3Nv2PzN1VtxmvArBwcZs1IR4trc2kDjJC4zsyDUPetaowcZ40qUGY3FEBrqno1
-	 2B0aLsQu1s/+rc4Tg5BWb9FrQHG9L667UniblNFR0Crksb94zMLwVpwEUYFxx0Z4Ia
-	 fgEyPYggJzpcQEqy/p5QCW2IadMB/Xf5O58Uy91QfFQEKv+8wehiS70FzKC1P702tK
-	 SFMrEhPJSx4nGi48YkG/Epy5H7ZQ2qmCK4ibSnUGxU9N671lvJm95BSeuWrFE43CCE
-	 cXnNagrcM+46Q==
-Content-Type: multipart/mixed; boundary="===============4821158179947297034=="
+	s=k20260515; t=1797493513;
+	bh=PMi8rlMaudW3c0RKKEC9k6Rw9nT4kwu8YeBl/W9Mu74=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=O6yP5F0xma8OMpzAnACU3slr4PAwoHMVBQFRovtCWDK+gh/s1fidgQafvJe2VIku0
+	 3CR17bga8YmfW8mMR2Xh80t5xZ8ZcBDVufIDoFdayTgcU+hSm0ybKFD+G2SgsFo+RC
+	 Wi8djSwk/yC1JeA0bHbB8hPDAUIs0qNkf/teoxRJzElDwHUppwz/hqortz0mrwHaYh
+	 cSYC8KFhPq/SkfwMYJ0dFQC/zayHB0IsS6ERt9/GTwyY6SSeNk6aGnc3DkHPCC+nID
+	 T8100SOt5HxjLQ1O2b8HGFsiIDx1vYxMeAMbp6DrYbwwNDQJXALCgUerUdFHT0op5O
+	 Bdl38MSOjbRJQ==
+Message-ID: <9a09d2a3-180e-4163-9f96-f255089feb93@kernel.org>
+Date: Thu, 17 Dec 2026 08:44:52 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <79ab171ee7085c0883d6b59d1fd6dca3a37fa82d042f996aca6e09e1d76c268a@mail.kernel.org>
-In-Reply-To: <5ad999babc97492ddb2cf461f569af93ed138e7f.1797488932.git.zhuhui@kylinos.cn>
-References: <5ad999babc97492ddb2cf461f569af93ed138e7f.1797488932.git.zhuhui@kylinos.cn>
-Subject: Re: [RFC PATCH bpf-next v3 2/6] memcg_ext: allow BPF to defer memory.high enforcement
-From: bot+bpf-ci@kernel.org
-To: hui.zhu@linux.dev, ast@kernel.org, daniel@iogearbox.net,
-	john.fastabend@gmail.com, andrii@kernel.org, martin.lau@linux.dev,
-	eddyz87@gmail.com, memxor@gmail.com, song@kernel.org,
-	yonghong.song@linux.dev, jolsa@kernel.org, hannes@cmpxchg.org,
-	mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev,
-	muchun.song@linux.dev, jp.kobryn@linux.dev,
-	akpm@linux-foundation.org, shuah@kernel.org, davem@davemloft.net,
-	kuba@kernel.org, hawk@kernel.org, sdf@fomichev.me,
-	kpsingh@kernel.org, chen.dylane@linux.dev, yatsenko@meta.com,
-	leon.hwang@linux.dev, a.s.protopopov@gmail.com, ameryhung@gmail.com,
-	tklauser@distanz.ch, eyal.birger@gmail.com, rongtao@cestc.cn,
-	haoluo@google.com, peterz@infradead.org, ojeda@kernel.org,
-	nathan@kernel.org, kees@kernel.org, tj@kernel.org,
-	jeffxu@chromium.org, mkoutny@suse.com, kernel@jfarr.cc,
-	brauner@kernel.org, rdunlap@infradead.org, brgerst@gmail.com,
-	masahiroy@kernel.org, willemb@google.com, kerneljasonxing@gmail.com,
-	paul.chaignon@gmail.com, lance.yang@linux.dev,
-	jiayuan.chen@linux.dev, emil@etsalap.kvack.org, atis.com@kvack.org,
-	ihor.solodrai@linux.dev, baohua@kernel.org, geliang@kernel.org,
-	linux-kernel@vger.kernel.org, bpf@vger.kernel.org,
-	cgroups@vger.kernel.org, linux-mm@kvack.org, netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Cc: laoar.shao@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Thu, 17 Dec 2026 07:44:50 +0000 (UTC)
-X-Rspamd-Queue-Id: 9FDFC4000E
-X-Stat-Signature: o39yn5bjee3786euwp1fziki5zit8dnj
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 10/28] mm/gup: don't follow special PMDs and PUDs
+To: sashiko-reviews@lists.linux.dev, Zi Yan <ziy@nvidia.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Balbir Singh
+ <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>,
+ Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>,
+ Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>,
+ Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
+ Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>,
+ Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Naman Jain <namjain@linux.microsoft.com>,
+ Michael Kelley <mhklinux@outlook.com>,
+ Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ Anshuman Khandual <anshuman.khandual@arm.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
+ Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>,
+ Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
+ Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Kemeng Shi <shikemeng@huaweicloud.com>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
+ <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-10-294d43c772ab@kernel.org>
+ <sashiko-outbox-274702@kernel.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <sashiko-outbox-274702@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: wwwedccahxeiet81do9i4cxbujnbrnd4
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797493497-338899
-X-HE-Meta: U2FsdGVkX18583nsWxXT7CtH7S9Avs1UWZ302i0vdoUhwkum4zzCbzaVKGsDNfTUw80oBWGWhQUsNyaIAFPDqa+NHz2FXmpPndY4fZ6b28Hn4rooaszo/FLIseE4TK009WkL9VVC6p1Pd6ijYstwOusa92hKQkNYhYIglqSqxqXOtg28cz/EugmUtLx3cZlukPOJJxoN9zCdFUpstGfj94zdGaEnCf6OanK+z0eqIHvxLg22PfJ/L2CWOZYxVRk6/sURAk+utFVJ3OF1bQtAXksnTiHYfd3OTFA/tOFFcnStVBwkXAPjEE2ftqDLecpFpVIFgmLbDzL6BZcW8GXFmy8YbL+1lt7k145xL1zUJr9prwQnelZoBy/9y2160C34u0FF6frJtQPFrDLFwIfPsQ/DuJMevd3tf7MX/TFdfha8wpdOFw2QqwvjFuXWqR6ao9hufPMvgsflHrVjDyhiUeNdg5KdrwMT0IXbkKhIOTjZaL+j4ip+9EpJRMBIoGnEI7Difjaqrs6QcV41+d3/w2N+ADfbUodvZ16d/kzY5k1OJIOSrEw/DIwC8T/4di/mgosIQIr5CTvPAbXUaXpsnMFE6j5GkJHU7J8jfU5a0brbEF0W9IsPcn7afEBakz8VBG7MvC/LNTWifKO6OE6hJ0UFFdp6HUVBfZqhE78O0pnS5v9gsENhugM3eXrYuV++O5ZiX0m+gd/ZCP4TpU/k3ZI9D3BzPMHvMwyV0xBsGBhavjAE28O0z0FHG8OnpzIUPzOPImstHUbUFFfQ8VGCQny3SjjHnlPE4MXdnUfpdFm4Eb3+IQJ9yjCgEGyOf9tmT+hD67PLdr8KrW3hdzcyzlROs1FIKq6V64kpIr/MbvcZCqxyDN+AZ1e4LtElmZT83Bkov8UAJ9M94vcZCm8z8bx5l3qRJIigubla3YLP6S8m5T1Y5RW76ZqlQwNXrMalYdrPOPbvHJKlgBbEDDp
- 5G9Tm/Uv
- d+TjJb0ioC7nBvTt02FxCEZCpjGDbI9T9H/PzRPzUGfmECsbUjYkSkjA38BnJU3+xW0feNtoaF8hE8nTZPvms+9z83jJPyRsY4aRsYMIhpti0xCeEFWwoXVHWawvODPmZUOaNWDFb4Ua4JX2/xce49iY3HrMbxJW8PqEqLPX0IjsmhdxPUulWkBAlIuEcUzTlkyaxmBad0weBjbLgXtp0ltyZ98RcBwxzWNGdDX3ZuZRXiDFuvvkIWfr8/exNTXCUDl1mbxk568qHmQZ2QJha0zepUEVj4exuSGjxutrerxMeJ74NBpj5YKEaaCaQIpxbetEhEMZCkI7faQEiheoXZfAfE2lDRJt5RQiGrfo65B6fysPX6pezVhY91Xko+JViwdvOthCryaTROVbuzBWXuKEY05+mc4B6ecQlIWa5qg1OX9HLSf+0D3R3EtRqoGJt2JALtu70M3H1bw+ZQSqcQRF0nmOGZ8Kw62zeYY+h/i8ikIOsxibYoEpD5pnKL+QSZ1t9Rv1FhGac2Z1fAcfsMu/GIxAQ+wXvpbkeYv+KLKw0XCsj+t9YRijX3IpHtLs7ApnRh2P7OpTNGOdSIZVj2KgckfgYJxkmgjgSiZPNWpW48tvRXh0yXR7klJX/b3aULqr43jpLQhfT9nAr4BKl4f6jXQEUSqOsAtBkO+5GRNRK+AhtyZlmj2aIGGotpLxtwdzTgXKGN5AM7YV7GkZhG+dNrXO47iIJqfpbMYMYRqx0bTc=
+X-Rspamd-Queue-Id: DF2BF100016
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797493513-199848
+X-HE-Meta: U2FsdGVkX1+AsXYKHAxnN33zpm9L59YQwGhQsG8bbbN05iXIoaL8jn08XMJTI2YbGGHYY/DeLmFwCMFxw5bASBzdPTHOOPnKIvKM0Y/yZfeOTZMopOkhR049ouFY8SWxF81MnEutppwviEI3F7xcrArMHAFjBTyViBXGI6h3LbSzl+ageR+z02o9zoaoRSZjM1uV/8kN5kjHs84zow4e28EUHLlCl3caMlImU/4ENdBmYg4VFC5XW6x3pz4b5Q3Nvw5SxhSs91ZhhSGnGRKWc5sxIZ/WaC5oYcj+JgmZO2g/9AElqQTdKnU6bhIYHT0yLA/0mbcq1ekXTE1aaatNOCbzxQQ/vs/LSAVtjwJSNOSaTh+Y89unm8jV1fhlrZnBl1kDFjYhyBp73eZQvafQxvw2rHol10V50MT6pJUlusoHmfKRcDp38Q/ziw78L9gVb4cQqmsfOfEX30mLvwePAjTd/Q77u7OvnYq79XgebSfxW30Ba350srpW+1Sv1NsnuDD5PM5uC7SS3Hly8QeX2JRTabNfy12MNYGEynpf9JFW2Exh4Z2gCziHsG6aGQJ7YxWxIPT5kFL7ajTClMcgxS9GdUo51Adc4IfkO8cD/l9BsNwkD1UANGoGmKiMG34bbEox1yRB9waviEniqBh0VbDvw0Ha0fSze1OA8qtpfCU0GbhS/5de6pJtPutXqcGlg7fJCs8D/OBBBn5WfpsTmCim/7LtsIjImJVovgLyU1fDq4gZmjqNBNCy4M+HwOJj3wEo0Jh1AFzpRx5Zcnq6QVdxSiHoeaLDSDyoXL7JkENBecSaZ/qBhRFYTNXjYn8YbVmaPvJUpOIVB0r9PuUgWleEJkOPrqQpjATWkANyeWKl88QEPQWlcXBJ5eyjvAXc5kr1uptq/jW7/fmSSo+gIM1eUZtrSCEilngaBTsGzpcczChwzuZf5aH0f4xBFftlukSv7Q/XoGDwW4NHcGP
+ cLAifFRc
+ GpBK2jhxEVv09AfMYBxbhjuKhrEzp5oo2nYg4OVvVeLVoivgF+PUJkkYAt5WNnSsh7FlWnGC0YC6Zqia4Vh2OBUVCSHqBKG7D8Xc4IjLULhdzv25XerfJ48rsI21DLCmPDBHsRdkr2lFVZeUo0c0Y70QzvzjZisTnjizn/4gr9AXjiBsSfWkywSspIKXmqfgXG8A63ZPPXrJqwutXVeAZ6hd3vRz8tCGT8I2VE2Ufqzu8jd8C/NgDp/DZJpl/gRnO2Hv14Vb492OL6K7pHOxQrx0KwfQLlOEPj4Znn034alV9sKPsCEJUNQe9ANqN4koaN+ep+BGKIHKledQYCR0qRSqeX+KxxTnsDStidiKpAqns5WNJBUtjXXeeN+JQ1auRSp/dVJV1K+r0dmtaqyOOvCJrmV7CRAnaq9x2OzFxX+YjLbYambC2a9xiKNs3yWbWrqsMNLncvEedK959ZznwVKtg99a1+yh8AUl2FZSMJLWDTKDkdWoFAyYb9rAtEpTznQpzRKJ6Xb6EI/98XQ/0sCbI6vWuNqwgLQgQxG8b1l7fEWFudfQbUSecDnwrteozzcMIgNUVSCh+r78=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,202 +174,91 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============4821158179947297034==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On 12/17/26 08:38, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm/gup: follow_huge_pud()/pmd() leave page_mask unset on
+>   -EEXIST
+> --
+> 
+> commit 3d974c35cc6e540dfddc49433f22d2abdffc3cbc
+> Author: David Hildenbrand (Arm) <david@kernel.org>
+> 
+> mm/gup: don't follow special PMDs and PUDs
+> 
+> This commit updates follow_huge_pud() and follow_huge_pmd() to look up
+> normal pages via vm_normal_page_pud() and vm_normal_page_pmd(), returning
+> -EFAULT on FOLL_DUMP or -EEXIST for special entries other than the huge
+> zero folio.
+> 
+>> diff --git a/mm/gup.c b/mm/gup.c
+>> index 00e61a5aebcf7..86a9447d3ca91 100644
+>> --- a/mm/gup.c
+>> +++ b/mm/gup.c
+>> @@ -746,10 +746,14 @@ static struct page *follow_huge_pud(struct vm_area_struct *vma,
+>>  
+>>  	assert_spin_locked(pud_lockptr(mm, pudp));
+>>  
+>> +	page = vm_normal_page_pud(vma, addr, pud);
+>>  	if ((flags & FOLL_WRITE) &&
+>> -	    !can_follow_write_pud(pud, pfn_to_page(pfn), vma, flags))
+>> +	    !can_follow_write_pud(pud, page, vma, flags))
+>>  		return NULL;
+>>  
+>> +	if (!page)
+>> +		return ERR_PTR((flags & FOLL_DUMP) ? -EFAULT : -EEXIST);
+>> +
+>>  	pfn += (addr & ~PUD_MASK) >> PAGE_SHIFT;
+>>  	page = pfn_to_page(pfn);
+>>  	folio = page_folio(page);
+>> @@ -797,16 +801,20 @@ static struct page *follow_huge_pmd(struct vm_area_struct *vma,
+>>  
+>>  	assert_spin_locked(pmd_lockptr(mm, pmd));
+>>  
+>> -	page = pmd_page(pmdval);
+>> -	folio = page_folio(page);
+>> -
+>> +	page = vm_normal_page_pmd(vma, addr, pmdval);
+>>  	if ((flags & FOLL_WRITE) &&
+>>  	    !can_follow_write_pmd(pmdval, page, vma, flags))
+>>  		return NULL;
+>>  
+>> -	/* Avoid dumping huge zero page */
+>> -	if ((flags & FOLL_DUMP) && is_huge_zero_pmd(pmdval))
+>> -		return ERR_PTR(-EFAULT);
+>> +	if (!page) {
+>> +		/* Avoid dumping the huge zero folio. */
+>> +		if (flags & FOLL_DUMP)
+>> +			return ERR_PTR(-EFAULT);
+>> +		if (!is_huge_zero_pmd(pmdval))
+>> +			return ERR_PTR(-EEXIST);
+>> +		page = pmd_page(pmdval);
+>> +	}
+> 
+> [Severity: Medium]
+> Should follow_huge_pud() and follow_huge_pmd() still set *page_mask before
+> returning ERR_PTR(-EEXIST)?
+> 
+> In __get_user_pages(), when pages is NULL (for example during MAP_POPULATE
+> on a VM_MIXEDMAP mapping such as /dev/mshv_vtl_low), an -EEXIST return
+> falls through to next_page and advances start using page_mask.
+> 
+> Because follow_page_mask() initializes *page_mask to 0, leaving it unset
+> forces __get_user_pages() to step one page at a time across the entire huge
+> entry, repeating the page-table walk and page-table lock acquisition
+> 262,144 times per 1 GiB PUD or 512 times per 2 MiB PMD on x86_64.
+> 
+> Setting *page_mask to HPAGE_PUD_NR - 1 or HPAGE_PMD_NR - 1 before returning
+> -EEXIST restores huge-page stepping while leaving callers with pages != NULL
+> unaffected.
 
-> memcg_ext: allow BPF to defer memory.high enforcement
+It's hard for me to see why we care about optimizing some corner case. Can
+always be done alter, if we really care.
 
-TL;DR:
-- DEFER_INLINE on kthreads (e.g. loop) may disable memory.high enforcement and
-  let debt grow
-- Link failure with CONFIG_MEMCG=y, BPF_SYSCALL=n: missing stub
-- Possible NULL deref on v1 memcg after controller rebind
+(but all of this is getting reworked by Rik soon either way I think)
 
-> diff --git a/include/linux/bpf_memcontrol.h b/include/linux/bpf_memcontrol.h
-> --- a/include/linux/bpf_memcontrol.h
-> +++ b/include/linux/bpf_memcontrol.h
+-- 
+Cheers,
 
-[ ... ]
-
-> +enum bpf_memcg_high_request {
-> +	BPF_MEMCG_HIGH_NO_OPINION	= 0,
-> +	/*
-> +	 * Skip the inline reclaim and throttle.  The debt is kept and paid on
-> +	 * the way back to userspace, where no kernel locks are held.
-> +	 */
-> +	BPF_MEMCG_HIGH_DEFER_INLINE	= 1U << 0,
-> +};
-
-Is it true that the debt is always paid on the way back to userspace?
-
-The debt in current->memcg_nr_pages_over_high is consumed in only two
-places: the inline __mem_cgroup_handle_over_high() call in
-try_charge_memcg(), which this request suppresses, and
-mem_cgroup_handle_over_high() from resume_user_mode_work().
-
-Kernel threads and PF_USER_WORKER tasks never reach
-resume_user_mode_work(), so set_notify_resume(current) does nothing for
-them.  The loop driver is one example:
-
-loop_process_work()
-  loop_handle_cmd()   /* set_active_memcg(mem_cgroup_from_css(cmd_memcg_css)) */
-    do_req_filebacked() -> ... filemap_add_folio()
-      __mem_cgroup_charge()
-        charge_memcg() -> try_charge_memcg()
-
-If a policy returns BPF_MEMCG_HIGH_DEFER_INLINE for such a task, memory.high
-stops being enforced for it: no reclaim and no throttle.  Before this commit
-a blocking charge handled the debt once it passed MEMCG_CHARGE_BATCH.
-
-Each later over-high charge also adds batch to the unbounded unsigned int
-current->memcg_nr_pages_over_high.  When a later charge is not deferred,
-__mem_cgroup_handle_over_high() passes the whole accumulated amount to
-reclaim_high() as the reclaim target, and calculate_high_delay() scales the
-throttle by the same value, possibly against an unrelated cgroup.
-
-Should DEFER_INLINE be ignored for tasks that cannot reach
-resume_user_mode_work(), for example (current->flags & (PF_KTHREAD |
-PF_USER_WORKER))?  Alternatively, should this comment and the ctx
-documentation say that deferring for such tasks disables enforcement?
-
-[ ... ]
-
-> +u32 bpf_memcg_high_policy(struct mem_cgroup *memcg,
-> +			  struct mem_cgroup *over_limit, gfp_t gfp_mask);
-> +
->  #endif /* _LINUX_BPF_MEMCONTROL_H */
-
-Does this link when CONFIG_MEMCG=y and CONFIG_BPF_SYSCALL=n?
-
-bpf_memcg_high_policy() is declared here with no #if and no static inline
-stub, but mm/Makefile only builds its definition under CONFIG_BPF_SYSCALL:
-
-    ifdef CONFIG_BPF_SYSCALL
-    obj-$(CONFIG_MEMCG) += bpf_memcontrol.o
-    endif
-
-mm/memcontrol.c is built for every CONFIG_MEMCG kernel and calls it
-unconditionally:
-
-try_charge_memcg()
-  bpf_memcg_high_defer()
-    bpf_memcg_high_policy()
-
-CONFIG_MEMCG does not depend on or select BPF_SYSCALL, so vmlinux fails to
-link with an undefined reference to bpf_memcg_high_policy in that
-configuration, which breaks bisection.
-
-Later in the series, commit 8213e58c0bc9 ("memcg_ext: arbitrate low
-protection requests like memory.low") wraps the declarations in
-#if IS_ENABLED(CONFIG_BPF_SYSCALL) and adds a stub returning
-BPF_MEMCG_HIGH_NO_OPINION.  Should that stub be added in this patch, since
-this is where the call from mm/memcontrol.c is introduced?
-
-> diff --git a/mm/bpf_memcontrol.c b/mm/bpf_memcontrol.c
-> --- a/mm/bpf_memcontrol.c
-> +++ b/mm/bpf_memcontrol.c
-
-[ ... ]
-
-> +u32 bpf_memcg_high_policy(struct mem_cgroup *memcg,
-> +			  struct mem_cgroup *over_limit, gfp_t gfp_mask)
-> +{
-
-[ ... ]
-
-> +	/*
-> +	 * Only the default hierarchy has a cgroup_bpf, and the static key is
-> +	 * global, so one policy anywhere turns this on for v1 memcgs too.  A
-> +	 * v1 memcg still cannot get here, because memory.high and swap.high
-> +	 * are both v2-only and so it never builds the debt that leads to this
-> +	 * call.  A hook on a path v1 can reach needs its own cgroup_on_dfl()
-> +	 * test: a v1 cgroup has no effective array and an uninitialised
-> +	 * cgrp->bpf.refcnt.
-> +	 */
-> +	cgrp = memcg->css.cgroup;
-
-[ ... ]
-
-> +	if (!cgroup_bpf_tryget_live(cgrp))
-> +		goto out;
-
-Can a v1 memcg really not get here?
-
-The memory.high debt belongs to the task, in
-current->memcg_nr_pages_over_high, not to a memcg.  The comment in
-try_charge_memcg() says as much: "the debt can be left over from an earlier
-charge".  A kernel thread, or a task that stays in the kernel, can keep debt
-built by GFP_NOWAIT or PF_MEMALLOC charges against a v2 memcg, and
-copy_process() does not clear it.
-
-If the memory controller is then rebound from the default hierarchy to v1
-(rebind_subsystems() allows this once there are no non-root memory csses), a
-later blocking charge against a non-root v1 memcg still sees
-current->memcg_nr_pages_over_high > MEMCG_CHARGE_BATCH.  It reaches
-bpf_memcg_high_policy() with cgrp set to a v1 cgroup, and
-cgroup_bpf_enabled(CGROUP_MEMCG_OPS) can be on because a bpf_memcg_ops can
-still be attached to any cgroup2 directory.
-
-For a v1 cgroup, cgrp->bpf is never initialised, since
-cgroup_bpf_lifetime_notify() returns early when
-cgrp->root != &cgrp_dfl_root.  So percpu_count_ptr is 0,
-__ref_is_percpu() returns true with a NULL per-cpu pointer, and
-cgroup_bpf_tryget_live() -> percpu_ref_tryget_live_rcu() does this_cpu_inc()
-at per-cpu offset 0.
-
-bpf_cgroup_struct_ops_foreach() then dereferences
-rcu_dereference(cgrp->bpf.effective[CGROUP_MEMCG_OPS])->items on a NULL
-array.
-
-The preconditions are unusual, but should this path test cgroup_on_dfl(cgrp)
-before the tryget, as the comment itself suggests for other hooks?  Commit
-8213e58c0bc9 later adds 'if (!cgroup_on_dfl(cgrp)) return NULL;' in
-bpf_memcg_walk_begin(), which also covers high_policy.
-
-> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> --- a/mm/memcontrol.c
-> +++ b/mm/memcontrol.c
-
-[ ... ]
-
-> @@ -2916,8 +2934,17 @@ static int try_charge_memcg(struct mem_cgroup *memcg, gfp_t gfp_mask,
->  	 */
->  	if (current->memcg_nr_pages_over_high > MEMCG_CHARGE_BATCH &&
->  	    !(current->flags & PF_MEMALLOC) &&
-> -	    gfpflags_allow_blocking(gfp_mask))
-> -		__mem_cgroup_handle_over_high(gfp_mask);
-> +	    gfpflags_allow_blocking(gfp_mask)) {
-
-[ ... ]
-
-> +		if (!bpf_memcg_high_defer(leaf_memcg, memcg, gfp_mask))
-> +			__mem_cgroup_handle_over_high(gfp_mask);
-> +	}
->  	return ret;
->  }
-
-Is anything going to pay the deferred debt for a PF_KTHREAD worker here?
-The set_notify_resume(current) call earlier in this function has no effect
-for a kernel thread, and the only other consumer of the debt is
-resume_user_mode_work().
-
-With the loop driver call chain above, a cgroup (or ancestor) whose policy
-returns DEFER_INLINE would get no memory.high enforcement for its loop I/O,
-with only memory.max still limiting it.  The debt also stays on the shared
-kworker and grows by batch on each over-high charge, so a later non-deferred
-charge for an unrelated over-high cgroup passes the whole accumulated
-nr_pages to reclaim_high().
-
-Should the policy be skipped, or DEFER_INLINE ignored, when
-(current->flags & PF_KTHREAD)?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49999737771
---===============4821158179947297034==--
+David
 
