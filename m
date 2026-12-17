@@ -1,123 +1,121 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2E7AC606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 20:58:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BFAE6606A32E
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 20:58:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y6198OrN
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IGWw0mWm
 Received: by kanga.kvack.org (Postfix)
-	id 1BF4E6B05DE; Thu, 17 Dec 2026 15:58:45 -0500 (EST)
+	id AE7206B05DF; Thu, 17 Dec 2026 15:58:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 196886B05E0; Thu, 17 Dec 2026 15:58:45 -0500 (EST)
+	id ABE386B05E0; Thu, 17 Dec 2026 15:58:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 082EA6B05DE; Thu, 17 Dec 2026 15:58:44 -0500 (EST)
+	id 9ADA36B05E1; Thu, 17 Dec 2026 15:58:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id A6DAC6B05DE
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:58:44 -0500 (EST)
+	by kanga.kvack.org (Postfix) with ESMTP id 685736B05DF
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:58:50 -0500 (EST)
 Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 35048804B6
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 20:58:44 +0000 (UTC)
-X-FDA: 85554688968.10.2408A7A
-Received: from mail-yx2-f5.google.com (mail-yx2-f5.google.com [74.125.224.133])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 7982B40009
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 20:58:42 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=y6198OrN;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf27.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.133 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id C6A49804B4
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 20:58:49 +0000 (UTC)
+X-FDA: 85554689178.10.D049B07
+Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 17A3240015
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 20:58:47 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=IGWw0mWm;
+	spf=pass (imf07.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.131 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797541122;
-	b=ESeB6B7yniTEh1EowfRZ06ZI+RviFHpRHgkvvVuDREOLfcj2XMqW4pX1ih9EKYiSehbXUz
-	60CvDww40aqYQbBoQi4GnlIYlN7YLh/iUnGLTEoeR00VCIFMopaSGmL4YdoJS2OmWiiLH7
-	IYyz5bVa3c2h/lI8cAXUalJxOc8oF6A=
+	t=1797541128;
+	b=J9pDYlV8hGuiddazbDnQJaUsZDFzMt7YJvGd+ljb7PxfvhPgW+wkGaNuKjNWlbnFlBy51j
+	TFylZ3iE6Ek1HVB67TRGuFc63Kqc8idRZvuZqBdH95+bhYoEZ3/ggA9naB0+lTFklwa8ux
+	EgsnHoUTH7gHkr8JCNoRX0M4MhPJR0g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797541122;
+	s=arc-20220608; t=1797541128;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:references:dkim-signature;
-	bh=NhQAg2KFCDbAfoglzOrzTIOZRHKk7iIC2hQR9TDyImU=;
-	b=ZS5p/78/n/Qom09aa77af+Fd/SrrhrQG98Junn0lhGRDzCy5Yoc27/DYYGy1PTwyW+NmW3
-	CvturEPXu01OgawS6M9MZ7EfTrNMyi+O6zbM9j9AN0qvMSns6Bey0TbMTxRTRZ4/9BMgOt
-	kKp0e06A/sKUp3t8iOinO0WXvGYUNFA=
+	bh=Z6MmjFd18v69XsVupEZMB1uYPerhn29IEfoohnvskqE=;
+	b=uYNaCgQG3yCmpSk2ne1zFyqzG7yyjJEbwpeNhxQ5EAHRRcEjCJCLGGQmGjzA0sP/Ea4MGD
+	JpqD7HXtX62eNhKYqP0TQvzzzLpmsAcxX1IvAShuT+fqiyqbu6musFgcAEUEhhC6iMLBpb
+	9AtTPAX+Wwu9dsEwXIn9l9lTJuJi0BE=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=y6198OrN;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf27.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.133 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com
-Received: by mail-yx2-f5.google.com with SMTP id 00721157ae682-8b50788d48eso1274947b3.0
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:58:42 -0800 (PST)
+	imf07.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=IGWw0mWm;
+	spf=pass (imf07.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.131 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8b7d1c50fddso2582447b3.0
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:58:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797541121; x=1798145921; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1797541127; x=1798145927; darn=kvack.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NhQAg2KFCDbAfoglzOrzTIOZRHKk7iIC2hQR9TDyImU=;
-        b=y6198OrNeLDw8HmmdsBudCMI2EgM36JaRMe2lJ112D5+nq6c7YFMJoDQVVnvW6jOmu
-         okTQCpb8st7ddUbbdDBpwD43fkF57WvjRg79x79hmSLu7XXLLw0H1wmCDHQhTaELSMYD
-         4Y16HKtrSuUh5ILDvknIYcQ8MMusxy8CGN87tW7FGvdkZpxbTYuoA8P0JCEL8222eU/A
-         pcEMS2jmMkBHa6/9JJHyAOIwdULDWaS+gDA+IAPYmGrRJF8HcSBGMK9aB87pnK7D2miN
-         93nF43c/ICNE791xNV5JiQ540uMldtX+uz6MRrIg6r66yWRccWV1nmCMkwBda6W8aOeB
-         UcKg==
+        bh=Z6MmjFd18v69XsVupEZMB1uYPerhn29IEfoohnvskqE=;
+        b=IGWw0mWmR9ni+RyMbwlUOIgSne/qbqCU5OMCODgbAnJjoSvT3gG3jQlvDJgpavIQ2/
+         ytzmtPiHi3KiV5E0Z0gGf/qoTf+KXeuqBBCuhZg1TqMRbHzOAcNYt7DL9+vttHq+Jkqp
+         JeE5+PE3LIXy25uY89bheY7c7maKgSrVelaYrrRnoBU395FzA+AeFlN6ByApbWbIkdFb
+         690i+Fi8emsr2hj6JA545+EbSZOmn3NC6TrmnMB574WtegCvPlU8iU2J36EUuHFcYcJu
+         tNdgE9LeGm8OPogz+1dJiiXFRyvLUvMz8Bl1vYxtWQxaLDmVTcuyQn7g7bMIWImrx91K
+         AyJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797541121; x=1798145921;
+        d=1e100.net; s=20260707; t=1797541127; x=1798145927;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NhQAg2KFCDbAfoglzOrzTIOZRHKk7iIC2hQR9TDyImU=;
-        b=Ch421cFQ4a53kdj0/3SAgZrkTNgnfHFEvo7wor3SBwCFQOkqZ4/y4DGpEw6HtZ54HB
-         9xlqynPkQb9HORPeSguZcOMZaRjAzk5zt8w3LWxKmYoXg37iBpfEai8IHNNPRH1FLvRO
-         MMd3s+5Ht0w3PUN+lg7CEfoXBmTWxSH4wL1Nmn6MzcxMF2VZTreOT5FZWEE/m2Yiw1sH
-         72LAxZCs+dGdWccP7+NqpzqYQQa6FpwoHb61bPTSgjkyJL+y+UiRux0IfSsDOZiJutGY
-         S/a5NtCuw7wJVoMMASbu0aG0a1TyjEIUJd/PuooWQtZ4PCFMQNG8HnbmJ5ntuGPurDjr
-         jduQ==
-X-Forwarded-Encrypted: i=1; AL+hErEG9RRcOSQWepL7fTEtBDRRBKYFGlayBiG9sius8v5ak+wPLlk9TX3DroU+arQjf4ToPuoMJvTZpA==@kvack.org
-X-Gm-Message-State: AB4q+uHfvUckD1RCjtvOyxmaotpKpFLksenVzHuR1sMQZd+oY5QXpajx
-	nhxaQDEuJrBBN3/gfDxXUr3ZCQUFQrFjL1HvV9O4zYn+A7E0615w8XcfJz9Ooji8+g==
-X-Gm-Gg: AZFdTZdZ1gBNdrIRPy6z5xX4cx8FBaYHJa+0su3nQlu3bArM8x6XqObCG89KoO0NXVo
-	oXavjGq3eeMAwZtx+5JC/Fxbe4KfG66iIJsWojQ/v2f4IF1i28o53DwPQHHBjZn5fBwb0+GTmxZ
-	CMY38xLvOTb4br+vCzkQcT0fJ5nEd2D28pcA+4dZaEDXWI7nUwdAtJzsOggsMERlSHkoHpBS+Jd
-	sispRh0Nu8HIECuok+cU3r3DfjJktRx3/W1urfqedTG6z+fM1X8d1C9nTFxPxj2rEsyhE2BR4pT
-	0m3tvVy2FjzdcyqjESIwTXJ9G2PYlZY1SpXfIHS5yK5U+1jokRHWJpNYM8HWm6AYqkas6PVnPFc
-	3fiJJW+Xhnj1TqE37KVJfOKNM/kYfTzpOpS+HU8rNlnu/5Pe5gH5bJeHrASv1IVxhSZIlaKhNTT
-	NJccfL/UbbdCgqEyXj+6A4NhnLJGrPW7/0mhpdnII1WVxozplNBkwFTCDj7pDynxzqPGzDfJ+sH
-	QeQ9FxZ9MY317ebulHEjQA/mhEN/6/v3fei+0WRsdCwE8c2iPTkky1tdkpW22NOk358EA7loBCe
-	d3tJc/VunFqhMJxvB5vMVaODKG51013dPjHbePGTsZGm01ftWLUoo+zWp/zvUhgszZSbMxaiM63
-	Acz4h4WXYhKv0hhY7L7+lr4JubeTBMmZ4hV/P+TA=
-X-Received: by 2002:a05:690c:5303:b0:8b4:f2bc:7c39 with SMTP id 00721157ae682-8b7d89a8245mr7910737b3.15.1797541121539;
-        Thu, 17 Dec 2026 12:58:41 -0800 (PST)
+        bh=Z6MmjFd18v69XsVupEZMB1uYPerhn29IEfoohnvskqE=;
+        b=l8/+VPeRuvV7CyNXwG6uoR8Vn3QzEaPWw4YldQzqCdJNcSK0rCegW4Z+xuPcvEW91u
+         UXNzsQ1nVs0dmGxxHuRJcf1FbomJMWj0EGms6yifKIkElajMmVsfw0Dx62r70Q93wc6C
+         +y5dZlny6UQBSJqEfqjq9VafoowN9QX1ewLUKbmlOQg5JLrjF2ee8YZ5KtR5HGEr5EDo
+         FePw7v18rrMnxz/zqeC9Y1IuvUxjyNWi1jT3gX7oQ2KYVUztLjAvWScMj9KFx96V/UyS
+         qjK2Z2YGk4rGEkCyOZMxwV0XjjJ1rV5stuUfKiE6Rj2YK+VbkKgFr3Jru1Z4ZKHcL8nu
+         u3ug==
+X-Forwarded-Encrypted: i=1; AL+hErE1pjft7Xsf18qyzWCy6bOqXUCb1trNJm3qhPCCJr9PRfF6r3vZjbhPKrLddnVFunL4VNxkUrzqHg==@kvack.org
+X-Gm-Message-State: AB4q+uFQX/oT2JjyHV+ZLcEQKo1ipH/b0JaRuQy8nSRM2gCjwK8vnqwY
+	3iBoQQbIB3VKcWsKARxZSui0kSlBhCaoDDoW0xTxy4v9zpQAoLwUI/E=
+X-Gm-Gg: AZFdTZdSuu2NQYhRvCuMei+vzIeoQK8fgS4HSDSRvVJlF6KWUMVswDH2LwmUi6MBlpO
+	NrjtNs76Ssu36C6yTfppolBXF3H7LrASj0kCkzVaxLl/DN3TPpat+IG5zfR50pSuXDO4UDvoaId
+	uQv5zJ6gJzAeWxsLmhaLsfHkOkojOVXFvqdD95FlispUdWdcsTdOSYZgTI7jCvGoqFDlxQHRg25
+	r/D+5k7E6SO8mM3UCWT9B7Y6eU9okJwBtEhPhbAyfTh8Eap6iOMrCoINSig04T/4+66uQvdqAZW
+	XUstAE0BlTlfYlU2GO25xyvcjk9Gq4aS76rXwXRuGeOqhWTuUcvxooUnuGLZbaBo+OYh+AjEnID
+	RCF3Ple5Wv9AKRPpDBcdbfovEEaboDsajV8rGmm+bUS9k3WbSHli5tp4B4qvntlZbtFs3lmM3uh
+	GOHMqMDYvHBer6d+Wk9A1zHRa8UIDVmn3UL9RcdHW7gfsfbIIKxu6IalQJQoP8y9/2VTjUNlqol
+	89GVZLcwsphcUKTICID7MnwppBBpjv0SXvMsr+Iwr0IDjuUb/m+RxumU9oVs9ihcsd+jwm5lpsv
+	J5ov3DSkmjj/f75lwlTM7D9JkMP93MfmTxSpG14S/AA5BrALLNE48zzTI0cKgBVLHz16mf3Pbzd
+	d4q7VPKVrA8tCV4kugPI=
+X-Received: by 2002:a05:690e:13cf:b0:67d:a7fe:a90a with SMTP id 956f58d0204a3-680bd5b708emr1681682d50.79.1797541127174;
+        Thu, 17 Dec 2026 12:58:47 -0800 (PST)
 Received: from localhost.localdomain ([2600:1700:4577:1050:24ea:629f:b005:f95b])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a843394asm44601627b3.13.2026.12.17.12.58.39
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-680a76a7dcesm2435802d50.23.2026.12.17.12.58.46
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 12:58:40 -0800 (PST)
+        Thu, 17 Dec 2026 12:58:46 -0800 (PST)
 From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 To: sj@kernel.org,
 	akpm@linux-foundation.org
 Cc: damon@lists.linux.dev,
 	linux-mm@kvack.org,
-	rostedt@goodmis.org,
-	kunwu.chan@gmail.com,
-	linux-trace-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Subject: [PATCH v2] mm/damon/core: add damos_quota_goal tracepoint
-Date: Thu, 17 Dec 2026 12:58:38 -0800
-Message-ID: <20261217205838.42752-1-ravis.opensrc@gmail.com>
+Subject: [PATCH 0/4] mm/damon: harden report queue validation, accounting, and tests
+Date: Thu, 17 Dec 2026 12:58:41 -0800
+Message-ID: <20261217205845.42772-1-ravis.opensrc@gmail.com>
 X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 7982B40009
-X-Stat-Signature: pzea4obwuh1mxzf6g96n79e1meh4p8z3
+X-Stat-Signature: ah7cz7tcw7uzf45sa38mh9oi7akaib3a
 X-Rspam-User:
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797541122-87558
-X-HE-Meta: U2FsdGVkX19aSeB9yMPEvNqvbjs+X1ul4jhuNe3P3FYGNbfn+LoybZiKmVBG4TXtbTAvgk701ONrineaCB+9mLgLUOintMDlRv1p9Or2FaK+rAwHDwtf6vCkFe1vMAvM2tywfvugdrsfsrrrYVNzkoDOXLgNjKSqzuceUoqeY4AGAfr33rpUS/MDyy8ZQX/AOHpkG8SJdfv2FIBO3NZSgfxUYbvYl7vN1Q2XlZmfHjjUH9VtMuf5bMoKyJG1ccsoGaU9MDZlECjPgUY0uY/BAGY9xfAsI80jdXil6V22gVTpkQGjdOBFJ49NyD0WbIh6eYrsfIrUCezg9GC5hB7cTH/CUOICLugt/1LV7jcUDoe5aklLEDCp8OO1dvbsLrJWyTMLakNrC68u7UWhiHD++3itwPXsVjqgCfeuOhFvPB9xJJOHzq1GdITXaNepV2CF4qCGRVzbxL7akQwILgq1NVrnhsrSqx9tQmsjTolKLHrJE9cVQ3rcZZtyk21RuE7sqwUzxYH82HAPbk2raMGJgQb22rVyMl2GBhXRX72N/AtBNo7njU7h5ymKliDLBLoHfiwqB4yA+rj5XR9WEgfarunFNBSHv+1dbHz317LwFSk/bssVWTCadx+0UZWUIUV/7fq1qTfc21h4ycmtfGqsNZ6K6AWjCtb4ultDZlhixG6EPA/q6caM3lsDbq577k/B8dg3ailQjeGuO+tE9OP+qX9vOFTG/E+cRy8unXagJdCDRupJmTQNNq3awgeRxnA1ezX+eZrPOH5WqqgE80ossWNS1jMNbKQCxgMHVuua21/SlCy5pIlsdJ2pziiWIjgNPnHRfOcOWu2P9QbDkVnrh01ZipEGTsbHCd3sYrP01WP/VKCjABS7CiDK2m8PXaaz+N+/5/dq/VnSeYqrJK9LGLfOO+ZiDzQ8fndNWOviLil9rAcnROzp6h7UR6FZSQhMg9PqhP/oSh16Lw+SWgk
- UoBER3SM
- SboUTpm2YCo3sW8QAgneYFp6dkmuhcnWu4Vpp8MUiDsgAUM/ZWqgwUFtKyXytjXRvOzv4/NmZRVNWnuwOXOoG/IkH3fS/oapZq1BYjHOnnIiKVaCJvMKnSbJPaxlWn548K/UmfJAKpto9Grd7kQpAFIlBWG7y6SawxgwF0BczFhRnq3yblo7Dt4yB5TYHaS8xnmMpe0sTUZx4CGyKDL3PA8Kbpb/AIpoC3DRpfldqmRjgupV3Kl8gGV7eMFefiLf+hrptPc5iYLKtqYRgkKl/TK6o0K1h6EhdhoG/o2CoP7tYYbSL/yk08LBGzpHfkBD4RxEHW1KtzqSUaBzRjOxnYlNmR+SvDA5NpKMvDGOoDACqdYtXk/lvG+ZQ2QwwzBm4EzXKIvHG5abov4/0xzVZSVINOL+191HRNsIr2692KDg1FTl9dqW39o88Am2e1UQaWoth1BbcdZIzia9ubKVkPst4u7zQEM7Av8Oul8IFppGLSmeysHTfdkvr+5NGoWvBMftVSPaduXPT0zBbqr5KY3XtIP7kscP9wjV5sRfgs7CO4aGS0qbZNVnI1uDW8QcleKS2cJ8/F5/HGdnY5DLYg/ULqx71qYqjGRaESLktkOqo2g0ueLZ29oH1HMXH/Yo7WLI2zBG6eF33+W6MpURQ/avnvWqQhyjQuNwL4yDTibrc3/twWyxe/wNIrVBzoBxH/ayEa0J5aeIIrBUNb5Qz7GjZ810IiKn3Cagu02oG1H4O8A7ncwznbFYZ5XoqfVqEVV+y8Gpa4Su/g0CMSM0q+3l0jQ==
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: 17A3240015
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797541127-864394
+X-HE-Meta: U2FsdGVkX1856JbE6iM1aE91wtuBdTeK4f6O61633OFFERr40mtS94EX/LbFlvvBpjMHLa1fxn/hRLsDJqjCMjfh8+PhcJ0Mr7qLjEvK6GzP39ncJckKgy49D66dyofD41orQqkEGYhjH3TlQ8SjTGcexk5/rKC8wh4PC8K/GutI0cQqfGv4QgnZxnINwXXSkKdHnlljX+JrsODLH7xp7oAQbR5js+5QJrnqrHDgVy7D+S7fVOehfVMxhv0+b/ShaWezSMyK9zkxujdOFxuL+I5kntvy1LzsdEN/Z5mLfhjYXW7ELmxF6Jy5+E5XcfmeUXtGHnrz3CNfTHZWMgMDlG9EUxoM0M7f2wJtueICudLliQwiZa8Ui8RLhL7kEscPKCsJ9gjoOunetOXarI+ki+PkqN+hX+aLedatIe28XRVZDJhRd83qY5nWa6Rp19WMOp8vjMVDbhJcXIE0GjtvyD0FKuXYxzPz9xpja4hI/ZKUF9qZvjc+5J71KWjljDWGRq9pQGG+LXUCn6IctMDAltrCE6S59tIaOgOd6cAMNp9AL63RfXCQEcQDGd8NUoGL0yGx492go5GxlEOAZx/EfoSl9fO/w2UJgU3JP9FUNpUJ4VZPMj7r7zBRkf05PKCyXR7ICtXV+7SyIH12s6AhfRypc5GptXugcQ5NdwNgXohgVwfWznIAPboYtuFaSmtmj5Bf+ldRs5w6Gyw2/aPDZwwXZlCyRiAabcrECk+kr3VO/jb3FAWY4Q/4wSI1l1pvHF7bzKqdtW5iMsBtrUuz3DACsxOLD+oq0ySRMthjn1waKjWfgaG6JQPLUIqtx92b6EVMJQTm30EFGCk4VOdDKhY6N0/pFUTU2Nov2EeesYlTlFimMumCq/BaIeoC0ZFYh1nPAszDOtl0thHYjKFB7N6MVtGEv2G4wZSDg8zDkA7gTtx9nnsP9xCCHvQgHoyDszJI07UTGwEJ696pt1r
+ DU9kr/tr
+ fiRC83AUL7L6/vJNzXk3NRamwbvL796GYK4fcZx4T01+N8p65dBC6veqjUiNxc7rXMc/tOxpNgYVGi4iMhMcRmtMk9TUTELnukq5F4CpQqHjO7YyyR3zrI+Mwmcs9HWn56L+pYRT3nWm0k0/KiTLj2jaPzmu3b45qZ0ze+AiUxbszr2I1sGI7HfJVVnwvZI6cGUX7rTHG+86xt0MC0n0mzP7+bt4AJgioPM4Zc/jAeIDGILUpDZp4FcOWDk6FV0EFO1JqGC33jd3FE6F/K/gWRrApybLgHWLJK4fuBftIRUi70jlg0qD6aC+PkrN+RmrLnwZF+coTdr9skkxi3k3nRk5OB9OUz5pOek5GjnaSk3egbg75T0ln6TEChUxx2fSTGL7Y9kETVXu8eDso7EMwCVrqERx/XXnjDRES7OdKrb9lEVGR3/XblLbE9eHBZxg4BIkXNtr9pjBUV7rVvj6cD91aOQyy1PadIcRsXV/G3zQildrzQFx789UIAFOemzMwTuydpmVon5+s14+TVQBv8AodfZYOOv1hcNQfahzO1hlgdgFU4BsG1HZloEFISQYwh92NVKyYFMshkFu4pa7F+8Ic748cofAZn8rxiVkACluwH+ExkDf1m1BU6Tn9Jq7ri0dH1Dn4TxWzWsGSk7oWh16foL3x+J5sbxn4lGAYX1K6chIXcAYcXVOU0PdvSU0fFX2AIhwXeKXBztMRh1BRfOSMdVFKMQ35GkI8
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -126,153 +124,53 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With the temporal goal tuner, the effective size quota only tells
-whether a quota goal is met.  It does not tell how close the goal's
-current value is to its target value.  User-space tools that adjust
-goals at runtime need that to know whether a change has settled, and the
-current value of a DAMON-measured metric such as node_eligible_mem_bp is
-not exposed by any other interface.
+DAMON's global report queue currently has three gaps: busy submission
+rejections (-EBUSY) are invisible from user space, empty or inverted
+address ranges are accepted, and there is no KUnit coverage for report
+submission or queue behavior.
 
-Add a tracepoint emitted for each quota-goal evaluation, carrying
-context_idx, scheme_idx, goal_idx (matching sysfs goals/<G>), the goal's
-metric, target_value and current_value, the node id for node metrics,
-and the memcg id for memcg metrics.  The current value is the one used
-for the score, after complement handling.  The node id is NUMA_NO_NODE
-and the memcg id is zero for metrics that do not use them.  context_idx
-is zero, as for the other DAMOS tracepoints.
+- Patch 1 counts -EBUSY submissions and exposes them owner-read-only
+  (0400) at /sys/kernel/mm/damon/admin/reports/nr_dropped with ABI,
+  usage docs, and sysfs selftest coverage.
+- Patch 2 rejects reports with end <= start with -EINVAL before
+  timestamping or locking (without incrementing nr_dropped) and updates
+  tools/testing/selftests/damon/sysfs.sh for empty, inverted, and valid
+  ranges.
+- Patch 3 is a preparatory refactor for patch 4.  Submission and
+  lookup currently hard-code the global damon_report_queue, so tests
+  of ordering, wraparound, or busy accounting would disturb active
+  producers.  Extract static damon_report_queue_submit() and
+  damon_report_queue_exist() helpers taking an explicit
+  struct damon_report_queue *queue argument, so KUnit can pass a
+  private queue instance.  damon_submit_report() and
+  damon_report_exist() remain wrappers passing &damon_report_queue,
+  so production behavior is unchanged.
+- Patch 4 adds KUnit tests for public range rejection and private-queue
+  timestamp cutoffs, ring-wrap replacement, and -EBUSY drop accounting.
 
-Suggested-by: SeongJae Park <sj@kernel.org>
-Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
----
-Changes from v1:
-v1: https://lore.kernel.org/damon/20261003202727.3673-1-ravis.opensrc@gmail.com/
-- Generalized from damos_node_eligible_mem_bp to damos_quota_goal
-  covering all quota goal metrics (SeongJae Park).
-- Ordered 8-byte fields (target_value, current_value, memcg_id) ahead
-  of 4-byte fields in TP_STRUCT__entry to avoid internal padding holes
-  and guarded emission with trace_damos_quota_goal_enabled() first
-  (Steven Rostedt).
-- Updated the tracepoint comment to "Per quota-goal evaluation." and
-  kept context_idx consistent with other DAMOS tracepoints (Kunwu Chan).
-- Added goal_idx (matching sysfs goals/<G>) so multiple goals in the
-  same scheme with identical metric, target, and IDs can be
-  distinguished in trace output.
+Verification (on mm-new 14b95caa9960, x86_64):
+tools/testing/selftests/damon/sysfs.sh passed in QEMU.  Concurrent
+NMI contention was not exercised by the selftest or the KUnit test;
+instead, KUnit deterministically models a held queue lock on its
+private queue to check -EBUSY accounting.  That is a coverage limit
+only: submission remains NMI-callable as before.
 
- include/trace/events/damon.h | 37 ++++++++++++++++++++++++++++++++++++
- include/trace/events/damon.h | 37 ++++++++++++++++++++++++++++++++++++
- mm/damon/core.c              | 36 +++++++++++++++++++++++++++++++++++
- 2 files changed, 73 insertions(+)
+Ravi Jonnalagadda (4):
+  mm/damon: expose busy report submission count
+  mm/damon: reject empty and inverted report ranges
+  mm/damon: factor report queue helpers behind an explicit queue argument
+  mm/damon: add KUnit tests for report rejection and queue behavior
 
-diff --git a/include/trace/events/damon.h b/include/trace/events/damon.h
-index 8851727ae162..19c4b1529ae1 100644
---- a/include/trace/events/damon.h
-+++ b/include/trace/events/damon.h
-@@ -74,6 +74,43 @@ TRACE_EVENT(damos_esz,
- 			__entry->esz)
- );
- 
-+/* Per quota-goal evaluation. */
-+TRACE_EVENT(damos_quota_goal,
-+	    TP_PROTO(unsigned int context_idx, unsigned int scheme_idx,
-+		     unsigned int goal_idx, unsigned int metric, int nid,
-+		     u64 memcg_id, unsigned long target_value,
-+		     unsigned long current_value),
-+
-+	    TP_ARGS(context_idx, scheme_idx, goal_idx, metric, nid, memcg_id,
-+		    target_value, current_value),
-+
-+	    TP_STRUCT__entry(__field(unsigned long, target_value)
-+			     __field(unsigned long, current_value)
-+			     __field(u64, memcg_id)
-+			     __field(unsigned int, context_idx)
-+			     __field(unsigned int, scheme_idx)
-+			     __field(unsigned int, goal_idx)
-+			     __field(unsigned int, metric)
-+			     __field(int, nid)
-+	    ),
-+
-+	    TP_fast_assign(__entry->target_value = target_value;
-+			   __entry->current_value = current_value;
-+			   __entry->memcg_id = memcg_id;
-+			   __entry->context_idx = context_idx;
-+			   __entry->scheme_idx = scheme_idx;
-+			   __entry->goal_idx = goal_idx;
-+			   __entry->metric = metric;
-+			   __entry->nid = nid;
-+	    ),
-+
-+	    TP_printk("ctx_idx=%u scheme_idx=%u goal_idx=%u metric=%u nid=%d memcg_id=%llu target_value=%lu current_value=%lu",
-+		      __entry->context_idx, __entry->scheme_idx,
-+		      __entry->goal_idx, __entry->metric, __entry->nid,
-+		      __entry->memcg_id, __entry->target_value,
-+		      __entry->current_value)
-+);
-+
- TRACE_EVENT_CONDITION(damos_before_apply,
- 
- 	TP_PROTO(unsigned int context_idx, unsigned int scheme_idx,
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index 9995df4d9a61..c0fe26e18af8 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -3424,18 +3424,54 @@ static void damos_set_quota_goal_current_value(struct damon_ctx *c,
- 		goal->current_value = 0;
- }
- 
-+static void damos_trace_quota_goal(struct damon_ctx *c, struct damos *s,
-+				   unsigned int goal_idx,
-+				   struct damos_quota_goal *goal)
-+{
-+	unsigned int cidx = 0, sidx = 0;
-+	struct damos *siter;
-+	int nid = NUMA_NO_NODE;
-+	u64 memcg_id = 0;
-+
-+	damon_for_each_scheme(siter, c) {
-+		if (siter == s)
-+			break;
-+		sidx++;
-+	}
-+	switch (goal->metric) {
-+	case DAMOS_QUOTA_NODE_MEMCG_USED_BP:
-+	case DAMOS_QUOTA_NODE_MEMCG_FREE_BP:
-+		memcg_id = goal->memcg_id;
-+		fallthrough;
-+	case DAMOS_QUOTA_NODE_MEM_USED_BP:
-+	case DAMOS_QUOTA_NODE_MEM_FREE_BP:
-+	case DAMOS_QUOTA_NODE_ELIGIBLE_MEM_BP:
-+		nid = goal->nid;
-+		break;
-+	default:
-+		break;
-+	}
-+	trace_damos_quota_goal(cidx, sidx, goal_idx, goal->metric, nid,
-+			       memcg_id, goal->target_value,
-+			       goal->current_value);
-+}
-+
- /* Return the highest score since it makes schemes least aggressive */
- static unsigned long damos_quota_score(struct damon_ctx *c, struct damos *s)
- {
- 	struct damos_quota_goal *goal;
- 	struct damos_quota *quota = &s->quota;
- 	unsigned long highest_score = 0;
-+	unsigned int goal_idx = 0;
- 
- 	damos_for_each_quota_goal(goal, quota) {
- 		damos_set_quota_goal_current_value(c, s, goal);
-+		if (trace_damos_quota_goal_enabled())
-+			damos_trace_quota_goal(c, s, goal_idx, goal);
- 		highest_score = max(highest_score,
- 				mult_frac(goal->current_value, 10000,
- 					goal->target_value));
-+		goal_idx++;
- 	}
- 
- 	return highest_score;
+ .../ABI/testing/sysfs-kernel-mm-damon         | 10 +++
+ Documentation/admin-guide/mm/damon/usage.rst  | 13 ++++
+ include/linux/damon.h                         |  1 +
+ mm/damon/core.c                               | 71 ++++++++++++------
+ mm/damon/sysfs.c                              | 10 +++
+ mm/damon/tests/core-kunit.h                   | 72 +++++++++++++++++++
+ tools/testing/selftests/damon/sysfs.sh        | 15 +++-
+ 7 files changed, 169 insertions(+), 23 deletions(-)
 
 base-commit: 14b95caa99603d7d1c5554485075c7363a5d50f8
 -- 
-2.54.0 (Apple Git-157)
-
+2.56.1
 
