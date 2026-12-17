@@ -1,145 +1,135 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AA677606A33A
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 06:57:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B81F6606A32E
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 07:00:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vuDzHSH+
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SKeYKrhf
 Received: by kanga.kvack.org (Postfix)
-	id 83B0A6B05BE; Thu, 17 Dec 2026 01:57:11 -0500 (EST)
+	id 386726B05B3; Thu, 17 Dec 2026 01:59:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 813216B05BF; Thu, 17 Dec 2026 01:57:11 -0500 (EST)
+	id 337C76B05B8; Thu, 17 Dec 2026 01:59:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6DA486B05C0; Thu, 17 Dec 2026 01:57:11 -0500 (EST)
+	id 226576B05C1; Thu, 17 Dec 2026 01:59:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 310AC6B05BE
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 01:57:10 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 6FAAEA0206
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 06:57:10 +0000 (UTC)
-X-FDA: 85552568220.29.09DB78B
-Received: from mta1.migadu.com (out-188.mta1.migadu.com [95.215.58.188])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 6E12A14000C
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 06:57:08 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=vuDzHSH+;
-	spf=pass (imf09.hostedemail.com: domain of hui.zhu@linux.dev designates 95.215.58.188 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797490628;
-	b=T2iioP95GzhQrBhXa5euxj9mjWkLlhRf9gdQM1h8+rGSRQbqOXUbTpQJSTgZGix3PKIFHJ
-	hL5gw992t7oqLFvocBSdeHVr/PEDmEI0q5M/MwHXO8GQo+UyY1eeQy0aN87y5Xz7TSsW5A
-	0iMI3W1fH0Iou4eIbAq2CtUU/0O++HQ=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797490628;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id E5D316B05B3
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 01:59:58 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 7B325A77B8
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 06:59:58 +0000 (UTC)
+X-FDA: 85552575276.23.F596B9F
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 8E58940002
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 06:59:56 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=SKeYKrhf;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf11.hostedemail.com: domain of lianux.mm@gmail.com designates 209.85.222.172 as permitted sender) smtp.mailfrom=lianux.mm@gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797490796;
+	b=K0zszs4HbNv3N/Q1zRR70RDkRjuaqJCadE3Z9/ArF6YI0Bm3meO1gOidsr+4qjhfZ2WtO+
+	xj4I+dlmiwLkdnrlH386Pal8OEUb8A5PbtGNvngN1d8LXIoGABtw33JQxgQ/2KAJU46HXj
+	UA19GPsd49aoeH0hi8PrmaYxzRbzKGY=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797490796;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=b0R+FwsDi7ra75g3PnqXnIhSjIpmrRwonp5aPw/s6mw=;
-	b=c57zIZzGVGh8IrWKpXPqnyGYgAQ/f5U0/yfFvAPGpiFl6jyAS4ilzYrDfXfi8LPQjDkUR4
-	K9rhcn4WMwLoQxZjiseYt6qqDMCtPEb/oVg8D4aCstq9t7j8rTKN51R+LVIUWjm0IF80w8
-	BBy03SJErX5HHEMJrjUzRq1cpidPFqU=
-ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=vuDzHSH+;
-	spf=pass (imf09.hostedemail.com: domain of hui.zhu@linux.dev designates 95.215.58.188 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=f6iFKeYFTh++EkCYT0OY5to5n2tYX2/Sb14d9iqzaWg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797490627; v=1; x=1798095427;
- b=vuDzHSH+mG1ndFsP56uUgs8jJyk9LBrLZWAYmT2I1I1nWxo3NQd2CdtFOoHqqI+wNe0L/Mu3
- RVkPUci0zqhR4oOYSMfD/8s2Q9dyIpsmJBSI+fdzMeiT8/S/UjJm1FQmvjfqN8WyUtotcrtvMMc
- mch++agssV/okkMCBGrJAjsU=
-X-Envelope-To: linux-mm@kvack.org
-Received: by mta10.migadu.com with ESMTPS id 4306ef2a935631f6;
-	Thu, 17 Dec 2026 06:57:06 +0000
-X-Mizu-Trace-ID: 4306ef2a935631f6
-X-Migadu-Flow: FLOW_OUT
-From: Hui Zhu <hui.zhu@linux.dev>
-To: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	JP Kobryn <jp.kobryn@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <shuah@kernel.org>,
-	davem@davemloft.net,
-	Jakub Kicinski <kuba@kernel.org>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	KP Singh <kpsingh@kernel.org>,
-	Tao Chen <chen.dylane@linux.dev>,
-	Mykyta Yatsenko <yatsenko@meta.com>,
-	Leon Hwang <leon.hwang@linux.dev>,
-	Anton Protopopov <a.s.protopopov@gmail.com>,
-	Amery Hung <ameryhung@gmail.com>,
-	Tobias Klauser <tklauser@distanz.ch>,
-	Eyal Birger <eyal.birger@gmail.com>,
-	Rong Tao <rongtao@cestc.cn>,
-	Hao Luo <haoluo@google.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Kees Cook <kees@kernel.org>,
-	Tejun Heo <tj@kernel.org>,
-	Jeff Xu <jeffxu@chromium.org>,
-	mkoutny@suse.com,
-	Jan Hendrik Farr <kernel@jfarr.cc>,
-	Christian Brauner <brauner@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Brian Gerst <brgerst@gmail.com>,
-	Masahiro Yamada <masahiroy@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Jason Xing <kerneljasonxing@gmail.com>,
-	Paul Chaignon <paul.chaignon@gmail.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Geliang Tang <geliang@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Cc: Hui Zhu <zhuhui@kylinos.cn>
-Subject: [RFC PATCH bpf-next v3 6/6] selftests/bpf: Add bpf_memcg_ops protection test
-Date: Thu, 17 Dec 2026 14:55:17 +0800
-Message-ID: <5b2a777c529037f08214f136e2ceb1dcc2193a09.1797488932.git.zhuhui@kylinos.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1797488932.git.zhuhui@kylinos.cn>
-References: <cover.1797488932.git.zhuhui@kylinos.cn>
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=6KNY0huL6ViKSjB8L4bxAirAGz5cSStxp5eH7qS1AHE=;
+	b=NluQplyjwcC7Z4g9MRu3XdRN8/8iXJiePqVrUnsV3RT5C0hH+k7MwFDi/rix63qf/8CTwa
+	J/sq0qAzYppnWmd+pyNwqtmy6oZkA2MHAW/nBQEqxt68u1stvoL82rvUFq6AchQ6AClaeK
+	4Szm+jdsvguo79cZGPmPQnZTToAMsSs=
+ARC-Authentication-Results: i=2;
+	imf11.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=SKeYKrhf;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf11.hostedemail.com: domain of lianux.mm@gmail.com designates 209.85.222.172 as permitted sender) smtp.mailfrom=lianux.mm@gmail.com
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-94a7badcc59so47697985a.2
+        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 22:59:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797490796; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jNK/+uWl7P5Y2atsRnMYkDelIV9KAc1X304vxWUw2txRg7YhUhuBYpRkIo/1dUMHwr
+         aA9F0g7ShXFyuFjzOMKmTXp2gI9gukXNeRTbiFnsAQoWfI5DkJvgNzQv8qtUG04LGpsW
+         CRNQ/x0vB/2RkZEzMya14GqZ3B0H2LMp/hZ7uugxiCULk4FVZGHpy1KDSIT298T55R9v
+         O/nGPNeyjTDFgvD5RR0iZDpUcCgN7sNI+Jk9g50BJcc1N5kd0ZlRB+42KUQKeR2yw1CE
+         cCanVQX7x3O+QPo7xBXednKdieKZa5PXXUOtsH9N+aAp5f/JI55sSm9aYNBKBsvl1Xxo
+         TD8g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=6KNY0huL6ViKSjB8L4bxAirAGz5cSStxp5eH7qS1AHE=;
+        fh=q9FHlnJ5ad/6v9H/S8Kmw5yP+ULrMekDqCITmdX/rrY=;
+        b=ZRjWpkP4IqES4H2e0LnjtNJYDe1lxrUdmqKfjTJNjLb/BGIJ3NcUu3Bw+EUQJ5kKJO
+         jHvRrLLuy7K2sP9GNpLSmXnT66BYPZifOx3Ye+4SJeK6MLmy2ZMbdIebeU0f2fYEUH8e
+         DprTsrnhQ2DeqaBMtrB8UtpYJ84MYY6i5QTR8nY1Md/CcRD5KTKDcsPNh/GlbdJ06S3d
+         FV3/pfim3l27wHMHVKhb3rWSbCsKyk9I0wMp7/xWjTeZEf1koX/GRABi0OEYf6hnHyFG
+         AdTdwFzkZlndoGk+AhP3vDAoalWg+QK658rp341Z01WIcE1JU9tXqZiQe1fWrjfDFb5M
+         7Crw==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797490796; x=1798095596; darn=kvack.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6KNY0huL6ViKSjB8L4bxAirAGz5cSStxp5eH7qS1AHE=;
+        b=SKeYKrhfvgaFUisKh+oFhUi0b/UipCw5VVx8/tor42fKs1QDEK5BC0ibK9TzSZgxIf
+         W6/eMnshE6nWxP/9Y3I/ZXX8m3ku9SOuvoC0CdmOPBbgggkMCEyQbCe52AiNByDMFvxp
+         xeRHbWfzf0NRI9Ctuo64cXk5SyvyEA7sOxSHfihW38hDYI0Med3PslH/eQmC40/vAUJA
+         ahMzWqDbNap+1eElkHOYajNP+g3N17lZyp7OS8h9tiEKmCBCQS6pkIYjkL6BUxPlWQZy
+         fO4N11mo62vhUayoaZ5i4GB95RHgQ/wVincHxViRjqelTfjOONdZpiLbj7pmzvKnOW4w
+         H8vw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797490796; x=1798095596;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=6KNY0huL6ViKSjB8L4bxAirAGz5cSStxp5eH7qS1AHE=;
+        b=a9EJ/z7CmWQMuvDDVyO69k/1y5vChDsl32l080CftBPbyA8zv98QXkjb4CiL7d55RU
+         qFZWliVNRtZBERtsGPCSuDW+NErunEbP9uHPybHsc3L4tEwk+/2LUhfAuZVvXgNhezwb
+         ryB9BeoUghJGezw+KbRYUrlFF2XasQH4utEcdlWgRD93XjOgZl8pIKLSmT/tcCmECSVW
+         wkrkZ9gijaz+okz3zAdXBuRyJ8EDaHJdvXtME/ljq0GXsz2PU9HJ9wJV+p615dChS0hY
+         2AEqHjRHaCglS9tzOPm4lzfEWajs2Z3M3goaSLp6qwA7S9s1F0BmdG6z79yCL0j10gF3
+         ZY1g==
+X-Forwarded-Encrypted: i=1; AL+hErHHNzkJudAeYwjpbPZcFvyVRYkCGYx4T/3s5GoxeAsEAG68D0DS3PEuJMPfHLZCOuHlOnW+/h3KmA==@kvack.org
+X-Gm-Message-State: AB4q+uGBKTa6M6Zw/YnjJapHQyCJj/9VGxokmtHmKq8wLNeGqT0OhkkY
+	A41IU3gsNjx0lmYBj3I/0/FJTmwU2kFszSjX69Wz2oKqzLtbftbau37yGhmvOWtpdEzgpeLLNKq
+	W96B8HEHTuoQACQG8iiyaqV5oZ/U0pHE=
+X-Gm-Gg: AZFdTZddLZpGOneY+Q88eBvu1BZ5X+/hAEOqkyPm1djoxe8I0sRc6pbZs4s+AC82IwB
+	RkJp/LP3nyE3L6yiXLtiMJjNEGO6GFyRYNK7ZNi4uj+SR7iuczub9nL37i10BlcVfbTe5HP3rwF
+	DfFfm3Pp4dGnAMAbcCOb1Rkt6NUgu4NKWZYnu0df4//rmNuJs7bYQTvNvjrRnHji1QpGiCUGaVg
+	tvKgmLQghr/dXXGTlnbwbONhZmeQWW3Xic+PK6gxzkoHLSelzxDguePZBu9zpxPreDnTU5wnetZ
+	yC04ex6+K2O+eLnoxA09L1nIoKl1Qgx4hvblYlAPv9lJa8p1lg03I+PZOi/bqwLeZnSmHVGdbKW
+	arIJ4hT/yv3lICFpHMLN321akSyOHw9yQ7+vPxtbd/ZUwgK9mm+Q8tedYDag=
+X-Received: by 2002:a05:620a:a181:20b0:94a:7c60:961a with SMTP id
+ af79cd13be357-94f11d04eb0mr89865185a.17.1797490795633; Wed, 16 Dec 2026
+ 22:59:55 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Wed, 16 Dec 2026 22:59:55 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Lian Wang <lianux.mm@gmail.com>
+Date: Wed, 16 Dec 2026 22:59:55 -0800
+X-Gm-Features: Aa3M54oDHij2_DnZpWIXFDQ6FkQmElK-fdtcJyv9A6n5OOWGjA90Ayc63N0uwWE
+Message-ID: <CAD1ZK4bFLup-aPQk_vJMncxaSL+3RDDvoXDL=Pc5tPSPVqmo2A@mail.gmail.com>
+Subject: [RFC] bpf, mm: Prefer expendable batch jobs within a memcg OOM domain
+To: Ben Gardon <bgardon@google.com>, Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Chris Down <chris@chrisdown.name>, Alexei Starovoitov <ast@kernel.org>, 
+	Michal Hocko <mhocko@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, bpf@vger.kernel.org, 
+	linux-mm@kvack.org, cgroups@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Stat-Signature: nukk5gor4rwkymn7wkzw4fj8uh4jnx8w
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 6E12A14000C
-X-Rspamd-Server: rspam03
-X-Stat-Signature: wa1yre6nsw6fchtqao6qzokdozshqzsk
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797490628-107742
-X-HE-Meta: U2FsdGVkX1/zXdMUZpKoNWUTeQBdNH79jVQIL+AsBGpeH2PSD89P8619VzcXlR7oPg5gNPTkIe08CDL7ek5W7Jg+aMZQV1AC3LQ9EsiCpoiBQjuqc46zeD+UOoEehPHfoh8FUBxjC9rclwawiQbAhG306atykkC2R1o9mCNOJ4e7qgdPr6yjp5R9SwCtPp/xCIWpg9gsO3+KaLktsIEiHdm8MCNsCeKk5ZQIGWaErH1LGM2WmW2iBPijcT2mu3AwiyxTK9w0ThWmkkRv6OJGgEA2HZsxM9xwUjs+gKnKbSyRKrnmrgpZVH08pTREvB0bPStX6XRfao0H4BPT+jiKiVX8dKES61DvyJG75T3hn4pKonZoWG5Yvl/eX7mc24ezmZaEghsNrcYFw7xCq2wXRmEp1FdOF6qsP8mm659GoftQhEzsP8RLg3l1zI4s7keCR6z3E306fZQWxRZZpEUgpPQ+v7gS/IdN8Rf2vruptHdN6gCVSYXuI5G+m8oSqXoT2ZLqzDnuHkpwXOMcgC6np5FPXcrYdcIT5V24OA9DeTnn34aQXbnfchSST8RSkL4cDXUxkLvgHcxGLmgewG+zWxUI06mqyqOGMB5HSLb3s2Hbm673S7XzQIF0/cFqOwp5UbnN1QTW3lp8skIkCXYrd3AUNs21O9FUQyHIltk/+MiG5N6fqktfUkw9RjI2GY4Ru9rc494UidGDYH/DBkXMlUTFjANqrzpXCMLmAhMlY5pA6/GZq7pLE782wfN0gF/jgBnEj9WvZf0bPiLUyPEo1d2mZ4JiW5kLyrx6oLq1BfHRErOAqmm1ErMgmgsFHGzbboJRfsjZfZenPdyTejzPMIudBtwsi8fJBjizdRJpdYhvVhR6tLWcZAIBZKa5eI4+8S/NPBijywLRdnUaB5cr7ETy0YnL/bIzYe+CJp7vgUHE6Swa2MGaYzQ5Woel3krkzG/Nl8FvRvGaEogqnSq
- ZKSZgUyd
- 6JRdp6/yC4YowJQIGkReMJAexTUND8ckGhs6FalS7wSmXQZTzbGfnQyniEFjpQurDbWkFfkpmMm4wNEWCdIuEjFlkykfoAjja72+/6sDtrjJQ8SCaUg5q26NcJSElcMn0tYguI8GzhPr3nDshLlEdkS7VXl/t5PPdriBPLb0MDdW6G/aWvul5Y+qCB4a7pHvL0Ih51V0ZtWHRcX36Hmr3ib/E9La9PsfBEYnvzlTYHg3Ya24sUf0oa+saHFKhA1PJgTZHHn/lZcZ2SMM9V13i7T3n2yYE/gtV+puS2F8QLTb3aMzTQbxV+ONIp8BvpGrof3/cA6/LWo/CgeKAvMkGKOEeICvEOIENgar//3dT8mZVaHGUKQW51txZdEPEss5ydxKozcIbu87zjlXwFua8n4rHUg8ab0anJrx42YJtHY6BeOLZbRPqDmDH1ed3msgoNISwzvOcmScFUt50jktKegtRg95V9/rFMwd7FdYrWXOORfhnmju0UG8JxYUIYokvGfqRzZzrFecZ5c8Y/QrtF/S/9ojJxXmyedt/vx2Gup8X0EvUnsPpBmDjc51Wk1U4qS5p
+X-Rspamd-Queue-Id: 8E58940002
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797490796-197879
+X-HE-Meta: U2FsdGVkX1+cRfvRBb+/+4f04/oqIwILLtSaLRoob/9EmnnE5EDDyv0uj1RMdXjC4/BitnTLNAGGaXTRBhYcHDY7UX07WXAoQ+HCTFKaiyY4h42FGEZDQtlUxw8p62NlMRBXEK78++ku0+PMJhb/9UvkLu0xYWedvSNWhIHyZGTrk/EEniy8+TxbGwcVllqI9j4Z+ljRPC3zbNku6NZzmAfwa7YTeo1fav7+0F9lV06l/ZvxL0pUATzxN+TnhW+CLS7I3yYKIpbDTgD3imo2z7HlmvfjlE80AUXOhLyUJvW2aXPR2BFIRpb6pZsKOSurSKx3/Kn1hlySRc3pUAyIctLOM4EWPW8xc+7w6xs/ka3k1RewiGGG+kgvruzqEKDFRsIeV5OBhsTbTAlCh+F12zbWWiQD1rGr52xD6d1MDhlI18Hj6NjQ/2CZg9gfkgFRxpw8YsKMU4+zXvtAq3NJTP0rQqraqrJuU7bHv7q0xPtomu3ea/kyOeaFB53w/XeBtTTAJJllu5GRIMU3M86pQL7HDae+ZfKXLE78Fh5KKyNjqOKbtOaBnFNn6o4wZUZxEwCmh1kM7W0lYvFusnrTI8xl5Od0WY3qaF9eo89Id9tQXwLdThr9BHpg5HDVcpd5ximj6lJY36N2SM3eKvnGTVo0RbUcfS97PPThvXVkCPtZQdtMOEkts7vE8oVz9EVJR9lgcOBcZKV4kzF3Fjrx5h5UZk14nChKydHSEVVk5AJkY0TSApjZZRBVEZ1TPIRdk8lxtsYvn8ixdLg2c7RKfITOEjsU1LePoc/7eiLnD3p6uuZBD+sPPXk6/ZQX4uSeCosFZyrlTSIZKvmYE2y+CRtsMAxZQun05qY24Nr6F8ZW0j1n+y9XxLiJ3EYly/ezhyLCaaIv9EqmZYKAGuffCVkt13mN1nOLzZPb/kGCYIuBXSbmFoewGGY1o78y6GR4Fvw1rnG+CvKMHkIRvNH
+ D4MJVSEA
+ 4fyA/Bk31Ms0xdi0LXnGbvH3vDNRjeTlALizI+N+UR6VilA65Kt64uN9In3Vjw7oHNrnTYEKh3Ytt5mIGzekktDG6e7Nu7tL6yA3sC2bxJLvkmYw3HY51x6hpVykblhgIxGnXrrs4zoltUrPYQ/u3Ozk2VqPLUurZIYQ90DcujXWIA89Ggqe0p2ePIQFLlYM3Jc9aIbj8pjJ/jfjY8Sk/l6z6pKmLSibFWaSix3dbBpbv60EY1n6NkNVW38Wio61NRk3aomTI3dNzSBz3oNluE0qgudQ/05Y307+qZREQs+vGFjpRX7UAo18DW29EAvsbubebBpS+kFqKtMXaNcFfRGWwsTYNA7Sl/1Fv4qEBVXzQWKlxHbDY/g7RPQpXH3p3oS+Yu1u+wVt+7nxd1P0wek0Q8imVTtLU4dwgWmeEa1ldvor9QRnr25LatfoapwdBzLOYwZnDZkMKyp923tVULE8iHJcVS6Je6o/GhPfZ3xRlADZyWjzvxFXwyF41bmf1oGp+xLIr3VYXElKIH9QFofL1F1imqZh5IAM9CmQmfgynJ94E/rvSueeAMmOTPO8oc/Rkcqd4PoD6dvDxxuflbis+lLg2avtKtX1USm+6W6FHImRyrRLlk8ZyvPyHj8YSTGraWj3Uz3smpREmgwJstfWffFaYmsFMb+2Pix5aL0E4nMP/w2iojMMU2MhGBVtEYRaKqCLs8UBT0GibZqmXvaYifYUL6yG6uiYfCveCb+QKk1QugPqDTn8Mbg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,422 +138,94 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Hui Zhu <zhuhui@kylinos.cn>
+Hi Ben, Roman,
 
-Test low_request arbitration on a three-level tree.  A policy on the
-grandchild requests its usage each pass against the middle cgroup's
-memory.low budget, with reclaim triggered from the top.
+Would a policy example that prefers restartable batch jobs be useful
+alongside the reactive OOM policy in v5 [1]?
 
-The same 8M request stays 0 with no budget, is capped to 2M (reclaim
-still enters the victim) with a 2M budget, and is granted in full
-(reclaim skips the victim) with a 16M budget.  Verify via the next
-pass's ctx threshold and the victim's memory.events low counter, and
-check the ctx's victim id, reclaim target and usage.
+Consider three leaves under a shared memory.max limit. A runs a
+latency-sensitive service, B an ordinary job and C a batch job we
+can restart cheaply. With A marked AVOID, B and C still compete on
+reclaim activity and usage. Marking B AVOID too puts it on a par
+with A. I'd like to express that C should go first while keeping B
+ahead of A if more memory is needed.
 
-Anonymous memory only; without swap each trigger returns EAGAIN but
-every scan still consults the hook.  Filter snapshots by cgroup id and
-reclaim target to exclude the dispatcher and global reclaim.
+I tried one extra comparison in the BPF policy from 09/13. A
+workload manager records the cgroup ID of the OOM domain in a map
+keyed by the batch leaf's cgroup ID. For a memcg OOM, the policy
+compares that value with the ID of oc->memcg. A match gives the
+leaf priority for eviction only if its effective preference is NONE.
 
-Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
----
- .../bpf/prog_tests/memcg_ops_protection.c     | 297 ++++++++++++++++++
- .../bpf/progs/memcg_ops_protection.c          |  82 +++++
- 2 files changed, 379 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/memcg_ops_protection.c
- create mode 100644 tools/testing/selftests/bpf/progs/memcg_ops_protection.c
+    listed NONE, then other NONE, then AVOID
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/memcg_ops_protection.c b/tools/testing/selftests/bpf/prog_tests/memcg_ops_protection.c
-new file mode 100644
-index 000000000000..b60c573fc480
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/memcg_ops_protection.c
-@@ -0,0 +1,297 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Drive the memcg_ops_protection sample: check that the kernel consults
-+ * low_request during reclaim, that the ctx describes the check faithfully,
-+ * and - the point of the test - that what the policy asks for is arbitrated
-+ * like a declared memory.low rather than granted outright.
-+ *
-+ * Layout, under the test workdir:
-+ *
-+ *   memcg_ops_prot                P   reclaim runs from P/memory.reclaim
-+ *   memcg_ops_prot/budget         M   memory.low is the budget C is capped to
-+ *   memcg_ops_prot/budget/victim  C   holds the memory, carries the ops
-+ *   memcg_ops_prot_ctl            -   where the test process normally sits
-+ *
-+ * The victim asks for its current usage (8M) on every pass.  The runner
-+ * varies M's memory.low - the budget the request is arbitrated against -
-+ * and reads the outcome back two ways: @threshold in the ctx of the next
-+ * pass carries the effective value the last pass computed, and C's
-+ * memory.events "low" counts the passes that skipped C as protected.
-+ *
-+ *   budget   request   elow(C)         C's memory.events low
-+ *   0        off       0               unchanged (nothing asked, nothing got)
-+ *   2M       on        2M, capped      unchanged (asked 8M, parent affords 2M)
-+ *   16M      on        usage, granted  increased (parent affords all of it)
-+ *
-+ * The middle row is the ceiling: the request can move protection around
-+ * inside the parent's budget but cannot lift the subtree above it.  Break
-+ * the cap in effective_protection() and that row turns red - elow(C)
-+ * becomes usage, reclaim skips C, and the event counter moves.
-+ *
-+ * The test process joins C itself and faults in 8M of anonymous memory.
-+ * Nothing is actually reclaimed - without swap there is nothing to take -
-+ * so each trigger walks the subtree repeatedly and returns EAGAIN, and
-+ * every walk consulted the hook and recomputed the effective value.  No
-+ * file is involved on purpose: a VM's working directory is often a shared
-+ * mount where temporary files are unsupported or unevictable.  On the way
-+ * out the process rejoins the ctl cgroup, so the framework's cleanup can
-+ * rmdir C, M and P.
-+ */
-+
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <unistd.h>
-+
-+#include <bpf/bpf.h>
-+#include <bpf/libbpf.h>
-+
-+#include <test_progs.h>
-+#include "cgroup_helpers.h"
-+#include "memcg_ops_protection.skel.h"
-+
-+#define CTL_PATH	"/memcg_ops_prot_ctl"
-+#define PARENT_PATH	"/memcg_ops_prot"
-+#define BUDGET_PATH	PARENT_PATH "/budget"
-+#define VICTIM_PATH	BUDGET_PATH "/victim"
-+
-+#define FILL_SZ		(8UL << 20)
-+#define RECLAIM_SZ	"1M"
-+/* Below FILL_SZ, so the request overclaims and the cap has to bite. */
-+#define BUDGET_CAPPED	(2UL << 20)
-+/* Above FILL_SZ, so the parent affords the request in full. */
-+#define BUDGET_GRANTED	(16UL << 20)
-+
-+static int set_budget(unsigned long sz)
-+{
-+	char buf[32];
-+
-+	snprintf(buf, sizeof(buf), "%lu", sz);
-+	return write_cgroup_file(BUDGET_PATH, "memory.low", buf);
-+}
-+
-+/* .bss is frozen once the skeleton is loaded, so the phase switch that the
-+ * policy reads lives in a map rather than in a global.
-+ */
-+static int set_request(struct memcg_ops_protection *skel, int on)
-+{
-+	__u32 key = 0, val = !!on;
-+
-+	return bpf_map_update_elem(bpf_map__fd(skel->maps.cfg), &key, &val, 0);
-+}
-+
-+static long events_low(const char *path)
-+{
-+	char buf[512];
-+	char *p;
-+
-+	if (read_cgroup_file(path, "memory.events", buf, sizeof(buf)))
-+		return -1;
-+	/* "low" is the first key in memory.events. */
-+	p = strstr(buf, "low ");
-+	if (!p)
-+		return -1;
-+	return strtol(p + 4, NULL, 10);
-+}
-+
-+/* One triggered reclaim walk.  EAGAIN is as good a scan as success. */
-+static int trigger_reclaim(int pfd)
-+{
-+	ssize_t n;
-+	int rfd, err;
-+
-+	rfd = openat(pfd, "memory.reclaim", O_RDWR);
-+	if (rfd < 0) {
-+		log_err("open memory.reclaim");
-+		return -1;
-+	}
-+	n = write(rfd, RECLAIM_SZ, sizeof(RECLAIM_SZ) - 1);
-+	err = n < 0 ? -errno : 0;
-+	close(rfd);
-+	if (err && err != -EAGAIN) {
-+		log_err("write memory.reclaim");
-+		return -1;
-+	}
-+	return 0;
-+}
-+
-+void test_memcg_ops_protection(void)
-+{
-+	struct memcg_ops_protection *skel = NULL;
-+	struct bpf_link *ops_link = NULL;
-+	int ctlfd = -1, pfd = -1, bfd = -1, cfd = -1;
-+	__u64 seq_before, threshold, usage;
-+	long budget_pages, low_before, low_after;
-+	void *mem = MAP_FAILED;
-+
-+	/* Sets the environment up and parks this process outside of P. */
-+	ctlfd = test__join_cgroup(CTL_PATH);
-+	if (!ASSERT_GE(ctlfd, 0, "join_cgroup"))
-+		return;
-+
-+	pfd = create_and_get_cgroup(PARENT_PATH);
-+	if (!ASSERT_GE(pfd, 0, "create_parent"))
-+		goto done;
-+
-+	bfd = create_and_get_cgroup(BUDGET_PATH);
-+	if (!ASSERT_GE(bfd, 0, "create_budget"))
-+		goto done;
-+
-+	cfd = create_and_get_cgroup(VICTIM_PATH);
-+	if (!ASSERT_GE(cfd, 0, "create_victim"))
-+		goto done;
-+
-+	/*
-+	 * The memory.* files of M and C need the memory controller in the
-+	 * subtree_control of P and of M.  A failure here is the usual "v1
-+	 * still owns memory", which is a skip rather than a fail.
-+	 */
-+	if (enable_controllers(PARENT_PATH, "memory") ||
-+	    enable_controllers(BUDGET_PATH, "memory")) {
-+		fprintf(stderr, "no memory controller under %s\n", PARENT_PATH);
-+		test__skip();
-+		goto done;
-+	}
-+
-+	skel = memcg_ops_protection__open();
-+	if (!ASSERT_OK_PTR(skel, "open"))
-+		goto done;
-+
-+	skel->bss->target_cgroup_id = get_cgroup_id(VICTIM_PATH);
-+	skel->bss->parent_cgroup_id = get_cgroup_id(PARENT_PATH);
-+	if (!ASSERT_NEQ(skel->bss->target_cgroup_id, 0ULL, "victim_id"))
-+		goto done;
-+	if (!ASSERT_NEQ(skel->bss->parent_cgroup_id, 0ULL, "parent_id"))
-+		goto done;
-+
-+	if (!ASSERT_OK(memcg_ops_protection__load(skel), "load"))
-+		goto done;
-+
-+	ops_link = bpf_map__attach_cgroup_opts(skel->maps.prot_ops, cfd, NULL);
-+	if (!ASSERT_OK_PTR(ops_link, "attach_ops"))
-+		goto done;
-+
-+	/* From here on the test process lives in C; leave via done. */
-+	if (!ASSERT_OK(join_cgroup(VICTIM_PATH), "join_victim"))
-+		goto done;
-+
-+	mem = mmap(NULL, FILL_SZ, PROT_READ | PROT_WRITE,
-+		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	if (!ASSERT_TRUE(mem != MAP_FAILED, "mmap"))
-+		goto done;
-+	memset(mem, 0xa5, FILL_SZ);
-+
-+	budget_pages = BUDGET_CAPPED / sysconf(_SC_PAGESIZE);
-+
-+	/*
-+	 * Phase 0 - nothing declared, nothing requested.  The hook still
-+	 * runs: reclaim asks every cgroup it visits, protected or not.
-+	 */
-+	if (!ASSERT_OK(set_budget(0), "budget_zero"))
-+		goto done;
-+	if (!ASSERT_OK(set_request(skel, 0), "request_off"))
-+		goto done;
-+	seq_before = skel->bss->record_seq;
-+	low_before = events_low(VICTIM_PATH);
-+	if (!ASSERT_GE(low_before, 0, "events_phase0"))
-+		goto done;
-+	if (!ASSERT_OK(trigger_reclaim(pfd), "trigger_phase0"))
-+		goto done;
-+
-+	if (!ASSERT_GT(skel->bss->record_seq, seq_before, "passes_phase0"))
-+		goto done;
-+	if (!ASSERT_EQ(skel->bss->saw_from_parent, 1, "target_phase0"))
-+		goto done;
-+	/* No claim anywhere below P, so C ends up with no protection. */
-+	if (!ASSERT_EQ(skel->bss->seen_threshold, 0ULL, "idle_threshold"))
-+		goto done;
-+	low_after = events_low(VICTIM_PATH);
-+	if (!ASSERT_EQ(low_after, low_before, "idle_events"))
-+		goto done;
-+
-+	/*
-+	 * Phase 1 - the ceiling.  C asks for its full usage but M only
-+	 * affords BUDGET_CAPPED, so the arbitration has to cut the request
-+	 * down: elow(C) lands at the budget, below usage, and reclaim does
-+	 * not treat C as protected.
-+	 */
-+	if (!ASSERT_OK(set_budget(BUDGET_CAPPED), "budget_capped"))
-+		goto done;
-+	if (!ASSERT_OK(set_request(skel, 1), "request_on"))
-+		goto done;
-+	seq_before = skel->bss->record_seq;
-+	low_before = events_low(VICTIM_PATH);
-+	if (!ASSERT_GE(low_before, 0, "events_phase1"))
-+		goto done;
-+	if (!ASSERT_OK(trigger_reclaim(pfd), "trigger_phase1"))
-+		goto done;
-+
-+	if (!ASSERT_GT(skel->bss->record_seq, seq_before, "passes_phase1"))
-+		goto done;
-+	threshold = skel->bss->seen_threshold;
-+	usage = skel->bss->seen_usage;
-+	if (!ASSERT_GT(usage, 0ULL, "capped_usage"))
-+		goto done;
-+	/*
-+	 * The request was honoured - it is what lifts elow off zero - and
-+	 * capped - it never exceeds what M affords.  Exact equality with
-+	 * the budget is the normal outcome; the cap is the invariant.
-+	 */
-+	if (!ASSERT_GT(threshold, 0ULL, "capped_threshold_nonzero"))
-+		goto done;
-+	if (!ASSERT_LE(threshold, (__u64)budget_pages, "capped_threshold"))
-+		goto done;
-+	if (!ASSERT_LT(threshold, usage, "capped_below_usage"))
-+		goto done;
-+	low_after = events_low(VICTIM_PATH);
-+	if (!ASSERT_EQ(low_after, low_before, "capped_events"))
-+		goto done;
-+
-+	/*
-+	 * Phase 2 - the same request, but now M affords all of it: elow(C)
-+	 * reaches usage, reclaim skips C as protected, and the skip shows
-+	 * up in C's memory.events.  Together with phase 1 this pins the
-+	 * request to the arbitration: same ask, different budget,
-+	 * different outcome.
-+	 */
-+	if (!ASSERT_OK(set_budget(BUDGET_GRANTED), "budget_granted"))
-+		goto done;
-+	seq_before = skel->bss->record_seq;
-+	low_before = events_low(VICTIM_PATH);
-+	if (!ASSERT_GE(low_before, 0, "events_phase2"))
-+		goto done;
-+	if (!ASSERT_OK(trigger_reclaim(pfd), "trigger_phase2"))
-+		goto done;
-+
-+	if (!ASSERT_GT(skel->bss->record_seq, seq_before, "passes_phase2"))
-+		goto done;
-+	threshold = skel->bss->seen_threshold;
-+	usage = skel->bss->seen_usage;
-+	/* The budget covers the ask, so the request is granted in full. */
-+	if (!ASSERT_EQ(threshold, usage, "granted_threshold"))
-+		goto done;
-+	if (!ASSERT_GT(usage, 0ULL, "granted_usage"))
-+		goto done;
-+	low_after = events_low(VICTIM_PATH);
-+	ASSERT_GT(low_after, low_before, "granted_events");
-+
-+done:
-+	/* Detach before anything else: no policy may run during teardown. */
-+	bpf_link__destroy(ops_link);
-+	memcg_ops_protection__destroy(skel);
-+	if (mem != MAP_FAILED)
-+		munmap(mem, FILL_SZ);
-+	/* A no-op when the process never made it into the victim. */
-+	join_cgroup(CTL_PATH);
-+	if (cfd >= 0)
-+		close(cfd);
-+	if (bfd >= 0)
-+		close(bfd);
-+	if (pfd >= 0)
-+		close(pfd);
-+	if (ctlfd >= 0)
-+		close(ctlfd);
-+}
-diff --git a/tools/testing/selftests/bpf/progs/memcg_ops_protection.c b/tools/testing/selftests/bpf/progs/memcg_ops_protection.c
-new file mode 100644
-index 000000000000..47318a82d012
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/memcg_ops_protection.c
-@@ -0,0 +1,82 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * The low_request policy for the memcg_ops_protection runner: count the
-+ * consultations about the victim cgroup, snapshot what the ctx carries,
-+ * and ask that the victim's current usage be protected.
-+ *
-+ * What the kernel does with that request is the point of the test: it is
-+ * arbitrated exactly like a declared memory.low, so the budget cgroup
-+ * above the victim decides whether the request is granted in full, cut
-+ * down, or - with nothing requested - ignored.  The runner varies the
-+ * budget and reads the effective value back from @pctx->threshold, which
-+ * carries the elow the previous reclaim pass computed.
-+ *
-+ * The snapshots are victim-scoped and, on top of that, filtered to the
-+ * reclaim the runner triggered: a request attached anywhere makes the
-+ * dispatcher run for every memcg, and global reclaim recalculates
-+ * protection with a NULL target, which would otherwise overwrite what
-+ * the triggered passes recorded.
-+ */
-+
-+#include "vmlinux.h"
-+#include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
-+
-+char _license[] SEC("license") = "GPL";
-+
-+/* Set by the runner between open and load. */
-+__u64 target_cgroup_id;
-+__u64 parent_cgroup_id;
-+
-+/*
-+ * Toggled by the runner between phases, before each trigger.  A map rather
-+ * than a global: .bss is frozen once the skeleton is loaded, so the runner
-+ * can only read it from here on.
-+ */
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARRAY);
-+	__uint(max_entries, 1);
-+	__type(key, __u32);
-+	__type(value, __u32);
-+} cfg SEC(".maps");
-+
-+/* How often the kernel consulted us about the victim. */
-+__u64 low_calls;
-+
-+/* Passes that recorded a snapshot; the runner brackets each trigger. */
-+__u64 record_seq;
-+
-+/* Last snapshot from a runner-triggered pass. */
-+__u64 seen_threshold;
-+__u64 seen_usage;
-+int saw_from_parent;
-+
-+/* BPF_PROG() uses "ctx" for the raw argument array, hence "pctx" here. */
-+SEC("struct_ops")
-+__u32 BPF_PROG(prot_low_request, const struct bpf_memcg_prot_ctx *pctx)
-+{
-+	__u32 key = 0, *enabled;
-+
-+	if (pctx->cgroup_id != target_cgroup_id)
-+		return BPF_MEMCG_PROT_NO_REQUEST;
-+
-+	__sync_fetch_and_add(&low_calls, 1);
-+
-+	if (pctx->target_cgroup_id == parent_cgroup_id) {
-+		saw_from_parent = 1;
-+		seen_threshold = pctx->threshold;
-+		seen_usage = pctx->usage;
-+		__sync_fetch_and_add(&record_seq, 1);
-+	}
-+
-+	enabled = bpf_map_lookup_elem(&cfg, &key);
-+	if (!enabled || !*enabled)
-+		return BPF_MEMCG_PROT_NO_REQUEST;
-+
-+	return BPF_MEMCG_PROT_REQUEST_USAGE;
-+}
-+
-+SEC(".struct_ops.link")
-+struct bpf_memcg_ops prot_ops = {
-+	.low_request = (void *)prot_low_request,
-+};
--- 
-2.43.0
+I kept the OMIT and task eligibility checks and the pgscan delta
+and usage comparison within each tier. The list only affects
+ranking. It leaves group kills and native fallback unchanged.
 
+The interesting part was what happened on retry. With C listed,
+the policy picked C first in both workloads below. On the posted
+v5 kernel, B still died every time.
+
+I used three anonymous memory workers on an 8-vCPU arm64 guest,
+one process per leaf, separate mms, oom_score_adj 0, no swap and
+memory.oom.group off throughout. I attached the policy to the
+parent, limited to 64 MiB, and marked A AVOID. Two workers faulted
+in their memory and slept. The third faulted in 1 MiB chunks.
+
+Each row is 30 runs. Letters give the order of victims, so CB
+means C was killed and then B. I checked the kernel log, wait
+status, memory.events.local and whether the allocating worker
+finished faulting in its entire request.
+
+    A holds 8 MiB, C holds 16 MiB, B requests 48 MiB
+
+                         victims           B finished
+    v5                   B x30                 0/30
+    v5 + list C          CB x30                0/30
+    WITH_DEAD            B x30                 0/30
+    WITH_DEAD + list C   C x25, CB x5         25/30
+
+    B holds 16 MiB, C holds 12 MiB, A requests 44 MiB
+
+                         victims           A finished   B survived
+    v5                   BC x3, BCA x27        3/30         0/30
+    v5 + list C          CB x17, CBA x13      17/30         0/30
+    WITH_DEAD            B x27, BC x3         30/30         0/30
+    WITH_DEAD + list C   C x24, CB x6         30/30        24/30
+
+WITH_DEAD is a separate local change following ff056011e9f7
+("mm: memcontrol: don't lose track of exiting OOM victims"). I
+allowed CSS_TASK_ITER_PROCS | CSS_TASK_ITER_WITH_DEAD in the BPF
+iterator and used it only in mem_cgroup_has_oom_target(). The
+candidate walks still use CSS_TASK_ITER_PROCS.
+
+In a separate two-worker test I saw PROCS skip an exiting victim
+with signal->live at zero, MMF_OOM_SKIP clear and 9,981 pages of
+RSS. Keeping it visible lets the policy back off. This still leaves
+a window where MMF_OOM_SKIP is set and RSS is zero but the parent
+is at its limit. I saw that too in a separate instrumented run.
+
+In the first workload, removing C's entry before B started or
+giving it the wrong domain ID restored the original choice of B.
+When B hit its own 24 MiB limit, both siblings survived. Raising
+B's request to 72 MiB under the shared limit still led to C then B
+with the list and WITH_DEAD. Each control behaved that way in all
+30 runs.
+
+Ben, could we use the same job metadata as the watermark policy
+you outlined [2], with separate opt-ins for reactive ranking and
+proactive termination? A real charge failure still needs to make
+progress if C has gone away. For a proactive request naming a
+specific task, I'd drop the request if it has exited or moved out
+of the selected leaf.
+
+Would you be open to the iterator change separately? For the
+ranking experiment I'd start with a selftest policy and leave the
+built-in defaults and cgroup ABI alone.
+
+[1] https://lore.kernel.org/bpf/20261209183232.2129429-1-bgardon@google.com/
+[2] https://lore.kernel.org/bpf/CANgfPd-DjaKf+RQ76GNi6WfiuY=2n_DryM=ohXXPyPQuW9by4A@mail.gmail.com/
+
+Thanks,
+Lian Wang
 
