@@ -1,93 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 509C3606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:34:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C3174606A32D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:34:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hW2snuN9
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VUYONPpz
 Received: by kanga.kvack.org (Postfix)
-	id DF2876B0612; Thu, 17 Dec 2026 18:32:48 -0500 (EST)
+	id C8C346B0615; Thu, 17 Dec 2026 18:32:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D9C756B0615; Thu, 17 Dec 2026 18:32:48 -0500 (EST)
+	id C3D506B0616; Thu, 17 Dec 2026 18:32:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C64156B0616; Thu, 17 Dec 2026 18:32:48 -0500 (EST)
+	id ADDF36B0618; Thu, 17 Dec 2026 18:32:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 832E46B0612
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:32:48 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id E6CF21C3CBB
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:32:47 +0000 (UTC)
-X-FDA: 85555077174.13.7E432CD
-Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 2CC3A4000E
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:32:46 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=hW2snuN9;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id A53F26B0615
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:32:51 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id F023AA805F
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:32:50 +0000 (UTC)
+X-FDA: 85555077300.17.7B35B6C
+Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 223FD140012
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:32:48 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=VUYONPpz;
 	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf04.hostedemail.com: domain of 3HHEkawcKCO8SXRiUfeXffXcV.TfdcZelo-ddbmRTb.fiX@flex--bgardon.bounces.google.com designates 209.85.161.70 as permitted sender) smtp.mailfrom=3HHEkawcKCO8SXRiUfeXffXcV.TfdcZelo-ddbmRTb.fiX@flex--bgardon.bounces.google.com
+	spf=pass (imf26.hostedemail.com: domain of 3H3EkawcKCPIVaUlXihaiiafY.Wigfchor-ggepUWe.ila@flex--bgardon.bounces.google.com designates 209.85.160.72 as permitted sender) smtp.mailfrom=3H3EkawcKCPIVaUlXihaiiafY.Wigfchor-ggepUWe.ila@flex--bgardon.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797550366;
-	b=W68gWIsm0zFcZhj21iBWxwg9iPIKHXeHYMOeEOImn8bO59En5lGRkvpJX3gKrmTYTm2R/k
-	ThpGDNKHLdvh+8CYSpl12BWawxvFh1fXoGM3nuUSXWW5+oBLw0UBaLklBCRaEHwGPkb4LC
-	3Sl5f4BswMPWjlORBAXQtHLOc6PS40E=
+	t=1797550369;
+	b=Ms9RvhIpc+4CMAwSqLAIiAEmShKa8oEeIs1Z1XJTHZS8khezRJKqHzQtsC2JoP3QIS5Vo1
+	zLYxNXi1ODXkzjrX7hcJ3AOTNVszyF1WQ56/gA6cS6blrldYEae4WPD2ioFapnU//FOfWO
+	6YEzWWBhsDdbK181BUwMi6nc0FhmdLI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797550366;
+	s=arc-20220608; t=1797550369;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=GZAgrKfBypvLCDpg82l4rodAJn+icUSZJxLcQETwA3A=;
-	b=3idio4ZGD+3l71M1Hhrtywg4Ypc2qvZ88P+14B6Hd+uXyIcA4NfC2PrFGzgQzzZDPMMEvU
-	mGyLrgsmUmUeIyiPVA67j2OuLiI+D5ZAaosBWCcEvGGVbZDp/mkgeLDFLZWhd409DfqIi+
-	Qva+oOQBdVohLqPbuZroB+1obVkiP+M=
+	bh=96035wOQbRKZpuDWlrKKoGFv3N2nRKGi7DdzY0Vg8x4=;
+	b=aK5ISxJ2y/96JpqaLhsBOWjErRkYvAwM78gqGk9r0hal+1rcbMyBC/EJ5NsXVkiY1bEeA/
+	Z4GxnJv1/lgoLxPb79GDEWGk9AVnz1uW0s9Og/ppNcedsO8goRRv4zg01B4LVxkZ8S8V4s
+	y8+QTuvdJeL88Xk7E2YhCaDoTuVM2ms=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=hW2snuN9;
+	imf26.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=VUYONPpz;
 	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf04.hostedemail.com: domain of 3HHEkawcKCO8SXRiUfeXffXcV.TfdcZelo-ddbmRTb.fiX@flex--bgardon.bounces.google.com designates 209.85.161.70 as permitted sender) smtp.mailfrom=3HHEkawcKCO8SXRiUfeXffXcV.TfdcZelo-ddbmRTb.fiX@flex--bgardon.bounces.google.com
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-721c2283991so1137091eaf.0
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:32:45 -0800 (PST)
+	spf=pass (imf26.hostedemail.com: domain of 3H3EkawcKCPIVaUlXihaiiafY.Wigfchor-ggepUWe.ila@flex--bgardon.bounces.google.com designates 209.85.160.72 as permitted sender) smtp.mailfrom=3H3EkawcKCPIVaUlXihaiiafY.Wigfchor-ggepUWe.ila@flex--bgardon.bounces.google.com
+Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-47b7f5b898aso880934fac.3
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:32:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797550365; x=1798155165; darn=kvack.org;
+        d=google.com; s=20260707; t=1797550368; x=1798155168; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GZAgrKfBypvLCDpg82l4rodAJn+icUSZJxLcQETwA3A=;
-        b=hW2snuN9xfc06+O5BMUvvvROvybhRAaQ1Y0Z7ieSPSnxP71xgXyuAO32uZts6pwkok
-         j/0d0FobIuli5drjmWGIJRAA27UPzOS0aRGo9BlvpkgUB1sVqKQX64vnGlwbrrJ4kF1h
-         Gc7wIhztM/OUob1NW16DkWQ+1PLxTc8HMXqLHOeQfSndDi55xM2SSV1/A1fQVvPBnnLw
-         CeuHtqLvtJ193NWju2noZl7zNnRD0+2n25a56iO/hrvt7in9OpY56UQW+dCJ62SqMXvS
-         onAwmF6KA0L/249s1hV0ZnbnkuLjuiHcyX2YLXxZ+snpBkFp+j1m1epeM25VGw/l+1vD
-         hpxA==
+        bh=96035wOQbRKZpuDWlrKKoGFv3N2nRKGi7DdzY0Vg8x4=;
+        b=VUYONPpzRhUoEARK77yzs6KneHVWHyZSzvQJGeeZflQvf9lYrg6but+RnHUbAy7TeS
+         JJN+mHJqh/fGBI0XewF216jBYY08W9JFVtOYE4i/TF6CXoR/76xjiXe2G6ZgNb/xv4ve
+         JVtJBo4oBEU1GWgxr4J+0uBUdD6grZ5v4Qk+Bj34xFgyESTO7GErJDMqryedHI3vdj6Y
+         kkJQgQJpOVXev883gugnXALCmhTzxh2kRb4Iik4m6WHlFwVm1cBLFqCmRJ4pIgLrsiy/
+         lDaEy4S/nwwnmA4Fc/iDbhhimQ04DNLqB/UV2Qi5eQoKwxS+7J5qNiHacaAmCo+giJnx
+         Mgqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797550365; x=1798155165;
+        d=1e100.net; s=20260707; t=1797550368; x=1798155168;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GZAgrKfBypvLCDpg82l4rodAJn+icUSZJxLcQETwA3A=;
-        b=dKZ6+hWRQM9avcD84PW0VqL2aADSRXV5faxqlKL/Wj4qeg4FH0JDkRYeD4rX8eJ6bk
-         SfjE+wT/N4Hhe92myNa+ZKsDN73XqQoi5k3hHhPQsYP/b4tx5+u2n76ezVjLtta3fJF5
-         mzHblB7R+dZau627u8GOYoPXFV/Wn4rnP5qV3m4l6r9HB4oz61rVlaS/TFLpu+b/iuu3
-         EniShELP+IL7cLegLqaPsqgMfanOLzA3BYloIhxsZanMeFruJ8NErcS8pB+f+3HgFXhP
-         DvBF3jl2pcFCWWCSKeA8DvauNZFg3IFUcq1uoeHAo/Wg6HNDGx3QmE6bIE1C854W/Fdh
-         xqvw==
-X-Forwarded-Encrypted: i=1; AL+hErFnQSN9ktcd6D8MmYJ/a7ZA8fy2ae/F6MgZD4JIEB69YPQ+7v/bn/Sktg3rqx7CbVtRLRVG5SL+Vg==@kvack.org
-X-Gm-Message-State: AB4q+uFfsYQGQ8sAU7SZA1AaAFaU2qILYlPUjJkAR2jDl4dn6HANyQ3N
-	jEgx1BzD5JH2iFA+E2joUEGQfso1Y2+iMMvOAuhiMhxg2BZJqz8sj3R7g+CH2eI1/f5FCu3jD/W
-	zPkd6bCHhfQ==
-X-Received: from iocou11-n2.prod.google.com ([2002:a05:6602:c30b:20b0:9ea:5700:bc42])
- (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:612:b0:71c:2189:a83
- with SMTP id 006d021491bc7-725d7e5800cmr2558452eaf.31.1797550364882; Thu, 17
- Dec 2026 15:32:44 -0800 (PST)
-Date: Thu, 17 Dec 2026 15:31:48 -0800
+        bh=96035wOQbRKZpuDWlrKKoGFv3N2nRKGi7DdzY0Vg8x4=;
+        b=Lc44TPy7gQND9SkjDICYTKmR8JHXQBcU7I2qavyqAL8zPrLPqcRYh6e9qUnoBztAWF
+         Dc1md4yjRaWVyEP0cqov4eVViX2k3A1mWMwfVWff+nxCxNwEt/3Jm62yvMPGq0/CWUy+
+         EQ+VyhTi0HrLPCf0Sw2TBuahY6XwKmEVXfOFiwxgPDGGZYSxK8FNLFLbxvjFzr2sOKN0
+         Y/JSZe/Owp2x6DQgK1a8E4JghFCgAYpbDuM3tqgTRkW6UIoiakcqFouJasXZxdsxs38V
+         6/CJeZosC+KgPmnxk+ZsRMuqwiqQ6yOJYEFT6Fhmq7nZHo+F5xj34UXVrmkeGgA/04/A
+         AM4A==
+X-Forwarded-Encrypted: i=1; AL+hErHguzWYTIGXFxC6fB9xaSWT9z53XD5BoCICcKkAjhdXotF9pERrSZbS+5E+J72C0a7t8tuF2aSoaQ==@kvack.org
+X-Gm-Message-State: AB4q+uEvNob4GQUOeP6w+ZaG/I7yruUi/QEv1RZq3drGghxQ9+MxfnNy
+	woRDc4NLGabD7QwxbeWniVPVrqnqku4DH4qMFqnTpp3no5Nd3c0FgcvhrJ0YGxazIVxqYLmG58e
+	M4+Xa9g8CnQ==
+X-Received: from oabqo10.prod.google.com ([2002:a05:6870:ff4a:b0:494:a76c:527a])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6870:ab8e:b0:507:297c:87b6
+ with SMTP id 586e51a60fabf-50c8ff79b4cmr2832102fac.47.1797550367615; Thu, 17
+ Dec 2026 15:32:47 -0800 (PST)
+Date: Thu, 17 Dec 2026 15:31:50 -0800
 In-Reply-To: <cover.1797549893.git.bgardon@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <cover.1797549893.git.bgardon@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <4787219a9d77118d9d1d612efd9a1bd59e36bd22.1797549893.git.bgardon@google.com>
-Subject: [PATCH bpf-next v6 19/36] bpf, preload: add generic bpffs map-preload
- registration API
+Message-ID: <263fd05aa80fb435eb4ac29fc72303ab272d3b07.1797549893.git.bgardon@google.com>
+Subject: [PATCH bpf-next v6 21/36] bpf, preload, oomd: add free memory
+ threshold policy
 From: Ben Gardon <bgardon@google.com>
 To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
@@ -108,19 +108,19 @@ Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>,
 	linux-mm@kvack.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	Ben Gardon <bgardon@google.com>
 Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam11
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: gxrb8paas6nnj8w1hycfiqyxehd1wc6k
+X-Rspamd-Queue-Id: 223FD140012
+X-Stat-Signature: m6rk3hc483bzmqh36wshku3iznza8hqt
 X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 2CC3A4000E
-X-HE-Tag: 1797550366-814234
-X-HE-Meta: U2FsdGVkX19fLpJ7YXUUsbonpFQVOFoIH+nUWNZwH2BJs+uYEUnUw+EDV2dafc9gOsnwVz4QxvsoNfwOJTszGRtcCctaQyJ6cpVt4ePForRvEYlGLU+3Ks8CEpyjHyj770GqWVhAaQv40DMjNhxXD0Rp/tLvjhWNCPMoAtGerNjWauZNKIFrKaOl12NkymVxUTPO7oQyFktpNexoUbb2mnG2hqYQddI68kAvTOaz9i0jCdfNj9rmJMbgrA02Wr1lu9hACtUUMwf7pPlmUZWFUZPg7IyrzJn2lkUUgvHcjUBTlb8+QXershC0R2qPqw85av3WHBdEsKKNvjkh/KqQ1Ife/GBq814HD32uGm52h3SZbeNWQ4nzTSvLTALP89K563lEYUTliUg3mGW53fBIYVdkRFb+GDttiT0aU1y4zVZkltHMvO7egWOTfSGuUSzS2Vy9e9QKyBX/sYKf4eqJHWpunQN+cm9cBLbl1yhimiBQiNXhZaqdxWWxp7C5uJTL46czJlJZ28j/k9W4xJdzWv34FvDYSExH/XJu1ZbN1R2tZ8UPI4S6ovE6M2Lg+ZIv4jPxbCYBnWiJIHV/JNpedhcAdnYj4cr+RnxkQk6HHkKrdmuxr8AucQV1p3tlGL0cS/3dKAJX3x9novhOpwOsRkyq2xiQWOn+tKayCEVjjsj33PZojsOFbSgF1qKC89ScOFB+rS+3tgyPXXWJ3BRPndJ8EN/0pb66mly6+RELynuHw/rV5KH3UwHQ6E6CrNnDtTeRFQBPK3la9QsVsl8sUVC//ve/fJq28XvGRQKk7SoUgW2BqpjdhRuKrE/dA4rDMkmd6O98hXrA/ecNKxw3clg/F7iGZkIyRvHDOe+zcAh0JN8fOuszU48+j6r8RZ4XrSU87j0AFqv+eD5aMd1v10Sg/QFg5BxLBQGlXAGjbfw1xTb/jqHL0PO/fuUOkGS1tDTWUo9zNt0XMNvuVTi
- FPiaCe4L
- C28SYgSePUBDNKeHlKQ6JHVoOYwe0BFxtWsRthVLMyum2MnITUFqv1eE7tYgfP3ha0WcFyi/IbgRIx1m6F25iTL+5y+XwWaNjIMu0BA3U1SOdhOxXiAoDKSJQWgi6gJeuhnbR4/HRhHWPw2gd3sL7PdxXu+oSwyHZKrVLwUVUQI2ZPnaa2UDsxZHkqcn95fXVuMUZBtA6ZaQZKJtR1C/tKU0l3VfqSv/SoMN+ckgv9fpjABWRBQK4Pebi2EOsnKKEKEpIa2wEySw9p0FLqx8s/WPJ6mtn0PGyomKatXN0Y9E3VHAq5XvlVxyyj57/973vGL5OCOgzqHvKdcJ8xY5VBAxr7dq6CL9C1zRYPgOEaolHhpkHUPqb+CKXP9qDtCFRAe0DB4KdTVSBDTtB20vt7I5WmHdC7kARpUTZMOHiZ/nqFxkkNDquZHB4Xj5zhwe9mThTMigBMNLsxA+ULoK00yjBGse/h9mIOE1ZN4QO3IN27QKVRUHdCHkb/NYxN28qGheUFXe9jX57sX9GAnNR6EVy46XwaI+XJVCIo5Oy6OCt7CM6BlN7oA7yVqn5hXPp6nkWb+I3kvWSSMe7Cy+0F/Zjmkwtidg/K3DFBFAaxpY4WPrSobwRoD5frwR1ufD4Gj8l+a8rkY6BxsfvS3dw2Dw/LbDBuBxNewxZ8B8LAguj0LSyMAUD2KX8PE04fjyZTBKNTGvAWcmr4fl757KneUxrgdwmm59WU3MJYzYKJpBK84QAOi90UJVhpDLe4WqlyjRNu1zjsCxOh8+H+0r9KfePRkdYTzHk5Y+5t29y83DqqXRUtPyc/9qLYKyK320gnyyt01j5B6nrRgLIvOk4YqEko4uhwLkJ4Pva
+X-HE-Tag: 1797550368-113634
+X-HE-Meta: U2FsdGVkX1/f5czGEXL23l1Jo3AZa/xENMb63FJkQOG7rnb7SBdOSHnxgyH3KhWEjMVbJVCpoz/JAzB8jgKrlU0GKQ54VnIOQ2gGXsaeygkyF8TWCibqgWSgcSSkT+7Zkial04sI/BqV7/5d5vmyCYMAdJwI0B43cUlq2rDC2uB4PcW/QfUP1M85iuQWxlg9ASapT2/lEVz4hyxWqguK5CukVDNCc2JfDM722RLE3byXDJQuLiEYFjub/SvZ+zqQPie8YqGjjmL23MKYSDw/mePbG5H/E+bM1IVPwt/1itlwNsrty118OZtH+QH7d8BVaYJQljxVAVZK+jmlx9QA4TwcY67Jz2m+xWbokzfEgZr6qmUNQ4SQa2f5GE4lSSJl/9FYOABL9jjCa6NqtAhovtAc+3Nb4o3DxsSNF5jsrNJlEoUqQH6HO9tdXSYMIMrUlRqhRm+jiIZBBfN0OwvdbcC0RzKuKYrj7AY2wcCmn1INO/y/E5hdeejTXwzouWD08cKRea/t28/3oI8pl2dKG2KQ7Nku3Dy3cosFuOJma+iqwbXkl5LLDW4v5cVeIH5ZkLYtHxOf9TAZts/GWydk4RXTSJpSbXNh+/DzjizyvWixZYxQyjnCtLv/vx1u/vkQpNdRM/64Kgiw8fHwRMNx5Ctu05JztJEt3fCktv4moqVt2NqpYWfxciLSPvs8Cd2L3Ek272q22ZMkjsSzzWpvI9M9jlS/s3ZtXxKZukhIJIC7aiHRPeqYPb6XNkSLMVHl9JeP0nNTEsvMp+6gvrf0rqFqodw7jTtV5/bxHg/e2rOKJWTkEYnHaYskeboSKIKGX+Qr6Css9+PKyAoLOuP6GAasphPC17ZFpE7U2ADtMIj3ecquDLIY9/nM/mlN3KEgeXp01RxPpH1+48ly9m7BJus/MS0V1AkF+iXnPh+7x3MYp7xk7XxnnSFxLgNwfTKg+r49EXdc19qwBDJpQ0p
+ zV3trIgZ
+ tfA3eK+TGZcxt4rZiQVUkLidpeOxgyLQlc7FUh4IldSIdSJj3H/Vm6XzCzoEbgK1KjKVRX3hpcRVySQrU/+4xH4/qgoPvOyAAIQNWheTfA28rBio7Wrn1XKtyyfE/UFT6RyaRuDN5o4KTT1saSEw71d0x6T/lUEXWrccoEHsAsfK16ZfuUTX4T8q6xEinZc81kN4XUZDJnVion92iwFttXLGQECJ51gbpvXSa8KWXDw5rSUhaRt0cqKy6mYNOf2zHKwBjeeBqovYExTLb+hPtMi2AAdgSFILTONQ/hx/H3CYWdQ7ifMnpuBzmeCbo5dyhAviclv1Al2M431zbjgdU5cxmO9RA3QbgpxxEeYDFUWv5ZhISfUTVeTDrCs+jZBCaEkWeoKqEb6rvnVFTWgxuHNnzMC2fzyvsyob2t03Rn27GHqAELgII8HzKblIHrBJzNoJm805P4XIi5ssQ9WcGPdfhVmr2ifx7NAdcrTYwukgEknEnQpBe4zdoEP7SE2n5dOsDkm3W/6kwS0BAq5yJL7yKSawNFjaWT9WRiW+fJ9i7PYzyvZ+iv+ZZvSM0lbxF2N1URHm8ioL3IQFHGbA22MsolIX2JjBbWXBWkOv2jm3iioizDlNOdKoIJqHThHbcxPUAg9AKXYVwrguY8QnRiS1r22E4iYWtryZKlIShRqMr0xSsKc8UDJx0IrZFWSBt3zf9uggbKrwrQ56buOOq9VNMAL0HxzoUxf45W55/iMwoupHROJ/wHYa82kW6hmtYGD9oAubph6z0gf6S8HwjP2v/y3k4hLlqx4P00AQqNefOEyURp6FBZTnEE8TPdpj5rLcoWF1wgO3tvpKQ5rCDstDqqpMA4y8cUiFWmInbspPlubt4w2iHfIc8TUY02JBTFbocdLjg14fXW04qTNXrWhugSQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,193 +129,1140 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a generic list-based registration API so preloaded BPF policies can
-pin configuration and observability maps into init_user_ns bpffs when
-mounted.
+Add a proactive free memory threshold BPF OOMd trigger policy, along
+with selftests in test_oomd_threshold.c pairing it with oomd_reactive.
+
+The policy runs on a 1-second bpf_timer that checks free memory and
+declares an OOM if it drops below a threshold. The initial check
+happens in the non-sleepable timer callback, and if free memory drops
+below free_mem_target (in bytes), it schedules a sleepable bpf_wq
+callback to declare the OOM via bpf_out_of_memory() on the policy's
+base memcg (or globally when base_cgid is 0). Candidate selection,
+proactive_min_priority filtering, pgscan ranking, and whole-cgroup
+termination are delegated to the attached bpf_oom_ops policy (such as
+oomd_reactive).
 
 Signed-off-by: Ben Gardon <bgardon@google.com>
 ---
 v5 -> v6:
-- New patch adding a generic list-based registration API so preloaded
-  BPF policies can pin maps into init_user_ns bpffs.
+- Simplified to a lightweight trigger delegating victim selection and
+  termination to oomd_reactive (or any attached bpf_oom_ops policy).
+- Derived PAGE_SIZE and PAGE_COUNTER_MAX via CO-RE and <stdint.h>
+  limits, failing closed if vm_zone_stat is unavailable.
 ---
- kernel/bpf/inode.c               | 91 +++++++++++++++++++++++++++++++-
- kernel/bpf/preload/bpf_preload.h | 34 ++++++++++++
- 2 files changed, 123 insertions(+), 2 deletions(-)
+ kernel/bpf/preload/oomd/Makefile              |   2 +-
+ kernel/bpf/preload/oomd/oomd_common.bpf.h     |  11 +
+ kernel/bpf/preload/oomd/oomd_threshold.bpf.c  | 344 ++++++++++
+ kernel/bpf/preload/oomd/oomd_threshold.h      |  31 +
+ tools/testing/selftests/bpf/Makefile.skel     |   4 +
+ .../bpf/prog_tests/test_oomd_threshold.c      | 642 ++++++++++++++++++
+ .../selftests/bpf/progs/test_oomd_threshold.c |   2 +
+ 7 files changed, 1035 insertions(+), 1 deletion(-)
+ create mode 100644 kernel/bpf/preload/oomd/oomd_threshold.bpf.c
+ create mode 100644 kernel/bpf/preload/oomd/oomd_threshold.h
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/test_oomd_threshold.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_oomd_threshold.c
 
-diff --git a/kernel/bpf/inode.c b/kernel/bpf/inode.c
-index 42292b699070..90e282951a00 100644
---- a/kernel/bpf/inode.c
-+++ b/kernel/bpf/inode.c
-@@ -493,6 +493,21 @@ static int bpf_iter_link_pin_kernel(struct dentry *parent,
- 	return ret;
- }
+diff --git a/kernel/bpf/preload/oomd/Makefile b/kernel/bpf/preload/oomd/Makefile
+index e5dcd72e22c6..df8e82b2fff2 100644
+--- a/kernel/bpf/preload/oomd/Makefile
++++ b/kernel/bpf/preload/oomd/Makefile
+@@ -21,7 +21,7 @@ BPFOBJ := $(LIBBPF_OUTPUT)/libbpf.a
+ INCLUDES := -I$(OUTPUT) -I$(LIBBPF_INCLUDE) -I$(TOOLS_PATH)/include/uapi
+ CFLAGS := -g -Wall
  
-+static int bpf_pin_map_in_bpffs(struct dentry *parent,
-+			      const char *name, struct bpf_map *map)
+-POLICIES := oomd_reactive
++POLICIES := oomd_reactive oomd_threshold
+ 
+ ifeq ($(V),1)
+ Q =
+diff --git a/kernel/bpf/preload/oomd/oomd_common.bpf.h b/kernel/bpf/preload/oomd/oomd_common.bpf.h
+index 9535433bc7bd..4997b546630f 100644
+--- a/kernel/bpf/preload/oomd/oomd_common.bpf.h
++++ b/kernel/bpf/preload/oomd/oomd_common.bpf.h
+@@ -59,6 +59,10 @@ struct cgroup_subsys_state {
+ 	int nr_populated_children;
+ } __attribute__((preserve_access_index));
+ 
++enum page_size_enum {
++	__PAGE_SIZE,
++};
++
+ struct cgroup {
+ 	struct cgroup_subsys_state self;
+ 	struct kernfs_node *kn;
+@@ -96,6 +100,13 @@ int bpf_wq_set_callback(struct bpf_wq *wq,
+ 			int (callback_fn)(void *map, int *key, void *value),
+ 			unsigned int flags) __ksym;
+ 
++int bpf_out_of_memory(struct mem_cgroup *memcg, int order, __u64 flags) __ksym;
++
++static __always_inline __u64 oomd_page_size(void)
 +{
-+	umode_t mode = S_IFREG | S_IRUSR | S_IWUSR;
-+	struct dentry *dentry;
++	return bpf_core_enum_value(enum page_size_enum, __PAGE_SIZE);
++}
++
+ static __always_inline __u64 oomd_cgroup_id(struct cgroup *cgrp)
+ {
+ 	return cgrp ? BPF_CORE_READ(cgrp, kn, id) : 0;
+diff --git a/kernel/bpf/preload/oomd/oomd_threshold.bpf.c b/kernel/bpf/preload/oomd/oomd_threshold.bpf.c
+new file mode 100644
+index 000000000000..ca9ceddaffe8
+--- /dev/null
++++ b/kernel/bpf/preload/oomd/oomd_threshold.bpf.c
+@@ -0,0 +1,344 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * BPF OOMd proactive free memory threshold trigger policy.
++ *
++ * Polls free memory every 1 second in a non-sleepable bpf_timer callback.
++ * When free memory drops below free_mem_target (in bytes), schedules a
++ * sleepable bpf_wq callback to declare a proactive OOM via
++ * bpf_out_of_memory() on the policy's base memcg (or globally when base_cgid
++ * is 0). Victim selection and termination are delegated to the attached
++ * bpf_oom_ops policy (such as oomd_reactive).
++ */
++#include <stdint.h>
++#include "oomd_common.bpf.h"
++#include "oomd_threshold.h"
++
++char _license[] SEC("license") = "GPL";
++
++#define OOM_THRESHOLD_POLL_INTERVAL_NS	(OOM_THRESHOLD_POLL_INTERVAL_MS * OOMD_NSEC_PER_MSEC)
++
++enum zone_stat_item {
++	NR_FREE_PAGES,
++};
++
++extern const char vm_zone_stat __ksym __weak;
++
++/*
++ * Atomic trigger configuration: target free memory in bytes (0 disables
++ * proactive triggering) and optional base memory cgroup ID (0 targets
++ * host-wide memory).
++ */
++struct {
++	__uint(type, BPF_MAP_TYPE_ARRAY);
++	__uint(max_entries, 1);
++	__type(key, __u32);
++	__type(value, struct oomd_threshold_config);
++} config SEC(".maps");
++
++struct {
++	__uint(type, BPF_MAP_TYPE_ARRAY);
++	__uint(max_entries, OOM_THRESHOLD_STAT_COUNT);
++	__type(key, __u32);
++	__type(value, __u64);
++} stats SEC(".maps");
++
++struct timer_elem {
++	struct bpf_timer timer;
++	struct bpf_wq wq;
++	__u64 queued_gen;
++};
++
++struct {
++	__uint(type, BPF_MAP_TYPE_ARRAY);
++	__uint(max_entries, 1);
++	__type(key, __u32);
++	__type(value, struct timer_elem);
++} reclaim_timer SEC(".maps");
++
++static __u64 next_gen;
++static __u64 active_gen;
++
++static __always_inline __u64 current_gen(void)
++{
++	return *(volatile __u64 *)&active_gen;
++}
++
++static __always_inline void bump_stat(__u32 index)
++{
++	__u64 *counter = bpf_map_lookup_elem(&stats, &index);
++
++	if (counter)
++		__sync_fetch_and_add(counter, 1);
++}
++
++static __always_inline void read_config(__u64 *target, __u64 *base_id)
++{
++	__u32 key = 0;
++	struct oomd_threshold_config *cfg = bpf_map_lookup_elem(&config, &key);
++
++	if (!cfg) {
++		*target = 0;
++		*base_id = 0;
++		return;
++	}
++	bpf_spin_lock(&cfg->lock);
++	*target = cfg->free_mem_target;
++	*base_id = cfg->base_cgid;
++	bpf_spin_unlock(&cfg->lock);
++}
++
++static __always_inline struct mem_cgroup *resolve_base_memcg(__u64 base_id)
++{
++	if (!base_id)
++		return NULL;
++	return oomd_memcg_from_id(base_id);
++}
++
++/*
++ * Match include/linux/page_counter.h PAGE_COUNTER_MAX: LONG_MAX on 32-bit
++ * kernels, LONG_MAX / PAGE_SIZE on 64-bit kernels.
++ */
++static __always_inline __u64 oomd_page_counter_max(__u64 page_size,
++						   __u32 long_sz)
++{
++	if (long_sz == 4)
++		return INT32_MAX;
++	return (__u64)INT64_MAX / page_size;
++}
++
++static __always_inline int oomd_read_memcg_max(struct mem_cgroup *memcg,
++					       __u32 long_sz, __u64 *out_max)
++{
++	int err;
++
++	if (long_sz == 4) {
++		__u32 max32 = 0;
++
++		err = bpf_core_read(&max32, sizeof(max32), &memcg->memory.max);
++		if (!err)
++			*out_max = max32;
++	} else {
++		__u64 max64 = 0;
++
++		err = bpf_core_read(&max64, sizeof(max64), &memcg->memory.max);
++		if (!err)
++			*out_max = max64;
++	}
++	return err;
++}
++
++static __always_inline int base_free_bytes(struct mem_cgroup *memcg,
++					   __u64 *out_free)
++{
++	__u64 page_size = oomd_page_size();
++	__u32 long_sz = bpf_core_field_size(memcg->memory.max);
++	__u32 index;
++	__s64 pages = 0;
++	int err;
++
++	*out_free = 0;
++	if (!page_size || (long_sz != 4 && long_sz != 8))
++		return -EINVAL;
++
++	if (memcg) {
++		__u64 pc_max = oomd_page_counter_max(page_size, long_sz);
++		struct cgroup_subsys_state *pos;
++		bool has_limit = false;
++		__u64 min_free = 0;
++
++		bpf_rcu_read_lock();
++		bpf_for_each(css, pos, &memcg->css,
++			     BPF_CGROUP_ITER_ANCESTORS_UP) {
++			struct mem_cgroup *m = bpf_get_mem_cgroup(pos);
++			__u64 max = 0;
++
++			if (!m)
++				continue;
++			if (!oomd_read_memcg_max(m, long_sz, &max) &&
++			    max < pc_max) {
++				__u64 usage = bpf_mem_cgroup_usage(m);
++				__u64 limit = max * page_size;
++				__u64 avail = limit > usage ? limit - usage : 0;
++
++				if (!has_limit || avail < min_free) {
++					min_free = avail;
++					has_limit = true;
++				}
++			}
++			bpf_put_mem_cgroup(m);
++		}
++		bpf_rcu_read_unlock();
++
++		if (has_limit) {
++			*out_free = min_free;
++			return 0;
++		}
++	}
++
++	if (!bpf_ksym_exists(&vm_zone_stat))
++		return -ENOENT;
++
++	index = bpf_core_enum_value(enum zone_stat_item, NR_FREE_PAGES);
++	if (long_sz == 4) {
++		__s32 pages32 = 0;
++
++		err = bpf_probe_read_kernel(&pages32, sizeof(pages32),
++					    &vm_zone_stat +
++					    index * sizeof(pages32));
++		pages = pages32;
++	} else {
++		err = bpf_probe_read_kernel(&pages, sizeof(pages),
++					    &vm_zone_stat +
++					    index * sizeof(pages));
++	}
++	if (err)
++		return err;
++
++	*out_free = pages > 0 ? (__u64)pages * page_size : 0;
++	return 0;
++}
++
++static int reclaim_wq_cb(void *map, int *key, void *value)
++{
++	struct timer_elem *elem = value;
++	struct mem_cgroup *base;
++	__u64 gen = *(volatile __u64 *)&elem->queued_gen;
++	__u64 target, base_id, free_bytes = 0;
 +	int ret;
 +
-+	dentry = simple_start_creating(parent, name);
-+	if (IS_ERR(dentry))
-+		return PTR_ERR(dentry);
-+	ret = bpf_mkmap(dentry, mode, map);
-+	simple_done_creating(dentry);
-+	return ret;
-+}
++	if (!gen || current_gen() != gen)
++		return 0;
 +
- static int bpf_obj_do_pin(int path_fd, const char __user *pathname, void *raw,
- 			  enum bpf_type type)
- {
-@@ -1126,6 +1141,42 @@ static int bpf_parse_param(struct fs_context *fc, struct fs_parameter *param)
- struct bpf_preload_ops *bpf_preload_ops;
- EXPORT_SYMBOL_GPL(bpf_preload_ops);
- 
-+static LIST_HEAD(bpf_preload_map_providers);
-+static DEFINE_MUTEX(bpf_preload_lock);
-+static DEFINE_MUTEX(bpf_preload_maps_lock);
++	read_config(&target, &base_id);
++	if (!target)
++		goto rearm;
 +
-+/**
-+ * bpf_preload_maps_register - Register a provider of preloaded bpffs maps
-+ * @ops: provider descriptor; must stay alive until unregistered
-+ *
-+ * Registers @ops so subsequent init_user_ns bpffs mounts pin the maps returned
-+ * by @ops->preload(). May sleep; must not be called from @ops->preload().
-+ */
-+void bpf_preload_maps_register(struct bpf_preload_map_ops *ops)
-+{
-+	mutex_lock(&bpf_preload_maps_lock);
-+	list_add_tail(&ops->list, &bpf_preload_map_providers);
-+	mutex_unlock(&bpf_preload_maps_lock);
-+}
-+EXPORT_SYMBOL_GPL(bpf_preload_maps_register);
-+
-+/**
-+ * bpf_preload_maps_unregister - Unregister a preloaded bpffs map provider
-+ * @ops: previously registered provider descriptor
-+ *
-+ * Prevents future init_user_ns bpffs mounts from invoking @ops->preload() and
-+ * waits for any in-flight mount using @ops to finish. Existing pinned dentries
-+ * are left intact. May sleep; must not be called from @ops->preload() or under
-+ * a lock acquired by @ops->preload().
-+ */
-+void bpf_preload_maps_unregister(struct bpf_preload_map_ops *ops)
-+{
-+	mutex_lock(&bpf_preload_maps_lock);
-+	list_del_init(&ops->list);
-+	mutex_unlock(&bpf_preload_maps_lock);
-+}
-+EXPORT_SYMBOL_GPL(bpf_preload_maps_unregister);
-+
- static bool bpf_preload_mod_get(void)
- {
- 	/* If bpf_preload.ko wasn't loaded earlier then load it now.
-@@ -1154,8 +1205,6 @@ static void bpf_preload_mod_put(void)
- 		module_put(bpf_preload_ops->owner);
- }
- 
--static DEFINE_MUTEX(bpf_preload_lock);
--
- static int populate_bpffs(struct dentry *parent)
- {
- 	struct bpf_preload_info objs[BPF_PRELOAD_LINKS] = {};
-@@ -1186,6 +1235,44 @@ static int populate_bpffs(struct dentry *parent)
- 	bpf_preload_mod_put();
- out:
- 	mutex_unlock(&bpf_preload_lock);
-+
-+	if (parent->d_sb->s_user_ns == &init_user_ns) {
-+		struct bpf_preload_map_ops *mops;
-+
-+		mutex_lock(&bpf_preload_maps_lock);
-+		list_for_each_entry(mops, &bpf_preload_map_providers, list) {
-+			struct bpf_preload_map_info *maps;
-+			int map_err;
-+
-+			if (!mops->num_maps || !try_module_get(mops->owner))
-+				continue;
-+
-+			maps = kcalloc(mops->num_maps, sizeof(*maps), GFP_KERNEL);
-+			if (!maps) {
-+				if (!err)
-+					err = -ENOMEM;
-+				module_put(mops->owner);
-+				break;
-+			}
-+
-+			map_err = mops->preload(maps);
-+			for (i = 0; !map_err && i < mops->num_maps; i++) {
-+				if (!maps[i].map)
-+					continue;
-+				bpf_map_inc_with_uref(maps[i].map);
-+				map_err = bpf_pin_map_in_bpffs(parent,
-+							     maps[i].map_name,
-+							     maps[i].map);
-+				if (map_err)
-+					bpf_map_put_with_uref(maps[i].map);
-+			}
-+			kfree(maps);
-+			module_put(mops->owner);
-+			if (map_err && !err)
-+				err = map_err;
-+		}
-+		mutex_unlock(&bpf_preload_maps_lock);
++	base = resolve_base_memcg(base_id);
++	if (base_id && !base)
++		goto rearm;
++	if (base_free_bytes(base, &free_bytes) || free_bytes >= target) {
++		if (base)
++			bpf_put_mem_cgroup(base);
++		goto rearm;
 +	}
- 	return err;
- }
- 
-diff --git a/kernel/bpf/preload/bpf_preload.h b/kernel/bpf/preload/bpf_preload.h
-index f065c91213a0..aedd9eedef82 100644
---- a/kernel/bpf/preload/bpf_preload.h
-+++ b/kernel/bpf/preload/bpf_preload.h
-@@ -2,6 +2,12 @@
- #ifndef _BPF_PRELOAD_H
- #define _BPF_PRELOAD_H
- 
-+#include <linux/list.h>
 +
-+struct bpf_link;
-+struct bpf_map;
-+struct module;
++	if (current_gen() != gen) {
++		if (base)
++			bpf_put_mem_cgroup(base);
++		return 0;
++	}
 +
- struct bpf_preload_info {
- 	char link_name[16];
- 	struct bpf_link *link;
-@@ -13,4 +19,32 @@ struct bpf_preload_ops {
- };
- extern struct bpf_preload_ops *bpf_preload_ops;
- #define BPF_PRELOAD_LINKS 2
++	bump_stat(OOM_THRESHOLD_STAT_BELOW_THRESHOLD_EVENTS);
++	bump_stat(OOM_THRESHOLD_STAT_RECLAIM_RUNS);
++
++	ret = bpf_out_of_memory(base, 0, 0);
++	if (base)
++		bpf_put_mem_cgroup(base);
++	if (ret > 0)
++		bump_stat(OOM_THRESHOLD_STAT_OOM_DECLARED);
++
++rearm:
++	if (current_gen() == gen)
++		bpf_timer_start(&elem->timer, OOM_THRESHOLD_POLL_INTERVAL_NS, 0);
++	return 0;
++}
++
++static int timer_cb(void *map, int *key, struct timer_elem *elem)
++{
++	struct mem_cgroup *base;
++	__u64 gen = current_gen();
++	__u64 target, base_id, free_bytes = 0;
++	int err;
++
++	if (!gen)
++		return 0;
++
++	bump_stat(OOM_THRESHOLD_STAT_TIMER_TICKS);
++
++	read_config(&target, &base_id);
++	if (!target) {
++		if (current_gen() == gen)
++			bpf_timer_start(&elem->timer, OOM_THRESHOLD_POLL_INTERVAL_NS, 0);
++		return 0;
++	}
++
++	base = resolve_base_memcg(base_id);
++	if (base_id && !base) {
++		if (current_gen() == gen)
++			bpf_timer_start(&elem->timer, OOM_THRESHOLD_POLL_INTERVAL_NS, 0);
++		return 0;
++	}
++	err = base_free_bytes(base, &free_bytes);
++	if (base)
++		bpf_put_mem_cgroup(base);
++	if (err || free_bytes >= target) {
++		if (current_gen() == gen)
++			bpf_timer_start(&elem->timer, OOM_THRESHOLD_POLL_INTERVAL_NS, 0);
++		return 0;
++	}
++
++	__sync_lock_test_and_set(&elem->queued_gen, gen);
++	if (current_gen() != gen)
++		return 0;
++
++	if (bpf_wq_start(&elem->wq, 0) && current_gen() == gen)
++		bpf_timer_start(&elem->timer, OOM_THRESHOLD_POLL_INTERVAL_NS, 0);
++	return 0;
++}
 +
 +/*
-+ * Map entry filled by bpf_preload_map_ops->preload() for bpffs pinning.
-+ * @map_name must be a NUL-terminated single-component name; NULL @map entries
-+ * are skipped. @map is a borrowed pointer: bpffs takes its own uref via
-+ * bpf_map_inc_with_uref() and never puts the provider's reference.
++ * Initialize the periodic bpf_timer and sleepable bpf_wq and arm the first
++ * poll. Safe to invoke again after stop() to restart polling.
 + */
-+struct bpf_preload_map_info {
-+	char map_name[32];
-+	struct bpf_map *map;
-+};
++SEC("syscall")
++int start(void *ctx)
++{
++	struct timer_elem *elem;
++	__u32 key = 0;
++	__u64 gen;
++	int err;
++
++	elem = bpf_map_lookup_elem(&reclaim_timer, &key);
++	if (!elem)
++		return -EINVAL;
++
++	err = bpf_timer_init(&elem->timer, &reclaim_timer, CLOCK_MONOTONIC);
++	if (err && err != -EBUSY)
++		return err;
++	err = bpf_timer_set_callback(&elem->timer, timer_cb);
++	if (err)
++		return err;
++
++	err = bpf_wq_init(&elem->wq, &reclaim_timer, 0);
++	if (err && err != -EBUSY)
++		return err;
++	err = bpf_wq_set_callback(&elem->wq, reclaim_wq_cb, 0);
++	if (err)
++		return err;
++
++	gen = __sync_add_and_fetch(&next_gen, 1);
++	if (!gen)
++		gen = __sync_add_and_fetch(&next_gen, 1);
++	__sync_lock_test_and_set(&active_gen, gen);
++	err = bpf_timer_start(&elem->timer, OOM_THRESHOLD_POLL_INTERVAL_NS, 0);
++	if (err) {
++		__sync_bool_compare_and_swap(&active_gen, gen, 0);
++		return err;
++	}
++	return 0;
++}
++
++/* Cancel the periodic polling timer and prevent pending callbacks from rearming. */
++SEC("syscall")
++int stop(void *ctx)
++{
++	struct timer_elem *elem;
++	__u32 key = 0;
++
++	__sync_lock_test_and_set(&active_gen, 0);
++	elem = bpf_map_lookup_elem(&reclaim_timer, &key);
++	if (!elem)
++		return 0;
++	bpf_timer_cancel(&elem->timer);
++	return 0;
++}
+diff --git a/kernel/bpf/preload/oomd/oomd_threshold.h b/kernel/bpf/preload/oomd/oomd_threshold.h
+new file mode 100644
+index 000000000000..7ec2489dfb6c
+--- /dev/null
++++ b/kernel/bpf/preload/oomd/oomd_threshold.h
+@@ -0,0 +1,31 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef __BPF_PRELOAD_OOMD_THRESHOLD_H
++#define __BPF_PRELOAD_OOMD_THRESHOLD_H
++
++#include <linux/bpf.h>
++#include <linux/types.h>
++
++#define OOM_THRESHOLD_POLL_INTERVAL_MS 1000
 +
 +/*
-+ * Provider of maps pinned into newly mounted init_user_ns bpffs instances.
-+ * @preload receives a zeroed array of @num_maps entries while holding an
-+ * internal mutex and sb->s_umount, so it must not register/unregister
-+ * providers, mount bpffs, or take locks held across unregistration. Both the
-+ * ops struct and any returned maps must remain valid until
-+ * bpf_preload_maps_unregister() returns.
++ * Atomic trigger configuration. Userspace updates with BPF_F_LOCK so
++ * free_mem_target and base_cgid change together and a cgroup-scoped target
++ * cannot race into a global OOM.
 + */
-+struct bpf_preload_map_ops {
-+	struct list_head list;
-+	int (*preload)(struct bpf_preload_map_info *);
-+	struct module *owner;
-+	unsigned int num_maps;
++struct oomd_threshold_config {
++	struct bpf_spin_lock lock;
++	__u32 __pad;
++	__u64 free_mem_target;
++	__u64 base_cgid;
 +};
-+void bpf_preload_maps_register(struct bpf_preload_map_ops *ops);
-+void bpf_preload_maps_unregister(struct bpf_preload_map_ops *ops);
- #endif
++
++/* Counters exported for tests and observability. */
++enum oom_threshold_stat {
++	OOM_THRESHOLD_STAT_TIMER_TICKS,
++	OOM_THRESHOLD_STAT_RECLAIM_RUNS,
++	OOM_THRESHOLD_STAT_OOM_DECLARED,
++	OOM_THRESHOLD_STAT_BELOW_THRESHOLD_EVENTS,
++	OOM_THRESHOLD_STAT_COUNT,
++};
++
++#endif /* __BPF_PRELOAD_OOMD_THRESHOLD_H */
+diff --git a/tools/testing/selftests/bpf/Makefile.skel b/tools/testing/selftests/bpf/Makefile.skel
+index 007e913edbc8..e7da61dd5245 100644
+--- a/tools/testing/selftests/bpf/Makefile.skel
++++ b/tools/testing/selftests/bpf/Makefile.skel
+@@ -103,6 +103,10 @@ $(RDIR)/test_oomd_reactive.bpf.o: ../../../../kernel/bpf/preload/oomd/oomd_react
+ 				  ../../../../kernel/bpf/preload/oomd/oomd_pgscan.bpf.h \
+ 				  ../../../../kernel/bpf/preload/oomd/oomd_cgroup_selection.bpf.h \
+ 				  ../../../../kernel/bpf/preload/oomd/oomd_priority.h
++$(RDIR)/test_oomd_threshold.bpf.o: ../../../../kernel/bpf/preload/oomd/oomd_threshold.bpf.c \
++				   ../../../../kernel/bpf/preload/oomd/oomd_threshold.h \
++				   ../../../../kernel/bpf/preload/oomd/oomd_common.bpf.h \
++				   ../../../../kernel/bpf/preload/oomd/oomd_priority.h
+ 
+ GEN_SKEL := ./gen_bpf_skel.sh
+ 
+diff --git a/tools/testing/selftests/bpf/prog_tests/test_oomd_threshold.c b/tools/testing/selftests/bpf/prog_tests/test_oomd_threshold.c
+new file mode 100644
+index 000000000000..af88394cb0ad
+--- /dev/null
++++ b/tools/testing/selftests/bpf/prog_tests/test_oomd_threshold.c
+@@ -0,0 +1,642 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include <errno.h>
++#include <stdio.h>
++#include <string.h>
++#include <sys/wait.h>
++#include <sys/xattr.h>
++#include <unistd.h>
++#include <test_progs.h>
++#include <bpf/bpf.h>
++
++#include "cgroup_helpers.h"
++#include "memory_holder.h"
++#include "../../../../kernel/bpf/preload/oomd/oomd_reactive.h"
++#include "../../../../kernel/bpf/preload/oomd/oomd_threshold.h"
++#include "test_oomd_reactive.skel.h"
++#include "test_oomd_threshold.skel.h"
++
++#define MB			(1024UL * 1024UL)
++#define TEST_BASE_LIMIT		(256UL * MB)
++#define TEST_BASE_CG		"/oom_threshold_base"
++
++struct threshold_ctx {
++	struct test_oomd_threshold *skel;
++	struct test_oomd_reactive *react_skel;
++	struct bpf_link *react_link;
++	int root_cg_fd;
++	int test_base_fd;
++	unsigned long long test_base_id;
++};
++
++struct holder {
++	struct memory_holder worker;
++	char path[128];
++	int fd;
++	unsigned long long id;
++};
++
++static int set_cgroup_omit(int fd)
++{
++	return fsetxattr(fd, "user.oomd_omit", "1", 1, 0);
++}
++
++static int set_cgroup_avoid(int fd)
++{
++	return fsetxattr(fd, "user.oomd_avoid", "1", 1, 0);
++}
++
++static int set_cgroup_priority(int fd, int prio)
++{
++	char buf[16];
++	int len = snprintf(buf, sizeof(buf), "%d", prio);
++
++	return fsetxattr(fd, "user.oomd_priority", buf, len, 0);
++}
++
++static int set_proactive_min_priority(int fd, __s32 prio)
++{
++	__u32 key = 0;
++
++	return bpf_map_update_elem(fd, &key, &prio, BPF_ANY);
++}
++
++static int read_decision(int decisions_fd, struct oomd_decision *out)
++{
++	__u32 key = 0;
++
++	memset(out, 0, sizeof(*out));
++	return bpf_map_lookup_elem(decisions_fd, &key, out);
++}
++
++static unsigned long long read_cg_usage(const char *rel_path)
++{
++	char buf[64] = {};
++
++	if (read_cgroup_file(rel_path, "memory.current", buf, sizeof(buf)))
++		return 0;
++	return strtoull(buf, NULL, 10);
++}
++
++static unsigned long long base_free_bytes(void)
++{
++	unsigned long long usage = read_cg_usage(TEST_BASE_CG);
++
++	return usage < TEST_BASE_LIMIT ? TEST_BASE_LIMIT - usage : 0;
++}
++
++static unsigned long long read_stat_fd(int stats_fd, __u32 idx)
++{
++	__u64 val = 0;
++
++	bpf_map_lookup_elem(stats_fd, &idx, &val);
++	return val;
++}
++
++static bool wait_stat_above(int stats_fd, __u32 idx, __u64 baseline)
++{
++	int i;
++
++	for (i = 0; i < 300; i++) {
++		if (read_stat_fd(stats_fd, idx) > baseline)
++			return true;
++		usleep(20000);
++	}
++	return false;
++}
++
++static int set_threshold_config(int cfg_fd, unsigned long long target_bytes,
++				unsigned long long base_cgid)
++{
++	__u32 key = 0;
++	struct oomd_threshold_config cfg = {
++		.free_mem_target = target_bytes,
++		.base_cgid = base_cgid,
++	};
++
++	return bpf_map_update_elem(cfg_fd, &key, &cfg, BPF_F_LOCK);
++}
++
++static int run_syscall_prog(struct bpf_program *prog)
++{
++	LIBBPF_OPTS(bpf_test_run_opts, topts);
++	int err;
++
++	err = bpf_prog_test_run_opts(bpf_program__fd(prog), &topts);
++	if (err)
++		return err;
++	return topts.retval;
++}
++
++static void holder_init(struct holder *h)
++{
++	memset(h, 0, sizeof(*h));
++	memory_holder_init(&h->worker);
++	h->fd = -1;
++}
++
++static void holder_cleanup(struct holder *h)
++{
++	memory_holder_cleanup(&h->worker);
++	if (h->fd >= 0) {
++		close(h->fd);
++		h->fd = -1;
++	}
++}
++
++static int spawn_holder(struct holder *h, const char *name, size_t bytes,
++			int oom_score_adj)
++{
++	char pbuf[32];
++
++	holder_init(h);
++	snprintf(h->path, sizeof(h->path), "%s/%s", TEST_BASE_CG, name);
++	h->fd = create_and_get_cgroup(h->path);
++	if (!ASSERT_GE(h->fd, 0, "create_holder_cg"))
++		return -1;
++	h->id = get_cgroup_id(h->path);
++	if (!ASSERT_GT(h->id, 0, "holder_cg_id"))
++		return -1;
++	if (!ASSERT_OK(memory_holder_spawn(&h->worker, bytes, 0,
++					   oom_score_adj, false),
++		       "spawn_holder"))
++		return -1;
++	snprintf(pbuf, sizeof(pbuf), "%d", h->worker.pid);
++	if (!ASSERT_OK(write_cgroup_file(h->path, "cgroup.procs", pbuf),
++		       "place_holder") ||
++	    !ASSERT_OK(memory_holder_start(&h->worker), "start_holder") ||
++	    !ASSERT_OK(memory_holder_wait_ready(&h->worker), "wait_holder"))
++		return -1;
++	return 0;
++}
++
++static int create_deficit(int cfg_fd, unsigned long long base_id,
++			  unsigned long long deficit)
++{
++	unsigned long long free_now = base_free_bytes();
++
++	if (!ASSERT_GT(free_now, 0, "base_free_positive"))
++		return -1;
++	if (!ASSERT_OK(set_threshold_config(cfg_fd, free_now + deficit, base_id),
++		       "set_target"))
++		return -1;
++	return 0;
++}
++
++static int wait_terminated(struct holder *h)
++{
++	int status = 0, i;
++
++	if (h->worker.pid <= 0)
++		return -EINVAL;
++
++	for (i = 0; i < 300; i++) {
++		pid_t w = waitpid(h->worker.pid, &status, WNOHANG);
++
++		if (w == h->worker.pid) {
++			h->worker.pid = -1;
++			return (WIFSIGNALED(status) && WTERMSIG(status) == SIGKILL) ? 0 : -1;
++		}
++		usleep(20000);
++	}
++	return -ETIMEDOUT;
++}
++
++static void assert_survived(struct holder *h, const char *label)
++{
++	int status = 0;
++	pid_t w;
++
++	if (!ASSERT_GT(h->worker.pid, 0, label))
++		return;
++	w = waitpid(h->worker.pid, &status, WNOHANG);
++	if (w == h->worker.pid)
++		h->worker.pid = -1;
++	ASSERT_EQ(w, 0, label);
++}
++
++static void ctx_cleanup(struct threshold_ctx *ctx)
++{
++	if (ctx->skel)
++		run_syscall_prog(ctx->skel->progs.stop);
++	if (ctx->react_skel)
++		run_syscall_prog(ctx->react_skel->progs.stop);
++	test_oomd_threshold__destroy(ctx->skel);
++	bpf_link__destroy(ctx->react_link);
++	test_oomd_reactive__destroy(ctx->react_skel);
++	if (ctx->test_base_fd >= 0)
++		close(ctx->test_base_fd);
++	if (ctx->root_cg_fd >= 0)
++		close(ctx->root_cg_fd);
++	cleanup_cgroup_environment();
++}
++
++static int ctx_setup(struct threshold_ctx *ctx, bool start_pgscan)
++{
++	LIBBPF_OPTS(bpf_cgroup_opts, copts, .flags = BPF_F_BEFORE);
++	char limit_buf[32];
++
++	memset(ctx, 0, sizeof(*ctx));
++	ctx->root_cg_fd = -1;
++	ctx->test_base_fd = -1;
++
++	if (!ASSERT_OK(setup_cgroup_environment(), "setup_cgroup_env"))
++		return -1;
++
++	ctx->root_cg_fd = get_root_cgroup();
++	ctx->test_base_fd = create_and_get_cgroup(TEST_BASE_CG);
++	if (!ASSERT_GE(ctx->root_cg_fd, 0, "root_cg_fd") ||
++	    !ASSERT_GE(ctx->test_base_fd, 0, "test_base_fd"))
++		goto err;
++
++	snprintf(limit_buf, sizeof(limit_buf), "%lu", TEST_BASE_LIMIT);
++	if (!ASSERT_OK(write_cgroup_file(TEST_BASE_CG, "memory.max", limit_buf),
++		       "set_base_max") ||
++	    !ASSERT_OK(write_cgroup_file(TEST_BASE_CG, "cgroup.subtree_control",
++					 "+memory"), "enable_memory"))
++		goto err;
++	write_cgroup_file(TEST_BASE_CG, "memory.swap.max", "0");
++
++	ctx->test_base_id = get_cgroup_id(TEST_BASE_CG);
++	if (!ASSERT_GT(ctx->test_base_id, 0, "test_base_id"))
++		goto err;
++
++	ctx->react_skel = test_oomd_reactive__open_and_load();
++	if (!ASSERT_OK_PTR(ctx->react_skel, "react_open_and_load"))
++		goto err;
++
++	ctx->react_link = bpf_map__attach_cgroup_opts(
++		ctx->react_skel->maps.oomd_react_ops, ctx->root_cg_fd, &copts);
++	if (!ASSERT_OK_PTR(ctx->react_link, "attach_react_ops"))
++		goto err;
++
++	if (start_pgscan &&
++	    !ASSERT_OK(run_syscall_prog(ctx->react_skel->progs.start),
++		       "start_pgscan"))
++		goto err;
++
++	ctx->skel = test_oomd_threshold__open_and_load();
++	if (!ASSERT_OK_PTR(ctx->skel, "open_and_load"))
++		goto err;
++
++	if (!ASSERT_OK(set_threshold_config(bpf_map__fd(ctx->skel->maps.config),
++					    0, ctx->test_base_id),
++		       "set_base_cgid"))
++		goto err;
++
++	if (!ASSERT_OK(run_syscall_prog(ctx->skel->progs.start),
++		       "start_timer"))
++		goto err;
++
++	return 0;
++err:
++	ctx_cleanup(ctx);
++	return -1;
++}
++
++static void test_no_reclaim_above_target(void)
++{
++	struct threshold_ctx ctx;
++	struct holder h;
++	__u64 base_ticks;
++	int stats_fd, cfg_fd;
++
++	if (ctx_setup(&ctx, false))
++		return;
++	holder_init(&h);
++	stats_fd = bpf_map__fd(ctx.skel->maps.stats);
++	cfg_fd = bpf_map__fd(ctx.skel->maps.config);
++
++	if (spawn_holder(&h, "batch_a", 32 * MB, 0))
++		goto out;
++	if (!ASSERT_OK(set_threshold_config(cfg_fd, 16 * MB, ctx.test_base_id),
++		       "low_target"))
++		goto out;
++	base_ticks = read_stat_fd(stats_fd, OOM_THRESHOLD_STAT_TIMER_TICKS);
++	ASSERT_TRUE(wait_stat_above(stats_fd, OOM_THRESHOLD_STAT_TIMER_TICKS,
++				    base_ticks + 1),
++		    "timer_ticked");
++
++	ASSERT_EQ(read_stat_fd(stats_fd, OOM_THRESHOLD_STAT_BELOW_THRESHOLD_EVENTS),
++		  0, "no_below_events");
++	ASSERT_EQ(read_stat_fd(stats_fd, OOM_THRESHOLD_STAT_RECLAIM_RUNS),
++		  0, "no_reclaim_runs");
++	assert_survived(&h, "holder_survived");
++out:
++	holder_cleanup(&h);
++	ctx_cleanup(&ctx);
++}
++
++static void test_default_min_priority_protects_avoid_and_omit(void)
++{
++	struct threshold_ctx ctx;
++	struct holder avoided, omitted;
++	struct oomd_decision dec;
++	__u64 base_oom;
++	int stats_fd, cfg_fd, dec_fd;
++
++	if (ctx_setup(&ctx, false))
++		return;
++	holder_init(&avoided);
++	holder_init(&omitted);
++	stats_fd = bpf_map__fd(ctx.skel->maps.stats);
++	cfg_fd = bpf_map__fd(ctx.skel->maps.config);
++	dec_fd = bpf_map__fd(ctx.react_skel->maps.oomd_decisions);
++
++	if (spawn_holder(&avoided, "avoid_cg", 24 * MB, 0) ||
++	    spawn_holder(&omitted, "omit_cg", 24 * MB, 0))
++		goto out;
++	if (!ASSERT_OK(set_cgroup_avoid(avoided.fd), "set_avoid") ||
++	    !ASSERT_OK(set_cgroup_omit(omitted.fd), "set_omit"))
++		goto out;
++
++	base_oom = read_stat_fd(stats_fd, OOM_THRESHOLD_STAT_OOM_DECLARED);
++	if (create_deficit(cfg_fd, ctx.test_base_id, 8 * MB))
++		goto out;
++
++	ASSERT_TRUE(wait_stat_above(stats_fd, OOM_THRESHOLD_STAT_OOM_DECLARED,
++				    base_oom),
++		    "reclaim_ran");
++	assert_survived(&avoided, "avoid_spared_by_default_min_prio");
++	assert_survived(&omitted, "omit_spared");
++	if (ASSERT_OK(read_decision(dec_fd, &dec), "read_decision")) {
++		ASSERT_EQ(dec.target_cgid, 0, "no_target_chosen");
++		ASSERT_GE(dec.skipped_omit, 1, "skipped_omit");
++		ASSERT_GE(dec.skipped_min_priority, 1, "skipped_min_priority");
++	}
++out:
++	holder_cleanup(&omitted);
++	holder_cleanup(&avoided);
++	ctx_cleanup(&ctx);
++}
++
++static void test_priority_xattr_selection(void)
++{
++	struct threshold_ctx ctx;
++	struct holder prio_hi, unmarked, nonroot, inherited_child;
++	struct oomd_decision dec;
++	int slice_fd = -1, stats_fd, cfg_fd, dec_fd, min_prio_fd;
++	char slice_path[128];
++
++	if (ctx_setup(&ctx, false))
++		return;
++	holder_init(&prio_hi);
++	holder_init(&unmarked);
++	holder_init(&nonroot);
++	holder_init(&inherited_child);
++	stats_fd = bpf_map__fd(ctx.skel->maps.stats);
++	cfg_fd = bpf_map__fd(ctx.skel->maps.config);
++	dec_fd = bpf_map__fd(ctx.react_skel->maps.oomd_decisions);
++	min_prio_fd = bpf_map__fd(ctx.react_skel->maps.proactive_min_priority);
++
++	/*
++	 * Create a parent slice marked avoid (-500) with an unmarked child
++	 * (inherits -500), a non-root cgroup attempting to set omit (ignored),
++	 * an unmarked cgroup (0, 32 MB), and a prioritized cgroup (+200, 12 MB).
++	 */
++	snprintf(slice_path, sizeof(slice_path), "%s/avoid.slice", TEST_BASE_CG);
++	slice_fd = create_and_get_cgroup(slice_path);
++	if (!ASSERT_GE(slice_fd, 0, "create_avoid_slice") ||
++	    !ASSERT_OK(write_cgroup_file(slice_path, "cgroup.subtree_control",
++					 "+memory"), "slice_memory") ||
++	    !ASSERT_OK(set_cgroup_avoid(slice_fd), "set_slice_avoid"))
++		goto out;
++
++	if (spawn_holder(&inherited_child, "avoid.slice/svc", 32 * MB, 0) ||
++	    spawn_holder(&unmarked, "unmarked_big", 32 * MB, 0) ||
++	    spawn_holder(&nonroot, "nonroot_omit", 20 * MB, 0) ||
++	    spawn_holder(&prio_hi, "prio_small", 12 * MB, 0))
++		goto out;
++
++	if (!ASSERT_OK(set_cgroup_priority(prio_hi.fd, 200), "set_prio_200") ||
++	    !ASSERT_OK(set_cgroup_omit(nonroot.fd), "set_nonroot_omit") ||
++	    !ASSERT_OK(fchown(nonroot.fd, 65534, 65534), "chown_nonroot"))
++		goto out;
++
++	/* First reclaim picks prio_small (+200) over larger unmarked_big (0). */
++	{
++		__u64 base_oom = read_stat_fd(stats_fd,
++					      OOM_THRESHOLD_STAT_OOM_DECLARED);
++
++		if (create_deficit(cfg_fd, ctx.test_base_id, 4 * MB))
++			goto out;
++		if (!ASSERT_OK(wait_terminated(&prio_hi), "prio_small_killed"))
++			goto out;
++		ASSERT_TRUE(wait_stat_above(stats_fd,
++					    OOM_THRESHOLD_STAT_OOM_DECLARED,
++					    base_oom),
++			    "prio_small_oom_declared");
++	}
++	if (ASSERT_OK(read_decision(dec_fd, &dec), "read_decision_prio"))
++		ASSERT_EQ(dec.target_cgid, prio_hi.id, "target_was_prio_small");
++	assert_survived(&unmarked, "unmarked_survived_round1");
++	assert_survived(&nonroot, "nonroot_survived_round1");
++	assert_survived(&inherited_child, "inherited_avoid_survived");
++
++	/* Raise proactive_min_priority to +100: remaining 0/-500 cgroups spared. */
++	if (!ASSERT_OK(set_threshold_config(cfg_fd, 0, ctx.test_base_id),
++		       "pause_target") ||
++	    !ASSERT_OK(set_proactive_min_priority(min_prio_fd, 100), "raise_min_prio"))
++		goto out;
++	{
++		__u64 base_oom = read_stat_fd(stats_fd,
++					      OOM_THRESHOLD_STAT_OOM_DECLARED);
++
++		if (create_deficit(cfg_fd, ctx.test_base_id, 4 * MB))
++			goto out;
++		ASSERT_TRUE(wait_stat_above(stats_fd,
++					    OOM_THRESHOLD_STAT_OOM_DECLARED,
++					    base_oom),
++			    "runs_with_high_min");
++		assert_survived(&unmarked, "unmarked_spared_under_min_100");
++		assert_survived(&nonroot, "nonroot_spared_under_min_100");
++		assert_survived(&inherited_child, "inherited_spared_under_min_100");
++	}
++out:
++	if (slice_fd >= 0)
++		close(slice_fd);
++	holder_cleanup(&inherited_child);
++	holder_cleanup(&nonroot);
++	holder_cleanup(&unmarked);
++	holder_cleanup(&prio_hi);
++	ctx_cleanup(&ctx);
++}
++
++static void test_pgscan_delta_ranking(void)
++{
++	struct threshold_ctx ctx;
++	struct holder idle_big, thrash_small;
++	struct oomd_decision dec;
++	__u64 base_oom;
++	int stats_fd, cfg_fd, dec_fd, err, i;
++
++	if (ctx_setup(&ctx, false))
++		return;
++	holder_init(&idle_big);
++	holder_init(&thrash_small);
++	stats_fd = bpf_map__fd(ctx.skel->maps.stats);
++	cfg_fd = bpf_map__fd(ctx.skel->maps.config);
++	dec_fd = bpf_map__fd(ctx.react_skel->maps.oomd_decisions);
++
++	if (spawn_holder(&idle_big, "idle_big", 40 * MB, 0) ||
++	    spawn_holder(&thrash_small, "thrash_small", 12 * MB, 0))
++		goto out;
++
++	/* Start pgscan sampler after holders exist so sample 1 baselines them. */
++	if (!ASSERT_OK(run_syscall_prog(ctx.react_skel->progs.start),
++		       "start_pgscan"))
++		goto out;
++	for (i = 0; i < 100 &&
++	     __atomic_load_n(&ctx.react_skel->bss->pgscan_samples,
++			     __ATOMIC_ACQUIRE) < 1; i++)
++		usleep(20000);
++	if (!ASSERT_GE(__atomic_load_n(&ctx.react_skel->bss->pgscan_samples,
++				       __ATOMIC_ACQUIRE), 1, "baseline_sample"))
++		goto out;
++	if (!ASSERT_OK(run_syscall_prog(ctx.react_skel->progs.stop),
++		       "pause_pgscan"))
++		goto out;
++
++	err = memory_holder_trigger_pgscan(thrash_small.path);
++	if (err == -EOPNOTSUPP) {
++		printf("%s:SKIP: clean file-cache reclaim unsupported\n",
++		       __func__);
++		test__skip();
++		goto out;
++	}
++	if (!ASSERT_OK(err, "trigger_pgscan"))
++		goto out;
++
++	if (!ASSERT_OK(run_syscall_prog(ctx.react_skel->progs.start),
++		       "resume_pgscan"))
++		goto out;
++	for (i = 0; i < 100 &&
++	     __atomic_load_n(&ctx.react_skel->bss->pgscan_samples,
++			     __ATOMIC_ACQUIRE) < 2; i++)
++		usleep(20000);
++	if (!ASSERT_GE(__atomic_load_n(&ctx.react_skel->bss->pgscan_samples,
++				       __ATOMIC_ACQUIRE), 2,
++		       "post_trigger_sample"))
++		goto out;
++	/* Freeze the recorded delta so a quiet next tick cannot clear it before the 1s poll. */
++	if (!ASSERT_OK(run_syscall_prog(ctx.react_skel->progs.stop),
++		       "stop_pgscan"))
++		goto out;
++
++	base_oom = read_stat_fd(stats_fd, OOM_THRESHOLD_STAT_OOM_DECLARED);
++	if (create_deficit(cfg_fd, ctx.test_base_id, 4 * MB))
++		goto out;
++	if (!ASSERT_OK(wait_terminated(&thrash_small), "thrash_small_killed"))
++		goto out;
++	ASSERT_TRUE(wait_stat_above(stats_fd, OOM_THRESHOLD_STAT_OOM_DECLARED,
++				    base_oom),
++		    "pgscan_oom_declared");
++	assert_survived(&idle_big, "idle_big_survived");
++	if (ASSERT_OK(read_decision(dec_fd, &dec), "read_decision_pgscan"))
++		ASSERT_EQ(dec.target_cgid, thrash_small.id, "target_was_thrash");
++out:
++	holder_cleanup(&thrash_small);
++	holder_cleanup(&idle_big);
++	ctx_cleanup(&ctx);
++}
++
++static void test_oom_group_and_reactive_allocation_oom(void)
++{
++	struct threshold_ctx ctx;
++	struct holder leaf_a, leaf_b, exempt_task;
++	struct memory_holder reactive_alloc;
++	int grp_fd = -1, alloc_fd = -1, cfg_fd, status = 0;
++	char grp_path[128], alloc_path[128], pbuf[32];
++
++	memory_holder_init(&reactive_alloc);
++	if (ctx_setup(&ctx, false))
++		return;
++	holder_init(&leaf_a);
++	holder_init(&leaf_b);
++	holder_init(&exempt_task);
++	cfg_fd = bpf_map__fd(ctx.skel->maps.config);
++
++	/*
++	 * Create a memory.oom.group=1 parent with two child cgroups and verify
++	 * proactive threshold OOM terminates both children while sparing an
++	 * OOM_SCORE_ADJ_MIN task in a sibling cgroup.
++	 */
++	snprintf(grp_path, sizeof(grp_path), "%s/group.slice", TEST_BASE_CG);
++	grp_fd = create_and_get_cgroup(grp_path);
++	if (!ASSERT_GE(grp_fd, 0, "create_group_slice") ||
++	    !ASSERT_OK(write_cgroup_file(grp_path, "cgroup.subtree_control",
++					 "+memory"), "group_memory") ||
++	    !ASSERT_OK(write_cgroup_file(grp_path, "memory.oom.group", "1"),
++		       "set_oom_group"))
++		goto out;
++
++	if (spawn_holder(&leaf_a, "group.slice/a", 20 * MB, 0) ||
++	    spawn_holder(&leaf_b, "group.slice/b", 20 * MB, 0) ||
++	    spawn_holder(&exempt_task, "exempt_cg", 12 * MB, -1000))
++		goto out;
++
++	if (create_deficit(cfg_fd, ctx.test_base_id, 4 * MB))
++		goto out;
++	ASSERT_OK(wait_terminated(&leaf_a), "group_leaf_a_killed");
++	ASSERT_OK(wait_terminated(&leaf_b), "group_leaf_b_killed");
++	assert_survived(&exempt_task, "exempt_survived");
++
++	/*
++	 * Pause threshold and verify a reactive allocation OOM inside a
++	 * user.oomd_avoid=1 (-500) cgroup is still handled by oomd_reactive
++	 * even though proactive_min_priority defaults to 0.
++	 */
++	if (!ASSERT_OK(set_threshold_config(cfg_fd, 0, ctx.test_base_id),
++		       "pause_target"))
++		goto out;
++
++	snprintf(alloc_path, sizeof(alloc_path), "%s/avoid_alloc", TEST_BASE_CG);
++	alloc_fd = create_and_get_cgroup(alloc_path);
++	if (!ASSERT_GE(alloc_fd, 0, "create_alloc_cg") ||
++	    !ASSERT_OK(set_cgroup_avoid(alloc_fd), "set_alloc_avoid"))
++		goto out;
++	snprintf(pbuf, sizeof(pbuf), "%lu", 16 * MB);
++	if (!ASSERT_OK(write_cgroup_file(alloc_path, "memory.max", pbuf),
++		       "set_alloc_max"))
++		goto out;
++	write_cgroup_file(alloc_path, "memory.swap.max", "0");
++
++	if (!ASSERT_OK(memory_holder_spawn(&reactive_alloc, 64 * MB, MB, 0, false),
++		       "spawn_reactive_alloc"))
++		goto out;
++	snprintf(pbuf, sizeof(pbuf), "%d", reactive_alloc.pid);
++	if (!ASSERT_OK(write_cgroup_file(alloc_path, "cgroup.procs", pbuf),
++		       "place_reactive_alloc") ||
++	    !ASSERT_OK(memory_holder_start(&reactive_alloc), "start_reactive_alloc"))
++		goto out;
++
++	if (ASSERT_EQ(waitpid(reactive_alloc.pid, &status, 0),
++		      reactive_alloc.pid, "wait_reactive_alloc")) {
++		reactive_alloc.pid = -1;
++		ASSERT_TRUE(WIFSIGNALED(status) && WTERMSIG(status) == SIGKILL,
++			    "reactive_alloc_killed");
++	}
++out:
++	memory_holder_cleanup(&reactive_alloc);
++	if (alloc_fd >= 0)
++		close(alloc_fd);
++	if (grp_fd >= 0)
++		close(grp_fd);
++	holder_cleanup(&exempt_task);
++	holder_cleanup(&leaf_b);
++	holder_cleanup(&leaf_a);
++	ctx_cleanup(&ctx);
++}
++
++void serial_test_oomd_threshold(void)
++{
++	if (test__start_subtest("no_reclaim_above_target"))
++		test_no_reclaim_above_target();
++	if (test__start_subtest("default_min_priority_protects_avoid_and_omit"))
++		test_default_min_priority_protects_avoid_and_omit();
++	if (test__start_subtest("priority_xattr_selection"))
++		test_priority_xattr_selection();
++	if (test__start_subtest("pgscan_delta_ranking"))
++		test_pgscan_delta_ranking();
++	if (test__start_subtest("oom_group_and_reactive_allocation_oom"))
++		test_oom_group_and_reactive_allocation_oom();
++}
+diff --git a/tools/testing/selftests/bpf/progs/test_oomd_threshold.c b/tools/testing/selftests/bpf/progs/test_oomd_threshold.c
+new file mode 100644
+index 000000000000..b89577b1e5a0
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/test_oomd_threshold.c
+@@ -0,0 +1,2 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include "../../../../kernel/bpf/preload/oomd/oomd_threshold.bpf.c"
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
