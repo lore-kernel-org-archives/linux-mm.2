@@ -1,92 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 57106606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:34:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 509C3606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:34:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kljfGE+U
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hW2snuN9
 Received: by kanga.kvack.org (Postfix)
-	id F25946B0610; Thu, 17 Dec 2026 18:32:47 -0500 (EST)
+	id DF2876B0612; Thu, 17 Dec 2026 18:32:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EAD566B0612; Thu, 17 Dec 2026 18:32:47 -0500 (EST)
+	id D9C756B0615; Thu, 17 Dec 2026 18:32:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D4DBE6B0615; Thu, 17 Dec 2026 18:32:47 -0500 (EST)
+	id C64156B0616; Thu, 17 Dec 2026 18:32:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 7E3886B0610
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:32:47 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id C09111C3CBB
+	by kanga.kvack.org (Postfix) with ESMTP id 832E46B0612
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:32:48 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id E6CF21C3CBB
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:32:47 +0000 (UTC)
+X-FDA: 85555077174.13.7E432CD
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 2CC3A4000E
 	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:32:46 +0000 (UTC)
-X-FDA: 85555077132.04.36F4D5D
-Received: from mail-oa1-f70.google.com (mail-oa1-f70.google.com [209.85.160.70])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 00EA7140013
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:32:44 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=kljfGE+U;
-	spf=pass (imf23.hostedemail.com: domain of 3G3EkawcKCO4RWQhTedWeeWbU.SecbYdkn-ccalQSa.ehW@flex--bgardon.bounces.google.com designates 209.85.160.70 as permitted sender) smtp.mailfrom=3G3EkawcKCO4RWQhTedWeeWbU.SecbYdkn-ccalQSa.ehW@flex--bgardon.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=hW2snuN9;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf04.hostedemail.com: domain of 3HHEkawcKCO8SXRiUfeXffXcV.TfdcZelo-ddbmRTb.fiX@flex--bgardon.bounces.google.com designates 209.85.161.70 as permitted sender) smtp.mailfrom=3HHEkawcKCO8SXRiUfeXffXcV.TfdcZelo-ddbmRTb.fiX@flex--bgardon.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797550365;
-	b=62RDiYaxw3Sg6rJB9D4fV2vLvSVWKIW2prEEjgjngPcVEA1i9oNrzMdcSor0FFi8yYOuA7
-	0DQQD9NKkRTKON8RLIEwhEh2iDltmqUlYGHEflXivA9IFp9pCFlRa00/N4P5NSSQUwZORs
-	VLIrI4GRE5sQU6uz6xUWbqSKw+era+8=
+	t=1797550366;
+	b=W68gWIsm0zFcZhj21iBWxwg9iPIKHXeHYMOeEOImn8bO59En5lGRkvpJX3gKrmTYTm2R/k
+	ThpGDNKHLdvh+8CYSpl12BWawxvFh1fXoGM3nuUSXWW5+oBLw0UBaLklBCRaEHwGPkb4LC
+	3Sl5f4BswMPWjlORBAXQtHLOc6PS40E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797550365;
+	s=arc-20220608; t=1797550366;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1smEq4ADMIkwTjRbUBaHFJUoinbG62Y974xKu3LjjFU=;
-	b=zPu8TYNI4SFIkacUHq/ukXzjpaz1LTeU606+qNW1mD5rnnUhHKwa7sD4B6U3DXeyn6S7ec
-	6CcGWWEMonowglOm8s+ha/I9YD436obAvC1qiOzc6RO1oc80NM/sjWtKINsAPdIEtOW2gZ
-	0FbAS/8BV98jGPATMtqQahfLT8pzgBc=
+	bh=GZAgrKfBypvLCDpg82l4rodAJn+icUSZJxLcQETwA3A=;
+	b=3idio4ZGD+3l71M1Hhrtywg4Ypc2qvZ88P+14B6Hd+uXyIcA4NfC2PrFGzgQzzZDPMMEvU
+	mGyLrgsmUmUeIyiPVA67j2OuLiI+D5ZAaosBWCcEvGGVbZDp/mkgeLDFLZWhd409DfqIi+
+	Qva+oOQBdVohLqPbuZroB+1obVkiP+M=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=kljfGE+U;
-	spf=pass (imf23.hostedemail.com: domain of 3G3EkawcKCO4RWQhTedWeeWbU.SecbYdkn-ccalQSa.ehW@flex--bgardon.bounces.google.com designates 209.85.160.70 as permitted sender) smtp.mailfrom=3G3EkawcKCO4RWQhTedWeeWbU.SecbYdkn-ccalQSa.ehW@flex--bgardon.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-oa1-f70.google.com with SMTP id 586e51a60fabf-45e6091d8a1so1197165fac.1
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:32:44 -0800 (PST)
+	imf04.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=hW2snuN9;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf04.hostedemail.com: domain of 3HHEkawcKCO8SXRiUfeXffXcV.TfdcZelo-ddbmRTb.fiX@flex--bgardon.bounces.google.com designates 209.85.161.70 as permitted sender) smtp.mailfrom=3HHEkawcKCO8SXRiUfeXffXcV.TfdcZelo-ddbmRTb.fiX@flex--bgardon.bounces.google.com
+Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-721c2283991so1137091eaf.0
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:32:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797550364; x=1798155164; darn=kvack.org;
+        d=google.com; s=20260707; t=1797550365; x=1798155165; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1smEq4ADMIkwTjRbUBaHFJUoinbG62Y974xKu3LjjFU=;
-        b=kljfGE+UWBTncmRR/385mSM7/62Od5b42FIXvMoQQtb5Dx2yaAn/XAfgLmjAtVjFoq
-         L0AFGt5vs0ZvsbIfmGH27p0vpV1DYLzmIqzn7EldEN2/2ipG4RbuuVBhYIF/YaU05v12
-         eHW1FvF8iURcXjutAybEEw6RbO2teIoSOc7nEyfrrC0/6yMlYxylQDxbaEHZEzyN8xrW
-         pUhWdAjnArAOqiN79oFNf+UHzDpMhBxZk5VH2XLc9UsUnD4Qf2GDGQV17QSY2beh8LMX
-         Xxj6a15YwlienILrGaPkhpa5CzkaIa9IsgnY0C6ya0D+CoMshUsuIH2iVFzQo3RyyiFC
-         6l8g==
+        bh=GZAgrKfBypvLCDpg82l4rodAJn+icUSZJxLcQETwA3A=;
+        b=hW2snuN9xfc06+O5BMUvvvROvybhRAaQ1Y0Z7ieSPSnxP71xgXyuAO32uZts6pwkok
+         j/0d0FobIuli5drjmWGIJRAA27UPzOS0aRGo9BlvpkgUB1sVqKQX64vnGlwbrrJ4kF1h
+         Gc7wIhztM/OUob1NW16DkWQ+1PLxTc8HMXqLHOeQfSndDi55xM2SSV1/A1fQVvPBnnLw
+         CeuHtqLvtJ193NWju2noZl7zNnRD0+2n25a56iO/hrvt7in9OpY56UQW+dCJ62SqMXvS
+         onAwmF6KA0L/249s1hV0ZnbnkuLjuiHcyX2YLXxZ+snpBkFp+j1m1epeM25VGw/l+1vD
+         hpxA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797550364; x=1798155164;
+        d=1e100.net; s=20260707; t=1797550365; x=1798155165;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1smEq4ADMIkwTjRbUBaHFJUoinbG62Y974xKu3LjjFU=;
-        b=OLmdt5GZoV/02O//e1a9+KTKnztngrLav5ZyV6xPOLn8a6vnZI0dhnTAQ8NjlBMboR
-         cKJrBIYz4C7e3TxMQCw4QX8yux4VPCv0pQGvv6O2/vaYD1kcK4MaSu5d6q4Ks5DMZ09P
-         qPmC4N4VxwKbO5hvm34sYSNUKy70hH4vUvmmsfnRr376B0a3czB0oZUGBVSbVmdvLjwG
-         OD7OtZMjAwTDwFnlTGWC6zWZCSMbtYFEUbdO9juLER3IqfwfS7hnNJLB1taEBb+s1llf
-         oLAiPUtYbA4uJy0iqQp2nhD2tylzLVqbnXtYURiOlS+vRuK1DIhCCIORzPCPDVcCfLlh
-         RQ3A==
-X-Forwarded-Encrypted: i=1; AL+hErESG1HHAYTWSZNVs0dwupnZnUqNAAW2hOYCvUpnpkcfp0KvrWDS74jquZlSJlsI8dlXfS5Met7D4g==@kvack.org
-X-Gm-Message-State: AB4q+uGPcfljGAGb9fVSFUoH5bfV+mKiKflEzlY3Mpzhc9pprjA/UCYW
-	A0V0NG4RS+G4OsqMT8lJU70ZvMPNiILOjHui7cARzOQu5ThHRH3TyHqVH4syLTCA/EJPICgQEG8
-	COm8ZknCxcA==
-X-Received: from ioej25.prod.google.com ([2002:a5d:85b9:0:b0:9eb:cda4:61ab])
- (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:6ecc:b0:4d6:90d4:6bb
- with SMTP id 5614622812f47-582736dcc30mr3085372b6e.45.1797550363816; Thu, 17
- Dec 2026 15:32:43 -0800 (PST)
-Date: Thu, 17 Dec 2026 15:31:47 -0800
+        bh=GZAgrKfBypvLCDpg82l4rodAJn+icUSZJxLcQETwA3A=;
+        b=dKZ6+hWRQM9avcD84PW0VqL2aADSRXV5faxqlKL/Wj4qeg4FH0JDkRYeD4rX8eJ6bk
+         SfjE+wT/N4Hhe92myNa+ZKsDN73XqQoi5k3hHhPQsYP/b4tx5+u2n76ezVjLtta3fJF5
+         mzHblB7R+dZau627u8GOYoPXFV/Wn4rnP5qV3m4l6r9HB4oz61rVlaS/TFLpu+b/iuu3
+         EniShELP+IL7cLegLqaPsqgMfanOLzA3BYloIhxsZanMeFruJ8NErcS8pB+f+3HgFXhP
+         DvBF3jl2pcFCWWCSKeA8DvauNZFg3IFUcq1uoeHAo/Wg6HNDGx3QmE6bIE1C854W/Fdh
+         xqvw==
+X-Forwarded-Encrypted: i=1; AL+hErFnQSN9ktcd6D8MmYJ/a7ZA8fy2ae/F6MgZD4JIEB69YPQ+7v/bn/Sktg3rqx7CbVtRLRVG5SL+Vg==@kvack.org
+X-Gm-Message-State: AB4q+uFfsYQGQ8sAU7SZA1AaAFaU2qILYlPUjJkAR2jDl4dn6HANyQ3N
+	jEgx1BzD5JH2iFA+E2joUEGQfso1Y2+iMMvOAuhiMhxg2BZJqz8sj3R7g+CH2eI1/f5FCu3jD/W
+	zPkd6bCHhfQ==
+X-Received: from iocou11-n2.prod.google.com ([2002:a05:6602:c30b:20b0:9ea:5700:bc42])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:612:b0:71c:2189:a83
+ with SMTP id 006d021491bc7-725d7e5800cmr2558452eaf.31.1797550364882; Thu, 17
+ Dec 2026 15:32:44 -0800 (PST)
+Date: Thu, 17 Dec 2026 15:31:48 -0800
 In-Reply-To: <cover.1797549893.git.bgardon@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <cover.1797549893.git.bgardon@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <dcf3fedd1f6b0e24506b5f69b29e2489abd9bed3.1797549893.git.bgardon@google.com>
-Subject: [PATCH bpf-next v6 18/36] selftests/bpf: Test userspace-initiated OOM termination
+Message-ID: <4787219a9d77118d9d1d612efd9a1bd59e36bd22.1797549893.git.bgardon@google.com>
+Subject: [PATCH bpf-next v6 19/36] bpf, preload: add generic bpffs map-preload
+ registration API
 From: Ben Gardon <bgardon@google.com>
 To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
@@ -107,19 +108,19 @@ Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>,
 	linux-mm@kvack.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	Ben Gardon <bgardon@google.com>
 Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 00EA7140013
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: pohk5adgtwd1oz6zykm5s5ogb7jwqjqg
+X-Stat-Signature: gxrb8paas6nnj8w1hycfiqyxehd1wc6k
 X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797550364-650053
-X-HE-Meta: U2FsdGVkX1/6Ze6aw8C0x+5XfSMa/hKSOdGMam90j4OLkrM3cuWoGroaos1REmLk5LEHdij0tA1Hr15jtftyCXGYpdH1AG6aX7c5NxeLJTvDFSRSBYOYJeURU0Sz41y7yI46vnwshRzBJ9NOf/D63Df0eCA+Mcxqo0ytJuGvp8uN1nmKdEaQz4Bb4YKBv5V3rfZ0x5quuajMT6+sTr+a7oeqI6XnlPcacUoXy+r+Asfk1OdhScqPGEuIzyeEa/oyiibxZetwiv2Ryl7o6RMnT6HENR5iua2s5+reCX90PR1wBUpQ3bP6HhYFOzZQwyz9ojJrCisj3FzwtNOvEt36EPq0wGRXLoItyOELOW+/lS80/M0AK88Dpoc1op/BLzYC35VmdCL0TXcST80Kjlm2ncLq14TAL+dXQr9uTVRYTlkuddJbw6fOuGLGe62qCTAp7Whv3793A9L7/B1bOETYpNG4SPkjESfSCTW6jYjtOPkWfwKnHF9qaImuetTvQPObezJrxfpo885zLGG8SGYaelAWOB1SY2K0FC1Qm0Uw8hsbu2y20jaovXo5ODHDs4GaY9qvBy3MEQYhq5JLzLcDGjWcHqpQ71naMSE3nqE4lNNRbe9tPbsqh4Hc0Gzhc4m7YO1sft1mKmkrpGDGiXCKomTqLCC45U0QC5SrXJVRd32HrWyEp9TgaS95q1+1bffEGfbioHj6fGVHqtLff6FBzVDKW6SeWLYumNLsG9plnBCrYfxkSPGhn6MhYQ9WS2EUPU2CDyga4HejubOFq2I6e+NZa/BBTiuMOub2XvgzEGWCZTMNJ4m4JkqFNstv8Ys8xvoOXdN2vCcsWf4e/zm3UzltVRW2BL2O39LlkyMH3abPjfqwS70rpUKHqjkdT2vF/OdAApRj8XdcfFS1UimtztHHEum78nOqyyzJcca91U4n20w14DTqHS1Lou7S0jCrIwBbnC/x0XQsczlyxnM
- J4Fri/Gl
- 0ViaTduu598mJVQAl3U4Q2PyImwVtjx/oR5TpOV8wT9fhto6VuAkwXo+RDOepYlNZY3OXQo2QCw57HYO88+RxtIMOYiZ7alwiqRya1i8lBdkp2m5w1RpUvzgEdZke4Po1N0gJ2KAExmm8XY+fD6k3kBfbPqZYhAflmzXmbynmbiefAq6Cbxv9tcBCLvjwFBlTTtsizcrCxCegoGmZEQLVAEMQSDzVcopRY7orsaryTFd+dzee6J1QvwYB1GA420ebrprKeLIJjtp+ZkNuFm1iNRpIyeIgoOhPMxXB7ngZm2d98LYS6mmzDxAcYLefxMF8HZsPv0kdihlFEYHWsCIIfBUEhrgw4E+Z+EFBw9l0xQsR4jOEiR9EeyScY9Iw01YspMy1ctlcKIbX3JRoRklAW/zZDgQpD+bI4D1AqRZ2yhOAWo6ZCYBM3fZgRP+OAy21wFXNifiNZTPrRCW3o+cszY1GoZRU1yRtaTcJ122aPwv4eh+OPRcbtveMAOWhY9OTa9AMW0zd4KkHjDagxMhQ392saxIy6nNZZOVmMBIpCz+B8GxWGcR8Ip/EEex6xyinYfkrszsGVkDJsWQ0olb26c71qUIxbz/5e7nGhfjAE4EutFYSqtZDqoaZj6f0lmYixR2DnS2yZ0+SCvJxSUkmJTsmcPzdr56w9k+tvc6svBpdHxITK0hW+lqQz6vJF9r21mL3ZXF3998Wqpy1eA19xssF+mw7pH9OTq3M3Fh6B8ruMh8VflM2riRf1dHBZE0Bx36Q7ezaEKNzmVfd2OnTIj91XGxFhcvOBXgzWbldQvfHaUzzPghKgyE5rpr7U/hEWpVxC74d32hXVmLDTClQTcVanIEQPtNhn9Mazx1UcEGwmqHmhbjGADaQMzzFWgL3Dg7OETEU9KSvBDooaA67BWyubw==
+X-Rspamd-Queue-Id: 2CC3A4000E
+X-HE-Tag: 1797550366-814234
+X-HE-Meta: U2FsdGVkX19fLpJ7YXUUsbonpFQVOFoIH+nUWNZwH2BJs+uYEUnUw+EDV2dafc9gOsnwVz4QxvsoNfwOJTszGRtcCctaQyJ6cpVt4ePForRvEYlGLU+3Ks8CEpyjHyj770GqWVhAaQv40DMjNhxXD0Rp/tLvjhWNCPMoAtGerNjWauZNKIFrKaOl12NkymVxUTPO7oQyFktpNexoUbb2mnG2hqYQddI68kAvTOaz9i0jCdfNj9rmJMbgrA02Wr1lu9hACtUUMwf7pPlmUZWFUZPg7IyrzJn2lkUUgvHcjUBTlb8+QXershC0R2qPqw85av3WHBdEsKKNvjkh/KqQ1Ife/GBq814HD32uGm52h3SZbeNWQ4nzTSvLTALP89K563lEYUTliUg3mGW53fBIYVdkRFb+GDttiT0aU1y4zVZkltHMvO7egWOTfSGuUSzS2Vy9e9QKyBX/sYKf4eqJHWpunQN+cm9cBLbl1yhimiBQiNXhZaqdxWWxp7C5uJTL46czJlJZ28j/k9W4xJdzWv34FvDYSExH/XJu1ZbN1R2tZ8UPI4S6ovE6M2Lg+ZIv4jPxbCYBnWiJIHV/JNpedhcAdnYj4cr+RnxkQk6HHkKrdmuxr8AucQV1p3tlGL0cS/3dKAJX3x9novhOpwOsRkyq2xiQWOn+tKayCEVjjsj33PZojsOFbSgF1qKC89ScOFB+rS+3tgyPXXWJ3BRPndJ8EN/0pb66mly6+RELynuHw/rV5KH3UwHQ6E6CrNnDtTeRFQBPK3la9QsVsl8sUVC//ve/fJq28XvGRQKk7SoUgW2BqpjdhRuKrE/dA4rDMkmd6O98hXrA/ecNKxw3clg/F7iGZkIyRvHDOe+zcAh0JN8fOuszU48+j6r8RZ4XrSU87j0AFqv+eD5aMd1v10Sg/QFg5BxLBQGlXAGjbfw1xTb/jqHL0PO/fuUOkGS1tDTWUo9zNt0XMNvuVTi
+ FPiaCe4L
+ C28SYgSePUBDNKeHlKQ6JHVoOYwe0BFxtWsRthVLMyum2MnITUFqv1eE7tYgfP3ha0WcFyi/IbgRIx1m6F25iTL+5y+XwWaNjIMu0BA3U1SOdhOxXiAoDKSJQWgi6gJeuhnbR4/HRhHWPw2gd3sL7PdxXu+oSwyHZKrVLwUVUQI2ZPnaa2UDsxZHkqcn95fXVuMUZBtA6ZaQZKJtR1C/tKU0l3VfqSv/SoMN+ckgv9fpjABWRBQK4Pebi2EOsnKKEKEpIa2wEySw9p0FLqx8s/WPJ6mtn0PGyomKatXN0Y9E3VHAq5XvlVxyyj57/973vGL5OCOgzqHvKdcJ8xY5VBAxr7dq6CL9C1zRYPgOEaolHhpkHUPqb+CKXP9qDtCFRAe0DB4KdTVSBDTtB20vt7I5WmHdC7kARpUTZMOHiZ/nqFxkkNDquZHB4Xj5zhwe9mThTMigBMNLsxA+ULoK00yjBGse/h9mIOE1ZN4QO3IN27QKVRUHdCHkb/NYxN28qGheUFXe9jX57sX9GAnNR6EVy46XwaI+XJVCIo5Oy6OCt7CM6BlN7oA7yVqn5hXPp6nkWb+I3kvWSSMe7Cy+0F/Zjmkwtidg/K3DFBFAaxpY4WPrSobwRoD5frwR1ufD4Gj8l+a8rkY6BxsfvS3dw2Dw/LbDBuBxNewxZ8B8LAguj0LSyMAUD2KX8PE04fjyZTBKNTGvAWcmr4fl757KneUxrgdwmm59WU3MJYzYKJpBK84QAOi90UJVhpDLe4WqlyjRNu1zjsCxOh8+H+0r9KfePRkdYTzHk5Y+5t29y83DqqXRUtPyc/9qLYKyK320gnyyt01j5B6nrRgLIvOk4YqEko4uhwLkJ4Pva
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -128,577 +129,193 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Test a syscall-triggered proactive OOM termination, which links the
-trigger program with a reactive OOM handler via a BPF map to convey the
-target PID.
-
-When a proactive caller queues a target PID and invokes
-bpf_out_of_memory(), the handler pops the PID, resolves it with
-bpf_task_from_vpid(), and terminates it via bpf_oom_kill_process().
-
-When the map is empty or the OOM was not declared via BPF
-(!oc->bpf_declared), the handler returns 0 and has no effect.
-
-Add independent selftest subtests verifying empty-map pass-through,
-OOM_SCORE_ADJ_MIN rejection, memcg hierarchy containment, init (PID 1)
-and invalid flags rejection, memcg and global proactive termination with
-memory.events oom_kill accounting, and verifier rejection of calling
-bpf_out_of_memory() from inside a bpf_oom_ops callback.
+Add a generic list-based registration API so preloaded BPF policies can
+pin configuration and observability maps into init_user_ns bpffs when
+mounted.
 
 Signed-off-by: Ben Gardon <bgardon@google.com>
 ---
 v5 -> v6:
-- Re-merged from proactive follow-up series.
+- New patch adding a generic list-based registration API so preloaded
+  BPF policies can pin maps into init_user_ns bpffs.
 ---
- .../bpf/prog_tests/test_oom_proactive_kill.c  | 359 ++++++++++++++++++
- .../bpf/progs/test_oom_fail_ops_oom.c         |  21 +
- .../bpf/progs/test_oom_proactive_kill.c       | 123 ++++++
- .../bpf/progs/test_oom_proactive_kill.h       |  12 +
- 4 files changed, 515 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/test_oom_proactive_kill.c
- create mode 100644 tools/testing/selftests/bpf/progs/test_oom_fail_ops_oom.c
- create mode 100644 tools/testing/selftests/bpf/progs/test_oom_proactive_kill.c
- create mode 100644 tools/testing/selftests/bpf/progs/test_oom_proactive_kill.h
+ kernel/bpf/inode.c               | 91 +++++++++++++++++++++++++++++++-
+ kernel/bpf/preload/bpf_preload.h | 34 ++++++++++++
+ 2 files changed, 123 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/test_oom_proactive_kill.c b/tools/testing/selftests/bpf/prog_tests/test_oom_proactive_kill.c
-new file mode 100644
-index 000000000000..9f8f7b27cefa
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/test_oom_proactive_kill.c
-@@ -0,0 +1,359 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <sys/wait.h>
-+#include <test_progs.h>
-+#include <bpf/bpf.h>
-+
-+#include "cgroup_helpers.h"
-+#include "memory_holder.h"
-+#include "progs/test_oom_proactive_kill.h"
-+#include "test_oom_proactive_kill.skel.h"
-+#include "test_oom_fail_ops_oom.skel.h"
-+
-+#define CG_A "/oom_proactive_a"
-+#define CG_B "/oom_proactive_b"
-+
-+struct test_ctx {
-+	struct test_oom_proactive_kill *skel;
-+	struct bpf_link *link;
-+	int root_fd;
-+	int cg_a_fd;
-+	int cg_b_fd;
-+	unsigned long long id_a;
-+	unsigned long long id_b;
-+	int prog_fd;
-+};
-+
-+static int test_setup(struct test_ctx *ctx)
+diff --git a/kernel/bpf/inode.c b/kernel/bpf/inode.c
+index 42292b699070..90e282951a00 100644
+--- a/kernel/bpf/inode.c
++++ b/kernel/bpf/inode.c
+@@ -493,6 +493,21 @@ static int bpf_iter_link_pin_kernel(struct dentry *parent,
+ 	return ret;
+ }
+ 
++static int bpf_pin_map_in_bpffs(struct dentry *parent,
++			      const char *name, struct bpf_map *map)
 +{
-+	LIBBPF_OPTS(bpf_cgroup_opts, copts,
-+		.flags = BPF_F_PREORDER,
-+	);
-+
-+	memset(ctx, 0, sizeof(*ctx));
-+	ctx->root_fd = -1;
-+	ctx->cg_a_fd = -1;
-+	ctx->cg_b_fd = -1;
-+
-+	if (!ASSERT_OK(setup_cgroup_environment(), "setup_cgroup_env"))
-+		return -1;
-+
-+	ctx->root_fd = get_root_cgroup();
-+	ctx->cg_a_fd = create_and_get_cgroup(CG_A);
-+	ctx->cg_b_fd = create_and_get_cgroup(CG_B);
-+	if (!ASSERT_GE(ctx->root_fd, 0, "get_root_fd") ||
-+	    !ASSERT_GE(ctx->cg_a_fd, 0, "create_cg_a") ||
-+	    !ASSERT_GE(ctx->cg_b_fd, 0, "create_cg_b"))
-+		return -1;
-+
-+	ctx->id_a = get_cgroup_id(CG_A);
-+	ctx->id_b = get_cgroup_id(CG_B);
-+	if (!ASSERT_GT(ctx->id_a, 0, "get_cgroup_id_a") ||
-+	    !ASSERT_GT(ctx->id_b, 0, "get_cgroup_id_b"))
-+		return -1;
-+
-+	ctx->skel = test_oom_proactive_kill__open_and_load();
-+	if (!ASSERT_OK_PTR(ctx->skel, "open_and_load"))
-+		return -1;
-+
-+	ctx->link = bpf_map__attach_cgroup_opts(ctx->skel->maps.proactive_kill_oom_ops,
-+						ctx->root_fd, &copts);
-+	if (!ASSERT_OK_PTR(ctx->link, "attach_oom_ops"))
-+		return -1;
-+
-+	ctx->prog_fd = bpf_program__fd(ctx->skel->progs.proactive_kill_prog);
-+	return 0;
-+}
-+
-+static void test_teardown(struct test_ctx *ctx)
-+{
-+	bpf_link__destroy(ctx->link);
-+	if (ctx->cg_a_fd >= 0)
-+		close(ctx->cg_a_fd);
-+	if (ctx->cg_b_fd >= 0)
-+		close(ctx->cg_b_fd);
-+	if (ctx->root_fd >= 0)
-+		close(ctx->root_fd);
-+	test_oom_proactive_kill__destroy(ctx->skel);
-+	cleanup_cgroup_environment();
-+}
-+
-+static bool is_init_cgroup_root(int root_fd)
-+{
-+	struct {
-+		struct file_handle fh;
-+		__u64 cgid;
-+	} handle = { .fh.handle_bytes = sizeof(__u64) };
-+	int mount_id;
-+
-+	if (name_to_handle_at(root_fd, "", &handle.fh, &mount_id,
-+			      AT_EMPTY_PATH) < 0)
-+		return false;
-+	return handle.cgid == 1;
-+}
-+
-+static int spawn_in_cgroup(struct memory_holder *h, const char *cg,
-+			   int oom_score_adj)
-+{
-+	char pbuf[16];
-+
-+	if (!ASSERT_OK(memory_holder_spawn(h, 0, 0, oom_score_adj, false),
-+		       "spawn_holder"))
-+		return -1;
-+
-+	snprintf(pbuf, sizeof(pbuf), "%d", h->pid);
-+	if (!ASSERT_OK(write_cgroup_file(cg, "cgroup.procs", pbuf),
-+		       "place_holder") ||
-+	    !ASSERT_OK(memory_holder_start(h), "start_holder") ||
-+	    !ASSERT_OK(memory_holder_wait_ready(h), "wait_holder"))
-+		return -1;
-+
-+	return 0;
-+}
-+
-+static int run_proactive_prog(int prog_fd, struct proactive_kill_args *args,
-+			      int *retval)
-+{
-+	LIBBPF_OPTS(bpf_test_run_opts, topts,
-+		.ctx_in = args,
-+		.ctx_size_in = sizeof(*args),
-+	);
-+	int err;
-+
-+	err = bpf_prog_test_run_opts(prog_fd, &topts);
-+	if (!err && retval)
-+		*retval = (int)topts.retval;
-+	return err;
-+}
-+
-+static void test_empty_map_passthrough(void)
-+{
-+	struct test_ctx ctx;
-+	struct proactive_kill_args args = {};
-+	int retval = -1;
-+
-+	if (test_setup(&ctx))
-+		goto cleanup;
-+
-+	args.cgroup_id = ctx.id_b;
-+	args.pid = 0;
-+	args.wait_on_oom_lock = 1;
-+	if (ASSERT_OK(run_proactive_prog(ctx.prog_fd, &args, &retval),
-+		      "run_empty_map")) {
-+		ASSERT_EQ(retval, 0, "empty_map_retval");
-+		ASSERT_EQ(ctx.skel->bss->handler_misses, 1, "empty_map_misses");
-+	}
-+
-+cleanup:
-+	test_teardown(&ctx);
-+}
-+
-+static void test_reject_oom_score_adj_min(void)
-+{
-+	struct test_ctx ctx;
-+	struct memory_holder w_protected;
-+	struct proactive_kill_args args = {};
-+	int retval = 0;
-+
-+	memory_holder_init(&w_protected);
-+	if (test_setup(&ctx))
-+		goto cleanup;
-+	if (spawn_in_cgroup(&w_protected, CG_A, -1000))
-+		goto cleanup;
-+
-+	args.cgroup_id = ctx.id_a;
-+	args.pid = w_protected.pid;
-+	args.wait_on_oom_lock = 1;
-+	if (ASSERT_OK(run_proactive_prog(ctx.prog_fd, &args, &retval),
-+		      "run_protected"))
-+		ASSERT_EQ(retval, -EINVAL, "reject_oom_score_adj_min");
-+
-+cleanup:
-+	memory_holder_cleanup(&w_protected);
-+	test_teardown(&ctx);
-+}
-+
-+static void test_reject_wrong_hierarchy(void)
-+{
-+	struct test_ctx ctx;
-+	struct memory_holder w_target;
-+	struct proactive_kill_args args = {};
-+	int retval = 0;
-+
-+	memory_holder_init(&w_target);
-+	if (test_setup(&ctx))
-+		goto cleanup;
-+	if (spawn_in_cgroup(&w_target, CG_A, 0))
-+		goto cleanup;
-+
-+	args.cgroup_id = ctx.id_b;
-+	args.pid = w_target.pid;
-+	args.wait_on_oom_lock = 1;
-+	if (ASSERT_OK(run_proactive_prog(ctx.prog_fd, &args, &retval),
-+		      "run_wrong_cg"))
-+		ASSERT_EQ(retval, -EINVAL, "reject_wrong_hierarchy");
-+
-+cleanup:
-+	memory_holder_cleanup(&w_target);
-+	test_teardown(&ctx);
-+}
-+
-+static void test_memcg_termination(void)
-+{
-+	struct test_ctx ctx;
-+	struct memory_holder w_target;
-+	struct proactive_kill_args args = {};
-+	int retval = -1, status = 0;
-+	char buf[4096] = {};
-+
-+	memory_holder_init(&w_target);
-+	if (test_setup(&ctx))
-+		goto cleanup;
-+	if (spawn_in_cgroup(&w_target, CG_A, 0))
-+		goto cleanup;
-+
-+	args.cgroup_id = ctx.id_a;
-+	args.pid = w_target.pid;
-+	args.wait_on_oom_lock = 1;
-+	if (!ASSERT_OK(run_proactive_prog(ctx.prog_fd, &args, &retval),
-+		       "run_terminate") ||
-+	    !ASSERT_OK(retval, "proactive_terminate_retval"))
-+		goto cleanup;
-+
-+	if (ASSERT_EQ(waitpid(w_target.pid, &status, 0), w_target.pid,
-+		      "waitpid_target")) {
-+		w_target.pid = -1;
-+		ASSERT_TRUE(WIFSIGNALED(status) && WTERMSIG(status) == SIGKILL,
-+			    "target_sigkill");
-+	}
-+
-+	if (ASSERT_OK(read_cgroup_file(CG_A, "memory.events", buf, sizeof(buf)),
-+		      "read_memory_events"))
-+		ASSERT_TRUE(strstr(buf, "oom_kill 1") != NULL,
-+			    "oom_kill_incremented");
-+
-+cleanup:
-+	memory_holder_cleanup(&w_target);
-+	test_teardown(&ctx);
-+}
-+
-+static void test_reject_init(void)
-+{
-+	struct test_ctx ctx;
-+	struct proactive_kill_args args = {};
-+	int retval = 0;
-+
-+	if (test_setup(&ctx))
-+		goto cleanup;
-+	if (!is_init_cgroup_root(ctx.root_fd)) {
-+		printf("%s:SKIP: not in initial cgroup namespace\n", __func__);
-+		test__skip();
-+		goto cleanup;
-+	}
-+
-+	/* Init (pid 1) must be rejected with -EPERM via oom_unkillable_task() */
-+	args.cgroup_id = 0;
-+	args.pid = 1;
-+	args.wait_on_oom_lock = 1;
-+	if (ASSERT_OK(run_proactive_prog(ctx.prog_fd, &args, &retval), "run_init"))
-+		ASSERT_EQ(retval, -EPERM, "reject_init");
-+
-+cleanup:
-+	test_teardown(&ctx);
-+}
-+
-+static void test_reject_bad_flags(void)
-+{
-+	struct test_ctx ctx;
-+	struct memory_holder worker;
-+	struct proactive_kill_args args = {};
-+	int retval = 0;
-+
-+	memory_holder_init(&worker);
-+	if (test_setup(&ctx))
-+		goto cleanup;
-+	if (spawn_in_cgroup(&worker, CG_A, 0))
-+		goto cleanup;
-+
-+	args.cgroup_id = 0;
-+	args.pid = worker.pid;
-+	args.flags = ~0ULL;
-+	args.wait_on_oom_lock = 0;
-+	if (ASSERT_OK(run_proactive_prog(ctx.prog_fd, &args, &retval),
-+		      "run_bad_flags"))
-+		ASSERT_EQ(retval, -EINVAL, "reject_bad_flags");
-+
-+cleanup:
-+	memory_holder_cleanup(&worker);
-+	test_teardown(&ctx);
-+}
-+
-+static void test_global_termination(void)
-+{
-+	struct test_ctx ctx;
-+	struct memory_holder worker;
-+	struct proactive_kill_args args = {};
-+	int retval = -1, status = 0;
-+
-+	memory_holder_init(&worker);
-+	if (test_setup(&ctx))
-+		goto cleanup;
-+	if (!is_init_cgroup_root(ctx.root_fd)) {
-+		printf("%s:SKIP: not in initial cgroup namespace\n", __func__);
-+		test__skip();
-+		goto cleanup;
-+	}
-+	/*
-+	 * Place the worker in an isolated cgroup under the test root so a
-+	 * global termination (origin == NULL) cannot trigger memory.oom.group
-+	 * on test_progs' own cgroup.
-+	 */
-+	if (spawn_in_cgroup(&worker, CG_A, 0))
-+		goto cleanup;
-+
-+	args.cgroup_id = 0;
-+	args.pid = worker.pid;
-+	args.flags = 0;
-+	args.wait_on_oom_lock = 1;
-+	if (!ASSERT_OK(run_proactive_prog(ctx.prog_fd, &args, &retval),
-+		       "run_global") ||
-+	    !ASSERT_OK(retval, "global_retval"))
-+		goto cleanup;
-+
-+	if (ASSERT_EQ(waitpid(worker.pid, &status, 0), worker.pid, "waitpid_global")) {
-+		worker.pid = -1;
-+		ASSERT_TRUE(WIFSIGNALED(status) && WTERMSIG(status) == SIGKILL,
-+			    "global_sigkill");
-+	}
-+
-+cleanup:
-+	memory_holder_cleanup(&worker);
-+	test_teardown(&ctx);
-+}
-+
-+/*
-+ * Serialized because bpf_out_of_memory() acquires the global oom_lock and
-+ * terminates processes via the OOM path, which would collide with other OOM
-+ * tests running in parallel under test_progs -j.
-+ */
-+void serial_test_oom_proactive_kill(void)
-+{
-+	if (test__start_subtest("empty_map_passthrough"))
-+		test_empty_map_passthrough();
-+	if (test__start_subtest("reject_oom_score_adj_min"))
-+		test_reject_oom_score_adj_min();
-+	if (test__start_subtest("reject_wrong_hierarchy"))
-+		test_reject_wrong_hierarchy();
-+	if (test__start_subtest("memcg_termination"))
-+		test_memcg_termination();
-+	if (test__start_subtest("reject_init"))
-+		test_reject_init();
-+	if (test__start_subtest("reject_bad_flags"))
-+		test_reject_bad_flags();
-+	if (test__start_subtest("global_termination"))
-+		test_global_termination();
-+
-+	/* Verifier rejection check for bpf_out_of_memory() inside bpf_oom_ops */
-+	RUN_TESTS(test_oom_fail_ops_oom);
-+}
-diff --git a/tools/testing/selftests/bpf/progs/test_oom_fail_ops_oom.c b/tools/testing/selftests/bpf/progs/test_oom_fail_ops_oom.c
-new file mode 100644
-index 000000000000..ba6b15c6e407
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/test_oom_fail_ops_oom.c
-@@ -0,0 +1,21 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include "vmlinux.h"
-+#include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
-+#include "bpf_misc.h"
-+
-+char _license[] SEC("license") = "GPL";
-+
-+SEC("struct_ops.s/handle_out_of_memory")
-+__failure __msg("calling kernel function bpf_out_of_memory is not allowed")
-+int BPF_PROG(ops_call_out_of_memory, struct oom_control *oc,
-+	     struct cgroup *cgrp)
-+{
-+	return bpf_out_of_memory(oc->memcg, 0, 0);
-+}
-+
-+SEC(".struct_ops.link")
-+struct bpf_oom_ops fail_oom_ops = {
-+	.name = "fail_ops_oom",
-+	.handle_out_of_memory = (void *)ops_call_out_of_memory,
-+};
-diff --git a/tools/testing/selftests/bpf/progs/test_oom_proactive_kill.c b/tools/testing/selftests/bpf/progs/test_oom_proactive_kill.c
-new file mode 100644
-index 000000000000..cd79031992a4
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/test_oom_proactive_kill.c
-@@ -0,0 +1,123 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include "vmlinux.h"
-+#include <errno.h>
-+#include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
-+#include <bpf/bpf_core_read.h>
-+#include "test_oom_proactive_kill.h"
-+
-+char _license[] SEC("license") = "GPL";
-+
-+/*
-+ * Maps target memcg cgroup ID (0 for global OOM) -> target vpid.
-+ * When empty (or no entry matches the OOM domain), the handler returns 0
-+ * and has no effect on OOM handling.
-+ */
-+struct {
-+	__uint(type, BPF_MAP_TYPE_HASH);
-+	__uint(max_entries, 64);
-+	__type(key, u64);
-+	__type(value, s32);
-+} target_pids SEC(".maps");
-+
-+int last_kill_ret;
-+int handler_calls;
-+int handler_skipped;
-+int handler_misses;
-+
-+SEC("syscall")
-+int proactive_kill_prog(struct proactive_kill_args *args)
-+{
-+	struct mem_cgroup *memcg = NULL;
-+	u64 flags = args->flags;
-+	u64 key = args->cgroup_id;
-+	struct cgroup *cgrp;
-+	s32 pid = args->pid;
++	umode_t mode = S_IFREG | S_IRUSR | S_IWUSR;
++	struct dentry *dentry;
 +	int ret;
 +
-+	if (args->wait_on_oom_lock)
-+		flags |= BPF_OOM_FLAGS_WAIT_ON_OOM_LOCK;
-+
-+	if (args->cgroup_id) {
-+		cgrp = bpf_cgroup_from_id(args->cgroup_id);
-+		if (!cgrp)
-+			return -ENOENT;
-+		memcg = bpf_get_mem_cgroup(&cgrp->self);
-+		bpf_cgroup_release(cgrp);
-+		if (!memcg)
-+			return -ENODEV;
-+	}
-+
-+	last_kill_ret = -ENOENT;
-+	if (pid) {
-+		ret = bpf_map_update_elem(&target_pids, &key, &pid, BPF_ANY);
-+		if (ret) {
-+			if (memcg)
-+				bpf_put_mem_cgroup(memcg);
-+			return ret;
-+		}
-+	}
-+
-+	/* Trigger an OOM in the cgroup so that the handler below is invoked. */
-+	ret = bpf_out_of_memory(memcg, 0, flags);
-+
-+	if (pid)
-+		bpf_map_delete_elem(&target_pids, &key);
-+	if (memcg)
-+		bpf_put_mem_cgroup(memcg);
-+
-+	if (ret < 0)
-+		return ret;
-+	return pid ? last_kill_ret : ret;
++	dentry = simple_start_creating(parent, name);
++	if (IS_ERR(dentry))
++		return PTR_ERR(dentry);
++	ret = bpf_mkmap(dentry, mode, map);
++	simple_done_creating(dentry);
++	return ret;
 +}
++
+ static int bpf_obj_do_pin(int path_fd, const char __user *pathname, void *raw,
+ 			  enum bpf_type type)
+ {
+@@ -1126,6 +1141,42 @@ static int bpf_parse_param(struct fs_context *fc, struct fs_parameter *param)
+ struct bpf_preload_ops *bpf_preload_ops;
+ EXPORT_SYMBOL_GPL(bpf_preload_ops);
+ 
++static LIST_HEAD(bpf_preload_map_providers);
++static DEFINE_MUTEX(bpf_preload_lock);
++static DEFINE_MUTEX(bpf_preload_maps_lock);
++
++/**
++ * bpf_preload_maps_register - Register a provider of preloaded bpffs maps
++ * @ops: provider descriptor; must stay alive until unregistered
++ *
++ * Registers @ops so subsequent init_user_ns bpffs mounts pin the maps returned
++ * by @ops->preload(). May sleep; must not be called from @ops->preload().
++ */
++void bpf_preload_maps_register(struct bpf_preload_map_ops *ops)
++{
++	mutex_lock(&bpf_preload_maps_lock);
++	list_add_tail(&ops->list, &bpf_preload_map_providers);
++	mutex_unlock(&bpf_preload_maps_lock);
++}
++EXPORT_SYMBOL_GPL(bpf_preload_maps_register);
++
++/**
++ * bpf_preload_maps_unregister - Unregister a preloaded bpffs map provider
++ * @ops: previously registered provider descriptor
++ *
++ * Prevents future init_user_ns bpffs mounts from invoking @ops->preload() and
++ * waits for any in-flight mount using @ops to finish. Existing pinned dentries
++ * are left intact. May sleep; must not be called from @ops->preload() or under
++ * a lock acquired by @ops->preload().
++ */
++void bpf_preload_maps_unregister(struct bpf_preload_map_ops *ops)
++{
++	mutex_lock(&bpf_preload_maps_lock);
++	list_del_init(&ops->list);
++	mutex_unlock(&bpf_preload_maps_lock);
++}
++EXPORT_SYMBOL_GPL(bpf_preload_maps_unregister);
++
+ static bool bpf_preload_mod_get(void)
+ {
+ 	/* If bpf_preload.ko wasn't loaded earlier then load it now.
+@@ -1154,8 +1205,6 @@ static void bpf_preload_mod_put(void)
+ 		module_put(bpf_preload_ops->owner);
+ }
+ 
+-static DEFINE_MUTEX(bpf_preload_lock);
+-
+ static int populate_bpffs(struct dentry *parent)
+ {
+ 	struct bpf_preload_info objs[BPF_PRELOAD_LINKS] = {};
+@@ -1186,6 +1235,44 @@ static int populate_bpffs(struct dentry *parent)
+ 	bpf_preload_mod_put();
+ out:
+ 	mutex_unlock(&bpf_preload_lock);
++
++	if (parent->d_sb->s_user_ns == &init_user_ns) {
++		struct bpf_preload_map_ops *mops;
++
++		mutex_lock(&bpf_preload_maps_lock);
++		list_for_each_entry(mops, &bpf_preload_map_providers, list) {
++			struct bpf_preload_map_info *maps;
++			int map_err;
++
++			if (!mops->num_maps || !try_module_get(mops->owner))
++				continue;
++
++			maps = kcalloc(mops->num_maps, sizeof(*maps), GFP_KERNEL);
++			if (!maps) {
++				if (!err)
++					err = -ENOMEM;
++				module_put(mops->owner);
++				break;
++			}
++
++			map_err = mops->preload(maps);
++			for (i = 0; !map_err && i < mops->num_maps; i++) {
++				if (!maps[i].map)
++					continue;
++				bpf_map_inc_with_uref(maps[i].map);
++				map_err = bpf_pin_map_in_bpffs(parent,
++							     maps[i].map_name,
++							     maps[i].map);
++				if (map_err)
++					bpf_map_put_with_uref(maps[i].map);
++			}
++			kfree(maps);
++			module_put(mops->owner);
++			if (map_err && !err)
++				err = map_err;
++		}
++		mutex_unlock(&bpf_preload_maps_lock);
++	}
+ 	return err;
+ }
+ 
+diff --git a/kernel/bpf/preload/bpf_preload.h b/kernel/bpf/preload/bpf_preload.h
+index f065c91213a0..aedd9eedef82 100644
+--- a/kernel/bpf/preload/bpf_preload.h
++++ b/kernel/bpf/preload/bpf_preload.h
+@@ -2,6 +2,12 @@
+ #ifndef _BPF_PRELOAD_H
+ #define _BPF_PRELOAD_H
+ 
++#include <linux/list.h>
++
++struct bpf_link;
++struct bpf_map;
++struct module;
++
+ struct bpf_preload_info {
+ 	char link_name[16];
+ 	struct bpf_link *link;
+@@ -13,4 +19,32 @@ struct bpf_preload_ops {
+ };
+ extern struct bpf_preload_ops *bpf_preload_ops;
+ #define BPF_PRELOAD_LINKS 2
 +
 +/*
-+ * Serialized by oom_lock (held across all handle_out_of_memory() invocations),
-+ * so updates to the global counters and last_kill_ret cannot race with another
-+ * handler run.
++ * Map entry filled by bpf_preload_map_ops->preload() for bpffs pinning.
++ * @map_name must be a NUL-terminated single-component name; NULL @map entries
++ * are skipped. @map is a borrowed pointer: bpffs takes its own uref via
++ * bpf_map_inc_with_uref() and never puts the provider's reference.
 + */
-+SEC("struct_ops.s/handle_out_of_memory")
-+int BPF_PROG(proactive_kill_oom_handler, struct oom_control *oc,
-+	     struct cgroup *cgrp)
-+{
-+	struct mem_cgroup *memcg = oc->memcg;
-+	struct task_struct *task;
-+	u64 key = 0;
-+	s32 *pid_p, pid;
-+
-+	handler_calls++;
-+
-+	if (!oc->bpf_declared) {
-+		handler_skipped++;
-+		return 0;
-+	}
-+
-+	if (memcg)
-+		key = BPF_CORE_READ(memcg, css.cgroup, kn, id);
-+
-+	pid_p = bpf_map_lookup_elem(&target_pids, &key);
-+	if (!pid_p) {
-+		handler_misses++;
-+		return 0;
-+	}
-+
-+	pid = *pid_p;
-+	bpf_map_delete_elem(&target_pids, &key);
-+
-+	task = (pid == 1) ? bpf_task_from_pid(1) : bpf_task_from_vpid(pid);
-+	if (!task) {
-+		last_kill_ret = -ESRCH;
-+		return 1;
-+	}
-+
-+	last_kill_ret = bpf_oom_kill_process(oc, task,
-+					     "bpf proactive oom test");
-+	bpf_task_release(task);
-+	return 1;
-+}
-+
-+SEC(".struct_ops.link")
-+struct bpf_oom_ops proactive_kill_oom_ops = {
-+	.name = "proactive_kill_handler",
-+	.handle_out_of_memory = (void *)proactive_kill_oom_handler,
-+};
-diff --git a/tools/testing/selftests/bpf/progs/test_oom_proactive_kill.h b/tools/testing/selftests/bpf/progs/test_oom_proactive_kill.h
-new file mode 100644
-index 000000000000..d3bf7596de21
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/test_oom_proactive_kill.h
-@@ -0,0 +1,12 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#ifndef __TEST_OOM_PROACTIVE_KILL_H
-+#define __TEST_OOM_PROACTIVE_KILL_H
-+
-+struct proactive_kill_args {
-+	__u64 cgroup_id;
-+	__u64 flags;
-+	__s32 pid;
-+	__u32 wait_on_oom_lock;
++struct bpf_preload_map_info {
++	char map_name[32];
++	struct bpf_map *map;
 +};
 +
-+#endif /* __TEST_OOM_PROACTIVE_KILL_H */
++/*
++ * Provider of maps pinned into newly mounted init_user_ns bpffs instances.
++ * @preload receives a zeroed array of @num_maps entries while holding an
++ * internal mutex and sb->s_umount, so it must not register/unregister
++ * providers, mount bpffs, or take locks held across unregistration. Both the
++ * ops struct and any returned maps must remain valid until
++ * bpf_preload_maps_unregister() returns.
++ */
++struct bpf_preload_map_ops {
++	struct list_head list;
++	int (*preload)(struct bpf_preload_map_info *);
++	struct module *owner;
++	unsigned int num_maps;
++};
++void bpf_preload_maps_register(struct bpf_preload_map_ops *ops);
++void bpf_preload_maps_unregister(struct bpf_preload_map_ops *ops);
+ #endif
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
