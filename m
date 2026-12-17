@@ -1,73 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 62E83606A329
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 07:47:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 70011606A329
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 07:48:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cCGx8iei
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUEvK4os
 Received: by kanga.kvack.org (Postfix)
-	id 37DB46B05B1; Thu, 17 Dec 2026 02:47:13 -0500 (EST)
+	id 8B1236B00EF; Thu, 17 Dec 2026 02:48:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 32EB46B05B3; Thu, 17 Dec 2026 02:47:13 -0500 (EST)
+	id 889776B05B3; Thu, 17 Dec 2026 02:48:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1F6B46B05D1; Thu, 17 Dec 2026 02:47:13 -0500 (EST)
+	id 777926B05B9; Thu, 17 Dec 2026 02:48:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id E34256B05B1
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:47:12 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 81687160224
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:47:12 +0000 (UTC)
-X-FDA: 85552694304.26.CCB7195
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 556266B00EF
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:48:21 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id E64508022F
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:48:20 +0000 (UTC)
+X-FDA: 85552697160.13.BAB31F2
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf23.hostedemail.com (Postfix) with ESMTP id B8AB014000B
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:47:10 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cCGx8iei;
-	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	by imf07.hostedemail.com (Postfix) with ESMTP id 0B80940007
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:48:18 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YUEvK4os;
+	spf=pass (imf07.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797493630;
-	b=UL0P4oYvgGG6nR+UNGZvo8u6BoKf4706P4CW3eWNixU3vHuFWvsCHo2X3Zmb1cpj/YbraJ
-	S6l4EdeK2Uox9WzLD27cOHU+9JuA8yEiNc2ilri/tVJAej1MKp4Hf+DH0WyJxBuveMegMr
-	nTAiBNu1dLhibdjux3VzSRIQNwSt+WM=
+	t=1797493699;
+	b=X+c9MD2tdlVtkcbPkKk4Or4IAzaQ0ZgOha/8hrfcbzb05xY6A4/QPDnKqUsJcI0jFdtqpO
+	wrWZ6mkZaJZU7z+PDvPF58dAswmwCTljHmU34jN91LLjq+k+SFSbJyzUmlxDkXqcY8AiSR
+	f0GbFXYdouYaZCUW6G8PHhsaEe/DXrc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797493630;
+	s=arc-20220608; t=1797493699;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=rsxmkmqODN6Fd8tPBFd009C4y4+FNoT9Jq87YtdLZvM=;
-	b=Hf/QWpWp/M8WdOgsqgQ3L9oewDbIGG263fC1UvPE1wF40DtHpqiGPX38vU848O/1gRJTup
-	07jcbuO803dfs+9Ai3sfHyP+TQN4ylLiHR/SkJAJKkQiEkNRv6rrnK9uFx3tSwnzpI+Gr7
-	fhkcQ/sh4IuES53JwoQ6zdqfjAuHXgc=
+	bh=hUY/2s1hwaQX1Q4vOC97kYa7xCcM/zAOehSpFijcSTc=;
+	b=7qwY1s+pbzSla5qrZKJQ9n+sMxHDaaolI1xqnV2QZ3Qv0mHhZmGyW+ODXCbO+JoszzQ8Oz
+	GTCNF8AGAbJ0Sq4AHARyxaHYOSVysiRQYeoASZ/KejT+57EaGVQyGAPe4fBWFCtxs/rQye
+	bCMcRqm9JGZwuB/eISZYgDdoYajgDh8=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cCGx8iei;
-	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YUEvK4os;
+	spf=pass (imf07.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 497EA618BD;
-	Thu, 17 Dec 2026 07:47:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 949811F01569;
-	Thu, 17 Dec 2026 07:46:51 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 8D94461948;
+	Thu, 17 Dec 2026 07:48:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0C011F00936;
+	Thu, 17 Dec 2026 07:47:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493630;
-	bh=rsxmkmqODN6Fd8tPBFd009C4y4+FNoT9Jq87YtdLZvM=;
+	s=k20260515; t=1797493698;
+	bh=hUY/2s1hwaQX1Q4vOC97kYa7xCcM/zAOehSpFijcSTc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cCGx8ieisVomOVoRCtaftwQ+HulD66xehLJVrAy6y4vhA+zRdCGJGDIiNsQQycCQg
-	 9CcRAFLrfk57VkzI8GeqBwHU6hpD2x9zYmKqccDfsVfREwq30QzXjmGdbYILm2NKuD
-	 /fdnfX2mT4gTpRyvj2lFQ9WkGxoCFjog//dCTPhHTJNd4Ax0NRTMC3vlh5GkrG4xO3
-	 WGunOTVyxKGYoHsbbFPUDqZYzvAjnN6w8nwZCZrDlGT6tkViLIwatH5kLmoztMDT+b
-	 aKCY5U7z4VM1ep5+sJVeFluWbj507QheGPTbiL3ITRAJ/Bee9ajLhGbMmLGMAub2cK
-	 Wtw/VmzdFN4aA==
-Message-ID: <1d2cce68-7037-4210-a17e-58889cd979d0@kernel.org>
-Date: Thu, 17 Dec 2026 08:46:48 +0100
+	b=YUEvK4oshHrOOuIx2eXlS2/8PxmacLFr+/aWDvY2Wl0cwNQk1+sY9Af1XFZ8hpDja
+	 DZBJVa3sft5hBOjHlSFWYMYxrkK8Y03/UrVVeNlvOyyoOX/w66FWpbnVzeqianseT2
+	 INCZDKQ/kE8JHLSnXxeJwh9BI+Jk1MmvKgTgvqPE8yCeH7TYben6DgysUfgKFVrlsF
+	 phbMKjfmkk3g8cPk8IWEbLvxvhzNNlwKIJzckgbVmqbYn5gvqYuBgYCu40PSxs4g7U
+	 2yrlWsypfAlA4Ny0WvKG7vHC9KNcSZlsUD859QiiCzKkSjfs7bJTcMqYnFORWRieC/
+	 g2sxsCkvUz+bw==
+Message-ID: <c398a184-a224-4a83-89ae-10dd7c883012@kernel.org>
+Date: Thu, 17 Dec 2026 08:47:55 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 17/28] mm/util: don't copy a third page of an unaligned
- folio in snapshot_page()
+Subject: Re: [PATCH 18/28] mm/shmem: don't pin inodes in the huge shrinker
+ without __GFP_FS
 To: sashiko-reviews@lists.linux.dev, Zi Yan <ziy@nvidia.com>,
  Matthew Brost <matthew.brost@intel.com>,
  Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
@@ -102,10 +102,11 @@ To: sashiko-reviews@lists.linux.dev, Zi Yan <ziy@nvidia.com>,
  Kemeng Shi <shikemeng@huaweicloud.com>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
- <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>
+ <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
+ Chris Mason <mason@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-17-294d43c772ab@kernel.org>
- <sashiko-outbox-274709@kernel.org>
+ <20261216-fixes_core_4-v1-18-294d43c772ab@kernel.org>
+ <sashiko-outbox-274710@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -152,21 +153,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <sashiko-outbox-274709@kernel.org>
+In-Reply-To: <sashiko-outbox-274710@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: B8AB014000B
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 0B80940007
 X-Rspam-User:
-X-Stat-Signature: w1sio6y1qizbjfmznbdbbsua5pgpppe4
+X-Stat-Signature: ktd96gy69qybxgczqed4m4jhicouxddr
 X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797493630-61592
-X-HE-Meta: U2FsdGVkX19JSVpD6z/yXeDOJSIxr5RkA1jRYO6NgUDeS7MTuuw73VjhqaFvtE7rbZmsNpSN8vM1am0uvmC0ysy/00yChx05EBPSe6EzpreQjr9D9FfzPkQ/01YDh/jZ4yjPlSZuozQgqOtpfkCRHffNMpIjny3a6KltFKYYA60LpMGFGIW+MrYm1DPYoodzxvlKNHdkoVtlznS5Ahl/D+ceUrhbilPbKgWRxeckjiUcv4bgEq2GGXFcSbLQ7ZamR5ThIyxAcNaOnL3zuZ6KGi1tsVn+tLhU5M8q2c7sbDXY3ZUvv4pK7NIN3rB0U4A60B3iDNoF+hvdkPyERdmcwEIXz+AOz8/ERJ75hecJnp6nAm0bHNKR/e/xNr2hAec/N0+yh/YTSLAi6qbtiHtU5+oehCukW0TYzgBPBv9qcC2h5HduNpBAAF9ezElRybftwh4es2icayDqbYzudk+7yDOPNg41gdSZ3FX8Fiz/Diyh+uj4nuI7E8lUxC66ikBXYYnpohc+uexO69pRjKV1osYTP9skhJCHxdwXHYhLkLDKcUjK25YgQ0UbscGuNYfawGIMKQJK4TuDWH0kU/tvhc3umKDAUY+Yce3WxxTkPvJKkMreSVha6PLWS//kwDZYgXaWtmD08jOfqZc+hPsI/1bwUjpVC889YBxEGdIzXsovJAYAbNuwlSzjI/2i/gTW+k/hkiJR2+jJZMqwzm+ZILlrbL1wYGCZPHMXMwZ3hdfD5bHgfF2NhsvfP6lXPthqdltNblvs2f/woXbI/GWF7yL9InbYRRvZobyeyhpUaUBEd1m3ad7Sje+wpsuwjqEeC8/U1oWzqETD5Q4q+uhEpxq91EnGIDotIzyfQo2uNEY+nkpU/OmXJXaBJXvdWY/w7gMQCHstQOVD+B9lMHzKjyGUY607LWFhfpEX9x93orlAYwsIh3Zbmbi0BMZ1joyux1W7xGsaAAsUPmUDOCu
- wgBoccM4
- srzsY4Ch94d54Xwcrw0kfGHq/eomiUwlOne6N4WkI0duoCRJS2DABH4Tcq6dhWFH+gfIaxOOVxeIubz3Akth6p64S8O9+gMiYySriwOKm0PE4/yJQTsuXLC1seDaUXSAVxYfpIZVaTGDmEUYpdVl46+90u+joUUHEkSpz5cpYZLeG715LkHm9ShL5fTx/4WDAvHKElhhqB1tZSO6lJLNlaXdUgr/99Eqvpqty1+Qgj89ovdiCPEAzGMrK77cFApJKuD9TSQTqxlPlS3CR1smEbubX27Fn1JZvGVp7+BkSmJzVd1gOwOdhzKuYQ5Ycfr/WT25GhdvhzlHZbKRqAM/1PvukZ2j3QavQo0QqYPKJIjnVjQ6quS7kUMMoP9qHCkkIjinyi6CoYYeNYPAxdlYRjd3iIVfDoV32jzdCNfRE7IAB2C8U2edoe7H2Nve8lILX5mdm0vEzVC0sC0js8eDYa6grS4o3ZtlVMG1nNzRsDNpeIm9YmQIuPmX5qEVo6wdVZOUjjontvxQwGwnAy9wqcAS2jP1wu/v22cuKRl94qa4hr5shEyAor1CkpAbHdxKKxQcx9lw12189jh8S+Flc0XeieDnkWZ9kHDqLlXpospzvQmZOOctenDNC7w==
+X-HE-Tag: 1797493698-299113
+X-HE-Meta: U2FsdGVkX18FvpFcrNJ5WE0fsklfNRvPJuq/vtQi3X7VWq9fbDyIH8x342UAtFyZ51aF/0AIuglReKaEhNUGCi5HztGzcpUxvGZ7riMvF1PgHCU7MgcXjEWpKuGXSH925xK7pI46wv1tk+2r4c1zlpDORcmmBkInyXfen8vSv5zmS9/8ZRxss33oHizU6l5UvWtn71KR6l4MbICYu7bb10wbRs2niE1D9EnMjQK3hpA6dVWAAKoTb393QXBb4ne5FPMZOAvqVOH3FXwG5bmkX7aLikiZKm6a+R31eEhVrnvn11wwzrL4ScWxh0O9EjAE5ZCYUiJBCMdAXL5JDNBELKDS/hnCDfeIYhfeAlQM0KdrFfryazNeE8PUig57KIGDhfMs2zOuqEeMcnXNHHMjYIH1orJLg0wi1tTVVbtY6eWXXHdNelxRu+4e1d69bsqlK6JqzDfaiTLO3U7BGaznb4l5Mg47Aj4MjE7ywheIZlGvBMuQt8P4xUV8mjEZ13/xmBizNIu2MnxLQhRUlPdWDpKzZj9Dtw3iyM0XzA1bI1AtSPnVTrymhpflJcklCHrjICHYa8IkrjhTKbHbj6wVxQJMJRzc7AXH2q/2Ripq414XYPSbqhitjg38CHf6CxjGAdFaaVfCCoo9G0QrsnT+9tZ4m28hPK8vavRbQqn7raJ3ClDwdsOtpOGdE+2XaenGz6NWa5hJie+MLPXo+FTq96b6L1+O9GaxBbqtwOLQ6Ag9GUPu9JQJXe93VUtrHemBYhiyBhJjvnLFtZNXSqLGO1oxznEWh6Hfd6ckQTdCXgoPOvd01SjfuAh2AGe91nvXtKYMBVqcmIDqDWsndUwO9SQZ7siYPfLa5D1ez5iYceQoUyBBg6H1bf945UsJAMMHMC91rcsC+zh0n/VURAWHgsZNYLuq+6ESha3kBshkfJDdEBBfEm0x2YLCQ8MdrDWUi2WQO2WKaBg7XTU/qAD
+ 7YcbswGS
+ F5Th43f47cLYyRsvBuA2ULg6C2XPU/O4j7EVwmk+lFtiVs9XYmSIqmqjlt4jx65QwUx851M1MYiu9CH8UXkS8TKcLEF2gabNxMBZdCqVnIiviM2vFy0ymds0UI3sU0jZZacEkfb/ToKc8+417Ioreg9duw82h3ayRWYBrjn/1uPGk1x71Xh1XQmuzgNpu9iXz9wlkck+pQxcGqMTeC35p20PBZJMHlq3YDcPyrY0jqBfEjoGeGmJluqMvpd0w0NOX/9yGgmU5gCBvg/uOqFjg162kg5pkvedCmjlWe3CnajnfRHpwus/zet2eYFg1ekYI7Ao/NMPG+C6BhZE26bJyLVpcMq0oZSl/BcXsStwxENDcpRjOKaziU/bJB9wXMQbFWrbCvRUjfIgL71zblWARj9Fz7g4lE97WKElNibdb0sgM+VvdvJbP6fVqc9rItQYh9RfvMnqUlsEDL2PtPASv59OPX3ailFEZsUdo/Yu6Zo43+VWOEBmLZcPtEMhGnrh5TWXn4Pzo+Pycr6Bf5XejCBV1hkfgasslrMIeNZMXpU2MyM3PAEVNTvCZbo5t/OHOQAeH37TgVJ9e2Dkcs/kb2nK41kAGCiHpcIU99T/LMo9xBjwEeb94MIy4eA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -178,40 +179,63 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On 12/17/26 08:39, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] mm: snapshot_page() skips retry when unaligned folio fails
->   nr_pages > 2 check
+> - [Medium] mm/shmem: shmem_unused_huge_shrink() walks shrinklist even
+>   without __GFP_FS
 > --
 > 
-> commit c542510f3862cb6a0f67100e7b8656c83b667398
+> commit d2254c7eae8b4c3ef58ad5fe6fdfee29c5e96242
 > Author: David Hildenbrand (Arm) <david@kernel.org>
 > 
-> mm/util: don't copy a third page of an unaligned folio in snapshot_page()
+> mm/shmem: don't pin inodes in the huge shrinker without __GFP_FS
 > 
-> This commit avoids copying the third struct page in snapshot_page() when the
-> folio's head PFN is not aligned to four pages, preventing an out-of-bounds
-> read during a concurrent split of an order-1 folio.
+> This commit passes the gfp mask into shmem_unused_huge_shrink() and skips
+> grabbing temporary inode references in shmem_unused_huge_isolate() when
+> __GFP_FS is not set.
 > 
->> diff --git a/mm/util.c b/mm/util.c
->> index 8073af6708fbc..ef572bdff4a1c 100644
->> --- a/mm/util.c
->> +++ b/mm/util.c
->> @@ -1438,7 +1438,7 @@ void snapshot_page(struct page_snapshot *ps, const struct page *page)
->>  		memcpy(&ps->folio_snapshot, foliop, 2 * sizeof(struct page));
->>  		/* On races, or when freeing pages, we can read 0. */
->>  		nr_pages = folio_nr_pages(&ps->folio_snapshot) ?: 1;
->> -		if (nr_pages > 2)
->> +		if (nr_pages > 2 && IS_ALIGNED(ps->pfn - ps->idx, 4))
->>  			memcpy(&ps->folio_snapshot.__page_2, &foliop->__page_2,
->>  			       sizeof(struct page));
->>  		set_ps_flags(ps, foliop, page);
+>> diff --git a/mm/shmem.c b/mm/shmem.c
+>> index 52d061d054562..44311de947be5 100644
+>> --- a/mm/shmem.c
+>> +++ b/mm/shmem.c
 > 
-> [Severity: Low]
-> Should snapshot_page() also retry when nr_pages > 2 fails the 4-page
-> alignment check?
+> [ ... ]
+> 
+>> @@ -885,11 +886,11 @@ static enum lru_status shmem_unused_huge_isolate(struct list_head *item,
+>>  		return LRU_SKIP;
+>>  
+>>  	/*
+>> -	 * Do not grab temporary inode references if eviction is disallowed, as
+>> -	 * we might later put the last remaining one and deadlock (e.g.,
+>> -	 * swapoff).
+>> +	 * Do not grab temporary inode references if we might not be able to
+>> +	 * put the last remaining one: without __GFP_FS, or if eviction is
+>> +	 * disallowed (e.g., swapoff).
+>>  	 */
+>> -	if (atomic_read(&info->stop_eviction)) {
+>> +	if (!(scan->gfp & __GFP_FS) || atomic_read(&info->stop_eviction)) {
+>>  		spin_unlock(&info->lock);
+>>  		return LRU_SKIP;
+>>  	}
+> 
+> [ ... ]
+> 
+>> @@ -1002,6 +1003,7 @@ static unsigned long shmem_unused_huge_shrink(struct shmem_sb_info *sbinfo,
+>>  
+>>  	INIT_LIST_HEAD(&scan.list);
+>>  	scan.sc = sc;
+>> +	scan.gfp = current_gfp_context(gfp);
+>>  	if (sc)
+>>  		list_lru_shrink_walk(&sbinfo->shrinklist, sc,
+>>  				     shmem_unused_huge_isolate, &scan);
+> 
+> [Severity: Medium]
+> Should shmem_unused_huge_shrink() return 0 early when !(scan.gfp & __GFP_FS)
+> instead of walking sbinfo->shrinklist?
+> 
+> Because scan.gfp is invariant across the walk,
 
-We really don't care. In particular, we will not make this code a horrible mess
-because of some corner case that is just hard to handle, and likely will go away
-once we can pack things again more tightly.
+No, I deliberately moved this close to the actual inode pinning side, because
+otherwise we start creating an unmaintainable mess with random __GFP_FS checks
+all voer the place.
 
 -- 
 Cheers,
