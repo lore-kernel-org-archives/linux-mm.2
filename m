@@ -1,123 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 070D2606A33B
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 18:11:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4177D606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 18:12:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e3FVZ/u8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8tW1eIQ
 Received: by kanga.kvack.org (Postfix)
-	id 092396B05DA; Thu, 17 Dec 2026 13:11:38 -0500 (EST)
+	id 52EF56B05DB; Thu, 17 Dec 2026 13:12:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 01CE16B05DB; Thu, 17 Dec 2026 13:11:37 -0500 (EST)
+	id 4D8826B05DD; Thu, 17 Dec 2026 13:12:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E25B56B05DC; Thu, 17 Dec 2026 13:11:37 -0500 (EST)
+	id 3C7416B05DE; Thu, 17 Dec 2026 13:12:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id BD7DC6B05DA
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:11:37 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 5B5171A03DD
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:11:37 +0000 (UTC)
-X-FDA: 85554267834.16.34E149B
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 89B4BC000D
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:11:35 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="e3FVZ/u8";
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf28.hostedemail.com: domain of heyheyco@gmail.com designates 74.125.82.49 as permitted sender) smtp.mailfrom=heyheyco@gmail.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 166326B05DB
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:12:13 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 999851203C3
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:12:12 +0000 (UTC)
+X-FDA: 85554269304.18.1CCA4FF
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf07.hostedemail.com (Postfix) with ESMTP id D37E84001C
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:12:10 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=c8tW1eIQ;
+	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797531095;
-	b=KHOurSDbp1a+8glZH0j3K4dxOOnArVvz1rd592gwWOU30mqHMFDE6OjfMNgResLuPCycXC
-	gyzAwBb1LEhIbHFTFqhN4ICFue2E5AvQIaw+PrA2JiGs6ujS/MMIHsQz3fXQfVbmb75L9v
-	w+6uVukfVzGHRQb+MmSju5zx2nTWgOQ=
+	t=1797531130;
+	b=wpa7r8SyFBxa8xA5TbpzqCu7aI/eQHX/ukMV5nJK+MmSN0tZsRTB6WGAaSZzbYumLM14Ad
+	g7aclu0ywK3V8HZDl1FxiGMJD7T8vInYKtiV6DSYVeoezgPk7evkXAt7zKWg3a3N7DE/qq
+	KuzXh0HIbhEdn2fMRNcFFhIRJaZNhrc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797531095;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797531130;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=oJvVJavdaR+s/xWJkdndFwcWoGdoG3GO9g+FqH94dIo=;
-	b=Uv58KtSOOhQ6ot5GcU2IXS8/XXtcxoHicHP0o+7ew4UxV9E2EtWETCy4QSKWkQNcye0Z3b
-	ypnBuKc7KVBzRJKiwzOjuWHms6roY73GhRmtOSgl7vtMSQeLRG3qbbwEV4fwQJ++nKz6mH
-	OIPVbC6XEUuvPuP7F9sbYGkjF/7QMhE=
+	bh=j6td+v4oHCKiHd3zfnVJrk0PbpRGGHNbqQJX9XWB0pw=;
+	b=QpRPsqBLfie1UUKSYKkPrRgrwZ0dWeNlmuEimTz3PKntN27lSLYuMr8eBlZbJuPeod+ygr
+	3MzSfHBNlLfpgGhZrhXvlL1dpITGOAgqxrXpFOJkugIOk+8UXeeAYiJkBzZf8xWR1okb8c
+	ChVYbijjBxYH+QLHOwQaN3ET382Aczg=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="e3FVZ/u8";
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf28.hostedemail.com: domain of heyheyco@gmail.com designates 74.125.82.49 as permitted sender) smtp.mailfrom=heyheyco@gmail.com
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1a3c08d6928so1519746c88.0
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 10:11:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797531094; x=1798135894; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oJvVJavdaR+s/xWJkdndFwcWoGdoG3GO9g+FqH94dIo=;
-        b=e3FVZ/u8F0jKY4vdeguySHwv6DcrOxL5YbQbf9Axgt8uMUJWHGwsMFfs9vNZpq1ZqU
-         v6IeWWaKq+iv/JCFMeU96TqdXOAU8vrc2OiJtyzYQZ+neFNlR6z9BZaI26AIbbgODMFa
-         1PEqAG4FOb1cpoI917PQoyBr69XbYs3WHLjG9QDA5zP3IzHNFBDbgofggI8Q3rXbeIAM
-         hM0wnkofQyZmWVw0Gezo+GRSDKTAwsR1VMiK2EP6MEQAeNrupFAG8Mv5Pp1nBIb38KL5
-         yQWlL50Sa+m9Sci7FZtXd1Sp6M3/IVazhvwmef0ni5NE5xNfyX7JFXfhTwebf4EBWuSS
-         K/Tg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797531094; x=1798135894;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oJvVJavdaR+s/xWJkdndFwcWoGdoG3GO9g+FqH94dIo=;
-        b=MtSh1qJR6BxSyEQf7i6kLWn9ti3CnPhxScPxvApvtuW2uSjHJXizIhaR0q4dP+ZUFx
-         a4gXrVqZw4A5NB1MQ2t4NRzmdoLxVqhbuaKdgdcqvfQqAxPGvSJFTsFibzHoqiCmh3Ly
-         2Vvaq+8jbNcmTIrZHefKJsvggJTSQIEicnUrvG47SrzWm8MDqbMUlLD+s0wT0ur1CNZf
-         T8EfUAnB9jEZh9UL+f9qNIGEp19yCoZajIpDtQKQpGxSZQgjpvij0wSoKEescD3dYtJl
-         /LF0qQ6J+M6nqlNgYoNZpWQh0gKwk9y8XXslAmHEpn+al5Up62x4mQzizFEawRBO4n/6
-         YPxg==
-X-Forwarded-Encrypted: i=1; AL+hErGh1ZBHQF0+F5Cr3HO7LGlMCOFgQpU+TCa1hO+CAmOIRartIGvQO33bShH3WVMYU4/X2VSmqwXZEw==@kvack.org
-X-Gm-Message-State: AB4q+uH3ZoKiizqD9MQbSBMctUE1NBP4h/19s8R3mxBIvJi9WDJmgDOJ
-	+0mdYy3G7EVcGWkevX5vhyruutBDIPecSeLjt9Zmidpk1tq3cUXVMzZX
-X-Gm-Gg: AZFdTZfuSL7BXmlljRY5NAaWp1C8Al2ZH4vNDdToN1dBYpBdz3CDLvF2bB11hVisUfO
-	GkXjEHILGO2dIIi5up5pHSRNtNIpw0+vtC9aoE57ToD8di4y7ySaKsm8GymrwLZ1Aw/mQXQ6p/E
-	G99zTJW+x1qPs8uI+EL2BdN2UAGDZ5YKuMknSYq3zMKiH6vGcqidEaRcY2037NwzCVG9CMsf1BX
-	UiSCQ69ZdyrVzTFCmBtaU2E73bE3G2obK8fGg9hiure+nthZrpCFafsrmzT1Ybn5bRezpV1d0IK
-	/48UNoHY+ql4uELWw7UsqZRqfCtcYvk8j7xy0p/D0z0fR5o7IdatfxMSnQcy9avxOuaXNcv++XB
-	ayfSatIQf62NFflTcUbVV81UVzw2XNnLCbZVCJ/lo7GnIJ1ZK234kmOhmflIwcZ2uQZp8GFAF5J
-	S5LaDWSdyXr+Zd2ptPEUpBUfKnVqVsnDxF/GHFiVhmiucJBs9JmtWOdwLuwSGxCrUq2m13WK2eV
-	m7rdo7JL+gATCKdsCkWqPWP8kh1hjSqiGQOnwcB+gYCfVxTwu+KxA48obIGTPDRzgukYfGzxgKN
-	tcjGcoorKdBizOJmjGfiIxW8R7MfTw5XCvjQO2nG6QUsvf2lgQmo5FxGJ5DMzhCqPxn3lk4Ll+l
-	iJ5OtWo6ltciI72eViRpi+fmROu7bN2KS
-X-Received: by 2002:a05:701a:ccc5:20b0:1b7:7922:68b8 with SMTP id a92af1059eb24-1bc0a2201ebmr2368824c88.5.1797531094141;
-        Thu, 17 Dec 2026 10:11:34 -0800 (PST)
-Received: from dev-oss-0.tail8d7c7c.ts.net (c-73-70-201-200.hsd1.ca.comcast.net. [73.70.201.200])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d92absm19416808c88.13.2026.12.17.10.11.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:11:33 -0800 (PST)
-From: Qian Xiao <heyheyco@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Matthew Wilcox <willy@infradead.org>,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Krystian Kaniewski <krystianmkaniewski@gmail.com>
-Subject: Re: [PATCH v3] xarray: fix index jumping backwards in xas_find_marked()
-Date: Thu, 17 Dec 2026 10:11:31 -0800
-Message-ID: <20261217181132.2249852-1-heyheyco@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261202170644.8b79f3de9e4e9c1df1b85e0f@linux-foundation.org>
-References: <20261124213424.2224554-1-heyheyco@gmail.com> <20261126190847.3064508-1-heyheyco@gmail.com> <20261127222110.3755894-1-heyheyco@gmail.com> <20261128191203.6d8a42b8a55809048367f903@linux-foundation.org> <20261129235255.848478-1-heyheyco@gmail.com> <20261202170644.8b79f3de9e4e9c1df1b85e0f@linux-foundation.org>
+	imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=c8tW1eIQ;
+	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 56D13605FD;
+	Thu, 17 Dec 2026 18:12:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 189731F000D9;
+	Thu, 17 Dec 2026 18:12:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797531130;
+	bh=j6td+v4oHCKiHd3zfnVJrk0PbpRGGHNbqQJX9XWB0pw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=c8tW1eIQUYBgMD56lFDBZ5ZTDgcVz0bUERb+uJ/7CRFma3PZEr1qUMJ/gib2zicXm
+	 FA5xlIVNoGyXIH0tItM/2LtO/XWBme5KvF6QF28YoM+kqa3k5cLqunmvcdcw2sUuFg
+	 5D/7TF31CgcU8uUt/pWGo1pLm4K/MVqvseMFcxjl72+ANS34kKIverogfUfmAaNPLc
+	 p1WznUkhHTTA5LAp6dh8sW6BSoogBfiD99Evuff+uuDJN4Wn9ccvFz2l1fYzf0ZSa0
+	 va1cQRMY3eYDlyKQIoHGgqSqHQ9v1z/Ta0YU8PppFlHA8x84h+rkelxbQdfaUknIbm
+	 HTuXoRUe+M7NQ==
+Message-ID: <sashiko-outbox-275876@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] mm/gup: check write access in memfd_pin_folios()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ding Feng" <dingf3ng@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>, "David
+ Hildenbrand" <david@kernel.org>, "Jason Gunthorpe" <jgg@nvidia.com>
+Cc: "Yiming Qian" <yimingqian591@gmail.com>, "Keenan Dong" <keenanat2000@gmail.com>, "John
+ Hubbard" <jhubbard@nvidia.com>, "Peter Xu" <peterx@redhat.com>, "Liam R .
+ Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Gerd
+ Hoffmann" <kraxel@redhat.com>, "Vivek Kasireddy" <vivek.kasireddy@intel.com>, "Sumit
+ Semwal" <sumit.semwal@linaro.org>, =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, "Philipp
+ Stanner" <phasta@kernel.org>, "Kevin Tian" <kevin.tian@intel.com>, "Joerg
+ Roedel" <joro@8bytes.org>, "Will Deacon" <will@kernel.org>, "Robin Murphy" <robin.murphy@arm.com>, linux-mm@kvack.org, dri-devel@lists.freedesktop.org, media-ci@linuxtv.org
+In-Reply-To: <20261216181137.9736-1-dingf3ng@gmail.com>
+References: <20261216181137.9736-1-dingf3ng@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 8ohcjxniu8wzbgf7rmzjur1x1zuirqgu
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+Date: Thu, 17 Dec 2026 18:12:08 +0000
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 89B4BC000D
-X-HE-Tag: 1797531095-68117
-X-HE-Meta: U2FsdGVkX18JTZj6kYiQp8Ch00v82vJQ2qZnwnBuq3Kc0JIFjaLTGqMuCuVdFFOZSHRYoZbYdVsImegnCmtgv14AVGzcYC0sfbRCzI2ryDxzc5edWlZmqRAe/FzJJ5hiPEuMQY5Nl9ZS2b38q2fEuswY8DDr5tHb0C5cYCi+AfA/mnjmlKqMUL+JEe2lDZQlXIaJHnsOMEGmSol445lV1a7aOI2rZ+x0o1ss7FqpdgBTICIQXjZG1mkbgi/x7N/e3s++QkKULlVasengXEWmtOlLfZhLJLe0emtQutCIbhJsF/y8CsK77uLywtEuvXn1HN68j/PYCIVOPeg+kIu1My1pSyU2uIur0yCaVd856A281LgulbTPLqmwvD74/HOoW3o2a0nWHc7OBIWp31wSwzmwJZAosKivFeSXF+x+R/Rqh7CL+1o8qrN31QvsZszokoHA6RK4jPA7LxYCE5O2eibjF/han2KgpC4ZpB3rOjR81Uml2l+VFNTGwx9CzwrsrCFkAMgHJMpopX19icu2ijupORGo5S80ueytCZ/SosVx+qoeOTvECu8YDiDVb/cuyQrYsLBem2LtvwypDlcRQ7DabJTk5unrx9OJuN5B/H1BJ0RIw+hK2WHEhv7MPFTPInHmWjPtGjLH4ScyeYObo/E2xEhKHA+erqsGVdb/hURRKGZrYYUSM366sqP8H8SQj0qlYVZFg9Wh4989U5nkDyuUDvz6Xs6Q8XSngg0oMrEtiZZRjbErPtVjz9g79zkmpfa7WafAlNLU3p4U1pFwUy6K+gqIPBlRYKMqNhogNF3P3A6NfjFIFgP7WPY7fSmsi5Nuuy7JS7iTyX9OYMAUpVYATC12m1o6REPiFDxGLgtT0+ZFDD+Fe14YYcTnx/edTr/Kh18AxfcrhTo9Pm5+J9wPOsyjhkUPBQX3W4ECAOTH4cBuqKCbCIDWAKTYM9iMNFtYEv9Wcp/l9SeOVrL
- TLV6F+kj
- upnnuGYKfKr/f4NN4hOX5jFhjQtWrl8vTt6uNbroehJPvJmeSIbDrVejdutHkQtC0q00LwLKsWb3Gf2Z9zf6wHiyJSdk/V05sIPaSuzPHl6bRjO8b53+XgASE7y5n0kRsi2MsYnfcWLeU4xMKQQdpZPnaXdFw4LN/zaWYrryxwXmTf1/cDt2rg09vzd2xHNsFkoPNkfIiRs2hIFhNMo5BmVFSJC0FLWYq92hh8IB0Lrjn4f1IEaOHuKRtyvp0WqfaCjQqc7iuyJVVWKcUwOyrO/4MiuB43bm+byEFaqGjY8IjK/8PObHDxQDdBsCz2hdNB06rII27clJeBNuD3k/L2W0nF88rYhNIua/Lf3ep/IVhh7mglrz+fqL9ZNoYxOAPNSWnpRDlpy6v4ytOCfjyXrAWuZ8AMFXzH2jq7XRG6XxzZMkBL72F6cc4gagWJq//v6Fn5hh7Xh1q3jJkAwDdXoBYfaAo0fUogp0J1M3mIYR7R+IYEgRVYMd3cQgppXYzRWcsffupFF5Pe5oMH0O5HLZABJik4yHKo/BNtuN18No8TW4HcoVrJbyFVQzVDeJ6/shHVjGD2PbOM/EZfcNqMl//ynxOF79+jCNr6PanBzj6jcT+LkSqDuWBIL5p64wGptTIYAtCanjEEG7GdDyuUSepRYcwEEw+xgZFFnB1w5XVHJY=
+X-Rspamd-Queue-Id: D37E84001C
+X-Rspamd-Server: rspam03
+X-Stat-Signature: 3u73qneerxq91j5csjaqus8i6rcioei8
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797531130-338108
+X-HE-Meta: U2FsdGVkX18LAbZN8hHrpKIA8l27TVy2LpesGjGESqyEzVoui3T3RLvdAx4SukFJbKB0I+mCCYfh0Qx82sBg5M9PlZDEoFZ7u8moHdJA69YG/VVdLlBu6aV2RFd8WqL5bgZhr0G+LBa8AdElSCmwc/S8XgzMDCQVE7RjXgiAApqOiOsBBC6OKLJHIOyGx07ghe9w/1SdKcPOp/lOYUVmHMjSNoa7Rr9uCm/gCdQwd+TLMOtvqOtzAZE4pnQTdUpZIjvho1E4qplTmbqv5cqihUfIMONgc3ZjTyIf1u+bt/iSunC/cFXNWoqyMNhGFhp8rxU6Eb+3/90O4dcfIbm6z+hVM5aaTtXEd58jGfsXfVmuvN2q3lwcjCPEzey0o+diRqGJFCerW7bgmYikUHpZdCIN5RrolE0PmF+G8a20njui8QNFihHvg7s2O9jEdTfvaaXrOi8Zwb81kHxwcMyhrzS8KSIXixMKlnVJC5VwDlh2ZJ+0kNQRtm3nBOaHhMxRFqW5nmqZJzW+HhJIRA12fAnxatzurGrsEK11FysR4S0ZcC2HuxzxGXqHX6AOIrjXqxHFfIlHfzZCn0E6v7VgaQ1ib+xwLL55R5ZmscK01LRLLFKaL2SGP71HhsA37JmnAo5n7kO48s3bQUAA5Ffied53aVztBaUuVdhKs2SSe0m+SGdup0G7vB707N1VcQz171dqOcZENSmljsRm1mKky/0pam5S/9mo9Z3dQub2jMf3XcKwQ9hrRCNYdklqXscPsLGksvgyED3lCp1bH2nJxSJEYybKeHWJWO5n+zGL+BdARjbfKnwSeV5K7mtpwslO271VUqdMi0C9fwBv6/MWGK8bk/+1g04w51AzugCe//eeY41krAMlmOz0Pr7Qbpdo+3ivWwxc7T++W+8YisZR6y9BC/O/i3OajIPjp4ET7ECupx5KfxKDDJwTjiEa0Xft+ql8ZvyDl9vkUT0AfOG
+ OOoL7efE
+ 6Nw+oyY6xHLDUsTBaOhvEjaLAtzubBdvDKu6vX1vyFoYcOOJSQ0i2S+gcSEt+76qWSZIbZF3nHy0zKgmm23OkAIaPgka86lAwB8lvM7gurWLqqo9Y9v9OPbjNHEOJi2Nsb6f3DRPCfCDCRy0n4oFYupcUtxGPA00dctS+LrIge6tX4LDrQbwOJeONhVcIGxzn+PrZUfUvG1S7kIxc2EIS6zCo7gSA9Z07CyowpRBWaXQY8wevuPoGGW9FllfBbdB1ksAAGEvSmPmaVQTP9gDP8x76pQcYYkas4oOQZ28OMfd23QHcAFrI/0IkH5xAtWI76J6mBttkHZA7eRl11dt4Yak69SQYJfOhywrkGRoOOCj5Rm2T3C/gDTtpSVN5BEkXswr16mCu8Mf7QqBjJSUzmpRpYGkFOXyJXJ4zXe1uDrpMmUvQhmqto2Oq6Uok2eYCBECCfoGlTAl0Xy+ssbl6fHvpFq6B2vFG5cycWpZbzKwkeBQXAy/28bP0LMBLcTZTdQYAGyDFwNUmp4RkWwHZoFq4PYDE5tyE488Tjr7oKr0fE9FuLcVAcN/kJ2YM/RSJufhcgSAcE547kLk7/SBXBdFIRm0hJp9j/sjJIIzeCgAbYal0snrqskvFaQX/UGx4BPFD8gQ2d8LyEedMuOj8O9Yl9CXGx32JYdv1FW+Q089iGV+sMrbmzatNRQnlCYqumpHjAsUwhqdLvh5U0zrxUssTv6ND9LrI7SBSK1vmxBfMc+yu6axoxCPeb5AwM8Q/QPnVFXMsxHn8E6m/hGbXZ5F94DfOxlXJ4V7BPGKT4tTI5dKdNwAFLqD/UgotJyHs++qe
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -126,14 +102,78 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 2 Dec 2026 17:06:44 -0800 Andrew Morton wrote:
-> I've temporarily turned your patch into a series of three:
->
-> 1: add the test
-> 2: add your fix
-> 3: add a (needed) -fix for the Sashiko thing
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] mm/gup: memfd_pin_folios() unconditionally checks write access
+--
 
-I noticed the xas_find_marked() series is no longer in mm-unstable. Is
-it on hold, and would you like me to look into the races flagged in the
-follow-up review?
+commit 14e55b189e728d5b5a164740a311d34baba548b1
+Author: Ding Feng <dingf3ng@gmail.com>
+
+mm/gup: check write access in memfd_pin_folios()
+
+This commit adds shared writable-mapping access and seal checks to
+memfd_pin_folios(), keeping i_mmap_writable elevated while pinning so
+F_SEAL_WRITE cannot be added concurrently.
+
+> diff --git a/mm/gup.c b/mm/gup.c
+> index ace9e6832a397..6b920da7870f1 100644
+> --- a/mm/gup.c
+> +++ b/mm/gup.c
+> @@ -3598,6 +3598,24 @@ bool file_is_memfd_compatible(struct file *file)
+>  }
+>  EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
+> =20
+> +/*
+> + * Applies the access and seal checks of a new shared writable mapping of
+> + * @memfd. On success, i_mmap_writable is raised, so F_SEAL_WRITE cannot=
+ be
+> + * added until the caller lowers it with mapping_unmap_writable(). After=
+ that,
+> + * memfd_add_seals() fails with -EBUSY while the folios stay pinned.
+> + */
+> +static int memfd_pin_writable(struct file *memfd)
+> +{
+> +	int seals =3D memfd_get_seals(memfd);
+> +
+> +	if (!(memfd->f_mode & FMODE_READ) || !(memfd->f_mode & FMODE_WRITE) ||
+> +	    IS_APPEND(file_inode(memfd)))
+> +		return -EACCES;
+> +	if (seals > 0 && (seals & F_SEAL_FUTURE_WRITE))
+> +		return -EPERM;
+> +	return mapping_map_writable(memfd->f_mapping);
+> +}
+
+[ ... ]
+
+> @@ -3648,6 +3671,10 @@ long memfd_pin_folios(struct file *memfd, loff_t s=
+tart, loff_t end,
+>  	if (end >=3D i_size_read(file_inode(memfd)))
+>  		return -EINVAL;
+> =20
+> +	ret =3D memfd_pin_writable(memfd);
+> +	if (ret)
+> +		return ret;
+
+[Severity: High]
+Does unconditionally requiring write access here regress read-only
+IOMMU_IOAS_MAP_FILE mappings?
+
+iommufd supports read-only file mappings (IOMMU_IOAS_MAP_READABLE without
+IOMMU_IOAS_MAP_WRITEABLE) by clearing pages->writable in
+iopt_map_file_pages() and rejecting writes, yet pin_memfd_pages() still
+pins them through memfd_pin_folios().
+
+As a result, read-only mappings of read-only, append-only, or write-sealed
+files now fail with -EACCES or -EPERM (lazily on domain attach if the IOAS
+has no domain yet).  This breaks QEMU guests using read-only shared
+file-backed memory with iommufd and would regress stable kernels.
+
+Passing a write-intent flag to memfd_pin_folios() would let udmabuf and
+writable IOMMU_IOAS_MAP_FILE enforce write checks without breaking
+read-only mappings.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216181137.9736=
+-1-dingf3ng@gmail.com?part=3D1
 
