@@ -1,99 +1,110 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5F85E606A32C
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 07:55:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 20611606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 07:55:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eNVx5kqc
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Dx4dIAFJ
 Received: by kanga.kvack.org (Postfix)
-	id 739F76B05CE; Thu, 17 Dec 2026 02:55:15 -0500 (EST)
+	id AE4126B05D0; Thu, 17 Dec 2026 02:55:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 711976B05D0; Thu, 17 Dec 2026 02:55:15 -0500 (EST)
+	id A94606B05D1; Thu, 17 Dec 2026 02:55:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 64E1D6B05D1; Thu, 17 Dec 2026 02:55:15 -0500 (EST)
+	id 9D1BB6B05D2; Thu, 17 Dec 2026 02:55:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 47AFC6B05CE
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:55:15 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 36FA1A021C
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:55:14 +0000 (UTC)
-X-FDA: 85552714548.10.8783307
-Received: from mta1.migadu.com (out-212.mta1.migadu.com [95.215.58.212])
-	by imf08.hostedemail.com (Postfix) with ESMTP id CC48B16000A
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:55:08 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=eNVx5kqc;
-	spf=pass (imf08.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.212 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 7ED5D6B05D0
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:55:25 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 6FBEC40227
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:55:24 +0000 (UTC)
+X-FDA: 85552714968.24.88C9E8C
+Received: from mta1.migadu.com (out-226.mta1.migadu.com [95.215.58.226])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 2B30710000A
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:55:21 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Dx4dIAFJ;
+	spf=pass (imf05.hostedemail.com: domain of hongfu.li@linux.dev designates 95.215.58.226 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797494112;
-	b=d7TPj74FGywoNukdfmuRTdj6NmIt+AxFZKHeXx1sMoR6MNi+aX7mqSWIDI5WcIugDk8r8l
-	onZ4pbtKPLmLAlUNwoIhjkeGF844rEPMQS4rea83yxN/u5MOWxT+nB7GDw8zWDoArugJHj
-	PbfPq5zLg199AEWK99sZvV3B4Bys4Fg=
+	t=1797494122;
+	b=S0NYi5GMl31emoxB6yQHVJup/3bqIN3uiUw2Eu6Xx56MAblqxonsxPrYJ85YskL1yzR+MY
+	EKwuvDIdZ9ogb+JL/o1nSCkq5/yyeWObS1hIfIz94uGO5nNeDqHMnGezn1JXYWLaU+fh0A
+	3N522dA/5rz3HRPo1MC70YmfR2MlnzA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797494112;
+	s=arc-20220608; t=1797494122;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=OGsCFc1fhdd6r3JK/MrnH6eaORoD5GKfDA4lCMcqdvo=;
-	b=YjIF+QaaZ/1ahFLxtsvOzkk/82q5NvbtEb9XkIgSwgibjX6EkX6UGRI8HJb9fywM0jpxFr
-	/tNMfQkUyS6EDK8z/Pp5oLZ6c9hncvaEUuTcxyD23i1UKyp83mDuwqXVJh9ANCNZ0v4sgu
-	tpC8coAGG75UPZvelY5FlwY+F9R0dPo=
+	bh=sSxn0Qs4MPR4R0AeIagk6i4nYb4cnzNXnxOD/Oujp5c=;
+	b=TXusm6LIwyXQSQrSa2zeOfubgGDZS/52Ygo+5bPc+wlZm2r8tlVZ3HPgy5j2TAWILIfYbx
+	171qRNPBuKKNQGT3+nooS03svBYnSBgMhGHYa7dQMiENc3vbdwWJcZo0xXZyFCgzM0kFCm
+	dGXO2OEPDlGY7Qq+Mr3nSGTbTXGz+3c=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=eNVx5kqc;
-	spf=pass (imf08.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.212 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
+	imf05.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Dx4dIAFJ;
+	spf=pass (imf05.hostedemail.com: domain of hongfu.li@linux.dev designates 95.215.58.226 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=1FZpfHJHWiTcesoeVxYpAUiZ0XrOS+pZkoGzM1vvTUk=;
+DKIM-Signature: a=rsa-sha256; bh=2m+k4/KVNfqT92Wt8LqVmfjACsV+dFfoFZMdm3ZwI+M=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797494102; v=1; x=1798098902;
- b=eNVx5kqcMnArw4GAVfKXubwa58Rl0zxiqwtHNf37YS247+Vy084yqYa4cP5jJDSdXc8l5r6s
- 0Lbaqg4Zx0+kTHB8o3U7qPNgjrIC1PTqqmAEy23lA3smhoCw0nx15J08Krd20wtNQFxgPoT/xsQ
- tlAD9CWbp2+795rsQEd/gt9I=
+ t=1797494120; v=1; x=1798098920;
+ b=Dx4dIAFJGL+f8Yt1rS6WwneOV2tKJp7bonuaId3iUmqv57HLiGTeEXpk8MzA7Amnwu6aWaqG
+ QWCWcoXuDpznpLCoBTS0bi6vN7UIGEeBa+kga9C4DWqv0hbL/8zXdEV/e3Gt2yS0z4SIseBNN0S
+ DPe3ZtWjjReNso0lZ8EJs5p4=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 6cc042eebc2951ba;
-	Thu, 17 Dec 2026 07:55:02 +0000
-X-Mizu-Trace-ID: 6cc042eebc2951ba
+Received: by smtp.migadu.com with ESMTPS id 97a9cc899d2b8fd8;
+	Thu, 17 Dec 2026 07:55:15 +0000
+X-Mizu-Trace-ID: 97a9cc899d2b8fd8
 X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+Message-ID: <b3f96316-d571-4e17-a5ee-2365d222c135@linux.dev>
+Date: Thu, 17 Dec 2026 15:55:06 +0800
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH] mm: memcg: remove the redundant rcu_locked flag
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261217071515.382495-1-hui.zhu@linux.dev>
-Date: Thu, 17 Dec 2026 15:54:45 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: hongfu.li@linux.dev, dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
+ kexec@lists.infradead.org, Hongfu Li <lihongfu@kylinos.cn>,
+ media-ci@linuxtv.org
+Subject: Re: [PATCH 1/3] iommufd: charge memfd folios to the mapping owner's
+ cgroups
+To: sashiko-reviews@lists.linux.dev, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ David Hildenbrand <david@kernel.org>, Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
  Andrew Morton <akpm@linux-foundation.org>,
- cgroups@vger.kernel.org,
- linux-mm@kvack.org,
- Hui Zhu <zhuhui@kylinos.cn>,
- Yosry Ahmed <yosry@kernel.org>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <E7615F7D-7C93-4E50-9F1A-3E07901499A8@linux.dev>
-References: <20261217071515.382495-1-hui.zhu@linux.dev>
-To: Hui Zhu <hui.zhu@linux.dev>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Stat-Signature: rq5mw555z3dmo1pz9kkudjrshpf9uewx
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>,
+ "Gregory Price (Meta)" <gourry@gourry.net>, Dave Airlie <airlied@redhat.com>
+References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
+ <20261215-b4-for-memfd-cgroup-v1-1-124d43ed4e63@kylinos.cn>
+ <sashiko-outbox-272768@kernel.org>
+From: Hongfu Li <hongfu.li@linux.dev>
+In-Reply-To: <sashiko-outbox-272768@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 2B30710000A
 X-Rspam-User:
-X-Rspamd-Queue-Id: CC48B16000A
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+X-Stat-Signature: hswq17n9jo91af9ihnn4yj399mkfh865
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797494108-626637
-X-HE-Meta: U2FsdGVkX184fQu80s8M9pkNFLAlGi/s85kjEyP3qCzd6O63EFUKfmMJCpxYsVnDE1O3wHCkqo3/hh1TVcJ8A8Ehqk4ZxT5CMcVXgcGHu9j+4MldEi1HK9P6zjgWdyaYXX7Vv5hRFhVa4NKEXUK5HKRdm7fen6iEbwfdtzfNit3/Pg9lFUG8RxQr4O4tDsN7E9d0MVTysylNdyRlib7go25URLXL1zF1sZ2axXhRoe8+pwZ37BVtCF0SKyPKiXjYPJ+kL7tD4ibdDc88hyFSFmNALYkGXjlTqQZmzBooWUD+I2hmGsoaqI3bZIvVJmN0q+1L/JiJT1t2YUYWyVJUtSh1iazmrgBIGmG2PUnCh6BIADRloJ10cuerPxTWWL76s/T1/xgKsDR2d8GQ9ef9/daEVbbA/D38uueC80rbghJx+Xt2eJZ+t9TdHYkzURzhgaCXyEEva5DZXzVeKoG+UmqMzRMCmm90NUMRYCk2kLjpjCuPSgmwW1KXWDidaTMXbj5bm9QrEqASMa6bug7wr4ztSXKpSj3Lty8bcrHceQGth9Xqyk4T6jf+KrGT3PthHVVgqot6SFGRKhdXX4sB701Q5eCwUli1wU1HyylNpfbxKvliOtmm0eFSt4MnFeJvrno8+bGjVmHQydlhLxHicrlhmGU54bpnc7+5hQd6nw2MrjQqPv+qnq8aCPR0RlHtUw6eziiaRqQmV/uxy5gQd+azti78L3DS8u2+NLsN7xVgQc0JhrBr8QNYaw7QmYGAbZtSjkSQRwKJlG9GNMLqT0JLXllw4bw9OLf6gMvSD4pmh3YTEYVbjpZIvsuf0RN5hviiRXC/hlRdemCHiQg7dn5pPsr6MdqpvKGYhBmM2EQFci5e1WzvaLje7nu3OLMp1l3QzGLJGTvbFdjgtH+LmiCyWjqVFyn1DVx/djPXBy6qrFbEz+i0x2eWPSPi8fbEihF5XJoy+lpd2WRbot2
- 67wolxvt
- L+DiRyQdVtBHUghyhe3LJtgIWwPsrtZj70gI684E7DbF/9WAHkY5j6zSAmgVFeUJRlXDKabgCIgKaLOvEoljSCsP2w4v9DK/C3jMwHplXgfDeb66jZkljVB7VMDfMScVFmgde5mY0gITUQ3umgPLlLEdIefYkXvFHfrLN694YkN80uBuv8Oc7Hb+4dKs4Y2UuD4XeISd1Z/lkLHoH2Re1wa9OefWCGZoEGvbjoi5cE+vT+KLrzS877gOHIkI5G9l/CW97+zxqxj/M4qvGkx600Sa9+wC8jOgDojOIdWk+5bngt04iCRvH15v2gYvlV5cbjLJdSUsH395ueAjNjzaA+slL36/K+l68RJzzuhNzP2JqwGqpJ2mzNts8AY9Rvj69PWjnMCqAodzI2yi5u+BT9KzVQxD3EyeBwk7imLTmFRF7rKFn0vWvgznYq8UQ+stDmr7fFWUXGQiKp/qFpB35VyfjV8FZw/8vw5e8ZGl+zF1DJtlVrPoN/tQkWqabkaE2oxPsexSldLoSUlrcNuTj+qhITiWr4Y00Utw3w81lPtHnoyFc4PiRzXG2LVNjcFRC1dkj
+X-HE-Tag: 1797494121-495579
+X-HE-Meta: U2FsdGVkX1+/dbCOIkDyGWA2ahR+XaK7ziu+znhVHkv7XCuqb0eNjBwxtJGWdg18iLwt0RTMjILE9a08qrUtW9AuJWAOihA0X1G+WB6jB1ixWro8N9MEcFg/BHNKfvZEFoOdIv88U5dL16ULcs/fJHiraDL8b6L4CpvR8G1wTv7rRJTiSGRJFa0BdugkNE28xH0VCvBCedM54BFYpWTln07kdPC7TCwx7kqWHKtuASf4MVXc2AUW93M9c1Sq1MEOKehpbqWTT3iowVb5J8ETaToBiZpHyXmdTo2Tzuwo3v5RmqABU7PUEPB2AGgk9zMVfSyRUTEkp49gVLffJSZVSMqxPYHq8Khm5PCTjvkEW6pJaPIGQm3OcPPtW5hZ0qLNuTJRpnxZvISF54NVimn4RhIpy5NvA64bRT7cH5j+WxFrlu82WjMPO0lZeM3gSxbXl4z2p697DG5z5s8n0olEyy3l1uzFXKH+1GEnbWF7HX6D3T9r5kc9jvLjSKNe1v64ZuDpCjY3YwSDjV+prZUPvdq9Se3zpcmegpfVd9yUdK8qxRCHVIQgMbPyL+GbTVsn5HvfIACd85EP6PcFbz9VwMnBKeoj6iSHFnLjrDWkX0zhMFg8Je5e1pRJuwkXk3b57pntCigCCEl4bIU1UtZObq3DUurf1zxSzrNCb5FlD6zrifI8bILbloFz9M41Tzfh8H8Noi000ZOoPcmx5VEZLv3tMCuwyTQvQDSplzaSTbwezh3/cQ1K/+7lbTXd1vBp/TeK/vnKOepxuPsuoCCNDaxd8odvger+j7otwT5JqBZEIj6/A2jFlBtIfwl42RCaVFXk5SYgC+5nmHpIp6uBgGcXqEQkU1DMLgJGmMVS+aQ3aai3iDoKeiXafdq9CoRMahSh1oOX1/poH2Fz7fD7LnTbdjpmcj8bpQ3voCw3ZIMvgRGk5jXOQbt1GlsidBIfTtBZBRJXm+HodLgO0oU
+ dzY6mU8R
+ bVyxqCnBBr1Q+V57ncoLpobKfumHe/wTvvYP6LlY/k9E5Qa4p+trGGG7N8mJo+gd3Z9reOWSZ8Gxl21gmrXeQwvbqNccJtragiJt1FRrGBVW4nj2h6Q2NUuATUnQy0JpAgja2qN+oCNtGTm/eNpw6UvFZ+S/86JQPZHYJ8IVJt2FZwbgydTAtM4A/dXQAXqy1COPbgKSE5eTq7QjzklQDoJMo54RgZ0K4DlerVuslZ3aoEjagHhhQBZld+07FBCTeddHcw14I35aqDnj029ke/gFKdoImO1d/37ndI/BF4wye1ZX+h6rkIIQ/WGS0dDZDuvSjjv7qwJEy0jZc8wi8phM/ZKELSSlw15Kdug5kMFwRiNClhkNMi6z9KWh95VgRT+JKkgJl0FF1CxoydHezbFT4P5dCHk5jg/t6d5CBMG8H9yAEcSx8/qqW86m931XOSCf/ES6JA9Bsfh1BHx+0R5puUz4e77uTRYomRrOqGi9UxYq6qtaoDytujlnvLcGm34geZA3Qw62PbPwURFCFlQxVNhRQ8H/iPkNB
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,26 +114,62 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
+在 12/16/26 18:37, sashiko-bot@kernel.org 写道:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] iommufd: exited source_mm in pin_memfd_pages() breaks or
+>    bypasses cgroups
+> --
+>
+> commit 4b7f48a1559f9d97d9f8ce4e6ddae05c0bf28d0a
+> Author: Hongfu Li <lihongfu@kylinos.cn>
+>
+> iommufd: charge memfd folios to the mapping owner's cgroups
+>
+> This commit threads an mm_struct pointer through memfd_pin_folios(),
+> memfd_alloc_folio(), hugetlb_reserve_pages(), and
+> alloc_hugetlb_folio_reserve() so iommufd can charge hugetlb memfd
+> allocations to pages->source_mm rather than current->mm.
+>
+>> diff --git a/drivers/iommu/iommufd/pages.c b/drivers/iommu/iommufd/pages.c
+>> index fcdbde007a9ab..2ecf30917823e 100644
+>> --- a/drivers/iommu/iommufd/pages.c
+>> +++ b/drivers/iommu/iommufd/pages.c
+> [ ... ]
+>> @@ -838,8 +839,8 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
+>>   	 * we can compute npages pinned, and avoid looping over folios here
+>>   	 * if upages == NULL.
+>>   	 */
+>> -	nfolios = memfd_pin_folios(user->file, start, end, user->ufolios,
+>> -				   nfolios, &offset);
+>> +	nfolios = memfd_pin_folios(user->file, pages->source_mm, start, end,
+>> +				   user->ufolios, nfolios, &offset);
+>>   	if (nfolios <= 0)
+>>   		return nfolios;
+> [Severity: High]
+> Can pin_memfd_pages() pass an exited pages->source_mm here and either fail
+> pinning with -ENOMEM or charge root_mem_cgroup instead of the confined
+> cgroup?
+>
+> iopt_alloc_pages() only holds mmgrab() on pages->source_mm, and
+> pfn_reader_user_pin() skips mmget_not_zero(pages->source_mm) when user->file
+> is set.  If a confined child maps an unpopulated memfd and exits,
+> mm_update_next_owner() clears pages->source_mm->owner to NULL.
+>
+> On later pinning, get_mem_cgroup_from_mm() sees a non-NULL mm with a NULL
+> owner and charges root_mem_cgroup instead of falling back to current->mm,
+> bypassing memory.max.  With CONFIG_CGROUP_HUGETLB and CONFIG_MEMCG enabled,
+> hugetlb_cgroup_from_mm() returns NULL and fails pinning with -ENOMEM.
+>
+> The later commit "mm/hugetlb_cgroup: fall back to root when the mm has no
+> owner" avoids the -ENOMEM by charging root_h_cgroup, which leaves the
+> root_mem_cgroup bypass unfixed and extends the same bypass to
+> hugetlb.<size>.max and hugetlb.<size>.rsvd.max.
 
-> On Dec 17, 2026, at 15:15, Hui Zhu <hui.zhu@linux.dev> wrote:
->=20
-> From: Hui Zhu <zhuhui@kylinos.cn>
->=20
-> get_non_dying_memcg_start() now takes rcu_read_lock() unconditionally, =
-so
-> rcu_locked is always true and get_non_dying_memcg_end() ignores it.  =
-Drop
-> the flag from both helpers and their callers.
->=20
-> No functional change.
->=20
-> Reported-by: Yosry Ahmed <yosry@kernel.org>
-> Link: =
-https://lore.kernel.org/all/CAO9r8zMkr5YFCXzJcK78uY+gakEsX4DSSOpaZOH=3Daef=
-O9_sLqA@mail.gmail.com/
-> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+The analysis is correct, and I will fix this in v2.
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-
+-- 
+Best regards,
+Hongfu
 
 
