@@ -1,140 +1,150 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CABAB606A32E
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 16:23:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C66E9606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 16:25:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P5WSNaHv
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SM8vkuma
 Received: by kanga.kvack.org (Postfix)
-	id A4C696B05B1; Thu, 17 Dec 2026 11:23:28 -0500 (EST)
+	id 45EBA6B05B3; Thu, 17 Dec 2026 11:25:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9FC9D6B05B2; Thu, 17 Dec 2026 11:23:28 -0500 (EST)
+	id 3E7AE6B05BA; Thu, 17 Dec 2026 11:25:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8ED016B05BA; Thu, 17 Dec 2026 11:23:28 -0500 (EST)
+	id 2890F6B05BB; Thu, 17 Dec 2026 11:25:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 5CB616B05B1
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 11:23:28 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id CB12A160371
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 16:23:27 +0000 (UTC)
-X-FDA: 85553995254.01.3189DAB
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 0A3441C0004
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 16:23:25 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=P5WSNaHv;
-	spf=pass (imf21.hostedemail.com: domain of shaikhkamal2012@gmail.com designates 209.85.214.178 as permitted sender) smtp.mailfrom=shaikhkamal2012@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797524606;
-	b=0itl9a9CqHEB6cvSfmm1ChQBb3lVxJLJ6VNy/3uYFnb+KnlBTDE6xW3CAg8H327+qzjRV7
-	rkonulD16NpJX/yLLB5362nXYTbXDMb9c82yfqpeKULtiJ999T3nwwAsYgtTBGiAhTTfDt
-	RR7ZSMTu/poqx7pkrnzDMvriNKcaZOE=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797524606;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id F102C6B05B3
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 11:25:38 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 8973A4035A
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 16:25:38 +0000 (UTC)
+X-FDA: 85554000756.21.E127BC5
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 840AC4001A
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 16:25:36 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=SM8vkuma;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf04.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.216.49 as permitted sender) smtp.mailfrom=ryncsn@gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797524736;
+	b=immzZGPM1hgOtRA+QvHVYcRbkCmgaGOzx+1oV72z+UjUkMlMmj2zdjjkZiBulcboac5Vhv
+	sEBZ/3YB3yA3nT3wOSsE2eq5/omZAo3VUPwETNWyQPo3M7NthU6jA/4lM+MA3j2y2LUaYo
+	4efFe003W+X1CoTIxvMX0kPLj2k9Afo=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797524736;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jUg2t6hRGtD8ed4u/CNlF8IAqaJQ472syqhDaNagGCQ=;
-	b=IegUWMdVk48myN1s/B8KvNmm9lWrlv3ECBOQ4OdxuEO3+2fp45VV8l6gxd0BUTxVUFqn2c
-	76udYaNZgw1tIlBMdVLSes1wsUXe1o14lDz97tEsB7dskmkmVd7ZGjATBGACi1EzM3MwBe
-	xUOOboTU1T/FtWWth2mNSvLCX4/VJQk=
-ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=P5WSNaHv;
-	spf=pass (imf21.hostedemail.com: domain of shaikhkamal2012@gmail.com designates 209.85.214.178 as permitted sender) smtp.mailfrom=shaikhkamal2012@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f02f04a426so7026825ad.1
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 08:23:25 -0800 (PST)
+	bh=yGtWzFgv3MBTZCqZIzg6EfOJbOrh/H7d8lkjwt9XY7w=;
+	b=OnF3tw0gO7D+naZxggGosHKwpsCKT1xSWtizLaSr0gyg8af0cXFaZQL2h6hpnsv0CEbqQm
+	9xoe13P2ZgostPVkK9gEim9RGGg87fYaCqTvBExlLb7vvfpoprvdNYgGT5JyyqtO4wmS7P
+	0wN6JeNk/q69yj4nkXPCxycQSl5yto0=
+ARC-Authentication-Results: i=2;
+	imf04.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=SM8vkuma;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf04.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.216.49 as permitted sender) smtp.mailfrom=ryncsn@gmail.com
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so783594a91.0
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 08:25:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797524735; cv=none;
+        d=google.com; s=arc-20260327;
+        b=f5+wBftJTY5OTZiazXeyEgsHbGc6eLxSnAhLgdNRyyswvjyqgFFPV6epkEu4SY16qg
+         yAZiQAAfOobqaPV4ZiAVENa4Ka/ujnGcGy1huatvziB7Wa8dLumkBa5hiynqYUd7q9UZ
+         H4tCJu8ct5rGhQuh7mhPIEkSF346LXAmYBoTzUwm5zCXO9+wzoVwVBMf2JJDRj3YWtU2
+         7BVNhY2ioA7J6gc/Bna05zr2gpZlhZHvPGz/dhsGemdu6IR428ieRMZYQc2BLWe/5ApG
+         f/qLUM5bLCsbBvB14f/B9jDxamvFYV1aKXvi2tgAsutjkgYrnhqkEonnwWI5K/9Xe0+5
+         ll2g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=yGtWzFgv3MBTZCqZIzg6EfOJbOrh/H7d8lkjwt9XY7w=;
+        fh=r4MW0bFWFxgsxKNKEb19Ll/RxTqRgDBWla2bvbZRuTc=;
+        b=KiocvYPbbOWSBYyXhucFQpsa0Q4DWlo2T5Etv5iK0Ihm2z59xBJ8JA9pREhXYoXV+l
+         /jwiHRWfLqJTkNdadJILojeg0IVTEVv9tCL50J0uKPCscCr23tnJp+vIsKyJ3LVNxZ0E
+         qaHEqfCke5cfj02E31cEmvB1byZ2UfVZTy8J15PfjbfJXxTpJ23WUPVDnRhT7nkJ54uX
+         Wfz9+vTPxd8xWfRPoej3SV6zLR7TPQ2mWdaUv3yzHbXCsrPjEP0WcDv5lbf3YpkZfD5w
+         j5+VHQK+/f+zA4IUcFvGysaX8UKEFc5SZMkCL1mEwIFvwZMGBAjwUwR41rk1w3XB/YNF
+         uClw==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797524605; x=1798129405; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797524735; x=1798129535; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=jUg2t6hRGtD8ed4u/CNlF8IAqaJQ472syqhDaNagGCQ=;
-        b=P5WSNaHvsXh918m+Rrvwt9ql8p+16YKDzsqZ9Jo4Xy3v9z70ldDbhRAq0QUuv2w6zy
-         W7KBu76E8t53YhnY4ltpSDdXL23AGYfxpj6E9nJMVohPgRT53MtAvLvN9WAxMXSTgnWq
-         LOQpebibqkPXc3FnsAwKWQXo02m5nR52x9o8wtLvOhwHvh2C/v64WB4SNbXvGG+CDrgC
-         T+ailJitsq89/GA75MfCWWPcCbbriqHtEraC3+W27j66hPtPEl/moQKqWQ1iBJjzBI6y
-         u92S5pLWwf0gqUC60j20oQC7YJQijFDNJjFUcFH1jhFuxuHMcTXfZEk1IUoncc0Szh5K
-         +G9w==
+        bh=yGtWzFgv3MBTZCqZIzg6EfOJbOrh/H7d8lkjwt9XY7w=;
+        b=SM8vkumalwr1hL4bnjlSM3+UJNuxqzq7Ajgozcf/EXrWHm9fvKcNPjg+3QTMSgqolC
+         AlLE6G19J+DLkJUUtXxLdcCDIO6UCdIXQMnKZdD9+9C34D9PAEgDJsCNE38P5QQuzKr3
+         +4wFJNZfIRGMnhMj8gIK15fRv5iaKlJKlQ2o+XEuuwx1H7q6fgfJv40H+UZkFd5ZBK72
+         DvSCL2PprtPvq0su4XG777X3utg4827pjFJtiPS3XKyrGl80QinNAPsxApqTTEthy4nz
+         FmwHQ2g4Wkax8koF/QQ7AaO6COZSiUmS3R36FgN52JMvoI4EGpnxTsGIcXc9ajecvD04
+         4axg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797524605; x=1798129405;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797524735; x=1798129535;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jUg2t6hRGtD8ed4u/CNlF8IAqaJQ472syqhDaNagGCQ=;
-        b=wgrtVtjtHTuUKC0b1V17npT40zbGdNaQl4kQZJe/18/CexhFgUmOGDabmhJtkah4ex
-         StGYa9WHYoiAXtawBYwD4ARGjOBjKC7lTCzEcM2xSIJ0rnFymjz/ZQ1c+bUVBq4ZIGAF
-         mTFXOKJHJzvg8f8qxc47UuCmq2BDZ4ZtgVw/o27S7RUJiWZgCIv/JTIO8olwxr6hh9C4
-         ppYxmkcmUy3uedYgqTRZm1+Mm+rZvULkgSuxM2lN95KDVKNHGormCEin59UMdtIYiLj6
-         HdYYD2a3mij8zWoNWOAmreQ6M1Rn7KxRB8qeiAUSupJFv8AnANo+nosPMnWtSjoKlR3x
-         oCSg==
-X-Forwarded-Encrypted: i=1; AL+hErG2GTOf7M+8lGI/ZVX9oFhxZKCle4ZJXXPFhwVnpxi0ZVR7HsQbRy76CZiZF8prEKxRiSczZaaZaw==@kvack.org
-X-Gm-Message-State: AB4q+uEPMf37GqRfEpOSqJPuVcCG/AUMqkyMYCFVV14NdkBFNfKhTEu0
-	5l5eclwrvVFC6gChDYbl+n67ocD/Bn5StNGKlOwByHtJa/rHHL3ikAuC
-X-Gm-Gg: AZFdTZftZjxYU+lZlWiHUE+x+XXKwxFbQvj2i7kuGsUr+6Ukm10ju3iNv3jy8G90oGj
-	cBW0rVrbcSVkohQZVfyHozQ1wrUm5giro9Uq2QLzoPmDsmPsZlo4d+yK3KB3pSW7lX0xYS0opPr
-	ifRDsfpvy4fL1uVScg3JoLmHFBXWTgzccejskFuNNljcajB87DfvUomra+GFjhhmEi0xrdZar8x
-	X4pEaX+ezaX09SDY3GALe3w47GDTEQXAaQ1ee2lpeFzxVo61/U66WpmcUESF9PO/5PpW828hzW6
-	NNHq3JS9J5jhRpu8oG2ty+dqiamq3Lc4wakFvDk3hiiLdzWQYy+J8+RIGj4aLgJ+iTPqzFMv06A
-	XSVQ0YWAtF6UXfX/ZH9NvH4LsXfMgrC5lnHVM7YO+rfvPNFAbZE+1ab0sUkNQcQoAW1letXySKm
-	ErV3he79scEyvb0Z/DJrsvGDQuAFHWYPDIW1HzM7ajJLyQITtEMYrD7bVP78x+/Jl97QzAafA62
-	tKEqhM2fPRcSodhxhrHezZtIx/9eg6z3nLAlYoX+jSifTG+F9CQUnYI4dtSwK3Ktrb0a559K0QP
-	G+vBYdSVJZ7pmXSYAAdKNhBfD5JUzOCdQ7Ph4Br+FyAEHgnvp9LrkO8=
-X-Received: by 2002:a17:902:ec92:b0:2ef:effd:4606 with SMTP id d9443c01a7336-2f5488dc30dmr22154905ad.2.1797524604724;
-        Thu, 17 Dec 2026 08:23:24 -0800 (PST)
-Received: from localhost ([116.73.142.157])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cf900esm79172245ad.69.2026.12.17.08.23.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 08:23:24 -0800 (PST)
-Date: Thu, 17 Dec 2026 21:53:21 +0530
-From: Shaikh Kamaluddin <shaikhkamal2012@gmail.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Davidlohr Bueso <dave@stgolabs.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Dan Williams <djbw@kernel.org>, Miaohe Lin <linmiaohe@huawei.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Breno Leitao <leitao@debian.org>, Ira Weiny <iweiny@kernel.org>,
-	Li Ming <ming.li@zohomail.com>, Richard Cheng <icheng@nvidia.com>,
-	Naoya Horiguchi <nao.horiguchi@gmail.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>,
-	linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org, Oscar Salvador <osalvador@suse.de>,
-	Kiryl Shutsemau <kas@kernel.org>, Harry Yoo <harry@kernel.org>
-Subject: Re: [RFC PATCH 4/5] mm/page_alloc: Keep pre-online poison out of the
- buddy allocator
-Message-ID: <ayQMeaxzDKZFWdeE@acer-nitro-anv15-41>
-References: <20261010162017.62506-1-shaikhkamal2012@gmail.com>
- <20261010162017.62506-5-shaikhkamal2012@gmail.com>
- <094479b1-a982-48f7-ac70-75260edc505f@kernel.org>
+        bh=yGtWzFgv3MBTZCqZIzg6EfOJbOrh/H7d8lkjwt9XY7w=;
+        b=nWSqNPABkgwj2tuIF/KWgb910n3eKqqZFgbhr+y+B9zTI50i5KI5DobKp/TWMjm2yu
+         jT3vbs5PfuOU4qy2sXcHLmLp1hSIb6gBgjIPtfv2AJXVq9guZPYdBAWVY8F87MAyrzF0
+         bmtCjFcEhn0i99g3iSm47ySxvJQPSIpPvf12t8J9LP56B8wc/+s5fKXp4U9MpfhYDGkB
+         bVPxOpnCyhgMt+zkM4Njeor7n0WjFjcfYGoHAp38I0VctovIQN7osU5LCoxKcBvUOFGb
+         B8gk3II0CUH/KomxkimTJ+4RCbEw6QyEgqxx40t0aOmhuZr3TJs30SCNuv6PLSiSDVtl
+         DJ2Q==
+X-Forwarded-Encrypted: i=1; AL+hErEqKuBqB+NF1XWwnJp+PraF9KbLwfBVYm8IieUiSHy/utjBx2GnvJtm87/1fnDPCKeGELtccaxmMw==@kvack.org
+X-Gm-Message-State: AB4q+uGenpn7LOEXuPXreEG3hLpvCoCtVbDHTj/CksQsL+W2ztFJQn6b
+	8BFZkJCq/7QKLhosHaAU8QXGg4IHv3O5JXRR+ZQpgOjSbmhm2t4FkjIOagBnXeFebkrp3L/iHPx
+	ixiOwuaDq4T/zjbb4uZyXpA+QgJVOiSA=
+X-Gm-Gg: AZFdTZcxDEOqDpZUH+xYIsOFrhbB8f+GrLn+0YBt9LOb9OR1tZgNfGowIdtC/b1ZyHw
+	3qmnjWhMQfLdIcZv2LLkVGuO0hhPG6nDL3E1SSGtm4LGsfxftZIf2GAu3zEJdfLu5hQgAp+IkyF
+	pUPC9cN10Leoxrak2vAf8cNtazljSx0zC0xZZwpXdP2+AsMQP+HwW8M2jayqHPF60q6n/0MuTZZ
+	Sc2x3gqEOzpXfB6n3ghhFfMQID9Rm5wu4ZlaN3EzO+ha/YG30xkISeRFLylebEfZRlRNdVdcDQC
+	42cWAf1I12HFQxF0fKqxIx2QmzONpBsUTykhW+gKNI3uOIJTJI3TPfJw7abOier70CYyoYofYal
+	cpH+f/WO8PExh9TtXArrsn7S92oK66R44rpCs4lmo41o08fr2Tp+5+HEnkvSbxPx4nRj5cSThbW
+	OQIxX+p57mBRAHtw==
+X-Received: by 2002:a17:90b:2244:b0:3b4:1d3e:3d5b with SMTP id
+ 98e67ed59e1d1-3b95e5a44abmr2689184a91.28.1797524735230; Thu, 17 Dec 2026
+ 08:25:35 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <094479b1-a982-48f7-ac70-75260edc505f@kernel.org>
-X-Stat-Signature: a5ur61q19ece6huqpn153h7diqchnrhy
-X-Rspam-User:
+References: <20261216154455.2928575-1-shakeel.butt@linux.dev>
+In-Reply-To: <20261216154455.2928575-1-shakeel.butt@linux.dev>
+From: Kairui Song <ryncsn@gmail.com>
+Date: Fri, 18 Dec 2026 00:24:53 +0800
+X-Gm-Features: Aa3M54qPvHksmQ4xUox2lkujZe8fZx1THhGE0oXWQGXcfKgTuO_jSSw_tb3gysc
+Message-ID: <CAMgjq7ATPFh4JNKEj0axiP_kUjbXuthDG5H34agoQEV9ngejQg@mail.gmail.com>
+Subject: Re: [PATCH] mm: don't disable IRQs for swap cache removal in __remove_mapping()
+To: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
+	Vlastimil Babka <vbabka@kernel.org>, Nhat Pham <nphamcs@gmail.com>, cgroups@vger.kernel.org, 
+	linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Meta kernel team <kernel-team@meta.com>, 
+	syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com, 
+	Yosry Ahmed <yosry@kernel.org>, Masaharu Noguchi <nogunix@gmail.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: 8nrcr7o84qd1sqfqooeube4kz3mq9mph
 X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 0A3441C0004
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797524605-41378
-X-HE-Meta: U2FsdGVkX1/hX3AHVPvNR1GFaqCyXGwChbcL9wX980VuNAMZbmwDd1wS5sLg7EcbQ5MeyTIp7GGDnEvRhl3Wk1QnD8lBh6Ztn2dDPgGFjEkXnZC4TgFGsdz7gXwhyCSFrwCNc492glYyRmvK9t1YoqGzveM6/sGyILvL4V6zCmlPweL7mEpafXb5EMKxpOhQj4k3TvJiaCpNc75+dZll9kncaQo4ROjkZQZRsb2iKMoqQ2YQGC4/880ifumMtcHJN2li0PfW9RHe6kYsOtf/nLwQWv1K2RPNdE9FOK0ajK0uKQfiJbj8dAVa0nZO2WAr9Q8iV1I7vWJYwGGKwg5Z2wT70aD8vKjt7hggBtQWb4OaSSTuaoe+Sei/AlvOKIrQVkSeHAuK68ZELQ8lz7Mfw9YVk2JQZd64aKiN+LReelOa8N9M3AfQ+n6MdOIDRKLQm7asa6tGKIfmxdMAGaRuWgWn39ZGd4UUrKrUF8iorVubjJHTVXYh77n8/aF3J0gNirBD+MQ138+t+PT7yljskuPhyRzCglClpM2Ls0gRox8aGONVIXVW8ID149u3PwYTakKP3gGJ1mTbK/SoauhxVDe4oeg+8psr5bDH7gH6R7+BFE7sl7prtvB7Vkpf4T7smGCtQ31Y9u2AOhYaY7fWiAEZZ7joFMhEXzank9PNWVeQjS9rXtyPWP/0APhSkybSxaVq0+a4KqOg8+oQ1iSVNS1in+tbztfiMOYRcERsBDSaS6DdU5xdUhXOnc22Z7BQ/qETKOH1eWxq83yeGtUexf9lKi2ehAdXls9S9XPV0IKBhKguqvkjrue0ocWpseP9C217f0N4tPSrIosCKrZuRmx0o4xQArxrcMxjnRvKA0EV0vyVCi1Qq44VqqRcoOguCoMhzgj2kEIC0RsV5v/aNlNiVy1Ms5fCdcAfQ8es7fBi9mt1Hf4+4+HxRQiG9MiXdtqjfkFcUnxZoOCUtFB
- 2qxDRsyQ
- XKYoa0IuvOGE88M5tSi4GGatdOAwUGpfAo/9fueUohpxC+iueuzl3rguqdvk3Zr7tmyTtG6L8SDoYd7updwOVqhDGknKyhbkHvpSzKEZXwBwi6/w89jKsrZxXSFWt1IhNZ7gFumSCtKTYVGOeMUJ+vXSV1/GDqW9YmaWjjcPHlUFAFkb3kOA/msOGz8QXudNJx+bMiQ3KPBREohYwmu1q+pFbfJNi/gcSiTeaf8JA8GEt2uAZkdEI1VyQ7UtlFQ0BE/npsrA1vyidYtwa/l45o2RTpXVG0LAzz+Mmrj/EogKtRL8rF/pMTIjXffLUnFY9353PtIDnhH/y0Xnrxqq09QX45e2JBovioio7xXZ0DQwesXw3RczsalOI4oeYLh8SfXnKCbBjVWO7YxzzY3A8fWk+gNhz0vhPZQHlUz9DADksWKMYkwUM59feNi1OyWEcVNGOz63JmBCoZjQx8VDTZQqS4le72Q++AbaTW9rzc/qFu7wvi9ZQ/raD9L0UmPzCfzHJfdKPY65pfOn7kCaq64IcSe6RujedDNJGL+O0wb+oVfegcF3VBd22sHxtTNNwHy/V4RIjjh0WHIKWU4hg7taouE1dtuilHYV6EUxjLehRHcQ4zz+qlT8Un4pSB6OizeUjb6kaZsU3qTZZltTA7jnEQT7DSGfn+4PiMQUZuamTki3bSQSPhxwwDt16mwty+uZuEHLX69+pGsWD8ij4+xBJrVenKz6iTB/FOa2AsUkZP7LB5uTnYhaPABKHClRFMzeutaZBZ7uLBhCA4qrHPp8xERzSsS14C64fAYk/bS1zpU89ELx8ahKEXS/amxWMzSO9BAz/FkJfb5Ix+t+q3qRCRA==
+X-Rspam-User:
+X-Rspamd-Queue-Id: 840AC4001A
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797524736-448973
+X-HE-Meta: U2FsdGVkX1/zr9zzheEIEurwPZDWrGh2/kEkspv0WL6GgtqDxrQOJpzTZWZqQ2XOW7+2YsphzY/0aqLTu3VI7YU/Tp9phG6IakJFXgVICYSDnjohUNWfwCHFllmRigiFmB90t2qp8Yu7aj9PCXHAJmxevsuwdZNmaE3Va8DfztOcAY9VsFuWROD2aB+hOVWfobCCTXnJtCAYhrUGWt4hWF/+SPfKJnKTVNCk7I0ZkJdxE4dM7lfA66y8HgwmSBQQgZUwk5SxDrAIgLGt967XJiWIb41yQIVO+81IWNeT2l8IyVF7BA7ESluqbNOGfVe5ysnuJ2AOFSIUc22hZKfpq4hrCkrAyVntLUuYw8rcFLUhJipFR//g0ZbJoLNWROOI7cJpBnZSKv4c+dd2YWurx3TnXLWCSz+L6hDHRy2Z/sOJ4Mkotg9DcUMpCw7mDAwz2yBQlsR11jimk57nqk48l28MqtUysrQ/qYqU3J9eDg6eOBDn7mfYwneB2Qc22oej3WnUyEWHkFY52Iqb8RrPdSzjD8Htav4vKj/q5B3jN3x9HJASAtk7Di34CoqcokX7NSaLNL4HAWMEI9NChlSD5pH3x3Xc+uK9Ofkyb2ybcdh3o6OBAAmIPh4jLkvZlMrQj0I3iZTbyZV74QbL93iKzEZ4nm0ZwGPWo5kQbdvdtS6AGNq+uRU8sh4R9UGDmlhv3IvWVFMLrbMvCXTghiuD0wJh+gUnCPfkHgFIYxj5DyOnp6LZaL7KIKUvWeSegss3oSuLa1yIwWeIa4PTzkZ1mRKUtbEy73Vrl9jLSzAO/QFabjPFsydi7Sct5r/Xcc2NlZyaAj/SzfPakN9V7iTgvzCMCTJFvgeMTcauCTy1A9nuGOdV539dd5QktJA3a94dPOtIoszYoIFKdgCmXY9+N1pl27aVg/1edirhD5isq6TqjlN+D1GCVfKoNPKotbCs3xfKOqSGAJEm/xA660o
+ y3BLMql+
+ SmBWDuTbZw+q9pHzYRyqctH7hkBHmgXXYh9K14AZHi8TGkl0aGS/L/LkvjmcKI+xbXofr22wM3ZG8/wIP5FcbM7yo/pOSpMfasZ5U19EJeYH+fQemFiCkSgso4Z3TneY5uoC5cEjXMyrIeuWDFEmOLHWcStOMc3uP/J3FVa/aMtI3OwgCmnDoByfWUnL4EDMyv5YpwcbZArhjko9aIIDWlDIZc4nQiKCmsUozG0ms75JMpaEAHx71r6iBXqgw5WY2ve8pEiGaU7/ypsC9dOazTiDdH8w1emneYDaxTmO1SpEiQyc0QwXRP9X+aOKbnc2Zo0+h0d2NrroEsmKdGRDviMF8cWlcfpwNWiLnFIvC65cxjrrXDLm/HLhp6yzFOafcr943uPEs84UHa2W1g+rzemrzHw/XBIIzHcexvxHboivxUYu43fz9yefl1FRxu2v57D3R9BA3ddXMoMzgIanyeJE8kXS9JBbprOVq9vrk8CciRk1AveOJQi1YOGFJ6Muf75vhak3b454sfvNgSY7D7G/s++4SOcLe89y1eksf/2nxLj4Y5FGe9C9YPSttSK29DPs872hmhZ31m/g/i0WuWnrs9MPAshAFrlR3LrsYZXRcWGy3jiPizExB7V2dbXN7OSbuJP4cAYDWruPCrWEtnrCo9KxgtQ5inlRzDiMb2I4WcWjVV2fR7SyYvdbE4Vtn+/qqtvNZyfM+xDNXlsDTFYQWVd5umQNu35D0B/wqbUs9jJzyodKDTNTDPTHHqIJBdBqWODlgjpFqMcCRD0cX3EchOtP83wTPx9VbAOUyASMxmm9/IWRu9MAyE+RKWNXVIJG+oVni0nB06OHFzLmrAlMvf9igd8XbNIkgDqlarYPDVnoiOxQ8KadekSf/0eIzzf9FfCeuEz9XIWl9pAb9VgircQWLpH90vAotVsZ28gEbsNtxZ6QO73gTaqtBWBGvZsIQ4RtrBGMfx3l60U7XViVKKB2S
+ u2MFqKrJ
+ cstP2RoctTY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -143,90 +153,184 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 12, 2026 at 10:08:16AM +0100, David Hildenbrand (Arm) wrote:
-> On 10/10/26 18:20, Shaikh Kamaluddin wrote:
-> > The inherited-poison path checks initialized blocks before releasing
-> > them to the buddy allocator. CXL device poison discovered before
-> > hot-added memory is onlined is recorded separately in the pre-online
-> > poison registry.
-> > 
-> > Extend __free_pages_core() to send a block to free_poisoned_block() when
-> > it intersects either poison source. In free_poisoned_block(), withhold a
-> > page when its PFN is registered as pre-online poison or its physical
-> > address is present in the inherited-poison table.
-> > 
-> > Pages identified by either source continue through
-> > hwpoison_boot_page(), while clean pages are released through
-> > accept_and_free_block().
-> > 
-> > Signed-off-by: Shaikh Kamaluddin <shaikhkamal2012@gmail.com>
-> > ---
-> >  mm/page_alloc.c | 8 ++++++--
-> >  1 file changed, 6 insertions(+), 2 deletions(-)
-> > 
-> > diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> > index cca67a2702a4..57843df01b2a 100644
-> > --- a/mm/page_alloc.c
-> > +++ b/mm/page_alloc.c
-> > @@ -33,6 +33,7 @@
-> >  #include <linux/cpuset.h>
-> >  #include <linux/folio_batch.h>
-> >  #include <linux/memory_hotplug.h>
-> > +#include <linux/memory-failure.h>
-> >  #include <linux/nodemask.h>
-> >  #include <linux/vmstat.h>
-> >  #include <linux/fault-inject.h>
-> > @@ -1601,12 +1602,14 @@ static void __meminit free_poisoned_block(struct page *page, unsigned int order,
-> >  					  enum meminit_context context)
-> >  {
-> >  	unsigned long i, nr_pages = 1UL << order;
-> > +	unsigned long pfn = page_to_pfn(page);
-> >  
-> >  	for (i = 0; i < nr_pages; i++) {
-> >  		struct page *p = page + i;
-> >  		phys_addr_t phys = page_to_phys(p);
-> >  
-> > -		if (range_contains_poisoned_memory(phys, PAGE_SIZE)) {
-> > +		if (range_contains_poisoned_memory(phys, PAGE_SIZE) ||
-> > +		    preonline_hwpoison_contains(pfn + i)) {
-> >  			hwpoison_boot_page(p, context);
-> >  			continue;
-> >  		}
-> > @@ -1652,7 +1655,8 @@ void __meminit __free_pages_core(struct page *page, unsigned int order,
-> >  
-> >  	/* First: a block parked by __free_unaccepted() never returns here. */
-> >  	if (range_contains_poisoned_memory(page_to_phys(page),
-> > -					   PAGE_SIZE << order)) {
-> > +					   PAGE_SIZE << order) ||
-> > +	    preonline_hwpoison_intersects(page_to_pfn(page), nr_pages)) {
-> 
-> That looks rather hacky as well.
-> 
-> I really don't want us to have various source of poison information that the
-> page allocator + core-mm has to mess with. It's just very bad design.
-> 
-> I made that clear in the last kexec attempt to do something similar.
-> 
-> This likely belongs into memory onlining, which could online only the relevant,
-> un-poisoned pageblocks.
-> 
-> Not sure how it would best retrieve that information, but we should definitely
-> not add more shaky hwpoison sources to random pieces of core kernel code.
+On Wed, Dec 16, 2026 at 11:45=E2=80=AFPM Shakeel Butt <shakeel.butt@linux.d=
+ev> wrote:
 >
+> syzbot reported a lockdep warning in __zswap_pool_empty(). With IRQs
+> disabled, __remove_mapping() can free swap entries through
+> __swap_cache_do_del_folio() -> __swap_cluster_free_entries() ->
+> zswap_invalidate(). When that drops the last reference to an old zswap
+> pool, __zswap_pool_empty() calls xa_erase_bh(), and spin_unlock_bh()
+> warns because IRQs are disabled.
+>
+> __remove_mapping() takes the swap cluster lock with IRQs disabled when
+> it removes a swap cache folio. The lock itself doesn't need this, as it
+> is never taken from IRQ context. The only reason is __memcg1_swapout(),
+> which requires its caller to disable IRQs.
+>
+> Only one part of __memcg1_swapout() needs IRQs disabled: the update of
+> the cgroup v1 per-CPU event counters in memcg1_charge_statistics() and
+> memcg1_check_events(). They use non-atomic __this_cpu_*() operations,
+> and the uncharge path can update the same counters from IRQ context.
+> The rest of the function is safe with IRQs enabled.
+>
+> So disable IRQs around these updates inside __memcg1_swapout(), as
+> memcg1_commit_charge() and memcg1_uncharge_batch() already do. This
+> replaces preempt_disable_nested(), which was needed only on PREEMPT_RT
+> where spin_lock_irq() does not disable IRQs, and
+> VM_WARN_ON_IRQS_ENABLED(), which checked the caller.
+>
+> Then take the swap cluster lock in __remove_mapping() without disabling
+> IRQs, and drop the IRQ requirement from the comments of
+> __memcg1_swapout() and __swap_cache_del_folio(). Nothing else under the
+> lock needs IRQs disabled. workingset_eviction() only does atomic
+> updates, the swap cache stats use the IRQ-safe helpers, and
+> swap_cache_del_folio() already calls __swap_cache_del_folio() with IRQs
+> enabled. Reclaim now removes a swap cache folio with IRQs enabled,
+> apart from the cgroup v1 event counter update.
+>
+> VM_WARN_ON_IRQS_ENABLED() has no users left. Remove it, together with
+> CONFIG_DEBUG_VM_IRQSOFF, which only existed to enable it.
+>
+> Fixes: 2732acda82c9 ("mm, swap: use swap cache as the swap in synchronize=
+ layer")
+> Reported-by: syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3D8c0d16449ca24f4c9d82
+> Suggested-by: Yosry Ahmed <yosry@kernel.org>
+> Tested-by: Masaharu Noguchi <nogunix@gmail.com>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+> ---
+>  include/linux/mmdebug.h |  6 ------
+>  lib/Kconfig.debug       |  3 ---
+>  mm/memcontrol-v1.c      | 13 ++++++-------
+>  mm/swap_state.c         |  3 +--
+>  mm/vmscan.c             |  6 +++---
+>  5 files changed, 10 insertions(+), 21 deletions(-)
+>
+> diff --git a/include/linux/mmdebug.h b/include/linux/mmdebug.h
+> index ab60ffba08f5..dcfb20564bce 100644
+> --- a/include/linux/mmdebug.h
+> +++ b/include/linux/mmdebug.h
+> @@ -142,12 +142,6 @@ void vma_iter_dump_tree(const struct vma_iterator *v=
+mi);
+>  #define VM_WARN(cond, format...) BUILD_BUG_ON_INVALID(cond)
+>  #endif /* CONFIG_DEBUG_VM */
+>
+> -#ifdef CONFIG_DEBUG_VM_IRQSOFF
+> -#define VM_WARN_ON_IRQS_ENABLED() WARN_ON_ONCE(!irqs_disabled())
+> -#else
+> -#define VM_WARN_ON_IRQS_ENABLED() do { } while (0)
+> -#endif
+> -
+>  #ifdef CONFIG_DEBUG_VIRTUAL
+>  #define VIRTUAL_BUG_ON(cond) BUG_ON(cond)
+>  #else
+> diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+> index 2d22638ec13a..f63c89ee7d95 100644
+> --- a/lib/Kconfig.debug
+> +++ b/lib/Kconfig.debug
+> @@ -871,9 +871,6 @@ config DEBUG_VFS
+>
+>           If unsure, say N.
+>
+> -config DEBUG_VM_IRQSOFF
+> -       def_bool DEBUG_VM && !PREEMPT_RT
+> -
+>  config DEBUG_VM
+>         bool "Debug VM"
+>         depends on DEBUG_KERNEL
+> diff --git a/mm/memcontrol-v1.c b/mm/memcontrol-v1.c
+> index b7f286888507..70d54c712a47 100644
+> --- a/mm/memcontrol-v1.c
+> +++ b/mm/memcontrol-v1.c
+> @@ -264,7 +264,7 @@ void memcg1_commit_charge(struct folio *folio, struct=
+ mem_cgroup *memcg)
+>   * folio->swap.
+>   *
+>   * Context: folio must be isolated, unmapped, locked and is just about t=
+o
+> - * be freed, and caller must disable IRQs and hold the swap cluster lock=
+.
+> + * be freed, and caller must hold the swap cluster lock.
+>   */
+>  void __memcg1_swapout(struct folio *folio, struct swap_cluster_info *ci)
+>  {
+> @@ -272,6 +272,7 @@ void __memcg1_swapout(struct folio *folio, struct swa=
+p_cluster_info *ci)
+>         struct obj_cgroup *objcg;
+>         unsigned int nr_entries;
+>         unsigned short private_id;
+> +       unsigned long flags;
+>
+>         VM_WARN_ON_ONCE_FOLIO(!folio_test_swapcache(folio), folio);
+>         VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
+> @@ -314,15 +315,13 @@ void __memcg1_swapout(struct folio *folio, struct s=
+wap_cluster_info *ci)
+>         }
+>
+>         /*
+> -        * The caller must hold the swap cluster lock with IRQ off. It is
+> -        * important here to have the interrupts disabled because it is t=
+he
+> -        * only synchronisation we have for updating the per-CPU variable=
+s.
+> +        * The uncharge path can update the per-CPU event counters from I=
+RQ
+> +        * context, so disable IRQs while updating them here.
+>          */
+> -       preempt_disable_nested();
+> -       VM_WARN_ON_IRQS_ENABLED();
+> +       local_irq_save(flags);
+>         memcg1_charge_statistics(memcg, -folio_nr_pages(folio));
+> -       preempt_enable_nested();
+>         memcg1_check_events(memcg);
+> +       local_irq_restore(flags);
+>
+>         rcu_read_unlock();
+>         obj_cgroup_put(objcg);
+> diff --git a/mm/swap_state.c b/mm/swap_state.c
+> index 886b58bea86b..3ab1a2e5d8b5 100644
+> --- a/mm/swap_state.c
+> +++ b/mm/swap_state.c
+> @@ -328,8 +328,7 @@ static void __swap_cache_do_del_folio(struct swap_clu=
+ster_info *ci,
+>   *
+>   * Context: Caller must ensure the folio is locked and in the swap cache
+>   * using the index of @entry, and lock the cluster that holds the entrie=
+s.
+> - * If @swapout is set, the folio should be in reclaim path and IRQs
+> - * should be disabled.
+> + * If @swapout is set, the folio should be in reclaim path.
+>   */
+>  void __swap_cache_del_folio(struct swap_cluster_info *ci, struct folio *=
+folio,
+>                             swp_entry_t entry, void *shadow, bool swapout=
+)
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index ca2b39ccb1f3..a395d4c4f061 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+> @@ -649,7 +649,7 @@ static int __remove_mapping(struct address_space *map=
+ping, struct folio *folio,
+>         BUG_ON(mapping !=3D folio_mapping(folio));
+>
+>         if (folio_test_swapcache(folio)) {
+> -               ci =3D swap_cluster_get_and_lock_irq(folio);
+> +               ci =3D swap_cluster_get_and_lock(folio);
+>         } else {
+>                 spin_lock(&mapping->host->i_lock);
+>                 xa_lock_irq(&mapping->i_pages);
+> @@ -695,7 +695,7 @@ static int __remove_mapping(struct address_space *map=
+ping, struct folio *folio,
+>                 if (reclaimed && !mapping_exiting(mapping))
+>                         shadow =3D workingset_eviction(folio, target_memc=
+g);
+>                 __swap_cache_del_folio(ci, folio, swap, shadow, true);
+> -               swap_cluster_unlock_irq(ci);
+> +               swap_cluster_unlock(ci);
 
-Hi David,
+Thanks!
 
-Thanks for review.
-
-Agreed. I will move this into the memory onlining and drop the
-pre-oneline registry and __free_pages_core() hook, so the page allocator
-and core-mm will no longer need to know about CXL poison.
-
-Thanks,
-Shaikh
-
-> -- 
-> Cheers,
-> 
-> David
+Reviewed-by: Kairui Song <kasong@tencent.com>
 
