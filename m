@@ -1,146 +1,145 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9A552606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 02:47:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B8BF7606A32D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 03:00:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yMzrGZ36
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jf7l9gBg
 Received: by kanga.kvack.org (Postfix)
-	id AB61C6B05B6; Wed, 16 Dec 2026 21:47:03 -0500 (EST)
+	id 3DE2D6B05B1; Wed, 16 Dec 2026 22:00:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A4EBB6B05B7; Wed, 16 Dec 2026 21:47:03 -0500 (EST)
+	id 3B6346B05B2; Wed, 16 Dec 2026 22:00:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 93F026B05B8; Wed, 16 Dec 2026 21:47:03 -0500 (EST)
+	id 2CC4F6B05B3; Wed, 16 Dec 2026 22:00:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 6B7E06B05B6
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 21:47:03 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 50820A018A
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:47:02 +0000 (UTC)
-X-FDA: 85551937884.06.AFFB2CA
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 5C9A44000A
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:47:00 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=yMzrGZ36;
-	spf=pass (imf04.hostedemail.com: domain of nphamcs@gmail.com designates 209.85.221.50 as permitted sender) smtp.mailfrom=nphamcs@gmail.com;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 877D46B05B1
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 22:00:20 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id D261C1C2302
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 03:00:19 +0000 (UTC)
+X-FDA: 85551971358.24.0A32EDE
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	by imf13.hostedemail.com (Postfix) with ESMTP id D96BC2000A
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 03:00:17 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Jf7l9gBg;
 	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf13.hostedemail.com: domain of nphamcs@gmail.com designates 209.85.128.49 as permitted sender) smtp.mailfrom=nphamcs@gmail.com;
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797475620;
-	b=ua8bAYnRPdnBI1yzZCBlQwt/8aJu3/IEOSS9dJ7+g00wcdqYqwg7/0ni6AHr3IIPIVbNV0
-	F2c/J1fMsUkrry5zBAXjhPccj/C6XyQh9jhd3TYHjMhG6yWWRCtH5Vy5ipUYqu8oR+LPXF
-	5b6hANON06GZ7LOwvIqMyRUlbNT41m4=
+	t=1797476418;
+	b=vUEJFwwfWhzTtFAecfFZqBreR3dzNhaELMvAEEuOCgQHrOGKj/Qp4Nx3vltpOKxzWq1kx0
+	v2mtvL96JQT7TsxbmY7Bq5sehK/8k8h0ObVNiV+bcjIzCPK87DFq8ARrL/IqDHpqss1ICG
+	4oJEkn/Y0+H4NA8J3syyE98B/ak7zMI=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797475620;
+	s=arc-20220608; t=1797476418;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=dfO+0nDvVEJsnN4Lrq17JAtUy2q5sOjH3YjkYyUH1sk=;
-	b=I4GI5I3I5nPmkrRKTcEq0ZFSCKmocWLm1iO/Xq38wLgsoIuVng8+Zj/o51woElFb5Cewds
-	UsbeHirhM6X/OXWS1njxSAkZLYWQvH7WKs/jgmbpZgpSOO6q5/bmqu9qwwJsiOQFkOtzbS
-	iNJoQ4hm1rThX7mQcro8t0wHnZ6MJXw=
+	bh=fTU9svmsfQNFJN3/rx4x4oleGlhKqP+LJGIDqJ0i7rU=;
+	b=f4XYIAl9A/eBkvrjghf8b+zFgJE6RrPE5b6uf9p8c/UGFD9xOTX6WlCpMnBjuEaW+QKb0H
+	cVSx3Wfmf/eWtlNlQASEYH6Z9sYrXsf1E0XrBNtlhcKa8sQAk/JjuJweoQpDR8EgVGj19D
+	Q6HWVXF4x5tlhDdP8a+1tI5TdXD55OY=
 ARC-Authentication-Results: i=2;
-	imf04.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=yMzrGZ36;
-	spf=pass (imf04.hostedemail.com: domain of nphamcs@gmail.com designates 209.85.221.50 as permitted sender) smtp.mailfrom=nphamcs@gmail.com;
+	imf13.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Jf7l9gBg;
 	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf13.hostedemail.com: domain of nphamcs@gmail.com designates 209.85.128.49 as permitted sender) smtp.mailfrom=nphamcs@gmail.com;
 	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ebe34a780dso104135f8f.0
-        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 18:47:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797475619; cv=none;
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so1928615e9.3
+        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 19:00:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797476416; cv=none;
         d=google.com; s=arc-20260327;
-        b=DodTa+VVmDiAjBse4PjuYcah2cDdI+D0q4G5qcCtyAZAiMkmiXikvf0TJ9CMGKEEjS
-         tRg6lNPPWm/JvjJiog80e+Z8fXeVxWVBt+BRWRwo3xZEMWiBxKyKefjoL/xQRKlgj5rr
-         9nwYG45eacKGikd5db9xeQjVD6th7koLrc2xH9xGeNdUEc1tUXIM+lpZZy0wSEwjr/63
-         HRilgvRss8nUSwm9rZtq4PesAhfQeWCL8RSA1ZDPiQAnYZdDGPWdmXI99huPLXn9jI3T
-         rhJsth8L7fW7GxLbAQBYYMVsQZS4uLl9b5vuVzOokebQQ1l1ctE+CNEjimtbspJV2LLH
-         DvEA==
+        b=EHHcmBBm6gOE+6MDOLPTK++3b5MA5uy4B5U+ID/mbLOtI1mcuSN04ms8Eh29gOuU3r
+         mq1AA99CBvrLDjgmPLVpoZnMgTb/yVBcYcCssvs4w4bBonAUz+eUP45j0ichTmd+RsGG
+         sI5MKL8iIJ7mCNlzZGudtUgwGn6cDO5c1tOTrBc+j2WN5PUxyR6uPXB2CchQuocsPkfR
+         RnGlf9ZIgJzI2BJAwFnSuzvT/qWOn4VoPzxcy2BzSsun6iCx1PXt13tUKGXjpNCXqt3a
+         08vPYULO6HkbpWOLSOUaYJAax2RsAT7z4YxATHhsMcppAupuQajH04dBuCXtWybr19p8
+         EH+A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=dfO+0nDvVEJsnN4Lrq17JAtUy2q5sOjH3YjkYyUH1sk=;
-        fh=WOvWfITMlrHsOp48LXq63V131j6ieKxLYDzaSd9GigU=;
-        b=ceK9s7YzKeeiHqlQYFI59eiSzao76wFa8FjcO1ldEnjDqXGRNgj61SCTgzeO+WUKfD
-         ol27Z7H+V5lPiuFmZrODfWGeiqStH/1Ok5yFxGt40g5sJTpPhDZJGPE/FE4dWUTQSVbb
-         uXOZgV4hpkXPvhAP5mDevd1OvDKOt4vSXrlapti6sVIgGkdTCvyrfffjOzVCTbXIPncp
-         P3EXid44nrrENjvQ+xOyhgjO1l2io8BdkwjmR4WPzXnPxUZIesUTPVtJqF6fKKkxZr2O
-         tfBImSu+t3DaAthXdAtJv9Gg6jxrWQAToHRcmWaqUUYf+T5ZNAMd61F6j5ukcjo9hUjb
-         9xmA==;
+        bh=fTU9svmsfQNFJN3/rx4x4oleGlhKqP+LJGIDqJ0i7rU=;
+        fh=7a8hBdZITEVTMrg9Rv4/0sxOzFG5Ogd4r6uA8zxoXfQ=;
+        b=ALskMAw9UnExmoPoKDLDdXREmxeKjO+Xn3A5Rgt4IyIuypBCTYVBVFDyMZ9ZlQy5jd
+         sIAGF8yW6N/SeQPjjMAvzAFX2WVoiWcigx0vRoXwOxY/Opb1xogUEHerCzwyBRB4oOlB
+         P+1rEGfYqPxgC2DwH8P3pGJ1b/RZ5BZBc888KQAIJS6OlLzu2CC+tmHgdFuIpQTrUslZ
+         91yqqkwCEug85dCcgEEwpmoChcO10hO/P+qHmqguqLFMW/5ByeFfWKJrojmJ+8jN1TRX
+         zqcA+bW+aNmRFjInt80pU20gPA50w2JLVHQNXrfqm1yE0mtbgshNV/skiFzEZhpZqZTC
+         Tlhg==;
         darn=kvack.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797475619; x=1798080419; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1797476416; x=1798081216; darn=kvack.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=dfO+0nDvVEJsnN4Lrq17JAtUy2q5sOjH3YjkYyUH1sk=;
-        b=yMzrGZ36bewhccQhi296W0GbqMkv/D1Y3e83OzFw7SOvQMa/wiGGbmLrKZ2RiuQM8G
-         fiH6B5EiPFpmjlP77NAGMx/yC89W4ZO72zsFCfR56bhBIacBvMQeXJxobAlZC50MWZXR
-         ndmTj+TRFY65YEIDk4QFP6zIZxkWQZh5OEbwyMlrJ/QkAceQhI4Aaea8wFhZ8IQB9YVi
-         zwBwAQQEwqH+bB+XpjBiBalZ/6+aPTzLURM12R0nQadKktqo4+TLlepL2zHqcFdZ0RK5
-         c6ZEvlUdIfd0sMvGTK4yulcoJgD1KpoB6FqolB+Gj4GKKQJlpZVNbWfbwcpf2/yTiCEZ
-         N5GA==
+        bh=fTU9svmsfQNFJN3/rx4x4oleGlhKqP+LJGIDqJ0i7rU=;
+        b=Jf7l9gBgz9olHTxK7W0sBMRXuRAVo8dApfykUOGJ8Hrs8e/ONBOoRXER86JDSjl3Cg
+         H4mu/HiL4Gdppihx9M0ghAUDMzrmhrlIiGTC/r3rS9KJ3ijrmD/WEEY0huzoUaKj3JB8
+         s2mrIfB3TTAICvgqE81cs9B12U6eSrWvNqx4IRgBiKs9xaW6fQBcT3bs51mI530OmGV0
+         qMc3SbSLF4+DvKgIAL6YuGol9KM8VbmbY+wXeHjNnbO31jWIpLWe+ei6xi7iZDa62K27
+         MM3eDTXcC4g6QLnLD0kaDyun3vHiK/fbEHLaBiXXP3en2SpR6dT0Lpozegb3khv38stm
+         BxHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797475619; x=1798080419;
+        d=1e100.net; s=20260707; t=1797476416; x=1798081216;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dfO+0nDvVEJsnN4Lrq17JAtUy2q5sOjH3YjkYyUH1sk=;
-        b=k9Sf5YoQy8iEH31NS4670wMyMgepHkH/uH2Of8LfWndJVV/v8OOOkoyLbreZRk1Y1C
-         WYOVYEjfMFdCa7ilA4EKKFp1u+DC/OdTW1SuKEdtbTGMM9Sg3u6vjGzhrpEq9B5ZqOXf
-         0pHUNIUk4y0VnMMLBuOam88iIEVLCr4D/J69Y60N01HlMmWhCENVsIzd+UvB9AHdqJvw
-         VnEL7MOiQSZkpARFJ9GvnoQLkG88KR9mmZjVj/8YfOpn42B+Uh15HFS3MhtnI29DD1fz
-         LzKFKwMsfCkvMz6Ncc9zf2rTKnQECpHa37YxLwTleK2ZUyKM8jApIFlxk4N5Tx37/BaU
-         cykQ==
-X-Forwarded-Encrypted: i=1; AL+hErHamB17WilRqgmjUr78i0tIUHjjx9w9mbGABfk1/czZ3MZ/dihxIlt33Yfw1p9UFKdLkGTDXW78kA==@kvack.org
-X-Gm-Message-State: AB4q+uEebnT8Jrh5rH4vdAEfkr52pnii/zNoJGQnXitFnh+h7XlqCjbo
-	SmHtUBWBdqWNE+5PmkjnHhk7qBiBg2+q0kG0cuM85x/N8c98rSj2zfSELIaQDg7sAkkR8Ah62y4
-	kccAVVidmmp11KvSb7f2m975bYMPsno4=
-X-Gm-Gg: AZFdTZdTItkpO3XWiK/4+8S56CMf2WJKZxv/VXNJ+KNhJ+xe7c+8eySMycw7ZW9U8hP
-	obQbtVGtLuyUTVm3/i4lRq/N9g8q0RnT336dHaIIQeVAL2d0fIMeiKeXBDHHfWq4znvJYNaWkqF
-	5o3QbO5P1yzaP2lgImTfhe0d7/ZtGLCNilhX/taAyqMJmTgPqUuNOxnb3oCGaVc2uDm/EEHaeNc
-	SehexGfwzdNX4/1Gxw2AsqZP0cMu83S2Q67Zbxvy8E1m0KXLCNYu/PuP0nWlf+C2UHiA64tgcIL
-	ljqT6YBrchtuwuo90UHDw7edf2peAbgnSHdLGS6lRn11Vx1GuEYzmM+SmLPz7lE0Zi0pS044DVn
-	Cq0uW9e5Zy37noILvBVvTKLGh34avGZwXStpAg3jeTcZzXsLrXA9JQZoUe3vsaedlOfouZ0MuM2
-	fJj2DbyF8EZ9XLp9+NrKIyzrHl0PMDhf7BGQCHmVpc05z5o+DajejmyuMeJcmxOikWotjKfVCbg
-	Yvb
-X-Received: by 2002:a05:6000:29cd:b0:4eb:b329:ea73 with SMTP id
- ffacd0b85a97d-4ec1d79d5fbmr495559f8f.19.1797475619046; Wed, 16 Dec 2026
- 18:46:59 -0800 (PST)
+        bh=fTU9svmsfQNFJN3/rx4x4oleGlhKqP+LJGIDqJ0i7rU=;
+        b=0lfrMlwOIIYrAWN2EQ+2S/Nj2YGE5xoufm02BpQm5Ij3kJh3YoJGr09xk1nZP2Fz7J
+         GUmSFoQDA9k7ziek5wfGlN4fPGWMIcnS3s+cJsYpYDdsnjjXZ6nWyMADNVtTGbkikizq
+         Ifiwt1Ki/XBBSJaLXKmSGH7VnhwwwKWF037iu2xTu6w7gClMLdrr2SKzj87AWyAKqfm6
+         z+bK2mu1PU4FpT4t0QgpZquADLPo2yssbguhRjp5i89oLI1RM31iJiEUwYocLAzKzrAb
+         SmYh2KALo10kozpjDSdwiB/Rb9lKHR6dwFLnI0pKFw4kp6AtwBceyVb4AEcW+kx9y+ji
+         1IVA==
+X-Forwarded-Encrypted: i=1; AL+hErFams0723p5PSL5QiISHv3+UO8BhG7rsKHRuyHY1IhvmWCDwOZZldfONwIOwL5jmSkjiUBCKULYTw==@kvack.org
+X-Gm-Message-State: AB4q+uHLiAWcL3M614SqbcsB0rR/Z9XqAQA7c3WI/dMmjMpcZKvFBrhZ
+	zoXGQm+d+1vHKOQUy6NUME0i73m47kHphUNO7dM9wTJ/iWzu7MqPWg23YtZulbnsu4BZuEcLc62
+	BVwPxB2f2lGOD7hpxrlobUTsOWi1t/9k=
+X-Gm-Gg: AZFdTZeVhVg5L1PmZKu3P+NsSySdtrTfAxkiNFQGRr/HSnVSb3yIiU1T/mjwPyMKlbW
+	rEr0bUB/hQdGDq6NJz+K6l9Wy7FcG+vnvK5uF2/mzFgKGKWfuU/PTogNrE6/DTxLu1XQ1rQ+1uO
+	u/KhBoSJUchQWgjTbMAOMNdffX6fHgrR6sJl9P5zOblZbazrJfkdxDZ4FDkSuZeH0r+Fl1JWPBb
+	vsfYJXdLcc/kcLzAIAtRnWsS3Y+0hacrfBnE+qZyId4ecjEzlZDFbVu2EO/FNQPWtrfANMsU/ws
+	IzYpur2v5FMCDolzb3EoKbXbEVRhwNTEkaBxSjBpDef6oqUojSlT5CIekIMX2tkx6TRwTkf6/HC
+	cNhclEueD21kxheFy0UR4/XEOk5bI3Vjq3bJicr91MELdXy5t57wm+ux1vntcOUtjXVyOjljKDk
+	UTNbFPrmq3Eo2bYTof8yM5qoi/aJMd+Abjv8aPEU3eqr4Nz0cZ0Fs05nUaXwQCE1RMzFmyod44O
+	bfq1zqIIymvSsXCGGuAHrL/
+X-Received: by 2002:a05:600c:6209:b0:4bb:6a2d:b438 with SMTP id
+ 5b1f17b1804b1-4bd9dee265fmr8559355e9.0.1797476416366; Wed, 16 Dec 2026
+ 19:00:16 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261216133440.3663947-1-joshua.hahnjy@gmail.com> <20261216133440.3663947-3-joshua.hahnjy@gmail.com>
-In-Reply-To: <20261216133440.3663947-3-joshua.hahnjy@gmail.com>
+References: <20261215084216.426-1-kanchanapsridhar2026@gmail.com>
+In-Reply-To: <20261215084216.426-1-kanchanapsridhar2026@gmail.com>
 From: Nhat Pham <nphamcs@gmail.com>
-Date: Thu, 17 Dec 2026 09:46:47 +0700
-X-Gm-Features: Aa3M54oZejOS1nK_Em8zD-9x70tSLCF_qlOpKBmngnzEtdipTVrT1u6P9z2EhHI
-Message-ID: <CAKEwX=M4MoF=P=bbj6spGOgzaw5Y4cNQyfVZihKueFBA6KB_Ww@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] mm/swap: don't retry swap table allocation from
- reclaim context
-To: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>, Kairui Song <kasong@tencent.com>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, 
-	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
-	Youngjun Park <youngjun.park@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	kernel-team@meta.com
+Date: Thu, 17 Dec 2026 10:00:05 +0700
+X-Gm-Features: Aa3M54rnWhrsqh01bT7bmTDDSskSUr2hVWvBySL0oizbUfo_two2j1Z7SZwq1o8
+Message-ID: <CAKEwX=NFxOfv8Z73h6YKNg-RRjAr9OejDO1r2g6J87FUUnoCBg@mail.gmail.com>
+Subject: Re: [PATCH v7 00/10] Batched zswap_store() framework with compression batching
+To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Cc: hannes@cmpxchg.org, yosry@kernel.org, chengming.zhou@linux.dev, 
+	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
+	davem@davemloft.net, linux-crypto@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, rientjes@google.com, willy@infradead.org, 
+	senozhatsky@chromium.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 5C9A44000A
-X-Stat-Signature: msqtx6jacjfpghih7bngfe1z1693kigd
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Queue-Id: D96BC2000A
+X-Rspamd-Server: rspam03
+X-Stat-Signature: eanzfs1mu63njpp1jzozu1e3sadqm5bf
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1797475620-188692
-X-HE-Meta: U2FsdGVkX1/AC1w+MTkwmKc2WdYZVhmMj7Tlw+fX3Y/GJOmvmINiBuYtnY1m+qUBZqc6ceWvLz4RRz6o/MFzZXugO8BEHe0Ut7PTiBX2BfXKdABzqZAENk06/3S3kHvsp18TnWNxpwa2XmzaRCZBLpWONsN+ctDz7ePiiDUjcyqmYKwpCvQxXFS7xig+fEcakOKadqNZYnrhJfrkFg0MkDbEMvbBljiOxSHv6w/AkXsgw9w96TYDFoDFzeCGi147NBLzbEQ6LwfK6ebcErZ/A+w5VDLjlUqM6i6ZXCEKVkioJ+4y6+P/EkkkE2xSaLqKRWan2FZoZQiJayI2i6FrOql5ID9qxyri3toC4IIMxtOd81menY9OacjP0VHbU/NjXuHKLx/3BNJxPdWYUddi3qo0lIbF59UwIdj18n5XhZLEji7jlWRF+yq7vgLSQzljNfh0O5v8wN5iifAImujdgkAaH2KzUrMnB1i+209jBkLiZ6YWTpnqwgnK0LGhJxvFRb7BBK+19HARd6Vx1LbtwuXLXTG9w1z6EPg/WgjYAFutq0bKDSV/t2QI1+N3XmUcG1B3pJDTRXPjUaOyQjVArDNjHWyoudwtq/MqHZiB/fXjIAJzR5dqWsYYSKs+0cx0NpzE4nlKcretr2JfgC5mQxh6PJZ1JMvEMXWa4ZzPiYA1viPg9N5wY9p3a0NWFtaTVTYTfuVqHUkdjsKYy4AzlAsn+6DyGcTJyjU/HdmGio42B/gPlN1reJzGW6KOYZZgVL4cUcCV737tdFMUpiWCx2V74AVGcnQ9SgnVcnyCFyCkQltikWpQTxYD9wQLkDt12XRyQaZfIVChwneZ++pr8oPOqJE9rPM4CdBsPtcLxZjw/QhQNqoz0xqmhL3femnzoqc+eq3K8wyXJ++xJs+4okT5DX54NM4DUU+vMWorK1QyJh+dI3i8i0GIV52x+nIveDJi415FQ/ycEJw++xN
- aZX1kaDj
- F/gRins6p3FDxRCV4opaQkWJZ1w3Z8TJLL5Q4/nJALgykBPkOvRp89LYDRzp+cEeJKa9Akn7ojRKTNeOlrsq4w8AHCXQJTBI5lCsEObSBVBfUTTP8G6ueLzaHiZSlisIEj+Ifn7o6lSGayV55vkOPiAaXGPZfwG99i+lmp+p0Z5E7O477P6WizbRdizIyL8R202OWTSz1voTII2F7rI32Howrnw2Z+yNwqZZH9h3JdPGACtYiKjKZRONvqanz7smmy2o3X/Y34NOIvTob22lRO0B47YQvB+gLq5b4XR2PfArobq6BqGAA5CocMNGIetOp6tWmH4cTejqaIgxKJduZgWnh3Ix/+kat7/0lQQjq3IFGlr6It6CKszv4lnBRGV1qJgS4XwKVzfyrwyXDzwdIQT3hdjgvAcIqe1/4lQUseCY4/iTafpnQ58/W9DxT7uNI7iGwXACP0PiEVM46gB99QoXrCMv0/aPeITgKLdeS7bg3MHflWprn9L7kdvu7DAL00khyPWO5c0Wtggfk3eHFTzb8Skh6NyvrJEmfrTO5aeWNnUH5W/TB2CfI26WwMifpR7DaX8dl4p2dNGryeytEg/UkEGfHnTv2X20heX7lSO/EIJ5AezI+ATCvJ5//f15Q5LBocaQAMRIWMtDPBuT0OlJ7wCTXxxUP4h1zpaaEWGI8JAcMKusWxll8l1bHRn25l5NkYvCAenyKwlxKo/zsGmmRuw==
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797476417-476396
+X-HE-Meta: U2FsdGVkX1+11R0WQFpkRyOmgfJn5uZXq6p7jWdTY0BkoTdPTDqpkVnXSo2NCuprkQfN6FrAHg+jDNWMiAfel0XKFnz/SCz4WZIziS0XvQpmdpcuXvGvIKq+oXb4XXytT1kHAbuJBZOnvjaf4/fF6+2VhI3XlQ713huMsb0/5QJ7B2bH1brk3pDBeYL5TRIRoqNH9FMSTwFk6spgeCmBi8/DMycOyK99kRROPUIxHwcMRtsTQWARXXOWbCDJ8ppFmXzO33Z80WIgs01I96Y4T9qM09ZV+4rlYYBKnJvVi4OVjFmrIm/LfvbSeXxz5fWdwLHICgfLnjTgnIdVXAGG62Oou5e8hlsyJaqBkjcqAjmaXHqHLbL/kOqKpHgWlQxhgFI4R37ubA1iGjAicj8DWaBTIxCLENmTRqjeE2vqMn2r0u1z3uCzSNP9UZfbnn2WHQ3NVnyD/7aYn0IWjSQjfvW+g6K7q1ICe8bRFUKY0ZxeDpl1TL52Nh6f4sSakVtRgPi/De+WBSumTN4P4tYGhjwK6AgZ9ocX6jxjbAZ/PTevLTYkZSlfEszF/e710V93jjIeyt8wBxN55I4lUdh6tFcoSHv3lEma37X2tE4et11ujSREouYsLVbMyYDfwM4nf4yorSrDneqBpA2/VkJUqW8vEdWvPc/n4rN9Mk1Q2gjW6HeY714xDfH1GlsGdg/BFKgDeu0uijggSxswkDO0MjbybqMBFbEBoV/uZ/GFyFhlu2UOJgfQ4wZm6YjJSJCw/g5vNwlRuwV3Hv4dKTCRTib5AxzBtWT5OBjk5QS4HtKaEwE7kto7LlJInQkdzHwFvvriLPgq6o3MgrIbe5xxsU4ukUvvocMfd8PDtjUviMdqK5J1xvAUWuxky4K7d0bq5FF4koo4VwB3anQwODPjk0m+KYybHA4DIc6JqaRIN0p+YCEX5bPo207zUwUEoRXWVfPF6ZWtPVKq5Hu4lk9
+ n0ewT2sP
+ p5C+7rywBreynJvumMCxJXvPDiuLYCVk2coFHnqSa5fZjUkGEuDgLihftRv/EGiCGW2IzAwa1v4FX814C8q8oRgvo0BGqpZFilZRrPlPbU7HQW8P5FooYUdpj1ZApvrB1rGYSvrezQrpK/S+aLhorZ74I2WevUN/J9agp1ouMaU60OP3eqe17P4/yXfOtMuY9HBskjRYldzslfbDh20W1V/mxGxjptIPH5Z7O4OhMs27Z31Y+GZlqsSFyTu5b9xCqcSR3/U2rnf8NgDek+DIUSgrRvImZyDVxohim7vuakofTJXIjIoiQcVA2MwS3S6m7vs4YU7sldmwgNyOtXdyXQsAddvIrbrKHPqeppwvSSWSIURJsQRSNxOaN1usZFM6vZfzppy+/Dhqs3DdLGCNblvhHx2Vg2KQ0tQmX7rMD1nCHJ4crd4Vxt+T6pdlpRrUDHcDdUboF+jaxOLudwS9QoQOS2nBtCf4VkS6wtZu3G2ZxNQXWYyHwwKtCAN//kxS/wnVNE9VhwmdJWRvtVjUm2oY+nJ0g1p7YCo5XL1SE9qJ1R6+xSJ/GA2hJkChY3ewashgIQcpS5MqAe5sUKHWs4AgCmKTEOhXe0bmnASrNXlMKyyHhtch7z/wViLuN9QH6194QMNp4zEeHo0un2sURYZkrNevRTaEXVPWFmNof7eidUZKwnmsHIrWWwXa25bGbRyDMo8yxQMd15v3D3XjdR4Fvlg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,32 +148,216 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 8:34=E2=80=AFPM Joshua Hahn <joshua.hahnjy@gmail.co=
-m> wrote:
+On Tue, Dec 15, 2026 at 3:42=E2=80=AFPM Kanchana P. Sridhar
+<kanchanapsridhar2026@gmail.com> wrote:
 >
-> When swap_cluster_populate() can't allocate a swap table atomically, it
-> drops the cluster locks and retries with GFP_KERNEL. Every caller of
-> shrink_folio_list() runs with PF_MEMALLOC set, though. In that context,
-> the retry is unlikely to do better than the atomic attempt:
-> - Both attempts pass __GFP_HIGH | __GFP_NOMEMALLOC, so they get the same
->   min / 2 watermark and no access to the PF_MEMALLOC reserves.
-> - __alloc_pages_slowpath() gives up before direct reclaim and compaction
->   when PF_MEMALLOC is set, to avoid reclaim recursion.
 >
-> The retry also doesn't pass __GFP_NOWARN, so failures trigger page
-> allocation warnings. Even with warn_alloc()'s limit of one warning every
-> 10 seconds, these show up O(100k) times per day across the Meta fleet.
+> v7: Batched zswap_store() framework with compression batching
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
 >
-> Skip the retry under PF_MEMALLOC and put the cluster back on the
-> free list, as the existing failure path does. Callers outside of reclaim
-> are left unchanged and keep the fallback.
+> This series is a spin-off of "v14: zswap compression batching with optimi=
+zed
+> iaa_crypto driver" [1], and focuses on the generic crypto_acomp and zswap
+> compression batching enablers. Resuming work on this series following a g=
+ap
+> since v14 (January 2026). Please note that my email address and affiliati=
+on have
+> changed from kanchana.p.sridhar@intel.com to kanchanapsridhar2026@gmail.c=
+om. I
+> have retained the original Intel sign-offs on prior patches for historica=
+l
+> attribution while signing off v7 of this series with my current address.
 >
-> In the worst case, shrink_folio_list() activates the folio instead of
-> reclaiming it, the same as when the retry fails today.
+> Prior versions of this series unambiguously demonstrated the latency gain=
+s with
+> the new batched zswap_store(), that includes both, store batching and com=
+press
+> batching, through accurate zswap_store() bpftrace measurements and co-rel=
+ating
+> this with the higher usemem30 workload level metrics such as Sys time and
+> Throughput. The bpftrace data also established clearly that store batchin=
+g alone
+> was not sufficient for the latency gains: compress batching improves late=
+ncy due
+> to various optimizations such as reduced locking, compact set up of SG li=
+sts for
+> crypto_acomp_compress() batching API, consolidated/localized error handli=
+ng with
+> minimal state unwinding, caching of folio's writeback enabled status obta=
+ined
+> once, upon the first compression error on a large folio, for reuse in sub=
+sequent
+> batches of the same folio.
 >
-> Fixes: 07adc4cf1ecd ("mm, swap: implement dynamic allocation of swap tabl=
-e")
-> Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+> The main focus of v7 was to address Sashiko's and Yosry's comments, and s=
+tress
+> testing to quantify the performance improvements in workload level metric=
+s and
+> zswap_store() bpftrace latency incrementally, using usemem30 with the Sil=
+esia
+> dataset [2].
+>
+> This was done using an Intel Sapphire Rapids bare-metal instance with 48
+> physical cores and by running "usemem30", i.e., 30 concurrent usemem proc=
+esses,
+> each of which allocates 10G for 10 iterations at scale under stringent 2x=
+ memory
+> over-commit constraints applied via cgroup memory.high.
+>
+> The environment was set up to minimize performance jitter so we can under=
+stand
+> the system-level/workload-level advantages of zswap compression batching =
+when
+> running workloads at scale.
+>
+> To summarize the main contribution of this patch series: Batching is intr=
+oduced
+> in zswap_store() of large folios: we carve out a large folio into batches=
+ of
+> ZSWAP_MAX_BATCH_SIZE (4 pages) for software compressors, and store each
+> batch. Moving the fundamental operations that need to be happen to store =
+a page
+> to now work at the granularity of a batch offers opportunities to optimiz=
+e them
+> from these perspectives:
+>
+> 1) Allocate all zswap entries for a batch upfront; do objcg and pool refe=
+rence
+>    count increments and objcg zswap charging in bulk, for a batch. Compre=
+ss 4
+>    pages at a time, store 4 pages at a time in the compressed pool.
+>
+> 2) Hence, we keep the working set for each of these core store functional=
+ities
+>    to be focused on a batch, thereby minimizing cache evictions and benef=
+iting
+>    from cache locality.
+>
+> 3) Along the lines of (1), we obtain the comp_ctx mutex lock once per bat=
+ch,
+>    compress the batch, store all pages in that batch, and release the loc=
+k
+>    once.
+>
+> 4) Any zswap store functionality that works on a batch can potentially be
+>    optimized via bulk-processing/parallelized as a next step, to further =
+improve
+>    performance.
+>
+> Performance validation methodology:
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> Validation was done with ZSTD as the zswap compressor, with mm-unstable a=
+s of
+> 12-12-2026 (Baseline: commit 596355856fa1) and with this patch series.
+>
+> These settings were used to minimize variation:
+>
+>  - All cores were fixed to run at 2.4GHz with "performance" scaling gover=
+nor.
+>  - Turbo boost was disabled.
+>  - CPU power-saving C-states restricted with:
+>
+>      GRUB_CMDLINE_LINUX_DEFAULT=3D"intel_idle.max_cstate=3D1 processor.ma=
+x_cstate=3D1"
+>
+>  After booting into each kernel:
+>
+>   1) Enable PMD mTHP (only).
+>
+>   2) Constrain the cgroup's memory.high.
+>
+>   3) Run 2 warm-up iterations of usemem30. Don't use this data for benchm=
+arking
+>      since sys time typically skews higher for initial runs.
+>
+>   4) Next, run 10 benchmarking iterations of usemem30:
+>      - Log these high-level metrics: Sys time and individual usemem throu=
+ghput.
+>
+>   5) Benchmark summary data includes Sys time and Throughput components f=
+rom the
+>      10 iterations of usemem30:
+>
+>      - Total Samples
+>      - Mean Value
+>      - Std Deviation
+>      - CoV (Variance): Coefficient of variation (relative standard
+>        deviation) measures spread relative to the mean rather than
+>        statistical variance.
+>
+>   6) zswap_store() bpftrace latency runs were done separately, so as to n=
+ot
+>      allow bpftrace overhead to skew workload level metrics
+>      (Sys time/Throughput).
+>
+>      a) bpftrace script aggegrates nsec spent in zswap_store() calls.
+>      b) bpftrace script uses lhist windows: Much better accuracy than log=
+2 hist:
+>
+>         PMD folios lhist:
+>         /* 10000 us - 25000 us in 15 us steps (1000 buckets) */
+>         @zswap_higher_order_folio_store_ns =3D lhist($lat, 10000000, 2500=
+0000, 15000);
+>
+>         Order-0 folios lhist:
+>         /* 0 - 500 us in 500 ns steps (1000 buckets) */
+>         @zswap_order0_folio_store_ns      =3D lhist($lat, 0, 500000, 500)=
+;
+>
+>  All experiments were run without the zswap shrinker enabled, and with de=
+fault
+>  vm.swappiness of 60. An LLM was used to help generate the benchmarking a=
+nd data
+>  processing scripts.
+>
+>  Validation platform:
+>  --------------------
+>  Intel Xeon Sapphire Rapids bare-metal instance with:
+>  - 48 physical cores
+>  - 190G RAM
+>  - 200G SWAP disk partition
+>
+> Performance validation with ZSTD on Intel Sapphire Rapids:
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>  100% memory over-commit, 2048kB mTHP enabled.
+>  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>  Workload: 30 concurrent usemem processes, each allocates 6G, and copies =
+the
+>  Silesia dataset into the allocated memory:
+>
+>  The original usemem creates synthetic data, which compresses to one size
+>  uniformly, which is not representative of real world workloads. To study=
+ how
+>  zswap compress batching works in realistic scenarios, benchmarking was d=
+one
+>  with a locally modified version of usemem that does the following if a
+>  --read-silesia option is set: it reads the combined Silesia compression
+>  dataset [2], which is ~202.12 MiB. After each of the 30 usemem processes
+>  allocates 6G, it fills the allocated bytes with copies of the Silesia da=
+taset.
+>  Hence, we get realistic data being compressed/swapped out and swapped in=
+.
+>  This helps to quantify the realistic performance benefit of zswap compre=
+ss
+>  batching at scale.
 
-Reviewed-by: Nhat Pham <nphamcs@gmail.com>
+
+Or, can we try something else that's not usemem.
+
+Usemem's access pattern is also highly synthetic and simplistic, not
+just its data. It can show worst-case overhead - I use it a fair bit
+in my vswap testing - but for optimization I think it's not very
+relevant... Sure it improves per-zswap-store operation by 1%. How much
+does that matter?
+
+Hmmm maybe some sysbench, kernel build, or sth a bit more realistic?
+
+(I thought I saw kernel build, but I can't seem to find it in this version)=
+.
 
