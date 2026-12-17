@@ -1,119 +1,117 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7AC03606A329
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 07:04:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 38FEE606A32C
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 07:06:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XOWN2eA9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1YruK6Y
 Received: by kanga.kvack.org (Postfix)
-	id 6ECB66B05B6; Thu, 17 Dec 2026 02:04:24 -0500 (EST)
+	id 14B316B05C1; Thu, 17 Dec 2026 02:06:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 69C8F6B05C1; Thu, 17 Dec 2026 02:04:24 -0500 (EST)
+	id 0FC856B05C2; Thu, 17 Dec 2026 02:06:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5B36C6B05C2; Thu, 17 Dec 2026 02:04:24 -0500 (EST)
+	id 012536B05C3; Thu, 17 Dec 2026 02:06:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 3A3156B05B6
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:04:24 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id B681E120203
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:04:23 +0000 (UTC)
-X-FDA: 85552586406.16.BFCAAE7
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf17.hostedemail.com (Postfix) with ESMTP id D39894000E
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:04:21 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=XOWN2eA9;
-	spf=pass (imf17.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
+	by kanga.kvack.org (Postfix) with ESMTP id 81FA46B05C1
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:06:32 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 0D94B120213
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:06:32 +0000 (UTC)
+X-FDA: 85552591824.28.4D36971
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 64734A0007
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:06:30 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=n1YruK6Y;
+	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797491062;
-	b=agatPDTIZcaIHTfiGsUfbFvMX2N3Nt6UI8Qi5FtSLRR9sUdjt4fqyVDxSD/zkzaGk8xmcj
-	KJq8Z+XovlXxS5PgWcng8LbE+C5+Kc/nn+x4XUIu2ocjZ3v0+hqRpLXdPGKiEjAcw5DOBV
-	BCOD3H8NmbU1pKckPCOa/wI1NajRm/Y=
+	t=1797491190;
+	b=ukikwaqv6bBQtN3RZxHcmsEquJo552crQ+ndNRase/beNeh5I2FmXCBHXFXZumyMuOSYXB
+	CtM8NsHYly1Y+lkin4InEFvgLGyaToi8UI9YFA1PFnQGG+zXaMMUNdGUy0yWsl0WPrKEqF
+	eubt19iui+7MGTanBhC2H2WCGdbWQK4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797491062;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797491190;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6CIgk9pq9e/eaXRUWbouP0h0IPxTBZQ2ZYcH+G73xkI=;
-	b=Fif3Ct+DqKsTZzsq2dmyCx1E8lcVMoL8mhnw3Gp/6nEOPK2IRc4P1u+iDpWQQwI2Mhn04I
-	fo/KDo9WExCky22X0kBoqFU5G3MieLRO4CA+4pr5SoEHqJ90obGh+QIHuir+jN42nnIFOn
-	qYQOY1dIlYJIi97fZXgGcJmeKNPsMAg=
+	bh=/WxpPCTR/FyMMSk/CODWLF5gaA7YDGfa2OrOvwxUAA0=;
+	b=SegeeqjsYupuLsDUWCm1Cj9uYhaJd876V7H0+fxyJt+7yXM3zjsS/+REd8tZUrlR1ajmB3
+	+zRY/dYmYfM0ylqYvggLRze74lkpZ4o1Bk6qCNh8sLn3/gs/qWl0j6h541nxsHkAiucDY9
+	ARud2VjT48Zan9GQSJgV3eDQEQ+yLkA=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=XOWN2eA9;
-	spf=pass (imf17.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=n1YruK6Y;
+	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E5BC645E0C;
-	Thu, 17 Dec 2026 07:04:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E86731F00936;
-	Thu, 17 Dec 2026 07:04:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797491060;
-	bh=6CIgk9pq9e/eaXRUWbouP0h0IPxTBZQ2ZYcH+G73xkI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=XOWN2eA9AaF/2FcCp9rOL+VmmbZCOCFI3aeEUYC2Jr8zJqDvubnNyYSYB7tKt1ioF
-	 BWFSfaJAD79y7wP8pXgyAEX2xVUKGWIPvr5yRR/zmZQEmVYgrLfdXcp7pp8MUKZtIe
-	 Q2ffIqiYsRj0vJrAaf62itscFUHu7znDD0n5GN9E=
-Date: Wed, 16 Dec 2026 23:04:18 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, Joshua
- Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, Gregory
- Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>,
- Alistair Popple <apopple@nvidia.com>, Balbir Singh <balbirs@nvidia.com>,
- Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>, Xiaokai Ran
- <ran.xiaokai@zte.com.cn>, Oscar Salvador <osalvador@suse.de>, Dan Williams
- <djbw@kernel.org>, Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport
- <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Suren Baghdasaryan
- <surenb@google.com>, Chengming Zhou <chengming.zhou@linux.dev>, Hugh
- Dickins <hughd@google.com>, Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard
- <jhubbard@nvidia.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, Wei
- Liu <wei.liu@kernel.org>, Naman Jain <namjain@linux.microsoft.com>, Michael
- Kelley <mhklinux@outlook.com>, Roman Kisel <romank@linux.microsoft.com>,
- Dave Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, Baolin
- Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett"
- <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, Ryan Roberts
- <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song
- <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, Usama Arif
- <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, Anshuman Khandual
- <anshuman.khandual@arm.com>, Vlastimil Babka <vbabka@kernel.org>, Michal
- Hocko <mhocko@suse.com>, Jens Axboe <axboe@kernel.dk>, David Howells
- <dhowells@redhat.com>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan
- Kara <jack@suse.cz>, Muchun Song <muchun.song@linux.dev>, Dave Jiang
- <dave.jiang@intel.com>, Steven Price <steven.price@arm.com>, Rakie Kim
- <rakie.kim@sk.com>, Mel Gorman <mgorman@suse.de>, David Rientjes
- <rientjes@google.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, Kemeng
- Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org,
- linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, Sashiko
- <sashiko-bot@kernel.org>, stable@vger.kernel.org, Chris Mason
- <mason@kernel.org>
-Subject: Re: [PATCH 00/28] mm: various (non-urgent) fixes, part 4
-Message-Id: <20261216230418.a0b8c6d572679fdecfea72ef@linux-foundation.org>
-In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4B1D86017D;
+	Thu, 17 Dec 2026 07:06:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C4E91F00936;
+	Thu, 17 Dec 2026 07:06:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797491189;
+	bh=/WxpPCTR/FyMMSk/CODWLF5gaA7YDGfa2OrOvwxUAA0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=n1YruK6YHFdgcYosCkpX9xoah8oJBvM1g3BrEpq2PJvFojp68RUK0TLTPcN/PKKuh
+	 4+GV3bli8Oil1vIW41p3dPDHowFTclcg2mX0vdeQQvTNHLCH+wJWZrGVYIXV4aHzFO
+	 Azw19+aaucs12QNmbivdO4qP2HhF4zaC96YGzQcqCscSYB6fx3u80LT3R7vrNvDWvD
+	 f+rjRA/gzc/V6rFXGrE768dT/UPnhiCNJLh9GMEThzlO51PoN4dC65ZJ4FR1Xlqlhc
+	 PiivJQW8IsZe3pYOl2TeBOnKWvq7u3ozDtQhw5CrXsMfS2MaeaLPqoUAPANwye13fn
+	 C+2Hug4fErxlg==
+Message-ID: <sashiko-outbox-274658@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH bpf-next v3 1/6] memcg_ext: add cgroup-attached
+ bpf_memcg_ops
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hui Zhu" <hui.zhu@linux.dev>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
+ Borkmann" <daniel@iogearbox.net>, "John Fastabend" <john.fastabend@gmail.com>, "Andrii
+ Nakryiko" <andrii@kernel.org>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Song
+ Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri
+ Olsa" <jolsa@kernel.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
+ Hocko" <mhocko@kernel.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Shakeel
+ Butt" <shakeel.butt@linux.dev>, "Muchun Song" <muchun.song@linux.dev>, "JP
+ Kobryn" <jp.kobryn@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>, "Shuah
+ Khan" <shuah@kernel.org>, davem@davemloft.net, "Jakub Kicinski" <kuba@kernel.org>, "Jesper
+ Dangaard Brouer" <hawk@kernel.org>, "Stanislav Fomichev" <sdf@fomichev.me>, "KP
+ Singh" <kpsingh@kernel.org>, "Tao Chen" <chen.dylane@linux.dev>, "Mykyta
+ Yatsenko" <yatsenko@meta.com>, "Leon Hwang" <leon.hwang@linux.dev>, "Anton
+ Protopopov" <a.s.protopopov@gmail.com>, "Amery Hung" <ameryhung@gmail.com>, "Tobias
+ Klauser" <tklauser@distanz.ch>, "Eyal Birger" <eyal.birger@gmail.com>, "Rong
+ Tao" <rongtao@cestc.cn>, "Hao Luo" <haoluo@google.com>, "Peter Zijlstra" <peterz@infradead.org>, "Miguel
+ Ojeda" <ojeda@kernel.org>, "Nathan Chancellor" <nathan@kernel.org>, "Kees
+ Cook" <kees@kernel.org>, "Tejun Heo" <tj@kernel.org>, "Jeff Xu" <jeffxu@chromium.org>, mkoutny@suse.com, "Jan
+ Hendrik Farr" <kernel@jfarr.cc>, "Christian Brauner" <brauner@kernel.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, "Brian Gerst" <brgerst@gmail.com>, "Masahiro
+ Yamada" <masahiroy@kernel.org>, "Willem de Bruijn" <willemb@google.com>, "Jason
+ Xing" <kerneljasonxing@gmail.com>, "Paul Chaignon" <paul.chaignon@gmail.com>, "Lance
+ Yang" <lance.yang@linux.dev>, "Jiayuan Chen" <jiayuan.chen@linux.dev>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Barry
+ Song" <baohua@kernel.org>, "Geliang Tang" <geliang@kernel.org>, bpf@vger.kernel.org, linux-mm@kvack.org
+Cc: "Yafang Shao" <laoar.shao@gmail.com>
+In-Reply-To: <4f6c05ba14665ee6acb542aae7e3c4a395ac0434.1797488932.git.zhuhui@kylinos.cn>
+References: <cover.1797488932.git.zhuhui@kylinos.cn>
+ <4f6c05ba14665ee6acb542aae7e3c4a395ac0434.1797488932.git.zhuhui@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: amoaabed4it7waxzhpp3nxwsj3j1imyk
+MIME-Version: 1.0
+Date: Thu, 17 Dec 2026 07:06:24 +0000
 X-Rspam-User:
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: D39894000E
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797491061-625863
-X-HE-Meta: U2FsdGVkX1+fnwMtFNDI8wJ9yB9thZtehq32ZyrlqGJazO3EttNAGoqzpNNVJyXsyn4+F9SHP8RjLy50Bj0qtoHBmd9qpK8fHb7nwWJ8J5gi1eXE2FoKNCJ4dPJzsT/hxkzyfSweEvAWB/LKYo9kUUe5/zg+V0EsbORI02xKlbaE8R6XbHy8X5e1FaUdW1b/7rZZe/2NhqIyq/73rdAvRwwiPcl4YmDKIByAqnFxowOOSvFGsjFuMEAUXb6NqxdexHBoErYrEvmji49CApTZWlKIDirGViFAH3pqrD8FmT7zBdZqY09TGg6bA/sTa/XlFI/JcW/G7vOlIP+oUWOPRisEDCAtFBtvyaDTMkAr1ewBL7v3DnAs4lhecvzO0qkYw98klgCNHzyolFenQ7w2CLUCUS9EjFbpqSbZEvQ/G0ziDIBMQOR6AU4hkIJd1yjHgzCKcXOr8mHwDVXorMAL2VpfmCGh8mCGN9c8cj9VS8iIhEswa2103qi52vw4jvvA2cJr1jU8Qq1KfxYpP2SYV7s85dREq5gVsu6hwT2dIMDpDUIisT9Ay9rP2PgHg7qs5o6AjaCCrmmNAIAcUicRbs06/JDhrVUlVZ2aRd89dwJD1EpSgLm0jGLYu88+LFfjslEObSg1IgA5igM0QEmvaBKkop0V0vwFduJdbQwTHMvr02Umfr1qRsVS1e9p1MXJzFGXTgxIS+K1rbm+ZipNl7WFZKmP5OO+MaCj8iAat2lT46jn0ueAevCoA3gM5LlFd/nHMMQCdTR7GYt/UCA4jRb6bRCzzXyeNNAQk/VZNXhVcqcpNd9zAtZrEH34Oc+hq38vjxzuIIWgIzCsB7Y7gKlRA3HemFy6+U9VOGCgpmda4jBOKlbfdQOin8StoMfoSHkqNjqD+CI6VFucPowQxxpAtluD2hIcud5B4q21DRzaZo/NKuLHX/goSfxd5FHNS/ZeBEJKR9/QU1pNwaL
- ijf3r1f3
- PIsmuRAInxB2h9N4Md2teUt+2tzwHZ8irVNHRWWnMLAPlTn956mPTcwaOmaWQtSFJhuIc4HZI4HEvtt/O4f+p/wZOTwNU4xKcuk/FcQtdluVa2c+M7KzMt6i3WLAdP4bHNuv2EiPdvkMNJ8+89g92OgBDhlGR1P8vV+TQY71Az6tp3bPXtypC4xDPSC0L/ARNF7M2JKXcGQMhssQxc8kEeOJSCmXCzDBCelP8BDvyJbWv9VxDba/jiJqOyxxJ+H6+OFo0zVy9KFPLpyrtL960dt7hndj7sqMVhqU1x3i6HU82chl3i/4Yqxz6xj5sIO63Qhs3z7INGXaJY6XN3Xkdoduh8uXjxMiO9+c/036wiFr8I3IzzZZ7cIP9SvxZE2O2NWOF5nX1NGmPDzvFCEXRulhD//ttH8r72VFrmZw0w7W/6N7EBTV+BmkLerIUQlazqlpB7KhqwE2z2WWkN17rCpB0zsnIPBxGXq+sURt4URjbsCIsUfptFuusZWH0D73z8lZ0ppHVGDKYkBotV0F4PEWeg2Jo7sT+UIC28YDknya4459s79bPiDQpNlNdiAa3LtBg/UbBkseLhFxIyJlGEP8OWw==
+X-Rspamd-Queue-Id: 64734A0007
+X-Rspamd-Server: rspam03
+X-Stat-Signature: cf4585ptm7xhxh1b9rji5huauwyfgm8t
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797491190-584280
+X-HE-Meta: U2FsdGVkX18wIm6/zjEAs2CxUrM04TbeOIPA3Az+GyadfHVZC7Ir9ARxMpWC8x03tVMuRIT98XoJEq3vdKcZUbUYYN0D9Xf8uC7SDfql9ZUJE6vjTi9QdPSHqG898VpcaR4TLbtHC8qVoUc2SkE1Jbubknq1RPHs8A8jTPP/DQ05El0dZATI4XhNNk3ekvsextLGzolEVIWsodcalX/xGT1foCS2ezb0rmsAKsBCZs1BlRG7aKBFgI+TqW6fRIOYKawccjMFPvUndFRR2xrvf1jQ+0t2fq/Q2g5dfCpRHjh9MnQsR3gHDnyi2EUyncHgMQ9poMTfCfzThFmCj93Q6aQ6ksjSUIQA/EFpu0RzD2slLonR2qgEYY3QOZoVr0LQThM7RrbBA9FbqVuVlEbgnCLFY18he3u1YI3Ky1yFxAWbTZIYVAAYSeXnsbXamTqDgA2LHpSPpDvbVXA8qPUndnquSBnAX+p+LvSsQ0VCuGIzIf4pVjXc7LaG8i/nxqNfpx26Vy/CNQalJZzKrriOQ/IJTas+rzxmZkp6rbS45tfWfNLxVut5FfpTEMGX2al73rrrTx160IuH22eX7hi3oAF2xHJA6s9eVG7GrW2m0BCoOlpgznPu+5MflxlKzCkQB1Nd+EVeAa3Mum3yZY47NKDtFL884sT2CffKPDYH3pqXbPB222hmBCTLTMz/6bjJbowPqORlKBaKAqI2OV0wODdjJldV1pLgatnHSBznLYWtOeHK747Ax+MfCKc6e9/Pe1JXSXpMMIpRKyIYThoimSv6OCmvPFAsFPKZkSnBUoznMnYuZGHxRXRKgY8NxdEr9lOxOjrdOnZBaZc6dRmG0NNV7k6AGrc3xlbtdiEcEUyM97NR5XHTGmFFHUMPs4grofflV7MnxpXJkJDxx/GDVlP6V/0mxH6BHmhPiW8TRhYWfn4mzKnMNfWojSwgc5nvuxysuUsBE1u46NoA/bB
+ lxx4DgiA
+ eoVJVVOp7q0mRdH4exvdzlyxODpQhDHJnRYcsWVEs2FKfkv84eJAjgUifw/g7bX+YUCdmiKivzeWATDTFS1JzJhy6EJIBBQQutfFD3kwjHlGXPTaU4pIj9T4z1FZKEKigPbIix9aqgEurJAXvlmuqui0d2gQdupgMurygApxKEdV2IbPK4VPj34ont0t5X+XiHJD18j6/xACthBiqS/eLJzHUyI22jDRxAbfgWa+GcY3kav3Nl7Lb9HmmandBM9slPT22r1l4aYEIGkcX2MPZ/Az/k9af8TPddb9uf8zsOwJqBfbTxi8zdU0lj4NWCYmAuOjPbgXZiAS3++6r32FzEaGdxJDEuldRENUTi4AMdL3h574DNm9FnVEYpKhqm26ZxT7kfzIaIZv3yOUfLlUOf/7z6XjgDXENv1IQqhedGk6WPeWieOG7c/fgSzzrKY6kD5MNAyis5uhVZ3PteMY8U6ZNzdtziRDuh6dxqLVJ/p1KHyCOE9jpNnuM8Mbf+LtfR+dMxS4/OtOMR6LpY5bLFrr6N+TZOlQ+XivbVDI+cuk9U8g2NuNKjJ7Cpo197o8ulhstAzUavPkXtQHpoiFFjlRHcK9xiM/4DeVTYHm15D+1E/oNJf7nMwZjJ5FWrUXLtNwPqpp3be5xp9AAKkXIT7vl5YIFfA102E1sRXvhI6T7EK1EHGhFd86ccCw0MQlmro6HUf9onZEK8iGG5vKVAO8NnPCBg3x7kCnUo6xjc9r3GDjIY3zGlRoerYVClI1/9Orcl+9T8Kbi4xdlbS2ynAhi0JCN/J4LpU3HvMwAMikVo2SAV6p9bheu18DoyhaPykwNNjesiwYGFnSR9kTp4PzyvYCwybNzJqBKV548Nufd1kM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -122,134 +120,68 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 16 Dec 2026 21:03:00 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm: bpf_memcg_ops_register() fails at boot when
+  CONFIG_CGROUP_BPF is disabled
+- [Low] mm: missing trailing newline in pr_warn() in
+  bpf_memcontrol_init()
+--
 
-> here is another set of fixes for core MM that I will pick up once
-> ready. Nothing really urgent, mostly just low-priority things we should
-> be fixing.
-> 
-> Primarily fixes for AI-reported issues, with some fixes found while
-> redoing some of them properly. I include 3 patches that I rather consider
-> improvements than real fixes.
-> 
-> There are some nasty migrate_device issues, but they either need OOT
-> drivers or are harder to trigger with selected devices:
-> 
-> - "mm/migrate_device: don't block on folio locks when splitting"
-> - "mm/migrate_device: split PMD migration entries of all processes"
-> 
-> And some nasty GUP corner cases:
-> 
-> - "mm/gup: don't follow special PMDs and PUDs"
-> - "mm/gup: fail memfd_pin_folios() if folios overlap"
-> 
-> I did a bunch of testing (selftests, some targeted reproducers/tests).
-> More testing is always appreciated.
+commit 45e5237b019a4d31add37455540c076205903590
+Author: Shakeel Butt <shakeel.butt@linux.dev>
 
-I fed the whole series to testbot.  Seven hours, oh my tokens.
+memcg_ext: add cgroup-attached bpf_memcg_ops
 
-Rock solid.  22 of 28 bugs were reproduced and confirmed fixed.  No
-functional regressions detected, no performance regressions measured. 
-And it was just brutal - check the first couple of paras of the below
-report.  Please add
+This commit adds an empty bpf_memcg_ops struct_ops type attached via a new
+CGROUP_MEMCG_OPS cgroup BPF attach type and registers it during
+bpf_memcontrol_init().  It also moves enum cgroup_bpf_attach_type outside
+CONFIG_CGROUP_BPF and fixes the register_bpf_struct_ops() stub.
 
-	Tested-by: Andrew Morton <akpm@linux-foundation.org>
-	  Link: <this email>
+> diff --git a/mm/bpf_memcontrol.c b/mm/bpf_memcontrol.c
+> index d8f579c285600..fd6dff150f017 100644
+> --- a/mm/bpf_memcontrol.c
+> +++ b/mm/bpf_memcontrol.c
 
-to all 28.
+[ ... ]
 
-As usual it found a bunch of unrelated, pre-existing bugs along the
-way:
+> +static int __init bpf_memcg_ops_register(void)
+> +{
+> +	/*
+> +	 * register_bpf_struct_ops() is a no-op without struct_ops support, so
+> +	 * this needs no guard of its own.
+> +	 */
+> +	return register_bpf_struct_ops(&bpf_memcg_ops_desc, bpf_memcg_ops);
+> +}
 
-- mm/kasan/init.c: zero_p4d_populate(), zero_pud_populate() and
-  kasan_populate_early_shadow() drop -ENOMEM from the level below, so
-  kasan_add_zero_shadow() returns 0 and memremap_pages() proceeds with
-  no shadow for part of the range.
-- debugfs split_huge_pages with new_order=1 on anon THP hits
-  VM_WARN_ONCE "Tried to split an unsplittable folio".
-- lib/test_hmm.c: two lockdep splats, from memremap_pages() called
-  under mmap_lock and devmem_lock in dmirror_allocate_chunk().
-- KSM, max_page_sharing=2: a migrated two-mapping KSM folio ended up
-  with three mappings.
+[Severity: Medium]
+Does bpf_memcg_ops_register() fail with -EINVAL at boot when
+CONFIG_CGROUP_BPF is disabled?
 
-I'll prepare, review and test patches for these, toss them onto my
-bewilderingly large pile of drive-by bugfixes.
+mm/bpf_memcontrol.o is built whenever CONFIG_MEMCG and CONFIG_BPF_SYSCALL
+are enabled, and register_bpf_struct_ops() is active whenever
+CONFIG_BPF_JIT and CONFIG_BPF_SYSCALL are enabled, regardless of
+CONFIG_CGROUP_BPF.
 
+In bpf_memcontrol_init() -> bpf_memcg_ops_register() ->
+btf_add_struct_ops(), cgroup_bpf_is_struct_ops_atype(CGROUP_MEMCG_OPS) hits
+the !CONFIG_CGROUP_BPF stub that returns false, so btf_add_struct_ops()
+returns -EINVAL and bpf_memcontrol_init() logs a warning and fails at boot.
 
+Guarding the registration with IS_ENABLED(CONFIG_CGROUP_BPF) would avoid
+this failure.
 
-Six x86_64 kernels were built (KASAN, lockdep and CONFIG_DEBUG_VM; the
-same plus race-widening instrumentation; and a non-debug performance
-build), plus a pair of powerpc64le hash-MMU kernels for the one patch
-whose bug only shows there.  Tests ran in 64-CPU, 32G guests with
-slab_debug.  Each patch's claimed failure was attacked on the unpatched
-kernel and checked again with the series.  That took 21 targeted
-reproducers and 15 race tests in which the race window was widened by
-delays scoped to the test's own tasks, with counters proving that both
-sides met.  Nine uninstrumented race runs followed as controls.  Every
-KASAN route got a fresh boot.  The guests were set up to reach each
-changed path: device-private memory through test_hmm, an emulated
-NVDIMM placed high in the physical address space with 1G-aligned
-devdax, ACPI DIMM hot-add and eject, iommufd, udmabuf, memfd_secret,
-AF_PACKET rings, KSM, UFFDIO_MOVE and uffd-wp markers, 1G hugetlb, swap
-on a loop device over tmpfs under memcg pressure, and the kernel page
-table dump.
+[ ... ]
 
-With the series applied, 28 adversarial tests tried to break each fix:
-opposing race orders, partial progress, teardown and bounds.  Thirteen
-fault-injection runs used failslab, fail_page_alloc and staged one-shot
-fault points to fail the added and changed error paths at their real
-boundaries.  Each run checked the caller's recovery, not only that the
-fault fired.  The mm selftests (run_vmtests.sh, including hmm-tests,
-ksm, userfaultfd, hugetlb and THP) ran with and without the series. 
-Thirteen performance suites (25 measurements) ran on CPU-pinned guests
-with the host idle: GUP-fast and pin-fast, slow GUP of THP and 1G
-devdax, blkdiscard and O_DIRECT over mapped pages, HVO, ptdump, device
-migration, shmem read and splice, file THP split with reader latency,
-anon fault rate, MADV_COLLAPSE, udmabuf, kpageflags, move_pages and
-populate.  Each was measured over at least two boots per kernel and
-five trials per boot.
+> +	err =3D bpf_memcg_ops_register();
+> +	if (err)
+> +		pr_warn("error while registering bpf_memcg_ops: %d", err);
 
-Result: no defect found in any of the 28 patches.
+[Severity: Low]
+This pr_warn() format string is missing a trailing newline, leaving the
+printk record unterminated.
 
-Claimed failures reproduced without the series and gone with it:
-  [1/28]  ioctl blocked 1.8-11.9 s on a folio lock; 0.4 ms with it
-  [2/28]  kernel BUG in remove_migration_pte() after fork
-  [3/28]  fault folio split (instrumented); uninstrumented not seen
-  [4/28]  unaligned range accepted; -EINVAL with it
-  [5/28]  ksm_zero_pages leaked 1024
-  [6/28]  stale page flags on device page reuse
-  [7/28]  KASAN use-after-free in walk_pgd_range(), then a GPF
-  [8/28]  UFFDIO_MOVE moved a KSM zero page; -EBUSY with it
-  [9/28]  migrated KSM folio merged into another
-  [10/28] GUP followed a special PMD/PUD, refcounts corrupted
-  [11/28] vmsplice of memfd_secret pages: 5073 of 14553 succeeded;
-          all rejected with it (the oops itself was not reproduced)
-  [13/28] populate kept going after SIGKILL: 50005 -EINTR vs 1
-  [14/28] khugepaged collapsed memory in a reaped mm
-  [16/28] 256 pages of data lost past old EOF in a racing file split
-  [17/28] snapshot_page() copied a third page
-  [19/28] [20/28] splice and read returned zeros for a filled hole
-  [21/28] guard marker dropped
-  [23/28] poweroff hung behind offlining; aborted cleanly with it
-  [24/28] GPF, KASAN null-ptr-deref in the PUD fault path
-  [25/28] page table walk race (instrumented)
-  [26/28] mmap_lock write wait not killable
-  [27/28] move_pages() of 2^31 pages returned -2147483648; -E2BIG
-  [28/28] KASAN slab-use-after-free in cgwb_debug_stats_show()
-
-Not reproduced without the series (tested with it, no problem):
-  [12/28] overlap is unreachable through udmabuf (inode lock); the
-          iommufd route gave -EBUSY with the series
-  [15/28] 120 s UFFDIO_MOVE on powerpc64le hash MMU, 88k moves, clean
-          on both
-  [18/28] no deadlock in 165 s on either kernel
-  [22/28] needs a folio of 4G or more; a hugetlb control passed
-
-Performance: no change beyond noise (within about 3%) in 24 of the 25
-measurements.  GUP-fast over a packet ring, whose folios have no
-mapping and so hit the check added by [11/28], took about 405 us per
-512 pages with the series against 190 or 370 us without (bimodal
-without it, cause unknown).  mm selftests: identical results with and
-without the series.
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797488932.gi=
+t.zhuhui@kylinos.cn?part=3D1
 
