@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB3FE606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 21:22:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CA3E4606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 21:22:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bsmedbXA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlDLgk51
 Received: by kanga.kvack.org (Postfix)
-	id 4DA8B6B05E4; Thu, 17 Dec 2026 16:22:25 -0500 (EST)
+	id 91F1E6B066D; Thu, 17 Dec 2026 16:22:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4B14F6B0669; Thu, 17 Dec 2026 16:22:25 -0500 (EST)
+	id 8D6EA6B066E; Thu, 17 Dec 2026 16:22:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3A7EB6B0668; Thu, 17 Dec 2026 16:22:25 -0500 (EST)
+	id 770DE6B066F; Thu, 17 Dec 2026 16:22:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id B6AE76B0669
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 16:22:24 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 47D141C3A53
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:22:24 +0000 (UTC)
-X-FDA: 85554748608.10.7A29DE7
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 95CD918000B
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 3CA386B066D
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 16:22:28 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id C6073140412
 	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:22:22 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bsmedbXA;
-	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+X-FDA: 85554748524.12.7FF9E4A
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 2E698120012
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:22:21 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VlDLgk51;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797542542;
-	b=ZOFqzy8zRBmc6i+tFFK0tNwtGgem05P9IDWvb1/XARS6NTk2DaZk+vCgFhr92sWcXwIrOT
-	+75qe1FJAB6dO3oElqOqj3b1ZtXwUEBQMPqnWoUCHF6Is6XK0dNKNbUleg4NBcglCGtajw
-	qA6tk1FZgvQVD/gmiV0uPr/g6Rk4RcU=
+	t=1797542541;
+	b=8XvmyMN8G3vSCrhbM2CbzLf7hweXLM5/RGuQlw0/V7p6CEx1LA4Tj2974tx5yZCdv9rWMF
+	hXYwMkZorX5TLKpuZvDkRXjSSDFji0pjgYUp0cPxIdMsDnRvFddWCTDEFey9dxoVTIR6vH
+	w2Bq5Fw/50c4aVZtoNDljNnT+rS+TFs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797542542;
+	s=arc-20220608; t=1797542541;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=sdW8rIHMRF8sSkWM5QjhMsN8tPhITGD7zIdstkJvwyg=;
-	b=Y91heUuCWHhoIgG5L87AhqVArATiIZfIx7zeq2hYHQsU5a1SdfE1ZFiXWkZ5ddR+HiD3ak
-	4Xg4rIbT7hYAyww7kqQjX50orh0d+2gE3RxxolD0TS3suRfIJBl5Fzycef3UczK0zmpDwB
-	WwYs/Rai8v3Ryl5seeiDCnSOSx8Btus=
+	bh=VokB5l2DvQVus0uTWQJ/A/lH0nA3KBCm4mCTRFy3yio=;
+	b=poNxl9DW/WWZykREkdPWhvCW1rHc+EZifShrV28EtCQt+AyPfqT4O1uS3+uy4rTBwue4PW
+	6v7DFXHv+nzWNBl5zdVyWAhxaEZupgxu43ttK7ye0VJM3wJ0/y3vesI1avm6mKAttwOmW0
+	WxgBKNhCbdfYTx6uHNMmPhDKyJWrgBI=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bsmedbXA;
-	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VlDLgk51;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2B252611D7;
-	Thu, 17 Dec 2026 21:22:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03E0D1F000E7;
+	by tor.source.kernel.org (Postfix) with ESMTP id C6A0C611B8;
 	Thu, 17 Dec 2026 21:22:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A15011F000DD;
+	Thu, 17 Dec 2026 21:22:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797542541;
-	bh=sdW8rIHMRF8sSkWM5QjhMsN8tPhITGD7zIdstkJvwyg=;
+	s=k20260515; t=1797542540;
+	bh=VokB5l2DvQVus0uTWQJ/A/lH0nA3KBCm4mCTRFy3yio=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bsmedbXA4hCraAzFFu5hhftKIUqBUpUa92o+wuSYBnK4GQdQNaKJDPmrKkC/f/W2k
-	 oDHb5ieWZdusHL4y/EDL78omK+2+aJqJQLrzcq9umlDNnJurly/ewv49yAMkcxAKnv
-	 Rdwr/dJuP7jzUAHw6s3w5awWuaJC3eXBOU1+KwR55aFUmVUyANq5qxnfkeewESiz0H
-	 vYN/jnI/ChnHbom6Vd29/u20Qlk/Zz6Jy99boB6ljl6SyxI3SiS4u+jJMsTlOuBTS8
-	 s6DKrT02ViMc8DDWyiZxH+Bnas0s6fLhGXKsc091QbbgMn3SSWKo8g6etKesqflZVD
-	 LNmR8RsLI5OGw==
-Message-ID: <sashiko-outbox-276238@kernel.org>
+	b=VlDLgk51n0ohoxXfVNmJKy5i51WfavS4y+3Zydn892qrL8r6a5EFtffZ23065CCd/
+	 604/ywUdLKD1wYfZ3r9Y/6CfjgNg/6rIKHEiFbvwQJIDmAUjn8ADiwxodDvcLlWpbl
+	 c4i/Cd0b83NtgQkWj+Y+RYVjAQoIcF8HotYPye5qzD1vZyUn+KwT5qesIBN2gsSHgp
+	 wte/oFNnZ0hTnzJfprgQRNcMWxLIaPuckeVg9AwhnmRabcuAyo52hRtjj7khO90GEx
+	 Fi1SCzS+EeOtnVrHa8LHQ0F88HJ9q1FhJvl/i28cOHu9WVpvKWlsjb1HrwwEONRBwv
+	 arozB+T7+6SNw==
+Message-ID: <sashiko-outbox-276237@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 8/9] selftests: prctl: Add test for long thread
- names
+Subject: Re: [PATCH v10 7/9] selftests: prctl: Fix check_is_name_correct()
+ logic
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QW5kcsOpIEFsbWVpZGE=?= <andrealmeid@igalia.com>, "Peter
  Zijlstra" <peterz@infradead.org>, "Juri Lelli" <juri.lelli@redhat.com>, "Vincent
@@ -74,26 +74,26 @@ To: =?utf-8?b?QW5kcsOpIEFsbWVpZGE=?= <andrealmeid@igalia.com>, "Peter
  Shao" <laoar.shao@gmail.com>, andrii.nakryiko@gmail.com, arnaldo.melo@gmail.com, "Petr
  Mladek" <pmladek@suse.com>
 Cc: kernel-dev@igalia.com, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261216-tonyk-long_name-v10-8-84c6c6e7172c@igalia.com>
+In-Reply-To: <20261216-tonyk-long_name-v10-7-84c6c6e7172c@igalia.com>
 References: <20261216-tonyk-long_name-v10-0-84c6c6e7172c@igalia.com>
- <20261216-tonyk-long_name-v10-8-84c6c6e7172c@igalia.com>
+ <20261216-tonyk-long_name-v10-7-84c6c6e7172c@igalia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 21:22:20 +0000
-X-Stat-Signature: ri6aig78ptea73czwzgfyqmu1icpx8fb
+Date: Thu, 17 Dec 2026 21:22:19 +0000
+X-Rspamd-Server: rspam04
 X-Rspam-User:
+X-Rspamd-Queue-Id: 2E698120012
+X-Stat-Signature: ydft6dhhdz1wsdkqorfdwhbwms9hqh3f
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 95CD918000B
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797542542-482609
-X-HE-Meta: U2FsdGVkX18HoC7y7ZtGazMOtfjD8QsDob6YOo7YFguk+/iJDK+69JpBkL0EhXFPHbRQLSQIiY5/Dwf/Y8/Badd9oGZCuggz1Yj2Svu9n6iCTZc5SCyKYruQ0/WQ/L85Y7p1A9RHBAuB+B6sJdlQVxptmLIwHYo19Y3LY4pq85MzfNe+bZ9OikObizpxX2geWHhEf12zajaYZftuv3xhSwPFH9urYYDrmoHHW5Vwn+9aeGhWLDw3h3REGI9X1ri9DLa5rdxQ8+MpViPfiI4gNctgI+2iHYMYqLf1h+4MkkjZH0aNxIz0t90Z76Zw0iZbMtJMeBCn9xYLgUh1Ss8tl7HdYrcKvrdR5POIzpyGoa4NxZbRJ1QOFGxaJ3k6XtvaCriml1jeIhfRRJuUZpj9gZqDRtkpVWJ1gae+66MaW8O4I/BAdVdWT07XfwtJn957ru22C78T3Ep7thCoXjMbYnjv0BJx5rF8WpYyPh5FCfEhLOdq68KEhNoZ21c141tozGVc5vtNRoqkevLzqHm0h3dEU3St8XK4YtIVj6YbYgUnbZe7G1GQ2wshC89c7NMP36TsViZlfhkCOqhoCEFZoB+eYSgEoQNjcpByOb47E3jmLrG5ExAW63CmGx5UC/Px6tZfkqj83u+RTtzCtViIEvY+YWcEslSwb/pmqB7wCab68yPSEtEfPgj5i/1/JX61pGBxlaoVxX1gFBb8uS8W9Q4hjK2h1ddCvpT4zX/zM9KyQnk3s7gilvZl1WwoeC2dA/PIOySYfx2HO6LBVsz3PDTJN0HKrsUPgmmS6XKjXMNNgx2PeX9QZa2dQhfBidC1uo0MzQ/kXOb23V54de97dsTsbxJMdzmyGZypL/VdZ6sF9QnSGh47QTQ0m5/VFtx1rSTm79EMFHiK7iUo+xghchrk1CdXV7azYiCO75zZ18X4QzTgmO+4OKAD1LjiykcLUHoAgHXkV+WQevk9s3e
- MQnKOshT
- z+p1Pqzrw+a5TMpn2sifUvw1ko2btC6lX3OYwYNTS681Vbv2ptXlJOArAN/QXV8jC4EBkvJo5Iw51LzYnQ8iGgI61MBRpUKhaOJsDdmjtKmTZe9QL3Cr2QKrlM+Y0CMZXwljGHpWyrLA92lcwm6PZMIuk/TVy/ax9fglzUJ8pdbNdTjDdGS5NHIWYprrD/N0RpR061v5/wEE641WkteGrtv48JnIunsrXWGiBXvI5Nl8gY2AAQAVXWCywRFDHSCemka9ounuvnGZmAUj5LR+VBkaDMubNed9TGMGtqK0132cits8RS3D67qAiYpcHMj69sZA6FI2uXysjQPFO/CjkhjCLQA+VGqzDKYg02KwtoSUOpxL7M/heSLXEtDtMrmzvguLq1HtSEyd9Floq+vmqp3nhhhf7bbor2NjU8iN8ZFZhKdA6qoGKNY5x6MHsQ5rJfGTL04oJeunMWB0z1L4kmGin49uo9zgH1g0r8DGZ0sXUViBSe5MTU2mI/5mVDadrhopIQnNNpM86yXlRj+tckJg8s70KNwikqknL0GunNwoLxm6uyjPMpCFOD5zZgGGkODfV+5QTdwBLswVB5kUg7Qp0HuJ2YF0nGesiQoq3f2j3cxpJ7k2luHHBGn+VEiQUr4DGSWEzQEU08XK1MSbAeNMj7SdWUUPN5UKy/JTG/i2eVA4wep0qvzzvkfxnMrZy69CPzTuqEO9wbotcgub45+Z3iv0v2VieHJl81EJKjTybA84DwRUbtUNZvDBlEQ2EkMGFkCRcsHbtR5pdKkURoMfjPl1Kgz/ZKOz3X6+Yz24Um+bePCy9h2CSyd/m7OhSxNDeLxEYi5jnOSyKqng/l+odiAPwgNhTqeYMcCRph/jpkuVzwnKk7btOW1t4pKPgefOm
+X-HE-Tag: 1797542541-792315
+X-HE-Meta: U2FsdGVkX195Y84VH/ZjDC2tcpmZ3kK/MSIY9OQ/EWq6BbCGXLeziwdry6K1JN7vgVw0OoaC949DgDCn7naS5iObXFZuYcVsBYZTA5ZJkzr17sNn7c58lCe7TifaBBcXc3JumYnTT6uNrMjkj5x+tdn/ZYXNH5REd4luhEcYN3urZb66huzeWq8xO+GPE0NwjcY9nZdSfZw2FCBG4L8qk+ypW9SSa1VKppJ3klmgo7FKfMFYXxBk7jqLg0tTH98DIeyk2LyELQxIMwrAW/VMXbIETFyiQokZ5E7xyRLzJ8WEdTWPCcwaFWdf8fCgCHLwl7gK/xEsddkw6Ezxubd4vN0lSGwnBsIOhSjuYpqQesSxW3Rbwkv6kLlvUNfKY3/V1LHgSg8Lq977FzUhN3/3po+smjdtZqCxS/WVcmv6I9wwEl2MxXtGJFZWrmuaO3TQOAtvEwW04y+UxWECPm+AVBGi1EFQSbrC2llwd3QX7rpRX7Z3kIoWs4faQWpys7SHiAV/Du2+dbic6Inf5cuFRwW7rIWq8SHMDsZCDFqmQJgSVwm89M/NUoC+PNtgXPWrRzYGPNmQl3Q13RbgGu1rcjqkQ0GRUStYWsIlrgUgTGiLXdbE98DzaEo6pyIM41kVtag3/xhFgWpLYmffjfIGkvFQhHmGj7rCvseqDJnbLix+OmTQGtwJgwAsGN4+ipgRxm6jzzWqKZabxF2wq8GsoUuWLana9uCP/cWeBXEmflXI0A6WRWvp9mOY+c1iXSuLn7rZaPIooO1hopUycDtqBKX4dFY18oDhlq9Y8180qhI6KX5Eoax8IPMzP7382X5ZuqHQayoc2D3c8cHhW4D/SBt2GP9E835LnBU80VZLdIXVsFvSYi3TKbArE32jk4xBladymGQQgLb+surwyQUZOS0BMlUx/3dpmz5zqBD1Wm9a2HTTZJACk3mJZZIRdkPeWxZbdiXCMsO77Pgx2GC
+ 9aQRL6k5
+ 0FBOLU3Ib64JnpEHLX8EyQ33S7T7rJ5hRrVY05MA9ItQS5i9dEJ6+Ow4+bXy96V6vzS3nVke3QFTcfYQgrsAerWuycSprWakLLem5YPBvh3Xbh3H3hfNx0NAwAx9ghxc59KNrYUbPIwcJcWtdnuLK8IRTGfZwqzC8NlcPIKnss+hALouRHE+Few8XmO1KAYweolcELpCCPLz4uBGomCsUcDSit3NN9TEBJauEESjos4t6FCmO1qlXRxmi+qYbF/BAMiv4SDSVxDtZMXCRW6pdwZfckUGZafGkUJXXX2WVLfMviA4ucCRiYMwmwcKvNSYIB/O8RmhCi66J9MhpEcqjHw9NnBkbD6Kuz3/0DZcUO7BwKQZux6jyDpj96CXGDHMuyNKptpwf5kxUxTS3VQwGsWqlO+b4nhjART1jR3d9I9ASnVHaGCxdIqkdpYBYJzGczfFPJXwmhCq7Uwa8eLBGDyQBDAqFc+CcJGiZm3GyfdRg7tt9mKX4NqyGa1goYBrjJvmEM4yzXJZssK/q9OPiGA48NSzsG7IgHcUsR48yRYpfUaO7CGezs8fTGNHJgtv3ElAnhGyQZLbCFT8KAieX1b1ZCOWNsqbERgcG0OlbW8jHIrr1UykNF+QxunCZiXDjNzFL5YnRnFOLBgruqTzT4+XXTloUgYLT+fuCbLp3IuyxQu49BqSLHt03/QUJu3JJNKztuMxF1MqRWVImTRTKR3KxI8EUWJ8DmFiIxBsP4htbScsgSwbG2d7Vdgv0Il2plJubYXg1uheZofJILzo7luSAR+Tldge4onmNg+EEFjdBxNNVhZxp/PSJQ7NKB5N3+jO5nZ7fqqjUHZqPQqlSBNHZ/iOH4lNgpP/WC8eex3JY6SJVJfUpJg1DeJPdK7g9mRfTJ2cMTv499cvGF9blxrcy5GVCgDBbLA9adHG7mxwFaRM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,68 +102,57 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] selftests/prctl: misplaced check_is_name_correct() fix breaks
-  bisectability
-- [Low] selftests/prctl: ext_process_name() fails to test truncation or
-  tail clear
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] selftests/prctl: check_is_name_correct() still returns
+  !strcmp()
 --
 
-commit 8fb908592fdabe4b7817d096afabb6349bfcac1b
+commit 3c429b1ec9fe850bfeb7c0ce2b7940a1869249e3
 Author: Andr=C3=A9 Almeida <andrealmeid@igalia.com>
 
-selftests: prctl: Add test for long thread names
+selftests: prctl: Fix check_is_name_correct() logic
 
-This commit adds the ext_process_name test to set-process-name.c to
-exercise the PR_SET_EXT_NAME and PR_GET_EXT_NAME prctl interfaces, and
-updates check_is_name_correct() to return 0 on a match.
+This patch changes check_name() to return 0 on success instead of 1 and
+switches the assertions in TEST(rename_process) from EXPECT_TRUE() to
+EXPECT_FALSE().
 
 > diff --git a/tools/testing/selftests/prctl/set-process-name.c b/tools/tes=
 ting/selftests/prctl/set-process-name.c
-> index 843500051b13f..e97cbaddde1a7 100644
+> index 3f7b146d36dfe..843500051b13f 100644
 > --- a/tools/testing/selftests/prctl/set-process-name.c
 > +++ b/tools/testing/selftests/prctl/set-process-name.c
-
-[ ... ]
-
-> @@ -35,7 +57,23 @@ int check_is_name_correct(char *check_name)
+> @@ -74,21 +74,21 @@ int check_name(void)
 >  	if (res < 0)
 >  		return -errno;
 > =20
-> -	return !strcmp(name, check_name);
-> +	return strcmp(name, check_name);
-> +}
+> -	return !strcmp(output, name);
+> +	return strcmp(output, name);
+>  }
+> =20
+>  TEST(rename_process) {
+> =20
+>  	EXPECT_GE(set_name(CHANGE_NAME), 0);
+> -	EXPECT_TRUE(check_is_name_correct(CHANGE_NAME));
+> +	EXPECT_FALSE(check_is_name_correct(CHANGE_NAME));
+> =20
+>  	EXPECT_GE(set_name(EMPTY_NAME), 0);
+> -	EXPECT_TRUE(check_is_name_correct(EMPTY_NAME));
+> +	EXPECT_FALSE(check_is_name_correct(EMPTY_NAME));
 
 [Severity: Medium]
-Should this change to check_is_name_correct() be folded into commit
-"selftests: prctl: Fix check_is_name_correct() logic"?
+Does check_is_name_correct() still return !strcmp(name, check_name)?
 
-That earlier patch switched TEST(rename_process) to EXPECT_FALSE(), but left
-check_is_name_correct() returning !strcmp(name, check_name).  That makes
-TEST(rename_process) fail unconditionally at that commit, breaking git bise=
-ct
-and any standalone backport of that fix.
+Because the negation was not removed from check_is_name_correct(), it
+still returns 1 on a match and 0 on a mismatch.  With both assertions
+switched to EXPECT_FALSE(), the rename_process test fails on a working
+kernel and passes on a mismatch, breaking bisect and standalone backports.
 
-[ ... ]
-
-> +	/* PR_SET_NAME truncates to TASK_COMM_LEN and clears the tail */
-> +	EXPECT_GE(set_name(CHANGE_NAME), 0);
-> +	EXPECT_FALSE(check_is_ext_name_correct(CHANGE_NAME));
-
-[Severity: Low]
-Does this actually test PR_SET_NAME truncation or tail clearing?
-
-CHANGE_NAME is only 10 bytes, which is shorter than TASK_COMM_LEN - 1, so
-truncation to TASK_COMM_LEN is never exercised.  In addition,
-check_is_ext_name_correct() uses strcmp(), which stops at the first '\0' and
-never verifies that the remaining bytes of the buffer are zeroed.
-
-Passing LONG_NAME to set_name(), checking against LONG_NAME_CAP, and
-verifying that all bytes after the '\0' terminator are zero would cover bot=
-h.
+The change to check_is_name_correct() ended up in commit "selftests:
+prctl: Add test for long thread names" instead and should be moved into
+this patch.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-tonyk-long=
-_name-v10-0-84c6c6e7172c@igalia.com?part=3D8
+_name-v10-0-84c6c6e7172c@igalia.com?part=3D7
 
