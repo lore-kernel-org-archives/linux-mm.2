@@ -1,74 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C0D086071367
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:24:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C0C65607FA85
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:24:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P4oy6Hsu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RgDzIPuu
 Received: by kanga.kvack.org (Postfix)
-	id 23F656B0689; Fri, 18 Dec 2026 14:23:15 -0500 (EST)
+	id 4AFFB6B068A; Fri, 18 Dec 2026 14:23:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1C89E6B068A; Fri, 18 Dec 2026 14:23:15 -0500 (EST)
+	id 412916B068B; Fri, 18 Dec 2026 14:23:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 01AEB6B068B; Fri, 18 Dec 2026 14:23:14 -0500 (EST)
+	id 28C606B068C; Fri, 18 Dec 2026 14:23:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id CD0E96B0689
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:23:14 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 47792C09A9
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:23:14 +0000 (UTC)
-X-FDA: 85558077108.17.97C3672
+	by kanga.kvack.org (Postfix) with ESMTP id CB4F16B068A
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:23:19 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 3BFA3C0931
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:23:19 +0000 (UTC)
+X-FDA: 85558077318.12.B0C849E
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 7052C180009
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:23:12 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=P4oy6Hsu;
+	by imf10.hostedemail.com (Postfix) with ESMTP id 551DBC0018
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:23:17 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RgDzIPuu;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	spf=pass (imf10.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797621792;
-	b=Hx7d35f3HQV/AlGUTI9U9keMEmudMfNRaNjtoMyZaVxL83wfYzQSLifZNTPAcDS1Zl2O+p
-	jZHqazC9KAPC4aPa9INRmmJC/QUMADS9rEsmxKD0Frmfu6uG90aRP9jw4vYSw+3ojGc0P3
-	CA8k+M84O6L8xYGmc4kQUhoCnNn+6wg=
+	t=1797621797;
+	b=36VLCDP248nIKSjdBZeNjtYVn1ky3cER32gvmqHNuOhsYnDrt6e6g+ImhXMUMeS28BEKAP
+	W+2xqClghVd/V0X1ytY6Cple0rO2kypzm9wtyipi/+OeGegvHvbGtClDhUSAtH+e3InHkh
+	1/WguwhqOsN3dAHvmabLi+wge/5xApc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797621792;
+	s=arc-20220608; t=1797621797;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nEKsHiyHMxwtofjVA6hj5rqSeQ/IwsigVsD/78hCYHE=;
-	b=gPwsySpHtyZ2MOsrgexiAPa5wWSTLVh5YBXsGxT+fx9cPEDk4SnC/9XYui6cqrA57LVTC8
-	cPXj7y1tmXV9JjmT6gWDkg/5Mi6nzl1UHbl31+QV+V0D4gcDKc8pkzN3zKdzr4QE5jiaWH
-	7Ycrn3PYGXZaQ/Y2bLeEa0RwVS32OeA=
+	bh=j5FO5w/crFuYzrcH9f+0aqn/0hrNQBiLQpQwrRUUJQw=;
+	b=Gm8nEUdNKhehRPZvUWTpDCwRu2Vcxvgawq+1R3ib+kTitrr7xuMwIIhGlRdtFtB8OebzQf
+	d1DCjcct3Gc61WtjYntzBTZlvd1+4tTTG+AIEDJp4IxjGlh9FuPEVM4pBNbveMZoXiyyJs
+	2+jmfjtJtpqXPyEIAN3ZaKWubF/sgfo=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=P4oy6Hsu;
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RgDzIPuu;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	spf=pass (imf10.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C6B8243FCC;
-	Fri, 18 Dec 2026 19:23:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F0771F000DB;
-	Fri, 18 Dec 2026 19:23:07 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 9F21E41A15;
+	Fri, 18 Dec 2026 19:23:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30F001F000D9;
+	Fri, 18 Dec 2026 19:23:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621791;
-	bh=nEKsHiyHMxwtofjVA6hj5rqSeQ/IwsigVsD/78hCYHE=;
+	s=k20260515; t=1797621796;
+	bh=j5FO5w/crFuYzrcH9f+0aqn/0hrNQBiLQpQwrRUUJQw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=P4oy6HsuqIhLHHCzAjgfbEqPSYyvJfQreDgipXfEp8cb8b9TXSikFYdRxqEMj9fxx
-	 LoaipaLsM6L3agaS/aYUDQCylDQrAhm5U7Ojc2f7a+u6MFRBn1ilvpQBtX+8BhOLhN
-	 0cD4ZxESr+42FZWV6uC2u4qMenxpv2vaPiVLXnwcjs8yDr0vLIjAJXswEa53N/hlgf
-	 Dd9Kw8bn8NnggxvB6MP/SzPXd4BRvFsu874H+sTrKXZ9AjAOgVFWwmIBV/WYaviAtY
-	 lw5kj2Y7R/zubXiNL8bgMGc6mseaCEWRPJs5Zq4ABSHiwnCRxqusp7tUIFUDBdkaEc
-	 yFmEeC3U+Q+8g==
+	b=RgDzIPuuMMau1mqNgphXSmCIlkn3vPaqU0h9GDeeNUpU+bp3zQO4nbMXOV6bjYoZ4
+	 IsALZFdW5oBcK+dFRTOQrTzkVaeKXGQCwIv+Suq1M+C5mN8SbIjhhm4dMetBdlPPrD
+	 1NePns1DOkArqaOMUwxlTrbYmTmn1ueFDNzLGJxnO7WFV7uc/ZtK5vj6a8jZOJpISw
+	 pedkFTCmS7ToYXhbEfBpFBCvL1VBL75sHu/wXddDFHtrDjfzp0uMoWQvtG5zBKOg1E
+	 rZFHG64Xpz9E6ztlXDcC5/+AkTABiZL6nrkkLgbS5KoHCWARE0/EozKCQHL5yGDVA/
+	 6yrU+iwSXi07Q==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:48 +0100
-Subject: [PATCH RFC 50/83] pipe: add anon_pipe_merge_buf()
+Date: Fri, 18 Dec 2026 20:16:49 +0100
+Subject: [PATCH RFC 51/83] pipe: don't take page faults with the pipe
+ locked when writing
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-50-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-51-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -84,34 +85,34 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2214; i=brauner@kernel.org;
- h=from:subject:message-id; bh=KQCt+McpdBMLy2p/mx1Scj5+d6O117eTuPtdD8/YxNQ=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbuHI1+o8D4J3ffpYyz135rQYSagMP6DKray
- rCQTYa/qY6JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG7gAKCRCOsFbVPuyx
- LWiREAC6DJHBf6v2xwAmpmXH/hyNTWaGKvfhaFOxSlgjEcCYz7bd2N43o78YvXP5w/nbboV6E2v
- TvQaRqQEx8SwCovMhiwFT1zg6/qRN9qMp1dIi1BXrwThvnMHlbiwQ/S4QtPPQ8CK3sVIkqIKkzE
- N4QvGgeh2+cygJ/7hNWiR/f2Y6jxbkuX9dx/Tw7rNkgygH4pyqENwuAdHZC5ymWqMtYjxA/KzjR
- Jx7v5nRXWulX14MkMqzm0GDYxKWXlkqN5TXl6J32bTynff+ZLHT6iUC0dTD4luMF7QVXDILKLBa
- c9oEktZ7EV6J+GcEr7oQc9L1br5erW6Upxzr17oOMP/4MBru75TbIRj8tJycMuuOGTXSNHkJSil
- EdDUObZaBOrCq1dzkgi0W9Upe/YBjFE4cq1bpLf/F7y54/CPTzlA3Kalnp31IKuYsWbA3mkg8Bu
- ktEJ/ktMUfytoaJ8lAR4MVCVn+vlRJiDgFY5FfcsslpSTr1e56NL9pKsqgsD3yShHifEsaZAdOL
- o6b4QtNFXxLRcBa/2KBGiTOnjGGLdjpWyJ2KofnefX3fW+RMSdOLGiQv4w9+OePPwlI/itRJKgl
- v+lKES0eK7ZvMg/5NiDzdXHVCPWoSxdfeBQ0UXKVpr+vnxNIL94MOTMupBwB2HKJtD3vdOu/0Xp
- 0PXE47x0vJlEYSg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=21208; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=giipLZmSV9OJzaUJaSJ2SeBr1CZfXBhhUW5HiWolcxc=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbwgzHIPowr9s8FejoYL7CqJm55dW2+1VHSj
+ kXWfdz0ujaJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG8AAKCRCOsFbVPuyx
+ LUJ0EACHz2bjlICg9FFjAHd1yxaon0mLKfSoLi5jW1qVEKjFJ8isZ84FkSq5d4xyZRAp3jKRR2E
+ MVZw/c7AJqHOPyxiV2PFUEI+0oDk42lyNJUqLzm+C9/HCts5XOD+1LqxYe7biWxX5NPD5vnZDCO
+ P1ESntZwzsiP+VGSdfmYkLbmAAj0S+nvWMnbin9ynF9uh4ZBnzDqFoRRTy0oW/XkbwZvF2Y4xf+
+ nj2xB82Bl4uZiC6AaU3DVPiedoFLRRr8iVzFU9lDuWSGlTD1DavrUBbdWg/ci4styAiG6ny+Fay
+ 1zD6MOtuXR/r5w1ThtUO8GIrcnC1cgNksnmgmOmpqQRR6dvQWO0VoLz4WOS6Py3yF3y0LFkayPk
+ g+YX5JVdrrY2NzCAPBcjtslh86huLuRGj++S/RvI74jd11J675uwPh8o7rxgfoFoF08/9/53WIJ
+ xqMHfv7tB6U7Ynz4L0clMB2Uz+lKddgppnAYz2XUmh/wSii5q3gmIBynYH47dI7PM8WkqmK3eRv
+ VuFaDmw1siaD71GtoIC74Bbj+TulHh+oilUGKNXL/+qiolWN6MUiVagti/UxwkncyJk4fi9hNWZ
+ ZQGXfOdghTQPpFnpQyBUIEpE9a7zixlmmZ3A+qPnJp3SYLMZOierxZZfYwVrCDvYVkDBRz2O9n0
+ sMkhnjIhMk6ESCw==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 7052C180009
-X-Stat-Signature: oabh8msqpp1gf9ehwc3ry95aa8c5yiky
+X-Rspamd-Queue-Id: 551DBC0018
+X-Stat-Signature: 47mz7ssmxr91f89yw8oq1ywqgk91fq6e
 X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797621792-190441
-X-HE-Meta: U2FsdGVkX19Yb0HadQfJvuMEdBmyDmFby/lylwjyxjsB9noPcTaNquJn6C+8VUKJ15DSzWe+h1URHZYuOuiFORSC0SK8NKmi3lMnruesAmFo+RDd8S5U1h1cE7wOIW5wB47n/YBHPUfgwgdGY9GCQkeFaoLezSAbI8P9/2EhZuo7247oN5QHPnBSOgVgEa9u3xxAvfB8b8L/l++ExnwYjgwwUxKAITvSW7W022VBWzZjHQ95PCH0jyql7Ys0MtWrd4BsbhHKJ2QHE88etbavYqoE5whoRjzHIzxKCKte2tpkfgV7+mMISVMruEdQ2ZMb4fhggr6t2Aq+s4sGrQhiiawjCYS8/uAMWerFKrTw5Yq7GYUH/cGVrP8ez94efEu5b7VKA7YQ0CZo1hDa4lN5xNB1AnQm63Fwfm1sTCDEoOdNxAFaUN1NkskrOdti5o8X1K1qUJpausXzKBLOXlzpGi0OS4sogtdjBXNaSJpSPyrgUcO+QTbvhmzwXqQ1Wt9SxR8WlG5ODgJn3oJnoif1WinO89YMTNbgg1EOAwIRx/DZx3SxAfQB4ypqcUZBKS/K/qUBw6WURloZOHhw8GzEeLbaNHb+RQycvUfcQ+ERdLSttSQHkxlmr++mZ80nNwx9Viu1ofIApc0aMKrIKOK3lfmYQZ8JiohxmMFtSph2RN6r4W3L8MklqLi1DRCRLI3DwKh4HTrm0K/sJKP4hQ9ygUpNHU6tSpnPc2FxJOAEhA6eTPeEFko/KR4cWQMsyQytHkP6HkYIyvfRQdnEbn+dPekVo8guD/xWhWIzqNU3MJtI3qSSPCxc7SIjyE6u9SLtv8HfgKjPrTc2q5GfSWeMDT4tdOnHM8+SBEDAuAOf7VZp1vg6C5A7ti5IoZ7skqgAyx4GGH2Ha/lS7ijh2T94LLztRrgLoCunkv9mqcQviu6SNysJlmtkFLb5GVp4YTBC+imrIVIAKSq7gQlBN89
- AEGGLGtb
- mMIxbDFk/pSUpy7bvcxXSsjqlSZItd6c95RVnR70zbqXyU324Nkpf0UdHqFixnSv32pc0/nyL+lhvHyve/+Ji24OavPSt0jsJW5IQGwcWfINz7CucB2i6LMhTTg9LkLttriPAsN9nk8+5aoS+CwIMzl8TuQ5RSd/LBGz6XTlOWSWJw3ztMbsJNjZevvVKVW6ugffcDiV7IlzWtBdGK6JYHbyxC7BGt5nOcwAaTjNUo7oGdAGhAy5jwwyjTxDLBRgmcK51ifIvxkIqHgpSwvlp0pxN1QydbxZOxd1boSNsO0bc6Qr7ggew6E/O8rphRsgeNgQkA0bP8QKXwiwfZFeSxEJfArwEtbXC3d0HatxP3pt4quYGZMiowpsTVt3PNK8LoGpV75CBnDjQLeImaHX+HA1h0fSAygb3cf2Pc+76nv9fPMrfPnOihN5tY/tVag8EjWcHUTWeQoVgtK+E/6Z6rMHcBA00xBzMELKgqpTm5YiDq9x07C2UA0jAPOZ+bFfIWxbpmjOh6hKdE+g=
+X-HE-Tag: 1797621797-337903
+X-HE-Meta: U2FsdGVkX1/LRgo5koky+sM+6MD2gQLeb6HtbCYbKkwdW11NkFtXkkWXhpk6aR8kRJoOA08UoMJYejNgfNNeFJ9eBtKhdLIg8zYcKz1aUqgQ+uTOyyBOsrWv7oPtu387P7h0XDv9LzKCgFx8FtT/qV/m4CeUvJVJmSDpeR0+MbyBSYZKAD3LUhxh82OYKL5zvNSMJ4zdzjAUolMfcEw7CFNe4CHJcyXUeuDBXPsJrG7KfglzyNpJIK8pyNZ8nc8P8xLBvphApI4ln52WOO8mV9eLWbD7O8kS8EJAz32IwmsLkxiiEC+e79YVDCMhJ8pd4WqBzXBx2h1jWhP/F46qGQYoyZqShxGEwcHfOzutITLdCOV6WqEYQNzBgbWrjMRceasYo/IwthoZgOSTIYsB77CLo+WWXSUOlS4qAjKd4hLIigHL8e6dfSyKwqHXmZGRWf4eOAlEhjb1w1mGxpr8iZc+wz7IO8zN++7nPDo9CYNZGbtRpxX54GVWWFyBYK1O/QVOpcBGUR1p7hLPebycuH/cTFVXnMRhBCoZKv1Pu5wgN9wmhta/ySlNmRhkas83FWmXyPbKpfOWr6ltjbJFh312fMnbNDLH3W+yQnBqIwLJR8r6mHVFHuT3A/A886slsKBYYwORufOs83BCS63M3nXhTX7zM6i9t5gkpzsB91mNBCgcXlc38pgOJHJ5JpLCQcB3qDsdwb29XnUZkSpDuzhKIprE8C5ePaFGPPCM8UDJ8c4+Rri/sCiLeV9qIC+M3nAOYjKHWoDKt2fEKzOhQfztq8ktKTKZhULOA7qqNZZcx7BbgGXVtFTdJB1pCnKmPsQnGhw5GyBTCYmbovpXfkKfpJhAFIDnNtS+jQ0Qc6WoaVxdQ5gmhgjKm6vNcLNNTJP9tjQ0fj6EABlPFTvEyY126UwThzEZCrc6x5etDg0+FVSbRT8Sz5l/zGE+bf+YiKHz5SEFqs+NRs7JBs8
+ 74yo0wLm
+ pgHOhxUXdwzdE3SLo62lLv7efBWHr0Yilsc5kNOhvipF8TMRprVYCeQKpduUyZ/UmtJjwQ3FeMlpYXIfPJhytvimNxIN9zqO70H1IZYYhh5HNlTnUQkCcfouROwvum/XHhsdGt0p4F2yg1XR8EonX7f++IsItbzeLNLaJFkbhxbCVbMY5izHrWpqx37Bae4n4AZrNqEQqyrf7Nq3rSqDR8Wd28UNLAOYFpvldZ7S05rZv+aF8iPutJj0ft/GVQc/FS8C48MUxQZhBi8Dn4iR6+tXio5/Ah/N+klvt+ijQZypPJIX26cUDLGaYeujzIB2wvCl0oE/x4Pj8beSxbdVawLOWzCUnKeYJkf6ea7NnuEQlEmlgVY5UAwvfd3n+47HvMV7SYKRaGiN8ixYthNsKlCqnABaCvsMhLvse05dAnf4vdIZS3UlfU7oprSlc/V3KpOpad2J2Ttwuax0KzhM1FJTtwwLAYcrCHu8or1MXMnhIFQXX1Yw/vy738huz6vu9Jybj4ww4exDOV8bQnOJFOqDhjQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,69 +121,604 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Split out the check whether the last buffer of the pipe takes the first
-bytes of a write into a helper. The next patch needs it in a second
-place, for a write that looks at the pipe again after it copied without
-the pipe lock.
+A write to a pipe copies from user memory with the pipe locked and has
+the same problem as a read. If the memory has to be faulted in then the
+pipe stays locked until that is done. A reader behind a write from a
+mapping of a FUSE file:
 
-The helper also confirms the buffer. A write used to fail if that
-failed. Now the bytes go into their own buffer. That doesn't matter as
-only the buffers of write() itself can be added to and they have no
-->confirm().
+  anon_pipe_read+0x14d/0x1040
+  vfs_read+0x7e5/0xb20
+  ksys_read+0x1b0/0x250
 
-No functional changes.
+  request_wait_answer+0x3ca/0x790
+  fuse_chan_send+0x46c/0x790
+  fuse_do_readfolio+0x3f0/0x750
+  fuse_iomap_read_folio_range_async+0x64e/0x890
+  iomap_read_folio_iter+0x6a0/0xc30
+  iomap_read_folio+0x288/0x570
+  fuse_read_folio+0x16b/0x200
+  filemap_read_folio+0x48/0x160
+  filemap_fault+0x33c/0x2270
+  __do_fault+0xea/0x2e0
+  do_fault+0x86a/0x1420
+  __handle_mm_fault+0x6bf/0x17a0
+  handle_mm_fault+0x197/0x520
+  do_user_addr_fault+0x22b/0xaa0
+  exc_page_fault+0x7e/0xf0
+  asm_exc_page_fault+0x26/0x30
+  _copy_from_iter+0x2ac/0x15e0
+  copy_page_from_iter+0xdc/0x200
+  anon_pipe_write+0x623/0x18f0
+  vfs_write+0xa68/0xf90
+  ksys_write+0x1b0/0x250
+
+Copy with page faults disabled. If that comes up short the memory needs
+a page fault and we have to take that without the pipe lock.
+
+A write that fits into the pipe has always gone in as a whole. Readers
+never saw a part of it and nothing of another writer ever ended up
+inside it. POSIX only promises that for PIPE_BUF bytes but it has held
+for any write that there was space for. And any program can hit a page
+fault in the buffer that it writes from. All it takes is that its pages
+were reclaimed. We need to preserve this.
+
+That means nothing of the write may be in the pipe when the pipe lock is
+dropped. What a write copies under one lock hold has to go in completely
+or not at all. We set up the new buffers behind the head of the pipe and
+no one sees them before the head is stored at the end. The bytes for the
+last buffer are copied behind its data and its length is only raised at
+the end. If the copy comes up short the pages go back to the pool or are
+freed and the iterator is reverted.
+
+Then we do what a splice() into the pipe does. Reserve the space that
+the rest of the write needs, drop the pipe lock, copy into new pages
+with page faults enabled, take the pipe lock again, give the reservation
+back and add all of it in one go. The bytes that go behind the data in
+the last buffer still go there if it takes them and into their own
+buffer otherwise. Whatever was copied fits.
+
+The bytes for the last buffer are copied into their own page first. A
+write that only adds to the last buffer can now fail with -ENOMEM
+because of that if its memory needs a fault and no page can be
+allocated. A write that needed a new buffer could always fail like that.
+
+The write takes all of the space that it needs and leaves no slot to the
+tasks that sleep for space. With the pipe locked throughout it would
+have filled that space anyway. As a reservation is up to PIPE_HOLD_BUFS
+slots a write that needs more pages than that goes into a bigger pipe in
+pieces of that size.
+
+Others may write while the write copies. They get the space that it
+didn't reserve and their data comes first. The bytes for the last buffer
+only get their own slot if one is left over. If the last buffer doesn't
+take them anymore when the pipe is locked again and there is no slot for
+them none of the copy goes in and the write goes on like one that
+doesn't fit. Nothing is kept across a sleep.
+
+A task whose write doesn't fit into the space that is left puts in what
+fits and sleeps for more. The data of the write that faulted can land
+between those parts then, where it came first with the pipe locked for
+the fault. Writes that don't fit never went in as a whole so only the
+order changes.
+
+Once a write is done with what was reserved it goes on like before. The
+rest is copied with page faults disabled again and if that comes up
+short the same happens again. Readers can empty the pipe in the meantime
+so a write whose memory keeps faulting may never wait for space. It gets
+a cond_resched() in each iteration, where the pipe lock isn't held.
+
+Readers are woken and sent SIGIO where they always were, when the write
+is done and when it goes to sleep for space. When the pipe lock is
+dropped for the first copy nothing of the write is in the pipe. But a
+write that has put in what it copied may need another page fault for the
+rest under the same lock hold. Then the readers are told about what was
+added before the pipe lock is dropped again.
+
+A writer that was woken for space and now copies without the pipe lock
+passes the wakeup on before it goes if space is left, like it does when
+it is done. Writers that wait for space are woken one at a time.
+
+We check whether someone still reads when the write starts and when it
+comes back from waiting for space, as before.
+
+If the memory really isn't there the write ends like it does today, with
+what was copied before the bad address or with -EFAULT.
+
+Note that a page that a write() touches for the first time now takes
+two page faults. The copy with the pipe lock held runs with page faults
+disabled and only the copy without the pipe lock takes the fault for
+real. That's up to 1 us per call and a write() of 4 KiB from memory
+that was never touched takes 20% longer on x86-64 and 13% longer on
+arm64.
+
+We could fault the memory in with fault_in_iov_iter_readable() and try
+the copy again with the pipe locked. That would have been less code. But
+that can loop forever. fault_in_iov_iter_readable() touches one byte per
+page and so succeeds for memory that the copy keeps failing on (e.g., a
+memory tagging mismatch in the middle of a page). The copy without the
+pipe lock is the same copy that is done today. There is nothing to try
+again and so nothing to loop on.
+
+Faulting the memory in before the pipe is locked like
+generic_perform_write() does isn't an option either. A write that
+doesn't block on a full pipe and a write to a pipe without readers
+return immediately today. They would have touched their memory before
+they find that out. So they could sleep in a page fault for memory that
+is backed by userfaultfd or FUSE where they don't even look at it now.
+And every write would touch its memory twice.
+
+A write that copies more than 16 pages without the pipe lock needs an
+array for them. We allocate it once the pipe lock is dropped. If that
+fails the write ends with what went in before or with -ENOMEM.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/pipe.c | 27 ++++++++++++++++++---------
- 1 file changed, 18 insertions(+), 9 deletions(-)
+ fs/pipe.c | 376 ++++++++++++++++++++++++++++++++++++++++++++++++++------------
+ 1 file changed, 308 insertions(+), 68 deletions(-)
 
 diff --git a/fs/pipe.c b/fs/pipe.c
-index c94fedcd1d67..ac388526c8ed 100644
+index ac388526c8ed..ced7239ca1bc 100644
 --- a/fs/pipe.c
 +++ b/fs/pipe.c
-@@ -1162,6 +1162,19 @@ static inline void anon_pipe_buf_init(struct pipe_buffer *buf, struct file *filp
- 	buf->len = len;
+@@ -50,6 +50,9 @@
+  */
+ #define PIPE_MIN_DEF_BUFFERS 2
+ 
++/* The pages of a write(). */
++#define PIPE_PAGE_GFP		(GFP_HIGHUSER | __GFP_ACCOUNT)
++
+ /*
+  * The max size that a non-root user is allowed to grow the pipe. Can
+  * be set by root in /proc/sys/fs/pipe-max-size
+@@ -234,7 +237,7 @@ static void anon_pipe_prefill_and_lock(struct pipe_inode_info *pipe, size_t len)
+ 	}
+ 
+ 	while (n < need) {
+-		struct page *page = alloc_page(GFP_HIGHUSER | __GFP_ACCOUNT);
++		struct page *page = alloc_page(PIPE_PAGE_GFP);
+ 
+ 		if (!page)
+ 			break;
+@@ -286,7 +289,7 @@ static struct page *anon_pipe_get_page(struct pipe_inode_info *pipe)
+ 		return page;
+ 
+ 	/* FWIW: This is called with pipe->mutex held */
+-	return alloc_page(GFP_HIGHUSER | __GFP_ACCOUNT);
++	return alloc_page(PIPE_PAGE_GFP);
  }
  
-+/* The last buffer of @pipe, which isn't empty, if it takes @len more bytes. */
-+static struct pipe_buffer *
-+anon_pipe_merge_buf(struct pipe_inode_info *pipe, size_t len)
+ static void anon_pipe_put_page(struct pipe_inode_info *pipe,
+@@ -1136,6 +1139,25 @@ struct pipe_write_state {
+ 	bool wake_next_writer;	/* it was woken up exclusively */
+ };
+ 
++/* Drop the pipe lock during a write and do the wakeups that are due. */
++static void pipe_write_unlock(struct pipe_write_state *wr)
 +{
-+	struct pipe_buffer *buf = pipe_buf(pipe, pipe->head - 1);
++	struct pipe_inode_info *pipe = wr->pipe;
++	/* No one but us adds to the pipe while we hold the lock. */
++	bool wake_readers = wr->was_empty && !pipe_is_empty(pipe);
++	bool pass_on = wr->wake_next_writer && !pipe_is_full(pipe);
 +
-+	if (!(buf->flags & PIPE_BUF_FLAG_CAN_MERGE) ||
-+	    buf->offset + buf->len + len > PAGE_SIZE ||
-+	    pipe_buf_confirm(pipe, buf))
-+		return NULL;
-+	return buf;
++	__pipe_unlock(pipe);
++	if (wake_readers) {
++		wake_up_interruptible_sync_poll(&pipe->rd_wait, EPOLLIN | EPOLLRDNORM);
++		kill_fasync(&pipe->fasync_readers, SIGIO, POLL_IN);
++	}
++	if (pass_on) {
++		wr->wake_next_writer = false;
++		wake_up_interruptible_sync_poll(&pipe->wr_wait, EPOLLOUT | EPOLLWRNORM);
++	}
++}
++
+ /*
+  * A write to a pipe without readers gets SIGPIPE unless the caller opted out.
+  */
+@@ -1163,7 +1185,7 @@ static inline void anon_pipe_buf_init(struct pipe_buffer *buf, struct file *filp
+ }
+ 
+ /* The last buffer of @pipe, which isn't empty, if it takes @len more bytes. */
+-static struct pipe_buffer *
++static __always_inline struct pipe_buffer *
+ anon_pipe_merge_buf(struct pipe_inode_info *pipe, size_t len)
+ {
+ 	struct pipe_buffer *buf = pipe_buf(pipe, pipe->head - 1);
+@@ -1175,6 +1197,270 @@ anon_pipe_merge_buf(struct pipe_inode_info *pipe, size_t len)
+ 	return buf;
+ }
+ 
++/*
++ * Add @nr buffers with the @bytes in @pages to @pipe, which has space for them.
++ * All pages but the last one are full.
++ */
++static void anon_pipe_add_pages(struct pipe_inode_info *pipe, struct file *filp,
++				struct page **pages, unsigned int nr, size_t bytes)
++{
++	unsigned int head = pipe->head, i;
++
++	for (i = 0; i < nr; i++) {
++		size_t len = min_t(size_t, bytes, PAGE_SIZE);
++
++		anon_pipe_buf_init(pipe_buf(pipe, head + i), filp, pages[i], len);
++		bytes -= len;
++	}
++	pipe->head = head + nr;
++}
++
++/*
++ * Add the @len bytes in @page to the last buffer of @pipe, or in their own
++ * buffer if that leaves space for the @nr buffers behind them. Returns false if
++ * neither works. @page is still ours in that case.
++ */
++static bool anon_pipe_add_merge(struct pipe_inode_info *pipe, struct file *filp,
++				struct page *page, size_t len, unsigned int nr)
++{
++	struct pipe_buffer *buf = NULL;
++
++	if (!pipe_is_empty(pipe))
++		buf = anon_pipe_merge_buf(pipe, len);
++	if (buf) {
++		memcpy_page(buf->page, buf->offset + buf->len, page, 0, len);
++		buf->len += len;
++		anon_pipe_put_page(pipe, page);
++		return true;
++	}
++	if (pipe_free_slots(pipe) <= nr)
++		return false;
++	anon_pipe_add_pages(pipe, filp, &page, 1, len);
++	return true;
++}
++
++/*
++ * Add what @pipe has space for under this lock hold. The first @merge bytes go
++ * to @mbuf, the last buffer, and the rest into pages of the pool. If the pool
++ * runs out we allocate the pages here. We copy with page faults disabled and no
++ * one sees the new buffers before the head is stored at the end. Returns false
++ * if the memory needs a page fault or a page can't be had. Nothing went in
++ * then.
++ */
++static __always_inline bool anon_pipe_write_locked(struct pipe_write_state *wr,
++						   struct pipe_buffer *mbuf,
++						   size_t merge)
++{
++	struct pipe_inode_info *pipe = wr->pipe;
++	struct iov_iter *from = wr->from;
++	unsigned int head = pipe->head;
++	size_t copied, len, bytes = 0;
++
++	if (mbuf) {
++		bytes = copy_folio_from_iter_atomic(page_folio(mbuf->page),
++						    mbuf->offset + mbuf->len,
++						    merge, from);
++		if (unlikely(bytes < merge))
++			goto undo;
++	}
++	while (iov_iter_count(from) &&
++	       !pipe_full(head, pipe->tail, pipe->max_usage)) {
++		struct page *page = anon_pipe_get_page(pipe);
++
++		if (unlikely(!page))
++			goto undo;
++		len = min_t(size_t, PAGE_SIZE, iov_iter_count(from));
++		copied = copy_folio_from_iter_atomic(page_folio(page), 0,
++						     len, from);
++		bytes += copied;
++		if (unlikely(copied < PAGE_SIZE && iov_iter_count(from))) {
++			anon_pipe_put_page(pipe, page);
++			goto undo;
++		}
++		anon_pipe_buf_init(pipe_buf(pipe, head++), wr->filp, page, copied);
++	}
++
++	if (mbuf)
++		mbuf->len += merge;
++	if (head != pipe->head)
++		pipe->head = head;
++	wr->ret += bytes;
++	return true;
++
++undo:
++	/* No one has seen it so the pages go back to the pool or are freed. */
++	while (head != pipe->head)
++		pipe_buf_release(pipe, pipe_buf(pipe, --head));
++	iov_iter_revert(from, bytes);
++	return false;
++}
++
++/* What a write copies without the pipe lock. */
++struct pipe_write_batch {
++	struct page *stack[PIPE_DEF_BUFFERS];
++	struct page **pages;	/* @stack, or an array for a bigger reservation */
++	struct page *mpage;	/* the merge bytes, in their own page */
++	unsigned int nr;	/* pages that have a slot */
++	unsigned int got;	/* pages in @pages */
++	unsigned int n;		/* pages that were copied in full */
++	size_t bytes;		/* what the @n pages hold */
++};
++
++/*
++ * Reserve the slots that the rest of the write needs and take the pages that
++ * the pool has for them, with the pipe locked. Returns what was reserved.
++ *
++ * A write that fits goes in whole so we leave no slot for the tasks that sleep
++ * for space. The merge bytes only get a slot if one is left over.
++ */
++static unsigned int anon_pipe_write_reserve(struct pipe_write_state *wr,
++					    struct pipe_write_batch *b,
++					    size_t merge)
++{
++	struct pipe_inode_info *pipe = wr->pipe;
++	unsigned int reserved, nr;
++
++	nr = DIV_ROUND_UP(iov_iter_count(wr->from) - merge, PAGE_SIZE);
++	reserved = __pipe_reserve(pipe, min(nr + !!merge, pipe_free_slots(pipe)));
++	b->nr = min(nr, reserved);
++	b->pages = b->stack;
++	b->mpage = NULL;
++	b->got = 0;
++	b->n = 0;
++	b->bytes = 0;
++	while (b->got < min_t(unsigned int, b->nr, ARRAY_SIZE(b->stack)) &&
++	       pipe->prealloc.count)
++		b->stack[b->got++] = anon_pipe_prealloc_pop(&pipe->prealloc);
++	return reserved;
++}
++
++/*
++ * Copy without the pipe lock. The first @merge bytes go into their own page and
++ * the rest into a page for each slot. Returns why it stopped early if it did.
++ */
++static int anon_pipe_write_copy(struct pipe_write_state *wr,
++				struct pipe_write_batch *b, size_t merge)
++{
++	struct iov_iter *from = wr->from;
++	size_t copied, len;
++	int error = 0;
++
++	/* Up to PIPE_HOLD_BUFS pages, see __pipe_reserve(). */
++	if (b->nr > ARRAY_SIZE(b->stack)) {
++		b->pages = kmalloc_objs(*b->pages, b->nr, GFP_KERNEL_ACCOUNT);
++		if (b->pages) {
++			memcpy(b->pages, b->stack, b->got * sizeof(*b->pages));
++		} else {
++			b->pages = b->stack;
++			error = -ENOMEM;
++		}
++	}
++
++	if (!error && merge) {
++		b->mpage = alloc_page(PIPE_PAGE_GFP);
++		if (!b->mpage) {
++			error = -ENOMEM;
++		} else {
++			copied = copy_page_from_iter(b->mpage, 0, merge, from);
++			if (copied != merge) {
++				iov_iter_revert(from, copied);
++				put_page(b->mpage);
++				b->mpage = NULL;
++				error = -EFAULT;
++			}
++		}
++	}
++	while (!error && b->n < b->nr) {
++		if (b->n == b->got) {
++			b->pages[b->got] = alloc_page(PIPE_PAGE_GFP);
++			if (!b->pages[b->got]) {
++				error = -ENOMEM;
++				break;
++			}
++			b->got++;
++		}
++		len = min_t(size_t, PAGE_SIZE, iov_iter_count(from));
++		copied = copy_page_from_iter(b->pages[b->n], 0, len, from);
++		if (copied < PAGE_SIZE && iov_iter_count(from)) {
++			/* A page that can't be had in full isn't written. */
++			iov_iter_revert(from, copied);
++			error = -EFAULT;
++			break;
++		}
++		b->bytes += copied;
++		b->n++;
++	}
++	while (b->got > b->n)
++		put_page(b->pages[--b->got]);
++	return error;
++}
++
++/*
++ * Add what was copied to the pipe, which is locked again. The merge bytes go to
++ * the last buffer if it still takes them or into their own buffer, and the
++ * pages go behind them. Returns false if there is no space for the merge bytes
++ * after all. None of it went in then.
++ */
++static bool anon_pipe_write_commit(struct pipe_write_state *wr,
++				   struct pipe_write_batch *b, size_t merge)
++{
++	struct pipe_inode_info *pipe = wr->pipe;
++
++	if (b->mpage) {
++		if (!anon_pipe_add_merge(pipe, wr->filp, b->mpage, merge, b->n)) {
++			iov_iter_revert(wr->from, merge + b->bytes);
++			put_page(b->mpage);
++			while (b->n)
++				put_page(b->pages[--b->n]);
++			return false;
++		}
++		wr->ret += merge;
++	}
++	if (b->n) {
++		anon_pipe_add_pages(pipe, wr->filp, b->pages, b->n, b->bytes);
++		wr->ret += b->bytes;
++	}
++	return true;
++}
++
++/*
++ * The write goes on without the pipe lock. We reserve the slots that the rest
++ * needs, copy into our own pages and add them in one go, the first @merge bytes
++ * to the last buffer if it still takes them. We do that for memory that needs a
++ * page fault, after anon_pipe_write_locked() put nothing in.
++ */
++static noinline int anon_pipe_write_unlocked(struct pipe_write_state *wr,
++					     size_t merge)
++{
++	struct pipe_inode_info *pipe = wr->pipe;
++	struct pipe_write_batch b __uninitialized;
++	unsigned int reserved;
++	int error;
++
++	reserved = anon_pipe_write_reserve(wr, &b, merge);
++	pipe_write_unlock(wr);
++	/* Readers can keep the pipe from filling up and the write going. */
++	cond_resched();
++
++	error = anon_pipe_write_copy(wr, &b, merge);
++
++	/* The reservation has to go back no matter what happened. */
++	__pipe_lock(pipe);
++	pipe_unreserve(pipe, reserved);
++	wr->was_empty = pipe_is_empty(pipe);
++	/* The write goes on like one that doesn't fit then. */
++	if (!anon_pipe_write_commit(wr, &b, merge))
++		error = 0;
++	if (reserved)
++		pipe_end_reserve(pipe);
++
++	if (b.pages != b.stack)
++		kfree(b.pages);
++	if (error && !wr->ret)
++		wr->ret = error;
++	return error;
 +}
 +
  static ssize_t
  anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
  {
-@@ -1221,16 +1234,12 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
- 	wr.was_empty = pipe_empty(head, pipe->tail);
- 	chars = total_len & (PAGE_SIZE-1);
- 	if (chars && !wr.was_empty) {
--		struct pipe_buffer *buf = pipe_buf(pipe, head - 1);
--		int offset = buf->offset + buf->len;
--
--		if ((buf->flags & PIPE_BUF_FLAG_CAN_MERGE) &&
--		    offset + chars <= PAGE_SIZE) {
--			wr.ret = pipe_buf_confirm(pipe, buf);
--			if (wr.ret)
--				goto out;
-+		struct pipe_buffer *buf = anon_pipe_merge_buf(pipe, chars);
+@@ -1185,9 +1471,9 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 		.filp	= filp,
+ 		.from	= from,
+ 	};
+-	unsigned int head;
+ 	size_t total_len = iov_iter_count(from);
+-	ssize_t chars;
++	struct pipe_buffer *mbuf = NULL;
++	size_t merge;
  
--			wr.ret = copy_page_from_iter(buf->page, offset, chars, from);
-+		if (buf) {
-+			wr.ret = copy_page_from_iter(buf->page,
-+						     buf->offset + buf->len,
-+						     chars, from);
- 			if (unlikely(wr.ret < chars)) {
- 				wr.ret = -EFAULT;
- 				goto out;
+ 	/*
+ 	 * Reject writing to watch queue pipes before the point where we lock
+@@ -1207,12 +1493,6 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 
+ 	anon_pipe_prefill_and_lock(pipe, total_len);
+ 
+-	/*
+-	 * The buffers we add are only seen once @head is stored in the pipe.
+-	 * That is done when we are through or have to wait for space.
+-	 */
+-	head = pipe->head;
+-
+ 	/*
+ 	 * We look for readers now and after each wait for space. If the last
+ 	 * reader goes away while we copy we still finish a write that there is
+@@ -1231,60 +1511,27 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 	 * page-aligns the rest of the writes for large writes
+ 	 * spanning multiple pages.
+ 	 */
+-	wr.was_empty = pipe_empty(head, pipe->tail);
+-	chars = total_len & (PAGE_SIZE-1);
+-	if (chars && !wr.was_empty) {
+-		struct pipe_buffer *buf = anon_pipe_merge_buf(pipe, chars);
+-
+-		if (buf) {
+-			wr.ret = copy_page_from_iter(buf->page,
+-						     buf->offset + buf->len,
+-						     chars, from);
+-			if (unlikely(wr.ret < chars)) {
+-				wr.ret = -EFAULT;
+-				goto out;
+-			}
+-
+-			buf->len += wr.ret;
+-			if (!iov_iter_count(from))
+-				goto out;
+-		}
++	wr.was_empty = pipe_is_empty(pipe);
++	merge = total_len & (PAGE_SIZE - 1);
++	if (merge) {
++		if (!wr.was_empty)
++			mbuf = anon_pipe_merge_buf(pipe, merge);
++		if (!mbuf)
++			merge = 0;
+ 	}
+ 
+ 	for (;;) {
+-		if (!pipe_full(head, pipe->tail, pipe->max_usage)) {
+-			struct page *page;
+-			size_t len;
+-			int copied;
+-
+-			page = anon_pipe_get_page(pipe);
+-			if (unlikely(!page)) {
+-				if (!wr.ret)
+-					wr.ret = -ENOMEM;
+-				break;
+-			}
+-
+-			len = min_t(size_t, PAGE_SIZE, iov_iter_count(from));
+-			copied = copy_page_from_iter(page, 0, len, from);
+-			if (unlikely(copied < PAGE_SIZE && iov_iter_count(from))) {
+-				anon_pipe_put_page(pipe, page);
+-				if (!wr.ret)
+-					wr.ret = -EFAULT;
+-				break;
+-			}
+-
+-			anon_pipe_buf_init(pipe_buf(pipe, head), filp, page, copied);
+-			head++;
+-			wr.ret += copied;
+-
+-			if (!iov_iter_count(from))
+-				break;
++		int error = 0;
+ 
++		if (unlikely(!anon_pipe_write_locked(&wr, mbuf, merge)))
++			error = anon_pipe_write_unlocked(&wr, merge);
++		mbuf = NULL;
++		merge = 0;
++		if (error || !iov_iter_count(from))
++			break;
++		/* Readers can make space while a write copies without the lock. */
++		if (!pipe_is_full(pipe))
+ 			continue;
+-		}
+-
+-		/* What went in so far can be read while we wait. */
+-		pipe->head = head;
+ 
+ 		/* Wait for buffer space to become available. */
+ 		if ((filp->f_flags & O_NONBLOCK) ||
+@@ -1315,8 +1562,7 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 		/* Top up what the reads that made space left in the pool. */
+ 		anon_pipe_prefill_and_lock(pipe, iov_iter_count(from));
+ 		pipe->space_waiters--;
+-		head = pipe->head;
+-		wr.was_empty = pipe_empty(head, pipe->tail);
++		wr.was_empty = pipe_is_empty(pipe);
+ 		wr.wake_next_writer = true;
+ 		if (anon_pipe_no_readers(pipe, iocb)) {
+ 			if (!wr.ret)
+@@ -1325,12 +1571,6 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 		}
+ 	}
+ out:
+-	/*
+-	 * A merge needs no new head so keep the cacheline of head and tail
+-	 * clean.
+-	 */
+-	if (head != pipe->head)
+-		pipe->head = head;
+ 	if (pipe_is_full(pipe))
+ 		wr.wake_next_writer = false;
+ 	anon_pipe_trim_and_unlock(pipe);
 
 -- 
 2.53.0
