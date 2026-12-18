@@ -1,69 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA0BD606A32D
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:45:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CF9E5606A32D
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:45:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c38kolPw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZ+rXx3x
 Received: by kanga.kvack.org (Postfix)
-	id 61BEF6B0674; Fri, 18 Dec 2026 14:45:39 -0500 (EST)
+	id A60B86B0678; Fri, 18 Dec 2026 14:45:40 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5A5BE6B0678; Fri, 18 Dec 2026 14:45:39 -0500 (EST)
+	id 974FA6B067C; Fri, 18 Dec 2026 14:45:40 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4938F6B067A; Fri, 18 Dec 2026 14:45:39 -0500 (EST)
+	id 7EF1B6B067E; Fri, 18 Dec 2026 14:45:40 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id A7D0B6B0674
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:45:38 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 17F1CA0138
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:45:38 +0000 (UTC)
-X-FDA: 85558133556.28.1DD7BE2
+	by kanga.kvack.org (Postfix) with ESMTP id 2D9286B0678
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:45:40 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 69248A0963
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:45:39 +0000 (UTC)
+X-FDA: 85558133598.05.8A8050B
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 6AE68A000B
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:45:36 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=c38kolPw;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf18.hostedemail.com (Postfix) with ESMTP id B7D461C0009
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:45:37 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GZ+rXx3x;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797623136;
-	b=rrlvgAGFJocr0EcJaiKWb2hKEQn6TB+S/E6lCgZRam9V7TLTIvcXoczZTkgh6in+yM502K
-	+7PDpv8qq7oyMQO3niG0mJZaT7I6y75FhTZI/y4+twA2GPUmQQybBZpdHkE2xHcPKKiJcO
-	VOfcQFcgU2Qwd9ZbuzNO65HwRUuH7Tk=
+	t=1797623137;
+	b=UVU1L0fRbf7+cValuiUM/D28Q7ecGBwpeRcMjUOVUavYcKsZBYQgUKmbGSoIYyqlTiQD3I
+	fhhYvtIgqyF+DKsV/hw17HPxab0EL4L1CBIvYywGvt4uUdMkMOWeECn2X9j97Yqm44Zdx1
+	99Nc9umgfqGbEziZfcGigQG5AliFMZ4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797623136;
+	s=arc-20220608; t=1797623137;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=zNuzhMSbRuzA1v2Qpurm6RLTyv7C5aAZm/Ky97Pr2og=;
-	b=GhegGMsfWjIKO/C0Ya/6sQsLQ7IhNcjJ+7N/VCwU3n/gFtutoFeZrNKlhjZdiPsiqf7U73
-	A19of2RyXIYujIsOAnjJ7XXMjXam4wQPLjwkqP5DzoI4qJ3wN7xO3B1JrI4fqHnEIjoxE5
-	QmcYrk343WZh49obnyFwOzGBmBygIkc=
+	bh=s/HOhkdx8DdV5OaEBwmwLoswH0raZPQH8iCHWaGzx+Q=;
+	b=1nBXCmZRrUn24jCTUCH2z0dm6VZZeNlizpQ73Ftbwg4Hd0r859UZsltj+gsNRrCSnemNHm
+	hWRti+/GgdtMMdE5/MmQLrGAxOzYh6Scbpggdw2TWRfPU4jZ5t536MV4jCHJtDr6YvjMPN
+	T7W7RaXXOQ2LXmaQU5n+F7DUzbL3gEg=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=c38kolPw;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GZ+rXx3x;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DB340609EB;
-	Fri, 18 Dec 2026 19:45:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBC581F000D9;
-	Fri, 18 Dec 2026 19:45:34 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 467A160DFE;
+	Fri, 18 Dec 2026 19:45:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 182601F000DA;
+	Fri, 18 Dec 2026 19:45:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797623135;
-	bh=zNuzhMSbRuzA1v2Qpurm6RLTyv7C5aAZm/Ky97Pr2og=;
+	s=k20260515; t=1797623137;
+	bh=s/HOhkdx8DdV5OaEBwmwLoswH0raZPQH8iCHWaGzx+Q=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=c38kolPwUVUxyLU1nEhQJNOpSX6o+MAG+kXas56/UxghcND9QjQwFMfURBjTcOdJ+
-	 2wjyGF3VmSHed0UfzNrqogoknWN/c89x27WgotGHaDKEBblKWd27kUY3QT1MuaH+pF
-	 Ctid5Qjf1I0WVkB13xCHw1M4snLAqU6XsoPPbRo7+dPSKIB/mp9aPlv8Ln24Mp+5fC
-	 5xBd2awzX4UnYthMWPMrKU6RVSQ3uPgQs5H1OpVNksU3ywUK4YgAKuHic9y61W3T78
-	 kndeR0YX+BDqEmsX7rX3k6trbnoaBgpOgrpqbkePH7rfoKnj/aAxw5HVkpes/Gnctz
-	 a+rDzAuSteAzw==
-Message-ID: <sashiko-outbox-278569@kernel.org>
+	b=GZ+rXx3xZiP2bLaX2nk0uWxvFdnmGQH66Jmxetm5HSy2trLXf8vKs5nVH8f8Mr6hU
+	 CIRtSEE7tOZtjtkmwrPwpk69duEL/nDurz8UW6M2cRNRbBwE0AXNtEBpnj6Ker98iE
+	 F9daQi6OAH9CjVjRP3G3U74p4XJpOAXRkCy/oxF1Tuhj3weG3KAasyYeO+H6LbRTIR
+	 HS9aTdUqNVRX1Xbrl+P/guyAS0h1/6UKCZi8D28MivcQWFWvZCxpg3/4h9e40x3puP
+	 PV80o34oqqnwVMbi+/uTW1Rmku8a08IAnEg+xMc9RknpboW+XgLEXSxJMGM7CKPNce
+	 7WNJ05+pgjfTA==
+Message-ID: <sashiko-outbox-278570@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 28/83] pipe: let a splice reserve slots in a pipe
+Subject: Re: [PATCH RFC 10/83] net/smc: don't take the socket lock when a
+ pipe buffer is released
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -74,26 +75,26 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-28-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-10-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-28-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-10-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 19:45:34 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 6AE68A000B
+Date: Fri, 18 Dec 2026 19:45:35 +0000
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: fkp1brz6ujkq1ygocd69yoxkrs3h94n4
 X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797623136-874286
-X-HE-Meta: U2FsdGVkX1/IdRREIq7CZiMr+uf0LnC0G3SDo6beHPdhE93D/xxeO90O5yvQgnb0wsVNfEt/MwtZBWKY9Ed/T8+Vqpo2pm+Kt/WevxTbo+abG5F/u28Eh+T4VGi3fdFnd7grs49eMOoAPgA2P33+V+6O2oxdasQMP3I5fMRtF2T2EMOYOYI6uQGqoUp5FfWOZt0lWr5/ztSozKDW5A9kYwutjimIDqMeSrViFvBb2ZwwNE+WXxTYOxAEuEVACS9BkOCRlHVcOKmHdB82INLeflJn+4gdAv0UmM9qsAlJtRkb5BpuEG0/UXwEVjnoy5wIWEzQte2W7i6iIN8sgTk1qUeT3hg1mvclRxodQENimMjudRLIOL1uM/LO6XQt1602yql+L1a2MMCb4k2guL8I1npiL9c3qv0tVDDKzlrLgMibB0vthvK2hLqIbMzxNUn75WGWHUexdBnn3d/xjggiQIHnr5DMjQ81hLmGHTd7c4swEABExt5nTlohAUvstYdZMKJLKqwsnNIMZHyH2TZEN6zMdxlE/sUR40m7rfTzK/i6nNDZxMzlKjrNvruFrPvdE9eNtP/kM+AyqZPGq23SfNvqjVf/MIgFcdnvA/AvY5M+v1StXHNp9v7XLAYaq5zWBT5UjuIcJjLSi9qBhtR8kUydKXuwEK81Yn4NWfaxIbW9QBpRAibnj/LMH1iOSeLsfo6eTLO94Bkf+hhafeC7mH2WYSlNtMMxNPjkuA0ml9MlGy6X+098cDnnf1x+0AolU5zpcROIDY3nJI2huW9hNHSpbAgJVuoXOnmVjM0IFBYSx+4sCrCBouHH1RICXsRJe7H3aSSolN8p2KFnwa+xg/cx/fxDnqK79EX3PCa3HxqevNT5ZZskzsiLRf0NltzWvfwWu3SVufTcRaGKrOvMVOnJQgV8TTwdsKf6RCJjmvJjjApP9BWC5uo+VCwFYbw2NzKvFAfqzZnrJW3b/kW
- Pk5Vh4cM
- l+x6nuy5HA4Zm/xbBS03N1s2EWPqJFtl77AM0xR3IfA0/2d1DFd3Mm4UCKwZqv3NQ/9JfJTdJReX4c76m+9kWafVA2/6Z/SliAJaKAsb1LMtm5a6LyOE1pPH49qeJnYAPx7nKJRsICMCfgapmwyQZhQ6PRCDMgnP5C1ehr3aVHSnkVuj5GHQKpGrEnWq3CZcDzGeJfy7qSlTE8DF6UihBjKjzmAdj9l5HyR04S6wOm96uv2R6Uxo+/IjzZ3yjwGEW6A1xrgqfOyH2S2E3iRZajaYKjYHEkoO7EHPys02B4zrW/kGQkWLumT84tF895CfY6YDPZxuEvn29/Pi7TE0LTe8270dIcv6EiXVdUYtUsXEumw+0xuuXks5+4f2ZDVjAQgDewoUY8QgR7fzwyrylqeUS4uttb098trTp59cxwEh4j7DF1EHHM5soLDOg0ebTtzyAUAnOTDnO/KtKUygOwkKLVMmKeDziZjsgYqQ9BBi6W89xtklKhJmgcMa+HfHiv+YlcoK800tCbmzO5yzLhVDPDqAkjsc+rcgZ8T1Fcq8Hk9UwL9pDbjA6dv1Pq7cK8gkey8rpzcPsKGTVmjsvZskryTmiotVJGdwUdY8DRrApp+gxZ77y3H0287U60wDPustdVksNdyvuax6uGanU4+IOOL+6wooNf6sMd/0QNaJsUa+3T8X+vWB49VnX6njX5itADG3zssgX0mZ5OuhAjHJkxaloCzac/SKwm29xWr98F8MHp+6zJRSmHzywnju0BalxYh8JyL/PEjS1Z7HedKQXEw==
+X-Stat-Signature: bxhsrmjcu8k9i5z5onmhak8dsjbxiqpa
+X-Rspamd-Queue-Id: B7D461C0009
+X-HE-Tag: 1797623137-662548
+X-HE-Meta: U2FsdGVkX18IqzRe2/QjROUJgmlPzdFR6D0alW62NbkW9eumlEr5rihd5a+eI6L8djKbJLCpr/f0Mlr8CuCPcLM9x3KsX95psKoyPhPz7bE1a+ymOXzdk/kC4bxJSRJg34f5e/p7BQ0g6nSJpABPJndpTD6X81od8GkWcph2jvMjA2cleCuER9jPrMTUgzYCXMSiqIZuIEulqV4J+sETCyAbmeoiS9/ujbW1wa1mLn4D63+MOzglBdLcJZUxC9tAPUKg0IwvN7V20+2/bhnhgtPCKAVkBnxKd04oZ3e8ag31NPOeiPNCOYM8nVv960DGgImUhtAo1FTbll6PHA07bxNAG89mDjN/Q4XGvp72dE2XPabkjOtYJwB11YZv1rVdgpekqm/6VgqoDIFV21WusxwAU2owMlx1LscaVwSx+yvF2Vbefq7dJQXSGv3yhHALrD9215FNnsQ6QAv3G1paAxWrYampBasOkslha8nXov3f6/027TvMkL+pZQR/XAW6uSgURHmN0YTAesvyCV43rk4EFdgRcWevKrnT8IhTVL9jEuk6ukh+DTj3KtKN/E/vvmBHDnviwV3X5bG3xcEACW8Hqtzqi+jc5Z/QD33aguirSSBNJAtF3+N7gJ8AXOZj1celGpiJsdWDWG0GZWRhqX2z+L1xRA6n57Rrny/yhXKMj8tqlFFb1vtyeknzp1pvMKuF8col9vc5w58r8rBgngZWEw8CsQr1dO0uesJJsfm86rMHo4E0G0PEKjkBZdhbtYqLPXC0UfnHodzLC/Vr44xSfsEuK2GNBf6iIjd8SpXWXJDFRyrt/jTBcnWGS8mn05zFbbC+3H/G/fQeQgOfmfAaKpRiO6pOlHxeIWxI6uya5mVY6KaYHucrAH9b4DA3hCO72iRv2KUQ9L4nFiVHjPcyeelF46Y9ah404Dxs8q8+bGL/NAnz4mDB36zfslTFXje+ayXyS+M1WbXpucf
+ s4FKlMc5
+ /qOXIwHzruWrcJSA1FZyTAGdKdRSo9K6g3ZgwT/OF6kQth0qO6SqF71C9yMMA1TDEh4k2xP63iEEP73ueLL9PchKbDfsg3xd3tTWogYUXIRhbX68QVsoGaTcSG7IhwFtXxhQdPeTP5zjOUARPxZBZBK8CgSzEwRQ7cejQ9JVeoJbHfiesU1p5nbAa8ftYiNwnFd7Q/az1YMxgN0qls/11FK2NilwwueQn2RUAVGJtZHJGVdmb9WOMmqu/9ENhL//9N9XvKDr7UX3ILh9VrjPXR+dkplYxowvQDj/xIiKhAh6aqQU6Eq3x80EpFWZigjAKE+BrFjwI3DxR68fVsnI9PUfligF96VFsdydGFfkjjpUh06ACwvqzSIUgsgKJSkPQCPF4oolTo5yss+KuWX4RgQf49yxyxyr57aCxXap8jusTfBNHIIovsm+B6agv6c1HqjTfZxCCEm752S8RQR09FO2MAO5VwsUfM54OW5VArXUYgSayXSDJp+R3SO2EZwLwPSwmjTuAT/MyoDVoxOpYEcfclpYobnTqaOuiK26WWp3JCf3uWdfqUlSM/Pu8YR05kpyPMi8bJmxHkb5JoKJ/XXVxhGHRIxJ+e/01k8bePKP8GTD1TK7lWk6jOEkbmSEX/Dw9Rj7Tn9wzDHzdDecAwrwngV6aquWpa2km0xAwnHgTCPoa5uzuWzPoxu8jB4dEEou6rzkYUoBtYKxCMKTMFgv+hMX4jXJpNhEDnJdXXuPkc0KLBU/95fYCwn1FvY5e4faLaGLTZ/PRg5Roa5o2VBUI2MP/vLWqgQXgZuiVUEp+VRY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,159 +103,208 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] pipe: shared PIPE_RESERVE_WAITERS bit loses wakeups in
-  pipe_wait_unreserved()
-- [Low] pipe: pipe_resize_ring() transiently writes unadjusted
-  pipe->max_usage
-- [Low] pipe: __pipe_unlock_wake() calls wake_up_all() causing writer
-  thundering herd
+- [Medium] net/smc: deferred splice_work breaks SIOCATMARK and OOB skip
+  after splice()
+- [Medium] net/smc: smc_rx_splice_work() can block smc_close_wq workers
+  on lock_sock()
+- [Medium] net/smc: deferred splice_pending decrement defeats RMB reuse
+  on close
+- [Medium] net/smc: undrained splice_bufs in smc_rx_recvmsg() causes
+  poll spin and stalls
+- [Low] net/smc: smc_rx_consume_spliced() sends redundant CDC updates
+  per buffer
 --
 
-commit bf354334856bde201cffa9ebc316bf4f528a9df2
+commit a5a523c1fb4d90ee4e2c7e8f0f3d3c6adf2c0a6c
 Author: Christian Brauner <brauner@kernel.org>
 
-pipe: let a splice reserve slots in a pipe
+net/smc: don't take the socket lock when a pipe buffer is released
 
-This commit adds pipe_reserve() and pipe_unreserve() helpers to reserve
-free pipe slots by subtracting them from pipe->max_usage, along with
-PIPE_RESERVE_WAITERS and deferred unlock wakeups so F_SETPIPE_SZ can wait
-for reservations when shrinking a pipe.
+This commit removes lock_sock() from smc_rx_pipe_buf_release() by queuing
+released pipe buffers onto a lockless list in struct smc_connection and
+scheduling smc_rx_splice_work() on smc_close_wq to update the consumer
+cursor and conn->splice_pending.
 
-> diff --git a/fs/pipe.c b/fs/pipe.c
-> index 9ca7fc233484f..6f14a4fd9e8b4 100644
-> --- a/fs/pipe.c
-> +++ b/fs/pipe.c
-> @@ -99,10 +99,33 @@ void pipe_lock(struct pipe_inode_info *pipe)
->  }
->  EXPORT_SYMBOL(pipe_lock);
-> =20
-> +/*
-> + * A task that is woken up with the pipe locked blocks on the pipe lock
-> + * immediately. So we record such a wakeup in pipe->wake_pending and per=
-form it
-> + * once the pipe is unlocked.
-> + */
-> +enum pipe_wake {
-> +	PIPE_WAKE_WRITERS	=3D BIT(0),	/* all tasks on wr_wait */
-> +};
-> +
-> +static noinline void __pipe_unlock_wake(struct pipe_inode_info *pipe)
-> +{
-> +	unsigned int wake =3D pipe->wake_pending;
-> +
-> +	pipe->wake_pending =3D 0;
-> +	mutex_unlock(&pipe->mutex);
-> +
-> +	if (wake & PIPE_WAKE_WRITERS)
-> +		wake_up_all(&pipe->wr_wait);
-> +}
-
-[Severity: Low]
-Can wake_up_all(&pipe->wr_wait) cause a thundering herd of blocked writers?
-
-anon_pipe_write() sleeps on pipe->wr_wait with
-wait_event_interruptible_exclusive() and preallocates pages in
-anon_pipe_prefill_and_lock() upon waking, whereas pipe_wait_unreserved()
-waits non-exclusively.  Because wake_up_all() ignores exclusive flags and
-event masks, ending a reservation while PIPE_RESERVE_WAITERS is set wakes
-every blocked writer and poll waiter at once.
-
-Using wake_up_interruptible_poll(&pipe->wr_wait, EPOLLOUT | EPOLLWRNORM)
-would still wake all non-exclusive pipe_wait_unreserved() waiters while
-limiting exclusive writer wakeups to one.
+> diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
+> index 788535872fb2a..113240df96dcd 100644
+> --- a/net/smc/smc_rx.c
+> +++ b/net/smc/smc_rx.c
 
 [ ... ]
 
-> @@ -1364,6 +1419,27 @@ static const struct file_operations pipeanon_fops =
-=3D {
->  	.splice_write	=3D iter_file_splice_write,
->  };
+> @@ -143,8 +144,9 @@ static bool smc_rx_consume_spliced(struct smc_sock *s=
+mc)
+>  }
 > =20
-> +/*
-> + * Wait for a reservation to be given back. Nothing was done yet so a si=
-gnal
-> + * restarts the call. Returns without the pipe lock in that case.
-> + */
-> +static int pipe_wait_unreserved(struct pipe_inode_info *pipe)
-> +{
-> +	set_bit(PIPE_RESERVE_WAITERS, &pipe->flags);
-> +	__pipe_unlock(pipe);
-> +	if (wait_event_interruptible(pipe->wr_wait,
-> +				     !test_bit(PIPE_RESERVE_WAITERS, &pipe->flags)))
-> +		return -ERESTARTNOINTR;
-> +	__pipe_lock(pipe);
-> +	return 0;
-> +}
+>  /* The connection is freed and nothing is given back to the peer anymore=
+. What
+> - * the pipes have released is freed here, the rest when they release it.=
+ A
+> - * connection that has spliced anything is freed with the socket lock he=
+ld.
+> + * smc_rx_splice_work() has seen released is freed here, the rest when i=
+t gets
+> + * to it. A connection that has spliced anything is freed with the socke=
+t lock
+> + * held.
+>   */
+>  void smc_rx_forget_spliced(struct smc_connection *conn)
 
 [Severity: Medium]
-Can sharing the single PIPE_RESERVE_WAITERS bit as the wait condition lose
-a wakeup and hang a shrinking F_SETPIPE_SZ caller?
+Can deferring the conn->splice_pending decrement to smc_rx_splice_work()
+defeat RMB reuse on close?
 
-Suppose a pipe has usage 0 and two active 8-slot reservations (reserved 16),
-with CPU0 shrinking to 4 slots and CPU1 shrinking to 8 slots while CPU2
-releases one 8-slot reservation:
+When an application reads the pipe and immediately calls close() on the SMC
+socket, smc_close_wq (a normal-priority WQ_PERCPU workqueue) has usually not
+run smc_rx_splice_work() yet.  smc_conn_free() calls smc_rx_forget_spliced()
+under lock_sock(sk), which does not drain conn->splice_bufs or update
+conn->splice_pending.
 
-CPU0                      CPU1                      CPU2
-pipe_wait_unreserved()    pipe_wait_unreserved()
-  set_bit(...)              set_bit(...)
-  __pipe_unlock()           __pipe_unlock()
-  wait_event...             wait_event...
-                                                    pipe_unreserve(8)
-                                                      reserved =3D 8
-                                                      clear_bit(...)
-                                                    __pipe_unlock()
-                                                      wake_up_all()
-  (wakes first)
-  __pipe_lock()
-  4 < 0 + 8 -> loops
-  set_bit(...)
-  __pipe_unlock()
-                            (re-checks condition)
-                            bit is set again        <-- sleeps again
+Right afterward, smc_buf_unuse() checks !atomic_read(&conn->splice_pending),
+sees it non-zero even though all pipe page references are already dropped,
+and takes smc_buf_discard() instead of returning the RMB to the reuse pool.
 
-CPU1 goes back to sleep waiting for the remaining reservation even though
-its 8-slot target already fits.
-
-Also, if a reader drains buffers or a writer adds them while a single
-shrink waiter sleeps here, neither anon_pipe_read() nor anon_pipe_write()
-clears PIPE_RESERVE_WAITERS, so the waiter stays blocked until the
-reservation ends even when its target now fits or should immediately return
--EBUSY.
-
-Enqueuing on pipe->wr_wait before dropping the pipe lock, or waiting on a
-monotonic unreserve counter, would avoid losing wakeups between concurrent
-waiters.
+That acquires down_write(&lgr->rmbs_lock) across the link group and
+unregisters and frees the RMB.  Draining conn->splice_bufs in
+smc_rx_forget_spliced() would preserve reuse.
 
 [ ... ]
 
-> @@ -1423,7 +1499,7 @@ int pipe_resize_ring(struct pipe_inode_info *pipe, =
-unsigned int nr_slots)
->  		pipe->max_usage =3D nr_slots;
-> =20
->  	if (!pipe_has_watch_queue(pipe)) {
-> -		pipe->max_usage =3D nr_slots;
-> +		pipe->max_usage =3D nr_slots - pipe->reserved;
->  		pipe->nr_accounted =3D nr_slots;
+> @@ -162,31 +164,66 @@ void smc_rx_forget_spliced(struct smc_connection *c=
+onn)
 >  	}
+>  }
+> =20
+> -static void smc_rx_pipe_buf_release(struct pipe_inode_info *pipe,
+> -				    struct pipe_buffer *buf)
+> +/*
+> + * The pipe is done with the spliced data on conn->splice_bufs. Update t=
+he
+> + * consumer cursor so that the peer can reuse the space. That needs the =
+socket
+> + * lock which smc_rx_pipe_buf_release() can't take.
+> + */
+> +static void smc_rx_splice_work(struct work_struct *work)
+>  {
+> -	struct smc_spd_priv *priv =3D (struct smc_spd_priv *)buf->private;
+> -	struct smc_connection *conn =3D &priv->smc->conn;
+> -	struct smc_sock *smc =3D priv->smc;
+> +	struct smc_connection *conn =3D container_of(work, struct smc_connectio=
+n,
+> +						   splice_work);
+> +	struct smc_sock *smc =3D container_of(conn, struct smc_sock, conn);
+> +	struct smc_spd_priv *priv, *next;
+>  	struct sock *sk =3D &smc->sk;
+> -	bool wake;
+> +	struct llist_node *bufs;
+> +	unsigned int nr =3D 0;
+> +	bool wake =3D false;
+> =20
+> -	lock_sock(sk);
+> -	if (conn->freed) {
+> -		/* Nothing goes back to the peer anymore so drop the entry. */
+> -		list_del_init(&priv->list);
+> -		release_sock(sk);
+> -		kfree(priv);
+> +	bufs =3D llist_del_all(&conn->splice_bufs);
+> +	if (!bufs)
+>  		goto out;
+> +
+> +	lock_sock(sk);
+
+[Severity: Medium]
+Can an unprivileged user starve smc_close_wq on a CPU by blocking
+smc_rx_splice_work() on lock_sock(sk)?
+
+smc_close_wq is a single global WQ_PERCPU workqueue with WQ_DFL_ACTIVE
+(1024) workers per CPU shared across all users and network namespaces.  A
+user can hold lock_sock(sk) across a blocking page fault in
+smc_tx_sendmsg() (via memcpy_from_msg(), e.g. with FUSE or userfaultfd) on
+1024 spliced sockets and release their pipe buffers on the same CPU.
+
+That pins all 1024 kworkers in smc_rx_splice_work() and stalls splice_work,
+close_work, and abort_work for every other SMC user on that CPU.
+
+> +	llist_for_each_entry_safe(priv, next, bufs, node) {
+> +		nr++;
+> +		if (conn->freed) {
+> +			/* Nothing goes back anymore so drop the entry. */
+> +			list_del_init(&priv->list);
+> +			kfree(priv);
+> +		} else {
+> +			priv->released =3D true;
+> +		}
+>  	}
+> -	priv->released =3D true;
+> -	wake =3D smc_rx_consume_spliced(smc);
+> +	if (!conn->freed)
+> +		wake =3D smc_rx_consume_spliced(smc);
 
 [Severity: Low]
-Can pipe_resize_ring() transiently publish an unadjusted pipe->max_usage
-and race with lockless readers?
+Does smc_rx_consume_spliced() still send a CDC update per buffer instead of
+coalescing the batch?
 
-When shrinking a normal pipe with active reservations, the
-if (pipe->max_usage > nr_slots) clamp right above writes nr_slots into
-pipe->max_usage before the !pipe_has_watch_queue(pipe) block overwrites it
-with nr_slots - pipe->reserved, and neither store uses WRITE_ONCE().
-Concurrent lockless READ_ONCE(pipe->max_usage) readers such as
-pipe_is_full_lockless() and iter_file_splice_write() can observe the
-transient inflated value and trigger KCSAN data-race reports.
+smc_rx_consume_spliced() calls smc_rx_update_cons() ->
+smc_tx_consumer_update() on every entry in conn->splice_list.  Draining a
+multi-buffer batch can cross conn->rmbe_update_limit repeatedly and post
+multiple RDMA/ISM CDC messages under one lock_sock(sk) hold.
 
-Moving the clamp into an else branch of if (!pipe_has_watch_queue(pipe))
-and using WRITE_ONCE() on both stores avoids both issues.
+This also contradicts the commit message's claim that the cursor is updated
+for all released buffers at once.  Advancing the cursor across the batch
+and calling smc_tx_consumer_update() once after the loop would coalesce it.
+
+[ ... ]
+
+> +static void smc_rx_pipe_buf_release(struct pipe_inode_info *pipe,
+> +				    struct pipe_buffer *buf)
+> +{
+> +	struct smc_spd_priv *priv =3D (struct smc_spd_priv *)buf->private;
+> +	struct smc_connection *conn =3D &priv->smc->conn;
+> +	struct sock *sk =3D &priv->smc->sk;
+> +
+>  	put_page(buf->page);
+> -	sock_put(sk);
+> +	sock_hold(sk); /* sock_put in splice_work */
+> +	llist_add(&priv->node, &conn->splice_bufs);
+> +	if (!queue_work(smc_close_wq, &conn->splice_work))
+> +		sock_put(sk);
+>  }
+
+[Severity: Medium]
+Does deferring conn->local_tx_ctrl.cons updates to smc_rx_splice_work()
+break OOB skipping and SIOCATMARK after splice()?
+
+In non-inline OOB mode, if splice(N) -> read(pipe, N) -> splice(M) runs
+before smc_rx_splice_work() executes, smc_rx_recvmsg() computes the next
+offset as local_tx_ctrl.cons + splice_pending without skipping the urgent
+byte at offset N.
+
+The urgent byte is then spliced into the regular stream, and when
+smc_rx_splice_work() later skips it and advances by M, the trailing regular
+byte at N + M is silently dropped.
+
+In SO_OOBINLINE mode, smc_ioctl() for SIOCATMARK likewise reads the stale
+conn->local_tx_ctrl.cons under lock_sock(sk) and returns 0 instead of 1
+after the pipe is drained.  Draining conn->splice_bufs under lock_sock(sk)
+in smc_rx_recvmsg() and smc_ioctl() would prevent both regressions.
+
+[Severity: Medium]
+Can leaving conn->splice_bufs undrained in smc_rx_recvmsg() cause
+poll()/recv() busy-spins and extra scheduling stalls?
+
+smc_poll() reports EPOLLIN whenever conn->bytes_to_rcv is non-zero,
+regardless of conn->splice_pending.  After draining a pipe, a task using
+poll() and non-blocking recv() spins in EPOLLIN -> -EAGAIN on the same CPU
+until the normal-priority WQ_PERCPU smc_close_wq worker preempts it.
+
+Blocking recv() also sleeps in smc_rx_wait_splice() instead of consuming
+released buffers in place, and single-threaded splice() loops delay peer
+cursor updates until preemption.  Draining conn->splice_bufs under
+lock_sock(sk) in smc_rx_recvmsg() avoids both.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D28
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D10
 
