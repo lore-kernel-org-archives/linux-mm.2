@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35AAE607765A
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:22:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0CB22607766A
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:22:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gfbOcKdM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMi1ObGi
 Received: by kanga.kvack.org (Postfix)
-	id 7E1916B0663; Fri, 18 Dec 2026 14:21:39 -0500 (EST)
+	id CC3206B0665; Fri, 18 Dec 2026 14:21:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 790E96B0665; Fri, 18 Dec 2026 14:21:39 -0500 (EST)
+	id C73FD6B0667; Fri, 18 Dec 2026 14:21:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 67FCD6B0666; Fri, 18 Dec 2026 14:21:39 -0500 (EST)
+	id B3B9F6B0668; Fri, 18 Dec 2026 14:21:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 2F11A6B0663
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:21:39 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 4D3D9A0955
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:21:38 +0000 (UTC)
-X-FDA: 85558073076.12.A07C1AA
+	by kanga.kvack.org (Postfix) with ESMTP id 6F0F06B0665
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:21:48 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id E2696A095A
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:21:47 +0000 (UTC)
+X-FDA: 85558073454.05.78CD455
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 7608040012
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:21:36 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gfbOcKdM;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf11.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	by imf09.hostedemail.com (Postfix) with ESMTP id 009F6140019
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:21:45 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lMi1ObGi;
+	spf=pass (imf09.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797621696;
-	b=PZPddUFPtCqRMXnWXxxgVa5w8xuc5VrS/WuWej+oySrcOHXvdATGTF1vo+HOlbjUJA1C2b
-	USt97SBrMKxuSBVTCMkDG/TpZAqWGEql362z6k2Y1wpZstIPvhuLBoO/Ad3K34/fKdJ4i2
-	S73dl9yzY1SanxcAWpykkrDcr3xb+qQ=
+	t=1797621706;
+	b=s2NsE0wE5lv8W2xopZfKXyz2lr/Lihxqw2y1l5tXsmcdzbS3R588Dixy1YbBHhdjtdgWe0
+	cx0y3abaFk2WC1E9QW2kkEe79l6R8kj+v4/cOwiZGFyrMRdMBrXtGDJ6IGxUHaKO+4GhGy
+	xO2lOfydak65Qi5Fs8UIsh4m6FSmmT8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797621696;
+	s=arc-20220608; t=1797621706;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ASbtblzLXY1ksnPsxmoU/+hoe0QlgAHrSBMxeYHG+Z8=;
-	b=TKRjk0yyWqcxnGeCRR1+eNmbEge8/gzSjVzsOD8Gmfp2qm/mPHF4fsYzL3jNPIL6Mkkur8
-	5tKFlzgG+nQGAL2Y2URcelno9jCom1QFgvWE/U4fDVL8v4A6B9DEsEeuue/BOu1fKPGeYh
-	sJM9COY5jDI+FbXTU2NGvmeqQDg8UMo=
+	bh=tV5V0rmW5dFVewcdi1U6UMoahSv7zM+EffrkGzdpFL0=;
+	b=6tDjCuFjHFS0g1m15fmfWHBorvXcQ6BRUDtHA6fP8K2C5Xj/asVWr+l+fSfsfOswZU7eNE
+	zdDgecl9aYzCOyjA21dNCVgaVcvldLlb73wbN3zRoMpwkaHK5aIx2cYoDbk3hosQl3kN4c
+	LeVz1/orDd8rF+gt1LaLbqSIY5fsj5k=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gfbOcKdM;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf11.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lMi1ObGi;
+	spf=pass (imf09.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C46BD43DBC;
-	Fri, 18 Dec 2026 19:21:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76F931F000D9;
-	Fri, 18 Dec 2026 19:21:31 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 494464087C;
+	Fri, 18 Dec 2026 19:21:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D445C1F000D9;
+	Fri, 18 Dec 2026 19:21:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621695;
-	bh=ASbtblzLXY1ksnPsxmoU/+hoe0QlgAHrSBMxeYHG+Z8=;
+	s=k20260515; t=1797621705;
+	bh=tV5V0rmW5dFVewcdi1U6UMoahSv7zM+EffrkGzdpFL0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=gfbOcKdMhi4Qv984J62bEg2O4Mz/mILWK2jlfNcMkluXUkrYv9bRUdbS5EctWMW3k
-	 jm5WEnHmvhpD20n0VBa/2640Z1nF6+XX7yAWUgHDX/TgbbTWMPSiPX+L97UD39l812
-	 Kk4ZP44cw1dX8L8Y+nbMqkHOnrUIJ4pivvFpRmbYonKNUywlyU1QW/JGly7gmruoGf
-	 WRHLzOAcTe0T2dvboDeqKUUuBU2dFLKeYFiqQEevQV7uiXHhFwbbxOo9k4AXlHp2PD
-	 HEcuTU2Y4A9QnzcXS4OXC3s2qw4SmaCxAoRJUXKXnlaW0BFj8bJW/rS7fZj6Uxq4iQ
-	 kymvHM36JO96w==
+	b=lMi1ObGixUgVYmtfI7u3279nyyC3mmKwTtBx2fqAF21sTRq1IdVoFkkcqHuijzTf/
+	 1vaIl94bw780TheV2uSdnMpuUNpZLX744cbchy0Lat75BPJM9wKclg98glQJ4macm5
+	 zuGwu0Pw0h4rq/wm6siyBAmjuWjIuyyod3B1yO8svChw7MRd3z1G8+X0Kqfh81fzQL
+	 Ekf2t2gaQqoTu3mjH3Jd2itqB3HfYYRNse6d48EwN71gyJZ2wC4ld4mfomikA9tzse
+	 315+T8Aa8bfeMF8kIVgqjNgPtV/baF6FEg50hl9vz79mPzX3D6yM6Xwhzk36d78u4b
+	 4/TCwMfIoF0OQ==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:28 +0100
-Subject: [PATCH RFC 30/83] pipe: leave a slot for each task that waits for
- space
+Date: Fri, 18 Dec 2026 20:16:30 +0100
+Subject: [PATCH RFC 32/83] splice: don't fault with the pipe locked in
+ vmsplice_to_pipe()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-30-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-32-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -85,34 +85,34 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7182; i=brauner@kernel.org;
- h=from:subject:message-id; bh=5xs279TFlO8YH8N4vTLdT09+zYvWGRLjyx1XkXlAon8=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbOY1W3OpCR7kOhYvPlh4/MLekLZj3WY8xOO
- NieSdJDJ0GJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGzgAKCRCOsFbVPuyx
- LYAWD/wPtILesenfgLvPFSAkRf4tydWa0PoHhbq1TbRPU48o/Yvjle1Ht0q+t7/FBoqLeUvOGSN
- tosykn8FZMX5hPLUjqLYeC8W62gcsvaQWRQGPBX6D6ZiQfGO0XJ6I9DA7e+14yxTKb27jY/FbH3
- lWR/Z3uqQ9nkJKQUIR8q5xemT5zJCydJVFonE55bH4Xnfj+eUq51WF+vee7Ka14ZDWw7t24/BVB
- RE/pXL4mfzrrotdzEa62wRG0nElqclw2OWnHAF/t+CeERmjcKrdsrQcPGU7N5rR1uQT3nnPjlP2
- PglP5URtfekhfI2y5sUW3g/FF48tKjbTV61G3kbVSVfq5aq/XcCmqKrui1QPwdfqKt5xHCw4WKU
- CPKQ95nb2xyuK+2ggZMAMcYIxzVqKNhEZV5lIz+jaBkWrmT+DhHbCcpnuHPjvZBTni5ViQrvWA/
- gylIGBQ3oHoaN8uD4hFu6JYr13ixFWzaV3iyE+dtuJb5BAz8Bs3WFc6I4d82NkAHX+5J8G/llmq
- jf70OsTo3AE+X6qsZMEMZ0IalOo0U/uLCIL9w9z6XXT6Q17p4LeHn6oF83FnS1C0NEN7h5BZNF0
- zgs+2eVB6a4sjxb2XrBDu7Y1BjoJbTZP/j3vWXhLGlpCLovVmFjAlFKKptErWtsZ4BxyTMPxjNn
- oFZ+SCTjTwcuyaA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=12423; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=xQXprg0bSAvv8MLaDsf69VwotqXsLVPnRiNFrq07H9o=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbRzAGMuofs8s1bDGg2pOfoJt1xsZDoXQ4LY
+ 6jUqodhzXSJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG0QAKCRCOsFbVPuyx
+ LaVID/496j1sFyGKOeUJzzSlgAQcv8l8//vfmhT7E2MMXcwsInPRS1l10MXVFnTo7JvQG772AVD
+ OJ5q6yOte40XcgUt0nRpO1lokTu90ZjTKFdoGTIEsiX0mD9Nh6lSK7mr+4Z2LlyWqNQnOggMqsI
+ afeU+A6UQucH4e7xoHqfw9+p+apImRZIu2h5la/QE2PAV6ERlWNlWpFzGc3AeVZCKYNa/l/7WKI
+ JuyeY2SouK3TlDinpd6G/oecldHQMCJ3oV/c7Z2jrPOQ8SEHpDfeXgNkkeThYxdUlIBa2aKPaeJ
+ LpFCiLZ7gb3D/3uq9BfR16Zc+GhNtPGTCJ4a6/TA8lv3FeETfXBTB72S5AxdUm4ZxR7odG7Puhm
+ G+uhh53KtSmyNKckYVWtmD9SoBiHk8/gtpfiarTbVxKbG5E+qMgr9rj0dJwn2+bvOMEhMYA0k9W
+ 1rZ016Pf2Q4NWi0jLD2h6jemzckp/YW3dgWYu6TN7fCdBbb/l+yzb06q7q+Z6eb0//fDr20bR8X
+ MhuOVZWL6Bw2HAtnT2+7OAcSnwKTGDC3BaLbt7AfuwAav8MR5LKl6BkDrnkuiECG5aJf4Mwn76N
+ cr9hn1sft6GdlCAJ0dVaUlpmp/oowWbnNLPX2T1OrQnpNWVGpdYtrUz1Qy48Q3wbWgsJJI3O3kQ
+ pKWUUqKIysFCihg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Stat-Signature: 7gium9c1mc6cj4shfucad499g6twphmf
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 009F6140019
+X-Rspam-User:
+X-Stat-Signature: 71zukcugj75uxstnh7czg5swj4937s1x
 X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 7608040012
-X-HE-Tag: 1797621696-167749
-X-HE-Meta: U2FsdGVkX18Lr8blOH9BieP32QSOFsMrYVzrsPDfX7eF4B/c3eGwehUqK2vUiTI2rBA3NR4dMk84PanIB1jOuSpWXeCBjHRX+6+d18phr/RE6hzv7fkDp5lQWQvUYuRK8r4nxKQVXlHBGx0gCyAuhH7IXcLFJwwU7GoCJZHUyPPEusvR4Kllaeot0hzAL9n+15wuW+bGggbQHGjNfAeQGndh/G5qnKMQdyE6zr9jzYI0TkL4CquiKCPtk6f0Ojf9zW+FPpBCrrEtuhdb23pv1SsrVmqXqI4RO0wejgmmdX746Bj2tbpBj2b11PelNzU9wIw2Qn8TEwQOM/3JMMPDB5OrxXruyv082/BBFhiI2AM/p1bkremYMnwFW1nf57a8aZCGUQFlvar6R6G0ipDqRIgbh339kxOQaL8tY0WFR7jjdKBTSMD0lZ7WLZeftKOqBUKfo6HM563vkIXcbzr21KSrroK3YPhaFbGed1epQBRF7kYRdPxE21qrf2ng+Cpfqv8cI3bBI3jRHqJjUO6UvvP/wYH/sBIU0jhG0as/6/xohEjdJwGFE41LL8MhWeot1O/ANimnLnHZgVoSYuQqWuuMW1k0YenbSKvrQC5GQ0rVjG/4MEjqpFTEZNX8nPnyp1VjKUtEsInh6pkVgYlee+zYZGCnW99IyHzgi6Qaqz6nzEUxMFfoWnpt1g2tNuhKmSMGXfe1yfamy2wttmdGluxRUSVZdycavz7cCiL9qBg7wOnGVQ5hRLiuIcF5Nk9IeviJC/zXte0It6iqP3RDkFiv7cKYbtLT27pVISz04M0LHCzX7MTc+0fs6SXxHLiSPY0LiYT3P4JHr6XDlV1jCZGGbOk/R7pgXWBBIs4+ObLVDNITA+6rNiJNn62XHNL5soVkjsn6woOGctmt06QllNcCrMU6wzl1cpGavr5wKGaY9clycFhT6CKmPQ398rWOKwsbq9O0PuxBaOAC5rZ
- vyWLq9Cf
- Mny4PdCCOYjoEKJbbm5l47Hq6eBAV2H3e7xYOyelKbJN79dp6U3AmJUIYq3xgAOEmDBvXZbwFpqX/wqPcMXYQXUqpw5666xZ+tBQnZHPnFIvhsQ9XbJ72I7ard82LO+R3fdjOEGrHiuQOqHhH18VHMhOgE6O9BihbKjcMc8XQ3ZSVIuPsc8GdhrPjuiyf6jv3JZY02jTrcP9VrSgOJ+BEhMtF+PMEW0FoRw166BRqmbdcaVBuQ8UO8foBHSmMs3p5Y9Q24z5dYINj/I9QibN9ibAPR/kuK15TuGQxcIADtk2E19MS1vBB05atrHqrldb+GARQMOObt3zwmx8sgXc0i4AuFrVDzUY0Mm8D4NoZJys5M2t3Us0eroIfsZX5I2bLmXk8FmE96GY6m1PGYalEGO4isjTGBByXqksB6l9q0n0NWZC9lKLhbVop63c5lwyeGAzAKmrg+kJE8lDx9JiSwED/aodzq89aOVpI
+X-HE-Tag: 1797621705-20648
+X-HE-Meta: U2FsdGVkX19zaw6DklXFye1dcb/9pX3oEo6r71kZMEdlVSoA7A20NybXLPvyImekg24WR6DiysleJfnUb+/+RaT75wBd0ZyDkXH6hQlTXBV0FK3L1v3YHb8ZFpIIj+yWmvHufRZrvTlP2H1G1RagQN/Ja/ebLEYKz9QPl3aGNMgcpHynuyqj7A8tFgl5xk8uQoG0VcCnX0MMGoUhfW6wUdegz8hUXH0qmgQrsZG2DMJeH9J4vR35L9A9bXWuwAKWT1N4glxO2bLI83MZ3rCaeMC2Aw7Xj2O7mbIQVxSemusbhYtAhEoqK9CYBim/WIst6nxFUUX5CNyj3nhlUCkiuX87X6d+6V3yQ/DF10jdikQ2bERkVxJuzv+6oWdq3RBsQSl22WFBMI3fPQWJHXmKS6HLzAalw5ichZTb0dChA+HQYKkX00tYz4/d0frq/9ZMOxj2IgGL0U40bZgxS8pNbqDC1oirNse0W5Y8NSOL//dvw+HoNLNf6LQJOySH+uFBzTLs5S95RnoGVQjdXc7pPJKN9Aaoz0FKszZcyyO1b++JgZ3lp0syi1fOWfEgsGzHuWkjPXNMyVgwrTu+upQ/DnJFOwNem3is1vjjocSsjZbxpkZDEmfk8yEF2rBRrAGA4oWLQsCIwEsnLSPssOSj4FRDhcO8sOTmimBQkCMOvsFu/2a3W9uynY8imjd18UPqCP4L4YXeim7Kxsd4U88m3H8YdvJG5TDBiL0PTbDyRrPt8vG6RDpb6pjV+/WUGXf6SnnZ7JGEK0dKEJCnQGV/DdAQowT3kdTkyhs7hCSqVexqFzVpF5hv7OP/zXmDtW95sdTyCBh/+1VxNaOwuZTKOyvqnhyTtXFaaT2RJtSKQ4D9l/0GENz1YEDefIAN36zTDvrZTaDv3JlmefrYIJu/Rvb+ZhBcDAAOGcMPmUHkAbNN0qenwq/PuXLJwq2QudA73twUzymGxEEtaHrWPf5
+ CunFwr38
+ 7tCIzeCaV8Kdd+sJIfDyzhjSUrX2rgoo/aWQKr3vfvbwon6OfJwP3vDROtsZKA2BFuH8/kHuTPewaZtsTQVA92HpwUUK6X6JLzE4siyPB49vZ9Fj4iy1yx7bsmuOmafGLMdQY8rbRHP7UkX0hMq3vAFHw1ZF4Mpy7q7qla2S+dyfOTzYNzItRPLLZG/LE6I2rDFMLVdZnnxcOz8SuXrf/KPdGLJSopcCV6bQ4tFfa7GSghSfmdpkt+6zxlw4klpUsfuCTOR5orbUwLX2gV+qpwSEVNhMX60H4cu1UN2NpENRF6NHoT8/XyffFU0Y1TxpG5lSyp4jWZyyHmdcgUzBe1GkmsD74/u0ThlP9FvayUtSv8saQXZGj0VN98Fma8QviGzqS5s6E0xEfC+QuloleE6L3a46zepGHClXPIiunilts0X+NY2oRnzlH+PSbYD9A/5i70fCh+4Ag0Z/R4KphYfJkAqCn85DsNpE+5g73ntm0f0Ld8Cskpk5bxPjzfTO4qfI6eEBhSudoPE0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -121,185 +121,360 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A reservation shouldn't take all of the space when a task waits for it.
-The tasks that sleep for space are woken when there is some and look for
-it without the pipe lock. A splice() that is immediately called again
-has taken its next reservation at that point. If that were all of the
-space every time they would never get any. With the pipe locked for the
-read we got that from the mutex. A task that waited for it ultimately
-got it.
+vmsplice() into a pipe looks up the pages behind the user memory with
+the pipe locked. This faults them in and may take a long time. With a
+mapping of a FUSE file that is as long as the server likes and no other
+task gets to use the pipe until then.
 
-So a task that sleeps for space counts itself in pipe->space_waiters
-until it has the pipe lock again and pipe_reserve() leaves a slot for
-each of them. We leave up to half of the free slots so the splice gets
-its share as well. That's the rule that XFS has for a new caller at its
-log grant heads. It gives the tasks that wait there a chance at the
-space first (cf. xlog_grant_head_check()). The tasks that sleep for
-space are woken when a reservation ends or a reader makes space during
-one like the tasks that were told that there is none.
+Wait for space like before. Pages that are there don't need a page fault
+so we can use get_user_pages_fast_only() for them first. It takes
+neither page faults nor the mmap_lock so the pipe can stay locked. If
+all of the pages of a call are there they go straight into the slots
+behind the head of the pipe which no other task sees before the head is
+stored at the end. The pipe lock is taken once as before and up to
+PIPE_HOLD_BUFS pages are looked up in one lock hold.
 
-tee() and splice() between two pipes look for space in the output with
-only that pipe locked and drop the lock to take both. If they had to
-sleep for that space they still count until they hold both locks.
-splice_lock_pipes() takes both locks for them.
+Otherwise drop the pages that were looked up and reserve the space like
+a splice() into a pipe is going to do. Reserve a slot for each page that
+the call touches and drop the pipe lock. Take references on all of the
+pages without it, take the pipe lock again, give the reservation back
+and link all of the pages in one go. Whatever was looked up fits. One
+call is still one piece in the pipe. Readers are woken once and nothing
+that others write ends up between its segments.
 
-Note that a task that doesn't sleep for space gets no slot. A task that
-is told to retry because of O_NONBLOCK or by poll() is woken when there
-is space and has to be faster than the next reservation. This includes
-all writes through io_uring. A socket does the same for a task that
-writes to it that way. Currently, such a caller ultimately gets the pipe
-because it sleeps on the pipe lock whatever it requested.
+Without the pipe lock we keep the pages in an array until they are
+linked. The one on the stack can hold 16 pages which is what a pipe of
+the default size has space for. A call that reserves more allocates its
+array which is up to 4 KiB as a reservation is up to PIPE_HOLD_BUFS
+slots. It fails with -ENOMEM if it can't and nothing of that call is in
+the pipe then.
 
-We increment the count with the pipe locked before the lock is dropped
-so a task that reserves can't miss it. We decrement it when the lock is
-held again. A task that was woken still counts until then. This causes a
-wakeup that we didn't need and a reservation is a slot smaller than it
-had to be.
+As before only the wait for space at the start blocks. A full pipe and a
+pipe without readers are dealt with before the memory is looked at and
+a bad address behind a good page returns what is good.
+
+We take the pipe lock again no matter what happened as the reservation
+has to be given back. The last reader may have gone away in the
+meantime. We link the pages anyway. Like a write that fits into the pipe
+the call doesn't end early.
+
+A reader may make more space while the pages are looked up. The call
+still returns what there was space for when it started. If we went back
+for the rest the call would be two pieces in the pipe. But the caller
+may assume that the pipe is full when it gets a short count and wait for
+space and a read only wakes the writers when it takes something out of a
+full pipe.
+
+So a call that used up the space that it could take and has more to
+give sets PIPE_NOSPACE as if it had been told that there is no space. It
+also wakes the writers when it is done if the pipe has space then.
+
+Note that this is a user-visible change:
+
+- While vmsplice() looks up its pages others see the space that it
+  reserved as taken. They wait for space or get -EAGAIN. Currently, they
+  sleep on the pipe lock for that time.
+
+- Like any reservation a vmsplice() leaves a slot for each task that
+  sleeps for space. With such writers it can return less than there is
+  space for. A writer that got the pipe lock between two calls had the
+  same effect.
+
+- A call fills up to PIPE_HOLD_BUFS slots. It can return less than there
+  is space for in a bigger pipe.
+
+- If a page isn't there the pipe lock is taken twice and the pages
+  before it are looked up twice.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/pipe.c                 | 25 ++++++++++++++++++++++---
- fs/splice.c               | 11 ++++++++++-
- include/linux/pipe_fs_i.h |  2 ++
- 3 files changed, 34 insertions(+), 4 deletions(-)
+ fs/pipe.c   |   2 +-
+ fs/pipe.h   |   1 +
+ fs/splice.c | 211 ++++++++++++++++++++++++++++++++++++++++++++++++++----------
+ 3 files changed, 179 insertions(+), 35 deletions(-)
 
 diff --git a/fs/pipe.c b/fs/pipe.c
-index cc459c682aa6..8f2702de11c0 100644
+index 3dc08ab89a16..5c17d8c96a00 100644
 --- a/fs/pipe.c
 +++ b/fs/pipe.c
-@@ -336,10 +336,25 @@ static unsigned int __pipe_reserve(struct pipe_inode_info *pipe, unsigned int nr
- 	return nr;
- }
- 
-+/*
-+ * Returns how many of the free slots of @pipe, which is locked, a fill may
-+ * take. We leave a slot for each task that sleeps for space, up to half of
-+ * them.
-+ */
-+static unsigned int pipe_fill_slots(const struct pipe_inode_info *pipe)
-+{
-+	unsigned int free = pipe_free_slots(pipe);
-+	unsigned int sleepers = pipe->space_waiters;
-+
-+	if (unlikely(sleepers))
-+		free -= min(sleepers, free / 2);
-+	return free;
-+}
-+
- /* Reserve up to @nr free slots of @pipe, which is locked. */
- unsigned int pipe_reserve(struct pipe_inode_info *pipe, unsigned int nr)
+@@ -347,7 +347,7 @@ static unsigned int __pipe_reserve(struct pipe_inode_info *pipe, unsigned int nr
+  * take. We leave a slot for each task that sleeps for space, up to half of
+  * them.
+  */
+-static unsigned int pipe_fill_slots(const struct pipe_inode_info *pipe)
++unsigned int pipe_fill_slots(const struct pipe_inode_info *pipe)
  {
--	return __pipe_reserve(pipe, min(nr, pipe_free_slots(pipe)));
-+	return __pipe_reserve(pipe, min(nr, pipe_fill_slots(pipe)));
- }
- 
- /* Give back the @nr slots that pipe_reserve() returned. */
-@@ -392,7 +407,7 @@ void pipe_end_reserve(struct pipe_inode_info *pipe)
- 	if (pipe_is_full(pipe))
- 		return;
- 	marks = pipe_clear_nospace(pipe);
--	if (marks & BIT(PIPE_NOSPACE))
-+	if ((marks & BIT(PIPE_NOSPACE)) || pipe->space_waiters)
- 		pipe->wake_pending |= PIPE_WAKE_SPACE;
- 	if (marks & BIT(PIPE_ASYNC_NOSPACE))
- 		pipe->wake_pending |= PIPE_WAKE_SPACE_SIGIO;
-@@ -407,7 +422,7 @@ static bool pipe_read_made_space(struct pipe_inode_info *pipe)
- {
- 	if (likely(!pipe->reserved))
- 		return true;
--	return pipe_clear_nospace(pipe);
-+	return pipe_clear_nospace(pipe) || pipe->space_waiters;
- }
- 
- static inline unsigned int pipe_update_tail(struct pipe_inode_info *pipe,
-@@ -752,6 +767,7 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
- 		 * after waiting we need to re-check whether the pipe
- 		 * become empty while we dropped the lock.
- 		 */
-+		pipe->space_waiters++;
- 		__pipe_unlock(pipe);
- 		if (was_empty)
- 			wake_up_interruptible_sync_poll(&pipe->rd_wait, EPOLLIN | EPOLLRDNORM);
-@@ -759,6 +775,7 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
- 		wait_event_interruptible_exclusive(pipe->wr_wait, pipe_writable(pipe));
- 		/* The read that made space has trimmed the pool. */
- 		anon_pipe_prefill_and_lock(pipe, iov_iter_count(from));
-+		pipe->space_waiters--;
- 		was_empty = pipe_is_empty(pipe);
- 		wake_next_writer = true;
- 		if (anon_pipe_no_readers(pipe, iocb)) {
-@@ -1321,9 +1338,11 @@ void pipe_wait_readable(struct pipe_inode_info *pipe)
- 
- void pipe_wait_writable(struct pipe_inode_info *pipe)
- {
-+	pipe->space_waiters++;
- 	pipe_unlock(pipe);
- 	wait_event_interruptible(pipe->wr_wait, pipe_writable(pipe));
- 	pipe_lock(pipe);
-+	pipe->space_waiters--;
- }
- 
- /*
+ 	unsigned int free = pipe_free_slots(pipe);
+ 	unsigned int sleepers = pipe->space_waiters;
+diff --git a/fs/pipe.h b/fs/pipe.h
+index 16c2815fc814..f82fa9e8737d 100644
+--- a/fs/pipe.h
++++ b/fs/pipe.h
+@@ -17,6 +17,7 @@ static inline bool pipe_is_private(const struct pipe_inode_info *pipe)
+ struct pipe_inode_info *alloc_private_pipe_info(void);
+ void pipe_double_lock(struct pipe_inode_info *, struct pipe_inode_info *);
+ void pipe_double_unlock(struct pipe_inode_info *, struct pipe_inode_info *);
++unsigned int pipe_fill_slots(const struct pipe_inode_info *pipe);
+ unsigned int pipe_reserve(struct pipe_inode_info *pipe, unsigned int nr);
+ void pipe_unreserve(struct pipe_inode_info *pipe, unsigned int nr);
+ void pipe_end_reserve(struct pipe_inode_info *pipe);
 diff --git a/fs/splice.c b/fs/splice.c
-index 0de4f51e7f0c..bcb35643fcc8 100644
+index bcb35643fcc8..e8889b998ea7 100644
 --- a/fs/splice.c
 +++ b/fs/splice.c
-@@ -1613,11 +1613,14 @@ static int ipipe_prep(struct pipe_inode_info *pipe, unsigned int flags)
- 
- /*
-  * Wait for data in @ipipe and for space in @opipe if we can and lock both
-- * pipes. Returns 0 with both pipes locked or an appropriate error with neither.
-+ * pipes. If we found space with the lock of @opipe held we count as sleeping
-+ * for it until both pipes are locked. Returns 0 with both pipes locked or an
-+ * appropriate error with neither.
-  */
- static int splice_lock_pipes(struct pipe_inode_info *ipipe,
- 			     struct pipe_inode_info *opipe, unsigned int flags)
- {
-+	bool counted = false;
- 	int ret;
- 
- 	/*
-@@ -1633,6 +1636,10 @@ static int splice_lock_pipes(struct pipe_inode_info *ipipe,
- 	if (pipe_is_full_lockless(opipe)) {
- 		pipe_lock(opipe);
- 		ret = wait_for_space(opipe, flags);
-+		if (!ret) {
-+			opipe->space_waiters++;
-+			counted = true;
-+		}
- 		pipe_unlock(opipe);
- 		if (ret)
- 			return ret;
-@@ -1644,6 +1651,8 @@ static int splice_lock_pipes(struct pipe_inode_info *ipipe,
- 	 * could deadlock (one doing tee from A -> B, the other from B -> A).
- 	 */
- 	pipe_double_lock(ipipe, opipe);
-+	if (counted)
-+		opipe->space_waiters--;
- 	return 0;
+@@ -1394,49 +1394,140 @@ static ssize_t __do_splice(struct file *in, loff_t __user *off_in,
+ 	return ret;
  }
  
-diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
-index 8dd3ccca0c81..cdea5cfb0d4d 100644
---- a/include/linux/pipe_fs_i.h
-+++ b/include/linux/pipe_fs_i.h
-@@ -107,6 +107,7 @@ enum pipe_flags {
-  *	@writers: number of current writers of this pipe
-  *	@files: number of struct file referring this pipe (protected by ->i_lock)
-  *	@reserved: number of free slots that are reserved
-+ *	@space_waiters: number of tasks that sleep for space
-  *	@wake_pending: wakeups to perform when the pipe is unlocked
-  *	@r_counter: reader counter
-  *	@w_counter: writer counter
-@@ -130,6 +131,7 @@ struct pipe_inode_info {
- 	unsigned int writers;
- 	unsigned int files;
- 	unsigned int reserved;
-+	unsigned int space_waiters;
- 	unsigned int r_counter;
- 	unsigned int w_counter;
- 	unsigned long flags;
+-static ssize_t iter_to_pipe(struct iov_iter *from,
+-			    struct pipe_inode_info *pipe)
++/*
++ * iov_iter_get_pages2() for the pages that are there. It takes no page fault
++ * and no mmap_lock so the pipe may stay locked. It stops at the first page that
++ * isn't there.
++ */
++static ssize_t vmsplice_get_pages_fast(struct iov_iter *from,
++				       struct page **pages,
++				       unsigned int maxpages, size_t *start)
+ {
+-	struct pipe_buffer buf = {
+-		.ops = &user_page_pipe_buf_ops,
+-	};
+-	size_t total = 0;
+-	ssize_t ret = 0;
++	size_t len = min(iter_iov_len(from), iov_iter_count(from));
++	unsigned long addr = (unsigned long)iter_iov_addr(from);
++	int got;
+ 
+-	while (iov_iter_count(from)) {
++	if (!len)
++		return 0;
++	*start = offset_in_page(addr);
++	maxpages = min_t(size_t, maxpages, DIV_ROUND_UP(len + *start, PAGE_SIZE));
++	got = get_user_pages_fast_only(addr - *start, maxpages, 0, pages);
++	if (got <= 0)
++		return 0;
++	len = min_t(size_t, len, got * PAGE_SIZE - *start);
++	iov_iter_advance(from, len);
++	return len;
++}
++
++/*
++ * Add the pages behind @from to @pipe, which is locked and has space for @max
++ * of them. No one sees the buffers before the head is stored at the end.
++ * Returns how many there were and their bytes in @total, or 0 if one of the
++ * pages isn't there. Nothing went in then.
++ */
++static unsigned int vmsplice_link_fast(struct pipe_inode_info *pipe,
++				       struct iov_iter *from, unsigned int max,
++				       size_t *total)
++{
++	unsigned int head = pipe->head, n = 0;
++	size_t bytes = 0;
++
++	while (n < max && iov_iter_count(from)) {
+ 		struct page *pages[16];
++		unsigned int maxpages;
+ 		ssize_t left;
+ 		size_t start;
+-		int i, n;
++		int i;
+ 
+-		left = iov_iter_get_pages2(from, pages, ~0UL, 16, &start);
+-		if (left <= 0) {
+-			ret = left;
+-			break;
++		maxpages = min_t(unsigned int, max - n, ARRAY_SIZE(pages));
++		left = vmsplice_get_pages_fast(from, pages, maxpages, &start);
++		if (left <= 0)
++			goto fault;
++		bytes += left;
++		for (i = 0; left; i++) {
++			size_t size = umin(left, PAGE_SIZE - start);
++
++			*pipe_buf(pipe, head + n++) = (struct pipe_buffer) {
++				.page	= pages[i],
++				.offset	= start,
++				.len	= size,
++				.ops	= &user_page_pipe_buf_ops,
++			};
++			left -= size;
++			start = 0;
+ 		}
++	}
++	pipe->head = head + n;
++	*total = bytes;
++	return n;
+ 
+-		n = DIV_ROUND_UP(left + start, PAGE_SIZE);
+-		for (i = 0; i < n; i++) {
+-			int size = umin(left, PAGE_SIZE - start);
++fault:
++	while (n)
++		pipe_buf_release(pipe, pipe_buf(pipe, head + --n));
++	iov_iter_revert(from, bytes);
++	return 0;
++}
+ 
+-			buf.page = pages[i];
+-			buf.offset = start;
+-			buf.len = size;
+-			ret = add_to_pipe(pipe, &buf);
+-			if (unlikely(ret < 0)) {
+-				iov_iter_revert(from, left);
+-				// this one got dropped by add_to_pipe()
+-				while (++i < n)
+-					put_page(pages[i]);
+-				goto out;
+-			}
+-			total += ret;
++/*
++ * Take references on up to @max pages behind @from and note in @bvec what of
++ * each goes into a pipe. Returns the error that stopped it early, if any.
++ */
++static ssize_t vmsplice_get_pages(struct iov_iter *from, struct bio_vec *bvec,
++				  unsigned int max, unsigned int *nr)
++{
++	unsigned int n = 0;
++	ssize_t left = 0;
++
++	while (n < max && iov_iter_count(from)) {
++		struct page *pages[16];
++		unsigned int maxpages;
++		size_t start;
++		int i, npages;
++
++		maxpages = min_t(unsigned int, max - n, ARRAY_SIZE(pages));
++		left = iov_iter_get_pages2(from, pages, ~0UL, maxpages, &start);
++		if (left <= 0)
++			break;
++
++		npages = DIV_ROUND_UP(left + start, PAGE_SIZE);
++		for (i = 0; i < npages; i++) {
++			size_t size = umin(left, PAGE_SIZE - start);
++
++			bvec_set_page(&bvec[n++], pages[i], size, start);
+ 			left -= size;
+ 			start = 0;
+ 		}
+ 	}
+-out:
+-	return total ? total : ret;
++	*nr = n;
++	return left;
++}
++
++/*
++ * Link the @nr pages in @bvec into @pipe, which is locked and has space for
++ * them. They all show up at once.
++ */
++static size_t vmsplice_link_pages(struct pipe_inode_info *pipe,
++				  const struct bio_vec *bvec, unsigned int nr)
++{
++	unsigned int head = pipe->head;
++	size_t total = 0;
++	unsigned int n;
++
++	for (n = 0; n < nr; n++) {
++		if (WARN_ON_ONCE(pipe_full(head, pipe->tail, pipe->max_usage))) {
++			put_page(bvec[n].bv_page);
++			continue;
++		}
++		*pipe_buf(pipe, head++) = (struct pipe_buffer) {
++			.page	= bvec[n].bv_page,
++			.offset	= bvec[n].bv_offset,
++			.len	= bvec[n].bv_len,
++			.ops	= &user_page_pipe_buf_ops,
++		};
++		total += bvec[n].bv_len;
++	}
++	pipe->head = head;
++	return total;
+ }
+ 
+ static int pipe_to_user(struct pipe_inode_info *pipe, struct pipe_buffer *buf,
+@@ -1482,12 +1573,22 @@ static ssize_t vmsplice_to_user(struct file *file, struct iov_iter *iter,
+  * vmsplice splices a user address range into a pipe. It can be thought of
+  * as splice-from-memory, where the regular splice is splice-from-file (or
+  * to file). In both cases the output is a pipe, naturally.
++ *
++ * Pages that are there go in with the pipe locked. If one isn't there we may
++ * need a page fault to get at it and we don't take page faults with the pipe
++ * locked. So we reserve slots for all of them in that case and one call stays
++ * one piece in the pipe.
+  */
+ static ssize_t vmsplice_to_pipe(struct file *file, struct iov_iter *iter,
+ 				unsigned int flags)
+ {
++	/* For a pipe of the usual size. vmsplice_get_pages() fills it in. */
++	struct bio_vec stack[PIPE_DEF_BUFFERS] __uninitialized;
++	struct bio_vec *bvec = stack;
+ 	struct pipe_inode_info *pipe;
+-	ssize_t ret = 0;
++	unsigned int want, reserved = 0, nr;
++	size_t total = 0;
++	ssize_t ret;
+ 
+ 	pipe = get_pipe_info(file, true);
+ 	if (!pipe)
+@@ -1497,12 +1598,54 @@ static ssize_t vmsplice_to_pipe(struct file *file, struct iov_iter *iter,
+ 
+ 	pipe_lock(pipe);
+ 	ret = wait_for_space(pipe, flags);
+-	if (!ret)
+-		ret = iter_to_pipe(iter, pipe);
++	if (ret) {
++		pipe_unlock(pipe);
++		return ret;
++	}
++	want = min_t(unsigned int, iov_iter_npages(iter, PIPE_HOLD_BUFS),
++		     pipe_fill_slots(pipe));
++	nr = vmsplice_link_fast(pipe, iter, want, &total);
++	if (!nr) {
++		/*
++		 * There are still @want slots as nothing changed under the
++		 * lock.
++		 */
++		reserved = pipe_reserve(pipe, want);
++		pipe_unlock(pipe);
++
++		/*
++		 * A reservation is up to PIPE_HOLD_BUFS slots so this is up to
++		 * 4k.
++		 */
++		if (reserved > ARRAY_SIZE(stack))
++			bvec = kmalloc_objs(*bvec, reserved);
++		if (bvec)
++			ret = vmsplice_get_pages(iter, bvec, reserved, &nr);
++		else
++			ret = -ENOMEM;
++
++		/* The reservation goes back no matter what happened. */
++		pipe_lock(pipe);
++		pipe_unreserve(pipe, reserved);
++		total = vmsplice_link_pages(pipe, bvec, nr);
++	}
++	/*
++	 * It came up short because the space ran out, even if a slot was left
++	 * for other tasks.
++	 */
++	if (nr == want && iov_iter_count(iter))
++		pipe_set_nospace(pipe);
++	/* No task was kept out by a call that fit without a reservation. */
++	if (reserved || iov_iter_count(iter))
++		pipe_end_reserve(pipe);
+ 	pipe_unlock(pipe);
+-	if (ret > 0) {
++
++	if (bvec != stack)
++		kfree(bvec);
++	if (total) {
+ 		wakeup_pipe_readers(pipe);
+ 		fsnotify_modify(file);
++		return total;
+ 	}
+ 	return ret;
+ }
 
 -- 
 2.53.0
