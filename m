@@ -1,107 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6DAA1606A32D
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:56:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94597606A33B
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:57:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HyWLX1IQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDtxgbFd
 Received: by kanga.kvack.org (Postfix)
-	id 9684E6B061D; Fri, 18 Dec 2026 14:56:20 -0500 (EST)
+	id 5E8476B06AD; Fri, 18 Dec 2026 14:57:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9196D6B061F; Fri, 18 Dec 2026 14:56:20 -0500 (EST)
+	id 5C0686B06AE; Fri, 18 Dec 2026 14:57:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 808A96B062A; Fri, 18 Dec 2026 14:56:20 -0500 (EST)
+	id 4FF726B06AF; Fri, 18 Dec 2026 14:57:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 5CA966B061D
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:56:20 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id CB3EC4093E
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:56:17 +0000 (UTC)
-X-FDA: 85558160394.12.57491C5
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 3985C1C000A
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:56:16 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HyWLX1IQ;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 2E07A6B06AD
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:57:13 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 9E6F3160917
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:57:12 +0000 (UTC)
+X-FDA: 85558162704.23.2758F32
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf31.hostedemail.com (Postfix) with ESMTP id CF85520013
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:57:10 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gDtxgbFd;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of kees@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kees@kernel.org
+	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797623776;
-	b=pRHjueKh3sEYYV+jT5dSalk5XykH/9UnM//brLTuxDMnGJx7wdVVMOLMJ6NGXu8p1DSVwf
-	okEwbeMJByfTHCKNosu/uw31y4wIqnZlvykXZfSuE6mnAAXkdlo5Rb2mGwbWwr66e9FBAR
-	AuJzpKyN6BOxzktW/0f3QKpJpKQzkEo=
+	t=1797623831;
+	b=0yxUmd5A74Y8hNKZex7K/dlElC+0Uny4TmlRQr9eqm3zrN1hiEjcQylHuwB75V2Z5m2fRM
+	TTKH5Z2G134OPxDZxxMlw5i/a1RFblVfm7ZuaPjlxGfxDAmb+bh4l9IWnZ283s/VEEz4lh
+	o6DlDSw5GiyCJ/fN7sR+uMCK8gB8hik=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797623776;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797623831;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=pRr+IjxeEpID3dIdjnFZK+aeyNjljCmoQ6QQwNlmL3c=;
-	b=tB0fXlqR/Nw2Ye71FjsGcBCrfWWHFaa3XtyPxhN0JHgBq7Mf2uVpcQELNY8DH0TyaqMP6k
-	k2ncDqBQR50FQkMGl1eRcLFlAjK3rrGUeQ/piVle+nr0x8tiFyalhYSwm+suJbAvl49CRS
-	zgQ+Svyp90kpnweSYTOFOf+WSetiwvg=
+	bh=mRQB8TJvylvK+aFZ7nQE9UzX/ss5g/neC3qQj4A26KU=;
+	b=FYGt/CPa7HcEqzTXtydhhmSWiZERvzU7zHjokzdXPgtw4IS+ntjxnrYNrS/7iByYXxkdOM
+	Ps9bv7tvWS/MPasFmEyCoDwE6EpxLBB1KdJ1CxDgNQo1J2K8Lwem08U0vcR3QpMMu0vTWx
+	tmdUxQeAIlIc7iMNg3p/c7Q3sGgrxNw=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HyWLX1IQ;
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gDtxgbFd;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of kees@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kees@kernel.org
+	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B809360F94;
-	Fri, 18 Dec 2026 19:56:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C3E01F000DB;
-	Fri, 18 Dec 2026 19:56:15 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 04A5040B40;
+	Fri, 18 Dec 2026 19:57:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CE381F008B4;
+	Fri, 18 Dec 2026 19:57:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797623775;
-	bh=pRr+IjxeEpID3dIdjnFZK+aeyNjljCmoQ6QQwNlmL3c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HyWLX1IQ6g303I1HnR3B1Z/kt0sbm4Rfcq7uCzT+jOxYgGlWAGwX/gminwfj0r5Sd
-	 GnMk8O3JtKZMqUQNPIr5Pn0tQkPmB6SjFC0Js1itFl90yATczXQb4b8ug3Pmel76/D
-	 /ykL6Qxp6OMfm0+s7mhOPOaYZYN3l03bP8R8L4OZEDZPDwefNuNEO7kvnKWWdun7wk
-	 QK++3tQho4xwMk1CKGmxZ6IgISboT0YLekgPeWEMQ675wuXNKsQVgpcOmuRmVnEG9A
-	 jDkVoFK3sEdSNgWI0RYBmVjO/SgXLjeVE+2xW3Gwp5P50gg0n/HxBNaa7wpFyNiR82
-	 W+k9K0Nd/ZWjA==
-Date: Fri, 18 Dec 2026 11:56:15 -0800
-From: Kees Cook <kees@kernel.org>
-To: Karl Mehltretter <kmehltretter@gmail.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
-	David Rientjes <rientjes@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	"Gustavo A . R . Silva" <gustavoars@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	linux-hardening@vger.kernel.org, linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: Re: [PATCH v3 0/5] slab: ZERO_SIZE_PTR alignment and ERR_PTR
- hardening
-Message-ID: <1797489676.123c392a062150c9@kernel.org>
-References: <20260903203720.63689-1-kmehltretter@gmail.com>
+	s=k20260515; t=1797623829;
+	bh=mRQB8TJvylvK+aFZ7nQE9UzX/ss5g/neC3qQj4A26KU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gDtxgbFdBxPqE8UfZtth6f1OJX+/UdfaB7IteVZCzCA6zIZX6Ee9MFBgaYlrTCts1
+	 qSJQG2vHaW4kBkS9x/Pq4RHRr1Mb0CemKaCsRwWfqJjaDMeBeOIYTxKL4pz6baJQo4
+	 eN1MddvFtYHAuz/Co7CGIf2I2lroQZXLtBlIr6luppF39FEEDvEzb3Za03Mdspk/b6
+	 COXLZlAA1cE7I+d9u+uDjyO2D544Cr8KpE8EKTy3U5lrXlXM6y0xBzr+5+nEB/rNQy
+	 rCcB3lGDfJxsMsJo3usL7xcz0eb+QmWXh6dyUyW7uj17QPEh/9B/BYneO1LoLc6tKx
+	 3XEdyQILCI+HA==
+Message-ID: <sashiko-outbox-278597@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC 45/83] pipe: don't take page faults with the pipe
+ locked when reading
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christian Brauner" <brauner@kernel.org>
+Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
+ Mason" <mason@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, "David
+ Hildenbrand" <david@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>, virtualization@lists.linux.dev, bpf@vger.kernel.org, linux-mm@kvack.org, "Jens
+ Axboe" <axboe@kernel.dk>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-45-363587629cf2@kernel.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-45-363587629cf2@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20260903203720.63689-1-kmehltretter@gmail.com>
-X-Rspamd-Server: rspam04
+Date: Fri, 18 Dec 2026 19:57:08 +0000
+X-Rspamd-Queue-Id: CF85520013
+X-Stat-Signature: pt6xoac7o1o6gmr335kei5iuimqhm8pb
 X-Rspam-User:
-X-Rspamd-Queue-Id: 3985C1C000A
-X-Stat-Signature: cy8cqh3xzehhx6tpm79331shegjgochn
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797623776-700574
-X-HE-Meta: U2FsdGVkX18qN8qNDdHZqbBUIXzm2BgcyQvhLaS5HGV8Y1cypANRlAqVQDZeyJAKZuTOI8Tc/cbV44KUa1hZCCWEMLU7Cyf89W9d+5HCLfrNrg96lFYNBq7ATP/AhH81+27MGjjgCF5CDcIc5r/3c63aFCuV+f9nhQcA9mc8XODr1dKFyhkRoc8rPmlGd+MfZnwarsV1ORfOk9HzxHoWC8xWh8N3QRb5yq9rxGz5ctee+6l0qywxRDkXi6wy78PjmUv2P/AlFwipRgFjFpk/aC4ZR3ccbjwyCifM5dvPutC9YTN52gEEW0Np6mWBqlES3LUYf8yBROyptdQQkXwCIjpP5pRPHYAwoAcdb+gmwArxiyOECANjhkAazIXTOo6hkfZHzgdAEeShybE2p98lAA4PeBxdyDimEN/RiSWTB1naNkgeaDXyhJo29poNYSiwCxunG9Marj0/5nKgziziDhCE5IRg6p7CSbQdCzFpwa9EtYyT69Ov/cRj7alepMfw8RBvcnWJKibVupc90bFO+2v2hnOZYZ93+F/2WRB3Zt5HOmfXdmNQ9RiT8313bG/wS70e7N+33Dln7h2zfq+UxDXjDH3QWliWBZvxsc0WTnIdKEfI+o1Z+w5bzNpywoo8xqoBHL6D2GBT12zeqGX8pDHmiwn4RPcn+3RDt595UMrI9vCuUtL7VfGGmEjoeyqJS9Y6zhAXaVAXDoR8NNLn9FwdUTd54KE8L4YytbX3VL0rfSS3zTweOyR/9zC60kBpRf5bOiZcQKBWGrZ8b6Db8m78ZNF38CCD1JghjdC6TJrQF//aaFzJ9AaA84WkidOmwSbHiJSOP7E2DrFpcxcAwYJToQIf423itGZqpnPFBy2gnW6+CIwTc7gffvVuThbTmTqRXf8G6nJNMwMPUX4Ta/rl2UY9jM+EK/HHux4fByr1CVVWVXqRJXdbQXKw0Ot/FUkj91XpAb3fDBdZYVj
- K2jlr8QK
- Par0nKKpKZxGVPc5/luyB+o0P5IJymOaBGfMo1uriP+b5UujS+Zd1a+XAJ0NV560WGEYXn0sJ+DbDTkrYhWpxUdE6cSpJReqYMSeukg7oZ23W2sIoLaV5qjpAu0+inlasD3FN8dC2Iyu9kNMRNWgATp7OF4AbLgyjsvvFLnoAA6qcCj8lo+TIIibO4kcKAV9qhHgfxsZXYqIEBL24fiENfoYfJX3BDowQS+ueumIG+jLTDYlbezfGSj0oxKmd1bmyJexJER6CD+7CQNZEPBNleQAYxtLLDUCN/rhLv/exJ5/AmIyLaBpr22KvZC/j76jxpkLUrzq5m9snrWF+l2ndhiiXS7VkafBJWexJa3ExMbHR5QHehTYJoontVXbpcsm69uV8qn+gwwrdgOe638CYzv3I3P1mAz+SydW4drKrI48lgpkl0vjUwaLSOEtRhin9uem+e7bJNiVjSthM2bH9riUxqECm0V8/0X6zxMxRDSptuLu7v5GXBIzRp0TZwIjPoMwXBAcSiceeRLAhJbDWa2TLZg==
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797623830-662452
+X-HE-Meta: U2FsdGVkX19TTvDTmkkn0ytUTLaoKvvtWMm+p0OVn5Hq8Omxp0lZ1e0mKhWKJzcUh3jjyNkwL5TXiPgPwKhkYrL4V7vXMmoDHkuSV9ygj/2mjv7NqNsZOmKxlIFnYFgJIGIsv7vVShXSrWKcF1NMN3Z5YP68iDF5vzIFVPx+hZwGt3Yc/E8nAzGI/2ipm6v6XtjxwvX8Qhwpzm+LNJcsLkf8kh4/D+qcVjaudE+0sW665/4QsPWIPwk1mEHEFphiRPA+2IU2gvttWBTKNs0iwvSMuyBy8EEeD1IXQy8zTtVPeuGwgR97xi8r5+aaTXWizp+P/5LJLE0RxMq8BKcerB2ouJYIr0illHqbSWnqWVtpQSI2wmLf9SmBWFLxB3BvQTHJp09yipftEfJRvZYENj/4lq4rsvOQ7gLPxTFzgjC2Z5i2Np3XbDnfKjqLPdO+lXLR/5w5S5us+OEAapa5Zup8xEalqiCvCafQEbO3j+KalV6FTd+/7RxqcO8wKKftRKNvzxypLN6w/j2JKd62UhlX/jybrrS8azhVSbFekyTfsRflnyl13FcWQfvg/RJdRutUqGfFFdxjaLhzQRNa5NvVsjOyhiXnT0z34Lv7sz6l9Br9RdUGvoa7SoQqs+DiGOAE+pzoAkFSCeGukqznHC8iIK/fxdIUEaH8JGpshPHKSyuAVNSDfVkSQUh/4SQVERJhBu7+TuJIg7L+VcmJrYYygOOwKt68xSgSJygoLvGhxmOrhnr895NtiqeY3iG79xNGXB797RyhgU2QrDUjJ3/avnxGYHj5+KjnnjuGnXzqxMYKk9nRURWJMaMDG8SGH7/rDavBWDoSoe7FzqRZ00W6vWS7OediESaaV+/mQV+6iWouVXeHPtaOfBkjYMeExpEovgEAjf8UTA+zpkb9XWIsBbDjJKxI5SMRXO+y1OJkiGutpQdliQzBRGUtVq59qFRRkJfu31PalL1uPbM
+ ZPlmB1nK
+ OoTcKjP+tzlxNzUxT9t4vzJNpBbXLVLlYJT7iWmflttxIt0ZBWk0g0UZqDL8DKVhgoj3Nbloh0pbOl3X3C5hMpEbl+eTADf2fxwuBMy2TzQHPfD72CEX9GwqgvU63NU94FBS7v9O82leVKE3AhMB/MbHf1iKT7fc44gO5YyfEKfBK+2UYp6VDqcviwO/pihMWjU38ggIIzGW0fbgWNFC/kt0ME68Tl1EdzhZ7uWhexwCUkN07hLF78RbpD+GcNCKPXCCnI1YtLmIb0FtmvvFTrr3V8h0CCmhv0RF9UZwEJBdAuxAgZSHb+bPqZJVdwnQOSUOFlxBDGswk1hRriSkjxTl8/KzVhNA/2rM92ENmm2dN9AtK3kr3P9aIJGwxcbyuHXbrycKV9KE8DkwEHx0TdzNCX0A8HSEX//b01WBSi02uuOqFFIXPJIUBAqlxrzcwZv1rtHdGMp5Y49wXyNMR6nKz/m5xurG0qxss/OPZi6vo0cngVPdAzn8cyodTnTqwGYzNMdhlGVpWka9XNcl1BIMyI9pYE4ubJaTd9G0UH/oEUEq6VOMulhsy8jn7+fhfIp4ZtqhvUQSHoNQ/Cmpwn1KGqmy2CUYmRE6mKO3WwPUetljQwIVoLqWg2Ylr5exBfNAI8sfE0F3KsfcbY16Xi52c5k0CNgJ+tYMhSz6e1f48TmAtiDXUGux6HwhYI3DfexJ76B7MNPKK/cvQux3uw3IuEpjh1AqYsbprX8icW9U5ezAohX8zviwnv1BwkHWt8bXyesJsSYA9TzbsqEyBwVR3qQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,30 +103,143 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Sep 03, 2026 at 10:37:15PM +0200, Karl Mehltretter wrote:
-> Patch 2 limits ZERO_OR_NULL_PTR() to NULL and ZERO_SIZE_PTR. Patch 3
-> handles ERR_PTR explicitly in kfree() and hardened usercopy, without
-> giving ERR_PTR special meaning to other users such as krealloc().
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] pipe: anon_pipe_read_unlocked() loops on post-fault merged
+  writes
+- [Medium] pipe: watch_queue read thrashes pipe lock and wr_wait after
+  first fault
+--
 
-Sorry for the slow reply, and thanks for doing this! Keeping ERR_PTR out
-of ZERO_OR_NULL_PTR() makes sense to me, and the usercopy and LKDTM parts
-look good.
+commit 67ef19f4c77b372aa8ebeee9376c3d649e72da8a
+Author: Christian Brauner <brauner@kernel.org>
 
-I'd lean towards Vlastimil's suggestion to use WARN_ON_ONCE(), though,
-just to avoid potential log spam. As far as fault vs warn, I think it's
-better to warn to make the system survive on what would have otherwise
-wrecked it. And as mentioned, the truly paranoid setups will have
-panic_on_warn already, so no problem with "survive" being bad for them,
-since they won't. ;)
+pipe: don't take page faults with the pipe locked when reading
 
-Also, answering Harry's concerns, I'm fine with these changes all going
-via slub (or hardening), too. (It's easier than coordinating 2, or 3,
-dependent sets of patches.)
+This commit changes anon_pipe_read() to copy with page faults disabled while
+holding the pipe lock, and fall back to claiming tail buffers, dropping the
+lock, and copying in batches when a page fault is needed.
 
-Thanks!
+> diff --git a/fs/pipe.c b/fs/pipe.c
+> index ebbcd47f7ac5c..171f222011272 100644
+> --- a/fs/pipe.c
+> +++ b/fs/pipe.c
 
--Kees
+[ ... ]
 
--- 
-Kees Cook
+> @@ -789,14 +876,52 @@ anon_pipe_consume(struct pipe_read_state *rd, struc=
+t pipe_buffer *buf,
+>  	return tail;
+>  }
+> =20
+> +/* Copy a batch to memory that needs page faults, without the pipe lock.=
+ */
+> +static noinline int anon_pipe_read_unlocked(struct pipe_read_state *rd)
+> +{
+> +	struct pipe_buffer bufs[PIPE_DEF_BUFFERS] __uninitialized;
+> +	struct pipe_inode_info *pipe =3D rd->pipe;
+> +	unsigned int head, tail, copied, nr, i;
+> +
+> +	pipe_read_set_end(rd);
+> +	head =3D pipe_end(pipe, rd->end);
+> +	if (pipe_empty(head, pipe->tail)) {
+> +		/* It has all that the pipe held. */
+> +		rd->total_len =3D 0;
+> +		return 0;
+> +	}
+> +	nr =3D pipe_claim_tail(pipe, rd->total_len, head, bufs);
+> +	pipe_read_unlock(rd);
+> +	copied =3D pipe_copy_claimed(bufs, nr, rd->to);
+> +	__pipe_lock(pipe);
+> +
+> +	/* Writers may have added to what may be a new ring. */
+> +	head =3D smp_load_acquire(&pipe->head);
+> +	tail =3D pipe->tail;
+> +	for (i =3D 0; i < copied; i++) {
+> +		unsigned int old_tail =3D tail;
+> +
+> +		tail =3D anon_pipe_consume(rd, pipe_buf(pipe, tail), head, tail,
+> +					 bufs[i].len);
+> +		/* Only the last buffer of a batch can have data left. */
+> +		if (tail =3D=3D old_tail && WARN_ON_ONCE(i + 1 < copied))
+> +			break;
+> +	}
+> +	pipe_unclaim(pipe);
+> +	return copied < nr ? -EFAULT : 0;
+> +}
+
+[Severity: Medium]
+Can anon_pipe_read_unlocked() keep looping and consume bytes written after
+the fault when a concurrent writer merges into the last buffer?
+
+While the pipe lock is dropped, anon_pipe_write() can merge new bytes into
+pipe_buf(pipe, head - 1) when PIPE_BUF_FLAG_CAN_MERGE is set, growing
+buf->len without advancing pipe->head.  Consuming only bufs[i].len then
+leaves buf->len non-zero, so pipe->tail stays behind rd->end.
+
+Because rd->total_len is not cleared when tail =3D=3D old_tail on the last
+buffer, anon_pipe_read() loops back into anon_pipe_read_unlocked() and
+reads the post-fault merged bytes instead of leaving them in the pipe.
+Clearing rd->total_len in that case would stop at the pre-fault snapshot.
+
+[ ... ]
+
+> @@ -886,11 +1025,32 @@ anon_pipe_read(struct kiocb *iocb, struct iov_iter=
+ *to)
+>  				break;
+>  			}
+> =20
+> -			written =3D copy_page_to_iter(buf->page, buf->offset, chars, to);
+> +			/*
+> +			 * We don't take page faults with the pipe locked.
+> +			 * Memory that needed one once likely needs more so we
+> +			 * don't even try then.
+> +			 */
+> +			if (likely(!rd.unlocked))
+> +				written =3D pipe_buf_copy_nofault(buf, chars, to);
+>  			if (unlikely(written < chars)) {
+> -				if (!rd.ret)
+> -					rd.ret =3D -EFAULT;
+> -				break;
+> +				/*
+> +				 * Copy this buffer and more without the pipe
+> +				 * lock.
+> +				 */
+> +				iov_iter_revert(to, written);
+> +				error =3D anon_pipe_read_unlocked(&rd);
+> +				if (error) {
+> +					if (!rd.ret)
+> +						rd.ret =3D error;
+> +					break;
+> +				}
+> +				/* More to do? The pipe may look different now. */
+> +				if (!rd.total_len)
+> +					break;
+> +				/* Read ->head with a barrier vs post_one_notification() */
+> +				if (pipe_empty(smp_load_acquire(&pipe->head), pipe->tail))
+> +					break;
+> +				continue;
+>  			}
+
+[Severity: Medium]
+Does skipping pipe_buf_copy_nofault() once rd.unlocked is set cause
+watch_queue reads to thrash pipe->mutex and pipe->wr_wait.lock on every
+notification?
+
+pipe_claim_tail() forces single-buffer claims for watch queues, so after
+the first fault brings in a page, every remaining 8 to 128 byte record
+in the same read() still goes through anon_pipe_read_unlocked(), turning
+one read into up to 512 unlock/relock cycles and smp_mb() barriers.
+
+In addition, watch_queue_set_size() sets pipe->ring_size up to 512 with
+pipe->max_usage at most 16, so pipe_full() stays true in
+anon_pipe_consume() for up to 496 consecutive notifications.  Each one
+makes pipe_read_unlock() take pipe->wr_wait.lock via pipe_wake_writers().
+
+Retrying pipe_buf_copy_nofault() for watch queues would avoid the
+per-notification unlock/relock and wakeups.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D45
 
