@@ -1,128 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11CBA606A33F
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 17:53:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EDFCC606A32D
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 17:54:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ht2cAeA4
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dqLRFsqa
 Received: by kanga.kvack.org (Postfix)
-	id E95556B05EC; Fri, 18 Dec 2026 12:53:20 -0500 (EST)
+	id C05E36B05FA; Fri, 18 Dec 2026 12:54:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E6C616B05ED; Fri, 18 Dec 2026 12:53:20 -0500 (EST)
+	id BD66F6B05FB; Fri, 18 Dec 2026 12:54:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DAA776B05EE; Fri, 18 Dec 2026 12:53:20 -0500 (EST)
+	id AED846B05FC; Fri, 18 Dec 2026 12:54:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id BA6C96B05EC
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 12:53:20 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 48D32A864E
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 17:53:20 +0000 (UTC)
-X-FDA: 85557850560.16.FA5D824
-Received: from mail-pi2-f4.google.com (mail-pi2-f4.google.com [74.125.227.196])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 49D5840018
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 17:53:18 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=ht2cAeA4;
-	spf=pass (imf17.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.227.196 as permitted sender) smtp.mailfrom=jm5905938@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 506A56B05FA
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 12:54:17 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id C9C33120897
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 17:54:16 +0000 (UTC)
+X-FDA: 85557852912.04.254B8E9
+Received: from mta1.migadu.com (out-119.mta1.migadu.com [95.215.58.119])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 6E5ED18000B
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 17:54:14 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=dqLRFsqa;
+	spf=pass (imf06.hostedemail.com: domain of jp.kobryn@linux.dev designates 95.215.58.119 as permitted sender) smtp.mailfrom=jp.kobryn@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797616398;
-	b=MEvWubokAtKIKL+N++12qdzXNg99bVruqj6uFeLKjcSn6nOFc9YJ5Ei5TNi9fRYx3I1040
-	xOgzWblIdqymOmBJynnC/W+Et6LruWjQRS55cOlN6nI0Tnwsnvp9OZjOHgg7l7HlYblBM5
-	SEZMH8gJ3hU+aYVN+1ZQP9qwRLVIzaM=
+	t=1797616455;
+	b=ybED76/7ExsOLcSOIBtN+OwQOqao9mB0f7+W6Go8kAam+mqaxeC7wdePYE5z21ObS+6B2L
+	4tJSAyHQNz/ChELfrUkQtAgCmvTI+EbrIdHUd9J00XrU/hj3wAj/PqE45gmOXd6ExIEw1/
+	WA86tlNWs43UGYec8RXHDjsxR8UN+U4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797616398;
+	s=arc-20220608; t=1797616455;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=QBgN7zdrzF9l9AexttwnLLvixCX2IASXPHqgSTj3UQU=;
-	b=fuwiR0CraEO0GycL3roB34GeD1JDWu+zKf9zW04f+UVh+vWE/6TaHQbcN+kuPjKu/MJlbQ
-	o6HYT3UTr9gFs02jJxHdBR/J2ChXAESljtRzuRdmmBfGY4IDZJwVZnJzM41k0TISzg6tx2
-	2FUztu1u4Zi4zWAZSFfU1b8GdYiDvb4=
+	bh=nBiPN0Uuro4f3APbklTL9ewoqKeOHd3L87oxbeclRQw=;
+	b=fwuwyH4cavOg4IjowP3KZcswMD30Dn6Rewb9ydBN0OggbP4GaNmYHk/+UBxSyGrfI4Dob/
+	itpLQeZSGZ99Wf/+jXTPdbEyrqBDupt13MIpR+KW4Jy3qGeSgb+XKzfDDwsXeSgFrRbeHc
+	IRrmmD6NreHjZ+dEno5aBveo5n/ecx8=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=ht2cAeA4;
-	spf=pass (imf17.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.227.196 as permitted sender) smtp.mailfrom=jm5905938@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pi2-f4.google.com with SMTP id 41be03b00d2f7-ce3344567d6so1079733a12.0
-        for <linux-mm@kvack.org>; Fri, 18 Dec 2026 09:53:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797616397; x=1798221197; darn=kvack.org;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=QBgN7zdrzF9l9AexttwnLLvixCX2IASXPHqgSTj3UQU=;
-        b=ht2cAeA4y0gU6ZG2Pu/5xLdSlwZnn7PvlA8qw1vt+2WIhKtcmHmQFkdVn+Kw19+h8r
-         IfoTL7b0ILjb9olKqx7aZMXVkVwLWMgXbVh9IddmSvynzSAj/oqHh3suubHYd0SVmGek
-         CGTZoxu8dSwCfonYCkXcg0er0F/Rtegago6FyP0ZaCGap7omViJPS9j+HHytAldQwNQc
-         FIZRddmpvsf1a40oU2K9GbIHnozOPYPL66N/kupsogzL9CQ2pzaEsZmcU4S3Q1vqeCtA
-         PH3zGYk2I3A3438EJWmRgjAgzDDpaRtH0Pde4VcSYLaLPM2JNRLyJOCJ0Pse1YJ6ntps
-         UPRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797616397; x=1798221197;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QBgN7zdrzF9l9AexttwnLLvixCX2IASXPHqgSTj3UQU=;
-        b=gz8t14FHKMAheRUSlZJPbPZa0pGgAMXAx6XVTgjRSs8WiChcKswWC6DhaIBw1gbO9c
-         9uWj08QBHfPhAoO6MMLDmPxzM2Fqxvu5UsvEnM4x2sFdUWPMfeBWZJRjq+/pVLIT7Enq
-         cl7Mnd3aWx6icRLnzalOLX+0oN+UWBtf+YhsO0sqoJ4Ya+R2lB/vxivdzHDuPf640Ggi
-         ErJfGIX4q2FjrScE9Ey1sXrKxNjSO1Mhj87Lr2ppJsqJ2stRK+5yrfEkKmcp6GsbO+yU
-         +mbqyK9fck9mzXKc5+7oElQ5HM2gy0OE1iZ/ppZh6yAAbGXmM7c3Vum1WHXz+cyypuKn
-         JCXw==
-X-Forwarded-Encrypted: i=1; AL+hErGPY0AY7MsVvN+HVnPCpMaRigFPvNlGITWisvVxxxIhuDkSYPO4ZwEnS2mmzIfty79r5QElU9BLbA==@kvack.org
-X-Gm-Message-State: AB4q+uFujojQpR4ijzObQAgE7d2lnswu7xUIbuJdonuSVOd8tlrozNqs
-	VHIox3GfxIeET/PDURgat7SZl4kX4s4JN2/EkrD/eM1R+8XMnaiRjY2L
-X-Gm-Gg: AZFdTZfW6SJ93M5HhShnxqrtEk83P6jsNdlbyvGfxMi4wsfVi6Qjmu88qUI92G049v6
-	cdhQAu4921Eyd0Eu794RD0pcyzSIsDdZJ+2xCDU+NgOmuTaKJwK5/HH6+o8H82fVCAFy6L/Yvjc
-	q3BUrpVUsupbA0tdl8gWXVr/c9St5LuDilRMQEnLhxOGIOsRvWZp42OCeff1MtOVKUgkcBU0j97
-	NSPrMneL3tJYp6EN7RXYRhRaJJlrIE9se1bSIDY6Ba+H9oQYFP6daiIlab4KlGzB3nA9Rlj6Zzs
-	EvyG0WovRzwEiZEf1f6/dUbI1uebVLetFC//CGU0/jrTxQKCM/3yOJICRKJEwfWwSUnQD+dY/L0
-	L1k/Z1TPBc+VF5AH753CuyZqikohJAa5hZP0HHaFnYb9NyOhkm2DVuVq3gcttNhbPc/mdMipiwG
-	XnHtxibnk2hii3OLacy0Jv/ZhyzpOpGt49+VnyAXn5x+PZpfyNH9v4PrFkjfV7lKLVLxkXD1RYY
-	R30g2wYgWJUdhWTzFvEqrJ/SPAJATcueFMLqmj1TVUtXpMlhOQ9SeiqNtQBXyrOKZcwFutNhZzD
-	9ykE4M1X5gymBkUIFQAgInu63a17otErr4mmoVwQVQYtNl2ZH9/MrZp5uylCqf0v71gXfjPQ5gR
-	ymiyTeU2Gdll4CXBVBRrJHzoPqG2zHtuZJVWz60wcssyNUPX/UODJdJ4rDlGtTrPbKuNJGviV8P
-	FblEAMocyafbGsmF9DPrc1OdV0UluiDRiY/coMMQ==
-X-Received: by 2002:a05:6a00:8c4:b0:8f0:6731:1975 with SMTP id d2e1a72fcca58-8f22c5729e6mr3152207b3a.14.1797616396309;
-        Fri, 18 Dec 2026 09:53:16 -0800 (PST)
-Received: from [192.168.50.20] (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a1af6bbsm11600259b3a.38.2026.12.18.09.53.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 09:53:15 -0800 (PST)
+	imf06.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=dqLRFsqa;
+	spf=pass (imf06.hostedemail.com: domain of jp.kobryn@linux.dev designates 95.215.58.119 as permitted sender) smtp.mailfrom=jp.kobryn@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=4GONGmC8lmQkmXfY0mA5PdRnODbf5pz0gMQ0BUf2gxU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797616452; v=1; x=1798221252;
+ b=dqLRFsqa2MkpVQOxdTJ5LWfvLobKRvCmP2nzwTeJSfzRw/X5v9ovwNtijqbyEGKBIvEdlo5U
+ 03ER0l9EhnZvX82HFBLPhyUji9WSj+CwgIGWfnVMk/IARqt+3sRoaRvgwXbThu/LFj3vbVaJhBk
+ qDO3cPNPQCIXqC3XV7piFl5Q=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 75f585b77447cb05;
+	Fri, 18 Dec 2026 17:54:12 +0000
+X-Mizu-Trace-ID: 75f585b77447cb05
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <1e514b3b-1661-4913-9cb9-d8d32ff5b534@linux.dev>
+Date: Fri, 18 Dec 2026 09:54:06 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v2 0/4] uprobes: Don't stall fork() when
+ mmap_lock is busy
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com,
+ peterz@infradead.org, jannh@google.com, eddyz87@gmail.com, memxor@gmail.com,
+ mhiramat@kernel.org, jolsa@kernel.org, akpm@linux-foundation.org,
+ liam@infradead.org, surenb@google.com, david@kernel.org, vbabka@kernel.org,
+ hughd@google.com, kees@kernel.org, mingo@redhat.com, tglx@kernel.org,
+ x86@kernel.org, gourry@gourry.net, martin.kelly@crowdstrike.com,
+ andrey.grodzovsky@crowdstrike.com, linux-open-source@crowdstrike.com,
+ linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261216034126.786115-1-jp.kobryn@linux.dev>
+ <DNMI008AK7YW.1EILB8ME2WB5D@gmail.com>
+ <af0c8f42-5a02-4c19-9e78-ff5acd6b10af@linux.dev> <ayVQdeotgdsx7ZI9@gremlin>
+Content-Language: en-US
+From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
+In-Reply-To: <ayVQdeotgdsx7ZI9@gremlin>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Subject: Re: [BUG] sched/numa: GPF in task_numa_group after disabling
- memory tiering
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Sat, 19 Dec 2026 04:51:16 +1100
-Message-Id: <179761627632.1326392.17995499648514288394.b4-reply@b4>
-To: samera liu <liusamera@gmail.com>
-Cc: damon@lists.linux.dev, david@kernel.org, linux-kernel@vger.kernel.org, 
- linux-mm@kvack.org, mgorman@suse.de, peterz@infradead.org, 
- SJ Park <sj@kernel.org>, ying.huang@linux.alibaba.com
-In-Reply-To: <CAPPqa9=dxMs-v82Ywu2aM_HOV6Ji+RH+OB4V69TH5r7BTz+T2w@mail.gmail.com>
-References: <CAPPqa9=kRy7uJhAeMC+3G23nPgEfaf1+Fr4xEip=fh0bQffhUA@mail.gmail.com>
- <20261217050948.160703-1-sj@kernel.org>
- <CAPPqa9=dxMs-v82Ywu2aM_HOV6Ji+RH+OB4V69TH5r7BTz+T2w@mail.gmail.com>
-X-Mailer: b4 0.16.0
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 49D5840018
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 6E5ED18000B
 X-Rspam-User:
-X-Stat-Signature: uojso8dx3zdon7fw6n6c93sg4p49p5ao
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1797616398-759790
-X-HE-Meta: U2FsdGVkX1+ROzx6Rx0bP9zjHoLOzA9Opnj9keHr9FaaKACO5E2M7q9yEUuLDGEzHBU9ozHbCgaCNcmLIkDrktol1kf2VIgo9JxXxMZBNLmt0jsu/Wb7UHkDNQRJ+3J8K8IPDBGo4CUWy5lyl+SukzEQfJ7dvEKaiNBp3jIK+kwFvsl9mjNRJtFndHdCcTxfsre8LliY7mR21NAveVaGDjHOjSakaJiKGVrj0QBwUiNXm7t+6kAPCzgR4Ploy+8XDmlR3Fxk+gTSyVtMDibecASRFWOO1XmG5zJQ5hFcor9aHYmyB8ldYvD5SZe7UHc67JFbdfABpxgupqhjR05e2I84YB0AA13CVQx2uF3IMlMZ5WzkT9oR2XrAJArvF1vnsLuZsdrk0xA4EtfE90/ZsT3EI27R2HFH3NQiwLDCOcbt4/zQBDPn2xhoKPROb/eMaQxHZ7aI6Fk98HL4JYY7Iz5V+SkooTGzh8OuQf/3e3WTPsYTPVD9V66p/S32SZL/pxJV8U/SzjsSq7N47yR5RSsAGsWWtHV4y1fV/hghFVvJbUpw85jcVjRgyC4W+RFqcY1jtv00WhNfLvI0d+1eMqPz4TD44jb2aGXggJllzlQHUOX0sVFmS+dx8nY+ughnpOe0B9lycGCyPYjJWsbQLnxcf2etOEav/ePYf0zBPXwl+g5m+bnZp6tlYBYaNn6mBFa1LH1Db4CFpgtqNlpMQ03ZIIJw4whGI2Ue14Jt3z3AhjP6IkqmFlqoRvwrscS7FXIIT/IydoEe4cE2MzXuHe+R1EZA5fPbFEE7lR3Kv0lQD8/xVy/YSsmXo0B6XUMgocyjJ2ZDoe82DfrnIFkFdeumovtXub3Jg5g3Z0WFy/LE4M6EqbOXRujaw0mE1jDJBM0Bu72ikr0PGUf3HNkjgcHqfkltLx6FMrNy3vrHy5v20ahHyfMIBZ+lh3/LHb51ZWHBySrjad7PJwSUTof
- g/KmHzA1
- 2/CgsZJ4Si0igU3lgDR1hSgjwdFd8okHCqJUgCTZOMaR+xzBYn8K7VzG4OxLK9jVF/KhsFh35w2oCfeXWfLXvZ3+c/DfKRCobk2r6NupFVoqzlspJG9bcTmUjsU4cwDo28SFrGAkqNhu7+UeujTv0MTqVRNhB6A/v+6yARNZy9GErYIVK3wDUY4YPRkKcWU4SeFl2bA6KSKN5QWY2vmjSxcEMKmIQlyCJE5IwoQ2HtTXxql+iMZL4YU8xpuDK+/cAT/3PYpLBT07iYGj5gVMaTCmQmPVMlwisoqts0du5gRchqntpyzmCIB9a/RnLZaHiNuRZ6dkKFGm95378t6C6i8UdMtDWgV8GpBMeZdZ/EGMOtqUIuZVVcjxbXZdl6b1LEgky5pcL9A7WVaglOPOMDiUFtk9fmicPz22CmGZeHGv032zLm0ZmZ3zusWH+it0DQMlsjOVZNMqt6Ql4K4HaDl8USHNl2aRJKVBOfrwokSD459BKyk3jGKncdUSZoHJiSlFLYgT1BPUhTIs/WNq9G8aYzwFx9bS9XzdfgpuYmTRouVay13N6c5DdnsQY1COaQogE4Xc2ZZYGHhWzqe5H/UuylF5r+2T8A7/l8DPgS2t2PQ2yMym7YsdX5j4ckiZIqc8Kyt59/NYLvVvL2SiJKQ57FM9UYp/2XJjJ3J32/TTjfoHYD/7zbQFmUrpbvL0DenuecSKzIk5d//Q=
+X-Stat-Signature: 1z515hpcykpiug8ugmoqbwa7mqn1a85c
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797616454-81759
+X-HE-Meta: U2FsdGVkX1/EHQKqb6eAxTDJFTW4B1QBfAKdNJWfXAorve4uLmkxno4XoW1w7kfFB7f4M8R9EEXHXX89WU2SJQOD08K9rlVfr2ZhrdftF07B84YcmMYkqbfgrBQKz82U87U1jZEsc6TsOYqVeWLimGp4nizbY39iZYbhQ6gSY3FRYxg55UfMNv18EDSY7nJze49PantGJm+iRqUy503SanAeIq9NLhXcI6QEjfIW5W74F87LGVyyzuizK2gb7ZcheMZoyZYmTV2fkWH1+DmYmkyPpOMNYne/C81n8y58cW4aaOaGBHZcuf0AxwFYnFxmMeeTjvyyDCK9UVM4pGnuSMThWIEPTdE8/tgcnAs5cG9Hg+UcmRsYQkDCOtFmDiYOsedi1bIfglhJUqPlua4sOcdpx+JV7ekJkzpBDN9t9mvizh5g3h6IaSi7aL2efGMlwk/7gUzLX8yMlgNLs9bV+AvlMkNfq779EXoVcFfobDSf5qbiosbRaJ/gdQ6zr5BU++CYYQxxM+c6F4+NLXokwDp2FoKYy5/Hk8Ez07nLscVRk/8r24tFcEPqynVSOrsyMuOg9JpNNG2F80u2Z63QuqGPPl0vi/9eHFVO7PQKwJpQ3G53tXYSWH6MBMrOK5GA3k8dXufOKhISzGZt7FXwTAUcGJg8riTPjuR7xJTKOFc6bdgC5Fc7szjX0qhf+8Oe2XyCYz3g+Zl48LlKkcNGG05EahymkYrtIzJWeLnlftsGd90sdWET+B8gWBugUTLAwUKYsgNl1YmV8HFSF4cog0hCqVNwuq9lDWEgPc4jXf4G4/HXj+qocq0nmH6fDhqJijDax9EbjcGULlVmyl3Ltzv2YwMgXvWoVDTDvAORLu3fVpBsM+sdui+wpOMFq/v23DMNCiE6l+2PWWljplpF3/jy3SbHBUqWHfyoK+TM7Ir5SlC/YUDKlL8wD5lZzDM4EAMVp3D9SL1LsAIRW+4
+ l9c20arP
+ YTaNGmT2J6EuYSrXKY7e0Tcn3JdxtwyHnZ9CghPNPZC+bchLfEztOokzjA/ihwd3Yr7NByK7a9qC12c4DF3zCtTmz9Cfc530y/mzG9qiuKvzB/IxdkpysyH/cHysdWT93E2y7WPvtS0owVjPk8B60IbJaCCq2qynci/NyMpx+4Fnifd8XrqpdOfrOJbAMrDy8oVwi4cjA83dDVsjo4ZplvW2tE0IAG3Q85mMlIlBPc2fQBJ64CBVgZ4Rax9Zri9DcGvX4MtTaiVGrN0kpIyp08a1CQOjZtXGv1kIDn2v0CtCJigKrUlOxwpqYORI6XkqpzP5PFat5SaTSPC/uq4pOPMFhHdPymYc65APFpULS3fsA1DDBLA69f1czxchuup5A4PmlsqeBU7iX1JYNI0CALh59Gq/JctdUZSZ8M/Y1Gk1y8crdlL1PzVvNM6ivQav6YIvQJ5AnTimnDU9o6KdIDVnTG1pJGNrQMfO7n6aQ9e3ZGTq3JLYmvGuQMIfopIAXJVg60x5+dtpuiO2iMMHOE1Z5BGje+EFr0UNdXTIdnzVEtnG3N2KANEP6giUt1zRWl0ckSksn1H3popiIMSVX04PnnLtlPzlED86/uiuA7Rbi1+U=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -131,31 +105,28 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Samera,
+On 12/18/26 7:26 AM, Lorenzo Stoakes (ARM) wrote:
+> On Wed, Dec 16, 2026 at 05:25:05PM -0800, JP Kobryn (CrowdStrike) wrote:
+>> On 12/16/26 2:08 PM, Alexei Starovoitov wrote:
+>>> On Tue, Dec 15, 2026 at 07:41 PM JP Kobryn (CrowdStrike) <jp.kobryn@linux.dev> wrote:
+>>>> Just as v1, this series targets bpf-next so that BPF CI runs the selftest.
+>>>> I can rebase onto another tree if preferred.
+>>>
+>>> Once you respin the patches 1-3 should probably go via tip tree.
+>>> Later selftest/bpf can be applied via bpf-next.
+>>
+>> Ack. Will do.
+> 
+> Is this targeting 7.5 or 7.6? I'd like to have a glance over before it goes
+> forwards.
 
-On Thu, 17 Dec 2026 19:22:59 +0800 samera liu wrote:
+I would say 7.5 as long as timing permits. Also, once we agree on a solution
+and it eventually lands I think it could be a backport candidate. Thoughts?
+I realize I should've probably added a fixes tag.
 
-> I'll try to reproduce this using
-> move_pages() on an unmodified upstream kernel and report back with the
-> results.
-
-I had a quick look with AI assistance and it reproduces on mainline
-(b83b037f934e) in QEMU with a CPU-less slow-tier node: numa_balancing=3
-until the slow-tier pages are scanned, switch to 1, move_pages() them to
-DRAM, then read them.
-
-  Oops: general protection fault, probably for non-canonical address 0xccccccccccccd2c4
-  RIP: 0010:task_numa_fault+0x7f8/0xfb0
-
-Your analysis holds here, task_numa_fault() only checks cpupid_valid() for
-slow-tier nodes, so the stale access time gets used as a cpupid on DRAM.
-
-BTW the first access after the move needs to be a read, for a write goes
-through wp_page_reuse(), which resets the cpupid first.
-
-Checking cpupid_valid() for top-tier nodes too fixes it here. Happy to
-send a patch if you haven't started on one :)
-
-Thanks,
-Aveline Noir
+Take a look at the overall approach though and let me know if it's going
+in the right direction. Aside from fixing the bot comments, the main change
+is that fork() will no longer allocate fixups. I'm going to try and use
+SRCU to keep unregistered uprobes needing fixup around until they get
+resolved.
 
