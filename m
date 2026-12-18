@@ -1,74 +1,74 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0F48960704C6
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2CB77607D1CA
 	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:23:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKa8Pn6k
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RC6q6qlC
 Received: by kanga.kvack.org (Postfix)
-	id 524E46B067F; Fri, 18 Dec 2026 14:22:46 -0500 (EST)
+	id 17BA66B067D; Fri, 18 Dec 2026 14:22:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4D5F76B0681; Fri, 18 Dec 2026 14:22:46 -0500 (EST)
+	id 12B1E6B067F; Fri, 18 Dec 2026 14:22:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 375166B0682; Fri, 18 Dec 2026 14:22:46 -0500 (EST)
+	id 019F66B0680; Fri, 18 Dec 2026 14:22:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 0B1046B067F
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:22:46 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 8CAE21608E6
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:22:45 +0000 (UTC)
-X-FDA: 85558075890.06.2A2142B
+	by kanga.kvack.org (Postfix) with ESMTP id 6B0F76B067D
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:22:41 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id CEEE41C4348
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:22:40 +0000 (UTC)
+X-FDA: 85558075680.01.C8578DC
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf21.hostedemail.com (Postfix) with ESMTP id D03571C0017
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:22:43 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LKa8Pn6k;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	by imf24.hostedemail.com (Postfix) with ESMTP id 260DC180002
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:22:39 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RC6q6qlC;
+	spf=pass (imf24.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797621763;
-	b=nxdNoBkVRQIo3YLYgmqusRs9uPbIjQTKKKD0vdzBiWuEK5lEKk2SsL1bAUtr06nFEzF4Ci
-	VkV+M6aDcq/1pkL/GuJxy7wE1yh86efm+4aHwoUPeP85CxMLIoHAGo9Qq5G1SGA3WUAbVo
-	cxzSa3z3PFmENF8/k6OovApQAAd8ozQ=
+	t=1797621759;
+	b=fZQrS9ERJBB6nzdjANir2HgVoWFmb3Fa7rhc+7+BAgxAdx8RBgaUTkuc2DMnlNX0UqK3Gp
+	Hsq6fnUPj31aOoN7ylmxmF0oG1hXulnmrsaW/D8yRvMdMLE/XgHkQRk/UR15tsRPx+M9gJ
+	g3hvf8nJ4R1DMWWjhUIbH3S/Nhx2VZo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797621763;
+	s=arc-20220608; t=1797621759;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bdKfJPQS4Thb9VddVbAQMAycXWzhBffok/TbJ6GOPdQ=;
-	b=Yvgf2e3CV8JCobY8oTxrhEwlMaWoI0bTmpUU0Ds6jf7CVOOVl3k012i0APtZg/dRtcFewQ
-	zNlYPCqTwl23+3/i5Qpdj/B8D6oHBeT0xSeDnjoUg09rz5QkwlVW1XrPNMM+MYVBK/Wykq
-	YU3Mq3gN5ftBQOHFldWZxdZGnclpm5w=
+	bh=k4C/5xsSQJFrx5pXdIxvJ4iUhqO6S0QrYsIqo9MKFTc=;
+	b=nI8ZesjvGAXZSk1FTQ7V+gcWMkVxy4R0f+rI+oUUgJrVLGi0UCIvXI+TsCxRZonkHZQI3I
+	OYUGCc18sGX619BtZC9IYb/pUWNf4HGLduRXH3Lwbku2axwFseXwZ5YN1m0k2ZOS7whU1q
+	6cTl7HdhDccJUChbPB5AfxYElvzDxNs=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LKa8Pn6k;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RC6q6qlC;
+	spf=pass (imf24.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7E70F62770;
-	Fri, 18 Dec 2026 19:22:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F20E01F000D9;
+	by tor.source.kernel.org (Postfix) with ESMTP id BCFB760F94;
 	Fri, 18 Dec 2026 19:22:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FBAD1F000D9;
+	Fri, 18 Dec 2026 19:22:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621763;
-	bh=bdKfJPQS4Thb9VddVbAQMAycXWzhBffok/TbJ6GOPdQ=;
+	s=k20260515; t=1797621758;
+	bh=k4C/5xsSQJFrx5pXdIxvJ4iUhqO6S0QrYsIqo9MKFTc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=LKa8Pn6kvFipVWfzFAMZBYb27r3AXs5x5bBL9nVSbY0XeO5cYHaAMwjlE0XmCvkia
-	 quq7+NLNBpzMQF6zkTdGQ/sUEPZQLaZMufXFBH6gKN5/zJ9fKUNXd4rkaYWTB9qtfd
-	 ugcymN1s4q2Sxe19u3yi3+4zeITSzo8B/7UrDc4S1R13S6OHrz9BYt4bMfgZUEn0bX
-	 y+2Fq+z5yiloGCzIhBTL0frQdsEvPMYHzRr/5w11AOSP+cHFYBePSWZxVOUPoCENwq
-	 bW5WhGJfyccMyL741w3FYJFDoiDOLc464nomOEe0IxjThAFFWozm7mQ2nakOjBAlC+
-	 Jp5JiCkOVmb2Q==
+	b=RC6q6qlCqH+Wi9JEWIdDQX/TGraQ/snUwe5nm17hQxXZDhaR3PqCZup60BQywoAte
+	 icGx456HVfsyj2O2vcuWD6s4SXRpx8gEyUgO659BH9QN0YJQIe3i5k/XHN0cg/nVD+
+	 BL547e9Rj2kF4ekOR8PxETx0Wh0qBvZ1Myl7TCuJhswF2iBysFQSazIgtyYNX+5d7L
+	 sKXRtM2PtsW7fwEB0BUKlLg5o0Ll8oSg06Y8CANtZWU2DljAO3UC1nUQX+LoAuC4dH
+	 8YFQrIzEHdxCZGXjDLfD/ss4GFJDX68PGcwrKv6N2LHGvn4iFv/JTCdf6t35mQVeLH
+	 vjMixJGzqV9dg==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:42 +0100
-Subject: [PATCH RFC 44/83] pipe: add anon_pipe_read_loss()
+Date: Fri, 18 Dec 2026 20:16:41 +0100
+Subject: [PATCH RFC 43/83] pipe: add anon_pipe_consume()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-44-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-43-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -84,34 +84,34 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2769; i=brauner@kernel.org;
- h=from:subject:message-id; bh=rwN1Kj/xFHHJsRHk4rnV0PCX20dvAxmC5fUnb3Wly5U=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYblqwaVknkLyWUB1D1/yA9GnPK4H8VuNmstp
- LTnLKW+FOKJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG5QAKCRCOsFbVPuyx
- LRwBEACxC/sluwWx1yDBkxc7QS9nPUeKuDIlIGI+pwPF9Lbpyd/Af5spDrzi+S/Kz974wcS3Eu+
- yCPsm+qVgbrb+EfEqPgkK9kIaygf/bKjuyShhtSWwRUg4CLPQ3zx/HmAayirrzrJZwsZxFKrmTd
- W+yX2EMA4H2rpAXdo37/LCguKPG44bi8rLTAH0KRMb++yKgPqb/bBASmtHmA7gwsSM48hop5vft
- 5guVBbkz4KVf0ur30OFQ5ia45ioXxvXuGFEtG9BT8yu3b72TvO+YK5bokA7B+5tp8G+nQoQTAwX
- YY00TJbYHHaDe41M6ZR5Qs8j/T2GIoqiksvaTxPDE5Yj5hT9ryeUZLs8YdxD0N2qcUP7iHr4yQG
- 0ggldqBTlHaacFRQ3LuK2gWrKQPVOCLErS66i9laBN149yFymxntOsrL397bpzQWs7APD+86qQR
- 4YsUd6/4Z2a/ID6ApS1a8DHv3Qn6L3BwsSaFFlaPvSTkx1pRBq6gQxN6A5ypHHn9FibFI/kaL+P
- P50/PGRmxXick7QLjPaG8ugduf7DBm+5ouUMtdbQL+Sze8PI4oo0XosEIPh6wUY7GP/ngYMV3AS
- x0gQJwu9QAvYPYHpXv0f33SE1XMBLv8esGnITtOYZ16K+zt6JqiWS8hVYcQLmSgrWxXFMFoGJ+c
- bPbmF1fHeUnD/4g==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2283; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=FrFC69lgZIp2LNkHJ1iWChvv0s0bpOtDThuH2oHKqLg=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbj2vWcHYmyre92TlVnmGzgZB06fZh3CMJTf
+ yhhpnO5oiCJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG4wAKCRCOsFbVPuyx
+ LcuAD/9ZozP5HiQ1aHbXJ2t0GYcqZAgWyoMoLd63iSZ6c0l+/U1D6NsVD5YyCZyxDPrzL8FzF2O
+ S2bHtmmfg2iQbCngWOfDbp9dUgs7HI8MiW9n2ZflyzcNvVRa3FMxUTcLHa0sLLU0ClMoCEGn9XK
+ YTLiyjGjEJXEUDGZ7SeR1Hb+/YTu6FiQVVcpUOuExKVhwFBSg+uj8RTVBy7RumFZNs+neKw31fy
+ 8WenQ1L8ghLbShZDZD4gTOkwC7jqZ70Yzh2cHX1Jc5ZKfODJ84xk2ye3FW5dUn/lA9Yh0JQytBn
+ 1GWa3Fpvbo1ZuMt4oVatcSajXXqY0I1C6XP/yNCOTJfcJ6iV+77SFb3KDBctUCvtKR+zmnmuBPl
+ xmtl4J59TSQhaU7vj15AhgCcRkWo9a4937a2lLc/n6Gi6XZJ6wIv3Vwm3HAW8QLwCtn9j2goeJq
+ 8BZji7Rv8TbQvbOln5qmoXxIy05LQ79hfrIwSdebtKBFj8vJpAkq7bHwwsIFDDZ3BUSe+ENyrfj
+ JpsB+Qp8bBuYNUTDqaPojszMGUN1JO2qri6hf035bN/RRmLuYr2QZVKQiYiQPCxt4q6/egrBgdj
+ OKIYBrcaeKaGKV+sN+OznTnjwLm0OlFKYdUNLv/E03dRj01J8S9qseKl7r9i880te9JftKh+1jE
+ QZNb6uEZB5huvLg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: 18aqeb8o8cxq5mh1es7jj4eubnpodc3n
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 260DC180002
+X-Stat-Signature: fizps3s86gemjirnduzwt7dqu5c3yhhc
 X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: D03571C0017
-X-HE-Tag: 1797621763-891468
-X-HE-Meta: U2FsdGVkX1+sVDCHUYbBdtuXpENNbzxgjW87CT5jva7yxY9JRVzMRMs9+T7HJCFInSr3pORKvm9YT2YGi4bG9AyUt40LmmsSFoYMvUkz36YPTMqGcXzsSDEsXNNAyFh7GYKgxU3er6iA/kTP4I6iyBZs14Podonfe0xJiUG1M4B6tZnlu4pAyygsFHToljMZI3/Mhlfrw8171Xs8tZm2ybtUHzv0ICUJDaN2suGXuPhUf8ypT26zyoVNZmTa66AU/3PF6S0gENdyY7YspUJlo6X74GqTGK/mmDGj33/+q+4hTA409xMXtDgIuTTXTeixNUcggB7J3rT/cSJgq1XEf5rWyeyNvWKkniCydg/WDTHSW51dfY4DQ7TLc7J3CSqPn2D25F/UDK91ICDiVIUmKdrVW+N6oTPbqExmM+21DWB+F2dnCBhtSZax7hBZlibpf+uPG3up25vrFXXLXmNJ8j/muhN/xZdd5klHBd2R1ckf2qjcrZhrw8stFWpChG+jVBwsg+Xv75W0RmcWkR2WBJYUfE8xNi0F4Xn7HBar67Ie6YoPgZMbiN4cLbnmajtCgxId6OCAvCbIVrNcWCG8//EiDNoyuy5CmLlt1PS4JQdh/rkm+0p+wbNcbKLD9azjstoVaZXTE58ZnDMNb+Vshliqpp3Kxxb2AG74PKZyYY434DZTCEYmZN9bEx8l90rv4VaWqSOK7krDBfsJKWRuWp1Xj/zuzE7qm/arTCYiLGgI+rUYB/oDeLO6dYHe/dU0hwTbSX4T/VSzp1TNlMfl4KGUmU6xZ7/6eTyWkvvM7XUXgW+w3N69f/XGKZhbJskBuZ0+GhcDNkGgnyRzD+Qzdui1NtDSxQNpimU0R0Ed7XzQAfLH3lRpDjAMhiLIqKUJ6vUW78fCZU9293i9AOTayqVgSHclYShUDRAH5l3ZsXi8mSeT50ztJx3fiLNbi4AcFGrOBKsAj+9Q87s6qRR
- BC2Dk+Dr
- mi7++tG7J8vnHTz+ieBQ+UyplZpg9TPx1ocldTB6AbKV1/AVfhmicT3/qdV9SrKgMPaMihLs1jE1qRzRjqx8loiyLvKovDThLmCyq3AoPDX6NgIC7nMkyYpFaoRQSKd2dsR/7GxbE1UczZTin7sPfpLhsW2zUJRryAvXU7sXxjTI0O9+xFUVdlZZedeHp6yVgNVGPVXSJqPsUlY8H7B94CDydA/TGhV9BG0ik5U+QLyWIzeHu6aWuz7sHwUfDckfMQe7pxDh27rnn/UXG5ROfTHOLYMQBmNazvB30r0qxDOQ/b3HWDK7n4Ip6ApYKc9zJoQgbK2AWsMdONCrbXyhIKX278HW2+kKrhCfO5FF8lokPH0W62Pp+B+n9vXCzFiU34PB3csFz/9mitF+0y5tv5e6v4wF04dFulfsYl3/25cIOM50hXZTQRl8VUv3IVDtVDJTyYNEqx3BjRjeW3gMJuxfZXDpV6xWY8fVOk1K0dL771tcy3JccuI0gUaFzZuCz5/D92vckQwane+5DzAFfsEEuaLt9Kit6MGSb3CEBYcGJbbCmucqtQ5HtMIJlZg+E+58rEvW769TXYCk=
+X-HE-Tag: 1797621759-322613
+X-HE-Meta: U2FsdGVkX1+NrjCgDbkivl1Wa6K4ORqamwSJiIDTG0QrUCmd+jhmsxondWxer3VVB9UI/6ttwMATb7dBSqG/Ubd0sl7dboQN01T9ByfFu7EiemU9hJEc5SQtMvyqBofV95LyZSrdVCy9Ywj08CyitYgOKn4QGwI4ttuLKt15cqCY7dBk7KCfxorqsF8jSRJEIhGlU++C6UGNCYfd4p1WHUiHKz/6cqFAsoCI1Ex/eLpdD19bnP/uUAL2sn6tp+OmNyh4SCqnPBK3n9+BVNmlkRhQZIsPC5AQG5lU/5Xdmm5Vh9UAo8elD8OeLJncd3sQ8TuJKFFohnH/fWICsQhBPf0764a2vVs3v6aShTgBC5ygigzIcqVk6fczYUHOa0ymtUifZ/qUg2e4xR3nNzKFbuHwSftaNqRSh881nEsaMn6qxSUCIIByOk+XuiM4Rtf/L2eTA8BI7KZqEteKyhPJ8qZe/FPqhyycNmG1cYDvqFQBsCSwsph/5R64tavyliuiecwuDl6Uu6RyKYEqJdxEdY9vzlCszyp9k7yAkxmZXlaGGU1Z424YBpFS52r50ltpzl0tYBO+4Lz+glYD0xEBj4b5G25fcMAnAOvHJ77yARxCHEoIBhtco0xsBIf+XVudeVxcagEQ1q214OZ9PA2wPL30xmECP+Q9ZUNrvAEecORtNG64pLgA4iFPGLEZC3Ykppcxhg3GXSK0LT/pLDxEN0k0ezWDowApfk4DwyzvufgOUzeGVfv+gncvO7TIR4lDPTlgbjQY+LQeRJWW/Cqi7fMLrl0e3TC71UtxlC8fsbwdpqGyz8D+MMizrWaS3FOmKgzGLFpV71VZzl0meaQpo82OiyLr0ScWHIyDUQy+XgHewP0A9SFtEV43MQykbsaAkn+taxIQq4nKeSET4qPAdgrWVOmEGahaY36Qoekh9V/f/GsQMJaL13AASPkna7O4d1Y8CmHQ92Yw5LfeOma
+ ubAXUsFv
+ AChziY+FOAVuJZinqULUlMruER5LTbHxKrHl91/W31Zf0n4nAJLy5nOyLbKw93CnOVok8GKITuaSj6XsjUUlxKFW5yAYXS7TXlIdYKViurQScI6FsWhaGXoqt6Fr0eOAmYPsd9SaK4ANeplNW5M59mhwE/Topu8Wge8i9SV1rwe8FBavGpmm48wxh23YRH/PziWKobuxtE7C+0o/ZsIuekkfLAnroYTMk7gn1ypGjW397YOE+bc+gQngy0uKX+u8y8hWSDDXI77SzrXq0USdKiBgprvV8AO41MOwVDvANdkA0H73zFBqYQe6YMzF/Py+ueYPZelCszsQKWTYH1v6gX2mt/RdnrO11sJmQlRGs3fcs8MYFJTZlXIS2lQbz6AqZaDY8YNXLnoqvO7dpU6MC1u7Y50Ju9QXoY1AfxJ94e4cHwu39U8sXoWIi7N0KroWSkZ9CEuoTtHTmMElJHYYysDljfdFwItjrmfCBYKydDQm5retSPDnozVZaE1PeEbxoy1tnszMvgmWmNjU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,106 +120,81 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A read from a watch queue that has lost notifications puts a
-notification about that before the data. Move the code for that out of
-the loop of anon_pipe_read() into a helper. Without CONFIG_WATCH_QUEUE
-the helper is a stub so the loop doesn't need an #ifdef anymore.
-
-The next patch lets that copy drop the pipe lock if the memory needs a
-page fault.
+Split out what anon_pipe_read() does with a buffer once it has copied
+from it into a helper. It counts what was read, takes a buffer that is
+used up out of the pipe and notes whether the writers have to be told
+about the space. The next patch copies buffers without the pipe lock
+and has to do the same for them afterwards.
 
 No functional changes.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/pipe.c | 67 +++++++++++++++++++++++++++++++++++++++++----------------------
- 1 file changed, 44 insertions(+), 23 deletions(-)
+ fs/pipe.c | 44 ++++++++++++++++++++++++++------------------
+ 1 file changed, 26 insertions(+), 18 deletions(-)
 
 diff --git a/fs/pipe.c b/fs/pipe.c
-index 9edc7a167209..ebbcd47f7ac5 100644
+index f1169044acc4..9edc7a167209 100644
 --- a/fs/pipe.c
 +++ b/fs/pipe.c
-@@ -789,6 +789,48 @@ anon_pipe_consume(struct pipe_read_state *rd, struct pipe_buffer *buf,
+@@ -764,6 +764,31 @@ static inline unsigned int pipe_update_tail(struct pipe_inode_info *pipe,
  	return tail;
  }
  
-+#ifdef CONFIG_WATCH_QUEUE
-+/*
-+ * A watch queue has lost notifications so tell the reader first. Returns false
-+ * if the read is over.
-+ */
-+static noinline bool __anon_pipe_read_loss(struct pipe_read_state *rd)
++static unsigned int
++anon_pipe_consume(struct pipe_read_state *rd, struct pipe_buffer *buf,
++		  unsigned int head, unsigned int tail, size_t chars)
 +{
-+	struct watch_notification n;
++	struct pipe_inode_info *pipe = rd->pipe;
 +
-+	if (rd->total_len < 8) {
-+		if (rd->ret == 0)
-+			rd->ret = -ENOBUFS;
-+		return false;
++	rd->ret += chars;
++	rd->total_len -= chars;
++	buf->offset += chars;
++	buf->len -= chars;
++	if (buf->flags & PIPE_BUF_FLAG_PACKET) {
++		rd->total_len = 0;
++		buf->len = 0;
 +	}
 +
-+	n.type = WATCH_TYPE_META;
-+	n.subtype = WATCH_META_LOSS_NOTIFICATION;
-+	n.info = watch_sizeof(n);
-+	if (copy_to_iter(&n, sizeof(n), rd->to) != sizeof(n)) {
-+		if (rd->ret == 0)
-+			rd->ret = -EFAULT;
-+		return false;
-+	}
-+	rd->ret += sizeof(n);
-+	rd->total_len -= sizeof(n);
-+	rd->pipe->note_loss = false;
-+	return true;
-+}
++	if (!buf->len) {
++		bool was_full = pipe_full(head, tail, pipe->max_usage);
 +
-+static __always_inline bool anon_pipe_read_loss(struct pipe_read_state *rd)
-+{
-+	if (likely(!rd->pipe->note_loss))
-+		return true;
-+	return __anon_pipe_read_loss(rd);
++		tail = pipe_update_tail(pipe, buf, tail);
++		if (was_full && pipe_read_made_space(pipe))
++			rd->wake_writer = true;
++	}
++	return tail;
 +}
-+#else
-+static inline bool anon_pipe_read_loss(struct pipe_read_state *rd)
-+{
-+	return true;
-+}
-+#endif
 +
  static ssize_t
  anon_pipe_read(struct kiocb *iocb, struct iov_iter *to)
  {
-@@ -819,29 +861,8 @@ anon_pipe_read(struct kiocb *iocb, struct iov_iter *to)
- 		unsigned int head = smp_load_acquire(&pipe->head);
- 		unsigned int tail = pipe->tail;
- 
--#ifdef CONFIG_WATCH_QUEUE
--		if (pipe->note_loss) {
--			struct watch_notification n;
+@@ -846,24 +871,7 @@ anon_pipe_read(struct kiocb *iocb, struct iov_iter *to)
+ 					rd.ret = -EFAULT;
+ 				break;
+ 			}
+-			rd.ret += chars;
+-			buf->offset += chars;
+-			buf->len -= chars;
 -
--			if (rd.total_len < 8) {
--				if (rd.ret == 0)
--					rd.ret = -ENOBUFS;
--				break;
+-			/* Was it a packet buffer? Clean up and exit */
+-			if (buf->flags & PIPE_BUF_FLAG_PACKET) {
+-				rd.total_len = chars;
+-				buf->len = 0;
 -			}
 -
--			n.type = WATCH_TYPE_META;
--			n.subtype = WATCH_META_LOSS_NOTIFICATION;
--			n.info = watch_sizeof(n);
--			if (copy_to_iter(&n, sizeof(n), to) != sizeof(n)) {
--				if (rd.ret == 0)
--					rd.ret = -EFAULT;
--				break;
+-			if (!buf->len) {
+-				bool was_full = pipe_full(head, tail, pipe->max_usage);
+-
+-				tail = pipe_update_tail(pipe, buf, tail);
+-				if (was_full && pipe_read_made_space(pipe))
+-					rd.wake_writer = true;
 -			}
--			rd.ret += sizeof(n);
--			rd.total_len -= sizeof(n);
--			pipe->note_loss = false;
--		}
--#endif
-+		if (!anon_pipe_read_loss(&rd))
-+			break;
- 
- 		if (!pipe_empty(head, tail) && !pipe_claimed(pipe)) {
- 			struct pipe_buffer *buf = pipe_buf(pipe, tail);
+-			rd.total_len -= chars;
++			tail = anon_pipe_consume(&rd, buf, head, tail, chars);
+ 			if (!rd.total_len)
+ 				break;	/* common path: read succeeded */
+ 			if (!pipe_empty(head, tail))	/* More to do? */
 
 -- 
 2.53.0
