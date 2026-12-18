@@ -1,93 +1,105 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EEB42606A32D
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 16:49:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ECA37606A32E
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 16:51:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tb1ftYWn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JKmEd7uT
 Received: by kanga.kvack.org (Postfix)
-	id CCCED6B05E4; Fri, 18 Dec 2026 11:49:27 -0500 (EST)
+	id 0EA246B05B6; Fri, 18 Dec 2026 11:51:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CA43E6B05E5; Fri, 18 Dec 2026 11:49:27 -0500 (EST)
+	id 09A366B05B7; Fri, 18 Dec 2026 11:51:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BBCE96B05E6; Fri, 18 Dec 2026 11:49:27 -0500 (EST)
+	id EF43A6B05BA; Fri, 18 Dec 2026 11:51:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id E610B6B05E4
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 11:49:26 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 5C4AC1C3D8B
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 16:49:26 +0000 (UTC)
-X-FDA: 85557689532.06.B239643
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 833FF6B05B6
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 11:51:32 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id F3BE78089C
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 16:51:31 +0000 (UTC)
+X-FDA: 85557694782.20.90D1C7B
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id A7B23A0012
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 16:49:24 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Tb1ftYWn;
+	by imf31.hostedemail.com (Postfix) with ESMTP id 4A53520015
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 16:51:30 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JKmEd7uT;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf31.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797612564;
-	b=SYvX8T78hInpQLSgWlvD4uGi6JTAebqrRWMqD7nL716HKIhj2Rasdw2gjYb1aZkkDdCzs1
-	Wqsia3p4+rpWopnTuXuv5kcHc8AsxTCvaQ8BgVEayBx5o/zj7yfjw4cXQcbALg6Hvs+MmU
-	yhwA3wDZYljrNoX2E46mhWGm5KRKD4k=
+	t=1797612690;
+	b=s2xpshHaehxnDBkYgoSfZ1taln0+GF3ItKl1qf6tFM5fgvp9LpX2b/DasTx4WDQh1yPOV7
+	i8jDQuNIxRwtqy0SEu/gkJtwTuwmJ9Z5hkZIm5wXEVX0DOSrwVBz7Eh74HwVrBf0IIWvMe
+	9uTWSBLKDQODsLC2rN1gUARcjMFMMDU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797612564;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797612690;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=sMgbBsR/zeIKFN8EUbApE/yQV7jFVfsYSKqNlv6Fnr8=;
-	b=gjUeIF42VJGw5/Uca/zJmx3kOamDjKpbp2I/c/pU0qLkgvsqAw8DEzNIkoCT+dKMhsD89o
-	U1Topo4AX8DNjLtdN4jHRkv/f+kM72428cE43fqftQRO4iXuaTM1XaigunX349cBwpCtal
-	vxE4kwf16S+sZZwKbF/q/a0F9tBy3ys=
+	bh=ROkQVsWNCJDigAScBXB71t/McNOA82GRR5JnLySxWZQ=;
+	b=3USB+fA9rUThfmuEBOZDRaUAkSEe+DJs6UCghDLLEbpo89tg3HOy8ERHMv413m90PuecEm
+	BxAq1eVd/l0SYF4sl25h2pJlQk8YhI2qFkHhahMWWeNoA+TUvlL51nGg8m5NmX9sxN2InH
+	2H5+/HYSCo3678eR1DvzzlgsddzBvyo=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Tb1ftYWn;
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JKmEd7uT;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf31.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 860A5457E1;
-	Fri, 18 Dec 2026 16:49:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E41731F000DB;
-	Fri, 18 Dec 2026 16:49:22 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7500F44163;
+	Fri, 18 Dec 2026 16:51:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB20E1F000DB;
+	Fri, 18 Dec 2026 16:51:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797612563;
-	bh=sMgbBsR/zeIKFN8EUbApE/yQV7jFVfsYSKqNlv6Fnr8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Tb1ftYWnUKRirhZa9AZoVBDKKwAf8AR1WQpiFPY1JBxY91HEhEs4HnUiXlCARGj6M
-	 SOPQFmRrKsfbYfm87EgK++rsZSkfeMdjMOkP/yFFmrN9e1DBwQh9/BpifackxIARRF
-	 CICZtVmXLs2lrfi4RkJ9uBtXC/aWTcc1e2DAr7uJRw+W6c2kkQaEgmTHk1cMlmawjm
-	 U2aBCkChbZ4QQVFERLxvPl46uGJAGhFCYK9FSU7c4uHqRTuj4kr9q5fQhrPtPtLe6N
-	 a6O4wC6bHUHuv6r3kM5Os2tkHXBfLY0gO67FCUdeeG/tijjHp23YQtnnr0mYUWqDh8
-	 3Nw2PzZf0xhoA==
-Message-ID: <sashiko-outbox-278205@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] mm/percpu: allocate obj_exts only if memory
- profiling is supported
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Suren Baghdasaryan" <surenb@google.com>, akpm@linux-foundation.org
-Cc: david@kernel.org, hao.ge@linux.dev, dennis@kernel.org, abhishekbapat@google.com, souravpanda@google.com, tatashin@google.com, linux-mm@kvack.org
-In-Reply-To: <20261217164853.3671152-3-surenb@google.com>
-References: <20261217164853.3671152-1-surenb@google.com>
- <20261217164853.3671152-3-surenb@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797612689;
+	bh=ROkQVsWNCJDigAScBXB71t/McNOA82GRR5JnLySxWZQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JKmEd7uTNi5/C53pC8purKoZQ+lOsKXpAl7/ohb0YIR1EvGypJqPBrroH7S3xkSj4
+	 jNuBNjcsS5UjbAoYbLgm452T8uwTpeb0mPBwsWfuBuLTD86RgvJifrR7S7q4uMs8ZZ
+	 57tRgqiKeYTn9Lh7Gj6XC4z3ecOeBhIRK3P24SfolvG30thGLo+IW63TqqAhGzRBr9
+	 mgN52FPtAnH0PjxjGAFk3NdckBtuYCKEv3QpE1PwBXd51/Nk981C1z/xGvCwdB55Xo
+	 P3dQClHBmT8R9KSwyZfwR3BTMJR1t7Uw8LVJxi9xf8RSabFMCkPzMBkrnLqvhje/M+
+	 4cLpFEgFE/ntQ==
+Date: Fri, 18 Dec 2026 17:51:18 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Chris Mason <mason@kernel.org>, ljs@kernel.org, linux-mm@kvack.org, liam@infradead.org, 
+	vbabka@kernel.org, rppt@kernel.org, surenb@google.com, mhocko@suse.com, 
+	jannh@google.com, pfalcato@suse.de, shakeel.butt@linux.dev, oleg@redhat.com, 
+	kees@kernel.org, peterz@infradead.org, mingo@redhat.com, juri.lelli@redhat.com, 
+	vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org, 
+	bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
+	tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, 
+	hpa@zytor.com, ning.sun@intel.com, ardb@kernel.org, ilias.apalodimas@linaro.org, 
+	tboot-devel@lists.sourceforge.net, linux-efi@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm: make mm_count an atomic_long_t
+Message-ID: <20261218-advent-sondieren-pastinaken-c924c296d8e3@brauner>
+References: <20261209214808.21440-1-mason@kernel.org>
+ <5a40575a-3340-4daf-a711-f702f6e5f8bc@kernel.org>
+ <20261210104516.95c9db0b756099b8c0d9dc6a@linux-foundation.org>
+ <7b2c23cb-12d3-45ee-8235-81bde37dcdbf@kernel.org>
+ <20261217-tannenwald-medium-elegant-b8894a080777@brauner>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 16:49:22 +0000
-X-Stat-Signature: rhs6mpetq56w9kjokzzjqh844p7htyqm
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261217-tannenwald-medium-elegant-b8894a080777@brauner>
+X-Stat-Signature: n9ez1e835ejs7xxbq3pn5wt4c84irgjr
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Rspam-User:
 X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: A7B23A0012
-X-HE-Tag: 1797612564-195598
-X-HE-Meta: U2FsdGVkX1/v2zhzqU807rU3tCP6C4T/BmWpi5uTNZgJNZem99UEOZVXgWuaqIXf+J3uMBpoO4l0M6bXirb1O9MisB51ffNQ1vSsfzPkBpYMWHHkVdIqR70+CH7YeXsKWhYHJH+H+iIHC0rKu9J1CXSVB8LuBgRO1pS6tAXwLV3m25Eu4AqrzRSb9A3mqPrsqT/U/Iu/QTRt9BycWRgeRxJCAVNRbn+nFFo3Q4mFp8f72nLBgjTY+3nyIcAALwtq/7cSeHV1XkvP0Ar3GkLOhz9PWSDdp7zmhGozW+BiaYOB1myUzPNhKpKjWXbAcxmsJjOvmWACmCPhjMXnLa+i62ez0fPCmod/agmoAsqNVi6X/eat5/LjWw8y2pCT3MBnQbMm9v2fBgx+0dsyjonfM78rK5BILWoDUO5Lk5laCmGSXCeYBVF/hQdHL7CHWdmRsge9mQWY+oW640CmIFkP2d3Zfzt0ijHEmCR5oYtNRDcwZf6FZTMZb2W6qh19cAcpnITCYq0Cfoe/XeKAUQqpdBK+iB6ygi3i38XeZx0oRXmXFMotiXa3EYBoevgD4LB7hWr8biB6TqvKSeA3n1pcQNrBy39/t28lvVzLAtmiC7eEtTJeDlg5+f9sv8gxrerU6TlyIjvZGQoySfHZo5P41JtYuOPPawHXAtm33YUcztCXGxmPt1qjrozSaUE/f9AHRCT4DcJfAKkDqXsznUcjq+aUpC6MpZdegdF5fzA39HN8JEX/y22kbdfZ+YUTgzaEK0nbm9uwycftkIhPiLMrTXI1a+LZAHYFH9XN0/iPNu5FweXHe/4gKK5ppVQ6fEPvzj/244kGho6kj42mNlLgfr3oneNagRuyKV46SgIH5WGoLBilK+tz2nFgq9dMEMY20M/tmtehKrrEda4zaye+aBvayZeXG/ASxNnPSoGiCEF1OWcIbjC30bQurmiJawt+0sdjdj+2TcCyjHzRHmD
- Mi+YRIcj
- 2pOuf4jYjn24FY+Tmir5WxFXODUV0+Ay4K65b2fe0ZtovpsaueCF6Ozb5NMxWlyM7yMKgGESwVFPNa3KpbeXrQA+u0e66LdgvrZRd8VhviefSqUwrFqE9I9o6mgwuPy+dTQnU/eNj2qfDKOTjOxc3VxNF91nNL/7EBmMMJ+7BQnX9RKMeuN7E4EAlG/1a+KVxxv8ZRzU4zgOQCsWJY6OJJ1nRodOrZb9ObbFZUsdG7nbHH/THqinlSDPZg7hpMHkn0wNcPbDtn2iUGeDn15VgTzgcPY+AVcbB2mGN12ze5uVDS4RPJbNd0WhRe0HBkuHvakfEyvMl1wBXBr0OYQYdPnEwgYxyRZT4ptngRrNKZjDSMJtKUwA5rnO72pHmGXxwH6bLLl6Lur2HLC5Qgx2m8HlkqLt61Vfm7qdLaeaVmgLjYd8MinkWnJ9BG9FnxGhuhXddNTCCk7kezoYFdPBV42/qZP7lW7grwvEjPgO93uMYfDLKA7qlcW397Qb85IZBj3dFxiyfmGeVmCke7JIBRRzcfKWy4W3va5eV2Qq2lOuD9bTNFeLNVnU4ZCb82ZRnSR4fN/9+H72FfpEtKsm11A8F6L5DrldIBwxQEedxymfQaFoCQxmFu9xJn4bp0Bilidm8DD/M4n3FuE6+HcYjnnFEL05KmHGODef2E35f9j/gUh4umxZBhEEUbO+wa3HiRfq06lkgnPtpGWmxXJJE4umgrnzEmJPE0ffYPj+NDRqqS1CFzPT0pY/e8PWXpF1wP7ubLnHqBCMCz/8IM68/Z+aPwH6nGAeiWzzARqsPPhDzKLqg1hQu+ayAx0OEIoQM76By
+X-Rspamd-Queue-Id: 4A53520015
+X-HE-Tag: 1797612690-376575
+X-HE-Meta: U2FsdGVkX1+G9dQBWRl59c7VaFHKyTuhgM6SrwC7XopoAVQQ3rx1S7o1X/PKIrUkOCtfOHeSuT6GKMgXFYgGGZQHLQQqlPRnGWOIjF2GD2yLu3UyknzEFIXxuquqfifP04gYIpAWrmIdIzVVEU2ezagjntenF/lnv0v9cjheaSLQo3sF1tPB78iU2uSu7TcMAtqzrQSG5d6hI97HEmDjj1ehScbgLnnOz++VCbHc883ajL1WWQirBmqVo0TBqRGS3C+9tBgGSaI9HLud2SYtwBKrGh4Z7ePZ2LRlo35Vnd4bZ2oYB1hidiecsX+a9qO2TDPDWt7zUG8hTV3mw/m1QLKQbUjVuBArbBTF1w6iHXQMcuubmeoae3gd/8FrWY+uvQ5z3O9bMRY9SYam1EZpmMj1iCEwmceDZsoe9ga2KMcO500e61BojIzc2ZmLFsv18uqVa8qkn64fj/9TliNc/oxHyUi34/OD4d4xrrD3WImYOXmE8II4rmRIaTvD6f9F6mBqPiZ4ZEpr/XrVsRSHIGhWdPuh5O7Fxg4Y8LYb1ehW9FNjDO939rmgjvD8fl/WlZs/KfxmWe94b3HvwnGzmBkfsVy1Twh04LU3Q2zEOrRTXoZWQHdKQugf6ikSaTTusgfdHtpHjmQahj3O3Bxn71mpWxc4i9ZqPvskLtvaTPkm83Y++kpOnmMWbnds+bZzZsLzbaO22EH0loF7eDqxJyGXRmuTV6alDlkQiWmLn1YBiIzLblog67KbnNowlwzp2p8HR0pCXOgcK5UV9Q4wIYdpCL9Z0SqRYrMRZaFFy3KaSJvllFXIwguO3Vw3mJX9j0TkubZMOHC/Fi5bjPgP3sJWK897qMq3bWPAD6XaAXMfNZb1QWS+DEmPf7NM2a1XEkIPeQPGOoawmossmm3HVsRYnW9uEA/xUTk8XFk90FrDbjAlzJIaIiN4i34NRsIMqQVljP0/MEnEXfIsEfn
+ WSkS3SuJ
+ BgIpUGIE2Z7xG2LNtBbHsl3amncJ29QIUZBpi/IGNK2KRhGT6zZ3ZgXlnQmqG3khjKip9/NLtUCqlZ73Ga6PPOu1M/Q2YXHuv1VdEWZpGO2fXIMB+lb6i1yUhqrHJfZAWPzCv3puxryZ5SuJi3Qy/9gsN16oKLs/6+MLt6Rn7K6mGkTSNxH/sKHUyFoOenAaYa3Pw0Qw3nYol9apYPwLXDF0ByvQWyYgE6WcRx+mlWJM2nhR55ffT7sBh6PZscTfjVpDzEjWaHL7SlxgZcKjE8e7fQwYMaLWLjqLI2n6AVpBkiubNiP83ScLEJZK7yr+rUh0KVSMFQZ9QSqkAmoIA4zppoAOlcnWJJqlnmXjm7UIikzZFdaACR3nj02o5L23EiR1tAw8yAR+tjh3QfAII6s9LFyCiRYHbnggP5JnMjNrOCJN2s9bBhcfHkY3SQlkU7zAOICqg+fnEOm3U5TiOVR1JycGS0Z6kFmPvL+XNtSOyZ5AZibx378GPPF+rS7DKkjpJexAsuZKQJsvXB+1TMyAhpNA29GvZWbySWdR1kPetON1Nt75OfihLIp1S5AG2UQTqn2f8Rt3HtSVtYrrQF82msAak6kld9xsL
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,60 +108,65 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm/percpu: data race on mem_profiling_support in
-  need_pcpuobj_ext()
---
+On Thu, Dec 17, 2026 at 07:08:53PM +0100, Christian Brauner wrote:
+> > > and if someone is permitted to open that
+> > > many files then they can blow up 32-bit counters in vfs (dget(),
+> > > mnt_get()).
+> > 
+> > The dentry's are per file and multiple ones can target the same MM. But yeah,
+> > maybe they need similar care? @Christian?
+> 
+> For dentries we have know about this for a very long time and it was
+> never as straightforward as just widening the count because the spinlock
+> and the int share one cmpxchg'd u64 and struct dentry is exactly 192 B.
+> 
+> And you will all notice very very quickly if we just widen that. The
+> problem is that our unbounded source used to be trivial due to negative
+> dentries. I have patches from Neil in vfs-7.5.lookup which changes the
+> rules so the number of children no longer touches the parent's count at
+> all - something we've done for mounts years ago.
+> 
+> Other sources are references per struct file and references due to mount
+> copies. Mount copies cost twice as struct file in terms of memory.
+> Practically it's limited by RLIMIT_NOFILE, file-max, and nr-open. Even
+> with that completely lifted you'd be looking at 1 TB of files to wrap
+> it twice that for mounts. So I'm assuming worst case: every unprivileged
+> user has no limits whatsoever.
+> 
+> TL;DR for dentries it's not a convenient "just widen" it but the problem
+> is a little less pronounced and we're fixing the one direct source.
+> 
+> Then:
+> 
+> (1) mnt->mnt_count (per-cpu, 32-bit sum)
+>    Cheapest unprivileged avenue: files open on a mount you own in a
+>    userns ~1 TiB and only if all limits are completely lifted
+> 
+> (2) pipe->files (unsigned int)
+>     Cheapest unprivileged way, cost: FIFO opens ~1 TiB and only if all
+>     limits are completely lifted 
+> 
+> (3) inode->i_count (atomic_t)
+>     Cheapest unprivileged way, cost: tmpfs hard links in a userns tmpfs
+>     ~1 TiB the shared anon inode ~2 TiB
+> 
+> (4) sb->s_active
+>     Cheapest unprivileged way cost: 2–15 TiB
+> 
+> (5) inode->i_readcount
+>     Cheapest unprivileged way, cost: 2^31+1 read-only opens with similar
+>     costs as above.
+> 
+> (6) struct file, cred, pid, namespaces, ucounts, fs_struct, files_struct
+>     unaffected
+> 
+> Easy fixes - even though it's unlikely to be a problem - for the
+> non-dentry case: s_active, i_count, pipe->files and the mount counts can
+> just widen without incurring cost (at least on 64-bit).
+> 
+> Now please all go away for Christmas Holidays and leave the LLM
+> spectacle alone for a couple of weeks.
 
-commit e6cddb07f70d8d08c3d8575cc499903ddc0b7b0c
-Author: Suren Baghdasaryan <surenb@google.com>
-
-mm/percpu: allocate obj_exts only if memory profiling is supported
-
-This commit updates need_pcpuobj_ext() to check
-!mem_alloc_profiling_permanently_disabled() instead of
-IS_ENABLED(CONFIG_MEM_ALLOC_PROFILING) so percpu chunks skip allocating
-obj_exts when memory allocation profiling is permanently disabled.
-
-> diff --git a/mm/percpu.c b/mm/percpu.c
-> index 3a42265a79bfc..60439d34040a4 100644
-> --- a/mm/percpu.c
-> +++ b/mm/percpu.c
-
-[ ... ]
-
-> @@ -1304,7 +1305,7 @@ static void pcpu_init_md_blocks(struct pcpu_chunk *=
-chunk)
->  #ifdef NEED_PCPUOBJ_EXT
->  static inline bool need_pcpuobj_ext(void)
->  {
-> -	if (IS_ENABLED(CONFIG_MEM_ALLOC_PROFILING))
-> +	if (!mem_alloc_profiling_permanently_disabled())
->  		return true;
->  	if (!mem_cgroup_kmem_disabled())
->  		return true;
-
-[Severity: Low]
-Can this introduce a data race on mem_profiling_support?
-
-mem_alloc_profiling_permanently_disabled() does a plain read of
-mem_profiling_support without shared locking.  At runtime, percpu chunk
-allocation holds pcpu_alloc_mutex and can race with a failing module load
-clearing mem_profiling_support under codetag_lock and cttype->mod_lock:
-
-CPU0                              CPU1
-pcpu_alloc_noprof()               codetag_alloc_module_section()
-  pcpu_create_chunk()               reserve_module_tags()
-    pcpu_alloc_chunk()                shutdown_mem_profiling()
-      need_pcpuobj_ext()                mem_profiling_support =3D false;
-        !mem_profiling_support  <-- data race
-
-This triggers a KCSAN data-race report.  Using READ_ONCE() in
-mem_alloc_profiling_permanently_disabled() and WRITE_ONCE() in
-shutdown_mem_profiling() would prevent it.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217164853.3671=
-152-1-surenb@google.com?part=3D2
+I have two different ways of redoing the dentry count that I'm
+performance testing. Thanks for the nerd snipe, @David. :P
 
