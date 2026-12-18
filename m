@@ -1,153 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EEFF2606A32D
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:53:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 99250606A333
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:54:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lf5qiOew
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2KH3I9L
 Received: by kanga.kvack.org (Postfix)
-	id D58616B0631; Fri, 18 Dec 2026 14:53:09 -0500 (EST)
+	id 768B26B069F; Fri, 18 Dec 2026 14:54:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D2F4D6B066B; Fri, 18 Dec 2026 14:53:09 -0500 (EST)
+	id 740B16B06A0; Fri, 18 Dec 2026 14:54:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C46256B066D; Fri, 18 Dec 2026 14:53:09 -0500 (EST)
+	id 67D6E6B06A1; Fri, 18 Dec 2026 14:54:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 5F3266B0631
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:53:09 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id D88E91608E2
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:53:08 +0000 (UTC)
-X-FDA: 85558152456.04.7DDBE5F
-Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
-	by imf09.hostedemail.com (Postfix) with ESMTP id E53E314001A
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:53:06 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=lf5qiOew;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf09.hostedemail.com: domain of ackerleytng@google.com designates 209.85.219.52 as permitted sender) smtp.mailfrom=ackerleytng@google.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797623587;
-	b=PsJ7PDsZay8cQ01dc9CsNalAgm64bbIXWQC0OaQIrhAf+Z13GOGsoxsCVBG12hiYX6ZKRx
-	7pRnOUd6ugyUf/FUCxgu6nm09+IZKgBlr91/cwLjE5hzeMzBYdvRgkiOnbFJ4jVoMYzRUO
-	eQEdnVhVm0G/f1OUxarjcrsCetaMHwU=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797623587;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 34EB96B069F
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:54:50 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 712261A098D
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:54:49 +0000 (UTC)
+X-FDA: 85558156698.29.9AB49C7
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf26.hostedemail.com (Postfix) with ESMTP id ABF4F140011
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:54:47 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=L2KH3I9L;
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797623687;
+	b=HAvaH9072PU77nVuwtwmvcR4/EHhKiJ6idKuzcj0cSWxjXcQ5Tz0uLL43o6SMcTgbLy2Dx
+	IPuSfxzV1ZxtdUs1QqB4C0753I/9DiWMo5xjee5JXZsZ9mR6coz8DX6EuJMRZsFxHKBSnh
+	ED240kRQdMT9ifJ8oxa7VMj4to0OpUo=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797623687;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=DR1BtXMkFBvlkFMM39mn6D+lt2Vy04858+sDPBBy/Ic=;
-	b=x64TJQ5b7dwpqzTd2RtOR5kyWJyG+UVMPzv/3IckbHs9dkWJoAiGidHIQlRW7OTl1to+e/
-	lEsXnpiUGITziRiOA5cZP2TAE1wCF5MtrxveO5kbl/fuErm4CuM8j9pjlPftGb/0PAWybL
-	kPevH8SczXC1haKkIvWf9kxzpL/snmU=
-ARC-Authentication-Results: i=2;
-	imf09.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=lf5qiOew;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf09.hostedemail.com: domain of ackerleytng@google.com designates 209.85.219.52 as permitted sender) smtp.mailfrom=ackerleytng@google.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-923e8083cc7so18002106d6.0
-        for <linux-mm@kvack.org>; Fri, 18 Dec 2026 11:53:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797623586; cv=none;
-        d=google.com; s=arc-20260327;
-        b=k7IAPwTYzdJySdAtdZ2H3rQqzXygWQDjSqGjGxsnKMW3O62CnlhZU8x4os77aW8Dce
-         W/Vdm4HQAz1FBshaKxcF/u9XpOFAPlcLDcrs1MnHfUsgelpOhbi7BE1x+sbhb7rQukJ3
-         AGkvm5MgN8Sz5p82xltWlpCPlTRMPc4L9Zw659wiQm3CKETdt2VxXCL8wduBE/MP6Z3X
-         Qcv/WEbhOvayz1kcqUyROAFBLx+JcE8fpzvHeA1meHFmlJruj5OvCT2RWsFAyvy5Uovv
-         I9+/ZYjHKCdVqTqu3FimGCOI/QrIvEgyX+EL8KZ4nEFoTciuRqelI2eUDExE+kgF6Eyb
-         +KmA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=DR1BtXMkFBvlkFMM39mn6D+lt2Vy04858+sDPBBy/Ic=;
-        fh=KjpfhWHsZ2ZXqIMEC11ob+oVP3h1JnlJuEyv7iHbGKI=;
-        b=HkQJ6yZTp3nvE3gXkA3oCx25K75x9J/qqcj4OKbAq/JEnTJ6nenA+VSH3r6Xs1fX8s
-         nCY8HV4XkMktADA0eCKHk39lMzSYY2n7J5G9G9kFxPIpsh6yw6SM04N+exOgSxCjl9D7
-         O1qJ6X2I05qC2Qolbzau8+oCa8IeLyfDs3e8p2SIsGraE8OPS6gLtbV8nwnT7T+3Qaf7
-         fZ8qwwcmHNjMis6aR3JBVkQo2rLX5/0fxEIpuSwhrXhs9tybYaaq47VZzLVBSMzBL7n0
-         H47bMhYvzjzeA9OTtFnwAej5Dce2ILAgkr4ERsZSLALcNpoUW6YqZFtxElTn8JuMYJQu
-         0GVw==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797623586; x=1798228386; darn=kvack.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DR1BtXMkFBvlkFMM39mn6D+lt2Vy04858+sDPBBy/Ic=;
-        b=lf5qiOewwmmU8FAlCGvL8MAWU4kU2yLSWuGEeRNGa7Vaxkz4DM7Z6t9LmaqdscSEcl
-         kDIAIXbOwoT1yQWGlGnR6LxK+Ub+m6ftTYDWI2fRnm+Cae7QULgRj/wFIgexUmoV87Ak
-         LQ1Hjip5MzQ6dDnxFafq3/zkCSfUHnRO7NqvXd4EfkQwKTYn4q9p7NaxXWr8vIjt6AFw
-         trJTFK7roPhLsNVm0dGmswd+X5y1Kq3I1ZBUbALLNakE1iI7jeiQ59U8kwfmqGH/K3nF
-         liwcL7CnvptmfdBaWrXf78nEuJZPi4Hxkt1OIUphsOObKuP2LaJjreQVAZEJHXUDr+yp
-         y6TA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797623586; x=1798228386;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DR1BtXMkFBvlkFMM39mn6D+lt2Vy04858+sDPBBy/Ic=;
-        b=U1Uzwbco/L/EEjF6Y6IO8ERhfn1QoX74M2qOEUBWSgovuJRfDU6ROAJuyZW4Lmg5bC
-         73LjqK04O5aPRI4n2APLO4BQwmSiMTB4p5GUssLqpGRMbOOj6wmE3quf0QNY6MlJeY1M
-         ztI9z/NULxo9TL5s9alqLRnEe8UgK3CFP4xszNT5BQJTWpi0mb9dsYMIy4XUFNgb0w7X
-         eUeKzGGYQ+NpzxkjntvP8QXyBfahzjKLin6OIPLZ4dR3OiSX0UCbyI6p96XQ2RiFP98y
-         2vA1M6whu004xLOCi0ZUdADJcfayCgLCYMMjhzKpkNOdKFt0sydnDb7pkAmbfdX7Bld2
-         Mu0A==
-X-Gm-Message-State: AB4q+uEICyEA416jDJwgwNkjc89T8C009njyzykWkz7T1llg9YZfwjV9
-	T8h0MQkNxL0qi0fxP/IK1EVWmBFsa1fzX07RBlkEriWXnd9oMIolmNIq3ZfulgqcvO6CxPc3IQQ
-	G2BciuvnGGE8amit2c6m4rTQ4QKR1kpuUW5JilN0HBbP8/j9mvaHjMoGT
-X-Gm-Gg: AZFdTZew4Unt3JTxye/4NZIuCQErAqFlFVIvWrAaRQ00O4ExvhCXE4wUueFOYFi1bJZ
-	NkUOQHhQvFgYoz0lFy+PQSTkom7Yt7N+yzi83oS30Li9xDodyOOvleqyWT4ENdkfjsksaPgY6sH
-	pxIH+9bh824WTm3FAsp1VydNEfzMpYcOglVJbvcaY17gz8ceHHhT9G54hsQHR8EKXCFZMfIXXF/
-	t75W0I2IbUQ+IqZ/ut9T7xfycP5hEALRFmSTxGevRAgeT84z9ey/qcKeoPpU/L5Vt+LGruAXsLH
-	by0rkVDBgLS54DMd/t1YX3hjF3veyOb+Rgn5AoAfEdHhZyEtlKEEWJinV789tsACqTTS5hpPG5C
-	a9vnfF0M5QDiVOyj8WVq58Iyxy/lBC+2PQaIapUsY2OJrCc3nBzuORNsaC6mv14aDVyatp3jw1D
-	aUjMbpjvN6PhTpoemWZfHOW+PcTxg46pOYiNBtathf8LKU
-X-Received: by 2002:a05:6214:5913:b0:921:69ec:ebb1 with SMTP id
- 6a1803df08f44-9246044a5aemr59897586d6.12.1797623585272; Fri, 18 Dec 2026
- 11:53:05 -0800 (PST)
-Received: from 176938342045 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 18 Dec 2026 11:53:04 -0800
-From: Ackerley Tng <ackerleytng@google.com>
-In-Reply-To: <d3326f16-8703-496b-bd98-30c30bc28ed4@gmail.com>
-References: <20261213-hugetlb-accounting-v1-0-643564f4f9c6@google.com>
- <20261213-hugetlb-accounting-v1-21-643564f4f9c6@google.com> <d3326f16-8703-496b-bd98-30c30bc28ed4@gmail.com>
+	bh=lHhdzHYKHco7R0W60hy3JX638z32oioaD9JCQ+K+7bQ=;
+	b=5pYL/3EF/W4GW+mZ4iAJwCj2yWUPwRv+7j2c0/IFh/miq5tdq4NdgLQ99ywIDFKOkE7eR7
+	JGH8qqvi0DSQAVvlKXq9mU2D4tl+lUniF/02Iq0h2+xj6j/+XLtQzzABf6Blkv1TqoU4YO
+	SL8NtztjgOelfr8bnxK3S+2BTjmBY2g=
+ARC-Authentication-Results: i=1;
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=L2KH3I9L;
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id CF89C40502;
+	Fri, 18 Dec 2026 19:54:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB3F11F000D9;
+	Fri, 18 Dec 2026 19:54:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797623686;
+	bh=lHhdzHYKHco7R0W60hy3JX638z32oioaD9JCQ+K+7bQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=L2KH3I9L/HkPYMdDdtO5rwt2Ajw80SboMLpsAHlmIpAfvj2QKJnTgabsFlCg8YxOm
+	 AFalApNBeFqP3Kaywflk1d7bS/THRMZsJJ/Yst8iuN5wJsHAw05m6LZLb2TFTbzD29
+	 ocXZtE79JyGDKZ3ndPofoHO44l8ELG3Qeax9HRTUu36bqCGxtLoVgq60P8I/1znGDN
+	 /U2TFgG5cnutu+VpEkK089elewiMYePKm+lbPUAt4jsnei/x/npZKFlgD/o0AVYbjc
+	 dsDiL7fEli0+n3tiT8hiG7/NoCfIY7sXI6KkOklzkVWOHBYCctnZ6zkye9zDcf37Um
+	 F0yAciL8O0dYQ==
+Message-ID: <sashiko-outbox-278587@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC 60/83] fuse: allocate the buffers of a splice
+ without the pipe lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christian Brauner" <brauner@kernel.org>
+Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
+ Mason" <mason@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, "David
+ Hildenbrand" <david@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>, virtualization@lists.linux.dev, bpf@vger.kernel.org, linux-mm@kvack.org, "Jens
+ Axboe" <axboe@kernel.dk>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-60-363587629cf2@kernel.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-60-363587629cf2@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 11:53:04 -0800
-X-Gm-Features: Aa3M54rq6GyVmhWFa5ek2Rl1qplzP3LoWNN6v6Q9Sqwf4oftX3sGufSsk9Am9HM
-Message-ID: <CAEvNRgGM8o2s8xrvzQH6tp_CsvRV4ue_ywfMJ8YxrCXRDcCR0Q@mail.gmail.com>
-Subject: Re: [PATCH RFC 21/21] selftests/mm: add shared unreserved allocation
- rollback HugeTLB test
-To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Shuah Khan <shuah@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@suse.de>
-Cc: linux-mm@kvack.org, linux-kselftest@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Aveline Noir <jm5905938@gmail.com>, 
-	Chris Mason <mason@kernel.org>, David Carlier <devnexen@gmail.com>, Gregory Price <gourry@gourry.net>, 
-	Hanxiang Xu <xuhx@hust.edu.cn>, Hongfu Li <lihongfu@kylinos.cn>, 
-	Jianyue Wu <wujianyue000@gmail.com>, Jinmeng Zhou <zhoujinmeng@bytedance.com>, 
-	Josef Bacik <josef@toxicpanda.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
-	Kaitao Cheng <kaitao.cheng@linux.dev>, Karl Mehltretter <kmehltretter@gmail.com>, 
-	Lance Yang <lance.yang@linux.dev>, Lisa Wang <wyihan@google.com>, 
-	Usama Arif <usama.arif@linux.dev>, Wupeng Ma <mawupeng1@huawei.com>, 
-	Zhao Li <enderaoelyther@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam02
+Date: Fri, 18 Dec 2026 19:54:45 +0000
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: ABF4F140011
 X-Rspam-User:
-X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Stat-Signature: oiz8877pb67m6xr674pyat9sgafaf5u1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
-	autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: 1abdaypbbt618o4b9ijb7hockeuuuxhu
-X-Rspamd-Queue-Id: E53E314001A
-X-HE-Tag: 1797623586-921796
-X-HE-Meta: U2FsdGVkX19lXqR/TUNC167eal9PWv7A4tLBwDeA4J2QVuwNU+ZFZbn1iJm20xi/LMiYdhEO9yfFzXsGnTrseEiY7GOOr7W4u1AR3FxM5lFqnHDU1czFStYhGakVUh3Nl3E2tUz/whRbK9DbCUq8d9bmOAk9OwicgkihOsxq5Fj50qldjA/JzFpy813jfafILUbYVxF1CvwbOv4pujBscQNAxHMuUlIfnvaJpDHKXivz3usNOCDnrXLusKhzBkwKT5N8guI6+99K0fA1VOsAu7FgBtLVAEJeAc6g1nnytjgcn8raOtDRvo71jNfbh5X7biiw7NEnxvVnWQgQn+X6C52qI2uXJliU4Yvxj5d9AYLFrDciRc/FGSW86niMqvmCw9oPuUymutZuG9ekHO/OJvIatFMTzPjA4FMwgrluwZp4MP8PvZZjGRxZfW1aruXK/Mbg4If3zU6HFft9GAOMJw7Lidv5LsOp/YIwhm42ueIa7+hrCzlv1UxJFDReihWEaSDCHFq3eRoddL84tUZY6yIh+OCzJbpNRZs8kam6hsZ/XzgNt402GaNf/+0ZHh/Grom8tg4U/ELq74XiTfMHtF39uOWf7lm0ez7ooWSmSD9sF/w12lUcSU3OWMM498xuZDCMibJp2NQVE9mHkl+TxpNQAWQiWefyfUDkbZ9tV0I0T2D5sd6ZnCI8+GuIoYElNnYHeN+pGYkM6beEmgyRSMsFyaUR85MxQJN45XuPBwxAsbJ+75cHcXKv29EAfus2dpWvtvIdZg+Zy2qrSjWpBTr+F45711YfIQDDySNIJpltjO4Ck/VkQZlrUI4IWrJp0SYUL6iY+LFCeHHVU2uOPEZbIWewDCXeCxImn7qTRnma0gMbbABzVb2FS8nQTZVlxx6bETI9sLoKSB2jL0vpiiJhSvwR66XRdhYrUTwadZbz6u6TnjPUZs7dvd5kMgZuDeJV88ZcP+KNwXTPVnk
- HBEBHtkU
- lImZEfKjU+hoPmQSfpwm2u9PqkremKhw6kSCY5rumJghidMja3edm5DOIHmIL4BAi8GLKMS5O+6nTtGWpBhXRn5Ki0ViLqI03/4H6mkqgbQEaqfQjjjAl1O5Gz9ALe8SEtNMO7ViwCK7LDp5SxYN01zw+hroA9dNNd+nvR+tZojwYsWHmjTGvoZJ6LBd7422cp8yygAoJshVcbUCGpQUKCLwnzZnq4QauulMPFAktIbrmiRqDKqGjksRFCMNQ8b8KNNuS/Ftfa6DN//H5AklIgHxMF2//u7i+UKUHmewLH2kay0a13ySw4+fH7mQlcRQX1eyMgp+27eBOTN+qmPCvHPHPwJT9wW34ouVlvdz6IkNYL6MuCAXUbGYd3pYVaUG7b+953WKiA+klyXto77idP0MjA7QpqFebGcg9nCRObQqPm0av/bYCT2pyaETCsHwG1jm8Uxk1SkshdsRBeXnAhcrN5JMGq6jy+BzRaU/1GscuupKG7EXZN8FmuUxXw09KGLuEsdxlh+xXr0bED6p/uYY3wUelu3J/Askc0kFMXCjhwcGUJkjRKefkt8kJDoeZ3JHKmjWC0IWLeanvgdfa7wg8aWM5xZ2quHwT8RC/mHt9iLA=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797623687-163932
+X-HE-Meta: U2FsdGVkX1+2E1rXwK1mEFvQ5r1Scvj/3TVBY8esGY8dYqZ032GnvOVrmQJMBAutg1tCoCJ2r1dplx8LHYnSlk+T7SHWLGVaAbQHj4LcQI4DTSpp7tO305IW6UQaZ3D4Ok/fHqHNIkbH53V7HaMEFpQ8TfDXiIQP/6KBZmohXaXoqr1eMhCM9h69xP66p/oCpOlP+HFv+EWyBpykyIPXC+ci/wtowqhaP9XTL0wP5EXcorGI3RL+GLbQGXc2mOOnpYnW00vAntFuhRUFBBb8NFyxpxhoay6IjAewVHrbPVCTHqGVuK9PoNCWrI3HFWfm8tMM+syzus0lIF1g1Mygir7sDCanrVimpNPqvpZ35etZ8uPYJ42LKhp39aeWWEL0FYryorb1OFYQtZCY2rkLQD7sbUqgIqdsaQYg+Wsvp/st97n2X5FTQL1JMbIarT/YzzZvv/5gimhX+mp6dUJfvkpzIm5pjGNHGtvRuJXHBuS2o0cD6ekUGbh5b8ctW12QJse0DEvTvZAc4IV/P+atpJlM8QY7lCYXmQtOa8fhJRJRlIH3Uc8EOQ1P+ruJ+V3PKF1wFVKLTWZJGvywgwU9UJxq1j0aLcEZZcclvpLy18MkYINV7OXJG35v5uYx0zfJdUsHT0J32EhHzTeY6pUsinNcf7sXf4pMqQnsoLLduMXT0ORFeWfwqxCw0c2MzSBSWiPhh8mHBTDZWxX/qnsyCN1T0VTaRwGW93r/vO6HX5fJUO7p6DTx6vBglmyNgUFeTJoZg2WMmkr3ssJ7XtyuwimIJeP68buzXMNFXUMYJfzrfkzT5SLLH+tetgZi7IfaLOCh+YERyH+Wv/xQhQReZ5h9AbRYc2w6OferPIkKo4EOSlFTPT2QfiFl9cxAhuUznskHeBluELa+WFmVc1e8NlUijTvnwpiBYj0UWGEaO0oAT8xkJxPbLTBgdINnfxIu2PjaNxtyLKlpITdHVPG
+ Bd/X0icl
+ nnH01kS3mrNemxfyzzAhZjygZ+51m1yuVbIb+DEWAXqlb2rGZAgfzQ60y3O2LZm4AF/7eZA+6rNU3mVKDalZaDrP4Jl8rEdzhXOwqWhA2OSHOqTgTr6r2hturmBj6+JxSgAOqAfdf1iqwYzT/BVDXDg6t9P9n1827AC0pDo+T436frVAwfRslkHR/MQ1oc8bc21t3PEzIk66bNp8OmXC6roTeQLpfuHuL0X6CI5H/NBZmGBN+VVZdCUiELUAJFqS7ZRge+6+mn6M8z/vvvCfVF6DV2HyuFxivk5od8kYQXZRS9hmkYWQ4Xe/vpi9bUM14qnxlqYrjvmZeDUMF8mCDZ0PyysAgq+nF/B7rgPjhpdqT0bwUszRLjumhAsUDqcMtPfaXhTg8+qpgtYVICbOybGfZ1tBlKcR1CZIC1yhV/1oHrbPUTNgZLqrIlbLxlid7NbxHLt9lryWS4E0p2qEN9mE5MOa0B6bo6EhSGHsxxLMakN3yTIEhKHtlu5fS0QV1vq1w4xRA6KqR9fDAeAKhnU7lfqE2BXiCuIARkvQ9cm2oF6Q2FJFHaL120IyzMK9ATWsGbYqnGG4hJWs6BUOpPhW2bd8t5rsd+Vys6HndM7oWel0NhfNg0Hilp7AMIaIYbV3fc5N7R+d9QZ6NjKSA3IQE2WUTLEx/dAyJ4Hs5enOzqwiPh7fa/rQewmi3xNHuEyRlZb3B87MoIyL9HIQa5UHrH3Wsdk4kXYYhLIc4pK/FAdcvCaz6gIhE+FlwpNn/Bdf/26ntd/B5qblR2Llf798aKw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -156,59 +103,110 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-"Jose A. Perez de Azpillaga" <azpijr@gmail.com> writes:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] fuse: linear retry growth in fuse_dev_splice_write() causes
+  allocator churn
+- [Low] fuse: speculative allocation before pipe_wait_unclaimed() wastes
+  allocs
+--
 
-> On 12/14/26 3:56 AM, Ackerley Tng via B4 Relay wrote:
->> From: Ackerley Tng <ackerleytng@google.com>
->>
->> When an unreserved shared mapping allocates a hugepage using a subpool
->> minimum reservation and then fails before instantiating the page, the
->> error path removes the reservation map entry while leaving the
->> restore-reserve flag set on the folio. Freeing the folio then
->> increments the global reservation count without returning the page to
->> the subpool, draining subpool minimum reserves and leaking subpool
->> usage and global reservations that survive unmount.
->
-> if I'm not wrong, with the flag set the entry stays in the reserve map,
-> and truncation gives it back to the subpool, so nothing survives unmount.
->
-> [snip]
->
->> +	nr_rollbacks = variant->min_hpages > 0 ? variant->min_hpages : 1;
->> +	for (i = 0; i < nr_rollbacks; i++) {
->> +		uffd_copy.dst = (unsigned long)addr;
->
-> all the copies hit the same index, so the floor never drains and
-> min_only passes even without David's fix.
->
-> maybe use a different index each time, min_hpages + 1 of them?
->
+commit 18492d303ed9d2ade7b3ea037917360d44ba3505
+Author: Christian Brauner <brauner@kernel.org>
 
-You're entirely, right, thanks for your review!
+fuse: allocate the buffers of a splice without the pipe lock
 
-Even after hitting multiple indices, min_only still passes because with
-min_only, statfs always returns -1 and doesn't expose the subpool's
-used_hpages state (which is what caught the error for the min_and_max
-case).
+This commit moves the pipe_buffer array allocation in
+fuse_dev_splice_write() outside pipe_lock(), using a new
+pipe_buf_usage_lockless() helper to estimate the initial size and
+retrying if the pipe grew while unlocked.
 
-I'll be adding an additional allocation so that we can use the global
-reservation count to expose the accounting error.
+> diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
+> index a93dd7f6fa882..aa67a16c62242 100644
+> --- a/fs/fuse/dev.c
+> +++ b/fs/fuse/dev.c
+> @@ -1903,28 +1903,41 @@ static ssize_t fuse_dev_splice_write(struct pipe_=
+inode_info *pipe,
+>  	if (!fud)
+>  		return -EPERM;
+> =20
+> -	pipe_lock(pipe);
+> +	/* For what is in the pipe now, allocated without the pipe lock. */
+> +	count =3D pipe_buf_usage_lockless(pipe);
+> +	bufs =3D kvmalloc_objs(struct pipe_buffer, count);
+> =20
+> -	/*
+> -	 * This doesn't wait for data but another task may still be at
+> -	 * the tail.
+> -	 */
+> -	ret =3D pipe_wait_unclaimed(pipe, flags & SPLICE_F_NONBLOCK);
+> -	if (ret)
+> -		return ret;
+> +	for (;;) {
+> +		pipe_lock(pipe);
+> =20
+> -	head =3D pipe->head;
+> -	tail =3D pipe->tail;
+> -	count =3D pipe_occupancy(head, tail);
+> -	/* Writers only wait for space if the pipe is full. */
+> -	was_full =3D pipe_full(head, tail, pipe->max_usage);
+> +		/*
+> +		 * This doesn't wait for data but another task may still be at
+> +		 * the tail.
+> +		 */
+> +		ret =3D pipe_wait_unclaimed(pipe, flags & SPLICE_F_NONBLOCK);
+> +		if (ret)
+> +			goto out_unlocked;
 
-I'll hold back on sending out the new revision for now to get more
-reviews and opinions on the direction. :)
+[Severity: Low]
+Does allocating bufs before pipe_wait_unclaimed() waste allocations on
+contended non-blocking splices?
 
-Also, actually imo this test is a little too dependent on uffd to
-exercise something deep within the kernel, I think we should probably
-use a kunit test.
+When the pipe tail is claimed and SPLICE_F_NONBLOCK is set,
+pipe_wait_unclaimed() returns -EAGAIN right away, so every poll pays for
+a full kvmalloc_objs() and kvfree() of the buffer array.
 
-That would require more refactoring of the kernel and the accounting,
-which is perhaps the next phase.
+Also, if this initial kvmalloc_objs() returns NULL under memory pressure,
+the !bufs check below drops the lock and runs a second full GFP_KERNEL
+kvmalloc_objs() even when occupancy has not shrunk, doubling reclaim
+stalls before returning -ENOMEM.
 
-I'm thinking to use this test to check the process of refactoring
-HugeTLB accounting, then as part of that refactoring, also make it
-testable from ground up.
+> =20
+> -	bufs =3D kvmalloc_objs(struct pipe_buffer, count);
+> -	if (!bufs) {
+> +		head =3D pipe->head;
+> +		tail =3D pipe->tail;
+> +		if (bufs && pipe_occupancy(head, tail) <=3D count)
+> +			break;
+> +
+> +		/*
+> +		 * It filled up in the meantime so allocate a bigger one and
+> +		 * check again.
+> +		 */
+> +		count =3D pipe_occupancy(head, tail);
+>  		pipe_unlock(pipe);
+> -		return -ENOMEM;
+> +		kvfree(bufs);
+> +		bufs =3D kvmalloc_objs(struct pipe_buffer, count);
+> +		if (!bufs)
+> +			return -ENOMEM;
+>  	}
 
-> --
-> cheers,
-> jose a. p-a
+[Severity: Medium]
+Can linear growth of count here cause excessive lock bouncing and
+allocator churn under concurrent writers?
+
+If a writer keeps adding buffers while fuse_dev_splice_write() is
+unlocked in kvfree() and kvmalloc_objs(), pipe_occupancy(head, tail) can
+exceed count on every iteration.  That allows up to O(pipe->max_usage)
+lock cycles and O(pipe->max_usage^2) bytes of allocation churn per
+splice(), crossing into vmalloc/vfree above 102 buffers on 64-bit.
+
+Growing count geometrically (capped at pipe->max_usage) or sizing
+retries directly to pipe->max_usage would bound the retries without
+holding pipe_lock() longer.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D60
 
