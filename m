@@ -1,109 +1,105 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 52072606A32E
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 12:19:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7214E606A32E
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 12:21:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a11vsSxw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZOGVc7E
 Received: by kanga.kvack.org (Postfix)
-	id 149AA6B05C2; Fri, 18 Dec 2026 07:18:58 -0500 (EST)
+	id BFE046B0618; Fri, 18 Dec 2026 07:21:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 05E666B0615; Fri, 18 Dec 2026 07:18:57 -0500 (EST)
+	id BAE9C6B0619; Fri, 18 Dec 2026 07:21:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DCA896B0613; Fri, 18 Dec 2026 07:18:57 -0500 (EST)
+	id A9C216B061A; Fri, 18 Dec 2026 07:21:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id E66FF6B0612
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 07:18:56 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 3268AC076F
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 12:18:56 +0000 (UTC)
-X-FDA: 85557007872.03.DE3F45B
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 7565C6B0618
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 07:21:25 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id EC1381C3F78
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 12:21:24 +0000 (UTC)
+X-FDA: 85557014088.25.92BAC3F
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 704F54000A
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 12:18:54 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=a11vsSxw;
+	by imf29.hostedemail.com (Postfix) with ESMTP id 413C512000E
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 12:21:23 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CZOGVc7E;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797596334;
-	b=0UX7N+ot/aboQX42TWE+9UTa/IwqHibLeDjbZ+x8gfQWR8G224PZq41QlVnCp6eC7Dx8/c
-	kKB6H0kRgBZQE6xM3q07vGg30Jz9USD4RBWjqJL+wrlSc4HD8imJzzN/ORh44NBqNB/YKg
-	9E9iuFF0nkhoX2gqZB+oCjbiBY3Y3s4=
+	t=1797596483;
+	b=uCSgWC3H/l17beVSyNiXI4sRvmdP9UMvU/RsQI1PEpL1E5epWKnH2PyPWpSChT8/0bcOdG
+	pmUDoUmzqA8Ig7GmNaI2z0fXePVV/czX2FDNCfDTWasVQMlHFROjCBoypcEzeORLIeYXqz
+	ErRo6jJydqHJvOgykk/MPJjY7niflGY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797596334;
+	s=arc-20220608; t=1797596483;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=DhxjOCvMhsyDHc2EXpBogvHl2UxztIrMcAyHqXZ3Kls=;
-	b=klbyB7i715RrGFKl1zJTiCEnjfqFXZx1elPRFpCUnINSnWs4/gbmY1QTPK92cuylrxCjpr
-	ahQ58WhdUMnNvHih5DR93IpUVspaWRx9qfgOOXlSb+3JVWopkr6ZfS/nfb7kAeuP4RrVkh
-	hI8UoNTEnuLFWthvmr+snH2ohYxSY8c=
+	bh=ad+jazCUXy7L8/Li/yzCBAuUf82KfOTN9X8ySm7RapY=;
+	b=MbbvAzAFaQeIoFNB9n6npEf0kvnH01oAMnKbexkrIWiUiyd6NohQMkdR1B8HJ0hZ/eqHUW
+	cx7NPtuVcZV/cwmiUJ4zomdryKPVrqSVdZJvC6N0EbkoVg2Ee/mth8gtJyEwrl8AkCzkMx
+	e7u73FgGwx2K0u0XUPeehw9LMbR0eSY=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=a11vsSxw;
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CZOGVc7E;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EC725611B1;
-	Fri, 18 Dec 2026 12:18:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 017C81F000D9;
-	Fri, 18 Dec 2026 12:18:51 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A7C33609F6;
+	Fri, 18 Dec 2026 12:21:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13DE91F000D9;
+	Fri, 18 Dec 2026 12:21:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797596333;
-	bh=DhxjOCvMhsyDHc2EXpBogvHl2UxztIrMcAyHqXZ3Kls=;
+	s=k20260515; t=1797596482;
+	bh=ad+jazCUXy7L8/Li/yzCBAuUf82KfOTN9X8ySm7RapY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=a11vsSxw2+Zv62ESvutVLqRg9HRUolEH49gbgBRMvBPApwMHa+3FfncKTxqMol6Yk
-	 cpmluTlnJSA1mO8NDFAIr7lgao3hJGPTQxz6D04evnH5TH2PR0ae5imAameNTOlRlK
-	 rygrO5xBPULuotEP+YKFLY4I/ZQ7AGuJap0qP+njYr5hpcDHrSpjsVADpQngb7PaxM
-	 um6iq5lvmITdRfpHMnZzOT1bUt64QnuQK27Ng77vS6fijjGdBgDTENYvSL8TFGauJs
-	 FPc0KyvRAUC0W3cxDFKMqjkF0bNyz0FHlObZhIBEIxMX6CCivZuZmQsLGtXDf8Fmve
-	 oUoDJZPfDVrHw==
-Message-ID: <sashiko-outbox-277581@kernel.org>
+	b=CZOGVc7EWLKribtcf2Y8WS280s1u0Rq5qcZfyMZce9LwuWZquwzjIgU4u1HUzIY4G
+	 luhIiWkOo/Y3xkU6R/PDMfixXduhiMTnrsA8/EngKp4M/lP7swLcffx7BImUOmNccG
+	 gDcNWOUs+52AsV0Dw16n/esqUfOpfj5d0WxPLozC3UMzXB9Xf2gs87clnSU2zZIbeA
+	 E8eSQV4JYhzdZb8FgSHPw7GulSyWBQk4tSkhppABTd486qIfQq3l/2QNsCM4kUQHUb
+	 0mo8utWa4eTein9EF+Lmd1B6N+TQd77PUVLykgoKF0oyl03vuxWqu3PBcYZ4n9lHAP
+	 XzAsUOuXIgxAg==
+Message-ID: <sashiko-outbox-277587@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 5/5] mm: thp: partial: fix some pte leaks of partial
- folio
+Subject: Re: [RFC PATCH v5 4/6] security: kap: add the securityfs control
+ plane
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Olice Zou" <zoucaox@gmail.com>, "Thomas Gleixner" <tglx@kernel.org>, "Ingo
- Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "H.
- Peter Anvin" <hpa@zytor.com>, "David Hildenbrand" <david@kernel.org>, "Zi
- Yan" <ziy@nvidia.com>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Liam
- R. Howlett" <liam@infradead.org>, "Nico Pache" <nico.pache@linux.dev>, "Ryan
- Roberts" <ryan.roberts@arm.com>, "Dev Jain" <dev.jain@arm.com>, "Barry Song" <baohua@kernel.org>, "Lance
- Yang" <lance.yang@linux.dev>, "Usama Arif" <usama.arif@linux.dev>, "Kiryl
- Shutsemau" <kas@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Chris Li" <chrisl@kernel.org>, "Kairui
- Song" <kasong@tencent.com>, "Kemeng Shi" <shikemeng@huaweicloud.com>, "Nhat
- Pham" <nphamcs@gmail.com>, "Baoquan He" <baoquan.he@linux.dev>, "Youngjun
- Park" <youngjun.park@lge.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, "Lorenzo
- Stoakes" <ljs@kernel.org>, "Rik van Riel" <riel@surriel.com>, "Harry Yoo" <harry@kernel.org>, "Jann
- Horn" <jannh@google.com>, "Suren Baghdasaryan" <surenb@google.com>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Pedro Falcato" <pfalcato@suse.de>
-Cc: linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org, "Olice Zou" <olicezou@tencent.com>
-In-Reply-To: <20261217-partial-huge-v1-5-9a3fbb223444@tencent.com>
-References: <20261217-partial-huge-v1-0-9a3fbb223444@tencent.com>
- <20261217-partial-huge-v1-5-9a3fbb223444@tencent.com>
+To: "HARIHARA SUDHAN. R" <harisudhan@armoriq.io>, bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org
+Cc: "Liam R. Howlett" <liam@infradead.org>, "Serge E. Hallyn" <serge@hallyn.com>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Ben Segall" <bsegall@google.com>, "David
+ Hildenbrand" <david@kernel.org>, "Dietmar Eggemann" <dietmar.eggemann@arm.com>, "Ingo
+ Molnar" <mingo@redhat.com>, "James Morris" <jmorris@namei.org>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Juri Lelli" <juri.lelli@redhat.com>, "K Prateek
+ Nayak" <kprateek.nayak@amd.com>, "Kees Cook" <kees@kernel.org>, "Ketan
+ Bhardwaj" <ketan@armoriq.io>, "Lorenzo Stoakes" <ljs@kernel.org>, "Mel
+ Gorman" <mgorman@suse.de>, "Michal Hocko" <mhocko@suse.com>, "Mike Rapoport" <rppt@kernel.org>, "Paul
+ Moore" <paul@paul-moore.com>, "Peter Zijlstra" <peterz@infradead.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, "Shuah Khan" <skhan@linuxfoundation.org>, "Steven
+ Rostedt" <rostedt@goodmis.org>, "Suren Baghdasaryan" <surenb@google.com>, "Valentin
+ Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>
+In-Reply-To: <20261218115947.11385-5-harisudhan@armoriq.io>
+References: <20261218115947.11385-1-harisudhan@armoriq.io>
+ <20261218115947.11385-5-harisudhan@armoriq.io>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 12:18:51 +0000
-X-Rspamd-Queue-Id: 704F54000A
-X-Stat-Signature: 6j9djq5en5gmziwjgxpctg8xhrqrcr8b
+Date: Fri, 18 Dec 2026 12:21:20 +0000
+X-Rspamd-Queue-Id: 413C512000E
+X-Stat-Signature: 9jdghmktn7w8577fdrtd5rri6aqhdsdq
 X-Rspam-User:
 X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Rspamd-Server: rspam08
-X-HE-Tag: 1797596334-757541
-X-HE-Meta: U2FsdGVkX190CqSqWkcmdgpovNSqyGDZfFA68RNXtDA4QBQ6YnK41Evgf6FPMOJucD8KuCRmVMiFORzbn/BgxJaohyOObm4SkemJhVbYQaqxpyxrKXf8yQp/bEQf/KZEERwdeZCz416alWrntJetghBDDoTPM3jyJmIF5HTxYp1wJq+TczmxVIdIIw6wJl+ptayfuFgWFiKCfkQDiOe6TqHpv4jjGueC+9NGDnk4NWA5C/RcL6DnWCRW+UvQN+Rs09d1czUni1+rRhXVz7rd1fd5OI7InDs+qItau4UvsMatpikahyrneTR35fVpUoLgaZF6SFPHa73dv+y15VqyXJ4fOGhgseKhWo5/U4QT1vshhR2OMlb8/FlcxYe9SKShSmWxbioOfplLMeoxINU8KDDbf4+sGlnGLCIhnHZx9pMnBUL5bm1Ni9zzKHWqlZ2hGiFcLRePiH4wVJDfRHglizCeKr626/hXb47YBqQs1CxsFRiBhx3EF/lf2zE0bNsGrudwEKK7Y07cEu+Qvqo2hjVCbz44b/0iGkWBlno7HjlfTqG4Vuni2dHtLkUF5mCJNaj0UffkwzZamyFiCSvxCcQ6AKiJAlOy24YbhFsfh0qGZzX64MLMlftUHpl9qIDqU3OkEenhGm0V7feJc16iWtptQiisNmwgmTolpp0N1XGJMrPSxk94uY2foY0R4HKHD1uLhLHjmNDGlcgaPKy49Q4r4T7NQSmdEVm7QznmQVyjX75bL4Wzbt/SandEb1eId88kfQAMZung8aq1iV3ADntKmmwhw9NX3JVzUvmQyTW4FNm02Wbv1x/LZBzZpHip44cHwVBC/exsAX1R9jLxL1/zKLKirOBIsVFPwbWK0vTtiMVaA750VQItra3nMc2DR7NlVmF7bpDmXTUXQhYnbX4UjLE9hm9rCsfvs13C994ji1jtwlAC4na23JVP+Pf1YNhM0rchq/4Vrd6BsmF
- 6Syg2GeN
- vSZ0+dytaIpjT9rOC+8Mnw6HthbdbnW6cEW+KdlccS9PtV/OEXBChRHYtq7GAHoIePqshIf+yhlbv6qVUB9O3PyoOQ/M+DsBXtZAr42lfDnEwEBN4L6VaGTK+pxgM68wVVX9BEFJfBFsbkSJWMP7dZjicmqUu2AnBeUnt/9IIgvg/lkeAShglC5pP490VxQCPloCki746b1rN1jWHUz8WDeYivdJX22ccntvM9UKsks5kwAzSO5nK+POeYt2udLl6SVL71oQxJU/em3DaoGFEnYIjLONf3QmK02Kv0En6TXxgSWT92DyhvmC+seBagdOIerc8xyE4xUxbWUEi+RxyEX9zT4Cg9+YYFaRboFPbX8JRyEOdLK8xzO0Dvh07CeVS12/WxvJUZfw+OBnY/K1IvBkweVCm8jjgpuwsDS9KjnwZKWOnr9QjxrYoss+zwTo7ku9mNB5FPbqJMiyf7PNy8215ALxsOP9rTix9NdxfV1PYUw8fIhIU58DRyp9z0k0zQeKcXJ8ruc4NeIfo0oD7usbx+wmyIzVxZt96GyI2De7LMS+rU3zrzOu7NTrl6xBzAThLZAYA6F0gmsei0cuPNMNtFFVVku+Wiaybl5FoeQz0ZuoNUUqrTCwcziC0+U/P5bedzdJl/9XrswuGH6H4/ujLy1JBOXVPq9xmLdOykVDGc+ZW8zFm+YvU/ycDICr3PHod4EGZugv9xkXLx4YOShuUNBmc620AvVbcXUr+9nfZv8TvAmD4W0fv7vbC6Ww0pRHQBNfRMu3jDnoScS85oFxxZUIXQbk6JrKAb7a+pBIQ46LYgjz9cXNXuOn/jMbnV/sOmXLwhEz9bYOJI1btnrbsOvaJNQJG+RVx
+X-HE-Tag: 1797596483-991515
+X-HE-Meta: U2FsdGVkX19j9dt+GS3SaJf9fkJ+ZtI9RoouC1hkfxoe8uAI2awzc3yXtUCpZz3+O9jo+ESxKmPQz7yu4Aa6iJGEhs/81DgS4JDuC0ylNREI4cIR2VRjvud+OKKrpjZeyc7p2WDLqFF3dRd9eVA3i12L/B7cy7Fm8RM233qjtv3NkYfBHCcQcyxwAtpzX8W82wV/puF2Sba4fVN5mhh1etHE9GXAbdiJOgsVN9xSO7NqvFA1a8mKWnPFJpai+aTMykvR0M54iPfHMkDFNzbMcZSFv/7Fbx4H8FactZ7CwL3jgsuAwb8xpifMZFdlJgiKq16GtMyHxcCn+zTV78U10TiPqRzhY1aAKDIY0woP/2tCQLm20Kewal9GZsVPEtDyGGHM8tLAXUo5//No1/6cQX6JJCGf9AAHO63HHkUypXxbnlXSVhMjEmYsUNYJpYXqV+wCkcy9I3EeR1kyV7Ko0l8dtHkpYMGLLQdOKu27IIAPfdkX5Cj7TiINzCcLO2+0pjaszDtq11PkBOZTH6Z3bBha0tC1pdc1a65XhuOCQkd9N67KqpMrjYbt8xySP/22XlPL9couNMpLoy1mJiPsq0Q+oDCd2P2bnH4EkbPhvw/rYgVPCiiZdBQonGIlP3uiPswFLuRWKOH1it7nuzjCOfFQnbEs9r9cV4X9/eOsWWAIBLUOmrGeszMNXySyLJQCFTWI9WOquPtPfsgTqev55F6bbNBWHrZqbgSXrzWnx7ks0bZSAcJenvVSDRYthaDN54HPNxp18Z0CqYnvtLzdvOaGcEsuQL8x7iiOmA+H3E+BOsoRNl8uwKCw9HQaZ/hfKMHgrgDb22qErmhwjdwSCD0gbhSmS7m3uVcq8I6Vqz5DSErVA3LLl2spdONbC8cHTpdL+hQ4OoFcUFquDUurK90aOExVV3LlolnNjX1/q9GXu5osD6sk5kae+lRSqSCBk5WRWpwJFPhbNxTAZly
+ xFaJDg8L
+ 1ZoKCKV81QE7A3/7zSynfDH6jtkdYW3H3sS20BjG3ZDUnjWnvODm5knc48UE7bHVZ7QHq2hj2Z42w1ZdGwiuRM0QDFoAaxYjomzSpcH6Cc+ChQn/wywj4IghLzzygLL6yIYkbA4zZJU54vc27tQc/rQjV5FD2ZII3utu3L+/7lDQNUfzM+bqYzY7THIeGTLFMDV99PwwJn216IyiZYziMU/uFCsrNVvJ6VO/pwQlkI5Un2hg833bXHVj2xk7gKIhCn9roRofENzvVwShkjDSi0ZOY5bOcHW3E+Y+MdU1euAzGHUM2+7mNENxeDDmYyrBjLV84RcFvSAVfssgMbFXIdfjhfNypCjH5R4N32tIH/gZjpcpSfMNX3PbhSqSfYcqQ75UZI0ZRX6YKIyYntlGCaqfXW1CceqTLqVZRcFEYRua/QNRPql7dHvq9xFKnvDyIzsdVFV4qo57XFU5uqUlxctn7J2oh4ukd4tNc/c4EYLM7kkwpo9flWS0oWgoyvGRglEqSRxSuJAvbI10fSkEtTdQZIWoPvTVEW/YPxWVhLeLm3hJQcrgLB5wni2vif+Xxa872a+j8pLp2837GCziU9HaGd7v3+KZVn6tU2MxZHqe/nBdCXoTxypWx+fksIb2V6guW8tgtK/xiznjkvUXLTEOcVmFQPB714deL0n5obxXLwikrfYWoCEhVorii7wc+Hb4dNVuKZB3T6tCf1wX+M2MT42msCoDcIPIkBCRYV2ysBeTmzglJnIFyRmOMF3wynYGWAgdZKxAD08yt/KE6nf9v/wv+HZj78WG7ebArj49G4Ns=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,471 +108,463 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 21 potential
+Thank you for your contribution! Sashiko AI review found 15 potential
 issues to consider:
-- [Critical] mm: partial_meta_fault() overwrites non-present PTEs and
-  markers
-- [Critical] mm: use-after-free on uncounted folio pointer in
-  clear_partial_huge_pmd_lock()
-- [Critical] mm: pmd_partial_thp() misidentifies x86_64 PMD migration
-  entries, crashing
-- [Critical] mm/mremap: missing pmd_present() check corrupts PMD
-  migration entries
-- [Critical] mm: clear_partial_huge_pmd_lock() called without pmd_lock
-  in zap and madvise
-- [High] mm: partial_meta_fault() triggers user WARN_ONCE and wrong
-  is_swap return
-- [High] mm: partial_meta_transfer_huge() warns on legitimate extra
-  folio refs
-- [High] mm: unzeroed tail page 4 private leaks 2MB folios and warns on
-  split
-- [High] mm: partial_meta_fault() and move_page_tables() still loop on
-  relocated swap
-- [High] mm: partial_meta_fault() overwrites non-present PTEs at
-  non-zero indices
-- [High] mm: do_anonymous_page() partial THP bailout bypasses
-  userfaultfd_missing()
-- [High] mm: lockset mismatch and missing PMD rechecks in
-  partial_meta_transfer_huge()
-- [High] mm: partial_meta_transfer_huge() lacks collapse flush, sync,
-  and ptlock check
-- [High] mm: partial_meta_transfer_huge() ignores VMA bounds and PTE
-  protections
-- [High] mm/mremap: pmd_partial_thp() check races with
-  partial_thp_remap_clear()
-- [High] mm: madvise, mprotect, and userfaultfd bypass partial-THP PMD
-  handling
-- [Medium] mm: CONFIG_PARTIAL_THP lacks arch dependency, breaking
-  non-x86 builds
-- [Medium] mm: split_partial_thp_pmd() mishandles special PTEs and
-  ignores split error
-- [Medium] mm: undisclosed WARN_ONCE checks in partial THP fire on
-  normal paths
-- [Medium] mm: unlocked plain PMD reads in partial THP checks race and
-  tear on PAE
-- [Medium] mm/mremap: move_page_tables() skips move_normal_pmd() on
-  partial-THP PMDs
+- [High] security: kap: kapfs omits rmdir, permanently leaking created
+  igroups
+- [Medium] security: kap: detached kapfs_mnt renders root-relative paths
+  in d_path()
+- [Medium] security: kap: kap.procs aliases PID namespaces and leaks
+  unpruned pids
+- [Medium] security: kap: kap_authority_prepare() bounds predicates by
+  next kind not '}'
+- [Medium] security: kap: kap_lock false-shares .bss cacheline with
+  kap_ready
+- [Medium] security: kap: unbounded igroup->pids leak in kapfs_write()
+- [Medium] security: kap: dentry refcount leak on child files in
+  kapfs_mkdir()
+- [Medium] security: kap: data race on kap_task_state with
+  kap_bind_pid_locked()
+- [Medium] security: kap: fork/clone race escapes binding in
+  kap_bind_pid_locked()
+- [Medium] security: kap: global kap_lock held across seq_file retries
+  in kapfs_show()
+- [Medium] security: kap: order-5 contiguous memdup_user_nul() in
+  kapfs_write()
+- [Medium] security: kap: unbounded O(N) kap_igroups scan on hot LSM
+  paths
+- [Low] security: kap: kapfs_write() ignores ppos while kapfs_fops
+  exposes seq_lseek
+- [Low] security: kap: kapfs_write() ignores embedded NULs and
+  empty-line writes
+- [Low] security: kap: global kap_lock held across 64 KiB copy/scan in
+  kapfs_write()
 --
 
-commit c29ff6e0856bba66ea946dd2c51e6d3a38aa9efc
-Author: Olice Zou <zoucaox@gmail.com>
+commit d0a50d832a528d054535ef9562b681b69cfaf571
+Author: HARIHARA SUDHAN. R <harisudhan@armoriq.io>
 
-mm: thp: partial: fix some pte leaks of partial folio
+security: kap: add the securityfs control plane
 
-This commit adds a partial-THP PMD recheck to the zero-page read path in
-do_anonymous_page(), adds a read-only/unshare fallback and refcount check in
-partial_meta_fault() and partial_meta_transfer_huge(), moves the partial-THP
-check in handle_pte_fault() into the non-none PMD branch, and splits
-partial-THP PMDs during mremap() in move_page_tables().
+This commit adds the KAP control plane under /sys/kernel/security/kap, using
+an internal kapfs mount reached through an igroups symlink so userspace can
+create igroup directories with mkdir and configure them through per-igroup
+control files.
 
-> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> index 2fffa1b471bbe..fb3ebeceb8770 100644
-> --- a/mm/huge_memory.c
-> +++ b/mm/huge_memory.c
-> @@ -5800,6 +5800,7 @@ vm_fault_t partial_meta_transfer_huge(struct vm_fau=
-lt *vmf, struct folio *folio,
->  		ClearPageAnonExclusive(folio_page(folio, j));
-> =20
->  	folio_clear_partial_thp(folio);
-> +	WARN_ON_ONCE(folio_ref_count(folio) !=3D HPAGE_PMD_NR);
->  	/* Adjust refcount: 512 PTE refs =E2=86=92 1 PMD ref */
->  	folio_ref_sub(folio, HPAGE_PMD_NR - 1);
-
-[Severity: High]
-Can this WARN_ON_ONCE() fire on legitimate extra folio references?
-
-Holding folio_lock(), pmd_ptl, and ptl does not exclude callers that hold
-an extra reference on the folio, such as a user pinning a mapped subpage
-via vmsplice() or O_DIRECT, or deferred_split_scan() taking a reference
-with folio_try_get() on a folio queued by create_partial_huge_pmd().  That
-triggers a spurious warning (and panics panic_on_warn=3D1 systems), while a
-refcount below HPAGE_PMD_NR would still underflow in folio_ref_sub()
-instead of aborting promotion.
-
-[Severity: High]
-Does clearing PG_partial_thp here leave folio_page(folio, 4)->private
-non-zero when the folio is later freed or split?
-
-partial_meta_transfer_huge() clears PG_partial_thp while the faulted
-counter in folio_page(folio, 4)->private is 512, and
-clear_partial_huge_pmd_lock() does the same before zap_pte_range() can
-decrement it.  Under is_check_pages_enabled(), __free_pages_prepare()
-rejects any tail page with non-zero private via bad_page("nonzero
-private") and leaks the entire 2MB folio; on split_partial_thp_pmd(),
-__split_folio_to_order() hits VM_WARN_ON_ONCE_PAGE(new_folio->private,
-new_head) and leaves order-0 page 4 with a stale private field.
-
-[Severity: High]
-Is partial_meta_transfer_huge() missing the TLB shootdown, lockless-walker
-synchronization, and lock-aliasing check required to replace a live
-PTE-table PMD with a leaf huge PMD?
-
-Calling set_pmd_at() and clearing all 512 PTEs without
-pmdp_collapse_flush() leaves remote CPUs with stale 4KB TLB and PDE-cache
-entries (inc_mm_tlb_gen() does not send shootdown IPIs), and omitting
-pmdp_get_lockless_sync() and mmu_notifier invalidation races with
-gup_fast() and secondary MMUs.  In addition, calling spin_trylock(pmd_ptl)
-without checking ptl !=3D pmd_ptl always fails when split page-table locks
-are disabled and both alias &mm->page_table_lock, permanently preventing
-promotion.
-
-[Severity: High]
-Can partial_meta_transfer_huge() promote a 2MB huge PMD across split VMAs
-and override mprotect() protections?
-
-If a 2MB partial-THP VMA is partially mprotect(PROT_READ) or PROT_NONE,
-change_pmd_range() does not clear _PAGE_PARTIAL_THP and on x86 PROT_NONE
-PTEs remain pte_present().  Faulting the remaining pages in the writable
-half reaches partial_meta_transfer_huge(), which never checks that vma
-covers the full 2MB range or that all 512 PTEs match vma->vm_page_prot, so
-it installs a single writable 2MB huge PMD spanning both VMAs.
-
-[Severity: Critical]
-Can zap_pmd_range() and madvise_free_pte_range() clobber a newly promoted
-2MB huge PMD here?
-
-Both callers invoke clear_partial_huge_pmd_lock(..., true) without holding
-pmd_lock, under mmap_read_lock only, so their unlocked PMD read-modify-write
-races with partial_meta_transfer_huge():
-
-CPU0 (MADV_DONTNEED)              CPU1 (512th page fault)
-zap_pmd_range()
-  clear_partial_huge_pmd_lock()
-    /* no pmd_lock */
-    entry =3D pmd_clear_partial()
-                                  partial_meta_transfer_huge()
-                                    spin_trylock(pmd_ptl)
-                                    pgtable_trans_huge_deposit(pgtable)
-                                    set_pmd_at(..., huge_pmd)
-                                    /* zeroes all 512 PTEs in pgtable */
-                                    spin_unlock(pmd_ptl)
-    set_pmd_at(..., entry)        <-- overwrites huge PMD with deposited
-                                      zeroed PTE table
-
-This leaks the 2MB folio and its PMD rmap, loses user data, and leaves the
-deposited PTE page table live in the PMD while still queued on the deposit
-list.
+> diff --git a/security/kap/kapfs.c b/security/kap/kapfs.c
+> new file mode 100644
+> index 0000000000000..c9f03c2d8c0ac
+> --- /dev/null
+> +++ b/security/kap/kapfs.c
+> @@ -0,0 +1,530 @@
 
 [ ... ]
 
-> @@ -5890,8 +5891,26 @@ vm_fault_t partial_meta_fault(struct vm_fault *vmf=
-, bool is_swap)
->  		return is_swap ? 0 : VM_FAULT_FALLBACK;
->  	}
-> =20
-> -	/* Target PTE already present =E2=80=94 nothing to do */
-> -	if (pte_present(ptep_get(pte_base + index))) {
-> +	cur_pte =3D ptep_get(pte_base + index);
-> +	if (pte_present(cur_pte)) {
-> +		/*
-> +		 * PTE present but not writable =E2=80=94 need to fall back to
-> +		 * normal fault path for COW (do_wp_page) handling.
-> +		 * Clear partial PMD so subsequent faults go through
-> +		 * the normal PTE path directly.
-> +		 */
-> +		if (!pte_write(cur_pte) || (vmf->flags & FAULT_FLAG_UNSHARE)) {
-> +			WARN_ONCE(1, "partial_meta_fault: read-only PTE, "
-> +				  "flags=3D0x%x pte=3D0x%lx addr=3D0x%lx\n",
-> +				  vmf->flags,
-> +				  (unsigned long)pte_val(cur_pte),
-> +				  vmf->address);
-> +			pte_unmap_unlock(pte_base, ptl);
-> +			clear_partial_huge_pmd_lock(mm, vma, vmf->pmd,
-> +						    pmd_start, false);
-> +			return VM_FAULT_FALLBACK;
+> +static int kapfs_show(struct seq_file *m, void *v)
+> +{
+> +	struct kap_file_ctx *ctx =3D m->private;
+> +	struct kap_igroup *igroup =3D ctx->igroup;
+> +	struct kap_bound_pid *entry;
+> +
+> +	spin_lock(&kap_lock);
+> +	switch (ctx->kind) {
+> +	case KAP_FILE_PROCS:
+> +		list_for_each_entry(entry, &igroup->pids, node)
+> +			seq_printf(m, "%d\n", entry->pid);
+> +		break;
+> +	case KAP_FILE_IGFD:
+> +		seq_printf(m, "igroup=3D%s epoch=3D%llu root=3D%s\n",
+> +			   igroup->name, igroup->epoch, igroup->lineage_root);
+> +		break;
+> +	case KAP_FILE_LINEAGE_ROOT:
+> +		seq_printf(m, "%s\n", igroup->lineage_root);
+> +		break;
+> +	case KAP_FILE_AUTHORITY_EPOCH:
+> +		seq_printf(m, "%llu\n", igroup->epoch);
+> +		break;
+> +	case KAP_FILE_AUTHORITY:
+> +		seq_write(m, igroup->authority, igroup->authority_len);
+> +		if (igroup->authority_len && igroup->authority[igroup->authority_len -=
+ 1] !=3D '\n')
+> +			seq_putc(m, '\n');
+> +		break;
+> +	case KAP_FILE_TRANSITION:
+> +		if (igroup->has_sequence)
+> +			seq_printf(m, "last_sequence=3D%llu\n", igroup->last_sequence);
+> +		break;
+> +	case KAP_FILE_MODE:
+> +		seq_printf(m, "%s\n", igroup->revoked ? "revoked" : "enforce");
+> +		break;
+> +	case KAP_FILE_EVENTS:
+> +		seq_write(m, igroup->events, igroup->events_len);
+> +		break;
+> +	case KAP_FILE_EXPIRES_AT:
+> +		seq_printf(m, "%llu\n", igroup->expires_at);
+> +		break;
+> +	case KAP_FILE_DEFAULT:
+> +		seq_printf(m, "%s\n", kap_default_closed ? "closed" : "open");
+> +		break;
+> +	default:
+> +		break;
+> +	}
+> +	spin_unlock(&kap_lock);
+> +	return 0;
+> +}
+> +
+> +static int kapfs_open(struct inode *inode, struct file *file)
+> +{
+> +	return single_open(file, kapfs_show, inode->i_private);
+> +}
+
+[Severity: Medium]
+Can reading kap.events, kap.authority, or kap.procs hold the global kap_lock
+spinlock across repeated seq_file buffer reallocations?
+
+single_open() starts with a PAGE_SIZE buffer and seq_read_iter() doubles it=
+ on
+each overflow, re-invoking kapfs_show() every time.  For a 64 KiB authority=
+ or
+events buffer (or a large igroup->pids list), kapfs_show() reacquires kap_l=
+ock
+multiple times and copies up to 64 KiB or formats all entries under the
+spinlock that also serializes every system-wide fork in kap_task_alloc() and
+every bound-task LSM hook.  Using single_open_size() or a seq_operations
+iterator would avoid holding the global spinlock across retries.
+
+[ ... ]
+
+> +	if (len > (ctx->kind =3D=3D KAP_FILE_INSTALL ? KAP_MAX_INSTALL_BYTES
+> +						 : KAP_MAX_PREDICATE_BYTES))
+> +		return -EINVAL;
+> +	if (ctx->kind =3D=3D KAP_FILE_EVENTS || ctx->kind =3D=3D KAP_FILE_IGFD)
+> +		return -EINVAL;
+> +
+> +	tmp =3D memdup_user_nul(buf, len);
+> +	if (IS_ERR(tmp))
+> +		return PTR_ERR(tmp);
+
+[Severity: Medium]
+Can memdup_user_nul() fail with -ENOMEM or stall in compaction on valid
+kap.install or kap.authority writes?
+
+Writes up to KAP_MAX_PREDICATE_BYTES (64 KiB) or KAP_MAX_INSTALL_BYTES
+(66,560 bytes) request up to order-5 physically contiguous memory through
+memdup_user_nul(), exceeding PAGE_ALLOC_COSTLY_ORDER on 4 KiB-page kernels.
+Using kvmalloc(len + 1, GFP_KERNEL) with copy_from_user() and kvfree() would
+match how kap_authority_prepare() and kapfs_mkdir() allocate large buffers.
+
+> +	kap_trim_newline(tmp);
+> +	if (!tmp[0]) {
+> +		kfree(tmp);
+> +		return len;
+> +	}
+
+[Severity: Low]
+Should kapfs_write() reject empty writes and embedded NUL bytes instead of
+silently returning len?
+
+A newline-only write or NUL-prefixed buffer hits !tmp[0] and reports success
+without validating or updating state, which also makes kap.lineage_root ign=
+ore
+empty writes even though kap.install accepts an empty lineage_root=3D value=
+ to
+clear it.  An embedded NUL after a valid prefix (such as before expires_at=
+=3D in
+kap.install) also silently truncates C-string parsing while reporting all l=
+en
+bytes as consumed.
+
+> +	/* Parse, allocate and compile first: kap_lock is a spinlock. */
+> +	switch (ctx->kind) {
+> +	case KAP_FILE_PROCS:
+> +		rc =3D kstrtoint(tmp, 10, &pid);
+> +		if (!rc) {
+> +			entry =3D kzalloc_obj(*entry, GFP_KERNEL);
+> +			if (!entry)
+> +				rc =3D -ENOMEM;
 > +		}
-> +		/* PTE already present and writable =E2=80=94 spurious fault */
->  		pte_unmap_unlock(pte_base, ptl);
->  		return 0;
->  	}
-
-[Severity: Critical]
-Does partial_meta_fault() silently overwrite non-present PTEs and markers
-at non-zero indices?
-
-cur_pte is only checked for pte_present(cur_pte) and never for
-pte_none(cur_pte).  When MADV_GUARD_INSTALL writes PTE_MARKER_GUARD into an
-unfaulted slot (guard_install_pmd_entry() only aborts on pmd_trans_huge()),
-or when reclaim/migration installs a swap, migration, or hwpoison entry
-without clearing _PAGE_PARTIAL_THP, a subsequent fault falls through to
-map_page and overwrites that entry with a writable present PTE, bypassing
-guard-page SIGSEGV protection and leaking swap slots or corrupting
-migration accounting.
-
-[Severity: High]
-Can unprivileged userspace trigger this WARN_ONCE() on normal read-only or
-unshare faults, and does returning VM_FAULT_FALLBACK break do_swap_page()?
-
-change_pmd_range() does not clear _PAGE_PARTIAL_THP, so mprotect(PROT_READ),
-NUMA-hinting PROT_NONE PTEs, and UFFDIO_WRITEPROTECT routinely leave
-present non-writable PTEs under a partial-THP PMD, and FOLL_PIN|FOLL_LONGTE=
-RM
-sets FAULT_FLAG_UNSHARE even on writable PTEs.  Every such fault triggers
-WARN_ONCE() and tears down the partial PMD; moreover, returning
-VM_FAULT_FALLBACK unconditionally instead of (is_swap ? 0 :
-VM_FAULT_FALLBACK) trips WARN_ON_ONCE(ret) in do_swap_page() when is_swap
-is true.
-
-[Severity: Critical]
-Is clear_partial_huge_pmd_lock() dereferencing a potentially freed folio
-through pte_page->__folio_index?
-
-create_partial_huge_pmd() stores an uncounted raw folio pointer in
-new_pte->__folio_index.  If the folio is migrated and freed by
-migrate_folio_unmap() -> try_to_migrate() (which does not pass
-TTU_SPLIT_PARTIAL_PMD) or swapped out by try_to_unmap_one(),
-_PAGE_PARTIAL_THP stays set on the PMD, and calling
-clear_partial_huge_pmd_lock() here or from move_page_tables() executes
-folio_clear_partial_thp(folio) on a freed or reallocated struct page
-(use-after-free).
-
-[Severity: High]
-Can a relocated SWP_THP_PARTIAL swap entry still cause an infinite fault
-loop after this change?
-
-clear_partial_huge_pmd_lock() clears _PAGE_PARTIAL_THP on the PMD without
-removing pte0's SWP_THP_PARTIAL swap entry.  If mremap() then moves that
-page to a non-zero PTE index in a new PMD, move_page_tables() sees
-pmd_partial_thp(*old_pmd) as false and copies the swap entry verbatim; a
-fault on the remapped page reaches partial_meta_fault(vmf, true) under
-!pmd_partial_thp(*vmf->pmd), which reads ptep_get(pte_base) (index 0)
-instead of pte_base + index, fails pte_same(), and returns 0 without
-clearing the entry, looping forever and leaking the folio ref and rmap.
+> +		break;
 
 [Severity: Medium]
-Neither the WARN_ON_ONCE() in partial_meta_transfer_huge() nor this
-WARN_ONCE() in partial_meta_fault() is mentioned in the commit message, and
-both fire on routine paths (GUP/deferred_split_scan() refs and
-mprotect/NUMA/FAULT_FLAG_UNSHARE faults).  Should these warnings be removed
-or guarded so normal workloads do not trigger kernel warning splats?
+Does igroup->pids leak a struct kap_bound_pid entry for every distinct PID
+written to kap.procs?
 
-[Severity: High]
-Can dropping pte_lock before clear_partial_huge_pmd_lock() race with a
-concurrent 512th subpage fault and promote an already-cleared PMD?
+kap_bind_pid_locked() links each entry onto igroup->pids, and nothing ever
+removes or frees it: kap_task_free() only clears kap_task_state, and rebind=
+ing
+a process to another igroup leaves its entry on the previous list.  Over ti=
+me
+this leaks slab memory, keeps dead or recycled PIDs in kap.procs, and makes
+kap_pid_in_igroup_locked() and kapfs_show() scan an unbounded list under
+kap_lock.
 
-partial_meta_fault() checks pmd_partial_thp(*vmf->pmd) under pte_lock,
-while clear_partial_huge_pmd_lock() clears it under pmd_lock, and
-partial_meta_transfer_huge() never rechecks pmd_partial_thp(*vmf->pmd)
-after acquiring pmd_ptl:
+> +	case KAP_FILE_LINEAGE_ROOT:
+> +		if (strlen(tmp) > KAP_MAX_ROOT_LEN || !kap_valid_lineage_root(tmp))
+> +			rc =3D -EINVAL;
+> +		break;
+> +	case KAP_FILE_INSTALL:
+> +		rc =3D kap_install_parse(tmp, &req);
+> +		if (!rc)
+> +			rc =3D kap_authority_prepare(req.authority, &compiled);
+> +		break;
+> +	case KAP_FILE_AUTHORITY:
+> +		rc =3D kap_authority_prepare(tmp, &compiled);
+> +		break;
 
-CPU0 (RO / UNSHARE fault)         CPU1 (512th subpage fault)
-partial_meta_fault()
-  pte_unmap_unlock(pte_base, ptl)
-                                  partial_meta_fault()
-                                    pte_offset_map_lock(..., &ptl)
-                                    pmd_partial_thp(*vmf->pmd) =3D=3D true
-                                    /* maps 512th page */
-                                    partial_meta_transfer_huge()
-  clear_partial_huge_pmd_lock()
-    pmd_lock()
-    /* clears _PAGE_PARTIAL_THP */
-    spin_unlock(pmd_ptl)
-                                      spin_trylock(pmd_ptl) succeeds
-                                      /* no pmd_partial_thp() recheck */
-                                      set_pmd_at(..., writable 2MB PMD)
-                                        <-- promotes cleared PMD
+[Severity: Medium]
+Can kap_authority_prepare() attach a subsequent predicate's allow or deny
+entries to the preceding predicate when JSON keys precede "kind"?
 
-The same missing recheck lets partial_meta_transfer_huge() promote a PMD
-after zap_pmd_range() clears _PAGE_PARTIAL_THP, causing zap_pte_range() to
-skip zapping the 2MB range.
+Both kap_validate_authority_payload() and kap_compile_kind_array() bound ea=
+ch
+predicate at the next "kind" key rather than the closing brace of the curre=
+nt
+object:
 
-[Severity: High]
-Do madvise(), mprotect(), and userfaultfd() still bypass partial-THP PMD
-handling?
+security/kap/igroup.c:kap_compile_kind_array() {
+	...
+	const char *next =3D strstr(predicate + 1, "\"kind\":");
+	const char *predicate_start =3D predicate;
+	const char *predicate_end =3D next && next < end ? next : end;
+	...
+}
 
-guard_install_pmd_entry(), change_pmd_range(), mfill_establish_pmd(), and
-move_pages_pte() do not check or clear pmd_partial_thp().  As a result,
-MADV_GUARD_INSTALL and UFFDIO_WRITEPROTECT markers are silently overwritten
-by partial_meta_fault(), UFFDIO_ZEROPAGE and UFFDIO_COPY inject zero or
-order-0 pages directly into partial-THP PMDs, and UFFDIO_MOVE fails with
--EFAULT on pte0's SWP_THP_PARTIAL entry.
+For a payload like {"predicates":[{"kind":"file","deny":[]},{"allow":
+["/etc/shadow"],"deny":[],"kind":"exec"}]}, the first predicate's slice
+includes the second predicate's allow array, so validation accepts the
+malformed predicate and compilation applies /etc/shadow to the file hook.
 
-> diff --git a/mm/memory.c b/mm/memory.c
-> index 094dd709bc0f0..1031ba50ddcb2 100644
-> --- a/mm/memory.c
-> +++ b/mm/memory.c
-> @@ -5640,6 +5640,23 @@ static vm_fault_t do_anonymous_page(struct vm_faul=
-t *vmf)
->  				vmf->address, &vmf->ptl);
->  		if (!vmf->pte)
->  			goto unlock;
+[ ... ]
+
+> +	spin_lock(&kap_lock);
+> +	switch (ctx->kind) {
+> +	case KAP_FILE_PROCS:
+> +		rc =3D kap_bind_pid_locked(igroup, pid, &entry);
+> +		break;
+
+[Severity: Medium]
+Can writing kap.procs from a non-init PID namespace alias PIDs in
+igroup->pids?
+
+kapfs_write() checks CAP_SYS_ADMIN in init_user_ns without restricting the
+writer's PID namespace, and kap_bind_pid_locked() resolves pid via
+find_vpid(pid) while storing that namespace-local pid_t verbatim in
+igroup->pids.  A writer in a child PID namespace writing 1 binds that
+namespace's init process while recording 1 globally, colliding in
+kap_pid_in_igroup_locked() and showing up as host PID 1 in kapfs_show().
+Storing struct pid references and translating on read, or rejecting writes
+outside init_pid_ns, would avoid the aliasing.
+
+[Severity: Medium]
+Is there a data race on struct kap_task_state when kap_bind_pid_locked()
+updates live tasks concurrently with LSM hooks?
+
+kap_bind_pid_locked() sets state->active before populating state->epoch and
+state->igroup_name under kap_lock, while kap_ptrace_target() reads all three
+fields without holding kap_lock:
+
+CPU0                              CPU1
+kapfs_write(KAP_FILE_PROCS)
+  spin_lock(&kap_lock)
+  kap_bind_pid_locked()
+    state->active =3D true;
+                                  kap_ptrace_access_check()
+                                    kap_ptrace_target()
+                                      if (child_state->active)
+                                        strcmp(..., child_state->igroup_nam=
+e)
+                                            <-- reads empty name and epoch 0
+    state->epoch =3D igroup->epoch;
+    strscpy(state->igroup_name, ...);
+
+On rebind, strscpy() also overwrites igroup_name concurrently with strcmp()
+and scnprintf() in kap_ptrace_target(), which can misclassify same-igroup
+versus cross-igroup ptrace checks.  kap_lsm_current_active() and
+kap_current_task_active() also perform plain unlocked reads of state->active
+without READ_ONCE()/WRITE_ONCE().
+
+[Severity: Medium]
+Can a concurrent fork() or clone(CLONE_THREAD) escape igroup binding during=
+ a
+kap.procs write?
+
+copy_process() invokes security_task_alloc() (kap_task_alloc()) well before
+attaching the new task to signal->thread_head and the PID tables:
+
+CPU0                              CPU1
+copy_process()
+  security_task_alloc()
+    kap_task_alloc()
+      spin_lock(&kap_lock)
+      /* old->active is false */
+      spin_unlock(&kap_lock)
+                                  kapfs_write(KAP_FILE_PROCS)
+                                    spin_lock(&kap_lock)
+                                    kap_bind_pid_locked()
+                                      for_each_thread(task, t)
+                                        /* misses new task p */
+                                    spin_unlock(&kap_lock)
+  ...
+  /* attaches p to thread_head and PID */
+  wake_up_new_task(p)             <-- p runs unbound
+
+The new thread or child runs with state->active false (or retains the old
+igroup on rebind) without KAP mediation even though kap.procs returned
+success.
+
+[ ... ]
+
+> +	case KAP_FILE_AUTHORITY: {
+> +		struct kap_compiled_authority *old =3D igroup->compiled;
 > +
-> +#ifdef CONFIG_PARTIAL_THP
-> +		/*
-> +		 * Re-check PMD partial flag under pte_lock, same as the private
-> +		 * page path below. create_partial_huge_pmd sets pmd_partial_thp
-> +		 * atomically (under pmd_lock) together with pte0, but only fills
-> +		 * pte0 =E2=80=94 the other sub-page PTEs stay none. Without this chec=
-k a
-> +		 * concurrent read fault that entered while the pmd was still
-> +		 * none could install a read-only zero page into a partial-THP
-> +		 * PTE table, which later forces a spurious partial teardown on
-> +		 * the first write. Bail out and let the fault be re-routed to
-> +		 * partial_meta_fault.
-> +		 */
-> +		if (pmd_partial_thp(*vmf->pmd))
-> +			goto unlock;
-> +#endif
-> +
->  		if (vmf_pte_changed(vmf)) {
->  			update_mmu_tlb(vma, vmf->address, vmf->pte);
->  			goto unlock;
+> +		strscpy(igroup->authority, tmp, sizeof(igroup->authority));
+> +		igroup->authority_len =3D strlen(igroup->authority);
+> +		igroup->compiled =3D compiled;
+> +		compiled =3D old;
+> +		break;
+> +	}
+
+[Severity: Low]
+Does holding global kap_lock across the 64 KiB strscpy() and redundant
+strlen() add avoidable spinlock hold time?
+
+Both this branch and kap_install_locked() copy up to 64 KiB into
+igroup->authority under kap_lock, discard the length returned by strscpy(),
+and immediately rescan the buffer with strlen(), even though authority
+compilation is already done outside the lock to keep the critical section
+short.  Swapping a pre-allocated buffer alongside igroup->compiled (or at
+minimum reusing the returned length) would avoid this work under kap_lock.
+
+[ ... ]
+
+> +static const struct file_operations kapfs_fops =3D {
+> +	.owner =3D THIS_MODULE,
+> +	.open =3D kapfs_open,
+> +	.read =3D seq_read,
+> +	.write =3D kapfs_write,
+> +	.llseek =3D seq_lseek,
+> +	.release =3D single_release,
+> +};
+
+[Severity: Low]
+Should kapfs_write() reject non-zero *ppos or advance *ppos since kapfs_fops
+exposes seq_lseek?
+
+kapfs_write() neither checks *ppos !=3D 0 nor updates *ppos, so a pwrite() =
+at a
+non-zero offset or a buffered write split into multiple write(2) calls (for
+example on a large kap.install payload) is silently processed as a fresh
+offset-0 write instead of failing with -EINVAL or -ESPIPE, breaking the
+single-write atomic contract.
+
+[ ... ]
+
+> +	spin_lock(&kap_lock);
+> +	if (kap_find_igroup_locked(igroup->name))
+> +		rc =3D -EEXIST;
+> +	else
+> +		list_add_tail(&igroup->node, &kap_igroups);
+> +	spin_unlock(&kap_lock);
+
+[Severity: Medium]
+Will the linear kap_igroups scan in kap_find_igroup_locked() degrade hot LSM
+paths as igroups accumulate?
+
+Every mkdir permanently appends a ~132 KiB kvzalloc-backed struct kap_igroup
+to kap_igroups, and once kap_ready is true, every bound-task LSM hook
+(including kap_file_permission() on read/write syscalls) walks kap_igroups
+with strcmp() under global kap_lock.  Because each entry lives on its own
+vmalloc page, lookup latency and global lock contention grow linearly with =
+the
+total number of igroups ever created.
+
+[ ... ]
+
+> +	inode_lock(inode);
+> +	kapfs_instantiate(dentry, inode);
+> +	igroup->dentry =3D dentry;
+> +	for (i =3D 0; i < KAP_FILE_COUNT; i++)
+> +		kapfs_instantiate(files[i], inodes[i]);
+> +	inode_unlock(inode);
+> +	return NULL;
+
+[Severity: Medium]
+Does kapfs_mkdir() leak a dentry reference on each of the KAP_FILE_COUNT
+child control files?
+
+d_alloc_name() returns each files[i] with a reference count of 1, and
+kapfs_instantiate() calls d_make_persistent(), which takes an additional
+reference via dget_dlock(), leaving every child dentry at refcount 2.  Call=
+ing
+dput(files[i]) after kapfs_instantiate() (as sel_make_file() does) keeps
+dentry reference accounting balanced so future removal or unmount will not
+leave dentries pinned.
+
+[ ... ]
+
+> +static const struct inode_operations kapfs_root_inode_ops =3D {
+> +	.lookup =3D simple_lookup,
+> +	.mkdir =3D kapfs_mkdir,
+> +};
 
 [Severity: High]
-Does bailing out before userfaultfd_missing(vma) break
-UFFDIO_REGISTER_MODE_MISSING on a racing read fault?
+Why does kapfs_root_inode_ops omit .rmdir, leaving created igroups impossib=
+le
+to remove?
 
-thp_partial_vma_allowable() does not reject userfaultfd_armed(vma), so a
-concurrent read fault on a VM_UFFD_MISSING VMA that sees
-pmd_partial_thp(*vmf->pmd) here returns 0 without delivering
-VM_UFFD_MISSING.  On retry, handle_pte_fault() routes the fault to
-partial_meta_fault(), which never checks userfaultfd_missing(vma) and
-silently maps a zeroed subpage instead of notifying userspace.
+Every mkdir allocates a ~132 KiB struct kap_igroup, an optional ~65 KiB
+kap_compiled_authority, 11 inodes, and 11 persistent dentries, and permanen=
+tly
+consumes the igroup name on kap_igroups.  Documentation/security/kap.rst
+states that userspace creates and destroys igroups, yet rmdir always fails
+with -EPERM, leaking all per-igroup resources until reboot.
 
-[Severity: Medium]
-Should the unlocked PMD reads here, in handle_pte_fault(), in
-partial_meta_fault(), and in move_page_tables() use pmdp_get_lockless()?
+[ ... ]
 
-Dereferencing *vmf->pmd or *old_pmd without holding pmd_lock races with
-concurrent PMD writers (KCSAN data race), and on 32-bit CONFIG_X86_PAE
-where _PAGE_PARTIAL_THP is bit 57 in the upper 32-bit word, a plain load
-can tear across the two halves of the PMD entry.
-
-> @@ -6737,14 +6754,15 @@ static vm_fault_t handle_pte_fault(struct vm_faul=
-t *vmf)
->  		 */
->  		vmf->pte =3D NULL;
->  		vmf->flags &=3D ~FAULT_FLAG_ORIG_PTE_VALID;
-> -#ifdef CONFIG_PARTIAL_THP
-> -	} else if (pmd_partial_thp(*vmf->pmd)) {
-> -		if (!partial_meta_fault(vmf, false))
-> -			return 0;
-> -#endif
->  	} else {
->  		pmd_t dummy_pmdval;
-> =20
-> +#ifdef CONFIG_PARTIAL_THP
-> +		if (pmd_partial_thp(*vmf->pmd))
-> +			if (!partial_meta_fault(vmf, false))
-> +				return 0;
-> +#endif
-> +
-
-[Severity: High]
-Moving the partial-THP check inside the else branch lets a
-VM_FAULT_FALLBACK return fall through to do_swap_page() /
-handle_pte_marker(), but does partial_meta_fault() actually return
-VM_FAULT_FALLBACK for non-present marker or swap PTEs at non-zero indices?
-
-Because partial_meta_fault() skips the pte_present(cur_pte) block without
-checking pte_none(cur_pte), non-present markers such as PTE_MARKER_GUARD or
-PTE_MARKER_UFFD_WP never fall through here and are overwritten with a
-present writable mapping instead.
-
-[Severity: Critical]
-Can pmd_partial_thp(*vmf->pmd) misidentify a non-present x86_64 PMD
-migration or device-private entry and crash the kernel?
-
-On x86_64, pmd_partial_thp() tests bit 57 (_PAGE_BIT_SOFTW4) without
-checking pmd_present(), and __swp_entry() L1TF-inverts the PFN offset
-across bits 9..58, leaving bit 57 set for every valid physical PFN.  If a
-concurrent migration installs a PMD migration entry, handle_pte_fault()
-calls partial_meta_fault(), pte_offset_map_lock() returns NULL, and
-clear_partial_huge_pmd_lock() runs pmd_page(*pmd) on the inverted swap
-entry, dereferencing an out-of-bounds vmemmap pointer and clearing bit 57
-of the live migration entry.
-
-> diff --git a/mm/mremap.c b/mm/mremap.c
-> index 70b7264aa6bf5..fc855a470e08d 100644
-> --- a/mm/mremap.c
-> +++ b/mm/mremap.c
-> @@ -845,6 +845,17 @@ unsigned long move_page_tables(struct pagetable_move=
-_control *pmc)
->  		if (!new_pmd)
->  			break;
->  again:
-> +#ifdef CONFIG_PARTIAL_THP
-> +		if (pmd_partial_thp(*old_pmd)) {
-> +			/*
-> +			 * the partial-THP huge page being demoted by an
-> +			 * mremap move, clear the partial pmd
-> +			 */
-> +			split_partial_thp_pmd(mm, pmc->old, old_pmd,
-> +					      pmc->old_addr);
-> +			/* Fall through: now a normal PMD of order-0 pages. */
-> +		} else
-> +#endif
->  		if (pmd_is_huge(*old_pmd)) {
->  			if (extent =3D=3D HPAGE_PMD_SIZE &&
->  			    move_pgt_entry(pmc, HPAGE_PMD, old_pmd, new_pmd))
+> +	kapfs_mnt =3D kern_mount(&kapfs_type);
+> +	if (IS_ERR(kapfs_mnt)) {
+> +		rc =3D PTR_ERR(kapfs_mnt);
+> +		kapfs_mnt =3D NULL;
+> +		goto err;
+> +	}
+> +	kapfs_mnt->mnt_sb->s_flags &=3D ~SB_NOUSER;
 
 [Severity: Medium]
-Does adding pmd_partial_thp() calls in generic mm/ code break builds on
-non-x86 architectures?
+Does clearing SB_NOUSER on the detached kapfs_mnt cause d_path() in KAP's o=
+wn
+LSM hooks to render root-relative paths instead of
+/sys/kernel/security/kap/igroups/...?
 
-config PARTIAL_THP in mm/Kconfig has no architecture dependency (such as
-depends on X86_64), while pmd_partial_thp() and _PAGE_PARTIAL_THP are only
-defined under arch/x86/.  In addition, arch/x86/include/asm/pgtable_types.h
-defines _PAGE_PARTIAL_THP as bit 57 without a CONFIG_X86_64 ||
-CONFIG_X86_PAE guard, overflowing 32-bit pteval_t on x86-32 non-PAE.
+kap_igroups_get_link() jumps path lookup onto the detached kapfs_mnt->mnt_r=
+oot
+via nd_jump_link(), and d_path() ignores prepend_path()'s detached-mount
+status, rendering /sys/kernel/security/kap/igroups/<igroup>/<file> as
+/<igroup>/<file> (and / for kapfs_mnt->mnt_root).  Because kap_file_target(=
+),
+kap_lsm_file_path_alloc(), and kap_lsm_check_dir_entry() feed raw d_path()
+strings into policy matching, rules targeting /sys/kernel/security/kap fail=
+ to
+match, naming an igroup "proc" misroutes control-plane accesses through
+kap_path_is_procfs(), and kap.events records misleading root-relative paths.
 
-[Severity: Medium]
-Can split_partial_thp_pmd() mishandle special PTEs or silently leave the
-compound folio unsplit?
+[ ... ]
 
-When pte0 is not a thp_partial swap entry, split_partial_thp_pmd() scans
-present PTEs with raw pfn_to_page(pte_pfn(val)) and folio_get()/folio_put()
-instead of vm_normal_folio(); a special ZERO_PAGE PTE (e.g. from
-UFFDIO_ZEROPAGE) or an order-0 folio at a lower slot causes it to touch the
-special page's refcount and return early on !folio_test_large(folio)
-without splitting the 2MB folio.  It also ignores the return value of
-split_huge_page_to_list_to_order(), leaving the folio unsplit on -EBUSY or
--ENOMEM.
-
-[Severity: Critical]
-Checking pmd_partial_thp(*old_pmd) before pmd_is_huge(*old_pmd) without
-pmd_present(*old_pmd) matches every x86_64 PMD migration and device-private
-entry because L1TF offset inversion in __swp_entry() sets bit 57
-(_PAGE_PARTIAL_THP) for all valid PFNs.  On any mremap() of a migrating 2MB
-THP, split_partial_thp_pmd() -> clear_partial_huge_pmd_lock() treats the
-migration entry as a page-table pointer, dereferencing a bogus vmemmap
-entry and corrupting bit 57 of the live PMD migration entry.
-
-[Severity: High]
-Can this pmd_partial_thp(*old_pmd) check race with
-partial_thp_remap_clear() and relocate pte0's SWP_THP_PARTIAL entry?
-
-move_page_tables() tests *old_pmd without pmd_lock or anon_vma_lock, and a
-non-merging mremap() skips anon_vma_lock in move_ptes():
-
-CPU0 (mremap)                     CPU1 (try_to_migrate_one)
-                                  partial_thp_remap_clear()
-                                    clear_partial_huge_pmd_lock()
-                                      /* clears _PAGE_PARTIAL_THP */
-move_page_tables()
-  pmd_partial_thp(*old_pmd) =3D=3D 0
-  move_ptes()
-    /* moves pte0 swap entry to
-       non-zero slot in new_pmd */
-                                    pte_offset_map_lock()
-                                      /* sees pte0 is none, exits */
-
-A subsequent fault on the relocated address hits partial_meta_fault(vmf,
-true), which only checks pte_base (index 0) and loops forever while leaking
-the folio rmap and refcount.
+> +	WRITE_ONCE(kap_ready, true);
 
 [Severity: Medium]
-Does the trailing else here defeat the O(1) move_normal_pmd() fast path for
-PMD-aligned mremap()?
+Does kap_lock false-share a cacheline with kap_ready and kap_default_closed
+once kap_securityfs_init() enables enforcement?
 
-Even when extent =3D=3D PMD_SIZE, split_partial_thp_pmd() unconditionally
-dissolves the 2MB compound folio into 512 order-0 pages, and the else skips
-the NORMAL_PMD move block right below it, forcing a new PTE page-table
-allocation and up to 512 unbatched per-PTE moves in move_ptes().  Dropping
-the else restores move_normal_pmd() after splitting, or PMD-aligned
-partial-THP PMDs could be moved at the PMD level without splitting.
+In security/kap/igroup.c, DEFINE_SPINLOCK(kap_lock), kap_ready, and
+kap_default_closed are declared consecutively in .bss without __read_mostly=
+ or
+____cacheline_aligned_in_smp annotations.  Once kap_ready is true, unbound
+tasks reading kap_ready and kap_default_closed on the lockless fast path in
+kap_skip_current() suffer cross-CPU cacheline bouncing whenever any CPU
+acquires kap_lock on fork/clone in kap_task_alloc() or in bound-task LSM
+hooks.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-partial-hu=
-ge-v1-0-9a3fbb223444@tencent.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218115947.1138=
+5-1-harisudhan@armoriq.io?part=3D4
 
