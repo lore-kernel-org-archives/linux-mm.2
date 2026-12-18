@@ -1,100 +1,107 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA30A606A32E
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:56:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6DAA1606A32D
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:56:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSw6aShQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HyWLX1IQ
 Received: by kanga.kvack.org (Postfix)
-	id 9B4F46B0629; Fri, 18 Dec 2026 14:55:55 -0500 (EST)
+	id 9684E6B061D; Fri, 18 Dec 2026 14:56:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 966316B0640; Fri, 18 Dec 2026 14:55:55 -0500 (EST)
+	id 9196D6B061F; Fri, 18 Dec 2026 14:56:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 881206B0629; Fri, 18 Dec 2026 14:55:55 -0500 (EST)
+	id 808A96B062A; Fri, 18 Dec 2026 14:56:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 1B0FA6B0629
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:55:55 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 88615160905
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:55:54 +0000 (UTC)
-X-FDA: 85558159428.29.59DD8B8
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf16.hostedemail.com (Postfix) with ESMTP id C1F44180004
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:55:52 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oSw6aShQ;
-	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 5CA966B061D
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:56:20 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id CB3EC4093E
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:56:17 +0000 (UTC)
+X-FDA: 85558160394.12.57491C5
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 3985C1C000A
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:56:16 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HyWLX1IQ;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of kees@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kees@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797623752;
-	b=wqtv70j7NMtTUmm08dhNyDVyGYJnsimrdDX/pSche53YKff+88XE9d9v3F1m5IAGhybIEt
-	2pCbLjOXX1blYgGRx/4LjBW++DhzM981io7BT1/1D/4UWlV2MHjlIcgCH1cd9mOhHOdajB
-	xZjDF0Y1oAb5Ju4eOqm8PUEayHm9EQM=
+	t=1797623776;
+	b=pRHjueKh3sEYYV+jT5dSalk5XykH/9UnM//brLTuxDMnGJx7wdVVMOLMJ6NGXu8p1DSVwf
+	okEwbeMJByfTHCKNosu/uw31y4wIqnZlvykXZfSuE6mnAAXkdlo5Rb2mGwbWwr66e9FBAR
+	AuJzpKyN6BOxzktW/0f3QKpJpKQzkEo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797623752;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797623776;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Ig/DziZNb9CFUQgb7wxASxHZrEuxphJo9kqSYuJ6jbQ=;
-	b=2V2QvsCmwPTncDISOxXokixpFxyLLpg+n3nHq8dxLLWZfewoClo/1It28os39gfGmRupom
-	UmQ6CTuEZoy12iMrxi1uEQuWLO003gO7ZoRuo0MZDEkYR7ZRtbC3QHxU2bPppLTaNHvZg7
-	KMx1V4eYv9hBfuoAxbyqXM0aTugw3r8=
+	bh=pRr+IjxeEpID3dIdjnFZK+aeyNjljCmoQ6QQwNlmL3c=;
+	b=tB0fXlqR/Nw2Ye71FjsGcBCrfWWHFaa3XtyPxhN0JHgBq7Mf2uVpcQELNY8DH0TyaqMP6k
+	k2ncDqBQR50FQkMGl1eRcLFlAjK3rrGUeQ/piVle+nr0x8tiFyalhYSwm+suJbAvl49CRS
+	zgQ+Svyp90kpnweSYTOFOf+WSetiwvg=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oSw6aShQ;
-	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HyWLX1IQ;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of kees@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kees@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 165C8418FE;
-	Fri, 18 Dec 2026 19:55:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C27D1F000DC;
-	Fri, 18 Dec 2026 19:55:51 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id B809360F94;
+	Fri, 18 Dec 2026 19:56:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C3E01F000DB;
+	Fri, 18 Dec 2026 19:56:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797623752;
-	bh=Ig/DziZNb9CFUQgb7wxASxHZrEuxphJo9kqSYuJ6jbQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oSw6aShQUbWNWat3KTFqC3DSg1/QmA2+Ixk4UY4WpBiJGrdWCIOjV4gWBxNsEGScK
-	 mRAJQ0BfzRz+CmafAOK+r743jrpJRNGr4hJkhBlYo/ijCXNreIJnbC1agiGZMrYmlG
-	 L8JpqH5nARsGB36RCBj8aT5hQ3VApAl6S/1MjmxEHleH90CExzXnAJl8ATDk+n9wA1
-	 bdGIe4Mf2k8IcmOO1xq2JBWK+JazKGn77MHDwT+KYCncb025gcUnhpMbNDHU/loJ3d
-	 9HJuxaO7wsrk3wFrba5EiyKLPEDx0NjOxUKM3rSwgua5OPQCPPad//KqbybQmU2LqQ
-	 0nBocdfLwGjjQ==
-Message-ID: <sashiko-outbox-278593@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 61/83] virtio_console: allocate before the pipe is
- locked in splice_write
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christian Brauner" <brauner@kernel.org>
-Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
- Mason" <mason@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, "David
- Hildenbrand" <david@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>, virtualization@lists.linux.dev, bpf@vger.kernel.org, linux-mm@kvack.org, "Jens
- Axboe" <axboe@kernel.dk>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-61-363587629cf2@kernel.org>
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-61-363587629cf2@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797623775;
+	bh=pRr+IjxeEpID3dIdjnFZK+aeyNjljCmoQ6QQwNlmL3c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HyWLX1IQ6g303I1HnR3B1Z/kt0sbm4Rfcq7uCzT+jOxYgGlWAGwX/gminwfj0r5Sd
+	 GnMk8O3JtKZMqUQNPIr5Pn0tQkPmB6SjFC0Js1itFl90yATczXQb4b8ug3Pmel76/D
+	 /ykL6Qxp6OMfm0+s7mhOPOaYZYN3l03bP8R8L4OZEDZPDwefNuNEO7kvnKWWdun7wk
+	 QK++3tQho4xwMk1CKGmxZ6IgISboT0YLekgPeWEMQ675wuXNKsQVgpcOmuRmVnEG9A
+	 jDkVoFK3sEdSNgWI0RYBmVjO/SgXLjeVE+2xW3Gwp5P50gg0n/HxBNaa7wpFyNiR82
+	 W+k9K0Nd/ZWjA==
+Date: Fri, 18 Dec 2026 11:56:15 -0800
+From: Kees Cook <kees@kernel.org>
+To: Karl Mehltretter <kmehltretter@gmail.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
+	David Rientjes <rientjes@google.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	"Gustavo A . R . Silva" <gustavoars@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	linux-hardening@vger.kernel.org, linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org,
+	llvm@lists.linux.dev
+Subject: Re: [PATCH v3 0/5] slab: ZERO_SIZE_PTR alignment and ERR_PTR
+ hardening
+Message-ID: <1797489676.123c392a062150c9@kernel.org>
+References: <20260903203720.63689-1-kmehltretter@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 19:55:50 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: C1F44180004
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20260903203720.63689-1-kmehltretter@gmail.com>
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: b5wewqqsbo44b6kpm94ce3y51i96uh4e
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 3985C1C000A
+X-Stat-Signature: cy8cqh3xzehhx6tpm79331shegjgochn
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797623752-905788
-X-HE-Meta: U2FsdGVkX19sMCQZBBut+Z4inOCHKi7qOGHdOfVfFJ/5As7noeNt8xmef1Kn7byNFVDqLJG2njAcQ/MWJ6525jET795j/oE2Bg3aSJ1LUAB/AEVDf0sXjiRPnFwlW27uhRgW3kk6nDgmMDCbCIuCe70l5RRdKv+zJO5x0uEmYUwfLKDYxLH4mTWTHlIo9WE/GTWto8vK+mvw2FJdjGAUXaJUMwnpAHOF7+I4kdiTIlohyfpvj/l92KVfkAo8uHkxwtQPIfDQAneahYCBM1ozaJoWCLegvOeObBiOtpYOfKy+YkIrwto7pMY23KmtxsiygH7RB4VB3WUjevgkRxVu+/SJom5Jkh18gmgO1SGZLWP4vWmyODQRQviKXr3c9Toe5jLc1B1cflFcCc22oshpfBBE+e3raAozri9+bvADQs14V3bSfpxqvdO4AZSyAiUu2vk58mrluvlWn52SniwwPEGatC8yt01j3FzOiKnUXWPPLhxArl+FcMMqURS6s5dKXU8UVOEnBE+cloT2DosnimsASjNWkVuSdZR6S0I/9ILacYWJ8ugojYsYjGCWxwvIvtL+wx2zAB9a4vJsKMSgb0d4N3tUH7m0uAYxk+WnIqrYdpQEfquH/+wkHgU4xQDuVnHkWn5NwofOfoFh7zjv1vLJfxzTRlhseMJyNNWractE9Ucy1Mpsz2x1NyenGQOs6ExeA72C5MRshoQXDUD3hgzhO3ZatsTwEr95DAPd/Bz2QVzAttBSTko0DqJIdbAgFmCdrj4+K8+kwp4dGQTUXIow+4nb8DVacRdaOZ6nfIedvQPo0888irQACsqkdmqnQhvDDMHKlSyawqdTuvos3OeOwsS0G8ongko2PAlWYI9sRnwmY3oEd5iTFC+QjbB9zqZoyXSIr5ab6xUojaS1xOB+PuGxn3/r7HjYqO2xnFO659jA1PxcY6xQjjPZVYSofte2WaYe6oRbIAaRTB4
- v3fnNwAQ
- xQikR6SMB1UcgDO3bH5H6QQXJSQZwMnaqCVgxCLN50TJI9TVFpFkTTfd5PfWdqbY0E7Cb541DEg8k+UBcTYRgrhRa2cIC+UHv9afpa+CgDFaZyLkYtifPe+MI5kA89EmJwCFbu8lCrQNwaAxTBwi8JHf3ctgl4Sgwg0WebF4Lhmng9UlvFx2+1/beJSl2quXNHEWL63MhZupqt6z2kWPG/CXPGRJIGWONY1hEAwXEdRjb9kXX7EnOduKXasJDsVempA91BDj0Egkz5nVNDTNSm2VeT1//8/pmDFZg9P3/E1PxbUAZgKnCh7syWmBMi2ptbtouY8LRxAYV9ykl3Y8JVw9R0B9QXtc+bSzgO2AjKc/h6YFk+aoHWHmufU74sFHn3n3Bbsu47DCOFFpPoPRJOsvTNv7Sr6oGJYmPfOZbfP8wE/cE43xmDX/r1A3DCE3JZM8N8Vg2XfSR5n+41QfYR3/Vxdainl5E0azi8ZdwHdZp7Q1Dib3Gi4S3tPLJcGANOvQh3Awx/9XasQeOaOu4sVK6T8lit7QRy7YyEjPbQEWpI2pLoWnBJZmqRZI1TE+MjZ0vP04Fsm+iWdBfRmqNjNrq56poiOncjNvWaYl9k0RO8lSCNmA9yvLTFZ6Lr69M5mqR0qXMuXqZlPlJpCfxnk1x7t/XHVo4Xc9gIHwsK3d/OM3Yz4/CpPRwu+V/QFnyemveaZI0FxKR1lIrsL6SY67A0iVe0JVctI+iPZlYmn6NBR3pugVHtWsEoi3LFT9LBd1F2Ajtc9y5ArqviQczXMIaQpgRrpXAekI+ZCVeQExANv1C8/8vmxxbLqnhaHAS6g/6
+X-HE-Tag: 1797623776-700574
+X-HE-Meta: U2FsdGVkX18qN8qNDdHZqbBUIXzm2BgcyQvhLaS5HGV8Y1cypANRlAqVQDZeyJAKZuTOI8Tc/cbV44KUa1hZCCWEMLU7Cyf89W9d+5HCLfrNrg96lFYNBq7ATP/AhH81+27MGjjgCF5CDcIc5r/3c63aFCuV+f9nhQcA9mc8XODr1dKFyhkRoc8rPmlGd+MfZnwarsV1ORfOk9HzxHoWC8xWh8N3QRb5yq9rxGz5ctee+6l0qywxRDkXi6wy78PjmUv2P/AlFwipRgFjFpk/aC4ZR3ccbjwyCifM5dvPutC9YTN52gEEW0Np6mWBqlES3LUYf8yBROyptdQQkXwCIjpP5pRPHYAwoAcdb+gmwArxiyOECANjhkAazIXTOo6hkfZHzgdAEeShybE2p98lAA4PeBxdyDimEN/RiSWTB1naNkgeaDXyhJo29poNYSiwCxunG9Marj0/5nKgziziDhCE5IRg6p7CSbQdCzFpwa9EtYyT69Ov/cRj7alepMfw8RBvcnWJKibVupc90bFO+2v2hnOZYZ93+F/2WRB3Zt5HOmfXdmNQ9RiT8313bG/wS70e7N+33Dln7h2zfq+UxDXjDH3QWliWBZvxsc0WTnIdKEfI+o1Z+w5bzNpywoo8xqoBHL6D2GBT12zeqGX8pDHmiwn4RPcn+3RDt595UMrI9vCuUtL7VfGGmEjoeyqJS9Y6zhAXaVAXDoR8NNLn9FwdUTd54KE8L4YytbX3VL0rfSS3zTweOyR/9zC60kBpRf5bOiZcQKBWGrZ8b6Db8m78ZNF38CCD1JghjdC6TJrQF//aaFzJ9AaA84WkidOmwSbHiJSOP7E2DrFpcxcAwYJToQIf423itGZqpnPFBy2gnW6+CIwTc7gffvVuThbTmTqRXf8G6nJNMwMPUX4Ta/rl2UY9jM+EK/HHux4fByr1CVVWVXqRJXdbQXKw0Ot/FUkj91XpAb3fDBdZYVj
+ K2jlr8QK
+ Par0nKKpKZxGVPc5/luyB+o0P5IJymOaBGfMo1uriP+b5UujS+Zd1a+XAJ0NV560WGEYXn0sJ+DbDTkrYhWpxUdE6cSpJReqYMSeukg7oZ23W2sIoLaV5qjpAu0+inlasD3FN8dC2Iyu9kNMRNWgATp7OF4AbLgyjsvvFLnoAA6qcCj8lo+TIIibO4kcKAV9qhHgfxsZXYqIEBL24fiENfoYfJX3BDowQS+ueumIG+jLTDYlbezfGSj0oxKmd1bmyJexJER6CD+7CQNZEPBNleQAYxtLLDUCN/rhLv/exJ5/AmIyLaBpr22KvZC/j76jxpkLUrzq5m9snrWF+l2ndhiiXS7VkafBJWexJa3ExMbHR5QHehTYJoontVXbpcsm69uV8qn+gwwrdgOe638CYzv3I3P1mAz+SydW4drKrI48lgpkl0vjUwaLSOEtRhin9uem+e7bJNiVjSthM2bH9riUxqECm0V8/0X6zxMxRDSptuLu7v5GXBIzRp0TZwIjPoMwXBAcSiceeRLAhJbDWa2TLZg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,129 +110,30 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] virtio_console: missing sg_mark_end() in
-  port_fops_splice_write()
-- [Medium] virtio_console: unbounded eager page pre-allocation in
-  port_fops_splice_write()
---
+On Thu, Sep 03, 2026 at 10:37:15PM +0200, Karl Mehltretter wrote:
+> Patch 2 limits ZERO_OR_NULL_PTR() to NULL and ZERO_SIZE_PTR. Patch 3
+> handles ERR_PTR explicitly in kfree() and hardened usercopy, without
+> giving ERR_PTR special meaning to other users such as krealloc().
 
-commit ae1cc17dd503f486b90e6f7e1c5ffd4571f41f4f
-Author: Christian Brauner <brauner@kernel.org>
+Sorry for the slow reply, and thanks for doing this! Keeping ERR_PTR out
+of ZERO_OR_NULL_PTR() makes sense to me, and the usercopy and LKDTM parts
+look good.
 
-virtio_console: allocate before the pipe is locked in splice_write
+I'd lean towards Vlastimil's suggestion to use WARN_ON_ONCE(), though,
+just to avoid potential log spam. As far as fault vs warn, I think it's
+better to warn to make the system survive on what would have otherwise
+wrecked it. And as mentioned, the truly paranoid setups will have
+panic_on_warn already, so no problem with "survive" being bad for them,
+since they won't. ;)
 
-This commit moves the port_buffer and page allocations in
-port_fops_splice_write() ahead of pipe_lock(), pre-allocating a page for
-each pipe buffer currently in the pipe and freeing unused pages after
-pipe_unlock().
+Also, answering Harry's concerns, I'm fine with these changes all going
+via slub (or hardening), too. (It's easier than coordinating 2, or 3,
+dependent sets of patches.)
 
-> diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
-> index 36588f8cefd89..20a5d309d8972 100644
-> --- a/drivers/char/virtio_console.c
-> +++ b/drivers/char/virtio_console.c
+Thanks!
 
-[ ... ]
+-Kees
 
-> @@ -956,36 +955,49 @@ static ssize_t port_fops_splice_write(struct pipe_i=
-node_info *pipe,
->  	if (ret < 0)
->  		return ret;
-> =20
-> -	pipe_lock(pipe);
-> -	ret =3D 0;
-> -	if (pipe_is_empty(pipe))
-> -		goto error_out;
-> -
-> -	occupancy =3D pipe_buf_usage(pipe);
-> +	/*
-> +	 * Allocate a page for each buffer that is in the pipe now, without the
-> +	 * pipe lock.
-> +	 */
-> +	occupancy =3D pipe_buf_usage_lockless(pipe);
-> +	if (!occupancy)
-> +		return 0;
->  	buf =3D alloc_buf(port->portdev->vdev, 0, occupancy, GFP_KERNEL);
-> +	if (!buf)
-> +		return -ENOMEM;
-> +	sg_init_table(buf->sg, occupancy);
-> +	for (n =3D 0; n < occupancy; n++) {
-> +		struct page *page =3D alloc_page(GFP_KERNEL);
-> =20
-> -	if (!buf) {
-> +		if (!page)
-> +			break;
-> +		sg_set_page(&buf->sg[n], page, 0, 0);
-> +	}
-
-[Severity: Medium]
-Can pre-allocating occupancy pages without bounding by len cause quadratic
-allocation churn?
-
-Draining a 256-page pipe in 4 KiB splice() calls now allocates and
-immediately frees tens of thousands of unused pages instead of allocating
-pages lazily in pipe_to_sg().
-
-Using plain GFP_KERNEL after the first page can also stall in direct
-reclaim or invoke OOM instead of falling back to a partial splice.
-
-Concurrent callers on the same pipe can also each allocate occupancy
-uncharged pages outside pipe_lock() while waiting on the lock.
-
-Bounding the pre-allocation by len (and a batch cap) and using
-__GFP_NORETRY | __GFP_NOWARN for n > 0 would avoid these regressions.
-
->  	if (!n) {
->  		ret =3D -ENOMEM;
-> -		goto error_out;
-> +		goto out_free;
->  	}
-> =20
->  	sgl.n =3D 0;
->  	sgl.len =3D 0;
-> -	sgl.size =3D occupancy;
-> +	sgl.size =3D n;
->  	sgl.sg =3D buf->sg;
-> -	sg_init_table(sgl.sg, sgl.size);
-> -	ret =3D __splice_from_pipe(pipe, &sd, pipe_to_sg);
-> -	pipe_unlock(pipe);
-> =20
-> -	if (likely(ret > 0))
-> -		ret =3D __send_to_port(port, buf->sg, sgl.n, sgl.len, buf, true);
-> -	else
-> -		free_buf(buf, true);
-> +	pipe_lock(pipe);
-> +	if (!pipe_is_empty(pipe))
-> +		ret =3D __splice_from_pipe(pipe, &sd, pipe_to_sg);
-> +	pipe_unlock(pipe);
-> =20
-> -	return ret;
-> +	/* The pages it didn't need. */
-> +	for (n =3D sgl.n; n < sgl.size; n++) {
-> +		put_page(sg_page(&buf->sg[n]));
-> +		sg_assign_page(&buf->sg[n], NULL);
-> +	}
-> =20
-> -error_out:
-> -	pipe_unlock(pipe);
-> +	if (likely(ret > 0))
-> +		return __send_to_port(port, buf->sg, sgl.n, sgl.len, buf, true);
-
-[Severity: High]
-Does buf->sg need sg_mark_end(&buf->sg[sgl.n - 1]) before __send_to_port()?
-
-sg_init_table(buf->sg, occupancy) places SG_END at occupancy - 1, and
-sg_assign_page() preserves that marker.  If alloc_page() fails partway or a
-concurrent reader drains the pipe before pipe_lock(), sgl.n is smaller than
-occupancy and the trailing entries hold NULL pages before SG_END.
-
-__send_to_port() passes buf->sg and sgl.n to virtqueue_add_outbuf().
-virtqueue_add_split() and virtqueue_add_packed() size indirect descriptors
-and num_free checks from sgl.n, but walk with sg_next() until SG_END,
-mapping NULL pages in vring_map_one_sg() and overflowing the descriptors.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D61
+-- 
+Kees Cook
 
