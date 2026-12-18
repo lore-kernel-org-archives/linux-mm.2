@@ -1,141 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 41481606A684
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 18:49:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 85B39606A338
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 18:51:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vMrTfVnw;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1UFNrFgN;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vMrTfVnw;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1UFNrFgN
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UiBTiEN/
 Received: by kanga.kvack.org (Postfix)
-	id 3EF826B0626; Fri, 18 Dec 2026 13:49:43 -0500 (EST)
+	id 2BB856B0638; Fri, 18 Dec 2026 13:51:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3A0C46B0627; Fri, 18 Dec 2026 13:49:43 -0500 (EST)
+	id 26C196B0639; Fri, 18 Dec 2026 13:51:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 28F0A6B0628; Fri, 18 Dec 2026 13:49:43 -0500 (EST)
+	id 15AD26B063A; Fri, 18 Dec 2026 13:51:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 06B366B0626
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 13:49:42 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 83D68A08D0
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 18:49:42 +0000 (UTC)
-X-FDA: 85557992604.04.5BC05C8
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 1348E140010
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 18:49:39 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=vMrTfVnw;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=1UFNrFgN;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=vMrTfVnw;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=1UFNrFgN;
-	dmarc=none;
-	spf=pass (imf23.hostedemail.com: domain of jack@suse.cz designates 195.135.223.131 as permitted sender) smtp.mailfrom=jack@suse.cz
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id DCE006B0638
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 13:51:35 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 5979C1C4197
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 18:51:35 +0000 (UTC)
+X-FDA: 85557997350.19.6D7E131
+Received: from mta1.migadu.com (out-177.mta1.migadu.com [95.215.58.177])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 18737A0007
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 18:51:32 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="UiBTiEN/";
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf15.hostedemail.com: domain of jp.kobryn@linux.dev designates 95.215.58.177 as permitted sender) smtp.mailfrom=jp.kobryn@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797619780;
-	b=qNo5BbTlrf3zQgBI8jvav876g0FZ+WrSiJtOJcsa5nHHk/NAtUsgleg2H+puCENck8SZRt
-	sXmM81YwqQ1F8lO2cah4YU2Np5MO/xm9QjLcE8uSktSZoN3YWVynq16z7oWXSsB4cLvg6u
-	BdMk+8M79uRcVPP9hGu97Dma2exrCGc=
+	t=1797619893;
+	b=4GbOnC1ume3FfNpTpL1l1lKmqJkImmpEVbjvZ5GEJBkVOHQL7xSJHj9E/9u7UK7OMLX+6M
+	7Zm9V4taUxe7qpHtR4UdjfF1l2Y/xt7GbsXVfyhm+P+xUT28GIdVIpY2hZePDCsYdb4WgG
+	qjqvfhkw9qppDpnR6b+qdTcbbroItro=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797619780;
+	s=arc-20220608; t=1797619893;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9KbRo6Wm65NWfy7vlZrtUAd2s4/84KOHYiJtpE9Ejn0=;
-	b=GMHReRYEceVfstV/CrF0NkMM+soX8ojWHeSU2VoI4ZLukDgvrmwHnAg+voCpjZ1k3vqEPg
-	xzGvr/I2SfexvCvWbDnaBCXagM+LoYPSY4a7sRo2HFXpVq/b/qD+OZSwxu1a7h+PzByg5j
-	CEhyyzlGDLptSPvGmaOpdkfp37qkdxk=
+	bh=khY0CTGHeINYyiiG+p2nVH3d+EqIUPw+/UolhoTDKjk=;
+	b=aU8ROym3FLnv/jSlGvsBjPrY8HVqk/t577pT+dWqeWADRghftI4kr1NipgUSp+YB0lnc8v
+	ae+CTKu0BipxEUkjMD6lDcQAO5kJ4bbrezrhyk8upBQsHXWI6RtR1SHqhmmhdRP1yP75I5
+	kspmVZxVMIcAP9+8eoJ3jKIG4NMb0/Y=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=vMrTfVnw;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=1UFNrFgN;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=vMrTfVnw;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=1UFNrFgN;
-	dmarc=none;
-	spf=pass (imf23.hostedemail.com: domain of jack@suse.cz designates 195.135.223.131 as permitted sender) smtp.mailfrom=jack@suse.cz
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 56C9E1F7CA;
-	Fri, 18 Dec 2026 18:49:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797619778; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9KbRo6Wm65NWfy7vlZrtUAd2s4/84KOHYiJtpE9Ejn0=;
-	b=vMrTfVnwXMBz68ON+dsYKjAstUrWMaUSMkEAJhniCeTsw7Ck2PPZC87uannVTToaPkGri5
-	J7xsONdNcd3wwzJ1lRWLlunu9oRekpR8gSYL2HCNy4WQ6rLEQlbrWWKb+ln67SGEXn3hqK
-	CqC1caaNgAqyvXW17yV9Cgjd998pHwA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797619778;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9KbRo6Wm65NWfy7vlZrtUAd2s4/84KOHYiJtpE9Ejn0=;
-	b=1UFNrFgNc1arP3kXPv7M0S27xWJskr1dTAUUIkj9v+353smO2GetWcKMI8CuG8kqIdzRJI
-	Pdjj+7R+e/rrexCw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797619778; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9KbRo6Wm65NWfy7vlZrtUAd2s4/84KOHYiJtpE9Ejn0=;
-	b=vMrTfVnwXMBz68ON+dsYKjAstUrWMaUSMkEAJhniCeTsw7Ck2PPZC87uannVTToaPkGri5
-	J7xsONdNcd3wwzJ1lRWLlunu9oRekpR8gSYL2HCNy4WQ6rLEQlbrWWKb+ln67SGEXn3hqK
-	CqC1caaNgAqyvXW17yV9Cgjd998pHwA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797619778;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9KbRo6Wm65NWfy7vlZrtUAd2s4/84KOHYiJtpE9Ejn0=;
-	b=1UFNrFgNc1arP3kXPv7M0S27xWJskr1dTAUUIkj9v+353smO2GetWcKMI8CuG8kqIdzRJI
-	Pdjj+7R+e/rrexCw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 42EF6134F4;
-	Fri, 18 Dec 2026 18:49:38 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id qt7lDUKAJWsLewAAD6G6ig
-	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 18:49:38 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id CE9B3192470; Fri, 18 Dec 2026 19:49:37 +0100 (CET)
-Date: Fri, 18 Dec 2026 19:49:37 +0100
-From: Jan Kara <jack@suse.cz>
-To: Nikolai Dokutovich <ndokutovich@gmail.com>
-Cc: Jan Kara <jack@suse.cz>, Ryusuke Konishi <konishi.ryusuke@gmail.com>, 
-	Christian Brauner <brauner@kernel.org>, Al Viro <viro@zeniv.linux.org.uk>, 
-	Matthew Wilcox <willy@infradead.org>, linux-nilfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH 6/6] fs: fix 32-bit truncation of directory page count
-Message-ID: <epdb3vfjp2tuxvyjcu75fwkomf67lkmpex2fi4mw6qgpkkplv4@af4qhwvwa5ar>
-References: <20261218180946.77-1-ndokutovich@gmail.com>
- <20261218180946.77-7-ndokutovich@gmail.com>
+	imf15.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="UiBTiEN/";
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf15.hostedemail.com: domain of jp.kobryn@linux.dev designates 95.215.58.177 as permitted sender) smtp.mailfrom=jp.kobryn@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=dFZ2YaQ7zpuPobgUybdxPxHLHQu2mkNgkIfKxOpATbE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797619888; v=1; x=1798224688;
+ b=UiBTiEN/ri/rHqSgtn4P1u47Dx6PHy5jR/wwMxl0WN+gzVMIBb4bThhE1qjm5YWdhVHSF9OY
+ V3bg/HtL0nrFjcBhjPDPrDBl2k2ExUtEvlYuxQ3p0pkizNkqPqxfMLC3V7y2Wzomb9HY+VgtrmU
+ E3RTW57Wti+1ZnIlUTb0b9+w=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id f90c3af1a4041913;
+	Fri, 18 Dec 2026 18:51:28 +0000
+X-Mizu-Trace-ID: f90c3af1a4041913
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <8a28bfcb-8404-459b-8ccb-c145b13b754c@linux.dev>
+Date: Fri, 18 Dec 2026 10:51:21 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218180946.77-7-ndokutovich@gmail.com>
-X-Rspamd-Action: no action
-X-Spam-Score: -11.51
-X-Spam-Level: 
-X-Rspamd-Server: rspam04
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v2 0/4] uprobes: Don't stall fork() when
+ mmap_lock is busy
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com,
+ peterz@infradead.org, jannh@google.com, eddyz87@gmail.com, memxor@gmail.com,
+ mhiramat@kernel.org, jolsa@kernel.org, akpm@linux-foundation.org,
+ liam@infradead.org, surenb@google.com, david@kernel.org, vbabka@kernel.org,
+ hughd@google.com, kees@kernel.org, mingo@redhat.com, tglx@kernel.org,
+ x86@kernel.org, gourry@gourry.net, martin.kelly@crowdstrike.com,
+ andrey.grodzovsky@crowdstrike.com, linux-open-source@crowdstrike.com,
+ linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261216034126.786115-1-jp.kobryn@linux.dev>
+ <DNMI008AK7YW.1EILB8ME2WB5D@gmail.com>
+ <af0c8f42-5a02-4c19-9e78-ff5acd6b10af@linux.dev> <ayVQdeotgdsx7ZI9@gremlin>
+ <1e514b3b-1661-4913-9cb9-d8d32ff5b534@linux.dev> <ayV0ZGOfSrMpPRdE@gremlin>
+ <ayV13vZnYfP-M4NO@gremlin>
+Content-Language: en-US
+From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
+In-Reply-To: <ayV13vZnYfP-M4NO@gremlin>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: 1348E140010
-X-Stat-Signature: 5tpkfwm73jhzbmxqqi7xxjonwpbopefw
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797619779-839861
-X-HE-Meta: U2FsdGVkX182n9sP695aQ9sc2gLtXyTKd5wV/BJeLq+Uz3AkbSmfiRRfHW/VpRcZV2/3k6EHgif+riydnHZRaj4eerd7T9aP6O4MKQt/m4OVlH/6ZFqA0IX0GuDvo+c3ZCAehOjBL1i8wG5TjeenxbvmnaqjExH4bTDkvLB1bmuJzUf5FbvjjB3+8FwQ3owH6JjGmwZjeF/GBV4Tclbc1UV2ACprB8sNauFZlhlSAqyPlZA7HQEN3opxKbM1vYIgIKryk/FX+R6t/AsWDlzqi4k/Acq+V4wvEazXE5NYb9cbCaA1JFwoAQER7ZgWDbGjyQ3QDLULbxavGus0kaxXiZ4vm1sTp0dSQ3O5vwhRSeUe4wzkefVh/dSt7nQs/UgxoD5OZ/08EzU4dcnhIf3R/1xONor3iz4xZM89g9Vr9LDQyflWIuoRdo7akj+YIx6A+a5UVoK3Ker7ecyaClWwAeJWwCl4LQZVOg/6IP1K7IlZ8bvmoFjmJvclS5uqhUaOX6IOq8yKoSO6a6cKXtk967X5z4FBNhXBF7pwjYl++TMzCExSl36C0c44ofA3u75LYLBr6WlkeKLTpkHYOuHF1IWyDj3nB8kDeZr+UluV6wiScKCyvVrtRn/KQ9D3aQHKgO6xYulMUk1jImOCkrWf8jFe1onKQdp9uKj4i9T3B4zUcKgaPq2iUNtO7GkSbJ+fbH8Kt5kmvpi+8+qpInzOY1+08mNm+Wgt2NPc6neuDFN2h/hhi/YPNa0G28nziQ0EmdyfTu/elssq0AUaCvsSw3VsaGTDHjL6jI+Aw4MI+exixq0Parryowy6tUviAofGzM/izCwOQuPS6+KuXqeeGX/eYFAjGzhX1mfhmIYE2kIRZ/9hwL//Yz2TF5yv7z/hbXwWlDk4IadbUjJyAxPrCb0OP8e5bNCpgr754d3LawXwK7WZ8HY7EpSWqY0wqR5Oqd7VPORJ6SfY42A7LUR
- fnyBSYih
- HHia1gzGjZK3DS3xRo5sYCvB0ZLuWjBqIub7TOXvKrhRFwARCXO6ia2qvyeFSeXy1GGSNbQHR1knWyNcu8GG0Vz5aFWUwMKVV6hAAXYjkgkPRyYhhHPkzcGz+cXXBdUm0RDHNeAF8QUGhxco6VNM97mTnpINKq7suWwtokuxTaO3RXxts5ExmH3V0gRKihHcNmAR3UlPeslgLglP4ccJ/lJd1marf+fMKl1L7Fesdf8KSJw64A7iNwZhYLHUrr6haZoaE9wa8muFJVZOP9xoYGaENz3EB8l3aFJn+/hGtqoMma3rhvKlGE1u3gnSROxSMCi+rDArY/iqYLQhdMNvJDo8yd34cz0kEdry5KYyrITcnzekqjhSMXFuysIGHBAHbCQ/29adhKkBMI6XC9yUN2lyJITtMuhAtqWtRVZdRyyCaA4+Jazgun5MueZXXxFOQdPMB57WWNjzSChwU0G602qdoek+jaIzRDAv1Mv8LWzlldPQQJxHhcGrpnW3R4pEFqnCCCLPlIVlBtWfZO3CG90pZUj+49GDL6/d699OeZzEx9odR5KUD9/X1I+4rk+j9JC/o
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-Stat-Signature: prq5cejb5gcm6gooqjuuptxhzr8f619e
+X-Rspamd-Queue-Id: 18737A0007
+X-HE-Tag: 1797619892-996307
+X-HE-Meta: U2FsdGVkX19CV1/2/N5hSoIQkgJKXqWneTkQi7E3bFYQRXMqdsTeACsRDPCecP0fLss+rVReT8poN7RG8d6YdKU9e2NqcB78NENABO3UH4VMxxOA0N2GCMnl2qry48otfzPMTKD6tsIZuHH7yoqvpI6Ww/MNixTJ319OMTNefmYm62a9w5hcY3loKAKYi5evuheKcb9/3q9ufIjqYze9GOSxDElKzYLIl7MCtPHs3iFx1CNaRYdE0O/d1KYIG5jXGBnddXXHE5g/oa6361b4rMRIHLiAi8ML1b026xBYa95GF1DC2ejTV0MHu/xWYxXN3Za7bw46c7YUbVN+mGxeC4tivd6m3VGVGmuxF+nnmtMrkZ6GTsS86qh0Nqzw5pfslbZNAb6s7TKf+mDnBHS6R2jC2Kln7YKDW2/mPfUrOTaPQIiAdxqCbiyrtBy4y/O5Z1vYNZeKyjP03F1HW+Ehbo16hYYfMYbBMCAWHkaSK2a5oQHfqyHjoTt2UIi7R+axVup28W6VbqvUlX9Q74rdxvUh1UiKdkY/AI8mzrtGPlmg0J8veMxznoAe8doWefUf4qfTqUtjj+QedgKkJ5fr0muWRHaBdnbl4eC/69kZj0itC+15d391Kei5hKueHsmA5DnlRiOhlqmYI8Ct3DX4n0DhDdcB1J3LMulIQSGdsKDGhgSbK8S1M7Q5wTUoqwgJqJGELiYtWa//3lOmaqADdvGZSxU4NVQB/4pq4qqJGxC+9erLhRnFG9iXAB7WKGN77SCDRRiOx4ErLR+XAaqOkPOr84AbcaIV/X4aYTmbdVlp+6aFrNXAVVBpCDLKZxhrIzXCDY7qEBo+n9bkVGxfrIszKfFetIccY2kq21/ySW2xdcIsrLqXMR6a54KkDCZO8HLRDDZbtPuM4Hcb/qamg9aYUxc9zgAQyTfZV9owYF5i9aygRxkGOfBBOfUt1PRPb8e8jKrxk1dxOAGFcZ7
+ AQmZUokq
+ X6tO1JB2nFc00V3YmSibFIeTRUxLI3mIDO8LqZtaaWsL59mvBnCSMa2pkmkSkblBXuZe6C36Rd3qvciMj0fLuqzqPEkQW1Jbr6J0pXeagoXZIuwD9sQt5KShPWmpnOv1DKp1PbKDguy4jiZuQZJb71+sYwkMoHrRJULbS+umz0vXyifCp9Kz1UU26KhCnfE9HXIkoZuTULgp/e/IvGGscs2qx9fGGenV+yoO0eVcus0Ia4yL52puixN6hgPBlJA0lGe7XUHh/KNxNufhVs86ALASqhEhfcdFJusccJn0KC3mby3uinUrbuKE9netGlzvXRV71B5gMXlY/rQFJDZi/jsE4hk2drGPwwxElRA6OoSXGuSTM4QwjDBXa7UmQ3jWGIwbBn8+ptlfCfeOgn3xhVWXVzPO99KqmUCpC9Gp8JcVxDCH7CJt/DW1Kkf5Rb9X8VIUQoYzY3gYRTXRnwZ7FtjaL7spWtglk36kzhM6IFr9N/tpdHlpw1gMdxNA0qHUU5aj1udOmycc7rzDyJaHdnfMZJarluEOHctN0KUXQpgfjT0cugfr7OjYkrS9jXIUTr1rFupqYkFPgQd2CAzL8NytWNAwOMp8RCwls5l8J+/0f4IQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -144,56 +107,57 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri 18-12-26 21:09:46, Nikolai Dokutovich wrote:
-> dir_pages() computes the number of pages in a directory as:
-> 
->     return (unsigned long)(inode->i_size + PAGE_SIZE - 1) >>
->                            PAGE_SHIFT;
-> 
-> The cast to unsigned long is applied before the shift.  On 32-bit
-> kernels this truncates inode->i_size + PAGE_SIZE - 1 to 32 bits, so a
-> directory whose size exceeds 4 GiB - PAGE_SIZE reports a small wrong page
-> count.  On filesystems supporting large directories this can cause readdir
-> and lookup loops to terminate prematurely (UFS2 and nilfs2 support 64-bit
-> directory sizes and s_maxbytes above 4 GiB).  The preceding patches fix
-> the 32-bit page-index-to-byte arithmetic in ufs_last_byte(),
-> ufs_readdir(), nilfs_last_byte(), ext2_last_byte(), ext2_readdir() and
-> qnx6 last_entry()/qnx6_readdir(), and prevent ext2 directory growth past
-> its 32-bit on-disk size, so that those paths are correct end to end when
-> dir_pages() starts returning the real page count.  Keep the patches
-> together for stable backports so that this patch never exposes those
-> shifts.
-> 
-> At the 32-bit MAX_LFS_FILESIZE limit, the rounded page count still fits
-> in unsigned long.
-> 
-> Perform the arithmetic and shift in 64 bits before converting the result
-> to unsigned long.
-> 
-> Fixes: b57c2cb9ea1a ("pagemap.h: move dir_pages() over there")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
-> ---
->  include/linux/pagemap.h | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
-> index 73af18a37367..76e826cfcbe4 100644
-> --- a/include/linux/pagemap.h
-> +++ b/include/linux/pagemap.h
-> @@ -1632,8 +1632,8 @@ static inline size_t readahead_batch_length(const struct readahead_control *rac)
->  
->  static inline unsigned long dir_pages(const struct inode *inode)
->  {
-> -	return (unsigned long)(inode->i_size + PAGE_SIZE - 1) >>
-> -			       PAGE_SHIFT;
-> +	return (unsigned long)(((u64)inode->i_size + PAGE_SIZE - 1) >>
-> +			       PAGE_SHIFT);
+On 12/18/26 10:05 AM, Lorenzo Stoakes (ARM) wrote:
+> On Fri, Dec 18, 2026 at 06:01:09PM +0000, Lorenzo Stoakes (ARM) wrote:
+>> On Fri, Dec 18, 2026 at 09:54:06AM -0800, JP Kobryn (CrowdStrike) wrote:
+>>> On 12/18/26 7:26 AM, Lorenzo Stoakes (ARM) wrote:
+>>>> On Wed, Dec 16, 2026 at 05:25:05PM -0800, JP Kobryn (CrowdStrike) wrote:
+>>>>> On 12/16/26 2:08 PM, Alexei Starovoitov wrote:
+>>>>>> On Tue, Dec 15, 2026 at 07:41 PM JP Kobryn (CrowdStrike) <jp.kobryn@linux.dev> wrote:
+>>>>>>> Just as v1, this series targets bpf-next so that BPF CI runs the selftest.
+>>>>>>> I can rebase onto another tree if preferred.
+>>>>>>
+>>>>>> Once you respin the patches 1-3 should probably go via tip tree.
+>>>>>> Later selftest/bpf can be applied via bpf-next.
+>>>>>
+>>>>> Ack. Will do.
+>>>>
+>>>> Is this targeting 7.5 or 7.6? I'd like to have a glance over before it goes
+>>>> forwards.
+>>>
+>>> I would say 7.5 as long as timing permits. Also, once we agree on a solution
+>>> and it eventually lands I think it could be a backport candidate. Thoughts?
+>>> I realize I should've probably added a fixes tag.
+>>>
+>>> Take a look at the overall approach though and let me know if it's going
+>>> in the right direction. Aside from fixing the bot comments, the main change
+>>> is that fork() will no longer allocate fixups. I'm going to try and use
+>>> SRCU to keep unregistered uprobes needing fixup around until they get
+>>> resolved.
+>>
+>> Hmm but we're talking about quite a big redesign in v3? It's last working day of
+>> -rc7 and you're talking about a respin right?
+>>
+>> You're also putting a bunch of work in the fork path too potentially here in
+>> dup_mmap().
+>>
+>> I don't want any of that merged until VMA maintainers have had a chance to
+>> review it, and Linus said to send early and not later.
+>>
+>> So can this wait until 7.6?
+>>
 
-Let's use DIV_ROUND_UP_POW2 here and that fixes the overflow as well.
+v3 might not be the final revision anyway so I think that would be ok.
 
-								Honza
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+>> I am also on holiday from, well now at least in theory :)
+
+Enjoy. I'm going to explore the SRCU approach in parallel and I'll just respond
+to this thread letting you and others know how it goes. I'll wait though for
+your input before a v3.
+
+> 
+> I have no issue with you sending patches 1 + 2 separately for 7.5 obviously.
+> 
+
+Let me go ahead and split those off.
 
