@@ -1,108 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7D492606A32D
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 20:01:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B52C606A32E
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 20:02:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ZdxhqDbP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fM6AMQJ6
 Received: by kanga.kvack.org (Postfix)
-	id 5F2AD6B06B4; Fri, 18 Dec 2026 15:01:27 -0500 (EST)
+	id 641296B05DF; Fri, 18 Dec 2026 15:02:10 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5CAA16B06B6; Fri, 18 Dec 2026 15:01:27 -0500 (EST)
+	id 619176B05E5; Fri, 18 Dec 2026 15:02:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4DFE16B06B7; Fri, 18 Dec 2026 15:01:27 -0500 (EST)
+	id 556E36B0608; Fri, 18 Dec 2026 15:02:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 25E476B06B4
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 15:01:27 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 47DDEA0986
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:01:26 +0000 (UTC)
-X-FDA: 85558173372.13.FC9FB14
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf05.hostedemail.com (Postfix) with ESMTP id EAB4F100014
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:01:23 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=ZdxhqDbP;
-	spf=pass (imf05.hostedemail.com: domain of robin.murphy@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=robin.murphy@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 2DA8E6B05DF
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 15:02:10 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 907BF1A09B3
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:02:09 +0000 (UTC)
+X-FDA: 85558175178.19.37FEFC1
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 745BD20017
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:02:07 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fM6AMQJ6;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797624084;
-	b=VK6oY+LMOfxW54f+iw9Hi4eW6VUsZqphiPrkDX1mUE02e0HOc5kQ/ORvTWKLkzv55N1ETo
-	6QFfw51gp8LErdw2NQjDgvZKsKkGf/jg6d3cfaHN2tXuYsqUD3zCSZp9Aa2hDwKiXy6UbU
-	SpyZnOQYUCn8EdIgpKp8TrBPRtTeIe4=
+	t=1797624127;
+	b=310EjOBREoLMZhzLvlUb/q4uc/ydqpgWJqyUxEpTpKVSMV2IWu2sYwnimpPs4Ef3kDcsTr
+	UcU+Q0rty6GfKB5Tw3zvA2aGN4VPxTFnwGozhiqn8sUwEGgUj7LFXRx9MfiS6mFp9vA46C
+	qn+EFXjxK/+Tem6sqKHDKrSJFz7Yb8o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797624084;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797624127;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=dNuHj+MLAgjKs/62BjkkutGmXR0PyFtnXZErmwBVMOY=;
-	b=jo/vlJfERvX4E12XV8kdWQ1/h9Kwxu13wKYw/SYQY4QlTuJmnb8UkouBujeW+DDE2nePh8
-	2U/1IyvqE9WomqLWqbl4NGKxkk+/UieShvUZvDTj+DwjniXLF/XD/J8WfoJil9jdU136dw
-	9mNfjO73hEiPXtAohkx1S8L7wxN9lOM=
+	bh=lMjrNfmOMgIJBrXRGPVanFtm6py+X/T5EhC4Rstuk0Y=;
+	b=LRTutGgSB9uaL5qRVGk5cHCBpblYyonrFplWxZH5kIgG7xq5GXsdPAaD9oPrdjUdgkXo7e
+	eb1ZuWU/RTiNeJHcI1Mk7MgxgQE7Ro7h4r+McxL75z+m7hMb2pjJtngLHo3qiTWaoyY+ej
+	58WlzB6/RewrvADYpxWiowmqfTgWxbk=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=ZdxhqDbP;
-	spf=pass (imf05.hostedemail.com: domain of robin.murphy@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=robin.murphy@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DD0E31476;
-	Fri, 18 Dec 2026 12:01:19 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C6D073F86F;
-	Fri, 18 Dec 2026 12:01:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797624082; bh=PlwHBR61pPchykL3uyi4nC1x7TGp+arF4KCdbfjGgsM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=ZdxhqDbPlVWre0ekbN4NRmJF3lFVopMPDcp2buX/SWELAngTaMSm4QRIk22XtB52k
-	 BWw4rjcNfFFjfLmfoDVWLsEyzgcohkSI71soUtbWvcW8H90IqRYHy9kxNmvxpr10Bi
-	 nLc8Yyaut3Q2G3RjvK9/H7DQ89l+6/dwYuZosrMQ=
-Message-ID: <40aa2e2e-10a3-4a61-b77c-555f8ec1c5ac@arm.com>
-Date: Fri, 18 Dec 2026 20:01:16 +0000
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fM6AMQJ6;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id B9AFA41E89;
+	Fri, 18 Dec 2026 20:02:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7C5A1F000D9;
+	Fri, 18 Dec 2026 20:02:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797624126;
+	bh=lMjrNfmOMgIJBrXRGPVanFtm6py+X/T5EhC4Rstuk0Y=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fM6AMQJ6lBfV55aBDoSfhQYsVoIDXne3yGKGOHyRvryRS8NONK1kF3Bf7PYTLF68g
+	 rfQT9Rc1gG5Yhc9/UTT8dwtcWfM7UEZVsbyRZmmsBHWyfWpuaj9uVy4CEi/3ZcIvRQ
+	 fEIKEGwbvRQl/EE8B0sMmBGEfpSNQtMT0KryxNa99wMtck1BtDqBVJQWheuCOcx7eL
+	 KQ7LmRBnFjj5BUzJcbyPz3qqq0T+LObShFBKLSeqThqZJ0sRWYvKPbDvIZIkEr4aDB
+	 a6PrQVqfICjoAe6uRRLp2fYr1DQtsgkNdr0jiS9VNTi5aD+5z7Bpqkq3VJexxx8+CS
+	 YpQhkcSQekNAg==
+Message-ID: <sashiko-outbox-278605@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC 64/83] pipe: bound what is copied under one lock
+ hold
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christian Brauner" <brauner@kernel.org>
+Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
+ Mason" <mason@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, "David
+ Hildenbrand" <david@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>, virtualization@lists.linux.dev, bpf@vger.kernel.org, linux-mm@kvack.org, "Jens
+ Axboe" <axboe@kernel.dk>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-64-363587629cf2@kernel.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-64-363587629cf2@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
- DMA mask
-To: "Summers, Stuart" <stuart.summers@intel.com>,
- "leon@kernel.org" <leon@kernel.org>
-Cc: "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>,
- "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
- "thomas.hellstrom@linux.intel.com" <thomas.hellstrom@linux.intel.com>,
- "Brost, Matthew" <matthew.brost@intel.com>,
- "helgaas@kernel.org" <helgaas@kernel.org>,
- "Teres Alexis, Alan Previn" <alan.previn.teres.alexis@intel.com>,
- "Roper, Matthew D" <matthew.d.roper@intel.com>,
- "linux-mm@kvack.org" <linux-mm@kvack.org>, "Yang, Fei" <fei.yang@intel.com>,
- "Tauro, Riana" <riana.tauro@intel.com>,
- "m.szyprowski@samsung.com" <m.szyprowski@samsung.com>,
- "Vivi, Rodrigo" <rodrigo.vivi@intel.com>, "lukas@wunner.de"
- <lukas@wunner.de>, "linux-block@vger.kernel.org"
- <linux-block@vger.kernel.org>, "Vijay, Anoop C" <anoop.c.vijay@intel.com>,
- "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
- "jgg@ziepe.ca" <jgg@ziepe.ca>, "logang@deltatee.com" <logang@deltatee.com>
-References: <20261217184021.GA2764435@bhelgaas>
- <779b828d-c590-41ec-a78a-54ffede87d05@arm.com>
- <20261217210258.GE32164@unreal>
- <e4388e09c3e088f070f2abb99eb4dc49e235cd6d.camel@intel.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <e4388e09c3e088f070f2abb99eb4dc49e235cd6d.camel@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: EAB4F100014
+Date: Fri, 18 Dec 2026 20:02:05 +0000
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: gcbhrm77399ctg3i6go1ypkzib73o3zj
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797624083-302283
-X-HE-Meta: U2FsdGVkX1/1OCI0JXPYzqQjuvVnauj5KRZEyzn9REox3peMAHyUbbhvt4z9g6fm+oXPhbdP/oHufX49I3/TAWmYcyuu7FCLhfSb6qPqaNRkB9qDUDcvXWwfGyea6eazybk0mirjND7ZDYVHgn4uv7cjk19x4FM/rtXCOV6moqk0LP3pGnN0eKEL2AcM3bLFsBch5+edmG2NF3FjyIhnRvyJ3af5NizMpSe4blWVXSa7eUSadb19p9Jplfs7hjbbJITxjxAMCJWhw1iYmkpvvxyD/FbMKjdfjg7aGQyUKRk4drdYqjRONRoNupA0goCTbYuOFC78qS71q3ctTHhBHmtEX9aFBcKWoFzVVkSyfal+ChMhOF/pXxQgdpHM+nyj77V0ctz09Y+raFqjMFK//2OTGtsbEb63jGzDaK/4c6jmzQ2wXbZTzHrdkEOkHUWUBF+6Jbm2oLRxRt3OZugPhExi/srj+NcTcsbrkXvltga5zaaBxoXRmDdVlus7c6ClPy72cIs5b3UIHzrJ50y6LVbq7EWeEY5VOynIGJvsIzvYsjtKyIgSUVAz107p2Ugz4mgPHtdzb/WPLCom/+fvr7t6J9anpFijt1cx81KDvwMVNjsMv6Hx497t3X0ZAoM//5hiyPNvRdO8WwbDCvmlP42WdwbqYHk3hLo6qcNN3FuVfM4EtEoxWE2Lxzh/DUBjmzu8yEhiDcFwWv/gzImRcXGMde9diBALYmjK5CZ12sxYjPZh4y2UUkArBF1TyDvlaDLM3f6PTYwIcUsstb7Urw56TQs//hC0XJn2R/ucj3g7u+HaifV+hRBuNybhyuqzlIJgqb0yHotzCRcGwZxQbAQG7XNYIV30ep1UgCcEhLvDN0TCwUSaiRan225+08f0vs+/KvbO2AO6zwK+05TJymytGZA1dpyjykn2YhxbBknIBn9LTATkaOGPDTOtRMVYfpIj3l98moWSw3H3Zoi
- LyaCNKTk
- D24uYoJuiGFkYaHDR/ZK2qFZNHmW9h/u05Q9rp4XDGTLB/UbWbAKtjZODqTK+SZEICgjSPzgo/jXOyvOCoZJQajkijIcPt1QpmJ1a786X9X4IIRjIShSH2P0gBngHwPjmpOQe5jKMwH8bCsn0AHx6wVO1h8vdtzbwcza3OItFPclBEgUktzjErUxElVWXLr1vVEBAOPXW+7PduZyrUGLNMdRw/Rh7B6et1jpsh8Ue/mDUICmH7bBc+G6n4uKBkQg8HQDK5beD15byvIKxkiU4cuE2gTSWaa1n8yWAJfTT1axzns7u2fZxs6oAotqSHl7XI8GNDq+jnWPS2PL0HKkk0vju/oryIq45rXISpHiFm87GbfZaa8uPP0HWa1Cy/RfpldkD+bbQVAS9uT9uh3C5lTTXDYM/AeyIcXaYYdVpVY4zOJS1Ve9X2DvWR6JL12+agbSE9CVb65scYHfjwhMidsiHEX/LpgP2pJCEZQf0SiceFcsqsf+gFbFV2T+RUJWANQY4qYnVR0ucgMnbbrPXyAKSwA==
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: zgn1uy5x38e46s5tt199tq54jbiiukyp
+X-Rspamd-Queue-Id: 745BD20017
+X-HE-Tag: 1797624127-521058
+X-HE-Meta: U2FsdGVkX197QO3ebNcrLJewjTOS421K/Q8Wlm9KCOYO1bgotcQFTBgOz2ieUCLrr4jSSTZXG8gewQksH0epdV3zZn0S30RVOpD2QEUdYNMovfwn7lKaLkpwRH39h5ejycvSX9FSyQ6aqplP1SXUBOur+MlfTjjITqc+6H3SzbSdGdft0kmEs8feLTmi8beVAfXNe72wxfnX4+Mjp3X57TI/g0UQprU/tzZJpe+pdijGh5zlQvGnSwzeFH+5WIVz+zSHQtvZ9hM6t/e93ucLYrrrnHCR4r8ag6xEqItDw3Uwhfk2H9Sf6PFsoUi66gfyJH7pe6CJU+7ilQcHnf6DzqUyc0WokLvtUAKEiSNfmLlfuF6Rynk4r2Cc3ggDHfsFWjykZkR2BVuTYBme4wPAoGyaW9iL5VNBAxMThiPErUcIjBf/RCVAad7FB5LTXarH+Rp6fTO7kLiLoUV3OXiyzOUXN0o3rElfuVVgfrSswYr1XZthVhVaAAvf0U/ZqW/C4/3ZiLdEE+Yc4CSWgB7Yz7yRMiFqsPd4//WKW/cvq/trhATgmtF/a03BNvhN9tpRBoiYkE+GddoCCBkuKtjAvoEOIOPMgEgkxB56OsCFkCu1OLNeVKWxWALkf1W8aOee3yv3j/QuhWLEDpKlXEW/tPf7YXzNyU5+NPJMcCu3Yx+cGmZi+3FazjSlVSrpAeLf1l54PHhhAjoCuEBwXPFSOsV7dQ6drycWQROga0klsyk/T5zdwOsevSVkZhO+lpsG0ppVRQkII3L3N5Z4AZFh9qtd29bryJUjgdMdLu24VwYCKTOHgNv0LiC2X6kaeFbPNuj1fGSDbPpfOdUsr51HfZ3RcmOpPWGo5W47gt/Ayhxd7s0Z2JW3kZXSnWkxIfOtagz9Uzodg6jrqsa1eV7CHk+iYA0Cz4bN6RjizkBmBBCt9aaSy0SOugVF4jZcMxs711RzYhoOTGJrXGJCCMJ
+ 3HrN9Dch
+ KnyO/ovvzs6wdfGKMiXeELWMvhiUfl7JDThbmHLSsTQb/UQ0IW07ajux/bOsLxH32k3lW4ixewf4GWKnKQzyCqHwCvknvCoI1PvNg9hNp6+Ei1IVcosNacHZOj5eUTpwLSnPsljOfaYAxdct/p1ulXvUCjXPqw4+8HLJZ7iXaL7gPL7vd6wK8nVfHXvjKidkcwr/Z/DIwiKuAWqiMG4DkXiQVXjhTdn2YZ8nz0+BZGSzJPJ7LzF99Iakk4GYH/kvStcZyWm0gOhuSaAXRCB5Bl3gOIuIDxeRpSNzhOjHzqKWNUqjYVpLlYrKjVhTmx/UTY5JUXooH+mYL4ls5ET1AO6weOF7hG25H04rIxr6ZV5y1wvPN00Yo8fnIOEPDOuprm5udWA0ci5h6rCeeczbpsCdnm5c6dxbrI+6sqgKy11pDtzb35I5RCpDGFqqoslQs+CJjnwq1TVKtcXnAYejaTF8Qg17f4v50lEoMD2kNhtWUPwBLd1Q6QlHpxdNVHYx77CRzbaKdTUdU9OM0Gzea2SCBMrArE7vSJOeVdktiAYFCoBQygoCda/fXUdK105O9Hm00fneREC0DK5Dr0Fy0sUDnclIBSPzY6ifJ0W8Wa8E/LpW7TxnTyOYJVkngZ7V7e1UetweI3nm5n75FTrhGNq6RUWqNdfYfpmffFElJnHJjzsC5DGwQprBJyj9gnvHG2VMbHdt3eKZgFEa0JNStkDIJT3k2mOUYo4A5Z6OKMKRh2o0Fr6mnZxcFTTnpFE2PZHmSDcbKOnEYDvpxClCxenHZdw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,128 +103,99 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 18/12/2026 6:29 pm, Summers, Stuart wrote:
-> On Thu, 2026-12-17 at 23:02 +0200, Leon Romanovsky wrote:
->> On Thu, Dec 17, 2026 at 08:33:41PM +0000, Robin Murphy wrote:
->>> On 2026-12-17 6:40 pm, Bjorn Helgaas wrote:
->>>> [+cc other P2PDMA and DMA mapping folks]
->>>
->>> Thanks Bjorn.
->>>
->>>> On Wed, Dec 16, 2026 at 09:58:40PM +0000, Stuart Summers wrote:
->>>>> PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address
->>>>> directly,
->>>>> with no IOVA allocation or dma_capable() check. A client with a
->>>>> DMA mask
->>>>> narrower than the provider's BAR bus address is handed an
->>>>> address it cannot
->>>>> reach, and silently truncates it.
->>>>>
->>>>> Return DMA_MAPPING_ERROR if the client can't support the
->>>>> address width
->>>>> requested.
->>>
->>> The general principle seems sound, however I'm not sure what the
->>> current
->>> expectations are WRT whether devices with significant DMA
->>> limitations are
->>> expected to be supported for P2P at all...
->>>
->>> [...]
->>>>> diff --git a/include/linux/pci-p2pdma.h b/include/linux/pci-
->>>>> p2pdma.h
->>>>> index 873de20a2247..942674d9c058 100644
->>>>> --- a/include/linux/pci-p2pdma.h
->>>>> +++ b/include/linux/pci-p2pdma.h
->>>>> @@ -202,14 +202,29 @@ pci_p2pdma_state(struct
->>>>> pci_p2pdma_map_state *state, struct device *dev,
->>>>>     * pci_p2pdma_bus_addr_map - Translate a physical address to
->>>>> a bus address
->>>>>     *                         for a PCI_P2PDMA_MAP_BUS_ADDR
->>>>> transfer.
->>>>>     * @provider: P2P provider structure
->>>>> + * @dev:       client device performing the DMA
->>>>>     * @paddr:    physical address to map
->>>>> + * @size:      length of the range
->>>>>     *
->>>>>     * Map a physically contiguous PCI_P2PDMA_MAP_BUS_ADDR
->>>>> transfer.
->>>>> + *
->>>>> + * Such a transfer bypasses IOVA allocation and DMA address
->>>>> translation, so
->>>>> + * nothing else ensures that the provider's bus address fits
->>>>> within the
->>>>> + * client's DMA mask.
->>>>> + *
->>>>> + * Return: the bus address, or %DMA_MAPPING_ERROR if @dev
->>>>> cannot reach it.
->>>>>     */
->>>>>    static inline dma_addr_t
->>>>> -pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider,
->>>>> phys_addr_t paddr)
->>>>> +pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider,
->>>>> struct device *dev,
->>>>> +                       phys_addr_t paddr, size_t size)
->>>>>    {
->>>>> -       return paddr + provider->bus_offset;
->>>>> +       dma_addr_t addr = paddr + provider->bus_offset;
->>>>> +
->>>>> +       if (addr + size - 1 > min_not_zero(dma_get_mask(dev),
->>>>> +                                          dev->bus_dma_limit))
->>>
->>> For PCI, bus_dma_limit almost always represents a constraint of how
->>> the host
->>> bridge is wired to the upstream system interconnect beyond; I don't
->>> believe
->>> PCI bridges are allowed to truncate addresses *within* a hierarchy
->>> so I
->>> wouldn't think it applies here.
->>
->> I got the same impression from the spec: only the requester's DMA
->> width
->> limitations matter. Bridge doesn't mangle addresses and transfers
->> TLPs
->> as is.
-> 
-> I had replied in the earlier comment separately, but are you saying we
-> should expect the device (and device driver) itself to handle this and
-> make sure to vet incoming addresses that don't fit? That's what I'm
-> doing in the prior patch in the series here, but I had intended that
-> just as a stop gap to get the hardware working while we discuss this
-> one.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] pipe: anon_pipe_read() and vmsplice_feed_user() overshoot
+  PIPE_HOLD_BYTES
+- [Medium] pipe: anon_pipe_write_unlocked() does kmalloc/locked kfree on
+  >64K writes
+--
 
-What I mean is I think we only need to consider dma_get_mask(dev) here 
-and can ignore bus_dma_limit. If we take one of those systems with only 
-32 bits wired up between the root complex and RAM, and plug in a 
-P2P-capable switch with two fully-64-bit devices behind it, nothing on 
-the PCIe side should prevent them from still sending full 64-bit 
-addresses to each other. Even if one device can only do 48 bits, that's 
-still likely a lot more useful than both being over-constrained to 32.
+commit 2978bf1b6fe0a01d4d4df5d2588c5a196309bb03
+Author: Christian Brauner <brauner@kernel.org>
 
-Certainly bus_dma_limit _can_ be assumed to apply to the 
-PCI_P2PDMA_MAP_THRU_HOST_BRIDGE case, but we already treat that as 
-regular DMA so it should be fine. It's also true that there may be root 
-complexes out there that can't actually do internal P2P and would rely 
-on bouncing transactions off the system interconnect back through their 
-own outbound windows, but realistically the only times that seems to 
-come up is when discussing interconnect errata wherein doing so would 
-risk some kind of deadlock, and if we did want to support it then 
-strictly it should probably be somehow detected and treated as 
-THRU_HOST_BRIDGE anyway.
+pipe: bound what is copied under one lock hold
 
->  From a spec perspective.. I'm looking in the 7.0 spec. I don't see
-> anything like that either. There's an implementation note (generation
-> of 64-bit addresses) that says "device drivers" must ensure this. We
-> could argue that means the previous patch does that. But also.. it
-> seems more robust to me to do that in the common layer so it applies to
-> any device that does what we're doing here.
+This commit introduces PIPE_HOLD_BYTES (64 KiB) to cap how much data
+anon_pipe_read(), vmsplice_feed_user(), and anon_pipe_write_locked() copy
+while holding the pipe lock, falling back to the unlocked claim and
+reserve paths beyond that limit.
 
-Right, in general there's not a great deal we can do to "ensure" that 
-any given BAR is P2Pable, when the PCI layer assigns them long before 
-individual drivers are able to publish their DMA masks, but at least 
-cleanly failing any attempt to give an unreachable address to a 
-requester is the next-best thing.
+> diff --git a/fs/pipe.c b/fs/pipe.c
+> index e5758b750c61b..8b12f7cf84895 100644
+> --- a/fs/pipe.c
+> +++ b/fs/pipe.c
+> @@ -1037,11 +1037,12 @@ anon_pipe_read(struct kiocb *iocb, struct iov_ite=
+r *to)
+> =20
+>  			/*
+>  			 * We don't take page faults and don't wait for the
+> -			 * buffer to be confirmed with the pipe locked. Memory
+> -			 * that needed a page fault once likely needs more so we
+> -			 * don't even try then.
+> +			 * buffer to be confirmed with the pipe locked, and we
+> +			 * copy up to PIPE_HOLD_BYTES. Memory that needed a page
+> +			 * fault once likely needs more so we don't even try
+> +			 * then.
+>  			 */
+> -			if (likely(!rd.unlocked &&
+> +			if (likely(!rd.unlocked && rd.ret < PIPE_HOLD_BYTES &&
+>  				   !pipe_buf_try_confirm(pipe, buf)))
+>  				written =3D pipe_buf_copy_nofault(buf, chars, to);
+>  			if (unlikely(written < chars)) {
 
-Cheers,
-Robin.
+[Severity: Medium]
+Can this overshoot PIPE_HOLD_BYTES by up to PAGE_SIZE - 1 (and similarly
+in vmsplice_feed_user() with sd->num_spliced < PIPE_HOLD_BYTES)?
+
+Because the check ignores chars, a 65535-byte partial buffer followed by
+a full 64 KiB buffer on 64 KiB pages copies nearly 128 KiB under one lock
+hold (and 256 KiB on 256 KiB pages even when rd.ret is 0).  Once the pipe
+lock becomes a spinlock, that defeats the 64 KiB latency bound.
+
+Checking chars <=3D PIPE_HOLD_BYTES - rd.ret (and len <=3D PIPE_HOLD_BYTES -
+sd->num_spliced in vmsplice_feed_user()) would enforce the bound, as the
+unlocked paths already handle entry with nothing copied yet.
+
+[ ... ]
+
+> @@ -1265,6 +1267,14 @@ static __always_inline bool anon_pipe_write_locked=
+(struct pipe_write_state *wr,
+>  	unsigned int head =3D pipe->head;
+>  	size_t copied, len, bytes =3D 0;
+> =20
+> +	/*
+> +	 * If more than PIPE_HOLD_BYTES of the write would fit don't copy it
+> +	 * with the pipe locked. It goes by reservation.
+> +	 */
+> +	if (unlikely(iov_iter_count(from) > PIPE_HOLD_BYTES) &&
+> +	    pipe_free_slots(pipe) > PIPE_HOLD_BYTES / PAGE_SIZE)
+> +		return false;
+> +
+>  	if (mbuf) {
+>  		bytes =3D copy_folio_from_iter_atomic(page_folio(mbuf->page),
+>  						    mbuf->offset + mbuf->len,
+
+[Severity: Medium]
+Does sending every fault-free write above PIPE_HOLD_BYTES through
+anon_pipe_write_unlocked() introduce hot-path slab allocation and
+lock-hold overhead on resized pipes?
+
+Because struct pipe_write_batch sizes stack[] to PIPE_DEF_BUFFERS (16),
+every page-aligned write larger than 64 KiB on 4 KiB pages has b->nr >=3D
+17 and allocates b->pages with kmalloc_objs(..., GFP_KERNEL_ACCOUNT) plus
+memcpy() in anon_pipe_write_copy().
+
+anon_pipe_write_unlocked() then calls kfree(b.pages) while still holding
+the pipe lock, pulling slab free and memcg objcg uncharging into the
+critical section alongside pipe_end_reserve()'s smp_mb().
+
+For unaligned writes with merge !=3D 0, this path also allocates b->mpage
+and double-copies via memcpy_page() under the lock, and if
+anon_pipe_add_merge() fails on concurrent fill, anon_pipe_write_commit()
+runs up to PIPE_HOLD_BUFS + 1 put_page() calls with the lock held.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D64
 
