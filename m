@@ -1,74 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3DF74606B9CB
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B3FAD606B7C9
 	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:21:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdQlnXQk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VtTcIeD5
 Received: by kanga.kvack.org (Postfix)
-	id 397ED6B05ED; Fri, 18 Dec 2026 14:20:28 -0500 (EST)
+	id BAE326B05EC; Fri, 18 Dec 2026 14:20:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3215D6B05EE; Fri, 18 Dec 2026 14:20:28 -0500 (EST)
+	id B10446B05ED; Fri, 18 Dec 2026 14:20:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1C2636B05EF; Fri, 18 Dec 2026 14:20:28 -0500 (EST)
+	id 9B2216B05EE; Fri, 18 Dec 2026 14:20:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D97326B05ED
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:20:27 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 520FD6B05EC
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:20:23 -0500 (EST)
 Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 49E93A86E1
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:20:27 +0000 (UTC)
-X-FDA: 85558070094.20.6128328
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id A3A021A097C
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:20:22 +0000 (UTC)
+X-FDA: 85558069884.20.18AE497
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 75C692000F
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:20:25 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UdQlnXQk;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	by imf16.hostedemail.com (Postfix) with ESMTP id BBF47180005
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:20:20 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VtTcIeD5;
+	spf=pass (imf16.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797621625;
-	b=JEoPmsDvvpIUZsBHGR7GMHZE8zKhHoUtoGrk4GRqpCxA23DE+VEdIT/4w9vccByWcsjnU4
-	q8lO5r//kjMKD98QEdaZ09vMl4yCUwGoWZafj6v7H8XeRJdLapZlOqbgY+GXwvQ0j7WO9b
-	R26VEFiW8t4uA44aYyFYbbbNDoRob6k=
+	t=1797621621;
+	b=eypPnVBvUdG97m8ZguEZxTV3wqIFZS84W+IN2X4NQ0oVQqa+tRZmTYRwq7pn64HK5ZJATC
+	4cXj0pZwrWUuJOkj/v0HRqY6tBCqfIsJMcXhWfLxF32kyQBgXrBCOG/kHn1+ZcsD/ATItW
+	da0fWP6Z2jSaUME+M5QsWicpTzv6TGY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797621625;
+	s=arc-20220608; t=1797621620;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=CfWyknUkhXpiiP+ghQ/LYEulZwYI75st95NsWok44uc=;
-	b=mR2EJkEaPLMqbia778npqVd5N05VA2i0sMYsUzSeFPjkCYWL0aKQ07TLAgv3Tpr9y+DLai
-	ymht38kK1fYcRxzP0qAIUiAVkyyXtlzWMcq72LDuVorvLaDI0M1q2m9+MNL4y5nVzsCa0S
-	jWjEUxZ9K44vrEWni6gUnczo0y9yjJc=
+	bh=27CaOuRLekJuA/zbrLtHeKQvLi4Is3PdLjXK8oGfZAs=;
+	b=TNqU330RnI/yaABwa+C4agP3cjKGTNgoffc/AQAstCEo9DxM9HZSaBtYSIfSi3LVbAHBE3
+	KSn9w+cE+pQB8bsvh31cLZZyn3bx0HP3/c73OKd/qNlyXdKSmQlugNUiOxArlGreL0faJS
+	uLkeqvOgOMfcemR/jR3D6l/DHMjLxE4=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UdQlnXQk;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VtTcIeD5;
+	spf=pass (imf16.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CC9A240607;
-	Fri, 18 Dec 2026 19:20:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DCE51F000D9;
+	by sea.source.kernel.org (Postfix) with ESMTP id 1FE35417B8;
 	Fri, 18 Dec 2026 19:20:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3DDF1F000D9;
+	Fri, 18 Dec 2026 19:20:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621624;
-	bh=CfWyknUkhXpiiP+ghQ/LYEulZwYI75st95NsWok44uc=;
+	s=k20260515; t=1797621620;
+	bh=27CaOuRLekJuA/zbrLtHeKQvLi4Is3PdLjXK8oGfZAs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=UdQlnXQkGQzDQkbGciiyQFmA5mB2V+3NZS4X7kiHHQo3Cwt7FJC08gtUr3ZQRIEgx
-	 zIuVsszXFr2nt9julTv2XlBJBrapbyOqMwZl3r3R5SOxBDXAFrgYRNnLe1/fMPs6Fm
-	 FOK6XcQ2BPwZljIzLpkaHvJoWJ8NFxTbD1ujsfGR3ClPB0hEhcfxbueNNnFP1bAdfx
-	 PlDJsF+lILrsIC3d3+VG51CnXKwkONzkaSKxSvFrvYonDUTy/77CWepNIwVPykg2jb
-	 7dqbm+gsi1sfUDZaZHYnziM2Hcx4M760Ba/bYgSIMIeXxWVk5QZR6gA46PW6TrfClG
-	 qZBcRV0oZKhqg==
+	b=VtTcIeD5nhfdCl6q3z1auKr5QiyeSHlwOLLU+ugk0KsLGHIN6FPaizxD8YGIvaicn
+	 mv+LTYfKfchIh2idn842yZPlHI+dqU0CU0UU+mgmVZOE31k988SbepltQufzMl8Cxy
+	 Lto959iqh1H+ok6bR8ULONfD41mNpMZlWSvg55jICDACVgQOO/4f+ykgqFjWJYAAIR
+	 53I53YjKuvl3Tckxx/tJ5x7n+HeUdLlJsPeU3Ndrx8rzfZLCBcPOUqgCXuAKfjfb0b
+	 IlOrXoCrCwNUHM+appWylD/Wd5iJeelBnWEIrEAVuOtyUkbi2A4i0j5fSdtPvbLop3
+	 UZAALF7q1R+qw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:13 +0100
-Subject: [PATCH RFC 15/83] pipe: add fs/pipe.h header
+Date: Fri, 18 Dec 2026 20:16:12 +0100
+Subject: [PATCH RFC 14/83] pipe: top up the page pool when a write has
+ waited for space
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-15-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-14-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -84,34 +85,34 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2032; i=brauner@kernel.org;
- h=from:subject:message-id; bh=p/C30fOuiT/yLzt2Dkj26yvhNtoMyY6NdxniK4wamb4=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYa2CO6Wr3v+bf1XlxqDcDvXedQ425UEZlE5o
- EvtL2m+hQqJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGtgAKCRCOsFbVPuyx
- LefTD/oCAs4dhLTs7c8B2VdsiXYxbWo4GUhnM93Xt2b7nIpsk2k3yJF8sBaeLGHYCEnFl4hGcA1
- l6FCCJGrlHGWF9cPqSRb7/AGH3W5zvCOpgJM2ptctUW6MUFXFYQAnKwq5etpKLytn13RndJTgrR
- UQmxTl/26LICUePLQGiLhWd6j/lxztEkqdF3Hyy/iCfmlCesxp6uh54qpoUCH3EgYvhULMbxx1Q
- 4QJNZOpwKZYHVW8CuM/Rik1lvf+GZVYdD4zbzf9XWcszMcUGzUcVbHMZ2uffFJnTK0dxCBBNDFl
- hBBfvj8571qUS7wHQT60wR70cDslQdWVjLTwZrBbTJfUf/xDf5dABtWSA3yxZVfjXQuM5vMMHXI
- k9GCs8HeR3w8t5csrfN9/5/jvESGZTb0hJ36PRctqZrIbVIH4FuEW2EFqnDbgwgyKd2e6kvwem1
- 32E8wnIG6kkLeS6HvMQ3AQWWHKdBVTzgyiQFtRmHqy1vaMJtDr0p4loP0hgKsM4uG4c8ksxqG8w
- 7B7eUtiOAjTBZVO26C8Iu5fQTC+WVqZ7cEH8G7u3FZUWbTSYc2jBrNBv82LEsZuee/pEwkhOaXs
- gSVEbXDvOOers/yCfLJj2f7LV9DD0qY98f28Di4lbJcBkDjkLeXX7MVUAQ3mQQ4P/HMuiJXLE9f
- +sxsXEoe/2TEX1Q==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2058; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=aGNvimc+OP4jVZeWXnT8y+nR8oB7UedHGNpzjnDHuaQ=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYa07XasULLXNq/6Z1KYx6JDmjwJIask70o84
+ 1l8XiyNwVCJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGtAAKCRCOsFbVPuyx
+ LdCvD/4xYImIyAOksZIwHmf9sWJ51CijkfufyHCfV6dtXYMfk4zGU1R9y02KMlAnKfNfwLB/RWx
+ raVKKEkIrDqSodSF5May+ld/EMM58q8FkSUqPROZKR3gXMCJvldN3+72tkZYAHfvw7iKFRgnSU7
+ aYO6co5a4ykIiGJEVpFeXGooF4sk93zk3MnvvhJdC7+DeUJUUCAlpYdEG8NXxzLLE6QxoCtX3GE
+ TR1+YEi/YMmAnuTSF/ur4IvUGBC1+Ad9YS92sCrtAq+LXkGJFKfjVjxxlJzq7q1w2kIAwZm+E9I
+ G9/GRgjWSU/etPpXAwtSQVjjPGtP9OcCR+lJXUgTdLhEZ8hQYhPwok9fvVzpeFBeFHq6PGYH+Ku
+ tKkEnPo101woAAOeeIEDvjEKfgIorpW6V+LPnCbvAudbZXaOFTTWvHefNBl+uUtkgfQRSvjRWtT
+ jtwDQFevFLkFiTb+FOW2ccm0WyZ4lE1UwWzsJsczwm1K78+GjIirqUIQrlsfN5Gfkzs1t7RchBf
+ 5O5R/iDoKUEPxVoZEdSd2sBjeWWiBG3FikcFk6JpUs1durPSKE9nq9Gg0UX47Ey2Rb9EckHv5nQ
+ d+W25QWccbI+Jhpk9pzz3AQmYX2hRbe04P8QQ238k5KD/75mGAsJq57d4DHBa1hP6zUDAqQUN5P
+ 1rCLwsg0B50XIkw==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Rspamd-Server: rspam02
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: BBF47180005
 X-Rspam-User:
+X-Stat-Signature: do1s8whyww4jdh74ph6e1ot74k75b9oe
 X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 68wujhqx86ybrpzqn5ogxhmcpfzjjwsa
-X-Rspamd-Queue-Id: 75C692000F
-X-HE-Tag: 1797621625-737685
-X-HE-Meta: U2FsdGVkX191f0Qtg8TnUGEjWbl/7hvJNIJv0WykpXceHL68+CF54+YftTQhA4/SGDt7E5yhJf0LH6Zc/pFr0CfHRBGyodR6fYBfGwDhlWMThuTo1oeV0si/cmLvCJe0Vxij1Z5KX4l13P1ArkrCLoi0+L9yixRd54mbSsx4rZ4Qy4JVzWdohFd95PRtUKLPuHp+Splz/RCnwro9VGMn2Jm59yK6Rfot93aF/VFfw2ueWKR5LRdtlM96vBe85dS5fhmauhHHd0iyUCtMN6kC71nTD/6RKus+vF4hx4jKFWud4d5zENtGXsCpfe+wLhPurc/WliLrn1VOsOfv9mWpgpo9RsffqppfUgIXLCZbYux8awoQflYiK7C+KHCyQc6dADlzSbVs+uv5/ayPZWRP9kAahQ6Fk45jwgWhN2osNCqlVOKIqpkWxK/1F7fbYtpof1q4I0FuNXLEKlc3hUplptFBZ9H/7b1112Hf200Lv7SDzaDAAJ887O/Dpbvkl32Xv6dy5o8m3wLJxng2tH6FSQdfmRdo1pQpbiX57u/kb2qinhHm57JMMvC7kvdTEuPdlypE68iio4SBaqe+elV0UE5OrZGgseHQ1PU2PT5C2FF+/MMwd8sIarr7ZzUW3XMDQCIXZMysmT5B3MKnK0Wst3+To9NnIb44D3cniVtA4vf+nCZMt2XX6j4dhsc07VcdBbXlGdpaXL5v+RLBebnZb0NJK0t0SnDmkjTasWh/WHIxu0J9Eh+tRnG7TmRWnnit5H2LFyc7iTXgbfMOb4Z8uR4ZN1n6e8uIyx2b256gGjFjH0oc5So7z7eTe33D0geHS4K+Hz+Nk8BOk4ObN9nvZvYVCEHp+qqV1Svm54Bt/02NlD81A/b6q0yh8yHX5Wn4iPcMk7WiWJMDd24lw84byQKtnYckFcXkgCsb7VKliiP6NtSAxwzMWGyIPbhVAWRm2VMMfHl692h3vniby3o
- lr42mO5q
- 6QTZBUQPzYLZc4D85jrirHgbjlkt8W1SpnuadcKNwoVPHWTZdrWrZ59EfPVnhm/SbGYMBZyOuZwsQQ2YP9eDjBwm0Y7OvRSRBs1h/+ddgZgxQi/Yoiaf+wZeV7DTtD/3z4pKxC2A0RPYGmW0PeOMSaujVX9bW5TKVsXJu48lLwSNdMpL7V8qvP2bGo7P4HrhG76JN+rneOnbDWgaWmMoBhCifgTrhghF9TwIKzxVstk3/zkjLRyivv6P+z08L+f1yS3ZqUFKW4squvZCJw7vUJIZJQXqeJGte5QEli2sKtlutKAnGF2mcUrrVe5IrPRtc4FW609qW1cuIR0zOW6HyhkKnNds4evRtKUUeKC76uclXNruffcVBYdcjtlMMV1pDwV7bcaHCeB9J7O0nxm2VvoIz9B0BV3iMW8bOJj1QrigYy37x4aG9C8tvbf7mMZQqTuZogUX4NqYthU2YgMR7gw9eoYxrAsaPeX5AyRFQVo3fhWUGY8Rl2WkRDJfOFhZCd0vj
+X-HE-Tag: 1797621620-835994
+X-HE-Meta: U2FsdGVkX1+4MTQOStrVRHEZOE6ez2uEIKgFk9QkmxkeCftDkkxr7C9cNAMn0xUd1z/iRp88gNBJwA9sRZIT8GOciLNr3Q6RYo2pbZcewPvqAf6BfgsRIWHkpoOgKz9krQA36dL6k3az0hK1Ro54NoiqsFG+h4gLLoB7hcCnq1B38N6hiIXrlaVF8EUEIX307HsTQi6I00ls4RV3UhbcBtd95M7br8KjVwdkRizGOzAn7Ooo4cnU9FN3mgQ2RYlW/TnAZqvUkTQTKbFH8iAFKvHDVaaltiijEkmfFLMhU6KrD1E1GU1Lswftaj1oIFjjNKcaDd7RnFQyRctr0XMhwYJDy5mAcWEqRLQ5+focHq3XHkEjuUapBADG3IkUdZpwZsRCLI/o1eVpJMGjMlqMuKd13qKcHJnHAkcr1GoyrdJbHf8rxb/+I4TzlwXAIhR1KXA2pTP4F0dAwPi155M8Zcy6l211ZWVM5W/HZRD4zGIJewyEObYxS1BuC0k78G+FzG7Frjji/gdbJkxeaDcCJntNN6S12TQFEUZb2Jv0X3i7/4NU0GKwjuyi8QBPav+XVUkmZAyvUrnirnC3zowA/YaUhEvZQu4rqGmIh6NSB37iyyCr/CrkzlHwBUpC6O2UVW9kMwt80jmtd9IKA89Xew/vntS+ONOdtv5L05Fuu5BGU+IdqT+zqrPs7q4uMt7nabQwsvfejlxND9nKq7FE7UPkpIayRXSlDRyBWzT/tMyz6O0AP7TFRBspeC1tyRSGUEoIRiL7gZ9+ArYiA1QE5WdSQURLCPWV9DtiIzZggpEjxZ18VRURBaUpr8ippgG14o8SokKBz2FF16WsCsrgEuhcCZMGx02hbGCCrp4nVO3ogPg3ZnzI+1Dxv9p7cBweU7PZiD+2vVyrBroar3saJRxP9qFPKJPkcQeDOvQ0XooT0gAmsN4jRsCTMsaGDAUupv/2pOe5xuKXIyW3gqm
+ Y0pyoTCg
+ 3cxKOBeH10dg2XmaPartYheAPAMF9IMRfd4xJJFPykrzWN8RPMqUGIupJRf4NH0niTkRO34JJ8GQ3jvHTSsqTlibIUPB1BN23uo4hK6rG6HU/Chs5RYUmLj06lJ9HI2Iew56C0Bi/jE9oQ3n6a6V8QT93nnqzoe7BlVo7Jdrv5Q0XwscF4+NHRd5z3aqD8XF9QuLrbHSvNbuLRT9wY94mDWUIwNWSCWNg40r5jzvwcrdBuulZ2R/fgLdU2h//HgQJvExqceAd/WOFuuhDfdUbK9QOWmiZHWkg99gm9okb2omThICNDLc++h6xwwSaZ8J5Vt/MKUWyJjqnx7KsJJw4TPvYgkl8hmbGrP9+cdoCURdnRJi7vjhu4CWLgdJsXGIgP/3u6KJbfmlsvZJSPCNacrmSrsKSG/qWikorJ3IMKiSKxYKJaWO76hFNWiByeSVez0xB2+EDLV4e66xGBmeelOyoF4m1dVnalXWQ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,71 +121,50 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a private header for the things that only fs/pipe.c and fs/splice.c
-share and move pipe_double_lock() there. It has no callers outside of
-fs/splice.c.
+A write() tops up the page pool of the pipe before it takes the pipe
+lock. But it only does that when it starts. After it has waited for
+space it just takes the pipe lock again. At that point the read() that
+made the space has trimmed the pool to PIPE_PREALLOC_KEEP pages. So a
+write() that is bigger than the pipe allocates all pages but the first
+two of each round with the pipe locked. That's 14 of them when a pipe of
+the default size was emptied.
 
-No functional changes.
+Top up the pool after a wait as well.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/pipe.c                 | 1 +
- fs/pipe.h                 | 9 +++++++++
- fs/splice.c               | 1 +
- include/linux/pipe_fs_i.h | 1 -
- 4 files changed, 11 insertions(+), 1 deletion(-)
+ fs/pipe.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/fs/pipe.c b/fs/pipe.c
-index ab00d4d822c7..87eb1bc4dd19 100644
+index 1517cc492381..ab00d4d822c7 100644
 --- a/fs/pipe.c
 +++ b/fs/pipe.c
-@@ -32,6 +32,7 @@
- #include <asm/ioctls.h>
+@@ -138,12 +138,12 @@ static bool anon_pipe_prealloc_push(struct anon_pipe_prealloc *prealloc,
+  * lock/unlock cycle. anon_pipe_get_page() drains the pool instead of allocating
+  * under the lock.
+  */
+-static void anon_pipe_prefill_and_lock(struct pipe_inode_info *pipe, size_t total_len)
++static void anon_pipe_prefill_and_lock(struct pipe_inode_info *pipe, size_t len)
+ {
+ 	struct page *pages[PIPE_PREALLOC_MAX] __uninitialized;
+ 	unsigned int want, have, need, n = 0;
  
- #include "internal.h"
-+#include "pipe.h"
- 
- /*
-  * New pipe buffers will be restricted to this size while the user is exceeding
-diff --git a/fs/pipe.h b/fs/pipe.h
-new file mode 100644
-index 000000000000..3035206c703f
---- /dev/null
-+++ b/fs/pipe.h
-@@ -0,0 +1,9 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _FS_PIPE_H
-+#define _FS_PIPE_H
-+
-+#include <linux/pipe_fs_i.h>
-+
-+void pipe_double_lock(struct pipe_inode_info *, struct pipe_inode_info *);
-+
-+#endif /* _FS_PIPE_H */
-diff --git a/fs/splice.c b/fs/splice.c
-index fd21231193f1..455c4e33ae82 100644
---- a/fs/splice.c
-+++ b/fs/splice.c
-@@ -38,6 +38,7 @@
- #include <linux/sched/signal.h>
- 
- #include "internal.h"
-+#include "pipe.h"
- 
- /*
-  * Splice doesn't support FMODE_NOWAIT. Since pipes may set this flag to
-diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
-index e56d8f264c15..3619f650d1b9 100644
---- a/include/linux/pipe_fs_i.h
-+++ b/include/linux/pipe_fs_i.h
-@@ -315,7 +315,6 @@ static inline int pipe_buf_confirm(struct pipe_inode_info *pipe,
- /* Pipe lock and unlock operations */
- void pipe_lock(struct pipe_inode_info *);
- void pipe_unlock(struct pipe_inode_info *);
--void pipe_double_lock(struct pipe_inode_info *, struct pipe_inode_info *);
- 
- /* Wait for a pipe to be readable/writable while dropping the pipe lock */
- void pipe_wait_readable(struct pipe_inode_info *);
+-	want = min_t(unsigned int, DIV_ROUND_UP(total_len, PAGE_SIZE),
++	want = min_t(unsigned int, DIV_ROUND_UP(len, PAGE_SIZE),
+ 		     PIPE_PREALLOC_MAX);
+ 	/* Unlocked read; the pool is refilled under the lock below. */
+ 	have = min_t(unsigned int, READ_ONCE(pipe->prealloc.count), want);
+@@ -606,7 +606,8 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 			wake_up_interruptible_sync_poll(&pipe->rd_wait, EPOLLIN | EPOLLRDNORM);
+ 		kill_fasync(&pipe->fasync_readers, SIGIO, POLL_IN);
+ 		wait_event_interruptible_exclusive(pipe->wr_wait, pipe_writable(pipe));
+-		mutex_lock(&pipe->mutex);
++		/* The read that made space has trimmed the pool. */
++		anon_pipe_prefill_and_lock(pipe, iov_iter_count(from));
+ 		was_empty = pipe_is_empty(pipe);
+ 		wake_next_writer = true;
+ 	}
 
 -- 
 2.53.0
