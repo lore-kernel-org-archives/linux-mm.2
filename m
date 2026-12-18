@@ -1,70 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 38CEB606A32E
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 12:18:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 626B3606A32D
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 12:19:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bjlsVzG2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARtpLj1Z
 Received: by kanga.kvack.org (Postfix)
-	id C93086B060F; Fri, 18 Dec 2026 07:18:48 -0500 (EST)
+	id DCCB56B0612; Fri, 18 Dec 2026 07:18:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C44296B0610; Fri, 18 Dec 2026 07:18:48 -0500 (EST)
+	id D2FFA6B0614; Fri, 18 Dec 2026 07:18:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B0C036B0611; Fri, 18 Dec 2026 07:18:48 -0500 (EST)
+	id BCF046B0615; Fri, 18 Dec 2026 07:18:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 658756B060F
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 07:18:48 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 985EE1606A2
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 12:18:47 +0000 (UTC)
-X-FDA: 85557007494.14.2657A87
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf20.hostedemail.com (Postfix) with ESMTP id E085C1C000A
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 12:18:45 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bjlsVzG2;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 6FA156B0613
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 07:18:57 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id F29FA1C3F78
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 12:18:51 +0000 (UTC)
+X-FDA: 85557007662.04.713D9D6
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 2BB1D40010
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 12:18:50 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ARtpLj1Z;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797596326;
-	b=ZU2DiJvwqNn3AlokT217rkJcA9e/9iM+dw+3v8esyEvDvmGd67fxQbAYnNslfgCAoklesR
-	6Z72BjWd6kySFxxNivm6b9MZmY7YbWJ9ZUds5iBHdB2JxIPT/coX332xtbLe52LLn/7rbX
-	y0a1cxJt5a/SYy68o1swt93EW9rLPEY=
+	t=1797596330;
+	b=0oCeDu3GIXClu2ManTeyPyrXSCbUDx+mxu4DIAUoXS1g4YlhJmD8yrhl6oF0s649Qulkx2
+	SQt+DPq9Ysd2taTks4Gk5WS/x3C/Zz39oj3K/cfzuY95ZwJoIw6QF9s/OH+N5WVztSedNg
+	8lZkzd9vGKKT0yhbdHppd6ICbDKEZNk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797596326;
+	s=arc-20220608; t=1797596330;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=IiW2P2UbjwnWgkNaqj7bXJgwNtDS3D0RyAfRO0sb6Do=;
-	b=P+BCF2GPUl9jo5Uboe+PJEVp/7PZp41q0UbooYxNvx4hfLVsKw/hLPxRuqpA5Fx5KYq7Td
-	0e8LIt3DYuuNZMgD26D8G5U6hz0SAVzjkbDtRvdxKrlFuPGICacN9ZEw1fjxv9edVFxIDV
-	zLyXpP0dBHjO+ymYN7sc9NNTbeY8d+c=
+	bh=V0ul1TVmzoKy3P4WGJtlfOWFmPOSDr+8upPzmLtIOoQ=;
+	b=EZYd+z8GJUdJxVBCgGMyDXZVvYSXz2WUvueraBHYLxAoSycMpTR2+z6KbxpmkWEtpENVuY
+	k4QEn4E6w0FYGzsH3DqHJkPS3fDzkvvcwf9D7LsYFPiUucOviTewymbHvbDCA6sc95RxI+
+	IDVPP0WeXIk+cccSFCn7tyOwYjeQ/Cg=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bjlsVzG2;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ARtpLj1Z;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 34488611B1;
+	by sea.source.kernel.org (Postfix) with ESMTP id 78D1142275;
+	Fri, 18 Dec 2026 12:18:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 634AF1F000DC;
 	Fri, 18 Dec 2026 12:18:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BA6E1F000DA;
-	Fri, 18 Dec 2026 12:18:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797596324;
-	bh=IiW2P2UbjwnWgkNaqj7bXJgwNtDS3D0RyAfRO0sb6Do=;
+	s=k20260515; t=1797596329;
+	bh=V0ul1TVmzoKy3P4WGJtlfOWFmPOSDr+8upPzmLtIOoQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bjlsVzG2ekEn+Rn/ZdFbky1e7HMJTyb+HtIr2YciWl6c8/T2tZe1AjuNMQ8BJupWs
-	 rLFCVu9/DxdsCyzUvyMNZcU/Jg1Zc7ODiFm131+ozw3ipYTbncpLgwFWzQsgio4j6t
-	 VJJNdn+zFs+rvPtN0K0REiPXVtp74HU5p7ATPSxOFWTgid4vu08x9HqLKu9LwNd81M
-	 H68XX/hWOeAZ/Imc+CPI/bNh9UYjdqwKajRnPxriOOqkiGScDnzccRnJuuoVu1RzEG
-	 r2aY9hgbOdSzozrY3o4iU54KoR6K3vBsaBraByTVDgPZAVl9A5h+9jMIr3PpaLI48/
-	 Up0ckQ+D9xorA==
-Message-ID: <sashiko-outbox-277578@kernel.org>
+	b=ARtpLj1Z/AOvN08vbdC4bTlKia9B8WKPuEIPzUg6zIpYZLeU7Ess2K5QYozWcaCOO
+	 7Tu8eAu/QKjOGIGmHzlocX2qNbkcn8+PmtEG1kzMGY2L70TtPSR0dH/J41HdnakXCS
+	 hk0qJSAtJsNWDcWQxE/2d5Kk2aw6VuC0BUeZU4I9IXlEZRdUWFFjqZO5WH+GpM/j2W
+	 ABSRPjTKikk8ex/NhBDDWnBnLhYVj3RH8oMj+03EuYT3iWpXA4xNzNTqRQ0jl+cvz4
+	 fQ6jmZxAzHFiuflrK45ua+G3SSimWIWfLTuv260jFoVtLOo18g48vA+NfVgMth6raF
+	 3FP6AGLCer3yw==
+Message-ID: <sashiko-outbox-277579@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 2/5] mm: thp: partial: add partial large folio fault
- and huge pmd transfer
+Subject: Re: [PATCH RFC 3/5] mm: thp: partial: support transfer to huge pmd
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Olice Zou" <zoucaox@gmail.com>, "Thomas Gleixner" <tglx@kernel.org>, "Ingo
  Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "H.
@@ -84,26 +83,26 @@ To: "Olice Zou" <zoucaox@gmail.com>, "Thomas Gleixner" <tglx@kernel.org>, "Ingo
  Horn" <jannh@google.com>, "Suren Baghdasaryan" <surenb@google.com>, "Shakeel
  Butt" <shakeel.butt@linux.dev>, "Pedro Falcato" <pfalcato@suse.de>
 Cc: linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org, "Olice Zou" <olicezou@tencent.com>
-In-Reply-To: <20261217-partial-huge-v1-2-9a3fbb223444@tencent.com>
+In-Reply-To: <20261217-partial-huge-v1-3-9a3fbb223444@tencent.com>
 References: <20261217-partial-huge-v1-0-9a3fbb223444@tencent.com>
- <20261217-partial-huge-v1-2-9a3fbb223444@tencent.com>
+ <20261217-partial-huge-v1-3-9a3fbb223444@tencent.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 12:18:41 +0000
-X-Stat-Signature: c76hbk5xj7u6uiqbr6gemfnp81pbhyuo
+Date: Fri, 18 Dec 2026 12:18:45 +0000
+X-Rspamd-Server: rspam04
 X-Rspam-User:
+X-Rspamd-Queue-Id: 2BB1D40010
+X-Stat-Signature: wnsiobgrhd81mxg9mm4c6s83o693jt4d
 X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: E085C1C000A
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797596325-828826
-X-HE-Meta: U2FsdGVkX18i/wbL1tvYjsXzKHkIoB7agspw8kqkPlfz0JPmv9ydtIKjvouwy0jjUiNFiRozYMj0mUk9gPcH9syQpU1FVmihMcGQt8L3vlmyU9UrWjernGVI4weDn3l2jl2MtBJ3/AJnDpXTKoYE85aH+T71tdMAo+mdt+nRTEUKTF6mW+r2YKmZxcduR9/TAQfb7AAztflVJAFlv0mQxAbb8MWODx1T0VtsnmJq0lrK8hOz0XZvZvfgBAMvN9tOrOgzjp0oi78rdyRt3n0pWj1o2cXTfCymx/fhPL2Jt5jODzxm+hkjSea6NKxhPk12pOrMhA/sJlPYxKG7DmZ6yofm2gFnmKZuNAJ4ZtEQiJUe8GeZvbOQLQfbPhBovSZTzygTtBh4nOy/wrVc4OVq/cqqAlRoqLfUvfyyYlL4Ew+3qapxLUulb1O/EwhZLPIGKgkeNu9vjyVijTpWOl6WsbbMm4ZPK/pxTeI2b1hiIzrZ6o6GMCAtFboMFeEQ81/rE7lmiFWqC3iJeGH9iSjAuNpZajYbzoiV5Xb0Ccb0cFJa2b3sdNc3co1TzAsdj9wOkwPgf8sHnN3xq+iL52xJC1Iud6rM2ylQqyi7Ibfn2mE61SensXk6anR8u/jl3QhDzzfldW/y109P+PqalwyhZe3IiXzOZ86WZ+8F77IpTxYCuG/5BOaJ0VPBJ0S1FF3UFcpRUENTyVHU3Lbi/qo8rJ/HfC7rspgCf4135Lm5HzdQughuQWX74epM/+aPwS5dwrfHdPCpOqdbQBQR3pqOsxN/CPNU71IvRGj+bxQIZmkaseifSqIZIqm97l5Eag3zsP1tgrwauAAP5KZbvGQurUNmFQB1RjhZpS4BANONQcsgqXxmjvSYdbmUvT5VCw5hzvam0ZIO0sJzjNP7ilxgfvu11MWKHGZkz6Xq3CRLsF11vbVdEl09HfGlzTPXYwGQZ/XOX2pqw2MhfuAlE4a
- as/m8zQE
- /PcMZXgGjU06yE5A96ZwxzKI8JeaUuFSQjTGkXtkGuqFvE0KmRm8nr3AxOnh6K8IIBJW5dWvgzjc3kMgey5Fh1VMLD/OHAyvkq0fojsCUOH0ceEP2pAowVzRNCf+Ssgb9U0tdXRk+vlR67gRtNOf0wjzeGCuIsKA6e/giMwmeQ23AnLUgI9W+VtYZkdSsb54NYq5rmQiF4et6hLplm9vM5pszgcZa0Rgd/dnol+NoZB9MuhUwEg62Ge8LmfbsIxppAgrAMCkgMNAmBO/TN+NntQStE/8B6vNTHLY2KbOkU/e+adMMSHy7vMZwovwHXvlXB+S2b/YWf5T4zjHr2pei/bklhPuxfXgx9rs1CxBA+l6wYLDbuyW7P5dH7j5n1BkZWUzULv8OMkQ1AHrJ2AD7buaYUHYwUSUM8oTbOSl1fAhT0LAh0savOxGq9GVkWyPt0zcw8G7mVvQ/tDuSG5pEIZPrNZ73VBYLbU9ccegtpzIZyPN4fphq8GTt98lsvbiaAZYm4koOqDHCQfgrm5M/01oanpTVv2lGfg1CRKs2+jeMyvh8yDePsgBnvU7CVZLh0FiqyvS+ONMrSGPspk6NbKd9+98uczFhuSsL2ZTmEGc4W/WmqKoy1ZXSnW6pKcIl5dZuzfjzM5c7Kz/dPa1p/BCsfdZ7M1OIioYsNFiRrFuhYHaYq1aCjAU76RwJOhHI7oEfJ94ZOsQgJPdRa7ojMfYu0Tzfg9waUjuhANVNqdjPYyMwOFXHW1lwXpwtGz3bTjX7O2XDZoBIHrfzIokXA/WcBa6Xz12ObxUgFLGf/nKBj5GYBEHGc/DxqSF8EQIWM9m+l1hkL3/iCAtht43jlwdGU4j5vHIUB92R
+X-HE-Tag: 1797596330-368158
+X-HE-Meta: U2FsdGVkX1+slFnkLcnWSwCXq6tum2RrXFoQ1keXKXUUgPBx2YSeL5IQ92GzI5KXIJXqkwmRjoEdVqE/2yneRRGbISqO+Tb07gBHI+B/HgoCUq7Kh9YH4Z0tG0TD8NRuucSi5Jcp+AYmdZA3d+81EEeVBZt3U8Dumes0dk0GKFZFR2LJRtYMLpm7QmN5X6P8Uhph15/8st7FDUM/GMzuQtdIM9NUTe/xYfzX66BBZGFS+sBj3QZtoUX2PU4zzt/qiQGsWZGVdyCH+z6TJwEH6xSQIJP5zk7rjtMWNrHcpuHuPrOp85hj4LNMhxUKZsVOaxdhf3GxYVoE3eavKqBzZ1A7EDNgGzpdqO8H3Jh01gnkSyPBZRGwGtghRDLwqTvgS84wHiWqRrV76AtNiygvs+Ev8nIO8r824rQdQ4rUmacckvwHg3lq4QfqrLwgN59D4q4qp9kMXpGAv4QjLu9+m0+WbqP51UKNCUZKEryCc7k53lgXasar2RizmoxNCOWZb+lGXzwOxElexs8eWMBIpJ3hiFfjFTInblvBPY3arMZpLHJvlpr4DUdHKHyAA3ecv1uO/yD8Aq/rCsrS4tt5dtYojd4omH9NRU+YvU9dkMa/4PBAeCNTqpevQ9oJLDgpdHW5UCVoBOO/Bb18BxZ+iWQUgE8duAw0Sa+z2XWPIvn8E7+Y8aLi+n7HR/OE6wXswiSgtqc5qJlRyUariJat47WyAL38COWx2LzwX8pQGmN7UHKRR2n3kBnpQPd1uxvJTZazVMhYlKMiJEDvblGLWJ2sPRpFjXrZjnPJTiS93SuSoUe9fUWR7aEVZfTDg7gW8K++J+2buorgUvyurCfhDapRNfV4eq/DflHLwWN1HZQMSe50jAb7rYt03j8gIsmurFD3qR1fbyi0hOZWK6swOd7I+mwD7QardKa2OuYFbCaak+WQF0kU8dNk+Aw4m9gU8a/iUEY1rsG8QMGVUuF
+ swWFP9Kk
+ lfZH2bHjn52+R629nqqTWJco5O18spPGRaxPQ9nId8arTnKh0Bo/0ryusxuBkYJW7whqHFfv+fur8VqE/uJd0MgqRbFDUKUZfLRAdmte4lhLoqHUmiOKyFip8F/Pc6sHKrPxeFqeEycEqzxZuod8HVy6Ckttau93QmbOpSnP5sQgWpPB/eLREjtjx46r750k/2pkDCmMLKVsR6B1MqZ2XdxMc5ygLNYeO9kILRYLLRSwML4bznSB8PnIn7XcQs1TgyAtzbL6k1ltu/QyuYetmTAUybaFQ6cRZLUD0jLWdPVPldnThLMg8W5dIhxBc6eKTn98AsFneCDP2roVuogMdSTaa/fi7AyG2Hb3dprHcvBW2alvjCaPSYG2+DfWCWf/H8DpGpAg0u0NHUAL/LOZUM4dqB2pzTiwWE0NLwc5mxwuFaRT96XScYZQs7uzl2VfwAvTNP3abiLFd/LbPm79SC5ypYwGde89B/GqqGIJd1oDo4sSV3KwzslKXime0zZfB24g+rx/d/TJB5DrmcOjju6WWsCrsBeg+Ip+lW0xgsiTJH7SI8s8Tbsjak1Jfn4rtgZlVCMZfP/7S/y0fOFJfzHlqsHsc+mCIdKAu55nnsBSnZiml+j3V/iT0vSWj6zG/EemdtEUCLkqQXSXlu85XiT2+abop88zZVriefnZC7moSKA7HAjJqEAdGcz4iWvqhNzNJEkfOtQqGBJ983cSNmwBm7rcRiZVqTfltf7io+7g8PvM1VZcZKSt6IeuF3ndS+3d3nay1xJwKNJN7rEZVlqRjjLYThzXky2XgfQgeHz7XLSuEG408GP58xFTmIlmhyjF/0pZ1JQnXeigCZZq1EOh/TjetkYI8+ytB
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,979 +111,602 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 32 potential
+Thank you for your contribution! Sashiko AI review found 22 potential
 issues to consider:
-- [Critical] mm: partial_meta_fault() overwrites non-present PTEs
-  without pte_none() check
-- [Critical] mm: UAF write via uncounted pte_page->__folio_index in
-  clear_partial_huge_pmd_lock()
-- [Critical] mm: unlocked PMD RMW in madvise_free_pte_range() causes UAF
-  and PMD corruption
-- [Critical] mm: pmd_partial_thp() collides with x86_64 PMD migration
-  entries
-- [High] mm: partial THP fault paths bypass VMA, userfaultfd, and
-  OOM-reaper checks
-- [High] mm: SWP_THP_PARTIAL_NUM undefined when CONFIG_DEVICE_PRIVATE is
-  enabled
-- [High] mm: CONFIG_PARTIAL_THP lacks arch deps and breaks 32-bit x86
-  builds and PAE
-- [High] mm: CONFIG_PARTIAL_THP functions nested inside
-  CONFIG_ARCH_HAS_PMD_SOFTLEAVES
-- [High] mm: partial_meta_fault() races on *vmf->pmd and calls rmap add
-  without folio_lock
-- [High] mm: create_partial_huge_pmd() returns 0 unmapped and skips
-  uffd/oom checks
-- [High] mm: split_partial_thp_pmd() ignores split errors and mishandles
-  split VMAs/PTEs
-- [High] mm: reusing tail page ->private leaks 2MB folios and corrupts
-  split subpages
-- [High] mm: do_numa_page() unconditionally disables AutoNUMA for all
-  2MB PTE folios
-- [High] mm: partial MADV_FREE strands pte0 and breaks
-  split/reclaim/migration
-- [High] mm: partial_meta_fault() overwrites non-present PTEs at index
-  !=3D 0
-- [High] mm: mremap() relocation of SWP_THP_PARTIAL_FLAG causes infinite
-  fault loop
-- [High] mm: page_vma_mapped_walk() ignores SWP_THP_PARTIAL_FLAG,
-  pinning partial THPs
-- [Medium] mm: SWP_THP_PARTIAL_FLAG missing from softleaf_type() and
-  softleaf_has_pfn()
-- [Medium] mm: create_partial_huge_pmd() misuses __folio_index with
-  int-conversion error
-- [Medium] mm: CONFIG_PARTIAL_THP Kconfig default fails to enable
-  partial mode at boot
-- [Medium] mm: -Werror build failures in partial THP helpers and rmap
-  init
-- [Medium] mm: partial_alloc_folio() omits folio_memcg_alloc_deferred()
-  after charging
-- [Medium] mm: create_partial_huge_pmd() mlocks unmapped 2MB folio,
-  leaking NR_MLOCK
-- [Medium] mm: partial_alloc_folio() uses __GFP_ZERO instead of
-  folio_zero_user()
-- [Medium] mm: spurious WARN_ON_ONCE in do_swap_page() and incomplete
-  softleaf support
-- [Medium] mm: copy_pmd_range() splits every partial THP on fork(),
-  hurting latency
-- [Medium] mm: lockless *pmd reads of pmd_partial_thp() cause data races
-  and PAE tearing
-- [Medium] mm: PG_partial_thp leaks past __split_folio_to_order() and
-  misses free check
-- [Medium] mm: folio_add_new_anon_rmap_pte_partial() breaks
-  NO_PAGE_MAPCOUNT and DROPPABLE
-- [Low] mm: unused variable/macro, dead helpers, and missing prototypes
-  in partial THP
-- [Low] mm: zap_partial_thp_pmd() and clear_partial_huge_pmd_lock()
-  truncate addr to int
-- [Low] mm: partial THP uses page_address() on user PTE tables, unsafe
-  under HIGHPTE
+- [Critical] mm: partial_meta_transfer_huge() lacks break-before-make
+  and TLB/MMU flush
+- [Critical] mm: partial_meta_transfer_huge() omits VMA span and per-PTE
+  checks
+- [Critical] mm: partial_meta_transfer_huge() lacks VMA, PTE perm, PFN,
+  and pin checks
+- [Critical] mm: stale PG_partial_thp after folio split causes OOB write
+  to page+4
+- [Critical] mm: partial_meta_fault() overwrites non-present PTEs and
+  livelocks on RO
+- [Critical] mm: UAF in partial_meta_transfer_huge() from folio_unlock()
+  after unlock
+- [Critical] mm: live pgtable deposited without RCU/IPI causes
+  pte_free() UAF
+- [Critical] mm: unlocked clear_partial_huge_pmd_lock() causes Oops,
+  UAF, and PMD clobber
+- [High] mm: partial_meta_transfer_huge() skips PMD partial/none check
+  under pmd_ptl
+- [High] mm: unreset tail page 4 private leaks 2MB folios and corrupts
+  split
+- [High] mm: partial_meta_transfer_huge() clears PageAnonExclusive while
+  PTEs live
+- [High] mm: unbalanced partial THP migration causes counter underflow
+  and folio UAF
+- [Medium] mm: partial_meta_transfer_huge() calls x86-only
+  inc_mm_tlb_gen()
+- [Medium] mm: partial_meta_transfer_huge() missing static qualifier and
+  prototype
+- [Medium] x86/mm: _PAGE_PARTIAL_THP overflows 32-bit pteval_t shift on
+  non-PAE x86
+- [Medium] mm: recursive mm->page_table_lock when
+  !CONFIG_SPLIT_PTE_PTLOCKS
+- [Medium] mm: inc_mm_tlb_gen() in partial_meta_transfer_huge() poisons
+  TLB gen
+- [Medium] mm: pmd_ptl contention and single trylock defeat partial THP
+  promotion
+- [Medium] mm: zap_pmd_range() clears PG_partial_thp before
+  zap_present_folio_ptes()
+- [Medium] mm: sub-PMD zap clears partial THP causing 4KB fallback
+  memory bloat
+- [Medium] mm: unreachable partial THP branch in try_to_unmap_one()
+  breaks faulted count
+- [Low] mm: format specifier mismatch for 64-bit pte_val/pmd_val on
+  32-bit PAE
 --
 
-commit 3de55b89c89ae692be831523c1f64e6771986170
+commit 75936fefbb539f7100dcf370f771659ceff1b8da
 Author: Olice Zou <zoucaox@gmail.com>
 
-mm: thp: partial: add partial large folio fault and huge pmd transfer
+mm: thp: partial: support transfer to huge pmd
 
-This commit adds partial THP page fault handling that preallocates a 2MB
-compound folio on the first write fault, marks the PMD with _PAGE_PARTIAL_T=
-HP
-and a pte0 placeholder swap entry, and maps individual subpages via PTEs on
-subsequent faults.  It also hooks partial THP handling into fork, zap,
-madvise(MADV_FREE), swap fault, and NUMA fault paths.
-
-> diff --git a/include/linux/huge_mm.h b/include/linux/huge_mm.h
-> index f24a8bf8ceb38..eac7e1f7ee255 100644
-> --- a/include/linux/huge_mm.h
-> +++ b/include/linux/huge_mm.h
-> @@ -348,6 +348,27 @@ unsigned long thp_vma_allowable_orders(struct vm_are=
-a_struct *vma,
->  	return __thp_vma_allowable_orders(vma, vm_flags, type, orders);
->  }
-> =20
-> +#ifdef CONFIG_PARTIAL_THP
-> +extern int zap_partial_thp_pmd(struct mm_struct *mm, struct vm_area_stru=
-ct *vma,
-> +			pmd_t *pmd, unsigned long addr);
-> +extern vm_fault_t create_partial_huge_pmd(struct vm_fault *vmf);
-> +extern vm_fault_t partial_meta_fault(struct vm_fault *vmf, bool is_swap);
-> +extern void split_partial_thp_pmd(struct mm_struct *mm, struct vm_area_s=
-truct *vma,
-> +			   pmd_t *pmd, unsigned long addr);
-> +extern int clear_partial_huge_pmd_lock(struct mm_struct *mm, struct vm_a=
-rea_struct *vma,
-> +		 pmd_t *pmd, unsigned long addr, bool locked);
-> +static inline bool thp_partial_vma_allowable(struct vm_area_struct *vma,
-> +				       vm_flags_t vm_flags,
-> +				       unsigned long tva_flags,
-> +				       unsigned long orders)
-> +{
-> +	if (!vma_is_anonymous(vma))
-> +		return 0;
-> +
-> +	return test_bit(TRANSPARENT_HUGEPAGE_PARTIAL_MAPPED_FLAG, &transparent_=
-hugepage_flags);
-> +}
-> +#endif
-
-[Severity: High]
-Does thp_partial_vma_allowable() bypass the standard VMA, userfaultfd, and
-OOM-reaper checks?
-
-Unlike __thp_vma_allowable_orders(), thp_partial_vma_allowable() ignores
-vm_flags and never checks vma_thp_disabled(), thp_disabled_by_hw(),
-!vma->vm_mm, or vma_is_temporary_stack(), so MADV_NOHUGEPAGE and
-prctl(PR_SET_THP_DISABLE) are ignored.  Because vma_is_anonymous() only tes=
-ts
-!vma->vm_ops, a VM_SHARED VMA without vm_ops also passes and receives an
-anonymous 2MB folio instead of VM_FAULT_SIGBUS.
-
-In addition, neither create_partial_huge_pmd() nor partial_meta_fault() che=
-cks
-check_stable_address_space() or userfaultfd_missing()/userfaultfd_wp(), whi=
-ch
-breaks userfaultfd delivery and lets OOM-reaped processes keep mapping 2MB
-folios.
-
-> diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
-> index a1580df86e005..04ab1f56800b0 100644
-> --- a/include/linux/page-flags.h
-> +++ b/include/linux/page-flags.h
-
-[ ... ]
-
-> @@ -1172,6 +1180,11 @@ static __always_inline void __ClearPageAnonExclusi=
-ve(struct page *page)
->  #define __PG_MLOCKED		0
->  #endif
-> =20
-> +#ifdef CONFIG_PARTIAL_THP
-> +#define __PG_PARTIAL_THP	(1UL << PG_partial_thp)
-> +#else
-> +#define __PG_PARTIAL_THP 0
-> +#endif
->  /*
->   * Flags checked when a page is freed.  Pages being freed should not have
->   * these flags set.  If they are, there is a problem.
-
-[Severity: Medium]
-Can PG_partial_thp leak past __split_folio_to_order() and miss
-PAGE_FLAGS_CHECK_AT_FREE?
-
-Once pte0 is faulted present, try_to_unmap() can move a partial THP folio i=
-nto
-swapcache without clearing PG_partial_thp.  If __folio_freeze_split_anon()
-then splits that unmapped folio, __split_folio_to_order() preserves all head
-flags on the first order-0 folio, leaving PG_partial_thp set.  Because
-__PG_PARTIAL_THP is not included in PAGE_FLAGS_CHECK_AT_FREE, freeing that
-folio goes undetected until PAGE_FLAGS_CHECK_AT_PREP hits bad_page() on reu=
-se.
-
-[Severity: Low]
-__PG_PARTIAL_THP is defined here but never added to PAGE_FLAGS_CHECK_AT_FREE
-or referenced anywhere else in the series.  Similarly,
-partial_thp_set_pgtable() and partial_thp_get_pgtable() in mm/huge_memory.c
-are unused dead helpers, partial_thp_faulted_sub() returns a void expressio=
-n,
-partial_thp_dec_faulted()/partial_thp_faulted_count()/partial_thp_faulted_s=
-ub()
-lack header prototypes in this patch (added later in commit "mm: thp: parti=
-al:
-support transfer to huge pmd"), and folio_add_new_anon_rmap_pte_partial() in
-mm/rmap.c sets an unused variable nr and takes an unused page_address
-parameter.
+This commit tracks the number of faulted subpages in a partial THP folio
+and promotes the mapping to a 2MB huge PMD in partial_meta_transfer_huge()
+once all 512 PTEs are faulted in, using inc_mm_tlb_gen() for lazy TLB
+invalidation.
 
 > diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> index bac80f0efdccc..dcc5c5df69cfa 100644
+> index dcc5c5df69cfa..cd8faf9dd5ee9 100644
 > --- a/mm/huge_memory.c
 > +++ b/mm/huge_memory.c
-> @@ -5394,4 +5394,540 @@ void remove_migration_pmd(struct page_vma_mapped_=
-walk *pvmw, struct folio *folio
->  	update_mmu_cache_pmd(vma, address, pvmw->pmd);
->  	trace_remove_migration_pmd(address, pmd_val(pmde));
+
+[ ... ]
+
+> @@ -5680,6 +5683,112 @@ int clear_partial_huge_pmd_lock(struct mm_struct =
+*mm, struct vm_area_struct *vma
+>  	return addr;
 >  }
-> +#ifdef CONFIG_PARTIAL_THP
-
-[Severity: High]
-Is this #ifdef CONFIG_PARTIAL_THP block accidentally nested inside
-#ifdef CONFIG_ARCH_HAS_PMD_SOFTLEAVES?
-
-The enclosing #ifdef CONFIG_ARCH_HAS_PMD_SOFTLEAVES does not end until the
-closing #endif at the bottom of mm/huge_memory.c, whereas callers in
-mm/memory.c and mm/madvise.c are guarded only by CONFIG_PARTIAL_THP.  Whene=
-ver
-CONFIG_PARTIAL_THP=3Dy and CONFIG_ARCH_HAS_PMD_SOFTLEAVES=3Dn (including x8=
-6-32
-PAE with THP), the kernel fails to link with undefined references to
-zap_partial_thp_pmd(), create_partial_huge_pmd(), partial_meta_fault(),
-split_partial_thp_pmd(), and clear_partial_huge_pmd_lock().
-
-[Severity: High]
-Does CONFIG_PARTIAL_THP break non-x86 builds and 32-bit x86 builds/PAE?
-
-config PARTIAL_THP in mm/Kconfig has no architecture or 64-bit dependency, =
-yet
-pmd_partial_thp(), pmd_clear_partial(), and pmd_populate_partialthp() are
-implemented only under arch/x86.  On x86-32 non-PAE, _PAGE_PARTIAL_THP shif=
-ts
-a 32-bit pteval_t by _PAGE_BIT_SOFTW4 (57), and on x86-32 PAE,
-pmd_partial_thp() returns 32-bit unsigned long, silently truncating bit 57 =
-to
-0 and breaking all partial THP detection.
+> =20
+> +vm_fault_t partial_meta_transfer_huge(struct vm_fault *vmf, struct folio=
+ *folio, pte_t *pte_base, spinlock_t *ptl)
 
 [Severity: Medium]
-Does selecting CONFIG_PARTIAL_THP in mm/Kconfig fail to enable partial mode=
- at
-boot?
+Should partial_meta_transfer_huge() be static?  It is only called from
+partial_meta_fault() in this file and has no prototype in any header,
+which triggers -Wmissing-prototypes and breaks builds with
+CONFIG_WERROR=3Dy.
 
-config PARTIAL_THP is placed inside the "Transparent Hugepage Support sysfs
-defaults" choice in mm/Kconfig, so kernels defaulting to always, madvise, or
-never cannot compile in partial THP support.  At the same time,
-transparent_hugepage_flags in mm/huge_memory.c never sets
-TRANSPARENT_HUGEPAGE_PARTIAL_MAPPED_FLAG under #ifdef CONFIG_PARTIAL_THP, so
-a kernel built with CONFIG_PARTIAL_THP=3Dy boots in "never" mode.
-
-Also, partial_thp_set_pgtable() and partial_thp_get_pgtable() have no calle=
-rs,
-and this commit's subject claims huge PMD transfer even though transfer log=
-ic
-is only added later in commit "mm: thp: partial: support transfer to huge p=
-md".
-
-> +#define PARTIAL_THP_PGTABLE_PAGE_IDX	5
-> +
-> +static inline void partial_thp_set_pgtable(struct folio *folio, pgtable_=
-t pgtable)
 > +{
-> +	folio_page(folio, PARTIAL_THP_PGTABLE_PAGE_IDX)->private =3D (unsigned =
-long)pgtable;
-> +}
+> +	spinlock_t *pmd_ptl;
+> +	pmd_t pmd_entry;
+> +	pgtable_t pgtable;
+> +	int j;
+> +	int bad =3D 0;
+> +	unsigned long pmd_start =3D vmf->address & HPAGE_PMD_MASK;
+> +	int index =3D (vmf->address - pmd_start) >> PAGE_SHIFT;
+> +	pte_t *pte_check =3D pte_base - index; /* point to pte0 */
+> +	struct vm_area_struct *vma =3D vmf->vma;
+> +	struct mm_struct *mm =3D vma->vm_mm;
 > +
-> +static inline pgtable_t partial_thp_get_pgtable(struct folio *folio)
-> +{
-> +	return (pgtable_t)(folio_page(folio, PARTIAL_THP_PGTABLE_PAGE_IDX)->pri=
-vate);
-> +}
-> +
-> +/*
-> + * PTE-fault counter for partial THP folios.
-> + *
-> + * We store the count of PTE-faulted pages in folio_page(folio, 4)->priv=
-ate.
-> + * This tail page field is initialized to 0 by prep_compound_tail() and =
-not
-> + * checked on free, making it safe for reuse as metadata.
-> + */
-> +#define PARTIAL_THP_META_PAGE_IDX	4
-> +
-> +static inline atomic_long_t *partial_thp_faulted_ptr(struct folio *folio)
-> +{
-> +	return (atomic_long_t *)&folio_page(folio, PARTIAL_THP_META_PAGE_IDX)->=
-private;
-> +}
-
-[Severity: High]
-Does storing partial THP metadata in tail pages 4 and 5 ->private leak 2MB
-folios on free and corrupt split subpages?
-
-Contrary to the comment, __free_pages_prepare() in mm/page_alloc.c checks
-tail_page->private when check_pages_enabled is active:
-
-mm/page_alloc.c:__free_pages_prepare() {
-    ...
-			if (tail_page->private) {
-				bad_page(tail_page, "nonzero private");
-				bad++;
-				continue;
-			}
-    ...
-}
-
-A non-zero tail_page->private causes __free_pages_prepare() to reject and
-permanently leak the entire 2MB folio.  During folio split,
-__split_folio_to_order() also warns via
-VM_WARN_ON_ONCE_PAGE(new_folio->private, new_head) and leaves a stale
-non-zero private/swap value on order-0 subpage 4; none of the promotion,
-split, or teardown paths clear it once commit "mm: thp: partial: support
-transfer to huge pmd" starts incrementing the counter.
-
-[ ... ]
-
-> +void partial_thp_dec_faulted(struct folio *folio)
-> +{
-> +	atomic_long_dec(partial_thp_faulted_ptr(folio));
-> +}
-> +
-> +long partial_thp_faulted_count(struct folio *folio)
-> +{
-> +	return atomic_long_read(partial_thp_faulted_ptr(folio));
-> +}
-> +
-> +void partial_thp_faulted_sub(long val, struct folio *folio)
-> +{
-> +	return atomic_long_sub(val, partial_thp_faulted_ptr(folio));
-> +}
-
-[Severity: Medium]
-Do these helpers and folio_add_new_anon_rmap_pte_partial() break
-CONFIG_WERROR=3Dy builds?
-
-partial_thp_dec_faulted(), partial_thp_faulted_count(), and
-partial_thp_faulted_sub() have external linkage with no header prototypes in
-this patch (-Wmissing-prototypes; prototypes are added later in commit "mm:
-thp: partial: support transfer to huge pmd"), partial_thp_faulted_sub()
-returns a void expression, and folio_add_new_anon_rmap_pte_partial() in
-mm/rmap.c assigns nr =3D folio_nr_pages(folio) without reading it
-(-Wunused-but-set-variable).
-
-[ ... ]
-
-> +void split_partial_thp_pmd(struct mm_struct *mm, struct vm_area_struct *=
-vma,
-> +			   pmd_t *pmd, unsigned long addr)
-> +{
-> +	unsigned long pmd_start =3D addr & HPAGE_PMD_MASK;
-
-[ ... ]
-
-> +			folio_remove_rmap_pte(folio, page, vma);
-> +			pte_clear(mm, pmd_start, pte_base);
-> +			/* Drop the alloc ref held by the swap entry */
-> +			folio_put(folio);
-> +		}
-> +	}
-> +
-> +	/* If pte0 was already present, find folio from it */
-> +	if (!folio && pte_present(pte0_val)) {
-> +		folio =3D page_folio(pfn_to_page(pte_pfn(pte0_val)));
-> +		folio_get(folio);
-> +	}
-> +
-> +	/* Try to find folio from any present PTE if still not found */
-> +	if (!folio) {
-> +		int i;
-> +
-> +		for (i =3D 1; i < HPAGE_PMD_NR; i++) {
-> +			pte_t val =3D ptep_get(pte_base + i);
-> +
-> +			if (pte_present(val)) {
-> +				folio =3D page_folio(pfn_to_page(pte_pfn(val)));
-> +				folio_get(folio);
-> +				break;
-> +			}
-> +		}
-> +	}
-
-[ ... ]
-
-> +	folio_lock(folio);
-> +	if (folio_test_large(folio))
-> +		split_huge_page_to_list_to_order(&folio->page, NULL, 0);
-> +	folio_unlock(folio);
-> +	folio_put(folio);
-> +}
-
-[Severity: High]
-Can split_partial_thp_pmd() corrupt a split VMA's pte0, miss the 2MB folio,
-or silently fail to split it?
-
-Because mprotect() splits a 2MB VMA without clearing _PAGE_PARTIAL_THP,
-copy_pmd_range() can call split_partial_thp_pmd() on the upper VMA with
-vma->vm_start > pmd_start; clearing pte0 at pmd_start then corrupts the low=
-er
-VMA and passes the wrong vma to folio_remove_rmap_pte().
-
-In addition, the lookup uses pfn_to_page(pte_pfn()) without vm_normal_page()
-(unsafe on special PTEs such as ZERO_PAGE) and breaks on the first present
-PTE, so an order-0 folio at an earlier index causes !folio_test_large(folio)
-to return early without splitting the 2MB partial THP folio.  Finally, the
-error return of split_huge_page_to_list_to_order() is ignored, leaving pinn=
-ed
-folios unsplit.
-
-[ ... ]
-
-> +int zap_partial_thp_pmd(struct mm_struct *mm, struct vm_area_struct *vma,
-> +			pmd_t *pmd, unsigned long addr)
-
-[Severity: Low]
-Both zap_partial_thp_pmd() and clear_partial_huge_pmd_lock() are declared to
-return int while returning unsigned long addr, truncating 64-bit virtual
-addresses to 32-bit int.  Since all callers ignore the return value, should
-they return void instead?
-
-[ ... ]
-
-> +	/* Walk the detached PTE table and unmap everything */
-> +	pte_base =3D (pte_t *)page_address(pgtable);
-> +
-> +	for (i =3D 0; i < HPAGE_PMD_NR; i++) {
-> +		pte_t pte_val =3D pte_base[i];
-
-[Severity: Low]
-Is calling page_address() directly on user PTE page tables here and in
-create_partial_huge_pmd() safe under CONFIG_HIGHPTE?
-
-Highmem PTE pages have no permanent linear mapping, so page_address() retur=
-ns
-NULL under CONFIG_HIGHPTE; generic mm code must use kmap_local_page() and
-kunmap_local() or restrict CONFIG_PARTIAL_THP to !HIGHPTE / X86_64.
-
-[ ... ]
-
-> +	if (pmd_partial_thp(*pmd)) {
-> +		struct folio *folio;
-> +		struct page *pte_page =3D pmd_page(*pmd);
-> +		pmd_t entry =3D pmd_clear_partial(*pmd);
-> +
-> +		folio =3D (struct folio *)(pte_page->__folio_index);
-> +		folio_clear_partial_thp(folio);
-> +		set_pmd_at(mm, pmd_start, pmd, entry);
-> +	}
-
-[Severity: Critical]
-Can clear_partial_huge_pmd_lock() perform a use-after-free atomic write to
-folio->flags via pte_page->__folio_index?
-
-create_partial_huge_pmd() stores a raw, uncounted folio pointer in
-new_pte->__folio_index.  Once page 0 is faulted present, reclaim
-(MADV_PAGEOUT), migration, split, or zap can unmap and free the 2MB folio
-without clearing _PAGE_PARTIAL_THP on *pmd or clearing
-pte_page->__folio_index.  partial_meta_fault() even calls
-clear_partial_huge_pmd_lock() right after observing pte_none(pte0), where
-folio_clear_partial_thp(folio) executes an atomic clear_bit on freed or
-reallocated struct page flags without holding pte_lock or a folio reference.
-
-[ ... ]
-
-> +	if (!pmd_partial_thp(*vmf->pmd)) {
-> +		if (is_swap) {
-> +			swp_entry_t entry;
-> +			pte_t old_pte =3D ptep_get(pte_base);
-> +
-> +			if (!pte_same(old_pte, vmf->orig_pte))
-> +				goto swap_clear;
-
-[Severity: High]
-Can mremap() relocating a SWP_THP_PARTIAL_FLAG entry cause an infinite page
-fault loop?
-
-If a process creates a partial THP (SWP_THP_PARTIAL_FLAG at base), calls
-madvise(base + PAGE_SIZE, PAGE_SIZE, MADV_FREE) (clearing _PAGE_PARTIAL_THP
-without clearing pte0), and then calls mremap() to move base to a
-non-2MB-aligned address, move_ptes() copies the SWP_THP_PARTIAL_FLAG entry =
-to
-a non-zero PTE index.  Faulting that address enters
-partial_meta_fault(vmf, true) with !pmd_partial_thp(*vmf->pmd), which reads
-ptep_get(pte_base) instead of pte_base + index, fails pte_same(), and retur=
-ns
-0 without clearing the swap entry, livelocking in an infinite fault loop.
-
-In this patch alone (before commit "mm: thp: partial: fix some pte leaks of
-partial folio" adds split_partial_thp_pmd() in move_page_tables()),
-move_normal_pmd() also strips _PAGE_PARTIAL_THP while leaving PG_partial_thp
-and pte0 intact, and moving a 4KB sub-range out of an active partial PMD le=
-ts
-a subsequent MAP_FIXED VMA fault into partial_meta_fault() with a NULL
-vma->anon_vma.
-
-[Severity: High]
-Does partial_meta_fault() race on *vmf->pmd and violate folio_lock()
-requirements for folio_add_anon_rmap_pte()?
-
-partial_meta_fault() checks !pmd_partial_thp(*vmf->pmd) under pte_lock with=
-out
-holding pmd_lock, racing against clear_partial_huge_pmd_lock().  It also ca=
-lls
-folio_add_anon_rmap_pte(folio, page, vma, vmf->address, RMAP_EXCLUSIVE)
-without holding folio_lock(folio), racing with reclaim, migration, or split:
-
-CPU0 (reclaim / migration / split)    CPU1 (partial_meta_fault)
-folio_lock(folio)
-  pte_offset_map_lock()
-  replace pte[i] with migration/swap
-  pte_unmap_unlock()
-                                      pte_offset_map_lock()
-                                      folio =3D page_folio(pte0)
-                                      folio_get(folio)
-                                      folio_add_anon_rmap_pte() <-- unlocked
-                                      set_pte_at()              <-- live PTE
-  copy / free / split folio           userspace writes concurrently
-
-This can corrupt rmap/refcounts and allow concurrent userspace writes while=
- a
-folio is being migrated, swapped out, or split.
-
-> +	/* Target PTE already present =E2=80=94 nothing to do */
-> +	if (pte_present(ptep_get(pte_base + index))) {
+> +	pmd_ptl =3D pmd_lockptr(mm, vmf->pmd);
+> +	if (!spin_trylock(pmd_ptl)) {
 > +		pte_unmap_unlock(pte_base, ptl);
 > +		return 0;
 > +	}
 
-[ ... ]
+[Severity: Medium]
+Can spin_trylock(pmd_ptl) self-contend or recursively lock
+mm->page_table_lock when CONFIG_SPLIT_PTE_PTLOCKS is disabled?
 
-> +	/*
-> +	 * For index =3D=3D 0: pte0 swap entry =E2=86=92 present PTE (reuse all=
-oc ref).
-> +	 * For index !=3D 0: target PTE already verified none above.
-> +	 */
-> +	if (index =3D=3D 0)
-> +		goto map_page;
+When split PTE locks are off (UP or SMP with NR_CPUS < 4), both
+pte_lockptr() and pmd_lockptr() return &mm->page_table_lock, so
+pmd_ptl =3D=3D ptl.  On SMP with NR_CPUS < 4 the trylock always fails and
+blocks promotion; on UP without CONFIG_DEBUG_SPINLOCK it succeeds and
+leads to a double spin_unlock() of mm->page_table_lock.  Guarding the
+lock and unlock paths with pmd_ptl !=3D ptl avoids this.
+
 > +
-> +	/* Take a mapping ref for the new PTE */
-> +	folio_get(folio);
-> +
-> +map_page:
-> +	page =3D folio_page(folio, index);
-> +	index_pte =3D pte_base + index;
-> +	entry =3D mk_pte(page, vma->vm_page_prot);
-> +	entry =3D pte_sw_mkyoung(entry);
-> +	if (vma->vm_flags & VM_WRITE)
-> +		entry =3D pte_mkwrite(pte_mkdirty(entry), vma);
-> +
-> +	/*
-> +	 * For index =3D=3D 0: rmap was already added in create_partial_huge_pmd
-> +	 * via folio_add_new_anon_rmap_pte_partial(). Skip to avoid double rmap.
-> +	 */
-> +	if (index !=3D 0)
-> +		folio_add_anon_rmap_pte(folio, page, vma, vmf->address,
-> +					RMAP_EXCLUSIVE);
-> +	set_pte_at(vma->vm_mm, vmf->address, index_pte, entry);
-
-[Severity: Critical]
-Does partial_meta_fault() overwrite non-present PTEs at index !=3D 0 becaus=
-e it
-never checks pte_none()?
-
-Despite the comment saying the target PTE was verified none, only
-pte_present() is checked.  If pte_base[index] holds an active migration ent=
-ry,
-a PTE_MARKER_GUARD entry (guard_install_pmd_entry() only checks
-pmd_trans_huge()), a swap entry, a hwpoison entry, or a uffd-wp marker,
-partial_meta_fault() unconditionally overwrites it with a writable present
-PTE.  Overwriting a migration entry maps a migrating or freed folio without
-waiting (use-after-free / data corruption), and overwriting PTE_MARKER_GUARD
-turns a guard page into writable memory instead of delivering SIGSEGV.
-
-Note that the separate present-PTE infinite fault loop in this patch (when
-returning 0 on a read-only or protnone PTE) is fixed later in commit "mm: t=
-hp:
-partial: fix some pte leaks of partial folio", but the missing pte_none()
-check for index !=3D 0 remains.
-
-[ ... ]
-
-> +static struct folio *partial_alloc_folio(struct vm_area_struct *vma,
-> +					unsigned long address)
-> +{
-> +	gfp_t gfp;
-> +	struct folio *folio;
-> +
-> +	gfp =3D vma_thp_gfp_mask(vma) | __GFP_NORETRY | __GFP_NOWARN \
-> +				| __GFP_ZERO;
-> +	folio =3D vma_alloc_folio(gfp, HPAGE_PMD_ORDER, vma,
-> +				address & HPAGE_PMD_MASK);
-> +	if (!folio)
-> +		return NULL;
-> +
-> +	if (mem_cgroup_charge(folio, vma->vm_mm, gfp)) {
-> +		folio_put(folio);
-> +		return NULL;
+> +	/* Re-verify PMD is not huge (another thread may have collapsed) */
+> +	if (pmd_trans_huge(*vmf->pmd)) {
+> +		spin_unlock(pmd_ptl);
+> +		pte_unmap_unlock(pte_base, ptl);
+> +		return 0;
 > +	}
-> +
-> +	__folio_mark_uptodate(folio);
-
-[Severity: Medium]
-Should partial_alloc_folio() zero the folio via user_alloc_needs_zeroing() =
-and
-folio_zero_user(folio, address) instead of passing __GFP_ZERO?
-
-Passing __GFP_ZERO bypasses clear_user_highpage() on cache-aliasing
-architectures, zeroes all 2MB sequentially from subpage 0 (evicting the
-faulting subpage from L1/L2 cache unlike vma_alloc_anon_folio_pmd()), and
-zeroes even under init_on_alloc.  The kernel-doc above partial_alloc_folio()
-also inaccurately describes allocating a per-folio partial_meta bitmap that
-does not exist.
-
-[Severity: Medium]
-Does partial_alloc_folio() need folio_memcg_alloc_deferred(folio) after
-mem_cgroup_charge()?
-
-Without allocating the per-memcg deferred-split list_lru slot here,
-deferred_split_folio() (called on subpage unmap, and unconditionally on eve=
-ry
-partial THP creation once commit "mm: thp: partial: support deferred split =
-of
-partial huge" is applied) hits VM_WARN_ON(!css_is_dying(&(*memcg)->css)) in
-lock_list_lru_of_memcg() and reparents the folio to parent_mem_cgroup.
-
-[ ... ]
-
-> +	folio_add_new_anon_rmap_pte_partial(folio, page, vma,
-> +						pmd_start, pmd_start);
-> +	folio_add_lru_vma(folio, vma);
-> +
-> +
-> +	swp_entry =3D make_thp_partial_private_entry(page_to_pfn(page));
-
-[Severity: Medium]
-Can folio_add_lru_vma() here leak 512 pages of NR_MLOCK on VM_LOCKED VMAs?
-
-When VM_LOCKED is set, folio_add_lru_vma() calls mlock_new_folio() and marks
-the 2MB folio PG_mlocked while zero present PTEs exist.  If munlock() runs
-before any PTE is faulted present, mlock_pte_range() skips non-present pte0
-and clears VMA_LOCKED_MASK without munlocking the folio, leaving PG_mlocked
-set and leaking 512 pages in NR_MLOCK even after the VMA is unmapped.
 
 [Severity: High]
-Does enabling CONFIG_DEVICE_PRIVATE break compilation of
-make_thp_partial_private_entry() and all users of MAX_SWAPFILES?
+Is checking only pmd_trans_huge(*vmf->pmd) enough under pmd_ptl?
 
-In include/linux/swap.h (from commit "mm: thp: add PARTIAL_THP base operati=
-on
-and configuration"), SWP_THP_PARTIAL_NUM and SWP_THP_PARTIAL_FLAG are nested
-inside the #else branch of #ifdef CONFIG_DEVICE_PRIVATE, while MAX_SWAPFILES
-and SWP_PTE_MARKER expand SWP_THP_PARTIAL_NUM unconditionally.  Moving the
-#ifdef CONFIG_PARTIAL_THP block outside #ifdef CONFIG_DEVICE_PRIVATE and
-adding SWP_DEVICE_NUM to SWP_THP_PARTIAL_FLAG avoids both the build failure
-and a swap-type collision with SWP_DEVICE_*.
+partial_meta_fault() checks pmd_partial_thp(*vmf->pmd) while holding only
+ptl.  A concurrent madvise_free_pte_range() or zap_pmd_range() under
+mmap_read_lock can clear _PAGE_PARTIAL_THP (or clear *vmf->pmd to
+pmd_none()) without holding ptl before partial_meta_transfer_huge()
+acquires pmd_ptl:
+
+CPU0                              CPU1
+partial_meta_fault()
+  lock(ptl)
+  pmd_partial_thp(*pmd) -> true
+                                  madvise_free_pte_range()
+                                    clear_partial_huge_pmd_lock()
+  partial_meta_transfer_huge()
+    trylock(pmd_ptl)
+    pmd_trans_huge(*pmd) -> false
+    set_pmd_at(..., pmd_entry)
+                                    pte_offset_map_lock() -> NULL
+                                      <-- MADV_FREE silently dropped
+
+If *vmf->pmd became pmd_none() instead, pmd_pgtable(*vmf->pmd) yields
+struct page 0 and deposits it into pmd_huge_pte.  Re-verifying
+pmd_partial_thp(*vmf->pmd) and folio_test_partial_thp(folio) under pmd_ptl
+would prevent promoting a revoked or cleared PMD.
 
 [ ... ]
 
-> +	new_pte->__folio_index =3D (void *)folio;
-> +	mm_inc_nr_ptes(mm);
-> +	smp_wmb(); /* make pte0 write visible before PMD */
-> +	pmd_populate_partialthp(mm, vmf->pmd, new_pte);
+> +	/* Verify all 512 PTEs are present and belong to the same folio */
 > +
-> +	spin_unlock(vmf->ptl);
+> +	for (j =3D 0; j < HPAGE_PMD_NR; j++) {
+> +		pte_t pteval =3D ptep_get(pte_check + j);
+> +
+> +		if (!pte_present(pteval) ||
+> +			page_folio(pfn_to_page(pte_pfn(pteval))) !=3D folio) {
+> +			pr_debug("collapse_partial_thp: verify failed j=3D%d pte=3D%lx presen=
+t=3D%d folio_match=3D%d faulted=3D%ld pmd=3D%lx partial=3D%d\n",
+> +				j, pte_val(pteval), pte_present(pteval),
+> +				pte_present(pteval) ? (page_folio(pfn_to_page(pte_pfn(pteval))) =3D=
+=3D folio) : 0,
+> +				partial_thp_faulted_count(folio), pmd_val(*vmf->pmd), pmd_partial_th=
+p(*vmf->pmd) ? 1 : 0);
+> +			bad++;
+> +		}
+> +	}
+
+[Severity: Critical]
+Can this verification loop bypass mprotect(), pkey_mprotect(), and UFFD-WP
+protections across a 2MB range?
+
+change_pmd_range() does not split or clear pmd_partial_thp(*pmd), so an
+unprivileged process can map a 2MB RW VMA, fault page 0, call mprotect()
+with PROT_READ or PROT_NONE on that page to split the VMA, and fault the
+remaining 511 pages in the second VMA.  On x86, PROT_NONE still satisfies
+pte_present().
+
+Because this function never checks thp_vma_suitable_order() or per-PTE
+permissions (write, PROT_NONE, UFFD-WP, soft-dirty, NX, pkeys), it
+installs a writable 2MB huge PMD with the faulting VMA's vm_page_prot
+across both VMAs.  That overrides the restricted VMA's protections and
+leaves a huge PMD straddling a VMA boundary, hitting VM_BUG_ON_VMA in
+copy_pmd_range() on fork().
+
+[Severity: Medium]
+Does pmd_partial_thp(*vmf->pmd) trigger a shift-count overflow on 32-bit
+non-PAE x86?
+
+arch/x86/Kconfig selects HAVE_ARCH_TRANSPARENT_HUGEPAGE for all x86
+builds, including CONFIG_X86_32 without CONFIG_X86_PAE where pteval_t is
+32 bits.  In commit "mm: thp: add PARTIAL_THP base operation and
+configuration", _PAGE_PARTIAL_THP unconditionally shifts pteval_t by
+_PAGE_BIT_SOFTW4 (57), causing -Wshift-count-overflow and broken bit
+encoding on 2-level x86 page tables.
+
+[Severity: Low]
+Will pr_debug() emit -Wformat warnings on 32-bit PAE builds?
+
+Under CONFIG_X86_PAE, pteval_t and pmdval_t are 64-bit u64 while unsigned
+long is 32 bits, so pte_val(pteval) and pmd_val(*vmf->pmd) do not match
+%lx.  Casting to unsigned long long with %llx would avoid this.
+
+[ ... ]
+
+> +	pgtable =3D pmd_pgtable(*vmf->pmd);
+> +
+> +	/* Remove PTE-level rmap for all 512 pages */
+> +	folio_remove_rmap_ptes(folio, &folio->page, HPAGE_PMD_NR, vma);
+> +
+> +	/*
+> +	 * partial_meta_fault sets PageAnonExclusive on each PTE-mapped
+> +	 * subpage.  folio_remove_rmap_ptes() does not clear it; stale flags
+> +	 * on tail pages survive promote and cause do_wp_page() to REUSE
+> +	 * instead of COW after fork + split.
+> +	 */
+> +	for (j =3D 0; j < HPAGE_PMD_NR; j++)
+> +		ClearPageAnonExclusive(folio_page(folio, j));
+> +
+> +	folio_clear_partial_thp(folio);
+> +	/* Adjust refcount: 512 PTE refs =E2=86=92 1 PMD ref */
+> +	folio_ref_sub(folio, HPAGE_PMD_NR - 1);
+
+[Severity: Critical]
+Is it safe to remove contiguous 0..511 PTE rmaps, clear PageAnonExclusive,
+and subtract 511 references without verifying PFN contiguity, single
+exclusive ownership, and absence of DMA/GUP pins?
+
+Because the verification loop never checks pte_pfn(pteval) =3D=3D
+folio_pfn(folio) + j, PageAnonExclusive, folio_maybe_dma_pinned(), or
+folio_ref_count(folio) =3D=3D HPAGE_PMD_NR, sub-PMD mremap() reordering can
+underflow an unmapped subpage's _mapcount below -1 here, and MADV_DONTFORK
+combined with mremap() and fork() can install a writable RMAP_EXCLUSIVE
+huge PMD over a folio shared with a child process.  The same path also
+clears PageAnonExclusive and adjusts refcounts on GUP/DMA-pinned folios.
+Note that commit "mm: thp: partial: fix some pte leaks of partial folio"
+mitigates the mremap() entry vector, but these checks in
+partial_meta_transfer_huge() remain missing.
+
+[Severity: High]
+Can clearing PageAnonExclusive and removing PTE rmaps while all 512 PTEs
+are still live break GUP-fast and lockless folio_mapped() readers?
+
+Between ClearPageAnonExclusive() on j =3D=3D 0..511 and
+folio_add_anon_rmap_pmd(..., RMAP_EXCLUSIVE), neither the head page nor
+any tail page has PageAnonExclusive set while the PTEs remain present and
+the folio may be FOLL_PIN pinned.  Without clearing the PTEs first,
+issuing smp_mb(), and checking folio_maybe_dma_pinned(), concurrent
+gup_fast_pte_range() can misobserve exclusivity and trip
+VM_WARN_ON_ONCE_PAGE in sanity_check_pinned_pages().
+
+Removing the PTE rmaps before adding the PMD rmap also transiently drops
+folio_mapped(folio) to false while the folio is still mapped in the page
+tables, racing with lockless folio_mapped() readers such as vmscan and
+page_idle.
+
+[Severity: High]
+Does folio_clear_partial_thp(folio) leave folio_page(folio, 4)->private
+non-zero?
+
+partial_meta_fault() stores the faulted count in tail page 4's private
+field, and neither promotion, zap, unmap, nor split ever resets it to 0.
+When is_check_pages_enabled() is active, __free_pages_prepare() checks
+every tail page's private field, reports bad_page("nonzero private"), and
+refuses to free the folio, leaking 2MB per folio.  Splitting the folio
+also hits VM_WARN_ON_ONCE_PAGE(new_folio->private, new_head) in
+__split_folio_to_order() and leaves subpage 4 with corrupted private/swap
+metadata.
+
+> +
+> +	/* Deposit pgtable and install huge PMD */
+> +	pgtable_trans_huge_deposit(mm, vmf->pmd, pgtable);
+> +	pmd_entry =3D folio_mk_pmd(folio, vma->vm_page_prot);
+> +	pmd_entry =3D maybe_pmd_mkwrite(pmd_mkdirty(pmd_entry), vma);
+> +	folio_add_anon_rmap_pmd(folio, &folio->page, vma, pmd_start,
+> +				RMAP_EXCLUSIVE);
+> +	set_pmd_at(mm, pmd_start, vmf->pmd, pmd_entry);
+> +	update_mmu_cache_pmd(vma, pmd_start, vmf->pmd);
+> +
+> +	/*
+> +	 * The deposited PTE page is not walked once the huge PMD is live.
+> +	 * Clear stale entries so a later split withdraw sees empty slots
+> +	 * (__split_huge_pmd_locked expects pte_none).
+> +	 */
+> +	for (j =3D 0; j < HPAGE_PMD_NR; j++)
+> +		pte_clear(mm, pmd_start + ((unsigned long)j << PAGE_SHIFT),
+> +			  pte_check + j);
+
+[Severity: Critical]
+Can overwriting a live non-leaf PMD directly with a 2MB leaf PMD and
+zeroing all 512 PTEs without break-before-make or a TLB/MMU flush cause
+TLB multi-hit errors and stale secondary translations?
+
+Standard THP collapse in collapse_huge_page() calls
+mmu_notifier_invalidate_range_start(), pmdp_collapse_flush() (clearing the
+PMD and flushing the 2MB range), mmu_notifier_invalidate_range_end(), and
+tlb_remove_table_sync_one().  Here, set_pmd_at() replaces the live page
+table entry in place and immediately zeroes the PTE page while active CPUs
+still hold cached 4KB TLB and PDE entries.
+
+Calling inc_mm_tlb_gen(mm) later does not issue any local or remote TLB
+shootdown, is ignored completely by AMD INVLPGB global ASIDs in
+choose_new_asid(), and bypasses
+mmu_notifier_arch_invalidate_secondary_tlbs(), leaving KVM, HMM, and
+IOMMU SVA translations out of sync.
+
+[Severity: Critical]
+Can depositing the previously live PTE page table into pmd_huge_pte
+without RCU or IPI synchronization cause a use-after-free in
+pte_offset_map_lock() and GUP-fast?
+
+Unlike khugepaged, which deposits a fresh page table and retires the live
+one via pmdp_collapse_flush(), tlb_remove_table_sync_one(), and
+pte_free_defer(), this path deposits the live pgtable directly.  Once
+pmd_ptl is released, a concurrent zap_huge_pmd() on this or any sibling
+huge PMD in the same PMD page can immediately withdraw and synchronously
+free it:
+
+CPU0                              CPU1
+__pte_offset_map()
+  rcu_read_lock()
+  pmdp_get_lockless() -> pgtable
+  spin_lock(ptlock(pgtable))
+                                  partial_meta_transfer_huge()
+                                    pgtable_trans_huge_deposit(pgtable)
+                                    set_pmd_at(..., huge_pmd)
+                                    spin_unlock(ptl)
+                                    spin_unlock(pmd_ptl)
+                                  zap_huge_pmd()
+                                    zap_deposited_table()
+                                      pte_free(pgtable)
+  <-- use-after-free on ptlock
+
+Concurrent GUP-fast walkers under local_irq_disable() can also observe
+pgtable->lru corruption and zeroed PTEs before the table is freed.
+
+> +
+> +	/* Release: pte_lock first, then pmd_lock */
+> +	spin_unlock(ptl);
+> +	pte_unmap(pte_base);
+> +	spin_unlock(pmd_ptl);
+> +
+> +	folio_unlock(folio);
+
+[Severity: Critical]
+Can calling folio_unlock(folio) after spin_unlock(pmd_ptl) trigger a
+use-after-free?
+
+folio_ref_sub(folio, HPAGE_PMD_NR - 1) already dropped the refcount to 1,
+leaving only the new huge PMD's reference.  Once pmd_ptl is released, a
+concurrent MADV_DONTNEED under mmap_read_lock can zap and free the folio
+while PG_locked is still set:
+
+CPU0                              CPU1
+partial_meta_transfer_huge()
+  folio_ref_sub(folio, 511)
+  set_pmd_at(..., pmd_entry)
+  spin_unlock(pmd_ptl)
+                                  zap_huge_pmd()
+                                    pmd_lock()
+                                    zap_huge_pmd_folio()
+                                      folio_put() -> free locked folio
+  folio_unlock(folio)  <-- use-after-free
+
+Unlocking the folio before releasing pmd_ptl (or holding an extra
+folio_get() reference across folio_unlock()) would prevent this.
+
+> +
+> +	/* lazy flush tlb*/
+> +	inc_mm_tlb_gen(mm);
 > +
 > +	return 0;
-
-[Severity: Medium]
-Does assigning (void *)folio to new_pte->__folio_index fail to compile under
--Werror=3Dint-conversion and violate struct ptdesc field ownership?
-
-struct page::__folio_index has integer type pgoff_t, so this breaks
-compilation of this patch and git bisect (the cast is changed later in comm=
-it
-"mm: thp: partial: support transfer to huge pmd").  More fundamentally, new=
-_pte
-is a page-table page where __folio_index aliases struct ptdesc's
-pt_index/pt_mm/pt_frag_refcount/pt_share_count union, assumes pgtable_t is
-struct page *, and is never cleared before pte_free().
-
-[Severity: High]
-Does returning 0 from create_partial_huge_pmd() without mapping vmf->address
-break the handle_mm_fault() contract?
-
-__handle_mm_fault() returns this 0 directly while vmf->address is still
-unmapped.  Callers like fixup_user_fault() -> fault_in_safe_writeable() ass=
-ume
-a 0 return mapped the page and advance past the unmapped address, and normal
-userspace writes always take a second hardware page fault just to map the
-first 4KB page.  create_partial_huge_pmd() and partial_meta_fault() also om=
-it
-check_stable_address_space() and userfaultfd_missing().
-
-> diff --git a/mm/madvise.c b/mm/madvise.c
-> index ebb4ce7daf6cb..622b77df2690a 100644
-> --- a/mm/madvise.c
-> +++ b/mm/madvise.c
-> @@ -713,6 +713,11 @@ static int madvise_free_pte_range(pmd_t *pmd, unsign=
-ed long addr,
->  		if (madvise_free_huge_pmd(tlb, vma, pmd, addr, next))
->  			return 0;
-> =20
-> +#ifdef CONFIG_PARTIAL_THP
-> +	if (pmd_partial_thp(*pmd))
-> +		clear_partial_huge_pmd_lock(mm, vma, pmd, addr, true);
-> +#endif
-
-[Severity: Critical]
-Does passing locked=3Dtrue to clear_partial_huge_pmd_lock() here cause a
-use-after-free and PMD corruption?
-
-madvise_free_pte_range() runs under VMA/mmap read lock without holding
-pmd_lock, so locked=3Dtrue skips pmd_lock() and races with concurrent
-MADV_DONTNEED:
-
-CPU0 (MADV_FREE)                      CPU1 (MADV_DONTNEED)
-madvise_free_pte_range()
-  clear_partial_huge_pmd_lock(..., true)
-    read *pmd, load pte_page, folio
-                                      zap_partial_thp_pmd()
-                                        pmd_lock()
-                                        pmd_clear(pmd)
-                                        spin_unlock(ptl)
-                                        unmap & free folio
-                                        pte_free(mm, pgtable)
-    folio_clear_partial_thp(folio)    <-- use-after-free write
-    set_pmd_at(mm, ..., entry)        <-- installs freed pgtable PFN
-
-After commit "mm: thp: partial: support transfer to huge pmd", this unlocked
-write also races with partial_meta_transfer_huge(), overwriting a newly
-promoted huge PMD with a deposited cleared PTE table.
-
-[Severity: Critical]
-Does pmd_partial_thp(*pmd) falsely match x86_64 PMD migration entries here
-and in handle_pte_fault()?
-
-On x86_64, _PAGE_PARTIAL_THP is bit 57, and pmd_partial_thp() does not check
-pmd_present(pmd).  Non-present x86_64 PMD migration and device-private entr=
-ies
-store the bitwise-inverted PFN in bits 9..58, so bit 57 is 1 for every
-physical address below 1 EB.  Because pmd_trans_huge(*pmd) is false for PMD
-migration entries, madvise_free_pte_range() calls
-clear_partial_huge_pmd_lock() even when partial THP mode is disabled, where
-pmd_page(*pmd) decodes the inverted PFN into an out-of-bounds vmemmap read,=
- a
-wild atomic bit-clear in folio_clear_partial_thp(), and a corrupted migrati=
-on
-entry PFN.
-
-[Severity: High]
-Does partial-range MADV_FREE strand pte0 and make the 2MB folio permanently
-unsplitable and unreclaimable?
-
-When MADV_FREE targets [addr, end) with addr > pmd_start,
-clear_partial_huge_pmd_lock() clears _PAGE_PARTIAL_THP and PG_partial_thp,
-while the PTE loop starts at addr and never clears pte0's SWP_THP_PARTIAL_F=
-LAG
-entry.  Because map_pte() and check_pte() in mm/page_vma_mapped.c do not
-recognize softleaf_is_thp_partial(), split_folio() in this loop fails with
--EAGAIN, and try_to_unmap()/try_to_migrate() cannot unmap pte0 (and clearing
-PG_partial_thp also prevents commit "mm: thp: partial: support deferred spl=
-it
-of partial huge"'s unmap_folio() check from setting TTU_SPLIT_PARTIAL_PMD).
-
-> diff --git a/mm/memory.c b/mm/memory.c
-> index 7d09749c26761..2237462f2c9bc 100644
-> --- a/mm/memory.c
-> +++ b/mm/memory.c
-
-[ ... ]
-
-> @@ -1465,6 +1483,12 @@ copy_pmd_range(struct vm_area_struct *dst_vma, str=
-uct vm_area_struct *src_vma,
->  				continue;
->  			/* fall through */
->  		}
-> +
-> +#ifdef CONFIG_PARTIAL_THP
-> +		if (pmd_partial_thp(*src_pmd))
-> +			split_partial_thp_pmd(src_mm, src_vma, src_pmd, addr);
-> +#endif
-
-[Severity: Medium]
-Will unconditionally splitting every partial THP in copy_pmd_range() cause
-severe fork() latency regressions?
-
-Each partial THP PMD synchronously runs split_huge_page_to_list_to_order(),
-taking anon_vma_lock_write(), flushing TLBs per PMD, taking IRQ-disabled
-lruvec_lock to splice 511 order-0 folios onto the LRU, defeating large-folio
-PTE batching in copy_present_ptes(), and permanently destroying 2MB folio
-contiguity in the parent even for fork() + execve().
-
-[ ... ]
-
-> @@ -1901,6 +1925,24 @@ static inline int zap_nonpresent_ptes(struct mmu_g=
-ather *tlb,
->  		   softleaf_is_poison_marker(entry)) {
->  		if (!should_zap_cows(details))
->  			return 1;
-> +#ifdef CONFIG_PARTIAL_THP
-> +	} else if (softleaf_is_thp_partial(entry)) {
-> +		/*
-> +		 * pte0 placeholder of a partial THP. The PMD partial flag
-> +		 * was already cleared by clear_partial_huge_pmd_lock() in
-> +		 * zap_pmd_range(), so the swap entry now reaches the generic
-> +		 * zap path. Drop the rmap and the allocation reference that
-> +		 * create_partial_huge_pmd() took for page 0. No rss update:
-> +		 * pte0 is never accounted in MM_ANONPAGES.
-> +		 */
-> +		struct page *page =3D softleaf_to_page(entry);
-> +		struct folio *folio =3D page_folio(page);
-> +
-> +		if (!should_zap_folio(details, folio))
-> +			return 1;
-> +		folio_remove_rmap_pte(folio, page, vma);
-> +		folio_put(folio);
-> +#endif
-
-[Severity: Medium]
-Does passing SWP_THP_PARTIAL_FLAG entries to softleaf_is_*() and
-softleaf_to_page() trigger VM_WARN_ON_ONCE under CONFIG_DEBUG_VM?
-
-include/linux/leafops.h was not updated for SWP_THP_PARTIAL_FLAG:
-softleaf_type() has no case for it (firing VM_WARN_ON_ONCE(1) and returning
-SOFTLEAF_NONE on every softleaf_is_*() check), and softleaf_has_pfn() retur=
-ns
-false (firing VM_WARN_ON_ONCE(!softleaf_has_pfn(entry)) in softleaf_to_page=
-()
-here and in partial_meta_fault()).
-
-[ ... ]
-
-> @@ -5070,6 +5120,14 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
->  			}
->  		} else if (softleaf_is_hwpoison(entry)) {
->  			ret =3D VM_FAULT_HWPOISON;
-> +#ifdef CONFIG_PARTIAL_THP
-> +		} else if (softleaf_is_thp_partial(entry)) {
-> +			ret =3D partial_meta_fault(vmf, true);
-> +			if (ret) {
-> +				WARN_ON_ONCE(ret);
-> +				ret =3D 0;
-> +			}
-> +#endif
-
-[Severity: Medium]
-Can benign concurrent races trigger WARN_ON_ONCE(ret) here in do_swap_page(=
-)?
-
-When a concurrent thread clears pte0, replaces pte0 with another swap entry,
-or splits the folio, partial_meta_fault(vmf, true) returns VM_FAULT_FALLBACK
-without checking is_swap, firing WARN_ON_ONCE(ret).  In addition,
-softleaf_is_swap() before this branch calls softleaf_type() which lacks
-SWP_THP_PARTIAL_FLAG and fires VM_WARN_ON_ONCE(1).
-
-[ ... ]
-
-> @@ -6459,6 +6528,10 @@ static vm_fault_t do_numa_page(struct vm_fault *vm=
-f)
->  	if (!folio || folio_is_zone_device(folio))
->  		goto out_map;
-> =20
-> +	/* Do not migrate pages belonging to a partial THP folio */
-> +	if (folio_nr_pages(folio) =3D=3D HPAGE_PMD_NR)
-> +		goto out_map;
-> +
->  	nid =3D folio_nid(folio);
->  	nr_pages =3D folio_nr_pages(folio);
-
-[Severity: High]
-Does this unconditionally disable AutoNUMA migration and task_numa_fault()
-accounting for all PTE-mapped 2MB folios, even when CONFIG_PARTIAL_THP is
-disabled?
-
-Because this check is not guarded by CONFIG_PARTIAL_THP or
-folio_test_partial_thp(folio), every PTE-mapped 2MB anonymous THP, shmem, or
-page-cache folio jumps to out_map before nid =3D folio_nid(folio), skipping=
- both
-migration and task_numa_fault() scheduler locality accounting.
-
-[ ... ]
-
-> @@ -6658,6 +6731,11 @@ static vm_fault_t handle_pte_fault(struct vm_fault=
- *vmf)
->  		 */
->  		vmf->pte =3D NULL;
->  		vmf->flags &=3D ~FAULT_FLAG_ORIG_PTE_VALID;
-> +#ifdef CONFIG_PARTIAL_THP
-> +	} else if (pmd_partial_thp(*vmf->pmd)) {
-> +		if (!partial_meta_fault(vmf, false))
-> +			return 0;
-> +#endif
-
-[Severity: High]
-Does routing all faults on a partial THP PMD to partial_meta_fault() before
-normal non-present PTE handling clobber swap, hwpoison, uffd-wp, and guard
-entries?
-
-Inside partial_meta_fault(), non-present entries at index !=3D 0 are never
-filtered by pte_none(), so faulting a swapped, migrating, hwpoisoned,
-uffd-wp, or MADV_GUARD_INSTALL subpage overwrites the PTE with a writable
-present mapping, leaking swap slots and bypassing guard/hwpoison protection=
-s.
-Commit "mm: thp: partial: fix some pte leaks of partial folio" later fixes =
-the
-present-PTE fault loop here, but leaves the missing pte_none() check for
-non-present entries unfixed.
-
-[Severity: Medium]
-Do lockless reads of *pmd via pmd_partial_thp(*vmf->pmd) here (and in
-zap_pmd_range(), do_anonymous_page(), partial_meta_fault(), and
-madvise_free_pte_range()) cause data races and PAE tearing?
-
-*pmd is concurrently modified under pmd_lock by create_partial_huge_pmd(),
-clear_partial_huge_pmd_lock(), and zap_partial_thp_pmd().  Plain dereferenc=
-es
-without pmdp_get_lockless() trigger KCSAN data races on 64-bit and can read=
- a
-torn 32-bit low/high pair on CONFIG_X86_PAE.
-
-> diff --git a/mm/rmap.c b/mm/rmap.c
-> index 038435994b99a..79ba99efb2c8a 100644
-> --- a/mm/rmap.c
-> +++ b/mm/rmap.c
-> @@ -3202,3 +3202,57 @@ void hugetlb_add_new_anon_rmap(struct folio *folio,
->  	SetPageAnonExclusive(&folio->page);
->  }
->  #endif /* CONFIG_HUGETLB_PAGE */
-> +
-> +#ifdef CONFIG_PARTIAL_THP
-> +void folio_add_new_anon_rmap_pte_partial(struct folio *folio,
-> +		struct page *page, struct vm_area_struct *vma,
-> +		unsigned long address, unsigned long page_address)
-> +{
-> +	int nr;
-> +
-> +	VM_WARN_ON_FOLIO(folio_test_hugetlb(folio), folio);
-> +	VM_WARN_ON_FOLIO(!folio_test_large(folio), folio);
-> +
-> +	if (!folio_test_swapbacked(folio))
-> +		__folio_set_swapbacked(folio);
-> +	__folio_set_anon(folio, vma, address, true);
-> +
-> +	/*
-> +	 * Initialize like a non-pmd-mappable large folio with PTE-level
-> +	 * tracking, but only set mapcount for the one page being mapped.
-> +	 * _entire_mapcount stays at -1 (unmapped at PMD level).
-> +	 */
-> +	nr =3D folio_nr_pages(folio);
-> +
-> +	/* Set the one page being mapped: increment from -1 to 0 */
-> +	atomic_set(&page->_mapcount, 0);
-> +	/* nr_pages_mapped =3D 1 (one PTE-mapped page) */
-> +	atomic_set(&folio->_nr_pages_mapped, 1);
-> +
-> +	folio_set_large_mapcount(folio, 1, vma);
-> +	SetPageAnonExclusive(page);
-> +
-> +	/* Account only the 1 page being mapped, not the whole folio */
-> +	__folio_mod_stat(folio, 1, 0);
-> +	mod_mthp_stat(folio_order(folio), MTHP_STAT_NR_ANON, 1);
 > +}
 
-[Severity: High]
-Does adding rmap for page 0 while installing SWP_THP_PARTIAL_FLAG in pte0
-permanently pin partial THP folios against reclaim and migration?
+[Severity: Medium]
+Does calling inc_mm_tlb_gen(mm) break builds on all non-x86 architectures
+with CONFIG_PARTIAL_THP=3Dy?
 
-map_pte() and check_pte() in mm/page_vma_mapped.c only recognize present,
-device-private, and device-exclusive PTEs, ignoring SWP_THP_PARTIAL_FLAG.  =
-As
-a result, try_to_unmap() (reclaim, MADV_PAGEOUT, memory-failure) and
-try_to_migrate() (compaction, memory hot-unplug) never unmap pte0, leaving
-folio_mapped(folio) true until process exit or full VMA unmap.  Even after
-commit "mm: thp: partial: support deferred split of partial huge" adds
-TTU_SPLIT_PARTIAL_PMD to unmap_folio(), reclaim, direct migration, and
-splitting after clear_partial_huge_pmd_lock() remain broken.
+inc_mm_tlb_gen() is defined only in arch/x86/include/asm/tlbflush.h, while
+config PARTIAL_THP in mm/Kconfig has no X86 dependency and can be enabled
+on arm64, riscv, powerpc, s390, and loongarch.
 
 [Severity: Medium]
-Does folio_add_new_anon_rmap_pte_partial() leak 2MB folios and underflow
-NR_ANON_MAPPED under CONFIG_NO_PAGE_MAPCOUNT, and break VM_DROPPABLE?
+Does calling inc_mm_tlb_gen(mm) directly without updating any CPU's local
+tlb_gen degrade subsequent TLB flushes and context switches?
 
-Under CONFIG_NO_PAGE_MAPCOUNT, __folio_remove_rmap() never decrements
-page->_mapcount and subtracts folio_large_nr_pages(folio) (512) from
-NR_ANON_MAPPED on final unmap.  Setting page->_mapcount =3D 0 and accountin=
-g +1
-here leaves page->_mapcount =3D=3D 0 on free (hitting bad_page("nonzero
-mapcount") in page_expected_state() and leaking the 2MB folio) and underflo=
-ws
-NR_ANON_MAPPED by 511 pages per folio.  Setting PG_swapbacked without check=
-ing
-!(vma->vm_flags & VM_DROPPABLE) also breaks MAP_DROPPABLE semantics.
+Every CPU running mm is left one generation behind mm->context.tlb_gen.
+On the next targeted single-page invalidation, flush_tlb_mm_range() bumps
+mm_tlb_gen again so flush_tlb_func() sees f->new_tlb_gen =3D=3D
+local_tlb_gen + 2 and falls back to a full-mm flush_tlb_local().  Every
+subsequent switch_mm_irqs_off() back into mm also sees a stale local
+tlb_gen and forces a full CR3/PCID flush instead of a NOFLUSH switch.
+
+[ ... ]
+
+> @@ -5798,8 +5907,17 @@ vm_fault_t partial_meta_fault(struct vm_fault *vmf=
+, bool is_swap)
+>  					RMAP_EXCLUSIVE);
+>  	set_pte_at(vma->vm_mm, vmf->address, index_pte, entry);
+>  	add_mm_counter(mm, MM_ANONPAGES, 1);
+> +	faulted =3D partial_thp_inc_faulted(folio);
+>  	update_mmu_cache_range(vmf, vma, vmf->address, index_pte, 1);
+> =20
+> +	/*
+> +	 * All 512 pages faulted in? Try to collapse to huge PMD right now
+> +	 * while still holding pte_lock. This avoids the race window that
+> +	 * exists if we release pte_lock first.
+> +	 */
+> +	if (faulted =3D=3D HPAGE_PMD_NR)
+> +		return partial_meta_transfer_huge(vmf, folio, index_pte, ptl);
+
+[Severity: Critical]
+Can partial_meta_fault() overwrite non-present PTEs at index !=3D 0, trigger
+WARN_ON_ONCE in do_swap_page(), and livelock on present read-only faults?
+
+partial_meta_fault() only checks pte_present() and never pte_none() for
+index !=3D 0.  If index_pte holds a guard marker installed by
+MADV_GUARD_INSTALL (guard_install_pmd_entry() does not check
+pmd_partial_thp()), an active migration entry, a swap entry, a hwpoison
+entry, or a UFFD-WP marker, set_pte_at() silently overwrites it with a
+writable PTE, bypassing guard/hwpoison protections, corrupting migration,
+and leaking swap slots and MM_SWAPENTS.
+
+Several error paths in partial_meta_fault() also return VM_FAULT_FALLBACK
+unconditionally even when is_swap is true, which hits WARN_ON_ONCE(ret) in
+do_swap_page().  In addition, returning 0 for any present PTE causes an
+infinite fault loop on write faults to read-only PTEs or PROT_NONE NUMA
+hinting faults; commit "mm: thp: partial: fix some pte leaks of partial
+folio" mitigates the read-only livelock, but leaves the missing pte_none()
+check and is_swap return bug unfixed.
+
+[Severity: Medium]
+Can contention on pmd_ptl or a single trylock failure permanently strand a
+fully populated 2MB folio as 4KB PTEs?
+
+partial_meta_transfer_huge() runs over 1,024 locked atomic RMWs across 512
+struct page cachelines (folio_remove_rmap_ptes() and
+ClearPageAnonExclusive()) plus two 512-entry PTE loops while holding both
+ptl and the shared 1GB pmd_ptl.  Because promotion is attempted only once
+when faulted =3D=3D HPAGE_PMD_NR, any single spin_trylock(pmd_ptl) or
+folio_trylock(folio) failure leaves all 512 PTEs mapped with no retry
+path, and khugepaged does not collapse it under partial mode because
+set_global_enabled_mode() clears the standard THP flags.
+
+[ ... ]
+
+> diff --git a/mm/memory.c b/mm/memory.c
+> index 2237462f2c9bc..094dd709bc0f0 100644
+> --- a/mm/memory.c
+> +++ b/mm/memory.c
+> @@ -1793,6 +1793,12 @@ static __always_inline void zap_present_folio_ptes=
+(struct mmu_gather *tlb,
+>  		/* We don't need up-to-date accessed/dirty bits. */
+>  		clear_full_ptes(mm, addr, pte, nr, tlb->fullmm);
+>  		rss[MM_ANONPAGES] -=3D nr;
+> +#ifdef CONFIG_PARTIAL_THP
+> +		if (folio_test_partial_thp(folio)) {
+> +			partial_thp_faulted_sub(nr, folio);
+> +			WARN_ON(partial_thp_faulted_count(folio) < 0);
+> +		}
+> +#endif
+>  	}
+
+[Severity: Critical]
+Can partial_thp_faulted_sub() write out of bounds to
+(&folio->page + 4)->private after a partial THP folio is split to order-0?
+
+__split_folio_to_order() clears PageCompound on page 0 without clearing
+PG_partial_thp, while pages 1..511 become independent order-0 pages that
+can be freed and reallocated to unrelated kernel users.  Because
+partial_thp_faulted_ptr() indexes folio_page(folio, 4) without checking
+folio order, zapping or migrating page 0 (for example after
+madvise(MADV_COLD) -> split_folio()) performs an out-of-bounds atomic
+write to another page's private field.
+
+Commit "mm: thp: partial: support deferred split of partial huge" adds
+TTU_SPLIT_PARTIAL_PMD to mitigate mapped splits, but unmapped swapcache
+splits skip partial_thp_remap_clear() and still leave PG_partial_thp set
+on the order-0 head page.
+
+> @@ -2170,7 +2176,7 @@ static inline unsigned long zap_pmd_range(struct mm=
+u_gather *tlb,
+>  #ifdef CONFIG_PARTIAL_THP
+>  		} else if (pmd_partial_thp(*pmd)) {
+>  			// clear partial thp and go to zap pte
+> -			zap_partial_thp_pmd(tlb->mm, vma, pmd, addr);
+> +			clear_partial_huge_pmd_lock(vma->vm_mm, vma, pmd, addr, true);
+>  #endif
+
+[Severity: Critical]
+Does passing locked=3Dtrue to clear_partial_huge_pmd_lock() without holding
+pmd_lock race with partial_meta_transfer_huge() and concurrent zaps?
+
+zap_pmd_range() (and madvise_free_pte_range()) run under mmap_read_lock
+without pmd_lock, so clear_partial_huge_pmd_lock() skips locking and
+performs unlocked reads and set_pmd_at() on *pmd:
+
+CPU0                              CPU1
+zap_pmd_range()
+  clear_partial_huge_pmd_lock()
+    pmd_partial_thp(*pmd) -> true
+                                  partial_meta_transfer_huge()
+                                    set_pmd_at(..., huge_pmd)
+    pte_page =3D pmd_page(*pmd)
+    folio =3D pte_page->__folio_index
+    folio_clear_partial_thp(folio)
+      <-- wild-pointer Oops
+
+Because __folio_index aliases folio->index on the promoted huge folio
+head page (holding pmd_start >> PAGE_SHIFT), folio_clear_partial_thp()
+executes clear_bit on a user-controlled non-kernel address.  If CPU0
+instead reads *pmd before promotion and writes set_pmd_at() afterward, it
+overwrites the live huge PMD with the deposited zeroed PTE table, leaking
+the 2MB folio and causing a pgtable double-free.  Two concurrent
+MADV_DONTNEED threads can also race on the uncounted
+pte_page->__folio_index pointer, causing a use-after-free in
+folio_clear_partial_thp().
+
+[Severity: Medium]
+Does clearing PG_partial_thp here bypass the new faulted-count accounting
+in zap_present_folio_ptes()?
+
+clear_partial_huge_pmd_lock() clears PG_partial_thp before zap_pte_range()
+runs, so folio_test_partial_thp(folio) in zap_present_folio_ptes() is
+always false on zaps arriving through zap_pmd_range().  For sub-PMD zaps
+with addr > pmd_start, clearing _PAGE_PARTIAL_THP on *pmd also leaves pte0
+holding a partial swap entry under a non-partial PMD, so a later fork() in
+copy_pmd_range() skips split_partial_thp_pmd().  Replacing the sole caller
+of zap_partial_thp_pmd() also leaves zap_partial_thp_pmd() as dead code.
+
+[Severity: Medium]
+Does unconditionally clearing partial-THP state on sub-PMD zaps cause
+memory bloat and prevent huge-PMD promotion?
+
+Unlike the pmd_is_huge(*pmd) branch above, zap_pmd_range() does not check
+next - addr !=3D HPAGE_PMD_SIZE before calling clear_partial_huge_pmd_lock(=
+).
+A partial MADV_DONTNEED or munmap strips _PAGE_PARTIAL_THP without
+splitting the 2MB folio, so the remaining mapped PTEs pin the 2MB folio in
+RAM while subsequent faults to unfaulted offsets allocate fresh 4KB pages
+on top of it (up to 2x memory usage) and can never promote to a huge PMD.
+
+> diff --git a/mm/rmap.c b/mm/rmap.c
+> index 79ba99efb2c8a..bd449404a56a6 100644
+> --- a/mm/rmap.c
+> +++ b/mm/rmap.c
+> @@ -2377,6 +2377,10 @@ static bool try_to_unmap_one(struct folio *folio, =
+struct vm_area_struct *vma,
+>  			}
+> =20
+>  			goto finish_unmap;
+> +#ifdef CONFIG_PARTIAL_THP
+> +		} else if (folio_test_partial_thp(folio)) {
+> +			partial_thp_dec_faulted(folio);
+> +#endif
+>  		} else {
+
+[Severity: Medium]
+Is this folio_test_partial_thp(folio) branch reachable?
+
+Every partial THP folio is anonymous (thp_partial_vma_allowable() rejects
+non-anonymous VMAs), so execution always enters the preceding
+folio_test_anon(folio) branch and jumps to finish_unmap or walk_abort.
+Even if moved into the anonymous path, try_to_unmap_one() batches
+contiguous PTEs into nr_pages, so this would need
+partial_thp_faulted_sub(nr_pages, folio) instead of decrementing by 1, and
+the earlier hwpoison and pte_unused branches also unmap present PTEs
+without updating the count.
+
+> @@ -2766,8 +2770,13 @@ static bool try_to_migrate_one(struct folio *folio=
+, struct vm_area_struct *vma,
+> =20
+>  		if (unlikely(folio_test_hugetlb(folio)))
+>  			hugetlb_remove_rmap(folio);
+> -		else
+> +		else {
+>  			folio_remove_rmap_pte(folio, subpage, vma);
+> +#ifdef CONFIG_PARTIAL_THP
+> +			if (folio_test_partial_thp(folio) && pte_present(pteval))
+> +				partial_thp_dec_faulted(folio);
+> +#endif
+> +		}
+
+[Severity: High]
+Does decrementing partial_thp_faulted here without handling migration
+rollback or success cause counter underflow and a folio use-after-free?
+
+When migration rolls back (for instance when pte0 still holds a partial
+swap entry or target allocation fails), remove_migration_pte() restores
+present PTEs without incrementing partial_thp_faulted, leaving the counter
+at 0 so later zaps or migrations underflow and trigger WARN_ON splats.
+
+When migration succeeds, folio_migrate_flags() does not transfer
+PG_partial_thp or tail page 4 metadata, and nothing updates
+pte_page->__folio_index or clears _PAGE_PARTIAL_THP on *pmd.  After the
+source folio is freed, a later munmap() or MADV_DONTNEED calling
+clear_partial_huge_pmd_lock() dereferences the dangling
+pte_page->__folio_index pointer in folio_clear_partial_thp(), causing a
+use-after-free clear_bit on a freed or reallocated struct page.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-partial-hu=
-ge-v1-0-9a3fbb223444@tencent.com?part=3D2
+ge-v1-0-9a3fbb223444@tencent.com?part=3D3
 
