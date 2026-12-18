@@ -1,75 +1,74 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 540FC606A338
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:22:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3CC24606D8CC
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lj94qjI/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nq12BMer
 Received: by kanga.kvack.org (Postfix)
-	id CE9346B065D; Fri, 18 Dec 2026 14:21:24 -0500 (EST)
+	id 3C23C6B065F; Fri, 18 Dec 2026 14:21:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C74B56B065F; Fri, 18 Dec 2026 14:21:24 -0500 (EST)
+	id 3516C6B0661; Fri, 18 Dec 2026 14:21:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AC5E56B0660; Fri, 18 Dec 2026 14:21:24 -0500 (EST)
+	id 1EBC26B0662; Fri, 18 Dec 2026 14:21:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 84BFC6B065D
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:21:24 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 151CBA0955
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:21:24 +0000 (UTC)
-X-FDA: 85558072488.22.C584CD7
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 4943AC000B
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:21:22 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Lj94qjI/";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id C95636B065F
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:21:29 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 19E461608E5
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:21:29 +0000 (UTC)
+X-FDA: 85558072698.25.1E1A62D
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 151E720012
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:21:26 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nq12BMer;
+	spf=pass (imf31.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797621682;
-	b=BFKKA9gMX4hL875c/8OhcsVE3imnKQMNOIX2DHyBkPK1tkI0tlQpUxK4kQWYn64bIQrx2J
-	oeZuQ/IVgg8gv59zrnSoXXCBXBaWcvm6Wm5FkdBtzfHGIhMUXiCggMa7+SMc6ie72zXySq
-	4uJyFWJ1WWzro1WeaIZQhUH4PSg3pIM=
+	t=1797621687;
+	b=HZd+AtlaURQIhq11PEqcr4ORqj3UU8o4Dx3m60h0UWm+geRpJo6gxOqT/NS8DzLHZAw4ta
+	DW3h0zntjIQp8V5xUtR1yNvFRRsL5NMK2Sm+IbXzobIgwL6e42IRcrbu+fp4xZ8VN3eh8x
+	Ac0MH/d0aNM/2FYGTgrwGxC7GwEyRgg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797621682;
+	s=arc-20220608; t=1797621687;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=fivIcGilDb9Oj1d+CUgPSWYQlGn1crsrYU3cEvotnEk=;
-	b=xc0oEA5k9iFf6CTkD6Rn34xti7kjVSBU8WTRnLG+WMtiZN9ZG1WG1xkPnCw4J9id284ajx
-	zbx5xFzqndS2p2o6yaa8X/w4CySCIQpQRvThFH1YEtwSzxdNZ50QoMkL5uZxUIoLsAcJ51
-	7sxyVxwHbYlby6Oh/9c9IEsYSpfPmWM=
+	bh=V4YGDiERRG8Y2ElX2PeWrzvR0zk+Y91cDyGZF5lSuaM=;
+	b=nlZyulS/nO/VA4Ox/UDiriPCZypF9TPuKoATtaSNeHR1ZlyTiaFgAAUQ++7mo1daOEeuOm
+	dbNrOFVbHnKDk8f2giXndPh3xXpqnZajlqzzlAT6nOAytSPHPgLRVOt5/SHjPm/hzDXq3y
+	nPbRxQ6W+IoDGlBVYyNUWruIDUmFy7Y=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Lj94qjI/";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nq12BMer;
+	spf=pass (imf31.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 97689402AA;
+	by tor.source.kernel.org (Postfix) with ESMTP id 7C5D360DFE;
+	Fri, 18 Dec 2026 19:21:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0071B1F000DA;
 	Fri, 18 Dec 2026 19:21:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E09C1F000DB;
-	Fri, 18 Dec 2026 19:21:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621681;
-	bh=fivIcGilDb9Oj1d+CUgPSWYQlGn1crsrYU3cEvotnEk=;
+	s=k20260515; t=1797621686;
+	bh=V4YGDiERRG8Y2ElX2PeWrzvR0zk+Y91cDyGZF5lSuaM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Lj94qjI/exEp2h1XqiHbk+jB6uZjitoeCALLY0Qgz1EnaIamBzAFLzcIgOC/RwN/B
-	 xCXY4BqsV+v6PhjCtIRZ/mTMk/wuICkmiYRKh2qpUBHeLtCWq+CHEB2EEhDg5aak+r
-	 QosfF5+lg6yl1jTeGfwgePoMqxRkGafsamqLJ3RxMeAPj7vEq+yGlBelfshXF7bn7x
-	 jzP+hlXSHCN0mQ825i+rKFDjX2/q8RGHpEM7xoC9NxtG7toeEX2HA+YBTFyDX1HpzE
-	 S33I3YwhQaqXgiZSUVJOSzNUd5nuFKTBO2b0zB6fp2xNB/tRE4pONQxe21vwZnrne2
-	 qbwchpS9lN7YA==
+	b=nq12BMerej/9VQCjjKyWPAk3tgxH3TSyFIX+dvzomDU/mJ6rjknwcqAHMZWKg/KiB
+	 EMAAwYMIfm1thqJjBh4CvbIHMj8w4XigmIS2/SuOTNbQ6bJPrQLbB//e3Oc0HrVhBq
+	 w4KlHSEwWWGFJhumFplGZ+UdU/MnSO95+EoC54MvZP3eCQvGyy9kPXWPU/NBdJ43ju
+	 Pdkxd5H6bUHpMk/AuSb4YGRt05DKcH87GoP2MmW+iYLaHvCASeL7HPfpurdaFaRFyi
+	 quFtoGsbokx2WNpRimurinri1W6IquqJVurmQMAN9Yo5GfS5sWY5JnPLOR3IXGD7EQ
+	 ObAOCrmCTot1g==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:25 +0100
-Subject: [PATCH RFC 27/83] pipe: keep head and tail when the ring is
- resized
+Date: Fri, 18 Dec 2026 20:16:26 +0100
+Subject: [PATCH RFC 28/83] pipe: let a splice reserve slots in a pipe
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-27-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-28-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -85,34 +84,34 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2025; i=brauner@kernel.org;
- h=from:subject:message-id; bh=xBAb77Mhi2/8tVjKE5FsrW/cVqBuBxf2FjuCI379uoE=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbJcGt/6gbhErlDLcQ8Wnb/8kPYjBwkinMbV
- oRMXou4EU+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGyQAKCRCOsFbVPuyx
- Lc4eEADZwrliJkZ4WYEDPkhHVwtKE3WAa2xjd6GPXrhH2COs59fniVEfF/XqaSPaJVPlNNil3g1
- hcYcBZmn5jvtUUROyRupJqrGUYKZDo2pYwC2ca5dCKmYOOPtRl0FukgGP4F4Es3l2Cod3FtBrLa
- SMAHhsVazv6aMg+2p/hqiEtk6t/BsZDlLR/GURmaGqh5EGTdg+f01YJf7hByyLtM0p3lWoArGhw
- b0giKRYRlXMKV5jc4lS7E1ULchUBeZx8V5FxqSz6ZX/1POlID9fLKBRGWG+LHPG48kRXlFcCUyQ
- +Zv6NmGjZA8btMyufDxaf43KbenmrDkOPSr26oGwaTgEEvpn6eAnGGtcmIpIa90b1sJ+DOAh0sN
- OdOXDtErGtvobnHJmRUr1pka96JmtfflpBd22jg5QskwkReXhJ9JOqG658lwErwqtXDIKRs32x1
- ObGUnqtHKOuD0tTvBl0KdP4m98WrM23dOQ1OyLnLgvLZsqxvUQNfoZIVXgqt+p674QaxeblJjRb
- J4DXMd9nzwIw6hw5RZqaIH6hzJ4YmayPE3mhn0lLXPTUVndLhBv70EO3WqTZ7z2eldh/xQjOdkk
- VyqUsUdieHNeNNbP+yXsOG/kAOl8c1I6WTI0QCIcpvjBVQoPtlZPFgz260xpf/pDRoAZ8QxDyBN
- ZxwQYW/0h3pUWFA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=14349; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=h9nDdhF9deE8dZAT1r5wg5fPn0dx8ELgyeDRs8I92WY=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbLaYY1Kawuz+7GJCvkLImaVXdaxUWxx3oBE
+ qfn1X40vFGJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGywAKCRCOsFbVPuyx
+ LeIxEACwRsthce86Z4T34Sdr9aPvye3t1E6DYLNbR/cCtpJBd6PM4Q37YyDKjRkBFlVMgZAbcMQ
+ m8WSnbHf7jHA/So8L4tCithGoHM4oy+26fVdwPT0wnU/RFloVZK6/JFNK3Kaue8lwKd61FLL1Ss
+ rDxKy519T/xfAmbl23Fcclk194nk+PRMpjvzmc1CtKi6bWL61oRt7zduzX9ldaYJ8iGUWJ/8tRf
+ AxgClZEVxggkNml8Ha8tkEGPsh0W5l4m1I1bkV+7lR537P4wZ9d+5qsw1B8THrxslufk/xlOGV9
+ cQTbo4K0ULdIgdmY6oHUzVtgvSN7n0npQgJCMWcFMmByzs509SSqM9ZoYsh+RMyqiPCr1VTh9HN
+ z4DL4APBS9IN8MChuJt+7q+qx9EiB23ZP/O6JWNqZwCzZNG1TuZdvcoVrN6CIdGKIJGlsx59B6w
+ oHTyjcQnTaOGD6vPH/UeJiTWcbiErzWY/n7P9pSp6WXMh1qLNAlxGe6OWNoDXTro4J9MK87yg0J
+ Q0w3D8/foCgMsrAJukhJrFeWh8BjgEY6it+75Dfgd14WmtBVod9ukyyGOY7bKqnvW/bE32vtot5
+ 2MlgFekRU9IU3kD8qT8Rs3IZeQ+2R+HwRnEFq/0S6JFuYmVrADr6R3MXjpGgcW+2ms91qEwIEvB
+ TMkkSSgAuvr0viw==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Rspamd-Queue-Id: 4943AC000B
-X-Stat-Signature: pkdzmju1y6hiasx1kejfm6w8yy1u1fpx
+X-Stat-Signature: 4nfuhbygxxhne3qo3ziyttzgy9a7qr4g
 X-Rspam-User:
 X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797621682-726214
-X-HE-Meta: U2FsdGVkX19RBQq8rCRYhlEv3VTTZx4iTLvuYF2rwucsE6hvANeu9yuGwHcthXJsKQByuSjyZfSPo3Bce4xTB0BSgojrTEwM88FDn/ZDsI3my9WUVQaTCQj9WH4ZlTdkaTTV4aunfHCmeZCKW4EjIvoXCckyGfQ8uXi1sPDv/+oPAxmPlcidm1wuHIomm+Stng8e8yfOibtFl7ggNLQgG2ocP3pxp2VcAlq2pyfcAH2MRzLP4stIvyf8KKSliusIOyKjDeElnk42BvskGaQ8xHlReAAAfy34eFG4yJvRN6PK2AKWHaka/KdX/B6wNDzcG5SoPzKDM7iuBwg01/QBdhfHQq9prw48/V4RyqQgcc2pokVO2wWFYqZ7aauWlJBDA42S2y3hcqbqdhmfLAnP4kldOy7xwyIIW02jP4CR/PslMjohOKX5aVThfb5niCofIGZ1SMIFZaHwrHhtPYR5xg8g03H/vGeUn7oKNVguatC2cvlTwEUw2Hs8MeLAYxUMJwYweczfvyHWUeTgsXvkdFo7yFK92yRqflS7Bo1KJcqxkx5Pz3L9WRim/LOn3G1o3EY7s8Nf/mVzzmdNAyfceo9PKY/iMHAQe4b7VoU0bDu5gTWDXqZNpa/5EC6E0l6KxlUFZmycJoz5OJsExTaOCLBZ+HiDSGuHnO3yJm4xQjNXxzRCmY9WHES9yC32cmTXWNq8HulBxIOJQoC5U6NWpvSJPX+AfAutVTlDjFNrxZmdsi3EXlRhW+95Y5Qv9Gi0Y6wveHNZxs+uPs33DAu8Kyw0j4JGoukNBdyZETokn4djgconmJyzRj1nJqvi5rMVF62ROOCmQEmkXqeSpcHGBjB0TAzbvWKoOwFBZn9mRvQPwC/BCNzB9B1qi7bwfw8LTAHY4spa0rKWvxbgGTkn6gegMaoV4qKXoqptDGD9iAPgugBXaZywDqdh2LW4VbUMTgO+w7K6AIola/xZPvk
- ff7uTn7r
- OR6yfbEuaPA10EiIteHp+vjYqpgfjYi78wSbiDyWXl6ZNx/8p5delrqRowJNyznT+Fqt5qYfp+6HyMmnSQvdBMHiO8PDR+bypwWaBXGWVNrTh47i7CFqkxbrzqUs5OzrxjctI9JV9DLM9Zvb6pEu/Zdb+qv/eWeVeIW3ZjbLhMKupe9GuCHrn5rkW7rkAxKyM77gdxDCjJ1jmSS5Gkn+lgpaUxKheVx/ZJz+Z9NzmYwTUvwiQZAD6F5VBbqt5TlkqjpkR16bekVMNvkzsMzKCPql6HBBinvtaMB23FyBJ6ekvn9WHrVQMO4XEawPWY2uSJILMVY7KWRR90fZYidjnaUuxNemePlk4/7UgmjIyf9XwO0MtYCpoZ4W8HeEK1jSotM0A6zfzV3Wu7jQBnv9Sz+5mDKkdJ9MMd/bQtA8cBsoO3HbD/wBOUc4hGXGoGbDbbhawwIU8uzlCtg8EBOb+zj6MuW203K6KcIJNce0bITUtm7jATqj2jNKbdA==
+X-Rspamd-Queue-Id: 151E720012
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797621686-818357
+X-HE-Meta: U2FsdGVkX1/5Jlimoal2FzOuGzge4EZ8F/SPg36zBn+LrsfNjGa0rgJKAESA6p0ip4Ixi4teYmOsRLUSVVhJE2Mu9X+a089XD+Aab3NOAhZ9WeTP2cM/79BHaGkXK2nVn/q9d+5gWPfZlCtBOozPRjfpr+RFKPe8Vz5ReIr9A+1XX/DVIAzQww3Em8T+rwg4KKwlgO8B2xRkXZpMzU0IzU2HdZQYluteAuoHityts3S/OG8JqosZfSRNSvrp8ifrGDd1V/t6HvYdedOWQk1L1ddxoIV0iRnhJ+f0sVHXZ6Uq4qqpQu+2cfuHxbjbcG8+8Zs2Aei+NoFEPnrz4UrAW0fpdMrOX3qZ4R3d/dPiCqVGnvGcgY0RkY6jWOWr2Ul4KFhbMhVtDr32SXTH1N0aZN7RyOHp5TVuybZTQM9NhSXivY2KYPhQ6NQ6h2lYmaPWteCWzwwp1PPsAIv79yFM/brE7FHM3pB8D2GrWUiuVJG1hpgV/eb/i4qXMoFBFFZSIMz2VzyApfyfRHo6UHDrbB3mtrnrJyoxUjoX9ym8E7WYb6PcmCckd/K8l5qlgZafGjMCpVCVyoMBCUentsvsbFMofMPP5K3+I49W56H/OKYrosEKyaTObrvn/VakKt2DLCFdgD4QY3zHIGNLsMGWMxfMoTEN5YgT4GftojTiVHvX7LtdpcinbGUkQ1TP6fDviY08BS8s8tqPvi2a13LwCztwQiT0XUwVh1K4+mmHapNd4BROZNAfnkB0Qjj7e1x92GFqK+1cUczPElcbYvJYLoue2XRzemGBzWMoI5Lwhkv66eGjYG1TyaavU2nkKN76OEa59kScO5TIDShD6qRD5mQhVJu6dK9zPSF0VhRFqThnhOVwXF9vJnNux63vQnPdA9Uxxe6kQCEEANh65Xm4A3GSWTETeJS6V+xvffrQM0URyFfSkxk6AIvRO5YjqPic5Gn+iY41bigaJbrkcY6
+ 8GacYs3C
+ QxQOGAAkQg0zTVobovkvMu/0xYjcQeBHS2vkwE/hORBVOADbe23nYzboFOFE9DYq99CBpqwx8JC5njoqEyUKN7VpFnE6a41tWXO5IPKr7l3rW8Psw5sFlz9YTWVhhDDv5x1tbiofxwxGKZTKcdyiysRhlHer7BUkAGQ/iK2iEzty8++w80LJFSVLQXvp7KQlXMcfFbknXAVMmmztgN4Iu/fu8Laui31KaMDhjZidlqbseUhunvV6MgHOQ+qQ9rBCAgv423tI68ev5oQWCMtvArktAKT9jdnoNX9QH25jcKvBRLoq6NI/JeKfob//lC+5PeKLf8RSTLEsWLpVSRa0hzuxaXkGbAfb8he35P0dEHPfz3cDxzv3ucUsDvrvOrnD/+jFGrx6PNtsvkExv/uOiQs5POn57jOjuo44E5pvp2hRBZORo4FPlUa9DimWrizUwWQ5TLPV0tlQ7RaZcbJZOFDWfNLBeu6m/Aw0f22Z3zlcpKCCXaQ7bXF49/QyGl2ZjxxCV3bSBYMTPyaI+1XVVAg9Lig==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -121,68 +120,394 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pipe_resize_ring() copies the buffers to the start of the new ring and
-sets the tail to zero and the head to the number of buffers. So the
-index of a buffer changes when the ring is resized.
+A splice() that reads its source without the pipe locked has to know
+that the data it gets still fits into the pipe afterwards. Others may
+have written to the pipe in the meantime and used up the space. Then we
+would have to drop the data that was read and read it again which is
+wrong for everything that doesn't hand out the same data twice. Or the
+splice would have to wait for space with data that it can't put back.
 
-Instead, give each buffer the slot that its index has in the new ring
-and leave head and tail alone. They only count up now. So an index that
-a task remembers while the pipe isn't locked still means the same place
-in the pipe after a resize. This will allow a consumer that drops the
-pipe lock to remember where the pipe ended when it started to take
-buffers out of it.
+Instead, let it reserve free slots before it reads. pipe_reserve()
+takes up to as many free slots as requested off pipe->max_usage
+and pipe_unreserve() gives them back.
 
-Nothing changes for userspace.
+pipe->max_usage is what each caller that adds to a pipe or checks
+whether it has space already looks at: write(), vmsplice(), tee() and
+splice() into the pipe, the tasks that sleep for space in
+pipe_writable() and poll(). To all of them the reserved slots are in
+use. This way none of them has to learn about reservations. Readers and
+all other tasks that want the data in the pipe don't see a difference.
+
+A reservation is up to PIPE_HOLD_BUFS slots. That's what the biggest
+pipe of an unprivileged user has and it keeps the memory that we have to
+allocate for a reservation small.
+
+The size of the pipe is pipe->max_usage plus the currently reserved
+slots. F_GETPIPE_SZ and F_SETPIPE_SZ add that back. A pipe can grow
+while slots are reserved. It can't shrink below the buffers in it and
+the reserved slots.
+
+If the reserved slots are all that is in the way F_SETPIPE_SZ waits
+until they are given back. Without reservations it would sleep on the
+pipe lock there for as long as the read of the task that reserved the
+slots takes. A caller with O_NONBLOCK on its file descriptor doesn't
+want to be put to sleep. For it the resize immediately fails with -EBUSY
+like it does when too much is in the pipe.
+
+Note that a task that sleeps on the pipe lock doesn't take signals. It
+can't be stopped and the cgroup it is in can't be frozen. There's no
+reason to copy that. The resize hasn't done anything yet when it waits.
+So we can sleep interruptibly and restart the system call after a
+signal.
+
+A resize that waits for the slots sets PIPE_RESERVE_WAITERS in
+pipe->flags and pipe_unreserve() wakes it up. pipe_unreserve() runs with
+the pipe locked and a task that is woken with the pipe locked
+immediately blocks on the pipe lock. So we only record the wakeup in
+pipe->wake_pending and do it once the pipe lock is dropped. Each unlock
+of a pipe that has files goes through __pipe_unlock() for that and it
+tests one byte.
+
+iter_file_splice_write() looks at pipe->max_usage without the pipe lock.
+Annotate that as it changes more often now.
+
+The helpers are only for fs/ and are declared in fs/pipe.h. Nothing
+reserves anything yet.
+
+No functional changes.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/pipe.c | 27 +++------------------------
- 1 file changed, 3 insertions(+), 24 deletions(-)
+ fs/pipe.c                 | 135 +++++++++++++++++++++++++++++++++++++++++-----
+ fs/pipe.h                 |   5 ++
+ fs/splice.c               |   2 +-
+ include/linux/pipe_fs_i.h |  21 ++++++--
+ 4 files changed, 144 insertions(+), 19 deletions(-)
 
 diff --git a/fs/pipe.c b/fs/pipe.c
-index f6b5a4f820e3..9ca7fc233484 100644
+index 9ca7fc233484..6f14a4fd9e8b 100644
 --- a/fs/pipe.c
 +++ b/fs/pipe.c
-@@ -1412,36 +1412,15 @@ int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots)
- 		return -EBUSY;
- 	}
+@@ -99,10 +99,33 @@ void pipe_lock(struct pipe_inode_info *pipe)
+ }
+ EXPORT_SYMBOL(pipe_lock);
  
--	/*
--	 * The pipe array wraps around, so just start the new one at zero
--	 * and adjust the indices.
--	 */
--	if (n > 0) {
--		unsigned int h = head & mask;
--		unsigned int t = tail & mask;
--		if (h > t) {
--			memcpy(bufs, pipe->bufs + t,
--			       n * sizeof(struct pipe_buffer));
--		} else {
--			unsigned int tsize = pipe->ring_size - t;
--			if (h > 0)
--				memcpy(bufs + tsize, pipe->bufs,
--				       h * sizeof(struct pipe_buffer));
--			memcpy(bufs, pipe->bufs + t,
--			       tsize * sizeof(struct pipe_buffer));
--		}
--	}
++/*
++ * A task that is woken up with the pipe locked blocks on the pipe lock
++ * immediately. So we record such a wakeup in pipe->wake_pending and perform it
++ * once the pipe is unlocked.
++ */
++enum pipe_wake {
++	PIPE_WAKE_WRITERS	= BIT(0),	/* all tasks on wr_wait */
++};
++
++static noinline void __pipe_unlock_wake(struct pipe_inode_info *pipe)
++{
++	unsigned int wake = pipe->wake_pending;
++
++	pipe->wake_pending = 0;
++	mutex_unlock(&pipe->mutex);
++
++	if (wake & PIPE_WAKE_WRITERS)
++		wake_up_all(&pipe->wr_wait);
++}
++
+ /* pipe_unlock() for a pipe that has files. */
+ static __always_inline void __pipe_unlock(struct pipe_inode_info *pipe)
+ {
+-	mutex_unlock(&pipe->mutex);
++	if (unlikely(pipe->wake_pending))
++		__pipe_unlock_wake(pipe);
++	else
++		mutex_unlock(&pipe->mutex);
+ }
+ 
+ void pipe_unlock(struct pipe_inode_info *pipe)
+@@ -288,6 +311,42 @@ static inline bool pipe_readable(const struct pipe_inode_info *pipe)
+ 	return !pipe_empty(idx.head, idx.tail) || !writers;
+ }
+ 
++static unsigned int pipe_free_slots(const struct pipe_inode_info *pipe)
++{
++	unsigned int usage = pipe_buf_usage(pipe);
++
++	return usage < pipe->max_usage ? pipe->max_usage - usage : 0;
++}
++
++/*
++ * What is reserved is filled under one lock hold so it is up to PIPE_HOLD_BUFS
++ * slots.
++ */
++static unsigned int __pipe_reserve(struct pipe_inode_info *pipe, unsigned int nr)
++{
++	nr = min(nr, PIPE_HOLD_BUFS);
++	pipe->reserved += nr;
++	WRITE_ONCE(pipe->max_usage, pipe->max_usage - nr);
++	return nr;
++}
++
++/* Reserve up to @nr free slots of @pipe, which is locked. */
++unsigned int pipe_reserve(struct pipe_inode_info *pipe, unsigned int nr)
++{
++	return __pipe_reserve(pipe, min(nr, pipe_free_slots(pipe)));
++}
++
++/* Give back the @nr slots that pipe_reserve() returned. */
++void pipe_unreserve(struct pipe_inode_info *pipe, unsigned int nr)
++{
++	pipe->reserved -= nr;
++	WRITE_ONCE(pipe->max_usage, pipe->max_usage + nr);
++	if (unlikely(test_bit(PIPE_RESERVE_WAITERS, &pipe->flags))) {
++		clear_bit(PIPE_RESERVE_WAITERS, &pipe->flags);
++		pipe->wake_pending |= PIPE_WAKE_WRITERS;
++	}
++}
++
+ static inline unsigned int pipe_update_tail(struct pipe_inode_info *pipe,
+ 					    struct pipe_buffer *buf,
+ 					    unsigned int tail)
+@@ -474,11 +533,7 @@ static inline int is_packetized(struct file *file)
+ /* Done while waiting without holding the pipe lock - thus the READ_ONCE() */
+ static inline bool pipe_writable(const struct pipe_inode_info *pipe)
+ {
+-	union pipe_index idx = { .head_tail = READ_ONCE(pipe->head_tail) };
+-	unsigned int max_usage = READ_ONCE(pipe->max_usage);
 -
--	head = n;
--	tail = 0;
-+	/* Every buffer keeps its index so head and tail stay as they are. */
-+	for (; n; n--, tail++)
-+		bufs[tail & (nr_slots - 1)] = pipe->bufs[tail & mask];
+-	return !pipe_full(idx.head, idx.tail, max_usage) ||
+-		!READ_ONCE(pipe->readers);
++	return !pipe_is_full_lockless(pipe) || !READ_ONCE(pipe->readers);
+ }
  
- 	kfree(pipe->bufs);
- 	pipe->bufs = bufs;
- 	pipe->ring_size = nr_slots;
- 	if (pipe->max_usage > nr_slots)
+ /*
+@@ -1364,6 +1419,27 @@ static const struct file_operations pipeanon_fops = {
+ 	.splice_write	= iter_file_splice_write,
+ };
+ 
++/*
++ * Wait for a reservation to be given back. Nothing was done yet so a signal
++ * restarts the call. Returns without the pipe lock in that case.
++ */
++static int pipe_wait_unreserved(struct pipe_inode_info *pipe)
++{
++	set_bit(PIPE_RESERVE_WAITERS, &pipe->flags);
++	__pipe_unlock(pipe);
++	if (wait_event_interruptible(pipe->wr_wait,
++				     !test_bit(PIPE_RESERVE_WAITERS, &pipe->flags)))
++		return -ERESTARTNOINTR;
++	__pipe_lock(pipe);
++	return 0;
++}
++
++/* The size of the pipe in slots. What is reserved isn't in ->max_usage. */
++static unsigned int pipe_slots(const struct pipe_inode_info *pipe)
++{
++	return pipe->max_usage + pipe->reserved;
++}
++
+ /*
+  * Currently we rely on the pipe array holding a power-of-2 number
+  * of pages. Returns 0 on error.
+@@ -1384,8 +1460,8 @@ unsigned int round_pipe_size(unsigned int size)
+  * Resize the pipe ring to a number of slots.
+  *
+  * Note the pipe can be reduced in capacity, but only if the current
+- * occupancy doesn't exceed nr_slots; if it does, EBUSY will be
+- * returned instead.
++ * occupancy and what is reserved don't exceed nr_slots; if they do, EBUSY
++ * will be returned instead.
+  */
+ int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots)
+ {
+@@ -1406,7 +1482,7 @@ int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots)
+ 	tail = pipe->tail;
+ 
+ 	n = pipe_occupancy(head, tail);
+-	if (nr_slots < n) {
++	if (nr_slots < n + pipe->reserved) {
+ 		spin_unlock_irq(&pipe->rd_wait.lock);
+ 		kfree(bufs);
+ 		return -EBUSY;
+@@ -1423,7 +1499,7 @@ int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots)
  		pipe->max_usage = nr_slots;
--	pipe->tail = tail;
--	pipe->head = head;
  
  	if (!pipe_has_watch_queue(pipe)) {
- 		pipe->max_usage = nr_slots;
+-		pipe->max_usage = nr_slots;
++		pipe->max_usage = nr_slots - pipe->reserved;
+ 		pipe->nr_accounted = nr_slots;
+ 	}
+ 
+@@ -1460,13 +1536,13 @@ static long pipe_set_size(struct pipe_inode_info *pipe, unsigned int arg)
+ 	 * Decreasing the pipe capacity is always permitted, even
+ 	 * if the user is currently over a limit.
+ 	 */
+-	if (nr_slots > pipe->max_usage &&
++	if (nr_slots > pipe_slots(pipe) &&
+ 			size > pipe_max_size && !capable(CAP_SYS_RESOURCE))
+ 		return -EPERM;
+ 
+ 	user_bufs = account_pipe_buffers(pipe->user, pipe->nr_accounted, nr_slots);
+ 
+-	if (nr_slots > pipe->max_usage &&
++	if (nr_slots > pipe_slots(pipe) &&
+ 			(too_many_pipe_buffers_hard(user_bufs) ||
+ 			 too_many_pipe_buffers_soft(user_bufs)) &&
+ 			pipe_is_unprivileged_user()) {
+@@ -1478,7 +1554,7 @@ static long pipe_set_size(struct pipe_inode_info *pipe, unsigned int arg)
+ 	if (ret < 0)
+ 		goto out_revert_acct;
+ 
+-	return pipe->max_usage * PAGE_SIZE;
++	return pipe_slots(pipe) * PAGE_SIZE;
+ 
+ out_revert_acct:
+ 	(void) account_pipe_buffers(pipe->user, nr_slots, pipe->nr_accounted);
+@@ -1502,6 +1578,34 @@ struct pipe_inode_info *get_pipe_info(struct file *file, bool for_splice)
+ 	return pipe;
+ }
+ 
++/*
++ * Wait for reservations if they are all that keeps the ring from shrinking to
++ * @arg bytes. Returns an error without the pipe lock if the wait fails.
++ */
++static int pipe_shrink_wait(struct pipe_inode_info *pipe, unsigned int arg,
++			    bool nonblock)
++{
++	unsigned int nr_slots = round_pipe_size(arg) >> PAGE_SHIFT;
++	unsigned int usage;
++	int ret;
++
++	if (!nr_slots || pipe_has_watch_queue(pipe) || nonblock)
++		return 0;
++
++	for (;;) {
++		usage = pipe_buf_usage(pipe);
++		/*
++		 * There is nothing to wait for if the ring is big enough as it
++		 * is or still too small without the claimed buffers.
++		 */
++		if (nr_slots >= usage + pipe->reserved || nr_slots < usage)
++			return 0;
++		ret = pipe_wait_unreserved(pipe);
++		if (ret)
++			return ret;
++	}
++}
++
+ long pipe_fcntl(struct file *file, unsigned int cmd, unsigned int arg)
+ {
+ 	struct pipe_inode_info *pipe;
+@@ -1515,10 +1619,13 @@ long pipe_fcntl(struct file *file, unsigned int cmd, unsigned int arg)
+ 
+ 	switch (cmd) {
+ 	case F_SETPIPE_SZ:
++		ret = pipe_shrink_wait(pipe, arg, file->f_flags & O_NONBLOCK);
++		if (ret)
++			return ret;
+ 		ret = pipe_set_size(pipe, arg);
+ 		break;
+ 	case F_GETPIPE_SZ:
+-		ret = pipe->max_usage * PAGE_SIZE;
++		ret = pipe_slots(pipe) * PAGE_SIZE;
+ 		break;
+ 	default:
+ 		ret = -EINVAL;
+diff --git a/fs/pipe.h b/fs/pipe.h
+index 8d400f1d876d..7b158f998c32 100644
+--- a/fs/pipe.h
++++ b/fs/pipe.h
+@@ -17,5 +17,10 @@ static inline bool pipe_is_private(const struct pipe_inode_info *pipe)
+ struct pipe_inode_info *alloc_private_pipe_info(void);
+ void pipe_double_lock(struct pipe_inode_info *, struct pipe_inode_info *);
+ void pipe_double_unlock(struct pipe_inode_info *, struct pipe_inode_info *);
++unsigned int pipe_reserve(struct pipe_inode_info *pipe, unsigned int nr);
++void pipe_unreserve(struct pipe_inode_info *pipe, unsigned int nr);
++
++/* The maximum number of slots that a reservation takes. */
++#define PIPE_HOLD_BUFS		256
+ 
+ #endif /* _FS_PIPE_H */
+diff --git a/fs/splice.c b/fs/splice.c
+index 47e79831d68b..e11dd0358a12 100644
+--- a/fs/splice.c
++++ b/fs/splice.c
+@@ -592,7 +592,7 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
+ 		.pos = *ppos,
+ 		.u.file = out,
+ 	};
+-	int nbufs = pipe->max_usage;
++	int nbufs = READ_ONCE(pipe->max_usage);
+ 	struct bio_vec *array;
+ 	ssize_t ret;
+ 
+diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
+index a35d8564303a..93400f95f068 100644
+--- a/include/linux/pipe_fs_i.h
++++ b/include/linux/pipe_fs_i.h
+@@ -80,9 +80,11 @@ struct anon_pipe_prealloc {
+  * only changed with atomic bitops.
+  *
+  * PIPE_PSEUDO_EDGETRIGGER: has an EPOLLET consumer, enable per-write wakeups
++ * PIPE_RESERVE_WAITERS: a resize waits for a reservation to be given back
+  */
+ enum pipe_flags {
+ 	PIPE_PSEUDO_EDGETRIGGER,
++	PIPE_RESERVE_WAITERS,
+ };
+ 
+ /**
+@@ -92,13 +94,16 @@ enum pipe_flags {
+  *	@wr_wait: writer wait point in case of full pipe
+  *	@pipe_index: the pipe indeces
+  *	@note_loss: The next read() should insert a data-lost message
+- *	@max_usage: The maximum number of slots that may be used in the ring
++ *	@max_usage: The maximum number of slots that may be used in the ring,
++ *		    less what is reserved
+  *	@ring_size: total number of buffers (should be a power of 2)
+  *	@nr_accounted: The amount this pipe accounts for in user->pipe_bufs
+  *	@prealloc: per-pipe page preallocation pool
+  *	@readers: number of current readers of this pipe
+  *	@writers: number of current writers of this pipe
+  *	@files: number of struct file referring this pipe (protected by ->i_lock)
++ *	@reserved: number of free slots that are reserved
++ *	@wake_pending: wakeups to perform when the pipe is unlocked
+  *	@r_counter: reader counter
+  *	@w_counter: writer counter
+  *	@flags: PIPE_* bits, see enum pipe_flags
+@@ -120,9 +125,11 @@ struct pipe_inode_info {
+ 	unsigned int readers;
+ 	unsigned int writers;
+ 	unsigned int files;
++	unsigned int reserved;
+ 	unsigned int r_counter;
+ 	unsigned int w_counter;
+ 	unsigned long flags;
++	u8 wake_pending;
+ #ifdef CONFIG_WATCH_QUEUE
+ 	bool note_loss;
+ #endif
+@@ -241,13 +248,19 @@ static inline bool pipe_is_empty_lockless(const struct pipe_inode_info *pipe)
+  * pipe_is_full_lockless - Check if the pipe is full without the pipe lock
+  * @pipe: the pipe
+  *
+- * See pipe_is_empty_lockless().
++ * Like pipe_is_empty_lockless(). ->max_usage is loaded first. A task that
++ * raises it wakes the writers so a pipe that looks full was full or they were
++ * woken.
+  */
+ static inline bool pipe_is_full_lockless(const struct pipe_inode_info *pipe)
+ {
+-	union pipe_index idx = { .head_tail = READ_ONCE(pipe->head_tail) };
++	unsigned int max_usage = READ_ONCE(pipe->max_usage);
++	union pipe_index idx;
+ 
+-	return pipe_full(idx.head, idx.tail, READ_ONCE(pipe->max_usage));
++	/* A lowered ->max_usage comes with the tail of the reads before it. */
++	smp_rmb();
++	idx.head_tail = READ_ONCE(pipe->head_tail);
++	return pipe_full(idx.head, idx.tail, max_usage);
+ }
+ 
+ /**
 
 -- 
 2.53.0
