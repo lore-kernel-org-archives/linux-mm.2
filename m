@@ -1,137 +1,88 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 960D5606A32F
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 00:21:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 852A8606A323
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 00:23:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Th2WGZmr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTuyPpCl
 Received: by kanga.kvack.org (Postfix)
-	id 975866B0737; Thu, 17 Dec 2026 19:21:40 -0500 (EST)
+	id E35C76B0604; Thu, 17 Dec 2026 19:23:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8B0776B0739; Thu, 17 Dec 2026 19:21:40 -0500 (EST)
+	id DBF7C6B060C; Thu, 17 Dec 2026 19:23:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 778486B073A; Thu, 17 Dec 2026 19:21:40 -0500 (EST)
+	id CB3356B0611; Thu, 17 Dec 2026 19:23:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 46F896B0737
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 19:21:40 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id C789D80503
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:21:39 +0000 (UTC)
-X-FDA: 85555200318.03.AE40BE6
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 005D8180006
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:21:37 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=Th2WGZmr;
-	spf=pass (imf16.hostedemail.com: domain of vipinsh@google.com designates 209.85.214.175 as permitted sender) smtp.mailfrom=vipinsh@google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id A8C5B6B0604
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 19:23:47 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 2ED2FA04FA
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:23:47 +0000 (UTC)
+X-FDA: 85555205694.26.AF00F2A
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 90D2980017
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:23:45 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mTuyPpCl;
+	spf=pass (imf02.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797553298;
-	b=xTSj6suRGAZFN8JwdAYmAZw7MYzk7BTne1QImdISYnS1DfU4yQH6JmjFRTrOqKMIefeN7q
-	n199+tARJY5z7EjcM2t5y2KRU/s5yJtS5pDOgrj/aqr7afbSC6Kg4Mlfv8P2lDASyRUwZq
-	Ys61YIhGxRWfOA5jHeA5Vbryi0gSAmk=
+	t=1797553425;
+	b=2eWS95SgJzsxn3/AoaSX/IKy22vhHZW/u7aY9EAVA4zwj2b9Ye3Xj2svZXVLSlSNToVhtD
+	rD7vsNBmcSFi+kNuTsLKLnU5P4yeuyA/6wenyNblnLPwaUyZNp5AX8KFQRNDrMQ2U24WUr
+	Z3k6Z4xGR+Vxn/h/mCC/N8wtL/9nZH4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797553298;
+	s=arc-20220608; t=1797553425;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8PbdYpqzFT12jmfkHAZRqmxhjFatPuikHsCUngkati4=;
-	b=hunPxREpDJN5FtUivqq/N/qoZgpojS5ODytqFLcER+QMTYbjVCMJnfKdiKo3qc+32mrDEj
-	/QKnuAZBCqTKmMthrVkUx3K2NUIUuSdqtSUYg9Aj8pbP0ntxvDqkdK81f+eN7SPOYavl1o
-	G1+erFpXpACz/v+sP9ljNlUmPrbPS58=
+	bh=OsOyL0XDmbWb2ycW7QjHlxlnlbmW9AO9Und15pH/IFE=;
+	b=z7vb6xxM8KM20+w1wZFF8xFSnwrKu4E3O072tiN8z5NpT39YtCWJY33xfdnvadBRnLakfj
+	6J+6mSOn9U4KZssseUGxG6JkFhGSZ/f+zJif+zWhdzdy5kUMQcfoaLLBRAICEKcLxWZsHb
+	Q810ihXIhW1m351/8ms5+tHABPDuK4Y=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=Th2WGZmr;
-	spf=pass (imf16.hostedemail.com: domain of vipinsh@google.com designates 209.85.214.175 as permitted sender) smtp.mailfrom=vipinsh@google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f146d5607aso36205ad.0
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 16:21:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797553297; x=1798158097; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8PbdYpqzFT12jmfkHAZRqmxhjFatPuikHsCUngkati4=;
-        b=Th2WGZmrzr4LoVDqA9PtM7DJPqfPqOCgpJgGt5sqe3lOp14fTAnveyhO6JvPPsjMDV
-         8AZP30CGw/GRAPGUCrh4hiurBcNWgNw9h0/shsG/NamS8dU5+Vnk+o3X/Y9/ijy+pb7q
-         1A1DZMCeFWNUHIoWAdRHckuA0qneY9chFORhTyq5t3WF4prlGHbKaSzqGE/mgtIaUYZy
-         WXDjnvBhzTOFyhyf+5wHtKvlezqIh5tChXBaZpmqyj167g8OL4KfYphNmvUOgeu6oUPx
-         sUIIHNY4eLG+CDk0c1W8Xxf0SNxbcxP6ck5m4+d6An+xqlsYhYsXqX9tzFHCLTIgZjas
-         x/rw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797553297; x=1798158097;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8PbdYpqzFT12jmfkHAZRqmxhjFatPuikHsCUngkati4=;
-        b=ASwnYrxec/7UgCme9WOTr/YqNrC3t++A6KtkC39AfeR8qr+Yz4Z0uyK8ma/upvUYQ8
-         zG1sHT8W1eTpEsQUCnNty9Rvq5ux464TnKiJEplDqcZoU36WtjOjNJv+wc3+3Oxy+VR/
-         3YhrkABvb4iKTZdMHadxSEdNl+5hDgWmK63H6T7lTsos/+sI+/DE93Y3UX9h8SkpfZ7Y
-         5I2gMLH86n55x8bzmn1bdG2r72vAN7fLwTf4oxZdr+Vfkbdn4zBHJPMiA8VXY4NbBbzn
-         8KGZzg0Aopm1N6ZyROo6AgkwKHglCN7RQW4y05iO/ZWZXn+nu1BKgMxo9mL+dGTbQqOS
-         19tw==
-X-Forwarded-Encrypted: i=1; AL+hErGaw3owJGSlBRivVxBm23PCxzmFF+v9hvGLR5dnbQt6SDfGv55+70sQ3vtEb8b6ptQKfjVnBePApQ==@kvack.org
-X-Gm-Message-State: AB4q+uEZ9l/SGVJ1sc4Ax4O+hBg18WLvMQ/QkpbixZY4xMipUx8Xtt33
-	mG+/uWf+ea0aVTDZIzUA6zIDO86vNo/Vzy5xbjfboKQpotw1P4t15XGAyQ/5cEYVSA==
-X-Gm-Gg: AZFdTZeF0kMGTGRDjREtlpvjAfvyA/jvbwiJaVhuhMu1qtpTWRUzytHji5di7T6jQ0t
-	TKsPbd7kSSb6HX/r6vcRQwwS6IbWJwPYm2rP/CEVyI6ngArEYu6UnmFWHYCYPJTEM0T7JDhIma5
-	xrNeoCqlSPCABwNdf+MF7CuVAbmEaJl24q6Kt4eEvweevQjhFBNa8vy02kMQem8YjrrcbfUuzR9
-	KACWEN0028TXHzRWLNPwsUMM8BcYPfoPmknxVvvQTL1co2vYC0cV8G4ZehqknmkATpNqDXi+tQ3
-	mY89AbWiANPv5IP4e5h6WUH8blxV0d+FutR47o1gip9iRVwAVOesm7IgJOI6zp2RwctMWRUSRa2
-	JVIuGF6MC/1ydl3tURBDa1ykSnwcryslrBu7wAkMg6MRoj+4Voybg8kU8Y65mbv6n4eOi9Gw9if
-	TJXhzZG1nlRwEkk5mEAqeQAFIkFBZURWg5VD46IePNbTGkkob8Iq3D1kZAlL38po1cmRJcUC3gA
-	2K/iTvV/iSGXZ05rTssyZVi4cTer7qVqnQadrzhY5j4i+NeXG3GD1WgTIYvPGKUwmF+uUbnxLXo
-	hlsSsIN3sLhFsGGe5slRQOdf6U9fOfh3vCEHhkhPZOkSzQRLg1inxndonIKOPAz/Gf6GPHV8htf
-	itAJYFRMpi5Mw
-X-Received: by 2002:a17:903:38c5:b0:2f1:b890:506e with SMTP id d9443c01a7336-2f56cffab20mr249065ad.21.1797553296242;
-        Thu, 17 Dec 2026 16:21:36 -0800 (PST)
-Received: from google.com (176.13.105.34.bc.googleusercontent.com. [34.105.13.176])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9893b2baasm853756a91.1.2026.12.17.16.21.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 16:21:35 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:21:30 -0800
-From: Vipin Sharma <vipinsh@google.com>
-To: David Matlack <dmatlack@google.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, linux-scsi@vger.kernel.org, 
-	liveupdate@lists.linux.dev, Alexander Graf <graf@amazon.com>, 
-	Alex Deucher <alexander.deucher@amd.com>, Alex Williamson <alex@shazbot.org>, 
-	Bjorn Helgaas <bhelgaas@google.com>, Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
-	David Airlie <airlied@gmail.com>, "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
-	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Josh Hilke <jrhilke@google.com>, Kenneth Feng <kenneth.feng@amd.com>, 
-	Lukas Wunner <lukas@wunner.de>, "Martin K. Petersen" <mkp@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Oliver O'Halloran <oohall@gmail.com>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Pasha Tatashin <tatashin@kernel.org>, 
-	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Simona Vetter <simona@ffwll.ch>, Sourabh Jain <sourabhjain@linux.ibm.com>
-Subject: Re: [PATCH v3 01/20] scsi: stex: Don't use
- pci_dev.saved_config_space as a scratch buffer
-Message-ID: <20261218001952.GA3725165.vipinsh@google.com>
-References: <20261215215406.985352-1-dmatlack@google.com>
- <20261215215406.985352-2-dmatlack@google.com>
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mTuyPpCl;
+	spf=pass (imf02.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id C75BF60236;
+	Fri, 18 Dec 2026 00:23:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8281D1F000D9;
+	Fri, 18 Dec 2026 00:23:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797553424;
+	bh=OsOyL0XDmbWb2ycW7QjHlxlnlbmW9AO9Und15pH/IFE=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=mTuyPpClz8ci2/ki4A088AyzFZKc273BoW4k9jPIr0BUYINMAQFJxJQYHOCnTTwN2
+	 RRv6hhKuBh1qbXyDLl1dVmzkHcq8KgURVZt/VptV+M5bdAmf8FxBdbmWj7DYnynHLc
+	 0vZ6A5Z/ufKSjZ0SBM6X96rGE5OW1DZ/naIN/MC0RMJJxq/uMCUQocWmvCg4WSBGpd
+	 mO/LONvtrgBdirAyoqw3PMhvdvkCL7BPodvuNrJzkSWH0mZVkxOinMK9bT8UWZXn8Q
+	 ZKlYBh57LKS53q2cXM54cF9waCgNCOV7oRvIiLFppwu3cVmfOVkf2xxIwt2C7C+Ez9
+	 /mV5cDZ7Bb0fA==
+Content-Type: multipart/mixed; boundary="===============4164189253753465947=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215215406.985352-2-dmatlack@google.com>
+Message-Id: <debb60712b39a3609b6d4362e4564439ce49fc442c305d4025c7bcd05fb2fe19@mail.kernel.org>
+In-Reply-To: <dcf3fedd1f6b0e24506b5f69b29e2489abd9bed3.1797549893.git.bgardon@google.com>
+References: <dcf3fedd1f6b0e24506b5f69b29e2489abd9bed3.1797549893.git.bgardon@google.com>
+Subject: Re: [PATCH bpf-next v6 18/36] selftests/bpf: Test userspace-initiated OOM termination
+From: bot+bpf-ci@kernel.org
+To: bgardon@google.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,akpm@linux-foundation.org,hannes@cmpxchg.org,mhocko@kernel.org,shakeel.butt@linux.dev,roman.gushchin@linux.dev,tj@kernel.org,lianux.mm@gmail.com
+Cc: jp.kobryn@linux.dev,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,muchun.song@linux.dev,rientjes@google.com,surenb@google.com,joshdon@google.com,sweettea-kernel@dorminy.me,zhouchuyi@bytedance.com,laoar.shao@gmail.com,chris@chrisdown.name,peterz@infradead.org,rostedt@goodmis.org,mhiramat@kernel.org,mathieu.desnoyers@efficios.com,mingo@redhat.com,benbwgardon@gmail.com,bpf@vger.kernel.org,linux-mm@kvack.org,cgroups@vger.kernel.org,linux-kernel@vger.kernel.org,bgardon@google.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Fri, 18 Dec 2026 00:23:40 +0000 (UTC)
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 90D2980017
 X-Rspam-User:
-X-Rspamd-Queue-Id: 005D8180006
-X-Rspamd-Server: rspam03
-X-Stat-Signature: umc3stxrxxhwuihxbyy4fi5mxj4fcc8x
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797553297-81651
-X-HE-Meta: U2FsdGVkX1/j2D+rB2LMuJsy+MxS3JkrVxPmW2IKKT6cpZdjDD60TIeUYIUuTAH3l2EG47z1tv3z7WvPyDeQPJdHScT6/bnriUrfw+ns9p2ckmxt4lnWjauYBl6loGUmsaVPusBQ2EdCOWV0wKL56YwVf5xMBYlcRidvsB+nWx7Xc8in1lFF4yoLUbP6UPrHVPmwKC3pL3hzy45uDwAdH3UH0ygblffpb4JWsiyj4Vjsb9rP8WYEpkw0H0azekYBkP6EJ8dPkUX108tgWJtrNw4NS7KyUvHEde/+slasnqd0F81V/jpfpRBHN69I78QTK9KuBtsEsnOLecbcNcaBdRoy0BPEoHb1fDK4bTF3GxBkcWgvVvXm2caSGV6EN1H4EMKj6R9zzKE5ofbWPhi65heRprrZjXgGJKteoTo2ynran+LdDIZQqV/dj585kJIvKq9IINlRKKL4X8ym7vdjZAGhxlvlICH6Tey1AjnT3CN41s/aE+JnhZZigrMQoRlfjoXTP21MTM7NfYd9PYgNla1VLiw/XdBlJHwShEPQoK9eUG8WwqOreejz3uvPjHNlNIZcEyyeZWl0C1QIzrznbBBkmE2+OHc09M/oPND8OLY+X1o992zlG00pa6Lcb5e+Mi4y2rwm46OuTZNm9/T8ICjCEp2/M6lHr43QZNocVUQScRs0CkwZ2PSugBEajt22xPTu60N4ga7GdE96aKk6iv55frcWIUnGG2bhUmFfCBistW4TvJN5h5xtJTS7LejXjCyEY0xhGBqmcPyBFSAxyB4UYAUvSMkvYHopelOfsKaUoYNQxRVMzBs8UHGtioaGbY0Eo7sI67Qytac4+ofTMBJqTKMRttmTZfd+94Pd8PTWX7KuQEdM1mgn23W4Mdgs7XjDNA7HmQ/fYR9gUs4XqfV0SWK7aC6gWNBR+UCt5qSQrEI8NnNFLQvt1xKB0ouURv0VaA1LzUkQtDW5QJP
- 71nK3kQX
- Sn7dXxHCpKBDabwq/XS7eQM+nR976pc1Gqa8IQKyL24xJBkjnc7d2kzmCY0HOU2wzHPO3xM9nsi5/6JTlgikOM06yUd2LpUn8GPxyaa5u1bttyTDpFUEHfUYO6zggdZGRihDNxVF87lKj2fmMFkhgWOXG70FZWbqvRnzzCg7d27o1/SCK8PdKl6p7rSKzrpSzQDUb3poQXGUZgZEiFMHhtWJqWsWQRBo7ztDaTb4mO81HFtDde6o7DFwmL8xHK4muFgr0EnIQP/muLxMaLr9G2IkMtdmoBnYvKkxLbwPpMdaBUqhKfaDA5V0LEWLHEU1Z4DpxTuuDBoVV9fGnmhCnqUSZ9vb7lCyG8UpdvmkurHlDrAVO5TjDh4A+2bnB0ZAzq7iGL94LT68wlXxsGs0oSBJs24D4dWBDu2U486sKlIxE3Scvjw5vovyJHPtb/La2oetXb975p67i/jdSOsZ/8nNvqwsxEhH9hyb6r/agprablUg8oN9plEVoGQ3/UEI4rwtdaNng2wCuzZ2xjLE6xIXivMeTRoIyYd6MN1SKln3FrwftxQpOEBjGqetE3cJYaJ5cpKeom7HgW/pnHkTU9bVqHdU+ojTcJ3VNjf+3GfHvVKRhF4LON3SA4ulwqdF1obTRFrEIzRjuHlrll8k3XurXGQ==
+X-Stat-Signature: fcjefwde4azfhgjqks3nqzd3w5688u4y
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797553425-421715
+X-HE-Meta: U2FsdGVkX1+qocAy4hjYxGq/bkxrmQgyEbDhaajFzp0/jT3cHyFmyf/Gj0mm2nBxyeS315nVtxnorZDxToZ1lDTABdRodlY4UfuSYlo9zp2HavoCCfW1iGsuEkQQC2RUAKNMg2BdS9E9rllXqY5WSkD+4dFudsKu/YZcuxqMBGvK4q3mwlzrA2XqP6O6/rl5zoTRDs9ONmRqB8KpL4vnmElR+obJOK7B4ENPbQg8x66W5s7XmYbmOBPLp4BvbOg5tTFxjPgbS24rObaFBTFa84/YkBOJ5agvmuYekTitX6DPxtO64dPTRhEM7SRpaIra0r269hItFvGPKG8vvqJPYIduD7rHfJ1KH3J8JSb+e4eoz99qJX9Z9d24FDmRdGjqCUxb1GoA7WuYZFmfXQn7KseWVo7RNfnGUxMal1JSRFOBX+hI3rEzjW0/GeD39k7DYkFgCPC9A9NXKBXykb6kVYCZDVu0z4W54Odc1Uqy3+aqZEy9SMB75ECV9rAoYZqZVinTfLCaRE1wqFA0XJVJkodd36LpOlCUKTgM4Avnw6PU5TiMhP87H/6pUZGtF3E6EEw65LMvUxWy1BgFtSbyKGm/0zuFKf2UCmYcXxUgWanVA0zQef8JkU+quk+2ASfTk79X5Y74C6ULwOJXA35Xw5Rbeq+jCoRZgJQaYtBJZ4exUzD0UiL373W9QrJI8Vm6dV485h91fvjMe+bEcMpmJaVFAozU/RT/JoOinxzzrwb+/9Auo/byYWqc23K+wYVd8qziKDvLLWEJOzmuiioOyyS1aB0l5wgUqo2Y5C2qNmCN6acxNfUhKJjJDukShBseuXgaTPJcGhw+gvVtZuKS9NEbSvgHhNir1RnnIdmeJHVGgGXzXjxnrVx3SbS4/i0Ker5ErMwc3xGg2wtCXjGBOX8gUcpuw6/x+1rznfgQSJJJbcvprdFQkgcuCwf5mxxNxFWGWZ4xfg5mVn6YG/9
+ +QwUK4uV
+ ESmI+doKkP/+qlaE7jk1DaGtFUYCoEPWgYToswX5l5pN9zAcymSWYXBVL4cdYuS3JnY95o/ud4lG0XqdVTbNbvRwLTEgxoriNzQvtzhRKivYIgP7JJU6+nmHqdDNvY0I+HG/0qwZpk+tV8Bzxtwc9mnwq0qxs7qlIffN74tIjp2wIavK/XyH0uyl4HznXVmgN7bYJRwD1RK9B+zVbnc2kmGcPxci3QaVi5RsgNvevFpU/zIntRIPN19d6L11ylSCv29SxKxxUCL/hWQ0tmS1hERBwE/w0iwZPXBimmWPE4uc6esFBoCukmgjBJRUy31q5YFfET09exNDOjxysAPNa9SMOMPFvd0AdUd40fI4DT9FRYmuOj1bVRZEb/ZNfl4w8dPQxenQbIo6Kdjddpr9rJQar3tpbZI/ubAPd3Y/F/6RO8+ZWz9IET+V2pKeEr1uPqOk0avHBz6BWnATbwbP49IxHuveUJTsZ2waJknwekPOgd9eIwa/8O6EmHu+8CUxvEakyZCSmGbf2a4vD+fizk9S8jp9UkNfzfBlD5zGPHiNNRzY+efCpNninTTrf/3e0MAKS056bAoZTU7zstrAmQJVXERSLEwfPqIxRCk8KiB3iKb9TLWqhaVb3i9QOOCjERlea+P0edwhKEpHBRL0dV+EnN8DxhaaVpriG8lKHzQ6BKsMW60OInE7AIWBcLmzm/oF5oVfoN496qihml655KXwQdA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -140,60 +91,51 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 09:53:47PM +0000, David Matlack wrote:
-> Save the configuration space header in a local buffer around the
-> secondary bus reset in stex_hard_reset(), instead of in
-> pci_dev.saved_config_space.
-> 
-> saved_config_space holds the header that the PCI core saved with
-> pci_save_state() and restores with pci_restore_state().
-> stex_hard_reset() only needs somewhere to keep the header while the bus
-> is reset, but borrowing saved_config_space overwrites the PCI core's
-> saved copy and ties the driver to a field that the PCI core is about to
-> replace.
-> 
-> The device sees the same configuration accesses as before.
-> 
-> Signed-off-by: David Matlack <dmatlack@google.com>
-> ---
->  drivers/scsi/stex.c | 11 +++++------
->  1 file changed, 5 insertions(+), 6 deletions(-)
-> 
-> diff --git a/drivers/scsi/stex.c b/drivers/scsi/stex.c
-> index d4899816f7dc..7f14eeab6d18 100644
-> --- a/drivers/scsi/stex.c
-> +++ b/drivers/scsi/stex.c
-> @@ -1306,14 +1306,14 @@ static int stex_abort(struct scsi_cmnd *cmd)
->  
->  static void stex_hard_reset(struct st_hba *hba)
->  {
-> +	u32 config[PCI_STD_HEADER_SIZEOF / sizeof(u32)];
->  	struct pci_bus *bus;
->  	int i;
->  	u16 pci_cmd;
->  	u8 pci_bctl;
->  
-> -	for (i = 0; i < 16; i++)
-> -		pci_read_config_dword(hba->pdev, i * 4,
-> -			&hba->pdev->saved_config_space[i]);
-> +	for (i = 0; i < ARRAY_SIZE(config); i++)
-> +		pci_read_config_dword(hba->pdev, i * 4, &config[i]);
->  
->  	/* Reset secondary bus. Our controller(MU/ATU) is the only device on
->  	   secondary bus. Consult Intel 80331/3 developer's manual for detail */
-> @@ -1338,9 +1338,8 @@ static void stex_hard_reset(struct st_hba *hba)
->  	}
->  
->  	ssleep(5);
-> -	for (i = 0; i < 16; i++)
-> -		pci_write_config_dword(hba->pdev, i * 4,
-> -			hba->pdev->saved_config_space[i]);
-> +	for (i = 0; i < ARRAY_SIZE(config); i++)
-> +		pci_write_config_dword(hba->pdev, i * 4, config[i]);
->  }
->  
->  static int stex_yos_reset(struct st_hba *hba)
+--===============4164189253753465947==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Reviewed-by: Vipin Sharma <vipinsh@google.com>
+> selftests/bpf: Test userspace-initiated OOM termination
 
+TL;DR: Test nit only: handler_calls and handler_skipped counters in the OOM
+proactive-kill selftest program appear unused by any subtest; assert on them
+or drop them.
+
+> diff --git a/tools/testing/selftests/bpf/progs/test_oom_proactive_kill.c b/tools/testing/selftests/bpf/progs/test_oom_proactive_kill.c
+> new file mode 100644
+> --- /dev/null
+> +++ b/tools/testing/selftests/bpf/progs/test_oom_proactive_kill.c
+
+[ ... ]
+
+> +int last_kill_ret;
+> +int handler_calls;
+> +int handler_skipped;
+> +int handler_misses;
+
+[ ... ]
+
+> +	handler_calls++;
+> +
+> +	if (!oc->bpf_declared) {
+> +		handler_skipped++;
+> +		return 0;
+> +	}
+
+This isn't a bug, but are handler_calls and handler_skipped meant to be
+checked by a subtest, for example to confirm that a terminating subtest saw
+no undeclared OOM?
+
+Nothing in prog_tests/test_oom_proactive_kill.c reads them, and the commit
+message describes the !oc->bpf_declared pass-through, but no subtest
+asserts on it.  If they are not needed, could they be dropped?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/50186363312
+--===============4164189253753465947==--
 
