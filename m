@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CC111606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:58:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9DA8606A329
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 00:00:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUo31yKl
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I/F9MEU5
 Received: by kanga.kvack.org (Postfix)
-	id B3E786B0711; Thu, 17 Dec 2026 18:58:46 -0500 (EST)
+	id 4B2656B0720; Thu, 17 Dec 2026 19:00:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AEF096B0714; Thu, 17 Dec 2026 18:58:46 -0500 (EST)
+	id 4634E6B0721; Thu, 17 Dec 2026 19:00:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9B73C6B0715; Thu, 17 Dec 2026 18:58:46 -0500 (EST)
+	id 3523C6B0722; Thu, 17 Dec 2026 19:00:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 393EF6B0711
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:58:46 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id D05131C36B2
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:58:45 +0000 (UTC)
-X-FDA: 85555142610.18.1E10F32
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 300F11C0009
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:58:44 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dUo31yKl;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 013BE6B0720
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 19:00:43 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 802AC1C3CDB
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:00:43 +0000 (UTC)
+X-FDA: 85555147566.26.DFC3A19
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf15.hostedemail.com (Postfix) with ESMTP id C6C52A001A
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:00:41 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="I/F9MEU5";
+	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797551924;
-	b=XR09mqmzABluoJNkgzTUWssNWAAjeJbEDEHgTZD08OD9XjDuEmzIxBCdn5Ng6xP9FqT9+K
-	8C/JdGy4AGCcOyNLYDJJ6cc3qQiqGhOrmDtHyGNSZc7U1ff3tx3PSazaCJEcYaVgm28uLe
-	F6egdgYaIZkyQiyNVdR95kQi3wx5Kmo=
+	t=1797552042;
+	b=z52JC8442kyYqCUPQTZJHno813GuuG6/1nH+z2XuvNuIDfoTsEsr1ml8AatIR4c/Hwbar9
+	wM5zXyWSgK3iVvc9QGHCuD49o3E9aNzLGIjfgnX6j+Sg8d2LFydgH/KmPTDKxN8ys3P9JX
+	WcKlKohG1Xk9x5FQuf/su8/nDc5Fm2g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797551924;
+	s=arc-20220608; t=1797552041;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1b/Ly1oQHtLmoYZYpCpjqhki/ZLuBEJXiBwjKr+hd0o=;
-	b=ujy+GZE4UWtqmV4jDsNBlwoZoUnsijiDzklkSdIa4ko6SjWpd3xGcygya61c7tDH+C0d1K
-	K8dNbK/sjD5uk4w9Qwd7aWSnrZL5O1tTG0LUFE+IMHQYo7hFLmMMP1GRa2J4gayOgfFzB3
-	Oi3Y19z1BH8t/lfXfwzIUGYmkIHSbIM=
+	bh=lWdhsP+exbGO9P0r6OpNjakJjyMhUKfAzrZkpYZLnjU=;
+	b=xQYiAcPO2uaT977vkOYDCYRfdqKMRtkMfQZRPzpXmGItjOBetJfKqIafveaFe65Kvh5Hik
+	pvde1YZ9EQnqU9dFzP+hq+ZCM34OfOQ+kAzYh2XT6CJEUvqJ8f34hx6jWJpq1Nsc7mxBSx
+	jbVdaE7duFXkp7tb+wRvj5heGjtBYBY=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dUo31yKl;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="I/F9MEU5";
+	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B2E16600F2;
-	Thu, 17 Dec 2026 23:58:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7F9A1F000D9;
-	Thu, 17 Dec 2026 23:58:41 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D831040B77;
+	Fri, 18 Dec 2026 00:00:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 289621F000D9;
+	Fri, 18 Dec 2026 00:00:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797551923;
-	bh=1b/Ly1oQHtLmoYZYpCpjqhki/ZLuBEJXiBwjKr+hd0o=;
+	s=k20260515; t=1797552040;
+	bh=lWdhsP+exbGO9P0r6OpNjakJjyMhUKfAzrZkpYZLnjU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dUo31yKlRs0NCnmtU3iFdYjojX3Q9OQr1uiq8s0Ys2sJNBGF6sIFLomcGGU1QqDjj
-	 s4zHu/D6gfFxlcsjdxduevYbdtIfsSJa2IoNV6HrelocjqcCdYnB1dUfd+ujcB36gz
-	 gNzK6EsGZ1p2R6AgxdwyCWN/ZvbIG+DTOatsrKziKrNZn6fVOs2oQmRN2iqoGrXAXq
-	 WhivItvigvOANVBFn7Ck9Yw0u7LU0mRZgvorHi00+MkcX7XWTbbJXQBIDmWaZwjxvU
-	 0BEEt/KIvsA14bqZ2nFC/5cAcU48dajU08Uy+3L2NnHpALxORrlvKJvn5220i0j+Qj
-	 CBv5HX8OBCWYg==
-Message-ID: <sashiko-outbox-276440@kernel.org>
+	b=I/F9MEU59JOAB74aq6gGBj4Xu2HlssAanuqt2oDTRUJHW0zChLULFmx8vDfnnqF6W
+	 EP4sJvmsb7NAO9FzrshYdflKdP1WBu6f4zXBWeqBRr03YXA7BapXXz1f3xi1+w0eI+
+	 o62i5O+GbuuuAlTUR+EANu6VhgriL9wCYftgbFiB/pwBACLgeo9kPcChtXRAqly+8g
+	 kAvkYrubxTCzbrMQXtSe5oN0Wjvm9V7QTQGW3GZl9ubgAVdmRBIkXDyRkVf8Z2sxt8
+	 Ewf3TWJ04+7bH4mYJnCSt4Aw8cPwITWsxEYCFLeiqVIm2kAuqn7VVsx4z9jBvCIPTm
+	 IxwV0lktqGb0A==
+Message-ID: <sashiko-outbox-276445@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v6 32/36] bpf, preload, oomd: add
- bpf_preload_oomd_psi boot loader
+Subject: Re: [PATCH bpf-next v6 33/36] bpf, preload, oomd: support runtime
+ disable via enabled parameter
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
@@ -83,26 +83,26 @@ Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "
  Down" <chris@chrisdown.name>, "Peter Zijlstra" <peterz@infradead.org>, "Steven
  Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, "Mathieu
  Desnoyers" <mathieu.desnoyers@efficios.com>, "Ingo Molnar" <mingo@redhat.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
-In-Reply-To: <d9e14dcc0702a7a7765f25a0a21e5537665a7349.1797549893.git.bgardon@google.com>
+In-Reply-To: <ee9bd9c7dce7aee91e314e7f44480b6f3088fe13.1797549893.git.bgardon@google.com>
 References: <cover.1797549893.git.bgardon@google.com>
- <d9e14dcc0702a7a7765f25a0a21e5537665a7349.1797549893.git.bgardon@google.com>
+ <ee9bd9c7dce7aee91e314e7f44480b6f3088fe13.1797549893.git.bgardon@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 23:58:41 +0000
-X-Stat-Signature: bm61za1k4j3pbs6s3hoqr7z1udkrhhys
+Date: Fri, 18 Dec 2026 00:00:38 +0000
+X-Rspam-User:
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: C6C52A001A
+X-Stat-Signature: rwasmq9awiwmp8mm68poy4irz4nxor7w
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 300F11C0009
-X-HE-Tag: 1797551923-995717
-X-HE-Meta: U2FsdGVkX19iQD7/IfZBp0brj3JGsoIroHZVrckOMIPMKmZr4qC0yQsoouRba/YpBh5znqRsh9tO+GWaisKq53uwsAGzI+F+MpVk+g2Qy64oknk9u6UFC7ihAYR9MIWyXnjkj3zHNvrc2hXZlVNiwsf1Eg78qFej8zvRBZLNFy8NkeiiADXo7VauyS8t20E/pV7odSjBfEHxTXbgCM+qzJ8xGzUSyra3eS2KzC/B9yOeTJHzYz4gmlyh7O7og8tPlxggDsNCATC94O30Fx0TZ4XvE9suaUd5zOtjGv9Qo1MKmsgSByggeY8tFQO3ab9p7udR8ldfrDeBxtmA3Yl4mIogFV3ngv3IMCWQXOMlt3m5mvCxFAva9/zxD6YyweU37EQ3d7mp6mTMNrEwA16n8OwfVsTz8kXagEaYyW+WA7IxiQM1znQ2yRvRJMgQoI+dxvG5ZTnH4htGyff2arkJHmot6liyMTPHtDIq66eUk4EkybdO4HnK4Q/AWBeMmv63n5OBX58K3/+bEies7lKBvCX/fY4UTU/A5L1fS2XyEVEond7d8JN3qBn0xHaiZt4Mb8iYt5Tn/5BGYrDKRo3OqIbLKertGUoH8YugomMKDtpSk8S6k2jrpOMMvp+29fKMzv0dcZcJTKBZTvySg2uuR/6QzxSzVkuDeZnLLQf9tjjXsoavrFpJ485356uCmioUtjm8Vo9CZkCzkdptftnhWIa7ePdQ49K0RBDgNEpiHYxX43gSWBpYfoSC7aPCQLbsUCAbA+N8nqeRFo0M1b0QtRapskuv3+t9AuIceNBKziK4ZC6HXGDohysHUpde9EDQ8Hq+/X8P4ThfrqwxrmAX6tic7UHLZj+ZuukEbQeMYlWQgCS5BYTWbAQFDBrN9St/BoYk2wU5JFvM/2Eor69hChmNt1vGEof4gFk34bTqZasp1J8BOQiEHQa3nw3wdR1QhcYdvWekMYL+EqeuW/s
- hJIH0V5Q
- bJhxdPunZxbT4cqUgGQurP8RnmXWnDBDNiiLmarKmevadH8Vw78VVrSAuPHsjXiazjIXn47rlgRH94g32X7qiOZBbrb3BsVIRLjrXWnViTSZ1QEV1ulhnA8/AfTZQQSpYfNrbth0eFzXt9CoJtkotriWLKJpCnxv6ysUWbsD4vOTnyMqz+bdYCsvarSw5mD3bJIckg1FdTjqCayG8GoV8W9RRlouWqTVyJj9HuQQI9K2rLG15+qQkZ/sfrNqWm0szhMqwZAOXbgUE8sn1/NA3xpcvk3ipNSwHAnqo3SN1gTt6aJs/t/57j4MyUPbBq9mzpVFn7daM/WKgg6YDmFkW5Al9zwm9oj9ZoIubYxN0vqNSKfqzHrjIQOzDk7siLFnPKOAk1Cpdud8qCuPWhe30Il1uIfYD+2ErNFntBKPXTt6wRlGEtGG7vSmsvPGj6ViwprnnIdKZSrCbn7CeYl8Hm7NUm5HBvlwiauLlaP6/Ge6hp0cjO6KpRPXYdqeJleG18THPuyJUPjrngDFnGPs9E2XDFWaIAnzod6P5is73TcZ00pB8zOhyxqtJzwKMc2UCKimgo31mRdSOGrk7OkKTYP2HSEm8H5JQ1p3JnpDstxHWAYfhqArd7VxIGZWHi1nqeQlRZbpoKn9JBDjDILS2g0HwpSJY+1HqjbQHICid4dA/sYOVnw5MuCGG1bNooq5oky55SJQ6xNLGlpj4/UnozgGdp6Q7Ty8O4FfDlvgwKQ1Ye9NQPgYSp9Mb08ndAdCXKp3DyxMP/Df3XtdBJoOdwTdIVm29eKobUP0UCS8IvA/I9QMHEpy7LMH8mOgOvMUlqNoSiYjLfzCXE3dOhlihCihth7S+OP6TLkdyTsFD2cmNnwZyOLiNYsHdFCKd0Q+qxlhK6UMwUdhrLFM=
+X-HE-Tag: 1797552041-73278
+X-HE-Meta: U2FsdGVkX19YlwpmqKSUExyeH5Cvgh3STafsmi2EnszCUqmUL0zkjHHlbYasc7zSac8gpPK83BQaz2lBBigetNqscynjMKuWOCxfwMLyWG9o+E4uDtjAkEkS9d9s8ylN5IFrPPNnW9Zkeriw/32TnaWk+0o6cppi9SSCJKJaD5UBRC6Wyc+gtkCpDpB/fhE3Gpz0Kdlq1TICrw7dH/zU7uYkENgX8FHfipecqNu3d0P+bv52jZsVOBrGeKydWVgd0RpokZNcE8/B17ZyMMlwLP3+/Nsdi58Qj5MRN4UZ1aIY6zKwZI0RoYoAxIooHFRZwZaAgbEUYCONz632ng5HFPhJCyxii3wFSyQRWPcWw0Y7q1usgXLfqE/OtfVRGc4HGndWu+ixODQc05PSoOlJJyR4tZvL9gSpoDSqV5oWn1tFnoxUuJ/C3URaQFKGunyd+WcqVG6+RcOXCwjCtKtREiTdChn6gEBZje5GNPdvRWkQ3ThjlujGE7ChP9Dk+uLGexrrGBSLjYsO/UJ7ORt3QSU86ivDsK6djRRV4Dw2k2yt+BzEueMiz4eSIKGQOCDOlaLyghpwgu/JXzgY8qUnvhedWpk7MwoNBOVlTNEX9QZw8oOUAHrs86/mmjdSVCEQ+eEg4lP+VjzQ0OPbBZ0Cu2RWe+FAktsql/QSsKbxXKruhgrbeLI7JFWmRqEoV7U2CMzO1weCRumMxhasYRXNB0AvyYqB8VQFHW9si4DkTTjMVEbRxgoZMcI3ZobJY4xVdslNhcsO2thV6fgN+Z64kV06MQueSOLttv8bs4eHiIyHT/XaLg9B72xtrgRSwdRSJEgffxFmYh306giqpKrZb0+qPFFNTidKSz22NGCXvFPpwF5fdzA/a22bKILTrxH61GUmGAE3ZcJotnpH9LiGaePBYYHcYUBBjZhFNplFdUtl4PpetfFKG02UdRltORehYks1V7SRgLH2/QHksJN
+ pATeHygm
+ VCNc3tn79Egxg8DUEa5EhSNSMr98ipaniW8gOg5PP71OL/sQ0ndTChJvL2zR3TUc81M+7wLspK73HVAnDCUSJqZTgT43Ir5hGBRtJLOViPKFZz7sqXWYQZ3j7xMpPm57omfQg8QmKO+nuuLE1bn+k7Wb1k+xbmK1R0EU5ML0JxnyFyTpuntxO3mz6xPJ6EWMHiRjvdfPduB82HMlGSexg+cPhrofFmfcpegMgGoICkUhtt0nDLZzNlq0NupT4dUDZPof5UzilBcj848B0XY/AbqOs2WN2Z4pLycJ5EaXsmAx1CIyP9kiiLdU+J71EVgPJ9eVAp3lYwm7rTvUeckbJC9ZPN/7LO6VrQBatIbwo+XTLmF/py8CqC2UmS8Cwdnk5+hCc2yffVWbMHYUxoaOBwLLLdsn0VJi8yd9tAhAS620OW7CGxAvXDRi51RqVkl05zbnSRoqa/KAwJmpZltux3Nd7fmLCfUYx0yNXm+rcGhjr+z2kwVZIQldFxoYEIp1GIkh9LhwkK0Z3CawojdDL+uJXiE5ydv+54cJ/GTn8T8cyzX7Mdf1SLVSlgB3dXqpXgI4oBBhi7YSO2wc8FDNKMV3onL9SKZQBJ/NAmKhRskzNO8JAZ10lVeDsrA7cIzDK6IugE61ZOQcO1VjcnQLNCoiIVHQaNE7OxQoQhXJPfZxrith7ZNoi4AOZapPxRzoNPuxuR3vKbOrccR8sgwqYqdqbLwJr1RCYVbyX6AlFL+wHvn14urjBBRDdBwUnkeZMWNFeeGjzGQEt3Nrd6BIkgPpWBEU4g8VKOTj5RNr1m3kDo3FlbWyDkNhi8ebAZ19sXIHYVdknDKnE9yHqsmKbXHqQqafEaTYHLAmD
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,58 +111,107 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] bpf: missing psi_disabled check in
-  bpf_preload_oomd_psi_init()
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] bpf: init error paths leave state.enabled true after teardown
+  in oomd preload
+- [Medium] bpf: psi_teardown() skips raw_tp detach and defers link_idr
+  release
+- [Low] bpf: missing kernel-parameters.txt update for writable oomd
+  enabled params
 --
 
-commit 0c5b5a344c476a9f5148ccc3c9238fef3b56a0a7
+commit e45f253204fe312947116fa3c591a1326a7659b9
 Author: Ben Gardon <bgardon@google.com>
 
-bpf, preload, oomd: add bpf_preload_oomd_psi boot loader
+bpf, preload, oomd: support runtime disable via enabled parameter
 
-This commit adds CONFIG_BPF_PRELOAD_OOMD_PSI to load and attach the
-precompiled BPF OOMd proactive PSI trigger to tp_btf/psi_avgs_work_tp
-during late_initcall_sync() and register its four configuration and stats
-maps for bpffs pinning.
+This commit makes the enabled module parameter writable on the three
+built-in BPF OOMd loaders so an administrator can disable and tear down
+each policy at runtime.
 
 > diff --git a/kernel/bpf/preload/bpf_preload_oomd_psi.c b/kernel/bpf/prelo=
 ad/bpf_preload_oomd_psi.c
-> new file mode 100644
-> index 0000000000000..f7878877c7a88
-> --- /dev/null
+> index f7878877c7a88..0d8c26386115c 100644
+> --- a/kernel/bpf/preload/bpf_preload_oomd_psi.c
 > +++ b/kernel/bpf/preload/bpf_preload_oomd_psi.c
-> @@ -0,0 +1,137 @@
 
 [ ... ]
 
-> +static int __init bpf_preload_oomd_psi_init(void)
-> +{
-> +	struct oomd_psi_bpf *skel;
-> +	struct bpf_link *tp_link =3D NULL;
-> +	int tp_fd =3D -1;
-> +	int err;
-> +
-> +	if (!enabled || mem_cgroup_disabled()) {
-> +		enabled =3D false;
-> +		return 0;
+> @@ -41,24 +39,35 @@ static struct bpf_preload_map_ops psi_preload_ops =3D=
+ {
+>  	.num_maps =3D 4,
+>  };
+> =20
+> -static void free_maps(void)
+> +static void psi_teardown(void)
+>  {
+> +	if (maps_registered) {
+> +		bpf_preload_maps_unregister(&psi_preload_ops);
+> +		maps_registered =3D false;
 > +	}
+> +	oomd_preload_detach_and_put_link(&tp_link);
+> +	oomd_preload_put_map_uref(&wq_map);
 
 [Severity: Medium]
-Should this also check static_branch_unlikely(&psi_disabled)?
+Does psi_teardown() actually detach tp_link when userspace holds a
+reference to it?
 
-When the kernel is built with CONFIG_PSI_DEFAULT_DISABLED=3Dy or booted with
-psi=3D0, psi_init() permanently enables psi_disabled and leaves psi_system
-uninitialized, so trace_psi_avgs_work_tp() can never fire.
+tp_link uses bpf_raw_tp_link_lops, which has no .detach callback and
+only unregisters the probe in .release when refcnt hits zero.  If
+userspace holds an fd via BPF_LINK_GET_FD_BY_ID, bpf_link_put() never
+reaches zero and oomd_psi_avgs stays attached after enabled flips to N.
 
-Without that check, bpf_preload_oomd_psi_init() still loads and JITs the
-program, attaches to the inert tracepoint, permanently retains all six BPF
-maps (including the preallocated 4096-entry cooldown_state LRU hash map),
-pins the four oomd_psi_* maps in bpffs, and leaves
-/sys/module/bpf_preload_oomd_psi/parameters/enabled reporting Y.
+Even without an external reference, bpf_link_put() defers
+bpf_link_free() to system_wq, so the tracepoint can still run after
+wq_map's uref is dropped and the link_idr entry for both tp_link and
+policy_link is not guaranteed to be freed when the sysfs write returns.
+
+[ ... ]
+
+> +DEFINE_OOMD_PRELOAD_STATE(psi_state, psi_teardown);
+> +module_param_cb(enabled, &oomd_preload_enabled_ops, &psi_state, 0644);
+> +MODULE_PARM_DESC(enabled, "Attach built-in BPF OOMd proactive PSI trigge=
+r at boot (default: 1; write 0 to disable and detach)");
+
+[Severity: Low]
+Should Documentation/admin-guide/kernel-parameters.txt be updated for
+bpf_preload_oomd_psi.enabled, bpf_preload_oomd_reactive.enabled, and
+bpf_preload_oomd_threshold.enabled?
+
+All three CONFIG_BPF_PRELOAD_OOMD_* options are built-in bools, and
+their kernel-parameters.txt entries still describe only boot-time
+control without the new runtime sysfs disable behavior and one-way
+restriction.
+
+[ ... ]
+
+> @@ -128,10 +138,11 @@ static int __init bpf_preload_oomd_psi_init(void)
+>  out:
+>  	oomd_psi_bpf__destroy(skel);
+>  	if (err) {
+> -		oomd_preload_detach_and_put_link(&tp_link);
+> -		free_maps();
+> +		psi_teardown();
+>  		pr_warn("failed to attach PSI OOM trigger: %d\n", err);
+>  	}
+> +	psi_state.initialized =3D true;
+> +	mutex_unlock(&psi_state.lock);
+>  	return err;
+>  }
+>  late_initcall_sync(bpf_preload_oomd_psi_init);
+
+[Severity: Medium]
+Should psi_state.enabled be cleared to false on this error path (and
+similarly in bpf_preload_oomd_reactive_init() and
+bpf_preload_oomd_threshold_init())?
+
+Because these are built-in late_initcall_sync() functions, a non-zero
+return does not remove the sysfs enabled parameter.  Leaving
+state.enabled true after teardown makes reads falsely report Y, writes
+of 1 return 0 instead of -EOPNOTSUPP, and writes of 0 run teardown again.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797549893.gi=
-t.bgardon@google.com?part=3D32
+t.bgardon@google.com?part=3D33
 
