@@ -1,88 +1,88 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5D202606A32D
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 00:05:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CB78A606A323
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 00:05:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K5nSWN80
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mzz+XZ11
 Received: by kanga.kvack.org (Postfix)
-	id 24BF66B0726; Thu, 17 Dec 2026 19:05:20 -0500 (EST)
+	id 7F0C66B0727; Thu, 17 Dec 2026 19:05:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 222F16B0727; Thu, 17 Dec 2026 19:05:20 -0500 (EST)
+	id 7A1C46B0729; Thu, 17 Dec 2026 19:05:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 160486B0728; Thu, 17 Dec 2026 19:05:20 -0500 (EST)
+	id 6DEBA6B072A; Thu, 17 Dec 2026 19:05:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id DFB896B0726
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 19:05:19 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 76EFC14052B
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:05:19 +0000 (UTC)
-X-FDA: 85555159158.12.10EAB36
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 356456B0727
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 19:05:26 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id D7498C0515
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:05:25 +0000 (UTC)
+X-FDA: 85555159410.05.96E2DA9
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf19.hostedemail.com (Postfix) with ESMTP id D4A531A001C
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:05:17 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=K5nSWN80;
-	spf=pass (imf19.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
+	by imf28.hostedemail.com (Postfix) with ESMTP id 3B26AC0019
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:05:24 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mzz+XZ11;
+	spf=pass (imf28.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797552318;
-	b=Ke/b1af/H36xyqLkEmawsjEPtAKLU/oLKT6Rd7NAkt3fl1t9ioneYwgFiaIiu7qP0T9bO7
-	dwfPwFrl1my1MoT5je6y5SEUaB+OdBaZdpBuO3hAz29xEzMjR5MSftvHPSiL74InYmcY3d
-	9MjxUgv5jH/qbnSjuLEv9rjQuRhyeN8=
+	t=1797552324;
+	b=1dqW3yhFOr2uLj1aDT12JOjvNz4t8Jj9nipm02Dt6O19j/u9vcpZ9YrJQuV/ftE+kAR6f4
+	LVjC6QWZ7irQ9za/+4kAW56rDJG5SIPAoJkHSChWyVe4uttcsY4fmEimmM0DrAWrjp0rUX
+	Y4xu26gCDweTzTvr7i2YLrhSWo251pU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797552318;
+	s=arc-20220608; t=1797552324;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=sd+Dqc9IBuuXiQ8KUvvl2J7aMumcPXrjPapW21S5wgU=;
-	b=OXVbBtiDOok1r/InW0jM/7HmAgWnh70/7Eeh3fB60BgGn/wg0I+biguXAaQGGu0UIdfZc8
-	T6NtcVlLe7a0XgBkTnPVUKfrNoRQIE6JiT3Vi79lNJW+YjvGvX81v7jH435NZUjBG6ZEix
-	tIRRJ3a5SRDLzA5CxAaTBwyWj48URTI=
+	bh=trkDGsdN7inXcvHIjuE6l4bBL+tnPljFlkYQEvSN+nM=;
+	b=YWBqyoEiD3mG6FKcwVmN16oxoYlZcSiUPkmm2M6B+tYUsDxOezs32Rw/QxThdlVVHWTdgs
+	UkJLXHQQFQVHIzwQd4jUwQ8ndtDKT9eLT9I9o/7M/oovkTlfqfHR5oBXS/Kq+0x+yQfD0f
+	O/ZfCZGod9QfDMGz0U8ZoigbxWLKWeY=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=K5nSWN80;
-	spf=pass (imf19.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mzz+XZ11;
+	spf=pass (imf28.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1101140203;
-	Fri, 18 Dec 2026 00:05:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C594C1F000D9;
-	Fri, 18 Dec 2026 00:05:12 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 895AC45A44;
+	Fri, 18 Dec 2026 00:05:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E28A61F000D9;
+	Fri, 18 Dec 2026 00:05:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797552316;
-	bh=sd+Dqc9IBuuXiQ8KUvvl2J7aMumcPXrjPapW21S5wgU=;
+	s=k20260515; t=1797552323;
+	bh=trkDGsdN7inXcvHIjuE6l4bBL+tnPljFlkYQEvSN+nM=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=K5nSWN80CYW8h9JUG4QpfxAOiZiUn7vi9V+M7Sl1IPqwMIfiZKTXV/qe454anJ8li
-	 /SThjR+B89kUghCWFVoW9aZEiA8EJUEhh3E7dLuabFosMjEzY7/3Ie+45zngezTMyy
-	 px8o9DeEYTR4jAVHpGXf4MLDa76YeEUloSNjVDWpk6HrRHWgJC6WcO4a1RfhEHQp9K
-	 bwWDd5kQ2wQ71Ttn53jp98DnYa80izTqhn5n/4tSR5eN3c0R8Eu4c78CjzBQHR4UFR
-	 TuGOoZ8ncvoNDNgwwr/adkyO1OjaA8xUK/UJOYldUGoOntW3Oma3++6hAvp2D8yU6O
-	 KiW1MM/E7gQUA==
-Content-Type: multipart/mixed; boundary="===============5205276494669047253=="
+	b=Mzz+XZ11sw6kscg4MEouJkIXa46m1Ee/TMnC9/hRfALGfnEmsU/ePk/8BW67KAjtg
+	 aYZiNx38GKbSQQrO1tv9Ou8c/nCezCy31hFkI7Hk/2XsI9z0sxwVX5BhCvxILOf01+
+	 hLJ4Zg27Vpjvhgfm7Ciaw5rPPy+RdUkuptPYTZ1cM3mnx1FlkIHaz/5M0bxRVWMSSL
+	 CatmkcUyO2f/+BSIFJZ2FV1U4vcodK6M5gO4pbOu4eaFnbEqnnP2Xe69oDMqZS9+M1
+	 ZzOxZ0d+XK3odx8SamWcgR1Pz8x0HLWjO7QrFM8PU4ZtgB/J+eqSzvs8COKe6NF65k
+	 +McBUCiJA5gzA==
+Content-Type: multipart/mixed; boundary="===============4651477930893269299=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <26117fc235ace8c0878cb871bfe6b6c00b03932f1ddfbb9eff7cb9c2d66fbfaa@mail.kernel.org>
-In-Reply-To: <c6b0cbc390175bbdf64fcb6a56d30824780adf73.1797549893.git.bgardon@google.com>
-References: <c6b0cbc390175bbdf64fcb6a56d30824780adf73.1797549893.git.bgardon@google.com>
-Subject: Re: [PATCH bpf-next v6 36/36] Documentation/bpf: Document BPF OOM handling, kfuncs, and built-in policies
+Message-Id: <4d5c0a9c1f5041df36f1cc553182789ade465f69d273031b724bec5d82fa02bb@mail.kernel.org>
+In-Reply-To: <1cf3734e49c7f41e7367467eb93b15cd5ee58775.1797549893.git.bgardon@google.com>
+References: <1cf3734e49c7f41e7367467eb93b15cd5ee58775.1797549893.git.bgardon@google.com>
+Subject: Re: [PATCH bpf-next v6 04/36] bpf: allow CSS_TASK_ITER_WITH_DEAD in bpf_iter_css_task_new()
 From: bot+bpf-ci@kernel.org
 To: bgardon@google.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,akpm@linux-foundation.org,hannes@cmpxchg.org,mhocko@kernel.org,shakeel.butt@linux.dev,roman.gushchin@linux.dev,tj@kernel.org,lianux.mm@gmail.com
 Cc: jp.kobryn@linux.dev,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,muchun.song@linux.dev,rientjes@google.com,surenb@google.com,joshdon@google.com,sweettea-kernel@dorminy.me,zhouchuyi@bytedance.com,laoar.shao@gmail.com,chris@chrisdown.name,peterz@infradead.org,rostedt@goodmis.org,mhiramat@kernel.org,mathieu.desnoyers@efficios.com,mingo@redhat.com,benbwgardon@gmail.com,bpf@vger.kernel.org,linux-mm@kvack.org,cgroups@vger.kernel.org,linux-kernel@vger.kernel.org,bgardon@google.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Fri, 18 Dec 2026 00:05:12 +0000 (UTC)
-X-Stat-Signature: ikzh6nh3s1zjdsn97awtdsmi89w9u77a
+Date: Fri, 18 Dec 2026 00:05:18 +0000 (UTC)
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 3B26AC0019
 X-Rspam-User:
+X-Stat-Signature: b7h8bzdkpibro6owkegsraupeyb1h6wi
 X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: D4A531A001C
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797552317-343715
-X-HE-Meta: U2FsdGVkX19LvBvlBnuTCxZr0U9evDuFkIodkHXbWC0LGQMixQlzrNA5InpkCN1sw7BWxR9rx+wMWFV7LN3jJgXRQhlwERx5yg2lBt+m1wjzOKY+ohDTUb9WrNBu/IEa8urAeZIfVOBNQNTUbtQXu4QDrgdNL22uiTrd6S04BhXU3liZrFb+5UdWe4eteoupdbEBdx6TOrOAFOsaZOxpVRjJskn7Ih2QR+8CSyq8KTOBiGqxBeSBMjLC3F3bVqVJyhQF+ubiRx7awwEYrPKbdNvd4Dh0og0WmHgoGnBdEXKntUKnDmK0pQExBcTvJM9bM/C6QSe7iG3kbxEbqLRg1+825movdKs0FdaIgKTVTZ50a791/bQU46eqtVke8nYYSCMoQcTJt/d3u14fUrOZ+KO6QSrQ7DRZrKHb0SbHPfr40FDWnyK0IfNejOnaogAjaCbecOS1qNj0VDSyeXEaXW8wKTFVr8iVjvXXSKBywndP9gNdLk/4Hl80e6m17B0aNqyQ9r9n9ppZBC9SfXC+GOBPrcjE7Wl/3zEQyUoG6WFnjpF1jsmCAQZN2W7MJKMh46iLvd3eaBhe6EeH+rLRPUenbrtuXNB8YqxmfzcM4ow26j4MHfQ9g/0V3hhcVeCpXQT/+h6I5bA/ugX1NzKJqfkIltW5RFju/kWCe6BYZDTtjs6vKN/tDtauo44+mIhIPERMbFPMBXWpaFVhVLW57//IgQFXomfIwk6HCMYleDfxINWQZv17wEymdblxHzTZ1pexWMB65tOyTF77JsyH5pEU6mnOSyEB4lOYExwDwDiqnrn8134FYPC8FPtcl1IA3QYH5qfqNE2Y5lCJSpLsP5oVxJjyvZWH1Lbrg6IQR1ZeuJcjEbgeyHjLPYiKpUuE7FjG5CTZDEFZoSm6MN7Uz+kylCFu6vQcJgSH6eyY/GKCKIeL5Xr+n4UEjT7OoIqjCrL/M+DGwshX7mI5wNV
- AcduqRU3
- 9cUvRmnfwQ4DgjzRWme2hPEtqzZ1TMW2OfvJvylH1b07dnbnxPhnoMhoCDJM9lFz9HWLTzQ5UdtHymgfc6BMJtn9ZeWEG7RQHtXaJcY4CyBURXf/l8TicTbM1GaGmNQBY+lboh/UrSUNkSwwDOIKj2ZxDft9MjHHzxyVgJq3l0BZeN9wiRo8IuxjWCJisj3Bi9g6VNIWQCTW/BUy9W4t9uhtGZi0UNm5faP/NRNXrIvG38vKyu9KUMPOzTqXOUj+/NO0GV2Totb9GCgCDKH2Hqtr10+xNj1n5iPWfi1uuYHjgITP0ZKkg1j+77cINyB7FmWQ5ms/0bKLTDNNRTjz+aKUQI+Zoj5lZ/CuQ2Cm+rWcxkLghj64IygUaVGIWrysz3NzYbFBCcWJ184bXU4h4jdaFFTZH1cfV29zuYEqolqO0NNzRZ3tiMw8kTwfuT1nhQrm7J6yRaPPujZ7rkyKX9cetx31tQTULoQk6L0eBNDv4HUTKSy1uqEJPrHTok2lph2DiZjOeShzLWbn3QHeBRmbdQKLC4pfhsh409No9psJQjJllKW7bd/LcO5T4GR56R23LYHBq4rYsdvtna0kuKsoJnoLihG4GZ9c10irQYSM8+TkK1hXphnyJ0f1q2GXSwbpxuMmFxvnGFMuetiIjBndfP+TR+uP1CP26MhCRadS0v8ot2glMn1k5kXLyd9L17WQCdr825TA/BCXiUEq1JB1Zpw==
+X-HE-Tag: 1797552324-4151
+X-HE-Meta: U2FsdGVkX197qZkmFsWFkb+/vvMliOj8cTWAxHXhm1Hh6fKe91D3ZH5MM/nZUXKLLGrYuFMvkG++j16c5isTGdhGKrWJtJWb/hipPn1Brp85d4QYDK3OKbhu3aTfLUmC9rMEtgESQ6uzEtonBsbb3aizG816ogbWTwzx7Qg7a1/RYgkDnRJUPwMU+4c1f5it4sL/YAyt2s2701m6VoI1Fwreg5HOtqSkJSROPogUudu5oA0BG2IGGT4nj0PkrkMgStJPNKGvs5rEN/7THKh3+JMJE0QfurfuGeHIeSLrFjnxalSaVBocwzcwVEtncYL/Su8yTOjo3VutK8vS/xD8zfVsgDwrzZGL/0jYTRyaBK12GVD2FM9McJjS0FS+zNxeyfceiCWTfLK3s8JT68IC9ROjaRkjmr93VufnuE0qq+pX3ig2QWQejOFYFS1kUrVFHR2XgiYdAmo5ts0wZk1wxx8YtJ4msRhP9tQH4mAvFiuiUFN+jehdzezdueXqx4chZakxb4zC5Lfm+Jwjn1sX1V7Pi9y1PeKo/nFLlW2pWk38ec0Iy1/jlA1a5r2DVTwrzBkaHR3vR3eVydhEmn2SmrX3DNofDni4fbAyhnBVeT5FtXI7kfcPSTMmcwbHiiYyW8YQ4pqulhdG7fNMpEibbc9RfyXf32TR6NfIWnM9iBXV86I6G/0A5mEmTdZox8IccRkET6NkQMJamVYJk1sOlw3U08kMIlygs84j8w6I8iTraQFAOPSPXBZupfWdMm8tN62mbNdO+rRxFa2IERQyXy3lNwD3YrzvM6eZoLQEOlcRF/9xiBBWb1hxNMe57kgrVKX6rA8H2OVREntx4fJ3qHfpkOk9MfgbfspzohrnqnCNS9uN5vlaDHZmt1fso38DvlGXbm64qalZKuB6wz7vdUWuSygSRhv26HA/EoFY9LMxQbRy5v+pViJ6N7oUUJDlSpmfJ9U2VpfgfEUf43S
+ x6NU1Htu
+ dOw8Ee9z8U02Y7aP+WOYi7DJLn9ifZjh11JX7f09f8v98mQgRNAst6IGOV/uO1Ljm7owWVFGhG7JINLZYExNoOoT4B//d8V5rsLdCpERwb1pw7UztuWblDVXv2NRNPkPqpCN7lehK3MwWmMP2OoVs+o05VqGmL/6avw/3NW/KoJmor2SsANMPj1e8gv4J5JyJPxF5FdRcVeYZDTRQH0YSosVkGw7AWC2zIJ18UjLFrdZOKL7+lZy4ppl4op+R7jryTAn0p48ReZCwLp0SM9UMmb62Up1B8YTpTaFeXDPglQX4dxizHvL0CTA5aBGtuuq2mpl0+dNphNwTyahhNgfbogjV/BqENPyb0adef5ag1iKhfbf1RaVTbYr++MG63HWuRxfVpsfXit8IuMmpgt0z/f0ejTqxfHJ4WnCBK3swGvASLVMtv8paiqsGubj0Zfx79tWd4TIdlPKjdetn9W12Alr9POIyOmHlEA8pLZ7Mp1coiuqAUZZsZtmfvLObxsVNnB51TSZV//LFqcWiWYMct6VFnAAQf8sMMk7jYySRgDGheda+ibT5Kt8a53H8we6iecUzjC78E0B7Utlzst5BLrqQ5GFyQklp7PPUC10QehVZt9dlCQnKrkWe+felDAcAQhsEAtEt+r8o+ZYjIrZB6lP1qfda36kFgiB5c5PLgvdlti7rQ0/SFZHOG3G1VuYuZDWXzQ29P+E9NML8O3/0MOHi41mwGo6tDiLstU85exmrx/rMagfHsN0Iqdj6zGDnwizpDLNRd6MErd8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -91,50 +91,49 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============5205276494669047253==
+--===============4651477930893269299==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> Documentation/bpf: Document BPF OOM handling, kfuncs, and built-in policies
+> bpf: allow CSS_TASK_ITER_WITH_DEAD in bpf_iter_css_task_new()
 
-TL;DR: Docs-only nit: the bpf_out_of_memory() entry in bpf_oom.rst omits the
-CAP_SYS_ADMIN requirement, several -EINVAL cases and the return value
-semantics.
+TL;DR: Nit only: the new comment on rejecting CSS_TASK_ITER_THREADED without
+PROCS in bpf_iter_css_task_new() doesn't say why, since cgroup core allows it.
+Explain it or drop the comments.
 
-> diff --git a/Documentation/bpf/bpf_oom.rst b/Documentation/bpf/bpf_oom.rst
-> --- /dev/null
-> +++ b/Documentation/bpf/bpf_oom.rst
+> diff --git a/kernel/bpf/task_iter.c b/kernel/bpf/task_iter.c
+> --- a/kernel/bpf/task_iter.c
+> +++ b/kernel/bpf/task_iter.c
 
 [ ... ]
 
-> +Kfuncs for Proactive OOM
-> +------------------------
+> @@ -1083,14 +1083,14 @@ __bpf_kfunc int bpf_iter_css_task_new(struct bpf_iter_css_task *it,
+>  	kit->css_it = NULL;
+> -	switch (flags) {
+> -	case CSS_TASK_ITER_PROCS | CSS_TASK_ITER_THREADED:
+> -	case CSS_TASK_ITER_PROCS:
+> -	case 0:
+> -		break;
+> -	default:
+> +	/* Check only valid flags were passed */
+> +	if (flags & ~(CSS_TASK_ITER_PROCS | CSS_TASK_ITER_THREADED |
+> +		      CSS_TASK_ITER_WITH_DEAD))
+> +		return -EINVAL;
 > +
-> +``int bpf_out_of_memory(struct mem_cgroup *memcg__nullable, int order, u64 flags)``
-> +  Callable from ``BPF_PROG_TYPE_SYSCALL`` programs (and their sleepable
-> +  ``bpf_wq`` callbacks) and ``tp_btf/psi_avgs_work_tp`` (via sleepable
-> +  ``bpf_wq`` / ``bpf_task_work``). Acquires ``oom_lock`` (waiting
-> +  interruptibly for fatal signals if ``BPF_OOM_FLAGS_WAIT_ON_OOM_LOCK``
-> +  is set, else returning ``-EBUSY`` on contention), accounts
-> +  ``MEMCG_OOM`` for non-NULL ``memcg``, and runs ``out_of_memory()``,
-> +  invoking any attached ``bpf_oom_ops`` policies and falling back to
-> +  ``select_bad_process()`` if unhandled. Root ``memcg`` is normalized to
-> +  ``NULL``; dying memcgs return ``-EINVAL``. BPF-declared OOMs do not
+> +	/* CSS_TASK_ITER_THREADED should not be set without CSS_TASK_ITER_PROCS */
+> +	if ((flags & CSS_TASK_ITER_THREADED) && !(flags & CSS_TASK_ITER_PROCS))
+>  		return -EINVAL;
+> -	}
 
-This isn't a bug, but is this entry complete relative to mm/oom_kill.c?
+this isn't a bug, but could the second comment say why BPF rejects
+CSS_TASK_ITER_THREADED without CSS_TASK_ITER_PROCS?  cgroup core does not
+impose that rule, for example __cgroup_kill() calls:
 
-bpf_declare_oom_syscall_filter() and bpf_declare_oom_tracing_filter()
-return -EPERM unless capable(CAP_SYS_ADMIN), so both the SYSCALL and
-psi_avgs_work_tp callers need CAP_SYS_ADMIN.  The bpf_mem_cgroup_raise_max()
-entry states this, but this one does not.
+    css_task_iter_start(&cgrp->self, CSS_TASK_ITER_THREADED, &it)
 
-The -EINVAL cases are listed only for dying memcgs.  The code also returns
--EINVAL for flags outside BPF_OOM_FLAGS_ALL, for order outside
-0..MAX_PAGE_ORDER, and for a memcg with mem_cgroup_oom_kill_disabled().
-
-The return value is not documented either.  Should it say that 1 means
-forward progress was made, 0 means none, and a negative value is an errno?
+with THREADED alone.  Or could both comments go, since they repeat the
+checks directly below them?
 
 
 ---
@@ -142,5 +141,5 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/50186363312
---===============5205276494669047253==--
+--===============4651477930893269299==--
 
