@@ -1,132 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 28E53606A331
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 10:56:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 88E7A606A33B
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 11:04:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=OUBURqDt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTeGxBF3
 Received: by kanga.kvack.org (Postfix)
-	id D8E716B05D3; Fri, 18 Dec 2026 05:56:17 -0500 (EST)
+	id 787A06B05C3; Fri, 18 Dec 2026 06:04:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D3DE46B05D4; Fri, 18 Dec 2026 05:56:17 -0500 (EST)
+	id 75B856B05C4; Fri, 18 Dec 2026 06:04:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C2D8A6B05D5; Fri, 18 Dec 2026 05:56:17 -0500 (EST)
+	id 6986C6B05C6; Fri, 18 Dec 2026 06:04:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 512896B05D3
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 05:56:17 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id C6D0F12069E
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 10:56:16 +0000 (UTC)
-X-FDA: 85556799552.19.94978CB
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 0FC9B1A0012
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 10:56:14 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=OUBURqDt;
-	spf=pass (imf19.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 439F16B05C3
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 06:04:16 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id A86F61C3A90
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 11:04:15 +0000 (UTC)
+X-FDA: 85556819670.08.C749075
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf27.hostedemail.com (Postfix) with ESMTP id EC58D40003
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 11:04:13 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TTeGxBF3;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf27.hostedemail.com: domain of sumit.garg@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sumit.garg@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797591375;
-	b=gUM/cBY/cEbQiv/y44Dm3usRarmK2o8AtGMFx7Rsl4C7D3FLps/F/7BbqCFG3Bh2VOUfhL
-	mN2WqFu3EqzS/tRc4gmcf4ysYDWNVhnSOKVttSwMvTStIp4ICVUvrxFKhQ4rZbdJVZVMJM
-	URE2IAPYwFhQbL6onLqDfKU17OCQMH0=
+	t=1797591854;
+	b=Uu0bee4wmKoCuZoVZca5Kjc56Z0GKB2FsuRFkK/yPQZiPamNejg9rzFMUFxgoYdygtL24y
+	puvs2TKikEqg/6i7fK+M/A3VegjkNKFZppiryuNv3re3iUVkOEfDpbeg+NvBjda+AlzjAD
+	o4yICyekJ4NBzPDDyfALfHCZ82DxlZU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797591375;
+	s=arc-20220608; t=1797591854;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=TFUUboHLSyVY2xeKIE/b4D3yEfKp3IR4CZTVMM67wCk=;
-	b=L8AaqVkYRvMzHgt6MO4UkFpp960VPloT86+/+MXjEs2mt1Y9Y4VuzECBWv59UzZRbAp2Lo
-	jhAA49mf64m0g1er5RP9hHR+I0mKuYnvfNYsEhZdfXbFZ+PzAB24MnoTmpa4ajswHKeqIs
-	2u6YsAF+XjlCgla8UqS3EXeyhTMhBEA=
+	bh=109W+hnh/K+Uc+v3plvvRl1NxRgQZHRETkP3C7sRNnc=;
+	b=gKRk63/wD1BD341BxlS9F+UZe7sAfDNZz1UgEOsFtOEBs5XQf5GGUuDdikcVvVbNlOi6Vp
+	XGcmVEOGmv9EOORGVOEgim2LX2VU/qd/3nRLML1w7SrRUGb/bJJdlwrCDd0tDAqKv8up3p
+	sxadmrCUU7Cf3uhL9Zn3vLi+mKzh3fE=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=OUBURqDt;
-	spf=pass (imf19.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 682371AC1;
-	Fri, 18 Dec 2026 02:56:11 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7F0983F86F;
-	Fri, 18 Dec 2026 02:56:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797591374; bh=uQ6XGx0VCZsN5EVsjrgRcePz7VjdXeVa41V57q/+VY4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=OUBURqDtYfQSGnjQwHvGju52leZHYVcpa+nV1DICNjoZxIIQJuSEfj3MdunhZjhzn
-	 XTm/gsWlAOWTHZwdxEoqodkjQl1OmqufO9FRZiiisgaDuhCAUc6o5gIiIU+fUA4vps
-	 pwXjzxEbyLJ2NPfoh+lytDESHzs3yQVnFrihPpyQ=
-Date: Fri, 18 Dec 2026 10:56:02 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Gregory Price <gourry@gourry.net>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Alistair Popple <apopple@nvidia.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Balbir Singh <balbirs@nvidia.com>,
-	Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>,
-	Xiaokai Ran <ran.xiaokai@zte.com.cn>,
-	Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>,
-	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Hugh Dickins <hughd@google.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	John Hubbard <jhubbard@nvidia.com>,
-	Saurabh Sengar <ssengar@linux.microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Naman Jain <namjain@linux.microsoft.com>,
-	Michael Kelley <mhklinux@outlook.com>,
-	Roman Kisel <romank@linux.microsoft.com>,
-	Dave Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Nico Pache <nico.pache@linux.dev>,
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Jan Kara <jack@suse.cz>, Muchun Song <muchun.song@linux.dev>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
-	Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org,
-	linux-cxl@vger.kernel.org,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Wei Yang <richard.weiyang@gmail.com>, linux-fsdevel@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org, Chris Mason <mason@kernel.org>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 11/28] mm/gup: don't treat truncated folios as
- non-secretmem in GUP-fast
-Message-ID: <ayURQvZbirqoPWr-@e129823.arm.com>
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-11-294d43c772ab@kernel.org>
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TTeGxBF3;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf27.hostedemail.com: domain of sumit.garg@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sumit.garg@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id D98A34066D;
+	Fri, 18 Dec 2026 11:04:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 956351F000D9;
+	Fri, 18 Dec 2026 11:04:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797591852;
+	bh=109W+hnh/K+Uc+v3plvvRl1NxRgQZHRETkP3C7sRNnc=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=TTeGxBF3Tl/Q1ZtcQapRYxAxn/IfqucuWsxAX311AhrisXGRqlI9KeYJ6ZGfUdmVA
+	 Y6gmI56SxAYLrT9RcPt2V/DA58efDAMQGyTUpCAT7L1ZrAp1NOHgUU0PpfZSzKF6qd
+	 bSp3NU6ec/zlXgthjl0CweHQrZCZDM9GSip6NnWyZrzS8bfn9PGPE9xNbxpndZNX9E
+	 36LyGPMibnkxA2zaVpNVi80Auwjui1rJKIiAyq6AokZ8TJDLpckQOli6JGJ4znOnXC
+	 XSkW293zpX3xltuG3Gf0MIRdwhK8mlqiD7WQyd3OdE503loGq+BkaquayLtDqyLu/X
+	 HimamLzCUALvQ==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-fixes_core_4-v1-11-294d43c772ab@kernel.org>
-X-Stat-Signature: u6ussadk8ciotko4i4cofg7mxeammzh6
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4 5/9] dma-mapping: Introduce lendable-dma-pool
+From: Sumit Garg <sumit.garg@kernel.org>
+To: Vincent Donnefort <vdonnefort@google.com>
+Cc: catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org, 
+ akpm@linux-foundation.org, m.szyprowski@samsung.com, jenswi@kernel.org, 
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+ mark.rutland@arm.com, robin.murphy@arm.com, ryan.roberts@arm.com, 
+ sumit.garg@kernel.org, sudeep.holla@kernel.org, ardb@kernel.org, 
+ thierry.reding@kernel.org, david@kernel.org, danielmentz@google.com, 
+ linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org, 
+ iommu@lists.linux.dev, op-tee@lists.trustedfirmware.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261210175209.224169-6-vdonnefort@google.com>
+References: <20261210175209.224169-1-vdonnefort@google.com>
+ <20261210175209.224169-6-vdonnefort@google.com>
+Date: Fri, 18 Dec 2026 16:33:54 +0530
+Message-Id: <179759183488.13118.5897968737301215369.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=901; i=sumit.garg@kernel.org;
+ h=from:subject:message-id; bh=4eJJtElWIAMRkN49ncJRlwtKMemcfJqA3PhLvLaQuFI=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVheXOnFEVjj638kiBbsrGAgm2X4cZzTuFAlPF7M1eX
+ y8/tJ67o5SFQYyLQVZMkSX167dp24T+1YZaneCBmcPKBDKEgYtTACZiMIPhn1GFW7XYwgcWk/2X
+ Ji3QmHwzb4ZVlSrvuu0vVh4+u2JvZwHD//z32QqJzT+d56wwnrzw3otFf9/1PauaeHd59YHTh1Y
+ +EGQBAA==
+X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
+ fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
+X-Rspamd-Queue-Id: EC58D40003
+X-Stat-Signature: bfd51n9ws8s59xu3quxwdusoq4ui7z5m
 X-Rspam-User:
-X-Rspamd-Queue-Id: 0FC9B1A0012
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797591374-871699
-X-HE-Meta: U2FsdGVkX1/euPwhWcSRqI+VKhqtMMObhMbZfDmd6e3jFqSzV0FwY8RjA0TF3SHyzHUduVpsxtBMs+b5KGuOEoKU8LUJKOofnu9/roiSNu9Q93tbfBAFHgNrgdLDaFl22OwCgik9LWVu5TQhmjhOUEIh9/fIGCkav5sHj8H9kQ/MFQfZLMCZLpaGbjeO+TI2r/FaPR5X+kqM1IqiT0l8ZuDdGepTBrm3ERvr248NOiomUiBCZ1QJnZx+kp5Jc2gcAGOrwycEmv1F7OIVjVWC2jWZa/vNOC7o7dYnvT0kL20F6IxTnNS0+w8WJS8c0Q7kwb1gpmSShbAYsHLuSriBvSLxFQuUR1KdNeCB3UTuvvXzOGNa8lDLt648GY95wEDeYRS++6Gqkr+/XtCo/yqIR+9Sa4nGcLqDUdd6WkWilrjsSQ93+wqfbRfOXGanL5zuJOUtB/sGWBgloiDvoGlwcxfLGIz10OniPny6duEQTltCyaadeDfjhLg+r05D5tmOtwR+T5Hggrm2KLl26j90XkMOspimKDFa7JuWGyfc4aPKXmnbGieAVPEsdy00N/uURFF5UsQVZ4VbhsS23D9DIvzfG6jH4AnNC4uzGAwf/MC6OPESgHPdDOJDpjie2tjbW4Hg49BfVRh6wl9lqpG3thw3KZ/zm7wxPanUKnYj43gsHK48UE41yI/hBKx+4r7PAHyB7QWCUGEs/Al0OEHSinjJDQvLmcVxVZpdUzhZqllmc4cC2X4iEPur+ZHb3oHf0UQ6NgWMhFgThqMd3HJVgsiaUTMTt7KOHeq/DbKqv3hsBQY70qyuno/9drvwM6PnDu96xMIO7P6kuW/sHxOBzhl6cSaavqw5Q2/DOyUsNOlF5CH6TaEWBUHfgPEWPk11qhf6MMHKS0IvRxKUntHDIkR7IxQ/Gqi9ASXPBJYJp1YcLqFHYrRNcWtfKqPWtGNaceFMqT9Nl8jY6e627LW
- bAC7rJrV
- um+89Prk9yoey6jyDV7OOzN2n5q/FxUYK9JOsV9kFG9i1OL1qKuYL3ECVRm3ygIZWg2RRhvIkthHWBNSciiMw0+00iPZfRi8avY/a9ZAgoo5Fv11qKd/j0SkYbkv0RHnBC4LKe6bOXFl5MyW2p2S2tofK5tyQC6q7NQWF1zT7LZBnDfJN0ARO4c2D/i5jh1mLGNVLhqkJIUCk3mrMZJp5bxZl2JSZHbIcuiB+oTXiMhmjsvy28mU+n9CkUOmiyCP/Wwag7Ut0KJ2TodRk4kCzZ/ev/8EYSCtUGEhfz0hMsbCU8zUfwWUMXEL55zgN6km+Uuq/zOP0LXv1vzXV6McZezKY6QreCdoWBv5RWQljmyq829Rb/xf1znFAHoSo2YmW9OGJVUeXwJX7Sg0CKjEoxdM26uO+z9Zgqgya/YjawTtayyIHkinx/WLSsEvCnHbW6cEkITDoKbMIi3KrgiAeCrANSkLjNrwgKb5wsHSx+x5A5zb2ixC293a9JnGwC3LMPr6n6kjzJ2OlRFx5suvzxdyUiwYfo9LUift/JiUczzRbvCkYfqIP97S8meXpFhw118UvBYej2OTTuJBLI3E/evsSjJOBDGwsfX24JIO5g4eJV42FohSt/4JUkg==
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797591853-829567
+X-HE-Meta: U2FsdGVkX19NLwJfE0zki0HD+cGgjPi1y/RgLGIu0lz9MzhwQv3WbNM+afXWu7ateNvFKDpmpXqnBaWkEusO+ncR7l/27FupiNmxu0hr1ubUdB6AQGNW7UbhGkHZvIxPK3CEDCHBKyNcw51qv+bnsPRt9VuYRRBXb8UwAJzk0PExR0QVO5tCr+cWwJJetr3w8yZEolz//DP5Apb8klxwRAVjXfZKd50U311WczlFus2nSzRATIjkZJawg/2Z/lrT8jGyT+J7DAkHcu2M6s2i7yjzxvSolQbW7YU2TsD1bz+mFkG6/vDLQdyxUzFH+BeziSJ2cGLAiwLp8dqr9RmCWPM4XB8QMPAmdL5Or4iyB4he3K+CI12zCZ0oPu1QvpDUJF8G2XsGSpJHKosQkSpQfovwNxWl2ohC13jHtExwem54Q+b1X1A3Q5y4lVsdKBeMTaeDFt4DdMTcNSx//gYOTLHcT8FJlxDX/hWZFmFUnUeQf6zYY5/oUkwGiUZNSLeuQQD6cI6IasPJgpNN2C6wtnw0vHI0kzb5AMn5pgDf0NL0HK2O5/sBhAEIfX4yscZT7GSag6pAKlut+ee/YnMdUQ82LT4oXQ4QBmfuWHrayysMHZNu3OsdeeM0Va3Wy6zPVk+DqCiXPs9UMNl55+4M3MOoONylhknKDaKnRQVnCJ4wc/1433Z7eX7o1izKb/eCNGO+dzw/J6dU9BlS0/0QJnaY24Xye+en2JtmoRQH5AVxPtBciJGbkISgmWZRIUU1xZQP0IQKSzIJ3+mYIDD8GCgb37mYO0+SEZyr92gVl5fWpVAX7tmMjQvJJAobXra7GWKSHqfva9LsU0sx4vaOGx4AZoeyny4VENtFzoAGG4QsESoZbcTMoFnvvH7w5w0tDhFMqE7J6jl9p9hSx1Lq8kGPGCwwfd0l7wTt9zrR+E6+DVaBLD//xTjdKTT0XWhwo9/CB4NiEFwP9PxiUT9
+ N5yxGhYo
+ wNOJx7rjf7/enn62ax5fapjHWLZDU8K98bQ4eTyF0eflO5mV99UZeKofZwJBEG0iQZL13rw07tiDmZjH52OZb4MaIT1KNkGUzNP5xkgMmUJHCoV1aKVE0dotMGaZnUrtLsL65y2E5gcg6xvRxz73NxDrorD44I+m4bXKfexDHFDuum+6RgrTa2Btl4LK6Z1ICQKZ3WEFyN79iLygDCxmuOJsjIXKjaM0+aT8p9AZQ3WnVg2y5wCO773JDxX24a5lHuPu4AJCpFAFLQsGAQWaH8kqufJHGF8dszsj74pdkYgGCnjH96iaPKkG+y2wJA/sS+olPKrhA7Zk/MgLJoNojuEtOBfKmVwCTaQh4cmOirv/YchZ2AaqSu15PM/BIywZJdEXuh2iIG1vK2RM4YZYvudLZ1TO0JLEP0KJnO6AvlrjXPD8urXmBT8so5eLnbNZzsfaEp2BJqvYRsCe1CY2YAh9VGAs6jfl1NbXi5zxpLktiX+vebc2TUzg1RYvgf376ysD7HstTYAOFE4A8e4Yu9U3G/l2bYFwdjQ5w8L0Jv78IXs/OlTaO++JBCZcbR8l5OwT6AaJjUdnKTIQkYh3l6WVRjZy4WgLVUQO+XYS8lpMjfxHMCRyC3E5qQw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -135,73 +111,33 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-LGTM.
+> On arm64, when memory is lent to secure world (e.g. via Arm FF-A), fatal
+> CPU speculative reads can still occur while it retains a cacheable
+> direct mapping. Introduce the "lendable-dma-pool" reserved-memory CMA
+> pool to force PTE-level mappings with MEMBLOCK_PTEMAP in a specific
+> region instead of having to split the entire direct map to PTE-level.
+> 
+> Devices may use the pool via "memory-region" or "linux,cma-default":
+> 
+>   reserved-memory {
+>       #address-cells = <0x2>;
+>       #size-cells = <0x2>;
+>       ranges;
+> 
+>       linux,cma {
+>           compatible = "lendable-dma-pool";
+>           reusable;
+>           linux,cma-default;
+>           size = <0x0 0x4000000>;
+>       };
+>   };
+> 
+> Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 
-Reviewed-by: Yeoreum Yun <yeoreum.yun@arm.com>
+Acked-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
 
-On Wed, Dec 16, 2026 at 09:03:11PM +0100, David Hildenbrand (Arm) wrote:
-> GUP-fast must not grab secretmem folios, as they do not have a direct map.
-> Since commit c494788faffe ("mm/gup: fix GUP-fast fallback for
-> NULL-mapping order-0 folios"), gup_fast_folio_allowed() treats a small
-> folio without a mapping as not being secretmem, assuming that secretmem
-> folios always have a mapping.
-> 
-> However, truncation clears folio->mapping while GUP-fast might already
-> hold a folio reference, and secretmem only restores the direct map
-> afterwards, in ->free_folio(). Consequently, GUP-fast can return a
-> secretmem page that is not in the direct map, and the kernel can oops
-> when accessing it. This only triggers if IPIs during TLB flush do not sync
-> with GUP-fast.
-> 
-> Let's fix it by detecting concurrent unmapping+truncation by looking at
-> the folio mapcount: if the folio is now unmapped, we must reject GUP-fast
-> and fall back to the slow path.
-> 
-> This has low urgency, as the race window is tiny. Still CC stable, as
-> unprivileged users can trigger it and it is easy to backport.
-> 
-> Fixes: c494788faffe ("mm/gup: fix GUP-fast fallback for NULL-mapping order-0 folios")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
->  mm/gup.c | 15 +++++++++------
->  1 file changed, 9 insertions(+), 6 deletions(-)
-> 
-> diff --git a/mm/gup.c b/mm/gup.c
-> index 86a9447d3ca91..b3a914ff041f0 100644
-> --- a/mm/gup.c
-> +++ b/mm/gup.c
-> @@ -2922,13 +2922,16 @@ static bool gup_fast_folio_allowed(struct folio *folio, unsigned int flags)
->  	 * determine whether the folio is file-backed, so a long-term writable
->  	 * pin must fall back to the slow path.
->  	 *
-> -	 * Otherwise, a NULL mapping proves this is not a secretmem folio
-> -	 * (secretmem folios always have a valid mapping to the secretmem
-> -	 * inode's address_space), so in that case, we can continue with the
-> -	 * fast path.
-> +	 * Otherwise, a folio that is still mapped cannot be a secretmem folio,
-> +	 * as truncation unmaps folios before clearing their mapping.
->  	 */
-> -	if (!mapping)
-> -		return !reject_file_backed;
-> +	if (!mapping) {
-> +		if (reject_file_backed)
-> +			return false;
-> +		/* Pairs with the fully-ordered atomic in __folio_remove_rmap(). */
-> +		smp_rmb();
-> +		return folio_mapped(folio);
-> +	}
->  
->  	/* Anonymous folios pose no problem. */
->  	mapping_flags = (unsigned long)mapping & FOLIO_MAPPING_FLAGS;
-> 
-> -- 
-> 2.56.1
-> 
-> 
+-Sumit
 
 -- 
-Sincerely,
-Yeoreum Yun
+Sumit Garg <sumit.garg@kernel.org>
 
