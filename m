@@ -1,93 +1,157 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED329606A32C
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 02:22:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BF35E60A2600
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 02:24:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lpKruJ6l
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lemfQyBY
 Received: by kanga.kvack.org (Postfix)
-	id ECF816B075A; Thu, 17 Dec 2026 21:22:23 -0500 (EST)
+	id 537756B0772; Thu, 17 Dec 2026 21:24:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EA7656B076A; Thu, 17 Dec 2026 21:22:23 -0500 (EST)
+	id 50EE16B0773; Thu, 17 Dec 2026 21:24:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DBDCA6B076B; Thu, 17 Dec 2026 21:22:23 -0500 (EST)
+	id 424976B0774; Thu, 17 Dec 2026 21:24:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id C020B6B075A
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:22:23 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 535F516052B
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:22:23 +0000 (UTC)
-X-FDA: 85555504566.07.DACBC94
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf03.hostedemail.com (Postfix) with ESMTP id B397E20017
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:22:21 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lpKruJ6l;
-	spf=pass (imf03.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797560541;
-	b=A+RniJn/drXq0lPNlgB3DYPcJJnhY75LRtDxyGlLHjHx/3/FnPpCRmW2Q/tvkAaBLclHbk
-	OWhBuAB5BKYkkoGaqNcKKjL80f1gWh1nW/GXAcl8HT7x5ewNcXWv0TPQF1dCXL1CdvlK7a
-	D+REd/Vr11CHl6QDx/32YPdP6q/qRCg=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797560541;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 1CA376B0772
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:24:20 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 9E48C80571
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:24:19 +0000 (UTC)
+X-FDA: 85555509438.12.AB42F89
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 73DF7180014
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:24:17 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=lemfQyBY;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf24.hostedemail.com: domain of zoucaox@gmail.com designates 209.85.218.54 as permitted sender) smtp.mailfrom=zoucaox@gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797560657;
+	b=H88OKo/R+9VlGp5/qVRdGuRYqXo9X4qC9XBdl1WfeTZWvC/571ykj9E+dEDt/AH/xe2cis
+	c4hkspNWtStPh/W+BqlH4/kTV7y2k2h9GO1BINVCntUWCaotHoDoWSpan4ENAtDd4kCxB8
+	DABjsjbzRF3J0tBjJQk4znmGMe8xBNk=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797560657;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6UfE6azOnRj+Pg91RpkWr8Y7omb4XghaK90FT46TVTw=;
-	b=lcN0Cf+ea/3aFZg+aIsRsMG/bUmq+Cplw34mGdhTw1u8NEtpKrhCmZlbBUOuKy1f5T/9v6
-	a5FyvDK2InHLi3G4DfHQ04idinn4u2wfuscwx7WODSY/ZVhZVa1STMW0FQu7RezNgae3H9
-	tF+eDO5qmlNeohIHkwxZykFiEz1Q8qQ=
-ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lpKruJ6l;
-	spf=pass (imf03.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D5C9041536;
-	Fri, 18 Dec 2026 02:22:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88E5B1F000D9;
-	Fri, 18 Dec 2026 02:22:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797560540;
-	bh=6UfE6azOnRj+Pg91RpkWr8Y7omb4XghaK90FT46TVTw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lpKruJ6ldfKY2AFhXR9AWM7IBqsC56YzGkfgv5jvitegASUBYQfyoaoZMBHmTNKEf
-	 SYRxVR6wA1KAcUdL/4vm18iHn/EiZeH4xMv8pVVT+1H2OUplM4zlZaq9/ZW7AlSYMs
-	 DETo7r89xwXpsZDf4ZDdKy1+JqvUi4uNEjCODKb+AceAtzGBMGhOVofd6zZin137PN
-	 rx7X8cVUvdqZg282SYZAbBT9pZdVwnmKOyWrRTvjecWhYwQkJBTrhBcZ70yZl0jpsq
-	 UCFkZFmdDukKNxDcTj2o9i73DIKzJtp0gqAQpsv3lQ7QMr8tYVrQO8ubp4Kza1PvgV
-	 BWfew1/RriTug==
-From: SJ Park <sj@kernel.org>
-To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Cc: SJ Park <sj@kernel.org>,
-	akpm@linux-foundation.org,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH 3/4] mm/damon: factor report queue helpers behind an explicit queue argument
-Date: Thu, 17 Dec 2026 18:22:13 -0800
-Message-ID: <20261218022213.182914-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261217205845.42772-4-ravis.opensrc@gmail.com>
-References: 
+	bh=+LjsziQGi74A4gpTWdo+9wS4mjarezIDqzoSyB9oknQ=;
+	b=ECvAxYDJdHVDdzLp6zqenCZPoFQacwzHpsw0eZNSpixNf0I6TJ6CmKeitdfd/8Bnx3o13w
+	0/PV1vNRhyPgMr8Fb24yy990hDPtgVpplnHgxdfXseX516peJFtSEYwt/HYIoqJm062s6W
+	S1jtUiqSH57xUozagAL1SpF/gAPCQtI=
+ARC-Authentication-Results: i=2;
+	imf24.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=lemfQyBY;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf24.hostedemail.com: domain of zoucaox@gmail.com designates 209.85.218.54 as permitted sender) smtp.mailfrom=zoucaox@gmail.com
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c5198302d38so244408466b.0
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:24:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797560656; cv=none;
+        d=google.com; s=arc-20260327;
+        b=erpuLpgJH1hzk8LOPrUFjGZIl78Ti/xEVKw8Vx872EvvlM/zN4FXvvBXbgMIh7xgfn
+         1QuMHRL9XU5tcu0RffaATYWRxnNXVv3WCWotJudf/xOQx6Si8OMffCsUVVsNnpAk1tp/
+         jm5UbV1Tvke/36DeF6soNIDvhu2nVUGGClUVP/mbzT1Nmom9n8tDT4W1lCOL6JSLY3ex
+         qXpaIKO0XwHrFz4yl5Ry/FqRPXoywIeneuVBTzr/CQFyv637anN4gxGSzsMWxdgJPR53
+         dvfO2zO/+M9MORV6bB2Ujb4h4omw9CuXctGVtsxIPDLe8lc3x2vNGAwBxTRyblKyFtBQ
+         W0HQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=+LjsziQGi74A4gpTWdo+9wS4mjarezIDqzoSyB9oknQ=;
+        fh=PDbNHcvBJCsZ/0P3CB0+A3oameyfU/l+bnlg5b+Vp1w=;
+        b=E3CJLAqcW7bGiUwDk3v5+J2lGuqZcc4bIb1Uqev3nQU4qbMNiXEC/2XFpKC2vXcfOt
+         +9gcWyoslokUQ/Kz60f9jiHRT7KNqmPTLAlMaE5bwQyqa8QxG7ZpQYLaVN28PY7tgklK
+         0cH8YjCvT61YzgBvHBYuSxBhlHPvOls3U6GiO4eED4aWR9rz/+lQ2YeIwbW3WvNbZ34M
+         VbnA3dW+tmgfgecHHvM+EY4NDFa+66bLvJnN1b4kWJ0nu9lpvhUndgymyxRSNZGOphpa
+         2i9ZorXQAxvPNt7gMyivSEzaPenn7RMeCtXL3NWIE6r4bC0tQN8v9WThwxjyILF2ukB2
+         L5/w==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797560656; x=1798165456; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+LjsziQGi74A4gpTWdo+9wS4mjarezIDqzoSyB9oknQ=;
+        b=lemfQyBYZKm06Znkqhn4RJwgA670AnZj43qXuTyBIFBEkkT/QEwIWkNQqrxZeUBwxg
+         a3PVhinUsIO5JPZZvO9qH4gNRXy9excTHV2NFzSMHI+2tX0dHWoLSKNaBqh99PuUxYHw
+         ZpIYs+Wmyal0HlogXfhp4uxyQR8yt3uQyNeGCs61l71yOizQEZpRCnOzzWC3sr1pknjy
+         pU19ZZJqZUh2zY1TbMMDeAR9qmdAwWK1mC0+B555VzXac/02GKlZ6XM77VR8Z33+5Iok
+         EKI11hKWAy2uQQHY+IIlYG7bisB7N4NH6+3xLgu/urBI0r8upz+IguvhT7XY8Ijw9GCm
+         8I+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797560656; x=1798165456;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+LjsziQGi74A4gpTWdo+9wS4mjarezIDqzoSyB9oknQ=;
+        b=sHTKa05S1Gm3HdX/masMo+iStK9yRqDXWpmALlYbDGFmVtKvKODlFkrBGMYKsx02Zs
+         Q4qk2v14ut6Ve9nP0E/cvRHihe7y8q7HeJ8XVaOC1UWi/ysiWeytWwvtVigVgI1yf9lD
+         BWWIsgzyJlJdqZ2Z7wlyyyxNEhuo/lvkrQcXTRz5Tru51QagvrbxCvE7Lukb+2jFYOlz
+         KKwjD9Q4Gi2AKPtLDAEIqrshv8e7Lveajb4xdCQfcMOre++s6Yc4snHTNVCVCgZ202E2
+         UYE5Z5vIVaqy3isWT+YzBE8MHu3GzMgGJmffx6Zt2E8lqMe831uDh3BuiCdOmhPam8ev
+         HrXA==
+X-Forwarded-Encrypted: i=1; AL+hErG/+CEs4yCZ1erWwNHH2yQSE+EdX6M5ghNNTYaidjLF3ZCHWm4hNtTauKWpnDOGeMq78WUFZ0kxvw==@kvack.org
+X-Gm-Message-State: AB4q+uF2ogELFA4pDLnJ4WYIzR8Z/eI3OOKOc0Ga02MKPlznNZket1Bw
+	w4C5POKOs9KHlEKMo3oRJ4DZKlFF/jG+/QVcr4+8U9fC+MqDwAuf74B/Xhdi2AUVspI/wlIvNMy
+	LlQHPYqN2uhUpMYpN0yZjxuf94WNT9Zc=
+X-Gm-Gg: AZFdTZcKejogAUTdg7bsBgMQ3lMRooorYF78WrTtorxV8m0jMZlu3L5Fs7ZxLsiPAUi
+	hJGk9SXzPHCATAwGI8gP6h6oJ7JUXpiuS0YUw6wrZDaiH7I7CGaoFD/hTEsWAd3VV/fixLu0kBS
+	b4nJPqCrEQgJ08BF/YGjHUybn1aaGGkDuB7dVurTson/TPr2AOmaGgyUXOlaNsoV/2ufjSFm2L5
+	wdKFoIzF0zTcu6qe4IsLyUsqnPvFxAFki5gm3aR6Cu1ahnOwPJa7Xdkk6Q/ENEKe5tHopKb/buq
+	ZPRFdn+Qsty6pVuP19wAO+xHkWU13zthaEPIDB8QHw25ZGOxytSx7kxXc8dQi2Sw7rbQpDQSAHY
+	CPVi+zbya/KpA0fc//FtVXZet7RcWqBfAtPTND9e2OkEkVi65PlNxrhmbKg==
+X-Received: by 2002:a05:6938:e052:20b0:c56:a3dd:a412 with SMTP id
+ a640c23a62f3a-c56a3dda5a7mr182557766b.29.1797560655499; Thu, 17 Dec 2026
+ 18:24:15 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261217-partial-huge-v1-0-9a3fbb223444@tencent.com> <1d2b0181-f3a1-4799-bdf4-e6f22706b0c9@kernel.org>
+In-Reply-To: <1d2b0181-f3a1-4799-bdf4-e6f22706b0c9@kernel.org>
+From: zou cao <zoucaox@gmail.com>
+Date: Fri, 18 Dec 2026 10:24:04 +0800
+X-Gm-Features: Aa3M54oqKEd98N7XZ12yPHSzqwiwakDIDRR02uN9UEzcqPm2bLtbC6oXyYYHSuU
+Message-ID: <CAMhuB339i5QhOybDh6NasBXz0b4MZAjsL_ecqw0dtKp-=Bh1cw@mail.gmail.com>
+Subject: Re: [PATCH RFC 0/5] partial huge: early-reserved, lossless promotion
+ to huge pmd
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, Zi Yan <ziy@nvidia.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
+	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Youngjun Park <youngjun.park@lge.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
+	Jann Horn <jannh@google.com>, Suren Baghdasaryan <surenb@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, linux-kernel@vger.kernel.org, 
+	linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org, 
+	Olice Zou <olicezou@tencent.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Queue-Id: 73DF7180014
+X-Stat-Signature: 4por5c5sd5wrwbjo87wjq93ao4iieeer
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: B397E20017
-X-Stat-Signature: 598gi453gwcb7os6am8cinhyzg318q69
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797560541-176982
-X-HE-Meta: U2FsdGVkX19HdQLdYmYw2EjFAUxryhJYrAwsarTEAZadPtzdOHxWVEwqJMA8OusymNRh5zHuG3/nlVFKdcL9+pYpzK7r8hP09GzcnIsHh9EKH6/lsBQSfoFjtJCeeyl24+u0SxS5C78DLCGmM95fYmi7GHLPkJInS95YH9u46tfP6nW0BBXNtlqfUA84x1w9MsNuvCOWnNLPli1U2NQap+Y5/JlUTEJkWT6SdvAxjpYSxRmkF3kX7jUAdsQYCz+hE6/9b7m7vn5Qm8B58ytplDUvdyCiuPBQNmPS4fBGwe56rhoLRRg52MbhZchoPciU839yvP8XalJGASnGiW8ba7dwt+ek39EccNqRFJ0tiEHPfSIk3c0YL9FDC1jjdv2ReQjkLPxWujYhBuW9qnbNwJ+ZU0nkxG7aGoxhHf4eUGjJeRU7ICmVib2PBmsrUMntEF9l/ABv6s5BvizRRlsk25G49GygOoGIVtuGEHu/ck0Q6zYxXAx0B3LTde2ys4IxphSsY4HvPvQERTsTzC5M6m1H1XZyNMWHqxSaDS+JVrfn+OnlBlqGXFg50xw8cl4YkzUmeUItJSHZT1+1zkM+rR2zcBcp8wz0efBDKCS+pgVloomRDR6cedyXs5Aw2F3qtzf+9ci38cMubGpEB50PIYkriGLpsruAOtU4T9x3LH1vzXJpXaPedEDJdPedUx6l6rs9Mo0rkapJ7ZxzJM/PtKRynhFwUVt66W7o44FfbfggEqT7hJykK0fv3VXCU/blZFkSku9GU+jdga9UvI5Tk2JeJ2rfAkiEd6FgvWBQ1w9CDcVCksGonRg9EXmLp8rAkHxaMR2gPUFqUz0qHrBYJNyVgTVgdWHDymE927FSxyZ/0AsFlJ2oB6LyTWS5sFwbO86dFGtBhI111gfXr1L+m6jdXoDBTLF+6qd6b2m3FBA+unuxl60IHhAtnBVU7lLW7CYJf0t1L40cDBRGTGQ
- jLTnTsWl
- DJuEHrF6tUlbbaTxIQ4ZENrzlEGORwpU9RL6pKTJPCJNaNCgnH3cH23Y2b0m/yVC0itUmzKsT+r1CY2Hnx9bQgI735I1mHpGO57P5DpfR+340QN5jp3GpxHPjdJR6/qGmCgEufdvRGfgcsmzLzalEN7fbVDrMBHD5C6yDam/BOVchVwI61P2GDAgfxostq9jK1CYms9VzTegRJlhlfrFUK8jfuDrraS4JRO4COb07UDumllPBMFAoxL1kMVTsnRHhdaizxJZZo1qrMNeZo3yv1meLV7JU0VcrrTW82z5oznBHpkbbW7Yv+ltwke1Had0ZXFKzpLiJc8ilzkDiolg5FXE6m3sFqYPI2ygEE+qQxS2fuakDURPNg7cXZHhecUtFQEniPYPgN5nuWYkG2bFidwp9KtvqMEwt6x2xJ/yqhMwbAUNSXuQ4szE2wChnrGCrg8oDfA7kECuAy7SwHQhysOt+cM9w5m6tAxvD6HHcWT2Y+8zMY4BSElFKJrMND25Jf0tQejwNC6EpaifZJ3aSwmimMA==
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797560657-149552
+X-HE-Meta: U2FsdGVkX1+GROkGA7qUAza/AZiX3PAgN2Ld7hSdV2oAj0nB8qDDFgxTbVy3+0HksAoD1wjAUtSc/zJatIMLc5uxVbK+Qz08uuBCbGIbuPaf8mI7t3cLmJ0zyIk7vuT0NcuVEPBuQyVive9FubMmM2VjVJs55NpV0WuYqh86AsacJDP9jRieDHudOPQPAiuexCrBMEeg9/0m0FKVQGuipSeWadCHFvAn/Fulft1mQvSDhBx8IPnTM6r9ItUSok3SL8tdMiqxr/Avm5PND6l9T+vuSlZenvry05JUo6La/h0mxqslKd0DsuYATV74ZNT3BsOsUSTGRlXASuJMCiIVHj/Tdtr4cZ7iVEE8V6q0LDa6P8R1EqC9diZJWHMBf0pnLvzrvWkqduqWWIiPvv6pAZT70HHWc5MrpDYPJz7vV5NfIOvI40sugCijSA5AARoG1rpxkc2d85SXoBF7g4HnmQxM/4IEZDkyT0yVqUd06EO+709pnuokW4RRt0XGVPqs9wukkxiQ4aJNfGyaPgODhJSV+5at09CWLYdYNqj3W0sGE1zWirGKXt2IcqgOSedljy1vXgXkm9C8dDtC5CURW+fDqyP90X4UQ6C8RaQAjKV7+n4jOexDF+JkO+ZGm2UKhLyrcDr0v+R5RmWTlVU2IWoNGJZgY+KxpSS+AbXnRbZ5dlWcXVAJS/bEicyHwPPSYces4zCD4bmtLMxtEwD9i6Mx0G6Iv1mTe3uvZUowUpE4fa8sA76RyeXMVmoOQ9drHoxNyJdDPrPQQeD/kfY1kwV0bDplMko2M6W7Q/HQgJ/VGVh8s5I6WO7xM+AcqWqF6gnzrjYw9D6qzzSp9BuUALbw8GiLKB4Cc7glF3Tj6SqaRjJv86QJV+1vGiS/6xEws5lwAtyrXYywdIGqGQZLF/Sf5IeImJjy+kQpex8Y0SxTQxWOS15STyXSRmUhLiMr//QllaIsTgTKz3fCknR
+ czrOnweA
+ ekA0LYmd/NfkNswN3s08Fh6aZfgcQs4boyMfXzKqf1eXxI7UgDcAc3o355evkeBIRkVLRAfcGSGZmHVt5qeBG82gqxEhrzlmLJiWwPjxsAvF6ImTw74mM8g5JM2t3HhgC0sAx+JzZiL6BEwkIlCnv2G015gE1IK2HsN/28sylmtjFq4b5w7C89FUwFEclR5bL4zdjUVikGStZKqPE4fhtKpOsYNHYJb/ARUXiYb1xKylS2UIEnQ+JrNd7euz4qEKNJM9yc1Izo/YZlZbo9T5/vpLx18TurmfJeB/kBt7cITWx5Hh3SHv1fZ//RIXRz4EkLk8qYr5oVDmbkfMJBvY73HFnDD0wUCRTqIxYmqTXFiqvsVYB5eX2OCFd88sYSePPK4sQeRIKWGTIIh4wGC+r/Vxd6VgdHFrm0mXuQxNDKrapMHrhSng3LZxeao4kTaW676rKEoaX14KvicPN271liUffV/RU0ypKxmI/hs4ebY6RrG0cCzyfNaqlgouYGCN+vIEeHBXPKgtfmLoMz1uMps4BpNlNAEFF4JusCFGfvp74lLnmrj/2O9DDePRacVGoc5ec8ykH78Mu06RAEHgtrXT2ghMPgIbNVGQNTTQ6NS4xamvwzMYWFYR1TTxk0mXOi77aSB0v8Gt113UEz09D95H8hzw449qRjnuDIRtR8ObYZNc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,77 +160,127 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello Ravi,
+Apologies for not having done more rigorous environment testing beforehand.
+The reason I sent this as an RFC =E2=80=94 rather than a patch for merging =
+=E2=80=94
+is precisely because the change is large. My intent was to start a
+technical discussion. The core idea is that huge memory (THP) might
+benefit from a "reserve early, allocate late" path, which I believe
+could improve overall huge memory utilization. What I mainly want to
+discuss here is the feasibility of this technical direction, not a
+finished implementation.
+As for my not being a long-time contributor to MM, I don't think that
+should affect whether the idea itself gets considered. I don't care
+about attribution =E2=80=94 the final commit doesn't need to carry my name.
+What I do hope is that huge memory can get one more new direction to
+explore.
+Thanks.
 
-On Thu, 17 Dec 2026 12:58:44 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
-
-> Report submission and lookup currently operate directly on the global
-> damon_report_queue instance.  Unit tests need to exercise queue
-> ordering, wraparound, and busy accounting without disturbing active
-> producers on the global queue.
-> 
-> Extract damon_report_queue_submit() and damon_report_queue_exist()
-> helpers that accept a struct damon_report_queue pointer, and implement
-> damon_submit_report() and damon_report_exist() as wrappers around the
-> global queue with no behavior change.
-
-I like this change overall, thank you Ravi.
-
-> 
-> Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-> ---
->  mm/damon/core.c | 60 +++++++++++++++++++++++++++++--------------------
->  1 file changed, 36 insertions(+), 24 deletions(-)
-> 
-> diff --git a/mm/damon/core.c b/mm/damon/core.c
-> index 9e3dfbc54753..6f098a60860c 100644
-> --- a/mm/damon/core.c
-> +++ b/mm/damon/core.c
-> @@ -2365,23 +2365,14 @@ struct damon_report_queue {
->  
->  static struct damon_report_queue damon_report_queue;
->  
-> -/**
-> - * damon_submit_report() - Enqueue a given report to DAMON internal buffer.
-> - * @report:	The report to enqueue.
-> - *
-> - * This function can be called from any context including the NMI context.
-> - *
-> - * Return: 0 on success, negative error code otherwise.
-> - */
-> -int damon_submit_report(struct damon_report *report)
-> +static int damon_report_queue_submit(struct damon_report_queue *queue,
-> +				     struct damon_report *report)
-
-I feel like I might not be able to quickly find the difference and the relation
-between this and its wrapper based on only the names.
-
-What about __damon_submit_report(), or damon_submit_report_to() ?
-
-[...]
-> -/**
-> - * damon_report_exist() - Find if a report of a given condition exists.
-> - *
-> - * @report_type:	Type of the report.
-> - * @addr_range:		Address range of the report.
-> - * @jiffies_old:	Oldest jiffies to find the report for.
-> - *
-> - * Returns true if the report is found, false otherwise.
-> - */
-> -bool damon_report_exist(enum damon_report_type report_type,
-> -		struct damon_addr_range *addr_range, unsigned long jiffies_old)
-> +static bool damon_report_queue_exist(struct damon_report_queue *queue,
-> +				     enum damon_report_type report_type,
-> +				     struct damon_addr_range *addr_range,
-> +				     unsigned long jiffies_old)
-
-Ditto.  How about __damon_report_exist() or damon_report_exist_in() ?
-
-Other than those, looks good to me.
-
-
-Thanks,
-SJ
-
-[...]
+David Hildenbrand (Arm) <david@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=
+=8817=E6=97=A5=E5=91=A8=E5=9B=9B 21:14=E5=86=99=E9=81=93=EF=BC=9A
+>
+> On 12/17/26 13:17, Olice Zou wrote:
+> > This patchset implements early allocation of 2M huge pages with deferre=
+d
+> > promotion. It was motivated by vLLM workloads where large amounts of me=
+mory
+> > get pinned, leading to severe memory fragmentation and eventually OOM. =
+To
+> > address this problem, the following approach is taken:
+> >
+> > 1. Aggregate huge pages early, instead of waiting until the khugepaged
+> >    conditions are met and then doing migration. When all 4K pages on th=
+e
+> >    machine are heavily consumed, khugepaged can no longer allocate 2M h=
+uge
+> >    pages.
+> > 2. Promote to a 2M huge page losslessly, without sending TLB flush IPI
+> >    broadcasts, while still guaranteeing TLB coherency across multiple C=
+PUs.
+> > 3. When the machine is short on huge pages, perform a huge split after
+> >    memory shrink to reduce intra-page fragmentation.
+> > 4. Compact multiple partial huge pages that are in a half-filled state =
+to
+> >    free up 2M huge pages (TODO).
+> >
+> > Real-world test results in production:
+> > 1. The supply rate of 2M huge pages increased by 30%.
+> > 2. Machine-wide memory fragmentation dropped by 50%.
+> >
+> > Core implementation:
+> >
+> >     write(0x200000, 0, 14)
+> >            |
+> >            V
+> >       ------------
+> >       | pmd none | ---> partial fault -> 1. allocate pmd with partial f=
+lag
+> >       ------------                       2. allocate huge folio
+> >            |                             3. set pte0 with swap partial =
+and
+> >            V                                map folio index 0 page
+> >       other fault
+> >     -------------------------------------
+> >     |pte0 swap| null | null | ... | null| <=3D  512 ptes
+> >     -------------------------------------
+> >                   |   page fault in index 2
+> >                   V   folio_page()
+> >     ------------------------------------
+> >     |pte0 swap| null | pte | ... | null|  <=3D  partial folio fault map
+> >     ------------------------------------
+> >                   |   page fault in index 2
+> >                   V   map the offset page by folio_page(folio, index);
+> >     ------------------------------------
+> >     |pte0|pte1|pte2||pte3| ... | pte511| <=3D  512 pages of huge folio =
+mapped
+> >     ------------------------------------
+> >                   |
+> >                   V  later it will be lazy transferred into a huge pmd
+> >                 ----------
+> >                 |huge pmd|
+> >                 ----------
+> >
+> > Olice Zou (5):
+> >   mm: thp: add PARTIAL_THP base operation and configuration
+> >   mm:thp:partial: add partial large folio fault and partial huge pmd
+> >     transfer
+> >   mm:thp:partial: support transfer huge pmd
+> >   mm: thp: partial: support deferr split partial huge
+> >   mm: thp: partial: fixed some pte leaks of partial folio
+> >
+> > arch/x86/include/asm/pgalloc.h       |  18 +
+> >  arch/x86/include/asm/pgtable.h       |  21 +
+> >  arch/x86/include/asm/pgtable_types.h |   5 +
+> >  include/linux/huge_mm.h              |  31 ++
+> >  include/linux/page-flags.h           |  16 +
+> >  include/linux/rmap.h                 |   8 +
+> >  include/linux/swap.h                 |  10 +-
+> >  include/linux/swapops.h              |  20 +
+> >  include/trace/events/mmflags.h       |   9 +-
+> >  mm/Kconfig                           |  17 +
+> >  mm/huge_memory.c                     | 764 +++++++++++++++++++++++++++
+> >  mm/madvise.c                         |  14 +
+> >  mm/memory.c                          | 113 ++++
+> >  mm/mremap.c                          |  11 +
+> >  mm/rmap.c                            |  74 ++-
+> >  15 files changed, 1127 insertions(+), 4 deletions(-)
+>
+> Hi,
+>
+> please explain to me why THP maintainers and reviewers should dedicate ev=
+en a
+> second in these busy times in looking a hacked up, way to big RFC impleme=
+ntation
+> from some random person that never contributed to MM before?
+>
+> Especially just before a well earned break?
+>
+> You are correct, it doesn't make any sense.
+>
+> So happy holidays and /me marks thread as read.
+>
+> --
+> Cheers,
+>
+> David
 
