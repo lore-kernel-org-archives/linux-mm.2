@@ -1,97 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E4BCC606A697
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 13:06:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB489606A32D
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 13:37:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RfAfe1jm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XBpLfnAH
 Received: by kanga.kvack.org (Postfix)
-	id 07BF76B05B1; Fri, 18 Dec 2026 08:06:17 -0500 (EST)
+	id 72AB96B05B9; Fri, 18 Dec 2026 08:37:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 02C5B6B05B2; Fri, 18 Dec 2026 08:06:16 -0500 (EST)
+	id 6DB6D6B05BA; Fri, 18 Dec 2026 08:37:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E840A6B05B3; Fri, 18 Dec 2026 08:06:16 -0500 (EST)
+	id 5C95B6B05BC; Fri, 18 Dec 2026 08:37:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C7B786B05B1
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 08:06:16 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 0A4A9A7E06
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 13:06:16 +0000 (UTC)
-X-FDA: 85557127152.06.13AB733
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 5B49EA001A
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 13:06:14 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RfAfe1jm;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 2400F6B05B9
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 08:37:38 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 77F311C412C
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 13:37:37 +0000 (UTC)
+X-FDA: 85557206154.29.4474FB3
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf30.hostedemail.com (Postfix) with ESMTP id CF3288000D
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 13:37:35 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XBpLfnAH;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797599174;
-	b=u9JtN1c77ZF8e/Kb36z6/Z1xW7vzpufRrVfiY+15sgXq9sivco/vLd7kHmJQ/4ZK73wRCI
-	PCLNnFIOJ+kelIr+9aOg3Xaj10vfeQstgRtE/C+8ETPISazh/aYfk2kZTy3bAbHd8uNXDV
-	GZ1UHwuxGm+cgChAdvRZNzvpd5B8JyI=
+	t=1797601055;
+	b=100ewQbL395p7/xrN+dblXHQO/BAJPB10ZZlFCCluuXpPeWSymQJzNC3icvCdRSw8xyeFf
+	J6d4pg8KyjB8YnhreqWT+Jf0/4KZh3mHzkgYzI0U2lzRhgGpbcw9zfW77P+BHyg9JJdarz
+	Jz0E/KybXm8kIUbmBnpsxyntDHtbftM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797599174;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797601055;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ZhRfwJEkIzY2k2qdlJbo9iSA6CTD7UrXEKgETo7RZTE=;
-	b=CC/xbuxxWLuQtfKod9e04vyAmZgqd6EsS4zZ/bkaa2RRgtT/ARc2myc+zh2IOevXrXVyR+
-	daSwsa5jFN5tirwu6T4pz5JsftQ8sST5YTkcuQNmTxeKDKAkUKqMBg1sjo23VSqXzcnQYx
-	8y8ACJMnr5IFAspoFaV1Uo38zMnWuoI=
+	bh=+ADtTjA9f331ldkr1VwY8EoGTGzosLfavnzzBCAHEcM=;
+	b=Q/cjdIptA6CxUfEKvuZe3daC0tpe5BLSNcNOdps4PqEPKuZe03HJ2ChdOPYSjkNNXE1y1H
+	RoBPg5N8dh8JlOUptUQE/nE/nacXPiEgeOMKplnv+7AY8TF4f07dttKAFrTXCQYhty86rk
+	tVFm/sFgKSC1vew+zQ3pSLsS1bVrAKE=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RfAfe1jm;
+	imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XBpLfnAH;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7D80D43EEC;
-	Fri, 18 Dec 2026 13:06:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF2581F000D9;
-	Fri, 18 Dec 2026 13:06:10 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4A86260E8E;
+	Fri, 18 Dec 2026 13:37:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 136131F000DB;
+	Fri, 18 Dec 2026 13:37:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797599173;
-	bh=ZhRfwJEkIzY2k2qdlJbo9iSA6CTD7UrXEKgETo7RZTE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RfAfe1jmTU0kt12za+NwodfzM+PVSLerV1mgICd6KOsvbNTjdtUlZN1hTxcybkO3G
-	 wCQ5ZHPv0BQ8dod6nR04ra662Zc3iJmmB146uZHwN+BZvmzNWW8l/9XNOOkQCU5dc7
-	 +xcOUwM0orjmFRGnnWLiSvuo3xKirsy+aKfnO9SmYPN1mfo6T9S4d3LRLgo9982lW6
-	 bRtiPOKY4VYztroBFQy/rU5oO3N30qoLr2HfSdnCjm5mug93DMwunSefDVyxxiisS9
-	 7iSCERsDHaErOrhOIuycS4H9ZMQLiKOJN525FjdQaQtr5m07wqKwBxVh4f+z8/DxGA
-	 uQB7FxWV6u6lw==
-Date: Fri, 18 Dec 2026 14:06:08 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Tejun Heo <tj@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	Oleg Nesterov <oleg@redhat.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>, 
-	Zhan Xusheng <zhanxusheng1024@gmail.com>
-Subject: Re: [PATCHSET v2 cgroup/for-7.5] cgroup: Give processes their own
- cgroup membership
-Message-ID: <20261218-lebewesen-knabbern-erfreuen-6d2c4eb51b8f@brauner>
-References: <20261215205342.1042564-1-tj@kernel.org>
- <20261216-jungunternehmen-begeben-rupfen-5c7263dfe959@brauner>
- <20261216-gewollt-dividende-hergab-6e16e2019632@brauner>
- <f5d178cd601bcb1bc1de4ec735a2c67a@kernel.org>
+	s=k20260515; t=1797601055;
+	bh=+ADtTjA9f331ldkr1VwY8EoGTGzosLfavnzzBCAHEcM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XBpLfnAHfvYhjiUEsNTwhEZRZ3I49Wox5WYxBfQRkMAoAUJahJGA3Fr1JOyYGYjsr
+	 Gw4NxkIPBye5RxB+LSr8hJ+ALfNVHodoVUmF78v1Uci4L0VERGKdnuK7Gvt7YLJF7k
+	 Hgs1S1pwHB8nvx87zgLNnEQnEjjjg2ngPoOsT9xNBWzXvE8XbnpTOvKJqNEKT+haNs
+	 qxeIf25X2dXoRrIDxEXokpVoJdJEZ7+JUb5zJZUetbu/eYSYDdgLc5W+pIuOT3w31N
+	 NLBtmEfb3TvoNJt1CDOmmB8He+9BEUtveOOu/hAJ01P+5WLQu6lIRqQyCxSUCroiE7
+	 3Pe0xBxfebJIg==
+Message-ID: <sashiko-outbox-277802@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] mm: remove folio_set_referenced() and
+ __folio_set_referenced()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Zicheng Wang" <wangzicheng@honor.com>, "David Hildenbrand" <david@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>
+Cc: "Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, "Qi
+ Zheng" <qi.zheng@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Axel
+ Rasmussen" <axelrasmussen@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "Liam R . Howlett" <liam@infradead.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
+ Hocko" <mhocko@suse.com>, "Matthew Wilcox" <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Hugh
+ Dickins" <hughd@google.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Ji
+ Zhang" <zhangji1@honor.com>, "Tao Wang" <tao.wangtao@honor.com>, "Kunli Lin" <linkunli@honor.com>, linux-mm@kvack.org
+In-Reply-To: <20261217133700.659986-3-wangzicheng@honor.com>
+References: <20261215094233.2328761-1-wangzicheng@honor.com>
+ <20261217133700.659986-1-wangzicheng@honor.com>
+ <20261217133700.659986-3-wangzicheng@honor.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <f5d178cd601bcb1bc1de4ec735a2c67a@kernel.org>
-X-Rspamd-Queue-Id: 5B49EA001A
-X-Stat-Signature: 68htyjs3wzqnigiopmx5xpu4hnsa1bbp
+Date: Fri, 18 Dec 2026 13:37:33 +0000
+X-Rspamd-Queue-Id: CF3288000D
+X-Stat-Signature: iue47jpzo9gemmu1egr8zrpza3tp8wf6
 X-Rspam-User:
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Rspamd-Server: rspam08
-X-HE-Tag: 1797599174-673485
-X-HE-Meta: U2FsdGVkX1+rO/XAk8Sg5vrn7A+RhGW1st08IHgSuaUIvgRTyZ2ZGPlj2wn67vPAB0WTFPqOyMPGqUk46y7qOniqXJzUICja6rXcKrg7iWOCrFFFgF1clDH1DnyhCMRTTZ9UW4xwi+0W03WRT8rXQ+DhliO5uCms8nUb9xeS2Dh2rONQoZorvWOTEcQjW2jloqmg0DT7IormkgQm+MkZ1P3RccNp7CLMbRIzqHWLQj6MegPtK5thCruZSphNWhcwV87VupHa1zpf+Cwdv9D8UTIqOVlIMs6kR3Ph9kqyEvNhp/JAa9z3nPeaE1lc8Jax5a9M2fmgPPBF6HAVPVhf1HT0sVu2k5ivSAjPxUFFgZgzd1uATHKiJZWEe/KJiz7KTW7Ri8amLK72OOwBUXDIh4n2vRXhHSp/con9rcXLXthBelFH8qKeZnHs6f9BGQkNIwE5h+lsmyfi7Kc1a1u8hceicGtKdGjnLdUjr2gpZoSwxTjY/Gcc96pHGbLInwIDfzCrIzROf0uodekQkhykxoEqklTEEYivf/uf2FOaZ2NxdknnJW/HQJ8oumHSPDbwC/u66DBKVRgY/shAl4JnQQHGKpc121JVWmDmoiRcnqxHHNBLG4a7Uo1vn2GQrpJuPJsYCX6GH++4zdPEJvtellvn2luQF7HlPCliFbuYoj5Ip5DZoNemzdPZvdI3sDMkPEYWbNoEwF/ZHCD9LJ7xqYD86YNuj6elf4U5+FZYH2FpB0VRkQK3RDuNRKlSnsqhaYpudmwc8fTY5OnSLEi+QKUggJiXqw9cHg58qzyvmagpiHriYETqWncTDIUoAWJMNJgNG/W/kvty3Cxz/gEQwSlJuNLow+R7+v+ippdmkJK3gc+1AEOaO+pmC+8VeQJ+tNvuKgPCgBmmgzdK25AvWaM+6UiX1auQCzSQpIDAldB3vj1epGFKNiU/YYQENmSMDxA4ksjhonXxY7ImZ9a
- vBTySBJz
- A0q44wkZryAEh503p9h7haMws5MrK7WFDzY+ubSX4uxCcIQi4NUOXd00MJBe0t0Wf3CrMsqT64E0Oye6Av/DYwJSI7dYQ/IXgKtKzqjZ7IJVLlHJWXZbK/Z0c866i2bvcnQjIvWK0PgJtsiW8rkNs5iSEGpT3aeT7DQfNgKvFysBD+Gd6FvLFPMkX7CFwIIlN27ilGbeJ5wXGo269HJ8FgjorCBt+ZJ9f5X0vZmWr8xoDFLIqA2gwVgG94ctsthtKY3nZ6azIz0Kliu0exaheqCEnMiL/GEcz2o3Habd9UlUvYcO8qdLTPi0dzV7P1g5UICN8DhcVYNnT0XeGwoozsjhyy/wgvwatXQ1iv7reanknWuZQY2qK0fovhmYE2XTYT3pt3S98l0bCdmAaE2/g9fnAsIt2CqyYw3PNC6VXG9xACinqcncNbNPvhM48ev/kbEBN10WV0wHrvidt3wHgJ2aiWBkTA27Cnklh/dgz+4cgibhdjcYKzCu0xI2BVR8YGpAJ8YDTEsTMa/G2yLR2sFkcdQ==
+X-HE-Tag: 1797601055-507247
+X-HE-Meta: U2FsdGVkX18UX8AaJe3olXUnuUCr3wt8nGZ5NjJ2RnO/zjgeYDQye+ZWcAe8pp1Asa1nraVmweTtDdHQ0T+xSez+6bopIzczCB8YQazOSay6Czxr99QhlXLZ8Z7Xkeh/q36Ym1yaSFGm1+S/zq+hriZZrU2aKdXQfrxeK9mli+40B1CpTNS8IEhtLNr3dIo2lzMGOkLGqQOUPn60AxJGnOXgw8/VrrraQoqBTxdXv/o9gv5jwAY5wQRFhPpU4M26PhJXv3zhR/Gw2j1D9q1MDsyUKullKDLP+Tl6+vsuOFFvTygLuKa53adrpSmsDAQ2zrGkjFZEq1idSum7ohm/9am7xqnh5PSa72kHABTXXyFcX1AcR5wss8+7TqAs3B4QCR5nTSCebykmSCuv67ig1PDlVttSFuOBMtSHKBTy2vJEYPx247S62IaAupoamp6S1O1FZDF1DEM5yIIbvu/ZT58RyJRS1YjqfpZ8f2tfIg4bmWW6E3dDqjIB5QmRyiduzib7MEWt4cH4Cd3+GpB5oc8eur4vbwBgPu4QzyEdmwPfjfQHF7oZcCZiG/UcAaZ3xLNTdu3LZQQGJEGqa0uEid/KlVJvbNtp6tMf4f9O8zGgYMWLTxcb/+o5O5deJXHdq3bvo5KJeo4v9cP1zluFOJT+fMwqdMqIa4DUVA689PovrtKhIdEKb1icjLDDf4jCuzULfw5JFHVfnmKkCVcRtiUKOuz26n0rEI+ZmpLRJQuQUE85G7tIVYW1NLXaLPiMn4eZHO1LaIXAQ9MP8OLnai8rd2dJbEJLkV7AEOUBwdh2++o2NrGLTqZsL1Kp5z8kKPEf3HVEARjImnlnqE6KFOxWDF9CxIWpe5Il6R9xzWl4Flucno6Vb+F9Hpq/bO9dT7YVDty+A32tTbAIo78jFxNOmDw+i9GoarqgfSEPPysfzVG4gSjhZAU4zwL3o3Wp20rOMjieJzxbG8wWy6y
+ PmfYYbfD
+ w6bbFG0dvF+2lZD0+8b07vlTOUWZM0CVlIGVKC0agUThmWQKhQVgwZqo6R2Gd8mED0Cn528xnlgMkQ2W/EFnvyfvXii1d2IrY5083ZKwJB8YarlKuzMPcYZTHb+2qrEHiiqPxGvDwlBnjdLMIkbwkhfj05xOYmOl4nXblhURjJ4zB+9887Ic+EoyIfxqMMwss4glt+36FSEf1gCZtM0LM/Jht1zmx0bbLvByZ6cm65tHLrj71kgzAAL/OU7ZYwpEtGo/vSHvQ+Q5d9QS8tkm8YcnN+/p+VZmuuCGwZ+DsydwvHP2HrpppmtRkptK78aZXqZLV5/RKEQYF06H/dxgn/EPH1ewy5bQN77a3cwUlOFkUL9zQTnD4LEzbrAdUxFIKkRGCSiBvbqJeNNjt2+1Xieop6oSGa9zdvjzVcxvdiEvBCYLCCxYmIRGVb1EWbWvbhVzVcGb9Ja9XYRNELPeUmej2+O57ThuVwGb/32v0kXkEUKK5WCtFct6WvXHvqeJvXyrMuby3VZE2pafhjbhJNCyd2JtveAzdg+QqcrQTIgxg0gdnurCvRMJF+7BUPzJ2yKF6SjLbzxjY01DFqqWLtpc2GGNDLNQNcAg1FzhaXigQQqIk69CB6yW1k7TYu9qLV4T3Rd31G70zu0WTqtcLuiCTTSgx+krgpthAi4+lTlSoyl9PtqhjbSXI53LYv4X/JcAIlbS+Nc5L/oH/ewAyNrOEqkJ6R6JzEF7QLnSXfTTpw9AdcUwmsfG/+IibqYedxPsdSiTfjtJKa02mJvga0SMgnAAdjL+H3CBQgKTzEqUXJ2igVcd4qiI2vEsXyKYls4RyENenq9VyZyz4IJSvR53U6a8ZGZwLWUwZ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,41 +105,92 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 07:03:26PM -1000, Tejun Heo wrote:
-> Hello, Christian.
-> 
-> On Wed, Dec 16, 2026 at 12:35:04AM +0100, Christian Brauner wrote:
-> > In general it would be nice to see perf numbers with this type of
-> > change. I suspect it's fine but it would've been more reassuring. :)
-> 
-> Fork and exit are the only hot paths that the patchset adds work to, so I
-> measured those. The test is N processes each looping over fork(), _exit()
-> in the child and waitpid(), in a cgroup with cpu, memory and pids enabled.
-> It was run on cgroup/for-7.5 with and without the patchset on a 24 CPU and
-> a 192 CPU machine, with each kernel booted twice and five 10 second runs
-> per boot. Forks per second, median:
-> 
->   24 CPUs
->      N      base   patched
->      1     10104     10140   +0.4%
->      6     47307     47228   -0.2%
->     12     78110     77486   -0.8%
->     24    103842    103122   -0.7%
->     48    105477    104782   -0.7%
-> 
->   192 CPUs
->      N      base   patched
->      1      3145      3184   +1.3%
->     48     55858     55625   -0.4%
->     96     44898     44396   -1.1%
->    192     38828     38660   -0.4%
->    384     34642     35324   +2.0%
-> 
-> Other than the last row, where the patched kernel was a bit faster on both
-> boots for a reason I didn't look into, the differences are about what two
-> boots of the same kernel show. The same loop with pthread_create() and
-> pthread_join() isn't slower with the patchset either.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm: folio_check_references() skips PG_referenced during MGLRU
+  enable switch
+- [Low] mm: stale non-atomic claim in folio_mark_accessed() kernel-doc
+  comment
+--
 
-Thanks!
-Christian
+commit 723bf140c19f72434215d90e0dfec55e02f50751
+Author: Zicheng Wang <wangzicheng@honor.com>
+
+mm: remove folio_set_referenced() and __folio_set_referenced()
+
+This commit removes folio_set_referenced() and __folio_set_referenced(),
+converts the remaining callers in __filemap_get_folio_mpol() and
+folio_check_references() to folio_inc_lru_refs_fast(), and updates the
+related comments.
+
+> diff --git a/mm/folio.c b/mm/folio.c
+> index 367627e85b31d..0316ac99e076c 100644
+> --- a/mm/folio.c
+> +++ b/mm/folio.c
+> @@ -387,7 +387,7 @@ static void __lru_cache_activate_folio(struct folio *=
+folio)
+>   * * active,unreferenced	->	active,referenced
+>   *
+>   * When a newly allocated folio is not yet visible, so safe for non-atom=
+ic ops,
+> - * __folio_set_referenced() may be substituted for folio_mark_accessed().
+> + * folio_inc_lru_refs_fast() may be substituted for folio_mark_accessed(=
+).
+>   */
+>  void folio_mark_accessed(struct folio *folio)
+>  {
+
+[Severity: Low]
+Does the "so safe for non-atomic ops" phrasing still fit here?  Unlike
+__folio_set_referenced(), folio_inc_lru_refs_fast() uses an atomic
+try_cmpxchg() loop.
+
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index ca2b39ccb1f35..57bbaf7297749 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+> @@ -1162,7 +1162,7 @@ static enum folio_references folio_check_references=
+(struct folio *folio,
+>  		 * so that recently deactivated but used folios are
+>  		 * quickly recovered.
+>  		 */
+> -		folio_set_referenced(folio);
+> +		folio_inc_lru_refs_fast(folio);
+> =20
+>  		if (referenced_folio || referenced_ptes > 1)
+>  			return FOLIOREF_ACTIVATE;
+
+[Severity: Medium]
+Can folio_inc_lru_refs_fast() skip setting PG_referenced here while MGLRU
+is being enabled?
+
+During lru_gen_change_state(true), both lru_gen_enabled() and
+lru_gen_switching() are true while lruvecs are migrated.  Because
+folio_check_references() gates its MGLRU path on lru_gen_enabled() &&
+!lru_gen_switching(), reclaim falls through to folio_test_clear_referenced()
+and then calls folio_inc_lru_refs_fast().
+
+folio_test_clear_referenced() clears only PG_referenced and leaves
+PG_workingset and LRU_REFS_MASK intact, so refs is not always 0 as the
+commit message states.  With lru_gen_enabled() true,
+folio_inc_lru_refs_fast() returns early when LRU_REFS_FLAGS is non-zero:
+
+include/linux/mm_inline.h:folio_inc_lru_refs_fast() {
+    ...
+		if (lru_get_gen_flags(old_flags) >=3D 0 || lru_gen_enabled()) {
+			if (old_flags & LRU_REFS_FLAGS)
+				break;
+		}
+		new_flags =3D old_flags | BIT(PG_referenced);
+    ...
+}
+
+A folio with PG_workingset and PG_referenced set (refs =3D=3D 3) drops to
+refs =3D=3D 2 and is never restored.  Although folio_check_references()
+returns FOLIOREF_ACTIVATE, lru_gen_add_folio() clears PG_active and checks
+lru_refs_is_active(refs), placing the folio on LRU_INACTIVE instead.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217133700.6599=
+86-1-wangzicheng@honor.com?part=3D2
 
