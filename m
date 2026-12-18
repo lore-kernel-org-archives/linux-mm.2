@@ -1,100 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A1BAA606A32F
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:47:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 22CC7606A32D
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:49:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWi6/a8b
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=liQllOWN
 Received: by kanga.kvack.org (Postfix)
-	id 339B86B063E; Fri, 18 Dec 2026 14:47:36 -0500 (EST)
+	id F25736B061C; Fri, 18 Dec 2026 14:49:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2C3426B063F; Fri, 18 Dec 2026 14:47:36 -0500 (EST)
+	id ED6216B0621; Fri, 18 Dec 2026 14:49:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1B2D86B0642; Fri, 18 Dec 2026 14:47:36 -0500 (EST)
+	id DC4D86B0622; Fri, 18 Dec 2026 14:49:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id CD4E26B063E
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:47:35 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 3C0721C3BD7
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:47:35 +0000 (UTC)
-X-FDA: 85558138470.04.B67CA65
+	by kanga.kvack.org (Postfix) with ESMTP id B626E6B061C
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:49:57 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 37E901C438B
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:49:57 +0000 (UTC)
+X-FDA: 85558144434.02.E6E4FF1
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 734DB4000D
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:47:33 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="RWi6/a8b";
+	by imf02.hostedemail.com (Postfix) with ESMTP id 712DD80012
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:49:55 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=liQllOWN;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797623253;
-	b=1k9GJhlWMP2uBJ9DP2IyFxIsXr4C4I81VkplOFB6ERIRMY+MWbQCRC4Lu3d0W9jfL0GVwJ
-	wpSwPyIvPHcXLy5s3lCTUSAg3ndWw92TEAQycHLQbwAkLha2E6GeZgNQtr/Rj7T9XlPpTT
-	XNFSAM409chc/MAdW/IN+M4c5oMC2Og=
+	t=1797623395;
+	b=M/KbsQDqOebUkrgo5b1svdCsUlYY1MIOszlRWsGHjzAp/YtZ79vLzfBiwfzlLK+fHZg9K9
+	QWRKtoRidv8MGJor7LrusEoDlTmXkCkjDCR9NocIuyGCqExcihf+4hOZ0onsF+aI1j9mwD
+	Qhl995AE90BMEf5ZtG+HTibwYogmrC0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797623253;
+	s=arc-20220608; t=1797623395;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=PSIlVNeMv6x6dzXwL7SJNbLMJIwjmazmsIJTTgOYht8=;
-	b=4t+QYl1nsPqDjS3HhP58Yqu1hcVaJjyt5PNwC3nSqJHVxFAfl3ifBOkEBCKgmEpjDS3dPV
-	lOJTSurzdeKyD2npt2TxPSErwfIfSXV03cBGIYEppkn9k/BptnYCi44aCtHV051ELFwsd5
-	rPaVa0GwALDJHw3KWEkri3MrMcP+9j8=
+	bh=CjTAhQ9WOFWXRMnGdzPUxZO0Zzwqsr6UiEH83d2w8jI=;
+	b=xncETEwFu6QOlmIAB1hiCAaSYdYlm7D+zkv83k7AY+ALCC4srE3SStQBVtQJ0sdbjMAhVE
+	6dY4tmmlSMEALdiC0caPuBQsS5SOOzkaIn76IcF9D+EA4ue/aKxMdYHT8IY9oZ/Id71/MV
+	gEQi8rIPS2AAVe0jYd11TkALTa4Y/lg=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="RWi6/a8b";
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=liQllOWN;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C645142B27;
-	Fri, 18 Dec 2026 19:47:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEC1C1F000D9;
-	Fri, 18 Dec 2026 19:47:31 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8DDBD418A6;
+	Fri, 18 Dec 2026 19:49:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91A5B1F000D9;
+	Fri, 18 Dec 2026 19:49:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797623252;
-	bh=PSIlVNeMv6x6dzXwL7SJNbLMJIwjmazmsIJTTgOYht8=;
+	s=k20260515; t=1797623394;
+	bh=CjTAhQ9WOFWXRMnGdzPUxZO0Zzwqsr6UiEH83d2w8jI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RWi6/a8baKfPnE8k2TPUKeM0pRogQFEDzQSgrmf+7uZcUbprclGEdrO6XqKLjm5x9
-	 0hmtIUw2mWsrg0tWOJxg8lKWVV52EcF/mbskoZo/6poRXuXjOMeRg6vI6/SK2jhpF/
-	 RWeqGCl7uJMBtJe3zxSLyfRJq9Cf5r9X/Qbnm+GhSmNxbcMEXWyS94L1zvSAFrzFuK
-	 ujW9kCRbQ1reSy9fbpMdUDi7f9W27asszK3Al5tLyDMlGd8/MfLgHQluMgzQG+Z221
-	 cC0aIKwQgNp8sCaWP3sAGCaYYQmYEc+KQWAteTPOMESnFkFgW6LgOtPaXAr1PVheez
-	 fQYw50DbIfA4Q==
-Message-ID: <sashiko-outbox-278574@kernel.org>
+	b=liQllOWN+4VUX1czU7UtdGtOrCLGnxvC6f+5ppdHgkjNiMibXRhpBB/WEnQ/w6hYg
+	 F4lqTA8432IQxoVSPjhjMYlbg5J75A7+ysfJ2m3INeFlBglLfy1tl0FWvFIRnkg65Q
+	 UhkuA+/CklvAv1l4kaZZstMZVOZeYS5VtvMjVSdN/x5CFf1owmXLpL2EnPHzOCXh4C
+	 wfHcvTf4QcP+DbuXkn4o2/fbX/XkbRcBmVd/wpJ36ShoOoupaqVAjXfrRoZI+wyV1J
+	 ltEudqhYKRX0XxPM+svqfcqV89fGRpUAZpjS002B5hRCU3geLhdvBjzDA42udGk5Dj
+	 Tntg/o5KtwLLA==
+Message-ID: <sashiko-outbox-278577@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 29/83] pipe: tell tasks that ran out of space when a
- reservation ends
+Subject: Re: [PATCH RFC 33/83] splice: read into the private pipe when
+ filling a pipe from a file
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
  Mason" <mason@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, "David
  Hildenbrand" <david@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Alexander
  Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>, virtualization@lists.linux.dev, bpf@vger.kernel.org, linux-mm@kvack.org, "Jens
- Axboe" <axboe@kernel.dk>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Axboe" <axboe@kernel.dk>, =?utf-8?b?QWhlbGVuaWEgWmllbWlhxYRza2E=?= <nabijaczleweli@nabijaczleweli.xyz>, "Kir
+ Kolyshkin" <kolyshkin@gmail.com>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-29-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-33-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-29-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-33-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 19:47:31 +0000
-X-Rspamd-Queue-Id: 734DB4000D
-X-Stat-Signature: 4k7dgudj9q1ffnpgzgrmhgdh5h8h1fwz
+Date: Fri, 18 Dec 2026 19:49:53 +0000
+X-Rspamd-Queue-Id: 712DD80012
+X-Stat-Signature: pn7gx9ptb89s4juqxw4j8fackbw155u1
 X-Rspam-User:
 X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Rspamd-Server: rspam08
-X-HE-Tag: 1797623253-896977
-X-HE-Meta: U2FsdGVkX18xGRvT+isA4Rbgjh8A7J+VclRsf+JdH26z5DaAJmr1w52Dv78jGnxrPIYPhDdH/6y26HlymXnQQS2C46R5YdXIGdzzimV000WIr3mmvOa8UFlF+xyAGsvc8N0aQYJ6XPXTdYYo2EshF3Igi6C+Y52LiSMx54nig5fkw+ehktFpaKZX3FlBy+iMdZeLqLoBh06rBHB8DCN8nCWYll/spHYUL/Fq+FUvr2J0dYcXsjzof0jMTLmDzTd7yYoWM5M553w+zZStD1IoR01Ku/qe8QCKfgOQl4RdYzvI/oaD7aDnfHnrheoOUlqX9RP3bxDmg3zZgsFgeNf9HggEaD/sQkNAbjbSR2G8EXvI6UjtqqMdly37N0EqP5/mdqDZEtQ4Qv+Kv6T93XAlJGMxjxeDLRL/GL4DDS+bkgbmONi5SUg8WtlAB6oOE5WESzde68/EbOcWiYiPxWyFZKnpybjiOVFeC95WFjkXeYK0oPb+LSZGwxLi0HkDhx5z8lDnRWD9UT3ntHdqFxVeipQT80UnxnhSFeLFaKXZGC+yWgRJDhtBPW/McDpzo43qIX6j7qV2Pv95juh+bWzKpn/biEBow8maOkL/EFT1JZ524LUNvWkLE7Z9msO18vSLoP27mJfDCA5k5N1+skDMrlDIaGwGxJ/ElPrXEluwMKmdFsR7anZ1xavtzeqzM5/L0Y9uHmgaliYO2dahpH4WOPoMD8SahQ9LBZ8wQyGw7KhqhzTnE0QXVeiR/18BnpadAeP1tYo1CdLE8AfART9qOHxYmQ2WuR2z0QoShJdqD37Sxd011tQylSWjKJDp6JP+KFLBeUzuL+HYzIPGDwIrQ8XB/JeT5O7kp7NQ18ptTtT7EggLoYkciEgBxPRkvl7ncRH9pAKpcSevI7C2dII7Vq8AO+wCQg0PT20D1cQjhStMcQ2gHmjqHeSTl9k3CtymE3ksYdwjbe1WdkDXiNU
- lIepatja
- T2VKpmAmo6oNxSrMXLv9RXmDAe4XQqx7GwCbVpMvalVuyH6t4zZ4hoaBNAAPi23YGo6/FG7pDkrbLh52QH1rNfOa+4HjlYCxdMbpTmrM8qrJNvYjaH2yjmuCSafUYbu6V+VCVc0nh5j1RH5thn1zj3C6MqmUwEpc6XkYHoG22lf23wROdseDKVckmpZ43Eov4PuPN5SaDjsw2pes7t+IHKQQ2ahnk42TB/qAUWoaKbpnGT4NwwGxtdi2XHE05nLcO7Wb14omRq1uTuDr/41+7tBkehBVYB09B59dPewaCYb2SBPQrGmIx1i5cd2bfTOAKk0UoKImZUnTWouMGI1v/zhY9SSosTHFs5J5wgwbSS4vEXXNWiWhvU2OESHR1Q5V4Pl9X8b84e+trUHIhnAvnZK2m8+hUrXOOixjU1smzsCqWJvRv9/sMpZtbiXud7JCR+yDAINWaAi0CXTzAoxbYRvj96ng0NhjYQtSDuUVo/9Iy6oZnj3FBS6YiFKCN666n2/jyxakrAwjnf8C+zcRG2yJzxz7qzPK06RRq2iy6JAAoIIEIIXLVqS8F94QwXiueeuUwU6hgnB0oAlPawza75wqdoHsSJYmzLzylvjSxBpKHrpiPiWPE7KZCxDjqT5NIo5ZrYO0siJrPAvumJSbxHzqu7Xk7yXOXy6TMLTGaQhaF/P26BKJFxEXRktgxE+D3H3Pu+AibjSJb/GiuScTHyAF5ZUEAxM+mcjs77wIBw54ufAUanJeOd86IWH8sHD6VvZBbN49ia34ujbxDyAekSnLkmQ==
+X-HE-Tag: 1797623395-852013
+X-HE-Meta: U2FsdGVkX1/wubcIjjunDvHOGtFA3ESlqieMxTFv1YtzLMIxSaPsPShhZPMCMVnaVwamJ05/yyWsge+AHHpmIgHGJs4+jEvCp5e1gQD3+INAlAZE9+4tvJSRLkT7QKBiZIB0UFD81OauxVSjnmgnYjY2P28eI5ykCMTzAGD3PAia+raIFIMAWrXhcZk5OK3divpS07Q/niKbiebAdYuS7FK5ogaf8NMobUSgBgPMmRTai9t8s/G96OX0GJjyZbtqcrjZyPpcao+1QGdhY4v2nh3D0aqGaw3gVe9gu27gdw/ogBqKlVOer5h5PXnomcZjI9uci+H4egZ9aRYNZjFaPKYKgDVF86QUEl8d0Mbz4YmRBYGA39ZyKMX965clPM5nbeq4mxlJtcHpBHLLvCuWsn65d9ANGQ6mB0SYcmuXmauDUvhtoM84l6VEFcWCzvuu9670ZDbnjslEpp6RvryC8Wqp3omd2UpYmAM2sJ3lb3r89C7I0UWZ1hS02QB6aoveUREFWRcMWdXTS9iPKEWxJSl046C74FlrKODalx6q643K1JxCcrkIVTOqOs3mzR1J/bIv5zBY/vXnDnovZNvPmmjHWKtNV8RIVdOYRKntGBeT51kPRVxBw0TqciNGhCbtVeg/XG4kmJyBpCcE/+eLxLqeoIIY+zMfwfMQ45LlBy4NeLIL3zDrOBDFrkuazB9SEZ7WCTYE0scBMMel11IvYiYZKv4Y9T8ATc1I6hQl4MHnGJvEatHPRDaMQMakVmGx7OXg1ZyzoiIQFdFSk1Lf3SwsHmZRWxVOraHqxzkzzMs0sdDKK5vA7gSU0TpZIE/56OqAcUmnyEDA3uA9yp/H17LSj1xiVwfAfjMfzB/0KaCrAIxdmsS2aDyJ3IP0R6dRgtryXo0u5Gq6QWBrUMM6XOG4VZ/x3LnDATnE27oWKj6bYoGeMQl3sD6FGqe8HZ5a+aVoS2n7pyCMn+Ir5E+
+ f7PdWFYT
+ bZrwYClTaV8Rbx6eocq7sS41yN+iiye4/TiqiRSsUxmseAcNIWQMoCVaJimrs0jxY8j2ydcMWppaeVBmt4Kxzw1XqmXigc5kX3tSGffJt8hf6HwGx+l7qC2mh7Gv0tLWI++LlpaLuay2Hl4Z+Lg5tBcIMTAv6NP9BtDypbfU0OE5Bcoo0TzM+ELdcPFV/5VDkWVPT1XQ9AJWGzTP6oFTuHMhi19XPC5AYo8O5TT5+4UCnSbx4iJM/kkyanYcUvII68AX75h0oGsRAkykYdw1ptRgwmkfxwYKofcOH/77ZVwNiue1ZJZqta6Og2TL/x1Ul5swrdK1NZaUtGj3exMo3W27USBWquAJXFROUdvyYC19XKi2cDVL4lcCDK+JIzAPhxivFlxcOyl7FNUF8+XFgcGs/WY4mVYjRd84lXGm79NL1Utv6ho48S1DbtCgL0KkfXmkbhiOunqPAosw9NUePrOxHjGFKXVNYgyR/VCkMLY5WwtKACEOdoZQw3Uii89TWmklgsFkJvWg9SUuGaGl4FzqpUaUnfpIE/xG26t635LxLDqAqJzzqQGpbVD8NfG+ceTQeVIZaNEcKXRAvnV+tM8V18AAnbUb4pl7sOAzzQcha/90kaTZPSy93mMUiTG14D70ZSU9aaQqYf3cFBx3n1V0cQLgPq2Oviz2ooSDaGM7C3tRA18ya9rl++vDl7fuP4DsADMBNhtWHjfZjes3bZJSKVVPyRkPVqzAcX2eHc1DfRG5Pb84sjsCVN12qkI67UTs0CGWLX0pQBEX2sp0d3HEVm5NEToP2l7x1F+Cnlr2jrnA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,174 +104,106 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] pipe: missing pipe_set_nospace() on signal-interrupted short
-  write
-- [Medium] pipe: unconditional atomic RMWs and false sharing in
-  pipe_set_nospace()
-- [Low] pipe: missing usage check in non-blocking pipe_shrink_wait()
-- [Low] pipe: unmarked two-step max_usage writes in pipe_resize_ring()
+- [High] splice: PIPE_HOLD_BUFS cap in splice_file_to_pipe() breaks
+  /dev/fuse splice
+- [High] splice: splice_read_slots() under-reserves /dev/fuse
+  scatter-gather write slots
+- [Medium] splice: self-triggered PIPE_NOSPACE forces wr_wait spinlock
+  on short splices
 --
 
-commit c4b501a5a13aa933ee1b7ca709ffe21df079a906
+commit ccb501efdcf7557fa0cde20876ea7a650ab2a1c5
 Author: Christian Brauner <brauner@kernel.org>
 
-pipe: tell tasks that ran out of space when a reservation ends
+splice: read into the private pipe when filling a pipe from a file
 
-This commit adds PIPE_NOSPACE and PIPE_ASYNC_NOSPACE flags to track tasks
-that ran out of pipe space without sleeping, so they can be woken or sent
-SIGIO when a reservation ends or a read frees space while slots are
-reserved.
+This commit changes splice_file_to_pipe() to reserve pipe slots, drop
+the pipe lock while reading into the task's private pipe, and then
+reacquire the lock to move the buffers into the destination pipe.
 
-> diff --git a/fs/pipe.c b/fs/pipe.c
-> index 6f14a4fd9e8b4..cc459c682aa6f 100644
-> --- a/fs/pipe.c
-> +++ b/fs/pipe.c
-
-[ ... ]
-
-> @@ -347,6 +353,63 @@ void pipe_unreserve(struct pipe_inode_info *pipe, un=
-signed int nr)
->  	}
->  }
-> =20
-> +/* A task found no space in @pipe and doesn't sleep for it. */
-> +void pipe_set_nospace(struct pipe_inode_info *pipe)
-> +{
-> +	/*
-> +	 * Both bits are in one word so a task that sees PIPE_NOSPACE sees
-> +	 * PIPE_ASYNC_NOSPACE as well.
-> +	 */
-> +	if (READ_ONCE(pipe->fasync_writers))
-> +		set_bit(PIPE_ASYNC_NOSPACE, &pipe->flags);
-> +	set_bit(PIPE_NOSPACE, &pipe->flags);
-> +}
-
-[Severity: Medium]
-Should pipe_set_nospace() check whether the needed bits are already set
-before issuing atomic set_bit() operations?
-
-When pipe->reserved is zero, pipe_read_made_space() returns early without
-clearing PIPE_NOSPACE, so the bit stays permanently set on normal pipes.
-Every subsequent full-pipe O_NONBLOCK write, splice_pipe_stop(), or
-lockless pipe_poll_writable() then loads pipe->fasync_writers from a
-separate cacheline and executes redundant atomic set_bit() operations on
-pipe->flags.
-
-Because pipe->flags shares a cacheline with hot fields such as
-pipe->wake_pending and pipe->prealloc, unconditional lockless set_bit()
-calls from pipe_poll_writable() bounce that cacheline away from concurrent
-readers and writers.  Checking whether the required bits are already set
-first, as pipe_poll() does for PIPE_PSEUDO_EDGETRIGGER, would avoid the
-redundant atomic writes.
+> diff --git a/fs/splice.c b/fs/splice.c
+> index e8889b998ea79..41a69cd02ae0b 100644
+> --- a/fs/splice.c
+> +++ b/fs/splice.c
+> @@ -1231,19 +1231,142 @@ static int splice_pipe_to_pipe(struct pipe_inode=
+_info *ipipe,
 
 [ ... ]
 
-> @@ -669,6 +735,7 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *=
-from)
->  		/* Wait for buffer space to become available. */
->  		if ((filp->f_flags & O_NONBLOCK) ||
->  		    (iocb->ki_flags & IOCB_NOWAIT)) {
-> +			pipe_set_nospace(pipe);
->  			if (!ret)
->  				ret =3D -EAGAIN;
->  			break;
-
-[Severity: Medium]
-Does anon_pipe_write() also need pipe_set_nospace() in the
-signal_pending(current) branch right below this when ret > 0?
-
-If a blocking write copies partial data, hits a full pipe while slots are
-reserved, and exits due to a pending signal, it returns a positive short
-count without sleeping.  An EPOLLET or O_ASYNC caller that treats the short
-write as pipe-full will then miss the EPOLLOUT wakeup or SIGIO when the
-reservation ends or a read frees a buffer.
-
-[ ... ]
-
-> @@ -779,6 +846,27 @@ static long pipe_ioctl(struct file *filp, unsigned i=
-nt cmd, unsigned long arg)
->  	}
->  }
-> =20
-> +/*
-> + * Is @pipe writable for poll()? If it isn't we leave the marks and chec=
-k again.
-> + * We are on pipe->wr_wait by now.
-> + */
-> +static bool pipe_poll_writable(struct pipe_inode_info *pipe,
-> +			       union pipe_index idx, poll_table *wait)
-> +{
-> +	if (!pipe_full(idx.head, idx.tail, READ_ONCE(pipe->max_usage)))
-> +		return true;
-> +	if (!(poll_requested_events(wait) & (EPOLLOUT | EPOLLWRNORM)))
-> +		return false;
+> +static unsigned int splice_read_slots(struct file *in, size_t len)
+>  {
+> +	if (splice_reads_fragments(in))
+> +		return UINT_MAX;
 > +
-> +	pipe_set_nospace(pipe);
-> +	/*
-> +	 * Check again after the marks are set. Pairs with the smp_mb() in
-> +	 * pipe_clear_nospace().
-> +	 */
-> +	smp_mb__after_atomic();
-> +	return !pipe_is_full_lockless(pipe);
+> +	/* do_splice_read() doesn't read more than this at a time. */
+> +	len =3D min_t(size_t, len, MAX_RW_COUNT);
+> +	return DIV_ROUND_UP(len + PAGE_SIZE - 1, PAGE_SIZE) + 1;
 > +}
 
-[Severity: Low]
-Can pipe_poll_writable() observe a transient, unadjusted pipe->max_usage
-from pipe_resize_ring()?
+[Severity: High]
+Does splice_read_slots() under-reserve slots for /dev/fuse scatter-gather
+direct I/O writes?
 
-fs/pipe.c:pipe_resize_ring() {
-	...
-	if (pipe->max_usage > nr_slots)
-		pipe->max_usage =3D nr_slots;
+On an O_DIRECT or FOPEN_DIRECT_IO writev() with sub-page iovecs in
+distinct user pages (for example, 8 x 512-byte iovecs with max_write of
+4096), fuse_get_user_pages() adds one ap->folios[] entry per user page.
+fuse_copy_folio() then consumes one pipe buffer per entry plus the header.
 
-	if (!pipe_has_watch_queue(pipe)) {
-		pipe->max_usage =3D nr_slots - pipe->reserved;
-		pipe->nr_accounted =3D nr_slots;
-	}
-	...
-}
-
-Both assignments are plain writes that race with lockless
-READ_ONCE(pipe->max_usage) readers.  When shrinking a pipe with active
-reservations and pipe->max_usage > nr_slots, the first write transiently
-publishes nr_slots before the second subtracts pipe->reserved, so
-pipe_poll_writable() can falsely report a full pipe as writable and skip
-pipe_set_nospace().
-
-Making the two branches mutually exclusive and updating pipe->max_usage
-with WRITE_ONCE() would close both the data race and the transient window.
+With len =3D FUSE_MIN_READ_BUFFER, splice_read_slots() caps pipe->max_usage
+to 4 slots even when opipe has 16 free slots.  fuse_copy_fill() then hits
+cs->nr_segs >=3D cs->pipe->max_usage and aborts the already-dequeued write
+request with -EIO.
 
 [ ... ]
 
-> @@ -1589,8 +1677,14 @@ static int pipe_shrink_wait(struct pipe_inode_info=
- *pipe, unsigned int arg,
->  	unsigned int usage;
->  	int ret;
-> =20
-> -	if (!nr_slots || pipe_has_watch_queue(pipe) || nonblock)
-> +	if (!nr_slots || pipe_has_watch_queue(pipe))
->  		return 0;
-> +	if (nonblock) {
-> +		if (pipe->reserved &&
-> +		    nr_slots < pipe_buf_usage(pipe) + pipe->reserved)
-> +			pipe_set_nospace(pipe);
-> +		return 0;
-> +	}
+> +	reserved =3D pipe_reserve(opipe, splice_read_slots(in, len));
+> +	pipe_unlock(opipe);
+> +
+> +	max_usage =3D pipe->max_usage;
+> +	ret =3D splice_private_pipe_size(pipe, reserved);
+>  	if (!ret)
+> -		ret =3D do_splice_read(in, offset, opipe, len, flags);
+> +		ret =3D do_splice_read(in, offset, pipe, len, flags);
+> +	pipe->max_usage =3D max_usage;
 
-[Severity: Low]
-Should the nonblock path in pipe_shrink_wait() also check
-nr_slots >=3D pipe_buf_usage(pipe)?
+[Severity: High]
+Can the PIPE_HOLD_BUFS (256-slot) cap in __pipe_reserve() break splice()
+from /dev/fuse on pipes enlarged via F_SETPIPE_SZ?
 
-The blocking loop below skips waiting when nr_slots < usage because
-buffered data alone prevents shrinking.  Without that check here, a
-non-blocking F_SETPIPE_SZ asking for fewer slots than current data
-occupancy while slots are reserved still sets PIPE_NOSPACE and
-PIPE_ASYNC_NOSPACE, causing a spurious EPOLLOUT wakeup and SIGIO when the
-reservation ends even though shrinking would still fail with -EBUSY.
+do_splice_read() clamps len to pipe->max_usage << PAGE_SHIFT, at most
+256 * PAGE_SIZE (1 MiB on 4 KiB pages) regardless of opipe's size.
+fuse_dev_do_read() requires nbytes >=3D headers + max_write, so any daemon
+with max_write >=3D 256 * PAGE_SIZE - 80 (e.g. 1 MiB) fails with -EINVAL.
+
+For max_write between 254 * PAGE_SIZE and 256 * PAGE_SIZE - 80, the
+nbytes check passes and dequeues a 256-page write request, but 1 header
+plus 256 data buffers exceed the 256-slot cap in fuse_copy_fill() or
+fuse_ref_folio(), aborting the client request with -EIO.
+
+[ ... ]
+
+> +	if (nr =3D=3D reserved && ret > 0 && (size_t)ret < len)
+> +		pipe_set_nospace(opipe);
+> +	pipe_end_reserve(opipe);
+>  	pipe_unlock(opipe);
+
+[Severity: Medium]
+Will setting PIPE_NOSPACE right before pipe_end_reserve() unconditionally
+take wr_wait.lock on every short splice when opipe is not full?
+
+On intermediate chunks of a large splice into a pipe larger than
+PIPE_HOLD_BUFS, or when a reader drains a slot during do_splice_read(),
+pipe_end_reserve() sees !pipe_is_full(opipe), immediately clears the
+PIPE_NOSPACE bit just set, and sets PIPE_WAKE_SPACE.
+
+pipe_unlock() then enters __pipe_unlock_wake(), which calls
+wake_up_interruptible_poll(&pipe->wr_wait, ...) without a
+wq_has_sleeper() check.  That adds two atomic bitops, an smp_mb(), and
+spin_lock_irqsave(&opipe->wr_wait.lock) even with zero waiters.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D29
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D33
 
