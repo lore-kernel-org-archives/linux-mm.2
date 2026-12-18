@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3EC3860A3821
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:19:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 88FBF60A5BC8
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:19:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2Zus6uK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opX23Z0X
 Received: by kanga.kvack.org (Postfix)
-	id 8C5EA6B05D3; Fri, 18 Dec 2026 14:19:30 -0500 (EST)
+	id 766E26B05D7; Fri, 18 Dec 2026 14:19:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 84F576B05D5; Fri, 18 Dec 2026 14:19:30 -0500 (EST)
+	id 717896B05D8; Fri, 18 Dec 2026 14:19:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 717CA6B05D7; Fri, 18 Dec 2026 14:19:30 -0500 (EST)
+	id 606A06B05D9; Fri, 18 Dec 2026 14:19:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 417F56B05D3
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:19:30 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 90F88A092C
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:19:29 +0000 (UTC)
-X-FDA: 85558067658.18.16AD1D3
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 3A7126B05D7
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:19:34 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id B537FA8026
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:19:33 +0000 (UTC)
+X-FDA: 85558067826.09.7534504
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf03.hostedemail.com (Postfix) with ESMTP id B158E20017
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:19:27 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=l2Zus6uK;
+	by imf15.hostedemail.com (Postfix) with ESMTP id DA3E8A000C
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:19:31 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=opX23Z0X;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	spf=pass (imf15.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797621567;
-	b=uPs1kyzs4sckXw9nUwqKhBcCTLrJ8rWA9VmAEkdMs7yGEPRIkp8zkmxKZRZTK0IS9c/ZZ5
-	ewjA+kAG4H9RIxfKK49ju5cZqpW+d7mys4ef4NS0G115SSgebXKsHBHpIUQ7mv1wzBhsFw
-	YRB6u//3E9bMrCD38sR5Ia5VpXkvN6w=
+	t=1797621572;
+	b=iZYfbg4Y71SyFjkQShDepZ8dpAjmkiOGk3zXB14G5f/3yGL5JM2WlwXp8DiMvtzI1djUPa
+	P+2Ncry/HLWy9chiKl0M5c1RCo9fpexBMw6+rx0qC1fiLSFyYhMX3hfyGv24mBsIpR++25
+	eoLLMqpfnfgpSS60qs9DFw6FpnnIdsM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797621567;
+	s=arc-20220608; t=1797621572;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=stKwTAOwzpZscE0+vDKbzjJDxwffaMs4vciVG4jEbq8=;
-	b=stt4pQN9++GVGbP9maNaarqyOrGcfeV6B30no6Cn5HaLCvBkbkG8yvLOVe/6cr4wbzs4bq
-	iDIBFTL4FekAnJoTkpeFMy31Sb9t/Xwq/S2E+A0lVYNr0YlPIvkVAMAs/huuapyqgZRaRG
-	OO3Tf+mJEM7dmXU7adj7xtofcBnt0dM=
+	bh=6Ss9Xr0Z0JNtTTCqTWpbgCJo5dziVyNyTtFH4WfPweU=;
+	b=YIwgrOsHXvAXSbfmLqz0RbEu5z9qfrdy4Sfe6TpC53NLDz1VRN3QnnM9FTTW9PZ84AX2jN
+	XD9JDN7uXFqJhhyyWKWoJzyRINAncOt211dm8Afxfa79t3B6CsdqCWjLDoXWPvFpX/iMB4
+	zmBUloWioHDjU8K7mhwVpQjhJJEW2V8=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=l2Zus6uK;
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=opX23Z0X;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	spf=pass (imf15.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3B23D4609F;
+	by sea.source.kernel.org (Postfix) with ESMTP id 360E241616;
+	Fri, 18 Dec 2026 19:19:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98A3A1F000D9;
 	Fri, 18 Dec 2026 19:19:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90C001F000E8;
-	Fri, 18 Dec 2026 19:19:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621566;
-	bh=stKwTAOwzpZscE0+vDKbzjJDxwffaMs4vciVG4jEbq8=;
+	s=k20260515; t=1797621571;
+	bh=6Ss9Xr0Z0JNtTTCqTWpbgCJo5dziVyNyTtFH4WfPweU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=l2Zus6uK6iBXsvZeBhs9xf6CwbNy9r/9alo2uWM1njAhkVwVRokY39NA9YJ8Eyq3p
-	 fE4T4YzpY6ZKrmNKOfxeIDG9IJSPspV5Tp4DM6il5a6N6E2joPiUtNwEadUsGkP7gQ
-	 8fBxXPinTnHnT/ZJ8TI+m/K6ivKr+uUvRGEGx+MptLOYLHVo1b2/moDnMsr4rOSAc8
-	 QJfbOCn7Iacex54Zby9pHz5rYzbQoC5CzpKPCk0wA8mHXiWJkYNsZNn+PK9ure8i7x
-	 0WCiOF4SO/m9bhMyqSTmDBLYXMja+SNbx/GsNqNBzVtb7arkMu0DkvV5em7zPZDzL2
-	 Cwco3rdeW144w==
+	b=opX23Z0X46dgdiNSb53QkeJCWaEuJoa8+U4Q2zC1jE2pDICN68cHvRDTlU/BhD8mi
+	 qJXGI7pfJN21T+I/vTaU+ymW7jZfRAeO1I1+Vv+rPYqO5V7vMHNNeJIHKWvJcfhsm0
+	 mQbWNzzsIkhE5QVeZr4qTaErybf/XJPe8pCDpKVCaCwt19u4HrEtWQ4dF5YlyoT8oL
+	 OtJnRQP1EkX7wLoL4QdLS21eTjEfEJHBF/tXgzTuRR0sDoSInHRal5Fqhun+BUijO+
+	 8JYKE+3RIMY97XNGiPmx5F42LSTVl/7Y8TCa1lPt+/83+5fN6j39NZuDOQh4eS2Zu1
+	 O3TtXqcdOi+jA==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:01 +0100
-Subject: [PATCH RFC 03/83] net/smc: update splice_pending with the socket
- lock held
+Date: Fri, 18 Dec 2026 20:16:02 +0100
+Subject: [PATCH RFC 04/83] net/smc: account for the first chunk if the
+ second fails
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-3-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-4-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -85,34 +85,34 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2684; i=brauner@kernel.org;
- h=from:subject:message-id; bh=Nt3+w5wPTF1OmBVQ4kvQ034C+/YlylAFdEPrftJFbx0=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYai3FKQcUZLp8DozhuHn7zASuUqNPt9EjCgA
- MwY3ZukEHiJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGogAKCRCOsFbVPuyx
- LSJSEADfsdc2il7tM/GogHIkInMElexrwSITPjzvCc5921e5Glw75WLMk25nF+LKIkzt8xWkcvH
- qb0c3rQwwKjUdvs+CboCHlwZIBTPt3SYOgbT0x5CoDVrXFx+EmjWNuIzttDHzxyBiKzI6pvs56H
- tPFX9o9YUCJsoZ9NkGfpsusLxeHCOCTi3JCZj6plnYtwHtyHe2CCPXJHy/pdL/Krpv9NjXj+IOp
- /oUflp+qLLxnhXuXeqsy9dMwUdfUmDqNwPB9RgxnH67BMMY/c55Ji0P2tkH+8fUDf3D9Pff3HOg
- Qza6OzLzCBudQfTK827Ku6fotailkaSp/5JoHpFIzCwUJ0yagk3NisVDekOKFY1key+54fEGqJC
- BmNdtwvd7vj6VDzK1FOu+9cz47HvOK5kMvoi5cYjy0xoTO0bbvtycx7LIybX/YpfacRfqxe7R+A
- 6KF2sKKIOgu36mLOo4tCvDuEEGNOjopsppqpngQYmhql5LGxs1nXSnfyD4AFgjNbHaov24wYvnN
- 4XAg196Vnpzotw8/UcsX16xPrzvvoeY8n2EpK33tO3QF/OY96eTKBgXmuL1n1qOKn6pESCZKpv7
- ag7bM5Igo8wBmLC/bKjqB0HQ6u3fMB0DcMKc2YeXFAgRVmy53aynCe4H3x+HFOs5/vYX1MYXxaE
- hwaHfKrsVHnXLaQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2484; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=xpatf8yRgxCLm/W2D2NoG8j2FGZq3kRYhj7JIqQLasM=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYakBgIsRJmSndHgkFPb8a1AZxS7161SG7+W8
+ Bv3Pqmjz7GJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGpAAKCRCOsFbVPuyx
+ LQKJEACK/R7/Xoq76RpASQmIrFKcAbSNRswMboe/kDJT4wNXdov+y4VdbuLp412e+Orks7MLPCF
+ VzR/o9fnX7qJycCXPwGp3eIxyqJc+1tD/rpEiaBCv9TI9xylRlQt7qWcaD6WBUJCL1fRpWRcy4N
+ MX4UwSh93MHBCuN36plf8B2Ama0eJH4p1tONnH0cd96iAi3qDb8+DeXzY9C6KUHitwV0OHAB/+w
+ h28H2osa+CeK3eNtIKNgg1Zi5HF2riOgM2526oreJhwWmLAjs4nNu4+9MP+WNuCINAgrl8LiFPZ
+ gIrM6z7Vw87PZLXuxhrB5isYDUI+AG/U0cBqZOp922f/R+jb5HwztXG2MfISXj0+u7sRhwIUPkW
+ mFKOLzK9Pt0hEtHLsMsaNR9GqMr4P0VBT8peyYZWdPsUSzS7GkcUWHa722JdCxulCJdoY+HyG87
+ U9PUBcoXcnhlaOAQ8xqVguwjkgLxrhatOIyrnX0nyCGdBTsxI5eREZZTHHWcKHkLftiUDIvTS/e
+ QdIk+jJN6wLbI+S9u5G4VIDq5CLGL7Lj9TnMZ2Jh7R88M1VNsx+HuQPahlwgPSKyf5dOUIdFtvg
+ uYTSrQHa5JQ691zDFTj2U6N/uYWMcdT8u22Nv0wlrDsnMVqxUJAsFHLtvrArW3nMqPcAJbYCfTi
+ DmDTzA3xubZSslg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Stat-Signature: rbos1n3idqudt19jjg1brjrtugrijxjd
+X-Rspamd-Queue-Id: DA3E8A000C
+X-Stat-Signature: 38ymyae87iu7hyqpi3phfqrh8z686fxw
+X-Rspam-User:
 X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: B158E20017
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797621567-617713
-X-HE-Meta: U2FsdGVkX1+hgrl3us04ZXidOCEeJQkCVEZMdVSmM/G8N+w1iZesb1Qa+AkY2COkDocFucZOYcPOAUYiPBTZ4N7Wa404sT+x7yiHcG+CgzuJ85Cf/OWKAfTv6jSgBJKcLhU8oGPdN1QSLGI7Av7iQWtWGmaGPckwODolFkkrJr6lwBNdOzpjwNUxHsrX5NeU1MUvfMkdGvyZWEvJmQ6fdH60vbo4IqOqu91SsXA19YVPBn40AfUnraRqZc4kfokKY7tK5omCrqRZTPkoaEYz37tthI5tw5IQZH63uxXwcnfiIPnorvXoKfAni/W1T4Ovm4LjHLyanleDCJt4C26v+fV6sXQznnKg1pAjoGiGZqCkDSBejl2hGZLXK6wOOJvobgqtSLJOlZ0vlMJxrlulJZ4tze9DIfROHTUI9PoT0GirGIB0ryhAKeTBxzFv9CUaoKEuaVHRZy5s8NyAl1HIZTveFhsTlmztZVHFiK4UjudRTwl5zsyT5HCEoNHDhERqYV2K8bSh1auZ2VChwnx8geKzbX6xd+JzgBG9AUlCIZAtnwIGx/tYPQKzAiQ/r260Xm4R0nghmaUvfGhZPdlzD1pLmSlKGtqLHVybSKfoT/74qNBDgHYg/YOnEL7Usb7I2+CPfChy0P5HXAs9QTBWI9Eg8iHDVR7YMD2g6aky9xJEZ3InVipZTLmWRO7HdZL8fzLupgCYUILUXSN0V7taAyVriTruqT12GgExB3JnroDv5rVu9inaSduBcKCqawaLDbB1E6ORXCQwPUEtVTo/RAWWQUnhwZkdxl0/YgLcJN4D+aNRSwmC6rAJ8BQzzNuTDWumcwXuW+cCoPTuHpA08Xi1G7yEGQbrRBiVdluyK6kgPY/xgheFPkeGDmtEhAFuSWEH2KwNRRihzd0PjJhT3m0SDQ4ZAMnf+T00EIUTm/hJdF8FkiWuiTu58AJb/5KWSWCXaghBUyHPO3Jkjlk
- nz/zUP3t
- mzA4qOW7uTyM7VbA6P/cJhhp22nOMD1zhePSugknmlqKd90cbr8G59PZCJW9zG8KjJt0IHr+F66ERVOym41iVNxuZ8dnxFsyHYWmexkQRsgJvbno3uHZspN/0MrUVzK4H5uAvQgeV34IaKUxFCf1fEAidP+2io4FEKT3NPJQEq8zOfz4VKi8eC+ScafgjOORy1+66aAXkzIOITgZ0sCQodMZF/yDlYV2VgW96/zVIIZz/MXgD4SYCH++0/pMaz/Hsn7d39eWYd4lnMoPbzJlEPSK2x43hG0PMvmXOoveMkSa0UYXK1j+qpfeNXdG7XaadcuzDRaYpNmf8YOkpAT2cTACeqA2Q4Oslta4ZLFScEKBniJtLZTD9E0QYxm52CgMyn7QS8+7G6gCBNUjLcYidmznzSoUBbvbLoVw+Vc5t7Z9dIlgppa9SRoK+C2cLbcWO8/jSxBGrH1AKW1C/jhIbyTnrbQONCJDj5QQUwhb+6BMg6bxiWxaZ1GbdwcaH+CqKxHzrB9lkR717SB4=
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797621571-639700
+X-HE-Meta: U2FsdGVkX19upubnFGpm8Ru8Zy9hV3nZvC3cfofzySppKx+YryeaObIfWlL7enbKj1DNJCC+nHM/sJS+jlpLWK4SMO/igdE/kG1SQyNXF0oM4iORX2EFsodETodwO49aAZkRWx3z9APchtULe26fRg04wzKdqmrH+L2nXtyb3ZTP04S0aXnrjFfmV4xuMJ0Df5Wh5Fb0a0X8JA9LfumM7xCZS+yu1D0gH4iWqiQbX8rFziF6PgRndSqFE/KWxgk6d/eF9Wk2aZCsqd8W2svz3k6uQR9jP2HfE3HFcAXbkLNNvhYYEViMs0UotfR3lfkIhzjYt4KENExjoOa/cTXwkg656IFT4M0S45PYdaoTzA+jY13lyDcKaogAK9vyCf88R6ZDmKvcp6spM7YNhCMXHCqt6vqJiFbu5G6++YgQeP8f2nKaK35AgwYaz59iP028Euw1Q6RXqecyWl07SAJNN7su/rreIrEqMVEnfaJY3LAgMRrbSiPhlZGpCccYWOKBzX1zU3AplKYgc5bqNCoOtmN5TKFEk4Z7DRMPvtVi7xrkgNeRXhjRVTAw5K06ZW3Usrh59h+vcMakVbcmkbGcaKk2S/eHSdO5J76HjcKtUFzj47byW/5uRjYhfEucEhA9jpdQnS5tphvh7fllUu9+MurOCaIYbna35W/xDzNBJu+dTVwj9d86N8shYE5ufD7aMMSNyxxkDK4S+uNKB0HhvcmZxyQV5xdPxrFJuUs0Mvz7SCFtNC8tpVgg4IF9xeD/TyODRDR0F5qsVpmbeb2E1L08elNWpZWigSW1VM9oQHvfmkJO71lg8G4Fa/gzrxqBfIS3XJUbHuEEXs5eg1VqcUzJR95B44UzMtGiL8NHjP0it3xwV1/iap0KWdg9kC9urM6w6wDPS0tEMa0ZHUfx/Uu5OGDyp2JhFmUiPHQqNmZZ+m6TKCr1GpoZLQ76OpGQeI3pwg1RbmKg43eC17N
+ XhI8qj67
+ 8aGh8mOur6YlIEqPrlbHkygqmchwWDpLzUZ7AaHoOj3vJONAOHwnsidsUtF96Xxaba46uTO5jRRBDtbxnXCC/Snmw35MrGuHTL+/6RioLmvUEytlray1Alm9FzupWYgehesqS04NGEcjgHIHada7K8J5kbP+GOyX6jeRVfsjeSOGW6f9K4dZQW+hPovBkYst2Z+SsVVCCCDOkZCw7/CF6JRM/d0XRj1KO2kS5zCOXh0AjewOmbhXQsREC3WYXHl9wcFKUAn/B8sxpBF4kF9XXPPcn7fUL68PBIDA6ZD5kpDAluX87JRFnkCiSFQWaURDvF0quil5m+WUtq9CP8MDtB8JY31RpUfyOS/B4C++TbRn+9S5XSxoHi7xq56CdqPLrvzZY5HGioQCq4xkqrG1oiqMnGhER4oaGZW7zPzN7UC6ehW8uRaY9qGmNWH5e8KmN/YJC2ZfxYfLkiTvqPlcghnIp60hIfDl/ibSddb+7v4ToNNfA6KPILxtiIQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -121,69 +121,64 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-smc_rx_recvmsg() finds the place where the next splice() from the socket
-starts by adding conn->splice_pending to the consumer cursor. Both are
-read with the socket lock held. splice_pending counts the bytes that
-were spliced into a pipe and that the pipe hasn't released yet and the
-cursor only moves when it does.
+When the data in the receive buffer is wrapped around its end
+smc_rx_recvmsg() reads it in two chunks. If the second chunk fails it
+returns early. read_done counts the first chunk at that point but
+conn->bytes_to_rcv isn't reduced by it.
 
-In smc_rx_pipe_buf_release() we move the cursor with the socket lock
-held but we only subtract from splice_pending after we've dropped the
-lock. A splice() that gets the socket lock in between counts the
-released bytes twice. It starts that many bytes too far into the receive
-buffer and puts the wrong data into the pipe.
+For a splice() the second chunk fails if the pipe only has space for one
+buffer. The first chunk is in the pipe and conn->splice_pending counts
+it so the next read starts behind it. But bytes_to_rcv still counts it
+as well. So the socket has more bytes to read than the peer has sent and
+it hands them out as soon as the reader has taken everything else. These
+are bytes that the peer hasn't written yet. And once more bytes are
+spliced than the receive buffer holds the next splice() starts behind
+its end.
 
-So subtract from splice_pending before we drop the socket lock. A recv()
-that waits for the pipe is still woken after that.
+For a recv() the second chunk fails if the copy faults. Neither
+bytes_to_rcv nor the consumer cursor have moved so the next recv()
+returns the first chunk again.
 
-Note that this can only be triggered with a second pipe. A buffer is
-released with its pipe locked and a splice() into that pipe holds the
-same lock. So only a task that splices from the socket into another pipe
-gets the socket lock in between.
+So if the second chunk fails we account for the first one. We reduce
+bytes_to_rcv by it and for a recv() we also move the consumer cursor. A
+splice() returns right after that and a recv() returns what it has when
+it faults again. This is what commit c0703534b223 ("net/smc: queue the
+copied chunk when smc_tx_sendmsg() faults") did for the send side.
 
 The selftests for splice() from a socket that are added in a later patch
-have a case for this. One task splices 4 MiB from the socket into two
-pipes in turn while another one reads them. Without this patch the
-reader gets wrong data in 6 of 100 runs and in 24 of 24 with a sleep
-after the socket lock is dropped. With this patch it gets the data that
-was sent in 100 runs. This was tested over the SMC loopback device with
+have a case for this. It sends 1 MiB in pieces through a pipe that has
+space for one buffer. Without this patch the splice() behind the end of
+the receive buffer returns 4096 bytes when 33 are left. With this patch
+it returns those 33. This was tested over the SMC loopback device with
 KASAN and lockdep. SMC-R wasn't tested.
 
 Fixes: 9014db202cb7 ("smc: add support for splice()")
+Fixes: 952310ccf2d8 ("smc: receive data from RMBE")
 Cc: stable@vger.kernel.org
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- net/smc/smc_rx.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ net/smc/smc_rx.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
-index 63c178c10bf1..4fc91a42f973 100644
+index 4fc91a42f973..55cb224b9058 100644
 --- a/net/smc/smc_rx.c
 +++ b/net/smc/smc_rx.c
-@@ -118,6 +118,7 @@ static void smc_rx_pipe_buf_release(struct pipe_inode_info *pipe,
- 	struct smc_connection *conn = &priv->smc->conn;
- 	struct smc_sock *smc = priv->smc;
- 	struct sock *sk = &smc->sk;
-+	bool wake;
- 
- 	lock_sock(sk);
- 	if (conn->freed) {
-@@ -125,8 +126,14 @@ static void smc_rx_pipe_buf_release(struct pipe_inode_info *pipe,
- 		goto out;
- 	}
- 	smc_rx_update_cons(smc, priv->len);
-+	/*
-+	 * smc_rx_recvmsg() adds splice_pending to the cursor to find where the
-+	 * next splice starts so the two have to change under the same lock
-+	 * hold.
-+	 */
-+	wake = atomic_sub_and_test(priv->len, &conn->splice_pending);
- 	release_sock(sk);
--	if (atomic_sub_and_test(priv->len, &conn->splice_pending))
-+	if (wake)
- 		smc_rx_wake_up(sk);
- out:
- 	kfree(priv);
+@@ -527,6 +527,14 @@ int smc_rx_recvmsg(struct smc_sock *smc, struct msghdr *msg,
+ 							smc);
+ 				}
+ 				if (rc < 0) {
++					if (chunk) {
++						/*
++						 * read_done counts the first
++						 * chunk so consume it
++						 */
++						copylen -= chunk_len;
++						break;
++					}
+ 					if (!read_done)
+ 						read_done = -EFAULT;
+ 					goto out;
 
 -- 
 2.53.0
