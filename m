@@ -1,131 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0894C606A32C
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 02:13:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C383E606A332
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 02:15:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LH7JNpwy
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=U2Hujt8S
 Received: by kanga.kvack.org (Postfix)
-	id D3CF36B0759; Thu, 17 Dec 2026 21:13:47 -0500 (EST)
+	id B15986B0647; Thu, 17 Dec 2026 21:14:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CE6006B075A; Thu, 17 Dec 2026 21:13:47 -0500 (EST)
+	id AEC456B0649; Thu, 17 Dec 2026 21:14:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BD5BE6B075B; Thu, 17 Dec 2026 21:13:47 -0500 (EST)
+	id A04256B064A; Thu, 17 Dec 2026 21:14:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 483B26B0759
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:13:47 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id B75EC80567
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:13:46 +0000 (UTC)
-X-FDA: 85555482852.08.04344F8
-Received: from mail-pj2-f1.google.com (mail-pj2-f1.google.com [74.125.227.129])
-	by imf04.hostedemail.com (Postfix) with ESMTP id EC83D4000E
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:13:44 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=LH7JNpwy;
-	spf=pass (imf04.hostedemail.com: domain of chenwandun1@gmail.com designates 74.125.227.129 as permitted sender) smtp.mailfrom=chenwandun1@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 76CD56B0647
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:14:59 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id EDDC1C054C
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:14:58 +0000 (UTC)
+X-FDA: 85555485876.11.D351818
+Received: from mta0.migadu.com (out-233.mta0.migadu.com [91.218.175.233])
+	by imf09.hostedemail.com (Postfix) with ESMTP id A03A514000C
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:14:56 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=U2Hujt8S;
+	spf=pass (imf09.hostedemail.com: domain of hao.ge@linux.dev designates 91.218.175.233 as permitted sender) smtp.mailfrom=hao.ge@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797560025;
-	b=nAJkxC+VXQ/CdiXmr73lt8kTczcekLdDSd9KhvdL7sL73Ck1aQA1qAx7sTTWUDo91jjaOd
-	vCAY5aPf/WsD3ke9LR3UwrsFzl+RKQoQHi5zDz7jNZMo3ui0ouwU0Tz7QUCQyKxemgkTpv
-	5U5gpHqF+cKEW0k0+jPpmGYLSw6fkiU=
+	t=1797560097;
+	b=XZyxvk5+NrH3ltMICoJWXW319f1ErQucRZlCPDihCioBWFLaU/XiZI71aoGWiXR4nn7m2/
+	XS12ZraVrcZpeSjHrAr3V6V5Jh6HGAg6iV8OFF9/Ggy7A6pZChZvz6TFQzBrF9DIbwYM1j
+	+nJHb+d41b0tYHwiRaM+w1pyNQx00aE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797560025;
+	s=arc-20220608; t=1797560097;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=2vjoIZuwnNxGIWFhleFhJiwpwUj1eIdbOhahhG25EPQ=;
-	b=M4do7ZxvsC9Pz6vV6M7Gz4NWB76Yxr0Cv60FFbPombORiuR4wx5FfZTVaF0dipuMFy7NkH
-	tB2Ioeq4zZ/IoXp6TiZLd7gxVectf5FqO1GlHFwRK3odLcyB9pH8luNlrllQLukbJHUGrb
-	13XJGFIRUoGKk9nj9M80u9ZBiSZWTRg=
+	bh=gi/VK/7yNi/lICd9s+1smv1JdbCBk2l67jPTWdvn/To=;
+	b=eEFRJpcHp62EXqUsjq+ayk52mVDp8QAyZlrXckxN2wqpVLazys4ksj8fue+vavwFWV47ER
+	nZH3qpQNzXjsXqdGOjbV519gQxsozl3bDvpAvb1Xdo+pMOKgyZhfX1KFYxrFLWekTvc4hr
+	1n1r90Qa04njlIICmX1vhuclSf7o0v4=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=LH7JNpwy;
-	spf=pass (imf04.hostedemail.com: domain of chenwandun1@gmail.com designates 74.125.227.129 as permitted sender) smtp.mailfrom=chenwandun1@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pj2-f1.google.com with SMTP id 98e67ed59e1d1-3b863a0a63cso830745a91.1
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:13:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797560024; x=1798164824; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2vjoIZuwnNxGIWFhleFhJiwpwUj1eIdbOhahhG25EPQ=;
-        b=LH7JNpwyGW04dkLVdbNBGr2seUKoDK1WOMHwdBZpvEDUeU1RKTVbFW4LZQs4l9CBPa
-         wAB8jVT1BUPr4fI0B84fcVOJe94j54PQ6P06J/SDQseD6CQ4rS/lH1BoravUvwvnzaQR
-         MAW+GW08+Pf2GaiSn/oY2r1DkgGci+cYQYZQJrOc7QfxyjuBoYXuqXXKHIVZVtzzn+pB
-         umMggHnlwTNpDZMDAC0EZkzfQdWMfpRMRjnRI0e08Fk/9NWOQwhMTMvJz8wLACAdK1cX
-         U1MOSYpycdZP9igXe4n13lTIviPCLxwGx40K8SM4nNgp03F4KtYZ+3VsCHKVwTvx4Kcs
-         GwFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797560024; x=1798164824;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2vjoIZuwnNxGIWFhleFhJiwpwUj1eIdbOhahhG25EPQ=;
-        b=1Ye2jpFJ0Ef1uZqWBXarj4TU7LO1yNGgaZvNpCDG7CPvFj87vH1nF7xNBMx8ZDo1fX
-         5M/pL5b/7gHzWjCab8dfkrzKGzCcAIoycFX0SLu3XShWrF0X1FN3vC4ufs0EIthMn13m
-         QKLj7fNlcRvG1jEWYARKYnH+oIGp0+R8l7rgcu4IVAFKlFCVLHJIab8vpfi/AldUUuZj
-         V1KErg7+F/iItJ//5MEmzryaIQOyHJs9L0OmqCWyKxZ9uXf2sajYhn6eWva42eDb3lga
-         8AiRvNZAWvCKsqRmpmqL7R8u0lniVBKGaGaiwU0h8rNH6IsJJOcpmGcVbdrwDOYdMS/z
-         5teg==
-X-Forwarded-Encrypted: i=1; AL+hErHV0wvqpe6JvPBacwkYgdCUl63TbVKgX5NeeISc2v7nhA12aCnewcVVzxyVXtMY4aiBUCgfdX9+cQ==@kvack.org
-X-Gm-Message-State: AB4q+uF8HszviSnMWo4yCMmifHLI8SICwROtehuaGkyQNZ6Ps7xnw5Ec
-	qMihxfC6RoliKfCJv2ttg2UTJNAte92iz9ZpCrkI8LZi7TRS7ObMmXyv
-X-Gm-Gg: AZFdTZfYiRLsRJt8NUC75ElPf2Wftk1SphUAX9I70rZPoBIsrHqmuoBtNb0JwBJOW8m
-	hSSoPkEubfFC/ZIPm+tw3hfxxF2OJGHkUmHJirCxjU1SmsHp5TJjTCqReqv7rcutKZqI19oEJGT
-	ZlJOXSKT2sYW3MAy5O58Kc19pajQ2n9iczZfCHRWvvlv75yJcZ36slhheNsltDH3mqiian8MuCY
-	8tSc1crIEf9e77J9f0QCNV/OrGFFQxzPFPMSg647WwT1HLpJjvKpHowreOGL8xCyZb/vLfF9P/o
-	OZEpPd7tJO0KerAZeVH2VSuVbRFeNRNQc3XmMvmJ7wKZklP+bRU7jL/qd2Wl3KH/+b3dyDamsYo
-	myL+8i3tepGvuMswOLPTWDn8QlsJfDD0qv0elitYcSv7mgbnWcF7c6Whg7W9c0IeH/ytbtUtI6R
-	ODTw2fFWFlgCeqSqwQReN36Q5Yq+pSFSHxVPT/Kytq7yYeh7MFXfsFZnKjz/Bg9rnC5zA7HJyYx
-	5ZYHSs/R56n61XIDWw65MeeYF2p1iaSVm93O+0OTZ3lZ5o4ryuEqNKNgmffJC5UYBHHuKjWijCs
-	+3iNIAHBN2n4h+YOY9ah9M382deC8D/7BC50BwnOq0tOSUoLdqI=
-X-Received: by 2002:a17:90b:4d08:b0:3a8:c0cd:57fb with SMTP id 98e67ed59e1d1-3b970257538mr2933352a91.42.1797560023580;
-        Thu, 17 Dec 2026 18:13:43 -0800 (PST)
-Received: from PC-Lenovo ([122.11.210.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b93531d3d9sm18392871a91.17.2026.12.17.18.13.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 18:13:41 -0800 (PST)
-Date: Fri, 18 Dec 2026 10:13:25 +0800
-From: Wandun Chen <chenwandun1@gmail.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: vbabka@kernel.org, rostedt@goodmis.org, hannes@cmpxchg.org, 
-	akpm@linux-foundation.org, ljs@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org, 
-	hughd@google.com, Alexander.Krabler@kuka.com, liam@infradead.org, rppt@kernel.org, 
-	mhocko@suse.com, mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
-	vincent.guittot@linaro.org, dietmar.eggemann@arm.com, bsegall@google.com, mgorman@suse.de, 
-	vschneid@redhat.com, kprateek.nayak@amd.com, surenb@google.com, 
-	brendan.jackman@linux.dev, ziy@nvidia.com, matthew.brost@intel.com, joshua.hahnjy@gmail.com, 
-	byungchul@sk.com, gourry@gourry.net, apopple@nvidia.com, shakeel.butt@linux.dev, 
-	pfalcato@suse.de, jannh@google.com, riel@surriel.com, harry@kernel.org, 
-	lance.yang@linux.dev, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH v3 0/3] mm: avoid migration stalls when accessing mlocked
- memory
-Message-ID: <aySOW6bAP9rbm1X_@PC-Lenovo>
-References: <20261216041725.3378564-1-chenwandun1@gmail.com>
- <54060580-ec54-41e9-a89e-5c63afdc5fd4@kernel.org>
+	imf09.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=U2Hujt8S;
+	spf=pass (imf09.hostedemail.com: domain of hao.ge@linux.dev designates 91.218.175.233 as permitted sender) smtp.mailfrom=hao.ge@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=JiuernHadjPCEbqfoRzGRwZasEd1mvFFsZAY2WFz1IA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797560095; v=1; x=1798164895;
+ b=U2Hujt8SzjxJRbIek2IJMeMFDIqiVS1SYmRViszx4n/nhPsJkLIgf240LPwa8zjKd5iksENw
+ MQfA3mEghsu0XI4LYELAEuSOvPuYyUptcdyvYtmr46nsF7aChEauU3C1jEL0KrM+KQL89kCuNaw
+ 76nPtLjoydCnu3Qj25Dnsx74=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 2efe5315e1de4b0e;
+	Fri, 18 Dec 2026 02:14:55 +0000
+X-Mizu-Trace-ID: 2efe5315e1de4b0e
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <8d401388-0640-4c36-ad55-52015b54ad03@linux.dev>
+Date: Fri, 18 Dec 2026 10:14:44 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <54060580-ec54-41e9-a89e-5c63afdc5fd4@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] mm/percpu: move need_pcpuobj_ext() and clean up
+ obj_exts ifdefs
+To: Suren Baghdasaryan <surenb@google.com>
+Cc: david@kernel.org, dennis@kernel.org, abhishekbapat@google.com,
+ souravpanda@google.com, tatashin@google.com, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, akpm@linux-foundation.org
+References: <20261217164853.3671152-1-surenb@google.com>
+ <20261217164853.3671152-2-surenb@google.com>
+Content-Language: en-US
+From: Hao Ge <hao.ge@linux.dev>
+In-Reply-To: <20261217164853.3671152-2-surenb@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Rspamd-Queue-Id: EC83D4000E
+X-Rspamd-Queue-Id: A03A514000C
 X-Rspamd-Server: rspam03
-X-Stat-Signature: ip5too13pwf4czuurpncypmfydf5d5y1
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1797560024-616404
-X-HE-Meta: U2FsdGVkX19m3SdzdFmRiiJ0E5FAfU9N+vXtOE2T0+sL7Zeq5pKJsfjoYO5IT4R8Yd9BR52uWnYyMZbcuf59b9U/2Aww0FtIaRNFmbJLY8/bvhTM4EmMeJPYhKqpJ1nQS3cnMdyjOmgMmkI/RnOsCibeo81pU0BQN6RUonu0Z3BHU1wdGbRtjWhZRKcW2onYRmfMUN7+J6zqK34Tg0OI6PmVU1gouecu/eC0jqw/Lceln/Xd4D7MLJGLsVpbvXfe6ObUssAY7ghruYPAFZIaaowyFty0t5q7Dw7QLoUkyWTJQ/mBNayUm3h5q/NuVAtAk3rPunxFOAprzbUtKPMY/9kTUtI7SRQ/NjZYTK6x8TEKob2Hn1qqO7WlSra5PoCXiJaGtY52ZSeeU9eLuK2g0hPlvVKKJ/0FqGLyyjkKMdun9XVNW6SdvIOTWpYjSEm++h5r1/lLaE5XzFhdLPWk2YgAgIbKhvypcc7fcxGL1TW9pTX4tDoa0i8LnQTWgRPhsy27FDpPabSNj9cIB0haQcv7+DfFx8sPoQgCT3RFVPUoKiLr+HlPW0VMDEYcmrTnTJP37ddUHeyw34T+qn21Dx4pmnbAGGVBL4+6Q26drnwUggwaNQ2cE1G9VzVcjOJBdo1FOzAPwFGSYvq1MG54nNyVYhE2xT/pt0Guk93U2rnsvfyk98MgzQDfh0dEp0l0ZMHiltYBMWYHN2mZJVFGQp91jl6TB2VVmx6mlhmSADzsoIwxMeu7Co+Zp6ARms04NtsSwcMYcMa/2SXEjr/jAZ/GuVABWLvnHMIBOzS4O6YRMZWsKdfL4z6zuUZXpIqhKXwKXu/9vG8HNtzVQRF9XgDCTYmETY2Fy2BGyo674jnoijvXmHvP2vU505niGAzJpotzcybT1gvtFHHx2wJDH6/mB4xjHDuxjG8oanmbY7kakBDVi4ZOx+5gSEbBm2p+MYP6O1kVHcn18Gkfj3l
- V2puWdyD
- jlTLZpdw0f7bVJ2cFViVXwONRXiKPDywiHsBijeUc+pjzizruR8yue+JIMKehOWVUGAbHIY7hd5Bh77gU8S93vr0ofqNpPRj7h2yPnPnhy2Rn6NMfAPalAFn+SzaRHdQ2YfeNL+UjbaapNcdWNkgrlFSqmzvWi7ldbzB3LtQJlOjEJLN+o63N72oMpYZpUoVwj9Dg1063j+A4P2y7rZJei1Z9wuOIBKO6Z4EWofLpCtWoa1duydFYBnfLHBWd0guNsZFd6EP9S+2lSmr3xtKtf+kzTbOSDZ6IDye2M45ynxHXWum4snYm6RMk6/pyZMNfQI2EyMdEKgKy8V6tqq8Kuusa2TB9gkyrYKcaLD8mZxg4GROk47zGB+F+PsidZMFhUNv9C1bysx4f0Zr82lOr/iQ9Kzvl84vU9oZ0s+AoeYytOAiT1yvKeT/GQQi59UA39kYf3cCceyJ84zENLk+KAONFKoyEP1qdke0us1K8j1zj4e9VMlTUOKSdQNMOHVxy6GFRPfuFhhGR5A4ewHGYWNQAzSn47QBMko4kCJPka0TnNrmybXez0Rbg0Vx2RPlSvPPvCC2LrYDwcpfGEywu4JtssomyQCP/UuIQJBhXEjYyq20ot6zoELUBSYDQbfY90Jk0YVqYFeTFZa5Pzb+/1Hw2x7zRDDkzfIFfjTK+7AH/uAMJchZzReLizdKRULE5kznIAT5zON5IqzpEk6rDrHM1WxCy3HQXsz8rREuk50RsgYjyxO71VJoIClyq+5WaakMkxubsHkxP2yO5V+61b50WrWWV2Zy99NtKC4KjYDhEBkKaSLQlNPBlasUTc0VCXVcJYk35L6Jw9YIvw9EheS7cy8GT81VojONEMaAeb5NTtDCQEPKzk6jDww==
+X-Stat-Signature: q7u74dr1xttret5xhimc96p4k8iqjbz4
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1797560096-512681
+X-HE-Meta: U2FsdGVkX1+YkRWvYJ12sZIArmm7Og+OJzJIOQDPUiisjqcMWCEgGvXTwnagparFOhXkSzj8VHfyQCavqB+8FOmwOx/96f+3nSnEPXOGphNj94btqb3m9URLLuBKzFqWsF2EMEz5btZUhf9cTqWprm1hxMTzVxW4wxRR6KfFYrLc90r9tRQP50Q2OZiw2gSaUpntAnzsucmmSsuhFxy/9Wavz1GJRvbG7cvrlZ5p21nXNlNfYAgpEOdF4+8MIXGjbghEjN7ZOoakTavWaA0ACegn1jtp7aDRlozravBxIOymkeOlvi8gadW/vIqcPZ/ow6h+PqBZVFdXt/VUDNPKVa/0p19bm3UNQHFxvmPO3ju50dYw2tcPRLy6SN39q0JDjjJ01on2rVWISorYTwv848mCZ1e1/5Y8XVzv59hfvZ93xuPl3yUN62OJLsfrAxxrVwbdk58wp0/SlG55Je3+/SV3rbZkvyCq0OmYiogtzy9U0qcj1gBWKBMcEHVIZywnTjOc1Q19IPq3+tdgF0KM0sLxhu1TQN/G5ebktkwpjuXLpgot0tr39f+TGUJIQickfa1Wxnoo3ovCkFhQ6feJ5+BQRj+/cGbgsf9pmeXaaP/tJpoy9LstNDRKTK7ftumRpILHQK/8fGht56SIgOEAnf7OG5OazAXeGw0ePjtx9+J8AWGQlq7c7Y9olPXxW+BmpmsHTBvCyTXK3LZ16O0Z+KIYhNvtid1lj9ZGGQ/pM5/aGYnoYXS4LXm//Q7Q+/2+fZEDJYVbV4D13hIdrpljAg1/i1ppeExG4Zp+62ZVi1PPR4Ixwx4Hq8d8qrGO+Wq50bHV1+6xuaQT2sY9s0eqe5BC4SCtA/St5us9Njki4ps2ammJoONnIgtFFefL7fowgII/srYRDzzIMw1yFozKe/7tKCQ55zHAg5+gbjv+JZG17BCCvO3NKJF2hkW9hc+7jJvw5cut0g5EX7yidw5
+ jqOiwxEb
+ PSevk0bGg6g6xLrh/YVdVLXvNDecwoEefP2+avDYRep8hRic8WRjtNJi3Nz0xgLLVcPtioU8dWC83/cvWUuK+0fJGFnhub8WknkpdE/vnHQc2qKDoxPIieCdoVi+XLsXAGjx79jJABEeZiurglvjmexPuqteaktaG9kkkjqoxzKe5bpzHdpS1INqY1tM6IqYSSUqu0rIReAB07+uUy7sdZu2+hSEqd5FpmyG6/bDh3ry6J4Axjb5T6K1766Gfl3+qfWRov48Ge7EKnYPyST7k21GdXi8nbUan3bL5eSXUzavwzAoHtDuTEBMlkiQ8eqjEzpuTT5JdoEzzNyzAscS0PVq09Fk4O6rMhqIyvmp4Fk8QGZW9ucuk1pUAeA8V9mnmBKf4uYZtnahNl90o4T5rYTgDrNtRmZykYnJ0MfAXnbHDMlO7prXfsLH+5QkguWX8JF0R5D926oBXrEbdbnCz7NRNtZc9FFWro6NWECEkFJ3HhYGlYuYYJ3Vxr9I6scVbcwQKFRzrlLP4E5keTBlNwWkeo7IrXGiZuo9PknmvHUvmyUb7bA9xOfIPdw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -134,80 +98,155 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 03:32:04PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/16/26 05:17, Wandun Chen wrote:
-> > From: Wandun Chen <chenwandun@lixiang.com>
-> > 
-> > Real-time applications mlock memory to avoid page faults. If compaction
-> > installs a migration entry in a locked VMA, a task accessing the page
-> > can still fault and wait for migration without priority inheritance.
-> > Alexander Krabler reported stalls of up to 1.1 ms during compaction on
-> > PREEMPT_RT [1].
-> > 
-> > Even with compact_unevictable_allowed=0 (the default on PREEMPT_RT),
-> > compaction can still install migration entries in locked VMAs and
-> > cause latency spikes on RT kernels. This can happen in the following
-> > cases.
-> > 
-> > 1. The mlock LRU batch sets PG_unevictable after PG_mlocked. Isolation,                                                                                                                  
-> >    which checks only PG_unevictable, can select a folio in that window. 
-> > 2. Even if compaction also checks PG_mlocked at isolation time, mlock can
-> >    still set it after the folio has been isolated.
-> > 3. A partial munlock() can clear PG_mlocked on a large folio while some
-> >    pages remain mapped in a locked VMA.
-> > 
-> > The series is organized as follows:
-> > Patch 1: adds a per-task context so the migration code can detect
-> >          when the current task is running compaction.
-> > 
-> > Patch 2: makes compaction skip mlocked folios and check for locked
-> >          VMAs under the page table lock before installing migration
-> > 	 entries.
-> > 
-> > Patch 3: makes the mlock walk wait for migration entries it encounters
-> >          when compact_unevictable_allowed is 0.
+
+
+On 2026/12/18 00:48, Suren Baghdasaryan wrote:
+> need_pcpuobj_ext() has no users outside of mm/percpu.c, so move it
+> there from mm/percpu-internal.h.
 > 
-> Why is this so complicated? For try_to_unmap() we already have we already have
-> TTU_IGNORE_MLOCK to decide whether to refuse unmapping in mlocked VMAs (and to
-> restore a missed mlock while at it).
-
-Thanks for the review, and happy holidays, David :)
-
-If I understand you correctly, this is basically what I did in v2 [1].
-
-I passed the migration reason to migrate_folio_unmap() to check
-whether the migration was initiated by compaction. If so, and
-compact_unevictable_allowed was set to 0, I passed TTU_RESPECT_MLOCK
-to try_to_migrate() to prevent installing migration entries in
-mlocked VMAs.
-
-However, after some further analysis, I realized that this approach
-didn't cover the split path in migrate_pages_batch().
-
-migrate_pages_batch() may call try_split_folio() to split a large
-folio. For a mapped anonymous folio, the split path also calls
-try_to_migrate() via unmap_folio(). At this point, we can still
-check whether the VMA is mlocked in try_to_migrate_one(), but we
-have no way to tell whether the split was initiated by compaction
-based on the existing arguments.
-
-I was reluctant to pass the migration reason all the way down
-through the generic folio splitting APIs, as this would couple
-them to migration-specific details. That's why I introduced a
-per-task compaction context in patch 1 of this series (the
-approach I took in v3 may not be ideal either).
-
-[1] https://lore.kernel.org/lkml/20260707125925.3725177-2-chenwandun1@gmail.com/
-
-Thanks,
-Wandun
-
+> While at it, wrap obj_exts initialization, allocation and freeing into
+> helpers with stubs for !NEED_PCPUOBJ_EXT, to remove the ifdefs from
+> pcpu_alloc_first_chunk(), pcpu_alloc_chunk() and pcpu_free_chunk().
 > 
-> Can't we just mirror that for try_to_migrate(), and fail to unmap / install
-> migration entry when walking the VMAs+page tables?
+> No functional change intended.
 > 
-> -- 
-> Cheers,
+> Signed-off-by: Suren Baghdasaryan <surenb@google.com>
+
+Reviewed-by: Hao Ge <hao.ge@linux.dev>
+
+> ---
+>  mm/percpu-internal.h |  9 ------
+>  mm/percpu.c          | 68 +++++++++++++++++++++++++++++++++-----------
+>  2 files changed, 51 insertions(+), 26 deletions(-)
 > 
-> David
+> diff --git a/mm/percpu-internal.h b/mm/percpu-internal.h
+> index 8cbe039bf847..c9cb948f13f5 100644
+> --- a/mm/percpu-internal.h
+> +++ b/mm/percpu-internal.h
+> @@ -87,15 +87,6 @@ struct pcpu_chunk {
+>  	unsigned long		populated[];	/* populated bitmap */
+>  };
+>  
+> -static inline bool need_pcpuobj_ext(void)
+> -{
+> -	if (IS_ENABLED(CONFIG_MEM_ALLOC_PROFILING))
+> -		return true;
+> -	if (!mem_cgroup_kmem_disabled())
+> -		return true;
+> -	return false;
+> -}
+> -
+>  extern spinlock_t pcpu_lock;
+>  
+>  extern struct list_head *pcpu_chunk_lists;
+> diff --git a/mm/percpu.c b/mm/percpu.c
+> index 9cae47e985b6..3a42265a79bf 100644
+> --- a/mm/percpu.c
+> +++ b/mm/percpu.c
+> @@ -1301,6 +1301,53 @@ static void pcpu_init_md_blocks(struct pcpu_chunk *chunk)
+>  		pcpu_init_md_block(md_block, PCPU_BITMAP_BLOCK_BITS);
+>  }
+>  
+> +#ifdef NEED_PCPUOBJ_EXT
+> +static inline bool need_pcpuobj_ext(void)
+> +{
+> +	if (IS_ENABLED(CONFIG_MEM_ALLOC_PROFILING))
+> +		return true;
+> +	if (!mem_cgroup_kmem_disabled())
+> +		return true;
+> +	return false;
+> +}
+> +
+> +static inline void init_pcpuobj_ext(struct pcpu_chunk *chunk)
+> +{
+> +	chunk->obj_exts = NULL;
+> +}
+> +
+> +static inline bool alloc_pcpuobj_ext(struct pcpu_chunk *chunk, gfp_t gfp)
+> +{
+> +	chunk->obj_exts =
+> +		pcpu_mem_zalloc(pcpu_chunk_map_bits(chunk) *
+> +				sizeof(struct pcpuobj_ext), gfp);
+> +
+> +	return chunk->obj_exts;
+> +}
+> +
+> +static inline void free_pcpuobj_ext(struct pcpu_chunk *chunk)
+> +{
+> +	pcpu_mem_free(chunk->obj_exts);
+> +}
+> +
+> +#else /* NEED_PCPUOBJ_EXT */
+> +
+> +static inline bool need_pcpuobj_ext(void)
+> +{
+> +	return false;
+> +}
+> +
+> +static inline void init_pcpuobj_ext(struct pcpu_chunk *chunk) {}
+> +
+> +static inline bool alloc_pcpuobj_ext(struct pcpu_chunk *chunk, gfp_t gfp)
+> +{
+> +	return false;
+> +}
+> +
+> +static inline void free_pcpuobj_ext(struct pcpu_chunk *chunk) {}
+> +
+> +#endif /* NEED_PCPUOBJ_EXT */
+> +
+>  /**
+>   * pcpu_alloc_first_chunk - creates chunks that serve the first chunk
+>   * @tmp_addr: the start of the region served
+> @@ -1351,10 +1398,8 @@ static struct pcpu_chunk * __init pcpu_alloc_first_chunk(unsigned long tmp_addr,
+>  
+>  	alloc_size = pcpu_chunk_nr_blocks(chunk) * sizeof(chunk->md_blocks[0]);
+>  	chunk->md_blocks = memblock_alloc_or_panic(alloc_size, SMP_CACHE_BYTES);
+> -#ifdef NEED_PCPUOBJ_EXT
+>  	/* first chunk is free to use */
+> -	chunk->obj_exts = NULL;
+> -#endif
+> +	init_pcpuobj_ext(chunk);
+>  	pcpu_init_md_blocks(chunk);
+>  
+>  	/* manage populated page bitmap */
+> @@ -1422,15 +1467,8 @@ static struct pcpu_chunk *pcpu_alloc_chunk(gfp_t gfp)
+>  	if (!chunk->md_blocks)
+>  		goto md_blocks_fail;
+>  
+> -#ifdef NEED_PCPUOBJ_EXT
+> -	if (need_pcpuobj_ext()) {
+> -		chunk->obj_exts =
+> -			pcpu_mem_zalloc(pcpu_chunk_map_bits(chunk) *
+> -					sizeof(struct pcpuobj_ext), gfp);
+> -		if (!chunk->obj_exts)
+> -			goto objcg_fail;
+> -	}
+> -#endif
+> +	if (need_pcpuobj_ext() && !alloc_pcpuobj_ext(chunk, gfp))
+> +		goto objcg_fail;
+>  
+>  	pcpu_init_md_blocks(chunk);
+>  
+> @@ -1439,10 +1477,8 @@ static struct pcpu_chunk *pcpu_alloc_chunk(gfp_t gfp)
+>  
+>  	return chunk;
+>  
+> -#ifdef NEED_PCPUOBJ_EXT
+>  objcg_fail:
+>  	pcpu_mem_free(chunk->md_blocks);
+> -#endif
+>  md_blocks_fail:
+>  	pcpu_mem_free(chunk->bound_map);
+>  bound_map_fail:
+> @@ -1457,9 +1493,7 @@ static void pcpu_free_chunk(struct pcpu_chunk *chunk)
+>  {
+>  	if (!chunk)
+>  		return;
+> -#ifdef NEED_PCPUOBJ_EXT
+> -	pcpu_mem_free(chunk->obj_exts);
+> -#endif
+> +	free_pcpuobj_ext(chunk);
+>  	pcpu_mem_free(chunk->md_blocks);
+>  	pcpu_mem_free(chunk->bound_map);
+>  	pcpu_mem_free(chunk->alloc_map);
 
