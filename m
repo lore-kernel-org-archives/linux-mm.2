@@ -1,74 +1,74 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 67F2F606D043
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:25:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0ECAC6073A0E
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:25:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDe7gEy/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buGQNRd8
 Received: by kanga.kvack.org (Postfix)
-	id EC4C76B05FB; Fri, 18 Dec 2026 14:24:21 -0500 (EST)
+	id 3EF836B0602; Fri, 18 Dec 2026 14:24:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E9BE26B0602; Fri, 18 Dec 2026 14:24:21 -0500 (EST)
+	id 3516F6B0603; Fri, 18 Dec 2026 14:24:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D8A586B0603; Fri, 18 Dec 2026 14:24:21 -0500 (EST)
+	id 1A4976B0604; Fri, 18 Dec 2026 14:24:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 9DF2E6B05FB
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:24:21 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 07CB2160752
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:24:16 +0000 (UTC)
-X-FDA: 85558079712.15.BFF41B2
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 2CF3D180009
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:24:14 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="gDe7gEy/";
-	spf=pass (imf06.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	by kanga.kvack.org (Postfix) with ESMTP id CF4746B0602
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:24:25 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 4C1D11608E4
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:24:25 +0000 (UTC)
+X-FDA: 85558080090.27.6504099
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 79E5540011
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:24:23 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=buGQNRd8;
+	spf=pass (imf27.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797621854;
-	b=oZqP5ISUff7SAcrH869ru3P4n+1nHX0SAeCS1fNEAkmTEkLVBWpCsvpuDAy2RHFjYdhfK1
-	a3TI1pEPeHsDnehDhr4dPwZVlURuI8hTRcNXnEE1st0hQTTdr1CR2KUwXuaHrikxXZ/1+v
-	DC+Euo7Z5c0zhSFP8ln9+mDA486U2ag=
+	t=1797621863;
+	b=AM3HQPJQbZMnvK+FPVEqCQDGXnGgr0Vt6vAvprr57ngFaReOz7FgDKIZ9XBdo4zlpD9sJR
+	ACAlBLgFHq5EvI9NyOoqQHYowrrGJj0z8KSO1ynfjCRD76glf6RMqDfKh/8S3npNmUbPuD
+	Qh/sABnZX3olw3kSr6S8AzLlm6ZMW9I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797621854;
+	s=arc-20220608; t=1797621863;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=LDJPPzuuGy8Lz2RSti9KSM6IxqLeOSNa7/QFVLiE6J4=;
-	b=5gPLdYmLWDMdQ+tptHtYtneVtK0IUivZ8j+kXYZe2sS9G+Y06K6WVKH3eP4Uo3gx5stJ1e
-	tuiVlqlfAU5SCB0UNq//WxbceKVhmm1+PpUFd87eZgNp6cRy4QKsiAk4x7EUEyD41V50je
-	5sX5H8bIV1HM4I52iR/T/1u3sL2ULhs=
+	bh=joAINf6FtZK0njcJlNd8iX5ac7FxOWtx6+n74xePwJg=;
+	b=E52y7eMziF8j2G9BOaxFrXV7jsTOB9za/NT1RfC1gPqQJuzzJfy4Hnq86lMOA3pku0uJ6Q
+	YOhX55JTXUO4mc379Ag3DY9cg8FkQhtYt2eVoDiC47ASnWGgaTirxW001bP3yVGHWs0yr7
+	fBrN1Ou0E4Uoc5cj/2nWMmaBOjBRKsY=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="gDe7gEy/";
-	spf=pass (imf06.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=buGQNRd8;
+	spf=pass (imf27.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9397D441E5;
-	Fri, 18 Dec 2026 19:24:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4577F1F000D9;
-	Fri, 18 Dec 2026 19:24:09 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 24C17625E7;
+	Fri, 18 Dec 2026 19:24:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A42451F000D9;
+	Fri, 18 Dec 2026 19:24:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621853;
-	bh=LDJPPzuuGy8Lz2RSti9KSM6IxqLeOSNa7/QFVLiE6J4=;
+	s=k20260515; t=1797621862;
+	bh=joAINf6FtZK0njcJlNd8iX5ac7FxOWtx6+n74xePwJg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=gDe7gEy/bUalLa2c6nuSOa22YFkLe12wNieKgr5mlbncEF8VnmdzfLGKFqVxYqAX8
-	 +hhf9mi0jDauLnTqEuCYdIF5EX0FQnkjqcA/i/OCjbyLCepzRspItT08erDCqMf/+F
-	 4xrjAMI5155TIUhhiwM6XlUBZZ+M2gPyK3NZqgMG0JM1r9Jd0zcRz/CDh5gHOIoPF3
-	 70ayL98I2pgnWXJd3PaF+pCTBmoFP+LKDUEeJ6cjylSJLvsh4jyTkOz8U+tQ5m9vSo
-	 J3+M+nDzYd89ToAa25PlOSVx7ptAHRS/pfKSM8xLjO9YutH+nOHeVf6wjRGQJ0bY+A
-	 Rg+o2374naQKQ==
+	b=buGQNRd8Kop6p24QVrk3zy16r8NoHnvVK3nd42GT7Fs62AXe2IHyU4D9vyfme6HWU
+	 XY3xMAvJTh1Ttc2lc88PSApxPbSa3llvMD8GhOGy5m5rJ8LxQz2jn9Jyh3Myx8dG3n
+	 NPUqK4Xbq1n7NXt3sVihWy4q/DfYNIE6Pzw3oY1EEYa29/y5NVEk+seRrkJLs8ouDB
+	 d6WKb3a5ExqwqHFB2XmMfY5pnDJ2O8eDrcAKajITvLFgrvDDEPylELFU6JCTjaNukq
+	 8QUha8MRruBWUGPDgMAcN6rQF5SrMp5CQYDDUl3JNKg1lBDnyaoJf0q3z5K2QCRBi0
+	 N90fAA0UM19BQ==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:17:01 +0100
-Subject: [PATCH RFC 63/83] pipe: don't allow ->release() to sleep
+Date: Fri, 18 Dec 2026 20:17:03 +0100
+Subject: [PATCH RFC 65/83] pipe: bound how many buffers one lock hold walks
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-63-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-65-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -84,34 +84,34 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4055; i=brauner@kernel.org;
- h=from:subject:message-id; bh=jfvdyvei+ZyijzBkJOKH0UnCZIOpF8H94J0jPvdIOuo=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcEA2tkXF47v23n0yFYv7SXcRNajlxaIpbtw
- hr7C4sfgduJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHBAAKCRCOsFbVPuyx
- LcplD/0XgdeWBoP+mVTryo4Y03EZaLscAgWpbErihZQAgU9ipAORXZd1vDhyYM6oYItjVh2bi7q
- xUUW6N0VvUOidG2U2kw4mBpFbIfdUjP5Z4s+kBxE+irJUWNuChur40BZycQ/nwUvGOdfZeJcAXl
- wOiNFAiABSWBuvUuJ7ooCz30tT42qf4lAJsiq6d4p1UUGHbygIyF4jrBOe8ZUcXsc28cKt0Vlfi
- gv0Bto9YZ808Goo7QXRW3LNrmGiWMs81tuqXQRH4Tz3t+LgMplaC2dB4LacErJNnpoI3AV6FFbq
- BeDoMpSrXvdDmQhJrDJJJs/F8X7/iSVpsbGLrQOJpSee4dk6L9GrlaX36oJbv4I0dBqj66coLL8
- ZFDmUleODaB47hW+zP/bamaQCVhhoqGNovuQH1spazCYbN0oXD/OwW/fYFdZnq+0zM4LLgSUtkO
- htfhGXAtwAleN4CSnSWXdaQipzwk871hIUfvt9w3KxE+AkiBrwfY4svBsrirYSaD/5iSfe2HkkZ
- x8HsfM88X6VV1NGUeS84aK9ik7wMpAb36i7qZxci36i6ozwHXM/xyE9ToGj8+oeijSJK8wk7WhI
- G1n5axjV62L35I8/yrvlPLEukpx52/b3mWP4FIa5MVjP4VeaU8C2WhUohhSdcTQupHEXVrCU/hD
- mbBDXHRNXM9AG0w==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7068; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=bdKG1mo1WANO/qHySFi3H2fGTDB8pJYkEjv6aH28EQQ=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcH/tQBqYX3YEaWr8p5His+Djv41T/ptJRDV
+ br0NCETMESJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHBwAKCRCOsFbVPuyx
+ LSTfEADFuWYpdwysfT5i7Byme8T6Q4dq8ewzw6SYEZ8z6Dz+e2JzNsQZwG7dU6UcVzi4Pu4OjTL
+ P2cRiYtzUDKta7dwCfSley/Q7YLS7rcEZzSteKoa3B4uuQzlQJO3cdSqPp+jwjExXyR8KG815BB
+ INIf+FaClnIjJssDOAXRWigGBTTmJWxSrHOTANPxjHMDrp7rnu5vEWhcRkFLXyBcssGm2Kk3Fiq
+ cnYCfB6rPyT0Yo+4+XqfIn8co7E5ESdASzfBspxE+0NGMPrBOgrcnnztt7yq5heq8WfsIfEURGX
+ /02+uqaoeepRUDYV3Or9JzSZLqD7wKtKCudmxtoVl6Vv88bmIo7U/3YKvF6tf4WaJ9caJ5Jzgi2
+ K+sheCcSFySpHbgIGUpcQcHN5L5e+67eFwGllN4rcvjuspVTtnqKZFET1xK1e4t6gaYJMtIr6fX
+ yFmPZ355W5SVF9jMRFNbbooU4nA7+rYk32GMsJKLjv8B5rFpvPAiTtED60i3dOFKbuTqRv58BEy
+ AhPuqEEncUoegRvB04B9K1HMscTTMyGEoylib29PydgZsJRP7PnGyjakykdQVT7eu28Sy/qWTeM
+ PUaW9h5F8GT9xV5eWVu0eGGrTP8Rw9npi9DOltVnUHMelDq8dcoQJSCt5KX9KzHJFsmw3MQxtdY
+ pw2nGOL66AjS2jg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Stat-Signature: fde1se4ei1nyb6pa5icmjupfofrrg75y
+X-Stat-Signature: irg7fgebr9cxj333n9ae38hkytjxkaro
 X-Rspam-User:
 X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 2CF3D180009
+X-Rspamd-Queue-Id: 79E5540011
 X-Rspamd-Server: rspam01
-X-HE-Tag: 1797621854-528713
-X-HE-Meta: U2FsdGVkX1/vgx9pIjrCEyHPRQ7caHNioO2H4mPVDx5mlwFz7ohTGUkfxcKH/Oj70+ZrtM+bwkuwfO6E8soq/jMJ2r1FGYVvKSgic9XvlkMNBtRo4/iZ21O2Byh6xr38n6TAZP2Vggk4sygOfI3xca9hgPk30VYJhmAimjaMrkJIrynCa9bdd2eedlqSc7XTLsH3Asy9U47HC/9iBtO2uqcROJBks77ro2OT+CKdJclmP9aa0Daf4uVpMEXQHHyscqom0PijQDCBE7rUk5x8s07/1PlPAfCWOE1HQLQAp7YS3mmumkamAkI8nNafXH/9GUS+vS1Yjcht+DWKxsyoREgTRvunYIIBMPljRglAk/zWeWzM6wgiHqSh8QT8KjKiQfFbxB0MOXWw+iEObTGp0CoKUQfdePX5gGy/n8ggg3x5FlRFyvStpBn99649GPQzB58S3IVk2sE4UDOpXhVc3F6JW93gG0qcHJmi0voFQs9SyPzThJVsywpYZ7T/ZLGnfNc2271ic8qpLsHvRB67otjMLAa3uaLT90QrTUiHErHRF3AEInxlh+E4Qoz6eysyPtPyrqBnHHl14g2Xhi47aM70i7Uyg+GJ+lsL6N+0nWVxY8Q926ag+TBxZnyVN7Sd/NWRL37Srdnq/nB6UUZXHIbMia35CtTpQjE2fQsVSIxFROUYtmX5o9FiUVGPH5xrQbwquxsaFTr1KgOGz1zq1jRujHAyNrYpj4HOtsNxMt4cu5wWhtc+76Lxk77BfMBF8yBPuyKiY2qlOQRl/p7wZAitKQdZlQi7dHT4BaPIYMZli5CriS5/oONsXbwvEn0whqnSfQ5MkVmLwJ9gWCT7BfATYh0eUtupEXUw+mm0nIR8Ah4hwRlW80QYPLp0QHgBlK2fU2XeDb7jGOz04xFqsgZ1i6fqdNxakZgXZloldl5PkNLXc0RBJiauHrnFoQWUJyaLUwbPGpHjrCueqDB
- kRMnq4fa
- 3+hkucaCaxlGBhrdSyn0AF13B9D9AsfHZke3cfv/r5aaUdZ/IB++BXBmZh13hPNruAunAxD1t04UaEG+XFCqIggavD8RnBQJXMaMU9LTaAhLYA24UCmqVzKIfGGZwjmnR1lTXAwFZtTX5NeRf+mEx6Zm8LaB7+ow7IKMZqGMU5AFl6Gl6qVv1SY3Kv95zBrxxiwII5U9avOVKtx8suzNSbetg8oYeWPl/fXzuGcu6GtPRZDTpTTLN5ilVRkwiJBx8zkPVn0nrj2LiAkznHqn83PVKqGyPptPOD/nOF65jJvDAIsqGbnHDj2aJZb4RkRe64OwIwe0KrHKWBLQkzYxPmV9DqlvsmXA6USmNKfpWa2kUH2udTTz6H6P34su5NxRpYkgZ4RPLXI6WvQKTy+LGOQzS4WpW/jB9YpHjzC8sEQJDcMmAfvJeN4TsipGbGwlmsDJH6sxu7m62ggmVfobJZW9qMhPLtvvJzXmG
+X-HE-Tag: 1797621863-735862
+X-HE-Meta: U2FsdGVkX1890rPR2nQALFOMhcUdBVaskUH92qSh+12Kg4j9yZt5DwbtMMRFDt9GkMAg78eiAQ5Q7JV87zdTOoYbTOUWoTBAk8ZG+RBQPHOB/RJxIvaf17RnNzkC9jEbWwDygWST2u/q9y/4uFD2SR1LIl1wkzIpFK7/IIeM9S+N4RQv89M3yn+jidqx14P3sFprVmhfkyuzpHbo5L+pCcTKpt01G1WWlju0y3L+qbb0j8LFRj13cE6OI1g24CI5YYS8YHpfjEsaet1C3g4zHG7xqna5KdVGOWUTOR/aYkUbUAeAkliOY4OXyfgM1PUXVu9V1pyYlm24FaHmQYqt1ngrAvuPtM/p3EqX5b/KEsWpAU37g/Vmp3PXT9aWOq0V2mQMaNuPoMqT8P1xwupWlG7wqEQEpigcYvAXT07MBrbpv+1j/OO84RI/CZRDUf0zQo50H118V/W5HKg+rmooZmOZyoObPZiddWGLvkRle+DbpEUK52F7IByz8o9J05/kXrByrAQztmcriurOBV2I3qUIvGbwiTQb1ALj8d3ylVaGKre2/K+5SXV3dtDXA7TNoAZ2GqE/FHoKPjM/CpfeoHW9OvuXCoevx8qom7r9qsCr0Ci3/3/Cj3COXuJzIWbIQMxuAYeziIMy8NOFHtH/xk+iEWn50Vb96gax0yYp93O920L0e80BMqrFBjUHv9WvE0Bo8lRGJYJCQgmg9aFfRg63X5x/WvRxWcADA5pWdIsNYDio9CzbZPkCK0FEhR3VV1gie6Ta/MgbEesNCvz6ulUMq0IBoEgq3AJowYv8KiEdUW1zOJEgpagbj4r7H9HxYt+ndx/Io0PkLgAur+jxz/lkBT/jcTI94Zxgc6jebotXeEVUTgskIvEaRwJ63guTq6SjzoH9xg9YmJ9nBJa/2ZnUyR5FpAhAbxTgQPz13K6fMmsalGdRIdgwvDkKAsuPcKZRDxiajpE5xQhh+1Y
+ 0EqPPjXr
+ kOTzMh4cxgEGjZXGQWDv+9iBIfRQUwDOVUNMCuJn1N7msufVyakRrTFqOUJA9NLIwaAba5VJRhgDTBnyIaRKk0MzuBMw/ZrU6B776puO187BQ6QFNgvEfsxLi1TN/UBE4uPA5n/JqGmAvSdP2U8x9uCm79o3knTXRSJ2AoIlge8g8gpajaX8MKMHTLWds2Z3QqXHHcpK5+o/yfvGlUE+FhLAhypTMmeQ0yiUkQRqucop1FWXZj7rXbR71NFVeXiCSPuozbyTC3PdjOrN6k5uYTfpSNFGrfnkQB63X17AHhzTK3KdtsgG4pPw6RRM93oYYS24TIoS0fvYIzwZdRJt4KTM/YIHFUAX5BypdxQDYCXzUSH5Frtcmr+VDSJvy9I/uOS/Sfa/RsLmXnD7al8IfJ5fG5m3ncJMSf8x5Ydpae6RPE+FCq1qRZAM0mu/39wamnDA4F+BeXgZOMO/BAfVwklh3NoUFDQeb6Mpw
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,110 +120,198 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A consumer calls the ->release() of a buffer with the pipe locked. If it
-sleeps there all other tasks that want the pipe have to wait for it. The
-only ->release() that did was the one of SMC and it doesn't anymore.
+One lock hold copies up to PIPE_HOLD_BYTES now. But it can still walk as
+many buffers as the ring has and root can have a ring with 65536 of them
+on x86-64. A splice() out of a pipe releases one buffer after the other.
+tee() and splice() between two pipes link or move them with both pipes
+locked.
 
-A later patch turns the pipe lock into a spinlock so we can't allow
-->release() to sleep at all. Document that in pipe_fs_i.h and let
-pipe_buf_release() check it with non_block_start() and non_block_end()
-like the mmu notifiers do it for the callbacks that they don't allow to
-block. With CONFIG_DEBUG_ATOMIC_SLEEP a ->release() that calls anything
-that might sleep is reported. This also works where ->release() is
-called without the pipe lock, for the last close of a pipe and for the
-private pipe of a task.
+So we bound that as well. One lock hold walks up to PIPE_HOLD_BUFS
+buffers. This is what the biggest pipe of an unprivileged user has so
+nothing changes up to that size. A reservation and a splice() to a file
+are bounded by that already. tee() and splice() between two pipes return
+after PIPE_HOLD_BUFS pages.
 
-pipe_buf_release() stays inline as read() calls it for every buffer that
-it uses up. Only a kernel with CONFIG_DEBUG_ATOMIC_SLEEP calls
-__pipe_buf_release_nosleep() in fs/pipe.c for the check. This way
-pipe_fs_i.h doesn't have to include linux/sched.h for it.
+Releasing a buffer takes longer than looking at one as it usually frees
+a page. So a splice() out of a pipe drops the pipe lock after
+PIPE_HOLD_RELEASE buffers:
 
-These are all ->release() methods that we have:
+- A splice() that hands one buffer after the other to an actor looks at
+  the pipe again like after a wait. It still ends at the head that it
+  saw when it started to take.
+- A splice() to a file takes what it has written out of the pipe
+  PIPE_HOLD_RELEASE buffers at a time. Its claim keeps the rest of the
+  batch away from all other tasks in the meantime. The claim still
+  counts the buffers that were taken out until it ends so F_SETPIPE_SZ
+  doesn't count more buffers as claimed than there are in the pipe.
 
-  anon_pipe_buf_release()         fs/pipe.c
-  generic_pipe_buf_release()      fs/pipe.c
-  buffer_pipe_buf_release()       kernel/trace/trace.c
-  watch_queue_pipe_buf_release()  kernel/watch_queue.c
-  zero_pipe_buf_release()         mm/shmem.c
-  smc_rx_pipe_buf_release()       net/smc/smc_rx.c
+We tell the writers about the space every time.
 
-They put a page, free memory, set a bit or queue work.
-pipe_buf_release() is the only caller of ->release().
+The loop that takes written buffers out of the pipe is marked
+__always_inline. A sendfile() from file to file takes 1-2% longer
+without it.
+
+A splice() into /dev/fuse still walks all of a reply. The next patch
+takes care of that.
+
+Note that this is a user-visible change for a pipe with more than
+PIPE_HOLD_BUFS slots. tee() and splice() between two pipes return a
+short count where they took everything before.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/pipe.c                 | 13 +++++++++++++
- include/linux/pipe_fs_i.h | 15 +++++++++++++--
- 2 files changed, 26 insertions(+), 2 deletions(-)
+ fs/pipe.c   |  5 +++++
+ fs/pipe.h   |  6 ++++--
+ fs/splice.c | 61 ++++++++++++++++++++++++++++++++++++++++++++++++++++++-------
+ 3 files changed, 63 insertions(+), 9 deletions(-)
 
 diff --git a/fs/pipe.c b/fs/pipe.c
-index e91b27c1dc2b..e5758b750c61 100644
+index 8b12f7cf8489..f481670e2edc 100644
 --- a/fs/pipe.c
 +++ b/fs/pipe.c
-@@ -329,6 +329,19 @@ void generic_pipe_buf_release(struct pipe_inode_info *pipe,
- }
- EXPORT_SYMBOL(generic_pipe_buf_release);
+@@ -2564,6 +2564,11 @@ static int pipe_shrink_wait(struct pipe_inode_info *pipe, unsigned int arg,
+ 		 * A tail that is handed off to a waiter has no claimed buffers.
+ 		 */
+ 		claimed = pipe->claimed == PIPE_CLAIM_HANDOFF ? 0 : pipe->claimed;
++		/*
++		 * A claim still counts the buffers that its consumer has taken
++		 * out in the meantime.
++		 */
++		claimed = min(claimed, usage);
+ 		/*
+ 		 * There is nothing to wait for if the ring is big enough as it
+ 		 * is or still too small without the claimed buffers.
+diff --git a/fs/pipe.h b/fs/pipe.h
+index 5022207025e1..d06313f9399f 100644
+--- a/fs/pipe.h
++++ b/fs/pipe.h
+@@ -109,8 +109,10 @@ void pipe_wake_writers(struct pipe_inode_info *pipe);
  
-+#ifdef CONFIG_DEBUG_ATOMIC_SLEEP
-+/* What pipe_buf_release() calls to check that ->release() doesn't sleep. */
-+void __pipe_buf_release_nosleep(struct pipe_inode_info *pipe,
-+				struct pipe_buffer *buf,
-+				const struct pipe_buf_operations *ops)
-+{
-+	non_block_start();
-+	ops->release(pipe, buf);
-+	non_block_end();
-+}
-+EXPORT_SYMBOL_GPL(__pipe_buf_release_nosleep);
-+#endif
-+
- static const struct pipe_buf_operations anon_pipe_buf_ops = {
- 	.release	= anon_pipe_buf_release,
- 	.get		= generic_pipe_buf_get,
-diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
-index 72e11b2ec08f..7858773452ed 100644
---- a/include/linux/pipe_fs_i.h
-+++ b/include/linux/pipe_fs_i.h
-@@ -168,7 +168,8 @@ struct pipe_buf_operations {
+ /* The maximum that is copied under one lock hold, on every page size. */
+ #define PIPE_HOLD_BYTES	SZ_64K
+-
+-/* The maximum number of slots that a reservation takes. */
++/*
++ * The maximum number of buffers that one lock hold walks and that it releases.
++ */
+ #define PIPE_HOLD_BUFS		256
++#define PIPE_HOLD_RELEASE	32
  
- 	/*
- 	 * When the contents of this pipe buffer has been completely
--	 * consumed by a reader, ->release() is called.
-+	 * consumed by a reader, ->release() is called. It must not sleep
-+	 * as the reader holds the pipe lock.
- 	 */
- 	void (*release)(struct pipe_inode_info *, struct pipe_buffer *);
+ #endif /* _FS_PIPE_H */
+diff --git a/fs/splice.c b/fs/splice.c
+index 6bba25a0968d..279534f9e4d1 100644
+--- a/fs/splice.c
++++ b/fs/splice.c
+@@ -379,12 +379,16 @@ static noinline int splice_confirm_tail(struct pipe_inode_info *pipe,
  
-@@ -331,10 +332,17 @@ static inline __must_check bool pipe_buf_get(struct pipe_inode_info *pipe,
- 	return buf->ops->get(pipe, buf);
- }
- 
-+void __pipe_buf_release_nosleep(struct pipe_inode_info *pipe,
-+				struct pipe_buffer *buf,
-+				const struct pipe_buf_operations *ops);
-+
- /**
-  * pipe_buf_release - put a reference to a pipe_buffer
-  * @pipe:	the pipe that the buffer belongs to
-  * @buf:	the buffer to put a reference to
-+ *
-+ * ->release() must not sleep. With CONFIG_DEBUG_ATOMIC_SLEEP that is checked
-+ * for every caller, also for one that doesn't hold the pipe lock.
+ /*
+  * Take @bytes out of the claimed buffers at the tail of @pipe, which is locked.
+- * The last one keeps what @bytes doesn't take of it. Returns whether the
+- * writers have to be told about the space that this made.
++ * The last one keeps what @bytes doesn't take of it. Releasing a buffer takes
++ * longer than looking at one. So we drop the pipe lock after every
++ * PIPE_HOLD_RELEASE buffers and tell the writers about the space. The claim
++ * keeps the rest in the meantime. Returns whether the writers still have to be
++ * told about space that was made since then.
   */
- static inline void pipe_buf_release(struct pipe_inode_info *pipe,
- 				    struct pipe_buffer *buf)
-@@ -342,7 +350,10 @@ static inline void pipe_buf_release(struct pipe_inode_info *pipe,
- 	const struct pipe_buf_operations *ops = buf->ops;
+-static bool __pipe_consume_claimed(struct pipe_inode_info *pipe, size_t bytes)
++static __always_inline bool
++__pipe_consume_claimed(struct pipe_inode_info *pipe, size_t bytes)
+ {
+-	unsigned int tail = pipe->tail;
++	unsigned int tail = pipe->tail, released = 0;
+ 	bool made_space = false;
  
- 	buf->ops = NULL;
--	ops->release(pipe, buf);
-+	if (IS_ENABLED(CONFIG_DEBUG_ATOMIC_SLEEP))
-+		__pipe_buf_release_nosleep(pipe, buf, ops);
-+	else
-+		ops->release(pipe, buf);
+ 	while (bytes) {
+@@ -400,12 +404,36 @@ static bool __pipe_consume_claimed(struct pipe_inode_info *pipe, size_t bytes)
+ 		pipe_buf_release(pipe, buf);
+ 		pipe->tail = ++tail;
+ 		/* The private pipe of a task isn't locked and has no writers. */
+-		if (!pipe_is_private(pipe))
+-			made_space = true;
++		if (pipe_is_private(pipe))
++			continue;
++		made_space = true;
++		if (++released == PIPE_HOLD_RELEASE && bytes) {
++			pipe_unlock(pipe);
++			wakeup_pipe_writers(pipe);
++			pipe_lock(pipe);
++			released = 0;
++			made_space = false;
++		}
+ 	}
+ 	return made_space;
  }
  
++/*
++ * Returns the end of what one lock hold feeds. That's PIPE_HOLD_RELEASE buffers
++ * from @tail, up to where the splice ends. The private pipe of a task isn't
++ * locked and is fed in one go.
++ */
++static inline unsigned int splice_feed_end(const struct pipe_inode_info *pipe,
++					   const struct splice_desc *sd,
++					   unsigned int tail)
++{
++	unsigned int nr = pipe_occupancy(sd->end, tail);
++
++	if (!pipe_is_private(pipe))
++		nr = min(nr, PIPE_HOLD_RELEASE);
++	return tail + nr;
++}
++
  /**
+  * splice_from_pipe_feed - feed available data from a pipe to a file
+  * @pipe:	pipe to splice from
+@@ -429,8 +457,8 @@ static bool __pipe_consume_claimed(struct pipe_inode_info *pipe, size_t bytes)
+ static int splice_from_pipe_feed(struct pipe_inode_info *pipe, struct splice_desc *sd,
+ 			  splice_actor *actor)
+ {
+-	unsigned int head = sd->end;
+ 	unsigned int tail = pipe->tail;
++	unsigned int head = splice_feed_end(pipe, sd, tail);
+ 	int ret;
+ 
+ 	while (!pipe_empty(head, tail)) {
+@@ -475,6 +503,15 @@ static int splice_from_pipe_feed(struct pipe_inode_info *pipe, struct splice_des
+ 			return 0;
+ 	}
+ 
++	/*
++	 * The splice takes more than one lock hold feeds. Let other tasks at
++	 * the pipe before splice_from_pipe_next() looks at it again.
++	 */
++	if (unlikely(!pipe_empty(sd->end, head))) {
++		splice_unlock(pipe, sd);
++		pipe_lock(pipe);
++	}
++
+ 	return 1;
+ }
+ 
+@@ -2139,6 +2176,11 @@ static int splice_pipe_to_pipe(struct pipe_inode_info *ipipe,
+ 	int ret = 0;
+ 	bool input_wakeup = false;
+ 
++	/*
++	 * Both pipes stay locked for all of it so we only move this much per
++	 * call.
++	 */
++	len = min_t(size_t, len, PIPE_HOLD_BUFS * PAGE_SIZE);
+ 
+ retry:
+ 	ret = splice_lock_pipes(ipipe, opipe, flags);
+@@ -2252,6 +2294,11 @@ static ssize_t link_pipe(struct pipe_inode_info *ipipe,
+ 	unsigned int i_tail, o_tail;
+ 	ssize_t ret = 0;
+ 
++	/*
++	 * Both pipes stay locked for all of it so we only move this much per
++	 * call.
++	 */
++	len = min_t(size_t, len, PIPE_HOLD_BUFS * PAGE_SIZE);
+ retry:
+ 	ret = splice_lock_pipes(ipipe, opipe, flags);
+ 	if (ret)
 
 -- 
 2.53.0
