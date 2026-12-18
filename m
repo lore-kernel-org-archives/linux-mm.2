@@ -1,96 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 517A5606A31D
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 02:45:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 18672606A32E
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 04:44:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FzaHfZ3Q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZYYPzH8x
 Received: by kanga.kvack.org (Postfix)
-	id 406E26B077C; Thu, 17 Dec 2026 21:45:19 -0500 (EST)
+	id 90B556B06B1; Thu, 17 Dec 2026 23:44:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3B7CF6B077D; Thu, 17 Dec 2026 21:45:19 -0500 (EST)
+	id 8BC116B06B2; Thu, 17 Dec 2026 23:44:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2CE556B077E; Thu, 17 Dec 2026 21:45:19 -0500 (EST)
+	id 7AB2A6B06B3; Thu, 17 Dec 2026 23:44:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 0A66E6B077C
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:45:19 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 764721C338A
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:45:18 +0000 (UTC)
-X-FDA: 85555562316.08.98A8261
-Received: from mta0.migadu.com (out-156.mta0.migadu.com [91.218.175.156])
-	by imf05.hostedemail.com (Postfix) with ESMTP id CDA2210000D
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:45:13 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=FzaHfZ3Q;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf05.hostedemail.com: domain of hao.ge@linux.dev designates 91.218.175.156 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 5641F6B06B1
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:44:54 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 6EE7B1A05FF
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 04:44:53 +0000 (UTC)
+X-FDA: 85555863666.20.2E27654
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf20.hostedemail.com (Postfix) with ESMTP id BC3AA1C000A
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 04:44:51 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZYYPzH8x;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797561916;
-	b=RxPU5n/nCuCt8m0lz2kzP02TXBM/WpGA2/iMO2F0gbXN6O5HQVmDs/ZSdMwX07yArc5/32
-	7ce70rR/y8IU/SE3Mifw3h7h6b766J0iFcUBPD5tzF3+Dr8pdCZgpOZm8WvS3MMvZCU30r
-	L3vZycGoSIyvQueVIelBc3Xv/PYM4vg=
+	t=1797569091;
+	b=knZ+Tmw1kLyjK772PdqDfaNdYILhk2HDWhJy5+pLchiuyk9KpDv5WlY8Q/TrY+fUiXYTZu
+	KFp3tlA/15eyV2PooC249OaSJGylcWRI526VjLXZC/YrwHuBMDRrICGvK/NdWvPifAmtJM
+	ikeDGvKN9W2eDEaIF9A7FoOqUOS8wMA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797561916;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797569091;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jsBJmX6uqYbEev6hznuPHq+v1ix9cc5FgVbR9+C5Jv0=;
-	b=1A31tdw2Bbors/LSQfdyRDMXzcMOlJcE1bZBBbUYYLaPwIIrUrUM53Enh73YUnxUgNB6k0
-	HNqZInjbRapOiibZHu22Hto08FCVh/7tsTRi72GDccGsVrh9S0YrxXCKAE7rQGU4VgCRNb
-	XegE2aEMIs7+Bsq/TMyDR5i/v6MfAs8=
+	bh=WwjbUkZUg3rfRxoGJYRk0gV6b9YiU78td0imVrl8Q5A=;
+	b=PCZPaFqAhD+AVZWb0wrrN26FpsHAJT8e7uVV/ChfRnl2ZGrFuwxH8Hympa+0GYUnvCLX3t
+	BSB+nDOuULSiOaMgl0Hm9DCxK2nueOMSP1XK3/ukK4PWg+WaPiijRYN9M+J0l/r1NVMchr
+	7R9sPJ20czHYCNWVlPIHoapDrs3zNTo=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=FzaHfZ3Q;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf05.hostedemail.com: domain of hao.ge@linux.dev designates 91.218.175.156 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=F7r+vhq8LcJhCgoa0BrFd2TAcW3DcuVI2y0TaS6iLps=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797561912; v=1; x=1798166712;
- b=FzaHfZ3QUoHfq1MWGIa0ZlC+nL3NqCgmzUnjVdXQSFFsnrM41GdZp2eWvlRpYpZN6JxIT+OO
- Uz6bjGcS9X7UbcbtuwPc3O+yoNEDRldbn76JXFSpESbCQE+po78x+Obs4Lnjn2/Bl4msM8KYlb4
- pye9ykB1+BBZrdM6Zs59+k3U=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 3e983e25ffaec4e4;
-	Fri, 18 Dec 2026 02:45:11 +0000
-X-Mizu-Trace-ID: 3e983e25ffaec4e4
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <0ea97210-2f65-4fe4-a0a2-294a01858db5@linux.dev>
-Date: Fri, 18 Dec 2026 10:45:06 +0800
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZYYPzH8x;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 99CDB41861;
+	Fri, 18 Dec 2026 04:44:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E37C1F000DB;
+	Fri, 18 Dec 2026 04:44:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797569090;
+	bh=WwjbUkZUg3rfRxoGJYRk0gV6b9YiU78td0imVrl8Q5A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZYYPzH8xyRf885ffv7BglVFqhHcR46F5UxiyW75GzmaK5NA+Yx5YVi6/7grhs9FI+
+	 WiZS2lcDzWE0IVWPX/RVutS6EFvc5dine0V9sePFa82dPZH16KvNrYnVSeKgh9hSzC
+	 j3lymOnHSt/hotce+JkNJhV+ZfdcGaNF9i+WeQt1S0v1AROHgAIIceU4dPB3Jp67bV
+	 GyAJPsXRHteU510qpYEXZIRMgSC6Bf4CXQyzbjljXayaEhfqdND0vMq2ynNPjcpD1J
+	 pjnB+wxaBlWO+0pIRS7Mh/gEGEJXZRqEHcD27PAEt8LqnH+b+o/ot8bW0lNlhoFdcb
+	 LhZ0YVdNPp5wg==
+Message-ID: <sashiko-outbox-276723@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v19 11/19] lib/test_hmm: skip only a dmirror's own
+ MIGRATE invalidations
+Reply-To: sashiko-reviews@lists.linux.dev
+To: mpenttil@redhat.com, linux-mm@kvack.org
+Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org, "David
+ Hildenbrand" <david@kernel.org>, "Jason Gunthorpe" <jgg@nvidia.com>, "Leon
+ Romanovsky" <leonro@nvidia.com>, "Alistair Popple" <apopple@nvidia.com>, "Balbir
+ Singh" <balbirs@nvidia.com>, "Zi Yan" <ziy@nvidia.com>, "Matthew Brost" <matthew.brost@intel.com>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
+ R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Lyude Paul" <lyude@redhat.com>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <shuah@kernel.org>, "Madhavan Srinivasan" <maddy@linux.ibm.com>
+In-Reply-To: <20261217044208.3464597-12-mpenttil@redhat.com>
+References: <20261217044208.3464597-1-mpenttil@redhat.com>
+ <20261217044208.3464597-12-mpenttil@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] mm/percpu: allocate obj_exts only if memory profiling
- is supported
-From: Hao Ge <hao.ge@linux.dev>
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: david@kernel.org, dennis@kernel.org, abhishekbapat@google.com,
- souravpanda@google.com, tatashin@google.com, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, akpm@linux-foundation.org
-References: <20261217164853.3671152-1-surenb@google.com>
- <20261217164853.3671152-3-surenb@google.com>
- <a28f1c25-9b69-4024-bd95-b10ee1a98d0f@linux.dev>
-Content-Language: en-US
-In-Reply-To: <a28f1c25-9b69-4024-bd95-b10ee1a98d0f@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam04
+Date: Fri, 18 Dec 2026 04:44:49 +0000
+X-Rspamd-Queue-Id: BC3AA1C000A
+X-Stat-Signature: jben6f1ezms4bnzb3a8xjpzdg3s5hrsm
 X-Rspam-User:
-X-Rspamd-Queue-Id: CDA2210000D
-X-Stat-Signature: m7dxzziewujgn18w5i3d69ac5p48hta7
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1797561913-221309
-X-HE-Meta: U2FsdGVkX1+BQ/Kqx+PhsJPsdlfth0oV3pvB/ZwjQnTxa/oi5nD9EYOBkgYns/CA/GCQCHCPjI5NV9ztYfq2Eez95hVkF6ArdlZvZhZ1z/uyYguiF93mjwgye7hFfncW7qfOSk/6I/7emam7DQTfaZ0UFMR+vAJAgRJUL5vbbMGkAkXaKFSao7Yek5SsZOGA5lr9VXHO8BpHg68IX8lnEeDxNZvIR/fZ8cFEieXXTnNojGE2SAQkaGs0BCgWOgnQ5TY4VaFtWjvl5/2T2ehA7Z6kAFpDxBq9/7mow9bCbma5tXz1ACyxBmp41QWgWkwtGXrxhPj0wWl9s/KrHh+0Y+2PR3Ojdiw40tLKQl9Oj7hKBEEEit2AanlEwR7rY4J0sMRgnbmoY4M3fhuavVr23gTk7Hmw/pKJc8alvufu8si5FlnJBTgkdW3H0gL3Uea2Bdz/9k+Fz5qxkCjVLV7Co2tPapv9b4w6UDupVo9iAf7EwbPE1T3yW9jonG9B6Rp3fMgErKbZlaRJKf2PuZTsf+iHSn9llhYm86uAA3bxjxmMNmY0C3WvxzfCa0n73ZB6fEU0R4zwjJyu7yPQZrlzNKpt1Baw/jn3sKzhhrT7cVWrNg6jtPLOErKIOdYHTC9BlRpSgJlZ/nnheAkgWVkscX2F62Vb1MMQvKQWECwMPQJbuBeU+lI2dLeD5yt+jsCaHUlqBHhfVRaqiXoPyh/rpPYJ9LfcNNAgdjul6VlJURf6n3QHbD4mxL5yyiAdIPwJpkBH2h9nIQdGGa3c0xVuO3ekt8sUBJLVW1e/1WdnGCSdhkjkKR+b+C4YOaPKO3yyBM+COZkXiVYwVkmMvWnXjx80QETzVUBGHNaSwa9R0wvL/5QFWi9j83EIAgbjYUXkpMZ0tPQx1W0l2PVA+doB+vgcN1I0DdD8OYExBrg6e4d3lT8cir9+Zghk7DpNa66BLzGpNJOIiSzK/YE0P0L
- Sv3/Kae3
- u+RxzGOVlbnvoPsTY6BbH60tfqT6AXVBQzBWbjCoM34Qz1/oHtRSgPwFVhjs9O8mneqiyelLZ3n4H7IN5HmqKqViUpuOEiU8u0EPUyGBoWJ3VuFN3wyGuXbqmswVU038YodQbMQ3O0At34a1GkGMhAOlaPjWvJKxEVczvhVdyyJEN1gNm6pIhPmqrLUxF05IMJxmG8oIIXmPGqeWaozLFZOOJ1y8DWDW5GMZ70L0jxEPVN/trEbljcg6QSNhW4WO8b86fGvEOUzrx7kZfifdSf4R8YW8CawSq5X/h1qBzu0uXpSIXTu02axFq8Ox7O/Awwzw/V2jQ5QjWOZkN16ErmEp/qz7IHASwyspjl0j7HuHyaaP7kkbTCLYrgeuoI5468k929pJI5AaKquP3PDRVlEOkz/5ZNvWBmhRPO7ayBHPYf/zlntkStxultPuR1kEZetphJG74VqWec9OzqyIHvpEEn4c6GSCuuHtyFBYlFnwlyz7EMfb92E8fjYvVgB8RoPp+8H6cetEYukJ5A0ZLmslfNqpL7bKZl4FR388Y59NvNutcPjY8v6ghtgglbPGGlRrqdhmX94YGP5+Yx5rLlUgPSw==
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797569091-791393
+X-HE-Meta: U2FsdGVkX1+Ycx32n9J18jwTQkAt5tf76aDX7isDVERASYpxuT5PG4LNXjg2//55MZ+3VrKPBUir57VQSOTKBrO60vWgrSsbASDs37NPdHv1ILjq0Wk09EEmhA6Aae1bp8RSDj7vhOlmt+rOM/inxg73qvxLuHE5yy4xOPPDZFMgylK+oVkAtk40CQlJw7UNMwi9Zg7eRSHvydwsvmfNSntTwFCJzmFNCAKbzLWShm96S/BxUX/eDdBYD3veYj3B4gwaG7SIjrGo6XwjzVg6JXOdNeGKd/1sEeB+/aU3Eh3By8LmwMnrtNSp0tiJymCTGIjGztCIEwTyPw1MzTq5Uam2X/PcmXcxsAVkU/hFeQ1f+ob3p97pwlwS4kT9g5t5lDvd6+1ssztyHPMzyA80ChBenvi3LM4p1zxKc4dBwXSEpmQI2nQXT2CanobqkUxIXdsX16QXE5dmKp8Wzy3OAwEBet3+8Rq7CAICjkNNTu/9kw7VBZk5SlaUWsyzpQhKg5ibNXmpH7xTKb760KpyLKJxpF33knD+J9FCWEB+9h8WIO9LMU5R5Wd+v/sJVADI1/mmMVOBmJtDr3UYwWRff2yFxJRERkJtNYu96KghFN8Hd6IZntLiqmnED2JTs9RJoMVGXCWQjrEqIpxpq5+NBI2ja97ltdp5CNwsolOSa6ReemWDHua6E4rLx1joWGak3iBtFyhs8z3MGloVLlNVUr2qKwZlrXgn960dAYJJn6BdmkrYLhUVJKH24UEzypjfHsiwdncXARkIu+4wr1tht7r0YQvr2vw/1A23GY/EuVPhF1VatZddNFVYH/CtQ7oYg3ti0tRUttQr6EzCi6Sk2rjmsLWKlA+wLvj9qlLImM8i24Y1yeT9Ydp/c4d4UEFfMaM3sJBtk0eq/Ki4j8NW29YMw3aXQFt27rc/o9nlhtMcVMxvJZJRNQAaTKdS9EWFka9puAJbmAQbg2/Joat
+ 2oZP2IYp
+ 93qdLpy1tR9jO6KDlMdQ181dmaAbIrbpjjnc/00W8DF4EJM4hSipdMHTWFZrg+lq+TC6GiqHv/Jm75z/LmPoESrKkXVpZEd9Iui57OY4RdMHd8zELzzrrVnmpV4I3XGaV78NbMJW8R1D3KYbuLutRsKGZiajmVjh+wu8/EQaYGg5kKliR03s5UsIhOsCpQaGtP9/vvTselOPhCoj0NWqXEpkmG3SD2rnZBf7zHHwOG9CMKRRBUxqhbFQ05cxTa/Xa0w5+WWwI4e0QWJcEDgHAgbZpuWlrrFdV9GfM8b3l0uJSY7VY3Ufq40ie1H6HVI+ze07qOAdnM1WFvcc4pG4HqQ9K+vJQnDYvTAROqiq35/r67TA1pfJx8NJTyCbJM4QTxPKu8moZ69N/moLLaCiTDZT0Dy+/sbmFzn9ENpqVbeWPjRjVS+SZxulYoW2KE1JkGihSQhlYMeCSE+b5GdyCCi6h2DEsezJpQvCfRqvIYQSG5N5tHD07RwPnYXW5KFO6+RgNhskEkhoHa3X/dRLZ02jt77P2aXKpDd6JlDK5LLUYHBBC1CBfdai6gS9usS75I67xiTRn+kc5JVB6NulxCrZLzPZS75INZUpdYn8lF+yC8Em8lCNAH6+ojukl2e+j7h2BanmEADZ2fBSiatOt81to00mX9EfNI/Mp9mHlKp00JkiIVjy+XqG/rw08HPSMcPHxgqKcpcoh4tuHkLg1lku3iHgYGAJsdiMKRqUW73dFGVrqIniLdbMn0srCHwHfa0VmB2BgQwbs9/sSW5CN5i3OyH8JonKjdyVNjcKtyrXw5z8bLdGEZWbWJcm7W/j1kY3d
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,76 +104,71 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] lib/test_hmm: uninterruptible ioctl_mutex held across copies
+  and uffd
+--
 
+commit 91351e489d4b90819a907122f344974d2d2dfbfe
+Author: Mika Penttil=C3=A4 <mpenttil@redhat.com>
 
-On 2026/12/18 10:31, Hao Ge wrote:
-> Hi Suren
-> 
-> On 2026/12/18 00:48, Suren Baghdasaryan wrote:
->> need_pcpuobj_ext() returns true whenever CONFIG_MEM_ALLOC_PROFILING is
->> enabled, so every percpu chunk gets an obj_exts vector even when memory
->> allocation profiling cannot be used at runtime. This includes:
->> - when it was disabled with sysctl.vm.mem_profiling=never;
->> - when it is not enabled by default and was not requested on the kernel
->>   command line;
->> - when it was shut down due to an initialization failure.
+lib/test_hmm: skip only a dmirror's own MIGRATE invalidations
 
-FWIW, I forgot to mention this earlier.
+This commit records the task running a migration in struct dmirror so
+that only that dmirror's own MMU_NOTIFY_MIGRATE invalidations are
+skipped, serializes ioctls per dmirror with a new ioctl_mutex, and maps
+the backing page for device private pages in dmirror_do_fault().
 
-The list above misses that profiling can also be shut down at
-runtime by a failed module load (reserve_module_tags() calls
-shutdown_mem_profiling()).
+> diff --git a/lib/test_hmm.c b/lib/test_hmm.c
+> index 545e4d39e6214..914dc212f53e2 100644
+> --- a/lib/test_hmm.c
+> +++ b/lib/test_hmm.c
 
+[ ... ]
 
->>
->> If kmem accounting is disabled as well, this vector is never used and
->> its memory is wasted.
->>
->> Use !mem_alloc_profiling_permanently_disabled() in need_pcpuobj_ext()
->> instead of the compile-time check. The early parameter is parsed before
->> the first chunk is allocated with pcpu_alloc_chunk(), and support can't
->> be turned back on after boot, so profiling can never get enabled for a
->> chunk that was allocated without obj_exts. If support is shut down later,
->> chunks allocated afterwards have no obj_exts, which percpu allocation
->> and free hooks already handle by checking chunk->obj_exts.
->>
->> Signed-off-by: Suren Baghdasaryan <surenb@google.com>
->> ---
->>  mm/percpu.c | 3 ++-
->>  1 file changed, 2 insertions(+), 1 deletion(-)
->>
->> diff --git a/mm/percpu.c b/mm/percpu.c
->> index 3a42265a79bf..60439d34040a 100644
->> --- a/mm/percpu.c
->> +++ b/mm/percpu.c
->> @@ -68,6 +68,7 @@
->>  
->>  #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
->>  
->> +#include <linux/alloc_tag.h>
->>  #include <linux/bitmap.h>
->>  #include <linux/cpumask.h>
->>  #include <linux/memblock.h>
->> @@ -1304,7 +1305,7 @@ static void pcpu_init_md_blocks(struct pcpu_chunk *chunk)
->>  #ifdef NEED_PCPUOBJ_EXT
->>  static inline bool need_pcpuobj_ext(void)
->>  {
->> -	if (IS_ENABLED(CONFIG_MEM_ALLOC_PROFILING))
->> +	if (!mem_alloc_profiling_permanently_disabled())
->>  		return true;
->>  	if (!mem_cgroup_kmem_disabled())
->>  		return true;
-> 
-> Maybe we can push this a bit further. That way when profiling is shut down,
-> we don't allocate the codetag_ref memory at all.
-> 
-> That said, this is a separate topic.
-> 
-> For this patch:
-> Reviewed-by: Hao Ge <hao.ge@linux.dev>
-> 
-> Thanks
-> Best Regards
-> Hao
-> 
+> @@ -1634,6 +1659,7 @@ static long dmirror_fops_unlocked_ioctl(struct file=
+ *filp,
+>  	cmd.cpages =3D 0;
+>  	cmd.faults =3D 0;
+> =20
+> +	mutex_lock(&dmirror->ioctl_mutex);
+>  	switch (command) {
+>  	case HMM_DMIRROR_READ:
+>  		ret =3D dmirror_read(dmirror, &cmd);
+> @@ -1676,8 +1702,9 @@ static long dmirror_fops_unlocked_ioctl(struct file=
+ *filp,
+>  		ret =3D dmirror_read_unlocked(dmirror, &cmd, 0);
+>  		break;
+>  	default:
+> -		return -EINVAL;
+> +		ret =3D -EINVAL;
+>  	}
+> +	mutex_unlock(&dmirror->ioctl_mutex);
+>  	if (ret)
+>  		return ret;
+
+[Severity: Medium]
+Can holding an uninterruptible dmirror->ioctl_mutex across the entire
+ioctl switch cause unkillable hangs or a deadlock?
+
+dmirror_read_unlocked() passes a zero timeout to
+hmm_range_fault_unlocked_timeout(), which can wait indefinitely on a
+userfaultfd handler, and copy_from_user()/copy_to_user() in other ioctls
+can similarly stall on userfaultfd-backed memory.
+
+While that thread holds dmirror->ioctl_mutex, any other thread calling an
+ioctl on the same fd blocks in uninterruptible sleep, cannot be killed,
+and can trigger hung-task warnings.  If the userfaultfd handler itself
+issues an ioctl on that fd, it deadlocks permanently.
+
+Since only dmirror_migrate_to_device() sets dmirror->migrating, an
+exclusive mutex around the whole switch also unnecessarily serializes
+concurrent non-migrating ioctls on the same fd.  Using a killable
+rw_semaphore (write-locked only for migrations) or keeping the lock out
+of user copies and unbounded waits would avoid both issues.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217044208.3464=
+597-1-mpenttil@redhat.com?part=3D11
 
