@@ -1,74 +1,74 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8204B606C6A5
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:21:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1B4F9606A332
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:21:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ls5hgjo8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JtCX9/O6
 Received: by kanga.kvack.org (Postfix)
-	id B61DF6B0652; Fri, 18 Dec 2026 14:21:00 -0500 (EST)
+	id A02476B0653; Fri, 18 Dec 2026 14:21:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AC3C56B0653; Fri, 18 Dec 2026 14:21:00 -0500 (EST)
+	id 98B8F6B0655; Fri, 18 Dec 2026 14:21:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 98CEF6B0654; Fri, 18 Dec 2026 14:21:00 -0500 (EST)
+	id 8539C6B0656; Fri, 18 Dec 2026 14:21:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 604516B0652
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:21:00 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 9A4648015E
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:20:55 +0000 (UTC)
-X-FDA: 85558071270.13.77A6FEE
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf21.hostedemail.com (Postfix) with ESMTP id D1A1A1C0010
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:20:53 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ls5hgjo8;
-	spf=pass (imf21.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 41F9C6B0653
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:21:01 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 949F71A0979
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:21:00 +0000 (UTC)
+X-FDA: 85558071480.22.40E092B
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf06.hostedemail.com (Postfix) with ESMTP id BEFBE18000F
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:20:58 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="JtCX9/O6";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf06.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797621653;
-	b=AZhDjjyw+cDcCmZI1FhWXZDLyMTY2TmlqFyrjruV0YI0NfBP1KvBghpGiRgRt6oX6Kuij9
-	xMZGIIffuOhwJAKauLefMVTdxQgwc6E+vGcWeJ8clWFrULxI5Osvz13gbr8llTO5DLRyAr
-	7G53DDU1ml1F/vz38qFN3QcVV5x+KL0=
+	t=1797621658;
+	b=55cJ22wKYtpo21mFWc5MBB9E2nrfcS0FbjPsYHe+kd+ErEMJZEQl3mLw/fc1bUIIQlY57q
+	dntNI+WNrq4Y5zC5I8OHXP5Vf0FllGSDWOkDOSU9VospfdZHD5dzRBYEheJB0UHKK9BrSU
+	3mbNFOYDf1mALy4lrNlajvvXOZ4tsjE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797621653;
+	s=arc-20220608; t=1797621658;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=wg2akphdBU+dFyVjzBpCs7FNLTa9NR8squ3yhpg8AGo=;
-	b=pq6uWmYcTjEpLX0dhR0OXHLEWrd5zIphWlOihA5UFyqNvanoosf2+7m986W+nPLINRw1TC
-	n6tKpckuMjgml0kIQtvo/k4iq1whSsBYdRWx+atZbTCrzqU16WirZXmsSNoV1YAolLVMYK
-	5WrtMdYHipbc51xACWVHbnlyBxjhOsE=
+	bh=vKyIfu85ve54nTZmbFGNckTkfuakZpgP2QtSiM2SaHc=;
+	b=smO8qWyLQiR9xBlA3NNdLCbOm/vbONlH/wotA14QMYjNb5e09hI+e9f37i43KSOqsYXLBD
+	lcxky3idZdktUANF/eQ13nH1umeWGt9iZrlEi+aFLYbthplAo1ujpf98NzdUbQCm+nu276
+	Z3Fg/OWDzQTScMCbtZseOj/Sqv89Xxo=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ls5hgjo8;
-	spf=pass (imf21.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="JtCX9/O6";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf06.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6AD0D62E1B;
+	by sea.source.kernel.org (Postfix) with ESMTP id E965E43D70;
+	Fri, 18 Dec 2026 19:20:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C7841F000DB;
 	Fri, 18 Dec 2026 19:20:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D06A91F000DA;
-	Fri, 18 Dec 2026 19:20:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621653;
-	bh=wg2akphdBU+dFyVjzBpCs7FNLTa9NR8squ3yhpg8AGo=;
+	s=k20260515; t=1797621657;
+	bh=vKyIfu85ve54nTZmbFGNckTkfuakZpgP2QtSiM2SaHc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ls5hgjo85OsnFi+GhHbDmYL/JgLuJyQ2GZMDudBPOev0rht4UBuBthJsd/sK96/Yc
-	 YTke/Ahkl9vKYxN7Z28Jl9xDVaP7UUnzUUCo/4tdQ3N7+cA86V2ql+NA3Ehln4ZaZL
-	 mvZu0Ixiwwi8002IkeNc9BdzHApvCTs5MCnIS8BsxJJK0NeNrjhSGaH6JmfeTgOp1q
-	 Y8ekm2T9pYHge9M5ktPNnDyjKQ55aHmRTcExs0GFjeIFEw85JXhCGagKcGBLo3azR8
-	 0usuFov3+bkofaGAz2R+kND5LW9GFok2eqNBSaNYgbdx9C4e6By7sYxHr/VnLRYay9
-	 u5BnvZZnQ9WyQ==
+	b=JtCX9/O6kcwhLl5n6N4ZyJWr9OU3AOQLUiHiswYcTQzyozkx7Ey2s24/F7C9NYPaZ
+	 2cP+Ar297iTn0MGEoZ1ipiKgEJxaSqgyAFdmDPHYe8pDD9pq+Yr35TpZpuZjdu21E5
+	 6E8TrOPuotbysaiJboEgJ+sh2QdHdIAenlAcY2XkTbunb6PZLUwKozDKv5ebIS16VG
+	 g+3Z6IYyDKdznfzFIFpjyyJ7/Vcm1ngAe4Om3MF877TaNYIMha/AdeAHNpbUOD9O8S
+	 5vA3XXTnHhKsDvlM5hM48RCs2OdGa2lYfoGg/I6R9bYSXqCu3qrnWnL3ZBmZVwDC06
+	 ygnqFSB8duwuw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:19 +0100
-Subject: [PATCH RFC 21/83] splice: add splice_lock_pipes()
+Date: Fri, 18 Dec 2026 20:16:20 +0100
+Subject: [PATCH RFC 22/83] pipe: put pseudo_edgetrigger into pipe->flags
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-21-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-22-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -84,34 +84,34 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4054; i=brauner@kernel.org;
- h=from:subject:message-id; bh=Z9ObedTd/1eqqtYZx0iBDUiRC+no9L7ohUKuz/ZrJWg=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYa/TVsmIXnlikI8LipbzZqvJHwjrf4NqH8UA
- gODZN/F6ZmJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGvwAKCRCOsFbVPuyx
- LQLKEACDpLgp+1frsofcdbyFr0utPmxuuyqGJUhUao/IXr2w6ah+mhL1ZUMpZKqxmh7UAH6ByBf
- dL7SD9adp3+y1A8s5ZmtTzpXQdkiQ3v0IzW0c5wGS5edhpOINgcqy8Hzt357tTd3EvmctU3y4gg
- K/0UY2U7CHqHKysIGwgcgbap7GXGYHf5SU0NKgnTPGx9Nfzpy7CMGatlF0EbIfmQyydCv1fcofu
- 9A1m9AF5FOxhbhP9JbKP8oRMBDmF7H0mxoHOYGC7mkUWNbKGh5FKDLIjTrzLptyWgCVg6YgT5hl
- sC85lB9esEROI36GLa2t9SVlgJBBHfl6J0WqQaTbHIX8E7ewXsXSWbTY6fB6M7mny0Fyi7SwkAE
- enKLH5bOtjgVhPeA3ztwf8U0n9CIUL/kGzkYYeQLJXZ4NpRwRT1ZXeYJIUM2UBG2wQ4nufqLBId
- 1vbmyRz2muKY8erEP5nbnQfHdrBFz1VrZr3jvqa+m6h5vl9kbonluPsU8HCWuzhNoDK65TywqX5
- KeDtxrUMBHnv5llpKU5efAEIGJXh/UTvqTiSItq1VPAvHb8X6hJ4I4c8mI+oDg8cdMWq/TLfhnL
- 0G04bapSNhXX5A78wX/lSPVPk6MhPmWTsWoFtVF6QDBF+wPNH/wOMM4FFIZSboPF4PQx1RNctd9
- oM75h6FCucj4l7w==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3531; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=CVy41F6rwalyHIQ5GSzJ2JGtxHAycNKHr57x6BJF8qM=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbBR0eW9eRyj/1uo8OCaUD88WCNyBcnSqopz
+ 7WV82AI/BeJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGwQAKCRCOsFbVPuyx
+ Lf8yEADgWQcD174WrMRGMvsH1Ipbnx/ygKGzSyjvBKCh0OY+izF6Me3O9GGtEGzqeoI8pK51alw
+ 2WfFYg5u29OAjC4JRZZ/LhM/6pl043/cTN/jwVUU07eStPT4x7qXk9kIa4rljmrMcm+fdLvIZrl
+ HU90a+OhkdxZD+Hw8Aa1yBYEM9VJO2a8tGy3NfcmGvUv46r6hHkMWVwRA39baB+HFFGHR5tFkQV
+ RVDuEOctEZEo4nb5Xo8562iLz3kkoft2Nx8pQBUKj8Yfbm29FCf2pgCph/Dd/4UodCOwTmbS5td
+ T27FuJKWfmt3ByDPhloewXGcSBawzi8DxMrdT3VxVlnbWeZ/e9wRhAoqgk3laHjCd1s0gLMKL0Q
+ ejv2ayU55xWdqtxAlnqWOmAtScjMS9IxOoQ1iDLyIs+yoGVVJ/3ccKouiOvDpQzRjcrtLOMlOOp
+ uKAbKjbbvbvk3CFhDymVxn73KNqRyHxx0X2wqRm7GnkkyfBHcHjktd4QDETHxFDGSZdrNuHp0u5
+ klylQ2+IvKEh4x6wHJmBLRmqKFttIa5FC8zv9Z8hX8eVS7mSM9j/rqV87KPL/MGTkv8CDOa/TR0
+ xeNSl8XBp7MbZthZTUvf67M6KPgFV3yG9Id3xKXwEv7r52+w9Vn0RFBM4WcvBs3MoYvobcbcm/P
+ e4pdzeYsBobdo4Q==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Rspam-User:
-X-Rspamd-Queue-Id: D1A1A1C0010
-X-Rspamd-Server: rspam03
-X-Stat-Signature: t1ajttyh4j9shue9cyb7fop1pqc7p14d
+X-Stat-Signature: oud3zdosj4ghwub9a5t4wxcrzejtizcd
 X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797621653-450308
-X-HE-Meta: U2FsdGVkX18xH22TauGZEaeLUjv1Kzya3x9U7yCTlV+1Ll6Yy/ByvrndK+N2hc+gM/aL0w9cyFD153gj8L/ujo0k+Q/Dzw5GiTBViCwe85lsTckDTk+BpXDR8zKtgdR7uP0tUld6u+qh6Gc72nFCP/mlupJYU6anGrZJ5BKmNdumuaWrLaxB3r1JkVd0DfTxlNbdMr/yVspS+vYB3HzXket0VCEaEd6/aCynQpWab4JXmreLi2NTvnDbnGk3Qm9atn98P7VYmpB7RDttVWy17OM6OY+nP2tI5exwibYi6TCQPsexCdNQt2oJZ5R8PNFuHZJV5GHGsIeocritTl7qURVg6cnqJAjYqQYFLNOkRbSg/oiiTkUFdjDy4Of0n7TQM7r0gHYBA/WmdCKqLrUqTK8Z+IgngWbq22UQG83aAaosPA27IMhaAkRz5pZmUSPgjmjoKjoZ/056nKxpuOwlSbclxiYPb6Zra0Bj8pnRZ64wroeZ2No1dG6q9F31eN4sT9gs2PYyQbgVphJQmXIfPNjBSdBJe0EC31YMY90iRBjRkYHGgeqp7PFHzbyCWO5NaipPVFQ68vnW/2wUvVPoQU6g9pFIO7peVZmN0l3xhcwzJoRNs5cijg8/qIetZdssOadat0+v2upEw8RC968R79wEzU1KzCj9nRyMbaCgRZd6ePX2mkEuO+M+d24mpBqqoeO58USJk3o/gXsbJLcrI2OToGazrMH3olnXip4UrCV2APPAsHpSIdi9AwjMqvem4N2aIQqY8Tog5Io9BPeD4Mw4/ZRDxgQz2JoeAuPSrypnnf7Cy3yI1/fPBkz2Z67CdkYDfcsUuxHD9WqxClASMKJQZ0RireYti2Ndzk7vXLsXr44bkosaoBILlwPDfluPmi+HxXwwytPj09Xpob+mqxndHvUMUZ8/Rkl/QwQ4Rfa/ed9s2kpXLahuG8HKYGwbZDjwcJzLVhYx3zLrOgy
- LN6VOYY4
- HomrpTfhTmQPBTjYwlET9krq4nPQMyAJTxZMgtKiL86sh6omaYkf/T7LV1A/EpUJf857FXGJBiylSMMdNfgHjyIwX3DcFdUinVKULr6a9C6ZRPkrT1P0KxCB1DrJYCdutgPM4WJeDPTEvwNuzmuhIFDeB/Uba6qA8Etm8lNGNaAPw/2ELNDAkY3LypwstN4ISzQQdVRaFU3NEjcLJyCuq4UpiwUiWzcWwA/o7ADK/gt1ox28jszRH27UBHejeXVjBSc7I7N/fZU8rnyE8q2LnqgC5jBJbn4bXXdqDOWKflE+TROu8PRxVK2JEuvBdksUMHfau5GSztqdjjJYvofWYEkyDyAJU/54F+K1+JatW5h3wOEZ1Zp4G26btkZysd1imgI7AtG5vcaqVHmfLzgOKjnP6c2Wuq/S45kfunfKgj8NojQfzTCyS0fIc0WeAEjzCAHkh+Gd3mFZLA2kx2p01FNBSsldKL4jlrtWfYTsY50N0EYk+RuRUnQDna4kWSqS2K+SROR4xJnINn6g=
+X-Rspam-User:
+X-Rspamd-Queue-Id: BEFBE18000F
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797621658-21644
+X-HE-Meta: U2FsdGVkX1/Xm5f6DCZKLwhmOkPV6D2S2JcaU0ExFRxuTu3tVsnW3Pt4SonnLBTW4VtFgUCr88a+/MIClHU0PsjqUnj2jmea8DaIHi2VaPfuug04CC+2RxDbC9IRxBAiTo1seZ8uBmaA7oZ9xD+eC3lYuOE8yzceDfPP4gnh61Fz719zaQwcDForbmsMthvWb031T1JEgu7NYDCaepZcLkvdA5kY6B/gXGJsDOcgakFRJ3L0om8swgMWztdm4moSLQZ6odmHL5hWtzOlHE7EV71zcxJdwgjrXpzJuR77UKp0AL0RkpPMYNohDJzutvXZIfZgAJRkqq3amwDpFBa1kOUwQN6q+dGgQIXF9ORiLXvwigqsw6W31mScca4O5eK5AIbKVsR1w6aAQ2cTCfOwvZ6dUxIjUp7GKMrRgoui7V47I9iRZFu5lMICnmEczRQukGEuP0fdaPQZJLrREbHf1/BTr4/3nlPtiaASNwvJQpuSyxsyQ6CWJF4pMt0al0VNqaCxY+fccJh/TyQt5gSJxjCB3zOHL0yTHSlz2Eo66EUs8d4zwM1hSgMNlx6yzwLcn4u96mIRBHlNSBaigvbef7kNOpejNqeJt0L+sKIB43K36oLoaw8tNi0I69Zb5dwjpnYAlDSoNOK7t5PNPmM63GweGdRVDEXUPa4RI5UrTFKmElCOglbms69kVZO84jkDGsrd5It9AObjWy1dFbd3sQHb06czK0RsvUfDrvQkL3AbfEJ9RKIL+rI88X0wS+DP5V8LWCtIqwlCxqmwqvTAPa2SEU0lNjd212ijAQncxjTeHmo1aASsd+nZC4hzH6B6I4BMEZ2gvbpXZGO96JZyWYu1nTq+PU1j/Z00IutzJL7L6hNPAr43WZu4v+TKhzA3aXHseOMRBNzJMQSG28ZUDgd+klj0IPRTZxlWnt0qD0rPOCzkXu5iBbaqd01pElMdHJ5fxjPekxv8JrK/+wz
+ egJ9KeZc
+ mBc4bKZpGmvdRCmpB18D96gO70HLupqGlke5RuVdUpAsllXoHbHRgxNeOKJyo8wmZyusL7q11rvYVrbdWmTxxpxig3BogpSYEIz8VNLe8eynMcfkoUe6T9FVvcdT9R/Sb8SYTixd8DW1Edc0qZAmkXJ31Jd1waG9DkJ8jKuVjmw28ZCNO804sHM2YUB17Et0WHLmVf/ImEyd039KSzHQ29Am6x4171uqd0Yu0dlMjVbkt6dDHIixdsxSg2N3Dzzayv3yrklVFzhaKtvVUFBdPhDFE9ILpRozmjG06uJT3Vr1bPQWxH0Pvs9EPW+G3+D+hKynoM5PP/rUlc2Z6lyAo13quMqsy8Xp7of+1tGmKvjZqSCKOGMaUcdnkb/1tFSneuF0R6T5lMhCOq9KHoy+Qrv6sfVLlObe+jcrEIokKg3YzIZ18Z9cMlQy7s/DCjuAnozbxB4ydfxIQ2pTD2Gh65SQFIaAIQhoCNxGyp5ZDD14vbmLpa1VvC85O4BCILAArGg4NpAmEZouBm7g=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,139 +120,95 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-tee() and splice() between two pipes call ipipe_prep() and opipe_prep()
-to wait for data in the input pipe and for space in the output pipe and
-then take the locks of both pipes. Turn opipe_prep() into
-splice_lock_pipes() which does all of that for them. It looks at both
-pipes without their locks first so that check moves out of ipipe_prep().
+The following patches set a couple of marks on a pipe and some of them
+are set without the pipe lock, e.g., from poll(). That's what the
+socket layer does with SOCK_NOSPACE. So let's keep them as bits in
+pipe->flags that are only changed with atomic bitops.
 
-In a later patch a task that had to sleep for space counts as waiting
-for it until it holds both locks. This way that stays in one function.
+Start with pseudo_edgetrigger. poll() sets it without the pipe lock and
+anon_pipe_write() looks at it after it dropped the pipe lock.
 
 No functional changes.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/splice.c | 69 ++++++++++++++++++++++++-------------------------------------
- 1 file changed, 27 insertions(+), 42 deletions(-)
+ fs/pipe.c                 | 10 +++++-----
+ include/linux/pipe_fs_i.h | 14 ++++++++++++--
+ 2 files changed, 17 insertions(+), 7 deletions(-)
 
-diff --git a/fs/splice.c b/fs/splice.c
-index 42008b0cb9f1..475d98ba8805 100644
---- a/fs/splice.c
-+++ b/fs/splice.c
-@@ -1586,16 +1586,8 @@ SYSCALL_DEFINE6(splice, int, fd_in, loff_t __user *, off_in,
-  */
- static int ipipe_prep(struct pipe_inode_info *pipe, unsigned int flags)
- {
--	int ret;
--
--	/*
--	 * Check the pipe occupancy without the inode lock first. This function
--	 * is speculative anyways, so missing one is ok.
--	 */
--	if (!pipe_is_empty_lockless(pipe))
--		return 0;
-+	int ret = 0;
- 
--	ret = 0;
- 	pipe_lock(pipe);
- 
- 	while (pipe_is_empty(pipe)) {
-@@ -1617,10 +1609,11 @@ static int ipipe_prep(struct pipe_inode_info *pipe, unsigned int flags)
- }
- 
- /*
-- * Make sure there's writeable room. Wait for room if we can, otherwise
-- * return an appropriate error.
-+ * Wait for data in @ipipe and for space in @opipe if we can and lock both
-+ * pipes. Returns 0 with both pipes locked or an appropriate error with neither.
-  */
--static int opipe_prep(struct pipe_inode_info *pipe, unsigned int flags)
-+static int splice_lock_pipes(struct pipe_inode_info *ipipe,
-+			     struct pipe_inode_info *opipe, unsigned int flags)
- {
- 	int ret;
- 
-@@ -1628,13 +1621,27 @@ static int opipe_prep(struct pipe_inode_info *pipe, unsigned int flags)
- 	 * Check pipe occupancy without the inode lock first. This function
- 	 * is speculative anyways, so missing one is ok.
+diff --git a/fs/pipe.c b/fs/pipe.c
+index b2fee64aecc2..7d15ce76c8be 100644
+--- a/fs/pipe.c
++++ b/fs/pipe.c
+@@ -646,9 +646,9 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 	 * how (for example) the GNU make jobserver uses small writes to
+ 	 * wake up pending jobs
+ 	 *
+-	 * ->pseudo_edgetrigger enables per-write wakeups, see pipe_poll()
++	 * PIPE_PSEUDO_EDGETRIGGER enables per-write wakeups, see pipe_poll()
  	 */
--	if (!pipe_is_full_lockless(pipe))
--		return 0;
-+	if (pipe_is_empty_lockless(ipipe)) {
-+		ret = ipipe_prep(ipipe, flags);
-+		if (ret)
-+			return ret;
-+	}
+-	if (was_empty || READ_ONCE(pipe->pseudo_edgetrigger))
++	if (was_empty || test_bit(PIPE_PSEUDO_EDGETRIGGER, &pipe->flags))
+ 		wake_up_interruptible_sync_poll(&pipe->rd_wait, EPOLLIN | EPOLLRDNORM);
+ 	kill_fasync(&pipe->fasync_readers, SIGIO, POLL_IN);
+ 	if (wake_next_writer)
+@@ -721,14 +721,14 @@ pipe_poll(struct file *filp, poll_table *wait)
+ 	/*
+ 	 * Legacy epoll(EPOLLET) users depend on historical per-write wakeups,
+ 	 * see 3a34b13a88ca ("pipe: make pipe writes always wake up readers")
+-	 * and the ->pseudo_edgetrigger check in anon_pipe_write().
++	 * and the PIPE_PSEUDO_EDGETRIGGER check in anon_pipe_write().
+ 	 * Currently io_uring sets EPOLLET for multishot polls, so it gets the
+ 	 * same behaviour.
+ 	 */
+ 	if ((filp->f_mode & FMODE_READ) &&
+ 	    wait && (wait->_key & EPOLLET) &&
+-	    unlikely(!READ_ONCE(pipe->pseudo_edgetrigger)))
+-		WRITE_ONCE(pipe->pseudo_edgetrigger, true);
++	    unlikely(!test_bit(PIPE_PSEUDO_EDGETRIGGER, &pipe->flags)))
++		set_bit(PIPE_PSEUDO_EDGETRIGGER, &pipe->flags);
  
--	pipe_lock(pipe);
--	ret = wait_for_space(pipe, flags);
--	pipe_unlock(pipe);
--	return ret;
-+	if (pipe_is_full_lockless(opipe)) {
-+		pipe_lock(opipe);
-+		ret = wait_for_space(opipe, flags);
-+		pipe_unlock(opipe);
-+		if (ret)
-+			return ret;
-+	}
+ 	/*
+ 	 * Reading pipe state only -- no need for acquiring the semaphore.
+diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
+index 3619f650d1b9..8cb2fc9e8056 100644
+--- a/include/linux/pipe_fs_i.h
++++ b/include/linux/pipe_fs_i.h
+@@ -74,6 +74,16 @@ struct anon_pipe_prealloc {
+ 	unsigned int __data_racy count;
+ };
+ 
++/*
++ * Bits in pipe->flags. Some of them are set without the pipe lock so they are
++ * only changed with atomic bitops.
++ *
++ * PIPE_PSEUDO_EDGETRIGGER: has an EPOLLET consumer, enable per-write wakeups
++ */
++enum pipe_flags {
++	PIPE_PSEUDO_EDGETRIGGER,
++};
 +
-+	/*
-+	 * Potential ABBA deadlock, work around it by ordering lock
-+	 * grabbing by pipe info address. Otherwise two different processes
-+	 * could deadlock (one doing tee from A -> B, the other from B -> A).
-+	 */
-+	pipe_double_lock(ipipe, opipe);
-+	return 0;
- }
- 
- /*
-@@ -1652,21 +1659,10 @@ static int splice_pipe_to_pipe(struct pipe_inode_info *ipipe,
- 
- 
- retry:
--	ret = ipipe_prep(ipipe, flags);
--	if (ret)
--		return ret;
--
--	ret = opipe_prep(opipe, flags);
-+	ret = splice_lock_pipes(ipipe, opipe, flags);
- 	if (ret)
- 		return ret;
- 
--	/*
--	 * Potential ABBA deadlock, work around it by ordering lock
--	 * grabbing by pipe info address. Otherwise two different processes
--	 * could deadlock (one doing tee from A -> B, the other from B -> A).
--	 */
--	pipe_double_lock(ipipe, opipe);
--
- 	i_tail = ipipe->tail;
- 	o_head = opipe->head;
- 
-@@ -1778,21 +1774,10 @@ static ssize_t link_pipe(struct pipe_inode_info *ipipe,
- 	ssize_t ret = 0;
- 
- retry:
--	ret = ipipe_prep(ipipe, flags);
--	if (ret)
--		return ret;
--
--	ret = opipe_prep(opipe, flags);
-+	ret = splice_lock_pipes(ipipe, opipe, flags);
- 	if (ret)
- 		return ret;
- 
--	/*
--	 * Potential ABBA deadlock, work around it by ordering lock
--	 * grabbing by pipe info address. Otherwise two different processes
--	 * could deadlock (one doing tee from A -> B, the other from B -> A).
--	 */
--	pipe_double_lock(ipipe, opipe);
--
- 	i_tail = ipipe->tail;
- 	o_head = opipe->head;
- 
+ /**
+  *	struct pipe_inode_info - a linux kernel pipe
+  *	@mutex: mutex protecting the whole thing
+@@ -90,7 +100,7 @@ struct anon_pipe_prealloc {
+  *	@files: number of struct file referring this pipe (protected by ->i_lock)
+  *	@r_counter: reader counter
+  *	@w_counter: writer counter
+- *	@pseudo_edgetrigger: has an EPOLLET consumer, enable per-write wakeups
++ *	@flags: PIPE_* bits, see enum pipe_flags
+  *	@fasync_readers: reader side fasync
+  *	@fasync_writers: writer side fasync
+  *	@bufs: the circular array of pipe buffers
+@@ -111,7 +121,7 @@ struct pipe_inode_info {
+ 	unsigned int files;
+ 	unsigned int r_counter;
+ 	unsigned int w_counter;
+-	bool pseudo_edgetrigger;
++	unsigned long flags;
+ #ifdef CONFIG_WATCH_QUEUE
+ 	bool note_loss;
+ #endif
 
 -- 
 2.53.0
