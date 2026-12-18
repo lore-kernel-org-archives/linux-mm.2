@@ -1,89 +1,88 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 87BAA606A333
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 00:05:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A1D8E606A32D
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 00:05:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GBH/cTqA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SszsaEf/
 Received: by kanga.kvack.org (Postfix)
-	id 3D3EE6B0729; Thu, 17 Dec 2026 19:05:33 -0500 (EST)
+	id 2C1486B072B; Thu, 17 Dec 2026 19:05:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 30E406B072B; Thu, 17 Dec 2026 19:05:33 -0500 (EST)
+	id 272626B072D; Thu, 17 Dec 2026 19:05:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 24AF36B072C; Thu, 17 Dec 2026 19:05:33 -0500 (EST)
+	id 1AF686B072E; Thu, 17 Dec 2026 19:05:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 667FE6B0729
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 19:05:32 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id E06AFC0514
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:05:31 +0000 (UTC)
-X-FDA: 85555159662.11.5D54483
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 55DC7100010
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:05:30 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="GBH/cTqA";
-	spf=pass (imf14.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id AABBF6B072B
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 19:05:38 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 3112B1204A4
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:05:38 +0000 (UTC)
+X-FDA: 85555159956.24.B3690A3
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf23.hostedemail.com (Postfix) with ESMTP id A151E140013
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:05:36 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="SszsaEf/";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797552330;
-	b=DhPS6oljJ9CUdjW5Q/RGJlkFfeVTLCGWa392aVvEOEA4xprZc1gBpHAYtavjePhecjdi6G
-	INHyUxjGpXMGyVGwSfO0Bn50kxHFaoMSZY/DsXL0W93UCswJ1s6mkvIys5ou0dOMZpgbpC
-	giY6vfJxog7CVuWM98zKrcF6A+Er5JM=
+	t=1797552336;
+	b=lFdCTZge0mS3z8ddy1V0RkbKl+NRJSHiTY+ouS7OTfs6Ok/R3IENV89zVWENR+fpZtXieK
+	cIxtBCaJRaqyVy9iHKrySPNHFPziqPgWY0NrAV1JJ36faUmKUe3tfXB3kdb/8ncqR6/KTe
+	6qzx0MzpF5o0uxPlbDAAt07RE/4x8CU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797552330;
+	s=arc-20220608; t=1797552336;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FIsD8yheHZJzuX25s36V0BM2oKCn8X9yfNo4L9obR68=;
-	b=u1t7L4Tyn1/ND+4sWWyv7pEyDmggDpTjHqxgM9SzfHyqWITOHBr+yRBwujupjp81cJHWWa
-	FkamGk2HNxeTh/Z19N6Rgvo5sdDnyyqng/D8STsvagzJYrecm9g8sDv70OxJdDoFmE0YIl
-	ZYngA6SvwtBMf7lVSA6/7L62Js2SWi8=
+	bh=mGBTR6Z6M4vRlfNA2qyobck29UOg6ssiT1Rq/HL3WZc=;
+	b=t7cyVjTNgaoORmmfJz29fYntOVi1cfTNgBcmuXaYRgZHHyPKAiIJuYBWhWyDK7cUMUWq49
+	gN6AFwMqAXV3DSq3W/7xnq9Ra+QB+Y6AK/sDt8T0O6pi5QlzRyWsohKCoekSsW8IzS+SDw
+	gzDIST5Q2asth87wNsiCDBAru3DiRVY=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="GBH/cTqA";
-	spf=pass (imf14.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="SszsaEf/";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8E8E245E3C;
-	Fri, 18 Dec 2026 00:05:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F4351F000D9;
-	Fri, 18 Dec 2026 00:05:25 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 0BE356133D;
+	Fri, 18 Dec 2026 00:05:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C3681F000DE;
+	Fri, 18 Dec 2026 00:05:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797552329;
-	bh=FIsD8yheHZJzuX25s36V0BM2oKCn8X9yfNo4L9obR68=;
+	s=k20260515; t=1797552335;
+	bh=mGBTR6Z6M4vRlfNA2qyobck29UOg6ssiT1Rq/HL3WZc=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=GBH/cTqAwAZqqZb/31rQ43nSMmRP4LNVEXlw+/XTjvdWhNRxGtP3OdT/CHaHQo99h
-	 THTKAR7csbUZNtBtRXBAs01tX0oToV6v1HHHRqmX4Ckwt78tZh7bgCdrW+BLQ2btch
-	 HZPRMk6KIlBhfQI7MIb8d0gqdypul3DAk34zkkqzQXfhNclfJOj+gPZ4LJKnUpOLSz
-	 C7hwNhVf1/uNKOmruQtISR/6Cc0mqVqxlZRrYXYvzgVhN8J8PyJLBlhnd8bOQRjK8S
-	 XeU+Ne/XOP15NToVOV555dTcCb78F6NTjjfqCPUM+ao2zcX9aDZ5LkxdxqxzxRLy48
-	 gxh66HFVbuOkA==
-Content-Type: multipart/mixed; boundary="===============3284758353390661394=="
+	b=SszsaEf//tSrKYge6tM3/rgWF3siYRZfDQPj2Mb9Fs73D0GCFQQOl8ksQQo2JFAIN
+	 kI9esV0DoNH2XAaRlKx7rmG7bNCRM6y1ykMt+fz9+oSb2Bt4JF7mkYF0ThsPfFRIUR
+	 w+YqF6MBlVL/ucTV70uID9zvAbA+WGUwqFoy6LNcIXHgE+QksIHcYYb2xfXQwPRhCV
+	 Pj+WbzSbTVpfyV2sOOqgZ7Vm4/qqMelK7bym3mo+co600ZcDSdNZDkgF6+HMj2UL1Q
+	 vtPU4ZDn0xNwLs1ljnQetzI2uc09tzcE73BEjv/iCPlGPUD69n4NbDTbc1d2pRmzk+
+	 k7n3oUQqRWN4Q==
+Content-Type: multipart/mixed; boundary="===============1667680917375280507=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <08cb7d05b428438e329b8b21d64b16fb6531d32024e67b135fc70d4cbc81ca97@mail.kernel.org>
-In-Reply-To: <cecd2073ae585566bf9aca3f1fabc2ab3dbbdcbf.1797549893.git.bgardon@google.com>
-References: <cecd2073ae585566bf9aca3f1fabc2ab3dbbdcbf.1797549893.git.bgardon@google.com>
-Subject: Re: [PATCH bpf-next v6 25/36] sched/psi: add a tracepoint to psi_avgs_work()
+Message-Id: <37dafdedc22f02c48a29fd7a61d254e0ae651951b4df0368bc5c4013d0a062bb@mail.kernel.org>
+In-Reply-To: <4787219a9d77118d9d1d612efd9a1bd59e36bd22.1797549893.git.bgardon@google.com>
+References: <4787219a9d77118d9d1d612efd9a1bd59e36bd22.1797549893.git.bgardon@google.com>
+Subject: Re: [PATCH bpf-next v6 19/36] bpf, preload: add generic bpffs map-preload registration API
 From: bot+bpf-ci@kernel.org
 To: bgardon@google.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,akpm@linux-foundation.org,hannes@cmpxchg.org,mhocko@kernel.org,shakeel.butt@linux.dev,roman.gushchin@linux.dev,tj@kernel.org,lianux.mm@gmail.com
 Cc: jp.kobryn@linux.dev,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,muchun.song@linux.dev,rientjes@google.com,surenb@google.com,joshdon@google.com,sweettea-kernel@dorminy.me,zhouchuyi@bytedance.com,laoar.shao@gmail.com,chris@chrisdown.name,peterz@infradead.org,rostedt@goodmis.org,mhiramat@kernel.org,mathieu.desnoyers@efficios.com,mingo@redhat.com,benbwgardon@gmail.com,bpf@vger.kernel.org,linux-mm@kvack.org,cgroups@vger.kernel.org,linux-kernel@vger.kernel.org,bgardon@google.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Fri, 18 Dec 2026 00:05:25 +0000 (UTC)
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 55DC7100010
-X-Rspam-User:
-X-Stat-Signature: r7du4qn1xgbe5aw6xadb19dpdxt7p6tq
-X-Spam-Status: No, score=-22.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Date: Fri, 18 Dec 2026 00:05:31 +0000 (UTC)
+X-Stat-Signature: ugj13w9dhwnrofpjocd71ok9xr45io73
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797552330-348540
-X-HE-Meta: U2FsdGVkX1/5wM8nAd4G4EYaNcesh3mU1ltfI+YkNubCGHP8LaUds+kSPQu2S44vBVcjjNk2kkiIXr6YMno+C4JBGM3eDMcMv9WyVlTcqMbVIvhoQHE1g1yz4397bMpuV1/nWWF9G3wLMKLQxaQZ8GvbvSrXdoibTax05fE0mfgatUqeiYt7lmUlhaUZncbnhOtt4CZNkXyntS6HODQmo5IZpsrRPmtQT1d/g/YF9UK2t5XCIzacOnJ5KlOKsGHrSboGgEmwzADKJ4v0Vjsqvlu7mCkKAstW3pZNYOdwUpXQzZZtxLPo3aBPLL7zpfeRGMJTQ7EMdxW7Odp3/buMJ93ru8uM5phD4OGQ37j6Te3KEsm6lgSQNPYcdIUQAprV9iihJqJg3kcTkHzlWf0/yeLLtp81doyauwY9FiXCm1fRdn+bo1hwcdMIaXKMMJyY1MZQoGBBZO4lsZvbjHB9aHHpZ1ZjJ1v/FzHHekRC7GLzcVGS2eyT83j9YuoVen1vBohdCIkY2aikYMwVnx1Ou0g942QPODndxt0EzDJCKyntXBbDUUmfccXdbX82QDB147QapoHjwh4aZlag6eeylgq5mrXDzKLp7FKoQlqmfFOmek7KfqZLLWnbhp8GI5JZOC2SxxohjTdLIa+NYImDY2WBTA61IQcNsPxH7s9S/x50lSbH+WNyXSV5CZvjyHZ6zGXOTvJKXj1RprHJWc3qu6YKr69a61xjvQyNdCnif5zHgkTb22U9WbWUrECZtKgiohFAVixmOV0+0TW2UMaPMG5neT4uxlzDpiThSFwVhf3RbuvQNxImO4opwpMJF3wL7zE9jMQU+bODAaqhnQQTnM4SEvnOr3cUmlqkby80ulFdzPrPyk9hTyGHhQx7VXPIGnGANo2NGInivLz5bUhfuPjEn6x5S8MDfZ+nvIbgmvaqO6Zf6mztQZC6ozqB+d64igtkUc8km6Sg8xla8Xz
- w40yEmrX
- 3CkSbWq2mw2gto7qOkFwY04B5uwy66LoqvuRTdkZ5lrGTQ6RrsE/ljk35/8do6SEVRvWhQdrPvawNzLeVB5+ehqzEcJUQ/8gTCYZ0HLn9o1WOpvdcos18y12YgztsDSUCl44vboQRsu25cp952SFRRsK08ZFw8eLDg68B3xfhTfq7Tlw4Mp8CRKgNUzt+jzlTJ6/86g0TCXmd78SPEAAO7pS7PjwT08/eFXEFy36iilN1vSUFZJ6G4BA5ibSHDpYSHqRmlt7vtwZVlp7LK9kr8fHOyIu5TN9n/ITmvn1PFlbTopLyb3GKaLFhPX+AfZczlqEqjL/+nd/M1ui/kZ2mgPcsTr7p8XjiwjOVcD7jIGkAaHXoZ9d4+c0RIKMZr6qhX9RFEMZzghs+nq0leBUiakKrEpx5y8q32lncQzbkj3QSZJTZ7teeigeU9xY6xdOlF3Aj2Vt68T7Kw/Ld8EHkm3y47HnwIQE7qokIIxqsoxF+ZF10v6Nq3kBd3tsuOSBS8adexRVEB6gaGbE4hhqJfLLKOojoJGVUVBoBGTWGuwRpXfUTPSRkrvLBy8p/CO9vqSrEfGhZYhVIXDDoscKGklAMhWtwwsgJPNeLSvKiT8WOu/UeTkeYOoc/b2h+HxLdhDA0qIKUz9iXmAXwzOU3Ea6ka4b9MGE0Pwm+jBl/GKMoY4MwKt26oNDETY/BGAF1xidfvWCJHlppa+p3QxdIJmpLNiQwBUPCVXkFsgOIcXEtDlde5SI4CWgU00h+6AnVvhBDT78IO0tBri6YRm1Y4EnP4r/SYDKvrnXs
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: A151E140013
+X-HE-Tag: 1797552336-195160
+X-HE-Meta: U2FsdGVkX18YaELxyc06msnfU+t41vsQgJToufwNeq2cFAyrF7QsNRJYapv8utaQTu2rJot/36uCdVGVNFo1BFRaikSKTyeXibZOk23GvbvYYIAD8iv5ABRdurZgphcTJupWouBcNis8c8hf7fdhAPYyUS1D2sCWrGPj/03Mj0SQjJHaUw1AuJY+kYnHtcxjtinsD8/egNzcy+zRCmQKOM9GzBOKvM4a7/3itxfoy8gd7bLS0MuHzXefW6aKIv3f+SThvjX2yxGRTU6NdSI36S62uaK76d+NsVlHnFcwMUQp9nAgbBLxHgvilpbR+HiGVRYtUJuCKvNG3j4WQPvVTK5i9QurACRKAozskXUt6L8VnIkMyckjfDBMNsDTTlgbAkQ7+azPkjwI+7iIUTykCJ5AiMV/b1bNmqU9vZ9ZpCMCrbQTpEGCjGV8hDSDAJAeKg16DJ7XwFAwuonMQyo9GqKudmElLIXmWgjCOgGOISE1B3AX34pbDOHXG5PNmDcPdoUHVIih+gSLEkd+PMO0OsY4TjP3g6Qv2kSTP55oedz+WnN2OmwkGAq0ncPfNv/RhbqOPlUCQeyjRYZk0ASDrBZq88x3Vxv37fRRGx/YtFgHA5FJoQXwLkWXWDnUSmlR3+1P7H36o4RGnI3bYWOp/zVVPYMyxXuMimYSEMIHOwXv8NoZKveWBizrR446ErTbZo6IYhWrPDKYgLwc6mapBqVoPJV5kUpoDKbp9rvW081QMCqDXniU+L4m68a7S0et8Psy8CxLfxfaS39WTAlKdSrtnbtFxRLlY0a702STkvAS9PssyyJZv26Qd3vFca/S5m9yTitv88VDxZsUPmpfBZBeM618wBI7TrrEqAm+flrTp4kNpedTHJWe6ZkMKZei+LaUPjk/MPT2d8z+BAP7ACG+IHHYuTlVW+pUZBaHaLY+spNY79FcEyaWw4pzxeXrv3WG6uZazhUkcKIZeYh
+ ypKEuonp
+ Uq59/VGhIKMwD3T0qzhWQ3lTDdFB4zxzZW9GInSWZ5CZHNqp0sXCx/dcDR/p6vDZPSPgqh5a7EIhy0Ee/buRCZY8UrtxRjgjNIoZm6mXVpOBPkSmnkwG1mJAibrj0paYl6t2YyGbq5Lx6cRcRe3uimP2naVSO2tvkegjCWg5JWZDSRn6+6fkoBRcVUffM28U0+RxtllExzdsF20n8CffsJ6cyQvjdb68FPqMIehVA23vKIiWV5+agmyjC8BRYAcvppbNULo3WcU8z1DUdIaMlh++stdONRhWPEUm+28RBmJ7zB7pgo2NWH3zV6RcexD8YvTH+9rC/qQ5xX+lnhxJ8de8H827a1fIhUPWka4gH6EosS1AnFU/akhxCdQOK+m/oMTU4VpkQbsV4YeBvQiQqU8JYO6/Nu8M2oQuZc4CndfLSdyt8ekkYQptNHYquO7vqpUyDerqWDAu8rLchq61ok7UxRQC0fZ+7X/tmKWZtAKkVCk23UqEo1pCrhuSiUrf6MvcwqUdDg3s0rxNMUPCSpfAzA6c9kGYgl3pViBqTqQDWOY6u1MzV3kSItyezPRtOmojJLLNV1l7GeautbkIBXHE9v46rUzbbPSppz/2IBlEtXFljKmz54vp8k2jASaQDFm+sl75pGwrWcmGIggw8wkKJkg3drQyyUURwfNeloFJnUXWWW0bIpWQl2oyJ6FcQC4VKKzJxd8sznm5T2hGBWi4Hzw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -92,71 +91,53 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============3284758353390661394==
+--===============1667680917375280507==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> sched/psi: add a tracepoint to psi_avgs_work()
+> bpf, preload: add generic bpffs map-preload registration API
 
-TL;DR: Commit message omits the cgroup teardown reorder of psi_cgroup_free()
-in css_free_rwork_fn(). The new comment's rationale (psi_avgs_work() seeing
-freed parent->psi) looks inaccurate. Suggests splitting the hunk or Cc'ing
-cgroup maintainers.
+TL;DR: Nit only, not a bug: bpf_pin_map_in_bpffs() and the per-map loop in
+populate_bpffs() nearly duplicate the existing link-pinning code in
+kernel/bpf/inode.c; could they share a helper?
 
->     sched/psi: add a tracepoint to psi_avgs_work()
->
->     Add a bare tracepoint to psi_avgs_work() to allow BPF programs to
->     monitor memory pressure.
->
->     Add include/trace/events/psi.h to the PSI entry in MAINTAINERS.
->
->     Signed-off-by: Roman Gushchin <roman.gushchin@linux.dev>
->     Co-developed-by: Ben Gardon <bgardon@google.com>
->     Signed-off-by: Ben Gardon <bgardon@google.com>
+> diff --git a/kernel/bpf/inode.c b/kernel/bpf/inode.c
+> --- a/kernel/bpf/inode.c
+> +++ b/kernel/bpf/inode.c
 
-This isn't a bug, but the commit message does not mention the change to
-css_free_rwork_fn() in kernel/cgroup/cgroup.c, which moves psi_cgroup_free()
-ahead of cgroup_put(cgroup_parent(cgrp)) and kernfs_put(cgrp->kn).
+[ ... ]
 
-> diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-> --- a/kernel/cgroup/cgroup.c
-> +++ b/kernel/cgroup/cgroup.c
-> @@ -5768,6 +5768,13 @@ static void css_free_rwork_fn(struct work_struct *work)
->  		bpf_cgrp_storage_free(cgrp);
->
->  		if (cgroup_parent(cgrp)) {
-> +			/*
-> +			 * Cancel and free PSI before dropping the parent ref so
-> +			 * psi_avgs_work() cannot observe a freed parent->psi
-> +			 * via group->parent.
-> +			 */
-> +			psi_cgroup_free(cgrp);
+> @@ -493,6 +493,21 @@ static int bpf_iter_link_pin_kernel(struct dentry *parent,
+>  	return ret;
+>  }
+>  
+> +static int bpf_pin_map_in_bpffs(struct dentry *parent,
+> +			      const char *name, struct bpf_map *map)
+> +{
+> +	umode_t mode = S_IFREG | S_IRUSR | S_IWUSR;
+> +	struct dentry *dentry;
+> +	int ret;
 > +
->  			/*
->  			 * We get a ref to the parent, and put the ref when
->  			 * this cgroup is being freed, so it's guaranteed
-> @@ -5776,7 +5783,6 @@ static void css_free_rwork_fn(struct work_struct *work)
->  			 */
->  			cgroup_put(cgroup_parent(cgrp));
->  			kernfs_put(cgrp->kn);
-> -			psi_cgroup_free(cgrp);
->  			kfree(cgrp);
+> +	dentry = simple_start_creating(parent, name);
+> +	if (IS_ERR(dentry))
+> +		return PTR_ERR(dentry);
+> +	ret = bpf_mkmap(dentry, mode, map);
+> +	simple_done_creating(dentry);
+> +	return ret;
+> +}
 
-This reorder changes cgroup teardown ordering, and kernel/cgroup/cgroup.c is
-not covered by the PSI MAINTAINERS entry.  Could the changelog say that the
-free order changes and why?
+this isn't a bug, but bpf_pin_map_in_bpffs() looks nearly identical to
+bpf_iter_link_pin_kernel() just above it.  The differences are the mode
+and the object constructor (bpf_mkmap() here versus bpf_mkobj_ops() with
+&bpf_link_iops there).
 
-The new comment says psi_avgs_work() cannot observe a freed parent->psi via
-group->parent, but psi_avgs_work() and its callees (collect_percpu_times(),
-update_triggers(), update_averages()) don't appear to dereference
-group->parent.  Is the real reason that probes attached to the new
-trace_psi_avgs_work_tp() can follow group->parent, so the child's avgs_work
-has to be cancelled while the parent reference is still held?  If so, could
-the comment name the tracepoint consumers instead?
+Since bpf_mkmap() has the same signature as bpf_mkprog() and bpf_mklink(),
+could both callers share one helper that takes the mode, the object and a
+bpf_mk* callback?
 
-Would it also make sense to split the cgroup.c hunk into its own patch, or
-at least Cc the cgroup maintainers?
+The per-map loop in populate_bpffs() also repeats the link loop above it
+(take a reference, pin, put the reference on error).
 
 
 ---
@@ -164,5 +145,5 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/50186363312
---===============3284758353390661394==--
+--===============1667680917375280507==--
 
