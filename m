@@ -1,99 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 867E5606A31D
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 02:10:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0894C606A32C
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 02:13:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Veg+UXfB
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LH7JNpwy
 Received: by kanga.kvack.org (Postfix)
-	id 7FDA86B063F; Thu, 17 Dec 2026 21:10:46 -0500 (EST)
+	id D3CF36B0759; Thu, 17 Dec 2026 21:13:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7AEF46B0647; Thu, 17 Dec 2026 21:10:46 -0500 (EST)
+	id CE6006B075A; Thu, 17 Dec 2026 21:13:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 69CED6B0649; Thu, 17 Dec 2026 21:10:46 -0500 (EST)
+	id BD5BE6B075B; Thu, 17 Dec 2026 21:13:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 3E21A6B063F
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:10:46 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id B10444051C
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:10:45 +0000 (UTC)
-X-FDA: 85555475250.23.D1C6B9B
-Received: from mta0.migadu.com (out-200.mta0.migadu.com [91.218.175.200])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 88DFDC0006
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:10:43 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=Veg+UXfB;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf22.hostedemail.com: domain of ridong.chen@linux.dev designates 91.218.175.200 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 483B26B0759
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:13:47 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id B75EC80567
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:13:46 +0000 (UTC)
+X-FDA: 85555482852.08.04344F8
+Received: from mail-pj2-f1.google.com (mail-pj2-f1.google.com [74.125.227.129])
+	by imf04.hostedemail.com (Postfix) with ESMTP id EC83D4000E
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:13:44 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=LH7JNpwy;
+	spf=pass (imf04.hostedemail.com: domain of chenwandun1@gmail.com designates 74.125.227.129 as permitted sender) smtp.mailfrom=chenwandun1@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797559844;
-	b=nACFgzR43OCfQzaa0it+0VnelqaJZdhCLfaA2E48Mt5yPRmMlXUUqmOfQ+WUhAzdGm2LDO
-	AokdEAOEzSZ75TiX3ClXnH+i9YxAX6Tov9O/XHCdnE7GPsy8XoA3EEXCoMD0XE9sO0PP/Z
-	plFZEtwaZyFuCGsIc3qGIeyE0uq67Ro=
+	t=1797560025;
+	b=nAJkxC+VXQ/CdiXmr73lt8kTczcekLdDSd9KhvdL7sL73Ck1aQA1qAx7sTTWUDo91jjaOd
+	vCAY5aPf/WsD3ke9LR3UwrsFzl+RKQoQHi5zDz7jNZMo3ui0ouwU0Tz7QUCQyKxemgkTpv
+	5U5gpHqF+cKEW0k0+jPpmGYLSw6fkiU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797559844;
+	s=arc-20220608; t=1797560025;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=qx2kPlmRSmjlq0P+vN3x0FkF0lH/EHfkHx60FmiG2ok=;
-	b=d4URyu0ufz5exFoxc7AU8hgrylu+aoeyODi6+MdDxVrt3/tPPuokJUMwidEp0qtV5I0ZbO
-	8krztVXWt8jROkuupJ/ysOx7Tg9xhhas5Tf7uW0XxCD49swnZY2KEZMc1v0SSTugeqYASC
-	+ZQD+xxk4bMMQBLiSsPBiuD4vT3iEls=
+	bh=2vjoIZuwnNxGIWFhleFhJiwpwUj1eIdbOhahhG25EPQ=;
+	b=M4do7ZxvsC9Pz6vV6M7Gz4NWB76Yxr0Cv60FFbPombORiuR4wx5FfZTVaF0dipuMFy7NkH
+	tB2Ioeq4zZ/IoXp6TiZLd7gxVectf5FqO1GlHFwRK3odLcyB9pH8luNlrllQLukbJHUGrb
+	13XJGFIRUoGKk9nj9M80u9ZBiSZWTRg=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=Veg+UXfB;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf22.hostedemail.com: domain of ridong.chen@linux.dev designates 91.218.175.200 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=nqQhCv3TYY2UWBg+b4Plc44FWVo4PoasnPUk01+KF/4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797559841; v=1; x=1798164641;
- b=Veg+UXfBYsnhcP2elmUYxmWMYmceADXppSS9Y+2a2uA/dJW/5JYrlwAc5+ETpEC2JYRzxfMo
- pvmUMnqxEIAGA9f2FiL+2JQ1JxS6s27hyScdJ4u7dUgCCTRr273wHG269cf9VatPglGpmwXdepX
- 4Ae7gW+99geFUIyrkfo+wWKg=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id cc8f5ae08e3ca94a;
-	Fri, 18 Dec 2026 02:10:33 +0000
-X-Mizu-Trace-ID: cc8f5ae08e3ca94a
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <87bffa2d-b9ac-4aa2-bc76-6909e8e8cb02@linux.dev>
-Date: Fri, 18 Dec 2026 10:10:28 +0800
+	imf04.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=LH7JNpwy;
+	spf=pass (imf04.hostedemail.com: domain of chenwandun1@gmail.com designates 74.125.227.129 as permitted sender) smtp.mailfrom=chenwandun1@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pj2-f1.google.com with SMTP id 98e67ed59e1d1-3b863a0a63cso830745a91.1
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:13:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797560024; x=1798164824; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2vjoIZuwnNxGIWFhleFhJiwpwUj1eIdbOhahhG25EPQ=;
+        b=LH7JNpwyGW04dkLVdbNBGr2seUKoDK1WOMHwdBZpvEDUeU1RKTVbFW4LZQs4l9CBPa
+         wAB8jVT1BUPr4fI0B84fcVOJe94j54PQ6P06J/SDQseD6CQ4rS/lH1BoravUvwvnzaQR
+         MAW+GW08+Pf2GaiSn/oY2r1DkgGci+cYQYZQJrOc7QfxyjuBoYXuqXXKHIVZVtzzn+pB
+         umMggHnlwTNpDZMDAC0EZkzfQdWMfpRMRjnRI0e08Fk/9NWOQwhMTMvJz8wLACAdK1cX
+         U1MOSYpycdZP9igXe4n13lTIviPCLxwGx40K8SM4nNgp03F4KtYZ+3VsCHKVwTvx4Kcs
+         GwFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797560024; x=1798164824;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2vjoIZuwnNxGIWFhleFhJiwpwUj1eIdbOhahhG25EPQ=;
+        b=1Ye2jpFJ0Ef1uZqWBXarj4TU7LO1yNGgaZvNpCDG7CPvFj87vH1nF7xNBMx8ZDo1fX
+         5M/pL5b/7gHzWjCab8dfkrzKGzCcAIoycFX0SLu3XShWrF0X1FN3vC4ufs0EIthMn13m
+         QKLj7fNlcRvG1jEWYARKYnH+oIGp0+R8l7rgcu4IVAFKlFCVLHJIab8vpfi/AldUUuZj
+         V1KErg7+F/iItJ//5MEmzryaIQOyHJs9L0OmqCWyKxZ9uXf2sajYhn6eWva42eDb3lga
+         8AiRvNZAWvCKsqRmpmqL7R8u0lniVBKGaGaiwU0h8rNH6IsJJOcpmGcVbdrwDOYdMS/z
+         5teg==
+X-Forwarded-Encrypted: i=1; AL+hErHV0wvqpe6JvPBacwkYgdCUl63TbVKgX5NeeISc2v7nhA12aCnewcVVzxyVXtMY4aiBUCgfdX9+cQ==@kvack.org
+X-Gm-Message-State: AB4q+uF8HszviSnMWo4yCMmifHLI8SICwROtehuaGkyQNZ6Ps7xnw5Ec
+	qMihxfC6RoliKfCJv2ttg2UTJNAte92iz9ZpCrkI8LZi7TRS7ObMmXyv
+X-Gm-Gg: AZFdTZfYiRLsRJt8NUC75ElPf2Wftk1SphUAX9I70rZPoBIsrHqmuoBtNb0JwBJOW8m
+	hSSoPkEubfFC/ZIPm+tw3hfxxF2OJGHkUmHJirCxjU1SmsHp5TJjTCqReqv7rcutKZqI19oEJGT
+	ZlJOXSKT2sYW3MAy5O58Kc19pajQ2n9iczZfCHRWvvlv75yJcZ36slhheNsltDH3mqiian8MuCY
+	8tSc1crIEf9e77J9f0QCNV/OrGFFQxzPFPMSg647WwT1HLpJjvKpHowreOGL8xCyZb/vLfF9P/o
+	OZEpPd7tJO0KerAZeVH2VSuVbRFeNRNQc3XmMvmJ7wKZklP+bRU7jL/qd2Wl3KH/+b3dyDamsYo
+	myL+8i3tepGvuMswOLPTWDn8QlsJfDD0qv0elitYcSv7mgbnWcF7c6Whg7W9c0IeH/ytbtUtI6R
+	ODTw2fFWFlgCeqSqwQReN36Q5Yq+pSFSHxVPT/Kytq7yYeh7MFXfsFZnKjz/Bg9rnC5zA7HJyYx
+	5ZYHSs/R56n61XIDWw65MeeYF2p1iaSVm93O+0OTZ3lZ5o4ryuEqNKNgmffJC5UYBHHuKjWijCs
+	+3iNIAHBN2n4h+YOY9ah9M382deC8D/7BC50BwnOq0tOSUoLdqI=
+X-Received: by 2002:a17:90b:4d08:b0:3a8:c0cd:57fb with SMTP id 98e67ed59e1d1-3b970257538mr2933352a91.42.1797560023580;
+        Thu, 17 Dec 2026 18:13:43 -0800 (PST)
+Received: from PC-Lenovo ([122.11.210.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b93531d3d9sm18392871a91.17.2026.12.17.18.13.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 18:13:41 -0800 (PST)
+Date: Fri, 18 Dec 2026 10:13:25 +0800
+From: Wandun Chen <chenwandun1@gmail.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: vbabka@kernel.org, rostedt@goodmis.org, hannes@cmpxchg.org, 
+	akpm@linux-foundation.org, ljs@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org, 
+	hughd@google.com, Alexander.Krabler@kuka.com, liam@infradead.org, rppt@kernel.org, 
+	mhocko@suse.com, mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
+	vincent.guittot@linaro.org, dietmar.eggemann@arm.com, bsegall@google.com, mgorman@suse.de, 
+	vschneid@redhat.com, kprateek.nayak@amd.com, surenb@google.com, 
+	brendan.jackman@linux.dev, ziy@nvidia.com, matthew.brost@intel.com, joshua.hahnjy@gmail.com, 
+	byungchul@sk.com, gourry@gourry.net, apopple@nvidia.com, shakeel.butt@linux.dev, 
+	pfalcato@suse.de, jannh@google.com, riel@surriel.com, harry@kernel.org, 
+	lance.yang@linux.dev, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH v3 0/3] mm: avoid migration stalls when accessing mlocked
+ memory
+Message-ID: <aySOW6bAP9rbm1X_@PC-Lenovo>
+References: <20261216041725.3378564-1-chenwandun1@gmail.com>
+ <54060580-ec54-41e9-a89e-5c63afdc5fd4@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] mm/mglru: fix cases where the memcg LRU stalls
-To: David Stevens <stevensd@google.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>,
- linux-mm@kvack.org, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>
-References: <20261208-mglru-aging-fixes-v1-0-7005cc8d3f9f@google.com>
- <20261210115452.2307048-1-ridong.chen@linux.dev>
- <CAOiLmNE5wADu1KcUJKSdz0zy4_Mppo7JD-1gx0Zjs-=4_q6F0A@mail.gmail.com>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <CAOiLmNE5wADu1KcUJKSdz0zy4_Mppo7JD-1gx0Zjs-=4_q6F0A@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam02
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <54060580-ec54-41e9-a89e-5c63afdc5fd4@kernel.org>
 X-Rspam-User:
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: ykxthtcpjcx4mu1qnr68d651dyadqipf
-X-Rspamd-Queue-Id: 88DFDC0006
-X-HE-Tag: 1797559843-316584
-X-HE-Meta: U2FsdGVkX19n9hVsx0wxEIiqCdnAh6uIMwJ7jyKcGmRiNZWPONrehHA1mW7+dFvjYJ2FQYGH1tTvqBMSRFwNu79RJLWUz5mckMF/Fue+STLmtMd/+S68TS70xOIEPXr5haINmh5XO6AmArqW7mq0kXNHVhG3ir37++T/QQ5Bqh+uXiEHy3shByyWzvk1hzFBTSwxRiD0DwH60xJPYl0GIu6lBepl652H8eaUZXvPdPwMNOi6XV2vPu+1ZM/s3Q19vfNnUQ5kW3totg8bK5BG4mMhVYt4tsS0jnRIL/2kji/Fp3zV+Bx+mxPUM9tyaGFBIT4Fn5a5dns5mfle1+35war+jPVOlK4I6qwrqgOaBAK8+vg6U5ppz6CTRiqg5K61V/uOmzcqB4GYzS7kyZ0jpcojhWT4WTu72mofOdkN6wweBiyESSignPX+wMB/zcv2o9e4yP0VxX3K/DWnqhOjRzG/4fUKKF6RTjwmpLtsOYCfrQlw/WmcQbiYoBSWbjL1xmUUsKoEusCemVjsureSf4v4hntcqgRlJKb42jHlDX3DLZKUWwGTp544PwcP56FuyJ/7viRCqUEtXjmxoTJj/YsBQZPm6iz/11xNaaBBk69AK8orYUFbsdXXz+sPbbtFikZZUAwvrmeVZXW23CBcne2GTeCf34t3p65GeyIzgU8qrWMLVppzeba28ktWeXGewB6w7erWJmu59V2jPSDMnA4X5lnyoexsVRU01kCYA806lQC5wFHMQnPGcVgWVfD7BmUy0RJvGQvH2tzXdiCb+Hl98fHadBm4dn8aHUvYnPI3W77f+gpQbSsG1kR1/O6oSDjyp3zX66V1HhSt4bN2QITDo26rX+1qU55gTWHxVGniVUtCjZG17tb7Ke89CTDKKgtOwJVWRL4maCWjljeoeri21+LJ3YHTLbClART6v4PwcxRDJi9LH/JO/cWBlY4jzgw+RA6aiC+jQbT+s6a
- MbSTZHK3
- poRfn3NTKXrufFcYMW6Ecfvs9VSjU38Hd+3AvTtmOBPnzYPys9Sql+6mZ3KlcCZFrDbeKSc92b5zcpBd6T+ST4WGF5fMi1bWhCuWrYgVxFISSmOZ7wwl6z8xJti++iE0nFplTH+SvYzuAIpIRfIcrjgLGBHi1CdAqk4roexezIH1ajxF5GlK4NhNQ2iE/ZBesKJ4FASUg62mp6m6kRKFXEzbNBXUcYRYbtpifD+fOuCkbBe/HGjkJLo+LoNlXhoScJg10M9wz9uZ8r9XeGfeBsHtGOz1CPSWO1EKMWBGQUA7sZ6nA6o3KXJhGTldk3bpiWMhOU3hdc3nuVgkgVCRqGgFcyBlPFBfIaBv51sjXonbRcW10ETZ8sMlUciwcPAzov8aUqm4vjqWedAgkUZIkTDPl21jFbQ7RLOaumL9/aqp1y//jNLFqILWz4PBCBE0V1rGlHA1dSSvvaXKyeEDo9BFr0bU9jwV+vQAKn8Qe82KPT6Na8XHlF/baU0yVOivM2+2MdEWyHWvaXqg=
+X-Rspamd-Queue-Id: EC83D4000E
+X-Rspamd-Server: rspam03
+X-Stat-Signature: ip5too13pwf4czuurpncypmfydf5d5y1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797560024-616404
+X-HE-Meta: U2FsdGVkX19m3SdzdFmRiiJ0E5FAfU9N+vXtOE2T0+sL7Zeq5pKJsfjoYO5IT4R8Yd9BR52uWnYyMZbcuf59b9U/2Aww0FtIaRNFmbJLY8/bvhTM4EmMeJPYhKqpJ1nQS3cnMdyjOmgMmkI/RnOsCibeo81pU0BQN6RUonu0Z3BHU1wdGbRtjWhZRKcW2onYRmfMUN7+J6zqK34Tg0OI6PmVU1gouecu/eC0jqw/Lceln/Xd4D7MLJGLsVpbvXfe6ObUssAY7ghruYPAFZIaaowyFty0t5q7Dw7QLoUkyWTJQ/mBNayUm3h5q/NuVAtAk3rPunxFOAprzbUtKPMY/9kTUtI7SRQ/NjZYTK6x8TEKob2Hn1qqO7WlSra5PoCXiJaGtY52ZSeeU9eLuK2g0hPlvVKKJ/0FqGLyyjkKMdun9XVNW6SdvIOTWpYjSEm++h5r1/lLaE5XzFhdLPWk2YgAgIbKhvypcc7fcxGL1TW9pTX4tDoa0i8LnQTWgRPhsy27FDpPabSNj9cIB0haQcv7+DfFx8sPoQgCT3RFVPUoKiLr+HlPW0VMDEYcmrTnTJP37ddUHeyw34T+qn21Dx4pmnbAGGVBL4+6Q26drnwUggwaNQ2cE1G9VzVcjOJBdo1FOzAPwFGSYvq1MG54nNyVYhE2xT/pt0Guk93U2rnsvfyk98MgzQDfh0dEp0l0ZMHiltYBMWYHN2mZJVFGQp91jl6TB2VVmx6mlhmSADzsoIwxMeu7Co+Zp6ARms04NtsSwcMYcMa/2SXEjr/jAZ/GuVABWLvnHMIBOzS4O6YRMZWsKdfL4z6zuUZXpIqhKXwKXu/9vG8HNtzVQRF9XgDCTYmETY2Fy2BGyo674jnoijvXmHvP2vU505niGAzJpotzcybT1gvtFHHx2wJDH6/mB4xjHDuxjG8oanmbY7kakBDVi4ZOx+5gSEbBm2p+MYP6O1kVHcn18Gkfj3l
+ V2puWdyD
+ jlTLZpdw0f7bVJ2cFViVXwONRXiKPDywiHsBijeUc+pjzizruR8yue+JIMKehOWVUGAbHIY7hd5Bh77gU8S93vr0ofqNpPRj7h2yPnPnhy2Rn6NMfAPalAFn+SzaRHdQ2YfeNL+UjbaapNcdWNkgrlFSqmzvWi7ldbzB3LtQJlOjEJLN+o63N72oMpYZpUoVwj9Dg1063j+A4P2y7rZJei1Z9wuOIBKO6Z4EWofLpCtWoa1duydFYBnfLHBWd0guNsZFd6EP9S+2lSmr3xtKtf+kzTbOSDZ6IDye2M45ynxHXWum4snYm6RMk6/pyZMNfQI2EyMdEKgKy8V6tqq8Kuusa2TB9gkyrYKcaLD8mZxg4GROk47zGB+F+PsidZMFhUNv9C1bysx4f0Zr82lOr/iQ9Kzvl84vU9oZ0s+AoeYytOAiT1yvKeT/GQQi59UA39kYf3cCceyJ84zENLk+KAONFKoyEP1qdke0us1K8j1zj4e9VMlTUOKSdQNMOHVxy6GFRPfuFhhGR5A4ewHGYWNQAzSn47QBMko4kCJPka0TnNrmybXez0Rbg0Vx2RPlSvPPvCC2LrYDwcpfGEywu4JtssomyQCP/UuIQJBhXEjYyq20ot6zoELUBSYDQbfY90Jk0YVqYFeTFZa5Pzb+/1Hw2x7zRDDkzfIFfjTK+7AH/uAMJchZzReLizdKRULE5kznIAT5zON5IqzpEk6rDrHM1WxCy3HQXsz8rREuk50RsgYjyxO71VJoIClyq+5WaakMkxubsHkxP2yO5V+61b50WrWWV2Zy99NtKC4KjYDhEBkKaSLQlNPBlasUTc0VCXVcJYk35L6Jw9YIvw9EheS7cy8GT81VojONEMaAeb5NTtDCQEPKzk6jDww==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,121 +134,80 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 12/17/2026 12:51 PM, David Stevens wrote:
-> On Thu, Dec 10, 2026 at 3:55 AM Ridong Chen <ridong.chen@linux.dev> wrote:
->>
->> On Tue, Dec 08, 2026 at 08:47:09PM -0800, David Stevens wrote:
->>> Since MGLRU only scans memcgs in the old generation of the memcg LRU,
->>> reclaim can stall if the memcgs left in the old generation cannot be
->>> adequately scanned.
->>
->> Hi David,
->>
->> Thanks for the series, this is a nice improvement. I gave it a try on
->> an x86 box (mm-new fb7215802075, 8 P-cores + 8 E-cores, 31G, zram
->> swap).
->>
->> The test creates 64 memcgs of 128MiB each, all hot, and runs 14
->> threads that keep writing 128K to the root memory.reclaim, so every
->> call goes through shrink_many(). Each run lasts 5 minutes, and the
->> numbers below are summed over 3 runs. I count the calls that
->> took >=5ms/10ms/20ms; avg is the mean of the 3 runs.
->>
->>                     avg      >=5ms    >=10ms   >=20ms   activate_anon  steal/scan
->>    base             457.5us  47791    1207     54       12.61M         91.2%
->>    + this series    455.4us  41427    633      53       5.83M          92.5%
->>
->> That is -13% for >=5ms, -48% for >=10ms and -54% for
->> workingset_activate_anon, with throughput unchanged.
->>
->> This is related to an RFC I posted last month [1]. When many
->> reclaimers walk the same memcg generation and only a few of its bins
->> are non-empty, they pile up on the same memcgs. The RFC counts the
->> reclaimers in shrink_many(). When there are more reclaimers than
->> non-empty old bins, it advances memcg_lru.seq and splices the old
->> generation in front of the young one, so the reclaimers spread over
->> more bins.
->>
->> I applied it on top of your series and ran A/B (knob off/on,
->> alternating) in the same boot:
->>
->>                     avg      >=5ms    >=10ms   >=20ms   activate_anon  steal/scan
->>    your series      456.3us  49910    750      45       7.09M          92.7%
->>    + RFC [1]        456.1us  40183    562      55       4.79M          93.8%
->>
->> So it gives another -19% for >=5ms, -25% for >=10ms and -33% for
->> activate_anon on top of yours. The two changes seem to address
->> overlapping causes, since the extra gain is smaller than what the RFC
->> gives on the base alone.
->>
->> The RFC has a downside though. It advances the memcg generation too
->> eagerly: once the reclaimers outnumber the non-empty old bins, the
->> whole old generation is spliced forward, even if its memcgs have not
->> been reclaimed yet. On Android devices this made reclaim spread more
->> evenly across memcgs instead of staying on the colder ones, and we saw
->> refault go up. In the x86 test above all memcgs are equally hot, so it
->> does not show there. I am still looking at how to make the advance
->> less aggressive, e.g. only doing it under higher reclaim pressure.
+On Thu, Dec 17, 2026 at 03:32:04PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/16/26 05:17, Wandun Chen wrote:
+> > From: Wandun Chen <chenwandun@lixiang.com>
+> > 
+> > Real-time applications mlock memory to avoid page faults. If compaction
+> > installs a migration entry in a locked VMA, a task accessing the page
+> > can still fault and wait for migration without priority inheritance.
+> > Alexander Krabler reported stalls of up to 1.1 ms during compaction on
+> > PREEMPT_RT [1].
+> > 
+> > Even with compact_unevictable_allowed=0 (the default on PREEMPT_RT),
+> > compaction can still install migration entries in locked VMAs and
+> > cause latency spikes on RT kernels. This can happen in the following
+> > cases.
+> > 
+> > 1. The mlock LRU batch sets PG_unevictable after PG_mlocked. Isolation,                                                                                                                  
+> >    which checks only PG_unevictable, can select a folio in that window. 
+> > 2. Even if compaction also checks PG_mlocked at isolation time, mlock can
+> >    still set it after the folio has been isolated.
+> > 3. A partial munlock() can clear PG_mlocked on a large folio while some
+> >    pages remain mapped in a locked VMA.
+> > 
+> > The series is organized as follows:
+> > Patch 1: adds a per-task context so the migration code can detect
+> >          when the current task is running compaction.
+> > 
+> > Patch 2: makes compaction skip mlocked folios and check for locked
+> >          VMAs under the page table lock before installing migration
+> > 	 entries.
+> > 
+> > Patch 3: makes the mlock walk wait for migration entries it encounters
+> >          when compact_unevictable_allowed is 0.
 > 
-> I tested the linked patch by itself and on top of my patches and I'm
-> seeing direct reclaim latency regressions (p95/p99 from 8.4/20.8 ms to
-> 11.8/30.3 ms, and >=10 ms stalls from 3.6% to 6.2%). My test has many
-> memcgs that are either very small or protected by memory.min, so the
-> first iteration in do_try_to_free_pages() at DEF_PRIORITY will
-> frequently reclaim nothing in shrink_one(). Previously, since
-> shrink_many() only read pgdat->memcg_lru.seq once on entry, it was
-> guaranteed to terminate when the original generation finished
-> draining, after which priority could drop. With try_to_inc_memcg_seq()
-> advancing the generation and changing the nulls marker to young,
-> concurrent reclaimers hit gen != get_nulls_value(pos), jump back to
-> restart, and update gen without advancing bin, getting stuck doing
-> many DEF_PRIORITY passes. The patch also makes shrink_one() calls that
-> reclaim nothing more likely, since by design it avoids piling
-> concurrent reclaim onto the relatively small fraction of actually
-> useful memcgs. Overall, the percentage of direct reclaim calls that
-> visit >=200 memcgs at DEF_PRIORITY goes from ~2% up to ~10%. The
-> stale-seq guard in my series actually makes this worse (~13%), since
-> dropping stale rotations leaves already-visited memcgs at the head of
-> the newly spliced generation after try_to_inc_memcg_seq().
+> Why is this so complicated? For try_to_unmap() we already have we already have
+> TTU_IGNORE_MLOCK to decide whether to refuse unmapping in mlocked VMAs (and to
+> restore a missed mlock while at it).
+
+Thanks for the review, and happy holidays, David :)
+
+If I understand you correctly, this is basically what I did in v2 [1].
+
+I passed the migration reason to migrate_folio_unmap() to check
+whether the migration was initiated by compaction. If so, and
+compact_unevictable_allowed was set to 0, I passed TTU_RESPECT_MLOCK
+to try_to_migrate() to prevent installing migration entries in
+mlocked VMAs.
+
+However, after some further analysis, I realized that this approach
+didn't cover the split path in migrate_pages_batch().
+
+migrate_pages_batch() may call try_split_folio() to split a large
+folio. For a mapped anonymous folio, the split path also calls
+try_to_migrate() via unmap_folio(). At this point, we can still
+check whether the VMA is mlocked in try_to_migrate_one(), but we
+have no way to tell whether the split was initiated by compaction
+based on the existing arguments.
+
+I was reluctant to pass the migration reason all the way down
+through the generic folio splitting APIs, as this would couple
+them to migration-specific details. That's why I introduced a
+per-task compaction context in patch 1 of this series (the
+approach I took in v3 may not be ideal either).
+
+[1] https://lore.kernel.org/lkml/20260707125925.3725177-2-chenwandun1@gmail.com/
+
+Thanks,
+Wandun
+
 > 
-> I think the patch might also cause issues with min_ttl protection.
-> Without hard boundaries between memcg LRU generations, a single
-> shrink_many() execution can age the same memcg multiple times before
-> returning to balance_pgdat(). That means that kswapd_age_node() could
-> trigger an OOM kill too late.
+> Can't we just mirror that for try_to_migrate(), and fail to unmap / install
+> migration entry when walking the VMAs+page tables?
 > 
-
-Hi David,
-
-Thanks a lot for testing it, and for the detailed analysis.
-
-When I started, I assumed the stalls came from lruvec lock contention
-when many reclaimers pile up on the same memcgs. So on top of your v1,
-I also tried a version that spreads the reclaimers out in
-shrink_many(), skipping a memcg that is already being reclaimed. I
-expected it to help, but in the same x86 test the >=10ms calls went up
-from 809 to 2514, and the >=20ms ones by 2.4x.
-
-Tracing the slow calls showed that lock contention was not the cause.
-Over 99% of the time of the >=10ms calls was spent in shrink_one(),
-and less than 5% of it was waiting for locks. Most of these calls ran
-aging two or more times, about 3ms each. When several reclaimers work
-on the same memcg, they share the mm walk when aging runs. Once they
-are spread out, each of them ends up doing the walk on its own, so
-shrink_one() calls per reclaim went up by 23% and the latency got
-worse. Advancing memcg_lru.seq has a cost as well: with the RFC,
-shrink_one() calls per reclaim went up by about 7%, and as you pointed
-out, it can keep the reclaimers walking the same generation at
-DEF_PRIORITY.
-
-Your series keeps the mm walk shared, so I think it is the better
-approach overall. I see Sashiko has left some comments on it, and I'd
-be happy to test v2 when you post it.
-
--- 
-Best regards
-Ridong
-
+> -- 
+> Cheers,
+> 
+> David
 
