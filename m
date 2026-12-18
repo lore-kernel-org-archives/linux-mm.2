@@ -1,70 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DD57C606A334
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:35:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F35B8606A33A
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:37:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RBEPEJaz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3WFjUke
 Received: by kanga.kvack.org (Postfix)
-	id 47D4B6B060C; Fri, 18 Dec 2026 14:35:14 -0500 (EST)
+	id DF74B6B05BF; Fri, 18 Dec 2026 14:37:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 42DEC6B060E; Fri, 18 Dec 2026 14:35:14 -0500 (EST)
+	id DCF196B05C3; Fri, 18 Dec 2026 14:37:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 31C9A6B0611; Fri, 18 Dec 2026 14:35:14 -0500 (EST)
+	id CE4EE6B05C4; Fri, 18 Dec 2026 14:37:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 137476B060C
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:35:14 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 3155E4015B
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:35:13 +0000 (UTC)
-X-FDA: 85558107306.08.058347A
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 82D964000A
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:35:11 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RBEPEJaz;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id ACDB86B05BF
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:37:06 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 2F180A8703
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:37:06 +0000 (UTC)
+X-FDA: 85558112052.23.3052A93
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 7C381C000D
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:37:04 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Y3WFjUke;
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797622511;
-	b=KkhwxF8EJ24kVxLeBTLjvJP9Hs/d+N9YE8awVB+bV6/TjE9qrtLuItKSiTAGH5vKbd3GZf
-	u27HztW9oOOUY6blDzgTAVbVoSQsOs77JQ+MAScxN/BnQ8ZUaWB+IRLkLxxLX8hPVHgbQv
-	5htYwUzuzL4ROjIi41bCuGLJw5324Es=
+	t=1797622624;
+	b=vOBqWngjbskm97V2ecTbqZD8qQ0kz5zkjmu+75t47B+ePqNz/eNHb7JaloRrpXUOHwaJyo
+	0J8iz5bpD3yBzVJ1MgNyHv6HCQM71Bnkxi34/eKIdJznWwiuSz/17KE1uY0iBdrY5xzIvQ
+	mMtSGR9Ncqr6Bp0vBQT4XxwNbX+weTA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797622511;
+	s=arc-20220608; t=1797622624;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=HjrNao48yuUUG+DKR2wqfYpHZALJMaZR9ezw5qoVcN0=;
-	b=CYEkab//E46CW8/D1NiYAWTPyVRU2ceKd/uA4Ml3HnZNwZ3I2un+50iZBHug4oYmr/DA/0
-	cdoKXGiHHSDUlmngUI4pUZRVQbtrGdIQxmv/vAMHVELxXbzihuTd9SCo1hpCASrmkjutjF
-	saP/XfpPLjLHgt5YQdREERsecfZqfl0=
+	bh=6878yhs/Zd9hp/1S+cmqrkW2aPBj1XQJkbWM2xlk3sU=;
+	b=jbsO5XHdOhaRKD2FeOx0LQS3YxybrSex9iV5pxEmZ2IcL5fs66M8J+DTkyyZl9DbtIelzw
+	k7oO+uTzszyLkZZqFD8WPoFpKNj4gI36PpzCKv5StAaiKyN0wRukxQuTSFtuhnL6qTLIiV
+	RUeSwEuFJro/bhg1BsRgxO85jxHFquc=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RBEPEJaz;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Y3WFjUke;
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id F1AC8625C8;
-	Fri, 18 Dec 2026 19:35:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6FDC1F000D9;
-	Fri, 18 Dec 2026 19:35:09 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 9C45E40ACE;
+	Fri, 18 Dec 2026 19:37:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2CDC1F000D9;
+	Fri, 18 Dec 2026 19:37:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797622510;
-	bh=HjrNao48yuUUG+DKR2wqfYpHZALJMaZR9ezw5qoVcN0=;
+	s=k20260515; t=1797622623;
+	bh=6878yhs/Zd9hp/1S+cmqrkW2aPBj1XQJkbWM2xlk3sU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RBEPEJaz5TF7+hpx3U+HR5ppXlqZXJuv2QPPSoaBhKNlgN7HaQ8qzRfuqeVjNgbml
-	 RUA1c5wwOmmnpSG965qfftr0upHCFS/BPYcF++i9zTuZRNJoPYbstfigVstTjMqFeH
-	 9Ux/6uxBpcaWn0uplTDlyy3bLkbxZxdNrSmcar6rB2Kkjv75ufLGbxOC+9t0VGBp6D
-	 DVC7V2McagD0GkA/Wdg8zszvzS1umkSohAKx+gM9PVre41CFNIPPeryAoLTMTMHkRd
-	 IEJGDGx+Tbbsrvdc+53ahQ7Z6hMRnIwcRsKkEuz8zuJYBx6fjEROYIoaPBnz19uiQi
-	 XdZVoez4zvSAQ==
-Message-ID: <sashiko-outbox-278531@kernel.org>
+	b=Y3WFjUke60HpPrPj5hQqQxiU7JIutsgr5z9oqy4RehaSBBOfddah0jwPQgaZLUqhX
+	 JxjIEJG87MU/sYXEe9QIfS82MQVLopaWH+eTs7sqtBdY9T+125fa1+Ae8ZSUn3nX9F
+	 mNkCUvEFOo3fV7nPrcLVKgMjPh5BAFCMBsQNYguigdMP76W/bDByMbDmxc3NYtxVXk
+	 94pFnp0qIyKtOHQIgkbFioN0cf6B2abJvebDqLfUE4eTCsxV/+aIrldW5JUjV9hz8u
+	 pS+UkqWfQ6ynULHTXOjfMk+NF0KKdpdytccRpI4PcQOvj1RXgA38ybA5r5RJ7aaXK1
+	 Xx566HNtCdQWw==
+Message-ID: <sashiko-outbox-278536@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 13/83] pipe: don't request a full page when less is
- left to copy
+Subject: Re: [PATCH RFC 08/83] pipe: add pipe_is_{empty,full}_lockless()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -75,26 +74,26 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-13-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-8-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-13-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-8-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 19:35:09 +0000
-X-Rspamd-Server: rspam11
+Date: Fri, 18 Dec 2026 19:37:02 +0000
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 7C381C000D
 X-Rspam-User:
-X-Stat-Signature: q6jsp96578ym9stir5r6edq3iz3g43u8
+X-Stat-Signature: d1pie9uazkccifffhgtgnf153pu3dtjf
 X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 82D964000A
-X-HE-Tag: 1797622511-828138
-X-HE-Meta: U2FsdGVkX19XxzGDrhPkV7GKgDtpm/T95+F2BHp7OnvwWEmYliRQqzhGfX1X7B4mqQzZ2zIx2byoSf0KTsd4nhCvmGr3YxyiuFNfD7Ah9hMvxk0EoUeFEe2/LfzCloLq7RTaRijUwrYCaKGbRzI6XnBXw3GowdDHpKcAo3aGMB4oEpeLUkfg2+t3NTqrz85dX3OcUu+FbM3/bM57gMyWI2T2P0PB7ERh6TUf1j8ayotBiOH32aBHp+HbB33z/YPxhVT5moVOao+qauYRZG16GWD2z376hEbovyQ89EYPPPxOX4ftqCi1PtE8div6Qbvj4C77wr5R0rjwdzLSJJU54sJSpuTyT8jhuwq+s+krGCtk8MnFX3CotKUvJTUKSisvEsuB1cZGLf0vwUEs7Z0yrPnbI+jNv7dMG3lozckzMfKYgvnUD3sLDB5AOBz+Pi33d7xHVZDFOkIVNSRCQBjq6HHVWFTX6g9hP5EYfsRuhQFBGEYnXGz88UjQCAlLDOOy0ADzqMxjoIq+rD6dspWpsRCwhlyUUCxIMF1TQGR9eK8l3IM4U6TqlPYW3agWacZogUt4o9EzaBw4amUZa84gb+FNYkMoKJsMCq79p31THsaB9nsDVFW5HzvjNWo7tCCcMAc62HS5nfdi8ds5OEyHGTp1D5JnE51pzTmLQKEJvEKbVmwSNYvNGWSjpTvOzRB8hBSmfKf0vtPqXAqndJoz6ln40UZIjeUeufL36IPmo8za9avAgJvStJHeeHx5wVPVTj3gmexgU9ID8DXEFGanl/6Rdjb+ztLaXTikEi20ljcHWnCoczYSSMtimBN/t2vfPoT3sRlthKx2fLUHMuhfWWgTTyyP+kIjsXIzfe6w+6ZdAXXcD7BBxXwn+1dhMSaFoBMB4Spmtgl+E/ZWYfE06oiaLWCw3waPIdYYZ8y0x5DwnFhF2UwiNfXHqgB24dBf9oV66k8lM9l3Oq2qcZf
- wg9f7zua
- y1wecXVpQf6WEOw9pRSP59EPvsZStaBq9+d4Zs4VKJ5CDlDnLpuP53jemhgxcVc/glcCYu0WDIr1GBybcVLyrvLn2sS2wjACmyo6wUlxWvdTjJQOXTaVKemYwYeigqRyE8g56GZWOiKd2ocDvHyOVr26utjOAunCkoCtItwvqYudqn6Zdkelrq9iUatHQbgQu8u7EPKnKx6DVUmlwmScDIqVnarqJFLRP9dhJ374m8RGwVe7pVoF15lCjkUUuOqkYvGlW7aUi29qrGoHSmK+Ehsl3ELnDybVGLJroccqeoiEv/dOlNxotXB79KwaLN0GBR9VS/J5xCJqS0WPnjwgdgtWfgeOvrM8W9ssIcrJ2MV+5vuFKf9TwF1x3cQf1cp8usc3tadhK4oB4JIQ43++RHnpxXd9L+reUxGyWqdJQuDN6uW6p/DtrBVZvKhYsLhz8xWSFijjPHY1H9B2RAHScfSgUhO3YONOCiJ/FuMIx3rPzo2zk/bFR2SEYq281RkFyxwCspFI4t8gsTuVqo+aKY5xff3NqTQRLjZFbg3m0BRB3Hd6gALLR67/rFUIGPu+MHxk9EsxsKN9LGApQwYOcUP5jcQIDQMArdAY04GMnbcX5w5RQL3Cd0CY3cnB2zITMyLjFDTg5RYbyCMSpsGmvdD2pIAyQ/Ld/+LBvzD7frO23OMfcJ5NWWV2XRbxG9EpkuPyR7Me8wPmUaLRWL5GtvrRDo+etuNIf74m3cA2MLurSxtImBPugk4+CKOVt7P6/mNX7omPTzks4xGduccp+m8tQ9UMltaYblgAoZitnIsTnIRo=
+X-HE-Tag: 1797622624-835175
+X-HE-Meta: U2FsdGVkX1/z+AulV0ttJ3xS3TITgP/+ECIdcnfK96uNl0ewQm4KOUXfTY65y60dRgkpN7mqec1cwLk4cl2WK+Cst2TogeXh89xCwC6mHr5Kd+G5aCUB+WHDTuzxctzzmY5BTLP2TBcBGz3OF4qvdSBHuMyUUTYKmQ14Gr8RRHL9T1DeYtGRorsK40z5r4OFLldClpIcmJ4MSFu23WJKU0cRU+xu9zq2AM3BbxHbS11Qe4LeDOGY6kT2VXHSc81upXKNmn3BHRz2O5B8ojVwx4p2tf30lV61I1/sq+6C5JeWuuxufGwSiV4y7wKrPjqXMl4fccyHvBssvBqxANz9a9CmydiExBsZmGwySK6ttV6fpB7ACVgB/zaQ6qrKn5qg33/butOTEIa0K3mAiaJMSOKqJkieguVeCBsrNin08/MBaskl+79eK91X7WYeoOW6FTQKqDpbOXHqFrKdxAKtlNilwbEyIWMban9xhJsIprvvfw8uw0Pcm+VrYvwSO1M3vnB+QtVi1ovGbyhkJPsoHFe0gkbky6Ca37RwjCj/SPExPypmDZjd/PNsDgS+uwMmV5lRCz1evtUQBc9/ShW4TQ5uD/fQHryffnnhS25UCNQlMFICxekn/7Waas+3gut+GkPjfMgRk5pFodiy0EWS46dC1xINuiAfyKp8IrCjpaGuvMCsKsIYT0YealI2PZL24xnIbYTagwuL7+CAEwKhbu4yEjGDk6XnEXEP1vldr3iysnmqh+bYhxFEm7PIzah/cVcZgjv7e5FONsu3RUeYjSgyuBrGlsJBFEAO1TtnLvlzZkZtxFoJX/63wkIS1HIoBANAC3aUILPAaVs4LK37Nz3oCmzGbjj1qZIsMZKMpT5gAKYx/xRaVZ2EI1BGRFJx5AwH2xmykIBQeKbn3iTayxhpug4VEElYFbxV3ij/M9SfzyaXn58znkswmI3v9mfo9VPBN7cQKt52PuZor20
+ bNexzhaH
+ cyGXF3VmMW84eSnrmfM9ACgxYXLriQr8nqVp8QTj+tn+H+3azIbbNI7MHGALKtuMKtfQ/BpNtTJPHh4tWizGYODYsgLr7FA9WafJMaLopAFEplJWz73OyGdxtVhhto4pMd4KfcwvgI+u4p+aI+Wu1bzBDd18YBHTKBfSFG907aJ+rNdE6fGyJq+b1W6iFxHCvr6vMFCf9J6K0bpUqt/cZUZt9/saPqHujGslXCl5+hkmE2WjlvNSxHIBRu5tnFTylTrG98POGrt3311jWJkrZracS+tMO6e8dcvi+mp1ylnuc7luL1WtPpisp1Hz3JP9P09C97sYmxWHS7rxbjFPvtupBcNSsaj8LJB+UFALAB//EwtWMs0TpMa8WBAyjaemwJbzSLcp1VLZkupRxZ2rIENYmJgJE6cn36gVmA1Pjq7eey6R+s51e6BmwMqozKNEKZbQKece1jZakXjYKlbmyMTZ59XXv8sVVpLfwPLGF8LyZI+LpMIPS6uqt74NrL0DsXj7mgMGvTi8A+UflhfaPY60CA+kuTU/c+rNyi2gCH1P2kESkmVn77SbiRV3E/yWfezLf9KYa8zK4uy7/mlIZ42QitH2ZQcD8GFKIfQHmdyimObtqvibMYgndl2ZiEPD3gHmCZ3Bz2UZbyH7V7j9vIeyxI0iBD58FOvmmhKQEHuRB2E9TNoyQoRobNUFnUrzIg/rgh5C38dbAPzGtnPE5rW8JgXsCuElnVod46cUbx15HdAlPZgd3sdQ34kU4b+a5EwM4PXuW967PauEtF8FFnZuHv+izJt2O//ds9rimrc8rZQPx4HKPr8+lX+pLowjGjhA8
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,72 +104,70 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] pipe: anon_pipe_write() works around copy_page_from_iter() loop
-  exit
+- [Low] pipe: pipe_readable() and pipe_writable() duplicate new lockless
+  helpers
 --
 
-commit 6f4818fd96cd44e6ad2df6ce63f7afee33a81129
+commit 5514917e790634511e6b96bb9aa4c418f4cc26b6
 Author: Christian Brauner <brauner@kernel.org>
 
-pipe: don't request a full page when less is left to copy
+pipe: add pipe_is_{empty,full}_lockless()
 
-This commit clamps the byte count passed to copy_page_from_iter() in
-anon_pipe_write() to min_t(size_t, PAGE_SIZE, iov_iter_count(from)) so it
-does not trigger a redundant second loop iteration when fewer than
-PAGE_SIZE bytes remain.
+This commit adds pipe_is_empty_lockless() and pipe_is_full_lockless() to
+atomically read pipe head and tail without holding the pipe lock, and
+uses them in ipipe_prep() and opipe_prep().
 
-> diff --git a/fs/pipe.c b/fs/pipe.c
-> index d0903aa16a840..1517cc492381c 100644
-> --- a/fs/pipe.c
-> +++ b/fs/pipe.c
-> @@ -543,6 +543,7 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *=
-from)
->  		if (!pipe_full(head, pipe->tail, pipe->max_usage)) {
->  			struct pipe_buffer *buf;
->  			struct page *page;
-> +			size_t len;
->  			int copied;
+> diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
+> index 95f6236c5c5b9..e56d8f264c15d 100644
+> --- a/include/linux/pipe_fs_i.h
+> +++ b/include/linux/pipe_fs_i.h
+> @@ -213,6 +213,32 @@ static inline bool pipe_is_empty(const struct pipe_i=
+node_info *pipe)
+>  	return pipe_empty(pipe->head, pipe->tail);
+>  }
 > =20
->  			page =3D anon_pipe_get_page(pipe);
-> @@ -552,7 +553,8 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *=
-from)
->  				break;
->  			}
-> =20
-> -			copied =3D copy_page_from_iter(page, 0, PAGE_SIZE, from);
-> +			len =3D min_t(size_t, PAGE_SIZE, iov_iter_count(from));
-> +			copied =3D copy_page_from_iter(page, 0, len, from);
+> +/**
+> + * pipe_is_empty_lockless - Check if the pipe is empty without the pipe =
+lock
+> + * @pipe: the pipe
+> + *
+> + * Head and tail are read in one go. The answer may be stale.
+> + */
+> +static inline bool pipe_is_empty_lockless(const struct pipe_inode_info *=
+pipe)
+> +{
+> +	union pipe_index idx =3D { .head_tail =3D READ_ONCE(pipe->head_tail) };
+> +
+> +	return pipe_empty(idx.head, idx.tail);
+> +}
+> +
+> +/**
+> + * pipe_is_full_lockless - Check if the pipe is full without the pipe lo=
+ck
+> + * @pipe: the pipe
+> + *
+> + * See pipe_is_empty_lockless().
+> + */
+> +static inline bool pipe_is_full_lockless(const struct pipe_inode_info *p=
+ipe)
+> +{
+> +	union pipe_index idx =3D { .head_tail =3D READ_ONCE(pipe->head_tail) };
+> +
+> +	return pipe_full(idx.head, idx.tail, READ_ONCE(pipe->max_usage));
+> +}
 
 [Severity: Low]
-Should this redundant loop iteration be fixed in copy_page_from_iter()
-instead of working around it in anon_pipe_write()?
+Can pipe_readable() and pipe_writable() in fs/pipe.c be converted to use
+pipe_is_empty_lockless() and pipe_is_full_lockless()?
 
-copy_page_from_iter() overwrites the requested chunk size with the return
-value of _copy_from_iter() and only breaks on !bytes || !n:
-
-lib/iov_iter.c:copy_page_from_iter() {
-	...
-		size_t n =3D min(bytes, (size_t)PAGE_SIZE - offset);
-		n =3D _copy_from_iter(kaddr + offset, n, i);
-		kunmap_local(kaddr);
-		res +=3D n;
-		bytes -=3D n;
-		if (!bytes || !n)
-			break;
-	...
-}
-
-Whenever _copy_from_iter() returns fewer bytes than requested, whether
-because the iterator is exhausted or because of a partial fault, both
-bytes and n remain non-zero and force a second kmap_local_page() and
-_copy_from_iter() call.
-
-Preserving the requested chunk size and breaking on !bytes || n !=3D wanted
-avoids adding min_t() overhead to every full page in anon_pipe_write(),
-drops the extra iteration on partial faults, and also fixes other callers
-passing PAGE_SIZE directly such as fuse_do_ioctl().
+Both currently open-code the same READ_ONCE(pipe->head_tail) and
+pipe_empty()/pipe_full() checks.  A later patch in this series, commit
+"pipe: let a splice reserve slots in a pipe", converts pipe_writable() to
+pipe_is_full_lockless(), while pipe_readable() remains open-coded even
+though it can call !pipe_is_empty_lockless(pipe) ||
+!READ_ONCE(pipe->writers) directly.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D13
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D8
 
