@@ -1,70 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7D973606A331
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:44:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA0BD606A32D
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:45:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDTOBz0q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c38kolPw
 Received: by kanga.kvack.org (Postfix)
-	id 52E946B0672; Fri, 18 Dec 2026 14:44:12 -0500 (EST)
+	id 61BEF6B0674; Fri, 18 Dec 2026 14:45:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4DFB26B0674; Fri, 18 Dec 2026 14:44:12 -0500 (EST)
+	id 5A5BE6B0678; Fri, 18 Dec 2026 14:45:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 41A756B0676; Fri, 18 Dec 2026 14:44:12 -0500 (EST)
+	id 4938F6B067A; Fri, 18 Dec 2026 14:45:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 185AF6B0672
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:44:12 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 6AFF514097A
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:44:11 +0000 (UTC)
-X-FDA: 85558129902.13.77BA04C
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id B6713C0008
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:44:09 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FDTOBz0q;
-	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id A7D0B6B0674
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:45:38 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 17F1CA0138
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:45:38 +0000 (UTC)
+X-FDA: 85558133556.28.1DD7BE2
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 6AE68A000B
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:45:36 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=c38kolPw;
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797623049;
-	b=gWryHgxlZRryEi99XM2GO4h3BjnU0Ae0/uPzUvR18DVoNtt/gDWl51zqkbUYgaQGhrZdd/
-	+2zujLVzDle/8yJFmZtp3cfVc34zz2sffujHoEjZ0AZuOTDgJxWzNXfqA40MjX4bWkI7Ax
-	ylaH+y9kGmEizGFjaeT52XLXF3hLVmY=
+	t=1797623136;
+	b=rrlvgAGFJocr0EcJaiKWb2hKEQn6TB+S/E6lCgZRam9V7TLTIvcXoczZTkgh6in+yM502K
+	+7PDpv8qq7oyMQO3niG0mJZaT7I6y75FhTZI/y4+twA2GPUmQQybBZpdHkE2xHcPKKiJcO
+	VOfcQFcgU2Qwd9ZbuzNO65HwRUuH7Tk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797623049;
+	s=arc-20220608; t=1797623136;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=OWiKfdxHYawxYin/hbCy7SjAMbSfz1guPxzFq4HL258=;
-	b=oOd/paE3zpL8/x1eUoSXDT9kfvjY8rRQGrcz6AiApv/rj42vGa6H8W4kwebH+cHN+eY5pp
-	4AUg3O8m+TnVjoWmy/QE6h5alrKgFSoevtsRXaquuyJfbJT2M+G1J5Xw2VgjABl6gEXrKX
-	F5+3nX59ZAUALUL16dF1buEEntK7+zo=
+	bh=zNuzhMSbRuzA1v2Qpurm6RLTyv7C5aAZm/Ky97Pr2og=;
+	b=GhegGMsfWjIKO/C0Ya/6sQsLQ7IhNcjJ+7N/VCwU3n/gFtutoFeZrNKlhjZdiPsiqf7U73
+	A19of2RyXIYujIsOAnjJ7XXMjXam4wQPLjwkqP5DzoI4qJ3wN7xO3B1JrI4fqHnEIjoxE5
+	QmcYrk343WZh49obnyFwOzGBmBygIkc=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FDTOBz0q;
-	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=c38kolPw;
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id F1E7A408E8;
-	Fri, 18 Dec 2026 19:44:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05B911F000D9;
-	Fri, 18 Dec 2026 19:44:07 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id DB340609EB;
+	Fri, 18 Dec 2026 19:45:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBC581F000D9;
+	Fri, 18 Dec 2026 19:45:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797623048;
-	bh=OWiKfdxHYawxYin/hbCy7SjAMbSfz1guPxzFq4HL258=;
+	s=k20260515; t=1797623135;
+	bh=zNuzhMSbRuzA1v2Qpurm6RLTyv7C5aAZm/Ky97Pr2og=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FDTOBz0q3H+KOTnids7XAtzx0iOy9szS09SL4ydNilz0dgeK2pFkBH95pOdbGpU0y
-	 /DipfzywYjRCpJ2mB0p2AbBBsFMu912tvVXAOU3wuW6zV/Xb0cBAAaX8Wzuf/Gv4Ni
-	 lel1E+cugbeh5ULi3Y64VXRpdmA2JVmO1HT3T+SkSUpGwHBGa6I1DIc4XsxowOFXyR
-	 tseVOOZ6rZUoQS7gQ3KufYydclIli0nRuIPXwmkUDWQ5QNbEAATCROSPhhfSDppON9
-	 xDTZWAH3Zftr4NVd8eCLx2NgwREDC9tB7fnR54jn49xzCEuVTChXBvRvIeh6NIP/zt
-	 w8HHV1ZsamCyQ==
-Message-ID: <sashiko-outbox-278566@kernel.org>
+	b=c38kolPwUVUxyLU1nEhQJNOpSX6o+MAG+kXas56/UxghcND9QjQwFMfURBjTcOdJ+
+	 2wjyGF3VmSHed0UfzNrqogoknWN/c89x27WgotGHaDKEBblKWd27kUY3QT1MuaH+pF
+	 Ctid5Qjf1I0WVkB13xCHw1M4snLAqU6XsoPPbRo7+dPSKIB/mp9aPlv8Ln24Mp+5fC
+	 5xBd2awzX4UnYthMWPMrKU6RVSQ3uPgQs5H1OpVNksU3ywUK4YgAKuHic9y61W3T78
+	 kndeR0YX+BDqEmsX7rX3k6trbnoaBgpOgrpqbkePH7rfoKnj/aAxw5HVkpes/Gnctz
+	 a+rDzAuSteAzw==
+Message-ID: <sashiko-outbox-278569@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 30/83] pipe: leave a slot for each task that waits
- for space
+Subject: Re: [PATCH RFC 28/83] pipe: let a splice reserve slots in a pipe
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -75,26 +74,26 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-30-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-28-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-30-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-28-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 19:44:07 +0000
+Date: Fri, 18 Dec 2026 19:45:34 +0000
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 6AE68A000B
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: B6713C0008
-X-Stat-Signature: bdyai74ssrks4b59wmwxgfunwntnbj5u
+X-Stat-Signature: fkp1brz6ujkq1ygocd69yoxkrs3h94n4
 X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797623049-183099
-X-HE-Meta: U2FsdGVkX1+eg/34+E/amrviKjfcY+S0m9FBJJcGi3ds8aFrjsXNqJZIb/hkD02aqBy2lUM3aTbYWUu5otr1bL9/Pi+EUVjfuYl0x9HDYJVVcsVhOrv0tAtjhg+aepVlFxdYNrGAuV1JSYZ89r2zR8nuHWvG4W0PQy9Nki8xarqE/vBSjkFtgim8MFquX+ClODoX+6OBmnyd1JBXL/+ztY7yTfZ/eT/J9xmMAQsjcaBVixJslE54HimhNpwM/goHirBDDnpIAfmPy5wLuCJ0vQ5ohXUiH6B4IlG4js5+tRBLNIDWOdVffsRiaZS4/X/b06mH2oNsQWfRZJaISqB2WqUrdbOsi6cK3wT2cwAml1O0eYURNDCrZTECFq4C7eksfy73Miu5NtWnsHgINzD1uc7qWfKh/a4k8FgQXI+1WQIsC1+etLYs5RuKsH2xc/77c+sQdSykwprRxM1leHOdpoo151BhZmiZfHXaH8mnp52xC90ipTLy3LnQnWVLBoHUqE1GaN97ktCbuBukGjZlQ+Pd3ND3QzW2YwlOFJssc3CbgKw1Zgh0gASY8Fr6xvStsplJLDR19wvV2GbKozIYPUHgd4nKPjKrRwfL5cNGWXeg1eCnL8d54vAEPynLOqL1spsiB/clghiyaogq+gKx0wB9nycV67Y77Tc4S708InqXsGxSAXJSpIV6ABbX+XhR0j/8TrwyCT3ZW9fmF2OGxuN7G49q2Na5sxpqcXmYFsoSjgQkWJVOEZCHXL+dNYKzO9h7bdLGeeRCgwveR21SLl3ObFjj9ApN6E/Gba/nUPfu4LelKoFyGQuo6pI/rgc9ta3ALUiGX6DG++jfwHehAgGNF0rWMYBK+R4wm87Dvp/avJoe0xiCjBqZts3bArcd6gUY5zXIWc5GlNUKsxFp3rca/7Idw1WVn8cNuzzZ0yQKnHn9BTuWKnDwoP7wPnAxxm9LXjuO/LBcAe+jodV
- dd9ynx6H
- l/mt9iSE0m0+WiaemXq7nPdpMkeKneqI24TL7GBZattxack8OPWsu7/cN29A4E3H+zNy63ZKhRagvuG0y6KZynOXNUuZl6aC6/7dlQjV6wkfLETeCHjo5JQIrCTHzWQrR/rHCXBSTJz0fJV30RGvFmYCq7OcPWIJvt7upGHcxxJ/eeYs40GatC/7UFo96jtwLynsMeqjWRY36xKQ9oB6vHn50WcbKi/X2mtLJQHiV8QWNDKLTUVr8TWgqamA2MHEFAYG34pl8vise7liYjtJy6xbzvox3vFFhMVYWxgh7rH9fVA62etqsDBdO0+fPw6qEcCBeJ9lLrQghEemIiuYlnR+vuQFOM50sBEkgTmtV0X4e+OA+2Dp3o0Y8+voDQmZc1WCbFLor+g/7A3UjH38LCh26aPAw8cMFMnkjiQuLQm9U/1ZgV9oaBEPIP8MLVHOBh78gt8oXg9ByOTEgIiQErvrmoHR1ZDa7JjrYaYVtkknwQWdiv+4r6UyhOfa90twOGcncgXC6TU1h3OYss9Rp79TT1nczx95feZctW5tGgc5O65oefkSnnHdPv1BKV+dVaNxLKPOUy3Sr5n93ElVLYcCGqfleLu1YBGBOgua4Xgst24J8819xmTGb/pEbj/djrpSmAWs7GPYA4fW3MMphrJnrETgGdDS4V+QHjKtfZvpo1CHh26rwxEvFpeW8kbo+m8APo3dOeSMFgAi30gtPIlx+cVzKwI/9nkT91guX6wNtbq23Z62MVVuAvInBRnClWH34TxbKT5en6axHX8w83qZOdg==
+X-HE-Tag: 1797623136-874286
+X-HE-Meta: U2FsdGVkX1/IdRREIq7CZiMr+uf0LnC0G3SDo6beHPdhE93D/xxeO90O5yvQgnb0wsVNfEt/MwtZBWKY9Ed/T8+Vqpo2pm+Kt/WevxTbo+abG5F/u28Eh+T4VGi3fdFnd7grs49eMOoAPgA2P33+V+6O2oxdasQMP3I5fMRtF2T2EMOYOYI6uQGqoUp5FfWOZt0lWr5/ztSozKDW5A9kYwutjimIDqMeSrViFvBb2ZwwNE+WXxTYOxAEuEVACS9BkOCRlHVcOKmHdB82INLeflJn+4gdAv0UmM9qsAlJtRkb5BpuEG0/UXwEVjnoy5wIWEzQte2W7i6iIN8sgTk1qUeT3hg1mvclRxodQENimMjudRLIOL1uM/LO6XQt1602yql+L1a2MMCb4k2guL8I1npiL9c3qv0tVDDKzlrLgMibB0vthvK2hLqIbMzxNUn75WGWHUexdBnn3d/xjggiQIHnr5DMjQ81hLmGHTd7c4swEABExt5nTlohAUvstYdZMKJLKqwsnNIMZHyH2TZEN6zMdxlE/sUR40m7rfTzK/i6nNDZxMzlKjrNvruFrPvdE9eNtP/kM+AyqZPGq23SfNvqjVf/MIgFcdnvA/AvY5M+v1StXHNp9v7XLAYaq5zWBT5UjuIcJjLSi9qBhtR8kUydKXuwEK81Yn4NWfaxIbW9QBpRAibnj/LMH1iOSeLsfo6eTLO94Bkf+hhafeC7mH2WYSlNtMMxNPjkuA0ml9MlGy6X+098cDnnf1x+0AolU5zpcROIDY3nJI2huW9hNHSpbAgJVuoXOnmVjM0IFBYSx+4sCrCBouHH1RICXsRJe7H3aSSolN8p2KFnwa+xg/cx/fxDnqK79EX3PCa3HxqevNT5ZZskzsiLRf0NltzWvfwWu3SVufTcRaGKrOvMVOnJQgV8TTwdsKf6RCJjmvJjjApP9BWC5uo+VCwFYbw2NzKvFAfqzZnrJW3b/kW
+ Pk5Vh4cM
+ l+x6nuy5HA4Zm/xbBS03N1s2EWPqJFtl77AM0xR3IfA0/2d1DFd3Mm4UCKwZqv3NQ/9JfJTdJReX4c76m+9kWafVA2/6Z/SliAJaKAsb1LMtm5a6LyOE1pPH49qeJnYAPx7nKJRsICMCfgapmwyQZhQ6PRCDMgnP5C1ehr3aVHSnkVuj5GHQKpGrEnWq3CZcDzGeJfy7qSlTE8DF6UihBjKjzmAdj9l5HyR04S6wOm96uv2R6Uxo+/IjzZ3yjwGEW6A1xrgqfOyH2S2E3iRZajaYKjYHEkoO7EHPys02B4zrW/kGQkWLumT84tF895CfY6YDPZxuEvn29/Pi7TE0LTe8270dIcv6EiXVdUYtUsXEumw+0xuuXks5+4f2ZDVjAQgDewoUY8QgR7fzwyrylqeUS4uttb098trTp59cxwEh4j7DF1EHHM5soLDOg0ebTtzyAUAnOTDnO/KtKUygOwkKLVMmKeDziZjsgYqQ9BBi6W89xtklKhJmgcMa+HfHiv+YlcoK800tCbmzO5yzLhVDPDqAkjsc+rcgZ8T1Fcq8Hk9UwL9pDbjA6dv1Pq7cK8gkey8rpzcPsKGTVmjsvZskryTmiotVJGdwUdY8DRrApp+gxZ77y3H0287U60wDPustdVksNdyvuax6uGanU4+IOOL+6wooNf6sMd/0QNaJsUa+3T8X+vWB49VnX6njX5itADG3zssgX0mZ5OuhAjHJkxaloCzac/SKwm29xWr98F8MHp+6zJRSmHzywnju0BalxYh8JyL/PEjS1Z7HedKQXEw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,68 +102,159 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] pipe: pipe_fill_slots() still exhausts free slots and starves
-  space_waiters
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] pipe: shared PIPE_RESERVE_WAITERS bit loses wakeups in
+  pipe_wait_unreserved()
+- [Low] pipe: pipe_resize_ring() transiently writes unadjusted
+  pipe->max_usage
+- [Low] pipe: __pipe_unlock_wake() calls wake_up_all() causing writer
+  thundering herd
 --
 
-commit 61bb643389cadd83baa8624be997b7de8e217f33
+commit bf354334856bde201cffa9ebc316bf4f528a9df2
 Author: Christian Brauner <brauner@kernel.org>
 
-pipe: leave a slot for each task that waits for space
+pipe: let a splice reserve slots in a pipe
 
-This commit tracks tasks sleeping for pipe space in pipe->space_waiters
-and changes pipe_reserve() via pipe_fill_slots() to leave up to half of
-the free slots for those waiters.
+This commit adds pipe_reserve() and pipe_unreserve() helpers to reserve
+free pipe slots by subtracting them from pipe->max_usage, along with
+PIPE_RESERVE_WAITERS and deferred unlock wakeups so F_SETPIPE_SZ can wait
+for reservations when shrinking a pipe.
 
 > diff --git a/fs/pipe.c b/fs/pipe.c
-> index cc459c682aa6f..8f2702de11c01 100644
+> index 9ca7fc233484f..6f14a4fd9e8b4 100644
 > --- a/fs/pipe.c
 > +++ b/fs/pipe.c
-> @@ -336,10 +336,25 @@ static unsigned int __pipe_reserve(struct pipe_inod=
-e_info *pipe, unsigned int nr
->  	return nr;
+> @@ -99,10 +99,33 @@ void pipe_lock(struct pipe_inode_info *pipe)
 >  }
+>  EXPORT_SYMBOL(pipe_lock);
 > =20
 > +/*
-> + * Returns how many of the free slots of @pipe, which is locked, a fill =
-may
-> + * take. We leave a slot for each task that sleeps for space, up to half=
- of
-> + * them.
+> + * A task that is woken up with the pipe locked blocks on the pipe lock
+> + * immediately. So we record such a wakeup in pipe->wake_pending and per=
+form it
+> + * once the pipe is unlocked.
 > + */
-> +static unsigned int pipe_fill_slots(const struct pipe_inode_info *pipe)
+> +enum pipe_wake {
+> +	PIPE_WAKE_WRITERS	=3D BIT(0),	/* all tasks on wr_wait */
+> +};
+> +
+> +static noinline void __pipe_unlock_wake(struct pipe_inode_info *pipe)
 > +{
-> +	unsigned int free =3D pipe_free_slots(pipe);
-> +	unsigned int sleepers =3D pipe->space_waiters;
+> +	unsigned int wake =3D pipe->wake_pending;
 > +
-> +	if (unlikely(sleepers))
-> +		free -=3D min(sleepers, free / 2);
-> +	return free;
+> +	pipe->wake_pending =3D 0;
+> +	mutex_unlock(&pipe->mutex);
+> +
+> +	if (wake & PIPE_WAKE_WRITERS)
+> +		wake_up_all(&pipe->wr_wait);
 > +}
-> +
->  /* Reserve up to @nr free slots of @pipe, which is locked. */
->  unsigned int pipe_reserve(struct pipe_inode_info *pipe, unsigned int nr)
->  {
-> -	return __pipe_reserve(pipe, min(nr, pipe_free_slots(pipe)));
-> +	return __pipe_reserve(pipe, min(nr, pipe_fill_slots(pipe)));
->  }
+
+[Severity: Low]
+Can wake_up_all(&pipe->wr_wait) cause a thundering herd of blocked writers?
+
+anon_pipe_write() sleeps on pipe->wr_wait with
+wait_event_interruptible_exclusive() and preallocates pages in
+anon_pipe_prefill_and_lock() upon waking, whereas pipe_wait_unreserved()
+waits non-exclusively.  Because wake_up_all() ignores exclusive flags and
+event masks, ending a reservation while PIPE_RESERVE_WAITERS is set wakes
+every blocked writer and poll waiter at once.
+
+Using wake_up_interruptible_poll(&pipe->wr_wait, EPOLLOUT | EPOLLWRNORM)
+would still wake all non-exclusive pipe_wait_unreserved() waiters while
+limiting exclusive writer wakeups to one.
+
+[ ... ]
+
+> @@ -1364,6 +1419,27 @@ static const struct file_operations pipeanon_fops =
+=3D {
+>  	.splice_write	=3D iter_file_splice_write,
+>  };
+> =20
+> +/*
+> + * Wait for a reservation to be given back. Nothing was done yet so a si=
+gnal
+> + * restarts the call. Returns without the pipe lock in that case.
+> + */
+> +static int pipe_wait_unreserved(struct pipe_inode_info *pipe)
+> +{
+> +	set_bit(PIPE_RESERVE_WAITERS, &pipe->flags);
+> +	__pipe_unlock(pipe);
+> +	if (wait_event_interruptible(pipe->wr_wait,
+> +				     !test_bit(PIPE_RESERVE_WAITERS, &pipe->flags)))
+> +		return -ERESTARTNOINTR;
+> +	__pipe_lock(pipe);
+> +	return 0;
+> +}
 
 [Severity: Medium]
-Can pipe_fill_slots() still exhaust all free slots and starve tasks in
-pipe->space_waiters?
+Can sharing the single PIPE_RESERVE_WAITERS bit as the wait condition lose
+a wakeup and hang a shrinking F_SETPIPE_SZ caller?
 
-When free is 1, free / 2 truncates to 0, so pipe_fill_slots() returns 1
-and pipe_reserve() lowers pipe->max_usage to leave 0 free slots.  When a
-reader drains a full pipe one page at a time, a looping splice() can take
-that sole slot before a woken writer relocks, sending it back to sleep.
+Suppose a pipe has usage 0 and two active 8-slot reservations (reserved 16),
+with CPU0 shrinking to 4 slots and CPU1 shrinking to 8 slots while CPU2
+releases one 8-slot reservation:
 
-Concurrent pipe_reserve() calls also drive free to 1 and then 0 on any
-pipe size, because each call lowers pipe->max_usage and the next
-recomputes free / 2 against only the remaining free slots.
+CPU0                      CPU1                      CPU2
+pipe_wait_unreserved()    pipe_wait_unreserved()
+  set_bit(...)              set_bit(...)
+  __pipe_unlock()           __pipe_unlock()
+  wait_event...             wait_event...
+                                                    pipe_unreserve(8)
+                                                      reserved =3D 8
+                                                      clear_bit(...)
+                                                    __pipe_unlock()
+                                                      wake_up_all()
+  (wakes first)
+  __pipe_lock()
+  4 < 0 + 8 -> loops
+  set_bit(...)
+  __pipe_unlock()
+                            (re-checks condition)
+                            bit is set again        <-- sleeps again
+
+CPU1 goes back to sleep waiting for the remaining reservation even though
+its 8-slot target already fits.
+
+Also, if a reader drains buffers or a writer adds them while a single
+shrink waiter sleeps here, neither anon_pipe_read() nor anon_pipe_write()
+clears PIPE_RESERVE_WAITERS, so the waiter stays blocked until the
+reservation ends even when its target now fits or should immediately return
+-EBUSY.
+
+Enqueuing on pipe->wr_wait before dropping the pipe lock, or waiting on a
+monotonic unreserve counter, would avoid losing wakeups between concurrent
+waiters.
+
+[ ... ]
+
+> @@ -1423,7 +1499,7 @@ int pipe_resize_ring(struct pipe_inode_info *pipe, =
+unsigned int nr_slots)
+>  		pipe->max_usage =3D nr_slots;
+> =20
+>  	if (!pipe_has_watch_queue(pipe)) {
+> -		pipe->max_usage =3D nr_slots;
+> +		pipe->max_usage =3D nr_slots - pipe->reserved;
+>  		pipe->nr_accounted =3D nr_slots;
+>  	}
+
+[Severity: Low]
+Can pipe_resize_ring() transiently publish an unadjusted pipe->max_usage
+and race with lockless readers?
+
+When shrinking a normal pipe with active reservations, the
+if (pipe->max_usage > nr_slots) clamp right above writes nr_slots into
+pipe->max_usage before the !pipe_has_watch_queue(pipe) block overwrites it
+with nr_slots - pipe->reserved, and neither store uses WRITE_ONCE().
+Concurrent lockless READ_ONCE(pipe->max_usage) readers such as
+pipe_is_full_lockless() and iter_file_splice_write() can observe the
+transient inflated value and trigger KCSAN data-race reports.
+
+Moving the clamp into an else branch of if (!pipe_has_watch_queue(pipe))
+and using WRITE_ONCE() on both stores avoids both issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D30
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D28
 
