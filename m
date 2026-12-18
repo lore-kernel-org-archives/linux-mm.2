@@ -1,101 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1C1BA606A31D
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 02:21:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED329606A32C
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 02:22:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JrTDS/Gn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lpKruJ6l
 Received: by kanga.kvack.org (Postfix)
-	id B4C296B0768; Thu, 17 Dec 2026 21:21:37 -0500 (EST)
+	id ECF816B075A; Thu, 17 Dec 2026 21:22:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B23A26B076A; Thu, 17 Dec 2026 21:21:37 -0500 (EST)
+	id EA7656B076A; Thu, 17 Dec 2026 21:22:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A5FF86B076B; Thu, 17 Dec 2026 21:21:37 -0500 (EST)
+	id DBDCA6B076B; Thu, 17 Dec 2026 21:22:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 260836B0768
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:21:37 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 8DAF91A057C
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:21:36 +0000 (UTC)
-X-FDA: 85555502592.28.4607264
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 31B65C0002
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:21:30 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b="JrTDS/Gn";
-	dmarc=pass (policy=none) header.from=intel.com;
-	spf=pass (imf10.hostedemail.com: domain of yi1.lai@intel.com designates 192.198.163.18 as permitted sender) smtp.mailfrom=yi1.lai@intel.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id C020B6B075A
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:22:23 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 535F516052B
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:22:23 +0000 (UTC)
+X-FDA: 85555504566.07.DACBC94
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf03.hostedemail.com (Postfix) with ESMTP id B397E20017
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:22:21 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lpKruJ6l;
+	spf=pass (imf03.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797560494;
-	b=nawmN5eXY+CQMPnTO3secMWGNq0r/yJxYH173q6P3oyuMdZv+kK84DA2A1xO1zG6Ph7yaK
-	Kmatv815jxcWB6iOIYpRN157po1ooDP0TyjLMssb3sholD9JCdQEwqXFzy8aaynd34TnS/
-	ZqRqEKQTCJSspCZJwN3JqAWZP7dCv48=
+	t=1797560541;
+	b=A+RniJn/drXq0lPNlgB3DYPcJJnhY75LRtDxyGlLHjHx/3/FnPpCRmW2Q/tvkAaBLclHbk
+	OWhBuAB5BKYkkoGaqNcKKjL80f1gWh1nW/GXAcl8HT7x5ewNcXWv0TPQF1dCXL1CdvlK7a
+	D+REd/Vr11CHl6QDx/32YPdP6q/qRCg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797560494;
+	s=arc-20220608; t=1797560541;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=eRgRZLyhZIu6V5kc4VHXd6nfAvQkcsP7PkznGqZjgeI=;
-	b=ZJdLcDohn9ZnQ6ju4ExN2fsmsQrZ0o9KxZ7xmYR9acrVxNmvsh6Sb4d0FuIuikuco4XeCL
-	L6g2UXyYdv5mcCLape2O+jITMvEfACEm/A7vOye6J+oo4SC107tT3IqbMXlKjkSNPQtxHF
-	IzVmSjvYDAUGxzRFAekJFi838Z6aP1w=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=6UfE6azOnRj+Pg91RpkWr8Y7omb4XghaK90FT46TVTw=;
+	b=lcN0Cf+ea/3aFZg+aIsRsMG/bUmq+Cplw34mGdhTw1u8NEtpKrhCmZlbBUOuKy1f5T/9v6
+	a5FyvDK2InHLi3G4DfHQ04idinn4u2wfuscwx7WODSY/ZVhZVa1STMW0FQu7RezNgae3H9
+	tF+eDO5qmlNeohIHkwxZykFiEz1Q8qQ=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b="JrTDS/Gn";
-	dmarc=pass (policy=none) header.from=intel.com;
-	spf=pass (imf10.hostedemail.com: domain of yi1.lai@intel.com designates 192.198.163.18 as permitted sender) smtp.mailfrom=yi1.lai@intel.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797560494; x=1829096494;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=eRgRZLyhZIu6V5kc4VHXd6nfAvQkcsP7PkznGqZjgeI=;
-  b=JrTDS/GnZHUhVVqMm38KnZ5IGQSWFUh8AfIW15qWcPf0BVoUrfMlz96T
-   tONp2vuFP9uatvRMpB3q0HS8vhQJlQ4EQyzay2G8gLD6neZMbma6FpPlh
-   Cg/B6X30jj7z1/tXVbtnLfG/WBJ9t4JRi5XMM4l/+kAA8Zygodm8gk3P/
-   90ishvjp94upWxGLwCtRebe0S8baIDUsEyf9FfDbo03OVoTLHUL+wXaIV
-   ZSNz3e28memOjYuVBFIXB8JczqMFC5ZaymPUUhzOjmCh7Epf2AJ1NkGDe
-   u0cX64ZlDEMK2P2e4XyrbnxjGGdsE4gZHqFChJSrkZH3euoT9popQmNRn
-   Q==;
-X-CSE-ConnectionGUID: IEMtYPE5R0OQ0j9jLRan/Q==
-X-CSE-MsgGUID: rXZRDQ2LTEic1b+IxLnlQg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6712721"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6712721"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 18:21:30 -0800
-X-CSE-ConnectionGUID: YslTT6xpSkGXxGO4zPqqCg==
-X-CSE-MsgGUID: C5F0KG8FSGONVeMKxPhOSQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17957775"
-Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 18:21:27 -0800
-Date: Fri, 18 Dec 2026 10:21:23 +0800
-From: kernel test robot <yi1.lai@intel.com>
-To: Vlastimil Babka <vbabka@kernel.org>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, Harry Yoo <harry@kernel.org>,
-	kasan-dev@googlegroups.com, linux-mm@kvack.org, jmaloy@redhat.com,
-	tung.quang.nguyen@est.tech, netdev@vger.kernel.org,
-	david.laight.linux@gmail.com, yi1.lai@intel.com
-Subject: [linux-next:master] [mm, slab]  191d6b1051:
- BUG:KASAN:global-out-of-bounds_in_tipc_link_bc_create
-Message-ID: <20261218025554.18de83d6-lkp@intel.com>
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lpKruJ6l;
+	spf=pass (imf03.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id D5C9041536;
+	Fri, 18 Dec 2026 02:22:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88E5B1F000D9;
+	Fri, 18 Dec 2026 02:22:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797560540;
+	bh=6UfE6azOnRj+Pg91RpkWr8Y7omb4XghaK90FT46TVTw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=lpKruJ6ldfKY2AFhXR9AWM7IBqsC56YzGkfgv5jvitegASUBYQfyoaoZMBHmTNKEf
+	 SYRxVR6wA1KAcUdL/4vm18iHn/EiZeH4xMv8pVVT+1H2OUplM4zlZaq9/ZW7AlSYMs
+	 DETo7r89xwXpsZDf4ZDdKy1+JqvUi4uNEjCODKb+AceAtzGBMGhOVofd6zZin137PN
+	 rx7X8cVUvdqZg282SYZAbBT9pZdVwnmKOyWrRTvjecWhYwQkJBTrhBcZ70yZl0jpsq
+	 UCFkZFmdDukKNxDcTj2o9i73DIKzJtp0gqAQpsv3lQ7QMr8tYVrQO8ubp4Kza1PvgV
+	 BWfew1/RriTug==
+From: SJ Park <sj@kernel.org>
+To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+Cc: SJ Park <sj@kernel.org>,
+	akpm@linux-foundation.org,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH 3/4] mm/damon: factor report queue helpers behind an explicit queue argument
+Date: Thu, 17 Dec 2026 18:22:13 -0800
+Message-ID: <20261218022213.182914-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261217205845.42772-4-ravis.opensrc@gmail.com>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-X-Stat-Signature: 8bdken3er4sgy3hpzxnmosubxey6bsii
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Rspamd-Queue-Id: 31B65C0002
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797560490-707356
-X-HE-Meta: U2FsdGVkX1/ONHXuyJ8Mqbt8m5qqgqPm+hMStbgUIUuh/LHrxYWhJyGhInu9XCxjxZ3oY5HSWh+UWCSPt+fPaaWZhqoloxctQ3PClsgYd6sHvtlKC+hgXMs8+cc7gY2J+mE7mRheUFtvln9/oFzvShFVbJSf/cV9SN+g6bZgHjtkkvBIGRIq9SErBkSE7cLIrm0fpc8cQWvXiebL1rHtcK8Dq+OVpKebPaAF8UoScr1xshh5/MQAaA69JPnnfMriV40Vl8e0l+8kRYGPFMLYLDJ1yvvxrYz7yAr6Nmqwhpgg8+EgzAjO1+GPfMU6KzQnw16MBhqQk8hKNX5JqaWr6ZPFg+VTzWcbD7syyA+R4sPBmR17A/m8hRDPw71bZqJ3wvxgGJk/wh8UQUg1VnFdjA7qKBpeUZ9EF965t70IoneYWtNiuhT5don2uc3VU7i5dDt94qvj+UZQYn9vmmmCnuJ7t4YpKV/zmpfD2npoHABlGPZZOLJIFeLeNNNFplVonU6obise/51YhR8CaN7uvGvy9kID9DABEoicmMA8im+sy2HHAgKgkEEmWq2b66o4d8QNQVWi31jzU3PjRx0DOeDy+3qpKBrdefjY5Vac8z9fO6NxSzNftDlET2455oKnTqBShXxvFXqC/VKPGm2+opijhetB8rMMKWJ5ID2cDvXtE1niTC8WXElo3Nr9RjhpwkXj8qGUlF51jUrUEMdQoZK58/D6hrfT0Ri9xgH9BI07oMecsa5wyO0q1Ento1MV6b1lOurWEdbrg1De8f9vSyrqb04R4rLp6oGouCPVCDof2Z8NK+InyLczscT5BuWKy1jo3dcT5yT9GCx01+RElj/Pp8EF+/PaL0QLqHEo1yBdQBTYAc7tAkd2rWzkN001gc5lGBbfR4oH3OBtwdbS6/Bsbd0nAb3REqODpQZ4CqtZjOOtBiuNEN99oV08lzf9GfsmhienZRwhAxxFRVN
- /XgJKfPd
- IJ++9VlPhwhSH8Lc07qDYLX9IwcfKtwXr14bZ3dwMov/l4CqQXkXlX4NLCqgRBVyCVsjPszWoNYoyUEeOECSvFLCTvhSigYy9lxoWpejNY/AiOv/YT+SmFBSFWsi6GrOej/wNuwUq2t5XfSmL9ImAXFPbxIheC/eW/Mc6YQcV9mKT0vR7e5xT4bb/L3QmIIvlhbMo3oyygA0L+DNwKAt/bFddMl0/N9plq81RC/SvSyTmGSNvlw8D4gHDb2CsIjtdiRvPU+h29YyNIPjClDCJesllb+M7Qg7WYlokCDsSVu1s2V/jXzGL6NGqFswSemBuwj7EZPpMe7clveWgH/kxp2TomvJ5vSAGujO5k6JvijVONeAgtbQUalrXt/Fn0GOIhaLUsekf2WYEgUaDTUfUDuVw9cr+i7aetlscru700cUN1/NaS7Hq5u5DLwvrSp6NjpmcAD4l1fxtyep202bpi5+P7sskcq+9/h9Eif886KGI1x2Csr5d96AHn39La+OnhHUaB8bmWGTyVbm0X2/w+1Y+aakZO6PQFJ2QXiPXjC4UiNUHXFp8w1TMDrwnvjYIQYg2n8PyMWEYiRMX57VGWaOO8SiXD9ZgvRgcNysjj12IwTX5qrMpeh3mg6xM7Unv17iqfX76J8JEw5WIcyae6UIc+6v1mzNUl0xG
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: B397E20017
+X-Stat-Signature: 598gi453gwcb7os6am8cinhyzg318q69
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797560541-176982
+X-HE-Meta: U2FsdGVkX19HdQLdYmYw2EjFAUxryhJYrAwsarTEAZadPtzdOHxWVEwqJMA8OusymNRh5zHuG3/nlVFKdcL9+pYpzK7r8hP09GzcnIsHh9EKH6/lsBQSfoFjtJCeeyl24+u0SxS5C78DLCGmM95fYmi7GHLPkJInS95YH9u46tfP6nW0BBXNtlqfUA84x1w9MsNuvCOWnNLPli1U2NQap+Y5/JlUTEJkWT6SdvAxjpYSxRmkF3kX7jUAdsQYCz+hE6/9b7m7vn5Qm8B58ytplDUvdyCiuPBQNmPS4fBGwe56rhoLRRg52MbhZchoPciU839yvP8XalJGASnGiW8ba7dwt+ek39EccNqRFJ0tiEHPfSIk3c0YL9FDC1jjdv2ReQjkLPxWujYhBuW9qnbNwJ+ZU0nkxG7aGoxhHf4eUGjJeRU7ICmVib2PBmsrUMntEF9l/ABv6s5BvizRRlsk25G49GygOoGIVtuGEHu/ck0Q6zYxXAx0B3LTde2ys4IxphSsY4HvPvQERTsTzC5M6m1H1XZyNMWHqxSaDS+JVrfn+OnlBlqGXFg50xw8cl4YkzUmeUItJSHZT1+1zkM+rR2zcBcp8wz0efBDKCS+pgVloomRDR6cedyXs5Aw2F3qtzf+9ci38cMubGpEB50PIYkriGLpsruAOtU4T9x3LH1vzXJpXaPedEDJdPedUx6l6rs9Mo0rkapJ7ZxzJM/PtKRynhFwUVt66W7o44FfbfggEqT7hJykK0fv3VXCU/blZFkSku9GU+jdga9UvI5Tk2JeJ2rfAkiEd6FgvWBQ1w9CDcVCksGonRg9EXmLp8rAkHxaMR2gPUFqUz0qHrBYJNyVgTVgdWHDymE927FSxyZ/0AsFlJ2oB6LyTWS5sFwbO86dFGtBhI111gfXr1L+m6jdXoDBTLF+6qd6b2m3FBA+unuxl60IHhAtnBVU7lLW7CYJf0t1L40cDBRGTGQ
+ jLTnTsWl
+ DJuEHrF6tUlbbaTxIQ4ZENrzlEGORwpU9RL6pKTJPCJNaNCgnH3cH23Y2b0m/yVC0itUmzKsT+r1CY2Hnx9bQgI735I1mHpGO57P5DpfR+340QN5jp3GpxHPjdJR6/qGmCgEufdvRGfgcsmzLzalEN7fbVDrMBHD5C6yDam/BOVchVwI61P2GDAgfxostq9jK1CYms9VzTegRJlhlfrFUK8jfuDrraS4JRO4COb07UDumllPBMFAoxL1kMVTsnRHhdaizxJZZo1qrMNeZo3yv1meLV7JU0VcrrTW82z5oznBHpkbbW7Yv+ltwke1Had0ZXFKzpLiJc8ilzkDiolg5FXE6m3sFqYPI2ygEE+qQxS2fuakDURPNg7cXZHhecUtFQEniPYPgN5nuWYkG2bFidwp9KtvqMEwt6x2xJ/yqhMwbAUNSXuQ4szE2wChnrGCrg8oDfA7kECuAy7SwHQhysOt+cM9w5m6tAxvD6HHcWT2Y+8zMY4BSElFKJrMND25Jf0tQejwNC6EpaifZJ3aSwmimMA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,139 +96,77 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hello Ravi,
+
+On Thu, 17 Dec 2026 12:58:44 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
+
+> Report submission and lookup currently operate directly on the global
+> damon_report_queue instance.  Unit tests need to exercise queue
+> ordering, wraparound, and busy accounting without disturbing active
+> producers on the global queue.
+> 
+> Extract damon_report_queue_submit() and damon_report_queue_exist()
+> helpers that accept a struct damon_report_queue pointer, and implement
+> damon_submit_report() and damon_report_exist() as wrappers around the
+> global queue with no behavior change.
+
+I like this change overall, thank you Ravi.
+
+> 
+> Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+> ---
+>  mm/damon/core.c | 60 +++++++++++++++++++++++++++++--------------------
+>  1 file changed, 36 insertions(+), 24 deletions(-)
+> 
+> diff --git a/mm/damon/core.c b/mm/damon/core.c
+> index 9e3dfbc54753..6f098a60860c 100644
+> --- a/mm/damon/core.c
+> +++ b/mm/damon/core.c
+> @@ -2365,23 +2365,14 @@ struct damon_report_queue {
+>  
+>  static struct damon_report_queue damon_report_queue;
+>  
+> -/**
+> - * damon_submit_report() - Enqueue a given report to DAMON internal buffer.
+> - * @report:	The report to enqueue.
+> - *
+> - * This function can be called from any context including the NMI context.
+> - *
+> - * Return: 0 on success, negative error code otherwise.
+> - */
+> -int damon_submit_report(struct damon_report *report)
+> +static int damon_report_queue_submit(struct damon_report_queue *queue,
+> +				     struct damon_report *report)
+
+I feel like I might not be able to quickly find the difference and the relation
+between this and its wrapper based on only the names.
+
+What about __damon_submit_report(), or damon_submit_report_to() ?
+
+[...]
+> -/**
+> - * damon_report_exist() - Find if a report of a given condition exists.
+> - *
+> - * @report_type:	Type of the report.
+> - * @addr_range:		Address range of the report.
+> - * @jiffies_old:	Oldest jiffies to find the report for.
+> - *
+> - * Returns true if the report is found, false otherwise.
+> - */
+> -bool damon_report_exist(enum damon_report_type report_type,
+> -		struct damon_addr_range *addr_range, unsigned long jiffies_old)
+> +static bool damon_report_queue_exist(struct damon_report_queue *queue,
+> +				     enum damon_report_type report_type,
+> +				     struct damon_addr_range *addr_range,
+> +				     unsigned long jiffies_old)
+
+Ditto.  How about __damon_report_exist() or damon_report_exist_in() ?
+
+Other than those, looks good to me.
 
 
-Hello,
+Thanks,
+SJ
 
-kernel test robot noticed "BUG:KASAN:global-out-of-bounds_in_tipc_link_bc_create" on:
-
-commit: 191d6b10514ac985fbb24fd62f588c091c58e121 ("mm, slab: deprecate CONFIG_SLUB_TINY and reduce its Kconfig effects") https://git.kernel.org/cgit/linux/kernel/git/next/linux-next.git master
-
-[test failed on linux-next/master 7689e5ba871e9f586cf016f475187f3a31f645bd]
-
-in testcase: boot
-
-config: x86_64-randconfig-2000-20261215
-compiler: clang-23
-test machine: qemu-system-x86_64 -enable-kvm -cpu Cascadelake-Server-noTSX,enforce -smp 4 -m 16G
-
-(please refer to attached dmesg/kmsg for entire log/backtrace)
-
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <yi1.lai@intel.com>
-| Closes: https://lore.kernel.org/oe-lkp/20261218025554.18de83d6-lkp@intel.com
-
-
-[   17.549238][    T1] BUG: KASAN: global-out-of-bounds in tipc_link_bc_create (linux/fortify-string.h:247 (discriminator 514))
-[   17.549238][    T1] Read of size 1 at addr ffffffff86c01d9f by task swapper/0/1
-[   17.549238][    T1]
-[   17.549238][    T1] CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Tainted: G                T   7.4.0-rc1-00010-g191d6b10514a #1 PREEMPT
-[   17.549238][    T1] Tainted: [T]=RANDSTRUCT
-[   17.549238][    T1] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-[   17.549238][    T1] Call Trace:
-[   17.549238][    T1]  <TASK>
-[   17.549238][    T1]  __dump_stack (dump_stack.c:94)
-[   17.549238][    T1]  dump_stack_lvl (dump_stack.c:120)
-[   17.549238][    T1]  print_address_description (kasan/report.c:378)
-[   17.549238][    T1]  print_report (kasan/report.c:482)
-[   17.549238][    T1]  kasan_report (kasan/report.c:595)
-[   17.549238][    T1]  ? tipc_link_bc_create (linux/fortify-string.h:247 (discriminator 514))
-[   17.549238][    T1]  __asan_report_load1_noabort (kasan/report_generic.c:378)
-[   17.549238][    T1]  tipc_link_bc_create (linux/fortify-string.h:247 (discriminator 514))
-[   17.549238][    T1]  tipc_bcast_init (tipc/bcast.c:707)
-[   17.549238][    T1]  tipc_init_net (tipc/core.c:85)
-[   17.549238][    T1]  ops_init (core/net_namespace.c:137)
-[   17.549238][    T1]  register_pernet_operations (core/net_namespace.c:1363)
-[   17.549238][    T1]  register_pernet_device (core/net_namespace.c:1489)
-[   17.549238][    T1]  tipc_init (tipc/core.c:160)
-[   17.549238][    T1]  __initstub__kmod_tipc__1365_229_tipc_init6 (tipc/core.c:229)
-[   17.549238][    T1]  do_one_initcall (main.c:1419)
-[   17.549238][    T1]  ? rds_tcp_init_net (tcp.c:?)
-[   17.549238][    T1]  ? irqentry_exit (linux/irq-entry-common.h:511)
-[   17.549238][    T1]  ? __this_cpu_preempt_check (smp_processor_id.c:64)
-[   17.549238][    T1]  ? lockdep_hardirqs_on (locking/lockdep.c:4516)
-[   17.549238][    T1]  ? irqentry_exit (linux/irq-entry-common.h:511)
-[   17.549238][    T1]  ? sysvec_apic_timer_interrupt (x86/kernel/apic/apic.c:1062 (discriminator 5))
-[   17.549238][    T1]  ? trace_hardirqs_on (trace/trace_preemptirq.c:79)
-[   17.549238][    T1]  ? irqentry_exit (linux/irq-entry-common.h:511)
-[   17.549238][    T1]  ? trace_hardirqs_off_finish (trace/events/preemptirq.h:36 (discriminator 3))
-[   17.549238][    T1]  ? sysvec_apic_timer_interrupt (x86/kernel/apic/apic.c:1062 (discriminator 5))
-[   17.549238][    T1]  ? do_initcall_level (linux/srcutree.h:332 (discriminator 4))
-[   17.549238][    T1]  ? next_arg (cmdline.c:294)
-[   17.549238][    T1]  ? parameq (linux/fortify-string.h:218 params.c:99)
-[   17.549238][    T1]  ? parse_args (params.c:153)
-[   17.549238][    T1]  ? kasan_save_alloc_info (kasan/generic.c:570)
-[   17.549238][    T1]  do_initcall_level (main.c:1481 (discriminator 1))
-[   17.549238][    T1]  do_initcalls (main.c:1497)
-[   17.549238][    T1]  do_basic_setup (main.c:1517)
-[   17.549238][    T1]  kernel_init_freeable (main.c:1732)
-[   17.549238][    T1]  ? rest_init (main.c:?)
-[   17.549238][    T1]  kernel_init (main.c:1622)
-[   17.549238][    T1]  ret_from_fork (x86/kernel/process.c:158)
-[   17.549238][    T1]  ? rest_init (main.c:?)
-[   17.549238][    T1]  ret_from_fork_asm (x86/entry/entry_64.S:245)
-[   17.549238][    T1]  </TASK>
-[   17.549238][    T1]
-[   17.549238][    T1] The buggy address belongs to the variable:
-[   17.549238][    T1]  tipc_bclink_name+0x1f/0x40
-[   17.549238][    T1]
-[   17.549238][    T1] The buggy address belongs to the physical page:
-[   17.549238][    T1] page: refcount:1 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x6c01
-[   17.549238][    T1] flags: 0x4000000000002000(reserved|zone=1)
-[   17.549238][    T1] raw: 4000000000002000 ffffea00001b0048 ffffea00001b0048 0000000000000000
-[   17.549238][    T1] raw: 0000000000000000 0000000000000000 00000001ffffffff 0000000000000000
-[   17.549238][    T1] page dumped because: kasan: bad access detected
-[   17.549238][    T1]
-[   17.549238][    T1] Memory state around the buggy address:
-[   17.549238][    T1]  ffffffff86c01c80: 00 00 00 00 00 00 00 f9 f9 f9 f9 f9 00 00 00 00
-[   17.549238][    T1]  ffffffff86c01d00: 00 00 00 00 00 00 00 00 00 f9 f9 f9 f9 f9 f9 f9
-[   17.549238][    T1] >ffffffff86c01d80: 00 07 f9 f9 00 00 00 00 00 00 00 f9 f9 f9 f9 f9
-[   17.549238][    T1]                             ^
-[   17.549238][    T1]  ffffffff86c01e00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 f9
-[   17.549238][    T1]  ffffffff86c01e80: f9 f9 f9 f9 00 00 00 00 00 00 01 f9 f9 f9 f9 f9
-[   17.549238][    T1] ==================================================================
-[   17.904091][    T1] Disabling lock debugging due to kernel taint
-[   17.908480][    T1] NET: Registered PF_TIPC protocol family
-[   17.912932][    T1] tipc: Started in single node mode
-[   17.916802][    T1] 9pnet: Installing 9P2000 support
-[   17.923003][    T1] NET: Registered PF_IEEE802154 protocol family
-[   17.927872][    T1] Key type dns_resolver registered
-[   17.931604][    T1] Key type ceph registered
-[   17.935106][    T1] libceph: loaded (mon/osd proto 15/24)
-[   17.939876][    T1] batman_adv: B.A.T.M.A.N. advanced 7.4.0-rc1-00010-g191d6b10514a (compatibility version 15) loaded
-[   17.947813][    T1] openvswitch: Open vSwitch switching datapath
-[   17.953091][    T1] NET: Registered PF_VSOCK protocol family
-[   17.957437][    T1] mpls_gso: MPLS GSO support
-[   17.962939][    T1] microcode: Current revision: 0x00000001
-[   17.967293][    T1] resctrl: No MBM correction factor available
-[   17.971838][    T1] ... APIC ID:      00000000 (0)
-[   17.972627][    T1] ... APIC VERSION: 00050014
-[   17.972627][    T1] 0000000000000000000000000000000000000000000000000000000000000000
-[   17.972627][    T1] 0000000000000000000000000000000000000000000000000000000000001000
-[   17.972627][    T1]
-[   17.996700][    T1] number of MP IRQ sources: 15.
-[   18.000160][    T1] number of IO-APIC #0 registers: 24.
-[   18.003518][    T1] testing the IO APIC.......................
-[   18.007856][    T1] IO APIC #0......
-[   18.010421][    T1] .... register #00: 00000000
-[   18.013753][    T1] .......    : physical APIC id: 00
-[   18.017426][    T1] .......    : Delivery Type: 0
-[   18.020869][    T1] .......    : LTS          : 0
-[   18.024227][    T1] .... register #01: 00170011
-[   18.027169][    T1] .......     : max redirection entries: 17
-[   18.031301][    T1] .......     : PRQ implemented: 0
-[   18.034624][    T1] .......     : IO APIC version: 11
-[   18.038697][    T1] .... register #02: 00000000
-[   18.041686][    T1] .......     : arbitration: 00
-
-
-The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261218/20261218025554.18de83d6-lkp@intel.com
-
-
---
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
-
+[...]
 
