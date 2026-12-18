@@ -1,76 +1,76 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4DB5A606A332
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 11:58:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6D257606A339
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 11:59:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8vUHX9b
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CH0lskrD
 Received: by kanga.kvack.org (Postfix)
-	id ADF7A6B05E7; Fri, 18 Dec 2026 06:58:02 -0500 (EST)
+	id 4EF086B05B7; Fri, 18 Dec 2026 06:59:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A90BE6B05E8; Fri, 18 Dec 2026 06:58:02 -0500 (EST)
+	id 4C6436B05C6; Fri, 18 Dec 2026 06:59:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 97F146B05E9; Fri, 18 Dec 2026 06:58:02 -0500 (EST)
+	id 38F4E6B05C2; Fri, 18 Dec 2026 06:59:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 703BC6B05E7
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 06:58:02 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 3228FC01C3
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 11:58:00 +0000 (UTC)
-X-FDA: 85556955120.07.B7EC4CC
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 7FEBF1A0007
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 11:57:58 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=A8vUHX9b;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 1236D6B05B7
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 06:59:11 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id E9ADA1C3EB9
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 11:59:09 +0000 (UTC)
+X-FDA: 85556958018.29.5836B74
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 55801180011
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 11:59:08 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CH0lskrD;
+	spf=pass (imf24.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797595078;
-	b=DP2fEE0z1vRCvEiGhNvs0Zns3kns6Tz46/UEzhnejLZaKIp/40if4/382T7BgnPLqVMqJR
-	btBYjGOV/ZWJ3ZalAA7g0HgcxQo/sAguw46BKLuR9qBQmv8gMoP3CDAfuWFBs8EGOhqwB9
-	JHN2Dhal3/7gkZUx860GnUPn7Hhdu9E=
+	t=1797595148;
+	b=B0grYQvyV8yi4kM+QzVao3T5qB1aloGTU08tCA/Y88Y/AF/wHkFYK182Dk1BnSZYEJ9aX/
+	11bKb0ER/b4F5DzMqIzxrD25daEbmvULn8tGq4MMhxxahu84/BzgjKps/cZrXsklQv8mXY
+	8GIcRF0wtdw+BftqRXrNznZF36M/+ro=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797595078;
+	s=arc-20220608; t=1797595148;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=NOl3RZ++aXAMBwU8zIoD5HRmkU9Ew1CjQ9AEbjSEWZY=;
-	b=Mmk852yd1uwEvfpT4iYBku1ZoQix2bbKaXblAJJTsEU/9N0qcMkvxr2lnCBaXsmC04hdzn
-	1UEMVTtNdO7ibpLKOTrtgdb9I1TaRUnd4YJ1tIG2612CiQYavQLUY7tCXzJq7j7z6HQc9Y
-	6RjxPx/mkYOgGmfs8PszUBNkccd+gUY=
+	bh=kP0CQrDT1d4ykj4w+oO3PhcHiSLugy0bVPafZWVf4m8=;
+	b=F5K9hHbW39S2jhhKL1ZoptkDkCClsPTvWdD6jqeNLUy/64v+GHJDzH+78YqYEc0qJlJj/q
+	bH+Pl7rAXX63AIMDc6tRVt8574StbVMGu3KSRJ/ayxH+ZhTp71wlSmH4L4H0hw0J+hq90f
+	bg/RsunEDrYFk6MG53ghUIbVLBr7T9Q=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=A8vUHX9b;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CH0lskrD;
+	spf=pass (imf24.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A23F043EB0;
-	Fri, 18 Dec 2026 11:57:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 433D11F000D9;
-	Fri, 18 Dec 2026 11:57:47 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id B9B74626E6;
+	Fri, 18 Dec 2026 11:59:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED0301F000E8;
+	Fri, 18 Dec 2026 11:58:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797595077;
-	bh=NOl3RZ++aXAMBwU8zIoD5HRmkU9Ew1CjQ9AEbjSEWZY=;
+	s=k20260515; t=1797595147;
+	bh=kP0CQrDT1d4ykj4w+oO3PhcHiSLugy0bVPafZWVf4m8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=A8vUHX9bcW48ugES+v5hJq8p4865iwgpTKX120aFcr/JvAXcUSN06FO3jLDJilMSY
-	 p+5KOkcgfDL4M9WC/mHdXN894Nlc7pY4ZBv8zz6HD+CL1IqbgrjVU5s4db2fa2eD77
-	 wnhYEjrXmI+ByI54fq7MUzj1SE2Az9xZWkf9+1VHw72zenmbwN+6Ar/Ymi4rROG28Q
-	 vr+CnGz6dIziyHQFkOXk3Mn8goZ+1PfiuGsPsNWwPNyiIVOMEajL2VE4cs6BFXNRrU
-	 A8kiUNlhckzURw8QCkutUEtGgqF81OUjZX6C8K3UYh1fcr7IY84D8wf/xt1oyLpZzH
-	 xgGiprOTwmX5g==
-Date: Fri, 18 Dec 2026 11:57:44 +0000
+	b=CH0lskrDQSgU3muYazuSl/ojOxeK3o17g2++s6h1tedfEKqrxYlq2UApiN/GaVf7U
+	 rcWzSLZtAG/c416LIqidT+GoUQEIqgLYP6M9PIkFubnaOegf7E/nTrx26ZVwkmpIfT
+	 LTj5TKxN/EXYVKroRPs4sQKhpLXQONbtlUIPjgw9REMUl0lhnOFIw+NriKke7d6Vti
+	 LbwgoO0Bj4X5C9RNUFNzPD1p0ZxuNYsYnEpaXEq/jKGOgRGChDAX+mbQxlB6Z0gtzH
+	 /OToJ2xuuA5dHJzi77PczadyG0mTBmLGCzGzUT0ix34MtCaM/OzCslYDH6VnOxbNRj
+	 3iwvGCz+6x6eQ==
+Date: Fri, 18 Dec 2026 11:58:55 +0000
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>, 
-	Xiaokai Ran <ran.xiaokai@zte.com.cn>, Oscar Salvador <osalvador@suse.de>, 
-	Dan Williams <djbw@kernel.org>, Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
+Cc: sashiko-reviews@lists.linux.dev, Zi Yan <ziy@nvidia.com>, 
+	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Balbir Singh <balbirs@nvidia.com>, 
+	Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, 
+	Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, 
+	Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
 	Suren Baghdasaryan <surenb@google.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
 	Hugh Dickins <hughd@google.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
 	John Hubbard <jhubbard@nvidia.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, 
@@ -89,31 +89,30 @@ Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
 	Rakie Kim <rakie.kim@sk.com>, Mel Gorman <mgorman@suse.de>, 
 	David Rientjes <rientjes@google.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
 	Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
-	Vivek Kasireddy <vivek.kasireddy@intel.com>, Wei Yang <richard.weiyang@gmail.com>, 
-	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, Sashiko <sashiko-bot@kernel.org>, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH 02/28] mm/migrate_device: split PMD migration entries of
- all processes
-Message-ID: <ayUfqsAP2ATaX9ur@gremlin>
+	Vivek Kasireddy <vivek.kasireddy@intel.com>, Wei Yang <richard.weiyang@gmail.com>
+Subject: Re: [PATCH 03/28] mm/migrate_device: fix splitting the fault folio
+Message-ID: <ayUf8s2MurSd6C5E@gremlin>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-2-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-3-294d43c772ab@kernel.org>
+ <sashiko-outbox-274695@kernel.org>
+ <e952192e-ba21-4715-8dee-168a14e4423b@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216-fixes_core_4-v1-2-294d43c772ab@kernel.org>
-X-Stat-Signature: 9ro6jouy4yeg78dcptt6acj8j676m6yw
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+In-Reply-To: <e952192e-ba21-4715-8dee-168a14e4423b@kernel.org>
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 55801180011
 X-Rspam-User:
-X-Rspamd-Queue-Id: 7FEBF1A0007
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797595078-241223
-X-HE-Meta: U2FsdGVkX198j60eRnKr3H35tJNK3jDRr2oXXwdD6w1eMucgTFPZpy1O2ZFe+i2EI/UGcIuakjfKB3XV0iY7K9SFaQMtx1JXRPGOI1VJG4Fs8m/Qz+mD8A4RBd+VqZI8DbhHZDbv/novwaZBxgYVXy530I8tDcfYI4+XIlCfM/XfaL+YTJ4ecDqCNjKexu8ADxI/aEOsMo1IpkzKISjPfAPV5D9+NkjXvs8tH6n/H1hcSngljfu9HJwewmiyJDGJiwW9XXs7oF21ijLwjjArISxVi0pGfhGBoHANV8UeuP1NkK3I+HyHax9pnuPxixMp2J30EuCYXKr72AaLiLnhga8AIgYkqyQoNzpePEBj9bNctroczslNmzg09UPsyuCAjKrPa5G/t1yroyKngxrRGnEWawBJ8kqfh9ePk/Zdn6uOmpibhpTfiIEWdUyiUmmgUFmjR8HH9BKfMx/G/4wstCqRlvB21RA4ET/EdaE5XpOMzRrN+TTZaTHkanYpuD968TqmjlTc84z2+uQLVMp+Fb6qfofLo0wqBtAbebiUzpwfnyULHcywG5wF6pLtgm4+F1DAO8sHyhQ+OFFTtBYJnlc4v0BAW4AwQKZmCQjsfLQy6tCpGJ7O/N9bTGiFGgjV1F5WYylWpM7HLd3mZrG1dG5S1u17pmDbJezFQFBgaSQqvZm5xtqpmDWz6DqMser3JQ4R7/92zQZgDtNlmagZ/nswKXUcWCaVQ+uJ5dCeZzA0qLA+UZLPSVNQbRQMm+vbBGqI6Idx2OXIDN+utprxZ4qEXmCPOU4eMcE/IxSnxzogxrgkQS42CHZAw59u54ngz3ySlO1r4u6bF7eV/+B7VOCyDXCnoN8lphoTe4vOm0F3xcWEfKJYywt78EBfDFrxR6aix9GAqiSSPOa2mxFOiI5Ieu87IpK3OxKbgnHuPl2ea3zhETrUsriz5+SeFzum73k8PVW6Qy8p8aIlTvq
- ef95aO/w
- 1DJEudM2gRXzgz2+RWlkTtx2qWvy31kQny7nxfA1Ommq5909C0R2WDEQv1fbOJ5PlifinU/KwtAjq03TuKzISKobgS6bParEhLSMtRwpXqxhOVOMfRAmjGoN1K6nQJKzFUyacaMuHWiAOZmPKcmDVRct9dyl3G5hg7gQKzMXpzLYu4RapJG8LYye1GRNuU1/R5+xTt7omrKeffuC+adHeewpBMFYcEorq9kLz+zWC1F2mcIrnWF5XyXXMIrWiyuS6ac3DE8jzmoCtuG7nwArk816z+l+RFAl7RuDDtQ1v8txnwFUd0y4zBoyMdPa9R3JDtt2H7pVpe0t0qFEY0ISlHNOJWhvc3gtSL9vAq30b1nKJ/3iQ8Za668QzIEaAHldIMJxC8Unll5kT2I/5sq5IRX2A+0mPRJWpwA7/n2kDtKMS9tS/0U3NJMcs5qKkrzArLsQey3cdkjokxxLuP6g+omwrnc+b9aSSssZetCWgddTzgRT1jeadWkEW5gpf6G71mGu4Vx10z2b4Q7Y8QJW6xA+4auhWa3anCBiix+ookS20bin3nbv/gVrXwk0a6WokvZPVMBsjIpCPidPbljcgKtpwpempKaCEhyluA7ZCgnfHHJICc+FIELEHBg==
+X-Stat-Signature: tduecz7er9c897f1515bcaf8qmp1kpwy
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797595148-794108
+X-HE-Meta: U2FsdGVkX1/sE/OuMBS4uE3dfXOZ62SK7TrjK0yucrNSZyR16BOMjdawlUvkrgQI6Ad+wVUZ0LfBOJ3igqgY6ERbCn2ArlJ3QejfLHxh+UcYcFihkzfSCmWXu4ZK8KPdGFrPG9hoQsS4EEeeB8tRXwPtlui8Dti/AJ4j540Mge1jhcmi961eZQDyd8fql4SeLbOhT2afLZCnHV/2Nw8/pLKcY133YdPMDyLwl5+aFp0DANCnjl3TaeIaixOTrourHnVdfJdmL9AItLUjq9Loz99j+xlJrMwuXYZ3T3Go67IGF7mryU/56hbrXx/UpRpiu6HavNqaKmP8ujc/FVr63XS1YjpHVKmOSWhn0keQVJoSLuQGJn9tUDt4YjZNBMRdgiTCjN8YIDy9Dy864GjO2SqhDQU0nzNOYHKmoE1PjtQGd4M2Jb50Vs/LPWupfF7hQt2aUozNyyV4z11pDb7bUUEEJCup62YNtCTveNg8kIAPMEllqZ0yZivzYFTooe4fSg52HwnFHjw7/np13BPumF7GYZt0ZVIbMGrm8zhvoSY8GkXKxDepRYBZ3HtZqv1UYLwhTSSSNASgnRGAmDLzftfJSluhPlMBK2y+xTTRceT/Iiej+eMK0uF6rVki69RPpfv2YfPL1cu2Vxxz1/VKJSDVBioURxlfu4qIFQZI1LvlztZecH7uuMHrF7RTLB+jabtWbrKq62pwKe8XY7j6MpNXGcqw/xWnIz/2uLKCNtIM9AGw9Y3VZ2bZXVbcCop4EoWrShjxrqBmK3bY8GMksmUF0gntX7ey+xmKOfOuMYxgHUdj8M0aOd+nNLRld9eBu9Uzwe4kII+74g2/z95gY8RwcLLc7GrrcyEcjxTGze4Z36pu4TO4TDR5eCvR8sTEsv7enumEy0kpL22FLbMz2mL5XUVFUaXenxEYZyFE6Ek91G8eNHtcV/D7Tj2mIWEZSKUtedSSDSZ3EafV1Sb
+ VR8GypPt
+ /hf2hfig1lgxDBqqUrRiSsdcKoITeDBuPdEeKDWr6dUoBVpA1eWMFq5rrugvZ1oExwH7FCYhdTJ2wA80bDmKLUHJGWFYiwZYluJhmq1dCoTF4Y3BSjT9wHMNhQKmezliK+qsnPVE2MvBG9CEBVjdkMM023wcBP7UquvBl3I9lV5MXUXgriXMmKSky1jFdtKQq2ONHZMXdD3SZM/piUF59ZBN6xEccTY4wAW4a81YX9Nk6IRm9/idjG5LL98hzpeww79FPsgiQ4gaLJaNq6ASPxYepDu0J3/DAx5oaL2jYktAUT3t0MwwQlZyKJ2AyHoD9QgJaZ/TYux+KK7SrujjPKSrMDtRzJ/g90tC4WRDnnfz5JHNKkAggEyfb8oeK9t9X3UL5JkoVQKP6WZz5X4MsLlIBUg7SAIuNWCxR3+mbI1DtEJOFDRa8LLOmri5ledu1JMYjl2YTQINlwNU4VNWbImOBLMBZXKvcXebDtwAXFY23DZnHdos+0QtKvVj1uDd7+lNwa0fa5CN0xlQNKjzwHurPppth6BhrWh7C5d2Im4SX3pRAsYeDaNtXai9uT8R9GA07JVPRGbMj/i7TxOXZCGOOQOdhZtQZhX2g6AfloJh6h08j3XpSWR10KQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -122,120 +121,62 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 09:03:02PM +0100, David Hildenbrand (Arm) wrote:
-> Ordinary folio migration allocates the destination before unmapping
-> the folio, which installs migration entries. If it fails allocating a THP,
-> it splits the source folio while it is still mapped, and only afterwards
-> unmaps the source folio.
+On Thu, Dec 17, 2026 at 08:52:56AM +0100, David Hildenbrand (Arm) wrote:
+> On 12/17/26 08:38, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 1 potential
+> > issue to consider:
+> > - [Low] mm: unnecessary folio unlock-trylock in
+> >   migrate_vma_collect_huge_pmd()
+> > --
+> >
+> > commit 265b7eda9660bdf5ef14986ae1d2616c35813527
+> > Author: David Hildenbrand (Arm) <david@kernel.org>
+> >
+> > mm/migrate_device: fix splitting the fault folio
+> >
+> > This commit fixes splitting the fault folio during device migration by
+> > using migrate_vma_split_folio() in migrate_vma_collect_huge_pmd() and
+> > temporarily dropping the extra reference in
+> > migrate_vma_split_unmapped_folio().  It also factors out
+> > fault_page_folio() for looking up the fault folio.
+> >
+> >> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
+> >> index c7c7752657298..4f2f9f5576005 100644
+> >> --- a/mm/migrate_device.c
+> >> +++ b/mm/migrate_device.c
+> >
+> > [ ... ]
+> >
+> >> @@ -222,14 +227,17 @@ static int migrate_vma_collect_huge_pmd(pmd_t *pmdp, unsigned long start,
+> >>  	spin_unlock(ptl);
+> >>  	if (!folio_test_large(folio))
+> >>  		goto done;
+> >> -	ret = split_folio(folio);
+> >> -	if (fault_folio != folio)
+> >> +	/*
+> >> +	 * migrate_vma_split_folio() expects folios other than the fault folio
+> >> +	 * to be referenced and unlocked.
+> >> +	 */
+> >> +	if (folio == fault_folio)
+> >> +		folio_put(folio);
+> >> +	else
+> >>  		folio_unlock(folio);
+> >> -	folio_put(folio);
+> >> -	if (ret)
+> >> +	if (migrate_vma_split_folio(folio, migrate->fault_page))
+> >>  		return migrate_vma_collect_skip(start, end, walk);
+> >> -	if (pmd_none(pmdp_get_lockless(pmdp)))
+> >> -		return migrate_vma_collect_hole(start, end, -1, walk);
+> >> +	return -EAGAIN;
+> >
+> > [Severity: Low]
+> > Can unlocking folio here cause a spurious 2MB migration skip for
+> > non-fault folios?
 >
-> Device migration, however, installs the migration entries first, and
-> the driver allocates the destination pages afterwards. If the driver
-> falls back to small folios, migrate_vma_split_unmapped_folio() splits the
-> folio and the single PMD, but leaves PMD migration entries in other
-> mappings in place.
->
-> If the THP is shared with other processes, for example, after fork(),
-> remove_migration_ptes() then finds PMD migration entries with a folio
-> that is not pmd-mappable, triggering the VM_BUG_ON_FOLIO() in
-> remove_migration_pte(), and installing a PMD that maps a small folio.
->
-> Let's fix it by splitting the PMD migration entries of all processes
-> through an rmap walk.
->
-> Reproduced with test_hmm by migrating a THP shared with a child process to
-> device memory with HMM_DMIRROR_FLAG_FAIL_ALLOC set:
->
->   kernel BUG at mm/migrate.c:377!
->
-> This has medium urgency, as it requires migrating a THP shared with a
-> child to device memory and failing to allocate a destination THP.
->
-> Fixes: 4265d67e405a ("mm/migrate_device: add THP splitting during migration")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> Who cares? We don't care unless it's problem in practice. Migration is
+> best-effort either way.
 
-Looks sensible, so:
-
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-
-> ---
->  mm/migrate_device.c | 30 ++++++++++++++++++++++--------
->  1 file changed, 22 insertions(+), 8 deletions(-)
->
-> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-> index d59413d92b089..c7c7752657298 100644
-> --- a/mm/migrate_device.c
-> +++ b/mm/migrate_device.c
-> @@ -964,16 +964,33 @@ static int migrate_vma_insert_huge_pmd_page(struct migrate_vma *migrate,
->  	return 0;
->  }
->
-> +static bool migrate_vma_split_pmd_one(struct folio *folio,
-> +		struct vm_area_struct *vma, unsigned long addr, void *arg)
-> +{
-> +	DEFINE_FOLIO_VMA_WALK(pvmw, folio, vma, addr,
-> +			      PVMW_SYNC | PVMW_MIGRATION);
-> +
-> +	if (page_vma_mapped_walk(&pvmw)) {
-> +		if (!pvmw.pte)
-> +			split_huge_pmd_locked(vma, pvmw.address, pvmw.pmd, false);
-> +		page_vma_mapped_walk_done(&pvmw);
-> +	}
-> +	return true;
-> +}
-> +
->  static int migrate_vma_split_unmapped_folio(struct migrate_vma *migrate,
-> -					    unsigned long idx, unsigned long addr,
-> -					    struct folio *folio)
-> +		unsigned long idx, struct folio *folio)
->  {
-> +	struct rmap_walk_control rwc = {
-> +		.rmap_one = migrate_vma_split_pmd_one,
-> +	};
->  	unsigned long i;
->  	unsigned long pfn;
->  	unsigned long flags;
->  	int ret = 0;
->
-> -	split_huge_pmd_address(migrate->vma, addr, false);
-> +	/* Process all PMD migration entries installed by try_to_migrate(). */
-> +	rmap_walk(folio, &rwc);
->  	ret = folio_split_unmapped(folio, 0);
->  	if (ret)
->  		return ret;
-> @@ -995,8 +1012,7 @@ static int migrate_vma_insert_huge_pmd_page(struct migrate_vma *migrate,
->  }
->
->  static int migrate_vma_split_unmapped_folio(struct migrate_vma *migrate,
-> -					    unsigned long idx, unsigned long addr,
-> -					    struct folio *folio)
-> +		unsigned long idx, struct folio *folio)
->  {
->  	return 0;
->  }
-> @@ -1166,7 +1182,6 @@ static void __migrate_device_pages(unsigned long *src_pfns,
->  	struct mmu_notifier_range range;
->  	unsigned long i, j;
->  	bool notified = false;
-> -	unsigned long addr;
->
->  	for (i = 0; i < npages; ) {
->  		struct page *newpage = migrate_pfn_to_page(dst_pfns[i]);
-> @@ -1240,8 +1255,7 @@ static void __migrate_device_pages(unsigned long *src_pfns,
->  					goto next;
->  				}
->  				nr = 1 << folio_order(folio);
-> -				addr = migrate->start + i * PAGE_SIZE;
-> -				if (migrate_vma_split_unmapped_folio(migrate, i, addr, folio)) {
-> +				if (migrate_vma_split_unmapped_folio(migrate, i, folio)) {
->  					src_pfns[i] &= ~(MIGRATE_PFN_MIGRATE |
->  							 MIGRATE_PFN_COMPOUND);
->  					goto next;
->
-> --
-> 2.56.1
->
+ALERT! ALERT! Migration skip! :P
 
 --
 Cheers, Lorenzo
