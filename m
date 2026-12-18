@@ -1,107 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8DFA5606A695
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:19:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 29452606A6BD
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:20:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W7xgrhsu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mPr1kXg7
 Received: by kanga.kvack.org (Postfix)
-	id AC1F06B05D9; Fri, 18 Dec 2026 14:19:45 -0500 (EST)
+	id EE1B56B05DA; Fri, 18 Dec 2026 14:19:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A73EB6B05DC; Fri, 18 Dec 2026 14:19:45 -0500 (EST)
+	id E6AF76B05DB; Fri, 18 Dec 2026 14:19:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7E2506B05D9; Fri, 18 Dec 2026 14:19:45 -0500 (EST)
+	id C95BD6B05DC; Fri, 18 Dec 2026 14:19:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id EE1296B05D9
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:19:44 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 66274408FC
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 762CE6B05DA
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:19:45 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id CEE591203C6
 	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:19:44 +0000 (UTC)
-X-FDA: 85558068288.20.709AD4E
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 3BAC6A0017
+X-FDA: 85558068288.19.46DDA2C
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf31.hostedemail.com (Postfix) with ESMTP id BA6FA20011
 	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:19:42 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=W7xgrhsu;
-	arc=pass ("kernel.org:s=arc20260519:i=1");
-	spf=pass (imf25.hostedemail.com: domain of devnull+ackerleytng.google.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+ackerleytng.google.com@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mPr1kXg7;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf31.hostedemail.com: domain of devnull+ackerleytng.google.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+ackerleytng.google.com@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
 	t=1797621582;
-	b=MVg+O76u6DQ0AX0ChSznKQngieH8Z3B5HR4/kiTF0HEqTxAm7o/qfsw0gnonqyKCsqUlGG
-	j2HzotNLwdoVC859DeHA4bpddKsOZPme9Q6sn2zyDGql+eVn9w05y99Nw+zvIfxomjgQWM
-	0264u0BMcR6TzO7odOp/h5HEf8bICMc=
+	b=LtB/U6TMZ3wmGH/NobNdhczI2V5atc6eWnscFT4ZfP4e3SwCvu++u23d0s0bDVy0KcCws3
+	Sl2c6xd9myaK5fVtV14LhKyMsKsMdsfddc0ArCjz7P1J2Zy9IX3aI/SIVjezf9rZWySAaP
+	kiJtEnhXIxonpfQsYA3ibyY+YuibQp4=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1797621582;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=JLpW5xZhzsSvBjhAAMyUYwxVaiK6T8MToejqMnANwJA=;
-	b=a0h49ZKTnFGX5ceGQ8IC2QVVWnFBwkCcNss1ZeHSo6MO4nZVZHhuhEp9LzNk9bthfATBkM
-	6y8Znj+JcBuQ2SBz4GaOoSJ+XLqQaEOZYiRpDqTkpI4LlrJSi+7LhRofM8/9ngphQM0JuF
-	nRicLAldcutrz6ee2tQasQlWKjE+7lE=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=6tstmUa/KvU4SfWu8b77IptB2st9AJnPkO89LLT0Nmg=;
+	b=0AIWp3INXRNiWIQzHtQx/y3Wz8FSvvq0r0tblT5mTqO7oyIOVSTVRQ+PpoBMVGciN68RAz
+	mje79AEoGyV1nkDZLv8ml5xBEisZ5aChNB9uG+weYj9H9YuxGyVJ5UL9+9CPiO0RosfBGJ
+	o/2z7ziIykh5FYmule3MoqqjgOyxScM=
 ARC-Authentication-Results: i=2;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=W7xgrhsu;
-	arc=pass ("kernel.org:s=arc20260519:i=1");
-	spf=pass (imf25.hostedemail.com: domain of devnull+ackerleytng.google.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+ackerleytng.google.com@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mPr1kXg7;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf31.hostedemail.com: domain of devnull+ackerleytng.google.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+ackerleytng.google.com@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1")
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 86A1841577;
-	Fri, 18 Dec 2026 19:19:41 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6033662DEA;
+	Fri, 18 Dec 2026 19:19:42 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797621581;
-	b=2bUeZ9wA+rq811sMCehiMQoOVR6fPZ1Tha2v3e0+UkPyoLglgU/tCNeoDrEIuWzDFVjg
-	 BZhjOuRUYN/h7PqAWFsVBnHgk9BSKBQyB0zYSAbpHBgPzNfRmnOUucGRZyvOcZLj6Bb2W
-	 Fhn9I9nCo5yjTAwDscv6dxOPl5yWmlw2VaBhmptZaoQDWaaEb2LE7C+m8DRS164ZNuFgr
-	 4ZI1U8U1IRYg5VcvJfu3RWd2n81Ons3qW3Buy5xYGTA1tGSNd65oWLGHP+CkAEN4wkepe
-	 49JJuEUX9QWNdy4dTo0y8Mbl1S1JfSp6iKeGJ3cP0/ISZU9KdB7Id4eT50N5W4xKdCw==
+	t=1797621582;
+	b=c4crc7qUg9JA8+aJPUos+7LOaz3TYyi9KqVkVuAPbPmgy+54WndtpiG4CVporCv5bEnH
+	 oMLZOwazMz12HoF38axOt9V3VvIo02d/EEGx8o6i/4zR+FQhkhvRulPGLt2ssyATw51kR
+	 PpB7LpkvALLzYXzrFbTeNsb/eXQ6ejTJ5l3C+X0JMwC8zp/f1eKTIE3KM5fJT9gKIAVFG
+	 0VeSjylUkcoKCO8Pm5PTcIMH5cpGoF9lqpzfkgwyDsPhlirOOt9ZHA5Z0b4ATHJznKrhb
+	 7rGIni7zqRgu5mvKFGniQvusdOMW7c5RN8dPdr8H1VazG4TubNT6yM7mjV23FrUV6cg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797621581;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	c=relaxed/relaxed; t=1797621582;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=JLpW5xZhzsSvBjhAAMyUYwxVaiK6T8MToejqMnANwJA=;
-	b=PfdoD2gyUpL28UQgiL4QMBShD4+wDTXdV3+MZktWLiMoWqfCbCAmh9x+oRHk9o12W4ug
-	 dTDH854fZb2P4LqlOsSWKxjnalPjVwjVQSZB7vHRqgF82PNV/vOT2y5wITMFYUtCDQvt/
-	 WOneVY0YZMX0qzvaYIpuOn7x+EHxbirZUIUDnfy4sy6FkYxRiYLnX5UyIQGd7sJRrNCG5
-	 WjCvocsaeSBXhR5KAcgGFBMm4QkOpBbC3VgSOF973eDfvb8HQZ7Pi/pV6+WllQuSc5+3X
-	 6mhYR4ZiNe9jf/kR64+pMEKu5UecTpo65fLnG2HCj+YeHixPdEMxDE6VzhGLdqAGl6Q==
+	bh=6tstmUa/KvU4SfWu8b77IptB2st9AJnPkO89LLT0Nmg=;
+	b=sz0TcrtB2lMX6oNUooyP54RBG/JWUWXBFgmNR++HJOpogvUGql4v88Cpisx44t1WMhZd
+	 6SspijaobgZntQ8fh9ksH7jmbfU6ljtW7Hibq4ywMTC7OmY92mJ5g5/KU6AGJS55wc880
+	 JAZWczLfIwYRYJI9Zcpku8Whw1kTSMPozz1VtcIq0UcnpCnzqT7QgnfmDCfezc7a1Neqn
+	 qbpf5zMqMUGwPm/Mv3BlWEu1M+H2lZQERZL5rQYkvWpisO9lceL+lI75kUG6nAlinkSl1
+	 MFxbmDhLy06iGqA6JEerPZomzAZWs6+M/2zJZ2snkiHDj7zrB3/1e+dKMBCwmXS/udw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D09301F000DA;
-	Fri, 18 Dec 2026 19:19:40 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 247221F000D9;
+	Fri, 18 Dec 2026 19:19:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621581;
-	bh=JLpW5xZhzsSvBjhAAMyUYwxVaiK6T8MToejqMnANwJA=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=W7xgrhsuS4cYSN3kePxWLmPw6Oy8BCQcURtYgqed24v6+T4O2oulpv6xbb+od0kOJ
-	 i3xqq6V4MmV4l8rcdsxOf5OEXLrUt2Z3c2qQlVNCWuN+6MwX3zrfD/88yDoz6EjVx6
-	 RkgN8GBInljM24mK5AjrFx4yHsTRA8hYGRMozXGuH+gbo1Ikvzr01Uq0998WdKzT5S
-	 inDNdZ4oSsRhs1axmaWjFinPrswCeKteIlLapdwNmkb1t3L9p4ksv6xl9xsjNA3Apt
-	 B+OCdQK6RrfmJmTaFOjw3Gmz+hfAJULJ0hxEC/RXFO4eH6V4e5VUcW2r5kO88ceZEg
-	 yBKSCVcYY0rWg==
+	s=k20260515; t=1797621582;
+	bh=6tstmUa/KvU4SfWu8b77IptB2st9AJnPkO89LLT0Nmg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=mPr1kXg7j5vPb8Uf04Sys1TxzFdB8+XgTkGxRh6I3kNQ7fj8oge3DJMggDBfvd47N
+	 V6cF1vcUevZQlYuuQjbxSe+GRFSLyYfnce3umhP1jBNuLJZksN0v8crh2ME0YNgq19
+	 81UmkDSYOe5yDfQj8SL3WuJ2BIMUh0FUxLHAfmXARcI0wMNkQIQCNP3Q8TsWUUW41a
+	 ncpoEbtvYGT6SKooPU8elNyES6U59nOC7aVAXfS7cwfDD2NW1NIrfIOcsLw3qPl9Uw
+	 9fBZ8JDfcyDoIOrBpHTIn6wTgyC1Agp444IuwgZY30C+YQcRQf3V/K7Wp0G+vQLCRd
+	 B99R+WNiFdvUw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 315155548B;
+	by lkml.kernel.org (Postfix) with ESMTP id A73E255496;
 	Fri, 18 Dec 2026 19:19:40 +0000 (UTC)
 From: Ackerley Tng via B4 Relay <devnull+ackerleytng.google.com@kernel.org>
-Subject: [PATCH 0/5] Add tools/include to CFLAGS for mm selftests
-Date: Fri, 18 Dec 2026 11:19:27 -0800
-Message-Id: <20261218-mm-selftest-cleanup-v1-0-cbd99a2afcaa@google.com>
+Date: Fri, 18 Dec 2026 11:19:29 -0800
+Subject: [PATCH 2/5] selftests/mm: add tools/include to CFLAGS
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAD+HJWsC/yXMQQrCMBBG4auUWTvQBKrFq4iLJP6xI20smbQUS
- u9u1OW3eG8nRRYoXZudMlZReacKc2ooDC49wfKoJtvas7Gm52lixRgLtHAY4dIys8Eleu+j7Vp
- HtZwzomy/6+3+ty7+hVC+KzqODyMfg7l3AAAA
-X-Change-ID: 20261218-mm-selftest-cleanup-1e7fbbbf250a
+Message-Id: <20261218-mm-selftest-cleanup-v1-2-cbd99a2afcaa@google.com>
+References: <20261218-mm-selftest-cleanup-v1-0-cbd99a2afcaa@google.com>
+In-Reply-To: <20261218-mm-selftest-cleanup-v1-0-cbd99a2afcaa@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, 
  David Hildenbrand <david@kernel.org>, 
  "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
@@ -114,29 +113,29 @@ Cc: linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
  Joshua Hahn <joshua.hahnjy@gmail.com>, Lisa Wang <wyihan@google.com>, 
  Ackerley Tng <ackerleytng@google.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797621579; l=2647;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797621579; l=1826;
  i=ackerleytng@google.com; s=20260225; h=from:subject:message-id;
- bh=3f7BSo1tOkGGXpCnfnUVAZwvx9cEF1+9ZVcIFRc1T5k=;
- b=YP1PD5ZwU4RZLSURi4v9lKbXd8mTt4XGcf/ZZy5ijiz5QDB0FsUC4ylyqJS32Ej86/wL1xnkz
- blEl3ZmGOXyBio30dAwmRLnh7g36B3J67WycMPv56sEQH+grjTpS4Hy
+ bh=S7MegH4wB2T/gKpmDM1DmLvwv2+W9RpAO8pExwh+BXM=;
+ b=BSJHyJLKeEvjpyTnLnnD0ElRat49oxdnO4T6gd2zCK1pFOQJUvOpvcIKvSMzx7dv1eRW7FMdq
+ 9lLvTg8Km8KCE3hbiE+atSvF74d+KhWY31LXt2xSQ+uE9Im2nHTFJ+P
 X-Developer-Key: i=ackerleytng@google.com; a=ed25519;
  pk=sAZDYXdm6Iz8FHitpHeFlCMXwabodTm7p8/3/8xUxuU=
 X-Endpoint-Received: by B4 Relay for ackerleytng@google.com/20260225 with
  auth_id=649
 X-Original-From: Ackerley Tng <ackerleytng@google.com>
 Reply-To: ackerleytng@google.com
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: 3BAC6A0017
-X-Rspamd-Server: rspam03
-X-Stat-Signature: mkmb3wq867nt98tx6fzcyy6d4r9uhiuj
 X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797621582-734286
-X-HE-Meta: U2FsdGVkX1/sGire+dcLwRqPQTZDY0YfA5B8RxO4C2O5+Z0VlLyG8wVhd4lnJeIiSuny9PB/udHxqbCF8WnVdeTVeTz+hXISH+TbNdV4MLzbKbd9jQUHNHmPH8FfnQRkcm/DlIf5kxMWEE5IuHNsnXd2+v8nyskq4wO4sAR+fq12hFVXAUGxUcpyYCrE3p1kZ2urmO87PBqFXS6ljP7PLITY2hj4vtjNKPXlpsHc08z4deLuMwe9WCxFzaK2lsOflyCCGuOnBHvFc4rrMhJ0si3uRAv3JdaokiLBgfeLIDYbLDXAKyYibmn0IlMihMLFslXRqeT4wzPat384w4LNfeEgQLXSvcIgEHMbDs0ceGzyjXajr3FIfNKM5+rGRyZTGPxYUkAZF6QzsgsE5fBRWE+MErPiqqrdMLPqtBDzun/Cw+EuPyY5fxcz+mU2FzREcWy4Ntc4QojqtPMMEUiqJpezLl8JNb5T9WREXeWmHVQB7JLA6slvxKgx+MerPFM5GwYWL9U7yfgtwModiPHL1QF3ehNkopNj45SHBXsKvBG7dW8ctbGFOMedcpBHAjo0Q4IoFAvTSw3Wo57bgjDdvt8Q89MCA5gwFkLC75+IPO/twzoHgZ59416nmyfk+UBcwp/3vVByMDs/XgclQLFA6xOdet5nJk19jy3gnFV7VUNmdCE/FKqsbxJb5bNEJGqFl4eyhvEWUeycooFwqiLIvpOxmBGtXJAZqo2ybEfhQBMAz44LDpE1iVSRJkF/NNQ/VVAXOKa3hSdd28stGodmo8CaBh3+g1wo4lzdZzMCScVjw1XEeO2ARkh3VMwvcPnup2U8RN540DGK011nTKJfSDZzDLl+0w7iSezfAqmPBw/2pi/ZZvu/zJDRoCzUW3yGFxH6LgnKlGiQ6QhOYVUhCylZDSzJ29rXZGSr7PYTk5geAYi2dmhjUBUTzDk4Vs5A5gwfOmpqlvGn+/ppgqK
- LOjFCOPv
- JH5Y3aI/7mgwrnBOr/n05gbpLbVpRP2WnF/rTnQm2X6YOgIpmd51MjLqzq+kP1fPSDmx6InJbQxvakxo9t/CKdgHclDwbUgeGYR4aIboVXUNj7EdRtunTX/jKLXgxkT9l+hG9T6qZs9wAbkLTyt63r0suwgX6mz+6yFZBSF0aKy9N2opjXoMaDrV3N7BxH2b84+SiCfXXbgIx/5YGPpqc1G8G1lfRkSYF3po/P1GzWpkLUyRAdbyEp4JQlv9iwlNaFu8JucEz9sUZkz7FBvFpN+vz8YdxnQ5QB9Av5bRBgX8QatHIqD7cXBeYlZK4Gpj/qS537uMVoV2LLAfqXxdkcGnyIW36GCuNh1eOvs3aQoLahBfJs898OtN8m73ByRuZYt9MS4Y20ZoxFiBBXpxNhIf8XSJUKSWGUThr9dclVp3IPJ6Sy1DC8JReVB6y/oNuxXZZG+dt9Xj3JWb/rSVngLaHF+ZokZ+0m7CL+euHVb2wzmAv0JcQc7Z2KStoKqxp9Irgin6nhC8nOaIV83gBkHVT2qAsaoCTCgMr0izXlMyjdv4+nToMkMJjvi/wG1a+Jlq7/IscgupNaRwT60a6hRy+ouhA3sJMbEr+7ufOkTMtesX9M8q3FTl/KEIfxsAnESY5I9B4ZFI/M0Juqql/oGTmM21pV6ANwJmiBoXAJUjwOzPF9kW+uHCtCHnel7t92kez7CkhZzXFrZAYn5y1sRNOrHjjxzk0a79tBnhAny/mqCUVrd9AS5oIXpen5snwysDwPIuzKxcmRBwsNK7QsgaNxwhbfIT7BrvHIQL2c2/zseY=
+X-Stat-Signature: hc4s6boisgft4fmfakc7f5p7gnriki7u
+X-Rspamd-Queue-Id: BA6FA20011
+X-HE-Tag: 1797621582-376329
+X-HE-Meta: U2FsdGVkX1/SjJ/uXUhoC+yAX3L3CoSyyYgZ8pdg7MI1qnfbeLHkjxehApcOTBc/RBdzk/q2Z34x6TlmEMbJVJhIw28ATxrbLouYQ51bwDVUKy7ky8xBuAG53ZDc3hddDgbsU7tXfFhB6xdJ/mnp6Ny//WCuZlAy2KYsX4DoFJC+W5h60fh3UQH9XTp2hHctkhzdDllVKR833D34cHlz5pq7PlRMiEUq71SQbpDjhKC+9+g18CtStB3fnBWiDKZBlL0/Dhz0hiXlu5avfqysBKFAHSd2dGRWQicxQg1JRHfzTMONulrJpGoweWVySFjentp5SuI+SQWUdWNr5Dl7uzjL8g03zVCKDLdyiqHEvG9HlAmItdDLOL7dQ9nqInWQ8X5vL3QFayXPHzkSV6XWi7kSv8Nrtby4nnrOzzxRVqLvvr7tWyhyC0IEKe2KlWnjZ8q5HyNp0b4xCCEioO8ls3m15xbOLlfuq/2hyG3/rZCDPg8VLW2Ws5dPt66q3a3vUxjKFyOFiIvjMWU8UVi4ZlKgekY4+jisIVYsg1L3+UrWZJifigK5/neR2cHLauHiqZh8NR3UCDRGL2SX061s36LArExdIHniXjaBrNq6qePIj5kbTdb7yvsxwrVNJsRpIZ0xrp9xfdE9zEp621wixBgP41NZ2e9BAB2XpHHKATzyVbcGZ7VZjzxUn17CjlqysJqAoHdq/XAh8vdQRfGUeLcdVFHRcUv5n8KsIE48E7Azhk+6fGdTRmyAbjQfj4ulUOzuTwSc6FejIY7MvrkK7I6sAXJ+lSr+4aAC0dwCr69URdJqCT0NAnhqI0HB/Uc4t2RkWBBzocMNvsF8qGkXEXfXST7Y1ULQgudIc3JPrmJYf3wQU5pJ2b/JIbixxnU4dMsd+YpbRxDVs2YPDZxlAGy1QdHTCfDGpNRBh+wkvq5BJHWuY5pUuIEVjVni75eB7YhIyJH2Vnd5NTxMFNP
+ Ao7bTsk1
+ LhmUtEPKdTyfd10u5HuXBFmgzjc4DO93Y8xHNuM1hkxelq76k2W1F+A4bErxkwDU7oeXUNxp0Cy0EKPZhL2v2S9bx7CRvRyoxMjJxFYY4iYozw7O5YJSMV3paxnm3pFcdbLWFNzrSTOMbCWbcOjhDDtCZ33Nf7N0zn5MpZl3V3eZw+EZgZpvhAR6MFS26+91r6pkV2VHC4opb22h4SmdnbvnQ4P4K438gV/2C33oXFJz3IowkaYcuchC7AgdGVA/tKBKdUe6ij15kr/cv3ay1tWvyTAHpK5Gaq4f+ld8nMsIjW4c8aZzBs+USh5tM5IzAHhPAppdeC8rqEtIza4aMURLMHu30DYUjivz0cZU77j+ifYyxSY1h5HFjIHRgHAxqEyy/csOX5r/EgZWZBUhzgZ9dWIaegWTQwj8YaXzu5NATnv3YTgc1hhxrMMpjDNNBghrQwnDOspvZNEuTvIQxsgJtTOdq+1B73L21mSNcqqgh+xq/1dBOLlVnIa0Rw0iVLunKr7VxFyImE5iKraEsC0I8m0+QP0W/PEoM0qrgLLpQsBahnQYYtcaB8sq5egO65iThXw4aHjD7R/zDLMQMV2uUviEmjhcMzvGSIPr4l7VinPYfgRKCKSPMEffmHakrByeB619H2lq93gShM/Au2u6tHI7eARQugFc867+esR30UZHs0nBbhS1DH7THUDbdGnSKQ+6C6i27Pa0f0JWA1oxsgNupmRp/CwJJNrR4rxGElab0SKM6kSotzsb/7stcKFZCnjZqZVUUaeLFvXmedqEjUG8HiqHScGAGj6HHXtYwkkwAjrkWwtvXu9Vfu9kI+b52
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -145,65 +144,59 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds -I $(top_srcdir)/tools/include to the mm selftests Makefile so
-tests can reuse standard kernel-style helpers.
+From: Lisa Wang <wyihan@google.com>
 
-I also cleaned up existing local redefinitions I could find in
-tools/testing/selftests/mm/, hope that helps :)
+Include the shared tools header directory when building memory
+management selftests so tests can reuse standard kernel-style helpers
+such as min, max, error-pointer macros, and compiler annotations instead
+of redefining them locally.
 
-== Motivation
+Remove the now-duplicate local integer typedefs from the protection key
+helpers since the shared types header provides them.
 
-This was separated out from the HugeTLB accounting selftests RFC as suggested by
-Joshua Hahn [1] so that adding tools/include to the mm selftests build can be
-discussed and merged independently.
+No functional change intended.
 
-The same need also came up earlier during review of the shmem memory-failure
-selftest, where David Hildenbrand noted [2] that fallthrough should come from
-<linux/compiler.h> rather than being redefined locally.
-
-Hence, copy the pattern from other selftest suites (such as kvm and rseq).
-
-== Awkward pre-refactoring in patch 1
-
-I would have liked patch 2 to be the first patch, but patch 1 is a necessary
-pre-refactor because adding tools/include in patch 2 shadows UAPI
-<linux/types.h> with tools/include/linux/types.h (which typedefs u64 as
-uint64_t) and would cause typedef conflicts and -Wformat warnings in the
-protection key tests. Patch 1 aligns the typedefs with those in the new header
-before patch 2 swaps the local redefinition out.
-
-[1] https://lore.kernel.org/all/20261214110452.500509-1-joshua.hahnjy@gmail.com/
-[2] https://lore.kernel.org/all/8a99f753-0713-4194-8eb5-90da0724e647@kernel.org/
-
+Signed-off-by: Lisa Wang <wyihan@google.com>
+Co-developed-by: Ackerley Tng <ackerleytng@google.com>
 Signed-off-by: Ackerley Tng <ackerleytng@google.com>
 ---
-Ackerley Tng (2):
-      selftests/mm: use barrier() and noinline from linux/compiler.h
-      selftests/mm: use compiler attribute macros from linux/compiler.h
+ tools/testing/selftests/mm/Makefile       | 2 +-
+ tools/testing/selftests/mm/pkey-helpers.h | 6 ------
+ 2 files changed, 1 insertion(+), 7 deletions(-)
 
-Lisa Wang (3):
-      selftests/mm: use uint64_t and PRIx64 for protection key u64 types
-      selftests/mm: add tools/include to CFLAGS
-      selftests/mm: replace FALLTHROUGH comments with fallthrough pseudo-keyword
+diff --git a/tools/testing/selftests/mm/Makefile b/tools/testing/selftests/mm/Makefile
+index 0ea72e9979347..4caa8f85f94aa 100644
+--- a/tools/testing/selftests/mm/Makefile
++++ b/tools/testing/selftests/mm/Makefile
+@@ -37,7 +37,7 @@ endif
+ # LDLIBS.
+ MAKEFLAGS += --no-builtin-rules
+ 
+-CFLAGS = -Wall -O2 -I $(top_srcdir) -I $(top_srcdir)/tools/lib
++CFLAGS = -Wall -O2 -I $(top_srcdir) -I $(top_srcdir)/tools/lib -I $(top_srcdir)/tools/include
+ CFLAGS += $(EXTRA_CFLAGS) $(KHDR_INCLUDES) $(TOOLS_INCLUDES)
+ CFLAGS += -Wunreachable-code
+ LDLIBS = -lrt -lpthread -lm
+diff --git a/tools/testing/selftests/mm/pkey-helpers.h b/tools/testing/selftests/mm/pkey-helpers.h
+index 1531e1364b6d4..25909e3b9f7d5 100644
+--- a/tools/testing/selftests/mm/pkey-helpers.h
++++ b/tools/testing/selftests/mm/pkey-helpers.h
+@@ -19,12 +19,6 @@
+ 
+ #include "kselftest.h"
+ 
+-/* Define some kernel-like types */
+-typedef __u8	u8;
+-typedef __u16	u16;
+-typedef __u32	u32;
+-typedef uint64_t u64;
+-
+ #define PTR_ERR_ENOTSUP ((void *)-ENOTSUP)
+ 
+ #ifndef DEBUG_LEVEL
 
- tools/testing/selftests/mm/Makefile          |  2 +-
- tools/testing/selftests/mm/cow.c             |  3 +-
- tools/testing/selftests/mm/gup_longterm.c    |  3 +-
- tools/testing/selftests/mm/memory-failure.c  |  3 +-
- tools/testing/selftests/mm/pagemap_ioctl.c   |  3 +-
- tools/testing/selftests/mm/pkey-arm64.h      |  4 +-
- tools/testing/selftests/mm/pkey-helpers.h    | 21 +++------
- tools/testing/selftests/mm/pkey-powerpc.h    |  4 +-
- tools/testing/selftests/mm/pkey-x86.h        |  2 +-
- tools/testing/selftests/mm/protection_keys.c | 68 ++++++++++++++--------------
- 10 files changed, 54 insertions(+), 59 deletions(-)
----
-base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
-change-id: 20261218-mm-selftest-cleanup-1e7fbbbf250a
-
-Best regards,
---  
-Ackerley Tng <ackerleytng@google.com>
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
 
 
