@@ -1,102 +1,128 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 013D4606A32D
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 18:01:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 00804606A32D
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 18:01:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJ4JI0tj
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=XV2YNuRz
 Received: by kanga.kvack.org (Postfix)
-	id D6F0D6B05C5; Fri, 18 Dec 2026 13:01:24 -0500 (EST)
+	id BC2926B05C6; Fri, 18 Dec 2026 13:01:32 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CF8826B05C6; Fri, 18 Dec 2026 13:01:24 -0500 (EST)
+	id B72CD6B05C7; Fri, 18 Dec 2026 13:01:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BC0E66B05C7; Fri, 18 Dec 2026 13:01:24 -0500 (EST)
+	id A3A9B6B05C9; Fri, 18 Dec 2026 13:01:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 7D9756B05C5
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 13:01:24 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id DC55D1206CE
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 18:01:23 +0000 (UTC)
-X-FDA: 85557870846.13.EAAA2BB
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 07DCC40021
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 18:01:21 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AJ4JI0tj;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 769E96B05C6
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 13:01:32 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id E0A73A8638
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 18:01:31 +0000 (UTC)
+X-FDA: 85557871182.03.F071379
+Received: from mail-vk1-f177.google.com (mail-vk1-f177.google.com [209.85.221.177])
+	by imf20.hostedemail.com (Postfix) with ESMTP id D5DC31C001D
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 18:01:29 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=XV2YNuRz;
+	dmarc=none;
+	spf=pass (imf20.hostedemail.com: domain of gourry@gourry.net designates 209.85.221.177 as permitted sender) smtp.mailfrom=gourry@gourry.net
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797616882;
-	b=AFTq7NlNsIkZZnq6eWklsqTiTEo6IooD2elSCgCJ6HFrB7O3Ds2qkud2mFcUN3IVWz+3ug
-	ZbqQOhLDnNOMhh1hpnpxgUZ6MBI1jyPpINTAqTaIDJMr1Z6o0yN6+q/zCzE2ExtUxcDX5Y
-	ORKj9k1WoE9LDvYqTK5L+mMeI3ZyDYc=
+	t=1797616890;
+	b=VZeeN363NLdOJ0JsTsn37uYNGbnVG3Q5BzF7xZ33nhxNVhmK0gwqgCfsBvREMowRtmQvF/
+	C1eRg6ZoARzPLeV7u/aAjr4/dDyRBbUOdSxB3sy5GSMQSI1srsgIJ7RFq83O6sY3oH+EHk
+	Abklk/uU2PxVegy6aq4PB8kcfRxys6E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797616882;
+	s=arc-20220608; t=1797616890;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=mP2kQRxLFs32LIB6BcJ1m5GBg36/wWV+mgreCWq44mk=;
-	b=Htu49O7p8A4IEkQGgLPWzA/616duleBDZmHLY42Rd3+hzPwMuBHgSyDDrcJSzuYLTL1Rgs
-	5/Ok+wO2wd8UXY6xY9yDpOwVUO9JYDmH83F9tSvhBendyu51f2M8bOPyngYkHyAeO2JwGo
-	zolgo1Q3zqEStutvn8OqXjY2xa1/AHY=
+	bh=xBpEiYBFuqw7Vt8WUlklQKMw8tobzHGpjDI5Vhh+qhM=;
+	b=1LNDPVaCiOt5fyREViAym8T4/eOrl1iKmg9f48uHQsnKNEo7L/otjnXy97TLR06kF4GeMi
+	6TypU3ic1b9wwdW/0ePp6BWsLQdWNDraeWVZ+JYK6nuXvGGIb4e6JPRUiU0xnXz5nHdH2q
+	ygU/l0xLShsw0PI9LD9t+p9bvp+d6Bs=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AJ4JI0tj;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 63B40618D8;
-	Fri, 18 Dec 2026 18:01:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08DFD1F000D9;
-	Fri, 18 Dec 2026 18:01:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797616881;
-	bh=mP2kQRxLFs32LIB6BcJ1m5GBg36/wWV+mgreCWq44mk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AJ4JI0tjgjgsNdwMmCzJLWwyyKJUN2SVpPwfMjfdr3L6uY08+WgyeyDE5/NSiIrLm
-	 h1GD5Z6G8wm44fl0KJ3TJ7TCozVGQFTfcPHAPPdNHEjAith1MFWdUxEYoprFuaznV1
-	 5LPw52Z0ixTB/6cIl+o3le0UHdzExpH/4heY8oeBPwV+Er9wZBBXX/9/cTUs53BVIn
-	 RDMUwvVHmdAHf/qsGIdlzZyjGXS1Zrz0sx2yG6FK5ZPPO+mvR0If7JGwuZma4BFSJL
-	 qYWcEpNEeLWUaFdZc9X12V80S2xF/9Yiz3I5kCHJJ4SqaNS5ESPXd5h+Zv9m/cDylH
-	 2qkBt2vgddeVQ==
-Date: Fri, 18 Dec 2026 18:01:09 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org, 
-	daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com, peterz@infradead.org, 
-	jannh@google.com, eddyz87@gmail.com, memxor@gmail.com, mhiramat@kernel.org, 
-	jolsa@kernel.org, akpm@linux-foundation.org, liam@infradead.org, surenb@google.com, 
-	david@kernel.org, vbabka@kernel.org, hughd@google.com, kees@kernel.org, 
-	mingo@redhat.com, tglx@kernel.org, x86@kernel.org, gourry@gourry.net, 
-	martin.kelly@crowdstrike.com, andrey.grodzovsky@crowdstrike.com, 
-	linux-open-source@crowdstrike.com, linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH bpf-next v2 0/4] uprobes: Don't stall fork() when
- mmap_lock is busy
-Message-ID: <ayV0ZGOfSrMpPRdE@gremlin>
-References: <20261216034126.786115-1-jp.kobryn@linux.dev>
- <DNMI008AK7YW.1EILB8ME2WB5D@gmail.com>
- <af0c8f42-5a02-4c19-9e78-ff5acd6b10af@linux.dev>
- <ayVQdeotgdsx7ZI9@gremlin>
- <1e514b3b-1661-4913-9cb9-d8d32ff5b534@linux.dev>
+	imf20.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=XV2YNuRz;
+	dmarc=none;
+	spf=pass (imf20.hostedemail.com: domain of gourry@gourry.net designates 209.85.221.177 as permitted sender) smtp.mailfrom=gourry@gourry.net
+Received: by mail-vk1-f177.google.com with SMTP id 71dfb90a1353d-5f0389a4086so1346764e0c.1
+        for <linux-mm@kvack.org>; Fri, 18 Dec 2026 10:01:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1797616889; x=1798221689; darn=kvack.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=xBpEiYBFuqw7Vt8WUlklQKMw8tobzHGpjDI5Vhh+qhM=;
+        b=XV2YNuRzEq4kjfpOeS7clmHGb6BZdciMfi8EPG0DH1cPPXo42TFZHnjd6Ww3kr1zLK
+         JcHbwAXtBnFwTSd17ufN3TicWz9PW8ZGI7mmr6CcBZEdxhPraRQatSB3CNVDe3uRaU83
+         JXPOTnWntkCX0meVoDJKaKxYURUBjfK134x9D06SP8VKpDLmZMY+F+kZBdEHx15YNwOE
+         WGFcwIUrNrldM1AgA+gDXvFmQCf9uPdf5lhzOEFXX8WMJElmPzRGZQH5Ncs3SDC46oXK
+         2m8+jZrS+jDo4CEL4pNxG63GLsu2H8ivco2Ky9Jr7TMDtPG5uZAmht4CP+r6X//zBE8d
+         mqZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797616889; x=1798221689;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xBpEiYBFuqw7Vt8WUlklQKMw8tobzHGpjDI5Vhh+qhM=;
+        b=TZJP3eProAwVvuEyo08QAtyDVRqb7O/AdJ3MLahRPOReKw/QSYdXoTiOfML8eS1S0A
+         ZqmG9re/C8gajpnMIsIGBvlDnyleu6SfFyRZZFmGX4bdffe8y0Vz2eJ90wgWdLbulDTm
+         1AZfrE2wBbBWvCjvsi2de9EXOg7PzHprZ06xvtewbvUG/qaU2E94LMcTvTFma+Y4ms0g
+         0gP8Lj5gdp/4Wij/DbRVX6LcWnLhTchDId7C93hyEyR6yOO0fjupf6ZDZkRTtizPrRLy
+         pDQFLOgrZ4bJbJjFd8ZXYkQXjIifwbnyEF/YBQ9+KMGz2kCeXCJzTijqCHoYV2hObOu2
+         3efQ==
+X-Forwarded-Encrypted: i=1; AL+hErHJA2xF55H+hD2kYOGyoR77B38RoHuKa18WpCjkVVqht0V4SFtx9VqrMsGNjPjcIPlYh0BgiyrrAQ==@kvack.org
+X-Gm-Message-State: AB4q+uFkS6nOK4Z06MzTcOnsyoSnYHsfFckzpaIwOW4TQY+5kHMff/T6
+	WOVYKgqTcdZe02F8lZDcabPK4jdx6/JRA3zVPYOkNPZRgM+hdMZq/o7D5srS1+9LaBY=
+X-Gm-Gg: AZFdTZfDXY41N4tl2T1QcoCSuNF96YF6DKnL7QVst+RjQclGJLi8HKrWUzwI0PJIGrw
+	v/H98o18wSxI5hXpAxXBkgjCP5gLu7plxlJj+ZL2MUmebnyz5uuI+c08kzOgvQpgb1meyC+d1Om
+	Fa2uZKVPXDuEyhvWiL7Eik76zq4Rtye47rCwe+Da31LPhrm4FFZKZTvpJGI4ykBII//kMO6kexi
+	hssG0KjlEoeoV3Mn4wdR0p337hgbQO1twW5oKydXL420lqWoRr0ZFCCAcJ6mml0rp5IeoylwahF
+	+oZbQZvdbRj85BpvoybdWBwqcZ1b12bWIwEzTA2GxRcDMZg5ng/CXILpJzwD9kGRHHUQHRDmZvz
+	8JbyhUMHnPBvTOGKkpRvb2IfKVSULdzead9HAesOfBLY1zlHn1qykzdWUUGDE4bEdmVnj9lsRjx
+	4gZ0yqyNm5WpFEASGJPYJyH1XsadGtGzVj3OP8MHgE8/9dLpERUDm5m/Pp66xjdjU4g9bBQufVq
+	7SXI6LE3bljsorHFHedOcXFxChAZN0Av/h9h1Ekct1t8qvTuShhWeA7REeASCvJz6Y43QWcm0td
+	qKFtlZlqHfuQqI/DiUhJkg3BIS8v0zNbbbnKpITQm8mV8eVFLBNV7F3V/y7HzpLOm0AYBuXGlpM
+	M7ehXWu24Nk5JE7BU0u1vkXepTNI=
+X-Received: by 2002:a05:6122:181b:b0:5ef:ce10:db6d with SMTP id 71dfb90a1353d-5f1bfb40dd6mr3115372e0c.6.1797616888800;
+        Fri, 18 Dec 2026 10:01:28 -0800 (PST)
+Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92435824798sm74819696d6.32.2026.12.18.10.01.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 10:01:28 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1e514b3b-1661-4913-9cb9-d8d32ff5b534@linux.dev>
-X-Rspamd-Server: rspam04
-X-Rspam-User:
-X-Rspamd-Queue-Id: 07DCC40021
-X-Stat-Signature: 5h5ejrs4w6km4314fyd6au7a9nw5btj8
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [RFC PATCH 06/14] cxl/cram: trim freed pages through page
+ reporting
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Arun George <arun.george@samsung.com>
+Cc: linux-cxl@vger.kernel.org, linux-mm@kvack.org, gourry@gourry.net, 
+ jic23@kernel.org, dave@stgolabs.net, david@kernel.org, ljs@kernel.org, 
+ arungeorge05@gmail.com, vickey.nitt@gmail.com, gost.dev@samsung.com, 
+ Vikash Kumar <vikash.k5@samsung.com>
+In-Reply-To: <20261217175353.3734845-7-arun.george@samsung.com>
+References: <20261217175353.3734845-1-arun.george@samsung.com>
+ <CGME20261217100658epcas5p4f578c84b1f8bd82edd0f3135dad0551e@epcas5p4.samsung.com>
+ <20261217175353.3734845-7-arun.george@samsung.com>
+Date: Fri, 18 Dec 2026 13:01:27 -0500
+Message-Id: <179761688786.3888756.12155604319022545614.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Stat-Signature: 94fummhrhsq41it3158i71e6kuqbxyrm
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797616881-429726
-X-HE-Meta: U2FsdGVkX1+caqJKwU6Ho53fVl9uQYv9oPsNizAWoEmhMqTK96y3ktAmeXvsCpg1y4s6ATccsYrOfNTAyOEl02kswTIP6aWpWccbKjvP9m8qmBVATgTo4/GKnZByH1nXegobHgiJOuy6pNRUiOwKxKP9UQas8bxnFvaPdtBNvGpIIqxq+jPyixOHF5JZH5UMGsVP0x9imvfnTJrDQkouYfIu89LFOXsAWx+PFJ7iVFlrefElgP6bgVjQMaHDx2vSE7ykWjYqEqTj9sSvNtyE3UShk+wxtF8bVUcFQpfLFpA18LhLagMEfHVJ46DVl27kgLLP+G7IvNUSemh9cpYANLhJuFQ0m/p10UUvrXyeyYU+4+HFR0d9yAn2EmN4tqAT4IguaEY+VYgFN5tX5ean/k8ia4KtI/UjGVcDk9+aKgKedcwpCiiHZG8/rmqnQVfitCQYFzlWcZQQjrH66NSrE0JVeHfJyx4nyS4sykSterVwgzAhA3fi+jSPnYg5nFbsEaPxXCdbI11GMtRFM5612w5hC1xeHKldLz2h0bpLXmFdNtGmBFnrcRYVlVGEOm4sgE626SoOnt+umUBtWMkXqylE/wxylkzjsnTFSwt6SyPt60MLhk9RneAniPJ3CIs8p1fDF6b2DbIp6HR0zEnh2TtSjJscFjjbHWBo2Fd8iMk9q0e7ds9nhgBndKYtSsH2hjkDT80c5eSlDxuNk4tMkxE/pInPu2aB9GAmmLuCnTp2G+zlOcCzHOgbK3m4OVH4rm3oHB+byJztxbonennGiWI0BMEdZtiPbD/Oe4niYG3pyH896xhi1F5BFISI5QgUO5IjSRdBRb0vGlhUYLZnRh7aXkYB1LalrjLoIqOZVqKaMgz/CAZP8jjle/qqi/hyrAzHevOc2KS3PSwBWkqfZaF+j2bsxo4N6WBMPJ7JvOVIO6hAn56hAgMOUf1X1KWMUBnpv956q+qruRgGBp+
- xcRssQ8x
- Gsjsz0jOIhLm9mTxuM7Off38/aER46QlxK7VpZgnlQumYiS5ECsz99C+EOqf5OUyLOfdrGrAk7HbMrQ+4jZI4cUe5oofEC+VrNnd3Ge+bDht8Q+pipRNDVhtF7gxjebc+KJqaqKLt6MboiIyE+Yfp03LwdkGTydRX2c07L3s3qr6j2qei6zpNHg6iTqn6UHivwEJaPIqL8F+B/NoKyId/KKRNQlBk9cSE8MnrBu2Miv+M3l/CF91tOTWr6l9onGDdklMt01nn59x7H44G3qAUF2BDXxv3/QtYLs9rLwoYdjfwcFrC10vpY7l/jDnqpWRUmuQQ70sNLhF4XUHhlfQ6fHBptmhyUIpnid+uu0dzf7aXykR8+ZdNq9PpcaGQinCfLfKDFFaczSMim9Py5WzfFU34E/RoOPYj/dxg8FH+q5+Jdc11ELpDZ+b3Wh26HHph9nd8iq6C6ONkM39L9D1iuCOl7yRdw56HB+7KcZj84o5GMZQqVKsX6zshZ4pfPT9Kp1SoFZrcVAJdxRG1S1+AOIfnooFpU7SopfxYASVnp/lgfqM/cDWQlHx3ABCRaXC+iwqXQKVUVCzjfDZl2R2uMwtKsMWrRiTKkwM8
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: D5DC31C001D
+X-HE-Tag: 1797616889-580499
+X-HE-Meta: U2FsdGVkX18AtcEhV6zP9ftEUTX2iXa3X5KTW8DQ1KNPHtWwzTImqxZSZI13qG7ZTgfGe2mcgSeiyeRpsJWa20atw7nvm0kcKeaDZEgHILL/n+L0YWFwQNhu7cI2Tji91ho+rXBoQhFFUCE/iNXBAQwSflJmEjHyCNZEyNXriJTDyuLU1xKa3xjMw0k+FgvHAKkSifXfmnsMuOHDtJhFxQkwIr+nbNSroXuWrEQNbWI9edEUB3Mc5uk7bl3kHLKs6t9AF8OdAju2XUXabXuUO3ro5+Gt0s5YOFIqe1qF7eeP3JWYaUlHjMDZsMDx/AsgbhlZH5R9rtvdJHpisFowXR+KcGnRajhCtYPuAbWJafVLcb0liqT05Vpg4dcFW4mVlrmXR2qPB5/9pLYC8xumMJgwZ/O+8Fl0LyFyuYma9NysH+KzZnLfOlBBvXrkinDr4NF6C9i/6o+Pqc4Cgqi7lDIgOQPWN/6JWaQobqTfY2tgZ+DRfxCw65wl1Esl4G59NibCSFAfk7+5zIw8LpO08yq5eJYqrVaiCedShEmcwTMMvlMkkZwUHH71fCVZPDJONiPdyP69yajvpprd45hILX5IdtQ4J7MP/RSf9UuHNGWnh3m8uq1yTZNu5SdoTxx7FiXpLo2YpXBl/JBK5gmQNoegnMIrP2YaNDje/FKJDuXT0NkXFyrLjOBjM5uKBx0NF9vyhdH1KJGMD2HBYftQYAaRpNZ5JEyUyaCi3Q6eL4fDOMNhw+9Xbp9CN2eKYNDyUBmO6z4cJv/jWxQAh+kip3M5/TRUS93ehSTJIRQh7Rpl+yyYuSJMjZBNlMGvnIMDYvVtvHXWlwC/5eK2+LxlDK9mjxKD7Jp58F/xbcfiVKxryTs+YyMdygX/lHDwID1cOUsvv68WpATa2YFUZPtHJQZWLf6rXU0QgK2FT+nk6KZO6kxKUGOahLOJ+HAhpwdmVb+i9ntoiZbrnMAGana
+ 158sLOnS
+ ubAQv5lK0i3KNPFPX6BPO+qThkb3psril8TBcT0JrR1TCSuYLU4QQbNV5jhiQ8tkqz/Tt6BsYWP4BYv7NmlWD35/HepDMfNR/CjsAKGcPBisxQyWMHhUhJRQiycV9cCL1T7jUcNfgfyg5vxoYhdCpd6G2c9KVct5CGkwUmIoIDt2ojOEFZitrgkD3actt63pfscEEL73HEa3hVx1XDw1T+vBD14K8zS3WT3ywWluhY751EG7RBZMx7cd8wlBl44qg2arLIlrJr5kqKf5ZeruA2NiN+iWuJv9vMsVrl1g/8O1B3IWT5ITmaq4s3VgxCOfzUGWafm3kJuB3aXZOXVL6H3swNQ5Z9jO5uyx6qUkqtfwCnZG6o9TkJqH5a+XnZi92BuXu6YqqSS7SJm0wIqcZoa9SvcmiOyyBJpn8YMBkbgZqfsRefkckZdgNzkasQamBx1yw1soistrs6VdLBewz7hGISJ/GnMFpVoZHjEANstqkoOcw94WK2uQk/4sqshGuCp4sSEUHDnRtQAJUYK/uDXaMNYhqJL/0+pRcpLmm4hcw3N8AU1emVmcw2OpdS4XcQivs
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,45 +131,80 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 09:54:06AM -0800, JP Kobryn (CrowdStrike) wrote:
-> On 12/18/26 7:26 AM, Lorenzo Stoakes (ARM) wrote:
-> > On Wed, Dec 16, 2026 at 05:25:05PM -0800, JP Kobryn (CrowdStrike) wrote:
-> >> On 12/16/26 2:08 PM, Alexei Starovoitov wrote:
-> >>> On Tue, Dec 15, 2026 at 07:41 PM JP Kobryn (CrowdStrike) <jp.kobryn@linux.dev> wrote:
-> >>>> Just as v1, this series targets bpf-next so that BPF CI runs the selftest.
-> >>>> I can rebase onto another tree if preferred.
-> >>>
-> >>> Once you respin the patches 1-3 should probably go via tip tree.
-> >>> Later selftest/bpf can be applied via bpf-next.
-> >>
-> >> Ack. Will do.
-> >
-> > Is this targeting 7.5 or 7.6? I'd like to have a glance over before it goes
-> > forwards.
->
-> I would say 7.5 as long as timing permits. Also, once we agree on a solution
-> and it eventually lands I think it could be a backport candidate. Thoughts?
-> I realize I should've probably added a fixes tag.
->
-> Take a look at the overall approach though and let me know if it's going
-> in the right direction. Aside from fixing the bot comments, the main change
-> is that fork() will no longer allocate fixups. I'm going to try and use
-> SRCU to keep unregistered uprobes needing fixup around until they get
-> resolved.
+> +
+> +/**
+> + * collect_node_free_blocks() - hold free blocks out of a node
+> + * @nid: node to draw from
+> + * @blocks: output array
+> + * @max_blocks: capacity of @blocks
+> + * @nr_pages: out, total pages held
+> + *
+> + * Return: number of blocks held, 0 if none.
+> + */
+> +int collect_node_free_blocks(int nid, struct node_free_block *blocks,
+> +			     unsigned int max_blocks,
+> +			     unsigned long *nr_pages)
+> +{
+> +	struct zone *zone;
+> +	unsigned long pages = 0;
+> +	unsigned int n = 0;
+> +
+> +	*nr_pages = 0;
+> +	if (!max_blocks)
+> +		return 0;
+> +
+> +	for_each_populated_zone(zone) {
+> +		unsigned long flags;
+> +		unsigned int order, mt;
+> +
+> +		if (zone_to_nid(zone) != nid)
+> +			continue;
+> +
+> +		spin_lock_irqsave(&zone->lock, flags);
+> +		/* High orders first: one order-10 block covers 1024 pages. */
+> +		for (order = NR_PAGE_ORDERS; order-- > 0; ) {
+> +			struct free_area *area = &zone->free_area[order];
+> +
+> +			/* pcp migratypes only: skip HIGHATOMIC and ISOLATE. */
+> +			for (mt = 0; mt < MIGRATE_PCPTYPES; mt++) {
+> +				struct page *page;
+> +
+> +				page = get_page_from_free_area(area, mt);
+> +				while (page && n < max_blocks) {
+> +					del_page_from_free_list(page, zone,
+> +								order, mt);
+> +					blocks[n].page = page;
+> +					blocks[n].order = order;
+> +					n++;
+> +					pages += 1UL << order;
+> +					page = get_page_from_free_area(area,
+> +								       mt);
+> +				}
+> +				if (n >= max_blocks)
+> +					break;
+> +			}
+> +			if (n >= max_blocks)
+> +				break;
+> +		}
+> +		spin_unlock_irqrestore(&zone->lock, flags);
+> +
+> +		if (n >= max_blocks)
+> +			break;
+> +	}
+> +
+> +	*nr_pages = pages;
+> +	return n;
+> +}
+> +EXPORT_SYMBOL_GPL(collect_node_free_blocks);
 
-Hmm but we're talking about quite a big redesign in v3? It's last working day of
--rc7 and you're talking about a respin right?
+I think my preference would be to re-use Free Page Reporting and
+mm/balloon.c rather than implement something like this.  Similarly
+i think it would be better for a core service to implement this
+so it's interface is general rather than driven by one particular
+driver design.
 
-You're also putting a bunch of work in the fork path too potentially here in
-dup_mmap().
+Much to talk about here.
 
-I don't want any of that merged until VMA maintainers have had a chance to
-review it, and Linus said to send early and not later.
-
-So can this wait until 7.6?
-
-I am also on holiday from, well now at least in theory :)
-
---
-Cheers, Lorenzo
+-- 
+Gregory Price (Meta) <gourry@gourry.net>
 
