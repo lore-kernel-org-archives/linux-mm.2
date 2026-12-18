@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6D912606A32D
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 20:07:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 57F9C606A32D
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 20:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N2AMldeq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJBXfD75
 Received: by kanga.kvack.org (Postfix)
-	id 4521F6B06D5; Fri, 18 Dec 2026 15:07:38 -0500 (EST)
+	id 2CCBD6B05D4; Fri, 18 Dec 2026 15:08:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4030B6B06D7; Fri, 18 Dec 2026 15:07:38 -0500 (EST)
+	id 2A4416B0643; Fri, 18 Dec 2026 15:08:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 319D46B06D8; Fri, 18 Dec 2026 15:07:38 -0500 (EST)
+	id 1935A6B063F; Fri, 18 Dec 2026 15:08:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 0A1EC6B06D5
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 15:07:38 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id F0218A0981
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:07:36 +0000 (UTC)
-X-FDA: 85558188912.27.1BDD278
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id EDAD76B06D9
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 15:08:00 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 8ABA3160926
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:08:00 +0000 (UTC)
+X-FDA: 85558189920.03.774FB3A
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 4A5E6C0004
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:07:35 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=N2AMldeq;
-	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf17.hostedemail.com (Postfix) with ESMTP id DCC1C40018
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:07:58 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EJBXfD75;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797624455;
-	b=cHhKwv0pLdw8sh9phX89CfwbYf/fvA0juOqX8PsVrd53j4zLObS5AuyaaLpYYNAD0D+a6p
-	AotK/PAbrLeTFocA5SaUGYf9cn6xNhEtgszw+Q0fevbUxHu8CIAsbK5SSoVbmY0VYn5buN
-	7XuLdqL9Br4OQT2jY1bQHEh9W6vWnx8=
+	t=1797624479;
+	b=UDY9r+eSR42LCnRC8p0qJKKAqiWB6AbLTBDWA9ELpRUUm9tsxYUqMTJ9kGPiShZVF4B7oi
+	n/cpTn4UjdeUUegSlA0gspU7o98D/6Ls2LveCJIIARdAvsFSQXYcWILU38VtmvrCZSAFOv
+	WsgQA+n7Y6Fg3V5wQmYGT67CZJxHdWI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797624455;
+	s=arc-20220608; t=1797624479;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8Pf+U1qr9bhl/C1hEvZdvuH0zyFfVTLWFY7xZ0CfXGI=;
-	b=NuIzR7JGmIfpAate6yCGuvfd4V2vioTTzCugrd96oHtxEKNk2nPtVBABYAbZ3aHWngscih
-	LG+WRtVi3S9utH8SfcjCWa/+HhX3s81MWk4/02lEpLcpgLot3P2Zm1iNGlfqN1g6rgJ3oJ
-	9Da6/vDfUpwNwYGJ5ocLRX88lI2U5ac=
+	bh=glkpRwCLSXMBPFj9qOcHjJz3WmNQHAlcpPuIf6iKFj4=;
+	b=UkakKfUqQUzW9amRe0xz7BkyVTEFtDYmfOW3llccFS4dlAfz/8XsmImjDbpilqXc3yprh7
+	q6AMI/IzcyqFAzKN2NP3L83n2OM7MoVRKUNRevQpZYC0j1Vzjg1mVQB8BrAYbiI7FKkBpT
+	+YuZ+NU32aVwNf7xsm7PBrWJ7XCK0Nk=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=N2AMldeq;
-	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EJBXfD75;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E2E5F613FC;
-	Fri, 18 Dec 2026 20:07:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D07461F000DB;
-	Fri, 18 Dec 2026 20:07:33 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 73DD7612B7;
+	Fri, 18 Dec 2026 20:07:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 573F81F000D9;
+	Fri, 18 Dec 2026 20:07:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797624454;
-	bh=8Pf+U1qr9bhl/C1hEvZdvuH0zyFfVTLWFY7xZ0CfXGI=;
+	s=k20260515; t=1797624448;
+	bh=glkpRwCLSXMBPFj9qOcHjJz3WmNQHAlcpPuIf6iKFj4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=N2AMldeqGsfJAWh2VFIPRF04jo/8HVBrpR3Agdsc2O4yrVG9y3Fhnp3ukpImTg42Q
-	 I3ZrycO1oEItcjpeDZS+gB8VIhDuaIvsfbWmkc0jSU98j6gQpDyvBQ2gqHjlTpnmN0
-	 g9VM4lpeo7pbVPGLrOWw8w5d9A6uGgzXe/rxIa1TBGVmAVKwcbFFNUOS6bgUMjOLw6
-	 +quK7hqicvuNBoPkXoJ9jZxq5STu+sBII9osMbFjq9nS1yesHOHMcKsqXY632o1Lde
-	 aoSvTCw8uWViyBpzOO8K2AxvuAt+IDrejYXkY0d1d4TIMyM8oU859nCb1teNEniWbr
-	 KQVP3wU0W6UcA==
-Message-ID: <sashiko-outbox-278619@kernel.org>
+	b=EJBXfD753xm05hPkahKDhj/OkOOpM5JSJFMqALbCNGgB5PFsKAdLIY11yfJNKadkx
+	 H7vfIRX+holu41oZmrbbKlOy6Mmh4cwo7DppipJlnx2Mz4A0Z/W6BHkc2KPDjtozdg
+	 oGhz/KuH0B8l4GMxL7ok0ZVkQ1wFB6opcvmoRKJ48Fxup0SRlAfhGaY7/irb6Ez2xy
+	 XCGkRnLFwf+F8RKS2T3WdOMZkip9+ypJLJDpWQLxpBGxj/YJWADA3jO2x3A/hjuGd7
+	 iHIpGo4wFYST+ORU4qvkHdHzsRiUQeeLttrjetB0JyFWu33eNQgdql0yn75Bxfh1ep
+	 UBNDcrkMl5J5g==
+Message-ID: <sashiko-outbox-278617@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 77/83] selftests/pipe: test page faults on the
- memory used for pipe I/O
+Subject: Re: [PATCH RFC 73/83] selftests/splice: test splice() from a socket
+ into a pipe
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -75,26 +75,26 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-77-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-73-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-77-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-73-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 20:07:33 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 4A5E6C0004
+Date: Fri, 18 Dec 2026 20:07:26 +0000
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: y3egxb7okad1kkxpqpwekrm6eacgj3pa
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DIET_1,
-	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797624455-347083
-X-HE-Meta: U2FsdGVkX1+bsj4k9V9h+Vyvn3aeehmU83Xq46Jkcsd7F7UctD9SF/HtV3vVpbAxXgqtMonRHamQCt7rlLeNmZDB8DvFkUsiksUDqEZDtsENFGz9Ep0GK5cd97L+thLXcSmfxX/AHksyBEDWd9gKzzqY8M06RqzZjGS+7CZCJkW5hyiLiQvWeR297cYBzwViAfjvXv0xTfvd4cRiD0jkGANuW+tNq2T2/v/Sfp3UfAWLoDFAQBRISU3x9OEhkQiL0oVecDTML+B/80ymuNGNK5pAWWgDOvWxZQA8RVmEH+O+Ol0L0wJ+fcgQQVbKgMZ/5/4LydSpCQGtrsBfgjvP+n4sqmxiO4AHK0mTeHUmA4XlgUfsgceBlI0BdpyOL2wodbxILV2MpNVuESiW08PluSSGayUE2cOaYnJc9I9uhM5ls0gyHEkmZoaua/KvEOxfGp0Z3SAe/ygklVaQHS0EmooBH4XpPnzcOW83hks6lZLXj3NNbsJQvTiQR8uGBCp/whPA8pa1z33gkzC2bY/AdY/k6RJ4ob+jkDtA/9ToIbIzWIPxm5Fqc1lmPsvFMHzQdnJa0v7+k3p72yBWP29KIf02kZ5NAaA+PbZDUxEZ/mtq+33vKq+h1iwfCVM+2sUrXm7IXA/EjRYnS/Mdng9FPS4SDKWtS+okL1x/drfk1nKB0SGaf6zcsCZJ2v1cXTGZUr3EOHD7Dyr3jafcOLMv9InAHdP+gX7UaR1mTlqb+6sqhJNVIMDbUOgzr6a4LTIoEjrEo4rTttbjkCGRCwhcRjhBiBhQ7fBjuRVKUdVqBuFE1yyU2nqy0JGXcbub/I3sK2TEqf8+RK/ojoj5Dj7DvZiRMM0lldop3TLvxu+7rCkyOA0i3U/isDXeQ0Wi00PTgqThNcQCgeQxCyINOIqwg7JMTh5JoUK/gr5eXMyVpRExrvyx1LrVSHNvRYIh7yL9HV5LQUT3YgxmTKLu5/q
- 8E3+K0w+
- xkf4EZqfHGWp0XqvKJ1afN6bRzUvVWHjui9u5dznI+yRaVEC88+RHEJiyQYrKOvvoVuac/VVTRnfTHcPTJYrMiDaLRPmBLjCLrhyn6vtma5gQ4TmgtEVJAbysT3qcQcOldiJgs4QmNJsi2lkhd2phFH44ezkvKa8GBL0+z+hdumWWX/mInpTHf+NTYEw5hnu6DWIonfaemeHnCaj3jyXKYDtfwZq8zcYZAthe5xcq1lLtQmc02BlLV3O0vx4zkRLE08RNQNji3uFXgMoqwemhlimQaQw7jC24avAz4bJs66rW8XOgScnVrtePNW41lUIIGHgj5fFVw3Ag0CNb/ZriPwbi+fX8XsqVMoAlrtJrnlN+KrOadD5OqNg6Rotu+Wxn5GCoJbLY059VmVxAWJdrQGHY+YFfiP0dRrb33cPvHTkYtGsQrogsOzpqxB9z3YuBfoe4lflt7IOPf0C7rTpgKfvzMVSqTF84kfzZkzLDoNZAgpMZryj/7NdEkoTsck9qQmvVsKQOACDsx2ePrme+RalDyP5klpojDxbU+o4qlKuWr9G5PzhHkiQ6g/Ygdj3Sfp6SjsJmgtWIC3iLajbGLG+wM7ipqJ0SCCtzarJjC54Bx9eDYUT6Ar1t9j846OVl6N6dE25Pshs4CauB0+hnZA+mON9y+7SBY+IPF9dBlJJm2AAvZERJNHynM/6c39/EIwRz/SJDfAqc8Nte1BVjZo9cqkl/ZUpX3jqg6dw6ftfhUskjk6s654vwEKzTiXHTC2SoA+AE7DyKgCr90JMjIpiciA==
+X-Rspamd-Queue-Id: DCC1C40018
+X-Stat-Signature: eqiy64ipf7ugwfjqt16jr3dswg1rqtzb
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797624478-10120
+X-HE-Meta: U2FsdGVkX1+ga8+KUvnti2ElOJ0SX3bt4SOqtoehTmwYmb1WCkoXl9sgz9BRWkmLfIzqsUQIftlG1pIMDmeBV7bMU1K5cqQJDORpiVTCsKicvdqmTSNdw8SYbugpZDWdr1zc4xJ10SKSMh0+0GJ0WA1PMpXZsOFo7xfHue0eO6fO98WO8lspIeIufnkqYAzSiBnC212OizSxxITBVsSnevSZLcFVMFc2/oayezZulqfFENMno9AA6bRD6+LPHEbVSMYy+zUqmDi26eG2za9wsji0CqjFbJibPoA/ED9PC8poZXSHESgXWdh1kquAWVTuZpTy5qIRkWCatzq/P+qfuEt2RwYKIm8w0VLKodbtQ6cCBGxqLuj5trZx+tNraxyDwFBk6BbPw9B1TTZa/vNSEQfq2Dng/4Wusyn8yEhly2tuqnNl97QZz0WZtzc+gUqa5tJwASB0s/ZWaEu6STtaz/n7Vcsiy5L57+8RZN28HXzLEONlaexnxcBNssDT9O3xLNC1dkx/dNfR0g+UQlhKpfqvaLH7en7p1/2tiGxRNOwVm1XSRRt1mjgE0kXJ9lDDOEIGtdzjHPmhIgQA5ltGGVnAX/aFkvfwsQqQ4XivbHwLZOHRZtvZRhe9daF0MYy8z39yIBrM6zEeewgw29GdUBVKPA7vec7OWhvOQg+NnWqXmvnpSV/fH8nevczwkRfkDwJnbp/WjdQr3IQlJNyjUROalLrOPpC3kHRl3K5wfjb93TJ6C859e1jn2+hOFcX+SA6M+9YCSVk6yLCie5tanVi91wIIlCCp7Kq1s+K3ZB+Bi1IQQcjdtY+ttnXgmS0Q5iDS/Qx4d8/Pn0GnxNLe/yU6ut2PNSRtSycd7FGRpLx8towpIKcbhAZnNxYGX1nHAphQvP/PRJfJrlSU3LlykKVpOCI/IFJ5uDMQEzmDwN/KugPdmjF1Dib+Q1Z+1ERuqhvKUmDZkrrfIDG6Ap5
+ 3ZPzq8es
+ 64h05n/zlXRfdhfs6GnYAboArA4H159JsdrO1GlnEKDqpp885kqjiwtqgSxiddOQmNV/7u9TnyLasIywsT2L9Q47uIM4WzJFv1HlJilGV06Uw3p1A9p+k9RqEZ1Z4wCPZNT/+q9jAOmcOcczG+7X4nVK0/Vw1NWlYCmjiC0ud5eaaqQLK0Wc6CwCB/xZR4AKaDPKpmPueenkGAqIv0AJzn5waBanYxeMx/ujw4OatrkdOm/ilIKIF6Qja6kz4MZ2ftJk2RKgb35bMvm9PSZNSm8+9UkU8r5udd2dv/phSMJCozaR8fWR7AlsPnG0X8DOcsFj8PA1ZRsWDyz4jbW2sPP/p+xKqPWgxROnF80PFTf1tQlwzpn1dmquNscdgbcTZ6xvFfsSXghsI6LjF5OJaX6PdN6NgEow/iV/0dP7KY6lEpaOX5Tk9ZYVZemkp4B/KwH+yS++qClqUz6K/LfMMaK5JXS7Q4veU0iH7vImOjt3Mqlw4ULElV9qapxn9P1f3XmDF34ZwXxakbxh+ibHpmB0q2DUe9hU7h7JR5PvAIc2l+fqZyDVXcLKZ3el0HohNucskcy7VMd9AojH7L8lxCBEqiCu9pjw44YmPJX53coCJdjgE3/JU45rlkOoN78Ci/NO3mJXJXW+F5bm+lY/0IDAXNVTrwAcI0XomLopG/p0Lb7V483teRrT2fuNpTRC0S7pMVJhgy+E2lRTeEW+VzYUP1+l5wzDITLJ8selyI3Rw8qJccydmRehkn7IjCBxkoBRt9Ms7Wx2OG+c=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,240 +103,218 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 9 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [Medium] selftests/pipe: hardcoded NR_UPDATES fails watch_queue_loss()
-  on >4K pages
-- [Medium] selftests/pipe: unguarded F_SETPIPE_SZ fails unprivileged on
-  64 KiB pages
-- [Medium] selftests/pipe: SKIP() masks failure in
-  read_waiter_loses_tail_once()
-- [Medium] selftests/pipe: uffd race in write_faults_wake_reader() &
-  write_merge_whole()
-- [Low] selftests/pipe: watch_queue_loss() fails without
-  CONFIG_KEY_NOTIFICATIONS
-- [Low] selftests/pipe: duplicate wait_sigio() as got_sigio() in
-  pipe_fault.c
-- [Low] selftests/pipe: blocking userfaultfd defeats poll() timeout in
-  pipe_fault.c
-- [Low] selftests/pipe: stack test fails on STACK_GROWSUP and narrow
-  stack gaps
-- [Low] selftests/pipe: forked children can deadlock as orphans on
-  ASSERT failure
+- [Medium] selftests/splice: SMC UEID leaked globally on setup skip,
+  fail, or timeout
+- [Low] selftests/splice: assert instead of SKIP on pipe size or socket
+  family limits
+- [Low] selftests/splice: KCM lower TCP fd self->aux left open in
+  close_* tests
+- [Low] selftests/splice: rcvtimeo_second_reader() accepts spurious 0
+  return
+- [Low] selftests/splice: leaked fds and mmap on error paths in test
+  helpers
+- [Low] selftests/splice: orphaned child blocked in splice() on
+  reader_leaves() fail
+- [Low] selftests/splice: send_often() stalls 16-18s in
+  rcvtimeo_second_reader
+- [Low] selftests/splice: unaligned netlink reply buffer in smc_ueid()
 --
 
-commit 8569f1bdb0f7a0d7df7cc2affce8e744dad1b2a0
+commit ae5d297e9d729783e7120f3c4ab2fcc4f691c2d8
 Author: Christian Brauner <brauner@kernel.org>
 
-selftests/pipe: test page faults on the memory used for pipe I/O
+selftests/splice: test splice() from a socket into a pipe
 
-Add a new pipe_fault selftest covering read(), write(), and vmsplice()
-on pipes with unfaulted, unmapped, read-only, or userfaultfd-stalled
-user memory, along with packet pipes and watch queues.
+This commit adds a kselftest covering splice() and sendfile() from sockets
+into pipes across Unix, TCP, UDP, MPTCP, SMC, TLS, and KCM sockets, along
+with shared task-waiting helpers in pipe_util.h.
 
-> diff --git a/tools/testing/selftests/pipe/pipe_fault.c b/tools/testing/se=
-lftests/pipe/pipe_fault.c
+> diff --git a/tools/testing/selftests/splice/splice_socket.c b/tools/testi=
+ng/selftests/splice/splice_socket.c
 > new file mode 100644
-> index 0000000000000..22d02e73327c6
+> index 0000000000000..200f0d2a5fe23
 > --- /dev/null
-> +++ b/tools/testing/selftests/pipe/pipe_fault.c
+> +++ b/tools/testing/selftests/splice/splice_socket.c
+> @@ -0,0 +1,1576 @@
 
 [ ... ]
 
-> +	for (i =3D 0; i < 4; i++) {
-> +		size =3D i < 2 ? def : 4 * def;
-> +		ASSERT_EQ(fcntl(self->wr, F_SETPIPE_SZ, size), size);
+> +	sv[1] =3D socket(family, type, proto);
+> +	if (sv[1] < 0 || connect(sv[1], (struct sockaddr *)&addr, sizeof(addr)))
+> +		goto err;
+> +	sv[0] =3D accept(ls, NULL, NULL);
+> +	if (sv[0] < 0)
+> +		goto err;
+> +	close(ls);
+> +	return 0;
+> +err:
+> +	len =3D errno;
+> +	close(ls);
+> +	return -len;
+> +}
+
+[Severity: Low]
+Does inet_pair() leak sv[1] if connect() or accept() fails?  The err path
+only closes ls.
+
+The same pattern appears in tls_pair(), kcm_pair(), and stalled_page(),
+which return early without closing already-opened socket, bpf, or
+userfaultfd descriptors or unmapping the page.
+
+[ ... ]
+
+> +static int smc_ueid(bool add)
+> +{
+> +	char eid[SMC_MAX_EID_LEN + 1], reply[4096];
+
+[Severity: Low]
+Can reply be unaligned when genl_talk() and smc_ueid() cast it to
+struct nlmsghdr, struct nlmsgerr, struct nlattr, and __u16 pointers?
+
+reply is a 1-byte-aligned char array placed next to the 33-byte eid array.
+FIXTURE_SETUP(sock) calls smc_ueid(true) for the smc_native variant on
+every architecture, so strict-alignment targets can hit SIGBUS or UBSan
+alignment errors.  Aligning reply with NLMSG_ALIGNTO or using a union with
+struct nlmsghdr avoids this.
+
+[ ... ]
+
+> +	if (variant->smc_native)
+> +		self->ueid_added =3D !smc_ueid(true);
+> +
+> +	ret =3D sock_pair(variant->kind, sv, &self->aux);
+> +	if (ret =3D=3D -EAFNOSUPPORT || ret =3D=3D -EPROTONOSUPPORT || ret =3D=
+=3D -ENOPROTOOPT ||
+> +	    ret =3D=3D -ENOENT || ret =3D=3D -EPERM || ret =3D=3D -EINVAL || re=
+t =3D=3D -ESOCKTNOSUPPORT)
+> +		SKIP(return, "socket type not available: %s", strerror(-ret));
+> +	ASSERT_EQ(ret, 0);
+> +	self->rx =3D sv[0];
+> +	self->tx =3D sv[1];
+> +	ASSERT_EQ(pipe(self->pipe), 0);
+> +	signal(SIGPIPE, SIG_IGN);
+> +
+> +	if (variant->kind =3D=3D SOCK_KIND_SMC) {
+> +		bool fallback =3D smc_fell_back(self->rx, self->tx);
+> +
+> +		if (variant->smc_native && fallback)
+> +			SKIP(return, "SMC falls back to TCP");
 
 [Severity: Medium]
-Can this F_SETPIPE_SZ call fail with EPERM when run unprivileged on
-kernels with 64 KiB pages?
+Does this leak the KSELFTEST user EID in the kernel-global
+smc_clc_eid_table whenever FIXTURE_SETUP(sock) skips or fails?
 
-On 64 KiB page systems the default pipe size is 1 MiB, which equals the
-default fs.pipe-max-size limit in pipe_set_size(), so growing the pipe
-to 4 * def (4 MiB) requires CAP_SYS_RESOURCE.  write_fresh_big() has the
-same unguarded F_SETPIPE_SZ of 64 * page_size.  Skipping on failure, as
-read_batches_let_waiters_sleep() already does, would avoid breaking
-unprivileged test runs on 64 KiB page targets.
+kselftest_harness.h leaves no_teardown set until setup returns with a zero
+exit_code, so SKIP() (for example when SMC falls back to TCP) or an ASSERT
+failure bypasses FIXTURE_TEARDOWN(sock) and never calls smc_ueid(false).
+A timeout SIGKILL also skips child-side teardown.
+
+Once leaked, the UEID persists after the test exits, breaks later sock.smc
+fallback expectations, and causes subsequent smc_native runs to get -EEXIST
+so self->ueid_added stays false and it is never removed.
 
 [ ... ]
 
+> +	pid =3D fork();
+> +	ASSERT_GE(pid, 0);
+> +	if (!pid) {
+> +		close(self->pipe[0]);
+> +		_exit(splice(self->rx, NULL, self->pipe[1], NULL, SPLICE_LEN, 0) !=3D =
+sizeof(out));
+> +	}
 > +	ASSERT_EQ(wait_asleep(pid), 0);
 > +
-> +	ASSERT_EQ(kill(pid, SIGKILL), 0);
+> +	/* The close may have to wait for the splice(). The sender doesn't. */
+> +	ASSERT_EQ(pthread_create(&thread, NULL, send_later, (void *)(long)self-=
+>tx), 0);
 
 [Severity: Low]
-If wait_asleep(pid) fails here, does the forked child remain alive and
-blocked forever on its own unresolved userfaultfd?
+Will the forked child stay orphaned and blocked in splice() if
+wait_asleep() or pthread_create() fails?
 
-A failed ASSERT_* aborts the test process with SIGABRT, and
-__wait_for_test() in kselftest_harness.h only kills the process group on
-timeout, so kill(pid, SIGKILL) is never reached.  The forked children in
-read_full_pipe() and read_signal_behind_fault() can similarly deadlock
-as orphans on parent assertion failures because they keep self->rd and
-self->wr open respectively.
+kselftest_harness.h only kills the test process group on timeout, not on
+SIGABRT assertion failure.  Because the child keeps self->tx open, parent
+exit does not wake its splice().
 
 [ ... ]
 
-> +	uffd =3D syscall(SYS_userfaultfd, O_CLOEXEC);
-> +	if (uffd < 0 || ioctl(uffd, UFFDIO_API, &api))
-> +		SKIP(return, "no userfaultfd");
-
-[ ... ]
-
-> +	ASSERT_EQ(pthread_create(&writer, NULL, vmsplice_thread, &call), 0);
-> +	pfd.fd =3D uffd;
-> +	ASSERT_EQ(poll(&pfd, 1, 10000), 1);
-> +	ASSERT_EQ(read(uffd, &msg, sizeof(msg)), sizeof(msg));
-
-[Severity: Low]
-Does opening uffd without O_NONBLOCK defeat the 10-second poll() timeout
-here?
-
-userfaultfd_poll() returns EPOLLERR immediately whenever O_NONBLOCK is
-not set, and pfd.revents is not checked for POLLIN, so poll() returns 1
-right away and falls into an unbounded blocking read().  stall_range()
-and release_fault() have the same issue across their callers; adding
-O_NONBLOCK to stall_range() would also require read_signal_behind_fault()
-to poll before calling read(uffd, ...).
-
-[ ... ]
-
-> +	ASSERT_EQ(pthread_create(&writer, NULL, write_thread, &call), 0);
-> +
-> +	/*
-> +	 * The reader empties the pipe and sleeps. A kernel that takes the
-> +	 * fault with the pipe locked keeps it out until the write is done.
-> +	 */
-> +	drain.want =3D (slots + 1) * page_size;
-> +	ASSERT_EQ(pthread_create(&reader, NULL, drain_thread, &drain), 0);
-
-[Severity: Medium]
-Can reader drain the pipe before writer enters anon_pipe_write(),
-allowing this test to pass without exercising the two-iteration wakeup
-path?
-
-Nothing waits for writer to hit its first userfaultfd fault before
-spawning reader:
-
-writer                            reader
-                                  drain_thread()
-                                    read() empties slots - 1 pages
-anon_pipe_write()
-  anon_pipe_write_reserve()
-    pipe_free_slots() >=3D 2        <-- reserves both pages in one batch
-
-Both pages are then faulted and committed together and reader is woken
-once, so regressions in multi-iteration write wakeups go undetected.
-write_merge_whole() has a similar race with its fixed 100 ms usleep():
-if reader drains the pipe first, anon_pipe_write() sees an empty pipe
-and skips the merge-with-fault path while still passing.  Polling uffd
-for POLLIN before starting reader, as write_room_kept() does, avoids
-both races.
-
-[ ... ]
-
-> +static bool got_sigio(int ms)
+> +static void *send_often(void *arg)
 > +{
-> +	struct timespec ts =3D {
-> +		.tv_sec =3D ms / 1000,
-> +		.tv_nsec =3D (ms % 1000) * 1000000L,
-> +	};
-> +	sigset_t set;
+> +	long long end =3D now_ms() + 8 * RCVTIMEO_MS;
+> +	int fd =3D (long)arg;
 > +
-> +	sigemptyset(&set);
-> +	sigaddset(&set, SIGIO);
-> +	return sigtimedwait(&set, NULL, &ts) =3D=3D SIGIO;
-> +}
-
-[Severity: Low]
-Can this reuse wait_sigio() from pipe_util.h instead of duplicating the
-sigtimedwait() logic?
-
-[ ... ]
-
-> +	EXPECT_EQ(row[0].buf[0], 'a');
-> +	if (row[1].buf[0] !=3D 'b')
-> +		SKIP(return, "the waiter got to the tail first");
-
-[Severity: Medium]
-Can SKIP() here mask a real failure from EXPECT_EQ(row[0].buf[0], 'a')?
-
-If waiter erroneously consumes page 'a' so row[0] gets 'b' and row[1]
-gets 'c', EXPECT_EQ() records KSFT_FAIL and continues, and SKIP() then
-unconditionally overwrites _metadata->exit_code with KSFT_SKIP.  Using
-ASSERT_EQ(row[0].buf[0], 'a') would preserve the failure.
-
-[ ... ]
-
-> +static char *below_stack(void)
-> +{
-> +	unsigned long start, below, gap =3D 256UL << 10;
-> +	struct rlimit rl;
-> +
-> +	if (stack_bounds(&start, &below) || getrlimit(RLIMIT_STACK, &rl))
-> +		return NULL;
-> +	/* Stay clear of the limit and of whatever is mapped below. */
-> +	if (rl.rlim_cur !=3D RLIM_INFINITY && rl.rlim_cur < (8UL << 20))
-> +		return NULL;
-> +	if (start - below < (64UL << 20))
-> +		return NULL;
-> +	return (char *)(start - gap);
+> +	while (now_ms() < end) {
+> +		send(fd, "s", 1, 0);
+> +		usleep(10 * 1000);
+> +	}
+> +	return NULL;
 > +}
 
 [ ... ]
 
-> +	p =3D below_stack();
-> +	ASSERT_NE(p, NULL);
+> +	n =3D splice(self->rx, NULL, self->pipe[1], NULL, SPLICE_LEN, 0);
+> +	/* The braces are needed as an ASSERT is more than one statement. */
+> +	if (n < 0) {
+> +		ASSERT_EQ(errno, EAGAIN);
+> +	}
+> +	ASSERT_LT(now_ms() - t0, 4 * RCVTIMEO_MS);
 
 [Severity: Low]
-Does below_stack() fail with EFAULT on CONFIG_STACK_GROWSUP
-architectures like PA-RISC?
+Should this also reject n =3D=3D 0?  send_often() never closes or shuts down
+self->tx, so a buggy splice() that spuriously returns EOF under a racing
+reader would pass both assertions.
 
-It unconditionally returns start - gap below the [stack] VMA, where
-vma_expand_down() always returns -EFAULT when the stack grows upward.
+> +	pthread_join(sender, NULL);
+> +	__atomic_store_n(&sr.stop, true, __ATOMIC_RELAXED);
+> +	pthread_join(reader, NULL);
 
-In addition, TEST_F(fault, stack) calls below_stack() three times while
-growing the stack downward by 256 KiB each time, but only skips on NULL
-for the first call.  If the initial gap is just over 64 MiB, the second
-or third call returns NULL and fails ASSERT_NE(p, NULL) instead of
-skipping.
+[Severity: Low]
+Does joining sender before stopping the threads stall every variant of
+rcvtimeo_second_reader for the full 1600 ms send_often() loop?
+
+Across all ten sock variants that wastes 16 to 18 seconds of the 60-second
+runner timeout in settings, which risks spurious timeouts on debug kernels
+or slower VMs.  Passing a stop flag to send_often() and setting it before
+joining both threads avoids the idle wait.
 
 [ ... ]
 
-> +#define NR_UPDATES	40
+> +	close(self->rx);
+> +	close(self->tx);
+> +	self->rx =3D -1;
+> +	self->tx =3D -1;
+> +	/* A connection is torn down a moment after its last close. */
+> +	usleep(QUICK_MS * 1000);
+
+[Severity: Low]
+Should close_before_read, close_out_of_order, and close_then_reuse also
+close self->aux when it is >=3D 0?
+
+For the KCM variant, kcm_pair() stores the attached lower TCP receive
+socket in self->aux, so leaving it open until FIXTURE_TEARDOWN(sock) keeps
+that socket alive during the teardown sleep and pipe read.
 
 [ ... ]
 
-> +	/* Space for less than what is going to happen. */
-> +	ASSERT_EQ(ioctl(p[0], IOC_WATCH_QUEUE_SET_SIZE, 8), 0);
-
-[Severity: Medium]
-Does hardcoding NR_UPDATES to 40 cause watch_queue_loss() to fail on
-kernels with PAGE_SIZE > 4096?
-
-watch_queue_set_size() rounds nr_notes up to a full page of
-PAGE_SIZE / 128 notes (64 on 8 KiB pages, 128 on 16 KiB, 512 on 64 KiB).
-All 40 updates then fit without overflowing, so seen equals NR_UPDATES,
-lost stays 0, and the final assertions fail.  Scaling the update count
-with page_size / 128 (for example, page_size / 128 + 8) would trigger
-overflow on any page size.
-
-> +	key =3D syscall(SYS_add_key, "user", "pipe_fault", "x", 1,
-> +		      KEY_SPEC_PROCESS_KEYRING);
-> +	if (key < 0)
-> +		SKIP(return, "no keys");
-> +	ASSERT_EQ(syscall(SYS_keyctl, KEYCTL_WATCH_KEY, key, p[0], 1), 0);
+> +	/* Neither pipe gets full as the socket holds less than this. */
+> +	for (i =3D 0; i < 2; i++)
+> +		ASSERT_EQ(fcntl(wr[i], F_SETPIPE_SZ, 1 << 20), 1 << 20);
 
 [Severity: Low]
-Should this skip when KEYCTL_WATCH_KEY fails with EOPNOTSUPP instead of
-asserting?
+Should stream_two_pipes and stream_two_readers SKIP instead of asserting
+when F_SETPIPE_SZ for 1 MiB fails, as unix_big_pipe does?
 
-When CONFIG_WATCH_QUEUE and CONFIG_KEYS are enabled but
-CONFIG_KEY_NOTIFICATIONS is disabled, pipe2() and add_key() succeed
-while keyctl_watch_key() returns -EOPNOTSUPP, causing the test to fail
-instead of skipping with a reason string.
+pipe_set_size() returns -EPERM for unprivileged callers when 1 MiB exceeds
+pipe-max-size or user pipe page limits, causing false failures instead of
+skips.
+
+Similarly, the standalone tcp_urgent, unix_rcvlowat, and unix_big_pipe
+tests assert on inet_pair() and socketpair() directly rather than skipping
+on EAFNOSUPPORT when CONFIG_INET or CONFIG_UNIX is disabled.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D77
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D73
 
