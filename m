@@ -1,141 +1,140 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0897B606A32D
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 18:44:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C1E38606A337
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 18:46:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yo9kFZWn;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9LHXVPNA;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yo9kFZWn;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9LHXVPNA
+	dkim=fail reason="signature verification failed" (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=k1HSVaGj
 Received: by kanga.kvack.org (Postfix)
-	id 0FD376B0630; Fri, 18 Dec 2026 13:44:07 -0500 (EST)
+	id B63116B05C9; Fri, 18 Dec 2026 13:46:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0AE116B0631; Fri, 18 Dec 2026 13:44:07 -0500 (EST)
+	id B3A786B05D1; Fri, 18 Dec 2026 13:46:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EDE5A6B0632; Fri, 18 Dec 2026 13:44:06 -0500 (EST)
+	id A51336B05D3; Fri, 18 Dec 2026 13:46:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id C30E56B0630
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 13:44:06 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 325471C41BC
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 18:44:06 +0000 (UTC)
-X-FDA: 85557978492.13.05308DD
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	by imf19.hostedemail.com (Postfix) with ESMTP id C684A1A000B
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 18:44:03 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=yo9kFZWn;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=9LHXVPNA;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=yo9kFZWn;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=9LHXVPNA;
-	spf=pass (imf19.hostedemail.com: domain of jack@suse.cz designates 195.135.223.131 as permitted sender) smtp.mailfrom=jack@suse.cz;
-	dmarc=none
+	by kanga.kvack.org (Postfix) with ESMTP id 86AB76B05C9
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 13:46:41 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id F37461608C1
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 18:46:40 +0000 (UTC)
+X-FDA: 85557984960.17.5D0C1AD
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	by imf28.hostedemail.com (Postfix) with ESMTP id C5AB1C0002
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 18:46:38 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=fail ("body hash did not verify") header.d=alien8.de header.s=alien8 header.b=k1HSVaGj;
+	dmarc=pass (policy=none) header.from=alien8.de;
+	spf=pass (imf28.hostedemail.com: domain of bp@alien8.de designates 65.109.113.108 as permitted sender) smtp.mailfrom=bp@alien8.de
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797619444;
-	b=RvP4yTXAXiRkue987hCqLTiq+/OcjU060vyWgMV7SMFzP9KAn8emg/c7MAS25wEKRxJlAa
-	mlBfzkKNogK9LLG3CqRNwyFjkfqBcHjMm0mhflS3mDY/NVdSCDImciKHJANRR5C0LDKXpc
-	4oNGclKG4pea8wbwEQW1H92Ej/HKRyc=
+	t=1797619599;
+	b=o0qaLmlx8EzYNSTi0GN40glM2j+K2VsTLpLX073Gfc0pdqzBFLo83mZTieenWatLO6K0MK
+	kw7yXVSt5D9Bzvf1Zlqyq5wM0plDEQQ6A1EFia97w5kRms+gWLwZi6NMOBVsFvfSbgPoS8
+	UtG3ZfbbEBIW6dAtHq5QJ2WPs84bLxE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797619444;
+	s=arc-20220608; t=1797619599;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
-	b=00m5LEMvmCH6FMUmL+kQ6IJpwjMfAztU+OTTRo09fa5r7cJmy1d4QxCOqRT5/wuoxUzssa
-	6lTHwDC4SIThTsIpjC4R1HzhGPrvT/dNRJy1KSAOgsVrd7PlDdrPn+EfZ1JzfPrQ2XJZ/3
-	kmhoqHZMjsKEInxyQR2qHpx2NhmQhEs=
+	bh=on/P2y0P2uSAETY1psYak54A6Sih9jGNhtLy+S9uBaI=;
+	b=KkxbX6d7ahwZ93OlgK1YLHEpKj+cjp7zkL1Ls05HwlV1K9otoVUuKE1JJhPUnQDQ1NypzC
+	s2F/fhtTCdRxBVqpzYqJv8IsrkZ8VO/bcGvjg2UkGa+ouJZAEI9gANDseXKczNBoZ/vIQ8
+	RZba8a9rKZjCUNfzBHmyiUlnHVt6YEM=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=yo9kFZWn;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=9LHXVPNA;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=yo9kFZWn;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=9LHXVPNA;
-	spf=pass (imf19.hostedemail.com: domain of jack@suse.cz designates 195.135.223.131 as permitted sender) smtp.mailfrom=jack@suse.cz;
-	dmarc=none
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	imf28.hostedemail.com;
+	dkim=fail ("body hash did not verify") header.d=alien8.de header.s=alien8 header.b=k1HSVaGj;
+	dmarc=pass (policy=none) header.from=alien8.de;
+	spf=pass (imf28.hostedemail.com: domain of bp@alien8.de designates 65.109.113.108 as permitted sender) smtp.mailfrom=bp@alien8.de
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id BB71A40E00C2;
+	Fri, 18 Dec 2026 18:46:35 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id kz_bqBqb6V_i; Fri, 18 Dec 2026 18:46:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797619592; bh=YhXQh4C3ups0WAttcX/G1osdpeoHG3FxzNZPQ1tWEng=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=k1HSVaGjWBI58CYBpaPs/Y21aX0qEXbBNeoCeHT5F3Lc5GfDL9YE1InTEuLRtj/Lf
+	 iuIxcFOvLvAom6HvlUqz0iXMnvp9LbCMaeK5uWxLPMs1jhTwWGpjdMrazPKGNCx2J9
+	 YvyY03snNcY9CbF1aFCGspUfqgudGj8ehPtifZkj9rjM/DqGmCBl5jK1M4Lr2AxIDU
+	 tgPiyP+Tm061LSHKh3ZToIRAHkQhGwahx4JPGX9lpFT88bO3t1sMM3NRXCX7jGwmN2
+	 sTMw6OEFEEhxuLk6eSdhiFFw3Gj5fXPaLTT+jgqOlC1EezrXHw6RodgHLfI7XJ2swW
+	 GrlIKKRQKwp6JOoQr4NQE5FhZcDHdd/dAvDm59llCJcQtaIJbfC7xAoLyWjGZUaUXw
+	 YV466U7d+EpaPo/gwCr808Fs8G9aJWj+YgArA5yzsdoWhIHOTjCYeVkTGPjb/P0kms
+	 16y88yJ1QdDW9WHKIcnHOCC45PckLnThE7wzX1gX7merXqNQndNPgCnI9ynlZ1mx45
+	 Ys/lUyoi6DVfveIdIflY7ic/ASIJy4Y/S5OqTCzy9cwv0sjXxAIprSKzg81la/XfQ7
+	 gBAsk7mvt79kXKlHPL02WnQ9TnOLWaeJrGwXqHH/rIaolB7VFJ4oEbYh3C6rviLRWk
+	 Lth1qBlTa7PUVA6H9pyTrHWs=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 203B41F390;
-	Fri, 18 Dec 2026 18:44:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797619442; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
-	b=yo9kFZWn0OX7JolC+sy1DNnlkNsLo9KnWjToMxai526f6z4X21A2cs6kwUYgG7oIa2MK+1
-	y0XDw3jlJgicxiGGGLfmV4JjwJt32KQlpV7X3C1SiSbfsZWbEDlPmQh1uos+UlL8s5l+pt
-	skBcxPCLvfo9B1xzyRi3wL75/CnnRdc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797619442;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
-	b=9LHXVPNASLjJ7lnfY5tazdf5z2XttklM/hAxzwbN7xUj4Wgd0V6SwIHo2vHzD68+YNDoVh
-	ERZ6f3H0ieNbDZAg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797619442; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
-	b=yo9kFZWn0OX7JolC+sy1DNnlkNsLo9KnWjToMxai526f6z4X21A2cs6kwUYgG7oIa2MK+1
-	y0XDw3jlJgicxiGGGLfmV4JjwJt32KQlpV7X3C1SiSbfsZWbEDlPmQh1uos+UlL8s5l+pt
-	skBcxPCLvfo9B1xzyRi3wL75/CnnRdc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797619442;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
-	b=9LHXVPNASLjJ7lnfY5tazdf5z2XttklM/hAxzwbN7xUj4Wgd0V6SwIHo2vHzD68+YNDoVh
-	ERZ6f3H0ieNbDZAg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 0191C134F4;
-	Fri, 18 Dec 2026 18:44:02 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id NM2LN/F+JWsPdgAAD6G6ig
-	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 18:44:02 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 84B5019246B; Fri, 18 Dec 2026 19:43:57 +0100 (CET)
-Date: Fri, 18 Dec 2026 19:43:57 +0100
-From: Jan Kara <jack@suse.cz>
-To: Nikolai Dokutovich <ndokutovich@gmail.com>
-Cc: Jan Kara <jack@suse.cz>, Ryusuke Konishi <konishi.ryusuke@gmail.com>, 
-	Christian Brauner <brauner@kernel.org>, Al Viro <viro@zeniv.linux.org.uk>, 
-	Matthew Wilcox <willy@infradead.org>, linux-nilfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH 3/6] ext2: fix 32-bit directory page offset arithmetic
-Message-ID: <qv3n7jgpfl7h2ezehku6jgcnorydcnxbep5rh6xc3dbifgrhit@wv24euy6fo5a>
-References: <20261218180946.77-1-ndokutovich@gmail.com>
- <20261218180946.77-4-ndokutovich@gmail.com>
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 9AA2540E01B4;
+	Fri, 18 Dec 2026 18:45:48 +0000 (UTC)
+Date: Fri, 18 Dec 2026 10:45:45 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261218184545.GGayV_WW4WhTcAQoC6@fat_crate.local>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+ <yq5a4iccjt8z.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261218180946.77-4-ndokutovich@gmail.com>
-X-Rspamd-Action: no action
-X-Spam-Level: 
-X-Spam-Score: -11.51
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: C684A1A000B
+In-Reply-To: <yq5a4iccjt8z.fsf@kernel.org>
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Queue-Id: C5AB1C0002
+X-Stat-Signature: c69y9ijk6d81uwwaqfbg5rwragaa3cax
 X-Rspam-User:
-X-Stat-Signature: nwijsp1uorb7nbdq779m81gxd5xrdoim
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797619443-575290
-X-HE-Meta: U2FsdGVkX18BysuwG9iaCqVG1Y5plevedv2MCqYb5uxUL+NZayzf+wb2Pp+i95MXNhJAc1jq8+13gG+vEs9JPhSWNFRWGrUzTxbzInTeanWLT1fqnYdUpA5ZsFO24LkkzJG5LlsD4eJ0KRVBNwzsNlMSm4zjR4BRs5xz/Yw/HK277XTHEvqqCmy534LEDVVdfDwElOJ7CTtl6uIPmglRzzgGwm9UkF3/qjXWCkybGsMXqE4PjyCXDrXbdINSBNXwVJkQr+MdjyihoXiuJJHzlEA6Cgtw014wJlkcQjMA3fAy0eU1Qp5RJDy45pJVIeUc96JXPT1JNW8DaalN5TvmpaCT5z1qYy5WaRAVB3LDmn+iNUF9BqOsF6F1bGiU+3kVUSOQAUSXqwj+L8s1kQ18WQn6fBalr/F+n/im4P30yjrXlqTiAEddMFW6yhBbGVmPFPf413QKj0LO57S93vEVS4+Q6ghsiV/4PMBn71mN93VJ2uNmi91Xw81SBVFwNjOmFjG1eb1dec2a9VPfmrEhs66K7o+HQpRS3TSpejqKJSYN0iPBi0zc2Yu+M9Jrg3RYxiWO4V+pCzw1GG/zRA6zel1Tg3lSbMLmryokr4fpB5wf/gsPMx6iHUKUax+Bx9mUoX3sfIQq5Inh2hb8yDtWCinxR6393MbZlfH78PMMAepjccn7cq4XV/zHwn7VmQzz/5bUP1nScMwy2CmGlHUvJUZWeYp0dtOnaj0ulOXsL/Y4IDDYGnQuNJS443lYhQosnSEckC8H9l36IWR9lD0Q2eMnHo+uDcx55MgTBDSDU6hneejbWinLFPRTS65yHyUIcN47UNjy4xma46pR3/SZGDFMUabMmx4vC2U1IKMeZZOIxs04TIE/5Cjx58G0kdYrCAgU1QBsPxvCYnPqjcRY6HvYtpacO/pR0CXvFyko4rB3FhE5q+9JwfGuHr0+DsYcUyhRqtyAjk7ifIsZVEK
- OWfH1KsY
- y87yNgufmTj1lt1ZKUrJh3pID7lZh+1KqeixIFXPcmnGrc5LTNab+VaqOUDdCtb2i0hmj6JXfV34wTKvPIHOlruAd+b7rWyL94zrX7qzmL1SLuimBo6u9aG4Mv8yWyX36evRVtoYLjDF55xo0u0vYNWktGK3C4ch26hDrXwHp2qYFu6MoAM+4GnCHdazeFiASVPTU1BPPjljQhDcJdrYPEPvU1dZZfPADQUugtuLUsARBPV8Ub7ud0X1k5v2jWtX2yC5eheacFtisgD5m2CL6nl4SXm2lGZl4mP3S6GqadYKnn2iQgqw8Fixu/+zmApMZ590iZj6Cmb6HfFi4aSi2w+HeklJHH4Qx+iHu+hYJLfD4s4bg8oOqxNfhvBdULNNmtjiZidFUBYNIm0C4WsPMXsVBsIuGcYc6SlQG/easGRh3XxJmL36QSLpd5lDVtgcpPDfuTDPLvIA/b1xHA6n8rYXAafsMVv4UshjG9rgyBItF/frt0WAQp+lo8aua0amzdogTLv4p1FIKpFV1We6XxOKXKpGHCOntjxgWlD/CPq1NqRrn+JWIJVU/xXH1seMXy62z
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797619598-610720
+X-HE-Meta: U2FsdGVkX18I1O/iq+zXzXeXcAcK3qhFuqmLkHSVKGUiDHVqh+gKNICtY0IohpCjWQ4qrhG8VXHEhsg1NVTVLo7joajHNCSQU+T76jrAQM8q9j4tuRC1ThfxL50okuo5Y5Iv7vjZJoGwud11TAxbW9vwpTGc0z/uOrySstTe7ztpko9pvdX4jS9hMpprIU5o0fYQw3EnwNUmpOOr9iwp+rUxVTg78imQuOzJuEzH2Gc1NAwYgKprmwqvf6E/7iP6o3WnmzNqaPtdZjeiM1qas58+uJ1qxFx8RpOcF19H0/A8w+wJIfVEUv2Y/j7iv8c42x+h+KdsbN9PqjVFEZBDD+wIddjJuGvCppEgXslfNUUVOHgjSURJqz7eQ86PHCzkpEcObhMAJ+Qzw+ukS9cVp34HYj9+ioEZdX73AEhS3B45nRYxAhRPXWtuDNjlvnqbwPZy4B20MWsL87TUHEp6jOXebX6++DdAXKIi6kqvuuhnI8uJg8WDq1xQEAUDv3NnSpp8yNfA/lUEnd/qkOMkG1hVESjfukyHikiiWbkJgqqs88sOw2k7YOpISf2GdJyqSX7jjbQfo7FGSdCbWvbssmI9X3ITMTepTMhOyCrqLA7KzkwbZwJkR+4fGN5DpZA5KNIR7gQnviksDv1IugQuCSNlA+M8AwlLCH6Y1qgacfM/xdN1rPEmvetYo5Bt2K4WE9lSET/c0CzIHGuEhhOZsQD0bZXQYRZQc8eDMA9ai7u+iAdtHo6snAHRxmhmqfSpkUXabch0yY2kXugkKPfiq6VQo52rVXtWpBrHipFGKaf5+G0EuCzzl8nyPY9c3pu3eW3WIOfUFvwMlnRqa7kQqRYyfMOw1dCUb0j/5VDvp6YsD373qmOqx2Oh0G/gbRdpV7llFiCY4GRGaUNKjOVaowahZ/MIYlHlRMHTzM+5aln76DgEwy3xi50Yn5UvqMZyNyx4yrSgj3jFYI4TtcO
+ OXiy6cmD
+ U8fskQ/jy4q1wA7XVcahYJY+SE23IpRGZ916zA+FVbEilISP3zMaGekT1MuM8g+WJlkpbQxrOEh46vmiSx36Nv1KlrPTwAjiim3pZGq8MK4nIgG6QurLMhiEi+t98MdC0eObD/4yrYNrtp9y+Z0Yu23MjKRCs3GYgH24Xk0u2oRnPJJjsNCNPA2dPJop5JaRG3P9bQGtg8gJm+TIlayPwXHy+QnD8hz6pP0WlmsYL8Ukpu3kGwfu7HbRYQZdaCwO+Ep3ftUnjsXKO9yWdWqdRuUy9oQ5A3P47DVZp9nCA1gbbtZibdSdPcEQ0xHOel+nwTV/aS4/Lf0YxDZdC58OU1aexLpLP+ixZQHFLPaZz3xlCeaFlCjM17R0qDFiT9+maO2Ez9aGmIenZKA81Cltle8NU7bKRh2FnoeOWKPZ4BR6DrDc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -144,57 +143,24 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri 18-12-26 21:09:43, Nikolai Dokutovich wrote:
-> ext2_last_byte() stores inode->i_size in an unsigned int and subtracts
-> page_nr << PAGE_SHIFT in 32-bit arithmetic, so the byte count truncates
-> at the 4 GiB boundary.  ext2_readdir() computes ctx->pos as
-> (n << PAGE_SHIFT) + offset, which also truncates on 32-bit kernels for
-> page indices at or above 2^(32 - PAGE_SHIFT).
-> 
-> Use loff_t for the last-byte calculation with a 64-bit page offset and
-> use folio_pos(folio) + offset for the readdir position.
-> 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
-> ---
->  fs/ext2/dir.c | 8 +++++---
->  1 file changed, 5 insertions(+), 3 deletions(-)
-> 
-> diff --git a/fs/ext2/dir.c b/fs/ext2/dir.c
-> index 5de32c221a83..7bb97035a895 100644
-> --- a/fs/ext2/dir.c
-> +++ b/fs/ext2/dir.c
-> @@ -74,9 +74,11 @@ static inline unsigned ext2_chunk_size(struct inode *inode)
->  static unsigned
->  ext2_last_byte(struct inode *inode, unsigned long page_nr)
->  {
-> -	unsigned last_byte = inode->i_size;
-> +	loff_t last_byte = inode->i_size;
->  
-> -	last_byte -= page_nr << PAGE_SHIFT;
-> +	last_byte -= (loff_t)page_nr << PAGE_SHIFT;
-> +	if (last_byte <= 0)
-> +		return 0;
+On Thu, Dec 17, 2026 at 12:20:20PM +0530, Aneesh Kumar K.V wrote:
+> By =E2=80=9CCoCo firmware stack=E2=80=9D, I meant the entity that assis=
+ts with the
+> private-to-shared conversion.
 
-How could last_byte be < 0 here?
+No entity like that on SEV. Only for some special handling.
 
->  	if (last_byte > PAGE_SIZE)
->  		last_byte = PAGE_SIZE;
->  	return last_byte;
-> @@ -289,7 +291,7 @@ ext2_readdir(struct file *file, struct dir_context *ctx)
->  		if (unlikely(need_revalidate)) {
->  			if (offset) {
->  				offset = ext2_validate_entry(kaddr, offset, chunk_mask);
-> -				ctx->pos = (n<<PAGE_SHIFT) + offset;
-> +				ctx->pos = folio_pos(folio) + offset;
+> The connection to zeroing is that the contents seen through the shared
+> mapping need not match what the guest wrote through the private mapping=
+.
 
-folio_pos() looks really awkward here. Please just use ((loff_t)n <<
-PAGE_SHIFT.
+I get the feeling you're making assumptions without looking at everyone e=
+lse
+and imposing some of your rules on them. Stop it already.
 
-								Honza
+--=20
+Regards/Gruss,
+    Boris.
 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+https://people.kernel.org/tglx/notes-about-netiquette
 
