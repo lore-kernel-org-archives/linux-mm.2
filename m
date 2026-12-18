@@ -1,74 +1,74 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5921B606C694
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:21:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8204B606C6A5
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:21:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1pAEc72
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ls5hgjo8
 Received: by kanga.kvack.org (Postfix)
-	id 51FB76B05F8; Fri, 18 Dec 2026 14:20:47 -0500 (EST)
+	id B61DF6B0652; Fri, 18 Dec 2026 14:21:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4A90A6B05F9; Fri, 18 Dec 2026 14:20:47 -0500 (EST)
+	id AC3C56B0653; Fri, 18 Dec 2026 14:21:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 397736B05FB; Fri, 18 Dec 2026 14:20:47 -0500 (EST)
+	id 98CEF6B0654; Fri, 18 Dec 2026 14:21:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id AE6886B05F8
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:20:46 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 397C31A0973
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:20:46 +0000 (UTC)
-X-FDA: 85558070892.12.0A8F95E
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 690B780002
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:20:44 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=g1pAEc72;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 604516B0652
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:21:00 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 9A4648015E
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:20:55 +0000 (UTC)
+X-FDA: 85558071270.13.77A6FEE
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf21.hostedemail.com (Postfix) with ESMTP id D1A1A1C0010
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:20:53 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ls5hgjo8;
+	spf=pass (imf21.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797621644;
-	b=cCgy60xJ/n4OX6vbf4HkR4VtTBxddTY5/HYqr0b+y11o32xa3MWdgvvEJBwQhYS7Lg8Psn
-	WNpAYY/mtt2I9Ky5/9dChieAJLCZ2T7bCdxq1l1IjnLe1HXgM8a+wyYnqabgDh4oCe75U2
-	2nbB1/xion/1Jare+YJ26q5lmWPhb5w=
+	t=1797621653;
+	b=AZhDjjyw+cDcCmZI1FhWXZDLyMTY2TmlqFyrjruV0YI0NfBP1KvBghpGiRgRt6oX6Kuij9
+	xMZGIIffuOhwJAKauLefMVTdxQgwc6E+vGcWeJ8clWFrULxI5Osvz13gbr8llTO5DLRyAr
+	7G53DDU1ml1F/vz38qFN3QcVV5x+KL0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797621644;
+	s=arc-20220608; t=1797621653;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=d7//R0gswSOL4xLvrAznu2SZnyHnB0CMNadvMZzC+dc=;
-	b=6A0H2V0A7eLj17FbOq7Ks+LBG6XFcgVyKEI0dOvv7UvGsgTqqA6BbIFgZqUL190Uktsszu
-	qw9AJCfWUDg7nbRrTwDtwb7aC3hUwPI2gid98ERnB3d5S3e9/LKE/TM1X41vqbCGGwQlca
-	/zuUMyq8M8iN7uYfphp80tr2Qlr1q2c=
+	bh=wg2akphdBU+dFyVjzBpCs7FNLTa9NR8squ3yhpg8AGo=;
+	b=pq6uWmYcTjEpLX0dhR0OXHLEWrd5zIphWlOihA5UFyqNvanoosf2+7m986W+nPLINRw1TC
+	n6tKpckuMjgml0kIQtvo/k4iq1whSsBYdRWx+atZbTCrzqU16WirZXmsSNoV1YAolLVMYK
+	5WrtMdYHipbc51xACWVHbnlyBxjhOsE=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=g1pAEc72;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ls5hgjo8;
+	spf=pass (imf21.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B205D43C52;
-	Fri, 18 Dec 2026 19:20:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56FCC1F000D9;
-	Fri, 18 Dec 2026 19:20:39 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6AD0D62E1B;
+	Fri, 18 Dec 2026 19:20:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D06A91F000DA;
+	Fri, 18 Dec 2026 19:20:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621643;
-	bh=d7//R0gswSOL4xLvrAznu2SZnyHnB0CMNadvMZzC+dc=;
+	s=k20260515; t=1797621653;
+	bh=wg2akphdBU+dFyVjzBpCs7FNLTa9NR8squ3yhpg8AGo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=g1pAEc72Mc6nY3swux4sXoGLGgYpaiva6E494SwWrbtib8FA+l+woX8Jyrm/S3An+
-	 Pz/dlNTC9c5XZCyt3w4wuSLP+NcQ68XPbe2zazPAI8MpVqoPTqjEI/m5lP82C8q1L5
-	 nu10xUn/cw8OFFT22Uxs7HohAK22e9sDQ27op2FbxgONo1fkgtdul/hlVByRwKl+0b
-	 IDkwjDoRyO4mkbIVwNnIvRmPrZISfMMFCdp8WuxgoKpmJ5191snMdZ+E6olgzwG6RJ
-	 MjcE8XFetXb9oL1bEzUq/oG1+HF4ym+fDwlNxWQzmwd1zKd5d9QDE27oTJvL/YFzoO
-	 DlypUmgKRYWCg==
+	b=ls5hgjo85OsnFi+GhHbDmYL/JgLuJyQ2GZMDudBPOev0rht4UBuBthJsd/sK96/Yc
+	 YTke/Ahkl9vKYxN7Z28Jl9xDVaP7UUnzUUCo/4tdQ3N7+cA86V2ql+NA3Ehln4ZaZL
+	 mvZu0Ixiwwi8002IkeNc9BdzHApvCTs5MCnIS8BsxJJK0NeNrjhSGaH6JmfeTgOp1q
+	 Y8ekm2T9pYHge9M5ktPNnDyjKQ55aHmRTcExs0GFjeIFEw85JXhCGagKcGBLo3azR8
+	 0usuFov3+bkofaGAz2R+kND5LW9GFok2eqNBSaNYgbdx9C4e6By7sYxHr/VnLRYay9
+	 u5BnvZZnQ9WyQ==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:17 +0100
-Subject: [PATCH RFC 19/83] pipe: add pipe_is_private()
+Date: Fri, 18 Dec 2026 20:16:19 +0100
+Subject: [PATCH RFC 21/83] splice: add splice_lock_pipes()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-19-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-21-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -84,34 +84,34 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2757; i=brauner@kernel.org;
- h=from:subject:message-id; bh=zFfZmAjpRO/t+Q0hDrJyV8xMZ9RY0wRbspHcgAKBTZg=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYa8jaB4VUi4aHpX0LOmpYQDntmb/5RqShcuC
- Zimtc+1RgeJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGvAAKCRCOsFbVPuyx
- LV/9EACEnz7SZmkrsUVpaJ32TeQJDaFBt6sL1QPIGs/uOtZGZLN9sqaJRWhFQJJyS2anZOHHK3k
- sOr5i+L2F8ifz1cn5c6b1i49MS4Urt3vhlKyxA4yV2UQq8hLYb53Ezd4/xzL7888yLaUR9FZliu
- /4/MY/i4Kvjn7BQP4IPuLdmsrEVXZ2JaLZblYQLFxtz1JJjnOi92QWFrVRD/JYyVvT37ICDJLj+
- YD5hlyG4LxWNqgWxs4787gYm65zSx1unzMmlCB09XqqCdtAlWkjLw0F6oohYhLM8sp/GqQgoifC
- ULQbh+0MY4CGsTS++J0kNEKVDnytTCb53zbDIn0QRIoTZFA3VnokQ1FBvCbKSJBY8dlNKwBI92z
- JCWezHyp3oKSbHWrNVPQeJJZ7ei9Wgw2sHUcd+sat7UVxjib2rdhgC9tZw//tE0i+c58qccQNDi
- CDQDunrjuCsYPbLCyGztROCDr68MG+qHizRYX2Crg1XEVKIMbZasUvIpelfW6R9W0NUqFSFVAy2
- um39F2GNocdPrFni68jm12tVkBivlo7R6Tt/MY09yUfttwNfateSoRJ065R+3ZF87YpfbUCjWYM
- ggy8FOzdQNi9JOiiamkcqqirp56qgJeAEbjcKTW4xUxUWOpND+2B0SVh5HBK1r/tRwzOiqWiQ5g
- g0PvDXkdRTl29Tg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4054; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=Z9ObedTd/1eqqtYZx0iBDUiRC+no9L7ohUKuz/ZrJWg=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYa/TVsmIXnlikI8LipbzZqvJHwjrf4NqH8UA
+ gODZN/F6ZmJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGvwAKCRCOsFbVPuyx
+ LQLKEACDpLgp+1frsofcdbyFr0utPmxuuyqGJUhUao/IXr2w6ah+mhL1ZUMpZKqxmh7UAH6ByBf
+ dL7SD9adp3+y1A8s5ZmtTzpXQdkiQ3v0IzW0c5wGS5edhpOINgcqy8Hzt357tTd3EvmctU3y4gg
+ K/0UY2U7CHqHKysIGwgcgbap7GXGYHf5SU0NKgnTPGx9Nfzpy7CMGatlF0EbIfmQyydCv1fcofu
+ 9A1m9AF5FOxhbhP9JbKP8oRMBDmF7H0mxoHOYGC7mkUWNbKGh5FKDLIjTrzLptyWgCVg6YgT5hl
+ sC85lB9esEROI36GLa2t9SVlgJBBHfl6J0WqQaTbHIX8E7ewXsXSWbTY6fB6M7mny0Fyi7SwkAE
+ enKLH5bOtjgVhPeA3ztwf8U0n9CIUL/kGzkYYeQLJXZ4NpRwRT1ZXeYJIUM2UBG2wQ4nufqLBId
+ 1vbmyRz2muKY8erEP5nbnQfHdrBFz1VrZr3jvqa+m6h5vl9kbonluPsU8HCWuzhNoDK65TywqX5
+ KeDtxrUMBHnv5llpKU5efAEIGJXh/UTvqTiSItq1VPAvHb8X6hJ4I4c8mI+oDg8cdMWq/TLfhnL
+ 0G04bapSNhXX5A78wX/lSPVPk6MhPmWTsWoFtVF6QDBF+wPNH/wOMM4FFIZSboPF4PQx1RNctd9
+ oM75h6FCucj4l7w==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: eb6dhe8txwhuuisnyfepmayez4x1zodz
+X-Rspamd-Queue-Id: D1A1A1C0010
+X-Rspamd-Server: rspam03
+X-Stat-Signature: t1ajttyh4j9shue9cyb7fop1pqc7p14d
 X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 690B780002
-X-HE-Tag: 1797621644-697026
-X-HE-Meta: U2FsdGVkX1/eUUn0NAM0ypwrBHJSkoy6uXN2BiiTb0d4xNiY/jnKjf5mUfd+Tfzf3xA1D2vjjZ4+cqauQ58NtO//uk3Nud+DXascGg9mNKy6q90IBSGDP6DUUaSIaehBSSuOC+H5JA1+MFhe4VYX1rYSQPYxBHphVg7HtvCw7W2C0RKPkvPyJifRY0cN0mQGNiC5zvhwzKNjUuIKuMcjXAHpxS+bEKsik2CB1v7Az1xvvJOmOceRwlbV1yd+HcLNpaIMPup5JsQTcvad9hNc3eq2MQT8RPJjEPlnhxgqrmwrHqOEYY7F3lEdf8CjKhwJgdZKPifYqhC5zcrP0maHo988EGPoIpGgTnAqQy6jSbr17SR9x02oQzxDF4V4/Hu44DL4EnK5PFpT481LO+jUwA/ni34yjbgZckgIcHEqShuSsA1fxvROuVSdpma0zDq3RrTpFUroxDZbC6mLh+rm3PaOlUkHibwdZg2cxU9BOKtov8PKdZsf973yBC9G9Eg9kpxJwFmHEKCEimCYYx71puSha7xvXscj/yoH+J6K6DuEyb3uVii/o1XXVhP8ZtDHSflYFjFc9XDwdci3PoLPu9x1SI2hLRWW7kQxOOGykWjnRu3wdtsZwx3lyb2ccqctYL3iRb6ZojfdBaNMOj47DaXq9GmHSBceegBgbK19s7QzRmc4RK9wOoz65Pi4ZysYczTRNWBgovUOwQmylfrpCAgMxEow4oF17QCLUBMOCyXiAZuJBQLDTGe89pgjdY9dqbkHO+iWOZs3c4wfANOYow2pMvlUfzIO5QWbQvF7sZsrqWS0jA3kodRMDxDJ4OaINqBswFU7oKkcQjNwY9TkYwdBat5RY4bICxU94HDLz9z8e8lhGh9txmNIOFQI9dBSJuM8zAZgT270ciQydsKFkl1YZIMsisBo6b2Dbfv3J13nLFDsZFDMUJ2P6JKL2URX3wRyvfsT8AsE6cjTLI1
- MHmIzj22
- GeypJqlGA5+bJwK4RO3yszoj0mSOvFtwZk9HoHtohRnlklpNNigHBo7s6erQ4+g+8S/S5PCP/hw7GpsyoJv2K4xT3okONjsEgfv+yb2wOv4F/cTWOQDu3M1wDrxRvTBwCGG74fMugbopyxOm8V8E3lSQWMx2fvjzfMFpy+R5g7kbX4bD3oeduzVeLwSY+yZkaN0JcH7lbT4eW152xA0bTKK59c0Rm/D7HjjSKEKwG+SDvRaHLx290lUYpMAoWkEjQMysEi50qb7YaJQlnnGGsO18oVQ3l7zdcws1bLSJ68YXHn3v8bTAbOHQOtgNeegmXyXQhn12F81nxmrHWvYIwpyIP9Q7NWiXBJpqN8zKcDwD2d7nCqE9TCMxcpj9ARpL2efjgaVmT81atkckFt+okUADbQ55gIBGMtUEmpec3oNX7ggd5laY70wacfE5739fv2im4xRPBhqP5cC5ebCUJN7qGhWYGkHF6ghj2XPGrFvXQ1exW2DINuh/rweOn5+j/0bMR725f08g2Rus=
+X-HE-Tag: 1797621653-450308
+X-HE-Meta: U2FsdGVkX18xH22TauGZEaeLUjv1Kzya3x9U7yCTlV+1Ll6Yy/ByvrndK+N2hc+gM/aL0w9cyFD153gj8L/ujo0k+Q/Dzw5GiTBViCwe85lsTckDTk+BpXDR8zKtgdR7uP0tUld6u+qh6Gc72nFCP/mlupJYU6anGrZJ5BKmNdumuaWrLaxB3r1JkVd0DfTxlNbdMr/yVspS+vYB3HzXket0VCEaEd6/aCynQpWab4JXmreLi2NTvnDbnGk3Qm9atn98P7VYmpB7RDttVWy17OM6OY+nP2tI5exwibYi6TCQPsexCdNQt2oJZ5R8PNFuHZJV5GHGsIeocritTl7qURVg6cnqJAjYqQYFLNOkRbSg/oiiTkUFdjDy4Of0n7TQM7r0gHYBA/WmdCKqLrUqTK8Z+IgngWbq22UQG83aAaosPA27IMhaAkRz5pZmUSPgjmjoKjoZ/056nKxpuOwlSbclxiYPb6Zra0Bj8pnRZ64wroeZ2No1dG6q9F31eN4sT9gs2PYyQbgVphJQmXIfPNjBSdBJe0EC31YMY90iRBjRkYHGgeqp7PFHzbyCWO5NaipPVFQ68vnW/2wUvVPoQU6g9pFIO7peVZmN0l3xhcwzJoRNs5cijg8/qIetZdssOadat0+v2upEw8RC968R79wEzU1KzCj9nRyMbaCgRZd6ePX2mkEuO+M+d24mpBqqoeO58USJk3o/gXsbJLcrI2OToGazrMH3olnXip4UrCV2APPAsHpSIdi9AwjMqvem4N2aIQqY8Tog5Io9BPeD4Mw4/ZRDxgQz2JoeAuPSrypnnf7Cy3yI1/fPBkz2Z67CdkYDfcsUuxHD9WqxClASMKJQZ0RireYti2Ndzk7vXLsXr44bkosaoBILlwPDfluPmi+HxXwwytPj09Xpob+mqxndHvUMUZ8/Rkl/QwQ4Rfa/ed9s2kpXLahuG8HKYGwbZDjwcJzLVhYx3zLrOgy
+ LN6VOYY4
+ HomrpTfhTmQPBTjYwlET9krq4nPQMyAJTxZMgtKiL86sh6omaYkf/T7LV1A/EpUJf857FXGJBiylSMMdNfgHjyIwX3DcFdUinVKULr6a9C6ZRPkrT1P0KxCB1DrJYCdutgPM4WJeDPTEvwNuzmuhIFDeB/Uba6qA8Etm8lNGNaAPw/2ELNDAkY3LypwstN4ISzQQdVRaFU3NEjcLJyCuq4UpiwUiWzcWwA/o7ADK/gt1ox28jszRH27UBHejeXVjBSc7I7N/fZU8rnyE8q2LnqgC5jBJbn4bXXdqDOWKflE+TROu8PRxVK2JEuvBdksUMHfau5GSztqdjjJYvofWYEkyDyAJU/54F+K1+JatW5h3wOEZ1Zp4G26btkZysd1imgI7AtG5vcaqVHmfLzgOKjnP6c2Wuq/S45kfunfKgj8NojQfzTCyS0fIc0WeAEjzCAHkh+Gd3mFZLA2kx2p01FNBSsldKL4jlrtWfYTsY50N0EYk+RuRUnQDna4kWSqS2K+SROR4xJnINn6g=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,95 +120,139 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The pipe that a task splices through on its own has no files. No other
-task can see it so it isn't locked and it has no writers that would have
-to be woken up. pipe_lock(), pipe_unlock() and the splice code check
-pipe->files for that. Add pipe_is_private() so that the check says what
-it is for. Later patches add more of them.
+tee() and splice() between two pipes call ipipe_prep() and opipe_prep()
+to wait for data in the input pipe and for space in the output pipe and
+then take the locks of both pipes. Turn opipe_prep() into
+splice_lock_pipes() which does all of that for them. It looks at both
+pipes without their locks first so that check moves out of ipipe_prep().
+
+In a later patch a task that had to sleep for space counts as waiting
+for it until it holds both locks. This way that stays in one function.
 
 No functional changes.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/pipe.c   |  4 ++--
- fs/pipe.h   | 10 ++++++++++
- fs/splice.c |  6 +++---
- 3 files changed, 15 insertions(+), 5 deletions(-)
+ fs/splice.c | 69 ++++++++++++++++++++++++-------------------------------------
+ 1 file changed, 27 insertions(+), 42 deletions(-)
 
-diff --git a/fs/pipe.c b/fs/pipe.c
-index 46cc273ff094..b2fee64aecc2 100644
---- a/fs/pipe.c
-+++ b/fs/pipe.c
-@@ -94,7 +94,7 @@ static __always_inline void __pipe_lock(struct pipe_inode_info *pipe)
- 
- void pipe_lock(struct pipe_inode_info *pipe)
- {
--	if (pipe->files)
-+	if (!pipe_is_private(pipe))
- 		__pipe_lock(pipe);
- }
- EXPORT_SYMBOL(pipe_lock);
-@@ -107,7 +107,7 @@ static __always_inline void __pipe_unlock(struct pipe_inode_info *pipe)
- 
- void pipe_unlock(struct pipe_inode_info *pipe)
- {
--	if (pipe->files)
-+	if (!pipe_is_private(pipe))
- 		__pipe_unlock(pipe);
- }
- EXPORT_SYMBOL(pipe_unlock);
-diff --git a/fs/pipe.h b/fs/pipe.h
-index dbb4f2b666e6..0ed0ad2e1a17 100644
---- a/fs/pipe.h
-+++ b/fs/pipe.h
-@@ -4,6 +4,16 @@
- 
- #include <linux/pipe_fs_i.h>
- 
-+/*
-+ * The pipe that a task splices through on its own, see splice_private_pipe().
-+ * No other task sees it. It has no files and no writers and is never locked,
-+ * claimed or waited on.
-+ */
-+static inline bool pipe_is_private(const struct pipe_inode_info *pipe)
-+{
-+	return !pipe->files;
-+}
-+
- void pipe_double_lock(struct pipe_inode_info *, struct pipe_inode_info *);
- void pipe_double_unlock(struct pipe_inode_info *, struct pipe_inode_info *);
- 
 diff --git a/fs/splice.c b/fs/splice.c
-index 4acca4516b95..55e7693c43e3 100644
+index 42008b0cb9f1..475d98ba8805 100644
 --- a/fs/splice.c
 +++ b/fs/splice.c
-@@ -401,7 +401,7 @@ static int splice_from_pipe_feed(struct pipe_inode_info *pipe, struct splice_des
- 			pipe_buf_release(pipe, buf);
- 			tail++;
- 			pipe->tail = tail;
--			if (pipe->files)
-+			if (!pipe_is_private(pipe))
- 				sd->need_wakeup = true;
- 		}
+@@ -1586,16 +1586,8 @@ SYSCALL_DEFINE6(splice, int, fd_in, loff_t __user *, off_in,
+  */
+ static int ipipe_prep(struct pipe_inode_info *pipe, unsigned int flags)
+ {
+-	int ret;
+-
+-	/*
+-	 * Check the pipe occupancy without the inode lock first. This function
+-	 * is speculative anyways, so missing one is ok.
+-	 */
+-	if (!pipe_is_empty_lockless(pipe))
+-		return 0;
++	int ret = 0;
  
-@@ -683,7 +683,7 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
- 				pipe_buf_release(pipe, buf);
- 				tail++;
- 				pipe->tail = tail;
--				if (pipe->files)
-+				if (!pipe_is_private(pipe))
- 					sd.need_wakeup = true;
- 			} else {
- 				buf->offset += ret;
-@@ -807,7 +807,7 @@ ssize_t splice_to_socket(struct pipe_inode_info *pipe, struct file *out,
+-	ret = 0;
+ 	pipe_lock(pipe);
  
- 		if (tail != pipe->tail) {
- 			pipe->tail = tail;
--			if (pipe->files)
-+			if (!pipe_is_private(pipe))
- 				sd.need_wakeup = true;
- 		}
- 	}
+ 	while (pipe_is_empty(pipe)) {
+@@ -1617,10 +1609,11 @@ static int ipipe_prep(struct pipe_inode_info *pipe, unsigned int flags)
+ }
+ 
+ /*
+- * Make sure there's writeable room. Wait for room if we can, otherwise
+- * return an appropriate error.
++ * Wait for data in @ipipe and for space in @opipe if we can and lock both
++ * pipes. Returns 0 with both pipes locked or an appropriate error with neither.
+  */
+-static int opipe_prep(struct pipe_inode_info *pipe, unsigned int flags)
++static int splice_lock_pipes(struct pipe_inode_info *ipipe,
++			     struct pipe_inode_info *opipe, unsigned int flags)
+ {
+ 	int ret;
+ 
+@@ -1628,13 +1621,27 @@ static int opipe_prep(struct pipe_inode_info *pipe, unsigned int flags)
+ 	 * Check pipe occupancy without the inode lock first. This function
+ 	 * is speculative anyways, so missing one is ok.
+ 	 */
+-	if (!pipe_is_full_lockless(pipe))
+-		return 0;
++	if (pipe_is_empty_lockless(ipipe)) {
++		ret = ipipe_prep(ipipe, flags);
++		if (ret)
++			return ret;
++	}
+ 
+-	pipe_lock(pipe);
+-	ret = wait_for_space(pipe, flags);
+-	pipe_unlock(pipe);
+-	return ret;
++	if (pipe_is_full_lockless(opipe)) {
++		pipe_lock(opipe);
++		ret = wait_for_space(opipe, flags);
++		pipe_unlock(opipe);
++		if (ret)
++			return ret;
++	}
++
++	/*
++	 * Potential ABBA deadlock, work around it by ordering lock
++	 * grabbing by pipe info address. Otherwise two different processes
++	 * could deadlock (one doing tee from A -> B, the other from B -> A).
++	 */
++	pipe_double_lock(ipipe, opipe);
++	return 0;
+ }
+ 
+ /*
+@@ -1652,21 +1659,10 @@ static int splice_pipe_to_pipe(struct pipe_inode_info *ipipe,
+ 
+ 
+ retry:
+-	ret = ipipe_prep(ipipe, flags);
+-	if (ret)
+-		return ret;
+-
+-	ret = opipe_prep(opipe, flags);
++	ret = splice_lock_pipes(ipipe, opipe, flags);
+ 	if (ret)
+ 		return ret;
+ 
+-	/*
+-	 * Potential ABBA deadlock, work around it by ordering lock
+-	 * grabbing by pipe info address. Otherwise two different processes
+-	 * could deadlock (one doing tee from A -> B, the other from B -> A).
+-	 */
+-	pipe_double_lock(ipipe, opipe);
+-
+ 	i_tail = ipipe->tail;
+ 	o_head = opipe->head;
+ 
+@@ -1778,21 +1774,10 @@ static ssize_t link_pipe(struct pipe_inode_info *ipipe,
+ 	ssize_t ret = 0;
+ 
+ retry:
+-	ret = ipipe_prep(ipipe, flags);
+-	if (ret)
+-		return ret;
+-
+-	ret = opipe_prep(opipe, flags);
++	ret = splice_lock_pipes(ipipe, opipe, flags);
+ 	if (ret)
+ 		return ret;
+ 
+-	/*
+-	 * Potential ABBA deadlock, work around it by ordering lock
+-	 * grabbing by pipe info address. Otherwise two different processes
+-	 * could deadlock (one doing tee from A -> B, the other from B -> A).
+-	 */
+-	pipe_double_lock(ipipe, opipe);
+-
+ 	i_tail = ipipe->tail;
+ 	o_head = opipe->head;
+ 
 
 -- 
 2.53.0
