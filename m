@@ -1,69 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F35B8606A33A
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:37:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 676C8606A334
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:38:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3WFjUke
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DK9sZrPp
 Received: by kanga.kvack.org (Postfix)
-	id DF74B6B05BF; Fri, 18 Dec 2026 14:37:06 -0500 (EST)
+	id 1C4196B0624; Fri, 18 Dec 2026 14:37:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DCF196B05C3; Fri, 18 Dec 2026 14:37:06 -0500 (EST)
+	id 175026B0625; Fri, 18 Dec 2026 14:37:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CE4EE6B05C4; Fri, 18 Dec 2026 14:37:06 -0500 (EST)
+	id 0B1636B0626; Fri, 18 Dec 2026 14:37:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id ACDB86B05BF
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:37:06 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 2F180A8703
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:37:06 +0000 (UTC)
-X-FDA: 85558112052.23.3052A93
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 7C381C000D
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:37:04 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Y3WFjUke;
-	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by kanga.kvack.org (Postfix) with ESMTP id 7EE996B0624
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:37:57 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id BD8C380974
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:37:56 +0000 (UTC)
+X-FDA: 85558114152.27.EA12414
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 1BF8A4000A
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:37:54 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DK9sZrPp;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797622624;
-	b=vOBqWngjbskm97V2ecTbqZD8qQ0kz5zkjmu+75t47B+ePqNz/eNHb7JaloRrpXUOHwaJyo
-	0J8iz5bpD3yBzVJ1MgNyHv6HCQM71Bnkxi34/eKIdJznWwiuSz/17KE1uY0iBdrY5xzIvQ
-	mMtSGR9Ncqr6Bp0vBQT4XxwNbX+weTA=
+	t=1797622675;
+	b=lUbDkloKXu6NkAZRkFMsoxoit1py8Nh0MT6/IN6E/KC0IgNuMXwwRx8hczTxT3XAh6sEvu
+	lwhzzxoC67AAyqGr6jNwA+FcJm92y/3mFzRyg/svTlGQj32fxR7HrqX8WdcLjXoodHdM4p
+	qlReL6hUAbYhN5TmEOvwmvobhJcKQio=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797622624;
+	s=arc-20220608; t=1797622675;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6878yhs/Zd9hp/1S+cmqrkW2aPBj1XQJkbWM2xlk3sU=;
-	b=jbsO5XHdOhaRKD2FeOx0LQS3YxybrSex9iV5pxEmZ2IcL5fs66M8J+DTkyyZl9DbtIelzw
-	k7oO+uTzszyLkZZqFD8WPoFpKNj4gI36PpzCKv5StAaiKyN0wRukxQuTSFtuhnL6qTLIiV
-	RUeSwEuFJro/bhg1BsRgxO85jxHFquc=
+	bh=rilPBl4JfSy+pGtTAKNXb4z3Qe/DUOEu2fH5mKdFggA=;
+	b=LEEYGWw6nNN6Bu75DOx7PErZGRaalaOQDPdg2+JGYoEJayLc8LPqB8kO4iXgKaDa7Z/VW1
+	7RIMaz5ZpPx3Gf2vZk6ANNg67otC9+nL3lpDKtm8YHWpOreJcnvDs3RLY+izjso8RdB5OV
+	GVeOJlwhZArzzYWgLP4IPN3QX/l90NY=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Y3WFjUke;
-	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DK9sZrPp;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9C45E40ACE;
-	Fri, 18 Dec 2026 19:37:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2CDC1F000D9;
-	Fri, 18 Dec 2026 19:37:02 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A2D9C60A78;
+	Fri, 18 Dec 2026 19:37:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EFDD1F000D9;
+	Fri, 18 Dec 2026 19:37:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797622623;
-	bh=6878yhs/Zd9hp/1S+cmqrkW2aPBj1XQJkbWM2xlk3sU=;
+	s=k20260515; t=1797622674;
+	bh=rilPBl4JfSy+pGtTAKNXb4z3Qe/DUOEu2fH5mKdFggA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y3WFjUke60HpPrPj5hQqQxiU7JIutsgr5z9oqy4RehaSBBOfddah0jwPQgaZLUqhX
-	 JxjIEJG87MU/sYXEe9QIfS82MQVLopaWH+eTs7sqtBdY9T+125fa1+Ae8ZSUn3nX9F
-	 mNkCUvEFOo3fV7nPrcLVKgMjPh5BAFCMBsQNYguigdMP76W/bDByMbDmxc3NYtxVXk
-	 94pFnp0qIyKtOHQIgkbFioN0cf6B2abJvebDqLfUE4eTCsxV/+aIrldW5JUjV9hz8u
-	 pS+UkqWfQ6ynULHTXOjfMk+NF0KKdpdytccRpI4PcQOvj1RXgA38ybA5r5RJ7aaXK1
-	 Xx566HNtCdQWw==
-Message-ID: <sashiko-outbox-278536@kernel.org>
+	b=DK9sZrPps9cesUDqNYgQwrEniPWBKSA6KT9CuGxT86RYDafxcWpG5wimJxkNhw96Q
+	 XNGG+xoRzZUjyVMhq0DV6Kj+zLpg8TSpXZDdL9tl/LmMWpdrkiCz4+w7kT9bTL+ysz
+	 fb2msPRPblkBOyrflfVu7HDB2KolWnxPVMVfbIsAP3kZ+nxxd3ubqh/RoIB3vilAQ/
+	 Zh2bBCx9sBHc0D6JpHxAUqHdLTGyPnQsd1fU5/hg4za8CM47AH5ZGja9JsAKdm17Qo
+	 8/g3F4luQ67yTcN74jCh2MYoPU74m6U3tZ9ZArJCVQH7MQhgJUVtI4ViKaZJ3wMAut
+	 8YyJYh5sQfTGA==
+Message-ID: <sashiko-outbox-278538@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 08/83] pipe: add pipe_is_{empty,full}_lockless()
+Subject: Re: [PATCH RFC 04/83] net/smc: account for the first chunk if the
+ second fails
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -74,26 +75,26 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-8-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-4-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-8-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-4-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 19:37:02 +0000
+Date: Fri, 18 Dec 2026 19:37:51 +0000
 X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 7C381C000D
+X-Rspamd-Queue-Id: 1BF8A4000A
 X-Rspam-User:
-X-Stat-Signature: d1pie9uazkccifffhgtgnf153pu3dtjf
+X-Stat-Signature: pmheo18spdgiggfxxexxbor7mfwhic43
 X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797622624-835175
-X-HE-Meta: U2FsdGVkX1/z+AulV0ttJ3xS3TITgP/+ECIdcnfK96uNl0ewQm4KOUXfTY65y60dRgkpN7mqec1cwLk4cl2WK+Cst2TogeXh89xCwC6mHr5Kd+G5aCUB+WHDTuzxctzzmY5BTLP2TBcBGz3OF4qvdSBHuMyUUTYKmQ14Gr8RRHL9T1DeYtGRorsK40z5r4OFLldClpIcmJ4MSFu23WJKU0cRU+xu9zq2AM3BbxHbS11Qe4LeDOGY6kT2VXHSc81upXKNmn3BHRz2O5B8ojVwx4p2tf30lV61I1/sq+6C5JeWuuxufGwSiV4y7wKrPjqXMl4fccyHvBssvBqxANz9a9CmydiExBsZmGwySK6ttV6fpB7ACVgB/zaQ6qrKn5qg33/butOTEIa0K3mAiaJMSOKqJkieguVeCBsrNin08/MBaskl+79eK91X7WYeoOW6FTQKqDpbOXHqFrKdxAKtlNilwbEyIWMban9xhJsIprvvfw8uw0Pcm+VrYvwSO1M3vnB+QtVi1ovGbyhkJPsoHFe0gkbky6Ca37RwjCj/SPExPypmDZjd/PNsDgS+uwMmV5lRCz1evtUQBc9/ShW4TQ5uD/fQHryffnnhS25UCNQlMFICxekn/7Waas+3gut+GkPjfMgRk5pFodiy0EWS46dC1xINuiAfyKp8IrCjpaGuvMCsKsIYT0YealI2PZL24xnIbYTagwuL7+CAEwKhbu4yEjGDk6XnEXEP1vldr3iysnmqh+bYhxFEm7PIzah/cVcZgjv7e5FONsu3RUeYjSgyuBrGlsJBFEAO1TtnLvlzZkZtxFoJX/63wkIS1HIoBANAC3aUILPAaVs4LK37Nz3oCmzGbjj1qZIsMZKMpT5gAKYx/xRaVZ2EI1BGRFJx5AwH2xmykIBQeKbn3iTayxhpug4VEElYFbxV3ij/M9SfzyaXn58znkswmI3v9mfo9VPBN7cQKt52PuZor20
- bNexzhaH
- cyGXF3VmMW84eSnrmfM9ACgxYXLriQr8nqVp8QTj+tn+H+3azIbbNI7MHGALKtuMKtfQ/BpNtTJPHh4tWizGYODYsgLr7FA9WafJMaLopAFEplJWz73OyGdxtVhhto4pMd4KfcwvgI+u4p+aI+Wu1bzBDd18YBHTKBfSFG907aJ+rNdE6fGyJq+b1W6iFxHCvr6vMFCf9J6K0bpUqt/cZUZt9/saPqHujGslXCl5+hkmE2WjlvNSxHIBRu5tnFTylTrG98POGrt3311jWJkrZracS+tMO6e8dcvi+mp1ylnuc7luL1WtPpisp1Hz3JP9P09C97sYmxWHS7rxbjFPvtupBcNSsaj8LJB+UFALAB//EwtWMs0TpMa8WBAyjaemwJbzSLcp1VLZkupRxZ2rIENYmJgJE6cn36gVmA1Pjq7eey6R+s51e6BmwMqozKNEKZbQKece1jZakXjYKlbmyMTZ59XXv8sVVpLfwPLGF8LyZI+LpMIPS6uqt74NrL0DsXj7mgMGvTi8A+UflhfaPY60CA+kuTU/c+rNyi2gCH1P2kESkmVn77SbiRV3E/yWfezLf9KYa8zK4uy7/mlIZ42QitH2ZQcD8GFKIfQHmdyimObtqvibMYgndl2ZiEPD3gHmCZ3Bz2UZbyH7V7j9vIeyxI0iBD58FOvmmhKQEHuRB2E9TNoyQoRobNUFnUrzIg/rgh5C38dbAPzGtnPE5rW8JgXsCuElnVod46cUbx15HdAlPZgd3sdQ34kU4b+a5EwM4PXuW967PauEtF8FFnZuHv+izJt2O//ds9rimrc8rZQPx4HKPr8+lX+pLowjGjhA8
+X-HE-Tag: 1797622674-776793
+X-HE-Meta: U2FsdGVkX1/F99QhNgBEWr/MHGw2AgwnJz4G/NCqAoholdjag27YK92rWvPANjWapDo0v8CSoiDUiiZcB81Udz7s5msf1E5cGM32OlNn5sx6dZmJh1PlA+qmmVmrqzjICHYJrXV6u7ehzKA3vWDERNGA3s3qUUar4tmfChfSF+h8XVeEpCAWGuTiKf5uO45lC0UHNfJCZcpINq6+XPVzdzcJyzuzJ5Qf/75tDc6HSOPL4+TsbTMyxkACPEfhd0sG/mWyuIgsZq5h1ITtgezvBWCPf8Z8X9+tyvJYkC/wqzgwyen42FkKDUtggfPLHQmytv525cjfZ+jocuoal/SCoiRtUJAwaSKp5UAV0AZS0XstWERLUUbOXxCKl8sIC90E7rwJugHUCTVtpM6LF/98RkEsH17YJ/2Q5y9wn/7ZybJTfGefIUF43C55v3FHwqK+Vb5VotRg7Lk6Rca7BfePiJ+iq0XzhdXwZmbDUOOAmCVobDD4/JhmRvw/O0UaPQiLSsg47eI6Q/ggtTPkWp8jgWmr+a8yx9/wOOOs+fF755IU/kLYRoQv7o6GZL88U+6Ua5+EOj1xwyPbk1pYu5cd9zcwgXfd2jYpAuKRjHWvsP++h3sTeMq+l/qJ+PcxFD2dfvOJHJflt6wTkLJCb5hr20wnWEAFvUWfTRq++Wu5+PvvJBUrelG3HNEY9xLTu+0CP0j19S/CdswNtb6UgSbbavLFTiG+wrJnF9h3EFj5kvxsiqW7jGBon75FMIk6o8A/Ar7EzY/czt7YwwXm+0WkQHvn/DaPX+xtX2QqAMl6kB+Lz69PKSEGytTc4oZgmqaI9/GZ7O542JZlDtd9EmWn8ldSArJ01b37OQpu6k1LzHZj/N5/+oB3vGtDGQpjz2vAu824tqDlgIX1oY2PUQwAvXEeh73j5qyf5FiqPZU6cSMpbxsACXrcB4rwjkCJ67/p9w7TCdZ9YRFqE+invIn
+ kXrdTP5A
+ 1E6e5MwSpickHGF+tjaQugFUkpnimGF9WaHF8QsPKUYExBEGJnY3wywUgjXKrqRtgDBalsrhyCnAG8VZKIo+9rkS9VH2QBgCnvWV398N8NW2RHTeAbNvwdOk2EtDOocOVU9tspeNmNQzDDFU/9JbWWNKcYjKTDqXpZbTI6CwVWhWBdCQvDTOVMMIBvhiNHAJU+nhXKkts0iccu0gufw/u0KSXAsorhQGgHF/O29BbwTjB1Bx62QcC6aMgqS0hjrhf+HTU1tbO1Eq/47qI8SPQt71yZiZFjj3juD6tTL+9sC1GBq5Sy2ugbPpCHHjohglG4fnEsClcYyDDmEvlcxY9RetxQqzMz/lp1MdDgourJ6JGac+qnFJcPdx0+xXoUUbDy8CoiCFuG8kS6mj3RQtI5KK6Rz37PGbPB6fCP2EYJhuju3LySO0ncCaKe4fCgw7VMz02TxJ6YPi/DAHV6sQLB5oILwl1X4oVJoJ/tE7xIbWHA2Gncn8+9NGYb0+u3niVXc1pSlICKypCRqvc3pgbAXMb9WsQaLUZIF4tHErEuNgD3pou9r/vKv00sHT6AvORpcUCHKMt+jVRtRgYGotf86J9TgVPIrAslbUZs1j77dAB263N27EKiWTQTJhbbXld85ViRId9FhvcO8AIAhBeOyibvAEt+2CSxE6MI6kg79x+MzZp+ujdqciE8QsCxXrZuO+2lsZPuIn5LSo+oHDcd0gSk/g5o3XcmsYQHW0FoD12JEtUcGAwFwJaKDYz5qYrbwYyPIHDUkrhKVzfUW3MtZaV/C0FeXZdfTWzHuaRJvoBYzA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,70 +105,64 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] pipe: pipe_readable() and pipe_writable() duplicate new lockless
-  helpers
+- [Medium] net/smc: smc_rx_recvmsg() retries memcpy_to_msg() on advanced
+  msg_iter
 --
 
-commit 5514917e790634511e6b96bb9aa4c418f4cc26b6
+commit 13f7340526ac9fee68f34205546ceffbab63e21e
 Author: Christian Brauner <brauner@kernel.org>
 
-pipe: add pipe_is_{empty,full}_lockless()
+net/smc: account for the first chunk if the second fails
 
-This commit adds pipe_is_empty_lockless() and pipe_is_full_lockless() to
-atomically read pipe head and tail without holding the pipe lock, and
-uses them in ipipe_prep() and opipe_prep().
+When smc_rx_recvmsg() fails on the second chunk of wrapped receive-buffer
+data, this commit reduces copylen by the failed chunk and breaks out of the
+inner loop so bytes_to_rcv and the consumer cursor account for the first
+chunk.
 
-> diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
-> index 95f6236c5c5b9..e56d8f264c15d 100644
-> --- a/include/linux/pipe_fs_i.h
-> +++ b/include/linux/pipe_fs_i.h
-> @@ -213,6 +213,32 @@ static inline bool pipe_is_empty(const struct pipe_i=
-node_info *pipe)
->  	return pipe_empty(pipe->head, pipe->tail);
->  }
-> =20
-> +/**
-> + * pipe_is_empty_lockless - Check if the pipe is empty without the pipe =
-lock
-> + * @pipe: the pipe
-> + *
-> + * Head and tail are read in one go. The answer may be stale.
-> + */
-> +static inline bool pipe_is_empty_lockless(const struct pipe_inode_info *=
-pipe)
-> +{
-> +	union pipe_index idx =3D { .head_tail =3D READ_ONCE(pipe->head_tail) };
-> +
-> +	return pipe_empty(idx.head, idx.tail);
-> +}
-> +
-> +/**
-> + * pipe_is_full_lockless - Check if the pipe is full without the pipe lo=
-ck
-> + * @pipe: the pipe
-> + *
-> + * See pipe_is_empty_lockless().
-> + */
-> +static inline bool pipe_is_full_lockless(const struct pipe_inode_info *p=
-ipe)
-> +{
-> +	union pipe_index idx =3D { .head_tail =3D READ_ONCE(pipe->head_tail) };
-> +
-> +	return pipe_full(idx.head, idx.tail, READ_ONCE(pipe->max_usage));
-> +}
+> diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
+> index 4fc91a42f9730..55cb224b9058b 100644
+> --- a/net/smc/smc_rx.c
+> +++ b/net/smc/smc_rx.c
+> @@ -527,6 +527,14 @@ int smc_rx_recvmsg(struct smc_sock *smc, struct msgh=
+dr *msg,
+>  							smc);
+>  				}
+>  				if (rc < 0) {
+> +					if (chunk) {
+> +						/*
+> +						 * read_done counts the first
+> +						 * chunk so consume it
+> +						 */
+> +						copylen -=3D chunk_len;
+> +						break;
+> +					}
+>  					if (!read_done)
+>  						read_done =3D -EFAULT;
+>  					goto out;
 
-[Severity: Low]
-Can pipe_readable() and pipe_writable() in fs/pipe.c be converted to use
-pipe_is_empty_lockless() and pipe_is_full_lockless()?
+[Severity: Medium]
+Can breaking out of only the inner loop retry memcpy_to_msg() with an
+already-advanced msg->msg_iter?
 
-Both currently open-code the same READ_ONCE(pipe->head_tail) and
-pipe_empty()/pipe_full() checks.  A later patch in this series, commit
-"pipe: let a splice reserve slots in a pipe", converts pipe_writable() to
-pipe_is_full_lockless(), while pipe_readable() remains open-coded even
-though it can call !pipe_is_empty_lockless(pipe) ||
-!READ_ONCE(pipe->writers) directly.
+When read_done < target (for example under MSG_WAITALL or SO_RCVLOWAT larger
+than the first chunk), the outer do-while loop continues after updating
+bytes_to_rcv and local_tx_ctrl.cons, and re-runs memcpy_to_msg() for the
+second chunk starting from offset 0.
+
+memcpy_to_msg() calls copy_to_iter(), which advances msg->msg_iter by any
+partial bytes copied before faulting without rewinding it on -EFAULT, while
+read_done, read_remaining, and the consumer cursor stay behind.
+
+If the faulting page becomes writable before the retry, those partial bytes
+are duplicated into the user buffer, shifting subsequent stream data and
+desynchronizing read_remaining from msg->msg_iter.count.  Even on a
+permanent fault, the retry re-runs smc_rmb_sync_sg_for_cpu() and faults aga=
+in.
+
+Exiting to out after updating bytes_to_rcv, the consumer cursor, and the
+tracepoint when rc < 0 would avoid reusing the advanced iterator.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D8
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D4
 
