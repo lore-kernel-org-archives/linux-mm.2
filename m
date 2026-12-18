@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB889606A32E
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 20:05:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2EBCB606A32E
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 20:06:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HENr3t6b
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Msr5Ol++
 Received: by kanga.kvack.org (Postfix)
-	id BEF9A6B06CA; Fri, 18 Dec 2026 15:05:55 -0500 (EST)
+	id 07E016B06CC; Fri, 18 Dec 2026 15:06:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BA0326B06CC; Fri, 18 Dec 2026 15:05:55 -0500 (EST)
+	id 02E446B06CF; Fri, 18 Dec 2026 15:06:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id ADCE96B06CE; Fri, 18 Dec 2026 15:05:55 -0500 (EST)
+	id E87736B06D0; Fri, 18 Dec 2026 15:06:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 38C376B06CA
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 15:05:55 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id B8138A862A
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:05:54 +0000 (UTC)
-X-FDA: 85558184628.12.C5A182F
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf14.hostedemail.com (Postfix) with ESMTP id B857310001C
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:05:52 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HENr3t6b;
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 82A276B06CC
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 15:06:01 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 08F8F1409AA
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:06:01 +0000 (UTC)
+X-FDA: 85558184922.02.6F448CE
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 5189A2000A
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:05:59 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Msr5Ol++;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797624352;
-	b=PY9Se/Q+8rRI1xNDi9BBir+11tSUkm9qqrc+4leKW4sqvX3ktkc6/EztcRcBhiIQouaiMn
-	2nUkqBFXiPpHLjEZMb3BBFKy7U5z4KbkHXBI5Q5zyceqgPVzoL6uYh0+Ps2rHOzWEkIgHH
-	KHIw1GJhFMguPnB4QIudp7kK+/egYLQ=
+	t=1797624359;
+	b=gJThmahUC4rRwCLxwRC23T5qjm0IZqNvOyieSm4x52ceVonFBHGzQUut8xEs4ZMEE/sLsu
+	enE6RJ5gKYP8GnwKQoNXxqab7NlM245j2dy5riLJSMOof1jtsjPMbQKUFcM3PY1fcqJ8sq
+	TkkocKdKH5ohXG7AJGZYqIqYiAyzLO0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797624352;
+	s=arc-20220608; t=1797624359;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nkhSaz28Q1iNAPsbyA3Y+EZIEUvATmFvUaATSrfarEU=;
-	b=npzNrVNV/mKAEYDc6lZSG52yG/gp992AOitYTTp5xaF+hO9u6/pKS6tbP+be2Ert8sC2hy
-	WlyAHZGhDJsGZxQQ20OCC2m2LMMOqOfLgLWBrq5YtBKKN4ed4weKPtyGAiF/iUPINvuGss
-	i09Q1EB+bGAf0XtUpXA+Bw1pwO2tcx0=
+	bh=X8dH0FCYnQFPYUVxY5JfoIXrCEiSln9inLAsUoEUGH0=;
+	b=aXSAG2A/Uoh2sHOYj9hNjUdFpDwqZxO7qhwTa5vwJx457lB0O7FZRunhYrBF6iEH9OKdWb
+	+g+DU17+jTmTbPZVgWkFb6pc8y4Z68N8Jr8E/jTfxvIGiniqC6THXY+9AmH5CNy8zw5JVM
+	RB14o97HJ8G9dOpHjgHwuOXopHYUprQ=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HENr3t6b;
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Msr5Ol++;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0133B432C2;
-	Fri, 18 Dec 2026 20:05:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14EDB1F000D9;
-	Fri, 18 Dec 2026 20:05:51 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id B4C2761468;
+	Fri, 18 Dec 2026 20:05:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9852E1F000DC;
+	Fri, 18 Dec 2026 20:05:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797624351;
-	bh=nkhSaz28Q1iNAPsbyA3Y+EZIEUvATmFvUaATSrfarEU=;
+	s=k20260515; t=1797624358;
+	bh=X8dH0FCYnQFPYUVxY5JfoIXrCEiSln9inLAsUoEUGH0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HENr3t6bbnUIxW3a7n2itOP+0KkejhBbqSirMLdKwwZYyrQsLPrrnrQ1CwAEw/C4t
-	 wO7y56e0FI3O/f/Mc7Ex/XYKjCi537NhGe4bA3vJrksryQQnEHVvDgX0NLUZKs9Oux
-	 gL1ChWjLe96VP1AxulXqBIvcp7OOS08nNSDd0cx4mYumFiK8GMvMpfKgm8osePQEjK
-	 5bqgSXCpfOKqG07f/VcR5gCbyN1W0TMv/8fLF83/XsGpV9NNj7C8up1EyAD5zIg8se
-	 InWZinRHTVeqk2JzZPi6j1JYCyWphWayV0f59opmfPtTY3qu8ZEIXK4yDDzAU9hoya
-	 2DDR8/97tAlDA==
-Message-ID: <sashiko-outbox-278611@kernel.org>
+	b=Msr5Ol++pcBJnaLPWqcKKDJMhG47xSbe82gLcYIR4kJMhMgzgOgZEH9ifvhybb3Am
+	 HQ2M2KEPp3N/Vte1SCdKrOfbjpJCZAlKJqqWuhlS0QtqZ4ffZNC0szm2JdqI2qtkf+
+	 T6YIgJy+vikEJhP6xTRjmuYVIz5HA7Mv5etWbJA34brUOLrgmXRC+7R9bI5MhwZ8HS
+	 +bqnYaQ0ZdI0ZKnqP8OxQYl4mX5qdQMuiiLmxWEwJ4INLayeGpGOWfC4x44+9mnQUn
+	 Y+HULBPd/zhAVHlnVUHOontUhSXQxZaN+besEMpHBC7qohoHC0HC03HSJ3CQWcyF6H
+	 ZZ1lzI3peeZJg==
+Message-ID: <sashiko-outbox-278612@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 82/83] selftests/pipe: test splicing big replies
- into /dev/fuse
+Subject: Re: [PATCH RFC 76/83] selftests/pipe: test using a pipe while a
+ splice() waits
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -75,26 +75,26 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-82-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-76-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-82-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-76-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 20:05:50 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: B857310001C
-X-Rspam-User:
-X-Stat-Signature: yesgd346jd3rzi1niynwbu6r93u16gtp
+Date: Fri, 18 Dec 2026 20:05:57 +0000
+X-Stat-Signature: uyehffey5du8zkp5td3g7amcs3b3tbjt
 X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797624352-355758
-X-HE-Meta: U2FsdGVkX19WlZ4cal8dfsUeJ0YrVBkiRK32p2klnyuhkGK+NCvsx7dveekKuUiEdOYSds434qPJyV9+XIxqmRnMotH0w/gMQNSQEku/ydosp61Ll0nkHmqTe/GwRxumGLRm/+9HFvfB6L2JapRnjzxZDq3RQ4DZMKn2NTJUi67kO9yOSp8yZrOo9PnTQiIt0HM5AliWb3QOsqGtaTEnrN6KTWLmUIMAFm9AwfBBihyTa6usc2h06wZ/Usyj3rqgWEZFZN9rt5sw+dqh3t6mfIgU6RbQdW+hQeGIQRq0CSC4tktdMrMtsit4eLa/1xzi5uuXnDR9QLAZ2QLRAGpkxVu1Ka5fiuqdms8+bViCHp7t4J2Dnk9rZPRVGL7gbrkc6IhDtXX3oT3zmYqpUn5XFr0PvgjN3laGxnJX6VbZDuQPjeo3wLaZ0zD6VbdcjJUH5BEfmSXU5fe3EWyqINihenH5VD1GgWfDkypqfKzx7g//mw+IAZ33WV1AtLVK6mnKloU5m1Lw6KnN3ZIUfQcR7whKSboINO7ChFd1OUyvYw+CkFB1FbSprnu7jPWEjtsnp3A0RMODTb28N5qgdZ/UYGmy8BDD9XWmjU3ymmIFji6IvsnQWsppR+KCnolDMgOFAiB4vKtYJT2mDMocVdULPe1An7uu88/UjDXoYYQjITWimdAzC/UiU4Fyfq4rb2SfwQu1o+WTeyCE5XPUC5m6/DiIW8nwQ7XaQpwRCHwYJCsB32cBjQoogiqEGtBESDTlbehQy4bKLUWp+PrEwDCMvgTLaDPWwVDVuhfhbSFI69HfkxDZ3Il+lmPyicXuIF5px75cBQ8m626Ah8n0SlpBvGfIzoh2yh3IGbHHmnLQzctTZgVzBH1oU3Fx87kVzMb19BUJLzJfD3a8NXi6HpHD8jcrGW1C6SV1Cwvgv0FCoXfjC81zAQDPRCTGZhRHKTk+uQhNaBaH+5+MS+Co65C
- a3H5+Tyj
- ANzYAI+7djWyi2vF+AFKX1XyXj6gLeNG4JA5iF2/o7QwH5L78xoZpcTDFIpHi0T6SK9ANlDjqlqAKNCjfPVyvq023KODmc1Rl9LXi2Sx8GOMMMvYdNBT+cbhIa2qe2DjZtroq0oelRMm1ZHfIVj2cOuJMidfKrabvPRO/ZnPoqMdTCHF2IFKSb+j8+V9K6tsB3fSuskAoDV+JCN3GBYW5WpE4FzByL8qeD1xAL3h37DorULDYxv9Ev26jUp5TXRqsVZtUb9W5/RgDsJF9iXgRf4hQVq3KoJWnT0E+zABOvC3+G5a5eKMLKge8oTpRAE7KcsXW737wR0RqJivCuN7LRPfU+4OZLasnLfDLhzFP3qp/MoVtjiiyjF3UJxaUbwThRtCPdLC7T87Q1x4eJlvtWNOOTqF3EXl2q2xzAYV3nv1O9lEa3jIFq8WMFaHfSestJ5QeUI4n6sSfptxHZ49zreCFfXklOw7x6tIxY4AWN0ZIoGsbkd7aL9zbPJl9p/kdjVMhA+cdwxltLnG8HGHjHwKRHy0lR8DGBT7OegTmDxr21n2SCrJ7j19nUHk8/XZTIcR7GolskyQtgZimd61vfMeWnMofakUhd7jIJsisL2bF5rdS8mg5is0VQsQw00N11qyNzDg1NCoLIWnBbh7WbgSNplaB9AVELvP2So4+py4e0NVC4eNlyuSStEyS+3GWA99+U+PISKxzewVftQmwcDsGfYE9hjShDO8yzuQ/YtGWo+SoFSJoCVWfhAVtAuC3cTWv/LioMAA7kHGxa+zZUfLzkg==
+X-Rspam-User:
+X-Rspamd-Queue-Id: 5189A2000A
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797624359-447821
+X-HE-Meta: U2FsdGVkX1/LjMXv2NRRISwvl/CHov9iEB0mB0IHVkCjCsvfkx0jkB7lDYKTgPjFlflBLwAVUJe9CtOdjhSCaI4dxRATeu5jiHp1TXlnBQj5AzJzGCP6Ukg3x6lsYpSQIuoU4F4sKPkWJ/WQ2wFP37OeYioKlOAOAZbaOyZGfGbFlVy6nNzfaaP+LB4PbH1nt5tSI8oJ+EDhMFo0W1EMOG1A+q4sR4FzO7th+lcOHhIBT/FkdJ51qw8nA8/0J3qbzs5dLbJhU8WX587L7TAisFcT2bizN/Jst1wGVkp7JURXIUl1gKUKsM6dQg7SIKB3QuhGx/apVeH2SftDy03z3nEcVzsWVTbCAXcmC1N2mfe1xUQYXyHAQuopyz+T7wVPrweDGgylD9W7R4SvkUdOGRGnngqBcLX71lpvlfbU4NY1FcPuEe0FBJE12Of83sr7O6VNXf6ZDTmQcSMoOMrlauBlCC9JebcAG5+CvWHeJrgj7/OKqhQA+sbUJr2Ui5ZI936auzoctYynEMzpUvsG0PGXdI0Xh7oKZZtNn36D+87/dAcKfxAyvsQoaIvGaHrwQcAi9dV1sbpdSChs1t/GspzjMABnt61fMYb/tzQbvyvZaPSF2sCPhcmnDCgndnC86OeRDaw19rlHYJKkLUUKn8R80PFNr1oD9OYoKzfonagkKxMmX3atoyyA7WUgeWByVpb7yzF18wRtRxVJz1rjV1Pg5UY/QBVJ2/ww8k3cpHTdFjN0NfpHVQZOOQ/3i3dtjnNYeHxarSGFJIS2xaXpSHjO4kvirreMtd8RPYWNRepT3LSLBCIV8XsENIAMeNYqUYkn9FI7wAC+YG5/KeGfqIDR2J5UEpGyI7LIkkz5I6eQaObzUqLoUh7U4kHkeoRmGizJWYuPsYOQl9lz394F0hcYoEWvmOrwiKHcDY2yu7wm7Vh0fOrZddoXovQeihySoTRfurKqf8CATZTqSR0
+ wPypmNT7
+ mFDkKWEuqNLmCJVNiPqtqVbyYWdA+7R6XTx9FOCFPHCJ/5LS87+ZKBVqkLh9VLzSNOEKCFHYsc59fbCzmYJUeEVYB75mFG881QxKV8eMi03k7ETLKtvOK3d9x0D58qXddLTDgA/lSYXYX+Rx9usA9t56jVxocbmu52zQMU1SIRqvzzIWijmG9HW3TkmhnKq93A1/QzoDyNs0bJ8iV+3EEbO/aQ59MhpYGYjhTKH5mUjD8bkOm0eDGDn2yYKmVhfvpxe5vJ8EqnrFgQ6Z+OFRzDaAqC+f04m0IzwfSk4+1gCsImpy4yFHbMF082xNSww4wzJ0YlY3/eyPUMY++/zF+q535cCiDV3YrElpJle6c2RxGcVirgMKWkEn7gvVRmx+ZdycacA63ekeCa09v5RY9yPOz2IYwKjErPTU+6ULGDsjncuNOYw0KeCELAUr7/QfBIbFEMk8rQdCGKjOXLz/L+7+9VsL2ePwylUFz51Ql8+PMySkZJ1aXdHzp/BQC2xQJf4WU9qGzAgpIMtch+W7p27Y7UQnaQBFm4/fc6704SilfhbL6Ix91ne5mevw2MQ0xHIc5UfQnuph9+ZjXr1fFIqb3ZaCgTunbx1TF2wogggp5P+y0Bbqy/koiOEtHR3ax4oevlddfIHX196nhvjM8jbDrZiDBUQxUJpqc83ZsRjvNZltfKlhZmv1EVPt2T6ybHW2npwupu1RSJVQ8OGQOXOEL7aFJPrkIPh9wzWrlNllcMiTAXwnBkm30UbroF9fFi9R2irlBiSKWCl8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,103 +103,304 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 10 potential
 issues to consider:
-- [Low] selftests/pipe: under-aligned buffers in queue_reply() can
-  deadlock test
-- [Low] selftests/pipe: /tmp dir leak on SKIP in
-  dev_splice_wakes_writer()
-- [Low] selftests/pipe: /tmp dir leak on error in mount_fuse_dev()
+- [Medium] selftests/pipe: F_SETPIPE_SZ doubling fails with EPERM on 64K
+  kernels
+- [Medium] selftests/pipe: RWF_NOWAIT tests run on O_NONBLOCK pipe
+  descriptors
+- [Medium] selftests/pipe: pipe_util.h helpers added after splice_sink.c
+  uses them
+- [Medium] selftests/pipe: freeze_task() fails with EBUSY in cgroupns
+  and leaks cgroup
+- [Medium] selftests/pipe: wasted FIXTURE_SETUP() sleeps risk 45s
+  kselftest timeout
+- [Low] selftests/pipe: memfd_create() ENOSYS fails tests instead of
+  skipping
+- [Low] selftests/pipe: short write tests hardcode splice_read_slots()
+  reserve
+- [Low] selftests/pipe: FIXTURE_TEARDOWN(users) kills reaped
+  self->holder PID
+- [Low] selftests/pipe: short_fill() leaks 5-page mmap() mapping on
+  every return
+- [Low] selftests/pipe: orphaned SOCK_DGRAM splicer child and fd leaks
+  on abort
 --
 
-commit 9e437618a05249d1d49e5ecfa5a8260f1e8e639f
+commit db55c3f8c3dc5d8b5e4a17d17f5a786b15381370
 Author: Christian Brauner <brauner@kernel.org>
 
-selftests/pipe: test splicing big replies into /dev/fuse
+selftests/pipe: test using a pipe while a splice() waits
 
-This commit adds selftests in pipe_fuse.c verifying that splicing a
-multi-buffer reply into /dev/fuse consumes the reply as a whole, rejects
-short pipes with EINVAL without losing data, wakes waiting writers, and
-keeps remaining buffers claimed across rounds when splicing to a file.
+This commit adds the pipe_splice_users selftest to verify that pipes remain
+usable while a splice() or sendfile() waits on its source or sink, and moves
+shared test helpers into pipe_util.h.
 
-> diff --git a/tools/testing/selftests/pipe/pipe_fuse.c b/tools/testing/sel=
-ftests/pipe/pipe_fuse.c
-> index ce460c40c049b..c3027aea94504 100644
-> --- a/tools/testing/selftests/pipe/pipe_fuse.c
-> +++ b/tools/testing/selftests/pipe/pipe_fuse.c
-
-[ ... ]
-
-> +static ssize_t queue_reply(int wr, uint64_t unique, int nr)
-> +{
-> +	static struct fuse_out_header oh;
-> +	static uint64_t data[REPLY_BUFS];
-> +	struct iovec iov =3D { .iov_base =3D &oh, .iov_len =3D sizeof(oh) };
-
-[Severity: Low]
-Can oh or an element of data[] straddle a page boundary and deadlock
-dev_splice_wakes_writer() in vmsplice()?
-
-oh is 16 bytes with natural 8-byte alignment (4-byte on 32-bit x86), and
-data[] has 4-byte alignment on 32-bit x86.  When an iovec crosses a page
-boundary, vmsplice_to_pipe() splits it into two pipe_buffer slots instead
-of one.
-
-dev_splice_wakes_writer() sizes nr assuming oh and each data[i] take one
-slot on a blocking pipe with no reader until queue_reply() returns, so an
-extra slot blocks the final vmsplice() until timeout.  Aligning oh to 16
-bytes and data to 8 bytes prevents page straddling.
+> diff --git a/tools/testing/selftests/pipe/pipe_splice_users.c b/tools/tes=
+ting/selftests/pipe/pipe_splice_users.c
+> new file mode 100644
+> index 0000000000000..0912040b31e47
+> --- /dev/null
+> +++ b/tools/testing/selftests/pipe/pipe_splice_users.c
 
 [ ... ]
 
-> +/* Mount a FUSE device that we serve ourselves, see mount_fuse_dev(). */
-> +static int mount_own_fuse_dev(char *dir)
+> +	if (variant->drains) {
+> +		/* Something to drain and a sink that doesn't take it. */
+> +		memset(page, 'd', sizeof(page));
+> +		ASSERT_EQ(write(self->wr, page, sizeof(page)), sizeof(page));
+> +		fill_fd(sv[0]);
+> +	}
+
+[ ... ]
+
+> +	ASSERT_EQ(wait_parked(self->holder, ready[0]), 0);
+> +	close(ready[0]);
+> +}
+
+[Severity: Medium]
+Can running FIXTURE_SETUP(users) unconditionally for all 192 fixture
+invocations push pipe_splice_users past the 45-second default kselftest
+timeout?
+
+All 16 reserved_* tests create their own splicer pipe and never use self,
+and 42 of the 64 draining invocations immediately call SKIP().  Every setup
+still forks a holder, sleeps at least 20 ms in wait_parked(), and runs
+fill_fd() (100-150+ ms) on draining variants, adding over 25 seconds of
+sleep floor before forks, cgroup freeze cycles, or debug-kernel overhead.
+Because tools/testing/selftests/pipe/ has no settings file, runner.sh
+enforces kselftest_default_timeout=3D45.  Moving the self-independent
+reserved_* tests to a lightweight non-draining fixture and adding a
+settings file would avoid spurious timeouts.
+
+> +FIXTURE_TEARDOWN(users)
 > +{
-> +	if (become_mounter())
-> +		return -1;
-> +	/* Keep the mount to ourselves. */
-> +	mount(NULL, "/", NULL, MS_REC | MS_PRIVATE, NULL);
-> +	return mount_fuse_dev(dir);
+> +	kill(self->holder, SIGKILL);
+> +	waitpid(self->holder, NULL, 0);
+> +	close(self->rd);
+> +	close(self->wr);
+> +	close(self->src);
+> +	close(self->peer);
 > +}
 
 [Severity: Low]
-Does mount_fuse_dev() leak the temporary directory in /tmp when open() or
-mount() fails?
+Can FIXTURE_TEARDOWN(users) send SIGKILL to a recycled PID?
 
-mount_fuse_dev() creates dir with mkdtemp() and returns -1 without
-calling rmdir(dir) if opening /dev/fuse or mounting FUSE fails.
-dev_splice_short() and dev_splice_wakes_writer() then skip without
-removing dir, leaving an empty directory behind in /tmp.
+Six tests (resumes, room_made_later, room_never_made, reader_gone,
+claim_sigio_poll, and claim_sigio_unseen) reap self->holder via waitpid()
+or wait_exit() without clearing self->holder to 0.  If that PID is reused
+before teardown runs, kill(self->holder, SIGKILL) will kill an unrelated
+process, which is hazardous when running as root.  Clearing self->holder
+after reaping and guarding kill()/waitpid() with if (self->holder > 0), as
+stop_splicer() already does, avoids this.
 
 [ ... ]
 
-> +TEST(dev_splice_wakes_writer)
+> +static int op_read_nowait(void *p)
 > +{
-> +	char dir[] =3D "/tmp/pipe-fuse-dev-XXXXXX";
-> +	pid_t getter, writer;
-> +	uint64_t unique;
-> +	int p[2], dev, nr;
-> +	ssize_t len;
+> +	struct op_arg *arg =3D p;
+> +	struct iovec iov;
+> +	char c;
 > +
-> +	dev =3D mount_own_fuse_dev(dir);
-> +	if (dev < 0)
-> +		SKIP(return, "can't mount a FUSE filesystem");
-> +	ASSERT_EQ(pipe(p), 0);
-> +	/* The header and the words of the reply fill the pipe. */
-> +	nr =3D fcntl(p[1], F_GETPIPE_SZ) / CHUNK - 1;
-> +	if (nr < 1)
-> +		SKIP(return, "pipe too small");
+> +	iov.iov_base =3D &c;
+> +	iov.iov_len =3D 1;
+> +	if (preadv2(arg->rd, &iov, 1, -1, RWF_NOWAIT) !=3D -1 || errno !=3D EAG=
+AIN)
+> +		return 1;
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Do op_read_nowait(), op_write_nowait(), and reserved_room() actually
+exercise RWF_NOWAIT when the pipe descriptors already have O_NONBLOCK set?
+
+Both FIXTURE_SETUP(users) and splicer_pipe() create the pipes with
+pipe2(..., O_NONBLOCK), and anon_pipe_read()/anon_pipe_write() check
+(filp->f_flags & O_NONBLOCK) || (iocb->ki_flags & IOCB_NOWAIT).  Because
+O_NONBLOCK short-circuits the check, these tests would still pass even if
+IOCB_NOWAIT handling were broken; clearing O_NONBLOCK or opening a
+blocking descriptor would test RWF_NOWAIT independently.
+
+[ ... ]
+
+> +	size =3D fcntl(self->wr, F_GETPIPE_SZ);
+> +	ASSERT_GT(size, 0);
+> +	ASSERT_EQ(fcntl(self->wr, F_SETPIPE_SZ, 2 * size), 2 * size);
+
+[Severity: Medium]
+Will doubling the default pipe size here (and in reserved_resize and
+freezable) fail with EPERM on 64 KiB page-size kernels when run without
+CAP_SYS_RESOURCE?
+
+A default 16-slot pipe on a 64 KiB page-size architecture is already 1 MiB,
+which equals the default fs.pipe-max-size.  Growing it to 2 MiB then hits
+the pipe_max_size check in pipe_set_size() and returns -EPERM for
+unprivileged runners.  Shrinking the pipe before testing growth, or
+capping the growth to pipe-max-size, would keep these tests passing on
+64 KiB kernels.
+
+[ ... ]
+
+> +	sp->pid =3D fork();
+> +	if (sp->pid < 0)
+> +		return -1;
+> +	if (!sp->pid) {
+> +		int out =3D open(sp->wr_path, O_WRONLY);
+> +
+> +		if (out < 0)
+> +			_exit(EXIT_OTHER);
+> +		catch_sigusr1();
+> +		close(sp->rd);
+> +		close(sp->wr);
+> +		close(sp->peer);
+> +		if (!is_sendfile)
+> +			_exit(exit_code(splice(sp->src, NULL, out, NULL, len, flags)));
+> +		if (flags & SPLICE_F_NONBLOCK)
+> +			fcntl(out, F_SETFL, O_NONBLOCK);
+> +		_exit(exit_code(sendfile(out, sp->src, NULL, len)));
+> +	}
+> +	return parks ? wait_asleep(sp->pid) : 0;
+> +}
 
 [Severity: Low]
-Does this early return leave dir behind in /tmp when the pipe is too
-small?
+Does start_splicer() leak sp->src and sp->peer if fork() fails, and leave
+sp->pid running if wait_asleep() fails?
 
-When fs.pipe-max-size is a single page for an unprivileged user, nr is 0
-and the test skips after mount_own_fuse_dev() has already created dir
-with mkdtemp().  Creating the pipe and checking nr before
-mount_own_fuse_dev(), as dev_splice_short() does, avoids leaking dir.
+In addition, if an assertion aborts FIXTURE_SETUP(users) at wait_parked()
+or aborts any reserved_* test, the kselftest harness does not run teardown
+or kill the process group on SIGABRT.  For HOLDER_SPLICE_FROM_DGRAM,
+closing the peer socket when the test exits does not wake a blocked
+AF_UNIX SOCK_DGRAM reader in unix_release_sock(), leaving the orphaned
+child stuck in splice() indefinitely unless PR_SET_PDEATHSIG is set.
+
+[ ... ]
+
+> +TEST(fill_tells_nobody)
+> +{
+> +	struct epoll_event ev =3D { .events =3D EPOLLOUT | EPOLLET };
+> +	char page[page_size];
+> +	int p[2], file, ep, i;
+> +	loff_t off;
+> +	off_t pos;
+> +
+> +	file =3D memfd_create("pipe_splice_users", 0);
+> +	ASSERT_GE(file, 0);
+
+[Severity: Low]
+Should fill_tells_nobody(), short_fill(), and own_setup() skip when
+memfd_create() fails with ENOSYS?
+
+On kernels built without CONFIG_MEMFD_CREATE, these callers currently fail
+with ASSERT_GE/ASSERT_EQ instead of calling SKIP() with a reason.  In this
+patch, tools/testing/selftests/pipe/config also omits CONFIG_USERFAULTFD=3Dy
+and CONFIG_TMPFS=3Dy, though later commits "selftests/pipe: test page faults
+on the memory used for pipe I/O" and "selftests/pipe: test data integrity
+with concurrent users" add them.
+
+[ ... ]
+
+> +	/* Use whole pages. vmsplice() needs a slot for each one it touches. */
+> +	pages =3D mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANO=
+NYMOUS, -1, 0);
+> +	if (pages =3D=3D MAP_FAILED)
+> +		return -1;
+
+[ ... ]
+
+> +	if (p[0] >=3D 0) {
+> +		close(p[0]);
+> +		close(p[1]);
+> +	}
+> +	return n;
+> +}
+
+[Severity: Low]
+Does short_fill() leak the 5-page mmap() mapping on every return?
+
+Calling munmap(pages, len) before returning avoids leaking 25 pages across
+the 5-iteration loops in reserved_end_tells_short and
+reserved_read_tells_short, and is safe for SHORT_VMSPLICE because
+vmsplice() holds page references in the pipe buffers.
+
+[ ... ]
+
+> +		ASSERT_EQ(short_fill(how, &sp), 2 * page_size) {
+> +			TH_LOG("way %d", how);
+> +		}
+
+[Severity: Low]
+Does asserting an exact 2 * page_size return here (and in
+reserved_read_tells_short) couple the test to the current internal
+heuristic in splice_read_slots()?
+
+short_setup() leaves 5 slots free and splices 1 page from a socket or PTY,
+so expecting 2 pages relies on splice_read_slots() reserving 3 slots
+(including an unaligned-offset slot and a /dev/fuse header slot).  Checking
+that short_fill() returns a strictly short count (greater than 0 and less
+than 5 * page_size) would test the observable contract without breaking if
+splice_read_slots() is tightened later.
+
+> diff --git a/tools/testing/selftests/pipe/pipe_util.h b/tools/testing/sel=
+ftests/pipe/pipe_util.h
+> index 99f55274c4258..f64caf05de953 100644
+> --- a/tools/testing/selftests/pipe/pipe_util.h
+> +++ b/tools/testing/selftests/pipe/pipe_util.h
+
+[ ... ]
+
+> +/* Wait for @pid to exit. Returns its exit status or -1 if it takes too =
+long. */
+> +static inline int wait_exit(pid_t pid)
+> +{
+> +	long long end =3D now_ms() + TASK_WAIT_MS;
+> +	int status;
+> +
+> +	while (now_ms() < end) {
+> +		if (waitpid(pid, &status, WNOHANG) =3D=3D pid)
+> +			return WIFEXITED(status) ? WEXITSTATUS(status) : -2;
+> +		usleep(1000);
+> +	}
+> +	return -1;
+> +}
+
+[Severity: Medium]
+Does adding wait_exit(), nr_signals, and count_signal() in this commit
+leave the preceding commit unbuildable?
+
+Commit "selftests/splice: test splice() out of a pipe, tee() and
+vmsplice()" adds tools/testing/selftests/splice/splice_sink.c, which
+already calls wait_exit() and uses nr_signals and count_signal() from
+pipe_util.h.  Moving those three definitions into that preceding commit
+would keep the series bisectable.
+
+[ ... ]
+
+> +	snprintf(dir, sizeof(dir), "%s/pipe-%d", root, getpid());
+> +	if (mkdir(dir, 0755))
+> +		goto out_umount;
+
+[ ... ]
+
+> +out_move:
+> +	snprintf(buf, sizeof(buf), "%d", pid);
+> +	snprintf(path, sizeof(path), "%s/cgroup.procs", root);
+> +	write_file(path, buf);
+> +out_rmcg:
+> +	rmdir(dir);
+
+[Severity: Medium]
+Can freeze_task() fail to move pid back out and leak the cgroup directory
+when run inside a cgroup namespace with domain controllers enabled?
+
+In a non-root cgroup namespace with subtree_control set, writing pid to
+root/cgroup.procs hits the no-internal-process constraint in
+cgroup_migrate_vet_dst() and fails with -EBUSY, so rmdir(dir) also fails.
+In TEST_F(users, freezable), the second freeze_task() call from the same
+process then fails mkdir(dir, 0755) with EEXIST because dir reuses the
+fixed pipe-<getpid()> name.  Saving and restoring pid's original cgroup
+from /proc/<pid>/cgroup would avoid both the leak and the EEXIST failure.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D82
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D76
 
