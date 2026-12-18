@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 18672606A32E
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 04:44:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3DE9D606A32D
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 04:44:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZYYPzH8x
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zh9v/xDs
 Received: by kanga.kvack.org (Postfix)
-	id 90B556B06B1; Thu, 17 Dec 2026 23:44:54 -0500 (EST)
+	id 2F0FB6B06B2; Thu, 17 Dec 2026 23:44:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8BC116B06B2; Thu, 17 Dec 2026 23:44:54 -0500 (EST)
+	id 2A1556B06B4; Thu, 17 Dec 2026 23:44:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7AB2A6B06B3; Thu, 17 Dec 2026 23:44:54 -0500 (EST)
+	id 1DEAA6B06B5; Thu, 17 Dec 2026 23:44:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 5641F6B06B1
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id D13E46B06B2
 	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:44:54 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 6EE7B1A05FF
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 04:44:53 +0000 (UTC)
-X-FDA: 85555863666.20.2E27654
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf20.hostedemail.com (Postfix) with ESMTP id BC3AA1C000A
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 04:44:51 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZYYPzH8x;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 442E1C0415
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 04:44:54 +0000 (UTC)
+X-FDA: 85555863708.02.6569686
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf28.hostedemail.com (Postfix) with ESMTP id A3A71C0002
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 04:44:52 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Zh9v/xDs";
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797569091;
-	b=knZ+Tmw1kLyjK772PdqDfaNdYILhk2HDWhJy5+pLchiuyk9KpDv5WlY8Q/TrY+fUiXYTZu
-	KFp3tlA/15eyV2PooC249OaSJGylcWRI526VjLXZC/YrwHuBMDRrICGvK/NdWvPifAmtJM
-	ikeDGvKN9W2eDEaIF9A7FoOqUOS8wMA=
+	t=1797569092;
+	b=NmOgfC7Wkc0n9uJ/BdPTHR0hqjzEwMktLkm59PV0K2t44FdV4CYTAVhOt19NZwApnNTYY5
+	bbt88K6Mm/mSLKMOLOXvIK7OwUjffsqByy6TLI8mPSSYiVa3Y8oFS8xeKlbNjJjkXaKUK5
+	MPQUvDm9EbwwfCE/clbxGD9B7QtXhO0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797569091;
+	s=arc-20220608; t=1797569092;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=WwjbUkZUg3rfRxoGJYRk0gV6b9YiU78td0imVrl8Q5A=;
-	b=PCZPaFqAhD+AVZWb0wrrN26FpsHAJT8e7uVV/ChfRnl2ZGrFuwxH8Hympa+0GYUnvCLX3t
-	BSB+nDOuULSiOaMgl0Hm9DCxK2nueOMSP1XK3/ukK4PWg+WaPiijRYN9M+J0l/r1NVMchr
-	7R9sPJ20czHYCNWVlPIHoapDrs3zNTo=
+	bh=xU8lBSXPGQWUDjaAvxxa/cg4ABP5/EYZ8FbK5fXtyJc=;
+	b=KOApymqmvCEqy5V5fhvuk64ByH4UCkzBaXXQLWZfVZE5lc47+8XK/RO0awx1Xwu0T0FrJU
+	kAaqf2+iGMu3m2LLV90Iy1be1FiDOkqcm2YzSiOT9EQEzOn+7K0GHxoEBaOH/F0I36y3Ce
+	FwMFpyyJKLjkeuM8D/LTcuiTzk3u04I=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZYYPzH8x;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Zh9v/xDs";
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 99CDB41861;
+	by tor.source.kernel.org (Postfix) with ESMTP id 1ECD3612AB;
+	Fri, 18 Dec 2026 04:44:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBC971F000DB;
 	Fri, 18 Dec 2026 04:44:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E37C1F000DB;
-	Fri, 18 Dec 2026 04:44:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797569090;
-	bh=WwjbUkZUg3rfRxoGJYRk0gV6b9YiU78td0imVrl8Q5A=;
+	s=k20260515; t=1797569091;
+	bh=xU8lBSXPGQWUDjaAvxxa/cg4ABP5/EYZ8FbK5fXtyJc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZYYPzH8xyRf885ffv7BglVFqhHcR46F5UxiyW75GzmaK5NA+Yx5YVi6/7grhs9FI+
-	 WiZS2lcDzWE0IVWPX/RVutS6EFvc5dine0V9sePFa82dPZH16KvNrYnVSeKgh9hSzC
-	 j3lymOnHSt/hotce+JkNJhV+ZfdcGaNF9i+WeQt1S0v1AROHgAIIceU4dPB3Jp67bV
-	 GyAJPsXRHteU510qpYEXZIRMgSC6Bf4CXQyzbjljXayaEhfqdND0vMq2ynNPjcpD1J
-	 pjnB+wxaBlWO+0pIRS7Mh/gEGEJXZRqEHcD27PAEt8LqnH+b+o/ot8bW0lNlhoFdcb
-	 LhZ0YVdNPp5wg==
-Message-ID: <sashiko-outbox-276723@kernel.org>
+	b=Zh9v/xDsI00ZSVnAW83SmllsoaM5upgkceNvMoXicbH+nWD5aeYQYwaEIPrdXUZBk
+	 JeEoTlUQ7oJN7MzgDm1pcAr/pooMuOs1AKkB4ZGzX06WYIqL6veW/Zx+jDAZN3uyuN
+	 zit0EhMziTG7jCp/4WOzY2jLQwjvt02UqDgwh12vYq7ECFdkpypbNLEIPc0TsXaymi
+	 AFU8Vm3FrKS8znLmMALv86GaqjTbbh1CMlnTQmfdL7pGDPdjCNW73zuVuuU8hXYE9C
+	 FDXejnKS/TBcFvaOCdJQmMwejf3co06gwUqGeqVCAeJXztV183rt0YmMx9RI2GQQ3W
+	 xmMuy7Yh96kCw==
+Message-ID: <sashiko-outbox-276729@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v19 11/19] lib/test_hmm: skip only a dmirror's own
- MIGRATE invalidations
+Subject: Re: [PATCH v19 17/19] drm/nouveau/dmem: commit migrate_to_ram()
+ only after the copy is confirmed
 Reply-To: sashiko-reviews@lists.linux.dev
 To: mpenttil@redhat.com, linux-mm@kvack.org
 Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org, "David
@@ -76,26 +76,26 @@ Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org, "David
  Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Lyude Paul" <lyude@redhat.com>, "Danilo
  Krummrich" <dakr@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
  Khan" <shuah@kernel.org>, "Madhavan Srinivasan" <maddy@linux.ibm.com>
-In-Reply-To: <20261217044208.3464597-12-mpenttil@redhat.com>
+In-Reply-To: <20261217044208.3464597-18-mpenttil@redhat.com>
 References: <20261217044208.3464597-1-mpenttil@redhat.com>
- <20261217044208.3464597-12-mpenttil@redhat.com>
+ <20261217044208.3464597-18-mpenttil@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 04:44:49 +0000
-X-Rspamd-Queue-Id: BC3AA1C000A
-X-Stat-Signature: jben6f1ezms4bnzb3a8xjpzdg3s5hrsm
+Date: Fri, 18 Dec 2026 04:44:50 +0000
+X-Stat-Signature: ye15x8xrxfdjawpr15pzsowssmyr4pig
 X-Rspam-User:
 X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797569091-791393
-X-HE-Meta: U2FsdGVkX1+Ycx32n9J18jwTQkAt5tf76aDX7isDVERASYpxuT5PG4LNXjg2//55MZ+3VrKPBUir57VQSOTKBrO60vWgrSsbASDs37NPdHv1ILjq0Wk09EEmhA6Aae1bp8RSDj7vhOlmt+rOM/inxg73qvxLuHE5yy4xOPPDZFMgylK+oVkAtk40CQlJw7UNMwi9Zg7eRSHvydwsvmfNSntTwFCJzmFNCAKbzLWShm96S/BxUX/eDdBYD3veYj3B4gwaG7SIjrGo6XwjzVg6JXOdNeGKd/1sEeB+/aU3Eh3By8LmwMnrtNSp0tiJymCTGIjGztCIEwTyPw1MzTq5Uam2X/PcmXcxsAVkU/hFeQ1f+ob3p97pwlwS4kT9g5t5lDvd6+1ssztyHPMzyA80ChBenvi3LM4p1zxKc4dBwXSEpmQI2nQXT2CanobqkUxIXdsX16QXE5dmKp8Wzy3OAwEBet3+8Rq7CAICjkNNTu/9kw7VBZk5SlaUWsyzpQhKg5ibNXmpH7xTKb760KpyLKJxpF33knD+J9FCWEB+9h8WIO9LMU5R5Wd+v/sJVADI1/mmMVOBmJtDr3UYwWRff2yFxJRERkJtNYu96KghFN8Hd6IZntLiqmnED2JTs9RJoMVGXCWQjrEqIpxpq5+NBI2ja97ltdp5CNwsolOSa6ReemWDHua6E4rLx1joWGak3iBtFyhs8z3MGloVLlNVUr2qKwZlrXgn960dAYJJn6BdmkrYLhUVJKH24UEzypjfHsiwdncXARkIu+4wr1tht7r0YQvr2vw/1A23GY/EuVPhF1VatZddNFVYH/CtQ7oYg3ti0tRUttQr6EzCi6Sk2rjmsLWKlA+wLvj9qlLImM8i24Y1yeT9Ydp/c4d4UEFfMaM3sJBtk0eq/Ki4j8NW29YMw3aXQFt27rc/o9nlhtMcVMxvJZJRNQAaTKdS9EWFka9puAJbmAQbg2/Joat
- 2oZP2IYp
- 93qdLpy1tR9jO6KDlMdQ181dmaAbIrbpjjnc/00W8DF4EJM4hSipdMHTWFZrg+lq+TC6GiqHv/Jm75z/LmPoESrKkXVpZEd9Iui57OY4RdMHd8zELzzrrVnmpV4I3XGaV78NbMJW8R1D3KYbuLutRsKGZiajmVjh+wu8/EQaYGg5kKliR03s5UsIhOsCpQaGtP9/vvTselOPhCoj0NWqXEpkmG3SD2rnZBf7zHHwOG9CMKRRBUxqhbFQ05cxTa/Xa0w5+WWwI4e0QWJcEDgHAgbZpuWlrrFdV9GfM8b3l0uJSY7VY3Ufq40ie1H6HVI+ze07qOAdnM1WFvcc4pG4HqQ9K+vJQnDYvTAROqiq35/r67TA1pfJx8NJTyCbJM4QTxPKu8moZ69N/moLLaCiTDZT0Dy+/sbmFzn9ENpqVbeWPjRjVS+SZxulYoW2KE1JkGihSQhlYMeCSE+b5GdyCCi6h2DEsezJpQvCfRqvIYQSG5N5tHD07RwPnYXW5KFO6+RgNhskEkhoHa3X/dRLZ02jt77P2aXKpDd6JlDK5LLUYHBBC1CBfdai6gS9usS75I67xiTRn+kc5JVB6NulxCrZLzPZS75INZUpdYn8lF+yC8Em8lCNAH6+ojukl2e+j7h2BanmEADZ2fBSiatOt81to00mX9EfNI/Mp9mHlKp00JkiIVjy+XqG/rw08HPSMcPHxgqKcpcoh4tuHkLg1lku3iHgYGAJsdiMKRqUW73dFGVrqIniLdbMn0srCHwHfa0VmB2BgQwbs9/sSW5CN5i3OyH8JonKjdyVNjcKtyrXw5z8bLdGEZWbWJcm7W/j1kY3d
+X-Rspamd-Queue-Id: A3A71C0002
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797569092-94725
+X-HE-Meta: U2FsdGVkX19FT9XySxYHPFs0SaMVmqGRYj6AW0xgEVN2lRf7QrP4FXqpt+W6Pxp1ZQ22aPRZ6JTpK77VovrT7LtjHvPi3k8yH1isq5FT0/k37yaBe10vFWjqsnmt2pvJQdcrgTlGHq/aZvteVPH9gIGfbko7ZIzSSPEiodjBDWo06jHVHXfVdq6MfaaUY13Hlcgla1QfyEL06O2Y0uTWzeD3uv1XSZpBycGmcTDDsnIlPyALsUxQn8pWbiq97ZWKnX4/gLm9MylNr2dXcKQupsdq5rDMLhBGBydV6jnH8gbGDmCeGlzzx3SH27mY7NYLWMN/LxGns0M8cxbOSMBt/WuO4ww6RozHUAaynjtrTICEx9+8e61355nRwraSyIrO9lUD6rW3t36GvOcHr3gdn1dJ1Sgha1uyaEoVjlf7XKQPDzathGjN1SHozjGJb55a1pJp2ubr/zQSZX4VDi+1d0Hz1Or+ShV3RBXe1MpGqrjQF7tQKdD4/jEqN32uNdCBqTVjeV5tOeGnJEkCQDo05V3x+loF+cHZNCIke70V1vwL9Ob6J4bVe3jVdGIXqcUn4IzvxGXFXWiReSlSqlcw2MJM8SRAw2AXT2l+Vw0jAbylyZRdJvbAzZe4/B+6/BXR0lk2iItZEanQ2NuZZtw7MQUqBdiF7gs0nrBWsc5crq6w6RQbPSCLxAxzYnBh3Os7+yfjoE2zI8k6rbkUFuZ0CLgY16I7SXLCzJd0E3tm2uTxfAFHfMsrxoPXn1v+PVJYnUPDoTTf407NrLuhwuq39DyLNeXb4/gc5m649ux513Bu0t7F/v+a4M34pAUrSc2Pke70ENd2QSpfHjZzTHoCT7xORdlIViF1rBJlpm/ovLjO8XhJpa7vuOcXoEv7cFP2NiB4gWe9OtW9R+WHD1458eTdsIaROsu39Ajq/XCJxN1YQBcfVymNlxwIuyMNDBo8eX3wAk98xFe5qgqcprx
+ sc/rlg0U
+ t1ro5/ZVB8+NcQ4tYWgrSJ9hqCatObZr7PRBP2Xq02sFGcWt5TtKxG9qkVabhK/QF34YB8V1PLeE3xoyPy/7NssndrguLWy4NyC17H/FepkRW/5qTdP6SB1jbqaA6D9JklfJ0L/xwJ9EPHFgqkvw2jzS2AZypvzdEfhXUILhJ+CAX8tKxqbv7LsrY7sbEyA8LTz4udGP+nUfYffqx50o9VpVMrurZeWX0Rv8MIwQzDbuAILXIqmITPTHgdQHTq0Fruq5RlcuMOED7I0ZNZgj06r+ROZ47/s3EvI09CWlgQp33xbRht1wh+X0yAYA09hxf1og69o0K5QhOgWD1bqicn/W7uP6TGkq4SeqqF4Mcwij+gY1oLY4HdMJFmo2lba5UlCkc45ARIPIluTXXCn0+vKgGQo413yx/FYQE8s+InC699AkvrvHwBDvWaODMWuT8zSa0PNWqpMLR3GBvXXa3ua6BOo+kI6TsFpIPcrrijpiE3zHxHD7189lmLqpKyU++/RikMyORtrUj9u0iTc/8QRt8t6rJevtwoCa/bAUDQiyNhwFc9+Qbcy5MKwbpQNagRY2jSIe5BGBNiYjRFEKtn1gF1GBYHNn9TY66113VsMYxLBP8hncOaPbXWRxcDjtrDzDW+YbtAxBHbSlZUAfQy548C0cKUk3iXsDLZ1NFUlGfykfRKDlMqpcMB1XKzPC9n1wYZQrT0WnRhI7nvmkN/pqcVLRmbg+u7oUp0gAco3fWEYa84+NO1CRdHwHhZgHdwmBfsJyaaC8zhFaKfKYgbQ0d+pgaUvSXIHVzvuqSox56nksG6jwdnIKIqbIvQmJxlr0u
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,69 +106,83 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] lib/test_hmm: uninterruptible ioctl_mutex held across copies
-  and uffd
+- [Medium] drm/nouveau: unbounded folio and DMA leak in
+  nouveau_dmem_migrate_abort()
 --
 
-commit 91351e489d4b90819a907122f344974d2d2dfbfe
+commit 9c1168da5ddeb287b6e798d13b249b09bef4cd2e
 Author: Mika Penttil=C3=A4 <mpenttil@redhat.com>
 
-lib/test_hmm: skip only a dmirror's own MIGRATE invalidations
+drm/nouveau/dmem: commit migrate_to_ram() only after the copy is confirmed
 
-This commit records the task running a migration in struct dmirror so
-that only that dmirror's own MMU_NOTIFY_MIGRATE invalidations are
-skipped, serializes ioctls per dmirror with a new ioctl_mutex, and maps
-the backing page for device private pages in dmirror_do_fault().
+This commit pre-allocates the migration fence, holds the copy channel lock
+across queuing the copy and emitting the fence, and waits for the fence to
+confirm the copy before committing the migration in
+nouveau_dmem_migrate_to_ram().  If the copy cannot be confirmed, it aborts
+the migration so the device-private PTE is restored.
 
-> diff --git a/lib/test_hmm.c b/lib/test_hmm.c
-> index 545e4d39e6214..914dc212f53e2 100644
-> --- a/lib/test_hmm.c
-> +++ b/lib/test_hmm.c
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_dmem.c b/drivers/gpu/drm/nou=
+veau/nouveau_dmem.c
+> index ec6332d7d5b3c..218e016475f07 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_dmem.c
+> +++ b/drivers/gpu/drm/nouveau/nouveau_dmem.c
 
 [ ... ]
 
-> @@ -1634,6 +1659,7 @@ static long dmirror_fops_unlocked_ioctl(struct file=
- *filp,
->  	cmd.cpages =3D 0;
->  	cmd.faults =3D 0;
-> =20
-> +	mutex_lock(&dmirror->ioctl_mutex);
->  	switch (command) {
->  	case HMM_DMIRROR_READ:
->  		ret =3D dmirror_read(dmirror, &cmd);
-> @@ -1676,8 +1702,9 @@ static long dmirror_fops_unlocked_ioctl(struct file=
- *filp,
->  		ret =3D dmirror_read_unlocked(dmirror, &cmd, 0);
->  		break;
->  	default:
-> -		return -EINVAL;
-> +		ret =3D -EINVAL;
->  	}
-> +	mutex_unlock(&dmirror->ioctl_mutex);
->  	if (ret)
->  		return ret;
+> +static void nouveau_dmem_migrate_abort(struct nouveau_drm *drm,
+> +				       struct migrate_vma *args)
+> +{
+> +	unsigned long i;
+> +
+> +	for (i =3D 0; i < args->npages; i++) {
+> +		struct page *dpage =3D migrate_pfn_to_page(args->dst[i]);
+> +
+> +		if (dpage) {
+> +			folio_unlock(page_folio(dpage));
+> +			args->dst[i] =3D 0;
+> +		}
+> +	}
+> +	NV_ERROR_ONCE(drm, "svm: copy not confirmed, migration aborted\n");
+> +}
+
+[ ... ]
+
+> +	/*
+> +	 * Commit the migration only once the copy is confirmed. Without a
+> +	 * fence the copy can't be confirmed: treat it as failed.
+> +	 */
+> +	fret =3D nouveau_fence_emit(fence);
+> +	mutex_unlock(&drm->ttm.chan_lock);
+> +	if (fret)
+> +		nouveau_fence_unref(&fence);
+> +	if (!fret)
+> +		fret =3D nouveau_dmem_fence_confirm(&fence);
+> +	if (fret) {
+> +		/* finalize restores the device private pte, data intact */
+> +		nouveau_dmem_migrate_abort(drm, &args);
+> +		ret =3D VM_FAULT_SIGBUS;
+> +	} else {
+> +		dma_unmap_page(drm->dev->dev, dma_info.dma_addr, dma_info.size,
+> +			       DMA_BIDIRECTIONAL);
+> +	}
 
 [Severity: Medium]
-Can holding an uninterruptible dmirror->ioctl_mutex across the entire
-ioctl switch cause unkillable hangs or a deadlock?
+Can this leak destination folios and active DMA mappings without bound?
 
-dmirror_read_unlocked() passes a zero timeout to
-hmm_range_fault_unlocked_timeout(), which can wait indefinitely on a
-userfaultfd handler, and copy_from_user()/copy_to_user() in other ioctls
-can similarly stall on userfaultfd-backed memory.
+When nouveau_fence_emit() fails or nouveau_dmem_fence_confirm() times out,
+nouveau_dmem_migrate_abort() clears args->dst[] without freeing the folio
+or recording it for teardown, and dma_unmap_page() is skipped.
 
-While that thread holds dmirror->ioctl_mutex, any other thread calling an
-ioctl on the same fd blocks in uninterruptible sleep, cannot be killed,
-and can trigger hung-task warnings.  If the userfaultfd handler itself
-issues an ioctl on that fd, it deadlocks permanently.
+Because neither failure sets dmem->migrate.chan->killed, a process catching
+SIGBUS and re-faulting the restored device-private PTE can repeat this
+indefinitely, leaking up to 2 MiB of host memory and an active DMA mapping
+per fault and leaving dangling mappings on device unbind.
 
-Since only dmirror_migrate_to_device() sets dmirror->migrating, an
-exclusive mutex around the whole switch also unnecessarily serializes
-concurrent non-migrating ioctls on the same fd.  Using a killable
-rw_semaphore (write-locked only for migrations) or keeping the lock out
-of user copies and unbounded waits would avoid both issues.
+Could the abort path latch a failure state so later faults bail out before
+allocating new destinations, and track aborted entries for cleanup on
+device teardown?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217044208.3464=
-597-1-mpenttil@redhat.com?part=3D11
+597-1-mpenttil@redhat.com?part=3D17
 
