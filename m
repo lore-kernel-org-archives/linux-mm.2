@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 99250606A333
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:54:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0C390606A32D
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:55:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2KH3I9L
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HXf8410A
 Received: by kanga.kvack.org (Postfix)
-	id 768B26B069F; Fri, 18 Dec 2026 14:54:50 -0500 (EST)
+	id D0F2E6B06A0; Fri, 18 Dec 2026 14:55:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 740B16B06A0; Fri, 18 Dec 2026 14:54:50 -0500 (EST)
+	id CE7986B06A2; Fri, 18 Dec 2026 14:55:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 67D6E6B06A1; Fri, 18 Dec 2026 14:54:50 -0500 (EST)
+	id BFCAB6B06A3; Fri, 18 Dec 2026 14:55:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 34EB96B069F
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:54:50 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 712261A098D
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:54:49 +0000 (UTC)
-X-FDA: 85558156698.29.9AB49C7
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf26.hostedemail.com (Postfix) with ESMTP id ABF4F140011
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:54:47 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=L2KH3I9L;
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 981316B06A0
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:55:12 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 617BD160905
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:55:11 +0000 (UTC)
+X-FDA: 85558157622.25.C00CB70
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf30.hostedemail.com (Postfix) with ESMTP id B0AED80002
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:55:09 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HXf8410A;
+	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797623687;
-	b=HAvaH9072PU77nVuwtwmvcR4/EHhKiJ6idKuzcj0cSWxjXcQ5Tz0uLL43o6SMcTgbLy2Dx
-	IPuSfxzV1ZxtdUs1QqB4C0753I/9DiWMo5xjee5JXZsZ9mR6coz8DX6EuJMRZsFxHKBSnh
-	ED240kRQdMT9ifJ8oxa7VMj4to0OpUo=
+	t=1797623709;
+	b=8Wkczu+I1VJ5FaU9ENradQNUfq5wLpiJHWGWt/34LpS7l3RLyiUlJE48lLjkQ3KLCp3Y2c
+	dbm26+Th1NOwXXDMTyjisi/DjwxEHk0sgUSOMUem0+9+eC4ndPpwmpaglC3dZngurkhaCV
+	r/ROeZyP49Et/RQ5PXUNfctDXKZ/X7c=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797623687;
+	s=arc-20220608; t=1797623709;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=lHhdzHYKHco7R0W60hy3JX638z32oioaD9JCQ+K+7bQ=;
-	b=5pYL/3EF/W4GW+mZ4iAJwCj2yWUPwRv+7j2c0/IFh/miq5tdq4NdgLQ99ywIDFKOkE7eR7
-	JGH8qqvi0DSQAVvlKXq9mU2D4tl+lUniF/02Iq0h2+xj6j/+XLtQzzABf6Blkv1TqoU4YO
-	SL8NtztjgOelfr8bnxK3S+2BTjmBY2g=
+	bh=F6Mhmo2FpTVBZztRTvqCy8tGZYUX59Vfk9GccVXMmFM=;
+	b=Y7DOR2skR68Xv4XgFQRmugbcl3WGpRR5YWYADGGNH/8mwC8jrz9kbVleCcp0qSkTGbCfL/
+	j27zU+4Ogk695bU8BkAa2Oa/ZKpLhGJciAmoilN7ABCqdRWsmleiikazBMTz4myxksYkZE
+	/sjHe/9YS60s+0A4LEkpBpTf9H0Iq5c=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=L2KH3I9L;
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HXf8410A;
+	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CF89C40502;
-	Fri, 18 Dec 2026 19:54:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB3F11F000D9;
-	Fri, 18 Dec 2026 19:54:45 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 2DBD56124E;
+	Fri, 18 Dec 2026 19:55:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B9CF1F000D9;
+	Fri, 18 Dec 2026 19:55:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797623686;
-	bh=lHhdzHYKHco7R0W60hy3JX638z32oioaD9JCQ+K+7bQ=;
+	s=k20260515; t=1797623708;
+	bh=F6Mhmo2FpTVBZztRTvqCy8tGZYUX59Vfk9GccVXMmFM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=L2KH3I9L/HkPYMdDdtO5rwt2Ajw80SboMLpsAHlmIpAfvj2QKJnTgabsFlCg8YxOm
-	 AFalApNBeFqP3Kaywflk1d7bS/THRMZsJJ/Yst8iuN5wJsHAw05m6LZLb2TFTbzD29
-	 ocXZtE79JyGDKZ3ndPofoHO44l8ELG3Qeax9HRTUu36bqCGxtLoVgq60P8I/1znGDN
-	 /U2TFgG5cnutu+VpEkK089elewiMYePKm+lbPUAt4jsnei/x/npZKFlgD/o0AVYbjc
-	 dsDiL7fEli0+n3tiT8hiG7/NoCfIY7sXI6KkOklzkVWOHBYCctnZ6zkye9zDcf37Um
-	 F0yAciL8O0dYQ==
-Message-ID: <sashiko-outbox-278587@kernel.org>
+	b=HXf8410AUKsf6CeypHHx2VznZcvgVjUYNPxB8AhKl1KJj22KpLjJ7wndAxlWc6/wI
+	 LhRIHs8dyzzC+Yz5hemCn0fvocFrX+4yPu/2Ng2rtWM3abr26VozAfiq3ISLclugpN
+	 ttzZnZ1f55n2F4yiTWB1ljCiNyl/1FXgJeXQhPmikqre5LE7wVPeTQ2JQ6fqniKcxA
+	 EOoThS/rniQeCT70v/4IisSElV+SzMas2cU0hXuhShH621VVy9HjNEEIQNVv6X2A3R
+	 uQ8wiXI8Z7ADoQ3LpxGg+tmP7bkzRXJkSs+GW/l4BNK2O1WsgOj+gNW8zzIquSbmZ0
+	 BtcUr90Fuus3Q==
+Message-ID: <sashiko-outbox-278589@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 60/83] fuse: allocate the buffers of a splice
- without the pipe lock
+Subject: Re: [PATCH RFC 62/83] watch_queue: allocate before locking the pipe
+ in watch_queue_set_size()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -75,26 +75,26 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-60-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-62-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-60-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-62-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 19:54:45 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: ABF4F140011
+Date: Fri, 18 Dec 2026 19:55:07 +0000
+X-Stat-Signature: 85jtz45k3rguwhs85fw4krim64ey5gm5
 X-Rspam-User:
-X-Stat-Signature: oiz8877pb67m6xr674pyat9sgafaf5u1
+X-Rspamd-Queue-Id: B0AED80002
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797623687-163932
-X-HE-Meta: U2FsdGVkX1+2E1rXwK1mEFvQ5r1Scvj/3TVBY8esGY8dYqZ032GnvOVrmQJMBAutg1tCoCJ2r1dplx8LHYnSlk+T7SHWLGVaAbQHj4LcQI4DTSpp7tO305IW6UQaZ3D4Ok/fHqHNIkbH53V7HaMEFpQ8TfDXiIQP/6KBZmohXaXoqr1eMhCM9h69xP66p/oCpOlP+HFv+EWyBpykyIPXC+ci/wtowqhaP9XTL0wP5EXcorGI3RL+GLbQGXc2mOOnpYnW00vAntFuhRUFBBb8NFyxpxhoay6IjAewVHrbPVCTHqGVuK9PoNCWrI3HFWfm8tMM+syzus0lIF1g1Mygir7sDCanrVimpNPqvpZ35etZ8uPYJ42LKhp39aeWWEL0FYryorb1OFYQtZCY2rkLQD7sbUqgIqdsaQYg+Wsvp/st97n2X5FTQL1JMbIarT/YzzZvv/5gimhX+mp6dUJfvkpzIm5pjGNHGtvRuJXHBuS2o0cD6ekUGbh5b8ctW12QJse0DEvTvZAc4IV/P+atpJlM8QY7lCYXmQtOa8fhJRJRlIH3Uc8EOQ1P+ruJ+V3PKF1wFVKLTWZJGvywgwU9UJxq1j0aLcEZZcclvpLy18MkYINV7OXJG35v5uYx0zfJdUsHT0J32EhHzTeY6pUsinNcf7sXf4pMqQnsoLLduMXT0ORFeWfwqxCw0c2MzSBSWiPhh8mHBTDZWxX/qnsyCN1T0VTaRwGW93r/vO6HX5fJUO7p6DTx6vBglmyNgUFeTJoZg2WMmkr3ssJ7XtyuwimIJeP68buzXMNFXUMYJfzrfkzT5SLLH+tetgZi7IfaLOCh+YERyH+Wv/xQhQReZ5h9AbRYc2w6OferPIkKo4EOSlFTPT2QfiFl9cxAhuUznskHeBluELa+WFmVc1e8NlUijTvnwpiBYj0UWGEaO0oAT8xkJxPbLTBgdINnfxIu2PjaNxtyLKlpITdHVPG
- Bd/X0icl
- nnH01kS3mrNemxfyzzAhZjygZ+51m1yuVbIb+DEWAXqlb2rGZAgfzQ60y3O2LZm4AF/7eZA+6rNU3mVKDalZaDrP4Jl8rEdzhXOwqWhA2OSHOqTgTr6r2hturmBj6+JxSgAOqAfdf1iqwYzT/BVDXDg6t9P9n1827AC0pDo+T436frVAwfRslkHR/MQ1oc8bc21t3PEzIk66bNp8OmXC6roTeQLpfuHuL0X6CI5H/NBZmGBN+VVZdCUiELUAJFqS7ZRge+6+mn6M8z/vvvCfVF6DV2HyuFxivk5od8kYQXZRS9hmkYWQ4Xe/vpi9bUM14qnxlqYrjvmZeDUMF8mCDZ0PyysAgq+nF/B7rgPjhpdqT0bwUszRLjumhAsUDqcMtPfaXhTg8+qpgtYVICbOybGfZ1tBlKcR1CZIC1yhV/1oHrbPUTNgZLqrIlbLxlid7NbxHLt9lryWS4E0p2qEN9mE5MOa0B6bo6EhSGHsxxLMakN3yTIEhKHtlu5fS0QV1vq1w4xRA6KqR9fDAeAKhnU7lfqE2BXiCuIARkvQ9cm2oF6Q2FJFHaL120IyzMK9ATWsGbYqnGG4hJWs6BUOpPhW2bd8t5rsd+Vys6HndM7oWel0NhfNg0Hilp7AMIaIYbV3fc5N7R+d9QZ6NjKSA3IQE2WUTLEx/dAyJ4Hs5enOzqwiPh7fa/rQewmi3xNHuEyRlZb3B87MoIyL9HIQa5UHrH3Wsdk4kXYYhLIc4pK/FAdcvCaz6gIhE+FlwpNn/Bdf/26ntd/B5qblR2Llf798aKw==
+X-HE-Tag: 1797623709-700835
+X-HE-Meta: U2FsdGVkX181Yw7epADZLs/VxKfFmSD0rceL8gLTc60u3L+7jlyZoZ5FBj9awekoUbcxOVKZ+zJt6ROlx9JnTRWUZnrcVssgWV0eFgUAQEU2BeHudDSwW8jrl+v9yd3eoWyB94+uJmAoCGlKRwPgyXfcPCUqB+hXKG1mtouNKg24bXkKfSZmFsMnXwctElvtdRD1E10bjkKH4pQDCosSbGeyveXIhOGMW6xPnzBfIRUNtxNA1Jx0QPZbncki6/P9CofJjV5WA76wWF9tMSlOjfk4CkqU2pXJxEidpD9Ski6ZBCMzV3teLU+KSX6TFyCZ4NITaJhff8locaiBn7R8Hifg+SBJ8oG77pFfJ7EIiQZ3WjjS5PwVprVEhgKNOQoLEZeY94A63j/7Io3ofm8RNd+dbnmia5+BbZk9UdkKRHSB0K2VKjX53fWBOgFI38wen8zS6HrReG7Kd6fRi+lg78bA2RyxbQ6teQMwS3c6pqyc7Cd94Mp89PmW8ItdYQP8xN+z4qjwPBtjlZpYX+OnmLHv8GlnHc7gk9tPXtqVnZOazkCmZLoLz2IW5/6HHzjSJS75brzddMIlHxtjtOVlA1HvHRkCqNKYZ2ffpO/7V1RJ+5mwuKP6LCr1LmODghY8vZ95ffF+LbyBPtB7WMIgiq5t1eefzRAKmUPGPSxwrGP1pJ/rlEHEaHB5yIbt7POmq7ktPQVNkO9Ht8MbUe5MptVxVBQgI+K969PA75kb6odWkV9tl1xP+GyJWD7qythSoifFwbWgApd+Qt0RsqRsEiqFGIeY8WuNL2jdJ8FMI4mai71FQ4h5NVwfUCsCgvrn+ABIRYe3cffwv6lq3IpqQlaFCFCE89BEth6eI4XL8/z6scD4p7jX4Ag1974Qg+KXRF3oUjNSRW11vK28GVa09TThDTccxjCPMzgyBnzcEct0sCAHKzORr5wOxmmjbO4JR7kp3egii9QXYa6luS8
+ Yn1S4xek
+ 8AS9g/X4V+JqUJqKq8ZsEzdi1WGx9LlscuWRS1U1/nRQxcdWLYF8894B7NiJjxIqmu9omdWJF5cC1mdohPWnTmZzv0KxDiIHUEUkagecc1VPKTJspg5gkvb86QliDxru8NCcYPkPdtHQWbolsY714FS6HDfLEA8NkebjuL4zVl3VSdKBmmC30bpta3D66+i+TNgP0dR8n2kmucxfbuzbbg8TOOcqAoRFd6MwGDDVLJV4jSZPj7YZWU0Wcc3VYd6CWxiqJe86krD62LYv+mH6GCL9kauY+E6VAUK2Tl3ll2vmk66rhDhb/yHOGx3NKGy/WIVPa2PZgXIkobAtL9JRkrUDwBsd2xiMwUKHCI+61153gVEDKihnUy+iUdCMd59S4UvQborPlBfmaxpoCAbtmAxSp9xlyS+6q/5haI6pjgwNxRProjFkXNwXkZ5i/S44wyPMDAQJ0NLoA21aeiTs5+gjc9qyGULu7BcIl6zzzMa+36k4MVeNFg5ccRRbZHjeFWa4nnBLAN+ozcauhwEXjFgGmIE/v0yGp+j++yZdKhawunSNQ25kqfqxl68xjsn+3DZliPEoFznfaHBEayXZCJ/ko7c1tsuFlKSs8pOrH5b+fMfbxz3TUNOO+LGFQY+32ubxwsnp6OKQ+ujo3CdvyLkP/5bk1v6vBpiCSAk5IaZMuBwj2IkgNMuVdFHK18tRqWdlWgikl/S7B3S6ZFQxoK3qhMP1tZn2APt2JMezzpD+09tAllIFb3TR8v/lOih7PaV5QCUYONUImZYIw0qrX4Q7O33GOceXrXn2mlSj7EPh0wkV1wAz/IaQ3+10E3nr3cG/o
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,110 +103,103 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] fuse: linear retry growth in fuse_dev_splice_write() causes
-  allocator churn
-- [Low] fuse: speculative allocation before pipe_wait_unclaimed() wastes
-  allocs
+- [Medium] watch_queue: allocate buffers before quota checks in
+  watch_queue_set_size()
+- [Low] watch_queue: unmarked write to wqueue->notes races with
+  READ_ONCE()
+- [Low] watch_queue: keep allocating after OOM in watch_queue_set_size()
 --
 
-commit 18492d303ed9d2ade7b3ea037917360d44ba3505
+commit be14f37744484a9ac0754b982a9f72696ec63bda
 Author: Christian Brauner <brauner@kernel.org>
 
-fuse: allocate the buffers of a splice without the pipe lock
+watch_queue: allocate before locking the pipe in watch_queue_set_size()
 
-This commit moves the pipe_buffer array allocation in
-fuse_dev_splice_write() outside pipe_lock(), using a new
-pipe_buf_usage_lockless() helper to estimate the initial size and
-retrying if the pipe grew while unlocked.
+This commit moves the ring, bitmap, and note-page allocations in
+watch_queue_set_size() ahead of acquiring pipe->mutex so that pipe_ioctl()
+no longer holds the pipe lock across allocations.
 
-> diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
-> index a93dd7f6fa882..aa67a16c62242 100644
-> --- a/fs/fuse/dev.c
-> +++ b/fs/fuse/dev.c
-> @@ -1903,28 +1903,41 @@ static ssize_t fuse_dev_splice_write(struct pipe_=
-inode_info *pipe,
->  	if (!fud)
->  		return -EPERM;
+> diff --git a/kernel/watch_queue.c b/kernel/watch_queue.c
+> index ffb28b9ba69be..9ed5e47c5fb6b 100644
+> --- a/kernel/watch_queue.c
+> +++ b/kernel/watch_queue.c
+
+[ ... ]
+
+> @@ -252,6 +253,33 @@ long watch_queue_set_size(struct pipe_inode_info *pi=
+pe, unsigned int nr_notes)
 > =20
-> -	pipe_lock(pipe);
-> +	/* For what is in the pipe now, allocated without the pipe lock. */
-> +	count =3D pipe_buf_usage_lockless(pipe);
-> +	bufs =3D kvmalloc_objs(struct pipe_buffer, count);
-> =20
-> -	/*
-> -	 * This doesn't wait for data but another task may still be at
-> -	 * the tail.
-> -	 */
-> -	ret =3D pipe_wait_unclaimed(pipe, flags & SPLICE_F_NONBLOCK);
-> -	if (ret)
-> -		return ret;
-> +	for (;;) {
-> +		pipe_lock(pipe);
-> =20
-> -	head =3D pipe->head;
-> -	tail =3D pipe->tail;
-> -	count =3D pipe_occupancy(head, tail);
-> -	/* Writers only wait for space if the pipe is full. */
-> -	was_full =3D pipe_full(head, tail, pipe->max_usage);
-> +		/*
-> +		 * This doesn't wait for data but another task may still be at
-> +		 * the tail.
-> +		 */
-> +		ret =3D pipe_wait_unclaimed(pipe, flags & SPLICE_F_NONBLOCK);
-> +		if (ret)
-> +			goto out_unlocked;
+>  	nr_pages =3D (nr_notes + WATCH_QUEUE_NOTES_PER_PAGE - 1);
+>  	nr_pages /=3D WATCH_QUEUE_NOTES_PER_PAGE;
+> +	nr_notes =3D nr_pages * WATCH_QUEUE_NOTES_PER_PAGE;
+> +
+> +	/*
+> +	 * Allocate without the pipe lock. A failure only counts after the
+> +	 * checks.
+> +	 */
+> +	bufs =3D pipe_alloc_ring(roundup_pow_of_two(nr_notes));
+> +	bitmap =3D bitmap_alloc(nr_notes, GFP_KERNEL);
+> +	pages =3D kzalloc_objs(struct page *, nr_pages);
+> +	for (i =3D 0; pages && i < nr_pages; i++) {
+> +		pages[i] =3D alloc_page(GFP_KERNEL);
+> +		if (!pages[i]) {
+> +			while (--i >=3D 0)
+> +				__free_page(pages[i]);
+> +			kfree(pages);
+> +			pages =3D NULL;
+> +			break;
+> +		}
+> +		pages[i]->private =3D i * WATCH_QUEUE_NOTES_PER_PAGE;
+> +	}
 
 [Severity: Low]
-Does allocating bufs before pipe_wait_unclaimed() waste allocations on
-contended non-blocking splices?
+Should the later allocations be skipped if pipe_alloc_ring() or
+bitmap_alloc() fails?
 
-When the pipe tail is claimed and SPLICE_F_NONBLOCK is set,
-pipe_wait_unclaimed() returns -EAGAIN right away, so every poll pays for
-a full kvmalloc_objs() and kvfree() of the buffer array.
+pipe_alloc_ring() uses GFP_KERNEL_ACCOUNT | __GFP_NOWARN for an order-3
+allocation, so it can fail on memcg limits or fragmentation while the
+unaccounted GFP_KERNEL allocations for bitmap and pages still run, adding
+reclaim churn and possible allocation warnings for buffers that will only
+be freed.  Initializing bitmap and pages to NULL and gating each step on
+the previous one keeps the same -EBUSY and -EPERM precedence.
 
-Also, if this initial kvmalloc_objs() returns NULL under memory pressure,
-the !bufs check below drops the lock and runs a second full GFP_KERNEL
-kvmalloc_objs() even when occupancy has not shrunk, doubling reclaim
-stalls before returning -ENOMEM.
-
-> =20
-> -	bufs =3D kvmalloc_objs(struct pipe_buffer, count);
-> -	if (!bufs) {
-> +		head =3D pipe->head;
-> +		tail =3D pipe->tail;
-> +		if (bufs && pipe_occupancy(head, tail) <=3D count)
-> +			break;
 > +
-> +		/*
-> +		 * It filled up in the meantime so allocate a bigger one and
-> +		 * check again.
-> +		 */
-> +		count =3D pipe_occupancy(head, tail);
->  		pipe_unlock(pipe);
-> -		return -ENOMEM;
-> +		kvfree(bufs);
-> +		bufs =3D kvmalloc_objs(struct pipe_buffer, count);
-> +		if (!bufs)
-> +			return -ENOMEM;
->  	}
+> +	pipe_lock(pipe);
+> +
+> +	ret =3D -EBUSY;
+> +	if (wqueue->notes)
+> +		goto out_unlock;
+> +
+>  	user_bufs =3D account_pipe_buffers(pipe->user, pipe->nr_accounted, nr_p=
+ages);
 
 [Severity: Medium]
-Can linear growth of count here cause excessive lock bouncing and
-allocator churn under concurrent writers?
+Can an unprivileged caller transiently bypass pipe_user_pages_soft and
+pipe_user_pages_hard by issuing IOC_WATCH_QUEUE_SET_SIZE before
+account_pipe_buffers() runs?
 
-If a writer keeps adding buffers while fuse_dev_splice_write() is
-unlocked in kvfree() and kvmalloc_objs(), pipe_occupancy(head, tail) can
-exceed count on every iteration.  That allows up to O(pipe->max_usage)
-lock cycles and O(pipe->max_usage^2) bytes of allocation churn per
-splice(), crossing into vmalloc/vfree above 102 buffers on 64-bit.
+When a user is already over quota, the check fails with -EPERM and leaves
+wqueue->notes NULL, so concurrent threads on one uninitialized
+notification pipe can repeatedly allocate the ring and up to 16
+memcg-unaccounted GFP_KERNEL pages each before being serialized by
+pipe_lock().
 
-Growing count geometrically (capped at pipe->max_usage) or sizing
-retries directly to pipe->max_usage would bound the retries without
-holding pipe_lock() longer.
+[ ... ]
+
+>  	bitmap_fill(bitmap, nr_notes);
+>  	wqueue->notes =3D pages;
+
+[Severity: Low]
+Should this store use WRITE_ONCE(wqueue->notes, pages) to pair with the
+lockless READ_ONCE(wqueue->notes) at the top of watch_queue_set_size()?
+
+Two threads calling IOC_WATCH_QUEUE_SET_SIZE concurrently on the same
+notification pipe can execute this plain store and that unlocked read at
+the same time, which is a data race under KCSAN.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D60
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D62
 
