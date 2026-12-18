@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B487F606A33B
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 12:04:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 10BAF606A32E
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 12:04:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCGl+yjK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgHaMN+F
 Received: by kanga.kvack.org (Postfix)
-	id 7B8406B05D0; Fri, 18 Dec 2026 07:04:02 -0500 (EST)
+	id C255D6B05D1; Fri, 18 Dec 2026 07:04:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 78EEA6B05D1; Fri, 18 Dec 2026 07:04:02 -0500 (EST)
+	id BFBC96B05D2; Fri, 18 Dec 2026 07:04:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6A71F6B05D2; Fri, 18 Dec 2026 07:04:02 -0500 (EST)
+	id B39236B05D4; Fri, 18 Dec 2026 07:04:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 474CE6B05D0
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 07:04:02 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id BBED2A83D1
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 12:04:01 +0000 (UTC)
-X-FDA: 85556970282.28.CE70A8A
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 8D9996B05D1
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 07:04:04 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id D47711C4099
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 12:04:03 +0000 (UTC)
+X-FDA: 85556970366.10.AC5C90F
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 02B2AC000F
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 12:03:59 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CCGl+yjK;
+	by imf13.hostedemail.com (Postfix) with ESMTP id 2754120013
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 12:04:01 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YgHaMN+F;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797595440;
-	b=c4FR0g8SNWUaPqtaqMHQHUKw3+mUT3gt8Ux6OraCMhDnHRuUx8+wd5pYNq3hcwFWSMVp/n
-	S37Wk9gv9+tw1YMhPxVt1s2pwGd36NnwrANVtauquUW2zWAmrSpAJ8SAMWw4tpv4GGMLvs
-	gGhxCgQc3yx1Cg0fXghLUaETFnAK4VI=
+	t=1797595442;
+	b=vcCjUgJDut4Yu9+h2PNAk3lb6eT6JPDfzxxod2WnauEsGAL9NI4F+0k/bBOkJPXsF7HGwt
+	egnajaWReakkMyXrXg59uRAq36onpPCvgIPZnp7iq9yHsRG3k6YPLkAcu6ojBYGtaR9846
+	eI/icAx/9G4RPd4owc02p7i5wo94Bio=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797595440;
+	s=arc-20220608; t=1797595442;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=doSmlV5Jib3PVTIdNiM/Bm0pXMElHSOg9PxjLJ46Xaw=;
-	b=K2G/tDw+9j/PABC4p0uj8eEHdsq0WP3sF5wNSAuPRLcNrl9Bd+mQyz0K6KHB/4ZXsP/hDU
-	+CVMtJ5CFo+/JidcbEtxLo/lbdNaIzaaphfyMDCYUs855vVtngydsm9wdOqediOwlLSLzT
-	3AoNZr2ALbyVbu6Quh6v/UWJ+LgxHFM=
+	bh=pLdSinUFOOT1lz4cKC65hIFSg6Kc1vhCgY++HdbpYwc=;
+	b=S25r4vJRghIM9xMx8QnQDBk6R/J0vK4xdhSGaRgQuuNSetmn0IfJQNSkj5YxYr85L+J4CA
+	eVsGQaJaUfukdw3BEgqlYaC8w+8Gz7AGpA+p7W6KmGtHPYzirNQADP3eSHTPIBArUfeMg6
+	5D52j3YnV4qUS77QNFf1RtuLQbmSP+0=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CCGl+yjK;
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YgHaMN+F;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1C75742B79;
+	by sea.source.kernel.org (Postfix) with ESMTP id 1A7B04094A;
+	Fri, 18 Dec 2026 12:04:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 756031F000D9;
 	Fri, 18 Dec 2026 12:03:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC6451F000D9;
-	Fri, 18 Dec 2026 12:03:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797595439;
-	bh=doSmlV5Jib3PVTIdNiM/Bm0pXMElHSOg9PxjLJ46Xaw=;
+	s=k20260515; t=1797595441;
+	bh=pLdSinUFOOT1lz4cKC65hIFSg6Kc1vhCgY++HdbpYwc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CCGl+yjKM5k5JKqitgZxfOz6Me1Yg11TTBbPqyQkjpFXRqOcSLuF46zqnLDaC75dy
-	 jPFu3XtutMJMWEu0efM+yoE9uKbDTFK1LKjyTv3cqaifmpwIJw18BGVvo+l/QEZBvx
-	 CQFmTFh2Rz3DxU3imDKAw9i4bzRThrG2wIc0Qy3OANDJevlB7DPgkdcTwLXSEB6/3z
-	 IPp8xX+wIodS+YYewAcKSyjBp/fvuxHOv6DH6WNUx14bJMAdsZ9N6V/CVgsjzggONX
-	 L8E+BLsTiE0vAWoHS6w4PXJvMZToknBHOAOkAcfSiZcOZU66R/y1G9N6S2yBAAOPr9
-	 pH775yHfSOeNw==
-Message-ID: <sashiko-outbox-277536@kernel.org>
+	b=YgHaMN+Fs0DUOjCc3R1KRQMMP2MtFlaEGyO5bTo3E/OuO4r0tHS/itRvde4g2MOh5
+	 D1AAK02GyMb6RjTebe87xt8GBMBN9Krmy9bQ9qhDA9Yy+4Hg2/vHAagTPAHcQfAjN/
+	 OfBDBo9rU6NDZgR84A7dQKXFcHqZSwiyoTwOrEyQ86nQ+6bG5PH3V0DsWP8mIU4Tiq
+	 zwtfK9Y4tYum4HwUiP6dNxRpLyOv1tEG5H7BqAGPa3hLpigTLDcAIiLAzP2aoVtvRr
+	 s5wkcUHj/wyzOzAXNUATz6squq64zI5oZGRoY8C9WqDiXaDopnWOJ13PdkVnW2p3UN
+	 95oK1UdNBU15w==
+Message-ID: <sashiko-outbox-277537@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2 2/4] mm/mglru: walk page tables under per-VMA
- locks
+Subject: Re: [RFC PATCH v2 3/4] mm/mglru: hand off VMA locks without
+ dropping the PTE lock
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chuanhua Han" <hanchuanhua802@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org
 Cc: "Chuanhua Han" <hanchuanhua@xiaomi.com>, "Suren Baghdasaryan" <surenb@google.com>, "Lorenzo
@@ -81,26 +81,26 @@ Cc: "Chuanhua Han" <hanchuanhua@xiaomi.com>, "Suren Baghdasaryan" <surenb@google
  Dickins" <hughd@google.com>, "Ridong Chen" <ridong.chen@linux.dev>, "Zicheng
  Wang" <wangzicheng@honor.com>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
  Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>
-In-Reply-To: <20261217120221.4124777-3-hanchuanhua802@gmail.com>
+In-Reply-To: <20261217120221.4124777-4-hanchuanhua802@gmail.com>
 References: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
- <20261217120221.4124777-3-hanchuanhua802@gmail.com>
+ <20261217120221.4124777-4-hanchuanhua802@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 12:03:57 +0000
-X-Rspamd-Queue-Id: 02B2AC000F
-X-Stat-Signature: 91mkct3juoojjd1fe376q1eqwdh7i4cz
+Date: Fri, 18 Dec 2026 12:03:59 +0000
+X-Rspamd-Server: rspam02
 X-Rspam-User:
 X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797595439-857118
-X-HE-Meta: U2FsdGVkX1+AGfNbgSEckE+ffwy/YPOmZo6x3Ydf/7BwVt0d6SrJ6B4WYMl5eIVevWH4+mIelPG+5s96m4Ivx5+qYg4Gt33BOkOkv/kRg3f6ycSMj5ne7Arzpv77hTnBTbvkGAcpXqjadXBxacHlNIeGI2dLEY/fXr5ra4aTj7drkmIN4S3jkA4uJJv/zKFJccKEsKznq8de22/Fm1s15ACoE8wjkNA3NydfuuK1TMdBjN4v3ZJlUu0iD/GkX+HG+VNGh4yBjsbQrrur6ZaKhwfoH9Na3boLojHGRAJ7PoZenIlo+Y7bURyM1niIC09HN7bvUQuTBuQdWKQuBJmf4D7sWEbGTWbXtLJtgH1jWGRipOmI7stGRH+GBVmaBKLiGN58FP/ws0IcQJKAEST+HDEgRbdSIURFh7IXmEHD7m4Zn2G1/OFw/y503ImmM0fwPlk9FEK9Rojl9Q150R2yKk5s5ctrOen9s1b9qccFeBCnXEeCBFaQjB5nCmGd7fY1JVbMeH1SkPKdBT9aHVmxxIctZYfrSSrcQ9bgLrNf/xhNHWsOapKG7TNhFCdOffyQ4hvEBrFDQhYNyLVqgYvpMhAN0s2m5g12ULcCB3FWAfEqRhLZinwj1JMrIbAmA+/DK/yPnHGyO8vCAjz3VSZJpr/BIqp5cbMrd0bIPeqOb3dTqBX3ss/fGlVtFlrxZfcZl1IPOCHSmY/xTEbUzPZly81xCxxI0ddksZtXoD8oDtIfGTWEoc9+PXLIo4nQDsSemAlA14zjvuPL3zwK2/DGJ5Uw7PMAIA5I9hiFZBrFFlYIwHFY0Ol/HdOLVzeaIlGURReAhoj5czKAZa39VDCD4ZF6LzkN7CC/v06VLf8gXb0T7z8N4uR7KmEmWBOZ/3Czy+ZgE1ZjOeD7vQ/NFIvUvFVCH2H+O9Vz3/uSIV/l13vbfA5jshA0lAZ5u8wxvWhtZe5sapTzIwJqlff5VZP
- /4Q+XDPG
- jeHFPZUdgtzwR6bpsO0qWgN1I+xDh4r4SoVM73OvpyV6nta+vRH/+GVpQSvvrm0O25RYPka+CEC8V2PuT+qZSKti3DKr9qxW6nfzR7RySn476GCKHHKxFLuzwpfUQEIDLB/+Tcf6kGFYXd6Fz7EA5+AAwuJjWhLdXKOZdA/qDQXgq5Idadiz7oQTBYG3ejjkZJkePrZvUT/+LxLoOj+AbFCZxbAt8YrV8Fg8nCtZ379jk9iwiVH85fvJ9Q4+nFYdrfiqYle7ByzuzahqkaGwjfEFx9ImcvCv4N9wt4agRL0WYh7DyEeVrwigtOx1JLCfPdmD7ZTGBNA5+9z2hrtCMFWmX+XG+G/U2Tdt/t8+eLei6PcJfQvuJqhOVQeymnT5j9Lr43l9CJY1w0cAvRznnmFpXHFMPUE+PYfGWAtkoVZ2b8j8cxVJUBcaw4yC0wJgp/oYGnF0kL7q+xPonW49ro4/CyEdEvwlgxOCdB8TteiLVWG11qGGUrHv5nCPYeGTwDKhi2AeClx5+d/K2PQT3qVJUlHb9QaOOfrXpjqWDhvR/Xj7UpA/uTWYU1QuDNTN0LxzKUZwgSpD0zDiD3yw46fcJTm6FGpxwvndPOZqB0e/h4+wlZ1NGdsrFFQVdu3azPvWvLfyjby6C+a/zZi1nrr8SXu5GU/crgqP456H+JXHjdUAmxDqa16SsOdPavVaQaKCMTFMmYj9zHTHVhjy5KUTbrlY7c/JU++JX5PfgFLkiZkgS/OXgVnR//ywiPOdfoMy5w9QwGpWIxHlPlV0Or69+6sxUryFwGn1+KW8pXWQQGuc=
+X-Stat-Signature: s9wd4t76367bot3uh1j4kwjpbphounew
+X-Rspamd-Queue-Id: 2754120013
+X-HE-Tag: 1797595441-726456
+X-HE-Meta: U2FsdGVkX1+hnNUzJysaZaATDdP1HB+V+ThCpnvSdhSs8h+ec7jEMsznS1o3nvD1fECGjtXSV6dSqBHToMJUo1hS6l9obmuE3M0fsFxV3duwhSf2feGwViUsyDQSynPnsc+ahy9vpO9SV0mD/ndFEIXh1s+o2svY+cvT/fKNKfvI8buurPT+yP1qVHdKNMOawdid+y8meh9bwqa/E+T8fxhydjwQIJF6jWcIZ+SGCUGOX1TAuHaDlx4XzkqfgLnd19cBt0n6Y8m+bqMiefGQyosZMZXvrB50kFP8ZzzUrB4skQFmnBg/5hRuwwNS/B+s18eR75nExUFeBLCKDsR/ZX9LuEVNOXAMwCdrexfBELzEphGXG3T5tpX45/8W5FsCN9zSCZHXnbjIhRjJXrdNtlaHAQJTTx/cQjwGGi6WtK8bslnHsD7kLWjC9jvsKdKSI67iupma/sy9r0+aFx0HmzvrhuZQ9hGiPVYcWDNQMEXnVP8ox54NTkno09n2nCwmVQEFTZ/49ALqARYS7ZSHsARjHW8S6iVd5SV4dLdrDynF6RpsSyn9imhieNyh6pAPYAJtsG8gSmc5KRlc8AHsXwK8jABFMxVbAeD7kU3Efwp31FPtriSk+tiLCE8nrYWhPOpLy0RWTVdqtOoR2kWoE5h6JkNq4nD0ntiEFI/Pra34ON0XyItO8mSLSiDSD3/4kmaTO52cqjzIXtLnmjZJjNPogQH3VfDaw4Zq/6l54QREYtzTgjtX0XJ7mn3M2KQ/4KAOc7XJHbzBE6TSsXEcJvrqMgvTU/4BrycyHMXn8loEOHntq6I9n7N7LiTA6Wp7R4MgffUvB/CpLEGUjLf8SCH3kN4W2IzL/6xNcg5BSTIComMc+G3bUWYM9P/OfORTxC8qGM+LbBBt2l/tPjMK0YTPKe3LW3bdLX4nS/lnIv7znWDyKfaJLiHmmlalvbz3D8fjGZwTv5cKkagt7Xx
+ xUZ1PUbY
+ zFgMU6F6d/NedtWjZ6/SHFilh/4vK46LnJcg7uxWQu0/BSmmZOn/L00dQTV1pOsOcUXbTPd1KOhqV8khxnzGzA+v/PCqqyXEfRLWdtKIBEbpRB8iwj5ibp3ql7apWAij0USF+Y14pqGW1RK1UfKpXYrQ5cXae4VSpnN0A6xYyD1QOIBabNTBwGox4dh9i3GoKh3deIYTIETQXVTL+jFJWH9XnXHYrXTBFZYXXEHQ7PLF0ilXlRUkev06BIU42ax0rLVN6m+KFZLlbcZXk4lP5EuQIdZ02OLmYBfCC0UOdsNT5OmD+VaeAGxMKM+ADGynUdkHRnKz65nuzCPU+ytSYDvTrt8LLJyTOGBtTNG7eyq2utGzkVxJgGAio/aWOs8FnZc7iZG2rzjgng7Zwi1Rgxdu2OFps+7VIAc/no4bjyxZ+itihA/86weUUh4YurWBGfawxTzkE+Jz/Hj0dPXsUCqbgjEKTldeZdD8hc3Z50bpFYUdQjazTzaSH4LyMPh7aMDKlND9nCT/OEZBw0seYYxb13oks6lMmjj6EpkqFmZJCwY6smfXWloI2FOVr5IeXDD0+gQXyZVBGhv7O3nmQM2R8JOh/54Gbc4QABoVJLFMa1xBd0WHapThoclkvn+lf5ycnXA3rss1qZmAyuS5jUY6ukrpqbe5jU+YkQYY8Laa8Inum0W5CHk7ZBuJdIg1nZJ/ifjAHc66/GZngXb9jJoi4gSq1oSL+O2K+rxyBWBLtMaByD2OEWZBDDD5oIuj5tGB6l+7KDae5nYCN5UcGcrLIweasZt9AlOao1t2VfpsqGAc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,212 +109,131 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] mm/mglru: struct lru_gen_mm_walk grows past 256 bytes and
-  shares cacheline
-- [Medium] mm: unbounded RCU scan and non-preemptible retries in
-  walk_trylock_next_vma()
-- [Medium] mm: per-round mm_users atomics and sparse-VMA rounds in
-  walk_mm_per_vma()
-- [Low] mm/mglru: data race on mm->mm_mt.ma_flags against exit_mmap()
+- [Medium] mm: PTE lock contention feedback loop in get_next_vma_rcu()
+- [Medium] mm: bloom filter eviction on -EAGAIN abort in
+  walk_pte_range()
 --
 
-commit 69f09b748c8e421d0c36acea9416a94bd92c83b4
+commit 7edd965c06eb441d5c16a0eca9ea98896cdee0f3
 Author: Chuanhua Han <hanchuanhua@xiaomi.com>
 
-mm/mglru: walk page tables under per-VMA locks
+mm/mglru: hand off VMA locks without dropping the PTE lock
 
-This commit switches MGLRU page-table aging walks from mmap_read_trylock()
-to per-VMA read locks via trylock_next_vma() and walk_page_range_vma(),
-handing off the VMA lock across VMAs within the same page table.
-
-> diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-> index d65c75f465625..3f79906ae48cb 100644
-> --- a/include/linux/mmzone.h
-> +++ b/include/linux/mmzone.h
-
-[ ... ]
-
-> @@ -669,6 +670,8 @@ struct lru_gen_mm_walk {
->  	int batched;
->  	int swappiness;
->  	bool force_scan;
-> +	/* the VMA read-locked by the walk, which may change mid-walk */
-> +	struct vm_area_struct *locked_vma;
->  };
-
-[Severity: Medium]
-Does appending locked_vma grow struct lru_gen_mm_walk past 256 bytes and
-cause cacheline sharing with pgdat->memcg_lru?
-
-On 64-bit kernels with CONFIG_ZONE_DEVICE=3Dy (MAX_NR_ZONES =3D=3D 5), appe=
-nding
-locked_vma after bool force_scan leaves a 7-byte hole and grows the struct
-from 256 to 264 bytes.  set_mm_walk() allocates struct lru_gen_mm_walk for
-direct reclaimers from emergency slab reserves, so this moves every
-allocation from kmalloc-256 to kmalloc-512.
-
-In struct pglist_data, mm_walk sits directly before memcg_lru with no
-cacheline padding.  Placing locked_vma at the end of mm_walk puts a field
-written by kswapd on every VMA 8 bytes ahead of pgdat->memcg_lru.seq, which
-concurrent global reclaimers read locklessly in shrink_many().  Keeping
-locked_vma on the stack in walk_mm_per_vma() or packing swappiness (range
-0..201) would keep the struct within 256 bytes and avoid both regressions.
+This commit adds get_next_vma_rcu() so walk_pte_range() can hand off
+per-VMA read locks across adjacent VMAs within the same PTE table without
+dropping the PTE lock or remapping the table.
 
 > diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index fbd087f664e66..11781fb1eb6d2 100644
+> index 11781fb1eb6d2..5413b467b9fe8 100644
 > --- a/mm/vmscan.c
 > +++ b/mm/vmscan.c
+> @@ -3850,6 +3850,80 @@ static bool get_next_vma(unsigned long mask, unsig=
+ned long size,
+>  	return true;
+>  }
+> =20
 
 [ ... ]
 
-> +	rcu_read_lock();
-> +	vma_rcu_iter_init(&rvmi, mm, &vmi, addr);
-> +	while (addr < end) {
-> +		vma =3D trylock_next_vma(&rvmi, addr);
+> +	for (;;) {
+> +		vma =3D trylock_next_vma(rvmi, start);
 > +		if (IS_ERR(vma)) {
-> +			if (PTR_ERR(vma) =3D=3D -EAGAIN) {
-> +				/*
-> +				 * The tree changed under the lookup: look again.
-> +				 * This repeats only while VMAs in the range keep
-> +				 * changing. RCU only covers the lookup, so let it
-> +				 * go between tries, and start again from the root,
-> +				 * as the maple state may point to freed nodes.
-> +				 */
-> +				rcu_read_unlock();
-> +				rcu_read_lock();
-> +				vma_rcu_iter_init(&rvmi, mm, &vmi, addr);
-> +			} else {
-> +				/* skip a VMA which cannot be locked */
-> +				addr =3D vma_rcu_iter_last_end(&rvmi);
-> +			}
-> +			vma =3D NULL;
+> +			if (PTR_ERR(vma) =3D=3D -EAGAIN)
+> +				return false;
+> +
+> +			/* skip a VMA which cannot be locked */
+> +			start =3D vma_rcu_iter_last_end(rvmi);
+> +			if (start >=3D end)
+> +				return false;
 > +			continue;
 > +		}
 > +
 > +		if (!vma)
-> +			break;
+> +			return false;
 > +
 > +		if (vma->vm_start >=3D end) {
 > +			vma_end_read(vma);
-> +			vma =3D NULL;
-> +			break;
+> +			return false;
 > +		}
-> +
-> +		if (walk->locked_vma)
-> +			vma_end_read(walk->locked_vma);
-> +		walk->locked_vma =3D vma;
-> +
-> +		/* might be the last user: don't run exit_mmap() in reclaim */
-> +		if (pinned) {
-> +			mmput_async(mm);
-> +			pinned =3D false;
-> +		}
-
-[Severity: Low]
-Can dropping mm->mm_users via mmput_async() here cause a data race on
-mm->mm_mt.ma_flags against exit_mmap()?
-
-CPU0 (aging)                      CPU1 (exit)
-walk_trylock_next_vma()
-  vma =3D trylock_next_vma()
-  walk->locked_vma =3D vma
-  mmput_async(mm)
-                                  exit_mmap()
-                                    mmap_write_lock(mm)
-                                    mt_clear_in_rcu(&mm->mm_mt)
-                                      mt->ma_flags &=3D ~MT_FLAGS_USE_RCU
-  trylock_next_vma()
-    mas_find() -> mas_ascend()
-      mt_is_alloc()               <-- data race on mt->ma_flags
-                                    free_pgtables()
-                                      vma_start_write(vma)
-
-exit_mmap() clears MT_FLAGS_USE_RCU before free_pgtables() serializes with
-walk->locked_vma via vma_start_write().  Subsequent RCU maple-tree walks in
-trylock_next_vma() read mt->ma_flags without READ_ONCE() (for example in
-mt_is_alloc()), causing a KCSAN data race and suppressing
-CONFIG_RCU_STRICT_GRACE_PERIOD checks in mas_lock_check().  Moving
-mt_clear_in_rcu(&mm->mm_mt) in exit_mmap() after free_pgtables() avoids
-clearing RCU mode while per-VMA walkers are still active.
-
-> +		if (!should_skip_vma(vma, walk))
-> +			break;
-> +
-> +		addr =3D vma->vm_end;
-> +		vma =3D NULL;
-> +	}
-> +	rcu_read_unlock();
 
 [Severity: Medium]
-Can walk_trylock_next_vma() stall the CPU and delay RCU grace periods when
-scanning many skipped VMAs or retrying -EAGAIN?
+Can keeping the PTE lock across VMA handoffs create a contention feedback
+loop with mmap_write_lock holders?
 
-walk_mm_per_vma() calls walk_trylock_next_vma() with limit =3D=3D 0
-(end =3D=3D ULONG_MAX), so a single rcu_read_lock() spans every skipped VMA=
- in
-the address space with no cond_resched() or walk->seq !=3D max_seq check.
-On a process with tens of thousands of skipped VMAs (such as anonymous VMAs
-when swappiness =3D=3D 0, or PROT_NONE guard regions), each VMA also takes =
-and
-drops vm_refcnt inside that unbroken RCU read-side critical section.
+Previously, walk_pte_range() dropped ptl between VMAs and backed off via
+spin_trylock(ptl) on contention.  Holding ptl across up to PTRS_PER_PTE
+handoffs (2048 on 16KB arm64, 8192 on 64KB arm64) stalls a concurrent
+writer such as mprotect():
 
-On PTR_ERR(vma) =3D=3D -EAGAIN, the loop only does rcu_read_unlock() follow=
-ed
-immediately by rcu_read_lock(), with no cond_resched(), retry bound, or
-walk->seq check.  On CONFIG_PREEMPT_NONE and CONFIG_PREEMPT_VOLUNTARY
-kernels, that neither yields the CPU nor reports an RCU quiescent state, so
-sustained concurrent VMA mutations can spin kswapd or direct reclaim
-indefinitely.
+CPU0 (aging)                      CPU1 (mprotect)
+walk_pte_range()
+  spin_trylock(ptl)
+                                  mmap_write_lock()  /* mm_lock_seq odd */
+                                  vma_start_write(vma)
+                                  change_pte_range()
+                                    pte_offset_map_lock()
+                                      spin_lock(ptl)  <-- spins on ptl
+  get_next_vma_rcu()
+    trylock_next_vma()  /* -EBUSY */
+    continue;           /* keeps scanning remaining VMAs under ptl */
+
+While mm->mm_lock_seq is odd, vma_rcu_iter_maybe_changed() stays true on
+every boundary, so trylock_next_vma() falls back to a root-to-leaf maple
+tree walk at each VMA (plus a second vma_range_is_empty() walk across any
+unmapped gap).  Continuing past -EBUSY on the write-locked VMA prolongs
+both ptl and mmap_write_lock hold times for the rest of the table.
+
+Because trylock_next_vma() has no upper bound, ending a VMA mid-table with
+no following VMA in [start, end) also takes and drops vma_start_read() on
+an unrelated VMA past the PMD boundary under ptl.  In addition,
+vma_end_read() -> vma_refcount_put() can call rcuwait_wake_up() while ptl
+is still held.
+
+Stopping the handoff on -EBUSY (or when mm_lock_seq is odd) and bounding
+trylock_next_vma() to end would avoid extending ptl hold time under
+contention.
 
 [ ... ]
 
-> +		vma =3D walk_trylock_next_vma(mm, walk, addr, 0);
-> +		if (!vma) {
-> +			/* the lock may have been handed off to a skipped VMA */
-> +			walk_unlock_vma(walk);
-> +			break;
-> +		}
+> @@ -4031,17 +4110,12 @@ static bool walk_pte_range(pmd_t *pmd, unsigned l=
+ong start, unsigned long end,
+>  	walk_update_folio(walk, args->vma, walk->lruvec, last, dirty);
+>  	last =3D NULL;
+> =20
+> +	if (i < PTRS_PER_PTE && get_next_vma_rcu(args, &rvmi, &start, &end))
+> +		goto restart;
 > +
-> +		start =3D max(addr, vma->vm_start);
-> +		walk->next_addr =3D start;
-> +
-> +		err =3D walk_page_range_vma(vma, start, vma->vm_end,
-> +					  &vma_walk_ops, walk);
-> +
-> +		/*
-> +		 * Resume where a round cut short stopped, else past the last VMA
-> +		 * walked, to which the lock may have been handed off.
-> +		 */
-> +		if (err =3D=3D -EAGAIN && walk->next_addr > start)
-> +			addr =3D walk->next_addr;
-> +		else
-> +			addr =3D walk->locked_vma->vm_end;
-> +
-> +		/* a writer waiting for this lock holds mmap_lock for write */
-> +		walk_unlock_vma(walk);
+>  	lazy_mmu_mode_disable();
+>  	pte_unmap_unlock(pte, ptl);
+> =20
+> -	/*
+> -	 * Hand the VMA lock off to the next VMA in this PTE table. The table
+> -	 * may be retracted while the PTE lock is not held: map it again.
+> -	 */
+> -	if (i < PTRS_PER_PTE &&
+> -	    get_next_vma(PMD_MASK, PAGE_SIZE, args, &start, &end))
+> -		goto remap;
+> -
+>  	return suitable_to_scan(total, young);
+>  }
 
 [Severity: Medium]
-Does dropping walk->locked_vma at the end of every round introduce hot
-cacheline bouncing on mm->mm_users and per-VMA rounds on sparse address
-spaces?
+Should walk_pte_range() return true when get_next_vma_rcu() aborts on
+-EAGAIN so the PMD stays in the next generation's bloom filter?
 
-Because each round ends with walk_unlock_vma(walk), the next round enters
-walk_trylock_next_vma() with walk->locked_vma =3D=3D NULL and executes
-mmget_not_zero(mm) and mmput_async(mm).  Unlike mm->mm_count, mm->mm_users
-is not cacheline-isolated in struct mm_struct and shares a 64-byte cacheline
-with mm->pgd, mm->membarrier_state, and either mm->mm_mt.ma_root or
-mm->mm_cid, so per-round atomics bounce hot context-switch and page-fault
-cachelines across CPUs running threads of the mm.
+When a concurrent address-space change makes trylock_next_vma() return
+-EAGAIN, get_next_vma_rcu() returns false and walk_pte_range() cannot tell
+that the table walk was cut short.  It evaluates suitable_to_scan() over
+only the partial prefix scanned so far.
 
-In addition, vma_walk_ops only sets .p4d_entry =3D walk_pud_range.  When a
-VMA lies in an unpopulated PGD or P4D, walk_page_range_vma() returns 0
-without reaching walk_pud_range() or get_next_vma(), forcing a full round
-teardown, cond_resched(), and mm_users pin/unpin for every individual
-unfaulted VMA.
+If that prefix was cold, walk_pte_range() returns false and
+walk_pmd_range() skips update_bloom_filter(), unlike the !spin_trylock(ptl)
+bailout which returns true.  The next non-forced aging cycle then skips the
+entire PMD via test_bloom_filter(), missing hot VMAs in the unscanned tail.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217120221.4124=
-777-1-hanchuanhua802@gmail.com?part=3D2
+777-1-hanchuanhua802@gmail.com?part=3D3
 
