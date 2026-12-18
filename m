@@ -1,88 +1,88 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 49A43606A323
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 00:24:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 24FE5606A323
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 00:24:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PoK/8156
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mbQNijSM
 Received: by kanga.kvack.org (Postfix)
-	id 13E336B0744; Thu, 17 Dec 2026 19:24:35 -0500 (EST)
+	id DC2316B0746; Thu, 17 Dec 2026 19:24:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0CCC36B0746; Thu, 17 Dec 2026 19:24:35 -0500 (EST)
+	id D73186B0748; Thu, 17 Dec 2026 19:24:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EAA786B0747; Thu, 17 Dec 2026 19:24:34 -0500 (EST)
+	id C61AB6B0749; Thu, 17 Dec 2026 19:24:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 9B8AC6B0744
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 19:24:34 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 2F8EA1C3C3B
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:24:34 +0000 (UTC)
-X-FDA: 85555207668.07.D02C89A
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 9CCE9A000C
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:24:32 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="PoK/8156";
+	by kanga.kvack.org (Postfix) with ESMTP id C81D66B0746
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 19:24:40 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 541141603FC
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:24:40 +0000 (UTC)
+X-FDA: 85555207920.23.CC8B702
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf10.hostedemail.com (Postfix) with ESMTP id A465EC0010
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:24:38 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mbQNijSM;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
+	spf=pass (imf10.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797553472;
-	b=MUbVNVXIkBqtS34/tZxm8IeiSUt7v0fQ9RWmt6XjhjdK9pGtnBowcZvokBYMz9Kx1RCsup
-	0fadii3grPYvzyk/HpkP0PTA6Xu1DHpRl9kRxUSXzvU4cB2eut1PQnl+s5RWSNsvo3NYBw
-	176Rn9LfaCexmu/DjJG8bdjp4fdzxvc=
+	t=1797553478;
+	b=2yv1zBlCe6IdIct5bB0LOW42pkWQ2iggeIOPSMucU2d+Dp7b2mQYbeZiDRyx8Yp4vQE50b
+	eRMnUArADQHosKugcMklSp2RGYcrNxhRukxcoqjapgbe+dEkVZw7wnEfzgEOkqOSHMVMtk
+	jd7N4EWPKkficI8OOyXCFu1fkYhDYS8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797553472;
+	s=arc-20220608; t=1797553478;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=vqu5BCMjret90vQ8Gx7nCQrw9/y3jL0mDw4RB5x/eBU=;
-	b=7/j6nQmPElLQ1PJv70cIp69HH+BfK130C5Ns6LXgcTfJmBWGymMkWtGuUUY51scywpXen/
-	FTzM5O8+xYV3G6FCpPJX7a394PBvFK50Q2MxxAe+7HvTr/qv7B+Sogj1z3eo2ARcIzYu+u
-	q3gQ5m7Cl1CXP3UTi7jcKA/X1yRgZR0=
+	bh=ZFKVlkDvAvM5lqoT5L0irdttijEfxuCAiO3x7dLx3sI=;
+	b=o9hRaxd2d8BAKpoMNu1SZ6SIlrA7RZMQZV5+81U8U5m61wR/BsJY7yewr30ewjw8KFgBex
+	/PFtuuqAO/XQnrUzYO0tuxOtM/UaMxODEa99oSDMgNm0IDmHoEd9CD0MABJmgmo5j8BKqI
+	9+K0qmd0unMhZ281VskBMvzNYQwVKZ0=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="PoK/8156";
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mbQNijSM;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
+	spf=pass (imf10.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 344AB60236;
-	Fri, 18 Dec 2026 00:24:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C904D1F000DA;
-	Fri, 18 Dec 2026 00:24:27 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E988A45923;
+	Fri, 18 Dec 2026 00:24:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A890C1F000DA;
+	Fri, 18 Dec 2026 00:24:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797553471;
-	bh=vqu5BCMjret90vQ8Gx7nCQrw9/y3jL0mDw4RB5x/eBU=;
+	s=k20260515; t=1797553477;
+	bh=ZFKVlkDvAvM5lqoT5L0irdttijEfxuCAiO3x7dLx3sI=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=PoK/8156p1efnlx9h/llDAeLOoGuIU5auBRi+N+f9Xhxxs9KeQiGA0Yfa232XBEFo
-	 Z7VzKG4HZgpH8OGQG2kvy9KCVufs4SvuTW6Q0HT66W8hE0UWuardX0q++cOS+5zXdm
-	 fe5lI4qgW+v905iohvFwTMLSxH+0c43406B0iEO4ms9fGC7UUBUT95cy2QG/qoib5k
-	 ho3gLgdssBpzKG45wzWPENY5On0sSO+McVl+q6BqypewY729rfec2by/43GqCHIHtW
-	 UmpXtHm5RvJ264g3M/zPqwUSe8Ed9WQ+G1GnFVnixgq5b2yPBYcsEFwDxBB/mSEuid
-	 08TW4osvUE+Wg==
-Content-Type: multipart/mixed; boundary="===============5526738823129795732=="
+	b=mbQNijSMuDNOPzKqNDnqMXNHITajpl2Dm7MGbaib0zAYr76A+SjxBgTIHBD6N2xHe
+	 akse/w60I0/SMp9rv1d8+T2ZPwirRYDiMTHV6qcM/cMzL4KjNB0/zhM4SxQ153dgBP
+	 X+C8IcGTnEt3UONHwv7XGGnnJH2hR5ZLCKHEFON36L4tgXjZv9WxSSOwcAaM/qJw76
+	 dkv5bm5CPxZIr4ynb2Dbg0qa7eu9XHL3uAYA5GnvFT0zcpU2JyCi+q++bZpUe02j1e
+	 v7SuJJGnLsmPdsLoCTQoaMIGoKjiBM0ZR3s6Y6legrC3c7jWVSfIQ8WQh0Ngii19qT
+	 klr+J8neasjNw==
+Content-Type: multipart/mixed; boundary="===============1329345685072232567=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <a40b8ce01a5943e71e4c7bde314d364edbb2050d9fec76c6758fd2913af2e41a@mail.kernel.org>
-In-Reply-To: <38fabdadfe4637afb93f423086d5655a50575fed.1797549893.git.bgardon@google.com>
-References: <38fabdadfe4637afb93f423086d5655a50575fed.1797549893.git.bgardon@google.com>
-Subject: Re: [PATCH bpf-next v6 30/36] bpf, preload, oomd: add PSI policy source and tests
+Message-Id: <96e7426690d4ac07c90c63958fdd7516280384e8b09eebfe04ecbbcbf1e68299@mail.kernel.org>
+In-Reply-To: <ee9bd9c7dce7aee91e314e7f44480b6f3088fe13.1797549893.git.bgardon@google.com>
+References: <ee9bd9c7dce7aee91e314e7f44480b6f3088fe13.1797549893.git.bgardon@google.com>
+Subject: Re: [PATCH bpf-next v6 33/36] bpf, preload, oomd: support runtime disable via enabled parameter
 From: bot+bpf-ci@kernel.org
 To: bgardon@google.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,akpm@linux-foundation.org,hannes@cmpxchg.org,mhocko@kernel.org,shakeel.butt@linux.dev,roman.gushchin@linux.dev,tj@kernel.org,lianux.mm@gmail.com
 Cc: jp.kobryn@linux.dev,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,muchun.song@linux.dev,rientjes@google.com,surenb@google.com,joshdon@google.com,sweettea-kernel@dorminy.me,zhouchuyi@bytedance.com,laoar.shao@gmail.com,chris@chrisdown.name,peterz@infradead.org,rostedt@goodmis.org,mhiramat@kernel.org,mathieu.desnoyers@efficios.com,mingo@redhat.com,benbwgardon@gmail.com,bpf@vger.kernel.org,linux-mm@kvack.org,cgroups@vger.kernel.org,linux-kernel@vger.kernel.org,bgardon@google.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Fri, 18 Dec 2026 00:24:27 +0000 (UTC)
-X-Rspamd-Server: rspam11
+Date: Fri, 18 Dec 2026 00:24:33 +0000 (UTC)
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: 37f3kyyrm8qx4m55m9xuzj1s8kd8fswr
+X-Rspamd-Queue-Id: A465EC0010
+X-Stat-Signature: o7msuxcffhkrkst43ndrageucerihda6
 X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 9CCE9A000C
-X-HE-Tag: 1797553472-600054
-X-HE-Meta: U2FsdGVkX1/aAuyJkjDXJzOTlbgO+92sL7lYfFq9idXh0SeT313yrYZVkMTia5Ky9Z0SpN+6WNzNgpv46C2ydTDHOxBbxqCcT1R2WVBjWTnUE3agartZAs2yIFhhN+820xAVtBbF8fMKD2waWKtlGQ1rVNN7hz60ylSi7CeJGCY9V7YlBPhe5HtD+iMs3XR1pVVBrlgB5OuAJ+7QHzo7y29qk4RUO1/5ISUB1pkeiBwipGoCNpX70hD0gRRfT1FaEzpPXv5xF9P/BRd7Q3QgHkaY/DQjr//+EdA+2Nu67HoRmMd/GdWuLwTPo6XGEQhAYP1osjrTiQLTceYt2/FH7H3ECu2VgnbBmASrB5ChfCm+Sb6CbNGN0UGSwVNY+T1YDxX2VMwra/L4mFRVXakRg5BbjboVfYwcsey/CX3hju+2aokA6CAU+WTvhfpWzjGxPMWxZ+tvuVH+56qXyXJIylTieCMXsLhNo6somVSef/gNJ1sfbqFXq8z7z2wPbBT/MwRhU8fiohu8m2p7zbItpaEQufEcqlRtEfGUaRm9Y+GZR+Nspq8Vl1FLxNzcZB7nDkJ1YJ/B1lrYNEKf4HskXX3tJCpitbhIHiMVu2HPRBTd5xvyEpe4041zkJVbcfH8OIl+D3mt8bnLiPfhEnexmqFWixn2dcUMeFzdYdUTbk/aOStqzQDidR2BgPUE8xkk+rm64bDMSC6eyzwVpJyXxtXrYoH7ekslWvbMYyAZ4MWLTMAd/xnLYQcOcTVvzJmxCHSFPfampQlm7AfQrs9AVR2Iy6CyohTAUk7EIeTA9mCPOwQpitAjPpNr5HfD0vfSnbIBC68gCc/GaWs6VJihQ+mrMUHiNyGoyv+dm4eI3QCXbObTVSLcp6uJOVvzqCjVpamLTfycGkaEq7Z73LLVCjZEV+VC22Bzt02Eo/9EMbSKH6rj8VTm8dyGNN2+ykN2JO0h8oM9w5xyPIWTpfl
- 6n8w/cu9
- Lflqtn29xIHkkE7sISyjne8SxeOksHUnSNo61K+vScYISoT4N7tqE2HXrxvh5s3ZLfAagySTVbyKQ/95bxCThLg+j6oLFOWR7jJzm94tDhRFwmtelkfcM59D5W9uPwEmMtfargxK8oROLygF+PtZR4G2nmnp1dc+rMKwWLsAQVPFRVjBX+x52RpBKX33BThPxajlTEP0QZaubQTselE1t8NBPtqIOMRHlVbcBneLroT8vp1YVkUBROCCSILIjEmfGXjjpuAgslkJOJuecH0gp99jGUkM6rX2yxYhhlPkeUzgHsRa6B/rkyV8DUTrhAuH/JdnuzU6KLko55QXY952sorgDihEtaUsZw1/abdEU+0hMkHrXTGMj9KJ5/RQg0FS+FXruqYbPW/ZymJAYnBCZQ13c1zRXiQpQoIfg0eOsK/4GgQq/d2LGVejAeVjDCHq4jL7EnO+uGUcRA6k1J37YbM6+CLbNRVmGfGyedzXTFzQBVx+OA72QujQheq4f8MhECzvlKN9j9+dQZtI1vq/YRAYSEoCXv6X6sc/lYwBltlzdkzOLE0Sbt94svJ2T53s00gKBHoaDM3X/7jFiNxHZGo5roGaR8YpcR6bJSTPoQg3k+02aWLRUllmzlPnB8E8prnoroZNzR4shYTd1UCxu7Wi2LRuYy38nL7Wzuj9cppgCl7LiZnC5REVEiSSiZn68PNK4MGFqW4AoCyCQ1haxGM8W+FoZvu6H23obiNz46K++FFvt5JnR34EAYdc830vNGyqo
+X-HE-Tag: 1797553478-391591
+X-HE-Meta: U2FsdGVkX19XxZ+fvPU65Apud0Gm4XJ3iUYKBRGszXH/XjilWhDbyHpwrbVd3rdmqnBCYwVIooJhLs8sBMHQzlSoonTqZARkC8k/IQUjNbxxpyvF1KbQ6vz++KohK43vfVwDEDn+cc7hE89kIZNUhesrOVSzthkVKQ7tJBOXQ7AYJvzFwEmnSQ62DODdE1MG5apH9wyFmxt8vX72DL34KFhwUua44vaX7ofgNLHMLBhqj74WjRrkolWEkE2Pu1TdNKnc/o5Ge2unsKSnCyuwFrz+2exaXlqfLi1+w4NFGTkMowksNLK8A5U8HgJtuzsZDAUw7o3I+FD4NdJpn5rvc/btI7GYa3oe+LuLc8xYK/SMTmWy/9FFGvhgT4xfr1rcGfsyMgxhz8Gav9Hf+kepeRNeLf7uW6DYIMzE/xultmhIq9Q6GN4L+8qkmzTq/06aVQaAkxS0AzvI7P1V7rwCY4kSuV7rMFCBnlKn4ceky/qgaZ6eOz89cVwxhxlZqqxuR9tnoJgdXIfNV8r+e29vntUivkmmL6irbx3SwSvQSF1V2WKX7G7BxZz57C3lsOYBa+uDbpT9+737o7WfsnpZpWUCdGwQhmheb13WfQ3gGuJdP3me5cJKEXd5e2QFV+CLpZOZveqnFg29Za24B6/yccRrzvp+gtfMo8wpI3z4xFwSUfbK+AVsySHRpAU3nIZkAPI9WAKg/z1D2YUNHIEYu/AZA1M2LPd2XTbMbFOQwZHJJ0Inmz6/b414oOoCDz5T+MnhF8iOxdFS2uK8epDvzgtD4TCAXeZ3Deyn/ZlQyOK7txXqE7gX9YvvQGa2ytqWDlWqohaHETETjQRUUhfoLm4jJtmh1ji6jKbDFKw3guJj5P9jLirbKws5dKX1i+rcw7FH078CNK7UmVLmkUstrkaCoIKEpcGy69LKT1al0lpXacPPjrSlR/9Nym5NrWbWpvfChz4vVi9DiwocM9u
+ irV/Q5FN
+ EH1nIo/+QDqtm+85S+xLHcYWjfa1/f6Qv/Bxzvt6lQQZjIPWgYfI+S21IXdyMhEfjYiYjXM1sgHK9wVV5gLNxIvGSMkUpf8QTbfQiUEbW+ozeQ2w3CQ82rxMJ/oz3t4j0Oq2jFcLNPqRWbM9zoNABhA9Au+G2hKlEtvXuPFBm3bHa8AFQ569Al2hbm9lQ4o2m40EkArFwy8jlS097GNH3DHEzYXoMUSpD/t75UpYQQUsQLgZL77orRQa+WcsH1XxFPjWQc96whFf3/qtaATgei2hu/pityw3vMVAlfuEQn9Kyj+/zH1/ZAiXaEgSq6qzKtgPZMBE7pqvE72o91AKlQPXE8NCszajL1D6Jr6L+BL4YTDmQK74LdNj+75SUkFWHeHI9/hdVCmSvFFIe47AbAnptvpnnOpBmOo3VgI6meV2+qr7eXKf6VHUyNCYgjgTL6Gw361nuv8q92b9/+8sNbSh9fTIKu6FyKeKHdEkkqq3znig731qNp3cactJikW/kNggq4yvQcZygRSOEx4I2hp6yTl3ALXnt7VSRhXh+H4jzWephOvk9LIKZw18AvIGu4UScx1qqSCWPavO+gF7QGt1p/OGFzYqzcn9LUEiKsZXsASOMD9qNBmMDdALrczs+HXGM366fYlc6zk9Eb9WE9m3IKQRrb90AGcvSX9P4aKjulJY+kGclDOgCt6sqOewMh2XkveMmTDZlSgWXJKilCK3vSA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -91,97 +91,82 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============5526738823129795732==
+--===============1329345685072232567==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> bpf, preload, oomd: add PSI policy source and tests
+> bpf, preload, oomd: support runtime disable via enabled parameter
 
-TL;DR: The default 5s cooldown in oomd_psi.bpf.c may be shorter than avg10
-decay, so one pressure episode could trigger several proactive OOM kills of
-other cgroups; a longer cooldown or stall-growth gating is suggested.
+TL;DR: Writing 0 to the PSI enabled parameter may not detach the tracepoint
+link if another process holds a reference, contrary to the commit message and
+parameter description, which may need rewording.
 
-> diff --git a/kernel/bpf/preload/oomd/oomd_psi.h b/kernel/bpf/preload/oomd/oomd_psi.h
-> new file mode 100644
-> --- /dev/null
-> +++ b/kernel/bpf/preload/oomd/oomd_psi.h
-> @@ -0,0 +1,16 @@
-> +#define OOMD_PSI_DEFAULT_COOLDOWN_MS	5000
+> diff --git a/kernel/bpf/preload/bpf_preload_oomd_psi.c b/kernel/bpf/preload/bpf_preload_oomd_psi.c
+> --- a/kernel/bpf/preload/bpf_preload_oomd_psi.c
+> +++ b/kernel/bpf/preload/bpf_preload_oomd_psi.c
 
 [ ... ]
 
-> diff --git a/kernel/bpf/preload/oomd/oomd_psi.bpf.c b/kernel/bpf/preload/oomd/oomd_psi.bpf.c
-> new file mode 100644
-> --- /dev/null
-> +++ b/kernel/bpf/preload/oomd/oomd_psi.bpf.c
+> -static void free_maps(void)
+> +static void psi_teardown(void)
+>  {
+> +	if (maps_registered) {
+> +		bpf_preload_maps_unregister(&psi_preload_ops);
+> +		maps_registered = false;
+> +	}
+> +	oomd_preload_detach_and_put_link(&tp_link);
+> +	oomd_preload_put_map_uref(&wq_map);
+>  	oomd_preload_put_map(&threshold_map);
+>  	oomd_preload_put_map(&monitored_cgid_map);
+>  	oomd_preload_put_map(&cooldown_map);
+>  	oomd_preload_put_map(&stats_map);
+> -	oomd_preload_put_map_uref(&wq_map);
+>  }
+>
+> +DEFINE_OOMD_PRELOAD_STATE(psi_state, psi_teardown);
+> +module_param_cb(enabled, &oomd_preload_enabled_ops, &psi_state, 0644);
+> +MODULE_PARM_DESC(enabled, "Attach built-in BPF OOMd proactive PSI trigger at boot (default: 1; write 0 to disable and detach)");
 
-[ ... ]
+The commit message says:
 
-> +static __always_inline __u64 configured_cooldown_ns(void)
-> +{
-> +	__u64 *ms = bpf_map_lookup_elem(&cooldown_ms, &key);
-> +	__u64 interval = (ms && *ms) ? *ms : OOMD_PSI_DEFAULT_COOLDOWN_MS;
+> - detaches and puts the kernel bpf_link reference (reactive and PSI),
+>   freeing the link_idr entry instead of leaving a zombie link;
 
-[ ... ]
+Does writing 0 actually detach the PSI tracepoint link?
 
-> +	if ((avg10 >> PSI_FSHIFT) < threshold)
-> +		return 0;
-> +
-> +	bump_stat(OOMD_PSI_STAT_PRESSURE_EVENTS);
-> +
-> +	elem = bpf_map_lookup_elem(&wq_map, &key);
-> +	if (!elem)
-> +		return 0;
-> +
-> +	if (in_cooldown(cgid))
-> +		return 0;
+tp_link comes from skel_raw_tracepoint_open(), so it is a raw tracepoint
+link, and bpf_raw_tp_link_lops has no .detach callback:
 
-Can a single pressure episode trigger several proactive OOM kills here?
+    static const struct bpf_link_ops bpf_raw_tp_link_lops = {
+            .release = bpf_raw_tp_link_release,
+            .dealloc_deferred = bpf_raw_tp_link_dealloc,
+            .show_fdinfo = bpf_raw_tp_link_show_fdinfo,
+            .fill_link_info = bpf_raw_tp_link_fill_link_info,
+    };
 
-The trigger is the decaying avg10 average, but the only rate limit after a
-successful kill is the cooldown, which defaults to 5000 ms.  That is
-shorter than the time avg10 needs to fall back below the threshold.
+So oomd_preload_detach_and_put_link() skips the 'if (link->ops->detach)'
+branch and only calls bpf_link_put().  The program is unregistered from
+psi_avgs_work_tp only when that put drops the last reference.
 
-calc_avgs() in kernel/sched/psi.c updates avg[0] once per PSI_FREQ (about
-2s) with EXP_10s = 1677/2048, roughly 0.819.  With no further stall,
-avg10 is multiplied by 0.819 on each tick.  psi_oom_wq_cb() arms the
-cooldown right after bpf_out_of_memory() returns, so the first tick that
-passes in_cooldown() is about 6s later, when 0.819^3 (about 0.55) of the
-old avg10 remains.
+If another process holds the link, for example via BPF_LINK_GET_FD_BY_ID
+or 'bpftool link pin id <id> <path>', then after:
 
-Any avg10 of at least about 1.82 x pressure_threshold_pct at kill time
-will therefore pass the threshold check again.  This overshoot is
-reachable: one 2s period at full stall moves avg10 from x to 0.819x + 18.1,
-so for thresholds below about 18% avg10 can jump from just under the
-threshold to above 1.82x in one tick.  For example, threshold 10 and avg10
-9 give about 25%, then about 13.7% at the first tick after the cooldown,
-which is still >= 10.
+    echo 0 > /sys/module/bpf_preload_oomd_psi/parameters/enabled
 
-An -EBUSY from bpf_out_of_memory() (no cooldown armed) or a reactive
-back-off (ret = 1, cooldown armed) also delays the kill while avg10 keeps
-rising.
+param_attr_store()->oomd_preload_param_set_enabled()->psi_teardown() leaves
+the tracepoint program attached and running on every psi_avgs_work, the
+link stays in link_idr, and the parameter reads N.
 
-The attached policy does not absorb the second declaration.
-oomd_reactive_oom() backs off only while oomd_mem_cgroup_has_oom_target()
-finds a task whose mm lacks MMF_OOM_SKIP, and that ends once the reaper
-or exit_mmap sets the flag, normally well within the cooldown.  Victim
-selection does not require current reclaim activity, since pgscan delta is
-only a tie-breaker and the default proactive_min_priority is 0.  So the
-second proactive OOM can kill another default-priority cgroup in the same
-subtree although the first kill already relieved the pressure.
+The reactive policy differs here, since its cgroup struct_ops link has
+.detach = cgroup_struct_ops_link_detach.
 
-The selftest disarms the threshold right after the first SIGKILL with the
-comment "so a second tick cannot overwrite them", which suggests
-re-triggering after a successful kill is expected.
-
-The boot-loaded policy later in the series leaves cooldown_ms at 0, so
-this 5s default is what operators get once they set
-oomd_psi_threshold_pct.
-
-Would a default cooldown that covers the avg10 decay (roughly 15s or more),
-or gating on current stall growth (the group->total delta, as
-progs/test_psi.c does) instead of the average alone, be more appropriate?
+Could the commit message and the MODULE_PARM_DESC ("write 0 to disable and
+detach") describe the PSI behavior more accurately, for example that the
+kernel link reference is dropped and the tracepoint detaches when the last
+reference is released?  The documentation added later in the series
+(9eb5ffe41ca6) also describes the PSI write as detaching the tracepoint
+link.
 
 
 ---
@@ -189,5 +174,5 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/50186363312
---===============5526738823129795732==--
+--===============1329345685072232567==--
 
