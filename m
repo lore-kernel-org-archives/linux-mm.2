@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8A6DA606A684
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 01:39:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D40BD606A31D
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 01:42:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dXhLeYTn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C2YV5Ve2
 Received: by kanga.kvack.org (Postfix)
-	id 659A46B0752; Thu, 17 Dec 2026 20:39:44 -0500 (EST)
+	id 920046B0751; Thu, 17 Dec 2026 20:42:40 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 60AF26B0753; Thu, 17 Dec 2026 20:39:44 -0500 (EST)
+	id 8CFA76B0757; Thu, 17 Dec 2026 20:42:40 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 51FA16B0755; Thu, 17 Dec 2026 20:39:44 -0500 (EST)
+	id 79AB56B0759; Thu, 17 Dec 2026 20:42:40 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 300916B0752
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 20:39:44 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 982091C3D05
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 01:39:43 +0000 (UTC)
-X-FDA: 85555397046.12.B929A88
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 557F96B0751
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 20:42:40 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id D9DACA80C0
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 01:42:39 +0000 (UTC)
+X-FDA: 85555404438.22.02C6DD5
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 0F59D1A0007
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 01:39:41 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dXhLeYTn;
+	by imf02.hostedemail.com (Postfix) with ESMTP id 4FB408000F
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 01:42:38 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=C2YV5Ve2;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf02.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797557982;
-	b=UUywpPFp911JMzZiatk5d+5uUcKkGyXBVnNV2bMHGe+Qhw2ymMd1fRjQSMhBqDhSsjdN6j
-	+Eh4r1P8oKC4x5N87NSaUHUjwbT5UszaMNJ5Mb1cLvRIUI/xNgi+e9PquhXqx9NfVWasCA
-	n9otNz06zbpHpbDDvNGedhCbv03c/EU=
+	t=1797558158;
+	b=OlZkMxCuRnD7N01r44VLNHw0CvwSBN/1R+ySU22O3Zo0UOgMUrJn75uPAUknFlQY+M0JyJ
+	d3do0l7BUXB0nilYqhqb1quPq7PeV2EmsbKa9PuVdw/8L0V24p72La6DjtnzjVGHVahLlA
+	0dEszea/sA4ijAFmsY/+iYaP9thJDmw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797557982;
+	s=arc-20220608; t=1797558158;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=UUdKTf/h0iBFs+B0Gtgv+leTeIAZNeFJHz8QXkdh5q0=;
-	b=3VuOFnYm3N6QOdZ5Rj3OkV+ma1Dl1+90V/NwInzukXjUpEHgBgTA8b5Ww69bkcvcKHStXJ
-	rNPd7UIdGK/8h9S19kTV5obatvsR5Lcl49uXkVHVCOlISvcVLBBarMGZQElZgNEbLL6jDD
-	zarh2dHI92Osm+2aDve7tReGMIM3mTM=
+	bh=HRkP0sY6iUpLz9zjGsycmUUXWYsQqQ+F7SBhNGf82z8=;
+	b=mvqIkptGFHpT2+/u8hjg+0RkF/06QqqozJ0csPYfwmq0riwHp3EnfYqHCC57b+gGkGeTe+
+	J1nm8SHfFpbucKO2sb6b5EoR4S4y67ByKW6nplJ+wE2V7ZE4zGNF8BUpTFOINQi1Z2XP53
+	zadEuaKZptqVRCspW0l4RMGe3ML9MCg=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dXhLeYTn;
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=C2YV5Ve2;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf02.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 42A634179A;
-	Fri, 18 Dec 2026 01:39:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C137D1F000D9;
-	Fri, 18 Dec 2026 01:39:40 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 50F674037B;
+	Fri, 18 Dec 2026 01:42:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB8D01F000D9;
+	Fri, 18 Dec 2026 01:42:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797557981;
-	bh=UUdKTf/h0iBFs+B0Gtgv+leTeIAZNeFJHz8QXkdh5q0=;
+	s=k20260515; t=1797558157;
+	bh=HRkP0sY6iUpLz9zjGsycmUUXWYsQqQ+F7SBhNGf82z8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dXhLeYTnGpvq9O15we0kO8KXSq3wFbe/0fcytn3CLwXNsZyuxFYLwdVa/QDECxm1I
-	 kCFH1B+bUGWv21F68i+Xr2dzZ9JmOkTOhwr1M22mDtOubjtw/xi/RVRcSR/YdH44+d
-	 rutgwf/L2lPizYYEeGRhikTuyMSTXs2BfBJNaPRa7IXQs53oXW2USaYG5XOQuiyGKm
-	 C3HQ6cWeNFxh4Cjp1rfxjMGy/yJd4yLsFYzLTIy3+uJjl4S+HWVN9RuJcAsSLSaXCS
-	 yVjLcmyIWws7LoMVbgOKswLKAlFKs7AGPRPkWsva8Z200hKIyCMTbcoa1ge4Aimd1s
-	 3qAQZXwPWvyJQ==
+	b=C2YV5Ve2jHpqAXMQwwZzFxR8Bau8gBw0AdKT3ANoGgbggc+6JfPDGkIqDKzQxOHvo
+	 ZHE58DAIBSYBXgHjXwsbCdFZQUjHsr0XKMlWHKHT4huVbbrCe//63jRp9ItXxdUwdD
+	 wxpFDaxLH9CQ9RUpe8onS3x84ZCnFN5Mnsr2mq1A/KkRLWg7yYbYg8VRCBiVuIPbC9
+	 snXACe8Ex/9yxU5E7aws3BzWAxU0Arxh1qmuWjsTHQ6X7oM+2rzCoicfyU5jm3dLHv
+	 0DybD8UBt3fntBls/ZE8jIydWVT12D+nWI4qJOz4ZTAmHLHzZeyek4w8Vl3a9h8G0h
+	 p9fnRvC8i7RRA==
 From: SJ Park <sj@kernel.org>
 To: Suren Baghdasaryan <surenb@google.com>
 Cc: SJ Park <sj@kernel.org>,
@@ -72,27 +72,27 @@ Cc: SJ Park <sj@kernel.org>,
 	tatashin@google.com,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] mm/percpu: move need_pcpuobj_ext() and clean up obj_exts ifdefs
-Date: Thu, 17 Dec 2026 17:39:32 -0800
-Message-ID: <20261218013933.181643-1-sj@kernel.org>
+Subject: Re: [PATCH 2/2] mm/percpu: allocate obj_exts only if memory profiling is supported
+Date: Thu, 17 Dec 2026 17:42:29 -0800
+Message-ID: <20261218014230.181818-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261217164853.3671152-2-surenb@google.com>
+In-Reply-To: <20261217164853.3671152-3-surenb@google.com>
 References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam04
-X-Rspam-User:
-X-Rspamd-Queue-Id: 0F59D1A0007
-X-Stat-Signature: nnfimkix7ktisbew5uci6wxrnkjno7a5
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: h5qs1sc8gk4mg9rtpr587xoask6iywhj
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797557981-65695
-X-HE-Meta: U2FsdGVkX1/9meyxACDYnVrx7McZ2PsvlY1Hcf5mx5IvkfAyGPbz5Su7/H+vy6g0j92F7EtHC4Wfd0UtQUO5FTm5xO9iSuhX4QUnP/41gnUh5SM0niKeKlIJyTEA+ZCIL9kIjODeL5U0ZhGhxpMz16BlhN8YAwO/7kACaxDq2CZNUmBUeyEPPwLVCrKGLVJQzJqz1t4zkdSQHi5hxhGKt03NfP3gWaVEAgz41gxwj44xvWkKdoHxQDTqa1nUvvmRaP8IzEOJWwRY6FRhVN1tmXTQedhOmBh0EFKmzOxCS5YZPWgFhGUs+TRvN0fbvgQnIGwu45hUB4DDOYAVa8jU0xMQIZfxzj6BPBuQV7g6K6FiIyhD3KbRK6N84fH0whCHrfGWfLgwhLPdsREWNXnhbTAUx6jzbmwwjcTJHW47LehT7b5hxwm3EN3qO4Gi1vlJrL0o0ELoJGTcxY1W+XhvkBghu7UTYkvR1i3EEeoOwHo6z5EPb2bSI+IhwJlL0lEoy5nQdMkhywEcpqIT8JqGldR/PQVgAdJWJ28XQV8O+t2q8AQFHhHklB3Bf9Oar3PX+IpvvexAPblVmocAwsd/aKLdrfuKeI8bFWaySwKuN+vhM4dr8lfLeFDoiNjH0AbllE7i/m0OcoeNNuATOlnzhiXv5fBQ532d8sQRknrpViDzSOKpq9AAeBWUp5NqHSe0oH74dPfwn24QsdyxWPSOxlW25tcg2LE1XR0byLWvQlJo6XIRNMPUVPNeAh+ryTe+cjbistfCDJz5H7pyUWp+cVDBrtPzz5m68UEy/QIjT8clsNUN1mLZRhXLmS3gX/Ac0T488Lp0RzzgvZzMnRKVUX0FHndb/mem6DdBKLFXsSMU3P4a5tpo9IyyTz3LipDXICJcebBsvItrcWSQqJsIZJDmECCAsQROXLN2/wIwm+etBusLp+uUJdiCqUyilKcPnamsAFGHokNCR81pRNB
- 1MzPiRmJ
- GnxPidde9bwRRVDIy3JJr5GgwaGeNbHMHO9aOxZv9dCRXounoXF9XK6VW3606p7RM0N17AFpdqouDHNDG8rCDosG7d7ykrgcIdmo0U6fve+A50+ujMm627+yPS0juxNX3hGGb0Ku3Sqj6lvvOktRLGATXOfr6gGHY9KYbbLaWX/0m0gHZzEGRu3++mC6LdrwWnZf6saGKunTsJT9CeITF/0X6Yc2MIsIY+rEjD+rY3k/nRS7Fdx4EEk+eS5m4qqqzZBxwgtjqlFd+KGq8uY1fvY41Xo8R2HXDDaEXh2b45rrxrhtk2S7opDKZApw7cjoC3yI0BLrRaJIvxBYlk/NZP84qNagh30omgRz8RqqVBEw6yf1FG7R4eR2zgRGBD+yp/NQOQqE3sYkzBTr6orCjBh2bKjA7ZLGvL13OlYb0UF4K9uRGGX3EzrlSXPBJEb0toSbXuZZnYv/gYIjqKMSRliHoBRIS4teMmTKBxAuY2a3PEa9cD6k2QD4ikepXrvzVW4pnuIk75SsxlwZPjUILV0iXOA==
+X-Rspam-User:
+X-Rspamd-Queue-Id: 4FB408000F
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797558158-871848
+X-HE-Meta: U2FsdGVkX1+gISJDhh8nNy6DJtttYUd/VGf/NPWtLTIGUjNlhOBwxvT3N2d7hu9x80z4PlUWSueamGoYl0xMf3tyA80xjg9RlLHbWRj4+0CrrGANVywrvxS0kpBSxX8wm/oEWiFPqodZh8Hl5914d8Ak7lq3mJl5wFi3ODXQmr7N0PKTREfP2nM8kPW4YC08rCCRGEgx/CH+iGcYgSNkQEeQfAPfFA/+nHDMf3OTU7NifM99AbxKSEIMu08o9s7qFVrtG7QGkz04iSSkrE96M2WHKUbtFU8MuzE3FzYDz2VE4PQm6iThrSuPMX4Tfm6mM8HKc3WQIoGd6LhCdJXsMHRsa5IoE7vn3WZ2uhpR3GXBdwV/j4vg82G0TRiIZcInTY+5OiTle8W7PEyVm6w7VL2tltuALG2wXJ/2PwK3UqPSL3HeJA4ijGYmP87XxHKX/8evvYUV/oKDYEE+d+IqGfPPAK0PfiKw9h6nAs980AdxoS9EKE8F9Zp2R55GC4YnTrWGgHt3Hx2PArm7pbRozD1NohlJ/Qh9gyYMfBMAB/0kMz7cWECWwUKaU0WoPIPQaj5m8Jw44dHpcliKRxeS+D8ZNcQ/TvT0PCF6DnBQo4Zt17cUK7/b/wAXGQiavGTMt6SDnedrnqrBsBGFNiGrJK0Q+jz/2oLqWGY6nzTVAlwUoXIMkpBUhPMpgvifeawM87iGW3G6LG5NreFc9cwwiR1xvGYJVlEy3bNR7kvmfrTCVDSDQdx7i9oTAXuxYm6TPXiQcNgGrJ5j5vmIlgpWZRkN67UMTQA6nukLhWArNj71yE6GfJNTsyibzIYSDeYEg7/NMIxQwj61LzyTVQ20g0nSqia8AMuBg06Y6GOsGAJKYAZaJQeAZ5RcvnyEpjWTEcoMvKYxv2ZO1Krj+OeyVu0+Sv40OwWQIy8zbbMgtuk3Mi1+6xvbTRAH0pSW9DZsO5x1OF3A6Rre3G9N4Vg
+ HHlbrwdO
+ xfeGne8HRtgWwRUMOF4TAO8aUvQvb8QInFUiqkbQRTd/r+KpLUD3rBK50826VAw2X5HFDJBDkmc/8JnPfX6y+W1Bu4Fd3fw1to8GZtAkt85xF0bJUdt3tVw5CxYpI3z+jMw9mylczldQYXuixlR0j49iFZoCU5/J7E28Dnk6buRUrALRq5tTsjAXiqDuVm3IGXhmSKVtzdJwOt+lYqsdi/nvXl/Lw+3ydKfMSDtAS9hSDQFQUf+uhso7cQ3cXB5cBXxK+GOVcOFa9gP08YiGr5HdsYCN15C68eSs5rPysqrxqLfgL7WZiXFok5W8aOoNrYIjXe3Mw9vfBmtPuGeFhArugKt8yzu31IKUNqYujhhb51MUOK4bjVy5pjCCIVdFHEx+1aJG6kOUh2fGwRFbK6gwdT8C0LkARg2lbXe7uhbpsJDv4mKzs8xJsAXNfn9KO/VcGqr72mdyerz3KTKSQS7aa4mtNmt09Q1ff6rr98/A0qUFV87euCxIJKVYG60UoJeBEEUr8fQ2s6phNSOloGL+idw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,18 +101,28 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 17 Dec 2026 08:48:52 -0800 Suren Baghdasaryan <surenb@google.com> wrote:
+On Thu, 17 Dec 2026 08:48:53 -0800 Suren Baghdasaryan <surenb@google.com> wrote:
 
-> need_pcpuobj_ext() has no users outside of mm/percpu.c, so move it
-> there from mm/percpu-internal.h.
+> need_pcpuobj_ext() returns true whenever CONFIG_MEM_ALLOC_PROFILING is
+> enabled, so every percpu chunk gets an obj_exts vector even when memory
+> allocation profiling cannot be used at runtime. This includes:
+> - when it was disabled with sysctl.vm.mem_profiling=never;
+> - when it is not enabled by default and was not requested on the kernel
+>   command line;
+> - when it was shut down due to an initialization failure.
 > 
-> While at it, wrap obj_exts initialization, allocation and freeing into
-> helpers with stubs for !NEED_PCPUOBJ_EXT, to remove the ifdefs from
-> pcpu_alloc_first_chunk(), pcpu_alloc_chunk() and pcpu_free_chunk().
+> If kmem accounting is disabled as well, this vector is never used and
+> its memory is wasted.
 > 
-> No functional change intended.
+> Use !mem_alloc_profiling_permanently_disabled() in need_pcpuobj_ext()
+> instead of the compile-time check. The early parameter is parsed before
+> the first chunk is allocated with pcpu_alloc_chunk(), and support can't
+> be turned back on after boot, so profiling can never get enabled for a
+> chunk that was allocated without obj_exts. If support is shut down later,
+> chunks allocated afterwards have no obj_exts, which percpu allocation
+> and free hooks already handle by checking chunk->obj_exts.
 
-Looks good to me.
+Looks good and make sense to me.
 
 > 
 > Signed-off-by: Suren Baghdasaryan <surenb@google.com>
