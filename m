@@ -1,66 +1,66 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 083C5606A333
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 12:25:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 00F82606A33D
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 12:28:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/0tw8h9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgcaK7PE
 Received: by kanga.kvack.org (Postfix)
-	id 2B6376B0607; Fri, 18 Dec 2026 07:24:59 -0500 (EST)
+	id D44926B061E; Fri, 18 Dec 2026 07:28:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 28E496B0608; Fri, 18 Dec 2026 07:24:59 -0500 (EST)
+	id D1C326B061F; Fri, 18 Dec 2026 07:28:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 17D016B0609; Fri, 18 Dec 2026 07:24:59 -0500 (EST)
+	id C327D6B0620; Fri, 18 Dec 2026 07:28:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id EBA4B6B0607
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 07:24:58 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id B897CC03F7
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 12:24:57 +0000 (UTC)
-X-FDA: 85557023034.17.D5F10BF
+	by kanga.kvack.org (Postfix) with ESMTP id A582C6B061E
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 07:28:16 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 2979BC076B
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 12:28:16 +0000 (UTC)
+X-FDA: 85557031392.30.D14EC87
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 18AE0180005
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 12:24:55 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="A/0tw8h9";
+	by imf23.hostedemail.com (Postfix) with ESMTP id 6BE69140010
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 12:28:14 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QgcaK7PE;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	spf=pass (imf23.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797596696;
-	b=37HrVgeIBKZIvcB9u9LDGB3xv3RMkShehgbAE1+6AUh/quD/YUKfPfaRN+nnz0MXdaAWj2
-	LNU+f9xcPBVgqmn82GDub49zxSsMsfFukH3LrO11WmTPb01UdX21q4AmZsVAx4aygoUxSj
-	fKsUDo30DgRgW5O2Y7F4QY9o+euzFgQ=
+	t=1797596894;
+	b=6ZQovUddAtoSpwgWDVD0cOsUAJeIa0uMBfVhUWdhrLvNTIwarvsDwESy+3d67NIR6Q0SRW
+	NH8gOuseLfZV9dIlDEhWa/o+W5pWy2nEvF+LBl7UYczhHTnMCWvsOmitdmgcq2d9Vbp4sn
+	zxMPQ1HncisVQMAp9dyHMV1guAbTlUY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797596696;
+	s=arc-20220608; t=1797596894;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=f0N6Db/jsaFSY5coI2jV62Hv7fa/dD+teD8+81MTdSs=;
-	b=g7seLkAOmi5cQO6zZ29blAg+8QYmpd5cTNfKcjUx5Wj2/fxfrEAplzAtu1/ZkNVaG447Ip
-	KrW2lE4okQ4ki8G6K3QoO8+0NRmaSkp4wc8MoGaroYAhvo1Rn68F9JGSpDFG2LkQ7YsyNc
-	ocw5SV91HpysV/UGVFgaddqXBQk4S1w=
+	bh=dan0A+hNuQVSKaZ46+SN96qehRQ7q+4G4hZ/9Kx47/o=;
+	b=BpTREzVeeIDLmpsw4e1xGP8EvLVrc4GY2kf8WELK09CoEgE2ryqAOBSF7VEULgIb25Ayj2
+	3ULy5/CcOdS0NHZ2pMnwUIgxlR0/SGezlnCb1gajZ7AHEVXHZriAZKK0KfZgvHCuXKOIrL
+	ue+gimz/iWh0bFV3nN4pub6NI/JT3vw=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="A/0tw8h9";
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QgcaK7PE;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	spf=pass (imf23.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 50D96447BB;
-	Fri, 18 Dec 2026 12:24:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E693E1F000D9;
-	Fri, 18 Dec 2026 12:24:40 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A428F411B7;
+	Fri, 18 Dec 2026 12:28:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F36FB1F000E8;
+	Fri, 18 Dec 2026 12:27:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797596695;
-	bh=f0N6Db/jsaFSY5coI2jV62Hv7fa/dD+teD8+81MTdSs=;
+	s=k20260515; t=1797596893;
+	bh=dan0A+hNuQVSKaZ46+SN96qehRQ7q+4G4hZ/9Kx47/o=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=A/0tw8h9M7Ea1mDYT1xccJw7Trc7MNZ+O7EOM15Fqn6dLZyGhDKBgRu4ef3SrVh0x
-	 qR0tLqk6I++anrcYd2apWa/s1nfV1X7C1p4j8NoB+HYvXB1d0fF8CmFFm77QofHMBz
-	 pxszU5+SHd4thikcRg6+b4mHgfJ4FGrIzWcQqGJuwrH8/AeAhuaE6PEHRfkg70lAyo
-	 yAN4d4H5jIvdjxa+zoxNgCwE31p5r8z6FqOBKRIIcxf9H/PDRP+98dmOsBdyGfNW4r
-	 hbbd/PHy3cYVWaOHYEMf4BloWzMC6NBIazRXvL/I3H/RVh+2XVw8K/5EoZ+GF0q17B
-	 LNgcubYfWicqA==
-Date: Fri, 18 Dec 2026 12:24:38 +0000
+	b=QgcaK7PEdGeT0aGZlyjUBYCK8GI/vc8p4pBRzS51e6DBKvYJgYf5mpq9Z7hT537Sd
+	 5Bh4xlpa5IvFKCkiwmcin8s53dEZFm51jvTxEzO3eI3XMxBV9kRPTn9B0BIYntpAMi
+	 i01sOXJ86VETfAR2LU8L1MdrjBxWa0M6tp4J/8jiGtRtepTxgDy0dU9oAn2VdrK64G
+	 VW3n/f8/d1Y1KyGAawifWIYtRrycC0WrrfgeGojtdrn0/zXcpUmTe02TJ8W4sesT3F
+	 4kKVXIy8pu0ggMftMepx2f5L9E0ADY8f4r/ruU8CWCIly0E98hITPzgiqjG6aoFgSm
+	 +JtatY7IKrhYg==
+Date: Fri, 18 Dec 2026 12:27:55 +0000
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -90,29 +90,29 @@ Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
 	David Rientjes <rientjes@google.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
 	Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
 	Vivek Kasireddy <vivek.kasireddy@intel.com>, Wei Yang <richard.weiyang@gmail.com>, 
-	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH 07/28] mm/memremap: remove the KASAN shadow under the
- hotplug lock on errors
-Message-ID: <ayUi_fln7u_-TIqd@gremlin>
+	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
+Subject: Re: [PATCH 08/28] mm/userfaultfd: don't move KSM zero pages with
+ UFFDIO_MOVE
+Message-ID: <ayUmvUG6F3EocKfi@gremlin>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-7-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-8-294d43c772ab@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216-fixes_core_4-v1-7-294d43c772ab@kernel.org>
+In-Reply-To: <20261216-fixes_core_4-v1-8-294d43c772ab@kernel.org>
 X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: w3t644km3rresh875mh7k5enfnoqrrut
+X-Stat-Signature: naf3tswqb7t64mag1377mcxuyknkjwoq
 X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 18AE0180005
-X-HE-Tag: 1797596695-244600
-X-HE-Meta: U2FsdGVkX18yZ4zacQvAT/nPkI8B/QiBhTcjSKxvP0gyIe/FM21nAe+QtpM5oWqd1Zf4R7a1SYm9GDIQ/G1KSbLo6S/aCkq8o1ViwvFBxWfddor4yFTjBAzsF+pAAWEyCQ/+nAuDoQy5jmqOAsHbU3hI1RGYgQZFsHn6QSCsB4x9NKEUn02t6mXjWpy/8VrpyutzBX2dJLjkAxGJIOnmLn9LxmeQoiAPKIg2RZkBqW2g+z0kfrol0dBJ8wFYznVd5U7agNnAmibDyEzOih87KdGZqLRuMFLP01c8OEqJbwb2FHwiOVg0kJVNkWRXAFLj04f8vbP6RlxoynDzyjMjdo+s+FS7aR+eVmbov5mF4E5VV4npf764kApQZGHf1pKvOiGUt0VCUNilgvi6X0frnL0eWXG/nyGThV5eHvPOJH1Y/nrlzAcB7nw6y0QLqRF+l4Ie0iiKu7+yQOv1yCoDnp/iDuQXZRXr7stuTpbXQnLivre0U/nMJ6azf9EnZwtTI9kQdZE8IxEs6b4f7haeIWAEYem05yw0wm6xFJTomh9XTJeZVZNHsRn/bIqMZQhtMJNem/RZg9BAScKxCrBPB9BL+vK80xZA0VHsropq/btIN1ulTsXdTegzsb4yHdptN5FewBo0m6Fn40aJyfcWnB5vptcw0lXt7H3wdB+O/KqLF/UBrhT+qWOwBb7z694++c+xQj8FDlGKNb+Scb1BqFrjPhPuAujvcYH1L3A1qfnQF7JZRNq4Or+NWTz6/k+GUHY4XWr3C7GuWjWOjO+sFfmBsEed7KqScJ2rkj/vP+EckGSEYUSmggcsSFo5IzBz4MH7vQdPFHoawBMXu0X4kTTnb/kaazyOVFW9PKxv9ZWubyIsdZqKtVFT5l0aWMAK4a2vmoRA6j0O0CwQ/XLS/njjJJc3JGkkURX99VKcj52pPTaBK4LQ7h6vaK3W1RldOnfYrLeSVsoPNeaJQAs
- k98yyigJ
- D/2ZdKLDJ00FjRtn2HLAOOn8MwNFnaWZSD8Ov5lA95fPBCvCDJMz63tdGN6eph5sXBi85kR1druJM0ebgIyWV3GCPdKzXonDfGn0T8hnoJwqxkgAzAghLcIkIv3JalDHGz981sLpPafUFLh0YB2GDS4flaX2d/XlvDh5fWnSmWXfT/ZFgZwbBND/eAKdQSerMUO7r7fRFlaV6na/b0nngGQAdwj6UyaNZ+OgKMqoD2lxit1zHIqVUOm/HCfx86mHHT9/FY3AR/ouFAxqhuATUB1vxGOKWLFG+xMqt7hSY1oXcE9EtS4gKnUBaoInyaHIt2r9yBkKnk8+lZXzukYW+lV8xrIQ/Nr5gH+wFYYJfYhnVJGCnZjB037zK4OFtDfxlmHhfDr03pFxrVC7poH/it0FUWCXybSf7hQHnqe6cM6mfDjOveuFYJ+llgXu0nVBN1yLYvy3VYppYtNmsRSKEIE2D60RmojViivU2tIwB2Gds6hLjgLUNZsXXHGvUFlP9MJbk+g5s/6hcgwrSe5s/pe+xoHVN3rf6ZLnGuDGRYh4urfhgCaK6J7E9JTFnDBDm6fZkMWDe73yNx/c=
+X-Rspamd-Queue-Id: 6BE69140010
+X-HE-Tag: 1797596894-512587
+X-HE-Meta: U2FsdGVkX18nFRauWQm8FXndW2LllAdwwqnmtGC3kta83UjNwmkImSMf5X5ysM0I8lej21Q1R8sy7niSAsPt6n5DOUJHTluaPKtNfQ0TPviPutQSuF9Mv0/i1PpTQao4CSVovMlT9n0Cq8eDJFnnuQ0lzuTfHTQgKeHyZhoPv2PA/ryRNPbQEB/sH2swPjeKWsl2LvPVM3UhNyBJmxH8r44Pq3Drx5kPFFDcBww1uNAhyW2a+ySBfQ8g3ObKxXsicNsZEdDcGe1ns8zKBpN6+SAFw/kQDljqye7ScKd1gZ8npKwlOkoysKThdXZAcpx+5WNgcS11g1Sgwp3/1KfimYaGTc9u0AlipWA69OmmjoN6hsTOhtFiwM0P9OLAZJO82hTAjqVhyZpieo8Jt04URsrIQtlA/b7NJzt6e2LNR+TXkJugZDotOZYN0AGQy92afzOjd6i3CvFSVzaIzdNp+vb8VSJmc8QfpeyYZHPRo0d+up/mVC4jcOWay13LdykvPb1/FYjZYui+Zfm+gw8knQcCOe3/2X4WkT7RlLYczKm6YFUr8fSUEiR5qxqaiursLJgpuoFzzsWm8ThwpSD8VuEH73J52cYuYWphpdWAizzoz5qrUp+jnaZh01gj8qv1SeqXFOCeqYe8SHf+FoH9Zb4/PpaqjR2QgJx2I5a/7Yy3HPmnMUM7My0acggox07876HmouwI+kZiJKJhKaufnxNchXD8yThno8LDeIj6xF5h3nPQwkT7FQ8Y7Zu+JVKX4YtyxrVdEYY/Qfw/BblTeiE5Rpuwesnq66CXt6hqpSHTmD50AglqzmxJvwbmenjlwd1pfNZGfD6whcLHOoOEik+oHTN10fUaisaH2o5Uvm48vO4CWSbBUCn9xz0l2lskl4iUUt3z0F7BDD4bMyXBHDqVZwJR6dROF87n8OrMT7o5J6DwuzrbUzhteDpQw1/MAuxOFogJGov5zDPPTLM
+ DgGpiiN4
+ bUzywA3VbGZmEvTMrQZ5qLFEiL/fdaz6w4Qz/PlAgtNrurw+yjoeqhfXxelHRtWmU3drQn7TwCL9VCsr3QiYLVA+PWuh5W5O48fzRTMrFul4LvgZOBVCbt75MWv9zpejMzqo80cy9NvUNaGMt/gqJHXzRXEDzSAzxTn9SAUWFrsaRnXgzx0AReXhV1P7MECUYUXdH/AHe8MC8YaRwMmFz6Sgp+xNRmDQN4kB6HTiNhPty+qMtbzomyEDZazbxeXevJXxiOq6qWYsTAg9SGOKYGOOHNJF4fK1OnDvuv+RKBw6wuU8J22NOn1iCwY4QcGMpbpO7fOdYqC3s5pwYgOT+tE6r4y5Rnxsj6cPXPstuo5Xsosm+wEUvYeFlNwfrAFfMmhv8WrJJQc2+OrJsUJXVBHWVgd/0ME/XPZwYHBvWq/KPO/+yu+ptUtYXnJIS6hcpSqOPo1hWrA7QXMks2LxqcWZTD5PF112Vo7Ck7HzZTgzIPlNsA3qy9GHWyLoBtxkK96O1xEwLJQdDMZdp8z1Np8iiV/TgMP69epdQMm1m1s5TGYydLItxxs3Tq0cFNMxMctsTizcy3XZ4Z0CUyKP6nrCYum+86EcX9wM8hnOZOcZEj0eF4OFjMvGzS9oqBYyDxSnfDFCxQIer1WqnkFewLzC6lQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -121,31 +121,18 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 09:03:07PM +0100, David Hildenbrand (Arm) wrote:
-> pagemap_range() adds the KASAN zero shadow for the range under the
-> memory hotplug lock, and pageunmap_range() removes it under that lock.
+On Wed, Dec 16, 2026 at 09:03:08PM +0100, David Hildenbrand (Arm) wrote:
+> move_zeropage_pte() installs a new zero page PTE at the destination. If
+> KSM placed that zero page, we lose the KSM marker (dirty bit), so the KSM
+> zero page counters never get decremented.
 >
-> However, if arch_add_memory() fails, pagemap_range() drops the hotplug
-> lock before removing the shadow in the error path.
+> UFFDIO_MOVE refuses to move KSM folios. Let's fix it by refusing to
+> move KSM-placed zero pages as well.
 >
-> Consequently, kasan_remove_zero_shadow() can free page tables while ptdump
-> walks them, or modify them concurrently with other users of the hotplug
-> lock.
-
-Ahh, good old ptdump!
-
+> This has very low urgency, as only statistics are affected. No need to
+> CC stable.
 >
-> Let's fix it by removing the shadow right after arch_add_memory()
-> failed, before dropping the hotplug lock.
->
-> This has extremely low urgency and was not reproduced as the setup is
-> pretty special. No need to CC stable.
-
-:)
-
->
-> Fixes: 0207df4fa1a8 ("kernel/memremap, kasan: make ZONE_DEVICE with work with KASAN")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Fixes: eb1521dad8f3 ("userfaultfd: handle zeropage moves by UFFDIO_MOVE")
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
 LGTM so:
@@ -153,45 +140,32 @@ LGTM so:
 Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
 > ---
->  mm/memremap.c | 11 +++++++----
->  1 file changed, 7 insertions(+), 4 deletions(-)
+>  mm/userfaultfd.c | 5 +++++
+>  1 file changed, 5 insertions(+)
 >
-> diff --git a/mm/memremap.c b/mm/memremap.c
-> index 96e61b93469fb..d5510b133a394 100644
-> --- a/mm/memremap.c
-> +++ b/mm/memremap.c
-> @@ -220,6 +220,12 @@ static int pagemap_range(struct dev_pagemap *pgmap, struct mhp_params *params,
->
->  		error = arch_add_memory(nid, range->start, range_len(range),
->  					params);
-> +		if (error) {
-> +			kasan_remove_zero_shadow(__va(range->start),
-> +						 range_len(range));
-> +			mem_hotplug_done();
-> +			goto err_kasan;
-> +		}
+> diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+> index 4bcf18a2188b5..8f95f866311b1 100644
+> --- a/mm/userfaultfd.c
+> +++ b/mm/userfaultfd.c
+> @@ -19,6 +19,7 @@
+>  #include <linux/userfaultfd_k.h>
+>  #include <linux/mmu_notifier.h>
+>  #include <linux/hugetlb.h>
+> +#include <linux/ksm.h>
+>  #include <linux/list.h>
+>  #include <linux/sched/mm.h>
+>  #include <linux/mm_inline.h>
+> @@ -1455,6 +1456,10 @@ static int move_zeropage_pte(struct mm_struct *mm,
+>  		double_pt_unlock(dst_ptl, src_ptl);
+>  		return -EFAULT;
 >  	}
+> +	if (is_ksm_zero_pte(orig_src_pte)) {
+> +		double_pt_unlock(dst_ptl, src_ptl);
+> +		return -EBUSY;
+> +	}
 >
->  	if (!error) {
-> @@ -233,7 +239,7 @@ static int pagemap_range(struct dev_pagemap *pgmap, struct mhp_params *params,
->
->  	mem_hotplug_done();
->  	if (error)
-> -		goto err_add_memory;
-> +		goto err_kasan;
->
->  	/*
->  	 * Initialization of the pages has been deferred until now in order
-> @@ -247,9 +253,6 @@ static int pagemap_range(struct dev_pagemap *pgmap, struct mhp_params *params,
->  		percpu_ref_get_many(&pgmap->ref, pfn_len(pgmap, range_id));
->  	return 0;
->
-> -err_add_memory:
-> -	if (!is_private)
-> -		kasan_remove_zero_shadow(__va(range->start), range_len(range));
->  err_kasan:
->  	pfnmap_untrack(PHYS_PFN(range->start), range_len(range));
->  err_pfn_remap:
+>  	zero_pte = pte_mkspecial(pfn_pte(zero_pfn(dst_addr),
+>  					 dst_vma->vm_page_prot));
 >
 > --
 > 2.56.1
