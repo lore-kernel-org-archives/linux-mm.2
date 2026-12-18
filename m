@@ -1,98 +1,107 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9D859606A32D
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 20:55:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8A9D7606A32D
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 21:06:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CckUeAS8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QE6xLVXr
 Received: by kanga.kvack.org (Postfix)
-	id 251406B05BA; Fri, 18 Dec 2026 15:55:37 -0500 (EST)
+	id 06C946B0626; Fri, 18 Dec 2026 16:06:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 228016B05BC; Fri, 18 Dec 2026 15:55:37 -0500 (EST)
+	id F381E6B0627; Fri, 18 Dec 2026 16:06:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 164176B05BE; Fri, 18 Dec 2026 15:55:37 -0500 (EST)
+	id DFF496B0629; Fri, 18 Dec 2026 16:06:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id EA8196B05BA
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 15:55:36 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 72771A09BD
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:55:36 +0000 (UTC)
-X-FDA: 85558309872.04.CCAE6F5
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id B8FDD6B0626
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 16:06:24 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id BFC7BA8783
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 21:06:22 +0000 (UTC)
+X-FDA: 85558337004.01.A5F968A
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 9382E80005
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:55:34 +0000 (UTC)
+	by imf30.hostedemail.com (Postfix) with ESMTP id 080E28000E
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 21:06:20 +0000 (UTC)
 Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=CckUeAS8;
-	spf=pass (imf30.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QE6xLVXr;
+	spf=pass (imf30.hostedemail.com: domain of leon@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=leon@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797627334;
-	b=I+xgTTyQX9+XyoVbzMA0CmC8DifGWyqL354Ffa23OgAIVgoSgGTQecKTR0R7pYKLWqsbnm
-	1IkWD4BiEI7GWxTC7s1wTFWnpYnAoR1SfR2e22PDBz+JdKVe1VUwN+iSG49Tbf8DW/KW9M
-	3O0STLDyjx8vSXHB3WNEVoAX2dErnAw=
+	t=1797627981;
+	b=ErVPs60oGO4OpvEKaCWqs9xZCVQlglT7Tqy+6NUIJUPZc7qHZhZC8G2+ySik3p+sGjviPt
+	yYT+cHwBOaRETxXgsOuHGIE6H+xnRzXTtAlMFHwpsYvCv57/0qcRzfL+Dyc0uz8Mc+FW3c
+	atoP9g9DeDUtI+REbf2hAPe7o/HesJ4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797627334;
+	s=arc-20220608; t=1797627981;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=IQpOu9Ze21EFVBwAIa4MfKzpg8XW8ZLpMo/ESbHghDo=;
-	b=cM+7QFZv2RTUZSeFpfHBwhXrQAqX4BUwTJ20+b/A2UidGUEQ/+NNNqqq5Ov6ovMQT1wsGg
-	vjTUKfA59yYoglM51nuxKaDgIbmWz9IpQG13sMc2aNWqwYr6tsJa/uXAkEkgg+M9gI/wBH
-	je39ToyWbmPSucf2QySVCsUDJGzhfyc=
+	bh=i7gfTvL+hJM/zhb/isejFvmyon8CQvFu8S0m3YRv5nA=;
+	b=mIrGnKHOZqkE3V8TS7elU2gdawuxhtXKdOL8rEyJkSGFYdjUnUahbOkRth1pYL1futyXta
+	E71oe/oyh/v28919gnf6U1nOaD5/IEZaJJJc8STHVt3TEm6E68T8BrDZcfj1dtDEu/ybb3
+	q5Q2paffmn7nHs22FhQMqP3XCw9D0Hw=
 ARC-Authentication-Results: i=1;
 	imf30.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=CckUeAS8;
-	spf=pass (imf30.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QE6xLVXr;
+	spf=pass (imf30.hostedemail.com: domain of leon@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=leon@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5FE3C44879;
-	Fri, 18 Dec 2026 20:55:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9EC21F000DA;
-	Fri, 18 Dec 2026 20:55:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797627333;
-	bh=IQpOu9Ze21EFVBwAIa4MfKzpg8XW8ZLpMo/ESbHghDo=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=CckUeAS8l37H7CtmHztQQrk4vgcQtOnjrocGnQD2yKow6+rWvpkpDKtS/+6jRo1P+
-	 GSz9CHCYkLvxJgjZz2ir0BKFtbd5sVdPOO41DW8GfwEMgv5hhzT1YztmSfbEplYdVB
-	 zUuI7/XHjv921jaVSkvVMQtly6FoNi9veWT1hOd4=
-Date: Fri, 18 Dec 2026 12:55:32 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Kurt Lin <lylin1023@gmail.com>
-Cc: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>, "Liam R. Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport
- <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Shuah Khan
- <shuah@kernel.org>, Mina Almasry <almasrymina@google.com>, Sayali Patil
- <sayalip@linux.ibm.com>, Zi Yan <ziy@nvidia.com>, Song Hu
- <husong@kylinos.cn>, Li Wang <li.wang@linux.dev>, Guilherme Pinto Barros
- <bxrrosbusiness@gmail.com>, linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/4] selftests/mm: run all hugetlb cgroup reservation
- tests
-Message-Id: <20261218125532.d90b9d06120efbfc33937988@linux-foundation.org>
-In-Reply-To: <20261218193010.1244446-1-lylin1023@gmail.com>
-References: <20261205003359.261a676af447f5e8d90ef790@linux-foundation.org>
-	<20261218193010.1244446-1-lylin1023@gmail.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1C34A4082C;
+	Fri, 18 Dec 2026 21:06:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25DDA1F000DA;
+	Fri, 18 Dec 2026 21:06:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797627980;
+	bh=i7gfTvL+hJM/zhb/isejFvmyon8CQvFu8S0m3YRv5nA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QE6xLVXrweUyGg4L54O/ZDI2K4yTrrPmbISxebtVTRT292APCIlD+7rW7mdwO27rB
+	 9mm+3Ff+F3VCekVyIj9ctkAUn/TZpP8drZ9gsCewhcwOCC8QT8988XZQbTznIhmNRu
+	 5plUARUO5VQoDEaB2kOjH1yQbRZ/Ejzr+wE+EPvKio45l6yAQTFQfv95vIO59NRrrd
+	 j/FlBAm0NTaJMvCHo4iVrZQNCeRqsnAXcvO2XLnBAoIOEKnI8BDfEtucomi2uHCADG
+	 k2xZicFcOOP7PEpQluNJ6hbjxl6ImM2QqJamMsfaNqWWOlQty8ufzTgt5OCd6yVxQ6
+	 2pKZUtw5t8rFA==
+Date: Fri, 18 Dec 2026 23:06:16 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: "Summers, Stuart" <stuart.summers@intel.com>
+Cc: "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>,
+	"Yang, Fei" <fei.yang@intel.com>,
+	"Vivi, Rodrigo" <rodrigo.vivi@intel.com>,
+	"linux-mm@kvack.org" <linux-mm@kvack.org>,
+	"Roper, Matthew D" <matthew.d.roper@intel.com>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"thomas.hellstrom@linux.intel.com" <thomas.hellstrom@linux.intel.com>,
+	"Tauro, Riana" <riana.tauro@intel.com>,
+	"Vijay, Anoop C" <anoop.c.vijay@intel.com>,
+	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"Brost, Matthew" <matthew.brost@intel.com>,
+	"Teres Alexis, Alan Previn" <alan.previn.teres.alexis@intel.com>,
+	"linux-block@vger.kernel.org" <linux-block@vger.kernel.org>
+Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
+ DMA mask
+Message-ID: <20261218210616.GK32164@unreal>
+References: <20261216215837.89235-5-stuart.summers@intel.com>
+ <20261216215837.89235-8-stuart.summers@intel.com>
+ <20261218070437.GF32164@unreal>
+ <e48544e397b5cf891cc54b044e46d3cfea68a9b4.camel@intel.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <e48544e397b5cf891cc54b044e46d3cfea68a9b4.camel@intel.com>
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 080E28000E
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9382E80005
-X-Rspamd-Server: rspam03
-X-Stat-Signature: xu864gga1mrsbwgzx688hnttpjpa3ryu
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797627334-77932
-X-HE-Meta: U2FsdGVkX1+Symky0cDAN7HlWPxtrJc/GqqjfE9Sc3vlg9yuTPVgwJQjoH2O8AIBAwzuE1j7ymqs/+mNd1KvsFixXXMgzkqAGAVIv+N3XchFH3qwVHn/qUAEz+uHyi+L3Wh5zZXokWSy511ylZna85lPH+VGJoS3XwEARmS3BkBVit5tlcxxMrpEl1IbgzLSb0CJoHLG+DBB3XB8bF/Ygoc5n/PfFGWnyf9ET9T7cSLs1EIqqhof9OAUQjuDGbYiTbrPfvPqf0dDFUy+W6uosM82M5YOj2B4ZIuwwVn4ilYoqwcIv6B2mmXfeiIP8j9DksWRqxzPCdiDJCTTc32FN9NQ0cbM4fxSd9GYPVXjHOuIQYHKtKqtikLmrSrBXh627G/eMMKszKT3AyQY0ZwpXltRs/d2B68Bd3pwjS5LwgO7tgEzYZwto6TqIqGoGiJ6fImqjMu+mR14m0ImOoLSdB7lDPrOBWTXzXuH+9Z3vMOEzRKP+heHos+/Og4DVFOpmV3J1/z8K0mp0h/DdiCUY1RtEmm0lfBz1bjFKR8u2z7iPUBnLtaGmn5VzqJE+NUc/YLEdL3I5mnQm13UpUl83++mOpkRvnQH0+VHPeyvALz2C9s8XZXtiPDuaA6E+iP5x+AcSwj5qHFwGaIvVYlW5T3yNikmv3xgWvxlq1JDD28n2yRMeOGm44fp7c3siPTTq5y+67czRGkOfFiDfKLDdLH4BtsJupW6pBPhVPC9a0YCSfVtqKYH1GZ/S6P0AcAcbMr8si3i78BdxDER20n2TH04hnX615Cf9Pj9CYUQ1rir2s7Exh+DaoHWJ42ZBf6kt1Yl7Gmjgbq+gh9ZAi4b+2Px06AL4QKDjF7o5rYnSeWpyddK8oS2DUrSoVPwtb9IT/lRTWcI66XcgYXxKGMCPwwTTmvhGNj4pF4HCviURJbyJ7GFCN8KOUn6IWCU83BT8jLGhJGUxtDxNT38ZsZ
- TsBEZ1jb
- ygi9YAHG1zNKOcbeSUD0OOuPqnMAMv7NYHMKj+BkOD37qkjquUzn1qemn0DlJEkW5KoaVMBOWg8LP/F8LUUd65uuWRHUWK/1FU+05maao9VdFwlHsLbnyG5X5ItkQP8yC5gHzhAkYDbfq0YxuIeuMkzrz90n3EuNloxnqNvDXo/MjtNTB632zZ41yEK406F/lp3qcrdK1HRhsIa1wirMjDP0mn7y8Y0J1QAQpZgPorVH4V5jrDCR0otQB037ZiPXucbatiK6tfks6cyKUThCU214PQqDT7G/irBm6ywz0uvzgBUMtyGm8vH/oemFzBBh2OAvmTp7bnOdxuNhUKve7YS1SqLxa0tlMCw1C497u/npZdjVlsnJN0ann5PaZdBDif5HyzZe0s0EYwEoCL01xH5Z6CPYrJReRR7fMwrhLHgxUsMZ9NC41KPNpJftj+DZOZjLEK/IWsHzzcr+5Zb27U38zMumJs2nE98ji
+X-Stat-Signature: u5tkd739r33qyszeyw3dzth4646aebeu
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797627980-556850
+X-HE-Meta: U2FsdGVkX19FOi0d7IBz4ZAJr8Gefn5AQsYJpXaLfknLXn5qUfzRf+Bby8CC5bNXhgjSo1VOuCRHgGfLwmyVkuUiyVoLdx5x/hy7Z2a2gVPIQxY4NiAABn4hdWBhejR8klr0nGrqfERazTDXKzDknWLzFeiDpf+Tl46cDRp7AwKoMldfsW0nefW2ZiqMPWP+TDJ0xvRAqtm9nKWWm65hp8XP6ndD2b8zdJTEs5FG7RBqJrW3CFXrKBCt7bgPSa+p/X8cKWT/ptJrYykSk8WhH+95s3c08/4F0UZCXNs7XU4aiJpbBNLUOq5W8OTqKSFfwrUAuINLRgJTFBC4F7dkAIfWyA6nCKLu8AlR75joQ/Ov7deVYTMsWuid1Lg3HjMa7mvc3G8hPnqtPxREmHedl4lWIBMmEq6c/x2+eVNtcU1dW9p0ESldfkMXUqXnG1LkNkh6bh+bO56mLGUe0yoLTuD8VPTkAHJS7JRi/OTap0tgpUh9rZ4C1ouz5bk6IxUjcy4nzvghTIq3BuTyUTZUEZepdsXX5ZOySoa3BfTR7b4yV6zeNXYpNOq/n541uCGozpC3Q+kM1MctZSSM+a39Y7xZdH3JsAuOPc4CJlHdNgT0GDhlkLzo+2aK310CDkcnlojXHK3ZB51CTIU+wACSZq/+cJQzy5wwwjAfKLqYyyU5aTK9miDs9x/ZGbU2q7PthaX/C93ECCPJtbqWXGdQi7FbUMAvCwHipU7QCRdf4zhjlCxckrjxSyQvnFWJgRcsyHx6ideP+Z7TdY9FB8KCzvYv/3lDluSAsQ/AyNIKqzmQnqbbW+WCwB8FNfI2uke7BFpGjIgimynoij6REPIt8hH4KHQ0gUmT7B1LSutt9sAuKVycSASiAL+SgAZrF1DEV9pLZRcFM0XF4sbjrYSlnr6ILKjs7UupwuS/sMIU0SNkByEiGzRxOrgqeIQCIRb2evrcEYUODd+9TzPmwiP
+ ab22LahQ
+ Euzr/PA1j08COTCefrE+WEkSLlfwqaA7C9h1E7wInYT2zljVWm6d9puegz0DHVNkDEAtXMuqk+h49srq5zSjGVojdXvf3hZ82AsIsG19UaV6f58H7TB0/QzeRI4cdDPy0arHp0pVZnRKdREElm7ghVjBMqi12AsDfU1TBmZOc1q2GpXxzM+T+gRQwrmpcZWsWaImdLWR8ZYF5wQmxelf0g4Ib8qOIT9oOKgEzO5gafttG0jHAYQAMxWr4h14wqXBsO2HlSRPUxwlZndkGDJhXuXUIABQ5y2r4pFjx3u3IqGgc2K258ZmNVa57XCUCQke1ANpXMgIX9tR/4CDZR4G4xAieWYGXbJoonHN22JMR6gbW6R0nGNnmUTnV16/ZRYvGMNWA2pnISP5Ts2pYWhB3rCrzTj+oKCNXwxwbvqiWqWf3l96BHNbdlQGC22/JuPmez7/9sKKNr8J6pT4vFh5pDHVVGyzthh/PLqBlE0YK2IXiTLkVhr5D9HSww7zT0yg+YsD3AP8sr6DiEkIBkFnrhPTLgeNEr/dm/z2+1vLzncVuu1Z2fBCpUfm6sGrmhPlzfJnV
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,80 +110,108 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 19 Dec 2026 03:30:10 +0800 Kurt Lin <lylin1023@gmail.com> wrote:
-
-> Hi Andrew,
+On Fri, Dec 18, 2026 at 06:31:25PM +0000, Summers, Stuart wrote:
+> On Fri, 2026-12-18 at 09:04 +0200, Leon Romanovsky wrote:
+> > On Wed, Dec 16, 2026 at 09:58:40PM +0000, Stuart Summers wrote:
+> > > PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address
+> > > directly,
+> > > with no IOVA allocation or dma_capable() check. A client with a DMA
+> > > mask
+> > > narrower than the provider's BAR bus address is handed an address
+> > > it cannot
+> > > reach, and silently truncates it.
+> > > 
+> > > Return DMA_MAPPING_ERROR if the client can't support the address
+> > > width
+> > > requested.
+> > > 
+> > > Signed-off-by: Stuart Summers <stuart.summers@intel.com>
+> > > ---
+> > >  block/blk-mq-dma.c                | 16 +++++++++++-----
+> > >  drivers/dma-buf/dma-buf-mapping.c |  9 +++++++--
+> > >  drivers/iommu/dma-iommu.c         | 16 +++++++++++++---
+> > >  include/linux/pci-p2pdma.h        | 19 +++++++++++++++++--
+> > >  kernel/dma/direct.c               |  6 +++++-
+> > >  mm/hmm.c                          |  6 +++++-
+> > >  6 files changed, 58 insertions(+), 14 deletions(-)
+> > 
+> > <...>
+> > 
+> > > index 873de20a2247..942674d9c058 100644
+> > > --- a/include/linux/pci-p2pdma.h
+> > > +++ b/include/linux/pci-p2pdma.h
+> > > @@ -202,14 +202,29 @@ pci_p2pdma_state(struct pci_p2pdma_map_state
+> > > *state, struct device *dev,
+> > >   * pci_p2pdma_bus_addr_map - Translate a physical address to a bus
+> > > address
+> > >   *                          for a PCI_P2PDMA_MAP_BUS_ADDR
+> > > transfer.
+> > >   * @provider:  P2P provider structure
+> > > + * @dev:       client device performing the DMA
+> > >   * @paddr:     physical address to map
+> > > + * @size:      length of the range
+> > >   *
+> > >   * Map a physically contiguous PCI_P2PDMA_MAP_BUS_ADDR transfer.
+> > > + *
+> > > + * Such a transfer bypasses IOVA allocation and DMA address
+> > > translation, so
+> > > + * nothing else ensures that the provider's bus address fits
+> > > within the
+> > > + * client's DMA mask.
+> > > + *
+> > > + * Return: the bus address, or %DMA_MAPPING_ERROR if @dev cannot
+> > > reach it.
+> > >   */
+> > >  static inline dma_addr_t
+> > > -pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider,
+> > > phys_addr_t paddr)
+> > > +pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider, struct
+> > > device *dev,
+> > > +                       phys_addr_t paddr, size_t size)
+> > >  {
+> > > -       return paddr + provider->bus_offset;
+> > > +       dma_addr_t addr = paddr + provider->bus_offset;
+> > > +
+> > > +       if (addr + size - 1 > min_not_zero(dma_get_mask(dev),
+> > > +                                          dev->bus_dma_limit))
+> > > +               return DMA_MAPPING_ERROR;
+> > 
+> > Like everyone else, I agree with the idea. However, I have a feeling
+> > that
+> > this check is in the wrong place. It would be nicer to ensure that
+> > the supplied
+> > paddr is valid/reachable from the start.
+> > 
+> > This is especially problematic because pci_p2pdma_bus_addr_map() is
+> > usually
+> > called in a loop and may fail on the final iterations, leaving no
+> > opportunity
+> > to fall back to the CPU path.
 > 
-> On Sat, Dec 05, 2026 at 12:33:59AM -0800, Andrew Morton wrote:
-> > I'll grab these 4 on the grounds that they take the situation from
-> > "utterly awful" to merely "really bad", but tokenbot tells me that all
-> > this functionality (plus the functionality which the script fails to
-> > check) can be tested in about 1 second.
+> Yeah I did originally have this in the caller layer, but the code is a
+> little heavier (more subsystems impacted) and I was trying to keep this
+> concise so we at least had a concensus on the problem statement here.
 > 
-> I'd like to take on rewriting charge_reserved_hugetlb.sh in C.
+> If you'd rather I expand that back to the caller, I can do that in the
+> next rev.
 
-Cool.
+Maybe we can refactor that part of the caller into a generic DMA helper.
+Your device is the first to expose a limitation on P2P bus addresses, so
+I hope we won't need to use this helper too often.
 
-> To keep review small and avoid mixing a rewrite with new assertions, I'm
-> planning to split the work into two parts:
-> 
-> 1. A C replacement for the existing scenarios, removing
->    charge_reserved_hugetlb.sh and write_hugetlb_memory.sh. No sleeps or
->    polling: counters are checked right after each syscall, and SIGBUS is
->    observed via waitpid(). It covers cgroup v1 and v2 and each huge page
->    size with enough pages (growing the pool when needed, via
->    tools/lib/mm/hugepage_settings.h). v1 is skipped when the hugetlb
->    controller is in use on v2 and cannot be mounted.
->    write_to_hugetlbfs.c stays, as hugetlb_reparenting_test.sh still uses
->    it.
+Thanks
 
-Sounds good.
-
-> 2. Follow-up patches for documented behaviour the script doesn't check
->    (e.g. MAP_HUGETLB|MAP_SHARED|MAP_ANONYMOUS, SHM fault-limit SIGBUS,
->    shared memory staying charged to its first user after that task
->    exits, hierarchical limits, and the failcnt/events counters).
-
-Ditto
-
-> Two questions first:
-> 
-> - Keep it in tools/testing/selftests/mm/ with a small self-contained
->   v1/v2 cgroup helper, or reuse tools/testing/selftests/cgroup/lib/?
-
-Let's keep it in selftests/mm - it's an mm selftest.
-
-Can we use things tools/testing/selftests/cgroup/lib/ anyway?  Some
-preparatory refactoring/moving might help in this.  If that doesn't
-make sense then I'd say just duplicate some functionality - selftests
-already does a lot of that :(
-
-> - Is it okay to leave hugetlb_reparenting_test.sh alone for now and
->   handle it separately later?
-
-Yup.
-
-> Until this lands, the pgrep fixup [1] and Guilherme's /mnt/huge
-> patch [2] still fix the script as it is.
-
-I grabbed [2].
-
-I have the [1] series parked while I scratch my head over all the
-Sashiko things.
-
-> If there are no objections, I'll go ahead with part 1 and post it once
-> tested on cgroup v1 and v2 and multiple huge page sizes where
-> available.
-
-Cool.  I wonder it it makes sense to leave the existing test unaltered
-while the new test is under development - that's harmless as long as
-the new test isn't also horridly slow!  Then when everything's settled
-we can zap the old test.
-
-
-> [1] https://lore.kernel.org/all/20261213105029.4146866-1-lylin1023@gmail.com/
-> [2] https://lore.kernel.org/all/20261208173952.565813-1-bxrrosbusiness@gmail.com/
 > 
 > Thanks,
-> Kurt
+> Stuart
+> 
+> > 
+> > Thanks
+> > 
+> > > +
+> > > +       return addr;
+> > >  }
+> > 
+> > Thanks
+> 
 
