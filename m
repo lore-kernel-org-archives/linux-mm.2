@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6DBCE606A32F
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 20:07:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E1414606A331
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 20:07:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9gI8OYI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lurafdLm
 Received: by kanga.kvack.org (Postfix)
-	id 7ADBA6B06D1; Fri, 18 Dec 2026 15:07:13 -0500 (EST)
+	id 319A86B06D3; Fri, 18 Dec 2026 15:07:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 75D016B06D3; Fri, 18 Dec 2026 15:07:13 -0500 (EST)
+	id 2F1A96B06D5; Fri, 18 Dec 2026 15:07:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 69A866B06D4; Fri, 18 Dec 2026 15:07:13 -0500 (EST)
+	id 1B8D36B06D6; Fri, 18 Dec 2026 15:07:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 459256B06D1
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 15:07:13 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id C1743A8726
+	by kanga.kvack.org (Postfix) with ESMTP id E5E506B06D3
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 15:07:15 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 78FE0A86A3
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:07:14 +0000 (UTC)
+X-FDA: 85558187988.01.8585EDD
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf21.hostedemail.com (Postfix) with ESMTP id AB38E1C0017
 	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:07:12 +0000 (UTC)
-X-FDA: 85558187904.29.80C7024
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 0F9A740017
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:07:10 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=a9gI8OYI;
-	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lurafdLm;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797624431;
-	b=yPLkZG9KEt31sygF/FbqxkNPuY0ESZWq3qr7cQ4ZZ8sY0zmT0lhI3CnEj4cIyZgbX6msyP
-	ACBPXcOHo6Oz0XCmfDVQBro3CVWp7exgK46EDFQG1iZPteU+iJR7Sa4lIU6nIDUBHNH36a
-	1d8iz2mG+TPhrTq3WgMuyv4jnRJeaHM=
+	t=1797624432;
+	b=ihWqRgb/P34tS+vH8dZGE7DRVqCiluk2/89TE8rJWHpyaEGgsepaOKxbC0D9k6ZJnZqVEI
+	5jE3kzA1eDRooHq8NgrH/UUFOtuHqplR+MxpSjCVpUn1Hzh7alWJTcF2CHkiv8AR/dj+pW
+	Whf1z7+h+odaZ6En6+kY+Ka44M6JJzo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797624431;
+	s=arc-20220608; t=1797624432;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=QEQfxsColNGBOmN2v6F//JTYxEQkzrODStM7YVP1cRk=;
-	b=skLzpBsE1IB4f3bWAuLHOn5lw6J7KOauL00p/W5a6/B2dOgg0gVvZSlyIQ0TOgMdHki+dO
-	hdV0Yg5ImnYrBnGcYYiQaPmMr1Fcp8Gs5NF/8TmigjADTdZQlC+xESJ4eiUA7klnbl4RiH
-	0PqJ9b1wc1P9ExyW4Z4pRxmVJL1UQ4o=
+	bh=+IQkJbxJKVeiehYG2io9qLHwNWBgNDV216jk0VufML8=;
+	b=eXNM2k9nK9LmoLMBuLTFxgKkMBj/am54VO4avdGsFarY4I0NZsse2yTDkMeUtuIIqF0QKU
+	2vvma8dmNqiIR/H9MZ8P1lKx6qdKqiwVV5Rju4wGSM5aMWTL+TkgZ/GjyBay+56caT65S2
+	Hx7VcWitIGD4VwbULRnM1Y1cAL+QV5U=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=a9gI8OYI;
-	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lurafdLm;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 60F6440507;
+	by tor.source.kernel.org (Postfix) with ESMTP id 248B360F67;
+	Fri, 18 Dec 2026 20:07:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6A5E1F000D9;
 	Fri, 18 Dec 2026 20:07:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 378C11F000D9;
-	Fri, 18 Dec 2026 20:07:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797624430;
-	bh=QEQfxsColNGBOmN2v6F//JTYxEQkzrODStM7YVP1cRk=;
+	s=k20260515; t=1797624431;
+	bh=+IQkJbxJKVeiehYG2io9qLHwNWBgNDV216jk0VufML8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=a9gI8OYIvDCzBlXqDaWHpUf2MBuwboDrsVpZwVTg+zl8XekZHevpnyF0ahA88gA5L
-	 dndJ/D+KK4wgk+MJWb24kSyr9LuY32KRuDQb7GWr7CndRcxadMuaMd+wJ/Ze8sH8xx
-	 ytrkDa7Y4qpDT7i8Yhq9jCmcEHvCmjVMVCbgSUPUqSGvr38u/iNMXhBQp0lzf6XA4/
-	 cfgXN34k3NTKj/Kd+Ff/Mi/quG38WAVekKIAo51wYCOI4Kd6SlOdk9Ul8XjgoTa54m
-	 FHzgYUGmrqKSfO/I2w+z7VnYkhl6CtDu8NT/ekJFxM3quyiMFjQ7uLOPRgpXr19HsX
-	 3nDt2Y36M/Pug==
-Message-ID: <sashiko-outbox-278615@kernel.org>
+	b=lurafdLmossnZbv0y7nQA+agTCisYjYd0wLqxcVeR3FL758ll35pjJVZ0R7Ka8weA
+	 b1k3GUko9awBpbyN5jmRyCK8mKpNYaDsLi/3GIn99enQP27VTu8yeNKyL/brzk084R
+	 1cYx5ZqF34sbikT3IkAXu0VVmiGW0GM/kL+wBpQX7fDMD0+PwRfYXXqnSUZ3wwzl+z
+	 tdpB7TiGNjFDPyncMk6oBNnZbq9fJqI11CC2o9x8e5iFyTJr6KOobhB8bKkSZdcFS1
+	 9NaCaDeslYQo4OsC0n72aOAKFrg3XNJRfyYVClG2+hIPe6ISXiC04dslX9b9wEc7eu
+	 v8DF/Pq9HY2DA==
+Message-ID: <sashiko-outbox-278616@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 81/83] selftests/pipe: test the bounds of a lock
- hold
+Subject: Re: [PATCH RFC 80/83] selftests/pipe: test the limits on the pipes
+ of a user
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -75,26 +75,26 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-81-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-80-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-81-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-80-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 20:07:08 +0000
-X-Stat-Signature: pgopg5pi6t19mu3k7xaek1y3q3z7644d
+Date: Fri, 18 Dec 2026 20:07:10 +0000
+X-Rspamd-Queue-Id: AB38E1C0017
+X-Stat-Signature: drrjqmdqsmhrdiefu3jrgu7rfteersm7
 X-Rspam-User:
 X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 0F9A740017
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797624430-477397
-X-HE-Meta: U2FsdGVkX19w1YZWnkgPp4UlJZTmu8Te2gRHCL0S+mvzXhZJSrRWcPHVBURgZxJSSUkMVsy7Jn6s4ouqdWsCcdZm/8XvX9/oxqMCnGojMX8oasY1GHksrW22Gi4lrrGfuzlfDp9tPS7jmnWM4+4Ui8PSJFZBicrQzarFj19woAPD5qdWFdYIc200jp0OuWv7HtdmRC+5DHIAuvX/rin6UPubrRL3HvCUKkTCVB8kkMYcacvL/ov44DheXRbMvc6EGvHxjnazDpEQ8yMqN9DqFCAsBkM50UqP6w5DDT53f8cdE6gze/KQqn60RH39kj7GqmfkHtspt3j8KRCbJsiVeDXdrXXczT33GH5D4ZxTIlYo/TJ4/+bPFdmFa0JR644GENofcnqsf7R6hfBxmV/ZM3p2116M/crFXyI8tu3oUiGhG2jkJu7Ggfa7w0WgdWfHjVuIELtAasfjcLTAMHtiloxku3QVMP3Q04xMKzL+KNz7l0EjDY+uw8cPeYCAB6HqguKIwpixLbcjwlCBxtbgZX37oedqwGLs6t0JWrS+2jE6Tgu5gj7ALJwcYPlQknR/SeBkXXuydZLa54EJ68cTI1yaX4MF09hMQepkKqAY2Eh+Obbg7r6/Gr8H9+Q7qrTu0t3JSdow8LoKQS4VsRNcA3WmCchCk0JCxnC7eYihMe0gSZLZwwVGiYrEkBGomMQcGqsES5l51UFZxpXPLK+nOseqvM20OYj38aj2KoL4jL5345LNZ151mn6Q/mP2MSDdY4kL8UZbASlvlh4PxNBYmOP8ybZ0+vITzVWTZfW2JigM/GH7dEQDKAeSIxk77YL/rK6voLs1KVAne0fGNZL6JSO3agnv3DhqKsCj0hGiOUL3ownOOLTv7HTSmzJUfcGxItQAjAWLnmP3uac2DII3SbPIbM1RglnAgsyw4q/ImsCXjNpx1OSiNzJmS//7LvoNgIZkVFqIbc0QA4nmBxb
- hLIdh5nU
- kLCU7g4wPHtnqPrYn5WCb9uE7wh7laGptEr0d/x3bPaVkL0OyeUezQdkS/8VUoG7qFoAo64qLAYmAlWeIQ4eyY0b9dfLt3/bjW8cxJIb+W+ZZymwqkPcYnUGT2QbHdROJifEJfIAtpV+cMyU6QGH+Sep7RLaI83oFj7NkTlxyTazrD/xFFFOFhcGr2ncCAeTuSuqJzZ9RjYjiMeoFW/L9vj7A8Oe07rAq2B6bGOv4YvvmimMRJhtjqroK+Y0TTXMDbI5n4NiQWJsYxsRmvqTDHAOTSiSJSwEUwEho4z93pEa2EwZbTRrpa6quLoKCLnS5IjqitK3Gt4diVS6HVmf7bxL3u1sKqIJdKn1qKqv4K18/g8HBqBt9d55u71uyN94tlqGD+1Og+2OyrFsYPWxvnU7/adI71MRQ0+3OHLjW+YySD8UvhAyhNjMn+RZiOt+gG65OfjABTXjakMaMDOp8hdfJD8imeJ/jnW9Rc4obD9xxpMsb0+P0oyYlIEHn42k64xZVPTNS5EUf5HtKJy03h1lXvdJ6+r5zKjoZ11fYVQp482H6p7xUbRmplpjNTeKt8z5jhzQocgd5t1RqaYXjIqX8UGQ8S4DtdGVwnMz6Jvy/hgfa3wkjf7IikGNauSrEtq9nBuGB/IrGOCaeYAAG/Go76J6BPqKJMWL+j8qh5ixOByoJwlTpy2tyEekD25MCWfJZN6zKrtinBIjG/bc4hprPI05YAzksYhMOuHf+a7llypQT+XhUlpLJAS47hcCahYqVNtsqyg9joyxJOzsAICN1Iw==
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797624432-866595
+X-HE-Meta: U2FsdGVkX1+pH9Xw0z/fRD7Lj7h/XOg6Pw8UOVujPPSammSVeHCUQVSEF0KKk99YwS1zZzWazHtaowsdnSAqOyxXicUQpQSnFok8mF+9V+uNuz52/Myqyqa+Q0h24+/eOsOP9x1GtHCJbyuFWB0xC9Thi0TODRKW7MBON1/46iiwUJNfA85QT4oRFUpz9YvNOCQstCVrGDzMQ/auR4e0Iu8O4NXlgr4RLA7mxXLfqDJILT5R1R2Fcc5MWX6kYv/GYlxJvpOOCiQo74dcymEzQMjyde09wUVhvq5c0TGNQpnEsf8z3tjsGm7rp4ErG7kJ1O0J7JI1+kulKtNEeUbGz2X8eWXISu4Hdc8o9LCSeyeqD3dMhnGEUV2EaqeXnr1D24qr0ygldLaUf5436XN4lzuIx4+nDQGFkAuo+49yEOcyw5XTWDpA4qK+aXLvZr+vNcBmbyiq39bSF8LE1wj6guyd6vrX4ynzBz1jW5JqbMQO+4qMSG7z+L+G5LSyTx+aNLIpHbkep50QY+j0Zj2s+SQUyvPuVIAoEiOqm/wQ/GV+IVasGUfediDQdiDkLRskoYIbxkuIWUFbC6sb0pjcZRfrl9nE7NQdrXRl0AirZq5ntOkt9L1UxvTgUVxg6zgVvGODBPkzR8mtK/qBVJHQeiiuo31TYi4Bc1C4hNiwxw1tSqzAQLTECUha3mxqlt5572Ugy6LlvXQdP65AtZomg2jLFMXKErgh1zptIaueWsBStWZmdPwPCkhY2Gbv5GHNfUcqHCaO8n8q7wKCJou5ZseQKyc3nDcIxWGh+Zech6lWZ2H+aT2Eb2o9wE1DxiojSWEdU8z4hm9HaWYIZPn9yRtc/YoJ4/Gv060DsFim9M5zvDDpX8mfaz5aNoDEZ450rkUglczGJlSjt+hXghxGJRqnb5Rmh8lk7vsIY5CtnwSyq9+GSnBzDtX3J3ZDH4VG/GVf3gk4gJfO1YPdzlC
+ BSMZZptc
+ sQGAJHmFdkm8rxRvdidt9w4qmRtR4vKwMPHQNvd+3RfbgXW6i1ZUhQZCNeUnt04tfve90HaJ+d+hFc0eRpkUcf76l4Oi3z+kYs+RzQd7GwqMDWspRGlr2YRIVbzj/XqzL1wpI//Q7HKhK7OKaGWlzFmcUC6Rdfd8WLogAjiqjGSrGPtW+hPFKyKT/cbwRuvw0GkvGJw0M6ECzJMglSwJLnWIdwdwbUQsqZ4sxFZgIoQzMh07UPkGswokI7w3C5vufmnV554pJWfqBPStpVkix/C3j2OYbrRcAHcCwB87cPC4ljbveNIrX8O1AWwrjgHV09Fm34Dmw31DS8DgLKRSk8puQiWjonIFK53FKmg+ik+DlS0rqYfDq2Th0IOutDn4ou1Cpt3BLUlg2HRBGqTbtaAGAYOeQiYQSp7V2ursGhCaNcLtMKhXg0lAHgqgGgdQ50EyBY0Mpam/MXyTMZybuIzsBIl5mZUAx7gAgbvlfWLIB60W7SqveUipMv0ynsbU+fW5ab657vSuHQJfaT69jcZBjtVeQwryomM9uNgJh/Mmn4N1Ai/HSduQdXwuWDY1uSxsK+VOBAjiFUj1wURZ4Nv5AFlNpx5FZ8nZ9wPUky9CYv2KAC5m+V/LnW4c03xg/hQkxObut+qI8TEuNRQaGq1550CuAehNmzUP84GWOWGORvzwnoN/tnWsAzEf5tuWvEsI+Ei8krFberWJ0rfjKDIh7SH3NcXeSDET/lJ+WfF7nk5glj9f8EJc0UxyuVc6N1hfnTwuyCrxaZHVfMdXXnnt6hDeOC4ssyzP91ApenssJkCY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,182 +103,189 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [Medium] selftests/pipe: write_bigger_in_pieces() misses 256-page
-  commit bound check
-- [Low] selftests/pipe: read_long_contiguous() unscaled total wraps
-  32-bit size_t
-- [Low] selftests/pipe: 64 * HOLD_BYTES wraps to 0 in
-  splice_takes_what_was_there()
-- [Low] selftests/pipe: startup race and busy-spin in fionread_sampler()
-- [Low] selftests/pipe: nowait_after_splice() omits splice() into a pipe
-  (opipe)
-- [Low] selftests/pipe: write_past_pool tests assert F_SETPIPE_SZ
-  instead of skipping
+- [Medium] selftests/pipe: hardcoded PIPE_PAGES ignores fs.pipe-max-size
+  clamping
+- [Medium] selftests/pipe: child-side FIXTURE_TEARDOWN leaves global
+  sysctls altered
+- [Medium] selftests/pipe: predictable /tmp opens as root allow
+  symlink/fchmod clobber
+- [Low] selftests/pipe: hardcoded TEST_UID 54321 assumes zero existing
+  host pipes
+- [Low] selftests/pipe: missing fchmod() on self->in fails under
+  restrictive umask
+- [Low] selftests/pipe: FIXTURE_SETUP(limits) misses sysctl write and
+  UID checks
+- [Low] selftests/pipe: write_limit() and getpagesize() duplicate
+  pipe_util.h
+- [Low] selftests/pipe: FIXTURE_SETUP(limits) leaks /tmp files on
+  assertion failure
 --
 
-commit 1715cefa3bbb4534f72ee35bffa8a6e787c27479
+commit f0c3786d38f93d6c1a1600f31b1216a0780c1f73
 Author: Christian Brauner <brauner@kernel.org>
 
-selftests/pipe: test the bounds of a lock hold
+selftests/pipe: test the limits on the pipes of a user
 
-This commit adds the pipe_hold selftest and a page_rounds() helper to
-verify user-visible pipe behavior across bounded lock holds, including
-multi-hold reads and writes, splice() and tee() bounds, and RWF_NOWAIT
-after splice() and vmsplice().
+This commit adds the pipe_user_limits selftest to verify that a task's
+internal splice pipe is not charged against fs.pipe-user-pages-hard or
+fs.pipe-user-pages-soft when splicing or calling sendfile() as an
+unprivileged user.
 
-> diff --git a/tools/testing/selftests/pipe/pipe_hold.c b/tools/testing/sel=
-ftests/pipe/pipe_hold.c
+> diff --git a/tools/testing/selftests/pipe/pipe_user_limits.c b/tools/test=
+ing/selftests/pipe/pipe_user_limits.c
 > new file mode 100644
-> index 0000000000000..088493282d14c
+> index 0000000000000..a05763e24f9b6
 > --- /dev/null
-> +++ b/tools/testing/selftests/pipe/pipe_hold.c
-> @@ -0,0 +1,446 @@
+> +++ b/tools/testing/selftests/pipe/pipe_user_limits.c
+> @@ -0,0 +1,257 @@
 
 [ ... ]
 
-> +TEST(read_long_contiguous)
-> +{
-> +	const size_t chunk =3D 32 * page_size, total =3D 16384 * page_size;
+> +/* A user that has no pipes. */
+> +#define TEST_UID	54321
 
 [Severity: Low]
-Should total in read_long_contiguous() scale with page_rounds() like the
-other tests in this file?
+Can this fail spuriously if UID 54321 already holds open pipes on the host?
 
-On 64 KiB page kernels, 16384 * page_size transfers 1 GiB instead of
-64 MiB, which risks hitting kselftest's 30-second default timeout.  On
-32-bit systems with 256 KiB pages, 16384 * page_size equals 2^32 and wraps
-size_t to 0, so the write loop never executes and the test silently passes.
-Using page_rounds(512) * chunk keeps total at 64 MiB across page sizes.
+All three tests assume user->pipe_bufs starts at zero for TEST_UID, so any
+existing pipe owned by UID 54321 causes pipe() to fail with ENFILE in the
+hard-limit tests or breaks the F_GETPIPE_SZ assertions in soft_budget().
+Selecting an unused UID at runtime or checking for a zero baseline would
+avoid depending on an undocumented hardcoded UID.
+
+> +#define FILE_SIZE	100
+> +/* A pipe has 16 buffers, or 2 once its user is above the soft limit. */
+> +#define PIPE_PAGES	16
+> +#define PIPE_MIN_PAGES	2
+
+[Severity: Medium]
+Does hardcoding PIPE_PAGES to 16 break when fs.pipe-max-size clamps
+unprivileged pipes below 16 pages?
+
+In fs/pipe.c:__alloc_pipe_info(), unprivileged pipes are clamped to
+pipe_max_size >> PAGE_SHIFT.  Because pipe_max_size defaults to 1 MiB
+regardless of page size, a CONFIG_PAGE_SIZE_256KB kernel clamps default
+pipes to 4 pages even with default sysctls (and the same happens on any
+architecture if fs.pipe-max-size is lowered).
+
+When pipes get fewer than 16 pages, hard_into_pipe() and soft_budget()
+fail, while hard_into_pipe_twice() and hard_between_files() leave headroom
+under the 16-page limit and can pass silently.  Deriving the effective
+default pipe page count from fs.pipe-max-size (or an initial unprivileged
+pipe's F_GETPIPE_SZ) and skipping if it cannot be distinguished from
+PIPE_MIN_PAGES would avoid this.
 
 [ ... ]
 
-> +static void *fionread_sampler(void *arg)
+> +static int write_limit(const char *path, const char *val)
 > +{
-> +	struct sampler *s =3D arg;
-> +	unsigned int seq;
-> +	int count;
+> +	ssize_t n;
+> +	int fd;
 > +
-> +	while (!__atomic_load_n(&s->stop, __ATOMIC_RELAXED)) {
-> +		seq =3D __atomic_load_n(&s->seq, __ATOMIC_ACQUIRE);
-> +		if (!(seq & 1) || ioctl(s->fd, FIONREAD, &count))
-> +			continue;
-> +		if (__atomic_load_n(&s->seq, __ATOMIC_ACQUIRE) !=3D seq)
-> +			continue;
-> +		s->seen++;
-> +		if (count % s->step)
-> +			s->odd++;
-> +	}
-> +	return NULL;
+> +	fd =3D open(path, O_WRONLY);
+> +	if (fd < 0)
+> +		return -1;
+> +	n =3D write(fd, val, strlen(val));
+> +	close(fd);
+> +	return n =3D=3D (ssize_t)strlen(val) ? 0 : -1;
 > +}
 
 [Severity: Low]
-Can fionread_sampler() miss all odd seq windows and cause spurious
-EXPECT_GT(s.seen, 0) failures in write_long_whole(),
-write_past_pool_whole(), and write_bigger_in_pieces()?
-
-Those callers start write_and_drain() right after pthread_create() without
-waiting for fionread_sampler() to start, and write_and_drain() never
-voluntarily blocks when the pipe fits the write.  Meanwhile,
-fionread_sampler() busy-spins without yielding while seq is even.
-
-On a 1-vCPU VM or with small page_rounds() counts on large-page kernels,
-write_and_drain() can finish and set s.stop before the sampler runs
-ioctl(FIONREAD) during an odd seq window, leaving s.seen at 0.  A startup
-handshake before write_and_drain() would avoid this race.
+Could this test include pipe_util.h and reuse write_file() instead of
+duplicating it as write_limit()?  The same header also provides page_size
+initialized via sysconf(_SC_PAGESIZE), which soft_budget() could use in
+place of getpagesize().
 
 [ ... ]
 
-> +TEST(write_past_pool_whole)
+> +FIXTURE_SETUP(limits)
 > +{
-> +	const size_t sizes[] =3D { 9 * page_size, 16 * page_size };
-> +	unsigned int i;
-> +	char *buf;
-> +	int p[2];
+> +	char data[FILE_SIZE];
+> +	int fd;
 > +
-> +	ASSERT_EQ(pipe(p), 0);
-> +	ASSERT_EQ(fcntl(p[1], F_SETPIPE_SZ, PIPE_BYTES), PIPE_BYTES);
+> +	if (geteuid())
+> +		SKIP(return, "needs root");
+> +	if (read_limit(HARD_LIMIT, self->hard, sizeof(self->hard)) ||
+> +	    read_limit(SOFT_LIMIT, self->soft, sizeof(self->soft)))
+> +		SKIP(return, "no pipe-user-pages limits");
+> +	self->saved =3D true;
 
 [Severity: Low]
-Should write_past_pool_whole() and write_past_pool_merges() use
-big_pipe(p, PIPE_BYTES) and SKIP() instead of asserting F_SETPIPE_SZ?
+Should FIXTURE_SETUP(limits) also check write access to the sysctls and
+whether switching to TEST_UID works?
 
-Without CAP_SYS_RESOURCE, __alloc_pipe_info() caps initial slots below 16
-when 16 * PAGE_SIZE exceeds pipe_max_size (e.g. on 256 KiB page kernels
-with the default 1 MiB limit) or over pipe_user_pages_soft.  F_SETPIPE_SZ
-then returns -EPERM, failing both tests instead of skipping.
+Both pipe-user-pages sysctls are mode 0644, so inside a container with
+read-only /proc/sys or an unprivileged user namespace where geteuid() is 0,
+read_limit() succeeds and the tests later fail on write_limit() with EACCES
+or EROFS instead of skipping.  Similarly, if TEST_UID is unmapped or
+setgroups is denied in a user namespace, as_user() exits with 100 and fails
+the test instead of skipping.
 
-[ ... ]
-
-> +TEST(write_bigger_in_pieces)
-> +{
-> +	const size_t size =3D 2 * HOLD_BYTES;
-> +	struct sampler s =3D { .step =3D HOLD_BYTES };
-
-[ ... ]
-
-> +	EXPECT_GT(s.seen, 0);
-> +	EXPECT_EQ(s.odd, 0);
+> +
+> +	snprintf(self->in, sizeof(self->in), "/tmp/pipe_user_limits.in.%d", get=
+pid());
+> +	snprintf(self->out, sizeof(self->out), "/tmp/pipe_user_limits.out.%d", =
+getpid());
+> +	memset(data, 'l', sizeof(data));
+> +	fd =3D open(self->in, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+> +	ASSERT_GE(fd, 0);
+> +	ASSERT_EQ(write(fd, data, sizeof(data)), sizeof(data));
+> +	close(fd);
+> +	fd =3D open(self->out, O_WRONLY | O_CREAT | O_TRUNC, 0666);
+> +	ASSERT_GE(fd, 0);
+> +	ASSERT_EQ(fchmod(fd, 0666), 0);
+> +	close(fd);
 
 [Severity: Medium]
-Does write_bigger_in_pieces() actually verify that the 512-page write
-shows up in 256-page pieces?
+Are these predictable /tmp opens as root safe against symlink attacks?
 
-Both count =3D=3D 0 and count =3D=3D 2 * HOLD_BYTES satisfy count % HOLD_BY=
-TES =3D=3D 0
-in fionread_sampler().  If the kernel committed all 512 pages in one lock
-hold (ignoring PIPE_HOLD_BUFS in __pipe_reserve()), s.seen would still be
-non-zero and s.odd would stay 0, letting the test silently pass.
-
-Recording whether an intermediate count of HOLD_BYTES (0 < count < size)
-was observed would catch that regression.
-
-[ ... ]
-
-> +TEST(splice_takes_what_was_there)
-> +{
-
-[ ... ]
-
-> +		n =3D splice(p[0], NULL, null, NULL, 64 * HOLD_BYTES, 0);
-> +		ASSERT_GT(n, 0);
+With upstream's default fs.protected_symlinks =3D 0, a local user can
+pre-create /tmp/pipe_user_limits.out.<pid> as a symlink to a root-owned
+file, causing root to truncate it and make it world-writable via
+fchmod(fd, 0666).  Creating a private directory with mkdtemp() (as the
+sibling pipe selftests do) and avoiding mode 0666, for example by
+fchown()ing self->out to TEST_UID with mode 0600, would close this.
 
 [Severity: Low]
-Can 64 * HOLD_BYTES wrap to 0 on 32-bit systems with 256 KiB pages?
+Does self->in also need fchmod(fd, 0644) to work under a restrictive umask?
 
-HOLD_BYTES is 256UL * page_size, which is 64 MiB (2^26) with 256 KiB pages,
-so 64 * HOLD_BYTES equals 2^32 and wraps to 0 in 32-bit size_t.  splice()
-then receives len =3D=3D 0, returns 0, and fails ASSERT_GT(n, 0).
+Under a umask like 0027 or 0077, open(self->in, ..., 0644) creates a
+root-owned 0640 or 0600 file, so open(in, O_RDONLY) as TEST_UID fails with
+EACCES in all three tests.
 
-[ ... ]
+[Severity: Low]
+Will the /tmp files leak if one of the ASSERT_* checks in
+FIXTURE_SETUP(limits) fails?
 
-> +TEST(nowait_after_splice)
-> +{
+kselftest_harness.h keeps no_teardown set until FIXTURE_SETUP returns, so a
+failure on write(), the second open(), or fchmod() aborts without running
+FIXTURE_TEARDOWN(limits), leaving self->in or self->out behind on disk.
 
-[ ... ]
-
-> +	ASSERT_EQ(write(p[1], page, sizeof(page)), sizeof(page));
-> +	ASSERT_EQ(splice(p[0], NULL, null, NULL, sizeof(page), 0), sizeof(page)=
-);
-> +	ASSERT_EQ(vmsplice(p[1], &iov, 1, 0), sizeof(page));
-> +	ASSERT_EQ(vmsplice(p[0], &iov, 1, 0), sizeof(page));
+> +}
 > +
-> +	EXPECT_EQ(preadv2(p[0], &iov, 1, -1, RWF_NOWAIT), -1);
-> +	EXPECT_EQ(errno, EAGAIN);
-> +	EXPECT_EQ(pwritev2(p[1], &iov, 1, -1, RWF_NOWAIT), sizeof(page));
-> +	EXPECT_EQ(preadv2(p[0], &iov, 1, -1, RWF_NOWAIT), sizeof(page));
+> +FIXTURE_TEARDOWN(limits)
+> +{
+> +	if (!self->saved)
+> +		return;
+> +	write_limit(HARD_LIMIT, self->hard);
+> +	write_limit(SOFT_LIMIT, self->soft);
+> +	unlink(self->in);
+> +	unlink(self->out);
+> +}
 
-[Severity: Low]
-Should nowait_after_splice() also exercise splice() into p[1] before
-checking RWF_NOWAIT on the write end?
+[Severity: Medium]
+Should this use FIXTURE_TEARDOWN_PARENT(limits) so host-wide sysctls are
+still restored if the test child dies from a signal?
 
-FMODE_NOWAIT is tracked per struct file, and commit "splice: don't clear
-FMODE_NOWAIT on pipes" removed separate pipe_clear_nowait() calls for
-ipipe and opipe in __do_splice().  Because this test only splices out of
-p[0], a regression clearing FMODE_NOWAIT on opipe would not be caught.
+With FIXTURE_TEARDOWN, teardown runs only inside the test child.  If the
+child is killed by a signal after modifying the sysctls, the parent skips
+teardown and leaves fs.pipe-user-pages-hard at 16 pages (causing host-wide
+ENFILE for unprivileged users) or at 0 (disabling the limit), along with
+the /tmp files.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D81
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D80
 
