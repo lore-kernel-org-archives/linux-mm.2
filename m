@@ -1,98 +1,78 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9165A606A32D
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 08:53:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7A2FE606A32F
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 08:54:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X2Tblj6Y
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvK9NQo4
 Received: by kanga.kvack.org (Postfix)
-	id 91DB76B00EF; Fri, 18 Dec 2026 03:53:51 -0500 (EST)
+	id 5752D6B05B4; Fri, 18 Dec 2026 03:54:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8CF9E6B05B3; Fri, 18 Dec 2026 03:53:51 -0500 (EST)
+	id 54C6C6B05B5; Fri, 18 Dec 2026 03:54:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 795FC6B05B4; Fri, 18 Dec 2026 03:53:51 -0500 (EST)
+	id 462FE6B05B6; Fri, 18 Dec 2026 03:54:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 0EE496B00EF
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 03:53:51 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 85E251A0688
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 08:53:50 +0000 (UTC)
-X-FDA: 85556491020.02.C05B991
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf18.hostedemail.com (Postfix) with ESMTP id BE6AC1C0013
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 08:53:48 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=X2Tblj6Y;
-	spf=pass (imf18.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 137386B05B4
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 03:54:14 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 71B431406AE
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 08:54:13 +0000 (UTC)
+X-FDA: 85556491986.26.CCC0C87
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 9000614000F
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 08:54:11 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BvK9NQo4;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797584028;
-	b=ntD1u426hvLx65wKfR/8xK7EbmWbRIBDyG166B54HvHozqGGreBbA5OBij6vrDcXWgKQuK
-	sO4BuD3t+uCB2KEvLuBoojsJyMjIhuJ8b0kCn3eB2gVANLDAVy6q2zeLzgGMVIji8S+9Gj
-	N8eHZ6DSDtynLk02qSH4+AcNf/qT7l4=
+	t=1797584051;
+	b=YRuTrUVeUqiErqhoFhV2IuTX5IhkR7K5uWLA8BusWhtlp4dGblN8ekjljfG7HWaoh5Mc4s
+	AtnQkscgqV1Z+HOlkt610BXpV43BqINDMxUw6SAGH5Evi3GQytZ/z8cXyAG27DzEvCzCma
+	8f0nYHfjCdYHGAf3HR+6VULPgSOCQ88=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797584028;
+	s=arc-20220608; t=1797584051;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=owdr5iqzatwn5mDlwFdZdkv4FjKu08n8nrT+fu1OeMc=;
-	b=d0h0MsKns1T1iQWY1DN6hGyAKhHs1sPOOfcNhflmYbp0cBPBHF0AafZuMeG4/9ZJOqOGG7
-	fhsICdyPZFHA182Wb6vwbF4gSbYnzM+NMel7wlbOuxDhl4ZDYekm1VITWLxUzNmMGhBo0K
-	wMQIf1wr5t0oQeeMdsecHzRoFX3BfBU=
+	bh=UvFKf5e35M68Uch65nVrjdWQmNe9uI7d+eLmPCqrKDM=;
+	b=dsk+Lxgqgm6Xrq7cT20gOHFaoO8LwUlf/sA/4+BPEs70BB8jIrufOw1N5WGiQpzLHspb90
+	XblD8F/qwoqfZrNCgXikvCAA6doOf+DdmXYstu7pRkBJwU6BbZhvs7gR74YtFcuqy3QjWv
+	i15iUocsYOXTFv8IFfOiRFChQx70lnE=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=X2Tblj6Y;
-	spf=pass (imf18.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BvK9NQo4;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 73AEE611A3;
-	Fri, 18 Dec 2026 08:53:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9568E1F000D9;
-	Fri, 18 Dec 2026 08:53:37 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8C41040323;
+	Fri, 18 Dec 2026 08:54:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 967A21F000D9;
+	Fri, 18 Dec 2026 08:54:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797584027;
-	bh=owdr5iqzatwn5mDlwFdZdkv4FjKu08n8nrT+fu1OeMc=;
+	s=k20260515; t=1797584050;
+	bh=UvFKf5e35M68Uch65nVrjdWQmNe9uI7d+eLmPCqrKDM=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=X2Tblj6Yy2/EN+hhJMkcMKRvu3atf4Tiil67L8LzUoXJzw5wzQ5CUFQqXCFPhz1fV
-	 /zTwkQqSRD2p66R4LBIT2CZ5mkmFSfHlan3bteNeqF3BCzguuchOEt8xPNKQ4RInBB
-	 CCz6ffGusnWmdsWDrvbnmsVFc8AX/rmWF0hHK5QPT95wTqfpKvzcDY7kAmr4sopUyB
-	 s8Oq9p1rPwXxCYtbMBeQuYq8o7q37T2+xHl19MH6b2+KM+uQxzciOfPPHTByfEeoAO
-	 pVID8xRX0YgBT7vKTNC+qZ29K0Pe0CuzSJ9jm2Pb9qtvlld5s0LtA3BMouG/pEUOYp
-	 RanIobBSkf7lg==
-Message-ID: <df448aac-8439-4a21-a644-cd48ea5c0ec7@kernel.org>
-Date: Fri, 18 Dec 2026 09:53:34 +0100
+	b=BvK9NQo40tPIU37rguJeD3T7Ep4OhlJv/IlvwgFRNw/ObIxuhIdumc79CIW7HCtw9
+	 lc4WFC4HCk+QnJZEEBLFQdu3wYLga3qpkecKBZDl0czMTmNuVaGV+QJApG/x5FKHCA
+	 +SOSGw/7oM6MfWacwr9qVHZgYUreylsLB4zsWIJeljov2kqln4hcpkZWOzYXdfGLl2
+	 iJdeJTXHwpzlw9r/5Zg/Kb7TabBiSiZpXg3dcAg/RV9k0vK8rs8F02WlRIsZV+2hj3
+	 AveUo22BBzgxWpKhhsYNc3B93ymgmmReHLz/SjvVLtstQX7cI4C36r98Q2vMBZMqEt
+	 VPllEiAdw9eFA==
+Message-ID: <96291f8d-8026-4e62-9dbf-c5d69193e34c@kernel.org>
+Date: Fri, 18 Dec 2026 09:54:05 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 0/5] partial huge: early-reserved, lossless promotion
- to huge pmd
-To: zou cao <zoucaox@gmail.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Zi Yan <ziy@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
- Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
- Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>,
- Baoquan He <baoquan.he@linux.dev>, Youngjun Park <youngjun.park@lge.com>,
- Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-trace-kernel@vger.kernel.org, Olice Zou <olicezou@tencent.com>
-References: <20261217-partial-huge-v1-0-9a3fbb223444@tencent.com>
- <1d2b0181-f3a1-4799-bdf4-e6f22706b0c9@kernel.org>
- <CAMhuB339i5QhOybDh6NasBXz0b4MZAjsL_ecqw0dtKp-=Bh1cw@mail.gmail.com>
+Subject: Re: [PATCH] oom: oom patches will be routed through a git tree
+To: Michal Hocko <mhocko@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, linux-mm@kvack.org,
+ LKML <linux-kernel@vger.kernel.org>, Michal Hocko <mhocko@suse.com>
+References: <20261217153404.454039-1-mhocko@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -139,21 +119,22 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <CAMhuB339i5QhOybDh6NasBXz0b4MZAjsL_ecqw0dtKp-=Bh1cw@mail.gmail.com>
+In-Reply-To: <20261217153404.454039-1-mhocko@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: BE6AC1C0013
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: yrxseu8zjrhankimgdzsnx18tbfrzw1y
-X-Spam-Status: No, score=-8.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 9000614000F
+X-Stat-Signature: 7uwsauurrxj3hqc1wnsoycowsnwjen4m
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797584028-353004
-X-HE-Meta: U2FsdGVkX1+XUkXLlCZCNHAGPnTsVmKGLjogpFUC/g9r51c87zFoT/HUf5EJRLg7UdDofG4WJ65Si2klyDqmrTaZHViidzJG7tCLPa+ZbLvWshhMc2Ugvvw1nCaeaKIFJy6rxNLSsYHYmjdSwxsQDZYntD+i5Fkq5PFIFRjKA2KuQz9sSmB4/Mqp7R3GlqQ5pBhJYAykp1nl3pD8gga35x6K47jjKaq7L1EDmrO8WWgy6JhvPP5HGU/f0+v5CIog2tsTzMA/0q0ZdN7fKCN14pC4A7dPPpd0nQ/B0Hhfp9TC1S3Xqi7FhCl5y++6NTOXm9BBZtGFRFoe1gKtZ3tPGeXGTCcQLc4/ejaGEzPJWlAaaGwSFoa/nsOSIOkJJkDUaRxVOUEmkt7krL9bsCAave5MjdAOOhQvIk2sCFpPU2JVZsQPADK6J0Imq9I2uKcV2E0l8A/71RkYZdqHEzNYp/BtxyVoa3Iido3vo43Wt1wUQos/IhcLORs11zdRtC+QrAc2zfbxOch8VLTHxJY+cIuBWMtxNswtGU2yYuL81uUzZChv3uxDjMiyMUBQH3HMsvlgaaGeO5mBwtG3u/WtclTenyshujmOfHu0Y2PFPyw11ZW0VXH5yMwHY7S0jmQt5SDBRdEvP1+ykXvceU5EYkPUbUr7mvnbYDKud/ANfYhkgmx9cVVwS7UqYUZI2u5yJXpXbXVM+7iQrNyhDrqKkRi352D2WEsG0D9PIhIkMy3JyjKgadQUyyNj1jOfpnPd9crRrzHubik4ebDgSZditEyC0HmC/VoIL113Y1raciJozXJmbwMA4TrFd8Diqu7K2LbU0zPDrxaEz5evp+bi4QF5aK0n6eX0POYq8KQQfX9ciok37i0gEH+9yDeA6vbKgHd9qNtAudc78eZovCVBslu86ogk2jRYP10F3h6aQyQMlNacrwNJIZPCEebWNAsSAkHq4a9+m5iYCc/Isqk
- VdNpITRz
- ytDWZUdMxPUf6IrNnjIQMJhudiyA2JlTznS+iOJ+NXoAovPf6FDaAj8nDfXXS3JBxzC+Xuag/pyiXAkvCZZFjUirAq8dIeNwnROt18o5eVwb/6d79pyugUYcvy8lyp/8iaCuQquz2O3xT1xialKtYnqR1ovzz37KTovxb8ChPbejw+/9HWwnMbWIEfFUMvg3OZrH4tV12/DMlgHnIwV+v2RY4ubODm5vxSKNoCHMzy2950Bz9vIGTqz+eYj3UQenbWYBz5qi2CHSmOfT7wx8mslIUesbUXGWd5jJdbNyrUy7hLpGblVw/BQDc5cGWBVXulYkOTZlR6gEKmqyBPA1/QX24OcISHNlJc+CpLu53vyD+45ElyBFxQLfKx23uv09h0kcC1Qech1kkxrXRncc3IYZkSTo7PkobhmvZocP4UsPAu2P8eJkpfj8ogM0tllc1dY3iJD4k6DKktL8xVybcUtt3EfH9hzzuuKlWhG9wr3SLFyFm8tyoqbqguAIziM1qBXrf
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797584051-711292
+X-HE-Meta: U2FsdGVkX19dL0as2Vl331czu5RIo9ZyhxkitMwfGmcs2OvPqElw5eFoSDAE7Snhnp9CYz0jatU8a8QmgneMpGxURyxN61cFWhoWiRz5x0z0IB1Hdr+pA5EmxE5zxOarS/swvadTNdJhp9Er2/bjyTZN8L+8K3W0o8mwd4TmsMcC6twMtBjRUs/pXnGlfIi2ijZI6fU3aXjg1OR0n+hhj/CgAWbIYsGk0UcxPH4Id43KnE0rGZW1zgK8/Wtv0gkQpJ/9OoaQ4vlYZfbCdE9DQH6uDBPQP7GbgIG1/QkOM7pig/RTTwbpn17/zDe4N53f9GxVrewRYj2NQ2deqNhzmg7KnpSvtuKhGNTMrc8HtB74pbQyu48ZXQnLXGe7xXmAAZmKabHbwsKk4tsH2wMDeZ57AFw9S1q3qwB3/ix3XMe08WGjHyv2zmVMFhUtiabjlhInGDnF01wZkpyGzQlLVdXe1wx5MlRgKnhLoaUSeihgi/+3dmjEV7Zymqm9E2g1HWv9HM07ZekhAsWA23eb78c3ejWzEO+HAJTNVYll5VIGwulwvSyQxkrnYgQEwE885UyFbSZyiR/fyGHN966UFocFXEUnw2+REFyGqqpYRI6SVTP023Ol2vx2av3z/z3ovJTlNDI4J4LfQWryV/hdy5725P4mLFBrkmTU2gRNgSYacsDWrPN+xx9OYLtJVGDKDk5KfmH1B2vaHXXhJkmhwCcuFZUjHHH77mgRviiCt7YdSImjcY9vi/wEtm5xnV6o86pTlVNyG1VHzwU0j/qgZ4TUxFhLKkv1UVxBYrg3NK6ZVmiqyW3ADL87YY2Hl5TAR98rMfTxsPCTX4sp4MTrL0CYVmyGXGX5Jl/qjxnV6+AlDETTDZV2Aq48n0mmmac7knhk7CIJa17s2ymgmtiY+0/D1g71dUZ2/o8ZOA/zD1cj/rTmy+HLD3oMsRaHouisMegfJl0Ots5+/wFcVSP
+ mw5Yer37
+ Oxuz8ac5fjJA9TrODIGKSZrgyfRhmcoCecEn1eJ4AfXQbEt+K24NhXbu/2zo9QBbFzSjtrEEQCDiQ2iWHrmM/DF1gYHhZKndZsTKnVnLimf6GFqu8nNOfMsJqLaGvi0q1twW8hAnILEO0q/ToUHzQVepbUwCgOpaeg83dyfa+HOzpBPKzxYAfjImrXNEDZ8/r8dTpF51SXHqwsFmBp9Ll7Nt0yTXB+8hloJ/METKdWMR3VETg6q3mEQgUNogwsTHByUECegi4WywufbMNwxv1wLcpeWk5GGdCKScFNPpsCMzxBHZQduws/mgwVfRbGIXYZqLPTCNV4nksXJVgUX79Gm415hyHyXlAmM4jvxhA5B4sm44O+ZJLb4Z0827kFIOjWxUHFJBPPHq1HT/XJ+absKteYLMS7ful6CuLcmOh67ye1dT61D6UCzDrJMOPeQpGR/qIkG2W39eetd8L480fX/VGIy+DJlev1+U10pgYkRMLcEJpiXbnsRT1CRtABQUPTYh6Hj+3PvJx+t9rw0sN6RcHmqdOebqwH7EF7q6aOaMvkDCWclltrqknDDDjN2sH+NYPt/wlHgS83FUzk8bQR1zWfg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -162,53 +143,23 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+On 12/17/26 16:34, Michal Hocko wrote:
+> From: Michal Hocko <mhocko@suse.com>
+> 
+> related changes (those that are covered by "MEMORY MANAGEMENT - OOM KILLER"
+> entries) are maintained through a dedicated git branch in the memch git
+> tree (git://git.kernel.org/pub/scm/linux/kernel/git/mm/memcg.git oom/for-next)
+> PRs will then be routed through David's mm tree.
+> 
+> There are not that many changes to warrant a dedicated tree so this will
+> piggy back on the memcg tree I have access to already.
+> 
+> This is effective since 7.4 release cycle concludes.
+> 
+> Signed-off-by: Michal Hocko <mhocko@suse.com>
+> ---
 
-On 12/18/26 03:24, zou cao wrote:
-> Apologies for not having done more rigorous environment testing beforehand.
-> The reason I sent this as an RFC — rather than a patch for merging —
-> is precisely because the change is large. My intent was to start a
-> technical discussion. The core idea is that huge memory (THP) might
-> benefit from a "reserve early, allocate late" path, which I believe
-> could improve overall huge memory utilization. What I mainly want to
-> discuss here is the feasibility of this technical direction, not a
-> finished implementation.
-
-Just to be clear, what you implement here is really just what FreeBSD does with
-its superpages. IIRC there are even papers about a comparison with both and the
-idea keeps coming up.
-
-I think there was even an earlier Linux proposal of this, an we kept discussing
-it in different context; so far it was never worth the complexity and the
-involved downsides.
-
-So none of that is a new idea AFAIKT from a very quick glimpse.
-
-> As for my not being a long-time contributor to MM, I don't think that
-> should affect whether the idea itself gets considered.
-
-Here are some of the problem:
-
-You are asking for time and energy from people that are out of time and energy
-and are already deferring important work from long-time contributors because of
-lack of time and energy. Yet, you don't participate with time and energy in the
-community.
-
-Then, we have no idea about your technical abilities and understanding. It could
-just well be that you are just work-schlopping us and we end up talking with an
-AI agent and do all the work. There is no way we can tell, because you have no
-track record at all.
-
-Last but not least, your cover letter starts with a "solution" without even
-discussing the problem in detail, without discussing the real implications
-(performance, complexity), or without motivating why we, as a community, should
-care.
-
-If you run into some performance problems with the current THP support in Linux,
-raise them and we can see what we can, and want to, do.
-
-Throwing RFC code at us with ideas that are well known to the community does not
-help at all, sorry.
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 
 -- 
 Cheers,
