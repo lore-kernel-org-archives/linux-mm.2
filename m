@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7024D606A32D
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:52:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32621606A32F
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:53:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fjt6Fihd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBTBSJTF
 Received: by kanga.kvack.org (Postfix)
-	id 2CF726B0660; Fri, 18 Dec 2026 14:52:10 -0500 (EST)
+	id 0396A6B062F; Fri, 18 Dec 2026 14:53:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2A5F06B066D; Fri, 18 Dec 2026 14:52:10 -0500 (EST)
+	id 00FE06B0631; Fri, 18 Dec 2026 14:53:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 195956B0670; Fri, 18 Dec 2026 14:52:10 -0500 (EST)
+	id E8FA96B066D; Fri, 18 Dec 2026 14:53:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id E1F736B0660
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:52:09 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id B64846B062F
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:53:02 -0500 (EST)
 Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 4D991C09D0
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:52:09 +0000 (UTC)
-X-FDA: 85558149978.11.B3DB5BF
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 9A0128000C
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:52:07 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Fjt6Fihd;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 25BE6120937
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:53:02 +0000 (UTC)
+X-FDA: 85558152204.11.EAB106F
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 6468C40010
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:53:00 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lBTBSJTF;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf11.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797623527;
-	b=oWWLHg1uCtZ97aeI+KvIFywAZsW1CSg5mo42eXd/DsI8xaGpBI5TsMk/8o1SQ1sp9rrUFQ
-	OF6O2UfG5ODvvpEUM5QItUSJwQ2np+YdEwZ1k9E9OoSYMCYVNDX1XvT+uz8AdrjCk1o6Yh
-	hZmRYZ1Xe+vfwqOx1RLQftt/JuFmbSo=
+	t=1797623580;
+	b=Am/f2lfxK5+e/ClUSkQFj518MoJMypg9Ko7sfbS9DSo4rIOoOrJ8Y7hMK/W506i6HlelpF
+	IWfTmTIMFMZDA97c4VffbX452BWixuI3XEflZpaNSxe0tKoMvg60ZLq0K/P9g5M4KihwfN
+	CAYtkJJsVgb9bpL4mG/Uf7L3g4vN4as=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797623527;
+	s=arc-20220608; t=1797623580;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=yjAWRws6yycnCF0vpwAMk/BZel5XomWPXIRsubuLRmI=;
-	b=fBxu6ProGysOeIfqUA9rtRI1fGfVcSLmJQP1CNo5niZlKpRsVpKQHuxHI/SVku5NWcT6Bq
-	58iI7I4s7FS+TFCHrekX51DHBptj7/gbEqwU5O4M2lvvcvvI1slv+CFDae8JTjWrGrl0xu
-	PS5gJ5FoI71USRsX5x2YkeAgtjat8dQ=
+	bh=BUzv8e1OhkCxolJEfDM99Vqsz0IdFigWXZJLuzoARhU=;
+	b=I8yyz3vgkNp8UJF4AzK20yz4FcesrO+ahbdSFD3LExGzItsvYKX6mWngRjstrmfkvLnO6l
+	qz/5qUzvHFxo+yfT/HB0PVTeoatdCzvJpCed8WX/vTSSLdavn+yFTXhnBkCReQNDyL9MMe
+	+nl2HyYZzS7MBAXE+KouGUSAVqgy+5A=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Fjt6Fihd;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lBTBSJTF;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf11.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3F971600F9;
-	Fri, 18 Dec 2026 19:52:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C4A71F000D9;
-	Fri, 18 Dec 2026 19:52:06 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 93F4A41B48;
+	Fri, 18 Dec 2026 19:52:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 265121F000D9;
+	Fri, 18 Dec 2026 19:52:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797623527;
-	bh=yjAWRws6yycnCF0vpwAMk/BZel5XomWPXIRsubuLRmI=;
+	s=k20260515; t=1797623579;
+	bh=BUzv8e1OhkCxolJEfDM99Vqsz0IdFigWXZJLuzoARhU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Fjt6Fihdg8s2NG0M83D4UCBoDw9p3CPwi6XHQjG8YA74gynBRi53C7fMgCqclgF6r
-	 D8unJ7wPWMxA1O9CWCv/FNe5tsB7I8fqc0xdCkSOzjymhUDL/G3HuMkREb6Xh8ELgn
-	 OvMNzFLs3DP7OvRfxhPXbC4ZMhpOkYG5GYgY8k16yRTzB0zjslhb3X/CZvNBMff22Z
-	 XCoLkR60Ygu5cNe/hN0cHxAPCsIKUwHmO7vNJgdOE763pUkQfp6RWiaUroAHfdcUpb
-	 wwKSUfBUOT0EWDUaI91X6BpBeswQtdbaL7PMPWRUF+JFqxUDjZ5A3L6UD5NJOEFOI2
-	 +a5RpmrnaAv6Q==
-Message-ID: <sashiko-outbox-278582@kernel.org>
+	b=lBTBSJTFmcfuJP5Ljo/Al5G06JNBVySCM7l3ClRx0z+dYcIVcnCqApGUvHrHtEgeQ
+	 JJm29A9c/XOVJtuR6KFveGaY+QmdWvwJm3GHwNF32I4XEtABk7mMpdbYOWRPMUeXPw
+	 aNRet+2OBq5yxXZdtt93bomRt2n3T0f98xLIyMAPziNWjT78a9rrk+53RjV7uRnd7p
+	 PagcfBHFCCDz01rPGvO1vxqvOaDevLLEYaE7AqbETuglfn++fpid8J7f2nwScQ7B2m
+	 pfhXyxvvNgOMAgNOHj1ELrMjoS2HunQaPhhK/KtWjhwDNMOXsSvLYN52RAHCOqfUSV
+	 0k0rTYjUTOykA==
+Message-ID: <sashiko-outbox-278584@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 57/83] pipe: allocate the ring of F_SETPIPE_SZ
- without the pipe lock
+Subject: Re: [PATCH RFC 52/83] pipe: don't sleep for pages with the pipe
+ locked when writing
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -75,26 +75,26 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-57-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-52-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-57-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-52-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 19:52:05 +0000
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 9A0128000C
+Date: Fri, 18 Dec 2026 19:52:57 +0000
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: pqzr77e33huu5t3q8xp1ttggo4xxyox1
 X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797623527-443614
-X-HE-Meta: U2FsdGVkX1+6c57NZ2LKmgjw/9xkSnzJH5unpRi+ihMrzbw4FnlhqMT3Q0XCI/nqj06FdAzaGSamRwrrU9BkALTRsDtYH69nJX0FRbfS979W3z1o3DVgZ/rdDaifQXCpAHafmYJx4IOIrou1l3wCm5S/o257NSi7dzpHbVrPG6wDL8Syr8uOhnJwcVvMC0V3Z94Tt7LwZeFwnf52bzj0WL+ogTUBSKDWHPjxr9tIjHaYGnys6nWM7p7gcfXCfWFVO260avNsw1xlWPkNP19biOyQbWXHFpXok05GROxGyrIT/Bxcy6dSxfAIqM7vjhAmBLkveH1VopHnKhItJd6lei/pJ/6DN9TlMegThc8CVuO8i84unah3DwPOGhHld/TcvA1M259cfJ6PecZGyDtayliRaFFoiL8NYaWsuwRKCX5ndyNvD+PqbOQoahYVds0XRXF3XQUgyMw85v+2w7daEMAWnkENwUzBlcj35DQfBX5OKbREpuOQ3aLg5gEXXmUXntpn7PB85D+1/hK4iCGKpMlsW5yX4gd+EiRU1GIYIm0OY9l/blr5Zyotw4Y3cSNdQZemAxXJgRgaiSfLHnvCXaXrROCE0oeBV3lSLMpLdqpTbcKmPKJPVHSbFbGTO+e3ZnQIEdZdHvf0c+BGnpO2FK7x1TXmwFxUHNOPxWJiQJSsjba89FUpDuai6s3QQfPvijfEkAFFobAR7s53Z0PcMXZgykSl5MO5VqqvlldtTcfeu1lQiycm0Qjr22WdaUt0fhpPVPbCIKcC0YaL+oOTveRuXPY8k/yDxZVSS4bY/P0qtzoHN88W3PTIr1ubU02PBksZg2+MqTez4+rpgh9puosob9wO6knhcOKQedrmdoBx8S9zlCtck3TWeBEsRWBay+gq4osuRLldpiQUqJhmH2333P9CWAEVwaL6DtN9JR3EcoZP9oJvjndFsXmZbaJ4ExVsDifeY6ILaPEosop
- HdsOS0hs
- mNIwlfFIfpz0GTfO0wzElBiyHZKMJVb3+jcsJ6O3C1ok9/8yczawBsDmu/3/0bIE7KHSsZEIrWxH/+lPBFUd6GhVTfoBlda9lQxE3cLwCoE6Bt+NTpa6zDRHEWNAmgmHwBPETVaPhdRsnY3SDxcGsf6o2K4C4EuuWvMOeU9l66wFUYeGIBbEJcR6F5Shb9FvYs5GqxsaDfMjqRn2OiSAlVzIQJyW6m7PGRzT+0uzQHXod9GWFjq/n7d2qEdjAhrt1CBUOqdYl1mLVyW3/h3zPs/h0bqp/CPeKjXJWM569lnREFAB2UeRWAIZy2z7e/KnkQpsgz2mem5ppwzc5qDv+Vailvpw4NMBWQXXL2bCEZs/J7GPYeAlTadlGGoTXKqwLUTnUrb3Tr2B/90z6ht1x99PRxzUaZqlgDchVfsEplDsuuOk4LXPJLWThjxGZFQ0/yfVvR1bAp2L0QdrqYdXKFk611XS73uN2Oa/+EX7hj/yXEa60vAbUeutKV25dhxPdxMb338OEqJPLH144/ty3AW8Oo6OPJbjD0YkF3rZIRRHiNxZA12MW4ODhZTgOL0YN1LuBedIFBX/+vhU9+hHbdMkLEAY+87PeVDcavL1dTPKJ0LU84Szpr4EDvK1o3vJjnF5BjIwQnGwEeYTL8ZRStVx93v4iRWo/RIaZ7PqDv1vk79uoFR1HQHMRFezWzBTFQoBgZ+yNFYqbO8+YRHNaXb10N62WknJYi/M7EkX0c+GU7wekJFP5d/kiTf2UjqOn9YLLJ2+v0866/R5JzgWW0oni5LNQSLeSV8/4oQwNXioYn8IWHxBoC6YBIPYItX93yaFX
+X-Stat-Signature: yifcewiqjtxpkzqx5b5hh4h1ssdmowem
+X-Rspamd-Queue-Id: 6468C40010
+X-HE-Tag: 1797623580-652541
+X-HE-Meta: U2FsdGVkX1+8UHpvZZQTIqKuZL93/jDqonondzTu0O/epu1QtWuIMZB0q4dkn2+8VPQ7vWiG66VJP13RmED2XvpNdW0rb8TkmRCVkrlSbbelR4l18WGC/gtoBGvqVmYtkT/UYpGDDhBoPNrrxzoMJXpiChEoXlQaqStwJRisks3796gNdBaxwyswu3mLx1iLxPzo35j3824kzO7ZQZ/QfK0sfmBxYwSQg69/x+wI5Uy/whQ7UGISY6fsCm5u0GAjd/VbVm2NuM8OLFNorxpKKgVZSS4kpnUdycb56TB18n08GYEfMqmOBRwGahuoMOoioF7wXspbrC/67SZTVgmwKIKSCBiWTtgYuvk2U4SrsvzSPLsKCvEbC9C56rGTVp5JlksFw9f6B3c+ry99XYUWNuOk04/2dcH064wx6UQqCsbnIp1VWyl6rgWq3lK6Rjztk6ie2ysDpTa0VqcuO8XTRwXtUrgF6tUlXDRlhXIjFrEduVCvn9mBPjiNXoBSG8M24sdsG3tfLCCSBu4iRGfA+1sYvCT0zm/+8inpjbrtiLHQ3dyZH5bXd7chKT+g3Va0bZ+Tbt5zk0YXed42qzGI91ozH0+IPWfYjRZQn7vsFnEuldQTePr+hcIiy+9PYDmxKPgWOV7+4cHTJB0nc7S3OnT03jp2NhoXL/BvwfjA3Lc+gPjtuzG7ZrgiPLYKvSFQdsPy93HwyGOVTgLkPWQ2gCCkQ+Ro9g34fxlS0Wcj83S7AkIITcyMDmXdlhO3s+foF40JjtSof6cZwnRbJNm9E4Vbokl1ahkAwkAqZB8jEpRe4rMcNM+iCN+pAJ9nXsUV5dTl/uGex7V38aaHkpCGv3W5OnWqqKB6b3330hJ1B+Xt+5IACD2y8kUtIFrCylQvl+Rst7my2aXYxfwvUbK1+N9L++Y46cp2N/FS7Ww14ps2oopyhW8mCxu832oTFKPgMEnzBocnQw9lhsRN4i5
+ 4ilgOfIe
+ ajyzkXte1MnoJLWpGvaDag0GCs3SYso5UqKbPhuMjUw4RnxnHOV5BADGEo6q9ihMEm6vhamildAqgUGFezd2kFWEeJpoBs/ebEdshfNV9nE2qx/KJKZXBjU9ffNR5e4TLSWkmrEK2ekdr1ru++96kuwdhO/d2sH9Bgu1Op+gpBsWjBB+/XAACSLuhr+WLBxTcP/hFEmswlNwAiL2/LTJeJ6Cz+xxWSsLF1WbACxjnj/8zVQGOswy9ZT/m7J6DHuwBvoJqCawEr08ngOrWIbKPbhQ60yQyAT4E6EYB4CTl5tUiTlLSLa/KYslWUapJHYZ6ARDwYeXw7OIqzvmIn8fL5+HbX4+sq5lx0GPCYq5HRLwt0Tp6BwWixX9Xdo7QIXOIcv92pl+tdCP5URQtnHtPsEglfEhJ44V03aEE3yuaHzhMHqT1Iv6CqK8DRMaOkNVBvIh6mgFMP9bdvzKRE/BPhGYPkoalKfIvwb+ahjvHDb+47ZhuiSMBlkIrV64B/dhmHd9zr4BwiA1ylSuGBM/3SKApYoUL0vgkjKVBSVNe6VgHmWWko8/NekGVHSKzXr5FrNjQedNM5r8ZD0WSPi+TNpNwcdILBj7+eBeBNKRun18cxP78Cw2ZnVVaVDv73gvRqU7vZzw6X+JVuhJgqwkCfOfj1mWpQbMkAfIBa3VSFxM7VyYu/Su0Hy1Nj9DqPb2nZkDaHAxn+9yuyqa+weiDFxc4pHY/oV1SbsCoVDgzJaJihbtMsjSv4LENsKAgR2tCBtLEu+89+YvJvmbhtI/7wgfPZA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,94 +103,100 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] pipe: pipe_resize_ring() skips -EBUSY check on NULL-ring
-  probe pass
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] pipe: PIPE_PAGE_GFP_NOWAIT bypasses synchronous memcg
+  memory.high throttling
+- [Medium] pipe: double copy and page churn on PIPE_PAGE_GFP_NOWAIT
+  failure
 --
 
-commit 2a74b9220070de954edbb80600b6ce5bdd3588e0
+commit 021d4973fc5ea37b16ed50e6629814f1070d67fd
 Author: Christian Brauner <brauner@kernel.org>
 
-pipe: allocate the ring of F_SETPIPE_SZ without the pipe lock
+pipe: don't sleep for pages with the pipe locked when writing
 
-This commit changes F_SETPIPE_SZ to check whether a resize is allowed under
-the pipe lock, drop the lock to allocate the new pipe_buffer ring, and
-re-check before installing it.
+This commit switches page allocations inside anon_pipe_write_locked() to use
+PIPE_PAGE_GFP_NOWAIT (clearing __GFP_DIRECT_RECLAIM) so writes do not sleep
+in reclaim or memcg throttling while holding the pipe lock, falling back to
+anon_pipe_write_unlocked() when an allocation fails.
 
 > diff --git a/fs/pipe.c b/fs/pipe.c
-> index 347524ae012a4..b0dc3e2360e6e 100644
+> index ced7239ca1bc4..4c3da5eb24166 100644
 > --- a/fs/pipe.c
 > +++ b/fs/pipe.c
-> @@ -2363,25 +2363,33 @@ unsigned int round_pipe_size(unsigned int size)
+> @@ -50,8 +50,10 @@
+>   */
+>  #define PIPE_MIN_DEF_BUFFERS 2
+> =20
+> -/* The pages of a write(). */
+> +/* The pages of a write(). With the pipe locked we don't do direct recla=
+im. */
+>  #define PIPE_PAGE_GFP		(GFP_HIGHUSER | __GFP_ACCOUNT)
+> +#define PIPE_PAGE_GFP_NOWAIT	((PIPE_PAGE_GFP & ~__GFP_DIRECT_RECLAIM) | \
+> +				 __GFP_NOWARN)
+
+[Severity: Medium]
+Can clearing __GFP_DIRECT_RECLAIM here let a single large write() or
+writev() overrun a cgroup's memory.high until syscall exit?
+
+Without __GFP_DIRECT_RECLAIM, try_charge_memcg() skips synchronous
+__mem_cgroup_handle_over_high() and defers throttling until return to
+userspace.
+
+When anon_pipe_write() drops the pipe lock to wait for space, a reader
+can read PIPE_PREALLOC_MAX (8) pages to refill pipe->prealloc (which
+anon_pipe_trim_and_unlock() keeps while pipe->space_waiters > 0) and
+splice the rest into other pipes via splice_pipe_to_pipe().
+
+anon_pipe_prefill_and_lock() then sees need =3D=3D 0 and skips blocking
+alloc_page(PIPE_PAGE_GFP), so the writer keeps allocating with
+PIPE_PAGE_GFP_NOWAIT across iterations up to MAX_RW_COUNT without
+throttling.
+
+Calling mem_cgroup_handle_over_high(GFP_KERNEL) when dropping the pipe
+lock between iterations would bound this.
 
 [ ... ]
 
->  /*
-> - * Resize the pipe ring to a number of slots.
-> + * Resize the pipe ring to a number of slots, with a ring of that many f=
-rom
-> + * pipe_alloc_ring() in *@ring. On success *@ring is the old ring, which=
- the
-> + * caller frees once the pipe is unlocked. Without a ring it returns 0 i=
-f the
-> + * size is possible and the caller allocates it without the pipe lock.
->   *
->   * Note the pipe can be reduced in capacity, but only if the current
->   * occupancy and what is reserved don't exceed nr_slots; if they do, EBU=
-SY
->   * will be returned instead.
->   */
-> -int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots)
-> +int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots,
-> +		     struct pipe_buffer **ring)
->  {
-> -	struct pipe_buffer *bufs;
-> +	struct pipe_buffer *bufs =3D *ring;
->  	unsigned int head, tail, mask, n;
-> =20
->  	/* nr_slots larger than limits of pipe->{head,tail} */
->  	if (unlikely(nr_slots > (pipe_index_t)-1u))
->  		return -EINVAL;
-> -
-> -	bufs =3D kzalloc_objs(*bufs, nr_slots, GFP_KERNEL_ACCOUNT | __GFP_NOWAR=
-N);
-> -	if (unlikely(!bufs))
-> -		return -ENOMEM;
-> +	if (!bufs)
-> +		return 0;
-> =20
->  	spin_lock_irq(&pipe->rd_wait.lock);
->  	mask =3D pipe->ring_size - 1;
-> @@ -2391,7 +2399,6 @@ int pipe_resize_ring(struct pipe_inode_info *pipe, =
-unsigned int nr_slots)
->  	n =3D pipe_occupancy(head, tail);
->  	if (nr_slots < n + pipe->reserved) {
->  		spin_unlock_irq(&pipe->rd_wait.lock);
-> -		kfree(bufs);
->  		return -EBUSY;
+> @@ -1265,10 +1253,20 @@ static __always_inline bool anon_pipe_write_locke=
+d(struct pipe_write_state *wr,
 >  	}
+>  	while (iov_iter_count(from) &&
+>  	       !pipe_full(head, pipe->tail, pipe->max_usage)) {
+> -		struct page *page =3D anon_pipe_get_page(pipe);
+> +		struct page *page =3D anon_pipe_prealloc_pop(&pipe->prealloc);
+> =20
+> -		if (unlikely(!page))
+> -			goto undo;
+> +		if (unlikely(!page)) {
+> +			/*
+> +			 * The pool is empty. Allocate with the pipe lock held
+> +			 * but don't sleep for it, like xas_alloc() does with
+> +			 * the xa_lock held. If that fails the write goes on
+> +			 * by reservation where it may sleep for the memory,
+> +			 * like xas_nomem() does once the lock is dropped.
+> +			 */
+> +			page =3D alloc_page(PIPE_PAGE_GFP_NOWAIT);
+> +			if (unlikely(!page))
+> +				goto undo;
+> +		}
 
 [Severity: Medium]
-Should the !bufs early return come after the nr_slots < n + pipe->reserved
-check?
+Can jumping to undo here cause repeated double copies and page churn for
+writes larger than PIPE_PREALLOC_MAX (8) pages under a tight memory.max?
 
-When F_SETPIPE_SZ tries to shrink a pipe whose occupancy plus reserved slots
-already exceeds nr_slots, returning 0 on the NULL-ring probe skips the -EBU=
-SY
-check.
+Without __GFP_DIRECT_RECLAIM, try_charge_memcg() fails immediately before
+reclaim or drain_all_stock() and records a spurious MEMCG_MAX event, so
+writes over 32 KiB into a default 16-page pipe will routinely fail
+mid-batch in a cgroup at steady-state memory.max with reclaimable cache.
 
-pipe_fcntl() then drops the pipe lock, allocates and memcg-charges a ring
-(which can stall under memory.high or fail with -ENOMEM instead of -EBUSY),
-re-locks the pipe, and runs pipe_shrink_wait() and pipe_set_size() again on=
-ly
-to fail with -EBUSY and free the ring.
-
-Moving the !bufs return after the occupancy check (dropping rd_wait.lock)
-would reject already-busy shrinks on the first pass and match the comment
-above pipe_resize_ring().
+On failure, undo reverts all already-copied bytes and releases the
+allocated pages; anything beyond the 8-page prealloc pool is freed via
+put_page() under the pipe lock and uncharged, only for
+anon_pipe_write_unlocked() to re-allocate and copy the whole batch again.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D57
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D52
 
