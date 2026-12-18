@@ -1,93 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BBF76606A339
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 08:57:37 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ailsVUaL
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E500B606A32D
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 09:35:33 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 94C5D6B05B8; Fri, 18 Dec 2026 03:57:31 -0500 (EST)
+	id 0050E6B00EF; Fri, 18 Dec 2026 04:35:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 924986B05B9; Fri, 18 Dec 2026 03:57:31 -0500 (EST)
+	id EF8976B05BC; Fri, 18 Dec 2026 04:35:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 83AED6B05BA; Fri, 18 Dec 2026 03:57:31 -0500 (EST)
+	id E0E586B05BD; Fri, 18 Dec 2026 04:35:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 5D6006B05B8
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 03:57:31 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id CC0A11C3F45
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 08:57:30 +0000 (UTC)
-X-FDA: 85556500260.22.F2D7AE1
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 29D571C0017
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 08:57:29 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ailsVUaL;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id C14F16B00EF
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 04:35:32 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 45A9D8068B
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 09:35:32 +0000 (UTC)
+X-FDA: 85556596104.06.28792C7
+Received: from psionic.psi5.com (psionic.psi5.com [185.187.169.70])
+	by imf12.hostedemail.com (Postfix) with ESMTP id E8BF54000A
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 09:35:29 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=none;
+	dmarc=none;
+	spf=pass (imf12.hostedemail.com: domain of Simon.Richter@hogyros.de designates 185.187.169.70 as permitted sender) smtp.mailfrom=Simon.Richter@hogyros.de
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797584249;
-	b=b2eyIKg5YqFb8U/I4w9jLFwWt3Fo4bYzeM6pfP327BW23AWSp04+xYD4JJTe0oHV1OUKtA
-	PdYvc77PFzgZqHB3yucFuvRtP2xEpmB+gzfr39utDhEDaco64ivjgaH5vboBavftCJC+57
-	pe2mBnlWFCVtjY0iBR4jmtKOaAPLdu4=
+	t=1797586530;
+	b=oQcAV3qck5RL4r1DrtHjOyC5GS3ePPV6HEWqs3WF2hkrNb2oLWtz3GTZg/2Xh9/BQ4bXSl
+	HieTByDwOZlzvMXLllfsizvI6h8IX9++VN1/JiyJeAO7maCYK9sCg3idhbg2QmKEf1AgZj
+	gKKZw6QMVYLrk8BHGF/Q66kKM2pPdEU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797584249;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797586530;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ofqshlvklsFKhxl2iOtDlpFAZT1AbbES4C/pUZ07+1s=;
-	b=M2vNJ1vq+pyn0B92VI3zhEUhYE8Y7sxeJpVO1fIHXkPrKHPU4tcISb1igLv1jj1YKiTpWa
-	LRtSFA0JHhL91w6KynKt84VQlHVRIoX41hM/KaIAPUqZYJT3xPrpcsD16YCXcVKLzKXPzl
-	sQmuQ+Mc6SEJ7F/pKmfuSNXBcAmKfOE=
+	 in-reply-to:in-reply-to:references:references;
+	bh=8Ny/CRyxr7hO9GC8pAwfhriwLcWiR2AFVvan8E1CNkI=;
+	b=PL3Mz9bgkk/oZ7YtFfdlSInsg5qsxMSMVB45r4PYpmhbN/pmKJDp2Vmp+DcuSDi5k936v6
+	Y1c6wfW9cowG9gy+hmsdrXRCGwyJPzha5+N1ZkkbeXPVu1q9O08+55s1/Gz7dAsWdcTaB1
+	Oxw+3sa7xsPHMPs1QDzRu4FQdNgrlHI=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ailsVUaL;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5C52A40E2D;
-	Fri, 18 Dec 2026 08:57:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F14561F000DB;
-	Fri, 18 Dec 2026 08:57:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797584248;
-	bh=ofqshlvklsFKhxl2iOtDlpFAZT1AbbES4C/pUZ07+1s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ailsVUaLbZE4rrzL9VUEskaQDXhf0xL8JJMTRpsHC7rTdTRiVzEJuNgBNcjwobtp8
-	 WxNXxQR6N1qSNjoJp3h9Y+lgpDzyFlqRgjot0Zjobx6/UlW38SCEOz5mEGnfOv2aRt
-	 wkkjyCfg6Xtq5BRqm7b67uqxZQNUN5tH+dv+NLhaXss8HWkE2zHJ57GPaxSJDvK9bR
-	 LCe0cFUbCanQB6EJC/0cEwhhCQ6FAk79KzN9TVl2UYKwFwfYFHeYw00by4pp3c8Amc
-	 s2F7kKl+eX+ZYHRSOvFp+AhsOjhO0Xi57ncUF2UKAEGATkdjpbIZsV6KfWn6SH4P5A
-	 wEk9Rbnp6b+qA==
-Message-ID: <sashiko-outbox-277077@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] lsm: skip the vm_enough_memory hooks outside
- OVERCOMMIT_NEVER
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qiliang Yuan" <qiliang.yuan@linux.dev>, "Paul Moore" <paul@paul-moore.com>, "James
- Morris" <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>
-Cc: =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, linux-security-module@vger.kernel.org, linux-mm@kvack.org
-In-Reply-To: <20261217-feat-lsm-vm-enough-memory-v1-1-8374dda97f3c@linux.dev>
-References: <20261217-feat-lsm-vm-enough-memory-v1-1-8374dda97f3c@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf12.hostedemail.com;
+	dkim=none;
+	dmarc=none;
+	spf=pass (imf12.hostedemail.com: domain of Simon.Richter@hogyros.de designates 185.187.169.70 as permitted sender) smtp.mailfrom=Simon.Richter@hogyros.de
+Received: from [10.70.30.207] (222-230-65-153.east.xps.vectant.ne.jp [222.230.65.153])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(Client did not present a certificate)
+	by psionic.psi5.com (Postfix) with ESMTPSA id CD14F3F123;
+	Fri, 18 Dec 2026 10:35:23 +0100 (CET)
+Message-ID: <5f9b0e20-7e36-4b85-971c-14fd7cc41bb1@hogyros.de>
+Date: Fri, 18 Dec 2026 18:35:19 +0900
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 08:57:27 +0000
-X-Stat-Signature: dqta8mzb7wu5nnnqk76mcdq3df3parmh
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
+ DMA mask
+To: Stuart Summers <stuart.summers@intel.com>
+References: <20261216215837.89235-5-stuart.summers@intel.com>
+ <20261216215837.89235-8-stuart.summers@intel.com>
+Content-Language: en-US
+From: Simon Richter <Simon.Richter@hogyros.de>
+Cc: "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>,
+ linux-pci@vger.kernel.org, iommu@lists.linux.dev,
+ linux-block@vger.kernel.org, linux-mm@kvack.org,
+ =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Alan Previn <alan.previn.teres.alexis@intel.com>, fei.yang@intel.com,
+ anoop.c.vijay@intel.com, riana.tauro@intel.com,
+ Matt Roper <matthew.d.roper@intel.com>,
+ Matthew Brost <matthew.brost@intel.com>
+In-Reply-To: <20261216215837.89235-8-stuart.summers@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 29D571C0017
-X-HE-Tag: 1797584249-653323
-X-HE-Meta: U2FsdGVkX18oK1JupcUMNuJRI2RfXMSVxOmVoyr/YEKKy41NLFKY23Bvpd1CnJ4brmAc2w/skSraADgi6kpcj1DGnbJzN8xVPGGVfPH/NlV7/+vN+NWd3OgTxeGbmGFu9WASGpdNyidZZs68sUaq2r06MMsPAOfB9PtzEWjfLSvKa6wFxNR1nURJt2pYczM+tWs5w+a+N6qRjfZ92ZRmUHAOIYnBEudy8BxI58p/mkuFy40FG3v1js+fOKcYXX+asnT6JIfQhurro/NuinxtVywMdeythPquYWtwCr7wmEyv0iOs5uo8eiiGBgLaEfo9kYzI1FxN4KssDROtHbJcw4pwH7LdjYzXg0NoUcLYJYHEZWym5XVwvf/HSQ4WtKFaORbEv59BZRZGg0NI3Sac+7TaT+uGlPMOkBBdeQiOxMsC4ohY0iJ4qGamYeDX5QV67W6wz2Qg+gGQ4ZXpX1Rwz7zhvoXif1AcCKdU6zyoxx5fkzd6OMhaASARTabHjDs+glMTuWD2uz7C5l2dHFQMogMfzS5yA+P7FrObzAy+5LNGEbp6GW+nIt6CBAG90OaK1Xd53DKhXjNwUZr6VToYK1mgaY8lh097iwMzJMqnMWRJcls1Tj+9V5fRiD+2JxLUtgmAeZ70S5dlapVTglvORXtsaleya4tf6zJ43QFNx/GeaYU6XhuuYIRKdVmXQRIEExIjjLLd79n6dsz22pxDDNW0/ObauAVCkCec1wNxMbWWAC5gbkLeiXwXWl6OOcvPrswCdxMfVXD3O1cPyN0XE3P0BwOF+UHNpvAS2AJvl1UJo1uefxb8LaYBDXRSduk/M++7wkBcwfcRgBClrGNxklGdZVMuk8y0rh/x9dzEywdp/GUxkRm2jLHDe/MfI+VfkGWRpGeQubvR9OJlSh0gM1iF2QwNa1TQZn800QnWrOs3+OUuLQmqXXYTJE+fi3/ePUenzo2yPyDXbz2uxBl
- RhMUHpAc
- xEjyH/aZQ9jw8qWPN/TbUH4L9UgUMFjOS68lty1U3lS8InRGH8B296G6wMydowDPy/dMjyPxJhLm6+A6+xyL3IuxASkplkpNLZipsXb9DRWIaWIh0bGYJEk89DxPfyHB45SsMWlyLe4MQKdFFK7dBPdr2pkRhtlvoa7StiNNvi5JmXKE5vctV4UewmAlbdVPSa/TItfSC3tZHiVUzxSbktZYBmqL376q7JwcAuuKSCB4rOAiSMLM9yU+oNSAb8ojqsW37FVnU+SLSmQ6oEhR6Wn6lc19LWP3qBhnaEiRrCTebrQL9mtV5pKH2J2Mrz+dbWrldX8H39r2e7WePJVVQXXvasRk2BQkHJkJV8U5eqHshb86xppk3Ofy1i4nITpb8b2QVLbXUAjEbjw+ZXlwtlbaqaW/g988LlfcBZhrBK/UWYBSCC8ZDLh73IIhhaKzkhKgG5En4j39NkxGW/ADDrXzw76RT6RS3MsfFYNfmUJAalTlKx/MaKs64lr+4vZZkH8/KYfW+t97uIQ2fyEaNazRU5k9WohjQ7/U+zmv96MDgExeNoOpRfeUfWBGT7ptBCeNKjRVmS1bwHt806QZp9aiumkea3wPWFoYhZUdR9m6dydhAmDoIgpEJE77qFwaZrD0tZGK0NMvUuG52wtd8uJNgmOwvK84R8pCQnTdTyB9jMjDoy2VzRTq93r1mRzWQHwJJM3BvS3tGewXTiU7GvdQWX6Iq3tzqd50cIKP+4/NEVb/Yn2TCEHsWc6jQCIsBNBJP7QVhkbsTVHC2uuAZhYKSqeaE6ZO/Vme4
+X-Stat-Signature: o8iqe3yokmk74xfnknk5615xy84ucfjs
+X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: E8BF54000A
+X-HE-Tag: 1797586529-507702
+X-HE-Meta: U2FsdGVkX1+WnIryeihB5WFtYJLeSSSDg1mubO2ZgaSEcQUU8TESeLe76rbojDfx9Ym8VIX2FpkPLdK4efB6jvXDGPRsd7r2GKUykM7TyhWwlobc0MkQJ1N5f4H379sIcw+X0y1uHCBDZOV0BAioeaGXE8sCBKlh1cEgvLU/ArgtlefvDDLJ7ch2h/4mfgI1QiPZyvDjW5Sy4OhqFER71q5gIrgcGn5wFfiIfxax5ERumPbym0G/Lk6cPgMakFP19KXtC9Welw4h1hdOJyyCzuMYMJo3KruHTfV/tnHAdlL/tncviZtNqMkFrl6Wuu82Qk3IPqM6d5TeHbta0+3lmxxLqHCGqUw25H/pKkBqOUvrKBRIOcKWdNFpCy8/Q6llnYhAzLhRmQNrJklHNFIhcb2Q01Uz+zx9szcgs0lA60VxpsusdxQDFQ6qE8bo5UD7ZJwnWl3x2uA89F//3MOyi4W5Vbigsn7x9ZwqUQ3rnIQrJ2t5lXoPsEmBPYFDsxgqXOKD03wUqOtEn/BUjzZjw2WL/xFuKQYQy49l+o5gp3R2ApdFBcYfD2chrWjJifpGzP0TJp9d4KHddhioCrlhgRut+x3HnEiMaRBNpEQVI6CtMkTIV7R3NrtSfNe9kp0US/5oPxm2f6qxoFEWyZzuBhW7g4ElahU7PJ1eGJaQyt4t6K51bgMElgy5AYczjLF5yMaPFBhmHvcgnEzgngFe7++GRNex5Ut88GVGdw4Y/Z4DAKhSIvGI/bcmzKJQtJp4V40gxM59xpV8RshwHU6/Evi6qYkazXoztFuVBZj4ysJ8hqNz1FFCachYwB+mZJZeb/XwjiubK54afg56e4nV1ZD+9Rj2C2H23PTJ6JuWUe7EJ6TnWXmdsBIRMKk4Knvs6gWMikJjzcg45q5eeQGJI/haFUi84ZBpBfb9xas6DV2txeWbmT3082ROInOVKT9Ibja3sQMjccgKYRVEm5g
+ hmv3wvnt
+ NBfHmVey2uYJmE3YeG9t/kzEEHdCZfyYezoifnGebzJlxfUoCO8vGi85LI46Kb2VWaK8nq20FshR5co0bMXsPGRDY17bRr8/NC+Qj51D3gj56hp4uHZ84FMgU37whAsikfublQh19Q3UJI8h3hCpcByZp0cEIjUMIPEeKXIO3h4efQ2DutWnV7TTCVBM0X7Ld3LfRao55bVynoV4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,76 +94,86 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] lsm: !CONFIG_SECURITY stub of security_vm_enough_memory_mm()
-  omits fast path
-- [Medium] selftests/landlock: cap_audit.other_hooks skips
-  hook_vm_enough_memory()
-- [Low] lsm: duplicate linux/mman.h include in security/security.c
---
 
-commit 888cca4daba1118b0b2b7ec8e978e4fb8c24c7b9
-Author: Qiliang Yuan <qiliang.yuan@linux.dev>
 
-lsm: skip the vm_enough_memory hooks outside OVERCOMMIT_NEVER
+On 12/17/26 6:58 AM, Stuart Summers wrote:
 
-This commit short-circuits security_vm_enough_memory_mm() to call
-__vm_enough_memory() directly with cap_sys_admin cleared whenever
-sysctl_overcommit_memory is not OVERCOMMIT_NEVER, avoiding LSM hook
-overhead in the other overcommit modes.
+> PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address directly,
+> with no IOVA allocation or dma_capable() check. A client with a DMA mask
+> narrower than the provider's BAR bus address is handed an address it cannot
+> reach, and silently truncates it.
 
-> diff --git a/security/security.c b/security/security.c
-> index c50f833d55a6a..20d83458a6619 100644
-> --- a/security/security.c
-> +++ b/security/security.c
-> @@ -30,6 +30,7 @@
->  #include <linux/overflow.h>
->  #include <linux/perf_event.h>
->  #include <linux/fs.h>
-> +#include <linux/mman.h>
->  #include <net/flow.h>
->  #include <net/sock.h>
+So, I have a weird example that is largely hypothetical (and definitely 
+not a blocker) because I don't really have a 32 bit P2PDMA client in the 
+same domain, but maybe still worth looking at in this context:
 
-[Severity: Low]
-Is this #include <linux/mman.h> redundant?  security/security.c already
-includes <linux/mman.h> earlier in the header block, between
-<linux/lsm_hooks.h> and <linux/mount.h>.
+My machine has an address translation for CPU->PCIe like
 
-[ ... ]
+     /
+       #address-cells    2
+       #size-cells       2
+     /pciex@620c3c0000000/
+       #address-cells    3
+       #size-cells       2
+       ranges            02000000 00000000 80000000
+                         000620c0 00000000
+                         00000000 7fff0000
+     /pciex@620c3c0000000/pci@0/
+       #address-cells    3
+       #size-cells       2
+       ranges            02000000 00000000 00000000
+                         02000000 00000000 00000000
+                         f0000000 00000000
+     ...
+     /pciex@620c3c0000000/pci@0/pci@0/pci@1/vga@0/
+       reg               00030000 00000000 00000000
+                         00000000 00000000
 
-> @@ -752,6 +754,14 @@ int security_vm_enough_memory_mm(struct mm_struct *m=
-m, long pages)
->  	int cap_sys_admin =3D 1;
->  	int rc;
-> =20
-> +	/*
-> +	 * This runs for every page charged to a NORESERVE shmem file.  Withhold
-> +	 * the admin reserve in case the mode changes to OVERCOMMIT_NEVER
-> +	 * meanwhile.
-> +	 */
-> +	if (READ_ONCE(sysctl_overcommit_memory) !=3D OVERCOMMIT_NEVER)
-> +		return __vm_enough_memory(mm, pages, 0);
+The "ranges" property is a list of (child-addr parent-addr size) tuples, 
+and PCI uses an extra 32 bits to encode the BAR type and device address, 
+that should explain the format.
 
-[Severity: Medium]
-Should the !CONFIG_SECURITY inline stub of security_vm_enough_memory_mm()
-in include/linux/security.h get the same OVERCOMMIT_NEVER fast path?
+So if I interpret this correctly, that PCIe root complex decodes the 
+range from 0x620c000000000 to 0x620c07fff0000, and generates 32-bit 
+(3DW) addresses on the PCI side, from 0x80000000 to 0xffff0000. The 
+"pci@0" device below that then provides a 15 Exabyte identity mapping, 
+and so do the other PCI bridges below, which I've omitted.
 
-Because commoncap.o is built unconditionally, CONFIG_SECURITY=3Dn kernels
-still call cap_vm_enough_memory() -> cap_capable() on every page charged
-by shmem_acct_blocks() outside OVERCOMMIT_NEVER, missing the optimization
-and diverging from CONFIG_SECURITY=3Dy in cap_capable tracepoint behavior.
+The "reg" property on the actual device appears to be somewhat garbage, 
+it has the correct bus number (3), but no address or size. Presumably, 
+the firmware leaves it uninitialized, and after Linux takes over, the 
+device tree is not updated.
 
-[Severity: Medium]
-Does this early return turn Landlock's cap_audit.other_hooks kselftest
-into a silent false pass?
+BAR0 on the VGA card is 04 00 00 80 00 00 00 00 (0x80000004), so a 
+non-prefetchable 64-bit BAR at 0x80000000. My expectation would be that 
+a card that supports 32-bit addressing only would be able to address 
+this BAR, provided it is inside the same PCI domain.
 
-In tools/testing/selftests/landlock/cap_test.c, cap_audit.other_hooks
-calls mmap() without changing vm.overcommit_memory to verify that
-hook_vm_enough_memory() emits no audit records.  Under the default
-OVERCOMMIT_GUESS policy, this early return skips the hook completely.
+BAR2 on the VGA card is 0c 00 00 00 04 20 06 00 (0x6200400000000c), 
+which is a CPU physical address, so apparently there is also an identity 
+mapping inside the root complex that is created after Linux boots.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-feat-lsm-v=
-m-enough-memory-v1-1-8374dda97f3c@linux.dev?part=3D1
+lspci shows the expected CPU visible addresses:
+         Memory at 620c000000000 (64-bit, non-prefetchable) [size=16M]
+         Memory at 6200400000000 (64-bit, prefetchable) [size=16G]
+
+> -	return paddr + provider->bus_offset;
+> +	dma_addr_t addr = paddr + provider->bus_offset;
+> +
+> +	if (addr + size - 1 > min_not_zero(dma_get_mask(dev),
+> +					   dev->bus_dma_limit))
+> +		return DMA_MAPPING_ERROR;
+So in my case, "paddr + provider->bus_offset" would need to evaluate to 
+0x80000000 for BAR0, and 6200400000000 for BAR2 for this test to work 
+correctly, and accept BAR0 and reject BAR2.
+
+Presumably, paddr is a CPU-side DMA address, which would be 
+620c000000000 for BAR0, so provider->bus_offset would have to be 
+0xfff9df4000000000. This accidentally works for BAR2, because the result 
+is 0xffffff4400000000, which does not fit into 32 bits, but it still 
+gives me an uneasy feeling.
+
+Am I reading any of this wrong, or is there a horrible deep rabbithole here?
+
+    Simon
 
