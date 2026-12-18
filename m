@@ -1,108 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 10E55606A31D
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 05:35:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6CD5606A32E
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 05:45:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=edY1XNiB
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LrmBxodp
 Received: by kanga.kvack.org (Postfix)
-	id A19506B06B9; Fri, 18 Dec 2026 00:35:09 -0500 (EST)
+	id C7C2E6B06C1; Fri, 18 Dec 2026 00:45:08 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9CA026B06BA; Fri, 18 Dec 2026 00:35:09 -0500 (EST)
+	id C2C746B06C2; Fri, 18 Dec 2026 00:45:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 891DD6B06BB; Fri, 18 Dec 2026 00:35:09 -0500 (EST)
+	id AF5A26B06C3; Fri, 18 Dec 2026 00:45:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 57B986B06B9
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:35:09 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id B0CF9405AC
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 05:35:08 +0000 (UTC)
-X-FDA: 85555990296.29.EACF8A5
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 1C32A140005
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 05:35:05 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=edY1XNiB;
-	dmarc=pass (policy=quarantine) header.from=redhat.com;
-	spf=pass (imf09.hostedemail.com: domain of mpenttil@redhat.com designates 170.10.133.124 as permitted sender) smtp.mailfrom=mpenttil@redhat.com
+	by kanga.kvack.org (Postfix) with ESMTP id 848CB6B06C1
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:45:08 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 64412405BB
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 05:45:06 +0000 (UTC)
+X-FDA: 85556015412.04.83D6361
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	by imf20.hostedemail.com (Postfix) with ESMTP id A6BDD1C0013
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 05:45:03 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=LrmBxodp;
+	spf=pass (imf20.hostedemail.com: domain of mpenttil@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=mpenttil@redhat.com;
+	dmarc=pass (policy=quarantine) header.from=redhat.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797572106;
-	b=TyM6xp+FiLVqxd6xgKwUtdOpoQB3HLg1zZBh8n/kGDA7BEw9z8Gawmj1C3Wo8uF6/Kkklp
-	NNM+X6+cpQoVJtA6wTocWIix89BJU1zJ6zQkf2FcPmr6TySwVoWQk4RTqR6LY6zspBIwsQ
-	rwMHONOF1xLH3Ho2zg0qt18ITPKPPVc=
+	t=1797572704;
+	b=wenXaAJzOVXbMLwph6ZxIYAA34LA8f48qX8lzXar5g0LvfYmJW6PPZhDHiptUUGs862Zhm
+	/29uY0KTvEyoOl4nsFwFETLhVd+M0MoX9batv1djwW+CkPH58emTM16OfKByu93miZPFnM
+	ZRvZFa4WqzDKYMFjh+w6NbwDW64okzI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797572106;
+	s=arc-20220608; t=1797572704;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=HbtzgrQMBAv/AVuG2yMRrGxz+DQZqp74/ylzLoJn8lU=;
-	b=XDo5gZyEdIl5CipMtMy8Wm+jMEu6bwMVcNv6SdQqUQRzBggg2kWRKbU/4FYG0z5n7aPaFp
-	vI/GqrJrYRv/3xwQmUrsxog/4O9uoS3NzMtu1YM4VPH2PGQCQi6o7xSsbIyZ763NnsJQqq
-	RhVGucQ6lYu3ASAX8aKe48RjOAlzq/Q=
+	bh=U4ppQTLXODdgbSbd9gfwFPltD3dIi2+Qb6CRJ0EQZSM=;
+	b=O0bls08NxoyymJxKRbveLeR5hgSNl80BvVp0byV5KSuk4WVAP6ap/aCPNZWAJkRpKOOJrm
+	5hy1xpL+9b2O/65nx4vg7CeORHPa3Avv/0c5UcKeaS6xqJr0ibxKNEGBSHFT4ZSqWF+oa7
+	MV9zt1YHKCnDfSKkkdlCCZVIcnlPT7A=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=edY1XNiB;
-	dmarc=pass (policy=quarantine) header.from=redhat.com;
-	spf=pass (imf09.hostedemail.com: domain of mpenttil@redhat.com designates 170.10.133.124 as permitted sender) smtp.mailfrom=mpenttil@redhat.com
+	imf20.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=LrmBxodp;
+	spf=pass (imf20.hostedemail.com: domain of mpenttil@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=mpenttil@redhat.com;
+	dmarc=pass (policy=quarantine) header.from=redhat.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797572105;
+	s=mimecast20190719; t=1797572703;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=HbtzgrQMBAv/AVuG2yMRrGxz+DQZqp74/ylzLoJn8lU=;
-	b=edY1XNiBROGDzyioXcCCgwSlKVCpOBisPVVdSIoMVEoIhA03Dh9061BIwdCwpFOHerfjKR
-	27ZD9FQjZcj7ffzlHygTQcY11rzfLltkzw5dTUjv+Gtn1WKqm9WdgSbfVKuzO1MsJNNzlF
-	3CMZR/7277zYZKara1qVuOiYfWzBuhM=
-Received: from mail-lf1-f69.google.com (mail-lf1-f69.google.com
- [209.85.167.69]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=U4ppQTLXODdgbSbd9gfwFPltD3dIi2+Qb6CRJ0EQZSM=;
+	b=LrmBxodpHIwcEabCiQUGrBSsQL0D7/BQm/rbYQ2NwcGB6XbP6VAhiSyBf66XabkHqeBNn9
+	hCH9Cr/hQZbFM4aYuI10fcL6Z5p0lYVuQa0rpcTu88+C6dhRvLrDRTZYA+c1rgixk93diI
+	5ZxLAo5Eqi9YUC0UQcNaZiSQ8WDWiqM=
+Received: from mail-lj1-f197.google.com (mail-lj1-f197.google.com
+ [209.85.208.197]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-488-8V_N9dp7NZuuy9xe0lFokA-1; Fri, 18 Dec 2026 05:35:03 +0000
-X-MC-Unique: 8V_N9dp7NZuuy9xe0lFokA-1
-X-Mimecast-MFC-AGG-ID: 8V_N9dp7NZuuy9xe0lFokA_1797572102
-Received: by mail-lf1-f69.google.com with SMTP id 2adb3069b0e04-5c31c624c20so49666e87.2
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:35:03 -0800 (PST)
+ us-mta-113-TY-y3ZQzP-S33kf2aJqQTQ-1; Fri, 18 Dec 2026 05:45:01 +0000
+X-MC-Unique: TY-y3ZQzP-S33kf2aJqQTQ-1
+X-Mimecast-MFC-AGG-ID: TY-y3ZQzP-S33kf2aJqQTQ_1797572699
+Received: by mail-lj1-f197.google.com with SMTP id 38308e7fff4ca-3b4cd126b56so1297261fa.0
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:45:00 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797572102; x=1798176902;
+        d=1e100.net; s=20260707; t=1797572699; x=1798177499;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HbtzgrQMBAv/AVuG2yMRrGxz+DQZqp74/ylzLoJn8lU=;
-        b=UdwITX6mvTIiFVHGW10sxOeaiLWu4ZB8sy7FTRiy4PrPstLePh9FHuoGFAuCJWdfiX
-         VfJhH4TG+lIcFJ25WYvVWeJLG9mQJALjIGT9bSZUfvWIQB7uZK+xJP5kp2SWUAQXDsWD
-         3mxUyix9ApuPkniLfozK6ZADgjSq6eeSIaeBPs33w89AJbk1ptjAQ36waaMpgxMmtQFd
-         TBCWW/q8LueD/rufpL55jocmhBrFnGcJ50WcF85aUjZbUV88osLT8nQevVd4k/815U6T
-         eXtki58D7UQcl/t3tFGkbc3/jFJZRSAnpoGs3kus5eQLxYsy/kUY3dVooX89Z0oe0bGG
-         S68Q==
-X-Forwarded-Encrypted: i=1; AL+hErF/OdnbQ6H+c3SuzlWPSQox6eSx7o8CxSt1brQLFo6GlAH43Wo2XOk6fVun346jZwPiwt2gN090Eg==@kvack.org
-X-Gm-Message-State: AB4q+uGDA++7oWCUrfTd6m0NIief+luyVKr5F823b2wj1dZo6M3731jF
-	dokQzPUVlCbInKREdN7yFDAIEwC+cPlVsgOh963OoW6arc18mJjXjm3gDGlFgJtJ8qwoOmHyW3f
-	Wod7KZww84ZqXfsSSq/zqeo7rJxUvl3GHPByKB6UY2K8vL5Ix0Kk=
-X-Gm-Gg: AZFdTZdcDhIaEMv3E1gz0IfxzJLIm/kRu7xwXWRQ4gMMcormKQXmWaBLV5eiWB7dZvZ
-	/yNAfEP9ZtpwOyNGk2APWmcr4XWaGcT6pMPN9uE56aP/F1k1ho8lVbz1wUgMbTWi25zofR6dyuA
-	UnSR1QtEo3ASZ/JvWp9RQCAnuZiTvWbrcxro7pRbmtpHSysMfEeACuHhZmYlWbevs54fk4Np48D
-	tDBVEhSDhk8EyeqRcAuzwMdKGQB6ctyV5tLOCFCxSUUJd8f/NfWvxrfrcauFZV1MfoyzH3Usr2r
-	Vqsaak8JueK/ADsvomLZdVs5Nn+xaa7W+ANZy79j2klNZBwohUkqDRtojaI8fqla3VUtmPbj2z2
-	FsGfFB2Um34JqIsslUzLtoyKQ0ztJTLRqhYKvjCBPKsPiIGDR9I/xdMXLkOpOY8Vm/UHL5B+Tny
-	Vn5vsf67cFwXjQTQ0=
-X-Received: by 2002:a05:6512:400a:b0:5c3:384d:e2c4 with SMTP id 2adb3069b0e04-5c55ad8e6d6mr1203690e87.61.1797572102032;
-        Thu, 17 Dec 2026 21:35:02 -0800 (PST)
-X-Received: by 2002:a05:6512:400a:b0:5c3:384d:e2c4 with SMTP id 2adb3069b0e04-5c55ad8e6d6mr1203668e87.61.1797572101523;
-        Thu, 17 Dec 2026 21:35:01 -0800 (PST)
+        bh=U4ppQTLXODdgbSbd9gfwFPltD3dIi2+Qb6CRJ0EQZSM=;
+        b=BHaUURROhoRZt4koqnJRuFyFjzp+YUXdZUWoDA1uKjsyQBartniD0XRVZle/3J+oMU
+         P1xZluwQSiNOgw3aRP3lXqa9ZQOxxInCCGLr4lzA8XeSY+3P9OwvCt0IFmfEhyE3Yo/n
+         HSuIuyZ5j2DDQjMqem4clRu2VJLs4hqD+4U0gB7aPUzgHhkT3HDSMoWKSdm9AJWxR18v
+         3G5Pu+4Gup4XvphvtffG4KE2Y8gmPsOIpMVRGJYFqIeSWy+3CXWuf2wf6jKj6pn7UAk1
+         8C9en+QJv0/cN7rmTWcEJ8eh/HEXXM7P8tReYYwVPw09Jfe0efFUkXw28gSDxzbamPW6
+         TwRQ==
+X-Forwarded-Encrypted: i=1; AL+hErGzrtRVH02KIdejGKjgtYdx8mfrDVzbDS53oNQvuRm5D8bJPgffuD1GXwvfyku4eEbS/Dt7FmTz0Q==@kvack.org
+X-Gm-Message-State: AB4q+uHEYRX/Dfm+CRZH8V3VIcweiKAJj/+jW30/75vd98b8YEk3zXBT
+	C2nOKulHOW5qwOD9COMZlIiAmkzvrI0affJeqeWlg7kcN5GT6s/BUFq3AiO/OXkWqBhq0m8dNxA
+	pE1+ujkVr5TrPxgj/sQA2HLVOqb83iNGaqDopE8w6vuWk/hEmOwI=
+X-Gm-Gg: AZFdTZfHWCKJdmTrucfNeHMRQAyh4XU8KmUPLNDlk1wYZV8wxDRUYiLJ0IOW1CRlpHK
+	tn0SoUAuVvqJF3RnSrl6ODVsACQuGza72vRBrmdlKfTze9GFfs/vihOg4TgChl5OtixHsoHxnEZ
+	LfiAgHeJiLHNPG0ydlSmsSQ823YQP6ytNdSwsf8StXR+W8QkYKk1+/rcF6p8+2DMYr+JS2IufM3
+	dHuZCtS/iuvG2q0vh8A7lHiAeDG/7kNVqop5NVYvoRjdlljgVnIIUti1Yp6GBw3kmVZleVU+bMy
+	YdNkCUqp2HpwTosLDfXOd3j0sY8Q+YEv1WRyyCBcQ9NQj3Rqq6+vna+kk64gDFJr6Xtb/QVeR0g
+	Cl+R+nIyUkbqFQEkpK83eaTj3vM9Xr7zG9taL56pTsLkV9VdlznIXgYIaxdMy2EIVSFGlBzRugX
+	mmdbwgX3ClXBVWA6k=
+X-Received: by 2002:a05:6512:3054:b0:5c5:52d4:cee with SMTP id 2adb3069b0e04-5c5554ffe52mr1081560e87.6.1797572699303;
+        Thu, 17 Dec 2026 21:44:59 -0800 (PST)
+X-Received: by 2002:a05:6512:3054:b0:5c5:52d4:cee with SMTP id 2adb3069b0e04-5c5554ffe52mr1081554e87.6.1797572698777;
+        Thu, 17 Dec 2026 21:44:58 -0800 (PST)
 Received: from [192.168.1.86] (89-27-86-246.bb.dnainternet.fi. [89.27.86.246])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c540400246sm2202059e87.37.2026.12.17.21.35.00
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5403f2a07sm2279580e87.28.2026.12.17.21.44.57
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 21:35:00 -0800 (PST)
-Message-ID: <92d6b7fb-2777-475d-a576-8619212d6cc8@redhat.com>
-Date: Fri, 18 Dec 2026 07:34:59 +0200
+        Thu, 17 Dec 2026 21:44:58 -0800 (PST)
+Message-ID: <510f5987-2e30-4b69-8768-0b768e5e3735@redhat.com>
+Date: Fri, 18 Dec 2026 07:44:57 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v19 11/19] lib/test_hmm: skip only a dmirror's own MIGRATE
- invalidations
+Subject: Re: [PATCH v19 17/19] drm/nouveau/dmem: commit migrate_to_ram() only
+ after the copy is confirmed
 To: sashiko-reviews@lists.linux.dev, linux-mm@kvack.org
 Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  David Hildenbrand <david@kernel.org>, Jason Gunthorpe <jgg@nvidia.com>,
@@ -116,28 +116,28 @@ Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  Jonathan Corbet <corbet@lwn.net>, Shuah Khan <shuah@kernel.org>,
  Madhavan Srinivasan <maddy@linux.ibm.com>
 References: <20261217044208.3464597-1-mpenttil@redhat.com>
- <20261217044208.3464597-12-mpenttil@redhat.com>
- <sashiko-outbox-276723@kernel.org>
+ <20261217044208.3464597-18-mpenttil@redhat.com>
+ <sashiko-outbox-276729@kernel.org>
 From: =?UTF-8?Q?Mika_Penttil=C3=A4?= <mpenttil@redhat.com>
-In-Reply-To: <sashiko-outbox-276723@kernel.org>
+In-Reply-To: <sashiko-outbox-276729@kernel.org>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: WtC6mgjG3n1qwzRdI2HZ6mx-jEKnvPh6JJlQnMVMGuc_1797572102
+X-Mimecast-MFC-PROC-ID: zGDiAhgjghS4YwwTTJz9SZm31kUa57HkuncZo2JtRcE_1797572699
 X-Mimecast-Originator: redhat.com
 Content-Language: en-US
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam04
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: A6BDD1C0013
 X-Rspam-User:
-X-Rspamd-Queue-Id: 1C32A140005
-X-Stat-Signature: gphuurf8qtd9q58ctu6gsg3h8tt78spy
+X-Stat-Signature: efdeeoft4gif1jked8fw8n6pe3e5ds77
 X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797572105-575594
-X-HE-Meta: U2FsdGVkX18/EXrfK5iItZmsMs4k6O5yCyx/JVougWhGUsr8aP+fyLweqL4NXnyUCDj3zbkLvK3DkicV9iw12zCbYEa/llBMz+kZtuqG/Hp0lulEkOLwZdR+1Fd5eZSYpPC+zMGVSs3b6YoDgTvcd2uQQwPl7argWVIMK7fwksRnkTbtrPG9+PKwpYrvkx4IZ82a31Q9AQEtdQCLOT0jXcAJmpUk0Vt8DBdqTpJEP4i7BhIH+hpWlDiT8bG5cqrCBpEzV+K7TpsHG7GgSIjNFrWnGLJCQ9EUCb0i7eEhP+JYO5F9QYrzYUfZyWDtj6cg/ahr/ocCeHlzm3A2CCnC3o1cCjOmsdSTCK6iFAiYa3MAZOSbAHQ/tXTYEijpmwpGA2y9EfBsPlqhlEm1C25793igicQQ/W1ZKmy6eGAaguYTjS+j1xaLpKrqPLA8eokQAnclXqYRSlB5guTmAVBweH4uo3uV4hvphFquU9ZvGLyBboJhNNBApfJAz6W2mfuIf8bdzgDaXz2j2+9C9Qa6E28hkr6JJ+dOLVUY3r+M1Z5gfAyWVgCQwIGRJPvXFT2TJzXzArt7WOf64pzNifuKI9Wjyg7G0JXPbERqbMP5VNeJ4Kapggu64RFKVOi97x3Dc2fl6V29/Swm2bz64aepPtahh1Xrs8e74IMDQH9rvibjw74SOoFWSp/E2x8x6rACZ4PyTlP/nNqzdTlMIpD0O481RwX1Po/FVtCh2DQh6TkTiMBf4zGlewRl9183R8PLG8s24RN5ubLDXDZedJBuS046q16ZZbTSDM6U5VWk5jdROCs+UOd76NfL3jD/gI0ve2uf22WMLWR6rpPUqIgQInT5e0gIYOsT4DOYmSrnMdiI+C+ctiBkya77wrS/9whtqDplX8fkbckQFz8BdqZp5RVCOgjSukQRp3/10mJ+6bYz3MSjz1Skbt8Hy/90ZNcM7LmSi9PJDjKDWOQ6SJn
- 3eLVw0DF
- rcpDeNCluCjIAL26B9KduYOs2Hfy1zFkH2K22BFEsrLg2rdUNCctv3fpDcbUC9HAX9VOPfbIwaasFf3/1se10QSdwe0kJUvffRZtU1mn+HBw3021MigA/hYlE0z2ElxI9y3PMTMxiD5+jm/S997CbeFrySq+w7SdFHb3x+cXPr5x/5e1MNdxKYThoymzH3lUA79nl8WTSBb5CrLK0HE0hl+RME4Ln47ZtHyHNviQSAWEWkpuQf6vfpZ6j9wgt1SmYegM6gV/P5qYAblLCDmJd+7WksOqRI53JOYix6KYOG+E0RejBdoN06OIjk1tMISHa/tLsewWJ3mGUDuJvsv33M6leAyvHjU/VtjFS/VtWt6vf4Hkf3rQ6CTJnKv8N7Z562SxbQqLD7+JUAVtwEDPlbWHFRhZIoRhyQFbDwMEywpZf3zLBU6trTbz71OiT36xl/KjOYtQ7uDR3VNcN+Jymeua62RIZrn6hGkZkgdU9l4eK7645GJ6kZ2yT3erFuacr+jWdjCGWgh4Z/MR1e3LJlyfoj5lkHEOJLkolG13qbwTyRYLFC2avsZ6YxSeqf/8kovPIsreRsMCTDBCxrjXHRUlDBOlzLg8vCSnTlf+irZndHC+Tl+6DyE/Fhhp7OokN+zTzoaDMzhpAtGhs1QbLc4+lHjLEKiNfS3DacQXs9+glRMOtWM+zF6IhkRcoDm2QPW6KGunPXjzubGg=
+X-HE-Tag: 1797572703-553280
+X-HE-Meta: U2FsdGVkX1/o1OjIwda4z7Grkwf69KzpybrVHkqrja9q8n6/xFoI7Pxkx0ZtvFUVPJqiEIB+WrzPPooMNydAq8flrFXpX/tXQ7sQlVr41eZYZiM1HCbBfZO0d4f6/Mv5Emg8rVBiitIiHc8uhl5xNilQ9fDsyfpfT/FcemdmNpf9IuaStB12VkGsKmlLHqkTcf88b0QFQckhNzr/03fAMvxvEBZRQyjtp1qP6Mwb4KNHfMqY927enyKGk1PLcCSWua7Jt+KEnMwu5J1zFc5ppMmVi1aiC51Q0I4CAq+nTX3qoqDxFlVJCu77Clw5pEPA7K423BQ2McyD26674ZM73L9HOuK5iTGNjH/9O+gx8ivh+7d9tgUmNoZQZLv/UMMGbN+PvLxszAzrhcVYnFUQaN+VxVhiYOtJCvqr/L2LnFvr5iDT+mQN7cMg4O/FkJkVDiJCtUgckJKTONLDLJWtVK+oNllOC/FnO3lBEKdXqTo5v0CCE6zU4lCx2bqXPpNHwgJhd6A6dQswb4ISlFQ2KPIC6902fZ6wVIjYozxkmkDUWOUzncgDQkDnWhvZeTgKVRoVssi+FTU1F+OtWu2R3c8QZ2VAWweb79FP9KShFaI5r+RlAQ/wvUhe2SZdpWlJv3KRkgC+eKNCIODBY+CGYVl6PUNpns8GdpgznGG2CGUEEn89YDS57ZcvTEWAFcqoPYudVjMLFH46Grruj03eiYsZfAPRfv0RNknpgaF6/Ds5viBjsVRhM6EvPW94TSykQq7zEsSOhdgBfCqHw53IalV8oJXUPxxs/b8LkNoazlf7hRSUSYVVCk+FEsh1umhEaSkcKndNB84mCH6bnKIc807F7zv0VdXNuIsNvf7BFet+yM38a//Vi1hebT/xmHQfnhez8XPcKZvJ3hXUPJEZXvsqh3kEIx6V6ButCylfcMNTfQqJhebu7J9eeS6XSY/p3sV4EcDcen9HW7vs9qy
+ pcgJNxZT
+ BmdPacwXCygEMM779EsP1N43puhXQ1iMgo+nmYyM4Fdc0VD7CT1Z5NDULk+J8FzoPxKyWTRgLC53xNuqJ8zffNL1mZisdMfUPe3E0s3dyCgPmPkEyYQCQ7Bl0NQztmKNGQXY2DudCNKW3sge2x6yiHto+bYi58kXnRyoK/4005xiDUPBrUpLLNH1aRKA6tLdx/LFudNjMAGS6oq1aeLt9KFl39v1VD3SnMJbPGsvcQbfIUBwQcRP5QPk9GKkFnk/cfC5mgfublRueH9xM8H6GpVr9mVDyCOwtVsPC3lE+zqjJZuQzE6Rt1d9U4RSnfGDmq2NgcUQActYA9Ql+GDV6MU9tkN38+MMo8e4XkTXbGJlmBrzwsTCuC5KlWX+YML1Bi1Q7sEag9hVlZyMtTU/19UDyMghakUjwR1uTe3ZpppYRS8ZEf2JgVe2Bg4QdUKHWzBdrPWn+Mifvz/0+L05GB3EvF+8+oUbscp4tIGYj5jAocK9I3wgx7rXAJbhNTwysGvhj8kSZsKk4Sd7L0ut+h2pzVzgpBpkE/YCDg5o3EVzVr3entbvB+qbkcvrxZt8Nr1qkospMqs+kcEgU1pOhrUCnYqHCY70xlClxjAr2VLT+/aLCaJkAVhFxpzdhotJINCbjeA6o16nBl50y0zLQvtLIcPZSIlqvIlinLURvkzAj3Ugt+QV9rcpODvDAt4SE+TUoSjE+ccfjq/U=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -151,96 +151,87 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On 12/18/26 06:44, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] lib/test_hmm: uninterruptible ioctl_mutex held across copies
->   and uffd
+> - [Medium] drm/nouveau: unbounded folio and DMA leak in
+>   nouveau_dmem_migrate_abort()
 > --
 > 
-> commit 91351e489d4b90819a907122f344974d2d2dfbfe
+> commit 9c1168da5ddeb287b6e798d13b249b09bef4cd2e
 > Author: Mika Penttilä <mpenttil@redhat.com>
 > 
-> lib/test_hmm: skip only a dmirror's own MIGRATE invalidations
+> drm/nouveau/dmem: commit migrate_to_ram() only after the copy is confirmed
 > 
-> This commit records the task running a migration in struct dmirror so
-> that only that dmirror's own MMU_NOTIFY_MIGRATE invalidations are
-> skipped, serializes ioctls per dmirror with a new ioctl_mutex, and maps
-> the backing page for device private pages in dmirror_do_fault().
+> This commit pre-allocates the migration fence, holds the copy channel lock
+> across queuing the copy and emitting the fence, and waits for the fence to
+> confirm the copy before committing the migration in
+> nouveau_dmem_migrate_to_ram().  If the copy cannot be confirmed, it aborts
+> the migration so the device-private PTE is restored.
 > 
->> diff --git a/lib/test_hmm.c b/lib/test_hmm.c
->> index 545e4d39e6214..914dc212f53e2 100644
->> --- a/lib/test_hmm.c
->> +++ b/lib/test_hmm.c
+>> diff --git a/drivers/gpu/drm/nouveau/nouveau_dmem.c b/drivers/gpu/drm/nouveau/nouveau_dmem.c
+>> index ec6332d7d5b3c..218e016475f07 100644
+>> --- a/drivers/gpu/drm/nouveau/nouveau_dmem.c
+>> +++ b/drivers/gpu/drm/nouveau/nouveau_dmem.c
 > 
 > [ ... ]
 > 
->> @@ -1634,6 +1659,7 @@ static long dmirror_fops_unlocked_ioctl(struct file *filp,
->>  	cmd.cpages = 0;
->>  	cmd.faults = 0;
->>  
->> +	mutex_lock(&dmirror->ioctl_mutex);
->>  	switch (command) {
->>  	case HMM_DMIRROR_READ:
->>  		ret = dmirror_read(dmirror, &cmd);
->> @@ -1676,8 +1702,9 @@ static long dmirror_fops_unlocked_ioctl(struct file *filp,
->>  		ret = dmirror_read_unlocked(dmirror, &cmd, 0);
->>  		break;
->>  	default:
->> -		return -EINVAL;
->> +		ret = -EINVAL;
->>  	}
->> +	mutex_unlock(&dmirror->ioctl_mutex);
->>  	if (ret)
->>  		return ret;
+>> +static void nouveau_dmem_migrate_abort(struct nouveau_drm *drm,
+>> +				       struct migrate_vma *args)
+>> +{
+>> +	unsigned long i;
+>> +
+>> +	for (i = 0; i < args->npages; i++) {
+>> +		struct page *dpage = migrate_pfn_to_page(args->dst[i]);
+>> +
+>> +		if (dpage) {
+>> +			folio_unlock(page_folio(dpage));
+>> +			args->dst[i] = 0;
+>> +		}
+>> +	}
+>> +	NV_ERROR_ONCE(drm, "svm: copy not confirmed, migration aborted\n");
+>> +}
+> 
+> [ ... ]
+> 
+>> +	/*
+>> +	 * Commit the migration only once the copy is confirmed. Without a
+>> +	 * fence the copy can't be confirmed: treat it as failed.
+>> +	 */
+>> +	fret = nouveau_fence_emit(fence);
+>> +	mutex_unlock(&drm->ttm.chan_lock);
+>> +	if (fret)
+>> +		nouveau_fence_unref(&fence);
+>> +	if (!fret)
+>> +		fret = nouveau_dmem_fence_confirm(&fence);
+>> +	if (fret) {
+>> +		/* finalize restores the device private pte, data intact */
+>> +		nouveau_dmem_migrate_abort(drm, &args);
+>> +		ret = VM_FAULT_SIGBUS;
+>> +	} else {
+>> +		dma_unmap_page(drm->dev->dev, dma_info.dma_addr, dma_info.size,
+>> +			       DMA_BIDIRECTIONAL);
+>> +	}
 > 
 > [Severity: Medium]
-> Can holding an uninterruptible dmirror->ioctl_mutex across the entire
-> ioctl switch cause unkillable hangs or a deadlock?
+> Can this leak destination folios and active DMA mappings without bound?
+
+Deliberate and documented (see nouveau_dmem_migrate_abort()): with the
+copy unconfirmed, the engine may still write the destination, so it
+can't be freed or unmapped safely. It only happens with a stuck copy
+engine, which needs a reset anyway, and it has never been hit in testing.
+
+
 > 
-> dmirror_read_unlocked() passes a zero timeout to
-> hmm_range_fault_unlocked_timeout(), which can wait indefinitely on a
-> userfaultfd handler, and copy_from_user()/copy_to_user() in other ioctls
-> can similarly stall on userfaultfd-backed memory.
+> When nouveau_fence_emit() fails or nouveau_dmem_fence_confirm() times out,
+> nouveau_dmem_migrate_abort() clears args->dst[] without freeing the folio
+> or recording it for teardown, and dma_unmap_page() is skipped.
 > 
-> While that thread holds dmirror->ioctl_mutex, any other thread calling an
-> ioctl on the same fd blocks in uninterruptible sleep, cannot be killed,
-> and can trigger hung-task warnings.  If the userfaultfd handler itself
-> issues an ioctl on that fd, it deadlocks permanently.
+> Because neither failure sets dmem->migrate.chan->killed, a process catching
+> SIGBUS and re-faulting the restored device-private PTE can repeat this
+> indefinitely, leaking up to 2 MiB of host memory and an active DMA mapping
+> per fault and leaving dangling mappings on device unbind.
 > 
-> Since only dmirror_migrate_to_device() sets dmirror->migrating, an
-> exclusive mutex around the whole switch also unnecessarily serializes
-> concurrent non-migrating ioctls on the same fd.  Using a killable
-> rw_semaphore (write-locked only for migrations) or keeping the lock out
-> of user copies and unbounded waits would avoid both issues.
+> Could the abort path latch a failure state so later faults bail out before
+> allocating new destinations, and track aborted entries for cleanup on
+> device teardown?
 > 
-
-
-The mutex makes the skip safe: the invalidation of the one migrating
-task is skipped without a sequence bump, so a concurrent migration
-would overwrite the record, and a concurrent READ/WRITE could map a
-page that is being migrated away and freed.
-
-Waiters would still good to be killable, yes.
-The migration ioctls fault with mmap_lock held and without
-FAULT_FLAG_ALLOW_RETRY, so they never block on a userfaultfd handler.
-
-A plain mutex keeps it simple; this test module doesn't need concurrent
-ioctls on one fd.
-
-Folded into patch 11:
-
-diff --git a/lib/test_hmm.c b/lib/test_hmm.c
-index c25fc6ded0c0..88fb231e41d4 100644
---- a/lib/test_hmm.c
-+++ b/lib/test_hmm.c
-@@ -1866,7 +1866,8 @@ static long dmirror_fops_unlocked_ioctl(struct file *filp,
-        cmd.cpages = 0;
-        cmd.faults = 0;
-
--       mutex_lock(&dmirror->ioctl_mutex);
-+       if (mutex_lock_killable(&dmirror->ioctl_mutex))
-+               return -EINTR;
-        switch (command) {
-        case HMM_DMIRROR_READ:
-                ret = dmirror_read(dmirror, &cmd);
-
 
 
