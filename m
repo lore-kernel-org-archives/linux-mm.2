@@ -1,147 +1,117 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B79B4606A32D
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 12:00:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3AD25606A337
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 12:00:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=armoriq-io.20260707.gappssmtp.com header.i=@armoriq-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=N0GvDSUY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VdSa0Prl
 Received: by kanga.kvack.org (Postfix)
-	id 9D3196B05EB; Fri, 18 Dec 2026 07:00:08 -0500 (EST)
+	id 1BD266B05EC; Fri, 18 Dec 2026 07:00:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9AA8D6B05EC; Fri, 18 Dec 2026 07:00:08 -0500 (EST)
+	id 193FF6B05EE; Fri, 18 Dec 2026 07:00:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8BF9F6B05ED; Fri, 18 Dec 2026 07:00:08 -0500 (EST)
+	id 0AA096B05EF; Fri, 18 Dec 2026 07:00:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 584186B05EB
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 07:00:08 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 9A99412063A
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 12:00:07 +0000 (UTC)
-X-FDA: 85556960454.21.8959AB7
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	by imf31.hostedemail.com (Postfix) with ESMTP id B3B2520005
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 12:00:05 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id D62FD6B05EC
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 07:00:18 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 4E46FC0750
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 12:00:18 +0000 (UTC)
+X-FDA: 85556960916.11.3F4474B
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 9A9902001A
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 12:00:16 +0000 (UTC)
 Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=armoriq-io.20260707.gappssmtp.com header.s=20260707 header.b=N0GvDSUY;
-	spf=pass (imf31.hostedemail.com: domain of harisudhan@armoriq.io designates 74.125.82.170 as permitted sender) smtp.mailfrom=harisudhan@armoriq.io;
-	dmarc=none
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VdSa0Prl;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf31.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797595205;
-	b=MdjyX/jv422mL8ER00gFCpMrDYshlFjIUaSu6Y81liMYezrd940MRJvuIgo3Zj7dcJ6rYc
-	oVwgI+USL54x60gek95A2fuSlzrMumdkdBmuHxHamzoZUfnJKUnd01Gh9xjAARgnDs1Z7V
-	F41Fkpq2G7pDG5Liiu9yj7p83Uek1Wk=
+	t=1797595216;
+	b=KyzsKaqjjVeUJ9JWHgL7r3b2LOzW2Ufip5kjybB3tr8x7kI2vbVh3NDCNLREkw3XoyLT9H
+	BFlFUFZ3IWoluShFpVWW9VkwBfQj667AfoJRceFjXXSTEexBJoeZoT3WuOh/1bCXUJvtTc
+	m1hAHhHjzv71hS5lwmR3V8eMc7AgUjs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797595205;
+	s=arc-20220608; t=1797595216;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=tWX16Owr0o3D+xB2XEyyUKHxJ90332fQtzPxUSxgCKg=;
-	b=qagawLF56E8NEPpR+MSaU0Tn3/VCAujZrqUJAbiq6UOdpCzrBFtuon1KcajRZjBd2Vke7J
-	/NC/j1w9jXv9Vne61N9/YIZJ6y1z0tE4yLUn5T9Ug8zL9XiFEwC0K9U649IlEM9ydfqZdu
-	n5ZKsD/ji0XG9vz5PuEHsYI3JeLOM8A=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=ie5UaAzh5kh5l8trgqr514PWojHAIc6Zj/6/d0Tfwbc=;
+	b=JbS8Lng9TmSVe8pPivzIQ2ULF43qtzkQEtFesOim09Nsys4gc0Z9RY/qPQnSFYkWrQp6sy
+	aE+4HhSigg+uHcBc87A4iWiut8Ir+CbyXk9LBtZncB5zfqmO59/MzUIOqy8YYbDpquIRi/
+	pGjDvTR4uzgrPWzkFerN0oqBhpuxfLs=
 ARC-Authentication-Results: i=1;
 	imf31.hostedemail.com;
-	dkim=pass header.d=armoriq-io.20260707.gappssmtp.com header.s=20260707 header.b=N0GvDSUY;
-	spf=pass (imf31.hostedemail.com: domain of harisudhan@armoriq.io designates 74.125.82.170 as permitted sender) smtp.mailfrom=harisudhan@armoriq.io;
-	dmarc=none
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38692f62b22so3398380eec.0
-        for <linux-mm@kvack.org>; Fri, 18 Dec 2026 04:00:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=armoriq-io.20260707.gappssmtp.com; s=20260707; t=1797595204; x=1798200004; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tWX16Owr0o3D+xB2XEyyUKHxJ90332fQtzPxUSxgCKg=;
-        b=N0GvDSUYJxAoAVh/RqrsdRCInCm4/zg9G5NruTHLZ9xzm0yM1DWfPJRunlbOFzN6XZ
-         amA/09Q+dfL8Qi+6l7MkjYJuQBnew+GfjNOhRkESNFh65bvVaRFHi2Qfnyki1DDM0x7Q
-         Z46pS8XiVrFT7kp9Bc8UbDJBHV93j1JAOMICqruLF0r1W7ECHvUwF40L41BMBMHAQ5h4
-         tsXPivvANVAVZXlnAXX0gpGaPTCV9Q1YFZku9I9OZatZTWGVhnCuyl7++KCUHx5SpmZ1
-         NKIMmMnPIbD8sL5Y64FHWrUebeqvmGkiqrDilXc53u0faJGj7mtfGMQa2PnKR16kePkJ
-         RzLw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797595204; x=1798200004;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tWX16Owr0o3D+xB2XEyyUKHxJ90332fQtzPxUSxgCKg=;
-        b=GNs5APPESs/lPnBUcE2AqeYn+n6z4e/7AOR2bF6t0FeFBkuTKNgZLCJc9Wd9T1HqIk
-         DqSR4hpxYd56uIWU902307BdqPleGfgqwjyrqy4ngoGDnrF2sYlRj3eQ5bC43lObKA/P
-         2xux2EzHpTJqwkSqL9vPnU/vfqNQgbMgQi3zMFgUxTWkJzYpI/oMvMPlQCj+dOd65UZ1
-         EKYNXgJmmQk9LFpoOsl4EB4Hp2x0nPBdgg7H8y64oT8mDhUnacK2K114coS/ndAMG1en
-         q/GwgX2xiUDqgdPq9HFff4SjhzUEAaQ3Be6eDoV0LJLWo6XXIZKiYhHJlFHKpL+QxVhE
-         UsaQ==
-X-Forwarded-Encrypted: i=1; AL+hErG+cD59UOifG/vLFcxf5zS2TRWaYfdVpXQKjTDXKv6MaH0Ya+tYv6aZeD9YuEZ8F1P95iq8Joe17w==@kvack.org
-X-Gm-Message-State: AB4q+uFVW3Uj4dxDuYQvIo4SpArzIieHOVWXGieDrFepTJkWoOIuwOpE
-	D39A2Y+ItizZ2mxadQBTqhvsSx0BU9JtjqZTi1eWjZ9+lFzrK2WrJ8SBUj6a6BcPvms+
-X-Gm-Gg: AZFdTZeWIWPG29BcZQzMlNr3+p74pfCuvNTlonjGgQGDHW7F7g2D9v9h84WLNdGdKfR
-	CYM0XyLvjuVTOuBrPwUd5GM5StF8E0iGKepy4Xm4YYSXlaL4+8iBVEhSXWRRdUmMmCMFNRv2/AA
-	q9q5gQF95bCzOINelNREH32o3D544wqr5TRt6MMoigplATAhL38Z1by6ivXu2WjBgRrniDMnXDY
-	YB4cIl5At45vw3JTiq7xTW13rquTGm7Ljr8gDqnF5tJJ03GyoiJWhDcAQIsuOYqq5amBtU0PzTq
-	Jz2gUHNfm3l9uDQfjhBmclfD/FlwIfFd+F4qhhVYbfSnyIbdiDmDeujgK/6XWM1O7qh8g8gHAny
-	ic9orVdIE+FArqWZSGc7j5LKKOTFRrxHi8PgJ74HD6s7UaEB8LGdICfgSvMXsjGhqD0+30CxL/P
-	sBdELA7hgY6gF++MbUXbSjDyl37rQ2FF/yr/6PtLNfnhqaq53WTLQffi3pv3IVOKwrnvTbCSPDp
-	AYs7uGpzOM/Vb7a5FXzT3XvHXFETMKlBPLhMufLuhzGvRUaBwWh9/AIytPia598BY06vDo1sXzJ
-	/DLJZUaPqCKTuELchGgnEtQ0Tsp8W4XTJ58lN+vUY6UDvLm+WvOVLafQINRRGgq2iie4YXNqxEB
-	jKbotSfYep6RwqKRassY/etp5otO3xUBPMdT5zgxnLrpIjTX8kB5FOnq1N7wYWIfJq/Rv1vSnBR
-	6PI4IrdyACFh1S1WLPsR4UZ+BK71OUm9UBVEKt0mpH4l8Nbcn+GfdfxyNb
-X-Received: by 2002:a05:7300:7fac:b0:38a:43eb:5cfd with SMTP id 5a478bee46e88-38a72598f19mr7432405eec.10.1797595203971;
-        Fri, 18 Dec 2026 04:00:03 -0800 (PST)
-Received: from localhost.localdomain ([2409:40f4:404a:aad2:c1ea:adf2:e4c7:32ea])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a619ea61esm26496707eec.2.2026.12.18.03.59.52
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 18 Dec 2026 04:00:03 -0800 (PST)
-From: "HARIHARA SUDHAN. R" <harisudhan@armoriq.io>
-To: bpf@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org
-Cc: "HARIHARA SUDHAN. R" <harisudhan@armoriq.io>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Ben Segall <bsegall@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	James Morris <jmorris@namei.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Kees Cook <kees@kernel.org>,
-	Ketan Bhardwaj <ketan@armoriq.io>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Paul Moore <paul@paul-moore.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Vlastimil Babka <vbabka@kernel.org>
-Subject: [RFC PATCH v5 0/6] security: introduce Kernel Assurance Plane
-Date: Fri, 18 Dec 2026 17:29:41 +0530
-Message-ID: <20261218115947.11385-1-harisudhan@armoriq.io>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VdSa0Prl;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf31.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 1CF8162709;
+	Fri, 18 Dec 2026 12:00:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A77D01F000DC;
+	Fri, 18 Dec 2026 12:00:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797595215;
+	bh=ie5UaAzh5kh5l8trgqr514PWojHAIc6Zj/6/d0Tfwbc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VdSa0PrlkBYvikChHkB4AfGENudW6toRkVD10jgvoUeKnKv3aFcbIVrQF1WIKhbYS
+	 R//3b9B3FaSBDe9BZJItrhoRZTdiZFTAgCzdkM8Asu/oPuwEwFpk++Q5JOobQtUWPl
+	 XwZgME6Eutkcsn1H7M9EXb6Nm45WH47TFpZTMZRti/1kgCXW+Dsu/UY1AoRheKQAj8
+	 /o/18zvO+t1qNFhfydGdEjebbkOzwBqcV0Clo2mB8t30nLG47imayArvF4wtyk2eVn
+	 EwRIuZ7D9s/6WRBizYkdWGKpixUIMDlolf03Nux6yYxRs4VO6zvKdHDS730tbb5lVL
+	 9B+EExTC2r3Kw==
+Date: Fri, 18 Dec 2026 12:00:03 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>, 
+	Xiaokai Ran <ran.xiaokai@zte.com.cn>, Oscar Salvador <osalvador@suse.de>, 
+	Dan Williams <djbw@kernel.org>, Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
+	Suren Baghdasaryan <surenb@google.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Hugh Dickins <hughd@google.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	John Hubbard <jhubbard@nvidia.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, 
+	Wei Liu <wei.liu@kernel.org>, Naman Jain <namjain@linux.microsoft.com>, 
+	Michael Kelley <mhklinux@outlook.com>, Roman Kisel <romank@linux.microsoft.com>, 
+	Dave Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+	Anshuman Khandual <anshuman.khandual@arm.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, Jens Axboe <axboe@kernel.dk>, 
+	David Howells <dhowells@redhat.com>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
+	Jan Kara <jack@suse.cz>, Muchun Song <muchun.song@linux.dev>, 
+	Dave Jiang <dave.jiang@intel.com>, Steven Price <steven.price@arm.com>, 
+	Rakie Kim <rakie.kim@sk.com>, Mel Gorman <mgorman@suse.de>, 
+	David Rientjes <rientjes@google.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
+	Vivek Kasireddy <vivek.kasireddy@intel.com>, Wei Yang <richard.weiyang@gmail.com>, 
+	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH 03/28] mm/migrate_device: fix splitting the fault folio
+Message-ID: <ayUgEAK62VUFj7gg@gremlin>
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-3-294d43c772ab@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: B3B2520005
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216-fixes_core_4-v1-3-294d43c772ab@kernel.org>
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: akaiepdijcs7n75my4u5gea13nf5thwn
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797595205-522963
-X-HE-Meta: U2FsdGVkX1/TraTtFNCqLsWqlobqPVvwH/IoKwx0XIKbOli6ElQcyUHwCyR3Q7u9ooXPo0qDt4LWS6eYeG2UL4uTyd1deAinUCTAS+aYCyuMIV3gKTdhJ5TSuu0pIBIal9975xuppkW4kWG3Is/Nigpto7o7WNMG98vKUu+juL4tIo7dqD/zQLjGV1XzR8zXCGlm5g+QiR/gsf7eg3+AjDAXIFKU+Wy5pKk+9WRBzSXLGfht83eODefJWIyCarSZrXdhhxu8Di/GBhk78Ri5j2AkI0ia3rbfPg01/4AtR24gsu60bpnqrTIxfU6QiIoqb02KGmuqHEkQ+mYpufGBD5oXBYawzOsODVxSx1jKaIFcKqqmJOh9fQdC4Tk/+V/+bligiWfuA4epHb3bRziTarpiOJfalPZ55gk2cEjGq/UVnDjT8xRJbBtLIkN2nSiE/zMAmp+RL4oD/jCiR4kFeU9OZD+SPVHbWMIAe4L2kG3WeV4lY/3wbQ6o1levwIP4hCc+dY2WqC6yyY5s7n3mgyPSqhZZaOEH95U3X2IQEDz60qgheUGBKkmtGm5KSu1egRuvOBkXGc/BWm7Lxxr2d58wE4Qi0Jpw8m+ge0mbGwz8FpQvoOxiEQlTKF89FddsMlnI7WprCImH1GZMk7v/HGMUU3YJ+40sQeIawZt58R9MPWuwJMKPpJ484pWikWN5vte+caRiWj3Iocn87qeMXUZYXdeS/BhF6x+kQ1EvgKydK/qneQWDEWLJxdPoFXngVTFU9aZO1WDoVeOLbdHyO0inJtNigpCSElLgG3Ne6DiC6PSdOCHRK4K4Ok8dvZn81mA4zEulg1TZAGJ3tjrMiLY8Q7EONxQnxnNYo0x7UUMqvHpALHvj3F/NPqI+4YQKwMEr16wh8O12SAUyaWvq3jy3d/U4sGDQOtiIzZ4ZlUK2yEkTjFl3s6YDjg1tFBRj69tHcaKDojgOdSmUyEb
- biTYm4b2
- jGFNVvNbypWX+dX2TLD4UXbYgH0Q9fLhsrrSPIncssfpHqdYEeg/086Gv6zyNSSdlszI5ZB0EDoGLKuQaCyiaFnmeV59DTMOBNrYum+CdWhAv75cFFHnRljo5tnSE+Zn+Iro3WWdzi1R5DAJfxfG8EGfljsHaPxXoGKJK7j5OG3AeQB3n4mlpjtJYdeVPMPt6BcM7iC4l1kGZo8yu91UD4JlOI3p1v/ZpMBAo0sHa6EXjj2gI/c5zJUe04CyEzILfUzdXfJC/IzN8ove5Dj9TZK9KAUeaPFxZHVjtgWl46wo+rUmnJ+L6fuEkju0Q7M2hBCfTmXRk5Fs81KtoDy9wDkKcfYTz7QcajrxfOkVzV484J9/N6bPVNZtTfNVaj48c8xaxrUDeXsxREAoCORHuL2jnTVuReLXK1GBkKIfXSfX6cVQMR/J4UsGW3Pi0LJfKNKZrgm0r2YXXgCtpMd25hdfjE74gxUmgSt68gcmgSnJcNGwhGEJXNfRxa+6ZfjInJhb8Rypsie9ukiS2aUXYkO0ntryaRoxEe+2uHpAZ+tnm95HAqH9Zo8XI4dNHB/Yb+zTzCPvPLpVXy/dzhz9bYqhNOnNc3NvKBA9QfXiVD0EvtWU=
+X-Rspamd-Queue-Id: 9A9902001A
+X-Stat-Signature: uzupsfb4rgnrourtnwm9tqi5ttspkdq5
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797595216-101487
+X-HE-Meta: U2FsdGVkX1/JRVlPNd5jjx845O+HpdNgKzlq+fp/EHhOyRlccP+aggiwuLvZdl3/vh6wb07ILCTgAzllyMLqK3+8JIAqbqMqifVxOkLqAwp38arJHb+PKB9hppLA7hXC5zxuyjOC+mnqKhQzBdLb9MwSpRdjvpUboR0JWlvDkiY8FuxoHYA7Ia+jdLlwt55id1505bIn0DllSpCdZL/QLGhcVPx2+e5UyuY8xqkuzJt31ZiuERFNN1g+5jAZlWjXUEjCx9n5m3APlR82M7UAXcU232A0Vp0iRhB5IV5LvHo7no6SO1GG354lJLfSV3qs4p/Ryo9zYd+5C3u1mqyi9xuH4QeT08CC/JKCbD3tY4fam0/bODhTHd1LEbLaQG7vb9me7t+EENhTSRe1qhF3ea84rczVMqxf2Eu7fCxNdbcSzZqoEDvTt1LmxFVWaiWe4mdnkmoK1vg8BtXXqG6qLt75nlI318x2yFglAEh1lFyXIJAXrUJaRGpEayzyrcvUno0HzCze/LrZxx42uoUx8gUqVRI0hLCcqFIjMWkBfq2WXTv8PBwnIovaN9XTabCaCymucJUW8tvI3Qbgg+CiE1NRxflXikLronPfGUIunJ4HC9XDUoksBi+sBZTQMYAJyqUk9v2bxNoK4PgdNCeKdrcsr3qxHiYtVALvwymWugY0YOa6Ns5tls4rMMedsJLerYHKdkNVbCEpzo527zQUNKQ5hJXNbvf7f2rNjQqTX/9pemLY8cTeTvIztSezT/TzaX8y5uQsSlb4uGkrvp3F8sZVdyQ4BgdMArTlcJXZ3bycmUDVVFzuyQqR4V2gS8DzHH0Hp/5YzRNTKUd7IcHOcsQXJ6p8ovxs/4y7LFowiB3Vb0oQlYDruEgijF3Q4N30958eYQ2K/vVSXL+1MguRgpKM/HmPSCTMf15WpPryJbTh1qRAusmDjxR3acYK++qrlNfoI4kk7L4A2AfzeQu
+ jTYfrTkg
+ UBzn58ZiC2Tb1EByieu7gPfHNWiEHm6p/L2X3ZbQ0ddP8cjfgzIQLyvaDj0C0H9/933xN/SMOkvE1GcETuLjerbRwmPhketvr7NoSJzgtKPbIPQxHNV5avSplqIAHBWlnGf8URIN66xSE/9acOG20KJBbvVHx9IVQwQZE3lXj3AHrdG1Ddpsl0qtOPR+UzGVGI3C+vUGwfjPuvZFuEqxz+fOcXxEogjekr39B4mD3H8pq20rJaSySgaGUl+UmZibRBpzI9nsAig7v4Vm7xUH5DjWWW0RZkskS6Cytrv5BlSCtiLgslMbuhQajU+85E7Fy4bSaFJJutMjFuY5KNXuTh9NfdwudWUZumskvWs0a6z4tlK+3gXikeT00+ngPG4mG5W/VGUjQ2DHIU8YwS1EQzvHUaMlnr/ZljjWy4xxDCipJc9JAowi4dnCVXtaHDjy9bAGqsWbjr00+xG5LM3DTu3tsfd0b/xwppjobxiHmLaOqLMDboZN9Qb3TSSEnTXcJZ59gfDCI2JVXuRZxmsUe4YhmngqF2tmH6Fxq0VwgfsZp4Xw7cd9T72qrl15YxCb0BbrH52vG/tfzMQTev4qhvMC0od/EpGBgeIyZzFDYHvDxo9eJtl6Jbc6toQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,123 +120,159 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Kernel Assurance Plane (KAP) adds an objective-scoped authority context as a
-kernel object. An Intent Lineage Group (igroup) is that object: an externally
-managed authority whose lifetime is tied to an objective rather than to a
-process, a thread group or a sandbox, that a trusted controller can update or
-revoke in place while unmodified worker tasks keep running.
+On Wed, Dec 16, 2026 at 09:03:03PM +0100, David Hildenbrand (Arm) wrote:
+> When migrate_vma_collect_huge_pmd() cannot migrate a PMD-mapped
+> device-private folio as a whole, it tries splitting it.
+>
+> However, the fault handler already holds a reference on the fault folio,
+> so if we take another one, split_folio() will just fail. And even if it
+> succeeded, the lock and the reference of the fault handler would not move
+> along with the fault page. We really must use split_huge_page() on the
+> fault page instead of split_folio(), like migrate_vma_split_folio()
+> already does.
+>
+> Let's fix it by splitting through migrate_vma_split_folio(). Then retry,
+> so migrate_vma_collect_pmd() looks up the fault folio again. Retrying after
+> splitting makes the check for pmd_none() unnecessary.
+>
+> In migrate_vma_split_unmapped_folio(), drop our reference temporarily
+> around the split; the lock and the reference of the fault handler stay
+> with the head page, which is the fault page for a PMD fault.
+>
+> Factor out lookup of the fault folio from the fault page in
+> fault_page_folio(), so we can reuse that.
+>
+> Reproduced with test_hmm by faulting in a device-private THP with
+> HMM_DMIRROR_FLAG_FAIL_ALLOC set: folio_split_unmapped() fails with
+> -EAGAIN.
+>
+> This has low urgency, as no in-tree driver migrates only part of a
+> PMD-mapped device-private folio on a fault, and only test_hmm falls back
+> to order-0 destination pages. No need to CC stable.
+>
+> Fixes: a30b48bf1b24 ("mm/migrate_device: implement THP migration of zone device pages")
+> Fixes: 4265d67e405a ("mm/migrate_device: add THP splitting during migration")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-v1 [1] was the design document. v2 added the implementation and moved the
-control plane under securityfs. v3 [2] reworked the design document to answer
-the v2 review, and v4 [3] folded in the v3 review. This version fixes what the
-automated review of v4 found. The design, the model and the commit messages
-are unchanged from v4, and all three fixes are in 3/6.
+Looks sensible so:
 
-Changes since v4:
+Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-* Do not let an exec deny be slipped by unlinking the target first. v4
-  stripped the " (deleted)" suffix that d_path adds to an unlinked file, but
-  only for file predicates. Exec and execmem targets kept the suffix, so
-  executing an unlinked binary through its file descriptor missed an
-  exact-path deny under a broader allow. Strip the suffix for exec and
-  execmem too, still matching an exact path or a trailing-star glob rather
-  than a directory prefix.
-* Do not let a short IPv6 connect() skip the decision. v4 required addrlen
-  to cover the whole struct sockaddr_in6, but the kernel accepts the 24-byte
-  RFC 2133 form, so a connect() with an addrlen of 24 to 27 reached the
-  protocol without a KAP decision. Require only the bytes the target render
-  reads: up to sin_addr for IPv4 and up to sin6_addr for IPv6.
-* Make kap_blob_sizes static. It is only used in kap_lsm.c (W=1 warning).
+> ---
+>  mm/migrate_device.c | 41 ++++++++++++++++++++++++++++-------------
+>  1 file changed, 28 insertions(+), 13 deletions(-)
+>
+> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
+> index c7c7752657298..4f2f9f5576005 100644
+> --- a/mm/migrate_device.c
+> +++ b/mm/migrate_device.c
+> @@ -73,6 +73,11 @@ static int migrate_vma_collect_hole(unsigned long start,
+>  	return 0;
+>  }
+>
+> +static struct folio *fault_page_folio(struct page *fault_page)
+> +{
+> +	return fault_page ? page_folio(fault_page) : NULL;
+> +}
+> +
+>  /**
+>   * migrate_vma_split_folio() - Helper function to split a THP folio
+>   * @folio: the folio to split
+> @@ -86,8 +91,8 @@ static int migrate_vma_collect_hole(unsigned long start,
+>  static int migrate_vma_split_folio(struct folio *folio,
+>  				   struct page *fault_page)
+>  {
+> +	struct folio *fault_folio = fault_page_folio(fault_page);
+>  	int ret;
+> -	struct folio *fault_folio = fault_page ? page_folio(fault_page) : NULL;
+>
+>  	/*
+>  	 * The lock and the reference of the fault handler stay with the
+> @@ -222,14 +227,17 @@ static int migrate_vma_collect_huge_pmd(pmd_t *pmdp, unsigned long start,
+>  	spin_unlock(ptl);
+>  	if (!folio_test_large(folio))
+>  		goto done;
+> -	ret = split_folio(folio);
+> -	if (fault_folio != folio)
+> +	/*
+> +	 * migrate_vma_split_folio() expects folios other than the fault folio
+> +	 * to be referenced and unlocked.
+> +	 */
+> +	if (folio == fault_folio)
+> +		folio_put(folio);
+> +	else
+>  		folio_unlock(folio);
+> -	folio_put(folio);
+> -	if (ret)
+> +	if (migrate_vma_split_folio(folio, migrate->fault_page))
+>  		return migrate_vma_collect_skip(start, end, walk);
+> -	if (pmd_none(pmdp_get_lockless(pmdp)))
+> -		return migrate_vma_collect_hole(start, end, -1, walk);
+> +	return -EAGAIN;
+>
+>  done:
+>  	return -ENOENT;
+> @@ -250,8 +258,7 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
+>
+>  again:
+>  	/* The fault page is in another folio once its folio has been split */
+> -	fault_folio = migrate->fault_page ?
+> -		page_folio(migrate->fault_page) : NULL;
+> +	fault_folio = fault_page_folio(migrate->fault_page);
+>
+>  	/* [start, addr) is collected if we get here after splitting a folio */
+>  	if (pmd_trans_huge(*pmdp) || !pmd_present(*pmdp)) {
+> @@ -608,8 +615,7 @@ static unsigned long migrate_device_unmap(unsigned long *src_pfns,
+>  					  unsigned long npages,
+>  					  struct page *fault_page)
+>  {
+> -	struct folio *fault_folio = fault_page ?
+> -		page_folio(fault_page) : NULL;
+> +	struct folio *fault_folio = fault_page_folio(fault_page);
+>  	unsigned long i, restore = 0;
+>  	bool allow_drain = true;
+>  	unsigned long unmapped = 0;
+> @@ -981,6 +987,7 @@ static bool migrate_vma_split_pmd_one(struct folio *folio,
+>  static int migrate_vma_split_unmapped_folio(struct migrate_vma *migrate,
+>  		unsigned long idx, struct folio *folio)
+>  {
+> +	struct folio *fault_folio = fault_page_folio(migrate->fault_page);
+>  	struct rmap_walk_control rwc = {
+>  		.rmap_one = migrate_vma_split_pmd_one,
+>  	};
+> @@ -991,7 +998,16 @@ static int migrate_vma_split_unmapped_folio(struct migrate_vma *migrate,
+>
+>  	/* Process all PMD migration entries installed by try_to_migrate(). */
+>  	rmap_walk(folio, &rwc);
+> +
+> +	/*
+> +	 * The fault handler holds a reference on the fault folio. Drop our
+> +	 * reference for splitting.
+> +	 */
+> +	if (folio == fault_folio)
+> +		folio_put(folio);
+>  	ret = folio_split_unmapped(folio, 0);
+> +	if (folio == fault_folio)
+> +		folio_get(folio);
+>  	if (ret)
+>  		return ret;
+>  	migrate->src[idx] &= ~MIGRATE_PFN_COMPOUND;
+> @@ -1374,8 +1390,7 @@ static void __migrate_device_finalize(unsigned long *src_pfns,
+>  				      unsigned long npages,
+>  				      struct page *fault_page)
+>  {
+> -	struct folio *fault_folio = fault_page ?
+> -		page_folio(fault_page) : NULL;
+> +	struct folio *fault_folio = fault_page_folio(fault_page);
+>  	unsigned long i;
+>
+>  	for (i = 0; i < npages; i++) {
+>
+> --
+> 2.56.1
+>
 
-Findings in the v4 review that v4 had already fixed, or that did not
-reproduce, were left alone. The ones deferred are listed under known gaps.
-
-The mm CI bot reported a build failure on v4: an implicit declaration of
-swap_entry_synchronous() in mm/shmem.c, a file this series does not touch.
-This version stays on Linux 7.3-rc7, where each patch builds.
-
-The prototype runs as the guest kernel of Kata microVMs (Linux 6.18) and of
-Docker Sandboxes (Linux 7.0). In a Kata guest under nested virtualization,
-running the same binary unbound and then bound, enforcement adds 154 ns to a
-read and 787 ns to an open, while the unhooked getpid control does not move. On
-Docker Sandboxes, allow, deny and revoke were exercised on a real agent.
-
-Known gaps, where feedback is welcome:
-
-* Whether KAP should keep its own mediation or compose with Landlock and
-  existing hooks is open and is question 1; the current series is the
-  self-contained form.
-* The authority wire form is a strict subset of JSON and is experimental.
-* Decisions are serialized by one spinlock, and those that resolve a path
-  allocate a PATH_MAX buffer before taking it. Both are prototype choices.
-* igroups cannot be removed yet, and kap.procs keeps the pids written to it
-  after those tasks exit. A task's binding lives in its task blob and is
-  released with it.
-* A thread created while its process is being bound can miss the binding.
-  cgroups closes the same race with cgroup_threadgroup_rwsem; KAP does not yet.
-* Control writes need CAP_SYS_ADMIN. CAP_MAC_ADMIN may be the better fit.
-* unshare and setns call KAP directly because they have no LSM hook in this
-  base (question 5 in the document).
-* Deferred from the v4 review, each needing a design choice: memfd mappings
-  are recognised by path name rather than by inode; file-backed PROT_EXEC
-  mappings are checked at open but not again as execmem; ftruncate() is not
-  mediated; PTRACE_TRACEME is checked against the tracee's own authority; and
-  /proc/thread-self and /proc/self/task/<tid> are not normalised the way
-  /proc/self is.
-* There are no selftests in this series yet. Each patch was built in turn
-  with KAP enabled, and the series was also built with KAP disabled, and with
-  KAP enabled but networking and io_uring, or namespaces, disabled. It was
-  boot tested in QEMU with lock debugging (PROVE_LOCKING and
-  DEBUG_ATOMIC_SLEEP): the control plane, file, exec and IPv6 connect()
-  decisions, epoch revocation of a running task and kap.default. The two new
-  checks, exec of an unlinked binary through its descriptor and a 24-byte
-  IPv6 connect() to a denied address, fail on v4 and pass on this version.
-* The LSM ID is provisional and is for the LSM maintainers to confirm.
-
-[1] https://lore.kernel.org/linux-security-module/20261021165748.19304-1-ketan@armoriq.io/
-[2] https://lore.kernel.org/linux-security-module/20261110202246.274-1-harisudhan@armoriq.io/
-[3] https://lore.kernel.org/linux-security-module/20261123114308.8103-1-harisudhan@armoriq.io/
-
-
-HARIHARA SUDHAN. R (6):
-  docs: security: Describe the Kernel Assurance Plane design
-  security: kap: add the LSM ID and internal headers
-  security: add the Kernel Assurance Plane LSM
-  security: kap: add the securityfs control plane
-  kernel: add KAP checks for unshare and setns
-  MAINTAINERS: add an entry for the Kernel Assurance Plane
-
- Documentation/ABI/testing/securityfs-kap |  111 +++
- Documentation/security/index.rst         |    1 +
- Documentation/security/kap.rst           |  341 ++++++++
- MAINTAINERS                              |   10 +
- include/linux/kap.h                      |   16 +
- include/linux/lsm_count.h                |    9 +-
- include/uapi/linux/lsm.h                 |    1 +
- kernel/fork.c                            |    4 +
- kernel/nsproxy.c                         |    5 +
- security/Kconfig                         |    1 +
- security/Makefile                        |    1 +
- security/kap/Kconfig                     |   14 +
- security/kap/Makefile                    |    2 +
- security/kap/igroup.c                    | 1001 ++++++++++++++++++++++
- security/kap/kap.h                       |  160 ++++
- security/kap/kap_lsm.c                   |  908 ++++++++++++++++++++
- security/kap/kapfs.c                     |  530 ++++++++++++
- 17 files changed, 3114 insertions(+), 1 deletion(-)
- create mode 100644 Documentation/ABI/testing/securityfs-kap
- create mode 100644 Documentation/security/kap.rst
- create mode 100644 include/linux/kap.h
- create mode 100644 security/kap/Kconfig
- create mode 100644 security/kap/Makefile
- create mode 100644 security/kap/igroup.c
- create mode 100644 security/kap/kap.h
- create mode 100644 security/kap/kap_lsm.c
- create mode 100644 security/kap/kapfs.c
-
-
-base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
--- 
-2.43.0
-
+--
+Cheers, Lorenzo
 
