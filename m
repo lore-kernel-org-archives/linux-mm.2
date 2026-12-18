@@ -1,92 +1,143 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4E939606A31D
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 05:06:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C5D48606A336
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 05:25:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtmLli9Y
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IV6VQ9z0
 Received: by kanga.kvack.org (Postfix)
-	id 1C47D6B05B5; Fri, 18 Dec 2026 00:06:33 -0500 (EST)
+	id B640D6B05C2; Fri, 18 Dec 2026 00:25:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1748C6B05BD; Fri, 18 Dec 2026 00:06:33 -0500 (EST)
+	id B148F6B05C5; Fri, 18 Dec 2026 00:25:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0B1856B05C6; Fri, 18 Dec 2026 00:06:33 -0500 (EST)
+	id A2AFA6B06B5; Fri, 18 Dec 2026 00:25:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 829CB6B05B5
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:06:32 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id A5350A05E3
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 05:06:31 +0000 (UTC)
-X-FDA: 85555918182.07.0AB34BF
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 092BBC0015
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 05:06:29 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XtmLli9Y;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797570390;
-	b=VPpjTOOxLiMS6qJm7vUyu0tVxh6TEcJJCfq6TOXyFHMV0v/pZtBi23sbwyZRj/hGY8ftrK
-	eSTzH1rjzT0KjJ45zD66VDQEQ20wJN8HWkmxNHxsVJkfbHWQ6Mo3zPH0wMra9/Uh0cocFU
-	1eooMWb3BtqflKI22UKioWftEvMeqVw=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797570390;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 3DAC06B05C2
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:25:37 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id AB0D5805ED
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 05:25:36 +0000 (UTC)
+X-FDA: 85555966272.24.493D188
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	by imf19.hostedemail.com (Postfix) with ESMTP id B2FCD1A000B
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 05:25:34 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=IV6VQ9z0;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf19.hostedemail.com: domain of abhishekbapat@google.com designates 74.125.82.45 as permitted sender) smtp.mailfrom=abhishekbapat@google.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797571534;
+	b=T8EcvsiuHVAQrOMVItN5qxH/uBXrxCO39IJEFU4j6bXPFvk9Lx90nF1TgB6Mi2sPRcpzzs
+	J6hiAGpYdNqUGtmmpZVIVzJX95vdqawvlN6sWxm3E7njl88VqSefA6mTWwp5kYMhsQ51Qt
+	vtKOMWfL7Sr/Wkc+iCWwbx4jelKar6Q=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797571534;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=o/EmH6hs0Qay0tIt8Eh98uZlHueY53bux5bG36vPlkA=;
-	b=uuInPvQGUI25rpowMGQRIxY65ayaHotUiBkg9XVd8bYo18//sXCzvn2XjCNDtHHkZvwMwT
-	FkpatGaZ5SbJOb5y1OqyC6+F24sLBlUkcRHZVlECCrx/8TdBbueUbfQVT5i0iK5S+lZUxJ
-	BAbXXRNgVCzXaoRpBCV+NlEFcP4X2nI=
-ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XtmLli9Y;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 80548601E3;
-	Fri, 18 Dec 2026 05:06:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 123EB1F000D9;
-	Fri, 18 Dec 2026 05:06:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797570389;
-	bh=o/EmH6hs0Qay0tIt8Eh98uZlHueY53bux5bG36vPlkA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XtmLli9YV+2kaPKHmck1wE/9MxalGL4SpVzcJo3IVApuDF/A6ecWAN9bT80LEug4U
-	 +1KnoadMBwGk/1bbMl2YAArulRdlNIg60iUZK9G0hr7MIZkQNieeNmOq9rPh5s55Uk
-	 fcGwF4SNO2+vGwVZXVCbrdo3yqtJpr1MT6r4KIum4g1Qhyiaa5bcTIy7lNd4fabJ1k
-	 +Zo7eIcpHA2IjS25H/s2qPdvSPMkObZ6idXeZwffr6eGMex29iBJbQezimrZn8jSTY
-	 xKTE0udkc+LDmaLUiaE3Ps0BfYfqLhyDvXZ8KGU+/3H61Z9fgJ2e4zRmM1B1Lt11Df
-	 2HJZb27cgOKxA==
-From: SJ Park <sj@kernel.org>
-To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Cc: SJ Park <sj@kernel.org>,
-	akpm@linux-foundation.org,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: Re: [PATCH] mm/damon/core: apply probe_hits_wsum filters to node_eligible_mem_bp
-Date: Thu, 17 Dec 2026 21:06:21 -0800
-Message-ID: <20261218050622.184076-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261217205833.42732-1-ravis.opensrc@gmail.com>
-References: 
+	bh=yhQNuOXY/iKmgK0geLW9R/z3epAf9iPoje+cH8LHh+g=;
+	b=Lc4ShRewhw8BoS7xmV0t2Xhr+DqnHltSlNLjIho2PeiCUb5vjd5mEHTa3m07WTdzY3nmwN
+	M9y+SMmR8h/IpVagQcfn/TeTUTOu1izqbBRD9TtGZjTdMXnWmJ3xOWpvC4JTx26rcDU13h
+	qhOE0EOqIcikEB/4VZjSzBe00aAEQ5U=
+ARC-Authentication-Results: i=2;
+	imf19.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=IV6VQ9z0;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf19.hostedemail.com: domain of abhishekbapat@google.com designates 74.125.82.45 as permitted sender) smtp.mailfrom=abhishekbapat@google.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-194d0c31715so4147c88.0
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:25:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797571533; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QpFmrhuIfpb7WSvdWUbXS1zQsbPdPSBpj0RWlp51C+iaqFjt+tXaGhnlgikehTB0b8
+         CrUOXUtGQdZob8QygogLkwCDwGM5srszQY9dIKHK9yRg32Yxx0wPZafOHvgWWUvpsHqB
+         v4Z7Vy2w3v2zxAqXxwlJmvkNWfS0dQ0YlYABPVfMJPJGyQWtS/GnC17Urvd67tmHZKo8
+         WpP5ufbSnaAWtivT3xTL+PPxrrLVNzAjFZcqNbC3HQ3KgiPCyP+jFAUB8kr69fvMokr2
+         sq3BRmFWbKpiZeHe+eTLIEW7wqjITPIU9PbJyTMwiZ9tDBItR71djor6zs42yNagxazC
+         mxKA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=yhQNuOXY/iKmgK0geLW9R/z3epAf9iPoje+cH8LHh+g=;
+        fh=CR+bhaqs4ap497IaqNRZtAY3W/Jdrj1W7vjKui+xOKE=;
+        b=Oe4gaZTocMMxATpi3rAEA5jmRQ9KC9fzZvM31SizmkKP4SKYwTjtuYV1pMu0IvexjI
+         oN/6fCUj8/soyPPOOuPro9+Ts47Xz47HaE4HCcbja6ECr6eZO8SAHXOTZ8eCkzgOeg/V
+         bO8O6B7F6Acse4WmFM0zBtfPXnDz8TRZqA+CPjyykFIS8yS0Q4T6F+smvp4Q2id0I+94
+         sZ/B4YPNn/K4jOd+ZH3awip2rmsj1UZhQuUofkexnM3uIB4PSjgWx7RJQD+Hd58CaWC0
+         g6IIIGAsAM8GMDN2t5VU6ymPR3WFsFVwrSe3bbPo+zvC2AoEu9AMkkcsPJKe+AGHgJQA
+         YbXQ==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797571533; x=1798176333; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yhQNuOXY/iKmgK0geLW9R/z3epAf9iPoje+cH8LHh+g=;
+        b=IV6VQ9z0wQwFfLQ11DGlugM8mHac61YHROU2w1pRVyTzzoT5g0nGft3c3bor9NS/lu
+         ovnZPwVR4YbUVd2p8M4eD2VFIbU2BtP78ydXz4ys1yBbNmeOwfcS76GrSSVbtjmmjq8i
+         ftMyPPq1wNttE5nJa8nC2uxahdt+0kxUhErEruavyfjl8mNFF3Ce5K8M85bFgyvFqARy
+         3pI01L5Rwq/9m/DP4UN/uD8hg7a0YkZjUCsHjrU9veyVJ2gnMyFujQ+FNRBtJS0x5X2o
+         i6XNV7wXAnGTFYKoplCuGahWsUaaRNqje11IoaMPHnVVG6uVLBXVsvKc7sUyHC+NRGry
+         PqUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797571533; x=1798176333;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yhQNuOXY/iKmgK0geLW9R/z3epAf9iPoje+cH8LHh+g=;
+        b=k3mv0dHwwJosC8gOQ0Tk1Urkd0Tcw7hPveeGwdKsSQLCCAgbXKX/yRV2FauWs70/Pu
+         9lVu0Z50KEiHN7KqroIbaZF1owzB7scumubnllI5BQJy95i+XBxVVPS4p6y7fp/PYoDS
+         RSJmNQXmVfTIhhfAMqfzkR1mymrmVi7TWKdrZVkc9SVmb5wEpBGxrBoM9Rm1D1IgodnZ
+         PAN1yDulH86i48YTeiPV6JIZsFkhwU9GhejUBLeFnTUXJAAOjgdw+km177I6Eyc528y8
+         sih0J9SvtMV4yI8+/wawjSyAOHwF7orEIlUTRakhyB+sFiG+nzRo5wnTPHGyLygRFtck
+         P5jg==
+X-Forwarded-Encrypted: i=1; AL+hErFOMX49/q1u2wZ512MUgwBqlqntX0MuDajBIpRXR+dj0ItMzCjotmEhh9CV+kgH3qpYN/dfmdDgiA==@kvack.org
+X-Gm-Message-State: AB4q+uEsYfaOKGikexPeVYu+u1EhC/mOI5ZM06P0PjxGWoKAJHs8A1Vg
+	3L04btE2jsyulQzpBNX7QuPAUQMhsriBvaiPprgmBkQwAY2MnYDAtQR6RV9vG5HNKWzXsrvb83g
+	tJIIK+nwsTJakl87788DsOYaTvXbZY24W3ay3ZPLN
+X-Gm-Gg: AZFdTZfAIAMJMRbcn1GZxiLhyTlXXcghji01HjFAq2c5pU1F/IHIo+4poyuE1tsRZ8r
+	IPpMLNol5GmnjaT9eXCsuj2dxNkARvqZghp7G+jmlQvzqeeYmrspwgBOU2V/lEpLH3sS6sgcC8a
+	zeZbK2js8KqRgT1T1GBZ6r+hJxQA7dJDDEw9XCDBLCr7SAfjQgdvGMC+PrhYcmHSVTa/ie3YTO6
+	UqcJpCz6i5n04ertLJtn410bxBE5/pPJ21l9Ei/4oLD8xLGV2f3Jujkz4JjAxGVC3XtzrGQNE+i
+	mSoeL1cdnieuGxwxAzrjpmspjJ96qDNtxLncDd7AC/ZAA31/mGgZEBmPiGRZENbA4B7H0/j3yNX
+	vDF9EUQVpiAzXjBLECdHf5bjhpwauVW2yzNtiLN7LoOm0Cxil5F9FwRifqQ==
+X-Received: by 2002:a05:7022:687:b0:1b5:d768:1402 with SMTP id
+ a92af1059eb24-1be21c2a8c8mr383154c88.11.1797571532561; Thu, 17 Dec 2026
+ 21:25:32 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam02
+References: <20261217164853.3671152-1-surenb@google.com> <20261217164853.3671152-3-surenb@google.com>
+In-Reply-To: <20261217164853.3671152-3-surenb@google.com>
+From: Abhishek Bapat <abhishekbapat@google.com>
+Date: Thu, 17 Dec 2026 21:25:21 -0800
+X-Gm-Features: Aa3M54oGy7hKSxFxysObGmtfscLOgJlHF8Pte-GXR4c0qQa-pW6zn02Q1jDRPIw
+Message-ID: <CAL41Mv4XJcW_f3YHu5TJ8-n_cHDJ0skYBE_XW5DioaSFoBdEkQ@mail.gmail.com>
+Subject: Re: [PATCH 2/2] mm/percpu: allocate obj_exts only if memory profiling
+ is supported
+To: Suren Baghdasaryan <surenb@google.com>
+Cc: akpm@linux-foundation.org, david@kernel.org, hao.ge@linux.dev, 
+	dennis@kernel.org, souravpanda@google.com, tatashin@google.com, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: sj9pq5kwjxoodatkwkbsr5fwhrfwpdzx
+X-Spam-Status: No, score=-23.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: auwq1jiuujxney7aaydxpf11xnrmjwct
-X-Rspamd-Queue-Id: 092BBC0015
-X-HE-Tag: 1797570389-281681
-X-HE-Meta: U2FsdGVkX19bxTUR9B1PPJZSJwKc/pGy2NVhDfIY8s98Ehhv3QLOrLgTXtMuGa7HUY31PWbZ8jZhjIfl5vKlJX4NQJBeXy4FUXGkC9YFuICBlNfWKBhlHOl36UryZsmo7rcu7zNCeLzhPJzZhfQ2yVwUrnBrWOtG2eajIO1QUHiE5Q6/iV4HSmE5Knuj9Oxu3HBsmzUtwSjBEIiyv0tVK4du8U/qOUCWdY16/xaIR3diwLXRPYjUO6dkVXoWSpDEnK/XYILjy2xdKFYR59m+pgdQOXPeWYfDQsoiWVKjjL+GcJiqKK3eqcUNzpWFhbIs+gCw6r/lJIt/11n+QBUvVxlGklSOJp1qD7RCsi8BaNvjbaqbvpDgiCN+F2jePK7V0iNuvRC9+mLRfh4n33sLFDh/4OklT2A63cAraFHyEcU24JrDEqNZavkg2xf5CzlB3cCTeuEcWDEi14QqBrEV1yJL9Kw8LzyMOR45sc39Kkk2IapZZ1wbkJrTM4J1+oX4W86m16xWSxG/LR453St/99IxFYlWpntfPrNPikj84wGlflsMmDw1RdhV1+dC0Z9TJzEHgkpEh5GExqWi9TiG4iCr0SotqMMbyoJMYM/bWDk7ixP0TwDljIjUvJ8YikU4YejyAYwXfHlpa/Jh4tJl5vJpb/Uh5J7ZTSaeWeKLh2kM+nP3tWEIJ6MvK2ZH3ThFrUvhZVEqSu4LMeQTnV8v3hDNahpKxlAWoZ9PqE0AkfQbyqLPB2pE7jZk9F0g/XzY/M1FqyG0Ra5T18+VGQZ1hjIGGfiZzoxNIzSBbF8b31FQeogdOb1hrCr+Lt7NYSWDN1nc91xunuNuuaVXaTQQIZ9LlCglySHAWXZDOFIynoGDlOndR6xn5TvPkXfMSn05Iw/HjaqPRbCrbtvyO/WXxNlY0qDesS3OhZFO+/L6iP+5qihLveXA17C60PgvSZFf1zLYZpPkTOGWrvzjvo/
- fkns1DGD
- Pejy0OnryVxZD3xTbylVHlOov3Gcct3RlVh3zRwIGCWZFYZ9QInIi/oaFy8tOmc+cMFnmcAZ/TCmr7LlV6hI/wnkhktyhiJKYlZAP4mx6Q9e9zncrglP38zcsJNLM8etE/kHH24LicKpWkhcTfY8jop8gNHGmBN2dsj9f1i971Y8+Qy3tsSwiA/AloJUR0TVnyCCEFAPiNGV8QIbriWKYsBjMrosBr77/YfPXxHPANL9UW0BTv+AHQidxqNe2nq3ry7Cca0q36StutSyKGn7UsveCdglFkqZWPQrurKd5rRRHGqtNrUkvNLYMMabt1U/12JPoxLk0vZO/s4n1SBr3bfMLjQ6JlA7hRDSVtxaLmooFWEuNYUFcIjwRkf2j0tkIrLx3kdvSChVw6902PEgtLJKajbL0NkcCO4pJGLZ1CL59AcEZkuh7t6k0jGsZkCxEs6VbgFRNUK0YkYW0ZKeAjnV17UCEgm688l8+9h4e8lkcE6Qmdt92Zo8mGrq7VDX/IDFpaloeJRKws46Dr+R5JSjpFQskey3fVhlo0+F1zDf/u2fzx9L033ZlEcYNaYcxwVGxJ5dQZbRdBdc=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: B2FCD1A000B
+X-HE-Tag: 1797571534-536121
+X-HE-Meta: U2FsdGVkX1+9JLsRkKlAfrQanKc3iwkuofp39PrP7AvWI1Hq5TOB2Jhb9ETKSG2c1Koih6eFTXb5mY5YCt37B5+cdhGHOnarQgAlj5FcuWhIpNgdnaQf9vJ24wvQL05ZLol6DrQQjnbRcmiaItyR2la+JLJyOV+kryaEkxF/4yhX2Bi5akmfn3Vf8cWmYsjhAF1zkfM+lAjA/Eowa95WtIROfmyEYQXgsr2IU2ZxV6LKomDu2b/VdezF0a7yVST3IpkpreN7H5wiyZPcwnHzm0JQWGprx1JmddZuIfmKPm2b6SAkuTTymNEvgN+AB1wSc+hIKQDw+gTCgdYalLExpSOblIWarW+Lvf1gHPIEn+3/n6MClA9C0qHF1S5hAoHVeBnGmWejcGg7qb4LSeQFIzse6BIfgZN0STCXtVqpLEz/FDeAAy27/vQcYPSXYQXkgFTkRuvnfj6lS5gtT/zaN1aZjUgP/Sq5JkzS9XhKteEb/b616zIeX+fvApuBWY3vuuCBk/KaOiXzVTSNInfAZ0fcypujY6ZEIgsmJdpbxzKGOXKQ2y/tBfAbW99jjTE4TwdnE6njR+V/NqYfMvTM/uHo/iQD2kmaopk+jq0935Lk4Wchknvf+ERWSvzdqWXpPnmqTR+LxnYHCVtCgzrUGYnXY02IR4f54XYLT9kwwAXzg+SNp/iJDVlDNNIbKsDb5dbzaj30DFmC8fwKmg69V3w+KixQdps5FE2QBp400wHS2WJz22kFwXKu6017Eew9+mW9F07k3oEKh4RlE4//1VfzfP0O3H1mjpq45zx3TeQ17itKCNjBj03XPTtVmDqkRUT9cFzOlQrlWRovRGNBKzQanweFOxud6vylA1Bag5eXOWRmUqjc7Nbbzkpk41FW88n3C7RKV3nI6VYbXRjWOhjcEL/Ky1ePlO+tvrloquHoD6WqrZD7FEkKIQRDHq2+e9ErJStkCreMSsUYFPq
+ KAeBRE8K
+ Mf/t4+nMQlgc/7iN7eHnLF8t1VvKybH45CsA/LuRCSg3OGoQduImPpKrOzpClWdD8+iHqFlG9MYOB+EYRDhYIyRq/3HbJ9P2tBOA1qcggjLjcsWoyI6UH1turbpxWGVnHP0hEfC2U6+ah8jFYDX9IM4eTHra4UNJElH4Pj0RMR5kdC6MOUoP2t1DThMlVU11QN6G/sUNP4SiM3sWljVGv6tWt9pz7iTQOc0lGpVxDXsoh7sfkxsZagOiDdGqFftXjviEIDA1ulVss69PEv7GKuuipkIrK71zzI7vSR446ZqGXvQdD7I5xRnFrOV9QxbHS5sbAjVZp71xStTvQSuYTmHMMGxRLA6QJGaB3pXAlUTch75IIc7x171hmoEFZCEQOPmGwAVed5b3Q/2mQhDDpY4vSENLdlqM1+KQ0/UBAyK+bX4yyOrHOEz8m0bhBLp7kDs1AW/tiZn43h04VPjJaKEAzJ+mgWRNHYfcWpKVNbGrJka7sv+flMNcke0EME622vzksQuDaktdfXbpo9ir048CYZKZ/G5yfP2cv/TGVlhTLSyU5GhIsF2D4tg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,40 +146,82 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 17 Dec 2026 12:58:33 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
+On Thu, Dec 17, 2026 at 8:49=E2=80=AFAM Suren Baghdasaryan <surenb@google.c=
+om> wrote:
+>
+> need_pcpuobj_ext() returns true whenever CONFIG_MEM_ALLOC_PROFILING is
+> enabled, so every percpu chunk gets an obj_exts vector even when memory
+> allocation profiling cannot be used at runtime. This includes:
+> - when it was disabled with sysctl.vm.mem_profiling=3Dnever;
+> - when it is not enabled by default and was not requested on the kernel
+>   command line;
+> - when it was shut down due to an initialization failure.
+>
+> If kmem accounting is disabled as well, this vector is never used and
+> its memory is wasted.
+>
+> Use !mem_alloc_profiling_permanently_disabled() in need_pcpuobj_ext()
+> instead of the compile-time check. The early parameter is parsed before
+> the first chunk is allocated with pcpu_alloc_chunk(), and support can't
+> be turned back on after boot, so profiling can never get enabled for a
+> chunk that was allocated without obj_exts. If support is shut down later,
+> chunks allocated afterwards have no obj_exts, which percpu allocation
+> and free hooks already handle by checking chunk->obj_exts.
+>
+> Signed-off-by: Suren Baghdasaryan <surenb@google.com>
+> ---
+>  mm/percpu.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>
+> diff --git a/mm/percpu.c b/mm/percpu.c
+> index 3a42265a79bf..60439d34040a 100644
+> --- a/mm/percpu.c
+> +++ b/mm/percpu.c
+> @@ -68,6 +68,7 @@
+>
+>  #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+>
+> +#include <linux/alloc_tag.h>
+>  #include <linux/bitmap.h>
+>  #include <linux/cpumask.h>
+>  #include <linux/memblock.h>
+> @@ -1304,7 +1305,7 @@ static void pcpu_init_md_blocks(struct pcpu_chunk *=
+chunk)
+>  #ifdef NEED_PCPUOBJ_EXT
+>  static inline bool need_pcpuobj_ext(void)
+>  {
+> -       if (IS_ENABLED(CONFIG_MEM_ALLOC_PROFILING))
+> +       if (!mem_alloc_profiling_permanently_disabled())
 
-> node_eligible_mem_bp currently tracks a scheme's access-pattern-eligible
-> memory ratio on a node, excluding core and operations filters.  When
-> probe weights are enabled, however, nr_accesses is not updated, so the
-> scheme's access pattern alone cannot distinguish hot regions from cold
-> ones; its probe_hits_wsum core filters take that role.  Without applying
-> those filters, node_eligible_mem_bp counts cold regions alongside hot
-> ones and cannot track hot-memory share per node.
-> 
-> Extend node_eligible_mem_bp to evaluate the scheme's probe_hits_wsum
-> core filters alongside damos_access_pattern_eligible() in
-> damos_calc_eligible_bytes().  Unrelated core filters (such as addr and
-> target) and operations filters remain excluded; when no probe_hits_wsum
-> filter matches, the result follows the last participating
-> probe_hits_wsum filter's default (or passes if none are configured).
+My AI noticed a KCSAN race here which I think is worth mentioning:
 
-In long term, damos_access_pattern will be deprecated in favor of DAMOS core
-filters.  age_ms filter will replace the {min,max}_age_region.  Would it make
-sense to apply age_ms core filter, too?
+This introduces the first runtime caller of
+mem_alloc_profiling_permanently_disabled(), which creates a potential
+KCSAN data race on mem_profiling_support.
 
-Further, applying all core filters except address based ones might make even
-more sense.  The node_eligible_mem_bp is defined as the ratio of the size of
-the eligible memory in the given NUMA node to that in the entire monitoring
-target memory.  So, applying addr based filters like addr and target core
-filters definitenly makes no sense.  For other types of filters, I find no
-reason to skip.  It could also make the code simpler and easy to be extended
-for future.
+Previously, the only two callers ran under __init:
+slab_obj_ext_has_codetag_init() in mm/slub.c directly, and __init
+new_kmalloc_cache() in mm/slab_common.c indirectly via
+need_kmalloc_no_objext(). Now pcpu_alloc_chunk() calls
+need_pcpuobj_ext() -> mem_alloc_profiling_permanently_disabled() at
+runtime under pcpu_alloc_mutex.
 
-What do you think, Ravi?
+Concurrently, a module load hitting reserve_module_tags() ->
+shutdown_mem_profiling() runs under module_mutex and writes
+mem_profiling_support =3D false. Because these two paths hold different
+locks and access mem_profiling_support with plain loads/stores, KCSAN
+can report a data race.
 
+Could we use READ_ONCE(mem_profiling_support) in
+mem_alloc_profiling_permanently_disabled() (and
+proc_mem_profiling_handler()) and WRITE_ONCE(mem_profiling_support,
+false) in shutdown_mem_profiling()? (Either in a small prep patch or
+folded here.)
 
-Thanks,
-SJ
-
-[...]
+>                 return true;
+>         if (!mem_cgroup_kmem_disabled())
+>                 return true;
+> --
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+>
 
