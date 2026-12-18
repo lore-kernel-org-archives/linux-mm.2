@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6D99A606C6A8
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5A1DB606C6A7
 	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:25:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PV9t0LGV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OtvfXPuc
 Received: by kanga.kvack.org (Postfix)
-	id 28DFA6B0691; Fri, 18 Dec 2026 14:23:53 -0500 (EST)
+	id F0EE16B0692; Fri, 18 Dec 2026 14:23:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 265B26B0692; Fri, 18 Dec 2026 14:23:53 -0500 (EST)
+	id DB1026B0693; Fri, 18 Dec 2026 14:23:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 154B76B0693; Fri, 18 Dec 2026 14:23:53 -0500 (EST)
+	id C79596B0694; Fri, 18 Dec 2026 14:23:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id DAE216B0691
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:23:52 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 51D621207D3
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:23:52 +0000 (UTC)
-X-FDA: 85558078704.12.C349C3E
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 7ADB8A0010
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:23:50 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PV9t0LGV;
-	spf=pass (imf25.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 916B96B0692
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:23:57 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 06B221608F3
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:23:57 +0000 (UTC)
+X-FDA: 85558078914.11.C6F8EEA
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 3765B140012
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:23:55 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OtvfXPuc;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797621830;
-	b=DPzyFGwhsNPHuq5i33IlFjah6ds1sCaVxWBq3e9mHzyqAr9uCa99WDiJ/arN3BUZtme+gl
-	wiRv65zwCtsBfhk8oW5MWxv0zJfEtndaJz/z0kuuJtPhHiufZsRHWdjtSrQ+poplvA/8GD
-	zKweDMlBx3251884xoHKDruDobEdYOE=
+	t=1797621835;
+	b=v5NDDnkTWEFFPfysNBLVbDhN02nBgoA+En5ne9YbCos7ac8rdE/dysiW4MpiTe3w2Sw/RZ
+	v6/2Wi9dPng0wlUN353hdnbNDgbKemY4mMOnTF+qNaepf1VHK5FHSAFyNXO5dHuTUkU9fi
+	vv1O4UsIx7gIDr3dm+/pJ4hZEhMtKl8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797621830;
+	s=arc-20220608; t=1797621835;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=DY4PJFKhI2rYVT1qzfZMMDRwKVPKiMm0tV7m4i5FiVE=;
-	b=Nn6HZHAC8i7aBNVTU5s67ruhmjD3kipko/NNA6N8KlhJuT32mcU3qKwj+klAe9+r6qMyV/
-	EeRyZkjfCKAHEnbPsOazkQiOd3xWKyuhpNTONa8xYVF7qeHCmwClCyYiRrjFyQwGNPDgGw
-	nkfJW8QCeY+9A+maTnZmKF17iBTcjBI=
+	bh=CLVqSvt2+HQxEzixg9oKroLCHQ+AUJ9AOmx/deXmUxQ=;
+	b=0WA9qNLoWNfvjKLNUcTEh5eO770cjN/JgVJ0JRNRCKgwQEGiXh3aE1ojr+UwNTAQ6kQtKy
+	zkrGnf7kOHfADN8krkr4GhGpjPxGgckwlZUGW+7IYqg4o1TwBzsZYchj0b9cmlSGbOAD/r
+	2OyvT7G68xMx2mcGJnup61ytmTvCiMA=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PV9t0LGV;
-	spf=pass (imf25.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OtvfXPuc;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CEE334607B;
-	Fri, 18 Dec 2026 19:23:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 876601F000D9;
-	Fri, 18 Dec 2026 19:23:45 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id BEB72625E7;
+	Fri, 18 Dec 2026 19:23:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B4011F000D9;
+	Fri, 18 Dec 2026 19:23:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621829;
-	bh=DY4PJFKhI2rYVT1qzfZMMDRwKVPKiMm0tV7m4i5FiVE=;
+	s=k20260515; t=1797621834;
+	bh=CLVqSvt2+HQxEzixg9oKroLCHQ+AUJ9AOmx/deXmUxQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=PV9t0LGVugwlrpLG3Rk9nigL/7oX7obZXPUX2Owj+F0SPF1exPmM68bpSU0PBvpo3
-	 ItvQU5ZLwxhOaaAQiGklyVrJ0yPqojreMhJ/iD2A8GJzOX1JkX58XAYPz+Bv8ZNlil
-	 2eLkFDRsypWL6W8HipDljTYsO6RIXBT3Hns1vZl0kTV1zAz4lgQY/BUUGHbGFK/pM3
-	 S7dWxdevsNzXzFgooS8/kv5dHoYM6knY+Si7WEXFEVrApQYvmTpT09zjhS54q4AK+n
-	 h8P7/GqPRdySEYF8V68RDf1G9cVtpaeFWpQfBvbIkwzZA3N2Ww8NEhFZYY9TVbsb+T
-	 BysNGDlp6gUlg==
+	b=OtvfXPucFEDKloQGNaYP+9O6BD6mADfDCG6jS8jwwoQ0x/ipOidRR/RKhFaErq888
+	 LOtGEnrmXOuLtgY6yh4awmoVg1vpxlccK5S9J8NlcJSbmgob00HXKmj9XlxsfyH+7S
+	 iGei2YPxWNH+qSO1fKDNjnc4GlsO7m7F0kr2D3kxYTH7JacW5s2Odjk7yt14Y1jE53
+	 YRGp/FQCd+PRTQQUyhcrEkoWz5a+Q5IUq0U0hnqneXpBqATY5CYqsTfw7HmO8q7AyO
+	 l7ezg5GNNgnrm0D4vYi8VRbkdErb4xdQd2rwu9O1t+y6GMQLPChiXWkDlW7QKf4tr9
+	 JX7BE1RNqDdWQ==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:56 +0100
-Subject: [PATCH RFC 58/83] pipe: serialize pipe_fasync() with the inode
- lock
+Date: Fri, 18 Dec 2026 20:16:57 +0100
+Subject: [PATCH RFC 59/83] splice: don't grow iter_file_splice_write()'s
+ vector
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-58-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-59-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -85,34 +85,34 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1466; i=brauner@kernel.org;
- h=from:subject:message-id; bh=At1N4Aw9iEybbXKmpOhpMd4beur1TXdiJ/6L+sP6VQA=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYb84/e5QqP9OQm6nv1qmQ5+oocy9Ir9YcFjU
- 7ZE1Y0FLWeJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG/AAKCRCOsFbVPuyx
- LcXbEADajGOR3zlpdi7qOqd363GxEfUv+RaZIk1TUn+yeOoopoTBADySOGzfCogTIMcvP1xlnIb
- OWzcwPgphaGp2/46soPDxFwbjBHjQI14lRuiqTt3JPpyWGTwLwZYLOrIG+LYOPxKw4mWAeIbPBJ
- t/8e+JPlxKRwIMmfk/DowCk8DOIsHoldwyo2xZSZNz1BlRZOHmTVIxBr4pj5xFiFBYuecVeaw9F
- 8m0gmkJlh6fwkLGqwfXJSF8O/ntMGnJJ5LpiKoecNEC+pwquAJzKe8oGFUWVki+wklAG/nEZNrh
- Ll13zLoQQ0ZuPLiEO5ikvDUhMxMBsJAgne4qJsuRyUqmx6MJyeZ2/1sVL3LntqzXHGnEI4wKHKf
- tBFRWn+00/XJWwzAbjBVYi+xxZxfIBfF5eYvl9xpvxaDX6fh6fBYKwDDEJyWxaSRCawSc7OqrSb
- liWKYRVx6q6pTb1YXWLSdnb1dFyV8q3X7qQeOjs57xrlm7oT3WnwZkBumdTY5z7ke3rn+hpI71+
- a4aOilK14sT4SzZJ27mW6OBnfGW2MfzoIVs+YGGiZud2Iiyzdmxjkqwp5FgHnm8rxctYaDbgTqo
- 1rdu5HSnbnkNsImsyLFLHzkV33PZHa+3yjjOlCbaPOUxqDswIyHBZPlNAaY2w+gxXn4TPc9Opqe
- iZNdtejNoKb5qMw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2803; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=KFqNdB5gJEBdHP4/SUUsHQd+u2YRtEubqWbTyI6NBCs=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYb90OcqJBDzTZXueI03qntymMZwAaRSVhDzE
+ BpIu4zy4weJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG/QAKCRCOsFbVPuyx
+ LeIBD/4paVudzi/oRyna2ePALYP061AIdsT5wEqU7LMycqP4Yotb+zUj99ipjho2UgwQtMVG0/0
+ Kkjo035r2iL6WiyyhD3QQLnkXSVz8IUrAUjyTBXJjaTfCkjWPonNEHAa4p2JZQid/dOm/z3i+FI
+ xrCisakRgIoTpaVYZ4LVxIllZmE9sYC/QvhyknRd6+Psvw8LH22mNye7yTCWiRjjw2hQCoLq9am
+ ph35S5//eXQuuj5jbabClgdbQrRz2zF/RjH+hkTeaWtN21TsBd93T1KJck4ZxngeL7fnC4RZo0a
+ hdNBJwStlwSaLruZrHIwPYpRAwzirneSGKpxgHlmlO8Pn9KqX0PQm5PaLYSpeSIVfa9v7nupeH+
+ /xeFm2aRt35mvqOjdr8mCC5NRMmvp+L3yUXmx1gIod0ybSjHmIUqbkLHSvt09enkz2dsC/sICW+
+ wWoSZcp5ven2+lOpOjZwkb9U6NjLJsMmeLE3Z53b+cwrK8rWbujWDkU3RJkf3gCgHD1HZ2DBAH1
+ dKhzp859rDCgod5W+QxK5Lx96Bhzf71IPekFJRRe2zQrTbVdc+0Bx1n5k9S5MRJ56vTaK7rk0DH
+ OaQQwRs12IT26tgIW9KWiL3y5uBZH4tpovPARVVYnxE1YB/dzk7lL2Ftx5RLoLu+zAsWnI7Iyn1
+ S+xO15Nx2plSanA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 7ADB8A0010
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: rq45dqckg4mcdaqhtrtbmpb8t1ebnet6
+X-Rspamd-Queue-Id: 3765B140012
+X-Stat-Signature: s18w79dejaaxi4u5mobu8u4q9t8jnf6a
 X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797621830-314501
-X-HE-Meta: U2FsdGVkX1+G+BLBpSZs8XOOqN2607WYotU/gdFYuN/LBYOwLnajEEUWEUiNwyBrMO9NOgDbewoAQJ0ocWSNwd221ejvdk2Tp+BN9k9Qf9h3dIPgI6Q0vRK8UXopAK8M+QOd3EZYRRrpXktEzsNpqiym7lYhXu3AyZgb6++prRnIbIQSqzQWemHRAspJPDO6/05VGLOO+ei1YPc+UGKj/zeJiGwYpTcTvJIqAk+HgEnOpS5JfPsDuJgWya59pRzNR1CjGSfIk5NO2wsSpLM04MtUn7dE/xJxJA02SJ8YbV4cmFKVZls1mumRHXg2/CVlsWPcP7kXMLScqu9sKFrFc2dLuN+Fw3uYr/Te/Ju5AcYLoPrTyYk6Z4yfA60k7dBSY/3sLfblxoY+kI+O/HnS4tRI7+CBIkSPd76YFsOqKM4wBomfKn3+vNk2DfngmhYBkk/ZB2ZVAZSiCyOO3XK8kQkrhwu0FdQKu5Okkl28uLfzyytqcdKhhe+ufkgPyaoySy6UFTHnYaY7LNADF+D7SDzkf/h1LmzYSQfgqyYLJIL2qMXU2uFN7Xxh2n/GCnDFmSKs+C5lGFOA8ftKKRb8FslDAW/nhXE9916Uox7yZ+m4JLq012GaYBQHOAyXK6auWU9w0gw91VNgx/gjMwOvqQ8Gnk4heTw/KjTpu+HNw3a3r8qtBqy3KLri+TF/cjhZ9X+qEa4JcyCWwcOd10yzfSLkSQK0rWVvYXEjFbR7P65eYMhwy5JPZwD8yQI5QiEH0UTFGsBRvnQqK9WTxgmfNs3ptsU2OP6HCS48hV7pQQ4YKlu4khGDowI4JwVeOMQPvmbl7mx9GIer+ww5Fe4gi9NmV91xQDfPSH3KW0PbflEQk5yJ4SIfis4+zEHz0bKMJFtpjwVh0nULLhCDYdZdEtxmhx4EkEIl1Zv1T0OONcwA3Iny+hHl/eTGM4CkJiaF/xDoP7K70QmE5907e/W
- MZ3ReMed
- TlmzLvrpmjBUt9MGknWIY6vywmzoMGSJjmi+yTyr+B7JDV8We+nXoHksFpxtVUhzM0TyQL9l/8CTj09YrBUZyvmzV2t/YD+hCxPRBuEFexAa1mjHbzS+kXVdiGliJRaIuvxngEpfbmPiRq01kuYNzec56S+BAECwv8MBM/KdhYvb2JUwiev4ysWhvWcifebnoutoIpx5QY5/a/CLHmsZc1u3A8fcMGh0d8YRQPnNfOv4NAS16S5TPtaeKl2PAfmgVCR/Q/2ZsqHxQcdpPfXcB298dbbOARMVCV05VPw3N1xsHrH37dNa1/YHJYtWoH1l5Mxy+oPZM+aPXoXZE4Oh/nTER/9GmaY+8fel0bonEve/k5IdgKYe1ohui6opQZX435ju5Q+WXxp2MWVh09h1DgbMYsj0InbMESjs5eSwlZHlMOl/oBmEYaV8674fLjRv9tl1c9WbvyFz7QraIvUvLGmPSWSfo8ytgkcqzrdawwhx+JgKBhA0ikyUwqYH3e9EmlUNt+uC75PxCm1Q=
+X-HE-Tag: 1797621835-990271
+X-HE-Meta: U2FsdGVkX18OHswpCajdv+sIFx1gVEA6LL2pKKeT+7DpmUf7LTFFcophiejaRy3DBchxoMtRqcR0q7N93GD0yODPeZ/t/hQBMJof8yBOpxx8Tj1T8EgetU7ZFxEed4x6EE1PYTp+omlvWWSV/P9se25LoFmIPVfiXXVAB6cCBMkIt7BMPQFsS0c+gcvO+hwz/s8nwGlhypRP4j6uBoX22w/DuXU09xCi4dNvzpfCvPn407C2xXBIC5st3AXpJPr0miDuLZz07WJs2jwvOAbBBeLMavD7WEyH08I9BMYxmY8/IN781ifUWO3seekZkLqjJZBqB6S9m8IY8ZDnMOLwfoJOw6R6LPo4peLhtl+CXQaSMrHwJxQ3tTG8y8Kt+TGAIqpPlTNGg44a4FwUtvqY7P5erXZZFS8/qnd3cYGjK/px3Y9jK+9GmSpNufpMbegXCTZEd/Eape9gRQoGOWgvt3vLPGEuXJ6Ik2a138Q6v59eio2Ud8G/dq66M3e8nC8HTrvfzV5NcSCKPnMucdq3Ot4gTW23o9jhDGfTNAnoaBZ2BkoI/ABY4nyyWIU885h1FWPEHiAryp6kT+cmxy+FP6+kgLxsio/0QgxnZ3MWFx03m6YONKX+SneK5nDtOCPoig2VZYxiq1NdGLLXkv377h42s9RFiOrShMdm+fOoOHj2Nt2xghXpkMo3F+EEo3kxZSzlupqNUEYzT93xY+3PDz0E/kxGx4gMUYClvtihKP/JLC/Ct9S1FoctD/skWpvz7Ewsoy+ZGszMY4PnDpI1Pe7nmE7D1uOKLXA41vaO81/1Ismek1Xx0R2cn1hZ8B/rfOdPSnSljAi6DwPjbQKIm/PGbuzN2/sFqFqWUxy2x5SjcTa4Yxd5iHbQExIGvNIga8zKltIes7eu1WdTJN8KIITwZKscJjJTao4DNrzN4+hEeznrWIwa0xW70pmAn669QBA8Oi6iRxCsQWAgPIb
+ pcAJgoos
+ HSVtdO6fDJg8EFWB02NhTtAucXsSPsPWSNY8HAz6popcuPWpw8nsHGcJtkQKVXJExCvXmCKDK50TKSs56KCzAe4iRZ3KxK357yc6sEe+9MY0HCfYq05uhuZClL1+xwktZbhzyVZZ79JFoYbJjy5u79e34Vkf6cw4WayUBBETGTeOS3PqJbq+C/wVeVi9oJcNMoHClYu4Q5l95qdgQu1E+ilscdbEeEFRmXYL/+hLhVg4QKS9rsUTeJRZssDrg5Prlkl6g9SIB3oDAc7RFo0jCnJClOdQF+b5JdOquRTQrSvH/Pdlabq+AFvdg1wFS0g8fGT0Lh6Q8aQldMVZOVs2mwb1+OnntgiHI9z0vfG4siteVIxuVjAhx9yfWzGLJxSHGVs/u7Jfee8gJYNGfguFxzmprg3y3VyUmXmU6zDwdkdYMg8CKDj1MW81NtjiI2mQe9vPQVAnUd/TTsEVIuUh9NvodbA0GhdVngX6GnpC71OaS72mhlioS7R6X76bY0KwFmzyW7jgXZEBJOyE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -121,49 +121,93 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pipe_fasync() calls fasync_helper() with the pipe locked and that
-allocates. We don't need the pipe lock there. fasync_helper() has its
-own locks and kill_fasync() walks the lists under RCU. All the pipe lock
-does is keep two calls from mixing up the entries of both lists of a
-file that is open for reading and writing.
+iter_file_splice_write() allocates a bio_vec for each slot of the pipe.
+If the pipe grew in the meantime it allocates a bigger array with the
+pipe locked.
 
-The inode lock does that just as well and tasks that read from or write
-to the pipe don't wait for it. Use it.
+Instead, size the array once before the pipe is locked. If the pipe
+grows in the meantime the splice takes more than one write. For a pipe
+of the default size we use an array on the stack like the one that
+splice_to_socket() has so we don't need to allocate anymore.
+
+A bigger pipe gets an array of 4 KiB for up to PIPE_HOLD_BUFS buffers.
+This is what the biggest pipe of an unprivileged user has so nothing
+changes up to that size. A splice() out of a bigger pipe needs more than
+one write.
+
+While at it, don't zero the array and only free it once the pipe lock is
+dropped.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/pipe.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ fs/splice.c | 32 ++++++++++++++++----------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
-diff --git a/fs/pipe.c b/fs/pipe.c
-index b0dc3e2360e6..8d60b0af080d 100644
---- a/fs/pipe.c
-+++ b/fs/pipe.c
-@@ -1781,9 +1781,14 @@ static int
- pipe_fasync(int fd, struct file *filp, int on)
- {
- 	struct pipe_inode_info *pipe = filp->private_data;
-+	struct inode *inode = file_inode(filp);
- 	int retval = 0;
+diff --git a/fs/splice.c b/fs/splice.c
+index 20ada9fe6310..8f3120d6f9d8 100644
+--- a/fs/splice.c
++++ b/fs/splice.c
+@@ -734,16 +734,25 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
+ 		.pos = *ppos,
+ 		.u.file = out,
+ 	};
+-	int nbufs = READ_ONCE(pipe->max_usage);
+-	struct bio_vec *array;
++	/* For a pipe of the usual size. The loop below fills it in. */
++	struct bio_vec stack[PIPE_DEF_BUFFERS] __uninitialized;
++	struct bio_vec *array = stack;
++	/* If the pipe grows in the meantime it takes more than one write. */
++	unsigned int nbufs = READ_ONCE(pipe->ring_size);
+ 	ssize_t ret;
  
--	__pipe_lock(pipe);
-+	/*
-+	 * fasync_helper() allocates so we use the inode lock to keep both lists
-+	 * in sync.
-+	 */
-+	inode_lock(inode);
- 	if (filp->f_mode & FMODE_READ)
- 		retval = fasync_helper(fd, filp, on, &pipe->fasync_readers);
- 	if ((filp->f_mode & FMODE_WRITE) && retval >= 0) {
-@@ -1794,7 +1799,7 @@ pipe_fasync(int fd, struct file *filp, int on)
- 		if (retval < 0 && read_ret > 0)
- 			fasync_helper(-1, filp, 0, &pipe->fasync_readers);
+ 	if (!out->f_op->write_iter)
+ 		return -EINVAL;
+ 
+-	array = kzalloc_objs(struct bio_vec, nbufs);
+-	if (unlikely(!array))
+-		return -ENOMEM;
++	if (nbufs > ARRAY_SIZE(stack)) {
++		/* Only what one lock hold walks. */
++		nbufs = min(nbufs, PIPE_HOLD_BUFS);
++		array = kmalloc_objs(struct bio_vec, nbufs);
++		if (unlikely(!array))
++			return -ENOMEM;
++	} else {
++		nbufs = ARRAY_SIZE(stack);
++	}
+ 
+ 	pipe_lock(pipe);
+ 
+@@ -757,16 +766,6 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
+ 		if (ret <= 0)
+ 			break;
+ 
+-		if (unlikely(nbufs < pipe->max_usage)) {
+-			kfree(array);
+-			nbufs = pipe->max_usage;
+-			array = kzalloc_objs(struct bio_vec, nbufs);
+-			if (!array) {
+-				ret = -ENOMEM;
+-				break;
+-			}
+-		}
+-
+ 		/* build the vector */
+ 		splice_batch_fill(pipe, &sd, &b, array, nbufs);
+ 		iov_iter_bvec(&from, ITER_SOURCE, array, b.nr, b.len);
+@@ -805,10 +804,11 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
+ 			sd.need_wakeup = true;
+ 		pipe_unclaim(pipe);
  	}
--	__pipe_unlock(pipe);
-+	inode_unlock(inode);
- 	return retval;
- }
+-	kfree(array);
+ 	splice_from_pipe_end(pipe, &sd);
  
+ 	pipe_unlock(pipe);
++	if (array != stack)
++		kfree(array);
+ 
+ 	if (sd.num_spliced)
+ 		ret = sd.num_spliced;
 
 -- 
 2.53.0
