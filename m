@@ -1,95 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6E0C606A31D
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 02:31:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 84E1E606A31D
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 02:37:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Fjyc/2O+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+f5J8X7
 Received: by kanga.kvack.org (Postfix)
-	id 769446B0657; Thu, 17 Dec 2026 21:31:31 -0500 (EST)
+	id 5AB386B0778; Thu, 17 Dec 2026 21:37:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 71A4C6B065A; Thu, 17 Dec 2026 21:31:31 -0500 (EST)
+	id 52DA46B0779; Thu, 17 Dec 2026 21:37:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 657516B065B; Thu, 17 Dec 2026 21:31:31 -0500 (EST)
+	id 41EEE6B077A; Thu, 17 Dec 2026 21:37:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 43A186B0657
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:31:31 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id B01D91405CB
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:31:26 +0000 (UTC)
-X-FDA: 85555527372.05.3935304
-Received: from mta0.migadu.com (out-238.mta0.migadu.com [91.218.175.238])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 80675140011
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:31:24 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="Fjyc/2O+";
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf26.hostedemail.com: domain of hao.ge@linux.dev designates 91.218.175.238 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id CC6B56B0778
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:37:41 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 51ED21405C5
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:37:41 +0000 (UTC)
+X-FDA: 85555543122.29.F01D88B
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 9D9E080011
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:37:39 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=N+f5J8X7;
+	spf=pass (imf02.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797561084;
-	b=xC6bootK1s+4sjbIQCW9RQ6sVA2h+z5UVWK6uV8kux29jAVKz2Tj7ZH6HliXjE3wts2iFo
-	bM7SbTgAy6bsMKvoeap1Dxddg1QkSXxSO2ncb1jdYRrYsXgb75hLlwl9/QDj5Ey0/NVMvZ
-	VwO5/wJTyd9OrTCjvopBDR1lNlkiQu4=
+	t=1797561459;
+	b=m3RgqeKWffW9KGx4EfNKufGEio8hYqRD6wjp16XRn2T1kCj0lfgsVnshDC+mOCCoL5/XP4
+	MuswvZP3eO29vbc+7lg2O6wSFbovC7JO1M21cmM9mwZLy2ewpICwWJeC9Gteb86SkVn2S+
+	szvEpX0E6KVXCqopWNRrR6dsWSJloek=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797561084;
+	s=arc-20220608; t=1797561459;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=w3NAg8oRIv79t0CU4PQNbfjj14SXsdAkRc5Cd6NSG3A=;
-	b=DH3cH26530cv0K7Cdl5C9MTJqmKi56XqRWVL9n50sfkv56teXvTMZ2hn/rzPlUJOZojTsF
-	RtHiTPmo8pOMnl9YJP/WMwkEOVR4CdVWga0SiOveu1iUSRoiIAzvb+Pm7zHPKsFUk+B7Zo
-	SCr6yOl0EsdDsP+nLNFE6PYDXIR0XyI=
+	bh=9iUzS2UItRr0uOq89w+V+ofNgi6w7iS/A9Ot3lHOoiA=;
+	b=WY0uco+3nYTnlYT6JICBjevL/ULA9CmCDF3Tx/i6pwWlR5I00LEUjAkohqkyR2E34ebv02
+	ds3YC4VdHWXQTu/32+rkS6Wn7v6qV8VpeYHW4WjzBlbX30xjY7rWGuW8kbPi6tKxtz7a+5
+	3wyqLSqmBXuOj76gjDZdFADR4wvAh8o=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="Fjyc/2O+";
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf26.hostedemail.com: domain of hao.ge@linux.dev designates 91.218.175.238 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=fYrj/4Rrnsuhi+xqKSx/74k0jKsP57VXKXZgbOI6Y8I=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797561083; v=1; x=1798165883;
- b=Fjyc/2O+WrobwTive+ZG7k/lb9Kf2U6EwlJWK+TSls8KAWZZko0f7ZRjf920eITKCTuhhk+S
- KR5g+mpdc9JQM8zAxPmRkvrLKGpe+USB7SOSqREaSJlidOUQ+J+w45YDfC+zsRv0CeRc1HRCC0T
- yBzggEdZpmuxEguyk20TKP9A=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id f33f2ec763d50b80;
-	Fri, 18 Dec 2026 02:31:22 +0000
-X-Mizu-Trace-ID: f33f2ec763d50b80
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <a28f1c25-9b69-4024-bd95-b10ee1a98d0f@linux.dev>
-Date: Fri, 18 Dec 2026 10:31:19 +0800
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=N+f5J8X7;
+	spf=pass (imf02.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id CED9643596;
+	Fri, 18 Dec 2026 02:37:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8399A1F000D9;
+	Fri, 18 Dec 2026 02:37:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797561458;
+	bh=9iUzS2UItRr0uOq89w+V+ofNgi6w7iS/A9Ot3lHOoiA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=N+f5J8X7AqaU/wxEFTDaPpZYnx00JhrcBFssnbTH/Ro/fV/YQOXZGmO4XLoQ3KZz8
+	 YRJ0rDRTlYOfu0NKmV1Odc553vBm3t09XV0bv7YOdRzA6W6eDeZ4wHZO2XkQYECfwb
+	 VzBsYXatyo/o8SSGmmlI7gAvHX3mccH0KPYE8Vf15NzE5Tge1citBSYAATzJWk8Yvc
+	 ZiWIgl4rrliUVfhZLXqTy1UZL5CjfkRPq+/+ZR5Wq4n0WLeuM6tofji/Cwp6aFMOra
+	 9NJX7YBAKhKCGueXS2hZ/B4JbfXGXHv3tCGUasKfST9CfmSJrs8h0BY3RA2x8jE5BR
+	 GGtOtLxXFNLUA==
+From: SJ Park <sj@kernel.org>
+To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+Cc: SJ Park <sj@kernel.org>,
+	akpm@linux-foundation.org,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH 4/4] mm/damon: add KUnit tests for report rejection and queue behavior
+Date: Thu, 17 Dec 2026 18:37:31 -0800
+Message-ID: <20261218023731.183145-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261217205845.42772-5-ravis.opensrc@gmail.com>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] mm/percpu: allocate obj_exts only if memory profiling
- is supported
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: david@kernel.org, dennis@kernel.org, abhishekbapat@google.com,
- souravpanda@google.com, tatashin@google.com, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, akpm@linux-foundation.org
-References: <20261217164853.3671152-1-surenb@google.com>
- <20261217164853.3671152-3-surenb@google.com>
-Content-Language: en-US
-From: Hao Ge <hao.ge@linux.dev>
-In-Reply-To: <20261217164853.3671152-3-surenb@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam02
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 9D9E080011
 X-Rspam-User:
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Stat-Signature: zg5pr5tuxuha3ucq5s66fiqtezosfeom
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Stat-Signature: zqrkogjkigaugdf8m8irdkbcn7cbn348
-X-Rspamd-Queue-Id: 80675140011
-X-HE-Tag: 1797561084-186646
-X-HE-Meta: U2FsdGVkX18LDJLIwWhJuA8yC83AwFvBv7ZOlVnVeD75V6EcQsediTJ/8d5riKQQOBZSTFIcj51boFGnecaIilturN8rcHIOq5C49gKY9EOvaApH9uvh43ebofq5WFjCjf9b4VhGG+pNSlX//7+4339rd2rVR1/IbjKqdEJc45DKCaPKlWzhE+Z87pcr8s2qDQMfb522RTRpTiARcGOqF4k4fYniqMIQgrc5XOVbe4PlYPPXGC62ECOcxDR7RX8Yxl/Pp18ke8hX9S+Ntzn7Avoy7X2azKLXiqtc96MzGT2qU3jQUfD5/9jzHqiBO7/cqKBc8l8sQvPz0gg/uZ2hBqbCUsS3F1c7vbaaWQ0b2bdt+uZVYbJl9OxDAE1a+gcxAO7FY0280g3e4ykIJsLqxnJafGk2MZRepyNpBtCAeTLJ8ioTgYokWIzJgVanAB96BH6OpcQvbMxwn/BgPQk3tJK9qWGsyd2q4rdUiu2kGSY7+v2M7aVPump931v/QgZI6K5cs5FOX8SJHUNcpbizGYGrQ6XGFwftLYMZIg4n41x5gksPPt90ucKFthtrmK7aETYgIze5HnIr0brDoX7kHUq3JJ1ypK80TnT5W3relbkpMI6hqAkhePj5t2KLNILVTeEvp+FHN43oQ5IKctp+M3bIKZrcC//6PN8QSLumSOR23XsNv/WeyMhwBEOq+EBqJztOmpcHlnSPAc0JpMbXF3qBstz4nnDuR3lWImPa9qD8mNPDo2xVdXNSMeb+/CVhdnXVpammNEuv56IIzHK/z8bIX8z++efAT4mDVg/Z60OP6HrKaxsuKFFMpU3dMRxEbF9hXjRACsxPycMKTwxDCLKTmNqcJTSPJULaW5yubRdY6VPBHrM7LX+lXWofsBLc61miL8Z03jGESr5nLGf1LdR/pqSmdhrcEvSs+TRJUk786x49ODnX8LPDor4yXeY6/IRbz+kQfi+WbsWV0Fq
- Yv6bSW4T
- x0hKzC73Yb/d4gW0WirXi4dEditRIZvdoa1h4+VXLR0zxbewOmG85SZWn0amxRsTk5mnIn7Q2PLpSmFz8D2xjRCTwcP2pU9sNQaeDRLhGbX5WP+8w4uXoapHW83AIWKzF1UDxN2wLpx7Atldl98NWUNEu8B+gaQoeaprNBqRkNif1HvmHAlfoE0PSteDZ0hst1eb/6x3T6gsbdW2HuOeJRNcCc+ygwsIRk1LC73J8bK3BzJN0dV54oT8Kwx1jyS+xV/2UwXdfxxViA9XWddFBKq5edt2h/MDBImiZPjSraa1AT0ApJlxmDM5k8AjKjHlz+s726NAiGTMYI4TDErm4OgACpc2hLYqQKCL8FNJwln29fNs43uY7bMlTrRhyB0P3RJ4F5XrWioW545X/q6Rd+jN7EWGOuIPwlq869iYNTqmHybDAUCd3MWyD1+8RRuheh8XOwsa2P9vKQsF1Ibrd948sTyNPQICehNYTl8EcIaIMFTV5r8JlJoecQiuqiUGjmY8i+CgmXKNysdKdsm+COdrrZQDbHclpjY428df3GIltwLUjQzlIdam3+lHHZV1DHuxztTptjPiGlFXOyaR7ABJVWQ==
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797561459-452274
+X-HE-Meta: U2FsdGVkX1/BrQjvgLiU+1Kvp/M2Xl9p9AMMCWljqarpfwP/Oxr87uwJic1sdaPloI8diDXs1D1sIgXpGcBek6UH3R2QtjXYZbqBRXYFCJ4J8jby37VAt4DEUDsGZjGfr87SHkydH7ZXWdhEoVW9yv7sNMPfDueeqx6KmYOqqlEzX+GPE6W5rP1KgbSoPJS9P2V48SKh123G5sJc/jbhJjc15p1EaGOoZOOj8NcSvw/gHv4RNL2Odext4zOwpwkYOhYC2ABDs2IQQWa9QvesjnDWOkhJyMgwaugMZm6XvAJ0lR5bAKDQwVWwtD45obwPdBk0fnWXZFeAOf/3XvjC+CItHVMcNI7nT6F4+69VJNgcimyH/vTpl7u0yQphu2x7tiuj2PHug6VnAFsCtT+CoDP5vm5QPAxUpunCctWr8h5jIV93K+GHI+axy2UvZiuTT8CxAFn/qgW4JxMD4Liwlja6cXMAkUurIZA2EinHcz8gmaLI0nbUfKNBn6eR4arN+iZ93xJIwjE60x5a7FOphSG+sX8Re74y/Zgser+Nes0sLq0KW3cWzYQOHxtPIMw3nxGlOkj5hnaGi0nuHxInPEZVeWLgo1wPxUkiA4eN5mjHurDxc8UIfujFATQC7Nm8zd1o2a26qov3pCb+uItBt0PmsIHRYl1/u3vO7CYpiYqSrVFiTWCLoPA2QMeyMA5/xGONOQc6MJIA5fFAG08aJvv+BzBo2Mkivaf5iWDaFNdO9V7bVZgFrJGLYmJjLGWsCGz/jVrIGZevmmPGXkjcdVpuhCIVhiFANFKUBI7xysMG4C5E5+G4xIUqlJo6xcr6YghXCr2/azjOSV3oqg1MwL37269aenV+TMnr6deSOlAq6X+Eqf5Fu1TM6cZsYSoLmcjyZYMLKimlZDT3G9q6+T3SBeQgHDKmn/RgX11toO6twExsEKPoGidYE5PqDzT6w+/V/svEKpGuC/5QYm/
+ 2j2c9qoa
+ x1gFrU8yYL09zop71EPQ10vMKip5pUl9ChCUbiPBAkOskR2H0fWLGaaZmz7m63ybS7DQ0TUtn7xmzIXsQu61ubIUuU58EjU/VHXblaEihs7DjVaullMZBmWibhnutJEJQrPMqKMhuqCDFNeUURFAmvjyfjoH0w1+Gf9NeV7eM7Oi3kEwFUW+w9W5jr7GTafoUGdUBKAGsSM1YPn5JW9W9XLZldPE2CIXG2XkVM1VguooNX6WRAQCaOumrfiRQkhcTTkOCJ3gSrwAExl9sM1HG+l6RhJA0qXOxYlXZZqum16m6uv7xrE2ucdwxAUX39ODLIHLPAj7LvyhQSgAlBOKaFlf+7+DpgcQbyVasex3gJtCpdvTFYJjB6D8DO0XBSKakLg1wOVihV+vL2qOLoJaBTHD8yHbIgChu2uZWOJJFFN+uVej2pwwJZPgBTRiI5bSPSc+ABGOAudEno2q4Y57zbZcWTohsaRNlIhEwskB0jQn4ql2gEFguUZwEZ+YSPKRfBtt1BF6RyfFqL2XzMcBkCHL75w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,65 +96,137 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Suren
+On Thu, 17 Dec 2026 12:58:45 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
 
-On 2026/12/18 00:48, Suren Baghdasaryan wrote:
-> need_pcpuobj_ext() returns true whenever CONFIG_MEM_ALLOC_PROFILING is
-> enabled, so every percpu chunk gets an obj_exts vector even when memory
-> allocation profiling cannot be used at runtime. This includes:
-> - when it was disabled with sysctl.vm.mem_profiling=never;
-> - when it is not enabled by default and was not requested on the kernel
->   command line;
-> - when it was shut down due to an initialization failure.
+> The report queue currently has no KUnit coverage for range validation,
+> timestamp cutoffs, ring wraparound, or busy-submission accounting.
 > 
-> If kmem accounting is disabled as well, this vector is never used and
-> its memory is wasted.
+> Add damon_test_report_reject_ranges() to verify public API rejection of
+> empty and inverted ranges without altering timestamps, and
+
+As I commented to patch 2, I'd prefer accepting the invalid ranges as long as
+it is not causing real problems.
+
+> damon_test_report_queue() using a private four-entry queue to verify
+> zero-based ranges, timestamp cutoffs, ring-wrap replacement, and -EBUSY
+> drop accounting under a deterministically held lock.
+
+As I commented to patch 1, I don't see real needs for -EBUSY accounting.  Hence
+same for the test of it.
+
 > 
-> Use !mem_alloc_profiling_permanently_disabled() in need_pcpuobj_ext()
-> instead of the compile-time check. The early parameter is parsed before
-> the first chunk is allocated with pcpu_alloc_chunk(), and support can't
-> be turned back on after boot, so profiling can never get enabled for a
-> chunk that was allocated without obj_exts. If support is shut down later,
-> chunks allocated afterwards have no obj_exts, which percpu allocation
-> and free hooks already handle by checking chunk->obj_exts.
-> 
-> Signed-off-by: Suren Baghdasaryan <surenb@google.com>
+> Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 > ---
->  mm/percpu.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+>  mm/damon/tests/core-kunit.h | 72 +++++++++++++++++++++++++++++++++++++
+>  1 file changed, 72 insertions(+)
 > 
-> diff --git a/mm/percpu.c b/mm/percpu.c
-> index 3a42265a79bf..60439d34040a 100644
-> --- a/mm/percpu.c
-> +++ b/mm/percpu.c
-> @@ -68,6 +68,7 @@
+> diff --git a/mm/damon/tests/core-kunit.h b/mm/damon/tests/core-kunit.h
+> index e7cef4792923..ed5efa05233c 100644
+> --- a/mm/damon/tests/core-kunit.h
+> +++ b/mm/damon/tests/core-kunit.h
+[...]
+> +static void damon_test_report_queue(struct kunit *test)
+> +{
+> +	struct damon_report reports[4] = {};
+> +	struct damon_report_queue queue = {
+> +		.lock = ATOMIC_INIT(0),
+> +		.drops = ATOMIC_LONG_INIT(0),
+> +		.size = ARRAY_SIZE(reports),
+> +		.reports = reports,
+> +	};
+> +	struct damon_report report = {
+> +		.type = DAMON_REPORT_TYPE_USER_REPORT,
+> +		.addr_range = { .start = 0, .end = 1 },
+> +	};
+> +	struct damon_addr_range first = report.addr_range;
+> +	unsigned long first_jiffies, last_jiffies;
+> +	unsigned int i;
+> +
+> +	KUNIT_ASSERT_EQ(test, damon_report_queue_submit(&queue, &report), 0);
+> +	first_jiffies = report.jiffies;
+> +	KUNIT_EXPECT_TRUE(test,
+> +			  damon_report_queue_exist(&queue, report.type,
+> +						   &first, first_jiffies));
+
+I'm not a fan of tab+spaces based alignment.  I'd prefer columns as much as
+possible and let Vim's auto-indentation to decide how to wrap/indent, unless it
+makes readability significantly degraded.  On my system, it suggests below, and
+I think that looks good enough.
+
+        KUIT_EXPECT_TRUE(test, damon_report_queu_exist(&queue, report.type,
+				&first, first_jiffies);
+
+Same comments for below.
+
+
+> +	KUNIT_EXPECT_FALSE(test,
+> +			   damon_report_queue_exist(&queue, report.type,
+> +						    &first,
+> +						    first_jiffies + 1));
+> +	for (i = 0; i < queue.size; i++) {
+> +		report.addr_range.start = 10 + i;
+> +		report.addr_range.end = 11 + i;
+> +		KUNIT_ASSERT_EQ(test,
+> +				damon_report_queue_submit(&queue, &report), 0);
+> +	}
+> +	last_jiffies = report.jiffies;
+> +	KUNIT_EXPECT_EQ(test, queue.nr_reports, queue.size);
+> +	KUNIT_EXPECT_FALSE(test,
+> +			   damon_report_queue_exist(&queue, report.type,
+> +						    &first, first_jiffies));
+> +	KUNIT_EXPECT_TRUE(test,
+> +			  damon_report_queue_exist(&queue, report.type,
+> +						   &report.addr_range,
+> +						   last_jiffies));
+> +	KUNIT_EXPECT_EQ(test, atomic_long_read(&queue.drops), 0L);
+
+Unless we agree to add drops accounting, this would need to be dropped.
+
+> +
+> +	/* A private queue models a held lock without disturbing producers. */
+> +	atomic_set(&queue.lock, 1);
+> +	KUNIT_EXPECT_EQ(test, damon_report_queue_submit(&queue, &report),
+> +			-EBUSY);
+
+Above looks good.
+
+> +	KUNIT_EXPECT_EQ(test, atomic_long_read(&queue.drops), 1L);
+
+The above needs our agreement for drops accounting.
+
+> +	KUNIT_EXPECT_EQ(test, queue.nr_reports, queue.size);
+> +	report.addr_range.end = report.addr_range.start;
+> +	KUNIT_EXPECT_EQ(test, damon_report_queue_submit(&queue, &report),
+> +			-EINVAL);
+
+Again, I'd prefer simply letting the zero length range and just serve as
+requested.
+
+> +	KUNIT_EXPECT_EQ(test, atomic_long_read(&queue.drops), 1L);
+
+Again, I don't really feel like we need the drops accounting.
+
+> +	atomic_set(&queue.lock, 0);
+> +}
+> +
+>  static struct kunit_case damon_test_cases[] = {
+>  	KUNIT_CASE(damon_test_target),
+>  	KUNIT_CASE(damon_test_regions),
+> @@ -2583,6 +2653,8 @@ static struct kunit_case damon_test_cases[] = {
+>  	KUNIT_CASE(damon_test_last_region_quota_reset),
+>  	KUNIT_CASE(damos_test_sz_ops_filter_passed_last),
+>  	KUNIT_CASE(damon_test_call),
+> +	KUNIT_CASE(damon_test_report_reject_ranges),
+> +	KUNIT_CASE(damon_test_report_queue),
+>  	{},
+>  };
 >  
->  #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
->  
-> +#include <linux/alloc_tag.h>
->  #include <linux/bitmap.h>
->  #include <linux/cpumask.h>
->  #include <linux/memblock.h>
-> @@ -1304,7 +1305,7 @@ static void pcpu_init_md_blocks(struct pcpu_chunk *chunk)
->  #ifdef NEED_PCPUOBJ_EXT
->  static inline bool need_pcpuobj_ext(void)
->  {
-> -	if (IS_ENABLED(CONFIG_MEM_ALLOC_PROFILING))
-> +	if (!mem_alloc_profiling_permanently_disabled())
->  		return true;
->  	if (!mem_cgroup_kmem_disabled())
->  		return true;
+> -- 
+> 2.56.1
+> 
+> 
 
-Maybe we can push this a bit further. That way when profiling is shut down,
-we don't allocate the codetag_ref memory at all.
 
-That said, this is a separate topic.
-
-For this patch:
-Reviewed-by: Hao Ge <hao.ge@linux.dev>
-
-Thanks
-Best Regards
-Hao
-
+Thanks,
+SJ
 
