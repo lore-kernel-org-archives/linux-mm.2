@@ -1,151 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 21CE0606A32D
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:33:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DD57C606A334
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:35:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lv63m6mZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RBEPEJaz
 Received: by kanga.kvack.org (Postfix)
-	id DEF056B05C6; Fri, 18 Dec 2026 14:33:19 -0500 (EST)
+	id 47D4B6B060C; Fri, 18 Dec 2026 14:35:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DC6D26B05C8; Fri, 18 Dec 2026 14:33:19 -0500 (EST)
+	id 42DEC6B060E; Fri, 18 Dec 2026 14:35:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CDBE76B05C9; Fri, 18 Dec 2026 14:33:19 -0500 (EST)
+	id 31C9A6B0611; Fri, 18 Dec 2026 14:35:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 64BBC6B05C6
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:33:19 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id D3C9B80964
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:33:18 +0000 (UTC)
-X-FDA: 85558102476.11.BDAAAC2
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
-	by imf17.hostedemail.com (Postfix) with ESMTP id D7AB840015
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:33:16 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 137476B060C
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:35:14 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 3155E4015B
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:35:13 +0000 (UTC)
+X-FDA: 85558107306.08.058347A
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 82D964000A
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:35:11 +0000 (UTC)
 Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=Lv63m6mZ;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf17.hostedemail.com: domain of ackerleytng@google.com designates 209.85.160.177 as permitted sender) smtp.mailfrom=ackerleytng@google.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797622397;
-	b=At580bKIiwygG6UgcgpHqvd3b5+E7e3zWy6cksTy5Aj6H1Eluq8Y/NtCcLVkDlEXo3dpMw
-	3xXbyYU+aymKPK2tkbQ6KMRhY3F28O28xPjWJWBTeDEnB/OTPnA9pWIgjKTSKbnBgoR5ru
-	l+7M53ux6JDmKEvkA+aSBa1Q2JKaeIY=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797622397;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RBEPEJaz;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797622511;
+	b=KkhwxF8EJ24kVxLeBTLjvJP9Hs/d+N9YE8awVB+bV6/TjE9qrtLuItKSiTAGH5vKbd3GZf
+	u27HztW9oOOUY6blDzgTAVbVoSQsOs77JQ+MAScxN/BnQ8ZUaWB+IRLkLxxLX8hPVHgbQv
+	5htYwUzuzL4ROjIi41bCuGLJw5324Es=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797622511;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ilfP5tfdPnVD9x7d3JQ+2j/o+IZcbaBWTLCXtDSMOww=;
-	b=apHGuNWC0zv46lEeczMXevAojECeU6Dy3kePlz624c8e3SDHRjdQ6Tc3Pn1q3Q8GEP4kwH
-	NvcXN1PZ9+ag6/dYHXjcJit/JnmBt18z+KWXgYxFGSqbJ4YV1fm7861i0WqTKS4Du0zQoe
-	XyIShJOp2+IyVDRsIiPueTkedAPeKVM=
-ARC-Authentication-Results: i=2;
+	bh=HjrNao48yuUUG+DKR2wqfYpHZALJMaZR9ezw5qoVcN0=;
+	b=CYEkab//E46CW8/D1NiYAWTPyVRU2ceKd/uA4Ml3HnZNwZ3I2un+50iZBHug4oYmr/DA/0
+	cdoKXGiHHSDUlmngUI4pUZRVQbtrGdIQxmv/vAMHVELxXbzihuTd9SCo1hpCASrmkjutjF
+	saP/XfpPLjLHgt5YQdREERsecfZqfl0=
+ARC-Authentication-Results: i=1;
 	imf17.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=Lv63m6mZ;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf17.hostedemail.com: domain of ackerleytng@google.com designates 209.85.160.177 as permitted sender) smtp.mailfrom=ackerleytng@google.com
-Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-5365d26ccbdso26913721cf.0
-        for <linux-mm@kvack.org>; Fri, 18 Dec 2026 11:33:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797622396; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TvuLLKx0JcK8fmtbxFLpz+I1G4iPjr8+1dDS6rAkj0HLWexscuFLTb4Cm2mzXcega7
-         qQCkOc72zpYMG0YlR1EJ6NENuiVaMhyYT+fmGMLXoNc67L96LH36+uzlaU61CvNKky86
-         LFaScu1/y6slfkC6cTPg+XAHYeon7ykJElgHWlHC3yjMDduyeK6pwtifHKVcPqIhVwDB
-         MICaCVFuWjlRAqFQnudPopz/+V/mokaEq2thJjdZ0Anixp83iHehOVjhVpI+RiVRGO0E
-         hxCr1nnnnivdvIFj8BuXWST0ogYIQvDV39JtZhboeRFxPcgofNFglyLJK4ct/AzB/mjP
-         z1Aw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=ilfP5tfdPnVD9x7d3JQ+2j/o+IZcbaBWTLCXtDSMOww=;
-        fh=r0YZJMk8jtX8P8NTW497eHOTIZ3fkZm4qRAshSrTv+E=;
-        b=H9V+kUCMqujeRVqfCXsfRZBDQEDjQbPYFt/bev4olw1cgm/l7bDcIRoj8T6n+hjMOr
-         2Am0iKH1la1HYvRagoJCHFN2UtxPVX8VpqksMlI98l2l35NmZ5IpKLduEIFeOJ25wa5E
-         +vLlR+GjHjF/8zbhaQUKMTob3MCH7mXekZhRZZeeqjkRaYgKIFQL1qyZIKl4WFFdvigP
-         kO9Actmm0HvibumsjgUWf2PvCPgEBkBVkQri3cPTRjg0sonkeJDcOFlV+UaWLBuQaS+H
-         9C8jCGIOjDk2pMlSSyvZMUXk7G/KXc6pxonugjojkGG2dPhjnulAWab7txFTGvEnYBQx
-         8ZqQ==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797622396; x=1798227196; darn=kvack.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ilfP5tfdPnVD9x7d3JQ+2j/o+IZcbaBWTLCXtDSMOww=;
-        b=Lv63m6mZt0C91oCa6YugKXiioE13lBJN/fvGk6X8t/SqZBP1/5Ml+9eteNyhHXRXG9
-         Wuh7gVRr6FNXZuW/BSRu/bhLMVcM3dWb6P/pvvfWP34zyNax7gf+n/KenNpB7b9Oec7a
-         apYMIjQ/rnF8xTlKgTrOONINi7brm1Q06qbhHrdFWqir7S0l4s951Q4qfjm1mqanDZZG
-         +gBXzMz9hXX8uPIy2bEZBDDidst+dOig2qod0AZoLw+RpzpPfinBLw2BjYjGAQ3JFPji
-         dVHAWizFNvkghD6SJoy/cOrDGfooa8uyH0Bk71lZlhnAg6/R3cUu4sfcnoSRwzPfAPRa
-         ocfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797622396; x=1798227196;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ilfP5tfdPnVD9x7d3JQ+2j/o+IZcbaBWTLCXtDSMOww=;
-        b=aJ9YtciPlIu4WCpHxVgbaf5U9nMxuze66asUTvJ6A7JPVa7zOEM7u4nBJvoxPEQZDh
-         kmm27ko3u5OYKCiZo5OkE/fUhDr5Sc4Zz02GEpHdawPwgbk/+ymAdKSIV+xsOCWf6HsV
-         yDLQ3gP7Vsf9PtkKynTLv0G+aJ8E8lqcRPeIaX13r1AkJb+K95BghZjmqO+AcRCg6y5o
-         PmAkvlqd6WFLsfzMxC5p9nHKFifKTssTuPh5N1+syNcauj56/QB2Y/EuzBlUR9VjVW/q
-         dYl5WQRpSwB+CrwTC3hEkU5dtfieINvPBJKy7ykVQE8LMYX9pV2IJ8GeUQAP8l0+3UZ9
-         BgrQ==
-X-Forwarded-Encrypted: i=1; AL+hErGLvq0WSXoWrhO9adld0WwRAR7UNbWXd57sd7I+ojqYPQfziU9u+/Zh5FmutvrxyeGmH/IxAQlCqw==@kvack.org
-X-Gm-Message-State: AB4q+uGqqA/5qF3M9SUBudB4UroOEWh+o+2RW+E1MiNJhRycban6RgXW
-	PCRAeFl8CIDYtAelOT2JyczAXABfu76r/kFo0z3Ve2v2pvjJ/rWMl9xJQguM7+B3yqRUtgJnHL5
-	LVJoLH8fkTONwPw+NLAeF+hKAs5s/Y1HQMR0+w8S4
-X-Gm-Gg: AZFdTZfeFLDUZrPsT+ozOMbUF3qVCUBfjrDi1WXwYd9AD6WjMeattHWjoaKQYvJyeV3
-	0YlVmo/yxcVokMNv+uyFBLBj17MdkItM9ZmgONIJhbB0jDv32seW1FCu64KzX40wjLMfOW8Wtpn
-	xxi1t6RuhRXvgWdJziiowvvLepZHmKBoLW6CJH1cv94AflkmiX91J4Xvj2GOkvv7emN3IbgPnXm
-	lrkBYBQNjilFXPPG/haklThmeSWXVHdRSSlAViCW9Aq1JToBkZMGwVYlOcZPMVZZLgSJeVOUlAB
-	03eBP0EDgkd852u3y3hgeeMzrZ0Q9aGT9RRCdHcqlexgMngDjuimlGbSjJvvZfuigI+rE3NOcPq
-	5N8Ba0x6Xpp3B0I/oAGQjgZz//0enDlFH+ccE05KY9bisV+Dg7ZWGipm7lV1ZPKFGpDsczL3Urm
-	W+LLai81SijdIAgqac8XwPTLLZDfBo6Ydh3+5eGOXWf9oK4w==
-X-Received: by 2002:a05:622a:99b:b0:55c:3b4b:45 with SMTP id
- d75a77b69052e-56050a1eb0bmr108312571cf.24.1797622395249; Fri, 18 Dec 2026
- 11:33:15 -0800 (PST)
-Received: from 176938342045 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 18 Dec 2026 11:33:14 -0800
-From: Ackerley Tng <ackerleytng@google.com>
-In-Reply-To: <20261214110452.500509-1-joshua.hahnjy@gmail.com>
-References: <20261213-hugetlb-accounting-v1-0-643564f4f9c6@google.com> <20261214110452.500509-1-joshua.hahnjy@gmail.com>
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RBEPEJaz;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id F1AC8625C8;
+	Fri, 18 Dec 2026 19:35:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6FDC1F000D9;
+	Fri, 18 Dec 2026 19:35:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797622510;
+	bh=HjrNao48yuUUG+DKR2wqfYpHZALJMaZR9ezw5qoVcN0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=RBEPEJaz5TF7+hpx3U+HR5ppXlqZXJuv2QPPSoaBhKNlgN7HaQ8qzRfuqeVjNgbml
+	 RUA1c5wwOmmnpSG965qfftr0upHCFS/BPYcF++i9zTuZRNJoPYbstfigVstTjMqFeH
+	 9Ux/6uxBpcaWn0uplTDlyy3bLkbxZxdNrSmcar6rB2Kkjv75ufLGbxOC+9t0VGBp6D
+	 DVC7V2McagD0GkA/Wdg8zszvzS1umkSohAKx+gM9PVre41CFNIPPeryAoLTMTMHkRd
+	 IEJGDGx+Tbbsrvdc+53ahQ7Z6hMRnIwcRsKkEuz8zuJYBx6fjEROYIoaPBnz19uiQi
+	 XdZVoez4zvSAQ==
+Message-ID: <sashiko-outbox-278531@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC 13/83] pipe: don't request a full page when less is
+ left to copy
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christian Brauner" <brauner@kernel.org>
+Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
+ Mason" <mason@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, "David
+ Hildenbrand" <david@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>, virtualization@lists.linux.dev, bpf@vger.kernel.org, linux-mm@kvack.org, "Jens
+ Axboe" <axboe@kernel.dk>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-13-363587629cf2@kernel.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-13-363587629cf2@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 11:33:14 -0800
-X-Gm-Features: Aa3M54qkD2nquwz0Yqdn1iw8nSkdXnl0dyTsRrVDckVnEKNCmqi6536QiRHZr20
-Message-ID: <CAEvNRgHggx1ep0JgYcWJXg1hcCnQcpBY5di=6gVUeNXJmgda_g@mail.gmail.com>
-Subject: Re: [PATCH RFC 00/21] HugeTLB Accounting Selftests
-To: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Michal Hocko <mhocko@suse.com>, Shuah Khan <shuah@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@suse.de>, linux-mm@kvack.org, linux-kselftest@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Aveline Noir <jm5905938@gmail.com>, 
-	Chris Mason <mason@kernel.org>, David Carlier <devnexen@gmail.com>, Gregory Price <gourry@gourry.net>, 
-	Hanxiang Xu <xuhx@hust.edu.cn>, Hongfu Li <lihongfu@kylinos.cn>, 
-	Jianyue Wu <wujianyue000@gmail.com>, Jinmeng Zhou <zhoujinmeng@bytedance.com>, 
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Josef Bacik <josef@toxicpanda.com>, 
-	Kaitao Cheng <kaitao.cheng@linux.dev>, Karl Mehltretter <kmehltretter@gmail.com>, 
-	Lance Yang <lance.yang@linux.dev>, Lisa Wang <wyihan@google.com>, 
-	Usama Arif <usama.arif@linux.dev>, Wupeng Ma <mawupeng1@huawei.com>, 
-	Zhao Li <enderaoelyther@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Queue-Id: D7AB840015
-X-Stat-Signature: wn1yc311a5knw831feo3ybscn3z8ku6e
+Date: Fri, 18 Dec 2026 19:35:09 +0000
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Stat-Signature: q6jsp96578ym9stir5r6edq3iz3g43u8
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
-	autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797622396-786132
-X-HE-Meta: U2FsdGVkX19FOW5zG8XdSp/XmbK7ubmkSHLbF2+rMwDP1dj8eg+YjIOLpXhrVZ4OZuU1Xf0ziZD1J3A4siJMCpXKRaGqNinpmBervr+Z7p8mR+ST4ww/wFojmq+wwKlpn4k/z0AAMWIV0QuH4VJ7/r7vzcQ5iYUOJjeCSsIC7o9t28BUSZcZxNub9whBs0jBHFnYo0gsJb+IxCrhvqMWM069/NGFkkXczkSOC0+/BaLnxyiwcBItlKTt5gfPuajAkpKxHuIHhLeFppG/JSgnuc02nY1GnA1pGPVB0dQHwqoAL/p5s7hNtr+D7mQs6vW0OFpwitx0Qqez8itd74/Ewa8Cpfsw2B6MxuD21WSVrXroxY/c+SLnsW718SczqxgcGv4Z+lku91M9FPUh3SzQ4PVQbh0i44bLu4UsTryPiQcrDQGYfNG8/ih8YdVNCFsoNXIIwJRD6SA4k6Gie95meEwsVlVjhNQ7GZ7bp8zlRhFwimncgufXslFuZwEIpeiZFBcJQkWIbPhpQmeVY0esgDxdGJgmIC0QGFYKO7lb4qVlLfoJFOLZnC+NCecUWcS4fsJbOiBe5NXFOnHikHQtnBTR5CuFO2m98W6FS5oQR/NY1SG12qsUlCGIrfZWa6kUTET773DKHHaQH243VZVHRfMCbUOmYvGy5+ghUzI3s76k6DOgD1kxImqAmvXuxEhueOBi0EUmNzRqhNpOO8FTCE5KKyVqjWXG5IyWRHq81H0SObkL0MN55kuVyQy4AjOYqtU9+Ap29VrWBnDQzGPQ/e0gHtSi83koOlCuFSb+9tS/WiJ4FF3jVm7uFvCp7dFhcWZfGZviSK6mzlYSwwEnG/zNtxkoaeMNVxhY3IMxjZhmNv0jLkWTVeKrmjsUlBVZt0BpJEZHNHL482ph9ZrdmFeDaSRgXvkb9MN15jnY/flOxOOgPRFZKYZAwRTey+P9E5nZL6hCRWLNN7CSBbp
- WHdPBpbg
- BM3NRoWZEI2vP69Il5JJ8bUqLWxoVRauFEOC/NeR1rXAzeS6SLqt7AeGEgRtKEDvj4wXiiIvilfWGBPCUk8iT/spw7jr7EcSdjaeRVe2TgUzeeEmRsrwP6hJUCliJH71kGjJv7T9LchJDB550AdAX2CRTpedzR6aslbon6+wSVbB6sOk+Vik4mCHyD0WY5NS6Y+XfNZ8yh6ORcIeFPMaCDVHYiqDR0otsBBS9V5QXbExgYk7t4wRB00spkpZxDKb8KGVE//ZI0Fxg7Iq8jUvvwd1q/QRarKRNyFqt4YiwNWhFhNoh8lH1tKPehcH5ACbnmDnx8PZp8QWudzAQAB+NzZ+jk8Kw0YWFmei6SdGdQSkkgAzTrmAmo1b+oyD5507eopAKOZy+PnQahcYaDBaorS5L23i5ZofoL6WZve1SxwZnp4drPKayrkYW5ywzxgH4nqzAoygk+SrK4pXuU0VeJR26GpQwcQpiPr/P8WsWYkrIpor1Z4IbWiKHJmyw+0ugnOLExYHdWYjvz8RLlwY4zNEmw4ivPJbb5Z9xbaYqCCB/WcioxK8nP62d4Hsit7PS5jz73yIsLTzalHv3JtLmkCRl26313w6gRAjI4XZ/OPG0MSDcfXUjIjwioNKWSHXzxCcr
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 82D964000A
+X-HE-Tag: 1797622511-828138
+X-HE-Meta: U2FsdGVkX19XxzGDrhPkV7GKgDtpm/T95+F2BHp7OnvwWEmYliRQqzhGfX1X7B4mqQzZ2zIx2byoSf0KTsd4nhCvmGr3YxyiuFNfD7Ah9hMvxk0EoUeFEe2/LfzCloLq7RTaRijUwrYCaKGbRzI6XnBXw3GowdDHpKcAo3aGMB4oEpeLUkfg2+t3NTqrz85dX3OcUu+FbM3/bM57gMyWI2T2P0PB7ERh6TUf1j8ayotBiOH32aBHp+HbB33z/YPxhVT5moVOao+qauYRZG16GWD2z376hEbovyQ89EYPPPxOX4ftqCi1PtE8div6Qbvj4C77wr5R0rjwdzLSJJU54sJSpuTyT8jhuwq+s+krGCtk8MnFX3CotKUvJTUKSisvEsuB1cZGLf0vwUEs7Z0yrPnbI+jNv7dMG3lozckzMfKYgvnUD3sLDB5AOBz+Pi33d7xHVZDFOkIVNSRCQBjq6HHVWFTX6g9hP5EYfsRuhQFBGEYnXGz88UjQCAlLDOOy0ADzqMxjoIq+rD6dspWpsRCwhlyUUCxIMF1TQGR9eK8l3IM4U6TqlPYW3agWacZogUt4o9EzaBw4amUZa84gb+FNYkMoKJsMCq79p31THsaB9nsDVFW5HzvjNWo7tCCcMAc62HS5nfdi8ds5OEyHGTp1D5JnE51pzTmLQKEJvEKbVmwSNYvNGWSjpTvOzRB8hBSmfKf0vtPqXAqndJoz6ln40UZIjeUeufL36IPmo8za9avAgJvStJHeeHx5wVPVTj3gmexgU9ID8DXEFGanl/6Rdjb+ztLaXTikEi20ljcHWnCoczYSSMtimBN/t2vfPoT3sRlthKx2fLUHMuhfWWgTTyyP+kIjsXIzfe6w+6ZdAXXcD7BBxXwn+1dhMSaFoBMB4Spmtgl+E/ZWYfE06oiaLWCw3waPIdYYZ8y0x5DwnFhF2UwiNfXHqgB24dBf9oV66k8lM9l3Oq2qcZf
+ wg9f7zua
+ y1wecXVpQf6WEOw9pRSP59EPvsZStaBq9+d4Zs4VKJ5CDlDnLpuP53jemhgxcVc/glcCYu0WDIr1GBybcVLyrvLn2sS2wjACmyo6wUlxWvdTjJQOXTaVKemYwYeigqRyE8g56GZWOiKd2ocDvHyOVr26utjOAunCkoCtItwvqYudqn6Zdkelrq9iUatHQbgQu8u7EPKnKx6DVUmlwmScDIqVnarqJFLRP9dhJ374m8RGwVe7pVoF15lCjkUUuOqkYvGlW7aUi29qrGoHSmK+Ehsl3ELnDybVGLJroccqeoiEv/dOlNxotXB79KwaLN0GBR9VS/J5xCJqS0WPnjwgdgtWfgeOvrM8W9ssIcrJ2MV+5vuFKf9TwF1x3cQf1cp8usc3tadhK4oB4JIQ43++RHnpxXd9L+reUxGyWqdJQuDN6uW6p/DtrBVZvKhYsLhz8xWSFijjPHY1H9B2RAHScfSgUhO3YONOCiJ/FuMIx3rPzo2zk/bFR2SEYq281RkFyxwCspFI4t8gsTuVqo+aKY5xff3NqTQRLjZFbg3m0BRB3Hd6gALLR67/rFUIGPu+MHxk9EsxsKN9LGApQwYOcUP5jcQIDQMArdAY04GMnbcX5w5RQL3Cd0CY3cnB2zITMyLjFDTg5RYbyCMSpsGmvdD2pIAyQ/Ld/+LBvzD7frO23OMfcJ5NWWV2XRbxG9EpkuPyR7Me8wPmUaLRWL5GtvrRDo+etuNIf74m3cA2MLurSxtImBPugk4+CKOVt7P6/mNX7omPTzks4xGduccp+m8tQ9UMltaYblgAoZitnIsTnIRo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -154,40 +103,74 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Joshua Hahn <joshua.hahnjy@gmail.com> writes:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] pipe: anon_pipe_write() works around copy_page_from_iter() loop
+  exit
+--
 
->
-> [...snip...]
->
->> == Going forward/asks
->>
->> Given that we're in a patching frenzy now, to make backporting to stable easier,
->> I think we should go ahead with any fixes and smaller fixes first. My series [9]
->> will fix some more failures and the splat, but that does involve some
->> refactoring so if others get to it first, we should probably just patch whatever
->> we can?
->
-> Sounds good, I'll try to put some time aside to review that this week!
->
->> What do people think of this testing setup (userspace model)? Keep going, or in
->> some other direction?
->
-> I am a fan, for the reasons above : -)
->
->> Patch 1 in this series is a cleanup to allow mm selftests to use min() and
->> max(), and I think that can merge first.
->
-> I know in general a lot of folks prefer to see these selftests grouped
-> together, but I think it might be worth just separating 1 out so that
-> it can be discussed separately. And I'll be sure to review that before
-> the rest of the series so it can be merged first (since the rest of the
-> series seems to rely on it?)
->
+commit 6f4818fd96cd44e6ad2df6ce63f7afee33a81129
+Author: Christian Brauner <brauner@kernel.org>
 
-Here you go!
+pipe: don't request a full page when less is left to copy
 
-https://lore.kernel.org/all/20261218-mm-selftest-cleanup-v1-0-cbd99a2afcaa@google.com/
+This commit clamps the byte count passed to copy_page_from_iter() in
+anon_pipe_write() to min_t(size_t, PAGE_SIZE, iov_iter_count(from)) so it
+does not trigger a redundant second loop iteration when fewer than
+PAGE_SIZE bytes remain.
 
-> Thanks a lot for your time, Ackerley! Have a great day!
-> Joshua
+> diff --git a/fs/pipe.c b/fs/pipe.c
+> index d0903aa16a840..1517cc492381c 100644
+> --- a/fs/pipe.c
+> +++ b/fs/pipe.c
+> @@ -543,6 +543,7 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *=
+from)
+>  		if (!pipe_full(head, pipe->tail, pipe->max_usage)) {
+>  			struct pipe_buffer *buf;
+>  			struct page *page;
+> +			size_t len;
+>  			int copied;
+> =20
+>  			page =3D anon_pipe_get_page(pipe);
+> @@ -552,7 +553,8 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *=
+from)
+>  				break;
+>  			}
+> =20
+> -			copied =3D copy_page_from_iter(page, 0, PAGE_SIZE, from);
+> +			len =3D min_t(size_t, PAGE_SIZE, iov_iter_count(from));
+> +			copied =3D copy_page_from_iter(page, 0, len, from);
+
+[Severity: Low]
+Should this redundant loop iteration be fixed in copy_page_from_iter()
+instead of working around it in anon_pipe_write()?
+
+copy_page_from_iter() overwrites the requested chunk size with the return
+value of _copy_from_iter() and only breaks on !bytes || !n:
+
+lib/iov_iter.c:copy_page_from_iter() {
+	...
+		size_t n =3D min(bytes, (size_t)PAGE_SIZE - offset);
+		n =3D _copy_from_iter(kaddr + offset, n, i);
+		kunmap_local(kaddr);
+		res +=3D n;
+		bytes -=3D n;
+		if (!bytes || !n)
+			break;
+	...
+}
+
+Whenever _copy_from_iter() returns fewer bytes than requested, whether
+because the iterator is exhausted or because of a partial fault, both
+bytes and n remain non-zero and force a second kmap_local_page() and
+_copy_from_iter() call.
+
+Preserving the requested chunk size and breaking on !bytes || n !=3D wanted
+avoids adding min_t() overhead to every full page in anon_pipe_write(),
+drops the extra iteration on partial faults, and also fixes other callers
+passing PAGE_SIZE directly such as fuse_do_ioctl().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D13
 
