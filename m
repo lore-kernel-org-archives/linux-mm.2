@@ -1,151 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A2F42606A331
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 08:57:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BBF76606A339
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 08:57:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZkEc7Ku
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ailsVUaL
 Received: by kanga.kvack.org (Postfix)
-	id 703D76B05B6; Fri, 18 Dec 2026 03:57:23 -0500 (EST)
+	id 94C5D6B05B8; Fri, 18 Dec 2026 03:57:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6B37F6B05B7; Fri, 18 Dec 2026 03:57:23 -0500 (EST)
+	id 924986B05B9; Fri, 18 Dec 2026 03:57:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5A1E66B05B8; Fri, 18 Dec 2026 03:57:23 -0500 (EST)
+	id 83AED6B05BA; Fri, 18 Dec 2026 03:57:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 225736B05B6
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 03:57:23 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 80FB0C065D
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 08:57:22 +0000 (UTC)
-X-FDA: 85556499924.19.0D96EC0
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf22.hostedemail.com (Postfix) with ESMTP id BA3C7C0006
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 08:57:20 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oZkEc7Ku;
-	spf=pass (imf22.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 5D6006B05B8
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 03:57:31 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id CC0A11C3F45
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 08:57:30 +0000 (UTC)
+X-FDA: 85556500260.22.F2D7AE1
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 29D571C0017
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 08:57:29 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ailsVUaL;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797584240;
-	b=Bfw7VF0/kcbeDeO89JeoLY/mK0hu4ko+nwlScoHte0WZz+fUETyywZYbfvIH6+XNwU6bML
-	XhMnJ40B/+glJMgPZ3Dd70u8YO9suKOga/cdZ8Ozxt4EBiotxs6NOF6xHpQpEiMSga3l0w
-	86RlxmIPnehpI6kKqGRvyR2znlQCzZM=
+	t=1797584249;
+	b=b2eyIKg5YqFb8U/I4w9jLFwWt3Fo4bYzeM6pfP327BW23AWSp04+xYD4JJTe0oHV1OUKtA
+	PdYvc77PFzgZqHB3yucFuvRtP2xEpmB+gzfr39utDhEDaco64ivjgaH5vboBavftCJC+57
+	pe2mBnlWFCVtjY0iBR4jmtKOaAPLdu4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797584240;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797584249;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=t1qim3p2zg0CEOA5NmjlTRiOyW6VUfAV1uF81KN70gY=;
-	b=zWbjDC00FL1+6TWYZa56/pdrj/ihsI9/JdwqmLtEzpzPqOSD16IZ0VtF3RFsFZT3bHkyvb
-	YSUWiH1m/qu29hE1QUgg8uYVoGQYoXegLYOqmRShQViPS16JjSaJ9Xlxlqt8IT0D7VSlUe
-	Ojyae6ZqmKmW39ii+AGmbGFXJoRZcxA=
+	bh=ofqshlvklsFKhxl2iOtDlpFAZT1AbbES4C/pUZ07+1s=;
+	b=M2vNJ1vq+pyn0B92VI3zhEUhYE8Y7sxeJpVO1fIHXkPrKHPU4tcISb1igLv1jj1YKiTpWa
+	LRtSFA0JHhL91w6KynKt84VQlHVRIoX41hM/KaIAPUqZYJT3xPrpcsD16YCXcVKLzKXPzl
+	sQmuQ+Mc6SEJ7F/pKmfuSNXBcAmKfOE=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oZkEc7Ku;
-	spf=pass (imf22.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ailsVUaL;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3784B6011E;
-	Fri, 18 Dec 2026 08:57:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99AD81F000D9;
-	Fri, 18 Dec 2026 08:57:10 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5C52A40E2D;
+	Fri, 18 Dec 2026 08:57:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F14561F000DB;
+	Fri, 18 Dec 2026 08:57:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797584239;
-	bh=t1qim3p2zg0CEOA5NmjlTRiOyW6VUfAV1uF81KN70gY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=oZkEc7KuWC5CocVj7apJB068LzFw7wFRxtBJMYoLzNhuQnigs1ps2XN9x7ebibEYI
-	 0BgC2vu11uUESZB9Fogkf8auUCrkUOsE4CDjk01YUkkfQne/SQ1MLpGVudURYRAJj6
-	 v6zATxihTpU2yC21/W5dfUziF8Gl4GkMpyFZvMWsoJkYSkCjIUuP7UlYwSj4BfnNdJ
-	 2mpj6nsMCcBjwoeOIXoxFZX5cvLyOY5LeDkJ7inDWLrPHK4Rg5k+prfcEwLaVucsbH
-	 stzfGKhicpTxvhFe1uWP08KsvVq1HabvGv0SteJqqc5BZep2+/vlD3SFXQETfIlWpe
-	 7/0PKnkT1YrVA==
-Message-ID: <11e83692-3742-4285-92a9-9d53238a5ce8@kernel.org>
-Date: Fri, 18 Dec 2026 09:57:07 +0100
+	s=k20260515; t=1797584248;
+	bh=ofqshlvklsFKhxl2iOtDlpFAZT1AbbES4C/pUZ07+1s=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ailsVUaLbZE4rrzL9VUEskaQDXhf0xL8JJMTRpsHC7rTdTRiVzEJuNgBNcjwobtp8
+	 WxNXxQR6N1qSNjoJp3h9Y+lgpDzyFlqRgjot0Zjobx6/UlW38SCEOz5mEGnfOv2aRt
+	 wkkjyCfg6Xtq5BRqm7b67uqxZQNUN5tH+dv+NLhaXss8HWkE2zHJ57GPaxSJDvK9bR
+	 LCe0cFUbCanQB6EJC/0cEwhhCQ6FAk79KzN9TVl2UYKwFwfYFHeYw00by4pp3c8Amc
+	 s2F7kKl+eX+ZYHRSOvFp+AhsOjhO0Xi57ncUF2UKAEGATkdjpbIZsV6KfWn6SH4P5A
+	 wEk9Rbnp6b+qA==
+Message-ID: <sashiko-outbox-277077@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] lsm: skip the vm_enough_memory hooks outside
+ OVERCOMMIT_NEVER
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Qiliang Yuan" <qiliang.yuan@linux.dev>, "Paul Moore" <paul@paul-moore.com>, "James
+ Morris" <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>
+Cc: =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, linux-security-module@vger.kernel.org, linux-mm@kvack.org
+In-Reply-To: <20261217-feat-lsm-vm-enough-memory-v1-1-8374dda97f3c@linux.dev>
+References: <20261217-feat-lsm-vm-enough-memory-v1-1-8374dda97f3c@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/3] mm: avoid migration stalls when accessing mlocked
- memory
-To: Wandun Chen <chenwandun1@gmail.com>
-Cc: vbabka@kernel.org, rostedt@goodmis.org, hannes@cmpxchg.org,
- akpm@linux-foundation.org, ljs@kernel.org, bigeasy@linutronix.de,
- clrkwllms@kernel.org, hughd@google.com, Alexander.Krabler@kuka.com,
- liam@infradead.org, rppt@kernel.org, mhocko@suse.com, mingo@redhat.com,
- peterz@infradead.org, juri.lelli@redhat.com, vincent.guittot@linaro.org,
- dietmar.eggemann@arm.com, bsegall@google.com, mgorman@suse.de,
- vschneid@redhat.com, kprateek.nayak@amd.com, surenb@google.com,
- brendan.jackman@linux.dev, ziy@nvidia.com, matthew.brost@intel.com,
- joshua.hahnjy@gmail.com, byungchul@sk.com, gourry@gourry.net,
- apopple@nvidia.com, shakeel.butt@linux.dev, pfalcato@suse.de,
- jannh@google.com, riel@surriel.com, harry@kernel.org, lance.yang@linux.dev,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-rt-devel@lists.linux.dev
-References: <20261216041725.3378564-1-chenwandun1@gmail.com>
- <54060580-ec54-41e9-a89e-5c63afdc5fd4@kernel.org>
- <aySOW6bAP9rbm1X_@PC-Lenovo>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <aySOW6bAP9rbm1X_@PC-Lenovo>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: BA3C7C0006
-X-Stat-Signature: ifmukbhnhqwsuaxk9bg81959kza5djzg
-X-Spam-Status: No, score=-8.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Date: Fri, 18 Dec 2026 08:57:27 +0000
+X-Stat-Signature: dqta8mzb7wu5nnnqk76mcdq3df3parmh
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797584240-513323
-X-HE-Meta: U2FsdGVkX18Yg0wIUBOk2T1iW5FtFL8wOfZuhrzD3fDwXqkhWbQOIWG2ljie5w0/CFMDYk5F3N9G0Wk73gkCLyF7BcUhRCmbQpIItpXr3s0bpCkN3Hzm2NOFCNhiviveRCAbi2vl3MILUuhEnfErnFe+mHHxnwcvZX+Yg2qLLq586zahbJdmlnMq3ID1MYd07NjHG/LUp3az2P9vI2Po4GPxO24Xl4cKX02RaPCZ3qHNC0gpSSvfDDky3PfN/+fQ25B1Emg/slN2netjQs6Iq4t6nw623+4cjiW8ENrWvwbayoMbWHoSe5iQvQgRlDdpgrfu+UQ+xcbtP8N3dK9JSAU/Nw2JRudd/LqpW8fod+ynR2VXz2jb5+5z330hmkPEuDox+1nVKsazwVZIPGjWugK2xXyEYrElx9gBledORlB6+gveDglO0aPV/m0Jge1a+mnY9/4RS4nqxRwVai5TURA8JYs2xZNddzAVmXeSVFxobkLmYFlOOl7rknJkk8dgVBCFyg8Zqjsl92emQTRn/+vebFD4F/BRBYEXd3/1WWOaY00QzgyPvUIM8K3qLyYxnRvHX/fuOIJfX2sqTvFOTejOdwUtdgaqVo0H4rqrlGBy0jk92kkequGSkt4FloUw5L+qMnmAS6VroS0nDWuYwNGPpSI/vRhGgKLlnnI4lXeluAnVy6Ke+CH2Y36fItEvtMXCLLTm9J09Y/MgXT/VwFJs8jOubNrPmJBo+xlsdDjL7vY/PN4dqPekzf4olJlGQHi7bZev0LGZFkE2rhR1hxDR5QOk22e7g2Jren/GNw3tlEk0YNKMMg80wPY4U7u0/teTCUbpi1kWOiSdxXmEbT8A6Du3L93X2kK2yM0lpTQkYhHymuAvoiB4HuFGdAdm52Zq4PkA+XwhwStFqr1nxgbPgq8AlmyWPFQZDZMXSsPRiRcnEMF3nfBj9W9k4MlTHugOZT1QTe5po5bMuR0
- ROWaQdKV
- sQao+d6DnND0re5yEM+5+g5yI4cRV2EerPR6a0XOz6Uh/xOCAf9B22oCzjA3aUhb5QjXPSe40dVjbGVJMmyNvKpWgGFcOa3xZLrHySp9u2lKYIXM+/YF7dMPwGM8UvpZWOaQxVzui1YCRF64u0rdpagmxTgoZMFtFGz5aDU1T7E/PpF9Alt9sb1Ao9Sz0IA1V9flurGSMj0rB24v9D16qQKPheXpDJG3tuRPW9ch6ObB2eridN/mevsIX48kUbhnuJyom5TOANDMnB3G2F3IeYlxP+S9CvAd+HBc9t+UXPFYyhD0SkZxE7niPEm6preKPWZw44/jVzrpgZqcLeG1QgN2JgM57CXoGCb0Npw1oQJNSzQXiDUnySZq7BXnKYZhr6KZND5ZkzbkiKyqXeV0DyFwyLecfZim7AWxuDs1xYE7flPMh3sKewUshccTHmGAsANXCEM0zdnTKVVADNeqrajYVFJj+lEYOQ80g91TEi6SkRTVzWXAr3wCneRtYw6kRns+v+JtJQXUImgGoCg3IHvwCKCp8nmYFQP3wX6GuuTYFUuUs9ZHC9avJ21nMHueZdj3bGEvL5b3rmz3sS3s/w3YAhSXCT1PCTBH6PPedfevah5Q=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 29D571C0017
+X-HE-Tag: 1797584249-653323
+X-HE-Meta: U2FsdGVkX18oK1JupcUMNuJRI2RfXMSVxOmVoyr/YEKKy41NLFKY23Bvpd1CnJ4brmAc2w/skSraADgi6kpcj1DGnbJzN8xVPGGVfPH/NlV7/+vN+NWd3OgTxeGbmGFu9WASGpdNyidZZs68sUaq2r06MMsPAOfB9PtzEWjfLSvKa6wFxNR1nURJt2pYczM+tWs5w+a+N6qRjfZ92ZRmUHAOIYnBEudy8BxI58p/mkuFy40FG3v1js+fOKcYXX+asnT6JIfQhurro/NuinxtVywMdeythPquYWtwCr7wmEyv0iOs5uo8eiiGBgLaEfo9kYzI1FxN4KssDROtHbJcw4pwH7LdjYzXg0NoUcLYJYHEZWym5XVwvf/HSQ4WtKFaORbEv59BZRZGg0NI3Sac+7TaT+uGlPMOkBBdeQiOxMsC4ohY0iJ4qGamYeDX5QV67W6wz2Qg+gGQ4ZXpX1Rwz7zhvoXif1AcCKdU6zyoxx5fkzd6OMhaASARTabHjDs+glMTuWD2uz7C5l2dHFQMogMfzS5yA+P7FrObzAy+5LNGEbp6GW+nIt6CBAG90OaK1Xd53DKhXjNwUZr6VToYK1mgaY8lh097iwMzJMqnMWRJcls1Tj+9V5fRiD+2JxLUtgmAeZ70S5dlapVTglvORXtsaleya4tf6zJ43QFNx/GeaYU6XhuuYIRKdVmXQRIEExIjjLLd79n6dsz22pxDDNW0/ObauAVCkCec1wNxMbWWAC5gbkLeiXwXWl6OOcvPrswCdxMfVXD3O1cPyN0XE3P0BwOF+UHNpvAS2AJvl1UJo1uefxb8LaYBDXRSduk/M++7wkBcwfcRgBClrGNxklGdZVMuk8y0rh/x9dzEywdp/GUxkRm2jLHDe/MfI+VfkGWRpGeQubvR9OJlSh0gM1iF2QwNa1TQZn800QnWrOs3+OUuLQmqXXYTJE+fi3/ePUenzo2yPyDXbz2uxBl
+ RhMUHpAc
+ xEjyH/aZQ9jw8qWPN/TbUH4L9UgUMFjOS68lty1U3lS8InRGH8B296G6wMydowDPy/dMjyPxJhLm6+A6+xyL3IuxASkplkpNLZipsXb9DRWIaWIh0bGYJEk89DxPfyHB45SsMWlyLe4MQKdFFK7dBPdr2pkRhtlvoa7StiNNvi5JmXKE5vctV4UewmAlbdVPSa/TItfSC3tZHiVUzxSbktZYBmqL376q7JwcAuuKSCB4rOAiSMLM9yU+oNSAb8ojqsW37FVnU+SLSmQ6oEhR6Wn6lc19LWP3qBhnaEiRrCTebrQL9mtV5pKH2J2Mrz+dbWrldX8H39r2e7WePJVVQXXvasRk2BQkHJkJV8U5eqHshb86xppk3Ofy1i4nITpb8b2QVLbXUAjEbjw+ZXlwtlbaqaW/g988LlfcBZhrBK/UWYBSCC8ZDLh73IIhhaKzkhKgG5En4j39NkxGW/ADDrXzw76RT6RS3MsfFYNfmUJAalTlKx/MaKs64lr+4vZZkH8/KYfW+t97uIQ2fyEaNazRU5k9WohjQ7/U+zmv96MDgExeNoOpRfeUfWBGT7ptBCeNKjRVmS1bwHt806QZp9aiumkea3wPWFoYhZUdR9m6dydhAmDoIgpEJE77qFwaZrD0tZGK0NMvUuG52wtd8uJNgmOwvK84R8pCQnTdTyB9jMjDoy2VzRTq93r1mRzWQHwJJM3BvS3tGewXTiU7GvdQWX6Iq3tzqd50cIKP+4/NEVb/Yn2TCEHsWc6jQCIsBNBJP7QVhkbsTVHC2uuAZhYKSqeaE6ZO/Vme4
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -154,79 +96,76 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/18/26 03:13, Wandun Chen wrote:
-> On Thu, Dec 17, 2026 at 03:32:04PM +0100, David Hildenbrand (Arm) wrote:
->> On 12/16/26 05:17, Wandun Chen wrote:
->>> From: Wandun Chen <chenwandun@lixiang.com>
->>>
->>> Real-time applications mlock memory to avoid page faults. If compaction
->>> installs a migration entry in a locked VMA, a task accessing the page
->>> can still fault and wait for migration without priority inheritance.
->>> Alexander Krabler reported stalls of up to 1.1 ms during compaction on
->>> PREEMPT_RT [1].
->>>
->>> Even with compact_unevictable_allowed=0 (the default on PREEMPT_RT),
->>> compaction can still install migration entries in locked VMAs and
->>> cause latency spikes on RT kernels. This can happen in the following
->>> cases.
->>>
->>> 1. The mlock LRU batch sets PG_unevictable after PG_mlocked. Isolation,                                                                                                                  
->>>    which checks only PG_unevictable, can select a folio in that window. 
->>> 2. Even if compaction also checks PG_mlocked at isolation time, mlock can
->>>    still set it after the folio has been isolated.
->>> 3. A partial munlock() can clear PG_mlocked on a large folio while some
->>>    pages remain mapped in a locked VMA.
->>>
->>> The series is organized as follows:
->>> Patch 1: adds a per-task context so the migration code can detect
->>>          when the current task is running compaction.
->>>
->>> Patch 2: makes compaction skip mlocked folios and check for locked
->>>          VMAs under the page table lock before installing migration
->>> 	 entries.
->>>
->>> Patch 3: makes the mlock walk wait for migration entries it encounters
->>>          when compact_unevictable_allowed is 0.
->>
->> Why is this so complicated? For try_to_unmap() we already have we already have
->> TTU_IGNORE_MLOCK to decide whether to refuse unmapping in mlocked VMAs (and to
->> restore a missed mlock while at it).
-> 
-> Thanks for the review, and happy holidays, David :)
-> 
-> If I understand you correctly, this is basically what I did in v2 [1].
-> 
-> I passed the migration reason to migrate_folio_unmap() to check
-> whether the migration was initiated by compaction. If so, and
-> compact_unevictable_allowed was set to 0, I passed TTU_RESPECT_MLOCK
-> to try_to_migrate() to prevent installing migration entries in
-> mlocked VMAs.
-> 
-> However, after some further analysis, I realized that this approach
-> didn't cover the split path in migrate_pages_batch().
-> 
-> migrate_pages_batch() may call try_split_folio() to split a large
-> folio. For a mapped anonymous folio, the split path also calls
-> try_to_migrate() via unmap_folio(). At this point, we can still
-> check whether the VMA is mlocked in try_to_migrate_one(), but we
-> have no way to tell whether the split was initiated by compaction
-> based on the existing arguments.
-> 
-> I was reluctant to pass the migration reason all the way down
-> through the generic folio splitting APIs, as this would couple
-> them to migration-specific details. That's why I introduced a
-> per-task compaction context in patch 1 of this series (the
-> approach I took in v3 may not be ideal either).
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] lsm: !CONFIG_SECURITY stub of security_vm_enough_memory_mm()
+  omits fast path
+- [Medium] selftests/landlock: cap_audit.other_hooks skips
+  hook_vm_enough_memory()
+- [Low] lsm: duplicate linux/mman.h include in security/security.c
+--
 
-Then we should look into a way on how to do this cleanly I think. It should be a
-migrate reason.
+commit 888cca4daba1118b0b2b7ec8e978e4fb8c24c7b9
+Author: Qiliang Yuan <qiliang.yuan@linux.dev>
 
-Maybe we can derive that from the context somehow, or forward it in a different way.
+lsm: skip the vm_enough_memory hooks outside OVERCOMMIT_NEVER
 
-But IMHO handling it like try_to_unmap() is the clean approach.
+This commit short-circuits security_vm_enough_memory_mm() to call
+__vm_enough_memory() directly with cap_sys_admin cleared whenever
+sysctl_overcommit_memory is not OVERCOMMIT_NEVER, avoiding LSM hook
+overhead in the other overcommit modes.
 
--- 
-Cheers,
+> diff --git a/security/security.c b/security/security.c
+> index c50f833d55a6a..20d83458a6619 100644
+> --- a/security/security.c
+> +++ b/security/security.c
+> @@ -30,6 +30,7 @@
+>  #include <linux/overflow.h>
+>  #include <linux/perf_event.h>
+>  #include <linux/fs.h>
+> +#include <linux/mman.h>
+>  #include <net/flow.h>
+>  #include <net/sock.h>
 
-David
+[Severity: Low]
+Is this #include <linux/mman.h> redundant?  security/security.c already
+includes <linux/mman.h> earlier in the header block, between
+<linux/lsm_hooks.h> and <linux/mount.h>.
+
+[ ... ]
+
+> @@ -752,6 +754,14 @@ int security_vm_enough_memory_mm(struct mm_struct *m=
+m, long pages)
+>  	int cap_sys_admin =3D 1;
+>  	int rc;
+> =20
+> +	/*
+> +	 * This runs for every page charged to a NORESERVE shmem file.  Withhold
+> +	 * the admin reserve in case the mode changes to OVERCOMMIT_NEVER
+> +	 * meanwhile.
+> +	 */
+> +	if (READ_ONCE(sysctl_overcommit_memory) !=3D OVERCOMMIT_NEVER)
+> +		return __vm_enough_memory(mm, pages, 0);
+
+[Severity: Medium]
+Should the !CONFIG_SECURITY inline stub of security_vm_enough_memory_mm()
+in include/linux/security.h get the same OVERCOMMIT_NEVER fast path?
+
+Because commoncap.o is built unconditionally, CONFIG_SECURITY=3Dn kernels
+still call cap_vm_enough_memory() -> cap_capable() on every page charged
+by shmem_acct_blocks() outside OVERCOMMIT_NEVER, missing the optimization
+and diverging from CONFIG_SECURITY=3Dy in cap_capable tracepoint behavior.
+
+[Severity: Medium]
+Does this early return turn Landlock's cap_audit.other_hooks kselftest
+into a silent false pass?
+
+In tools/testing/selftests/landlock/cap_test.c, cap_audit.other_hooks
+calls mmap() without changing vm.overcommit_memory to verify that
+hook_vm_enough_memory() emits no audit records.  Under the default
+OVERCOMMIT_GUESS policy, this early return skips the hook completely.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-feat-lsm-v=
+m-enough-memory-v1-1-8374dda97f3c@linux.dev?part=3D1
 
