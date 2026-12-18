@@ -1,70 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8FDA3606A32E
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 20:09:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C09DE606A32F
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 20:13:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UOisf5FW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJkw8c4R
 Received: by kanga.kvack.org (Postfix)
-	id EDEE76B06D9; Fri, 18 Dec 2026 15:09:55 -0500 (EST)
+	id 4B1426B06DB; Fri, 18 Dec 2026 15:13:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E90036B06DB; Fri, 18 Dec 2026 15:09:55 -0500 (EST)
+	id 4626D6B06DD; Fri, 18 Dec 2026 15:13:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DCCB56B06DC; Fri, 18 Dec 2026 15:09:55 -0500 (EST)
+	id 34EA46B06DE; Fri, 18 Dec 2026 15:13:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id B17F46B06D9
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 15:09:55 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 2C74C120950
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:09:55 +0000 (UTC)
-X-FDA: 85558194750.17.1D19F50
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 5C9741A001C
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:09:53 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UOisf5FW;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 9DE936B06DB
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 15:13:51 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id E29151C417C
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:13:50 +0000 (UTC)
+X-FDA: 85558204620.07.75D88C3
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 2FADF40010
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:13:48 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mJkw8c4R;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf11.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797624593;
-	b=ti38Pv+tYulEhaOl3ETOeflI/2jjUiTSIiVKennCPtVM7B1LvaKCHw5nwESCpm0dTQD3DJ
-	u+8jIDW2d19pZeotm8iyCULY0Fo6kzTgBdopiOTmiQgTOWNP1UQ31GTZHnPsjnH+L05yYP
-	eUXKhFC8V5TdrB9IYjBesoC9bQZ/Uow=
+	t=1797624829;
+	b=U1Izbo6RQ0DiIMEVM7nhGX/JuTDaRAnrrCb9+cJGLwBDkaWj10hLotZNBieJicUcsptHB1
+	X9cR4xxvX4RpYHmWs8Q31O86UpOJRGcWIQ2Aa9+lb/lKIjSXW6UlwGZf/78zreEpaULHCG
+	xNJoacNKH6PP6C7zLSqZ0KdUsAu9mCA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797624593;
+	s=arc-20220608; t=1797624829;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ixl2DHc1OAusJh2ghKFa/WazPbEMYzUgPqOvzJHM/oQ=;
-	b=b2GuqKXc/jieWFWtsg4WLguPut1gKVJ/J/u1aMhWDDc82LuU9YYP2YQzmI/+jCqJwR0cBF
-	HVCoeuyns/76Ql8fdi2764PvE/ssURMgGgzzI7ry5YcDPYnpF+syaWMXbQqr2n/C5mI5CF
-	t21kTANOpZbIScckccAGtSvpJzL7b+c=
+	bh=7mKz8ESQm6Z9V9blJB+gLFT/SfJGj3ff5zSAUsoPwgc=;
+	b=CHx0VFtScJ/Qu/gJJGKC/I3423bD2i63sHq4HbTCEhEbn0ojxJ1Lig+FNXbkZnwkLYvusA
+	LkyigkXBBfkR+jMlHAdRRndFDzB6+2vVpUXeMbavK5L/ylwh4zK8OQDhM7A3AoZs+ibZvK
+	nWXfivJUm01J83ua3sil+D5+iPM6Fyc=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UOisf5FW;
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mJkw8c4R;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf11.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8359F4042B;
-	Fri, 18 Dec 2026 20:09:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 948881F000DA;
-	Fri, 18 Dec 2026 20:09:51 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 99FA362263;
+	Fri, 18 Dec 2026 20:13:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B4091F000DA;
+	Fri, 18 Dec 2026 20:13:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797624592;
-	bh=ixl2DHc1OAusJh2ghKFa/WazPbEMYzUgPqOvzJHM/oQ=;
+	s=k20260515; t=1797624828;
+	bh=7mKz8ESQm6Z9V9blJB+gLFT/SfJGj3ff5zSAUsoPwgc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UOisf5FWcv+IzTVCtK6B9XnMddZZF0SaeB9tOZ8l9A4ybs4HJWxdCCTnr+S6SOZPQ
-	 A7yf+ulZZPm8gQDj+6+wXeniADF0GpA9I1BayonkI6neN1p57FZadVsvtdQpvU7G3V
-	 5TTBJFftfqemsdYG1VP7CgT8Uge0ATrWVCQT8E5QERnVcSrx/BAZCPxzIfCwtXip0v
-	 0ibxIEeOvI+bOYcREkrtIIVEKPMLTXlbrdaQT1XRfE0Fuq5XwlaUm/B2luT/cfDapI
-	 MUNjI2aPAprwXhJZLSrANVVzydVM4FjfsApLChNDxiQAznwkBjh5HAACuf3ysaoVtT
-	 MZgjMsT35IVRQ==
-Message-ID: <sashiko-outbox-278621@kernel.org>
+	b=mJkw8c4RBDvYF1dVQfgDtvWy8BzxJCDz1ytvtIgmUV2lXApJjLxbshJjoWH0hBcle
+	 +O6cEef5DohSQAk71k5/qh3QdxBQzaJnHhKwDhIawrrmCiXE4rNNffswFb4jSFK6Md
+	 ncjWAQg5iHo30MlOnie/wcL2HbVsd9VD7W8hva7+sbLvXytplT6NPAqJh8GTvnY/v8
+	 CYkcJmIReVrv4Yv0JfOgIr9W9a+qw+7d/r1IzIATQzrAceBkaxu0sZOSaAIdNK3Ps4
+	 7IRjEMkYPBD8NHjF574BuenbgZbPLOULVtGDC/B+m+0ujSxd3oGppUuCjeIOab4rD6
+	 323V5QMgMKq4A==
+Message-ID: <sashiko-outbox-278623@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 83/83] selftests/pipe: test a write() whose page
- allocations fail
+Subject: Re: [PATCH RFC 72/83] Documentation: document how pipes are locked
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -75,26 +74,26 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-83-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-72-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-83-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-72-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 20:09:51 +0000
-X-Stat-Signature: bgims8e9h4c4gftm9gayoi4bxcgotbco
+Date: Fri, 18 Dec 2026 20:13:47 +0000
+X-Rspamd-Server: rspam02
+X-Rspam-User:
 X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: 5C9741A001C
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797624593-539318
-X-HE-Meta: U2FsdGVkX1/qz6TT7+3t4vRf1KEE8dnC/VibGlg/yCYXvkGc8P4nT10q+PUgli/bb5Xjx154xc7VR7wnDS2Fa1LZTpCZkC4hvsy412UKu4+QD7+Ytdksbod5+mWmvdAle0oCiOxA63DG4WdFoOIHp5K7wm5Pn6V/LV2CmiTa4G3Qgo4xIKs8lsACQmsUBCR1/mH8lHvzieDJxHAmCyoIuckzLuaZ/O+1cmHV88jCaZ59UGap2NOvAe1UJzu2iiKoz1s/cqxqOykACvwGzcV9jwlL/Eqfa2ErQ0m3deM86EUO55QhGtwZbTKvazGTK8vPEQBNp4gFmFHDbhbkxcafGyJeS0pB4nPEcf2tZer0KBmKavQ7AfU5CzuvibopgbTdKiz+0ZGqPpiWWurHR5NJhPrRKux4MdcZc6Cu7n71V3tsi6sXwrAhEHqyBIrKEIw8hQLgp9OiJWA80De3WPe9iiR/2GzMfyAY2H4TGrwoLu/Ylqxy5geZmcPkEgdAzkF+FVK3jNGYJ7WgPb5Zxlm6hYDv4VsZQ2TAmw++rgpSql/FA2uZdctPQ01WpcNZEASh/eR4PG6xbPNwPxz3tORc2S6TmquBokbsPA6lrtsPNCXWS6ngDkkwtajNVfIiVcWGq104JkiUKWUv1sITVSzeFYeEX3McvZIBNEURKKNQYk7Gcx0C6fM+JG/3QAX1T1jn0hMFTAdNSxrkxtGf9dgtvnz+Ww0DwS4ouLxrWJ4IzLlhKF4MZwvWYKqO0x0yKbMAOnjHagVP5qqIWz0tno0Hfgg/NSwQMK0anubms5dyy8gXt4IIoE91I5wmxL10Lq1tfnztzuq0q1j31EdclQI+CSo4Y4g/Pizl5htj3WRTbWib1WxJ242AcV9rGUdcJE+kNmc9lE7uT/Z32nnlKJFtC+H77gQN0rE3DdsE8WWhpvaeWRWTt/ei9k049EmMjaD3Xrr8900PueGrWrpVcD8
- QqFj+3eG
- zIy/gXAX5soEYQkA3tdgN0VBB6uUjRgeHF1CQNVuGGConEpTFKq8LT7RTFbY1mp2uzKzbYKifRRdC/JoYOFLs/q4d6bZ6yGZziliN8HqzAW1arlnTZK30JkvponVnzoAeHVuGyuQAW5y07deC+7LzHdAV7jgxiDuaXEa20nQpGr6UUYuufxb9FPioZ4bTaI5Dy4n+K1A0hGBLCz/yOWSnqMz+P7blwqU0kOJiLsnmTWP1z7oqWBuboKm4oDpxGiD96XJM4M4yW2eHJaP1aqIXEOcVsr+L2QzpM7atoi53kKvrB3/gL2/2+/p6msTg1AXPMlup0bT471tOamY4XQr6HmHEEaCWU0yEZJCQYfPzc4gfsCIhMqQt5sA9ZuHxioU+/5L/4WeW3v7c8mr8l67gGNHibJtGC8c85B9Db7IgjPKeran4A8ggf3CkR9/I2L9QrTZ+592ie5KjuuFNFryPDw6SH20c8sD1NAW+r4ag8E68AqN1tyiZd5mEGQBbHpX2xlv/uS0WP4ljEbT6IrMXPfMNQoXhBgBM44B7f4yL+QVQ5tW6f3nqLPtaEt+sv0Sj8vGVVhyA1afK/6sB+6pW/WE7AmlOu1nN5PfLMWJwmSQvh3alrv/vNXMWnitxsHI8S7CUW3p8+k35kQDu2aFlx43ki1z+ELniIYz9pKal4KnB4lQKLBxB/ly6EHb/1p6j5sOntkZLaBBB+XYzKIePTNLr2aetqIbahkoyxqDT1Qtzxx9oBKeA7YAt1k7krmOzpeOslCg/NLmbdQIQ0oU81hw50g==
+X-Stat-Signature: 369gfwzjjoxdbngrk3541khoxm4qy8mp
+X-Rspamd-Queue-Id: 2FADF40010
+X-HE-Tag: 1797624828-278806
+X-HE-Meta: U2FsdGVkX18H/x5nMECqI0yZPzico0W98x5Odp0spkPGsM02s7Ry6IuRZQ6vpTW9Gl2mt6tnvtNUr7bPss6Yf8PlB1Og4bGNZhsUg8FafqBObX5TNuwh7Wcl8uSDNikBzWi2HMl/xEcDMMWOhL5YxEgNVipWOFy5UZrbuFQCzuohUQXa0QgjIsbvN/mi46H8RhQ8yf6mCdGDO98bV+Up5vLL3ek2dNZOQFs+fmpn7OTZI60ziMIQS5QeDCCAPk8kOP6orNqiJa9O/Mam3xVUOn5lbZuT1IAI5GbIhUbe/l9iUrHMDf1bR3xElJFKQd4VFXaz5xhbK3MNg4cduLxSLu1DJWMt2tpeF2LT07de7eoJsMhpi2qGlc08UTv5iyUsIDZk6h2W7M7TmF8CNvyUwPpyT7L6Lg/JNpofpI41PUAUJ6YOepNU1h6HBArzVcdrwPlw+YY9/GmGYxBhCQNxkGLJwieB1EmIbK2k91V1vRtuK321/fWlvZR4Usro97/VUtA+KfT1EJoEJ52iJ+cipvMXnO7dRq8Oh/YxJyO7FVS56SjkVi0MZmPDxmO+oo29NnsH6UqCZrh6Qyet65dLYYA4sXck8eImKC1/gSKPlGpF4nH8AxISKos9KsNSvBRFJM1Vnp9O8M1en4sRzWW71gqEzL/QcW1j7wCLxRjlYWjrnV4mjsQ0YbwD8j80J4wTylgrTXciPVi9qOuK9drlbqf49XXBVohqvpv3Xr7PUdwk7s1oD6/CfKNcdxfeiLbD+nYlnKKDrvl9ogwM0UzB9oelsmgGuFsMSiCj0ez/qYcvYu5IXI81kDOu4gSPvEk7B70w4xTroRZeMnTS9mrbrVsR619TbaaPqmrDDUmy6Q/OxAsG6RZ7zntdKmcJ/Zpqn2GWDw0CcKocMI8FO1/WLmP5gvk/J4B0gYyAGtmDsSf+al3Pm1B6oXb8ykBN+/DW4oFdq0DyGfPeG/mCCaU
+ 9h0LZOxZ
+ iA5iSE1YB1SGFZO2ElrCzkKUDlFFWwWovMpN0Qhup85SC7qgFkarCDuMLL6eJsGiYwae9XXId648NWd3UtkmmjLEw8znoWGlu5FcGJezsBvSw/UpN0SBdVuvdBata2eLL0HeA1URrTPmUeCpB6fuy7Y9rIks3AgNSSunlS/o1eLWV+PzEcALP4k4FrdWCdbAZ2Vk7SmfNEJcLLcmQYkRAcBv8KFAIRuV+20f4kuR4j9tMp4HMN994IMKia2JadlkOZ8raOO5QHXtv5AY89VuV6WCTSexP0pvj98MA+t2jADxNFGKRtqaL4I9bdvlXavrXuhOfnjKz6MuORm/aA1dMv67o/tH0SAh5rcY4tl02ZUDf9XLnIRCsxZQ+43B1RNP5ME9o4jeYU1i0br7/aRItYYi1EhWZLyRAzgENx25c424aTYO2BdC/bSKLwxu2Xsj363yq4qVTtSll0BeQUWXxNFqWEfxRzeODVTVMSpQvJTCHiZpmdLh6y9/yZ0Uf4sgl+x04dEVo9+aoHRaK9WLzuTV2Ktnuv/oL2bvbJ+jc6De+59BRVUMhzSagE2zWRl2FeLUR4yRoBmDjU9v2FfAHnwayxI/+3cbZNjWtCOI/eH3VgVMshBBHyKKx8PAyiSWF/ZbGbrmNDAfLYkvEDmnGu4pwDBClOUVFkLwJ+NRamB7EHPGsE1cEMU5MrkL4qHUI6cf0Gxxa5AsPZRltQJ1HtOBDW1EZHlejbUpfNU60+jlnCL2ByIqCpltlFqXjY/OF+pW8ApV7Q8dtPVo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,271 +102,115 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] selftests/pipe: reused pipe deadlock after short write in
-  write_whole()
-- [Medium] selftests/pipe: probability restored before times/space in
-  alloc_fail teardown
-- [Medium] selftests/pipe: write deadlock in stream_in_order() if
-  stream_reader() exits
-- [Low] selftests/pipe: duplicate pipe_util.h and pipe_hold.c helpers
-- [Low] selftests/pipe: incomplete fail_page_alloc setup isolation in
-  pipe_alloc_fail
-- [Low] selftests/pipe: global fail_page_alloc knobs leak on setup fail
-  or child crash
-- [Low] selftests/pipe: knob_read() probes debugfs read-only before
-  write assert
+- [Medium] pipe: unbounded buffer count under pipe->lock in read and
+  vmsplice
+- [Medium] splice: splice_pipe_to_pipe() and link_pipe() lack
+  buffer-count bound
+- [Low] docs: splice.rst wrongly says pipe_clear_nospace() checks
+  space_waiters
+- [Low] docs: splice.rst misstates PIPE_HOLD_BUFS cap for tee() and pipe
+  splice()
 --
 
-commit f2e091a08f10eb82a0690d24c40e8dad0f62003b
+commit b8fa33901ba47d09cc6a8f2f80a32c34aef75560
 Author: Christian Brauner <brauner@kernel.org>
 
-selftests/pipe: test a write() whose page allocations fail
+Documentation: document how pipes are locked
 
-This commit adds the pipe_alloc_fail selftest, which uses fail_page_alloc
-fault injection to fail non-sleeping page allocations during pipe write()
-and verify stream ordering, whole-write visibility, and tail-buffer
-merging.
+This commit adds a section to Documentation/filesystems/splice.rst
+documenting pipe spinlock locking, reservations, claims, handoff, page
+faults, lock-hold bounds, and signal handling, and adds a reference to it
+in fs/pipe.c.
 
-> diff --git a/tools/testing/selftests/pipe/pipe_alloc_fail.c b/tools/testi=
-ng/selftests/pipe/pipe_alloc_fail.c
-> new file mode 100644
-> index 0000000000000..0960acb7adca5
-> --- /dev/null
-> +++ b/tools/testing/selftests/pipe/pipe_alloc_fail.c
-
-[ ... ]
-
-> +static int knob_write(const char *name, const char *val)
-> +{
-> +	char path[128];
-> +	ssize_t n;
-> +	int fd;
-> +
-> +	snprintf(path, sizeof(path), KNOBS "%s", name);
-> +	fd =3D open(path, O_WRONLY);
-> +	if (fd < 0)
-> +		return -1;
-> +	n =3D write(fd, val, strlen(val));
-> +	close(fd);
-> +	return n =3D=3D (ssize_t)strlen(val) ? 0 : -1;
-> +}
+> diff --git a/Documentation/filesystems/splice.rst b/Documentation/filesys=
+tems/splice.rst
+> index edd8748084726..b25172dc56ba7 100644
+> --- a/Documentation/filesystems/splice.rst
+> +++ b/Documentation/filesystems/splice.rst
+> @@ -20,3 +20,251 @@ exported for use by modules.
 
 [ ... ]
 
-> +static int make_me_fail(int on)
-> +{
-> +	int fd, ret;
-> +
-> +	fd =3D open("/proc/thread-self/make-it-fail", O_WRONLY);
-> +	if (fd < 0)
-> +		return -1;
-> +	ret =3D write(fd, on ? "1" : "0", 1) =3D=3D 1 ? 0 : -1;
-> +	close(fd);
-> +	return ret;
-> +}
+> +Tasks that sleep for space are counted in pipe->space_waiters. A task th=
+at finds
+> +no space and doesn't sleep (-EAGAIN, a short count because the space ran=
+ out,
+> +poll()) calls pipe_set_nospace(). pipe_clear_nospace() looks at both wit=
+h the
+> +pipe locked and clears the marks.
 
 [Severity: Low]
-Can knob_write() and make_me_fail() reuse write_file() from pipe_util.h?
-pipe_util.h is already included here and implements the same open, write,
-close, and length check.
+Does pipe_clear_nospace() actually inspect pipe->space_waiters?
 
-Similarly, write_merges() can use set_nonblock() from pipe_util.h instead
-of fcntl(p[1], F_SETFL, O_NONBLOCK).  stream_fill(), struct sampler, and
-fionread_sampler() are also copied verbatim from pipe_hold.c, and
-write_whole() / write_merges() closely mirror write_past_pool_whole() /
-write_past_pool_merges() there; factoring the shared helpers into
-pipe_util.h or adding these as variants in pipe_hold.c would avoid the
-duplication.
+In fs/pipe.c, pipe_clear_nospace() only tests and clears PIPE_NOSPACE and
+PIPE_ASYNC_NOSPACE in pipe->flags.  The callers pipe_end_reserve() and
+pipe_read_made_space() check pipe->space_waiters separately.
 
 [ ... ]
 
-> +FIXTURE_SETUP(alloc_fail)
-> +{
-> +	char times[32];
-> +	unsigned int i;
+> +What one lock hold does
+> +-----------------------
 > +
-> +	/*
-> +	 * A write() copies up to 64 KiB with the pipe locked. The pool has
-> +	 * enough pages for that, unless they are small.
-> +	 */
-> +	if (page_size > 4096)
-> +		SKIP(return, "the pool has every page that is needed with the pipe loc=
-ked");
-> +	for (i =3D 0; i < NR_KNOBS; i++) {
-> +		if (knob_read(knobs[i], self->old[i], sizeof(self->old[i])))
-> +			SKIP(return, "no " KNOBS "%s", knobs[i]);
-> +	}
-> +	if (make_me_fail(0))
-> +		SKIP(return, "no /proc/thread-self/make-it-fail");
-
-[Severity: Low]
-Will this fail instead of skipping when /sys/kernel/debug is mounted
-read-only or writes are denied by an LSM?
-
-knob_read() opens the debugfs files with O_RDONLY, which succeeds on a
-read-only mount, so setup passes the probe and then hits ASSERT_EQ on the
-first knob_write() instead of calling SKIP().  Probing the knobs with
-O_RDWR (or checking write access before arming) would keep this a skip.
-
-> +	snprintf(times, sizeof(times), "%ld", FAIL_TIMES);
-> +	self->armed =3D 1;
-> +	/*
-> +	 * Only fail allocations of tasks that request it and only allocations
-> +	 * that must not sleep. The pages of a pipe are single highmem pages.
-> +	 * Both are left alone by default.
-> +	 */
-> +	ASSERT_EQ(knob_write("task-filter", "Y"), 0);
-> +	ASSERT_EQ(knob_write("ignore-gfp-wait", "Y"), 0);
-> +	ASSERT_EQ(knob_write("ignore-gfp-highmem", "N"), 0);
-> +	ASSERT_EQ(knob_write("min-order", "0"), 0);
-> +	ASSERT_EQ(knob_write("interval", "1"), 0);
-> +	ASSERT_EQ(knob_write("space", "0"), 0);
-> +	ASSERT_EQ(knob_write("verbose", "0"), 0);
-> +	ASSERT_EQ(knob_write("times", times), 0);
-> +	ASSERT_EQ(knob_write("probability", variant->probability), 0);
-> +}
-
-[Severity: Low]
-Should setup write probability=3D0 before modifying the other fail_page_all=
-oc
-knobs?  If fail_page_alloc already had a non-zero probability, updating
-ignore-gfp-highmem, min-order, interval, space, and times first transiently
-runs with a mixed old-probability and new-parameter configuration.
-
-Also, when CONFIG_FAULT_INJECTION_STACKTRACE_FILTER is enabled,
-fail_page_alloc exposes stacktrace-depth, require-start, require-end,
-reject-start, and reject-end.  If any pre-existing stacktrace filter is
-set, fault injection will be suppressed during the test unless those knobs
-are saved, cleared, and restored when present.
-
-> +FIXTURE_TEARDOWN(alloc_fail)
-> +{
-> +	unsigned int i;
+> +The pipe lock is held with preemption disabled. So what is done under on=
+e lock
+> +hold is bounded, however big the pipe is:
 > +
-> +	if (!self->armed)
-> +		return;
-
-[Severity: Low]
-Does setting self->armed =3D 1 before the ASSERT_EQ(knob_write(...), 0) cal=
-ls
-actually restore modified knobs if setup fails mid-way?
-
-In kselftest_harness.h, __TEST_F_IMPL keeps *_metadata->no_teardown =3D true
-until fixture_name##_setup() returns, so an ASSERT_EQ failure during setup
-skips alloc_fail_teardown() and leaves earlier knobs modified.  Using
-FIXTURE_TEARDOWN_PARENT(alloc_fail) would also restore the global
-fail_page_alloc knobs from the parent wrapper if the test child dies from a
-signal after setup completes.
-
-> +	make_me_fail(0);
-> +	/* The probability first so nothing fails while the rest is put back. */
-> +	knob_write("probability", "0");
-> +	for (i =3D 0; i < NR_KNOBS; i++)
-> +		knob_write(knobs[i], self->old[i]);
-> +}
+> +- It copies up to PIPE_HOLD_BYTES. That is 64 KiB on every page size, wh=
+ich is
+> +  what a pipe of the default size holds with 4 KiB pages. A read() or a
+> +  vmsplice() to user memory that has copied that much claims what is beh=
+ind it
+> +  and copies it without the pipe lock, like after a page fault. A write(=
+) that
+> +  has space for more reserves it and copies without the pipe lock, like =
+after a
+> +  page fault.
 
 [Severity: Medium]
-Can restoring knobs[] in declaration order re-arm system-wide page
-allocation failures before times and space are put back?
+Can anon_pipe_read() and vmsplice_feed_user() release an unbounded number of
+buffers under pipe->lock when only bytes copied are capped at PIPE_HOLD_BYT=
+ES?
 
-In knobs[], probability sits after task-filter and ignore-gfp-wait but
-before times and space.  If the pre-existing state had probability > 0 with
-times =3D=3D 0 or space > 0, restoring probability while times is still near
-FAIL_TIMES and space is 0 immediately arms system-wide allocation failures
-and can cause knob_write("times", ...) itself to fail.  Restoring
-probability last (or moving it to the end of knobs[]) avoids this.
-
-[ ... ]
-
-> +static void *stream_reader(void *arg)
-> +{
-> +	struct reader *r =3D arg;
-> +	uint64_t *buf =3D malloc(PIPE_BYTES);
-> +	ssize_t n;
-> +	size_t i;
-> +
-> +	if (!buf) {
-> +		r->torn =3D -1;
-> +		return NULL;
-> +	}
-> +	while ((n =3D read(r->fd, buf, PIPE_BYTES)) > 0) {
-> +		if (n % sizeof(*buf)) {
-> +			r->torn++;
-> +			break;
-> +		}
-
-[Severity: Medium]
-Does exiting stream_reader() on a misaligned read or malloc() failure
-deadlock stream_in_order()?
-
-stream_in_order() keeps p[0] open until after pthread_join() while writing
-32 MiB to p[1] in blocking mode.  Once stream_reader() exits early without
-draining to EOF, the 64 KiB pipe fills and write() hangs until the harness
-timeout kills the process group with SIGKILL, which also skips
-FIXTURE_TEARDOWN and leaves fail_page_alloc armed.  Continuing to drain
-until EOF on misaligned reads (as long_reader() in pipe_hold.c does) avoids
-the hang.
+In fs/pipe.c, anon_pipe_read() guards its locked fast path with
+rd.ret < PIPE_HOLD_BYTES, and vmsplice_feed_user() in fs/splice.c checks
+sd->num_spliced < PIPE_HOLD_BYTES, with no cap on the number of buffers
+passed to pipe_buf_release().  On a pipe populated with 1-byte unmerged
+buffers (for example via vmsplice()), a single read or vmsplice into
+faulted-in memory can iterate over and release up to 256 buffers under the
+default pipe_max_size, or up to 65,536 buffers on a resized pipe, causing
+long preemption-disabled spinlock holds.
 
 [ ... ]
 
-> +TEST_F(alloc_fail, write_whole)
-> +{
-> +	const size_t sizes[] =3D { 9 * page_size, 16 * page_size };
-> +	unsigned int i;
-> +	char *buf;
-> +	int p[2];
-> +
-> +	ASSERT_EQ(pipe(p), 0);
-> +	ASSERT_EQ(fcntl(p[1], F_SETPIPE_SZ, PIPE_BYTES), PIPE_BYTES);
-> +	buf =3D malloc(PIPE_BYTES);
-> +	ASSERT_NE(buf, NULL);
-> +	memset(buf, 'w', PIPE_BYTES);
-> +
-> +	for (i =3D 0; i < sizeof(sizes) / sizeof(sizes[0]); i++) {
-> +		struct sampler s =3D { .fd =3D p[0], .step =3D sizes[i] };
-> +		int rounds =3D page_rounds(10000), bad =3D 0;
-> +		pthread_t th;
-> +		size_t left;
-> +		ssize_t n;
-> +
-> +		ASSERT_EQ(pthread_create(&th, NULL, fionread_sampler, &s), 0);
-> +		ASSERT_EQ(make_me_fail(1), 0);
-> +		while (rounds-- && !bad) {
-> +			__atomic_add_fetch(&s.seq, 1, __ATOMIC_RELEASE);
-> +			n =3D write(p[1], buf, sizes[i]);
-> +			__atomic_add_fetch(&s.seq, 1, __ATOMIC_RELEASE);
-> +			if (n !=3D (ssize_t)sizes[i])
-> +				bad =3D 1;
-> +			for (left =3D sizes[i]; left && !bad; left -=3D n) {
-> +				n =3D read(p[0], buf, left);
-> +				if (n <=3D 0)
-> +					bad =3D 1;
-> +			}
-> +		}
-> +		ASSERT_EQ(make_me_fail(0), 0);
-> +		__atomic_store_n(&s.stop, 1, __ATOMIC_RELAXED);
-> +		pthread_join(th, NULL);
-> +
-> +		EXPECT_EQ(bad, 0);
-> +		EXPECT_GT(s.seen, 0);
-> +		EXPECT_EQ(s.odd, 0);
-> +	}
+> +- tee() and splice() between two pipes return after PIPE_HOLD_BUFS pages=
+ and a
+> +  splice() to a file writes that many buffers at once.
+
+[Severity: Low]
+Is this accurate about tee() and pipe-to-pipe splice() returning after
+PIPE_HOLD_BUFS pages?
+
+Both splice_pipe_to_pipe() and link_pipe() in fs/splice.c clamp len in bytes
+to PIPE_HOLD_BUFS * PAGE_SIZE rather than capping the number of pipe buffers
+or pages processed, so a pipe holding partial buffers can iterate over more
+than PIPE_HOLD_BUFS entries in one call.
 
 [Severity: Medium]
-Can a short write in the first iteration deadlock the second iteration of
-write_whole()?
+Because splice_pipe_to_pipe() and link_pipe() only clamp len to
+PIPE_HOLD_BUFS * PAGE_SIZE, can they hold both pipe spinlocks across far mo=
+re
+than PIPE_HOLD_BUFS buffers?
 
-If the 9-page write returns a short positive count, bad =3D 1 skips the dra=
-in
-loop and leaves unread bytes in p.  EXPECT_EQ(bad, 0) does not stop the
-loop, so the 16-page iteration reuses the non-empty pipe and blocks forever
-in write(p[1], buf, PIPE_BYTES) until the harness timeout sends SIGKILL,
-skipping FIXTURE_TEARDOWN and leaving fail_page_alloc armed.  Creating and
-closing p[2] per iteration or using ASSERT_EQ(bad, 0) avoids this.
+With two pipes resized above PIPE_HOLD_BUFS slots (up to 65,536 slots via
+CAP_SYS_RESOURCE or a raised fs.pipe-max-size) and filled with 1-byte
+unmerged buffers, a single splice() or tee() processes up to 65,536 buffers
+(and 65,536 pipe_buf_get() calls in link_pipe()) while holding ipipe->lock
+and opipe->lock with preemption disabled.  Adding a PIPE_HOLD_BUFS
+buffer-count cap to both loops would bound the double-spinlock hold time.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D83
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D72
 
