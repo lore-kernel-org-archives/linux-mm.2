@@ -1,128 +1,105 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AEBF6606A334
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 15:36:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7C4B5606A32F
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 15:56:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hAwX6jZ6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUbEn6y+
 Received: by kanga.kvack.org (Postfix)
-	id 3EC726B05D4; Fri, 18 Dec 2026 10:36:29 -0500 (EST)
+	id D43696B05D6; Fri, 18 Dec 2026 10:56:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3C3D16B05D5; Fri, 18 Dec 2026 10:36:29 -0500 (EST)
+	id D1AD86B05D7; Fri, 18 Dec 2026 10:56:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2B2C26B05D6; Fri, 18 Dec 2026 10:36:29 -0500 (EST)
+	id C57746B05D8; Fri, 18 Dec 2026 10:56:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id A80F26B05D4
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 10:36:28 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 2623EA07E9
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 15:36:28 +0000 (UTC)
-X-FDA: 85557505656.06.D351AF1
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 46974140018
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 15:36:25 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b=hAwX6jZ6;
-	dmarc=pass (policy=none) header.from=intel.com;
-	spf=pass (imf26.hostedemail.com: domain of lkp@intel.com designates 192.198.163.10 as permitted sender) smtp.mailfrom=lkp@intel.com
+	by kanga.kvack.org (Postfix) with ESMTP id 9C3EB6B05D6
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 10:56:53 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 2A156A085B
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 15:56:53 +0000 (UTC)
+X-FDA: 85557557106.16.170D0BD
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 39492180006
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 15:56:51 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cUbEn6y+;
+	spf=pass (imf16.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797608186;
-	b=KhFm69AsIzBLVUBtCDgBpF1ltqnNhLoYM5q2nXdpE8bW5TSA73118b5oM4XZuBzYRxKCZM
-	o+BJJhN+VKpvuzYPMZGvFIOwjLowyf5mSK6+w5Y8pzgGb9qOPfkjB3KTjOlYCfYwJWpBzU
-	DUAmT3ORnEmXotWD6mczWavFi1eAXus=
+	t=1797609411;
+	b=4fSbxnsoM9T/L4/mAxfIMmMmkNs7rfHBtoKJpVPdG5WqItURQLGRGs4P9QmW5M6Ti2sVBg
+	gSlzg+WmhSHM4T5cXbUSreAkTSmAMnfUoBXojK1dYpUsTFXpaqKKOXJEDaacVFPB/MeCPO
+	/iWxyVK1ZWblZpGnvCDx4DvF8UnG6LE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797608186;
+	s=arc-20220608; t=1797609411;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4aw6/gkyRno6ZyzG7ByAVv2rmFHNOuk9czfgaV35Y1U=;
-	b=r28DFbeaZjhkeJ7ChGASwptDrANrTdL5BDmeQiaz/lpHdljAjfjMWWY+HoP75Jiy84usGh
-	DTj1Iem3iMmPq+by2GSng5ocL133o/WyG4q4pWj8oUDvjneHy5frybZbRI2cXnBFUq7nd9
-	Mo3nP09uBfTx67eajcs86w2keYKbjow=
+	bh=TVKNwvLLCnHCDuYYMps88oIAMKLoTQWv9w4i/pKUUwo=;
+	b=Pc+2Pggyf4X/HI3sYcBw3EjkRkMJQOJKYsEfOSSFyNuGjiwObZp/4DyCFU7/hAREjG/XnW
+	lDABdRKWaAvZlKOYwJexZOewD3xbln1j2awhZ09MSb3WXDd2XXbmJ2zR2jETLRwaOL9y1a
+	0wPiHXurM+8NX6MMkfX1DLZ8K3joMYs=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b=hAwX6jZ6;
-	dmarc=pass (policy=none) header.from=intel.com;
-	spf=pass (imf26.hostedemail.com: domain of lkp@intel.com designates 192.198.163.10 as permitted sender) smtp.mailfrom=lkp@intel.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797608185; x=1829144185;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=4aw6/gkyRno6ZyzG7ByAVv2rmFHNOuk9czfgaV35Y1U=;
-  b=hAwX6jZ6P6C+Asou8jixnJ1xVVmb1Zhj5g0kXjIoLr+aqQwlrSzhjrkH
-   qlMl1S1l/yS6ROkVzxBCAyu5obmVbsgyyoNP+Sti/OBWzkrnLAEOLsmDl
-   IHcd+xGdUpR4wes5cUWLpbHtOAFl1UH36Djc4aCWCTBAJxP+M1eD7cgH5
-   xLO/MKsGBjdRSOnMQOJPYUoVenDsbe+Lcu6JSvnP/tdRPkco1Mql/x0b6
-   dSFQdbG2yNGZuBT0hmkVbh/1S7QXiSlXdWRM7fjH4gYZKMxu4cjxm+aJ0
-   NtbHlJVQnPH8jM1r2ns3Yfnwv4ERv7N4zw6aSsnn3VKRMNQA+WY1CHZVp
-   Q==;
-X-CSE-ConnectionGUID: zNloEktlTBW2yvR2tuZRwA==
-X-CSE-MsgGUID: YNhYZX4nRN6N3ofemksBmQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6654812"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6654812"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 07:36:08 -0800
-X-CSE-ConnectionGUID: DF6tt19fSwKgMT41v22b1w==
-X-CSE-MsgGUID: c5DVpK+LQQ6KadPJZjOAfQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="20002046"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 18 Dec 2026 07:36:03 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xea00-000000004dt-1QHO;
-	Fri, 18 Dec 2026 15:36:00 +0000
-Date: Fri, 18 Dec 2026 16:35:27 +0100
-From: kernel test robot <lkp@intel.com>
-To: David Matlack <dmatlack@google.com>, amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	linux-scsi@vger.kernel.org, liveupdate@lists.linux.dev
-Cc: oe-kbuild-all@lists.linux.dev, Alexander Graf <graf@amazon.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Bjorn Helgaas <helgaas@kernel.org>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	David Airlie <airlied@gmail.com>,
-	David Matlack <dmatlack@google.com>,
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
-	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
-	Josh Hilke <jrhilke@google.com>,
-	Kenneth Feng <kenneth.feng@amd.com>, Lukas Wunner <lukas@wunner.de>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Oliver O'Halloran <oohall@gmail.com>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Subject: Re: [PATCH v3 20/20] PCI: liveupdate: Add helpers to preserve struct
- pci_saved_state
-Message-ID: <20261218163314.WGNCRBMm-lkp@intel.com>
-References: <20261215215406.985352-21-dmatlack@google.com>
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cUbEn6y+;
+	spf=pass (imf16.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 2B8AF416B2
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 15:56:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FED71F000DE
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 15:56:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797609410;
+	bh=TVKNwvLLCnHCDuYYMps88oIAMKLoTQWv9w4i/pKUUwo=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=cUbEn6y+nu8fb3aY7ThTy0UW+nHHhd+OsebcNXxKMinNMgcnFl48J5pFfJ/QsPJA5
+	 byjfyIrxRBrGeQscLKTQ6+nGemC57g5XuSI+T2ZhN0Fssm74dr85uK2faLqedKe6g9
+	 f4PwmxxaknnFyRG3eYFsY8tKbcp+o2o1lqSKUT3xkNReyYg3Zc1VxHcGJJG1UQgAWj
+	 CvJZXWKFirv0J9zKeoJz8FFj+HhuXXUZgdj8OFb/ebhdSWHuaXXk584CHI5i2lxp9K
+	 cQ5f6VF700pD/c89izMr/3Sgr9URECJX6isxWgUdaK50TCYvtPafo3XMugPExS2OdT
+	 EXhPCiHb/mRjw==
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5690bc00e9so361031566b.3
+        for <linux-mm@kvack.org>; Fri, 18 Dec 2026 07:56:49 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGhVkFxW51pTnfrj/4eWra+xAPQoED9C+mfpuR5XmOlh/zEL6cDiFN8CNONVFn5x0nV02YYTGCY6A==@kvack.org
+X-Gm-Message-State: AB4q+uHkrfnMgrc08A6fytlKF/yQBCuTAh4lvn7lTmRed66KkVIeWVE2
+	zo3BLYqsdDJ1RhA078sdiHj+Xu8spjYE1q8vRgTxgRUNPvNyOBPXrikV3C+LVxp1xoaCXFQMhJm
+	EZCFupWaEd2uVu5mVM9vf/E5g4BpPxXg=
+X-Received: by 2002:a17:906:9f87:b0:c55:8b99:e616 with SMTP id
+ a640c23a62f3a-c56bfc849fbmr208011066b.37.1797609409001; Fri, 18 Dec 2026
+ 07:56:49 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215215406.985352-21-dmatlack@google.com>
-X-Rspamd-Server: rspam02
+References: <20261217141511.3973653-1-usama.arif@linux.dev>
+ <CAO9r8zOE0BgzA049Rq+QQibvxmyrhaRPqbd6U+1Ae4W2hH-uHw@mail.gmail.com>
+ <e897bb93-3cdd-44a3-b4b5-a9be122b47e0@linux.dev> <CAO9r8zMa_GvsSAN=3_4RNt_FAnDLAbmYiAEkmf-Z2FnNj-XwCQ@mail.gmail.com>
+ <e5cf78c9-35df-431a-82e4-bc06340d153e@linux.dev>
+In-Reply-To: <e5cf78c9-35df-431a-82e4-bc06340d153e@linux.dev>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Fri, 18 Dec 2026 07:56:36 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zP6ibRdzndW5HFm+i48Jekskh8rcQ1aDMG+J9bqQXTNRw@mail.gmail.com>
+X-Gm-Features: Aa3M54r-jK-FlOUNp6MpMmBLbLgA-tFE7j6UCpef_FvUjqeOxMpxgVqNAx9b_Rk
+Message-ID: <CAO9r8zP6ibRdzndW5HFm+i48Jekskh8rcQ1aDMG+J9bqQXTNRw@mail.gmail.com>
+Subject: Re: [PATCH v3] mm, swap: prefer nonfull clusters when zswap is enabled
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, chrisl@kernel.org, kasong@tencent.com, 
+	shikemeng@huaweicloud.com, nphamcs@gmail.com, baoquan.he@linux.dev, 
+	baohua@kernel.org, youngjun.park@lge.com, alex@ghiti.fr, hannes@cmpxchg.org, 
+	chengming.zhou@linux.dev, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 39492180006
 X-Rspam-User:
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: ky1g1ofwnigxw4qqtyrq8weggh6uwgsu
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 7wpuis5bijpgxngjerfw3dcft1sun3cb
-X-Rspamd-Queue-Id: 46974140018
-X-HE-Tag: 1797608185-702859
-X-HE-Meta: U2FsdGVkX18tVFldtM7tjV1KWhkXaz3qhylSoVX0Gwiqb/rjpIB2veUc08AjLDiCBZdNFvaukKH+1bFFIopbK4/84ZZ6cZxy1oCFLOXCnZZgxvch+tCH4+p6wvbVl6PLr1dnHxOE5eId/gakJ8XiAk/agNycllQAHIJdv05xB+PI2XgHz7Tzmj1J1+ZVsjtd77+QP2/f3p3wcA10/Fu0VE71n6NT8ZW5sou0BVsi8yqNbPcCAnOpG36BurRvHrZv2L/HZ+E+Zl5X2zmLs/sMfD3Lt8/7VzIO5+8gzeFsD3bKy4kqc+DmJwNeQqYK1q4hVhR7K794gnCW+JQ6qzj9bZuaiTT/pnlAAvdTWXU94LozL41KbWN9gQZBvUvahO7va5iSjb5aUDddC789YIuDfUu739jXykThfIHjYKTCzg9pgv/jHRgLbKRGR3uMhAYx06Y8ixgrzumwZSHL0/xXUYnu+Kyekk0wAI61cjO5/DFCwmgxB6BN4080wADZkE1zHcYAYOftADgj7crt7uxR4mD+/bffgAx3DxXFIKqA2aoeC4X/Tt4pHjGHLXU3KeOmc5IfQnxSQCt2f2vlaYS96y7RPusNIMlfiuHlHUb0oYjxZh0HxfRUN5/bgaoQ6Pi9KEbL426DuZBykX7lAlEPVpQUcbh1HMrUAlHjXeg+b6l48ZE6+G+g8N/snzYNBhxnAmFtOSNbIbDSfJwtngz8oBt1mA3ZqdApsoaQDbTxj8KV3ymafcFJgbwAl5LzR5PbmMybjJWft0hyOu/8Nsq8FIQWX2PoQzUENeW38N6XyQ9WX3K2A14kp5WyG3NkueEXIG1VycNVtipDDhUdwR6Mhej96p+JBK3hwToD101nDIJnLqzdjL8chLkUvHk6krjBgG+0Au2KorMrBF0hQBr8tGFKKAKsu15CLgM933iwhnzLGu3SY9PmjkB4NYBA2FqsIeK+2bLdWp+MuZl0PUe
- lBXkink4
- IMMlKgTKAlzS8DisGxTU4tSEREUZh252FTrMvocYTWlw+/hflGjffemGABXZfFwb3YezteEmr60fz++ZIQJepryUbOjNKvDeLy5PUdOl2ffOWmSFUXvT9YX2TgAVZ1uVamsMdSeh7VclQ8Ycuib+gKlN7l0XT5k7IHo9H4Ogu1Rw04JmYAGp+SERgHaTnbhWJwkXJbYRzA3Wgb5WytUGz/u/n/Trt9o6AGUno6wZhCloQ3tyjC7QQt6HkAni1JoD7UN+f14knkb4+bf+yjAv6GjBPDo1ltBKeUXZXJYOj22CnKM7cvrn1eRENZvXKBtVx3QEw0Gzue0eiMdxVLhE54Bu8h1P2Csb8IHXQhzEynlPtLZmsJTzykYd9Kc03zIJ8P0t48c+mf6lv9h0fSTp1UX1ePTaZdXdFFYi23BErzgMD3IGuDY+YCYELWfbdWPSWG1d3LHAmlx13ST+DT9LEafeY+8mNyrktn0UHejVoT5lyMLY5GIM6t8dTEJuh+G5gq+OuKK7xUePOqmkNV1VqlfT7RGLCYA7fRmGdRJnOHmy/LwIPoiXt/jyNQA0V3JljjJsA8moxgBZ0rGhLyrzIXZN6N/QoY3PE8I3rjP8yzgbHQnz/R7WH5mvQ6A==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797609411-374639
+X-HE-Meta: U2FsdGVkX1+8G++KVj4jl4EaBTAkEyS7kz53uy4VWmGCqvql5GyB/YMI8bpwA6xmz40i4PieYUscaw+WhDPg3rOBw/bbPiTgdaYqaBN8TZbIVnqCCyJxNYzQCl4emxHC9Ks006NU+QYA9W3rXjO+oHevjwcIi24XEuy+CkKvpr0iLwT/kTxou8ITjiwyyXWHvts8jnWtLabWM9pqTmBo4QUMOS4bgmaJcwSSmD9V5oWCMC3FHP7dl7GCfHa7MxAANHv4o5S5O7ixrU6IE74jNuv/W5FFvO9Nmha58qGE+QAsfWRpHza+kY3y66vr5Fu0df+ogSP2nS+kGuVwhDvIgQOarbWQHsUkeaU6ZyTtaTNcTn6d7bt0UxHJ1lSZs6BAumcl8e2qWf4ygMksb8reFysaVCe5Uh1nlKH1w61i6jhYoVf02iWupXf/5p5rrlAj4eTqzWEPuQ/wdv/lE0N5pZHz7DAIaiWfRT7kzMt5p54B/xSIdueEtNVrL6Mh6ZyqhyaqcsSLAkbZFRbR4S0NKkIMp+f5qg6iUWkrrP3RBR9Ejw5gNagJYF5aZ8EW2zPcUydWqtGpmlKs/cU0r7MhvZy++VXMJ3sTUxATgSnWndShuSO6HTt4CAAP1deuLMsum1bGuB3HKFLjtmPOD1PlIDI5d+VfYg0MQvxVMvwJVBAEP96nVt8ElTrxAd09x6AHqMljsB/kYwuAexOaxit3A52AGhAF1NL2Km2C9FD7Obl1HXjr5nZSBpr2R4fp8ellVmCmgS/w9PgYIsHrX8Ybcl+86I8UqBQthuiRI3V3b0ytGtvOifG7ShKGLI2IBw0tYLq3NKwZUkL94m2sPy46DX4bQgoSjbmrZtKJ4bBRxsNVrzsDoceYFrHlVxProae1lqJpL/EQJBu6GxPAXTpWBpD8dzART90ci7ULSEsbcBBM4J8qBv4HQhBVj07ScVwoCacGMMgssB8QjgRDp0u
+ 4lKytplm
+ sgsh+kEdHCdka+8ug12zgiE8rnWw3X6asrwjmrDFDj5Ly9BxGQDkjdJNQNvCzKQwIdHz6V9FK9p3Fp4L2QPvM3999vbqrDcP7IB3Mejp+un8Wu9D+/swv03+qJto1dJ8eOAUQzpSRmdpubi2V8wvwNgUkmQiVZu1EwCKLkHJ8HReomN38brD7H9AGac/ik4YrfOemTmjZ3jgNgWC+++ur/sagbdjSaFmkLr05bBRgE/yVONd+3ZCZdZsCOAmJV11kpiQhd1IdfdkcbREcnOtLPT3fONRtSzfJvpoMztrbrOIDyjcbSyZ+5pp2nrMjpZdIDZOLyjzBrhwQV4VzOggCvZ5z58xhsG19AzFe69wS1xTgHPEOwwT14fb9DSgxLGYqUS5S9pIqGNJyl6HP7BjdicWxWym452uZ4diinrO+U+TSzQc7zmbY/LQx41w/ByNUfyHCsAK/UDtIHVc372ikWtt6thzZ/0pTsl+fU6BXEPWwC6Vl2sG3D9+bjWsMmzn2xZTt
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -131,41 +108,67 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi David,
+> >>> zswap_pool_reached_full is transient, unlike the rest of the items we
+> >>> check here. It could be a sign that zswap is heavily used, and even if
+> >>> it goes below the limit it may hit it again soon, but it's all very
+> >>> hand wavy tbh.
+> >>>
+> >>
+> >> It's transient, but while it's set zswap_store() rejects every folio
+> >> until usage drops to the accept threshold, so those folios go to the
+> >> device at swapout, and shrink_worker writes back stored entries at the
+> >> same time. The flag can stay set after usage drops, but only until the
+> >> next store rechecks it. In a VM with the pool always full, a cgroup
+> >> writing 192M to swap needed 244 write requests with free-first and
+> >> 19,623 without this check. With a small pool that fills and drains,
+> >> the check removed a third to a half of the extra requests.
+> >
+> > But do we often hit the pool limit in practice? I wonder if we should
+> > just only check the shrinker.
+> >
+>
+> Not often: on a given day about 0.4% of our zswap hosts hit it. But
+> the ones that do usually hit it thousands of times a day, across a mix
+> of workloads, and about half of their device swap writes happen while
+> the pool is full. They run with the shrinker off, so a shrinker-only
+> check would put those writes in nonfull clusters, which is what
+> 2ec6ad932675 avoids. That's the 244 vs 19,623 write requests case from
+> my last mail, so I'd rather keep it, but I can drop it if you feel
+> strongly.
 
-kernel test robot noticed the following build warnings:
+Yeah let's keep it if we have data to back it up. I thought you just
+included that check for completeness.
 
-[auto build test WARNING on 507b1167dcd868ab7ad0fdb92051a723aa4bb44d]
+> >>> I am generally not a big fan of this heuristic, but IIUC this is just
+> >>> temporary until vswap lands, so it's probably fine, as long as we come
+> >>> up with something reasonable and not too tailed for a specific
+> >>> situation.
+> >>
+> >> Yes, it's meant to hold until vswap. Once that lands, we won't need
+> >> this.
+> >>
+> >> Until then, hosts that only use zswap regress memory usage as soon as
+> >> they pick up 2ec6ad932675, for e.g. upgrading to 7.4 will result in
+> >> increased memory usage of ~180M without this patch within 2 hours
+> >> of running one of Meta's big workloads.
+> >
+> > I was gonna say let's revert 2ec6ad932675 instead, but apparently that
+> > fixes a regression from 9a42aed48421, so we'd need to revert both. Not
+> > sure how people would feel about that.
+>
+> Yes, as Alex said, reverting both wouldn't help zswap: before 9a42aed48421
+> every device was free-first, which is what 2ec6ad932675 gives non-synchronous
+> devices now, and it would bring back the zram mTHP swapout fallbacks
+> that 9a42aed48421 reduced. Reverting only 2ec6ad932675 brings back
+> Alexandre's regression for disk swap. zswap needs nonfull-first for
+> the folios it keeps, on a device that stays free-first for the ones it
+> writes.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/David-Matlack/scsi-stex-Don-t-use-pci_dev-saved_config_space-as-a-scratch-buffer/20261215-215347
-base:   507b1167dcd868ab7ad0fdb92051a723aa4bb44d
-patch link:    https://lore.kernel.org/r/20261215215406.985352-21-dmatlack%40google.com
-patch subject: [PATCH v3 20/20] PCI: liveupdate: Add helpers to preserve struct pci_saved_state
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-docutils: docutils (Docutils 0.23.1, Python 3.13.5, on linux)
-sphinx: sphinx-build 9.2.0
-reproduce: (https://download.01.org/0day-ci/archive/20261218/20261218163314.WGNCRBMm-lkp@intel.com/reproduce)
+Yeah, it seems like we are stuck between a rock and a hard place, and
+the heuristic is probably the easiest way out of it. So I am not
+objecting to that.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218163314.WGNCRBMm-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
-   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:364; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:234
-   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode_index is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:373; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:243
-   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
-   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
-   Using alabaster theme
->> Documentation/PCI/liveupdate:31: ./include/linux/kho/abi/pci.h:118: WARNING: Inline strong start-string without end-string. [docutils]
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:364; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:234
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:373; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:243
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
-   Documentation/ABI/testing/sysfs-class-power-rt9467:1: WARNING: Inline emphasis start-string without end-string. [docutils]
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+I am curious though, when did all of this start? The swap table
+rework? Or were we always doing something similar and it's just that
+new workloads started hitting that problem?
 
