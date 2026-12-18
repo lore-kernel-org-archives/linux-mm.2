@@ -1,109 +1,135 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DDE7A606A68C
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 11:04:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B9E2D606A32D
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 11:11:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngu2e6A7
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YlAVv2/Q
 Received: by kanga.kvack.org (Postfix)
-	id DEDCB6B05C4; Fri, 18 Dec 2026 06:04:23 -0500 (EST)
+	id A52AD6B05B2; Fri, 18 Dec 2026 06:11:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DC56B6B05C6; Fri, 18 Dec 2026 06:04:23 -0500 (EST)
+	id A038B6B05B3; Fri, 18 Dec 2026 06:11:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CDA596B05C7; Fri, 18 Dec 2026 06:04:23 -0500 (EST)
+	id 919196B05B5; Fri, 18 Dec 2026 06:11:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id A2E6D6B05C4
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 06:04:23 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 341E6A06DF
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 11:04:23 +0000 (UTC)
-X-FDA: 85556820006.15.5A9AA58
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 5FCEF100018
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 11:04:21 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ngu2e6A7;
-	spf=pass (imf14.hostedemail.com: domain of sumit.garg@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sumit.garg@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 66E576B05B2
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 06:11:39 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id D1E2A120649
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 11:11:38 +0000 (UTC)
+X-FDA: 85556838276.21.F99F201
+Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
+	by imf28.hostedemail.com (Postfix) with ESMTP id E9EDEC000B
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 11:11:36 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="YlAVv2/Q";
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf28.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.227.135 as permitted sender) smtp.mailfrom=jm5905938@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797591861;
-	b=vfhOi4poH5NzF5LY+t4Tqa33RvkUg8ZRkzB1WLo9quod88SfE3IdF4QNipEXT5mRlCkGEk
-	/JWbnb28YKjQ/YZk5maRcdVihsC9nzCuf8qh6d/Ako7BEtOFx7S7jwvWPoU+CgwNmn0/jA
-	jlhvyHL+Qd6D6G55itn6pk1u7QqU8Lc=
+	t=1797592297;
+	b=5Ow8BcGs3Fzl+DVKFij9Re8Fyo+CXzYLDmY93xC3J94ZsZPJs2h5OkPAWTSnOV5NTZ5gJ2
+	IkizbZssW5vlXpPzoauwU7K/gPTJ1er8mpos+GmyGOTT4x5Qe5g5tAZdWoca+KMC5KVDEK
+	kHVgMn4x2aiLSadTJdZvD5UuEiu5tuU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797591861;
+	s=arc-20220608; t=1797592297;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=/DQragIpps+Q1zyO2CVGZkhqDjE0zslRpKScakf13MA=;
-	b=TlOt3aE6BUW9P5mafO8MNxe3zVnwW9pxi9RWPgcQCumEsUK/+hi/6+qLPC5xyC1YqqvzCZ
-	YpjRiqU7gUbb4aLgNk4BaH3JrIDx3esenwzs9IYwMonqDLmrj59r7ScPj+JsuXAfbwAkqZ
-	Lw0w7sPl2iX895pstonNcp+qMZpw2v0=
+	bh=kziilGiHPI+YN2hXTLO7hhDhzFaqRnjqH/FIRM8dupw=;
+	b=tjoqecVcboTOtywlcLiIpsWzAPzmUeSjF6A6iI7GQmAi3qCSWxpCSqAmQ8BeyM5pB79P+i
+	C05ZhyP+FNb/sAfBEgwx28QFQZTZJuwDpjg5zJLzS2ITfHrcH7fSSVfpvoBRm0ZBqJabur
+	R25CyaBQsdMnego7Gi9C20ISYNxEpho=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ngu2e6A7;
-	spf=pass (imf14.hostedemail.com: domain of sumit.garg@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sumit.garg@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A9346458BA;
-	Fri, 18 Dec 2026 11:04:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 652621F000DE;
-	Fri, 18 Dec 2026 11:04:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797591860;
-	bh=/DQragIpps+Q1zyO2CVGZkhqDjE0zslRpKScakf13MA=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=ngu2e6A7gVcG36c7qOzkDvd8kVPAyQbB5xBgNRavpuIynXNCaaBZduXwywk7H3RHv
-	 F2IFuKCWonjcwIdJw5OQtfpoVn6aIjOMKEH9PyOb2/L2DqcbMORBgSU1InvBSF1Dzz
-	 vGiYvVYK7oRbMGaYCsYPfNQvxf1sc6tKHmx7aXermX8RQ601m03bw4Lj4Mr6uM+oyn
-	 boQmhmjNCLiMsoRevuyOHyYZ+fBYOzjKFn3OAlHzWUXmdPUu3k3k/bsYqZ2GkvYLbK
-	 uPdh3ctAsxRQtp2hukG3h09HYC4vcKWEOxPBRRxKVuNglZgcJe2+LD2xYn5utlGUy3
-	 cBOcGyprdl/sw==
+	imf28.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="YlAVv2/Q";
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf28.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.227.135 as permitted sender) smtp.mailfrom=jm5905938@gmail.com
+Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3b4be95e0afso960003a91.1
+        for <linux-mm@kvack.org>; Fri, 18 Dec 2026 03:11:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797592295; x=1798197095; darn=kvack.org;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=kziilGiHPI+YN2hXTLO7hhDhzFaqRnjqH/FIRM8dupw=;
+        b=YlAVv2/Q0pYPO2kuWFRSlId9dnS3kwgKEGkrPbhyGPJJBM7DBataQUf7ziaCGOI0+Z
+         gbvGGNJEzGxg5eBvLvqWZHGFsn8vRXylf4qDgQCoyyh0t0uYWfyogdBLPFRQUgi4eHpZ
+         L/4C1MJHrGZ/Jt2AUSqlPAc8ZXeVB87IL1n0UAjSIoCYioGw+bJLKZVVyXJot5HUxdj2
+         8yU4/2TlSQYTaMinMcxGGw/ZWsAj4pS5Ghi3NYdbs2LsDVg+5dd5sjDyxUxquuoclGKA
+         7K1FbrrRWcN0ykHnqXoMZiVhELgEErKUZL2ij0XsUI0GxbRlBt1u3L9tMYwYQaXIs4cQ
+         ykzg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797592295; x=1798197095;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kziilGiHPI+YN2hXTLO7hhDhzFaqRnjqH/FIRM8dupw=;
+        b=kyLPyxlt0aH+oyIxncYV/RynEREDQiIeVKlehSZc8FyiRWr8+gMwTiFX9EQOD67Bff
+         vDLwAn5HhV64gZv2RdwRb8ABMHBpziBocLvOBEXOadXhCjDjDnaQP3hKBjpIKcWbhDAp
+         NZiNAiBAm1W5vzN97qto2H3pzw5nO7LG7eA8e099qBbL21UBgISD/ZO+bfBLI1r1OUg5
+         +1bcTrmxNQjoistw/YON1g/CRL8HBBTiHoOcTbvVZA+2KklR391mOAagRKE90UtcLh+C
+         AacJM8VYTdNZN3VBiPoVFW5rudTDZKQEx6vnn/oR3pX3zai4GDgmeeA+AdM+cbYjPxD2
+         cN5A==
+X-Forwarded-Encrypted: i=1; AL+hErEWUN2AnWfFHS6FttHCt0S8DQN760ZYkdaYXKRvXS5wMC54ITJr4hphkaZF4kqUxCxtIA/blZw6bA==@kvack.org
+X-Gm-Message-State: AB4q+uFYj92TThWjIXN2cJd3rrvuKgYBbnvQuGKu377w26icBk25YrWs
+	gJaEGOUSNPMnEdl7iInNyIQr5Nb7UgCa83mirbYpeXL0F9CBrMgNcqJh
+X-Gm-Gg: AZFdTZd8GUuAf3s2qBzFmqpewV+d/l+4INisgmJs2/pOG/bNiJekE8QiSfnSL4zGtu1
+	9YL8Bgjys96xMEIkgAdgUUMZz+Fvs8OLVO0nvQ0h+KMKfECDwwKsAzFr/H+g4BcJsqfEC2XcOZW
+	lSS8S2LDx2+WmloHWRw1R9r5Vp1UfM0jlgrY60rLyEygTeN0iHDtJSSAX5RyM5Y24ixVZzkSH1K
+	Uuwa7n1WsSHqd9jA40bV6j3gbUq55cv765Homhevmr6KRtNcLK19HqG6Q3FtH0Ptdiy8GlS8WFS
+	mOQcM/kqXDC3oXVFDYBQ2KuzPvajRnFOhp3kHIWQFIeIakNJKpt+YAMYylGr+S2A/BS/4u2qXS2
+	/qDMfW9fHePzUcr2Nu2j2bNkrKyazANIpnXBYl5wdmjws407/aypc4uqWp/5FqiAtPVhJawVjXg
+	wZz5ityns44CrmdFjbr+b4u0L/1Jx1RalubvM5QXkJxvFHFH/Ak3ksX8UmXgtJ8Sac2EUBQcnHd
+	SBJn6MPCuJm1uQE27mgztlajmM9UaSRN+aQVoXBgd4TicI3pb+TjkWcbF6bLTmS/CyIxQ4ML76M
+	9H7c84qKbTz/+Hgq/T2setSgr2+8FW632aw4Gh5zdzlDXa6eLNPrzGnP6gWyYqz/R9SUkayf/97
+	oiRFRa31AhT0wP1TzO7cfAfaVGlPg5LsdUaUhqSFaT+fxXyLtMa92zxxO26ZZ/mQirtMElAVeam
+	gqp3ZhA0PtQ0K9qdg=
+X-Received: by 2002:a17:90b:17cd:b0:3b9:31dd:333f with SMTP id 98e67ed59e1d1-3b98f685582mr1628949a91.28.1797592295411;
+        Fri, 18 Dec 2026 03:11:35 -0800 (PST)
+Received: from [192.168.50.20] (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3fbd512dfsm3317090a12.25.2026.12.18.03.11.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 03:11:34 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v4 9/9] optee: Unmap dynamic protected memory from
- direct map
-From: Sumit Garg <sumit.garg@kernel.org>
-To: Vincent Donnefort <vdonnefort@google.com>
-Cc: catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org, 
- akpm@linux-foundation.org, m.szyprowski@samsung.com, jenswi@kernel.org, 
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
- mark.rutland@arm.com, robin.murphy@arm.com, ryan.roberts@arm.com, 
- sumit.garg@kernel.org, sudeep.holla@kernel.org, ardb@kernel.org, 
- thierry.reding@kernel.org, david@kernel.org, danielmentz@google.com, 
- linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org, 
- iommu@lists.linux.dev, op-tee@lists.trustedfirmware.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261210175209.224169-10-vdonnefort@google.com>
-References: <20261210175209.224169-1-vdonnefort@google.com>
- <20261210175209.224169-10-vdonnefort@google.com>
-Date: Fri, 18 Dec 2026 16:33:54 +0530
-Message-Id: <179759183488.13118.574574643652463018.b4-review@b4>
+Subject: Re: [PATCH v3 1/2] mm/mglru: skip lru_gen_age_node() during
+ boosted reclaim
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Fri, 18 Dec 2026 21:17:22 +1100
+Message-Id: <179758904263.351640.7755984798697389827.b4-reply@b4>
+To: Xiang Liu <liuxiang.277@bytedance.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Barry Song <baohua@kernel.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Kairui Song <kasong@tencent.com>, wang lian <lianux.mm@gmail.com>, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+ Sashiko <sashiko-bot@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Yu Zhao <yuzhao@google.com>, Bo Zhang <zhangbo56@xiaomi.com>
+In-Reply-To: <20261216084713.3037720-2-liuxiang.277@bytedance.com>
+References: <20261216084713.3037720-1-liuxiang.277@bytedance.com>
+ <20261216084713.3037720-2-liuxiang.277@bytedance.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5131; i=sumit.garg@kernel.org;
- h=from:subject:message-id; bh=Wd3rbetoButmABBbczElUUevotUIIHiqUTx2ZkFuX2Q=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVhVV+Vi12cziSkPxa3Uu4JnTCCekzr6rerv8wcUdHy
- cVnKt43O0pZGMS4GGTFFFlSv36btk3oX22o1QkemDmsTCBDGLg4BWAi/bMYGT7c7g2of36VYZYP
- k3LS5faMeYbFR7VkvXdePhy6s+u1VibD/7JuE7E1nQz3rwl8sZq82DHPOSF4ad0xzgM9xY8/l9y
- fxQ8A
-X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
- fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
-X-Stat-Signature: rf59spcfqscefmp5gxygh4nnd1heuufh
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 5FCEF100018
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797591861-231591
-X-HE-Meta: U2FsdGVkX19l1Xx4E1lnc10VMRrSTEZT/qycCecC20cLhbTriyhcL4la2vQWF9aMWdtAsZGEfyC9AjiJ/zRwwyMekqC7dXE0jwlli4ePg8tCKaJB+UGiwWoXsILGT7/ZNyHZTSPZFMoRa+HX6CV6KG1WTkZzzADbI66JXl7WK2WEb72mhXkeXFDxzM1jed9tMUON7jandD6xvYf9FOMqBq45EZHngA9X26sQlwlBgInLB1rd7ue3E8va1bd8l11sDHJBYoWj6aJPzrt2aUcRgRlPtO9cNalrfs4JRIQfCrzZsAkr6CzHLSF49sbau4RPnNmPMoDQt7DaE2Uy9stoQB5ljH+t19Mxk6i2OM8hsf1AAH800g9Wol5NiycnME6GFIOnvK39OS/88+s1JHRDQ1/RdwkpfGOt1qVbBLpxLResxSmCercZX7IUIQQdM2rctPHx81f2TP3lGeCpULLSXCKSdzl+BxbxikBVg22NmBaX+o+8/MKzY6NABV9UzYVwvOok1Sb4h1VjdZA5bJxp/sCtwlAhz+MZTKZrPYOP/Sfq/f91R4UKgIfZiBWIZ50pNV+nDzqpKhIO8NELcJEpcg5LC/Dbhi02im7Cc63J9z3saeQtG+8o58Q40/4C5zFFImq0OfnxF17kU1UOvt6pxNyGgxdfwlT8c7eAaCCq9efupoSIBeZd91rXNUFXMHWmuy3YqcIKW6NUK3WygqEZMXIsqivey5V3wWx9/tiCLvvX5TL+y806tMEJT2J9g8hrMPih64OzkB6F8dPS4oxKeI3dXDs9fhUTWjIGgzCeX5h5fQz3kXRGiycsD72yOvDs9F4dsY5ryHBqQY9kNjUR1LWKzLLYQEJbSw2C028VEIOKKYbPIuYj2uEa8nvRKzn7FHeK3YJW4xJ92wkBAkJQZ15Th9ZsRMyklIjSU++xSwZpjvffeIrbGm+o1wPEzGS71UVlZRQWHEkjftC/x2s
- +svTYXaf
- xtO9DnLOW8Kk+dw23nq9kNo/iY6o8EEr85l/p2J3bHslHFQtxMYv8Cj6Jq18PsVjP1XcOoa0yJA7Qb8gQnxB4Pq4lEtso+budoY5IpEBGMfCYAFAyL4BHltX49Heu0uawMxERX5weY8KTHtmuYXkrXYMKOpDpvbTEWT5fJYD6kk11cTNpCWvbEeLIdSq7jVoAJkkR5g2Oq6S8cimyFqgJWnNMz5HJj3oylVMV+7RP8fe9vokvd1sNdgGBNbQvz+dJKolQJY/EdCQnAWU3OwTH3RIq9o3UyrBy/5/WFaTvvPOK81wfiFPb6X6DX5mTfnpgUhF8ZBASH6ssCpZsHHDYqsarZqpwawSbah4b2rrm2d4LcNSEwfDN73AfciO18CLMT+pZXuA0eQRR4geIAPMQvxmKcaCYEjJxbJwxumi12hgW1PzPuBNn4+1p6vHMsmLv3bVLEqbXamF9xUbDceMUnNIaBaAHHI1cnUa8SH5iOx9C5Sn6x5CK5Vj053jnhGcB/f6yMJcY41RcNhYb6//zR79xcKlnbLjoZvAan36eF0ygzC+RdmThshVrKb3HMi00bb4nZQZH31I9v0Z23a87ebrEAIe6a9Cb8aPP
+X-Rspamd-Queue-Id: E9EDEC000B
+X-Stat-Signature: b9yb6a8ugk1d3bnnc8ngrsdykz38hqgx
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1797592296-904736
+X-HE-Meta: U2FsdGVkX188q1PBCV9TZSeEmvKnpnuQh5cJPFYvcFzQ49WULXK1+qQwHKEnDxUpaJYkil7VgoZIvYw31B/JiRzJHYElAnT5qDHqg7ixSAJJp8J1o4gwPReaTIfmNgDSi4CWMx3VMLV06Fseiace1AWhGP97TsB6hP3AzquJ/EqJ3UfX6QXAmCPP/NjoL/uAvlQELZPyytW2bRk5BlFA6RJHQCY+NtRTCE9LUBONC69Rbxr0FgdmuRf2scTrUTqmV0nS95isNxc8mqt4ftSwVd/3D9GCckGPgQG+H5nS//VC/ITgRF75rchySlUOYRHV4HfYLdUW8S4Aoiv4VdoL2/VG2zhLbEl1EScfmpHKPYHZzVEZxgKoVbuThJQqtKu4aTF/n0/XZ2LVjnAku+Hq4etm2n87m/sDKfP9Y1A8qShdT4+nwFHqOXsiHPMIimXHzlb2NY67f3svMC/AWCSFwFgv9dnxs4Ut5BLzp+5t+LVqKkGFnAzbaO1Ttv4SwSUMR4zXp+9q+XAiz/hQNo58HCYTq2o5goSSW31QZLkia+WaA9ssFHrDZ7evE4BMMietssZahaY5LW3sLRI5c8VPbwxZleZ8cEe+HdVO9O9WqxKsc+MJtEQ/j/lvmKKGDefR+8rWM2OlGmQ7b6EOl2Vgn2gXev70fkg4MEbmQc3VeRv1QBxzkLjn7dG5JaXnmCea1xtXl/rePC+5tKrlUtKjCCxJkdVbcPT0D1eiGO0sTNZWHeWY3NmD3RyA7N5Ra91Sr9JSJ5lVpIhSXkl+RSaxijlxy8Na6tMyvI4hRD3efCh3CQFjTc5YsPEirurb01EHGupu+hw6NBtHb27Wpzob2DDIfF3QRMKTqqhJjnHPXL890m180ct0H0hDJfW6N0ZRBpdnhilr00AG8Gzm9UDK7vzNMXvyRCgjfbIOBoa9dXBLytSAQQi4yPJGAOanY0tIZmjL8kVdoc8HdyoqXPZ
+ ZgCVWHyh
+ pRng5WozF8KsY2JTtlAuu7lYXLPIzPgWK0tsFGXmGxn8AzVkdMnmgN3Gn8kSV7EjRiv/0TYdhI1zcwARHzeGWqf4wMdy8VVYIAHYV5UORyTkPFUK8ijUEHEh2t1ZthSJ8Z5oH4lDv6NCSSJiK1nNzlcG+IhG7Oi0pYJr0Ei33rwCOO5AiGtK5hTlNNjMWJiv/v8qbbKkY9N2q2XxR4kgWBbMM3wtXJ95z9xXLWH3itTjLeCAiop/NC1AOC7k/KFrnDtwSlaEUZ3wdsu815CRMvug2CMehnPJryicxw0rr34cO0NtcPSqYgW+pg/DiG47FHdh75N+G2SQaXYY9uJVHFwSRFZzBrMWIU+u85wcg95bH/AKAHFT0OWkvQZ2xK6AfXJLS1Lvf8XLcZV+r4ZYUa+dFFn9Kr+9LwiCHbZWD6phfPLSuVJj0P+lcwWBdwCe0AUWbyOs+/4pLGd6fF78cjFniv0y7NgGpGYy+Mb1cFetkD9bsk/yoJFiDaHQnbkdh7omFGGulY8jhaV3mEnjHISd/dHBTqeRrJHWkO1gR8mKPIPeFaubIHS+jjXRmx6ByDuL4HYB7W7n5eVm42ZmnNiEqqXRxi1fcgHYutfi9CZg9uY+5i7rQbz2oL01QpSWDFSc79ehISv1eyemCqWxIchuI8MsFt1TQ89KgUa0Ma1Uz9DzdVS+JxPiYduO320ZqebN6On25Rz0Ief2RjfEOoBWBcZvs1KIj2CWIGvxxkWaLxOwDIzbEOLgexTALM6UrYejU1Arqx0FSB+KFvshOCcnAEz7gSZXDKuGp
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,159 +138,17 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> When memory is lent to secure world, fatal CPU speculative reads can
-> still occur while it retains a cacheable mapping. Use zap_direct_map()
-> and restore_direct_map() to unmap pages before lending and restore them
-> upon reclaim.
-> 
-> If the architecture cannot modify the direct map globally, a
-> lendable-dma-pool reserved-memory node can be used to back those
-> allocations.
-> 
-> Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
->
-> diff --git a/drivers/tee/optee/protmem.c b/drivers/tee/optee/protmem.c
-> index bf2c678108df..b6f698e25421 100644
-> --- a/drivers/tee/optee/protmem.c
-> +++ b/drivers/tee/optee/protmem.c
-> @@ -6,6 +6,7 @@
->  
->  #include <linux/errno.h>
->  #include <linux/genalloc.h>
-> +#include <linux/set_memory.h>
->  #include <linux/slab.h>
->  #include <linux/string.h>
->  #include <linux/tee_core.h>
-> @@ -21,6 +22,7 @@ struct optee_protmem_dyn_pool {
->  	u_int mem_attr_count;
->  	refcount_t refcount;
->  	u32 use_case;
-> +	bool unmapped;
->  	struct tee_shm *protmem;
->  	/* Protects when initializing and tearing down this struct */
->  	struct mutex mutex;
-> @@ -32,6 +34,33 @@ to_protmem_dyn_pool(struct tee_protmem_pool *pool)
->  	return container_of(pool, struct optee_protmem_dyn_pool, pool);
->  }
->  
-> +static int zap_direct_map_dyn_protmem(struct optee_protmem_dyn_pool *rp)
-> +{
-> +	int ret;
-> +
-> +	ret = zap_direct_map(phys_to_page(rp->protmem->paddr),
-> +			     rp->protmem->size >> PAGE_SHIFT);
-> +	if (ret && ret != -ENODEV)
-> +		return ret;
-> +
-> +	rp->unmapped = !ret;
-> +
-> +	return 0;
-> +}
-> +
-> +static void restore_direct_map_dyn_protmem(struct optee_protmem_dyn_pool *rp)
-> +{
-> +	if (WARN_ON(!rp->protmem))
-> +		return;
-> +
-> +	if (!rp->unmapped)
-> +		return;
-> +
-> +	restore_direct_map(phys_to_page(rp->protmem->paddr),
-> +			   rp->protmem->size >> PAGE_SHIFT);
-> +	rp->unmapped = false;
-> +}
-> +
->  static int init_dyn_protmem(struct optee_protmem_dyn_pool *rp)
->  {
->  	int rc;
-> @@ -42,19 +71,15 @@ static int init_dyn_protmem(struct optee_protmem_dyn_pool *rp)
->  		goto err_null_protmem;
->  	}
->  
-> -	/*
-> -	 * TODO unmap the memory range since the physical memory will
-> -	 * become inaccesible after the lend_protmem() call.
-> -	 *
-> -	 * If the platform supports a hypervisor at EL2, it will unmap the
-> -	 * intermediate physical memory for us and stop cache pre-fetch of
-> -	 * the memory.
-> -	 */
-> +	rc = zap_direct_map_dyn_protmem(rp);
-> +	if (rc)
-> +		goto err_put_shm;
-> +
->  	rc = rp->optee->ops->lend_protmem(rp->optee, rp->protmem,
->  					  rp->mem_attrs,
->  					  rp->mem_attr_count, rp->use_case);
->  	if (rc)
-> -		goto err_put_shm;
-> +		goto err_restore_direct_map;
->  	rp->protmem->flags |= TEE_SHM_DYNAMIC;
->  
->  	rp->gen_pool = gen_pool_create(PAGE_SHIFT, -1);
-> @@ -75,7 +100,12 @@ static int init_dyn_protmem(struct optee_protmem_dyn_pool *rp)
->  	gen_pool_destroy(rp->gen_pool);
->  	rp->gen_pool = NULL;
->  err_reclaim:
-> -	rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem);
-> +	if (rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem)) {
+Hi Xiang,
 
-+1 to Sashiko's comment here [1]. tee_shm_put() still returns these pages to CMA while they are
-zapped from the direct map, and may still be owned by the secure world. The only safe option on
-reclaim failure is to leak rp->protmem instead, something like:
+On Wed, 16 Dec 2026 16:47:12 +0800 Xiang Liu wrote:
 
-  err_reclaim:
- -	if (rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem)) {
- -		rp->unmapped = false;
- -		goto err_put_shm;
- -	}
- +	if (rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem))
- +		/* <warn here for secure world leak> */
- +		goto err_null_protmem;
+> Mirror lru_gen_shrink_node() by returning early from lru_gen_age_node()
+> when !sc->may_writepage || !sc->may_unmap.
 
-Maybe just add a warning for the user about leak to the secure world.
+Looks good to me.
 
-BTW, freeing memory that is still lent to the secure world on reclaim failure is a pre-existing
-issue since commit 2b78d79cdf96 ("optee: FF-A: dynamic protected memory allocation"). So shouldn't
-this leak handling be a separate fix eligible for backport, with this patch on top of it?
+Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 
-[1] https://lore.kernel.org/r/sashiko-outbox-264198@kernel.org
-
-> +		rp->unmapped = false;
-> +		goto err_put_shm;
-> +	}
-> +err_restore_direct_map:
-> +	restore_direct_map_dyn_protmem(rp);
->  err_put_shm:
->  	tee_shm_put(rp->protmem);
->  err_null_protmem:
-> @@ -111,7 +141,10 @@ static void release_dyn_protmem(struct optee_protmem_dyn_pool *rp)
->  	gen_pool_destroy(rp->gen_pool);
->  	rp->gen_pool = NULL;
->  
-> -	rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem);
-> +	if (!rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem))
-> +		restore_direct_map_dyn_protmem(rp);
-> +	else
-> +		rp->unmapped = false;
-
-Ditto, rather:
-
- -	if (!rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem))
- -		restore_direct_map_dyn_protmem(rp);
- -	else
- -		rp->unmapped = false;
- +	if (rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem)) {
- +		/* <warn here for secure world leak> */
- +		rp->protmem = NULL;
- +		return;
- +	}
- +	restore_direct_map_dyn_protmem(rp);
-
-Rest of the OP-TEE changes look good to me.
-
--Sumit
-
--- 
-Sumit Garg <sumit.garg@kernel.org>
+Thanks,
+Aveline Noir
 
