@@ -1,104 +1,124 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 30BDB606A32F
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 07:51:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4AC8A606A32D
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 07:59:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RB+XvlL0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ogHePE+H
 Received: by kanga.kvack.org (Postfix)
-	id 01C506B06DB; Fri, 18 Dec 2026 02:51:20 -0500 (EST)
+	id 1C5036B06DE; Fri, 18 Dec 2026 02:59:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EF7866B06DD; Fri, 18 Dec 2026 02:51:19 -0500 (EST)
+	id 177626B06DF; Fri, 18 Dec 2026 02:59:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DE6966B06DE; Fri, 18 Dec 2026 02:51:19 -0500 (EST)
+	id 052C76B06E0; Fri, 18 Dec 2026 02:59:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id AFE406B06DB
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:51:19 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 16D43A820D
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 07:51:19 +0000 (UTC)
-X-FDA: 85556333478.10.5F2EA22
-Received: from mta0.migadu.com (out-184.mta0.migadu.com [91.218.175.184])
-	by imf28.hostedemail.com (Postfix) with ESMTP id D2E39C0002
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 07:51:16 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=RB+XvlL0;
-	spf=pass (imf28.hostedemail.com: domain of ridong.chen@linux.dev designates 91.218.175.184 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 8D2A46B06DD
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 02:59:48 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 5DE16120611
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 07:59:46 +0000 (UTC)
+X-FDA: 85556354772.08.9E96467
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 5E4BC120005
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 07:59:44 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=ogHePE+H;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf29.hostedemail.com: domain of xavier.qyxia@gmail.com designates 209.85.216.45 as permitted sender) smtp.mailfrom=xavier.qyxia@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797580277;
-	b=yNv2IkEZTjPVnC0gEfPRZLND0vek8Qsgq4RZZLQjgNVi7gOUcqBZcXIPDHCeN1SpPCfPAY
-	NcfV7iUjQii/x2cCbBKdoFTwT+dBCw38dpodME002s7U9Qem8L4UwNaUd2Zjh+fZkIUFuY
-	hpe1jko1g99jpzYVvABRPYKB1+NeAy8=
+	t=1797580784;
+	b=xcZu5+OPa0wO/x2lk9tRzDaLoc604y4jWhcxGZ1FEMUYDXkDfsKb4y5OUpwYazXbchXjxy
+	OQjm2aT3m5Et8rMaP1v/DFSxTmCyq4L5Z5j2IJjQH0DkV0q4bQatOWKguQGsNV/rB7U3Vj
+	DxHUze4o+iuGWF747kvbbJHf1cAvLcc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797580277;
+	s=arc-20220608; t=1797580784;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ILCKWxY8zFIunOmH5r9Tt1x/E8IVeRt0PuAmu5PusoE=;
-	b=gUPYzH9esw8m6vohZH2KKI/bOQJHhZmR20+E5IjLL7VnH2e8cO8AOu3P0cd+idNPlW9OuX
-	AHiGQX/9iQqn2FfJcGnTowvdr8X9e4Vjv2SLaiebXwY0auJt07s1EI4EwNgBaHS/0/yFku
-	xEdqN0fzRGYR5+chSomyaD7UAUVse8w=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=ALAbBDB508H6gG7W+UtpZWMoe9etJXeeaIeeXabHhiA=;
+	b=tR7L21Ovlan6b3f1Ftl4s+dD4/UlCKHdNSoG5RcWoI+FnpEgK3XnzzwLn/bhGc7GUbDQpg
+	rXlvKyxhk/EzWW/N9gk+QgaXI+kXi+xi8b3yJ1b3Dfnslc9H5XxnZ59QYW7MK7bNQLqtLf
+	oU59/W6XDSoW3j3cRNbZA7+V+7WNX9k=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=RB+XvlL0;
-	spf=pass (imf28.hostedemail.com: domain of ridong.chen@linux.dev designates 91.218.175.184 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=qEMu5dw9FT6RCPZEWRQsGZ2kCzlqT3u3FiLElVNnU5A=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797580273; v=1; x=1798185073;
- b=RB+XvlL06Gd3l77ZU/xEQ+h3WkMB88Kr8a7qm+fX85q7EP19/HW5Rhknuyh5ON8S0kVkHRqY
- uqB63RvX5HU6wdILPVO4ck8WBB7nNYfT6KYKDYBS8MthfItkle8zERSpOCwQfhh7vkbxXWx36Fv
- cpeoGQLIb95dfb2XWuzUodOU=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 1227a0b88fd0727a;
-	Fri, 18 Dec 2026 07:51:13 +0000
-X-Mizu-Trace-ID: 1227a0b88fd0727a
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <f7a8c3d1-3893-4cf1-aa3c-ce1ddfd02065@linux.dev>
-Date: Fri, 18 Dec 2026 15:51:02 +0800
+	imf29.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=ogHePE+H;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf29.hostedemail.com: domain of xavier.qyxia@gmail.com designates 209.85.216.45 as permitted sender) smtp.mailfrom=xavier.qyxia@gmail.com
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b9515fb1b8so972221a91.3
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:59:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797580783; x=1798185583; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ALAbBDB508H6gG7W+UtpZWMoe9etJXeeaIeeXabHhiA=;
+        b=ogHePE+HS5N+mB4A41vqEnpQfE/6MYqucJgn6BP2ao9ZHMITCkzzjJdtyJLTxv6w+n
+         tYAB7IWNdARpOYUxbRcEA4o/hyLdvMM3PLg01q8UWOZCwjT6kzFSiSwk6EvJP3+WScQQ
+         8minQ8kYV7iK8Xcuea8Y5gLDoM7dea/tBsHwpyUITOlWVwKx8GtLckLRnSH+PO9bvBhL
+         8AQWlEGGiDFsnVIPT6Jc18zBqRG29m9XMz/1qFaE8TGHL72vcWtSspn9Fc1qOPUB/BvZ
+         vC10XS0SFpMYAzbzRCGoqjbflzDdcdLGPAP6t04jJudpFYMmlAVjt/4odzYGaVOLZnKg
+         y7Zg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797580783; x=1798185583;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ALAbBDB508H6gG7W+UtpZWMoe9etJXeeaIeeXabHhiA=;
+        b=k/4DiSvMajFeIbW5diehNnAh2RscMQSptSbBO2KByQwjYTxQFjfTLnR9pussrLMjrU
+         TQMRHw+E6/uSsWQ1t4mgL5f4uypRXfMFMV4xfgh1zx+xjR78cAuGROnAk3xXMIo3EEKI
+         RI+0ThftfsMpEQB4OtZj7HqxBHnGhoyapjGKsjyMZ27qcDp3NuMRwhj3Y5YcME4JtIWj
+         JaGNHGfKoUI2mff3bQtT9RNqoM1mKsnXGJ+Hmg7cCwIo29EpjONzi2NyaxsSOJ6ahxfk
+         3fq7fmNLMERBWkOJB5Bp9EAoww9QE/STTovEFq7nZdzA/8dmhA1spv5Fp0ZKiOBrlhe+
+         GtcQ==
+X-Forwarded-Encrypted: i=1; AL+hErEXz4Hc1uEoUKlo+SIaOeU+lLL1UXS+iPhm/ZKUa7iKcddd+PuVMc9xcbKceCtIJDF6lQEm2dMmTg==@kvack.org
+X-Gm-Message-State: AB4q+uFIo1RIyXZhOwzx7jTnffKV69BwNS0ftx9+FqQkVZyOPPHd+WvH
+	cYAJahdL1Dp4W89WLHuG4OoRaYhoyzH8mnB0IznTDaq8AZARt0vemwH/
+X-Gm-Gg: AZFdTZeU1Kt6NkAdkQ2IMvQHzyJGmCbC2te/+BN30XrC62alU1oJ0bZu9/gHWQL9n49
+	jY1U/dEpj8yTcc3SnqM+h5y3dcGzNUjlZSooMggr53rxCAFVKWnu8InEcy9CWbwM6VKIoLTOD1+
+	WdZ/fb9ddKfiZgFyJxzOgjiMWE4NZ5Zpw19Lqk+CAoDrHKv4wDKpHNaSP5Ii0inomexytfJ7vzP
+	a2MFzmzIJx1m9yqtr3Cx1nJmJ/nyV4fOitbPbMiuAluJZ77+IQZmOwwJXDdWnMMdwYF/FQBzTN2
+	j8ZMFcNROc2HY9mHZ3AWh1EIeri7clLrkhWeUF/ryhaXcL0f8743cPEBVcGb4N+uHBvfpX0MfBv
+	9NfdJ7i5ARRpbPfXNR0rHoC61SND1nmlTEqLz/QFLaHNQbjbcIAsOWqFR+DDRn6IOjVuOTUopsJ
+	i54wGHHE7xW8ivbIhdAyfr8piVPYWKnwykoh2A+RWrEJ3/aV+KwzwhnnvL2Cxe879UHbYr7IaTG
+	PdY4yKfCq8i5q4gW8/il5xVN1E+/SBCFPeLgrjHrhz1AuX+ftPcT+QC0sQQHJY11ekE2GqWhwsC
+	+PNHtZ74L0EIrlJYhdAsNeIb/RUhi3jntmqlh8WXMzQI7VzxCE6Elej17TeROzHxdvuAcgfiB0R
+	YHuOoUM9SUr0=
+X-Received: by 2002:a17:90a:1189:b0:3b9:86c9:3997 with SMTP id 98e67ed59e1d1-3b986c939f0mr1545858a91.19.1797580783052;
+        Thu, 17 Dec 2026 23:59:43 -0800 (PST)
+Received: from szth-acg-baixin10897724.szth.baidu.com ([120.72.52.144])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b957a58032sm12381806a91.14.2026.12.17.23.59.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 23:59:42 -0800 (PST)
+From: Xavier Xia <xavier.qyxia@gmail.com>
+To: akpm@linux-foundation.org,
+	vbabka@kernel.org,
+	hannes@cmpxchg.org,
+	linux-mm@kvack.org
+Cc: alexander.h.duyck@linux.intel.com,
+	mgorman@techsingularity.net,
+	mst@redhat.com,
+	david@kernel.org,
+	Xavier Xia <xavier.qyxia@gmail.com>
+Subject: [PATCH] mm: page_reporting: report pending pages when isolation fails
+Date: Fri, 18 Dec 2026 15:56:39 +0800
+Message-ID: <20261218075639.940070-1-xavier.qyxia@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] mm/mglru: fix memory.low under MGLRU
-To: Chris Down <chris@chrisdown.name>,
- Andrew Morton <akpm@linux-foundation.org>,
- "David Hildenbrand (Arm)" <david@kernel.org>,
- Kairui Song <kasong@tencent.com>, Johannes Weiner <hannes@cmpxchg.org>
-Cc: "Liam R. Howlett (Google)" <liam@infradead.org>,
- "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, Mike Rapoport
- <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>, Baoquan He
- <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- Michal Hocko <mhocko@kernel.org>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, David Stevens <stevensd@google.com>,
- Thomas Andersson <thomas.andersson@gmail.com>,
- Yuanchu Xie <yuanchu@google.com>, kernel-team@meta.com
-References: <cover.1797540904.git.chris@chrisdown.name>
- <325c292375541c019afee13668cac90529c5cc1c.1797540904.git.chris@chrisdown.name>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <325c292375541c019afee13668cac90529c5cc1c.1797540904.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: hxn5ei6h9zw9346ku3eaci1qn5wx5xjg
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 5E4BC120005
+X-Stat-Signature: wqwxn9d9dykfhhzgxwqx7tz4uoi9geas
 X-Rspam-User:
-X-Rspamd-Queue-Id: D2E39C0002
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1797580276-501138
-X-HE-Meta: U2FsdGVkX18s14B+vE/7aT4ZfSovIk587b7/KbtYxBOjJkypI/xC9b/kTWrBsOvUqquqzDn39nwhSf14kmTFh8PDdvqsE8ynGkGDFrmArmEiCiMD0GcMDwpNnFVvoGnYr6rxBCVs5LZml3ZZmHwxdu32qGioxcnujFtgd4J/WQMa1aZPvC714sFh2b9S7YgP5za3d0jnZ+3j9nS0VtUl2kDGha+CLfO5OJUZSlYU09fqG0bvzeVOPM6nVaOJo59jZsJZrVkV+CNDGYqnH8YrB9IL/QdiXfxnhibZySm32OWU33Uz0cn7nPQEKMg3oic+N0iS+yyL1sfbwlrxA1NFUizdfLhwVyngmUEVpZ5JwYAwjQo0AV0uGCi/rqSeMA7Dy5GRRaIgAkhJRSrMGtadBLZ/zTMvdYFVa9Za6+19s3fn9xzgybtbrlm1+imsRlmThESez5R19D0fAMj608+OOIZRFp6truYgk8RPzoVjHujzCOIJRkR7sa9Iiw8R+ctkPUlz5trlN2pPm5ey49983NrM90AOPWGOmkxzrtPwR3PBWLwTJ3D8fVnpYa40RjOfm++VOgeupkti/sFo4LtTDMtqv7n6xqjJIZ4HPxgiPqfUzYmM9WMrzRXpFEz7yG2RhpBaLJKiReSX6votcZUARvS3a3ShJhpjPH9IIMVeTNo1+YB43YdXzVwErZKcdmDKe6vVMr6ePj38enLexlbyuLvTNzFA4zY7K3TiZPalgQphkPf//HE1L0T8cRE2q9h9mohqOPiUjXAwwg4ugUBJoX8jwLzSyOUcjgyzTU+gIlFJQqLS+u8hkJMQ4VreHzBu8LcuFSR5poh4ILKkoUMkgDmd07nhGed//jnQl/z5Tc+IvPG8DTMKz4GOGujRoopH30SLr0bj0i+psarhidOMDELZHAmUUcM4Sa6mDLyaqOzP7CgF4bFPxP7K86XY2XYsr8pHUCxrbgzRdgmKjIY
- HSaUSlGm
- jgJyHP0v/Lb8hKdxelqi13kYrlWcEOD5swJT3qoD08ZepnjeB+m8z29yfIx7XxBVnag39Kz6yEgav+G6fP90MIyLuHN/dcUbz5ZtiERL/R85qHdg5B9LZCGiwcZFvXYkDR0Z+J6SJ5MUZawW4V2YwIQdxEOG6IZZfwyXm79HvtCBBbhLx9ddn+XjRoqC18tmwoAKo63iOiE5ZeYKkiuwmZW3FmQD9EKR0yTX9u0ezjycuzZcFBcy/kDhBPGyX+0GXK7LkjVht3nAlvRj8+QIDRbrM7piXiYKrbTg6DTTK0yQ9G26aGMS5kQaxA2IbLRfeVXhIOUHJMH/VhFl+7AqnBcy65PPqPmFGiol+pjTub37roqdWNZ6sLIA9DkLGxynvKdfjLj9QugoXNIogBPRkLB9z0pi1G/tbAwGxmL4JLk65oRNdn1dG1YnuK5PDO0Jv66FH0XV6zmnJl4KZcd8I71TMaTD54Kq6NTHR8ipUC9PsdxhmRwwREqT6vFe0aKQVtedj6OOdbBXqlS5QxLJqhksvJAcPB417fjDhFuH1EslNJOI0zeGxd5136uooVYV2+096jzvI/ftsfEg=
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797580784-468169
+X-HE-Meta: U2FsdGVkX19sPWZ1FgMpPd1SDizDNzJciLWHLp1AQYembWlF98BC4F2kbro45Ru3zJS2p49QGtGTr91aB/HMSMSwy/yeLRWokyFhBYGn+bbSwsHjDjareZn9QUcPESbdDaxpETM5s5dHCSwkbs62/L5CCW5z+sXj2tfLGeTnu1RR4hJar86DyaaARS8G7qFd0hurOQJHdy7ZVRjWiNIO/OzVXt65M8oSUZ1tLKuWBpQEhTpbMjLVm+fQJm5yJMwAWTkHb1Mbvx21OFd20BHLfD6Hx8Yu0okLzVC4dxkKgNSa2BIIGPEBM1FPTmGwJ4rfK4Yxg0T1yfJsvJIyh3hT5zsNVyvJ3K0vS9KHbT8HfDfHu3W6c8SPyfrvakkgxntT1Cm1hAswF+y2tVOgNraqcVRisN9RlWFgcqRyG8Hi+Lq6y/Ss0Kp/b9pErlZfysCsJXgjgW0AlRK0KBiLMr+le7j+gf6/FucBg1rwTkcEVNCgwc2ybATEKyk7z8/PYud2MqW+yd/D4YSyzipkGG/vfDcGhbfeM7gEKlhlp7p7TeiOAhzurd3QlIww/hRYImoqpdewgctm8j/Astv5JaRVZc6fYc3xn6C44Mr4Q/mPF9nmpL5l2jkwlbE24PIZMuJwCvPrRgQY8dLhgR/ECUOBFpU/vjfuSBh1txY+QbJN0vAdaA+bdCZzfgEsA8pdKbAejEf9u3pd9DRYqNyUIbPsVACqpRPtfyi3JdGpU4SQ90pAWOeRRlS9qjlz4Nioq7MR/hqG0RJXiK+R4iSqqAGLd/McjjX+okhAwL8OixjjnmN9IKwT7brQE7D7+dHtLAJu+daWOjstHnRQ/LMPPWi0DLorKb5m4CUnQdIero68GkJWyJQfukHp/MA2h84a2KyLgJUQXcr/LlUHxoJGIvFWDJvlSRCmB5OlbKIOyJpo96AwewZm6lg63gYjclZUij81PQOn2fR3NPWpJkIpoAY
+ vqG/BLb7
+ GMIFd8EVh91z7Tn2ngyEX9Dwa4c9rwoWrg25CRzEYq7Ifak6vQO//IveUnMHTeTC72TWvyAJZHFjFavgU20hdWJ/awQpxdaOyd9MhxYk+KhN2Fvj7RG+vT2Ybtt7govnLnKUO4pzf/m48nGekG8yeV7tkTDSnBANBYNZg2ebtI56X0RRLNHnY3zWCftaCaIEfz+uXsAaJEZHr/2foKrkcpxKwpgKzbMeig2EQqN828BSicjq1LVbp3pV0s7C5caSo0xlOmXXbyUTl2WM/OnO3jzTWSHEbBRT3nVw7QDTsDBKeuAfzfE/SIy3OJw9/U3Oiywa/qf5M2SmT0MJ7B+f+gQPSVeY1AyivQusmcI1mO5CltuURHgVvrNfr/0+eNuqLLfsjSeXJOa8T51yGuKozqHd5jqIq9q2IPyVWT/7gWUFH9Mz3Iy+pBqbo8Y0+F+e4AjnHavcUKLobVR2KSh4w3XxFUZvjwm7Fbn05nrR0SnHY4g2ntfz9/QOeYI/GaS+0nle7AJACZrqbR+8j884rAUJ7TTIAuDHS54F35bCadsGa7mrfcLbheGbWdF5MO6gG+JkLTkFcylRAIhxr2GVEGwNhXd1ktDP3dKxZWoSoHnTRQ2mJKJKuHlDLkjKut/a30Y0Hwe0V21Q7kWHDGWLUkAQOV1jVq0Pd6y7+jRQeLggHRyYMoKkHMbTOQuz7E11JWHPMQmX949UL2ISJm8ucCRTrUXrr5r/gRKcwbu0ke4cXdPSNAiY3OssCmQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,108 +127,123 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+page_reporting_cycle() collects free blocks in a scatterlist before
+handing them to the device. Before taking a block, __isolate_free_page()
+checks the zone watermarks against NR_FREE_PAGES, and the blocks
+already taken in this pass have been subtracted from that counter.
+Once most of a zone's free memory is waiting in the scatterlist,
+taking the next large block fails that check, and the cycle stops on
+that list without asking for another pass. The remaining blocks stay
+unreported until an unrelated free happens to trigger one.
 
+On arm64 with 64 KiB pages the largest free block is 512 MiB, and the
+first pass after boot failed on one of them in every boot I observed.
+Without the fix, a 2 GiB first-touch workload got all 8192 pages of
+that block unreported in 4 of 6 boots.
 
-On 12/18/2026 5:01 AM, Chris Down wrote:
-> memory.low is supposed to be respected unless reclaim has failed without
-> breaching it. But that's not what happens in MGLRU today -- memory.low
-> is basically not functional there right now and we are misleading users
-> into believing it works.
-> 
-> For example, in my tests with a cgroup with memory.low set to 300M and
-> holding 200M of page cache while a task in an unprotected cgroup reads a
-> 6G file twice, this is what ends up happening:
-> 
->                                      THP              no THP
->                                left  low events  left  low events
->      classic LRU               200M           0  200M           0
->      MGLRU                     0.6M         508   17M       10919
->      MGLRU with this patch     200M           0  200M           0
-> 
-> Let's fix this and have memcg properly follow memory.low's stated
-> semantics.
-> 
-> When every memcg of any size is below low, kswapd has nothing left that
-> it may reclaim and the work falls to the last attempt of direct reclaim,
-> as it does on the classic LRU.
-> 
-> Reclaim for a memcg other than the root is not affected, since
-> shrink_node_memcgs() makes this decision before it calls into MGLRU.
-> 
-> Fixes: e4dde56cd208 ("mm: multi-gen LRU: per-node lru_gen_folio lists")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->   include/linux/mmzone.h | 4 ++--
->   mm/vmscan.c            | 6 ++++--
->   2 files changed, 6 insertions(+), 4 deletions(-)
-> 
-> diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-> index e78a95096e1d..f85fc380adf3 100644
-> --- a/include/linux/mmzone.h
-> +++ b/include/linux/mmzone.h
-> @@ -692,8 +692,8 @@ struct lru_gen_mm_walk {
->    *    "default".
->    *
->    * The events that trigger the above operations are:
-> - * 1. The first attempt to reclaim a memcg below low, which triggers
-> - *    MEMCG_LRU_TAIL;
-> + * 1. Attempting to reclaim a memcg below low while memcg_low_reclaim isn't set,
-> + *    which triggers MEMCG_LRU_YOUNG;
->    * 2. The first attempt to reclaim a memcg below reclaimable size threshold,
->    *    which triggers MEMCG_LRU_TAIL;
->    * 3. The second attempt to reclaim a memcg below reclaimable size threshold,
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index 5bf826741bde..3804cbd37b0e 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-> @@ -5590,8 +5590,10 @@ static int shrink_one(struct lruvec *lruvec, struct scan_control *sc)
->   
->   	if (mem_cgroup_below_low(NULL, memcg)) {
->   		/* see the comment on MEMCG_NR_GENS */
-> -		if (READ_ONCE(lruvec->lrugen.seg) != MEMCG_LRU_TAIL)
-> -			return MEMCG_LRU_TAIL;
-> +		if (!sc->memcg_low_reclaim) {
-> +			sc->memcg_low_skipped = 1;
-> +			return MEMCG_LRU_YOUNG;
-> +		}
->   
->   		memcg_memory_event(memcg, MEMCG_LOW);
->   	}
+When an isolation fails and pages are already waiting, report those
+pages, which puts them back on the free lists, and resume from the
+head of the list so that the block that failed goes through the
+watermark check again. The partial batch takes the same path as a
+full one and counts against the per-list budget. If nothing is
+waiting, or the check fails again, the zone is below the watermark
+and the list is left alone as before.
 
-Hi Chris,
+This reports memory that used to stay unreported, at some cost. In
+the test above a pass made three device calls instead of two, and
+pages returned to the host have to be faulted back in when the guest
+next uses them, so the first-touch workload ran slower with the fix
+(3.9%, 95% confidence interval 0.5% to 5.2%).
 
-What about breaking memory.low in the memcg_full_walk pass already,
-instead of adding shrink_all() in patch 1?
+Tested on an arm64 KVM guest with 4 GiB, 16 vCPUs and 64 KiB pages
+using virtio-balloon, on 7.4-rc3 and on current mainline, with KASAN
+and lockdep enabled and with injected device errors.
 
-	  if (mem_cgroup_below_low(NULL, memcg)) {
-			  if (!sc->memcg_low_reclaim && !sc->memcg_full_walk) {
-					  sc->memcg_low_skipped = 1;
-					  return MEMCG_LRU_YOUNG;
-			  }
+Fixes: 36e66c554b5c ("mm: introduce Reported pages")
+Signed-off-by: Xavier Xia <xavier.qyxia@gmail.com>
 
-			  memcg_memory_event(memcg, MEMCG_LOW);
-	  }
+---
+This patch was developed with assistance from Claude.
 
-The protected memcgs are not out of reach. They are moved to the young
-generation in the first pass, and once the old generation is empty,
-memcg_lru.seq advances and they are back in the old one. The second
-pass calls shrink_many() at every priority again, so it finds them
-there.
+ mm/page_reporting.c |   36 +++++++++++++++++++++++-------------
+ 1 file changed, 23 insertions(+), 13 deletions(-)
 
-shrink_many() doesn't look at memcg_full_walk, so unlike the classic
-LRU, the second pass doesn't walk any memcg the first one couldn't
-reach. This breaks memory.low one pass earlier than the classic LRU
-does. The downside is that a protected memcg may be reclaimed in the
-second pass before an unprotected one which became reclaimable in the
-meantime. But the second pass only runs after the first one reclaimed
-nothing at any priority, so it seems acceptable to me. It also saves a
-full pass over all priorities when every memcg is protected.
-
-What do you think? Could you give it a try with your test case?
-
--- 
-Best regards
-Ridong
-
+--- a/mm/page_reporting.c
++++ b/mm/page_reporting.c
+@@ -149,9 +149,9 @@
+ }
+ 
+ /*
+- * The page reporting cycle consists of 4 stages, fill, report, drain, and
+- * idle. We will cycle through the first 3 stages until we cannot obtain a
+- * full scatterlist of pages, in that case we will switch to idle.
++ * The page reporting cycle consists of 4 stages, fill, report, drain,
++ * and idle. Repeat the first 3 stages until no more pages can be
++ * collected.
+  */
+ static int
+ page_reporting_cycle(struct page_reporting_dev_info *prdev, struct zone *zone,
+@@ -162,6 +162,7 @@
+ 	struct list_head *list = &area->free_list[mt];
+ 	unsigned int page_len = PAGE_SIZE << order;
+ 	struct page *page, *next;
++	unsigned int nents;
+ 	long budget;
+ 	int err = 0;
+ 
+@@ -206,16 +207,22 @@
+ 
+ 		/* Attempt to pull page from list and place in scatterlist */
+ 		if (*offset) {
+-			if (!__isolate_free_page(page, order)) {
++			if (__isolate_free_page(page, order)) {
++				/* Add page to scatter list */
++				--(*offset);
++				sg_set_page(&sgl[*offset], page, page_len, 0);
++
++				continue;
++			}
++
++			/*
++			 * Pending pages may cause the watermark check to fail.
++			 * Report them before retrying.
++			 */
++			if (*offset == prdev->capacity) {
+ 				next = page;
+ 				break;
+ 			}
+-
+-			/* Add page to scatter list */
+-			--(*offset);
+-			sg_set_page(&sgl[*offset], page, page_len, 0);
+-
+-			continue;
+ 		}
+ 
+ 		/*
+@@ -229,10 +236,12 @@
+ 		/* release lock before waiting on report processing */
+ 		spin_unlock_irq(&zone->lock);
+ 
++		nents = prdev->capacity - *offset;
++
+ 		/* begin processing pages in local list */
+-		err = prdev->report(prdev, sgl, prdev->capacity);
++		err = prdev->report(prdev, &sgl[*offset], nents);
+ 
+-		/* reset offset since the full list was reported */
++		/* reset offset since the pending pages were reported */
+ 		*offset = prdev->capacity;
+ 
+ 		/* update budget to reflect call to report function */
+@@ -242,7 +251,8 @@
+ 		spin_lock_irq(&zone->lock);
+ 
+ 		/* flush reported pages from the sg list */
+-		page_reporting_drain(prdev, sgl, prdev->capacity, !err);
++		page_reporting_drain(prdev, &sgl[prdev->capacity - nents], nents,
++				     !err);
+ 
+ 		/*
+ 		 * Reset next to first entry, the old next isn't valid
 
