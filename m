@@ -1,74 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3383D60720A8
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:24:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 26CE4606C68F
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:24:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjQkNBb/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=babdZWOd
 Received: by kanga.kvack.org (Postfix)
-	id 9E16A6B068F; Fri, 18 Dec 2026 14:23:43 -0500 (EST)
+	id 7BE2E6B0690; Fri, 18 Dec 2026 14:23:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 991E96B0690; Fri, 18 Dec 2026 14:23:43 -0500 (EST)
+	id 7476E6B0691; Fri, 18 Dec 2026 14:23:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 832EA6B0691; Fri, 18 Dec 2026 14:23:43 -0500 (EST)
+	id 65DA36B0692; Fri, 18 Dec 2026 14:23:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 5AB0D6B068F
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:23:43 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id CF5E61608EC
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:23:42 +0000 (UTC)
-X-FDA: 85558078284.09.E38B092
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 18618180009
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:23:40 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="FjQkNBb/";
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 349D96B0690
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:23:48 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id A64BD80962
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:23:47 +0000 (UTC)
+X-FDA: 85558078494.14.24E05F4
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf29.hostedemail.com (Postfix) with ESMTP id D7396120013
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:23:45 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=babdZWOd;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	spf=pass (imf29.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797621821;
-	b=f5Tdyotv/EJ23gTwCyxMIiKXZ5+WseSPPMadLtp9GaimIoo7K+2URvYfvE6OQNT5XYt8qX
-	0tPDEY2y7zN+EXG3THmhaS5tRWgPtZfYlk2cuxtSkn16zNOiNDtHvHOK7QVYz0EDSNvD47
-	sWIq5+3jiYKWsqH5BbawziuzANcaifA=
+	t=1797621826;
+	b=N4csqSpfHvhtoMzZWxdwKzZ89KoFUAaPq1HrXNtNiIBpf2E9x4EMwxHtRlEglmxG/hZw//
+	Q6FFbLO5zw2RQhVfWdAOeKpZevvmL/EeEevWG18oL74dYlrY0Qox1N/ovOwaFErg/bj7Jd
+	eO0oBAMwPoEWpuEcO0FYSsuxIr/2bH8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797621821;
+	s=arc-20220608; t=1797621826;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=YRH6LeclC+9O9+ur0bL3JLKFCH/Qsr2lyeJ5DL092kQ=;
-	b=b/bTXaB6+14RvwRYkbkqlG2u9dixmegRilVRoSXBnXiu2PfGG3NICVzMPg3jqDNXyBvEJT
-	CftaSnGs7MBG+KAFD9YiWm9KaSo0Q9EkAhGMHYX98SmSI1rhQTXW+j/ZptCH31bd7SYERL
-	0xDf8d8fBUN8q/kLHC8l3SfW0ZqbmYo=
+	bh=pZjUKDwMdgsqrUvNeBWf4yuv5fKOu/3ZDfvHQU366z8=;
+	b=t25CZAjDyJZwjtzhHng8rgYHrtCVGVr+Nqbne+Q/iSL3TClNIco4pyzSmVbAs7hq1JIHoN
+	Z6dTR3MY//98i2PdmKJJZHN2c8+KvdbxHL5rt3C1Ekdf6Ry53sYsVzJMzNApou+pFvGD0k
+	z9br2eAx/th3vmNotVoq/NGjfFWy1kA=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="FjQkNBb/";
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=babdZWOd;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	spf=pass (imf29.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A242F62C8A;
+	by sea.source.kernel.org (Postfix) with ESMTP id 2AEC54366F;
+	Fri, 18 Dec 2026 19:23:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D39E51F000D9;
 	Fri, 18 Dec 2026 19:23:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FA481F000DA;
-	Fri, 18 Dec 2026 19:23:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621820;
-	bh=YRH6LeclC+9O9+ur0bL3JLKFCH/Qsr2lyeJ5DL092kQ=;
+	s=k20260515; t=1797621825;
+	bh=pZjUKDwMdgsqrUvNeBWf4yuv5fKOu/3ZDfvHQU366z8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=FjQkNBb/KiiH1kVU1NZ8UdUGTsQcVwnZ9jewRkrru0cwF03eh6WE0F5Hswq3Ph+VV
-	 /BY6JVOfUetGC7BnZBTGle+6eLXB+bkQmgp3DzVIWD2EHnxxy6NVa+/4NAQHej68Hv
-	 AI72PiH+Rr0Lg+xxPySgTF+2QtGCf9h9o7qPafKDNKmoJ3Ctz+hgBV9lkhdIXH4ifn
-	 rHx1sdpzg207DHj6v178QzPBWq6WNlnwLaX2s6NHqnoFsBWX2yWLrkoaBFFFQRDt80
-	 57LaIV/df7dr71ipEO+wUaNB7mda6lghqBm6DFlIGWc9RuA0BoTFiRIS96jhhS0T6E
-	 GKZBdI02dE1YA==
+	b=babdZWOdWOyQ+4uKKwueX1zKaeIcp2kfIe2eDecwN4Wiy7DzelbczIADOBBK+GMZf
+	 874djJghVxVFeYwrYRGqRNActn+fpk8UZJuWf0vyxm9HBIJhvAUONam4hsBDJNXLpL
+	 9gAvowtlJr+1LZDv+gx+hmxedE4nBaAATVoXGiw52g4v5SX1AaHpzzTHMz3wO0MWGh
+	 ojP90Ue2rYGmFLqK3IoqmMkXcJKr3ta4+ylEhgavqcBhAyqGX6v8ya30GPs8ewDWZ7
+	 i88hLXNvgA1ugL4J2zrzmpeI+MiRBA9gObNCSX9aEXPLXlmkiBldl9fjj4l++8NDRh
+	 0pVPnmJZOCB0Q==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:54 +0100
-Subject: [PATCH RFC 56/83] splice: confirm buffers without the pipe lock
+Date: Fri, 18 Dec 2026 20:16:55 +0100
+Subject: [PATCH RFC 57/83] pipe: allocate the ring of F_SETPIPE_SZ without
+ the pipe lock
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-56-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-57-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -84,34 +85,34 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8950; i=brauner@kernel.org;
- h=from:subject:message-id; bh=iniPVwWEtALM/37aG0H1YBu8w/6kNqRPQ57EtucxbiA=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYb5C9+dZjEO/QqyB1h3a4b71Yt2KOJDO486f
- GWWSMxZUcmJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG+QAKCRCOsFbVPuyx
- Lbt6EACpbSo097wel09Bhu2S1+jOZRk9l7eeeg7MHh8effcmBOPiIDhIMi/pY/anKiPP62bBeci
- /1CK+h6mlQubn8X1+gqJicqQIPQJ9j7GRr8X82hPh8YpUbLGC0jPvUJcYolEBwNFzp5uAMaoC2x
- v3gM3AA2L3m128aTiXxOhyGy+KEuYeJxuRwimQwiQUbQUHe+2JycIyQUcvPwDzCp1XPs79mfNMl
- xniijZrDmgX5P7hMt/t6CSUH8Du89vCDDSBjT93bMNT7FiOdMOWGypuy0k15+Q7inLPG9i9ScaP
- dGqxqxnilNT0U+gcMs9Z8N59OqE5PuwmIkHKMxlj5HPraUYDbeFzH2ABkJSF0nT53GhQVgcwr/b
- Whms5FMGhR/n36p1Kp3suyqZOUuwe/wxGTZQywPxvThBqq59EnEUxmZ/rTEquOlAUW56PpVxp5T
- A8B8X9pJzo9oylz8EMmztIfT3agJbECGV9TG+uGbofZqMoHEllElKpEnyRVv3ZFb5qaLrBNdKj3
- ig6+0QFDyUBnoZz850beIUSgxn+OZvPUuJche+Fto4PAsYbhCQzAPZfO7VOdhM0H+FTpVRe0tqu
- JnnRyREhy8XAMQH/m2oDPOibiKQKVbSGnR6kjWPskS2Hdkj6wEKiuvQcyyTZe4zBvTaqV38jD1j
- 9dbsWUSlgpJM2tA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8844; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=mBu84YUVp6UbMniG+DYFLEaSjBexXmdkpqaVOaV1KoE=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYb6CsEjiKCW9QLQolfTItQ2I/4zjuNjvTUAx
+ Ho4UvSqnA2JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG+gAKCRCOsFbVPuyx
+ LVRAEADKoLr0cXcPGu4R//0/0awEYg3ezYQM0pAfH8SinNDtiTEppnV1johxwfH/T3TNBBOdN1K
+ o23mnQrh4FqHWYwpckwvDqKIHvYCC1zYtHUuEFSBPdcXOQQ+eGdbzeH4cLnSqc5JGFX7J0AR10W
+ IGs7RClq9qMa9Ee5v3lwtgDSax0Ze7jbHY+4NSGbgJn9Wv8AhtKgFKhcYJHMiaNyLs554Br1ENC
+ sadvZJMQ7R5SHNbaZtjro5JlxdrqFF/U5Dogd+ozoA6OyjZH8Qx6736EAtHw3+GD0ZVbxedp1At
+ OHQctL2/3d1aBpXl3s5tPSRCcWp7PQpBoYS3WsgMRQcd3QZkF/tZcV0zoxNMowuuN17sl6ZRi5c
+ MMBYTOq2l0bFP0HflxN55dphM+gZFrYLCTREVMe6JT2cZ/bVDo27T/TKqDnx42H19obZjxZepME
+ w9NZK6Mf0t3g589ZRG+dbNWr8JuAiHKpFQc4dX7qPK/UtmAyYqj4QqpRDYMVod4IVTc0Pu2msbr
+ RUGnx/granG4vkKjk5zzG2YGqpfUu7HfW/61Pvl2bzz4yvsfJGrAVyQCJR3ve4Mzq3JSymfttoU
+ ki0m+RAs6/QBAZizCjF/jD55ALbOgCyEIGGEgqStj4hSHBP6KwlA7UFiPUDj2RnGtI3klm1GWt/
+ MzDtawYMMyPdACQ==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: 36x6jz6nztxnqzfc1ra1qe91dxkwqtc8
+X-Stat-Signature: pxyfzbsqsps9qm4fa3w7ammb4a79qmzw
 X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 18618180009
-X-HE-Tag: 1797621820-957936
-X-HE-Meta: U2FsdGVkX1/8t+t4dq8dMLqGfYs9s2BjZgaD1NFvXDIp28uctUD+/iPg2R3Bih8NnQY6p1EuYx5DeQBcj3XixJFuYl81dcqLkuWNdJiaLD453Xb8YFjVM79PsXHAXYAVey6QE0B9yef+dLBothFFV1LROKK3vgTffyqkoM7aJYPvXxd2lhgnkDTuQQRYyqJYOKaz+xg3gdGKe/Z73cXiVorRKrbrJ0mFmEVL6/iLH0GOnzGdrvy7z3WFgtSb69tSUKzlGOrlQKo0GjFaUh8PzdbtRs5QZYsXTFfRXtpnmYYuY4lrrKZJ4t4qOD4j4guJvpO+nR6k4rXfzriqv9moSFMxWlOBcjEKpAssdW9qkhOCPMvaNVv3L4oSOCgmUHjamkbrsok2cULUlQhgKAxKQNh3EO5O5ofx3Md9IX8vrjiG5+kpb2WQ0RMBaAEbOwGVPkGleyrJeopap3vk0SqzYGFqyhgw4cbrirslmoPc8zaZw3MG+qdP0WJRAKJFJMh6UWZlj/d0RgCgKuE+vmJ598JawJ6dqK9oz1ryC33t/g9Osa45AZGF4rvqdhJodBHtk9dCwTLnngDPksTgje/Z3a1jADgtOeEAgkbu6lFcb0ES3ukN4t14ffuVmfVKbxwZUQBltwtdsnoCDEhTExsU5Ss6uY0den+1D31W4WqMxKRztYx98sOEOEPdacbZYIgHsxWIrITa52mSxZhGJkv3KxalC7+1VyFcSm500kE5SR1ZV1YsDtZkKn4b39fUXYssA2Y12bTtJJa7ZMSjsyQOAKdWspf5ZRlkWecGVlUHl2CActHRW6H3Nsqee2cNf6m7oprfxMWtCz3zXau/i/jl59RJHzwr9O6Hnvb6nipX2de8HZuPbcGnkqrLFVe2ASGrUpjdTRV7ZCD5vfCVIRpRaxkfg9XQLCK+wnqhGdgr1Vea0rfs8cOJrxDmHCFySD1roDZjK4U6sQ9eQ9AV6Z2
- Z0sGsSjG
- X0igIYo5jlFaPR9MeWfx0pEPiNeXRhNGp6vNWzuTLP+debUXrfxBF97ug8e+3EZN/iYaLtJDb9X9t+GgK4NQe7/lVdifPK4a+AF3jg+5BEAkG3mSRQeoJQAwDChdVCyaCfedwxcFu8t9JqiUn95aqOimRv3jPnnblcY6yguP4qv/IbWNtfREbPfrLxYFc/7Nbvr8+L/Oq/k7r22OFlAFA5rqDqaH6VFR2n4wgpl75F8JB1CWWIbo+sEG5wfz377IkhtnwPI2vVlfxIAr1suXg7ZaKPif4yD77uqy3PtRmUeXmy2pYHjLcsZcPM6zbzuDAeMvfPqdujmyI3ZDRKonbyphF0pYOHAC1sNHOne0MgutvpnE6L6qmPvUViGHUdG1gNsBOBjhW5eDv6ArJHPj55tpH2I2FdkF83puak8aZgv38JBPDRnNQOusj1KNUdO5oQus69LZGkFAK4oKLgn0Vj0ZUHWCSxzspIvye
+X-Rspamd-Queue-Id: D7396120013
+X-HE-Tag: 1797621825-349220
+X-HE-Meta: U2FsdGVkX19YxSlE2YT4cszbV7Ls5tnPRWXNVUk3UKKY1T0lv8fSvrXKeLX3cTCc5qYhVgoxD/wjJBaXJE2b38pTBzeaeBzjEjJoa6f/znJmUL1NJxnZ81gu1RKJSrXagSQaCiOMR1DvcNPvyzxi+w5/aEncK+RgG1sCjv8Ot25PxQLq96IAW6R4VDk1F1uc+JZd+1TOVFglXBGP+DrTR8e01b0GfWJ9yq9LrV8C5fq74oipja2I9wVBJtXmbCQmajXftY1qU7NMIbNZ/gHMmEKsRUzf7ExKr+6lcJRH+/Wne5/hReXXRRHWLS0syGi4cZ7UIm5UoGSOS2gt9MtRgT+cfw3Rh+ccyq68hNsoDGmbyHpUXSZib3Be4L6nejlrviID+G3JecXG2RM9TLosah4SboYHyO/MCE+e+bHDwRmg7XCc8dVsbxfMMtqnHakyplbepmAfHWqlSESsPh++udNtph6xRKwjGRB+Y0J6djNkxEkHewa/p/p1NjsbXJpTaak5LXXIk1mF7FZjkBb7lpZkztpZLE1TUfmolIWyVetuSdttZar7SfkYKXXMkj3R+gl22sbPcuPO30sOnF+zxARnvW/YB/Tokj0mJMI6fBivLizh9PMny7HrMDMQ8BPAoY38RHQjrbJP7h2C5MhhtuWGKWoUz9PGCasecq0eFsJzY+f1gKgNmkQAm6to0qkcKQgbKZ/+Ek1AvaMrIRxFVJlIP+l5QaxdxZ26CPGpLJciH3HQ3VbRiJcF5nqK6Vy3PBcwh823K49tjTtQFHgFRwoKfOBDenZ1W2Pn1VaN/8dh216qV8Y7d7F4hsg4aWblB4piPwFAZpWHVJotYvaCvKMO1TfPPdYOhEu19+6GXcxqojGeYHTLHH1+MCRWH2TpJt4KFfW4gm5AisMkIfbmTs/SoTj3E1DPcxxIZJWdKotJB1Ixh6A9+kSa/E7GaayM54AtBKKKl2Az9e+/wgb
+ d4Jq4bYq
+ Bn0YDa4JDF1HbhJ3aGaBgfbz5CD67+bniZMiEbOQdtTUZ8fWmGZQ6o/sMT52iA9qU3arjxeQJTIxjfDRgUFd0/BjbwegKHSyhOLTRDaZVu1QIBm2G5/m+9hOaNnf+pY17K7tcacHjlPzb8zq/9FvuWTALv4d1AJ3ENIsiTUdR1vx0UuetCcxKO6KG54OdFwChfrAvmavKQp8Bwb+cNeJ+UrbGLXubUorRBLNtl6Bb8XHWhdxBAvXRDmSWXKUsHllKfKfqRD4Yr2DTjWdqFE5mN0yLteW8hELaNd2Okhx3XYnxICRDBGbRtQS1Dm4AMizp4+WFwR1RGifTBxEA3B/2ji6TAdtkSFsTluoHmbC4H3xTzyMbi9Mm8plKXDFkYB2ExQN+3z92taHzvQCV2s/J0PahWQw5VIhQ0XOt3lK2L5CspPtJG4SYlNmvgxpgm8StBCko873UxbcZ1Txm35CmxM/dLL5Yz+QAi1tqWCCVxKOTn/Szd3O9fNWTFm238QBc01PS8/P5gpp5jLY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,262 +121,245 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-splice() out of a pipe confirms buffers with the pipe locked as well.
-Let's do what read() does. Only use pipe_buf_try_confirm() with the pipe
-locked. A buffer that it doesn't confirm is claimed and confirmed
-without the pipe lock.
+F_SETPIPE_SZ allocates the new ring with the pipe locked. A big one is
+charged to the memory cgroup in one go and a cgroup that is over its
+memory.high throttles the task right there for seconds while all other
+tasks that want the pipe wait behind it:
 
-splice_from_pipe_feed() claims just that buffer and takes the pipe lock
-back before it hands the buffer to the actor so the actors still run
-with the pipe locked.
+  __mem_cgroup_handle_over_high+0x57a/0x7c0
+  try_charge_memcg+0xb87/0x1100
+  __memcg_kmem_charge_page+0x1dd/0x610
+  __kmalloc_noprof+0x592/0x7c0
+  pipe_resize_ring+0x31/0x550
+  pipe_fcntl+0x742/0xc00
+  do_fcntl+0xd69/0x1640
 
-iter_file_splice_write() and splice_to_socket() drop the pipe lock for
-the write anyway. A buffer that has to wait can only be the first of
-what they write in one go. Otherwise the batch ends before it. We
-confirm it right before the write and if that fails the splice ends
-there. splice_batch_fill() and the new splice_batch_unlock() do that for
-both of them. The batch has a copy of that buffer which is only filled
-in and looked at if it is needed. So mark the batch __uninitialized to
-not zero it for every write.
+So we look at the request with the pipe locked as before. If it may go
+ahead but there's no ring for it yet then we give the user back what it
+was charged, drop the pipe lock, allocate the ring and look again. The
+pipe may look different at that point. We remember what capable()
+returned the first time so it's called when and as often as before.
+pipe_resize_ring() takes the ring from its caller for that and hands
+back the old one which is freed once the pipe lock is dropped.
 
-When a buffer fails to be confirmed a splice to a file now writes the
-buffers before it first and ends at it as read() and a splice to a
-socket already do. So far a splice to a file never wrote them.
-
-__splice_from_pipe() can claim a buffer now and it drops the pipe lock
-for it. Similar to all other consumers that do that it only takes what
-was in the pipe when it started. splice_from_pipe_feed() goes up to the
-head that splice_from_pipe_next() remembered.
+Note that capable() is still called with the pipe locked. That's fine
+when the pipe lock becomes a spinlock later on. ipcperms() calls
+ns_capable() under rcu_read_lock() as well.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/splice.c | 118 +++++++++++++++++++++++++++++++++++++++---------------------
- 1 file changed, 78 insertions(+), 40 deletions(-)
+ fs/pipe.c                 | 82 +++++++++++++++++++++++++++++++++++------------
+ include/linux/pipe_fs_i.h |  4 ++-
+ kernel/watch_queue.c      |  7 +++-
+ 3 files changed, 71 insertions(+), 22 deletions(-)
 
-diff --git a/fs/splice.c b/fs/splice.c
-index 5d8192b6f006..20ada9fe6310 100644
---- a/fs/splice.c
-+++ b/fs/splice.c
-@@ -357,6 +357,26 @@ static inline void splice_unlock(struct pipe_inode_info *pipe,
- 	}
+diff --git a/fs/pipe.c b/fs/pipe.c
+index 347524ae012a..b0dc3e2360e6 100644
+--- a/fs/pipe.c
++++ b/fs/pipe.c
+@@ -2363,25 +2363,33 @@ unsigned int round_pipe_size(unsigned int size)
+ 	return roundup_pow_of_two(size);
  }
  
-+/*
-+ * Confirm the buffer at the tail of @pipe without the pipe lock as that may
-+ * wait. @pipe is locked when we are called and the buffer is claimed in the
-+ * meantime.
-+ */
-+static noinline int splice_confirm_tail(struct pipe_inode_info *pipe,
-+					struct splice_desc *sd)
++struct pipe_buffer *pipe_alloc_ring(unsigned int nr_slots)
 +{
-+	/* We use a copy as the ring may be resized in the meantime. */
-+	struct pipe_buffer buf = *pipe_buf(pipe, pipe->tail);
-+	int ret;
-+
-+	pipe_claim(pipe, 1);
-+	splice_unlock(pipe, sd);
-+	ret = pipe_buf_confirm(pipe, &buf);
-+	pipe_lock(pipe);
-+	pipe_unclaim(pipe);
-+	return ret;
++	return kzalloc_objs(struct pipe_buffer, nr_slots,
++			    GFP_KERNEL_ACCOUNT | __GFP_NOWARN);
 +}
 +
  /*
-  * Take @bytes out of the claimed buffers at the tail of @pipe, which is locked.
-  * The last one keeps what @bytes doesn't take of it. Returns whether the
-@@ -409,7 +429,7 @@ static bool __pipe_consume_claimed(struct pipe_inode_info *pipe, size_t bytes)
- static int splice_from_pipe_feed(struct pipe_inode_info *pipe, struct splice_desc *sd,
- 			  splice_actor *actor)
- {
--	unsigned int head = pipe->head;
-+	unsigned int head = sd->end;
- 	unsigned int tail = pipe->tail;
- 	int ret;
- 
-@@ -420,11 +440,15 @@ static int splice_from_pipe_feed(struct pipe_inode_info *pipe, struct splice_des
- 		if (sd->len > sd->total_len)
- 			sd->len = sd->total_len;
- 
--		ret = pipe_buf_confirm(pipe, buf);
--		if (unlikely(ret)) {
--			if (ret == -ENODATA)
--				ret = 0;
--			return ret;
-+		if (unlikely(pipe_buf_try_confirm(pipe, buf))) {
-+			ret = splice_confirm_tail(pipe, sd);
-+			if (ret) {
-+				if (ret == -ENODATA)
-+					ret = 0;
-+				return ret;
-+			}
-+			/* The ring may be a different one now. */
-+			buf = pipe_buf(pipe, tail);
- 		}
- 
- 		ret = actor(pipe, buf, sd);
-@@ -620,26 +644,29 @@ ssize_t splice_from_pipe(struct pipe_inode_info *pipe, struct file *out,
- 
- /* The buffers at the tail of a pipe that a splice writes out in one go. */
- struct splice_batch {
--	unsigned int nr;	/* segments */
--	unsigned int tail;	/* behind the last buffer */
--	size_t len;		/* bytes in the segments */
-+	unsigned int nr;		/* segments */
-+	unsigned int tail;		/* behind the last buffer */
-+	size_t len;			/* bytes in the segments */
-+	bool confirm;			/* @first has to be confirmed */
-+	struct pipe_buffer first;	/* a copy of the first buffer then */
- };
- 
- /*
-  * Note in @bvec what the buffers at the tail of @pipe hold, for a write of up
-  * to @sd->total_len bytes that ends at @sd->end. We take up to @max segments
-- * and skip zero-length buffers. Returns the error of a buffer that can't be
-- * confirmed. @b has the buffers before that one in that case.
-+ * and skip zero-length buffers. A buffer that has to wait to be confirmed can
-+ * only be the first one. @b has a copy of it for splice_batch_unlock() in that
-+ * case.
+- * Resize the pipe ring to a number of slots.
++ * Resize the pipe ring to a number of slots, with a ring of that many from
++ * pipe_alloc_ring() in *@ring. On success *@ring is the old ring, which the
++ * caller frees once the pipe is unlocked. Without a ring it returns 0 if the
++ * size is possible and the caller allocates it without the pipe lock.
+  *
+  * Note the pipe can be reduced in capacity, but only if the current
+  * occupancy and what is reserved don't exceed nr_slots; if they do, EBUSY
+  * will be returned instead.
   */
--static __always_inline int
-+static __always_inline void
- splice_batch_fill(struct pipe_inode_info *pipe, const struct splice_desc *sd,
- 		  struct splice_batch *b, struct bio_vec *bvec,
- 		  unsigned int max)
+-int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots)
++int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots,
++		     struct pipe_buffer **ring)
  {
- 	unsigned int tail = pipe->tail, n;
- 	size_t left = sd->total_len;
--	int ret = 0;
+-	struct pipe_buffer *bufs;
++	struct pipe_buffer *bufs = *ring;
+ 	unsigned int head, tail, mask, n;
  
-+	b->confirm = false;
- 	for (n = 0; !pipe_empty(sd->end, tail) && left && n < max; tail++) {
- 		struct pipe_buffer *buf = pipe_buf(pipe, tail);
- 		size_t this_len = buf->len;
-@@ -649,9 +676,16 @@ splice_batch_fill(struct pipe_inode_info *pipe, const struct splice_desc *sd,
- 			continue;
- 		this_len = min(this_len, left);
+ 	/* nr_slots larger than limits of pipe->{head,tail} */
+ 	if (unlikely(nr_slots > (pipe_index_t)-1u))
+ 		return -EINVAL;
+-
+-	bufs = kzalloc_objs(*bufs, nr_slots, GFP_KERNEL_ACCOUNT | __GFP_NOWARN);
+-	if (unlikely(!bufs))
+-		return -ENOMEM;
++	if (!bufs)
++		return 0;
  
--		ret = pipe_buf_confirm(pipe, buf);
--		if (unlikely(ret))
--			break;
-+		/*
-+		 * A buffer that has to wait to be confirmed can only be the
-+		 * first one.
-+		 */
-+		if (unlikely(pipe_buf_try_confirm(pipe, buf))) {
-+			if (n)
-+				break;
-+			b->first = *buf;
-+			b->confirm = true;
-+		}
+ 	spin_lock_irq(&pipe->rd_wait.lock);
+ 	mask = pipe->ring_size - 1;
+@@ -2391,7 +2399,6 @@ int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots)
+ 	n = pipe_occupancy(head, tail);
+ 	if (nr_slots < n + pipe->reserved) {
+ 		spin_unlock_irq(&pipe->rd_wait.lock);
+-		kfree(bufs);
+ 		return -EBUSY;
+ 	}
  
- 		bvec_set_page(&bvec[n], buf->page, this_len, buf->offset);
- 		left -= this_len;
-@@ -660,7 +694,20 @@ splice_batch_fill(struct pipe_inode_info *pipe, const struct splice_desc *sd,
- 	b->nr = n;
- 	b->tail = tail;
- 	b->len = sd->total_len - left;
--	return ret;
-+}
-+
-+/*
-+ * Claim the buffers of @b and drop the pipe lock for the write. We do the
-+ * wakeup that is due for the splice. A first buffer that has to wait to be
-+ * confirmed is confirmed here. Returns 0 if the batch can be written.
-+ */
-+static __always_inline int
-+splice_batch_unlock(struct pipe_inode_info *pipe, struct splice_desc *sd,
-+		    struct splice_batch *b)
-+{
-+	pipe_claim(pipe, b->tail - pipe->tail);
-+	splice_unlock(pipe, sd);
-+	return b->confirm ? pipe_buf_confirm(pipe, &b->first) : 0;
+@@ -2399,7 +2406,7 @@ int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots)
+ 	for (; n; n--, tail++)
+ 		bufs[tail & (nr_slots - 1)] = pipe->bufs[tail & mask];
+ 
+-	kfree(pipe->bufs);
++	*ring = pipe->bufs;
+ 	pipe->bufs = bufs;
+ 	pipe->ring_size = nr_slots;
+ 	if (pipe->max_usage > nr_slots)
+@@ -2417,11 +2424,31 @@ int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots)
+ 	return 0;
  }
  
- /**
-@@ -702,7 +749,7 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
++/* F_SETPIPE_SZ allocates the ring without the pipe lock and then looks again. */
++struct pipe_resize {
++	struct pipe_buffer *bufs;	/* the new ring, then the old one */
++	int sys_resource, sys_admin;	/* what capable() said, -1 if not asked */
++};
++
++/*
++ * What capable() said before the ring was allocated holds after it. This way we
++ * call it just when and as often as if we had looked at the pipe once.
++ */
++static bool pipe_resize_capable(struct pipe_resize *rs, int cap)
++{
++	int *granted = cap == CAP_SYS_ADMIN ? &rs->sys_admin : &rs->sys_resource;
++
++	if (*granted < 0)
++		*granted = capable(cap);
++	return *granted;
++}
++
+ /*
+- * Allocate a new array of pipe buffers and copy the info over. Returns the
+- * pipe size if successful, or return -ERROR on error.
++ * Move the buffers to a ring of @arg bytes. Returns the pipe size if
++ * successful, 0 if it may but @rs has no ring yet, or -ERROR on error.
+  */
+-static long pipe_set_size(struct pipe_inode_info *pipe, unsigned int arg)
++static long pipe_set_size(struct pipe_inode_info *pipe, unsigned int arg,
++			  struct pipe_resize *rs)
+ {
+ 	unsigned long user_bufs;
+ 	unsigned int nr_slots, size;
+@@ -2444,7 +2471,8 @@ static long pipe_set_size(struct pipe_inode_info *pipe, unsigned int arg)
+ 	 * if the user is currently over a limit.
+ 	 */
+ 	if (nr_slots > pipe_slots(pipe) &&
+-			size > pipe_max_size && !capable(CAP_SYS_RESOURCE))
++			size > pipe_max_size &&
++			!pipe_resize_capable(rs, CAP_SYS_RESOURCE))
+ 		return -EPERM;
  
- 	splice_from_pipe_begin(&sd);
- 	while (sd.total_len) {
--		struct splice_batch b;
-+		struct splice_batch b __uninitialized;
- 		struct kiocb kiocb;
- 		struct iov_iter from;
- 
-@@ -721,13 +768,7 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
- 		}
- 
- 		/* build the vector */
--		ret = splice_batch_fill(pipe, &sd, &b, array, nbufs);
--		if (unlikely(ret)) {
--			if (ret == -ENODATA)
--				ret = 0;
--			goto done;
--		}
--
-+		splice_batch_fill(pipe, &sd, &b, array, nbufs);
- 		iov_iter_bvec(&from, ITER_SOURCE, array, b.nr, b.len);
- 		init_sync_kiocb(&kiocb, out);
- 		kiocb.ki_pos = sd.pos;
-@@ -736,9 +777,11 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
- 		 * The write can take a long time so don't keep the pipe locked
- 		 * for it.
- 		 */
--		pipe_claim(pipe, b.tail - pipe->tail);
--		splice_unlock(pipe, &sd);
--		ret = out->f_op->write_iter(&kiocb, &from);
-+		ret = splice_batch_unlock(pipe, &sd, &b);
-+		if (likely(!ret))
-+			ret = out->f_op->write_iter(&kiocb, &from);
-+		else if (ret == -ENODATA)
-+			ret = 0;
- 		pipe_lock(pipe);
- 
- 		sd.pos = kiocb.ki_pos;
-@@ -762,7 +805,6 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
- 			sd.need_wakeup = true;
- 		pipe_unclaim(pipe);
+ 	user_bufs = account_pipe_buffers(pipe->user, pipe->nr_accounted, nr_slots);
+@@ -2452,13 +2480,14 @@ static long pipe_set_size(struct pipe_inode_info *pipe, unsigned int arg)
+ 	if (nr_slots > pipe_slots(pipe) &&
+ 			(too_many_pipe_buffers_hard(user_bufs) ||
+ 			 too_many_pipe_buffers_soft(user_bufs)) &&
+-			pipe_is_unprivileged_user()) {
++			!pipe_resize_capable(rs, CAP_SYS_RESOURCE) &&
++			!pipe_resize_capable(rs, CAP_SYS_ADMIN)) {
+ 		ret = -EPERM;
+ 		goto out_revert_acct;
  	}
--done:
- 	kfree(array);
- 	splice_from_pipe_end(pipe, &sd);
  
-@@ -806,19 +848,13 @@ ssize_t splice_to_socket(struct pipe_inode_info *pipe, struct file *out,
+-	ret = pipe_resize_ring(pipe, nr_slots);
+-	if (ret < 0)
++	ret = pipe_resize_ring(pipe, nr_slots, &rs->bufs);
++	if (ret < 0 || !rs->bufs)
+ 		goto out_revert_acct;
  
- 	splice_from_pipe_begin(&sd);
- 	while (sd.total_len) {
--		struct splice_batch b;
-+		struct splice_batch b __uninitialized;
+ 	return pipe_slots(pipe) * PAGE_SIZE;
+@@ -2530,6 +2559,7 @@ static int pipe_shrink_wait(struct pipe_inode_info *pipe, unsigned int arg,
  
- 		ret = splice_from_pipe_next(pipe, &sd);
- 		if (ret <= 0)
- 			break;
+ long pipe_fcntl(struct file *file, unsigned int cmd, unsigned int arg)
+ {
++	struct pipe_resize rs = { .sys_resource = -1, .sys_admin = -1 };
+ 	struct pipe_inode_info *pipe;
+ 	long ret;
  
--		/* What comes before a buffer that can't be confirmed is sent. */
--		ret = splice_batch_fill(pipe, &sd, &b, bvec, ARRAY_SIZE(bvec));
--		if (!b.nr) {
--			if (ret == -ENODATA)
--				ret = 0;
--			break;
--		}
-+		splice_batch_fill(pipe, &sd, &b, bvec, ARRAY_SIZE(bvec));
+@@ -2541,10 +2571,19 @@ long pipe_fcntl(struct file *file, unsigned int cmd, unsigned int arg)
  
- 		msg.msg_flags = MSG_SPLICE_PAGES;
- 		if (flags & SPLICE_F_MORE)
-@@ -834,9 +870,11 @@ ssize_t splice_to_socket(struct pipe_inode_info *pipe, struct file *out,
- 		 * The socket can take a long time so don't keep the pipe locked
- 		 * for it.
- 		 */
--		pipe_claim(pipe, b.tail - pipe->tail);
--		splice_unlock(pipe, &sd);
--		ret = sock_sendmsg(sock, &msg);
-+		ret = splice_batch_unlock(pipe, &sd, &b);
-+		if (likely(!ret))
-+			ret = sock_sendmsg(sock, &msg);
-+		else if (ret == -ENODATA)
-+			ret = 0;
- 		pipe_lock(pipe);
+ 	switch (cmd) {
+ 	case F_SETPIPE_SZ:
+-		ret = pipe_shrink_wait(pipe, arg, file->f_flags & O_NONBLOCK);
+-		if (ret)
+-			return ret;
+-		ret = pipe_set_size(pipe, arg);
++		for (;;) {
++			ret = pipe_shrink_wait(pipe, arg, file->f_flags & O_NONBLOCK);
++			if (ret)
++				goto out;
++			ret = pipe_set_size(pipe, arg, &rs);
++			if (ret || rs.bufs)
++				break;
++			__pipe_unlock(pipe);
++			rs.bufs = pipe_alloc_ring(round_pipe_size(arg) >> PAGE_SHIFT);
++			if (!rs.bufs)
++				return -ENOMEM;
++			__pipe_lock(pipe);
++		}
+ 		break;
+ 	case F_GETPIPE_SZ:
+ 		ret = pipe_slots(pipe) * PAGE_SIZE;
+@@ -2555,6 +2594,9 @@ long pipe_fcntl(struct file *file, unsigned int cmd, unsigned int arg)
+ 	}
  
- 		if (ret <= 0) {
+ 	__pipe_unlock(pipe);
++out:
++	/* The old ring, or one that wasn't needed after all. */
++	kfree(rs.bufs);
+ 	return ret;
+ }
+ 
+diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
+index 269efb73a831..556c8b3a88f8 100644
+--- a/include/linux/pipe_fs_i.h
++++ b/include/linux/pipe_fs_i.h
+@@ -388,7 +388,9 @@ bool too_many_pipe_buffers_hard(unsigned long user_bufs);
+ bool pipe_is_unprivileged_user(void);
+ 
+ /* for F_SETPIPE_SZ and F_GETPIPE_SZ */
+-int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots);
++struct pipe_buffer *pipe_alloc_ring(unsigned int nr_slots);
++int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots,
++		     struct pipe_buffer **ring);
+ long pipe_fcntl(struct file *, unsigned int, unsigned int arg);
+ struct pipe_inode_info *get_pipe_info(struct file *file, bool for_splice);
+ 
+diff --git a/kernel/watch_queue.c b/kernel/watch_queue.c
+index e2bdd5fb0db1..ffb28b9ba69b 100644
+--- a/kernel/watch_queue.c
++++ b/kernel/watch_queue.c
+@@ -237,6 +237,7 @@ long watch_queue_set_size(struct pipe_inode_info *pipe, unsigned int nr_notes)
+ 	struct watch_queue *wqueue = pipe->watch_queue;
+ 	struct page **pages;
+ 	unsigned long *bitmap;
++	struct pipe_buffer *bufs;
+ 	unsigned long user_bufs;
+ 	int ret, i, nr_pages;
+ 
+@@ -262,7 +263,11 @@ long watch_queue_set_size(struct pipe_inode_info *pipe, unsigned int nr_notes)
+ 	}
+ 
+ 	nr_notes = nr_pages * WATCH_QUEUE_NOTES_PER_PAGE;
+-	ret = pipe_resize_ring(pipe, roundup_pow_of_two(nr_notes));
++	ret = -ENOMEM;
++	bufs = pipe_alloc_ring(roundup_pow_of_two(nr_notes));
++	if (bufs)
++		ret = pipe_resize_ring(pipe, roundup_pow_of_two(nr_notes), &bufs);
++	kfree(bufs);
+ 	if (ret < 0)
+ 		goto error;
+ 
 
 -- 
 2.53.0
