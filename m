@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5BF50606A31D
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 00:01:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 304E7606A31D
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 00:02:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOy9xPWp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W7hVXuZV
 Received: by kanga.kvack.org (Postfix)
-	id 10C196B0721; Thu, 17 Dec 2026 19:01:48 -0500 (EST)
+	id 7EAC66B0714; Thu, 17 Dec 2026 19:02:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0BC406B0723; Thu, 17 Dec 2026 19:01:48 -0500 (EST)
+	id 7C3206B071C; Thu, 17 Dec 2026 19:02:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EEDD76B0724; Thu, 17 Dec 2026 19:01:47 -0500 (EST)
+	id 68A286B071D; Thu, 17 Dec 2026 19:02:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 63FC96B0721
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 19:01:47 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id DD70C804E6
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:01:46 +0000 (UTC)
-X-FDA: 85555150212.24.36638A6
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 23CBB40018
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:01:44 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GOy9xPWp;
+	by kanga.kvack.org (Postfix) with ESMTP id 40C336B0714
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 19:02:26 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id C87D1804F6
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:02:25 +0000 (UTC)
+X-FDA: 85555151850.19.BCDF2D6
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 13F39A0012
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 00:02:23 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=W7hVXuZV;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797552105;
-	b=7McVrNq3Uoo9ppmfiwP/UBmZazJth3f13djlhzXruewNpAb1p+F3lURIz2vDKmeil8fsIy
-	Lx0Eg+SoKhpugPR27KV5FUp0apa4mSlFFmIDQK1+NWSVpW5aOa0sqX74L+Qe+DUDq1j/3c
-	Ye1FUsSAL6OWxsugKWnR+0rPxwQlUkE=
+	t=1797552144;
+	b=pwWN+9gJPyYz3s+xgQMhriYqVM7NiNdWFYdRtnH3aOf+X6y/roO7SF3BUdtKvY2GpVGP61
+	NwYGvHopItmKaXjnXfXrqbz3FJRovuIdXBwxFPooTh4ONH4VNqi4fwujAY/95xdGIeyBLG
+	gWKzU6+7chCeB+LS6XQJmE83s6cvPME=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797552105;
+	s=arc-20220608; t=1797552144;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=AYrWyPQfqxkXo6dK0G8z2rWVTjSXelKzR6QaTPQLOvQ=;
-	b=ViaK4EEIlvD86m+MdYOIrrEn3PRAaJhcbeFkOzrM5zGWCc454F80crCBv8zX/uO5J03WrW
-	1fZAFHpPoE5eRQ1QCVAplQehk7lq384BwZn7WrzswaQ6AX3BqYCYjS2SYrsSp2AnmFL30J
-	nLXyonzinY9rl35sGUbJPnKKV2ia7iQ=
+	bh=UqmSZeP2BAGQbQirflEIUFuPZDRgpUrK7Gp9KmLzTAM=;
+	b=tHNU3Ko0QFSUopdUdLnhX20jUl/woGDeFtZNU2bSWO3ttNS7joHFphAae+cr0Rluh1YO7P
+	FmTCx5txV5ZxMFRHAb2ZL5DGRv5gpilkJ8xnh9eO/PFdgCX/GMHymbyDlwk2kZaJ4Khqgb
+	mAzD+fiu5rL9okbUV7/vt41NfQOLIhY=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GOy9xPWp;
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=W7hVXuZV;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 82A064010F;
-	Fri, 18 Dec 2026 00:01:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6958A1F000D9;
-	Fri, 18 Dec 2026 00:01:41 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 89E99602CC;
+	Fri, 18 Dec 2026 00:02:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12C7A1F000D9;
+	Fri, 18 Dec 2026 00:02:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797552103;
-	bh=AYrWyPQfqxkXo6dK0G8z2rWVTjSXelKzR6QaTPQLOvQ=;
+	s=k20260515; t=1797552143;
+	bh=UqmSZeP2BAGQbQirflEIUFuPZDRgpUrK7Gp9KmLzTAM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GOy9xPWp2xPlEUZzaW8fvN0d8Gl3nw+1Az68x/JevDnVBy/T3KWdoWv7q1qUijZEl
-	 pBTPLZ5lxl0y5oR6MELlgzNHW3iWnDpEtFLgXtgAP5sTn21bmz7pFUI+wuyWzkhUKo
-	 YK+g0Tcd4Xvl2V2oQzmbD3qgW5dGod1Hw5G+pIH0Bv5gqoyJi9FjKrUXXzHUfWv/ct
-	 Jb2k/ntt2XoQPm/lEowUklmxB81Jwd+9OVoFiMUA/WqAk4ls7WJH7zUKokvcCpuvCR
-	 nB279JnYEo0INHpTEJ1ZJ86skDJEDad1JIBJv6cy5aTUkuVE2V9myuwlHg/oK3L97z
-	 KFSVpcj/7CnIg==
-Message-ID: <sashiko-outbox-276447@kernel.org>
+	b=W7hVXuZVjiKxhVn0wb/JqqMDcbnUtbIcyHpRy3RbvlXkAoSr4Zb5uM6PXeR4Zh2d/
+	 tDShPq/kNJCh9fVIErMbUHwQP7L/LIlD11njUnZqRz+zaRdmfqEy9wbMCactdCvhLB
+	 /vGf7GfXOoXg5YcjaFEmOCOMhUZcpawX17tvVq7/Udqx7uf6rCjTjaFVYyud7pDrdS
+	 WrrpEqzC6B0EROKnLbQE9IZOiC6ZwtBVqqM2vUjCdbsAI8Au/FUBOwDLb6bqx2FNa8
+	 4MEcsNy+DqIpwfMMEFQQER0euXjhAt26Sfxe7QEWSnQeI4kw+W0bF0LAbRvzXfbpND
+	 +9GGtms3RXAjQ==
+Message-ID: <sashiko-outbox-276450@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v6 36/36] Documentation/bpf: Document BPF OOM
- handling, kfuncs, and built-in policies
+Subject: Re: [PATCH bpf-next v6 30/36] bpf, preload, oomd: add PSI policy
+ source and tests
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
@@ -83,26 +83,26 @@ Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "
  Down" <chris@chrisdown.name>, "Peter Zijlstra" <peterz@infradead.org>, "Steven
  Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, "Mathieu
  Desnoyers" <mathieu.desnoyers@efficios.com>, "Ingo Molnar" <mingo@redhat.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
-In-Reply-To: <c6b0cbc390175bbdf64fcb6a56d30824780adf73.1797549893.git.bgardon@google.com>
+In-Reply-To: <38fabdadfe4637afb93f423086d5655a50575fed.1797549893.git.bgardon@google.com>
 References: <cover.1797549893.git.bgardon@google.com>
- <c6b0cbc390175bbdf64fcb6a56d30824780adf73.1797549893.git.bgardon@google.com>
+ <38fabdadfe4637afb93f423086d5655a50575fed.1797549893.git.bgardon@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 00:01:41 +0000
+Date: Fri, 18 Dec 2026 00:02:20 +0000
 X-Rspamd-Server: rspam02
 X-Rspam-User:
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: ki58x6hj7fukc4jnrsgzcdnznf3zwwdu
-X-Rspamd-Queue-Id: 23CBB40018
-X-HE-Tag: 1797552104-835610
-X-HE-Meta: U2FsdGVkX1/slHTf9jgVfgna4qhIr4kMnhFYwozUifE/RJGRQ7eblwk3oi1aPoHEGieODMGuLvwN8zQkNZyqlId7t1M03KecHnymMfSe6f5NUVScmqxurkfqciEp4ozBGrmLeottWgoUjS2SUUUbuFb3fsTekT9JqVQHTfWDU2QOTkSL9dPpLISvz/t3kfYvJVRVI55YLUUrkcik0Z+qfNQKDKdXrRydceF5d2KZb75DixCdAu36E5laRvzCUq62sLJSinm5jgKM6MVroHQ3L7vYqfHZeh3AyB54aQXWiYyx2C6o+mAi3S7cqXU3J8Z9qrmyKENEfS7Po5g7B9Pbdb8xLuD1Wh+SGAjmV0w6mW36x4SHIr15O7UpM2EdALPzAQMVaTmjbptePAaU0brmjcLs2sNrUoNSVjKeVCPTVPYybMaH4+Cok6+QDJWWqob4kxjwbS7yI9zxvKw275WugSP+a3pzBUlw0178dB/JpvcdQ8xPk54uS+WVOG1O9diIPHwTZdhzrFKfOgYRlUH21W/dtqU+pcmyZkadUeDCu/Wa9ZiHsX1P3OAgHdcE6q84R4Ysas+BdQyW2kCF2iBZQT8CCaYQSWpwmRkAShKWBbfyzZCIFslZymUSx9bweKWfxbrmbBVk5PtMZwCH6ctyDxQG/2dmHAg9hwZuikKOyGLqa68cgoLmI8tiEbWkeDEzGeJFPY568HIHstyLE+SvWoxFvUac6yeINmI1MFv/ntT/VhzUqb980VXcWczX6KLfGNsdTZQmq/soYEF7ymFfOCX9W7ny+fD89WSBf+siqPjLcRPsk3NFFuqNTX0S/qtU9MLNz2QmFq17vjpkzbrNlWW3htqLI/jaFWwsCaVVLWWb3A4hBQDB0x7alDMr52UoSAUQLBeRqqtgPsnH5d7dUwIH3DhMx7UyB8T1oYR8JcJjPju8nR+0XtlHNGJtnoBq2FLAC+kiVOmfYszTaXf
- P92N5R5F
- dnn1veBLqCctM2yZZwDTVGokpxgvVo9EKa/24fzus7YFA4xpRKqnEE8D8w+XiBxUrWzCKXHQjzkAMPDQUMSJeEn/ihnwDXKJF7A7NXP5uu1dmwKwlqL5aMLBzh3xZaAgVV7WJRaIkCcNJ2YSOuMUISyvyuTiNjjCnZk8f3IkOOKY58ovEeDLSP2OiiUram1mEqSpnU0YwhADXZH4TeorBnFNn6uCHtjcqdlsg9Zb6C1huFwQpLzWJpHSHYWNYVrbxhdDY+GI7eD8WrZHpfalLQ0FxyaUKiiN/4ptwC+VFxdGjCy82MeHyOQzVFMciZ4vpPPjy0yf+Rueg95NCwLRZ9q9AxZWjGM+K4BxeFwDjmLYCYqBOreMkxea80UAVbzYiJUE39EVx1MkqN0nzml6njeXv/io9ey7EQ+ZVFRx26y59oFLjPClSVVlMJ55lxyQ1RFQDpTizYR4MGCAtrWrk1rxQoMIoYvYIVHQ0DL7F4CQu+NCaqSut/fkorFpMxb8oTjSme0xrhPDxnvoUDnjbP2Buz6q2XMjNQfcvooVGzrS0LUeJSx0gfQ8myKAX0IOJHijZeFEDxhKsAANS0exXcWJvC9pkRbAt/ejWSbzf6/Xg3sVllRu5WFt2zxPwt+HGgEF4HXT7WSUVilk1UL2eBByQ0g8huGhzWCG/Dts5RLZ+5ceArqr40HBgfj9CkVUz/EoUHIsn+PXvxwOvy74GNNoywTbbitrhqmvBOU3wC7kASouRwE+4azjZBUbe6+R8DXCk18b+pBgMjCDyJGAfXsglrcxZ1GZ9aCWOMOhp5lX9TpFiTd8+GeY+47Eh7SmyrA69A2hlMLNtDdAwiiBOCg/+ZDSuR0XTj0uHbVgElFvZKiOsUKvVFa6FscAaBAcelIqSbK6OK4p4ZFUI1WqkUOnRNThrUfn03hQTWoVuhD1072I=
+X-Stat-Signature: zwqrua88t5993rkpujo9tmutwar3arur
+X-Rspamd-Queue-Id: 13F39A0012
+X-HE-Tag: 1797552143-507158
+X-HE-Meta: U2FsdGVkX1+M2x1tnkZhMh3UMI6rygBYMor+u9PbL8CJ0sgZ75fIg4orZCbbeJETEPNlcoy4kt3Xzgic4pSq2Bq4s1kc6BGg1bJf9/IaR3fTp8Znm8Ew93SWT/JjDulh2Rm9mYGSE3iqdNdhnsqQwZypSFtZRmeoS8bco35MacUzUWe4eRkQbjAWuLXwCDuRGejHooik2fmdEQ30P9HudQj9tq2W/P28X4Gl/N/xmezvomer0fye+ru7yNnUAZsJFYL/2Q+tC2vM2XYQEaPDwdHyAX7k+CnlcAIOUcl3rrW6tXkrLunBeO2hv3UdgRR6ekYixhFzPgmJsNyhlHvTLiE57t5uKYEJBMsWckGlj+2fDPk1tvv6OWeB3yhRxGkgeGAk8o7TnomKIyaW74W08KyqWQwzVzWGnoYmFLbbY5BL2FYO+jc+wMUBvINmbE8TbC/nt2cLjOWqv1bJeb0xf51NV5g9PLzYXQkz+HbpkDlow72uiAWKG7VV2JlAJljzXEcOx3L6Eg1KnALlqPXD1PxVBKnDC1rru0pL1P7Pr1Y0ITZNM2NWKPMaS8ul3o+e/D9vlnmkcqVqFf2VulTVR0aVjhSdD00pD7HAt+Tnq+klsq+rqA6pTijInMYhtY849LhjFEjCVuvGCJjmTss56a4uzIdU8/4CgKxe3336VO5pBixisIVOS6kinpYqCB1gU0jBD49cCM4Et7KK4fdD5BS5Df8QRXhHjhKacmrwjVXk9+I4K4DdfiRhI36NXA59bxEp0m5q96z65v6yLCXacUfzhm4Htfe9iR5JFPF592o1bBVvzsoAZ/WmNSBO35bira95a1oAimcH5b2Ui5XS1eqXI6IL3GIbIwbTj4HGU9TJnOyx83GtC3oMltWQt3ZeI8CSi9EV+d5Hcr8Ku80jiZIif24WIv1/PUJWaqBC6XrB62/mkwyzgsU9/2kNxhhNGLhGbISFz/E73pU1TI3
+ B5Bkjt2C
+ vT+4REwzd5SX9Zmjc9QOno0O1ho/bFoewg168u9djH4hiczSr4Q3Usq3dsV2MX7Wvi4XMVn8ZkmnRQwtnqKxpWgcOpR2vvVN9Euz6MCY+vVM2ChQArNqpwPlviXZcBQQN67FFCRZll6aLkYQbbhF7qknFbthDnQ4KvH+D7yHRpdb0xD++MowBgBAJpEkVh+ydPpoOhw/s0brP8OFe9bz6/7oDNrl1Dg7h/MjAg9JKHNQ1ybdYRJ2YoCOqXqZthYdSIyaFDicTF9TfURJEZSVdkk8fh8yGwJ1UJX0u90OLg9WZ/03iTC1FAsR5/KjENrQQEXo3ELtd6nj2bcMOM7kEdR04gMzkEScq7X5mHaJJzPYnJwEtOgQNKgZlW00j1nvx2+h3OEa3jgrQL2hlcG1LOluxJ7oH3JmpQqdUFscCJN6qzyVB6fQhDOoKT65yPNbJJR1hqUFtSn9Cq716d0mSHzWAAKjxnT/E8yB0h/iLQNOfuvchCNns4Gl04fhgV5ODCeGj/dsoAtVXnoMhEFc58HPgJSRxNgufeIGlPMdEXS8kP1AeJ+0k7+ajFrzmRVDzqSYNPNTyDbgvQc/rygucK/jupW74pNkNiD6w0JwMMnEIM678PfuoUZOex8RKJPf5GIRIJvltzeAzeRPvo9d+13EVtOJC/iZnhC6I4h6yREh6TWzeTgWlWleshag+F4DYKSKsMVS27h0sROt9d/47P+3TbfCiZ5pbq0LElM0F0uXYZOGdx0/hftaC5xKJJ5Dw7a2lZpEMx9XFkqAcWo0cPDh4TwS3atNH/hkwZ+ts31EG0atEaFuRzoPv39kFXcko1j//2hcfeE/6j691j37khqZ9Pw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -113,116 +113,162 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] bpf, oom: CAP_SYS_ADMIN bypass in
-  cgroup_bpf_struct_ops_attach() and oom kfunc
-- [Low] MAINTAINERS: BPF memory management entry omits oomd_preload.h
-- [Low] docs/bpf: bpf_oom.rst omits required Kconfig dependencies
+- [Medium] bpf: oomd_psi split config maps and psi_oom_wq_cb()
+  monitored_cgid TOCTOU
+- [Medium] bpf: oomd_psi LRU cooldown_state eviction bypasses
+  cooldown_ms and starves wq
+- [Medium] bpf: single-slot wq_map in oomd_psi_avgs() drops concurrent
+  PSI triggers
 --
 
-commit 1b09530147546a51b6d0965286e6b44511ba7a99
+commit 4afd169135e45eb79c6a35bf843682e3a683230e
 Author: Ben Gardon <bgardon@google.com>
 
-Documentation/bpf: Document BPF OOM handling, kfuncs, and built-in policies
+bpf, preload, oomd: add PSI policy source and tests
 
-This commit adds Documentation/bpf/bpf_oom.rst covering BPF OOM handling,
-kfuncs, and the built-in OOMd policies, links it into the BPF
-documentation index, and updates the MAINTAINERS entry.
+This commit adds a proactive PSI-triggered OOM policy in
+kernel/bpf/preload/oomd/oomd_psi.bpf.c that attaches to
+tp_btf/psi_avgs_work_tp and schedules a bpf_wq callback to call
+bpf_out_of_memory() when a cgroup's 10-second full memory pressure
+average reaches pressure_threshold_pct, along with a BPF selftest.
 
-> diff --git a/Documentation/bpf/bpf_oom.rst b/Documentation/bpf/bpf_oom.rst
+> diff --git a/kernel/bpf/preload/oomd/oomd_psi.bpf.c b/kernel/bpf/preload/=
+oomd/oomd_psi.bpf.c
 > new file mode 100644
-> index 0000000000000..e041c88873119
+> index 0000000000000..e38548201691c
 > --- /dev/null
-> +++ b/Documentation/bpf/bpf_oom.rst
-> @@ -0,0 +1,307 @@
+> +++ b/kernel/bpf/preload/oomd/oomd_psi.bpf.c
+> @@ -0,0 +1,290 @@
 
 [ ... ]
 
-> +A reactive policy defines a ``struct bpf_oom_ops`` map with
-> +``SEC(".struct_ops.link")`` and attaches it to a cgroup via
-> +``bpf_map__attach_cgroup_opts()``. ``target_fd =3D=3D 0`` requires
-> +``CAP_SYS_ADMIN`` and attaches to the caller's cgroup namespace root.
-
-[Severity: High]
-Can a process without CAP_SYS_ADMIN bypass this check and attach a
-bpf_oom_ops policy to the root cgroup?
-
-In cgroup_bpf_struct_ops_attach(), CAP_SYS_ADMIN is only checked when
-target_fd =3D=3D 0:
-
-kernel/bpf/cgroup.c:cgroup_bpf_struct_ops_attach() {
-    ...
-	if (attr->link_create.target_fd) {
-		cgrp =3D cgroup_get_from_fd(attr->link_create.target_fd);
-	} else if (!capable(CAP_SYS_ADMIN)) {
-		err =3D -EPERM;
-		goto cleanup;
-	} else {
-		cgrp =3D cgroup_get_from_path("/");
-	}
-    ...
-}
-
-Passing an O_RDONLY fd on /sys/fs/cgroup takes the cgroup_get_from_fd()
-branch, resolving the root cgroup without checking CAP_SYS_ADMIN or write
-permission.  Similarly, bpf_oom_kfunc_filter() in mm/oom_kill.c omits
-capable(CAP_SYS_ADMIN), unlike the proactive OOM and raise_max filters.
-
-A caller with CAP_BPF and CAP_PERFMON (or a delegated BPF token) can
-therefore attach a BPF_F_PREORDER bpf_oom_ops policy to the root cgroup
-and either suppress global OOM handling by returning 1 or kill arbitrary
-processes via bpf_oom_kill_process().
-
-Should CAP_SYS_ADMIN be required unconditionally when attaching
-bpf_oom_ops and in bpf_oom_kfunc_filter()?
-
-[ ... ]
-
-> +Reactive Policy (``CONFIG_BPF_PRELOAD_OOMD_REACTIVE``)
-> +------------------------------------------------------
+> +/*
+> + * 10-second full memory pressure threshold in integer percent [1..100]
+> + * (0 disables proactive PSI triggering).
+> + */
+> +struct {
+> +	__uint(type, BPF_MAP_TYPE_ARRAY);
+> +	__uint(max_entries, 1);
+> +	__type(key, __u32);
+> +	__type(value, __u64);
+> +} pressure_threshold_pct SEC(".maps");
 > +
-> +``kernel/bpf/preload/oomd/oomd_reactive.bpf.c`` (``bool`` under
-> +``BPF_PRELOAD``, requires ``CONFIG_BPF_LSM=3Dy``):
+> +/* Optional cgroup ID to scope monitoring (0 monitors all cgroups). */
+> +struct {
+> +	__uint(type, BPF_MAP_TYPE_ARRAY);
+> +	__uint(max_entries, 1);
+> +	__type(key, __u32);
+> +	__type(value, __u64);
+> +} monitored_cgid SEC(".maps");
+> +
+> +/* Optional per-cgroup cooldown in ms (0 uses OOMD_PSI_DEFAULT_COOLDOWN_=
+MS). */
+> +struct {
+> +	__uint(type, BPF_MAP_TYPE_ARRAY);
+> +	__uint(max_entries, 1);
+> +	__type(key, __u32);
+> +	__type(value, __u64);
+> +} cooldown_ms SEC(".maps");
 
-[Severity: Low]
-Do the Kconfig prerequisites listed for the three built-in BPF OOMd
-policies omit required dependencies from kernel/bpf/preload/Kconfig?
+[Severity: Medium]
+Can splitting pressure_threshold_pct, monitored_cgid, and cooldown_ms
+across separate unlocked array maps cause unintended global or
+out-of-scope OOMs during live reconfiguration?
 
-All three options (BPF_PRELOAD_OOMD_REACTIVE, BPF_PRELOAD_OOMD_THRESHOLD,
-and BPF_PRELOAD_OOMD_PSI) depend on 64BIT, NET, BPF_JIT_DEFAULT_ON, and
-BPF_EVENTS.
+Because monitored_cgid =3D=3D 0 monitors all cgroups including root, updati=
+ng
+the threshold and scope from userspace requires two separate map updates.
+oomd_psi_avgs() reads both maps independently and can observe a torn pair
+such as (new_threshold, 0), triggering bpf_out_of_memory(NULL, 0, 0) on
+the whole host.
 
-Here, BPF_PRELOAD_OOMD_REACTIVE omits 64-bit kernels, CONFIG_NET=3Dy,
-CONFIG_BPF_JIT_DEFAULT_ON=3Dy, and CONFIG_BPF_EVENTS=3Dy.  The threshold and
-PSI sections below also omit CONFIG_NET=3Dy and CONFIG_BPF_JIT_DEFAULT_ON=
-=3Dy,
-and threshold omits CONFIG_BPF_EVENTS=3Dy (listed only for PSI above).
+In addition, psi_oom_wq_cb() re-checks configured_threshold_pct() after
+workqueue deferral but never re-checks configured_monitored_cgid()
+against elem->pending_cgid, so even disarming the threshold around a
+scope change can still fire on a stale cgroup:
+
+CPU0 (oomd_psi_avgs / kworker)        CPU1 (userspace)
+oomd_psi_avgs()
+  elem->pending_cgid =3D cgid_A
+  bpf_wq_start(&elem->wq, 0)
+                                      pressure_threshold_pct =3D 0
+                                      monitored_cgid =3D cgid_B
+                                      pressure_threshold_pct =3D T
+psi_oom_wq_cb()
+  configured_threshold_pct() -> T
+  bpf_out_of_memory(memcg_A, 0, 0)    <-- out-of-scope OOM
+
+Since check_map_prog_compatibility() rejects bpf_spin_lock in tracing
+programs, bundling these fields into a single struct in a single-entry
+BPF_MAP_TYPE_HASH (atomically replaced via RCU) or guarding it with
+bpf_res_spin_lock, and re-validating monitored_cgid in psi_oom_wq_cb(),
+would avoid both races.
 
 [ ... ]
 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 99f94a6b16485..c20e06b822462 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -5178,7 +5178,10 @@ M:	Shakeel Butt <shakeel.butt@linux.dev>
->  L:	bpf@vger.kernel.org
->  L:	linux-mm@kvack.org
->  S:	Maintained
-> +F:	Documentation/bpf/bpf_oom.rst
->  F:	include/linux/bpf_oom.h
-> +F:	kernel/bpf/preload/bpf_preload_oomd_*.c
-> +F:	kernel/bpf/preload/oomd/
->  F:	mm/bpf_memcontrol.c
->  F:	mm/bpf_oom.c
+> +/* Per-pressured-cgroup last trigger timestamp to prevent cross-cgroup s=
+tarvation. */
+> +struct {
+> +	__uint(type, BPF_MAP_TYPE_LRU_HASH);
+> +	__uint(max_entries, 4096);
+> +	__type(key, __u64);
+> +	__type(value, __u64);
+> +} cooldown_state SEC(".maps");
 
-[Severity: Low]
-Should this entry also list kernel/bpf/preload/oomd_preload.h?
+[Severity: Medium]
+Can LRU eviction from the 4096-entry cooldown_state map bypass
+cooldown_ms rate limiting when monitored_cgid is 0?
 
-Neither kernel/bpf/preload/bpf_preload_oomd_*.c nor
-kernel/bpf/preload/oomd/ matches oomd_preload.h, which is shared by all
-three bpf_preload_oomd_*.c boot loaders, so patches touching it will not
-CC these maintainers via scripts/get_maintainer.pl.
+in_cooldown() treats a missing lookup as not in cooldown, so once a
+cgroup's entry is evicted it can trigger proactive OOMs on every 2-second
+PSI_FREQ tick instead of respecting cooldown_ms.
+
+Because cgroup_create() allocates a psi_group even for cgroups without
++memory enabled, those cgroups still fire psi_avgs_work_tp, claim the
+global wq_map slot in oomd_psi_avgs(), fail oomd_memcg_from_id() in
+psi_oom_wq_cb(), and still call arm_cooldown().  Churning more than 4096
+cgroups (including delegated child cgroups without +memory) therefore
+evicts legitimate cgroups' cooldown timestamps while contending on
+wq_map.
+
+Storing per-cgroup cooldown state in BPF_MAP_TYPE_CGRP_STORAGE and
+verifying memcg presence before claiming wq_map would prevent
+cross-cgroup eviction and workqueue contention from non-memcg cgroups.
+
+[ ... ]
+
+> +	elem =3D bpf_map_lookup_elem(&wq_map, &key);
+> +	if (!elem)
+> +		return 0;
+> +
+> +	if (in_cooldown(cgid))
+> +		return 0;
+> +
+> +	if (!__sync_bool_compare_and_swap(&elem->pending, 0, 1))
+> +		return 0;
+> +
+> +	elem->pending_cgid =3D cgid;
+> +	elem->pending_is_root =3D is_root;
+
+[Severity: Medium]
+Does the single-entry wq_map silently drop concurrent PSI triggers and
+starve pressured cgroups when multiple cgroups fire in the same tick?
+
+psi_group_change() schedules avgs_work at 2-second PSI_FREQ intervals
+across all ancestors in the same jiffy, and elem->pending remains set
+across kworker scheduling delay and the entire synchronous
+bpf_out_of_memory() call in psi_oom_wq_cb().  Any other pressured cgroup
+whose callback runs during that window fails the compare-and-swap on
+elem->pending and must wait at least another 2-second tick.
+
+With N simultaneously pressured cgroups under monitored_cgid =3D=3D 0, at
+most one cgroup is serviced per PSI_FREQ tick.  At the default 5000 ms
+cooldown, once more than three cgroups are pressured together, earlier
+cgroups exit cooldown while their 10-second avg10 is still above
+threshold and can repeatedly reclaim the single slot, starving the
+remaining cgroups.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797549893.gi=
-t.bgardon@google.com?part=3D36
+t.bgardon@google.com?part=3D30
 
