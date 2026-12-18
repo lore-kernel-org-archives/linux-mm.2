@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 854B0606A686
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:25:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D530E6073A21
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:25:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V/Sdikgl
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PITJKVsX
 Received: by kanga.kvack.org (Postfix)
-	id 28F6E6B0694; Fri, 18 Dec 2026 14:24:08 -0500 (EST)
+	id 8A9686B0695; Fri, 18 Dec 2026 14:24:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 240586B0695; Fri, 18 Dec 2026 14:24:08 -0500 (EST)
+	id 85A7A6B0696; Fri, 18 Dec 2026 14:24:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0BA196B0696; Fri, 18 Dec 2026 14:24:08 -0500 (EST)
+	id 721FE6B0697; Fri, 18 Dec 2026 14:24:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 659206B0694
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:24:07 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id B5B4912091F
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:24:06 +0000 (UTC)
-X-FDA: 85558079292.17.9FB76F6
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf23.hostedemail.com (Postfix) with ESMTP id D507E14000C
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:24:04 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="V/Sdikgl";
-	spf=pass (imf23.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id E171D6B0695
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:24:11 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 5A6A240918
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:24:11 +0000 (UTC)
+X-FDA: 85558079502.18.EEF5507
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 9604540011
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:24:09 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PITJKVsX;
+	spf=pass (imf07.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797621845;
-	b=eO9guq3YK1WsbvPq+rMspAP2LzDotieZYSeH/EU6d7bzq6/c8deFmspUZ1G7svnks7oA1g
-	yQcSST1wxeBDszCoZ2E1teL8rObBwnPWMnJTBFDi6wVJE9d9FpDYXQu8e6KnM7h//jxFco
-	KFDwNoaW0MoHA/9Nvx27w1Th4Umcn/g=
+	t=1797621849;
+	b=LeBlhE2SV85T6rVlvq9bL8T0YT1b66SPAJyZz5SB6TQpliDUKGq5FS+IFA2hkG1LDvnt/f
+	Za6w0xC46JFOEszv1L7ziuzPMDDQpLo7UgenRblmuJWvFbzzE+/F260OmGiJSug38BUGJp
+	THD1kaN5PNADEI0mT+dJvG/rQnoYgyo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797621845;
+	s=arc-20220608; t=1797621849;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1PNeTKEGawwhyxAYOnlRfgBJ10mYoeSFzUAbC9stqFY=;
-	b=qVGWvWGYTmrmwwSZJvNzLZYrB8QQvpCsJQbVqc3UI7fsaCM5m8THUbetA6QVPX+AD4eRMG
-	+pbZfcCjE2mp8RUPDdGPIF258T91Qb6DfDgoOBFpxde2X7RHNJPIO5ZJDT8cZUCHmlBKcO
-	vpwhpIx1pmWazhhf56q6FNFg2vpgPew=
+	bh=LWtfNzI9lHL6VRhenG50+Oykz2HewLtf4tUM4yKvzww=;
+	b=wHvjxeCieV7COR4ycK577T2QGEMXNdXifQPEfXG9wPciRwKTihLJHnrhrySPJdR0eb9NMo
+	7ri1bHPTqhWV8jO33CZBLZDn/o1FZ/g/8B2w/fKim36U3vIa0U9fw9k4RNx/UFxaULFI+c
+	9Qb8mUnW6ocKu6uDPU/cjqk6Ca/G4zk=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="V/Sdikgl";
-	spf=pass (imf23.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PITJKVsX;
+	spf=pass (imf07.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3693D40414;
+	by tor.source.kernel.org (Postfix) with ESMTP id 123A162E94;
+	Fri, 18 Dec 2026 19:24:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91F591F000DA;
 	Fri, 18 Dec 2026 19:24:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2F851F000D9;
-	Fri, 18 Dec 2026 19:23:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621844;
-	bh=1PNeTKEGawwhyxAYOnlRfgBJ10mYoeSFzUAbC9stqFY=;
+	s=k20260515; t=1797621848;
+	bh=LWtfNzI9lHL6VRhenG50+Oykz2HewLtf4tUM4yKvzww=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=V/SdikglnYUR7vg6W9xOu8e8xIaNudLRcCLYLtjzjMa47dsdj0tK4Z2Tk67r4WlGB
-	 BYuDaTyB70twVFTdutPDKrZBp/0zGQZJdpBmzlGPK1OVtNmjTD2o4Bg0b43GPVxDZo
-	 opHBzy3oFvowTEYBSnX6K/rpl3upXbS4FIAd7tk0QdL8SFZr0fBZPzVwEwZtLmbMSR
-	 UBiIDKQJlwRgRLh4lGHy6tuf0sId4k2ML1Wa6BRmbquJej1zjg0gvMPEguSW3uBLhQ
-	 oZenv94feF5poA4HMyHq3J+TlVWnL56lTmtHO9RYOCo5bIP5CYu/XBcJmpdL8QS1d6
-	 NXPm9v1KI55jw==
+	b=PITJKVsXre/jKHgBP4WsHInAZ/etb2OqoUK+NhJdfvUkGA/fKV9yr+XsL75Z3BmaF
+	 pgNAkUSIliYcmVBmGP/P5bv6ZIpLbH7AqDHEB3pZ8r0nGUqsarStbZd6jZlt3Mq1PC
+	 jtaYBeylGCmATK0XN1bOIWi/o38lUHbUuki64v041PWcO3FEgWqH/JINhjIMWvtPiX
+	 BG0dc5wp7uN1/RVD+4Fnda8yHJxfP8S9yYPaQNKKkxgmxKudfYfejuHv/LdLrorLeS
+	 qEY0cRCMnpPoa4FzBpJ1dY0ZGQfZrZXqO4MpzeGAcoi0xq5DNp5ZbGnsfjoJPwW6Wp
+	 LaoiLShBeUNbA==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:59 +0100
-Subject: [PATCH RFC 61/83] virtio_console: allocate before the pipe is
- locked in splice_write
+Date: Fri, 18 Dec 2026 20:17:00 +0100
+Subject: [PATCH RFC 62/83] watch_queue: allocate before locking the pipe in
+ watch_queue_set_size()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-61-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-62-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -85,34 +85,34 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3166; i=brauner@kernel.org;
- h=from:subject:message-id; bh=vkYNwX57C8uW/49jMInBAuaqpW1ML1qC31/63zXLOdA=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcAbT9rhjHe6Qec/ZSuNzcFL6jcPH5f3Xy/I
- KkHrfw9+kyJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHAAAKCRCOsFbVPuyx
- LYZLEADI2d88x76dOQFbMd8FOonjNZyV7YWbB3yej/hT17ot2kAP0FKFDAjeJxUdIiNDOTHtdkb
- WJuGakb7KGiKeLIfII/93IiiH7mzy0MUcxnkzxl4qzLnKJuc5pJ5x6JP0cxBxuKKx4DmHnX/ep9
- mtz0M00kiYqEOl1hYPUaj7iJIndc7nPdhHQMANnBA02T9R1tZWhmjYVfjK08czfuiLYGvoGBLkV
- D/WQ/dnPzQrhxupRTfq6+ai8eTSjCrS5NMimbQQZW/hWN3141MtsEefxJ5tjJcm9cRo9fcoJnlk
- W4DXWfLqKFWgNGdhQIF4+5Ja/fsNILTTb6QrAGJkhAGa2UvqvYnDkHtrqkD2CQecn7lm3H2fAPE
- VBrShEXqpTkx+rkQ5rFTEl2inmfo8O9gStdCId3j49xUr1Gj8WXkfxY+taqq413VcM1Fi0mlB5U
- eR+LTRUhvfJ+1gACPVOnaoi19Y7LPBCHNkSTU5g1j9QFyuiwCIXWND/PweNQVLaMVg9+vlIS/QR
- +me1zJSz9XKjMkSUD/2nSeyzKjXIz5tRiEddXyzAXgSCm0//zDAHIStmDwUC5vxOZOebiIGW0NI
- oEO41joDB237UKSFGtjJeeX8GTTqR0LD/ZiLwjo90KNUkYqtj8X/nMQorqcUoeZ7g6zFuOiwwfm
- uFfo67vzEhcjGug==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4567; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=lWF4+hfSGe7V8uIN9wB/uZ9LtiwNlj5Vlvc1Ve1Pq48=;
+ b=kA0DAAoBjrBW1T7ssS0ByyZiAGslhwLIibvTKOIEvYArVaESankMlW+hPISD0EVpZ7d598uUp
+ IkCMwQAAQoAHRYhBO27a3LjkS29V1IRMI6wVtU+7LEtBQJrJYcCAAoJEI6wVtU+7LEtyswQAIgC
+ zsQeOzGEbF+upjB7tyD3fDLj2wQxs8ybqrcRQxu91MghX7mBaZwSmOOv6LxDzndFPwZvsDUCAWp
+ 4OFKK0qmt15GCd2DLa2RixDXohzHWUf7mW1irTNYmzT2nG0mhdh2YVIlJcFjTEYH+eyDE8esXOd
+ 2i2LJjFdAZmLAMTa3WSTCrOdm3z+bvvlXbvrEDEsXBe/ZiDjs+O6HKEm8ImAP7qZlgDQ8Tmq0SH
+ 92yx0f2rsYfma8+mXQx4wQ2kSaiLMuKDYiSPWcERralSxHHnpeCJy2r9YhrCXNEyPUXMvAcLIAk
+ OkJIUHGCr1uKrTwNdOsieq0LD9zOMdZRsPIOaWTbA7rMWcRKBSAPvW0RnBsBKBuKgyRLjDZ0pdz
+ ZF5ZPk6UeHp/d6Hl6vLiRy9M06b6zrL8Kh/cQR/D3GNMvP2NDcY0YgaGBVVW0tIMKgJOEeG+1GJ
+ BMMoHxPBn6HrI2BxKi3ExtSGOd+sdr2K7+6M/F5rNX0qyAo2EaQqwhFEYpJ0mG4Rcyo+Tkqbr4U
+ iqofN+UposlMm0byXdOe0hMtt13PaS1uFucdXUG2StrcAMiTImaRJL6K6s9JOe9jxArNsGiNA/E
+ MtxZB1tAg5PVMRUM8Bhl/ai3bFFBRcJrr56Q4/YOZ4EFbf50nymDuEpmdtSxQtLFkw+JUlvBxN9
+ cWqYJ
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: D507E14000C
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 9604540011
 X-Rspam-User:
-X-Stat-Signature: djzshs1b8tha8owegqmuyimwxhgud8eo
+X-Stat-Signature: jehug4hgjh9cgku9dj7shijfkgrimgi1
 X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797621844-420444
-X-HE-Meta: U2FsdGVkX19pHR7hoa66xwZUZNytLhoGPsqOiCDrBxIGjuWQNVpkRbTOkPs2Y/vCmEJZRUyFp1BzLaBZT/B8akVv1NlCvxmjcb2XUoHSImptJJE0tm7FYuB+XLOv/y0B91/72bYzf07/MzAzc5xydjX/PUyH9fRnu+/n6jeTi6WP3O9J7CbEpEKq3daKzb2jJDwbHHd11Ej0hm2kmYde1ndFQr8s3ANOOoCRLWK1/F45H1LU931n+M/DO/v6Lnz7ZOHnhmM8Stk2k8i+DuMAUXYvUtnmRxHJl8CJHo/slkrTSI1/oIjxK0t8x8K+v+jEkteB1odD5RqQ50YPIfZX58uOkn+RP9ASm/aJ1iqlNuBgSTOZNhI/+Z9TK2wyQYgzu8FCvxQIguNobJYcnffxitkqhZZtXegUwh9eW7wSJqHFkn8u3QoKmJ2D11S7FX0ydZzi38dnu+rgPWjwweGL3qtKktb1C5eB4yxkNUMROUwT5+KYDgn7wdp/1hDp5lrpKZHCaOE9R4L2/FdD1QPcokbXhRU7L0GLl+qKQlD28bAY3iyvBHim1sw/rh2VaPchRVqPSoRQonqgFdIx6vDSoCAZjFKMMMpXYIw3ccPdMWfsg1PLSWHrE02dZa+AwWbuti3H8MH5ItSND/B8nfRKfra3Zd2O2SDhlB0QXX9Np/Pap3NcD0AQL/EEZFhDVuz3AZgzRqQgD0kMhl6bkUHXGPfdWhohDgti36H6GAzoFBafFAsFmbwi1x15+dnv8k6mYtqy+SDcitF0W2lu/OGppwqEbBMfqnjobYpqM+wCsoobI24wjLRyEF6d+dAoHqFEEPAxYWNIXJfB7ddc0+wn4ZFj/dACwUc7rPkxTWcaNLD9iK5etp3MDQf15vBChsTbDQ1nZdG4w/t8qwAMZLRYI0Szh0VQ1TFJGjsFbOpoiQzrNjYwJSuuywP2qmcQBuQ3YnlIUJyTsDGjVOsuvSK
- Fl4lDel8
- 7wwPLbHY/7ceoS0hq8oHol/d/wUbqtHLMv1P9Y7HwzKRUR0ye8KP9rzgd7895cdSnoz3QVMSbWaXpWjzlXOX2JXV770zkOzK0kG6F3sCZZithJCWcOHOatgIb8SKMNNmCdUykz1/Jsb8BhBrAf6W+NBiBEpqGH7hiIq7hJqiot1ODYcKXs5xr84c1OqJbX6L+3JWvkpIyEVEpkLQ8wepM4pcxek6RglwtexBjRzh4i2uUViA5/3NM/kW8pxle7OS3KChNLAHzBpkL41BnKmhPSm8xjbucYS56W5ahBk4wFWTUVYo/0MAniqCUBrG4YGJdnu2euNYg/HWwL1lK9NiaA177rYcAFG693fzoHCD1hEMccNyZmS7SawXBCISOYO3uDEJJtuaQniYsI+vZaFNvCAESznx4JelACuLBLPHkPcn1YT/+VBL1Ot+1BbdptOAdNQCQwW5flyrCN4ttYPTCrqasl2WtTwcFY40zDB7UtjUdl9Jc+KNsB5+zX8yjnEYlR8KlMhpnJHlIAB0=
+X-HE-Tag: 1797621849-479351
+X-HE-Meta: U2FsdGVkX1+4MLBsoZ8gir4uzrPZQnn0Ab/PVP4PuDVl59YJn08jWmW9iiZ5zVWwl9jWGwz6n9bZQ37G2U07k7erJwzxhUhW0wMEsimk0JPkDbFkDvFRfjCh8z86BfQwtGasHBTshgheUKFtrUDuQ9fGGq/sA3akwIgTvOdLebWTupkWMR/6I/FKBiQWzoCsE1mkQNs7OJpXvFtUTUNxNrGz5DEcn1JuHEuBvlRo5Pt40A8ATaexEDcO09kRuvP71OBjPxwlbMPzQz4J2D1L3PzHGsDDkIXISmKk0HXFZc2jrw7X6JIyC8eNIGrAMWhiyglmwnexOwHV7RQ4GtYnWrrlNBou23PUK28TCvDqrlblKzyHfWJmawaKOMmD3Q7DZKlh1LnmNSMnrgwR2EttLpmVlf5reZGU5EJd34WCziklDOwZyS1u37lOGftCr4Ms13B29VJD7Xgz9cL2Eougd2OU+AaxSUrxtb+0VqJrvngxv4XW1jqVDJoc4XqrxvOmkBR48ijDzm4vXjzj3kEIpo4J3atOwTKJAhqsqSDCG3cM97SoalfVtxtFvtOEoCl0pMA4WqFv2CQL05UP3FKqBfOPnp16iXn1u4ooizH4yl+60Bmamc9QEoBxM52UDu4NBNHyEBq82att101iIkps2iZwH93xRubbKQmRZIU+d8m0SarpGXf+dqL2xVdeN/hyVBF7pahNvEgtnx4axyvHNF8GbhX6AyoEDEaETpJDwWk8E8as9zDeIYLyJ5SKID1Rp3RWiXhy3AIuCYTyc8r2akKYKglb57QYJLIoI+3uWpcAaN3aAGbXjZxqLDu+wjswZj2tMksGVq+bbPOkthTKe28RvQGSQln36Qjl+Hi+SUSTCj4c39g9Q464Yp8ZR6mTkZW3NVA3nSGEZSAeOQ9Gt8QbbA0NN2rE/Lgs64OMSveUVMe+u0MEjCwFlKVboDhj6tgEG/z0nwYwsxsBzPV
+ VvYVC4vY
+ IKP+nUnhMLFrpa7WZz0CTWY+0OM/VLhv5wm9aD7o8XyAXy9tvbb7XEbA5cu5+Bn7ae1f9yTIJe4VbaJ7DPlsMxxkLqkqeaxDT1Z9PGERiUa+T8Y/L6vxdU6iueiBDBjE9vGDjB3l2Af/jKLVDMJbU62sLouf33YJ9/66dpVP5NTPStr12+8XApsi92F0B9VpDPuHIb6C9NRiKe8edMkwCdxAWh+JI5PDgDTL7glLOm4EgxdSuj/sJzjFmFQq6tsHMW+DhQj8dZRwjqubzZqeknfVZWJXDFL8wwgJTQ1R7q4TlKDZlLKv5uckFNHbGFKSPZfGpNURqLvu4kc9qbb9pfwtKnoU/8oSUsCk0O9oKAnNIE/QESJ/XfcTj6/mDlYZr8OKObjJSCCgB/9C2DcWkNdODmellEMzrSqB7VCNK1rQtmslabU24WodeuA07DOqlNo4NP7E6WvKKtZUHlg2eYIIC4TkV1yBTLBV31EHZQOa3qVyrZf42uK7Q45IUDDb5MGBUZlEBrQS9FOU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -121,111 +121,151 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-port_fops_splice_write() allocates its port_buffer and a page for each
-pipe buffer with the pipe locked. The pages are allocated in
-pipe_to_sg() which runs under __splice_from_pipe(). Allocate both
-beforehand for the buffers that are in the pipe at that point and let
-pipe_to_sg() use the pages that are already in the scatterlist. If more
-buffers showed up in the meantime the splice doesn't take all of them
-which it may do anyway. The pages that weren't used are freed once the
-pipe lock is dropped.
+IOC_WATCH_QUEUE_SET_SIZE calls watch_queue_set_size() with the pipe
+locked and it allocates the ring, the page array, a page for each page
+of notes and the bitmap from there.
+
+Allocate all of it first as it only depends on the requested size. Then
+lock the pipe in watch_queue_set_size() like watch_queue_set_filter()
+does for the checks and to put it in place. An allocation that failed is
+reported after -EBUSY and -EPERM as before. Anything that wasn't used is
+freed once the pipe lock is dropped.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- drivers/char/virtio_console.c | 58 ++++++++++++++++++++++++++-----------------
- 1 file changed, 35 insertions(+), 23 deletions(-)
+ fs/pipe.c            |  9 ++-----
+ kernel/watch_queue.c | 70 ++++++++++++++++++++++++++++++++--------------------
+ 2 files changed, 45 insertions(+), 34 deletions(-)
 
-diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
-index 36588f8cefd8..20a5d309d897 100644
---- a/drivers/char/virtio_console.c
-+++ b/drivers/char/virtio_console.c
-@@ -897,9 +897,8 @@ static int pipe_to_sg(struct pipe_inode_info *pipe, struct pipe_buffer *buf,
- 	if (sgl->n == sgl->size)
- 		return 0;
+diff --git a/fs/pipe.c b/fs/pipe.c
+index 8d60b0af080d..e91b27c1dc2b 100644
+--- a/fs/pipe.c
++++ b/fs/pipe.c
+@@ -1638,13 +1638,8 @@ static long pipe_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
+ 		return put_user(count, (int __user *)arg);
  
--	page = alloc_page(GFP_KERNEL);
--	if (!page)
--		return -ENOMEM;
-+	/* Allocated before the pipe was locked. */
-+	page = sg_page(&sgl->sg[sgl->n]);
+ #ifdef CONFIG_WATCH_QUEUE
+-	case IOC_WATCH_QUEUE_SET_SIZE: {
+-		int ret;
+-		__pipe_lock(pipe);
+-		ret = watch_queue_set_size(pipe, arg);
+-		__pipe_unlock(pipe);
+-		return ret;
+-	}
++	case IOC_WATCH_QUEUE_SET_SIZE:
++		return watch_queue_set_size(pipe, arg);
  
- 	offset = sd->pos & ~PAGE_MASK;
+ 	case IOC_WATCH_QUEUE_SET_FILTER:
+ 		return watch_queue_set_filter(
+diff --git a/kernel/watch_queue.c b/kernel/watch_queue.c
+index ffb28b9ba69b..9ed5e47c5fb6 100644
+--- a/kernel/watch_queue.c
++++ b/kernel/watch_queue.c
+@@ -243,7 +243,8 @@ long watch_queue_set_size(struct pipe_inode_info *pipe, unsigned int nr_notes)
  
-@@ -933,7 +932,7 @@ static ssize_t port_fops_splice_write(struct pipe_inode_info *pipe,
- 		.pos = *ppos,
- 		.u.data = &sgl,
- 	};
--	unsigned int occupancy;
-+	unsigned int occupancy, n;
+ 	if (!wqueue)
+ 		return -ENODEV;
+-	if (wqueue->notes)
++	/* This is checked again with the pipe locked. */
++	if (READ_ONCE(wqueue->notes))
+ 		return -EBUSY;
  
- 	/*
- 	 * Rproc_serial does not yet support splice. To support splice
-@@ -956,36 +955,49 @@ static ssize_t port_fops_splice_write(struct pipe_inode_info *pipe,
- 	if (ret < 0)
- 		return ret;
+ 	if (nr_notes < 1 ||
+@@ -252,6 +253,33 @@ long watch_queue_set_size(struct pipe_inode_info *pipe, unsigned int nr_notes)
  
--	pipe_lock(pipe);
--	ret = 0;
--	if (pipe_is_empty(pipe))
--		goto error_out;
--
--	occupancy = pipe_buf_usage(pipe);
+ 	nr_pages = (nr_notes + WATCH_QUEUE_NOTES_PER_PAGE - 1);
+ 	nr_pages /= WATCH_QUEUE_NOTES_PER_PAGE;
++	nr_notes = nr_pages * WATCH_QUEUE_NOTES_PER_PAGE;
++
 +	/*
-+	 * Allocate a page for each buffer that is in the pipe now, without the
-+	 * pipe lock.
++	 * Allocate without the pipe lock. A failure only counts after the
++	 * checks.
 +	 */
-+	occupancy = pipe_buf_usage_lockless(pipe);
-+	if (!occupancy)
-+		return 0;
- 	buf = alloc_buf(port->portdev->vdev, 0, occupancy, GFP_KERNEL);
-+	if (!buf)
-+		return -ENOMEM;
-+	sg_init_table(buf->sg, occupancy);
-+	for (n = 0; n < occupancy; n++) {
-+		struct page *page = alloc_page(GFP_KERNEL);
- 
--	if (!buf) {
-+		if (!page)
++	bufs = pipe_alloc_ring(roundup_pow_of_two(nr_notes));
++	bitmap = bitmap_alloc(nr_notes, GFP_KERNEL);
++	pages = kzalloc_objs(struct page *, nr_pages);
++	for (i = 0; pages && i < nr_pages; i++) {
++		pages[i] = alloc_page(GFP_KERNEL);
++		if (!pages[i]) {
++			while (--i >= 0)
++				__free_page(pages[i]);
++			kfree(pages);
++			pages = NULL;
 +			break;
-+		sg_set_page(&buf->sg[n], page, 0, 0);
++		}
++		pages[i]->private = i * WATCH_QUEUE_NOTES_PER_PAGE;
 +	}
-+	if (!n) {
- 		ret = -ENOMEM;
--		goto error_out;
-+		goto out_free;
++
++	pipe_lock(pipe);
++
++	ret = -EBUSY;
++	if (wqueue->notes)
++		goto out_unlock;
++
+ 	user_bufs = account_pipe_buffers(pipe->user, pipe->nr_accounted, nr_pages);
+ 
+ 	if (nr_pages > pipe->max_usage &&
+@@ -262,12 +290,10 @@ long watch_queue_set_size(struct pipe_inode_info *pipe, unsigned int nr_notes)
+ 		goto error;
  	}
  
- 	sgl.n = 0;
- 	sgl.len = 0;
--	sgl.size = occupancy;
-+	sgl.size = n;
- 	sgl.sg = buf->sg;
--	sg_init_table(sgl.sg, sgl.size);
--	ret = __splice_from_pipe(pipe, &sd, pipe_to_sg);
--	pipe_unlock(pipe);
+-	nr_notes = nr_pages * WATCH_QUEUE_NOTES_PER_PAGE;
+ 	ret = -ENOMEM;
+-	bufs = pipe_alloc_ring(roundup_pow_of_two(nr_notes));
+-	if (bufs)
+-		ret = pipe_resize_ring(pipe, roundup_pow_of_two(nr_notes), &bufs);
+-	kfree(bufs);
++	if (!bufs || !bitmap || !pages)
++		goto error;
++	ret = pipe_resize_ring(pipe, roundup_pow_of_two(nr_notes), &bufs);
+ 	if (ret < 0)
+ 		goto error;
  
--	if (likely(ret > 0))
--		ret = __send_to_port(port, buf->sg, sgl.n, sgl.len, buf, true);
--	else
--		free_buf(buf, true);
-+	pipe_lock(pipe);
-+	if (!pipe_is_empty(pipe))
-+		ret = __splice_from_pipe(pipe, &sd, pipe_to_sg);
+@@ -280,36 +306,26 @@ long watch_queue_set_size(struct pipe_inode_info *pipe, unsigned int nr_notes)
+ 	pipe->max_usage = nr_pages;
+ 	pipe->nr_accounted = nr_pages;
+ 
+-	ret = -ENOMEM;
+-	pages = kzalloc_objs(struct page *, nr_pages);
+-	if (!pages)
+-		goto error;
+-
+-	for (i = 0; i < nr_pages; i++) {
+-		pages[i] = alloc_page(GFP_KERNEL);
+-		if (!pages[i])
+-			goto error_p;
+-		pages[i]->private = i * WATCH_QUEUE_NOTES_PER_PAGE;
+-	}
+-
+-	bitmap = bitmap_alloc(nr_notes, GFP_KERNEL);
+-	if (!bitmap)
+-		goto error_p;
+-
+ 	bitmap_fill(bitmap, nr_notes);
+ 	wqueue->notes = pages;
+ 	wqueue->notes_bitmap = bitmap;
+ 	wqueue->nr_pages = nr_pages;
+ 	/* Pairs with the smp_load_acquire() in post_one_notification(). */
+ 	smp_store_release(&wqueue->nr_notes, nr_notes);
+-	return 0;
++	pages = NULL;
++	bitmap = NULL;
++	goto out_unlock;
+ 
+-error_p:
+-	while (--i >= 0)
+-		__free_page(pages[i]);
+-	kfree(pages);
+ error:
+ 	(void) account_pipe_buffers(pipe->user, nr_pages, pipe->nr_accounted);
++out_unlock:
 +	pipe_unlock(pipe);
- 
--	return ret;
-+	/* The pages it didn't need. */
-+	for (n = sgl.n; n < sgl.size; n++) {
-+		put_page(sg_page(&buf->sg[n]));
-+		sg_assign_page(&buf->sg[n], NULL);
-+	}
- 
--error_out:
--	pipe_unlock(pipe);
-+	if (likely(ret > 0))
-+		return __send_to_port(port, buf->sg, sgl.n, sgl.len, buf, true);
-+out_free:
-+	free_buf(buf, true);
++	/* The old ring, or what wasn't used. */
++	kfree(bufs);
++	bitmap_free(bitmap);
++	for (i = 0; pages && i < nr_pages; i++)
++		__free_page(pages[i]);
++	kfree(pages);
  	return ret;
  }
  
