@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 72120606A337
-	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:42:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7D973606A331
+	for <linux-mm@archiver.kernel.org>; Fri, 18 Dec 2026 19:44:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mmr6dhpQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDTOBz0q
 Received: by kanga.kvack.org (Postfix)
-	id 419B86B05C8; Fri, 18 Dec 2026 14:42:57 -0500 (EST)
+	id 52E946B0672; Fri, 18 Dec 2026 14:44:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3CAE66B060E; Fri, 18 Dec 2026 14:42:57 -0500 (EST)
+	id 4DFB26B0674; Fri, 18 Dec 2026 14:44:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3072F6B0610; Fri, 18 Dec 2026 14:42:57 -0500 (EST)
+	id 41A756B0676; Fri, 18 Dec 2026 14:44:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 9F8D56B05C8
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:42:56 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 1C9E58092A
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:42:56 +0000 (UTC)
-X-FDA: 85558126752.25.175D347
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 62A8D4000A
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:42:54 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mmr6dhpQ;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 185AF6B0672
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 14:44:12 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 6AFF514097A
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:44:11 +0000 (UTC)
+X-FDA: 85558129902.13.77BA04C
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf22.hostedemail.com (Postfix) with ESMTP id B6713C0008
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:44:09 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FDTOBz0q;
+	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797622974;
-	b=iMLlJpz4n7ftK8Ayfo+VIXG4aTjHx7RB3gdgvuIdZlvUKhrGdk8mu9WmH4DKB7xKW2v2ID
-	8dtlEbCGnhdOboBmgozYTeXqJzEww1af6ErfktsvLdp3lducHzaIiZZLsZIh6jix8NDm2f
-	/WTV2WOYrw0My3yukLaHrIc0lJ4mFso=
+	t=1797623049;
+	b=gWryHgxlZRryEi99XM2GO4h3BjnU0Ae0/uPzUvR18DVoNtt/gDWl51zqkbUYgaQGhrZdd/
+	+2zujLVzDle/8yJFmZtp3cfVc34zz2sffujHoEjZ0AZuOTDgJxWzNXfqA40MjX4bWkI7Ax
+	ylaH+y9kGmEizGFjaeT52XLXF3hLVmY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797622974;
+	s=arc-20220608; t=1797623049;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=akoYwIlKhnsq/nTZm6u7XO7xW9VRXpeK2iOCzOR1L50=;
-	b=AkCiLHJOPtXaVK+4jhNgmpLKEchIPZVNry08B7nOnywJ6JI/Ej5JHO8LhcDXQQiQpzMMtJ
-	PNbJp+HlOXXPVc79taa3WuFxdkBXk+ys9AzMQvwfovBaGFIxkPod/V9o2Vu0ny2gfNucYj
-	JY2i6l4UM7JZ17wpkm2HjHQMinxXJjU=
+	bh=OWiKfdxHYawxYin/hbCy7SjAMbSfz1guPxzFq4HL258=;
+	b=oOd/paE3zpL8/x1eUoSXDT9kfvjY8rRQGrcz6AiApv/rj42vGa6H8W4kwebH+cHN+eY5pp
+	4AUg3O8m+TnVjoWmy/QE6h5alrKgFSoevtsRXaquuyJfbJT2M+G1J5Xw2VgjABl6gEXrKX
+	F5+3nX59ZAUALUL16dF1buEEntK7+zo=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mmr6dhpQ;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FDTOBz0q;
+	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C134460DFE;
-	Fri, 18 Dec 2026 19:42:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA2121F000D9;
-	Fri, 18 Dec 2026 19:42:52 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id F1E7A408E8;
+	Fri, 18 Dec 2026 19:44:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05B911F000D9;
+	Fri, 18 Dec 2026 19:44:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797622973;
-	bh=akoYwIlKhnsq/nTZm6u7XO7xW9VRXpeK2iOCzOR1L50=;
+	s=k20260515; t=1797623048;
+	bh=OWiKfdxHYawxYin/hbCy7SjAMbSfz1guPxzFq4HL258=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Mmr6dhpQmsWVWxObPP+W98HfREn7OjiqmThTsnXrTJngM6unyspsAmqLDiL96U1TT
-	 x0bFbhxYLpGeMqM6PyWyvVoN7DOl1+2zkB4oP6m0AlM/3hBAEJjrm83a/5xfM4JY9x
-	 jg+eWINkRqGimW00I0Cls5yEu3G69YtmEo2r30Eq27Gmwb8iIg8fT2QCzpA1DpGrVh
-	 9n/gac2h0IkIe+QENvO5HV6iTZXTo+TyrWPwauPLuE6Ye6Fif2/tkUmlkatpp/AxwQ
-	 km6DdQEbLEUAPY4UQUtUdmqzF7CnRzmFFaY2y5eBtGM+f/7Srecmwk7V9lJwzONBcN
-	 QsYFYlWBwLv6A==
-Message-ID: <sashiko-outbox-278560@kernel.org>
+	b=FDTOBz0q3H+KOTnids7XAtzx0iOy9szS09SL4ydNilz0dgeK2pFkBH95pOdbGpU0y
+	 /DipfzywYjRCpJ2mB0p2AbBBsFMu912tvVXAOU3wuW6zV/Xb0cBAAaX8Wzuf/Gv4Ni
+	 lel1E+cugbeh5ULi3Y64VXRpdmA2JVmO1HT3T+SkSUpGwHBGa6I1DIc4XsxowOFXyR
+	 tseVOOZ6rZUoQS7gQ3KufYydclIli0nRuIPXwmkUDWQ5QNbEAATCROSPhhfSDppON9
+	 xDTZWAH3Zftr4NVd8eCLx2NgwREDC9tB7fnR54jn49xzCEuVTChXBvRvIeh6NIP/zt
+	 w8HHV1ZsamCyQ==
+Message-ID: <sashiko-outbox-278566@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 05/83] net/smc: handle spliced data that is released
- out of order
+Subject: Re: [PATCH RFC 30/83] pipe: leave a slot for each task that waits
+ for space
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -75,26 +75,26 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-5-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-30-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-5-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-30-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 19:42:52 +0000
-X-Rspamd-Queue-Id: 62A8D4000A
-X-Stat-Signature: mjx4e4e3h4xkckz1fdnmzztwk6g8nad6
+Date: Fri, 18 Dec 2026 19:44:07 +0000
 X-Rspam-User:
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: B6713C0008
+X-Stat-Signature: bdyai74ssrks4b59wmwxgfunwntnbj5u
 X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797622974-269294
-X-HE-Meta: U2FsdGVkX19pX21EebWI8fVVMtuOrHfyk0/Bpb/3W/ZkPs3Wh4XU3eYOQlGFsdZG+8Zwo2Pa0l4gM104Mzdhwrgew5cNjZSdiMoUExzi0lCZq4/789JVUSn8gpI0PGq9BKNUtYJOpkEmmpT6ckea2WsjZqzQjPX+i3cHOh2lF4OpwkDPLtKBwEDD+NBL+ShFUcaDXBZnYQRrA0Tw1Cw18hg/QErHGa45mFGybRphzXT+sfpiVdpr3o24i7n/glZa3n6X+9M7t7mvtbf8ntw5tjLLjGXenH4+wHG9vvL6wyNziB5TPa/74qb9RcijzxfLLYCDjDdsfrqG+1qB6cvY8vCDbdYx72FUuTwZZ1FRjZSu9IKL++Vb1Ac5rc8PApwZBE6UaegxPAprdFOyLKC18knVLrxEhjYlqBZvSVt313hHWyi1UiGBz2zyr9dkzd38Jbj/bKoaT80OUirS7CKLQI3NaJIxmsEME1UUv8t+Z/Xq52nghQmPiZuqqYIN69YUsWFm5Ba/WFVbUSxHFDLu3Yh8MQ4atxXqDyQg5/bdYZL0Yo5U1Zi9NGOxeCfwF/K8kfYMH0wJNCnXYqZ/lt+2kCI1DROChclxLqLOYGyoBZx/aMwtPXJKdUwmMa2ebKSNZUcV/1RMQlzwn8rA13gISh2UvoZXYizZGyjrvFmAMfcPBK4qHKqCGeW6ouo5sO41T50BQe2l2W0WRz7X95xbynKP9tSY3ktfXhgkqqenMZ6cU/WPWBkEbDBhS2eW2J3eb/qR7T0JIaehN3jYRSx8Bt7bmddZsIhBRdOT1JhxGOkYOACY/tc3aIeW6iePmKKH+HCXQFiZ5HCT9f+MORhNnqmb/CQmaHc2LsRRYRDUmdYLwVOpNA+srxnsZZ3gTE6bEpEU5lH3M8hUKu7WFk9dnKDPDgQqX4sIwf2VpJMjbEawGV533QLnby4px9EKzwA002hkQprLEfga5wdD1oQ
- 9n0lYjSe
- k/8zks+GnYwQebGtRxLmlJNDMbvN1OIbpRaBQ1gBL2q6bCWMKAiYUDNaKLtfnZx+TWMl/wCwaMWpaHB3WJ4yv3oeUnBQ+Xm/CL/k2SsXAevZjmWkj1u+hGtt3D/nsAfSYBZhLkNe/QsdAvzvpxpnkOQznRi44DdP09uKqt37bu/tsCKxmZ1fknU5hzxhLVdu1Iq5bhyISTX3Dk+0FoHFc6shieS9airwuX44Ez3i5VCX+Sfn/ZxJYII0Yg7cLeYHy9ueqdDOen70cr57fyo9PbO2H28oEQOeoFkDX1qR9slSjgx0ab89dHYBNW1fAHmWSRdGRJUjaElL3GME2UsAlB/WzcEMXjMktTspwe9BRaHzFZ3LLU7Ct6ovUviyHwIq1t4QVa1zLpf58HvJ3QbOTFY005Bj7pNq8a/pC0Lo8C/F00t0tiBYd4eLlU+qY5+71NPPb3djNcYChxwQXeBIfpGXJYGThV3dEaS3U3KjbZHnAaL5eIkqg5K18qRjjxOC7nq15uXSKatVhnioYvRPO7KcBF+ClBtyDG0LU0q3pT+Rwjw2Cr57zKGgbkohFYK7VI4YIYYVysLO/BKnWM99A2J4NDllAXJB6qgconiGc/f+MPXj2uAKHG0NwOXVivLWJ6l7GwPqYMuGaCJxkqmP6timz8P+eganUw9MRsdfEbM+Kxrc9EKm85mx1rxqxsJ4Zw/xTRCDe0cWhkTgHfKEr6B/NQUFSu+97kMDdEPffFBvfpLRO/mSSxbRmyasU2iBa4Qd8YzVxnlDK8EM=
+X-HE-Tag: 1797623049-183099
+X-HE-Meta: U2FsdGVkX1+eg/34+E/amrviKjfcY+S0m9FBJJcGi3ds8aFrjsXNqJZIb/hkD02aqBy2lUM3aTbYWUu5otr1bL9/Pi+EUVjfuYl0x9HDYJVVcsVhOrv0tAtjhg+aepVlFxdYNrGAuV1JSYZ89r2zR8nuHWvG4W0PQy9Nki8xarqE/vBSjkFtgim8MFquX+ClODoX+6OBmnyd1JBXL/+ztY7yTfZ/eT/J9xmMAQsjcaBVixJslE54HimhNpwM/goHirBDDnpIAfmPy5wLuCJ0vQ5ohXUiH6B4IlG4js5+tRBLNIDWOdVffsRiaZS4/X/b06mH2oNsQWfRZJaISqB2WqUrdbOsi6cK3wT2cwAml1O0eYURNDCrZTECFq4C7eksfy73Miu5NtWnsHgINzD1uc7qWfKh/a4k8FgQXI+1WQIsC1+etLYs5RuKsH2xc/77c+sQdSykwprRxM1leHOdpoo151BhZmiZfHXaH8mnp52xC90ipTLy3LnQnWVLBoHUqE1GaN97ktCbuBukGjZlQ+Pd3ND3QzW2YwlOFJssc3CbgKw1Zgh0gASY8Fr6xvStsplJLDR19wvV2GbKozIYPUHgd4nKPjKrRwfL5cNGWXeg1eCnL8d54vAEPynLOqL1spsiB/clghiyaogq+gKx0wB9nycV67Y77Tc4S708InqXsGxSAXJSpIV6ABbX+XhR0j/8TrwyCT3ZW9fmF2OGxuN7G49q2Na5sxpqcXmYFsoSjgQkWJVOEZCHXL+dNYKzO9h7bdLGeeRCgwveR21SLl3ObFjj9ApN6E/Gba/nUPfu4LelKoFyGQuo6pI/rgc9ta3ALUiGX6DG++jfwHehAgGNF0rWMYBK+R4wm87Dvp/avJoe0xiCjBqZts3bArcd6gUY5zXIWc5GlNUKsxFp3rca/7Idw1WVn8cNuzzZ0yQKnHn9BTuWKnDwoP7wPnAxxm9LXjuO/LBcAe+jodV
+ dd9ynx6H
+ l/mt9iSE0m0+WiaemXq7nPdpMkeKneqI24TL7GBZattxack8OPWsu7/cN29A4E3H+zNy63ZKhRagvuG0y6KZynOXNUuZl6aC6/7dlQjV6wkfLETeCHjo5JQIrCTHzWQrR/rHCXBSTJz0fJV30RGvFmYCq7OcPWIJvt7upGHcxxJ/eeYs40GatC/7UFo96jtwLynsMeqjWRY36xKQ9oB6vHn50WcbKi/X2mtLJQHiV8QWNDKLTUVr8TWgqamA2MHEFAYG34pl8vise7liYjtJy6xbzvox3vFFhMVYWxgh7rH9fVA62etqsDBdO0+fPw6qEcCBeJ9lLrQghEemIiuYlnR+vuQFOM50sBEkgTmtV0X4e+OA+2Dp3o0Y8+voDQmZc1WCbFLor+g/7A3UjH38LCh26aPAw8cMFMnkjiQuLQm9U/1ZgV9oaBEPIP8MLVHOBh78gt8oXg9ByOTEgIiQErvrmoHR1ZDa7JjrYaYVtkknwQWdiv+4r6UyhOfa90twOGcncgXC6TU1h3OYss9Rp79TT1nczx95feZctW5tGgc5O65oefkSnnHdPv1BKV+dVaNxLKPOUy3Sr5n93ElVLYcCGqfleLu1YBGBOgua4Xgst24J8819xmTGb/pEbj/djrpSmAWs7GPYA4fW3MMphrJnrETgGdDS4V+QHjKtfZvpo1CHh26rwxEvFpeW8kbo+m8APo3dOeSMFgAi30gtPIlx+cVzKwI/9nkT91guX6wNtbq23Z62MVVuAvInBRnClWH34TxbKT5en6axHX8w83qZOdg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,106 +103,68 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] net/smc: uncoalesced splice_list entries allow uncharged slab
-  exhaustion
-- [Medium] net/smc: smc_rx_consume_spliced() updates consumer cursor per
-  entry
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] pipe: pipe_fill_slots() still exhausts free slots and starves
+  space_waiters
 --
 
-commit 3f22b8d74b26af0567b32ac460b42d3ad0d6440e
+commit 61bb643389cadd83baa8624be997b7de8e217f33
 Author: Christian Brauner <brauner@kernel.org>
 
-net/smc: handle spliced data that is released out of order
+pipe: leave a slot for each task that waits for space
 
-This commit tracks spliced receive buffer entries on conn->splice_list in
-splice order so the consumer cursor and conn->splice_pending only advance
-over contiguous released entries at the head of the list.
+This commit tracks tasks sleeping for pipe space in pipe->space_waiters
+and changes pipe_reserve() via pipe_fill_slots() to leave up to half of
+the free slots for those waiters.
 
-> diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
-> index 55cb224b9058b..788535872fb2a 100644
-> --- a/net/smc/smc_rx.c
-> +++ b/net/smc/smc_rx.c
-> @@ -109,8 +109,59 @@ static void smc_rx_update_cons(struct smc_sock *smc,=
- size_t len)
-
-[ ... ]
-
-> +static bool smc_rx_consume_spliced(struct smc_sock *smc)
+> diff --git a/fs/pipe.c b/fs/pipe.c
+> index cc459c682aa6f..8f2702de11c01 100644
+> --- a/fs/pipe.c
+> +++ b/fs/pipe.c
+> @@ -336,10 +336,25 @@ static unsigned int __pipe_reserve(struct pipe_inod=
+e_info *pipe, unsigned int nr
+>  	return nr;
+>  }
+> =20
+> +/*
+> + * Returns how many of the free slots of @pipe, which is locked, a fill =
+may
+> + * take. We leave a slot for each task that sleeps for space, up to half=
+ of
+> + * them.
+> + */
+> +static unsigned int pipe_fill_slots(const struct pipe_inode_info *pipe)
 > +{
-> +	struct smc_connection *conn =3D &smc->conn;
-> +	struct smc_spd_priv *priv, *next;
-> +	size_t len =3D 0;
+> +	unsigned int free =3D pipe_free_slots(pipe);
+> +	unsigned int sleepers =3D pipe->space_waiters;
 > +
-> +	list_for_each_entry_safe(priv, next, &conn->splice_list, list) {
-> +		if (!priv->released)
-> +			break;
-> +		smc_rx_update_cons(smc, priv->len);
-> +		len +=3D priv->len;
-> +		list_del(&priv->list);
-> +		kfree(priv);
-> +	}
-> +	/*
-> +	 * smc_rx_recvmsg() adds splice_pending to the cursor to find where the
-> +	 * next splice starts so the two have to change under the same lock
-> +	 * hold.
-> +	 */
-> +	return len && atomic_sub_and_test(len, &conn->splice_pending);
+> +	if (unlikely(sleepers))
+> +		free -=3D min(sleepers, free / 2);
+> +	return free;
 > +}
+> +
+>  /* Reserve up to @nr free slots of @pipe, which is locked. */
+>  unsigned int pipe_reserve(struct pipe_inode_info *pipe, unsigned int nr)
+>  {
+> -	return __pipe_reserve(pipe, min(nr, pipe_free_slots(pipe)));
+> +	return __pipe_reserve(pipe, min(nr, pipe_fill_slots(pipe)));
+>  }
 
 [Severity: Medium]
-Could smc_rx_update_cons() be called once after the loop with the accumulat=
-ed
-len instead of on every entry?
+Can pipe_fill_slots() still exhaust all free slots and starve tasks in
+pipe->space_waiters?
 
-Calling smc_rx_update_cons() per entry under lock_sock(sk) triggers
-smc_tx_consumer_update() repeatedly as the drained prefix crosses
-conn->rmbe_update_limit (10% of the RMB size), sending redundant CDC updates
-instead of one batched update.
+When free is 1, free / 2 truncates to 0, so pipe_fill_slots() returns 1
+and pipe_reserve() lowers pipe->max_usage to leave 0 free slots.  When a
+reader drains a full pipe one page at a time, a looping splice() can take
+that sole slot before a woken writer relocks, sending it back to sleep.
 
-If smc_cdc_get_slot_and_msg_send() fails without advancing rx_curs_confirme=
-d,
-every remaining entry in the loop retries CDC transmission (which on SMC-R
-can wait on link->wr_tx_wait for up to SMC_WR_TX_WAIT_FREE_SLOT_TIME) while
-holding the socket lock.
-
-[ ... ]
-
-> @@ -122,21 +173,18 @@ static void smc_rx_pipe_buf_release(struct pipe_ino=
-de_info *pipe,
-
-[ ... ]
-
-> +	priv->released =3D true;
-> +	wake =3D smc_rx_consume_spliced(smc);
->  	release_sock(sk);
-
-[Severity: High]
-Does leaving released entries uncoalesced on conn->splice_list allow an
-unprivileged user to exhaust uncharged slab memory?
-
-If a user splices 1 byte into one pipe without reading it, then repeatedly
-splices 1 byte into a second pipe and reads it, the second pipe frees its
-slot on each read while the unreleased head entry stops
-smc_rx_consume_spliced() from freeing the trailing entries.
-
-Because smc_rx_splice() allocates struct smc_spd_priv with plain GFP_KERNEL,
-this bypasses pipe-user-pages, socket, and memcg limits and pins one
-kmalloc-64 object per byte of the receive buffer (4 MiB per socket at defau=
-lt
-net.smc.rmem, or up to 64 MiB per 1 MiB SMC-D socket via per-netns rmem).
-
-When the head entry is finally released or the connection closes,
-smc_rx_consume_spliced() or smc_rx_forget_spliced() also walks all
-accumulated entries under lock_sock(sk) without yielding.
-
-Coalescing adjacent released entries on conn->splice_list in
-smc_rx_pipe_buf_release() would bound the list to at most twice the number =
-of
-live pipe buffers.
+Concurrent pipe_reserve() calls also drive free to 1 and then 0 on any
+pipe size, because each call lowers pipe->max_usage and the next
+recomputes free / 2 against only the remaining free slots.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D5
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D30
 
