@@ -1,93 +1,147 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 332FC606A32D
-	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 02:47:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5377A606A32D
+	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 04:21:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UhyWf5id
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDRjukML
 Received: by kanga.kvack.org (Postfix)
-	id B7FF56B05B1; Fri, 18 Dec 2026 21:47:21 -0500 (EST)
+	id ADA2D6B05B3; Fri, 18 Dec 2026 23:21:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B31176B05B2; Fri, 18 Dec 2026 21:47:21 -0500 (EST)
+	id AB2616B05B4; Fri, 18 Dec 2026 23:21:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A46BB6B05B3; Fri, 18 Dec 2026 21:47:21 -0500 (EST)
+	id 9A0DE6B05B5; Fri, 18 Dec 2026 23:21:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 5DE176B05B1
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 21:47:21 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 6E2AA120ACB
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 02:47:20 +0000 (UTC)
-X-FDA: 85559196240.18.61024E0
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 1231F6B05B3
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 23:21:56 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 5FBF1140AD2
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 04:21:55 +0000 (UTC)
+X-FDA: 85559434590.30.C6CC112
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 7E30E4000A
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 02:47:18 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=UhyWf5id;
-	dmarc=none;
-	spf=pass (imf12.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797648438;
-	b=OzgbUA46bqwEbZw6o4XksSC+JNQqZH3wz7R3TAR+u8haKZYKQRdBSBWgEowog0YbQLSaq+
-	XicVf47LQXZnpGSZI8ema+92D0Ke0e0LPT/AQPgCPmNwZVmOcE7Rdhx/WKVI+jP9LqZ5qX
-	uDQvKCVDRV7nA7xppvRbGDWPFIvBnhw=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797648438;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	by imf03.hostedemail.com (Postfix) with ESMTP id 3E8822000E
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 04:21:53 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kDRjukML;
+	spf=pass (imf03.hostedemail.com: domain of devnull+arijit.desai.crusoe.ai@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+arijit.desai.crusoe.ai@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1");
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797654113;
+	b=8WTvj6iCs/BRlEY2l6ZWS2lTOIIfItB3SMxux+1Dj7DsLjnc4etitDpO4CFHFAGIQkQB0T
+	E27QC0D+HSrMO4VGllApemK4p9zCvoKpxiOcDixliD9QWbJYrNykjhSMec8mJgJP5nboye
+	gU3J2yEBePe8YgGecGp9eh/nCo3lj4g=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797654113;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jSaeHiDSiMKmcqC9lkmZJGhQbllIsb50dfu9RczfsT0=;
-	b=RET1y+IWHe/301EIfmfIh5pdvtGwnxv0Ps2Ashg+pbRlurLAyrtNrobmFUzHN7fxHxwQy1
-	+zhPfadSnWjnkU3uAE+8aoXAQnIE4tf3SIZ6Fz7gU1itgA9LIm1ed6nq98WqfcxYK3YSfd
-	j1o4lGU+7xRATdTIBUoNYyEfCFXUE8I=
-ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=UhyWf5id;
-	dmarc=none;
-	spf=pass (imf12.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=MD+j75fqqrG8rGhs4+nNcTJZKoJLEHrtnBEXmaIY+j4=;
+	b=FJoVN1JA3UglL0Ve2nl9gNhFYxK0gSBBUkzTagdcSPGlk8/CNBXIgjWpxDJa+5w53DJAAX
+	2uTg16+yM+85IQfBXm66HKojo1NaBr/txedSsj7DLI0fjXuygvI8X44QmQFoh4PHEgahm1
+	IL7fsJBcgjozLz81IQXbkTew0m42G9g=
+ARC-Authentication-Results: i=2;
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kDRjukML;
+	spf=pass (imf03.hostedemail.com: domain of devnull+arijit.desai.crusoe.ai@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+arijit.desai.crusoe.ai@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1");
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DA7E044286;
-	Sat, 19 Dec 2026 02:47:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66C461F000D9;
-	Sat, 19 Dec 2026 02:47:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797648436;
-	bh=jSaeHiDSiMKmcqC9lkmZJGhQbllIsb50dfu9RczfsT0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=UhyWf5idAJ4gWQ+9ke0PW+P+Wa8yjTSmpNfVhT1XiEoHIcPtL/8WE+RoUV0tgcrns
-	 VYfJGF3joQK/hjYCbbygKajl2Z9lbcmfakiiF6X9EkjVo+Dym58eFMwjspYJs/e85C
-	 xmI656nqWk4KANoM+Ypz9YpqVmPq0t50t8LpJCIw=
-Date: Fri, 18 Dec 2026 18:47:15 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
-Cc: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>, liam@infradead.org, Vlastimil Babka
- <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko
- <mhocko@suse.com>, Shuah Khan <shuah@kernel.org>, linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org, Kurt Lin <lylin1023@gmail.com>
-Subject: Re: [PATCH] selftests/mm: don't hardcode /mnt/huge in hugetlb
- cgroup tests
-Message-Id: <20261218184715.b72339b7d43c2c27e5c79ade@linux-foundation.org>
-In-Reply-To: <20261208173952.565813-1-bxrrosbusiness@gmail.com>
-References: <20261208173952.565813-1-bxrrosbusiness@gmail.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1C63344EB8;
+	Sat, 19 Dec 2026 04:21:52 +0000 (UTC)
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797654112;
+	b=yorZjaqpRQ8fU0wvBi/kh/qjLzk1G7Y0ixIcNCFkiK2P2tqm/ZN7nM26EKs7xRMHEox4
+	 AqZvVSLnUg8gSgJEFb/Ab0nR7OSPDCTnILjKBk702skP2noN9zf6XM4Kc1hUbMusl6O0i
+	 Vo+RwS3cPrqWo/6MIS87bm/TqglD/viUZQ+nZBlL61y+UWCg/M8YSfN5mMoOnYL/xYyNR
+	 SzrRcQiaIvRZREey67jclrvEDE46p2flTcxtOUherteb6iMyRxXiIV8LsmU74PJTNuTO/
+	 qknAJrS/zHPPp5FJ37Hx/PXauMcaIwB8ssWyaKcwmW/3QbcD+0YydiCCesN1jFoFChQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797654112;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=MD+j75fqqrG8rGhs4+nNcTJZKoJLEHrtnBEXmaIY+j4=;
+	b=DGgJzBEFa8SFFGDpb7eEGdr0dXg3BQgj5jAHCtN2mFhdchiVOggjD16BKDS93OCQm3yo
+	 1dRVBjk/dhDLSBD4RbwpCbgT9yTfwAyj2/MsL2g5vAGGI0TGwdBU1zGr7Xsy3D9BWJPSk
+	 jCsxi/MwCU1wU0umTeQmfZpeDTQmlrMWTdjZryp/L3gO0WT2cpC9mlGq7Z6eHYCWr7LZP
+	 orOMI5dGMy3ZVXeyz/Q+88Qb1YolH08q6g33ZvvYr/RMPcIvzx0J+Lm6mxG68okbN7jTQ
+	 0Wqo8hoBCk407IgljgoOKOefQbz9RPbO42NM9UgzIsRPxoHPemhYvC5DP9ttUbOCsdw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 593BC1F000D9;
+	Sat, 19 Dec 2026 04:21:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797654111;
+	bh=MD+j75fqqrG8rGhs4+nNcTJZKoJLEHrtnBEXmaIY+j4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=kDRjukMLMVL8Hv8xSLTFqikBkM8ISNj//RxdPxb3Sx6YA6t9bggOpkaZy68bIqwkY
+	 oN3gCIkl7+JNbbvWJJKm1vVu0PJHqzdLChl05y/m4syC/LJkUAR8FARJ/O8maWS6tU
+	 1LoTBcs5gee4rNlRg6z6TpGsvhFpH/PaS44/Q8oOu0e7hbfK1lMQQ5tBYQIDnI3lEE
+	 jplkpc7LsTvAfN3w5PEQiJ+NEFTKMPdLI6tOgy51dkzCm6wppgM46AJCRFj6Po/G/R
+	 o7s9wxkcnQvsETzO1cjlFdGwT8+r3yCQjjJv/b8pslDX5IEG/wXegr+WvBonXqepQx
+	 Ecdwpp47skWmQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 81F16556B7;
+	Sat, 19 Dec 2026 04:21:50 +0000 (UTC)
+From: Arijit Desai via B4 Relay <devnull+arijit.desai.crusoe.ai@kernel.org>
+Subject: [PATCH RFC 0/2] mm: count repeated pageout swap-ins in memory PSI
+ under MGLRU
+Date: Sat, 19 Dec 2026 04:21:39 +0000
+Message-Id: <20261219-psi6-2p-v1-0-4b87777e7d23@crusoe.ai>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 7E30E4000A
-X-Stat-Signature: de51r5d3rszy6b1pdcx9pryjjwd7epbx
+X-B4-Tracking: v=1; b=H4sIAFMGJmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0NL3YLiTDNdowJd02TLVBODRLOklFRDJaDqgqLUtMwKsEnRSkFuzkq
+ xEMHi0qSs1OQSkBlKtbUADAaFC3AAAAA=
+X-Change-ID: 20261219-psi6-2p-5c9e40a6bde1
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+ Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Pedro Falcato <pfalcato@suse.de>
+Cc: Aveline Noir <jm5905938@gmail.com>, Kairui Song <kasong@tencent.com>, 
+ Johannes Weiner <hannes@cmpxchg.org>, Yu Zhao <yuzhao@google.com>, 
+ SeongJae Park <sj@kernel.org>, Yuanchu Xie <yuanchu@google.com>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Barry Song <baohua@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, damon@lists.linux.dev, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ Arijit Desai <arijit.desai@crusoe.ai>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797654110; l=3494;
+ i=arijit.desai@crusoe.ai; s=20261130; h=from:subject:message-id;
+ bh=ZSOysMvL9rfG6L3nRco2RkAufkdBO7ue+irWXc0HAi0=;
+ b=uf56R6Wwqul/qTOMdb4BTpJgaY6YBD7yTICnevJ33StaZZnt953iJFBIkyhDzCoN1JKFV1jQZ
+ IEa+XCqB4O7D2JlqbA8VIROb3cpxfJKsvagoRpQa94gzunKsGrThJ8U
+X-Developer-Key: i=arijit.desai@crusoe.ai; a=ed25519;
+ pk=fhZ7RksdC2CoJKc9JE6T3wo7VKQBq4PybPWqWa0K248=
+X-Endpoint-Received: by B4 Relay for arijit.desai@crusoe.ai/20261130 with
+ auth_id=1704
+X-Original-From: Arijit Desai <arijit.desai@crusoe.ai>
+Reply-To: arijit.desai@crusoe.ai
 X-Rspam-User:
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,NICE_REPLY_A,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797648438-387272
-X-HE-Meta: U2FsdGVkX198kdKQLfPJUydM8Zg190ZbafP39WggZXT+19yEHgGVkahHcCK17HmZ9WW4c2Sydj3Ya+jL8i6EVIbnLkXNfgB4d0aW1yCPrAKKBjFFc1fEKE7jqMGoJ2OYHSV4B8kwf1X/ftjqAzb3noWpETj2EjvsMZAkmCaTcC4hHP2CIcmCSSsF+LTiEAopAmAGepAhKsz9kVfBBVq2hrQNxMccPW6YPxVIYI0gbsCQLU8op7SCyugFbtjoN7UsVjNPwDEeGsbU6Dxi/vPG5UGR7Q3iEsxFGSn4/22xj7y1/xavbDHWRAw+a2+/HoLgs97LyYa8RtuqJgzGlT+0VvCXWmmzQMflHWj4l2hHD8htrFpX4V8SxgEn96Ytz6DM/dcFn+kqNv/xjt4plPp2jkmx4/oeWWH0XNHWgWZjutLvSRsp97VEZraHBS8vmOk1693cIduRNWKZxFcckIRn15uop4J254M2zQcVPtiKGWUhxMjtWofdsmZ599xvLH9kBeyP/F95WyuUKPR+XhKcwqnLhpr796jDdNoxs8ITDBLyCeOSaIK5oM1lduEFeeQMqCms+FMms27LtX/0ewYWC1UV3vvFfrVtknkXvQZg1dbDmxx9ctFT5GlU2NT90zEVr/BJSWp5aWVA7Vmh/LAWWixOcOyLeuY2r9+v7efEVAfDaGkURqxvRbE9LG0wqQXsoWw3kN9x5E5X6WfO4CN5Nu84EUYAIW0IX4pYSCzMMtYM8B4MGDWCNz25JVHhn2wkRXCN8K2Vyy/OfOw2mxvqhczTDQdglDy+BG++KXZ7GvR5KCoDi//sv30xeFLamjMm94c8DGodAv1cyUD+m91mkxHnpUy7L0xpLB3GOK24qQ3mWqjmn9pkbCRoAMWZZNg/0nfK0iHQDIU/Ilo5vH1SZXoAfgtX+OWTa3r7E2gCvVRq9eGInKhXNrtjFYm8GHilGBry83qOxkzQFvnG4Ej
- 1DjGsDW+
- b/0n3tRYoisqxkxsE1PLTnd+NHHnskZXTXQrM0WHk4Y8g9JRs9dJ0jfpECVE1fT1ArG5bl7FcvtlEOVZpC+bmUX3BAefpLUSyhQZnGPqetdWDcMPB0ZbGMIt/wwgUkvPF187ZqWo0csmObgUDKxm9bQcOB4Ec3YWXMPYvUAVd7j2bz93BI8fTIqUCAxEDmt/Fw5sn3v1mUamVKsOKAP2PdwcbTkJ808tmrWJW7RqNdDdvZ3co+bxPnKxJbPhbmgd9Mis+TqI72iafDHorXPuynTy4ZLNqlSpSwWd8Owu/lact3kPqmCqxmQ3qSVi0Vq/X9Pa+PKL8dorU5uWLF4lgokRP3lCUSFR1Em7UoXsbh3YG5AuFbmTXm7aUv75vtbnxTZLhrZmmv6CCCKURyFZ2P7RK6pMJqBVqoEKYZzPx/WsS49B4QENyO8uhJZ0N0Tq+EDaIEZUc4W3c1tFfS3Crri98nCAeFymP0xEpcLX0LwqXteNnuw4b3a/qDu5+u4GB07ep2MzUC2k6cLnQHZn9RMBKDCFP3G0776sXt+xDLL6szgRgHLh3EMIoj1P35prbIZuDvmaiMNvQjFEAnZTBngddCtT88eYwrC59r6QzOI/GMcoUnz5RkBROjynWF4wsVulpkxN5AQGgj5TysHTBk2GLjw==
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 3E8822000E
+X-Stat-Signature: xh7psfk6oh9c8j8zphuh5azgr63px6co
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797654113-587651
+X-HE-Meta: U2FsdGVkX1/yq03L9dR/Yik6ld3y/kg9FxnDjg5y7s8EBPRT6Sd5WjO3vdVtalr1m4mFE7T3A9pqTpA8OpSw6CGT79Tsgwgx3qf7dxwrzybIz+Ig4QZWWFuUgPKqz8Bxjkp7omf3HhYFNhbKlvWERiHMNKSIs5Pfqca05ihbnEtWZ9L8k7LA02ZJgV9yI8uWtgQGSWrmu/WFbqex23ZIDLJNJrjQiabHAFcdXBz4hQh7kfxlvGPN4w6Vf9bIM1WweyExbUv0kmPg8Bx0M12HmKOR1O4EemB/ef5uZe5JHJaC3ysRn29Ru33c6jwIxvLQDf+UshhytCI2W0hBe83xs06/MUez/I4fj64GAc1xasRUlf+iwAl+1XUmd9I7/nRqWFFUDoSkixd/PJTXcWDi6mppXeostpa8CwT9pHSez5ZyUJGyflngdtNs3MG7pYfjISiac3Jsq6zpcBuBhvHS5gDOFyEYal1SnVp0pU9UzeMMa7UHgnUPsGgokjhlzZsn2xcVyPn84Mze0U0JFzStkqZCyM6WFjUcucCv8qEubJZbLfeJLE207emEFyx5Rtnpet+jixScFHwLlhd4hkmnjER4t58uQSeXr40fUjcVd8wZ4jPjuDyIxro7+6ZgqPtuqOQ0uyOxGPLwccQvPLuzR/vPxDCIV4Po6WwXOmvUafTmbVUMsgUT3BibISb6xzSjJI1Je/EVbVcEvomqm+ZBXvKORC8Cv8pQ/7njtk6aFMQW0H+l59fqUaLd69weGRUxMtA4WjjUuTrvL2bC/gftQNBVCWZdcSeCH1QXTj/yQfKHhOy4ot3juafmS9ZV+WJphLtjpZ2Fn2pbkU64oCkTFj/cMTz8iWTASUfDZRkbkJjf8JPYMraYW0Z1fd277P8ZVv9iSGFGwyPsW7qtBdWAPh9amzOrg983P1stCk8Aag+5+8lB+OULrFQP3R40eMSXb/S+10GIp0kttDZ/dHu
+ KeIjlyKS
+ tbvPhuuG8DFx6PuCTd13HC22egmIUU2CMS9majYLgksARN1II1zlQNdnlDtlwDAKYQHpgxJOZR5zsxL9seCA8dCJSW6wCs/8Haxci6BkF4eNhr7KV56/dHtTutopHyFLPstvIb0Nd04FidIVW1ueIow7ks5yHwIEVmacYramYzr/h3XEdpbO7Od0cuqADe3ZBuBjC3BjjuhFkQ0WSIvuGJqXTPreAvDk9+L3dRFDnA6o1JGBVBKpMyu+IgxwEE1oXOvawKXUTsJvqpz4/L2MXhr05EenEE7cxsgK7fjEqomFb4gQuUlhoe3IOVLv/WGsWRd81pH7EFCMA34y0L4Ew3abqqRdSGfck4MPLzJRzQ00ZOwi+LvlvvFyvrOp8bonBDFKzonJWGIRPUKccd964bfNp++V57rdqtc/OkFM0RB3Om6Kd6De9+pcW5IbvpBhfu5hsOMOChVhWgjnY4enVU8y2YnEr6qbpv+6UMeKd7C32m0p9GS/byyqZ0UVqpgrHvb90nly7bHQfXhelYpJSwGm6HMWAndf8njv6n3xmxMMkjkaTXs6PlVI8+SJfjwEB0EMxzmPNSrdHMrQRyrSAN6EDOtGso8+snwpO8trSwPPXfIPOFjXKE/a+E80TmvOizVjaGzCwWYRUE0Wpc+3iNT1jvGOYK4zDvdhaNbaFH2GpeU9t7wf8tSb1/Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,304 +150,86 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue,  8 Dec 2026 17:39:52 +0000 Guilherme Pinto Barros <bxrrosbusiness@gmail.com> wrote:
+When a page is paged out again and again by MADV_PAGEOUT or DAMOS
+pageout, the classic LRU counts its second and later swap-ins in
+memory PSI.  MGLRU counts none of them.  So a DAMOS quota goal on
+some_mem_psi_us never fires under MGLRU, and PSI-based controllers
+do not see the pressure.
 
-> charge_reserved_hugetlb.sh and hugetlb_reparenting_test.sh mount
-> hugetlbfs on /mnt/huge, which they create first. When / is read-only,
-> as in a virtme-ng guest, mkdir fails and the tests fail:
-> 
->   mkdir: cannot create directory '/mnt/huge': Read-only file system
-> 
-> Use a directory created with mktemp -d instead, as both scripts already
-> do for the cgroup mount point, and remove it on exit from the existing
-> trap, now moved into a function. Its commands can fail when nothing is
-> mounted, so ignore their errors, as charge_reserved_hugetlb.sh has
-> set -e enabled by then. Also use the variable in the one place of
-> hugetlb_reparenting_test.sh that still had /mnt/huge written out.
-> 
-> In charge_reserved_hugetlb.sh, only unmount when the directory is a
-> mount point, since it now exists before the first mount.
+This series makes MGLRU behave like the classic LRU here: the first
+swap-in is not counted, later ones are.  It is based on mm-unstable
+with MGLRU-FG v9.
 
-Thanks.
+  1. mm/damon/paddr: keep the workingset classification on pageout.
+     A fixup for FG v9: DAMOS paddr pageout cleared the workingset
+     bit that MADV_PAGEOUT keeps.  Both now share one helper.
 
-I spun up a fix for the Sashiko things.  Then added another fix for the
-problems which were discovered during testing those two patches.  So
-now it's your-patch plus 2 -fixes.
+  2. mm/mglru: count repeated pageout swap-ins in memory PSI.
+     A recently refaulted anon folio with no refs gets one ref, much
+     as the classic LRU activates recent refaults; this swap-in is
+     not counted.  At the next pageout, that ref keeps the workingset
+     classification, so the next swap-in is counted.
 
-And...  I'm done with burning tokens on this monstrosity.  It needs to
-go away.  Kurt, please save us.
+Results (16-vCPU VMs, 62 GiB RAM, 16 GiB swap file, zswap off)
 
+wsprobe: page out a 256 MiB slice of a 4 GiB working set, touch it
+again, 3 rounds.  PSI coverage = PSI time / swap-in wait time
+(~0.45 means fully counted):
 
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: selftests/mm: keep temporary hugetlb mountpoints until exit
-Date: Fri, 18 Dec 2026 12:35:39 -0800
+      path            MGLRU base   MGLRU + series   classic
+      madvise         0/0/0        0/.46/.47        0/.47/.49
+      madvise (read)  -            0/.49/.48        -
+      DAMOS vaddr     0/0/0        0/.47/.49        0/.48/.44
+      DAMOS paddr     0/0/0        .48/.48/.49      .48/.44/.41
+      DAMON_RECLAIM   0/0/0        .16/.34/.48      .37/.43/.46
 
-Keep the directories allocated by mktemp for the lifetime of both hugetlb
-cgroup tests.  Unmount between cases without giving up the pathname or
-recreating it.  Delete each directory only on exit, and make INT and TERM
-exit so the scripts cannot resume after cleanup.
+DAMOS paddr counts round 1 on both LRUs because it keeps paging out
+the slice while the workload uses it.
 
-Initialize MNT before installing the reparenting test's exit trap so an
-early exit cannot act on a value inherited from the environment.  Quote
-huge_mnt when passing it to mount and umount so TMPDIR can contain
-whitespace or glob characters.
+Redis (10 GiB data set, memtier at ~64k ops/s, DAMOS vaddr with a
+quota goal on some_mem_psi_us):
 
-Link: https://lore.kernel.org/r/20261208173952.565813-1-bxrrosbusiness@gmail.com
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/sashiko-outbox-259304@kernel.org
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
-Cc: Kurt Lin <lylin1023@gmail.com>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
+                      MGLRU base   MGLRU + series (2 runs)
+      PSI             0 ms         1.1-1.3 s
+      swap-ins        542k         23k-76k
+      paged out       104 GiB      1.4-3.1 GiB
+      worst p99       0.86 ms      0.47-0.59 ms
+
+Normal reclaim without DAMON (anon sweep in an 8 GiB cgroup, 9 runs
+per kernel): no difference.  Both kernels are bimodal (~1,000 s or
+~1,850 s per run).  A file-backed sweep is unchanged.
+
+Rejected alternatives:
+  - Counting the refaulting swap-in itself: counts the first swap-in.
+  - Keeping workingset only for young folios: a read-only refault
+    lands in the oldest generation, so Redis stayed at PSI ~0.
+  - Crediting only faults that read the page: swap readahead serves
+    about 7 of 8 swap-ins, so almost nothing is counted.
+
+Open questions:
+  - Patch 2 also gives a ref to readahead neighbours the task may
+    never touch.  The classic LRU goes further and activates them.
+    Is one ref acceptable?
+  - If the LRU ages between pageout and refault, neither LRU counts
+    the swap-in.  That is the shared recency rule, not this series.
+
 ---
-Tested on x86_64 (7.4-rc6, cgroup v2), each run on a fresh boot.  "Before"
-is the two scripts with "selftests/mm: don't hardcode /mnt/huge in hugetlb
-cgroup tests" alone, "after" has this patch on top.
+Arijit Desai (2):
+      mm/damon/paddr: keep the workingset classification on pageout
+      mm/mglru: count repeated pageout swap-ins in memory PSI
 
-- Plain runs: both scripts exit 0 before and after and leave no mount,
-  directory or cgroup behind.
-
-- mkdir + rmdir calls on the mount point in one run (strace):
-  charge_reserved_hugetlb.sh 76 + 76 before, 1 + 1 after;
-  hugetlb_reparenting_test.sh 3 + 3 before, 1 + 1 after.
-
-- SIGINT or SIGTERM while a test case had hugetlbfs mounted.  Before: the
-  trap unmounted and removed the directory, then the script carried on to
-  its end and exited 0.  After: exit 130 or 143 within a second, no mount
-  or directory left, nr_hugepages restored.  The test cgroups (a and test1,
-  or hugetlb_cgroup_test) are left behind, because the scripts' own
-  cleanup() does not run on that path.
-
-- MNT exported and naming a mounted tmpfs which holds a file, SIGTERM sent
-  during the first mount call of hugetlb_reparenting_test.sh (mount was
-  slowed down to make room for that).  Before: the tmpfs was unmounted and
-  its directory removed.  After: exit 143, tmpfs and file untouched.
-
-- TMPDIR="/tmp/a b*": charge_reserved_hugetlb.sh failed with "mount: bad
-  usage" before and passes after.  hugetlb_reparenting_test.sh passes
-  before and after.
-
-- Same before and after: a helper which exits 1 part way through a case
-  (exit 1, mount and directory removed) and a umount which fails with
-  EBUSY (the mount and its directory stay).
-
-- shellcheck 0.12.0 findings: charge_reserved_hugetlb.sh 99 before, 91
-  after (eight fewer SC2086 notes); hugetlb_reparenting_test.sh 34 before
-  and after.
-
-Not tested: cgroup v1.
-
- tools/testing/selftests/mm/charge_reserved_hugetlb.sh  |   16 ++++------
- tools/testing/selftests/mm/hugetlb_reparenting_test.sh |   14 +++++---
- 2 files changed, 15 insertions(+), 15 deletions(-)
-
---- a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh~selftests-mm-dont-hardcode-mnt-huge-in-hugetlb-cgroup-tests-fix
-+++ a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
-@@ -23,7 +23,9 @@ function exit_cleanup() {
-   rmdir "$huge_mnt" 2>/dev/null || true
-   echo "$nr_hugepgs" > /proc/sys/vm/nr_hugepages
- }
--trap exit_cleanup EXIT INT TERM
-+trap exit_cleanup EXIT
-+trap 'exit 130' INT
-+trap 'exit 143' TERM
- 
- fault_limit_file=limit_in_bytes
- reservation_limit_file=rsvd.limit_in_bytes
-@@ -73,8 +75,7 @@ function cleanup() {
- 
-   if mountpoint -q "$huge_mnt"; then
-     rm -rf "${huge_mnt:?}"/*
--    umount $huge_mnt || echo error
--    rmdir $huge_mnt
-+    umount "$huge_mnt" || echo error
-   fi
-   if [[ -e $cgroup_path/hugetlb_cgroup_test ]]; then
-     rmdir $cgroup_path/hugetlb_cgroup_test
-@@ -304,8 +305,7 @@ function cleanup_hugetlb_memory() {
- 
-   if mountpoint -q "$huge_mnt"; then
-     rm -rf "${huge_mnt:?}"/*
--    umount $huge_mnt
--    rmdir $huge_mnt
-+    umount "$huge_mnt"
-   fi
- }
- 
-@@ -332,8 +332,7 @@ function run_test() {
- 
-   setup_cgroup "hugetlb_cgroup_test" "$cgroup_limit" "$reservation_limit"
- 
--  mkdir -p $huge_mnt
--  mount -t hugetlbfs -o pagesize=${MB}M none $huge_mnt
-+  mount -t hugetlbfs -o pagesize=${MB}M none "$huge_mnt"
- 
-   write_hugetlbfs_and_get_usage "hugetlb_cgroup_test" "$size" "$populate" \
-     "$write" "$huge_mnt/test" "$method" "$private" "$expect_failure" \
-@@ -388,8 +387,7 @@ function run_multiple_cgroup_test() {
-   setup_cgroup "hugetlb_cgroup_test1" "$cgroup_limit1" "$reservation_limit1"
-   setup_cgroup "hugetlb_cgroup_test2" "$cgroup_limit2" "$reservation_limit2"
- 
--  mkdir -p $huge_mnt
--  mount -t hugetlbfs -o pagesize=${MB}M none $huge_mnt
-+  mount -t hugetlbfs -o pagesize=${MB}M none "$huge_mnt"
- 
-   write_hugetlbfs_and_get_usage "hugetlb_cgroup_test1" "$size1" \
-     "$populate1" "$write1" "$huge_mnt/test1" "$method" "$private" \
---- a/tools/testing/selftests/mm/hugetlb_reparenting_test.sh~selftests-mm-dont-hardcode-mnt-huge-in-hugetlb-cgroup-tests-fix
-+++ a/tools/testing/selftests/mm/hugetlb_reparenting_test.sh
-@@ -12,12 +12,15 @@ if [[ $(id -u) -ne 0 ]]; then
- fi
- 
- nr_hugepgs=$(cat /proc/sys/vm/nr_hugepages)
-+MNT=$(mktemp -d) || exit 1
- function exit_cleanup() {
-   umount "$MNT" 2>/dev/null || true
-   rmdir "$MNT" 2>/dev/null || true
-   echo "$nr_hugepgs" > /proc/sys/vm/nr_hugepages
- }
--trap exit_cleanup EXIT INT TERM
-+trap exit_cleanup EXIT
-+trap 'exit 130' INT
-+trap 'exit 143' TERM
- 
- usage_file=usage_in_bytes
- 
-@@ -53,7 +56,6 @@ else
-     do_umount=1
-   fi
- fi
--MNT=$(mktemp -d) || exit 1
- 
- function get_machine_hugepage_size() {
-   hpz=$(grep -i hugepagesize /proc/meminfo)
-@@ -74,9 +76,10 @@ fi
- function cleanup() {
-   echo cleanup
-   set +e
--  rm -rf "$MNT"/* 2>/dev/null
--  umount "$MNT" 2>/dev/null
--  rmdir "$MNT" 2>/dev/null
-+  if mountpoint -q "$MNT"; then
-+    rm -rf "$MNT"/* 2>/dev/null
-+    umount "$MNT" 2>/dev/null
-+  fi
-   rmdir "$CGROUP_ROOT"/a/b 2>/dev/null
-   rmdir "$CGROUP_ROOT"/a 2>/dev/null
-   rmdir "$CGROUP_ROOT"/test1 2>/dev/null
-@@ -154,7 +157,6 @@ function setup() {
-     echo 0 >$CGROUP_ROOT/a/b/cpuset.cpus
-   fi
- 
--  mkdir -p "$MNT"
-   mount -t hugetlbfs none "$MNT"
- }
- 
-_
-
-
-
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: selftests/mm: remove the test cgroups when a hugetlb cgroup test exits early
-Date: Fri, 18 Dec 2026 17:25:00 -0800
-
-After SIGINT or SIGTERM in the middle of a case or between cases,
-charge_reserved_hugetlb.sh leaves the cgroup hugetlb_cgroup_test behind
-and hugetlb_reparenting_test.sh leaves the cgroup a. 
-hugetlb_reparenting_test.sh also leaves a when a command fails under set
--e.
-
-The exit trap unmounts hugetlbfs and removes the mount point, but it does
-not run the cleanup() which removes the cgroups.  Call cleanup() from the
-trap.  A cgroup cannot be removed while a task is in it, so first wait for
-write_to_hugetlbfs to finish, after sending it SIGINT in
-charge_reserved_hugetlb.sh, where it can be sleeping.
-
-cleanup() is defined after the script has worked out its cgroup root, so
-the trap only calls it once it exists and cannot act on a cgroup_path or
-CGROUP_ROOT taken from the environment.
-
-Link: https://lore.kernel.org/r/20261208173952.565813-1-bxrrosbusiness@gmail.com
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
-Cc: Kurt Lin <lylin1023@gmail.com>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
+ include/linux/mm_inline.h | 29 +++++++++++++++++++++++++++++
+ mm/damon/paddr.c          | 11 +++++++++--
+ mm/madvise.c              | 18 ++----------------
+ mm/workingset.c           |  7 +++++++
+ 4 files changed, 47 insertions(+), 18 deletions(-)
 ---
-Tested on x86_64 with cgroup v2, each script with and without this change.
+base-commit: 0e0e2f5d12322892964a2717c1b63ab239d6ec71
+change-id: 20261219-psi6-2p-5c9e40a6bde1
 
-SIGINT and SIGTERM were sent to the script and to its process group,
-before cleanup() is defined, in the middle of a case and between cases.
-Without the change a test cgroup was left in 16 of 24 runs.  With it
-nothing was left in any run which ended.  Three runs with a writer which
-had been made to sleep were cut off after 25 seconds, while the trap was
-still waiting for that writer.
+Best regards,
+--  
+Arijit Desai <arijit.desai@crusoe.ai>
 
-A command failing under set -e in the middle of a case:
-hugetlb_reparenting_test.sh left a without the change and nothing with it.
-
-The exit statuses are unchanged: 130, 143, 1, 4 for the skip and 0.  A
-normal run prints the same output.  A cgroup_path or CGROUP_ROOT in the
-environment which named a directory holding a, test1 and
-hugetlb_cgroup_test was left alone.  shellcheck reports nothing on the
-added lines.
-
-The trap now waits for a write_to_hugetlbfs which is still running.
-hugetlb_reparenting_test.sh does not signal it, so there a SIGINT is only
-acted on once the writer has finished: after 33 seconds with a writer
-made to sleep for 30.  The real writer ends within seconds.  A writer
-which ignores SIGINT holds up the exit of charge_reserved_hugetlb.sh with
-or without this change.
-
-Not tested with cgroup v1.
-
- tools/testing/selftests/mm/charge_reserved_hugetlb.sh  |    8 ++++++++
- tools/testing/selftests/mm/hugetlb_reparenting_test.sh |    4 ++++
- 2 files changed, 12 insertions(+)
-
---- a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh~selftests-mm-dont-hardcode-mnt-huge-in-hugetlb-cgroup-tests-fix-2
-+++ a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
-@@ -19,6 +19,14 @@ fi
- nr_hugepgs=$(cat /proc/sys/vm/nr_hugepages)
- huge_mnt=$(mktemp -d) || exit 1
- function exit_cleanup() {
-+  set +e
-+  # cleanup() is not defined until cgroup_path has been set.
-+  if declare -F cleanup >/dev/null; then
-+    # A cgroup cannot be removed while a task is still in it.
-+    killall -2 write_to_hugetlbfs 2>/dev/null
-+    wait
-+    cleanup >/dev/null 2>&1
-+  fi
-   umount "$huge_mnt" 2>/dev/null  || true
-   rmdir "$huge_mnt" 2>/dev/null || true
-   echo "$nr_hugepgs" > /proc/sys/vm/nr_hugepages
---- a/tools/testing/selftests/mm/hugetlb_reparenting_test.sh~selftests-mm-dont-hardcode-mnt-huge-in-hugetlb-cgroup-tests-fix-2
-+++ a/tools/testing/selftests/mm/hugetlb_reparenting_test.sh
-@@ -14,6 +14,10 @@ fi
- nr_hugepgs=$(cat /proc/sys/vm/nr_hugepages)
- MNT=$(mktemp -d) || exit 1
- function exit_cleanup() {
-+  # A cgroup cannot be removed while a task is still in it.
-+  wait
-+  # cleanup() is not defined until CGROUP_ROOT has been set.
-+  declare -F cleanup >/dev/null && cleanup >/dev/null
-   umount "$MNT" 2>/dev/null || true
-   rmdir "$MNT" 2>/dev/null || true
-   echo "$nr_hugepgs" > /proc/sys/vm/nr_hugepages
-_
 
 
