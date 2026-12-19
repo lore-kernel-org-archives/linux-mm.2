@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 04350606A333
-	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 13:06:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 54870606A332
+	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 13:06:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HU4PRiRS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sh7Zmhkp
 Received: by kanga.kvack.org (Postfix)
-	id A830F6B05CB; Sat, 19 Dec 2026 08:06:15 -0500 (EST)
+	id 52CC86B05CC; Sat, 19 Dec 2026 08:06:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A5A056B05CC; Sat, 19 Dec 2026 08:06:15 -0500 (EST)
+	id 503DE6B05D7; Sat, 19 Dec 2026 08:06:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 970876B05D7; Sat, 19 Dec 2026 08:06:15 -0500 (EST)
+	id 41A946B05D8; Sat, 19 Dec 2026 08:06:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id B64DA6B05CB
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 08:06:14 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 267C91C47F0
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:06:14 +0000 (UTC)
-X-FDA: 85560755868.17.1D0E2D5
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 60BAE1C0013
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:06:12 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HU4PRiRS;
-	spf=pass (imf21.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	by kanga.kvack.org (Postfix) with ESMTP id 1F9196B05CC
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 08:06:34 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id A4E3D160C42
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:06:33 +0000 (UTC)
+X-FDA: 85560756666.24.8EFD1ED
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf15.hostedemail.com (Postfix) with ESMTP id E3284A0024
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:06:31 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Sh7Zmhkp;
+	spf=pass (imf15.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797685572;
-	b=v9vY6C+eaxrN5cjZKPyEvz2qqykbbYL3dkVndNSeYHNzKuGWZaC6/25p7LTcU5NA1nVXBu
-	MXp2SmKSWgZ1iN596tEcTRO5Mu//sKIPVFTZkO3Lt8SnUmQTnsf5e9uS31uXbKOHuQxOIi
-	3L+v2Vj3Ccomc1KkE65ZEuf65GnQkiQ=
+	t=1797685592;
+	b=vTEUxSwdJzaLDHAU6yes31j/PiM4NMGbu7O/ksuMfp7DlblexdCzkRuO/uX6fv1Z5vfEMS
+	4quwOBI6uwsg/ApIZ1f3fOkBkWbW/656YVN27b/Q2dY3nC3UYfqDIyjnp5XqvAheX1yBaE
+	RuKe9mFz2mE30YssJ/hJEQSX221vCxg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797685572;
+	s=arc-20220608; t=1797685592;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=wMQpuHvH5aUS2gOTtt+r/JjTiDTQvMw8ZOh8JPZXjv8=;
-	b=mEXTy4F5nFq1/zvXE7BiSP6/mef77MXrGdOH6uDhF/11esxb0tS0gODuy3V/T+PegwPvH5
-	QwlReqMrIcKvrwAf2dqLcDFUk27LSQdnuCg2skO/azObRZIqu3RvMWU7A5BR4qXk8E1p8u
-	irsVOax1cOh3NvuvGqoRMjjcdHtw/pg=
+	bh=RDa7E1puLLpfrcCbx9nuGuOmIsJ0dhrGOUqXquoRdYc=;
+	b=OVe88Hl1pEwyOUbXmDnePu8D1DBTo8i7tTM3AYYrjlBd/J/kd+bbVvx49wdTpdUMBu4B5M
+	2p4xzcyI2cajXG3Hk3Iw1V5kV4r50BvxRHoVjgNDkUEpvJo8AzekC6APQRZSNWFL6yr58h
+	EX+feAX0Vc9e6wOD+B1v/otpawSRgN0=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HU4PRiRS;
-	spf=pass (imf21.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Sh7Zmhkp;
+	spf=pass (imf15.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BCE61602CC;
-	Sat, 19 Dec 2026 13:06:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3C851F000D9;
-	Sat, 19 Dec 2026 13:06:06 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3EB3F43D34;
+	Sat, 19 Dec 2026 13:06:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC5D81F000D9;
+	Sat, 19 Dec 2026 13:06:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797685571;
-	bh=wMQpuHvH5aUS2gOTtt+r/JjTiDTQvMw8ZOh8JPZXjv8=;
+	s=k20260515; t=1797685591;
+	bh=RDa7E1puLLpfrcCbx9nuGuOmIsJ0dhrGOUqXquoRdYc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HU4PRiRSnUjzOEzXrTLC2sVIFOcWueYp9tUahy8VE+0MuhkhaN06NTpwbR/UeeVxz
-	 vEwEEV2l2PMn77rWX0Bi/bntVcH61iqsgcFQb8uj6U/wXokUzzLtHat05hwZhNaA/F
-	 kNH/Mcn+cIUckgIO3q+IBslbH8qBPUjlcUK4f2Mlj9UzpGxUTPd+RDy79+csRQFQNi
-	 vlEuBQ6C6/tPdtFcCgByInpPoqkagTMRt5uxEcl8r6NlIswjADIUy2uNQsWYBZFjm5
-	 EfOgLshNiW/xCRRJ1PfHBO4YQOM+IGvUVDdeqzr32Ar6439dzhZtlZlTU53GhsdkLI
-	 eXaRRXTFxOp9Q==
+	b=Sh7Zmhkp7ljkIJUYilo1F/TIXbfAvhkOv03hlaqofjym35Y44UKVDG0uKONgUBILc
+	 NDYG60cR4pHAIb29I31eINXH6SgCsSlnT/anxQ9ZkeD7MFQqOU65S6jMpU1GY/yH84
+	 mP8KcgcLFWnxVOfkKs/kE+VjS8ELabKFwof5gG+8fYDGEvNospzlJBQeYEO0/u0XwK
+	 Dwd2rcmWn2WCVLQ2/cWaH5QHJJR548gKdF0vVwGaHVCMGrNx5p3y5mO7twzkbtSEwG
+	 pq5qJ6MglOajd5PNGIRhgA/B8NXbnWV0u7oMl/vWus9hmunJOaAYg1wYE6f0r6KhJR
+	 qX6OppIBCtfMw==
 From: Christian Brauner <brauner@kernel.org>
 To: sashiko-reviews@lists.linux.dev
 Cc: Christian Brauner <brauner@kernel.org>,
@@ -76,38 +76,37 @@ Cc: Christian Brauner <brauner@kernel.org>,
 	bpf@vger.kernel.org,
 	linux-mm@kvack.org,
 	"Jens Axboe" <axboe@kernel.dk>,
-	syzbot+002fb7b2d0bc53bf7e75@syzkaller.appspotmail.com,
 	"Heiko Carstens" <hca@linux.ibm.com>,
 	"Vasily Gorbik" <gor@linux.ibm.com>,
 	"Alexander Gordeev" <agordeev@linux.ibm.com>,
 	"Christian Borntraeger" <borntraeger@linux.ibm.com>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	"Eugenio Perez" <eperezma@redhat.com>
-Subject: Re: [PATCH RFC 38/83] splice: don't hold the pipe lock across ->write_iter()
-Date: Sat, 19 Dec 2026 14:05:58 +0100
-Message-ID: <20261219-redlich-worauf-ansporn-e59ad71ccb32@brauner>
+Subject: Re: [PATCH RFC 45/83] pipe: don't take page faults with the pipe locked when reading
+Date: Sat, 19 Dec 2026 14:06:20 +0100
+Message-ID: <20261219-besiedeln-pfoten-huldvoll-8b63cb34ff4a@brauner>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-278599@kernel.org>
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <20261218-work-pipe-mutex-legible-spinlock-v1-38-363587629cf2@kernel.org> <sashiko-outbox-278599@kernel.org>
+In-Reply-To: <sashiko-outbox-278597@kernel.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <20261218-work-pipe-mutex-legible-spinlock-v1-45-363587629cf2@kernel.org> <sashiko-outbox-278597@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=343; i=brauner@kernel.org; h=from:subject:message-id; bh=wMQpuHvH5aUS2gOTtt+r/JjTiDTQvMw8ZOh8JPZXjv8=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJoE5V+QgsOZ20rd7/4Xcc8MRLy7iQrmuli5mX cGgQlLo2liJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayaBOQAKCRCOsFbVPuyx LYjRD/0ZDLhiksfLp59v/DcL1dt0W5fUTXQkmr6rzpzK6Hn4fetwwXyjaPUhWzv+egNbJXot/5x bV54+UL2i1BmNsPDV2ij8UTCc3uvURaeaGQ4dhfGx9dmKHe0lWntDcHPjyMgLZeda6goL0Xgg8M T4VT6wCEb3nfmaBRvudnJK0BwD1pEtmviu7UbSzGdD59ZZXj6Rg6xa7OPfkkwi7XRayY9i9M6Tn j16FkJ/Q35MDPVTc/n3DONCTArEI3FyfcQns5OCdyuqedKRri0ESbaw8Vm4tXLHJ7sz3y8aF48c chWN0BfzzOtkWu1rb366VN2BEU0jqQoiAto/iPeJaAGZB2hOO+U77f5Xhp9ILrAoABJuqF1UuwQ OS7I8XpfWvbG6Wfn3luSsWbQEcVfLkQBLotISuI2ttSNh79gYpMzyc4xN3D8mTxv35Y3aamdA7p BWBKXYxis1pDAUP4JGDYgJgEQM7uMwNQuUKo0ze2qdyCI+AFWbAsT/iy3joxiyvW14bYgTmVvxm YgY4OJ6hpnZH7VHP+WMfQRJpBkDD6AbZgJ0vX79C6bEc93nGAZJomW/8Nk0Gvl8oHvpkqOPcBh9 2bAWKd7xpOuOAqklusR8ck7jjhXe8Cg5AC9GiOL/bOvY74KRs2hAXehv3sc3faleQVasGC0//nP nyj
- K8YM9ZQL
- 06aQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=608; i=brauner@kernel.org; h=from:subject:message-id; bh=RDa7E1puLLpfrcCbx9nuGuOmIsJ0dhrGOUqXquoRdYc=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJoFNn+Ye/paW1E5u+S5yYbaniFGSmiSq+xiwf japmzltP+iJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayaBTQAKCRCOsFbVPuyx LRE5EAClN/0A9xR7uduinAR7TWnVFU/N6mIrs50KD4Ty+Koj7OhUa/XAoaN+ndmovTIVI6iX+VU ZvWs9hFvziA5ds2xltDM6aCTpEFNgzb9CanJ4OavBB+xDI8wQvLk/qBxJKK0ZVZazwVvD/iSWWI m+7btjuhbchZibY7wCRhWMiPMx2e2lwzWclygmtXgwzP+/J6cDucXF8iMrdlbLsn0qU9twyxVyx 0MJXUOni+8XhlvMsIF/KkgFz5ASYrTJ/DQ0sefUrg/c8k4WnE0UrPe18MW47Zxqb8IOFTOOKgAh +ZuoEWGUjWZUXgpFJw8HnUyHCXXbY16y58iQoMvTm41u5LdPogqpCwFPs+Uccp9PGX3pusEE4Z+ 3FMBrsplUQOR+fTKKtdBE09R394We51fwurIzln8DgYKHfvXcD+278Ra/ETThDlZq9hZpqaVOay Jxb1dv2QbpPMfDUv2p67Mts1wq0MRCN2s7x4zIofBjt4MgT3rihYab7i47tGvDXYcZob9T/3Bkg BqDVugdn+p7B814zFIA0PyqcZ1sZfALILC2nRZTmv0PF/pBE7DghpO+a6p/S8A58JBKqQHjP8S3 maf/AHYbNIy3ZmjJS7wpVf9HUW9IEouIdsVpdFsSz9KdO5XT5vMccYbGskyQcrLHeqHUpm09cEF zK2
+ 1Ow/9vDB
+ rHog==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 60BAE1C0013
+X-Stat-Signature: qsuuky7e6ow1b7ixm1p93fp5qyfzu9f9
 X-Rspam-User:
-X-Stat-Signature: 73m3ffgdkug85e46szmdinsx5d14anny
+X-Rspamd-Queue-Id: E3284A0024
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797685572-380188
-X-HE-Meta: U2FsdGVkX19rzvX04MVSdkV1PvlQkM6NNVcH7Ci6ECjcWzSOeq1EnwsE/Z7omJXLMWQWegJEOdMH4HopAuq5g6X9rMIBWR+Oq/Bvjp8a8FpamFz23jrQWuqurY7VJjTZ3fQIJnBaJLpIpLJCsJH/IP2nPBHVmueMp/SJ5e5SWvcoRlxn0XVhJMATMtnBj1aKLsgGS4jmsnrfeaIlbfJBqvA2eJfu1RbYAiIX/5hQGKhiSkt6Mk+/NlP4OJSHxT4P3BitXm7dmAk2Bg6xxCGAtBCY5lSuv8HMeJtzg3dTxFiwSEqQO5U3g4ibtG9vNuOakdqs2HnKjF1bFdvH8L6O167bAg3ZCG6CEMvTfx2f+z0s/81pd5oK9UHIP03ei1DI+m4iN4NOKELjWLwzarZKXIS+ma8tL8pGfA1CuLLiCrihoUPLdcwyFG+A6gouZNXe95qwOBjwl42LgW7zwLYikclDSwXMDRw+O488tarZ/LR7uDMi76ESHKHjlOJlCYQ8Iwv/wIUv0+mOhX8/OjpUeenCEG+V+q8ZlPPot19AhGIcb03suXIjt7w6GkJYnGl6aFRw9+lVUedW1LNi3HWqSD9Xjagg1V9KrIRr54OOXrzgicttiWs/jNr+i4jYHIQ+4nxaAZsOApLtkWzhsQeBL4pFoFapQvDTQDfki2iJkIePhU1qqTGho35UU+4Ks9DE1mtVerGyTpamq378WJ4MMZIhA8gJtP9dpQWC9wo+W+D4YnFQNJXaBF86QrFoOFWiISXoVdaZRETWiV8IzClRGgmS9IqXAbFUrNAJYY6s6/ApIuoz/0boYK4j29aIZFoDcX+NPGMKqilNAJOFwriJfaIipfrbn23YVeKNMRjeXhq7Oa5ex1TcFCLF8S6exKKn9jdaoHkvzA9tFi6IrUfHojbpvlJt+2kUfv6xmvbzEn94bQ8D1ywOyY9XkV1FVyWdLViCaW3LRchXMgYGcIe
- vknE3yPk
- vv75vYobmU6GpbFFfNEQFByvR2JnkJO7sNC5w+oksznYgo4cV0ZGeJsYnMVpPiwdzK2IQbo4Tpku/MLZJZe+NDabDh3zh+LLbofdHNtEuzl0w8hb/u3/jNKwwsBppsBHg505qlcXPd1tPkjsPsMpYfFDV5J2pqDx2RG4duX0o3ieZJI0X2LR9rKqaZfSfxBSCh82ed1hDKB88bxDldizUah6y+5vL4H3svmfn2OBMZM+t89PnIGFCsu/ipIlIeX2qEucArtvu3/Zs+7jp6blaSoLx3SygLr71rrDLUR+ua4uvb0cEUWBX2KQou0pKN5dae4vR5ihQ/kYaVt3WQiO8ZQRSg5t++8+tKsH/jwctctKY7rhTmapo260woeAUi8qRlXF09chF0IyQkQ9XJQo5lHthvq8EuXEzas8z7/l6XZWCHyt46Ylko7LzEmTzZJYzXmg2UPv3gO4un6AXeA1MEDL0f6tA5g6QsGRKUeEOe++o8etpVw5CYcghQuF2KyiRZhIwo9RYeR6U8ntFIPU9oNeJI3YLae2QC/M7qP8zpvpLYjePt81RPFbqZJ/tTGF3ZkstKDPWs3tpnX57NcPdRWlV5W3R8fT4SN7YhNWMB0TH9X4bxkmIoqKtDaJtW1bXgXqKF6S6YUiGqeKUnqigEnjJWDMR+57R6NlXs12t9/kl9kG3al1Ynnm6pQ==
+X-HE-Tag: 1797685591-604537
+X-HE-Meta: U2FsdGVkX1+3X4fLpTxt8lyCECe6oMDnDzPnaqGI8egZxXYBchl/5leblxsnL7HYWQvasQNWM+fbXN+QQY0W2BNNtUPyNVJSv5ec1QTVaWf1HkTNL+BX7hlQKc14Ul7lKDAViSFOhTTDMoRcfZyMJfzQocguqrVJoJx83ONfGfqXByizDDjBiDAGOTHGgJiBLmoLFd+bUsIJRZhwL8gulub2Qle7CTD1/lRDfXLDt6BG71aF+ePKqxECMKWxucw8YbSksFyQDJmaH7l9qb4x4rmQI5Vov2pwHEnE9A4+C3WdfR+h2VCld7mpAhmM6m87wR+ac9f1ky6+aRNjpR0KtFpveAJh/bHsn9hJv2dp0vCafDUBb5+3qllbZfwwdbqH0dJrdVvV50RugeMcmDiPYf7u/INgQJwEfSlchVji3Z/EYrBrK5c/2VXJihynlhwOuXPBzdtu8EfDFg1cXcd40RBvB1LFag8Z5GRZ7JCeLOLxv5ZbEwQ/rrJHdXhOrmrkhe5YTB1Wllj/PoQo6N9veH6VjwLqQrXkMWImL5OBib5SEl+Psrqifq6C48LgXniKoak0np+TOZmWlZPl1K0OyGP8YEDFGlPeRR6it755m/bN9Wok6sfWtfGKhsb2it4fPhGxP1/lVnGBoXGW2jQT28PEWeYRiVSVWuitTfQbnMdGsmLfyA7OyK1c1zgh/+818FNBt7REZKaNUq5hUyiSmyFjvM80x1tOdMzmECNZK2t0aenatrn2quDpRC736N42pOR1elK/tHYmCtP16MR1nMVEGdqpDxJdXyISY3PdGqe1mwZ0OGit2QRDQfLgDdrwUlnnfFgV5ueBn259OMDTbEbyRyaXWVOVq+ZghfmNiNgGXBKcTTXUQtfV+4bxqRRlFgwvniciZxBC19EWvH9L8x7ngl2larmoS5XW9OwYuXwv5uTyDAVwKhH0vP3zQXjitbXc+2ZxmwVWzK7q3aH
+ EXmSKVZg
+ Xs9tdclW3Ev4Y+l+jaLXLovi4Usw9Wo2on9PNTHppYGRixO37lQ+i8GmxViDuepphrp8wM6OssFyD2wYHHtjWfzkEGbYemehJfv+H8liABE+7FMAFinjhLBhXK4ozHCc8PIQNME7UGUanD4w1vkKN5OaPLWrotHhTxPKzslKRSzvB9ASIXQEPMYN1gtTh4x+AzQQYjSp5YhEfKMwTU5Vy9mMJUHX5bGtjfdiAzE+MfFN3wsFifLBtBUyvg83BiRM6wK8BqWegVoNj3TDq+e5sVx2sekTBMS7XTMH1cavy2Cef5ZGvKpu7wJYiIikpuRKLXcBhVrShmBXjwi2Rod36z2DuinxEH8beDxR5rWyuuZ7GnFYGt/6Yu0mJ2UQhMMsJqs1FAOf1tRbs+5eK+yRLXMyUyg63eBgFtqmE06kTEsLgoGcKLCqI8ltZOyu80g3hlwbctEt9MJzcBb6OhxrbVcdaKhXC4BL9fDD9sOM/CK9k3bmXXpray05moCacUqY9q6Jy
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -116,11 +115,18 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 07:57:30PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Low]
-> Can pipe_end() alias a stale end on 32-bit kernels when the pipe lock is
-> dropped without pipe_claim()?
+On Fri, Dec 18, 2026 at 07:57:08PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Can anon_pipe_read_unlocked() keep looping and consume bytes written after
+> the fault when a concurrent writer merges into the last buffer?
 
-Yes, but it's harmless. The end it returns is still between tail and
-head. So the call just takes data that was written after it started.
+Yes, that's intended. It's less than a page and splice() does the same.
+
+> [Severity: Medium]
+> Does skipping pipe_buf_copy_nofault() once rd.unlocked is set cause
+> watch_queue reads to thrash pipe->mutex and pipe->wr_wait.lock on every
+> notification?
+
+That needs a read of notifications that took a page fault. I don't
+think that's worth a special case.
 
