@@ -1,150 +1,141 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED28A606A32D
-	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 00:43:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 048EA606A331
+	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 01:08:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=QNR3gI2J
+	dkim=pass (2048-bit key) header.d=pentad.ai header.i=@pentad.ai header.a=rsa-sha256 header.s=google header.b=N5fCUZlH
 Received: by kanga.kvack.org (Postfix)
-	id E65996B05B2; Fri, 18 Dec 2026 19:43:53 -0500 (EST)
+	id E30866B0656; Fri, 18 Dec 2026 20:08:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E155E6B05B3; Fri, 18 Dec 2026 19:43:53 -0500 (EST)
+	id DDAF76B0658; Fri, 18 Dec 2026 20:08:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D03D06B05B5; Fri, 18 Dec 2026 19:43:53 -0500 (EST)
+	id CC9106B0659; Fri, 18 Dec 2026 20:08:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 926DC6B05B2
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 19:43:53 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 0DF201A0AD7
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 00:43:53 +0000 (UTC)
-X-FDA: 85558885146.06.CD96A5F
-Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 15142100010
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 00:43:50 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=QNR3gI2J;
-	spf=pass (imf14.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.172 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id A088F6B0656
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:08:16 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 18B72C0B3F
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 01:08:16 +0000 (UTC)
+X-FDA: 85558946592.08.B8CBDE4
+Received: from mail-oi1-f179.google.com (mail-oi1-f179.google.com [209.85.167.179])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 150FD8000F
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 01:08:13 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=pentad.ai header.s=google header.b=N5fCUZlH;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=none (imf30.hostedemail.com: domain of k@pentad.ai has no SPF policy when checking 209.85.167.179) smtp.mailfrom=k@pentad.ai;
 	dmarc=none
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797641031;
-	b=NTAN53f2Qfc1+E7uZfut1aVV8DYaT5XdM5AcQqQ9yQgJMTcC0IcsmlYiQgb5VaoZj8kgt9
-	oUZCXxCTXnAlxUjlE1tldqgeYOj5quaDtHG02tsFc3vZZB0rU7jtX4UtvYJKP2BH3zhlxx
-	g+gfF3CNWXZ6sCMcYT7xDswRyqi1PNQ=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797641031;
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797642494;
+	b=AYLq2PpzFyBJFFe1po/CnMecMVB0r43sV5e9ilEChYADXuh0AG44dMt5m3xgeWU8NGKAMq
+	DPzG5zSg4ClQSY7ez5L2/IZb4ykEVhEC/wKR5sakrDn3mXSEWrriNlJEmLv2m6YQsvuDi4
+	g0I+j4MmycSEOgsc4p2tUXwdjMcNAXg=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797642494;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ObPF7mWICHPxHDP+EyvUSTJb90pbFfqQ9bjn9zIhpTE=;
-	b=RSxOFXGwta3WQM90ogTYyE1gc9lC4eu+vDtZTQGNxYTqUQONhV+Y/bG1Bm1wfah/5LHJkx
-	FPqP82J8g9HjpGrykmHbN1DmnLcjJO4Ak+XhHnk2Hdvh2N4xOcRDvUxdiN4Pj3cLEM1ro0
-	HZU3PSOUTBURQ5ih3k8hGXG6m9SK8nM=
-ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=QNR3gI2J;
-	spf=pass (imf14.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.172 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+	bh=yzKyPTNbihrUaZjZrsl2iqwdQj/+P1LIZD/kFEG3U+M=;
+	b=YqpnYn9q0fpAZhyDL8+Ogj7MLKQziRnDXvUd9OrbQxRmtZXlz31+iN28gvhEofhgr4jneO
+	ZLK2aI87c5hKRt1tGmtbp9VocRF5/U0tWvCMge/NwxOzjLZCf5BDQ2LmEEo9KpOkdi4DNK
+	PLDecZFz9fWSGutQecysN6IQnwMa+k0=
+ARC-Authentication-Results: i=2;
+	imf30.hostedemail.com;
+	dkim=pass header.d=pentad.ai header.s=google header.b=N5fCUZlH;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=none (imf30.hostedemail.com: domain of k@pentad.ai has no SPF policy when checking 209.85.167.179) smtp.mailfrom=k@pentad.ai;
 	dmarc=none
-Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-55e0e8bdd43so19345351cf.0
-        for <linux-mm@kvack.org>; Fri, 18 Dec 2026 16:43:50 -0800 (PST)
+Received: by mail-oi1-f179.google.com with SMTP id 5614622812f47-4b28d7c729fso1541938b6e.0
+        for <linux-mm@kvack.org>; Fri, 18 Dec 2026 17:08:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797642493; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jKjDuInPrtyLIddqLC8De3CvRPwr/xis1dMRQa9mwOOkyuHsEjCiyvQ+lL6SG1KkmL
+         Bfd8noznuCfYQbGIBNDP2ItRGY/FhSiC6HMElSJ6OORFIMuG0/bi0pWB7Gh9tPphwOTG
+         1srDh0Su9BZDelI4HcW57L5R98t9GeXCvSW+X2LaeycmExwDy9JlgJMu4Z7DgOsC1yAy
+         P4KPquCFiZr1zeyxe61NY/QcGUB0J8YLhGQBj9Ouc8rADCt9cyRCITRScnbNdJCPJ1D6
+         lG0DvOinX7twUi1iByXvtitspPQ0eMJWb5JlE/JqjMQbjzl7QIIr7LLY9Kz0jGV2u2q4
+         RV1w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=yzKyPTNbihrUaZjZrsl2iqwdQj/+P1LIZD/kFEG3U+M=;
+        fh=U6x/xKPIWbr2ogsNRq38b63+NSzE8VCxBuM7MRUKSF0=;
+        b=LZ6PcLyKd9ApmbxEWnowBdgOBpBQI74/wObas4H/dfTDtAdeK6u9z8PayTFcz5+i4N
+         +ohKsEF53OJS2n8o6DBmbBqBbjKrYSw6oiYrFfWvjXivhL7vOh38k1+2YfIK6+vVmJux
+         5bcmPlcmznILTLB2W6XC4faGS+4ISoGb8QOXOwbAQNRScsTwdVgdEAGF90egU1uxomNz
+         yfddQAuK8FmzVgxOyA1kM2yeuv8RD1FU3Z3HmtWGmauHjDvaabRkA1ainVQxElMJ5qvA
+         b3wJtMSUTyawvlDexQUJIT2X42zU/d0LO0hFCvszuZzW/fzFytPFUKuCa0jj8wNxB5tW
+         2csA==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797641030; x=1798245830; darn=kvack.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ObPF7mWICHPxHDP+EyvUSTJb90pbFfqQ9bjn9zIhpTE=;
-        b=QNR3gI2JhlgrxVCjIjfYmTsHMcIkibnQMoVDq0mXUUoUyYRCjuz+IoxqNaSgFal556
-         2ru4oRAi15Sh+jHamH1kico1uyYtNnApF//k7XOrp4eE2jkK+I6Q4HdGDL04uSos69b5
-         EhUzuhnpkWZlx6dm1L8AqNYo/NhA36iDCs7sUwnKcwUaBwbJHu9MUc+/sW+bh9DHkWko
-         uHprk/I7hEnUQ4WI0pJ1T/7FwZY02MwDgzGiSeNXYeOzAbZhvRyspY3LnuwTFxgtqhIf
-         voRdGCQ5bH4MfFCHNMGxL+dTa7MwPlUG4BMUzd0WVUtvjdUj1PSdP+QCq6UUB27mzz2f
-         Cc5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797641030; x=1798245830;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=pentad.ai; s=google; t=1797642493; x=1798247293; darn=kvack.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ObPF7mWICHPxHDP+EyvUSTJb90pbFfqQ9bjn9zIhpTE=;
-        b=aP/NDMRZWET7ijK5GqoaBZoxKytHttFAV8BQuZTfHRwQwKhyTu9LZ6c3KN9xy1UFf+
-         GzOX+kB2z0EnaKk/Lp2jPLDJAavyEZ+qWErbq+mIBjfACRcbtGDxFkQzfweh6FRZvReZ
-         G17aGrtqQMEKkj/ALOvtL4qbHmhzcF2mWBWPahF0jsmjNmZ3B3U/fCUbBOQkpASyYBj0
-         4XXUudPRgY13hbMG6KHBowD4hbOrEGEGuiVT3BxqBcSYZ10juE/ivQdWgXaDGVeUkksz
-         oTpDm7BQrUno2tGnibx9BijHy/chgzUlybIASooXNfxykopG4N1uhO1HSO8YkjE8UVIu
-         cXBQ==
-X-Forwarded-Encrypted: i=1; AL+hErG0BsvtRXrPULlwgVwEwP4IuNJz6DwXD5k+OyxKVipxBLXRXURRjU1vl6hHIzALBpdkbwL/NHM6uA==@kvack.org
-X-Gm-Message-State: AB4q+uErWvhcjrkFlYfzwdRTIZhcF3g2Yy3emLU9Ffre4YaTRwTFPY29
-	nYvxyGeYqYlyE1NS8F5baHUdHeZrP24O+9HVxhdXd4OjR99g1gb99GHgAFzG7d/+VmY=
-X-Gm-Gg: AZFdTZeEPXG828Y0RWrQAAQ5sSToYffdjPXHPQFxisxxmqfSDzANIO6rbIERghCR8O+
-	JnDv5D/BYo0b0nV17hCKoIG23BqRYJ9ky1ZWBl+eBC3OZgEvc4SiTssZ/wh4H024lj986TLhBlZ
-	q2qvHRrOCiC4D7lmJ+/xPeQ438OpgZyETUbd5kgZA5ynChNAEbXe5DqKp+OcPubfEt5K903H23D
-	TupV+Vq9gRiS3Y5DC4Xu5Cb0Kr3B+NLqWsgVhsSX5P8y7PmQnPr2zN3gGKLqh775kELcOnL2vOF
-	Frzx3mx2fLTbIlKOa57v7nmA4lTBN12TXMOUce0y5+n8RsIPoVvqkR3lte2Wti6+mT5nlFVLNO/
-	ckQINU45BMN7kgWTM92qXmjU7SzTZ2iI9Gp577J84z0gCMYHCItWbP7VW7MqSdxWMmxtRbA/r0l
-	Okw+qz9Eh6QdxkQq+gu3BYPzFEmS/lBVz/WW2BkC+NEaUyVar/2ONBC0+J5I2ERKwa2516uVaEp
-	sNf2/OfpZDSU+92lkUzDOt4LBup1am0Tjgy5IZCA+N+Ky3S51x4Xfbdz7eccPgBSH0S0/4j/Sib
-	T6p+Zq5TP8JpOLnStx3AE2zxmAT+f0aherc9duY2QHpmtoYUknBHoW8aZCyqbljGsAS0P0hO7+1
-	CCbST165n1JiCNCabABCtYELxLDc=
-X-Received: by 2002:a05:622a:8304:b0:535:1fe4:64df with SMTP id d75a77b69052e-5606a50f36amr4866931cf.12.1797641030008;
-        Fri, 18 Dec 2026 16:43:50 -0800 (PST)
-Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a685105sm2004911cf.26.2026.12.18.16.43.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 16:43:49 -0800 (PST)
+        bh=yzKyPTNbihrUaZjZrsl2iqwdQj/+P1LIZD/kFEG3U+M=;
+        b=N5fCUZlHWHDE5ugXJA00Shbphy44ElilVIlSgVzf4eOqrhO+vZo6+WuozqAeoNYHzt
+         DHpfkuXuxtQapcItDqhjTH7hkMXd/+b5UfaiRXnw9IJgWBzw1LKP2gIvku+1v1ESwGMR
+         2DBKk2yiwXL37rytTKGcXXTu3sIZkGIuIy6ePKl0CzAeFLBZa7aiBrLEzh5WjmO/sr5V
+         ezMiTE77cG84k+7hLHTje4RZUVgHl7/0b7Yzi72UX7XWxMSHs6uPYBnA6HQh62t1A6ma
+         soCmmbJrAj+ysIVUxVIpcEB0RyjA8E0ApR4eEDzAuHVEpsSzure+qQbL6ZWF6TxrPjL3
+         M08g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797642493; x=1798247293;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=yzKyPTNbihrUaZjZrsl2iqwdQj/+P1LIZD/kFEG3U+M=;
+        b=B4NN5HGqJDxda2ZPAGlEI++oF0+oZPrpAtejtEdsrzceNpRZeuNm4AnzerCir2tRgm
+         b852LiETDzudks7s1lXz/wBPuVj/XjHTAH4EipfXwhg4DfeCXv7lpmLnjxzkQ4AoT6iM
+         L7vPuUDrM61M4+ISx+JADWWzANydHsTHOqxiYwAH+u0rd/FaANXfFBJi5yHsYZzqwTr1
+         MQ1rOjEryAzt0Lxm3CWsmLPuUplv/YhPXEClNbRysz1Px7CfFa8MICXzzxNTkcUMO8EY
+         J1arlacN+yPaTMw7Cdqo2TLsJMHkv+3mxbVr9Y+dUk9bPngXoF50bHtWsNDQVda+sWoo
+         9FNA==
+X-Forwarded-Encrypted: i=1; AL+hErFOS3NpJcMziP5GcUe4n7i6MoqgELg2DV2q1Tx+MYsjtl94Zax3HxzL7M1TaqktLTIZmEMajbbsyQ==@kvack.org
+X-Gm-Message-State: AB4q+uFQ/41WXno1s7k/8Z81TF3BJNepRwP0C6mf067Y3ubkvOvv8CVI
+	qCYX9ILzajRvQM6lBFHi8uN1mlbQVyvTMnVHRbytFHu1ELd1hobZQVgBWvbe/iVRSYiA6fVogj6
+	1fz9FKX4ylqJhZObffxZL6kiGmEpx2hObnItDlclBXHo=
+X-Gm-Gg: AZFdTZe2ieBft8aJSXHqr8+tqKlvlr434a/BD019OO7PiejuT5/xTSnRGhkUcDqbqic
+	2bcexPpGK0K5/V2j30aXtpLRewzn2qwdAw5mj/rqSiWM+zxy1U6u6gF0Pf3/VQRMQ0PTl69vLxT
+	m7A3iHZ6E3e0XxbeGSle1WWjxALejwAM21K3SWwbslDUdyudKsMGOmyRr9GUu8vhomdUpZDcZin
+	M+EBd6s+Mi69EnfFKDmYGeDLCN1f2ZNmtDYUDa1JnIMVhtvhW9KxVnlngmVi+DucEpOSKpQ1FFV
+	b6Bxfh2rGRx+9COdLafIEETYhEVb9/AP68/esCPG1U9YjK79QK4wiSkGiSZ2GtgoqiwHYcVYN2q
+	htjkx30q0aiEaxeB2D8Nsd2J1qYEPFcRqIZaGxFTQMpXzz7Cv1Os+QQTh+wM=
+X-Received: by 2002:a05:6808:bd1:b0:4e7:851c:23f5 with SMTP id
+ 5614622812f47-58542c07c73mr318605b6e.59.1797642492974; Fri, 18 Dec 2026
+ 17:08:12 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v7 5/9] sched/numa: separate VMA placement from scan
- continuation
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: sashiko-reviews@lists.linux.dev
-Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
- David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
- Juri Lelli <juri.lelli@redhat.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, 
- Dietmar Eggemann <dietmar.eggemann@arm.com>, 
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
- K Prateek Nayak <kprateek.nayak@amd.com>, Zi Yan <ziy@nvidia.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Kiryl Shutsemau <kas@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
- Ying Huang <ying.huang@linux.alibaba.com>, Lorenzo Stoakes <ljs@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Johannes Weiner <hannes@cmpxchg.org>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, Yujie Liu <yujie.liu@intel.com>, 
- Chen Yu <yu.c.chen@intel.com>, Raghavendra K T <raghavendra.kt@amd.com>, 
- Oscar Salvador <osalvador@suse.de>, linux-mm@kvack.org
-In-Reply-To: <sashiko-outbox-278737@kernel.org>
-References: <20261217-sched-numa-stop-vma-scan-filters-from-ga-v7-0-73f0f321026d@gourry.net>
- <20261217-sched-numa-stop-vma-scan-filters-from-ga-v7-5-73f0f321026d@gourry.net>
- <sashiko-outbox-278737@kernel.org>
-Date: Fri, 18 Dec 2026 19:43:48 -0500
-Message-Id: <179764102840.3888756.2324771101641925221.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Stat-Signature: p9kiyrss4e3qtiwghse4zz6zbp5czbo5
+References: <20261218220842.97513-1-vdubeyko@coreweave.com> <ayWy1VwicI2CWpl_@linux.dev>
+In-Reply-To: <ayWy1VwicI2CWpl_@linux.dev>
+From: Kendall Clark <k@pentad.ai>
+Date: Fri, 18 Dec 2026 20:08:01 -0500
+X-Gm-Features: Aa3M54pHw-PyWcxttHtAyWCl8KMdf_dfJsi7NKMDxLG7A7pacsbL3HMTT0Rsmws
+Message-ID: <CANR4QdvKWFm3EfhSGuZb5guXqncqNm7gjUu0qnMs9A5VG-FO2w@mail.gmail.com>
+Subject: Re: [PATCH] mm/page-writeback: flush memcg stats before throttling on them
+To: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Viacheslav Dubeyko <vdubeyko@coreweave.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	slava@dubeyko.com, sdimitropoulos@coreweave.com, bly@coreweave.com, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
+	Andrew Morton <akpm@linux-foundation.org>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>
+Content-Type: text/plain; charset="UTF-8"
 X-Rspam-User:
-X-Rspamd-Queue-Id: 15142100010
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Queue-Id: 150FD8000F
+X-Rspamd-Server: rspam03
+X-Stat-Signature: hnuusardjt1wjpb39bpdxk8i7ghk9kct
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797641030-295736
-X-HE-Meta: U2FsdGVkX19OVTFxKAPWDI59oj1S5QgvUc5uQvfGsHik1Yzbj8gJ0TYEXxzKb+YUML8aWgJ3WW5va0oueHQtnl6IpEyR/k3l2UA9w8jYMLfIGRJE3GG00oipHwk3TDipNpKijE02igaeCg6L/l7Ft93mMJ6liT6Sbv1gPwhZwkLsMyY9IDLLljXJ/oCUGORp1iu9DWr7NTevQO5XCPbcTDUbdgakmsHMIC5Z6XIMRsRZ8Yriw1An3gyJ81u+oR4EMNYm2A4MFkWgIZ8D607KqbR77TqZ/ftzN/Vzm6iM8onCX/nrfdHJSSgzCN7tgi4uCF2a73NUbR1vT+vFFL475uz4fvcGsPo64f+/jbIMu5iWCtO1YTelcRdjfmHc0+H39dPxM3ta5abxhBPtfafN+7nWgqDMoahkbNzzeKMmbBFpW7/lRt8jwk5SCxOpIWbz8fp1RjzdZWYSYgZ0JRFzatvCL+TYwU1Ctfv0/ImZ4jGAwTZqTDB2WNuuVTbAEEXDrAB3O/VaQRNE8KvUkvXvz8FnfkIMcND/pQK7bfnYaigsW6fMZ+YXMtsEym1Z4uoFBYZT0u8AMrSIvOUc5f/ZPWSf4ydJzQ5ekzsMnXkaVVUC3NMNgnHdYKtpjn5tjBY6Ge7umJMqkiBxN1rgjEPuPCcA78ZnqRsPL0LczO9WazMeCQ10ufc7BFl3jtqp5+q4dTX/FJWofhOc210iRO9Tq1VFlk1o52uijYlEQBzODAZmX6n5aJnRvmKExvS/fptCAO4g6uLDjSJEQHBdG9wUkF4SuWtMW6ORYCQL6PWyDKVKT912WVlrYz5zTzTySiMD0UyfZo+IfjNYRosRFwCJpADg1yZQil/U5szVprUhAOZixXrHkejX60StSUj8TawGn0pZSescgI7avNo1aU/1/NsxSGqpAWpVFvGeBbF70wBvhcjBxwEX4KK7qlsQt4A5PFNYxCIt5jYIL0NZ8b0
- XyglAC2A
- vf18zZZe/fMJs2daKpbVVqeIqix/LEXVbG4N39MgWJAIn4E8ovALiKEGMPQtA7SxgNW8IS27VjxNdNh71agvxw8k+vb7ITJ6Gg0hSPF4JvuLAgcvOQjWlkEm+CFrDwZTfV+Zq4/C5kXAa7UnNh5PMyWPtfUwHMKEHEbUHSLO2swL+zHekdQxUQbCeaPIUe3/ow1s4+M82+qWLf3B7hZ8Fd/HHq/5ziulyA2aTXak90IzAmPnZ6K5CZAh70oF70I3BNSyjTRVbLolEknlwBY7hqDUaUL85tAyjHQek7VmSV75j11Zzqe7LOkfI4u4Zk0Ec/LVM/uVKLJwzlZaSeUmn1S4x4aSNyzLRUpxKXdBX/+1ylLzvfrMGjy7MU0xuyHIka7urgK35mD8n0ufOR2uyAPRxDAOiR0Wft9XCTGSgKPyTHGcPCRR0HX1Qj9aM67Ho9IlsBXM/GFGIlT0WPFXL6ge9o7LrwOtpHRYIMmAFKFkB00DXKtfrin3XbujSArg19enFTHf6lVecGAztmHtOgIrMsW5Eish1uQfcyWNHnSF+JZWykzbmNP42QpRzlOw0m+5BmrsXVxGX0fKII5w8wG/+Pw==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797642493-115940
+X-HE-Meta: U2FsdGVkX1+T4gXjpU2G3EP8PNRzwAiOkwyACIlFUwgEv08DdfOS9aXcjKoYGQcwcirYDPSEnqD7mYiu5nGs9ZSKpisq6uqeR7e/fogwxChO2jZxyuuj+whFPbxXW8j3VOtk9bj43bOScszPUWOb9c81XIQ2YKhL4YYqzDSeY2FbS0tXrhdUr82V4yJmX6u4VzsD7IjPjH8T66cKz0/Vtx+FIbrK20qHljMPKVHT1dk/JLhygwCVLGxkVi3QgtF7NDqdLYBuWObrJ+Rmtjrox1WXxx++PMhzMJZgTDc1TU5mkERPFM3pQ7EdB1ghQebAyBz/TUFr90z5zy1WWfd0v4flsfG9ILf9//OCXKyijNryEhaEc855nFjQQhzYIoJLmtm1hdi33GVSIcXhLx2B+oPR9vIO+fEL8NHv0i400YDXk7bau43IQNmgh+fmSxxsyMpW+bKWotA7578t8IrjRV2dDIAjij2sENFnkoW6GmEYU2MO3smV+q5ayVKSeD5xUIaUT3uAbam5Xgw5ThtXAsURh94Q+Klgz/dKQos74Tk2PaA0ouQgwoknfTFBZ9MyfzOxxv8sqPjjI0LQjFbk0Mvz2neF9TJFXonTd9pSUa5wOky7qbMXNuM7YU0rbvZknSWV8yLKUS8giYE5ZGGt7COKMIuu+YLbj/vKsH1GQ/7DnCDen286H3gwjE77RfBgqwwvYZujibXl5TP7bAt1G4KSsK7NsEKMqGmnXmVynEvE8jKbPRPvtT2l01BiG658xfV8aYMUraGiIR+04vM6aXOf+2mpUAQ3rB7p2PPb+nX8WYBI6MEdmbuDaPIrGuuCuN9UZymPRLJAz37JF96o5WVIdtRWSDi3dPhqjj0asBSecWXMkQOjwiFvE9sZBmodEWf1Zzx8QdPTgzQeppKyunWzrxEJv3fY6bwojZVtxPia8utCor7Og3DINtys8xMacy0B3LB8lr6vwTF8xUS
+ TG97BwKu
+ XSklmapAiUFsvVDghzGjV1gX4c2vpzQ9/EoxtiLcRLswz3xWE9c5+Sr/ugPyZL54y2ZwER1UyqGSMpaEpDJX9jSTFz2+e5VEA0etm0oKrg6sqauv3vyxwUqYUcW7p9UO4YwdlTFdTcip23ljdFJyzsSLeGm2tLpUnOxrxNSo72X/ekhITHgANFGlTI7dMg6QACAdazKn7C+6ayy/KMQh8FjTGMMHhIUVI6onPO2rtsFn5KoI5aeZqnuwbvO8Nm3HGxjbCam6cSRgg/GIYNoZkfwxZmKyUzOA2d6IbpFWCjuu37ACL9rsqZjeBXUmxH0pvNsRpyQHX73lyZWA7Ig68zWg2FZZ18rinDNV32XKwaaZtrWAZhyYG4BXkpg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -153,22 +144,65 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-18 22:31 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] sched/numa: missing release/acquire ordering for promo_only via
->   numa_scan_offset
-> - [Low] sched/numa: overlapping task_numa_work() windows can clobber
->   promo_only flag
-> --
-> 
+  On Dec 18, 2026, Shakeel Butt wrote:
+  > Kendall, can you please test this patch.
 
-both of these are either pre-existing or partially pre-existing and have
-a very limited effect (once misplaced scan).
+  Tested on db76e4b3b62c (v7.4-rc7) with the patch applied as posted,
+  against stock and against a revert of d9b3ce8769e3. All runs are KVM
+  guests (32 vCPU, 6 GiB) on one shared x86_64 host. Arms were rotated
+  in blocks, and each comparison below is paired within a block.
 
-At this point i'm concerned any fix is going to cause more low concern
-reports than they'll solve, but i'll give it another shot.
+  1. Reproducer for the original stall (fdatasync, then a small append
+     in a memcg near its dirty limit, peer cgroup dirtying 0/24/96 MiB):
 
--- 
-Gregory Price (Meta) <gourry@gourry.net>
+                       stock      patch     revert
+     worst append    1659 ms    31.9 ms    30.1 ms
+     median append   1087 ms     5.2 ms     2.3 ms
+     zero-rate sleeps   2114          0          0
+
+     (Appends after periodic stats flushing only; 7 per kernel per
+     boot, 2 boots for the patch.) The stall is gone. With the patch,
+     the 24 MiB peer case takes 26-32 ms in every boot, against about
+     2 ms on the revert, with no zero-rate sleep. That looks like real
+     throttling on fresh stats, as the commit message describes, but I
+     have not confirmed it.
+
+  2. Four PostgreSQL servers in one memcg, each driven by sysbench
+     oltp_write_only (4 threads), with 4/16 MiB dirty limits
+     ("pressure") and at default limits. Median of 6 paired blocks,
+     change vs stock; p99 is the worst of the four servers:
+
+                            patch     revert
+     pressure TPS          -0.4%     -51.3%   (revert slower in 6/6)
+     pressure worst p99   -46.7%     +42.1%
+     default TPS           -2.2%      -4.8%
+
+     Under pressure the patch's TPS is level with stock within block
+     noise (+-15%), and its tail latency is lower in all 6 blocks. With
+     tracepoints in balance_dirty_pages, median per run:
+
+                       stock      patch     revert
+     zero-rate sleeps  25107       2184      57236
+     stats flushes        10       2216     242878
+
+     So the gain comes from far fewer zero-rate sleeps at the cost of
+     about 2k flushes, while the revert flushes 100x more and still
+     sleeps more than stock.
+
+  3. Our own workload (a storage engine doing bulk durable loads in a
+     16 GiB memcg with 64/256 MiB dirty limits, and a scheduled reader
+     alongside), 9 paired loads: load time -5.4% vs stock (7/9 faster).
+     Reader tail latency is inconclusive. It is dominated by CPU
+     scheduling delay on all three kernels (reader service time is
+     0.7 ms everywhere; no arm showed a stall longer than 400 ms), and
+     the paired p99 ratios scatter on both sides of 1. The host was
+     busy during this run; I will repeat it on a quiet host with
+     balance_dirty_pages tracing.
+
+  I did not test the always-flush variant, and I have no bare-metal or
+  large NUMA results.
+
+  Tested-by: Kendall Clark <k@pentad.ai>
+
+  Kendall
 
