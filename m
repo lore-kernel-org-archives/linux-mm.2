@@ -1,94 +1,122 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7AE11606A32F
-	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 18:10:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 070B7606A32F
+	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 18:29:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jNBz3913
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G+kSUTvF
 Received: by kanga.kvack.org (Postfix)
-	id 32E196B05BF; Sat, 19 Dec 2026 13:10:33 -0500 (EST)
+	id 8EE906B05C2; Sat, 19 Dec 2026 13:29:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2D2076B05C4; Sat, 19 Dec 2026 13:10:33 -0500 (EST)
+	id 8A0806B05C3; Sat, 19 Dec 2026 13:29:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0FB7E6B05C2; Sat, 19 Dec 2026 13:10:33 -0500 (EST)
+	id 7DC4E6B05C4; Sat, 19 Dec 2026 13:29:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id DA8426B05C1
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:10:32 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 5366640E03
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 18:10:32 +0000 (UTC)
-X-FDA: 85561522704.13.7E71B55
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id A1017A000B
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 18:10:30 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jNBz3913;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 58F706B05C2
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:29:09 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id B761A1A0D88
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 18:29:08 +0000 (UTC)
+X-FDA: 85561569576.15.17D21FD
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
+	by imf06.hostedemail.com (Postfix) with ESMTP id EF7EA180009
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 18:29:06 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=G+kSUTvF;
+	spf=pass (imf06.hostedemail.com: domain of shalasheg@gmail.com designates 209.85.208.170 as permitted sender) smtp.mailfrom=shalasheg@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797703830;
-	b=OqZ9Xmy2SFXMiiRuJPXYIO8E/QrjME8fsnqz0fDmCLbdG4jxUX6Mh6aIUFqvDHFLwuYpLu
-	PGZVAZusmSqs9cYg3WlZglqLs3SVjA7eLq5ayNQZKNbHeDsHH5yObcboJM538mLDtQ+tJ1
-	Wqtp6laMwYVdX8LtaOpS27aGSdxMYrM=
+	t=1797704947;
+	b=EHsiDJ125gJJCptr8BsJ+vigzqSMsjA7hZzZljHR3FntFcY57M8qV9MyLaJ0l5bL4nne1/
+	Lgq9a67D5J35pDztJbRlgwQ2+22pIfaKKG70XTo3UCFe7duJbptLB73R5TNXKJE6OxEJhw
+	QBim3WAE0syFBDhYACqw427YOzVugm4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797703830;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797704947;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=dalHwAGS+uSWhbxVd56p5p6jQqgtHfMzjN3Dg20PQe4=;
-	b=uWUZDTfJuJ6kUT/hkDDkJu4hd0w3AuD/LnAIIW2N9jqAD5IjYNP9wzmAAiz6/q11dnb1Gw
-	jiYU5hxDyczvU4ROZr9dcB2M3jBXc9awtQcGTnkgir1tqyLa7e8iRS1Vq03Tx9VweTvgS/
-	GVDLZ67N0r2bTDQdilC4Cnx2VnicYB8=
+	bh=JNSHckLL6Es497HrrEj6l0rfIB0c2g2LNjq9v5EPMSI=;
+	b=h8N8shfnRPCeY8JDFBfW8ODikcmpkyOqrIJLttWqqJhvHa+Itz7ewfAE2cd3DOIrv9p7xq
+	PvH3xoD3Sablcvz4KB5QS5V6ZXsunjv6hyinBNB2w/Pyk7tLLk7x7mN39rnreefdQZi3Sj
+	z2EPSdEiiWOJpR89iemr6O99sdO6/uE=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jNBz3913;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1EAB24074E;
-	Sat, 19 Dec 2026 18:10:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B55D1F000DA;
-	Sat, 19 Dec 2026 18:10:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797703829;
-	bh=dalHwAGS+uSWhbxVd56p5p6jQqgtHfMzjN3Dg20PQe4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jNBz3913LDft/cO0mJSZZsVp7MkdXNQFuJqr0e7TT84SpG8v64/ai9H89Muac4/O6
-	 eEbrMxvYErTJOe3rqdwVzoPgZc2Vlo0KY8KYjH2SMWoRuCdaQgUZBaSdjMxzC4drBm
-	 2yPT3GhQguyHNlLUsJURgvoZ34bsuSE451Mz5zTrtXri1mW4RoA3Mo0QFuF/ZqOh+q
-	 rIC402/dxS3AQgkAZf7Jc7MT/e1+Tt73hGUAruh/sg4OGsDFWOo7fDkuVIMz7Dv1JP
-	 6fz0oG/YbTtL8JdfFlV+gOqI7r/4a/bk85U66s9b62LNKrwKBlBx6ywJelKSuL+6o+
-	 HTIXDcYbpbyeQ==
-Message-ID: <sashiko-outbox-279756@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/6] qnx6: fix 32-bit directory page offset arithmetic
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nikolai Dokutovich" <ndokutovich@gmail.com>, "Jan Kara" <jack@suse.cz>, "Ryusuke
- Konishi" <konishi.ryusuke@gmail.com>, "Christian Brauner" <brauner@kernel.org>, "Al
- Viro" <viro@zeniv.linux.org.uk>, "Matthew Wilcox" <willy@infradead.org>
-Cc: linux-ext4@vger.kernel.org, linux-mm@kvack.org, tytso@mit.edu
-In-Reply-To: <20261218180946.77-6-ndokutovich@gmail.com>
-References: <20261218180946.77-1-ndokutovich@gmail.com>
- <20261218180946.77-6-ndokutovich@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf06.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=G+kSUTvF;
+	spf=pass (imf06.hostedemail.com: domain of shalasheg@gmail.com designates 209.85.208.170 as permitted sender) smtp.mailfrom=shalasheg@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3b04277e6f6so28113421fa.2
+        for <linux-mm@kvack.org>; Sat, 19 Dec 2026 10:29:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797704945; x=1798309745; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JNSHckLL6Es497HrrEj6l0rfIB0c2g2LNjq9v5EPMSI=;
+        b=G+kSUTvF90QrNh8lCUyp9EZdrk7QHLx4CDSblU/NGFSGRKNakGefq04+hmQCqQlpLq
+         /yHr/IKI+2jzqtd+BsyX5ipX95jmblbz8/Fn973PXqD2+sM+xCJi+6rmTGoIuQrb1p3f
+         mMzjC//DbobluRn/0WZYNWTnOg7jEvXvXbvI/ZlMBZUWqy1B8opdOpsajTAGPaz73xK6
+         GlL9wiQbwi68gXqQW3Ln3uciqGTDnSf6hCU+8ydzq1n6/bjMa40UN0GF3PVm4OPhuEKI
+         w8oyq+IWGXrSUmKiP5qWeg7vOeWVwUBigrE0Dmt/jdvcehWmb3pewKsIhtdK9IBlU9OJ
+         iIXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797704945; x=1798309745;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JNSHckLL6Es497HrrEj6l0rfIB0c2g2LNjq9v5EPMSI=;
+        b=fCcGCwUA/L5IfYqEoaHf2UhwG1PK0TwLe8AYWtkA2FzZKCVaZDXyQdUidQ1lESD8MB
+         Nr1wWU3v8S1T75m0gxCo76Ge4T5ZOBJz81LjlKn1SfflRT8vYTwZnnvTqDzTuir91qZN
+         WtBqC85cGMRpxFrt8KMjBo6dhnGkmNB7P2xExuj0W7R/RfgOZeLYkdc3V6k204g0W8gs
+         Vvn/nbt0/ThGCZjRrUdUljcvhJvaHcvHvEpeCTgYQV30F5U4Fi3u/vCF4lXxEPGWFnzC
+         pVmZX2RELHjXu4bfAu7XIEG1diug+PBsdB8WKfqoIzJc0aXXwhqVScW9s2YvrBIr7MZN
+         er6Q==
+X-Gm-Message-State: AB4q+uH8T5QR5OEWc3ClMrHnBmyDbDG/wiB2wjNSHR425mXyezJh73gr
+	tK9ko9+qrVP89D4sbsJk9WFKGBOEDtm8DcBImzbYvuOi4ObaRkVxNntl
+X-Gm-Gg: AZFdTZfAhJtYcMf9wfLunKnI7erwMAOMI9p7FkoO/qfrH655Dp6FDEVmJL6jyzZYyoY
+	/0dTVeL47k5lCt8cbDK2uzUCs39PuX7be4sKxDJsSF21biG697WEBQ29aV2IjaeGYzTMcSbRwoY
+	DDk0bBjqGEnaAefY1VK39st3sKBzfxwRWf1Fq6HJQedroeKCovKEHZTE7O+gZj5XTMgzOdBB2Fn
+	OYYXVjYnB24iQSZwnHcYXzXvNvTjh7ciTmuEmJli60ffBm0mfF0JxCjuPVaWekqr12HICAZ+Uad
+	SYGX1VBLFg9tFYrrhvRSPKU0u+syuAUsnMEHCzyXsRqcY79no0rWlFItVzS8xe5hMCzBDupKrKi
+	lRdamMGh5kDXpyvWCRe1kRvYcXouNAsgfs8UR8w8UO9cQHCa5MFE3bc3hcfZC+3QHycX7TQe7I3
+	HdhpZUs8IAznYSu+FkLi9asWP0plrpNQB51Lq/OTh6ewnExaY6vLaXwA6caL50iA5Q+7qqz7vH/
+	LuOOLM2ShRWN2376HAw4qqryX7P71PVxJReoBr8OCUpm9NLi1qF2dqZ5CKc8IrTZomewu+6q0lO
+	lTx6s+MqCp541khK1o0DyeU/z2YxK49UkZEsRPi7HdmDY6ABpSA5mcMt2mIOJODRede+
+X-Received: by 2002:a05:6512:1553:10b0:5c3:5fb0:8519 with SMTP id 2adb3069b0e04-5c580a33b54mr306282e87.27.1797704944898;
+        Sat, 19 Dec 2026 10:29:04 -0800 (PST)
+Received: from pc ([91.223.70.239])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c580b30884sm409727e87.58.2026.12.19.10.29.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 10:29:02 -0800 (PST)
+From: Egor Shalashnov <shalasheg@gmail.com>
+To: akpm@linux-foundation.org
+Cc: linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	dennis@kernel.org,
+	tj@kernel.org,
+	cl@gentwo.org,
+	Egor Shalashnov <shalasheg@gmail.com>
+Subject: Re: [PATCH v2] percpu_ref: replace the global switch waitqueue with hashed waitqueues
+Date: Sat, 19 Dec 2026 21:28:43 +0300
+Message-ID: <20261219182843.1602018-1-shalasheg@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261209213008.695939-1-shalasheg@gmail.com>
+References: <20261209213008.695939-1-shalasheg@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 18:10:28 +0000
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: 1rus9ghpm6c5ekn7pq7e9pppmqe8axai
 X-Rspam-User:
-X-Rspamd-Queue-Id: A1017A000B
-X-Rspamd-Server: rspam03
-X-Stat-Signature: gzqr8haera6g47oupt1bihtgta8a3u9a
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797703830-627476
-X-HE-Meta: U2FsdGVkX18zrhfwdzxAzeHlICjbeJmiRMsEdIJ3oulaiOg+h7wZGzBhGdJO5Sq2+lBo1nW+6q6LzeSr1ceBnylAXkdppTrBsH4zFq83oOZaLgpHMj07taWoDa7DOH1bYtRXCNXb8MG+25wzCJYAa7Awf4KRXbvWHybOn8HykSx7B2N9gBCs/Jqw/wPkgpGRbS5pEq5bUtVs+LWLdh28rQwbqk4aWgDweo3dUDgxjGdCYrQz9a14JGAQmDev+T+829p+cPhCNSdbVhtK5IXvCjVs/PhR0TrnCCP/QzRuKY2FVZ1tq/SMjgKcX7R4vfxX+Xj9RN3VWz/dvgD9lWAUaQQZyl7OTepiuhDy1cbcy8/NEzw8zNtIE6bAL9N2CNJ2LHFkjD634E5ep/UGUcwFK6HqC/b9snCzACEN7RCDemdWbBpTL5C34Qa6d1yeclH9ctRcn5CYNRQYoR4AZ4tOwjftDC7VJ8uggXU4b6PAocSkHCLFcbOV8VZR+jkRs4rv+RpFWxOy+DFD4iUw56fdIH0Ccdf0yMLXTQDpYr+Xd5Zsdzf6ZGlBwCQt9NJkZ9ki2Wn9qCq2NBM75bkA0dYJM1kr3XVgm0rJSH09DiYN16FGVuk5tJ/EojY1uf39zK3N3VRoxY0MBRVChazaL5kyNdikUbBx0BbAnmlfNl3F6n3QtZ73iI2cjo6n4sSHpIKIP7LFi4I9I0fcQPqqFNh2Un6QljWBh5ShHb1Q5G7/3m3MJRs8GKx+7u3JAj76mEbkEIBcCFLMxhl5KaL0SqjR6uiT9OZQQbrYCLHnbRJfeQGrb6va90/eSBTZeoiJ9tmnK7ZJBkTxRTA2y0CciN5vCJ+d5+E84CWN3Mmo6Da4/eVH97eyXJuVtDvOfq1sb67Jb/O47CqO2JHasDDGoKqb5xwwkVzwUokUW6zTREbBeRjwfT4RcK0K5qsjENVsgQcnceww0rpvaXSwO0CsY1D
- Ge7PtZmL
- y5Mt6F0MbczCgQILCtMrlh53eEYoc+CYP6hIZHFxB6wfjz+4lnpx77VrFNAj48+QoGDW+iUgl4Td05CFTVkZdQ/6GxfWNkOMkNdnng94O1yxUTTuYkE+yeId85OKo+7D2rEC45bapkddTuTSX8USlr+jqtDwsNyd0fsWQUD7zu0qsFQNgKqFqZ9BgRYuhdcdghbC4cKvgCM6ejh358aX5A3JaKxNRoX0BkCd2n/xOAqEzGamEHc9uU07qc4Ylj4dZqQdmxmzVORfixSsjWE04nBhj3aygLppLMY8To2kEfyPfTA2XcplClk6ui0F1cDI0/W+9SEUqxZeNo0BAEdmGQQDPkrUY7lQF4mO26o5sAF1mcG0tvqGTr8oxISHtCY+xyTNzuX2vTrc53Fyd5RI0i/xTLq8l3gDxO02iRRrV0JrhDE765t9HoAKSNe4DlRs2KbcaqFjNkxAmKBG2IHqhjc2svg7nG34gIJ11CfYw5g15+EELTibHytsvpCrit9b7HS/NpqGPbfSlj9G2d/8QacBt7Qoxwt/Ty3b60MBs0CBhrrPwJ985DwGQo2VhuiJEnxBpYApF7iZ3xZc/BniIym0Doiji6PwHIZ95WOzwSuGuasRyjz7o/fXoUm+W2lVtZ1ROgjLpe6BtEW/tunU6UgyuV8RnIo1nrv5o2+MS9VWZrW2D9AEu1exSOWxSZ91zp/umU55ZgVPW9/VOdy6lzDdJa2sfskqpHk8o9ZRhRQRAVpLju/OqbiOlbxIkWcCc5brE+YEHKDIkZOxaEwDYVCJMQmBsOCj9Ye84pvXz6LGKp2eFWMG8pUH4nP7gzw+3Lq787UgP1Puy/Ulk1OF4Fk1cYQ==
+X-Rspamd-Queue-Id: EF7EA180009
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797704946-444347
+X-HE-Meta: U2FsdGVkX1/RdrEW0t4Q5/BxeuOx4hTG7oBUlJVfF7Jy6XPqNxkUXTa/ND9J4stBsJYcU/1bGwJjPyRxKQyHKQRgwRoH5M8f8gkuWpWwKBnO+4ZK36yESk2zuCUr6TCF7N4jM+KT8e8jWQMguN9LRoYs6UFAq8nYrDaa3K91uYxlmykuOm7lEKqPMmqa+88BeFJi83cMakX8P/PFKC2qbOANrUTIhSCR/wwL+Wt4/esB1UGtfoFN6OwATkkugKCtYe+unZ3+KsZqP4F9yIZxkHx6U+iDlYgLH/0Zd7cEADv2sjg/CoiVXCpswLMP8v2RGbN7SxCb4Bhn33DorIPtD+N7rivk4v2l2VBKHEfFg7PVPqJYluX05sVp2t0laL+y6Blm7bxbeYZySyJgtRs1FyL1kxCVfTiw2fJOa9HyK0IDxVuAB2euonF/0qXRT+mTLYyPngNEop+JG02WB8h8RxlBScx+R+NmKkZDLpgbJ8n7eWtyPbao10a88Hn/PsdkbEW9dTXyS9aGPHjqRSEQfl8BcyEY4E6aEuFzM6oGzF/C/vDJ0EN37gcQYfQIwAeQ1/xQugUsWhZaE0wbhqhoKxxCwNcuhjQUjqiZz1XjadvScU9htaU0mi8RDdGrGqI4nvzNvIxGN3Kyk4QeTcglNIuajYlrUInIPTooC+4iRPzbZCy1/UxdIjERUtvq+ZKtdvkxMD0CJ1IuN2V7PSFcL1xoFAkd4XHyi5LBt7YjK/5wxzjvmd30A/67Mc2cK4VutIQ6TKtZURFYJfqytCcLd/pr5jSR0zCyVB1M7ViVoKgFmC49x1Hl5mjMzV/IV2fX86Y2J3yan3WbM2qdQe5nJe4pDB2myYrMhw7J9U075SwWT/46Y9PE7qJtEVtgEbSYjs9HqvAabatFrmWtS8ds52dvRhgbD/kwqUM0N7bZ0mPREfesAT1h2HtQWWQoYq+gih1OpWLMn990Eu7WzwX
+ Ox6Ow/JU
+ fW6gd+CUKxwwgyNzhTYPP9yBQdOCaAp+F+Pljqqw60io/N1nywgEsbYkX/5/VqqZPzEwnPOIfQTOMh+MTlnX5N+2Xl5Pnf8pvO+j9lHsd3RcBFUNuuYEbAnXJ9zSpDcFg3rRyVRamZHxc6aqiLOGijAVsN7Yb+Gxtt2QN+Jn2NoBXMX7CHdzBUgEdp6EoY6BCjGIMUcsrKVN0UjasgolSIx4VRVNRj+dc/NXvzvXuww3vZH1AVKq6PiORAXoL28W9QHNj0qQtNmdOsLlwfpl5BBAxIOx98HJHMhlJggwEplcynU95vx4ERkSo1OOk4p7TupYLbwmDsj55LK5Y2iVYtz56xM8+T5wdxMd5418oxnXL4Zv5TFVyjwZIOyx5U3p1wvIA+F2EPB0RdlrIfYLM70ofxLBR2ZPCm8ZSxm21fJfn2pMrJqCw06dS5AOtEWcZahwCKjbsXkSTY72S58oxpyhlu/MFmrRRfbkT+PauErE3b/xtpvBH+dKkwxf598Fc2WgWpVFCr5ddkWXk0U59Tlufne/9Utt7+O7lnnAELPGYf2BuEKKIPapCa36IvCJgmDjpUfLRVRfrEYd7bBkAcmTuD7LLYuvektB13/8rliN02Ps2uY0RMqvTFx6Zp3HTrspPkpYeFfVapH9y0dhYaoY5iK+f5oZq9ZtpPLjJDzGhIzFkCHvsoZnopOjuErG8JiwzRu8kh5M7ip5mGcZsl2aSr5F5LYR94O15tEXd05EeVUNnAMdWOnq1Fg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,64 +125,11 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] qnx6: signed 64-bit underflow in last_entry() for negative
-  inode->i_size
---
+Hi Andrew,
 
-commit c74506b7b70db7b7d48c87cce8a0188d04db0b53
-Author: Nikolai Dokutovich <ndokutovich@gmail.com>
+Just a gentle ping on v2. Please let me know if
+there's anything else I should address.
 
-qnx6: fix 32-bit directory page offset arithmetic
-
-This commit switches last_entry() from unsigned long to loff_t with a
-64-bit page offset and casts n to loff_t before shifting ctx->pos in
-qnx6_readdir().
-
-> diff --git a/fs/qnx6/dir.c b/fs/qnx6/dir.c
-> index 56bbaffe4b444..165a41351d558 100644
-> --- a/fs/qnx6/dir.c
-> +++ b/fs/qnx6/dir.c
-> @@ -38,8 +38,11 @@ static void *qnx6_get_folio(struct inode *dir, unsigne=
-d long n,
-> =20
->  static unsigned last_entry(struct inode *inode, unsigned long page_nr)
->  {
-> -	unsigned long last_byte =3D inode->i_size;
-> -	last_byte -=3D page_nr << PAGE_SHIFT;
-> +	loff_t last_byte =3D inode->i_size;
-> +
-> +	last_byte -=3D (loff_t)page_nr << PAGE_SHIFT;
-> +	if (last_byte <=3D 0)
-> +		return 0;
->  	if (last_byte > PAGE_SIZE)
->  		last_byte =3D PAGE_SIZE;
->  	return last_byte / QNX6_DIR_ENTRY_SIZE;
-
-[Severity: Medium]
-Can this subtraction underflow last_byte when inode->i_size is negative?
-
-qnx6_iget() assigns the unsigned 64-bit on-disk di_size directly to
-inode->i_size without rejecting negative values.  Unlike qnx6_readdir(),
-qnx6_find_ino() does not check dir->i_size <=3D 0 before iterating up to
-dir_pages(dir).
-
-On a 64-bit kernel with di_size set to S64_MIN, iteration n =3D 1 gets a
-zeroed hole folio from qnx6_get_folio() and computes S64_MIN - PAGE_SIZE
-in last_entry().
-
-That triggers signed 64-bit underflow, trapping under
-CONFIG_UBSAN_SIGNED_WRAP, and wraps positive so last_byte <=3D 0 is
-bypassed and last_entry() returns PAGE_SIZE / QNX6_DIR_ENTRY_SIZE
-instead of 0.
-
-Similarly, (loff_t)page_nr << PAGE_SHIFT can hit signed left-shift
-overflow if page_nr reaches 1UL << (63 - PAGE_SHIFT).  Checking
-inode->i_size <=3D 0 and bounding page_nr before shifting and subtracting
-(or rejecting negative di_size in qnx6_iget()) would avoid both.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218180946.77-1=
--ndokutovich@gmail.com?part=3D5
+Thanks,
+Egor
 
