@@ -1,93 +1,112 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 86328606A32F
-	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 12:53:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D6524606A332
+	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 12:54:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V7dSCvIK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eq78NnY/
 Received: by kanga.kvack.org (Postfix)
-	id 7F4946B05B3; Sat, 19 Dec 2026 07:53:20 -0500 (EST)
+	id ADCFF6B05B0; Sat, 19 Dec 2026 07:54:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7AAB96B05B4; Sat, 19 Dec 2026 07:53:20 -0500 (EST)
+	id AB49A6B05B1; Sat, 19 Dec 2026 07:54:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 695876B05B5; Sat, 19 Dec 2026 07:53:20 -0500 (EST)
+	id 9CB426B05B5; Sat, 19 Dec 2026 07:54:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 4787E6B05B3
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 07:53:20 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id C8B5B1C47DA
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 12:53:19 +0000 (UTC)
-X-FDA: 85560723318.10.05878AD
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 2D0AF1C000E
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 12:53:18 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=V7dSCvIK;
-	spf=pass (imf18.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 4175C6B05B0
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 07:54:11 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id B86901A0CE7
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 12:54:10 +0000 (UTC)
+X-FDA: 85560725460.13.CDA282C
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 1759E140010
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 12:54:08 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Eq78NnY/";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797684798;
-	b=qwZ1qtVC3LAy08NKfrWkLtKgHJbPY0jpeXh2IG0JzC14LjCYTgg3BH2dJUYaveN0oQAnho
-	Hhn49nQgOrCW2IB5kFd8SS10x6J3jQr0+xhaR9RHzJX0Dv+SZxvt5J/cvNK/GX3NHHbXbp
-	D0UM1WWUL03ezhDbzsQw3GtCniN7Oyk=
+	t=1797684849;
+	b=hVtd/artA6XbrCIM5WcANV0aMJUS/6aZtWCi/7nTayJpMPp37xEGrhfBgh3i4zH93OJuED
+	0EcowHCuuw5qoAjctNM+Pp01ryMSunkvHpg0oAYuHZtNcL40HKgKHKcbn6QaIo1kYiopnB
+	5yaSKk/LAerCJpliTtQAat2OCE86/ic=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797684798;
+	s=arc-20220608; t=1797684849;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Gj3UwnqUSY1TExCF+e70qHxTsq/6OXH7r5GdFMkt1Ps=;
-	b=GSPhWShqd4JiXWKuG156sUFCTBzLJ5TcohdvS7dxFbEoiWK57YzTaqWX2u1oCJtEAvKLwh
-	5bfJEnseplq876mhoL1TAn87aor2Uthv3Lf8C2U/gpy4daiZ+nGeM2TBJX8t4862Yo6lrA
-	d93u2AJy/HEh1lqes9atCNvjbe3y8XA=
+	bh=VJKRZ5wFJz2SBRjVnj5gtlwMHkj4Gh0D5ZRyHYU0ZYM=;
+	b=7QLRF7lefwBUZg8Xgcp6NpVy4jsWiKAgHXAoJnctA2KMapArNfC2qwN3xp2J0kfG5HuDQc
+	YnNBpIUQBkH3akuHt+YxfKgyFOKYgTAuRyQVz3f/krOztMh/kUpY8OT9k+LpebGNU8DFJT
+	xC7F3TE7Lv1cRKjbbNQ80o8JjnxMxMs=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=V7dSCvIK;
-	spf=pass (imf18.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Eq78NnY/";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 76B9C43E2E;
-	Sat, 19 Dec 2026 12:53:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E930A1F000DC;
-	Sat, 19 Dec 2026 12:53:16 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id BBFAE60222;
+	Sat, 19 Dec 2026 12:54:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28C281F000D9;
+	Sat, 19 Dec 2026 12:54:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797684797;
-	bh=Gj3UwnqUSY1TExCF+e70qHxTsq/6OXH7r5GdFMkt1Ps=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=V7dSCvIKhAMA6CUv8b2upN8giuESTNNudpyFHORDonKdltRLjU3R8peUMC8098sS5
-	 DV8LcNm1R77clvIIJ60jvi7p9svtK15GcCyir+DzMfzusKbNwdXc5W1dXIvMR9iLDI
-	 9AeCEnddWzu6XNbJLntj1GFfrDTqlDkstG13g1s+NsJKlTbZRe0PhKuYmt+gNs1Jci
-	 8wvo9OYLK6Ie3bhNFMoUAiKt7mK1cWIpemhPE5rq/KwNO9WOiRpwuscUVkAvUDaJwR
-	 /lt0JYouy7pyd/6LCF4bKFu89+Mcq4MYokOPhAko13qfCrPr+oIEnhBJLlMjWHyYX0
-	 69Y8M1qsHBxeQ==
-Date: Sat, 19 Dec 2026 12:53:15 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Hui Zhu <hui.zhu@linux.dev>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Muchun Song <muchun.song@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
-	cgroups@vger.kernel.org, linux-mm@kvack.org, Hui Zhu <zhuhui@kylinos.cn>, 
-	Yosry Ahmed <yosry@kernel.org>
-Subject: Re: [PATCH] mm: memcg: remove the redundant rcu_locked flag
-Message-ID: <ayZ9uWOscnO7Xlpt@kernel.org>
-References: <20261217071515.382495-1-hui.zhu@linux.dev>
+	s=k20260515; t=1797684847;
+	bh=VJKRZ5wFJz2SBRjVnj5gtlwMHkj4Gh0D5ZRyHYU0ZYM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Eq78NnY/9GaKT/+mS73jTI/58w4tVvl4YJGv+Zmy9kbjdR9J0Bgll+uHKKd8HAgv5
+	 Dq2+75FH0UjU1UdC+NxSv5KvwybsYQ5ETPrE63RnsiphwRq2B7/Y57Kqh9M2vh2UzQ
+	 MH9tj4fMU2ckrRSU/OXn7ZH/iExZ1Qr4HYFkLZU9Qv78FM1hLiCx6BXwXEFQAYMaVe
+	 k9haUYGVNrgU7qiKsnix5OajxXp5ExqU10jg3eeNy52fokbNlR6U4AYelWrWwRbtcX
+	 bh+OIDll5Ed2nYIgwMlodljlpTTWq2t3Gc2h+c4ii05WJVNNozzdvwx1zrhyeTQCHn
+	 wlpYfC/Y2zo9w==
+From: Christian Brauner <brauner@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Christian Brauner <brauner@kernel.org>,
+	"Linus Torvalds" <torvalds@linux-foundation.org>,
+	"Jeff Layton" <jlayton@kernel.org>,
+	"Chris Mason" <mason@kernel.org>,
+	"Josef Bacik" <josef@toxicpanda.com>,
+	"David Hildenbrand" <david@kernel.org>,
+	linux-rdma@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	"Alexander Viro" <viro@zeniv.linux.org.uk>,
+	"Jan Kara" <jack@suse.cz>,
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-mm@kvack.org,
+	"Jens Axboe" <axboe@kernel.dk>,
+	"Heiko Carstens" <hca@linux.ibm.com>,
+	"Vasily Gorbik" <gor@linux.ibm.com>,
+	"Alexander Gordeev" <agordeev@linux.ibm.com>,
+	"Christian Borntraeger" <borntraeger@linux.ibm.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	"Eugenio Perez" <eperezma@redhat.com>
+Subject: Re: [PATCH RFC 02/83] net/smc: don't reuse a receive buffer that a pipe still points into
+Date: Sat, 19 Dec 2026 13:53:56 +0100
+Message-ID: <20261219-unwetter-monument-chemie-a004561680e7@brauner>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <sashiko-outbox-278551@kernel.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <20261218-work-pipe-mutex-legible-spinlock-v1-2-363587629cf2@kernel.org> <sashiko-outbox-278551@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217071515.382495-1-hui.zhu@linux.dev>
-X-Stat-Signature: 39eq9i4km8mt4seuhowgbbjqgc9biixy
+X-Developer-Signature: v=1; a=openpgp-sha256; l=658; i=brauner@kernel.org; h=from:subject:message-id; bh=VJKRZ5wFJz2SBRjVnj5gtlwMHkj4Gh0D5ZRyHYU0ZYM=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJn5m9UCZnawueXbJeqoDhsI7YE+MXQNGnYU7m kAf0J/7iOuJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayZ+ZgAKCRCOsFbVPuyx Lf49D/0ZkhtUMNVPtIh7W/y8mqZd3gySxtKBE8luS5RvMD2nTmWtxrabuTN8510BxjYOMfi+RMf JK+gwYeLHbacHA57KqA6P9bqgV/NmeKZnrNciM+ZqoLZMBxgdsLrqis0g73nbW2QoaG0jJJg0Km GWWMULB0WaMRX9+IeWf/onDfFw2xgKKPKrmm5v2UE+HUnsd9hr1m6qq3d4lQs+IbvDjQxFTzLgz ZHJURVIwkWH4/Rl6aHVXMZyvPvRPO9kxcGrv0kbrE4BG40H686+MxgL34yoNN6BFm4Jn3uR2mt7 H78VZrg/ic3UxsJ7gAw2XdtF47hwjiHRzcQk5sQ+4JDwcrOLGRBChvo5wzPMB7YxAEFuXSLo9HP bCP1aLnmXaGgOB3KiTlxQx7vYfBu2NX1wvULEr7yNWfA7O9Y0aV6KEpWZXzJWoV3wbTgvHd0622 UmAPoRvwgI5RrbxziLVI2HixFpVqr1kvW8fZBtzwRvPz8zGMNqKXrWPt8t6zizWreL1JxH7+Prf xgefM17eRKd9HyflDmleAEqKNI4quBXtiatj7jOUG9qBzZvB2cS959b+ca3RNbDi35mDAbtxW4+ FJukkvJSfmA2+CxOXWAr2xtPAGBzVtIsSLGI2V6gDblqdn4AoBWTCLMkcznre54Sv379FyRkAU/ T4n
+ 1fSAWZoC
+ e2xQ==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 1759E140010
+X-Stat-Signature: 71esztowqaqqwjxotooisnrcn1yq93n8
 X-Rspam-User:
-X-Rspamd-Queue-Id: 2D0AF1C000E
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797684798-82182
-X-HE-Meta: U2FsdGVkX18V1zhr/2JHlIpegKVAzig2/AiT/u84ar5og4lgnReJfB0+XbtefYiDmAY4lcN0i2RpFpvNQEtbqOS52pb3bGTtWplDgf8EpDaPUCtEmHoPaFpnCnA688SIX7R/kzSkcp9Rj03c3UWykezwgemhgiD2jupilxhnPJmxP48zcrp1hkRxJ8i3cbJwCFh0xmp2MYchXb7ddlz2Elj94ePgMFudd4wwxeNUCagp4pH5BaAuVHib8H8xpgmM/JSD/LrNn6/72y15PCcdZehyxIEIH/cttUNXjouYsBVThLMkS/MtHKl4k78oqnueAe1KgNeyUyWSzbNiWeWKuy/omqcwvOvSSeCOwW70A6UwDdGKdBTGCG/14Ca4mWa8B4MmQVB1a01vtqK9TfDFYzqGCo1LCCogYJ5I5Lmjhdq3IJSS5eTj8g1kIWlu3FL3/LzJZgpd1lbCQoaeDn5K3s6y/PQnDOtS60nFXzau7xCogfEd6Zm/s1Zo9XRweAXYBd5zVNO3MdEIMBtnRokiIVupLAzip7WMQAZyCTkCZ4b7saZyVMHsTnX/YqokKpqzXbYET0jv5Xp8vAvC4Ojt8YiqGk1LmgeJZ5YlPg5sWan9Zx3y6WtqRPBTXOP/YQsXiuaB0+VdutHBHzCWe86N0F/G0xlwTVC2AfpdKJIL+wxizD6eT3uHm5nG9c03RVuMNp0YbTz20w7w/yFWAC3J90AFK5dpRX6oCkZmnm1fnbnxdHrwKV2mTm+3M2tOMHZUmlyA8D8uD5odAj/op7jVyQD+DKnzErC4BulDhrIszLreVMzpdia6uA5aod4gyd0xeviqH1CE8Qn1Qoc+ORh+mcaY5Vmn9EGQr22PsmrcI46D+8KJBuui1/R5m2hthlqyBZltXlAonU7Oi1Ib7uQJFhaDYqONi0OPm8EWHvQgsMTcbILN7NJFFVXz09AghqeEOnhf33RPwoW19L3E7we
- vXkdu/ip
- DTH870zWLNBNvTkERD9VnwiLNTikk/3FQhZsC8sWShpV3D4Ufw2EojACP1sVLYeT5mvzUEzhEfM77DOHzIfT3akJOk8fHTE/zuZOctjZFPhXHlfTjHuWLUNHVdfEplv58PvFlC08ym47hvJJ2rw9zpOTGPkBy38X0I+/IPgAnrlOLI1hmmYZ1WkutAG/jnfyiiQhGxjYgJ45hsMXY4h8vsLxbpW7mHRHO4Mx4rW8N+zYkr0UwBHYriOzcnRVhEC4PrGTRO/7q4yZUZaWFxGdTPq5zI/dyBLMcJ66aPccl9syKEYg8NZo+yUNKF06R84M/rxfzulT46E0ZshX0/zd7KWbil6HY4t46KLLUw+GRQ9yxMDcQOR+JNepTaoSj5rrno1QdOiU0k6ING5K0hmuttu9dhkUwcwQE1ZQRDDZPTyW9sgO3gZabejUqYc+HYhBORBzCvR8WfdYXqatm2OA5eox+ymdeh8t4im4E6z+JXYhsOWZQLtZXv1K3gdSt6/H1YP5HcTRP1Mc2cABmqwMsupBktczqDtHRHIoeb+JFzTWecZugn1dSTc2kSnHJ/w1pCypC
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797684848-403793
+X-HE-Meta: U2FsdGVkX18e22wuAURw32P3McVctl6DIQtl041DXrAYhYwivPtXtob+lKKyij5YMLjGEOOGDVdZjaJsNcolf+jIM8ozHzmddlcUeZOhwtFYoX6EqJ5FtynpqBOelz45jJwwc5o6ijF3Dv66yU883bsvYgAGytjxFNsnDI/wRldQiGucy6XVHGlh4CXqly7gOWBLQBrLqWc/yxe2NXO8c2kQ7AugVy+7OaX0PF1Kzp/we0Wq+f2LnUGyuRwvQVuGGz/e1dOpHxqmGilnMYoLJyUx92TWN41Bhmeaadfe/F5FrYXvcsKaIL+CtOSbzMtySIsfwS+qkIHi0rF2fXmehuwldLv0W+DAPTAie+691CReKV7unageRBamAMksWQoHnPHOQTEnZ+RN07KTuD5XMw+zhHqQwv98wtvGaReHHhgj9FUnmdnqnQFguYo58KjLCyxOBKkfnB3bF5Sx/hdX/zcKYY+zVrtW7hVN5vcjCsVwUMTuAZ8p81IFPZIpuN3yab9iDbtYgLlFO22ftOACh7pqpDUkFJDBgAq8KSnpA9lhFjQO4spuoOkZSiXRkRYNJfV3SSJXlVACj5lh6b0i2GDSoXZ2WtNTGlJxU9lspRx1UDQemmBkyXqQall40rvL/ct9yYeNIXxi6L0zqSLvbXLkSsyUVXI3OnCFeF7eG/sNGVa7+gSwnAqSYB+l/qoIc7yH5ox3czP44NRZJV2RaJgwt1eQWyAhjzHhyVcLhvA32avHwrI4OHTCAvNnDMEItdKoqhc/NO0ZyTXpHgcX0k6WB40POeaTQyh/JFgg15pbUpsMxhlhpzE+KTEO6+G4jYjixO1B5v4gywteOXJyoJ9lDeyiBcEjLoyd8sTz6ghcr6E/TJJsmXiEOLWk1Iaab0dwGuEhAO1yjeFb1E1rCX74YFP4i8otwVOIJE2F3cQpw5yCyxp83h8kj4UARD1yWphg/AwcCEnWO6l7dFz
+ TXqpVNys
+ D6Glh4Wjpqq+8tW3jw6KfEvYExpjeQvclDbNNyINjf+dshZa1UoSgVfQ3tZj77w1EUmBWWgUubtgDKQDxaf8ngJFKEz3+XCk4NnW31bLuSq5akQ9/cmvy5MDxinKkewRegMEv8hFYRUzhPQDM4vd+DT4jSnG9OS7twt3mTT8zebGYKWnoTSUSv44DeHPLqhKLONaofdyAuuOaXfHLnj0/PYfaVyX4DDkmFblNJV79HapKG4hoMZL8TndYdTE+7R1wz08WgrL1ph2nLkbr2nbifYtyVSxhNZSo5dGzg1dC62t7e//ZK1ROT0CDbws0FbhYBfwI9xSoLKpV6nrhOzcRVKQV8dzaDtTUesaWszCVL36mkreFRmCWaBuCx6vNilqx/g/GBcVH4yJOZSQmbnchp0vSyswZiToMi0zGzac2ViByLor+dhAMhrvNRbD38MeDluYZAXyDsUowkpvZFnki7kkPVX/qCEwRhQSI7eeHRJ+x6UmB2njoJJYq8f1fl3a/Ak4A
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,24 +115,19 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 03:15:15PM +0000, Hui Zhu wrote:
-> From: Hui Zhu <zhuhui@kylinos.cn>
-> 
-> get_non_dying_memcg_start() now takes rcu_read_lock() unconditionally, so
-> rcu_locked is always true and get_non_dying_memcg_end() ignores it.  Drop
-> the flag from both helpers and their callers.
-> 
-> No functional change.
-> 
-> Reported-by: Yosry Ahmed <yosry@kernel.org>
-> Link: https://lore.kernel.org/all/CAO9r8zMkr5YFCXzJcK78uY+gakEsX4DSSOpaZOH=aefO9_sLqA@mail.gmail.com/
-> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
-> ---
+On Fri, Dec 18, 2026 at 07:41:21PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: High]
+> Can smc_buf_discard() race with smcr_link_clear() and cause an RDMA
+> protection domain use-after-free or NULL pointer dereference?
 
-Looks good to me,
-Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+This is correct. I'll fold that fix in.
 
--- 
-Cheers,
-Harry / Hyeonggon
+> [Severity: High]
+> Can smc_buf_discard() let an unprivileged user pin unbounded un-accounted RMB
+> folios until host OOM?
+
+Yes, the whole buffer stays pinned until the pipe is read. But that needs a
+change by SMC maintainers. The obvious is to keep the buffer around until the
+pipe is done with it and reuse it then. But that's more than a stable fix and
+can be done later.
 
