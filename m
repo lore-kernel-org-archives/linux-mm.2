@@ -1,100 +1,112 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 45612606A333
-	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 13:00:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32562606A332
+	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 13:01:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ud9zk9yT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBJmQkm9
 Received: by kanga.kvack.org (Postfix)
-	id 40CEB6B05C4; Sat, 19 Dec 2026 08:00:19 -0500 (EST)
+	id 40F576B05C6; Sat, 19 Dec 2026 08:01:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3961F6B05C5; Sat, 19 Dec 2026 08:00:19 -0500 (EST)
+	id 3E7626B05C7; Sat, 19 Dec 2026 08:01:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 25EDB6B05C6; Sat, 19 Dec 2026 08:00:19 -0500 (EST)
+	id 2B0206B05C8; Sat, 19 Dec 2026 08:01:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id ED6456B05C4
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 08:00:18 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 3D167120CBE
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:00:18 +0000 (UTC)
-X-FDA: 85560740916.22.6F4D7D6
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 066F76B05C6
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 08:01:35 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 38ACC80CF1
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:01:35 +0000 (UTC)
+X-FDA: 85560744150.19.BA12699
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 9D161C001C
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:00:16 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ud9zk9yT;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	by imf25.hostedemail.com (Postfix) with ESMTP id 6B307A0018
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:01:33 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oBJmQkm9;
+	spf=pass (imf25.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797685216;
-	b=mGpWJjxFVL3DW0pu/kW0J74hvdpB/VNxQFRqdHZlT/b4ByxbRWYHUkVFvbpxaykPrVhUjd
-	1rfdkxzeXqKX90vFKDvg4q60PLaBJSoSXEWhIyFokW3T3/h+69n2oQFNDRkBcnu+p9fSWL
-	Npq0xEIAskt5vuT+o4+cp9FVXYBSTRE=
+	t=1797685293;
+	b=jl9RzNsbZUGIXE1V/Dx91VdbZlh1ZdVrBOZme+nVr4fJ5H7qaU0L0pM1AwPDV3GzZqVU7b
+	jN2xiDHWU8RxYRzxBYR22C9OR8iDRtQNWuo2MjNIkc2SmFqvuDkwUKdez8f7WJUcxXxCrS
+	5nW7272GY4zsdfjNzSLsEcbAuaDK0F8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797685216;
+	s=arc-20220608; t=1797685293;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=lzMnY9FkM/FNFh0txdT/JFaucfGD6ewEC5ebC1Gn8G8=;
-	b=zix/x0m4zw9IFMdJJNyedZFMtpjN3plCGiHo0wzy/IJ/YKHWBun2nqzCv0wsxgATABi7TT
-	nxnJugk97A1aFO0d05lpLfRuYd5KOu3v3Esn59tiHHvVB0SyXitnlb+AhpI0fzKiGmMacz
-	cc/+S/YzBiR/NHL2mKEXr4StnGVe0zo=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=3TcHlvDId1nS1L9n76S8E1noVnmOE9DdbU05gz3dO+0=;
+	b=hI6QsheEM+WMav5YrJjT5g7L6pFns97J1/Jmthp/nKAuwyYVkp+Zhnl1+DUOGoVZMDXP/2
+	1lcjeK2Oruv9xcPHOVqlvlvtwV0RsZOBvhvb6rI7pyZpT/34qFmY/rdxNYMDASVjnqX38U
+	RamIVQYa8aSf+D5Mp/AlboC5spHaqgg=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ud9zk9yT;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oBJmQkm9;
+	spf=pass (imf25.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 164EA602CC;
-	Sat, 19 Dec 2026 13:00:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AE091F000D9;
-	Sat, 19 Dec 2026 13:00:13 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D6632602CC;
+	Sat, 19 Dec 2026 13:01:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 460DA1F000D9;
+	Sat, 19 Dec 2026 13:01:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797685215;
-	bh=lzMnY9FkM/FNFh0txdT/JFaucfGD6ewEC5ebC1Gn8G8=;
-	h=From:To:Cc:Subject:Date;
-	b=Ud9zk9yTbhuH9beDNSmO7etmTw+NYgZqvVtj5zcoo9rZWiCdVbGiXiUy5ntNGe4Nh
-	 igShSa7XwYmy0ITiwjSRD4xCVb/Gr9jzofmMMvK4TF50FWky4hD9aCBn85YuSodLz7
-	 CEItnieA7oLsdPxvACF8kX8mZnL3IfdXOcY16eDnCjxrWkWHbq5rBEaB+8LkHh1z31
-	 srCrRirwN0OCDkEYPteLP3dLMjCcRFKvgzE/bh2KfQfyICoIVO+yJAmvDF0ywOxDqO
-	 p2AsT3qXR0GriL3a9+PepPhkrCdNvcrZYcuxVW1rtTtIKHWCZXXLJ59LHeBhzM7P4S
-	 4Yu1Rxfa+XlUA==
+	s=k20260515; t=1797685292;
+	bh=3TcHlvDId1nS1L9n76S8E1noVnmOE9DdbU05gz3dO+0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=oBJmQkm9QpTsQl5GEEvCxJaagVPohburWu+t2ssTlb0T94GKPdP+sXVSWPbUG+0Zs
+	 ats8uVwTItXKr9GDX7+k/8p0FljcbZyOOOtd3J11Ko0i2dE43JljRzMv0VjQEUjde4
+	 oviaNAXRax7sH9wm72+aJUEWV/NX5xgOtO8pxB8JDiQ6Ke/M5LwL7Jgl/z7GfhaQ6H
+	 mT3/bXNARtRzRlJk6f+JR/uqNMZEMdXeP6UkPGTlHCmAr7qFYOB4sdJbt4YUde8Vee
+	 bDh7hfSw2R+2CKyfDxDQdD4mCytC6oJG4S65q6LZa9paLDaNKG9Z6H79rDyq9Ozp/h
+	 ObvICeo4+K8SA==
 From: Christian Brauner <brauner@kernel.org>
-To: Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>
+To: sashiko-reviews@lists.linux.dev
 Cc: Christian Brauner <brauner@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Muchun Song <muchun.song@linux.dev>,
-	cgroups@vger.kernel.org,
+	"Linus Torvalds" <torvalds@linux-foundation.org>,
+	"Jeff Layton" <jlayton@kernel.org>,
+	"Chris Mason" <mason@kernel.org>,
+	"Josef Bacik" <josef@toxicpanda.com>,
+	"David Hildenbrand" <david@kernel.org>,
+	linux-rdma@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	"Alexander Viro" <viro@zeniv.linux.org.uk>,
+	"Jan Kara" <jack@suse.cz>,
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org,
 	linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org
-Subject: memcg: kmem pages freed with put_page() don't use the per-cpu stock?
-Date: Sat, 19 Dec 2026 13:59:53 +0100
-Message-ID: <20261219-unstimmigkeiten-kuhhandel-revitalisieren-9c98f7e12a92@brauner>
+	"Jens Axboe" <axboe@kernel.dk>,
+	"Heiko Carstens" <hca@linux.ibm.com>,
+	"Vasily Gorbik" <gor@linux.ibm.com>,
+	"Alexander Gordeev" <agordeev@linux.ibm.com>,
+	"Christian Borntraeger" <borntraeger@linux.ibm.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	"Eugenio Perez" <eperezma@redhat.com>
+Subject: Re: [PATCH RFC 10/83] net/smc: don't take the socket lock when a pipe buffer is released
+Date: Sat, 19 Dec 2026 14:01:22 +0100
+Message-ID: <20261219-wertzuwachs-baukasten-pocht-f32dcf24f196@brauner>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <sashiko-outbox-278570@kernel.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <20261218-work-pipe-mutex-legible-spinlock-v1-10-363587629cf2@kernel.org> <sashiko-outbox-278570@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6714; i=brauner@kernel.org; h=from:subject:message-id; bh=1WE0mjbab3grpO9KcERP0fqX99uSp0UFB/t0gwMlRcY=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJn/T8BxiHls+zWPTY9d/YZNkIPUWZ3FlNdIio KTQiJqF9AaJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayZ/0wAKCRCOsFbVPuyx LcRDEACgP0dGW7xjnf0gJwgzdwKPgxmuIoZLYE5aktHM6PaNy3BSpLaJWUnJ9e8WfzLhQU3BbCd w1BkJtFY3FsKTCm+EFB7xheARf1lqal1iZLuPTQ+ibuK3vb1iAzNHfqDNZltc2v0pDs3/rGuOr3 kf1FzyqkfcCST7aKWWiPe+EBSMZvZkolEWbcLePfGRH9QBSyEKIgeEadPANdk3OpJoqokqXdB85 MFHA7w0KJjGONo5oN58kskgHivxOe0CJXNUp6F+RAkyaj+HSv/tY7jVGYmgVY5KzMvWZmvzkdAG SI3ofvRHRh7KRGMNMpvygd0ctS0NpWZG1NiQNpQtmnNL3f1rx6uNZgCcRMEqFvO5lp1tUvDJ32j cvBFtLkuTfGHifTsw4CrObIWLxlI6Vp5Wzd+1W7wQ0QaO0sh1t2dMGc0kScuvXKNlMSQJUwkTWV RVpdspwP9mZwHCLM+1dXVraRHYN7bj9vGNt7eHDiVL0IUCKmDiFkdC0Qzz/A3BpEHHKHgRD40v4 b4WGRCnJoxXSFw5R2UbuaAGp9D3ypeTtXItFZ1IxCUSUY1M9npHizJOThS+8fozE6UNeU/Fc1qe MBAKPYsJQbX/fdzKX+jL+4lZlzYcEZEku771Nmr0Q8kq1WXjiw2dMUlzlmHeJMS0f1ciSyhvke8 D5
- VeyW9Acu
- kgzdw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1967; i=brauner@kernel.org; h=from:subject:message-id; bh=V8eHe6cSiWJ4xi/UghlPbfP32zkGJ54Skn4aViGOTL8=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJoAj42MjpbxqI+NMICsz7mg6+OjR81srgRRRJ Z2YYS427+6JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayaAIwAKCRCOsFbVPuyx LY/vD/4kXVVvdtB7qffb85IO0ZqwT/FR4phmO/D3JT8BFZ7oKsXo9c2qKXV89/FVy6VUOmgXib9 OHfos2sRGw4WtBXQ+gEFWQM5fWTN3iHTjjKUWx7S+MUmLrpNL8aFyz5zs2h8ASW0aTDsQHzibUO GJg+ktVJyR0iUioPl/x+5g3NoQBk3hg7xGr+qcjb1T83wa3xZsffMOBliTDJtyl9l1yY5Tv7hNL tWLik99sOmSedVKMwHUEz/5LnyJz+P+s6oubLnxAYygU4mjT0s5ArLTrz/XGPYkbIPAz212coxP s1M/F7aKO8EbSVh9EUeyCPBGpK8R8Qsb7/wcz+7r0/0d6Yew+9D7DDFlZyFYfQDQuaHHJw35Fm4 8ymPGnNUdY3GOAZAJdgq2PhTgKXDrVPR2xS8PFGSpYueEKCFvrAkyNgJwd0pkUVEsfVXPQdykVi Jqrim94SAQXod9zb5HKJ6WiQryaK465wkn1158vkxyb+Nbn/ZQFPKiVuBDYAoc6KaQmDoZGbIGJ TCdDkdOxVt0GLuJrFIsCdjdzKS1dQRCPYJkvk2Cq9JoewmY7rSd5nW63QaKBoqdOBxPsqaeuTkl W3xVUVPSvfOY9tA4F3q9N7d5ENsSSHxFDmHFgAx/tgWatb1vKa8n2NLPoTnOdUM2IilFuRcxGAW zj
+ 6qUqPw2z
+ +Rysg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam04
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 6B307A0018
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9D161C001C
-X-Stat-Signature: bs3xesm1hdyyfay4xqdue5xby1x5qzg4
+X-Stat-Signature: e8kr1iesrh7d6ksjnjn3e5gwngumasp8
 X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797685216-580573
-X-HE-Meta: U2FsdGVkX1/HVDP36LPcSVTZgd2+paydYK3EZeQ9NVXReJeBUxIRe7yzAo2wyYrtOXmOhwR8gjA0fr/nYLt3HA8zPzYCBe5I1gPS7NTr0Sk4DzRPfUjzdkl6TvGmopqOofxQmX0hyyt4YtdWhrzWv/8fakx9jIEGV21Fu5nvVnz1p08wFa9GwH0GEGVxAFf9ltDGXX0+9vsI13K84REqI+mttSuDBnA0fakFmJuNJ8jZ88fE2L+siexRie7vl2YIYhaESv6Wv8AbPlmQB51RX7Kz0qJz7jwbeZugiZuhe+slgCGqI0CKPDutOpLzdKf39q+zgKqxGlGP/m+O1lBliobAJN6FUUsI9CiFEeMIYtMcxUNS3dpHpXQFA2zt4Etf1JzQfETN1DiOtTOGGYnhxq1+1d9ygc/lba88hD0jzd3toja1f8sv6Vfj4Z9yRJzMHU69Z+OGzGrByPLMbnKAnzahB5IjCnr9BghqmOFYqz4LwHlQnIiP/rFGTbyx0KmsdYv5jojDdT9qn1aR1FwyyrnXzPyOd/ZyFlT+A5C03rluzDbNW5A5oe7OkaGR7jlHklZIJIxatzgy23ezh5uvcu4gT1AXyoi33pVmqI1I+B2cRO39R6e34lILZBjoah0/0yebWFOMvVPlRxhjUSTQDvNdzFdua3zHbPtMQyhIlh/YMbLjBlxjP4PP9eTGA9VWNaPO8INyTqtRJg1Gl6XuCO5S6vlK0dO57XYkarRfMPgZWD9pDH8w5owVg6HApdDuP8ZLmQ9Sn+Pt+eX6lDpgJ/jZ1OXaF+NQY5vwu7F0FnPpGNsuBqh/83fkRO08s92YcI6I16E+FlGig9zIHK+s1YDgccnkyFDVPSKPE0BJmzr3U4YTtpt9Lzikzo99yaSw6hBZ0Q/wTeB4JEbX3QXnDTjRW39De7zxjF4hW65j7uvArs9JjTbx2ULgSfMk/jTsRtmcQWD3LAOk3uOM9jT
- 7iBgpeW7
- fPbdRWP7RvUxS47VjGpGoTuZ/N7XH+jW6K/I1esNUyCyEAy+5Zhq2kYCWPuHZdyCgSwCkeQ33c+XOLDCF2UPqRuY6fHNrk7f4NDPdsl7rxMWc3BjOsWGc2AHPvtQWNEFkBxZAla/BCVHeoHPpYG32eJidyA0PKhn6/zx+ZCFE4yyZHkYNeINKT60C67nKqVjX9BC0/7TPMjSmfVj9m60mmoXNGMZHaEOR1WkuLaPrJ9rcp8r2msOo/R5fhX5Qcijtl04LBsr5iKFnGpP6H8rY/t4FWoVwXF/5cbfmnd4oTlmZVlJejAQgu9Vz53l8DGayniNvWG0ys+XZ2VnnDWMv63kVwAO+vOQfzjaxBuB1jT+2r/ZJr3l80RD3GMQf738zM4eIejfUnlyv4YsRkM4p6gUV4Ill8UmIf85a42yZmF8tjOa9NlHXGLIpze1OehJfx4ICjS6Sm+b1xBjdkzwm8SolXDOB74GnFIMTHy+gnrmx3mUQzYGknDNAhGf3Cl1vRjtqSmS2VwmN2jbEX2Oq+BIWz0Qnf9BSVDspRpRfAHM8bUZVi/kCzVDomwhfRylkW/aA
+X-HE-Tag: 1797685293-266315
+X-HE-Meta: U2FsdGVkX19SLoxLX1PwWrJyVPRNN6g7FBTauJOzlXwJN34xv/Xx0s2NKuak8QTyHmmRm4KhGCBj1p9xRAGa6mS9eaHvAXxnlL4//z34bWwpDu0//AK+Rxn8oCLkeK4juMH56nuf+Ro2KIHOQsRDWX4jMvm+splJ4HxTLWmrdHvw+qMkL60jfJtUEm6bb0oKfWpeam7LP7/fKEyZ0zBfzbBGIYhFS6eVywWZLxFcv0At9wboqRqj3Tl9vL+QoQJsF9Nl/CZA3uE+qo4cfZ6OT2LkeokW5I0ZEQ7jv8s5rIxHSrgRbS1d0a/g7xy77rtC+NL2LCfKSPWw9+uiCYyU/P86u19TtqbhE91Rk2X2+I/4Kxa6TOxrlk56ZAi8qWl3F1U3K8Lqgmo9pvegfVH1RMYccDlVGBqoKqN6O8mB4ZDfjnkEqHoD87qgBJCtcbpNEcKa+t0TXueHrk/zN6k6JtrPDyMn1TUA6jqGFe9+UsvkDTVi4h8lXYgooh1ujaV3hqR3vgrhqEdaxKpH9t80R1tdocOdVnYjaB14vMswLQjJUptSpfXdkEl76iZ5yEPXiNrAf5wZwX61h1iO676pQ7+ywlD4hFbXKPA3Yr1eXlZAA0+Vqal1NQbr71LyCvt8Z7gjoDvTuSbubPt0mi/QojDQPnCRJi3dfLivxHIRcncAE6lJtyRg4Ji2ojV7ftmt9RylJUY4zglHSytIBFIL4SG1UJe5nccdhRM3I/eUBGTdX/XaCqw0JXAhkiJYElJwjr1Obg8v4ja09ZvYj8f+AmnF+kJJR4V7KxL32T2HhrMcA2Tn+r8z1NBtsGq3HnZCTci0/6iRURelqcoBK/Xzf/k5Gfr+XsP1DpS8QK+DhCBUDtTdC6U+epe4nC9e3U+QTq4XyJlNgFDFM0be4I2FsOlO9wo1UUJcUyezwoYu08qsVGJFBelyLgse4qxlgGYXOGzbPFPJnz9uTAkoCKn
+ eTtNcebt
+ 6MivP8EVxg5h2++pQfLx9I7Hj7oJAqZYSL4vrz4xZxjkHF8MIT5UZJMzHmkLT+afwnXselys8PsQJ6Q4daZ0XoQV3bU5ZHvzAF7Ba+qrB+lKQ8t2Gma6rwktHSRU16H8y5cgETKpRWKeoaCE9HvJr76EnZqG8XhVNYUorGLkX8L6oA0qXB8uL7fe9dGhs0Z0AI3PZ7D8dFHYML2Bac26leN5RPR2Q3dyN9yONfTuqQ0ei+m09jSXSKPtw9uHKBC6sfyxMpyD93OrpDX+y0ViUk8fegyDN8fNp2XQA/nS3wu0XqI3X3Zaeh1dGAbUvrRdXKeFmM8777L19ExSkguMJmMs4IZyAV5WsKrGw/VFsmGsTKfO7m835pnRJ542OnYmSauKVBdY7FDwX2gZH6rnfknSxdb5j3+w7I+ggxX80Zz/Z3MEE8Mu66QyWwvxy/N5daGMoZHUicylqTFvbQWLJMB3hXs8p3JVCjbi5saeh0qclmTHpRdY1HmCP9fF1hxCqf0jHPAetlWAXUxcH0c03YiqdAGrOzdOvvFxR
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,236 +115,51 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-I've been testing pipes on a big machine and ended up looking at memcg.
-This is mainline without any patches and I have a question about what
-I'm seeing.
+On Fri, Dec 18, 2026 at 07:45:35PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Can deferring the conn->splice_pending decrement to smc_rx_splice_work()
+> defeat RMB reuse on close?
 
-A pipe allocates its pages with GFP_HIGHUSER | __GFP_ACCOUNT so they're
-charged as kmem. Once a buffer has been read its page is released with
-put_page(). The pipe keeps a few pages around for the next write. The
-rest is freed: A __single page at a time__. For a page that is charged
-that means:
+Yes, then the buffer is freed instead of reused. The next connection
+just gets a new one.
 
-put_page()
--> __folio_put()
-   -> mem_cgroup_uncharge()
-      -> __mem_cgroup_uncharge()
-         -> uncharge_folio()
-         -> uncharge_batch()
-            -> memcg_uncharge()
-               -> page_counter_uncharge()
+> [Severity: Medium]
+> Can an unprivileged user starve smc_close_wq on a CPU by blocking
+> smc_rx_splice_work() on lock_sock(sk)?
 
-and page_counter_uncharge() does an atomic on the usage of the memcg
-and of every ancestor up to the root. __For every single page__. The
-per-cpu stock isn't used at all afaict.
+This is pre-existing. smc_close_passive_work() and smc_conn_abort_work()
+run on smc_close_wq and start with lock_sock() as well.
 
-The charge side does go through the stock. try_charge_memcg() only goes
-to the page counters once every MEMCG_CHARGE_BATCH pages. And the kmem
-uncharge in the page allocator goes through the stock as well. If the
-same page was freed with __free_page() it would be:
+> [Severity: Low]
+> Does smc_rx_consume_spliced() still send a CDC update per buffer instead of
+> coalescing the batch?
 
-__free_page()
--> __free_frozen_pages()
-   -> __free_pages_prepare()
-      -> __memcg_kmem_uncharge_page()
-         -> obj_cgroup_uncharge_pages()
-            -> refill_stock()
+Same as for 5/83. The cursor moves over all of them in one go.
 
-So with put_page() the CPUs that free pipe pages never give anything
-back to their stock and walk the page counters for every page. And the
-CPUs that allocate them run out of stock every 64 pages and walk the
-page counters as well.
+> [Severity: Medium]
+> Does deferring conn->local_tx_ctrl.cons updates to smc_rx_splice_work()
+> break OOB skipping and SIOCATMARK after splice()?
+>
+> In non-inline OOB mode, if splice(N) -> read(pipe, N) -> splice(M) runs
+> before smc_rx_splice_work() executes, smc_rx_recvmsg() computes the next
+> offset as local_tx_ctrl.cons + splice_pending without skipping the urgent
+> byte at offset N.
 
-On a machine with a lot of CPUs this gets __really expensive__. I'm
-testing on a machine with two EPYC 9965: so 768 CPUs. The kernel is
-mainline at 55b53566aca7 with Ubuntu 26.04's config and
-CONFIG_PREEMPT_LAZY. This is an ssh session so everything runs in:
+No, smc_tx_sendmsg() doesn't send anything after the urgent byte until
+the receiver has consumed it. So there's nothing behind it to splice.
 
-/user.slice/user-1000.slice/session-8.scope
+> In SO_OOBINLINE mode, smc_ioctl() for SIOCATMARK likewise reads the stale
+> conn->local_tx_ctrl.cons under lock_sock(sk) and returns 0 instead of 1
+> after the pipe is drained.  Draining conn->splice_bufs under lock_sock(sk)
+> in smc_rx_recvmsg() and smc_ioctl() would prevent both regressions.
 
-That's 3 memcgs below the root and no limit is set on any of them.
+This is correct. smc_ioctl() has to process the released buffers before
+it looks at the cursor. Will fix.
 
-The test is N pipes with one writer and one reader process each. Every
-write() and read() is a 4k packet and the tasks aren't pinned. I let
-that run for 10 seconds and calculated the time per write() over all
-pairs:
+> [Severity: Medium]
+> Can leaving conn->splice_bufs undrained in smc_rx_recvmsg() cause
+> poll()/recv() busy-spins and extra scheduling stalls?
 
-                                as is      root cgroup   nokmem
-  384 pairs (1 task per CPU)    17.31 ns   1.27 ns       1.19 ns
-  768 pairs (2 tasks per CPU)   7.14 ns    1.66 ns       1.62 ns
-
-"nokmem" is the same session after booting with cgroup.memory=nokmem.
-IOW, the machine does 58 million write()s per second as is and 787
-million when the pages aren't charged.
-
-stress-ng --pipe 768 --verify shows the same thing. It reports 656 MB/s
-per stressor as is and 2924 MB/s with cgroup.memory=nokmem.
-
-In the profile for the 384 pairs 55% of all cycles are spent freeing
-pipe pages and page_counter_uncharge() alone is 14.6%.
-
-Shakeel's f2d21fb73df6 ("memcg: trim the per-cpu charge stock instead of
-draining it") is similar. That was a socket workload where write()
-charged 1 page and read() uncharged 2 pages on the same CPU and that
-kept draining the stock. Running from the root memcg recovered the
-performance there as well. But the socket uncharge does go through
-refill_stock(). The put_page() of a pipe page never gets there.
-
-So I have 2 questions:
-
-- Any reason why uncharging a single kmem page in
-  __mem_cgroup_uncharge() goes directly to the page counters and not
-  through the stock like obj_cgroup_uncharge_pages() does?
-
-- If that should change is that something for memcg or should callers
-  that free a single accounted page at a time stop using put_page() for
-  it?
-
-I haven't changed anything yet. I wanted to ask first.
-
-To reproduce this you need a machine with a lot of CPUs. I only have
-numbers from this one. Either use stress-ng:
-
-stress-ng --pipe $(nproc) --verify --metrics --timeout 60
-
-or the small program below:
-
-gcc -O2 -o pipe-pairs pipe-pairs.c
-./pipe-pairs
-
-Then compare 3 runs:
-
-(1) as is, in whatever cgroup your shell is in
-(2) from the root cgroup, as root:
-
-    echo $$ > /sys/fs/cgroup/cgroup.procs
-    ./pipe-pairs
-
-(3) after booting with cgroup.memory=nokmem
-
-// SPDX-License-Identifier: GPL-2.0
-/*
- * pipe-pairs [PAIRS [SECONDS]]
- *
- * PAIRS pipes with one writer and one reader process each. Every
- * write() and read() is one 4k packet. Prints how many write()s all
- * pairs got done per second. PAIRS defaults to half the number of CPUs.
- *
- * gcc -O2 -o pipe-pairs pipe-pairs.c
- */
-#define _GNU_SOURCE
-#include <fcntl.h>
-#include <signal.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <sys/mman.h>
-#include <sys/wait.h>
-#include <time.h>
-#include <unistd.h>
-
-struct count {
-	unsigned long writes;
-} __attribute__((aligned(64)));
-
-static struct count *counts;
-static char buf[4096];
-
-static void writer(int fd, struct count *count)
-{
-	while (write(fd, buf, sizeof(buf)) > 0)
-		__atomic_store_n(&count->writes, count->writes + 1,
-				 __ATOMIC_RELAXED);
-}
-
-static void reader(int fd)
-{
-	while (read(fd, buf, sizeof(buf)) > 0)
-		;
-}
-
-static unsigned long total(int pairs)
-{
-	unsigned long sum = 0;
-
-	for (int i = 0; i < pairs; i++)
-		sum += __atomic_load_n(&counts[i].writes,
-				       __ATOMIC_RELAXED);
-	return sum;
-}
-
-static double now(void)
-{
-	struct timespec ts;
-
-	clock_gettime(CLOCK_MONOTONIC, &ts);
-	return ts.tv_sec + ts.tv_nsec / 1e9;
-}
-
-int main(int argc, char *argv[])
-{
-	int pairs = sysconf(_SC_NPROCESSORS_ONLN) / 2;
-	int secs = 10;
-	unsigned long before, after;
-	double start, end;
-
-	if (argc > 1)
-		pairs = atoi(argv[1]);
-	if (argc > 2)
-		secs = atoi(argv[2]);
-	if (pairs < 1 || secs < 1)
-		return 1;
-
-	counts = mmap(NULL, pairs * sizeof(*counts),
-		      PROT_READ | PROT_WRITE,
-		      MAP_SHARED | MAP_ANONYMOUS, -1, 0);
-	if (counts == MAP_FAILED)
-		return 1;
-
-	/* The children are in our process group. */
-	setpgid(0, 0);
-	signal(SIGTERM, SIG_IGN);
-
-	for (int i = 0; i < pairs; i++) {
-		int fds[2];
-
-		if (pipe2(fds, O_DIRECT))
-			return 1;
-
-		for (int w = 0; w < 2; w++) {
-			pid_t pid = fork();
-
-			if (pid < 0)
-				return 1;
-			if (pid)
-				continue;
-
-			signal(SIGTERM, SIG_DFL);
-			close(fds[!w]);
-			if (w)
-				writer(fds[1], &counts[i]);
-			else
-				reader(fds[0]);
-			_exit(0);
-		}
-		close(fds[0]);
-		close(fds[1]);
-	}
-
-	/* Let them all get going. */
-	sleep(1);
-	before = total(pairs);
-	start = now();
-	sleep(secs);
-	after = total(pairs);
-	end = now();
-
-	kill(0, SIGTERM);
-	while (wait(NULL) > 0)
-		;
-
-	printf("%d pairs: %.1f million write()s/s, %.2f ns each\n",
-	       pairs, (after - before) / (end - start) / 1e6,
-	       (end - start) * 1e9 / (after - before));
-	return 0;
-}
+Mainline does the same while the data is still in the pipe. Now it lasts
+until the work has run.
 
