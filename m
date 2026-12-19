@@ -1,94 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4C2BE606A691
-	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 13:20:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 21869606A32F
+	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 13:34:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPIscRVv
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MDpeuxkg
 Received: by kanga.kvack.org (Postfix)
-	id 5257B6B05B0; Sat, 19 Dec 2026 08:20:46 -0500 (EST)
+	id EBB916B05C6; Sat, 19 Dec 2026 08:34:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4FD996B05B1; Sat, 19 Dec 2026 08:20:46 -0500 (EST)
+	id E6B366B05C7; Sat, 19 Dec 2026 08:34:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 414046B05B2; Sat, 19 Dec 2026 08:20:46 -0500 (EST)
+	id D81F76B05C8; Sat, 19 Dec 2026 08:34:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 17CC26B05B0
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 08:20:46 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 9CCDE1C47B3
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:20:45 +0000 (UTC)
-X-FDA: 85560792450.20.C76DC57
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 087514000C
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:20:43 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DPIscRVv;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf11.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id B64AA6B05C6
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 08:34:09 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 1D3EDC0D7B
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:34:09 +0000 (UTC)
+X-FDA: 85560826218.10.B699882
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 4594A10000D
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:34:07 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=MDpeuxkg;
+	spf=pass (imf05.hostedemail.com: domain of dingf3ng@gmail.com designates 209.85.216.42 as permitted sender) smtp.mailfrom=dingf3ng@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797686444;
-	b=V3LyZGfWKLrrw2bBiUYdmC3P6z7DqEE3qvCzOqllFEDSCBSXtj+24d1qkL/Tda/OUyyRwS
-	NdIEAE8+eQHqe5bWF5eJtkf4wKtIxvVyaMNDj8Wc2NxDX8Rn9isgZFi/QjlTPfaTD/YUOv
-	vmfElcjDX9GUP6x1jpoba8qH/HYdtdo=
+	t=1797687247;
+	b=gI9pxSm4/4DYXTYhC2kKVbx2SIufDJ9izvg1r/fHJ675IROLFaDNpj9sgIMN0OmGbO7LOw
+	rCBpTKTLLAx40EkIXuSwYYGb6uqS18AsCsYOLdAGaqsO40A9CgQw2ASHSQotH3XhCKkJAz
+	eq6IoDbTt8oKVdlcdZmz7vTuF6rK0qk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797686444;
+	s=arc-20220608; t=1797687247;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=dQrnScLkdaGUAQN7HcIiiJdf2OmTaoRLmKVWQCrNmzg=;
-	b=6GZZLJo7F68myTyFcBxZMIMQAtghBZx636Oel4Wk4fNom3wDWvCux8Jmb5VM1eDvwgqxJD
-	vJqcbApicrCeEnxVpJeYeolFwxrcI2COxcGrbZ9Waxn05pppEHULlIQ3LDcUjdcbba5y39
-	WAVm3JR2DNjhqRDTH91SJeWQcZEzjs0=
+	bh=eNmzj1d2qC3Ja0Z8iuheUxQ1yiQSgk7If87fzhRfReo=;
+	b=lMXK+dLq2HF5rClTDbN2N+LAZb0rXbwI8DJRGxzrAUXNzxAhyo1go04xMW4ctU0bAP46T+
+	oTYyR/KIRIrE124xIYLJk84+UDuf1cE0EOfxLcyCYXdDCt7DtrctXVuGnulpuJvrStwTfj
+	iTq1Ahmgrbc2qAAtXxh81Z9yIgeJZWU=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DPIscRVv;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf11.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 336E74189F;
-	Sat, 19 Dec 2026 13:20:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A85601F000D9;
-	Sat, 19 Dec 2026 13:20:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797686443;
-	bh=dQrnScLkdaGUAQN7HcIiiJdf2OmTaoRLmKVWQCrNmzg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DPIscRVvNWHkTjaSB0oux0Rh3Jtjdr6LqJHzPFYU2N0/iafhfCl/TgtXszYNDDbt5
-	 fRD5Nn0BvEYfZpUfLOztDl3+8gES2SdSodyzvV7eLEwFE1iOovzcNGhyCre0dCb/D0
-	 YxZLeIBx/2T3NbuNy0/bsjUYG1AX3nqXFYnvMDHu64hSBakd9q1cXNqSpYlKtTmaYl
-	 Zw1QEW1JXB+wukAe1GiIRP2qQoAUrlCtJFvOMOCGFFaGdzUZ8XHG3+zGmok1CTC2NU
-	 +hL10+1yd5IXVULJpMnfIsi9ttLxG4nwHJrcGRRVAmt1m8wMTz+eD8is2nWC1SGaUI
-	 VlUOxGRzteS5w==
-Date: Sat, 19 Dec 2026 13:20:41 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
-	Muchun Song <muchun.song@linux.dev>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, Chris Down <chris@chrisdown.name>
-Subject: Re: memcg: kmem pages freed with put_page() don't use the per-cpu
- stock?
-Message-ID: <ayaC06NldhdRF9uh@kernel.org>
-References: <20261219-unstimmigkeiten-kuhhandel-revitalisieren-9c98f7e12a92@brauner>
+	imf05.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=MDpeuxkg;
+	spf=pass (imf05.hostedemail.com: domain of dingf3ng@gmail.com designates 209.85.216.42 as permitted sender) smtp.mailfrom=dingf3ng@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b3fb193c03so1470711a91.2
+        for <linux-mm@kvack.org>; Sat, 19 Dec 2026 05:34:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797687246; x=1798292046; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eNmzj1d2qC3Ja0Z8iuheUxQ1yiQSgk7If87fzhRfReo=;
+        b=MDpeuxkgtZ8BYxsMIGSEG0yPX1heQ/bJkEVZEb1WofRLoVPHbhw4BAKoHH+HNZFj+u
+         BNzqLVcMSzTp0y4SXQotFvYmn9v5RWhij/U9iMAGHnWFk4pwdEyQDj3KCdytGKn/+fGr
+         gIXFlyPvUpI0UdmG6HPC04YFzo5Tot+t49i6PIN6v9loMSUWIlqeT+t+z2iMi5DVO0Bi
+         lUiZUlSKBXvhwJUxP5RastQIV5B6Y/jfGxKG/WZqVYmnGyFx+Ki0xEYAocOKlklS2PWa
+         8bSeqAT2hiKv4lhBNqdXZB7VRLUokCi8/ICZg8Ukg8/U6gSCIwOmSNT4ZjcKgkOLdZhM
+         CggA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797687246; x=1798292046;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eNmzj1d2qC3Ja0Z8iuheUxQ1yiQSgk7If87fzhRfReo=;
+        b=lieBWdISqyO0RgXPRni+VoyAtuMRSvf3amTomUwdSkyI4ZR6fwSwXdB7u934rdRFws
+         KkrJv5K3clZ5KryDU4N6yBaKtSvQV6hii9yop2PiKZ9Ae/W1IWOI3/zbxhlYLiUwTiTm
+         c2ZTX83cjB3xDmLXeMLcwcq/5Sy6WwlMhnZubUUTkaJzbniZGBbvYjWzakxureVyJG2r
+         Ut7ZNdf0zO59fpBi6PHtLFxbO7SNWGMslyrO1mefbIWVRTdWg8S23lzIElB4SgGv09Og
+         9EGeTk+kR2URKgAv4K0eQurmMnz5SDX4oFoHqTLw2b3GiHLi2iCHMpsBxqapkglbIEtV
+         /C4Q==
+X-Forwarded-Encrypted: i=1; AL+hErFFGmqf194EoW+Z2mGJS4Oj9MpA32t8fQwnxf7YkQZZgnZR0WryB8HvUmihC2/JpSDzUBxx4PC3gw==@kvack.org
+X-Gm-Message-State: AB4q+uH+MDsqMvUW66xKcga/hvWtI5sK4k3Yhj4V0zQEgpkW7ZaPv2JF
+	dDZ23o3pb3SLYS6gUEVtPDGoh9VCVMYFNBNjp0lAWZGGw8s4+2WGIDZe
+X-Gm-Gg: AZFdTZfHElb8ozgOPrFa493b2re1q96c0b3045k/EYvwBhVdXvyupxebvAs/YYVvyrR
+	evZ4DqqkIOeMhEe8XylDG787HCygZskCX0OTF7Rn+4IRPhraDv5v3GszhJVFOJ83lTbirtbOUji
+	9gSA2xS9kEP5C0mCgLnDXK3jtsq6H481FqNeJqeMUQn16jqNGc4oipXOvJ/NFWyY5Tqx1dvvMI0
+	6z0ZjATE7Rb2MSAh6FxwnPFKT2kaD1gqhvT+mUn4RcZQg1rFTgjb4hIDRfgG3sxKYfTO2+BegC4
+	1NRjD49Yy0iX1KWT5s+On4FPw0ieVPRGjtN5O778cAnm3WAcuggOogY7IFohGn+UQ6NYNBGevpK
+	Rk44oba87szTtKEIC0AJ7pg124ZcmtHnDQ1XQ5Xfn+jRCcMjmo3rL9sit86j7Tlw00VOoOWqjlx
+	GQ2A/B3Tbw9P6FHDfPuAZLifNtPMoCzx9BC1IyJNJsww01JHpEydz0xPwSMFUL+4Z6ilg/l82yt
+	Se2x42iOao9te27YUXcgzMMdBBFlU78hP1pdyVN31oqNWJ+zTBKkf0NlsiX3h75kifj4k2kKbST
+	VlLNd0PLecsC5NKoAsG39b/VAF/ixEKZxcrV4a+q9oo7GHso5g==
+X-Received: by 2002:a17:90b:4fd1:b0:3b0:9cc6:62ba with SMTP id 98e67ed59e1d1-3b9b418645fmr1271407a91.38.1797687245851;
+        Sat, 19 Dec 2026 05:34:05 -0800 (PST)
+Received: from localhost.localdomain ([2a09:bac5:55f0:25af::3c1:10])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b087401bsm3013041a91.8.2026.12.19.05.34.01
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 19 Dec 2026 05:34:05 -0800 (PST)
+From: Ding Feng <dingf3ng@gmail.com>
+To: Lorenzo Stoakes <ljs@kernel.org>,
+	Wandun Chen <chenwandun1@gmail.com>
+Cc: liam@infradead.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	akpm@linux-foundation.org,
+	vbabka@kernel.org,
+	jannh@google.com,
+	pfalcato@suse.de
+Subject: Re: [PATCH] mm/mlock: skip __mm_populate() for MLOCK_ONFAULT
+Date: Sat, 19 Dec 2026 21:33:52 +0800
+Message-ID: <20261219133352.42019-1-dingf3ng@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <amC9AO3YoSnKewkp@lucifer>
+References: <20260722125133.543441-1-chenwandun1@gmail.com> <amC9AO3YoSnKewkp@lucifer>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261219-unstimmigkeiten-kuhhandel-revitalisieren-9c98f7e12a92@brauner>
-X-Stat-Signature: hqkeas6y5schs6y3dh1ybgs7rj1pmzs6
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 087514000C
-X-HE-Tag: 1797686443-322598
-X-HE-Meta: U2FsdGVkX18pNUaR7XJeu1B90ifdevvMiII+BW9WLQU7utTeaiCtQut7OLOz0RZxshQIRnECBiuRblVzA4U/cAWDNR7aik/djpvLGJOLTLuspvJ1cEYW21SDeRnGVPDNRb2ZhsCiFE9N+nTP0NME920wmuT5iswLXBK8FZ6ycaQrolL4Bii3uSTl8KZiIc9hfG02MNt9nAGF3HA4pK1jx6bVY/m7+DPeGOC6QfLu5qMZDK5sUrLuaudpoKKcmB30572oVqRZCm6krNICW/fFMScfI7kyaQM65iLgQS4wEbHJfQCbdIVNgiJQ02FtGu4msvPz/8+MzQAv5RAi8L6jLF93Ww8SdI5hvvLPso5SRXmtVzkDCbQTMVkwvh/kRBE2zpMhD3vwSSE5Mfh3Ti/FYq6NVzDxwjOTmEiJLiyWHtIvrmIKYAXS1GsxWv1OK1lDDNCQPrvKhBX5ibCVvrF9dEh6Lu2/O+AdijEqyqcKyGIXcPLHrEb+N5+MKl6xBwLSpj9yW8m9+hN9+iRKX4zgb5abZxXIbaXTTyMNatWBDggzqZvj9Mo9w0JLddViIUU9MC//pmavrErSGViMLOHdfyVZHDtvcIz2sYPQlrvocWZuJFIreN2ODdUPEbgJDIxoYqFn0894ZuLdounCO+e4veN8JUH6r+cglLWU2HYS+Qvh1/GXaJy2/ybG/jRdaRA46ue/B2xH39AvBKJg3lKDHBDHQtUhvmnN3+dhRNVr6AjjGY/8A3VifL5QMANQTMBQ+nl5QFOLf472SWZTkxfVZlkBxMMxv/i+rEmkiWJR4w0dsK9Kcu//m50KLA6Okj5Sf3W9hdVxz1GUnYNz8iQ4OA2D/dqzryRfTRBNp2n4EJKNdhfZeGh6umbOXKDTRVL1ggYRmh4HbntV6LFNAOKGJqfJ7eSRoC4DbuqQSVtbTlzttEpEi3NLpC2W6SxcLKS44feNYfrh64tbWkP0gQm
- S8z82lxO
- IPQ0zps5LgRK9tjmFdpl3B9JToAeckpKIPFA5UuCfI3VAbGHfrSYr09aPuU53b4ZWiPSokk+71DeD0tUKuitg5jtytk+YLbtTboUSrMe5KC5KZoKJ7vwYR86cU9l/PYcgZ4jDtNmDl3ZorBejL2hlpq4B9lB/67x0rF/4K+Hk3RPhnkshOKyJH0kV19N3jA75mbist46C/WzoKUD1YNIySBfBGQsXq4yyvCxfPzPAdQWz2lQNPhmxh+LVj1ydAvYWnwDKfEZoXmCqqLv+OV+uBNBMeOyMxdTbvQTjjpnEisGXe1FLJr78OfPsGdP+miZFkya9QRl+fJv9H1XNkqGNoUO6lFIQPZFe3tYekfPxbs7R8qL1TiFxVhDhoci9+EqquUj5gQqlpDxT/R4ox/SSI2mZfBwiKc8NNIyi4658GNavtBh7Mi1gK8Ds+WLGZIS1kM5n0HnHpgKNaRmll6zkOEiPb8o1LwojtRSwmbRqPCdslkQHVGzKP5RTXlQNKMMofSoSC40ghVKn8jqgNfBw0fNelN7+JAQpSSILIyHvH2Jdq1fy0CGlXNpyCyrHgyOKMkpLYVvxl7yd/tWpjNsPBBO0daOxncLqDgag
+X-Rspamd-Queue-Id: 4594A10000D
+X-Rspamd-Server: rspam03
+X-Stat-Signature: 1c8b86qxzgccfqwix6oqeb6qbpc6r6fw
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797687247-256746
+X-HE-Meta: U2FsdGVkX18r2NW2rbm1ZQ0LOrEdRvpbY9hC8B/Xz1z1f5F/AqeoFvOPP5A/GgYgGvjTphqO9PittzuQBVydICBAjkQIzSteXW4dxa5aiBUljb9aZvrB0DFFNc/QaXnKjWk8guAT4WHkudxm/YbM8RmYXJwXld8xhuSkVQVRRc/1FB+oNSCcB4C6sEmZ3+pj+W+cnMJ+gLxdpTz5uvfRBPYT5gmepFhXrqFbD256904WuMrmaWGeWxYvG+bIFLJFx9LSqEv3iUrUxUNqdOKZoc5Kj4lzh5pSUXfarLQt7bLOpcMkPDQprtx/CSXBOw/ST4XK4dWCTd9ciV76asbd5gHlFA2HxMEXlGejqReumaY3ppyJBreRKejoUUDaHMBgDpBdsMXYgWV3mju+kWDLU6cGT9vk8+FM3ZNj/QmQqb4Dz2Zzzzho4KbqCBNm3S7b6N92E/ThLyscvAERHK0ATlwUXaLjrkS8iKE/D15lKWVxNwsizHEB94pkNtF6q8MCdHUrurAErvS+ucRUue27/JC/NL/aH7JpTjxG/LIVD8ogi//kzKLRYfs65Nqk4n67wrDBKZqb+FyMG1fniW+9ay0or1ghpTX9mdITl+Y3O5/PS7zfuQaJWRCJp7cjZ+oZ6l1Pv/Ov6vHTm+E7Tj1MDFdGXOE/SVhU7jPUlztnUU4hmeDykg8Bsswj2T5qo7vPFyq+T50TWZgFVNcWadERQkroBhab4L0IkWfCSyHUuDzobCTfQ2O77pZbtq61kLpQ2ShjRKA0VDMrO+WJAfGUCtIB6cSkLps7mKTcPzkza0ULtjWrO8f1MU0facSujDfwfg+PgNhj+O24/Qh3fjpWTY877xfI6oi9HTI33DhGV6u1PFkItfC7iE5KkX24s8rFf8QlW7EG2vw1oQv3xfVBntnM20E9ftrMbChA+KEZ8e4y+Udh+8QsaGkQdsP7rCMn0Fzc7X7T0qPVE0zWvgf
+ 9HFC6ZUs
+ 6Mpf/uH9MNeRbesLpEbY6VhcgGjgWnIaHngONsxhkIADdYhkSLOEO/WOsFrRoR6HPyCTSfhVynDp/EfqNL8XZ5kAn5IEi4RDLWW2KSdnB2FGnToSWVdl2RAPU+ciYW/FNJTlo5Vf8a8LkvM4g+mDtYn866WBAQOPiNE964E7QUMdfUhYAV9yj4GRMb97bzPuDN/EzOC6n20f37ZRNCApruF5GLk02iqldwZh7K5vjgA9PjPFZH8wLus6EoBqfROPazkufi45ikcittEiqkMKS9/G4VTjJBKsXD3+DG6tGn3Jdph1g2TiuDyAQwvZJF+A3wVEgkL52NWs3+50+x+HDF0H/AZbUTE6CaJTS7QXqWDa7flxphrgsqpD0xT7iEkRu3fRe0Gy1f9beDY+UvZXAMEZqFd5MhYxJehQmLaDn12GGrcUYhPLTY9HSH66fik8gDc9c17U0TaM+37AiZHRuKrYktsBUBocc23ncza9MaYDbiBduUiLEXxDW33ytz38JpvnLxT9yBeuFxCp0ay+Yo3/C5v99VNazLjs+YeUkWwXZN5+ss8p5TZXcm9w3WaRBOuWJCP/87UT42XcpYZ7zgW/3UeXFj+CyViyb03GAAdVp3JL95nj0rt7ZC93LHUa1KMivoVoaU3Jtk7M83UjdM580r7QRBfbbVHoDsdSOfpA7FoeFwbhEYnx9VkVvVpQ8nDUL
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,247 +128,164 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 19, 2026 at 01:59:53PM +0000, Christian Brauner wrote:
-> I've been testing pipes on a big machine and ended up looking at memcg.
-> This is mainline without any patches and I have a question about what
-> I'm seeing.
-> 
-> A pipe allocates its pages with GFP_HIGHUSER | __GFP_ACCOUNT so they're
-> charged as kmem. Once a buffer has been read its page is released with
-> put_page(). The pipe keeps a few pages around for the next write. The
-> rest is freed: A __single page at a time__. For a page that is charged
-> that means:
-> 
-> put_page()
-> -> __folio_put()
->    -> mem_cgroup_uncharge()
->       -> __mem_cgroup_uncharge()
->          -> uncharge_folio()
->          -> uncharge_batch()
->             -> memcg_uncharge()
->                -> page_counter_uncharge()
-> 
-> and page_counter_uncharge() does an atomic on the usage of the memcg
-> and of every ancestor up to the root. __For every single page__. The
-> per-cpu stock isn't used at all afaict.
+Hi,
 
-[+Cc Chris]
+This patch also fixes a user-visible bug, which may answer Lorenzo's
+question of why we should care. We found it with a verification tool we
+are building, which checks a syscall's code against its man page, and
+then confirmed it on a running kernel.
 
-I believe Chris Down is working on to improve this :-)
+populate_vma_page_range() returns early only when the VMA has
+VM_LOCKONFAULT. mlock_fixup() sets neither VM_LOCKED nor VM_LOCKONFAULT
+on a VMA that vma_supports_mlock() rejects (hugetlb, DAX, droppable, the
+gate VMA). On those VMAs __mm_populate() faults in the whole range,
+although the caller asked for MLOCK_ONFAULT.
 
-https://lore.kernel.org/linux-mm/cover.1796765403.git.chris@chrisdown.name
+On a 2 MiB MAP_HUGETLB mapping, the same on v7.4-rc7 and on 6.12:
 
-> The charge side does go through the stock. try_charge_memcg() only goes
-> to the page counters once every MEMCG_CHARGE_BATCH pages. And the kmem
-> uncharge in the page allocator goes through the stock as well. If the
-> same page was freed with __free_page() it would be:
-> 
-> __free_page()
-> -> __free_frozen_pages()
->    -> __free_pages_prepare()
->       -> __memcg_kmem_uncharge_page()
->          -> obj_cgroup_uncharge_pages()
->             -> refill_stock()
-> 
-> So with put_page() the CPUs that free pipe pages never give anything
-> back to their stock and walk the page counters for every page. And the
-> CPUs that allocate them run out of stock every 64 pages and walk the
-> page counters as well.
-> 
-> On a machine with a lot of CPUs this gets __really expensive__. I'm
-> testing on a machine with two EPYC 9965: so 768 CPUs. The kernel is
-> mainline at 55b53566aca7 with Ubuntu 26.04's config and
-> CONFIG_PREEMPT_LAZY. This is an ssh session so everything runs in:
-> 
-> /user.slice/user-1000.slice/session-8.scope
-> 
-> That's 3 memcgs below the root and no limit is set on any of them.
-> 
-> The test is N pipes with one writer and one reader process each. Every
-> write() and read() is a 4k packet and the tasks aren't pinned. I let
-> that run for 10 seconds and calculated the time per write() over all
-> pairs:
-> 
->                                 as is      root cgroup   nokmem
->   384 pairs (1 task per CPU)    17.31 ns   1.27 ns       1.19 ns
->   768 pairs (2 tasks per CPU)   7.14 ns    1.66 ns       1.62 ns
-> 
-> "nokmem" is the same session after booting with cgroup.memory=nokmem.
-> IOW, the machine does 58 million write()s per second as is and 787
-> million when the pages aren't charged.
-> 
-> stress-ng --pipe 768 --verify shows the same thing. It reports 656 MB/s
-> per stressor as is and 2924 MB/s with cgroup.memory=nokmem.
-> 
-> In the profile for the 384 pairs 55% of all cycles are spent freeing
-> pipe pages and page_counter_uncharge() alone is 14.6%.
-> 
-> Shakeel's f2d21fb73df6 ("memcg: trim the per-cpu charge stock instead of
-> draining it") is similar. That was a socket workload where write()
-> charged 1 page and read() uncharged 2 pages on the same CPU and that
-> kept draining the stock. Running from the root memcg recovered the
-> performance there as well. But the socket uncharge does go through
-> refill_stock(). The put_page() of a pipe page never gets there.
-> 
-> So I have 2 questions:
-> 
-> - Any reason why uncharging a single kmem page in
->   __mem_cgroup_uncharge() goes directly to the page counters and not
->   through the stock like obj_cgroup_uncharge_pages() does?
-> 
-> - If that should change is that something for memcg or should callers
->   that free a single accounted page at a time stop using put_page() for
->   it?
-> 
-> I haven't changed anything yet. I wanted to ask first.
-> 
-> To reproduce this you need a machine with a lot of CPUs. I only have
-> numbers from this one. Either use stress-ng:
-> 
-> stress-ng --pipe $(nproc) --verify --metrics --timeout 60
-> 
-> or the small program below:
-> 
-> gcc -O2 -o pipe-pairs pipe-pairs.c
-> ./pipe-pairs
-> 
-> Then compare 3 runs:
-> 
-> (1) as is, in whatever cgroup your shell is in
-> (2) from the root cgroup, as root:
-> 
->     echo $$ > /sys/fs/cgroup/cgroup.procs
->     ./pipe-pairs
-> 
-> (3) after booting with cgroup.memory=nokmem
-> 
-> // SPDX-License-Identifier: GPL-2.0
-> /*
->  * pipe-pairs [PAIRS [SECONDS]]
->  *
->  * PAIRS pipes with one writer and one reader process each. Every
->  * write() and read() is one 4k packet. Prints how many write()s all
->  * pairs got done per second. PAIRS defaults to half the number of CPUs.
->  *
->  * gcc -O2 -o pipe-pairs pipe-pairs.c
->  */
-> #define _GNU_SOURCE
-> #include <fcntl.h>
-> #include <signal.h>
-> #include <stdio.h>
-> #include <stdlib.h>
-> #include <sys/mman.h>
-> #include <sys/wait.h>
-> #include <time.h>
-> #include <unistd.h>
-> 
-> struct count {
-> 	unsigned long writes;
-> } __attribute__((aligned(64)));
-> 
-> static struct count *counts;
-> static char buf[4096];
-> 
-> static void writer(int fd, struct count *count)
-> {
-> 	while (write(fd, buf, sizeof(buf)) > 0)
-> 		__atomic_store_n(&count->writes, count->writes + 1,
-> 				 __ATOMIC_RELAXED);
-> }
-> 
-> static void reader(int fd)
-> {
-> 	while (read(fd, buf, sizeof(buf)) > 0)
-> 		;
-> }
-> 
-> static unsigned long total(int pairs)
-> {
-> 	unsigned long sum = 0;
-> 
-> 	for (int i = 0; i < pairs; i++)
-> 		sum += __atomic_load_n(&counts[i].writes,
-> 				       __ATOMIC_RELAXED);
-> 	return sum;
-> }
-> 
-> static double now(void)
-> {
-> 	struct timespec ts;
-> 
-> 	clock_gettime(CLOCK_MONOTONIC, &ts);
-> 	return ts.tv_sec + ts.tv_nsec / 1e9;
-> }
-> 
-> int main(int argc, char *argv[])
-> {
-> 	int pairs = sysconf(_SC_NPROCESSORS_ONLN) / 2;
-> 	int secs = 10;
-> 	unsigned long before, after;
-> 	double start, end;
-> 
-> 	if (argc > 1)
-> 		pairs = atoi(argv[1]);
-> 	if (argc > 2)
-> 		secs = atoi(argv[2]);
-> 	if (pairs < 1 || secs < 1)
-> 		return 1;
-> 
-> 	counts = mmap(NULL, pairs * sizeof(*counts),
-> 		      PROT_READ | PROT_WRITE,
-> 		      MAP_SHARED | MAP_ANONYMOUS, -1, 0);
-> 	if (counts == MAP_FAILED)
-> 		return 1;
-> 
-> 	/* The children are in our process group. */
-> 	setpgid(0, 0);
-> 	signal(SIGTERM, SIG_IGN);
-> 
-> 	for (int i = 0; i < pairs; i++) {
-> 		int fds[2];
-> 
-> 		if (pipe2(fds, O_DIRECT))
-> 			return 1;
-> 
-> 		for (int w = 0; w < 2; w++) {
-> 			pid_t pid = fork();
-> 
-> 			if (pid < 0)
-> 				return 1;
-> 			if (pid)
-> 				continue;
-> 
-> 			signal(SIGTERM, SIG_DFL);
-> 			close(fds[!w]);
-> 			if (w)
-> 				writer(fds[1], &counts[i]);
-> 			else
-> 				reader(fds[0]);
-> 			_exit(0);
-> 		}
-> 		close(fds[0]);
-> 		close(fds[1]);
-> 	}
-> 
-> 	/* Let them all get going. */
-> 	sleep(1);
-> 	before = total(pairs);
-> 	start = now();
-> 	sleep(secs);
-> 	after = total(pairs);
-> 	end = now();
-> 
-> 	kill(0, SIGTERM);
-> 	while (wait(NULL) > 0)
-> 		;
-> 
-> 	printf("%d pairs: %.1f million write()s/s, %.2f ns each\n",
-> 	       pairs, (after - before) / (end - start) / 1e6,
-> 	       (end - start) * 1e9 / (after - before));
-> 	return 0;
-> }
+- mlock2(MLOCK_ONFAULT) with one free huge page returns 0 and faults the
+  page in: HugePages_Free goes from 1 to 0, and mincore() reports all
+  512 base pages resident. On an anonymous mapping the same call leaves
+  every page non-resident.
 
--- 
-Cheers,
-Harry / Hyeonggon
+- With an empty pool (the mapping made with MAP_NORESERVE),
+  mlock2(MLOCK_ONFAULT) fails with ENOMEM, though it has nothing to
+  fault in.
+
+- mlockall(MCL_CURRENT | MCL_ONFAULT) also faults the huge page in.
+
+The patch tests the flags of the call rather than those of the VMA, so
+it skips __mm_populate() on these VMAs as well. I have not tested the
+patch itself.
+
+The reproducer, run as root:
+
+---8<---
+// MLOCK_ONFAULT and MCL_ONFAULT on a hugetlb mapping
+#define _GNU_SOURCE
+#include <errno.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <sys/syscall.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+#define HPAGE (2UL << 20)
+#define PG 4096UL
+
+static void set_pool(const char *n)
+{
+	FILE *f = fopen("/proc/sys/vm/nr_hugepages", "w");
+	fputs(n, f);
+	fclose(f);
+}
+
+static long field(const char *file, const char *key)
+{
+	char line[256];
+	long v = -1;
+	FILE *f = fopen(file, "r");
+	while (fgets(line, sizeof line, f))
+		if (!strncmp(line, key, strlen(key)))
+			v = atol(line + strlen(key) + 1);
+	fclose(f);
+	return v;
+}
+
+static int resident(void *p, size_t n)
+{
+	unsigned char v[512];
+	int r = 0;
+	mincore(p, n, v);
+	for (size_t i = 0; i < n / PG; i++)
+		r += v[i] & 1;
+	return r;
+}
+
+static void *map(int hugetlb, int noreserve)
+{
+	int fl = MAP_PRIVATE | MAP_ANONYMOUS | (hugetlb ? MAP_HUGETLB : 0) |
+		 (noreserve ? MAP_NORESERVE : 0);
+	void *p = mmap(NULL, hugetlb ? HPAGE : 4 * PG, PROT_READ | PROT_WRITE,
+		       fl, -1, 0);
+	if (p == MAP_FAILED) {
+		printf("  mmap: %s\n", strerror(errno));
+		exit(1);
+	}
+	return p;
+}
+
+static void report(const char *what, long ret, void *p, size_t n)
+{
+	printf("%s = %ld %s\n", what, ret, ret ? strerror(errno) : "");
+	printf("  resident: %d of %zu, HugePages_Free: %ld\n", resident(p, n), n / PG,
+	       field("/proc/meminfo", "HugePages_Free:"));
+}
+
+static void anon_onfault(void)
+{
+	void *p = map(0, 0);
+	report("anon 16K: mlock2(MLOCK_ONFAULT)",
+	       syscall(SYS_mlock2, p, 4 * PG, MLOCK_ONFAULT), p, 4 * PG);
+}
+
+static void hugetlb_onfault(void)
+{
+	set_pool("1");
+	void *p = map(1, 0);
+	report("hugetlb, pool of 1: mlock2(MLOCK_ONFAULT)",
+	       syscall(SYS_mlock2, p, HPAGE, MLOCK_ONFAULT), p, HPAGE);
+}
+
+static void hugetlb_onfault_empty(void)
+{
+	set_pool("0");
+	void *p = map(1, 1);
+	report("hugetlb, empty pool: mlock2(MLOCK_ONFAULT)",
+	       syscall(SYS_mlock2, p, HPAGE, MLOCK_ONFAULT), p, HPAGE);
+}
+
+static void hugetlb_mlockall(void)
+{
+	set_pool("1");
+	void *p = map(1, 0);
+	report("hugetlb, pool of 1: mlockall(MCL_CURRENT | MCL_ONFAULT)",
+	       mlockall(MCL_CURRENT | MCL_ONFAULT), p, HPAGE);
+}
+
+static void in_child(void (*test)(void))
+{
+	pid_t pid = fork();
+	if (!pid) {
+		test();
+		exit(0);
+	}
+	waitpid(pid, NULL, 0);
+}
+
+int main(void)
+{
+	in_child(anon_onfault);
+	in_child(hugetlb_onfault);
+	in_child(hugetlb_onfault_empty);
+	in_child(hugetlb_mlockall);
+	return 0;
+}
+---8<---
+
+Output on v7.4-rc7 (x86_64 defconfig, 6.12 is the same):
+
+anon 16K: mlock2(MLOCK_ONFAULT) = 0
+  resident: 0 of 4, HugePages_Free: 0
+hugetlb, pool of 1: mlock2(MLOCK_ONFAULT) = 0
+  resident: 512 of 512, HugePages_Free: 0
+hugetlb, empty pool: mlock2(MLOCK_ONFAULT) = -1 Cannot allocate memory
+  resident: 0 of 512, HugePages_Free: 0
+hugetlb, pool of 1: mlockall(MCL_CURRENT | MCL_ONFAULT) = 0
+  resident: 512 of 512, HugePages_Free: 0
+
+Thanks,
+Ding Feng
 
