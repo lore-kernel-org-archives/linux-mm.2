@@ -1,132 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0FD18606A32F
-	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 08:01:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A7595606A32F
+	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 08:24:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s+fFdQnZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3/k1LGR
 Received: by kanga.kvack.org (Postfix)
-	id DCB656B05B4; Sat, 19 Dec 2026 03:01:03 -0500 (EST)
+	id 8A6D06B05B1; Sat, 19 Dec 2026 03:24:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D7BEC6B05B5; Sat, 19 Dec 2026 03:01:03 -0500 (EST)
+	id 857F76B05B2; Sat, 19 Dec 2026 03:24:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C92176B05B6; Sat, 19 Dec 2026 03:01:03 -0500 (EST)
+	id 76EFE6B05B5; Sat, 19 Dec 2026 03:24:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 9E8AE6B05B4
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 03:01:03 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 8F3CE40BDD
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 08:01:01 +0000 (UTC)
-X-FDA: 85559986722.09.A5B1C14
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 9138C18000B
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 08:00:59 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=s+fFdQnZ;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf06.hostedemail.com: domain of lianux.mm@gmail.com designates 209.85.214.179 as permitted sender) smtp.mailfrom=lianux.mm@gmail.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 55DAA6B05B1
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 03:24:19 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 50CE980BF8
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 08:24:17 +0000 (UTC)
+X-FDA: 85560045354.15.2B26677
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf25.hostedemail.com (Postfix) with ESMTP id A3AC9A000B
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 08:24:15 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="e3/k1LGR";
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797667259;
-	b=IxDqN52FYWdgVE+LoA32z0S8fGRnHwWL0jYiWOstyol8MnLDl104u0VmfhLMBG+aXLpxMu
-	KkBWjlKAK4kuf6r2efFK3KRe6O9rSMrNWjYq/sba4S2fuqYL84ee8KKL5XHa17hVmAR2Kv
-	DiVgD3Kn4QdsfZdn/npGjKcSwynPFiQ=
+	t=1797668655;
+	b=xUQTWduB7OM46DtL7HuXpvjKRQvMhXf0wlGYlzB/9acnIpYBkICwLDoYH0EF0ecv70w6YR
+	OXRB8ae24O/CkCVB6jaAQzm7cHcejM8rgj0cbyKcpHASkEqtue7222dWpAQlIyrXLRXy++
+	v03OOWIqIa71U+7eR5UUn565SIWE1CM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797667259;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797668655;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bCHxhrC5fKwP2UR81QeGhTMWq4bMzV05z+dNq+GH6n8=;
-	b=w3UIT1M0CpBa7YzN3Q3JC18btnkmi5N+0sljJLHygaIzsKN7+yFu6quQ2jhV+pUBG2+9ta
-	vgFF/oSFYicnT2fVVFlV2V+umHHToAp8elzpoys1Rc417zH4SWatp7av2cuQV2FEmtgltI
-	zuyFqaFHDGwwjsMO3j1TWEC+c4yZ3Qo=
+	bh=9pbDnB8fhEtWsgIC9L6OhJCVTmpdWCCrzM43wN3APOw=;
+	b=wkQpRFG2pJ1vgSVhn30NasScEIsfTqZLDPda10Y7HMfpMDxYbfW2gqEfvT4kuMjAh8ggug
+	yHlf0i6AtVp1DGEkXIrDIkZvc+bzvo+ils8mwkY/aOsjCfFjMrc7eqnnttyBd6ye+Rw7ef
+	dE/5RwzfkPFtr2eXi8JdcfkuudsR6NA=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=s+fFdQnZ;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf06.hostedemail.com: domain of lianux.mm@gmail.com designates 209.85.214.179 as permitted sender) smtp.mailfrom=lianux.mm@gmail.com
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f55f911e36so9648705ad.0
-        for <linux-mm@kvack.org>; Sat, 19 Dec 2026 00:00:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797667258; x=1798272058; darn=kvack.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=bCHxhrC5fKwP2UR81QeGhTMWq4bMzV05z+dNq+GH6n8=;
-        b=s+fFdQnZyI9Py/6sPiM4ETb6YmzerEEEW8/rEiJsq8Y/hDACcAQLn0eSYaamIeznYU
-         k+BqtbEo/HNHFzLGhPKvry+H2cCC/C8G+mJYEvD8d7geITfousWgQfFhS+TZWL0F+npV
-         IBTUrEuBc7pFDcrAjR/x4z/fA30O2Wh2086y5FmOGmCwqLzEwdz6h1yJ5HJA+FLuGOBj
-         +8AV9NFPLozlhstPz6oCk9pTkz40BXdMQtF8PeuL5fzBqVj46D9TX+jb8AicQQIfBPkW
-         09m7o7Vqm4VVR/AbLuXjRia2iL+kRcOrHK+CFDPvZYlKGK0hs26DtIfRS6En7Xs7HM/p
-         ywRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797667258; x=1798272058;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bCHxhrC5fKwP2UR81QeGhTMWq4bMzV05z+dNq+GH6n8=;
-        b=pKvWftJakiC8CTYIcmjLocORB5dyMXPTl1lm1fYv7bquoR3VaalOp/41cKCSshyJ4y
-         L4y80vD/p/508xYcUg3n3qWoWQY5C8is8d+I63rjJe+o6IeCCkWSIFKn0TFKP96v0Yfz
-         ByKEqki8AwcXOO568xWp0I0ExSqW8wfYl+hvZtJ8CIC25VNIwiUZRTSOZ6MosefzTe8K
-         dM/4UTSwzpoZQ767VDMQTcrPV8Z2QpMKDXhOLIwZEqnwOrEQir0JSSG9SSKjHijGh6iP
-         ben8890GEvan/iUoi5Rv6tfPp0xwhnwsitPwCbqnLulvK6egbzNu1QiwFxMy4uL6gv3p
-         6XfQ==
-X-Forwarded-Encrypted: i=1; AL+hErFOLXLgIL5QN5gOuwRF40y+UHtdnR9zhT7bbLgOWGiaNXYn4umQlIOivNMOAP3lqBYm7YN5xp5Cfw==@kvack.org
-X-Gm-Message-State: AB4q+uGIG2MdP8G6XW/hDHsvbBBcqIt1CQUbQpCe7esYQh+zOUlVZrTw
-	uOcXnLslklPwA8cPFcCemIZMK7PoUeOZH2TL0tIG78jTzLYjRSmPv2gi
-X-Gm-Gg: AZFdTZfZ7spWtl016c3J7DaRt+V3xaz/0Xup4ns9S6lpG7X/2tNAvvxf1k+rrotVJ35
-	RGmchdYaTYBCvIMhGdregqQAYdD0PZXV/odpEaLMMKktauQM/GD6GnuM+E38pTOGT4tJPPEM1Us
-	GIeFKQafnFT0aVm4fulOFEUdn8CvAmAswxOl8XbKfXFMTJihG1XKstgzSVWDO+zYk1xgiWBtQCK
-	4x1YmvHNdwENl35D5+sm/ZeaUMnOqSjeDE+fq6sNxe/HIu3dzEkNm0ujevnnHjfctpUdyFdSZrn
-	z+YIStj6UOb3OO02tyjlym80Iel4g14ssy2EgDfm99whOnzru4MPc9xEEAiFiDEkUHxEEk4QTez
-	qn/P2PhxeM+9wvfpvbFLsY71pXROFH7B9VqsGxC/+7COfnZVnDlbT0YHL0NyNaxRDA7WASssJO7
-	HNUhljSr35sIs2pORLlzhJDXBObOn/vuK37ejmHwwq/ed5uwJdrTxRqmq3T9f7chNztqmiDWhyI
-	In7QZKZk/IiRseFD/Pz9/iSxsJWtSMvWXYur2SDOGAfOQc+4laKehx06G5WXL6b0Cgy4iDyMkYf
-	64VnvNdAvU/TK41Eti4/9SuCf80lMOgKYHrpKClzXNakqPHDJiABuHA1l6WaT6BOwpOt4R6I2ay
-	uuu8ixw==
-X-Received: by 2002:a17:903:1252:b0:2f5:3199:472f with SMTP id d9443c01a7336-2f580875474mr15772625ad.6.1797667258314;
-        Sat, 19 Dec 2026 00:00:58 -0800 (PST)
-Received: from HFGF46V04Q.bytedance.net ([203.208.189.7])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a19d09asm6850355ad.7.2026.12.19.00.00.53
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 19 Dec 2026 00:00:57 -0800 (PST)
-From: Lian Wang <lianux.mm@gmail.com>
-To: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Yosry Ahmed <yosry@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Minchan Kim <minchan@kernel.org>,
-	Hongfeng Chen <hongfengchen@xiaomi.com>,
-	Hongfeng Chen <chenhongfeng0212@gmail.com>,
-	Barry Song <baohua@kernel.org>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 09/10] mm: zsmalloc: batch size class locking when freeing
-Date: Sat, 19 Dec 2026 16:00:22 +0800
-Message-ID: <20261219080037.83640-1-lianux.mm@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261217114002.82045-1-lianux.mm@gmail.com>
-References: <20261211163954.2782889-1-yosry@kernel.org> <20261211163954.2782889-10-yosry@kernel.org> <ayIjmOQFqxfKdU8x@google.com> <20261217114002.82045-1-lianux.mm@gmail.com>
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="e3/k1LGR";
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 0A51460D2F;
+	Sat, 19 Dec 2026 08:24:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F2611F000D9;
+	Sat, 19 Dec 2026 08:24:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797668654;
+	bh=9pbDnB8fhEtWsgIC9L6OhJCVTmpdWCCrzM43wN3APOw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=e3/k1LGRoJR04ZI0U23237IQK/DRgwa5jdQQvWZ+I4HdFjB1LHs++lVirfob7jJxf
+	 RbqAhbuux9dTNDnzDk6OffLZfsQgGF3bXPkOZc0qj2A4bxFda+fobJy3/D4uNb7Ri7
+	 qltxTfrtjMBbETCoaiwqOiKdcQh0FOjAM8UuB4fEce6DTNWpmUPhw7JZE4xVlmLtXt
+	 z+NcYdDpkwq/fJjijVCyfNOjGnUeDC1op3/aog67Y9f3gGGB/vp5SzO2qNf+KanjCH
+	 9xWVyNIFE7ExDuxYs9Tzyb+7s58T6C788f1kpQv+GgY1X+xg/LbYl3seY9t4ZwfEgw
+	 gSxVQ95wSo7UA==
+Message-ID: <sashiko-outbox-279228@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] usb: gadget: f_fs: defer mm teardown during AIO
+ completion
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jeff Thomas Pampackal" <jeff.pampackal@oss.qualcomm.com>, gregkh@linuxfoundation.org, david@kernel.org, nkapron@google.com
+Cc: linux-usb@vger.kernel.org, linux-mm@kvack.org, liam@infradead.org, vbabka@kernel.org, peterz@infradead.org, prostitisgabriel@gmail.com
+In-Reply-To: <20261218082340.3402819-3-jeff.pampackal@oss.qualcomm.com>
+References: <20261218082340.3402819-1-jeff.pampackal@oss.qualcomm.com>
+ <20261218082340.3402819-3-jeff.pampackal@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam02
+Date: Sat, 19 Dec 2026 08:24:13 +0000
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: A3AC9A000B
 X-Rspam-User:
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: zzgwzbj3sp47y3c1c68m7k1pseichsx4
-X-Rspamd-Queue-Id: 9138C18000B
-X-HE-Tag: 1797667259-135605
-X-HE-Meta: U2FsdGVkX18dzimTEw6Ne+Th3xeRh4U5U17yxj2dXEw/kxO3466VaB5RGOOqVexm0wmIkJAzLcx0okbm+qh3pDG9V8g3lNTysx05dFQYp5wyT1HK7/LPojZcY5NOjLXDu466vcG0r/kJSehfMhCjt1/Cm3OVB/NyGuQZNqNsd35rQ+WIMa3QTbX71y7vKT4njywW/emUt4mKFgKzqVYY8Excm1Vjhu51jPFS3AyM8hbckXnTFR8PY+Cki3x/ilxjijPiuDafW1sUComR/vE5B4BV9l7EHlZaiQBnnVySE90QbVe/FxjVsMtRbuWO6CXycQzh0MjeFGpdHfrtAA6oLPboiaVzYYzDjmcGMd0kcp16qT63Ay4ITwjJjU5vOttczy3ESo3J/IepPuCvHo4wx+nzQ0BVTIM0JpQF55S+tgAiDb2BzV9j0Xa5hL1icx50TWxpSH1nbtO/lV2tcvvZ8PVgbVFpPwo2wtdH2vwl1oos0mTRRLfcD3imulwV8gQZfa5K92RM3iEN3gqCffyzo2unQOdB0AZs3Ve5OJ+mog0zH7uMCso+BV3RFrZ7uCJagDKShPD7gbCkG+FOmzZd6XmapESORYNQyVBvXfiO5jO+NJMVSYDIZAboehGuI7A8psj+3eU5u787wQjtkORAGXLb3BZf1RAOMrUygQQK9zi3jYTtR46dPUnwTjzRpJAYyJ1tPwwR4T9VV37zFnQS8BnDN1WmG2F1q0CFz6zCRJGy6vylF/aQys0fLZpgHRz+afPP6W01jJQ9PqYjmzGwu2jpavIGsyyocBImHdKe/GhY1ELRpqM9rBPNnaSt/OxcJ0n928NWNwyqMBOWU7EVLwu++ZQpLJ4XRj45OAgXFUDeGMj6qtxc6uU9ev2yasaSRMapYhoyCeeX6h5EiXvQbC/Oh7J05te2gd3shVMSlPYSf7OlohPlUa5xakMStZp1EhkPFDNO1g5g1Wvf7Sk
- 3cO+mDqF
- MtpJgx4rDRvhdWy5i4v7utuBoVTmRCiHNFcudEHoR/x1GEFA+/sO8IlkwmON6EGenMcPuUWgDazZ4MwZQvc/8dwK5Rbtphyl5N7ivKh0hm0HBucWZmO7r16bjWE3xUyqyZaYDsrg3Bv+g/oLwnZzJLgstm3bRPqq3Y/Z3N46CL5dgok+o9aSj9JGHpGMKqEhs4ldOdemwwv/xRxTOZqNMhFuy3qWV5gR+fkRCr1zoXKy7DlwCbNCHfAMBY8B+FbFFewZiL2V+DRfDAmZU8sIOflOZhxR9SSgxkmR5CtaacXnHdCzKdXibgSJVoxkgW8BYyILMg/oCkuXMq/+dtTei7XPe+P538D7nzVdR0L1/HJ+RG0m9XNgD1BEwOMkguYdbuFLw/bxe70sdOq5zPjmzEx09IGQZw5CHgxE+AlJY0tMi1t1JcVeU1PVXl2tRKfFTJf+1QbHO+7nVk1TAQk/J4NAIxdwopnOqFNZcLGb9h/dNrw3kkeJ7sq4EV/plEnWE569fR6DwF61e+alfxIDWF3phU+hFZ1Mow6mPh05M5rPq77RCBt1BLm1Y9ZOMM1YPB7TekuHzxZfoADFHemzcGJ13aoBWoVozOLje/dDNkLngblnDPwCrhbAg62DLHbHHMwx8/AUzySnNuad+wCR69ChrGkEatmJFPu57
+X-Stat-Signature: bhk74yjcjxhpzsmeht1abpuf4a4jgyni
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797668655-795114
+X-HE-Meta: U2FsdGVkX1/7xzd8INoJ66bTGCc/B6vO2fMY0DIB44OUc52Bb0ulnjLXHozpUQvUh1jJey/WTiAPVBVag8yRDn3OkyyFdXPMe2z8vhJ6T96SAeNFOptU5lYey0Go/1pO85infN44SXKzbId4N21VIbSQhZR/Hl6e4HyrpnKogyBPFpiwbabOAFQ+hi2pOMBAIiIGpzEZM8NMvvncR75lBtowul8NatF3iALRQOjbzrmCTfpQj6n2WCTR8N0BT5RB4QAU4x15m1yrPSG8QAkVvGaJqs24OgNVehZ3kPkASS0nT30Yv0dzRviNVeRexnjhn0JSlsF7CzJ4gG9C8BSc9FbftEG02wC8InQZ/nmh/KLgZKpUkJPvV/pp4My79FDHfzFRbtl/ROZFCNANlEKIsXtbluI+5w3iTme3jo01Blm9Wva14XQbQejooOmGoIC1JuzsOYo8bdTUGw4ElbZopvbZacCeVmBaqLuV7Sykrx7lE3NJKumNsRPL0MxjIc0Guq5qosttcq1eT5XOlVmJ7tWa+8FDO1Wdo3ix7s1cGmEpVxrT8MZBKUZ8nzXOMUd5fxitZRxnXmHQP/hBlPCMzZCFA9PWp/8IbU8fq2xySdVTS/6YXvMQytx6Zm6aLAVQzKscH4dI+YpFWlEd182oG4EswdO1a/lXYUA/ugo8kHRtIh5yIGitbENmJFrY9RI4n9YhhmYSYX1hJqBw7ch2gKN+N4ryQqkD70xYyTMay199bX7U8oEStLqrX10kJy3GEOSiOEGwU67qkBsNo6Qz1+JwMDcDk6DVJ16AtDCYH0S1GJTabXVBgUayeXrvRWABOEa3Tsb76RPvTwlJNrX1zj7erOrM+/w35MQTvZY01hLAswl7ClVBYF7BzKaOS64FxXszrNAuEqoXFVXIZ9aD6iM0ld90K4wdCzLCC46/22Ic+RpXDsBv5ciYAO/L4Sol3N4kl00qzauc9N5CtLG
+ 9GwJT95V
+ qxaTflainVZb5A7QNNMGHZJCkE/UbdvY3RgVIAR1f3KnK8yxmKELD7RHDfIDq4ELUW+IoxLmnTtM8srGoPg9z8vGNwrjtlHivn+u2tRx8MpR1d/7Y/2r4WP4oY6zObq5GxfwPlxEdD70sIh5tCHk2rsW/LwCQ0t0GmeyTvPxe6v8j5MRrfRu9aw5rW0gvwPFQ6q9fup25sqoP5/PIsrr4Kj02sqf9A5W6yLkmg4bRK0EcCpmkwOC/8hDQ62ogXsDiolGdLQiovwlES1ut/JpheJnR/KW7W2T/LSi3kGyclbTCuLWXk6IjN63mE2v2XSFUa3NshUIwBmfJ9h/aVaCqHGfdmHn7RjeiuZaVxkmqaSMCXFsamYZu9M/oVCRZ5n+BkspPaRNqKe6aexRxpIcYjX4/T4wsD8cinRMONLjygH4NsHRqFEjQaKAalAR9jWQ8wUms3qqadKIQ1EHlMr5/xW2Up7+Mpk9BZohlfOREDa/aRbZtVA2pgBbARCxdxuQq7vNS7I8bxVF9bYXYCPJkv4cETHTJMuLlMFoHh1klNqUwctxcBaIF6TQZj+YtLZBdHnQCtqzhk26UxHBR3etSkNqyRzqS6K/xhGtBn4haV01IDzkyZGgj10oKet01CW4WhbD/0dNG2H3Qv4EiOsHJQH3FqY6FW+fqJwjURJJzhkadPwunS6c4e24Ldi5pljbZ/LS0UH78wcAJRzpbcdmL8BF98MdgRe39kWmwZjDUu7vnE7apB9Y82q2QbVU2i1aicr++11KwWYkaWZJyle7zUNi/hNhIx0X40k2N6LI8SFdSjeJk+La0AxN9aG86WSqo7FURtuA2tehqxehddc9+5DJ6NA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -135,45 +96,47 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sergey, Yosry and Barry,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] usb: gadget: f_fs: stable backport missing NOMMU mmput_async()
+  prerequisite
+--
 
-On Thu, Dec 17, 2026 at 07:39:44PM +0800, Lian Wang wrote:
-> For each range of slots being freed, I'll look at batches of up to
-> 32 objects and count both the distinct size classes and the runs of
-> consecutive objects in the same class.
+commit a8478b6854dc75b1ccaf00cf91b6838773eca573
+Author: Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
 
-We collected two 60-second traces of zram frees across four devices
-in production. Both runs showed similar full batch coverage and
-similar estimates of how many class lock acquisitions sorting
-could save.
+> usb: gadget: f_fs: defer mm teardown during AIO completion
+>
+> FunctionFS AIO completion may release the last active mm
+> reference from ffs_user_copy_worker().
+>
+> Synchronous mmput() can enter exit_aio() and wait for
+> outstanding AIO completion work, potentially blocking
+> the ordered FunctionFS workqueue during gadget teardown.
+>
+> Use mmput_async() to defer final mm teardown outside the
+> FunctionFS completion worker.
+>
+> This patch depends on the preceding mmput_async() NOMMU
+> compatibility change.
+>
+> Fixes: 5eb5c72c72fe ("USB: gadget: ffs: fix mm lifetime handling")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
 
-I reconstructed batches of up to 32 objects per zram pool within
-each swapcache_free_entries() call, with and without requiring
-consecutive slot numbers. The numbers below are from the first run.
+[Severity: Low]
+Will stable backports of this patch break CONFIG_MMU=3Dn builds?
 
-32-object batches                  Consecutive slots   Gaps allowed
-Number of batches                                263         11,317
-Average number of size classes                   6.9           10.1
-One class only           (A A A A)             29.3%          22.3%
-Multiple classes grouped (A A B B)              1.9%           0.2%
-Classes interleaved      (A B A B)             68.8%          77.5%
+This commit carries Cc: stable@vger.kernel.org, while the preceding
+commit "mm: make mmput_async() available without MMU" does not.  Since
+CONFIG_USB_F_FS does not depend on CONFIG_MMU, backporting this patch
+alone will break CONFIG_MMU=3Dn builds because mmput_async() is absent.
 
-These results suggest that interleaved size classes are the most
-likely pattern in full batches for this workload. Almost all the
-other full batches contained just one class.
+Marking commit "mm: make mmput_async() available without MMU" with
+Cc: stable@vger.kernel.org (or annotating it on the Cc: stable trailer
+here) would ensure both patches are picked up together.
 
-For consecutive slots, merging adjacent frees of the same class
-would cut class lock acquisitions from 32 to 16.8 per full batch
-on average. Sorting by class first would bring that down to 6.9.
-With gaps allowed, the same comparison is 32 vs. 20.2 vs. 10.1.
-
-Only 0.56% of objects were in full batches with consecutive slots,
-compared with 24.13% with gaps allowed. Including short batches,
-sorting would save an extra 1.06% of lock acquisitions in the
-first case and 36.83% in the second.
-
-I haven't measured the CPU cost of sorting yet.
-
-Thanks,
-Lian
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218082340.3402=
+819-1-jeff.pampackal@oss.qualcomm.com?part=3D2
 
