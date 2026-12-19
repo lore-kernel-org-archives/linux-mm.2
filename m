@@ -1,100 +1,134 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F12DD606A331
-	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 05:16:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0E36B606A32F
+	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 06:12:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8MR9MVY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bx/vgjjB
 Received: by kanga.kvack.org (Postfix)
-	id A1DA26B05C4; Sat, 19 Dec 2026 00:16:28 -0500 (EST)
+	id 3697A6B05BE; Sat, 19 Dec 2026 01:12:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9CE776B05C5; Sat, 19 Dec 2026 00:16:28 -0500 (EST)
+	id 31B346B05C0; Sat, 19 Dec 2026 01:12:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8BE5F6B05C6; Sat, 19 Dec 2026 00:16:28 -0500 (EST)
+	id 209966B05C3; Sat, 19 Dec 2026 01:12:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 677626B05C4
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 00:16:28 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 2BF221A0BA4
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 05:16:27 +0000 (UTC)
-X-FDA: 85559572014.29.CEBFAF1
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 8E46E1A0012
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 05:16:25 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=N8MR9MVY;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id C7B466B05BE
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 01:12:35 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id CF986A0B90
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 06:12:34 +0000 (UTC)
+X-FDA: 85559713428.12.081C0A7
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 3F0BAA000C
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 06:12:33 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="bx/vgjjB";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of kees@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=kees@kernel.org
+	spf=pass (imf15.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797657385;
-	b=LRmrAhW4I4e6aEOANvDlTR7khDMU5QRcqNXcSzhTs2VAQjbGIPS0HPSsVPLIFBET4D8se5
-	xTZs+pzC2uJdgjnXgOfsdT3n4YOnk1ra4zUo5kffzLP/S4EQFTYmSRNeNPTk+xGDhqZHrX
-	5VMEHhfI0U1dOHWFyhxb82efMTXbAOA=
+	t=1797660753;
+	b=jVu9NZsAt5MaF8LjrJl8K3MJGcXV9BIp30Kpl5/JcaQaYnPjmMCk1w4325+5chbbN6PzIE
+	Rm7U47zcgLbI9t8jAN+6B6hTq/sqfQq/DQWmNDJU4stYjgS8HpLVYz0xIcACd7v9xlVMOl
+	JT0dwhmPeFN++xOr7tcJxJYzv6eiPcE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797657385;
+	s=arc-20220608; t=1797660753;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=U93QqmPxOGUPsnDTWljul46m/ZKGPd8mi92O8VrE2Hw=;
-	b=o6G/c+BiPK3XabgQQKScqG9FCBhQ2z+pPbzH0muQuh1iSH7+kEsC1awTNbTLeshAuKwm+O
-	8OOOZtTVa64LKpFY+XZlVR//qCB0y12sM6JgcjGLkz5ga391xB7EqDDlreNtLswSMCUCNz
-	hZ93jAmNzmV+lNMCBcepYe1mKc6HSzs=
+	bh=D0jiM2oWvPznZyhKbml+e7HHXOhACGDSR2eT+XSxwUg=;
+	b=tYR0bzNvN8L91lJENYNDmpNu9GcxZ8BeSb0vT68jqfqYHeUay2TYrpQhQmfHywQxAQLhDb
+	N7rswbs/2JKHnUFmBhzitymYTjgkLZo51MXNcdTov0GM4OQHPYw/zrYvtlz551voXB6RXY
+	TspLQpoJUWvnwMj7Q2dDwUKp22a+dIE=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=N8MR9MVY;
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="bx/vgjjB";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of kees@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=kees@kernel.org
+	spf=pass (imf15.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 86E7043712;
-	Sat, 19 Dec 2026 05:16:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67F211F000D9;
-	Sat, 19 Dec 2026 05:16:24 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7389460128;
+	Sat, 19 Dec 2026 06:12:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E2C71F000DA;
+	Sat, 19 Dec 2026 06:12:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797657384;
-	bh=U93QqmPxOGUPsnDTWljul46m/ZKGPd8mi92O8VrE2Hw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=N8MR9MVYpBu/mhW8ExqoAcX0+sOKqH0g9ANJrbRokeRaTfCoqkStiAnvk0F2dGyAL
-	 WD1p3tg9/TqS64gJ1F2Ma+Okx/4rmco4Ff09wicog9e3A7pVkjJl1P2FEtZyP6NBsM
-	 EBM6xxc2SGt9DLSmw9UROL5IifUdYUbvZldDgsdqczsdF75+fdLsHPh29W6fuStF1/
-	 c6w5SUIDCQk1Cfyp7kohiamfEusYHyNEPDFWqqPoYzQAKmsnI3lKa1uNQcLv2CWOko
-	 y90xCwr31b6Ne1g9H/zblao1+xM5ZS5rRFSkzTdSmX/M4zi3NriL4ShEnQPVyuBzYc
-	 1+nTnWV/ubbUw==
-Date: Fri, 18 Dec 2026 21:16:24 -0800
-From: Kees Cook <kees@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+	s=k20260515; t=1797660752;
+	bh=D0jiM2oWvPznZyhKbml+e7HHXOhACGDSR2eT+XSxwUg=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=bx/vgjjBjow45ALWMjBSPp3XRG1G8RMeCtiE/7X2+BOMGUaH2yDeKf28UOmM6kX0u
+	 ACzwQtC4/6wY4y6aIfqcfGlikNgIjEz6UIgNjeX+mBg6BxNDaj4d1gG8HL0gJlIBaB
+	 nyLX5QbQI6sijHMWe9Q2ZLFQqPF8rFXZk8mMXU+5badjGBDAAxCKgK3p6PFB0a8PN6
+	 HjSsoC4bXs/Gq0095PSlnkNy+LxxG3lfp7cKcgwoPl7QpH2+K3IaymVAn8ysDF8lBH
+	 E+l+//YWaPEK9JwULj0VqD7BiorGup09xV0qAWdLPUeAyGfUiS+l4h7l7tTxpH2gGy
+	 JLdQYi3VC4I9A==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
-	David Rientjes <rientjes@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Marco Elver <elver@google.com>,
-	GONG Ruiqi <gongruiqi@huaweicloud.com>,
-	Jonathan Corbet <corbet@lwn.net>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 0/6] mm/slab: Support selecting slab hardening
- features at boot
-Message-ID: <1797516472.c1ceb80ee97ecc9c@kernel.org>
-References: <cover.1796415960.git.chris@chrisdown.name>
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <20261218184545.GGayV_WW4WhTcAQoC6@fat_crate.local>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+ <yq5a4iccjt8z.fsf@kernel.org>
+ <20261218184545.GGayV_WW4WhTcAQoC6@fat_crate.local>
+Date: Sat, 19 Dec 2026 11:42:16 +0530
+Message-ID: <yq5asdztiytb.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1796415960.git.chris@chrisdown.name>
-X-Stat-Signature: cj735pxhy69u7ds5oactwf7y3d7154ea
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 8E46E1A0012
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797657385-553209
-X-HE-Meta: U2FsdGVkX1/O1o11yJICj4/0RzHZVnblIjCU2AHf0q3M02GDsK6d4Lw2pm+OYK2OZ+G2QhGiltpfLbZoE73LUY7P0HkEUL+hDF9kDoaEx/5CY2p3X/q3cqjVb9pLlOE4WG23KtFo7nCqZXxOYw/0rNGghlrlGfW83E/B7swZN6YJZD3Emfig4Zd0FI7FemccNXIZV/8wDvTe1y3lNGNuc4GxgP2U+3hCdqZ62YKvx4ipj5sZivarBbHqsYUxx61GMbm54Uul0UE2O7GavWF7CfWnal5vbZPn+yLSTRe6BExhTe3UI9SyQW5Ru/f6IF0Vit4sjpCGIxppdOcnZLeo9J0u95RCrJvcFNL4INl0VQPsY1n4bztiW/a8qMG1JrLWRP+JvbamJFGDBQaxZ8PZUXKUbJPnLF6tkLbhnDpwzaqn+mL7rxvjcIvXsbphPqfPr0XSmhHkCVNZW6ih4NNfNIY26KpVNOM2BdqwIm7OiZmMGGPY1hbOi9J78YdYrsMbkBK9V0ojBLrOWlvJ/bZ0i0NB2VuAlUZkZSDbx3BSlLsHkXgGap3ZPUE4miVSfMKZH+KZRYtZSS/2+Hdo5STuk9aQeaimkhEaFmO9xC1q4b2vr6Nuh+5teEMnWRbr0/2ifao1Vx5K1rsdXodtgd3F5kz7PNBM14/fHFKEqQDFogaNpxxnzdFrX/prNT9MIS9QYEf9SSSkiYF5vDZgpglql7YbtYUnwWL0Xl5ZL5c6lYuc4oVRCzgrV60IDZpGTkNXf9qNK213nBV+ZKfpW2ughD6nkeWUiaYLVUDJWVRDbxVIt/QGtXcVJZp/O7tKyRlwi4cEBKvkKVXPO0SAcMd+KQMLq6MbOw9eR/qblbO6Z3lePOW+5aRASC8p+R4KMg8DDizXPKmo09B02vHlYwEizL1EXlvfiXG4jmjAHvCqsJWfKfaL71hpgbfFROf3QyvuaTsz5F/4r6eRebQI04O
- zxZIZUGU
- Pq5T++P23HioFtI62/WkOYANpZX02JZE8aqjt+BUMHoQzR41YdCFfihEtCu1kqlqqzgW9/HKecs7jQExT/LtfG60T462r69PhwMuyeENfnrFDq+FlEkPghA/1GCIb3jKDqeAINUUPg4xbwbF4ECJqb2PBt4pbP16XAOUVHy+P5gri61JoLsBHeqz6YcurEEib8Jan47lhUrrEWd4al5VknWyMy4nVHSRkNG6x38k9R722i9wjc9tIr3JUPXK65cRDo3m00NdRU9208i/3ZifOO5OzuN7/6hnIsu7/5k511vrsaJlAFFgyQLZUtgDTNYB9VnPYtrIZlYBZgMz0cIaHxaOyHgxSk7n8rgIM8oO5JLEcNQ4A/ULH3igM/O//JpKKzaBy0p3pqP4YWD4/ylEGcqt/rq60UIKt5klc6QY+TyF6PrKJfAsmzFya82vtIeEvGy4iiiFJwuQBOG5t+5tXaF5kWvXAKbfHvrJ7YzXBAEs0vG6+7GOPrLcq9Zl5jl7beOlT
+X-Stat-Signature: oioimzweizgbuwszrxujc8pw4m34ita4
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 3F0BAA000C
+X-HE-Tag: 1797660753-162210
+X-HE-Meta: U2FsdGVkX1/lF4k7cr9ASoE31Wu5rbKjlvTYUflVtqdA1Ak0FyuLLg/ppFNcQ6+cQx+SuaAmpghZg4IxwYVt3oOZXxULFqOqvi6JfxZUVqkm8YL3FABQNGSJ0ebmlFbjebxL/6hawhPURrY2kfz8Xf44+Vg9tQ4aDsRnRisrFb1IS3MwM8bDFqINgX4cqicCmu6wCU+/JCMwXyvPfcEQVw88m5GfCVyD+sXME4ArLilhSUhTOrZGV6ALMkvcKKnQmRmn3w+WFxxG8upqlG4NbxuMpjTXkQUoa44jA2OVIEdJSfW+GV76V37akSUUi/mq/19rQTH3qG3la5a1ygVdMmX1NJ5L+VEg9RjWR+BeZsKT2x9aHzP+uxwLRTsaicVDPr1iCRcwFF9vKpMQOOhD0nugcmA1ZeYFb73Kik5knde3JWsOoEv0gG+Re5rAAY68i028Oqk6Cg3Q3oE21WGlJidAdhlO0YpBX8M20H6mEqeRRvKQ4jirjG80JOiKB9MrNXdTM25sHqJ2M4h2lfRYbN1pWoakqR1KXbbrRpj4PK9ZeTb3GXWB9beFUKsbmomKp4ImdQS2RKzKTSQVxyJdU3AFMEq45P6JWZG8vrXTtRCcrfAmxRoYv5Mi6esF7UOAvgU5A+aAU1rYWVQNOKDgd950kFGduOO0l9wiJuK9kTgC+zY/li5e+2QKljLs5pTphsbS1VsTDKnrIJZSNlBUp7+C5b6olvWhzCPIAMsiDNc7j20jEKmnybVE9obUG/dIWpX/aSIeylJKBkKbdHT8dSxWGljuzVMZaqYVLJAts+ULoZ+PlEDrGnlSxavxGpUpTjFi9Rx6ZgCz+yynVsZsd2pj+jBD1gACHrg2LxKDXNrX1EifcWNz5MMD+hIPQWldaE1kFXCi+KjISCVTZFYaScgn9VXZH5UzVWxT915v7ta4v2U6movG6CbM9fOusJ2b39v8Ub6johawh0Pf1YG
+ UdnDoUj+
+ rT49BaZ9Bz2VvZhcuuYdaikt/X/eY1iocM+kyO8ti0zvg9IoE2MGU9NrFfml7LmHpqz2rRKJ28ebO7THTvXAF6cR5dEPjVzTepCXF+3p/Y6FyLRnBo86zs76VvxSTs+ROsj5vWa84zEslk8+VydjcuQlnLDx0SItAf04mklNA4oP399AEaF17me1ER+85iBM4fXfeUGTkA8D/39AWwIhDWuhrNwAe3KBL2ISm47rvyI4NVEbb3+euddE/QzDpG8Xl6RZbGvHuxpT2n4AZd17ON66o9XAcRqpIyNCGTwqtXBT6T66z0YM0C4GlB6kIFPoJEMd9KXRBDe4Zlxsvtv0ZdlgK0rBOzraByxXrfbJl018UiwfPeJWehP8/wDWTtMquZoV838KTusoXTKa/EAc9E8xSjv1c18hVcIPT2O21Ba0XAxmbVMIkEon7Xf2zwkvXPahw
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,40 +137,72 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 06, 2026 at 07:09:13PM -0800, Chris Down wrote:
-> - Replace slab_buckets= and kmalloc_partition= with a single
->   slab_hardening=, which takes "on" and "off" for everything it
->   controls, and [no]buckets and [no]partition for each feature (Harry,
->   Marco).
-> - Always build the buckets code and have CONFIG_SLAB_BUCKETS only set
->   the default, so that kernels built without it can still enable the
->   buckets at boot (Vlastimil, Harry). kmem_buckets_create() now returns
->   NULL instead of ZERO_SIZE_PTR on those kernels when the buckets are
->   off.
+Borislav Petkov <bp@alien8.de> writes:
 
-Sorry, I said I'd go look at v3, and then didn't. This is even nicer: both
-flags are __ro_after_init, they're only looked at when the caches are made,
-and nothing is added to an allocation. That's all I was after, so there's
-no need for a static branch.
+> On Thu, Dec 17, 2026 at 12:20:20PM +0530, Aneesh Kumar K.V wrote:
+>> By =E2=80=9CCoCo firmware stack=E2=80=9D, I meant the entity that assist=
+s with the
+>> private-to-shared conversion.
+>
+> No entity like that on SEV. Only for some special handling.
+>
+>> The connection to zeroing is that the contents seen through the shared
+>> mapping need not match what the guest wrote through the private mapping.
+>
+> I get the feeling you're making assumptions without looking at everyone e=
+lse
+> and imposing some of your rules on them. Stop it already.
+>
 
-Reviewed-by: Kees Cook <kees@kernel.org>
+It is not clear to me whether you are questioning the description of a
+=E2=80=9Cfirmware entity=E2=80=9D, or saying that a zero-filled private pag=
+e remains
+zero-filled after conversion to shared on SEV.
 
-And with the buckets always built, my kmemdup_nul() ones[1] shouldn't need
-an #ifdef any more.
+If your feedback is about the comment being too abstract, I agree it can
+be more precise. I didn't want to capture all the architecture-specific
+conversion details in that code comment. As Dave suggested, I can
+capture my understanding of those details in the cover letter.
 
-And a reminder note for myself: my skb bucket series[2] still
-looks at CONFIG_SLAB_BUCKETS, to skip its KUnit tests, and to do
-nothing in kmem_buckets_destroy(). On top of yours, it has to go by
-slab_buckets_enabled and by the NULL instead. I'll fix that up on my end.
+For SME, IIUC, setting the C-bit selects encrypted access, and clearing
+it selects unencrypted access. Reads through the encrypted mapping
+decrypt the stored data. Reads through the unencrypted mapping bypass
+that decryption.
 
-Thanks for continuing to work on this; I'm glad to have this all built
-in now.
+set_memory_decrypted() clears the C-bit through
+__set_memory_enc_pgtable():
 
--Kees
+cpa.mask_set =3D enc ? pgprot_encrypted(empty) : pgprot_decrypted(empty);
+cpa.mask_clr =3D enc ? pgprot_decrypted(empty) : pgprot_encrypted(empty);
 
-[1] https://lore.kernel.org/all/20260521124026.work.036-kees@kernel.org/
-[2] https://lore.kernel.org/all/20261006092030.got.500-kees@kernel.org/
+I agree changing that attribute does not itself decrypt the existing
+contents in place. So if we write zeros through the encrypted mapping, I
+don't see how we can expect to read zeros through the unencrypted
+mapping afterwards. A caller requiring zero-filled memory needs to
+initialize the resulting mapping.
 
--- 
-Kees Cook
+For SEV, my understanding is that the guest C-bit similarly selects
+private or shared access(similarly vTOM also select shared or private).
+set_memory_decrypted() here first calls amd_enc_status_change_prepare().
+That calls snp_set_memory_shared(), which issues the GHCB Page State
+Change request. After that completes, __change_page_attr_set_clr()
+clears the C-bit in the guest mapping.
+
+I don't see anything in that sequence that guarantees zeros written
+through the private mapping remain zeros through the shared mapping.
+That is the reason for clearing the memory after conversion when the
+allocator is asked to return zero-filled memory.
+
+I am sure you already know all the above details. Hence it is not clear
+to me how to interpret your feedback. Are you objecting to the wording
+of the comment, or saying that SEV guarantees that zeros written before
+conversion remain zeros afterwards?
+
+If SEV provides such a guarantee, can you point me to the specification
+or code for it? Is it conditional on a particular mode or conversion
+path? That would help me understand what I am missing and how it differs
+from the sequence above.
+
+
+-aneesh
 
