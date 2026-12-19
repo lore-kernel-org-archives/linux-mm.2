@@ -1,132 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C0C92606A32F
-	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 10:39:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16E98606A338
+	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 10:43:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tzp6O0zP
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=XpukXFre
 Received: by kanga.kvack.org (Postfix)
-	id E69286B05B6; Sat, 19 Dec 2026 05:39:37 -0500 (EST)
+	id C00E96B05BD; Sat, 19 Dec 2026 05:43:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E19A56B05B7; Sat, 19 Dec 2026 05:39:37 -0500 (EST)
+	id BB1BB6B05BE; Sat, 19 Dec 2026 05:43:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D56E56B05B9; Sat, 19 Dec 2026 05:39:37 -0500 (EST)
+	id AC7776B05BF; Sat, 19 Dec 2026 05:43:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id B120A6B05B6
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 05:39:37 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 28F3FC0CB3
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 10:39:37 +0000 (UTC)
-X-FDA: 85560386394.09.F324FD1
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 4E7D4C000C
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 10:39:35 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=tzp6O0zP;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf10.hostedemail.com: domain of lianux.mm@gmail.com designates 209.85.210.171 as permitted sender) smtp.mailfrom=lianux.mm@gmail.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 44AB66B05BD
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 05:43:48 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id A9C9440C43
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 10:43:47 +0000 (UTC)
+X-FDA: 85560396894.28.1957722
+Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 24EAD4000A
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 10:43:44 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=huawei.com header.s=dkim header.b=XpukXFre;
+	dmarc=pass (policy=quarantine) header.from=huawei.com;
+	spf=pass (imf12.hostedemail.com: domain of longwei27@huawei.com designates 113.46.200.216 as permitted sender) smtp.mailfrom=longwei27@huawei.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797676775;
-	b=U/OiNOQZdVzKjb9RaqtyoB2RXmjVz6AR92O8RrQuRDlOB/cqDNaGZefud/Yz1QLrKF1rb6
-	8NA6rsCiHF77oo8boMclhE4YmM8TIptJ9d2pN/8loRLpw9vxMmM2X43WfuEru61YH50tb+
-	vi+jn5MxvdIN1dg18eBs6FnoC4VsvSY=
+	t=1797677026;
+	b=x87iP6mvZranCK1IEzMhATEMq/6WYQV2iOVXKrqggwLQGYOOqM6+11u0pCM+3jW27zUbDw
+	TtVkOVejzY9MF8SjGgITa7YjxdkS/mPj5Iv0HdFR8uUtEoq7Ron6YL1eHwJszX40If4O35
+	roiJucWkfdy5NjGul14bomP1/FyYT0M=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797676775;
+	s=arc-20220608; t=1797677026;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=RbslyladbL8/KNWRWDVN+Gszxqq9yf9QHVExq0S6mKE=;
-	b=ZCM+ijVMaoaWzEPGF711Hf8N0VOwFeApuT71ocq9mkkorbF28debw2XeZLek7+j0CoIyfB
-	QuRsdxs+cWvSm/YaP/qgslY4tjKQ3gpWeukvy+fmmgLDyUl2i0b3XyoRASS4/+7GrX5NEK
-	KIXsm0+m0Sdg+pazuDB/ZSH2r0+AlDc=
+	bh=NA5HHu18hPj39ZqHymi4OS1Wg4JBBsycSypdweCaKyU=;
+	b=iH44FLZa5g+hhKjSbXO31RO0pLgtl0SUCLchDjcUfVkI5PC2R7yyVMD2/2XP8qrDrDSmso
+	e0QZKk8mlwlXkvb5AJH1sYU4gmdksxLXe089q4Q9QyNRQXBuFg3e6t+hwtv2niqU4D9rBn
+	tZ2OWaFaCQOakYKJcraueXpB6vA+czY=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=tzp6O0zP;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf10.hostedemail.com: domain of lianux.mm@gmail.com designates 209.85.210.171 as permitted sender) smtp.mailfrom=lianux.mm@gmail.com
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8f23caebb97so784587b3a.3
-        for <linux-mm@kvack.org>; Sat, 19 Dec 2026 02:39:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797676774; x=1798281574; darn=kvack.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RbslyladbL8/KNWRWDVN+Gszxqq9yf9QHVExq0S6mKE=;
-        b=tzp6O0zPD8lZUsLoUdkbVH1E8FYyrA0/VoDPczc3f8WQOhERccjUr9SP9t0c+YY6wZ
-         8YcR5fR7Ne0tsezDSKAxvmCe11apwn9EJ+bj3fiJ93sARVCNc+4NFzmfT2r0rHPQp3xw
-         dKkL+W2GXiDkGBN9VMRTceT0hMfQh61hi/aFn/sTuoCo+wJnYTNnbHWYVZS8YdsHYWll
-         Jn297m6praJ4qWV+P3CoRzrSherTIxJN7QgYBm6CrwWKbduaz0rBPGfAOmKT44DPyiav
-         PCEXhOuQX/7Y9bQJGTcSJ5Fh+Wr8ukNnsAAbdUbI5jYpWwnjg4naeZiQLUsaTQqjDTEC
-         Frxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797676774; x=1798281574;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RbslyladbL8/KNWRWDVN+Gszxqq9yf9QHVExq0S6mKE=;
-        b=oIORdLTtbfcb9uK+DKKGqmQU/Sq1Kjv9Nn7WoUM1p/aaCgIbQ6ylJa11fysdGza2/t
-         eI9n1UwxFsphUp0ht6ueFxp0SLYqS3lwYY76/pkfAhdtsXLW0IAdOXQGDwmOkeqWJ3Zw
-         4+NyZgDTn7KFk+TRGp4uxHGlnDulauKNftV/0kBAI9gjwrLILKSfJ7K+LQ7NZ2Rd3dJa
-         6gDCKwsaTGWYmrDQxiI5jFqknjvvlzwPHVABuhQcNuvNlsuCqjVa+lZ5jrqDJddQvvtf
-         t9jqtCQwNutVVk5WMedpA6jIzPH/1wDvK+bD959oNksmDPG9hmem483BR3u186Up4nu+
-         xPqw==
-X-Forwarded-Encrypted: i=1; AL+hErFoY4RGPv5Y6UC035N951kIUOVpIpgf58iKp+3a5hOrgCVwg0tKQtfaubSMLxNNs9JOP9au3Y7K2A==@kvack.org
-X-Gm-Message-State: AB4q+uFUmRQgC4+0CZXvf8VjT065X5skF/mPZCzcUoCcQN6eWmFbYCqC
-	HDorLkDPz5AUoKd/fcKAGQxoQcRLA+7qjAGyjoK3AcGRuB8/p6I63L59
-X-Gm-Gg: AZFdTZeQNaI+a5JDslGkOBP1yqbyjVJjUOG1kYPpq+7D6Oz2/YZQCG6AWL27qclmwMb
-	27BV5CFkalg2G5HqUyQqYjfqGNDXln3mCHzIyD/oq/bymJGLouNjj79T4yOfB95siexGexgCD1m
-	JvZvKf9eNg52cst2rIJKsQmA5dEH71bEFhn3bNI3j8R+4aVSAIDnfkazFLPTG1hhjvxukDQLLcP
-	y+JfzipjW8q0rYybzPqG+rTRz2MEz5ww0NGDKTySy/i9qSZ+L1wIr2D0GsmnOrvcSf4Qfdq1mLC
-	ungUcfGQ7GAD+sOZ/rjTIp3Y5WVCPRBJkwx9kIZ7hHNxpGz9LckKJDsMH65sc9h0DJlSHAydCcp
-	PmSp5TLsI6BiJT7vNgNcTMdTCU6anWqZHLc4YxxN+4eTNgjelL44nNP0KE3/WXS1wsCp+RUbKQh
-	xwqf4xLWsczCz5MLfXWs9xOg3Bzu1E1qjFMWG3avjNieiicKP/OCXlypZdrupVcmSRiJMbvqw/D
-	a3pTpL5V7a/VG93f6EfDQKxUOBfqF1DaFSiEgbyngd+wxkhkDnn0K7aJfGDShMCrA4ueA7jGZC/
-	8VsuNGkpd+nYDgYNwb1mwe2eFWue2g4NBiiXCK4dg6LTgnc9sOGj228Zmpv6AVbABCIcgMJ2jRg
-	BW7RLWVk=
-X-Received: by 2002:a05:6a00:418f:b0:8dc:926f:26e8 with SMTP id d2e1a72fcca58-8f2460c8eadmr1039073b3a.10.1797676774024;
-        Sat, 19 Dec 2026 02:39:34 -0800 (PST)
-Received: from HFGF46V04Q.bytedance.net ([203.208.189.10])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462530e6sm1026905b3a.26.2026.12.19.02.39.29
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 19 Dec 2026 02:39:33 -0800 (PST)
-From: Lian Wang <lianux.mm@gmail.com>
-To: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Yosry Ahmed <yosry@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Minchan Kim <minchan@kernel.org>,
-	Hongfeng Chen <hongfengchen@xiaomi.com>,
-	Hongfeng Chen <chenhongfeng0212@gmail.com>,
-	Barry Song <baohua@kernel.org>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 09/10] mm: zsmalloc: batch size class locking when freeing
-Date: Sat, 19 Dec 2026 18:38:54 +0800
-Message-ID: <20261219103917.15356-1-lianux.mm@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261219080037.83640-1-lianux.mm@gmail.com>
-References: <20261211163954.2782889-1-yosry@kernel.org> <20261211163954.2782889-10-yosry@kernel.org> <ayIjmOQFqxfKdU8x@google.com> <20261217114002.82045-1-lianux.mm@gmail.com> <20261219080037.83640-1-lianux.mm@gmail.com>
+	imf12.hostedemail.com;
+	dkim=pass header.d=huawei.com header.s=dkim header.b=XpukXFre;
+	dmarc=pass (policy=quarantine) header.from=huawei.com;
+	spf=pass (imf12.hostedemail.com: domain of longwei27@huawei.com designates 113.46.200.216 as permitted sender) smtp.mailfrom=longwei27@huawei.com
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=NA5HHu18hPj39ZqHymi4OS1Wg4JBBsycSypdweCaKyU=;
+	b=XpukXFreXpYC6ArDVd0KG7qDm1ZaxtpoiJ33IHtcTJzFLHCp4MwXVeSSEXdeigMabp+ICXPFA
+	dbCl8jd8XinSYV/+tz2dmnmW1l8aE/txA1+RHkRkmrg0KSNkN9rMdfhJlYpkb/ZfIhrEjsMFz8l
+	pK11OAc0mXQ+BFZU0lTCICE=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4js1LH4HVlz1T4KL;
+	Sat, 19 Dec 2026 18:42:15 +0800 (CST)
+Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
+	by mail.maildlp.com (Postfix) with ESMTPS id CA1A9202E6;
+	Sat, 19 Dec 2026 18:43:39 +0800 (CST)
+Received: from localhost.localdomain (10.50.159.234) by
+ kwepemo200009.china.huawei.com (7.202.195.26) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Sat, 19 Dec 2026 18:43:33 +0800
+From: Long Wei <longwei27@huawei.com>
+To: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>
+CC: Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton
+	<akpm@linux-foundation.org>, Shuah Khan <shuah@kernel.org>,
+	<linux-mm@kvack.org>, <kexec@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+	<hewenliang4@huawei.com>, Long Wei <longwei27@huawei.com>
+Subject: [PATCH v4 1/2] mm/memfd: reject seal additions while the mapping is frozen
+Date: Sat, 19 Dec 2026 18:40:38 +0800
+Message-ID: <20261219104039.40070-2-longwei27@huawei.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261219104039.40070-1-longwei27@huawei.com>
+References: <20261219104039.40070-1-longwei27@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemo200009.china.huawei.com (7.202.195.26)
 X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: 7uqyot6eqxqradfezjetgaqf8ffdtf8e
-X-Rspamd-Queue-Id: 4E7D4C000C
-X-HE-Tag: 1797676775-653210
-X-HE-Meta: U2FsdGVkX1+teXxc77it+10e3NFG7m9mLZfep7hiqreML7UKKleQO6kPv9p/QN1/OtAaoJF/fyVjcNCBaNT8EEwOcK62MxhFpfdP6uX/AeKjMN07SQQENksOwussr2atOT11LuNQWTwEEELdJadsg92d+OWXwt0D2KHkv7h/fT+Gs6TxboNt3oGoxJm8qL+bZURGFsK72yGyAxMsHGtU8p1MYMqp+EtuSVAKitMGe6DDvusircELSYwHRtEaNsDiS7YkYvfcUJZ4H/c41LGOVvAs6G4zhBgKOYV2Z0ZNNq9C/SVoKsk70SgHo3lks4f3gR43C1/gFrYOxZJWCuPhoG3K5t1Qpw5LUd2EjGOTWtaFkuRbvLuKXEWpKHm3cuRPCL2GrPuZZt0EuymVZ9J+9YiVqYhk6ZawwRubG6RCGSQS/sXl0oFO0GbyxJIaWPLjZu1xP+paQ/RtYrNCj4D6wINyikU9HZbdQdI1U9rE5JAcI6lcIeFolpRox12IgDqDpbfpxJt1UZXkJFlMxIaEz8jh8xv0RA6whXxuhl0QrgVqbdZMaNe8On58n5EvD0iKY/3KGyahC2IATpzKCNxZB7+FVRlWcbN1XgBLrOO0+AJpsoqYldIH51Sp9NuWhUWL4JYLlx4HBUqEiYnvDcULCMNE1TIEEV+t+GY3xBv4kLBF3t5UUc4SecXXcMOWpLs3ktoA1rEnkh1PWjtdl5pW0WXDtI16BN4ge6/zkEbVBtOycAbNWnzI7gF26wwnU5XFlpAr1D+BuL5tf7AbVgjxglVm6HtW21m08HPyeH4at7cDVdsvOFotwm0I/VzcjXSHTziY95oyEiLsTqVoKEJRoiGIX3IogBmeHlwA7HJkRklDdSkXCVLwYI5Wi+Mz46ho5EW48sTj9KMG3yS6FgUBeprxanFBvP4hhoe4pvl20SXkrOC7nAH6pqE4WJlOYZykKkAeB3QKoN1VQNZsW4F
- QsbtEvwb
- NgbCZurYriraD59RMAcJtRwToFljBrFbGzYYc1vzFXTXgLBH4ejfQ7fXA93LhgBWCLC+tqfzpp/qCRzTRtj7HDYP2szrRQzjmcDT6rCzWzXMKJLZjs9+PumgAGuPJ1h5B8C4YJm5IUYNox2X61zb7w0k4jtIm8s/aq4SY1LADg7RCR4TI8z+tXunPR78flOsXWW3jNP4NIDryqYB4186K4+03loSTCC7lzzQ2POnaHKD32qMXP2sRN8fLAHexuruco/s0FU6gwSnd43GtskL1llWm1YmNol0nyhEy28aCwLV1js8bU5XJ9mHdBUX2QRmDH9gNyORn6LYulFfubq+zuH27MnFwPue/u8ffqMpJ80eKMPqJaQ5NTT+j/sydq6P4JVQrQcgc39vSTwaE4iymP//zzZzfmkpzC2FIVR4ltrh+BcDbNl9fTLFwUt6JnD74PrAmMWP3TYDnGkhImBAVv/6tre70Rnp8DvU3c5FJu027CrjrruyL7/8aM8QcaEieqoi9723tPA0g5JMZWsj1n2oQ4X63iFL6ghKyda/bePgy0qTiDRbNRrogv+crKIwus6T4nQsjqhs2dypmn24QNIe2uNBCqLXByvhHkZY1MqS+qSLvkJ8Z96NTFsi76c5qJn/nAC1El1iZrJeB10d/LjaPWQ==
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: u38mubu57wcpj7s776kan5wmc9dekmhb
+X-Rspamd-Queue-Id: 24EAD4000A
+X-HE-Tag: 1797677024-361393
+X-HE-Meta: U2FsdGVkX18GH+kVVMqleTojrR8+pPBL1uNvoIHOHRdYbnwNEP/yGHaXCOx+AM999t5RWGiRxA0nt3KaURJSpBE/OzpiTciIsz6X58pVg41wee/47BRFJFhS4apH7Bb5S8iT3UoVeeczGGiTz1SiybZnzmqLa7sRK4hhzyRSBvZvt+6VV4ZtbaVQDuxbJ7bCqAWRDoTuyxvYmtEVJqWMU5TEr0TostDcZzuQG4aSm2bsjMydogEVsQD/exgPTQ1qAOBqSnQhqKH7k1HS/eZDd+dKZQvSWIc4dSFvxCACyG8EW7wiqEcZQwTSQqjZg8xo+aDntxEJp3bssngFHT4f4W8n5O3KTHy9MRl+ouFDSZtb7MwbI5hnd3bmPlUm8JJPgi+H8TV+Alk4BCW1G3Y5wYeYqb32sjZmRN7DNQIfcGbsjXx7BPDhgbm5+cnblfaOQ5LJP5zIXji35m6nF+ifw1FGDcAChrbGxRTpnHRwowptrUi3n7FYJITh7ngENXRJgvi1xg6bst2AFkhuacM/En3zKGqR37bZlmrkNinUdLHjkBqYxVkQQkJtSsT5Uvfu6vn8RZGSFCDOjylvC06jk2hXDsGSvbocSV66zQ/8vQI9DWAtUPG5We4PxT0kXGOmjqW28o0wQnijdNyze/4o/54ixZDx5SEQoTpnfQvRqJpvoKcLQJwg2bYMq+plQsCKyoCBXO3JvrqMFly7RhoV5ZalVMlwG1fEbEu6kZQWVBjEMd9l1tHOh4jIiSlUinchq+S8g+U/shkehaOIQEyCQwdMssAH7VuO/QBr5eF+b2Ixqpi6E5tELDsAc0eiVjZq4WGloif0JjpXnxB/K3yoXWP7R0Y26VdNvJib3swkru+vN+grXyluyBpKGyntNozxaVZ6mqKnTZJluYg1eBqkTvuZCwkmLTw0FIAMh5DOMn0y7OxYF2FPD9rSlkXPGWgt2U50S2ZfLGahhj1TWim
+ /xYFZCHT
+ ZJ6iqJ73OQn0PQpCahIn/CmsP6XO3vX8BNpRjAAIdVV8MMbW2ihNxwkDYFHiBw3dF5T0V512+HpkiRbP6WmzwSbQP0Jb9TM0NQhxdYLZQyCZSiMNKUPMACknh7oBuBvHScYTJ0MVtANFbk09HBjP6Uc8jWn+V5uP8lNGgoqg8x5JZDm3ojc6XSIRkKfjpPJYJpNqOrLGPbPZFE8G+4UQ19jpCzJh0bnPchD0zNU25DnK164o7vSs/f799kWs2NCJW7/mhOHQp0A0vUIQNRFx36faxENDazFT8nX6+yIT+WKkIFAa/1ulrJ1BarRm5XW5aKdEKo5XGREaVJbzgCJ5oFjErjneTKLikSQMobj53uiMOAwgTcq2euOmfuh6FsPpxOqBgeRkIzZ2uGDE8p1wqkqO8WvUbVqXAcAAZdQik3DNd/GWZaA9htWlBjqPR52gIKN9pS4u3muig14ig25RL/mLArjrdbEllUKTpRnTpT7E+XW4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -135,52 +104,110 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sergey, Yosry and Barry,
+A seal added to a memfd after the memfd was preserved with a
+liveupdate session is accepted without any error, but the seal is
+silently gone once the kexec handover is over: the retrieved memfd
+no longer has it.
 
-On Sat, Dec 19, 2026 at 04:00:22PM +0800, Lian Wang wrote:
-> I haven't measured the CPU cost of sorting yet.
+memfd_luo_preserve() snapshots the file seals into the serialized
+state, but userspace may keep operating on the memfd until the
+handover, so the preserve-time snapshot can diverge from the file:
+seals can be added at any point in the window between preserve()
+and kexec.  Operations that SHMEM_F_MAPPING_FROZEN already rejects
+(ftruncate, fallocate, writes past the end of the file) cannot
+diverge from the snapshot in the first place; the seal set is the
+one preserved property with a change path still open.
 
-We increased the concurrency of our production workload and
-collected another 30-second trace covering about 2.34 million
-objects across four zram devices. We observed similar patterns
-of interleaved size classes at higher concurrency.
+Reject the change at the source instead of resampling the seals at
+freeze time: memfd_add_seals() now fails with -EBUSY whenever the
+shmem mapping is frozen, i.e. from preserve() until unpreserve(),
+and after retrieve() until finish().  -EBUSY rather than -EPERM,
+because the condition is temporary: it goes away once the live
+update is cancelled or completes, or the session is finished.  The
+permanent F_SEAL_SEAL rejection comes first, so adding seals to a
+memfd that already has F_SEAL_SEAL keeps failing with -EPERM while
+it is preserved.  Seals that are already present stay addable as a
+no-op: the call only fails when it would add new seal bits,
+consistent with memfd_add_seals()'s existing idempotency and with
+shmem_setattr(), which also allows the same-size no-op truncate
+while the mapping is frozen.
 
-I replayed the size class IDs in userspace to get a rough idea
-of the sorting cost, using the same batch boundaries as before,
-with up to 32 objects per pool within each
-swapcache_free_entries() call.
+In-range content writes are unaffected: the folios are preserved
+in place, so writes to them still carry over naturally.
 
-Compared with merging adjacent frees of the same size class,
-sorting gave the following results, including short batches.
+Fixes: 8a552d68a86e ("mm: memfd_luo: preserve file seals")
+Signed-off-by: Long Wei <longwei27@huawei.com>
+---
+ include/linux/shmem_fs.h |  6 ++++++
+ mm/memfd.c               | 13 +++++++++++++
+ mm/memfd_luo.c           |  5 +----
+ 3 files changed, 20 insertions(+), 4 deletions(-)
 
-                           Consecutive slots    Gaps allowed
-Extra lock acquisitions saved          1.20%          33.64%
-Extra CPU time per object            1.43 ns        22.46 ns
+diff --git a/include/linux/shmem_fs.h b/include/linux/shmem_fs.h
+index f89b4b151133..ecc319766a3c 100644
+--- a/include/linux/shmem_fs.h
++++ b/include/linux/shmem_fs.h
+@@ -208,6 +208,12 @@ static inline void shmem_freeze(struct inode *inode, bool freeze)
+ 		SHMEM_I(inode)->flags &= ~SHMEM_F_MAPPING_FROZEN;
+ }
+ 
++/* Must be called with inode lock taken exclusive. */
++static inline bool shmem_is_mapping_frozen(struct inode *inode)
++{
++	return SHMEM_I(inode)->flags & SHMEM_F_MAPPING_FROZEN;
++}
++
+ /*
+  * If fallocate(FALLOC_FL_KEEP_SIZE) has been used, there may be pages
+  * beyond i_size's notion of EOF, which fallocate has committed to reserving:
+diff --git a/mm/memfd.c b/mm/memfd.c
+index 05088ab210ba..3b5a33afa290 100644
+--- a/mm/memfd.c
++++ b/mm/memfd.c
+@@ -229,6 +229,14 @@ static unsigned int *memfd_file_seals_ptr(struct file *file)
+ 	return NULL;
+ }
+ 
++static bool memfd_file_is_frozen(struct file *file)
++{
++	if (!shmem_file(file))
++		return false;
++
++	return shmem_is_mapping_frozen(file_inode(file));
++}
++
+ #define F_ALL_SEALS (F_SEAL_SEAL | \
+ 		     F_SEAL_EXEC | \
+ 		     F_SEAL_SHRINK | \
+@@ -292,6 +300,11 @@ int memfd_add_seals(struct file *file, unsigned int seals)
+ 		goto unlock;
+ 	}
+ 
++	if ((seals & ~(*file_seals)) && memfd_file_is_frozen(file)) {
++		error = -EBUSY;
++		goto unlock;
++	}
++
+ 	/*
+ 	 * SEAL_EXEC implies SEAL_WRITE, making W^X from the start.
+ 	 */
+diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
+index b8b995f65e8c..277582211aab 100644
+--- a/mm/memfd_luo.c
++++ b/mm/memfd_luo.c
+@@ -63,10 +63,7 @@
+  * ``ftruncate()`` and writes past the end of the file fail. ``fallocate()``
+  * fails in all modes.
+  *
+- * Adding ``F_SEAL_WRITE`` also fails with ``-EBUSY`` while the memfd is
+- * preserved, and after it is retrieved until the session is finished.
+- * memfd_luo holds an extra reference on the memfd's folios, which the seal
+- * treats as outstanding pins.
++ * Adding seals also fails with ``-EBUSY`` during that interval.
+  *
+  * Non-Preserved Properties
+  * ========================
+-- 
+2.43.0
 
-With gaps allowed, this works out to about 84 ns of sorting per
-additional lock acquisition avoided.
-
-One thing I found interesting is that batches with fewer than 32
-objects accounted for about 69% of those additional savings.
-
-The replay only measures the cost of ordering the class IDs. It
-doesn't include handle lookups, locking or freeing the objects.
-
-Based on what we've seen so far, I think batching looks quite
-promising for our workload, especially if we can batch frees
-from the same pool across gaps in slot numbers. What do you
-think?
-
-I'll start working on a zram prototype based on these findings
-and compare adjacent merging with sorting in the kernel.
-
-I also have a few other ideas for reducing lock contention that
-I'd be happy to share. I plan to post an RFC with the updated
-code and measurements once I have them.
-
-Thanks for the suggestions and the discussion so far. It's been
-really helpful!
-
-Thanks,
-Lian
 
