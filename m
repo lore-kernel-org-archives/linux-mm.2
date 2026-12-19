@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C014B606A32F
-	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 13:03:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F2005606A332
+	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 13:03:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fux/NtvE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j8ITejOd
 Received: by kanga.kvack.org (Postfix)
-	id A073D6B05CD; Sat, 19 Dec 2026 08:03:11 -0500 (EST)
+	id 01C416B05CE; Sat, 19 Dec 2026 08:03:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9B7D66B05CE; Sat, 19 Dec 2026 08:03:11 -0500 (EST)
+	id F360C6B05D0; Sat, 19 Dec 2026 08:03:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8CD416B05CF; Sat, 19 Dec 2026 08:03:11 -0500 (EST)
+	id E25316B05D1; Sat, 19 Dec 2026 08:03:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 6DC916B05CD
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 08:03:11 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 6B0B51A0CFA
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:03:09 +0000 (UTC)
-X-FDA: 85560748098.29.5DA926C
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id BBAF16B05CE
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 08:03:25 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 92E29140D26
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:03:24 +0000 (UTC)
+X-FDA: 85560748728.13.632CE5C
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf19.hostedemail.com (Postfix) with ESMTP id F2F6A1A001D
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:03:06 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="fux/NtvE";
+	by imf25.hostedemail.com (Postfix) with ESMTP id CD372A0014
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:03:22 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j8ITejOd;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	spf=pass (imf25.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797685387;
-	b=8m5J7RcOFWW22cZrgJdWC0pWO2gHp0LS0OihPHB4pP/vqhWPRBHD2bPA/67vRl9PHRo9a4
-	Q5jl9KIIxTMQ4xSiB2y6lYvk2hWfWx36wHpLsSfpW2+HDrdf7R89re1Z2bZW8DcH3QI1ut
-	FCbtNlaUaI8VhEvfwdXWma7VpGrviRs=
+	t=1797685402;
+	b=nTq9YqF7YM7y54UzLf8wnbq4hHJmFhOFg0xVDR56iLajrRzimPJapGgYxJlXPvXxQp1BmL
+	Ze94tOYKpwHVuXcI7uzak7blkZWLEirjaCZdRzYeRA0gdDzqr1lyuzq3UPX621h0CQIqjQ
+	Son7UiauVdAmMTDJ17tMy+pK7K1jmn4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797685387;
+	s=arc-20220608; t=1797685402;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=hymNjuCuSymf1RQomUHXdXRIVMzE3x3El8ivujUGThs=;
-	b=W3P/xpcrEGmow0NMUVieDv1V69tH76z3eRMOOGYzAkVRLzBT1asN0YHuwqxeQG77Er3ZEq
-	h0E5kG5FcR7drl/plzYwsOi9GfH3TMYw+iiX1N8he+Ej+MhHlReVJKMfR7m4cEdjDiJVPr
-	RoQKvAJldr5wh6+P21r5F6cXH1CXMPk=
+	bh=AYmCveKdgxrghLkj1oQarvXyno13qih4ay8F/v+qjW8=;
+	b=crJ7lGAfj5axgzpUoEPKTXrZZf6bi3mqYaT/ph+bFD9Ff37QmBcO0NWPqTpK6YC5clHKt1
+	fNeOIKSrYDWUOQwZbuLqFqVHXy5yJIkFRiQ1gSHbY4JIqFkehMxoPKS1jKlAN/JRovOPpv
+	279h0q2f11Rym49agPyNDRyqR3btF/g=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="fux/NtvE";
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j8ITejOd;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	spf=pass (imf25.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7492F602CC;
-	Sat, 19 Dec 2026 13:03:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D499C1F000D9;
-	Sat, 19 Dec 2026 13:03:01 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6FBED602CC;
+	Sat, 19 Dec 2026 13:03:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6FFC1F000D9;
+	Sat, 19 Dec 2026 13:03:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797685386;
-	bh=hymNjuCuSymf1RQomUHXdXRIVMzE3x3El8ivujUGThs=;
+	s=k20260515; t=1797685402;
+	bh=AYmCveKdgxrghLkj1oQarvXyno13qih4ay8F/v+qjW8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fux/NtvEEnhzbYKi91wSjsYYhCRXDZHjVwVzvJMKxiRfX71M6PXozB6nKTlseOFar
-	 MGTtU2AmgHIycNPreTuzTrKLm42rh4NUTbYZhnpWzn1DWYnyedNFtL/69XHVl2qWML
-	 T7Lhx5fs2/4feJsRhyeRv3kI7jyHdWpP0mf3FW6XLvAb8WEG3SxwmycAxPzbt422l1
-	 AUHHrnEC2GzySEd42tWo+hqj0cTBzRHGFMjKXrxvX/famiDly+HIqNxOEzwNJjwjdn
-	 7lp/Ebud+ezwD7SvX2DZ1TywTN7kkVxXPTf03/dkc4dYVIwwzrl8E+A6XN5V2TuS8I
-	 YWCJ87WNU2cag==
+	b=j8ITejOdMMD+W1cTY0EHczjMmaOURgaQycjy0VvCa7gE4wwPlJe9JyrsI8uetOK1/
+	 KGLeGGoa9JOkQorbOTCaUgoUQY6682prlo2zdUj0PZWjFHPeI4IJjql22/mcM3cw4E
+	 fa3Po+ar96p5hOxzYxWBlVCQ4WRIjs1dMIvud7yqAqkCnylDTnmnaHzUPmHXvA4E78
+	 EixZxRkvxlx6DRYz7UrgJm7Ad4MozOLiRoV/uROClQQufWFMXJ9VEWAz5u255f2YsE
+	 FHqswb7KIcalJN5pGolRKy4QljI4JlLA5XouJSZ/yzHDfgGciJ0PgpKFcrNThROmWK
+	 87AD7acXQr5lg==
 From: Christian Brauner <brauner@kernel.org>
 To: sashiko-reviews@lists.linux.dev
 Cc: Christian Brauner <brauner@kernel.org>,
@@ -82,31 +82,31 @@ Cc: Christian Brauner <brauner@kernel.org>,
 	"Christian Borntraeger" <borntraeger@linux.ibm.com>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	"Eugenio Perez" <eperezma@redhat.com>
-Subject: Re: [PATCH RFC 30/83] pipe: leave a slot for each task that waits for space
-Date: Sat, 19 Dec 2026 14:02:55 +0100
-Message-ID: <20261219-haarscharf-senkrecht-teint-ce934183ceeb@brauner>
+Subject: Re: [PATCH RFC 32/83] splice: don't fault with the pipe locked in vmsplice_to_pipe()
+Date: Sat, 19 Dec 2026 14:03:12 +0100
+Message-ID: <20261219-altglas-gehversuche-leidtragend-6216e015a62a@brauner>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-278566@kernel.org>
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <20261218-work-pipe-mutex-legible-spinlock-v1-30-363587629cf2@kernel.org> <sashiko-outbox-278566@kernel.org>
+In-Reply-To: <sashiko-outbox-278573@kernel.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <20261218-work-pipe-mutex-legible-spinlock-v1-32-363587629cf2@kernel.org> <sashiko-outbox-278573@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=319; i=brauner@kernel.org; h=from:subject:message-id; bh=hymNjuCuSymf1RQomUHXdXRIVMzE3x3El8ivujUGThs=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJoCAvI6dUoAwPG5iJ70SlvcPA3msi4MQPqubr tgwY1J+bcCJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayaAgAAKCRCOsFbVPuyx LRpvEACqybM4+4NW4BgLi9m68xeiINEDthFHeY/gs1q6N1aCYvMe0omg+npTX7YS3zSAnHDre8h HG4er/HPmgGA3vHd3no5W028uT0NuNa66eHN3ZLoxF0d4XKjfIqjTBWdB/MlPvxwHDVPkxl+aJf iQ9+mDYiD9g4JHgc2iVQ2pn6zCjZC0oa1BQfVPV8VVmaWzwQGrFKp1zhSIWnBvNtj+r+b1JfYnf Q8jWmPwV0r7wuPBjpsuisoJV4oVIOAJWR65JoJUukXbpC/cMUQ2zbVBYyHuDhLm8mRtFePvQoHO VrfB4h3ZRP6lC+lSK1gJE8KxY6vpI09FwX1N1uIUJS5ddLYy5IcwGn0A+hwi09VWj/MOQOJT/K3 rI87ha2wf2Q/qmtGYuBWhzZlVwpEhldldZJccK5XJIGGsb6XoM121jdpLkvQTIXxehv6TsjOkv1 H8URyG212k8Z/K89ndz1X7oy/dc2YXsYRWQRJR4cvOJSu45G6+Tn3ejERirnqQhhEFsMLZVJuPi gkIoJjbZYXBU0T45cESEQpmWG2OasytMhC2ZbO7HccdYZKzU+2TncE0s92QcfRksRxBshDkNxKg OM4fpgkDGvuhNQbrLW94cxkkFZZQ7S/gAkY/vuYKuoyanOQCvw0vrTJeUNPql02Mz35Q28n+VH0 HFr
- XcWKwGoA
- /RDA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=332; i=brauner@kernel.org; h=from:subject:message-id; bh=AYmCveKdgxrghLkj1oQarvXyno13qih4ay8F/v+qjW8=; b=owEBbAKT/ZANAwAKAY6wVtU+7LEtAcsmYgBrJoCRd6mFwAH9bJEhD45F3DiqwH5eph8BsTB2p KbZ1uTEjI+JAjIEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayaAkQAKCRCOsFbVPuyx LT9GD/Y7P+o+jTUilmw6NnI9iLyj8Xdb9IkwqI9VDxyrl/fSUp0P1nENnxY0MM85Fxipz9IVt4D M5t38rZZpxve7Im9Tg4/b3K5e55uw8brY/IHiozhrpr7LZvetVm5ZCwTpA0u4sC9YtRSejM9u/1 0ClmRJCgZwq5nEPXVNLEpiEID2DiiOnlvp8Bmc/tVHKZoDuSa8ZGSr+mS3oLUZu0PdFrUcuCxzl XFRywZuCvPySQrzPlhapNrLNup9XZJ8nGQWLXXeBO1vr1U4sDwdmhDoqw2f/XBxMVES66uVa4yU DbmJKyBgQsPjm+xWpn+9fniKJnO9yR854Qpl7krS/0Qos+lk0my3V60FF5RJC8NtB2uCuKuoIea RAYOEUaP4j14SgY6eWRthCh0tlpGrTu+wJ+DC0lQASOUNfd65YhJ4IQc6RvY5hykNzf0nH5zTeS yaP4RZKYT8FgxVtamL8rL3gdLy63K2vAcRHqzt4isLo2eYXLQKQsG7He6V/xOb1M2DBFmLaW/Od vhaqzwSB9NXGAyGDg3i8c37QHzPpEoMT6Y72M1/XMXPJLf9Bhanqj7cxz3O1QLRKS2CWQ+Eakol vh6oJ9lR149TtDf188UKIitV2XihFU8SNkz80Ox/PvbnLPp5K7jGJNKtXcy/mwmwaepTozzyAmd OfX
+ dvbCqFCy
+ lp
 X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: fgfmt8n1qho48w35ipenm7m64pk8nnyk
+X-Rspamd-Queue-Id: CD372A0014
+X-Stat-Signature: ni11947ma31hxir8sfqc14pkuikpiiqj
+X-Rspam-User:
 X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: F2F6A1A001D
-X-HE-Tag: 1797685386-754328
-X-HE-Meta: U2FsdGVkX19Ct4ukv9AqSES6zs6cqNWsD1qqmOmqUh3ybHpt0rLMeUPKR4fF1OTA7P8q6zcwK9ty2eOIumzh36ETVmAy26G6M8h/CscfjfQ0BLPYN3vsjfNj40D7uvG6eOCyVlS/u9Gch20tJtZxolTPL/Ttma6bGapYb2fVqWZMDl5hotnmJapt3vQ2XKUSjjxdXUNcKRAv7tZ73FXQrdtXgpiHGuK5SjP4DDBoMkVSM4rxPMdUbvq5nOE8sJwHp9Xh8SyaidghJULzEaVY8xLYp74J3gPYozamXLEmYN+/+Wjo+hvx3BFEiEwAaglo3QXX4ggo1EEJsRWjnsBlQrW2LkzxEHXGAeK/cB5H+PXss0CYYYa9vXiBjlYiUYGBBC7pZn3uoT6vueheL9F+uBJsUkuA8hWorItK8pHAAFvqJtI2cRtuUoQKrkgq0TYY2vYa0dkKEtVlbC6vhMmxGvMZ7QydD8FNxHUdxtQldRa0xGTYD9Tmveaxy8B9FbiRiQ+JWhfTcCcqi98eVkoW4K1nOViSKH2NbjfqMaDWItnTeK5v8KQtEYB0xzRpVHJGggjHg2tnu7Bc4imkRaqYvCnyTbf3GfXL3t9HtAWPmdmCpJbHPTkKit2MVp4NkCvtuLcIAJUoQLIDNJ3LmiDrsM7lwC6pbUupeVLclW/x34VInVRm4aJdKYUnQxwSUHEQ0fhCi/KRvjEcBWWjXHxOcm5R84Av73Hdzoxssp0SN2sp/OW/aJUyO7BocGkklmucDl2xdrA4Hj+SxWMa7FoK4Dpc5GFsneLBnn0D7exocAlz7Omcg8URPRYlDQabqW0y1JXJpLhYL3eb64MrwkhpWaIOjH2rrYYiR0MWcxWQSPzHX7cmrM4v1u2BXkZpup3agrc8RU1FVBs3afxVZRgLHklpC6CrUDQoSR16twtIVc0pOCcDnA6etR3UGZAyaMaBx5pUxxOOZRbNaGSGEU8
- 46R3yfYQ
- IRHwHCx1RbpydhUtSpIKysR1GPnHzOc9Za0vt6zogpRQ2qwiz/HDqDSeD39Kk+hZN11V1T9+zYRp6e6epN+mt/LDnoHvNeqN6J8eJ9RZ8Kz6kFAXrd+veKFHZDhGc4MnkojxUMgYuIsnzsPNsKXgFjZGvi7QKWUZFb6SqaFkPS6woUD0R81Gm4hKgLLOvykX93SDvP4b9VKyij+xZAqRA1gyeEeunMNpcRyLjp42yMZfx6XatEQ4jBcAj4D8wF3Xo1B043w1Kr6H/dtl2In56+9nDLiAycPuJGBMbF/oKUfRz1XMjJM+DoCGpW9pOCjpQqqIRTxHXeiUXgpOh+INeYwQKgp6ZLPHwOYgfBRFU08uIBORXq1SKL6kyJNXM7+ROYgm7H2HSCtecsm2Ji5RGsu322KSI01xd1dW1RepmVhMLA7ZHOYGtbw2vWPx7lMdR4Uchc045eyL8A+71kI6iVyM7m23ezo8EPUZv8kTqc6lGN/K5Rx/fkffISstRKkWCrlm3
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797685402-151845
+X-HE-Meta: U2FsdGVkX19WfgJf6YAkyitvf6P5/pjGcAyiLqGQ3UqeXCjx60o4pwlJAbUmFM6XNgZPxVp3r+1FzLgvlHgnRHwNIRhj5DSDmYSS8Y7Hz2ZNlJiSKiz5QrMegrF2ibvx8txybanaGiZCj9oyr0fJuI5kqKsDVdtHQgw1CiY+KDpccvQ00zrHNPlGx63sKGTnpTWUzALimGkcX3SeTcozbqJ0yXtDEYCcWMms8AJ4ckXAkxkpdDG1EZi4bnt161iGqYODzoij1ESAv7Oj9GRVy550J/gxfO2YcK/uefgZv3bcnaZ7vzgs3JWwP76dwX+OaedtHeLannEl5RLLI7x4ONNdqGManp74CmceO05F3L17zSjT291gSkX0LgKJa2ADM4etWbZMnSdEX85meYNFzndHpibV0AFafOZeLTJ7cV1m7xXG5XMoK2SxzZFYCcTFGscaqjKcrIwpxKZPTxyeLb6K3xqsp7LZ+bX2M/tIsVhq9WaIIDMoi1fv5qcL+d6spoocSHvTU628RFX5Gt52FvjiULk2wPA1QbfrYOVJGa2NzLgx4/iyCZg5zQcwZOwDvYlFw8mzkymykCRllEnjrq5lDE4SDW3s7rhVHqT4NDQqRHIL7u1jj5nljCUoIFkD53C0PpPy/p2Pcb05bLXPG0SJ3BmMToh6fwL60534g0dihwICKrJnwH4ihGNrfBIVugRo3qGbWszLS3+t66A01cD9EPaPhjHjA0rOqBfw5/oSE1P708Mo0LqY7SWH6JoaDlQHI2yQSPTpjLwLAAVBcscCNyyixZNQAkJWjJ0j6CYZl9v4fyuEN+BEzlnWlaJ6AkKHp6BUly7PDcXIx3+FouGSqyUm70dQJ1SHuTRmnY+7mcxl5YbcIqjAIjwYPvFL0V50AfciZhUmGv2aaU8q7ydxjNpVPPABARVgBh6PUYjqhN9o/horqo4St0gaDbeAYOT7DP2kHzWotHRCdhX
+ YsrYaiPi
+ fiqonoCardGymft+f8LwUjin0ECa0dtNRawJ9X50bJd25eARSbgMoZiZUom8hf5tcY7SRblaA8S4oMqVpmKKkpqdwbeA4N/LdYcDHn2KdSq/Rfdv3VaXaX4kqFfCmDvmZp3GUFAPT4JP5+jmXieTmxcSEgfye7Ql9SVY6zxb4PkmmAWFEyK5baufI4AiSfpqkiWiyIR0mBY9hftmJWD0PujvReezUmtK1vJ1RlXriU2uJdaRp3+Bdb/KDKvD9RFoi7ONZL6XynBg5DyCAkzvqoIZ5c9SYrex6MAuQyM8lJSXqb5YznyPQCUaJdSM4yndVefzC+TJgxkxSIu/wYDx0WZd9Otfj4RdubquA07ewmwJgdofXypljYFf5ol9maAOOPe3C2xnaGfo0MlmFb2guXM5zqUyNX7r9fANckQQS+SE+dlt3iOvkiVNf9808xnTUZmBYlQ4fMX2wZq/MsR2hsG6HFvM0X3ZFnX8tpKZYjLhoFjqLHaNGdVGUN+BQc18HqCNX5oQWtdnukobrVkYsjuQiay6+3z1FkB+5WQGU7d2hZ6g=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -115,11 +115,11 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 07:44:07PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Can pipe_fill_slots() still exhaust all free slots and starve tasks in
-> pipe->space_waiters?
+On Fri, Dec 18, 2026 at 07:46:54PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Low]
+> Can a leading zero-length iovec segment force vmsplice_to_pipe() onto the
+> slow path even when all pages are resident?
 
-Intentional. The waiters are still woken when there's space again and
-get it if they're faster than the next reservation.
+Yes, and it still gets the same pages into the pipe. I don't think a
+leading empty iovec is worth caring about.
 
