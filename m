@@ -1,98 +1,112 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 61677606A32F
-	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 10:43:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 02A56606A332
+	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 12:53:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=1kZmfrmZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VS0txXep
 Received: by kanga.kvack.org (Postfix)
-	id 0690D6B05BE; Sat, 19 Dec 2026 05:43:53 -0500 (EST)
+	id C87C36B05B2; Sat, 19 Dec 2026 07:53:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 041C66B05BF; Sat, 19 Dec 2026 05:43:53 -0500 (EST)
+	id C39AF6B05B3; Sat, 19 Dec 2026 07:53:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E995F6B05C0; Sat, 19 Dec 2026 05:43:52 -0500 (EST)
+	id B28BF6B05B4; Sat, 19 Dec 2026 07:53:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 7EF7F6B05BE
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 05:43:52 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id C3683160BBF
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 10:43:48 +0000 (UTC)
-X-FDA: 85560396936.02.3EF0A34
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 61EA6140006
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 10:43:46 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=1kZmfrmZ;
-	dmarc=pass (policy=quarantine) header.from=huawei.com;
-	spf=pass (imf26.hostedemail.com: domain of longwei27@huawei.com designates 113.46.200.217 as permitted sender) smtp.mailfrom=longwei27@huawei.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 89A316B05B2
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 07:53:13 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id BD108140D0E
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 12:53:12 +0000 (UTC)
+X-FDA: 85560723024.24.B2405B4
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 14A71A000B
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 12:53:10 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VS0txXep;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797677027;
-	b=M0eYorGU1vlhKVWyRu4UpVTVdrEiQqg9/kfgPo+ALn/FYnQjkumijKixPMjqcdRXhynxhG
-	lMfl+5tUrWdgwR2AkEVSMDIugEHJl7H+PNRS8oymMKuDVyr2io2tq/GVDBAQr7HNBIUAeR
-	P6En1btXp+OHO5t+vhe788qNI08vk1g=
+	t=1797684791;
+	b=TCJK6rJLcf92SwSOz/U/y23niQlqiSmadz/b+AztuAHYx0ulgIDurQ2iviGvB7iD/t06Sq
+	ed/6m9uQGUBWt3kaupNqdWzTAN8W2k2hUJPaMew7D4wE0s6tTN+GUOC2vWhX6UWc5hFGS9
+	L+vcZ9/bRTuH3eLOga8t9Qjm9ubZpso=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797677027;
+	s=arc-20220608; t=1797684791;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=QoE/vZk34DItOCmuWAH9FCiGT5C0dDbKrzh7hPsZU8E=;
-	b=UIYwoWnuNOLRhOUNwgWXJUjZpEE2jIQAiY9oLeJ3Z9tTxTgPY4aAwtO1K1x7ho34RqJ7Dz
-	m5OA5UecHRUbQIYok7IG4cZB+6xkQcPRNWdG9Q8781tzVhrUWCIBVw/X22X00mGNMaa2Jr
-	nxANPvZ4aweA6/tNEYpWiDhHDAkFSSU=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=WYb9UrxaSeKuBkvj6LmKZnbflMdl1qMCZ2pfvSXvlSQ=;
+	b=v552P36sDtve+JrOuBbucBS3UOQnVUmIwxfRMpVprmlQ1KDvVTRvxnFTYA8qPlxvKnB2JE
+	yzIAcuEEk0S+lLoVKVM9MHCQKoJXJ/7LrxG2/tA2QdmbcKH3gIMFxDZuErxYRXTVkD4XGB
+	IXRar3Qkc4ZR5qn56Jkv/JXcaVMl9uk=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=1kZmfrmZ;
-	dmarc=pass (policy=quarantine) header.from=huawei.com;
-	spf=pass (imf26.hostedemail.com: domain of longwei27@huawei.com designates 113.46.200.217 as permitted sender) smtp.mailfrom=longwei27@huawei.com
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=QoE/vZk34DItOCmuWAH9FCiGT5C0dDbKrzh7hPsZU8E=;
-	b=1kZmfrmZhB5UaMuMNBk3bW2+r296aYRcINrUjPv+ub49Uwy3AWXWjOoNhqRvARSLz2Gxf5S/r
-	TlMKGh3KEo2WJbclZgMxLQBm3Ry629qxx+p3TUTT9smw4CDQORZrBSH9J++155hrtM9dt7YOsTJ
-	39zbm8EHXh/yWzGs0MnX+oI=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4js1Kn66qDzcb16;
-	Sat, 19 Dec 2026 18:41:49 +0800 (CST)
-Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
-	by mail.maildlp.com (Postfix) with ESMTPS id BAFA6203C1;
-	Sat, 19 Dec 2026 18:43:39 +0800 (CST)
-Received: from localhost.localdomain (10.50.159.234) by
- kwepemo200009.china.huawei.com (7.202.195.26) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 19 Dec 2026 18:43:31 +0800
-From: Long Wei <longwei27@huawei.com>
-To: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>
-CC: Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton
-	<akpm@linux-foundation.org>, Shuah Khan <shuah@kernel.org>,
-	<linux-mm@kvack.org>, <kexec@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-	<hewenliang4@huawei.com>, Long Wei <longwei27@huawei.com>
-Subject: [PATCH v4 0/2] mm: memfd_luo: reject seal additions while the memfd is preserved
-Date: Sat, 19 Dec 2026 18:40:37 +0800
-Message-ID: <20261219104039.40070-1-longwei27@huawei.com>
-X-Mailer: git-send-email 2.43.0
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VS0txXep;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 6B40C41AE9;
+	Sat, 19 Dec 2026 12:53:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B48F1F000D9;
+	Sat, 19 Dec 2026 12:53:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797684789;
+	bh=WYb9UrxaSeKuBkvj6LmKZnbflMdl1qMCZ2pfvSXvlSQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=VS0txXeprIRBQE8xexREjC/PiM0Z0NZSYFEaOOCJ1h5kV6mEyY0uvV00+STgiRNsf
+	 2CfeAUH8nf39KzepmiU+vhdxOQ3gqSZJfzfYJI4MTSolB9bfDIkPbc4emjDluuuKgJ
+	 S5tGcsOB19mNcwWgUjszb/HP24QC17arP5hslfkMyCbPxQSoqK6JAzKuUZnrcva2J1
+	 JD+lKCnkP7QsdezswGzwqCakLUfiF5KPoJY84ip/65o/r6Mc7VX9Rlmp9Lyume6to3
+	 2CUXioh/g8hDEBVwvsRgEmuW9vy5/Foo9VOcCuugqScEsn4/l/D3ley/End/zuVLYH
+	 I1GI36J46KsNQ==
+From: Christian Brauner <brauner@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Christian Brauner <brauner@kernel.org>,
+	"Linus Torvalds" <torvalds@linux-foundation.org>,
+	"Jeff Layton" <jlayton@kernel.org>,
+	"Chris Mason" <mason@kernel.org>,
+	"Josef Bacik" <josef@toxicpanda.com>,
+	"David Hildenbrand" <david@kernel.org>,
+	linux-rdma@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	"Alexander Viro" <viro@zeniv.linux.org.uk>,
+	"Jan Kara" <jack@suse.cz>,
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-mm@kvack.org,
+	"Jens Axboe" <axboe@kernel.dk>,
+	"Heiko Carstens" <hca@linux.ibm.com>,
+	"Vasily Gorbik" <gor@linux.ibm.com>,
+	"Alexander Gordeev" <agordeev@linux.ibm.com>,
+	"Christian Borntraeger" <borntraeger@linux.ibm.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	"Eugenio Perez" <eperezma@redhat.com>
+Subject: Re: [PATCH RFC 01/83] net/smc: don't look at the buffers of a connection that was freed
+Date: Sat, 19 Dec 2026 13:52:49 +0100
+Message-ID: <20261219-bambus-skalpell-tauschen-e2b0bfb827f1@brauner>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <sashiko-outbox-278552@kernel.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <20261218-work-pipe-mutex-legible-spinlock-v1-1-363587629cf2@kernel.org> <sashiko-outbox-278552@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=353; i=brauner@kernel.org; h=from:subject:message-id; bh=WYb9UrxaSeKuBkvj6LmKZnbflMdl1qMCZ2pfvSXvlSQ=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJn4rCrg7RnORpI3laAUHIFZeWZW/tT/H+D0bF zh5NTZuMGKJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayZ+KwAKCRCOsFbVPuyx LcIUEAC7aRFnNwmvEatg2JafpLGLJMraGyGhAp2DtJI7MWF4RV09Ey5r8/biHDmp6IR4SHR6z9x PNeyJMav3U1cBclVwWXs9qpdIXe7GZGAXuGIS+zasbeI/1NX/nOmdftyYGlm60d4tBnsxVmS/Se Tj9lQk4PKzdvOVWGoBYPTQRypK0rspyd4djoCoU56rsiwkGP8llwmbnuQ/J+0k0pDjUbGxUPH8i m97xnuOppxi1o/7R+Gs0dtvidnJ0Gsy/EQAN9uaVanjzsUbhYpso92M5dHxUR/PmCCbLmajqcLR +CoRDrttQArX1n5GFm8SztMy3bcyqKZWkHlcYWH7HZ/aFo3P7nMHOB7l3LINnEWlnDFK9yGmHjB hqwmmT6MhMZE1VfDA2mqF4ct0sgXeN6zrybZQmJUqH937nfLFYjBxO+47y0nr2TehjgbWWwkqvo O8GFHSPdWJF2ME1SkfhBcWHWxvRsjsi2w+RMyT12LCClt1HcGknEseZnTZVA3OBX3yZybba+eZD Jp7b1pZsc3G7NyPnMDKpCfaC951+u6EYKX3pCSV861k/1cgkLRfagLCjvzeF4mCo2d/hX5qx1Uv APqkj5D0rsIZaP7j1I8mRP3Q6aMhhYVVTLCukbR5ROH9IlkO2/mwM/s3q3FdJFSFUF9neYGacZV NQr
+ Rkc79ERI
+ JarA==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- kwepemo200009.china.huawei.com (7.202.195.26)
-X-Stat-Signature: bo5nmy7euczq396tbkdgnz6gnykoexsb
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 61EA6140006
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797677026-989122
-X-HE-Meta: U2FsdGVkX1/TYcdmcxoMVxA/xG3HHnAUdg2mBgq4NaPMAMRuq0I6l1ip57hLtaXNaKHssBu3NDnuVXByygDU58akuXg//xTQG+ilacr8c9sn9L2lVrlE+8sUvuhJHBDZCM1pwF5USiMIi0TKXLZF89ET1LxAQ3KJP/szv1CRdYOSdYuH+LjLiJovozNOiYP6p3js7teWq8XcmA3FhRJcfgsZaz+8nI5mH5wczWmkpYHeqa7ovH6vL1J8bkEHFWgkSdoTlu0hVyZKUxbAudKOuTGyOCY6XJglG/jgIBeygSsTuTTapgH80rugkmbTi25l2UM4gmNWDOMxXpEOewEh8x9VfzLIaE5+3YdXBrvg8NkZV0FHVfB0eYaI79MjrNcOp5Z2+8BOM6nkYfCkyY/GHe+mLzXlnDLpcFnWhkW242Zom4oCFsmqg7poCT9aeU7baeqmjkFE/t4rIWD6Mhkd8s1qnixIr0xm+1DgfJqpXZ8YI5RB0CH8Qkr78uxSMo9I3uALn7MNwo5RTxA235JxpoZ2XFF6cXGDkmwTah2hs38HkH8B5EdFvMiGldqJzodNGOlZx1SOmIL8qavYaJahzbcMxSN1JF9L5qtRX5KXOz4RJWfLTa2+mEBUoihLDe/uiaUhBj/2ZdHzKmEz0yUk050H/OT887G8i6BYulZBeUxzE19ffmkiIKM2gFm8stzb+PjQtMx934VIiSCGfOwMOdUlNMxYk1whgHBnkj+Intd859IufUMqwAPkLQrVNUZJxE3cRryFzW5fcxnA5+qNgN8LuP7sG14nTLICE/K61t/71uJpKLGaZI8nrqL7I7PKJ6d9s5fXlxr4RonV4rgSeOqy7iwfLNRxx8jcjBxBHV1hjx6N7wb85GTFuosBflLO03McJdMCnwqFuoXI10e3p4g/uoZ1EDSFh628vUjEwc8jSmGpqa+AJgwD5+BNptR+pbCm06XT1cjxtWcgeY/
- 18z2+7OF
- znF6nHveRLgVjdC2r6UNdmgRcEcJx46p3Jwmx5iW6aTPBMEsYSxZAQvoLf7O2wchlM7vtdFrfZ43+c56zd6HF8wqPI1ToTfLGqRlME5sO1wP7GFzuHzALVBVayQmFHdNjasyt3I08cpmrzUKbgAlQEZNhnhghU2D/t6I0Rtaaa3Fdg0jEx92E0uyIlSe5X1A0sGa19suG0YahDNsuft4RWd2h7cHKOPknwkeoI5AmCGVVqX8Aaqshz7l/TG5wm/ClTBat0M3f6xr0VAVKz9c7azjQ29cSdP51I6LQEacR35seHLscbHBerv5CEyYiyJUwxJ/wvlnUXHr5ZxKmafxhcULbHDq9zoZE8HCehKgiJNc9luK/iGpPIPvQHH2bNPWKOLNryXCXvfXcAxXWr90yxpaLFLEWbHKu+5uhH/WxIgEXKWBYNmJsEBukUZxFrQZdmsO88cX6O5Bh5+cYwN9b+Dkfcw==
+X-Rspamd-Queue-Id: 14A71A000B
+X-Stat-Signature: hkbqehpqzsuc6936tm4x5893oadpqkpy
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797684790-14840
+X-HE-Meta: U2FsdGVkX1/RwNKcVYOt1/dIYAPdW2muHS5228rpSVfkYwwts51RWsxaA/sT8ocOho1/XS/D21ZdGTnYeVGF2AKw2jZx8CIB+2ZZm9vmwMnYqLVPfzfPVrB8NPh3D8kY8WrHlAVb+cHGUgV5LJKY/p1KBDoB5yEVM0ZgOEXFsVXlgYpm7YpkW3yvt4Mc9fRS1BZV98TjPm4fFCpALeREt00zIDjQVgFVbxVUiPLJzHnnh8HlHcsZAxSsCY96xznttLSNQLVcsoH6YsLhh797IvHeJgdQobgEmtUtP1/jtoRmYJnRReWYkKUh7zu5/RyOUXNX8zanOF9by1tvqYDccuOAR+AbNSZgPJCVDy9/4RJvLQbJdBESrlOlJ0dJQSxkHaJtzyA3eJpm7SdH4wXojIvRTpfnhlB2u1Y8vIVEx252gRZW/Azgb15Yju20Cq/k9YbpC6ZZQIdBmPbYa3W+91qk8JhrNvoUl+yCfJRTiJYCpGwQm6L8PSPWwyvGxdfHFrWdw7TLbzaHnAXIZ8eFCCZNkjLT5fx+8eUPALh/YMs7i7abRGuTmlyXQ84293bR/tyPEYq7KFBcx93BOHBQq1J+CQwN84W6N9W36C3v7zzjbsFM828NUL2TcC3ArOFsoqV+n9cvE0bJxd1GgL7n0Wtyg4fBZMwSykaS2oy/vaB15hwHfnGG6MDxNz7dj0p2HHmn4YPgQT5pTMtcjWUrvOi11/XU7VQYbp8Frbclhjhid+D+n62LtpqS5dux4vLUv9yng8SbFHuxnBOP8yROPdIaegKvU+ymfvWgbqvVhM2Jg8LDwlxgcY/x7DghmZI3anVuxqoS6jyGdLyJlgV2Gi1H+Kx3DiQ7TFJ0ojXU+KtBht+KPLhW3IY6eBudMBo+4zNqBdl29yX36nfxaET9hCA6Ujj2Znjc3tuKGgVZ+/42CvS+7j2Qf/hnckeWlzdo8p/lXlpWLg5je4XrLDZ
+ TgBrICtP
+ 3ID76horKSrNzq023+w47BY6VGuCJi7BQMTLfhLDsuUtC64lkFJjkxd5UKdgKeqKZ7wmq9iVm1wsFwNRALYI1IqkYs+4OS8fFIzurSsybgvGgz3RpWuLYRQR0V0wnpE0xuzo4oFvSn86rCaJ4M7XVrUCRRBAxrmD46gatHmidVae2QzxruZnxRyb6cZqCkga9uRW2RqCJ4BEcYnLu+ktC5UokY62RoxIb3rzVXaHy0enhzamjgj8XuUjNXw/XnI1Zvcv+tJtNDkPppv5Fc3+LMOr9BEVYhXJ5IsJ5zuVB0jCnOSQd9Os00JZQ6cN0UjY4bvkJKXgPLDMM45XOr67lBHWiu5lUx+lBK8n59EjZpvfJaNtBuGQLir61WmPSUOq9rcmqi7FePsrAyw0k0a1fDONmmVinzVUXepxMfginRU77D4hSDJSpzws2gRMolKO9+C2TYg+ojwQ4rKaZN+mMvB4uCmJLo1pCF4Q+P98/xhqeCjDroHhUHXXocIG9X3A43bvti0JVkUuL6IreVlncZdzc+qQcke4YONU1
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,68 +115,12 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-v2 tried to paper over the loss by resampling the seals at freeze time.
-Following Pasha's suggestion, the fix drops that approach and instead
-makes the preserved state consistent: memfd_add_seals() now rejects seal
-additions with -EBUSY whenever the shmem mapping is frozen and the call
-would add new seal bits, the same mechanism that already rejects
-ftruncate, fallocate and past-EOF writes while a memfd is preserved.
+On Fri, Dec 18, 2026 at 07:41:22PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: High]
+> Can calling spin_lock_bh(&sk->sk_lock.slock) inside __smc_diag_dump()
+> deadlock on CONFIG_PREEMPT_RT and run softirqs under the global hash read
+> lock on non-RT kernels?
 
-The interval matches the existing restrictions: from preserve() until
-unpreserve(), and after retrieve() until finish().  Seals that are
-already present stay addable as a no-op; in-range content writes remain
-allowed too, as the folios are preserved in place, so writes to them
-carry over naturally up to the kexec.
-
-Patch 2 replaces the v2 kexec round-trip selftest binary with a
-non-kexec case in liveupdate.c, per Pasha's suggestion: while a memfd is
-preserved, adding a new seal must fail with -EBUSY, re-adding an
-existing seal must succeed, a memfd that already has F_SEAL_SEAL must
-fail with -EPERM, and sealing must work again once the session is closed
-and the memfd unpreserved.
-
-This series applies on the current next branch of liveupdate.git, at
-commit 175f2dcb87f9 ("Merge branch 'luo-internal-api' into next").
-
-Changes in v4:
-- Only reject seal additions that would add new seal bits: re-adding
-  a seal the memfd already has stays a successful no-op, consistent
-  with memfd_add_seals()'s idempotency and with shmem_setattr(),
-  which allows the same-size no-op truncate while the mapping is
-  frozen.
-- Reject in the right order: the permanent F_SEAL_SEAL -EPERM takes
-  precedence over the temporary frozen -EBUSY.
-- Extend the selftest to cover the idempotent no-op and the
-  F_SEAL_SEAL precedence.
-
-Changes in v3:
-- Rework the fix per Pasha's direction: reject seal additions in
-  memfd_add_seals() via the shmem frozen flag instead of resampling
-  the seals at freeze time. The -EBUSY errno keeps the condition
-  reversible, as it goes away when the live update completes, is
-  cancelled, or the session finishes (Pasha Tatashin).
-- Drop the kexec round-trip selftest binary and the syscall fallback
-  macros Mike reviewed; add a non-kexec case directly to the
-  liveupdate.c test suite, built on the existing liveupdate test
-  framework and helpers (Pasha Tatashin, Mike Rapoport).
-
-Changes in v2:
-- Add an __NR_fcntl64 fallback to LUO_FCNTL_NR in the selftest so it also
-  builds on 32-bit architectures using the generic syscall table (riscv32,
-  csky, nios2), where __NR_fcntl does not exist.
-
-
-Long Wei (2):
-  mm/memfd: reject seal additions while the mapping is frozen
-  selftests/liveupdate: verify seals cannot be added while preserved
-
- include/linux/shmem_fs.h                      |  6 ++
- mm/memfd.c                                    | 13 ++++
- mm/memfd_luo.c                                |  5 +-
- .../testing/selftests/liveupdate/liveupdate.c | 62 +++++++++++++++++++
- 4 files changed, 82 insertions(+), 4 deletions(-)
-
--- 
-2.43.0
-
+The __smc_diag_dump() part isn't needed.
+d7900fa51642 already covers the dump.
 
