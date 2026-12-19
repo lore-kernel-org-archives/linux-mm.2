@@ -1,155 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ADF22606A32F
-	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 06:41:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9B9E606A331
+	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 06:59:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fEqR7ozz
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JBpADtJn
 Received: by kanga.kvack.org (Postfix)
-	id 074D86B05C8; Sat, 19 Dec 2026 01:41:33 -0500 (EST)
+	id AD3F26B05CA; Sat, 19 Dec 2026 01:59:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 04C516B05C9; Sat, 19 Dec 2026 01:41:33 -0500 (EST)
+	id A85B66B05CB; Sat, 19 Dec 2026 01:59:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EA4866B05CA; Sat, 19 Dec 2026 01:41:32 -0500 (EST)
+	id 99AA06B05CC; Sat, 19 Dec 2026 01:59:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 72C6A6B05C8
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 01:41:32 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id D7678140BDB
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 06:41:31 +0000 (UTC)
-X-FDA: 85559786382.17.420B767
-Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 0B4FE40009
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 06:41:29 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=fEqR7ozz;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf01.hostedemail.com: domain of alexei.starovoitov@gmail.com designates 209.85.221.173 as permitted sender) smtp.mailfrom=alexei.starovoitov@gmail.com
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 6D8F36B05CA
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 01:59:27 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 3F2EEA0BB0
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 06:59:25 +0000 (UTC)
+X-FDA: 85559831490.27.2A79360
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 71E041C0013
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 06:59:23 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=JBpADtJn;
+	spf=pass (imf21.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797662490;
-	b=NGFn3ifw+h5BRcWVglxedDvigtOX/ketntgWgzwrXdrPeupF53zbHYbtzRUm4cLtQ9S3s4
-	bQw0r03S3r+f26Xpaj0Iv/0vBjw2GpxyiP7dY+CYjlWBYJN8Y6QY0ToajqsAZr+1AIZ3Zm
-	s4+XhnvKj1KRMXHwxTUK7PUjE/lBLVA=
+	t=1797663563;
+	b=iK1N90PzBV+nWoygxIl1SfqxNP5mk9Q10xVoAEF9HLDUGkFNvjPCPAmyVejh9A234IgwB2
+	PrHLEUfKfNAdtM0+ZqVJuextspo9qitz+L1vUjr/nJ9rEVqCD/f5dpq5c29LKICgDsP/Dq
+	bPIArxs6eHZMC31PdrsiNeMjZtQxoKE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797662490;
+	s=arc-20220608; t=1797663563;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=CPPku/Tiqqtm1PM/1r/gmqLT3srQWzBdYhH/RsAuLmc=;
-	b=6+A1pwjQYknam7HFLtUHuTXx0Cii1ToTXY3pTwJoM+XFUAtOrli03BHYNl6EtuwzLqs+bS
-	SJmN9dZe9Vz/6Mabr7mL4t/jfC14HM86FiwXXv8uLwYugxzmKAIYRv9hpKsIO9PeOFBJ6L
-	CXJ8hKUc2o+Xa3EZ2CH+2oxeyb6RYNI=
+	bh=PX8Cen/V7ZatITEHVN5FhIS2BwHm0tvoGomqSvv7C0w=;
+	b=V5cnvSSpiY1ePQIYFPeUmwg+1bcmrK5cKqrizBOEVrPTNygXKCi3TqbY0zjS0rabz22Xtt
+	lAn4WZq1DGP2peIjhie2MK38JJSvBU1Vc0SGJClIJPr90KOxK3GLxHJN2GYXEU18sRz/k8
+	PMIlQkmkbJvQHp/DhtwRxvULgSozXuA=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=fEqR7ozz;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf01.hostedemail.com: domain of alexei.starovoitov@gmail.com designates 209.85.221.173 as permitted sender) smtp.mailfrom=alexei.starovoitov@gmail.com
-Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5f1cbd04987so390785e0c.0
-        for <linux-mm@kvack.org>; Fri, 18 Dec 2026 22:41:29 -0800 (PST)
+	imf21.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=JBpADtJn;
+	spf=pass (imf21.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id D26DB60D6E;
+	Sat, 19 Dec 2026 06:59:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B42C61F000D9;
+	Sat, 19 Dec 2026 06:59:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797662489; x=1798267289; darn=kvack.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CPPku/Tiqqtm1PM/1r/gmqLT3srQWzBdYhH/RsAuLmc=;
-        b=fEqR7ozzgKC+q+WrF3Bch1UNH26gLNUXTwtD7VfZ8AIG6CuCj+U8j633K/IBP3qNt1
-         ciAAt00raLs4b36uUpaF4mecXC4joyKNX+1SZWSoNrnY8aKm0LmjUCFcD0EBU9AdmDEh
-         kFtVPWh9ymDZNnB8UJS2NecpQYwvXqVKL9b8E4ov3f9OT2AmfhiZwEP89H2w4gQPUOn5
-         I0zicjCvrX15B3ZFC9xaBZ9arvL2FO1WXw2Oq4mqbxMAF96rKBPgSqNciaJI0u4t3UA7
-         Gzar2tBSplcMgRfPcQtxTL+rnvRHxdlX5XJbArgFCSejFmcLZ8T66YEyq2wtv62emK7v
-         kP6w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797662489; x=1798267289;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CPPku/Tiqqtm1PM/1r/gmqLT3srQWzBdYhH/RsAuLmc=;
-        b=inWPC9cuCbhDawFBtcnuUncyHZwklZul8chuq9lboVWtBZsdD/rDdOI54vBab2O2FN
-         MtkXTbdjEnjosJP/jneutZZtwWy5KgqMLD6/hdLaxTUnu9OOoknQxFTk0cWkVGeBaR95
-         NV3td3FCoBKW4bz+v43qUXNjCH+VIXZ6+7oPUL/vZKjn1HnOP7ETxVdrg1isF/oQS21n
-         zCPLneFERfCVQbMKu8R+hWRLI48CG243TMGcNUXJ6ip7egHZcud8CaVjOTfxDdJTewYA
-         EuM1jjaUwduAQqi4po7ssyHc56Mhjq9Y2EH5AXeiQ/39WZFLweYrV0Sr5RYI6pmVNyrt
-         KIdQ==
-X-Forwarded-Encrypted: i=1; AL+hErG1XqhudokfnulLJAwG1sfetxaR9yYcWjClif/KYJzL93+ql3MGfXEtQJpqbqljst+ZE+DFGdpUQQ==@kvack.org
-X-Gm-Message-State: AB4q+uGW9Ga+hPWKgiNqzA70qngmKMWra1LRe4Zqsafpy8id1LRlo5qy
-	EzTTP519a0aV4AXrBxj4L4zAiS8bppK3v6eQnvFJT89ykuGDwNgxe0MD
-X-Gm-Gg: AZFdTZc1E8Pyz18hqv2cBsDNEnL4/H+CpzYtNuJitS50oiGqJ46o4emY93YOgZJh1ls
-	YMJMGn9/qenrFUFRNsaOm16PK16j8tJiDB8NAEtOYoGb/7L/uROo8DdhmdjUfKGoJEAQkAzWJxN
-	wl+MGjozYUKlgle8tUZRG7eDs5Q5vIW/kjjResNg42AwaflSCUUIUd0XWI84PIsIm7j5jQrgQM6
-	QeVX4HITXUrv0sdrjwAOvHv1trDxc5KEeBYzrn9Ooaw87LRkBRBhZRtIsyWhvXl5EL/hr/mUTSE
-	EJMdAFU5EUlSH4nfijNhTsla10VFHmHdDXtmjs6JaHS0FADWaFjktDc00Ur234RIja68zEk8u7N
-	5doRocchgCXF9d5AgnJ4bOtW6th4E2I6gBuFF5RfZ9bvR76GAPexkt4NUc1C057AmtEiYggy79o
-	KqCYu3DNM9R+fZ+Wcg23+/kf3sRnnpw+0yPN33+DfrJ2NH997+0ZD4W0j2VcDcn4kZDq1qgawwu
-	bx+4St5IA7Jwr0y03YEha/cq38dPFwJFBhgidAo0S++zbFTLfLPR7Le0udapNGAxqGVluvxhvRm
-	CedrzUchfHrTl2xkHz6JFcg/8JiRLOQfE4Ezq2Zc+wi0hyigDuLSIrKf3U5qZAFs+evbvA/JHW3
-	YiYEjOUdt/abqNecJlIQCZtSUqbPfm6AnF+SvJQLIbarVQTru6ue7z9tkR3n5bEHiEuru09TwEn
-	OA
-X-Received: by 2002:a05:6122:3127:b0:5f1:ba8b:f4ec with SMTP id 71dfb90a1353d-5f1d89592e0mr256580e0c.5.1797662488928;
-        Fri, 18 Dec 2026 22:41:28 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d9014eb3sm229083e0c.6.2026.12.18.22.41.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 22:41:28 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 22:41:26 -0800
-Message-Id: <DNOI61CZNXJK.1TEZ3CBC97RYO@gmail.com>
-Subject: Re: [RFC PATCH bpf-next v3 0/6] memcg_ext: dynamic memory.low
- protection requests
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Hui Zhu" <hui.zhu@linux.dev>, "Daniel Borkmann" <daniel@iogearbox.net>,
- "John Fastabend" <john.fastabend@gmail.com>, "Andrii Nakryiko"
- <andrii@kernel.org>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Eduard
- Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
- <memxor@gmail.com>, "Song Liu" <song@kernel.org>, "Yonghong Song"
- <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Johannes
- Weiner" <hannes@cmpxchg.org>, "Michal Hocko" <mhocko@kernel.org>, "Roman
- Gushchin" <roman.gushchin@linux.dev>, "Shakeel Butt"
- <shakeel.butt@linux.dev>, "Muchun Song" <muchun.song@linux.dev>, "JP
- Kobryn" <jp.kobryn@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>,
- "Shuah Khan" <shuah@kernel.org>, <davem@davemloft.net>, "Jakub Kicinski"
- <kuba@kernel.org>, "Jesper Dangaard Brouer" <hawk@kernel.org>, "Stanislav
- Fomichev" <sdf@fomichev.me>, "KP Singh" <kpsingh@kernel.org>, "Tao Chen"
- <chen.dylane@linux.dev>, "Mykyta Yatsenko" <yatsenko@meta.com>, "Leon
- Hwang" <leon.hwang@linux.dev>, "Anton Protopopov"
- <a.s.protopopov@gmail.com>, "Amery Hung" <ameryhung@gmail.com>, "Tobias
- Klauser" <tklauser@distanz.ch>, "Eyal Birger" <eyal.birger@gmail.com>,
- "Rong Tao" <rongtao@cestc.cn>, "Hao Luo" <haoluo@google.com>, "Peter
- Zijlstra" <peterz@infradead.org>, "Miguel Ojeda" <ojeda@kernel.org>,
- "Nathan Chancellor" <nathan@kernel.org>, "Kees Cook" <kees@kernel.org>,
- "Tejun Heo" <tj@kernel.org>, "Jeff Xu" <jeffxu@chromium.org>,
- <mkoutny@suse.com>, "Jan Hendrik Farr" <kernel@jfarr.cc>, "Christian
- Brauner" <brauner@kernel.org>, "Randy Dunlap" <rdunlap@infradead.org>,
- "Brian Gerst" <brgerst@gmail.com>, "Masahiro Yamada"
- <masahiroy@kernel.org>, "Willem de Bruijn" <willemb@google.com>, "Jason
- Xing" <kerneljasonxing@gmail.com>, "Paul Chaignon"
- <paul.chaignon@gmail.com>, "Lance Yang" <lance.yang@linux.dev>, "Jiayuan
- Chen" <jiayuan.chen@linux.dev>, "Emil Tsalapatis" <emil@etsalapatis.com>,
- "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Barry Song"
- <baohua@kernel.org>, "Geliang Tang" <geliang@kernel.org>,
- <linux-kernel@vger.kernel.org>, <bpf@vger.kernel.org>,
- <cgroups@vger.kernel.org>, <linux-mm@kvack.org>, <netdev@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>
-Cc: "Hui Zhu" <zhuhui@kylinos.cn>
-In-Reply-To: <cover.1797488932.git.zhuhui@kylinos.cn>
-References: <cover.1797488932.git.zhuhui@kylinos.cn>
-Content-Transfer-Encoding: 8bit
+	d=linux-foundation.org; s=korg; t=1797663562;
+	bh=PX8Cen/V7ZatITEHVN5FhIS2BwHm0tvoGomqSvv7C0w=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=JBpADtJnePk8YG6pCHf8EB6QwkjUgzY4G2aU5AC7owNQUx+M4VgB+swnQg2O+DaVh
+	 PUnfQ+xH6xgSHZs6FTgcKiVcqM1PlLJC2A84fcxK2TURC33n0bPDDgQze9uZhCjdLK
+	 M548I84RzHi2SD7sVlrdYZdK0PCHu6+nQ2P0r+xA=
+Date: Fri, 18 Dec 2026 22:59:21 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: daejun7.park@samsung.com
+Cc: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>,
+ David Hildenbrand <david@kernel.org>, Matthew Wilcox <willy@infradead.org>,
+ Zi Yan <ziy@nvidia.com>, Kiryl Shutsemau <kas@kernel.org>, Johannes Weiner
+ <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Muchun
+ Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka
+ <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Nico Pache <nico.pache@linux.dev>, Ryan
+ Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song
+ <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, Usama Arif
+ <usama.arif@linux.dev>, Suren Baghdasaryan <surenb@google.com>, Brendan
+ Jackman <brendan.jackman@linux.dev>, cgroups@vger.kernel.org,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, pdaejun@gmail.com,
+ Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v4] mm: fix /proc/kpagecgroup oops during large folio
+ allocation
+Message-Id: <20261218225921.a7c116a05875001ca395ddfd@linux-foundation.org>
+In-Reply-To: <20261218-kpagecgroup-alloc-v4-1-6d892977f826@samsung.com>
+References: <20261218-kpagecgroup-alloc-v4-1-6d892977f826@samsung.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-Rspamd-Server: rspam02
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 71E041C0013
 X-Rspam-User:
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: r7a7gio1ppro6wdx4xu6xoq18jt74g6b
-X-Rspamd-Queue-Id: 0B4FE40009
-X-HE-Tag: 1797662489-117226
-X-HE-Meta: U2FsdGVkX1969F0dFRtQeH7Qbf1NZHhxoCUNVWV3Hb0o8NzcCvN0dB5GGo2P4Ogi5z+S19cmGiCn0LNvXlZHsW7+5bGSzaRyUlwRIEGkvblHHlZgdj/r43Uup0OV3pzw8hb1uxK9U0lpZK9Aln+Cwv8KjO7VGTGoB8mFD5NwLjTPUgDz96Gd2+MC30tlebjlPocRlecM1FXauXv4VzIz49XqhUTvoQ9VtvE7jMJkVxUlMsnSBTGLNlS5W0GqzTguhiG7nw3ydPRaB2Z7wX+9wG+acOYDrA3uAxxYFQtX0IeYqKJ042PURkQOX/gd7XR2nAvL47RL8X69sjqLVome4Nt/WZQpZXRWXN7d2dDsDeGLh8U0H+gOCxRrp3b7EpautHd1Kz6oMtD1q9mG8+hN9nc0w0Qw2xhop7l85JPZIXQ32xpEmSoNAO9LHTXEuZexm63X0tX2O6YXMm/4deh+pxIlrYO45k6EAXJqyp619bCSRrFJhMlmPkALz8Elea5SPSm/3L6xR5GfmF69hUUxtnvqa0YKf/IefFz8Wm0xu/EQVn0ULLJ7lyUNxeComDCJehtARNG/LF1JaIwp0K4fVvphVoQZmqWqbTN6KLzQb9sCtoHjic70CZ3B2tnLZP4FqFFn1rYXCnlTy7NXPRdkzA/zDtMhKXyrRMSZmJIvR8UIZFnwrm2rzI6gaXoVyPqCI1Z6kzmiSVfVAriO2ez8Vl9gstV3zbQttur/d7mb7OF2Mh9E+fvs7Bv7KYdv4YtBdSLkCVUbFlMITGcRWws2NU7rIb3f6hQkBer9BDg4ieOMKz9fCqjYp1kElMKXh6DwWTFmIfQreIVZ4ZRJY2lrhnFRff/zcoLp7mL3PYcL8wq6xKr6SLusR8UgvVBrXAFr6Tf8iR05L25tmGVU9UXuT3FQ6KHJFJKWeqqI7pOyWLOXa4LG9qXmRwHEU6ndR/I02qtVADbtRME5IdQKtYh
- JQqX1ZRC
- 3g+RvIpaqhodifuCefr9YPsq9hO8d8Vzy+1hkN1+f4nuAOPDNVVN3eva4tbJtWNuaaCfHrk+gfmM7mPXE7K7tomaoHU/1RqfPfnLR+R9rWyCXA2qGLfMxN1MM5RRLWVw39Ywa7QVFW6Ttb3sS/8xGzenhG+KjU0TSTfg8oHlQkbbzHlRdTWlJkY9qrG5hVNX9r6Yo57PyL0TELCUPgPkUM1lJ7is1/wgeumxnAZ0PrLR2EEthV/2EszF+4rIOci6sPzbbCWyVJ7ouTYBQZhKSoZFHpxEtSmkJQk/BPcgTiiHmgGHpuB0926veuem3stM81QnPpz/o4dXktZPomerZEImexxQ8ATcl4TLLD91Ivp6PxmX0Jjg3R2VEHLoOeVnpSxe9i2AVsvLhgAKOuehhh3fXbrvsCetraqaV1Us1UYvZ8pSnaMhdjny/XnEDSlMXsjPCAqKgNMdQ0/2G49FFW+lTC4JURrPIC9HpfppethcOfSB4SMzOi82oS2lROZVHdmsZnK6LD0ripXzyga0B2bnmy4VQmsWCE6LIj9lt0SfO5CMStRTew9hE3xr/yBYCg6BYsVJ5WFDE5hD3cLlHIaevL0D4G7hsK8oMGF/BJm+j+RAFqfCU5VNEjSoyOmLeTXoxI9ffm99pXuxgvAdrKSWo8927U/xS7tHvUB28IEz+pagz4nlQGXXR3NAQlALs9el+JLS1u8UsHkPnwKCKpireRsM6ZFd1811zylcq59uBq/bJuynE4QTVwyMOR/GAraZXteNA77Os0r4u5+5yIao58pWv3FmXR40JhhpY92Skf1Zc7upXNdi6YBLjiak5AAnIOWMk0Y1JiKvUD+AEmSOHkcyEkZ7YpXXP
+X-Stat-Signature: q1cim7you9higysnwkd6scepnnutfpa6
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797663563-681515
+X-HE-Meta: U2FsdGVkX18/2mx3k19q59KfklwJISFIHI/50/SbANYHsCvAHKMiKoa8z0F1uXmBSe4LTtxhMSazm0+3C456u/NYOtHGQanX9vMvy7LbEQHlNzQ4ZOJlDukGLA+BIaWCVqeTGaKqeDZo0T2dRHvSMgzyTphIEbkCg+ysi8nSEAT9yBpMEvznkmAX2wBvw5SyiYKrFUxPLmlMFsQvh/LSbJ6KRBSGfcrCAlxGe2JR9JGD0JQRN2T9GHBb84EA5gMgAoBewtZZNdBL/nshABHIRTd0qiN9NEaolxBiAkbPV4kGFMS0JgX0dq8SesP9vCJqSsB1aaKbuITHvodvMjvMfpTFcCBmnUxvpPi2sHDtQXpO5YmtdC8hUfuvhcTc01AcY7FrQT68Z8Q5LXNHctw+Hpv+pMzZyxxb8fwNatCIyFVwTFwP/rC1pYCbH9eEbzFYHsAloOIvmbq8MA+AlbuLwzp1RbQbIGB4AEzqQeBHwh2+odqhPxHoHnyb70p9VdOh1fBQk3Y7q71ZURDybKJtOhOOfrO1K8ok20qVPvspkZGjXsR1iRV7e+EWFXnG57fw1yUeWiAM+0oEMM/PpBCJTvL0+f8S9u4elnXyLAbolTQdbbmCFx3a7QrGwyabV/ZcPlTh/O9lqI2TWL9nQ3iQiocfZjCVHDePGpVG/w7u3BkwVSHhXD+JIAYFXZN/6soyhqtIfTV1FBlZjJMsgseFImouS+29xiItamDot+95Hb0OYzO5GFuCC533wmvKYYbmb/nheaDJj1E6pKs0l1KXEy34Nqg/DKU+dLETN17qJFohVa0kHF0GGrRr17wBGC9jki8ueltJdKV7uSgmkBsIZMlnaM32uxjsbh96K+4X5EAnxgy3ztpqgJ+qq5rKWIZ3Vpcm7LBhmFC9+1R1g23qSM9GcpIYgQIVaWBj7/heqt2pn+axVcyLUYzDE/9gP9SL9SOB3/vd8N6sbWe1gV6
+ Dg+uW+up
+ 8AOrhQDHbj+uQHAy9vGD5T80CkU7rHebUK4MoS0Xtcxxrlg7ZTf128i0XCNwPV9E4g/SyHdbTpKXhlZwjg791GihiHETqhIho1ieaTlq7hXq4EvmOkoCTBJUB/t1AswaNGP2AhH3Hr2hhcsZxHLNZzv+DsbuIDCNJuk+Uq2rGxr2whSlPFPi/AhdOuGysdGurXGXdolVUZDZdqq/rObQaerAwpGTZm/fCy5UMX4F0BRM+/cVp7pXkLts5cWlXpW90+v676UDIZwiPs7aRpF0sKEg3qYj96QF/TrHhcCnhQyTGGY0mlm65QDa3l61VlYBoRU3Q96ROP8RvFGWI1xO2/4QGgiWS6of7wwmv/qyShzHpbK6WQs1ycprisaI9AmpNaCZbQTeVJhPp9RuRcGwMDbEYQLOjS97yq4g63y8t6/GumSS5IvmLsa4ck8IWvlFl1SJ6b7tjt9Eu3QrPT4qzdCO5xzDjHttwz2rLb5lqTAzGxh26dlNhjIJoZnFoKhhxCFqTch8sSF8lypm3ZcI09M+E4fkL9+WDv6WuMR2eGNAPyHGaHo7W+dipYZkhCKYbZkZHPItUWIL6TAdkE5XhBBFZ01+n7KCRA/pQgfcBQBRyq7M=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -158,37 +106,80 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 02:55 PM Hui Zhu <hui.zhu@linux.dev> wrote:
-> arm that claims something userspace cannot do.  The workload places a
-> victim A (32M file re-read on a 500ms pace, hooks attached), a filler B
-> (112M of file cache rewritten continuously) and a one-shot 64M anon burst
-> C under T (memory.max=160M, memory.low=64M, swap off); the metric is A's
-> pgsteal over a 30s window.  On QEMU 8 GiB, no swap, psi=1, kernel
+On Fri, 18 Dec 2026 18:47:21 +0900 Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org> wrote:
 
-No. This workload doesn't need bpf or an agent. One write is enough:
+> From: Daejun Park <daejun7.park@samsung.com>
+> 
+> Reading /proc/kpagecgroup can oops when a large folio is allocated at
+> the same time. Reading the page_owner debugfs file can oops in the
+> same way. Both need root.
+> 
+> page_cgroup_ino() can see a free page as a folio and then load its
+> memcg_data after prep_compound_page() made it a first tail page. There
+> memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
+> objcg pointer.
+> 
+> A PageTail() recheck after the load misses a page that becomes a tail
+> and stops being one in between. Instead, decode the loaded value in both
+> readers with memcg_data_lockless_objcg(). It returns NULL for every
+> value _nr_pages can take. On 64-bit big endian it also returns NULL for
+> an objcg at a power of two from 2 << 32 to MAX_FOLIO_NR_PAGES << 32.
+> For example, s390 maps memory at address 0 by default, so with more
+> than 8 GiB an objcg can sit there. Non-kmem folios charged to that
+> objcg then read as uncharged, and the hwpoison memcg filter skips them.
 
-  echo max > T/A/memory.low
+OK, a root-only thing.
 
-Then reclaim skips A as long as B has pages to reclaim:
+> Tested on x86_64 with KASAN (mm-new): six threads read
+> /proc/kpagecgroup at head + 1 of THPs that are faulted in and
+> unmapped. Base oopsed in 4 of 4 runs of 300 s, this patch in none
+> of 4. With a test-only udelay(200) before the load, base oopsed
+> after 0.23 s and this patch ran 300 s, rejecting _nr_pages at least
+> 120,480 times (0x200 in all 600 logged). Compile-tested on s390 and
+> i386, not run on big endian. The allocation race was run only
+> through /proc/kpagecgroup.
 
-  shrink_node_memcgs(T)
-    mem_cgroup_calculate_protection(T, A)   elow = max
-    mem_cgroup_below_low(T, A)              elow >= usage, skip A
+Which is super-hard to hit.
 
-The prog gets the same skip, but only after A loses pages.
-That wait can help only B and C. The cover shows no gain for them.
+>  include/linux/memcontrol.h | 45 +++++++++++++++++++++++++++++++++++++++++++++
+>  include/linux/mm_types.h   | 10 ++++++++++
+>  mm/huge_memory.c           |  3 ++-
+>  mm/memcontrol.c            |  4 +++-
+>  mm/page_owner.c            |  2 +-
+>  5 files changed, 61 insertions(+), 3 deletions(-)
 
-Tejun asked for a realistic case that user space can't handle:
-https://lore.kernel.org/all/5572f45165fa3ec7d16e1d17eb2c3fb6@kernel.org/
-Pls don't respin without a workload where the prog beats a static
-memory.low.
+And the fix makes changes all over core code.
 
-> Patches 1-3 are Shakeel Butt's base [3], included so the series stands
-> alone.  Patch 4 adds a prog_tests harness for the lock-holder sample.
+otoh, the conversion from open-coded reads into
+memcg_data_lockless_objcg() calls looks like an improvement even if
+the patch didn't fix a bug.
 
-Shakeel's newer RFC removes the call that high_policy() defers:
-https://lore.kernel.org/all/20261122024737.2741569-7-shakeel.butt@linux.dev/
-Then patch 2 has nothing to hook.
+you-know-what tells me that we can fix the oops with a couple of minor
+changes.  It comes down to whether maintainers think
+memcg_data_lockless_objcg() is desirable (I do!).
 
-pw-bot: cr
+(s/unit/ulong/ in the folio looks like a nope, but it doesn't actually
+grow the folio on 32-bit or 64)
+
+--- a/include/linux/mm_types.h
++++ b/include/linux/mm_types.h
+@@ struct folio
+-			unsigned int _nr_pages;
++			unsigned long _nr_pages;
+--- a/include/linux/memcontrol.h
++++ b/include/linux/memcontrol.h
+@@ folio_memcg_check()
+-	if (memcg_data & MEMCG_DATA_OBJEXTS)
++	/* A PFN walker can find the _nr_pages of a new large folio here */
++	if ((memcg_data & MEMCG_DATA_OBJEXTS) ||
++	    memcg_data <= MAX_FOLIO_NR_PAGES)
+ 		return NULL;
+--- a/mm/page_owner.c
++++ b/mm/page_owner.c
+@@ print_page_owner_memcg()
+-	if (!memcg_data || PageTail(page))
++	if (memcg_data <= MAX_FOLIO_NR_PAGES || PageTail(page))
+ 		goto out_unlock;
+
+
 
