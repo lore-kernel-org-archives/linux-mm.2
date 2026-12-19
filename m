@@ -1,146 +1,143 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EB6DE606A32D
-	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 04:22:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 84C0A606A32D
+	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 04:25:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ahl8xXJL
+	dkim=pass (2048-bit key) header.d=crusoe.ai header.i=@crusoe.ai header.a=rsa-sha256 header.s=google header.b=LOjvYbgD
 Received: by kanga.kvack.org (Postfix)
-	id EAA6F6B05B5; Fri, 18 Dec 2026 23:21:58 -0500 (EST)
+	id 033386B00EF; Fri, 18 Dec 2026 23:25:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E825A6B05B6; Fri, 18 Dec 2026 23:21:58 -0500 (EST)
+	id F26896B05B0; Fri, 18 Dec 2026 23:24:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D97AC6B05B7; Fri, 18 Dec 2026 23:21:58 -0500 (EST)
+	id E3B8A6B05B1; Fri, 18 Dec 2026 23:24:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 861806B05B5
-	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 23:21:58 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 9C2A7120B0A
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 04:21:57 +0000 (UTC)
-X-FDA: 85559434674.16.8ADDAF7
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id C1194A0017
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 04:21:54 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ahl8xXJL;
-	arc=pass ("kernel.org:s=arc20260519:i=1");
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of devnull+arijit.desai.crusoe.ai@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+arijit.desai.crusoe.ai@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id ACFE86B00EF
+	for <linux-mm@kvack.org>; Fri, 18 Dec 2026 23:24:59 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 017D540B3C
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 04:24:58 +0000 (UTC)
+X-FDA: 85559442318.05.C21D9DD
+Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
+	by imf03.hostedemail.com (Postfix) with ESMTP id DBDC520005
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 04:24:56 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=crusoe.ai header.s=google header.b=LOjvYbgD;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=quarantine) header.from=crusoe.ai;
+	spf=pass (imf03.hostedemail.com: domain of arijit.desai@crusoe.ai designates 209.85.208.178 as permitted sender) smtp.mailfrom=arijit.desai@crusoe.ai
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797654115;
-	b=AnamZkowZZIf1C623cGOMjOeCEYahTv/+ZhVDmCrhOMG0t9w18XO4uZNCc56PMoFl32mAm
-	fjPhuCRLh7iJhYVtZ17tCsa37ZWhC9LPzw240Qe3+vXDPTFbh2aFaY+8ADi3gA3zneYZ8g
-	QBpf81v7HRASUeT9nGJMK937gVFmwPg=
+	t=1797654297;
+	b=UFrsl01ccaUjanxFMOy0hu6HK97+DvehFnXpj7sjoNt51AoK9xGWVz8eRU0R4qkuO2PRTB
+	9w2vDSiMHjwqti2EKxLNQlffqFItzep3EA+dao8J/5bqUKnq9P0rcA9oaQM4+uoF+bS1SA
+	ENKH6YWg4ooujvHNw4WIRlj5uW2giAc=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797654114;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797654297;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Umrc37E+PkXWuL5AOF766NDbETByncPXh6taGG0o/G0=;
-	b=NQV46q3nL3amzobpSCBdVV6T1BbVJyeMu9gjzUBXRChYtZGF0b3kzKOisRHwa/moTmCa+5
-	l5QS+3AdhyDmVWum5bqC0400FgFdMnNe07SwoNqW35o2GQTK1uEUYvR/6irGDeDx5t0Ova
-	5EUZ3QUGC2fm8uhRrfeYKb6d7G9af5k=
+	bh=HJMjMOT2SJeCnbUwEjg1mpJPmx5LVxvoMDjf+auyiSw=;
+	b=5f95cTo/JF1t+SLIF1cKBXTyUfOMUDVMv/XW/CtFfe+uy107sdai8zoNHlJMAu4CVUFAtX
+	CKyvDGXBr6/jfwsx5FV8qXQMqCdgLgB6B7E/Q/E+SumzKGeBpEFqK3T2FY7//mk4b7qz/y
+	kbEQSP1DzNMPPOzwXWxiIXAIsotiWho=
 ARC-Authentication-Results: i=2;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ahl8xXJL;
-	arc=pass ("kernel.org:s=arc20260519:i=1");
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of devnull+arijit.desai.crusoe.ai@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+arijit.desai.crusoe.ai@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1913C455F1;
-	Sat, 19 Dec 2026 04:21:54 +0000 (UTC)
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797654114;
-	b=WCMIKoEXehusZ+vlAxdhdZ6zF6JTnGnTWc10e/uLcY4nJAHkNvp7pMatrQRyxnD4QDws
-	 uCGAftLUlvgru1/r2yS/CasfuPfbc2uj+DEoGdWxI4R31VsBYaiW1t+wOybpKIdixl4qE
-	 P+2Z1hwrErqZ8cKhrI/UAu+PeWgcwNQsvNcW6a5TvsAn4tqgU49pWpSb75dDnFRc0qLzm
-	 5MgNb+zCgNFbChL/I9NpZAUcuLF8qXPT+7auMrTklz0Z32tA4Ibvsq8hdBMhfF7MmcVxk
-	 nja7Vzm5GegiNMsSWFRiygLGqEfD+5oPU8kM+IAKP+775Ff5c9h2+1w01lnrbeUUceA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797654114;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Umrc37E+PkXWuL5AOF766NDbETByncPXh6taGG0o/G0=;
-	b=nlmotHPp6N4w+c+00jGvx5c+DDQCfTbrfccgRWh1z3ayydrURscuGfiVJ1kG83WgHU6E
-	 t56f/xqNFt0y6mWfT/PZcIY5Q1gFhSgOgkKryHIfbiaFQ/Xv7yr+UW9LsJ4E4qpGfHNC5
-	 k5C396PW1Ndd9Z79hU7KVDmRQjKLQs6RrFIf/adQJ1zM3DhaTese8rzgp5zR2SxnVKIWF
-	 5i+gps2IvU8w3ncymBVTSshlj6Qb80+4gDZkzs2tRWom0l8hcn2DZQjKEp6SxaE45ALsi
-	 +j90lvS8tJsb+RPgTfKYXg80XAgD1pxBvsAmNoApOoueoJIhlyuNcc5vze3EvKx7HLA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 717C51F000DC;
-	Sat, 19 Dec 2026 04:21:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797654113;
-	bh=Umrc37E+PkXWuL5AOF766NDbETByncPXh6taGG0o/G0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Ahl8xXJLyquHIB+Ba5mPNy4X/QHijZ0NylHosZB+8qrEs+H119sQGSf/WzgCBpH/K
-	 v7eDKoJyAh7JYMOQlzfZhmtyU+ekDbiX6f9TbIv1rZ7nRWzCWJitZ5NImF92P/lXbn
-	 JcSRXFQMBdlcrowtBDyTUWQhSYSStfkzCut8kn7WfJWG9hJ2KQsrCqWMk9r36FF4sS
-	 CptbpR/duZ858UcGEzSV1VfZLGLgabeHcdzDohQ5L0Fhu+CzyzBa0X0SVBTpyBdzoU
-	 Dsi/Zev19Pff/x1TT+DcI1SL4lowskaHofCz0qexTkHGuPGNK6aEFa193MiSWt3nYT
-	 J+Pn3ias8D0bg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EEFD4556BA;
-	Sat, 19 Dec 2026 04:21:52 +0000 (UTC)
-From: Arijit Desai via B4 Relay <devnull+arijit.desai.crusoe.ai@kernel.org>
-Date: Sat, 19 Dec 2026 04:21:41 +0000
-Subject: [PATCH RFC 2/2] mm/mglru: count repeated pageout swap-ins in
- memory PSI
+	imf03.hostedemail.com;
+	dkim=pass header.d=crusoe.ai header.s=google header.b=LOjvYbgD;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=quarantine) header.from=crusoe.ai;
+	spf=pass (imf03.hostedemail.com: domain of arijit.desai@crusoe.ai designates 209.85.208.178 as permitted sender) smtp.mailfrom=arijit.desai@crusoe.ai
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3be8dc1fb92so432601fa.2
+        for <linux-mm@kvack.org>; Fri, 18 Dec 2026 20:24:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797654295; cv=none;
+        d=google.com; s=arc-20260327;
+        b=q1iZvfT+h0eYixD1kt8QZDoMcVqC38sHwXbGH0wttsQMmPv8dZhNmgtTqSoEVQAPuI
+         h2kJE81+roulIwhhARvIUGHOIdixr1dJm+MPI7Eq6obVASmUyubPNh+gg9rtw8Hjh1h1
+         ZjnN9mbIyMNJ3rI3r5IXpCsmNU3fjMIJPRcx+feRFRBbstt7uoh0rWV2DQI+AZ5N4hrB
+         LQtBpNZIlXVB456ahktuweK1YFXTcgwUQQwa6ut5pXOqj/yNLr+fGTcYLTs3yaYOdNrK
+         E3fOPh+FtpN3zf8RNQrjSvQ0wTgllNAcY8KNqMstALEZHBB6GNklACasIO7W8Zo7KPk4
+         tEkA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=HJMjMOT2SJeCnbUwEjg1mpJPmx5LVxvoMDjf+auyiSw=;
+        fh=7BEDdpMUfayAPl+Nw9A/7dwxyJ0p/Hdrm+mrjiIrC9A=;
+        b=owK6GLFU63QR4ZVwcAtEZgvYtcJDFPzGfQoqX4XN02Z+MIk6UGSFruHGJhUcBaB2ST
+         1+p7kWsTOxsfnP50G3H45tOXYH70aUBLFVWuGUx+612RJJKZIEl34AvFw1jL4rjbgrdS
+         KhAX6V9Y4IkFvTeiygnYrKRrQ0dkhcyqZDvwooz6R+17e7eZgMAXPf6F2BZVZZaOtkIy
+         QP6t2qQCIjZ/mvuoN4uQ6fSqcIi4Jg+XXVPAZw5ciRQHOP8Nn8sLHcYyer0SzUTkenD9
+         4A5Jwwtn3F9R1ANjUHRc19Q/Ybq2YWJ3L3FOL9IQBAbT415fytlzvpzJszv5h0JlcaDi
+         P0Pw==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=crusoe.ai; s=google; t=1797654295; x=1798259095; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HJMjMOT2SJeCnbUwEjg1mpJPmx5LVxvoMDjf+auyiSw=;
+        b=LOjvYbgDek47G6KlgyS1xfsutBAUJnTKwqZve0g5epIbE2yDicWK/7QVCthDocSu7N
+         yaRRK2sgV2O/18Rq8FBrd61lceA8/hM5bv4T1i+qQYNXBpbJhct6vmR4fIcDxEQRPwGC
+         KThIgCWftxDt1OjsR7RzNkRl8AG2AeZzwyoDylVDuCqiel+yqNWYFswjQu0MAtwnbZLP
+         BJ8pkTRHlUf3rW0f5rQNzNQGoispSEqQ2jN1O0HSVdjbXMPAGU356XABRkDSNlNsmUcH
+         wIv9mL72UZTCdToU1hehN09woTzt8sC/0Nh/DQyme2hUAuysMwRHsTENNgVL5DAbi9b4
+         RwTQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797654295; x=1798259095;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HJMjMOT2SJeCnbUwEjg1mpJPmx5LVxvoMDjf+auyiSw=;
+        b=0HjamCfhzWGzprklArNKI8al/8as1BIJTREfK2kbkcNwlgO1VuABIcPRTTO3YEGPND
+         OCiilYvNgGPKOWiFQf7Rbd2Gf5y5h+vKLISPFxba9v2ZV73lzHw90ddX7AfRfuquDXAr
+         +zfq2ZznTYyIdHEU6Ll5Q1gfJARPAcWQgIPyTfI6MMOlTKsdqPis475ADwCURokUG3NS
+         gEmpsDE5BCoSGFg8LxyeZ7PJySYu0Mjv534HSjR1aIbGcg8j7usFTn7Ccy7e22uybqvz
+         ApsWRZyK+2199NXF9YzQISPTmM0VG6zSWrt3Igqyir59RvYXstZsc1HvXyKj9xdjU54g
+         4Uxw==
+X-Forwarded-Encrypted: i=1; AL+hErEp2GA58f2XTPr1tMandGTrgA2+QnGF60kUoUEKi9GgRIqVu3xVEUWTVucrgerKw51k8R9dlO/khA==@kvack.org
+X-Gm-Message-State: AB4q+uHo6/CX5XyencUjFfpRTX0Oj8RJB/n1fqxpCmhk5HCamdxk05+J
+	v4axvdOeEcyXdWkQhw/8Ai4VHFSvBI2ldcutCJMv/blsaMkOfOkm8+eIPaQIu858r7IR2IsM8Iw
+	+LF1MsiU9D+njyNz8MfYczJkYLKYxS6MpfL1LlkAMVw==
+X-Gm-Gg: AZFdTZea1VbErKTx712hESSrfvw4g07BDiBH7ntsG+gB0Sdqef2OezQWlQeMkPoOx/3
+	Ua2wDPDwacdtlNs38rD6ZGCYfttwwEBTSArOLNFyVGT1M9NcoohiRfJlXN7i6uZ9pk1I7oEGINP
+	5FAe8LpQkxq3nRR9V/XTQiOlhvT1gu3lfmps92S+Z+dJCy4ghcR6L8iesaOL86UV1WNOdkuDLdO
+	6ZdKrV1Ce7T1OyyNCVSwYWWhqZLrQNvuXvqNDj9sV2G0Fnys7V3l7eBOm5WN0oh9wwHErIqjhK3
+	QWYayf2waY+fmElHLS0BSO9a/Y8y/97ij9cA03PhZKjE+PMd79y6AYUJPHzBIHJLvjTIrjJ0miT
+	tpTbZXMyk5RoiTna4/qqai+5aIJtPfijov2K8KjIYFb5uoVK257UZr1kYm1I=
+X-Received: by 2002:ac2:4e05:0:b0:5c3:a802:4056 with SMTP id
+ 2adb3069b0e04-5c580a38a0cmr80144e87.35.1797654295055; Fri, 18 Dec 2026
+ 20:24:55 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-psi6-2p-v1-2-4b87777e7d23@crusoe.ai>
-References: <20261219-psi6-2p-v1-0-4b87777e7d23@crusoe.ai>
-In-Reply-To: <20261219-psi6-2p-v1-0-4b87777e7d23@crusoe.ai>
-To: Andrew Morton <akpm@linux-foundation.org>, 
- David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
- Baoquan He <baoquan.he@linux.dev>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Lorenzo Stoakes <ljs@kernel.org>, Pedro Falcato <pfalcato@suse.de>
-Cc: Aveline Noir <jm5905938@gmail.com>, Kairui Song <kasong@tencent.com>, 
- Johannes Weiner <hannes@cmpxchg.org>, Yu Zhao <yuzhao@google.com>, 
- SeongJae Park <sj@kernel.org>, Yuanchu Xie <yuanchu@google.com>, 
- Axel Rasmussen <axelrasmussen@google.com>, Barry Song <baohua@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, damon@lists.linux.dev, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- Arijit Desai <arijit.desai@crusoe.ai>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797654110; l=2644;
- i=arijit.desai@crusoe.ai; s=20261130; h=from:subject:message-id;
- bh=hMV8BfNmNB1t9dQStQ66C2CUcdPg3prXviskvpY5r5g=;
- b=1u7JYbKnaAk5pUYJAVyY+Fwxz2i30N4lqqeff3BdKDn0L9wwTlqBFCsiMwH/OMPKYb3GkXeNU
- OHdrwcZyFHVCminP9Vb7eTV6QcARwAi50T1hF4vCKAy5/H7Fw99K4Rp
-X-Developer-Key: i=arijit.desai@crusoe.ai; a=ed25519;
- pk=fhZ7RksdC2CoJKc9JE6T3wo7VKQBq4PybPWqWa0K248=
-X-Endpoint-Received: by B4 Relay for arijit.desai@crusoe.ai/20261130 with
- auth_id=1704
-X-Original-From: Arijit Desai <arijit.desai@crusoe.ai>
-Reply-To: arijit.desai@crusoe.ai
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: C1194A0017
-X-Stat-Signature: 1f5sumgh73u581u7ocww5bojimjffb81
+References: <CAFb32_CnxpWywxFYmhH5BZqxx1CoYZ9XmJtDWqyyCm5TsN6dUg@mail.gmail.com>
+ <179681450814.135692.1840946302951004101.b4-reply@b4> <179683307705.459353.15076767731974111661.b4-reply@b4>
+ <CAFb32_DRLVQL-nfzvQjWfz+=5XSnvW2WmKM8LG4CKKVujUzAMw@mail.gmail.com> <179683654190.630058.17035695178112558014.b4-reply@b4>
+In-Reply-To: <179683654190.630058.17035695178112558014.b4-reply@b4>
+From: Arijit Desai <arijit.desai@crusoe.ai>
+Date: Fri, 18 Dec 2026 20:24:44 -0800
+X-Gm-Features: Aa3M54oWJEgZahhpT7rsYERuK2EV9Ad9o17YjAPbJu4T0FV4s2woZBPNmDo6E3Q
+Message-ID: <CAFb32_Ax-zueaN69FuMF26KUnw2sJePDzXaCm1T2LgMP0SoOaA@mail.gmail.com>
+Subject: Re: MGLRU: memory PSI misses swap-ins of repeatedly paged-out memory
+To: Aveline Noir <jm5905938@gmail.com>
+Cc: damon@lists.linux.dev, hannes@cmpxchg.org, 
+	Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, ryncsn@gmail.com, sj@kernel.org, 
+	yuzhao@google.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Queue-Id: DBDC520005
+X-Stat-Signature: f61e6pf63uqek6yuazibh3bsqs59x5cn
 X-Rspam-User:
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Rspamd-Server: rspam08
-X-HE-Tag: 1797654114-639080
-X-HE-Meta: U2FsdGVkX18Tni/qgHoasoPvWJuQ9lCfElq+fpkOJ5AB1n8ZlRifoglfmS+KkFRQt/VykWy+YFxUSmVCDyJhtvmaPGikc0+t0wpdgY2YCRVkssoD2lPgzp62YJoYoh0dJu1QJLCy3yvk6hAaGLqCZzrwoH5t7lwOCehTgsXv/lRrRTM2rL8+BHIBBldH+lHUmDpeovYWdlubIaaoMS9/TrtF4/qV93uy1BTPKJ18v0WFtMO7akD0qhdkpXQsNYFWDCmmwhN3lFq5jT4lPyg8KeGXLrYZWHc4Xz9A9SZsfv6RwqTX/c4SBcDu6NtB00qVYEIc+HOF2B+VNgcpW1w2rmO27a8q2jSrRbbo36xumRL3xnIUTv+SlJ5RYp5mM2oUNblgmw18yFj3omfk931+2bl9lwm9wRod6T5awEW1tvh8fziy/YfBVn59QJEL6ktcBhExfIhJxsXoTkhhDqiDcCzMD0KJPa+WNOAIcV4hRm1lVag5eLpXsXl9WF+ZvWNFV048NurAU4Qy989Ml66TrbpCdiAhgsK8KD2dZQup3BnVGvMxoS7hEU68/8yUPlUjkhonsrMuKpc48Km0R1aL+5Bl2UpVvakmaxiChoFOhGD3l71gntkFpfU8heTe8YDocOYX2+GSFT7IePG4BBVFLzMnt+TOnRovuvtRE1+PjuHZkVLvnBsBsvyJ18zUcGWm8aAVsMdZ5P2guXI5rW+p0CVd4o1j2cXLvC77aS8vlaCuMhJdfe8v2ElPEnFSKPJD9p/ypEIX7lg0rLhfS7kNEl3g+NkK+NHydmsGqxuZav84Hui8iYbJG5U1Y8NmafBjHH7RaJhP5+H6FwOWJ59TKzPinsKQ4le8xDBCnistEWJu5VHeitI117wFjxkWDcXZgiLkds9awiSOPG4bG6Nb/oBIYeBERRhbOAdOmOSaBKFlegyGjhjjluRPogCoHO+WTSJJtU65zVRQu2xtujo
- Mr4Ky9UE
- yamV1EiIpm3r7KHsPKj1WNqllCR/adqvUPibCK478ejA4fMzi/pAM7RaDHtlq/h90qZWd1qS5WQ3gqUtYK068tRxz1BKI/nH6CjiPmUc9dnEumByLDapH/yAQzKi2CwclOJEv7vROFZupoNcvMY3ZB7hIG75Pt+5KeUa9Klr2rMRQZCPfv5/kSsyM6ckGsAwbxzEnTobVdc80/FpAXhM21hU5q5Q/D1fh9JEiBW1BL2Jm9pod5TCfpTCasKcARCNtke1+5w6v5DIcnC1mdvp/Toc8FzEWL0g1h9T9S1el24ms3XZDA08wUMNOcx19Qh8+kCYtDHV737RvAfKus+TXFDZE6xUG5NggXGJDcsq6NPVhHrockFepCli+zVgwMd8Ezm/veHSu9WtxMG6G4j1eOKcNaoEXiagTQhJSKGPuX1Q2zgrDZGpDIXRpdGkQggFouGEGNd+7RLnwY7tadT9HKUYDy00xYgrYq+69WtRzXe0p7lqq+iYkRYtxmascfSX0f73+q+iG5o0KZRPQOyVJ0IKQb1ONu3Y2dDDjSwNUWhpmXUNj7wo+AF/wdnBrGcuCf9uC1SOAlU1WEFPmDl4qEGVq6HJs/phj6I1Z8m0lxNMMu7pb90ZUHdxGvo84Ic8Ss/+6N+cYmtxPJQ1CpymGyIj9e4SoWEH1cP5haflJ8PbUGANyJwpUL0k/SQ==
+X-HE-Tag: 1797654296-777226
+X-HE-Meta: U2FsdGVkX19D9ya/avXB5ZPeP+NkucY+bp7W20iMugq/rIb5PLpWFrajsdEt+agqGCv36Ag01VZvG+0Z5d7YcFgi7v0twdkztPGbaJzq6mg8kYtJCJwdtD7tEE4GcUcKTVYrrxym/lIWU7dtKXcEDYQw2WzJItKNMs34hUVYAVPLQw2wDev4lMSf3KlOtsQoGhye38CqwUp+m0ojq9Xvr9+/RMFX/iL5iG2D1sa0J0fUJxyzi9S993LkgVnnsBYHCXvor3fosJ3kDr3nmu4a3iZOQFlndQ/0HQvYBME2l2NxuMIO6norJyDWswLotEt1s4WDTlrhcLFMxD1NAA087BCQJfphSjvyDa+K5pfurHDbuGdumv3wNYaYXZSE2Tse7jcXfwI8/6JWuh8/5vnYaz/pg+57sIvtfpKyn6Yw7PeOWcZuw+xS59V8rSKuXahLUMdazqvYKHrGVIS5+FCzmD1WiVbQhlOqP0ZoHgxvjyL4986PcgUpq6pxcdm6UwqDGhKbZg4zEviU40xD2PM1YpVxNDPbxRuI3WYiA8YPyFbC/zKUYNfp0iaBKxCCWwMb9rCoPxEokF+1wSjbHQt3ZbOBdi5Di6pOaidiQcKntlqUFFG0/cqfDWuzHlen76KdF8SsFxkg9er+vsWB0cOmjf5k6cjApgACTGp7kU2S3j0VR2yDLapSE8ex6wyz4o8nKXAUc5vfSuFYWPqJ2sLczKEVEMpMIAlJrpnRKx4y+afG5D8CALremgA508wTUWGG95Zv8HAzp2ZKODPJzB9V+PZ7QIHenG4wAvUSB2fwa+TQGPVzuOoR/fXj7uV7PGn49/lmptO4vvlG1IpkQa7z8lPF8fObn18v1c59wJXQ6a5XCeOB6EqI7r9JAltF1+XoNBpVrEfxEIl72QmpzaRIer21YRxp51wjXTf7+QpNtmgGz+vahe9I250j4LjTLqx/ByKqBNnfa5QRV2esWHJ
+ X+Tf6v8c
+ 4jG9cZOC3xA3IdYhLdm4w++ktL2NPN74qCqPz7y7z6pIlaMpVZs09H4Axs8T7MDvLWHiWSmllIV8avTQWKAr6xhCS9hMFo50RYsfix+EFXio++Ihu/bAR4o74oT4Xfd0UKXjh24bAMsiYToiGAz0vygN/9zVwAR1xXoawDEOn4nikRFGCHXnad5wGf2BjbyHln3qUXBNOvkL3KaiLV4BT1TRoIzrnjidtS+pqoY+FUENe+HOt9hB4nDovHRf614JV50WhD2vSf0eE5d7ZDXk+1P30aQzGOTo6FXoYq2BN/CdKD0oRwWGvSkVNLs+J8QAYHwb/G0fL3wsxkBc5uOzY7D7yYd+XFzRzxe4iZCnkZwkx0xsLe5WFDYxwEVXJToJDBjk/bXvsh8pIp1B0e2UoAgNz2HKr3KtYYxj0ZwVo7m/0iGK2LixS9xvPNu/pn5Y3s+zt77jPCqFGPixruniRoZKdAjj+2Ji5U7MxT+0MVTWSF+LQyBfb3fD1HyDKZ3YjLDjz
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,78 +146,40 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arijit Desai <arijit.desai@crusoe.ai>
+Hi Aveline,
 
-A page that is paged out, faulted back in and paged out again before
-any aging comes back with no refs each time, so none of its swap-ins
-is counted in memory PSI.  The classic LRU avoids this: it activates
-every recent refault, and an active folio keeps its workingset
-classification at pageout.
+I sent the patch you asked for as an RFC on mm-unstable with FG v9:
 
-Do the same under MGLRU, more narrowly:
+https://lore.kernel.org/all/20261219-psi6-2p-v1-0-4b87777e7d23@crusoe.ai/
 
- - In lru_gen_refault(), give a recently refaulted anon folio with no
-   refs one ref, without activating it.  One ref is not workingset,
-   so this swap-in is not counted.
+If you have time, could you try it on your setup?  It applies with:
 
- - In folio_pageout_cap_refs(), keep the workingset classification
-   for an anon folio with any ref, so its next swap-in is counted.
-   File folios keep the MGLRU-FG rule.
+  b4 am 20261219-psi6-2p-v1-0-4b87777e7d23@crusoe.ai
 
-There is no generation test at pageout: a read fault keeps the swap
-slot, so the folio is added to the oldest generation, and a young
-test would miss read-only refaults.
+In my tests, MGLRU now counts the second and later swap-ins of
+repeatedly paged-out memory in PSI, as the classic LRU does, and a
+DAMOS PSI quota goal works on Redis. I would be glad to hear if it
+behaves differently for you.
 
-Signed-off-by: Arijit Desai <arijit.desai@crusoe.ai>
----
- include/linux/mm_inline.h | 12 ++++++++++--
- mm/workingset.c           |  7 +++++++
- 2 files changed, 17 insertions(+), 2 deletions(-)
+Thanks,
+Arijit
 
-diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-index ee0088345548..e47ff44a3b1b 100644
---- a/include/linux/mm_inline.h
-+++ b/include/linux/mm_inline.h
-@@ -358,8 +358,16 @@ static inline void folio_pageout_cap_refs(struct folio *folio)
- 		return;
- 
- 	refs = folio_lru_refs(folio);
--	__folio_set_lru_refs(folio, lru_refs_is_workingset(refs) ?
--			     LRU_REFS_WORKINGSET : 0);
-+	/*
-+	 * Keep the workingset classification for an anon folio used since
-+	 * its last pageout.  No generation test: a read fault keeps the
-+	 * swap slot, so the folio is added to the oldest generation.
-+	 */
-+	if (lru_refs_is_workingset(refs) ||
-+	    (!folio_is_file_lru(folio) && refs >= LRU_REFS_REFERENCED))
-+		__folio_set_lru_refs(folio, LRU_REFS_WORKINGSET);
-+	else
-+		__folio_set_lru_refs(folio, 0);
- }
- 
- #ifdef CONFIG_LRU_GEN
-diff --git a/mm/workingset.c b/mm/workingset.c
-index 79cfaefad772..0532f07aaa3a 100644
---- a/mm/workingset.c
-+++ b/mm/workingset.c
-@@ -335,6 +335,13 @@ static void lru_gen_refault(struct folio *folio, void *shadow)
- 		}
- 		/* Refault is also promotion, cap the refs like folio_inc_lru_refs */
- 		__folio_set_lru_refs(folio, min(refs, LRU_REFS_PROTECTED));
-+	} else if (!refs && !type) {
-+		/*
-+		 * A recent refault is one access, as in the classic LRU,
-+		 * but without activation.  One ref is not workingset, so
-+		 * this swap-in is not counted in PSI; the next one is.
-+		 */
-+		__folio_set_lru_refs(folio, LRU_REFS_REFERENCED);
- 	}
- 
- 	if (lru_refs_is_workingset(refs))
-
--- 
-2.47.3
-
-
+On Wed, Dec 9, 2026 at 9:18=E2=80=AFAM Aveline Noir <jm5905938@gmail.com> w=
+rote:
+>
+> Hi Arijit,
+>
+> On Wed, 09 Dec 2026 08:32:39 -0800 Arijit Desai wrote:
+>
+> > Happy to turn it into a patch, and to share the diff and test.
+>
+> Sounds good, go for it :) One thing: FG v9 is in mm-unstable now and
+> it drops lru_gen_is_active() (active is refs-based there), so you may
+> want to base it on that.
+>
+> I'll do the DAMON active filter part, and happy to test your patch
+> when it's ready.
+>
+> Thanks,
+> Aveline Noir
 
