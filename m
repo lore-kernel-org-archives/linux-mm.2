@@ -1,102 +1,146 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8966606A333
-	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 10:27:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0C0BA606A32F
+	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 10:29:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=exz+ra9F
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UDcP/MvC
 Received: by kanga.kvack.org (Postfix)
-	id B40D16B05B0; Sat, 19 Dec 2026 05:27:12 -0500 (EST)
+	id B47806B05B5; Sat, 19 Dec 2026 05:29:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AF1016B05BC; Sat, 19 Dec 2026 05:27:12 -0500 (EST)
+	id B1E8B6B05B9; Sat, 19 Dec 2026 05:29:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A2E1E6B05BD; Sat, 19 Dec 2026 05:27:12 -0500 (EST)
+	id A0D396B05BA; Sat, 19 Dec 2026 05:29:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 831216B05B0
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 05:27:12 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 07C5DA0C35
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 10:27:12 +0000 (UTC)
-X-FDA: 85560355104.22.697234F
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 0FBC21C000E
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 10:27:07 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=exz+ra9F;
-	dmarc=pass (policy=quarantine) header.from=huawei.com;
-	spf=pass (imf18.hostedemail.com: domain of longwei27@huawei.com designates 113.46.200.218 as permitted sender) smtp.mailfrom=longwei27@huawei.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797676030;
-	b=qNOY/m/MfRPUyDqPA5ZHjd5k1alvTdcW4DGVdbMfoBgYWt85T0UdUQBGFCIsd3QP7DBpoa
-	wVRSFCEFxbNiOnPp04+Cp7AkU6SGl9hKspAnapJZlliUj+6rnmVCpHEpYqnfiD4dvujZfq
-	HMKjBtqOPj9+t/dQnp96xerCoseeJqQ=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797676030;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 27FE76B05B5
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 05:29:37 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 89E75A8B4C
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 10:29:36 +0000 (UTC)
+X-FDA: 85560361152.08.064AB31
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 9A2BE1C0012
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 10:29:34 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="UDcP/MvC";
+	spf=pass (imf21.hostedemail.com: domain of kazuruuni@gmail.com designates 209.85.215.173 as permitted sender) smtp.mailfrom=kazuruuni@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797676174;
+	b=Cc9GdlzOJwoN6v+ln167FbtJelOCC9KPt5KRSj9G3I2H9g820nbE/h/QBf/bJOWUdLXqZX
+	GDRlr5e+0OUFlQbj4bwQteuDIPGQrJjyLs025cZ5sYHJEUZESJTSMHmrzSXK+EAGf3XLZn
+	rBnV882SlCjiib+zVKZszX+ov01R8EM=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797676174;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=m1F3wZr2pNq4AIcUBZkd1kXgTNu2Nuv1RKI7SEjGjmk=;
-	b=NUBn9tdwYSs4yMDrRrfsHel3RSPP9trZAObAOWngDzluQ6DFLmJUBWZIrnK1UB6hbs5wMn
-	oXajlVl47fXgv19vRMtAO/QjpRB2cEFDd6TQJA0temLLlFfASaWJZbtPONP/MboEGOsY3K
-	2x/Gos6SIwi6oUO+gB7ltP0L3FVmCEc=
-ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=exz+ra9F;
-	dmarc=pass (policy=quarantine) header.from=huawei.com;
-	spf=pass (imf18.hostedemail.com: domain of longwei27@huawei.com designates 113.46.200.218 as permitted sender) smtp.mailfrom=longwei27@huawei.com
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=m1F3wZr2pNq4AIcUBZkd1kXgTNu2Nuv1RKI7SEjGjmk=;
-	b=exz+ra9FcfzacaA4ojGI1fwXfL0Pc4hl3OxIJ/KTqQ402cryvzgjVW+BEvMmNks9hx86foew6
-	FLKFR6f+AwlBvODfzbeJLF9Mrfr93rQ5Aod0lago/MHTe7iZ+REUZBGp/CH7eiNunuj6/15Jx1b
-	TDkj9kOfWMgZoMS1FxYEEzI=
-Received: from mail.maildlp.com (unknown [172.19.163.0])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4js0yj6zQQzpSwC;
-	Sat, 19 Dec 2026 18:25:17 +0800 (CST)
-Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
-	by mail.maildlp.com (Postfix) with ESMTPS id 2AA6A40561;
-	Sat, 19 Dec 2026 18:27:03 +0800 (CST)
-Received: from [10.174.185.4] (10.174.185.4) by kwepemo200009.china.huawei.com
- (7.202.195.26) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sat, 19 Dec
- 2026 18:27:02 +0800
-Message-ID: <8dce46b5-82a8-4d16-a75c-8be8452ecbac@huawei.com>
-Date: Sat, 19 Dec 2026 18:27:01 +0800
+	bh=mD1jpAe1jd5B1U6cTXfnTJMP9gRLTuKT/Jr+VfppIgk=;
+	b=E4IqUC25BPBSoZOeXr3cFzMAK/sp6iKe5jxc73dqlh2eiS09k/jgRrgjmLqe6GKJosviO5
+	hd7i36KNUXWkH429kpup5ntKZHRygaKsNF0hI1/AyiD/IaVHwj8EeSIDaNTtRS43MyBl/W
+	vcZc8Y4oypdBm29ldRoFpAPiNWh3Pcw=
+ARC-Authentication-Results: i=2;
+	imf21.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="UDcP/MvC";
+	spf=pass (imf21.hostedemail.com: domain of kazuruuni@gmail.com designates 209.85.215.173 as permitted sender) smtp.mailfrom=kazuruuni@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce1b8d16c31so1316948a12.1
+        for <linux-mm@kvack.org>; Sat, 19 Dec 2026 02:29:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797676173; cv=none;
+        d=google.com; s=arc-20260327;
+        b=InNwkKb70pnYPfIVN/91Ao1oas2kDiU7Tl1EGrGUc3S8IQvGSsudOfv+Snh/MAzC9W
+         LDfdQNDnG7daU/L7cKMhIovOD3talHHl25qzOs16Rf5q74vIjmJnl+/BPmH9cqtNKudU
+         haZw229/Xmd6xNn4bxhy6S3nX4xXKl+jZXQrn/RQY+kpeAIodjcosrL9We1c08LRwIOm
+         9lCiSs4fV7ugwCa7nADByCToj2yyhwz2XoJifw1Q72cT4GjyBJul+s6dy9/j7wuR/g9l
+         IfWuMn1DQYJADAeb/XMUI/VMzlcqluTeP+q165eKsgUI72inUTqP5iOANdDDCPUGI/mk
+         icPQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=mD1jpAe1jd5B1U6cTXfnTJMP9gRLTuKT/Jr+VfppIgk=;
+        fh=KdzYa97D+vvnHvvgpkfnG/JTeL1pPz+ZstdyV06r1pU=;
+        b=LtZJPo1QZOOnha6/BlnpQDWYJxY1D9rB+vRHbPXSlRz+OpEitt3TlRn1NDJRyAxT5H
+         1ypm55FuSKAjQ5M0Q9dTT4yYnLrKkCPIpzbmFjpMqXx6dzYnY3ZAlpLifZYiV2+ve3op
+         26KANQwnEizv8zihs8XlPoCwphyLiC0TYuN1lZ+ombQYFRXa5v5h5vTR4NzHVA3iVtIg
+         DdPrSfbrjGYHWr4nD5Q8qRUTYhC/3Sy59v/ow2JqjEAvC1ddfLMD/Nqmirq0EmsaACa6
+         7cqjEs/pfmZpKArXIFvojBxQsGk/K7y7mATH8hj0KS3Bdfdgnmv9MguD1USYub/xwDsN
+         Nv6w==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797676173; x=1798280973; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mD1jpAe1jd5B1U6cTXfnTJMP9gRLTuKT/Jr+VfppIgk=;
+        b=UDcP/MvCrurRBM796Ly+mwgvnstkhoBizVmWaSqJj+yCw7H8mmwgDT6fPABb+GcKwz
+         FEOeczHvb3lCJVCYwJ1MvR2+thzQzQe9of43aM0jiKmqxstO6Dhu7CUsH4HUiOP1eE1Z
+         2ir0AokeT8gSGhi676K7UxrRylbZ27y62ExTQB2m1HZkR3ofd4wa602uKaCCa5hyupZn
+         EBIPqJdwdaw0nGnduRUYK4vqd2PWbNCIF5vxixwGGaxES4+eJwOQ0ZW8WnsXbWovrwkE
+         0ndMCl7UQETivteUF9fBVvvxS0M5NipfqnmYExprPHk6pIJ00mN4hL63rulHQUSV2epp
+         wb1Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797676173; x=1798280973;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mD1jpAe1jd5B1U6cTXfnTJMP9gRLTuKT/Jr+VfppIgk=;
+        b=1InYjQ19pVbLHNdKSR8SGPga6o2k4Y6GlCI7Hq50e+nwqqzmTXZjK2Jy2smi3JGTcK
+         /Y+XrJ9RS1veNj+QjZ+Jc8rP5p8UhDuboyKrMSN96fPtoAuTiq/ob0p12Zr0prWq4W4V
+         4yOtgfJrdGrSlWcQ7uBs5OkaOC3VcZe3XtIVW6uigH3pUvWLFt2XA3lQCRlaNi1wBxII
+         yBwKE6LIhyzuKRCMOdxNDu8tz8CmTQzxCMKlcJYu/73M8HTzummQuxu9E1i4qCez4RSH
+         ULeK3GspwIq3D0uJ4YB9F9qzLFSmno9nq7L5+aMbU6IczzDjdQT9+HZAdSPKrvMHQudh
+         ax7g==
+X-Forwarded-Encrypted: i=1; AL+hErEf7W69+bMRYFEsYs6uL0JbG/1OhLzDKTLk+oD6RcznKcJPhMMUg/BeUFOtDTgKZolpojVVgG+zQA==@kvack.org
+X-Gm-Message-State: AB4q+uFr0ZLhzBfUzmzRKy2ok9ji75k0I2HLDxMkp/9b4fB1ZZ1JlDR7
+	9Xo+/msY4kKNeYCC88p/sn0JtylQ7y38oOjmzVZ1uZHp+loTwBnA2L1pGlOIcWHatyPnUlRPxbV
+	aje0fOgdKLXZj/vEHJKxCS3cT2D+qgnc=
+X-Gm-Gg: AZFdTZeOt60YEy0kf7Aiv5OIviwL0IbA495jtnggjLW+fQdbbax04vOR9cVA+GjMH8B
+	M3PgaPSwGBzhVYH3fCD/G4ClYvutRahFR0PrIGi4vvRhvAxUsYRkbi2MwqyyTon3byQNGbZqQmd
+	dpp4UemXtnrp+LWTM9vMqSxa9pRiJsYLjb8pT0f2AjrNeLsAFXubKAXIoVgw8vRy7HNAYx/NcFi
+	9CIy5jPJoVqqS07lGL4JITdKUtuH8Yd35T4z5dX/tpn7Iq01Z+0NrK1EmV/hpbisXFvhskELbGK
+	bk/s+lshcxczuJvxK2m7rulx9YVmhGZxu7I7BHysqx+UQmUHw8Kd87vIM5BnXhkakkSQY/bkLSk
+	JjWs/NdSx0C3iNY3mC/ogKFYs8yTGq5Iwizf/lqokieZsYd+BR3OHz9e17rpk+Z+LNNO6xeqhAk
+	4uluERv5AGLl4HB5zj+Ho0qV25XG8uUpZJ9wTUk4u+RbPi+oxKhy0f5eA1ToKMfNd0gvK41Sxq+
+	Q==
+X-Received: by 2002:a05:6a21:e097:b0:3e2:9187:4679 with SMTP id
+ adf61e73a8af0-42cb748d869mr1282296637.53.1797676173263; Sat, 19 Dec 2026
+ 02:29:33 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/2] mm/memfd: reject seal additions while the mapping
- is frozen
-To: <sashiko-reviews@lists.linux.dev>, Hugh Dickins <hughd@google.com>, David
- Hildenbrand <david@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>
-CC: Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton
-	<akpm@linux-foundation.org>, Shuah Khan <shuah@kernel.org>,
-	<linux-mm@kvack.org>, <kexec@lists.infradead.org>, <hewenliang4@huawei.com>
-References: <20261217113820.220143-1-longwei27@huawei.com>
- <20261217113820.220143-2-longwei27@huawei.com>
- <sashiko-outbox-277477@kernel.org>
-From: Long Wei <longwei27@huawei.com>
-In-Reply-To: <sashiko-outbox-277477@kernel.org>
+References: <20261216102159.1434-1-kazuruuni@gmail.com> <CAL_Jsq+3MBrU14r+Zr1XvvqHc_0nSR-+sAPWCQ0q-7xree9L2w@mail.gmail.com>
+In-Reply-To: <CAL_Jsq+3MBrU14r+Zr1XvvqHc_0nSR-+sAPWCQ0q-7xree9L2w@mail.gmail.com>
+From: Seke Kazuru <kazuruuni@gmail.com>
+Date: Sat, 19 Dec 2026 12:28:57 +0200
+X-Gm-Features: Aa3M54pAY61HigwpMaPzlyTs49CNynu-t6nJfulZxa4Oq83logubArKo4gkt3KA
+Message-ID: <CAJATrkyeXgE3Ghqv381xzv-Sj846pB9eet=b7YF_m0eyB0Pf9A@mail.gmail.com>
+Subject: Re: [PATCH] kho: restore the linux,kho-scratch device tree property name
+To: Rob Herring <robh@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
+	Pratyush Yadav <pratyush@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
+	Alexander Graf <graf@amazon.com>, Chen Pei <cp0613@linux.alibaba.com>, kexec@lists.infradead.org, 
+	linux-mm@kvack.org, devicetree@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, regressions@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- kwepemo200009.china.huawei.com (7.202.195.26)
-X-Rspamd-Server: rspam11
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 9A2BE1C0012
 X-Rspam-User:
-X-Stat-Signature: srug9rjo4a3hmijtdn5t1xw6hi6n8c4p
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 0FBC21C000E
-X-HE-Tag: 1797676027-410189
-X-HE-Meta: U2FsdGVkX18fwvUwykeuNS1sj4fJTdIr6njPviKRJPB07rShZ6/QzUqtEYnMJ/QQf+uHFbFCgqboUdr4Pjn81iiw41MqypXEPmrw0aVcXUKgzdErd9QvWRW+sGdZCqbvz+i+LByFJqtVXj67+n0DBJ7h7bq8WKHmjMf0s5SkgnPqh4OIDZ6skC2BFEsLQeJYWNtPEp3Gmcw2b0QOUgOszEcwFMCHcfVDPpdz1plYo1Ljxwn+ExJ9M7S0ZtqYF1GelSblNTcvpWfnQ+8KEmZstXj6lAuXDgEyVWpY3uOPM8eVno4DHEYBGikepLhjR7JsDuksrh+7DyC/nPq1VZ77+F47bLvfojuVQiBXEgx52cRlTZlwk8J4K4Yz2RM7lLpe9SJ0Wbo+kke7TLBEqbjd7/xhjjyQAHOH4eWfzNsfrQQ0uijEFBnufc0N8NKGCF58ASbKnv+3bZYd4q6IyfksQb/A3Ojgo4yXjncVpye2j0UFwiG4DYH7IxHqtWH7PV13JwJ2zrM8q1kIPLsxF1Bxd9qtVyZiluw65/l+gFMvzWK2nXLjjjbmA+okGGE5PAmZ+agHSqlnYgOkRpouSMSH8mGR1Y98UmVK77yRkovzpeHtPQIC+8JMvnQKSr6lRVOtHeoZ7Zy8VCQ6ZenKATwjwPBDc6onbORjJSaWnnwAiA9mNJAdN+67gQ7ouuy5mJBXWpAcYLbB5hF8pcjwsoN7O8sL1heJfbE9AixFNuPT9BlCMVKuR9i7dRgGI1igRKAp+ldrL20nh+3yNGREExUTR1i93uLkU73cqohxhDEZWZSPAJhbfmoLDj9cQWoXHMkDKto2E1KG2bdRElzsC+EwW06Tl4CHj2IR2y1WK++bAHX/0Pyxb7rPh6EN3YFqDfbJedRbzw4VQ24PXQzQvzt46YWdNLZST8VuK8Zaoko1mWiQjCuwogNauTh0afv1Yc7R0uUVm02S0BjdUpLSxeF
- W/3VSE+G
- dMCMY9fZw0nb67GKbvRPVU8rwBBtjZPeqs5bPfOzTgvL9P82wJ01JC/UDvwf1juoG0Rui5lC/sZlDeFVja49GDswmsSNQYZfXZCIQT/qIKhajPa6KB3bh9v1CsVBieXNuoXQz56ALfBhwB41GJ3R7X36WCl8y3eQIRP6ZQjhzejtUNdWtNibKkvHx1bYFmF+ByEGlEIGwc9XMy4J4KjNQnmiFxVBhNCuVA5MTWMyHBYmVbefQ416XzaG4LMJJLoHvnfUUCPt59sdp8PZKTqHkzllE9evwpqOSb0Z7Z6rgaGl/5WPadgnw9ZsOFaHdvK/TdAqiRfaL8O1g3bA3ZOBurmhSEpjLxCHK86oyKeBt1Jsv6Zv1AagmKcJeNNHw2Uy0njEt4qynbErXWHyvyO5H5iStBdVjJi/5Sg+o0+kUNDq2sEVH8TIq1bIyNDaFq0+2domxqOYfzfsugPBygqeadrrxbpU/Xh35dfOQHHoMrWweXaORKtjiQRWS/EuouMgzvK5lWBdy+akj5zY=
+X-Stat-Signature: 9y549fc9wcpbscjujk7rzmdpwibenp9s
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797676174-836438
+X-HE-Meta: U2FsdGVkX192TXkZN8Pumd2wn0QUlfSm0bE1BU49bTmQ6ci76p9jBZ6ML4UeUVRo7nX+WNyDDTHRv5pwPn4wf6uMnIWClMUxLnMiJI9CdxO2d2RM0/eD4GEdNWkuE3j/C/SZBozDTmE9OQ6cEdliPrN8ZIlsRBw2IxzzYs4qw9l6mQWA4w7zjWwkZ/0/bbwwl9gAPFRvRjWSiForvLAwQeLZRTW6gp7I52ZcoNuSKN+eP6C9N6E5DPomEAqJjobIXS3qE0Qtfc+Fd4JqQzR8mJC63bj53nwxyd5G7PklvojKAbKlN5uONnG8KmthpjKMQk8LObIwiQggbXsLf1o8C/qLloHVrJAatnpcvgEcjej5SGe8QNpmMYJCSCNImX1WytGz7rvu4QVeDzyo0dDHQLXlhNdqanmuiWia8B363jIQzJgrG2/mgGJRrgdShWXsSOuOs3uclq3ah+q/uUayDDhQvkiAXza2sZvjFtBmEzqYryfOq2k84mqzg1EMyp2xye+SpMrYoX9GQmNlxWtlMfboY7xSC9S2w7uztpbZrUkCUye8Cv2wXRkqnOyKL6AM+Hrlgn04STIEN0gEe/lZC91T1LRn1L8LBAUE+ARriUKPVP/7GXt+2Bh+Sa7lNOBWNrKrj0LZPV+i5YWBzrzIQJol2lKgCq+5TUSlzVm7jZ/sBoyvmBIj2cRzNaddbO5gUL9TeQW2tgKMZ5/sbTY7h1cXUkwYDjYWidvt1IEloR7SVyHUMgmdAEa7l0voeZtZcuxRT8s6HSURqZkVj2zKB1qyHHMlRmHdBPW5Gcrx9UviU9tuqnBNksOO1ZF8K+vrzdqHygZx7uQboPk1MOXmvZkV0OREpUbc8WcU1CZieojyZdE62YmanFXqDqkIRQnHKjHCMXyOKM/Qab5tuDNa1/5HQ3TEjdLCDyM+YKqhr+JN+8ViZUGfetUrWtOTTlpcJkGM7F3MabeqK4W70dg
+ BVdrOsUz
+ De1+g8tI5QN0VCECuXdBzFduMQe/2Vm7tNU39yvriNDpkjRC32+BFyxgBoI4ovqMn40AlTulhC8eYA/CgsnBXSj0WazqToEIlEUBGF87ncfj8qGTw8AQRuSA1ssku/MNub/eOU47nDvxTFoHgNjkqZj6f46UE8f1LamY087ggyXuF8UcErLqIUHU92ViBvZ7VMJdMMAqVdwAQjI+i6LKLPhW0hqKuCJ/iNbHXGXHFYoLIUNE3PoqOCzg98g5QPXXuz9Cd2NaajxM27QXTETEyvtqOA51g/idgPMLjPBjxDnm4dz0BdgXVgHjo1lNP0NCs7v4hUaYUTj+zmZejxB9x80eq4rEBtDLhXRLoQURl8ThtDzY+hPYjjxtNkBsWh+s1N+/GbHpWW/9lZmPVbN//U2Aahb1oUQtnyYfB6bnNqr9rynKLBU1TYGShvfiYaRZidMblJpYMk2wbXdZYx7tWCL+Ve3mkFVsxQQLW/Cfu2wt4IIlXMbB7QggfTGSb/r+9yaetFA2WwxFk5cyR6uCO89GLqBrWWc+uyEpcCW+QhKDy+r0GCKosktCvYtQxCn5vTUg0aiD5mRPKCd2VH7E4iXMNKrLUY7D1OY01rafotE3JFG8PbTrp84u3q5xjkV2L/heNqZ7y0D1qG9OCyzybuYoz/JlHBu7n5BcK
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,99 +149,68 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thanks for the review. Agreed on both points:
+Hi Rob,
 
-- F_SEAL_SEAL is permanent, so its -EPERM must take precedence over the
-  temporary -EBUSY from the frozen state.
-- Re-adding an existing seal is a no-op and should not be rejected while
-  frozen.
+Thanks for the reply.
 
-I'll send v4 shortly with:
+No. I do not know of production users, and I missed that part of the
+review. Could you point me to it?
 
-- Frozen check moved below the F_SEAL_SEAL check.
-- -EBUSY only when new seal bits are actually added:
-  (seals & ~(*file_seals)) is non-zero.
-- Selftest extended to cover the no-op and F_SEAL_SEAL precedence.
+What I would still raise is that the failure is silent. The new kernel
+finds linux,kho-fdt, does not find the range, and returns from
+early_init_dt_check_kho() with no message, so the preserved state is
+gone and nothing in the log says why. When the KHO compatible strings
+differ, KHO does say so ("handover FDT ... is incompatible") and
+disables revival.
 
-Updated check:
-
-```c
-if (*file_seals & F_SEAL_SEAL) {
-	error =3D -EPERM;
-	goto unlock;
-}
-
-if ((seals & ~(*file_seals)) && memfd_file_is_frozen(file)) {
-	error =3D -EBUSY;
-	goto unlock;
-}
+If compatibility is not wanted, would a v2 that keeps the new name and
+only adds a pr_warn() for linux,kho-fdt without linux,kho-bootmem be
+acceptable?
 
 Thanks,
-Long Wei
+Seke
 
-=E5=9C=A8 2026/12/18 19:41, sashiko-bot@kernel.org =E5=86=99=E9=81=93:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mm/memfd: frozen check in memfd_add_seals() overrides
->   F_SEAL_SEAL EPERM
-> --
->=20
-> commit 7e80d939233b6914985187b973f6373b90c78921
-> Author: Long Wei <longwei27@huawei.com>
->=20
-> mm/memfd: reject seal additions while the mapping is frozen
->=20
-> This commit adds shmem_is_mapping_frozen() and makes memfd_add_seals()
-> return -EBUSY when the shmem mapping is frozen, preventing seal additio=
-ns
-> between preserve() and unpreserve() or between retrieve() and finish().=
-
->=20
->> diff --git a/mm/memfd.c b/mm/memfd.c
->> index f9a01bacb2fd1..69e2cfd4ed697 100644
->> --- a/mm/memfd.c
->> +++ b/mm/memfd.c
->=20
-> [ ... ]
->=20
->> @@ -292,6 +300,11 @@ int memfd_add_seals(struct file *file, unsigned i=
-nt seals)
->> =20
->>  	inode_lock(inode);
->> =20
->> +	if (memfd_file_is_frozen(file)) {
->> +		error =3D -EBUSY;
->> +		goto unlock;
->> +	}
->> +
->>  	file_seals =3D memfd_file_seals_ptr(file);
->>  	if (!file_seals) {
->>  		error =3D -EINVAL;
->=20
-> [Severity: Medium]
-> Should memfd_file_is_frozen(file) be checked after (*file_seals &
-> F_SEAL_SEAL) so permanent -EPERM errors are not overridden by -EBUSY?
->=20
-> __shmem_get_inode() initializes info->seals to F_SEAL_SEAL, so a defaul=
-t
-> memfd created without MFD_ALLOW_SEALING permanently rejects new seals.
-> Returning -EBUSY while it is frozen signals a temporary error even thou=
-gh
-> retrying after unfreeze will still fail with -EPERM.
->=20
-> Checking before reading *file_seals also rejects idempotent calls that =
-add
-> no new seal bits, such as re-adding an already-present seal, with -EBUS=
-Y
-> instead of succeeding.
->=20
-> Existing frozen checks such as shmem_setattr() evaluate permanent seal
-> restrictions before SHMEM_F_MAPPING_FROZEN and skip the check on no-ops=
-=2E
-> Moving the frozen check after (*file_seals & F_SEAL_SEAL) and gating it=
- on
-> new seal bits being added would preserve -EPERM precedence and no-op ca=
-lls.
->=20
-
+On Thu, Dec 17, 2026 at 5:02=E2=80=AFPM Rob Herring <robh@kernel.org> wrote=
+:
+>
+> On Wed, Dec 16, 2026 at 4:22=E2=80=AFAM Seke Kazuru <kazuruuni@gmail.com>=
+ wrote:
+> >
+> > Commit 8ebd2eb87f50 ("kho: rename KHO scratch to KHO bootmem") also
+> > renamed the /chosen property that carries the KHO boot memory range,
+> > from "linux,kho-scratch" to "linux,kho-bootmem". The writer
+> > (drivers/of/kexec.c) and the reader (drivers/of/fdt.c) were changed
+> > together, so a kernel only finds the range when the previous kernel
+> > uses the same name.
+> >
+> > The property is part of the handover between two different kernels.
+> > A v7.3 kernel writes "linux,kho-scratch". v7.4-rc7 looks only for
+> > "linux,kho-bootmem", does not find it, and early_init_dt_check_kho()
+> > returns without calling kho_populate(). The new kernel then boots as
+> > if from a cold boot, and the preserved state is lost without a
+> > message. A kexec from v7.4-rc7 back to v7.3 fails in the same way.
+> > The KHO and LUO compatible strings are equal in both kernels, so
+> > nothing refuses the pair. x86 is not affected, since it passes the
+> > range in setup_data.
+> >
+> > The /chosen binding in dt-schema documents "linux,kho-scratch", and
+> > no released kernel writes "linux,kho-bootmem". Restore the old name in
+> > both places, with a comment so that the name is not changed again. The
+> > rest of the rename stays.
+> >
+> > Tested on QEMU arm64 (virt) with the liveupdate selftest
+> > luo_kexec_simple: with this patch the preserved session is retrieved
+> > after a kexec from v7.3.8 into v7.4-rc7 and back; without it, neither
+> > direction retrieves it.
+> >
+> > The fault was found with a cross-version live update test harness
+> > written for an ongoing study. The harness, this patch and its
+> > changelog were prepared with an AI coding assistant (Claude Code,
+> > Anthropic) and reviewed by the submitter.
+>
+> The incompatibility was discussed during review of the rename and it
+> was a conscious decision that compatibility was not needed. Are you
+> saying that was wrong and there's real users in production?
+>
+> Rob
 
