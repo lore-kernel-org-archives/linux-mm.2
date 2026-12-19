@@ -1,112 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9D27D606A332
-	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 13:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CC87D606A337
+	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 13:10:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUVvS6qW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFq62qpP
 Received: by kanga.kvack.org (Postfix)
-	id 29CB46B05E6; Sat, 19 Dec 2026 08:10:05 -0500 (EST)
+	id B51D06B05E8; Sat, 19 Dec 2026 08:10:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2745E6B05E7; Sat, 19 Dec 2026 08:10:05 -0500 (EST)
+	id AFFCF6B05EB; Sat, 19 Dec 2026 08:10:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 18AFA6B05E8; Sat, 19 Dec 2026 08:10:05 -0500 (EST)
+	id 9CED06B05E8; Sat, 19 Dec 2026 08:10:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id EB99C6B05E6
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 08:10:04 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 6065E160C3C
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:10:04 +0000 (UTC)
-X-FDA: 85560765528.19.8D26DC2
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id A2161180009
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:10:02 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gUVvS6qW;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 7E3256B05E8
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 08:10:23 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id EAF8E160C52
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:10:22 +0000 (UTC)
+X-FDA: 85560766284.21.E36B256
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 4F07F1A0012
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:10:21 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OFq62qpP;
+	spf=pass (imf19.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797685802;
-	b=J2prfn8p9nmLQ6+u4dlckPMq1acm+WjnfU0ilH99IogUyxJ9AQ7hdM1OavWRJbs6cXzhyA
-	ZKTP2Yo4iZvPMD7H5B/W34UeFJiFm3cjdog7bdscxfE9PJbeX4c5TQeZNoP/fjE1S2M2Yj
-	6+nkveh/WyibNn7vFrvYLyLKPdrc/ZU=
+	t=1797685821;
+	b=DyVd0cUKlJAaJKTHoqGTcD2M+q7DYCC4AOR5ex4HiiHInFg+ZE+Qv5q7NHQfi2rVbHm6BE
+	pLS1jhf/vIkHLcAKjs54cP3ARXn+kVEf8DuCqt7rpRJJKLDjNJXBoHxVa1rdTnvavKmhrm
+	HqVtQfv4MNubYg9PdJ0PaPUTundJovY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797685802;
+	s=arc-20220608; t=1797685821;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4XyLrdibdNpi4FUF4ZbT0ioSGJIb0pGTK6TezDOGZ+g=;
-	b=XKL4I1CxFU/EoFOEPeTCWo9TQtH+kmRugAWxTybJxIOS+oYtlTwimJqpZKsmv3Ndvt+R8x
-	XwlmS6dHKpZuccajwQoe9bovmqXxq6oKWUx1UIMO6QPR/7FtrccD3H4dNqB2z/1RExVybw
-	cGdrPugUIFHnBDMzQOAvPScvWVmDBWc=
+	bh=xCjG0K86Furv165vFcynfQMHg/FCZuo5S3DlPEBK59I=;
+	b=BjUOX2Ih7J7FlxsksR2dBNtnCFtKTI9ak/LEk6eLZ7yncAQt87AiKibJqkIMYFvCkPEJHt
+	0yUDowifnvFQQmL86sMCpSuLfWO/G/90f5X2/dle18E4EOPQDrsAv6+Husnk4YR2kniFJN
+	r60NZibmsBAc1+V9/kZeAUymffGhTgU=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gUVvS6qW;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OFq62qpP;
+	spf=pass (imf19.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C982B43426;
-	Sat, 19 Dec 2026 13:10:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A0EF1F000D9;
-	Sat, 19 Dec 2026 13:09:56 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id DC6A460F3E;
+	Sat, 19 Dec 2026 13:10:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 312C51F000DB;
+	Sat, 19 Dec 2026 13:10:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797685801;
-	bh=4XyLrdibdNpi4FUF4ZbT0ioSGJIb0pGTK6TezDOGZ+g=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gUVvS6qWMTsIrw+Grk4FHGIZOQ7gQ9HPghvDVloyzEgkBqCIKCRXtVKJBQMbd7DE2
-	 JSBoUJXW+VkNNTnzIzBCffhw1L/PDEcnonhiVMQ8drPUL2Tdmp+lJYZv/FcPKfEd4B
-	 Dhko3LUfBVXfnKmtOLe6RplFUV1wSBtfqvOMrRKL95iWYmQtK6YUevgbp2vfo431A3
-	 nFNM7/JbT05m9eZzaeyFyDP2bEezn9kOPJnJAGlDbfY4FbOL5cVvz4pUpS7QKS32ys
-	 LwmLkcBa4B9oQj8pvYU+F9oO5Ye/qerZmwFOx2RVdFttvvYoP8D6s2TBJZ6mNeYlCq
-	 BvyapMgqInFHQ==
-From: Christian Brauner <brauner@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Christian Brauner <brauner@kernel.org>,
-	"Linus Torvalds" <torvalds@linux-foundation.org>,
-	"Jeff Layton" <jlayton@kernel.org>,
-	"Chris Mason" <mason@kernel.org>,
-	"Josef Bacik" <josef@toxicpanda.com>,
-	"David Hildenbrand" <david@kernel.org>,
-	linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org,
-	"Alexander Viro" <viro@zeniv.linux.org.uk>,
-	"Jan Kara" <jack@suse.cz>,
-	virtualization@lists.linux.dev,
-	bpf@vger.kernel.org,
-	linux-mm@kvack.org,
-	"Jens Axboe" <axboe@kernel.dk>,
-	"Heiko Carstens" <hca@linux.ibm.com>,
-	"Vasily Gorbik" <gor@linux.ibm.com>,
-	"Alexander Gordeev" <agordeev@linux.ibm.com>,
-	"Christian Borntraeger" <borntraeger@linux.ibm.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	"Eugenio Perez" <eperezma@redhat.com>
-Subject: Re: [PATCH RFC 60/83] fuse: allocate the buffers of a splice without the pipe lock
-Date: Sat, 19 Dec 2026 14:09:51 +0100
-Message-ID: <20261219-kinowelt-artig-zuspielen-7fc827cee26d@brauner>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-278587@kernel.org>
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <20261218-work-pipe-mutex-legible-spinlock-v1-60-363587629cf2@kernel.org> <sashiko-outbox-278587@kernel.org>
+	s=k20260515; t=1797685820;
+	bh=xCjG0K86Furv165vFcynfQMHg/FCZuo5S3DlPEBK59I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OFq62qpPrmuIv8ntmHLIMPrMMtlcnXYDN2ItcTs9b4NllvYeVd4RO8YsA8SUqqj2O
+	 1tnP+GtWtLKV178Ok/pbRW+GSaa8AH91m8wy6EEFU6RMk8BtSsL6DA85RZr1DUN1yM
+	 MfeczDDK6mQt0av2H4qmtD60oGV3iuczZzvhh3HNQmjHfBQChNdZfhguLeX9JDCm0h
+	 npuUZLFyWTPn5gUGjCzZdpvqyCdYoSfsMTSFGf+3UlNyIL5Pv8egZ6yiQZwzBIjivt
+	 OZuFpMRR0DhWlsqKG4nUNKoz3jSm1F3/IHx4McJS7xGUbsBzckLSGMTmE9DbhV5GCB
+	 ACiT3kGn5Hlbw==
+Date: Sat, 19 Dec 2026 13:10:18 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, Tejun Heo <tj@kernel.org>, 
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, Hui Zhu <hui.zhu@linux.dev>, kernel-team@meta.com
+Subject: Re: [PATCH] memcg: mark the CSS_DYING read in memcg_is_dying() as a
+ data race
+Message-ID: <ayaCGwbvS8NX-jjz@kernel.org>
+References: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=511; i=brauner@kernel.org; h=from:subject:message-id; bh=4XyLrdibdNpi4FUF4ZbT0ioSGJIb0pGTK6TezDOGZ+g=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJoIgCPeZnxc8+f02yk6dUi0FeSOpPiEowCepc ursIHYTygKJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayaCIAAKCRCOsFbVPuyx LVG3D/9NhYj1tzNG8pMOHUeBthnll5UN/HcVC5qdFHWFXaH61QjxzVzzLMos8UrwHWaTKMf84w1 sh6jDA47aX51amrM6WAeiW2av4xAbmEsnHpTzLcWpN2ClLxpymOZROhAZmeFQD2Vfyo6Zrba+EM 51tCBg01Sizgm+MBlRV3QRyuDtq8EB6qXYPzCdFK3SxV3kaZ9GWPWJJLk5ZtfTa5LcOe/KXIp3k RtR7cKNgrxVXEU9F3RnVUUb+NySB2D12ydg3v6O2gDI6h7hRsO+9cSkd7nMD0hbz4g19rrQEZRL KM57zdvAaR2gljPkeHbYsJ9B6jAIRVApFN+FO2XhW2x/7BG1d6fnLDCSN17/9kn2fo2LHqRVCHZ M+yEG5bR1k0/8F/6jITjHLFEYVUC/oOP9WQu+FH/cLmxg8Zrnh2elqjENapJcnwHtYl3pY0ud4m rB77X4L3fIqmDAyLmvplYpu5zd9R4WUsps6NgREEm0smcHi9ydBD157Vv1PM8NBiuHF+S1aHT+H I3SGFbtnv6OkJFwdsEAl+uD+qz8Me8HhdIgq2CdAEbmoED1ugiG2t0zmB1mM5gurEEem+Cn5Rfc lh8dt4etx9dnMGZQrY0PPI7Cy0m/2Cjsfx6kUzPOjpgacT1FDIgn/TVt2nz2B4oB5zLKjqnQeZy AWn
- 3GvSIAPQ
- ZLMg==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam02
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 4F07F1A0012
 X-Rspam-User:
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: mkyqrup7ueyak7isa5cg1dqemf4myy5y
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: tp6btj8ye9gebofegbcoixwwsnnzkyx4
-X-Rspamd-Queue-Id: A2161180009
-X-HE-Tag: 1797685802-6722
-X-HE-Meta: U2FsdGVkX1/zr8ewvQLVA42JmNbD3Ot2FMwN008Gg0GU+w7IqEGPIEImAWVHy/0a7X5ohtzo8BYFnDHxpCb/onTQ6RXtpJSiEO9uYObna9hDfWl/6EnrUt0PssM5C4hj1vXb1ZH5d08zK/NPmBLCGzY1BvRCCcwv/JP0JARo+MxuOuByOFJYy5vYc5SyP/JYmaeUMpNUFlc6yVwx3uErS4mTd2+I8G8VM6+NUIRjspqg9EbcjMJ+GXbb1o0UgFiMIT6zQ1PsmrtJ4ovZ3Y5oF9K6wy0ZXPLr2ZXzIef6gFiZUmlCWg6FrqKsMPUlOij6YNhJqfGAc/eNLD2/jYsN7o3MvKzFEAELhnPfh4ojCckxkZIzVAZmcW7WrXJSFlTfhJWpojA0Yrr01djFy9OAQ1pnaq617h30XE1ZzRo1IH2dwHCM40kCv4zoMnwGA44qG82b/j6+evoRjigNrN7cNCO0XfyIHg2mIOUe52DQjUR6+UPg2e0z7J5dkEmLnTUFCLPGJGtmmJThbukoLbFJvE4j9Ulced96J1FTcfABZilrkqO2jV5vYxmzR7kLEVBgn29HYdDx6dRnKVx+Tw+eJoHhoWpGbkOqcIE/mIzj8ZrSmKnOAChqNF5c4tOmNa92RtX4OMzDyqnTyniIaAuy/qX4ozhah7aNfOb0QhUp/xuLHL25UtZwo7QoZC6+11tMM6szfxtqZLtJt/59BApJGwV27m/87J9g2ztgHpOkb9mAhRLSauMX7HU3hmS5zdqulZqKd3qYHypbaT2Fu0ypSzlCeJDsLdCaCmF1SjSnJ6gjpzbyKzYg4MSRmTkCA+s0auvbqs2+JXOl04xgfl26iQxd2KRUJOPKPas/Aaj851VAFq1DRrQDiuIMTG4JnyZxdIDwkeoJbufMiCEMUNTCpqFR7WPV/WFWtnutOuYHVmBucg29z0+HP+zHfubea9HTR3oLjCNZkf9q9JuVjTJ
- L65d/t5T
- X/VdB6LnKEzZSSHGLgb2zA7qXmNtBFC0wpgBGtX/pBbLZtY8yoAfD6nhvMnpLZbYSk4JKIkfr27+4eeqd2XZ8Q2RwEe0+neqFxPLxO8TOfgn8ILmAYCo1t7xEm40NtrHxco0+Ozved/BYp+UbE5dZME4qZnWankoyX25UzJri3VLnyk0yNRurjS/oYIVNDmDLZqmfc8r+CdBJlEvzLe7LXqXilp1oPyuH4wwYaZu9jtOb63ylPYCVSB3nxSgDHqNhDNATcum8BIh+glKOhAUcI8jtx3hBk3W2CaigMPxuthgh+exkTMgh7QnzHB0LZs6huA/eO1n8IghmVKUDfraNJNdq7Q545eZKRmZ6ZaZlkSvlPnqehB7R74acpHfAV59GyKGOqz29JfHRiYxuz3hpx5hYkUNVtNATzK3LCfWg0XbpwpDYKHlW25vL3Qiu7iswjuuQAkS/IlbSZOBxI87tL3Ks+AgeFKTm2S+qmEuVkc2SzRHMxDkFG7z9nuUwaMtCGh70VS8ABVfo7y0=
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797685821-607442
+X-HE-Meta: U2FsdGVkX1+jC9xDGyO+pem/XeARW3xmTImGw763RCtH3BS3vFcoZmFLA27BJHGi2H1Zkqd4R7bwUm0asj+PPGMvalmq+3bUEYukzUlkrcnY3T9E68y5k4sqOv0EZIYsNzzLp8qNSvTry/iIWR3E03mcCGK5qwg3xWkCwopoNGBpyiHmkIc5Z+D8yuPMoBWPKBrvjYcV8fsoM6b6IQjg5gouT7J3QFGo3iHVtW3aKyGXB/r3TbayQQzJdjxlA9GU6xSqaAcpBkXfL6ifa1uO1udviV6q35IVtc/AaenK5WRCXYGvAzWasohR4cNA7r9PjWHmomCQlAorFJSMUgkZuZnUSw8yudw+WHGzECJbv94OCyFyZDwsltBI0yzvpjL+lW5lvBvjW1wg4vmwz7uA38yhuvRaNLLOsek8su7EPl0d1Kcg/jZu7QnbDEJuhp0Hl4FkPUF9/uyYskMLHcPf/qFER3RT4nkmYbod5O6oYSEXguVvEWBSHgDu7jsuZAmA37y8hVTRcsF3LUXpCjO+CvP12MsaPTQp36Zggoy8iYihN/j+nV3XNURa89B/FlavbxXuVC8WfMZL5xw3sMBEsQ32/5ga4Czmgogr2GmDO78biwEDyxCvh6/C/ibePvGQHXDDCLplSxJ5VVuBv1aDGGKCo3mTRlV/VHLU4JFWBSoXbywXc6wV397f/WRoQek3fwjVVey0uPxlOOWzMRhkv2iBEsKbxeGEG1lSfUGstMh6XjX6yuNxHqFa55+/3LlrsozpU9KAj57PUK/ot3cZvJhorRJnbie5x4Zq17z3Yt7eUmIb/3QE3B3HH1ksrm+rygTZNO3OOEjPFan7HBx8VkR+yfbVS4TfpltoU9np0KXaUJy9grRK55x/boPqc3AhjrShA8TRpoG6KXMfxLgOIu8QjXxE2LXhIftz5Tua8kGGAC1NfHT0YTFFiQjwIJdXWWd1kvgTaDmgvGIruXF
+ gNe0jo2x
+ R/CM449xgni8qs33z1JMqL+q0YBAt+44g7e1BqsHULfdK1Jr11mVLI3oORPvHzS3erOWnsV4p+VxnZiI+eMZiESocyUFfioxwhcCqZem3bgUj+JWhgzzUjK9T5h9WDUhdIgMDEWJJw2GhSIB/QGesY333PVI/oydSMJZleBH+J9vo0vOc/ks/+nWiEWybQLg9kbkNi3vBBFpgnzu0h9QXaeW6KLW6U7g4oaLpUFFtdomyWo+uWztc621wt1kGARlR2YchNT61SMmROXAiwgXYuHIOLfJb4QxL6Yb5nCscUEDsRg8QyguRU/B3v3YqNDMNttdSEqWwIIHdXZLCJQF297TB6c19wxkOtAsB+9IcWDuFFCtPR/hW0zvjljLw/ZNIh4+qF4/mgm6D9w92ftQEm1gZiydzPQmE8+k32Fb2YWhMIvmOx6kBE2AG7O9q4Z4cdzps10GuXTZ/EF2YsKJv7Nh5i1XPJMexHxFjwtQCWnDfWgUcnbiZN/LDGAAhTFZFqjAk4frhRiZzzm9tlBHO5aVfHfRA34LxZvrWyozYkPznDuU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -115,17 +98,40 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 07:54:45PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Low]
-> Does allocating bufs before pipe_wait_unclaimed() waste allocations on
-> contended non-blocking splices?
+On Sun, Dec 13, 2026 at 08:26:52PM +0000, Chris Down wrote:
+> While working on another patch series I found that freeing memory
+> charged to a memcg while it goes offline can
+> 
+>     BUG: KCSAN: data-race in css_killed_work_fn / mod_memcg_state.part.0
+> 
+>     write to 0xffff8ab1c029df4c of 4 bytes by task 87 on cpu 0:
+>      css_killed_work_fn+0x76/0x320
+>      process_one_work+0x59c/0xc50
+> 
+>     read to 0xffff8ab1c029df4c of 4 bytes by task 161 on cpu 1:
+>      mod_memcg_state.part.0+0x66/0x460
+>      uncharge_batch+0x17d/0x2d0
+>      __mem_cgroup_uncharge+0x64/0x90
+>      __folio_put+0x12f/0x220
+>      anon_pipe_put_page+0x15e/0x170
+>      anon_pipe_read+0x2b6/0x6c0
+> 
+>     value changed: 0x00000012 -> 0x00000014
+> 
+> get_non_dying_memcg_start() and __lruvec_get_live() check it under
+> rcu_read_lock(), and CSS_DYING is set at least a grace period before the
+> memcg is reparented, so that doesn't matter.
+> 
+> Other callers only use it to stop retrying a limit write, reclaim, etc
+> once the cgroup is being removed so it doesn't matter.
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
 
-Only if another thread uses the same pipe at the same time. I don't
-think that's worth caring about.
+Looks good to me,
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
 
-> [Severity: Medium]
-> Can linear growth of count here cause excessive lock bouncing and
-> allocator churn under concurrent writers?
-
-That's the server's own reply pipe. So it can only hurt itself.
+-- 
+Cheers,
+Harry / Hyeonggon
 
