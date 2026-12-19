@@ -1,118 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9AD1F606A334
-	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 21:06:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 50ED9606A32F
+	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 21:47:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=exY55awi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N37jw3/0
 Received: by kanga.kvack.org (Postfix)
-	id 65F426B00EF; Sat, 19 Dec 2026 16:06:41 -0500 (EST)
+	id 116316B05B0; Sat, 19 Dec 2026 16:47:32 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 60FDB6B05B0; Sat, 19 Dec 2026 16:06:41 -0500 (EST)
+	id 0A1366B05B1; Sat, 19 Dec 2026 16:47:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4FEDB6B05B1; Sat, 19 Dec 2026 16:06:41 -0500 (EST)
+	id EAA426B05B2; Sat, 19 Dec 2026 16:47:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 2B3BC6B00EF
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 16:06:41 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 84D441C49C0
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 21:06:40 +0000 (UTC)
-X-FDA: 85561966560.23.03CB5AF
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by imf02.hostedemail.com (Postfix) with ESMTP id CA9F180003
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 21:06:38 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=exY55awi;
-	spf=pass (imf02.hostedemail.com: domain of 33fEmawcKCLwyknngodiqqing.eqonkpwz-oomxcem.qti@flex--willemb.bounces.google.com designates 209.85.222.200 as permitted sender) smtp.mailfrom=33fEmawcKCLwyknngodiqqing.eqonkpwz-oomxcem.qti@flex--willemb.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id B5F3D6B05B0
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 16:47:31 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 1083A80DBC
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 21:47:31 +0000 (UTC)
+X-FDA: 85562069502.24.B2C464F
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 52F634000E
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 21:47:29 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="N37jw3/0";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797714398;
-	b=edZmHvH2MEgna+fXHShsE7GcjxXUWOsCNrSROwTwkFOByn/+ix2Luz2Hl6mdTEXbcGDr+4
-	kSyuCtryY9uSKxhyXWSIoYpKaCX7AedkUQdoYJZqfimlYGRO5Yo05pGxqu2N8aabHCYDGY
-	/reZGOPH9dWO3H8pL+70kZaNHBITaG0=
+	t=1797716849;
+	b=mhtxgoNqLo0I/mqYPKsNTWN/TqVNkKKn8fgaN33sz8lqx+fKHbnPhdPoRpnXWVFt57MDxs
+	AGFD/H6KZsVKFhkt1BWzKsLKMXCBBEHQlfJVeRHSVjwMwPOya6N/Napg6g8zSoNpZ5xma/
+	bEhcMPGbURnenPxR8hczjkyG4ucdzM0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797714398;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797716849;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=rqzwwu7+nRIFZbqJoCGjBisd11QAkehcNhUfezffYuk=;
-	b=Nf4Sp/8lqNmM756DNPou2ktGjnmTjS3Xlr8y8590Wkox/TtF5XD6oJCXMC/SNYjl5LeXsN
-	opbS4n3KtNCBrbBK2L5sfn4r1p1xWueFUSvpXHaC6eezIknK8TI+HDtVl6x3CEy6xO7ngx
-	nH9Af4GVzfNYfLfBw566Qp+8sy2VI34=
+	bh=qHZlGS7QTdZfu/wDFjAJD6Xwlt7lt5AepjimtkJjL3g=;
+	b=zU9T21p/sLiveUZMvKfkNOLu9bvjNAMb7XG57j4wmUlX7JCkFy39BslfyXyC7ng9wlM+Dk
+	YURoI7RDcm7g7QQzcRU1PtUDEqPcZidA5VAl2z/RrLwWhN3gEbjVV4xcaf0hqBrBufFAZk
+	//beYivoybJDG5RF3QVc78gD+emcXLM=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=exY55awi;
-	spf=pass (imf02.hostedemail.com: domain of 33fEmawcKCLwyknngodiqqing.eqonkpwz-oomxcem.qti@flex--willemb.bounces.google.com designates 209.85.222.200 as permitted sender) smtp.mailfrom=33fEmawcKCLwyknngodiqqing.eqonkpwz-oomxcem.qti@flex--willemb.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f32050e72so930154585a.1
-        for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:06:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797714398; x=1798319198; darn=kvack.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rqzwwu7+nRIFZbqJoCGjBisd11QAkehcNhUfezffYuk=;
-        b=exY55awiqTZJ77CYNNuQmDqHVkl+A2nIeEyPrc1jyKDINVaWNu6fW9xWTBcm/IVG0f
-         XGxhKTngjOqIt6DPbJ12Dj3sX7p+JnpJi6LPPJDWy3VzHUVeiCVBwUOGO06TNynB/vI+
-         KYHvOEhjh1Dy3Bpn0mGHAXf8O9XOuy9+xCtJTgt0SpGc0e/0IoLej00WMM7QsV6UcFl+
-         hwLGG0BZPEvwq2u0+2Ur6Xg4XhZ6Rnl70oUjBodI+VrP5llvd124eGvDTK4aW9lv7lZ9
-         7NiSB0M8s092hSLlNbp1+GHeVSS4EGZxB8M1DLUIO93Y2X/rsNibJ6AzZTbHckwFMXiw
-         n//g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797714398; x=1798319198;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rqzwwu7+nRIFZbqJoCGjBisd11QAkehcNhUfezffYuk=;
-        b=CbdgfRjC2oR7Bjumbq5Yt9WYkiaB7e7aTb0KHkafByRpA3Vp4bX/vuOOoFZi+bL4eY
-         IHlrM5JidEvKD3g0Aniy0opZMqBpCI+uaRJqfvTc9215JVxwUYxXrF6n22hNjW70GF8G
-         VI3SckGcFXOcqhXfZBOEu4Irf0GmLv147p1Hb50OzoaIRM2aN0mpfRkFMYtoc2GulPTA
-         9QJ0F3lXeq7KvuY5yXZvWlJGMz0m580yfE+XgldZfQZuAuEDLC4IzOrL3eBtw6d2sOgX
-         qb00TFPPxdNT1NpR6aTTWoseh8b7668n0joUjv2v941nGvHQ06AbfFMExAdStP1or64G
-         sGIQ==
-X-Forwarded-Encrypted: i=1; AL+hErGxXQoG+uhHu4BhcxIn+ueNlh1OCfL6iFYkJZCikFFTqhSZDGVP856xcmYnTqazaidLkI3nh2nQgg==@kvack.org
-X-Gm-Message-State: AB4q+uFGZD4I1zdXauGlfuqlgOVVh6WMvTxIkWGltfffnN17WYQo+Sa9
-	+/E5mho8MTTfWyS9MOYj/fN+A51GOQOCVn96PRJfUKumum/HjuGTqU1qmFTS+Rg7TMRFVpIEVYZ
-	dBNbRkKkx4A==
-X-Received: from qknsq22.prod.google.com ([2002:a05:620a:4ad6:b0:952:3d23:56d4])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:4081:b0:94c:a8dc:78b9
- with SMTP id af79cd13be357-9520c323416mr409694085a.74.1797714397793; Sat, 19
- Dec 2026 13:06:37 -0800 (PST)
-Date: Sat, 19 Dec 2026 16:06:37 -0500
-In-Reply-To: <20261205081856.2229881-1-x-professor@outlook.com>
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="N37jw3/0";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id E5D3660924;
+	Sat, 19 Dec 2026 21:47:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8243E1F000D9;
+	Sat, 19 Dec 2026 21:47:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797716847;
+	bh=qHZlGS7QTdZfu/wDFjAJD6Xwlt7lt5AepjimtkJjL3g=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=N37jw3/0xYmuDhninRoTB6hREV5WqcvG1b4jPToIJqDc6MXnWULp61slU5rJaKuuq
+	 xEwmhdwoUsyFZz7/RT61hHZJenyK4zEYLClva3A/JnpzVrhme4DAmxKB89a2tnMihZ
+	 jwU/mB6kxbWR6OGRgvvzwCvWdVaYFEOTFvgl4/9WuhrwdgYQYlbhUishQjiku5lupy
+	 YEA8Anms/v2epuxtJpPr/EgeBC76X9mPAIWXHpVWmvFClTlVHJgTMNuMpaLDkP/rkM
+	 7EOO188aKIqwRygKTNhO/aSyYNN+NbsFT3Vf16ak2CXdlvXTyxAHVPg3cykudNZkVJ
+	 bZjegCIk/deMA==
+Message-ID: <sashiko-outbox-279841@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/4] drm/xe: Work around media 52-bit limitation on CRI
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Stuart Summers" <stuart.summers@intel.com>
+Cc: intel-xe@lists.freedesktop.org, linux-pci@vger.kernel.org, linux-mm@kvack.org, thomas.hellstrom@linux.intel.com, rodrigo.vivi@intel.com, alan.previn.teres.alexis@intel.com, fei.yang@intel.com, anoop.c.vijay@intel.com, riana.tauro@intel.com, matthew.d.roper@intel.com, matthew.brost@intel.com, leonro@nvidia.com, logang@deltatee.com, jgg@ziepe.ca, lukas@wunner.de, m.szyprowski@samsung.com, robin.murphy@arm.com
+In-Reply-To: <20261218214701.316110-9-stuart.summers@intel.com>
+References: <20261218214701.316110-6-stuart.summers@intel.com>
+ <20261218214701.316110-9-stuart.summers@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261205081856.2229881-1-x-professor@outlook.com>
-Message-ID: <willemb.ed32736a645@google.com>
-Subject: Re: [PATCH net-next v2 0/3] net: multicast: account memberships and
- device records to memcg
-From: Willem de Bruijn <willemb@google.com>
-To: Yingjie Wang <x-professor@outlook.com>, 
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>
-Cc: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Binbin Deng <18983559317@163.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Muchun Song <muchun.song@linux.dev>, "cgroups@vger.kernel.org" <cgroups@vger.kernel.org>, 
-	"linux-mm@kvack.org" <linux-mm@kvack.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="utf-8"
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: CA9F180003
+MIME-Version: 1.0
+Date: Sat, 19 Dec 2026 21:47:22 +0000
+X-Rspamd-Queue-Id: 52F634000E
+X-Stat-Signature: 4fra3tkwz9zbbh176brni3uyzakh9hau
 X-Rspam-User:
-X-Stat-Signature: acejobqfc3j4pfsegzsoecisy1z1ra3n
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	TVD_PH_BODY_ACCOUNTS_PRE,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797714398-708012
-X-HE-Meta: U2FsdGVkX1/SX3z6hpSpAEZuNAlmxNExowvOVHVwciDwf/ymPyxm4vQTvdsyPK2ieZWbOQuc8xOeOscfeKfsyklrHwvqWycFl66SPh0+baPgmPD5Q7w/Av+4VkFbX5O+/znN1aedKB7HkALphqTIYX5rwQsNHVkdax+RkpYCrZqfopdaqUjeBrzJRlkSuoUiqm37EFvpER2qnoXh0owLQuV7rRpXfz36lLKrpn7umvjF03vClRq6gvtPdXrIvFj90lO+wefOecPCVFDRIkpnEaoWN9BaKxdv+OrcJg3uwgfzbPM9Sf4qy5oifZsJKlILcizANWMgOhbJzLBy/B13731VSJycVMEI2pQLfZc1m5df+Hmy0S46HYILZ/MRI0hSylZwuI+nF7HdKye44juLrIghHjYrK0BZHE44c1LSSM5+uO34JIIjJfHzmgobOsey3+8I83uyIM8/8aErCc88txw3Joeucz1zMG33R2dewRtO7zKUbJ/TcUqwDOFaj2FnoeKKiG36Ylx8Qbh3MQ3KTmbgQZGZ+xf1Z2yzv2f4cLkh8p1Injr3s+tYqwQwqKumqE+4eDB6KbeBBhBPqCcGvLARvwwhM3VAd1meMg1wfkPJ3d2oYAwYpHrgRqTrxaDAuq107x6MgxU/QxEnwLFAjHOnrKGBrKCYakh49vuJusohzKAMn/ozUECrwWubaUpdSXbGPm8MMFPGtHNxN9Gbxm/5ahNhUo5a27HqAOBaJEdMFGpDdQCkhFpHzjZhqQPfMEXOoDOTfoMm4zzUZv7Pf0vF1NyUQ1nHDVJekioJUAz+3zN7si8TaLBfPOJtqy0oVT0m4rbE6P3FFqlm/rFIU+0HEtOnBEF0y5X7HJ3ha3sKe8CdpfquUbglr/DE0BWfDMHyOp0LT0elDUQvU96MJPAa4asZnQA5VomcdRlQbHLJWEiv16K1nWAHElgkl2LKE7YjkzfhnYeuju7f4iY
- g97Pt+iW
- RwU804jKxoE72MkR+8tIf+S9J123bzTzqDXLubsTQ4xcpsoy88dw+4jiPU3KpnKuBy5pJjJGdLv/FTt6ze1KQ5Z4WbjGyzG+R+6iAJbo7orceai0+BxtYMNYqdel6MQbnXLhoG0QWi1SI0wyoc/DQ0KBqniIm/Wcam/tkGFxYYA9FxH8oQLzqYhZrfJ8Fbx0U9sL/s/BXhBDXf0eH7NiE1fWBUmVBFB3tYuIMHHFdvJT1qiv1UlpqKni3LoHvAg6H0WnY2sOkAsQo7/umjJ6CY/yAv84NGhFTh+HJQqZCFAUa9XnYtGJlkoQcYm8NlGzxz5Bzak6No/LyRzMlvSzlT3YeEhdIk1+kESEY7fHFuCXVP4p77aYcSt2kNagF0/2agiovbZD8NeFL3kKTUkXCvdsElfFW85lyfvwObq/+Hnlaj22ck/5cJxyqcCKNtH/nuRYw86S9ByhCrxpKZg1kJdbHHHYfqAmIF4G2leRwHeEwJhlJTil0U2xCIENsJQE9/6cVFe9HoSzPhWrPABoJcQ8ang8zI2ikq/hYkgo4jaonTgpTbczKJqFrOko3Zmgk5gJ0dyD7aHfxVUqm8MfRqNPrwv6Qnv/azCJx4O/K5FJTsZ5Rrq2TeqeHBOtgG7YSPLvFOwqMsqPTMBZZjW6KjkYKm009q64inwVx/x63/1Wd7ZSvL9WfbAoUylceLPbBeNJpSqn4zH+lfcc/qYAvFlmUNsE+0XhMWqAYY4RDNcbZmlzQHX2H0VCIRU2EJaPZzPA+g4mh4Lg1WZsj8d/dYGHOd2miFUfMvs0UxJnZB1U6767PXmZp53zOmLivYQHwn+3WBT5rXlTg3kCMKzu1TRhPIag7F3mEsxFj9EHOCiVYMkFxkD+ywD9ryyNpOoMgOC+6GElaXPzomOz9OWjN0IAPsDVQ3PNuNs/lXenXtDEGuczqAuxfFsa4xA==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797716849-317951
+X-HE-Meta: U2FsdGVkX1+H8GNwL3SkEHJrXt/N6B/7g5lW1eMqhfO3a6felq5hUyqHw29UuTpFqnjVwPbkS3jPXktJf6CuBJjxlJsb67HrM5JokZIM7eWwMU3QRQyu1bs1A2+Rk00z2E7VGkgblWvsGvibBVV7OvOHa7mgozdy+wJ0dXgjygNV0eQ5V9vwRXQsHR/LZPKA3x/CwTCOAktg8HoJMlGttKnNcCCuSR6KWS+8Kv7B1GNBUAxofZXSvw6qTvdr83t2I26LYuzKnoFlLFXIKECJObGe6COk48sfYhLbJZBwF9rirv1SDgXDrtFm9fU/OuwA7FO0Y08jwKSp9sngqXqhZulQ6lAUdX6v36BgB63a27tDV5NhWeaozslXM3ZKZxfzXkd8r1h6cojdLesEuHac9pSXsOAQ9r5+rs5E6K71rwjervHz3A3n1YWhOmPMkftJebFqAr+l8N3+lRBq21b2cmAcdk+JhbEY12T02knN3+zwa7GXzVlxGegqBMXHEOUWGanXiTNfNCoVgKYecjzd/eoLskuQdplkc41O97LUjXcK5CYVV8gSSC++X+EPBTH9b18S+l1+fcFMHjDsUZuwSIKRmpsBKf6yxBmyn6zvC8pZvHgsrZk70YYHqKVn9M1AW+cAM6d9yWuWiPvDqHIniB/Ni39FwEWf6+zrqXnQJoBW6RrnzrcE7UU6snTThvPRcLwk93BHMufvj6uIPYIxD7GT+M1qeL4pPbmcuCLiIO6dcbJhTSBrNILZukogD34kVWxvJpQSCAiYhJqnsMtRNbZabCcMCt9MIsiojtLiLcoRNXjJ4TbQNfAjJOWVsv7j5wnbeROprWdzSmHBckwCSur81sSKxOg4Jw8l5Yx0uy4h4vMxNG1mZjrMCP12HX+PduHCpdy1P+1IKC5XJmQC3BrFVysTk/vQitoFB1wfhF3kJr6S050/ejPoGoxs8XPuLJqWeNyI1/iaIqBSitb
+ gtxHgeRI
+ 4vH/OUpKtImTSRdw1z6Qg0q9BWDOYnOM3UQuO8V15Y4XTBmilhv+c/UK66BO92pmNlpWL6JfvgWfIXXFoic+KJqi7oJUiQUC7XaMMn+Ko8b/+CaFyaFozXf/qAL5SYC2hNW83TXtOSQz9ACM6uM3QPq+hFnFDvIzVYKBjWBTygfbOOffnQNhV19j3RLtKK+udAGpRDlfPV0Dv/XAoN9p4XFLWT6Kjn7s4g/GohZLPm0oCbqZHYjo/eN7dzZ75VW1UpiLcBjM8wVEIuihEUrmPlvuEPfDGxV+bB6GMkbofDzq/xiMGy3EdBpK1+SvL2D0Enspao+Otk0nrIdJCYPKlX/LsU4pqxP8Q6kcgtaAc8881q/IobdHJx037mh40Y0iC+TtsUy33cKLspUx4FoLa3ZDyILEFUOpzfnbB7SDGj+/R1BCTCnk/x4I9ze3rG7v+wjpUpomswz0uxkuDQSyaDqXPZmZwbGWUgorQ4r8iINLjUczFbKZ7V/+okCqrlzxZjlxh70YHWz2UlEGz98zA/XbfTe9PsS6GGEKTwOdnVPuo7jMUQ3wbcSQ7yF7FonS1wk8/eQ05jhdOVcYbtBIwG8sQGB9v05d4ho2/JxuwnThHjbwoDfwxpWpqm5j1IraIISbt50HfosNMAg4jDTFJFCiYMSoqlrHjSAw7EkxCX+akNhw3E/nEmDdBJQyFyQWv0gxPmTpqE5sOCjfV9Moa/JkaqhqPIBeDUOUQhX/iYPz1Ec5mSYEB41uAY6TZFbeybTkZHhpSUgPvyUU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -121,110 +95,179 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Yingjie Wang wrote:
-> Multicast memberships, their source filters and the device records
-> they create are not charged to memory cgroups, so a task can keep a
-> lot of kernel memory outside its memory.max limit.  In a QEMU guest,
-> an unprivileged user with default sysctls joined 58,500 IPv6 groups
-> from 25 sockets on one interface; slab grew by about 40 MiB while the
-> user's cgroup was charged less than 2 MiB.
-> 
-> Patch 1 makes adding a source to a socket filter fail without changing
-> state.  The allocation of the source list can already fail today, when
-> the socket's optmem_max budget is used up, and then leaves the filter
-> in INCLUDE mode with no sources.  Patches 2 and 3 charge the socket
-> and the device allocations.  What a join still leaves uncharged is the
-> link-layer address entry and the two copies of it that the rx mode
-> work keeps; on the dummy device used here, that is about as much again
-> as what is now charged.
-> 
-> Changes in v2:
-> - Rebased on net-next and sent there, without Fixes and stable tags.
->   The EADDRNOTAVAIL fix from v1 patch 1 is already in net-next as
->   commit 2f14be6c9b9e ("ipv4/ipv6: preserve multicast filters after a
->   failed source leave").
-> - Patch 1: allocate the source list first and update the device in one
->   call, instead of switching the mode up front and rolling it back;
->   keep ignoring -ESRCH (Sashiko).
-> - Patch 2: drop the IPV6_2292PKTOPTIONS change.  The copies made for
->   TCP children in softirq context would stay uncharged (Sashiko), so
->   that needs a different fix.
-> - Patch 3: also charge IPv4 group records and deleted group records,
->   and pass the gfp flags to mld_add_delrec(), so that address
->   configuration and link events stay uncharged (Sashiko).
-> v1: https://lore.kernel.org/r/cover.1795102467.git.x-professor@outlook.com
-> 
-> Patch 1 overlaps with the pending "igmp: use copy-on-write RCU updates
-> in ip_mc_source()" [1]; I can rebase on it if it goes in first.
-> 
-> Tested in x86_64 QEMU guests on net-next d5cf954cebe4, with and without
-> this series:
->  - W=1 builds of the kernel, of the affected objects after each patch,
->    and with allmodconfig, i386 and CONFIG_IP_MULTICAST=n;
->  - the optmem_max case from patch 1, as uid 1000: 4/4 -> 0/4 group
->    datagrams on the base, 4/4 -> 4/4 with the series;
->  - slab fault injection on the source list and source entry
->    allocations: the base reports success with the source missing from
->    the device filter, the series returns ENOBUFS and keeps the filter
->    and the membership;
->  - MCAST_BLOCK_SOURCE with gsr_interface 0 while the route for the
->    group uses a different device, normal IPv4 and IPv6 source join/leave
->    sequences, and leaving a source that was never added behave the
->    same on both kernels; so do the IGMPv3 and MLDv2 records sent when
->    an any-source membership becomes INCLUDE {S};
->  - with memory.max at 16 MiB: the IPv6 joins above, IPv4 joins and IPv4
->    source filters in a user and network namespace, and IPv4 and IPv6
->    join/leave loops with a 10 minute report interval ran without a
->    memory.max event on the base, and were stopped by the memcg OOM
->    killer with the series.  The join/leave loops kept up to about 14
->    (IPv4) and 17 (IPv6) MiB of deleted group records at a time; with
->    IGMPv2 or MLDv1, which keep no such records, the same loops stayed
->    below 3 MiB;
->  - 200,000 join/leave cycles in a non-root memory cgroup, in IGMPv2 and
->    MLDv1 mode to leave out deleted records, were not slower with the
->    series (five runs each; a coarse timing that includes namespace
->    setup).
-> No warnings, BUG reports or splats in the guest consoles.  Kernel
-> selftests were not run.
-> 
-> [1] https://lore.kernel.org/r/20261119125112.540125-1-18983559317@163.com
-> 
-> Yingjie Wang (3):
->   net: multicast: keep source filter state when adding a source fails
->   net: multicast: account socket memberships and source lists to memcg
->   net: multicast: account device records created by sockets to memcg
-> 
->  include/net/addrconf.h   |   3 +-
->  net/ipv4/igmp.c          | 120 +++++++++++++++++++++++----------------
->  net/ipv4/ip_sockglue.c   |  33 ++++++-----
->  net/ipv6/addrconf.c      |   2 +-
->  net/ipv6/ipv6_sockglue.c |  11 +++-
->  net/ipv6/mcast.c         |  97 ++++++++++++++++++-------------
->  6 files changed, 159 insertions(+), 107 deletions(-)
-> 
-> 
-> base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
-> -- 
-> 2.43.0
-> 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] drm/xe: read_gmdid() VF media fallback runs noisy GuC
+  bootstrap retries
+- [Low] drm/xe: commit message omits -EREMOTEIO dma-buf rejection
+- [Low] drm/xe: cri_media_addressable() calls internal use_dma_iommu()
+  API
+--
 
-The high sashiko findings on 3/3 look legitimate
+commit a4f655aa789c979e526e6e38c7658dea95268068
+Author: Stuart Summers <stuart.summers@intel.com>
 
-- blocking GFP_KERNEL_ACCOUNT pre-allocation loop under RTNL in
-  ip_mc_add_src() before checking existing sources, and
-- uncharged device-down tombstones in ip/ipv6_mc_down() bypassing
-  memcg, the issue this series aims to close
+> drm/xe: Work around media 52-bit limitation on CRI
+>
+> CRI media only supports 46-bit GPA. With the IOMMU handing out IOVAs
+> above 46 bits this shows up as ATS translation errors and a media
+> GuC load failure.
+>
+> The workaround for this is broken into a couple of parts:
+> 1) Media is now disabled by default on CRI. It can be enabled by
+>    listing it in the gt_types_allowed configfs attribute.
+> 2) When media is enabled, implement certain workarounds to
+>    ensure compute performance remains optimal and media accesses
+>    do not result in the above mentioned translation errors.
+>
+> The first part of the workaround means for the customers who are
+> not interested in using media, they can retain the full 52-bit GPA
+> range for a broader PCIe installation without worrying about any
+> specific limitation to support the media workloads on this device.
+>
+> Additionally, to ensure power is not consumed by media in this
+> configuration, a new interface is added between the KMD and the GFSP
+> firmware to bring media down into a low power state.
+>
+> The second part of the workaround again is broken down into a few
+> parts:
+> 1) The whole device is restricted to 46-bit GPA.
+> 2) Disable address translation in the media block alone to allow
+>    faster translation for compute workloads with PCIe level address
+>    translation enabled while ensuring host accesses beyond 46-bits
+>    (e.g. coming from another 52-bit supporting device) are still
+>    limited to 46-bits for the CRI media.
+>
+> Media needs every device DMA address to stay within 46 bits. With the
+> IOMMU translating device DMA that is guaranteed by the IOVA allocator
+> honoring the clamped mask. Without it, DMA addresses are host physical
+> addresses, so media stays enabled only when the end of the host
+> physical address space (iomem_resource.end) fits in 46 bits. This is
+> the CPU physical address width rather than the extent of RAM, since
+> MMIO and hot-added memory can sit above it. Host memory encryption
+> (SME) adds the C-bit above that width to DMA addresses, so disable
+> media in that case too.
+>
+> In order to disable address translation for media, a certain register
+> programming which is not accessible from the host must be engaged. To
+> facilitate this, an additional new interface is added between the KMD
+> and the GFSP firmware to do this programming.
+>
+> A VF makes its own media decision but cannot see the PF's, so it may
+> want media the PF has not brought up. The media GuC then never replies
+> to the VF bootstrap, so treat that as media being absent and continue
+> without it rather than failing probe.
+>
+> Wa_22023247043
+>
+> Fixes: 0305271b007d ("drm/xe/cri: Drop force_probe requirement")
+> Signed-off-by: Stuart Summers <stuart.summers@intel.com>
+> Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+> Acked-by: Matt Roper <matthew.d.roper@intel.com>
 
-On the medium finding, then v2 reply and v3 commit message explain the
-GFP_NOWAIT tradeoff for do_exit() and leave/close, but patch 3/3 also
-downgrades setsockopt source-filter paths and kernel callers
-(VXLAN/TIPC/auto-join) and drops over half of leave reports under
-reclaimable page cache at memory.max.
+[Severity: Low]
+Should the commit message also mention the new -EREMOTEIO rejection for
+imported dma-bufs?
 
-Please respond to these or address them in v4
+In drivers/gpu/drm/xe/xe_bo.c, xe_bo_move_dmabuf() now calls
+xe_bo_dmabuf_check_sg() and rejects imported dma-bufs with -EREMOTEIO
+when any DMA segment exceeds the clamped 46-bit DMA mask while media is
+allowed on CRI.  Since this is a userspace-visible behavioral change, it
+should be documented in the commit log.
 
-pw-bot: cr
+[ ... ]
 
+> diff --git a/drivers/gpu/drm/xe/xe_pci.c b/drivers/gpu/drm/xe/xe_pci.c
+> index 1c1832f62e598..1b1c354e5bfad 100644
+> --- a/drivers/gpu/drm/xe/xe_pci.c
+> +++ b/drivers/gpu/drm/xe/xe_pci.c
 
+[ ... ]
 
+> @@ -673,8 +677,24 @@ static int read_gmdid(struct xe_device *xe, enum xe_=
+gmdid_type type, u32 *ver, u
+>  		xe_guc_comm_init_early(&gt->uc.guc);
+> =20
+>  		err =3D xe_gt_sriov_vf_bootstrap(gt);
+> -		if (err)
+> +		if (err) {
+> +			/*
+> +			 * The PF may have disabled media independently of this
+> +			 * VF's own decision, leaving no media GuC to talk to.
+> +			 * That only shows up as no reply at all; any other
+> +			 * error means a GuC answered and is a real failure.
+> +			 */
+> +			if (type =3D=3D GMDID_MEDIA &&
+> +			    (err =3D=3D -ETIMEDOUT || err =3D=3D -ENOLINK)) {
+> +				drm_info(&xe->drm,
+> +					 "media not available from PF (%pe), continuing without media\n",
+> +					 ERR_PTR(err));
+> +				xe->info.media_allowed =3D false;
+> +				*ver =3D *revid =3D 0;
+> +				return 0;
+> +			}
+>  			return err;
+> +		}
+> =20
+>  		val =3D xe_gt_sriov_vf_gmdid(gt);
+
+[Severity: Medium]
+Can treating -ETIMEDOUT and -ENOLINK from xe_gt_sriov_vf_bootstrap() as a
+normal fallback cause long probe stalls and spurious fault telemetry when
+the PF has disabled media?
+
+This path is hit whenever a VF probes with media allowed while the PF has
+no media GuC running (for example, default VFs on non-CRI SR-IOV
+platforms when the PF disables media via configfs, or CRI when the PF
+drops media via cri_media_addressable() or sysctrl_media_drop()).
+
+xe_gt_sriov_vf_bootstrap() calls vf_reset_guc_state(), which retries
+guc_action_vf_reset() up to 10 times on -ETIMEDOUT with 50 ms waits in
+xe_guc_mmio_send_recv() (at least 500 ms per VF, or 662 ms when the
+register reads back 0 and triggers FLR retries).  Because sriov_add_vfs()
+probes VFs sequentially during pci_enable_sriov(), this stall scales
+linearly with num_vfs.
+
+Each failed attempt also calls xe_log_err(gt, GUC, ...), emitting up to
+10 SIGID=3D104 (XE_SIGID_RUNTIME_FW) errors plus xe_gt_sriov_err() before
+the benign drm_info() message.  On CRI VFs, vf_update_device_info() does
+not clear xe->info.has_driver_cper, so each xe_log_err() also emits a
+spurious CPER_SEV_RECOVERABLE record via xe_cper_emit() during a healthy
+probe.
+
+Using a quiet, single-attempt probe for optional GMDID_MEDIA detection
+would avoid both the retry stall and the spurious error and CPER
+telemetry.
+
+[ ... ]
+
+> +static bool cri_media_addressable(struct xe_device *xe)
+> +{
+> +	/*
+> +	 * iomem_resource.end is only narrowed to the CPU physical address
+> +	 * width on x86, so without the IOMMU, media is disabled elsewhere
+> +	 * (e.g. arm64).
+> +	 */
+> +	u64 host_max_addr =3D iomem_resource.end;
+> +
+> +	if (use_dma_iommu(xe->drm.dev))
+> +		return true;
+
+[Severity: Low]
+Should cri_media_addressable() avoid calling use_dma_iommu() from
+linux/iommu-dma.h?
+
+use_dma_iommu() is an internal DMA-mapping dispatch helper used only by
+kernel/dma/, drivers/iommu/dma-iommu.c, and arch/x86/mm/mem_encrypt.c,
+not a public driver API.  On platforms where an IOMMU translates DMA
+through custom struct dma_map_ops rather than dma-iommu, it also returns
+false and unnecessarily disables CRI media.
+
+Could this use iommu_get_domain_for_dev() from linux/iommu.h and check
+for IOMMU_DOMAIN_DMA or IOMMU_DOMAIN_DMA_FQ instead, as
+amdgpu_device_is_iommu_dma() does?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218214701.3161=
+10-6-stuart.summers@intel.com?part=3D3
 
