@@ -1,102 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9A0B6606A32F
-	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 10:23:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8966606A333
+	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 10:27:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=moBSFtF6
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=exz+ra9F
 Received: by kanga.kvack.org (Postfix)
-	id DA9FE6B00EF; Sat, 19 Dec 2026 05:23:49 -0500 (EST)
+	id B40D16B05B0; Sat, 19 Dec 2026 05:27:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D5AE26B05B0; Sat, 19 Dec 2026 05:23:49 -0500 (EST)
+	id AF1016B05BC; Sat, 19 Dec 2026 05:27:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C242D6B05B7; Sat, 19 Dec 2026 05:23:49 -0500 (EST)
+	id A2E1E6B05BD; Sat, 19 Dec 2026 05:27:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 8CE956B00EF
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 05:23:49 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 5A43CA0C1E
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 10:23:47 +0000 (UTC)
-X-FDA: 85560346494.25.38E11AB
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf20.hostedemail.com (Postfix) with ESMTP id AA1021C0017
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 10:23:45 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=moBSFtF6;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 831216B05B0
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 05:27:12 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 07C5DA0C35
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 10:27:12 +0000 (UTC)
+X-FDA: 85560355104.22.697234F
+Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 0FBC21C000E
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 10:27:07 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=huawei.com header.s=dkim header.b=exz+ra9F;
+	dmarc=pass (policy=quarantine) header.from=huawei.com;
+	spf=pass (imf18.hostedemail.com: domain of longwei27@huawei.com designates 113.46.200.218 as permitted sender) smtp.mailfrom=longwei27@huawei.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797675825;
-	b=cRIcda6hKcHfyj5MAYshd/MTOyUztS3xLqWauvVX+/odfmgmqsQZ/iXfK8MunLB+as8Euv
-	Js1ZbHfThIqi66QAhc5619F7j3TbtJYlCDeQVXoYi9tcUMVz696pVbezxj7eeYg4Hdv3CF
-	UhKWcrj81jSlVcqoApDgrBBIJDg4r/M=
+	t=1797676030;
+	b=qNOY/m/MfRPUyDqPA5ZHjd5k1alvTdcW4DGVdbMfoBgYWt85T0UdUQBGFCIsd3QP7DBpoa
+	wVRSFCEFxbNiOnPp04+Cp7AkU6SGl9hKspAnapJZlliUj+6rnmVCpHEpYqnfiD4dvujZfq
+	HMKjBtqOPj9+t/dQnp96xerCoseeJqQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797675825;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797676030;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=iQ+Nj0Le0tGZJm7/wgzTl7byz/KJQ5EGpsvmLsfKYxU=;
-	b=0/WIZDovO4tZJfcCG8kHWhZTJ6kH+sbh0Mn46BNzosLtjcF7zHd7TyCk7RYbWLFt0vQhNs
-	e1pWvrHn4qzorki5tuPOHwGzrkKoMTJbTYy7MR17prP9QmLF1RAkcF57Z9RtUp5bNqj/CK
-	tksUvXFQgUmgnVeNL091kAfTnSygekY=
+	bh=m1F3wZr2pNq4AIcUBZkd1kXgTNu2Nuv1RKI7SEjGjmk=;
+	b=NUBn9tdwYSs4yMDrRrfsHel3RSPP9trZAObAOWngDzluQ6DFLmJUBWZIrnK1UB6hbs5wMn
+	oXajlVl47fXgv19vRMtAO/QjpRB2cEFDd6TQJA0temLLlFfASaWJZbtPONP/MboEGOsY3K
+	2x/Gos6SIwi6oUO+gB7ltP0L3FVmCEc=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=moBSFtF6;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1032760576;
-	Sat, 19 Dec 2026 10:23:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8444C1F000D9;
-	Sat, 19 Dec 2026 10:23:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797675824;
-	bh=iQ+Nj0Le0tGZJm7/wgzTl7byz/KJQ5EGpsvmLsfKYxU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=moBSFtF6S6LX2ZgnH4GKovupE/HTbr26VBRhodiktN0MPy8I8LbyRttFZCJoxDbfF
-	 NKDYKisfRz7g4UeukIJVWnB79DvpVa5skj2hJzQWUzWzSVm59Q9aNsPDwhZqm77M/0
-	 nZ093csGi8qRKmyhvq80/zYE9AxQ+Ae9tiodX9Nrt1kbQuAGS6H+kqsabDYoBUPEJ0
-	 kCZsCcphlWkiSUu/2ncxnRsVBVYirJN4k/YI/XaJQG4Y8AN3o16s7Lcd42Aamw8BwT
-	 olR3SU+aaya5hw+x2/rB19q9oZa6czm1NGPIHBzOlaOnMsKnX0sCDo7BrHH5bb+SZi
-	 pUR2FQTCm0PgQ==
-Message-ID: <sashiko-outbox-279339@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] mm/mglru: clear the idle flag on folio accesses
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aveline Noir" <jm5905938@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: "Axel Rasmussen" <axelrasmussen@google.com>, "Barry Song" <baohua@kernel.org>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Baoquan He" <baoquan.he@linux.dev>, "Brian
- Geffon" <bgeffon@google.com>, damon@lists.linux.dev, "David Hildenbrand" <david@kernel.org>, "Johannes
- Weiner" <hannes@cmpxchg.org>, =?utf-8?b?SmFuIEFsZXhhbmRlciBTdGVmZmVucyAo?=
- =?utf-8?b?aGVmdGlnKQ==?= <heftig@archlinux.org>, "Kairui Song" <kasong@tencent.com>, "Liam
- R. Howlett" <liam@infradead.org>, "Lian Wang" <lianux.mm@gmail.com>, linux-mm@kvack.org, "Michal
- Hocko" <mhocko@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Oleksandr
- Natalenko" <oleksandr@natalenko.name>, "Qi Zheng" <qi.zheng@linux.dev>, "Mike
- Rapoport" <rppt@kernel.org>, "Kairui Song" <ryncsn@gmail.com>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "SJ Park" <sj@kernel.org>, "Steven Barrett" <steven@liquorix.net>, "Suleiman
- Souhlal" <suleiman@google.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Wei
- Xu" <weixugc@google.com>, "Yuanchu Xie" <yuanchu@google.com>, "Yu Zhao" <yuzhao@google.com>
-In-Reply-To: <20261219-mm-mglru-clear-idle-v2-1-a582530ed932@gmail.com>
-References: <20261219-mm-mglru-clear-idle-v2-1-a582530ed932@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf18.hostedemail.com;
+	dkim=pass header.d=huawei.com header.s=dkim header.b=exz+ra9F;
+	dmarc=pass (policy=quarantine) header.from=huawei.com;
+	spf=pass (imf18.hostedemail.com: domain of longwei27@huawei.com designates 113.46.200.218 as permitted sender) smtp.mailfrom=longwei27@huawei.com
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=m1F3wZr2pNq4AIcUBZkd1kXgTNu2Nuv1RKI7SEjGjmk=;
+	b=exz+ra9FcfzacaA4ojGI1fwXfL0Pc4hl3OxIJ/KTqQ402cryvzgjVW+BEvMmNks9hx86foew6
+	FLKFR6f+AwlBvODfzbeJLF9Mrfr93rQ5Aod0lago/MHTe7iZ+REUZBGp/CH7eiNunuj6/15Jx1b
+	TDkj9kOfWMgZoMS1FxYEEzI=
+Received: from mail.maildlp.com (unknown [172.19.163.0])
+	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4js0yj6zQQzpSwC;
+	Sat, 19 Dec 2026 18:25:17 +0800 (CST)
+Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
+	by mail.maildlp.com (Postfix) with ESMTPS id 2AA6A40561;
+	Sat, 19 Dec 2026 18:27:03 +0800 (CST)
+Received: from [10.174.185.4] (10.174.185.4) by kwepemo200009.china.huawei.com
+ (7.202.195.26) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sat, 19 Dec
+ 2026 18:27:02 +0800
+Message-ID: <8dce46b5-82a8-4d16-a75c-8be8452ecbac@huawei.com>
+Date: Sat, 19 Dec 2026 18:27:01 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 10:23:43 +0000
-X-Stat-Signature: qxhw76z659e794j911frmgsn8646k6up
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/2] mm/memfd: reject seal additions while the mapping
+ is frozen
+To: <sashiko-reviews@lists.linux.dev>, Hugh Dickins <hughd@google.com>, David
+ Hildenbrand <david@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>
+CC: Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton
+	<akpm@linux-foundation.org>, Shuah Khan <shuah@kernel.org>,
+	<linux-mm@kvack.org>, <kexec@lists.infradead.org>, <hewenliang4@huawei.com>
+References: <20261217113820.220143-1-longwei27@huawei.com>
+ <20261217113820.220143-2-longwei27@huawei.com>
+ <sashiko-outbox-277477@kernel.org>
+From: Long Wei <longwei27@huawei.com>
+In-Reply-To: <sashiko-outbox-277477@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
+ kwepemo200009.china.huawei.com (7.202.195.26)
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: AA1021C0017
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797675825-419425
-X-HE-Meta: U2FsdGVkX1+FRmgqPnQ/oa0dEe6OsL1XD+YMNWuR3nFJtzHdhzJKqkk1TlDzJe3sGvM9mEHzv5yMO9QMT1jlAPjOYuw16jy0JAKSeF3Jbt0C08E0zsOyQcZg7oI04EOqwpyhthhF92xy4RZpELdnuCNWL4llkWOplUiNyNP5WjEM+D7nHy7w9iVPcInA1l1ErPj7RzkDlXoeh29ExbiPHRFKdwKGk0wVPUmR0aDsZZsr5iMkoGanQIZuSbtXZGLTECjSNwOb905NxlcI8Xt8kF+b6lGj4Vr9gJGadVvoJfwAj/YZEmIILbzyWEiOc8Px+ZHqXcWuV9PILo4lntCEGtGKpVTHD6fmOvNiltVp0Lw+OEa6rtNcPuaHyALjCZlur4YOGBMxM4cCtW9yXYLl4kHZc1Vc1SJj5+F3qOcNmLiSAfkUk/y826upVKxTAjLeAM4xm5XDIn/U7y842e/ITcgpS+HEvvtytN/Kcmc03c5u/K2gY/VgDqfgQ8AYAEzMsIv/Sv6UwVHM+rj8F75z4vZtm486UlcaG9oo3MYYj4nNk/tksrRZcRbazCOb2cX1VIB4dcmQkedz9HVqP3pqlVvqB6bXBGE2x7gGPYLe+I6kY+OynVxqJEgOUz18Sx8epPlLStNMDmKKrrF1zK2MGbhQa1sepKgR38sVjzdv+J8aJCAO77AqVLcKDEMeV6/gd8gohKONtDXy0Y2LLcqEvBbty2uoMf1wIsFF9PGBg3aZsUsJn4LM4jYApYpxk6egVga/nBudialrGMsVlBpVvPXTwwymwqmibEAdlNLL/gz0pp4ctAn9lZrGIpZ6Q/iS1J4nHmdTXQ3SKidsuzDqhtLrsVRT2O8pi9s2+fy5bIhjQmgFqy9poT4hQmcsZ3/xbsKfGKKsBnEsGX4qeWIBxzN9L1iBW2TMrtb1D6+mMwxDfB5IOCbfDiUtwmvq39NO2R0zuqQwyCOYQEADnvI
- ZF2Z9Gau
- yPF3jiGRkTEN+nww+LZ1lZg2xM4KOTumpP8QXboEAuaLHwkmTmKvItw1vVjXwtDzE0lMKL9RW13/WfpxibpfiLGSeWiNVpw+Hg342AhWnqmoxYa2HP3/q30PSpjn0UTCzwhztZ5JQghk7Kz1FzawU2ppANIVCIMhs32lFCURxomCZBXUKT+qWAIK4E5lRV8ZkOvetAyoht0VLYhq3km5SE2kXOfCKmADMZuj2Ez3IbKNs2FO1TZPSR0JgxMobLF3Fm0256k3GP9RX2p/2Ui7icqMTasR4EHXImsQXUZK0Ac4uJvIvAU+fff52Kip4xIzaEy+mueozg4nHu+OaH46HaUy00rQspmLVrT0t97rSE8z0iJjd1uZQ/qKJ8Z7cwP9L43g8TnbrxxYQPSx+XR3OXeQPe0lOavxJj4Fi09KECFvHOj+06G47IudjOg3OF0tvBXQTrXNQg5obLVB0Dnzjl8XwadUqE0bd6VquPAsC7Y4xfWAQdK8fNp9LdrASdNeS1O6apo+L1YnKXsYoAOM8RD9NnYf7R+5A9SQlMGmSDc5K7+IrRQBVYrk7n2SCSOUioW6jMxjVMEUnmcR8ISLHTDiuWTHpoOArOSD3nKyV+lFDQpoI1sPCAhk0FEyRVf4dvB7fA+1gzu9fbCqUacZaQy7N816JI6vwOjcJisol1lcwY9aJESsSnM9jARW1+85yy5amMx68TV4evq7QugEXs4lll2L2hFpMKTW3zcV/Fzfnagcot6Ohi4kbKiNxm1cESvyo7rOMrtUJtg1WMcRaXdLZZFaPuc+/MuSR0ZMZq3rZoasPoEt969NQkilFWDKNoFbsDz+Y9aoevgrsJCm4B+wwonFLRa0iEhG3cfNKfZL9/qCrJ1faIRRMIeqvLY2K944k
+X-Stat-Signature: srug9rjo4a3hmijtdn5t1xw6hi6n8c4p
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 0FBC21C000E
+X-HE-Tag: 1797676027-410189
+X-HE-Meta: U2FsdGVkX18fwvUwykeuNS1sj4fJTdIr6njPviKRJPB07rShZ6/QzUqtEYnMJ/QQf+uHFbFCgqboUdr4Pjn81iiw41MqypXEPmrw0aVcXUKgzdErd9QvWRW+sGdZCqbvz+i+LByFJqtVXj67+n0DBJ7h7bq8WKHmjMf0s5SkgnPqh4OIDZ6skC2BFEsLQeJYWNtPEp3Gmcw2b0QOUgOszEcwFMCHcfVDPpdz1plYo1Ljxwn+ExJ9M7S0ZtqYF1GelSblNTcvpWfnQ+8KEmZstXj6lAuXDgEyVWpY3uOPM8eVno4DHEYBGikepLhjR7JsDuksrh+7DyC/nPq1VZ77+F47bLvfojuVQiBXEgx52cRlTZlwk8J4K4Yz2RM7lLpe9SJ0Wbo+kke7TLBEqbjd7/xhjjyQAHOH4eWfzNsfrQQ0uijEFBnufc0N8NKGCF58ASbKnv+3bZYd4q6IyfksQb/A3Ojgo4yXjncVpye2j0UFwiG4DYH7IxHqtWH7PV13JwJ2zrM8q1kIPLsxF1Bxd9qtVyZiluw65/l+gFMvzWK2nXLjjjbmA+okGGE5PAmZ+agHSqlnYgOkRpouSMSH8mGR1Y98UmVK77yRkovzpeHtPQIC+8JMvnQKSr6lRVOtHeoZ7Zy8VCQ6ZenKATwjwPBDc6onbORjJSaWnnwAiA9mNJAdN+67gQ7ouuy5mJBXWpAcYLbB5hF8pcjwsoN7O8sL1heJfbE9AixFNuPT9BlCMVKuR9i7dRgGI1igRKAp+ldrL20nh+3yNGREExUTR1i93uLkU73cqohxhDEZWZSPAJhbfmoLDj9cQWoXHMkDKto2E1KG2bdRElzsC+EwW06Tl4CHj2IR2y1WK++bAHX/0Pyxb7rPh6EN3YFqDfbJedRbzw4VQ24PXQzQvzt46YWdNLZST8VuK8Zaoko1mWiQjCuwogNauTh0afv1Yc7R0uUVm02S0BjdUpLSxeF
+ W/3VSE+G
+ dMCMY9fZw0nb67GKbvRPVU8rwBBtjZPeqs5bPfOzTgvL9P82wJ01JC/UDvwf1juoG0Rui5lC/sZlDeFVja49GDswmsSNQYZfXZCIQT/qIKhajPa6KB3bh9v1CsVBieXNuoXQz56ALfBhwB41GJ3R7X36WCl8y3eQIRP6ZQjhzejtUNdWtNibKkvHx1bYFmF+ByEGlEIGwc9XMy4J4KjNQnmiFxVBhNCuVA5MTWMyHBYmVbefQ416XzaG4LMJJLoHvnfUUCPt59sdp8PZKTqHkzllE9evwpqOSb0Z7Z6rgaGl/5WPadgnw9ZsOFaHdvK/TdAqiRfaL8O1g3bA3ZOBurmhSEpjLxCHK86oyKeBt1Jsv6Zv1AagmKcJeNNHw2Uy0njEt4qynbErXWHyvyO5H5iStBdVjJi/5Sg+o0+kUNDq2sEVH8TIq1bIyNDaFq0+2domxqOYfzfsugPBygqeadrrxbpU/Xh35dfOQHHoMrWweXaORKtjiQRWS/EuouMgzvK5lWBdy+akj5zY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,80 +105,99 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm/mglru: 32-bit page_ext lookup inside folio->flags
-  try_cmpxchg() loops
---
+Thanks for the review. Agreed on both points:
 
-commit da7603580376277b78c59f787713de0888d23de8
-Author: Aveline Noir <jm5905938@gmail.com>
+- F_SEAL_SEAL is permanent, so its -EPERM must take precedence over the
+  temporary -EBUSY from the frozen state.
+- Re-adding an existing seal is a no-op and should not be rejected while
+  frozen.
 
-mm/mglru: clear the idle flag on folio accesses
+I'll send v4 shortly with:
 
-This commit clears the page idle flag on MGLRU folio accesses in
-folio_inc_lru_refs() and folio_inc_lru_refs_walk(), as well as in
-folio_mark_accessed() for unevictable folios.
+- Frozen check moved below the F_SEAL_SEAL check.
+- -EBUSY only when new seal bits are actually added:
+  (seals & ~(*file_seals)) is non-zero.
+- Selftest extended to cover the no-op and F_SEAL_SEAL precedence.
 
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index 6dd70ee192253..b7542c7591aa4 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-> @@ -856,6 +856,17 @@ enum folio_references {
->   * LRU_REFS_WORKINGSET independently to make full use of tiering.
->   */
-> =20
-> +static inline void lru_clear_idle_flags(struct folio *folio, unsigned lo=
-ng *flags)
-> +{
-> +#if defined(CONFIG_PAGE_IDLE_FLAG) && defined(CONFIG_64BIT)
-> +	*flags &=3D ~BIT(PG_idle);
-> +#else
-> +	/* On 32-bit, the idle bit is stored in page_ext. */
-> +	if (folio_test_idle(folio))
-> +		folio_clear_idle(folio);
-> +#endif
-> +}
-> +
->  /**
->   * folio_inc_lru_refs - Update the folio's LRU refs and lazily promote i=
-t.
->   * @folio: The folio being accessed.
-> @@ -929,6 +940,7 @@ void folio_inc_lru_refs(struct folio *folio, unsigned=
- int flags)
->  		lru_set_refs_flags(&new_flags, refs);
->  		if (gen !=3D old_gen)
->  			lru_set_gen_flags(&new_flags, gen);
-> +		lru_clear_idle_flags(folio, &new_flags);
->  		if (new_flags =3D=3D old_flags)
->  			break;
->  	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
-> @@ -1071,6 +1083,7 @@ static int folio_inc_lru_refs_walk(struct folio *fo=
-lio, struct lruvec *lruvec,
->  			*new_refs =3D min(refs, LRU_REFS_MAX);
->  			lru_set_refs_flags(&new_flags, *new_refs);
->  		}
-> +		lru_clear_idle_flags(folio, &new_flags);
->  		if (new_flags =3D=3D old_flags)
->  			break;
->  	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
+Updated check:
 
-[Severity: Low]
-Should the 32-bit page_ext idle clear be hoisted out of the try_cmpxchg()
-loops?
+```c
+if (*file_seals & F_SEAL_SEAL) {
+	error =3D -EPERM;
+	goto unlock;
+}
 
-On 32-bit builds with CONFIG_PAGE_IDLE_FLAG and CONFIG_LRU_GEN, the idle bit
-lives in struct page_ext rather than folio->flags.  folio_test_idle() and
-folio_clear_idle() therefore perform out-of-line page_ext_get()/page_ext_pu=
-t()
-RCU lookups without modifying *flags.
+if ((seals & ~(*file_seals)) && memfd_file_is_frozen(file)) {
+	error =3D -EBUSY;
+	goto unlock;
+}
 
-Running them inside the try_cmpxchg() loops widens the cmpxchg window (also
-extending the page table lock hold time in folio_inc_lru_refs_walk()) and
-repeats the lookups on every retry.  Hoisting the 32-bit clear outside the
-retry loops runs it once per call while keeping the 64-bit mask inside.
+Thanks,
+Long Wei
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-mm-mglru-c=
-lear-idle-v2-1-a582530ed932@gmail.com?part=3D1
+=E5=9C=A8 2026/12/18 19:41, sashiko-bot@kernel.org =E5=86=99=E9=81=93:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm/memfd: frozen check in memfd_add_seals() overrides
+>   F_SEAL_SEAL EPERM
+> --
+>=20
+> commit 7e80d939233b6914985187b973f6373b90c78921
+> Author: Long Wei <longwei27@huawei.com>
+>=20
+> mm/memfd: reject seal additions while the mapping is frozen
+>=20
+> This commit adds shmem_is_mapping_frozen() and makes memfd_add_seals()
+> return -EBUSY when the shmem mapping is frozen, preventing seal additio=
+ns
+> between preserve() and unpreserve() or between retrieve() and finish().=
+
+>=20
+>> diff --git a/mm/memfd.c b/mm/memfd.c
+>> index f9a01bacb2fd1..69e2cfd4ed697 100644
+>> --- a/mm/memfd.c
+>> +++ b/mm/memfd.c
+>=20
+> [ ... ]
+>=20
+>> @@ -292,6 +300,11 @@ int memfd_add_seals(struct file *file, unsigned i=
+nt seals)
+>> =20
+>>  	inode_lock(inode);
+>> =20
+>> +	if (memfd_file_is_frozen(file)) {
+>> +		error =3D -EBUSY;
+>> +		goto unlock;
+>> +	}
+>> +
+>>  	file_seals =3D memfd_file_seals_ptr(file);
+>>  	if (!file_seals) {
+>>  		error =3D -EINVAL;
+>=20
+> [Severity: Medium]
+> Should memfd_file_is_frozen(file) be checked after (*file_seals &
+> F_SEAL_SEAL) so permanent -EPERM errors are not overridden by -EBUSY?
+>=20
+> __shmem_get_inode() initializes info->seals to F_SEAL_SEAL, so a defaul=
+t
+> memfd created without MFD_ALLOW_SEALING permanently rejects new seals.
+> Returning -EBUSY while it is frozen signals a temporary error even thou=
+gh
+> retrying after unfreeze will still fail with -EPERM.
+>=20
+> Checking before reading *file_seals also rejects idempotent calls that =
+add
+> no new seal bits, such as re-adding an already-present seal, with -EBUS=
+Y
+> instead of succeeding.
+>=20
+> Existing frozen checks such as shmem_setattr() evaluate permanent seal
+> restrictions before SHMEM_F_MAPPING_FROZEN and skip the check on no-ops=
+=2E
+> Moving the frozen check after (*file_seals & F_SEAL_SEAL) and gating it=
+ on
+> new seal bits being added would preserve -EPERM precedence and no-op ca=
+lls.
+>=20
+
 
