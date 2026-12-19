@@ -1,63 +1,63 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DBF59606A32F
-	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 13:51:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1E0C8606A32F
+	for <linux-mm@archiver.kernel.org>; Sat, 19 Dec 2026 14:09:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TtSYeVUZ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Kj5wF/ho
 Received: by kanga.kvack.org (Postfix)
-	id E94416B05C8; Sat, 19 Dec 2026 08:51:25 -0500 (EST)
+	id D5E946B05B3; Sat, 19 Dec 2026 09:09:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E44D56B05C9; Sat, 19 Dec 2026 08:51:25 -0500 (EST)
+	id D0F876B05B4; Sat, 19 Dec 2026 09:09:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D0E226B05CA; Sat, 19 Dec 2026 08:51:25 -0500 (EST)
+	id BFEA66B05B5; Sat, 19 Dec 2026 09:09:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6FFD26B05C8
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 08:51:25 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id E338980C16
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:51:24 +0000 (UTC)
-X-FDA: 85560869688.17.CC14E34
-Received: from mta0.migadu.com (out-60.mta0.migadu.com [91.218.175.60])
-	by imf31.hostedemail.com (Postfix) with ESMTP id C34A220005
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 13:51:22 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 99FB76B05B3
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 09:09:55 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id BDC7F120CFC
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 14:09:54 +0000 (UTC)
+X-FDA: 85560916308.16.5F2C3DF
+Received: from mta0.migadu.com (out-191.mta0.migadu.com [91.218.175.191])
+	by imf31.hostedemail.com (Postfix) with ESMTP id A99392000A
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 14:09:52 +0000 (UTC)
 Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=TtSYeVUZ;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="Kj5wF/ho";
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf31.hostedemail.com: domain of lance.yang@linux.dev designates 91.218.175.60 as permitted sender) smtp.mailfrom=lance.yang@linux.dev
+	spf=pass (imf31.hostedemail.com: domain of lance.yang@linux.dev designates 91.218.175.191 as permitted sender) smtp.mailfrom=lance.yang@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797688283;
-	b=1SwB59h76W1cQ05g43RWzt8pVIRoKFn+RZZItDgZkfib0wQOPpeYjzDPxDZ84kYWEN2V2r
-	r6W8r865fD8JIdMkhEjeuRB4woM8bEh611q9uXVLQ3l1aVvPyy+TvhBu4C1Sid/KSehBTJ
-	Gag5n19B8j71+F/9t/8EyHZEgelc3hs=
+	t=1797689393;
+	b=oPrRV/ITYaEGcWY9BCr/1GuZjoAIUxboHkgryKHrAK2cPvkzW0wCVElE3moGaPhcdWM2VV
+	j+fiv6cNyo9Yv4/OiiM6raFXz2TxUUhpvO0pw+FQiQ0thppdMOJiFj0F7TlDkrKCO/cNy/
+	JbSoSWuzAbsGObmJXw5dJfqAIGT8eLM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797688283;
+	s=arc-20220608; t=1797689393;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Iop2Vzp1s4YWDXxF7+kzSwNxpBnItjS+MvQ59tGMm5I=;
-	b=0q4bsLIlDYPSJ7a69xlwe1wSD1lDebY3sSnFVp4sBh05bVKgYtFnCtVKPlBNQYySUCEXss
-	v3i2VXVLHc0byA7pvv/WCWI5lEimgGEV1DW0MDEqXATMXcfuZbNz1zg0Bz9nD3/RFlfPMU
-	vsO5mCPl5bVxWp9MPnOAN176wosv4cw=
+	bh=2SvrHwJz63h9CoPFnDy3jBuewA9Rc1hHWb/Xjy113bY=;
+	b=AxW2KVyZ0qifGlnL0GkIq1RLsEni5hamGsnfFUYOBXq8DjlbHApoHGGMGuCrB7Km7ViLgN
+	CIyhvFHlkLchVMScUa9Bs4J41LoVwqQVGVTafWEBETLurZMAZbo5p5NrW9cigewHeeO+wQ
+	Up2oVuZ+Lhg+dC1l4ikTOqoI1y5ZEbQ=
 ARC-Authentication-Results: i=1;
 	imf31.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=TtSYeVUZ;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="Kj5wF/ho";
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf31.hostedemail.com: domain of lance.yang@linux.dev designates 91.218.175.60 as permitted sender) smtp.mailfrom=lance.yang@linux.dev
+	spf=pass (imf31.hostedemail.com: domain of lance.yang@linux.dev designates 91.218.175.191 as permitted sender) smtp.mailfrom=lance.yang@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=W56Csj8xLG5X32CCpba5O/5cDk4uDOm93dC6CtBVqmo=;
+DKIM-Signature: a=rsa-sha256; bh=2SvrHwJz63h9CoPFnDy3jBuewA9Rc1hHWb/Xjy113bY=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797688279; v=1; x=1798293079;
- b=TtSYeVUZEJ/j87YZjEif1j3+O+cnhurbgzCL6N+tB1pQob/2UWsdgvDIybMjR2C+dzT5W2eh
- 7z5Sfm4FaoxdQx4sCJcDAT5MBPdirRbcDVP8lo1UE8lf44Q5ZxKTu/V+eMmK0WTA9dvb2S0BQLZ
- OoIqPKhKbV8NYwblbzzTnfx0=
+ t=1797689389; v=1; x=1798294189;
+ b=Kj5wF/ho5NoQHApBVCxhEQjNqHCiiBzLTiSKaKBoarpIjSwsdlvkgyvrP4ZukIIYcdYaTssO
+ uQzEFwpoRDWP+1rcJD7qhSmvzTsjK4pxHdZKPEBIpLNxENpA53uNQKNi+ZmFzCGca4CgIXhYQJp
+ 6qQ/Uyp9JFJr1s2HWFSBsxY8=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 358cd04b818577d7;
-	Sat, 19 Dec 2026 13:51:18 +0000
-X-Mizu-Trace-ID: 358cd04b818577d7
+Received: by smtp.migadu.com with ESMTPS id 34682c003040b4c2;
+	Sat, 19 Dec 2026 14:09:49 +0000
+X-Mizu-Trace-ID: 34682c003040b4c2
 X-Migadu-Flow: FLOW_OUT
 From: Lance Yang <lance.yang@linux.dev>
 To: david@kernel.org
@@ -120,29 +120,30 @@ Cc: ziy@nvidia.com,
 	ljs@kernel.org,
 	richard.weiyang@gmail.com,
 	linux-fsdevel@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org
-Subject: Re: [PATCH 04/28] mm/migrate_device: reject unaligned ranges in migrate_vma_setup()
-Date: Sat, 19 Dec 2026 21:51:07 +0800
-Message-ID: <20261219135107.41868-1-lance.yang@linux.dev>
+	linuxppc-dev@lists.ozlabs.org,
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH 05/28] mm/migrate_device: account KSM zero pages that get replaced
+Date: Sat, 19 Dec 2026 22:09:43 +0800
+Message-ID: <20261219140943.44402-1-lance.yang@linux.dev>
 X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261216-fixes_core_4-v1-4-294d43c772ab@kernel.org>
-References: <20261216-fixes_core_4-v1-4-294d43c772ab@kernel.org>
+In-Reply-To: <20261216-fixes_core_4-v1-5-294d43c772ab@kernel.org>
+References: <20261216-fixes_core_4-v1-5-294d43c772ab@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 97kr5qo353uhq3ehh7d5udj5hpaq9isi
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Stat-Signature: dm5awiyiwsdashywao8rzkbespzs1us6
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: C34A220005
+X-Rspamd-Queue-Id: A99392000A
 X-Rspamd-Server: rspam07
-X-HE-Tag: 1797688282-18694
-X-HE-Meta: U2FsdGVkX183ft7j4vw4VBF/BySjUEIXsm3Qhz/ju3HufD8iRT6P3qV3mqeCLKeqihtUrpwDlcqzWCkk/k6hl4YSFC5UGJvXAeoC25M8wgU6mw8/nZkpjRqnTuaTR+PqwySQMCyuu02fvz+OGvHrG0VRv4jUVQO0mXfwXlOZDs8LKRzr9pk3AZQ+Vrma1VxFhJ8eIDxLyzaaRRSrQQLy3BzEkfHUkVAExfKlsdXWWH+KtLN9izmXcibEwMAm5uLdMj/+nDxT/qZ3yjjDoPLwbsKhV0JE8JSkWYnT593cLUbEbkETyr6dsvaeMWGIw5OSC20PLZmS687pJEtxz9O3x8mhlX3qEHxjD2K/N4kEbFQoWIpinXwsurz0UMywlwEJVNj7uC+bNfd9mvNy84qUhsQ1p52ytsdK+Q6W0agFEyubk/kVXQdiH2+cOLbrcuavYlrGvYd1bTQ+lPziaFFMNbO1fwymyXZkkDggBbaBbA/UUNIcPNErCvalhNVwr+OY6u/DQRPJC9E3kx5LaxvTuQEiErAAdo1HLCfbEzm+r3eCaWKn7h+9gWUTKaSUovvmQlNsig9nBhdeg5jcaBRlumhEcM7pApflVwGiiSwCxoEIq0diH2744Mkfsm4aK6xZ2+nAdaz08brtJ5BLMkDNLyfpM8aG8DuPo84dMAHz16IG9XaDqajx3ncKFWQ9MnHn3tUtjlpbikONqTXYPizLfzbalS+EFwKxK6eHoTqsf+D5BIkn2Pea0WsTyLUJZHekbyiB6cneemYkUS499tigev98BHZiE2OHvm7e6YBeRhJLpEHuSScHpVDoqtHQ8bVmtqN0xLwwsFw5q9TVMZQkeZi0bV1EdG+MOLwvQifbYUGlhVJb6/3RO0uRczDp2Ee/3KOXeCqwUXPXgnD19wU9OvVYkluQKENiaxNxT4407RU0GhmD/bMw5iHYRtBuL79Rupcv03mavPxUcOGiQNg
- H3bbMkf9
- /KNFGkRBZA/7I63aAI2fiSsrZ30bDnb/XjEwdSJtsb0RIiPmHGdjTLSp6oIE2pGYXGPmaCEGyzoH0YdyfoDg6G5eJI5FgPcdDnQxncARB4L2J5n5In+t+MEX96K/mgKbu1isQq7p39kPqwXWwJTGXJ8yO+cnwFwe3dc2OiS1LRLTNsaUtyeTZJBtD34qd8MoCOt6AC0ix44st+fkbysZYSjKBRtEBtQBteCgDV7S0dcFf+DcrtvG5g4fFYhvqvoj+Q3BjSXqx5Ug+p2BDAs7VF36kjdJEBUl/RkDUf58dHVwmkeKVwgJ+FIOXlEFcVi7e5Bq7e6nCENpN07DsIFZlDPj22tfZLSAzyR4dmfHRj2BNVvp3mzbt1zDQDF9I0NHaUeVGscKLY5SW5DUSVHPMbbaqDMNWlCwxgdu9Zur4NARMA3bCTChi7GHQq5K/MOmXg+yc5fDkIBRVPYwxDvmLxiG3sctSGRTyCP7r7EadIKmNc4n5mua2DMjB+yEGaENhL8TLyrXiFdDakVlCW+LjlM9hqSWe+t28BhbC/VyIY+4VdiDbzvg8hWRzuv0owJr4sRnARPLVhzpXuW1cEutATM0egA==
+X-HE-Tag: 1797689392-635295
+X-HE-Meta: U2FsdGVkX190nyiFZLk7UEC+SMA6Q/7hiUys/uMftGb+pgsGAO1VSNaB31CIRpzdxfKh5c1VoRyKbdRaxuGD3hpD0mpYvc3CM2SM7+mxW7trEIEOj9QPkayOd1VN3NMpUrCVA/u25BKrzEOuf9UUtKBRLqEtZvaK4M33mGvaVsUHIlYW5dOnR0nRVnvIFahfJ3Cly/80o8PBYORWPZwPfCsuJDS3bi+A61WJRk6A9aAGNXKdFi6v6TPgWRD9CqF1i8ca0sYJ6d0UesZ/T3JLaG+dK4+zd9zLyP7DxGOSiHo8Jb4rDmJIXjmIw7q8BSJKVgY0jY+9dgR/7YEIK+gEM/pSTfdCPNSVU7K9snm1tVmC8jaCJOg22D4u0cfXRcL5upty5c6uDc/Orj+hjpB9sseUcgJyVw53J2ypJmkqorBR1z67rhDKVQqmGi+Tfu06fp5mmbVIfFjGMy1R1SfX7gqjiwns0EzVB3DxzVxSCU/R55OhX5kr7o3itlzY5lw5smwYvlfmHd2lFwSt8Uui/8LZ1Zh0h5tEI/QMqZiqyhChDx/c/ZOA2HeoO8GTkByAbCzZYSespi2Anfk/OGO1q5W4GrJPE0W1fWuj/eu7D8i1I3txesi8UEU8OTE6IZwDne3Ei9gzYV949weZt3rt359JR0k8ccys2ElZ2ppP3Okwy/6Lq3EcYsKu7BnCZjShvgJdp3SI8BkXuVCL4b/k53wVd6ZEJeXWL2zPM91M2aRuzbym44+jZ60txONU+k3pOZosKEISpmiVm+IXEr1CdY8xOZ1hZcjM4TJ0+ra0EJJZbmJrtHVf8MKKvT0WkuhE7VUrKO+7WTd3z3/QsflbJudml9/HypTOBQoRyT2EUo7pMPwTgPJxPzkHZQZZ4SuxJvNA+yfJBFm1ptjpRlSxrwIT9Krp3U7Ign1rbABX5nVobEbkmRswVEKQvWYol28NxPBOfiZyVDy9v+anH1W
+ JR4LCm0o
+ hNeC+xIm3LQtixsBnDAcrPGl83f0zpWr4GeWktaLhn0p+11xNpiIH54ez/ooaLpPLzriYQLjhuSC3yIsOkfvFP0HFGQbU7zBqdHC60oS/WaV5AW2aHn7mn9I1xd4hWXXCM5edtCQQwYDz2gzK2DPxPYP8T0eMD958xIAMrJnlLLKMDRBFSLQ8ePQHVZ1wK/FH4Ocv8FxkZBZyECoEaL1Sw2hN4W7yq7ZZ3Q+CM9Ul+iAOLlMkNupkK6rPgyHLSODEBG1kBiZGQ8V8CF/uDgy96GO9BRuo569vdxEk9l0+84LAPEICeIyHbz8Yhf74Cc8H9hhAdY544vXeg/aJEyKRFr/4tYb35dBcey8a2Jck8+b8o4kpleEQ/o4DFYFzeZc4QP3EjRy33IXx6G0Q2dGqBjwenq/6lHQoKtQ0mOghkpUIi4wpOigi/hz7CpOmxogccIhsiqN03B3xaHrDShQ7aU0n164xj7f5++Mgs9+O+5EH5DcGueu2RUjekUdPKouZlUAZa2qf+zF4ttqR6AMPIpdr/0pTvUsCWK5N2GLAddwQOuEgwySUPG0WmeOwBPVTcVVknFq//h3bVKhPFkwWZpmrhw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -152,46 +153,27 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Wed, Dec 16, 2026 at 09:03:04PM +0100, David Hildenbrand (Arm) wrote:
->migrate_vma_setup() computes nr_pages from the unaligned start and end,
->but then rounds both down to page boundaries.
+On Wed, Dec 16, 2026 at 09:03:05PM +0100, David Hildenbrand (Arm) wrote:
+>migrate_vma_insert_page() can replace a PTE that maps the shared
+>zeropage. If KSM placed that zeropage, we don't decrement the KSM zero
+>page counters.
 >
->If "start" is not page aligned, the rounded range can cover one page more
->than "nr_pages", and things will start to go south when filling in the
->array, as we would write past the end of the caller's src and dst arrays.
+>Let's fix it by calling ksm_might_unmap_zero_page(), like other code
+>unmapping / replacing such PTEs does.
 >
->All in-tree callers pass page-aligned ranges. Let's make sure nobody in
->the future stumbles into that by just rejecting unaligned ranges.
+>It's a shame that migrate_device code duplicates core-mm code in broken
+>ways ...
 >
+>This has very low urgency, as only statistics are affected. No need to
+>CC stable.
+>
+>Fixes: e2942062e01d ("ksm: count all zero pages placed by KSM")
+>Reported-by: Sashiko <sashiko-bot@kernel.org>
 >Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 >---
-> mm/migrate_device.c | 7 +++++--
-> 1 file changed, 5 insertions(+), 2 deletions(-)
->
->diff --git a/mm/migrate_device.c b/mm/migrate_device.c
->index 4f2f9f5576005..07bf84f6a8f38 100644
->--- a/mm/migrate_device.c
->+++ b/mm/migrate_device.c
->@@ -723,6 +723,8 @@ static void migrate_vma_unmap(struct migrate_vma *migrate)
->  * Returns: negative errno on failures, 0 when 0 or more pages were migrated
->  * without an error.
->  *
->+ * The start and end of the range in @args must be page aligned.
->+ *
->  * Prepare to migrate a range of memory virtual address range by collecting all
->  * the pages backing each virtual address in the range, saving them inside the
->  * src array.  Then lock those pages and unmap them. Once the pages are locked
->@@ -785,8 +787,9 @@ int migrate_vma_setup(struct migrate_vma *args)
-> 	const struct vm_area_struct *vma = args->vma;
-> 	long nr_pages = (args->end - args->start) >> PAGE_SHIFT;
-> 
->-	args->start &= PAGE_MASK;
->-	args->end &= PAGE_MASK;
->+	if (WARN_ON_ONCE(!PAGE_ALIGNED(args->start) ||
->+			 !PAGE_ALIGNED(args->end)))
->+		return -EINVAL;
 
-Makes sense to enforce page alignment :D
+KSM only maps zeropages at PTE level, so we don't need anything similar
+in migrate_vma_insert_huge_pmd_page() ;)
 
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
 
