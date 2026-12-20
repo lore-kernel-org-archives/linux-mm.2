@@ -1,74 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 25CD2606A31A
-	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 10:05:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6F083606A32F
+	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 10:05:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTsT91LD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U2lLFBOh
 Received: by kanga.kvack.org (Postfix)
-	id E69936B05BE; Sun, 20 Dec 2026 05:05:26 -0500 (EST)
+	id 4A4B36B05C0; Sun, 20 Dec 2026 05:05:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E40766B05BF; Sun, 20 Dec 2026 05:05:26 -0500 (EST)
+	id 47C6B6B05C1; Sun, 20 Dec 2026 05:05:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D56EC6B05C0; Sun, 20 Dec 2026 05:05:26 -0500 (EST)
+	id 36B9B6B05C2; Sun, 20 Dec 2026 05:05:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 0F4AB6B05BE
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 05:05:26 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 76EA18066B
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 10:05:25 +0000 (UTC)
-X-FDA: 85563929010.01.4965CC3
+	by kanga.kvack.org (Postfix) with ESMTP id D3CAA6B05C0
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 05:05:32 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 3795F8107D
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 10:05:32 +0000 (UTC)
+X-FDA: 85563929304.20.F0092EA
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 9815640015
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 10:05:23 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LTsT91LD;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of a.hindborg@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=a.hindborg@kernel.org
+	by imf18.hostedemail.com (Postfix) with ESMTP id 42B201C000F
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 10:05:30 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=U2lLFBOh;
+	spf=pass (imf18.hostedemail.com: domain of a.hindborg@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=a.hindborg@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797761123;
-	b=2G7+kJ1C7YwFKdSW8fgcScavQrkEPjDVAxYg5vEzXDOi1wWrmU37LEhS0Ooy6CyX5eiX5M
-	OvRCQJuIW+PomUnis0lvyiciNL7eu4QbbNB96xvKoHsqH85OCtKdhi6Y2REyt2Fha3AEir
-	R7WsG7eco4pFODVdmLIltMeba+QCevw=
+	t=1797761130;
+	b=dagz68zeyCWOWq1i14ZOXKT6Ta5DJLNe/8U2rNV+gHCVbcxFRTdpTzjbteTfsJ7VJHeW99
+	mLhJbZ7P6T2Z18T7ONbrfV+6mXKKmhzXgr42V50gP9vNuoX2/gsIqdhztaJn1IMJIeQ5hH
+	teKxIhK+RGSkNWrQb1Oko+0C3cc70lM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797761123;
+	s=arc-20220608; t=1797761130;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9Tt6yRfpDt4Cau1QHLU7qgbfQwRJIakYXCm2LR87goQ=;
-	b=ntBQGxtOFW/xE6tgDHmETTFEZYMiKzWHi2M6BVJfBvDSARLP9OTTskoXHVB6SIKLaoC4i4
-	FhKcUaVMMBqG4WPvJh0CTdScK7cfaNPh2aW2AwL8nV3zzjsiEcR9RtZFV6BXLUQEfc4baF
-	LjZW/glp+zvxoUMp2LGUPgg4/nNCXrA=
+	bh=kiGJsPp34BNmPXw1nazZb31tdEj+kaU5hr5FYk8diSw=;
+	b=jp03+HHRd+JuuZWqpwxCqvhy9qgsKeZfqF0r4dZ6ChN2l8KmcN1ZM6qbrgu3hjzNixvHu6
+	K3iRZmfCKH+oHKRAkbobRgtpLFRtht5uKqJMJQKnFUvsthPzxkAqC+48q7sDXqxZsZPOtp
+	SJu4+3ts0tLaAdqlpnn/MGxN9mtncY4=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LTsT91LD;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of a.hindborg@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=a.hindborg@kernel.org
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=U2lLFBOh;
+	spf=pass (imf18.hostedemail.com: domain of a.hindborg@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=a.hindborg@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CD7704344F;
-	Sun, 20 Dec 2026 10:05:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 908E71F000D9;
-	Sun, 20 Dec 2026 10:05:16 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 92FFC42B1D;
+	Sun, 20 Dec 2026 10:05:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 514031F000D9;
+	Sun, 20 Dec 2026 10:05:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797761122;
-	bh=9Tt6yRfpDt4Cau1QHLU7qgbfQwRJIakYXCm2LR87goQ=;
+	s=k20260515; t=1797761129;
+	bh=kiGJsPp34BNmPXw1nazZb31tdEj+kaU5hr5FYk8diSw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=LTsT91LDCeeo1mah1EjQsZp7UbJAy0wv/YEQhRLFs53nN7WxeYFGLaInjYs0KE1Vn
-	 ZRhcwOJ24XqAGMcaUUCooQXF3cjRC5z71rSO5wgBCR4T+u+dTIlBNjRm1/OTgfh8Xw
-	 AHpe5wATpwLGsQP89Skr1HgJTfz1gRzsPhB1qz3yiksS3GL4nPtQV0d9hRDyS5OyUh
-	 pbr9fqf9C3URn86TdsA9SjRLlsYiwTwA0i9zNWIdDKAdFIQ5aRuaPSjlsHFAAcMMA3
-	 bc8fIh2LaCo0UU/ApShffI0QagNWUj7PL2dSbjAYa3GARxqykhVfo8+DXxpXlgPa33
-	 +63hufUjfdrFg==
+	b=U2lLFBOhgOVozyNqGBMXYUgZ0+yJ8Gbv0FWJahSEcHfAJCne1QLCDMcWz31CzNg2N
+	 M6hrQ3RfbF5+tAQQ9KTi0byyTCIXS8RPlku0nKjdV/Y18+ZOctHPXdDAMivvAFeAZg
+	 1j+m6Y7MYVBei+oyL3m0l1S+ZvkL3YpKZ+bkKZi3GpDchhxSIO/hll+5ZjQSuaHQRJ
+	 cHg4dh+IbX4pNzI3+GoT2PsjWm8RtQqNUQ2yTxHBaRzIn3Dwq+2n+QYlETw8IshAm/
+	 TjrkWHY9cDH/mlCHycd0toamn9JAYK02+aVV/RIX/yOK4uPmyIzgTt5/EHKXZHuAV+
+	 SkOg+00oW8G7Q==
 From: Andreas Hindborg <a.hindborg@kernel.org>
-Date: Sun, 20 Dec 2026 11:04:06 +0100
-Subject: [PATCH v8 5/9] rust: xarray: add entry API
+Date: Sun, 20 Dec 2026 11:04:07 +0100
+Subject: [PATCH v8 6/9] rust: alloc: add abstractions for allocating from a
+ `sheaf`
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-xarray-entry-send-v8-5-c04255faf9f8@kernel.org>
+Message-Id: <20261220-xarray-entry-send-v8-6-c04255faf9f8@kernel.org>
 References: <20261220-xarray-entry-send-v8-0-c04255faf9f8@kernel.org>
 In-Reply-To: <20261220-xarray-entry-send-v8-0-c04255faf9f8@kernel.org>
 To: Tamir Duberstein <tamird@kernel.org>, 
@@ -95,36 +96,35 @@ Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org,
  Philipp Stanner <phasta@kernel.org>, 
  Mukesh Kumar Chaurasiya <mkchauras@gmail.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=30428;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=25980;
  i=a.hindborg@kernel.org; h=from:subject:message-id;
- bh=B4vJr9Cko55LXsaSQfa+5ojKizx+W/G4YaDJqyDyxhY=;
- b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrJ6gfEd1x9VADdBdymghKhxKcJViR9TFtaQ7bF
- KaMnyYJvEmJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCayeoHwAKCRD6UCkIqsW9
- 0A5OD/wJsjKwDkUANlW5FcyjaJP30k1q16Dkvh3mnQiofQUWUeHTnisjPoR7OrPkoXY1e/9HltT
- xsM6v8EvLpxlPPAdlj5acxW1KJ4gwjr9zNQL1+LmhzRANG5S33k+gMseKsJlZODrPbXY0DE3TM8
- FIznOhi8Ty/O2yqiphmf707uf18Re11O+n2gh/3D5szHNJMUA3iAtI0juitzC+Tl4AIKqkBy37v
- xMvHb33Q6Im9rQDMKc4CGWFHKzqQqWwDf4Ov1F+MGMa7LZZ20sur7Ug0CFHSKta7uWIXAjSHiZh
- r6RH/DSUPdGYBB6HOBwcRYeZJ77jb6airSC2ZzRnA9nCBHhXoOF5QJwmgBEJkZIrqecBYEbwjKD
- kaDDMr2sStNs2yGt6qtVMiqjm91loEDNpBB//mZclilJZlK0cCc4rn275OVJMY2YHe9N0ev9eMX
- F+d4DlB9dZGRHkeuqBAXKM5lojttmB1spjP7W86kryG1D4KuUWVLvhW5o3BShKf/5NWIoKx1jE0
- fQNeix1+Nb09Xc83RQREBHk06YPeYwGFO8VAewmp1q3E9zlfYD1PldzZyqKzRJGoWKmhcvRwEyp
- Drnym5olLByJ4qx8kqOLAzhcLoeNRH2WkV5Ka1kW0p5VlS3ZJC1I/eWmPtvolUiy8kLuwGielGx
- Ug7SdA4ImSk+h2A==
+ bh=412rrZMdEo3NN/hDGnirE9EhKONgOwwpm+D5yqvqQzA=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrJ6gg/x3K4i6gKb41WZOGGiP33iLhRxl1LWCRL
+ 7pVhM3Yj9OJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCayeoIAAKCRD6UCkIqsW9
+ 0KMaEACCjFI1A6b2TCdBqPRRFybIruYpmFBrV/ioeIo1EBxsOh0z8xNMxZ1qvm/R/E0e77429G6
+ 5KV59GKtQb6PTfrrX+V57mc8P374pINx5UQrO/i2ejM6mU7ieEW59JJErODQmXmXO883WFt+pbR
+ 8gVNrsuhXOR9UHFEir6auFLCHxfzdTzqqqH5QkvjohoqL4NeMcG3cDcyawV2/XYc7uGPlEpETIc
+ ktpFP7IqD011K6yRurPUSt7DFa1/CLqjYB8VBqUW7bA++xIvuEem4QqJuYnetnk7gx45W0k2vra
+ /Ss7gqz7i5zDxL+Y3Zxs3cTNEHHrjEOdscyEhYe+RstH2VVLEFnRUADeBHCrcYrRESYqiuYabaS
+ IGyRC+/YdlUXjBheMvEZc3L538oxkaDtkmtUjvWVygkvPQE8Q6wPwGGFjbrJZ2Rgy5veW1V/IDD
+ qKyRg6Q6h4frjDvaiEoXLFPGTSKkqfkJecK/ZKiBS79tv+xc5oEv0BbHM0kjUCD3V0fxVtaaXjF
+ S7KgKxOSG68dPC8jeexChihw9ylilavmsrnxfVwIXIx0wFyds9Q/R6QR9T5lxBURxB4Vqtsxwm+
+ 5s6edeXpA7ZIQ8VZA+AapTCVipKp18B2iWPjrl/dW3nRR9ZcKAqvugw7SS3urFCINzZfERvr9H4
+ brKRSnffzizkIcw==
 X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
  fpr=3108C10F46872E248D1FB221376EB100563EF7A7
-X-Rspamd-Server: rspam11
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 42B201C000F
 X-Rspam-User:
-X-Stat-Signature: t13izg8oti4ocxjpggmt169yyn8hajyp
-X-Spam-Status: No, score=-25.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: snfh533ce9zkp7c9xw1gso1ipjyknrir
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 9815640015
-X-HE-Tag: 1797761123-918480
-X-HE-Meta: U2FsdGVkX1/lmWpRRQQrjehF+K7hrHvgxRwOQY9pMSu2CIc+5oLAw2wFfa6JH+PuZjjZE3TxdWf9XXdNteNubWABx6kSs4fZsFTd8nAeXM3Roxl1YpqKrV+YDH3CSSPzYJ4dv10UfEZY+Wbj0qa5f2CL955nJR87c5pYY6OEIvXty4dBv4FNfUp0lZzYibL946WxJszTiKnq4Cc7lSLQ6TKu38CngKBx+VKisdCYo7g64aCcMoNnSrS1086QOU4JusobPcpF49KJzH/r+QOiJzJtG67WYM8OtoNicRPlvFkcsCIt1KuIqK6bejDWOq5lamhwHkvcCRrybz692l6SD1Ft4hZbpwnTjBBQIsu2qBTJ9eqjPrqGi8hUAPjkC9LFRFLt/HAi8wqKtX9JebyJRnDSSbHlaoGgsQfuN58VTs6Wb09cgJ9M4XuFRHbkIUzUFKrsuNL1CuTvUaWYhHnKPlOIY/Oc9CPjnRFuApTv8tTDTzzbblGrXElmXH3fswtEGMIyah3m9+V/TO1JCwDxNUciBDl+oQby/rO2Yz0Ekp26LgCkExIJjSZhZyjv/EsQSzlHRsmJH0sfuay8fh4SKEk4FugfgtLmysfOkBEaR2XzmnwGZQqNSjWZhJaTzzaSFT97WCe+oQg97XGPT9pgjO3ddg2HjQRr9BGBHxftPy+0/e9idZNcu1PfJ/8SwUn+8wEFXEyuieHNbBXjTa6MhfURAb45heil6wpbnh/e+gdJFzgCzg9nnf4i1l8BliX55DuSV8q/ScjPsdd5/mIKEb/z2XioRVNclxhp/JAe8zQMG7cd/gGRxyNxuQfra6zqVIZkWqjoipvxfAy6zFfd5rqO4VZ/lZ+SEUSPSXQJPs/qau+vfZaVrfXUoW9A9UVphm2fAaOkguxw1W1TWQRRwNIQBh7ttBmKTQbzKAeVj3vIyadJ4THh2kNw2K8KCxRaEqkObCZhvl00N4NkBDv
- P00Laymb
- /EXLeZrqknQGm/FICgLmL2SYcDAOaYPvM6t/wIdyUDTDLYzK0co7+JQ2pSNNACKVwGYSUYjnhm/zvDN9dl2xxmwVmAmeG3t3AIVs+4BCJoZDvITnZGM1psr1hbJEb+7PBcuoSJoK5+lN65M8+p8Ywxxky6CwfxH0TA5dCDeHBxLE9Ng8jQoq/jI3DcXGM7dOeYSVA05hWbr0/pZn+5KFcaGPtmwpvopyjh6BM9Z/nnLJxVxy3QysNQFdMDUpg7HBLrzG2hijVI0ZrW0q3MKQLwbbnyp+MuuArerhpfkB0yg6180eoUBlWHcgep/e1ztGS8Wf5GY9Z/aeDI/N2Kotx4g99nWw8hYsAun/ClENuF6evan5s/xKa2wTEYdlhABf33YuJL7CR+5ovPlBlos6yZGXus/EFLTVdwSqnWg9jaSgve2+zcPSlFKmHOKEA8h6YM+0h/o6I7AUCk4VyjIc3Vvwh+t6Zu8dJjE0ayj7QFRhYJaATc8UaSm19txSeSVoQ26hX79VDZDHzezpgzBQvbP8Arn1MYXCtk2FHJBitWvdqB9vxWyshizOW+JEC9TV+HGHEDpz8gGpkw0b9kHWTMJ2Ib03P7y+I5qaY+wGCGep6je//CSN5VvqjyCqQe5Obi1Bq9ZRDgWSAK0Ou/eno8+F/Rfb74EBRdVYw
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797761130-856805
+X-HE-Meta: U2FsdGVkX1/F07t8r46FhaA2S0SUubE7qbesAjQhYp5UQwYVnRVQdE/0nl0mV5kaciLbFw1wobPpX1oYtBDND+xzz4jJPd9J7+2DFJSnJ1FajfVbuWHjS/q1VaoLuPIF4EoHcQgxKvTs812LVYGCcXmrxhXyv43e9NKF8sGVe67z/sYGQ3cPCP6cGgWR30Y+BwpQSm/+j41oiIa7F08ln2yJtoQT/83GJRAEYEWlhKD9oRKs4hsQiLnHDg+bWGR/lOsdFhTr+b9RcHm6ipg7MSFWDR8qGQ+0ZqqLkchLutGrUqxpY3E2LQhNPeyK6mlK658UPLotNqjF0MetmDvJyx1HbkHfui6u2kSu0dsEcow3/Qiu7sw2PgYiDrZ1chV7YoX61UdDQqldq0Xkcdp4bzc/BDLx2TjCqf44T0hxPAzRqpSCQm8DYihl8R3mtvVoiANCcOZ75csaMC7vafjRFJNX5aaZovnFy+sgSDfgyXou+V1I6FFrCi/hAC+kVi2Kaug6PxAC9nD1BASe8I/lQcP0E3Bw26NDMyA/rD1zhLpMaIiIv+645CkI+MS7gi9ph3nsMKQPdPicYgnku6drnIlR2wdz0bkl2OyjkwvU9n3iLgBUAM/73wALebtsAhjkMuJSjTjxG4G88WnwdVjOMrK6KEFiM/uDxPxUvSsKfybu1WiZarjB3yf3odI3DyCsacXMggIQjrCY06+Uu8DGxTX2B2eJuoQTTRxap/aWb4OiHzSu5kNXwMmDi+n72ZWCt8dfy2PW4tRm2ZhRoq+9g4s5tlLwH38RrDgrXek2hSp3iMk+GNIkguqrOWHK4tCGZZnI7cnbUrUCB9AJlzOd1ilCHMitVlLT/78EFCdgIQZryTZqo9StKDaLyRlavI3bKVNNJlHWGui/RAGeq2g1gdvgPr8PuCxecg442CJeaeuxjzP7/fqdFxSC0yLeaTmuuYbWCAscrMHGdodDbgt
+ DStI4lVF
+ jbVsDdOpt/+ywHXlIBG5biFrMzbqj78GD97qQwVTlfGDpaj7Nr4was9tze4+iKq0sfHrKN3L44AVSdN33bEWvSF4SUhggVhJIrceUOVR2y+T6xJSvKvp5/Hm/cGuLZkNxwbE8StFrsY3zrS4hEHMh1m3aDFbg0Jsszm8hska00iWGjywjQNKi+qe5sGXa/63OUNAkT0/I9Rl2C8RKHIW3FMm5pl7FuEa9xxEL0U1IVrNjY7/3qTZbqvykkLQ6SY5NH3AHJ8JYUk7DJLEZpVWL3NuIsxHS/AeogiC21VjHDiCrRwisVtvPiX7bIT0CwH6ufxEnaKYbUgUBTqNampqdzgDQsSoI4a096Ihro3YWzKzKBbCPu0zG9lbGu2yxMCrbfls17A4uuNOB+ORYA62VhhVLosqYkMOs3HU/2EP7OIxS/MuchQH2X/KkDYIiC9IhA1TwtRV1K8vIVaLVWfoVzBx0ofbDY3Br5iEG46j2rwocTED2fmw/wWvhqdbf0zzBvLZSAwFutB/MGiVSteg3bjA+ML4WifibMNla89NHh2GSxvlPVqGo+kAA3hA3Byz/dD7Aikdfo/3+nbLeTs+l6ZT+kgNliGcOc+eQRCot+UWU1vOeesUV76vZJykggUHZXHFj6RFiMdNLKrI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,792 +133,627 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add an Entry API for XArray that provides ergonomic access to array
-slots that may be vacant or occupied. The API follows the pattern of
-Rust's standard library HashMap entry API, allowing efficient
-conditional insertion and modification of entries.
+Add Rust APIs for allocating objects from a `sheaf`.
 
-`Guard::entry` returns an `Entry` that is either `Vacant` or
-`Occupied`. The functionality provided by the two entry types is
-motivated by the needs of the Rust null block driver memory backing
-implementation:
+Introduce a reduced abstraction `KMemCache` for `struct kmem_cache` to
+support management of the `Sheaf`s.
 
-- `VacantEntry::insert` inserts a value and returns a borrow of it.
-  `VacantEntry::insert_entry` inserts a value and returns an
-  `OccupiedEntry` instead, for callers that need to perform further
-  operations on the slot after insertion.
-- `OccupiedEntry` provides access to the value through `get`,
-  `get_mut` and `into_mut`, replaces the value through `insert` or
-  `swap`, and removes it from the array through `remove`.
-- `Entry::is_occupied` and the `index` methods support conditional
-  logic and bookkeeping in callers.
-- `into_guard` releases the borrow of the slot and returns the
-  underlying guard, so a caller can continue operating on the array
-  without dropping the lock.
-- `Guard::find_next_entry` and `Guard::find_next_entry_circular`
-  return an `OccupiedEntry` for the next occupied slot, the latter
-  wrapping around at the end of the array.
+Introduce `SBox` as the type of an object that is allocated from a
+`Sheaf`. An `SBox` owns the object, similar to a `Box`, and frees the
+object back to the cache when it is dropped.
 
-The implementation uses the XArray state API (`xas_*` functions) for
-efficient operations without requiring multiple lookups. A helper
-function is added to rust/helpers/xarray.c to wrap `xas_error`, a static
-inline C function that is not directly accessible from Rust.
+Initialize objects using in-place initialization when objects are allocated
+from a `Sheaf`. The type of the objects provides the initializer through
+the trait `KMemCacheInit`. This is different from C, which tends to do some
+initialization when the cache is filled. This approach is chosen because
+there is no destructor/drop capability in `struct kmem_cache` that can be
+invoked when the cache is dropped.
 
-Also update MAINTAINERS to cover the new Rust file.
+Allocate from a sheaf through a helper that calls the
+`kmem_cache_alloc_from_sheaf()` macro, so that the allocation is
+accounted by memory allocation profiling.
 
+Place the abstractions in the `alloc` module.
+
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: "Liam R. Howlett" <liam@infradead.org>
+Cc: "Matthew Wilcox (Oracle)" <willy@infradead.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: linux-mm@kvack.org
+Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
 ---
- MAINTAINERS                     |   1 +
- rust/bindings/bindings_helper.h |   1 +
- rust/helpers/xarray.c           |   5 +
- rust/kernel/xarray.rs           | 207 ++++++++++++++++++-
- rust/kernel/xarray/entry.rs     | 437 ++++++++++++++++++++++++++++++++++++++++
- 5 files changed, 646 insertions(+), 5 deletions(-)
+ rust/helpers/slab.c        |   7 +
+ rust/kernel/alloc.rs       |   1 +
+ rust/kernel/alloc/sheaf.rs | 555 +++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 563 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 222b7fc2c3aa..845503be1f28 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -30500,6 +30500,7 @@ B:	https://github.com/Rust-for-Linux/linux/issues
- C:	https://rust-for-linux.zulipchat.com
- T:	git https://github.com/Rust-for-Linux/linux.git xarray-next
- F:	rust/kernel/xarray.rs
-+F:	rust/kernel/xarray/
- 
- XBOX DVD IR REMOTE
- M:	Benjamin Valentin <benpicco@googlemail.com>
-diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
-index 517c5872ad25..dd7c84b1a564 100644
---- a/rust/bindings/bindings_helper.h
-+++ b/rust/bindings/bindings_helper.h
-@@ -127,6 +127,7 @@ const blk_features_t RUST_CONST_HELPER_BLK_FEAT_ROTATIONAL = BLK_FEAT_ROTATIONAL
- const fop_flags_t RUST_CONST_HELPER_FOP_UNSIGNED_OFFSET = FOP_UNSIGNED_OFFSET;
- 
- const xa_mark_t RUST_CONST_HELPER_XA_PRESENT = XA_PRESENT;
-+const xa_mark_t RUST_CONST_HELPER_XA_FREE_MARK = XA_FREE_MARK;
- 
- const gfp_t RUST_CONST_HELPER_XA_FLAGS_ALLOC = XA_FLAGS_ALLOC;
- const gfp_t RUST_CONST_HELPER_XA_FLAGS_ALLOC1 = XA_FLAGS_ALLOC1;
-diff --git a/rust/helpers/xarray.c b/rust/helpers/xarray.c
-index 473d7bd47a74..c8413d0f809b 100644
---- a/rust/helpers/xarray.c
-+++ b/rust/helpers/xarray.c
-@@ -44,3 +44,8 @@ __rust_helper void *rust_helper_xa_zero_to_null(void *entry)
+diff --git a/rust/helpers/slab.c b/rust/helpers/slab.c
+index 9279f082467d..4a99fdf53022 100644
+--- a/rust/helpers/slab.c
++++ b/rust/helpers/slab.c
+@@ -15,3 +15,10 @@ rust_helper_kvrealloc_node_align(const void *p, size_t size, unsigned long align
  {
- 	return xa_zero_to_null(entry);
+ 	return kvrealloc_node_align(p, size, align, flags, node);
  }
 +
-+__rust_helper int rust_helper_xas_error(const struct xa_state *xas)
++__rust_helper void *
++rust_helper_kmem_cache_alloc_from_sheaf(struct kmem_cache *s, gfp_t gfp,
++					struct slab_sheaf *sheaf)
 +{
-+	return xas_error(xas);
++	return kmem_cache_alloc_from_sheaf(s, gfp, sheaf);
 +}
-diff --git a/rust/kernel/xarray.rs b/rust/kernel/xarray.rs
-index 189ff34047f5..bfa717ac89e7 100644
---- a/rust/kernel/xarray.rs
-+++ b/rust/kernel/xarray.rs
-@@ -13,11 +13,17 @@
-         NonNull, //
-     },
- };
-+pub use entry::{
-+    Entry,
-+    OccupiedEntry,
-+    VacantEntry, //
-+};
- use kernel::{
-     alloc,
-     bindings,
-     build_assert::build_assert,
-     error::{
-+        to_result,
-         Error,
-         Result, //
-     },
-@@ -209,7 +215,7 @@ fn drop(&mut self) {
-     }
- }
+diff --git a/rust/kernel/alloc.rs b/rust/kernel/alloc.rs
+index 68d80f3fa6c8..7028d64e964f 100644
+--- a/rust/kernel/alloc.rs
++++ b/rust/kernel/alloc.rs
+@@ -6,6 +6,7 @@
+ pub mod kbox;
+ pub mod kvec;
+ pub mod layout;
++pub mod sheaf;
  
--/// The error returned by [`store`](Guard::store).
-+/// The error returned when a value could not be stored in an [`XArray`].
- ///
- /// Contains the underlying error and the value that was not stored.
- pub struct StoreError<T> {
-@@ -273,6 +279,42 @@ pub fn get_mut(&mut self, index: usize) -> Option<T::BorrowedMut<'_>> {
-         Some(unsafe { T::borrow_mut(ptr.as_ptr()) })
-     }
- 
-+    /// Gets an entry for the specified index, which can be vacant or occupied.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, Entry}};
-+    /// let xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
-+    /// let mut guard = xa.lock();
-+    ///
-+    /// assert!(guard.get(42).is_none());
-+    ///
-+    /// match guard.entry(42) {
-+    ///     Entry::Vacant(entry) => {
-+    ///         entry.insert(KBox::new(0x1337u32, GFP_ATOMIC)?)?;
-+    ///     }
-+    ///     Entry::Occupied(_) => unreachable!("We did not insert an entry yet"),
-+    /// }
-+    ///
-+    /// assert_eq!(guard.get(42), Some(&0x1337));
-+    ///
-+    /// # Ok::<(), kernel::error::Error>(())
-+    /// ```
-+    #[inline]
-+    pub fn entry<'b>(&'b mut self, index: usize) -> Entry<'a, 'b, T> {
-+        // Keep the walked state in the entry, so that operations on the entry
-+        // do not walk the tree again.
-+        let mut state = XArrayState::new(self, index);
-+        match state.load() {
-+            None => Entry::Vacant(VacantEntry::new(state)),
-+            // SAFETY: `load` found `ptr` in the slot at the index of `state`. It does not return
-+            // zero entries, so `ptr` came from `T::into_foreign` by the type invariant of
-+            // `XArray`.
-+            Some(ptr) => Entry::Occupied(unsafe { OccupiedEntry::new(state, ptr) }),
-+        }
-+    }
-+
-     #[inline]
-     fn load_next(&self, index: usize) -> Option<(usize, NonNull<c_void>)> {
-         XArrayState::new(self, index).load_next(usize::MAX)
-@@ -342,6 +384,78 @@ pub fn find_next_mut(&mut self, index: usize) -> Option<(usize, T::BorrowedMut<'
-             .map(move |(index, ptr)| (index, unsafe { T::borrow_mut(ptr.as_ptr()) }))
-     }
- 
-+    /// Finds the next occupied entry starting from the given index.
-+    ///
-+    /// The search includes `index`. If the entry at `index` is occupied, it
-+    /// is the entry that is returned.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind}};
-+    /// let xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
-+    /// let mut guard = xa.lock();
-+    ///
-+    /// guard.store(10, KBox::new(10u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
-+    /// guard.store(20, KBox::new(20u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
-+    ///
-+    /// if let Some(entry) = guard.find_next_entry(5) {
-+    ///     assert_eq!(entry.index(), 10);
-+    ///     let value = entry.remove();
-+    ///     assert_eq!(*value, 10);
-+    /// }
-+    ///
-+    /// assert_eq!(guard.get(10), None);
-+    ///
-+    /// # Ok::<(), kernel::error::Error>(())
-+    /// ```
-+    #[inline]
-+    pub fn find_next_entry<'b>(&'b mut self, index: usize) -> Option<OccupiedEntry<'a, 'b, T>> {
-+        let mut state = XArrayState::new(self, index);
-+        let (_, ptr) = state.load_next(usize::MAX)?;
-+
-+        // SAFETY: `load_next` found `ptr` in a slot and left `state` at the index of that slot.
-+        // It does not return zero entries, so `ptr` came from `T::into_foreign` by the type
-+        // invariant of `XArray`.
-+        Some(unsafe { OccupiedEntry::new(state, ptr) })
-+    }
-+
-+    /// Finds the next occupied entry starting at the given index, wrapping around.
-+    ///
-+    /// Searches for an entry starting at `index` up to the maximum index. If no entry
-+    /// is found, wraps around and searches from index 0 up to `index`.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind}};
-+    /// let xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
-+    /// let mut guard = xa.lock();
-+    ///
-+    /// guard.store(100, KBox::new(42u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
-+    /// let entry = guard.find_next_entry_circular(101);
-+    /// assert_eq!(entry.map(|e| e.index()), Some(100));
-+    ///
-+    /// # Ok::<(), kernel::error::Error>(())
-+    /// ```
-+    #[inline]
-+    pub fn find_next_entry_circular<'b>(
-+        &'b mut self,
-+        index: usize,
-+    ) -> Option<OccupiedEntry<'a, 'b, T>> {
-+        let mut state = XArrayState::new(self, index);
-+
-+        let (_, ptr) = state.load_next(usize::MAX).or_else(|| {
-+            state.restart_at(0);
-+            state.load_next(index)
-+        })?;
-+
-+        // SAFETY: `load_next` found `ptr` in a slot and left `state` at the index of that slot.
-+        // It does not return zero entries, so `ptr` came from `T::into_foreign` by the type
-+        // invariant of `XArray`.
-+        Some(unsafe { OccupiedEntry::new(state, ptr) })
-+    }
-+
-     /// Removes and returns the element at the given index.
-     pub fn remove(&mut self, index: usize) -> Option<T> {
-         // SAFETY:
-@@ -409,16 +523,14 @@ pub fn store(
- /// Internal state for XArray iteration and entry operations.
- ///
- /// `R` is the borrow held on the guard: either `&Guard` for read-only callers
--/// or `&mut Guard` for callers that modify the array.
-+/// or `&mut Guard` for entry-style APIs that need to surrender the borrow back
-+/// via [`XArrayState::into_guard`].
- ///
- /// # Invariants
- ///
- /// - `state` is always a valid `bindings::xa_state`.
- /// - `state.xa` aliases the xarray reachable through `guard`.
- pub(crate) struct XArrayState<R> {
--    // The borrow is held to guarantee exclusive access to the array. Nothing
--    // reads it yet, so silence the dead code warning.
--    #[expect(dead_code)]
-     guard: R,
-     state: bindings::xa_state,
- }
-@@ -490,8 +602,93 @@ fn load_next(&mut self, max: usize) -> Option<(usize, NonNull<c_void>)> {
-             }
-         }
-     }
-+
-+    #[inline]
-+    fn status(&self) -> Result {
-+        // SAFETY: `self.state` is a valid `xa_state` by the type invariant.
-+        to_result(unsafe { bindings::xas_error(&self.state) })
-+    }
-+
-+    /// Resets the state so the next operation walks the tree from the root,
-+    /// starting at `index`.
-+    #[inline]
-+    fn restart_at(&mut self, index: usize) {
-+        self.state.xa_index = index;
-+        self.state.xa_node = bindings::XAS_RESTART as *mut bindings::xa_node;
-+    }
- }
- 
-+// Operations that modify the array require exclusive access to the guard, so
-+// they are only implemented for `XArrayState<&mut Guard>`.
-+impl<'a, 'b, T: ForeignOwnable> XArrayState<&'b mut Guard<'a, T>> {
-+    /// Stores `new` at the index of this state, returning the previous entry.
-+    ///
-+    /// The slot at the index of this state must be occupied. Storing to an
-+    /// occupied slot is a simple pointer swap that cannot fail, by design of
-+    /// the xarray data structure.
-+    ///
-+    /// The previous entry is returned as it was stored. An occupied slot
-+    /// holds an entry that came from `T::into_foreign`, so the previous entry
-+    /// is not a zero entry.
-+    #[inline]
-+    fn replace(&mut self, new: *mut c_void) -> *mut c_void {
-+        // SAFETY: `self.state` is a valid `xa_state` by the type invariant. By the same
-+        // invariant, `self.state.xa` aliases the xarray reachable through `self.guard`, whose
-+        // lock we hold.
-+        let old = unsafe { bindings::xas_store(&raw mut self.state, new) };
-+
-+        // NOTE: Storing to an occupied slot never fails. This is by design of
-+        // the xarray data structure. If a slot is occupied, a store is a
-+        // simple pointer swap.
-+        debug_assert!(self.status().is_ok());
-+
-+        old
-+    }
-+
-+    fn insert(&mut self, value: T) -> Result<*mut c_void, StoreError<T>> {
-+        build_assert!(
-+            T::FOREIGN_ALIGN >= 4,
-+            "pointers stored in XArray must be 4-byte aligned"
-+        );
-+        let new = T::into_foreign(value).cast();
-+
-+        // SAFETY: `self.state` is a valid `xa_state` by the type invariant. By the same
-+        // invariant, `self.state.xa` aliases the xarray reachable through `self.guard`,
-+        // whose lock we hold. `new` came from `T::into_foreign`.
-+        let old = unsafe { bindings::xas_store(&mut self.state, new) };
-+
-+        // NOTE: An insertion is only valid for a vacant slot, which holds `NULL` or a
-+        // zero entry. A store to an occupied slot would overwrite the value in the slot
-+        // without dropping it. A store that fails returns `NULL`.
-+        //
-+        // SAFETY: `xa_zero_to_null` only inspects the value of `old`.
-+        debug_assert!(unsafe { bindings::xa_zero_to_null(old) }.is_null());
-+
-+        // All arrays created by this abstraction have `XA_FLAGS_TRACK_FREE` set, so the
-+        // free mark must be cleared for a newly occupied index, as `__xa_store` does.
-+        // This is a no-op if the store above failed.
-+        //
-+        // SAFETY: `self.state` is a valid `xa_state` by the type invariant, and we hold
-+        // the lock on the xarray it refers to.
-+        unsafe { bindings::xas_clear_mark(&self.state, bindings::XA_FREE_MARK) };
-+
-+        self.status().map(|()| new).map_err(|error| {
-+            // SAFETY: `new` came from `T::into_foreign` and `xas_store` does not take
-+            // ownership of the value on error.
-+            let value = unsafe { T::from_foreign(new) };
-+            StoreError { value, error }
-+        })
-+    }
-+
-+    /// Consumes `self` and returns the inner `&mut Guard`.
-+    #[inline]
-+    pub(crate) fn into_guard(self) -> &'b mut Guard<'a, T> {
-+        self.guard
-+    }
-+}
-+
-+mod entry;
-+
- // SAFETY: `XArray<T>` has no shared mutable state so it is `Send` iff `T` is `Send`.
- unsafe impl<T: ForeignOwnable + Send> Send for XArray<T> {}
- 
-diff --git a/rust/kernel/xarray/entry.rs b/rust/kernel/xarray/entry.rs
+ pub use self::kbox::Box;
+ pub use self::kbox::KBox;
+diff --git a/rust/kernel/alloc/sheaf.rs b/rust/kernel/alloc/sheaf.rs
 new file mode 100644
-index 000000000000..7e4568760dfc
+index 000000000000..e337df712989
 --- /dev/null
-+++ b/rust/kernel/xarray/entry.rs
-@@ -0,0 +1,437 @@
++++ b/rust/kernel/alloc/sheaf.rs
+@@ -0,0 +1,555 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
-+use super::{
-+    Guard,
-+    StoreError,
-+    XArrayState, //
++//! Slub allocator sheaf abstraction.
++//!
++//! Sheaves are percpu array-based caching layers for the slub allocator.
++//! They provide a mechanism for pre-allocating objects that can later
++//! be retrieved without risking allocation failure, making them useful in
++//! contexts where memory allocation must be guaranteed to succeed.
++//!
++//! The term "sheaf" is the English word for a bundle of straw. In this context
++//! it means a bundle of pre-allocated objects. A per-NUMA-node cache of sheaves
++//! is called a "barn". Because you store your sheaves in barns.
++//!
++//! # Use cases
++//!
++//! Sheaves are particularly useful when:
++//!
++//! - Allocations must be guaranteed to succeed in a restricted context (e.g.,
++//!   while holding locks or in atomic context).
++//! - Multiple allocations need to be performed as a batch operation.
++//! - Fast-path allocation performance is critical. Allocating from a sheaf
++//!   takes an object from an array that the caller owns and does not take
++//!   the per-CPU lock of the cache. Note that the abstraction adds reference
++//!   counting on top of this, see [`Sheaf`].
++//!
++//! # Architecture
++//!
++//! The sheaf system consists of three main components:
++//!
++//! - [`KMemCache`]: A slab cache configured with sheaf support.
++//! - [`Sheaf`]: A pre-filled container of objects from a specific cache.
++//! - [`SBox`]: An owned allocation from a sheaf, similar to a `Box`.
++//!
++//! # Examples
++//!
++//! ```
++//! use kernel::alloc::sheaf::{KMemCache, KMemCacheInit};
++//! use kernel::prelude::*;
++//!
++//! struct MyObject {
++//!     value: u32,
++//! }
++//!
++//! impl KMemCacheInit for MyObject {
++//!     fn init() -> impl Init<MyObject> {
++//!         init!(MyObject { value: 0 })
++//!     }
++//! }
++//!
++//! // Create a cache with a sheaf capacity of at least 16 objects.
++//! let cache = KMemCache::<MyObject>::new(c"my_cache", 16)?;
++//!
++//! // Pre-fill a sheaf with at least 8 objects.
++//! let mut sheaf = cache.as_arc_borrow().sheaf(8, GFP_KERNEL)?;
++//!
++//! // Allocations from the sheaf are guaranteed to succeed until empty.
++//! let obj = sheaf.alloc().ok_or(ENOMEM)?;
++//!
++//! // Return the sheaf when done, attempting to refill it.
++//! sheaf.return_refill(GFP_KERNEL);
++//! # Ok::<(), Error>(())
++//! ```
++//!
++//! # Constraints
++//!
++//! - Sheaves are slower when `CONFIG_SLUB_TINY` is enabled, or when slab
++//!   debugging (`slab_debug`) is enabled for the cache, due to cpu sheaves
++//!   being disabled. All prefilled sheaves become "oversize" and go through a
++//!   slower allocation path.
++//! - The sheaf capacity of a cache is decided at cache creation time. The
++//!   capacity requested when creating the cache is a minimum. The allocator
++//!   calculates a capacity based on the object size and uses the larger of the
++//!   two.
++//!
++//! # Context
++//!
++//! The slab allocator protects the per-CPU sheaves of a cache with a per-CPU
++//! lock. Of the operations on a sheaf, only those on a regular sheaf take
++//! the lock, that is, on a sheaf that is created with a `size` that does not
++//! exceed the sheaf capacity of the cache:
++//!
++//! - Creating a regular sheaf takes the lock.
++//! - Returning or dropping a regular sheaf takes the lock, unless the sheaf
++//!   was filled from the memory reserves.
++//!
++//! Creating, returning and dropping an oversize sheaf do not take the lock.
++//!
++//! Without `PREEMPT_RT`, taking the lock only disables preemption, so an
++//! interrupt handler on the same CPU can take the lock while it is held. A
++//! caller cannot rely on a sheaf being oversize, as the allocator selects
++//! the sheaf capacity of the cache. A sheaf must therefore not be created,
++//! returned or dropped in hard or soft interrupt context.
++//!
++//! These operations do not sleep when they are called with [`GFP_NOWAIT`],
++//! and a sheaf that is dropped is returned with [`GFP_NOWAIT`]. They can thus
++//! be called in atomic context outside of interrupt handlers, for instance
++//! with a spinlock held or with preemption disabled. Note that dropping a
++//! [`Sheaf`] or an [`SBox`] may drop the last reference to the
++//! [`KMemCache`], which may sleep. See the `# Context` section of
++//! [`KMemCache`].
++//!
++//! Allocating from a sheaf with [`Sheaf::alloc`] does not take the lock and
++//! does not sleep, so it is not restricted in this way.
++//!
++//! On `PREEMPT_RT` kernels, the locks of the slab allocator are sleeping
++//! locks. As for any other use of the memory allocator, the functions in
++//! this module must then not be called with a raw spinlock held, or with
++//! preemption or interrupts disabled.
++
++// TODO: The `# Constraints` section above names `CONFIG_SLUB_TINY`. Update it
++// when the `slab_tiny` boot parameter is merged. The option then only selects
++// the default of the parameter.
++
++use core::{
++    convert::Infallible,
++    marker::PhantomData,
++    ops::{
++        Deref,
++        DerefMut, //
++    },
++    ptr::NonNull, //
 +};
-+use core::ptr::NonNull;
-+use kernel::{
-+    build_assert::build_assert,
-+    prelude::*,
-+    types::ForeignOwnable, //
-+};
 +
-+/// Represents either a vacant or occupied entry in an XArray.
-+pub enum Entry<'a, 'b, T: ForeignOwnable> {
-+    /// A vacant entry that can have a value inserted.
-+    Vacant(VacantEntry<'a, 'b, T>),
-+    /// An occupied entry containing a value.
-+    Occupied(OccupiedEntry<'a, 'b, T>),
-+}
++use kernel::prelude::*;
 +
-+impl<T: ForeignOwnable> Entry<'_, '_, T> {
-+    /// Returns `true` if this entry is occupied.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind}};
-+    /// let xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
-+    /// let mut guard = xa.lock();
-+    ///
-+    /// let entry = guard.entry(42);
-+    /// assert_eq!(entry.is_occupied(), false);
-+    ///
-+    /// guard.store(42, KBox::new(0x1337u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
-+    /// let entry = guard.entry(42);
-+    /// assert_eq!(entry.is_occupied(), true);
-+    ///
-+    /// # Ok::<(), kernel::error::Error>(())
-+    /// ```
-+    #[inline]
-+    pub fn is_occupied(&self) -> bool {
-+        matches!(self, Entry::Occupied(_))
-+    }
-+}
++use crate::sync::{Arc, ArcBorrow};
 +
-+/// A view into a vacant entry in an XArray.
-+pub struct VacantEntry<'a, 'b, T: ForeignOwnable> {
-+    state: XArrayState<&'b mut Guard<'a, T>>,
-+}
-+
-+impl<'a, 'b, T> VacantEntry<'a, 'b, T>
-+where
-+    T: ForeignOwnable,
-+{
-+    /// Creates a vacant entry from `state` that was walked to an empty index.
-+    ///
-+    /// Passing a `state` that was walked to an occupied index is a logic error. An insertion
-+    /// through the entry then overwrites the value at the index without dropping it, which leaks
-+    /// the value. This is not a memory safety issue, so this function is safe. The insertion
-+    /// asserts that the index is empty when debug assertions are enabled.
-+    #[inline]
-+    pub(crate) fn new(state: XArrayState<&'b mut Guard<'a, T>>) -> Self {
-+        Self { state }
-+    }
-+
-+    /// Consumes the entry and returns a mutable reference to the underlying
-+    /// guard.
-+    ///
-+    /// This releases the borrow on the entry's slot but retains the lock
-+    /// guard so the caller can perform further operations on the array.
-+    #[inline]
-+    pub fn into_guard(self) -> &'b mut Guard<'a, T> {
-+        self.state.into_guard()
-+    }
-+
-+    /// Inserts a value into this vacant entry.
-+    ///
-+    /// Returns a reference to the newly inserted value.
-+    ///
-+    /// - This method will fail if nodes on the path to the index represented
-+    ///   by this entry have to be allocated and the `GFP_NOWAIT` allocation
-+    ///   of a node fails.
-+    /// - This method will not drop the XArray lock.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, Entry}};
-+    /// let xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
-+    /// let mut guard = xa.lock();
-+    ///
-+    /// assert_eq!(guard.get(42), None);
-+    ///
-+    /// if let Entry::Vacant(entry) = guard.entry(42) {
-+    ///     let value = KBox::new(0x1337u32, GFP_ATOMIC)?;
-+    ///     let borrowed = entry.insert(value)?;
-+    ///     assert_eq!(*borrowed, 0x1337);
-+    /// }
-+    ///
-+    /// assert_eq!(guard.get(42).copied(), Some(0x1337));
-+    ///
-+    /// # Ok::<(), kernel::error::Error>(())
-+    /// ```
-+    #[inline]
-+    pub fn insert(mut self, value: T) -> Result<T::BorrowedMut<'b>, StoreError<T>> {
-+        let new = self.state.insert(value)?;
-+
-+        // SAFETY: `new` came from `T::into_foreign`. The entry has exclusive
-+        // ownership of `new` as it holds a mutable reference to `Guard`.
-+        Ok(unsafe { T::borrow_mut(new) })
-+    }
-+
-+    /// Inserts a value and returns an occupied entry representing the newly inserted value.
-+    ///
-+    /// - This method will fail if nodes on the path to the index represented
-+    ///   by this entry have to be allocated and the `GFP_NOWAIT` allocation
-+    ///   of a node fails.
-+    /// - This method will not drop the XArray lock.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, Entry}};
-+    /// let xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
-+    /// let mut guard = xa.lock();
-+    ///
-+    /// assert_eq!(guard.get(42), None);
-+    ///
-+    /// if let Entry::Vacant(entry) = guard.entry(42) {
-+    ///     let value = KBox::new(0x1337u32, GFP_ATOMIC)?;
-+    ///     let occupied = entry.insert_entry(value)?;
-+    ///     assert_eq!(occupied.index(), 42);
-+    /// }
-+    ///
-+    /// assert_eq!(guard.get(42).copied(), Some(0x1337));
-+    ///
-+    /// # Ok::<(), kernel::error::Error>(())
-+    /// ```
-+    #[inline]
-+    pub fn insert_entry(mut self, value: T) -> Result<OccupiedEntry<'a, 'b, T>, StoreError<T>> {
-+        let new = self.state.insert(value)?;
-+
-+        // SAFETY: `new` came from `T::into_foreign` and is guaranteed non-null.
-+        let ptr = unsafe { NonNull::new_unchecked(new) };
-+
-+        // SAFETY: `ptr` came from `T::into_foreign`, and `XArrayState::insert` stored it in the
-+        // slot at the index of `self.state`.
-+        Ok(unsafe { OccupiedEntry::new(self.state, ptr) })
-+    }
-+
-+    /// Returns the index of this vacant entry.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, XArray, Entry}};
-+    /// let xa: Pin<KBox<XArray<KBox<u32>>>> =
-+    ///     KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
-+    /// let mut guard = xa.lock();
-+    ///
-+    /// assert_eq!(guard.get(42), None);
-+    ///
-+    /// if let Entry::Vacant(entry) = guard.entry(42) {
-+    ///     assert_eq!(entry.index(), 42);
-+    /// }
-+    ///
-+    /// # Ok::<(), kernel::error::Error>(())
-+    /// ```
-+    #[inline]
-+    pub fn index(&self) -> usize {
-+        self.state.state.xa_index
-+    }
-+}
-+
-+/// A view into an occupied entry in an XArray.
++/// A slab cache with sheaf support.
++///
++/// This type wraps a kernel `kmem_cache` configured with a sheaf capacity,
++/// enabling pre-allocation of objects via [`Sheaf`].
++///
++/// For now, this type only exists for sheaf management.
++///
++/// # Type parameter
++///
++/// - `T`: The type of objects managed by this cache. Must implement
++///   [`KMemCacheInit`] to provide initialization logic for new allocations.
++///
++/// # Context
++///
++/// Dropping the last reference to a `KMemCache` destroys the cache via
++/// `kmem_cache_destroy`, which may sleep. [`Sheaf`] and [`SBox`] instances
++/// created from the cache each hold a reference, so the last reference may
++/// be dropped when one of those is dropped. The last reference must not be
++/// dropped from a context where sleeping is not allowed.
 +///
 +/// # Invariants
 +///
-+/// - `ptr` came from `T::into_foreign`.
-+/// - The slot of the xarray at the index of `state` holds `ptr`.
-+pub struct OccupiedEntry<'a, 'b, T: ForeignOwnable> {
-+    state: XArrayState<&'b mut Guard<'a, T>>,
-+    ptr: NonNull<c_void>,
++/// - `cache` is a valid pointer to a `kmem_cache` created with
++///   `__kmem_cache_create_args`.
++/// - The cache is valid for the lifetime of this struct.
++pub struct KMemCache<T: KMemCacheInit> {
++    cache: NonNull<bindings::kmem_cache>,
++    _p: PhantomData<T>,
 +}
 +
-+impl<'a, 'b, T> OccupiedEntry<'a, 'b, T>
-+where
-+    T: ForeignOwnable,
-+{
-+    /// Creates an occupied entry from `state` that was walked to an index whose slot holds `ptr`.
++// SAFETY: `KMemCache<T>` owns a `kmem_cache`, which is internally
++// synchronized and has no thread affinity. The cache may be destroyed from a
++// thread other than the one that created it.
++unsafe impl<T: KMemCacheInit + Send> Send for KMemCache<T> {}
++
++// SAFETY: All operations available through `&KMemCache<T>` are
++// internally synchronized by the C side, so the cache may be used from
++// multiple threads concurrently if the objects it manages can be sent between
++// threads.
++unsafe impl<T: KMemCacheInit + Send> Sync for KMemCache<T> {}
++
++impl<T: KMemCacheInit> KMemCache<T> {
++    // TODO: The documentation of `new` names `CONFIG_SLUB_TINY`. Update it
++    // when the `slab_tiny` boot parameter is merged. The option then only
++    // selects the default of the parameter.
++
++    /// Creates a new slab cache with sheaf support.
 +    ///
-+    /// # Safety
++    /// Creates a kernel slab cache for objects of type `T` with at least the
++    /// specified sheaf capacity. The cache uses the provided `name` for
++    /// identification in `/sys/kernel/slab/` and debugging output. The slab
++    /// allocator can keep a pointer to `name` after the cache is created, so
++    /// the name must be `'static`.
 +    ///
-+    /// - `ptr` must have come from `T::into_foreign`.
-+    /// - The slot of the xarray at the index of `state` must hold `ptr`.
-+    #[inline]
-+    pub(super) unsafe fn new(
-+        state: XArrayState<&'b mut Guard<'a, T>>,
-+        ptr: NonNull<c_void>,
-+    ) -> Self {
-+        // INVARIANT: By the safety requirements of this function, `ptr` came from
-+        // `T::into_foreign`, and the slot at the index of `state` holds it.
-+        Self { state, ptr }
++    /// Creating a cache may sleep, so this function must not be called from a
++    /// context where sleeping is not allowed.
++    ///
++    /// `sheaf_capacity` is the minimum number of objects that a regular sheaf
++    /// from this cache can hold. The allocator calculates a capacity based on
++    /// the object size and uses the larger of the two, so a value of zero
++    /// selects the calculated capacity. Set `sheaf_capacity` to the largest
++    /// `size` that is expected to be passed to [`sheaf`](Self::sheaf) to avoid
++    /// oversize sheaves. The value is ignored when `CONFIG_SLUB_TINY` is
++    /// enabled or when slab debugging (`slab_debug`) is enabled for the cache.
++    ///
++    /// `T` must not be a zero-sized type, and it must not be larger than
++    /// `KMALLOC_MAX_SIZE`. Creating a cache for such a type is a build error.
++    ///
++    /// # Errors
++    ///
++    /// Returns [`ENOMEM`] if the slab allocator fails to create the cache, or
++    /// if the allocation of the [`Arc`] fails.
++    pub fn new(name: &'static CStr, sheaf_capacity: u32) -> Result<Arc<Self>> {
++        // The slab allocator cannot manage objects of these sizes. It only
++        // rejects a size of zero itself when `CONFIG_DEBUG_VM` is enabled.
++        // Without that option, a size of zero may cause a division by zero
++        // when the cache is created. For objects that are too large, the
++        // creation of the cache fails. Reject both when the code is built
++        // instead.
++        const {
++            assert!(
++                core::mem::size_of::<T>() != 0,
++                "A slab cache cannot hold objects of a zero-sized type"
++            );
++            assert!(
++                core::mem::size_of::<T>() <= bindings::KMALLOC_MAX_SIZE as usize,
++                "A slab cache cannot hold objects larger than `KMALLOC_MAX_SIZE`"
++            );
++        }
++
++        let flags = 0;
++        let mut args: bindings::kmem_cache_args = pin_init::zeroed();
++        args.sheaf_capacity = sheaf_capacity;
++
++        // With an alignment of zero, the slab allocator only guarantees
++        // `ARCH_SLAB_MINALIGN`, which may be smaller than the alignment of `T`.
++        args.align = core::mem::align_of::<T>().try_into()?;
++
++        // NOTE: `T::init` is not installed as the constructor of the cache.
++        // The slab allocator runs a constructor when it adds memory to the
++        // cache, not when an object is allocated, and it has no matching
++        // destructor. Objects are initialized in `Sheaf::alloc` instead.
++        args.ctor = None;
++
++        // SAFETY: `name` is a valid C string. It is `'static`, so the slab
++        // allocator can keep a pointer to it. `args` is properly initialized,
++        // and the size of `T` is not zero and not larger than
++        // `KMALLOC_MAX_SIZE`, as asserted above.
++        let ptr = unsafe {
++            bindings::__kmem_cache_create_args(
++                name.as_char_ptr(),
++                core::mem::size_of::<T>().try_into()?,
++                &mut args,
++                flags,
++            )
++        };
++
++        // INVARIANT: `ptr` was returned by `__kmem_cache_create_args` and is
++        // non-null (checked below). The cache is valid until
++        // `kmem_cache_destroy` is called in `Drop`.
++        Ok(Arc::new(
++            Self {
++                cache: NonNull::new(ptr).ok_or(ENOMEM)?,
++                _p: PhantomData,
++            },
++            GFP_KERNEL,
++        )?)
 +    }
 +
-+    /// Consumes the entry and returns a mutable reference to the underlying
-+    /// guard.
++    /// Creates a pre-filled sheaf from this cache.
 +    ///
-+    /// This releases the borrow on the entry's slot but retains the lock
-+    /// guard so the caller can perform further operations on the array.
++    /// Allocates a sheaf and pre-fills it with at least `size` objects. Once
++    /// created, allocations from the sheaf via [`Sheaf::alloc`] are guaranteed
++    /// to succeed until the sheaf is depleted.
++    ///
++    /// `size` must not be zero. If `size` exceeds the sheaf capacity of the
++    /// cache, an "oversize" sheaf is allocated. Oversize sheaves are slower to
++    /// create, and they are flushed and freed rather than cached for reuse
++    /// when returned.
++    ///
++    /// The allocation flags `gfp` control how memory is obtained. Use
++    /// [`GFP_KERNEL`] for normal allocations that may sleep, or
++    /// [`GFP_NOWAIT`] for non-blocking allocations.
++    ///
++    /// This function must not be called in interrupt context. See the
++    /// `# Context` section of the [module documentation](self).
++    ///
++    /// # Errors
++    ///
++    /// Returns [`ENOMEM`] if the sheaf or its objects could not be allocated,
++    /// or if `size` is zero. Returns [`EINVAL`] if `size` does not fit in a
++    /// `u32`.
 +    #[inline]
-+    pub fn into_guard(self) -> &'b mut Guard<'a, T> {
-+        self.state.into_guard()
++    pub fn sheaf(
++        self: ArcBorrow<'_, Self>,
++        size: usize,
++        gfp: kernel::alloc::Flags,
++    ) -> Result<Sheaf<T>> {
++        // SAFETY: `self.as_raw()` returns a valid cache pointer, and `size`
++        // has been validated to fit in a `c_uint`.
++        let ptr = unsafe {
++            bindings::kmem_cache_prefill_sheaf(self.as_raw(), gfp.as_raw(), size.try_into()?)
++        };
++
++        // INVARIANT: `ptr` was returned by `kmem_cache_prefill_sheaf` and is
++        // non-null (checked below). `cache` is the cache from which this sheaf
++        // was created. `dropped` is false since the sheaf has not been returned.
++        Ok(Sheaf {
++            sheaf: NonNull::new(ptr).ok_or(ENOMEM)?,
++            cache: self.into(),
++            dropped: false,
++        })
 +    }
 +
-+    /// Removes the value from this occupied entry and returns it, consuming the entry.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, Entry}};
-+    /// let xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
-+    /// let mut guard = xa.lock();
-+    ///
-+    /// guard.store(42, KBox::new(0x1337u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
-+    /// assert_eq!(guard.get(42).copied(), Some(0x1337));
-+    ///
-+    /// if let Entry::Occupied(entry) = guard.entry(42) {
-+    ///     let value = entry.remove();
-+    ///     assert_eq!(*value, 0x1337);
-+    /// }
-+    ///
-+    /// assert_eq!(guard.get(42), None);
-+    ///
-+    /// # Ok::<(), kernel::error::Error>(())
-+    /// ```
 +    #[inline]
-+    pub fn remove(mut self) -> T {
-+        // The slot no longer holds `self.ptr` after this. The entry is consumed, so the type
-+        // invariants do not have to hold any longer.
-+        let ptr = self.state.replace(core::ptr::null_mut());
++    fn as_raw(&self) -> *mut bindings::kmem_cache {
++        self.cache.as_ptr()
++    }
++}
++
++impl<T: KMemCacheInit> Drop for KMemCache<T> {
++    fn drop(&mut self) {
++        // SAFETY: `self.as_raw()` returns a valid cache pointer that was
++        // created by `__kmem_cache_create_args`. As all objects allocated from
++        // this hold a reference on `self`, they must have been dropped for this
++        // `drop` method to execute.
++        unsafe { bindings::kmem_cache_destroy(self.as_raw()) };
++    }
++}
++
++/// Trait for types that can be initialized in a slab cache.
++///
++/// This trait provides the initialization logic for the objects of a
++/// [`KMemCache`]. An object is initialized when it is allocated from a
++/// [`Sheaf`].
++///
++/// # Implementation
++///
++/// Implementers must provide [`init`](KMemCacheInit::init), which returns
++/// an in-place initializer for the type.
++///
++/// # Examples
++///
++/// ```
++/// use kernel::alloc::sheaf::KMemCacheInit;
++/// use kernel::prelude::*;
++///
++/// struct MyData {
++///     counter: u32,
++///     name: [u8; 16],
++/// }
++///
++/// impl KMemCacheInit for MyData {
++///     fn init() -> impl Init<MyData> {
++///         init!(MyData {
++///             counter: 0,
++///             name: [0; 16],
++///         })
++///     }
++/// }
++/// ```
++pub trait KMemCacheInit: Sized {
++    /// Returns an initializer for creating new objects of this type.
++    ///
++    /// The initializer is applied to newly allocated objects when they are
++    /// allocated from a sheaf via [`Sheaf::alloc`]. The cache itself has no
++    /// constructor. The initializer should set all fields to their default or
++    /// initial values.
++    fn init() -> impl Init<Self, Infallible>;
++}
++
++/// A pre-filled container of slab objects.
++///
++/// A sheaf holds a set of pre-allocated objects from a [`KMemCache`].
++/// Allocations from a sheaf are guaranteed to succeed until the sheaf is
++/// depleted, making sheaves useful in contexts where allocation failure is
++/// not acceptable.
++///
++/// Allocating from a sheaf is cheap. A sheaf is owned by its user, so
++/// [`Sheaf::alloc`] takes an object from the array of the sheaf without
++/// taking the per-CPU lock of the cache, whereas an allocation directly from
++/// the cache takes that lock. Note that each [`SBox`] allocated from a sheaf
++/// holds a reference to the cache the sheaf was created from, to keep the
++/// cache alive until the object is freed. [`Sheaf::alloc`] thus increments
++/// the reference count of the cache, and dropping the [`SBox`] decrements
++/// it. Both are atomic operations on a counter that is shared by all users
++/// of the cache.
++///
++/// # Lifecycle
++///
++/// Sheaves are created via [`KMemCache::sheaf`] and should be returned to the
++/// allocator when no longer needed via [`Sheaf::return_refill`]. If a sheaf is
++/// simply dropped, it is returned with `GFP_NOWAIT` flags, which may result in
++/// the sheaf being flushed and freed rather than being cached for reuse.
++///
++/// A sheaf holds a reference to the [`KMemCache`] it was created from.
++/// Dropping the sheaf may thus drop the last reference to the cache and
++/// destroy the cache, which may sleep. See the `# Context` section of
++/// [`KMemCache`].
++///
++/// # Invariants
++///
++/// - `sheaf` is a valid pointer to a `slab_sheaf` obtained from
++///   `kmem_cache_prefill_sheaf`.
++/// - `cache` is the cache from which this sheaf was created.
++/// - `dropped` tracks whether the sheaf has been explicitly returned.
++pub struct Sheaf<T: KMemCacheInit> {
++    sheaf: NonNull<bindings::slab_sheaf>,
++    cache: Arc<KMemCache<T>>,
++    dropped: bool,
++}
++
++// SAFETY: A prefilled sheaf is exclusively owned by the caller and has no
++// affinity to the CPU or thread that created it: `kmem_cache_alloc_from_sheaf`
++// does not touch percpu state, and `kmem_cache_return_sheaf` reattaches the
++// sheaf to the CPU that is current at return time. Thus the sheaf may be sent
++// to another thread if the objects it manages can.
++unsafe impl<T: KMemCacheInit + Send> Send for Sheaf<T> {}
++
++// NOTE: `Sheaf` is deliberately not `Sync`. The C side mutates sheaf state
++// without synchronization, relying on the caller's exclusive ownership. The
++// mutable receivers of the methods on `Sheaf` enforce this exclusivity.
++
++impl<T: KMemCacheInit> Sheaf<T> {
++    #[inline]
++    fn as_raw(&self) -> *mut bindings::slab_sheaf {
++        self.sheaf.as_ptr()
++    }
++
++    /// Returns the sheaf to the cache and tries to refill it using `flags`.
++    ///
++    /// If the sheaf cannot simply become the percpu spare sheaf, but there's
++    /// space for a full sheaf in the barn, we try to refill the sheaf back to
++    /// the cache's `sheaf_capacity` to avoid handling partially full sheaves.
++    ///
++    /// If the refill fails because `flags` is e.g. [`GFP_NOWAIT`], or the barn
++    /// is full, the sheaf is instead flushed and freed.
++    ///
++    /// This function must not be called in interrupt context. See the
++    /// `# Context` section of the [module documentation](self).
++    #[inline]
++    pub fn return_refill(mut self, flags: kernel::alloc::Flags) {
++        self.dropped = true;
++        // SAFETY: `self.cache.as_raw()` and `self.as_raw()` return valid
++        // pointers to the cache and sheaf respectively.
++        unsafe {
++            bindings::kmem_cache_return_sheaf(self.cache.as_raw(), flags.as_raw(), self.as_raw())
++        };
++        drop(self);
++    }
++
++    /// Allocates an object from the sheaf.
++    ///
++    /// Returns a new [`SBox`] containing an initialized object, or [`None`]
++    /// if the sheaf is depleted. Allocations are guaranteed to succeed as
++    /// long as the sheaf contains pre-allocated objects.
++    ///
++    /// The `gfp` flags passed to `kmem_cache_alloc_from_sheaf` are set to zero,
++    /// meaning no additional flags like `__GFP_ZERO` or `__GFP_ACCOUNT` are
++    /// applied.
++    ///
++    /// The returned `T` is initialized as part of this function.
++    pub fn alloc(&mut self) -> Option<SBox<T>> {
++        // SAFETY: `self.cache.as_raw()` and `self.as_raw()` return valid
++        // pointers. The function returns NULL when the sheaf is empty.
++        let ptr =
++            unsafe { bindings::kmem_cache_alloc_from_sheaf(self.cache.as_raw(), 0, self.as_raw()) };
++
++        let ptr = NonNull::new(ptr.cast::<T>())?;
 +
 +        // SAFETY:
-+        // - `ptr` is the entry that the slot held. By the type invariants, this is `self.ptr`,
-+        //   which came from `T::into_foreign`.
-+        // - As this method takes self by value, the lifetimes of any [`T::Borrowed`] and
-+        //   [`T::BorrowedMut`] we have created must have ended.
-+        unsafe { T::from_foreign(ptr.cast()) }
++        // - `ptr` points to uninitialized memory for a `T`, as it was just
++        //   returned by the cache.
++        // - The initializer is an `Init`, so `ptr` does not need to be pinned.
++        unsafe { pin_init::raw_init(ptr.as_ptr(), T::init()) };
++
++        // INVARIANT: `ptr` was returned by `kmem_cache_alloc_from_sheaf`
++        // and initialized above. `cache` is the cache from which this object
++        // was allocated. The object remains valid until freed in `Drop`.
++        Some(SBox {
++            ptr,
++            cache: self.cache.clone(),
++        })
 +    }
++}
 +
-+    /// Returns the index of this occupied entry.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, Entry}};
-+    /// let xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
-+    /// let mut guard = xa.lock();
-+    ///
-+    /// guard.store(42, KBox::new(0x1337u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
-+    ///
-+    /// if let Entry::Occupied(entry) = guard.entry(42) {
-+    ///     assert_eq!(entry.index(), 42);
-+    /// }
-+    ///
-+    /// # Ok::<(), kernel::error::Error>(())
-+    /// ```
-+    #[inline]
-+    pub fn index(&self) -> usize {
-+        self.state.state.xa_index
++impl<T: KMemCacheInit> Drop for Sheaf<T> {
++    fn drop(&mut self) {
++        if !self.dropped {
++            // SAFETY: `self.cache.as_raw()` and `self.as_raw()` return valid
++            // pointers. Using `GFP_NOWAIT` because the drop may occur in a
++            // context where sleeping is not permitted.
++            unsafe {
++                bindings::kmem_cache_return_sheaf(
++                    self.cache.as_raw(),
++                    GFP_NOWAIT.as_raw(),
++                    self.as_raw(),
++                )
++            };
++        }
 +    }
++}
 +
-+    /// Replaces the value in this occupied entry and returns the old value.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, Entry}};
-+    /// let xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
-+    /// let mut guard = xa.lock();
-+    ///
-+    /// guard.store(42, KBox::new(0x1337u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
-+    ///
-+    /// if let Entry::Occupied(mut entry) = guard.entry(42) {
-+    ///     let new_value = KBox::new(0x9999u32, GFP_ATOMIC)?;
-+    ///     let old_value = entry.insert(new_value);
-+    ///     assert_eq!(*old_value, 0x1337);
-+    /// }
-+    ///
-+    /// assert_eq!(guard.get(42).copied(), Some(0x9999));
-+    ///
-+    /// # Ok::<(), kernel::error::Error>(())
-+    /// ```
++/// An owned allocation from a cache sheaf.
++///
++/// `SBox` is similar to `Box` but is backed by a slab cache allocation obtained
++/// through a [`Sheaf`]. It provides owned access to an initialized object and
++/// ensures the object is properly freed back to the cache when dropped.
++///
++/// The contained `T` is initialized when the `SBox` is returned from
++/// [`Sheaf::alloc`] and dropped when the `SBox` is dropped.
++///
++/// An `SBox` holds a reference to the [`KMemCache`] it was allocated from.
++/// Dropping the `SBox` may thus drop the last reference to the cache and
++/// destroy the cache, which may sleep. See the `# Context` section of
++/// [`KMemCache`].
++///
++/// # Invariants
++///
++/// - `ptr` points to a valid, initialized object of type `T`.
++/// - `cache` is the cache from which this object was allocated.
++/// - The object remains valid for the lifetime of the `SBox`.
++pub struct SBox<T: KMemCacheInit> {
++    ptr: NonNull<T>,
++    cache: Arc<KMemCache<T>>,
++}
++
++// SAFETY: `SBox<T>` owns a `T`. Sheaf allocated objects are ordinary slab
++// objects that may be freed from any thread, so an `SBox<T>` may be sent to
++// another thread if `T` can.
++unsafe impl<T: KMemCacheInit + Send> Send for SBox<T> {}
++
++// SAFETY: `SBox<T>` has no interior mutability, so sharing `&SBox<T>` between
++// threads only shares `&T`.
++unsafe impl<T: KMemCacheInit + Sync> Sync for SBox<T> {}
++
++impl<T: KMemCacheInit> Deref for SBox<T> {
++    type Target = T;
++
 +    #[inline]
-+    pub fn insert(&mut self, value: T) -> T {
-+        build_assert!(
-+            T::FOREIGN_ALIGN >= 4,
-+            "pointers stored in XArray must be 4-byte aligned"
-+        );
-+        let new = T::into_foreign(value).cast();
-+
-+        let old = self.state.replace(new);
-+
-+        // INVARIANT: `new` came from `T::into_foreign`, and `replace` stored it in the slot at
-+        // the index of `self.state`.
-+        //
-+        // SAFETY: `new` came from `T::into_foreign` and is guaranteed non-null.
-+        self.ptr = unsafe { NonNull::new_unchecked(new) };
-+
-+        // SAFETY:
-+        // - `old` is the entry that the slot held. By the type invariants, it came from
-+        //   `T::into_foreign`.
-+        // - As this method takes `self` by mutable reference, the lifetimes of any
-+        //   [`T::Borrowed`] and [`T::BorrowedMut`] we have created must have ended.
-+        unsafe { T::from_foreign(old) }
++    fn deref(&self) -> &Self::Target {
++        // SAFETY: `ptr` is valid and properly aligned per the type invariants.
++        unsafe { self.ptr.as_ref() }
 +    }
++}
 +
-+    /// Converts this occupied entry into a mutable reference to the value in the slot represented
-+    /// by the entry.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, Entry}};
-+    /// let xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
-+    /// let mut guard = xa.lock();
-+    ///
-+    /// guard.store(42, KBox::new(0x1337u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
-+    ///
-+    /// if let Entry::Occupied(entry) = guard.entry(42) {
-+    ///     let value_ref = entry.into_mut();
-+    ///     *value_ref = 0x9999;
-+    /// }
-+    ///
-+    /// assert_eq!(guard.get(42).copied(), Some(0x9999));
-+    ///
-+    /// # Ok::<(), kernel::error::Error>(())
-+    /// ```
++impl<T: KMemCacheInit> DerefMut for SBox<T> {
 +    #[inline]
-+    pub fn into_mut(self) -> T::BorrowedMut<'b> {
-+        // SAFETY: By the type invariants, `self.ptr` came from `T::into_foreign`.
-+        unsafe { T::borrow_mut(self.ptr.as_ptr()) }
++    fn deref_mut(&mut self) -> &mut Self::Target {
++        // SAFETY: `ptr` is valid and properly aligned per the type invariants,
++        // and we have exclusive access via `&mut self`.
++        unsafe { self.ptr.as_mut() }
 +    }
++}
 +
-+    /// Returns a reference to the value in the slot represented by the entry.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, Entry}};
-+    /// let xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
-+    /// let mut guard = xa.lock();
-+    ///
-+    /// guard.store(42, KBox::new(0x1337u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
-+    ///
-+    /// if let Entry::Occupied(entry) = guard.entry(42) {
-+    ///     assert_eq!(*entry.get(), 0x1337);
-+    /// }
-+    ///
-+    /// # Ok::<(), kernel::error::Error>(())
-+    /// ```
-+    #[inline]
-+    pub fn get(&self) -> T::Borrowed<'_> {
-+        // SAFETY:
-+        // - By the type invariants, `self.ptr` came from `T::into_foreign`.
-+        // - The borrow lives at most as long as the shared borrow of `self`.
-+        //   `T::from_foreign` is only called by methods that take `self` by
-+        //   value or by mutable reference, so it cannot be called before the
-+        //   borrow ends.
-+        unsafe { T::borrow(self.ptr.as_ptr()) }
-+    }
++impl<T: KMemCacheInit> Drop for SBox<T> {
++    fn drop(&mut self) {
++        // SAFETY: By type invariant, `ptr` points to a valid and initialized
++        // object. We do not touch `ptr` after returning it to the cache.
++        unsafe { core::ptr::drop_in_place(self.ptr.as_ptr()) };
 +
-+    /// Returns a mutable reference to the value in the slot represented by the
-+    /// entry.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, Entry}};
-+    /// let xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
-+    /// let mut guard = xa.lock();
-+    ///
-+    /// guard.store(42, KBox::new(0x1337u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
-+    ///
-+    /// if let Entry::Occupied(mut entry) = guard.entry(42) {
-+    ///     *entry.get_mut() = 0x9999;
-+    /// }
-+    ///
-+    /// assert_eq!(guard.get(42).copied(), Some(0x9999));
-+    ///
-+    /// # Ok::<(), kernel::error::Error>(())
-+    /// ```
-+    #[inline]
-+    pub fn get_mut(&mut self) -> T::BorrowedMut<'_> {
-+        // SAFETY:
-+        // - By the type invariants, `self.ptr` came from `T::into_foreign`.
-+        // - The borrow lives at most as long as the mutable borrow of `self`,
-+        //   so it does not overlap with any other borrow created through the
-+        //   entry. `T::from_foreign` is only called by methods that take `self`
-+        //   by value or by mutable reference, so it cannot be called before
-+        //   the borrow ends.
-+        unsafe { T::borrow_mut(self.ptr.as_ptr()) }
-+    }
-+
-+    /// Swaps the value in this entry with the provided value.
-+    ///
-+    /// After the call, `other` holds the value that was in the entry, and the
-+    /// entry holds the value that was in `other`.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind, Entry}};
-+    /// let xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
-+    /// let mut guard = xa.lock();
-+    ///
-+    /// guard.store(42, KBox::new(100u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
-+    ///
-+    /// if let Entry::Occupied(mut entry) = guard.entry(42) {
-+    ///     let mut other = 200u32;
-+    ///     entry.swap(&mut other);
-+    ///     assert_eq!(other, 100);
-+    ///     assert_eq!(*entry.get(), 200);
-+    /// }
-+    ///
-+    /// # Ok::<(), kernel::error::Error>(())
-+    /// ```
-+    #[inline]
-+    pub fn swap<'c, U: 'c>(&'c mut self, other: &mut U)
-+    where
-+        T: ForeignOwnable<BorrowedMut<'c> = &'c mut U>,
-+    {
-+        core::mem::swap(self.get_mut(), other);
++        // SAFETY: `self.ptr` was allocated from `self.cache` via
++        // `kmem_cache_alloc_from_sheaf` and is valid.
++        unsafe {
++            bindings::kmem_cache_free(self.cache.as_raw(), self.ptr.as_ptr().cast());
++        }
 +    }
 +}
 
