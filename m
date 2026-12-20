@@ -1,95 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 25C93606A31A
-	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 19:37:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 67D77606A333
+	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 19:37:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HRveUOr0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TE72AooP
 Received: by kanga.kvack.org (Postfix)
-	id 357196B05B4; Sun, 20 Dec 2026 14:37:23 -0500 (EST)
+	id 68C916B05B5; Sun, 20 Dec 2026 14:37:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 32E3A6B05B5; Sun, 20 Dec 2026 14:37:23 -0500 (EST)
+	id 663556B05B6; Sun, 20 Dec 2026 14:37:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 21CD96B05B6; Sun, 20 Dec 2026 14:37:23 -0500 (EST)
+	id 552576B05B7; Sun, 20 Dec 2026 14:37:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 9E34C6B05B4
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 14:37:22 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id EE4BC1A0E8B
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 19:37:21 +0000 (UTC)
-X-FDA: 85565370282.14.DB785DC
-Received: from mail-yx2-f8.google.com (mail-yx2-f8.google.com [74.125.224.136])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 1EB5020008
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 19:37:19 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=HRveUOr0;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf13.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.136 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com
+	by kanga.kvack.org (Postfix) with ESMTP id 2A3B56B05B5
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 14:37:25 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 1AE0F1A0E8B
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 19:37:24 +0000 (UTC)
+X-FDA: 85565370408.08.B45A169
+Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 527BD10000C
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 19:37:22 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=TE72AooP;
+	spf=pass (imf05.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.132 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797795440;
-	b=RoMnhSlGAgcHE+2Z18UUNUS3tYvBlIlCiFmRUryGLNX5l1ugIPY6BbHl6I5WXNJA9rCCT+
-	SIqXCmSRl2YBOJ0u9BlKoPsTSwi0Znf5+puMzrcM7OS+Vy8xmW3OxzInIA1X8m8oCjaPD4
-	VZiKBX3BiuH9bpl0S4pN45Y7jlgXmws=
+	t=1797795442;
+	b=OvKovYNpyCYYxuWHFK9UusDIV0AEoVEuZlMQCXGuFUvSbPuTmPCCYQ9y+IwfS0Gw0btVA9
+	JwcWjS+yURJEhI169ZQ/BsRWdyyuh4Ee0UMZDigz//OfJbR8ACEL66eGCoC0hpJM94bS61
+	1Nq/jdxQEHZul5IfhXQUDsydIjXMrvo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797795440;
+	s=arc-20220608; t=1797795442;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Ox6ElnBhcGjx5k9Z1loOzMxPXSC0YFkuExfP7NZGFqY=;
-	b=Hs+i/7Mx3OZMhD9TKhue/njokqvSNJK8zVoG/kEolIk93rLKp0sAkuRihrg28TE6mPuhNy
-	oT95HL7qEo3ZyN8FmDsZ2rq9achKo8rmBur/zNnQGxSQv/N0aSOT/uMhlniYf+A0d6DnaY
-	mWFviffqpmICic1CjQFrbXzCF5vceSs=
+	bh=dM7LZEMphihD4py1rXmfXuy0XAMVgOJJjxPSirjtFD8=;
+	b=x5HP8CbEWu6iLXu/Dh3B5vG6m2KJiOmIQ+X8fhYQ0rkMfpF3EFO2e1qJeorVuVBywISBeY
+	H65Ihty+Lcm5IDP64MVupDRjWP11T78IywLrgU2LAKfH+JvVPsJw1Nt/tKYhsFgTX+Bw9U
+	GSEl0MBDJS24q5qhhdMowYcUoLEYB4o=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=HRveUOr0;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf13.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.136 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com
-Received: by mail-yx2-f8.google.com with SMTP id 956f58d0204a3-67eb1a27e56so1358650d50.0
-        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 11:37:19 -0800 (PST)
+	imf05.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=TE72AooP;
+	spf=pass (imf05.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.132 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-yx2-f4.google.com with SMTP id 956f58d0204a3-681e43fa1dbso501460d50.1
+        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 11:37:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797795439; x=1798400239; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1797795441; x=1798400241; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ox6ElnBhcGjx5k9Z1loOzMxPXSC0YFkuExfP7NZGFqY=;
-        b=HRveUOr0GsY73/Ilyw0N5bJrz3/ZcHFv8/9C8MRo82ss7FmSAyzv6ELKkTjrHkJPXD
-         D+mACXCLmm7DSkYdZ0QmZMItIlx4J5BK04QJiiA1rpLRO0uOdpeb9qbjQrzM/uAe5lgC
-         pCSzbfHVZcXzGTHDRh+g0l3XOBZsiLmk1uk58HiwHkskAgOr/Bse6mblzuzRK5BhJZjb
-         OzYM2WEcJn3ikRbVjlUbmuBC+eDTu54y6/mHdp4rZ8QKrgOWBu1L1wCvAOKfjK2MXz+n
-         /p9g3Qyzy3ShSFe5l0pebg0u6QxyBfa4QtOICkLa7fYlHADTNV2sbT2JYlwRKc89gQfX
-         RDSg==
+        bh=dM7LZEMphihD4py1rXmfXuy0XAMVgOJJjxPSirjtFD8=;
+        b=TE72AooPVbX7/r2qpEOEOouwxLMwqJgLynQLgWbQKLPErwh0O1rfeDZT/XpvowZBYv
+         Hv8eGm6a/NtwSZE2z5ZAOopHlSzJKsh6Y9QGMCh2fwRwnDgl6S+WjhLLepUnT+BooNKI
+         fTnockn802YlJbUjteNS4/kEON/oXkiO7K5hApRdSZyDHMxZ6Rwf58tvyHrWgvVyaZl/
+         OQ6N4QOzhYGMNNSrKMkmyZA52zYbRRBleLMYB3yhQYd0j7Axq7RQqQaeU01VDZa1Hb3a
+         Qv1kHDi2wetMNcLIFHogZyxByYffVDuvIKFDBOQFyUi+R2RtXHclRWMjiE6SUTY+v5I6
+         +lvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797795439; x=1798400239;
+        d=1e100.net; s=20260707; t=1797795441; x=1798400241;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ox6ElnBhcGjx5k9Z1loOzMxPXSC0YFkuExfP7NZGFqY=;
-        b=DQcFVmlggRe6Xswg+kicA6LThZOnVG34DPcCngZXH4qm25ccGAW1WzCG7PukrWi8F5
-         QC0b8Oap0UQMI7a+RDx3c/ALqjIA9qxuVOqINkA0hPGrFmE1B5KOWXyrL32JE2E0g/Y5
-         f+tpjCs4q3m9WPTMbOHh27GWrYeWGi0wa/UFAfZ3kTVLidjlRogfOu0cg7aNfz3LWcXW
-         ViB8g9wgQFWafvKyEB/fLLvWmwPY3L1xCsVVuW6N8JoRyUBxL2Noh48mgqJw+rtMwg+G
-         /+/ojzAq1O49UXuIlrqaVYYfq+Pe8A0tVg6S31NlfTVQOm7hcbFaaLMhLh8g1Aqgr5vP
-         1Jwg==
-X-Forwarded-Encrypted: i=1; AL+hErG4oFitxPEFficRRW4haKacXaCTdpElvHHcJE4zoEKr6kXILh8jFWTzknNs+gAKEvT1PfrIJo+unA==@kvack.org
-X-Gm-Message-State: AB4q+uHfZ3Jce/RNM0uyGvyIGLHf3vK7u8CBWT1g7aWeNEwWK2yr7Sgd
-	ui2e5PEd6w0MpHDm8l30bp5g7ttJmdjEg/ZL2VOwcYt3JXYqX9ehcZVVT5Hmhn9ECtZk
-X-Gm-Gg: AZFdTZfkY0tElvA3+J07wD76E4EK07Q00i4AjIqmWZyKFD1f6PpEW9BW6/z1k1+BmiW
-	4hXk90miUSeoZ4mZ18hHUkvNaRi6Gv6NBDXP7NXZGocI1PdX/soCcznIkOKYZKS2aocfDX0N9Nu
-	dvs0BYbmEWmT/BlvtJ6mbKklyS0EwySToKHtGgU8aAg9NMKpAGB9cN2g8us+IClYq3Xox0J37C8
-	Eu8DbcvsMTx6d90x/oCEruvrqxSZMbBTJSRDfDh7hVVWzrGx2vfwtIEC/W1E0Fy3R/CtzDG3pnH
-	xToQl6BGvgA/YCnDHUzqE7qTQPGjQM4XklarrPoDl3jKXXzVplrWwjNexeeuvxUaR8e+QFqVbPK
-	buJIjVthQayBQ3hX/HiZmHe2v11GTOKrf8r60IJZa+J7UqRHz3Laxi6tTKMojXKAT0juq91Ut0I
-	s/QD4z+xnxV7valxhy/r0PSDMb7jy80uZDBW+hDK5WzfTEis7bLyt5QeNckxxnSiXbxCzsyjIri
-	ps3kFAgSb6pJNL41eB5KBxUg0YHoJDoRysTjODFkbVD8M2ZYuH572EOZiDcVpwHEzDM+fA+UrQS
-	KYM9QkZE1LRYQhz2P4Cf1gx1ZIKxBCH0hIeM8sF0aMRo9hqH0kcvF7SNn5nDoqYZ0kZCwqdbJkW
-	pfqUiVbdBjBfx/AR5urGSyxl5SwmtN1egbeuTR7s=
-X-Received: by 2002:a05:690e:1202:b0:680:abe4:d19f with SMTP id 956f58d0204a3-681d9ef150fmr1992105d50.58.1797795439184;
-        Sun, 20 Dec 2026 11:37:19 -0800 (PST)
+        bh=dM7LZEMphihD4py1rXmfXuy0XAMVgOJJjxPSirjtFD8=;
+        b=iQQcBr2AOAYMUtGKWDeGe1W5iqrcurb6CgeVXZSDFvYQVG+K0JaxgZSSVlCgbk0ozJ
+         Ry88HdGoK0VhtCdgpnnn82diuCQI+K8/WXmpCuetRb/JJ9nVvvEti08gnl8bi9RBbS+0
+         5SDQJUYTAXiVpgln1KeVVy8+vTFU1+9j6Vlp8l8eOtBxXGD7Nf0Ay/GADzL3m7+0E5+e
+         oGnZv1bnyfJISd+fACLC03XxTrCMuPJcUhLK6iDnj1bQHVMGj0IhZUdntkttCWg21pYJ
+         fxyiQgPYt6Un1I1cO2RygxRD81/odcUc3EUt0tePCd4nIFkAhg5BajSqQj/BiZYw6MlN
+         tJ4Q==
+X-Forwarded-Encrypted: i=1; AL+hErFB0SO2lUfrssrcm5NwIVkYxOQ4SHPdhplY0iSPDSvyQJ4LO0FKIg6kluXDu3ri8Gtt6b1cqnrwWw==@kvack.org
+X-Gm-Message-State: AB4q+uGB08k+4rVy4olnCEOonRpeyWCkav7vw4wbqbdwp+WhNPGn7cJ7
+	Hq8RbD1025QzeYf4vG1voxyQ6rSnvpX5xH/+SrLIXmmrKk7zQz/ndH8=
+X-Gm-Gg: AZFdTZcb7mRW491Wfc2Y7ORVB506iWUG10szou7l56v9x1CK6TFU7/NR2+oywemgzwX
+	IMQ6Dqtg1brn1/u0l8jKEZyYBjvi/AuFrMiMwtLe2fbNAZp7Qk8iVojH5sCgHDE12Lmcy3kstj/
+	KyFbLdJWZb1TKxnpSKpgPEW8XhNo5YL5+TA1qArOeadEuSFA4CiYPIDghLYfnD9Ppq/3WRCDI8m
+	fMceWsb1WIsudsuRQGjY7xseugP93RMvu6Dr+ircHBdEFq+p3Keqla3Y6BjWpwxRLW7SZt+SVxx
+	Aa3Bv9AUzWntgIUahZC33KW6C/yW5c/87GDseyFIFDKcKwXpiAZ2mMk5MhPkebO4V9yXPpP4l1u
+	i4vX1aPKC1T6y3zSI29F7WxM96O5r+ffH4JaV3Ab6/UUALj92SKhWUTW82WDygiocOpqqM6nTFW
+	OZbKXHqmesWT4J7QiycwxE1X6ZqeBQgeQwzxsYzXuIWfcGbWxTEwnzvy1nQNImSBnAoWYA6iZbw
+	ihXJ1hsywnMpOpv92Ru+OVTCO0zNHpoF9OON44YYx+UTFB7Y8pgOFLk7v5TZ7QGRjZgEK2hSX59
+	3Lh7Y19rj9R2Y3hTWdHc8y8RE6V1SSUcO57SQzSyiBMSYrG/xrCRPdwZdtYFwt9e0eFtD+CcXia
+	r1+gEPqbsJ4lghPiccg==
+X-Received: by 2002:a05:690e:1182:b0:680:ccaf:a09e with SMTP id 956f58d0204a3-681d9e7f85dmr1576164d50.45.1797795441343;
+        Sun, 20 Dec 2026 11:37:21 -0800 (PST)
 Received: from localhost.localdomain ([2600:1700:4577:1050:7817:66f8:a09f:a372])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681e6d0e23fsm1226029d50.14.2026.12.20.11.37.17
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681e6d0e23fsm1226029d50.14.2026.12.20.11.37.19
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 20 Dec 2026 11:37:18 -0800 (PST)
+        Sun, 20 Dec 2026 11:37:20 -0800 (PST)
 From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 To: sj@kernel.org,
 	akpm@linux-foundation.org
@@ -97,9 +97,9 @@ Cc: damon@lists.linux.dev,
 	linux-mm@kvack.org,
 	linux-kselftest@vger.kernel.org,
 	Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Subject: [PATCH v3 1/2] mm/damon: factor report queue helpers behind an explicit queue argument
-Date: Sun, 20 Dec 2026 11:37:12 -0800
-Message-ID: <20261220193713.65239-2-ravis.opensrc@gmail.com>
+Subject: [PATCH v3 2/2] mm/damon: add KUnit tests for report queue behavior
+Date: Sun, 20 Dec 2026 11:37:13 -0800
+Message-ID: <20261220193713.65239-3-ravis.opensrc@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261220193713.65239-1-ravis.opensrc@gmail.com>
 References: <20261217205845.42772-1-ravis.opensrc@gmail.com>
@@ -107,19 +107,19 @@ References: <20261217205845.42772-1-ravis.opensrc@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 1EB5020008
-X-Stat-Signature: i7w1kqgi6zikb9ainwk3r48g6j6ba4bt
 X-Rspam-User:
+X-Rspamd-Queue-Id: 527BD10000C
+X-Rspamd-Server: rspam03
+X-Stat-Signature: b67ebueoyi158amuu3fjydwiodds11g4
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797795439-749069
-X-HE-Meta: U2FsdGVkX1+S7m7/ItYZQ1NUE3lS4rjcW+iziz8H7UeLzyg4w2gSNo8Hs8hnBRkcym/kY2psgxUzio3aG0wU+HSB2YF2K2d/OSk/n7hEiGvKEQxOnzNuM6VKuLbQ+7ojq/ITj1Yf38Y93QWvD//8EadnQw++2PNju8bdxJ3ATuL48xCos+PiEN7fz3WBU+7IZOCavTo7RIshozkKPj225r/2AAsP6ADctRSl5d7gxBECgBwmUrHQ92HJ+WodTvCP+SN5GI+KoPc5JMkXX0zu9fU74fxD9ls9sbbfvyHKDk+KQDl5lMRGT++SGmZe4oHWdm2/JraDMsZQiXNj2g3Y+WlGXy2Sh1QbhzrQW6AGcn+jd5Ut4C3sWhVgEyFX+78vslB0xdeIU7sI128SRPPuK7nWUPpwwQ405ZwBpVnVg7pwqMxwfGo2d4wavC0ZaNjnZ5V58lpuRIiV4exA7cKdRHiygVl0Zp/dtE4tm3EMm8AU5/ex1XyGNSTlqMPUK4Hm0FzBwyMzjXHMb7zxPapDYhcMQ5n559RtMzN6doQQDn1qFFjEGu3vLI1cEPJI49LvBLVbSRpVg1f75SAXltOsHUIXi7SfxGLi+7JEEbJpCsQNEejUKbRnVrk+JxAJhSHdKKATu7enfUkOuiGsNdCbt9yHwoC9mwm4zkOLAsC9It3u6EgYcqaE00675xTBzi1J1g08MvJG6/Y3907XlRrPjODfqr1HO0o/fLijv6uLdGij4DfLrtyn1nzOZBopoVek7pyWgVgLS40iuOOmvnuBz1jQkq7MhcfyKD2wzCl2Ys0FWiG/xK7DlYDe7cJIpBgKfc+DBZ/iJR/J0XqLJqbxjox9TbLxDgdjqSqPbNujCqUOO2Dcr2O48YN/EQlkcBKQbbQ3alPgqV5UTce52OT/biwfxm+QhqwEtrsDSvQUT40wUVO4fessj+3Cd5kGyHmnk5V7ZSYS3B2U2VjcNxv
- jTw4XRLk
- cevZiUvKVIXxTHgQs1FAXlrPpyCBiiEhtBqBH1MubQJRxPj4J1iKT20VGl6b1JNV6Gi0g/JAFSo5x3gAc++BPB2h4AmLbhgtBwugR8H/5ojdKCubPbNRebl+T1SjtVwm9fRH8DAYVv7hw8sWdhBvbd6KvHrerX9GwxTORtkhTG24c29gXPLwdWPs+cPtdHUMtQgaWDi+4yUyH2RMmLB0H3i/j2fY8I+/TWOLChytIFZxqLymjyR2JFHlLTwRm3t7Kve5iHujflTcxRvKe4xLQLasuG4U9mxpbkXyDSHDG3fZ0uLhnSHTshiF20BSbjWYoEmLIZE18T7z5ZMpufKraFbKQWGJHTDdxhH9iJ4hStO5QCjr5yMFgk8bUQuVG3TJV9O8lEKlIuUNMHJByR5nEjlNcrKeyHfmJfmT0E0rgXRbjvS2RVAJ7lChfN0Nt1rwB/kMgk/MRZIpEwCV/97SuvuxA+Rv/vG+un8PZwosNz51+Q+r+M59h0jHWNtcltAXOYLZU4Yh0TK2mS7URfKy9pY8La7jJK4HXCsOScRwIa0oFQneXOZ94fo8Ue+oezbLKsVX/c6nXuGhvNcBqfrKfuAo402aVX7WaNYrApjvX9FZmJyxGnNezW3RsuzIb9NA+K1+mfJ/zwn0zxmQ0a/r5XtAFhBWjBpG/Z+2gFv7KxdZFuPtnpjcBRxGA61n+uiBalk533SIJw6oL908=
+X-HE-Tag: 1797795442-282271
+X-HE-Meta: U2FsdGVkX1+j9r/rU3wdJQcfApbJ5hQ94lveYi6oZPEGUpjwL2Szlu5A34ecBYKzZzPHccxmXrFbtHr1Qr5TV7heYoaWQRBBq3NafRDbivs/MwNqiUHCUQGpbbygAnOvUDxiZCV0PtMQTjJz3UWIPk3G4Rgbw9AY0uBYrjDq+7vRhxIDGbAYA6OuLKDr3Gy9j+EsDzyAWjRu8zBnM8WSvta3N4AhteS5xb3ANE+mBLkfDWCJIB6+XyDy8COd/qZxEKYyV8GA71cQ3ymuIqDG4TBWh0j4XoaB3pxwNmphR7wVeuedDsyNZ+x5qrYWZ78WO35G4xkdkJjiqrFJOmOjPW1HfBjLVB2Bdf6x0dF5J/ztuGv4ZmChUtri+MZ1mcBDnycZ+aviWZpAJ8WQmiAkD+tb6F2EwkzFxea7VZl0jsyyyqMBsmRlQGPbev86qPbheLPXQm0NnzP4DlykaFDq0/dkP4Hs8+iMXVhJa1wNPCT4NqYbVVE+U9+5QYcWh7y1HMUmLBFbH6Ei6woRcYqoF1WKDuysjzwcbsl9xI1VHt8RK55H6cJ/c/YQSnaDWY3ZYtOSlbAhnZuaAlqpfJflyQprQbGzvVoC7nPvEscNHNlzpKht2QIROZY+zOxWRBKhN3WNBvAJxbwTFMXQmyurh0Dd3t6wqZttlT/z7RVkM1/k0Dl9qxh/tsz3XUC2q+yk7FusgHlZlKgZ4ij8hBJOHFxLg1HbbpLoiSqVBrd9//6NtMvgEjx80oy2t3lUE952WDtyPLLKnWIbG+bBY579uoNrJNtxN5geQWX+qbKgGBwKrgj3ITZHOvSKVqOUwJTG/3HbKy+4yaEQLloyumITfO/wIY6WG9aEVzbdv4dnh/7ufq8SgSbHLKLXJGHjHJcneUrwhpQAh+4bcr5COMXG+uvSKsro/1/OOZoOfkuXrtD1ohSsoJt/SWuGKNa9vHZJ3ZZwDVJFtEZSLKcfOnH
+ ddutR1ig
+ 0hkhIKSf/PchNZDZDZaDWV7OO3qMB0JgylyAxet/dUR0gIMHFJLfKk4v9br9tJFvciijcv5LNCL6drXz4J/Gvn73hAU7/enNBkvMihbpMLVuHx8J/nJMRGr0YPLTzvub8wgIyx+IXvrQRUwo4LZ5C0STR/cjkYoSSZQP5aAlLfWv63oIRPSFSKUFujxv7+ZOQ9nv1pvokbnl2nBwj9B89ZTlvldPmi8G6YNHcwhemXl1LIondDKEHepY1DkEsrdYGY14jNJhKV07Q1xOP3w4TvTclfjyEVyis6ebgK2XfaFE37tX58vBUk6KNipXDuii8jJa7rmv0bxJTwEztoF91ZuYW2KPmVua43MpTRHSYdiLao3N0xRjpI0IeKeJlzrielaxKHXyDqm+t2zCiw4XP8RMj/CTArpZ3V5gN99TxZK2sGYXRP0vrJ+NpKF43jt1YUP2z67FJe3AFL4y60rQVkcq9im/Haie5GelEZI6q289wWOLAmYYfRcywJKG9y4Uh3mknoPYUF2Npax31xMvEZufq3quGu6RsL+gtmmKs+KsJjOtz7c2pD3kvu7EPEjChNcVPOjcBaeLNJ5Y92bowg0PtSna+EW1cF4iTRUMVd5OjIk2Akr715/HSPXbZszFO3u9i44dlbdukkTs3OgoO9zVN5di/p/FYUviMQPKpTxdG7M0l2mZQdhxXvTibUVJw447UQZBa+z0N3AA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -128,105 +128,79 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Report submission and lookup operate directly on the global
-damon_report_queue instance.  Unit tests need to exercise queue
-ordering and wraparound without disturbing active producers.
+The report queue lacks unit coverage for timestamp cutoffs, ring
+wraparound, and busy submissions.
 
-Extract damon_submit_report_to() and damon_report_exist_in()
-helpers that accept a struct damon_report_queue pointer.  Keep
-the public functions as wrappers around the global queue without
-changing submission or lookup behavior.
+Add a test using a private queue to cover zero-based ranges,
+timestamp cutoffs, replacement of the oldest report when the
+queue wraps, and -EBUSY under a deterministically held lock.
+The private queue avoids interfering with active producers.
 
 Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 ---
- mm/damon/core.c | 48 +++++++++++++++++++++++++++++-------------------
- 1 file changed, 29 insertions(+), 19 deletions(-)
+ mm/damon/tests/core-kunit.h | 44 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
 
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index f0506aa22b28..bc0ed0b9939f 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -2697,22 +2697,13 @@ struct damon_report_queue {
- 
- static struct damon_report_queue damon_report_queue;
- 
--/**
-- * damon_submit_report() - Enqueue a given report to DAMON internal buffer.
-- * @report:	The report to enqueue.
-- *
-- * This function can be called from any context including the NMI context.
-- *
-- * Return: 0 on success, negative error code otherwise.
-- */
--int damon_submit_report(struct damon_report *report)
-+static int damon_submit_report_to(struct damon_report_queue *queue,
-+		struct damon_report *report)
- {
--	struct damon_report_queue *queue;
- 	struct damon_report *dst_report;
- 	int lock_old_val;
- 	unsigned int tail;
- 
--	queue = &damon_report_queue;
- 	report->jiffies = jiffies;
- 	lock_old_val = atomic_cmpxchg(&queue->lock, 0, 1);
- 	if (lock_old_val)
-@@ -2731,23 +2722,26 @@ int damon_submit_report(struct damon_report *report)
+diff --git a/mm/damon/tests/core-kunit.h b/mm/damon/tests/core-kunit.h
+index fdc2ac51ccbb..323bb0280404 100644
+--- a/mm/damon/tests/core-kunit.h
++++ b/mm/damon/tests/core-kunit.h
+@@ -2556,6 +2556,49 @@ static void damon_test_phys_addr_over_4g(struct kunit *test)
+ #endif
  }
  
- /**
-- * damon_report_exist() - Find if a report of a given condition exists.
-+ * damon_submit_report() - Enqueue a given report to DAMON internal buffer.
-+ * @report:	The report to enqueue.
-  *
-- * @report_type:	Type of the report.
-- * @addr_range:		Address range of the report.
-- * @jiffies_old:	Oldest jiffies to find the report for.
-+ * This function can be called from any context including the NMI context.
-  *
-- * Returns true if the report is found, false otherwise.
-+ * Return: 0 on success, negative error code otherwise.
-  */
--bool damon_report_exist(enum damon_report_type report_type,
-+int damon_submit_report(struct damon_report *report)
++static void damon_test_report_queue(struct kunit *test)
 +{
-+	return damon_submit_report_to(&damon_report_queue, report);
++	struct damon_report_queue queue = {};
++	struct damon_report report = {
++		.type = DAMON_REPORT_TYPE_USER_REPORT,
++		.addr_range = { .start = 0, .end = 1 },
++	};
++	struct damon_addr_range first = report.addr_range;
++	struct damon_addr_range *last = &report.addr_range;
++	unsigned long first_at, last_at;
++	unsigned int i;
++
++	queue.reports = kunit_kzalloc(test,
++			4 * sizeof(*queue.reports), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, queue.reports);
++	for (i = 0; i < 4; i++)
++		seqcount_init(&queue.reports[i].seq);
++	queue.size = 4;
++
++	KUNIT_ASSERT_EQ(test, damon_submit_report_to(&queue, &report), 0);
++	first_at = report.jiffies;
++	KUNIT_EXPECT_TRUE(test, damon_report_exist_in(&queue, report.type,
++			&first, first_at));
++	KUNIT_EXPECT_FALSE(test, damon_report_exist_in(&queue, report.type,
++			&first, first_at + 1));
++	for (i = 0; i < queue.size; i++) {
++		report.addr_range.start = 10 + i;
++		report.addr_range.end = 11 + i;
++		KUNIT_ASSERT_EQ(test,
++				damon_submit_report_to(&queue, &report), 0);
++	}
++	last_at = report.jiffies;
++	KUNIT_EXPECT_FALSE(test, damon_report_exist_in(&queue, report.type,
++			&first, first_at));
++	KUNIT_EXPECT_TRUE(test, damon_report_exist_in(&queue, report.type,
++			last, last_at));
++
++	atomic_set(&queue.lock, 1);
++	KUNIT_EXPECT_EQ(test, damon_submit_report_to(&queue, &report),
++			-EBUSY);
++	atomic_set(&queue.lock, 0);
 +}
 +
-+static bool damon_report_exist_in(struct damon_report_queue *queue,
-+		enum damon_report_type report_type,
- 		struct damon_addr_range *addr_range, unsigned long jiffies_old)
- {
--	struct damon_report_queue *queue;
- 	unsigned int idx, nr_read, seq;
- 	struct damon_report *report;
- 	bool found = false;
+ static struct kunit_case damon_test_cases[] = {
+ 	KUNIT_CASE(damon_test_target),
+ 	KUNIT_CASE(damon_test_regions),
+@@ -2604,6 +2647,7 @@ static struct kunit_case damon_test_cases[] = {
+ 	KUNIT_CASE(damon_test_call),
+ 	KUNIT_CASE(damon_test_phys_addr),
+ 	KUNIT_CASE(damon_test_phys_addr_over_4g),
++	KUNIT_CASE(damon_test_report_queue),
+ 	{},
+ };
  
--	queue = &damon_report_queue;
- 	idx = atomic_read(&queue->tail) % queue->size;
- 	for (nr_read = 0; nr_read < queue->size; nr_read++) {
- 		if (idx)
-@@ -2776,6 +2770,22 @@ bool damon_report_exist(enum damon_report_type report_type,
- 	return found;
- }
- 
-+/**
-+ * damon_report_exist() - Find if a report of a given condition exists.
-+ *
-+ * @report_type:	Type of the report.
-+ * @addr_range:		Address range of the report.
-+ * @jiffies_old:	Oldest jiffies to find the report for.
-+ *
-+ * Returns true if the report is found, false otherwise.
-+ */
-+bool damon_report_exist(enum damon_report_type report_type,
-+		struct damon_addr_range *addr_range, unsigned long jiffies_old)
-+{
-+	return damon_report_exist_in(&damon_report_queue, report_type,
-+			addr_range, jiffies_old);
-+}
-+
- /*
-  * Reset the aggregated monitoring results ('nr_accesses' of each region).
-  */
 
