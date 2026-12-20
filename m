@@ -1,102 +1,107 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE26A606A332
-	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 10:21:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6DA9606A68C
+	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 10:29:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bakEi0Sr
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vzkKy5E+
 Received: by kanga.kvack.org (Postfix)
-	id C475E6B05B1; Sun, 20 Dec 2026 05:21:44 -0500 (EST)
+	id 8AD2A6B00EF; Sun, 20 Dec 2026 05:29:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BF6F76B05B2; Sun, 20 Dec 2026 05:21:44 -0500 (EST)
+	id 85ED06B05B0; Sun, 20 Dec 2026 05:29:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B0CFA6B05B3; Sun, 20 Dec 2026 05:21:44 -0500 (EST)
+	id 74D2E6B05B3; Sun, 20 Dec 2026 05:29:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 8958F6B05B1
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 05:21:44 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id F1EE740536
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 10:21:43 +0000 (UTC)
-X-FDA: 85563970086.14.948408F
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 4F7FF140008
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 10:21:42 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bakEi0Sr;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 4C7C46B00EF
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 05:29:26 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id C46291C4C41
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 10:29:25 +0000 (UTC)
+X-FDA: 85563989490.08.66A1473
+Received: from mta1.migadu.com (out-208.mta1.migadu.com [95.215.58.208])
+	by imf06.hostedemail.com (Postfix) with ESMTP id B3816180005
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 10:29:23 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=vzkKy5E+;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf06.hostedemail.com: domain of ridong.chen@linux.dev designates 95.215.58.208 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797762102;
-	b=tBg/HxwFAUmiD2tp7sHXlt4eNNXJ2JjRfzNS5ckLvX7SS9jWB347USHnx6HrVVkNjTSpxW
-	n9EhwNUHWFa6p0IAaYMXdLgMe9/7T4NwO4Z7EumypWvWpjpx2o8PLYYnZgcSBtmVGOCjFF
-	VwOmBn7QHuPJCopdMlbuWaJev5r2Pm8=
+	t=1797762564;
+	b=FHsnMNFJFnq4wL5ASPY/oPS/1ugx04N0pqi90usIbBthnKouU5/LH6aa4e5WCdE+Rt3FMy
+	nrch2Fii2MAE8iXIsoAc1JJAE3v982RiYEBNxS+avN/ZU7DpFE2TQIqSZQvLGhveNvpzlX
+	9pEubMxN1TKlnVSH4JATs5zNeOIzn94=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797762102;
+	s=arc-20220608; t=1797762564;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=mp6m9LdBQGQqsqwXPKNHZF2Pfw6CxuuXCmdwIHQTIdI=;
-	b=1bGgm79XKrpnfw7fn3ncxca5bmIkgtiPCZwRORhB32KN1xzHSgV4D4QU9QZtVSvRcm1kiv
-	nDzymKKeKYfjuQgirKZvjL15PCHoXUaRUV57TOi7pLMGk+EK5MRtvqwh700jZPuZthKtrY
-	v3cjabo7F2yiKh168lmqIOa8zUSObsc=
+	bh=Oc6AcrXQv9hhQcFjfq+8jpHWUTBIeHiMbp/V/H+X1qc=;
+	b=WqdceKQAEK9AAV79fdVPpbcFGVb8v9AD4vidIhqMBq78s71ynSFU1wHhrxykid3ieobam0
+	K2NtBz2fMFarSks5J6fixMUY8DhsljM3wBjjpgIJMd9faO/mw0VPP/PPdfCTFmr5AJSkCr
+	dw83bKWo10kZjV1YC6W40qlruvBdrBU=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bakEi0Sr;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CFB40611AB;
-	Sun, 20 Dec 2026 10:21:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6433C1F000D9;
-	Sun, 20 Dec 2026 10:21:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797762101;
-	bh=mp6m9LdBQGQqsqwXPKNHZF2Pfw6CxuuXCmdwIHQTIdI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bakEi0SrylymUjDw55gTuGAelePERpmku6CBdADi3jRqINujcw3KnlVSSgNPo95Kb
-	 Ih45lHy/4QzgrBf/fuIxSTvYm+6TRc9twviP1wNdOdBg4+pKjbIBtv2TnoYOUWkwdp
-	 7yLQDImP9VKsZZYS5cRdPNHO1p61O2gTVjdC464/JXTashT3f8Rww9ykOUAoPhrW2n
-	 MB4H9KvkqRPC9P4r26SHj17pr4l/2vZ2WfSiJzpvzt6S20d7bX0MsRvQPUzK8ycbG7
-	 DqL7vxl463lde5hOKP6QllaZ7CpRZInfbMV3OycQ+TU3juE1TuHehtMIbu5ubjASbq
-	 Ki6pnqyNwLDMg==
-Date: Sun, 20 Dec 2026 12:21:33 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Seke Kazuru <kazuruuni@gmail.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	Alexander Graf <graf@amazon.com>,
-	Chen Pei <cp0613@linux.alibaba.com>, kexec@lists.infradead.org,
-	linux-mm@kvack.org, devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org, regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] kho: restore the linux,kho-scratch device tree property
- name
-Message-ID: <ayesLWYsZz_OB3H1@kernel.org>
-References: <20261216102159.1434-1-kazuruuni@gmail.com>
- <CAL_Jsq+3MBrU14r+Zr1XvvqHc_0nSR-+sAPWCQ0q-7xree9L2w@mail.gmail.com>
- <CAJATrkyeXgE3Ghqv381xzv-Sj846pB9eet=b7YF_m0eyB0Pf9A@mail.gmail.com>
+	imf06.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=vzkKy5E+;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf06.hostedemail.com: domain of ridong.chen@linux.dev designates 95.215.58.208 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=fJ9+mLvB5hkf7JscA5AgoBgplhajwvMqftin71Geu8w=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797762561; v=1; x=1798367361;
+ b=vzkKy5E+VmA8xCOVVXuuoUo7C49NvyQGFakZ2coRjLaw4sgBWUDchkcg02vPu3rc3jC1QG5V
+ doKYjBfCaPea5US7+4MGoi/puWd3r+cvnRkN5QU0o/uMQPJ4IF1bb9vUkmLszgZgeOsu1VhOE/I
+ kA5EfP81iGw0xmKJEG2YxDNE=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id d2501ba63a2c3c7e;
+	Sun, 20 Dec 2026 10:29:21 +0000
+X-Mizu-Trace-ID: d2501ba63a2c3c7e
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <2816793f-104f-4366-9fab-7cdc82941781@linux.dev>
+Date: Sun, 20 Dec 2026 18:29:11 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAJATrkyeXgE3Ghqv381xzv-Sj846pB9eet=b7YF_m0eyB0Pf9A@mail.gmail.com>
-X-Rspamd-Server: rspam04
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mm/mglru: clear the idle flag on folio accesses
+To: Aveline Noir <jm5905938@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Axel Rasmussen <axelrasmussen@google.com>, Barry Song
+ <baohua@kernel.org>, Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Baoquan He <baoquan.he@linux.dev>, Brian Geffon <bgeffon@google.com>,
+ damon@lists.linux.dev, David Hildenbrand <david@kernel.org>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>,
+ Kairui Song <kasong@tencent.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Lian Wang <lianux.mm@gmail.com>, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, Michal Hocko <mhocko@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Oleksandr Natalenko <oleksandr@natalenko.name>, Qi Zheng
+ <qi.zheng@linux.dev>, Mike Rapoport <rppt@kernel.org>,
+ Kairui Song <ryncsn@gmail.com>, sashiko-bot@kernel.org,
+ sashiko-reviews@lists.linux.dev, Shakeel Butt <shakeel.butt@linux.dev>,
+ SJ Park <sj@kernel.org>, Steven Barrett <steven@liquorix.net>,
+ Suleiman Souhlal <suleiman@google.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Yu Zhao <yuzhao@google.com>
+References: <20261219-mm-mglru-clear-idle-v2-1-a582530ed932@gmail.com>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <20261219-mm-mglru-clear-idle-v2-1-a582530ed932@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: dw9mo3fdrro1g479uhxpyj1joefjwftu
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 4F7FF140008
-X-Stat-Signature: 8zgi96hhh5wzkg7zyzn4aw4cxq5bcwzk
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797762102-451886
-X-HE-Meta: U2FsdGVkX19EgkMKoa0Tm8esGXfv+T6n2Vc4o1UPjUzttEVCvv1FN4MJXxoH3Kyn5Tr0Nzl3ooEEptEBX3IBYMQtOZJlZ18LzU0Do7EC6S1CUHheNgijwPEOeAXvQBBXKh6b2QWgAOUPklp6otoddHYRi1V+dhyA8vBGFQ/b4m6v8n6juJPgSwDTyr7lSiSZLgYW+taxurJYSVFPbw2l6c7wW0kakvFKPNHlNNRI3c0bG4+2T6vV1cSUk01NJwCNVRPLYG8WhPKMJE03kbOMltACZ9WyHW5DoI87WBvqddNL8BdozF1Euq9DkrdoLfN38AR5bhZsi9KkUxaJMgcGpKLnlsHEbQb9STY97I614f4XKAtFYTfOItztPKueIK6RqeVX+XFYtd3Ins6r+/sJnN2Xf+6Q4J2pck07E965j0JfvD+nxx+SLdKdGavgsCT5LYTuEoWv11C2B2tcQReiK7lHk4imv6lqXF+ZxvNncKftqyflAhvy5mdfUDLG+Nox6c0qfqaWsnSw0/c1NcEBf8OglAvmRjF/Vk6ehfnEInXu/EBRAaN+46y9nz1cY0R63S1zKH+pcpf896R9SJkxIBjVeYX/2mXv5MCDoli2osGkbBX92IMkgErMlejIWnPKGaBxcpcWtRWcAfy2GcoU0MfiQvwsEmGhvNr4axVap97vCfekVX5Uwbao335ToOSzFFspkeEyAAK0z5zSiZ4rl69YKGC3RK6NCCFMTnsWnWZFp4UTcJmpsD6RWjwvsZ+3uMpyIPIvtgnoD++1wCOya0QPwXz5qg7uZLVOsQiFuGaoWbjVm2iKM0sHCEIiiMCyo0e6hkkSFT/wskQGOgckAWPExwlK2iTFVeVHvAt1o6qwjWzj22ZwLNw8ujzoQ65uhqmKU7Nw65Fg6aTR7DHx6PydWygMozb/4pg5L4BWFhUHqRvXB3GK7DMo8dZGbE1f+xa+WWmnjSA9JQVl0Zl
- DiUms3OL
- ItNL78P9L2qIURW8QpuMGVq0lTraFAoi6JB+U/r/lntkXC6978zUbXHwJ27SW5e6niOA0YZumrZ/O0uBeDnJFM0voL2LNhB6lh/KP49iNUEF/akfa2zll7twtTBfRLyOU1x9nwumB1VJuSRdd9UPKxxi7uyIEftRLZNmV+qNWTbNBp8Jb2MbQOPgloS/O4X+Vww4eFQvZI5fYnpkFYfonS7D+/SJtAJXs7iR+/NMMCiY8VKBK+Ph4UKk/5Q0Z5Kohe0P8z0j7bq2JFLjAK0j0QuJzKw2JbLcUL3rBT82nN96Ip209hj5RlHA6ZfIZZA0kdu1HnIea8IINYTrMxKsEZFLwmRgHOVWvLJNWBXNU+LaOjXy1Z+zZduCtaojXMd2qsnVby2cZBRTs5UOp7rCEjU3wa+82kP+M87KT9NZmweSWSdSJ6+urGeMHBrvN4Gdqq6F/WrBrNmdMbQ3+bJ0OWFlELWDaqlTTDyDKA5RIybq5HtR0/XUAtBhoswpRs2QCB4qZW0uyAHZf5eLy0odYsxS6VwFXG/0lMI/A0z0JbeXgeuU=
+X-Rspamd-Queue-Id: B3816180005
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797762563-159839
+X-HE-Meta: U2FsdGVkX18RZnr5UTEE6RAMcnHuoPqVKH8GLYSj18E05EA2/UKYurBNFipKn+Ug/n0OoMJf+uXtz2ZQJwm0YozvYR9WSk701AHb2PIUQ7UewK1l9txlhK3UI0ct2KMbO4LPVgxMNZAymJthTI71LeJQE+v3Vl3J9BJYP53SMi/30JTz4Scm/tztAa8yMUg/3mRZVocKhcL1dkyLzCsbT/IJt+PjaPn4664DBXURc+Otakq6vVQRKZLmyvnuUkYI1GTbgkTXJS5MLGBui2ehREdHBoBYFd464s5RHwx0znvDB3RGnBXIsKfBG1Aq5gBl5aTmpxZcHzB6nG8ogNqIY12hFgXj4jOj+wI2kajK6ePeICZWJ0TRuDFGfHEM5jNJj++pZE+m7eUj0IGD0VRmhxyK1xdCFovWFDJG/d0eePIGUqu7qaAobKdt49ZjjSdTQcLK7JJWL59ClJblq9p+9m/06Wp+wuZG5Td/bMCgLYrDugDT3a83NDI+yCarXpMPl87jsJTcXhlaAlkwHCD8n+KmH2fnhNVw+X4Z4NekDvnph30oqJmcYe4annquuBbzJQNiuKi9keo/5vTmhTNlODp7hYmBhV1PMGNwzF/otoavSyIjJrLFXk0ptWDCa+ffAA/Q0MzAAb6cNVno8w6jQvIdh/duISb4GtA5F4INFBFYgHUbK/hme5KYC8ZDVJ3CU93EI1sKQWjg88UpWEnZ5Fjnvb624X8o0LhP2YOsNufjoiu8P29WeEDC08nNUhxLw9zjPbR7VyrXSbi1+yT8sqOjHUC6P6s05Qfy8v/paD6c4SQ4tnNYYczpe91FlWIml692DmprJt8TjivX4qYQthtWwj1xnOWzr3BAdqez+CnBuB74UW7NaO7mGIHI3Jez8ZFaljYCQS4Xt7JG9o4BwyzFcaKgSbxUDeZsb2dANRZ7Qk0JgJlJue5tC17P6DcV8AMLJPWXYgMDp4MwXC6
+ QxFVxVgx
+ Av49olrQ/A6dD5PNGTkI87ZfeNZvyxIdn8g7myqZ0DolO0P4pEszDDjbknfUKnkOxCjaYDauTCJnKk1i7BkMD1XhvkNnDPjC9PJs85Go+pL5v4IsqelEPZmcV7HO7Nm0SPGXZY4xSwm6mfdbjlNH96Ulc/pRcxyX0aXRMs5Z0FsnTSki0LfqhqGTzpXOEQF2qD5vJ8n5F4n8kcjxath0lS42UNjVVi2oiz6u0B4BBVpiqT4CJrIQ1GbLqvnNKTB3WKPr3rJ/fHmICdqVEo3uQ7jz/Ztio4iqoPcZQQXsF7Z1GyZ3YdYJX+2GY9UqD2tu54AcPGZrbqP6DyaEwbxFXuF5G8VWZ1H4vO+YpxMuJ6ghRVwy44hMIhHW2/8eM3Cgbz1FbtIngV4oZ9dYpNfmq3Oa1NVfO3pLmxRMKscCbsfa/6YVYq39CuHFAmsZmy1d1PMgDqSqFtTvDpdGd8Oeb9HQKew/PkE7nr8030O2F58ct1/hnPVGBMTg49mqB5a9qrMumt/KWrNasT1pQCaBUVXliY1SXWxcSWKGDtjcqcZhR30VP5ziiyg0YlcYwKmeaWEM8Ra0oSzOzMCRum29S5NJVUA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,80 +110,28 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
 
-On Sat, Dec 19, 2026 at 12:28:57PM +0200, Seke Kazuru wrote:
-> Hi Rob,
+
+On 12/19/2026 6:10 PM, Aveline Noir wrote:
+> With MGLRU, folio_mark_accessed() returns right after updating the LRU
+> refs and never clears the idle flag. A buffered read of an unmapped
+> file folio leaves no young PTE either, so page idle tracking and DAMON
+> paddr monitoring miss the access.
 > 
-> Thanks for the reply.
- 
-Please don't top-post on the Linux kernel mailing lists.
-
-> No. I do not know of production users, and I missed that part of the
-> review. Could you point me to it?
-
-https://lore.kernel.org/kexec/20260811162642.3504565-1-pratyush@kernel.org/ 
-
-> What I would still raise is that the failure is silent. The new kernel
-> finds linux,kho-fdt, does not find the range, and returns from
-> early_init_dt_check_kho() with no message, so the preserved state is
-> gone and nothing in the log says why. When the KHO compatible strings
-> differ, KHO does say so ("handover FDT ... is incompatible") and
-> disables revival.
+> The page table walker and look-around also clear the young bit in PTEs
+> without clearing the idle flag. Clear it in folio_inc_lru_refs() and
+> folio_inc_lru_refs_walk() to cover them all, and in
+> folio_mark_accessed() for unevictable folios, which skip the refs update.
 > 
-> If compatibility is not wanted, would a v2 that keeps the new name and
-> only adds a pr_warn() for linux,kho-fdt without linux,kho-bootmem be
-> acceptable?
+> Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
 
-The renaming series should have bumped compatibility string, that's the
-only fix required.
- 
-> Thanks,
-> Seke
-> 
-> On Thu, Dec 17, 2026 at 5:02 PM Rob Herring <robh@kernel.org> wrote:
-> >
-> > On Wed, Dec 16, 2026 at 4:22 AM Seke Kazuru <kazuruuni@gmail.com> wrote:
-> > >
-> > > Commit 8ebd2eb87f50 ("kho: rename KHO scratch to KHO bootmem") also
-> > > renamed the /chosen property that carries the KHO boot memory range,
-> > > from "linux,kho-scratch" to "linux,kho-bootmem". The writer
-> > > (drivers/of/kexec.c) and the reader (drivers/of/fdt.c) were changed
-> > > together, so a kernel only finds the range when the previous kernel
-> > > uses the same name.
-> > >
-> > > The property is part of the handover between two different kernels.
-> > > A v7.3 kernel writes "linux,kho-scratch". v7.4-rc7 looks only for
-> > > "linux,kho-bootmem", does not find it, and early_init_dt_check_kho()
-> > > returns without calling kho_populate(). The new kernel then boots as
-> > > if from a cold boot, and the preserved state is lost without a
-> > > message. A kexec from v7.4-rc7 back to v7.3 fails in the same way.
-> > > The KHO and LUO compatible strings are equal in both kernels, so
-> > > nothing refuses the pair. x86 is not affected, since it passes the
-> > > range in setup_data.
-> > >
-> > > The /chosen binding in dt-schema documents "linux,kho-scratch", and
-> > > no released kernel writes "linux,kho-bootmem". Restore the old name in
-> > > both places, with a comment so that the name is not changed again. The
-> > > rest of the rename stays.
-> > >
-> > > Tested on QEMU arm64 (virt) with the liveupdate selftest
-> > > luo_kexec_simple: with this patch the preserved session is retrieved
-> > > after a kexec from v7.3.8 into v7.4-rc7 and back; without it, neither
-> > > direction retrieves it.
-> > >
-> > > The fault was found with a cross-version live update test harness
-> > > written for an ongoing study. The harness, this patch and its
-> > > changelog were prepared with an AI coding assistant (Claude Code,
-> > > Anthropic) and reviewed by the submitter.
-> >
-> > The incompatibility was discussed during review of the rename and it
-> > was a conscious decision that compatibility was not needed. Are you
-> > saying that was wrong and there's real users in production?
-> >
-> > Rob
-
+Nit: ac35a4902374 only covers the folio_mark_accessed() part. The
+look-around and the page table walker were added later by
+018ee47f1489 ("mm: multi-gen LRU: exploit locality in rmap") and
+bd74fdaea146 ("mm: multi-gen LRU: support page table walks"). Maybe
+add Fixes tags for them as well?
 -- 
-Sincerely yours,
-Mike.
+Best regards
+Ridong
+
 
