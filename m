@@ -1,97 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 303A1606A333
-	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 09:56:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB83B606A31A
+	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 09:57:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=L+F84yWs
+	dkim=pass (1024-bit key, unprotected) header.d=ispras.ru header.i=@ispras.ru header.a=rsa-sha256 header.s=default header.b=JF1u1uTc
 Received: by kanga.kvack.org (Postfix)
-	id C09226B00EF; Sun, 20 Dec 2026 04:56:44 -0500 (EST)
+	id E2D626B05B1; Sun, 20 Dec 2026 04:57:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BB9F66B05B0; Sun, 20 Dec 2026 04:56:44 -0500 (EST)
+	id E069B6B05B2; Sun, 20 Dec 2026 04:57:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AF62A6B05B1; Sun, 20 Dec 2026 04:56:44 -0500 (EST)
+	id D424F6B05B3; Sun, 20 Dec 2026 04:57:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 8FA666B00EF
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 04:56:44 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 025C5C0EB8
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 09:56:43 +0000 (UTC)
-X-FDA: 85563907128.03.91D9883
-Received: from mta1.migadu.com (out-116.mta1.migadu.com [95.215.58.116])
-	by imf02.hostedemail.com (Postfix) with ESMTP id A592380003
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 09:56:41 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=L+F84yWs;
-	spf=pass (imf02.hostedemail.com: domain of ridong.chen@linux.dev designates 95.215.58.116 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 6D4D06B05B1
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 04:57:23 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 989CD160BE6
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 09:57:22 +0000 (UTC)
+X-FDA: 85563908724.18.29FD516
+Received: from mail.ispras.ru (mail.ispras.ru [83.149.199.84])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 7D55840009
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 09:57:19 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=ispras.ru header.s=default header.b=JF1u1uTc;
+	spf=pass (imf01.hostedemail.com: domain of pchelkin@ispras.ru designates 83.149.199.84 as permitted sender) smtp.mailfrom=pchelkin@ispras.ru;
+	dmarc=pass (policy=none) header.from=ispras.ru
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797760602;
-	b=ueDW5kYrR/v8++lm/OgwBxJIPYlZCh8yuad6jai7XBH21WJtWfmKhN0338hFV4H60MMO1S
-	w3vjeLvD3Dal3hyl7mTmYmLm0MAHnQ/IJifnTxESia3vp/4aE8TC6bkJde7pjVAAYyLK/3
-	HUYP2nI7iXeEyEoBoXHD+Qo7Dy8/9mE=
+	t=1797760640;
+	b=15sXsf7w4Uyx9QuJ0ppz6enhE8ZIYn02sIuJWmQrNdf+eZcK9Q1ipKFj9Ql+Yl9teEaNmD
+	jg8GjQbGXwwU6d4wuRxi3koiiKyGWacNUoYSKA1fXwI86157z6YAGgfFMgB+yuCifXM5Lc
+	B4fI1DdYYe6LV27XG9MFfrsLLyym+x0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797760602;
+	s=arc-20220608; t=1797760640;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tTSVYIws8w7/Cgyv/XyBkcnwKn89oIXwlzMAYKpxdEo=;
-	b=mlvxoIhY6KmxbS7dgvbH5OpBe/ChUZ6TtS9toVeFoAHaNsVx3TCPk5RC/eOH9UE3XsmEf/
-	nGXe8kWXvYsbMrRjKjU0Brw1slb4XOmKcnTaW7panBqsXn7To70lWTR7LMe60uz6cfE2Jh
-	errgBaP8XyQqZy3ACI+oUV6g0g8lL1Y=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=eNGerFmfLMuD4vlPPZbaV7l7QANxDVUq4DmpJkP/xUg=;
+	b=7tyYkiCzjVayXUPDMLI6ct5DtKL6EY2ynAU0z17HVYGDSAdLtARCC63XFIckZ0cEE8S/EL
+	WOM09W9aCedlpjjXqy6nAHKiPptiBNt6uldwcQo+L3vwB3Q1WeHWYdEH3s4yQSqEeXr6Hc
+	9QSI9nCF95aflBrMgq8YxdkRA2uNR8U=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=L+F84yWs;
-	spf=pass (imf02.hostedemail.com: domain of ridong.chen@linux.dev designates 95.215.58.116 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=n4tqUo2SPf+uKpqHLPfe2stEQPNRWU3ln+w/SGVQXfY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797760599; v=1; x=1798365399;
- b=L+F84yWsUHkDNtyJugidrndJ0FROBcHi3n80SUO4rrLlbtm2gKeC2kn9qixklGhyTL/ft9CH
- Ivn9CwdEzbOun/aaWvzOeSC/qRHpTrbXwZc2B5el8cM/SGGfrMB8OFHRTtX01JzCvJyUkL6ew7Z
- GW6+7O3fMkSZHIFk4KM4OhC0=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 17dff9c0370018cf;
-	Sun, 20 Dec 2026 09:56:39 +0000
-X-Mizu-Trace-ID: 17dff9c0370018cf
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <632a7a60-930c-44e3-8571-67c0092d3eeb@linux.dev>
-Date: Sun, 20 Dec 2026 17:56:33 +0800
+	imf01.hostedemail.com;
+	dkim=pass header.d=ispras.ru header.s=default header.b=JF1u1uTc;
+	spf=pass (imf01.hostedemail.com: domain of pchelkin@ispras.ru designates 83.149.199.84 as permitted sender) smtp.mailfrom=pchelkin@ispras.ru;
+	dmarc=pass (policy=none) header.from=ispras.ru
+Received: from debian.intra.ispras.ru (unknown [10.10.165.84])
+	by mail.ispras.ru (Postfix) with ESMTPSA id D9D0E40748BD;
+	Sun, 20 Dec 2026 09:57:16 +0000 (UTC)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mail.ispras.ru D9D0E40748BD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ispras.ru;
+	s=default; t=1797760637;
+	bh=eNGerFmfLMuD4vlPPZbaV7l7QANxDVUq4DmpJkP/xUg=;
+	h=From:To:Cc:Subject:Date:From;
+	b=JF1u1uTcs8srmpSsealq7SY/X4fkTHHOk7yxLkSPhMqLYV9WQ8ky7ZcU7+yIv/EWi
+	 gG+rVT7Tm7W2+8kEnMHpnrPldHD47sItIkHjggUS5aQpzFfaXsb3VUtOc5bRAqUZT/
+	 sODbIIrSFxKrz56CX1L8qaHQ4ePjSe5Q/rNE84nE=
+From: Fedor Pchelkin <pchelkin@ispras.ru>
+To: Vlastimil Babka <vbabka@kernel.org>,
+	Harry Yoo <harry@kernel.org>
+Cc: Fedor Pchelkin <pchelkin@ispras.ru>,
+	Hao Li <hao.li@linux.dev>,
+	Christoph Lameter <cl@gentwo.org>,
+	David Rientjes <rientjes@google.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-mm@kvack.org,
+	lvc-project@linuxtesting.org,
+	code-raven@ispras.ru
+Subject: [PATCH] mm/slub: split slab kobject init and add
+Date: Sun, 20 Dec 2026 12:57:04 +0300
+Message-ID: <20261220095705.9377-1-pchelkin@ispras.ru>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/2] mm/mglru: fix premature OOM under min_ttl_ms
-To: Xiang Liu <liuxiang.277@bytedance.com>,
- Andrew Morton <akpm@linux-foundation.org>, Kairui Song <kasong@tencent.com>,
- Barry Song <baohua@kernel.org>, Bo Zhang <zhangbo56@xiaomi.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Yu Zhao <yuzhao@google.com>,
- wang lian <lianux.mm@gmail.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-References: <20261216084713.3037720-1-liuxiang.277@bytedance.com>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <20261216084713.3037720-1-liuxiang.277@bytedance.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: tjucd5fmf8dzr3swmyfdibddhghju46q
 X-Rspam-User:
-X-Rspamd-Queue-Id: A592380003
-X-Rspamd-Server: rspam03
-X-Stat-Signature: yf856rypdgwwwhe4nbqd5fk6ctee3g8m
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Queue-Id: 7D55840009
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797760601-786602
-X-HE-Meta: U2FsdGVkX1/Ip3XQ7m03L7nJ1LVHcqlO6W/8HBakKrxfSk6ERM8QgL+HYMGIjFoPTFhukcI3hlUHYQ7XzHTHirWhrAfMRq3y7pYzHu3haQKkaCZBcU4OL6vF//lisacSZiuuzau4OUCmS8Psqa5rd4JH3iH3qgoiQTHGGad5MDDbG6msC6KoAZw0fy3Nkrpj8Ceh7l9JzxSIIIAdm7oZZCPrTA7ja5sZZ80NCuFZWlVqmXMVB2kGRffSjBBSmsZsQjYqbj+grcGaLAVKm2/375CzCt9S/w36Q6RRrRHrdwba/m/Q7wLHcI8loalhg6naR1/UE5h7INZuf7yIjNrP8PZKgqTksf2jaxCOUUhyvb86GZM3j5CPY1EqTYvsBikGwZ5PGBEsTYzvctRwfmbOJPScvHZqgGuv9+KWGFEnjeRkplWFfhDdzPxFPjzPSkKsPkcvsa4R+trJXO98iARpOSdTf1gZLG7nrar79M3vV07BM6IaULvxgZNfwKK3TuzF1eIGw20/yIcxY1mAY/BB5jk8hL7tKryk47x4XLFGLldLr8SR/OR1Pg1LM3QF+WjzPNamCnRa1Sx4VUccaUAWv4tmVVMsfLeLNt7MTnPDK9GR6vyBUC3KlIq26K7zEHEXM91FqFs50F/BFUN7mC3XCi1eJNtpJJKp41cZQMitztZehoBLy3tEEe6DhA3EYww3f8zQ9sdcf6UeHevwmAD24CfFQ08uac7HAUTxMPVaQ1O2WnjUZXhJVuioh+22v0TE1E/i1PNvtm1AoHjGSpriA4VjobD2M9qvFRS8tfxRJFLmszywjCUPJrGIunpWZ/l2ass1LjnWlCzWZwbZoe3b5hGafaXru0bo1zj8GCXuDnZWvDJefMYn1m8pzuTKq+W6dTEzDiVosfciaFWvkCzwKOOc2qcWjeugFVf79EUsbWj1XxfJnbJ6/gsUOucsx9iM57qmQ8gbtxAykJDW55H
- NuN0SZhS
- JCMBvc+or4nc6wZamykAFM3IZcWSIg4BnfG0MnIFBJNMLPcNIQ0BCUmffe3btUTgfaqTNOjnIIK7LuFf1Uued9myZOk/nGbcsDx4FalQ6YK0Yka3xFRzGkvvUJQMu8ZP8FGU08uAYkPnJtHmLVPx8Tv9mH/Psu3XyNn1JuMfmpXBwu4HiayMjq2Abeg2pCSGVrX+6dU39S5rbPtbtQ8bQfudOKyIleuPpWLUo64G3QMRKPN/VhS6ndeZ8s8AJeDT/pD9aVvS2FerJKOLZkYXSXnqY6MRKy3ozDJmDbXILxXarfAyxcdeiIRXdhsN1iK8ng+PANBkb9OJq7uk/wOD4Lk3ZqWN3dE/o7xU7PsHR5yXh+WQKOp8yHEGk42nbVQOJgMHj6r/vl09CiE61J+cazOPbMnYGq0K+8PO/PcWATUy5vDs+O0G8Ac6XOFGfHs5T0Zyv3sZfzCJYMEynSoYmM0CTUqmYj1Fx3rKx6K9bp1aKnG/Ei2p6dDqgThHldssySJjXqDGzSrrcyZV+MhqO9+n5mWhdlIq+5tTpyuJa0SuooVEm8rhGmh52hlEnuSSbMeh9kT5OZs+Uj1y4qXqg+s08Cf1vyP/1j/7ciMQua7N8CXQ=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797760639-797478
+X-HE-Meta: U2FsdGVkX19MxL8Lfzx3VUeqF94SiCF8bSsQU/0pfwGvRm7xDsIcNYUcoeqxbBgN9fuHXydHRv9atuBw/O+JdrQgDF5stJZgHXBGpcTCBT2oYRVHqkJxcZpzcXL+bBsEF59jX7wP7wKwBZ/WWm+EJoxUjfpyOSe/KYbSZSOKoTEHAtQ3Y0f2lCiOkrj3AsSSDJWFcuwcgeFyCgPVf5qAlijq2b2SYo1r9qkGAdRZ/U+0DqcWj0AsLAOiphfucF1g8R3gFImSVeVmESFfbkFHF/Qi+cdSae7d7X/5ROArrRZ6QtFIElWN1riJeQBF0Vflab6pkZZaTkxLUhR5WtPnimrfIwm1TVW4ENWSMMTiRslBnOUKjPzsgUNnWFcZr+76J8avcEhTSvojiIRAzen5CTR3xFD1vlFgCZGpy4wpTwdsaB5tjJHcYYAeyOGH0Z5F3MZ4fq+IzkRN/mnfIf+6IY3Mm/c7j8cyzWTx1QWAhIbcKQE+np3vAQpx/CtBNOoS/XzzxkaHphJXBUYnKvhyFRjOWL0lir1M0QpCj/LDhaHHsxtz+9JWp4otrh6wcdExgpoAEMQ3rDMbmXPgbxPF5g4tMNk9n6bwRmsZIAVNgDeFpESICHGWFi4Tg2xT0SAwI4XD3mxrraZ80lJST/ee0bjnioyAsWQM1ZUcNbDOX3z/zqoIBW059nRC0R/dLwseD+nudLrwOZTqQZar37pcEB3B6Kv3tpwq8XxSE3ez7o/dagUp+59r3JVwSjdMFtE0HkJkaYas1Pdw9XJ++PhKWJ2GipizneMY+Gccob5mC8CFCjIwnGrzCScyO22DN0o0Ly8v6Ao3XcVshClXt6K10CboHHYWxZKfx1wdmokajk7Yth0FLJpAzHE59mQe8XPMwj3qohpBdpWlpUk8OYnPM/BUhXsK2FiP690ygSBotA/miKUScE64S00B7Z4yyKuxZ7A0FxRafq+7lbqsUUF
+ wgAZTI3U
+ gannZYBBitcf0Ql4v/nmOHaB0OI95XUPlhX4W4KynkEuhb7Dl9LhByPbQ3RpeTkN1Mn9HZiJOWfBt/1AtqqtIgDXJS6aut0BniLXqp86LNjJE1SPdzKy4DjKTOUrChAnZqS/SFYOnOnkufcnnaY5R4mKiWdwNHFDOYvbOt+HbtqCbjopseio4JFMLoP+mZncnW++ntmm2fDoc6k7FM5FtWop6PJLc550drZgScrN1BeEA305Fmj7X7w2U7ArGho+nwaemxDnaaAXu7tNfpn6HYjFUtIUZpAl6ASdKXCgt9HY4BMo9PR0uP8yYZI22LBORDAR4/CRbgWLilJuLYY7CvgGqPclwqWkN2qJOBHh5hc4nhLKHhU5UIPxLAG6QD4WuPvGC1c+x+ut/uB4t60ZlaL0XsxQbldXnVAlonXRLhUt5cMeX80N7LOG7MzKztcI8nJGRpnrARs3DoLoHGRTdluc9xbxf/diAyYjW9fqO+jVffG6xyh2NiKJ0sKOxSjD+PvcLzkO5BN6SiqHCjD9j3DEdoYusIKyNrBBAhGbVQiQauBE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,64 +95,44 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+If create_unique_id() fails, sysfs_slab_add() returns without performing
+initialization of the slab kobject.  Since sysfs registration is not
+fatal, later kobject_put() can access the uninit kobject and WARN when the
+cache is being destroyed.
 
+Found by Linux Verification Center (linuxtesting.org) with CodeRaven patch
+review tool.
 
-On 12/16/2026 4:47 PM, Xiang Liu wrote:
-> This series fixes premature OOM kills in lru_gen_age_node() when
-> min_ttl_ms is enabled, following the discussion with Barry Song and
-> Bo Zhang [1] and review feedback on v1 [2] and v2 [3].
-> 
-> Overview:
-> 
-> - Patch 1 skips lru_gen_age_node() during boosted reclaim
->    (!sc->may_writepage || !sc->may_unmap), mirroring
->    lru_gen_shrink_node().  Otherwise, because sc->may_swap is cleared
->    during boosted reclaim, anon-heavy workloads with few file folios can
->    hit a false OOM even while the node is balanced above WMARK_HIGH.
-> - Patch 2 caps the priority passed to lruvec_is_sizable() inside
->    lruvec_is_reclaimable() at min(sc->priority, DEF_PRIORITY / 2) and
->    drops the now-redundant set_initial_priority() call from
->    lru_gen_age_node().  This lowers the first-pass per-memcg floor from
->    16 MiB (1 << 12) to 256 KiB (1 << 6) to avoid premature OOM across
->    many small memcgs, while naturally avoiding Sashiko's 1-page residual
->    issue and preventing tiny idle cgroups from aggregating to suppress
->    min_ttl OOM.
+Fixes: 2420baa8e046 ("mm/slab: Allow cache creation to proceed even if sysfs registration fails")
+Signed-off-by: Fedor Pchelkin <pchelkin@ispras.ru>
+---
 
-Both patches look good to me.
+ mm/slub.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
-
-A side note, not for this series. Since commit 7348cc91821b ("mm:
-multi-gen LRU: remove aging fairness safeguard"), lru_gen_age_node()
-doesn't age anything. It only does two things for kswapd:
-
-- computes the memcg protection in a top-down walk (added by commit
-   30d77b7eef01 ("mm/mglru: fix ineffective protection calculation"))
-- does the min_ttl OOM check
-
-Both belong to reclaim, so I think they fit better in
-lru_gen_shrink_node(), right after the may_writepage/may_unmap check
-and before shrink_many(), limited to kswapd. This would:
-
-- keep the boosted reclaim check in one place. Today it is in
-   lru_gen_shrink_node(), and this patch has to copy it into
-   lru_gen_age_node().
-- compute the protection right before shrink_many() uses it, and
-   skip it whenever reclaim is skipped.
-- drop the ordering dependency on kswapd_shrink_node().
-   sc->nr_to_reclaim is already set by then, so things like
-   set_initial_priority() don't silently become no-ops, as described
-   in patch 2.
-- let lru_gen_age_node() go away. kswapd_age_node() would then only
-   handle the classic LRU.
-
-With patch 2, the min_ttl check doesn't depend on
-set_initial_priority() anymore, as the priority is capped at
-DEF_PRIORITY / 2, so moving it after set_initial_priority() wouldn't
-change the result.
-
+diff --git a/mm/slub.c b/mm/slub.c
+index f6720b990148..6335fa54f473 100644
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -9845,6 +9845,8 @@ static int sysfs_slab_add(struct kmem_cache *s)
+ 	struct kset *kset = cache_kset(s);
+ 	int unmergeable = slab_unmergeable(s);
+ 
++	kobject_init(&s->kobj, &slab_ktype);
++
+ 	if (!unmergeable && disable_higher_order_debug &&
+ 			(slub_debug & DEBUG_METADATA_FLAGS))
+ 		unmergeable = 1;
+@@ -9868,7 +9870,7 @@ static int sysfs_slab_add(struct kmem_cache *s)
+ 	}
+ 
+ 	s->kobj.kset = kset;
+-	err = kobject_init_and_add(&s->kobj, &slab_ktype, NULL, "%s", name);
++	err = kobject_add(&s->kobj, NULL, "%s", name);
+ 	/*
+ 	 * Intentionally skip kobject_put(). See commit 2420baa8e046
+ 	 * ("mm/slab: Allow cache creation to proceed even if sysfs
 -- 
-Best regards
-Ridong
+2.55.0
 
 
