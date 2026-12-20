@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 91288606A32F
-	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 09:59:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0A27A606A332
+	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 10:00:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ouw1Jtdd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wxwi5Vvu
 Received: by kanga.kvack.org (Postfix)
-	id 61D3A6B05B4; Sun, 20 Dec 2026 04:59:41 -0500 (EST)
+	id D97996B05B5; Sun, 20 Dec 2026 05:00:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5CD5A6B05B5; Sun, 20 Dec 2026 04:59:41 -0500 (EST)
+	id D48666B05B6; Sun, 20 Dec 2026 05:00:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4E3876B05B6; Sun, 20 Dec 2026 04:59:41 -0500 (EST)
+	id C5ED26B05B7; Sun, 20 Dec 2026 05:00:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id DB4816B05B4
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 04:59:40 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 59C0912105D
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 09:59:40 +0000 (UTC)
-X-FDA: 85563914520.18.C0F98BC
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 9C2CD6B05B5
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 05:00:01 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 276CF1A1047
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 10:00:01 +0000 (UTC)
+X-FDA: 85563915402.20.215830D
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf10.hostedemail.com (Postfix) with ESMTP id C14C1C0004
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 09:59:38 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ouw1Jtdd;
-	spf=pass (imf10.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf05.hostedemail.com (Postfix) with ESMTP id 852C6100009
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 09:59:59 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Wxwi5Vvu;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797760779;
-	b=5Gnh//Rv3i/Iy3bhatjWdMUkYdbRaStEKDDgaldNsKeefjSV0Jtrv3np7XTnfFeUE84k1l
-	UAzBY2zaqoCcRMMYgixJqJLY6T1zERW1frtiYsHJqcKk19Y3mVBt+O7w7PjTdN8s+bh/rD
-	3/qYfiQfhY+8RumDjPNygiMfrjCpHbI=
+	t=1797760799;
+	b=ybVRymjA+hFABY0ZVBDSlPrd9oIakU4Lb4ZKksvr962Kvz/m30tRV/s4rR7WLOpjBYTzku
+	OPefPmfCWZVbxTppGUsAPfMTNlhrSnncC7l+MTP+REJCGi7Gw+RT4oZoIWHE+0suUNNlWj
+	Z1NCEQNErqrDK6ltiqNUgaEW28ZNvAo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797760779;
+	s=arc-20220608; t=1797760799;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=I5j24viFnSFHtrf1mCPFE7TXYKBUsGQqnHOC/HToDrw=;
-	b=xyOyZr4q2PsCvgrlA7ia6XK/GMUwk08OgZ3IztPDxD+A2pOCudJiam0477g5doWTcGhoEU
-	hUvlhaROkk29ghDNM1tyh1uIyNto5RuZUcHbOWbNQEUvQitf51kS/EW/udO2UX1lWuUvuo
-	FvuB9p0sG4OWQGlrMbGunfvF4eSH/SM=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=fI0tcZKzO2qS6fE9B+iZI3j9jchxM0CEhjwRplMDYpw=;
+	b=i0nmO0JqnZqJqpqnc/6nIdkaPU5yWu0xyxn1syFEs9NSMNAiTqonKDCeJmKZzV4FfxFUUs
+	eiIzAsYIJeKwYXfdy7C5yNk3kgM6dvxMsw5KnECV3j3JMwgp8NfvIZEg9incxxdIR/nKdq
+	PhdAg2insjTmGgk8HlwNn4AWEgrVvwE=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ouw1Jtdd;
-	spf=pass (imf10.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Wxwi5Vvu;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9CC5B4437C;
-	Sun, 20 Dec 2026 09:59:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FE361F000D9;
-	Sun, 20 Dec 2026 09:59:35 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id DE70043C0E;
+	Sun, 20 Dec 2026 09:59:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 937B91F000D9;
+	Sun, 20 Dec 2026 09:59:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797760777;
-	bh=I5j24viFnSFHtrf1mCPFE7TXYKBUsGQqnHOC/HToDrw=;
+	s=k20260515; t=1797760798;
+	bh=fI0tcZKzO2qS6fE9B+iZI3j9jchxM0CEhjwRplMDYpw=;
 	h=From:To:Cc:Subject:Date;
-	b=Ouw1JtddldJJT4V8t7Gr/Z7C8YHlGO4qxzTJkf4RC1K1H7Ii+lSuG4voq+ffzUgKQ
-	 C3X6uUvgZ0I/Ns5pjNT3qVyolJtZTSZpbhwQRV9wMqrhuwRUe8c06oVLtij/ja4h+Q
-	 uqdPSd3CIefJzyxS3/VV8/bJp1eOeJJoiNXxb0qPOMbwp1ZM6P8ZxOdsq0y1RSQ1lz
-	 2n09jwavof6Pxvl1sCLvMYqdYQYxJ8kAk2doybkcAQC4Teq6K/CYJrSLQmA18/0isU
-	 dg0ouFGFZQNGmxQffIqG01trd2FgX0fttZpFpAxcZaKgCHee+pANg5FfhRvkP2CBQH
-	 gQU2v+I0rLNQg==
+	b=Wxwi5VvukhF9d1zfyjShKoK1WEh/lV0Umk80RSvshbyuuioPLdsRfe0LCdv/utTuz
+	 xGydorWknMS87a54KzHDAGspPMICk6zpy0YxPir10bcXWEw4ShCdMGMMy0hA318Gko
+	 E7bAEAB4N4qiu4UDbUNLrYi+Ikj6FV/7uHZlkCASg8m07kVcd8iGjkFCu1ehBNd+Nd
+	 wmXetqayvp7oRmgcbmbIEz5tQ5qr+jbHDpE2w9PDooJH4t/fQVCdzdR1FCWwZAw+R1
+	 X+KC6YvNjBR3pSZtBocYmcQ2uLcS8rW+W9bARbQWQgeKTh7MxEEUX63cE5F2nlKUTk
+	 +0nSMV84gu7XQ==
 From: Mike Rapoport <rppt@kernel.org>
 To: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: Mike Rapoport <rppt@kernel.org>,
@@ -70,26 +70,27 @@ Cc: Mike Rapoport <rppt@kernel.org>,
 	liveupdate@lists.linux.dev,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: [GIT PULL] kexec: updates for 7.5-rc1
-Date: Sun, 20 Dec 2026 11:59:30 +0200
-Message-ID: <20261220-kexec-v7.5-rc1-d80ef28c529a@rppt>
+Subject: [GIT PULL] liveupdate: updates for 7.5-rc1
+Date: Sun, 20 Dec 2026 11:59:52 +0200
+Message-ID: <20261220-liveupdate-v7.5-rc1-80d52f3874f2@rppt>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: C14C1C0004
-X-Rspamd-Server: rspam03
-X-Stat-Signature: r7jkeq6z4zdiy5jt1s6inepcxej3mwcx
 X-Spam-Status: No, score=-25.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
 	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797760778-938666
-X-HE-Meta: U2FsdGVkX180OzX3iYdGmje6GlgZDEXbtHUHHjUr4Yap99zd8w9EN3HqD3iyTmevd/UMoJAnMDMngOUvJmwd/PkksUny/VlXSyFrZ+/24fp6F2S2C2+6V+Z+XnB6GZ37cRO6hPw8C0aJhrp2ZY1lOa2odglyCXgaNbd5IscnvbABOT07oW1+daBJ95mhofiexqgArxoMhpnBlpwyTJk58nhizM08jaDwKpk+k4pisoOdIzCS+DWakmTn5XyUlXSbvezTK9Db5FlvZbIKQjHTU3SssQl+qHn7D6aSjlJTFjpMixtv6bfLBZb9g+g5OyM44xSDCRisxJfVoN4KimaE7ZkZSw+DQGoC1oqmpn7d2ESwEUrXiiLrtOEYUZU7UMei1pg/ewti0U7XXcVUzF6yHcFuT6oTey1+3QN52xSmhYOQ1jzD9y8N/yW1K+9MotX0jXGP+xXw5me+ewXmeV0U99FkccCbRZfXkRMXGNef+6hr29jT3q0Hc/RdnO+bzsMshMVE6YYlowCt6pXp5Kd+/XZwo1pRi4JO7839k/evaTQIU+81E60QfV9jyVkHSGrP1FvNb1wn+d3xuF5i+X0NntvES2rvH2zu10jgku+nUTdFA0IbAVFYC/3oDLeN2zVuozJvUKaD3e/JvgjO723Wl/1rmLC6ihrEYfl4Lu0Jg1BiJpSDcxhGfdtqRFoeBv+xTWUKJ76dYfVJOOcuz5dl1T9AKXvaE5H2Usw41dY08hgCylfg7J+BaseeaWW8h0bzpuKNBqSFAWTbC1fHOcEvonh3K3yIJY/oqL6U30I4MpFv/YWl1sv8xz/vKden8OIvkH1d9wrOSxz4QIMM06SLr68vX2gtImIXGlv8Ft0A8tqe7PmBecdbqHcdE2HQGjm6KWH8S8nyJadWj/bnanSHIY8WP1a5p/eLvag7rbjRzvBjXmBJ2Qm7MBctx7cw681bs22j73GjT68Xd7pn8gz
- d3JUitXF
- FbWet7tnIH3wDcqKCAvUI4wS18n+BaLKLEPNFwQ3UkuP3M3pWYvUqnS6HuBEtuFjdZdxmflfWlW/IPycna3XizvnN2DRPy0laIrEKkWwbx3Kv2PE0tdBh86BxKua/FHK1CGp251Vq+CYeDm0KcHyyQovUhlL9JfV08j0KyFAnm0k9BC3K1P5sAFoCVneZeuNs3vbHxF4ZTgCQ9on3PvRdyWDRAEzJtMgslgV4OShuOfrODP0eRTnoqUJVpu1ZMw8LymO6pFzZOfpsuhQsDah+kLXzfF8yUp7puwC3+S3pQ0AuTVYbrBvfz0yL4P7ilau2w8his6c7HAVRH9fFuqsDVm1gXYda1XR8T3sbTqPAQ9n3E2Qw+KZkkSkz2IF1DX7I/rDOB8NH8hOoAnXoqmePMgttXY/UYh0lIckGIeQ0jnxMPGcPvw4cWT1kEbZGzG1QqhbZcj3+/kkzcfunsPNj/aMbSG/85lJhvzWWrQhExK5Fb/5SdocHydRLbJ7arB9WRknGcHbLkWcHQbFBeOJ50ccHkiJhgvDc0rgGxLQQNTfMxk/JRQuRXqO1MA==
+	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Stat-Signature: e9hpxrauitumc1t9c1yytmsxnyrqatd8
+X-Rspamd-Queue-Id: 852C6100009
+X-HE-Tag: 1797760799-88187
+X-HE-Meta: U2FsdGVkX18YLCm1n7/to9x+gJ5D0Hk9pUFNNCxs2AXLp0f4DHitiVDwma1HacKsK3MyIPGEg5QaQafcSbLjdrJ/d3W4DmYwEPJwtLsbh1PtnIrQGDhhHNaq3quC0GJnAiw5D62/aRi9JTwaG8SUfPpUwyWcI0dmCRaRbBXDrGnm2zudmnzSWN7ZaNOA7IIIGYjfZBQZZNiEkB/ZI4xw33wtNFj6ify27FUtEqRv8ZubGRsqRXeVIAdQn5g5NPWdpONSOeXd22CtiG3nCbFzR7/SwwDJZ6yC0IGimqQcpSf48yNk/IlLg5dofnC43CmwBEyE7+vsxdfFDi3Tnpk2T7Nx3H4Bo3BozLQcu6ZLrEaKvXmGBaId3lGWuoeTy+xnSzDjuuCny3W7/udhwVNwmICwdTPVKOM2RXn6E6FWrJRhCh7pdOfhP58Yaq0TyEUAT758+s+3D38Pr/HvPnNOxYlE9OYMajQYTBdn8Bvv4TtLT4PBHlcFfHlC6frlObxkvTRCydfYJOllfVN3u3MzTVKME+72uzkDmmZKZoH6cccCjtPBhpk6kSkZYWh9tjY51zuePodJNwaaxiMeLQ52pZoFwWSwBbwtfCIwx7RACE5BLwozx2J3j1saCYCWsGyYpq2IC8VrW+HQgsHH8kbyjO3uoB99CLUFjhMMBt/zgl+5ZWMU+3EV9UuGyUhag8wwouBgG2UriTt3/q3wQ/Z9ZuowBegG9IUhoG1WLKNH79XT7LFoqhXESRwGnQRxSgKajdOKeDiVk+bXrtv3wAGSlXGi00r+rMnyipQ928Q6mHIEkh1YZu9C5KINHg3vAkiw+WOQvMtPmdJ6xo3wN/5Du3kiBR7hZQxurbhOLlGbxDUA+urO6Ycwc4nq1F81Z833seK+e0uVyO/LXZMJ6pexThVw7bwWH7xBJ4eJLDIJuVrLGrVQGu3sbFXYUGgzz59EtjWVfvsqvDvIe3AmTO1
+ 2fCPBkqW
+ WFK8UDbiAMOtdbez5TxzEEXThOTAb28x6u2fLNKyhY/ZbHGPocOmpF7XVXPhrQAox+QP4QNCCPSnYuTLXJIl3KROW6orKJAo7d4P+ihGn09/+ZgdQJB1887FNARPkUZmtQGXw8PVGDOatr/Vwp90UUYAFjubCEJF4ro8ADxLc4vdBAXpPN3F4xM36lww9bVrbX6E02tLuqfK3yDgoHCz+RDjcMZPtHTdz9ppHRDSj/J3MthIaSiF0x5Bfb2cqcFBfN/eCt6MTEAQCgiAf8M9KwRCO/jznaTxvR+xy5wsf2GCmkEAONbgZXklonIrmsmRaA+zpD+vdfhQqiCpbdm8OsI/unvg/UloqbRh1EGaNW30FcidbDIxWeqGGOTOAja2TCf2bj1Ub6yriQAzumhabeVCTu4C97yyWKOeT0+ezAzAwph7EBBO5HICAmqaDiwEsPCQ1Ho03gGKT/5Lfd6NkFee1qG7N2FQOUhTyLW/2ipkH11FunqqHrsJ7dcbZU9id5ax0Yv0KXqc9xIPdl7CEioyG5opYe8SyJlyRmOFK96ZGK+eFIDU4jkw5D4rBnrwhxIi6o9+hA/Qb0TYz+80r5lCv39Pd7AhzXdaX
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,52 +101,63 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Linus,
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
 
 are available in the Git repository at:
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git tags/kexec-v7.5-rc1
+  https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git tags/liveupdate-v7.5-rc1
 
-for you to fetch changes up to f37797b0fc77d9813bf935495bd5d9c025f54b9f:
+for you to fetch changes up to d9ff51319ccb94098dc7a48ba04c1e4213e3922c:
 
-  kexec_core: Clear the unused part of CMA segments (2026-12-03 16:37:54 +0200)
+  selftests/liveupdate: return KSFT_SKIP when all VM tests are skipped (2026-12-14 11:54:09 +0200)
 
 ----------------------------------------------------------------
-kexec: updates for 7.5-rc1
+liveupdate: updates for 7.5-rc1
 
-* The kernel configuration options that let an architecture opt in to kexec and
-  crash dump features are copied over several architectures' Kconfig files.
-  Declare these options once in kernel/Kconfig.kexec and make the architectures
-  select them.
+KHO:
+* Fix KHO bootmem sizing so that it won't count the same reserved memory twice.
+* Drop the handover if preserved memory could not be reserved in memblock to
+  avoid freeing that memory to the page allocator while its user still expects
+  to restore it.
+* A preservation split at a NUMA node boundary is only partially restored.
+  Take the order of each chunk from the preservation itself.
+* Fix accounting of KHO bootmem in CmaTotal and in /proc/zoneinfo.
+* Enable KHO on 64-bit RISC-V.
+* Document that KHO is an expert feature that can affect workloads even when no
+  KHO kexec is performed.
+* Small cleanups: build KHO into a single kho.o, rename and move its files,
+  and fix printk formats, stub types and kernel-doc.
 
-* Systems that already reserve gigabytes with hugetlb_cma= need even more CMA
-  for crashkernel=size,cma.
-  Let the crash kernel reuse HugeTLB CMA memory and only reserve the
-  remainder.
+LUO:
+* A retrieved memfd can be modified before its users, like iommufd, take
+  their references.
+  Keep it frozen until finish.
+* memfd preservation relies on memfd_pin_folios() in a fragile way and pays
+  for an extra folio array.
+  Walk the page cache directly instead.
+* Userspace cannot tell an unsupported ioctl from a bad argument because
+  unknown ioctl numbers return -EINVAL.
+  Return -ENOTTY for them.
+* selftest improvements.
 
-* crashkernel CMA reservations have two problems: an area that fails
-  activation is released to the buddy allocator while it is still handed to
-  the crash kernel, and several areas with the same name break their sysfs and
-  debugfs entries.
-  Keep the pages of a failed area reserved and give the areas unique names.
-
-* kexec_file with CMA allocations may place a segment below its required
-  alignment or leave stale data in it, so that the new kernel fails to boot or
-  purgatory stops on a digest mismatch.
-  Fall back to the regular memory hole search for misaligned blocks and clear
-  the unused parts of CMA segments.
-
-* On 32-bit architectures with 64-bit phys_addr_t, shrinking a crash kernel
-  region above 4GiB frees unrelated low memory.
-  Use phys_addr_t in the generic crash_free_reserved_phys_range().
-
-* Add missing files to the KEXEC and KDUMP entries in MAINTAINERS so that
-  get_maintainer.pl reports the right people.
+LUO-PCI:
+* Add PCI core support for preserving devices: drivers tell the core which
+  devices are preserved, and the core keeps their upstream bridges, bus
+  numbers, ACS and ARI settings and bus mastering intact.
 
 ----------------------------------------------------------------
 Merge conflicts:
+
+* With the kexec pull request, in MAINTAINERS and arch/riscv/Kconfig.
+  The resolution is to keep the lines from liveupdate:
+
+  MAINTAINERS, "KEXEC" entry:
+	F:	kernel/irq/kexec.c
+
+  arch/riscv/Kconfig, "config RISCV":
+	select ARCH_SUPPORTS_KEXEC_HANDOVER	if 64BIT && MMU
 
 * With the integrity tree, in kernel/Kconfig.kexec, reported by Mark Brown:
   https://lore.kernel.org/all/ayAg5CjfVGTRC7lg@sirena.org.uk
@@ -165,56 +177,152 @@ Merge conflicts:
      	bool "Enable kexec system call"
 
 ----------------------------------------------------------------
-Han Gao (2):
-      kexec_file: Honor the segment alignment for CMA allocations
-      kexec_core: Clear the unused part of CMA segments
+Chen Pei (4):
+      riscv: Call early_ioremap_setup() before parsing the DTB
+      riscv: Add support for KHO
+      selftests: kho: Add riscv support
+      selftests: liveupdate: Add riscv support
 
-Jingyi Sun (1):
-      kexec: use phys_addr_t in generic crash_free_reserved_phys_range()
+Chris Down (7):
+      kho: count bootmem in zoneinfo's cma after a KHO kexec
+      kho: count bootmem in CmaTotal
+      liveupdate: Return -ENOTTY for unknown ioctl numbers
+      kho: don't use is_kho_boot() to check for inherited bootmem
+      selftests/liveupdate: Test ENOTTY for unknown ioctl numbers
+      kho: leave inherited bootmem alone if the handover fails
+      kho: drop the handover if preserved memory can't be reserved
 
-Mike Rapoport (Microsoft) (2):
+David Matlack (13):
+      PCI: liveupdate: Set up FLB handler for the PCI core
+      PCI: liveupdate: Track outgoing preserved PCI devices
+      PCI: liveupdate: Track incoming preserved PCI devices
+      PCI: liveupdate: Document driver binding responsibilities
+      PCI: liveupdate: Auto-preserve upstream bridges across Live Update
+      PCI: liveupdate: Preserve bus numbers during Live Update
+      PCI: Refactor matching logic for pci_dev_acs_ops
+      PCI: Save and restore the ACS Control register and Egress Control Vector
+      PCI: liveupdate: Adopt ACS controls in incoming preserved devices
+      PCI: liveupdate: Adopt ARI Forwarding Enable on preserved bridges
+      PCI: liveupdate: Freeze preservation status during shutdown
+      PCI: liveupdate: Do not disable bus mastering on preserved devices during kexec
+      Documentation: PCI: Add documentation for Live Update
+
+George Guo (1):
+      selftests/liveupdate: Preserve VM workspaces with run-vmtests.sh -k
+
+Mike Rapoport (Microsoft) (12):
+      kho: reject zero bootmem scale
+      kho: walk bootmem areas in address order
       MAINTAINERS: add kernel/Kconfig.kexec to KEXEC
+      kho: skip zero-sized lowmem and global bootmem areas
       arch, kexec: declare kexec and crash capabilities in Kconfig.kexec
+      kho: fix bootmem sizing
+      kho: docs: update description of bootmem regions
+      Merge patch series "kho: fix bootmem sizing"
+      Merge patch series "memfd_luo: keep memfd frozen until finish"
+      Merge branch 'lu-pci-preservation' into liveupdate-7.5
+      Merge patch series "kho: handle failures to reserve preserved memory"
+      kho: clarify that KHO is an expert feature
 
-Mikhail Zaslonko (1):
-      kdump: Give crashkernel CMA areas unique names
+Mukesh Pilaniya (1):
+      kho: fix restore order for NUMA-split preservations
+
+Nevzat Kutay Aydoğdu (1):
+      selftests/liveupdate: return KSFT_SKIP when all VM tests are skipped
+
+Pasha Tatashin (4):
+      Merge patch series "riscv: Enable kexec handover and live update"
+      MAINTAINERS: add irc channel for live update and kexec
+      MAINTAINERS: update Pasha Tatashin's email address
+      MAINTAINERS: update mailing list for live update
+
+Pratyush Yadav (Google) (8):
+      liveupdate: luo_file: allow keeping private_data from retrieve until finish
+      mm/memfd_luo: don't use memfd_pin_folios()
+      mm/memfd_luo: keep memfd frozen until finish
+      kho: build KHO objects into a single kho.o
+      kho: use acronym for KHO .c files
+      kho: move kho_{block,radix_tree}.h into include/linux/kho/
+      kho: use unsigned long for kho_preserve_pages() and co when KHO=n
+      kho: fix kernel-doc return for kho_alloc_preserve()
+
+Sasha Levin (1):
+      selftests/liveupdate: include <termios.h> for TCGETS
 
 Srivatsa S. Bhat (Microsoft) (1):
-      MAINTAINERS: Add missing files to KDUMP subsystem
+      MAINTAINERS: Add missing files to KEXEC and KHO subsystems
 
-Usama Arif (2):
-      crash: keep crashkernel CMA pages reserved if activation fails
-      mm/hugetlb: allow crashkernel to reuse hugetlb CMA memory
+Thorsten Blum (1):
+      kho: Remove redundant 0x prefixes
 
- Documentation/ABI/testing/sysfs-kernel-kexec-kdump |  3 ++
- Documentation/admin-guide/kdump/kdump.rst          | 22 ++++++--
- Documentation/admin-guide/kernel-parameters.txt    | 16 +++++-
- MAINTAINERS                                        |  7 +++
- arch/arm/Kconfig                                   | 12 ++---
- arch/arm64/Kconfig                                 | 36 ++++---------
- arch/arm64/mm/init.c                               |  2 +-
- arch/loongarch/Kconfig                             | 20 ++-----
- arch/m68k/Kconfig                                  |  4 +-
- arch/mips/Kconfig                                  | 12 ++---
- arch/parisc/Kconfig                                |  8 +--
- arch/powerpc/Kconfig                               | 30 +++--------
- arch/powerpc/include/asm/kexec.h                   |  2 -
- arch/powerpc/kexec/core.c                          | 12 ++---
- arch/powerpc/mm/mem.c                              |  6 +--
- arch/riscv/Kconfig                                 | 28 +++-------
- arch/riscv/mm/init.c                               |  2 +-
- arch/s390/Kconfig                                  | 28 +++-------
- arch/sh/Kconfig                                    | 16 ++----
- arch/x86/Kconfig                                   | 48 +++++------------
- arch/x86/kernel/setup.c                            |  2 +-
- include/linux/crash_reserve.h                      | 14 ++++-
- include/linux/hugetlb.h                            | 12 +++++
- include/linux/kexec.h                              |  6 +--
- kernel/Kconfig.kexec                               | 42 +++++++++++++++
- kernel/crash_reserve.c                             | 61 ++++++++++++++++------
- kernel/kexec_core.c                                |  6 +--
- kernel/kexec_file.c                                |  7 +++
- mm/hugetlb_cma.c                                   | 50 ++++++++++++++++++
- mm/mm_init.c                                       |  2 +
- 30 files changed, 289 insertions(+), 227 deletions(-)
+Xiaotao Zeng (1):
+      liveupdate: drop redundant lower-bound check in luo_session_ioctl
+
+ Documentation/PCI/index.rst                        |    1 +
+ Documentation/PCI/liveupdate.rst                   |   35 +
+ Documentation/admin-guide/kernel-parameters.txt    |   16 +-
+ Documentation/admin-guide/mm/kho.rst               |   15 +-
+ Documentation/core-api/kho/index.rst               |   37 +-
+ Documentation/core-api/liveupdate.rst              |    5 +
+ MAINTAINERS                                        |   43 +-
+ arch/arm/Kconfig                                   |   12 +-
+ arch/arm64/Kconfig                                 |   36 +-
+ arch/loongarch/Kconfig                             |   20 +-
+ arch/m68k/Kconfig                                  |    4 +-
+ arch/mips/Kconfig                                  |   12 +-
+ arch/parisc/Kconfig                                |    8 +-
+ arch/powerpc/Kconfig                               |   30 +-
+ arch/riscv/Kconfig                                 |   29 +-
+ arch/riscv/kernel/setup.c                          |    2 +-
+ arch/s390/Kconfig                                  |   28 +-
+ arch/sh/Kconfig                                    |   16 +-
+ arch/x86/Kconfig                                   |   48 +-
+ drivers/pci/Kconfig                                |   14 +
+ drivers/pci/Makefile                               |    1 +
+ drivers/pci/liveupdate.c                           | 1017 ++++++++++++++++++++
+ drivers/pci/liveupdate.h                           |   72 ++
+ drivers/pci/pci-driver.c                           |    9 +-
+ drivers/pci/pci.c                                  |  173 +++-
+ drivers/pci/pci.h                                  |    5 +
+ drivers/pci/probe.c                                |   16 +-
+ drivers/pci/quirks.c                               |   58 +-
+ include/linux/kexec_handover.h                     |    6 +-
+ include/linux/kho/abi/pci.h                        |   96 ++
+ include/linux/{kho_block.h => kho/block.h}         |    0
+ .../linux/{kho_radix_tree.h => kho/radix_tree.h}   |    0
+ include/linux/liveupdate.h                         |   11 +-
+ include/linux/pci.h                                |    7 +
+ include/linux/pci_liveupdate.h                     |   72 ++
+ kernel/Kconfig.kexec                               |   42 +
+ kernel/liveupdate/Kconfig                          |   15 +
+ kernel/liveupdate/Makefile                         |   12 +-
+ kernel/liveupdate/kho_block.c                      |    2 +-
+ kernel/liveupdate/{kexec_handover.c => kho_core.c} |  353 ++++---
+ .../{kexec_handover_debugfs.c => kho_debugfs.c}    |    4 +-
+ .../{kexec_handover_internal.h => kho_internal.h}  |    6 +-
+ kernel/liveupdate/luo_core.c                       |    4 +-
+ kernel/liveupdate/luo_file.c                       |   11 +-
+ kernel/liveupdate/luo_internal.h                   |    2 +-
+ kernel/liveupdate/luo_session.c                    |    8 +-
+ mm/memblock.c                                      |   11 +
+ mm/memfd_luo.c                                     |  405 +++++---
+ tools/testing/selftests/kho/riscv.conf             |    9 +
+ tools/testing/selftests/kho/vmtest.sh              |    3 +-
+ tools/testing/selftests/liveupdate/config.riscv64  |    3 +
+ tools/testing/selftests/liveupdate/liveupdate.c    |   40 +
+ tools/testing/selftests/liveupdate/run-vmtests.sh  |   18 +-
+ tools/testing/selftests/liveupdate/vmtest.sh       |   10 +-
+ 54 files changed, 2372 insertions(+), 540 deletions(-)
+ create mode 100644 Documentation/PCI/liveupdate.rst
+ create mode 100644 drivers/pci/liveupdate.c
+ create mode 100644 drivers/pci/liveupdate.h
+ create mode 100644 include/linux/kho/abi/pci.h
+ rename include/linux/{kho_block.h => kho/block.h} (100%)
+ rename include/linux/{kho_radix_tree.h => kho/radix_tree.h} (100%)
+ create mode 100644 include/linux/pci_liveupdate.h
+ rename kernel/liveupdate/{kexec_handover.c => kho_core.c} (88%)
+ rename kernel/liveupdate/{kexec_handover_debugfs.c => kho_debugfs.c} (97%)
+ rename kernel/liveupdate/{kexec_handover_internal.h => kho_internal.h} (91%)
+ create mode 100644 tools/testing/selftests/kho/riscv.conf
+ create mode 100644 tools/testing/selftests/liveupdate/config.riscv64
 
