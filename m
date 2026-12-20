@@ -1,95 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2789A606A688
-	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 21:41:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 10523606A337
+	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 21:41:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=L/rgZVog
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=X0VbISEk
 Received: by kanga.kvack.org (Postfix)
-	id 9478D6B05B1; Sun, 20 Dec 2026 16:41:24 -0500 (EST)
+	id 6AFA16B05B2; Sun, 20 Dec 2026 16:41:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 91E8A6B05B3; Sun, 20 Dec 2026 16:41:24 -0500 (EST)
+	id 6862E6B05B3; Sun, 20 Dec 2026 16:41:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7EB526B05B1; Sun, 20 Dec 2026 16:41:24 -0500 (EST)
+	id 5761F6B05B4; Sun, 20 Dec 2026 16:41:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 54B2E6B05B1
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 16:41:24 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 7DC3B121208
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 21:41:21 +0000 (UTC)
-X-FDA: 85565682762.28.BD7CE70
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	by imf24.hostedemail.com (Postfix) with ESMTP id A08AF180013
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 21:41:19 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b="L/rgZVog";
-	spf=pass (imf24.hostedemail.com: domain of chris@chrisdown.name designates 209.85.221.42 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 25B386B05B2
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 16:41:27 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 6349716119D
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 21:41:26 +0000 (UTC)
+X-FDA: 85565682972.23.8A474C6
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 85BB54000E
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 21:41:24 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=X0VbISEk;
+	spf=pass (imf07.hostedemail.com: domain of chris@chrisdown.name designates 209.85.221.48 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
 	dmarc=pass (policy=quarantine) header.from=chrisdown.name
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797802879;
-	b=alhZMa3rzplKNyIzDJfPOqIFWVgHlmeQSFy5ps8LxGbpq8984TPyAdBxS0iHfXoG8buQMz
-	H18sv6SedsG0xf8BtKHZ9Yf97DiTov6cIkZxgeVXpNtnzU3uJvBw2Kk55lAZUSHXBatsDq
-	ACl53IH9o3JZf/hB/us2C15ItuCb4H8=
+	t=1797802884;
+	b=wPyNlcmblqHz6WNoo/iq5PtbbvdA4BnLOnPyu3H/owbB0ixWBQpGD/VD/gqYp+L3nr2pDY
+	fDgjXrMs2T9e4MrN3/Bff/yf/Ptsk+SuCVGYvQ4BDzpZ7y0VHUTglIQjLtzQo+j4us0BDu
+	xpgznK6Rkmc8XeymujMR436KVKEWWAg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797802879;
+	s=arc-20220608; t=1797802884;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=u+SbWNKwsngrc9JC2HUHFmZ4St1hnqrDBDtH8lLcQ7U=;
-	b=6+J0cgvQDPqEUaM9ohZb4gr8FRwERWCTaprjLI8xgAppJcao8rRxlM2qQjfQGK2GM/Stiv
-	BMZSok0g6Ton/17ytnpqzTlLpGWNmeuzC95vTNdkiIzcyg6XdtCYry8m5kvCSmEwfDT0/0
-	f0yfgt0y3iyAWGBNZlELnF3UJL+Sp4U=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=yLOKrCkiet3ByMmR3/6EGMvjDQ4VB+XXK4qZYKRKoHg=;
+	b=hXdfxtiQhcTf8uo5St6pIhrZywe9vAVafAMC5CiCT/lhyXPXAgIre+EF7KoB0jmCS6hqRg
+	lWNFA6kYhcW0Neu7tRh8fIPvCYoS6c3EfZiRNvXiq7CHMbLEj50PUWaEcS7kZWxX1BaD9D
+	/GF7VrZnCsdxHQxbOMvYMCVdwz4y6hU=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b="L/rgZVog";
-	spf=pass (imf24.hostedemail.com: domain of chris@chrisdown.name designates 209.85.221.42 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
+	imf07.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=X0VbISEk;
+	spf=pass (imf07.hostedemail.com: domain of chris@chrisdown.name designates 209.85.221.48 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
 	dmarc=pass (policy=quarantine) header.from=chrisdown.name
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso671453f8f.3
-        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 13:41:19 -0800 (PST)
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so751192f8f.3
+        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 13:41:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797802878; x=1798407678; darn=kvack.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=u+SbWNKwsngrc9JC2HUHFmZ4St1hnqrDBDtH8lLcQ7U=;
-        b=L/rgZVog7jum6D+x6p1celJpZPjg2qDVs+R4z0zLrt5qdoQuMsiEPXwKT0iBh4kV90
-         c7/EhBLTei8MVTg8fLMcEPO5zhac1bkCTPH52lMm8sMEKVVh8PtIj56bd3WDF1vVFN2e
-         Y4QuHN0lOP7Ga9iMr2XSKt5QKtLXsfGawk5AI=
+        d=chrisdown.name; s=google; t=1797802883; x=1798407683; darn=kvack.org;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=yLOKrCkiet3ByMmR3/6EGMvjDQ4VB+XXK4qZYKRKoHg=;
+        b=X0VbISEk9PVqP34VaOpENSF/6Yq+0j89CUs+62Tsgw7ViInptIAHcOG0ZYFKq05476
+         +mRdt60x53WZ0KpBTsNSk0xrnnMNHbQZ8LMb19qGR4ZYMRGCSGHlWdFgpwHq0FhZuNPQ
+         y2w+JNAnzhaWVUgqbtBUQW45wDmFeyp3jOIM0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797802878; x=1798407678;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=u+SbWNKwsngrc9JC2HUHFmZ4St1hnqrDBDtH8lLcQ7U=;
-        b=feFjW8qZj9eCHjtOxlOftSi3U6zZdzkI4OVxp7ol+SkqMtmBndYcuL7P7VKRpPgb9K
-         D9mKMzgP0uw4zAYN47tDeumKzHLUueAMBosG48YW/mMHq8U6RWZvrGxGl2zB6B++flIG
-         5ZtLN9Wmq5HYyiRBEhXWMs/bj10gGHHBxeCByRLGJjAXFYszDXTknoOQ0wLgTnEnSGBG
-         7qjOhjCrldb7RNN3REvv9wFB9UKhQfWH+26L8XaUH2nDexTAJuhMe7TB9Kx4eDxyhION
-         qSWbq4jrEvkQe0Edj/h4pfE/ugS3/7U/DQQayxYPx3TMzHnSf4UBFeXnpxPFtEZCkmPy
-         kJZg==
-X-Forwarded-Encrypted: i=1; AL+hErFAayjvpB4mACB9cNmMxw0UHLwZV+GkkrHG/CFH83nI+gjCKPKn7lTcICzup0TLRZRmLzuxrPRqRA==@kvack.org
-X-Gm-Message-State: AB4q+uGHeKy39cfuMn3Fs803Mbvh730UND6GPXMoxsI+TlwDCvkpQnon
-	IE/jKhyni1dxIZLuyPysiRclLFPtM5UJsId4fbcQ3saBG0dAQW5M0VNTm+r5IM0iRBoPa2pj+D3
-	n6fUR59z+Xebz1d0=
-X-Gm-Gg: AZFdTZfXgSbqNesZcYxHkL/5TKyspWFqxDgS7do4Rb3GaBSSdrbywiZdhjvASS4STtT
-	UBAvZ+4QcuxEEz0eio48A98SMSvz6Vch45Dicuy2whVPhBUuMxU7jiQ0wF7O1bH+DzAUC7B9LkM
-	Gx/m26WrbMXo9TPCO6X5P350VX2fbPQSYHlwTN9Nz/Jn/HbJAmJ24/YE9Bp+8xuPohmRzKqeqq8
-	tup1Gx/KON0eEQXdtbwBb5epRR9J3MEdOXOU6tmkemK6LOMupVH1WYExgu5wNFOkI2IW6+YALQ9
-	MEgXDrQDBqFlaYe1mYDaRPfVXLZF/wSsa+heKCc6b4a/UJG2nVd9tVfjs24Umx/AeKf6K6Pf4pZ
-	2xczAEIVbFQ5euceXMUeA7EKt9t77jOtz2wNmSmzUN5kdRGXMh19dJ67NwitlS7mzowT/dsp6O3
-	EvF1VlOE91ghJRdX+Zjooz2iRa7ZICdBk1a+Z4i7iApHoZcGgurpWb6Xhu2rzuSbHPJIOZzjjpD
-	2EKB4SPqgq82lM/mNsXyA4N1+SrRaZsl1kbQM6vHGtyT9xMjjIRA6fSiyT2XXbVzFPAncIe238t
-	stvjhT6BOVKFsQgSCVb2mLHgDSErNRuPnuZOuRK6UXHO8Ckx4sJHJDzQQlSPsoM1pvr5eGCdQsw
-	QeCxHPHANegGu1Jf7/a4jYAWqJH8tvYTbFLUwu84BP96COxTVzaiRQPB5XiR7kNKp7NBJuL2Ben
-	zFdNjYR+DRmHmsOh0i72D/NGKXyk9pJdLQR1icmNHYTKyO+0aoQeXgypafDL+CMnd0xcq3jfntv
-	zahUY3WNtJmdLNrs0rEPXXxXotFuKDqw8N39RQPfFs=
-X-Received: by 2002:a05:6000:41dd:b0:4a6:67e2:5c6d with SMTP id ffacd0b85a97d-4eef68d0712mr8061585f8f.13.1797802877387;
-        Sun, 20 Dec 2026 13:41:17 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797802883; x=1798407683;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yLOKrCkiet3ByMmR3/6EGMvjDQ4VB+XXK4qZYKRKoHg=;
+        b=QogK3HNdv92e/ssjZ10XWXtAFXkFYPjn352gaPcsqMR3qOpfNhfFGMeBJ4zoQb0DZz
+         hrCk4rF4b9O6OdhSBaNeycrkU5IC47oCH9gvdr+SFRx+LBlrJ5MxZ3vYEgLbFiv/yT5r
+         Rn4BDjCBsCNIUjMM07OWu0y5LVNz9G94fji7FYK+yGxDYrpmfn4tEdnNt3Q2lkrjLaVV
+         cCyFzehNxSYWclToi9DYgENXloGqh5QmfLno+iRSl2VrqKBSqkPaPJrWBDwVCDsmuvXi
+         PB3t4/Mgf5oDqdz9A1W0igXyAYQ2RCgsf5f8cRypVIlONKTFuduPmO6NwRifTeBvbr/C
+         I/FA==
+X-Forwarded-Encrypted: i=1; AL+hErG3W3and8+LoF01YYoJxjFEro3IBXBUbepthkK+auNqvvFNUIQgCDYeOxKZXp2p7W383X+IJfFM2g==@kvack.org
+X-Gm-Message-State: AB4q+uH2sieaEaFzLWNhWQoRaDVXum0ALZilweNw7UW/7oGQZ0mQ3qRp
+	bek8F5asPgbX9i3k5vwFyB0Zc6nhJCWuDveDNLBsz1rNHUOSrGcpNzJQNwAbzduuM2o=
+X-Gm-Gg: AZFdTZexOyH4i1NiZ0yoZv0dZCbHwqK+GL7Xx0QQz0ETzR6aqlvrIZy3ErP2yXDZlDE
+	CgeZ/PUgUUwtm+aVXx4U2L00TZlK5Z6rN/92m8zSToneEOTPWb7Xr92i12Jd4aAUEwio9b2Y2ck
+	+dPNrib4Gz5SkX6J/eOnCamZZO+fet6QnGKrEsJvIV03G23rcIp3HusEVe2tKfnLnGKzSiTDT06
+	by6q+dZJTxv6THBTht2grZ+UCtPPzGIh/kVMSdpeoeCTu9pKhg5lq6CR+RrhMxt1x9ZiKrBXced
+	OLJaLL+cmDj718SwpXNIfcr6tRIZA8vBQCG2B8/xIzv1wvs91rgHxeBuUOYOgD+PuIy1KJhcinU
+	LS8FJ9EU/9HZ7H459heeOAIOJZtNySFWMnzvJISFy956YDSRQUOPIOfrxBAvhOPN+qxq0hP38d4
+	RnPnuRX71AgL66utDxSW428LiZ2vFqzDGPi+BPt/EN1qF1vWhrhs55M7Ii7FAn4W2eqAvTXPDlT
+	egMsEwYANj6LaPLB7lX2H8UZRLCiVBbp4W1f5JIqXmPf/fufVpudQXlsYUHeMH2S57Qjn4WnjqL
+	mKXFBrjHo61n7xnwKKuUKb7HaPvtXdn6XRfIj80gFZrfVH6BT/UPjVbO+NQFxirFNaiQR43yzAD
+	dfoPTfMm78bV5r6W/3rcvRdwqAzTjthTvqrM7MetId2nju3t8iOEmIuM1bPOC7l5mrOlkfBwLga
+	bEtJFq7G6joGTSSjaa7RM4f2+jjF5y9nkkw4FvueUYQG44HcXco/OwT7rVwXZQZutg0sdbW/oDx
+	2UjJtNLICXvBgjvYvHNE8Xcs6Dy7cLu90p9mxYKGvo=
+X-Received: by 2002:a05:6000:2313:b0:48e:3ebc:d242 with SMTP id ffacd0b85a97d-4eee1dc6be6mr11260398f8f.37.1797802883263;
+        Sun, 20 Dec 2026 13:41:23 -0800 (PST)
 Received: from chrisdown.name (82-69-42-66.dsl.in-addr.zen.co.uk. [82.69.42.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm12905420f8f.53.2026.12.20.13.41.13
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efcbdb135asm4150785f8f.7.2026.12.20.13.41.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 13:41:14 -0800 (PST)
-Date: Sun, 20 Dec 2026 13:41:12 -0800
+        Sun, 20 Dec 2026 13:41:21 -0800 (PST)
+Date: Sun, 20 Dec 2026 13:41:19 -0800
 From: Chris Down <chris@chrisdown.name>
 To: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>,
 	Pratyush Yadav <pratyush@kernel.org>
@@ -100,25 +101,28 @@ Cc: Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
 	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
 	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
 	sashiko-bot@kernel.org
-Subject: [PATCH v3 0/8] kho, liveupdate: KHO/LUO observability
-Message-ID: <cover.1797802756.git.chris@chrisdown.name>
+Subject: [PATCH v3 2/8] liveupdate: expose incoming session state in sysfs
+Message-ID: <5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris@chrisdown.name>
+References: <cover.1797802756.git.chris@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <cover.1797802756.git.chris@chrisdown.name>
 User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: A08AF180013
+X-Rspamd-Queue-Id: 85BB54000E
 X-Rspam-User:
-X-Stat-Signature: j3ake5muaggdyff7oq5xxnbpwdmpad6e
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+X-Stat-Signature: a8eka94ec1dnuq1ustiznfxngkkxjgos
+X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797802879-795210
-X-HE-Meta: U2FsdGVkX1/JJ/cIoC9CdPm+h5AOyQv+FwqiJH7+nsqfXIQcwN1W/K41aPa55c4/aOWrQ332Zd3/xfDk5KT0wNLqg0dUFdWskSWBfWX2J/ykBRgTkRxk9+qEyytts65arH2Z6+0bkJKS7xHTr4EPmag+O+KwgLJ80iymWgr7ZXFhwaOk/hAHkBBkdPx2JTPZNXrQ0hDXT+JwpLvJuFllpinAqEkdc5mV4VbHMWWVNXP/HtY7SrPfKx6uTxEE5FgFLQLeMw5gFVnPeYxMd2Bx1/jJOSuZq7eA+LxWp4g2hdzeyBWjlJBAABpdcns9RUt+Q+BaZNraMad738DKLZsp4hNjEcL7BDd2DEMlp24ytfeRxlp1NBEuvYkTLhsoJtobAwjQXk0bUwm85ScLl8WdoReUCrwaNmlGLDNoipsCR5a9C2F25Fcf1l7C6VU2Lm74/ewvxzXEp68zchE7NILoh+6j3Mq7MQyb+Pm+nybMGwYsSZaYi6/nn6ywQAMUzIS52FVQWyvD7lqKL/3roqr/IT9sfmd/gQIPIzyhzHZ+ntaASFDLN+I94OLCAFziNS1Xmuj38vH8H/UpSWBcdKdZw6uOyAi6lyyQjBH/8bRQF1EJ7LOpQekKARUUK/LmtFDXH+4fITJjjAUzTiduXzvSI9TjrEWc0cbY9kHF72O5XXReuNSQLUzy2jAmsXdMtXna2FSD6mm+MQo3MAW5tdhB8U6XLsMi0vGnrj4DqL/DyR/FlDHKsi0E3uFQilIi9wln4MgAbWUEN654TDZz9RGIbbfWFhNyvrUeN2eFlAlrN9NMFZG1ijrho5H3aqWGdAu+EKZyS2piOfT8a+QPMmWgU+KO3goPbm5fSvZ694fWyp2e3LpLrVk9+jS2JMbWafAYuGn/WRr3DQySma4yFWSbd6WQdfLQEfSY1/KrORq36UaDkO1WSuvl/2y7hgXNbBWn4OcGhkGRQVn/P58xtSa
- DkmYAJSX
- 9Xb9+xtgMqgs3CXra6xrmkFeHfC2ffpmobOuGNn+eWEnU36b0uscTuTwc75HAxWW/ag8Pk0IJE649XLmOGZGIkiUycLNBKnR6XhcN24Rzj8e7dnIhnBwQcuArkYahR0cTDsK6/c/5J6AdDYHU4k+0qsyuLqIFazTaOenUDvk8y0nldju87OJIzLKX2qKce/x6DfnsQMfBv3k+wsrlo6g1O30Q6pygZlBd3ctc1wk2cZAb9z0DF0geDfYhAMuEXuo39txvCYoscyY7ui8IIylD5BmS6bDgpS/93OLRk8NnzO6BzN4ycof5RTES88sYvHdlD9g/Zrbf0ORo9mjotDOqMTudiHlfrF56sx8ImHzq8MoZPvZZhbnMXNeDcuplmuhQ9RuVg79HSfFpDShn3v/luoNDO0UvLldrQAVZ4/Ezw5KXpoWB3uHp4IS4ozDrbCyfgOlp3XsvSTidHw8dOzgoJDzNBFvqIBgCkxOwcaidX9yH3zx1GnJXfE9PFURPaq3pzOx+u30r7O1EPADrissAx9CL0cpS/0C0yHXYyena4b8a6P0YD3u/pohGkkz0Xc5ufLeMu3cDILIzFQE/FSIVs8hEU+k0Pi3v+XAL6n9UPrWrewQJR9TCCuZNNViVsQvMDr8kgPVnAcZlOklmzlk+mH7b3nEVxohCc/Cg
+X-HE-Tag: 1797802884-590927
+X-HE-Meta: U2FsdGVkX1/Y/hBEk57U2d2YNIfiEVs/dp5K7/El7vJrBVWMWe0iyx4tWzN2jkqBg21h/HrX3J8Rl2HmMuagpWEXvFxWJn9A4MpRtcNytgc6haB6zNixA47EZ7HtR2nzNoxcT58kiF6T4mdkmm7+2+BFFcvIOhaOVvgfhTxVEFjQLAvkROJr64k4sDzMPhC+WGV+qoz9zfYADqiaoovTC/Ko3K/pd+f636FVwoDlXch8qGB7TeHVuv1/3X1EEi5B6diEMsPy2GTO9aRtPye1Uy6mx+zc3j2u8ipNAEkMIo9/zSd4DobsSI4XbCwzxwz1/8Fu+laem0l5q6upP/cUGj1qfVv7n/GmodYVA1oC5gVEEWY/2ivflZpotoHjmfJUgcstbhHHfoZmfAE8aoCEq4foTTPfYOe2KQAIEbkcr7ttsi5CAWInFpbT8k2zK3dPrlqPHnxqNIHatNLL0vTdYc2bhNSXCRN6npBQOxo/nfe3YE/KtFdnd0eD5KjiKBepsjOFlapLmdCOMAbObk4kUvwf7ThhbqG6LQFqtvxOH8pUZU1WiWf+zrp4LSF6TBxz8PbmGeYRE3fTLXHeJ5vjhBLwgzCVR/YxdDXiURPPI+bgGd0QglhSIpvMSuilpTUpsqnUqOUlk/LsECqkFpkwKkEZKL0zin7UbHN4qX3Z4JJN3AjAhEyyUMn5MWbu0xs46uteeBSU1uo6la2lUuVp0n4AFd9ReUDS0vNqW1YNeA2PU5N/SaeId589VwwB5LL1Ndi80iBzmz6IU0y7vawgeRHBOCPlayYZNFKXd/wZVm5meaWmJyXAajk7ADiGncT7YjoZGXMZiUsZLwyJTSq99F7ORZ6MOIszeYilLLSPJxquoD3a9Exh3+os8K/irggAYbkSvfKEg0MYZErNxiAyvHnmMLFbgGdS5wYzMochzSt+TusHjsaQ+bh/mUuVKcnUPC4tXkb7KL8fEClfsIZ
+ 2dS8zupU
+ o0GMXGiFJrB4emRFNWxS/0w/xk1WUmPKwWFb/qX4P3LOT6Eth/4wJOjNv67Rx6sgtvOmIvinrtqhQcQZKuZuWy7haC97wa+U1WnVggA+0Fv9LnPGdMAS5LV47lQ/IxtmIWujz6ZlZbk6HvG+ehpUKHFq/6gP5Zme32o1Ns/xKMxPd44c9uWODXI5H6lvRBmMXad/1+6CMhjlPPwohGqimZBsDALwHisn1WgupZKNcq21s9FYIO5H16WIQkdQ/daXvVKfPxvYFPKSJBGxhTttRevGHYaXdJJhupqCzQyX3z7a41GVk7A5t9G9WaCuRuVy1Zvcj3+qKUG1n6WqT/mxfLLH4nAWmiKAQIWjPKxlEFM4Krp9rpVZhWAg7Aq1y4rxm3SniojNWBFxn5hH26tk9Nkxp7xPtKYUQka7dvUfZK9D10kglpF8RskbIEkeSFAdswLRgr0NcA4hZ4srVo6e6eRfmPFPTr/G7+uJ1BISwoipWH9p3CzK1KOwkCYEkzXKqwzThfCPJU480zAg86TsA4w1ZuzGcrlfGhNY6lawSiEIOer4I3bFntT+ikUq5gYaOIYrBUu+gk0XQM+7O2xyO9NP52gaVnUQg/g/xnV5c9w0ixerXQX2yB2s5Vt6L7MeLPF4eAZDZC1YzMDasaCoIxre+xojWb9X9SYfqIhFuTuZAlk2QBPvrXzAcDSjG9NHUQHPVPPWefGkJQ83Ps1ziNsdi9ixPUrSdqdcv
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,95 +131,243 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-At Meta, we are moving towards using live update on hypervisors whose
-VMs can't be migrated away first. We also want to preserve service fd
-stores across systemctl kexec.
+At Meta, we want to use live update to upgrade hypervisors in place and
+preserve service fd stores across systemctl kexec. Our kernel rollout
+stops automatically when host health checks fail, and it needs to stop
+if the new kernel can't give back state that a VMM or service handed
+over.
 
-Our kernel rollout is driven by health checks from each host. For
-example, an increase in rejected handovers or retrieval failures may be
-a reason to stop a rollout, and the sequence number helps us understand
-what is happening on which hosts. The series exposes:
+Today only the process that opens /dev/liveupdate learns whether the
+incoming sessions could be deserialised. Opening /dev/liveupdate to
+check would itself trigger deserialisation on the first open and can get
+in the way of the real restorer because the device is exclusive-open.
+The collector polls procfs and sysfs, so it needs a result it can read
+after the event.
 
-- whether the new kernel accepted the incoming handover
-- how much of the preserved memory has been restored
-- whether LUO could give back the state that userspace handed over
+Expose the incoming deserialisation state as
+/sys/kernel/liveupdate/incoming/state, so a collector can stop the
+rollout on state=failed.
 
-We expose these in sysfs so the collector can read them without opening
-/dev/liveupdate, which starts deserialisation, or depending on debugfs
-or the kernel log.
+LUO has no sysfs directory yet, so this adds /sys/kernel/liveupdate in
+its own file, luo_sysfs.c. incoming/ is a kobject of its own rather than
+an attribute group, so that the next patch can add directories below it.
 
-I also noticed that the incoming kexec metadata page stays reserved
-after boot, so free it once its contents have been copied.
-
-v3:
-
-- Move the LUO files from the misc device to
-  /sys/kernel/liveupdate/incoming/, set up in luo_sysfs.c (Pasha, Mike)
-- Split the LUO sysfs patch into the sysfs plumbing with incoming/state and
-  the session and file counters (Mike)
-- Give sessions and files a directory each inside incoming/ (Mike)
-- Mention sysfs in the subjects, use the imperative and take the
-  liveupdate.rst wording (Mike)
-- Start the KHO state as "none", set it to "failed" in kho_populate() and
-  only to "revived" in kho_memory_init() (Mike)
-- Keep preserved_size when the preserved memory walk fails, and drop the
-  casts in the size helpers (Mike)
-- Say in the ABI that memory used in place, such as a reserve_mem region,
-  never counts as restored
-- Use liveupdate@lists.linux.dev as the contact in the ABI files (Pasha)
-
-v2:
-
-- Rebase onto the current liveupdate next
-- Free the metadata page without reordering kho_init(), now that
-  kho/in/sub_fdts is gone (Pasha)
-- Drop the Fixes tag from the metadata page patch (Pasha)
-- Drop the bootmem size patch and its selftest (Pratyush)
-- Move the KHO files to /sys/kernel/kho/incoming/, set up by KHO in
-  kho_sysfs.c, so kexec_core.c is no longer touched (Mike)
-
-v2: https://lore.kernel.org/r/cover.1795857773.git.chris@chrisdown.name
-v1: https://lore.kernel.org/r/cover.1794383544.git.chris@chrisdown.name
-
-Chris Down (8):
-  kho: reclaim the metadata page left reserved after kexec
-  liveupdate: expose incoming session state in sysfs
-  liveupdate: add sysfs counters for incoming sessions and files
-  selftests/liveupdate: catch incorrect file accounting across kexec
-  kho: expose handover status in sysfs
-  kho: report how much handover memory is preserved and restored
-  liveupdate: expose the sequence number for consecutive live updates
-  selftests/liveupdate: check handover revival, sequence and memory
-    stats
-
- Documentation/ABI/testing/sysfs-kernel-kho    |  27 ++
- .../ABI/testing/sysfs-kernel-liveupdate       |  56 ++++
- Documentation/admin-guide/mm/kho.rst          |  11 +
- Documentation/userspace-api/liveupdate.rst    |   9 +
- MAINTAINERS                                   |   2 +
- kernel/liveupdate/Makefile                    |   6 +-
- kernel/liveupdate/kho_core.c                  |  34 +++
- kernel/liveupdate/kho_internal.h              |  10 +
- kernel/liveupdate/kho_sysfs.c                 |  70 +++++
- kernel/liveupdate/luo_core.c                  |   7 +
- kernel/liveupdate/luo_file.c                  |  16 +-
- kernel/liveupdate/luo_internal.h              |  42 +++
- kernel/liveupdate/luo_session.c               |   7 +
- kernel/liveupdate/luo_sysfs.c                 | 122 +++++++++
- tools/testing/selftests/liveupdate/Makefile   |   1 +
- tools/testing/selftests/liveupdate/init.c     |   5 +
- .../selftests/liveupdate/luo_handover_stats.c | 258 ++++++++++++++++++
- .../selftests/liveupdate/run-vmtests.sh       |   1 +
- tools/testing/selftests/liveupdate/vmtest.sh  |   2 +
- 19 files changed, 682 insertions(+), 4 deletions(-)
- create mode 100644 Documentation/ABI/testing/sysfs-kernel-kho
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+ .../ABI/testing/sysfs-kernel-liveupdate       | 22 ++++++
+ MAINTAINERS                                   |  1 +
+ kernel/liveupdate/Makefile                    |  3 +-
+ kernel/liveupdate/luo_core.c                  |  2 +
+ kernel/liveupdate/luo_internal.h              | 24 +++++++
+ kernel/liveupdate/luo_session.c               |  3 +
+ kernel/liveupdate/luo_sysfs.c                 | 69 +++++++++++++++++++
+ 7 files changed, 123 insertions(+), 1 deletion(-)
  create mode 100644 Documentation/ABI/testing/sysfs-kernel-liveupdate
- create mode 100644 kernel/liveupdate/kho_sysfs.c
  create mode 100644 kernel/liveupdate/luo_sysfs.c
- create mode 100644 tools/testing/selftests/liveupdate/luo_handover_stats.c
 
-
-base-commit: 507b1167dcd868ab7ad0fdb92051a723aa4bb44d
+diff --git a/Documentation/ABI/testing/sysfs-kernel-liveupdate b/Documentation/ABI/testing/sysfs-kernel-liveupdate
+new file mode 100644
+index 000000000000..928459c95d81
+--- /dev/null
++++ b/Documentation/ABI/testing/sysfs-kernel-liveupdate
+@@ -0,0 +1,22 @@
++What:		/sys/kernel/liveupdate/incoming/
++Date:		Dec 2026
++Contact:	liveupdate@lists.linux.dev
++Description:
++		Incoming Live Update Orchestrator (LUO) state.
++		Present when live update is enabled. Each attribute is read
++		independently.
++Users:		system monitoring
++
++What:		/sys/kernel/liveupdate/incoming/state
++Date:		Dec 2026
++Contact:	liveupdate@lists.linux.dev
++Description:	read only
++		Status of incoming LUO sessions:
++
++		"none"          No sessions were handed over.
++		"pending"       Deserialization has not finished. It
++		                starts on the first open of /dev/liveupdate.
++		"deserialized"  The sessions can be retrieved.
++		"failed"        Deserialization failed. Opening
++		                /dev/liveupdate returns -EIO.
++Users:		system monitoring
+diff --git a/MAINTAINERS b/MAINTAINERS
+index bbd8d7748bd7..875e1f32d5e7 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -15546,6 +15546,7 @@ L:	linux-kernel@vger.kernel.org
+ S:	Maintained
+ C:	irc://irc.oftc.net/liveupdate
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git
++F:	Documentation/ABI/testing/sysfs-kernel-liveupdate
+ F:	Documentation/core-api/liveupdate.rst
+ F:	Documentation/mm/memfd_preservation.rst
+ F:	Documentation/userspace-api/liveupdate.rst
+diff --git a/kernel/liveupdate/Makefile b/kernel/liveupdate/Makefile
+index b73e19587f7f..1db58ff72bfb 100644
+--- a/kernel/liveupdate/Makefile
++++ b/kernel/liveupdate/Makefile
+@@ -12,6 +12,7 @@ luo-y :=								\
+ 		luo_core.o						\
+ 		luo_file.o						\
+ 		luo_flb.o						\
+-		luo_session.o
++		luo_session.o						\
++		luo_sysfs.o
+ 
+ obj-$(CONFIG_LIVEUPDATE)		+= luo.o
+diff --git a/kernel/liveupdate/luo_core.c b/kernel/liveupdate/luo_core.c
+index 34422b81beaf..3519ee3fa201 100644
+--- a/kernel/liveupdate/luo_core.c
++++ b/kernel/liveupdate/luo_core.c
+@@ -75,6 +75,8 @@ static struct {
+  */
+ DECLARE_RWSEM(luo_register_rwlock);
+ 
++struct luo_incoming_stats luo_incoming_stats;
++
+ static int __init early_liveupdate_param(char *buf)
+ {
+ 	return kstrtobool(buf, &luo_global.enabled);
+diff --git a/kernel/liveupdate/luo_internal.h b/kernel/liveupdate/luo_internal.h
+index 6c034be2d390..964261c55975 100644
+--- a/kernel/liveupdate/luo_internal.h
++++ b/kernel/liveupdate/luo_internal.h
+@@ -77,6 +77,30 @@ struct luo_session {
+ 
+ extern struct rw_semaphore luo_register_rwlock;
+ 
++/**
++ * enum luo_incoming_state - Deserialization state of incoming sessions
++ * @LUO_INCOMING_NONE: No incoming sessions.
++ * @LUO_INCOMING_PENDING: Deserialization has not finished.
++ * @LUO_INCOMING_DESERIALIZED: Sessions are ready to retrieve.
++ * @LUO_INCOMING_FAILED: Deserialization failed.
++ */
++enum luo_incoming_state {
++	LUO_INCOMING_NONE,
++	LUO_INCOMING_PENDING,
++	LUO_INCOMING_DESERIALIZED,
++	LUO_INCOMING_FAILED,
++};
++
++/**
++ * struct luo_incoming_stats - Incoming session state
++ * @state: Deserialization state.
++ */
++struct luo_incoming_stats {
++	enum luo_incoming_state state;
++};
++
++extern struct luo_incoming_stats luo_incoming_stats;
++
+ static inline struct liveupdate_session *luo_session_from_file_set(struct luo_file_set *file_set)
+ {
+ 	struct luo_session *session;
+diff --git a/kernel/liveupdate/luo_session.c b/kernel/liveupdate/luo_session.c
+index 6ea2d3d36f70..382177c1bc04 100644
+--- a/kernel/liveupdate/luo_session.c
++++ b/kernel/liveupdate/luo_session.c
+@@ -547,6 +547,7 @@ int __init luo_session_setup_incoming(u64 sessions_pa)
+ 		return err;
+ 
+ 	sh->active = true;
++	luo_incoming_stats.state = LUO_INCOMING_PENDING;
+ 	return 0;
+ }
+ 
+@@ -624,12 +625,14 @@ int luo_session_deserialize(void)
+ 	}
+ 
+ 	kho_block_set_destroy(&sh->block_set);
++	WRITE_ONCE(luo_incoming_stats.state, LUO_INCOMING_DESERIALIZED);
+ 
+ 	return 0;
+ 
+ save_err:
+ 	kho_block_set_destroy(&sh->block_set);
+ 	saved_err = err;
++	WRITE_ONCE(luo_incoming_stats.state, LUO_INCOMING_FAILED);
+ 	return err;
+ }
+ 
+diff --git a/kernel/liveupdate/luo_sysfs.c b/kernel/liveupdate/luo_sysfs.c
+new file mode 100644
+index 000000000000..7774e46de79d
+--- /dev/null
++++ b/kernel/liveupdate/luo_sysfs.c
+@@ -0,0 +1,69 @@
++// SPDX-License-Identifier: GPL-2.0-only
++
++#include <linux/init.h>
++#include <linux/kobject.h>
++#include <linux/liveupdate.h>
++#include <linux/sysfs.h>
++#include "luo_internal.h"
++
++static const char * const luo_incoming_state_names[] = {
++	[LUO_INCOMING_NONE]		= "none",
++	[LUO_INCOMING_PENDING]		= "pending",
++	[LUO_INCOMING_DESERIALIZED]	= "deserialized",
++	[LUO_INCOMING_FAILED]		= "failed",
++};
++
++static ssize_t state_show(struct kobject *kobj, struct kobj_attribute *attr,
++			  char *buf)
++{
++	enum luo_incoming_state state = READ_ONCE(luo_incoming_stats.state);
++
++	return sysfs_emit(buf, "%s\n", luo_incoming_state_names[state]);
++}
++static struct kobj_attribute state_attr = __ATTR_RO(state);
++
++static struct attribute *incoming_attrs[] = {
++	&state_attr.attr,
++	NULL
++};
++
++static const struct attribute_group incoming_group = {
++	.attrs	= incoming_attrs,
++};
++
++static const struct attribute_group *incoming_groups[] = {
++	&incoming_group,
++	NULL
++};
++
++static int __init luo_sysfs_init(void)
++{
++	struct kobject *luo_kobj, *incoming_kobj;
++	int err;
++
++	if (!liveupdate_enabled())
++		return 0;
++
++	luo_kobj = kobject_create_and_add("liveupdate", kernel_kobj);
++	if (!luo_kobj)
++		return -ENOMEM;
++
++	incoming_kobj = kobject_create_and_add("incoming", luo_kobj);
++	if (!incoming_kobj) {
++		err = -ENOMEM;
++		goto err_put_luo;
++	}
++
++	err = sysfs_create_groups(incoming_kobj, incoming_groups);
++	if (err)
++		goto err_put_incoming;
++
++	return 0;
++
++err_put_incoming:
++	kobject_put(incoming_kobj);
++err_put_luo:
++	kobject_put(luo_kobj);
++	return err;
++}
++late_initcall(luo_sysfs_init);
 -- 
 2.56.1
 
