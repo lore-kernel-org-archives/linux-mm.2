@@ -1,92 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB83B606A31A
-	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 09:57:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 91288606A32F
+	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 09:59:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ispras.ru header.i=@ispras.ru header.a=rsa-sha256 header.s=default header.b=JF1u1uTc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ouw1Jtdd
 Received: by kanga.kvack.org (Postfix)
-	id E2D626B05B1; Sun, 20 Dec 2026 04:57:23 -0500 (EST)
+	id 61D3A6B05B4; Sun, 20 Dec 2026 04:59:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E069B6B05B2; Sun, 20 Dec 2026 04:57:23 -0500 (EST)
+	id 5CD5A6B05B5; Sun, 20 Dec 2026 04:59:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D424F6B05B3; Sun, 20 Dec 2026 04:57:23 -0500 (EST)
+	id 4E3876B05B6; Sun, 20 Dec 2026 04:59:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 6D4D06B05B1
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 04:57:23 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id DB4816B05B4
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 04:59:40 -0500 (EST)
 Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 989CD160BE6
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 09:57:22 +0000 (UTC)
-X-FDA: 85563908724.18.29FD516
-Received: from mail.ispras.ru (mail.ispras.ru [83.149.199.84])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 7D55840009
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 09:57:19 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=ispras.ru header.s=default header.b=JF1u1uTc;
-	spf=pass (imf01.hostedemail.com: domain of pchelkin@ispras.ru designates 83.149.199.84 as permitted sender) smtp.mailfrom=pchelkin@ispras.ru;
-	dmarc=pass (policy=none) header.from=ispras.ru
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 59C0912105D
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 09:59:40 +0000 (UTC)
+X-FDA: 85563914520.18.C0F98BC
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf10.hostedemail.com (Postfix) with ESMTP id C14C1C0004
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 09:59:38 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ouw1Jtdd;
+	spf=pass (imf10.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797760640;
-	b=15sXsf7w4Uyx9QuJ0ppz6enhE8ZIYn02sIuJWmQrNdf+eZcK9Q1ipKFj9Ql+Yl9teEaNmD
-	jg8GjQbGXwwU6d4wuRxi3koiiKyGWacNUoYSKA1fXwI86157z6YAGgfFMgB+yuCifXM5Lc
-	B4fI1DdYYe6LV27XG9MFfrsLLyym+x0=
+	t=1797760779;
+	b=5Gnh//Rv3i/Iy3bhatjWdMUkYdbRaStEKDDgaldNsKeefjSV0Jtrv3np7XTnfFeUE84k1l
+	UAzBY2zaqoCcRMMYgixJqJLY6T1zERW1frtiYsHJqcKk19Y3mVBt+O7w7PjTdN8s+bh/rD
+	3/qYfiQfhY+8RumDjPNygiMfrjCpHbI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797760640;
+	s=arc-20220608; t=1797760779;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:references:dkim-signature;
-	bh=eNGerFmfLMuD4vlPPZbaV7l7QANxDVUq4DmpJkP/xUg=;
-	b=7tyYkiCzjVayXUPDMLI6ct5DtKL6EY2ynAU0z17HVYGDSAdLtARCC63XFIckZ0cEE8S/EL
-	WOM09W9aCedlpjjXqy6nAHKiPptiBNt6uldwcQo+L3vwB3Q1WeHWYdEH3s4yQSqEeXr6Hc
-	9QSI9nCF95aflBrMgq8YxdkRA2uNR8U=
+	bh=I5j24viFnSFHtrf1mCPFE7TXYKBUsGQqnHOC/HToDrw=;
+	b=xyOyZr4q2PsCvgrlA7ia6XK/GMUwk08OgZ3IztPDxD+A2pOCudJiam0477g5doWTcGhoEU
+	hUvlhaROkk29ghDNM1tyh1uIyNto5RuZUcHbOWbNQEUvQitf51kS/EW/udO2UX1lWuUvuo
+	FvuB9p0sG4OWQGlrMbGunfvF4eSH/SM=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=ispras.ru header.s=default header.b=JF1u1uTc;
-	spf=pass (imf01.hostedemail.com: domain of pchelkin@ispras.ru designates 83.149.199.84 as permitted sender) smtp.mailfrom=pchelkin@ispras.ru;
-	dmarc=pass (policy=none) header.from=ispras.ru
-Received: from debian.intra.ispras.ru (unknown [10.10.165.84])
-	by mail.ispras.ru (Postfix) with ESMTPSA id D9D0E40748BD;
-	Sun, 20 Dec 2026 09:57:16 +0000 (UTC)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mail.ispras.ru D9D0E40748BD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ispras.ru;
-	s=default; t=1797760637;
-	bh=eNGerFmfLMuD4vlPPZbaV7l7QANxDVUq4DmpJkP/xUg=;
-	h=From:To:Cc:Subject:Date:From;
-	b=JF1u1uTcs8srmpSsealq7SY/X4fkTHHOk7yxLkSPhMqLYV9WQ8ky7ZcU7+yIv/EWi
-	 gG+rVT7Tm7W2+8kEnMHpnrPldHD47sItIkHjggUS5aQpzFfaXsb3VUtOc5bRAqUZT/
-	 sODbIIrSFxKrz56CX1L8qaHQ4ePjSe5Q/rNE84nE=
-From: Fedor Pchelkin <pchelkin@ispras.ru>
-To: Vlastimil Babka <vbabka@kernel.org>,
-	Harry Yoo <harry@kernel.org>
-Cc: Fedor Pchelkin <pchelkin@ispras.ru>,
-	Hao Li <hao.li@linux.dev>,
-	Christoph Lameter <cl@gentwo.org>,
-	David Rientjes <rientjes@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ouw1Jtdd;
+	spf=pass (imf10.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 9CC5B4437C;
+	Sun, 20 Dec 2026 09:59:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FE361F000D9;
+	Sun, 20 Dec 2026 09:59:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797760777;
+	bh=I5j24viFnSFHtrf1mCPFE7TXYKBUsGQqnHOC/HToDrw=;
+	h=From:To:Cc:Subject:Date;
+	b=Ouw1JtddldJJT4V8t7Gr/Z7C8YHlGO4qxzTJkf4RC1K1H7Ii+lSuG4voq+ffzUgKQ
+	 C3X6uUvgZ0I/Ns5pjNT3qVyolJtZTSZpbhwQRV9wMqrhuwRUe8c06oVLtij/ja4h+Q
+	 uqdPSd3CIefJzyxS3/VV8/bJp1eOeJJoiNXxb0qPOMbwp1ZM6P8ZxOdsq0y1RSQ1lz
+	 2n09jwavof6Pxvl1sCLvMYqdYQYxJ8kAk2doybkcAQC4Teq6K/CYJrSLQmA18/0isU
+	 dg0ouFGFZQNGmxQffIqG01trd2FgX0fttZpFpAxcZaKgCHee+pANg5FfhRvkP2CBQH
+	 gQU2v+I0rLNQg==
+From: Mike Rapoport <rppt@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pasha Tatashin <tatashin@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	kexec@lists.infradead.org,
+	liveupdate@lists.linux.dev,
 	linux-mm@kvack.org,
-	lvc-project@linuxtesting.org,
-	code-raven@ispras.ru
-Subject: [PATCH] mm/slub: split slab kobject init and add
-Date: Sun, 20 Dec 2026 12:57:04 +0300
-Message-ID: <20261220095705.9377-1-pchelkin@ispras.ru>
-X-Mailer: git-send-email 2.55.0
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL] kexec: updates for 7.5-rc1
+Date: Sun, 20 Dec 2026 11:59:30 +0200
+Message-ID: <20261220-kexec-v7.5-rc1-d80ef28c529a@rppt>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: tjucd5fmf8dzr3swmyfdibddhghju46q
 X-Rspam-User:
-X-Rspamd-Queue-Id: 7D55840009
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797760639-797478
-X-HE-Meta: U2FsdGVkX19MxL8Lfzx3VUeqF94SiCF8bSsQU/0pfwGvRm7xDsIcNYUcoeqxbBgN9fuHXydHRv9atuBw/O+JdrQgDF5stJZgHXBGpcTCBT2oYRVHqkJxcZpzcXL+bBsEF59jX7wP7wKwBZ/WWm+EJoxUjfpyOSe/KYbSZSOKoTEHAtQ3Y0f2lCiOkrj3AsSSDJWFcuwcgeFyCgPVf5qAlijq2b2SYo1r9qkGAdRZ/U+0DqcWj0AsLAOiphfucF1g8R3gFImSVeVmESFfbkFHF/Qi+cdSae7d7X/5ROArrRZ6QtFIElWN1riJeQBF0Vflab6pkZZaTkxLUhR5WtPnimrfIwm1TVW4ENWSMMTiRslBnOUKjPzsgUNnWFcZr+76J8avcEhTSvojiIRAzen5CTR3xFD1vlFgCZGpy4wpTwdsaB5tjJHcYYAeyOGH0Z5F3MZ4fq+IzkRN/mnfIf+6IY3Mm/c7j8cyzWTx1QWAhIbcKQE+np3vAQpx/CtBNOoS/XzzxkaHphJXBUYnKvhyFRjOWL0lir1M0QpCj/LDhaHHsxtz+9JWp4otrh6wcdExgpoAEMQ3rDMbmXPgbxPF5g4tMNk9n6bwRmsZIAVNgDeFpESICHGWFi4Tg2xT0SAwI4XD3mxrraZ80lJST/ee0bjnioyAsWQM1ZUcNbDOX3z/zqoIBW059nRC0R/dLwseD+nudLrwOZTqQZar37pcEB3B6Kv3tpwq8XxSE3ez7o/dagUp+59r3JVwSjdMFtE0HkJkaYas1Pdw9XJ++PhKWJ2GipizneMY+Gccob5mC8CFCjIwnGrzCScyO22DN0o0Ly8v6Ao3XcVshClXt6K10CboHHYWxZKfx1wdmokajk7Yth0FLJpAzHE59mQe8XPMwj3qohpBdpWlpUk8OYnPM/BUhXsK2FiP690ygSBotA/miKUScE64S00B7Z4yyKuxZ7A0FxRafq+7lbqsUUF
- wgAZTI3U
- gannZYBBitcf0Ql4v/nmOHaB0OI95XUPlhX4W4KynkEuhb7Dl9LhByPbQ3RpeTkN1Mn9HZiJOWfBt/1AtqqtIgDXJS6aut0BniLXqp86LNjJE1SPdzKy4DjKTOUrChAnZqS/SFYOnOnkufcnnaY5R4mKiWdwNHFDOYvbOt+HbtqCbjopseio4JFMLoP+mZncnW++ntmm2fDoc6k7FM5FtWop6PJLc550drZgScrN1BeEA305Fmj7X7w2U7ArGho+nwaemxDnaaAXu7tNfpn6HYjFUtIUZpAl6ASdKXCgt9HY4BMo9PR0uP8yYZI22LBORDAR4/CRbgWLilJuLYY7CvgGqPclwqWkN2qJOBHh5hc4nhLKHhU5UIPxLAG6QD4WuPvGC1c+x+ut/uB4t60ZlaL0XsxQbldXnVAlonXRLhUt5cMeX80N7LOG7MzKztcI8nJGRpnrARs3DoLoHGRTdluc9xbxf/diAyYjW9fqO+jVffG6xyh2NiKJ0sKOxSjD+PvcLzkO5BN6SiqHCjD9j3DEdoYusIKyNrBBAhGbVQiQauBE=
+X-Rspamd-Queue-Id: C14C1C0004
+X-Rspamd-Server: rspam03
+X-Stat-Signature: r7jkeq6z4zdiy5jt1s6inepcxej3mwcx
+X-Spam-Status: No, score=-25.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797760778-938666
+X-HE-Meta: U2FsdGVkX180OzX3iYdGmje6GlgZDEXbtHUHHjUr4Yap99zd8w9EN3HqD3iyTmevd/UMoJAnMDMngOUvJmwd/PkksUny/VlXSyFrZ+/24fp6F2S2C2+6V+Z+XnB6GZ37cRO6hPw8C0aJhrp2ZY1lOa2odglyCXgaNbd5IscnvbABOT07oW1+daBJ95mhofiexqgArxoMhpnBlpwyTJk58nhizM08jaDwKpk+k4pisoOdIzCS+DWakmTn5XyUlXSbvezTK9Db5FlvZbIKQjHTU3SssQl+qHn7D6aSjlJTFjpMixtv6bfLBZb9g+g5OyM44xSDCRisxJfVoN4KimaE7ZkZSw+DQGoC1oqmpn7d2ESwEUrXiiLrtOEYUZU7UMei1pg/ewti0U7XXcVUzF6yHcFuT6oTey1+3QN52xSmhYOQ1jzD9y8N/yW1K+9MotX0jXGP+xXw5me+ewXmeV0U99FkccCbRZfXkRMXGNef+6hr29jT3q0Hc/RdnO+bzsMshMVE6YYlowCt6pXp5Kd+/XZwo1pRi4JO7839k/evaTQIU+81E60QfV9jyVkHSGrP1FvNb1wn+d3xuF5i+X0NntvES2rvH2zu10jgku+nUTdFA0IbAVFYC/3oDLeN2zVuozJvUKaD3e/JvgjO723Wl/1rmLC6ihrEYfl4Lu0Jg1BiJpSDcxhGfdtqRFoeBv+xTWUKJ76dYfVJOOcuz5dl1T9AKXvaE5H2Usw41dY08hgCylfg7J+BaseeaWW8h0bzpuKNBqSFAWTbC1fHOcEvonh3K3yIJY/oqL6U30I4MpFv/YWl1sv8xz/vKden8OIvkH1d9wrOSxz4QIMM06SLr68vX2gtImIXGlv8Ft0A8tqe7PmBecdbqHcdE2HQGjm6KWH8S8nyJadWj/bnanSHIY8WP1a5p/eLvag7rbjRzvBjXmBJ2Qm7MBctx7cw681bs22j73GjT68Xd7pn8gz
+ d3JUitXF
+ FbWet7tnIH3wDcqKCAvUI4wS18n+BaLKLEPNFwQ3UkuP3M3pWYvUqnS6HuBEtuFjdZdxmflfWlW/IPycna3XizvnN2DRPy0laIrEKkWwbx3Kv2PE0tdBh86BxKua/FHK1CGp251Vq+CYeDm0KcHyyQovUhlL9JfV08j0KyFAnm0k9BC3K1P5sAFoCVneZeuNs3vbHxF4ZTgCQ9on3PvRdyWDRAEzJtMgslgV4OShuOfrODP0eRTnoqUJVpu1ZMw8LymO6pFzZOfpsuhQsDah+kLXzfF8yUp7puwC3+S3pQ0AuTVYbrBvfz0yL4P7ilau2w8his6c7HAVRH9fFuqsDVm1gXYda1XR8T3sbTqPAQ9n3E2Qw+KZkkSkz2IF1DX7I/rDOB8NH8hOoAnXoqmePMgttXY/UYh0lIckGIeQ0jnxMPGcPvw4cWT1kEbZGzG1QqhbZcj3+/kkzcfunsPNj/aMbSG/85lJhvzWWrQhExK5Fb/5SdocHydRLbJ7arB9WRknGcHbLkWcHQbFBeOJ50ccHkiJhgvDc0rgGxLQQNTfMxk/JRQuRXqO1MA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,44 +98,123 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If create_unique_id() fails, sysfs_slab_add() returns without performing
-initialization of the slab kobject.  Since sysfs registration is not
-fatal, later kobject_put() can access the uninit kobject and WARN when the
-cache is being destroyed.
+Hi Linus,
 
-Found by Linux Verification Center (linuxtesting.org) with CodeRaven patch
-review tool.
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-Fixes: 2420baa8e046 ("mm/slab: Allow cache creation to proceed even if sysfs registration fails")
-Signed-off-by: Fedor Pchelkin <pchelkin@ispras.ru>
----
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
- mm/slub.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+are available in the Git repository at:
 
-diff --git a/mm/slub.c b/mm/slub.c
-index f6720b990148..6335fa54f473 100644
---- a/mm/slub.c
-+++ b/mm/slub.c
-@@ -9845,6 +9845,8 @@ static int sysfs_slab_add(struct kmem_cache *s)
- 	struct kset *kset = cache_kset(s);
- 	int unmergeable = slab_unmergeable(s);
- 
-+	kobject_init(&s->kobj, &slab_ktype);
-+
- 	if (!unmergeable && disable_higher_order_debug &&
- 			(slub_debug & DEBUG_METADATA_FLAGS))
- 		unmergeable = 1;
-@@ -9868,7 +9870,7 @@ static int sysfs_slab_add(struct kmem_cache *s)
- 	}
- 
- 	s->kobj.kset = kset;
--	err = kobject_init_and_add(&s->kobj, &slab_ktype, NULL, "%s", name);
-+	err = kobject_add(&s->kobj, NULL, "%s", name);
- 	/*
- 	 * Intentionally skip kobject_put(). See commit 2420baa8e046
- 	 * ("mm/slab: Allow cache creation to proceed even if sysfs
--- 
-2.55.0
+  https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git tags/kexec-v7.5-rc1
 
+for you to fetch changes up to f37797b0fc77d9813bf935495bd5d9c025f54b9f:
+
+  kexec_core: Clear the unused part of CMA segments (2026-12-03 16:37:54 +0200)
+
+----------------------------------------------------------------
+kexec: updates for 7.5-rc1
+
+* The kernel configuration options that let an architecture opt in to kexec and
+  crash dump features are copied over several architectures' Kconfig files.
+  Declare these options once in kernel/Kconfig.kexec and make the architectures
+  select them.
+
+* Systems that already reserve gigabytes with hugetlb_cma= need even more CMA
+  for crashkernel=size,cma.
+  Let the crash kernel reuse HugeTLB CMA memory and only reserve the
+  remainder.
+
+* crashkernel CMA reservations have two problems: an area that fails
+  activation is released to the buddy allocator while it is still handed to
+  the crash kernel, and several areas with the same name break their sysfs and
+  debugfs entries.
+  Keep the pages of a failed area reserved and give the areas unique names.
+
+* kexec_file with CMA allocations may place a segment below its required
+  alignment or leave stale data in it, so that the new kernel fails to boot or
+  purgatory stops on a digest mismatch.
+  Fall back to the regular memory hole search for misaligned blocks and clear
+  the unused parts of CMA segments.
+
+* On 32-bit architectures with 64-bit phys_addr_t, shrinking a crash kernel
+  region above 4GiB frees unrelated low memory.
+  Use phys_addr_t in the generic crash_free_reserved_phys_range().
+
+* Add missing files to the KEXEC and KDUMP entries in MAINTAINERS so that
+  get_maintainer.pl reports the right people.
+
+----------------------------------------------------------------
+Merge conflicts:
+
+* With the integrity tree, in kernel/Kconfig.kexec, reported by Mark Brown:
+  https://lore.kernel.org/all/ayAg5CjfVGTRC7lg@sirena.org.uk
+  Keep both additions:
+
+     config HAVE_IMA_KEXEC
+     	bool
+
+    +config HAVE_IMA_KEXEC_OF
+    +	bool
+    +	select HAVE_IMA_KEXEC
+    +
+    +config ARCH_SUPPORTS_KEXEC
+    +	bool
+    +
+     config KEXEC
+     	bool "Enable kexec system call"
+
+----------------------------------------------------------------
+Han Gao (2):
+      kexec_file: Honor the segment alignment for CMA allocations
+      kexec_core: Clear the unused part of CMA segments
+
+Jingyi Sun (1):
+      kexec: use phys_addr_t in generic crash_free_reserved_phys_range()
+
+Mike Rapoport (Microsoft) (2):
+      MAINTAINERS: add kernel/Kconfig.kexec to KEXEC
+      arch, kexec: declare kexec and crash capabilities in Kconfig.kexec
+
+Mikhail Zaslonko (1):
+      kdump: Give crashkernel CMA areas unique names
+
+Srivatsa S. Bhat (Microsoft) (1):
+      MAINTAINERS: Add missing files to KDUMP subsystem
+
+Usama Arif (2):
+      crash: keep crashkernel CMA pages reserved if activation fails
+      mm/hugetlb: allow crashkernel to reuse hugetlb CMA memory
+
+ Documentation/ABI/testing/sysfs-kernel-kexec-kdump |  3 ++
+ Documentation/admin-guide/kdump/kdump.rst          | 22 ++++++--
+ Documentation/admin-guide/kernel-parameters.txt    | 16 +++++-
+ MAINTAINERS                                        |  7 +++
+ arch/arm/Kconfig                                   | 12 ++---
+ arch/arm64/Kconfig                                 | 36 ++++---------
+ arch/arm64/mm/init.c                               |  2 +-
+ arch/loongarch/Kconfig                             | 20 ++-----
+ arch/m68k/Kconfig                                  |  4 +-
+ arch/mips/Kconfig                                  | 12 ++---
+ arch/parisc/Kconfig                                |  8 +--
+ arch/powerpc/Kconfig                               | 30 +++--------
+ arch/powerpc/include/asm/kexec.h                   |  2 -
+ arch/powerpc/kexec/core.c                          | 12 ++---
+ arch/powerpc/mm/mem.c                              |  6 +--
+ arch/riscv/Kconfig                                 | 28 +++-------
+ arch/riscv/mm/init.c                               |  2 +-
+ arch/s390/Kconfig                                  | 28 +++-------
+ arch/sh/Kconfig                                    | 16 ++----
+ arch/x86/Kconfig                                   | 48 +++++------------
+ arch/x86/kernel/setup.c                            |  2 +-
+ include/linux/crash_reserve.h                      | 14 ++++-
+ include/linux/hugetlb.h                            | 12 +++++
+ include/linux/kexec.h                              |  6 +--
+ kernel/Kconfig.kexec                               | 42 +++++++++++++++
+ kernel/crash_reserve.c                             | 61 ++++++++++++++++------
+ kernel/kexec_core.c                                |  6 +--
+ kernel/kexec_file.c                                |  7 +++
+ mm/hugetlb_cma.c                                   | 50 ++++++++++++++++++
+ mm/mm_init.c                                       |  2 +
+ 30 files changed, 289 insertions(+), 227 deletions(-)
 
