@@ -1,131 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 52816606A31A
-	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 21:42:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE680606A31A
+	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 21:44:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=OHupHoPq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fi4IJp4u
 Received: by kanga.kvack.org (Postfix)
-	id 159A46B05BE; Sun, 20 Dec 2026 16:41:58 -0500 (EST)
+	id C0DBA6B05C2; Sun, 20 Dec 2026 16:44:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 131116B05BF; Sun, 20 Dec 2026 16:41:58 -0500 (EST)
+	id BBEB26B05C3; Sun, 20 Dec 2026 16:44:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0201A6B05C0; Sun, 20 Dec 2026 16:41:57 -0500 (EST)
+	id AD4016B05C4; Sun, 20 Dec 2026 16:44:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C83B96B05BE
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 16:41:57 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 3E4F7A91D1
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 21:41:52 +0000 (UTC)
-X-FDA: 85565684064.10.B071E42
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 58CA080004
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 21:41:50 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=OHupHoPq;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf30.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.47 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 2C0EA6B05C2
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 16:44:36 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 9A1171A11E7
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 21:44:34 +0000 (UTC)
+X-FDA: 85565690868.02.3E0BA15
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 05218140013
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 21:44:32 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Fi4IJp4u;
+	spf=pass (imf23.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797802910;
-	b=jwmaYy7FH7h5HzfomoEmV/WQRsh5AN1wNphCHsZae/CvdRoFfFtIspsJQsbjHIjUdaGRBQ
-	PCg+QAjJ8eagYYZ64u2kjos6KUJ6wZjsF7W0T9bWXAMcc3XsUSVOsq+r3S2uxA4BZSwDt+
-	tRhZCyFPNoXr1KvJK/EIRv2EqtFj/Ao=
+	t=1797803073;
+	b=KzNixyDfDlUk0ALsqwKqxzV0SlcuNsk3YCUkgamZWX6Q9BaCQhMgTQgiSjClkdJDByLUUz
+	oH/Mltcr+B7746XQ3cyVI3S5tiSYyo6bvWA10zwCif80fwwMEjwBZ+t8V4Dz9riib3Gylx
+	8p1Z4X3jRWtZ0BSfK7pNOqVWbPd8WIY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797802910;
+	s=arc-20220608; t=1797803073;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=W/Z6QPjBDRE6JQ7d7+2EzEi1okxbm0kgTMAVkZ8XaxU=;
-	b=3VGoY7RKs549Rua45YMDRY5yAQb6S3gB5IoobtvXmfiXesxmBJI4qTlm59AJz1a26VWuj0
-	xURBkAlb7T6uXOZGXXmQ7F2NFv8DMWdSJmr2jY5EZhqHdNQ33B6PuEMCThZbmhcOT7EE61
-	g1k5ub5zG7fshwH3vOVLGcVDrVIqZXc=
+	bh=nxR9g2KTq326tHIYtWFb+G+qhyJvGe7qtLQLoCar/+k=;
+	b=IDie5jCIoCC+r8ednMlRPm0i1yAVNAVuXU+kZchO4fRhBNU6ZSAOnxvFUQhMI+zBToFD/G
+	T3kXI+N+7VDHyDGeWIUl/Ol3mkgozvKu9/dWLhUuRQhnLT/IJ06A0U3iSWFdmhRxnQULDT
+	j7XEQ4c6plg/rq/37hRnd5dvBmiYl8A=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=OHupHoPq;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf30.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.47 as permitted sender) smtp.mailfrom=chris@chrisdown.name
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so31438255e9.2
-        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 13:41:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797802909; x=1798407709; darn=kvack.org;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=W/Z6QPjBDRE6JQ7d7+2EzEi1okxbm0kgTMAVkZ8XaxU=;
-        b=OHupHoPqeBudK5EZ6r/d7xL7weduCUYuQg0oyExjqTSAFEdLI7m6LNdHUlArOQAht3
-         r/YQim1WaXHYVhnpz6Z6DAtZCGdUowX+Dte35WVIai/El8AS1gQ3kIEXkAEgxRy0/FMf
-         907qq5tQ5LH7jfRMZX3Bun+AbCGSoVGpZxnkg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797802909; x=1798407709;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=W/Z6QPjBDRE6JQ7d7+2EzEi1okxbm0kgTMAVkZ8XaxU=;
-        b=Ov8NzXu3cPauLf0vsvPWXBlRCLWlFub4u72cutIbfeBGf6vTkZIRRq+/nfxMAdY/yx
-         SuMXPg21bNrYHyGQ8PBSxYUdwNhEdeZrqhcjJcSrYwteWq9Ldj0Vd+3l7+h7o2tqefAX
-         OVEppcbcifEQrMWTWFdYL1l5V37j9bhwa7hC1D6BkRvA/TokdREWim9stvBs5HCeEn4w
-         PZIO13PK7XStejM4ylJ3eEbYowG91KBwCtWa5Sn36zVsDBZsUA4ZcAw1PO/Qsln+kaM8
-         oODFz1hKS7iQoYGL7NLd3ZkJSwpTY9ry8wp4m69Y6ljy+1sjMDnlwdDjXGveOBTmBwrZ
-         udUA==
-X-Forwarded-Encrypted: i=1; AL+hErHwCtf9IYZWPoul53Vos7tZnsGN4ZRRurSX+kaaVZILw5zBW+L3mehcm0LCga4PX7tVqKG5ro/lYg==@kvack.org
-X-Gm-Message-State: AB4q+uEwiYaNkYyeeow5vqA3jtcfbqQZkzbIRn206jEuITyaBuMuE2ZJ
-	vjfTvOx22NUyjDhFaPwI15hkZcz1gg+ymUR7NH0Vb1wpsc3Qb1b98KWTP5rB5SzY/QM=
-X-Gm-Gg: AZFdTZc+99pGY++VAn8qVPmWqn425W3JF+ndJ7HIP24UGtA9zLtfF/cdc08wXoTjjb6
-	dkQDl6GwjAKGM5IOREcK685gj16WxEwq2u+ghOiGCjTD0g3QtUB6fbgSjY64i+SkX5QZ+nMtf7F
-	fzBz5b6CivDrKbpVn41EhQD9EkwEun+3RQCpmcl91e+N/T42SdccTVN4rro2QEYUN7gvVhsUOAu
-	2GTys+nNJx2yEzK/ni2b5njalZ8ku7Otndm4XITLZsTJiJIb/E4P7tlz2zfGt+rAcM6S6AtqCXM
-	1+QXma0P16RWLU+RuA/1z2osXbNIR6SviTx1SIgw1+XfsxEN4mfv6ycsBNooht9Y+MWdZ8Bhdtj
-	MJmMZ3u7p3URKUigNyRQoLUGI7nwYXFm3MyzEXguRrOK2VkoIOITUJioFXlXiiNTG0CNy1EebjO
-	3jLuXDbwFwYvwfAQc/kNDiMIYyXT+7QptWJnD/Lw5mB8kCrDotVjWRkhsxDE4Dkw8l0cfYbTkT/
-	bumJ7rBo8KCgnRjXU8xYntiTYsh0zLf9F+knUKc0hAV21pFtHH4cZXSJydpE5Ph83SnpRqcjOs/
-	2GKxrgi6pMlI9YgtqoeHqYI3btyOeCTirLMZ7M/crk0N+PQwUKjLM/39pPyjefDTKQeynRU8une
-	NlBFgao7SBdzfe5yd3zkFY0bKtFid6VQFeON3uxxwj6ZB223b0i2VTcsHQ29rteZAVHd4ej32x6
-	QRBr1LWZgLYL6sN6yn6SlHMbdNIWTcrL/akmyUSsyykzkT428pW7inNP9zi2G2gLH507eNrHFzc
-	qsnKzyFQfT6XSiW+a11/vA36hXF0GjgpJRss0QVrSE=
-X-Received: by 2002:a05:600c:4f87:b0:4bd:b6b5:6a33 with SMTP id 5b1f17b1804b1-4bdb6b56af6mr67571855e9.7.1797802909153;
-        Sun, 20 Dec 2026 13:41:49 -0800 (PST)
-Received: from chrisdown.name (82-69-42-66.dsl.in-addr.zen.co.uk. [82.69.42.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm13326307f8f.9.2026.12.20.13.41.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 13:41:47 -0800 (PST)
-Date: Sun, 20 Dec 2026 13:41:45 -0800
-From: Chris Down <chris@chrisdown.name>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, kexec@lists.infradead.org,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/7] liveupdate: Make failed retrieves distinguishable
- from dropped files
-Message-ID: <ayhLmfxB3vpBwNEU@chrisdown.name>
-References: <cover.1795857773.git.chris@chrisdown.name>
- <796edd4ceaa5cf5a28403dab816c04c47754c4df.1795857773.git.chris@chrisdown.name>
- <awyHcLHeKAYz-8-0@kernel.org>
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Fi4IJp4u;
+	spf=pass (imf23.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 6A90E605DF;
+	Sun, 20 Dec 2026 21:44:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE19B1F000D9;
+	Sun, 20 Dec 2026 21:44:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797803072;
+	bh=nxR9g2KTq326tHIYtWFb+G+qhyJvGe7qtLQLoCar/+k=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Fi4IJp4uCyjWdduk6BQQoxakVY4X94x48aXIdAl2miLi1uBoKkOi2gWmGBRA2SUDF
+	 qNPeKk+YoG6yNfQmlGXN46oas9LVmZvsMuOYejcDttwjLUXBxHiiDzup06fnb1TwZ+
+	 dmmGhHnrDByCyqrJNsLN4DbvYUkegb27lMLIgSRhHasLnFW/kqG+0ahhpemSWLwPy0
+	 pEMUKiKhviX5AsMChZwLw/lSYCqploYgnlDl/YiGmkjZjDNDW91gofg6SxvnEA/Zec
+	 QhcZFgQKS4R2t04Lrr2pOwEIMbSRdOl/x+ZZ0RJ5I0sviedBi5DD1cDh4BZtL5fDE/
+	 PMjhjUVoKJyKg==
+From: SJ Park <sj@kernel.org>
+To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+Cc: SJ Park <sj@kernel.org>,
+	akpm@linux-foundation.org,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	rostedt@goodmis.org,
+	kunwu.chan@gmail.com,
+	linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] mm/damon/core: add damos_quota_goal tracepoint
+Date: Sun, 20 Dec 2026 13:44:24 -0800
+Message-ID: <20261220214424.111042-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261220193709.65224-1-ravis.opensrc@gmail.com>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awyHcLHeKAYz-8-0@kernel.org>
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
-X-Rspamd-Server: rspam02
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: kurcz39zq31yerk6p49jadwjbuj5wte5
 X-Rspam-User:
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: uj8bgj5ufefh8s481h84ow69hkyn8gbq
-X-Rspamd-Queue-Id: 58CA080004
-X-HE-Tag: 1797802910-17486
-X-HE-Meta: U2FsdGVkX19uSKWKFm4ZwF94P42luOfQEhPgb6RzJx6UqiUwcUWQ1eqIA9F4+gV2PQ9R9rK4hXyHb9T7lbOKL5fzoTrupdgHqSV5WzHjeyZxB4khv18YkZd1shoXj2bg5VGzs2JAaQNCRU6sEi0WoH7u1/ngtuTBjl45zDWsIttZI/GVsv8H97Z827k9l84RixC9SsyCigzJJYUJyH5N+bWfZNjB5izWrCM+mb01C8PR1LLlY2DJX/glgfceQsCYXbBj1kmzVHa1Aqia+fFBkxZpqdib0RgU/x6QuKs2fYL4goIMSzGiQgrmzhKUFkK0ag3D/gpc1e4O3kFDkKljwwnE8KcFXXBn3Rcx5rVBqH4asei/X/K6KiXGDYck3+oBxwZAOnE06Qeh0ChHXCmSwnfCbImLHKjE5Uqc9R2KycgyAlkTTiAA1we5GfqB5CsRQyiG+4TJyUt8pVWrpMEVXssSfPLhch4IhyTgUEjh7sl9ct4RMu9sBzbl4NMjwtuyjDbQXB/t5PY2JkTbmVN4VA4s3u5tCiqoeXaGQl2Pz3ofux1+l86dQNQ829xagSSLFgOpDWeVs9QWkIqu/fsHVLpyhw64R0K9CuKfy7e/xYbfc9LfauwALsXw8PYYOImssDgId/ct4aZTMiIz4m0uTfdbDjKZAvIqQY2QpzWCOGettSa40CHa/Wkcnev4TtIdJNClvRjqiQtda8w9hIf3HOAjwewPqRwqerfSQSwqn/jU0ZuizDcbeQaLG3FYQuKZaV2TbidiDnSimLj1NdJJ6jTg9UX2xKXAhI0QiCUnrnJ+pnxl1rVsUczdKYj2DaHcnY6+10scuolGs+XVil+EBlrDMTHnVXhb3HAPR61ZYwvwU5XZ7lqd62dzVUDtg6Jwy7tb9WAyA8wIXhpUQA/FbCr+GEAliCvzW0w5oITHon+zKwEc86Q/fNlYmbhas7py57p4Dt5kAxGP/urd20W
- 1VReZj+Y
- Hfvw714ly8irYEjsgHyAZkHQgWQLoWCyrtR9rE8i5iOsGSRnyBcE+rmRglv7a7lSIxA/kDEB4wqYcD3/+/Bs2dW44vnLWzexEEzdv1+caq4Enw2EGj6lu3tV59H1fY9vJPwvJWEdwRCODGZS/ZMt4fnAne4M7vsO/zfFsu5R4olstzbgVwC0uaSsvND6WZS+luUxTYZNiEkyWhWBqO6Uu6u9t8Kidm/ZTt2+X888kFtcFmfWVl0l7uHYWM0utdc/2MMB7Z19nRZktcpMI+QByYGeHNMklRbbD1QjM+MJJooQjnaTWlPgdcE9iCUh/+orZigA0TTaNcuXWm+fcuCBVdPZfku9sdfYdUpHK219IKF4xs6JXOXYMK1pY4scmZdXzzcP861nJ9S6V9nvHJcVJH9LlIRpIOoxuu+TGhlV/D79deweRguaoqpSLOk7hp1Fmm+1uLodMG486C26kAKpMrN99+LDYmgipf9f0MJv5YZgZUwqHWQyRgLQ4a4dki1x81nZ4EShTK4aKvmOzkAxSCEoqjO+17Ojs1dlQc71RynrbObHjoR0p8kalsOxMiGt+2zB42444vFTiamL7AeV48mjZsuKepfi4DG+8g2ppBI3WGm5agV3axMwMSOaTUr5XC1S/9GPCJsKOaBM=
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 05218140013
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797803072-55268
+X-HE-Meta: U2FsdGVkX1/LySbhyHMYD9s9anIrkQg4iTTcbde1oW5xTTodWINFuzXiFusJo+7VOkMMvw3/Vt0IMt8EpVRLuCPxlaQDOa0bBfC1suhNQA50x0YR6RAOvS0yEy7LJkqHhh5dkJCC0+Xkzgc50cAyLcGmbYnegFF9QBjhOZr2uAMa3SggricmlVLXD4eYsc6jq+AWziQJfUoP7kivWKdnFCxGoWfLALG+TSj2pRflqxxU9wQoznb70fQp830tI/yzU//0Db02bTctwHTJJqGg+QPvFVOA9bslktMZ0V+KFTWQe4WSVEjUax6AXXR0DqARyXxr5R34GjdZWTeTCd1ZIl3L2HdSqJVYKmB9sqYNCba7U9hJQDagZv6d+j0i06NVkVAnPxjjSE6OE9/+SjJZO2Mc244ozo6XCIwG9Cd0TOzlqZvRV11cQ2cGuLVLfs3aNbadf5+ikma5g1SHG4VTt+nOFBAKvkzcf2AZfrcoXhQ+37q8o5R/xvg9ImcJ3vF6GpUORLzOdnnYEsOC/zWqYFEmHtR+119aTlKjy4Aolfoh/WPkTd57uMmhG/IMMS16Fjb+ZqeM56hshepzYKuLr9ymqh17QWUlwKRFqSToFCd9J3BJAXWIMA4FPtgWVmhMGJz+m3SFG0vvHht/iMEaBzvLTAoyu5ZksdDIpMj+AG7A38+cFYT9jJkhl2a4q7n6PUttx9iRouzS623mgqQsNnT9r7miziDnRgcfx7tVbpHszAeNIVV891IpKsECQNafci0vOzG24gB+j1Cm4JXAOklszOEeamED8kVYLkrEVc+pB/UqZFhtA9mEpqQBhczL72SWt3LCaCXM6Rzb1Ck1TuFYj6okj0yQ3dXo0GS4vzvabNgbOT9DM7XOj96JUzSDIVMhQFUptD+TJD9e1WoTFNbyxw9/N2L05fsHT/twGTCX5gTvN5ic442kgMQvxxdsb3AetvV/ey5skZftVA/
+ K0ubDpUo
+ 3bUUMuF+FuVfw3J+kiFVpfuyABwv6lwAK5keXV2Wodqu105nVVoXa7Bp7dOKoNV420xOnhhP5ClF+K1JwGxwdHxdmFml5SrArIWcqg8qjRUq7SBuD2tOmpHGsgcDNTu4xGbb87YHNQV5hJODG3RaWA5LDy9JgmWFX5KtaJ1t1z0ceFBwZvzHCXqK3BY/zTXz/ah9Mibo9Mwai2VpO+/Gp1Z7dKxiKCp88B9EKsOpl4mGKDwQfFWyzX+3fwPk4g6CY6Ey0eqUcVBY4hz3sG5oU+PfyFtYsDNPNG50Levr9bMWgRx5GyHQUzmqYic5WZafNn3C/PTonwvYCILLyiDfWpN2uLDo2oFvK7KGLiH4pAlTLr/mOZ7CrXXhSZa43txEpjA0MsJRKhUGzGxThGOZpNND3x8U32nWO2gLFXmpfA0YphhFoA1ZGwU07rtJCw8+E0P9QxiJrerA8yu09m5pgIY2A4Yvv8R1PMfhZm85RDTEz6D8ac4+Qfx9/qNftxUjvCHDA9Z/KyJFDJKqg6c0MMlgR0MkFSFbDJfgaNK28ZVEdHCTk6osQOECMwE4KBU2cCBUWSvVWWhWkadb/L1lKQoDiNpzI3sqiF9xV
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -134,25 +98,135 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mike,
+Hello Ravi,
 
-Mike Rapoport writes:
->> +What:		/sys/class/misc/liveupdate/incoming/
->
->I wonder if we want to link this from /sys/kernel/liveupdate or that would
->be too much?
+On Sun, 20 Dec 2026 11:37:09 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
 
-Pasha would prefer /sys/kernel/liveupdate/ as well, so I'll put it there.
+> With the temporal goal tuner, the effective size quota only tells
+> whether a quota goal is met.  It does not tell how close the goal's
+> current value is to its target value.  User-space tools that adjust
+> goals at runtime need that to know whether a change has settled, and
+> the live current value of a DAMON-measured metric such as
+> node_eligible_mem_bp is not read back through sysfs;
+> goals/<G>/current_value only stages user_input values.
+> 
+> Add a tracepoint emitted for each quota-goal evaluation, carrying
+> context_idx, scheme_idx, goal_idx (matching sysfs goals/<G>), and the
+> goal's current_value.  The current value is the one used for the score,
+> after complement handling.  context_idx is zero, as for the other DAMOS
+> tracepoints.  The indices let user-space tools associate the value with
+> the goal configuration they supplied.
+> 
+> Document the tracepoint in the usage guide,
+> including its fields and current_value units.
+> 
+> Suggested-by: SJ Park <sj@kernel.org>
+> Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+> ---
+> Changes from v2:
+> - Drop metric, target_value, nid and memcg_id. Keep the
+>   context, scheme and goal indices and current_value; users
+>   know the dropped values from their settings.
+> - Use trace_call__damos_quota_goal() under the enabled check,
+>   as Steven Rostedt suggested.
+> - Drop the redundant comment and wrap TP_printk.
 
->> +What:		/sys/class/misc/liveupdate/incoming/sessions
->> +What:		/sys/class/misc/liveupdate/incoming/files
->
->For instance, I suspect that 'sessions' and 'files' would grow new attrs,
->so maybe it's worth giving each a directory?
+Thank you for continuing the revisioning.
 
-Sure, v3 will give each a directory inside incoming/.
+From the next time, please do following though.
 
-Thanks!
+- Post a new version as a new thread, instead of a reply to the previous
+  version thread.
+- Take time (~1 day) before posting a new version after the last message on the
+  previous version thread.
+- Add full changelog for whole versions.
 
-Chris
+>  Documentation/admin-guide/mm/damon/usage.rst | 37 +++++++++++++++++---
+>  include/trace/events/damon.h                 | 26 ++++++++++++++
+>  mm/damon/core.c                              | 19 ++++++++++
+>  3 files changed, 77 insertions(+), 5 deletions(-)
+> 
+> diff --git a/Documentation/admin-guide/mm/damon/usage.rst b/Documentation/admin-guide/mm/damon/usage.rst
+> index 3258139dc1a9..7a906c3d28b5 100644
+> --- a/Documentation/admin-guide/mm/damon/usage.rst
+> +++ b/Documentation/admin-guide/mm/damon/usage.rst
+> @@ -1077,8 +1077,9 @@ Tracepoints for Monitoring Results
+>  Users can get the monitoring results via the :ref:`tried_regions
+>  <sysfs_schemes_tried_regions>`.  The interface is useful for getting a
+>  snapshot, but it could be inefficient for fully recording all the monitoring
+> -results.  For the purpose, two trace points, namely ``damon:damon_aggregated``
+> -and ``damon:damos_before_apply``, are provided.  ``damon:damon_aggregated``
+> +results.  For the purpose, trace points such as
+> +``damon:damon_aggregated`` and ``damon:damos_before_apply`` are
+> +provided.  ``damon:damon_aggregated``
+>  provides the whole monitoring results, while ``damon:damos_before_apply``
+>  provides the monitoring results for regions that each DAMON-based Operation
+>  Scheme (:ref:`DAMOS <damon_design_damos>`) is gonna be applied.  Hence,
+> @@ -1091,9 +1092,7 @@ While the monitoring is turned on, you could record the tracepoint events and
+>  show results using tracepoint supporting tools like ``perf``.  For example::
+>  
+>      # echo on > kdamonds/0/state
+> -    # perf record -e damon:damon_aggregated &
+> -    # sleep 5
+> -    # kill -9 $(pidof perf)
+> +    # perf record -a -e damon:damon_aggregated -- sleep 5
+>      # echo off > kdamonds/0/state
+>      # perf script
+>      kdamond.0 46568 [027] 79357.842179: damon:damon_aggregated: target_id=0 nr_regions=11 122509119488-135708762112: 0 864
+
+Looks like the above changes are not really needed?
+
+> @@ -1123,3 +1122,31 @@ fields are as usual.  It shows the index of the DAMON context (``ctx_idx=X``)
+>  of the scheme in the list of the contexts of the context's kdamond, the index
+>  of the scheme (``scheme_idx=X``) in the list of the schemes of the context, in
+>  addition to the output of ``damon_aggregated`` tracepoint.
+> +
+> +Another tracepoint, ``damon:damos_quota_goal``, reports quota
+> +goal evaluation for schemes with automatic quota tuning
+> +goals. It is emitted once per goal each time the scheme's
+> +quota score is evaluated, for example::
+> +
+> +    # perf record -a -e damon:damos_quota_goal -- sleep 5
+> +    # perf script
+> +    kdamond.0 46568 [027] 79357.842179: damon:damos_quota_goal: ctx_idx=0 scheme_idx=0 goal_idx=0 current_value=5731
+> +    [...]
+> +
+> +``ctx_idx`` is the index of the DAMON context (currently
+> +always 0), ``scheme_idx`` is the index of the scheme in the
+> +context, and
+
+ctx_idx and scheme_idx are explained on damos_before_apply tracepoint
+documentation.  I think we can simply say those are same to those of
+damos_before_apply.
+
+> ``goal_idx`` is the index of the goal in the
+> +scheme, matching the ``goals/<G>`` sysfs directory the goal
+> +was configured through. ``current_value`` is the goal's
+> +current value as used for the score, after complement
+> +handling, in the units of the goal's metric: basis points
+> +for the ``*_bp`` metrics, microseconds for
+> +``some_mem_psi_us``, and the user-supplied unit for
+> +``user_input``. Comparing ``current_value`` with the
+> +goal's configured ``target_value`` over time shows how
+> +close the goal is to its target and whether a runtime
+> +change to the goal has settled, which the effective quota
+> +alone does not show. In particular, the live current value
+> +of a DAMON-measured metric such as ``node_eligible_mem_bp``
+> +is not read back through sysfs; ``goals/<G>/current_value``
+> +only stages ``user_input`` values.
+
+It feels like too much details, and sentences are bit long.  What about
+something like below?
+
+    ``ctx_idx`` and `scheme_idx`` are same to those for the
+    ``damos_before_apply``.  ``goal_idx`` is the index of the goal.
+    ``current_value`` is the goal's current metric value.
+
+Remaining parts look good to me.
+
+
+Thanks,
+SJ
+
+[...]
 
