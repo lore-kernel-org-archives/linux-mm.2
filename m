@@ -1,93 +1,117 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 91209606A32F
-	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 19:57:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0F60F606A31A
+	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 21:17:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RiW56Hym
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o9amE2WY
 Received: by kanga.kvack.org (Postfix)
-	id 18A486B05B0; Sun, 20 Dec 2026 14:57:45 -0500 (EST)
+	id 430856B05B0; Sun, 20 Dec 2026 16:17:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 138AA6B05B3; Sun, 20 Dec 2026 14:57:45 -0500 (EST)
+	id 3E1A86B05B1; Sun, 20 Dec 2026 16:17:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 04FDD6B05B5; Sun, 20 Dec 2026 14:57:44 -0500 (EST)
+	id 2D0EB6B05B2; Sun, 20 Dec 2026 16:17:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id C7BD46B05B3
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 14:57:44 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 372CF1211E5
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 19:57:44 +0000 (UTC)
-X-FDA: 85565421648.07.2D46FB6
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 8C43A8000F
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 19:57:42 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RiW56Hym;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id E71A66B05B0
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 16:17:36 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 53B0E1C4EB3
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 21:17:36 +0000 (UTC)
+X-FDA: 85565622912.06.C5A5E99
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	by imf11.hostedemail.com (Postfix) with ESMTP id A1DAE4000F
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 21:17:34 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=o9amE2WY;
+	spf=pass (imf11.hostedemail.com: domain of nenkov2004@gmail.com designates 209.85.221.41 as permitted sender) smtp.mailfrom=nenkov2004@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797796662;
-	b=kePSdgGYufcsV8VhDmZ6PiEFHhtAwShY1MAsgZOKqporBzkr2Fu9au1RhE4SrueFhRCfP1
-	rOm1vpnjmGaRcMf7Yiv+1M770GIsLPwubZsQXrAMD4l6SGCD0vO2zf5CPMKyQkVnPrB0zr
-	QkUTk6IqBT38SoUscq6VnQIOPvzions=
+	t=1797801454;
+	b=cYZFpy2iEQyXlflYE+US39VMSwnSYhMKYdc1nklaViOdeGz60M/kHfqDLxUJd4UNm8EbM/
+	M/BeDGjtN7y8sZ8bd+NnBRGPEUCYdk4CGBsRy7Gu6e8x1BrkeGvgeu+3HLHX6TDpwGRtaj
+	NkOZkABlSzvzLXSyGmlpwoyyHpsjseQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797796662;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797801454;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ZfzBJejpSAeNfA+kCeI2qajvGUbzNPmjGKyCehaI11g=;
-	b=EBTXUpkjlnWzVDQWM325XtvXsjpUxA+Hl87eCCp8h3+h8WbbUouHjaKKpOgT/Z4KvWBlYx
-	PQphGEQV278kjEg6iDw7W22ze6GCKu28fDpDHVzxof6UezkdAoKHZh/kFklDfQD47Cih4Y
-	r5wKuEHEcbwXB2998NKwaRakFUqiqes=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=p23IyHPcJbdUaHSD88jleGZze+VFHZyeKvijlMB3FKc=;
+	b=VGb6v+hEkFDYdSljssVrKVROE7tWZLykVU8/JSH5mF2dCl/Sb3ddwsLpsK452CXBjVVqER
+	kFV96lOJnX2J4BYoHCq0ep2Ls6BriUZwNNT9QwX1DAZ3NvZxVaNEFiNIy6zyufzCUA0W/Z
+	lrQvgGzCQmjGQ0P5BnALK2ZtGyhywrc=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RiW56Hym;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C47EA6123F;
-	Sun, 20 Dec 2026 19:57:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AF071F000D9;
-	Sun, 20 Dec 2026 19:57:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797796661;
-	bh=ZfzBJejpSAeNfA+kCeI2qajvGUbzNPmjGKyCehaI11g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RiW56Hym18ZbALaFdR7fZYvGjwEKaqry6KNNf/xaOzpcSRvgYUXQreCrkXAAmulgt
-	 QZfaOyhUBjWr28mUYcX7u5uKmaoWph9Z6MH5mEo0cfOUU06/7DHl0nniohDexWrhx4
-	 jtIBw6Cj8VJxVGDsoheYhaSZyHUcJXS5yxZh3zCjXgjrUcnKrThfFWNYBZwtZxS3cp
-	 8G9VNPKMfy/xWv/58FoJx0XsAt3reQJqoFEcaXEROPpqyTVIxJsLWUk4TYvCKIhFBC
-	 /9WykJgu2+bo5zza6vPMbJttosjDdsJL72EFnkScWv/eRsnlQeObinth5sM1LU6Z1r
-	 1vL+4i2QNd1UQ==
-Message-ID: <sashiko-outbox-280654@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] mm/damon/core: apply non-addr/target core filters to
- node eligibility
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ravi Jonnalagadda" <ravis.opensrc@gmail.com>, sj@kernel.org, akpm@linux-foundation.org
-Cc: damon@lists.linux.dev, linux-mm@kvack.org
-In-Reply-To: <20261220193706.65209-1-ravis.opensrc@gmail.com>
-References: <20261217205833.42732-1-ravis.opensrc@gmail.com>
- <20261220193706.65209-1-ravis.opensrc@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf11.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=o9amE2WY;
+	spf=pass (imf11.hostedemail.com: domain of nenkov2004@gmail.com designates 209.85.221.41 as permitted sender) smtp.mailfrom=nenkov2004@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso2342185f8f.2
+        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 13:17:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797801453; x=1798406253; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p23IyHPcJbdUaHSD88jleGZze+VFHZyeKvijlMB3FKc=;
+        b=o9amE2WYOzz54YUV0fDZHUqA+65IfuHDvLEiV6aW76Z/Q/8b1lKQxZCEu647FoODvy
+         xQ1y5POW4IVLQYXRhcvdrFz7lVbSp7m4lhklyVGUf6ZDUD6pWqCHjliAibjfgQM/kM29
+         wAwQ93VJlP0dMLLtVLAVIfckZD3J7pS/UF5uDbaw/KOl6yJKAfC+dtecBluzleIWEUU8
+         rIvmifyrye4ngraBZvIVyQsGvd8WeZ6C5wx5nb83KZflmeSOj0YGjgRfQQU9zDxRi2FA
+         cEo4lWtBHrR/+Ij2zx5e5QDDjCL9rXJVNXk98IZo6Ie119oLH+ef/avLlYgX4Hl6gTqg
+         15Yg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797801453; x=1798406253;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p23IyHPcJbdUaHSD88jleGZze+VFHZyeKvijlMB3FKc=;
+        b=knfOLeOjwMoQwAU9N1FGzga/FoZSeBAfKL6zesg3c61PZL3yLIXIsyQKPROBLTENV4
+         Ij9rdAfL+hhJHXURaRAOdRrBMZDFHUCZiklNdRXcK7KlRoyzr66SgQlG0B51X4xdjMQK
+         z2CvaM9vrNE6qPvaQamUPsnB7pjFEmKxp+yVaRHkWt+SR/GnoN5z52QhrSZmGar5RO59
+         mXpmZ0d88DFNDfVsPUu9hT3GjOkOWEBEmZTW/JTmm5I4gMz53+Z4Kyy9Lr4PK2sDj1B/
+         DoSdVNZzo1UZyDg+6S770JmWUzV+54uQcLHFL40E2X0cYB1FBGfXYztq9ayZVtzmocm2
+         Nzew==
+X-Gm-Message-State: AB4q+uFOL3DWVPSmB8dDkuN+lOyU1t4OEFA7OFSj7XrlDiipl8LVkrET
+	bC8Q1Ursglw+yIM2S+XSox9CA8n5OCWLis0KNEWuzU9xIz9Q0YgoaSxc
+X-Gm-Gg: AZFdTZeDW1qoy1/ltmxwP3V+cKKiqO0LGaCSDSHzWBl0f9/r2F5/AhN5liWTHUlgPAE
+	szVq4bSDS5QOuFTsqkMF3iC3XhQeKyXtyths+3IzeAusT/eExSEtATcxcpmdw4EgmiYQ3t1Uufb
+	/ozLGT75LzGsyuEJeSwzGYZgmRSvgGD1nm32Oq/wmqlDwNNvdw/UDcg7VQjVd1qmK32wheA35TU
+	QjJGkxR75RHz46Y364gKhxjThp7+0nRIqKSRIib5At+6IfhAUW+eMsItaVNLf1tGxsQ84Ky5M6v
+	pHItQY/im9IKUdeDKApobCVU22O8nGR6Na/lv3Fz+S6cGmZr3AhGYdlPJoG6fXq/A5mrrGtx5E1
+	QBnt0614kVVewxnLx50E8+tz/KX65dj/Yb4e2EdQY9o+Ti5RzADjXof8kI7wJAn3Gq/3aDJ6Wt4
+	JzkLTops3oxYZcQHwRsndoxcwQkoynTXgn+V2ddCtR8qXseix0VqVc4BKZZTQ19itSd9f5Y/Q3w
+	OGaQWqCffNH3wLVtSzOToKyqi/kEVuWiGAcD1G0XX43HGyK2nD1hFmm3zrLUF9hKeqpWunAxPvY
+	4RhRUnKpn599CpYBaru8aPJ9gd3xe5CaVJoHi+nDxwMXp04QUE1plOaaUjYLv+iUOB+vFEpL
+X-Received: by 2002:a05:6000:2484:b0:4e5:5137:a642 with SMTP id ffacd0b85a97d-4eee1322f1cmr8257489f8f.12.1797801452943;
+        Sun, 20 Dec 2026 13:17:32 -0800 (PST)
+Received: from DESKTOP-OL07BOP.localdomain ([87.116.177.70])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eeddd15306sm10101689f8f.3.2026.12.20.13.17.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 13:17:31 -0800 (PST)
+From: Hristos Nenkov <nenkov2004@gmail.com>
+To: kees@kernel.org,
+	shuah@kernel.org
+Cc: linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH] selftests/exec: check the relocated AT_ENTRY in load_address
+Date: Sun, 20 Dec 2026 22:16:37 +0100
+Message-ID: <20261220211637.367431-1-nenkov2004@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 19:57:40 +0000
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: r69b9fxaeto3zcxqey7w59xdptcuh8ff
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 8C43A8000F
-X-Stat-Signature: kzipcgfoati4wmjoyj4ueqtfre5qznzf
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Rspamd-Queue-Id: A1DAE4000F
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797796662-353602
-X-HE-Meta: U2FsdGVkX19HHZZoMSnmN61aawGF6Tzj10CeTEYY7FLT7uY93iZwqnU0qYeTGCl+MYEf8kxtNj/FECwkPwoEaLFD29eD3tCrqPWpmfIJYm1Cyuwc1yc7aN9oSfxfladdOou43Z7pjotK3QgphnTXGJOygOI2zMzMT10KlZJ+aMTQO61a9dm1R8XTwWyAHAMJayYgVGq4W/CNdcIKNLHBiebw+McZBvXDJiWijyGWp3mzZVniKLgfkunUVNiVCJ0PWAmWf9fZT6noPpnLkNYAnP3egRUEgN1b/YBmvzWEoO9wxyTspTeP+2w9qRJLF0AnQnvluHiCnDjMjDQs+lrhwnXRroHzSw2sY7WTFSSSO3yJjvFbTTWhkFQ4qGkJSIQ5VxUXHgvq0DzLypIV9o3lzabfKLsCmnp2SM3zIOqxEEtOOCdihgedGs8ihyWllc+QZv+JzhzzHoO50B9sJ45mIJYyLLp3KrO/UttoEr2QFCuZJ1+LR+T6THKqkKbmb8e6vHRjzykAtQdKSW1ACowBXs+06LlTBOZ4HrOIQb4mYxUJy5X0uTtyle5spR8XnLzNA+zQy9LJXCuvgnbYW976708o1+XEqrJVqiAhj0XZUjGKYUI19ktYxq1RoS1nwjKVnLEOsOevo2YA1Qxae0kaC02jQlI7gNEHsGn33V06kzBfNvAxEOzguqkRpEeedNYuzirZZ2DZ2IFEB97TfOYHPddoKVG/Oibg9M5dqNQqINBQmse8HggRQBMTJeQVEweUMrPWnpLWqmFK9qhdTUC3yL4xX+uEmTV4V7fkTo9tvRHk9ljOzanU+RdWKEd9/PFMzK9Rmw3CAIbq9Wc/w/OWSQ0SprRUMKVh6+w1pCWrXlkfb4nHMF+HC/EUkcA8M1b8K0g8yVeYAVkEThzVz/aLj0zutr4Abd2MGUPm5pOZCI4HqYyE8wINf/KvPwXrIKXyLpxqihEDo+WSFknrnHv
- GzpVMzmF
- 1711u8uN7VSuiVlU95/tE7TOghNYEKcRb9xu4p/MnxaB3hvBNHlMeX8KJXNm3OhdWgrygi1TJnDrK4W4EGv6JL6dDwgpvTxfPViqWU197NQUas9fALzVKxadcFuGN3Kbw2hzWJXT5zQRy2dXL/+YtrO3hZJRv32HUlUVkhA3PboErFXDVnbrTyI/EwqJyxq1SPuYMuUsOotSkEAI/UKB/mADzjlvgHUTOlQoy+KNN/Grn4OFq+KqFfObcOCejtpEnmVSwVruo8hm3MfA0ahy3/vom53lTWwaAgkw8T/9PO2PoxGKYPbGiwnxAybauv53Fog9BDmerdE9DC87LCutn92jQFN6pdYHnDrLXRTzu6Bdg8ncAFa1WoW+NdHW65g9buNDiLzjupuFq4dbPq5YxLZwYSVfaIdOpfz3OW888GmPToLO8FUgrXyAARfjv6/X4IT39PprbtSFAbPKwDsgkgb7zbyjr5CabfBnhmoGeYX3uEE5BW7KJyCVIBwRGYq38X67qfI3Luw0fVDbgmwatk4mzc0T1ITYf7LjV9i2fkMAJqJuuCC1kaVaTE/jEVlFdIXqsy5PJPrRtPEnXimYLgPcPnOsY5A4EA6jFLVrkcOhtGebxrj1zpopDsDkzHk0tnIAHDIlCZkFoBAD0Y2Zdi/Yf7p5+AEZn/1SKDupM5e8wiaQI5QCoQZxxhYEf0DnQ5Q3EvghDkwkRr3MVw31FMUti1M4eE0YOBgmJXzcHrAHeihGvoiuTCSTimMDQJpz3g8G1aIRUThJf/AcIyXKBI+gNMAhll7NFsssbJGWXruApl7jkRwt5jxL8bpZ6v3xk1OoxJQ78Vvnd1ircVDIUO4RTbQ==
+X-HE-Tag: 1797801454-866908
+X-HE-Meta: U2FsdGVkX1/QDo0KBIXs7yWpl2XXdWWNo5A6W/PHnv96ka8vkDPSPFVSVCh1kLjJhw9ajEUw6ZvD2KUar+CxaSmcCYS+NM/ejxPr7YqouxftQwlZAH6Nl0nTXiknLajhLcdpkc/ZUHeeCL7WhYMswhamqFGr+0iL/LxHUgKOXq8IvkmIPvlssn5by9FdoT5Et+qXVdPW3ytgzHqQdCNhCW7Zt10myyfAgKGlAYsusx8HgSOwbol1JyjxEc6F6exfS3eH3VtI3drFX7IeKDzeeCs6ht0xSQ7LFCTBozYE1BHC59yoqyh64y8hb5JHhKeMKatSHjEw1N4O1M/jnzU3w6QLwIYNH0p4Ue9Z2990yPjOXxuokmMXtBM21MSAj5dyjuJj6ZSpn1SWsilFRdLeZ4MAoeuVOoD4Jzum9Er62n3JW8CwgZYKqIYbuo+SgtLfzamcqPE5SpeYfOwQejzsGNLuDW1B08K4pmzBZ0qj99MGhoz1/6jm+kjMz4tAjwAIP+LNvAtWE9g+rX3D+FhWN5nZFzNj2WXdk4S8AB9fhivXdW0R5D3hUZu+tcIWlwEwD8uAo4iB75kI5NIvXsIflHo8DEanbFrPWufbF6wHVNXlaPCZXx0jsYqpTgt3MsQBG20paJstzeTWTQpouaKr5W19aQeEAfvFJt6Ee5L7WB0kK0KuoNNlrqtcdcKpkfXEgi6Wt8jb3XgIGtJCi1Id180YJo+7NBGzPynEqXTlJJP4cS4QWs5lrS2rvwbbYyfhimpTiu0+S84sIKrEm6jxIt83sGiesgjK9F7hPS0onYJIUTT82cs49p977duxtgWIJpsO2oEQ/8ioRAeZ6WFJc9KT1QcY8jUiiWTI1akmorbW5gO8a63DSIEfnri8MoGTu29kyzY/DQFjDdamzayvrALGfthxacgM9T4sVVwjr9fqPcjR3l84Al8xVorRV9vrN0ng0PkXOkZqfQ1vhuv
+ oVUzCFYm
+ 9NuX1wZHhUA6nzXz5Pys2u6qxqVk5LEJU4lKd0zn3SdBBBHIjHymbI0iqVT1iR5jwk02Ig1eL4nm6+BuzxBDSWJ6mNqnZjqsjPMRWd/g4L/ltLovIa9q32mvez2munuLeFhuAK5z8hGzLnpYr3GZHkrR7NbcNrpPs3sliw37Hfql5GL9ylHhURfc7iDf82MBqsMoZHf3eTUjQAx9avf9w/i8zJ/3XEHads6xqm6y7qNhKHCpm8ulsCvFplpGRqnyBDSltR0H3KzYGjtzOm6XVks/79EbB/DApeBNv6ZMx52cz3pleVtglb3Sdi2vDcI0jQH4oaLuKcJ9zImCd5jCgMJRKUf+VHi+cRgFJdZavXbg24NXWvvlA6NR0aLTJVyrDiUPz/AulFolkuT1PW6UQJ7Pyiz48NlaiDGFau6FZhZzlaayYwspq6DBuNhrYWv4IQZvZX4JbEiIamyyXDH66SV4v+z21uT99SiIPQWz7H63zaccXhXWoqCKD3a1NKcYg4y6JHC6r+XLgR7SGIRgT3xTZcD4SecZPrDRSMGC6mfDc7TXslPplWszSTM97/qa+6U5cXYIGjh0aOY8Ic/3+x975SYuRo6xrEqybfuphsPK7bWpdwvH+FnoQ7NYEmFkOJiNw5gNl7R3qUzCvB0QtSKjPQlbOnM+LD9aPdhKwTjKQysU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,148 +120,87 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] mm/damon: CONFIG_NUMA=3Dy in .kunitconfig breaks UML and x86_64
-  KUnit runs
-- [Medium] mm/damon: missing linux/memblock.h include for max_pfn in
-  core-kunit.h
-- [Medium] mm/damon: unbounded PFN scan without cond_resched() in KUnit
-  test
-- [Low] mm/damon: PG_lru TOCTOU race in
-  damos_test_eligible_core_filters()
-- [Low] mm/damon: ratio helper KUnit tests gated behind CONFIG_NUMA and
-  PADDR
---
+load_address checks the alignment of the main image but does not
+check the entry address advertised to userspace. An aligned load
+bias alone cannot tell us whether AT_ENTRY includes that bias.
 
-commit 875c327b09f0bafabee53cf59ecc8965fe9fbcdf
-Author: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+Read e_entry from /proc/self/exe and add the load bias obtained
+from dl_iterate_phdr(). Compare that address with AT_ENTRY in
+the existing dynamic and static PIE cases. This checks the exact
+address, including for binaries loaded via an interpreter, without
+assuming that the ELF entry is a pointer to executable code.
 
-mm/damon/core: apply non-addr/target core filters to node eligibility
+Skip the additional check if the executable cannot be opened for
+reading.
 
-This commit updates node_eligible_mem_bp to evaluate non-addr/target core
-filters alongside the scheme's access pattern, routes the basis-point ratio
-and quota-score calculations through overflow-safe helpers, and adds KUnit
-tests for the new behavior.
+Signed-off-by: Hristos Nenkov <nenkov2004@gmail.com>
+---
+Test sources: linux-next next-20261218 (1c7085b7b1c1)
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64, GCC 13.3.0
+Dynamic and static PIE, 4 KiB, 2 MiB and 16 MiB alignment.
+Baseline 24/24, patched 30/30, no skips.
+A local +1 mutation of AT_ENTRY failed in all six variants.
 
-> diff --git a/mm/damon/tests/.kunitconfig b/mm/damon/tests/.kunitconfig
-> index 9279f0c82be7e..fa0cc33f0d8c8 100644
-> --- a/mm/damon/tests/.kunitconfig
-> +++ b/mm/damon/tests/.kunitconfig
-> @@ -20,3 +20,6 @@ CONFIG_DAMON_SYSFS_KUNIT_TEST=3Dy
-> =20
->  # enable DAMON_DEBUG_SANITY to catch any bug
->  CONFIG_DAMON_DEBUG_SANITY=3Dy
-> +
-> +# for node eligibility core filter tests
-> +CONFIG_NUMA=3Dy
+OpenAI Codex assisted with source review, drafting the regression
+test, commit message and local validation scripts. The request was
+to identify missing coverage and check for prior submissions.
 
-[Severity: Medium]
-Does adding CONFIG_NUMA=3Dy here break standard kunit.py runs for the DAMON
-test suite?
-
-kunit.py defaults to --arch=3Dum, which has no NUMA Kconfig symbol, so
-validate_config() aborts when CONFIG_NUMA=3Dy is dropped from .config.  Even
-with --arch=3Dx86_64, CONFIG_NUMA depends on CONFIG_SMP, which is not enabl=
-ed
-here or in the x86_64 qemu config.
-
-> diff --git a/mm/damon/tests/core-kunit.h b/mm/damon/tests/core-kunit.h
-> index fdc2ac51ccbb4..054b6dcc2338b 100644
-> --- a/mm/damon/tests/core-kunit.h
-> +++ b/mm/damon/tests/core-kunit.h
-> @@ -2000,6 +2000,243 @@ static void damos_test_filter_out(struct kunit *t=
-est)
->  	damos_free_filter(f);
->  }
-> =20
-> +#if defined(CONFIG_NUMA) && defined(CONFIG_DAMON_PADDR)
-> +static void damos_test_eligible_core_filters(struct kunit *test)
-> +{
-> +#if defined(CONFIG_NUMA) && defined(CONFIG_DAMON_PADDR)
-> +	/* Ratio arithmetic must be exact, including on 32-bit. */
-> +	KUNIT_EXPECT_EQ(test, damos_ratio_bp(500000, 1000000),
-> +			5000UL);
-
-[Severity: Low]
-Should the damos_ratio_bp() and damos_ratio_bp_uncapped() assertions live
-in an unconditional test case rather than behind CONFIG_NUMA and
-CONFIG_DAMON_PADDR?
-
-Both helpers are compiled unconditionally, and UML as well as 32-bit
-PAE/LPAE builds cannot enable CONFIG_NUMA, so the 32-bit exactness checks
-never run there.  The inner #if defined(CONFIG_NUMA) &&
-defined(CONFIG_DAMON_PADDR) is also redundant with the outer guard.
-
-[ ... ]
-
-> +	/* End to end: 10000 bp when filters pass, else 0. */
-> +	{
-> +		/* Eligible bytes count only LRU folios. */
-> +		struct folio *folio =3D NULL;
-> +		unsigned long pfn;
-> +
-> +		for (pfn =3D 0; pfn < max_pfn && !folio; pfn++)
-> +			folio =3D damon_get_folio(pfn);
-
-[Severity: Medium]
-Does referencing max_pfn here break builds on NUMA architectures such as
-arm64 and riscv?
-
-Neither mm/damon/core.c nor mm/damon/tests/core-kunit.h includes
-linux/memblock.h, where max_pfn is declared.  x86_64 and powerpc mask this
-via arch headers, but arm64, riscv, s390, and other NUMA architectures fail
-to compile with an undeclared max_pfn when CONFIG_DAMON_KUNIT_TEST is
-enabled.
-
-[Severity: Medium]
-Can this unbounded linear scan from 0 to max_pfn without cond_resched()
-trigger softlockups or RCU stalls during boot?
-
-CONFIG_DAMON_KUNIT_TEST is built-in and runs in kernel_init_freeable()
-after lockup_detector_init() and before userspace starts, when LRU folios
-are often absent.  On large-RAM or high-physical-base NUMA systems with
-PREEMPT_NONE or PREEMPT_VOLUNTARY, scanning the full PFN range with
-damon_get_folio() and no cond_resched() or scan cap can stall boot or trip
-the watchdog.
-
-> +		if (!folio)
-> +			kunit_info(test, "e2e ratio check skipped: no LRU folio\n");
-> +		else {
-> +			phys_addr_t phys =3D PFN_PHYS(folio_pfn(folio));
-> +			int nid =3D folio_nid(folio);
-> +
-> +			scheme.pattern.max_sz_region =3D ULONG_MAX;
-> +			scheme.pattern.max_nr_accesses =3D UINT_MAX;
-> +			scheme.pattern.max_age_region =3D UINT_MAX;
-> +			ctx->ops.id =3D DAMON_OPS_PADDR;
-> +			r->ar.start =3D phys;
-> +			r->ar.end =3D phys + PAGE_SIZE;
-> +			KUNIT_EXPECT_EQ(test, 10000ul,
-> +				damos_get_node_eligible_mem_bp(ctx,
-> +					&scheme, nid));
-
-[Severity: Low]
-Can this KUNIT_EXPECT_EQ() fail spuriously if another CPU isolates the
-sampled folio from the LRU before damos_get_node_eligible_mem_bp() runs?
-
-Holding a folio reference from damon_get_folio() does not pin PG_lru:
-
-CPU0                                CPU1
-damos_test_eligible_core_filters()
-  folio =3D damon_get_folio(pfn)
-                                    folio_isolate_lru(folio)
-                                      folio_test_clear_lru(folio)
-  damos_get_node_eligible_mem_bp()
-    ...
-      damon_get_folio(PHYS_PFN(addr))
-        !damon_folio_acceptable()   <-- returns NULL, ratio becomes 0
-
-Because the test region covers only that single folio, a concurrent
-reclaim, compaction, or migration clearing PG_lru makes
-damos_get_node_eligible_mem_bp() return 0 instead of 10000.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220193706.6520=
-9-1-ravis.opensrc@gmail.com?part=3D1
+diff --git a/tools/testing/selftests/exec/load_address.c b/tools/testing/selftests/exec/load_address.c
+index 55fd3732f02947528680b169694e6d7266d73422..fe82d733ab96000c11470ac7cb5bd4272b981e58 100644
+--- a/tools/testing/selftests/exec/load_address.c
++++ b/tools/testing/selftests/exec/load_address.c
+@@ -6,6 +6,7 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <stdbool.h>
++#include <sys/auxv.h>
+ #include "kselftest.h"
+ 
+ struct Statistics {
+@@ -47,6 +48,29 @@ int ExtractStatistics(struct dl_phdr_info *info, size_t size, void *data)
+ 	return 1;  // Terminate dl_iterate_phdr.
+ }
+ 
++/* AT_ENTRY describes the main executable even when it has PT_INTERP. */
++static void check_entry(unsigned long load_bias)
++{
++	ElfW(Ehdr) ehdr;
++	unsigned long entry, expected;
++	FILE *exe;
++
++	exe = fopen("/proc/self/exe", "rb");
++	if (!exe) {
++		ksft_test_result_skip("Cannot open /proc/self/exe: %s\n", strerror(errno));
++		return;
++	}
++
++	if (fread(&ehdr, sizeof(ehdr), 1, exe) != 1)
++		ksft_exit_fail_msg("Failed to read ELF header\n");
++	fclose(exe);
++
++	entry = getauxval(AT_ENTRY);
++	expected = load_bias + ehdr.e_entry;
++	ksft_test_result(entry == expected, "AT_ENTRY=%#lx, expected %#lx\n",
++			 entry, expected);
++}
++
+ int main(int argc, char **argv)
+ {
+ 	struct Statistics extracted = { };
+@@ -57,7 +81,7 @@ int main(int argc, char **argv)
+ 	int ret;
+ 
+ 	ksft_print_header();
+-	ksft_set_plan(4);
++	ksft_set_plan(5);
+ 
+ 	/* Dump maps file for debugging reference. */
+ 	maps = fopen("/proc/self/maps", "r");
+@@ -101,5 +125,6 @@ int main(int argc, char **argv)
+ 	ksft_test_result(misalign == 0, "Load Address is %saligned (%#llx)\n",
+ 			 misalign ? "MIS" : "", misalign);
+ 
++	check_entry(extracted.load_address);
+ 	ksft_finished();
+ }
 
