@@ -1,95 +1,126 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 13DE6606A31A
-	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 17:23:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8B1A5606A688
+	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 17:26:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=de8kvPgz
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=eQgadBt+
 Received: by kanga.kvack.org (Postfix)
-	id DE4446B00EF; Sun, 20 Dec 2026 12:23:52 -0500 (EST)
+	id 844696B05B0; Sun, 20 Dec 2026 12:26:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D94446B05B0; Sun, 20 Dec 2026 12:23:52 -0500 (EST)
+	id 7F4376B05B1; Sun, 20 Dec 2026 12:26:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C84DB6B05B1; Sun, 20 Dec 2026 12:23:52 -0500 (EST)
+	id 6E27D6B05B2; Sun, 20 Dec 2026 12:26:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 9F8966B00EF
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 12:23:52 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id F39EFC1264
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 17:23:51 +0000 (UTC)
-X-FDA: 85565033904.29.C284E13
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 4B9BA1A0017
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 17:23:50 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=de8kvPgz;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 416106B05B0
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 12:26:15 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id AF9E21A0D3C
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 17:26:14 +0000 (UTC)
+X-FDA: 85565039868.04.8BD868A
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	by imf26.hostedemail.com (Postfix) with ESMTP id CD95714000F
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 17:26:12 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=eQgadBt+;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
+	spf=pass (imf26.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.42 as permitted sender) smtp.mailfrom=chris@chrisdown.name
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797787430;
-	b=cUz9sw8as2YPieNZAfwRCJUZCoB4lvLgnCY1nUXXd7EHlLi7MpLZDCu2GFcuPvKQ4p5kcQ
-	bg/BCG4/Y8H8KrmU8uAV7E9xHWWzJoTf+2MlT22VYdLxZ/AIjYyA9BjmDifSsqFsQ5VDho
-	Mn7dBkUZcnqomK/q+MI8ZqZeLT0K7bg=
+	t=1797787573;
+	b=vM+lkPePGtpuOlvSnyfC+pBHte8ExGZJfMXn5U/Tx8fwJ6PHkXMemBotRPCoqGh2J1gvO/
+	b4e4naTtqu+JslT8/GfJg3eJA6ZqsaT/K9GvpW6KxR2WPEN3lylDjdT/9pVfxJoQGUKe7d
+	yEX5pu64KVLwz6Y231YpgNOP465zIdw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797787430;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797787573;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=SnM5WKvND8kP8Q11/DqXZZDki2DkkNZcNU6zaNGlHZg=;
-	b=Hgwx4NMXtBWKSX0N6VvLumuJn6xydYUbM9V0e2TlCC/+VVmL9prqQ8C/XJB43dhcDK24Xa
-	qK4z6llPnYRoeJUuoooTyPRpr2DWXCAwU1ZCCWjd4n5eactpO6WT9PL7PYsk4fumCltb+t
-	NKmYNlF56Pb+IBzV60yYKHfBwypCPrA=
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=up1PMOgyDUMHeuB623G7OVqM2nF3/X/foMoWS4eiY/s=;
+	b=C+L5x+LiQIfoz3j7iDF9UIc0k/YQRilu5EXbWxoRpfbG54RThKPHwVktqWvQvDO7uxHMqu
+	F0x0MJUbtfO2WekpqVpGWXs5tnHNMy6QkRR/l9U4eTwsAnLBpRjHZToauBhfV8jApLjCXW
+	mkj8PBFZXsktHUvw156Vd64ATlalSOU=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=de8kvPgz;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 552F2602BE;
-	Sun, 20 Dec 2026 17:23:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83A241F000D9;
-	Sun, 20 Dec 2026 17:23:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797787429;
-	bh=SnM5WKvND8kP8Q11/DqXZZDki2DkkNZcNU6zaNGlHZg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=de8kvPgzdPFm9j9q5Haqch7YwJhwt/q5iqliNt/2p47ioPrmiH1h68UOaCx5RnvuM
-	 1VUGdYiTJdyqkP7vudF2iDxrZxOJHtaQ7y+uQTjm4QEaRCqSD8Ewcq/DXVStbLmu8P
-	 XsIPI0hRpRI8wraSQuUlOp37daW2yMa/ugL3iRmGqzvmJVKfxCS6B5LHu4/KUJt0pr
-	 AOJBZ03hHhXXrGCcuALv/TPk4cXA2nzMv5efsttNNQiO1FeaXfLGnrO7ZBQi83yXX+
-	 86MFxVqJmZl3SmjOR23YFBgnBJHqdy0m9Nt2BB0/hWqHsIzzS4g7azJWh+cyiOxZm+
-	 SHrV5RhyM+EPA==
-Message-ID: <sashiko-outbox-280548@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] selftests/mm: add a C version of
- charge_reserved_hugetlb.sh
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kurt Lin" <lylin1023@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: "David Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
- Hocko" <mhocko@suse.com>, "Shuah Khan" <shuah@kernel.org>, "Muchun Song" <muchun.song@linux.dev>, "Oscar
- Salvador" <osalvador@suse.de>, "Mina Almasry" <almasrymina@google.com>, linux-mm@kvack.org
-In-Reply-To: <20261219172300.1922581-1-lylin1023@gmail.com>
-References: <20261219172300.1922581-1-lylin1023@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf26.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=eQgadBt+;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
+	spf=pass (imf26.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.42 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so30496705e9.3
+        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 09:26:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1797787571; x=1798392371; darn=kvack.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=up1PMOgyDUMHeuB623G7OVqM2nF3/X/foMoWS4eiY/s=;
+        b=eQgadBt+TDogl5WsGynxtGuND07aMUwmm39FySZFGncFwWjaKix4krBsxPlDhG+5YQ
+         np4L0Q0SoX1/phsulkHEAjQucAYIx4ZMKFQEb5d8/hRCdcqmYxsjnQdjXhnrwggCxtG1
+         Z1VDl6VJoqM1+YbAe7LM9N3AOTpdIrFvP97Jk=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797787571; x=1798392371;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=up1PMOgyDUMHeuB623G7OVqM2nF3/X/foMoWS4eiY/s=;
+        b=2APQB7AYxNYfvpewCFTRMtO4NhtpCODJmEFZTeYcBas7s4ejrx5Xrd3fy0zVHr8uA3
+         DalzMYuEZJq5p5wPU9VbeOa5QYGPTYY2S384dqIphLcBgG6EAS5c97JiEeJGMuF9TM8Q
+         amZIAHKLE78pGFQ97skwvYS9cuLr3z7G/gdIFBUARv/r6yfDhv3crR00+iFg0ufPLwq7
+         U2z4XEyx6waa4D8MBh8jzDTNglFLrdV+ltjsfI89YvXT3a1TydWfuMpa7UdqrtR2Tdwu
+         CpbfX1oOe9WD2M37gk3ccyT+j+eVLlnel9aD8MLaeHkyTKjwII5tg5atiR99uu1jeICy
+         d95A==
+X-Forwarded-Encrypted: i=1; AL+hErFObxYORfYpVVROTdiS1wlGop1zkB4ujgzvjnTJ06CwozgYcEljKhOba0uhTC7AeMP02WIpzGbpQg==@kvack.org
+X-Gm-Message-State: AB4q+uGRO6cV4zDOFYN42ByyKAU19DwYWcjaw6Ati6yTLev2uJAUBRRm
+	rJDEoUINURXdMK2/JD8mY2ERloFcMY9/uL/EYxxoAe5thp/iFTJ6kZKm+31uWIRJeQQ=
+X-Gm-Gg: AZFdTZcDa5QF3YctNyAVdrNTgpYKSGoRtmfMTv/qfhOJvJyh8ENh31uk7fpg6O+gITq
+	S6TQkSXQpGgT0kxXMJsjan3vIuxV/YmxRobWW4dpnDUV7kI1YDVF4CqQs2XuJ79RfBmBg9m27uN
+	S3KWm6kg9AHesQMEgyBz3X/2r0ftUKnfBSYqvif9MipTpVUpeJVeP57mG7ArACtpSxw1l/kOUWt
+	nsBgKJOyJl0FsMdiHsF1Hp7BIRvnXTKOGvibyVI+8KhLdyGHk3Utv8V8c9rDHm3yhM5DvyG1CgX
+	erx6wl8HHULwbyHalxuae8AnonskwyQNMu+EANTqJ0mimMiDSQlMwmECCMVmoauK8ZuFMv9wow6
+	4VyGSyEgegNgbNPZh/L0nng/qmG4/3h6OrK4CL5m5nSOEI1uz3apASaQ5NNZRmbe2pIZs9Wx62m
+	wkGlJf8/HsARKuvvgb/hSEBHAeNMwh4P+5/Q/G1Rpf1Di/yPlsgWJFiW/jbUyR9blf+MeZbXiu1
+	YaVLJKPCn9fq2BzD/Bhd9SKuy/KMbid/J3y45dir5GDxhyW6ltoHCZxtMIYvxLGXyojgYWqcDg0
+	IyhnyqPMwIUaSPp/gsDXZuPOPFydZDd1l/yrC+5qI40Usr5MuaYwCAShEvnLln1ZqJovCfnpYul
+	lRIxO47pI1Qo3PP3Mu6XZzl97JGFKOngM1PmCTfJIAV+xBBqOwe2QSvkQeLjFkk2TmiumCVn7Ia
+	3XywvqBkZpAEXgGbbY02CFXwccOR2lqEG8sD0ec84y6HLRkkJZ2IIvCPBnvN7B4rVjvX1QKIHNO
+	LAmgZlSaq3h4klQLQQGffKT5AF+k9UzhILgcH9ny0I=
+X-Received: by 2002:a05:600c:8b11:b0:4bd:c003:33a4 with SMTP id 5b1f17b1804b1-4bdc003355amr30266885e9.1.1797787571260;
+        Sun, 20 Dec 2026 09:26:11 -0800 (PST)
+Received: from chrisdown.name (82-69-42-66.dsl.in-addr.zen.co.uk. [82.69.42.66])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm11525492f8f.53.2026.12.20.09.26.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 09:26:10 -0800 (PST)
+Date: Sun, 20 Dec 2026 09:26:08 -0800
+From: Chris Down <chris@chrisdown.name>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>
+Cc: "Liam R. Howlett (Google)" <liam@infradead.org>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, Paul Moore <paul@paul-moore.com>,
+	audit@vger.kernel.org, Kees Cook <kees@kernel.org>,
+	Chris Mason <mason@kernel.org>, Willy Tarreau <w@1wt.eu>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>, kernel-team@meta.com
+Subject: [PATCH RESEND] mm: unify get_cmdline() and /proc/pid/cmdline
+Message-ID: <e9037120674765c4b54c6bea454fb100b88442d7.1797724915.git.chris@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 17:23:48 +0000
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 4B9BA1A0017
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: p36z7k87pz8kd75t67tfh1f6u5wujzie
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797787430-97347
-X-HE-Meta: U2FsdGVkX18+uFEmNeYoWPe2PeqYT3kcr51LX1H9lG9PJA9AWweCynjfOn04xYRgh92MARfUvyPEhDmfPefYZ1Yp7lxEjtu8Y3RlEePGkPD2ArzWIp/Ev6dC3aDkB4+QMPsAQwEKMJnfffYVUCWWpae0Qq3CBq79U/8x14jyJyHfg29C9VPTIOhA8c5FNmLCXzt+DRsIxo+Sz9bHUd6/oSfOVFQF53TiQqjaja1babV4z8Ug74HTVRs54Bg+KdR/MWWIUcaaQaHh5fs32AHgYh9oLNd1fcgqIkl9OCyEh0LZzM5xU03n1mwN7lAZhRAW0FfiUpz/RGOIQ/aOCiJ/XzQk7GN+e+JUBZbUDvLAuWxEBkOHptcI8zK0dRz/Ivbm8T0MOYvFoMf65xTM81+gkf9nWip3nq0SdpCdPlxU3rxQ1yFr6i19aEULj8EYczmNqUREdLq8YYVg4v7hJbecoEsEduRKIVxDPR4FWkM8nz732mKBI/nz6aO6VEOaaargiDLKHQ8ZwoZsLShhikEx1grlqSKsxW71UqE9LXembV34lrEAl8XwDnV2cebpRmL3A5f9XIMF6OarMFRggcukN46Xhzmujhcs6ate7sPyu9nxQA51DiXAjkw2sQ0hRl0D51H6045QxMZUSB2zChwVtiG5qR+UifP0gxliZNwvbBdmX4BH8yQ9raTpCgR6p5vUlii4lU+0H/Gc7LrC8k7ElahxAiMFUuhSYZUyIfWekSNYCObguhTVH+dMNnEQ0I5+TuuXg/0iCDDt5nA86Yep+i4RiRkxN07RtQBNdOSVIqrN4kp/CJhW2MA4D52esy2DcSURyjVKBp9OF7Efw4PFsEOGwop+UKp/1kX9fsMA3wG+YgtsMbUKZAdOh5IxblfqJDxu6fQUJupv+oSCgEPeOrJ95l9YisY7t1O2bxyRdNIQ/XxkhSMM/akZMu7Htu5kdJemGFub03b5xnG0Cut
- 0IgBXTae
- ernpj9/A/K7VmixAuq9XV+bGZH8SVXbZNQNWXRT+pj0pkMv8bEau3IpX7g7ly3cWMbbyPDXoHuThSY5j4iYrthYCGt65brEtG222oPY9YhCeA29x9BpmdfKG/uo69K+RppZJCj4tsnFyfBcGsvUNmmKjMIfYH0mRxKATMtXx+oZ3dXa32VmtRWXmC01JwY1AupMJs5k/hpSj8TBq0wsxlmJl7m/acMzVcj8MUi81kEjCy/uIZvyTqXN1iGe+ANRepHHfdAjya3oW4HsJAuKXZQyYmbZns7krIiS6/Ft8yd8rwMCQEUqDK3xkzO+yiqB0IdYomrikgvxw83qyD0wurE/WAjfGulXKqaPXo/wOdB5gWWofMhmfHMyfzJWrFA+HcNSIY3xagvRBTXveEd4rbeeXw4IsyoFNuJ4KBcyJrbZzxgDcpHcWb4jcxGLCUATJptV6ieJVqf1VXCeWpHKxro14xeXw/P+yTJxT1QfJ0jn1nfJALriZIHo1Zp5x8DNvS2dKNtbsIctPycN1x2ZifdyBw3migYya+nBobuU8dj1RPCsyBQnCaR2VE5nMkVhQmvrP72Oxkpocpc5WA/pjYC0zRTBMfhBW2cW2mvqUe9OUj9QnE3Cw/nWih/QIVB+Ko8of0+4VLRkjpine3EQCLMhOIyCFEioTG6iAjAyb5JmO9VEekMtmTQtgv3JJaulxD3LXAlKHE0j4zD1bkmmV1SDVrIPtWapmS6rhT5PzqhxbWkiqS+3KTcc8mCTdRZWArzK44a0zyW5MFwJatrdoro4/3Z6TKW8BpDMPrQyq70NnofzkZyyAnbdpo7wcp1rCnraTs8RXenx64ZYOLnnsrK3dbh07NxaoOt6geG+iKCT0HKGQ3va2g9CCqPjCQ6uIy13CDqPPD/iZUCXc=
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Stat-Signature: bkx1kexmyky8q7uwg4uaiw7cbpjpzp9s
+X-Rspamd-Queue-Id: CD95714000F
+X-HE-Tag: 1797787572-999752
+X-HE-Meta: U2FsdGVkX19to+JQ64TkD7tK9acBcjMMvcAa2TN98UQpgWdG4jXvhKM7KavxKf5iikXh5xIMdYqkSgUSAHQNIbI6DcTzc0PTwwx44ESvL0DfC5ng1uT6Ui3Y/k+CUHg22d4aa0oYhrTMk9yIEOEVsakwtdRLmOdLq2J9s7z+S9Dr63RFCBzEXd5ek62Pzxbh3UmbCgyXR3U/zOhtJwnlgCY0JbNLMwqWJMu6bj6pbLj3wi1e73H98RJIIgozD5YTVPMctLg1Hb8VFs7RqdAIJJD+E65Q/1zx8NPWR2i21F6RQrVDnwz51/pH67ylKzwxWFY/pj9keMry1yIExcV83DaB9yv/KjDuUAC+K7OAckEErsLFyoLdCgT0tlpiye0KbYDWV/aWtzC1KmZsEYddISo2DfA+5dtYg92LPj6MiRAudEMSttZ6UXZrXI+J+DnzyHdGiEFKgFIIvVgZ1yzeHGPMWD1Cc+tQ2+JGyqDf8nz04mUTCUn1YCUOJfzqN6aavEudZSF51YjTQu0ud0FafA920VZPT5ImbXd/SzmGdEtJqG4jdXfOK+J6DMIAPPh7ajtEb0XryOC9pUx0vcpeU+qnyyH2bnuxBj16dJ9PmehII8RKDZafX1MoUxM7f4nGDm5fnLhK3DVhU0T7KhGgmk1txOei1mJ+kTsjBBKrjCPG9vXAQSrAxmGw/c87+qzBjSX3W4LAM5piBqPAm5kYjfWWmk1e6m5IItmE+SkaGUpVtUjrnTtIxd3Qgq/Q2U1mm+7LyqtXOcC9aF1JSC0wYtuCsX16V+yCXjEoiv3Pmb36GlvmA2Eq4z2X1/eILVPb3WsRfA7Xg2l6D0Afnl3uaUcpomf2c0r1LnWGxof+sP4sYWamc2AqFO8t40MoOVKFWRcOhyAcyxkFaTncwAJ/N/wKBPvX2K0XOitCnIfFwxVBp+TqvaSl7VobxR7NYHJ9Vni1/iFIb9jM21PXiCQ
+ BXSYf15L
+ djyvyv5wCj6hWmm2oQpl99AC8vasxghyh7bfvCcGX4w8OuG/cTdK1LBbxqAP9SY4agZnMN6t/6130+TdeeMpIx4b8I/0k/LPrfoTm7ZoO67TZiL+Nax/ld1MdLINdSmzsX/o0RhhEOuvDzsemmnWNe3XGqSC1a3PoWFSoB1+7jT8vFnp6BfZjVVOUrCAQmyhlRJIlx/3TbGXe0YeO2mwi1hMEK2dz5RSub6jyWNztle6oVSs8v18Ur0r6vwsmgOB1aN1lcHRgQYiOIEVJFroU+qvxsmmvSOcQWpoZaMpQEccFBdYq8X9RVHoVRvzXkJg3k1pSVBZNuohrnrv2EvJGKxKvqs8b8zyinv2N3BUhzcFk5gRr+DwfwGoCR6NuilwtnKHh1jmNyEu3Adp6C+gh8E9e3K1nyz1/IRC/2GoArbpdpFjC71Lb46d8puk2Fqj77Xo3OzPMXwE/LFnk/z0m9pYpJAhpwqay0DeRBq9raKfjsn+LG1ufvKXRYSo1Q8mxp0BHWOYbweMhbAyMkgVyj6mRhPzzlYAxXAmCy0ixhVpsD6QQTLcxj0Sy4tdE69zrFqSBW4A0Y01TAr9vLX364RNBsLpYwdjl8LzFWCMjPPUI7yjVEUlbmjZLGulSQGZWkOIjQ4mU1tEiWL5MRjQxfUUAkI1vZEoIBDzGHe9V1nrTMhggB5APyBQo4lhDgFEwvB6rYcqAWn6fVXOkVGidTQ+anVfOSyOIfd7lOzLE5b+AnWrp69T7wNMzxX0P4WEMcpjeGQLyqHrEfjxxD3wUt7gwHrKzQrc0KZtp3Tx0zKCPX0sOLsYXCnbtvUpMUyZkXBG8Y1F8Fj9kwztbswETF36jZgZE88hQl78t8tSxt8CFOdVC9mLnwka79CO7G8OEWzCU
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,394 +129,456 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [Medium] selftests/mm: METHOD_SHM lacks CONFIG_SYSVIPC skip and
-  shm_limits_prepare()
-- [Medium] selftests/mm: run_multi_case() unlinks uninitialized fpath1
-  and fpath2
-- [Medium] selftests/mm: async-signal-unsafe exit() risks deadlock in
-  cleanup_all()
-- [Medium] selftests/mm: signal race in cg_create_limited() and
-  cg_remove_sub()
-- [Low] selftests/mm: setup failures use ksft_test_result_fail() instead
-  of error
-- [Low] selftests/mm: main() calls ksft_print_header() after early skip
-  exits
-- [Low] selftests/mm: run_single_case() omits exact-limit boundary
-  coverage
-- [Low] selftests/mm: shared hugetlbfs persistence after exit not
-  verified
-- [Low] selftests/mm: run_multi_case() short-circuit OR skips
-  active_sub1 cleanup
-- [Low] selftests/mm: run_worker_child() clobbers shmat() errno with
-  shmctl()
-- [Low] selftests/mm: world-traversable mounts in mount_hugetlbfs() and
-  cg_setup()
---
+get_cmdline() and /proc/pid/cmdline each have their own code with its
+own nuances, despite largely doing the same job.
 
-commit 6fc7b36fdee7de45e2564da5b139508c5b179793
-Author: Kurt Lin <lylin1023@gmail.com>
+Unfortunately this has caused some divergences over the years. For
+example, /proc dropped FOLL_FORCE in 2016 and started passing FOLL_ANON
+in 2018, but get_cmdline() didn't catch up to that until recently. The
+two have also come to disagree about tasks that overwrite their
+arguments, as setproctitle() does.
 
-selftests/mm: add a C version of charge_reserved_hugetlb.sh
+In terms of archaeology, commit 21a6457a79a0 ("proc: Update get
+proc_pid_cmdline() to use mm.h helpers") made /proc call get_cmdline(),
+but get_cmdline() can only fill one buffer from the start of the
+arguments, so commit c2c0bb44620d ("proc: fix PAGE_SIZE limit of
+/proc/$PID/cmdline") gave /proc a reader of its own.
 
-This commit adds hugetlb_cgroup.c under tools/testing/selftests/mm/ as a C
-implementation of charge_reserved_hugetlb.sh, wired into Makefile and
-run_vmtests.sh.  It tests HugeTLB cgroup reservation and fault accounting
-across cgroup v1/v2, hugetlbfs/MAP_HUGETLB/SysV shm, and supported huge
-page sizes.
+Let's move /proc's get_mm_cmdline() to mm/util.c and have it copy to an
+iov_iter instead of a user buffer. /proc/pid/cmdline itself doesn't
+change.
 
-Link: https://lore.kernel.org/all/20261205003359.261a676af447f5e8d90ef790@l=
-inux-foundation.org/ [1]
-Link: https://lore.kernel.org/all/20261218125532.d90b9d06120efbfc33937988@l=
-inux-foundation.org/ [2]
+Here is a list of get_cmdline() changes made to match it up with /proc:
 
-> diff --git a/tools/testing/selftests/mm/hugetlb_cgroup.c b/tools/testing/=
-selftests/mm/hugetlb_cgroup.c
-> new file mode 100644
-> index 0000000000000..b11dbeb70ebaa
-> --- /dev/null
-> +++ b/tools/testing/selftests/mm/hugetlb_cgroup.c
+- Before it would treat a task as having used setproctitle() when the
+  last byte it read wasn't NUL if the arguments were shorter than the
+  buffer. Now it looks at the last byte of the arguments as /proc does.
+- Before it would append the environment to a title wherever the
+  environment was. Now it only reads on if the environment starts
+  immediately after the arguments.
+- Before it would leave the NUL out of the length it returned for a
+  title. Now it counts the NUL, as it always has for ordinary arguments.
+  Both of its callers trim trailing NULs.
+- Before it would look the mm up again in access_process_vm(), so an
+  exec in between could perhaps have it read the new mm at the old
+  addresses. Now it uses one mm throughout.
+- Before it would read the arguments once exec had set arg_end. Now it
+  waits for env_end as /proc does.
+- Before it would truncate the argument length to 32 bits, now it does
+  not.
 
-[ ... ]
+get_cmdline() also reads through a bounce page now as /proc does, and
+returns 0 if it can't allocate one. Both of its callers allocate with
+GFP_KERNEL right before they call it so that seems fine.
 
-> +static int cg_create_limited(const struct cg_ctx *ctx, int idx,
-> +			     const char *size_label, unsigned long usage_lim,
-> +			     unsigned long rsvd_lim, char *out, size_t outlen)
-> +{
-> +	int ret;
-> +
-> +	ret =3D snprintf(out, outlen, "%s/hugetlb_cg_%d_%d",
-> +		       ctx->root, parent_pid, idx);
-> +	if (ret < 0 || (size_t)ret >=3D outlen) {
-> +		out[0] =3D '\0';
-> +		return -ENAMETOOLONG;
-> +	}
-> +
-> +	if (cg_create(out) && errno !=3D EEXIST) {
-> +		out[0] =3D '\0';
-> +		return -errno;
-> +	}
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+v2 at https://lore.kernel.org/r/4e25716adf168f4c59dc0ef1d2caa889f1b4e1a2.1796349991.git.chris@chrisdown.name
 
-[ ... ]
+v3:
 
-> +static int cg_remove_sub(char *path)
-> +{
-> +	int ret =3D 0;
-> +
-> +	if (path[0] =3D=3D '\0')
-> +		return 0;
-> +	if (cg_destroy(path))
-> +		ret =3D -errno;
-> +	path[0] =3D '\0';
-> +	return ret;
-> +}
+- Send independently since the other two were merged
+- More comprehensively list the changes (David)
 
-[Severity: Medium]
-Can a termination signal during cg_create_limited() cause cleanup_all()
-to run cg_killall() on the cgroup root?
+This is based on mm/core's for-next, since it needs "mm/util: don't let
+get_cmdline() stall on file-backed arguments" and "mm/util: drop
+FOLL_FORCE from get_cmdline()" from core-7.5.misc, which mainline doesn't
+have yet.
 
-hugetlb_save_settings() installs hugepage_restore_settings_sighandler()
-for SIGTERM/SIGINT/SIGHUP/SIGQUIT, which calls exit() and runs
-cleanup_all() -> cg_teardown() -> cg_remove_sub(active_sub1).  Unlike
-the mount and worker helpers, cg_create_limited() writes directly into
-active_sub1/active_sub2 without calling block_term_signals():
+ fs/proc/base.c     | 133 ++--------------------------------
+ include/linux/mm.h |   3 +
+ mm/util.c          | 173 ++++++++++++++++++++++++++++++++++++---------
+ 3 files changed, 145 insertions(+), 164 deletions(-)
 
-cg_create_limited()
-  snprintf(active_sub1, ..., "%s/hugetlb_cg_%d_%d", ctx->root, ...)
-  <SIGTERM>
-    hugepage_restore_settings_sighandler()
-      exit() -> cleanup_all() -> cg_teardown()
-        cg_remove_sub(active_sub1)
-          cg_destroy(ctx->root)  <-- rmdir() EBUSY, loops cg_killall()
-
-If the signal arrives after ctx->root is copied into the zero-filled
-buffer (or before out[0] is cleared on truncation), cg_destroy() gets
-the cgroup root mountpoint, hits EBUSY on rmdir(), and loops calling
-cg_killall() on the root cgroup.  Similarly, cg_remove_sub() calls
-cg_destroy() and clears path[0] without masking termination signals, so
-a signal during teardown can re-enter cg_destroy() on the same path.
-
-Formatting into a local buffer and updating or clearing active_sub1/2
-under block_term_signals() would close this window.
-
-[ ... ]
-
-> +static void unmount_hugetlbfs(void)
-> +{
-> +	sigset_t old;
-> +
-> +	block_term_signals(&old);
-> +	if (active_mnt_mounted) {
-> +		umount(active_mnt);
-> +		active_mnt_mounted =3D false;
-> +	}
-> +	if (active_mnt[0] !=3D '\0') {
-> +		rmdir(active_mnt);
-> +		active_mnt[0] =3D '\0';
-> +	}
-> +	sigprocmask(SIG_SETMASK, &old, NULL);
-> +}
-> +
-> +static int mount_hugetlbfs(unsigned long hsize)
-> +{
-> +	char opts[64];
-> +	sigset_t old;
-> +
-> +	unmount_hugetlbfs();
-> +	snprintf(opts, sizeof(opts), "pagesize=3D%lu", hsize);
-> +
-> +	block_term_signals(&old);
-> +	snprintf(active_mnt, sizeof(active_mnt), "/tmp/hugetlb-mnt-XXXXXX");
-> +	if (!mkdtemp(active_mnt)) {
-> +		int err =3D -errno;
-> +
-> +		active_mnt[0] =3D '\0';
-> +		sigprocmask(SIG_SETMASK, &old, NULL);
-> +		return err;
-> +	}
-> +	if (mount("none", active_mnt, "hugetlbfs", 0, opts)) {
-
-[Severity: Low]
-Can an unprivileged local user pin these temporary mounts and block
-cleanup?
-
-mount_hugetlbfs() and cg_setup() call mkdtemp() directly under /tmp and
-mount hugetlbfs (default mode 0755 without mode=3D0700) or cgroup/cgroup2
-(kernfs root mode 0555) onto it, replacing the 0700 directory mode.  An
-unprivileged user can open or chdir into the mountpoint, causing umount()
-in unmount_hugetlbfs() to fail with EBUSY (leaking the mount) and keeping
-a temporary v1 hugetlb superblock alive past MNT_DETACH so hugetlb cannot
-rebind to cgroup v2.
-
-Mounting on subdirectories inside a private 0700 parent directory
-created with mkdtemp() prevents unprivileged users from traversing to
-the mountpoints.
-
-[ ... ]
-
-> +/*
-> + * Registered AFTER hugetlb_save_settings() so LIFO atexit() order tears=
- down
-> + * workers, hugetlbfs mounts, and cgroups before restoring nr_hugepages.
-> + */
-> +static void cleanup_all(void)
-> +{
-> +	if (getpid() !=3D parent_pid)
-> +		return;
-> +	/* Reap child2 before child1 in reverse spawn order. */
-> +	reap_active_child(&active_pid2, &active_fd2);
-> +	reap_active_child(&active_pid1, &active_fd1);
-> +	unmount_hugetlbfs();
-> +	cg_teardown(&active_cg);
-> +}
-
-[Severity: Medium]
-Can relying on hugepage_restore_settings_sighandler() calling exit()
-deadlock cleanup_all() on SIGTERM or SIGINT?
-
-Calling exit() from a signal handler is not async-signal-safe.  Most of
-main() and the test helpers run with termination signals unmasked while
-calling stdio and heap routines (ksft_test_result_*(), setmntent(),
-fopen()).  A signal arriving inside one of those calls will self-deadlock
-when exit() flushes stdio or cleanup_all() -> cg_teardown() ->
-wait_v1_cgrps_drained() calls fopen() and ksft_print_msg():
-
-ksft_test_result_pass()
-  lock(stdout)
-  <SIGINT>
-    hugepage_restore_settings_sighandler()
-      exit()
-        fflush(stdout)  <-- self-deadlock on stdout lock
-
-cleanup_all() also leaves termination signals unmasked across waitpid(),
-cg_destroy(), and up to two seconds of polling in cg_teardown(), so a
-second termination signal re-enters exit() while glibc holds its exit
-handler lock.  Installing a sigaction() handler that only sets a
-volatile sig_atomic_t flag and performing teardown synchronously in the
-main control flow would avoid both deadlocks.
-
-[ ... ]
-
-> +	case METHOD_SHM: {
-> +		int flags =3D SHM_HUGETLB |
-> +			    (int)(shift << HUGETLB_FLAG_ENCODE_SHIFT) |
-> +			    IPC_CREAT | 0600;
-> +
-> +		shmid =3D shmget(IPC_PRIVATE, size, flags);
-> +		if (shmid < 0) {
-> +			write_status(c2p_w, STAGE_MAP_FAIL, errno);
-> +			_exit(0);
-> +		}
-
-[Severity: Medium]
-Should METHOD_SHM skip when CONFIG_SYSVIPC is disabled and prepare SysV
-shm limits via shm_limits_prepare()?
-
-When CONFIG_SYSVIPC=3Dn, shmget() fails with ENOSYS and both
-run_single_case() and run_multi_case() report ksft_test_result_fail()
-instead of skipping METHOD_SHM with a reason string.  On hosts with
-SysV IPC enabled but smaller /proc/sys/kernel/shmmax or shmall limits
-(run_multi_case() allocates up to 3 * hsize concurrently), shmget()
-fails with EINVAL or ENOSPC; hugetlb-shm.c and thuge-gen.c reuse
-shm_limits_prepare() and SHM_LIMITS_RESTORE() from vm_util.h for this.
-
-> +		addr =3D shmat(shmid, NULL, 0);
-> +		/* Destroy automatically once detached or killed by SIGBUS. */
-> +		shmctl(shmid, IPC_RMID, NULL);
-> +		if (addr =3D=3D (void *)-1) {
-> +			write_status(c2p_w, STAGE_SHMAT_FAIL, errno);
-> +			_exit(0);
-> +		}
-
-[Severity: Low]
-Can shmctl() overwrite errno before write_status() reports a shmat()
-failure?  Saving errno immediately after shmat() would preserve the
-actual error code.
-
-[ ... ]
-
-> +static void run_single_case(const struct cg_ctx *ctx,
-> +			    const struct size_info *si, enum single_kind kind,
-> +			    enum alloc_method method, bool priv, bool populate,
-> +			    bool noreserve)
-> +{
-> +	static const char * const kname[] =3D {
-> +		"reserve", "write", "exceed_rsvd", "exceed_fault"
-> +	};
-> +	const unsigned long nr =3D 2, size =3D nr * si->hsize;
-> +	unsigned long usage_lim =3D (kind =3D=3D CASE_EXCEED_FAULT ? 1 : POOL_P=
-AGES) *
-> +				  si->hsize;
-> +	unsigned long rsvd_lim =3D (kind =3D=3D CASE_EXCEED_RSVD ? 1 : POOL_PAG=
-ES) *
-> +				 si->hsize;
-
-[Severity: Low]
-Does setting usage_lim and rsvd_lim to POOL_PAGES * si->hsize leave the
-exact-limit boundary untested?
-
-charge_reserved_hugetlb.sh tested size =3D=3D cgroup_limit =3D=3D
-reservation_limit (5 pages), whereas here nr is 2 and POOL_PAGES is 3,
-so no case charges up to the exact limit.  Setting usage_lim and
-rsvd_lim to nr * si->hsize for CASE_WRITE would restore that coverage
-without extra runtime cost.
-
-[ ... ]
-
-> +	if (cg_create_limited(ctx, 1, si->label, usage_lim, rsvd_lim,
-> +			      active_sub1, sizeof(active_sub1))) {
-> +		ksft_test_result_fail("%s (setup_cgroup failed)\n", desc);
-> +		return;
-> +	}
-
-[Severity: Low]
-Should harness and environment setup failures report
-ksft_test_result_error() instead of ksft_test_result_fail()?
-
-That keeps infrastructure failures distinct from failures of the kernel
-behavior under test.  The same applies to worker_spawn() and child setup
-failures (STAGE_ENTER_FAIL, STAGE_OPEN_FAIL, STAGE_SHMAT_FAIL) in
-run_single_case() and run_multi_case(), as well as mount_hugetlbfs()
-failures in run_all_sizes().
-
-[ ... ]
-
-> +cleanup:
-> +	worker_finish(&wp);
-> +	if (method =3D=3D METHOD_HUGETLBFS)
-> +		unlink(fpath);
-> +	if (pass)
-> +		pass =3D verify_zero(ctx, active_sub1, si->label, desc);
-
-[Severity: Low]
-Does unlinking fpath right after worker_finish() miss verifying that
-shared hugetlbfs charges persist after process exit?
-
-Documentation/admin-guide/cgroup-v1/hugetlb.rst specifies that shared
-hugetlbfs memory stays charged until unreserved or deallocated (file
-removal), which charge_reserved_hugetlb.sh verified by letting
-write_to_hugetlbfs exit before reading the counters.  Checking the
-counters between worker_finish() and unlink() for shared hugetlbfs
-mappings would preserve that coverage.
-
-[ ... ]
-
-> +static void run_multi_case(const struct cg_ctx *ctx, const struct size_i=
-nfo *si,
-> +			   enum alloc_method method, bool priv, bool populate,
-> +			   bool noreserve, bool do_write)
-> +{
-> +	const unsigned long lim =3D POOL_PAGES * si->hsize;
-> +	unsigned long exp_u1, exp_r1, exp_u2, exp_r2;
-> +	unsigned long u1 =3D 0, r1 =3D 0, u1_after =3D 0, r1_after =3D 0;
-> +	unsigned long u2 =3D 0, r2 =3D 0;
-> +	char desc[128], fpath1[PATH_MAX], fpath2[PATH_MAX];
-
-[ ... ]
-
-> +	if (cg_create_limited(ctx, 1, si->label, lim, lim,
-> +			      active_sub1, sizeof(active_sub1)) ||
-> +	    cg_create_limited(ctx, 2, si->label, lim, lim,
-> +			      active_sub2, sizeof(active_sub2))) {
-> +		ksft_print_msg("%s: setup_cgroup failed\n", desc);
-> +		goto cleanup;
-> +	}
-> +
-> +	snprintf(fpath1, sizeof(fpath1), "%s/cg1", active_mnt);
-> +	snprintf(fpath2, sizeof(fpath2), "%s/cg2", active_mnt);
-
-[ ... ]
-
-> +	if (method =3D=3D METHOD_HUGETLBFS) {
-> +		unlink(fpath2);
-> +		unlink(fpath1);
-> +	}
-
-[Severity: Medium]
-Can cleanup pass uninitialized fpath1 and fpath2 buffers to unlink()?
-
-If either cg_create_limited() call fails, goto cleanup skips the
-snprintf() calls that initialize fpath1 and fpath2, and for
-METHOD_HUGETLBFS cleanup passes both uninitialized stack arrays to
-unlink().
-
-[ ... ]
-
-> +	if ((cg_remove_sub(active_sub2) || cg_remove_sub(active_sub1)) && pass)=
+diff --git a/fs/proc/base.c b/fs/proc/base.c
+index 7685660c3624..eb1adc0ec8a4 100644
+--- a/fs/proc/base.c
++++ b/fs/proc/base.c
+@@ -49,6 +49,7 @@
+  */
+ 
+ #include <linux/uaccess.h>
++#include <linux/uio.h>
+ 
+ #include <linux/errno.h>
+ #include <linux/time.h>
+@@ -239,145 +240,19 @@ static int proc_root_link(struct dentry *dentry, struct path *path,
+ 	return get_task_root(task, path);
+ }
+ 
+-/*
+- * If the user used setproctitle(), we just get the string from
+- * user space at arg_start, and limit it to a maximum of one page.
+- */
+-static ssize_t get_mm_proctitle(struct mm_struct *mm, char __user *buf,
+-				size_t count, unsigned long pos,
+-				unsigned long arg_start)
+-{
+-	char *page;
+-	int ret, got;
+-
+-	if (pos >= PAGE_SIZE)
+-		return 0;
+-
+-	page = kmalloc(PAGE_SIZE, GFP_KERNEL);
+-	if (!page)
+-		return -ENOMEM;
+-
+-	ret = 0;
+-	got = access_remote_vm(mm, arg_start, page, PAGE_SIZE, FOLL_ANON);
+-	if (got > 0) {
+-		int len = strnlen(page, got);
+-
+-		/* Include the NUL character if it was found */
+-		if (len < got)
+-			len++;
+-
+-		if (len > pos) {
+-			len -= pos;
+-			if (len > count)
+-				len = count;
+-			len -= copy_to_user(buf, page+pos, len);
+-			if (!len)
+-				len = -EFAULT;
+-			ret = len;
+-		}
+-	}
+-	kfree(page);
+-	return ret;
+-}
+-
+-static ssize_t get_mm_cmdline(struct mm_struct *mm, char __user *buf,
+-			      size_t count, loff_t *ppos)
+-{
+-	unsigned long arg_start, arg_end, env_start, env_end;
+-	unsigned long pos, len;
+-	char *page, c;
+-
+-	/* Check if process spawned far enough to have cmdline. */
+-	if (!mm->env_end)
+-		return 0;
+-
+-	spin_lock(&mm->arg_lock);
+-	arg_start = mm->arg_start;
+-	arg_end = mm->arg_end;
+-	env_start = mm->env_start;
+-	env_end = mm->env_end;
+-	spin_unlock(&mm->arg_lock);
+-
+-	if (arg_start >= arg_end)
+-		return 0;
+-
+-	/*
+-	 * We allow setproctitle() to overwrite the argument
+-	 * strings, and overflow past the original end. But
+-	 * only when it overflows into the environment area.
+-	 */
+-	if (env_start != arg_end || env_end < env_start)
+-		env_start = env_end = arg_end;
+-	len = env_end - arg_start;
+-
+-	/* We're not going to care if "*ppos" has high bits set */
+-	pos = *ppos;
+-	if (pos >= len)
+-		return 0;
+-	if (count > len - pos)
+-		count = len - pos;
+-	if (!count)
+-		return 0;
+-
+-	/*
+-	 * Magical special case: if the argv[] end byte is not
+-	 * zero, the user has overwritten it with setproctitle(3).
+-	 *
+-	 * Possible future enhancement: do this only once when
+-	 * pos is 0, and set a flag in the 'struct file'.
+-	 */
+-	if (access_remote_vm(mm, arg_end-1, &c, 1, FOLL_ANON) == 1 && c)
+-		return get_mm_proctitle(mm, buf, count, pos, arg_start);
+-
+-	/*
+-	 * For the non-setproctitle() case we limit things strictly
+-	 * to the [arg_start, arg_end[ range.
+-	 */
+-	pos += arg_start;
+-	if (pos < arg_start || pos >= arg_end)
+-		return 0;
+-	if (count > arg_end - pos)
+-		count = arg_end - pos;
+-
+-	page = kmalloc(PAGE_SIZE, GFP_KERNEL);
+-	if (!page)
+-		return -ENOMEM;
+-
+-	len = 0;
+-	while (count) {
+-		int got;
+-		size_t size = min_t(size_t, PAGE_SIZE, count);
+-
+-		got = access_remote_vm(mm, pos, page, size, FOLL_ANON);
+-		if (got <= 0)
+-			break;
+-		got -= copy_to_user(buf, page, got);
+-		if (unlikely(!got)) {
+-			if (!len)
+-				len = -EFAULT;
+-			break;
+-		}
+-		pos += got;
+-		buf += got;
+-		len += got;
+-		count -= got;
+-	}
+-
+-	kfree(page);
+-	return len;
+-}
+-
+ static ssize_t get_task_cmdline(struct task_struct *tsk, char __user *buf,
+ 				size_t count, loff_t *pos)
  {
-> +		ksft_print_msg("%s: rmdir cgroup failed\n", desc);
-> +		pass =3D false;
-> +	}
+ 	struct mm_struct *mm;
++	struct iov_iter to;
+ 	ssize_t ret;
+ 
+ 	mm = get_task_mm(tsk);
+ 	if (!mm)
+ 		return 0;
+ 
+-	ret = get_mm_cmdline(mm, buf, count, pos);
++	iov_iter_ubuf(&to, ITER_DEST, buf, count);
++	ret = get_mm_cmdline(mm, &to, *pos);
+ 	mmput(mm);
+ 	return ret;
+ }
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index 3826e51b1bc5..74a4d6123d02 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -3621,6 +3621,9 @@ bool folio_mark_dirty_lock(struct folio *folio);
+ bool set_page_dirty(struct page *page);
+ int set_page_dirty_lock(struct page *page);
+ 
++struct iov_iter;
++ssize_t get_mm_cmdline(struct mm_struct *mm, struct iov_iter *to,
++		       unsigned long pos);
+ int get_cmdline(struct task_struct *task, char *buffer, int buflen);
+ 
+ /*
+diff --git a/mm/util.c b/mm/util.c
+index 8073af6708fb..61f68cc2a7d5 100644
+--- a/mm/util.c
++++ b/mm/util.c
+@@ -28,6 +28,7 @@
+ #include <linux/page_idle.h>
+ 
+ #include <linux/uaccess.h>
++#include <linux/uio.h>
+ 
+ #include <kunit/visibility.h>
+ 
+@@ -1015,26 +1016,65 @@ error:
+ 	return -ENOMEM;
+ }
+ 
++static ssize_t get_mm_proctitle(struct mm_struct *mm, struct iov_iter *to,
++				size_t count, unsigned long pos,
++				unsigned long arg_start)
++{
++	char *page;
++	int ret, got;
++
++	if (pos >= PAGE_SIZE)
++		return 0;
++
++	page = kmalloc(PAGE_SIZE, GFP_KERNEL);
++	if (!page)
++		return -ENOMEM;
++
++	ret = 0;
++	got = access_remote_vm(mm, arg_start, page, PAGE_SIZE, FOLL_ANON);
++	if (got > 0) {
++		int len = strnlen(page, got);
++
++		if (len < got)
++			len++;
++
++		if (len > pos) {
++			len -= pos;
++			if (len > count)
++				len = count;
++			len = copy_to_iter(page + pos, len, to);
++			if (!len)
++				len = -EFAULT;
++			ret = len;
++		}
++	}
++	kfree(page);
++	return ret;
++}
++
+ /**
+- * get_cmdline() - copy the cmdline value to a buffer.
+- * @task:     the task whose cmdline value to copy.
+- * @buffer:   the buffer to copy to.
+- * @buflen:   the length of the buffer. Larger cmdline values are truncated
+- *            to this length.
++ * get_mm_cmdline() - read the command line of an mm.
++ * @mm:  the mm whose command line to read.
++ * @to:  where to copy it to.
++ * @pos: the offset in the command line to start reading at.
+  *
+- * Return: the size of the cmdline field copied. Note that the copy does
+- * not guarantee an ending NULL byte.
++ * This is what /proc/pid/cmdline shows. The caller must hold an mm_users
++ * reference on @mm, as from get_task_mm().
++ *
++ * Return: the number of bytes copied, 0 at the end of the command line,
++ * or a negative error code if nothing was copied.
+  */
+-int get_cmdline(struct task_struct *task, char *buffer, int buflen)
++ssize_t get_mm_cmdline(struct mm_struct *mm, struct iov_iter *to,
++		       unsigned long pos)
+ {
+-	int res = 0;
+-	unsigned int len;
+-	struct mm_struct *mm = get_task_mm(task);
+ 	unsigned long arg_start, arg_end, env_start, env_end;
+-	if (!mm)
+-		goto out;
+-	if (!mm->arg_end)
+-		goto out_mm;	/* Shh! No looking before we're done */
++	size_t count = iov_iter_count(to);
++	unsigned long len;
++	char *page, c;
++
++	/* Check if process spawned far enough to have cmdline. */
++	if (!mm->env_end)
++		return 0;
+ 
+ 	spin_lock(&mm->arg_lock);
+ 	arg_start = mm->arg_start;
+@@ -1043,34 +1083,97 @@ int get_cmdline(struct task_struct *task, char *buffer, int buflen)
+ 	env_end = mm->env_end;
+ 	spin_unlock(&mm->arg_lock);
+ 
+-	len = arg_end - arg_start;
++	if (arg_start >= arg_end)
++		return 0;
+ 
+-	if (len > buflen)
+-		len = buflen;
++	/*
++	 * We allow setproctitle() to overwrite the argument
++	 * strings, and overflow past the original end. But
++	 * only when it overflows into the environment area.
++	 */
++	if (env_start != arg_end || env_end < env_start)
++		env_start = env_end = arg_end;
++	len = env_end - arg_start;
+ 
+-	res = access_process_vm(task, arg_start, buffer, len, FOLL_ANON);
++	if (pos >= len)
++		return 0;
++	if (count > len - pos)
++		count = len - pos;
++	if (!count)
++		return 0;
+ 
+ 	/*
+-	 * If the nul at the end of args has been overwritten, then
+-	 * assume application is using setproctitle(3).
++	 * Magical special case: if the argv[] end byte is not
++	 * zero, the user has overwritten it with setproctitle(3).
+ 	 */
+-	if (res > 0 && buffer[res-1] != '\0' && len < buflen) {
+-		len = strnlen(buffer, res);
+-		if (len < res) {
+-			res = len;
+-		} else {
+-			len = env_end - env_start;
+-			if (len > buflen - res)
+-				len = buflen - res;
+-			res += access_process_vm(task, env_start,
+-						 buffer + res, len, FOLL_ANON);
+-			res = strnlen(buffer, res);
++	if (access_remote_vm(mm, arg_end-1, &c, 1, FOLL_ANON) == 1 && c)
++		return get_mm_proctitle(mm, to, count, pos, arg_start);
++
++	/*
++	 * For the non-setproctitle() case we limit things strictly
++	 * to the [arg_start, arg_end[ range.
++	 */
++	pos += arg_start;
++	if (pos < arg_start || pos >= arg_end)
++		return 0;
++	if (count > arg_end - pos)
++		count = arg_end - pos;
++
++	page = kmalloc(PAGE_SIZE, GFP_KERNEL);
++	if (!page)
++		return -ENOMEM;
++
++	len = 0;
++	while (count) {
++		int got;
++		size_t size = min_t(size_t, PAGE_SIZE, count);
++
++		got = access_remote_vm(mm, pos, page, size, FOLL_ANON);
++		if (got <= 0)
++			break;
++		got = copy_to_iter(page, got, to);
++		if (unlikely(!got)) {
++			if (!len)
++				len = -EFAULT;
++			break;
+ 		}
++		pos += got;
++		len += got;
++		count -= got;
+ 	}
+-out_mm:
++
++	kfree(page);
++	return len;
++}
++
++/**
++ * get_cmdline() - copy the cmdline value to a buffer.
++ * @task:     the task whose cmdline value to copy.
++ * @buffer:   the buffer to copy to.
++ * @buflen:   the length of the buffer. Larger cmdline values are truncated
++ *            to this length.
++ *
++ * This copies the start of what /proc/pid/cmdline shows for @task.
++ *
++ * Return: the size of the cmdline field copied. Note that the copy does
++ * not guarantee an ending NULL byte.
++ */
++int get_cmdline(struct task_struct *task, char *buffer, int buflen)
++{
++	struct kvec kvec = { .iov_base = buffer, .iov_len = buflen };
++	struct mm_struct *mm;
++	struct iov_iter to;
++	ssize_t res;
++
++	mm = get_task_mm(task);
++	if (!mm)
++		return 0;
++
++	iov_iter_kvec(&to, ITER_DEST, &kvec, 1, buflen);
++	res = get_mm_cmdline(mm, &to, 0);
+ 	mmput(mm);
+-out:
+-	return res;
++
++	return res > 0 ? res : 0;
+ }
+ 
+ /**
 
-[Severity: Low]
-Will short-circuit evaluation of || skip removing active_sub1 if
-cg_remove_sub(active_sub2) fails?
+base-commit: c5432ea017cfbbed6509b8a666d6c91c0edd0477
+-- 
+2.56.1
 
-Leaving active_sub1 behind lets stale cgroup state persist into later
-cases because cg_create_limited() reuses the same directory name and
-ignores EEXIST.
-
-[ ... ]
-
-> +	if (geteuid() !=3D 0)
-> +		ksft_exit_skip("This test must be run as root\n");
-
-[ ... ]
-
-> +	ksft_print_header();
-> +	ksft_set_plan(plan);
-
-[Severity: Low]
-Should ksft_print_header() be called before the early ksft_exit_skip()
-checks?
-
-All six early skip paths and the ksft_print_msg() loop run before
-ksft_print_header(), so early skips omit the TAP version 13 header and
-line buffering on stdout.  Calling ksft_print_header() right after
-argument parsing fixes both.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219172300.1922=
-581-1-lylin1023@gmail.com?part=3D1
 
