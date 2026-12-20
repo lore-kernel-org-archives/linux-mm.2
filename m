@@ -1,129 +1,124 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 57973606A32F
-	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 11:48:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DD800606A334
+	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 12:08:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=VmiKqsX0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Y/fntSpv
 Received: by kanga.kvack.org (Postfix)
-	id 375B56B00EF; Sun, 20 Dec 2026 06:48:54 -0500 (EST)
+	id 660646B00EF; Sun, 20 Dec 2026 07:08:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3264A6B05B0; Sun, 20 Dec 2026 06:48:54 -0500 (EST)
+	id 611356B05B0; Sun, 20 Dec 2026 07:08:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 23E486B05B1; Sun, 20 Dec 2026 06:48:54 -0500 (EST)
+	id 527CD6B05B1; Sun, 20 Dec 2026 07:08:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id B71066B00EF
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 06:48:53 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 3255D1C3DEB
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 11:48:53 +0000 (UTC)
-X-FDA: 85564189746.13.839E647
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 987CD40002
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 11:48:50 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=VmiKqsX0;
-	spf=pass (imf17.hostedemail.com: domain of sunjunchao@bytedance.com designates 209.85.210.182 as permitted sender) smtp.mailfrom=sunjunchao@bytedance.com;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id E5CE26B00EF
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 07:08:32 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id CD28B141134
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 12:08:30 +0000 (UTC)
+X-FDA: 85564239180.22.694BEBB
+Received: from mta1.migadu.com (out-21.mta1.migadu.com [95.215.58.21])
+	by imf19.hostedemail.com (Postfix) with ESMTP id AE40A1A0017
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 12:08:28 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="Y/fntSpv";
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf19.hostedemail.com: domain of igor.korotin@linux.dev designates 95.215.58.21 as permitted sender) smtp.mailfrom=igor.korotin@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797767331;
-	b=L02J4nYwOt9xd15XkCUMH1XsyFiSUIqzP0kcb2VTHaIn5QJy6U+TfrVpwbqZKu10f8CnfF
-	pZF+6SNVVzP+vTMdprHLt+rj3y5lZcUju4duVRN3WyNLfC9OXjTIXTi20YvHF9Z2sxG8qO
-	QpY2YsIWemGgFJQ9a6uOolz3rAS2as0=
+	t=1797768509;
+	b=RrhSnB1sQhjATU3sCC1aWJRJwj8QZfL/+R5YhAO+8eKa8A/0pgBck2MrLmHyOhl3rziluk
+	C02hjeVmx9HB7A7BHsOGqeB6wVsXZGqjfJ63l8uFPD6rPLAtztTUncTzvWojkHnqhGOl4H
+	FazsccH5yXOvfHWiCdVP8duFAVdKBp4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797767331;
+	s=arc-20220608; t=1797768509;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=ZTXYyEIXMaNkraeiX/FOG4Q+VpnusvdMC1opNbFy5yE=;
-	b=fijyFhS4MI345+PTrRIZwrWZ+cd4IDT2tk5GCAqTuxqZw3VNfdv1Grcaxc1rSPmMj46GPI
-	VVk4L3BbHow5asskugcq6DrX/gHKAs4EFXA7AWRAxvHqIZYVAM6BAIyKbfeySpIU2cwaIw
-	FE449F8c4BUHb6g9CGt1rgpr1sbich8=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=gZUb4c+aTzrTBh3gorUeNCW4TXbVoj8nv/lxR6FNTFo=;
+	b=Xst/FzA8F5XF+oBO38i+hy6XQknkBqhHD/Hm26GfD9pAbDSoVIz7pOi/eBdOWJxqFZve3V
+	z7X4o3aM5ijoWTNeouuudcT37eHgty+OiYQ520NRLLIM/WPOcu710BdadvrcQLkLizve3L
+	MdgrcwDRkLp1ng6vQ/Lv9Unh/8Ub5HE=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=VmiKqsX0;
-	spf=pass (imf17.hostedemail.com: domain of sunjunchao@bytedance.com designates 209.85.210.182 as permitted sender) smtp.mailfrom=sunjunchao@bytedance.com;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so2249770b3a.3
-        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 03:48:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797767329; x=1798372129; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZTXYyEIXMaNkraeiX/FOG4Q+VpnusvdMC1opNbFy5yE=;
-        b=VmiKqsX0hss3aCZqpq5xLplBW8hL86ko8uLwHB3eVECnC0yAo0ZIVOuwlSsTlH27mi
-         DSd2wTA3XCX3WVNnJEK5NrY4L4AY/Xi7AalBBZDCxuvveBLht/MqJHKRBwXB+8U+XJDZ
-         h0+oB/UDVtwoULRyibuT2eiiHOWv/Til3oEGAp2TMraGbTkYJREpjHtIC4sLevs7MGtC
-         ai8R4lNMIQjduoVk25Tal8J2wPt1QU0OaBsDdx8DttrxxcwYUytv1HeqkgdWmOa02IgL
-         FrHT25Z3vmpFbtVgzqfgl461pKfj/FIhUfy5vP3j36Ze9pmFSd/MWlKXZu69fLc/9gXy
-         LCtw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797767329; x=1798372129;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZTXYyEIXMaNkraeiX/FOG4Q+VpnusvdMC1opNbFy5yE=;
-        b=AYEl78uhw8jXqdWU2xlu/YB4QmcTErCwID93KRd/XBXrH6yw9whsXpe5s+Mb1kCHh4
-         ZxBqELhs188KEFvEwk6KMFpPwNNkwebKQeW/L8aYwZtWtwAMxQM1KSJLmMn9Ay5Lg7bZ
-         Vgt82CkBb4xNQFc0W6yCMvZfor7tbTwFGYHaUolZSYZmS0gatgHCt6Ngn076ebelAxE0
-         yjM618ppNfWjeNLXUIF0APyg84/Wafd0eVmrIBzs/DUOGDF7rNaHWNUEgxJkFjPZziDP
-         zsgxRcw45e3xU4f6J76YaFgXFqadDA5zx9tLhAtpwEVzY9aEUPmhugRyg8gPPj48/jt6
-         JBZQ==
-X-Forwarded-Encrypted: i=1; AL+hErEl4tYcqE5euPHo64ZO95mtblvyXAfLgaS3MLub28rCtIcuJZh7zjpXdok/B4tvnuyUc7AU7M/VlA==@kvack.org
-X-Gm-Message-State: AB4q+uHKWHRzZhyxMuY3puSKIg+PAE2RJa0ndWF7MhJ4hlDmGZ6V7MDx
-	NpMSZS5myRE6N2Pj/LRwfG+X5Pvnbm1rupwvBDmXQYUyvHddoer9Foja1VcIh2ZXzw0=
-X-Gm-Gg: AZFdTZf2JhjUtaILu98vExaCMHA/saapyMLTcDXKwrGM4IlIqqr76ezjxTSSgU8P9kI
-	uoAg17v9G+ytr2Om6iU+D/gKa75glUT5y1II3gqSM51aXaqFY9Tsez5tNENAxQu5Gm7Hza/ba6b
-	ZHLE5VAwvFH1brDW4nunDQJC/I7iTaGUyfZY5XODtID4B+XijeXTCCDPdyc8sP12Oz2XJiOso6t
-	p5jwa1WNPcfUvnWOTVmgAkGrTwZCFB2yg/w9s43pubU0nMFaClD+vFXlDZCek6aHyVO9ZUbkwAx
-	B9xt9PRqOpsSFSh0IAsubfbFlIMyUYDasSOdSvwFr6SbN22N7X6MBrf7pNmzRGbVbKgkr7RZaNC
-	QKnR19XIKTgk1IbFJNB2MON8xgvSZygEcqOkFaOZlkZ415gAxS/OBhqtQsj1X9cfmM6Ip/WNLf4
-	SDkCt2uM2jnpDiWLZuNgcxHxEVNALz5nzLWmhYp/XJhIKPgE379JImzG3w5w6LsPZOBXbgt9QR5
-	8a/TT4SvDQ2Puh9VUMRH7mM5Pf53sHZjcE2vTzmGkdG7I3OqWvrVOz4f4hGk37aABTr/OkfuwKl
-	fUNUIOAUUpayeo1+gSN/L6XhpykxxfZKKSvxeENHNQFxO4IVt0AX3zv+xZx0z/Kfkn58vRaCZHD
-	N
-X-Received: by 2002:a17:902:fc4f:b0:2f0:2547:a302 with SMTP id d9443c01a7336-2f590d50c16mr34509735ad.28.1797767328907;
-        Sun, 20 Dec 2026 03:48:48 -0800 (PST)
-Received: from localhost ([116.132.239.98])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f72a544826sm2677455ad.29.2026.12.20.03.48.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 03:48:48 -0800 (PST)
-From: Julian Sun <sunjunchao@bytedance.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>
-Cc: Tejun Heo <tj@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Jens Axboe <axboe@kernel.dk>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] backing-dev: convert cgwb_release_mutex to rw_semaphore
-Date: Sun, 20 Dec 2026 19:48:42 +0800
-Message-Id: <20261220114842.3175722-1-sunjunchao@bytedance.com>
-X-Mailer: git-send-email 2.39.5
+	imf19.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="Y/fntSpv";
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf19.hostedemail.com: domain of igor.korotin@linux.dev designates 95.215.58.21 as permitted sender) smtp.mailfrom=igor.korotin@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=gZUb4c+aTzrTBh3gorUeNCW4TXbVoj8nv/lxR6FNTFo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797768506; v=1; x=1798373306;
+ b=Y/fntSpviE0G2npEvkz6IvgLcI0EW3XIpr5ek2n2Y3tXqNowECkVIjTMjjUeUrFmDZbOCLaP
+ ZvpNXVaVwdDF1PzbrKuyd1uv7eyOS8t9z4gLet6is+YhOT6+2Uxwvtb51F+hyuzkHX4uiVWEgps
+ KjbX4Tv63ZrRKAFTa6PYOiPI=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 16292085af560b36;
+	Sun, 20 Dec 2026 12:08:26 +0000
+X-Mizu-Trace-ID: 16292085af560b36
+X-Migadu-Flow: FLOW_OUT
+From: Igor Korotin <igor.korotin@linux.dev>
+To: Danilo Krummrich <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Liam R. Howlett <liam@infradead.org>,
+ Uladzislau Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>,
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+ Björn Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
+ Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+ Trevor Gross <tmgross@umich.edu>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
+ Onur Özkan <work@onurozkan.dev>, Lyude Paul <lyude@redhat.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Christian Brauner <brauner@kernel.org>, Rafael J. Wysocki <rafael@kernel.org>,
+ Dave Ertman <david.m.ertman@intel.com>, Leon Romanovsky <leon@kernel.org>,
+ Paul Moore <paul@paul-moore.com>, Serge Hallyn <sergeh@kernel.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
+ Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
+ Stephen Boyd <sboyd@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Krzysztof Wilczyński <kwilczynski@kernel.org>,
+ Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+ Michal Wilczynski <m.wilczynski@samsung.com>, Ira Weiny <iweiny@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Thomas Hellström <thomas.hellstrom@linux.intel.com>,
+ Johan Hovold <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>,
+ Christian König <christian.koenig@amd.com>, Dave Jiang <dave.jiang@intel.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Saeed Mahameed <saeedm@nvidia.com>,
+ Zhi Wang <zhiw@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
+ Markus Probst <markus.probst@posteo.de>
+Cc: Philipp Stanner <phasta@kernel.org>, Oliver Mangold <oliver.mangold@pm.me>,
+ Uwe Kleine-König <ukleinek@kernel.org>,
+ Benoît du Garreau <benoit@dugarreau.fr>, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, driver-core@lists.linux.dev,
+ linux-block@vger.kernel.org, linux-security-module@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-fsdevel@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ linux-serial@vger.kernel.org, Viresh Kumar <viresh.kumar@linaro.org>
+Subject: Re: [PATCH v24 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
+In-Reply-To: <20261215-unique-ref-v24-4-ceae387e3f20@kernel.org>
+References: <20261215-unique-ref-v24-4-ceae387e3f20@kernel.org>
+Message-ID: <1797768503027.bb394381555b4b47b1a5e480fb8a908f@linux.dev>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 987CD40002
-X-Stat-Signature: mujfubkbckce5e3fkibo1wdu4bzhqju9
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+Date: Sun, 20 Dec 2026 12:08:26 +0000
+X-Stat-Signature: yzj46ircy7tj1m9sdpxyaq33hwm94sey
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797767330-243533
-X-HE-Meta: U2FsdGVkX1+gJI6J5TdvIRrg6dqobl4ojDUgGKyXcIe7gJMf1eYVbAX6p82VgqzE+yhyFPtir/FoiI5GjbO46/Zggoah8Sea1sVJklkOj5hIveIxvSZXYz74SouTnUVfjRTdj6Z+hk6orySYJsc0aFQC8snTp+QbWQxfcHMU8MqlzMZVYHx7/BSceRshzRMki7tGqTs08pczVLrY5dkWOahtYUJhINnaO5a6Y3BMeMIr7BrU5a14Oq0bexxK4iVDWjpxLvadAFW2bE7nl58WkBqKAiEY2lW7NYYmkfDRBoVpRNYWH07WJgwIwHfz62S7y6Nqoj8c03PRY+oC1MDyIO8fL8XqREmkj3mjOEgJ3dixt9YX7Ijmns9Y6HkIP6HRJJbrm6saiUw492HNuP0UHbcIO3TiTXJth07rxg3YGo4k4T429FiMs2IFYkUa++4LYC7Q+cQ5h+QKbeXe8TOAMqwVYbT4cRujJQmA0EYeb8LFytTQ5AjOVFvENSkPHqKd9dR2WkSrJJGfxqd3uMKhaGi6gU6Zd4q4H1+jiWp5YrAKt9B5o8PbSB6FrYYik40j6BOksmMbBp6gEKVvfmn8Fh2SfUx6goAoonCsRKBMTNAFRTfJoqSk9mSqV3UdUTQ0KbIanpU6iHBHEcp2SboVgikOlxBxSMsd0iqIPpN4SR5G6qVIvdoXcLlyANkWoxNQLOdE3BF8Wgv3EM5TMlS5eC59ZsE/0uCEPksZz5aKpNfXVIvbQs/kitRXj4ytvslv8VPtFWu38D+AsKOlj2+Qv9OQxYTStbZaXDnjHWeAX4auBtCtZryZa6NRSdFkMEA1k1N6qpIizOpdZgwWOmE6SVMFCV5Olj82vb/MpNEMUZKsAMGuVH7jPw4kEOdXy2/Lx4nsBabv4vQUls9Rokc+5uNyrlTTAQljTM9PRjsMvYukWx7qQzIGWyanclMEPk8mdMBWb24XKAkOhHLz9yV
- 0F2apbvZ
- 3LPYl/TqAXABpAXw9WOvHiHrkO9iT396hqywVsrZ2cVP+Db1EADdWADxqt3e5vXAJebTQN9XzhchEgUf8mcvANWUY3Vmk5pL5mqoBs7aXEUsB83YrxsZTSF3DDeyzaWNkfYYKv4GuqxQAj0saHScmuDGPpiPlEsjUGovPqG948NQi/v7tDSZ1SjRdN1q4XGqvf4EugFY14zZ6Dhlr9sIQFcbDGYkQCqbX6j3+3YvMdEMt7uWo5FOjbJsAOwIyYmQJuZcVAkBTrS0m7EaziUT68+DX4YP1AbRhyI3yR9SwjdWSpsd7gATmD/oidfz9GjYP4oBWllAS9W1Qe6zY8VCeaCj0PLj0/UnDN3l7cLGNpojE3dddCTNAnQ1P4kMkb4I2cdsCwc4oyHiT3cFnpvSHsKN1dPuHJK/Y0t5nJWd1BJmWUt2BiNqR3K6fOFbfUhY5ZC0HheR8wGGmSsPsVNgIQ1N3ZKm+osTeRkcyg18cBc/kgQX0HfnivYnkg0FLbPSJnMgcloWcdHbxx4lbJkhrQSbA3e98cFxYh+M2ToeiLehJIJSuvFSE0e6kxUY66SvUXBUZXtkjWzD8C0zKFAgEXz29eYSIOX9OzwG8UeBi9iXnQdA+b8C82FvOxT0o2cShmvpx
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: AE40A1A0017
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797768508-970951
+X-HE-Meta: U2FsdGVkX18cYJLghyNRggPlbLQtvG8bXqkLEqkhICULdEfER+Bkc2/88/K9tS2ZIP3FvAFZ65LGSpfdJD0/amiBKikfO8A768cikJyN8lMJx9PR+Td8jGgfsXBc8FznpNR/h8cIx48wcvh0QrD4JJvILzNl5eaKeC7Kuyg2MmB7pudedKrZ7qoLV+tO1ursWhwFXuPWZ6+Za1Wt2txzwEvRtzHou8r4SmLSj9qJlOo/eLv3zRLLmKND1eqwLOWq2Vm9TDxG4PFGjZqdCvymTaiNgWxO76RtmTZj4zom1rlWqTtTsnxRTCjQ+S6tpWL/16EJDueWP9AQLccvcA99JwUAja1BQgbN1mQrafHk/o52iIsO0jau4mlct174F1c+OTL5BEJvbOf+44bqvK+744sIXYi2aXq8+S/lUD+uKsdTRt1h72ruoHeb7ZQFUmY9pfXjOLzJVP+GAgJPh5AzC0GRY4Tpc+b3v39cCUHsh/pRiMgAQvh2rhJilV8S3QB2RbJvx4Zmf3arpbkz+d3GvYOixCNsjef8xu2R9FF/wlO1pX5g2O6rDSu5b1DkHYWcAlk27ZjM5QHmvCemAKxfnO/QqJmFif/xclfPAKQjHibvGQ9gAhAbS9SU3sQPgtlgA/Pg12ICpzfDnqI1qi7vf2p8ccJ/bANp0vDlAYkdmR/HvHGa2as+7XPz0K06GRtZsRLAmvHBXqWmHfnzTQb73bg6J5f+VIUdTFZEnbUm32EgbTj0WSlhc8XtBNQYF8zW395pIDxDpjZCLaRQO4FFICE/Ta44S3EO6LPHtUsbjVFLdDiKucXdgQBxoJV6kosCWztoNWC1JGOfAPlLt/ErOTRjE8kIdKG7VVuKvLoTOvQC4iz4fqnqZKOH6ZL3GRiDdRVih3SeyTR/iMvO6uIuV3jsKkUFYN/qojznORpggnlncv2AL/GkHAGTPNi78aOWS9WV7dgRkR5kKJV6e1l
+ SVRB0TQG
+ d0b9RQ7zXH7RuxkrgU83UlFTVYzMN4kvgLC/4Br/0KDiyRLJPBvgVg7SREsNZvQda/DZXHjj3FCPk7wOXoueuONnDJsjDPXWkBIzZgPuQ3USjJFuPdy+6BglYyulAXpTv968dE96ud9JUamdjeaRg1IMaruTxZw/xmD0CfONLb9qzIwr490D4eWMWa4wvKYOpUZQgp0CONW+MSIuZjKsYSKi++lDZFMwB6Q+EAQYcPzcA3Wo8fbaKaOVxMx2uO2P7Ik4RZCdNjEx18TppbHfR1LBOjHXQ7823/E0GmghFbStjfAYwzyH/3sDoNX4JHuC9CTX7D9bjyRwm14vX6v0u06gHPmXeU400sx0GzUOZ2r43gD4pBKzTsk5zcEtnmp2iJxgXuGjU+tY/FemyfOiKQkDA3+h9/9vOgZpw1W5LL+4mL9bf8q0aiqr423oCms4YHo6zRMT7mMNt7pi00PIxMHKRcHLlkWUyoq5QdePFv9tmaBNmAAsa8fzyqZ0U+2CUg72/Kit21rSu2ChW9wzCoC8VaxXSbMpOTidwXxIgnFGWmEo9V9DlJPW8ks3e8RiPm90HE013ZpfYJfcmZUAIEC7HSA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,103 +127,9 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 3ee7e8697d58 ("bdi: Fix another oops in wb_workfn()") introduced
-bdi->cgwb_release_mutex to synchronize cgwb_bdi_unregister() with
-concurrent cgwb_release_workfn() executions.
+For i2c:
 
-Because cgwb_release_wq is a WQ_PERCPU workqueue (max_active = 1 per
-CPU), multiple cgwb_release_workfn() workers for distinct dying cgroup
-writeback structures on the same bdi can execute concurrently across
-CPUs.  Using a mutex serializes all of them: if one worker stalls in
-wb_shutdown() -> flush_delayed_work(&wb->dwork), all other
-cgwb_release_workfn() workers on that bdi block behind it, delaying
-memcg/blkcg teardown across the host.  We have observed this in
-production, with multiple cgwb_release_workfn() workers blocked in
-D state waiting on cgwb_release_mutex behind a stalled wb_shutdown().
+Acked-by: Igor Korotin <igor.korotin@linux.dev>
 
-All operations performed by cgwb_release_workfn() under the lock act on
-per-wb state or are already synchronized internally (wb->work_lock is
-per-wb, cgwb_remove_from_bdi_list() acquires cgwb_lock, and css_put()
-and blkcg_unpin_online() are atomic).  Only cgwb_bdi_unregister() needs
-exclusive synchronization against in-flight cgwb_release_workfn()
-workers.
-
-Convert cgwb_release_mutex to a rw_semaphore (cgwb_release_rwsem): take
-the read lock in cgwb_release_workfn() and the write lock in
-cgwb_bdi_unregister().
-
-Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
----
-Changes in v2:
-- Fix bogus From: header left over from a temporary git repo.
-
- include/linux/backing-dev-defs.h |  2 +-
- mm/backing-dev.c                 | 10 +++++-----
- 2 files changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/include/linux/backing-dev-defs.h b/include/linux/backing-dev-defs.h
-index 4f1084937315..0fc4f15a3e14 100644
---- a/include/linux/backing-dev-defs.h
-+++ b/include/linux/backing-dev-defs.h
-@@ -197,7 +197,7 @@ struct backing_dev_info {
- 	struct list_head wb_list; /* list of all wbs */
- #ifdef CONFIG_CGROUP_WRITEBACK
- 	struct radix_tree_root cgwb_tree; /* radix tree of active cgroup wbs */
--	struct mutex cgwb_release_mutex;  /* protect shutdown of wb structs */
-+	struct rw_semaphore cgwb_release_rwsem; /* protect shutdown of wb structs */
- 	struct rw_semaphore wb_switch_rwsem; /* no cgwb switch while syncing */
- #endif
- 	wait_queue_head_t wb_waitq;
-diff --git a/mm/backing-dev.c b/mm/backing-dev.c
-index fad1495d3b20..7e413483ff7c 100644
---- a/mm/backing-dev.c
-+++ b/mm/backing-dev.c
-@@ -614,7 +614,7 @@ static void cgwb_release_workfn(struct work_struct *work)
- 						release_work);
- 	struct backing_dev_info *bdi = wb->bdi;
- 
--	mutex_lock(&wb->bdi->cgwb_release_mutex);
-+	down_read(&wb->bdi->cgwb_release_rwsem);
- 	wb_shutdown(wb);
- 
- 	css_put(wb->memcg_css);
-@@ -623,7 +623,7 @@ static void cgwb_release_workfn(struct work_struct *work)
- 	blkcg_unpin_online(wb->blkcg_css);
- 
- 	css_put(wb->blkcg_css);
--	mutex_unlock(&wb->bdi->cgwb_release_mutex);
-+	up_read(&wb->bdi->cgwb_release_rwsem);
- 
- 	fprop_local_destroy_percpu(&wb->memcg_completions);
- 
-@@ -836,7 +836,7 @@ static int cgwb_bdi_init(struct backing_dev_info *bdi)
- 	int ret;
- 
- 	INIT_RADIX_TREE(&bdi->cgwb_tree, GFP_ATOMIC);
--	mutex_init(&bdi->cgwb_release_mutex);
-+	init_rwsem(&bdi->cgwb_release_rwsem);
- 	init_rwsem(&bdi->wb_switch_rwsem);
- 
- 	ret = wb_init(&bdi->wb, bdi, GFP_KERNEL);
-@@ -862,7 +862,7 @@ static void cgwb_bdi_unregister(struct backing_dev_info *bdi)
- 		cgwb_kill(*slot);
- 	spin_unlock_irq(&cgwb_lock);
- 
--	mutex_lock(&bdi->cgwb_release_mutex);
-+	down_write(&bdi->cgwb_release_rwsem);
- 	spin_lock_irq(&cgwb_lock);
- 	while (!list_empty(&bdi->wb_list)) {
- 		wb = list_first_entry(&bdi->wb_list, struct bdi_writeback,
-@@ -872,7 +872,7 @@ static void cgwb_bdi_unregister(struct backing_dev_info *bdi)
- 		spin_lock_irq(&cgwb_lock);
- 	}
- 	spin_unlock_irq(&cgwb_lock);
--	mutex_unlock(&bdi->cgwb_release_mutex);
-+	up_write(&bdi->cgwb_release_rwsem);
- }
- 
- /*
--- 
-2.39.5
-
+Igor
 
