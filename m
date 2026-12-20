@@ -1,125 +1,137 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 67D77606A333
-	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 19:37:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3718D606A32F
+	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 19:37:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TE72AooP
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=duq3Yh7g
 Received: by kanga.kvack.org (Postfix)
-	id 68C916B05B5; Sun, 20 Dec 2026 14:37:25 -0500 (EST)
+	id A5CD36B05B7; Sun, 20 Dec 2026 14:37:40 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 663556B05B6; Sun, 20 Dec 2026 14:37:25 -0500 (EST)
+	id A0C996B05B8; Sun, 20 Dec 2026 14:37:40 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 552576B05B7; Sun, 20 Dec 2026 14:37:25 -0500 (EST)
+	id 8D5A16B05B9; Sun, 20 Dec 2026 14:37:40 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 2A3B56B05B5
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 14:37:25 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 1AE0F1A0E8B
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 19:37:24 +0000 (UTC)
-X-FDA: 85565370408.08.B45A169
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 55DA76B05B7
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 14:37:40 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id B6B1581218
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 19:37:39 +0000 (UTC)
+X-FDA: 85565371038.07.0B978A1
 Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 527BD10000C
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 19:37:22 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=TE72AooP;
-	spf=pass (imf05.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.132 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+	by imf21.hostedemail.com (Postfix) with ESMTP id E6F2E1C0017
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 19:37:37 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=duq3Yh7g;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf21.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.132 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797795442;
-	b=OvKovYNpyCYYxuWHFK9UusDIV0AEoVEuZlMQCXGuFUvSbPuTmPCCYQ9y+IwfS0Gw0btVA9
-	JwcWjS+yURJEhI169ZQ/BsRWdyyuh4Ee0UMZDigz//OfJbR8ACEL66eGCoC0hpJM94bS61
-	1Nq/jdxQEHZul5IfhXQUDsydIjXMrvo=
+	t=1797795458;
+	b=VYEY3I7G93kmHB4I0XeNmcPnT33UshDWNVE4crQJ36nyzFXCBKQi1gIXixTAGBt+i/4C9o
+	a1XYfv4KFDqaRhQD92T6I/f2EqWf74Nzi8SARJvrpJ4Xp8oNlD8E7i1O4VAqJ7o+rzex0C
+	PVmxBU0UPfoe8/FHzceE3bURKxslRuc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797795442;
+	s=arc-20220608; t=1797795458;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=dM7LZEMphihD4py1rXmfXuy0XAMVgOJJjxPSirjtFD8=;
-	b=x5HP8CbEWu6iLXu/Dh3B5vG6m2KJiOmIQ+X8fhYQ0rkMfpF3EFO2e1qJeorVuVBywISBeY
-	H65Ihty+Lcm5IDP64MVupDRjWP11T78IywLrgU2LAKfH+JvVPsJw1Nt/tKYhsFgTX+Bw9U
-	GSEl0MBDJS24q5qhhdMowYcUoLEYB4o=
+	bh=CvWtG0MPkDdEnFs1gzb6yYrQTe6rf2+M+iPLrP3l6lM=;
+	b=dT+FfeM3ErAYeFLNsquNWB7NRs5VHnEAlKR822mWwFy3a9n3JZEPRU9UarjqaLYDy2hTbB
+	N0FWBmc0J5iFGPkVM4bCKbN8GQp4xRA8L7RPbsurmh/A9vk/exOdP6KCaX0B/33EnJw7jE
+	pH3XzK4rr604yx5gXlczGmimYptTE8k=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=TE72AooP;
-	spf=pass (imf05.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.132 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-yx2-f4.google.com with SMTP id 956f58d0204a3-681e43fa1dbso501460d50.1
-        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 11:37:22 -0800 (PST)
+	imf21.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=duq3Yh7g;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf21.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.132 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com
+Received: by mail-yx2-f4.google.com with SMTP id 956f58d0204a3-681e43fa1dbso501515d50.1
+        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 11:37:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797795441; x=1798400241; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1797795457; x=1798400257; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dM7LZEMphihD4py1rXmfXuy0XAMVgOJJjxPSirjtFD8=;
-        b=TE72AooPVbX7/r2qpEOEOouwxLMwqJgLynQLgWbQKLPErwh0O1rfeDZT/XpvowZBYv
-         Hv8eGm6a/NtwSZE2z5ZAOopHlSzJKsh6Y9QGMCh2fwRwnDgl6S+WjhLLepUnT+BooNKI
-         fTnockn802YlJbUjteNS4/kEON/oXkiO7K5hApRdSZyDHMxZ6Rwf58tvyHrWgvVyaZl/
-         OQ6N4QOzhYGMNNSrKMkmyZA52zYbRRBleLMYB3yhQYd0j7Axq7RQqQaeU01VDZa1Hb3a
-         Qv1kHDi2wetMNcLIFHogZyxByYffVDuvIKFDBOQFyUi+R2RtXHclRWMjiE6SUTY+v5I6
-         +lvA==
+        bh=CvWtG0MPkDdEnFs1gzb6yYrQTe6rf2+M+iPLrP3l6lM=;
+        b=duq3Yh7gTLwXD5VK8mTmlstFescQGesny2nCoo1jBYUbQIL8Pr+aVCCmsnwz1VxxKR
+         mk50jJDxZlhHiSEas9K2iA7vaDYjNtdXZg7WFF/ewicaAMpyhj6ywQZA3xf/c6xe+fHD
+         Y7//DkGAwhWxK6IWJqmIBZ2/xBFeEgHgY42hKo3aQQdu85jJygVzx4QqHUq6a4DAGxxG
+         /heffL6ur0fapDlgLsYMAQ9yoN0ZfSg5FOB2QN+fUOYKiy0IiRzDGAbXuqSYm27ay1qU
+         jDKfr/8WlxtKKKdiyIWW+vtrrHHICapBW3RHcMHLTTG8aF7I4EYgTntc7SLHdsqQqiu3
+         KzmA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797795441; x=1798400241;
+        d=1e100.net; s=20260707; t=1797795457; x=1798400257;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dM7LZEMphihD4py1rXmfXuy0XAMVgOJJjxPSirjtFD8=;
-        b=iQQcBr2AOAYMUtGKWDeGe1W5iqrcurb6CgeVXZSDFvYQVG+K0JaxgZSSVlCgbk0ozJ
-         Ry88HdGoK0VhtCdgpnnn82diuCQI+K8/WXmpCuetRb/JJ9nVvvEti08gnl8bi9RBbS+0
-         5SDQJUYTAXiVpgln1KeVVy8+vTFU1+9j6Vlp8l8eOtBxXGD7Nf0Ay/GADzL3m7+0E5+e
-         oGnZv1bnyfJISd+fACLC03XxTrCMuPJcUhLK6iDnj1bQHVMGj0IhZUdntkttCWg21pYJ
-         fxyiQgPYt6Un1I1cO2RygxRD81/odcUc3EUt0tePCd4nIFkAhg5BajSqQj/BiZYw6MlN
-         tJ4Q==
-X-Forwarded-Encrypted: i=1; AL+hErFB0SO2lUfrssrcm5NwIVkYxOQ4SHPdhplY0iSPDSvyQJ4LO0FKIg6kluXDu3ri8Gtt6b1cqnrwWw==@kvack.org
-X-Gm-Message-State: AB4q+uGB08k+4rVy4olnCEOonRpeyWCkav7vw4wbqbdwp+WhNPGn7cJ7
-	Hq8RbD1025QzeYf4vG1voxyQ6rSnvpX5xH/+SrLIXmmrKk7zQz/ndH8=
-X-Gm-Gg: AZFdTZcb7mRW491Wfc2Y7ORVB506iWUG10szou7l56v9x1CK6TFU7/NR2+oywemgzwX
-	IMQ6Dqtg1brn1/u0l8jKEZyYBjvi/AuFrMiMwtLe2fbNAZp7Qk8iVojH5sCgHDE12Lmcy3kstj/
-	KyFbLdJWZb1TKxnpSKpgPEW8XhNo5YL5+TA1qArOeadEuSFA4CiYPIDghLYfnD9Ppq/3WRCDI8m
-	fMceWsb1WIsudsuRQGjY7xseugP93RMvu6Dr+ircHBdEFq+p3Keqla3Y6BjWpwxRLW7SZt+SVxx
-	Aa3Bv9AUzWntgIUahZC33KW6C/yW5c/87GDseyFIFDKcKwXpiAZ2mMk5MhPkebO4V9yXPpP4l1u
-	i4vX1aPKC1T6y3zSI29F7WxM96O5r+ffH4JaV3Ab6/UUALj92SKhWUTW82WDygiocOpqqM6nTFW
-	OZbKXHqmesWT4J7QiycwxE1X6ZqeBQgeQwzxsYzXuIWfcGbWxTEwnzvy1nQNImSBnAoWYA6iZbw
-	ihXJ1hsywnMpOpv92Ru+OVTCO0zNHpoF9OON44YYx+UTFB7Y8pgOFLk7v5TZ7QGRjZgEK2hSX59
-	3Lh7Y19rj9R2Y3hTWdHc8y8RE6V1SSUcO57SQzSyiBMSYrG/xrCRPdwZdtYFwt9e0eFtD+CcXia
-	r1+gEPqbsJ4lghPiccg==
-X-Received: by 2002:a05:690e:1182:b0:680:ccaf:a09e with SMTP id 956f58d0204a3-681d9e7f85dmr1576164d50.45.1797795441343;
-        Sun, 20 Dec 2026 11:37:21 -0800 (PST)
+        bh=CvWtG0MPkDdEnFs1gzb6yYrQTe6rf2+M+iPLrP3l6lM=;
+        b=inNjE7fY9E1ZWzj8mD101vVfGkN66PyC17r8WFUhwdfMSR5cKv1wyygPdczK5opwOb
+         DWyILMhvJIaT6WTsmDOIr0Bex9+VItubbKkR9U2UC5IFKULwj1rshfjDxZj3rU8N9EZ+
+         fcI/3D+mM1h1HwtBBG2G7NqJS4F8B+hZwM/tpa7yntIRXBT3GvI9W4xr3BoXE6PB4Hfs
+         Scv4KD4MHuqxrBVsOV7Bc+qb+vJDRn380sn4ujl5liENnwEq7X1aWJ7U9GSiHBwD+jmt
+         sz+hqWFUmfgjzJTSAwBckhq5u2povSMms+qVu7/5AZTPge/9TxFDInC1y3+Uv5A0mO7U
+         dEKQ==
+X-Forwarded-Encrypted: i=1; AL+hErFK/6ApEnuCMx62UzS2frcfxH/AihyjzVeeYhmQQbG8LzgdOcL4H0X2g8a18D0St1dq88RZGQ/WOw==@kvack.org
+X-Gm-Message-State: AB4q+uHj0t1xZyGAmgCQpuTruQEvGbcPm7sSS1xUAae987RvSTZyjW1l
+	3T5Rc3Aomfd5IDSRmXHHbLVbtqieia7wz3ST1xyCVBinmgq8TR0au8w=
+X-Gm-Gg: AZFdTZdNzXRX+9+g6bYXhr4kNlSMhHoYqtQMQO7jdVkSehbaaEIvNHy26JAOcCUoUZv
+	voNCZbrfGz9vT9O+rzZpmwS2O0vDMEG4Y7rWjn6/0sZM9ScEVccByy+Vtq4FS4pg8HrXu9V1VJe
+	6Z3LAbchLzPQdBZudbBlz8TfmpSzEtVUWkNoE6R0XWDqtmgyjDurqIdbwHpbGO7enTNbHj2HY5p
+	L1nO3hB1mFne17VRLcBvhPlq0r5AoMsxex73QWy5DID+CpZmOqZAm90Luvb9RcUDPxP8ffze6x1
+	NkayFqBFwWWJj4CgkNMa/55dA3CeX9gMOwvnwZ2ELBMptOhJ9Zy7zRkjNcErg+AXgqaAS1TrGkD
+	qW5FIyTri8MhX2AdOUQHXuuyrvTHEH+j0BXALL1BufzLd3hcb7fURKQuAW/gNRmUwlQsgzPwlPK
+	Ap8YwUwQ51yEsC2D2W0Gn2pLOzazzUwAPm8ikd51YbF2s8ovEdzuw9ZKkcVUKmOB0X6svLe6Y2w
+	Q9AsmPvO9UwUysakX4nJUC0GCQlMh7OGm3Cava81eH6s012+1RPrVPWuKfwzy991bjfoVZYJqWY
+	1tKPKIAuYgayceBCyy/OAQR0p4vEGdBJXUmMrcrbGiq0g4a/OKuBGLEfLIg6icia2dQr7rJXhmH
+	WmK3oXrDbceof1oYTlA==
+X-Received: by 2002:a05:690e:b85:b0:681:fae8:c93d with SMTP id 956f58d0204a3-681fae8cb0amr25097d50.117.1797795457024;
+        Sun, 20 Dec 2026 11:37:37 -0800 (PST)
 Received: from localhost.localdomain ([2600:1700:4577:1050:7817:66f8:a09f:a372])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681e6d0e23fsm1226029d50.14.2026.12.20.11.37.19
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94bdc0bsm1933359d50.13.2026.12.20.11.37.34
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 20 Dec 2026 11:37:20 -0800 (PST)
+        Sun, 20 Dec 2026 11:37:36 -0800 (PST)
 From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 To: sj@kernel.org,
-	akpm@linux-foundation.org
+	akpm@linux-foundation.org,
+	dave@stgolabs.net
 Cc: damon@lists.linux.dev,
 	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	gourry@gourry.net,
+	rientjes@google.com,
+	weixugc@google.com,
+	corbet@lwn.net,
+	bijan311@gmail.com,
+	ajayjoshi@micron.com,
+	honggyu.kim@sk.com,
+	yunjeong.mun@sk.com,
+	akinobu.mita@gmail.com,
+	lianux.mm@gmail.com,
+	kunwu.chan@gmail.com,
+	jic23@kernel.org,
 	Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Subject: [PATCH v3 2/2] mm/damon: add KUnit tests for report queue behavior
-Date: Sun, 20 Dec 2026 11:37:13 -0800
-Message-ID: <20261220193713.65239-3-ravis.opensrc@gmail.com>
+Subject: [RFC PATCH v6 0/9] mm/damon: PMU-agnostic hardware-sampled producer
+Date: Sun, 20 Dec 2026 11:37:24 -0800
+Message-ID: <20261220193733.65292-1-ravis.opensrc@gmail.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261220193713.65239-1-ravis.opensrc@gmail.com>
-References: <20261217205845.42772-1-ravis.opensrc@gmail.com>
- <20261220193713.65239-1-ravis.opensrc@gmail.com>
+In-Reply-To: <20261217210002.42911-1-ravis.opensrc@gmail.com>
+References: <20261217210002.42911-1-ravis.opensrc@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspam-User:
-X-Rspamd-Queue-Id: 527BD10000C
-X-Rspamd-Server: rspam03
-X-Stat-Signature: b67ebueoyi158amuu3fjydwiodds11g4
+X-Stat-Signature: 4fhefx6wtnfhnn3sub37qyyxdk6ufk5p
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797795442-282271
-X-HE-Meta: U2FsdGVkX1+j9r/rU3wdJQcfApbJ5hQ94lveYi6oZPEGUpjwL2Szlu5A34ecBYKzZzPHccxmXrFbtHr1Qr5TV7heYoaWQRBBq3NafRDbivs/MwNqiUHCUQGpbbygAnOvUDxiZCV0PtMQTjJz3UWIPk3G4Rgbw9AY0uBYrjDq+7vRhxIDGbAYA6OuLKDr3Gy9j+EsDzyAWjRu8zBnM8WSvta3N4AhteS5xb3ANE+mBLkfDWCJIB6+XyDy8COd/qZxEKYyV8GA71cQ3ymuIqDG4TBWh0j4XoaB3pxwNmphR7wVeuedDsyNZ+x5qrYWZ78WO35G4xkdkJjiqrFJOmOjPW1HfBjLVB2Bdf6x0dF5J/ztuGv4ZmChUtri+MZ1mcBDnycZ+aviWZpAJ8WQmiAkD+tb6F2EwkzFxea7VZl0jsyyyqMBsmRlQGPbev86qPbheLPXQm0NnzP4DlykaFDq0/dkP4Hs8+iMXVhJa1wNPCT4NqYbVVE+U9+5QYcWh7y1HMUmLBFbH6Ei6woRcYqoF1WKDuysjzwcbsl9xI1VHt8RK55H6cJ/c/YQSnaDWY3ZYtOSlbAhnZuaAlqpfJflyQprQbGzvVoC7nPvEscNHNlzpKht2QIROZY+zOxWRBKhN3WNBvAJxbwTFMXQmyurh0Dd3t6wqZttlT/z7RVkM1/k0Dl9qxh/tsz3XUC2q+yk7FusgHlZlKgZ4ij8hBJOHFxLg1HbbpLoiSqVBrd9//6NtMvgEjx80oy2t3lUE952WDtyPLLKnWIbG+bBY579uoNrJNtxN5geQWX+qbKgGBwKrgj3ITZHOvSKVqOUwJTG/3HbKy+4yaEQLloyumITfO/wIY6WG9aEVzbdv4dnh/7ufq8SgSbHLKLXJGHjHJcneUrwhpQAh+4bcr5COMXG+uvSKsro/1/OOZoOfkuXrtD1ohSsoJt/SWuGKNa9vHZJ3ZZwDVJFtEZSLKcfOnH
- ddutR1ig
- 0hkhIKSf/PchNZDZDZaDWV7OO3qMB0JgylyAxet/dUR0gIMHFJLfKk4v9br9tJFvciijcv5LNCL6drXz4J/Gvn73hAU7/enNBkvMihbpMLVuHx8J/nJMRGr0YPLTzvub8wgIyx+IXvrQRUwo4LZ5C0STR/cjkYoSSZQP5aAlLfWv63oIRPSFSKUFujxv7+ZOQ9nv1pvokbnl2nBwj9B89ZTlvldPmi8G6YNHcwhemXl1LIondDKEHepY1DkEsrdYGY14jNJhKV07Q1xOP3w4TvTclfjyEVyis6ebgK2XfaFE37tX58vBUk6KNipXDuii8jJa7rmv0bxJTwEztoF91ZuYW2KPmVua43MpTRHSYdiLao3N0xRjpI0IeKeJlzrielaxKHXyDqm+t2zCiw4XP8RMj/CTArpZ3V5gN99TxZK2sGYXRP0vrJ+NpKF43jt1YUP2z67FJe3AFL4y60rQVkcq9im/Haie5GelEZI6q289wWOLAmYYfRcywJKG9y4Uh3mknoPYUF2Npax31xMvEZufq3quGu6RsL+gtmmKs+KsJjOtz7c2pD3kvu7EPEjChNcVPOjcBaeLNJ5Y92bowg0PtSna+EW1cF4iTRUMVd5OjIk2Akr715/HSPXbZszFO3u9i44dlbdukkTs3OgoO9zVN5di/p/FYUviMQPKpTxdG7M0l2mZQdhxXvTibUVJw447UQZBa+z0N3AA=
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: E6F2E1C0017
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797795457-416950
+X-HE-Meta: U2FsdGVkX19YHfbV0jPeeiY443OLjFPRbmgl73PaT04kcdsQHnQh42e11oslg5yzPaGlGjFLlIOfS1su3A0cgjJRsAH1AUnRz1Lucsn6bQI3oUg7fEalCjF0yrBqSQZ/irz0f9iQzAxzFjvedstDPUX2utnLayIggMjCYjxH3bYW/Q09nwJY+lgsbIYKgTE57Dz0F65qlbdkZk72Z7o4bFQYSEG6KYXsvNFah2r0EWI3APylRW7zY+ZPsRRobWgHJBobI3oDCGFFZgc0kD7OgNWwsgtsauEoLIHazkHtyUiRbyB3OufDmWLBRdOABlPSGdFOF/Py9Y7YzNpElSXDg1L/NrRGz4bL+Qs2U0gNmAYc8m8FvDxt+AfwLM+VVa9PmHxAX9bJlpr8EdTP0H8kWbPJ9ik02ojYPbBb3aDYgkxpaeXhRaC15v9ekb2r2wyBWULPddQyv+u9jMRPXZZgflM/9gPcjabe8WSPAwauQs26YB4GipIjQPJKZo3Th0JjvUgllfQ+0eg8R6faa7bW0i3LfHRJie1QkJ12xPzfVTBEbYrZxa8oQU844m/p06GwA6d/EMxRxyNlhgH1epWGRsXsfMa/38c2lLGiJpw/czEDi03kyxVDGpvZp+owu6ctGirdvrPko5TfWXkDEIFsOEY6/gn/jHCwedbQhyHHHf5/y44ose8e/ZC5vZKpXEB0mXZNuBUlNzSwt99bOoQBdqp2CXg02/6d/cbPzADrVOn8Yxd+fnJyDqGwW5ePTW1YGcDMv4b1YqXdFMtgvbYa3hW47w+NzvoIrapI3M5gQs8E5izzAd/3Ao4YZ1Ce4KPjOjmBr8aYjJ8ATgNWAcVGPwg4GHPciFwhsgHdAxOTiqMghpX0hjrcreplnx84cWHlRjPOdtV7YNSVFekf2Z6yNwgTV9Kkhv0L83CvUEPqSjZVae2UHuYiVqUhOgVJfHealm8C9aFmvDSh+fLeALQ
+ 4i6P7/7c
+ DTNRBpaYZGxwrtxub76Iue6Yn+mia0uplzZDUtIniYMqzWfB/G/jEPIb9nVIANJlPAg2I4DO35tieOw62L7V41iXNPdlX+8SDk6DCHmKVjv5AQ01PeAr5Zl8l/wCNBiN/5PmalrTx9sFEpGmDCXYJELArtCPxgM9FTpJbCMSWlnibo+/bc+F0eSeGdDaTwwfgrCpwU5FsDWuzfgcMtr37g8HUPpy5YLLBDFOVj01+ZLsYkjC+GKAhCK7wQ6AxQ5eBW/zXENgyHMzYd+AMbU6GeLoqUJd44RUcArsP/NPWNsat7V2i63ZW1qf0Nr1ZguLLiYMX+HpWu7nCTTmytPTzC7BrjtBPByWOnw8hO7T0uTTM8v3CkPyom8hE5xOO2jOhJ/FQwGMlZ/pX62kkRbSjrHX4C+y+npO0CahV8T4anskiyH6AangFvSXGYHwkY5DuQlyq39L1n7PFJu5uAT8rx4Ah0RoF4e79D5Pb9ZqYNP9xWdLISBsFZy9LhdFDNd4r3vObJNmkaWuVcL8yVnJU6JlqZlBNrhY0ATdCL3zPSxweu0EGTe5W2ZZoz75QVNKTQgjcB1s/oJosepPccPw/4h+S7Wj7ABwe60U+Xax55pFDiNq9S32KlYSoK6lq7IOErU11zFpRijuTU1AmLYChn+QvLYx/gEHK2nug13uNtsAmmUnvm+OYOKEXYPDi9b9sUv98cFEb58MBzqA3vgFU2jYESGpe/fz3xhia
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -128,79 +140,140 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The report queue lacks unit coverage for timestamp cutoffs, ring
-wraparound, and busy submissions.
+This RFC lets DAMON consume hardware-sampled physical memory
+accesses. Samples enter DAMON's report queue. Physical-address
+probes and DAMOS schemes can then use them.
 
-Add a test using a private queue to cover zero-based ranges,
-timestamp cutoffs, replacement of the oldest report when the
-queue wraps, and -EBUSY under a deterministically held lock.
-The private queue avoids interfering with active producers.
+This remains a prototype until the ABIs are explicitly
+indicated as frozen.
 
-Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
----
- mm/damon/tests/core-kunit.h | 44 +++++++++++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
+Questions for review:
+- Does reports/producers/<P>/ align with milestone 2 for
+  hardware perf samplers, overflow PMUs now and Perf-AUX
+  later?
+- Should reports carry cpu/write fields for probe filtering?
+  The earlier design example [1] had per-CPU write-only
+  monitoring. producer_id gives coarse source separation, but
+  not arbitrary CPU-group or write-only queries. cpu/write
+  filtering can return as milestone 2 evolves.
+- How much naming should the kernel do for perf events?
+  Named values are limited to the hardware, software and
+  raw event types, and the software page-fault events
+  (page-faults, minor-faults and major-faults).
+  This keeps DAMON from becoming another perf event-name
+  parser or duplicating aliases already provided by PMU
+  sysfs and perf tool. Everything else is numeric. That
+  includes hw_cache, the cache-event type, and its cache,
+  operation and result selectors, even though those are
+  generic perf concepts. It also includes raw and
+  extended/device PMU config values, whose encodings are
+  device-specific.
+  Is this partial kernel mapping the right direction, or
+  should damo maintain the name-to-encoding mapping in
+  userspace and write numeric values to the kernel?
 
-diff --git a/mm/damon/tests/core-kunit.h b/mm/damon/tests/core-kunit.h
-index fdc2ac51ccbb..323bb0280404 100644
---- a/mm/damon/tests/core-kunit.h
-+++ b/mm/damon/tests/core-kunit.h
-@@ -2556,6 +2556,49 @@ static void damon_test_phys_addr_over_4g(struct kunit *test)
- #endif
- }
- 
-+static void damon_test_report_queue(struct kunit *test)
-+{
-+	struct damon_report_queue queue = {};
-+	struct damon_report report = {
-+		.type = DAMON_REPORT_TYPE_USER_REPORT,
-+		.addr_range = { .start = 0, .end = 1 },
-+	};
-+	struct damon_addr_range first = report.addr_range;
-+	struct damon_addr_range *last = &report.addr_range;
-+	unsigned long first_at, last_at;
-+	unsigned int i;
-+
-+	queue.reports = kunit_kzalloc(test,
-+			4 * sizeof(*queue.reports), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, queue.reports);
-+	for (i = 0; i < 4; i++)
-+		seqcount_init(&queue.reports[i].seq);
-+	queue.size = 4;
-+
-+	KUNIT_ASSERT_EQ(test, damon_submit_report_to(&queue, &report), 0);
-+	first_at = report.jiffies;
-+	KUNIT_EXPECT_TRUE(test, damon_report_exist_in(&queue, report.type,
-+			&first, first_at));
-+	KUNIT_EXPECT_FALSE(test, damon_report_exist_in(&queue, report.type,
-+			&first, first_at + 1));
-+	for (i = 0; i < queue.size; i++) {
-+		report.addr_range.start = 10 + i;
-+		report.addr_range.end = 11 + i;
-+		KUNIT_ASSERT_EQ(test,
-+				damon_submit_report_to(&queue, &report), 0);
-+	}
-+	last_at = report.jiffies;
-+	KUNIT_EXPECT_FALSE(test, damon_report_exist_in(&queue, report.type,
-+			&first, first_at));
-+	KUNIT_EXPECT_TRUE(test, damon_report_exist_in(&queue, report.type,
-+			last, last_at));
-+
-+	atomic_set(&queue.lock, 1);
-+	KUNIT_EXPECT_EQ(test, damon_submit_report_to(&queue, &report),
-+			-EBUSY);
-+	atomic_set(&queue.lock, 0);
-+}
-+
- static struct kunit_case damon_test_cases[] = {
- 	KUNIT_CASE(damon_test_target),
- 	KUNIT_CASE(damon_test_regions),
-@@ -2604,6 +2647,7 @@ static struct kunit_case damon_test_cases[] = {
- 	KUNIT_CASE(damon_test_call),
- 	KUNIT_CASE(damon_test_phys_addr),
- 	KUNIT_CASE(damon_test_phys_addr_over_4g),
-+	KUNIT_CASE(damon_test_report_queue),
- 	{},
- };
- 
+Changes from v5 [3]:
+- Add usage.rst documentation. Use human-readable type/config
+  values for the supported generic names, rename
+  sample_period to sample_period_events, and drop
+  sample_phys_addr.
+- Drop write-only report size/cpu/tid/is_write fields.
+  Matching uses range, type, producer and time.
+- Fix recursive cpus_read_lock nesting, hybrid/subset PMU
+  arming, extended-type PMU filter bypass and software-event
+  forwarding. Retain the report slot publication fix from
+  v5 patch 1/6 as patch 1/9 of this RFC, and add safe queue
+  initialization publication and zero-size handling.
+- Use one value per stats file and correct locking claims to
+  match the code.
+
+Companion patches, posted separately:
+- node eligibility core filters v2
+  https://lore.kernel.org/damon/20261220193706.65209-1-ravis.opensrc@gmail.com/
+- damos_quota_goal tracepoint v3
+  https://lore.kernel.org/damon/20261220193709.65224-1-ravis.opensrc@gmail.com/
+- report queue helpers/tests v3
+  https://lore.kernel.org/damon/20261220193713.65239-1-ravis.opensrc@gmail.com/
+
+The report queue helpers/tests series should be applied
+first. This RFC is based on it and extends its explicit-queue
+helpers with producer matching, so the two series do not
+duplicate the queue factoring.
+
+Reference configuration, software minor-faults, on a fresh
+setup. This needs CONFIG_DAMON_PERF_SOURCE and perf
+permission for per-CPU kernel sampling. A CPU rejecting
+the event with a skip error (-ENOENT, -ENODEV, -EINVAL
+or -EOPNOTSUPP) is skipped, so coverage can be partial;
+any other error aborts arming. Arming succeeds only if at
+least one CPU accepts the event; otherwise it fails with
+the rejection error. cpus_armed counts attached armed
+events:
+  echo 1 > /sys/kernel/mm/damon/admin/reports/producers/nr_producers
+  echo hw_sample > /sys/kernel/mm/damon/admin/reports/producers/0/report_type
+  echo software > /sys/kernel/mm/damon/admin/reports/producers/0/perf_event/type
+  echo minor-faults > /sys/kernel/mm/damon/admin/reports/producers/0/perf_event/config
+  echo 1009 > /sys/kernel/mm/damon/admin/reports/producers/0/perf_event/sample_period_events
+  echo on > /sys/kernel/mm/damon/admin/reports/producers/0/producer_state
+
+For report_made probes, setting filter_producer_id to
+zero matches reports from all producers of the selected
+report type. Setting it to a specific producer_id matches
+only that producer. Two matching, allow filters in one
+probe match reports from either producer; separate probes
+match their producers independently.
+
+Verification was done in a QEMU x86_64 guest on the
+combined RFC and companion-patch tree. Hot pages moved
+directionally with each target change using
+node_eligible_mem_bp with the perf-based hotness source.
+Isolation and E2E checks passed, with no ring drops. The
+test harness is in the damon-perf-sources repo [2].
+
+Automatic-tiering references will follow once the interface
+shape is frozen.
+
+Earlier versions: v4 [4], whose cover records the changes
+from v3.
+
+[1] https://lore.kernel.org/damon/20261017195747.89961-1-sj@kernel.org/
+[2] https://github.com/ravis-opensrc/damon-perf-sources
+[3] https://lore.kernel.org/damon/20261217210002.42911-1-ravis.opensrc@gmail.com/
+[4] https://lore.kernel.org/linux-mm/20261005-damon-perf-rfc-v3-send-2026-10-03-v4-0-b03452e137f3@gmail.com/
+
+Ravi Jonnalagadda (9):
+  mm/damon/core: publish report queue slot before advancing tail
+  mm/damon: add hardware-sampled memory access reports
+  perf/core: add a kernel counter for physical address sampling
+  mm/damon: add perf physical address sample producer
+  mm/damon/sysfs: add monotonic producer_id to report producers
+  mm/damon/sysfs: add report_made filter_producer_id
+  mm/damon/sysfs: expose perf_event config and stats under producers
+  mm/damon/sysfs: arm and disarm hw_sample perf producers
+  Docs/mm/damon: describe perf sampling in the usage guide
+
+ .../ABI/testing/sysfs-kernel-mm-damon         | 234 ++++++-
+ Documentation/admin-guide/mm/damon/usage.rst  | 259 ++++++-
+ Documentation/mm/damon/design.rst             |   9 +-
+ include/linux/damon.h                         | 122 +++-
+ include/linux/perf_event.h                    |   4 +
+ kernel/events/core.c                          | 171 ++++-
+ mm/damon/Kconfig                              |  21 +
+ mm/damon/Makefile                             |   1 +
+ mm/damon/core.c                               | 118 ++--
+ mm/damon/paddr.c                              |  47 +-
+ mm/damon/perf_producer.c                      | 657 ++++++++++++++++++
+ mm/damon/perf_producer.h                      |  50 ++
+ mm/damon/sysfs.c                              | 568 ++++++++++++++-
+ mm/damon/tests/.kunitconfig                   |   5 +
+ mm/damon/tests/core-kunit.h                   |  63 +-
+ mm/damon/tests/paddr-kunit.h                  |  27 +
+ mm/damon/tests/perf-producer-kunit.h          | 149 ++++
+ mm/damon/tests/sysfs-kunit.h                  | 281 ++++++++
+ mm/damon/vaddr.c                              |   8 +-
+ 19 files changed, 2675 insertions(+), 119 deletions(-)
+ create mode 100644 mm/damon/perf_producer.c
+ create mode 100644 mm/damon/perf_producer.h
+ create mode 100644 mm/damon/tests/perf-producer-kunit.h
+
 
