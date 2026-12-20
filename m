@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 450C7606A332
-	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 02:02:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1DC4A606A32F
+	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 02:03:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sd+foM9j
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HOkORSMt
 Received: by kanga.kvack.org (Postfix)
-	id 2E43E6B05B0; Sat, 19 Dec 2026 21:02:55 -0500 (EST)
+	id CF6F06B05B2; Sat, 19 Dec 2026 21:02:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 295FE6B05B2; Sat, 19 Dec 2026 21:02:55 -0500 (EST)
+	id CCE7D6B05B4; Sat, 19 Dec 2026 21:02:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1AB406B05B4; Sat, 19 Dec 2026 21:02:55 -0500 (EST)
+	id BE3DF6B05B6; Sat, 19 Dec 2026 21:02:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 9D4CB6B05B0
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 21:02:54 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id F0B5780F9F
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 02:02:53 +0000 (UTC)
-X-FDA: 85562713026.02.98C3931
-Received: from mta1.migadu.com (out-179.mta1.migadu.com [95.215.58.179])
-	by imf28.hostedemail.com (Postfix) with ESMTP id CC5B1C0002
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 02:02:51 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=sd+foM9j;
-	spf=pass (imf28.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.179 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 918B56B05B2
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 21:02:59 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id E98DB160ED6
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 02:02:58 +0000 (UTC)
+X-FDA: 85562713236.12.8696131
+Received: from mta1.migadu.com (out-188.mta1.migadu.com [95.215.58.188])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 0519520004
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 02:02:56 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=HOkORSMt;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf13.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.188 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797732172;
-	b=q0OBBdckvSy25yiGzy505Y8auFvmiOm45ZCzMb+F0uMYhXaMXwZz7EncRMQUnahtTv/Xzx
-	49I2Qk1ED+JgLpyxf6fsqZIKG6/Lse0nFmcOunVxCcY+xU1j/FhsPr/p3yfQVnfRiWmuLB
-	1vPF9YwfP9oVq49r/9OxJbt1TlP0nnc=
+	t=1797732177;
+	b=B2f/35nEJ4r0a1JxhNHNgLdzxFBIhXxeGIOL/AzGJGWun6qf1Nm5n8+p9qhQzjwddLmnLT
+	Bv9fBQKG2L3cBHK3dAWMocAybAGwRzmBnXR7z/CU5sdvW+rol3KFH9scWtTbYczoD3dVM3
+	S0UkuNeqL8I4VQN+F3LtGhpJ6CyoQJg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797732172;
+	s=arc-20220608; t=1797732177;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=bK7gBgsoA+NEcuwCDFE/m1HKnv1x7g/rQXVWsL7vti0=;
-	b=mCPY/4/7+XMsOz6dsyGKx+WeHHqcBtk6LRTJu4AjBO2/kDwhsFi2YRPPjs5wn6Cg2dE2L3
-	NhG7DdVt9ZcumNKW5UxiRmCUEouTUezNOtNo3ODGTi7oLw65OU4dJMPh3PLqI+pcpHw3AC
-	/vZLwSsjFjp7fV2SNhZ+P8POMf8UKtU=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=pred/+rLGaiOobnapWI5wBtmeZlhAYY4MZLD5Hpve+0=;
+	b=x/2FcirNTBCyTsemcJ9HKtccuVXSKWvJxBqxqTms7ttYfp8/R/jTYDOibgu5NUskdDie4L
+	9JWvGhYviEPvpcrskWssj28qZvns41PEh/MaN9ZCZbxME4AGgFHv7Pqmu5HNHoIC9V8ENy
+	0eWJuey11Ctr81WWjrsG4G/JJJG9T6s=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=sd+foM9j;
-	spf=pass (imf28.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.179 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	imf13.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=HOkORSMt;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf13.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.188 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=QU3raBm8KJ+KUq1SB3fv2XjHm5uiM39uYaVPRq/IKkk=;
+DKIM-Signature: a=rsa-sha256; bh=PxHgR2CfjppcXXexdagaofV3pJYIzIzYyYlWDfFgTvM=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797732170; v=1; x=1798336970;
- b=sd+foM9jCWiW4n4h5M6FyJBOjUsEpShlJAzEyizdzO40rP5V6BS97nwJX5RnBFFDortME0X3
- N6dyyAbfYJrTTR2MQfrBiVmFVUoAFgfsLD761Fzb8ECiHfm6oV+tMduMjGq1TE0H9NBLqEVKOli
- 71T0PZz4FjLhzYt/afLYLdYo=
+ t=1797732175; v=1; x=1798336975;
+ b=HOkORSMtjk4vqUjzh5ik9DkXn+o6UTnb5Hjw0R71jkY83tCHzB+hrfmIsDVsb7EJojlssHV/
+ A6I7+SXue2K35c1UiRJ4NF0myW7sabq4EQ4IbCYCbtJKfxqSIqxuNAHJ3CZBhnRIKIuFjXeZ5sX
+ nwttongkNaD/STyWj/dlMOTQ=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 0957e0059e66ab12;
-	Sun, 20 Dec 2026 02:02:49 +0000
-X-Mizu-Trace-ID: 0957e0059e66ab12
+Received: by smtp.migadu.com with ESMTPS id 047f3e3441a4c836;
+	Sun, 20 Dec 2026 02:02:55 +0000
+X-Mizu-Trace-ID: 047f3e3441a4c836
 X-Migadu-Flow: FLOW_OUT
 From: Shakeel Butt <shakeel.butt@linux.dev>
 To: Tejun Heo <tj@kernel.org>
@@ -74,26 +74,30 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	Meta kernel team <kernel-team@meta.com>,
 	cgroups@vger.kernel.org,
 	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 0/8] cgroup: don't hold cgroup_mutex for cgroup.kill and cgroup.freeze
-Date: Sat, 19 Dec 2026 18:02:32 -0800
-Message-ID: <20261220020240.1706607-1-shakeel.butt@linux.dev>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Chris Down <chris@chrisdown.name>
+Subject: [PATCH v5 1/8] cgroup: kill a child forked while cgroup.kill runs
+Date: Sat, 19 Dec 2026 18:02:33 -0800
+Message-ID: <20261220020240.1706607-2-shakeel.butt@linux.dev>
 X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261220020240.1706607-1-shakeel.butt@linux.dev>
+References: <20261220020240.1706607-1-shakeel.butt@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: CC5B1C0002
+X-Stat-Signature: 8chgg3j351ut9f8emuhzrgpfz68sd7qo
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Stat-Signature: 5pjuhrq755schbcfruxiqmbmc94ajif6
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797732171-594285
-X-HE-Meta: U2FsdGVkX18O32IsW1+GyuU6Dn/CMM0Pj+ntnHkSAupxzh322q0vLrXHjaStMSZiD4wcIL0dFM+gjeswFDHNXE43Er+frIJ5ljkHXV2RDc9dRHRBffGWtNczAdH9/U8Bqg7F3QAqaH/YYJ3Cq8rMtlrKqVxsGnUa0vb5uM+lfDnrmp/h+j+kA5zIqVYFam6rQq2poUfL2FP62qYlcmdMHlJix17O8+py8kNzSApDJNDGUqTDP6xv3X480eeNCV+jpPdxHvTsSCsaHqUlrD7m95eBek2SgxXoPM6gJTShMMdArNgj4nbTYTkBthk2TWQkZ5/I0MqlHr0qt2wInyqXuf3Tcu/bjt6bi8bFyFltb/REISh8SBKPWb6o8rrtgyB/4SER1WzJNvGs8IsAsoI4ZuBsvbZYMDc90k2nM1/IlzgGJDjX/LmhUaArBwjUb+og7TjllJxdbCOUAfhGKodxeY6HAZrq2GJ3pI06wJTOOKtr1ASzJMjCZblFpWZbPiiwZ6tzFGtErzvbYFbkNMzn0JUljHVwM+aYzNjHP1619VLYgad5NS7CdBOfAHKRCSQDNngdDoKiY0JEaJd43zqPsaH1i0tA+lLSOeyQUg09NIJt9PPhGKQkl5VY3hsGaaHSeehgLe1RkWdJEYxaY3c1zOzRplwcEehtPebDFDij+M77fgsskHRvPCsDXZIBek+LT6K7/zpRnsMzl8pScbQl3x9zUcWXaiqu++ePQO6KstB67u2vh/AOO6+yHDq+cAYoWNLh7QeVPRzlZmdSKXpeukXWroCdDkl2IPchS3m0yLNbVc2bdariaptzfFTO7iBGs+9GU6Rn218P7UrsWsklkL8AK3Mw6B4r5t9RphuZ/D2f75TpJgv1NancCMfh4Ay3sWBRCETaUW/2SEAAyMP1CMNVUqDN/2JifYMM+mzqXKKPsAlQso98Xjun0H3W7glYhQKTeT4P6cOJpQA8VOo
- gz+3MEP5
- GRSqXbXHFXzbQOeX5NOMQIVSUXbrU3A5kMmkJxrr2Lr/raZVbK7DVmYu2k0rynkR8EUS5V0FA6N0G6GsHmgGYreE1FRHPjByyt4blA6dKagW5rsIKcr5qzGhsyY/gh2MkSYqqGEHh8eqJKD8EFPq7PYti6VDIPSUelJzbBrFsdQlzhjzyO5oMdaEPi6unIWeHfOUIxmk5s5CdBzGgOIdbPyvBrhWFRlwRuwZbZW2eTvD82FjhYWZfQfPyQ1nYlGibVMAKFy8A6fdk2sHKy8wYTEoE8ETV4ns431pvcRG8tDQ62SeATxCAi9/p+FTILx5dwqWhImoUPPxlpKuWJKopNyA+7oA8b8WOPqO2nTdbG3oIrqi2PKRmaSKuvAkBlptPcOpn9SqrAIMxymNlmXj7DGq7fRs2uqsV3zp/DLFPnNTuE9yQGmz18oh2tM1ohHuuPD3OAwURhfE9iDez285LG7vL6VHxxScMhLKrCjFK6lWopOK4FbyI9GbvyC/uLwaQoe8B
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 0519520004
+X-HE-Tag: 1797732176-347697
+X-HE-Meta: U2FsdGVkX1/TTxH3QnYMM8M4ucxuKIXIiwI3wmaXdG0dtwOzRqMnz5JvyI9laFRlENMdrMhLrBcNzCfRwFi5M4EYA2P7NdFbiUJf9XpEOUhw/jGnKePerfRf0CisMBimBk81nopF/lG9RN7GL68CZExrNw3cr7HTerDuXWDLszZgp4Hg2JNH5XahuBV1GBYiPjBHF01iPKb8BmMAGOQf43jRy+BtoqdIrwrmBpBecwiiopKEgv2N0aAIiSJGfRXdtat0jzplmbSmA2+aItlAwLY1xZ0jOdx1FwC+JNGnY96Sk/sz43jmjfUFjnypr3wkMIXoaWEZrx8Q4Fhk4nQoyzFiqAPR3Zf9ZIcQ+wYsQdu9DgZ13Jl2hmm35WyVQlvhpCDsIGsg73bJan65vM0Wi64Wdg8KbZ8mXnTbMz58tifK6alleIOvr34qXBUlOMzwfIbe+z6yvFC5jB42lZOG+KeyDjHmTa/VgD7HlRxzWqGqSByqlqBotbh7cl8FOP2VkFApQy/pfcdOE4Kcc7Hs7p5KzoRrxGzX2Z/uC20dva/TWy+vAHsSefB4mPn+B46bvdVB4dAOKeVf/sW63uFsn1oGDXoyz79zlwNrZxp5ktQiyEsnNtv7cuTahrEfZq8hEMVOOnwKYTxLMREeAkC/R1oIC02ilyetIjTPnIYsb3NpGDb/+ucl4CGbxjXS55t6M631R1BtWYc+iIyTpmJ3Eo+j3QDzGTO3BmpXePKAjsmznq9OjwTcwEkHUi+cx0lLcZkdlNKxgkAxhruOc5ysNsVasyHE8+jfwkZpyiSJQX3Cf8tAvs1j4nAy9mI+HNcpLRKC9awnt9I7Z0esyCqtJNH9HrRYsenU9o6s1Q3b1VHLfrTznd3UdHB4oL+YiuMfZIb4rCyhDGEuPFNHC+56YMG4Vz9CCXEDCurJJc9qLNA8naioHymw5rp0NN5+QQw+yaoyupVs4w+iKfpDPx8
+ WlVxfw9P
+ a/dRWZrx3+Bxq7ZIsb+lTSewqFHSCifJl794GoMST61vXc2hY0CYdeNpLSyrtGKMUweVWDGO/K05Fh8IAgjjrWoatJPry/rHlPpmiv7vG/mhp8iMVH58oC8yOEB6v3Z01ATqunf4USpNapgEh4rd8KS6IDnQBdi+zLVolG9gnrcKSCIUxJs4amUMY/J2FY3n4S8o2WdV2j/j7Nathx4jnR177Sv28mIsFV0GeP1d6jp++snb+i16W8QrHZysUIg6SavAMWs/j4FxSNyPuH+DomfQwKaySwjTHh3L2g1dKadOWPuLGsmg8ClvQ/xqsNo8SYodDNmMvT2yDGMHyTHDpfgUiWuJFUFQNLLUU6Lramd+RrIQazimhg4QuybOPyEut/jGSoFB5LZ2Mccb8JAo/FMo/H3hTUsEnkG3yKEo0hIKO/LC6xWMCupqckVnnAYRTJCUlu1NkwncmDkPUMa2dlQCTmg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,163 +106,166 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-cgroup.kill and cgroup.freeze take cgroup_mutex and hold it while they
-walk every task of the subtree. cgroup.kill is how userspace OOM
-killers, service managers and container runtimes stop a workload, often
-when the system is already under pressure. Waiting for cgroup_mutex
-makes the kill as slow as the slowest cgroup operation on the machine.
+A process forked while cgroup.kill is walking its parent's cgroup can
+survive the kill:
 
-In the Meta fleet:
+  kill                               fork
+  ----                               ----
+  kill_seq++
+                                     cgroup_can_fork() reads kill_seq
+  iterator returns the parent
+  and moves on
+                                     copy_process() sees no SIGKILL yet
+                                     and commits to the fork
+  send SIGKILL to the parent
+                                     cgroup_post_fork() links the child
+                                     behind the iterator; kill_seq is
+                                     unchanged, so the child lives
 
- - Over the last ten days we recorded several hung-task reports of
-   tasks blocked for more than 120 seconds in cgroup_kill_write(),
-   waiting for cgroup_mutex. The writers were systemd, two userspace OOM
-   killers (oomd and systemd-oomd), buck2 (a build system) and our
-   container agent.
+The fork read kill_seq after the kill started, so the check from commit
+b69bb476dee9 ("cgroup: fix race between fork and cgroup.kill") misses it.
+The window is the gap between the iterator step and send_sig(), and
+preemption can stretch it.
 
- - In the reports that named the mutex owner, the owner was a
-   mkdir or rmdir that was itself waiting for kernfs_rwsem to add or
-   remove cgroup files. Two more were a mkdir reclaiming memory while it
-   allocated memcg state.
+Make kill_seq a seqcount and hold it for writing while __cgroup_kill()
+walks the tasks. cgroup_post_fork() kills the child if
+read_seqcount_retry() fails, that is, if a walk was running when the fork
+sampled kill_seq or one started since. A walk that ended before the
+sample has already sent SIGKILL to the parent, so the fork fails. A walk
+that starts after the child is linked finds the child. CLONE_INTO_CGROUP
+forks hold cgroup_mutex across both reads, so the check never fires for
+them.
 
- - Over four weeks, a D-state sampler saw cgroup.kill writers waiting
-   for cgroup_mutex for up to 61 minutes.
+The walk is preemptible and the readers never wait for the count to
+become even, so use the raw write helpers.
 
-There is work to shorten the kernfs_rwsem waits, but cgroup.kill doesn't
-need cgroup_mutex in the first place. It needs every task that is in the
-subtree when the kill starts to get SIGKILL, including tasks that fork
-or move inside the subtree while the kill runs. This series keeps that
-guarantee without cgroup_mutex, and moves cgroup.freeze off cgroup_mutex
-as well. After it, these writes don't wait for other cgroup operations,
-only for other kills walking the same cgroup, and other cgroup operations
-don't wait for a kill or freeze walk.
+Reproduced in a VM with a sleep between the iterator and send_sig(): the
+child survived in 5 of 5 runs, and in 0 of 5 with this patch.
 
-Patches 1-3 fix bugs found while auditing these paths and in the reviews
-of earlier versions. They are tagged for stable. Three more fixes from
-v3 are in cgroup/for-7.4-fixes, and two selftests in cgroup/for-7.5.
+Fixes: b69bb476dee9 ("cgroup: fix race between fork and cgroup.kill")
+Cc: stable@vger.kernel.org # v5.14+
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+---
+ include/linux/cgroup-defs.h |  6 +++---
+ kernel/cgroup/cgroup.c      | 37 +++++++++++++++++++++++--------------
+ 2 files changed, 26 insertions(+), 17 deletions(-)
 
- 1. A child forked while cgroup.kill walks its parent's cgroup can
-    survive the kill.
- 2. cgroup.kill of an invalid domain below a threaded cgroup can kill
-    processes that live outside of it.
- 3. rmdir of a cgroup whose last task is still exiting breaks the
-    ancestors' frozen counts, so they can stop reporting frozen=1.
-
-Patch 4 tests cgroup.kill in threaded cgroups, which must keep working,
-and in invalid domains (bug 2). Patch 5 splits the kernfs active
-reference handling out of cgroup_kn_lock_live(). Patch 6 moves
-cgroup.kill off cgroup_mutex, patch 7 does the same for cgroup.freeze,
-and patch 8 keeps the freezer state in one field under css_set_lock.
-
-Without cgroup_mutex, cgroup.kill (patch 6) works like this:
-
- - Forks: a per-cgroup mutex keeps one kill at a time walking a
-   cgroup's tasks, so the kill_seq seqcount from patch 1 still works. A
-   child is killed if its parent's cgroup was walked while the child was
-   being forked.
- - Moves inside the tree: a migration, or a CLONE_INTO_CGROUP fork, bumps
-   a counter in every cgroup whose subtree holds both its source and its
-   destination. The kill walks again if its cgroup's counter changed
-   during a walk, until the writer has a fatal signal pending.
- - A task that moves into or out of the tree while it is being killed
-   may or may not be killed, and so may a thread that joins after a
-   switch to threaded. Patch 6 documents this.
- - SIGKILL is sent as before: by the writer during the walk, and by the
-   parent for a child killed at fork.
-
-cgroup.freeze (patch 7) doesn't serialize its writers. New cgroups
-inherit the freeze state under css_set_lock. For each cgroup, the walk
-sets the freeze state from the cgroup's own cgroup.freeze and its
-parent's current state, and updates the frozen state, in one css_set_lock
-section, then sets each of its tasks to the state of the cgroup the task
-is in at that moment, and wakes the task up after dropping css_set_lock.
-Walks that run at the same time end in the state that the final
-cgroup.freeze values call for. A task that moves to a
-cgroup the walk hasn't reached keeps that cgroup's old state until the
-walk gets there.
-
-Testing, in an 8 CPU VM with lockdep:
-
- - reproducers for bugs 1-3: 2 and 3 need no kernel changes, 1 needs a
-   sleep added by a debug patch. The selftest in patch 4 fails without
-   patch 2;
- - race tests that widen each window with sleeps from the same debug
-   patch: tasks that fork, move inside the tree, move out of it, are
-   cloned out of it, or fail to move while the tree is being killed, pid
-   namespace inits that move or create threads in cgroups the walk has
-   passed, cgroups created during a freeze, and tasks that move or are
-   cloned into a cgroup while it is being thawed. Each passes, and fails
-   with its protection turned off;
- - a cgroup.kill writer that keeps walking because killed tasks stuck in
-   D state keep moving inside the tree dies on SIGKILL, and a writer
-   inside the tree stops after its first walk;
- - several cgroup.freeze writers at once on overlapping subtrees, with
-   tasks moving and forking and cgroups being created and removed, leave
-   every cgroup and task in the state that the final values call for;
- - a random stress test (freeze, kill, migrations that succeed and fail,
-   fork, clone3, pid namespace inits, mkdir and rmdir), followed by
-   checks that the tree freezes and empties;
- - the test_freezer, test_kill and test_core selftests;
- - KCSAN in strict mode. The one report in this code is a read of
-   freeze_start_nsec for cgroup.stat.local, which freeze_seq covers;
-   ktime_get_ns() in the middle of the read section ends KCSAN's view of
-   that section. Mainline reads it the same way.
-
-Without lock debugging, in a VM booted with mitigations=off, a freeze or
-thaw write to a cgroup with 1,024 empty children takes a median of 74 us,
-against 79 us before the series. Twenty moves of a process with 4,001
-threads took 44 to 73 ms while 512 kill writers ran on another cgroup, and
-23 to 26 ms without them. Before the series the kills held cgroup_mutex,
-and the same moves took 0.5 to 1.9 s. While a cgroup of 10,000 processes
-was frozen and thawed in a loop, forks in another cgroup took 0.12 ms at
-the 99th percentile, as before the series.
-
-Changes since v4, from the reviews by Tejun Heo, Sashiko and the kernel
-test robot:
- - Rebased on cgroup/for-next c7b0cdea4a96.
- - Patch 1: kill_seq_changed renamed to kill_raced.
- - Patch 6: stop walking again once the writer has a fatal signal
-   pending. Skip removed cgroups without the lock and reschedule, as the
-   freeze walk does. Use guard() and scoped_guard(). Move
-   cgroup_subtree_migrated() above the kernel-doc comment of
-   cgroup_migrate_execute().
- - Patch 7: drop cgroup_freeze_mutex, test cgroup_has_tasks(), and wake
-   tasks after dropping css_set_lock. Waking them under it made forks
-   elsewhere ten times slower at p99 while a big cgroup was frozen and
-   thawed.
- - Patch 8: mark the lockless read of the freezer flags in
-   cgroup.stat.local.
- - One space between sentences in comments.
-
-Earlier changes are in the v4 and v3 cover letters.
-
-v4: https://lore.kernel.org/r/20261209165525.3433580-1-shakeel.butt@linux.dev
-v3: https://lore.kernel.org/r/20261204184041.1489976-1-shakeel.butt@linux.dev
-v2: https://lore.kernel.org/r/20261130173425.4117363-1-shakeel.butt@linux.dev
-v1: https://lore.kernel.org/r/20261129183524.1052436-1-shakeel.butt@linux.dev
-
-Shakeel Butt (8):
-  cgroup: kill a child forked while cgroup.kill runs
-  cgroup: refuse cgroup.kill in invalid domain cgroups
-  cgroup/freezer: don't update the frozen state of removed cgroups
-  selftests/cgroup: test cgroup.kill in and below a threaded cgroup
-  cgroup: factor out cgroup_kn_break_active() and
-    cgroup_kn_unbreak_active()
-  cgroup: don't hold cgroup_mutex for cgroup.kill
-  cgroup/freezer: don't hold cgroup_mutex for cgroup.freeze
-  cgroup/freezer: keep the freezer state in cgroup->freezer.flags
-
- Documentation/admin-guide/cgroup-v2.rst    |  11 +-
- include/linux/cgroup-defs.h                |  51 ++-
- include/linux/cgroup.h                     |  13 +-
- kernel/cgroup/cgroup.c                     | 363 +++++++++++++++------
- kernel/cgroup/freezer.c                    | 295 ++++++++++++-----
- kernel/cgroup/legacy_freezer.c             |  22 +-
- tools/testing/selftests/cgroup/test_kill.c | 142 ++++++++
- 7 files changed, 703 insertions(+), 194 deletions(-)
-
-
-base-commit: c7b0cdea4a9603ab15e096a16bb15e75fab692b1
+diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
+index 01b7b6ae1a07..ae0ff2d7bd4b 100644
+--- a/include/linux/cgroup-defs.h
++++ b/include/linux/cgroup-defs.h
+@@ -543,10 +543,10 @@ struct cgroup {
+ 	int nr_threaded_children;	/* # of live threaded child cgroups */
+ 
+ 	/*
+-	 * Sequence number for cgroup.kill. Incremented with both cgroup_mutex
+-	 * and css_set_lock held. Readers hold either one.
++	 * Held for writing while cgroup.kill walks the cgroup's tasks, see
++	 * __cgroup_kill(). Writers hold cgroup_mutex.
+ 	 */
+-	unsigned int kill_seq;
++	seqcount_t kill_seq;
+ 
+ 	struct kernfs_node *kn;		/* cgroup kernfs entry */
+ 	struct cgroup_file procs_file;	/* handle for "cgroup.procs" */
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index aa745ca1853d..a5b2e418663b 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -2314,6 +2314,7 @@ static void init_cgroup_housekeeping(struct cgroup *cgrp)
+ 	INIT_LIST_HEAD(&cgrp->cset_links);
+ 	INIT_LIST_HEAD(&cgrp->pidlists);
+ 	mutex_init(&cgrp->pidlist_mutex);
++	seqcount_init(&cgrp->kill_seq);
+ 	cgrp->self.cgroup = cgrp;
+ 	cgrp->self.flags |= CSS_ONLINE;
+ 	cgrp->dom_cgrp = cgrp;
+@@ -4511,9 +4512,16 @@ static void __cgroup_kill(struct cgroup *cgrp)
+ 
+ 	lockdep_assert_held(&cgroup_mutex);
+ 
+-	spin_lock_irq(&css_set_lock);
+-	cgrp->kill_seq++;
+-	spin_unlock_irq(&css_set_lock);
++	/*
++	 * The walk can signal a forking parent after copy_process() passed its
++	 * fatal_signal_pending() check, and can pass the parent before the
++	 * child is linked. So hold kill_seq for writing during the walk:
++	 * cgroup_post_fork() kills the child if a walk was running when
++	 * cgroup_css_set_fork() sampled kill_seq, or if one started since. The
++	 * raw helpers don't require preemption to be off, which this walk
++	 * needs, and the readers never wait for the count to become even.
++	 */
++	raw_write_seqcount_begin(&cgrp->kill_seq);
+ 
+ 	css_task_iter_start(&cgrp->self, CSS_TASK_ITER_THREADED, &it);
+ 	while ((task = css_task_iter_next(&it))) {
+@@ -4528,6 +4536,8 @@ static void __cgroup_kill(struct cgroup *cgrp)
+ 		send_sig(SIGKILL, task, 0);
+ 	}
+ 	css_task_iter_end(&it);
++
++	raw_write_seqcount_end(&cgrp->kill_seq);
+ }
+ 
+ static void cgroup_kill(struct cgroup *cgrp)
+@@ -7163,7 +7173,7 @@ static int cgroup_css_set_fork(struct kernel_clone_args *kargs)
+ 	spin_lock_irq(&css_set_lock);
+ 	cset = task_css_set(current);
+ 	get_css_set(cset);
+-	kargs->kill_seq = cset->dfl_cgrp->kill_seq;
++	kargs->kill_seq = raw_seqcount_begin(&cset->dfl_cgrp->kill_seq);
+ 	spin_unlock_irq(&css_set_lock);
+ 
+ 	if (!(kargs->flags & CLONE_INTO_CGROUP)) {
+@@ -7227,7 +7237,7 @@ static int cgroup_css_set_fork(struct kernel_clone_args *kargs)
+ 
+ 	put_css_set(cset);
+ 	kargs->cgrp = dst_cgrp;
+-	kargs->kill_seq = dst_cgrp->kill_seq;
++	kargs->kill_seq = raw_seqcount_begin(&dst_cgrp->kill_seq);
+ 	return ret;
+ 
+ err:
+@@ -7347,7 +7357,7 @@ void cgroup_post_fork(struct task_struct *child,
+ 		      struct kernel_clone_args *kargs)
+ 	__releases(&cgroup_threadgroup_rwsem) __releases(&cgroup_mutex)
+ {
+-	unsigned int cgrp_kill_seq = 0;
++	bool kill_raced = false;
+ 	unsigned long cgrp_flags = 0;
+ 	bool kill = false;
+ 	struct cgroup_subsys *ss;
+@@ -7361,13 +7371,12 @@ void cgroup_post_fork(struct task_struct *child,
+ 
+ 	/* init tasks are special, only link regular threads */
+ 	if (likely(child->pid)) {
+-		if (kargs->cgrp) {
+-			cgrp_flags = kargs->cgrp->flags;
+-			cgrp_kill_seq = kargs->cgrp->kill_seq;
+-		} else {
+-			cgrp_flags = cset->dfl_cgrp->flags;
+-			cgrp_kill_seq = cset->dfl_cgrp->kill_seq;
+-		}
++		struct cgroup *cgrp = kargs->cgrp ?: cset->dfl_cgrp;
++
++		cgrp_flags = cgrp->flags;
++		/* see __cgroup_kill() */
++		kill_raced = read_seqcount_retry(&cgrp->kill_seq,
++						 kargs->kill_seq);
+ 
+ 		WARN_ON_ONCE(!list_empty(&child->cg_list));
+ 		css_set_add_nr_tasks(cset, 1);
+@@ -7402,7 +7411,7 @@ void cgroup_post_fork(struct task_struct *child,
+ 		 * child down right after we finished preparing it for
+ 		 * userspace.
+ 		 */
+-		kill = kargs->kill_seq != cgrp_kill_seq;
++		kill = kill_raced;
+ 	}
+ 
+ 	spin_unlock_irq(&css_set_lock);
 -- 
 2.53.1-Meta
 
