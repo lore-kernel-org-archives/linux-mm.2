@@ -1,101 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D276F606A31A
-	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 06:03:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0DFBC606A31A
+	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 06:41:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jd02nOzF
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gRxpN9lm
 Received: by kanga.kvack.org (Postfix)
-	id 51EF36B05B6; Sun, 20 Dec 2026 01:03:16 -0500 (EST)
+	id 109186B00EF; Sun, 20 Dec 2026 01:41:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4F5DB6B05B7; Sun, 20 Dec 2026 01:03:16 -0500 (EST)
+	id 0B9C96B05B0; Sun, 20 Dec 2026 01:41:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3BD9B6B05B8; Sun, 20 Dec 2026 01:03:16 -0500 (EST)
+	id EE9E66B05B1; Sun, 20 Dec 2026 01:41:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 0EF9C6B05B6
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 01:03:16 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 2E23040FFB
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 06:03:15 +0000 (UTC)
-X-FDA: 85563318750.11.7F3A6F0
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 84C7340009
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 06:03:13 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Jd02nOzF;
-	spf=pass (imf12.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id C67E86B00EF
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 01:41:47 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 6964B1A0F78
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 06:41:46 +0000 (UTC)
+X-FDA: 85563415812.29.A5CF971
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	by imf08.hostedemail.com (Postfix) with ESMTP id AF7E9160004
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 06:41:44 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=gRxpN9lm;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf08.hostedemail.com: domain of wujianyue000@gmail.com designates 209.85.214.174 as permitted sender) smtp.mailfrom=wujianyue000@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797746593;
-	b=0q0ce09kWEuX4BqWi73L9a+624PjT7iUJZqjSC5jiCGsxzbWbDl0HRAIsJ9PePXFfWDuSH
-	JImCne1kUs0+9ELvIFRjhnIYYIga6WGewy3hc/iHRMg1ZODS0UnYtA5n0YyphDUIphWa+g
-	tj5nbZzFRJkXaVmlYvOVN4ht/omSCNQ=
+	t=1797748904;
+	b=OtAHz/ySS5sq/0rfxhlHDMBzpfUvGJfqLTpkYmR6UdMSUY4vEP5+bCYUDfJxtp4p8D8mNC
+	rQKtTeNuTPDXIljIFKMj9Rhtpw7RO2GgRwBP6PIHMEtyevWigwz1od+McayBCEexC56uH+
+	0XpPoB/2EJFGrrMyE699oBXlUbH86AU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797746593;
+	s=arc-20220608; t=1797748904;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=eZH0gA2bvzyUu0YQjw4rLG+2jN/r3Tw6OiK6PJy87vM=;
-	b=Ez9MOMo77GhGIPpYuer47vEyr+7ZnPjYgf7TOcdwnmn5DPMZz7h0WnPvooBSbVqPqd0g14
-	p17XJKxSrFoXO0OxGCpTvUSf+ddPSJGKVKrHpqTUxDDqUgtJ1g21KIKA6gYgofUSnjN72v
-	qs/6udO/Nqv8jLFrvO14m+6nSaOR57E=
+	 in-reply-to:references:dkim-signature;
+	bh=qXoL3QFiCH5dlGzzz6U578Igw8moqbvXf5ZukANviuI=;
+	b=FZhxfA1WF650OcV0lq+/uGYRQ+lG3z2irMuAa5FxipoqZgo5+LB6no5OMWJk/ZZBXcU5D4
+	FvMMJvwjityTod1nQwaKJ7Lmo8NFh8xloN+Uj8LwGC5yjUMeYG4njSK/FMoS3ndrty4rrY
+	rUYz8oxqIZfnwNXNhgCUqAaT6qlo7MM=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Jd02nOzF;
-	spf=pass (imf12.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CF1344088E;
-	Sun, 20 Dec 2026 06:03:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50A841F000D9;
-	Sun, 20 Dec 2026 06:03:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797746592;
-	bh=eZH0gA2bvzyUu0YQjw4rLG+2jN/r3Tw6OiK6PJy87vM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Jd02nOzFtwV5eqZg4mBsMkaHSj22Obw+llyhF5ToEK16NxEwInPTuuoDRDOg1H85I
-	 OqSXFF2sWf54a/Lq4wpSzJCCrzKdgB9/DDrPDj3kakOGW9wErap5bwzBIjF1xfzE0G
-	 Zoa1vhDhwiB5C0HzJwlXfn/rpkx1Y9Kd1bKwGmbUmZJGmF9K3d3bT5uqP9gcm0Qh4/
-	 aIEjIq+dF2wE12ZjIknIZD/wXzj3RFKdBFkLtmJDYxNhVIOq3En6CtnIi6ay/tRyii
-	 6JP+cvZNR3X6UXSccrWi6jdTQD5iA+ycIMMHH5IVa+0wN7O5KyU2gvrbVx/v079Gpw
-	 fI9XCwBYiFqyQ==
-From: "Barry Song (Xiaomi)" <baohua@kernel.org>
-To: akpm@linux-foundation.org,
-	linux-mm@kvack.org
-Cc: kasong@tencent.com,
-	hannes@cmpxchg.org,
-	qi.zheng@linux.dev,
-	shakeel.butt@linux.dev,
-	axelrasmussen@google.com,
-	baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,
-	mhocko@kernel.org,
-	wangzicheng@honor.com,
-	ridong.chen@linux.dev,
-	hanchuanhua802@gmail.com,
-	"Barry Song (Xiaomi)" <baohua@kernel.org>
-Subject: [RFC PATCH 6/6] mm/mglru: track folio accesses across memcg boundaries
-Date: Sun, 20 Dec 2026 14:02:45 +0800
-Message-Id: <20261220060245.11903-7-baohua@kernel.org>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <20261220060245.11903-1-baohua@kernel.org>
-References: <20261220060245.11903-1-baohua@kernel.org>
+	imf08.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=gRxpN9lm;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf08.hostedemail.com: domain of wujianyue000@gmail.com designates 209.85.214.174 as permitted sender) smtp.mailfrom=wujianyue000@gmail.com
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f066274caeso18371465ad.2
+        for <linux-mm@kvack.org>; Sat, 19 Dec 2026 22:41:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797748903; x=1798353703; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qXoL3QFiCH5dlGzzz6U578Igw8moqbvXf5ZukANviuI=;
+        b=gRxpN9lmvIG48o4PMGZ8vWyEWwMDnDoBUvsxGudj9lpjf62mc48mDYmt94VzmGm9Ea
+         vrP9+paurnpzdSDoxgyBV1N2sZPZVIRPO5kBsmZdKuhLNsMljwoeOGLuCSABwNtYBRa6
+         jHEWHcswyIaXKTATVU11Orwyii06UTWbtf7eyzYmW9MV6d74fUTlPL1tsyHFX34HdStS
+         6bFXG/O4wVYg3l3k7hIOaxMa3ptU0FSJ/1LDEiQOykcjRpvfqsdAXXzsLbkNZr3nEUHv
+         iY6Xxytp7o5NQV7MQa2ZjZXEUMPqjsXLFt+3jzCovtU5uvUsLQx5vNsgwHyr9xavPwOJ
+         GifA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797748903; x=1798353703;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qXoL3QFiCH5dlGzzz6U578Igw8moqbvXf5ZukANviuI=;
+        b=cxC5TlGus2fCp6nnueKF6oQT6HLFoAtyHRp6R08BD2vL215Isa7BjZ3LCkNCrIaM17
+         IC+SGr3dem7OojQ39qREREhyh+TcSu0rUG/3Zy/p4w5yQTHQr/ATM7yX4j4rQQg0WbpR
+         BvRr1DPyYsYRhldiZVlfrN5bSqPeQdFAOLZtVt0DX23VbTkfUz7Fn/BuUF6IIaDltwfw
+         DiAKxtZJSHDh2tckI4YGXpCJznfRmnjOGB/3lR+t39QtMBz/gXQ2S2onqbEx/M9SJMwJ
+         AplGRrQPWRzBo2pb1nTlNL9LKaHcHVForHYRR/mYd4VQQ5RJTWcbXD8Nl1mf2cuWNV5c
+         rPfA==
+X-Forwarded-Encrypted: i=1; AL+hErHde/avaXGI8dcM39A2zq0bdbkpT1h8yIafFoaOfU/b5qfIaGkBfKGrDZQB70/3MheoF85wldTW8w==@kvack.org
+X-Gm-Message-State: AB4q+uFg/Di0neGKwYQaQN3KdA0dP7NIVO4cGgCC80nxSn6CrTPQOX/w
+	uE/g8pwQ/nVyisIS7XBvUePzv4xADVnYd7INe+76ReJQPgSbzbhrAs6y
+X-Gm-Gg: AZFdTZf4jkY7mub8AjEjU1hW2+tIX7jxDOarN3dHVXDhW14FvhKxNq/fV8JXFinxMxI
+	dU+VZoNyvPQe1kSxAumJpLVOn3uQol7P9yPbLjscxg4CVI3QrCRzwmTNdRxK1cL9w4YGZZoTCYu
+	jgSBYTs+QSROKHFa11I7K6uuTBxbXxDw0k3/Dr+pPdDu+Cnqt3IB6wCud9gApViI89pr24tf/4W
+	aAirT2NirrBExIcSG6b0Jcp8yAxIvzNnm1S/nHgQaT4HECOwE2CuUA/U5frpq5WO0zJ1UloFK6+
+	1WdZh60eJKFWdR88IFzlvqcNTXts4nPN/WxInNAhWZJiQHve7D0U9tY816dengXKPcx3GfAy5sp
+	HHFFQAj8+hWxhwzxVyLdLXVbx3ZxIzDfVaQBmRxh45kkgaqBOvU5ASkQmA5ZjizxJawQpKAt2N1
+	dz7VSa/fHT9QB3dFX60QFmFHHH7pdVBdr5Pg/qjeV8Z52NJrT7qxvvhi9938E94OeQF5arfnYPA
+	Vlnh+ZsJI4wEa8rQf+kk1i5TsApBujEEgNLZAlxZoYXst8Guy5GdohPak6S1OhvgEvGOYlBTuI9
+	zU5NKK0y171tCyogjb1y8ZvNOmPx7fdal24u7AvVpf3UKfy6+KX/Sq7PMX7QAIW24+yS+WnV2nY
+	8aW5OcQYLFVtU5dNkNkOyNeM=
+X-Received: by 2002:a17:903:2983:b0:2db:733c:fd1f with SMTP id d9443c01a7336-2f58f947332mr27433505ad.8.1797748903518;
+        Sat, 19 Dec 2026 22:41:43 -0800 (PST)
+Received: from NV-J4GCB44.nvidia.com ([103.74.125.162])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a52c7ebsm21584505ad.73.2026.12.19.22.41.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 22:41:41 -0800 (PST)
+From: Jianyue Wu <wujianyue000@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>
+Cc: Jianyue Wu <wujianyue000@gmail.com>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	linux-mm@kvack.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] mm/swap: skip swap areas without a block device for hibernation
+Date: Sun, 20 Dec 2026 14:41:06 +0800
+Message-ID: <20261220064108.9457-1-wujianyue000@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 84C7340009
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: yor69nxq1kgixctg5kx3wt6i1used4xb
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797746593-278174
-X-HE-Meta: U2FsdGVkX1/G2FC3eg+/qirvs9enbmxoYNvibMmoqFzMO9AO4knNqC88tPap/mYPVAgi6bFFLtW1GbGGgrT+NFjyM7yoYsm7dBWY/kNeKCCdjpdL5QQ6EvE7qYm0c+44vI1bP2ossuWX9YmhABizP0M4y2zvzoBYTaHebqMW08+fustPjkaJ9yggWwFT85pLlB4UPuvqU6SKCCvq9FQPll+sijd0y/E0tiF3ZxovJAdc73Cl5K4ZsIE7qFpU0sNy70182yYs4Y89HS13tM8zjJ3Ue6Qt1mwtp5axF5TEp1Ca2RmtZrtxJz6yc2U2GN/tnkxD0qX506RlOl1e93VAeHHdB1hH9BoEXroS/wDAIxNXUCiTaazPRBOZ8KQEYCPHV4/lSsKGj0pd9nDoYG/9OGB+Q+hrJ075eLEPwOdHpLzNX39lRVJYcFEeASAcViIERghfdR6LycH25+EMdEaTVU1GtfZe4ScRvsOGbwyQuRQoIx0adW93p1vehBjwOvmmmQbto0xOwk0/X5tUSdl7d+EwCVGM3PaBc70gIpMJvZ8+nr3AzfDc2tmQIGd1z9cLvy3LpnySOLbWcf6G5n4UcBZ+pAwSQHCYTL5fdoU/FWX8HVUlxfhx3W/5BtSSgXZzGEsR7Di26MldQUkriLn1Mioxqd/JASfCg8mL9US1s4NanXv22Bxy27svAlROjkm1LO3EWPebOaMys3gSItIhqnsqKUodnau682IKd7HLOnZ6liIm/kDk3KvsckyhcrPUy1VJuzCg9X+QaRfllWU592y4xVTPBhXry8VUsOJWrdIMdGvPYbu+93Nra+nUry17B3fIBUlUdtQUymMeCgDrwalQ/b7Ny4dF4oDzB+lzvHwLUvDoj9+uVXvoSKGi4z41i4y9lRgNB8Zn9PgKdKpXTbJ88meyzXFQuR8a3OFHX6lieRVdaSRIkQJXXEE+LLcXLl9BJmx7xYvGbK3LZPr
- eGqzZFhV
- yTwNSuu8LQHdXXY7cLt6+8vW/eWqKozM6y1M7ygsC5kIl01EsccLKVTDUuHG/1kU7AQSyGACYny3N30w8M9Y8Jvt7L44RMJrQZ/uqQDOJl7+ZENFU5stPpdhQjAUadxvIKPEQiBj2yVHtPRlqwbam4YzYRejt0HOrupSz5X5wyUXsxpjfJm4nVTPnD/xskMdtRS6URiGPkTZnCJr4Fg2K9nx1dxDpZ+b+YPR72oL7cG1FHsXiPyNPG9fOvACI3E53Tq/b+GB06PJolgD+WVeUQDa7ssyynJ123PEyyc1sRriSMmPsBfon3SwB/KrUijo3iRMkWEAJoe3nhe6ZcTU9txDJBjLAr9dJpwTtdARF5TgpsDeEvG5KE5QW5AANDVQ1C7UcEGtcu9auXOzGmvdnG6mtxctVnx11JdWFFBqAY0EM+98KqM3gqVoDiSxxBT3fMG69++yi5hBleSGzdU1GYcLWEA==
+X-Rspamd-Queue-Id: AF7E9160004
+X-Stat-Signature: uhkwx7xfz18krtroxnh1o8hgnmupd3km
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797748904-606511
+X-HE-Meta: U2FsdGVkX1+TTGsYvlI5ELSP9MUIWpVnUj+e8Tel6SeGXnimj772WvML49te40KAo7ZB2GJc+yDbm6gLXoyh9uyyMRn8Eq2aYAU/z8uUyA54PSL3etoCQgJ729J8YEJLEsYF27pm5hh5bhU8TOfZPuBmtpaqypZVknjyqfFtob/nBBY6mqQI+IaWZWeGYZJ9BP2mPr88OA9z2Tvsf6nc2wcRbBF9josbwO1SxA2t602BF6HL1q8+Ilu00I5zUjyJ3zshk7NtgyYSUHeHzUxyVdVoXpiCdymiQo+/1OkWf8Qk7aB6bBfpoH0EozNfgM34VCi4M8jnet93j672mOIUgs54m/VxLO4gfg2GotL6gafbhebWbFLHQMIwN10aSXkuMTquLO8SltCxLktqtyWpye6qkXZSMlcS/rWOhTtqOgjMNzYoOWHqqoH1Tjq64j1IPLHwy65RbDz/PED8HY/ljzGaSz4mc3M7QyBF9ZvS9QhvM78M7ZxtpswEbngNbgxTVdSJFu3vkAdSmC6mvvFjVqJ+BfdfnnprtgS1wK8SwF0pq2piFSRH1UOeajYdcnti+vLendn+0kUr7YX932jORqiC+ytfwN0b+JHMPFVuW9FVcU7FLhaWwqJ/liAp5fi21EAyhvCw/EKa0gPyWFd6d7Pst4f/MdDA3SZe0jCUf2fQBXuzos4W2MRinuQwuFdWBTW6L2PhnwZRbr6GoKRJ1gLoNMOx9gzYzoQEbTXWXQGjBPwtVfuP5pQL6sVW7MLaNtPmSFB6rsnDMrZ4xTT83ebhsMfoMSibtt1B1NsolUfOi5NRlgC8VrDtgvv/JjIC4UQT7ei0T1G4x/0uCJ2yGcxsx0qAknE2E/XyZVRqBURvcH61nB86zqzE0WZrMUXklJkp1xdt/C/DdYwAop2HFy3E/9uTeaD5sEpHEK+d/G44rwQwcL08qdMMLNvLHa6L4bxfaIOvJ1WDEsGGPwB
+ bMaTMQyW
+ Cg24WEln/xCEBBXvtlMcmPcvU7PpWHj0N8Ue0ATSAlIXmqc15jSTFkyKs3yhIV7FphUK89Ko7CI3KJ19WobRU+SjTlrdLUfvJwAEokx9W52QcM1lOCWHfpqnnM/neFuUrgsrFW4NhfiXkgk35hZpublbOO9Bzf7ztzUq8WcJcx7wc2cv+mbSm4MDvcXikCUe3kWMre1raGewFyox707p+CvBHUhGxL4IN5DweUb1BJxIiquCN34UNPrKyvLBcgxSOWk8cm2C42bM+vxi8cTcU7twsojYSGJ2+V1DM2WlBIFmodMqfz/sxyjkd84UWh7PyDLjWGpbFvQFi2PZqYvXNDKBeZfmDLPHKF+jkfAD2sEfWIHmK1zPCpEZVu5+dR6RX/loeoS3LvEoZYf7kL5X/RKTTX0dwELzsZeqTwZq29KH7Ivoo6vqc8Gw+RnzLAYM0UHj186TTG8x/omN8kds8ZU36aGyuS9deljVGNX45eN3kEpl31IloGSqKOn6LgdfHTDyZwrrawxCNa1MMpl10ZAJ0DrjL32JxzMNBtInr8uuegwucBrxlGmBxi3tZAxuRJmQX+9D5SogboDdgZr1x9ffor0AyTQr4riHwX77uX5lUxo2++/yWgZge103/TFuFzt/wEZ63A5ByYvEv9jRQx2ZeXrKa2XTvEj/soDkQc6G+jvzazdVzsMt0wg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,143 +133,63 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Shared libraries are commonly mapped by hundreds of processes
-belonging to different memcgs, especially on Android. A single
-file-backed folio can therefore have hundreds or even thousands
-of mappings, while being charged to only one memcg.
+Attempting to hibernate a system with an active swapfile on a network
+filesystem (such as NFS or SMB) crashes the kernel with a NULL pointer
+dereference.
 
-Currently, MGLRU skips such folios when walking page tables of
-other memcgs, missing opportunities to discover their accesses
-through efficient page table scanning. When these folios later
-become eviction candidates in their owning memcg, MGLRU may have
-to resort to expensive rmap walks to discover their accesses.
-The cost can be substantial for heavily mapped folios.
+Network-backed swapfiles have no underlying block device, so
+claim_swapfile() leaves sis->bdev as NULL. Both find_first_swap() and
+__find_hibernation_swap_type() dereference sis->bdev->bd_dev for every
+SWP_WRITEOK swap area. With an active NFSv4 swapfile on an unpatched
+kernel, automatic hibernation crashes in find_first_swap() and
+SNAPSHOT_SET_SWAP_AREA crashes in __find_hibernation_swap_type() when
+the NFS swapfile precedes a valid block swap device:
 
-With the frequency-guided promotion infrastructure, access
-tracking no longer needs to be restricted to the memcg being
-scanned, as long as updates to cross-memcg folios are not batched
-into the current walk's lruvec.
+  BUG: kernel NULL pointer dereference, address: 0000000000000034
+  RIP: 0010:find_first_swap+0x64/0x80
 
-Allow get_pfn_folio() to return cross-memcg folios and pass NULL
-as the walk argument to walk_update_folio() for these folios.
-This falls back to folio_inc_lru_refs(), which handles promotion
-and accounting against the folio's own lruvec.
+  BUG: kernel NULL pointer dereference, address: 0000000000000034
+  RIP: 0010:__find_hibernation_swap_type.part.0+0x2e/0x70
 
-This allows MGLRU to better exploit the efficiency and spatial
-locality of page table walks across memcg boundaries, potentially
-avoiding expensive rmap walks for widely shared folios.
+Skip active swap areas with sis->bdev == NULL in both lookup helpers.
+Regular swapfiles on block-backed filesystems remain eligible because
+their sis->bdev is non-NULL.
 
-Retain batched updates for same-memcg folios.
+Verified with an in-kernel loopback NFSv4 swapfile:
+- NFS swapfile only: automatic test_resume returns -ENODEV without oops.
+- NFS swapfile before /dev/vda: SNAPSHOT_SET_SWAP_AREA succeeds on
+  /dev/vda, and automatic test_resume skips the NFS swapfile and completes
+  snapshot write and restore on /dev/vda.
 
-Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+Fixes: 21bd900572f3 ("mm: split swap_type_of")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
 ---
- mm/vmscan.c | 23 ++++++++++++++---------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+ mm/swapfile.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 9c422f7594de..300d822c407f 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -3792,7 +3792,7 @@ static unsigned long get_pmd_pfn(pmd_t pmd, struct vm_area_struct *vma, unsigned
- }
+diff --git a/mm/swapfile.c b/mm/swapfile.c
+index 697ee88f7010..b3dfe68d81f7 100644
+--- a/mm/swapfile.c
++++ b/mm/swapfile.c
+@@ -2308,7 +2308,7 @@ static int __find_hibernation_swap_type(dev_t device, sector_t offset)
+ 	for (type = 0; type < nr_swapfiles; type++) {
+ 		struct swap_info_struct *sis = swap_info[type];
  
- static struct folio *get_pfn_folio(unsigned long pfn, struct mem_cgroup *memcg,
--				   struct pglist_data *pgdat)
-+		struct pglist_data *pgdat, bool *cross_memcg)
- {
- 	struct folio *folio = pfn_folio(pfn);
- 
-@@ -3802,8 +3802,7 @@ static struct folio *get_pfn_folio(unsigned long pfn, struct mem_cgroup *memcg,
- 	if (folio_nid(folio) != pgdat->node_id)
- 		return NULL;
- 
--	if (folio_memcg(folio) != memcg)
--		folio = NULL;
-+	*cross_memcg = folio_memcg(folio) != memcg;
- 
- 	return folio;
- }
-@@ -3872,6 +3871,7 @@ static bool walk_pte_range(pmd_t *pmd, unsigned long start, unsigned long end,
- 	lazy_mmu_mode_enable();
- restart:
- 	for (i = pte_index(start), addr = start; addr != end; i += nr, addr += nr * PAGE_SIZE) {
-+		bool cross_memcg;
- 		unsigned long pfn;
- 		struct folio *folio;
- 		pte_t *cur_pte = pte + i;
-@@ -3885,7 +3885,7 @@ static bool walk_pte_range(pmd_t *pmd, unsigned long start, unsigned long end,
- 		if (pfn == -1)
+-		if (!(sis->flags & SWP_WRITEOK))
++		if (!(sis->flags & SWP_WRITEOK) || !sis->bdev)
  			continue;
  
--		folio = get_pfn_folio(pfn, memcg, pgdat);
-+		folio = get_pfn_folio(pfn, memcg, pgdat, &cross_memcg);
- 		if (!folio)
+ 		if (device == sis->bdev->bd_dev) {
+@@ -2495,7 +2495,7 @@ int find_first_swap(dev_t *device)
+ 	for (type = 0; type < nr_swapfiles; type++) {
+ 		struct swap_info_struct *sis = swap_info[type];
+ 
+-		if (!(sis->flags & SWP_WRITEOK))
++		if (!(sis->flags & SWP_WRITEOK) || !sis->bdev)
  			continue;
- 
-@@ -3901,7 +3901,8 @@ static bool walk_pte_range(pmd_t *pmd, unsigned long start, unsigned long end,
- 		if (!test_and_clear_young_ptes_notify(args->vma, addr, cur_pte, nr))
- 			continue;
- 
--		walk_update_folio(walk, args->vma, walk->lruvec, folio, pte_dirty(ptent));
-+		walk_update_folio(cross_memcg ? NULL : walk, args->vma, walk->lruvec,
-+				  folio, pte_dirty(ptent));
- 
- 		young += nr;
- 		walk->mm_stats[MM_LEAF_YOUNG] += nr;
-@@ -3951,6 +3952,7 @@ static void walk_pmd_range_locked(pud_t *pud, unsigned long addr, struct vm_area
- 	lazy_mmu_mode_enable();
- 
- 	do {
-+		bool cross_memcg;
- 		unsigned long pfn;
- 		struct folio *folio;
- 
-@@ -3971,14 +3973,15 @@ static void walk_pmd_range_locked(pud_t *pud, unsigned long addr, struct vm_area
- 		if (pfn == -1)
- 			goto next;
- 
--		folio = get_pfn_folio(pfn, memcg, pgdat);
-+		folio = get_pfn_folio(pfn, memcg, pgdat, &cross_memcg);
- 		if (!folio)
- 			goto next;
- 
- 		if (!pmdp_test_and_clear_young_notify(vma, addr, pmd + i))
- 			goto next;
- 
--		walk_update_folio(walk, vma, walk->lruvec, folio, pmd_dirty(pmd[i]));
-+		walk_update_folio(cross_memcg ? NULL : walk, vma, walk->lruvec,
-+				  folio, pmd_dirty(pmd[i]));
- 
- 		walk->mm_stats[MM_LEAF_YOUNG]++;
- next:
-@@ -4623,6 +4626,7 @@ bool lru_gen_look_around(struct page_vma_mapped_walk *pvmw, unsigned int nr)
- 
- 	for (i = 0, addr = start; addr != end;
- 	     i += nr, pte += nr, addr += nr * PAGE_SIZE) {
-+		bool cross_memcg;
- 		unsigned long pfn;
- 		pte_t ptent = ptep_get(pte);
- 
-@@ -4631,7 +4635,7 @@ bool lru_gen_look_around(struct page_vma_mapped_walk *pvmw, unsigned int nr)
- 		if (pfn == -1)
- 			continue;
- 
--		folio = get_pfn_folio(pfn, memcg, pgdat);
-+		folio = get_pfn_folio(pfn, memcg, pgdat, &cross_memcg);
- 		if (!folio)
- 			continue;
- 
-@@ -4645,7 +4649,8 @@ bool lru_gen_look_around(struct page_vma_mapped_walk *pvmw, unsigned int nr)
- 		if (!test_and_clear_young_ptes_notify(vma, addr, pte, nr))
- 			continue;
- 
--		walk_update_folio(walk, vma, lruvec, folio, pte_dirty(ptent));
-+		walk_update_folio(cross_memcg ? NULL : walk, vma, lruvec,
-+				  folio, pte_dirty(ptent));
- 
- 		young += nr;
- 	}
+ 		*device = sis->bdev->bd_dev;
+ 		spin_unlock(&swap_lock);
 -- 
-2.39.3 (Apple Git-146)
-
+2.43.0
 
