@@ -1,126 +1,107 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1ED3F606A334
-	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 13:39:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35CEB606A31A
+	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 13:44:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=BFye/N0d
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gsXKZO8T
 Received: by kanga.kvack.org (Postfix)
-	id 29FB76B05B1; Sun, 20 Dec 2026 08:39:06 -0500 (EST)
+	id 457DB6B05B3; Sun, 20 Dec 2026 08:44:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2500A6B05B2; Sun, 20 Dec 2026 08:39:06 -0500 (EST)
+	id 408196B05B4; Sun, 20 Dec 2026 08:44:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0F1ED6B05B3; Sun, 20 Dec 2026 08:39:06 -0500 (EST)
+	id 2F75D6B05B5; Sun, 20 Dec 2026 08:44:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id D4AD76B05B1
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 08:39:05 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 3D53BC11B3
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 13:39:05 +0000 (UTC)
-X-FDA: 85564467450.02.F318699
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	by imf31.hostedemail.com (Postfix) with ESMTP id C60F12000B
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 13:39:02 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b="BFye/N0d";
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf31.hostedemail.com: domain of sunjunchao@bytedance.com designates 209.85.214.169 as permitted sender) smtp.mailfrom=sunjunchao@bytedance.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 0F9B46B05B3
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 08:44:13 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id C9B9A1210EC
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 13:44:10 +0000 (UTC)
+X-FDA: 85564480260.07.ADD67C1
+Received: from mail-ej1-f71.google.com (mail-ej1-f71.google.com [209.85.218.71])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 11A1014000E
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 13:44:08 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=gsXKZO8T;
+	spf=pass (imf23.hostedemail.com: domain of 3ptsnawYKCF0BGD89MBJJBG9.7JHGDIPS-HHFQ57F.JMB@flex--glider.bounces.google.com designates 209.85.218.71 as permitted sender) smtp.mailfrom=3ptsnawYKCF0BGD89MBJJBG9.7JHGDIPS-HHFQ57F.JMB@flex--glider.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797773943;
-	b=FemFO//jdzTLBLVMdJcmg4DKtmG5DOTxo/h+ZPqnEZ+SG2bTiqNi7ZU3lPwBl+3ZJnOkm+
-	ffIgdqOchPHmX66/gnUowHNZl+bVmEdjSy0Pcm2lWT7CFJdlQVFvsAh5ap5Lkh4kEE/c8O
-	PIq6OQSs0TYi2awlyzt3RULXpEnRr2Y=
+	t=1797774249;
+	b=HtGLf1Cd+da5jg7JtSKhM0d52deSrgY5bTMz9zVCqvVHEMo9K34m1G6qnaIfnFgSa6OkqM
+	ImdZ/HW2wTf/8hNgqMrnaR5Hz2sQPGs/GI5P2mAgJtgLXuI5m2hf4sEBuhy6RBLHbo8t2A
+	blBVOfS26zvckbdjAGW+ColI8bVtUUs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797773943;
+	s=arc-20220608; t=1797774249;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=7rV8Q2N9G0pQ5101pdpRtGGyIvGocOZTgHNyZhmaCgk=;
-	b=Y9BYXCIM49ldhQM/a5a6hZjPZigrcwJLwt9KH1gFOZY/9PwAU3m8NaF7YjOKn8wDYnC7Xp
-	R3YA7hdA0iBwMHXLBXPVbN3dBkYn5P9NCK8QJgljxbvnQVZHewgZlWHrWO936LuLTSyprm
-	vHLjwHBqr9zS7gP3XWyEDLXHEXdc7sk=
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=zPzaaLIbbqfKst/IBV/dS3tenEIJhkfZ7GixJCCxZeo=;
+	b=WFBIDy7bUezyBrBufI9JcMBSc1XESjceQZA0N2/G+3PRu+eHjeJ+mbQ/g6AEzPRz8kPE+1
+	KAu/5xeiQSwZwn7wZmOG2MZhbMM7c0TDjBAIL+IpmlkO3Kt7/pHJ48kIvN7Q87KU/97Gj0
+	K5hy8CT/a6SO3mgubIF8yntNbee57+Q=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b="BFye/N0d";
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf31.hostedemail.com: domain of sunjunchao@bytedance.com designates 209.85.214.169 as permitted sender) smtp.mailfrom=sunjunchao@bytedance.com
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f066274caeso19141745ad.2
-        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 05:39:02 -0800 (PST)
+	imf23.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=gsXKZO8T;
+	spf=pass (imf23.hostedemail.com: domain of 3ptsnawYKCF0BGD89MBJJBG9.7JHGDIPS-HHFQ57F.JMB@flex--glider.bounces.google.com designates 209.85.218.71 as permitted sender) smtp.mailfrom=3ptsnawYKCF0BGD89MBJJBG9.7JHGDIPS-HHFQ57F.JMB@flex--glider.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-ej1-f71.google.com with SMTP id a640c23a62f3a-c59aaf4f37eso34762266b.3
+        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 05:44:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797773941; x=1798378741; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7rV8Q2N9G0pQ5101pdpRtGGyIvGocOZTgHNyZhmaCgk=;
-        b=BFye/N0dfxQ5lcAHXWWLdizabevkDFxz6mn8l6Rw+63q0JT4iCm0IXb4Ihrps8tqub
-         tG6sy5YXV+K/qk5QDb3RYafpIV3s3o+CFMKhectcl0bE+y+5YVXt0/csdkKPEATL3a87
-         Ftctd5gt7qTEAM0TBOqqrVnhz7ZffnMWgnxxyIRGj5BuPHtsVdh4qPtfLlvqljN+Qc2/
-         Ef2L1cydP0UDkIngW1OevzPW8Y/a2+0FrNOwssziNQn5DmEfKJA0ygmaQ6hlDGiQVtRm
-         J+q6oFYez956pomWRlOcgDpMrc9tgnBRE3BMo02u8IXgVfP1H4dtUWG5ToZXeyiYWoEQ
-         97HQ==
+        d=google.com; s=20260707; t=1797774247; x=1798379047; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zPzaaLIbbqfKst/IBV/dS3tenEIJhkfZ7GixJCCxZeo=;
+        b=gsXKZO8TN3e0L0hB1Yv8cHSLM1qW0mvG2CX7JlSWhIiQE9Ua7uHYF82Kk3ZuQSGbTV
+         M/NLbsdLlFaBOEBWnYnQr45W/GYOjQGjc6OCER/ABvxVIVf/cMacc9C6stTJNyG4fgXd
+         6961crHPvssETD47eVzejJcf+MMXvML5SU+FQIwImRk+IN3o5aajKntPAGAFGIzxrbFO
+         F7szBgW6rczhiYo5GGoDBxNyppVdQ9Ptlt0dw+Xd+mUb957tCuJUVjP5+HdKsuFWM++F
+         XMNK/PlLBkzWS1ON9K3lUOtQsiQgoZrKHdJULXVxLapFrmvljIWIVxybj6cSrTWKiB27
+         q1sg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797773941; x=1798378741;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7rV8Q2N9G0pQ5101pdpRtGGyIvGocOZTgHNyZhmaCgk=;
-        b=ZxEkxa2CY/57+kX1MGhR5dBL1F93new4gsR6qsjJukMagkiJY3hFd0KxSthYq5gWG5
-         2aCkKPHahifCkjO9/Bb4IodcaxCaiHp58mQ5/kUEaR3UA14FOT5+gwKTcb9w3M/XeD8t
-         bN4SPYY5rvTUmb6YLO6/OhQmSJ1MF109n2NElBEhcxojq8ug2vU8oVOwOsxkYP7WSxJE
-         PPwzFM7m/gMueUF1UbY+G84gd+3Ce7gARVtXWplWr/ft+Nh7Qo6tjqfy23s0eW0snZ/M
-         wnfSGRgpjl8QotzmcgGHmJ5DzHRVnAs1JYcgjUgxHLIfhV/1C8QYxKFOC1tyoxXXaaIC
-         /Ojw==
-X-Forwarded-Encrypted: i=1; AL+hErFCok/ohBGwzKkNinW+UkCQOhPw4YrQeImqRcVbPulAeEYCXdigx5PBXQyS/UNmd0GyufJgylZsbQ==@kvack.org
-X-Gm-Message-State: AB4q+uE8vMuzQ9b8Tqqr6J9eN25uwxWfplgKx1cMExwtRrz2QM28IO2x
-	MykSXnmZQIHvSmhpusfNWdGkKr8wc5NasbFi+2vmBeWAmcX6MLJla1ZUwQFLkHlI5qU=
-X-Gm-Gg: AZFdTZeBNkOkCFotCM/MPBL0dQHfsvNraOXug0Qd81LzponQS5hEogHx0HeD0VEq1qD
-	7aU8DqilvSNzFlcxIF5HwoPlEJWslYnzK4uJVU7mg8MeS/wjwpMBHjCl3ngW/BzoWJn+KpjWqBP
-	Oqt4R02JOyoM0ZPDcAk1MGGRVbF/IhUEVBH5LECSTJscDuCoFVcEOMy+IjF1W/cAHk/ldpRl7f4
-	quNMDVK/Rv8SFvZMctbdtj7i/crJKOgsrbDkDR24FzNAh3eMtuglmxXbxaI//eCbGU1fisT8U6g
-	eFDBPB0M/GxJSu3vSc7Bx235Efrzg/7TkFK2BX6pHhAwTmxfScumQV3AUTkqn5tzBzNzrgFmC1y
-	Vb3WTVNPrg7UEuP3SvFMmJ4WJK6RO1kGfgPTOYqIucfyx9+qLgimS4pY6SblUuP1tWgoiYdz+MU
-	rcPiJ4hjltTwzX9xi8nQ0hgwRKxR5/3S6jmhlKAtilVCqdDE0fARRn4m4acnwdHzAemjp3Allhw
-	yX9Cg28H5oVChEgAfEg2zwOJA2ZT+VgdwGsQcWKSO+EB6yYyEHMrPXjJAxGLO7llxIKXv6dvp5a
-	r6PlCl8su5iYX8zT/s7iEcfwnDEZ3uHRFzPOCdshfBqWMABc/wnh3rr2qA==
-X-Received: by 2002:a17:902:ecca:b0:2f5:96ef:d09 with SMTP id d9443c01a7336-2f596ef0e16mr34718705ad.4.1797773941374;
-        Sun, 20 Dec 2026 05:39:01 -0800 (PST)
-Received: from localhost ([116.132.239.218])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f722b71a38sm7703565ad.48.2026.12.20.05.38.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 05:39:00 -0800 (PST)
-From: Julian Sun <sunjunchao@bytedance.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>,
-	Matthew Wilcox <willy@infradead.org>,
-	Douglas Anderson <dianders@chromium.org>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Alistair Popple <apopple@nvidia.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Gregory Price <gourry@gourry.net>,
-	Matthew Brost <matthew.brost@intel.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] mm: migrate: avoid blocking in buffer_migrate_lock_buffers() for MIGRATE_SYNC_LIGHT
-Date: Sun, 20 Dec 2026 21:38:56 +0800
-Message-Id: <20261220133856.3478257-1-sunjunchao@bytedance.com>
-X-Mailer: git-send-email 2.39.5
+        d=1e100.net; s=20260707; t=1797774247; x=1798379047;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zPzaaLIbbqfKst/IBV/dS3tenEIJhkfZ7GixJCCxZeo=;
+        b=Z7FKiWfCXto6BYnBEXKFogmo976XARYM0W5jhRadoqh/KAIhuzzHJyhrmIosB1YdKd
+         6qK53ZvM0WKWxvAR9gll4D90eQV189tng2o7ix1hxvtaXBxCr3H21D8gKQ9lzzVoSwmK
+         OdNJCha3KJ6FYKZw0CEOl7lvXVb/Zr19HU8c/bBA3vzPsls73wVUFVL3FApojp8syT2L
+         RlK1CORbccahlk3ZTsH2d6jIvRLrrJVMqbz9Jbwv/6f0YGDlU2HjjzgFwFY5o+2k31jb
+         L5IBa6Uc6skUETwsFhtKRIf+NL3F174os23vyD7aQt2UD50PkN/3MC1kDReh/ZdBJUPO
+         f97g==
+X-Forwarded-Encrypted: i=1; AL+hErH8c2h2ZDbOTsUYEWDfrZTd1nifkz6yVX+Cb6RAUuzTJXSsyw+YwCaPu+WOolUnGNazHA3x+kX0Dg==@kvack.org
+X-Gm-Message-State: AB4q+uELhfWuYJhlWLB2yQeyN/m3fj9nDbglMKBYF8NVyXNMYxveblcN
+	PK1/zNACNXBxvi+jyNlj1zJQNa7mCXs4+t/zgkW/N7Kmi6QItEKQ0gKF/zTPZkg+Aib0j/5/TN6
+	aUm1jXA==
+X-Received: from ejchj20.prod.google.com ([2002:a17:906:9fd4:b0:c59:b900:8c67])
+ (user=glider job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:962a:b0:c55:4409:71cc
+ with SMTP id a640c23a62f3a-c599c68f1eemr222421866b.24.1797774246987; Sun, 20
+ Dec 2026 05:44:06 -0800 (PST)
+Date: Sun, 20 Dec 2026 13:44:02 +0000
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 1dmwezh5o4gxy8tygh9qc3dpaizgu3ad
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261220134402.1021531-1-glider@google.com>
+Subject: [PATCH] maple_tree: fix out-of-bounds read in node_finalise()
+From: Alexander Potapenko <glider@google.com>
+To: "Liam R . Howlett" <liam@infradead.org>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Alice Ryhl <aliceryhl@google.com>, Andrew Ballance <andrewjballance@gmail.com>, 
+	maple-tree@lists.infradead.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, Alexander Potapenko <glider@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 11A1014000E
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: C60F12000B
-X-HE-Tag: 1797773942-900205
-X-HE-Meta: U2FsdGVkX1+WNI9lLuB5kW0clgz9qSqR4NCADRKZoPWR+JS3SUPI53a9dR/ItGyL4gPgxuWQS74N38GZpze0coh1hK6mBhQAUGr4jPTyCaD3ACLMp9PppdjFRLccLshPfpGm5CtkGs04nsVwXcoP+kHMUsNUXmMBkR3j5P92fYV2jAnONZGZPt5cFfJo4hXd4eA9NLRvaH/KbjxPGE6n2DDMGjcAwCRW5sLCOzPpRPtrAnGEk5khR3Df5IPj5A0q+JLrh35pJbrrOJddrHF4sh6gbktCZlWnjHOnLDVLHSUJkWiW7zxJNm+EeU4TYs/UBGfPWidKZP9DAEeavry/Ci9R/RQVZTXS79avTPkxRU4eHBaZENFwBzwK2x3G1K5zHFuPBldKLho1oMgELKEh0zizPfA5OzFUmLg9WPzKxvzrodzZuA5op+ZItytgeTbC57sJL5zyzVruu1ALp6X6+8cI5yz+Yb8J2LNsNWc5bn62Okl8HPa2TAyz6rVxONfEwVAnNRuI3REw9+wgHy2XbU0CUBniVzj5oAZgFmUb7bLG40nRkIcfE9OvAQ8ccf+0pd82SkJ5PedUkYZJmjDzIyIN3zb0dF+U++zZ9DU9jRJ+xe1D8KI8JmFJ3vnAYSunv0QAYyxogQ8LzMxp9FfaAltCbLWYjZA1tHMIsC2zP4a7tOnNgMrZ24J9y5+BTOiNHd9HDgzBj8Ry1g8uS9mtzqyf9rHK9QWsu96Sp/EwOD0AsALUC3PSQCON7t9Y5h2iDzG8rSQjdWRmW6+nRzwLCQWV1ko0Ug/kn6hGBqXbgqucJj+y+OO+QSIqkWYdFgnJFaTRsNA58Q+lzdHR1tGs0G2apUeKoQHXVMrmP/gEw6AQ+OFgQjLllF3R1PndAmDk/vQWaYYAhJSBqIx7M++CdwRnU2FuZu0B/23aBQ6+GCDYqweIutjA7dm4aG4rOR1a8XssmHXmCBdQbqw2WzH
- 05OND4A9
- nf2+dW4JP/GJC9zdOQtpBOPk/0fGKSoCd3hKw3cpxVj79wAHZhmKXXG15scsIkI9hzD9Jtv2WxqPQnVu7T3yXCXiARWW5znWr6M1B+8s7nIuljopzUShOVAiCrZ58TwxXjq9mq/cb8UziqG5RAkzP7pt9BntSDcfMPNLY29yuNFvrpM8HR9YqRqhP+6mTSqbEGnMshdTinPRp/nOsw/Xoih/woV8pUB/0s+fje5oaWocsWh/Gj3/P34MgizAoDdIm6K8nvV6No76/A61CkuWIzdLt9rRgfr0yuttJqXEkmwFuATluf3DDrlwQEH5eFsUgew3HO0vQGH3Yq9tpvK69MUT16nV9jTwAkTxaXBItLMbaH9cR2nqLX5M+pFdVlyBXIzdcBtwyvqBxSGxgB1a1Zr1ySLQ5Gn2r/iuOirKhC0U36Uq6k4RYYy0a5jAxjlr8oqzlMLhbUDFChXdaQlbjEBqXL2UeaDiEqvJ+hljXf5w/g12ml9eUXqEDVbaVQ/VIbLdCcXzBATe5pazagJ3M0SndId1SaETrEwtG6PpzbWueKL8B8mTRfzbfx0aWWeGO3/NL0kRIRZ2femZcCD7ZjnvuU+3G9XDrH6TYahe6XlEI5GyLW7MITo4QEURjoRRsy164p35QPOKctzdpMrzrVjl0y2RwwbOzb9Kc8pwTcCa39dUUEwf66WbMQITlnLjI/LQlmQOI1hrPPeM=
+X-Stat-Signature: sxydbb3k4hptdipmhjbynpdzqg1wx4uh
+X-Spam-Status: No, score=-31.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797774248-933357
+X-HE-Meta: U2FsdGVkX1+G4tOhMmCebcBtj1KpSIloz/74g0L7UXV8DbRzrKUELmoWZxONJTv4kRtIZXyLsiJeOpB5+eb27+LB7xBJcY5wThdU97tUsKpi0+pdDi0p9soVLhR9YdwlEEWToq8vLqrtTLMZYkKqkTnZUdk3r/B2w2SpBoTB4DN3QZUUCROL/+qe9Mcmo+SpSKf+xJS09qKDVYiBF5DgUKJlhrjOlsuz8q1iZO1Rgz/DMpS28PAk6aSG+jeU8AdO7WHcjgyRYF8I/i/npJDGjzeB4HSr6mjX3AjSWc7Fp4pDu5E237JSEfvslFIaLS+0xzWHEiiEPlMt88zJA764d5aqj+6P1Lhg1KO5+ZIG/+y2DmG7upk/gL5t3TNFkwJ439ojsy6TH2i2WsYNThhZycLF6pj3YAm+i6Fc1fmxJ2XILvXvZVYIonz58s3IivloOR7q+Rj/eMLVm6vtok7jTBhkyvQt/A2cmea9nMuJKONuovu6wqtSF4L7RetXnXLlRk/iHe5kRgTO5MupUoGArfZdLfdENBVBNuFrQkzq8pdHjwXlkMjlHRgTBlTZOC+A+20eF4kyaWTXMI673Mz5kCjs4Zmuo3dpaLl9qByLYH4pfpkvpgUqSX3BhXv29ImZSgnQkJD+WRaL2IAC+0xHad238+DBUh5ciERjGLXNzcWMYQU5eYbPaGI1iexnW8xI66jPAgdyxpxPAatMa7ndW4VH9D065087WmN7IuK0JRDno74b/qUQMWJW0oCQWlpxxh5fUnlNJARy+8FSlY3IzxBNjWZvxoeV46DnaakSXN6yIkRP8+aEoQn6CS2tA3HUXIJxYYs5MTaywcTlGCAfH7rrs0khpL6Qzq4ryd2zYnLv4tB9PPJpza7PWsCp6oLOpM5YkEyAHdcJ/ipva7H+8lt6f1kC55sz/sLTPlFf4k0FlVPR7yF3duE6oIHalesLowzuYdyRsPHm12JNECU
+ QhgyrcsO
+ VuNtBA6EJUvRCJtuR5bWEZhLyRZ8wYdI84gGwN3lyqWvDkQPxrklXqH/eetMpKVHUDqcIKqJiAWojgWx9JsfFj4WdCWpLSUyrgT92bA2RmnnKR9/BPiq90bpNoM3q/OmSi4NrQrOnTjgnrJIM000JK4U/mer5Ls9HW2u2tFZfu/embC3IZ9Y0l4L9Np+2IUAKOUX3qM6bCf9uX3+FjFRP1SgemJjrtuLb3oq6mp6sbBcnw2To6YK7/LXsJVad/FmCzmJAjs8idOSARPdac+JrtqZj87WAxEHha9Am24+FxfB2vDGlHfamaJFbf3CnmJd7DXnzhTYgKJ16nVWG14DNwTtL6370FQckQyjvwdil2iP4ZU8LO+AtnbG+lw/4tpieZBJUbnQ6biXTdIXHFu+lPorn6klL0drysrq7Rewy82/MSxx2L4avVVXLDVIJV1itkzDvtjtj+kikeq+cwEVOSzwd9L6oU0p+DwpDcATWnZqiq8kjrEoB5X5MP3aJwhZd/tPRvrTOlmkza/V5X+frrliDDaGryomdDGZA5fDInxOzjWHTMYDup2rQ1VOswBiooj22Uln3l9E9fU9qpWlfN4XCf6iyr9M22/LDLc8DrUMvo1ELCSUWETwltGsGcWyMpp5vo3S3mr7cEEwNyuZkbfijxm+ZnOeHH34AZS8dRxwV3/EKW1EbgMhd9EF35mUFxGATyx5+u6OUDzzmOqZPTzcGG9CSB3/FXPgfqLeTpLrSq743ILfl6lLbX7xh8bq4ao9dsgPVGXx6NKBG3arV9VXPW2LX7vqxyGhnngOVmB0DktEDo5V7bsFkfaa1mr0utyPA1GmfSWF47LgIXpNnALcxGG9XegWCVxTD
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,51 +110,58 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 4bb6dc79d987 ("migrate_pages: avoid blocking for IO in
-MIGRATE_SYNC_LIGHT") made buffer_migrate_lock_buffers() skip blocking
-on !buffer_uptodate(bh) buffers in MIGRATE_SYNC_LIGHT mode to avoid
-stalling on read I/O.
+node_finalise(node, mt, end) treats end as a 1-based count of populated
+slots (in the range 1..mt_slots[mt]): it zeroes unused trailing slots
+starting at end, records end - 1 via ma_set_meta(), and its callers pass
+counts such as dst_offset in cp_data_write() and cp->end + 1 in
+cp_is_new_root().
 
-However, dirty buffers undergoing writeback or journal commit still
-have BH_Uptodate set, and buffer_head has no separate writeback flag
-(BH_Lock itself is held across write I/O).  As a result,
-MIGRATE_SYNC_LIGHT callers such as kcompactd can still block
-indefinitely in lock_buffer(bh) when writeback or jbd2 commit stalls on
-slow storage.
+However, the max-gap scan loop in node_finalise() uses an inclusive upper
+bound (i <= end), so it reads one element past the last populated slot
+(gaps[end]).
 
-In production, we have observed over 100 hosts where kcompactd
-(proactive compaction and kcompactd_do_work) triggered hung task
-warnings waiting in buffer_migrate_lock_buffers() -> lock_buffer(bh)
-(median >600s, with stalls exceeding 24 hours), overwhelmingly
-co-occurring with slow writeback or jbd2 commit stalls.
+When an internal maple_arange_64 node is filled to capacity
+(end == MAPLE_ARANGE64_SLOTS, i.e. 10 on 64-bit or 21 on 32-bit),
+gaps[end] reads one unsigned long past
+`struct maple_arange_64::gap[MAPLE_ARANGE64_SLOTS]` into the immediately
+following struct maple_metadata meta (and tail padding).
 
-Only fall back to blocking lock_buffer(bh) when mode == MIGRATE_SYNC.
-While this also avoids waiting on brief transient BH_Lock holders
-because buffer_head has no separate flag for in-flight write I/O, the
-caller already holds the folio lock, and transient contention returns
--EAGAIN to be retried in migrate_pages().
+This escaped KASAN and UBSAN because mas_pop_node() zeroes newly allocated
+nodes (so the out-of-bounds read observes 0), KASAN does not place
+intra-struct redzones between gap[] and meta, and UBSAN's array-bounds
+check loses the fixed array extent once ma_gaps() decays node->ma64.gap to
+unsigned long *. The out-of-bounds read was caught at boot time under
+Safe C (-fsafe-c) subobject bounds checking as part of the work-in-progress
+Safe C Linux port (https://github.com/ramosian-glider/safe-c-linux), and
+reproduced standalone with the userspace maple-tree test harness (72
+sequential mtree_insert_range() calls into an MT_FLAGS_ALLOC_RANGE tree
+reach node_finalise() with mt == maple_arange_64 and end == 10).
 
-Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
+Change the loop condition to i < end so only the populated slots
+0..end - 1 are scanned.
+
+Fixes: a9c6716e088a ("maple_tree: start using maple copy node for destination")
+Link: https://github.com/ramosian-glider/safe-c-linux/issues/6
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Alexander Potapenko <glider@google.com>
+
 ---
- mm/migrate.c | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+Note: An LLM helped verify the reproducer and draft the commit message.
 
-diff --git a/mm/migrate.c b/mm/migrate.c
-index 7841968dd1f5..79edc1945533 100644
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -942,9 +942,7 @@ static bool buffer_migrate_lock_buffers(struct buffer_head *head,
+ lib/maple_tree.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/maple_tree.c b/lib/maple_tree.c
+index f7f51f1..2f7e4e3 100644
+--- a/lib/maple_tree.c
++++ b/lib/maple_tree.c
+@@ -2024,7 +2024,7 @@ void node_finalise(struct maple_node *node, enum maple_type mt,
+ 		unsigned long max_gap;
  
- 	do {
- 		if (!trylock_buffer(bh)) {
--			if (mode == MIGRATE_ASYNC)
--				goto unlock;
--			if (mode == MIGRATE_SYNC_LIGHT && !buffer_uptodate(bh))
-+			if (mode != MIGRATE_SYNC)
- 				goto unlock;
- 			lock_buffer(bh);
- 		}
--- 
-2.39.5
-
+ 		max_gap = 0;
+-		for (int i = 0; i <= end; i++)
++		for (int i = 0; i < end; i++)
+ 			if (gaps[i] > max_gap) {
+ 				gap_slot = i;
+ 				max_gap = gaps[i];
 
