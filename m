@@ -1,95 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 42766606A31A
-	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 19:38:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2A1D606A336
+	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 19:38:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=azuMsDze
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T9zbc2Ag
 Received: by kanga.kvack.org (Postfix)
-	id 973376B05C1; Sun, 20 Dec 2026 14:38:00 -0500 (EST)
+	id 331A16B05C2; Sun, 20 Dec 2026 14:38:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9234F6B05C2; Sun, 20 Dec 2026 14:38:00 -0500 (EST)
+	id 308FA6B05C3; Sun, 20 Dec 2026 14:38:03 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7EB036B05C3; Sun, 20 Dec 2026 14:38:00 -0500 (EST)
+	id 1F83D6B05C4; Sun, 20 Dec 2026 14:38:03 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 0A2756B05C1
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 14:37:59 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 2EDAA1A0270
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 19:37:59 +0000 (UTC)
-X-FDA: 85565371878.07.51675D0
-Received: from mail-yx2-f1.google.com (mail-yx2-f1.google.com [74.125.224.129])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 5B5C52000B
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 19:37:57 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=azuMsDze;
-	spf=pass (imf31.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.129 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+	by kanga.kvack.org (Postfix) with ESMTP id D160F6B05C2
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 14:38:02 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 3493141230
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 19:38:02 +0000 (UTC)
+X-FDA: 85565372004.12.C61068E
+Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 462702000F
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 19:38:00 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=T9zbc2Ag;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf13.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.132 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797795477;
-	b=qeiMPWkP40EYZLWUP+FUd3LOnglLgx3LLEj4V39a1OsbhXZtjh10CEHdkUcXbJwoQgb8z9
-	nhnvW2MfHYwRQdlC7sAJ+G8GlmMKit6QYNCp3OubvwNBPM83Csx1/Wjsx3t1/c+WTPqShP
-	HQeNUjrKIpYYGFj5qGuvsL35MlGRG4c=
+	t=1797795480;
+	b=dVBWK6AUayLBgm0aW+ttjBGebLIdmOWQRtHUnNMdgixoalDxkraFWraWT6SufSIiwJrReG
+	b8biRV2BHeeIEoXbOrk0o7n9FFwQW3Fns6Nii8tpm37Wjz2bL7Q06xucqfz4gdQukEnzyw
+	p7E8uJ/eiseQOEfcxaEiPgK2AAsvzt8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797795477;
+	s=arc-20220608; t=1797795480;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Qua0B5PmwKF9KYcUbSS9PmVeph4Z998FZZwj5RszcBU=;
-	b=fQRd5mxL7fmGxLoMTyK00xm3ifVUZgpu2aI5flKeqssSKMe5edjU3oQlus3JFUp/5u5fPM
-	x9Vu8l4xNbyWRFnvkb3wUQeBMeKN5vhFXNJYVR9C3M/fOo3DwcRNB0KSQ0n7EOCvIecTW0
-	jRx8HI0iSfDFoSMdXPV2YkWdmlekMB8=
+	bh=hDrcMIW4dZEDlRFmTztZ1HnWAv7aiH0rQJgCwMPDFhM=;
+	b=Uui2ENwbEz3Tq37EwJCBNPGLBgiMv96xUwUBrUBH9YYluam2R9OJ8maFy5q0g/rjuZ0T87
+	JA5Mj7M0D5UZDJ66+TMNZUgiCFUcs7lk49+wDTqsvfrRDWKhy344I2lq3F7urzON2ArQl3
+	UGQh5PeAuIK7UigbIoMzp8iVtLJZe1k=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=azuMsDze;
-	spf=pass (imf31.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.129 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-yx2-f1.google.com with SMTP id 956f58d0204a3-6800aa7dbd4so984102d50.0
-        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 11:37:57 -0800 (PST)
+	imf13.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=T9zbc2Ag;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf13.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.132 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com
+Received: by mail-yx2-f4.google.com with SMTP id 00721157ae682-8b8ef652c9bso4176567b3.0
+        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 11:38:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797795476; x=1798400276; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1797795479; x=1798400279; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Qua0B5PmwKF9KYcUbSS9PmVeph4Z998FZZwj5RszcBU=;
-        b=azuMsDzeoA2yNJg/9M6TVVmo/Al9sACYT/8djrTKPdkWkHtfRY7a7LaK/GthdJqe7j
-         A1Aumx4bwaaXBgJlWJtvgNOYqQ/HwiI6Rw9MCmmKAhTtNJrkisU7Y/mYn3j/W7J6YHF3
-         Ubb0L4XtwxNl0PZYLhleDcCpEBpfoHLop+hSPPsrtmrDnIaWc1plcDh4K8NmZ186AgT7
-         WDAjytSg97/UeVqRGnJUgUhMWJ0icO7DwHdRN81oeyQX236szl7VDDBK10X2NzHDe8ew
-         CZNzYppvied4yWwAmr3NtLZVEQF5EV3hRWXp9ZUV2/uUnBjtH2rjjRub8Xjdox7l4nXZ
-         IbXw==
+        bh=hDrcMIW4dZEDlRFmTztZ1HnWAv7aiH0rQJgCwMPDFhM=;
+        b=T9zbc2AgRPaLKvxkeS3fEn0UAQjyHTAPznbuhyOrRVMsr7IPs8Rp0LTLFjwRkooAxH
+         5gRYN+GSp2mvrSxMcNBBOT9kd0LUVFGLe5oSQ4WGawSluzN4UIMbXYmAe98Gvyggdw1c
+         TZ7ih1k5El8YGqqVSTWFRCHMPpGG2Sk5aMYTaGAD19j4Ur8zO/cSfig/nohiNFdJSt8g
+         6sPpPL6F57nKIvHv7FJ/KCXkVemMW2KWqiIgCWL+Qloru9vLxSZpomlcODEgYQKgZy0X
+         nDSMKZqlKnT/rNVyT9SXPkMZiZeLAXF7aSLXLJBUj/j8npj7xTU26uHyFInd7rF95oiU
+         prCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797795476; x=1798400276;
+        d=1e100.net; s=20260707; t=1797795479; x=1798400279;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Qua0B5PmwKF9KYcUbSS9PmVeph4Z998FZZwj5RszcBU=;
-        b=FluEr6Kb9eJgZpEzEel22tTea6CMba5CHMghXE4mCdWaX50c0TDrPtjrQDsTkXgafd
-         ltad/1GosOd+sPER+XYa2CMW3WsI/QxLSnjpJFM/lgCAmA9+Qo9n8f8H2fjZZxnEWsQH
-         bMta7IF1i/ZXc2jybEkEdQJd8U7kncpLBtXvZr2rqrdsN0uhLGrda2PSGD2l8nb1nW21
-         JRcXokOgHogVtEQcJCZ3mqHo1MCWb6YMdO1v5ZC5dwvU1eM7m0zVEG2fdt2voVMdSCxX
-         Ex4AUvKQz/Y83YV8vZlNMJlaFIzupOypw9Sw8QcGC4SCFSxmKeVy7wgypcgQ0cN2RYDZ
-         7iuw==
-X-Forwarded-Encrypted: i=1; AL+hErFJBNkBVKTLMiK3bmUh1M4EP1v5QHLjcu3oCnrUotc6o22njhlg8179tnQFbPOM+YCx38ZeodjFbA==@kvack.org
-X-Gm-Message-State: AB4q+uHPaITzLvkFAGlLG6ZwaZ8Rif6BIELF0CFXQBzP2KyrOSQI6OxJ
-	aJL3nwEP5vwFShqZfSnJrgqNsChRvnVtXLMRa865/49ZTOGig6RZvKc=
-X-Gm-Gg: AZFdTZdDdcHpjB2BxEIzQPgTyDcvnJXhNZkOb4S4F32EZUfnGDdgNcvWdvlTHzfupx+
-	ltgkd0yJNaMlfeOCfT58oy3ed4UN2B1hnDYZPahkxRq6zQvxtGihf2fPnTuefiAUXcq6Xm0lwd6
-	OqrlK4qWsTCZPnNL3tQC5qX1qzjJU3e84QUSKW+0tnzyocTehlLk+nOkvlW3UhLNSeE5OOYNXYk
-	JiqIoYOZEwIohV7adD71I/GR1z6lG35UD3oqC+2uoV+Uk4q81mQEGQ92HEGYXLrCLGocCueknCw
-	gsv68yd3vRXlRAjmSBwtrddNSljO94zbZ+TLY+ALAjEaW+f7UKJl+jr5kqWq+kmAT9mJMS5vkcT
-	IldEpkkvNOHj7MEP8HX0uYUQXSioALGFZUvdScLqgWtw74RQ/4Ya0Wghv6kOhJx8gap1FdD3ZQy
-	1vVmjOdborLnuQR2c5rzv33nacDJq9MSJPA0aVnsGfQk+++L8yBoBdhBme0eU3MKN+8gGQ8n18f
-	SsQa7uc43NGnFBRKzwvtOt04oj/dSzSThSp1IbQYmdxqV+cxPebQetnFfZMgd3UdhZmZ8iv/s97
-	xSkDJi3fCHKQ7fc6H2gq39njc/2TGWzbVOC1a1+Fpey7Eq1cR4GjJO6sCRpGyXKrsb9neZ5w/t7
-	8HjJzfaJqqI+RY5CuqPY=
-X-Received: by 2002:a05:690e:13ca:b0:681:da56:dc47 with SMTP id 956f58d0204a3-681da56de7cmr1867852d50.78.1797795476199;
-        Sun, 20 Dec 2026 11:37:56 -0800 (PST)
+        bh=hDrcMIW4dZEDlRFmTztZ1HnWAv7aiH0rQJgCwMPDFhM=;
+        b=tmNC6IAvxjvx96etRAN5GLrHGjpOeU4TT359LEhSwvyUHQKt5P8iX/WtXuh1bzYxIn
+         TF5R7jkXC1JAwLl8DbJJq0RKFUCjuuzq/tRq2eJl+vXQy2yQgSc+lciZ4JJUiy56u7c6
+         dlAkxpS3g8B/RTzk9EAhiMBymDZ5txv7bep0bdPE+9JGeszk858mInYHYm+CqwDFIHnI
+         5YD++2ZqkMGIJD+llIele7QWJhAQYjW9XZyZXd0eCgB/rs6P7yC3/NHRb8EbdfTJQDPj
+         3Pg0gLUJWgtBG4wbmD0NoMaaoszYA9uZ7k8mEwuSEQ/JC1Sx1xWKIIPct6wA6A1gGz8Z
+         K+FA==
+X-Forwarded-Encrypted: i=1; AL+hErEpYiAR/7pe1YnavyTIc96Eelqplgr6CEpN93y3pZp9vPDcVNeue390N1UAwsvp2Kn7+hV6NxLC9Q==@kvack.org
+X-Gm-Message-State: AB4q+uEcO1g8wpOldLF7/Z+J14W5J6ui8VdpSp45KByfyPRDTZDA595+
+	KR0+ztfMO6P4D7+tFz6Kfm59nKu0xwctbC5/BZltgYIktAGCmDhz2xE=
+X-Gm-Gg: AZFdTZc7Gh0mHG9PtO4xQiY9n7SflvUCmM1RrurTfPYVb+sZ2ZvqsT85zTeZy0SSXpl
+	fSWMuEsTp5NSbOhcugIYvVg+N6XYRUpxqHrSfpLV4kUtEOO2ohxxTIoA0q+oSf47MAYBnjBPgPC
+	7+4mOHXMqPsorJ81fIafC79KawSPdPdQCrlmlLp9uTh9YiO9BAIiFEVanI+4i6B/k9BarxRVJN2
+	/oGCCkLq7pfOS7pf7reoHWgyaqRnznrF7Jw7M97mbJRwD99dknwnGePvwo0UEcyIKB+9JOJeszm
+	UbzyAs82WZw1gPNLTat/Ops9/VY04XF3gmL/8cs2Oytu9I3au/Q5Jlxr6g/H/ab6V6qiJaNnNeL
+	f/Kd3itsA+vIpYns5+CSa/bckIOhNqrGFtvOX57VH+BYbihD25kUQ98CrUbGLhnflbpaK6OX/SB
+	URJUMzw6TQqx9ysMc0R7eaga+fEVvPKIXul8nQIu9QzlwRwm1HTBER0Xw3A0yLOAIpMmvxgh3hU
+	C6XvNJ+XFd2Q5Rz51ydahiIucXWZzbi2+ELcKxrSTWviHy/J7YCbYcZUu4P8YCSgSAM79ahbNIV
+	BWsu2ncCe6YgBUikADh8r0NRRVfDUde8nqNd4xfxjX0W6oRL1zc+lhXR0hd79XdbfL6mlWbkr9y
+	oCnnL3Iy1b1vU52rgzg==
+X-Received: by 2002:a05:690e:1c1f:b0:680:5afc:4622 with SMTP id 956f58d0204a3-681d9e11203mr2007382d50.40.1797795479080;
+        Sun, 20 Dec 2026 11:37:59 -0800 (PST)
 Received: from localhost.localdomain ([2600:1700:4577:1050:7817:66f8:a09f:a372])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94bdc0bsm1933359d50.13.2026.12.20.11.37.53
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94bdc0bsm1933359d50.13.2026.12.20.11.37.56
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 20 Dec 2026 11:37:55 -0800 (PST)
+        Sun, 20 Dec 2026 11:37:58 -0800 (PST)
 From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 To: sj@kernel.org,
 	akpm@linux-foundation.org,
@@ -110,9 +110,9 @@ Cc: damon@lists.linux.dev,
 	kunwu.chan@gmail.com,
 	jic23@kernel.org,
 	Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Subject: [RFC PATCH v6 7/9] mm/damon/sysfs: expose perf_event config and stats under producers
-Date: Sun, 20 Dec 2026 11:37:31 -0800
-Message-ID: <20261220193733.65292-8-ravis.opensrc@gmail.com>
+Subject: [RFC PATCH v6 8/9] mm/damon/sysfs: arm and disarm hw_sample perf producers
+Date: Sun, 20 Dec 2026 11:37:32 -0800
+Message-ID: <20261220193733.65292-9-ravis.opensrc@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261220193733.65292-1-ravis.opensrc@gmail.com>
 References: <20261217210002.42911-1-ravis.opensrc@gmail.com>
@@ -120,19 +120,19 @@ References: <20261217210002.42911-1-ravis.opensrc@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 5B5C52000B
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: iphnefzms9etsssz3q6itowmoeqrnijf
+X-Rspamd-Queue-Id: 462702000F
+X-Stat-Signature: pn14wobjisxux6c64wnphqgisig577kk
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797795477-68317
-X-HE-Meta: U2FsdGVkX1/preuknKEKDLLEv/rPWJIYblfuIFzi8hjuZgr+TSFtHrsFGDk/6omEjOj5U4nqZh6Qc8XudijZMObRDy2rJzqVRkSoIWaxsJyzgs9XSu0pU8CnI+wqZ3WKnr93llitGeUUQwbZaAMqjfH5NfgucCJs15sj4IYjfA2/aE/VWhviZsXRP23Y5/lRgfPVKrfrSaPnO9yxENQEx/VqkjN3iLivxjx3p0DunD4PhdOco2dga7ROkvSSDrbXKGEhWctf0Z8AgbpljSxZ2HVDofHUBFzuPio43ScUh11CvPvEQLZI3VmhwCR/kdvhKnhm0ljNJw/mjIctXSePKn5+YF+/8Tka3DuQCG1kppM1OttwmZcTcvIuD+1kEVzW+OjB01oHD9f/2S+PgG1CGR/B41m0OmVDsPFuOGNxqrVoDZ5VCbQLyDNftvzFbPLG+FkVEVsr53BPHLONibirYhvkvYdeBIKISSJQtcUu8zRWCDVEwIOfn1PsOUHX1Rz/VwkVNkaLYN0jamHqLpFKTB2h5lEo6HLFpxUtZAneY8a9hfKAv9gfO3YdvFGH/p1nHR2dcoP6ivoExAdRuGFrd+BNTp4u+zpDyl32rHo+Kkb6jBKgoCND0G6xCbFYx1gwyd6sS1V6uWQKtmjgScSIqxQPFdayE/P/HK1oSbWHpoKKkeegXZN62OxYIaNCqyggJidy0oMrtxODG9VYVEidxQW9+yKVpZW9UVhHWFFSulyWpd8Ug+Wce2RE+Bt+2fefN9CqLJ2Ef5BfnnXt+lz09ypo6bltJar7EW63g2tucxZhae5xMdmKbEjtwBSNS7iTtjRqpNva9pXqeYHL/uhaRcWQIxmsUcRMwSyrDJUZRnfLOQxh2XaHw/mneTCtoAxjVGbmGgk+w9dXYAqAwvGGl3GDLZwIvLFXyQzp8ZAoiwUn7xOZZCjOXeCxZSUjhGvvLSIeDvBaarmDChM6WMi
- p6BiXbDK
- psTdJwYUySSK7FGLjYbXdpgTbuqFN9ASORieYeI2IWZeN7dwW7qKwU8l4pkWl2r7ULuibQl8gzjM3V2oWfAw2MIyXbylXeRcXIdT2stlQRASGH51zL0FOwtzOEkKsazTLhzhOnBeSEUGbJouTvM6NvelPajWLnhWSY9wxzquu9Z2Rce5g4vzXPpvbyuYtw4eOrsh8grFebc3kF+ZAGKF4ULk0VgPEjnLKcSr4CaOsQJe5T2YnzXhkTHOeoY0w0pr2oAMBeyG47qZboBbBIIZTyIIdIYmFSI2inPBFAUnvtwyo/uFMGQKU7w3vDRjROqhtH9eWPCG8HwATWlyk6EON94+IK7MoA4z6JFxcUMBeiRZVvrHT7Xi+eKl67B8oAiCLIT1FmCnaaPg4JtAB+QvfhwKPB95pf7FO+mI/2CVA2Nk4f8+/Yp9KdRPzHs2Nycswi2DyN/rlGoP2ECHCHMEI3AjtoSyYGOnLqE877qRqhRUTA9ZNg8/m6RPM3dy37McN+3iycofmFPKJGFZBJhnBEMKG3rOfH8wE0xisIe4Vvlt0C2dYMb/y04rwKeavLfZBi2cLiKDHdqKhiQWMZQccNX0ca4QKK2fYXniR3u9WeQKR5gMmfp74W2z3wgMMdA2pQAf4O6H+W1hFBzkXPxYS7Rq7hLFxF+o9Cjq/Tk1tcpgitUjdz4veMP3k0GzM6s/Tl6X0vgkD5y2wxI3w36o1PKDyZ7ukd/eOnBl74rq4N5X0fqorQD5ozhP3qBD7oo+vqd2FwI2osy5qZ+LpqLUz57zNza6vtr3aghACrbOclPhTMndwdi9eBKi5hGPVNGgagW4SYMyQPDKf1a1cEqtoo9PKaA==
+X-HE-Tag: 1797795480-286492
+X-HE-Meta: U2FsdGVkX1+Rzfv+gOsaUy+IGRHDu9cOz8DrEhVfTPRTE2kxjMwsQIUJJKVC9dqxEGdpkhpIMKzg+2+XTNkZyOmEsC5bq+u0q4F2ElAefd/mxGWfWJMZofjOtiImY0kaiDe3/hx1P7d5NHsq9tCvawzQ4ofXWf4FTGuKEQ1NVEX66harPJR4DXXrjunWNRoPG5/+iSHb+OXAplGtMAhUPoq6HbowxrNl4okQUFKJgnF/XIwH0F91QvesZYfkxER9oaHTyCGbJyvkFX0u/xgo3E/FLa+j8vnXn/AQSoVoYwG/Z5CNfdYQq+wgDFjjSotdsVUjOE7JN7a4CTe8y4qjoTGdRbbKvetR1pk/9WkJncZ+b7cBKiKTm3c7G/CpXPZAaOx7TMk35xT1glJZoJ7JDQnKHAhaAWxyW03YN3Y2OITJyPaaq7ElZ7uBLkB3Jz4h2+QwIN3KnCZMmOUJiPkJUA6W4WxCnZ0MCRd2Vien111kx1ZJZ0pvPBPIjQqDvtqp6/YOxTrU47LoVEtb7oYIoxGthHiB++AN+mA0yNjrLBNdRrdl50Z/CvWIZbhQvqUj/1mwUF01LU+jC/kNYlV5y/AdmjnjUjweZ+PPLpSihqGsPmRMGlMxdJ0y2rIEb0xdkpd06TswdyKwJLcITk1JpaHOaBzrARXw4fKfu6hFBCcLuf1q+5hzHeOEAcx/ue11G9CYCCm6Lv6HaXZvafgiCdQGbS54/G6Exn13jYn4vEtQMNpWirSK0Zxd50ab6jgRF3vE3t5xnGOnAGJqNKYPyQFhPls3g1hwqxFa042UzmtcMb+iQUDqRuRYnCrebXsFSL7Swb40dQ94Ax2lBqsy9PSlagaW6a7uCWwmo71WYLsX4/c0pvZtkmNCipCoMDbyYFzaY5OrO0fhZWmhS5zGLdRsUHBdFZAsHhu3fAMaEcVekHMOdgXd0XOKlxomiWuO2hz5Hxm3O1DFBADZt2B
+ VLQhdG+b
+ UJ1oKgnuy86wwGGcbf/VGfN3d+loMviLvSMqAGoWG4D0Z5vYZyo9SDkBoaB7daQOnpwWsaEydeZ9va5N4Iz80Yixntr1YsSR7NCXC9uSsnQaHMqYFsutTPBJVW8TkDokVwzmO/PFuO1Vyc4Qb5Ml8N/Ho1cYV/dmvly1b3hg9JaIvAtvxybTWoHGqXWb6EMnsJikhJeGAGXpNi+Wc1/ZJrD9oeVg2rt9rXAZlLPIt6aSEX8PGW6AxCu/EbdWsxyep64Pj6NVm/OtBcCcJIMoq4FoWn1zK7URmxCbkJeuvYlQMpd8bC/U26YnopZ1/MtHhxFDDPRtEQgUsD813OJhM9Uohas7vdS5/53yUcnKNRVDRpRQ05kk7BR6f25Gk/cvY6HppeOht6Ijo2AWtyGl527jz1WTlwIgwhZ/j4IByENkjv3IO6oGf64lpXi9TBB7J2yomxAnvVF7J1Cw/S+x/nmXCLolFY/Q/pJUUha/joH9/eLJur/PcOcFCyNePGH12+n76e4Fs17ANUgr7n9fyoMdVMNIiekUyh6adVmSYmyx67FjSTMoNs4c6x6zSOY7gMxb+Vg1Wqfmst/dsCE/VZJv0FTi1/BZq2QEvggo11i0cMxe6xtqY5jwwRz85zQ5aMLMulNBmr3ExiEGMoZr1IE/k7PFz1rY/UB/fQxiC7Eoh5LieKOiyJDJvGbxxS+7fVdVRED3XglWfASwalXsfYnel/U9uXws8TT84Vb31yXRrCk7uaJdOODXRETpkDZQ0JbJFRl9ZsRb8tkv//Bvtti6n4A00Am2s54YQELxBYtuQMN6JFcdP42br82oAn7M5CxTtx4vSZssn3cc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -141,763 +141,384 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Userspace needs to stage perf producer config
-under reports/producers/<P>/ and read stats.
+This patch connects staged perf_event configuration
+to live sampling under reports/producers/<P>/.
 
-Add perf_event/ config files per producer.
-Add read-only stats, one counter per file.
-Reject config changes while enabled with -EBUSY.
-Stats reads return -EBUSY on lock contention.
+Users select and control the producer through sysfs:
+- report_type=hw_sample selects a perf producer
+- producer_state=on arms it, off disarms it
+- filter_report_type=hw_sample selects the reports
+  for report_made probes
 
-Type and software config accept human-readable names.
-sample_period_events carries its unit.
-Arming is left to the next patch.
+Arming validates the staged config, opens perf
+events and starts sampling. While a producer is
+enabled, perf_event config and report_type changes
+are rejected with -EBUSY. Arming always requires
+kernel and per-CPU perf permission; exclude_kernel
+does not relax it. Resize is rejected while a
+hw_sample producer is armed, so users disarm it
+before removing it; resize discards an enabled
+user_report producer. Contended guarded sysfs
+access returns -EBUSY.
 
 Co-developed-by: Akinobu Mita <akinobu.mita@gmail.com>
 Signed-off-by: Akinobu Mita <akinobu.mita@gmail.com>
 Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 ---
- .../ABI/testing/sysfs-kernel-mm-damon         |  51 ++-
- mm/damon/sysfs.c                              | 351 +++++++++++++++++-
- mm/damon/tests/sysfs-kunit.h                  | 250 +++++++++++++
- 3 files changed, 650 insertions(+), 2 deletions(-)
+ .../ABI/testing/sysfs-kernel-mm-damon         | 170 +++++++++++++++---
+ Documentation/mm/damon/design.rst             |   5 +
+ mm/damon/sysfs.c                              |  59 +++++-
+ 3 files changed, 204 insertions(+), 30 deletions(-)
 
 diff --git a/Documentation/ABI/testing/sysfs-kernel-mm-damon b/Documentation/ABI/testing/sysfs-kernel-mm-damon
-index 95283009813a..99d49826234e 100644
+index 99d49826234e..c1cb14754860 100644
 --- a/Documentation/ABI/testing/sysfs-kernel-mm-damon
 +++ b/Documentation/ABI/testing/sysfs-kernel-mm-damon
-@@ -240,7 +240,8 @@ Description:	If 'report_made' is written to the 'type' file, writing to and
+@@ -240,12 +240,12 @@ Description:	If 'report_made' is written to the 'type' file, writing to and
  		reading from this file sets and gets the 'report_type' of the
  		reports that this filter is working for.  Reads and writes
  		can return -EBUSY on damon_sysfs_lock contention; they do
--		not wait for the lock.  There is no default:
-+		not wait for the lock.  Only 'user_report' is accepted;
-+		other values return -EINVAL.  There is no default:
- 		reading before writing, or committing a
- 		'report_made' filter without setting this file,
- 		fails with -EINVAL.  Staged filter values take
-@@ -775,6 +776,54 @@ Description:	A file for requesting actions including enablement and
- 		lock.  Refer to
- 		Documentation/admin-guide/mm/damon/usage.rst for more details.
+-		not wait for the lock.  Only 'user_report' is accepted;
+-		other values return -EINVAL.  There is no default:
+-		reading before writing, or committing a
+-		'report_made' filter without setting this file,
+-		fails with -EINVAL.  Staged filter values take
+-		effect when the context is committed by turning
++		not wait for the lock.  Only 'user_report' and
++		'hw_sample' are accepted; other values return -EINVAL.
++		There is no default: reading before writing, or
++		committing a 'report_made' filter without setting
++		this file, fails with -EINVAL.  Staged filter
++		values take effect at context commit, by turning
+ 		the kdamond on or writing commit to state.
  
-+What:		/sys/kernel/mm/damon/admin/reports/producers/<P>/perf_event/{type,config,config1,config2,sample_period_events,freq,sample_freq,precise_ip,wakeup_events,exclude_kernel,exclude_hv,single_instance}
-+Date:		Dec 2026
-+Contact:	SJ Park <sj@kernel.org>
-+Description:	Perf event attributes staged for an 'hw_sample' report
-+		producer.  All staged fields are initially zero, so type
-+		initially reads 'hardware' (PERF_TYPE_HARDWARE is 0) and
-+		the other fields read 0.  Writes require the producer to
-+		be off and return -EBUSY while it is on.  Reads and
-+		writes can return -EBUSY on
-+		damon_sysfs_lock contention; they do not wait for the
-+		lock.  Numeric input accepts base prefixes; values are
-+		unsigned 32-bit integers except config, config1, config2,
-+		sample_period_events and sample_freq, which are unsigned
-+		64-bit integers.
-+
-+		type also accepts hardware, software and raw.  When the
-+		staged type is software, config also accepts page-faults,
-+		minor-faults and major-faults.  Reads return a name when
-+		the staged value has one under the currently staged type,
-+		otherwise a decimal number; in particular, whether config
-+		reads as a page-fault name depends on the type staged at
-+		read time, not only on the type staged when config was
-+		written.  Set type before config so that a config name is
-+		interpreted under the intended type.  Changing type does
-+		not reset config or other staged fields.  Device PMU types
-+		and config encodings are PMU-specific.  For a hybrid PMU
-+		with type hardware (0) or hw_cache (3), config[63:32] is
-+		the PMU type ID (see
-+		/sys/bus/event_source/devices/<pmu>/type) and config[31:0]
-+		is the event encoding (for hw_cache, the
-+		cache/op/result encoding); PMU type 0 means raw.  Alternatively,
-+		stage the PMU type ID directly in type.  config1 and
-+		config2 are passed to perf unchecked.
-+
-+		Staging rejects unknown names and values that do not fit
-+		the field width, but does not validate the staged
-+		combination; semantic validation happens when the
-+		producer is armed.
-+
-+What:		/sys/kernel/mm/damon/admin/reports/producers/<P>/perf_event/stats/{submit_ok,submit_busy,submit_inval,no_addr,ring_dropped,ring_hwm_max,cpus_armed}
-+Date:		Dec 2026
-+Contact:	SJ Park <sj@kernel.org>
-+Description:	Read-only unsigned 64-bit statistics for the
-+		producer's perf event.
-+		Reads return zero while the producer is off, and can
-+		return -EBUSY on lock contention; they do not
-+		wait for the lock.
-+
- What:		/sys/kernel/mm/damon/admin/reports/producers/<P>/addr_start
+ What:		/sys/kernel/mm/damon/admin/kdamonds/<K>/contexts/<C>/monitoring_attrs/probes/<P>/filters/<F>/filter_producer_id
+@@ -742,7 +742,20 @@ Date:		Nov 2026
+ Contact:	SJ Park <sj@kernel.org>
+ Description:	Writing a number 'N' to this file creates the number of
+ 		directories for controlling each DAMON report producers
+-		named '0' to 'N-1' under the 'producers/' directory.
++		named '0' to 'N-1' under the 'producers/' directory.  Every
++		write recreates all producer directories, including when
++		growing the count: staged perf_event configuration is
++		discarded and each recreated directory gets a new
++		producer_id.  An enabled 'user_report' producer is
++		also discarded by the resize; only armed 'hw_sample'
++		producers block it.  Reads and writes return -EBUSY on
++		damon_sysfs_lock contention, and writes also while any
++		hardware sample producer is armed; they do not wait for
++		the lock.  Disarm
++		hardware sample producers before resizing.  If directory
++		creation fails after the old directories are removed,
++		all producer directories are removed and nr_producers
++		reads 0.  Retry the write to recreate them.
+ 
+ What:		/sys/kernel/mm/damon/admin/reports/producers/<P>/producer_id
+ Date:		Dec 2026
+@@ -755,21 +768,46 @@ What:		/sys/kernel/mm/damon/admin/reports/producers/<P>/report_type
  Date:		Nov 2026
  Contact:	SJ Park <sj@kernel.org>
+ Description:	Writing to and reading from this file sets and gets the type of
+-		the reports the producer will generate and submit.
+-		Writes can return -EBUSY on damon_sysfs_lock
+-		contention; they do not wait for the lock.
++		the reports the producer will generate and submit ('user_report'
++		or 'hw_sample').  The default is 'user_report', and
++		addr_start/addr_end default to 0.  Writes return
++		-EBUSY while the producer is on or on
++		damon_sysfs_lock contention; they do not wait for
++		the lock.  Unknown names return -EINVAL.
+ 
+ What:		/sys/kernel/mm/damon/admin/reports/producers/<P>/producer_state
+ Date:		Nov 2026
+ Contact:	SJ Park <sj@kernel.org>
+-Description:	A file for requesting actions including enablement and
+-		disablement of the producer, plus 'submit' for
+-		'user_report'.  Writing 'submit' submits one
+-		'user_report' report with the staged
+-		addr_start/addr_end range.  It returns -EINVAL when
+-		the producer is off or its report_type is not
+-		'user_report', and -EBUSY when the report queue lock
+-		is contended; the report is not queued in either
++Description:	A file for requesting actions including enablement ('on') and
++		disablement ('off') of the producer, plus 'submit' for
++		'user_report'.  For 'hw_sample', writing 'on' arms the staged
++		perf_event configuration and 'off' disarms and
++		drains it.  Arming can return -EOPNOTSUPP (when
++		CONFIG_DAMON_PERF_SOURCE is disabled, or no CPU
++		accepts the event as supported), -EINVAL (invalid
++		staged combination, or any CPU rejects it as
++		invalid when no CPU accepts), -EPERM or -EACCES
++		(perf permission or
++		security policy), -ENOENT (unknown PMU type or
++		filter-rejected CPUs), -ENODEV, -ENOMEM, -EBUSY
++		(already enabled, an exclusive perf event, or lock
++		contention), or another perf/PMU error passed
++		through unchanged.  Arming succeeds only if at
++		least one CPU accepts the event; otherwise it
++		fails with the rejection error.
++		See the perf_event entry below for which errors
++		skip a CPU and which abort arming.  DAMON's local
++		staged-value checks run before the perf permission
++		checks when perf sampling is configured in;
++		PMU-specific rejection can still occur after the
++		permission checks.  Writing 'on'
++		to an already enabled 'hw_sample' producer
++		returns -EBUSY; for 'user_report', it succeeds.
++		Writing 'submit' submits one 'user_report' report with
++		the staged addr_start/addr_end range.  It returns
++		-EINVAL when the producer is off or its report_type is
++		not 'user_report', and -EBUSY when the report queue
++		lock is contended; the report is not queued in either
+ 		case and the write is not retried.  Unknown actions
+ 		return -EINVAL.  Writes can also return -EBUSY on
+ 		damon_sysfs_lock contention; they do not wait for the
+@@ -805,24 +843,98 @@ Description:	Perf event attributes staged for an 'hw_sample' report
+ 		with type hardware (0) or hw_cache (3), config[63:32] is
+ 		the PMU type ID (see
+ 		/sys/bus/event_source/devices/<pmu>/type) and config[31:0]
+-		is the event encoding (for hw_cache, the
+-		cache/op/result encoding); PMU type 0 means raw.  Alternatively,
++		is the event ID; PMU type 0 means raw.  Alternatively,
+ 		stage the PMU type ID directly in type.  config1 and
+ 		config2 are passed to perf unchecked.
+ 
+-		Staging rejects unknown names and values that do not fit
+-		the field width, but does not validate the staged
++		Staging rejects unknown names with -EINVAL and
++		values that do not fit the field width with
++		-ERANGE, but does not validate the staged
+ 		combination; semantic validation happens when the
+ 		producer is armed.
+ 
++		Arming validates freq, exclude_kernel, exclude_hv and
++		single_instance as 0 or 1, and precise_ip as 0 through 3.
++		With freq=0, sample_period_events must be at least 1000
++		and less than 2^63, counting occurrences of the selected
++		event.  With freq=1, sample_freq must be nonzero and no
++		greater than /proc/sys/kernel/perf_event_max_sample_rate,
++		in samples per second.
++		The unused period or frequency field is ignored, so the
++		zero defaults require a valid period or frequency.  Only
++		page-fault events can be armed with type software.  PMU
++		and perf restrictions can reject valid staged values.
++		Without CONFIG_DAMON_PERF_SOURCE, arming returns
++		-EOPNOTSUPP.  Arming always requires kernel and
++		per-CPU profiling permission, as checked by
++		perf_allow_kernel() and perf_allow_cpu() and
++		governed by perf_event_paranoid, CAP_PERFMON and
++		security policy.  exclude_kernel=1 only excludes
++		kernel contexts from sampling; it does not relax
++		either permission check.
++
++		Each sample requires a physical address.  Set
++		single_instance to 1 for one counter or 0 for per-CPU
++		counters; period or frequency applies to each counter.
++		Zero wakeup_events arms with wakeup_events=1 and
++		watermark=0; nonzero is passed to perf as requested.
++		It can affect PMU behavior, but does not set DAMON's
++		drain cadence.  Opening skips CPUs rejecting the event
++		with -ENOENT, -ENODEV, -EINVAL or -EOPNOTSUPP,
++		including scoped or redirected events in per-CPU
++		mode, so per-CPU coverage can be partial; use
++		single_instance=1 for system-wide PMUs, which
++		stops at the first accepting CPU.  Among those
++		skip errors, if no CPU accepts the event, arming
++		reports -EINVAL if any CPU rejected it as
++		invalid, otherwise -EOPNOTSUPP if any rejected
++		it as unsupported, otherwise the last rejection,
++		such as -ENOENT for an unknown PMU type or
++		filter-rejected CPUs, or -ENODEV when no CPU is
++		online.  Any other error aborts arming
++		immediately, even after some CPUs accepted, and
++		rolls back events already opened: -EPERM or
++		-EACCES from perf permission or security policy,
++		-ENOMEM, -EBUSY for an exclusive event, a CPU
++		hotplug registration error, or any other
++		perf/PMU error passed through unchanged.
++
++		In per-CPU mode, events open and release with CPU
++		hotplug.  Reopening uses the arming write's credentials;
++		if perf policy has tightened, it can fail and leave the
++		CPU uncovered, as cpus_armed shows.  Use
++		single_instance=1 only for scoped, system-wide events;
++		this is not validated, and an ordinary per-CPU event
++		then covers only one CPU, as cpus_armed shows.
++		Single-instance mode opens one event on the first
++		accepting CPU; if it goes
++		offline and perf/PMU migration is unsupported, sampling
++		stops with cpus_armed=0 until disarm and re-arm, with no
++		reopen on CPU online.  Rings cover all possible CPUs, so
++		an overflow on another CPU is still queued.
++
+ What:		/sys/kernel/mm/damon/admin/reports/producers/<P>/perf_event/stats/{submit_ok,submit_busy,submit_inval,no_addr,ring_dropped,ring_hwm_max,cpus_armed}
+ Date:		Dec 2026
+ Contact:	SJ Park <sj@kernel.org>
+-Description:	Read-only unsigned 64-bit statistics for the
+-		producer's perf event.
+-		Reads return zero while the producer is off, and can
+-		return -EBUSY on lock contention; they do not
+-		wait for the lock.
++Description:	Read-only statistics for the producer's perf event.
++		Counters are unsigned 64-bit except cpus_armed:
++		counts of successful submissions, submissions
++		dropped on a busy report queue, and invalid
++		submissions,
++		samples without a usable physical address (no address, a
++		zero address, or an address greater than
++		U64_MAX - PAGE_SIZE), and entries
++		dropped because a ring was full or its writer was busy
++		with a nested overflow.  ring_hwm_max is the maximum
++		observed occupancy of any ring.  cpus_armed counts
++		attached perf events in inactive or active state.  These are live
++		statistics for the current armed instance: disarming
++		discards them, reads while off return zero, and
++		cumulative counts and the high water mark restart for
++		each arm.  Reads can return -EBUSY on lock
++		contention, including while CPU hotplug
++		reconciliation opens or releases perf events; they
++		do not wait for the lock.
+ 
+ What:		/sys/kernel/mm/damon/admin/reports/producers/<P>/addr_start
+ Date:		Nov 2026
+@@ -830,7 +942,9 @@ Contact:	SJ Park <sj@kernel.org>
+ Description:	Writing an integer to and reading from this file sets and gets
+ 		the start address of the report to manually generate and
+ 		submit, depending on the type of the report producer.  Note
+-		that the start address is inclusive. Reads and writes are
++		that the start address is inclusive.  The value is stored
++		regardless of report type but ignored for 'hw_sample', whose
++		reports carry the sampled page range. Reads and writes are
+ 		serialized with report submission and can return -EBUSY on
+ 		lock contention. Updating the two address files is not an
+ 		atomic operation; users must coordinate multi-file updates
+diff --git a/Documentation/mm/damon/design.rst b/Documentation/mm/damon/design.rst
+index 7c3fcd094d39..cce27576ecc7 100644
+--- a/Documentation/mm/damon/design.rst
++++ b/Documentation/mm/damon/design.rst
+@@ -468,6 +468,11 @@ Below report types are supported.
+   address range of the memory to report for.  This type of report is not
+   automatically generated and submitted to DAMON.  The user should manually
+   generate and submit each report using the interface.
++- ``hw_sample``: Hardware-sampled memory access report.  Its range uses
++  physical byte addresses, and a report can carry an optional producer
++  ID.  Reports carry no access size, CPU, thread ID, or store flag.  A
++  physical address probe can match recent overlapping reports,
++  optionally restricted to a specific producer ID.
+ 
+ The data attribute probe supports the reports.  The probes can be configured to
+ hit for a given memory region if a specific type of valid reports that are
 diff --git a/mm/damon/sysfs.c b/mm/damon/sysfs.c
-index fba7c1fbfc2b..8699e2a45a02 100644
+index 8699e2a45a02..0d4e82421d0b 100644
 --- a/mm/damon/sysfs.c
 +++ b/mm/damon/sysfs.c
-@@ -3,6 +3,7 @@
-  * DAMON sysfs Interface
-  */
- 
-+#include <linux/perf_event.h>
- #include <linux/sched.h>
- #include <linux/slab.h>
- 
-@@ -3161,7 +3162,15 @@ static const struct kobj_type damon_sysfs_kdamonds_ktype = {
- 	.default_groups = damon_sysfs_kdamonds_groups,
+@@ -1193,6 +1193,10 @@ damon_sysfs_report_type_names[] = {
+ 		.type = DAMON_REPORT_TYPE_USER_REPORT,
+ 		.name = "user_report",
+ 	},
++	{
++		.type = DAMON_REPORT_TYPE_HW_SAMPLE,
++		.name = "hw_sample",
++	},
  };
  
--/* producer dir */
-+/* producer perf_event dir */
-+
-+struct damon_sysfs_producer;
-+
-+struct damon_sysfs_perf_event {
-+	struct kobject kobj;
-+	struct damon_sysfs_producer *producer;
-+	struct damon_perf_producer_cfg cfg;
-+};
+ static ssize_t filter_report_type_show(struct kobject *kobj,
+@@ -3564,6 +3568,10 @@ static ssize_t report_type_store(struct kobject *kobj,
  
- struct damon_sysfs_producer {
- 	struct kobject kobj;
-@@ -3169,10 +3178,313 @@ struct damon_sysfs_producer {
- 	bool enabled;
- 	u64 producer_id;
- 	struct damon_addr_range addr_range;
-+	struct damon_perf_producer *perf_producer;
-+	struct damon_sysfs_perf_event *perf_event;
- };
- 
- static atomic64_t damon_sysfs_next_producer_id = ATOMIC64_INIT(0);
- 
-+struct damon_sysfs_perf_event_attr {
-+	struct kobj_attribute attr;
-+	size_t offset;
-+	bool is_u64;
-+};
-+
-+static const char * const perf_type_names[] = {
-+	[PERF_TYPE_HARDWARE] = "hardware",
-+	[PERF_TYPE_SOFTWARE] = "software",
-+	[PERF_TYPE_RAW] = "raw",
-+};
-+
-+static const char * const perf_sw_fault_names[] = {
-+	[PERF_COUNT_SW_PAGE_FAULTS] = "page-faults",
-+	[PERF_COUNT_SW_PAGE_FAULTS_MIN] = "minor-faults",
-+	[PERF_COUNT_SW_PAGE_FAULTS_MAJ] = "major-faults",
-+};
-+
-+static const char * const *perf_event_names(struct damon_sysfs_perf_event *pe,
-+					size_t offset, size_t *count)
-+{
-+	if (offset == offsetof(struct damon_perf_producer_cfg, type)) {
-+		*count = ARRAY_SIZE(perf_type_names);
-+		return perf_type_names;
-+	}
-+	if (offset == offsetof(struct damon_perf_producer_cfg, config) &&
-+		pe->cfg.type == PERF_TYPE_SOFTWARE) {
-+		*count = ARRAY_SIZE(perf_sw_fault_names);
-+		return perf_sw_fault_names;
-+	}
-+	*count = 0;
-+	return NULL;
-+}
-+
-+static ssize_t perf_event_attr_show(struct kobject *kobj,
-+				struct kobj_attribute *attr, char *buf)
-+{
-+	struct damon_sysfs_perf_event *pe = container_of(kobj,
-+			struct damon_sysfs_perf_event, kobj);
-+	struct damon_sysfs_perf_event_attr *pattr = container_of(attr,
-+			struct damon_sysfs_perf_event_attr, attr);
-+	void *field = (char *)&pe->cfg + pattr->offset;
-+	const char * const *names;
-+	size_t nr_names;
-+	u64 value;
-+	ssize_t len;
-+
-+	if (!mutex_trylock(&damon_sysfs_lock))
-+		return -EBUSY;
-+	names = perf_event_names(pe, pattr->offset, &nr_names);
-+	value = pattr->is_u64 ? *(u64 *)field : *(u32 *)field;
-+	if (value < nr_names && names[value])
-+		len = sysfs_emit(buf, "%s\n", names[value]);
-+	else if (pattr->is_u64)
-+		len = sysfs_emit(buf, "%llu\n",
-+				(unsigned long long)*(u64 *)field);
-+	else
-+		len = sysfs_emit(buf, "%u\n", *(u32 *)field);
-+	mutex_unlock(&damon_sysfs_lock);
-+	return len;
-+}
-+
-+static ssize_t perf_event_attr_store(struct kobject *kobj,
-+				struct kobj_attribute *attr,
-+				const char *buf, size_t count)
-+{
-+	struct damon_sysfs_perf_event *pe = container_of(kobj,
-+			struct damon_sysfs_perf_event, kobj);
-+	struct damon_sysfs_perf_event_attr *pattr = container_of(attr,
-+			struct damon_sysfs_perf_event_attr, attr);
-+	void *field = (char *)&pe->cfg + pattr->offset;
-+	const char * const *names;
-+	size_t nr_names, i;
-+	int err = 0;
-+
-+	if (!mutex_trylock(&damon_sysfs_lock))
-+		return -EBUSY;
-+	if (pe->producer->enabled) {
+ 	if (!mutex_trylock(&damon_sysfs_lock))
+ 		return -EBUSY;
++	if (producer->enabled) {
 +		mutex_unlock(&damon_sysfs_lock);
 +		return -EBUSY;
 +	}
-+	names = perf_event_names(pe, pattr->offset, &nr_names);
-+	for (i = 0; i < nr_names; i++) {
-+		if (names[i] && sysfs_streq(buf, names[i])) {
-+			if (pattr->is_u64)
-+				*(u64 *)field = i;
+ 	for (i = 0; i < ARRAY_SIZE(damon_sysfs_report_type_names); i++) {
+ 		const struct damon_sysfs_report_type_name *type_name;
+ 
+@@ -3600,8 +3608,23 @@ static ssize_t producer_state_store(struct kobject *kobj,
+ 		return -EBUSY;
+ 
+ 	if (sysfs_streq(buf, "on")) {
+-		WRITE_ONCE(producer->enabled, true);
++		if (producer->report_type == DAMON_REPORT_TYPE_HW_SAMPLE) {
++			struct damon_perf_producer_cfg *cfg =
++				&producer->perf_event->cfg;
++
++			if (producer->enabled || producer->perf_producer)
++				err = -EBUSY;
 +			else
-+				*(u32 *)field = i;
-+			goto out;
++				err = damon_perf_producer_arm(
++					&producer->perf_producer, cfg,
++					producer->producer_id);
++			if (!err)
++				WRITE_ONCE(producer->enabled, true);
++		} else {
++			WRITE_ONCE(producer->enabled, true);
 +		}
+ 	} else if (sysfs_streq(buf, "off")) {
++		damon_perf_producer_disarm(&producer->perf_producer);
+ 		WRITE_ONCE(producer->enabled, false);
+ 	} else if (sysfs_streq(buf, "submit")) {
+ 		if (!producer->enabled ||
+@@ -3688,6 +3711,15 @@ static void damon_sysfs_producer_release(struct kobject *kobj)
+ {
+ 	struct damon_sysfs_producer *producer = container_of(kobj,
+ 			struct damon_sysfs_producer, kobj);
++
++	/*
++	 * No damon_sysfs_lock acquisition here.  This runs after
++	 * the perf_event child's parent reference is dropped;
++	 * kernfs deactivation on removal drained in-progress
++	 * attribute accesses and blocks new ones, including via
++	 * open files, which hold no kobject reference.
++	 */
++	damon_perf_producer_disarm(&producer->perf_producer);
+ 	kfree(producer);
+ }
+ 
+@@ -3747,12 +3779,30 @@ static void damon_sysfs_producers_rm_dirs(
+ 	producers->producers_arr = NULL;
+ }
+ 
++static bool damon_sysfs_producers_busy(struct damon_sysfs_producer **producers,
++				int nr_producers)
++{
++	int i;
++
++	for (i = 0; i < nr_producers; i++) {
++		if (producers[i]->perf_producer ||
++		(producers[i]->report_type == DAMON_REPORT_TYPE_HW_SAMPLE &&
++		producers[i]->enabled))
++			return true;
 +	}
-+	if (pattr->is_u64)
-+		err = kstrtou64(buf, 0, field);
-+	else
-+		err = kstrtou32(buf, 0, field);
-+out:
-+	mutex_unlock(&damon_sysfs_lock);
-+	return err ? err : count;
++	return false;
 +}
 +
-+static int damon_sysfs_read_perf_stats(struct kobject *kobj,
-+				struct damon_perf_producer_stats *stats)
-+{
-+	struct damon_sysfs_perf_event *pe = container_of(kobj,
-+			struct damon_sysfs_perf_event, kobj);
-+	int err;
+ static int damon_sysfs_producers_add_dirs(
+ 		struct damon_sysfs_producers *producers, int nr_producers)
+ {
+ 	struct damon_sysfs_producer **producers_arr, *producer;
+ 	int err, i;
+ 
++	if (damon_sysfs_producers_busy(producers->producers_arr,
++				producers->nr))
++		return -EBUSY;
 +
+ 	damon_sysfs_producers_rm_dirs(producers);
+ 	if (!nr_producers)
+ 		return 0;
+@@ -3798,8 +3848,13 @@ static ssize_t nr_producers_show(struct kobject *kobj,
+ {
+ 	struct damon_sysfs_producers *producers = container_of(kobj,
+ 			struct damon_sysfs_producers, kobj);
++	ssize_t len;
+ 
+-	return sysfs_emit(buf, "%d\n", producers->nr);
 +	if (!mutex_trylock(&damon_sysfs_lock))
 +		return -EBUSY;
-+	/*
-+	 * damon_sysfs_lock serializes against explicit disarm;
-+	 * the child's parent reference and kernfs deactivation
-+	 * exclude release disarm.  get_stats() trylocks the
-+	 * producers lock, so this never waits behind hotplug.
-+	 */
-+	err = damon_perf_producer_get_stats(
-+			pe->producer->perf_producer, stats);
++	len = sysfs_emit(buf, "%d\n", producers->nr);
 +	mutex_unlock(&damon_sysfs_lock);
-+	return err;
-+}
-+
-+static struct damon_sysfs_perf_event_attr damon_sysfs_perf_event_attrs[] = {
-+	{
-+		.attr = __ATTR(type, 0600, perf_event_attr_show,
-+			perf_event_attr_store),
-+		.offset = offsetof(struct damon_perf_producer_cfg, type),
-+		.is_u64 = false,
-+	},
-+	{
-+		.attr = __ATTR(config, 0600, perf_event_attr_show,
-+			perf_event_attr_store),
-+		.offset = offsetof(struct damon_perf_producer_cfg, config),
-+		.is_u64 = true,
-+	},
-+	{
-+		.attr = __ATTR(config1, 0600, perf_event_attr_show,
-+			perf_event_attr_store),
-+		.offset = offsetof(struct damon_perf_producer_cfg, config1),
-+		.is_u64 = true,
-+	},
-+	{
-+		.attr = __ATTR(config2, 0600, perf_event_attr_show,
-+			perf_event_attr_store),
-+		.offset = offsetof(struct damon_perf_producer_cfg, config2),
-+		.is_u64 = true,
-+	},
-+	{
-+		.attr = __ATTR(sample_period_events, 0600, perf_event_attr_show,
-+			perf_event_attr_store),
-+		.offset = offsetof(struct damon_perf_producer_cfg,
-+				sample_period),
-+		.is_u64 = true,
-+	},
-+	{
-+		.attr = __ATTR(freq, 0600, perf_event_attr_show,
-+			perf_event_attr_store),
-+		.offset = offsetof(struct damon_perf_producer_cfg, freq),
-+		.is_u64 = false,
-+	},
-+	{
-+		.attr = __ATTR(sample_freq, 0600, perf_event_attr_show,
-+			perf_event_attr_store),
-+		.offset = offsetof(struct damon_perf_producer_cfg, sample_freq),
-+		.is_u64 = true,
-+	},
-+	{
-+		.attr = __ATTR(precise_ip, 0600, perf_event_attr_show,
-+			perf_event_attr_store),
-+		.offset = offsetof(struct damon_perf_producer_cfg, precise_ip),
-+		.is_u64 = false,
-+	},
-+	{
-+		.attr = __ATTR(wakeup_events, 0600, perf_event_attr_show,
-+			perf_event_attr_store),
-+		.offset = offsetof(struct damon_perf_producer_cfg,
-+				wakeup_events),
-+		.is_u64 = false,
-+	},
-+	{
-+		.attr = __ATTR(exclude_kernel, 0600, perf_event_attr_show,
-+			perf_event_attr_store),
-+		.offset = offsetof(struct damon_perf_producer_cfg,
-+				exclude_kernel),
-+		.is_u64 = false,
-+	},
-+	{
-+		.attr = __ATTR(exclude_hv, 0600, perf_event_attr_show,
-+			perf_event_attr_store),
-+		.offset = offsetof(struct damon_perf_producer_cfg, exclude_hv),
-+		.is_u64 = false,
-+	},
-+	{
-+		.attr = __ATTR(single_instance, 0600, perf_event_attr_show,
-+			perf_event_attr_store),
-+		.offset = offsetof(struct damon_perf_producer_cfg,
-+				single_instance),
-+		.is_u64 = false,
-+	},
-+};
-+
-+#define DAMON_SYSFS_PERF_STAT(_name, _fmt) \
-+static ssize_t _name##_show(struct kobject *kobj, \
-+		struct kobj_attribute *attr, char *buf) \
-+{ \
-+	struct damon_perf_producer_stats stats; \
-+	int err = damon_sysfs_read_perf_stats(kobj, &stats); \
-+\
-+	return err ? err : sysfs_emit(buf, _fmt "\n", \
-+				(unsigned long long)stats._name); \
-+}
-+
-+DAMON_SYSFS_PERF_STAT(submit_ok, "%llu")
-+DAMON_SYSFS_PERF_STAT(submit_busy, "%llu")
-+DAMON_SYSFS_PERF_STAT(submit_inval, "%llu")
-+DAMON_SYSFS_PERF_STAT(no_addr, "%llu")
-+DAMON_SYSFS_PERF_STAT(ring_dropped, "%llu")
-+DAMON_SYSFS_PERF_STAT(ring_hwm_max, "%llu")
-+DAMON_SYSFS_PERF_STAT(cpus_armed, "%llu")
-+
-+static struct kobj_attribute damon_sysfs_perf_event_submit_ok =
-+	__ATTR_RO_MODE(submit_ok, 0400);
-+static struct kobj_attribute damon_sysfs_perf_event_submit_busy =
-+	__ATTR_RO_MODE(submit_busy, 0400);
-+static struct kobj_attribute damon_sysfs_perf_event_submit_inval =
-+	__ATTR_RO_MODE(submit_inval, 0400);
-+static struct kobj_attribute damon_sysfs_perf_event_no_addr =
-+	__ATTR_RO_MODE(no_addr, 0400);
-+static struct kobj_attribute damon_sysfs_perf_event_ring_dropped =
-+	__ATTR_RO_MODE(ring_dropped, 0400);
-+static struct kobj_attribute damon_sysfs_perf_event_ring_hwm_max =
-+	__ATTR_RO_MODE(ring_hwm_max, 0400);
-+static struct kobj_attribute damon_sysfs_perf_event_cpus_armed =
-+	__ATTR_RO_MODE(cpus_armed, 0400);
-+
-+static struct attribute *damon_sysfs_perf_event_stats_attrs[] = {
-+	&damon_sysfs_perf_event_submit_ok.attr,
-+	&damon_sysfs_perf_event_submit_busy.attr,
-+	&damon_sysfs_perf_event_submit_inval.attr,
-+	&damon_sysfs_perf_event_no_addr.attr,
-+	&damon_sysfs_perf_event_ring_dropped.attr,
-+	&damon_sysfs_perf_event_ring_hwm_max.attr,
-+	&damon_sysfs_perf_event_cpus_armed.attr,
-+	NULL,
-+};
-+
-+static struct attribute *damon_sysfs_perf_event_group_attrs[] = {
-+	&damon_sysfs_perf_event_attrs[0].attr.attr,
-+	&damon_sysfs_perf_event_attrs[1].attr.attr,
-+	&damon_sysfs_perf_event_attrs[2].attr.attr,
-+	&damon_sysfs_perf_event_attrs[3].attr.attr,
-+	&damon_sysfs_perf_event_attrs[4].attr.attr,
-+	&damon_sysfs_perf_event_attrs[5].attr.attr,
-+	&damon_sysfs_perf_event_attrs[6].attr.attr,
-+	&damon_sysfs_perf_event_attrs[7].attr.attr,
-+	&damon_sysfs_perf_event_attrs[8].attr.attr,
-+	&damon_sysfs_perf_event_attrs[9].attr.attr,
-+	&damon_sysfs_perf_event_attrs[10].attr.attr,
-+	&damon_sysfs_perf_event_attrs[11].attr.attr,
-+	NULL,
-+};
-+
-+static const struct attribute_group damon_sysfs_perf_event_cfg_group = {
-+	.attrs = damon_sysfs_perf_event_group_attrs,
-+};
-+
-+static const struct attribute_group damon_sysfs_perf_event_stats_group = {
-+	.name = "stats",
-+	.attrs = damon_sysfs_perf_event_stats_attrs,
-+};
-+
-+static const struct attribute_group *damon_sysfs_perf_event_groups[] = {
-+	&damon_sysfs_perf_event_cfg_group,
-+	&damon_sysfs_perf_event_stats_group,
-+	NULL,
-+};
-+
-+static void damon_sysfs_perf_event_release(struct kobject *kobj)
-+{
-+	kfree(container_of(kobj, struct damon_sysfs_perf_event, kobj));
-+}
-+
-+static const struct kobj_type damon_sysfs_perf_event_ktype = {
-+	.release = damon_sysfs_perf_event_release,
-+	.sysfs_ops = &kobj_sysfs_ops,
-+	.default_groups = damon_sysfs_perf_event_groups,
-+};
-+
-+static struct damon_sysfs_perf_event *
-+damon_sysfs_perf_event_alloc(struct damon_sysfs_producer *producer)
-+{
-+	struct damon_sysfs_perf_event *pe;
-+
-+	pe = kzalloc_obj(*pe);
-+	if (!pe)
-+		return NULL;
-+	pe->producer = producer;
-+	return pe;
-+}
-+
-+/* producer dir */
-+
- static struct damon_sysfs_producer *damon_sysfs_producer_alloc(void)
- {
- 	struct damon_sysfs_producer *producer;
-@@ -3186,6 +3498,34 @@ static struct damon_sysfs_producer *damon_sysfs_producer_alloc(void)
- 	return producer;
++	return len;
  }
  
-+static int damon_sysfs_producer_add_dirs(struct damon_sysfs_producer *producer)
-+{
-+	struct damon_sysfs_perf_event *pe;
-+	int err;
-+
-+	pe = damon_sysfs_perf_event_alloc(producer);
-+	if (!pe)
-+		return -ENOMEM;
-+
-+	err = kobject_init_and_add(&pe->kobj, &damon_sysfs_perf_event_ktype,
-+				&producer->kobj, "perf_event");
-+	if (err) {
-+		kobject_put(&pe->kobj);
-+		return err;
-+	}
-+	producer->perf_event = pe;
-+	return 0;
-+}
-+
-+static void damon_sysfs_producer_rm_dirs(struct damon_sysfs_producer *producer)
-+{
-+	if (!producer->perf_event)
-+		return;
-+	kobject_del(&producer->perf_event->kobj);
-+	kobject_put(&producer->perf_event->kobj);
-+	producer->perf_event = NULL;
-+}
-+
- static ssize_t producer_id_show(struct kobject *kobj,
- 				struct kobj_attribute *attr, char *buf)
- {
-@@ -3398,6 +3738,7 @@ static void damon_sysfs_producers_rm_dirs(
- 	int i;
- 
- 	for (i = 0; i < producers->nr; i++) {
-+		damon_sysfs_producer_rm_dirs(producers_arr[i]);
- 		kobject_del(&producers_arr[i]->kobj);
- 		kobject_put(&producers_arr[i]->kobj);
- 	}
-@@ -3438,6 +3779,14 @@ static int damon_sysfs_producers_add_dirs(
- 			return err;
- 		}
- 
-+		err = damon_sysfs_producer_add_dirs(producer);
-+		if (err) {
-+			kobject_del(&producer->kobj);
-+			kobject_put(&producer->kobj);
-+			damon_sysfs_producers_rm_dirs(producers);
-+			return err;
-+		}
-+
- 		producers_arr[i] = producer;
- 		producers->nr++;
- 	}
-diff --git a/mm/damon/tests/sysfs-kunit.h b/mm/damon/tests/sysfs-kunit.h
-index af2ca74ee5dc..9dfd22a8fe73 100644
---- a/mm/damon/tests/sysfs-kunit.h
-+++ b/mm/damon/tests/sysfs-kunit.h
-@@ -103,6 +103,254 @@ static void damon_sysfs_test_add_targets(struct kunit *test)
- 	kfree(sysfs_target);
- }
- 
-+
-+static void damon_sysfs_test_perf_event_names(struct kunit *test)
-+{
-+	struct damon_sysfs_perf_event pe = {};
-+	const char * const *names;
-+	size_t count;
-+
-+	names = perf_event_names(&pe,
-+			offsetof(struct damon_perf_producer_cfg, type),
-+			&count);
-+	KUNIT_EXPECT_EQ(test, count, ARRAY_SIZE(perf_type_names));
-+	KUNIT_EXPECT_STREQ(test, names[PERF_TYPE_SOFTWARE], "software");
-+	pe.cfg.type = PERF_TYPE_SOFTWARE;
-+	names = perf_event_names(&pe,
-+			offsetof(struct damon_perf_producer_cfg, config),
-+			&count);
-+	KUNIT_EXPECT_STREQ(test, names[PERF_COUNT_SW_PAGE_FAULTS_MIN],
-+			"minor-faults");
-+	pe.cfg.type = PERF_TYPE_RAW;
-+	names = perf_event_names(&pe,
-+			offsetof(struct damon_perf_producer_cfg, config),
-+			&count);
-+	KUNIT_EXPECT_EQ(test, count, 0UL);
-+	KUNIT_EXPECT_NULL(test, names);
-+}
-+
-+static ssize_t damon_sysfs_test_perf_store(
-+		struct damon_sysfs_perf_event *pe, int idx,
-+		const char *buf)
-+{
-+	struct kobj_attribute *attr =
-+		&damon_sysfs_perf_event_attrs[idx].attr;
-+
-+	return perf_event_attr_store(&pe->kobj, attr, buf,
-+			strlen(buf));
-+}
-+
-+static ssize_t damon_sysfs_test_perf_show(
-+		struct damon_sysfs_perf_event *pe, int idx, char *buf)
-+{
-+	struct kobj_attribute *attr =
-+		&damon_sysfs_perf_event_attrs[idx].attr;
-+
-+	return perf_event_attr_show(&pe->kobj, attr, buf);
-+}
-+
-+/* Indices into damon_sysfs_perf_event_attrs[]. */
-+#define DAMON_SYSFS_TEST_PERF_TYPE	0
-+#define DAMON_SYSFS_TEST_PERF_CONFIG	1
-+#define DAMON_SYSFS_TEST_PERF_PERIOD	4
-+#define DAMON_SYSFS_TEST_PERF_FREQ	5
-+#define DAMON_SYSFS_TEST_PERF_NR_ATTRS	12
-+
-+static void damon_sysfs_test_perf_event_staging(struct kunit *test)
-+{
-+	struct damon_sysfs_producer producer = {};
-+	struct damon_sysfs_perf_event pe = { .producer = &producer };
-+	/* sysfs_emit() requires a page-aligned buffer. */
-+	char *buf = (char *)__get_free_page(GFP_KERNEL);
-+
-+	if (!buf)
-+		kunit_skip(test, "buf alloc fail");
-+
-+	/* Defaults and numeric round trips. */
-+	KUNIT_EXPECT_GT(test, damon_sysfs_test_perf_show(
-+			&pe, DAMON_SYSFS_TEST_PERF_TYPE, buf), 0);
-+	KUNIT_EXPECT_STREQ(test, buf, "hardware\n");
-+	KUNIT_EXPECT_EQ(test, damon_sysfs_test_perf_store(
-+			&pe, DAMON_SYSFS_TEST_PERF_PERIOD, "1009\n"),
-+			(ssize_t)5);
-+	KUNIT_EXPECT_EQ(test, pe.cfg.sample_period, 1009ULL);
-+	KUNIT_EXPECT_GT(test, damon_sysfs_test_perf_show(
-+			&pe, DAMON_SYSFS_TEST_PERF_PERIOD, buf), 0);
-+	KUNIT_EXPECT_STREQ(test, buf, "1009\n");
-+	KUNIT_EXPECT_EQ(test, damon_sysfs_test_perf_store(
-+			&pe, DAMON_SYSFS_TEST_PERF_FREQ, "1\n"),
-+			(ssize_t)2);
-+	KUNIT_EXPECT_EQ(test, pe.cfg.freq, 1U);
-+
-+	/* Every remaining staging attribute round-trips. */
-+	{
-+		static const struct {
-+			int idx;
-+			const char *input;
-+			const char *output;
-+		} attrs[] = {
-+			{ 2, "11\n", "11\n" },	/* config1 */
-+			{ 3, "22\n", "22\n" },	/* config2 */
-+			{ 6, "100\n", "100\n" },	/* sample_freq */
-+			{ 7, "2\n", "2\n" },		/* precise_ip */
-+			{ 8, "7\n", "7\n" },		/* wakeup_events */
-+			{ 9, "1\n", "1\n" },		/* exclude_kernel */
-+			{ 10, "1\n", "1\n" },	/* exclude_hv */
-+			{ 11, "1\n", "1\n" },	/* single_instance */
-+		};
-+		int i;
-+
-+		KUNIT_EXPECT_EQ(test,
-+				ARRAY_SIZE(damon_sysfs_perf_event_attrs),
-+				(size_t)DAMON_SYSFS_TEST_PERF_NR_ATTRS);
-+		for (i = 0; i < ARRAY_SIZE(attrs); i++) {
-+			KUNIT_EXPECT_EQ(test,
-+				damon_sysfs_test_perf_store(
-+					&pe, attrs[i].idx, attrs[i].input),
-+				(ssize_t)strlen(attrs[i].input));
-+			KUNIT_EXPECT_GT(test,
-+				damon_sysfs_test_perf_show(
-+					&pe, attrs[i].idx, buf), 0);
-+			KUNIT_EXPECT_STREQ(test, buf, attrs[i].output);
-+		}
-+		KUNIT_EXPECT_EQ(test, pe.cfg.config1, 11ULL);
-+		KUNIT_EXPECT_EQ(test, pe.cfg.config2, 22ULL);
-+		KUNIT_EXPECT_EQ(test, pe.cfg.sample_freq, 100ULL);
-+		KUNIT_EXPECT_EQ(test, pe.cfg.precise_ip, 2U);
-+		KUNIT_EXPECT_EQ(test, pe.cfg.wakeup_events, 7U);
-+		KUNIT_EXPECT_EQ(test, pe.cfg.exclude_kernel, 1U);
-+		KUNIT_EXPECT_EQ(test, pe.cfg.exclude_hv, 1U);
-+		KUNIT_EXPECT_EQ(test, pe.cfg.single_instance, 1U);
-+	}
-+
-+	/* Name-to-value parsing and readback. */
-+	KUNIT_EXPECT_EQ(test, damon_sysfs_test_perf_store(
-+			&pe, DAMON_SYSFS_TEST_PERF_TYPE, "software\n"),
-+			(ssize_t)9);
-+	KUNIT_EXPECT_EQ(test, pe.cfg.type, (u32)PERF_TYPE_SOFTWARE);
-+	KUNIT_EXPECT_EQ(test, damon_sysfs_test_perf_store(
-+			&pe, DAMON_SYSFS_TEST_PERF_CONFIG,
-+			"minor-faults\n"), (ssize_t)13);
-+	KUNIT_EXPECT_EQ(test, pe.cfg.config,
-+			(u64)PERF_COUNT_SW_PAGE_FAULTS_MIN);
-+	KUNIT_EXPECT_GT(test, damon_sysfs_test_perf_show(
-+			&pe, DAMON_SYSFS_TEST_PERF_CONFIG, buf), 0);
-+	KUNIT_EXPECT_STREQ(test, buf, "minor-faults\n");
-+
-+	/* Config readback uses the type staged at read time. */
-+	KUNIT_EXPECT_EQ(test, damon_sysfs_test_perf_store(
-+			&pe, DAMON_SYSFS_TEST_PERF_TYPE, "raw\n"),
-+			(ssize_t)4);
-+	KUNIT_EXPECT_GT(test, damon_sysfs_test_perf_show(
-+			&pe, DAMON_SYSFS_TEST_PERF_CONFIG, buf), 0);
-+	KUNIT_EXPECT_STREQ(test, buf, "5\n");
-+	KUNIT_EXPECT_EQ(test, damon_sysfs_test_perf_store(
-+			&pe, DAMON_SYSFS_TEST_PERF_TYPE, "software\n"),
-+			(ssize_t)9);
-+	KUNIT_EXPECT_GT(test, damon_sysfs_test_perf_show(
-+			&pe, DAMON_SYSFS_TEST_PERF_CONFIG, buf), 0);
-+	KUNIT_EXPECT_STREQ(test, buf, "minor-faults\n");
-+
-+	/* Unknown names are rejected, values unchanged. */
-+	KUNIT_EXPECT_EQ(test, damon_sysfs_test_perf_store(
-+			&pe, DAMON_SYSFS_TEST_PERF_TYPE, "bogus\n"),
-+			(ssize_t)-EINVAL);
-+	KUNIT_EXPECT_EQ(test, pe.cfg.type, (u32)PERF_TYPE_SOFTWARE);
-+	KUNIT_EXPECT_EQ(test, damon_sysfs_test_perf_store(
-+			&pe, DAMON_SYSFS_TEST_PERF_CONFIG, "bogus\n"),
-+			(ssize_t)-EINVAL);
-+	KUNIT_EXPECT_EQ(test, pe.cfg.config,
-+			(u64)PERF_COUNT_SW_PAGE_FAULTS_MIN);
-+
-+	/* Values wider than the field are rejected. */
-+	KUNIT_EXPECT_EQ(test, damon_sysfs_test_perf_store(
-+			&pe, DAMON_SYSFS_TEST_PERF_FREQ,
-+			"4294967296\n"), (ssize_t)-ERANGE);
-+	KUNIT_EXPECT_EQ(test, pe.cfg.freq, 1U);
-+	KUNIT_EXPECT_EQ(test, damon_sysfs_test_perf_store(
-+			&pe, DAMON_SYSFS_TEST_PERF_PERIOD,
-+			"18446744073709551616\n"), (ssize_t)-ERANGE);
-+	KUNIT_EXPECT_EQ(test, pe.cfg.sample_period, 1009ULL);
-+
-+	/* Config writes while enabled return -EBUSY. */
-+	producer.enabled = true;
-+	KUNIT_EXPECT_EQ(test, damon_sysfs_test_perf_store(
-+			&pe, DAMON_SYSFS_TEST_PERF_PERIOD, "2000\n"),
-+			(ssize_t)-EBUSY);
-+	KUNIT_EXPECT_EQ(test, pe.cfg.sample_period, 1009ULL);
-+	producer.enabled = false;
-+
-+	/* All stats read zero while off (no perf producer). */
-+	{
-+		static ssize_t (* const shows[])(struct kobject *,
-+			struct kobj_attribute *, char *) = {
-+			submit_ok_show, submit_busy_show,
-+			submit_inval_show, no_addr_show,
-+			ring_dropped_show, ring_hwm_max_show,
-+			cpus_armed_show,
-+		};
-+		int i;
-+
-+		for (i = 0; i < ARRAY_SIZE(shows); i++) {
-+			KUNIT_EXPECT_GT(test, shows[i](&pe.kobj, NULL,
-+							buf), 0);
-+			KUNIT_EXPECT_STREQ(test, buf, "0\n");
-+		}
-+	}
-+
-+	/* Contended damon_sysfs_lock returns -EBUSY. */
-+	mutex_lock(&damon_sysfs_lock);
-+	KUNIT_EXPECT_EQ(test, damon_sysfs_test_perf_show(
-+			&pe, DAMON_SYSFS_TEST_PERF_TYPE, buf),
-+			(ssize_t)-EBUSY);
-+	KUNIT_EXPECT_EQ(test, damon_sysfs_test_perf_store(
-+			&pe, DAMON_SYSFS_TEST_PERF_PERIOD, "2000\n"),
-+			(ssize_t)-EBUSY);
-+	KUNIT_EXPECT_EQ(test, submit_ok_show(&pe.kobj,
-+			&damon_sysfs_perf_event_submit_ok, buf),
-+			(ssize_t)-EBUSY);
-+	mutex_unlock(&damon_sysfs_lock);
-+	KUNIT_EXPECT_EQ(test, pe.cfg.sample_period, 1009ULL);
-+
-+	/* filter_producer_id round trip and rejection. */
-+	{
-+		struct damon_sysfs_filter filter = {};
-+
-+		KUNIT_EXPECT_GT(test, filter_producer_id_show(
-+				&filter.kobj, NULL, buf), 0);
-+		KUNIT_EXPECT_STREQ(test, buf, "0\n");
-+		KUNIT_EXPECT_EQ(test, filter_producer_id_store(
-+				&filter.kobj, NULL, "42\n", 3),
-+				(ssize_t)3);
-+		KUNIT_EXPECT_EQ(test, filter.report_producer_id, 42ULL);
-+		KUNIT_EXPECT_GT(test, filter_producer_id_show(
-+				&filter.kobj, NULL, buf), 0);
-+		KUNIT_EXPECT_STREQ(test, buf, "42\n");
-+		KUNIT_EXPECT_LT(test, filter_producer_id_store(
-+				&filter.kobj, NULL, "bogus\n", 6), 0);
-+		KUNIT_EXPECT_EQ(test, filter.report_producer_id, 42ULL);
-+	}
-+
-+	/* producer_id show reports the assigned ID. */
-+	producer.producer_id = 7;
-+	KUNIT_EXPECT_GT(test, producer_id_show(&producer.kobj, NULL,
-+			buf), 0);
-+	KUNIT_EXPECT_STREQ(test, buf, "7\n");
-+
-+	/* submit requires an enabled user_report producer. */
-+	producer.enabled = false;
-+	producer.report_type = DAMON_REPORT_TYPE_USER_REPORT;
-+	KUNIT_EXPECT_EQ(test, producer_state_store(&producer.kobj,
-+			NULL, "submit\n", 7), (ssize_t)-EINVAL);
-+	producer.enabled = true;
-+	producer.report_type = DAMON_REPORT_TYPE_HW_SAMPLE;
-+	KUNIT_EXPECT_EQ(test, producer_state_store(&producer.kobj,
-+			NULL, "submit\n", 7), (ssize_t)-EINVAL);
-+	KUNIT_EXPECT_EQ(test, producer_state_store(&producer.kobj,
-+			NULL, "bogus\n", 6), (ssize_t)-EINVAL);
-+	free_page((unsigned long)buf);
-+}
-+
- static void damon_sysfs_test_producer_id(struct kunit *test)
- {
- 	struct damon_sysfs_producer *p1, *p2;
-@@ -136,6 +384,8 @@ static void damon_sysfs_test_producer_id(struct kunit *test)
- static struct kunit_case damon_sysfs_test_cases[] = {
- 	KUNIT_CASE(damon_sysfs_test_add_targets),
- 	KUNIT_CASE(damon_sysfs_test_producer_id),
-+	KUNIT_CASE(damon_sysfs_test_perf_event_names),
-+	KUNIT_CASE(damon_sysfs_test_perf_event_staging),
- 	{},
- };
- 
+ static ssize_t nr_producers_store(struct kobject *kobj,
 
