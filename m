@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AE792606A332
-	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 02:03:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7123A606A683
+	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 02:03:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=feYNVKXC
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=c8ByO+vZ
 Received: by kanga.kvack.org (Postfix)
-	id 729E46B05B6; Sat, 19 Dec 2026 21:03:05 -0500 (EST)
+	id 3D04F6B05B9; Sat, 19 Dec 2026 21:03:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6B3E76B05B7; Sat, 19 Dec 2026 21:03:05 -0500 (EST)
+	id 3A7606B05BA; Sat, 19 Dec 2026 21:03:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5C9636B05B9; Sat, 19 Dec 2026 21:03:05 -0500 (EST)
+	id 2BC4A6B05BB; Sat, 19 Dec 2026 21:03:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 2FF5C6B05B6
-	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 21:03:05 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 9922CC1005
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 02:03:04 +0000 (UTC)
-X-FDA: 85562713488.10.FA212CB
-Received: from mta0.migadu.com (out-247.mta0.migadu.com [91.218.175.247])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 8A5084000E
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 02:03:02 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=feYNVKXC;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf07.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.247 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id BDBC36B05B9
+	for <linux-mm@kvack.org>; Sat, 19 Dec 2026 21:03:16 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 3305E120F53
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 02:03:16 +0000 (UTC)
+X-FDA: 85562713992.22.7E038E5
+Received: from mta1.migadu.com (out-204.mta1.migadu.com [95.215.58.204])
+	by imf13.hostedemail.com (Postfix) with ESMTP id D7C062000E
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 02:03:13 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=c8ByO+vZ;
+	spf=pass (imf13.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.204 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797732182;
-	b=G1u6Gv4QLE+xobHTexr3j4ZyTqOf5K54qqcyMUcVUeMf87b3Ow8QDzdzF478qdSv3Wvbq6
-	GxEtkDvZ1qb8PkIwLMxaPx3wQ+f0foE58HeNcC8+fjZeDyNgdTyXRrJ2ObR2KDk/+JP1br
-	QtuEtjLAaFp+usRL7FIuuTAkT2rUOs0=
+	t=1797732194;
+	b=bgdVvItEMjP98IWhchya0uo37hYKOH2LwHi+iYWxzISr3Y6Cx6756UndzC4ZkcKxUrfv80
+	7aG9hwQEu4N9PWXvAX+vCsnOF80OHq8dwYkA5IyjwdDtYy0JOSp5YoZX+EAayrIeDFcrqh
+	oV2RLP/HdTl1VT9mANaoOewlP87xogo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797732182;
+	s=arc-20220608; t=1797732194;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=oCOMiZC7hPS2ZnBkNI0acsKE43EEVRMKNfjAV9oGgI4=;
-	b=Kxb9dqkL8CQHdnVh6M3Ej50IhbgU79ydFo8hH0A9drHexHNKlt8pCDpmcfeCduHIcrb486
-	gjzKVdC4WRgfmgKmOko7MgoVY1DVaUVxaA5ocHUPHB7c0Z0rcu/vZUgUcdt1+T0oiMURNG
-	2uxpOiVWrxvsxaquNv71d12MVguAOwI=
+	bh=QsLOSfSON8izL+YEb17DPtpMXcLmRY5TNqKvJfMepsk=;
+	b=xng9+lOvrbbfpXnrHCBzqaXyB4Tgl7WziO/nBtVTqwbQh/3t3neIUz0lC1IESPKc9thm9S
+	1SARnoySXC/gq3+0ixDfhehty0JCfb57m8jcI6fChqbs+E4WZ1wJZGFGqtIBi1pTciro0g
+	RE9O/tQ1GnaB6UWg+23mVRWRAyLp1QY=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=feYNVKXC;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf07.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.247 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+	imf13.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=c8ByO+vZ;
+	spf=pass (imf13.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.204 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=3JucCelhbjA/ItKVrZP7iiuTNl7XAEUWBOYo8VlRKds=;
+DKIM-Signature: a=rsa-sha256; bh=xdJ7dPFSMAnEooEhw1ePEYgI24JvCZITGK6D4zfZA48=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797732181; v=1; x=1798336981;
- b=feYNVKXCtWxcLpnN/UuGLDMpG7CZ02QuvN10tjgXPIQATFo5iRvsn2eLbFsHso+8X6YxoUhJ
- 5dsxSCXQqym+MpTiqO6diPnZKbBQv+orOYXaASF58lqILN/RRo9GiOhLpLJ9uZ+XhkIuJtjnWgf
- w+U0SNrDQZfxT6s/v+/xkQXk=
+ t=1797732190; v=1; x=1798336990;
+ b=c8ByO+vZxrjAkC5BRlbqHWezAMbQhmwNoPDHnYty/8DM9CAkvktSnF/ma/lS9ryOEGUW7w9l
+ zjUTUo2U4VbjLKonfvbjzpGdsbExzBrm1zddgaLrYReE0iUMBVPRgCmzdMx/FvF2WyOzrzXm39K
+ UwvcEJY03vuvda7NJ7P+31ds=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 3cb835b2e510cea6;
-	Sun, 20 Dec 2026 02:03:00 +0000
-X-Mizu-Trace-ID: 3cb835b2e510cea6
+Received: by smtp.migadu.com with ESMTPS id c8935f1279685523;
+	Sun, 20 Dec 2026 02:03:10 +0000
+X-Mizu-Trace-ID: c8935f1279685523
 X-Migadu-Flow: FLOW_OUT
 From: Shakeel Butt <shakeel.butt@linux.dev>
 To: Tejun Heo <tj@kernel.org>
@@ -75,30 +75,28 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	cgroups@vger.kernel.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
-	Sashiko <sashiko-bot@kernel.org>,
-	stable@vger.kernel.org,
 	Chris Down <chris@chrisdown.name>
-Subject: [PATCH v5 2/8] cgroup: refuse cgroup.kill in invalid domain cgroups
-Date: Sat, 19 Dec 2026 18:02:34 -0800
-Message-ID: <20261220020240.1706607-3-shakeel.butt@linux.dev>
+Subject: [PATCH v5 4/8] selftests/cgroup: test cgroup.kill in and below a threaded cgroup
+Date: Sat, 19 Dec 2026 18:02:36 -0800
+Message-ID: <20261220020240.1706607-5-shakeel.butt@linux.dev>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261220020240.1706607-1-shakeel.butt@linux.dev>
 References: <20261220020240.1706607-1-shakeel.butt@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam04
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: D7C062000E
 X-Rspam-User:
-X-Rspamd-Queue-Id: 8A5084000E
-X-Stat-Signature: r4dnnrfuxyoik47n9y176ttnc8rotbow
+X-Stat-Signature: y1sx7c15o9gofgyhfyjkk5odsb154oex
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797732182-745908
-X-HE-Meta: U2FsdGVkX18YZftB/pddkHL5sYgYkCIuQzrI002suPzkgYwStOTfCFROV6muIrn5cvZlFaC6XOZk1FWZ/FUz7WPMrjpl45wSQeeoLqRFeZhW1wtGklqCH/Orslyft7l5Yj2i969UVk0ssFUkl2NwbCCfxv6SZcr++Yz4kyX464nSeUBzfVJj48DxYYG1Wm3YeBBzsPDXfiFCSak+rv20czhhabpnzJcXJlI42I+7OgyCRX/0wvDeEIonbsjqJp/zr9JJLH5acieUxppvKoHy5+FzPhBqORaJzw7qVZ+gecO4nlAR7g5Sjo+G1eWmEQqdsyexUZxWVsmzft4VBoDoza5W+3GQMw6Zk22cX68fojRlqGAWHLeAXkNxRyhjTdDMrhlAjrpbeeMcdj3oaQ/ROLeXEL5+gp1KQHyINMogrhr/g0IerINKPAM/IF1/0izB98zCIuCc/wXEKDnyVQccducNxEq0iVP7pcN8Znzf5Ny+2KiKjUP/WPX/sLQo1gs12FFg7J9nVAkuo1rWDA9Y3+vkWOU6elXAFisAVcS5WmOgchKed5vQ5PwiZW3qd4DVCSUCg/m1quqB2UWrloCnZzgQE0l03ZIScyZnnyWAbm412PUioShtNozzCvwadzHalMeNzMGmlHp1qNWEBpi0L4Gqcb+Cmvkqcu7rMTq8potSmIiTxVatQoaQYp3yPD61bGW9vi6FB1Jdqy0UmwSD5E7O3dLgWQvjoTTfWhdRFi2PdN9iGukQs9901N6vAF2QHOuExxrrX9XkEDFfh0Vp7ajomet40glr+HcABI6RPrLTfAmUcQmq4akjHFT7E2Xt4ebM50SHRvCPOPGnISEH+fB1RC+YETjAFZK8+jdZbdHzSZ5ILb0VXicP8+PsA8M55jBfpTQC8AlAzhedifXWaglENy1zTf/JvTjM4rIOukDFqa8nTWAnEss6udc8AFti6JDm2nrtNeZjVdFOuOq
- /LSomz6/
- XiMSs1hgBmyp9CNkM62CeF/Rmr688mgFzLUK428hoBKR0QcsL+XKTCc6QH2E0X5Sncz1dKmd0QVbsLYFGmG+FGEF8VHPIWNI8ldxzPqhP9QB4rYrkXIMpkX1Rq8BgF+Y41AVXnIibkDjd4+H4yivNQEer3AP41G8dIg+okyyVxIVRnF+wVIDX2wO0FRBN9M6pOTK5tV0zoT2Kn1nuJMYsJ9z9VVv8+BmYcswWw6gUVazksuFLfIKs+SiuqLvGGHkz1n52Jxqp+6kxEdlOYRkkRVHzSb3tBq57aBOvkfzkUo0159zEuySYHTBz1asTbrRYQL+RqL/YdgAlrClBlKwwRQ/Q/jqTDwSgeTnwNxzqf8nezv3BPCa8fozkwOTUWPW2cDhKMShu1a9zowHyy1gihvX1ubko+f3soNcNWWcBpMCrl6MmGYqGhphm/YFdQnbrR7VuDGMor6RSzv+lSZItRTu/yWEz5lpAiirj2mwBWsQXNrmtgWW38oRibQ==
+X-HE-Tag: 1797732193-196215
+X-HE-Meta: U2FsdGVkX18fKJ1/mktfifVpnCmciNOuZhRGtcAfK/IKEuoUFx/ecN6UrZCW78+6htoxaLTf9gDuOjXddnDjlwhkobjry+F/3YnzFA15U93P8kcjOr8mYo5yzMEp1J/AWKEUNWd3nZJ+FWdh3JpDMoZjw+detM32GgzEXQ/FiVumOObFLqsEg9XhM4c0KQ7ELRpDCI0ws4TN7XHjXd7UGiTPJ9LjWVz57LQMjP0mTzyaD7Szx8n+cDyXyIpDD48y9+be7SPazMoR3tGIOWf+g2jcDD4QZkjNfTCHirO3pZh1s+ekWXKhAa44GXWKNLyzKW2PmOdt5GyJg0uh4fuIM4juJdlJUjzyMCtRY236mfqT0D1zCCtccx82yvm7TnqgiX4H+LpRAwbSX3qio+p26WI5BDSYi46ZJQnazw7kGVwFaSpB8yC6SvXRV0zLxeIR7Fql0bQqLzQRKhDfOfr5t13jdgUnUm/2dUSO93fS4Lq6Yw8t9LmHU9mmCEOQndrSOd9/eK3Qao4SpCsWpUV5vUk5b8zzdBvJUCybd46YOKF3xJYStR1d6IBNs0Qa3Yhz/ROA3uaHGH5iS9wTp7w6BsQ4lexJuDJL9vrADDemWGwvsd9G2Roi1c1iKJ7TueNVM30w89xkvd25a7LJo61Yyhw9SCgoFWiRYwTW3opPSjqREQqpLbeBhLpa9urJmYBKE1iJGLIPORPnPSqJOcHE9dYL4e5xn19iTJhXDpKzDg8emYQ3IfVGwxQ5DQpInNNakyYkWJ3ljDorqwM2c0ze5S23OK/jadtJp2/CQYrScpJciF+igia8PQ060aC6pfYB/ZdUUIrXT8QNJO+tg1hGkY8ztDqH8DiqF6OHWoiGPmxw8f8iJnZ3/JP6pTQsciEaE9RqWis6YHHobgslejiB/jTO6Qs6oWHYKu9Lm0Kl1ukCwhx7HvEKxn+aUFBpMDzH5d35QLGd7iuvhalUbX/
+ mQ6MfcSc
+ 0aqMB7SRv2ChkOg2Abe4av62qj5ohZQ4ELX0z4182CxpbkZ5dT1ig6C40UMMEbKqctXT6t/yIl5/TctSx9+nAiF1c8jMG3/c/B4nN5XFR6+vuSkLobIHgUnErfhkcf6De/tcLi8+lFq+TKvbfKgX3JSgmFrvmZtLtM08oqhcJDM1KlwLvoxRyOw64BKvpdKZV+ZGPMWsF/tr7QZvYG9bzcYIWxc4eFjLzNYjwNgG/AOJEW0CCR8GIuUAgJKtIbBtsQXJSPkycgWjkpbKxl6uY3ymadFvGMA7EDxEAf/6if5h8ajsi1Djs4eWjoy8r5otmAZKqGRWDCtdWYwmpbpMNg6tHmSUMGeikdofF6w/evlgjJpTy0bt26BjkG42+a4++ziGrs54HqA4rpKRtH/VNQuL6zNaHk2MrjZr2KJy385X00/7BGTjzQmpNm90sFAD6T9HV
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,76 +105,192 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-cgroup.kill refuses threaded cgroups, because killing is a process
-directed operation: killing one thread takes down its whole process.
-But it accepts an invalid domain below a threaded cgroup, which can hold
-threads of processes that live outside of it:
+Check that writing cgroup.kill in a threaded cgroup fails with EOPNOTSUPP
+and kills nothing, and that the thread root can still kill a process whose
+thread was moved into the threaded cgroup.
 
-  mkdir -p A/B/C
-  echo threaded > A/B/C/cgroup.type    B becomes a thread root
-  echo threaded > A/cgroup.type        C joins the root's domain, and B
-                                       becomes "domain invalid"
-  echo <tid> > A/B/C/cgroup.threads    a thread of a process in the root
-  echo 1 > A/B/cgroup.kill             succeeds and kills that process
+This is existing behavior. The next patches change how cgroup.kill checks
+for threaded cgroups, and this test shows that the behavior stays the
+same.
 
-When a cgroup turns threaded, the threaded cgroups below it join its new
-domain, also those below a thread root such as B. Only a valid domain,
-whose cgroup.type is "domain" or "domain threaded", contains whole
-processes. Allow cgroup.kill only there, with the same test that
-cgroup.type uses. This also refuses the domains below a thread root,
-which can't have tasks, so they had nothing to kill.
+Also check that cgroup.kill fails with EOPNOTSUPP in invalid domains: a
+thread root that became an invalid domain when its parent turned
+threaded, with a thread from outside in its threaded child, and an empty
+domain below a thread root. This test fails without "cgroup: refuse
+cgroup.kill in invalid domain cgroups".
 
-Reproduced in a VM. A selftest follows later in this series.
+Both tests build their cgroups under a parent cgroup of their own and
+wait for the child process to show up in it. So they also work when the
+cgroup2 root isn't the real root, for example in a cgroup namespace, and
+when cg_run_nowait() falls back to fork().
 
-Fixes: 661ee6280931 ("cgroup: introduce cgroup.kill")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/sashiko-outbox-241838@kernel.org
-Cc: stable@vger.kernel.org # v5.14+
 Reviewed-by: Chris Down <chris@chrisdown.name>
 Tested-by: Chris Down <chris@chrisdown.name>
 Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 ---
- Documentation/admin-guide/cgroup-v2.rst | 6 +++---
- kernel/cgroup/cgroup.c                  | 8 +++++---
- 2 files changed, 8 insertions(+), 6 deletions(-)
+ tools/testing/selftests/cgroup/test_kill.c | 142 +++++++++++++++++++++
+ 1 file changed, 142 insertions(+)
 
-diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
-index 2f792ff29425..0a2b6459c184 100644
---- a/Documentation/admin-guide/cgroup-v2.rst
-+++ b/Documentation/admin-guide/cgroup-v2.rst
-@@ -1059,9 +1059,9 @@ All cgroup core files are prefixed with "cgroup."
- 	Killing a cgroup tree will deal with concurrent forks appropriately and
- 	is protected against migrations.
+diff --git a/tools/testing/selftests/cgroup/test_kill.c b/tools/testing/selftests/cgroup/test_kill.c
+index 756bc7193d4b..87b50dbeb4ec 100644
+--- a/tools/testing/selftests/cgroup/test_kill.c
++++ b/tools/testing/selftests/cgroup/test_kill.c
+@@ -471,6 +471,146 @@ static int test_cgkill_exited_leader_migrated(const char *root)
+ 	return ret;
+ }
  
--	In a threaded cgroup, writing this file fails with EOPNOTSUPP as
--	killing cgroups is a process directed operation, i.e. it affects
--	the whole thread-group.
-+	Writing this file fails with EOPNOTSUPP unless cgroup.type is
-+	"domain" or "domain threaded", as killing cgroups is a process
-+	directed operation, i.e. it affects the whole thread-group.
++/*
++ * cgroup.kill is refused in a threaded cgroup, as killing is directed at
++ * whole processes. The thread root can still kill a process whose thread
++ * was moved into the threaded cgroup.
++ */
++static int test_cgkill_threaded(const char *root)
++{
++	char *parent = NULL, *threaded = NULL;
++	int ret = KSFT_FAIL;
++	pid_t pid = -ESRCH;
++
++	parent = cg_name(root, "cg_test_kill_thread_root");
++	if (!parent)
++		goto cleanup;
++
++	threaded = cg_name(parent, "threaded");
++	if (!threaded)
++		goto cleanup;
++
++	if (cg_create(parent) || cg_create(threaded))
++		goto cleanup;
++
++	if (cg_write(threaded, "cgroup.type", "threaded"))
++		goto cleanup;
++
++	pid = cg_run_nowait(parent, child_fn, NULL);
++	if (pid < 0 || cg_wait_for_proc_count(parent, 1))
++		goto cleanup;
++
++	if (cg_write_numeric(threaded, "cgroup.threads", pid))
++		goto cleanup;
++
++	if (cg_write(threaded, "cgroup.kill", "1") != -EOPNOTSUPP)
++		goto cleanup;
++
++	/*
++	 * The refused write must not kill the child. A SIGKILL from it would
++	 * end the child well within this delay.
++	 */
++	usleep(100000);
++	if (waitpid(pid, NULL, WNOHANG)) {
++		pid = -ESRCH;
++		goto cleanup;
++	}
++
++	if (cg_kill_wait(parent))
++		goto cleanup;
++
++	if (cg_read_strcmp_wait(parent, "cgroup.events", "populated 0\n"))
++		goto cleanup;
++
++	ret = KSFT_PASS;
++
++cleanup:
++	if (pid > 0) {
++		kill(pid, SIGKILL);
++		wait_for_pid(pid);
++	}
++	if (threaded)
++		cg_destroy(threaded);
++	if (parent)
++		cg_destroy(parent);
++	free(threaded);
++	free(parent);
++	return ret;
++}
++
++/*
++ * cgroup.kill also fails in an invalid domain. Once a turns threaded, its
++ * child b, a thread root, becomes an invalid domain, and b's threaded child c
++ * joins the domain of a's parent. A thread of a process outside of a can then
++ * join c, and killing b would kill that whole process. A domain below a thread
++ * root, such as x, is an invalid domain too.
++ */
++static int test_cgkill_below_threaded(const char *root)
++{
++	char *parent = NULL, *a = NULL, *b = NULL, *c = NULL, *x = NULL;
++	int ret = KSFT_FAIL;
++	pid_t pid = -ESRCH;
++
++	parent = cg_name(root, "cg_test_kill_below_threaded");
++	if (!parent)
++		goto cleanup;
++
++	a = cg_name(parent, "a");
++	b = cg_name(parent, "a/b");
++	c = cg_name(parent, "a/b/c");
++	x = cg_name(parent, "x");
++	if (!a || !b || !c || !x)
++		goto cleanup;
++
++	if (cg_create(parent) || cg_create(a) || cg_create(b) ||
++	    cg_create(c) || cg_create(x))
++		goto cleanup;
++
++	if (cg_write(c, "cgroup.type", "threaded") ||
++	    cg_write(a, "cgroup.type", "threaded"))
++		goto cleanup;
++
++	pid = cg_run_nowait(parent, child_fn, NULL);
++	if (pid < 0 || cg_wait_for_proc_count(parent, 1))
++		goto cleanup;
++
++	if (cg_write_numeric(c, "cgroup.threads", pid))
++		goto cleanup;
++
++	if (cg_write(b, "cgroup.kill", "1") != -EOPNOTSUPP)
++		goto cleanup;
++
++	if (cg_read_strcmp(x, "cgroup.type", "domain invalid\n") ||
++	    cg_write(x, "cgroup.kill", "1") != -EOPNOTSUPP)
++		goto cleanup;
++
++	/* As in test_cgkill_threaded(), the refused writes must not kill. */
++	usleep(100000);
++	if (waitpid(pid, NULL, WNOHANG)) {
++		pid = -ESRCH;
++		goto cleanup;
++	}
++
++	ret = KSFT_PASS;
++
++cleanup:
++	if (pid > 0) {
++		kill(pid, SIGKILL);
++		wait_for_pid(pid);
++	}
++	cg_destroy(x);
++	cg_destroy(c);
++	cg_destroy(b);
++	cg_destroy(a);
++	cg_destroy(parent);
++	free(x);
++	free(c);
++	free(b);
++	free(a);
++	free(parent);
++	return ret;
++}
++
+ #define T(x) { x, #x }
+ struct cgkill_test {
+ 	int (*fn)(const char *root);
+@@ -482,6 +622,8 @@ struct cgkill_test {
+ 	T(test_cgkill_clone_into_killed),
+ 	T(test_cgkill_exited_leader),
+ 	T(test_cgkill_exited_leader_migrated),
++	T(test_cgkill_threaded),
++	T(test_cgkill_below_threaded),
+ };
+ #undef T
  
-   cgroup.pressure
- 	A read-write single value file that allowed values are "0" and "1".
-diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index a5b2e418663b..3a5a7b8c4631 100644
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -4571,10 +4571,12 @@ static ssize_t cgroup_kill_write(struct kernfs_open_file *of, char *buf,
- 
- 	/*
- 	 * Killing is a process directed operation, i.e. the whole thread-group
--	 * is taken down so act like we do for cgroup.procs and only make this
--	 * writable in non-threaded cgroups.
-+	 * is taken down. Only a valid domain (cgroup.type "domain" or "domain
-+	 * threaded") contains whole processes. The subtree of a threaded
-+	 * cgroup or of an invalid domain can hold threads of processes outside
-+	 * of it, so refuse those.
- 	 */
--	if (cgroup_is_threaded(cgrp))
-+	if (!cgroup_is_valid_domain(cgrp))
- 		ret = -EOPNOTSUPP;
- 	else
- 		cgroup_kill(cgrp);
 -- 
 2.53.1-Meta
 
