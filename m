@@ -1,106 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E675A606A31A
-	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 22:49:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 79B2B606A31A
+	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 22:54:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1MpFD94
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmQsZZuh
 Received: by kanga.kvack.org (Postfix)
-	id 612166B05B0; Sun, 20 Dec 2026 17:49:05 -0500 (EST)
+	id 6E3E56B05B2; Sun, 20 Dec 2026 17:54:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5C9876B05B1; Sun, 20 Dec 2026 17:49:05 -0500 (EST)
+	id 66D316B05B3; Sun, 20 Dec 2026 17:54:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4D8CD6B05B2; Sun, 20 Dec 2026 17:49:05 -0500 (EST)
+	id 535106B05B4; Sun, 20 Dec 2026 17:54:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 0DEE46B05B0
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 17:49:04 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 3C273A118B
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 22:49:04 +0000 (UTC)
-X-FDA: 85565853408.07.EDE6195
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 247936B05B2
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 17:54:58 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 8AE82C1329
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 22:54:57 +0000 (UTC)
+X-FDA: 85565868234.22.B86F752
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 4828B20006
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 22:49:02 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j1MpFD94;
-	spf=pass (imf13.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf26.hostedemail.com (Postfix) with ESMTP id D9B64140006
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 22:54:55 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FmQsZZuh;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797806942;
-	b=gOcVpFSsbKbTPDNA3Zr9Tro06uG1sPgx41fVYZsYgemxF2au4mK4+XBz1KmgrUwi8UhhYh
-	zpUQHSAzf5mGCNYETrYsleq/7mX/jftqi/f8XMI5renLFW/TAuZIXSpRXnzwmSkiH0v08S
-	N+WF/zfvHbgadXCnpX1CMNRtNqw33Y4=
+	t=1797807296;
+	b=14guR5wgrO2Y7hfNSsZQNO3Bpf96TSYb9Ou7j56BFwf9VMvIjfSik1aFCYk2VccAS+N1Ls
+	YxZ62MJgCtH3d7ckspBvJr3q2Sc7veaXZb1R5SLr2GWhb+xp1yRNtxo4jhMrVhLPVYgCo5
+	4APH4Q7mTAzXHo7zNA9DAuy37oS2A/A=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797806942;
+	s=arc-20220608; t=1797807296;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=hHwMacgKJVjeNesVJ5bjOyktIWUDOnX/2fP+h9e7CMg=;
-	b=qg+RXNTRcnJTh/UF/1rg+dRdovabRnLposnlBP9CETPgw08RssSIGUk4Gx4VszSS8WSl3x
-	JESFlLOVag6kTivexY6A6zex3vsGOQ0emduLf0MQrRfLWigAlJ5vOVKEnpUKfXWBghylfz
-	R58WQPQi3v1i+lQpQ541qFhGOihRpG4=
+	bh=yoOv+DVLGJuDG82s1oss2AysDZX9FW1VOwxwZ1fCUpY=;
+	b=MLJxeNHNFX/aWzTXb6dSALs/N7b9/7gQk4dVu6nhrx7bw6EGvh2+eddC1x1ZSYfm1bieEm
+	vgRKsBfdgbztP6a2NmPmptKrEbQvy+bxguHzPFkIBqbzm2un4OJOQLQ5ykHD4Xtlau4zeu
+	2AQ90TzYm8Z7YgydKlGQNa1ARzaIJ58=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j1MpFD94;
-	spf=pass (imf13.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FmQsZZuh;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 310FF448F1
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 22:49:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF4451F000DA
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 22:49:00 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D03D843DE8;
+	Sun, 20 Dec 2026 22:54:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED6371F000D9;
+	Sun, 20 Dec 2026 22:54:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797806941;
-	bh=hHwMacgKJVjeNesVJ5bjOyktIWUDOnX/2fP+h9e7CMg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=j1MpFD948CR+89UXw4GtUBoLFGedxsCN27/8HOt/BQUaHWwBBBPvNcQrjZaWkUxtJ
-	 5r9zeN3WqA6CbhDraIVesGTNOkb17UjkrJghmAo7nXSzN6TW/snbxdqKDkoa9+hMl6
-	 e4kzZYvMmPDWlLMxDLE+7EHKnrjXjiffTgQyBoKbKWz6uOMSHK4vIgpjrJIVuPwm9V
-	 uxM2vHKPOtpPUFYe8XKDF3agZapUiL1nc/qP0MYf/j1s99zwqhYjtm6ZtHJQJ1tpnI
-	 6GDbnKEcfixGrs5L+4STkppqhRHrSFuqTPfIGK9VdPLYvVZ9R0QdpZ96ub/UyAGsLp
-	 wgDF+jUuXpRbA==
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-95275a6db79so125564685a.0
-        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 14:49:00 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGcnPCdzDy84whZWKGSBzDCCbC3ypwIGCZKMMv2EL+MiLzxqm4d1T5Fa84Hdqta827v1naqQY4dgA==@kvack.org
-X-Gm-Message-State: AB4q+uEYmHqZOjyYQGaHQFLvrx5H0KuBctsZfBHeMjFXygUgkxvHClos
-	mAfccgcfySOSANQfNNg1YL3nRVRU2xm8seJFueU8ARte3vaJC16+CHED25rpiG2xtoY0e5kD5M9
-	xypUPnZ/9mH+QAOWuSN087LTdPLWdhL0=
-X-Received: by 2002:a05:620a:2a09:b0:93e:6c4f:bdf1 with SMTP id
- af79cd13be357-951dc72b435mr1032530985a.17.1797806940401; Sun, 20 Dec 2026
- 14:49:00 -0800 (PST)
+	s=k20260515; t=1797807294;
+	bh=yoOv+DVLGJuDG82s1oss2AysDZX9FW1VOwxwZ1fCUpY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=FmQsZZuhueLK+Z9tbOsmstoZcDQZN67uEl2EzJjKZq+1oHVAuANFMuD40T/7Ioc/R
+	 K3N5jDYhPEuTndoy81SQtllQCjkgjqtjUO7KxKszCOgSUwdJ3VoghZIKLRb8h2HNQ9
+	 X7jRbKfl44/j5RuNd9JOFnh2c/Hf/fhDezDJi5m15nB45m/XHSLYFDjnUmBrbNxr4H
+	 Q+1tjgkvMwm4mtAJQVwI3OysvMsGhYZgNXUPaXLjdjMGGOAjQr4bwHOKCQnaPgusp4
+	 i3N4002VP4upc9CIYQKiveN7w+nRPqsNKjHMZk7IH0fLK6YTjMoirXYurmjufnhiBo
+	 gjhjprSj6/kXg==
+From: SJ Park <sj@kernel.org>
+To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+Cc: SJ Park <sj@kernel.org>,
+	akpm@linux-foundation.org,
+	dave@stgolabs.net,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	gourry@gourry.net,
+	rientjes@google.com,
+	weixugc@google.com,
+	corbet@lwn.net,
+	bijan311@gmail.com,
+	ajayjoshi@micron.com,
+	honggyu.kim@sk.com,
+	yunjeong.mun@sk.com,
+	akinobu.mita@gmail.com,
+	lianux.mm@gmail.com,
+	kunwu.chan@gmail.com,
+	jic23@kernel.org
+Subject: Re: [RFC PATCH v6 0/9] mm/damon: PMU-agnostic hardware-sampled producer
+Date: Sun, 20 Dec 2026 14:54:46 -0800
+Message-ID: <20261220225447.112200-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261220193733.65292-1-ravis.opensrc@gmail.com>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261220064108.9457-1-wujianyue000@gmail.com>
-In-Reply-To: <20261220064108.9457-1-wujianyue000@gmail.com>
-From: Barry Song <baohua@kernel.org>
-Date: Mon, 21 Dec 2026 06:48:48 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4xUEJp2Cz0iprEHgh3eZrGwPWKOu6jfqyCDc2+XBiyagA@mail.gmail.com>
-X-Gm-Features: Aa3M54q6TuXw9dKnLW5eRhRPjznLdQ7LS30hVfB_1xivtdwgr_7rzrz8axFWQ20
-Message-ID: <CAGsJ_4xUEJp2Cz0iprEHgh3eZrGwPWKOu6jfqyCDc2+XBiyagA@mail.gmail.com>
-Subject: Re: [PATCH] mm/swap: skip swap areas without a block device for hibernation
-To: Jianyue Wu <wujianyue000@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, 
-	Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Youngjun Park <youngjun.park@lge.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Pavel Machek <pavel@kernel.org>, linux-mm@kvack.org, linux-pm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: acmytagudqp1e614czbbok471ufy4thb
-X-Rspam-User:
-X-Rspamd-Queue-Id: 4828B20006
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: 4kraq1qe6w8ryaswddqzuca5s4e5e33e
+X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797806942-658169
-X-HE-Meta: U2FsdGVkX1/rKUaOqA9soFEYwh6CBvBBzTgNYwGzXD2Fl+IFdj3aPYyNVTwHrM5QArGK6NwdUdEYTEKhDecOVxVFhCKE4K1zMYocCyRbHq9SXNNb6qeW0WEVZ/2n5e3cOjq66dzKCPfvOEP7tZI57uW7W30+en6Z30voA1yqSbjlkbntAKMEo1KSTRM3b+p1roFCSGmA6dHLOnKbw/I/WNK5ytcE8FIvX+y+CjtoXhoGGd1YyL1CIsmWlUJRC2bJh2kjWhmEBuuqXanSzgWfmEwYtcfRvBJdldatzSxJadyCN0jjiPTbkO71f4kvbLF6RFvQc32p6Y286z04LMHnAGzaVDexBixmZWbKmSrMlqbhGgq5PNACKrr4Mz4+4+9BlZEElBTZ+My9JzEpYf0wtf78hGI2n3uLP5XcxXDbvB+RO7ySL6/5j01pTwVAAdwvK4W+X6ZHI6/eFgGp+Ys7FIZQYG+SAVz4LWo3z41hZtrmAonRhiatn3CkDUTMJFbzWNk+yRVm+Lpc21+30jHpcOgYVX400UTZk0J8fhEyAtrgOX5yWPeNthZDrhlkH/QIvT8kl70LSCWz9hQ3AMIXC3CRR9nwD417LzOjkjxoW66kbogEwFKS/YLqC8/5Q7H90ObjdxY4+B69cyB0iHcvZlW21Utl9B8NOk4lCeV4CfhKiAlZlkTHCqewPkS1fxzNT3D/jPD8iHu0oPdwNG6+kl0jCkL3eSimIkk5CKfcH4xSJOyL+CTEx55cZYCYOlxgIdDy8JlhJgU99ZI9NeNyTekhto6pHVEJZNx5j45IS9J0Hgh75Jjz6UdbI/dwYjGlAp8HWQA8zAXiEY7wb9pIMNBRTzjQkpdgw23lF8jt7QHMeYdxS9eokUSP8RthlYZjpF1E8LUxgpyQJVnh7MN1AD/lUDAOZiwInZURajN+d+vlwxdvSQkZVzeUVzCXOIL9Gpg/zBuY5VIWVgqVO3I
- nDwyhNxD
- b4cGBLPIWc6MHD8H0qiYTFn6LlkGDfiRxhs9D1GeBIbpwz4OoS8Dg6wsrSV9I5tkihyUjx1zeBkniDI/mEj2Uv5f2tIpBInr2dZ7fGOJuY1jx7N++NJ6FX89SOvQ+smSoogqJwu363pUzodCvQ0Sri7GNZ/wsY78kJawgA7eepBKcme9Klt57GalmamYv0G3z9iX7YDlkqKfjAnuO5zfDw+ryE1kNfoPpZsKzfnguMsdY4SNsZ32ZNrkwXk5D4X2KSNijXFZzjfZrSRRdhZFfIZVLgVmShjM+BO71xYKpsJSk3Eg1rVo/TrudNtGAJ4sy48CnDJMq5+Sggrn0ehvGdMwpum5pJ1sVJ9veoYK72is7Mf1KNV2Wlm9A5c9e7Q+YI9CMoktGj5fQvmO2vets/cof1NQ+ocQm8nk2ncYfLYTuevETYy8ipAqdYvgZl7LlGB3zU1g9jhz7bKOlor81IELGcNFabCQcSSa8WQTWLTxha1724TD+YrK2K9M4W8LS1lJgbYtaXLObaQr6urkQ2zP0FG0SYVaFofe3cB7xfq7FqXIXSdwMm2RwFg==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: D9B64140006
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797807295-649019
+X-HE-Meta: U2FsdGVkX18d6hhk5hq4fld9aJPDFR80kePcR4GVgu98oUyKqs3WQYnzHn8I/VQ9DlU4yZhpqBM5Y9Pp2CeYU0H2RNV47sTe2Amfc2V0JPPMfw5HSJLXbb/v9mKfF0m8Fx31TX2W6fjcw5JiAPA5JN/15QMCbxIa6wHxTdFYdFR1aHrCGcontvj/f3wybJI1WT1TDXlgtoh5qDCe1Z2NSkbaRcwBWGOyc2639sal0a1L1iMaoCs28WZAVopnQYHdhYNzsggCS6mkP1RkmN0+VHItkQkim9r7wYH61hfk3Ut2qQnVRNJ8ekPIvZFBA99sPqtaUwak/LEb8M06qj5c2sCx+DXMadpVb7ltyLzmcH+vW0AcI1KfpXCGByFIZyBTK2uLnHlaAD9bp+V6tseHCOEISvqvUY+3Xok0T2XGzEY3OmsUtI+uLMXrZKr/2gLV9utlcuJUWNwEc8tc2RZS+N6F+jRbgLwImG+Y+jMzEQ2JWX6yo+syUmo/X+D5F4K0Ao44gNNX5Yl92XFsnNULP0ogE+onFKLRFIzdJhkjVhDuBuXaM2PpHUHAMwJR27yxnY5x6pnxY/4NZKrLkgN0RU2UDnkKO00BCBYOZccWogRadHvseumx0aYxjVmBSSrgX91OfednXX2Ka6D8YCaxkmouJ6dokyWAEXmHVwhwYe+goKd8o6ODxHU4WnQeewARcDbgzesvriWE25n1vSmGpYPgEiMLqVLs0sd2QwCgWqGVo5RGes419ysoCtDZm+dSchJ1nGgV6GmhDUWwICVoRS9KLVUCM6r0hnFXq83mqufYRFzfQciT4E/4gShfAtFGSv0ex2/1TAc9X+Wp0qPaqq7X3IJuOiVxAARbONC5zeUv6ouznTyB92dp96wRuogF7f8heheBBNI5eNBP9Y/uCCQ5cf0uQDwO6NEMIgr3KXwAi7rqNzkWZ/XupT2+yTfaum2CskDdsspZEtAEv3c
+ uRkM7b+6
+ 4XQ2pWatcjn6SrOOY8VZYfxvuy9Qn9dqPhztBj8oYtKd3PYJNa0RYC+3loIO0j/z/S9UGGbtP17S18MPOvuS6u3F2u2pjdCeYZzA44j23YV1/gZ0kOr8tHgU9Jq5Ip4yBEIlhcFFGeLPBwtjSV6YOBe80IpriwoA0U7Vbnwosh2t+9Q3iTlu8rjAk8LwJr0aNpjPXi06pSlh3lnyd4JKu+msuOQuYKPRXS5zUJeSfC6ibekbhKvRc0DMnIZDD4ASJccFHZrfftmjxCaIY7ZNppBdKt4XAi1HwcPlY3foyE4GKN3ydrGeLjZMY9wn6ww3CB8iaUeRoXZNaeMslVHOLwdb25eHTMBZjV9o0N9lhJstpLoxGpQsfNb2wyya/ikhwpNbWaIxKP/Likzp8npbX2tIlYRWBbMvWVBdCi0JPwnuYoXpY8FVZ1vAMrltZ/Ft6btfWSDPsw/iwXjd5qyzz3olMf/k9r6DR8QgGKrB5hJXljb7Heox9GoAttc2z9OXjNnsunF/UuLeWtC1MNZ6RcO3rWoRahl/2OmL5xdOex3AFQADt1HTJsETWcw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,45 +109,85 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 20, 2026 at 2:41=E2=80=AFPM Jianyue Wu <wujianyue000@gmail.com>=
- wrote:
->
-> Attempting to hibernate a system with an active swapfile on a network
-> filesystem (such as NFS or SMB) crashes the kernel with a NULL pointer
-> dereference.
->
-> Network-backed swapfiles have no underlying block device, so
-> claim_swapfile() leaves sis->bdev as NULL. Both find_first_swap() and
-> __find_hibernation_swap_type() dereference sis->bdev->bd_dev for every
-> SWP_WRITEOK swap area. With an active NFSv4 swapfile on an unpatched
-> kernel, automatic hibernation crashes in find_first_swap() and
-> SNAPSHOT_SET_SWAP_AREA crashes in __find_hibernation_swap_type() when
-> the NFS swapfile precedes a valid block swap device:
->
->   BUG: kernel NULL pointer dereference, address: 0000000000000034
->   RIP: 0010:find_first_swap+0x64/0x80
->
->   BUG: kernel NULL pointer dereference, address: 0000000000000034
->   RIP: 0010:__find_hibernation_swap_type.part.0+0x2e/0x70
->
-> Skip active swap areas with sis->bdev =3D=3D NULL in both lookup helpers.
-> Regular swapfiles on block-backed filesystems remain eligible because
-> their sis->bdev is non-NULL.
->
-> Verified with an in-kernel loopback NFSv4 swapfile:
-> - NFS swapfile only: automatic test_resume returns -ENODEV without oops.
-> - NFS swapfile before /dev/vda: SNAPSHOT_SET_SWAP_AREA succeeds on
->   /dev/vda, and automatic test_resume skips the NFS swapfile and complete=
-s
->   snapshot write and restore on /dev/vda.
->
-> Fixes: 21bd900572f3 ("mm: split swap_type_of")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
-> ---
+On Sun, 20 Dec 2026 11:37:24 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
 
-Reviewed-by: Barry Song <baohua@kernel.org>
+> This RFC lets DAMON consume hardware-sampled physical memory
+> accesses. Samples enter DAMON's report queue. Physical-address
+> probes and DAMOS schemes can then use them.
+> 
+> This remains a prototype until the ABIs are explicitly
+> indicated as frozen.
+> 
+> Questions for review:
+> - Does reports/producers/<P>/ align with milestone 2 for
+>   hardware perf samplers, overflow PMUs now and Perf-AUX
+>   later?
+> - Should reports carry cpu/write fields for probe filtering?
+>   The earlier design example [1] had per-CPU write-only
+>   monitoring. producer_id gives coarse source separation, but
+>   not arbitrary CPU-group or write-only queries. cpu/write
+>   filtering can return as milestone 2 evolves.
+> - How much naming should the kernel do for perf events?
+>   Named values are limited to the hardware, software and
+>   raw event types, and the software page-fault events
+>   (page-faults, minor-faults and major-faults).
+>   This keeps DAMON from becoming another perf event-name
+>   parser or duplicating aliases already provided by PMU
+>   sysfs and perf tool. Everything else is numeric. That
+>   includes hw_cache, the cache-event type, and its cache,
+>   operation and result selectors, even though those are
+>   generic perf concepts. It also includes raw and
+>   extended/device PMU config values, whose encodings are
+>   device-specific.
+>   Is this partial kernel mapping the right direction, or
+>   should damo maintain the name-to-encoding mapping in
+>   userspace and write numeric values to the kernel?
 
-I'm also curious what would happen if the hibernation device were
-zram, which is a block device but not persistent storage.
+Unfortuantely I don't have a very clear answers because everything is subject
+to be changed at this stage.  Hopefully the milestone 2 completion will make
+things clearer and stabilizied.
+
+> 
+> Changes from v5 [3]:
+> - Add usage.rst documentation. Use human-readable type/config
+>   values for the supported generic names, rename
+>   sample_period to sample_period_events, and drop
+>   sample_phys_addr.
+> - Drop write-only report size/cpu/tid/is_write fields.
+>   Matching uses range, type, producer and time.
+> - Fix recursive cpus_read_lock nesting, hybrid/subset PMU
+>   arming, extended-type PMU filter bypass and software-event
+>   forwarding. Retain the report slot publication fix from
+>   v5 patch 1/6 as patch 1/9 of this RFC, and add safe queue
+>   initialization publication and zero-size handling.
+> - Use one value per stats file and correct locking claims to
+>   match the code.
+
+From the next time, please do following though.
+
+- Post a new version as a new thread, instead of a reply to the previous
+  version thread.
+- Take time (~1 day) before posting a new version after the last message on the
+  previous version thread.
+- Add full changelog for whole versions.
+
+> 
+> Companion patches, posted separately:
+> - node eligibility core filters v2
+>   https://lore.kernel.org/damon/20261220193706.65209-1-ravis.opensrc@gmail.com/
+> - damos_quota_goal tracepoint v3
+>   https://lore.kernel.org/damon/20261220193709.65224-1-ravis.opensrc@gmail.com/
+> - report queue helpers/tests v3
+>   https://lore.kernel.org/damon/20261220193713.65239-1-ravis.opensrc@gmail.com/
+
+This is unnecessary information.  I'd suggest to drop.
+
+I think we already aligned on the high level direction.  And apparently this
+RFC is not changing the fact.  So I will skip reviewing details of this RFC.
+
+
+Thanks,
+SJ
+
+[...]
 
