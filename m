@@ -1,108 +1,139 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8B1A5606A688
-	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 17:26:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9EADB606A32F
+	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 17:27:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=eQgadBt+
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=AXC6fxZO
 Received: by kanga.kvack.org (Postfix)
-	id 844696B05B0; Sun, 20 Dec 2026 12:26:15 -0500 (EST)
+	id 86DA66B05B2; Sun, 20 Dec 2026 12:27:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7F4376B05B1; Sun, 20 Dec 2026 12:26:15 -0500 (EST)
+	id 844186B05B3; Sun, 20 Dec 2026 12:27:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6E27D6B05B2; Sun, 20 Dec 2026 12:26:15 -0500 (EST)
+	id 735196B05B4; Sun, 20 Dec 2026 12:27:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 416106B05B0
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 12:26:15 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id AF9E21A0D3C
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 17:26:14 +0000 (UTC)
-X-FDA: 85565039868.04.8BD868A
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	by imf26.hostedemail.com (Postfix) with ESMTP id CD95714000F
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 17:26:12 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=eQgadBt+;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 439F46B05B2
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 12:27:25 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 9B6A51C4C71
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 17:27:24 +0000 (UTC)
+X-FDA: 85565042808.05.D815DA6
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	by imf08.hostedemail.com (Postfix) with ESMTP id D5538160004
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 17:27:22 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=AXC6fxZO;
 	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf26.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.42 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+	spf=pass (imf08.hostedemail.com: domain of chris@chrisdown.name designates 209.85.221.49 as permitted sender) smtp.mailfrom=chris@chrisdown.name
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797787573;
-	b=vM+lkPePGtpuOlvSnyfC+pBHte8ExGZJfMXn5U/Tx8fwJ6PHkXMemBotRPCoqGh2J1gvO/
-	b4e4naTtqu+JslT8/GfJg3eJA6ZqsaT/K9GvpW6KxR2WPEN3lylDjdT/9pVfxJoQGUKe7d
-	yEX5pu64KVLwz6Y231YpgNOP465zIdw=
+	t=1797787643;
+	b=dZL/WtedCxERoDzqoC5clwPhmWkGX25HGoUgg7gVlXWIK7sKfjvUTPCUmDwKb8Gq6HxvJJ
+	0LoVBca94UdLIo5yQSXCVKU50WPl3GQcKF4TtPW5u0knwLvlIVi3e0FxXxAZ8Y/+N0sNp7
+	kQUYi6YZtVD7GGJZ3FsskM56UrwXeIE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797787573;
+	s=arc-20220608; t=1797787643;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=up1PMOgyDUMHeuB623G7OVqM2nF3/X/foMoWS4eiY/s=;
-	b=C+L5x+LiQIfoz3j7iDF9UIc0k/YQRilu5EXbWxoRpfbG54RThKPHwVktqWvQvDO7uxHMqu
-	F0x0MJUbtfO2WekpqVpGWXs5tnHNMy6QkRR/l9U4eTwsAnLBpRjHZToauBhfV8jApLjCXW
-	mkj8PBFZXsktHUvw156Vd64ATlalSOU=
+	 references:dkim-signature; bh=qyiX26jNdjDs7YlpykznDpef49kso6V8IGQYqEsI0ng=;
+	b=FMMZVQgXkVGpHjlpTOY3+n04+7uKL8GrEzYEDXyE4iSwoEH2Cgoto30CzRdZyAzlOVZktd
+	YHnENew5KsoOLzd5+qhdwBXFcr7oi3GpNM59DzSLkhrUl6l/sBoBReoynliA6rIY8ME9t4
+	mVlPO+Jw9X+bPMOfmq0n7YsSY/W/VBU=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=eQgadBt+;
+	imf08.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=AXC6fxZO;
 	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf26.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.42 as permitted sender) smtp.mailfrom=chris@chrisdown.name
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so30496705e9.3
-        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 09:26:12 -0800 (PST)
+	spf=pass (imf08.hostedemail.com: domain of chris@chrisdown.name designates 209.85.221.49 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4efb90d8790so231409f8f.0
+        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 09:27:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797787571; x=1798392371; darn=kvack.org;
+        d=chrisdown.name; s=google; t=1797787641; x=1798392441; darn=kvack.org;
         h=user-agent:content-disposition:content-type:mime-version:message-id
          :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=up1PMOgyDUMHeuB623G7OVqM2nF3/X/foMoWS4eiY/s=;
-        b=eQgadBt+TDogl5WsGynxtGuND07aMUwmm39FySZFGncFwWjaKix4krBsxPlDhG+5YQ
-         np4L0Q0SoX1/phsulkHEAjQucAYIx4ZMKFQEb5d8/hRCdcqmYxsjnQdjXhnrwggCxtG1
-         Z1VDl6VJoqM1+YbAe7LM9N3AOTpdIrFvP97Jk=
+        bh=qyiX26jNdjDs7YlpykznDpef49kso6V8IGQYqEsI0ng=;
+        b=AXC6fxZOVUtvDoX8fdGllLjk6WTxL/0xX1XMJtgYZpdEB7pJQohFhl+5VYZfUsJ4Ve
+         Hx/mhjUjdUzUlnF3jN2GHWVbDpb1/Vy++8Ef0rIQSA+0oFJxZa+050n+pe96H/ec/1m1
+         WFooqRBiZ4XO9ikQLrHa44K4jjMKrdRMM0zJU=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797787571; x=1798392371;
+        d=1e100.net; s=20260707; t=1797787641; x=1798392441;
         h=user-agent:content-disposition:content-type:mime-version:message-id
          :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=up1PMOgyDUMHeuB623G7OVqM2nF3/X/foMoWS4eiY/s=;
-        b=2APQB7AYxNYfvpewCFTRMtO4NhtpCODJmEFZTeYcBas7s4ejrx5Xrd3fy0zVHr8uA3
-         DalzMYuEZJq5p5wPU9VbeOa5QYGPTYY2S384dqIphLcBgG6EAS5c97JiEeJGMuF9TM8Q
-         amZIAHKLE78pGFQ97skwvYS9cuLr3z7G/gdIFBUARv/r6yfDhv3crR00+iFg0ufPLwq7
-         U2z4XEyx6waa4D8MBh8jzDTNglFLrdV+ltjsfI89YvXT3a1TydWfuMpa7UdqrtR2Tdwu
-         CpbfX1oOe9WD2M37gk3ccyT+j+eVLlnel9aD8MLaeHkyTKjwII5tg5atiR99uu1jeICy
-         d95A==
-X-Forwarded-Encrypted: i=1; AL+hErFObxYORfYpVVROTdiS1wlGop1zkB4ujgzvjnTJ06CwozgYcEljKhOba0uhTC7AeMP02WIpzGbpQg==@kvack.org
-X-Gm-Message-State: AB4q+uGRO6cV4zDOFYN42ByyKAU19DwYWcjaw6Ati6yTLev2uJAUBRRm
-	rJDEoUINURXdMK2/JD8mY2ERloFcMY9/uL/EYxxoAe5thp/iFTJ6kZKm+31uWIRJeQQ=
-X-Gm-Gg: AZFdTZcDa5QF3YctNyAVdrNTgpYKSGoRtmfMTv/qfhOJvJyh8ENh31uk7fpg6O+gITq
-	S6TQkSXQpGgT0kxXMJsjan3vIuxV/YmxRobWW4dpnDUV7kI1YDVF4CqQs2XuJ79RfBmBg9m27uN
-	S3KWm6kg9AHesQMEgyBz3X/2r0ftUKnfBSYqvif9MipTpVUpeJVeP57mG7ArACtpSxw1l/kOUWt
-	nsBgKJOyJl0FsMdiHsF1Hp7BIRvnXTKOGvibyVI+8KhLdyGHk3Utv8V8c9rDHm3yhM5DvyG1CgX
-	erx6wl8HHULwbyHalxuae8AnonskwyQNMu+EANTqJ0mimMiDSQlMwmECCMVmoauK8ZuFMv9wow6
-	4VyGSyEgegNgbNPZh/L0nng/qmG4/3h6OrK4CL5m5nSOEI1uz3apASaQ5NNZRmbe2pIZs9Wx62m
-	wkGlJf8/HsARKuvvgb/hSEBHAeNMwh4P+5/Q/G1Rpf1Di/yPlsgWJFiW/jbUyR9blf+MeZbXiu1
-	YaVLJKPCn9fq2BzD/Bhd9SKuy/KMbid/J3y45dir5GDxhyW6ltoHCZxtMIYvxLGXyojgYWqcDg0
-	IyhnyqPMwIUaSPp/gsDXZuPOPFydZDd1l/yrC+5qI40Usr5MuaYwCAShEvnLln1ZqJovCfnpYul
-	lRIxO47pI1Qo3PP3Mu6XZzl97JGFKOngM1PmCTfJIAV+xBBqOwe2QSvkQeLjFkk2TmiumCVn7Ia
-	3XywvqBkZpAEXgGbbY02CFXwccOR2lqEG8sD0ec84y6HLRkkJZ2IIvCPBnvN7B4rVjvX1QKIHNO
-	LAmgZlSaq3h4klQLQQGffKT5AF+k9UzhILgcH9ny0I=
-X-Received: by 2002:a05:600c:8b11:b0:4bd:c003:33a4 with SMTP id 5b1f17b1804b1-4bdc003355amr30266885e9.1.1797787571260;
-        Sun, 20 Dec 2026 09:26:11 -0800 (PST)
+        bh=qyiX26jNdjDs7YlpykznDpef49kso6V8IGQYqEsI0ng=;
+        b=2yAIIYlt05pTLzrylFwh4qXhgA4iJYiIvejAK5qdkmp4MCjnMiwg6MiBFqmKZJA/p5
+         ZTYuIFNgtWWOj9hkRiTAkJRQGx7cd9D4Sv6bzt86ft/eP+zOHXZQ84fjw7pij0cWt10R
+         FMMiPnr1QDizRtH74UEQtNMK3uKzzLDRlSAmm1k97rMVXcSzZTYfpazLALMKNxpQO0g6
+         6aBaNLzjIMfhe4gMUVMBePOoRFdW4hFSytqr1mJBQeOGhZADxm6Vqwn9w0XYjT5nnVP7
+         iSPie501Zn6xRehf0lLGRHhjMGaPvlaZJGb5MpKzO9pzGcdtAccPLecLCOYWg46PSBBn
+         pD9A==
+X-Forwarded-Encrypted: i=1; AL+hErEBUzLe/GtJeZWUYv8oz+SuKbnQXJQeir+HWt+KJSoekbAGzotqUXOCGOWCQdSzN2AZDreBUiXkXg==@kvack.org
+X-Gm-Message-State: AB4q+uG7tYzsGXb6Yqo3zpaSuCYVPo+EHcg6N8lGvTWtkZ1MrbM9EHVN
+	SxLks9awRTOAhGjGNC/FZa6hbDVEqcEHVK/Fh8tY47P9UcIv9d2/QXtICzuboNHK2UU=
+X-Gm-Gg: AZFdTZezUz9yoBTP/Aa7RwGsLpRRCyRprgujkWavZ2Eex6pYTsG7oR3n33ooz+bNi/y
+	ihIMDyiAWqrXBbjZyh9Wc/WUQ2ErlXYZnI8n3aMmYTXKcjY3SRZpgI54S56EZjSEs2EiA9ZAEuf
+	eeRNkEEbxBP05YEhLMJeMTLRZ6ZGwATha7aO2j6ckUCkxQ3i0RsUs2tcf6k4jVxMGPHFhrF8Mqa
+	dmd7iWxO8tdZmMt6WSYp5HKnQUzvh86B0PgWGDa79doOOgmOeuPYZ6z20s0XkO6x8HYR7TWlHVo
+	fApZwvqdIl03iKHUoKXJMu5Lh58s0pbqsnZ86yQUyXk3feMboKOiRtSjpz+6ke+tQo/I8PPd7wI
+	hfGxhEc2YMPvET1jpq7UmUuYqA4YY2WmPQXejxQK6ctuuJBIwt1xtyqVBf0cw7kEIcr06iPWmzJ
+	j/a5WVAUgImulCRc/4/4MY1X356oNrKIrwrEZHxfeNkvj1TmFPdtmDABn5bwT8uibmF37BlDqIo
+	yOkvdtlV8iISsunIE+88ZJtct7tOjXmnwxFLEOhsdLMO9PvohMAwfoN/mBb3NcK6jvjcqAQNg9y
+	+OKFgeeM0d+ocWoYzJCK4visGEFUckuS9qOY2N5HhDw/trkf+RunnC4jJ4k4m173sph9/6nbm9o
+	uxPzeHdPMpCJmz0MpDbYigbUtYAO6WR5vnjpEn7Pl76IDFz8pPQPrrCWyh8/BwpNKmN1Mw5wLys
+	kBwygn1Ke9sBkIfcVBOw+YvCrEK2chsSb9aanPHKStzt4micyFCXq7K4THZY0D9QCrMM494B56F
+	Nxv6MUwnTXJmtj4+ldZatq9CbxwI7h+r1sc1OW6S3M=
+X-Received: by 2002:a5d:5d11:0:b0:4b7:6dcb:e90c with SMTP id ffacd0b85a97d-4eee13230f4mr8126712f8f.17.1797787640282;
+        Sun, 20 Dec 2026 09:27:20 -0800 (PST)
 Received: from chrisdown.name (82-69-42-66.dsl.in-addr.zen.co.uk. [82.69.42.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm11525492f8f.53.2026.12.20.09.26.09
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm12109754f8f.9.2026.12.20.09.27.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 09:26:10 -0800 (PST)
-Date: Sun, 20 Dec 2026 09:26:08 -0800
+        Sun, 20 Dec 2026 09:27:19 -0800 (PST)
+Date: Sun, 20 Dec 2026 09:27:16 -0800
 From: Chris Down <chris@chrisdown.name>
 To: Andrew Morton <akpm@linux-foundation.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Cc: "Liam R. Howlett (Google)" <liam@infradead.org>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, Paul Moore <paul@paul-moore.com>,
-	audit@vger.kernel.org, Kees Cook <kees@kernel.org>,
-	Chris Mason <mason@kernel.org>, Willy Tarreau <w@1wt.eu>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>, kernel-team@meta.com
-Subject: [PATCH RESEND] mm: unify get_cmdline() and /proc/pid/cmdline
-Message-ID: <e9037120674765c4b54c6bea454fb100b88442d7.1797724915.git.chris@chrisdown.name>
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>
+Cc: Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Mark Brown <broonie@kernel.org>
+Subject: [PATCH v5 0/5] mseal sysmap: Choose system mapping sealing at boot
+Message-ID: <cover.1797787473.git.chris@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
@@ -110,17 +141,16 @@ Content-Disposition: inline
 User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Stat-Signature: bkx1kexmyky8q7uwg4uaiw7cbpjpzp9s
-X-Rspamd-Queue-Id: CD95714000F
-X-HE-Tag: 1797787572-999752
-X-HE-Meta: U2FsdGVkX19to+JQ64TkD7tK9acBcjMMvcAa2TN98UQpgWdG4jXvhKM7KavxKf5iikXh5xIMdYqkSgUSAHQNIbI6DcTzc0PTwwx44ESvL0DfC5ng1uT6Ui3Y/k+CUHg22d4aa0oYhrTMk9yIEOEVsakwtdRLmOdLq2J9s7z+S9Dr63RFCBzEXd5ek62Pzxbh3UmbCgyXR3U/zOhtJwnlgCY0JbNLMwqWJMu6bj6pbLj3wi1e73H98RJIIgozD5YTVPMctLg1Hb8VFs7RqdAIJJD+E65Q/1zx8NPWR2i21F6RQrVDnwz51/pH67ylKzwxWFY/pj9keMry1yIExcV83DaB9yv/KjDuUAC+K7OAckEErsLFyoLdCgT0tlpiye0KbYDWV/aWtzC1KmZsEYddISo2DfA+5dtYg92LPj6MiRAudEMSttZ6UXZrXI+J+DnzyHdGiEFKgFIIvVgZ1yzeHGPMWD1Cc+tQ2+JGyqDf8nz04mUTCUn1YCUOJfzqN6aavEudZSF51YjTQu0ud0FafA920VZPT5ImbXd/SzmGdEtJqG4jdXfOK+J6DMIAPPh7ajtEb0XryOC9pUx0vcpeU+qnyyH2bnuxBj16dJ9PmehII8RKDZafX1MoUxM7f4nGDm5fnLhK3DVhU0T7KhGgmk1txOei1mJ+kTsjBBKrjCPG9vXAQSrAxmGw/c87+qzBjSX3W4LAM5piBqPAm5kYjfWWmk1e6m5IItmE+SkaGUpVtUjrnTtIxd3Qgq/Q2U1mm+7LyqtXOcC9aF1JSC0wYtuCsX16V+yCXjEoiv3Pmb36GlvmA2Eq4z2X1/eILVPb3WsRfA7Xg2l6D0Afnl3uaUcpomf2c0r1LnWGxof+sP4sYWamc2AqFO8t40MoOVKFWRcOhyAcyxkFaTncwAJ/N/wKBPvX2K0XOitCnIfFwxVBp+TqvaSl7VobxR7NYHJ9Vni1/iFIb9jM21PXiCQ
- BXSYf15L
- djyvyv5wCj6hWmm2oQpl99AC8vasxghyh7bfvCcGX4w8OuG/cTdK1LBbxqAP9SY4agZnMN6t/6130+TdeeMpIx4b8I/0k/LPrfoTm7ZoO67TZiL+Nax/ld1MdLINdSmzsX/o0RhhEOuvDzsemmnWNe3XGqSC1a3PoWFSoB1+7jT8vFnp6BfZjVVOUrCAQmyhlRJIlx/3TbGXe0YeO2mwi1hMEK2dz5RSub6jyWNztle6oVSs8v18Ur0r6vwsmgOB1aN1lcHRgQYiOIEVJFroU+qvxsmmvSOcQWpoZaMpQEccFBdYq8X9RVHoVRvzXkJg3k1pSVBZNuohrnrv2EvJGKxKvqs8b8zyinv2N3BUhzcFk5gRr+DwfwGoCR6NuilwtnKHh1jmNyEu3Adp6C+gh8E9e3K1nyz1/IRC/2GoArbpdpFjC71Lb46d8puk2Fqj77Xo3OzPMXwE/LFnk/z0m9pYpJAhpwqay0DeRBq9raKfjsn+LG1ufvKXRYSo1Q8mxp0BHWOYbweMhbAyMkgVyj6mRhPzzlYAxXAmCy0ixhVpsD6QQTLcxj0Sy4tdE69zrFqSBW4A0Y01TAr9vLX364RNBsLpYwdjl8LzFWCMjPPUI7yjVEUlbmjZLGulSQGZWkOIjQ4mU1tEiWL5MRjQxfUUAkI1vZEoIBDzGHe9V1nrTMhggB5APyBQo4lhDgFEwvB6rYcqAWn6fVXOkVGidTQ+anVfOSyOIfd7lOzLE5b+AnWrp69T7wNMzxX0P4WEMcpjeGQLyqHrEfjxxD3wUt7gwHrKzQrc0KZtp3Tx0zKCPX0sOLsYXCnbtvUpMUyZkXBG8Y1F8Fj9kwztbswETF36jZgZE88hQl78t8tSxt8CFOdVC9mLnwka79CO7G8OEWzCU
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: 8z3iifwitax6giio7xhbhx48omojos3b
+X-Rspamd-Queue-Id: D5538160004
+X-HE-Tag: 1797787642-278192
+X-HE-Meta: U2FsdGVkX18hxFyhXpgKhXaSvz5LL2JcuR0o6L4mxenfzmX5pQ/heMZnX8I37hXc8N0VixsIM58E2NU9uGlsVVDZVmIVhCQt/qwZa+5QVN+IXupO7/Mi/pD+wetE4Kw+Rn5PH8L7Jn5uFsrjn67N5fE/5XY61nndlE31pplpfYbKBOYR6H8advawYI9jZos0rVPv8MGqaUne2xUyGrroCTqIQ5yEvUP/vYF5vrl08b0+0RERkd//EzFNbRVdsDJsR2ydX8NbWVl1fLdJyj3o81GruR2Yl1X5htEmwCmw96GCJ8Jzeqmh7UJJrkUeKPG22tGERZPE/QpUPow7Hh22olltwpOlHxM3i7NsS0UOBSUuGKpso6LEhlLHtfx7xeajU2b6jJ/xLCEonuOUUon7uUslaRDRHDK190UfTzDrWAkV72lJroiiQEzGYM6SK7ae30f0OLWS2yvmB/3/R7ogj/dU+uBVbwZgZZ9aWFBX+p1tssKPsyyKP509WLfj8Swex1t4cQF+RtzUKV89ZkL/96g8KqgAhhXiifa1RqB6Jyd9u7rkXamkLFcIWphI++o63g7+P9ZRaCoKo0PJ7lIPXr0AQx7BUFKHtiYUkWLTgICf9TltTwwoDRFSO9J0PIp0KEUL8QVpxzm+TK+4w/fzKrxp5ixozYZVVXUMxLv990VV/R5cYD7XHlSdz+6vpHPFKI8mOWRMzuIkIL4RiqfW/VXFlflZDLgJfsBNRnRclgym8ERWIe/kaK/rsXM3Pp7P7XXNZr5Ae9bqHT39HbYmV5X25l6ULHdKOPOrgZ8wdBb6SDfLGZUpzAcN7tu9dSQwm3YlFeQp+MMHFKxywzESE0gmWmpruq35kdVaHB2UbAURLF3O2rT43f583bfPViZXEVgq9dP/X21PeYyKlKzaxwsIBvGy6Jwk9WIIF1dG1LWnrU9pz/jl11J2Vr6DyaeuteIAqCpVHAqKRBdnICA
+ yO4wtTxD
+ zOe/vhQQYFmx6f99jzy2DdwkDH8lXTrBDbRuhnGTGITaMjhcObOTgjBfOppnHsAI1af+fhfzaL6WTlB5zReoHagM5Dn04G4ve1TAleOPgwp1iZ52K+FVNf4h463M/UxHiPndbivi/72OXYYlOk+TmFMrGyRPDU1WJRX/2uSvnRew6OqFM9vUWfxa7CWOFHlCx62OJANZa3Hq1Gc3kKizQpEazfPAGF/OduvuVPIS1G9sHsv1a0vXsrh5/zj+/NpkRPXccLH6ZftTILxQbyOSzzS+iVDLvu/XKpt+eS0y8v7gYTIdu4M/5GaRU31flsm8SZPCui7v+BXOUpLOAqwA+brGwAdF8H2iVIjmhP3K/WYoaXid8o0SMl9ClQ1uUpC9jura2o51m3CPkkC75sErQtuvOcSMQUfKs+xmt92RTq9wT9TfEyhRUTKyEH5US1Mx9GEjvNKTKBHuprYFtGlnjwOhqVVPq3OEAJmLpORQhDTST8ZSS+in9b6itbs9Ai6JsFp5a9jEqk8vHi6zkBGh3vwGikMK9+Hzf2jfrs1GtM8Hn2L6+wNc/Vw2U29+9bVESALgjywol/gGsgvEOBTHRy8ji/EFnnysFSoDmKTdkPnZElQiU+Hq1imB3pA4lJZaV8JACgfNTrBo2nf6wHfXUBB00pN8cFPf1IsOU
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,455 +159,100 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-get_cmdline() and /proc/pid/cmdline each have their own code with its
-own nuances, despite largely doing the same job.
+System mapping sealing is currently a build time choice. Hosts which
+want it and hosts which need to move or unmap these mappings therefore
+need separate kernels, which is not ideal. Let's allow the administrator
+to choose at boot time.
 
-Unfortunately this has caused some divergences over the years. For
-example, /proc dropped FOLL_FORCE in 2016 and started passing FOLL_ANON
-in 2018, but get_cmdline() didn't catch up to that until recently. The
-two have also come to disagree about tasks that overwrite their
-arguments, as setproctitle() does.
+v5:
 
-In terms of archaeology, commit 21a6457a79a0 ("proc: Update get
-proc_pid_cmdline() to use mm.h helpers") made /proc call get_cmdline(),
-but get_cmdline() can only fill one buffer from the start of the
-arguments, so commit c2c0bb44620d ("proc: fix PAGE_SIZE limit of
-/proc/$PID/cmdline") gave /proc a reader of its own.
+- Move MSEAL_SYSTEM_MAPPINGS to mm/Kconfig as part of this series... again
+  :-) (Lorenzo)
+- Keep the !CHECKPOINT_RESTORE dependency, since without it a failed
+  ARCH_MAP_VDSO_* on x86 could leave sealed mappings behind (Lorenzo)
+- Stop listing CRIU in the documentation of the parameter, since a kernel
+  with CHECKPOINT_RESTORE still can't have sealing built in
+- Make MSEAL_SYSTEM_MAPPINGS depend on !COMPILE_TEST (Lorenzo)
+- Leave uprobe trampolines unsealed with a new no_seal in struct
+  vm_special_mapping, since the kernel unmaps them itself if it fails to
+  optimise the probe, and drop the uprobes patch as a result (Lorenzo,
+  Jiri)
 
-Let's move /proc's get_mm_cmdline() to mm/util.c and have it copy to an
-iov_iter instead of a user buffer. /proc/pid/cmdline itself doesn't
-change.
+v4:
 
-Here is a list of get_cmdline() changes made to match it up with /proc:
-
-- Before it would treat a task as having used setproctitle() when the
-  last byte it read wasn't NUL if the arguments were shorter than the
-  buffer. Now it looks at the last byte of the arguments as /proc does.
-- Before it would append the environment to a title wherever the
-  environment was. Now it only reads on if the environment starts
-  immediately after the arguments.
-- Before it would leave the NUL out of the length it returned for a
-  title. Now it counts the NUL, as it always has for ordinary arguments.
-  Both of its callers trim trailing NULs.
-- Before it would look the mm up again in access_process_vm(), so an
-  exec in between could perhaps have it read the new mm at the old
-  addresses. Now it uses one mm throughout.
-- Before it would read the arguments once exec had set arg_end. Now it
-  waits for env_end as /proc does.
-- Before it would truncate the argument length to 32 bits, now it does
-  not.
-
-get_cmdline() also reads through a bounce page now as /proc does, and
-returns 0 if it can't allocate one. Both of its callers allocate with
-GFP_KERNEL right before they call it so that seems fine.
-
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
-v2 at https://lore.kernel.org/r/4e25716adf168f4c59dc0ef1d2caa889f1b4e1a2.1796349991.git.chris@chrisdown.name
+- Drop the warning on unmapping the uprobe trampoline instead of checking
+  whether it's sealed (Oleg, Jiri)
 
 v3:
 
-- Send independently since the other two were merged
-- More comprehensively list the changes (David)
+- Trim the series to the boot parameter (and mandatory infrastructure for
+  that), with the move of MSEAL_SYSTEM_MAPPINGS to mm/Kconfig and the
+  selftest changes to follow separately in order to make it easier to
+  review (Andrew)
+- Split the removal of VM_SEALED_SYSMAP into its own patch
 
-This is based on mm/core's for-next, since it needs "mm/util: don't let
-get_cmdline() stall on file-backed arguments" and "mm/util: drop
-FOLL_FORCE from get_cmdline()" from core-7.5.misc, which mainline doesn't
-have yet.
+v2:
 
- fs/proc/base.c     | 133 ++--------------------------------
- include/linux/mm.h |   3 +
- mm/util.c          | 173 ++++++++++++++++++++++++++++++++++++---------
- 3 files changed, 145 insertions(+), 164 deletions(-)
+- Skip destructive vDSO tests on unsealed 32-bit x86 mappings
+- Move the sysmap tests into selftests/mm (Lorenzo)
+- Use shared vm_util helpers in the sysmap tests (Lorenzo)
+- Use PROCMAP_QUERY for the vDSO lookup (Lorenzo)
+- Keep test changes in separate patches (Lorenzo)
+- Put the enforcement tests before the kernel changes (Lorenzo)
+- Move MSEAL_SYSTEM_MAPPINGS to mm/Kconfig (Lorenzo)
+- Remove VM_SEALED_SYSMAP (Lorenzo)
+- Seal mappings in __install_special_mapping() (Lorenzo)
+- Leave a sealed uprobe trampoline mapped if optimisation fails
+- Replace the boolean parameter with no_mseal_sys_mappings (Lorenzo)
+- Drop MSEAL_SYSTEM_MAPPINGS_DEFAULT_ON (Lorenzo)
+- Drop the CHECKPOINT_RESTORE dependency (Lorenzo)
+- Document the software which sealing breaks (Lorenzo)
+- Keep Kconfig default-n regardless of CHECKPOINT_RESTORE (Andrei)
+- Retain sealing by default when built in, with no_mseal_sys_mappings as
+  the boot-time opt-out (Lorenzo)
+- Explain the security rationale (Lorenzo)
+- Describe the Meta/Reverie use case (Lorenzo)
+- Skip general checks on unsealed kernels (Lorenzo)
+- Add expect_sealed for strict CI checks (Jeff)
+- Use the existing -T filter to exclude strict checks when needed (Jeff)
+- Test that no_mseal_sys_mappings leaves mappings unsealed (Jeff)
+- Add the vDSO mprotect() enforcement test (Jeff)
 
-diff --git a/fs/proc/base.c b/fs/proc/base.c
-index 7685660c3624..eb1adc0ec8a4 100644
---- a/fs/proc/base.c
-+++ b/fs/proc/base.c
-@@ -49,6 +49,7 @@
-  */
- 
- #include <linux/uaccess.h>
-+#include <linux/uio.h>
- 
- #include <linux/errno.h>
- #include <linux/time.h>
-@@ -239,145 +240,19 @@ static int proc_root_link(struct dentry *dentry, struct path *path,
- 	return get_task_root(task, path);
- }
- 
--/*
-- * If the user used setproctitle(), we just get the string from
-- * user space at arg_start, and limit it to a maximum of one page.
-- */
--static ssize_t get_mm_proctitle(struct mm_struct *mm, char __user *buf,
--				size_t count, unsigned long pos,
--				unsigned long arg_start)
--{
--	char *page;
--	int ret, got;
--
--	if (pos >= PAGE_SIZE)
--		return 0;
--
--	page = kmalloc(PAGE_SIZE, GFP_KERNEL);
--	if (!page)
--		return -ENOMEM;
--
--	ret = 0;
--	got = access_remote_vm(mm, arg_start, page, PAGE_SIZE, FOLL_ANON);
--	if (got > 0) {
--		int len = strnlen(page, got);
--
--		/* Include the NUL character if it was found */
--		if (len < got)
--			len++;
--
--		if (len > pos) {
--			len -= pos;
--			if (len > count)
--				len = count;
--			len -= copy_to_user(buf, page+pos, len);
--			if (!len)
--				len = -EFAULT;
--			ret = len;
--		}
--	}
--	kfree(page);
--	return ret;
--}
--
--static ssize_t get_mm_cmdline(struct mm_struct *mm, char __user *buf,
--			      size_t count, loff_t *ppos)
--{
--	unsigned long arg_start, arg_end, env_start, env_end;
--	unsigned long pos, len;
--	char *page, c;
--
--	/* Check if process spawned far enough to have cmdline. */
--	if (!mm->env_end)
--		return 0;
--
--	spin_lock(&mm->arg_lock);
--	arg_start = mm->arg_start;
--	arg_end = mm->arg_end;
--	env_start = mm->env_start;
--	env_end = mm->env_end;
--	spin_unlock(&mm->arg_lock);
--
--	if (arg_start >= arg_end)
--		return 0;
--
--	/*
--	 * We allow setproctitle() to overwrite the argument
--	 * strings, and overflow past the original end. But
--	 * only when it overflows into the environment area.
--	 */
--	if (env_start != arg_end || env_end < env_start)
--		env_start = env_end = arg_end;
--	len = env_end - arg_start;
--
--	/* We're not going to care if "*ppos" has high bits set */
--	pos = *ppos;
--	if (pos >= len)
--		return 0;
--	if (count > len - pos)
--		count = len - pos;
--	if (!count)
--		return 0;
--
--	/*
--	 * Magical special case: if the argv[] end byte is not
--	 * zero, the user has overwritten it with setproctitle(3).
--	 *
--	 * Possible future enhancement: do this only once when
--	 * pos is 0, and set a flag in the 'struct file'.
--	 */
--	if (access_remote_vm(mm, arg_end-1, &c, 1, FOLL_ANON) == 1 && c)
--		return get_mm_proctitle(mm, buf, count, pos, arg_start);
--
--	/*
--	 * For the non-setproctitle() case we limit things strictly
--	 * to the [arg_start, arg_end[ range.
--	 */
--	pos += arg_start;
--	if (pos < arg_start || pos >= arg_end)
--		return 0;
--	if (count > arg_end - pos)
--		count = arg_end - pos;
--
--	page = kmalloc(PAGE_SIZE, GFP_KERNEL);
--	if (!page)
--		return -ENOMEM;
--
--	len = 0;
--	while (count) {
--		int got;
--		size_t size = min_t(size_t, PAGE_SIZE, count);
--
--		got = access_remote_vm(mm, pos, page, size, FOLL_ANON);
--		if (got <= 0)
--			break;
--		got -= copy_to_user(buf, page, got);
--		if (unlikely(!got)) {
--			if (!len)
--				len = -EFAULT;
--			break;
--		}
--		pos += got;
--		buf += got;
--		len += got;
--		count -= got;
--	}
--
--	kfree(page);
--	return len;
--}
--
- static ssize_t get_task_cmdline(struct task_struct *tsk, char __user *buf,
- 				size_t count, loff_t *pos)
- {
- 	struct mm_struct *mm;
-+	struct iov_iter to;
- 	ssize_t ret;
- 
- 	mm = get_task_mm(tsk);
- 	if (!mm)
- 		return 0;
- 
--	ret = get_mm_cmdline(mm, buf, count, pos);
-+	iov_iter_ubuf(&to, ITER_DEST, buf, count);
-+	ret = get_mm_cmdline(mm, &to, *pos);
- 	mmput(mm);
- 	return ret;
- }
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index 3826e51b1bc5..74a4d6123d02 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -3621,6 +3621,9 @@ bool folio_mark_dirty_lock(struct folio *folio);
- bool set_page_dirty(struct page *page);
- int set_page_dirty_lock(struct page *page);
- 
-+struct iov_iter;
-+ssize_t get_mm_cmdline(struct mm_struct *mm, struct iov_iter *to,
-+		       unsigned long pos);
- int get_cmdline(struct task_struct *task, char *buffer, int buflen);
- 
- /*
-diff --git a/mm/util.c b/mm/util.c
-index 8073af6708fb..61f68cc2a7d5 100644
---- a/mm/util.c
-+++ b/mm/util.c
-@@ -28,6 +28,7 @@
- #include <linux/page_idle.h>
- 
- #include <linux/uaccess.h>
-+#include <linux/uio.h>
- 
- #include <kunit/visibility.h>
- 
-@@ -1015,26 +1016,65 @@ error:
- 	return -ENOMEM;
- }
- 
-+static ssize_t get_mm_proctitle(struct mm_struct *mm, struct iov_iter *to,
-+				size_t count, unsigned long pos,
-+				unsigned long arg_start)
-+{
-+	char *page;
-+	int ret, got;
-+
-+	if (pos >= PAGE_SIZE)
-+		return 0;
-+
-+	page = kmalloc(PAGE_SIZE, GFP_KERNEL);
-+	if (!page)
-+		return -ENOMEM;
-+
-+	ret = 0;
-+	got = access_remote_vm(mm, arg_start, page, PAGE_SIZE, FOLL_ANON);
-+	if (got > 0) {
-+		int len = strnlen(page, got);
-+
-+		if (len < got)
-+			len++;
-+
-+		if (len > pos) {
-+			len -= pos;
-+			if (len > count)
-+				len = count;
-+			len = copy_to_iter(page + pos, len, to);
-+			if (!len)
-+				len = -EFAULT;
-+			ret = len;
-+		}
-+	}
-+	kfree(page);
-+	return ret;
-+}
-+
- /**
-- * get_cmdline() - copy the cmdline value to a buffer.
-- * @task:     the task whose cmdline value to copy.
-- * @buffer:   the buffer to copy to.
-- * @buflen:   the length of the buffer. Larger cmdline values are truncated
-- *            to this length.
-+ * get_mm_cmdline() - read the command line of an mm.
-+ * @mm:  the mm whose command line to read.
-+ * @to:  where to copy it to.
-+ * @pos: the offset in the command line to start reading at.
-  *
-- * Return: the size of the cmdline field copied. Note that the copy does
-- * not guarantee an ending NULL byte.
-+ * This is what /proc/pid/cmdline shows. The caller must hold an mm_users
-+ * reference on @mm, as from get_task_mm().
-+ *
-+ * Return: the number of bytes copied, 0 at the end of the command line,
-+ * or a negative error code if nothing was copied.
-  */
--int get_cmdline(struct task_struct *task, char *buffer, int buflen)
-+ssize_t get_mm_cmdline(struct mm_struct *mm, struct iov_iter *to,
-+		       unsigned long pos)
- {
--	int res = 0;
--	unsigned int len;
--	struct mm_struct *mm = get_task_mm(task);
- 	unsigned long arg_start, arg_end, env_start, env_end;
--	if (!mm)
--		goto out;
--	if (!mm->arg_end)
--		goto out_mm;	/* Shh! No looking before we're done */
-+	size_t count = iov_iter_count(to);
-+	unsigned long len;
-+	char *page, c;
-+
-+	/* Check if process spawned far enough to have cmdline. */
-+	if (!mm->env_end)
-+		return 0;
- 
- 	spin_lock(&mm->arg_lock);
- 	arg_start = mm->arg_start;
-@@ -1043,34 +1083,97 @@ int get_cmdline(struct task_struct *task, char *buffer, int buflen)
- 	env_end = mm->env_end;
- 	spin_unlock(&mm->arg_lock);
- 
--	len = arg_end - arg_start;
-+	if (arg_start >= arg_end)
-+		return 0;
- 
--	if (len > buflen)
--		len = buflen;
-+	/*
-+	 * We allow setproctitle() to overwrite the argument
-+	 * strings, and overflow past the original end. But
-+	 * only when it overflows into the environment area.
-+	 */
-+	if (env_start != arg_end || env_end < env_start)
-+		env_start = env_end = arg_end;
-+	len = env_end - arg_start;
- 
--	res = access_process_vm(task, arg_start, buffer, len, FOLL_ANON);
-+	if (pos >= len)
-+		return 0;
-+	if (count > len - pos)
-+		count = len - pos;
-+	if (!count)
-+		return 0;
- 
- 	/*
--	 * If the nul at the end of args has been overwritten, then
--	 * assume application is using setproctitle(3).
-+	 * Magical special case: if the argv[] end byte is not
-+	 * zero, the user has overwritten it with setproctitle(3).
- 	 */
--	if (res > 0 && buffer[res-1] != '\0' && len < buflen) {
--		len = strnlen(buffer, res);
--		if (len < res) {
--			res = len;
--		} else {
--			len = env_end - env_start;
--			if (len > buflen - res)
--				len = buflen - res;
--			res += access_process_vm(task, env_start,
--						 buffer + res, len, FOLL_ANON);
--			res = strnlen(buffer, res);
-+	if (access_remote_vm(mm, arg_end-1, &c, 1, FOLL_ANON) == 1 && c)
-+		return get_mm_proctitle(mm, to, count, pos, arg_start);
-+
-+	/*
-+	 * For the non-setproctitle() case we limit things strictly
-+	 * to the [arg_start, arg_end[ range.
-+	 */
-+	pos += arg_start;
-+	if (pos < arg_start || pos >= arg_end)
-+		return 0;
-+	if (count > arg_end - pos)
-+		count = arg_end - pos;
-+
-+	page = kmalloc(PAGE_SIZE, GFP_KERNEL);
-+	if (!page)
-+		return -ENOMEM;
-+
-+	len = 0;
-+	while (count) {
-+		int got;
-+		size_t size = min_t(size_t, PAGE_SIZE, count);
-+
-+		got = access_remote_vm(mm, pos, page, size, FOLL_ANON);
-+		if (got <= 0)
-+			break;
-+		got = copy_to_iter(page, got, to);
-+		if (unlikely(!got)) {
-+			if (!len)
-+				len = -EFAULT;
-+			break;
- 		}
-+		pos += got;
-+		len += got;
-+		count -= got;
- 	}
--out_mm:
-+
-+	kfree(page);
-+	return len;
-+}
-+
-+/**
-+ * get_cmdline() - copy the cmdline value to a buffer.
-+ * @task:     the task whose cmdline value to copy.
-+ * @buffer:   the buffer to copy to.
-+ * @buflen:   the length of the buffer. Larger cmdline values are truncated
-+ *            to this length.
-+ *
-+ * This copies the start of what /proc/pid/cmdline shows for @task.
-+ *
-+ * Return: the size of the cmdline field copied. Note that the copy does
-+ * not guarantee an ending NULL byte.
-+ */
-+int get_cmdline(struct task_struct *task, char *buffer, int buflen)
-+{
-+	struct kvec kvec = { .iov_base = buffer, .iov_len = buflen };
-+	struct mm_struct *mm;
-+	struct iov_iter to;
-+	ssize_t res;
-+
-+	mm = get_task_mm(task);
-+	if (!mm)
-+		return 0;
-+
-+	iov_iter_kvec(&to, ITER_DEST, &kvec, 1, buflen);
-+	res = get_mm_cmdline(mm, &to, 0);
- 	mmput(mm);
--out:
--	return res;
-+
-+	return res > 0 ? res : 0;
- }
- 
- /**
+v4: https://lore.kernel.org/r/cover.1796862702.git.chris@chrisdown.name
+v3: https://lore.kernel.org/r/cover.1796692823.git.chris@chrisdown.name
+v2: https://lore.kernel.org/r/cover.1793718940.git.chris@chrisdown.name
+v1: https://lore.kernel.org/r/cover.1793094611.git.chris@chrisdown.name
 
-base-commit: c5432ea017cfbbed6509b8a666d6c91c0edd0477
+Chris Down (5):
+  mm/mseal: move MSEAL_SYSTEM_MAPPINGS to mm/Kconfig
+  mm/mseal: make MSEAL_SYSTEM_MAPPINGS depend on !COMPILE_TEST
+  mm/mseal: seal system mappings in __install_special_mapping()
+  mm/mseal: remove VM_SEALED_SYSMAP
+  mm/mseal: add no_mseal_sys_mappings boot parameter
+
+ .../admin-guide/kernel-parameters.txt         |  7 +++++
+ Documentation/userspace-api/mseal.rst         |  3 ++-
+ arch/arm64/kernel/vdso.c                      |  9 +++----
+ arch/loongarch/kernel/vdso.c                  |  3 +--
+ arch/riscv/kernel/vdso.c                      |  2 +-
+ arch/s390/kernel/vdso.c                       |  2 +-
+ arch/x86/entry/vdso/vma.c                     |  5 ++--
+ arch/x86/kernel/uprobes.c                     |  1 +
+ include/linux/mm.h                            |  6 -----
+ include/linux/mm_types.h                      |  2 ++
+ init/Kconfig                                  |  6 +++--
+ kernel/events/uprobes.c                       |  2 +-
+ lib/vdso/datastore.c                          |  2 +-
+ mm/Kconfig                                    | 27 +++++++++++++++++++
+ mm/mmap.c                                     |  2 +-
+ mm/mseal.c                                    | 12 +++++++++
+ mm/vma.c                                      |  4 ++-
+ mm/vma.h                                      | 10 ++++++-
+ security/Kconfig                              | 21 ---------------
+ 19 files changed, 78 insertions(+), 48 deletions(-)
+
+
+base-commit: 14b95caa99603d7d1c5554485075c7363a5d50f8
 -- 
 2.56.1
 
