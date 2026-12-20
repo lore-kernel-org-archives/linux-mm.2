@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BF327606A31A
-	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 21:59:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 939AB606A31A
+	for <linux-mm@archiver.kernel.org>; Sun, 20 Dec 2026 22:00:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ke/uZXRO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxpxDunI
 Received: by kanga.kvack.org (Postfix)
-	id 8AB026B05B0; Sun, 20 Dec 2026 16:59:15 -0500 (EST)
+	id 811C16B05B2; Sun, 20 Dec 2026 17:00:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 85BA26B05B1; Sun, 20 Dec 2026 16:59:15 -0500 (EST)
+	id 7C2656B05B3; Sun, 20 Dec 2026 17:00:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 771666B05B2; Sun, 20 Dec 2026 16:59:15 -0500 (EST)
+	id 6FEE66B05B4; Sun, 20 Dec 2026 17:00:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id F10A86B05B0
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 16:59:14 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 767F2C081D
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 21:59:14 +0000 (UTC)
-X-FDA: 85565727828.22.E6A67F5
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id D0698A000E
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 21:59:12 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="ke/uZXRO";
-	spf=pass (imf25.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 550926B05B2
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 17:00:29 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id D3655A93BE
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 22:00:28 +0000 (UTC)
+X-FDA: 85565730936.01.D344BB0
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 3558D4000F
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 22:00:27 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cxpxDunI;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf04.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797803953;
-	b=nJ9TM36nwTR+ShyY9FaGGmyWPFzxMXtJl9Afm2jXc9+bbSSRaID8RBsJgT3r8CzgclKHpe
-	5FDNeambNXykbpCt442F0RsFOEgijvIiTCDgc6dUk0v+uTNWCzCP//QgWEW1UmEIrAkJ68
-	GYBj9QKAIT1DJJBA74uvx9YQPJpPZSo=
+	t=1797804027;
+	b=iEYBKhoOOIBLSVWVlTm20xNhlMbln8IMpy7fLK85x8az5ciWMNCIKQpZIqtqIh2V59aoJZ
+	uGrUnbWWSjU5LFdZBXTLhqSjj9KmtHKV8pEXN/uG3i5QfueoVJRwntOxr8AQXwYpXlJ5BW
+	YG0rR11KI+RMBOrmaBnZXwcNPuHiZSQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797803953;
+	s=arc-20220608; t=1797804027;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8ORiN+0NylSWEEuzh6kZUIeHTG0+xBlzLdKCTQ1ZbiM=;
-	b=Q49z+m08MiLd33+lMdVk0nMK/9uM5dOYnHGDBZ0pV7aIdOoi6XwAXsET3MZHXrYOsPp7/x
-	Kbwi9aRwe1Ft5kmBXSrcL4YK9hEWU51QRsFp7SZDga3evVeXhXHBIidvMoO4LZAaC4sUFc
-	Gm8lVXpGVcffbBTEIOskzfMlqVnUeuw=
+	bh=hAdpocqREBWzQxK08shBoMgDAmnV5eeunwtsNSJBH1A=;
+	b=reXApxxTLSFL5+cT7Zei00NPLlTHYkEjCFVLpPzK0fxnstjuQz88ou7rqFiPnKV1Bk4a/H
+	jDEqZvGeyKFzz3j5BH1aCYm1L4lHF2orVoC3dxcoRpx2i56ur7AGSPjCH9fRx6TVhLOGXw
+	R4hjELVEW+Z/P4ApN1ugQGGGtsn3V6o=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="ke/uZXRO";
-	spf=pass (imf25.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cxpxDunI;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf04.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B633644234;
-	Sun, 20 Dec 2026 21:59:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B0181F000D9;
-	Sun, 20 Dec 2026 21:59:11 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id B861260222;
+	Sun, 20 Dec 2026 22:00:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4303F1F000DA;
+	Sun, 20 Dec 2026 22:00:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797803951;
-	bh=8ORiN+0NylSWEEuzh6kZUIeHTG0+xBlzLdKCTQ1ZbiM=;
+	s=k20260515; t=1797804026;
+	bh=hAdpocqREBWzQxK08shBoMgDAmnV5eeunwtsNSJBH1A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ke/uZXROkPRXbe5x+M/Yw0BhF9ay/n61P2QWpa4+krXpGmvhXRrRAPbawkGA/9sqg
-	 x1tFu7pJlW1of4cb6lxWDJ7wmW2QTLOWEMgaGERcqU8c6XK7dukuF6hDADrNhGvz8O
-	 3pccPt2wT1rwku+tYShHTYpux9YfxcVm8m5l5zuqBPNenMp0b44DB34uGJdN12AkI2
-	 GQAYCgGdHBnBlkrN8b0MFYHtmrS3XMtNVwAcpTWax7ni08/N87qdY6LJZjQnar6WBm
-	 ebKfUePkH0quzJEAqXVaHaIsc6YK4MummbwX9hswMkPMq3et7ElTzkEOSnrNMFmFLN
-	 mDJUO8Df2O7AA==
+	b=cxpxDunIOzjybWi7d5ofXlQW2Uqt0Ath3gdPkTwJUz4CnhjtLQzVwrwoVBvPIspfj
+	 U7enVTL/NPhGO7arRTlzh/RhiPP/nRNGmyBrX47fC3k/fDXSigRRxQeX/z8JMXIgty
+	 BnRNO+CVMJSPLX0CcPTK22DrPJJVrPXLRnvZBXUB9h9o18x1JRKFsNwyh9s2tO40Eh
+	 3hqbVRGgtYQO2pvrmR0c8YROGL1j0eZxjEtwGnExeaJcMvrW6/M61VovG/bYmr0mHV
+	 KLa+u0HFjbFejB21xIbxtnMSyC1C1sYeWxw3eeQ+bjWBG8wAYz3j4gBJ+MFCkqol1L
+	 KPqPUmbAuEwpA==
 From: SJ Park <sj@kernel.org>
 To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 Cc: SJ Park <sj@kernel.org>,
@@ -67,27 +67,27 @@ Cc: SJ Park <sj@kernel.org>,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org,
 	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] mm/damon: add KUnit tests for report queue behavior
-Date: Sun, 20 Dec 2026 13:59:03 -0800
-Message-ID: <20261220215904.111284-1-sj@kernel.org>
+Subject: Re: [PATCH v3 1/2] mm/damon: factor report queue helpers behind an explicit queue argument
+Date: Sun, 20 Dec 2026 14:00:18 -0800
+Message-ID: <20261220220019.111504-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261220193713.65239-3-ravis.opensrc@gmail.com>
+In-Reply-To: <20261220193713.65239-2-ravis.opensrc@gmail.com>
 References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 3558D4000F
+X-Stat-Signature: 5cy6wk9hcxfzdc8xafezk3e9rjywsyws
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: D0698A000E
-X-Stat-Signature: 9syoir9kyeueuwjybddg9drmma4bq8nr
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797803952-432106
-X-HE-Meta: U2FsdGVkX19KCyIqtBBIktqudB8DMX9UIpxJ7icJ9UtZgsImrQWiUnlQ/OsBJl74LwKu+otgheeXZiLNytapOojZeFViDM1koILegDRKOq7ZxhTe6o1fHHMFHG5KblRjG5jccJ+YpSg8tJDo7EgfwYz+SwNl5RFWAcA+R7FsRDVNJXe3+gMpbrlVALm12E1G6gJyNmPJYaU7puo4iZp/2jtyOqg5oM+/t6qzEZgnFqA/JOxLtcqqdhjT8NxqmCv38Wcc6/IRmFe+l/uP5pg1OBpReoTlsANbv/Nley1vd+E912DKxMVOs5dbmax4I6v2t2vd74r7TBIaw2jjsC88BjPMwA3mEKhbFSAM5FLriguxFLA4HJ3hmqIsa/YvdZspeU0LQYnVa+D2v4TKhpVtziv4yZgjXvrP+aCT6tSGPBdbRC2ZVfsRL3XjQkwXn7AtVwFIolPFp1tfwGbgu7MNgeVpMOnZVcSJRU2bJrYGGUqdNzebSvLClAi6hds3dPpHHk9RI9BW6PVzGrg8xQ+F3IxThOmhldZO2b7oyQUSXjKkQ2Q++Sj5/mg/9Hx5NPvF7n8yc/msxCNEFfpnudQLVt9jtR/ThHfiWmWMFDpk8ohYmlVqJWuQxXP7Pu+m4JpQqSsbCRCC0CrhUZbMWB2ITG+5GZ+JylHelWnkxIuJQ1Wb/X4mBRIKEpIFsLC1AkHx42J37LTex25+a3KNfmMTCQW80/j/sHPL2RQ55q0r0//rJQ0rOx3V6GcBqVFPbpebSeT6IXqyu+VIqBopi8Nr0Bsulqq1+3TJJ3D2C5lUJSPMeeEL+vAcyMkQ2tKDjYTU5MVZct9wOyFmWh5IY2Iq8R7HU67eN/o//Mb/jL/zeo/49F+0eX/DLsM9q6nZ4ialpAf4gpl2RseIYWkKEU6EEJf14txhPfLlcDfmedND8VHOme0HWHH0Jux3ASYq07XxvSHWKBNXEyTUxomyivH
- 80Ozj+Fu
- gW0rTLoGDjeu5Xcx9aXJt2Ks6gxjsm1o6yAHavtyr1kasC95bGwaVUKeHglmhvCtlMzY/znJ004pxmKXOEmt+Tn9wPGAQ+ZX+3aUio+pZsziuhTJJ9zLPJlbQUvIwx2bDOU8UHbUB2BliJtFcom0ipDVzcNqQ0HOJ6uc9LBMY+aI8nTi58pYojNQy43b8OTKZTUr/J3cl8+bcdiNzq84nspwy7k3zv38xijJPxAk7Kj63DCNsbNXvV6BTS6buePHpbcq1SsXgVBS5k93pOzRULDtYjDwdx+1CpGG6h39d6LNILKl+6LatyLer5WdTGyTEdNTmAK8NmNVowruVpJnHmKALspTX2VQdDoh8LlGP5lPfZnr+oYjMJGcUGqsOCeYw92BBzVDvesuJLIDYM0hrC8ZI65H0vyrzkp+5jPbCHqxFD88U0Rb+dBEpZvhRUt5oICTSwrvJXIbwQ24X/NOt75UZHmlmDxuUUlJTApqm508jE1P1kZHw2Lr0FtCETX1sniu5jVCFCCu3/snVWtZ9ts4aPw==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797804027-611357
+X-HE-Meta: U2FsdGVkX1/2KzzZRWIacYxQwX0hbXHgLJuCr0aG4kzGfKftRDAzZqXnlUpdTT47ZVWI0MA50Er94Zk232j4lwkfphSI5y+R57nyi/Sibwxv3giXrHULiriwDE2gAcISq6rOHNaITCrXFTRd3nuvfpL5wrtqkvaO8glJ4QilrLnuOJ04ZiG3S6K/y508Os+7HM9isGhd+I23CTsXfgaZsSYXvlnaXX/SsmvDvIKn9fmrf63aT2a6QXskfXEFQpOKps+8ks7xLpSpOUSv8ogHt16LPPSzzkuc3cT0tGjZ4y5XReMQFkmWjWjtew3OW1BZURuW6wugYuvHtUR9EJDt95AcxUJUKLm1xwd0x0ix55n4geJL23nJU9cYMoSwcaQRBbZ4jpG/GPUBAYz0/n5LrFbQI36t7LJ9WnO9OHthyDn9PMdf3vnK3pijoY+i2HoldtFC+myDm5zjlZ4/FLHVRT7I0izD4u3ebckR+FgteTE54IAOg0LvNWYLNmcGev8ITPkOzUlhfdxU2GcJx0cn3hNhOgaRDK6UQ/8608CqAQkAv9WOZYzPtx56LEjteWBTzMNHW/PtFrrCL37C1zgC3p45gSk9z7X+fMe4HMf+uVLdyg57AQah1W9WiryewEK0WqqDU9mWmEhlE/xTey0HPwJnNyhlU7H9cIkMCO/a5glDs9QD8Q6ZRxGpif+k2w9JCTAI+uX+UnlDHaR58q+8y3tDSiAXUQwvlh9C/Fv7OmDSwWTWqjx/RDQWdP0QbC2BJH1SG5JmpV9od4DE73+eNuiuf2uwwiM1gu5nxh+Br93LgZ/VC4HwNF+ZusIV8HMYaW8Zd2+hARODUzOEXXoegMTpvNoUYlA2CnBu3o01pJ7Z2gPxdY4ky3h0rlblT+Va1uZw2JeT1Q9qNEBBHkAoic7iJ6AXqbLhpbWpjNWendtvL+5WFC6rO9PGJfcMNfQRtgP22M5oVPmkdKdhKXW
+ vDXy79OM
+ Y1vyAFs66dUj5bAt/THeTTTClJvXDPeXsr48jSxHK1DsuBccQ9S93GEp0gOoAyz9z7jxEEZmJinpW8EGJi/3gEdflUazpfF6653ztWxQwJZY+a+uvdlBJtqOGbjnB3a9BiiuUDYrPNf6IssSQyZemPGYXRijbH766dTY8ewEHPsuQeHI1D4XroE8grMxiVl5TCd2aV0YU7zpTsifdVqfTDWXsUzVEPJASFeg6VIFsOIz5PwTQ4UTEbGNlynVpnULbHRYGCQSMQz3FZUwW0YrHykh2QYgNSV99PrUcfvWSET/gG7k4CCjL26043Dj0kef9z6JL3CL9D8P3UOKfbhtNlRbtwiEDl/rwHTTdG5f3sC/YWkMbBVIiuhj0+k9NkfuuOF4JDTiShCcsqZiBpRAXd8Lr9fpELI4Oy7pEsUF6286OyDEz1yj/6i8LHzZrOXF4fatXnM4x9Xil1uIZkIeq2O9r7zqg9dHJQq4LJNMuV8hXOfI41XpZYgFhq8N/JyX9NetGX0CUG34ttRzlmnVoCGTH85mtSuWuMqk7QINWC93uRW0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,51 +96,23 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 20 Dec 2026 11:37:13 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
+On Sun, 20 Dec 2026 11:37:12 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
 
-> The report queue lacks unit coverage for timestamp cutoffs, ring
-> wraparound, and busy submissions.
+> Report submission and lookup operate directly on the global
+> damon_report_queue instance.  Unit tests need to exercise queue
+> ordering and wraparound without disturbing active producers.
 > 
-> Add a test using a private queue to cover zero-based ranges,
-> timestamp cutoffs, replacement of the oldest report when the
-> queue wraps, and -EBUSY under a deterministically held lock.
-> The private queue avoids interfering with active producers.
+> Extract damon_submit_report_to() and damon_report_exist_in()
+> helpers that accept a struct damon_report_queue pointer.  Keep
+> the public functions as wrappers around the global queue without
+> changing submission or lookup behavior.
+
+Looks good to me.
+
 > 
 > Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-> ---
->  mm/damon/tests/core-kunit.h | 44 +++++++++++++++++++++++++++++++++++++
->  1 file changed, 44 insertions(+)
-> 
-> diff --git a/mm/damon/tests/core-kunit.h b/mm/damon/tests/core-kunit.h
-> index fdc2ac51ccbb..323bb0280404 100644
-> --- a/mm/damon/tests/core-kunit.h
-> +++ b/mm/damon/tests/core-kunit.h
-> @@ -2556,6 +2556,49 @@ static void damon_test_phys_addr_over_4g(struct kunit *test)
->  #endif
->  }
->  
-> +static void damon_test_report_queue(struct kunit *test)
-> +{
-> +	struct damon_report_queue queue = {};
-> +	struct damon_report report = {
-> +		.type = DAMON_REPORT_TYPE_USER_REPORT,
-> +		.addr_range = { .start = 0, .end = 1 },
-> +	};
-> +	struct damon_addr_range first = report.addr_range;
-> +	struct damon_addr_range *last = &report.addr_range;
-> +	unsigned long first_at, last_at;
-> +	unsigned int i;
-> +
-> +	queue.reports = kunit_kzalloc(test,
-> +			4 * sizeof(*queue.reports), GFP_KERNEL);
-> +	KUNIT_ASSERT_NOT_NULL(test, queue.reports);
-> +	for (i = 0; i < 4; i++)
-> +		seqcount_init(&queue.reports[i].seq);
 
-Seems this patch depends on a patch in mm-new..damon/next.  The patch is
-unstable.  Please reabse this patch to mm-new.
-
-Other changes look good.
+Reviewed-by: SJ Park <sj@kernel.org>
 
 
 Thanks,
