@@ -1,129 +1,143 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DA2DD606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 15:03:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9A330606A333
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 15:13:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=KDky/zKv
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=uWJcMNAb;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=p5oXClhl;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=rn9AT66l;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=EUnO6HQM
 Received: by kanga.kvack.org (Postfix)
-	id EBB2E6B05B5; Mon, 21 Dec 2026 10:03:26 -0500 (EST)
+	id EFA246B05B2; Mon, 21 Dec 2026 10:13:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E6C6E6B05B6; Mon, 21 Dec 2026 10:03:26 -0500 (EST)
+	id E83976B05B3; Mon, 21 Dec 2026 10:13:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D827D6B05B7; Mon, 21 Dec 2026 10:03:26 -0500 (EST)
+	id D24236B05B4; Mon, 21 Dec 2026 10:13:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id AC6186B05B5
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:03:26 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 32392161496
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:03:26 +0000 (UTC)
-X-FDA: 85568308812.09.F4B30FA
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	by imf25.hostedemail.com (Postfix) with ESMTP id CFF58A0018
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:03:23 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b="KDky/zKv";
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf25.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.54 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 966AC6B05B2
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:13:33 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 0A56F1A13B6
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:13:33 +0000 (UTC)
+X-FDA: 85568334306.18.F139778
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 54D46180014
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:13:30 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=uWJcMNAb;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=p5oXClhl;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=rn9AT66l;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=EUnO6HQM;
+	spf=pass (imf16.hostedemail.com: domain of jack@suse.cz designates 195.135.223.130 as permitted sender) smtp.mailfrom=jack@suse.cz;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797865403;
-	b=vC9kbPSJTjxqxoSH9YZSMwLWOB7FHz9wlvbnfhKpq5wXBZj6k7NLmBbsECgiyWDkvbnPGK
-	JxYzdUq+mxM8vZgCIIrEzLeoQwBiZlbbVTW4DZx/S8ABXt7Z3MBHUpf06jVu6o+sbGw42P
-	tX+M3tqNg11bCrRJFnXcjGQasjc9ykE=
+	t=1797866011;
+	b=kAA4ShaBdDN2ilOxpx/wJzJJTFVsld849dbr31ozQXrEk4xayF2mWTyF1cVmlhvBiyzRrS
+	VJAf1+HANCEQ1sFgbZi+oAcVb/RK18QeXQTfewIG5ZjuVOSfiFi9Cvctbk44ZplPH+ATro
+	eFMSebgqAu//7tjgVBm2DRSThArJjR0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797865403;
+	s=arc-20220608; t=1797866011;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=958HmutWpf4bNZgwy/w3nuSW1miWrAGq3wpnIQJaw8M=;
-	b=DrRhus/pWyw5y4ji0BWxgJBshCutdnqn9tOGb/LV5surqAL+BLJczB4ynVITEHwv9ERHRb
-	PctdjpXDg457U0xqOSUWZBLgH5IOWQUbRn5p0ZAm5A2jzj2o9qBerWj36aNKa5TAWHYsPU
-	dW5ONdmqqBoj2UX0+eF7RBU04FzPYZg=
+	bh=PJG/NN8SliwCjP6+JL2TtCZqPZdaycyhAbyVB/0EJtE=;
+	b=eBPs7nrUBSrWHOM9smKDZV1zS1wnX/MZuI2ttms3ttcy1y9Xn0tTxdOUfmvxzel1GaJCSI
+	ss2y/qqxNm+td0AbaWlpe00/txvKOz3KeqjV2VIy/2HRzLWp33XAXhe4BFXTopfgArWG4O
+	SIpg3QtKhVL5efRrAA4F5VWqtl/fgbg=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b="KDky/zKv";
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf25.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.54 as permitted sender) smtp.mailfrom=chris@chrisdown.name
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so10588555e9.1
-        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 07:03:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797865402; x=1798470202; darn=kvack.org;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=958HmutWpf4bNZgwy/w3nuSW1miWrAGq3wpnIQJaw8M=;
-        b=KDky/zKvH/bh3GRPZGKUghhwmrWcwPkKdBW5R6lUOvDkpBjUTaH94SEcgIka53A52p
-         vlrMesZR/XlA/dJePrE6yNDzex2OrNCBSrdBTM6ieez6G0EIv5JNXrX2SnUfsbzsrJsa
-         iVBFdiejDU4TbkaML9x5mgMXApzsX6gprq9ss=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797865402; x=1798470202;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=958HmutWpf4bNZgwy/w3nuSW1miWrAGq3wpnIQJaw8M=;
-        b=t8VfzOtlGeSwdak/uSsy+yflypmRDpVy89XiFcg5AepVBuwGv9fvva1AGf7Qaaanam
-         11fGf5X6OZM68iQSIaJGRXFt3CSMZRY2QODx/63ZmqaX1UyMHZcgEL78PmCmctRlLis3
-         2a7IeBaqNzL+NaruQEm135iYIXq0mzOwpeyU3XhcvZvpU0xb54nvw1xNmbLFtJg6+IKy
-         EaHAJdZGxyDmDnVHH1iJBPFuPjX+4dGUEP5zNATPe4kLMqhm60/woa0zNp6rx1mKMfiH
-         zPeAdzVoEkYGxKcnl2LgXoJEvhF3imgWXH/1k06O439O6UBKXQ6UYkTyz/fNZooFkyaV
-         Vx+Q==
-X-Forwarded-Encrypted: i=1; AL+hErEMS1anAZs3L6UfbiLIR4V9JrRGXGoLcXM917gmghpIPh00L5QuvT6FnyW4c15xtmtqW079Js9L9A==@kvack.org
-X-Gm-Message-State: AB4q+uGK+9BYkY6CWfq6Z3FcSjlT0PEDgKxaZC1LBMSOQRFxUv046sEp
-	ge3wvrl5pZdCgN7YTPu4dWFJ0YZXxp1lH1as44tw1F3oo5c6XdziWCpiysNcTfwI4H8=
-X-Gm-Gg: AZFdTZdv5IaQXou9ZunFOVQ3rm6g9GmHbAZo8k3zqb0NSFJMuUPFbKawtOui/hvXMJa
-	3vusLM4r9RXIeukYLjewzp3Prgo/CJS6YIQVPos73IY/L/FVwHKUNE24IKE24Xils5nsF5hzN73
-	AgyxyBewMUwxZY1RHNeTAvMbvkZqF+w82CBlZh+iSItLfRZcrsCrkBKTpYK6NtBGZQIchq23hfu
-	FeMsKRxf1vJFEKvT319gdNb+W9SA1bFEoDXDVi9nJ5o8Ppw/xNMWOUu7jB8YUWHX9buj+VdoYNI
-	oyCN1hpc8Z67ay7UUziTBsTN19u/lwqoFRA73ULNbUi2ZN2tVKPDGs3PR1dqCI/8WqI9XkkWpxu
-	hvoVmTdogApUjCjzdMruUE6BTT6BcKNEQpIaUjl8pnYq16WFAAdohDLz/mzBJ94013LrbJJNKjq
-	MJKsoi+ptVK90hRWZnD65D6OM3n6ILbQ73UuyYzvXTiP9IfX+si9kyz2HjVHpKRnvyNygSGVijS
-	bWD4+FqPz1jOY1cxvRC0kSoSCyzCYbTdOhlhYH/nJuNnqo7Qe0WULMy2vVLUMuxRg7hXSYPD+Wt
-	R7xmIV30wbFxv/EFYw4zWpFCAES2JkErUX54QhbfqeHedacAHB5oplnwNMwc72VQO5HxD88GbIl
-	J1EWacIzxP14oLx2L2KtSAluB9s3esy47D0jDpYkyzXu7TWoapgFuFSiHWf2OTc0y9rTe0JVGw1
-	6YokLvUCMrr7/dxF9ckJFBz8pUA5WUs9aJrBn/xA9qDTLK7o4lTyIH6iJioBjyFCQGEuH8GzhmE
-	HBvcQb9tw==
-X-Received: by 2002:a05:600c:3acb:b0:4bd:c1f8:d00 with SMTP id 5b1f17b1804b1-4bdc1f80e5dmr58386755e9.26.1797865402518;
-        Mon, 21 Dec 2026 07:03:22 -0800 (PST)
-Received: from chrisdown.name ([2600:1900:0:4a05::1])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm63618125e9.13.2026.12.21.07.03.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 07:03:21 -0800 (PST)
-Date: Mon, 21 Dec 2026 15:03:19 +0000
-From: Chris Down <chris@chrisdown.name>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Suseendran Bhaskaran <suseendranb@google.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Pasha Tatashin <tatashin@kernel.org>,
-	Mukesh Pilaniya <mpilaniy@redhat.com>, kexec@lists.infradead.org,
-	kernel-team@meta.com
-Subject: Re: [PATCH] memblock: keep KHO preserved memory out of free range
- walks
-Message-ID: <ayk_t3nJwXeXdOU1@chrisdown.name>
-References: <21a9ce57421b8b8ed1989300da1bfce6cdecd994.1796965745.git.chris@chrisdown.name>
- <ayPp0TtJqktNFyEa@kernel.org>
+	imf16.hostedemail.com;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=uWJcMNAb;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=p5oXClhl;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=rn9AT66l;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=EUnO6HQM;
+	spf=pass (imf16.hostedemail.com: domain of jack@suse.cz designates 195.135.223.130 as permitted sender) smtp.mailfrom=jack@suse.cz;
+	dmarc=none
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 4852A226C9;
+	Mon, 21 Dec 2026 15:13:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797866007; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PJG/NN8SliwCjP6+JL2TtCZqPZdaycyhAbyVB/0EJtE=;
+	b=uWJcMNAbZJKiMmSSBlrh2ursHTWyROGZ9JFmSkNKM7Jxz0/lafDgci2IwCLpwo3zENWvoh
+	Ok8/Kd9w2PwS2NSPEbbh8WReR68nwwYxin5j4LcTqlUsqdhCFdhIjlqEj0cyngvoC4KcSP
+	4FEkaqPZqJLOPdo8iAboUGAPb/7kVPI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797866007;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PJG/NN8SliwCjP6+JL2TtCZqPZdaycyhAbyVB/0EJtE=;
+	b=p5oXClhluiu+8TEYoiNEMtDSMiJa8RZUBi5v8o32wyFn+eFAHM3pnibCdhs3JE2UEHDhN7
+	NVGuO+ildX4fh2Dg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797866006; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PJG/NN8SliwCjP6+JL2TtCZqPZdaycyhAbyVB/0EJtE=;
+	b=rn9AT66lmQNGg3z52N9AgZ7XSuaq5d3wbywJcaHEzFgqerLn6JDboAeTUKmfGqqvjjTSzE
+	/yYd9vTrY1S5aL6RnAzV7HbkNz1dFi5e/GeEZuaYdNjru0kAEGyd309l6KiOTbURu9fyCT
+	daf/m+l+i1O0jyrKJA3+wN+0oUnY0hw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797866006;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PJG/NN8SliwCjP6+JL2TtCZqPZdaycyhAbyVB/0EJtE=;
+	b=EUnO6HQMFGhLBnHcsF0DvgztNuzyyTcZcTOzvu0qI4SGTkgVtBH7HSsfwanYbJVZDHlEdc
+	nDGRLWwUDL4PrzBg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E9242134B1;
+	Mon, 21 Dec 2026 15:13:25 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id lW2INxVCKWuIPAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Mon, 21 Dec 2026 15:13:25 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 839D3192644; Mon, 21 Dec 2026 16:13:25 +0100 (CET)
+Date: Mon, 21 Dec 2026 16:13:25 +0100
+From: Jan Kara <jack@suse.cz>
+To: Julian Sun <sunjunchao@bytedance.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, Tejun Heo <tj@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Jens Axboe <axboe@kernel.dk>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, "Liam R . Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] backing-dev: convert cgwb_release_mutex to
+ rw_semaphore
+Message-ID: <crn57th4wt47bfd6njnehjcbbbdgrfywor3vthjsxlaek37juf@lubmu4v7gaoe>
+References: <20261220114842.3175722-1-sunjunchao@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayPp0TtJqktNFyEa@kernel.org>
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
-X-Rspamd-Server: rspam02
+In-Reply-To: <20261220114842.3175722-1-sunjunchao@bytedance.com>
+X-Rspamd-Action: no action
+X-Spam-Score: -9.21
+X-Spam-Level: 
+X-Stat-Signature: t3kccyjpbhdkh6fuz498rjyyk8magrhp
 X-Rspam-User:
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Queue-Id: 54D46180014
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: s8o6e9hddahxeou3wt11mb83cqbuteeq
-X-Rspamd-Queue-Id: CFF58A0018
-X-HE-Tag: 1797865403-828495
-X-HE-Meta: U2FsdGVkX1/lxKHxYMIQDRlrhEuUdyF2CBmhbFUYV7pCXgCXgDxss6h8bS+/9oqyqPTDuMaVfnkHMyWvBZLvWpzAG71RfylbscEvGJgjZtYWBMGAHpD+rdE8x8nYUnuGvzdKfDJvLV+Lp1NdwUVoDSCQqbr+W5UGJaEQ3CUpZrRoWKEQWkRoX6a/lIVglTmt28vo9Tsm7ydquIzrewM3VNZO5uuKlVp3b/2d3nmKcx/lzv0rqqdX3O/R4h/CL1tcM/xgCBjo6blgeqpQWab3tbmZGrx7QeWZNaYue82C2A6L6hX7kzG7r/h8m20hObLKl9WhAPb8VI0B8aIyu1wyXkAfAmm3KB9ohQwM34OajEqiRNT5/UxIYFzQdB+Zi1+8uvZApSXsW6Z0EN0I+E1hPtk6/Zy2H868MnXYQ2N/PDHse1dacgbTAp01ksDl0nIyXcOgQT6YH4Q6iqGiogh5WyTvnRXo+j53uKRshH2IftEl98gjqMPQbT8vXP2hnWIgI7S1zjHLK9PtqhOF41No1ginGdGkSnB3nAZRW43ElIU4GyEHxlsfSxUZ+S+2XxAdBocoiQGgQ2qLwO8Sw9emM2r8ZhM+TiDctFehMcLLlq0SrbJops5iAvA0oyiXRs7AX2Cjlnib+w5Xqlvhrx31ELbeaKec1UtboyM4/MwRuxPmZje6LfgU9fVg5LAAW19/RrKmGCe3kMoKnPE1tj851W50fvJhNp9q42iBPiSAb4I5GSGFtHmSYVb8tKa6YN6n9G9YH0zTBySLuLV82mDPD+ZvTHvw/4N+KyDhSnBMXl3lFAqLVBejhPH33+MHq5hzdjyT81ej9jg8d0kNcykcmTi1I1UyIUjB3Y8hcE8LuTrI2JxI52PgRmO4U0/uHl3kmz4D9Vrl4Iz3dLqN3qq/gZg1pTjMs77cktr3+lvpzpsqCcwjLjm1dZvQUSEyFCKXWmm6a4TN4wdxl58Ge7U
- /nHxKma8
- 2an88jfbJ0n0THP7mBcs4GiCOC8hAZ9hYtmDHnQTvIyW18AiVvfPV6y9+hj39LD3eHVePcBi6n+vzpoGji18wgqrv/Gcais8f5i+fYq5hmlpOh2EidZ0t0zMvJ5DyuZD89ZCWrrPk/dMcyXe9KNiYcFpTpF7QqTrzDdGOcMBLdiyIZ5/wjIODvebRP/69i9tvQfHL/xwKnJvqEYXju51hkgPSFMCcR9vAIeBks2Yb3m/nM5s3uMptv7BkNHBj9MrIJUuXuAtBsrKG67+9ffXOfZ2s09Sz1TjG2plqT6XLi3hjwe6BIxGulSLo1cnSB+UNK/8clkyqMHouRGHB1RGQDWLFE0Gca05bhyoobxYNiYMNZpG2LGIKq7odsaCm4twp8/uT6DENLptRUVEsmK5AHQqoE4Z+55laQBK6u8Zmn5xdqoO2sfiF7BwJzj4SIqz6juMhUl7M99XKzb3ORZwzs5SPzbXRxmTS8+JUCkkOwFZGtNMCsNQX8fc8eD5UbH8WhI9nZ0zcY9pkPwtqvcIcpgaqiK7cFd6uyq84EYzI3o6BRU4GkcCHZa+V2PPhLfmYoL77pph+dtKFsQ8ImGuzD3tU4LXUsSygFO3Kom6F+NH+CTTrWeihHie2VIOP7UC3pLTK5fLbRvNP3ux+CEtG1SIvEbIzukWGx1fkvCtlxu+TPYJTpNTAmSIk2YlIzFNuI45/
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797866010-183741
+X-HE-Meta: U2FsdGVkX1+6N4ReV7JU6VuknynUlpL199lD08JwAxtsAyuBPwF2qKbt4fYUOmVcxy24XDPPvusRlRY5x5T47C3JmouvesSWg26U+bbAokXs6vRDrA7dHKjJmL3U3tm5mJIuwROTS74zriR9Pyq0xJCR05uXkORAC6BCOHuGcWVEvgOMiJfSzr9BRltyO40OaxdVVSLUqBVyOaSwAlojFMeNSp5ZeiUR4yi6W/GC8zmdH0YxfUROAhAvPjXiFrw4yqW02CQmRA4hXyPByZcuGaFjFtR+zKoLYLbO6QKQp4JiU6+TU9L+8J01304z9bIhUraT+LXXEdKlkRdDiwXfAbry+AI7+L0C9rg8+d6D8eU/qzvsQemAiJK96kJjD1xaPLRpNBR1LpBt7X9iVC1U49/6752+zdeobKL/KS6kZycgnr4YkWozTXbXTgDRRo5kmzg8M8055HhWcYBRq37x29TYV1dyCKaTDIV5gjCoA5zi7UkFvfskaioNjh2+S677DSjKsQhxLTpWc5tC+kxWH6Do9VAQ06UEFFE9c4HkM5N/1nUw16UZmwkgxEzzjvpb4cMzAMhBsyulGZbP/ey/sQZzP3F+cAqOuTABkWOgoGW5ia4yLn1//NS0VcEfBoiO7hOOnPusMpyO/A/NCHEjI6rSFqCKf3TnPM93JgeABmWizsHJLpFU1J+WSbgC3NWdbj6eUExMsvGglRLYr2DQ/IlDI1TxY872fwLKWJBMXsqLat2wLW6/OJ5HJTeObqhpYAAiKZ3oS6db1hQpcDsHTe6jgezRsfEG3MTszWxwlUBlbhvu4T2xp8JEMExaGJJ1+4RjYZVaqhi4kcG/Qgs6pXofvVP79d0XVI8Gx+GA1k/g2fdpu+2kpz2/dODDW4l8HhCEX4FNMOz86N2QT0Ue9B5MDEjSuo7nSo93TqgkfI9rpTh4vzXbAh4OensO316sPPyojHC06oOtcNZSXhU
+ sW8uomVd
+ DPovM8icpH78ddCVdRsux/YBRznqVcMrOxBz2laEzzgkZcA3PxBYXiJ6tDDGEyWkJwqJ64V3A+JSr6JrfG8xq1jbaXr/k1Nzgo/XtSK/kj0sjjc/sXFJmBbtpgB0RfMFaJYgH5uX/ylPChvayx5SNM7l0JYvkmtzfrNBjIcpqM4DTOqSoSTFqJJWMC72DiWvNJseUWMVCN0jnXUzaasFLjb7gfj76794vYFcnTIWHwP87sp9qTlBh2ds+pOMufN17KTuhZtywHI2WvA7atsOLGyoYUDA5Exe70An9je8wNMe8xmgdpvK9p0CnhJWLgTcPVBgC0RQyB2ZEkA0+QWqW8nX5RTcM3VKcFanI96LkAQxgCEwLXjeKyigUj8GnZXqbwvyzS2YoraQMuv0JT+gg50Sve/d/A2Iz7IyNzhW7uAfRwym+L581bnYKfln1e4F4VnSssvMQJYdfn7WM8ggbt2Sp++tfm59pd/wdj5y3SJL7Bks4E55DFh/DOS2v60t1edxlH0qGgclZeDA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,26 +146,114 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mike,
+On Sun 20-12-26 19:48:42, Julian Sun wrote:
+> Commit 3ee7e8697d58 ("bdi: Fix another oops in wb_workfn()") introduced
+> bdi->cgwb_release_mutex to synchronize cgwb_bdi_unregister() with
+> concurrent cgwb_release_workfn() executions.
+> 
+> Because cgwb_release_wq is a WQ_PERCPU workqueue (max_active = 1 per
+> CPU), multiple cgwb_release_workfn() workers for distinct dying cgroup
+> writeback structures on the same bdi can execute concurrently across
+> CPUs.  Using a mutex serializes all of them: if one worker stalls in
+> wb_shutdown() -> flush_delayed_work(&wb->dwork), all other
+> cgwb_release_workfn() workers on that bdi block behind it, delaying
+> memcg/blkcg teardown across the host.  We have observed this in
+> production, with multiple cgwb_release_workfn() workers blocked in
+> D state waiting on cgwb_release_mutex behind a stalled wb_shutdown().
+> 
+> All operations performed by cgwb_release_workfn() under the lock act on
+> per-wb state or are already synchronized internally (wb->work_lock is
+> per-wb, cgwb_remove_from_bdi_list() acquires cgwb_lock, and css_put()
+> and blkcg_unpin_online() are atomic).  Only cgwb_bdi_unregister() needs
+> exclusive synchronization against in-flight cgwb_release_workfn()
+> workers.
+> 
+> Convert cgwb_release_mutex to a rw_semaphore (cgwb_release_rwsem): take
+> the read lock in cgwb_release_workfn() and the write lock in
+> cgwb_bdi_unregister().
+> 
+> Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
 
-Thanks for the review!
+Looks like a nice improvement. Feel free to add:
 
-Mike Rapoport writes:
->I don't like this.
->I really hope we can hide these details inside memblock.c.
+Reviewed-by: Jan Kara <jack@suse.cz>
 
-Fair enough :-) I'll keep all of it inside memblock.c for v2.
+								Honza
 
->As I said in another thread, I'm not sure calc_nr_kernel_pages() should
->rely on for_each_free_mem_range() at all.
-
-Makes sense. That hunk is only there so that the hash tables don't come
-out smaller on a KHO boot, so if your cleanup gets rid of the memblock
-scan then it can just be dropped.
-
-I'll send v2 after the merge window.
-
-Thanks!
-
-Chris
+> ---
+> Changes in v2:
+> - Fix bogus From: header left over from a temporary git repo.
+> 
+>  include/linux/backing-dev-defs.h |  2 +-
+>  mm/backing-dev.c                 | 10 +++++-----
+>  2 files changed, 6 insertions(+), 6 deletions(-)
+> 
+> diff --git a/include/linux/backing-dev-defs.h b/include/linux/backing-dev-defs.h
+> index 4f1084937315..0fc4f15a3e14 100644
+> --- a/include/linux/backing-dev-defs.h
+> +++ b/include/linux/backing-dev-defs.h
+> @@ -197,7 +197,7 @@ struct backing_dev_info {
+>  	struct list_head wb_list; /* list of all wbs */
+>  #ifdef CONFIG_CGROUP_WRITEBACK
+>  	struct radix_tree_root cgwb_tree; /* radix tree of active cgroup wbs */
+> -	struct mutex cgwb_release_mutex;  /* protect shutdown of wb structs */
+> +	struct rw_semaphore cgwb_release_rwsem; /* protect shutdown of wb structs */
+>  	struct rw_semaphore wb_switch_rwsem; /* no cgwb switch while syncing */
+>  #endif
+>  	wait_queue_head_t wb_waitq;
+> diff --git a/mm/backing-dev.c b/mm/backing-dev.c
+> index fad1495d3b20..7e413483ff7c 100644
+> --- a/mm/backing-dev.c
+> +++ b/mm/backing-dev.c
+> @@ -614,7 +614,7 @@ static void cgwb_release_workfn(struct work_struct *work)
+>  						release_work);
+>  	struct backing_dev_info *bdi = wb->bdi;
+>  
+> -	mutex_lock(&wb->bdi->cgwb_release_mutex);
+> +	down_read(&wb->bdi->cgwb_release_rwsem);
+>  	wb_shutdown(wb);
+>  
+>  	css_put(wb->memcg_css);
+> @@ -623,7 +623,7 @@ static void cgwb_release_workfn(struct work_struct *work)
+>  	blkcg_unpin_online(wb->blkcg_css);
+>  
+>  	css_put(wb->blkcg_css);
+> -	mutex_unlock(&wb->bdi->cgwb_release_mutex);
+> +	up_read(&wb->bdi->cgwb_release_rwsem);
+>  
+>  	fprop_local_destroy_percpu(&wb->memcg_completions);
+>  
+> @@ -836,7 +836,7 @@ static int cgwb_bdi_init(struct backing_dev_info *bdi)
+>  	int ret;
+>  
+>  	INIT_RADIX_TREE(&bdi->cgwb_tree, GFP_ATOMIC);
+> -	mutex_init(&bdi->cgwb_release_mutex);
+> +	init_rwsem(&bdi->cgwb_release_rwsem);
+>  	init_rwsem(&bdi->wb_switch_rwsem);
+>  
+>  	ret = wb_init(&bdi->wb, bdi, GFP_KERNEL);
+> @@ -862,7 +862,7 @@ static void cgwb_bdi_unregister(struct backing_dev_info *bdi)
+>  		cgwb_kill(*slot);
+>  	spin_unlock_irq(&cgwb_lock);
+>  
+> -	mutex_lock(&bdi->cgwb_release_mutex);
+> +	down_write(&bdi->cgwb_release_rwsem);
+>  	spin_lock_irq(&cgwb_lock);
+>  	while (!list_empty(&bdi->wb_list)) {
+>  		wb = list_first_entry(&bdi->wb_list, struct bdi_writeback,
+> @@ -872,7 +872,7 @@ static void cgwb_bdi_unregister(struct backing_dev_info *bdi)
+>  		spin_lock_irq(&cgwb_lock);
+>  	}
+>  	spin_unlock_irq(&cgwb_lock);
+> -	mutex_unlock(&bdi->cgwb_release_mutex);
+> +	up_write(&bdi->cgwb_release_rwsem);
+>  }
+>  
+>  /*
+> -- 
+> 2.39.5
+> 
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
 
