@@ -1,186 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 706F0606A333
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 07:33:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C4C31606A31A
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 07:38:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=PJ88xvRP
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=DMf7/2jh
 Received: by kanga.kvack.org (Postfix)
-	id 862006B05B0; Mon, 21 Dec 2026 02:33:18 -0500 (EST)
+	id DC43D6B05B2; Mon, 21 Dec 2026 02:38:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 83AAF6B05B1; Mon, 21 Dec 2026 02:33:18 -0500 (EST)
+	id D74FB6B05B3; Mon, 21 Dec 2026 02:38:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 727AB6B05B4; Mon, 21 Dec 2026 02:33:18 -0500 (EST)
+	id C8A606B05B4; Mon, 21 Dec 2026 02:38:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 4CB7F6B05B0
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 02:33:18 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id B3F73141454
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 07:33:17 +0000 (UTC)
-X-FDA: 85567174434.13.46B8DD4
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013045.outbound.protection.outlook.com [40.107.201.45])
-	by imf31.hostedemail.com (Postfix) with ESMTP id A268120006
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 07:33:14 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=amd.com header.s=selector1 header.b=PJ88xvRP;
-	spf=pass (imf31.hostedemail.com: domain of shivankg@amd.com designates 40.107.201.45 as permitted sender) smtp.mailfrom=shivankg@amd.com;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	dmarc=pass (policy=quarantine) header.from=amd.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797838394;
-	b=jzBAZF3/MLPKAbFfhlLc1myojclliPoB6GSW4G/HuiAp1POsiXvzsV5QLTWelBi/o/T/E2
-	E3D3WHzTpndOSNgSp+d19EMNl8hACVxdPs09UHUIZTGTLijQs0qjwBfKRDXysfoz/5NvnX
-	fCK0KU4ntqknxBFIrqJe9otutom0ags=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797838394;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 619D66B05B2
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 02:38:31 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id D8C164143F
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 07:38:30 +0000 (UTC)
+X-FDA: 85567187580.24.D1D7C2B
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 19563160009
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 07:38:27 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b="DMf7/2jh";
+	spf=pass (imf08.hostedemail.com: domain of sunjunchao@bytedance.com designates 209.85.216.50 as permitted sender) smtp.mailfrom=sunjunchao@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797838709;
+	b=HfyyH93XBga/uLCxCYTx6P+zEiv0ji1fIvbr6pExqha6JzC33tbfD6CmVoKvhm9J1Xnn6R
+	ZANB9KCaw8h07ru5HR1kBwMwcDN0JcfFRle6Bva7UbPm7yG1fyB/tEAsZv3Zi2P1tInnOQ
+	87Tu5xgQSv+4lOO+uD0Wi2FhQ/H0abE=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797838709;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=sTaWgFq2nz2oH3n2ANSrjgzR46YZXrrR0ha8cmsJ6iY=;
-	b=F2a69D6/LPUwZHoiFFcdQLIlrKufgTj7efmp8xChPUVP5ozClRdA/YxK+j2Y3o6jCJIPGx
-	kDhLrRFna4zynYvMpi7/zMxGzUN6+VYaeof+4YAehW5bykL7gBLWRznaLhmSS3lbwKRRnk
-	HxF3+fQ5Y6D3YccsV9+Ag7nxO5c6qGA=
-ARC-Authentication-Results: i=2;
-	imf31.hostedemail.com;
-	dkim=pass header.d=amd.com header.s=selector1 header.b=PJ88xvRP;
-	spf=pass (imf31.hostedemail.com: domain of shivankg@amd.com designates 40.107.201.45 as permitted sender) smtp.mailfrom=shivankg@amd.com;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	dmarc=pass (policy=quarantine) header.from=amd.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Fk/0VMJLYXjqKcIFA7iSduiVD10UebvEntdFlUSQDygKsrYShWtiuYuqaJpnY34asVjB+r1aSOUM4HzQXGX6oRgUcn2lu9J0gRdhE05goTI4u94Q2QfjRWgDHMnUQDnpl5Iqk7JINM4qfccV8I/pBwAff/H83Yp00H/GvHJ4AYhD7j4ICnh59YF0RxFIJKsn7BhjlvpiQ3B0+CuNtRRSMvTZvLBM7arlha6WYhe/GtOKF+4C5pfCcy5WjT81ARlTOF63acDdY7Rni8lt409AyCdmybIJX6Oqv/ldMyxhkn1F29dEwk5pKAD6+d9g2Z8blOB7slkUHBIaB9qK0CPQhA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sTaWgFq2nz2oH3n2ANSrjgzR46YZXrrR0ha8cmsJ6iY=;
- b=oZIUI5ZoCegIRjaMJcvecYFCdm9w0219+i8kq7JL+zoBqKGlv79mJuqov+u7fp47tqQNWfe24xpXA2z6nKUm+vU2BsubKshOKvjvoxP69dc/6ovqNjtyZqun8HNDJSoxZotdxMwWDpXvzN3SQKkOmTmUZZfEA2s/GZmNxhTvYC/uz0H6oXUsW0Sg+Iyv4Y0OsejZRq+pSpk9flGkZBlQl+9GabYdWUj2DLTVAHONseT09ytaDQi+A3B5Hj3gbKPTFJGyhlNKi42slhXL+Jh6Nf78fm6Yssvq2v6iy10daJb/wlZRpVf8n9Ca92FARnhXF5AsmAMBGOBJzBBweEmcYw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sTaWgFq2nz2oH3n2ANSrjgzR46YZXrrR0ha8cmsJ6iY=;
- b=PJ88xvRPtofUJWjC+pBpNa0Abye9MBStRasHc7S+huKcz2tE/7E3StNhSRuTwrX9kupP5I5NH88atIwEaoxw4WUNCyXRv/s+dZ+XawuXM/Epb56H4bv3nLo6Z0KvbUre9I58wyhwgjeSzouWpa1X7HLiepbmytul3k2CmRKT9Lo=
-Received: from BN9PR12MB5259.namprd12.prod.outlook.com (2603:10b6:408:100::17)
- by SA1PR12MB7037.namprd12.prod.outlook.com (2603:10b6:806:24c::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Mon, 21 Dec
- 2026 07:33:09 +0000
-Received: from BN9PR12MB5259.namprd12.prod.outlook.com
- ([fe80::122c:cca7:c2b3:90ed]) by BN9PR12MB5259.namprd12.prod.outlook.com
- ([fe80::122c:cca7:c2b3:90ed%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 07:33:08 +0000
-From: "Garg, Shivank" <shivankg@amd.com>
-To: "Lynch, Nathan" <Nathan.Lynch@amd.com>, "ravis.opensrc@gmail.com"
-	<ravis.opensrc@gmail.com>, "daniel1.byrne@intel.com"
-	<daniel1.byrne@intel.com>
-CC: "dmaengine@vger.kernel.org" <dmaengine@vger.kernel.org>,
-	"vkoul@kernel.org" <vkoul@kernel.org>, "kmanaouil.dev@gmail.com"
-	<kmanaouil.dev@gmail.com>, "dave.jiang@intel.com" <dave.jiang@intel.com>,
-	"linux-mm@kvack.org" <linux-mm@kvack.org>, "vinicius.gomes@intel.com"
-	<vinicius.gomes@intel.com>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "Huang2, Wei" <Wei.Huang2@amd.com>,
-	"Kodamati, PradeepVineshReddy (Pradeep Vinesh Reddy)"
-	<PradeepVineshReddy.Kodamati@amd.com>
-Subject: Re: [RFC PATCH 04/10] drivers/migrate_offload: add DMA batch copy
- driver (dcbm)
-Thread-Topic: [RFC PATCH 04/10] drivers/migrate_offload: add DMA batch copy
- driver (dcbm)
-Thread-Index: AQHdgZ74ONcGqfCKHUi0DosPTMRnE7dQnySAgASo/4CABH8ngIADDtyAgAphpoA=
-Date: Mon, 21 Dec 2026 07:33:08 +0000
-Message-ID: <b5149e1e3c53298d022bf31ed12ef3b1f0fd32a6.camel@amd.com>
-References: <20261201141259.2124188-1-daniel1.byrne@intel.com>
-	 <20261201141259.2124188-5-daniel1.byrne@intel.com>
-	 <o3xmy4vlnvij5zd7u3vbhnep5eiot3hwvsg5rgk4qxo376oiyc@ri4emqe6o2if>
-	 <20261209213855.246931-1-daniel1.byrne@intel.com>
-	 <20261212181903.34551-1-ravis.opensrc@gmail.com>
-	 <cfc55ee0-f8a8-4f42-9a57-598607608289@amd.com>
-In-Reply-To: <cfc55ee0-f8a8-4f42-9a57-598607608289@amd.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: BN9PR12MB5259:EE_|SA1PR12MB7037:EE_
-x-ms-office365-filtering-correlation-id: 34880725-aa4a-45fb-052d-08df5f34a8f8
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|261021135927099003|261021133027099003|261021130227099003|261021123027099003|261021121427099003|261009223027099003|10067099003|261026135527099003|261026121527099003|261026140227099003|261026130827099003|261022113327099003|261022105027099003|261022075727099003|261022115727099003|261028144727099003|261102123227099003|11063799006|56012099006|4143699003|38070700021|18002099003|22082099003;
-x-microsoft-antispam-message-info:
- Acw7ai45/yfQGh1yQIDcm1LPSxoNcyBc2P2Ra8sO+PZ49CXIlbUN7EJ10OzOQYc6FxsVwLEw4KUCbIbK9Hz1KGp7s3TVay9tfiIcUCcJJg6nQTnhbBbO13mNy2+SaLz79tzkPQFHRNyuTMb5BcMioD2LFeGBHlxtx4OpLbFktJYE5ueltbo21x9axnV2JE6UcaktaBlFxNYpYo1Qr/YN6n7FyfFf9TOe7cYoxHE1GI3qlP3DoPJ7NCnduQ/iMSn9CMycrSgWK3a2li+BXwWrAJC5bR5sO2nQZCENJXj85q3mKLE4HmjOC5FWjJG1oPhf8717/M+HgjWYPyhkSG+YpWMRAKji0kR+0KcSIMF2ohmkDymcYsjOTIO2WMyhbCTX17olxbkTaDFpIp2vx3KTLruTOrPz5eDJosavDXeUZLXRM/8GQmcK+q4UPyZJjRj4sBQ6bUH87ny04k+rugD2vCehWB6ZSz559MPI5/wDGhDHNf/QsEQHVYrqb5NVyDkQ5tZAD1dLVVHGPlW8dl5+TX0bgd4SuuRl7X0Myz16mqf+gBVAGoD0KVhLSkqi/WBrNmP69CmYVBBk26shhJx/Q+LbwZqaeM3edD5+jB+6GxOhYjTBb1DE1FxOAIPy0dkm+TT76s7DNcMJV4izXXNyh3NAymFdKk7FuUt3x75MjrzFl0akIA9dvhFKAxU2YWfXWqBftzdpwId5o0JsfxqiQLCOSiwgd2XDFfL8q0w8lXA=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN9PR12MB5259.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(261021135927099003)(261021133027099003)(261021130227099003)(261021123027099003)(261021121427099003)(261009223027099003)(10067099003)(261026135527099003)(261026121527099003)(261026140227099003)(261026130827099003)(261022113327099003)(261022105027099003)(261022075727099003)(261022115727099003)(261028144727099003)(261102123227099003)(11063799006)(56012099006)(4143699003)(38070700021)(18002099003)(22082099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?ak5YeU1CbFlhN3hOREpoZWMrTUEvdE1EcEVQU3U0dkJWaWV0Q3VnT0tMTTBE?=
- =?utf-8?B?L0ViOERDOUp0RUFHYmxSUE1keXd2WVFFTnFCM2daNXFCVjE0L2RrRVVLbnFn?=
- =?utf-8?B?djFRYVJMRVdEcVhJemVOY21iZUhwY1lEZzZ4aWpVTll1MHRhODl5SWVqVjdZ?=
- =?utf-8?B?R1p6Rko3Ymg1MG01TzdJeHdLU0tGSTNkRWVvN1ZLVzVhdzJtL0lmTk5FR0sv?=
- =?utf-8?B?eTA1Qnl3Vm4xbjl1NjJwRFlaS09nYlZna05Gdk5NSDZFWUFtR2lwQVNJa3Vq?=
- =?utf-8?B?R00wY2pNSlgxc2JNR2JycDdkaGZVaUpuZkhyQmpkdXphOE1xVEJPK1psUUR2?=
- =?utf-8?B?YnRmb0FSaWNaekdqWDJoeVkrV056bmhlUGpvMGpVVzd2aG40SGErdlhDZGQz?=
- =?utf-8?B?MXNYa0dWV1prNkRxQk5RYWlvZWozSWZkYlJOYWFCQm53MVFYam90YnlncjFQ?=
- =?utf-8?B?a2tkYkxCcjYxUkZKUzZkb2V4VGxCSWVxRGRhY3BlS3VyRjJmdUtKYkVGUVh5?=
- =?utf-8?B?RnVRSjlwTk1TZEJ1OGZHT25BQ2RONXFzVHZOcTZLeW44dnlKUGNKR1RKTXNp?=
- =?utf-8?B?TEEwNHNtQ0JYVUxwK1puRXJsNUVUMTQxa2ZuY1pCUlpqaUtTS3F4MEV6Uzh0?=
- =?utf-8?B?dGNObTFPSnNpSU9JZm8yUmNlV2VjOWpRTGRNb2JkbTdES1h0VkhvK0xncXNN?=
- =?utf-8?B?dDR2VC9IWFRlOUVWbC9EQkZ0Nkk3VDh0OXRaaFFTemw4aUFqVUp4dXFTalJh?=
- =?utf-8?B?VExQblVNZEZvSjR1Qnc1OGMzMUZmWXZEOXFkMGI1WmZjcitJQkgzODZuTmJZ?=
- =?utf-8?B?cmFpc1ZhSzNUWGkwc3BGYzBkRVcyT3VaK0oxK0hiUDM4UHZBbUxMVlQ4eWQw?=
- =?utf-8?B?b0RGejYrcUhaN3J4UGhWVGczdkc5U0dNVmdYSHVaSjlseTZzemlremNqMXhh?=
- =?utf-8?B?bUcrSldkOG5JVnNDQWRGWFlXVnJLOUZvZFpvSURpMzVqMzVvNFRVdDhYZXM5?=
- =?utf-8?B?aXdwQ01ESXRMTm9Xc0ZpRkNjdVdzeDlPaFNjU2JTeGlQRUxGOE5Tc0pIUG9G?=
- =?utf-8?B?RFF5dkRXOEd6VENpU0U5T256UlFsSUdoVkxjdU01dEk2Sjg5RXRaeDUzNkZq?=
- =?utf-8?B?eno5M2VscnkrM3NQSlNGa296T21TcENaSDFHZFFVbHR0dVFwckNsSU9ISzdH?=
- =?utf-8?B?b2NJUVM1bFlnYnZjU05CMkxoSnFnM0pKS1NhbWhRYUVVLzVoNzdXUjBZM0JI?=
- =?utf-8?B?Ri92TU5HRmYxZ2JGNnBsS3VxaXlvbThoOVJuSFQ3bGttMm4ySmdVYU9zVElj?=
- =?utf-8?B?THhWdWlTZGM0SE1qSngwejdOcitRMFB6T1VveFJsMWp5MFBkZE9HdVoyNS9G?=
- =?utf-8?B?WEM1ZUNCYmE2RWhuaURlOUR2RHYyYUVhS04rVVJrVmdpZEd4bSs4cmREVzEz?=
- =?utf-8?B?SFJXdDdrNVprL2hXSjNxVjZwNnVzcEdobmpCWUtMT2RQWFdKYzNEQzBXRko3?=
- =?utf-8?B?ZHM1WXZQd2cxaVV2bjNMSkc4QzBObmNMclhKcFJZYUREWGR3TEI4ZnlOaEI3?=
- =?utf-8?B?UExRbncyVG9aTjlMcmJyUnkyYVU0VytWNThpc0pPTk9zeEhFVnI3L0Zuak5k?=
- =?utf-8?B?czJFQVFwcFgveFV6dXpTS3BEWDM5cmRQQVZGTkxqNnRxTDdtS0VXbHhCQUFn?=
- =?utf-8?B?ajczS2NmMHRuaEVjUk9rREJ6SHFXYXFVVjlaZzZmSVMwQkd6ZzNuT3N1c3lj?=
- =?utf-8?B?ZlJvOEdDbGVGUUR6L3N4WWsxTG4wV3Q0aWRtT3pjMWpBK0JrZzVoSUdZT2Zq?=
- =?utf-8?B?UTdoYVAvUVZNeW5CUGR5T05FVUUrR1BVWlI5OEhFa2M1NnBYSXZtaVAxckN2?=
- =?utf-8?B?M0liY0d2UE9mTGZOai8venJIUnhOU291anJ0d1NDNkpRdW5ycXc2UUsvY3VK?=
- =?utf-8?B?ZEFJbHJ4MVYyYmVUR0xWS1lWYzZ3SkNUcFcrL1NsYU1vL1kybXVuc3VCaFNm?=
- =?utf-8?B?TUlaR1VHU1JMWDNtb2RUUjZ2alovaENsaitIaWtaN2tzUncvVzRSZEowVmZT?=
- =?utf-8?B?emlQeit0SnBTN282ZVZmTTNnNzFVWDV6UUgzaFo5M2dtRzBBKzk1c3dBVVdx?=
- =?utf-8?B?bHFVNERVZ2FTUWdHNWo3M2R3eWdJakJ3SkZyc1hNdWFpZW5Na0lVWEdyd1Bv?=
- =?utf-8?B?SkM1WU5ML3BUMTZyYndRUDhJN29VOGtuZWpHMkVrSmRFN1NCNEpJY0JzZU5M?=
- =?utf-8?B?Tm5OOEkrZ2QvRFFqQWpjOVc2NmRQRDZqakxBZzFrOGVTQ0pmTzUrMGZpU1Q4?=
- =?utf-8?B?dVV0aWFVWi9CejNkZ3VRMHlmcG5OZDA1dStIS1FBeXAyWUMrZXIwZz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <D257A33C02594E41B902E2DA8B612CC9@namprd12.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	bh=jRLRKVe+6LlIjzUo/LhZlo9wQtPpLpWOolHerrfbXww=;
+	b=Tu+pIRjUxVN3Nv1XvbpMOfcEGigLy/n3Mes4O/JgO+4j+lBCLOF9BGmO3mjGWBdXDrbFOl
+	a3Tbdc8L+nkHIDGHFpYE3znhGyXfRwRrIeS6dEeUW3HwP/gW8k9jI74qCkFQFJ1F88MaVW
+	WDp8mMHhYiVYe+zJqgf7uE4jiQye7S8=
+ARC-Authentication-Results: i=1;
+	imf08.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b="DMf7/2jh";
+	spf=pass (imf08.hostedemail.com: domain of sunjunchao@bytedance.com designates 209.85.216.50 as permitted sender) smtp.mailfrom=sunjunchao@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b542b4d7bcso1767000a91.0
+        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 23:38:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1797838707; x=1798443507; darn=kvack.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=jRLRKVe+6LlIjzUo/LhZlo9wQtPpLpWOolHerrfbXww=;
+        b=DMf7/2jhZeaBAOaXV3c4k6D8aRInzGCKaKT+VRKk78SptMAUgcSwhMJapdYY9NaiCc
+         g4Wi6ii22/Q7IpITvlSiflnog68YYd8recZ5IjmyQDW+Igrq9PH/S1TQKlZOi001phDv
+         zbrVPIDcfxA1c0gCObheyfA9cBcBMocrKD0jLv8yWBz734zEqc8AjIGDuGbnu3z3eODd
+         Jh832PhZ0D1P/eIoQKQx3pJus7F5IskPSDoQk4SVAzqLMwtTqEFYSTu1HKc1Y+aE9Kjf
+         cLmbszPfwFXDFLY8KDZvimuUnc+AigbQsgHxbMN9YOo7nMbXMsONUS/TiOQolVuh3s2h
+         SQ3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797838707; x=1798443507;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jRLRKVe+6LlIjzUo/LhZlo9wQtPpLpWOolHerrfbXww=;
+        b=qxCtaOlxrABC2T41sPEKkl/8akUMtG5+mDO133G9yFqp163PbzXXB5tIwdl0S5mrGd
+         48xXtdjQC+ioevwqdVfZ4d9E6z7ZyfcMlAwkeuFSFOZNAVm3Rp3bAFFDwE25fRms/xaw
+         pT1BmDz1b9wCemX0NJ4mTcSOVNeUGEWz0fwRi5uQmNcfiI+y8gKBxTUHYXUWY13CKfnt
+         aLsWXtfbVAsAHPcZ6y8t9rl3VMVdGVvkIlTn40WmTzntzC+jGVnbtLrcseCpVJV8ML8Y
+         7TU+mXciPjcW2xq9SBUhA23ND2yR3LdB3M58CtagTMikkXsSVjrqaNzfVOHEQYB179EL
+         Bk9w==
+X-Forwarded-Encrypted: i=1; AL+hErFvo5lR7Jro8J5MnkpADoI1zZLEwJNzl0IVihF3awgppN1R/4Bel4AXbnQNqRKbd9AdMDLjIaQ9GA==@kvack.org
+X-Gm-Message-State: AB4q+uG5RNAvzDLFc60LXgYA026cJLJ73/JQ67HTrtQHnPNAxA3pSF2v
+	FPQX21CeP5pQIM47Q3JxNXrzf1K6abbISHeudFWf/g7aFV1nPAxKCwAMOjnjZnGmWlQ=
+X-Gm-Gg: AZFdTZcFa978jay18TJibAEeIoIDFa7t33q2eksOaigS8YgaiQV1TOoMujUb85oPCRO
+	Si3pkeyiUkYSkQdF1QUAaazLy5FKEQdauVkYmr8bVh9DXQKLo78RyVRkErO/mT4KcN3VHuo/RQw
+	B6xhYMyre5ROijbTHfgrcpiz4YEkbVdztuRZ8zO12dh6osM9kV3yjYvOXYcMp9VUEnjNOmBOFOJ
+	ffH57iZA0B34W27NG59W0WoHWiqeJAg3mEqNkDG3cIVQz0Fi4eqZrhL9riHgtPA/zlCbVdcmCOF
+	aVjbdasCYx7MEUcEIcC+7g8B8/NmkwKw1RWONqatgyTNueVhFMNdpBA5QE8Yl3nvPDCf9J9PhOd
+	Iqb/M10BBlVFG7zzzoE+PXlpQqag5UIvAuJQcnpgjvPzyO6tCQVrwmDuKmOC3MOF3N30WsPfI8X
+	/2r4+jzA0z12M0vaoZdlvVpdblhIYstU6tajyeMC2IvezNt+KNJTKORreA6PrS7mOZ7yLsavVLi
+	tSoCC0HOr7j+evIHqoYqnXJ/UYcJbpVKWDn5D+hACLRmqQxzdAXZi1qNxtfxZw0N6l0vIaWwBWC
+	6yESdE+wPLO1W7w3YyDJIyub1/uRzMeRbR31pjM2De05TpTKTbvncYO4xDaY0ifM3AnwJA1A6/5
+	nnNxqs4/0LU9UyVKsiQ==
+X-Received: by 2002:a17:90b:4fcd:b0:3b3:af45:6a6b with SMTP id 98e67ed59e1d1-3b9b388f54dmr4841062a91.3.1797838706548;
+        Sun, 20 Dec 2026 23:38:26 -0800 (PST)
+Received: from [100.81.23.93] ([61.213.176.59])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9ae221f3esm10305221a91.0.2026.12.20.23.38.23
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 23:38:26 -0800 (PST)
+Message-ID: <0b9b1747-2bb7-431f-bd88-801de933eebc@bytedance.com>
+Date: Mon, 21 Dec 2026 15:38:21 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: BN9PR12MB5259.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 34880725-aa4a-45fb-052d-08df5f34a8f8
-X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 07:33:08.6922
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: SPMohjrHi6Cw6zmqlstac2koWbMKYodCKYR9UVNZgG7kN+3zugBcbXndUUYTKifWBiFPNbIairoiL8uMQieQqA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7037
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm: migrate: avoid blocking in
+ buffer_migrate_lock_buffers() for MIGRATE_SYNC_LIGHT
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
+ Matthew Wilcox <willy@infradead.org>,
+ Douglas Anderson <dianders@chromium.org>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Alistair Popple <apopple@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>,
+ Matthew Brost <matthew.brost@intel.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+References: <20261220133856.3478257-1-sunjunchao@bytedance.com>
+ <20261220213229.7d546adeaa064fd2d916d3ca@linux-foundation.org>
+From: Julian Sun <sunjunchao@bytedance.com>
+In-Reply-To: <20261220213229.7d546adeaa064fd2d916d3ca@linux-foundation.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: 3r4foo11z1zuk3qmypxyu14fgaz4djkc
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: A268120006
-X-Stat-Signature: hzqwmrbyhqo68xbqsyjbz588pidt7dts
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797838394-932575
-X-HE-Meta: U2FsdGVkX19s2Kudyf453ii4VpglGkaw3q3TOWTMAIVRaitrVxvQyKsVFJ/fxhSumkwJigK3+9BJSsJWHcXpJFRnFiyktaCQAM1xpl8KCuh9Woi7XYOUkI25BT4nzfrR/gfFGq89Iq4z5pyV23lJOzqwTiwdcZl/KFvUZ9eyzWtVe5pqJJo5Qd2628NAQOdNFjHgMF945fpysScRrRIGRCp+E2psYB18T9PTGYusKfQUMSnmF+GqyZHiVxqSnA+aeiQp1s9PcCuKQRgGiePbumur21Insa0GZwvMGLThfD+urse51t4JWS07gSN8qAMFDRWETrDSAv9XpEAmnyFwnqkzchaEMOCI9JuudUP61gSGb79EEPD01Wd/SU0WSe+kJb/UFvkA/98o+RaHJ0GUqfvOM2Eqe4ycen1cvzPsNlx0HDKqT6MbNUD9Ybdek0IAQ+9LHSdpLgujsOHb/VhulcNmTPgdxygXhNGXB0Y+HijoNx58CR3vhXSoyp4NdJxHztNAabMlcx+bLyvyjhRIIiVz0ZxykglSQFHCzXxSZ0cnsMqvPW2qacRUmNXHtRPCdR8UmF7HfWqXt4Ha6MPFNwJdUvN3tKxP3qyioOqsdEInUAi7gJLvwXnEhyYNMW7lyCrgGNgfi07P+5ZgWOxrmWSVcZjHLh3zQ724NBcDpWLY698zJEBFVZqC0BuKqvubZFGN5aRcF8Pqa1qdM9PMAB2pf+/YQpBHG7fyk4vXhsdBTEY3yBQphLMcXQENxPpyAi6rDTke4tn00zsy8HyaFD3mCyvXm5L94Jod2yRzBeeZO+PV1huSIprvWPrBXbpsrutLTtBwmC5WfrvCM1XT6bSVyBtaWUTmMrN4eWUb8okpJM85GC0dHFQelA+5z0ZnnVlIIid2dhw4GbNmWXIMQFajc84mAvcBr+NIbuRu5s6KdtmwLUYYFWt/BfeJGeSpo8/WoC8qGDiTvylQhOh
- 34Fqg/mq
- 9SCNd/AuBtwl28HjXnBY/KMV5KINxDs6u9Y0J0jLa1sk9CA4Ts3lMzV4UcO5QmqdZ1ZAYrI+eJRuAQPKHYUUzdOlC45bNLNMwvM3JApRUEHfzWSXNZ5XVhAk5h194dHY1DnMN8TrHXrUooNNrELbZclcWyK9+CYolveoeON+3WWdO2+9ufDtNuaklKTOPQpUh7FfoneGYuYZqzz9kqyrYYoFsHhfBMMCObMIjHd21QCP5PxIO6+INcjq9Rg10Jkt+c130eGRl4QI/zRx9zs/XlrgcBloc7LsyCqI0gwjP8vMWLQYl++Ae34NUXv5WM1ac0Xh0rjrmbR0qWW8B0APyRzrk5hniQc17jgOgj/aizwOUH3+/LnhkQUlojSwXmI8CYW9xbhz4CB3iWuUmgbZZ9rVoNwV4QUfQ1euFsWniEo0vnIZiwY/kfFpbMDDtxdBCf9GafQxx0avwE96ZJAsVbLH+YcvEdb+jHXDaQShs1FLKs4XbNInAeYSxLc5CEff5iaVPGAXCARTDkFHzbwzToSgiSPal6sf01SmZrqB6FJWI766ffRXC4lwaRAb7fZAR9UXDvd/KjaT5COGtdrtOqb5cGtO/DOCw51jdBsBtiVndaf21VdjZSt9NkYG0q8ajQVAiW1Cp45xvCTs5LWIxwm0+/dDp18iYVPij5Wbr9SPAkr92HfAByHzelBr/+unTkMDNzx5O/ee9HxUtW2Dqi6T7fDD9ly2sypJOYCGqTKVFCoAegkRzSF2Ypjxss4HRnt0IwfDZWsI2U245V6UFrWmJY5jCVOp9eRejY/49BkOnQqNqpRlWuNrqMVcp6XMpC1AefR1RI49n+XgXWfLle6DBHIsKaUCpPkFB
+X-Rspamd-Queue-Id: 19563160009
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797838707-775612
+X-HE-Meta: U2FsdGVkX19jS4OAy+vjxcPbJkpslhuMnK8rd9PGwpIp0eJtcdjsHKx1KcUU+KYwaF24EdoPUb2/4fSwPeOR5zDtp0YuSVjhyDi3QrfR0xBjHkorBVZencQCtLazf0h30k7t7SW2QPh+I+NTKqfGQgKax4WP0tLg9jm+VIFRYyEFiPb1o+jCixIG/+GpJ/iHnqu22Kf/oB/nbMzlQeLPT7jWEBcrCoMpcOFayTuJyhFIjPmzLvOQ3tpimvL/R5P9+1EUQeIVbgbsIxiBAnRydaNLfERAscdBtzOQNUxiI0ipsgLsapIHHyVTozF6fkNUYfXJv+zjh4tebxAfiA2SHO8+kPVv+ahsQmso8vpcHEF253L42DQvKF6olBpVUsuTC05uczEUhzfo0jZMD+Db9PuioOAxc7T4U3IFGasTJQptH5MWcw7+rH/HvJKm2DbbDnOeEocERjQ8Fn90fLUyVfx1WwW0884nlUaeD05i9v2j2N3sTcIVCUlaybV6F3/ApyXjnab2bABm6Km0Xic5avfZDN44Yp/4ONuxFRPjh7Q3f8WCr6hpUHHr1HaenT911ELhUNkGl+TCwOVpnrmMHD6V3DlL1hgpNChVvD6oEkpaweI4zIn5GsEalc89t+82KkgWdqdiomF2smxAz3m3izgtZ9DBKIjbA1BXv7uMBkNRecWNeTIKrD/bj3/Cvx6CxIY4E4NkpLc+lmK6Y7g+0clgEJh49Y2iUGvrJkxOVEK+rVkRqUF8rXMHNIITvqKM+16sZHhQrU7lA7lk76lvyeEq/nKOAg7GYeGPNH4g6t+vpFlrwNyJfEmqI2YZ8q+1yuiyLez4a2G+8IVWykN2vTuq+rZaklKg33MFtNXaLsAvHjRhWnIA31BiW1nQh7WQP4Bh95Dwhkd1m67qeKD1jWhCuMkhjWctR6OKYc4Z25fIccrAhWxPdGtvng3KbO6q5IgyaRSwfG4ehiSCgWb
+ vYHxv+0G
+ 52JBFD6X9a/S7cPQYiOhh1ffrqlU69eFq+g1jZdrx9Op056i0CXlMhaMyFXPZ7f2QokUYyzzFjulv4sD7dffh5s5i163/C22tc4J8q/vhIpbC/tPWz9jTK2l0V8DingWT7qqpumk4IQkPSD8ZnjZncoRPSK/3cfQ/QfriFHnmXDLGLcxt0orxdYW8bnX8B6a3BSaMlEynMA9iR6RZ/5BeuQ52IvpXwmBkyotEzu/F6gchSwZvYBWv3fRJVOsRiREMEzVYWyrFWfX39/8aY4vmR0STxpXWbDZ4dzSCNShMObEJvuPu8zckW3Dd9SQqqvkNNuQjAovWuVxi6MVwzh/PAwRhYtyXmrE+TnYMjHKV0H0OJX/mpULJhWPjbdUb+DvmLJvv9jFdX91OTOk5Gmr41O0qHp1dyGl/dZOY74OWtCbRJcemVa5jOIJvezoXgd1sxn4mtv44fROPG16CV9lqxFv+MuoZ0b5ygJEjnxY8MO4SfUw0MH6vCwBNKtoHvOMxGcImsfxKWcAj24MhDTJICM4IALWPtsW+vevxI2oQaWXW6ikD0QFeQx/nBHgPWkTmLlz5CgYp9Lecwdbl3pOVNmsGAR7ZYj1SzIpvEG2x9jfHhEIm6okHnETLBE1GytZRoPYu8/Pc0yOpdkbOp4O1iWFkTNdfBA0HoEP2RsSRfR8EaRcmHujWgzPjIblBPyEBtXjr/2g3XmdeXNo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -189,40 +134,122 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gTW9uLCAyMDI2LTEyLTE0IGF0IDExOjAxIC0wNjAwLCBMeW5jaCwgTmF0aGFuIHdyb3RlOg0K
-PiBPbiAxMi8xMi8yMDI2IDEyOjE5IFBNLCBSYXZpIEpvbm5hbGFnYWRkYSB3cm90ZToNCj4gPiBT
-RFhJJ3MgRE1BX01FTUNQWV9TRyBpcyBub3QgaW4gTmF0aGFuJ3MgdjQgWzFdIHlldDsgdGhlIHN1
-Ym1pdA0KPiA+IHNoYXJlIGFib3ZlIHN1Z2dlc3RzIGl0IGNvdWxkIG1vdmUgdGhlIDQgS2lCIG51
-bWJlcnMgaW4gdGhlIHNhbWUNCj4gPiBkaXJlY3Rpb24sIHRob3VnaCBhbiBTRyBpbXBsZW1lbnRh
-dGlvbiBtYXkgc3RpbGwgZG8gc3Vic3RhbnRpYWwNCj4gPiBwZXItc2VnbWVudCBwcmVwLiBOb3Qg
-bWVhc3VyZWQuDQo+IA0KPiBGV0lXIEkgYW0gc29tZXdoYXQgZGlzaW5jbGluZWQgdG8gaW1wbGVt
-ZW50IG1lbWNweV9zZyBvciBtZW1zZXRfc2cgZm9yIFNEWEkuDQo+IA0KPiBJIGNhbiBzZWUgdGhl
-IHBvdGVudGlhbCBmb3IgYmVuZWZpdCBqdXN0IGF0IHRoZSBsZXZlbCBvZiBzb2Z0d2FyZQ0KPiB0
-cmFuc2FjdGlvbiBvdmVyaGVhZCwgYnV0IGF0IHRoZSBTRFhJIGxldmVsIEkgd291bGQgbm90IGV4
-cGVjdCBtZW1jcHlfc2cNCj4gdG8gcmVzdWx0IGluIG11Y2ggZGlmZmVyZW5jZSBhdCB0aGUgZGVz
-Y3JpcHRvciBsZXZlbCBjb21wYXJlZCB0bw0KPiBpbmRlcGVuZGVudCBtZW1jcHkgdHJhbnNhY3Rp
-b25zLg0KPiANCg0KSSBleHBlcmltZW50ZWQgd2l0aCBtZW1jcHlfc2cgb24gdG9wIG9mIHRoZSBT
-RFhJIHByb3ZpZGVyIGJhdGNoaW5nIGNoYW5nZXMuDQpXaXRoIGlvbW11PXB0LCBJIHNhdyBhbiBp
-bXByb3ZlbWVudCBvZiBhcm91bmQgfjIwJSBmb3IgNEsgZm9saW9zLCB3aXRoIGxpdHRsZQ0KZGlm
-ZmVyZW5jZSBmb3IgMk0gZm9saW9zLiBIb3dldmVyLCB3aXRoIElPTU1VIHRyYW5zbGF0aW9uIGVu
-YWJsZWQsDQpkbWFfbWFwX3NndGFibGUoKSBjb3VsZCBtZXJnZSB0aGUgNTEyLXBhZ2UgYmF0Y2hl
-cyBpbiBteSB0ZXN0cyBpbnRvIGEgc2luZ2xlDQpETUEgc2VnbWVudCBvbiBlYWNoIHNpZGUuIElu
-IHRoYXQgY2FzZSwgRENCTSBhbHJlYWR5IHN1Ym1pdHMgYSBzaW5nbGUgbWVtY3B5DQp0cmFuc2Fj
-dGlvbiB3aXRob3V0IHJlcXVpcmluZyBtZW1jcHlfc2cuDQoNClNvLCBGb3IgU0RYSSwgSSBhZ3Jl
-ZSB0aGF0IHRoZSBhZGRpdGlvbmFsIGNvbXBsZXhpdHkgb2YgbWVtY3B5X3NnIGlzIGRpZmZpY3Vs
-dA0KdG8ganVzdGlmeSBhdCB0aGlzIHBvaW50Lg0KDQo+IEkgd291bGQgYXQgbGVhc3Qgd2FudCB0
-byBlc3RhYmxpc2ggaG93IHRvIGhhbmRsZSBsYXJnZSB0cmFuc2FjdGlvbnMNCj4gd2l0aG91dCBz
-dGFydmluZyBvdGhlciBjbGllbnRzLCBob3cvd2hldGhlciB0byBjb21tdW5pY2F0ZSB0cmFuc2Fj
-dGlvbg0KPiBzaXplIGxpbWl0cyB0byBjbGllbnRzLCBhbmQgZXhwZWN0ZWQgYmVoYXZpb3IgZm9y
-IHBhcnRpYWxseSBzdWNjZXNzZnVsDQo+IHRyYW5zYWN0aW9ucy4NCg0KSSB0aGluayB0aGUgcHJv
-dmlkZXIgc2hvdWxkIGJlIGFibGUgdG8gY29tbXVuaWNhdGUgaXRzIGxpbWl0cywgYW5kIHRoZQ0K
-Y2xpZW50IHNob3VsZCBzdWJtaXQgYm91bmRlZCB0cmFuc2FjdGlvbnMuIERDQk0gdHJhc2FjdGlv
-biBpcyBjb25zdHJhaW5lZA0KYnkgTlJfTUFYX0JBVENIRURfTUlHUkFUSU9OICg9IDUxMiBiYXNl
-IHBhZ2VzIGJ5IGRlZmF1bHQgY3VycmVudGx5KSwgc28NCnRoaXMgd2lsbCBub3Qgc3RhcnZlIG90
-aGVycywgYnV0IHNvbWUgbGltaXQgaXMgZ29vZCBmb3IgYW55IG90aGVyIG1pcy0NCmNvbmZpZ3Vy
-ZWQgY2xpZW50cy4NCg0KRm9yIG1pZ3JhdGlvbiwgYSBmYWlsZWQgdHJhbnNhY3Rpb24gY2FuIGxl
-YXZlIHRoZSBhZmZlY3RlZCBkZXN0aW5hdGlvbnMNCnVubWFya2VkIGFuZCBmYWxsIGJhY2sgdG8g
-Q1BVIGNvcHkgb24gZmFpbHVyZS4gV2UgZG8gbm90IG5lZWQgcGFydGlhbC0NCnN1Y2Nlc3MgcmVw
-b3J0aW5nIGZvciBjb3JyZWN0bmVzcyBhbmQgcGVyLWRlc2NyaXB0b3IgcmVzdWx0IGlzIGVub3Vn
-aC4NCg0KVGhhbmtzLA0KU2hpdmFuaw0K
+On 12/21/26 1:32 PM, Andrew Morton wrote:
+> On Sun, 20 Dec 2026 21:38:56 +0800 Julian Sun <sunjunchao@bytedance.com> wrote:
+> 
+>> Commit 4bb6dc79d987 ("migrate_pages: avoid blocking for IO in
+>> MIGRATE_SYNC_LIGHT") made buffer_migrate_lock_buffers() skip blocking
+>> on !buffer_uptodate(bh) buffers in MIGRATE_SYNC_LIGHT mode to avoid
+>> stalling on read I/O.
+>>
+>> However, dirty buffers undergoing writeback or journal commit still
+>> have BH_Uptodate set, and buffer_head has no separate writeback flag
+>> (BH_Lock itself is held across write I/O).  As a result,
+>> MIGRATE_SYNC_LIGHT callers such as kcompactd can still block
+>> indefinitely in lock_buffer(bh) when writeback or jbd2 commit stalls on
+>> slow storage.
+>>
+>> In production, we have observed over 100 hosts where kcompactd
+>> (proactive compaction and kcompactd_do_work) triggered hung task
+>> warnings waiting in buffer_migrate_lock_buffers() -> lock_buffer(bh)
+>> (median >600s, with stalls exceeding 24 hours), overwhelmingly
+>> co-occurring with slow writeback or jbd2 commit stalls.
+> 
+> 24 hours in a call to lock_buffer()?  Observed behavior in production? 
+> Yikes, migration is an innocent victim here.
+
+Thank you for the list, and you are right -- migration is an innocent
+victim here.
+
+On the 5.15 production kernel where these >24h stalls were observed,
+none of those fixes have been backported yet (some of them are already
+backported to our newer kernel branches).
+
+To confirm this is not just a 5.15 artifact, I reproduced it on
+unmodified v7.4-rc7 using ext4 on a RAM-backed null_blk with a 2s
+synthetic I/O delay (completion_nsec=2000000000), continuous metadata
+updates + sync, and vm.compaction_proactiveness=100:
+
+- Unpatched v7.4-rc7: even with only a 2s I/O delay, kcompactd0 blocked
+  continuously in buffer_migrate_lock_buffers() -> lock_buffer(bh) for
+  4-10+ seconds across slow buffer writes:
+
+    __buffer_migrate_folio+0x263/0x2d0
+    migrate_folio_move+0x155/0x480
+    migrate_pages_batch+0x808/0xbe0
+    migrate_pages_sync+0x190/0x240
+    migrate_pages+0x2c6/0x4a0
+    compact_zone+0x302/0x6a0
+    compact_node+0xb6/0x130
+    kcompactd+0x25c/0x3f0
+
+- Patched v7.4-rc7: no stalls observed.
+
+Because lock_buffer(bh) waits unconditionally for I/O completion, the
+stall duration is unbounded and scales directly with the underlying
+storage latency (well beyond the tens-of-milliseconds limit that commit
+4bb6dc79d987 aimed to enforce for MIGRATE_SYNC_LIGHT).
+
+Right now mainline has an asymmetry in MIGRATE_SYNC_LIGHT:
+- Read I/O on a buffer_head (!buffer_uptodate(bh)): skipped.
+- Folio writeback (PG_writeback): skipped.
+- Buffer writeback / jbd2 checkpoint (BH_Lock held while BH_Uptodate
+  is already set and PG_writeback is not set): still blocks
+  unconditionally in lock_buffer(bh).
+
+If this looks reasonable, I am happy to send a v2 clarifying the 5.15
+context and including the v7.4-rc7 reproduction results.
+> 
+> There are a spectacular number of possible fixes for jbd2 stalls in
+> flight (below).  Do your servers have the appropriate ones in place? 
+> If so, do you have any theories about why this is happening?
+> 
+> No opinions on your migration workaround but please let's get a handle
+> on the cause of these stalls before deciding whether we should
+> implement mitigations.
+> 
+> 
+> I/O priority of journal and metadata writes, and blk-throttle:
+> 
+>   6a3afb6ac6df ("jbd2: increase the journal IO's priority"), v6.7.
+>   ac1e21bd8c88 ("jbd2: increase IO priority for writing revoke
+>       records"), v6.13.
+>   0f3b05c1215 ("jbd2: increase IO priority of checkpoint"), v6.18.
+>       Yours.  Checkpoint is the write which holds the buffer lock
+>       kcompactd waits on.
+>   46e75c56dfe ("ext4: increase IO priority of fastcommit"), v6.18.
+>       Yours.
+>   86e07d4b9b0 ("ext4: temporarily elevate commit thread priority"),
+>       v6.16.
+>   29390bb5661d ("blk-throttle: support prioritized processing of
+>       metadata"), v6.12.
+>   a9fc8868b35 ("blk-throttle: don't take carryover for prioritized
+>       processing of metadata"), v6.15.
+>   6235ea3f8b8 ("blk-throttle: schedule parent dispatch in
+>       tg_flush_bios()"), v7.2.
+>   919b5139bd1 ("block: flush all throttled bios when deleting the
+>       cgroup"), v6.13.
+> 
+> Lock inversions against the block device folio lock:
+> 
+>   981fcc5674e6 ("jbd2: fix deadlock in jbd2_journal_cancel_revoke()"),
+>       v7.1; also 6.12.86, 6.18.27 and 7.0.4.  Needed by every kernel
+>       which has f76d4c28a46a ("fs/jbd2: use sleeping version of
+>       __find_get_block()"), that is v6.15 and later and 6.12.31 and
+>       later.
+>   bb94c7a5d31b ("ext4: avoid buffer/folio lock inversion in
+>       __ext4_get_inode_loc()"), after v7.3.
+>   2e6506e1c4e ("mm/migrate: fix deadlock in migrate_pages_batch() on
+>       large folios"), v6.11.  Large folios only.
+> 
+> Other jbd2 hangs and loops, less likely to be the cause:
+> 
+>   9d98cf46322 ("jbd2: prevent softlockup in jbd2_log_do_checkpoint()"),
+>       v6.17.
+>   27ba5b67312 ("jbd2: avoid infinite transaction commit loop"),
+>       v6.11.
+
+Thanks,
+-- 
+Julian Sun <sunjunchao@bytedance.com>
 
