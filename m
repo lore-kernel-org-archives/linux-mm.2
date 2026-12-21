@@ -1,107 +1,109 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D3DB560B56FE
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 17:38:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 61C53613D2E4
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 17:38:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHHWqcnJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnwfPVzr
 Received: by kanga.kvack.org (Postfix)
-	id E6C166B05B4; Mon, 21 Dec 2026 12:38:10 -0500 (EST)
+	id 740076B05B7; Mon, 21 Dec 2026 12:38:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E42E46B05B7; Mon, 21 Dec 2026 12:38:10 -0500 (EST)
+	id 717286B05B8; Mon, 21 Dec 2026 12:38:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D323C6B05B8; Mon, 21 Dec 2026 12:38:10 -0500 (EST)
+	id 5DF816B05B9; Mon, 21 Dec 2026 12:38:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id A84C96B05B4
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 12:38:10 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 2E72E14169F
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:38:10 +0000 (UTC)
-X-FDA: 85568698740.18.8DB5144
+	by kanga.kvack.org (Postfix) with ESMTP id E2EC56B05B7
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 12:38:16 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 581A814169C
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:38:16 +0000 (UTC)
+X-FDA: 85568698992.15.C53C0AE
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 4938E1C000F
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:38:08 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FHHWqcnJ;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of sashal@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashal@kernel.org
+	by imf24.hostedemail.com (Postfix) with ESMTP id 82C62180013
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:38:14 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BnwfPVzr;
+	spf=pass (imf24.hostedemail.com: domain of sashal@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashal@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797874688;
-	b=SS67210fDw/Warxq8NJLdqG4TLdm9YokG1QN3zEGGuJQkXYXZau2u9fqA/Z2uRpXneXpE1
-	UN/5juTxdAcKZih6Az6V3zBFJEnRwVOVR937skz9JegzLMd12bmz+wt9bj6ri35i1b+dHA
-	2aQFfxXyOQcYf8g6xhmR1Zd3qF8C+yw=
+	t=1797874694;
+	b=p4zLFwWcK7b6FaXmTIysuF5PEgZ/Iv9zK4TS+Mcm9Xk3s5GQbMa0S3YVFP9WqksDk06k4Z
+	qpIAO7JmTdvT3WpnPRixjUvA4DBH1jATsE1SC2BOgZWFxrIt9bhmnnlB9xqS5ipadh2ooF
+	Cs0X9WW33aMNUMqradH5NW/jlN4lI0A=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797874688;
+	s=arc-20220608; t=1797874694;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=L4F80McIoXuvbzqDQf/W1viofFeMx/EBB6kceBrMayo=;
-	b=40q7rd9/fnh6vihgTWizZRig7MDfWpH31Jt5vqer2wplqEiLCYiJHTfpEGCidESPTyxwuC
-	yFvirdGzmmLf4yHk1Jps1iq6J66QW9AdQZho0wGlWYG9Kxg+bH8qjBDDTI/RR8AcY4DdBC
-	X33cp5AA4sEKyjmGchi+Mo299uNlsVk=
+	bh=ltlN+1bB2JCU6OJ/Rc/6QpRghQzhFSIx3MwQD+ihwps=;
+	b=6TJqXPYLcq44uRFA9nmno+q+Xu9AEEx1HXYS7+bTZT/+Yd83VhIH38MUXNwNisg1lEvvPD
+	DDiD9Sj1qjfyWubrecGo6YMXRnxrOUG60giRAGdriqArAPupvdmfLV8yZ6j9vUxH94BaeR
+	8deWq1lCKBtd7GUEGmoYtXYhvPHPKGY=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FHHWqcnJ;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of sashal@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashal@kernel.org
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BnwfPVzr;
+	spf=pass (imf24.hostedemail.com: domain of sashal@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashal@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6C1F74569B;
-	Mon, 21 Dec 2026 17:38:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA3711F000E7;
-	Mon, 21 Dec 2026 17:38:05 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id CAD35448FE;
+	Mon, 21 Dec 2026 17:38:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B85A1F008B3;
+	Mon, 21 Dec 2026 17:38:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874687;
-	bh=L4F80McIoXuvbzqDQf/W1viofFeMx/EBB6kceBrMayo=;
+	s=k20260515; t=1797874693;
+	bh=ltlN+1bB2JCU6OJ/Rc/6QpRghQzhFSIx3MwQD+ihwps=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FHHWqcnJUkHtBTZ/ktH3BY4TOYOoUJZo5oEDLXtwo1MfYm/+CcWv7YrvRMdoUJbPw
-	 lTBUDd5YOPZbdd28B9oFIlG+SHTTCjwK5UG58q6GWgrnIYHzHzUIMbI4gkZZXvI7Cm
-	 g/qUe6DvhBWGE7eOmHiS43XRoxdeJn2tC9HOapr+uasItaqY79NRudD3+sJsMuePvk
-	 KlISzzps/0YrGbdzw7ZOt+8Wut/mJE8N/GoaQXG/bXZfjkR/ErJH/zSPvqRA91OERJ
-	 quo7INqxM/4k/ePJV9OsrsEP5hxf4FZUJnN1eRE8DGfl5pZ0PVEl5/c7cLNW+uw4D6
-	 0H3V8L9hiBftg==
+	b=BnwfPVzrjoykVuNl3WklAZ6S5+PouikuiidRAr1lw8kaIikvXq6PA799LPAH5ESPH
+	 esQ1GXOvT5jgcDBnbH3CkNEJutl4ETL4JKucodFK8A1RwxgWyvAuYSIaBqPAbW6WpG
+	 tIv4t3sSr+2b+2vSKkpPrMpi7VQIf5Fb2Ud5QEFFqhavo/8P/Gq4c/YG6AO5QMDvpr
+	 T5XAVMkNfkEfUXIcneIYyfkJ4OWWK98xIlMmrnCDhVZ2RxVpJ6aFWQGPBkznC0u8SK
+	 CEvDUzD73VthbvyofweCWyVMY84L+7AK2+lc66XQ2ISJalhJlOooBVEdyAylhF/Icq
+	 oWC1lNDMq1cyw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Konstantin Khorenko <khorenko@virtuozzo.com>,
+Cc: Sasha Levin <sashal@kernel.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
 	Tejun Heo <tj@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
-	lizefan.x@bytedance.com,
 	hannes@cmpxchg.org,
-	shuah@kernel.org,
 	mhocko@kernel.org,
 	roman.gushchin@linux.dev,
 	shakeelb@google.com,
+	lizefan.x@bytedance.com,
+	shuah@kernel.org,
 	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
 	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: [PATCH AUTOSEL 7.3] selftests: cgroup: make test_memcg_sock check flushed sock stats
-Date: Mon, 21 Dec 2026 12:02:01 -0500
-Message-ID: <20261221171316.1184659-806-sashal@kernel.org>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] selftests: memcg: Don't close an uninitialized fd
+Date: Mon, 21 Dec 2026 12:02:04 -0500
+Message-ID: <20261221171316.1184659-809-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam11
+X-Stat-Signature: radfas9co7a7uj5wyeo5huriyp6wj8dn
 X-Rspam-User:
-X-Stat-Signature: wypge999jxgigqtxogori3zu4coxpk7w
+X-Rspamd-Queue-Id: 82C62180013
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 4938E1C000F
-X-HE-Tag: 1797874688-556472
-X-HE-Meta: U2FsdGVkX18YJJIonNsxeUQAG0RyyXl6WL4pI25cGjGNZXglNS4qHpeEla1Rh13G4Td1Qa/COoG3DdXZ9mgHVv7gSOfMpnWztk2UuBtPCUoVCqPNqSXpgaAm1eFdPHJSge6pVsbAzVb93CtY2HMaE+JrjHrEWgPFIe9+WNL9qlrhi0ZNQn6IDwHEEusHZQHDFoKeZvWgLdWGBt9VwUJGEggcQ9CdYbbnOs+PjEH3TCX4SQTGMSReTivpmgC/P5FbJgr1GnHvRUMCpym2SfHDlyPJucTkfKRBcX+cy1OHToFnEEt2G/YE+uUMCpySEOTu+F5DvHgFxrrOotQO1MoMCGsZ3cXEV4sOsDQeiZQgHxwQOAwNAu2HQ171VgyrSsGuh3Isx0qTGEkRrPQGuR1g58fWnphCvK+mnossQG/ZlA0x1KimPaQMjFclUP+4dBMypZyIEI4/Nx7B2VM+6nZz7VOidC23ZdKrhx38+4AAVa36pBax0++JFmKsIVGKgrRmnxhEEIADAMSuYwpq5t4BoPD2i8ZnqjPWDIZzQ53E0A/pKj35bVq5hYl3kB8LURXhKzTf1Con6NkZhumq0Oxp6DPxzUaVuWTGnXCE4w6AlVIs5uIl2klG7Thwgv+8INVbDPMAxjs9X60cQDKBBPBoz+uxKVB4gVM2FDKliGR32qhUM+RtBXCSnxovQPT832CTGShOZX9FhJ4Uj5Oqya8G9hK0/26gWLTPr46iLS/TIjHUXcrwuVCKVy/nWXn2rmumH7b6mve5u2rifoAetzq+KzDa67aG/UEWh6kd1Tegoob1U1V8Mk3iITTdKBjapE6Zqc7/LrIwDSG08qEwZqc3Tn9u9PhEI8OM9qefUjRFz+JLVYYKgE3l+MogKYcVtmAVPEcZhVPdK0Psz6RGhL3vTJQS4SkR7CYISSvM/1oCcZSjEUzQ4gpIyzJCxWHa4Idk2mmCUgkeN9d22rpFLzl
- SBySQOmE
- 4guWAaXfL+78zFnhqJj5h+DooUfcG8FSzvon9Mdr2v6lL/XmYiaCcVrpH66XtX379vPeIxpbLp83LNUTlbto6/DLUZn/7bE2yZxF9Kj4UYHmt63E0KctwChR+yskVSzDIz9NknejVAoPnprVczdH8SpuZ2aQEJLBCzPJMHTE8fG0hqkxqVXCGPxgsfnIpWWu5QaiYizvVTArtZS8RMJyLTQqrx5VX0Tdx/sWkDWmE9uBVFVx4DF+eP1Ju/BUNjhwdCyLh7hRUkV2Ymihosc5qFG6bXoLaoRO0txFce2xNllvvDLbRcjteiR1r7yqNg6GlY2zsI8CwHLg9gV/BnMPSIXeEV1Peu+n7t7RzJrwKpR0t9Ju2BPBW0pzb3nDQa3dZdPyyOGHaBAZLmasXNb/74qJof2y+xDFUBfUlEc0YY5DaHNjtZTKkx9albh3s9c2O6Jk58nggzGBUp1L+v3G7/+DmBlVfa3K+V3X3L8bSD2FCMkkmWFe2zag6wn+8FCKeShrc+xTn7TXSHNZRIROUFAWrVAmeyx6OKXPITQ18PUM0PnCsrZdgSK0G2p8AxCx54u5I57vgHrkHAhE3M54V/1j8S4mqwHZMQzYLzhh81rXq/YBV/7gKzNBpYlkvvLUEpdJrNHU5J02IWue9LskW/Tm1AQ==
+X-HE-Tag: 1797874694-61552
+X-HE-Meta: U2FsdGVkX19r8woHBAzlHgF+B9bvmeaRuLnsgem86v6ApdJOKurQc66txshRYhHCFUsuuv685wVJGqRYY93LuDmXSmiKe49pKj2HrEPI9cT7dNGKco6zHzHwFqGlskX4gWquNLuGylkAuhZFbFUME1Wi/ck008/WQEarEhWwZ3blEViLsovEfGLJzkat9Exw4aNqTW7iLHnZvFm522wvfjiTZk6iaGTrEzY+KmPv7xZMvixO6TIwED1phbYLTGL+rL+sEyCCjDb4R9XqgpiwSO+pXKuUAAQ8H29a/Ezp4ytc1TAS+z+EeQ2A8CcnAYeXYk6ENjEgtWSR+El3+8mV0hFTLYUYEvKbTpAu8dxV5Aa8qeiT0auo8qSeriHDfziIus/wvblOTFJ4MQCwxQiXoBrCISvjZW8sNcUuZqWk+IM2UM0pWvCSEIb75dmVUpbVK5vSySvvtobTk3bQKSFy4nvYcb6r/JtUqlQU2HNl5z5k5Hk8bTHuEACv8mt360r7+5KFeY5XKqI9erhuC3sPoQ/rKUL/1YblFWSeNF0lr4qzWnvcJNvHGtMAq4aYoNgOrRw2X0TL901R108w/gZGJ7mqsBLWES9g8oPH0pwcTnsBPHPtZN3RrbsqkyKwKdrkXWPTJULWEtxuUvamxKLtvMdf/m4sWQjfltRaQl7cUwhmeLCJNrNMipgbiak6pc5EfpLfLv/UB4Ng1KyB6+oQrN6uCAP9ZjzIzK37QKstN5m0z+OTBs4NyrAbQ6OHCsaNxEWmJF+UKNhXbqfivwwAxpJt/TsU1YmSUqpHCAzSHmQRAVz4syLE1vuW/pv2kaMFy5aVNnt4KcDgKVcoWHwMWqWSt59Y6HECpWkt02yj7vXbeMFSM46LUoEw6JhMW+2NuVMmpj320J2f9s2O4HAZEfNMcsSB1s4RIGQtXWkXxredp0yUJjBEIOl02/AUYFpQykRWQ522Wf2k72YDkh/
+ AMkBkt8W
+ UFVJsET4NhdCqNSEAlnfnI7Rw2/HAccE3iUw4KzKctTy5WQS4LZlLAzavEWUxrj9rhnre/jVelm8AmBI39wtg5GAyOU5OxJcP34jETWR+6kJgS+3C8M15vcyuDB1mUcTZPiNPiVg8vaP5RQ6s0+5aFtxoZTONiSfJYJXngPAmJU/7dzTqxZ6H0gmFTouT5iYW3TkOezwfTuaYxuz2+YAHotsPdxXmJkt8Sm4h5oAonIStwilS3Drc6NUGps6YBcx4A+OaLQIuc7CcRH3cN7mL07jnJrIMZ4MRaZIvlc7uYgR2keQv8ugM3AC6c7/qguQVxbvwgcEjoayPVAi6HO3LRvaqN5tgT9MWrOWx1Yv2G5pNPlOFQ6WLDjEAMiuTX5MJVMRX9aCiItCdQzn6Qb9KAi1BYL9Hk0TYeLCyZCK9bWKxT+LzUsoUfCDeI4/2kEkxR0N4FACaDR/m77zBHxmQPn0sfRq5FmtiLj2HpdSzqHyRdtgsiCHtQfXdOb7ViTiXPtzkpycMHkLGY65iL0fIycVo5ctWMq+t2pNeanCItDNCTCIBpGEvk5SWQTRvBqCl1BPImfTryEVt0nd4ss4B5Mu02hSAs4Crukv7OvS6AatMZzcxrNgnYrLt5WGKFI5i+TQlsGwR46P2NfzXrnp5g4b2+ofHllcbtrV8jPhl0/u2Mg13EGGjo8xaBA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,419 +112,239 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Konstantin Khorenko <khorenko@virtuozzo.com>
+[ Upstream commit 61c77b323c8da2ba6a35a4e50019e5f31f8729b8 ]
 
-[ Upstream commit eb69e955de7bdea6aa932fc4cce413ca439a4a5d ]
+test_memcg_inotify_delete_file() and test_memcg_inotify_delete_dir()
+jump to cleanup before the inotify fd is created when cg_name() or
+cg_create() fails, and cleanup then closes whatever fd holds:
 
-test_memcg_sock compares memory.current with the "sock " entry of
-memory.stat. memory.current changes at charge time, "sock " only when
-the memcg stats are flushed: by a memory.stat read once enough updates
-are pending (MEMCG_CHARGE_BATCH per online CPU), or by a periodic,
-deferrable worker. Nothing in the test makes sure a flush happens:
+  test_memcontrol.c:1685:6: warning: variable 'fd' is used uninitialized whenever 'if' condition is true [-Wsometimes-uninitialized]
 
-- tcp_client() takes 16 readings right after connect(). If no flush
-  lands among them, "sock " reads 0, and the test either passes on
-  0 == 0 without checking anything or, once memory.current shows the
-  first charge, cannot pass any more and fails:
-
-    not ok 11 test_memcg_sock
-
-- The final check waits 3 seconds for "sock " to drop to 0, counting on
-  the deferrable worker, which can run later than that on an idle
-  machine.
-
-Make the test cause the flushes instead of waiting for them. Every page
-of socket or anonymous memory that comes and goes in the cgroup counts
-towards the flush threshold, and MEMCG_FLUSH_BYTES (twice the vmstat error
-test_kmem allows for) is enough to cross it. After that much, either
-another flush has reset the count or the next memory.stat read flushes.
-
-- tcp_client() sets a small receive buffer before it connects. Only
-  the server's socket is charged to the test cgroup, and with a large
-  receive window its data moves straight on to the client; with few
-  CPUs the client then drains it between reads and "sock " stays near 0.
-  A small window keeps the data queued in the server's socket.
-- tcp_client() then keeps reading, comparing after every read, until
-  "sock " is nonzero and matches memory.current, for up to four times
-  MEMCG_FLUSH_BYTES. A comparison can still miss after a flush: one
-  that came midway leaves "sock " behind, and memory.current also holds
-  the per-CPU charge stock. The budget leaves room for several flushes.
-- After the server has exited, the test allocates and frees
-  MEMCG_FLUSH_BYTES of anonymous memory in the cgroup and reads "sock ",
-  for up to three rounds until it reads 0. The socket memory is
-  uncharged before the first round, so any flush that has gone through
-  all CPUs since sees "sock " at 0. A flush still running in parallel
-  can reset the count before it reaches the CPU that did the uncharge,
-  and the read then misses the uncharge. That flush only has to finish
-  its walk over the CPUs for the next read to see it, and each round
-  gives it the time of another allocation. Three rounds are a margin for
-  a flusher that gets rescheduled midway, not a guarantee: nothing
-  bounds how long it can be held up.
-
-MEMCG_CHARGE_BATCH goes to cgroup_util.h, and test_kmem's
-MAX_VMSTAT_ERROR uses it too.
+Initialize fd to -1.
 
 Assisted-by: LLM
-Signed-off-by: Konstantin Khorenko <khorenko@virtuozzo.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+Acked-by: Michal Koutný <mkoutny@suse.com>
+Reviewed-by: T.J. Mercier <tjmercier@google.com>
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
 Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Summary
+# Should 61c77b323c8da ("selftests: memcg: Don't close an uninitialized
+fd") go into v7.3.6?
 
-I'd backport this to 7.3.y. It only touches the cgroup selftests, so it
-can't break the kernel. It fixes a test in this tree that fails now and
-then and often passes without checking anything. The author measured
-that on a kernel from just before v7.3 (v7.3-rc7~11). The case against:
-it fixes no kernel bug, it went to for-7.4 with no stable Cc, and an
-earlier fix for the same flakiness (6360d444ae32) never reached 6.18.y.
+Yes. It is a 2-line, selftest-only fix. It removes a clang warning and a
+real bug in the test's cleanup path. The buggy tests are in this tree
+and the patch applies cleanly. The benefit is small and the risk is
+close to zero.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject:** Record: `selftests: cgroup:`, verb "make … check". It
-  makes test_memcg_sock compare memory.current with memory.stat "sock "
-  only after the stats have been flushed.
-- **1.2 Tags:** Record: `Assisted-by: LLM`, SoB from Konstantin Khorenko
-  (author), SoB from Tejun Heo (cgroup maintainer). There is no
-  Reported-by, Tested-by, Reviewed-by, Link, Fixes or stable Cc.
-- **1.3 Body:** Record:
-  - memory.current changes when memory is charged, but "sock " only
-    changes when memcg stats are flushed. The test never makes a flush
-    happen.
-  - `tcp_client()` takes 16 readings right after connect(). It either
-    passes vacuously on 0 == 0, or fails with `not ok 11
-    test_memcg_sock` once memory.current shows the charge.
-  - The final 3-second poll relies on a deferrable worker that can run
-    later than that on an idle machine.
-  - The fix makes the test cause the flushes itself: a small SO_RCVBUF,
-    reading up to 4×MEMCG_FLUSH_BYTES, and up to three rounds of anon
-    alloc/free before the final read.
-- **1.4 Hidden fix?** Record: it plainly fixes the test. It does not fix
-  the kernel.
+- **1.1 Subject.** Record: [selftests: memcg] [Don't (= avoid)] [stop
+  the inotify tests from closing an uninitialized fd]
+- **1.2 Tags.** Record: Assisted-by: LLM; author SoB Sasha Levin; Acked-
+  by Michal Koutný; Reviewed-by T.J. Mercier, who wrote the tests;
+  Acked-by Shakeel Butt (memcg maintainer); SoB Tejun Heo (cgroup
+  maintainer). There is no Reported-by, Link or Cc: stable. The
+  submitted version had `Fixes: 2de27980e1d46` and Tejun dropped it when
+  applying (see 4.1).
+- **1.3 Body.** Record: In both functions, a failure in `cg_name()` or
+  `cg_create()` jumps to `cleanup:`. That label runs `if (fd >= 0)
+  close(fd)` with `fd` never set. Clang reports `-Wsometimes-
+  uninitialized`.
+- **1.4 Hidden fix?** Record: No, it says plainly what it fixes: an
+  uninitialized variable plus a compiler warning.
 
-## Phase 2: Diff
+## Phase 2: The diff
 
-- **2.1 Changes:** Record:
-  - `cgroup_util.h`: adds `MEMCG_CHARGE_BATCH 64` (+3 lines).
-  - `test_kmem.c`: `MAX_VMSTAT_ERROR` uses the new macro instead of a
-    literal 64 (1 line changed).
-  - `test_memcontrol.c`: `tcp_client()` and `test_memcg_sock()` change
-    (about +30/−20).
-  - It is selftests only, about 60 lines in total.
-- **2.2 Flow change:** Record:
-  - Reads are now limited by a byte budget instead of a fixed 16
-    retries, and a pass needs `sock > 0`.
-  - The client socket gets SO_RCVBUF = 64K before connect().
-  - The final poll (`cg_read_key_long_poll`, 30×100 ms) becomes up to
-    three rounds of `alloc_anon(MEMCG_FLUSH_BYTES)` followed by a read
-    of "sock ".
-- **2.3 Mechanism:** Record: the test was flaky because of timing. The
-  new code crosses `memcg_vmstats_needs_flush()`'s threshold on purpose,
-  so a memory.stat read flushes. It also stops vacuous 0 == 0 passes.
-- **2.4 Quality:** Record:
-  - The kernel side is untouched, so no kernel regression is possible.
-  - The test itself could still fail in a new way. The author says three
-    rounds is "a margin, not a guarantee".
-  - On machines with many CPUs and 64K pages, MEMCG_FLUSH_BYTES gets
-    large. Mainline has the same behaviour.
+- **2.1** Record: One file,
+  `tools/testing/selftests/cgroup/test_memcontrol.c`, 2 lines changed.
+  It touches `test_memcg_inotify_delete_file()` and
+  `test_memcg_inotify_delete_dir()`. Scope is a surgical change to a
+  single file.
+- **2.2** Record:
+  - Before: `int fd, wd;` with `fd` left uninitialized. An early `goto
+    cleanup` makes `close()` act on stack garbage. If the garbage is ≥
+    0, the test closes an fd it never opened, which could even be
+    stdout.
+  - After: `fd = -1`, so the `fd >= 0` guard skips the `close()`.
+- **2.3** Record: An initialization bug: an uninitialized local used in
+  an error path, which is undefined behavior.
+- **2.4** Record: The fix is obviously correct. It matches what other
+  functions in the same file already do (`fd = -1` at lines 775 and
+  930). It cannot cause a regression.
 
 ## Phase 3: Git history
 
-- **3.1 Blame:** Record:
-  - The tcp_client/test_memcg_sock base comes from 5f8f019380b8 (v4.18).
-  - The `sock_post` poll comes from 6360d444ae32 ("make test_memcg_sock
-    robust against delayed sock stats", v6.19). Both are in this tree.
-- **3.2 Fixes tag:** Record: there is none.
-- **3.3 Related changes:** Record: this is patch 2/2. Patch 1/2 is
-  216a983640bce ("skip test_memcg_sock under cgroup.memory=nosocket"),
-  which is not in 7.3.6. Patch 2/2's context includes the
-  `memcg_sockets_disabled()` call that 1/2 adds.
-- **3.4 Author:** Record: Konstantin Khorenko (Virtuozzo) is a
-  contributor, not a maintainer. Tejun applied the patch.
-- **3.5 Dependencies:** Record:
-  - The patch fails a plain `git apply --check` (context mismatch at the
-    nosocket hunk).
-  - `git apply --check -3` applies all three files cleanly.
-  - It has no functional dependency on 1/2. `alloc_anon()`,
-    `cg_read_key_long()` and `cg_run()` all exist in this tree.
+- **3.1** Record: `git blame` puts both declarations in 2de27980e1d46
+  ("selftests: memcg: Add tests for IN_DELETE_SELF and IN_IGNORED").
+  That commit first shipped in v7.1-rc1 and is an ancestor of v7.3.
+- **3.2** Record: The dropped Fixes: target is 2de27980e1d46, and it is
+  in this tree. No other fix for these two functions landed between it
+  and HEAD.
+- **3.3** Record: Recent history of the file has no prerequisite.
+  0515089418d06 is an older, separate fix (`fd = -1` in
+  `test_memcg_reclaim()`, 2024) and is already in this tree. The patch
+  stands alone.
+- **3.4** Record: The author is the stable maintainer. It was reviewed
+  by the author of the tests and acked by the memcg maintainer.
+- **3.5** Record: No dependencies. `git apply --check` against v7.3.6
+  succeeds.
 
 ## Phase 4: Mailing list
 
-- **4.1 Thread:** Record:
-  - b4 dig found the v1 series "[PATCH 0/2] selftests: cgroup: fix the
-    flaky and vacuous test_memcg_sock" (2026-10-12). There was only one
-    revision.
-  - Tejun replied "Applied 1-2 to cgroup/for-7.4." Nobody objected and
-    nobody asked for stable.
-  - Cover letter data, on a5ebb76233b79 (v7.3-rc7~11), 30 runs each:
+- **4.1** Record: `b4 dig` found the submission at
+  https://patch.msgid.link/20261011223358.2327625-9-sashal@kernel.org, a
+  single version. Tejun replied: "Applied to cgroup/for-7.4 with the
+  subject capitalized and the Fixes tag dropped." He gave no reason.
+  That is a mild signal he did not see it as urgent, but it is not a NAK
+  and says nothing about stable.
+- **4.2** Record: Recipients included the cgroup and memcg maintainers,
+  Shuah Khan, Greg, T.J. Mercier, Amir Goldstein, cgroups@, linux-mm@
+  and linux-kselftest@. Three people gave Ack/Review tags.
+- **4.3** Record: No separate bug report; it was found from the clang
+  warning.
+- **4.4** Record: The message id (`-9-`) suggests a batch, but the patch
+  was sent and applied standalone. It needs nothing else from that
+  batch.
+- **4.5** Record: No stable discussion of this patch was found in the
+  thread.
 
-    | Kernel | Unpatched passes (vacuous) | Patched passes (vacuous) |
-    |---|---|---|
-    | debug | 23/30 (19) | 30/30 (0) |
-    | release | 30/30 (12) | 30/30 (0) |
+## Phase 5: Semantics
 
-    It also passed 30/30 with only 2 CPUs online.
-- **4.2 Recipients:** Record: To Tejun, Michal Koutný, Shakeel Butt and
-  Johannes Weiner. Cc linux-mm, cgroups and linux-kselftest. No
-  Reviewed-by tags were given.
-- **4.3 Bug report:** Record: there is no separate report. The failure
-  data is in the cover letter.
-- **4.4 Related patches:** Record: the series' 1/2 is 216a983640bce. An
-  unrelated, unmerged series ("memcg: Batch mod_memcg_state() for
-  MEMCG_SOCK") has its own test_memcg_sock deflake. That series is not
-  in mainline.
-- **4.5 Stable discussion:** Record: a lore search found nothing about
-  this commit on stable.
+- **5.1–5.3** Record: Only the two test functions change. `cg_name()` is
+  a `malloc`, and `cg_create()` is a `mkdir(cgroup, 0755)`.
+- **5.4** Record: `main()` runs every test in the same process, with no
+  fork. `mkdir` fails with EEXIST when an earlier test leaves
+  `memcg_test_0` behind, or with EACCES when the run lacks permission.
+  Either way, closing a garbage fd can disturb later tests in the same
+  run.
+- **5.5** Record: The sibling tests in this file already use `fd = -1`.
+  This change makes the two inotify tests match.
 
-## Phase 5: Semantic analysis
+## Phase 6: This tree
 
-- **5.1 Functions:** Record: `tcp_client()` and `test_memcg_sock()`,
-  plus the `MAX_VMSTAT_ERROR` macro.
-- **5.2 Callers:** Record: only the test harness calls them
-  (`test_memcontrol`).
-- **5.3 Kernel behaviour the test relies on:** Record:
-  - `memcg_vmstats_needs_flush()` flushes when `stats_updates >
-    MEMCG_CHARGE_BATCH * num_online_cpus()`. `MEMCG_CHARGE_BATCH` is
-    64U, and `memcg_stat_format()` calls `mem_cgroup_flush_stats()`.
-  - This logic is the same in 7.3.6 and origin/master, so the test's
-    assumptions hold here.
-- **5.4 Reachability:** Record: userspace selftest only.
-- **5.5 Similar patterns:** Record: test_kmem's `MAX_VMSTAT_ERROR` uses
-  the same batch reasoning. That is why it is updated here.
-
-## Phase 6: Local tree (v7.3.6)
-
-- **6.1 Code present?** Record: yes. The 16-retry loop,
-  `MEMCG_SOCKSTAT_WAIT_RETRIES` and `cg_read_key_long_poll` are all at
-  the lines the patch changes.
-- **6.2 Backport difficulty:** Record: context-only conflict. A 3-way
-  apply is clean, and taking 216a983640bce first makes a direct apply
-  clean.
-- **6.3 Related fixes here?** Record: only 6360d444ae32, the earlier
-  partial fix.
+- **6.1** Record: The tree is v7.3.6, and both functions still have `int
+  fd, wd;` (lines 1681 and 1726). The bug exists here because it came in
+  with v7.1-rc1.
+- **6.2** Record: Applies cleanly.
+- **6.3** Record: Upstream 61c77b323c8da (first in v7.4-rc1) is not in
+  this tree, and no other fix for these two tests is.
 
 ## Phase 7: Subsystem
 
-- **7.1 Subsystem:** Record: tools/testing/selftests/cgroup, PERIPHERAL
-  (test code).
-- **7.2 Activity:** Record: active. No later fix to test_memcontrol.c
-  appears in mainline up to 7.4-rc5.
+- **7.1** Record: kselftests for cgroup/memcg. PERIPHERAL: test code
+  only, no kernel code.
+- **7.2** Record: The selftests are actively maintained, with many
+  changes in v7.3..v7.4.
 
-## Phase 8: Impact
+## Phase 8: Impact and risk
 
-- **8.1 Who is affected:** Record: anyone running cgroup selftests on
-  7.3.y, such as stable CI and distro validation.
-- **8.2 Trigger:** Record: normal test runs, more often on debug kernels
-  and idle machines.
-- **8.3 Failure mode:** Record: false failures and vacuous passes. The
-  test does not do its job. Severity is LOW–MEDIUM, and it does not
-  affect kernel users.
-- **8.4 Benefit vs. risk:** Record: modest benefit (a reliable test
-  result on stable) against essentially zero kernel risk.
+- **8.1** Record: Affects people who build the cgroup selftests,
+  especially with `LLVM=1` (the warning), and who run `test_memcontrol`
+  (the bug).
+- **8.2** Record: Triggered when `malloc` or `mkdir` fails inside those
+  tests, for example a leftover cgroup or missing permission. It is
+  uncommon.
+- **8.3** Record: Undefined behavior in a test (closing a random fd)
+  plus a compiler warning. Not a build failure, since the Makefile uses
+  `-Wall` without `-Werror`. Severity: LOW.
+- **8.4** Record: Benefit is low (a clean clang build and correct test
+  cleanup). Risk is essentially zero (2 initializers in userspace test
+  code). The trade-off is favorable.
 
 ## Phase 9: Synthesis
 
-- **For:**
-  - It only touches selftests.
-  - The test is in this tree and was shown to fail (and pass vacuously)
-    on a v7.3-rc7-based kernel.
-  - The author measured the fix on that same base.
-  - The kernel flush logic it relies on is the same as mainline.
-  - It applies cleanly with `-3`.
-- **Against:**
-  - It fixes no kernel bug.
-  - It went to for-7.4 rather than the fixes branch.
-  - The earlier similar deflake, 6360d444ae32, is absent from 6.18.y.
-  - About 60 lines of test logic change.
-- **Stable rules:**
-  1. Correct and tested: PASS (author data on a 7.3-rc7 base).
-  2. Real bug: PASS (the test is broken), though it is not a kernel bug.
-  3. Important: FAIL in the strict sense. Selftest fixes are routinely
-     accepted anyway.
-  4. Small: PASS.
-  5. No new features: PASS.
-  6. Applies: PASS with `-3`, or with 216a983640bce.
-- **Exception category:** test fix. It is not formally an exception
-  category, but such fixes are taken regularly.
+**For backporting:**
+- Real undefined behavior in code that exists in this tree.
+- It falls in the build-warning exception.
+- Two lines, reviewed and acked by the memcg maintainers and the author
+  of the tests.
+- Clean apply, no dependencies, and no kernel code touched.
 
-**Backport note:** take 216a983640bce first so the patch applies without
-fuzz, or let `git am -3` resolve the context.
+**Against:**
+- Low severity.
+- The maintainer dropped the Fixes: tag and queued it for 7.4 instead of
+  the 7.3 fixes branch.
+
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS (it is trivially verifiable,
+   matches the file's existing pattern, and has upstream review).
+2. Fixes a real bug: PASS (an uninitialized fd passed to `close()`,
+   flagged by the compiler).
+3. Important issue: FAIL in the crash/corruption sense. It is covered by
+   the build-warning exception instead.
+4. Small and contained: PASS (2 lines).
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS.
+
+**Exception category:** a fix for a compiler warning, in selftests.
+
+**Decision:** This is a harmless, correct fix for code that is in
+v7.3.y, with no regression risk and no dependencies. The dropped Fixes:
+tag is a weak signal against, not a rejection. The tests this fixes ship
+in this tree.
 
 ## Verification
-
-- [Phase 1] Read the full commit eb69e955de7bd on origin/master: SoBs
-  from Khorenko and Tejun, `Assisted-by: LLM`, no other tags.
-- [Phase 2] Read the diff: changes are limited to the three selftest
-  files.
-- [Phase 3] `git blame`: the base is from 5f8f019380b8 (v4.18) and the
-  poll from 6360d444ae32 (next-20251219, v6.19). Both are in this tree.
-- [Phase 3] `merge-base --is-ancestor`: eb69e955de7bd and 216a983640bce
-  are both missing from HEAD.
-- [Phase 3] `git apply --check` fails at the `memcg_sockets_disabled()`
-  context. `git apply --check -3` applies cleanly.
-- [Phase 3] `git log eb69e955de7bd..origin/master` shows no follow-up to
-  test_memcontrol.c.
-- [Phase 4] `b4 dig -a`: one v1 series, 2 patches. Thread mbox: cover
-  letter with the 30-run data, and Tejun's "Applied 1-2 to
-  cgroup/for-7.4" with no stable request.
-- [Phase 4] `git describe --contains a5ebb76233b79` gives v7.3-rc7~11,
-  the base the author tested on.
-- [Phase 4] lei search for test_memcg_sock since 2026-10-01: no stable
-  thread, only this series and the unmerged MEMCG_SOCK batching series.
-- [Phase 5] 7.3.6 `mm/memcontrol.c`: `memcg_vmstats_needs_flush()`
-  threshold is `MEMCG_CHARGE_BATCH * num_online_cpus()`, and
-  `memcg_stat_format()` flushes. The same function exists in
-  origin/master.
-- [Phase 5] `include/linux/memcontrol.h:336` has `MEMCG_CHARGE_BATCH
-  64U`, which matches the userspace copy.
-- [Phase 6] `git describe HEAD` is v7.3.6. The code being changed is at
-  test_memcontrol.c:25, :1336, :1369 and :1462, and test_kmem.c:27.
-- [Phase 6] presence.sh 6360d444ae32 on 6.18: ABSENT, so the earlier
-  deflake was not taken there.
-- UNVERIFIED: I did not run the patched test on 7.3.6 myself; the only
-  evidence it works here is the author's runs on v7.3-rc7~11.
+- [Phase 1] Read the full commit message of 61c77b323c8da on
+  origin/master. The tags are as listed above, with no Fixes, Reported-
+  by or Cc: stable.
+- [Phase 2] Read both functions in v7.3.6 (lines 1677–1765). The
+  `cleanup:` label runs `if (fd >= 0) close(fd)` and `fd` is
+  uninitialized on the `cg_name()`/`cg_create()` failure paths.
+- [Phase 3] `git blame` confirmed lines 1677–1690 come from
+  2de27980e1d46. `git describe --contains` places it in v7.1-rc1, and
+  `merge-base --is-ancestor` confirmed it is in v7.3.
+- [Phase 3] Confirmed 0515089418d06 is a different function
+  (`test_memcg_reclaim`) and is already in this tree.
+- [Phase 3] `merge-base --is-ancestor` showed 61c77b323c8da is not in
+  HEAD and is in v7.4-rc1.
+- [Phase 4] `b4 dig -c` found the submission. The saved thread shows
+  acks from Michal Koutný and Shakeel Butt and a review from T.J.
+  Mercier. Tejun's reply says he applied it to cgroup/for-7.4 "with the
+  subject capitalized and the Fixes tag dropped". No stable mention or
+  objection appears in the thread.
+- [Phase 5] `cg_create()` is `mkdir(cgroup, 0755)` and `cg_name()` is a
+  `malloc`. `main()` runs every test in-process with no fork.
+- [Phase 5] `git grep` showed other functions in the same file already
+  use `fd = -1`.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
+  upstream patch succeeded.
+- [Phase 8] The cgroup selftests Makefile uses `CFLAGS += -Wall
+  -pthread` with no `-Werror`, so this is a warning, not a build break.
+- UNVERIFIED: why Tejun dropped the Fixes: tag (he gave no reason). Also
+  unverified: whether the stack garbage is ≥ 0 in practice on a given
+  compiler, so the actual runtime effect is not demonstrated.
 
 **YES**
 
- .../cgroup/lib/include/cgroup_util.h          |  3 ++
- tools/testing/selftests/cgroup/test_kmem.c    |  2 +-
- .../selftests/cgroup/test_memcontrol.c        | 47 +++++++++++--------
- 3 files changed, 31 insertions(+), 21 deletions(-)
+ tools/testing/selftests/cgroup/test_memcontrol.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/cgroup/lib/include/cgroup_util.h b/tools/testing/selftests/cgroup/lib/include/cgroup_util.h
-index 5d39c709ac7a4..5307f3bf32a09 100644
---- a/tools/testing/selftests/cgroup/lib/include/cgroup_util.h
-+++ b/tools/testing/selftests/cgroup/lib/include/cgroup_util.h
-@@ -21,6 +21,9 @@
- 
- #define DEFAULT_WAIT_INTERVAL_US (100 * 1000) /* 100 ms */
- 
-+/* from include/linux/memcontrol.h, which userspace cannot include */
-+#define MEMCG_CHARGE_BATCH	64
-+
- /*
-  * Checks if two given values differ by less than err% of their sum.
-  */
-diff --git a/tools/testing/selftests/cgroup/test_kmem.c b/tools/testing/selftests/cgroup/test_kmem.c
-index 437f2d35f205e..30af47ad69793 100644
---- a/tools/testing/selftests/cgroup/test_kmem.c
-+++ b/tools/testing/selftests/cgroup/test_kmem.c
-@@ -24,7 +24,7 @@
-  * the maximum discrepancy between charge and vmstat entries is number
-  * of cpus multiplied by 64 pages.
-  */
--#define MAX_VMSTAT_ERROR (sysconf(_SC_PAGESIZE) * 64 * get_nprocs())
-+#define MAX_VMSTAT_ERROR (sysconf(_SC_PAGESIZE) * MEMCG_CHARGE_BATCH * get_nprocs())
- 
- #define KMEM_DEAD_WAIT_RETRIES        80
- 
 diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/testing/selftests/cgroup/test_memcontrol.c
-index 6a969b4366478..eae511655195c 100644
+index 0ed82347044ed..047d487f6dd57 100644
 --- a/tools/testing/selftests/cgroup/test_memcontrol.c
 +++ b/tools/testing/selftests/cgroup/test_memcontrol.c
-@@ -18,11 +18,14 @@
- #include <netdb.h>
- #include <errno.h>
- #include <sys/mman.h>
-+#include <sys/sysinfo.h>
+@@ -1678,7 +1678,7 @@ static int test_memcg_inotify_delete_file(const char *root)
+ {
+ 	int ret = KSFT_FAIL;
+ 	char *memcg = NULL;
+-	int fd, wd;
++	int fd = -1, wd;
  
- #include "kselftest.h"
- #include "cgroup_util.h"
+ 	memcg = cg_name(root, "memcg_test_0");
  
--#define MEMCG_SOCKSTAT_WAIT_RETRIES        30
-+/* enough page updates for a memory.stat read to flush, see MAX_VMSTAT_ERROR in test_kmem.c */
-+#define MEMCG_FLUSH_BYTES	\
-+	(2 * sysconf(_SC_PAGESIZE) * MEMCG_CHARGE_BATCH * get_nprocs())
+@@ -1723,7 +1723,7 @@ static int test_memcg_inotify_delete_dir(const char *root)
+ {
+ 	int ret = KSFT_FAIL;
+ 	char *memcg = NULL;
+-	int fd, wd;
++	int fd = -1, wd;
  
- static bool has_localevents;
- static bool has_recursiveprot;
-@@ -1333,7 +1336,8 @@ static int tcp_client(const char *cgroup, unsigned short port)
- 	const char server[] = "localhost";
- 	struct addrinfo *ai;
- 	char servport[6];
--	int retries = 0x10; /* nice round number */
-+	long budget = 4 * MEMCG_FLUSH_BYTES;
-+	int rcvbuf = 64 * 1024;
- 	int sk, ret;
- 	long allocated;
- 
-@@ -1347,17 +1351,25 @@ static int tcp_client(const char *cgroup, unsigned short port)
- 	if (sk < 0)
- 		goto free_ainfo;
- 
-+	/* keep the data in the server's socket, the one charged to the cgroup */
-+	ret = setsockopt(sk, SOL_SOCKET, SO_RCVBUF, &rcvbuf, sizeof(rcvbuf));
-+	if (ret < 0)
-+		goto close_sk;
-+
- 	ret = connect(sk, ai->ai_addr, ai->ai_addrlen);
- 	if (ret < 0)
- 		goto close_sk;
- 
- 	ret = KSFT_FAIL;
--	while (retries--) {
-+	while (budget > 0) {
- 		uint8_t buf[0x100000];
- 		long current, sock;
-+		ssize_t len;
- 
--		if (read(sk, buf, sizeof(buf)) <= 0)
-+		len = read(sk, buf, sizeof(buf));
-+		if (len <= 0)
- 			goto close_sk;
-+		budget -= len;
- 
- 		current = cg_read_long(cgroup, "memory.current");
- 		sock = cg_read_key_long(cgroup, "memory.stat", "sock ");
-@@ -1366,7 +1378,7 @@ static int tcp_client(const char *cgroup, unsigned short port)
- 			goto close_sk;
- 
- 		/* exclude the memory not related to socket connection */
--		if (values_close(current - allocated, sock, 10)) {
-+		if (sock > 0 && values_close(current - allocated, sock, 10)) {
- 			ret = KSFT_PASS;
- 			break;
- 		}
-@@ -1411,6 +1423,7 @@ static int test_memcg_sock(const char *root)
- 	unsigned short port;
- 	char *memcg;
- 	long sock_post = -1;
-+	int flush_rounds = 3;
- 
- 	if (memcg_sockets_disabled())
- 		return KSFT_SKIP;
-@@ -1468,21 +1481,15 @@ static int test_memcg_sock(const char *root)
- 	if (cg_read_long(memcg, "memory.current") < 0)
- 		goto cleanup;
- 
--	/*
--	 * memory.stat is updated asynchronously via the memcg rstat
--	 * flushing worker, which runs periodically (every 2 seconds,
--	 * see FLUSH_TIME). On a busy system, the "sock " counter may
--	 * stay non-zero for a short period of time after the TCP
--	 * connection is closed and all socket memory has been
--	 * uncharged.
--	 *
--	 * Poll memory.stat for up to 3 seconds (~FLUSH_TIME plus some
--	 * scheduling slack) and require that the "sock " counter
--	 * eventually drops to zero.
--	 */
--	sock_post = cg_read_key_long_poll(memcg, "memory.stat", "sock ", 0,
--					 MEMCG_SOCKSTAT_WAIT_RETRIES,
--					 DEFAULT_WAIT_INTERVAL_US);
-+	/* the uncharge is done, but a flush still walking the CPUs can hide it from a read */
-+	while (flush_rounds--) {
-+		if (cg_run(memcg, alloc_anon, (void *)MEMCG_FLUSH_BYTES))
-+			goto cleanup;
-+
-+		sock_post = cg_read_key_long(memcg, "memory.stat", "sock ");
-+		if (!sock_post)
-+			break;
-+	}
- 	if (sock_post)
- 		goto cleanup;
+ 	memcg = cg_name(root, "memcg_test_0");
  
 -- 
 2.53.0
