@@ -1,145 +1,144 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D0AB1606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 11:49:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F05D0606A332
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 11:53:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ysttqnt6
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zKg05H0o
 Received: by kanga.kvack.org (Postfix)
-	id D38506B05B4; Mon, 21 Dec 2026 06:49:22 -0500 (EST)
+	id 727916B05B1; Mon, 21 Dec 2026 06:53:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D0FB56B05B5; Mon, 21 Dec 2026 06:49:22 -0500 (EST)
+	id 6FFDB6B05B6; Mon, 21 Dec 2026 06:53:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BFF226B05B6; Mon, 21 Dec 2026 06:49:22 -0500 (EST)
+	id 61ADC6B05B7; Mon, 21 Dec 2026 06:53:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 923486B05B4
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 06:49:22 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id F05031A1444
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 11:49:21 +0000 (UTC)
-X-FDA: 85567819722.26.E7A2BB2
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 0E5C31C0014
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 11:49:19 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Ysttqnt6;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D92E86B05B1
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 06:53:55 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 4AC511414FF
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 11:53:55 +0000 (UTC)
+X-FDA: 85567831230.01.FC92FE1
+Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 5514C14000A
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 11:53:53 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=zKg05H0o;
+	spf=pass (imf23.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.221.173 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf21.hostedemail.com: domain of xavier.qyxia@gmail.com designates 209.85.218.44 as permitted sender) smtp.mailfrom=xavier.qyxia@gmail.com;
 	arc=pass ("google.com:s=arc-20260327:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797853760;
-	b=Xs1GbISoMFYPBKDj1UX8lR+3I+qNpLjJAhrBMD24E/tGehXXl1RoL8q7ZYykOKe24/2hLZ
-	pO/VJydta4nwdT+nHxR5qdy7FwX5nv6rw42VoYqwgMLq14PL7OtIdnsDFIk/5Y9eYOJeio
-	1nZPtWkYkZbGhkznjTNPP7trKlS9AYc=
+	t=1797854033;
+	b=22cHD39k7bm6GDRYG7V2ZsGnuZ1O06iynwc1It3oCVdzi3gniC3ucBEYGcBgnpRwnrlu+L
+	RR93oaTK/EqBq84cHU/SLU3LLH7+C8uznMEFKh+GHKy873Wemb84wXbeu3kaso76GNgIRp
+	AxqNfrHnRI601c2JuYzRJKA6ZEcW8Qw=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797853760;
+	s=arc-20220608; t=1797854033;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=3gAC7YPr4ebX6rSuqrTGQLzE+1rA5M5NXwT5EWbWSVQ=;
-	b=2bQuliR6tR4v3K93DWgqJZYSIpoQ8H3cOGkfhGXDWin4CsoxwF6ASeh8uecuVq/hy7eVzU
-	biJzCQx+JolSqp8ZAbCOpK9cOLupktkwrP8LKctUHIJYFYfXStGIl3CtThslmcBlBKJNu4
-	smAfabiKVNvV9eJNrexRVHkMaijc3Jo=
+	bh=jl6ZmpGvgN29aqBLu9yoMCqEqTB+VpkDttU1EuE0W5s=;
+	b=iUwwlsvRsQ3Irf9QMvo3ECzJIM1rUOmim+hEjrHyUa98knZos956udX0ec3bU+DDsIKD/g
+	yDoDL4cylQia8mIEfnW/sisWL1Na9s05aUlj0eq+dnBbJI9klfldeLg4ADQ6nKGNVk9Cmt
+	Ml/wry9LJZZ/6h/w4Tw2DOXS4IswSEA=
 ARC-Authentication-Results: i=2;
-	imf21.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Ysttqnt6;
+	imf23.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=zKg05H0o;
+	spf=pass (imf23.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.221.173 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf21.hostedemail.com: domain of xavier.qyxia@gmail.com designates 209.85.218.44 as permitted sender) smtp.mailfrom=xavier.qyxia@gmail.com;
 	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c55e785b41fso587353566b.2
-        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 03:49:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797853758; cv=none;
+Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5f1da282e4cso31108e0c.0
+        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 03:53:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797854032; cv=none;
         d=google.com; s=arc-20260327;
-        b=mIoitBO5/DmR4TW1S1RBzUDVQg6QOeC0Hvki4uubuJxiIhr9Axxqkvf0SB57+j6Zxs
-         WIr58cTlY8J3qHEd5VGGwX+Cg0pdNocaAA3+1PO2A+AiCGVLxQgn314jdDMq3ttJAVXn
-         iDnXrKZiALMHoL/5575W/XUR/uNurf18b9g60n+RpEo6EJyjSzurt9NgbffrNeZUjX0u
-         3Z2sxJKJ+5fySsrB07V0eDkQCgsJJ97RJgsNJBOcaecp/4W+cimmNjx0+Stb76CQOPLt
-         llnImJn3u+/cAurgx/Oj6NOAL9akYxHTf49ghWaIwKl9avWoyUucFgiPURQsIf8G7/id
-         UwlQ==
+        b=s2JPspoyOnHeZ/NLJPAUVwV5+PHZP3JvnKaSkvZvc/cuHgOCUNrTPCk8AHRxGCMMUF
+         PalvW9eakZUx92JHlTdR96pR39FN5bAjADLEJTlZn4/O99Ekga552fwf05302D+YctOA
+         LbCgf6IenIIpD3npi1X2H2tJmIJembYQZMgh031FWkJ0jrQtdqI2kB7jpE01V5sm9wXD
+         Z/aSZG/nGxMXNETcGP32K2RxKSsqlND5LQFwbD4zWrEP5QcG/PX4QYiGwvQYluHGjbtX
+         gYbYWsNQ4OpGC8U1dgkz75d8j3AivUgw/4HvDR15a1kIAETJS7+njoKSCLcauqe7GuXJ
+         JAWA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=3gAC7YPr4ebX6rSuqrTGQLzE+1rA5M5NXwT5EWbWSVQ=;
-        fh=RF6BMlLLu2v7g5EudnjeM3QjDKeOgqYCozYTXD0nvEU=;
-        b=rXgMJk/P31tu8HF2JBGn2CMJ3PMUgo6DDbC4JSUkJT9mMk1EFPMTOoS9XMBG/kdnSn
-         4L8E4HympCh5wuq/7Oiunh7KPpMEX4v+Bn71MV8zPgtYYe/N6ZXKx5EKRGVKJm1+16Bj
-         LyvihHnO6NsG/IM1rHzC+i0HO9IOBZr0688jgOWg1k/dRYAuuhuNkQW7wh+H5thxjCDI
-         6ognyhWhD/xkt/5dj0hfhS13jukiT6TEikQEEnvt7subiCIw6lWGVefcH5LKa4AhVSxz
-         y93XQmIsZ27P24Qz5m8eGHvn54haGRCUkwPppz1EVKFUDQSSiMgsr5gqv63/cJx8nmS+
-         AADQ==;
+        bh=jl6ZmpGvgN29aqBLu9yoMCqEqTB+VpkDttU1EuE0W5s=;
+        fh=hJWEtz4d3T+LQAtEKMqbeFhhAWXcS3exN5DgJkTSM+Y=;
+        b=WB2gAUKa+rFPHJVabaEKVVatlVL2xS1Gh4S4je6VMLYKNb/j4+5and9kZNUt9R5lzf
+         6pI6N/yO+wtY4qvRV4THElV1ppOnFia7Cv7Q9suQQYiNh7ZHaCHo8C9j7nWER4ijmuTK
+         nG1J3Mmyp0YfanO04EyseRx2vpERJP8upgU3BqrGLDR6UZDTmmyDyuApvid+mf/q63ZA
+         aJSqi7hFyICoZ541/XALZu3qscuczU5nl6BEjQbWg+EbI0V2iclMTaLWUSmw7XXcQenH
+         sWlQL/qKFV863q3N5ROPioJwqVxG1KZ9sdDeEyFpS/Hsivv9ptFh7UQX7g4smuDyxzpT
+         8dcg==;
         darn=kvack.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797853758; x=1798458558; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1797854032; x=1798458832; darn=kvack.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=3gAC7YPr4ebX6rSuqrTGQLzE+1rA5M5NXwT5EWbWSVQ=;
-        b=Ysttqnt620L619gqX7sDkR9clasjf0K/9n2vd85l5auolSbXGnucLK+74rp+xdJhwc
-         p+1ZRStMbauA84M5qTfMn7FQJYwJMD7zRajodw1JVtlUeCeawyhjkCjqhfwIr/oH0xre
-         FNDV+ebIjcOtjs8rtm9NhzM4vxrYuUQO2Ec9e+asxBicEkQxIBW/MGQLC0IXU9zekDsM
-         ZE/+gJ5w47S6W0jLHMVK0OZTEv2Q0YFdbJzIdEbxPaic/tqfJ0f17BS1i7vx9xkqyNFn
-         G+UeoObgXk4WdxrHETZNglPrhnpmksfN6zuJpEbgkqVAAxZvhOR168mJPwXr6FF9Qzr9
-         PiTg==
+        bh=jl6ZmpGvgN29aqBLu9yoMCqEqTB+VpkDttU1EuE0W5s=;
+        b=zKg05H0o9qimKp/EowopXHw0x91Bwbr758Togqi8rAyJ4+i+CfVh4q5Zf192oPdeoZ
+         VGxwUf7031ESMejgoj/1WJ897re/A7A6C09RewbQyUzWzdp7AroUSakqTZ0+70oERWrk
+         pIYDyYcLNSje0aGkM6fLpb8CK+EsVOk3lg9nPMh2leCqRHfK4VYdEAXtboPKjQ6RQ8GB
+         CGQV2RcqnV423659PsyzKcd8vhI/IL+YwL6Q2s3S+JX2m0Qn3UHJaBfdkNzmiRb6wKl8
+         S0CUsZVDtlMeI1m2Pf7XPl+7hszGxSiCPMFHv39n94jVmFpBd/HByVTsqkDa76114zQv
+         WBGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797853758; x=1798458558;
+        d=1e100.net; s=20260707; t=1797854032; x=1798458832;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3gAC7YPr4ebX6rSuqrTGQLzE+1rA5M5NXwT5EWbWSVQ=;
-        b=vuaLpkXhUFWfUtulMJiFsVqFI890ftkyfDaQz1ls/zcTeFxR1WSdrKzPwPAyvjWnIV
-         taFEtyIfxp4DeEOefRKtGHfZyYLYVAEM3I7IZJNshpFYn4Ql5JiSrT2e5685MllVDgiS
-         I8+6UVgReoAFzdj6sMaN1XmnlFTfpsajPCkHqTMi80WLOLlFdp+x6T+rMC2z3UYQk4jw
-         x9081evgbP84IVQmehAravqtk0UasZJQSKYURa5ulNO9GeoZaLU74/rVjTyhIjpw1knO
-         qcdUeub3URG/3dpkDv4kpahrkt2T+/txU4UKJU908/9HOdFEpguao3ozpLub1ll7nGWZ
-         ZcSg==
-X-Forwarded-Encrypted: i=1; AL+hErEJbQWYAUuwJ67OvbvX6Ynlw0anQG3JS2o+Pwm8gHtAk9aRdRuoD0zsFlDDBUcl3myMDJ18pToY+w==@kvack.org
-X-Gm-Message-State: AB4q+uFk21976kpfVWOVU9b0oQev6QHU9zJZNwfngsA85zqZ7KkzE1JW
-	ESy/Can0iqdjQUEblAz7geTkIxT+u+06Pg5wOUJsUOBBwkDmwbM5W7pUMu5CyiEnOuTz33j9psW
-	okBow1dMeATm8JyBK0nj1T72JE9kdTps=
-X-Gm-Gg: AZFdTZckOprxCQSMIKRKCbl83albj/sII+yX5mNpnRNx6I+PDLYfWpUYJ9n3GGnSE0/
-	6xq/8+3jy4YEJJkvMUYNBav+PBf9Nv+xiR49BDR9fJZkilCTqbRa/fJcX9WnRUuYko2fLUmgMAh
-	TGvdea35k0MYqyT8ayrCcy3NQ2B/Y4F5um58S+Jlo/QCOL2kTM14/L2koGSpUCtUegZWhRE/Yt6
-	sQA31aKAiGNPtjCIsSjohhxEj/2zwM90k1IA0pPXjUQiBKF0dk1ES7cI1GzwOfdUOrOP3ySZAS0
-	owubsozFfYrIQNOtVbgVQv+x9TKsq3oaUI6ZO/3osjHK3qaY6y9lCPZcTcHCozI93nKtXbUCRwO
-	BKiLDItqto2nzqZeHSlI0k1YevHhAvWXFerV+btkwHI3f/x8kNZpJhTq2f7HDyg6GiV6fuPGy+g
-	WedLE42VJoOfhrs31UhnGxwVu45Lg9T1f/MPo8fs8=
-X-Received: by 2002:a17:907:7b91:b0:c50:62ca:6f7 with SMTP id
- a640c23a62f3a-c599c656a40mr406793566b.25.1797853758291; Mon, 21 Dec 2026
- 03:49:18 -0800 (PST)
+        bh=jl6ZmpGvgN29aqBLu9yoMCqEqTB+VpkDttU1EuE0W5s=;
+        b=GPhP2K/lCz/fnR5KDLvdgnGl0KmqXKqC+2uzvGUmfVU0dsTCIgp+AjL5SnGACsqKnC
+         LuGwCgOqM1+f8bvpxmPk4zsc8YdpgLs8YcAXyyAGmSEwPYK02k4kC1Tw59caxiNxx78Q
+         BY+DBfWO3985Y58stlWW2LO88BP7R4NSmX2MYbo00y0xRl8gTy9/eOPUIbJF7QfvEvX/
+         BEJU1Yk7JosFnp9ni74JcLRak1kSowYbLeXD7Af8MDfXM04hyV3cWm7hM01V+wEreDRd
+         ey0ArDjW6uUJCfWjmzKx4eSefptGyfnjU94Na2Y84WCDFE9E3qZpUEFF2GbVcXQIGKzf
+         hcsQ==
+X-Gm-Message-State: AB4q+uGhfuzClJCjW6BQGsV0rvLsfGx18zN//6JIJUgsA9zPWzD/FSTh
+	SobNDBI3p3DmVhKF6FXHBIhxvqVYOop8S1PqI7IDvPDb0S3beASC54CmAQ+OxJ7ok/PCSyrUmUH
+	Z0PtuNTcvzckTjvyUb0kUyExoloHl9yo=
+X-Gm-Gg: AZFdTZcV9pcNkXy78LaXvUtqHykz8fi/jlDSzQ5EFjjtkIcd8oCsN0vZIlFDnatlkRy
+	KVIHwrcSeCm6G5/uVufJX5Y8Lbkp9EDN6xkeQjvq4h/squZC6wQAkzzD2ZcY3sOdW+wFC/2gcvz
+	OIgeN///6kI0i2TVPRW58OKJiZy9XOCwwOnud7au4RiN1ZNnBCPf8AvArKc1U5zje7152iphI3p
+	Swjo+fDyV2g36id+D1BVj/qqP/S5rPKiK3fZln6lF7aiLiYA9r2jO1Rx1mYN8/Z69qao4K0WBsU
+	CLBHxQMrE5hyqtU4EmBqo2AXfw0Rw/z4Qtchnow5N24sMghiz6MUHUfapKnMMIswGbJO6VAp+BF
+	2+C+7pPdhm1TUtNGZNzlOU1gLb6EwETw2N1hKzH98T7ScDkLWSqnyl82QPuWJ5lv4lify3f8Nvg
+	CJxMoSFApvdf7WB0bclaXdszCuhGQ17MIUJ0uI
+X-Received: by 2002:ac5:c778:0:b0:5f0:355a:37c4 with SMTP id
+ 71dfb90a1353d-5f1d4ba7abcmr1312063e0c.14.1797854032400; Mon, 21 Dec 2026
+ 03:53:52 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261215121904.3777003-1-xavier.qyxia@gmail.com>
- <20b823df-7a3e-44a8-b88d-39b67a56a766@arm.com> <CAEmg6AUTyi-K470dNkDp=HUrjOvz+pKXULjPSi6ZyiffJYBUsw@mail.gmail.com>
- <f803f760-03de-4cf3-bef9-f1fc46fdfe4a@arm.com>
-In-Reply-To: <f803f760-03de-4cf3-bef9-f1fc46fdfe4a@arm.com>
-From: Xavier Xia <xavier.qyxia@gmail.com>
-Date: Mon, 21 Dec 2026 19:49:06 +0800
-X-Gm-Features: Aa3M54p5vi1_SGRSL8kj7WlZA7usRBXobaI_NwK-sZ8-WFXsonM0X9jxSjQZ5zc
-Message-ID: <CAEmg6AVKz9SGW=ToKVBW8ZU_zfJ6u6obyyowCXcN1==utY2PZg@mail.gmail.com>
-Subject: Re: [PATCH] mm/page_alloc: make decay_pcp_high() always make progress
-To: Dev Jain <dev.jain@arm.com>
-Cc: vbabka@kernel.org, hannes@cmpxchg.org, linux-mm@kvack.org, 
-	surenb@google.com, mhocko@suse.com, brendan.jackman@linux.dev, ziy@nvidia.com, 
-	Andrew Morton <akpm@linux-foundation.org>, huang.ying.caritas@gmail.com
+References: <20261220142710.2727-1-lianux.mm@gmail.com>
+In-Reply-To: <20261220142710.2727-1-lianux.mm@gmail.com>
+From: Kairui Song <ryncsn@gmail.com>
+Date: Mon, 21 Dec 2026 19:53:15 +0800
+X-Gm-Features: Aa3M54oB67h_iIbhgHBReRwSkGcOMkHvn0lbRqE1jidfAr3P7PPUIsJbGztBihc
+Message-ID: <CAMgjq7DZdCEMfGNiAoKC2LYku2CgB1fp-gVvqZfYW5kAV10=hw@mail.gmail.com>
+Subject: Re: [PATCH] mm/swap: mask the off-list bit when checking whether swap
+ is full
+To: Lian Wang <lianux.mm@gmail.com>
+Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
+	Chris Li <chrisl@kernel.org>, Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, 
+	Kunwu Chan <kunwu.chan@linux.dev>, linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam04
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 5514C14000A
 X-Rspam-User:
-X-Rspamd-Queue-Id: 0E5C31C0014
-X-Stat-Signature: cdnr3py4apa9hkepgdc41resm16ybnb7
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Stat-Signature: 4sosi61bn4ufaqhcm1a8et5dj9c5h1o8
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797853759-632214
-X-HE-Meta: U2FsdGVkX19E1+vksdxVPVxFlPlZ8WCVdcA8tK3MLbXGkx83AfRlUKOElS9E2JHHky2ZtcFrhEeBXDxqVqr1WYtwzD/L7Y3z+xU2Gf1QH19qsIaC8p1JEjfBbVUSEXnsNggPWJFIjdP9jMH3rf1HahhsBHDMmeR5PH4U6bv0L/GliUDNQM3GrtKCsTdSxSGmjtTuMVWA/jdQ4/6zEKA4Kav063fxmPYJLR0teb0tRcHSnHObrBZzAZxS6xkIG4jNRFewDMLiQiexU/kYwqaPvb86kpU1Wr/E+EmgSEudarSv8guB3NEC3Vkmo9JFZ/rwF+kFESt5BjG8TXvrJUaTIMdrLMD5ZcQdMAfjtDijJ3PT1rboP3n098EJNoFUC2ivjWvaiJZ1AEjDVSt9yJ067r3Tebcs8Tib6nGsT9HVP//AulZotKqBPjhdntf5n5UHt4T8JQKLk0EbvZGzcapdU9+mUYoVsiM0mdcna0xv8TfuiIcePg0W2lqzMUqy2t4n/lVgeyofJ1zEs5eTlgZzVZc/45LKNHEEfrJZm4s1IixV1FCSN/C9hAHea5l7ciE4evhuwX96YiZXvIGVbgIJ2ZiMWZC12U0eK1WofjfWfufH6UsQd70RSms+I3xghHn9cTCL+CqjFDSmzR/RlKbrx5cw+Bcypq9UHtObZesJxqImWwMRcS+kVEttl6w3yEkL2LvalSC7Vmj5+a5Oxe2fO2OGKtF5EEWOrk9+dZ3NN3kSWkOD+p9ubnZD/NT0j3twgdruobLMdIgi91/e38f2y0jlwPUgL29Zy6xDm16PxL7d1Y78c9TWybON4rcuF7cssdanFUNR0Qn85K1cS6S0xrpHJXpwcyTSO7Rv5ZHB5ef0VLUTvf3O2MXVqmowAIMVE501kZ3kiL9nFf6b2ts32mo374yFttRDqO1+dvg5kdmEaDY87n1Cd3g1+j6iy1mUDcy1kjRKiqgmRl3yUfT
- PFj2LGKr
- kjzlwm3mdd+bpprJ3z1gDHKCa2JcBKRsaAfAw27iC7UeW8kpCT1xZ35hqufjYOnR/jc+diRxNW1yij0Yc7xCusOWwDH35mxYS7+nndKXT27ut/JkEw+9RLQfBa/E720SMAV85KZM4exShB6FYRHo9B0D1oQhW1fscN1xKP/NnTXk2WL4icAoqQMeLK6apDfyuxTul/T1fMMlw2ZyLG4IX0zSZrI/KZoRhyvtUHNO1VXvaZPvb9jPKe9ISkDyetZAAEmdciwjdHIaZNmY10czf/bo03ckj/8IOHcnyp4sQE58D4gcU6o4ZV1oTtVGC0qAJv0YwFopB/D+2MidlkNGtZ6MVUx9NNKmNvDiNuwX9H3TfeRWyhAJwhYiYIzKovFV0JVVXO7SkRlaOxFTvoID6o3OaZX64PKVxvV56TJRpVtVPjo2v1/D4GxheHPxw8nRyNiUN6nENGQp2lgkzgFgnek4th89N10r4zaCCmQyAuKJ6e3/t/eGFZ1WRTl4Qe2Ogf9tCi+SSvGS2BJkuXQy/waFsOAIFwa5TlsnyhKgUKL7/zPtleCfW2QlWc5WVMSv19wjPLQNE/CRg3Gr0hHZxiGoQiZlu6CyNsvtYt1PxXe00tFAoXVIImLrCud289oWc74nprHPsTNcGwmCcVb6b8TlKeF05E24AWcocxIsh5gxcoRZ+JdHGbsrf68Neie53lJVWt5iNt0xi89DUiZuLJJgpdZ80ggNDm6Hk++1Zkh44qgiu1aeealIskQlHs8whQQY0e2qVE0NmHLNqLo6swBzncsDHdOGYoHvo8XPNrACUR3iGny1rqjkJ0bvfW6zRw3Qz
+X-HE-Tag: 1797854033-128063
+X-HE-Meta: U2FsdGVkX184OMc5C0l+T8ypRDKgiTDsWqmBJh2hbW8lPnZXEo/geTCFr6HUyQVBd+I1aiv+QPBOVpLbWb87VHUp0U6/ZAlmAR5lzdkXFssQHB4yoa2fpMi4Fa4ON6nwV/ch5aeP+R1vkz8I2Wpil+RDKvR5iOgs+iEDcY8OFS+KMqdOD5i3WPG1LkGGoGWhI8tOjt+ye8vnzXLLyC8bB+EDGHCYf/fm8gj1hrYkt/XIV9ODceFoGgI6Jl7yNErOKlCJfYc3uAHqSTdzjt5ah9uGkZI4yadVVeDjymCiSYHCA6xcjN6REQ5KfKWnfCUSb6d9qjDgEw0+G+Jg4tNKzZLC1APdgGpjr209c0Liam1AaB6yxmvXcUR9S3QjEvaQwrT48G4AEykyjkAeZfTQnb7stiMbrDQgEM4VxfIeQsMGiEh/YSB2GRz3w6eZ+uPz8cHWpNhw9D0Sr8BqEUeiO9jaaLvofF6HTwJOHsrK0IejJut85p46m3lrXt/6Q/C4tmxXqaYXT9RU7Juj2hOYGuIL4xK0agXg29E4wOhimNPl81PJ5YPAFxcJ7gtUvn4YPhTMttqDiYeY9tqj3gIs8LCoONPFcrSvsODc0aquwvU95KL08bfViDqU4iNyvzF9xigpVdc0V38p81maptO6eHtKf6O6vb591SC18GJce28F4rEoCRvFV3+P2xcHW5Rxk4H8MHXNul575X+bh96K0uHJKUcpcCLtHLHga+3KDr8zm8D+zNB7WEk8vF+ZuFKYZea0iSRX7CaRMhO2hjfIFs0TAqC8i+Z2dSEZs+FwzZjeloxnnioVa82kLvzPp8dvhfEz4N24bAjMjaVZ3feSAlrvQ7eogaQeDyl+PV11vXGXBBfrvDyTvRUmZdPf4boimfqk9aAoGr6PHv1JAfMFEU7u1oEW393/JMCeg0XLTL3wSCBDfR7AsbbaJpRtrh17M/By3FMhQ9ehRP/8LfN
+ 3ijqRi6A
+ jt5UEHr8nB991FS1PXEGElLplBLFVsoOACq3oR5OqkPcdiRV08lquOnIDgQPzPnldp9HdFfons9u0J7/kgEl17Ch1Vh+nM8QaITljo587BpqDRJxYtkx1j3+hO/0hN8D+Tr2nYnqAJHxtFXfcGVS8zZJFSfuyPlP1Veu2CEFwLImqMkGW0f4cAO+HHCId/vErDJvxA1yBmUex/2m0YCCC8cruNvA2MqFoUg8cZnT/VUnv1XcopWXlIpZY7eefW6lL2jQcRystKnjQwSQZepqT3Mj2xkTZPzgVOsMnPB/mc0uKYs+RJLTx/A+rxm8ZC4w6HykURC2R0Jk49X7FMKMZjdNXcm2jIOL5VIp9qXrEDvIfIVSwxP5KAGPP18zSJXQ3pfN2AQAusBLG3l58DK51BfUmcWQVQelO8hqbArSPWM6qobTxFe56xUXDQA0L0FblyHk86rHSCjXfRENg6+WKrtNigVJfrZYUThDDUzN37abHAdKK7+a/+1SpnoMEtM0jhww9vTniKv5/4fhYNN+58IFjnq86MkbVdEBkmsfgk3zK9IixJPiPYUlz6qgCbZ8ODt9paf+rXk2Vz69YHEKkwuyk+TYODcSBlY+nbHG5mCVMDKoJBnjudUg4meoJrtKyAmtLEk3i6nr7FsArt7wbO/upoVyY0estXme3FVeCxxLp9BNvNR/n8xCVUI82IkaKALXZu7/4iPtsKAoLaHPoM6rOVzt8P4Keap7pBBruroa1Al+eh9q8Qtw15sK2zSmBLoulgd6j/kSe/e0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,145 +147,61 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Dev,
-
-I see your point. How about decoupling the decay of pcp->high from
-the drain limit?
-
-Something like this:
-
-if (pcp->high > high_min) {
-    int decay =3D max(pcp->high >> 3, 1);
-
-    pcp->high =3D max(pcp->high - decay, high_min);
-    if (pcp->high > high_min)
-        todo =3D true;
-}
-
-to_drain =3D min(pcp->count - pcp->high,
-               batch << CONFIG_PCP_BATCH_SCALE_MAX);
-
-Using the previous example, pcp->high would decrease from 16 to 14,
-while the drain target would still be capped at 32 pages, leaving
-48 pages on the PCP for subsequent calls to drain.
-
-This way, pcp->high never increases during decay, and we preserve
-the per-invocation drain limit. The existing drain loop already sets
-todo to true, so the remaining pages can be drained over subsequent
-calls, even after high_min is reached.
-
-Does this sound reasonable to you?
-
-On Mon, Dec 21, 2026 at 7:14=E2=80=AFPM Dev Jain <dev.jain@arm.com> wrote:
+On Sun, Dec 20, 2026 at 10:27=E2=80=AFPM Lian Wang <lianux.mm@gmail.com> wr=
+ote:
 >
+> If try_to_unuse() fails before freeing any slots on a full swap
+> device, swapoff calls reinsert_swap_info() while the device is
+> still full.
 >
+> add_to_avail_list() clears SWAP_USAGE_OFFLIST_BIT with
+> atomic_long_fetch_and_relaxed(), which returns the old value with
+> the bit still set. Comparing that value directly with si->pages
+> puts the full device back on the available list, so subsequent
+> allocations can keep trying a device with no free slots.
 >
-> On 21/12/26 4:22 pm, Xavier Xia wrote:
-> > Hi Dev,
-> >
-> > Thanks for pointing this out.
-> >
-> > Indeed, FPI_NOLOCK allows pcp->count to temporarily exceed pcp->high.
-> > However, in that case we still make progress by draining pages from
-> > the PCP.
-> >
-> > For example, with batch =3D 1, CONFIG_PCP_BATCH_SCALE_MAX =3D 5,
-> > pcp->high =3D 16 and pcp->count =3D 80, the current code sets pcp->high
-> > to 48, limiting the drain target to 32 pages. Forcing pcp->high down
-> > to 15 would increase the drain target to 65 pages, defeating the
-> > existing cap intended to control latency.
+> Mask the state bit when comparing the page count. Keep the existing
+> cmpxchg so that a concurrent free can still make the device available.
 >
-> The point of decay_pcp_high() is to reduce pcp->high. I don't think
-> we should tolerate a case which increases pcp->high. At that point
-> you are "reducing latency" beyond what has been set by the heuristics
-> elsewhere.
+> Fixes: b228386cf237 ("mm, swap: clean up plist removal and adding")
+> Link: https://lore.kernel.org/all/f53b388e1bcf6840457fe5041e989a3c0d0cc4d=
+f@linux.dev/
+> Cc: stable@vger.kernel.org
+> Acked-by: Chris Li <chrisl@kernel.org>
+> Signed-off-by: Lian Wang <lianux.mm@gmail.com>
+> ---
+> This was patch 10/19 in the v5 swap queue series [1]. I'm sending it
+> separately because it also fixes the current plist allocator. The
+> one-line change is the same. The commit message now describes the
+> swapoff error path.
 >
+> The xswap v8 series also includes this fix [2].
 >
+> [1] https://lore.kernel.org/all/0d61898075921b05c626accfa34a60e16472b556.=
+1795439990.git.lianux.mm@gmail.com/
+> [2] https://lore.kernel.org/all/20261203164336.864691-3-baoquan.he@linux.=
+dev/
 >
-> >
-> > In the case addressed by v1, pcp->high can remain at 7 indefinitely
-> > even with an empty PCP, so no progress is made at all.
-> >
-> > I'd therefore prefer to keep the change confined to the second term
-> > and preserve the existing drain limit.
-> >
-> > What do you think?
-> >
-> > --
-> >
-> > Thanks,
-> > Xavier
-> >
-> >
-> > On Mon, Dec 21, 2026 at 2:58=E2=80=AFPM Dev Jain <dev.jain@arm.com> wro=
-te:
-> >>
-> >>
-> >>
-> >> On 15/12/26 5:49 pm, Xavier Xia wrote:
-> >>> decay_pcp_high() lowers pcp->high towards high_min.  One of the terms
-> >>> it takes the maximum of is pcp->high minus an eighth of pcp->high, an=
-d
-> >>> with integer division that step is zero once pcp->high is below 8.  T=
-he
-> >>> limit then stays above high_min, for example at 7 with high_min 4, an=
-d
-> >>> decay_pcp_high() reports work left to do on every call.  The vmstat
-> >>> worker keeps re-arming itself once per stat interval instead of
-> >>> stopping while the CPU is idle.
-> >>>
-> >>> Make the step at least one page.
-> >>>
-> >>> This needs high_min below 7, which requires batch 1, so it is limited
-> >>> to zones with less than 48 MiB of managed pages.  In a guest with a
-> >>> 40 MiB ZONE_NORMAL and high_min 6, pcp->high settled at 7 and the
-> >>> vmstat worker kept running once a second for the rest of a 40 s idle
-> >>> window on an unmodified kernel.  With this change pcp->high reaches 6
-> >>> and the worker stops (6 boots each).  On a zone with batch 63 the
-> >>> sequence of pcp->high values is the same with and without the change.
-> >>>
-> >>> Fixes: 51a755c56dc0 ("mm: tune PCP high automatically")
-> >>> Assisted-by: Codex:GPT-6.3 Astra
-> >>> Signed-off-by: Xavier Xia <xavier.qyxia@gmail.com>
-> >>>
-> >>> ---
-> >>
-> >> The idea makes sense to me.
-> >>
-> >> But you could also have a case in which pcp->count - (batch << ...)
-> >> is >=3D pcp->high: pcp->count can be greater pcp->high for
-> >> FPI_NOLOCK so maybe this is possible.
-> >>
-> >> So what we want to check is that after this tuning, did pcp->high
-> >> decrease, if not, decrement by 1.
-> >>
-> >> So something like
-> >>
-> >> new_high =3D max3(....)
-> >> if (new_high >=3D pcp->high)
-> >>         pcp->high--;
-> >> else
-> >>    pcp->high =3D new_high;
-> >>
-> >>
-> >>
-> >>> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> >>> index 2fef4092c913..06c79da5536c 100644
-> >>> --- a/mm/page_alloc.c
-> >>> +++ b/mm/page_alloc.c
-> >>> @@ -2596,7 +2596,7 @@ bool decay_pcp_high(struct zone *zone, struct p=
-er_cpu_pages *pcp)
-> >>>        */
-> >>>       if (pcp->high > high_min) {
-> >>>               pcp->high =3D max3(pcp->count - (batch << CONFIG_PCP_BA=
-TCH_SCALE_MAX),
-> >>> -                              pcp->high - (pcp->high >> 3), high_min=
-);
-> >>> +                              pcp->high - max(pcp->high >> 3, 1), hi=
-gh_min);
-> >>>               if (pcp->high > high_min)
-> >>>                       todo =3D true;
-> >>>       }
-> >>
+>  mm/swapfile.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 >
+> diff --git a/mm/swapfile.c b/mm/swapfile.c
+> index 29a53951b628..3c79ff7f53ff 100644
+> --- a/mm/swapfile.c
+> +++ b/mm/swapfile.c
+> @@ -1326,7 +1326,7 @@ static void add_to_avail_list(struct swap_info_stru=
+ct *si, bool swapon)
+>          * that updater happen to be here, just skip adding.
+>          */
+>         pages =3D si->pages;
+> -       if (val =3D=3D pages) {
+> +       if ((val & SWAP_USAGE_COUNTER_MASK) =3D=3D pages) {
+>                 /* Just like the cmpxchg in del_from_avail_list */
+>                 if (atomic_long_try_cmpxchg(&si->inuse_pages, &pages,
+>                                             pages | SWAP_USAGE_OFFLIST_BI=
+T))
+
+Nice Catch!
+
+Acked-by: Kairui Song <kasong@tencent.com>
 
