@@ -1,129 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 408EE60726FE
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 18:42:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2F90C606AB01
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 18:48:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n2bjlWJl
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVp0qZcx
 Received: by kanga.kvack.org (Postfix)
-	id 47AF16B05B2; Mon, 21 Dec 2026 13:42:45 -0500 (EST)
+	id 5729F6B05B0; Mon, 21 Dec 2026 13:48:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 42BA16B05B3; Mon, 21 Dec 2026 13:42:45 -0500 (EST)
+	id 4FCCF6B05B1; Mon, 21 Dec 2026 13:48:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3418E6B05B4; Mon, 21 Dec 2026 13:42:45 -0500 (EST)
+	id 3EB076B05B4; Mon, 21 Dec 2026 13:48:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 1A0066B05B2
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 13:42:45 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 8C886A90DF
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:42:39 +0000 (UTC)
-X-FDA: 85568861238.09.83223A2
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
-	by imf31.hostedemail.com (Postfix) with ESMTP id B5F8F2000F
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:42:37 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=n2bjlWJl;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf31.hostedemail.com: domain of lylin1023@gmail.com designates 209.85.214.176 as permitted sender) smtp.mailfrom=lylin1023@gmail.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 16A386B05B0
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 13:48:42 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 52A55C0A2C
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:48:41 +0000 (UTC)
+X-FDA: 85568876442.03.9E8776A
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 961014000A
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:48:39 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lVp0qZcx;
+	spf=pass (imf01.hostedemail.com: domain of tj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797878557;
-	b=m0PjxmeUOZyiP9rb9nS69K/Vn3UdPw+XvsKJW+ZZBygcIEY+cb62R/W0otsLhq3EPu3qge
-	Gi7+IUK70tEgjWk24IuyPkl6KFhdT/2/zSFE9CrGYXdR+uHCZ+rWb4YLzC+aaUaYRlBiJn
-	nx9s/7QpAcqqO6zIoLlaEmU5cE6FxGY=
+	t=1797878919;
+	b=Lg3cz7C2XXSXmlHtW4blqbXX/PLfdDswVpwFikqYtsBtQMVNEwm7NJCuIHPT9j0uq8wcxo
+	hymTN+4BJ9swsT6RXGHZZ34bR5PPmjJSP5DjAHLi4F0L7ZR2iN/8KfTe2iRfWlQBBtNL2B
+	xIB6Vk88CpB2DPgbxUe/+wUS17UQ+78=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797878557;
+	s=arc-20220608; t=1797878919;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=kpg8QcqL1Sl0R9i/7YmTQJmhsCZzei7STQ1bDl3i4q4=;
-	b=Ckm4tNVj3Xw3AxuSsHQiOLaJp0q3RbKflRo7wR1lFz63h6E0U9+E1CRHm5aeXnfUpNgbOm
-	s0A5u23pBggRTxWQWoeGYxT3pfv0Y2tvE+GfeYDue4CHg8Mll3sqsxkyS2nhTb4b0X+3t4
-	G4DAVLz95+QZdkmS7SgsSBlrNeh81kc=
+	bh=cphYsNF71w7qi2PbsaYP7XJeiira2+BkBNQfbT+9JuM=;
+	b=ohbAZ0smahlRmwr6hrv037ec80YtJXV7OXfqKIVYKWllpgNv9upnXnJCprzucIiLc28raF
+	oYXiDbTLKNcCmvzEWOefNCNtWNwBrZshMnrar8/tEwrbibRcyZ3PIX/4PZuRWwLiGCfNbq
+	GiXt9LoJUMUZE0qKKeCoyT1eiMXgDU0=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=n2bjlWJl;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf31.hostedemail.com: domain of lylin1023@gmail.com designates 209.85.214.176 as permitted sender) smtp.mailfrom=lylin1023@gmail.com
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f554371927so2808545ad.1
-        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:42:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797878556; x=1798483356; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kpg8QcqL1Sl0R9i/7YmTQJmhsCZzei7STQ1bDl3i4q4=;
-        b=n2bjlWJl87xYicZj8MVL6+9Igloq71H+aGtVTxIw9zwHku6zbkClo1pfiSS6/R/QH7
-         Tp8YNKg9WUSHr3zzJ+HlqsjAwjQJZVEbs36AB8j7ArtNNMz6MX/n6jbaCkpnfuwoF4Yr
-         Nbyzxdh1POJf94Avv1onJIwymhoraf5SZx8fpAuPl/icscvG0TYF+tAe2vyYn9d+VBa4
-         mxcnEOJuAx459t/UUUz4vTUIBNkucGYi1To8erppYXwXLVtBvaDEXHlKoeLMVMbWG35z
-         /pcU5qrB7tqVLfy1iZZTaEMH0zYqi0Y12OrwIWoXxiAU+JUCFAQYzhwwtrG3IdOCGoqI
-         3vMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797878556; x=1798483356;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kpg8QcqL1Sl0R9i/7YmTQJmhsCZzei7STQ1bDl3i4q4=;
-        b=LhV2hbqJI6OCl3FwhvWrxv7Ik4Nc6Ze85qqbbGNo/iSL/apeutctbv9TfLIiJx5aPO
-         tYQkN84whyJAhURgjiRKNu8poBsXqrTOCjb6y9yVv6vUW1Wferbff0OlpOgF4e+i1jUP
-         YBSEKNQLgf2a9xbiu7x96TutTUeT54FrJ0myNqeTOOCA5xDgx0ESY5PdbZv3vA8X4nfv
-         mnerWE2wyi2ssFy6R3LnX3eGVZRPyFfhG70bUNr7q+vL70bivuzV9S9in/XrVpkaTIf2
-         LL4J/QPn+d6qnGs74nP+7gx9lSb7WpFyF5zNN0DrjCPRCahOuUaBG0npJskzk1OmjrBX
-         WTGA==
-X-Forwarded-Encrypted: i=1; AL+hErFKeWBVbZq7qz9AjsNTn1DEIaA9DgFpttrwU/2vShkrofrcN5Yju68Ln7Y2bx0gkILElTnvn+388Q==@kvack.org
-X-Gm-Message-State: AB4q+uHHSNGgZHhHxG0HvjOGHVu4cc9TDVZfyPkT5aeJzxDt40BuUsNh
-	m72tGQJ8nQI1jjfB4a//deo68P0Y8dmfeOgiA55Aj5P8SrtSu+emlb4O
-X-Gm-Gg: AZFdTZdc5sV7ekKJF8o/B1d3uwvGd9fvm19j0Ch3ykS1TZdo6bNsnjBGolWzLWf/FBK
-	b8cikfN2euhmM+R1mU4Z8yGZ0bsVtDKsS7xduyD+tsnOD4uPgkvRTI7QpmmEbb0JZSORRnnDxPu
-	2f3jFnilABI8oSEpQUb00foArsvBi+FRFWR5SHYpkKz0qTRUmTNoizPUbd6I3TTKE51VaJ2goer
-	jIk1FAIBsiuoomMdR0atMTT+IfrcFHk8sk8A26VaikjL+/AX7lqXgCk5xshh2MlEL02Y8lfVpfa
-	YP4PW3EnnylDFU9H5f6ixKzcbmXhH+4WFAP7jWPg8+6v9380AfkpBdgmPZkc7+edEtz2QMcmzXC
-	cvVz7T6v9UEYHiCGTIcnf2XbOSh2tLEjxHS25BYkTdnIW/HZI6B5RRD3HATT9h/5iDs1s1zPZXU
-	CGqXil0jFGrJbHfIlq8vi2cEChaAzWxlkGlrhnEUNKajNF0eXjuEO/hw/PGWcrDX7PHh5ejakFV
-	IzFTRK2EpZ1rqdvegWK9ncpZupu8PHsAdjQr+IyaCU1EcDME4Pcy+qBzKU1gIqOJ7z9xOawKjMM
-	MZ69ltvTizAnz56KwV4erj60iE99cY4E4pi4iuUH998BvNAW70o=
-X-Received: by 2002:a17:902:da4f:b0:2e5:457d:6c20 with SMTP id d9443c01a7336-2f7659c4e00mr5417425ad.23.1797878556447;
-        Mon, 21 Dec 2026 10:42:36 -0800 (PST)
-Received: from localhost ([118.150.29.205])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f749003e7fsm20236715ad.64.2026.12.21.10.42.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 10:42:35 -0800 (PST)
-From: Kurt Lin <lylin1023@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Mike Rapoport <rppt@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Muchun Song <muchun.song@linux.dev>,
-	Oscar Salvador <osalvador@suse.de>,
-	Mina Almasry <almasrymina@google.com>,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] selftests/mm: add a C version of charge_reserved_hugetlb.sh
-Date: Tue, 22 Dec 2026 02:42:30 +0800
-Message-ID: <20261221184230.3464143-1-lylin1023@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221092342.2c50746d1784ce44c67979bd@linux-foundation.org>
-References: <20261221092342.2c50746d1784ce44c67979bd@linux-foundation.org>
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lVp0qZcx;
+	spf=pass (imf01.hostedemail.com: domain of tj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id C415F44685;
+	Mon, 21 Dec 2026 18:48:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B4471F000D9;
+	Mon, 21 Dec 2026 18:48:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797878918;
+	bh=cphYsNF71w7qi2PbsaYP7XJeiira2+BkBNQfbT+9JuM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=lVp0qZcxT77xU5xwFkIkLxzPICmJxtLMiq8TpABSdrpj20Kwa8Mn+IdgBukZ3EoLD
+	 9dPJD9bdWj6BcnCq8nKlRrPFMe8XlwNRrTAhU4rJuXfkP1ah91RM+zterVT0eGqJc+
+	 KOQGDcXgfYB71KBR+gxlE3DFS1WKg4X2HiPymchdG9DclF7dnJodUPqKtT9dj6Os5U
+	 8vZoYZDaxiykLGhhonhEUbEaGQ+4jDczH4uWPaXKYng+S70Vvk8mXdhC5gY4y93Rqy
+	 6GXe0Iwy/ZN3dH+IV30GF4yEuwn7V46CBt6FU57rCk3pf6VnaPvBP7OLyypa9mJVZG
+	 EaWeQoaXbsDtg==
+Date: Mon, 21 Dec 2026 08:48:37 -1000
+Message-ID: <dbe26a7de00fa862c09386a507959ddf@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Pavee Zheng <pavee.zheng@gmail.com>
+Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>,
+ Changwoo Min <changwoo@igalia.com>, Ingo Molnar <mingo@redhat.com>,
+ Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Dietmar Eggemann <dietmar.eggemann@arm.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
+ K Prateek Nayak <kprateek.nayak@amd.com>,
+ Cheng-Yang Chou <yphbchou0911@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+ sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org,
+ bpf@vger.kernel.org, linux-mm@kvack.org,
+ Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
+Subject: Re: [PATCH 0/2] sched_ext: Fix two lockdep-invisible fork/hotplug deadlocks
+In-Reply-To: <20261221-patch-fix-kern4-scx-fork-hotplug-deadlock-v1-0-69cfb2ec7e8f@gmail.com>
+References: <20261221-patch-fix-kern4-scx-fork-hotplug-deadlock-v1-0-69cfb2ec7e8f@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam04
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 961014000A
 X-Rspam-User:
-X-Rspamd-Queue-Id: B5F8F2000F
-X-Stat-Signature: 66pun51amfskexyafuw9hp1ssz3cagp3
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1797878557-903788
-X-HE-Meta: U2FsdGVkX1/Sb1MzmIBM+OGf/wBHNoG6uj2yj3DBNLqTUGxirYlh5YbpNaws+cjOpOwhPu4LFccvedMtZwKwbmxvoZ+kKWQaPXuDz3nS/PMbyzVjDeDNAZ7rADMRCtvA07SRz/azjompUwIOLa2miADrteU7U6wpgI52e5zivuuTo+L4GXLLeSYO+VkKPmPQHIRo9mAHp80StriiWYS8hlbhM74ps08SoN/xHkPh1dhzumLGB4qmU5lgHlfZPrM7ru/w4fD3kyvxvRwsfQxJipzqH6416qGHoV5ysa6btSJ/i61tMyUYrumIMWE16h7aitTF75nDKQwGcgMToHrqlODnQtxoEdfjSxPT9b40XF5lXN8Nm9TiSxCdDMd82eg5HvaeOCyrN04mU0TGowJHS51zNikpqjubx4jdAWtzIOyvuAZQJ6aWldX8VZHnwFP/8boPNVpi5SpyVz60iE8TTW7D3nU1lygAIc8S61wq2/TTeZeQ5vz0ssKnpgp+LZDadRR6U6jctD/aXkUR/fmTziHAzNQXlmxk3p2kwCyKaelIsjIj0XSgyduglaDqjO+yIjGZhX7NpThFjvQsrjmlKVHY1lKCqXrT381o7r9fhTz8BuptrQxUkIqbW7Qo/4PGRZ5WtFM4xcj003pcCMcO0wbFMQ3RfDOGQnRyicqhqPw4xw0kHJkSDn9ZrE2uIu+Oc9BOdtim8OHonaWcnxTpBnn0pLRZmZEItwu/B50lFBC5w9KjmgR+pcjOM++rmTyzjf7/silCXTKBL+tcZ9jyN1VxB+ZPuHg+y9mqQduxiCcrHZcTPrAXpoF0DO5GjtpOzho/JaPh3iidrqk+ku3NhPVoj1qE0ze8MgE3ZzQiZeEAcgr6CNuLEzjOuwib9Crjg41MYreiAF/mIYv8qNJByUJmsNpktObMB5PO5d2YXk8F7SDjrGXebLxLz+o2me8xwHL35cpBaarp7XZxGc4
- sdi52RNJ
- YFgtsvYic6ZV1S1jyC46az8OXEcB2oO0CdNAxH8v9SEOHiHxePN46g6hLiksirSP8TnCxI8dlEdVl4kyXOxhLM8PMUQw4rHbq/tlg9q0KMLC6JWK8Sti2U/9RwsBxVbVsPaC4NiZFg4nK6Y4WMVFWcrVnjDS3KPyeHBXND0nZdw2by1gDToIBNY9/Ix4OPNvwDNFQH90hThL+KHAYlCRZTZDrhZpjBUVe8XiCMGbS3hCRFUf+v8d1KKKKmyJWZBdtpANYBT/ym8AQyRUIJD72OoMhjVYtLbFo02LtA10bUUP29J6AgdS3Cr4HqqusmIULPIAGp25fe7JwlbYnBJ0qgQOKlqWDICs/RS5XQ3NsZAiALptiijEF+Ip+4Wp+h1H3GYlY20KhFxTQGOxymk4YNihwC5BIrznfsXswiIgqNRxgrHRsJhiQJqfZ/lD/4a30mym+podD0+/tl3VhJLo8G/B4yyc1dPB57yW9P9nH925oXMSabiHvuP444Wr0uyCFUcNzzJh0xapob6FVLAVWlbj6Ei3zhKBT3vADxHNyHo+aXaduY04+/HlSwHaTLuiY9WsSMHferHMg0RXj35k9tporVyv9aJ/2v1VGhGnb+LEwsBnr2hK97KaQduSLynj09i9ge3jdXn0jrIoirOTFctV5bZ0fV3J1iIAg9tLqGY4eZjWWrCG/zRHxkFvuxlcujRPpJJZfYvwpsuE=
+X-Stat-Signature: ishpoo3npmumkzdw9eey8qkjeniygkgp
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797878919-109277
+X-HE-Meta: U2FsdGVkX1+Gomkz0BZzeEqw0kpw78seyfx/MxHbBZK8TQe3AxMIOjlHpx1vXzv6btJQ3wd6G6SM0tpvz5ujPIySH6v4nhvrpS7eEEjbDu9iJ5M/iRt5e3/Y3HptLpetgpYmAWQ1nGX+XppjyjfHjWvEtc0jXFVtWeT5d2sIKS1CjneoBKnYiJ742HHQRqXuB189I1EjGvC2N5rECEzAu/595dS61iQJdfy2vXetxEwfUjDmAR1KEbfN1gs7kBHbhBW+t0K+emQafjY6zewMRTdbEz6Ewzku6x1JjRI2OTNdMvJIupIffEMH9sBJFFGWMO1s4jqL7bLmXb6RDUYDLYvEflLiIR2snlT/dar4U/CkdCzzyXOgjtlEcbYkO7/n2QdYxIJw+WSxRypBiKJ4SdZ/UmVIOb2opJ2OFiL/boxVfp4vZZ+yk8EcOUbHwf5rXOYokKFqe0qruPlQbSa62YjxgaK2nS63BxlX9jtYTjAbw8o8Y5A7YV9ib2spGyBSyWbeLzC3/WBx/+oD//LP1iTkQZOzvfldPGKdfC1p6OiCAz6UdR/Mg8gwHooIh+UoePJSc15WR6cqpIpKzeCojiRa1KcE16PaauvpgS+l/OP452zwqNF221Py2lCPrRwgDexmLXQjPdku34NEAIJA5z7QDkpXi8M6FCqmY5Lp0wL9qWb6Zm/RsDs/I4sr9fMIHBuucBJowCqv4YbmbTkGNsDAM0+GSbOk41qXOZK5cNdC4dK35EVKYCbNHzdryA19xTGjyc1rIb/x4dex/IGE6cGhuDjBrp4JoUZpmo47phRXaMc9yBxVvxUKIJ9vkrSvYWHEPxInp0Xr48yyAMmttEZzfgZO4aN+8g5Sz1+6abwdbmspuUn7K7W7Bakx9DieuvvwLZGXUtFoE4hF+fnooPYqeKneT+T61ieWFzXXKhrcvavBLTG9LeMBvyMo9jAmiQDjlyKlX1pQo7xCHEM
+ IYSFMdKF
+ GqrqjMkKVIiLCcNuyWyn8e9oCqNByn58DOKlh5wj8VLWWls9TqtU2FG2F/Zg2LQPGNnYHmauMHR0qq9hSGaMaXk2R5zKQryRnCgpJXZUoSV7mq/+ONUasmJiA94OtG/3EuvgFKhkRAI9FIB69Ud49Vtg+kjUXlERl/vR+XGX70xG+/Fpd1cJqzF/SEzM0iJKr1yNCUi/bTeLKrnj1OQ4I+RlOjECt1UB8taconMYTIwLp+RAsnViq0Xw4aEctx5J/XK+XnHz3rPT0vU49j28eLGTSi83obwNRh2asluodRdHn2xIxE0JuU4FUBbDGMInoMV415M9xZ3Y+1H9nYxLBlXb+64kvt+3QqhP3VfnNb08cztwpZ+dzsmYXeIVDvCUaWMfrpCxkaNwBC+MErq78uN4oKETOuwDfZlVLN4SEqSOkxPVRTLkYUhEgGX+NnDBuYsVw/ZvYjXS8jQWWFEgb74T3j2UigdwZNfMUjhIpu0ZH6Sy2GK0S8AnGUl3vzMvlYtCbd+sICnkeAAKymmu36mW13pFM+Ut++v5tkZTomfm2KzAlfhU3IGcbk+b2Lf1RvuRomPUr4UWoF3qSBhlOqY1YU1Ohf45eJuEiJpEtQBGLB2d+ZFqNOM+kxIaS+eKXU7oZp65MJ1Ej4vbxoeyBEe3T/ay/ngwrXMIj
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,21 +109,74 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Andrew,
+Hello, Pavee.
 
-On Mon, Dec 21, 2026 at 09:23:42AM -0800, Andrew Morton wrote:
-> I've having trouble parsing Kurt's timing data but it looks like the
-> new version only takes 1-3 seconds.
+On Mon, Dec 21, 2026 at 06:29:32PM +0800, Pavee Zheng wrote:
+> This 2-patch series fixes two lockdep-invisible deadlocks in sched_ext
+> between scx_fork_rwsem, CPU hotplug (kthreadd creation via completion),
+> and cgroup_mutex:
 
-Sorry for the unclear numbers.  What run_vmtests.sh invokes
-("./hugetlb_cgroup -cgroup-v2", 2 MB pages) takes about 0.6 s.  Running
-both cgroup v2 and v1, which is the default with no options, takes about
-1.2 s.
+Thanks for tracking this down. It's a subtle problem. Given that CPU
+onlining depends on fork making progress, moving scx_fork_rwsem inwards in
+the locking order makes sense to me.
 
-I'll also take some time to go through the sashiko-bot review comments,
-and follow up once I've evaluated them, along with any further review
-feedback.
+> 1. Patch 1 moves static_branch_enable(&__scx_tid_to_task_enabled) out of
+>    the scx_fork_rwsem write section in scx_root_enable_workfn() so
+>    static_branch_enable() -> cpus_read_lock() cannot deadlock against
+>    _cpu_up() -> kthread_create_on_cpu() -> kthreadd -> scx_pre_fork().
 
-Thanks,
-Kurt
+I don't think this one is right. Can we instead set the locking order to
+
+  cgroup_mutex -> cpus_read_lock() -> scx_fork_rwsem
+
+and follow that everywhere? Then, the key can keep being flipped under
+scx_fork_rwsem.
+
+> 2. Patch 2 defers scx_pre_fork() from sched_fork() to
+>    sched_cgroup_fork() (re-evaluating p->sched_class under
+>    CONFIG_SCHED_CLASS_EXT, scx_fork_rwsem, and p->pi_lock) and reorders
+>    all four sched_ext writer paths (root/sub enable and disable) to take
+>    scx_cgroup_lock() before percpu_down_write(&scx_fork_rwsem).
+
+The direction looks right but picking the class twice is rather nasty and
+sched_cgroup_fork() becomes a misnomer. How about something like the
+following?
+
+1. Rename sched_fork() to sched_pre_fork() and sched_cgroup_fork() to
+   sched_fork() so that they line up with sched_post_fork() and the
+   scx_*_fork() hooks. No functional change.
+
+2. Move the class selection from sched_pre_fork() to sched_fork() so that
+   it's picked once there with __setscheduler_class(), along with whatever
+   else can be moved. AFAICS, nothing in between looks at p->sched_class.
+   What has to stay in sched_pre_fork() is the resetting of the sched
+   fields copied from the parent, TASK_NEW, the prio and reset-on-fork
+   handling and the -EAGAIN for deadline.
+
+3. Establish the locking order.
+
+   - Fork: Move scx_pre_fork() to sched_fork() so that scx_fork_rwsem is
+     read-locked after cgroup_can_fork() and thus nests inside cgroup_mutex
+     for CLONE_INTO_CGROUP. As the class selection is already there after
+     the previous patch, it stays under the rwsem.
+
+   - copy_process(): Add bad_fork_cancel_sched right above
+     bad_fork_cancel_cgroup and drop bad_fork_sched_cancel_fork. When
+     sched_fork() fails, can copy_process() jump to the new label instead
+     of the function calling scx_cancel_fork() itself? The current code
+     already cancels through the error label in that case and it'd keep a
+     single cancel site.
+
+   - Root and sub enable and disable: Take scx_cgroup_lock() before
+     scx_fork_rwsem as in this patch.
+
+4. In scx_root_enable_workfn(), take cpus_read_lock() between
+   scx_cgroup_lock() and scx_fork_rwsem, leave the
+   __scx_tid_to_task_enabled flip where it is and switch it to
+   static_branch_enable_cpuslocked().
+
+Thanks.
+
+--
+tejun
 
