@@ -1,133 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 457B0606A32F
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 01:36:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DABC4606A31A
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 02:04:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XKzyX23D
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqPrxcyA
 Received: by kanga.kvack.org (Postfix)
-	id 4F0BF6B05B2; Sun, 20 Dec 2026 20:36:24 -0500 (EST)
+	id 440A86B05B0; Sun, 20 Dec 2026 21:04:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 47B196B05B3; Sun, 20 Dec 2026 20:36:24 -0500 (EST)
+	id 3F1E96B05B1; Sun, 20 Dec 2026 21:04:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 342816B05B4; Sun, 20 Dec 2026 20:36:24 -0500 (EST)
+	id 2E08D6B05B2; Sun, 20 Dec 2026 21:04:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B67216B05B2
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 20:36:23 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 2C3B2141391
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 01:36:23 +0000 (UTC)
-X-FDA: 85566275046.27.3A9EE3B
-Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 5EDC020005
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 01:36:21 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=XKzyX23D;
-	spf=pass (imf03.hostedemail.com: domain of chenwandun1@gmail.com designates 74.125.227.130 as permitted sender) smtp.mailfrom=chenwandun1@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+	by kanga.kvack.org (Postfix) with ESMTP id D6CF86B05B0
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 21:04:00 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 82605A94EF
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 02:03:59 +0000 (UTC)
+X-FDA: 85566344598.06.16070B4
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf25.hostedemail.com (Postfix) with ESMTP id B9511A0010
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 02:03:57 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WqPrxcyA;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797816981;
-	b=hUTE89Gpe68AXEbhFw419vZLansGRw+c61HAiBu4rLyiZHvHH74ykf1ZCJxtLcBDQEaI9n
-	SCbnPYO7q2CbXMx3JeCRuXOz8U7WCJaN5wziiQsSS9TPewJih/WZTpANupQLIyBjB9pt73
-	bjPMPw4vosfOf1cIFX5lzCQgyFPQvGQ=
+	t=1797818637;
+	b=5Z6ytL4PwDVQ3SAJ9qSJz/eCkRRayYljtRf3drLdIJjn3QtFvRDhJr1XMZ89WU67T+sUcy
+	zzYx7oxRR04XepJjqLeSRUrywqmfCnwWjPD5lrgIBNH9/SUzZ/JE+mLO+p03HjLr57u358
+	qEvHFEAnKHiSfdUqdU5PaUKObtpKeo4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797816981;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797818637;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=CdT1VEmeGPvVJsKs3ndzmD+4of3Cok32r43D6WbVhJE=;
-	b=lETpixf/aziEJI9hM/b6GZj5uZf52xCQbgawi1+oKhSEfwPWB9N9wWoS9OO+EPvMpFMe1R
-	JOsCD2AD5e/eGlw92/uPDxTyZGoCsjrzFx577AwxNBnyo10blDDEnIvX5IFjphJsvVOwCf
-	8pSQSbJyzOqji7h3D5rtqdTaUTgNxQg=
+	bh=7EbOBxFR1DjJxoMIxHvObtWo3Wnsjhs6weKxD7Lo7R0=;
+	b=evdgEJo8DMrFMV9ovfLe1TQUen7CPKhE+/HQjfDv3iE8FBWJYodAL0ZR9AXYF3bQ1spigU
+	mPmVF9vPcESlV5sfns7tz3PD8hurqiVLJbrybasRSl1vHd1t6qAL3P61yS9pnyAbozlzNv
+	VY2KfTwbSQxDY1+w4WYk1vs0+Zt55mM=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=XKzyX23D;
-	spf=pass (imf03.hostedemail.com: domain of chenwandun1@gmail.com designates 74.125.227.130 as permitted sender) smtp.mailfrom=chenwandun1@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pj2-f2.google.com with SMTP id d9443c01a7336-2f56504183eso3082995ad.1
-        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 17:36:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797816980; x=1798421780; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CdT1VEmeGPvVJsKs3ndzmD+4of3Cok32r43D6WbVhJE=;
-        b=XKzyX23DZwsGZVyPFEj1GQsa0nVePTjAMsyo7RvGZ3Q+VPQvhqSBNbJk4/iFxSbMQW
-         nHx6/ge4r/TgC8+fvW3QC1BjYS9kI2JFgmGO/g2WcCplzexeE7pwy62FPUdjkOx/UsjX
-         kzHKVASZTSfZEU39GdzlP0SAhIOev+3m6SYbp7906tbB39yxRIico7B4N2tVNttshWm8
-         X/8Y/umjUoTji4PmiC5UnrkOM7wsKK5txPn9rwCtWVhALMu5OP56Jac5NvVWmxZ8sNuc
-         tbrL8zngURNcVLgORRIet29lRwaR+dugJWP0ESYGapugjo8OKfE9oE4MfeYUg6adl/Jq
-         975g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797816980; x=1798421780;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CdT1VEmeGPvVJsKs3ndzmD+4of3Cok32r43D6WbVhJE=;
-        b=F5893bbTHg4wabQr/FiofFjaJAgUjPFFC34MwXZ9lB3qUfaYbKIH95xDFYLSk5Mfe/
-         N8MQi/sHhlGxUfdkpznSchK/mbQ2OI8AZFp4cIgh+pXMlr3UwQyjrH8o0a+00wOThC9E
-         MmVVev6fe9+WygCSRIt9yO44REUSJ7qtitmix3h0VNqqdaBDNN775PqrmG805xCIy/Bi
-         F+lc+UBMEhe08iFFvtmlF3ihbcdJJtbkr38xbygNFfWnZcNxte5746gogRAadfPbkdlF
-         806OZz4kVQpuuCyNJ1rR54W42epmiXzIDCJ63ga8Hk3qLyfVMJGAeLD5DQLND2zs0s5G
-         05Ww==
-X-Forwarded-Encrypted: i=1; AL+hErFigiMpIbokopzaUyFTl3OsvlLZxJxV/4KcXlHM7ZQ+gEjabbojNKM6psSMgAFH8yneIL/9j4YSrA==@kvack.org
-X-Gm-Message-State: AB4q+uE6KHf/+x9DxracfsHWUom3/vfcPK5x0AshutVmy/ZJCTb0xYzm
-	gGPWVkdKTxcnKAfUQTad8NE+S0kc2BkJj3Q3U/L8qIX7eQ7bBzetzxg7
-X-Gm-Gg: AZFdTZc6bZzm9pkKDJ55Kc6k4mi26GZ6zZ40guiX7fXsHS2dk/UXtphTNnG5KA3Admb
-	wAUc6ky7ajICEYc1sVsyr9jvoLZDjp5g+LA9KWePXSuHa20N/B+21W5uIgO5zc9JRtzk5vY5bfA
-	CWM3wXvX3ZWQphSlFLrafmRxir8XLPZrs2AvA9ctM0Dzy4MQf2uYD0zeDsXHR9S2gP1Kih4nCHE
-	LCRUxY4Qd1MwzKcxPLjcj5J0zKOqf/Jw+LCql7t22QgavbTZsw4TfKb1Y8a6CrF2/Xgl7S8zA69
-	iMNbMHC5Ig55HyIkd+RTBmIxbxeJUkV0J/pTs7C2NxrtFseEpdxTAonqTcaR0adFQCKjnHf6m+I
-	4sO6SXq0+vSI5dyCBzwO/WfVFQd5JXvLxbVvD2in4Pf0mc06DWU9W2kmmvurycd6vJnSpq1+Wv/
-	T8DKSoQqoAMOaW3y9nxXIPgrm5bFDV49zhetb1f0owzpFeXtskUSc0qhb/VXkuSHqmuqq5jlCW+
-	6jis0q7wbihpcI45sri096py/MRRWQaHn5UgJWnHP1UK34EszXWfUeVSXCoyAh4VArq4vuWHYNW
-	b3uuvAdMfyWFFnVpXZ7+1k3CiWlgkisxVlCU08If8XQVumm6yA==
-X-Received: by 2002:a17:902:f548:b0:2f7:41c2:9dd9 with SMTP id d9443c01a7336-2f741c2a08cmr4760375ad.6.1797816979943;
-        Sun, 20 Dec 2026 17:36:19 -0800 (PST)
-Received: from PC-Lenovo ([122.11.210.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a19dc6bsm32702055ad.10.2026.12.20.17.36.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 17:36:18 -0800 (PST)
-Date: Mon, 21 Dec 2026 09:36:01 +0800
-From: Wandun Chen <chenwandun1@gmail.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: vbabka@kernel.org, rostedt@goodmis.org, hannes@cmpxchg.org, 
-	akpm@linux-foundation.org, ljs@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org, 
-	hughd@google.com, Alexander.Krabler@kuka.com, liam@infradead.org, rppt@kernel.org, 
-	mhocko@suse.com, mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
-	vincent.guittot@linaro.org, dietmar.eggemann@arm.com, bsegall@google.com, mgorman@suse.de, 
-	vschneid@redhat.com, kprateek.nayak@amd.com, surenb@google.com, 
-	brendan.jackman@linux.dev, ziy@nvidia.com, matthew.brost@intel.com, joshua.hahnjy@gmail.com, 
-	byungchul@sk.com, gourry@gourry.net, apopple@nvidia.com, shakeel.butt@linux.dev, 
-	pfalcato@suse.de, jannh@google.com, riel@surriel.com, harry@kernel.org, 
-	lance.yang@linux.dev, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH v3 0/3] mm: avoid migration stalls when accessing mlocked
- memory
-Message-ID: <ayh_-CoSEzNRYvkN@PC-Lenovo>
-References: <20261216041725.3378564-1-chenwandun1@gmail.com>
- <54060580-ec54-41e9-a89e-5c63afdc5fd4@kernel.org>
- <aySOW6bAP9rbm1X_@PC-Lenovo>
- <11e83692-3742-4285-92a9-9d53238a5ce8@kernel.org>
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WqPrxcyA;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id B2BB6416B6;
+	Mon, 21 Dec 2026 02:03:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E25EE1F000D9;
+	Mon, 21 Dec 2026 02:03:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797818636;
+	bh=7EbOBxFR1DjJxoMIxHvObtWo3Wnsjhs6weKxD7Lo7R0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WqPrxcyA7LUSwBVRzAV/BTH9UL+IRoIHy+SVVMDZZ3lWkoCXv+VWLIXTmmi932CqL
+	 EilHY1tMQ62E/9huTy9kzjMjkFbeh+oSt+Co1ov4IvJr+XHiMYjvpaO1ghiuNheWvH
+	 Ayl/0Q8cud4V2GbMS61Kj98zxOe3GZv4ojjp1tNZdJWqq3McLfB0pHnl9hgUQHVAUp
+	 weUe8bIiC3dKGXcRNvVhccHAt4MsOywBbeFF2zPITE9gaHpWzrinhXhCfzcvKVxCnd
+	 RRaBeh9LILVJVOKarxi9OEgDRoCfIN8QDRHZxWh7bAbCaKndtg4AuYIxW2cU9KCOBp
+	 ZYEvBGQTuS/ng==
+Message-ID: <sashiko-outbox-280850@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 6/8] cgroup: don't hold cgroup_mutex for cgroup.kill
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shakeel Butt" <shakeel.butt@linux.dev>, "Tejun Heo" <tj@kernel.org>
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
+ Koutny" <mkoutny@suse.com>, "Michal Hocko" <mhocko@kernel.org>, "Roman
+ Gushchin" <roman.gushchin@linux.dev>, "Christian Brauner" <brauner@kernel.org>, "Oleg
+ Nesterov" <oleg@redhat.com>, "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, "Suren
+ Baghdasaryan" <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, "Usama
+ Arif" <usama.arif@linux.dev>, "Meta kernel team" <kernel-team@meta.com>, linux-mm@kvack.org, "Chris
+ Down" <chris@chrisdown.name>
+In-Reply-To: <20261220020240.1706607-7-shakeel.butt@linux.dev>
+References: <20261220020240.1706607-1-shakeel.butt@linux.dev>
+ <20261220020240.1706607-7-shakeel.butt@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <11e83692-3742-4285-92a9-9d53238a5ce8@kernel.org>
+Date: Mon, 21 Dec 2026 02:03:55 +0000
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 5EDC020005
-X-Stat-Signature: i5xiz5am99fufq1w7axyx7gj5n3fzcn1
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1797816981-393260
-X-HE-Meta: U2FsdGVkX19EByr7zZv38RxZ4kc5PlrIlmtwqJSHjcIzkIfsBgOpH9UFG9px4TYEqZaCFZrJyXfLFLiEibLD/nDdFFJzhZigGpG+HQ9S6Nr7RvdygUvYx/cA5pnGQ3jCL5kLCJETPJFY1eUCbE9Nj4daDgqwLe/Z5HNLvrWbBIoTzEb+/gr/oRa5pHilfUC7quWfaAJnrkYG0cSOt/yORR6d8M/7v0ourEarP1OVozPQ6M0hIv8KZ7wJmr5yXduVYXsKXLH3plOhQV25W8viTSgEDdNMyqbcQggmR2Eb1pxSeSsOY23tY7qg8oGLGVVumKASpIcoU5NQSmSBzQ5qHGMyeqBb7ICRI/VR95vTiWYuQ1QL8bY1K9P0nrJ88wBZc87C1H3A03H8eKsIVGjWcRnxnk74/Ad5SaVVnkFqRJTnOois5UkJRRlGcYCzOAXS6vV9Vr5h4gYmVtR+Pr3qY07hJXVkIU+dRjVu7BqQtWh30pyyqb5xwZlHMeJcSg5gRl8T+rlOnY5askhaJOWaffk5mCFuxdrI0ZD3KI7OVp24zLwqg3wIEnXooRpiMOycDrDWL6KhcvbQ4IeReAPAeG6f4dXOI7t7XceL89xqZbLN0+3//K2Uz4UiiyU85uUYeybdFbStmO5T8I7XLSsl5zCAq55akRgJ3Q/H79lC68on6Sm1C8NK9xmbaNT6BnR7mShax2OA7p0G7fYpSVuT11bqwm0uGV/meO/xh3Ioz1gcauGDGCwkleHOb9RcTew7TbckL7GS5upBOiHqXutkXkTNBJBnBTCSusekQtdeyklCbMVfqhsn40LLXcageUEIKyczIsRmjpp4EMgMtF3bUBLL/vv4o4htBumV0Q5ROKno90Rg15wAPUO1a0dl3t3JXDbK5oE6XfD8cG5/d3z1zTk/gegRX5V2SRb5h1KnS6BmlwltGXnqQQKteqopcOLc2IKIQgUXQdL1Cbivx3m
- cW+Ja3Iq
- Wb61Cy6Z4D4TxLiq3heoLJpp+YFQMQfPoXTPKhVN/DW0WTF6R3ozINUJDm3FEO2UlV5t+MJhH9ItTUB8XbpXoGIQPjshXhQhNyIUaGmsXmEGpx2bVwPIkn5U9WVW+NmlwpkI6BnwNSgm67FvKQl5Q66tshq/P7git7XFpBzHz2rddRLIW3NwDE+KwOMgsUWL4dlbDz//5idjONQWovQIMvOw9BdpAaRlV92ZLdohuNGsx7nut1V0U8svs9Re+bhHEJ0nqXkXEV3jL28VD1/X35loSnxcQG12klTkIRYu7PVK1tsa7gnGve933tyjrI9WGJzvioAx7MCOTT464IPlZLdlkl1i9txwoCNo6dEOzyw4dJCOYF1XiD/2UXEQWcFL1EhW9RixidOMbVoxGNO4FXahedDTyP2A+8FBCYgQv5KYOccKzBkaXWYX2bpT6mMKAvd3BH7RhcIQqhG42oUdCJU9Ca60zfmUfUPSCBgCbK9JcuJqCrhD0Uk/Eg6WEn6Q2m3A9J581M7EZtoySbs4hJO6chhvlTV1uKc+DGslKQDyMkA92xaiC0PBFNRySdlUb7PkxOqjm2Rbxn2U5p132HwZKn2T9Bd0MUc3L39AZeflb6gjp2f+E/Z4mv8phGcq1lLhdeFQ0WFlQqKls71V5yyYbaTqPsmg4CgfrXEHnFbF5YZ0XFcV74vq/TY9XQ37khfGrXj7AgpxyUYC5xmIbVsQ10qDWLNPSGcPQhQ1U5UeAWl3zWRNMg77dhaxQyvsV0iv0x5mTkWdmhk28D6cfydmlUtsqvHZw0nuE3U9mX1Sn9ytvJAIf5Da9RRXx+XmjUwr4
+X-Rspamd-Queue-Id: B9511A0010
+X-Stat-Signature: b96hbz9qmho73u89jqdgyh3raayrp38y
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797818637-344724
+X-HE-Meta: U2FsdGVkX1+DFxwZSpNMQ+OcBP/57C/nU7laBKWQt/gZVeUnNy+jABYkFWc0EzNR2eJQc0GwmRcEg6WvVeVTgQZKdFslrw3ldN4dJA93YbU7pFwF4CkFtQNkIIDTCwfJmZ83BJhW/iXEApTdYeoGzP3Ic4Vn394JsG7YbHETQDj67G4vZj7fyhokF2ex96VvK1l0kR55deRqgE3+ft6phQwRQHHH8ZZDgDuXU4e5KHaTjVnCiQY1G7QLGwg0wA1pXopL6yxGS2rQGjNlzIE/vIIblNRHRMEVVC6aFPty9uDTIkrUp4xD37lV3Cz15On1atp7Dr4+Tb0k0yrwJHe1f/LM/qTnzBdGK+AHu1bNZismSBcQmXLMs2F6t9VUcSed1IuAgmCHrylxvMVV0Ox5nX5qEuxJPZhw+zimvQlOTXduHaHeWWDitS11OhHJFNdpInI+kVmMuUd380CV4ws/S3xs7oGGCSrDZqGIfPkO7iIBMdYexs3PrnAlbz5eBg9Jjczm0SGM/6jecos/DKnpqdhcJ51BJRFLGP31MZaYopx6WexubNPaG4yHrEkk8PrWcuW0L7NxTlfJM3H4JSfJR6uT2v2D4WbhfAkm8NsCf+fyEYl0FNceEcS9gYq8HMemlD9aA3Kk7iPBLoJT8WxTq4IiqwD7AnZZ79szRk23vrxQQj3AsQG54dBy5G+bERA+dKdY/eLTFKJtI3i1EAb5E0GY609VpleQalAv7q4qvkuo10VFVQ7P95vdVGFGtw1beL3K84Swj+ZYW8esAboDxWHUL/4DSdri8DJfrSugl4N37R/POS2OQaEUseC9SJifZ3cBcTSwEEqtQVoR5GsZlOsUhOiXN243zmZO9k+5r4XSSZ309FtmcjEP23tfPRMfcR31043yZf7TKdh6Vipbbzxz2SrwJ4NjZwtGo6vTboSk5grCgul3sKe7exg/XCkQo7jC4upzD3DgZ6TbYxV
+ apqyg9C8
+ zJPYiRM1tALq3z26fwQSOQMKy217dwvWfj3zo5yKAxbdYUK2TQQ4UbwBXqQVPpXSZ38NduID6EVxav7mw4DxOLiP0LXrZo9TLDrgPcb1yVpdnqPyhzm4VwlnV6hpendIb62rFfmmHiOLaqZN4NGNCWNs5dUdP5VqfcMwJrQQAVkTcMAvVYTyi+mMFye38UWag8xCpdfRUDFBqNnIgQp0Vt6vZowGFB6l02M9+a7OT8mKvWJposkMsjKbRno9aAMFchGCFaX+CX10GQmxHmZFiin2e8wcMMSmrWYK3gTalPhVRbJ2CHcAOmr7TeVxV5ODDMhiK4CVAz1A1M1W+9JJS4T4e5CIFx0PwNYwSzBEPFbHnyyat3mt2cZhZudTDlBvIWomeVl1w5HaKFhwD3QgMBiHsQ3Aiz8Pa26ll/4l29bWjkY6aBX8RuLTGEg+pr5YtFYrsHAWZ6B/T34hZwyvs9uOrYkzx3DZmO5DKgxdsXGkBteIWWyCRGJq+JJB1CokETpcquWF2dj6K1MVFz0UpZCW53Rewi9F1KPb4vOYCDVYXkdorvnWk3Oyc/QS2zGwbwVttgOhsjS+ctf+gqJ1GQ4zHyJ3RJ7ojUPWPZLReTOjbhmbzSIujYj+K4QOavju/ehnDvGHdfIBEJ2Q06KbZcT0N43qcHx6mdM1XLNatLIciT3mJS1bHTnkDbHudABt5BsmJoUx5A3gg1PJ2v01VJz73VGtw97ZEZa2YiFKIagaGrnhPQ7+KN1JjN56u8PYyImzvDEpx77diZUs+vf/SrArgezqvBCYNZyMhEBqjQDbotxk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -136,93 +101,255 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 09:57:07AM +0100, David Hildenbrand (Arm) wrote:
-> On 12/18/26 03:13, Wandun Chen wrote:
-> > On Thu, Dec 17, 2026 at 03:32:04PM +0100, David Hildenbrand (Arm) wrote:
-> >> On 12/16/26 05:17, Wandun Chen wrote:
-> >>> From: Wandun Chen <chenwandun@lixiang.com>
-> >>>
-> >>> Real-time applications mlock memory to avoid page faults. If compaction
-> >>> installs a migration entry in a locked VMA, a task accessing the page
-> >>> can still fault and wait for migration without priority inheritance.
-> >>> Alexander Krabler reported stalls of up to 1.1 ms during compaction on
-> >>> PREEMPT_RT [1].
-> >>>
-> >>> Even with compact_unevictable_allowed=0 (the default on PREEMPT_RT),
-> >>> compaction can still install migration entries in locked VMAs and
-> >>> cause latency spikes on RT kernels. This can happen in the following
-> >>> cases.
-> >>>
-> >>> 1. The mlock LRU batch sets PG_unevictable after PG_mlocked. Isolation,                                                                                                                  
-> >>>    which checks only PG_unevictable, can select a folio in that window. 
-> >>> 2. Even if compaction also checks PG_mlocked at isolation time, mlock can
-> >>>    still set it after the folio has been isolated.
-> >>> 3. A partial munlock() can clear PG_mlocked on a large folio while some
-> >>>    pages remain mapped in a locked VMA.
-> >>>
-> >>> The series is organized as follows:
-> >>> Patch 1: adds a per-task context so the migration code can detect
-> >>>          when the current task is running compaction.
-> >>>
-> >>> Patch 2: makes compaction skip mlocked folios and check for locked
-> >>>          VMAs under the page table lock before installing migration
-> >>> 	 entries.
-> >>>
-> >>> Patch 3: makes the mlock walk wait for migration entries it encounters
-> >>>          when compact_unevictable_allowed is 0.
-> >>
-> >> Why is this so complicated? For try_to_unmap() we already have we already have
-> >> TTU_IGNORE_MLOCK to decide whether to refuse unmapping in mlocked VMAs (and to
-> >> restore a missed mlock while at it).
-> > 
-> > Thanks for the review, and happy holidays, David :)
-> > 
-> > If I understand you correctly, this is basically what I did in v2 [1].
-> > 
-> > I passed the migration reason to migrate_folio_unmap() to check
-> > whether the migration was initiated by compaction. If so, and
-> > compact_unevictable_allowed was set to 0, I passed TTU_RESPECT_MLOCK
-> > to try_to_migrate() to prevent installing migration entries in
-> > mlocked VMAs.
-> > 
-> > However, after some further analysis, I realized that this approach
-> > didn't cover the split path in migrate_pages_batch().
-> > 
-> > migrate_pages_batch() may call try_split_folio() to split a large
-> > folio. For a mapped anonymous folio, the split path also calls
-> > try_to_migrate() via unmap_folio(). At this point, we can still
-> > check whether the VMA is mlocked in try_to_migrate_one(), but we
-> > have no way to tell whether the split was initiated by compaction
-> > based on the existing arguments.
-> > 
-> > I was reluctant to pass the migration reason all the way down
-> > through the generic folio splitting APIs, as this would couple
-> > them to migration-specific details. That's why I introduced a
-> > per-task compaction context in patch 1 of this series (the
-> > approach I took in v3 may not be ideal either).
-> 
-> Then we should look into a way on how to do this cleanly I think. It should be a
-> migrate reason.
-> 
-> Maybe we can derive that from the context somehow, or forward it in a different way.
-> 
-> But IMHO handling it like try_to_unmap() is the clean approach.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] cgroup: unyielding RCU walk in cgroup_kill() risks RCU stalls
+  and lockups
+- [High] cgroup: unbounded subtree_migrate_seq retry loop in
+  cgroup_kill()
+- [Medium] cgroup: redundant subtree_migrate_seq barriers under global
+  css_set_lock
+- [Medium] cgroup: subtree_migrate_seq shares cacheline with read-mostly
+  kn
+- [Low] cgroup: cgroup-v2.rst contradicts self-kill migration survival
+  behavior
+--
 
-I agree. It would be cleaner if try_to_unmap() and try_to_migrate() could
-share some of the mlock handling logic. Thanks for pointing it out.
+commit c7d361a01787be852e43b4223e5290f734fc723f
+Author: Shakeel Butt <shakeel.butt@linux.dev>
 
-As for the implementation, I don't have a concrete proposal yet for how
-to make the migration reason available in the split path. I'll look into
-it further and follow up here to discuss the details.
+cgroup: don't hold cgroup_mutex for cgroup.kill
 
-Sorry to bother you again just before the holidays, David.
-Merry Christmas and enjoy your break!
+This commit removes cgroup_mutex from cgroup.kill, using RCU traversal, a
+per-cgroup kill_mutex, and a subtree_migrate_seq retry loop to handle
+concurrent forks and intra-subtree migrations.
 
-Best regards,
-Wandun
-> 
-> -- 
-> Cheers,
-> 
-> David
+> diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admi=
+n-guide/cgroup-v2.rst
+> index 0a2b6459c1847..6b4f77a45ac27 100644
+> --- a/Documentation/admin-guide/cgroup-v2.rst
+> +++ b/Documentation/admin-guide/cgroup-v2.rst
+> @@ -1056,8 +1056,9 @@ All cgroup core files are prefixed with "cgroup."
+>  	be killed. This means that all processes located in the affected cgroup
+>  	tree will be killed via SIGKILL.
+> =20
+> -	Killing a cgroup tree will deal with concurrent forks appropriately and
+> -	is protected against migrations.
+> +	Killing a cgroup tree will deal with concurrent forks and with
+> +	migrations inside the tree appropriately. A process that moves into
+> +	or out of the tree while it is being killed may or may not be killed.
+
+[Severity: Low]
+Does this documentation contradict the self-kill behavior in cgroup_kill()?
+
+When a process inside the target subtree writes to cgroup.kill, the first
+pass of __cgroup_kill() sends SIGKILL to current, so the retry loop exits on
+!fatal_signal_pending(current) without re-walking.  A task that migrates
+within the subtree during that first walk can survive, which should be noted
+here alongside moves into or out of the tree.
+
+> diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
+> index ba4f34545974f..0d604aba5a80e 100644
+> --- a/include/linux/cgroup-defs.h
+> +++ b/include/linux/cgroup-defs.h
+> @@ -548,10 +548,20 @@ struct cgroup {
+> =20
+>  	/*
+>  	 * Held for writing while cgroup.kill walks the cgroup's tasks, see
+> -	 * __cgroup_kill(). Writers hold cgroup_mutex.
+> +	 * __cgroup_kill(). Writers hold kill_mutex.
+>  	 */
+>  	seqcount_t kill_seq;
+> =20
+> +	/* serializes the cgroup.kill walks of this cgroup's tasks */
+> +	struct mutex kill_mutex;
+> +
+> +	/*
+> +	 * Changes whenever a task moves between two css_sets that are both in
+> +	 * this cgroup's subtree, see cgroup_kill(). Written with
+> +	 * css_set_lock held.
+> +	 */
+> +	seqcount_spinlock_t subtree_migrate_seq;
+> +
+>  	struct kernfs_node *kn;		/* cgroup kernfs entry */
+
+[Severity: Medium]
+Does placing subtree_migrate_seq right before kn introduce false sharing on
+shared ancestor cgroups?
+
+On 64-bit SMP, subtree_migrate_seq sits in the same 64-byte cacheline as the
+read-mostly kn pointer.  Every migration or CLONE_INTO_CGROUP fork now
+dirties subtree_migrate_seq on every shared non-root ancestor, invalidating
+the cacheline for hot cgroup_id() and cgroup_ino() readers such as
+__bpf_sk_ancestor_cgroup_id(), nft_sock_get_eval_cgroupv2(), and
+task_psi_group().
+
+Moving subtree_migrate_seq and kill_mutex after CACHELINE_PADDING(_pad_)
+would keep kn on a clean read-mostly cacheline.
+
+> diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+> index 22cc475cfa8fa..9a2249a8a4e9e 100644
+> --- a/kernel/cgroup/cgroup.c
+> +++ b/kernel/cgroup/cgroup.c
+
+[ ... ]
+
+> @@ -2933,6 +2935,24 @@ static void cgroup_migrate_notify_canceled(struct =
+css_set *src_cset,
+>  				     CGROUP_TASK_MIGRATE_CANCELED, &ctx);
+>  }
+> =20
+> +/*
+> + * A task moves from a css_set of @src to one of @dst. Bump subtree_migr=
+ate_seq
+> + * of every cgroup whose subtree holds both, so that a cgroup.kill of on=
+e of
+> + * them walks again, see cgroup_kill(). The root can't be killed.
+> + */
+> +static void cgroup_subtree_migrated(struct cgroup *src, struct cgroup *d=
+st)
+> +{
+> +	int i;
+> +
+> +	lockdep_assert_held(&css_set_lock);
+> +
+> +	for (i =3D 1; i <=3D min(src->level, dst->level); i++) {
+> +		if (src->ancestors[i] !=3D dst->ancestors[i])
+> +			break;
+> +		write_seqcount_invalidate(&src->ancestors[i]->subtree_migrate_seq);
+> +	}
+> +}
+> +
+>  /**
+>   * cgroup_migrate_execute - migrate a taskset
+>   * @mgctx: migration context
+> @@ -2999,6 +3019,9 @@ static int cgroup_migrate_execute(struct cgroup_mgc=
+tx *mgctx)
+>  	 */
+>  	spin_lock_irq(&css_set_lock);
+>  	list_for_each_entry(cset, &tset->src_csets, mg_node) {
+> +		cgroup_subtree_migrated(cset->dfl_cgrp,
+> +					cset->mg_dst_cset->dfl_cgrp);
+> +
+>  		list_for_each_entry_safe(task, tmp_task, &cset->mg_tasks, cg_list) {
+
+[Severity: Medium]
+Can calling cgroup_subtree_migrated() once per source css_set amplify
+css_set_lock hold time during batch migrations?
+
+write_seqcount_invalidate() issues an smp_wmb() on every ancestor level.
+Because commit 75231d615966 ("cgroup: Move tasks only to new css_sets") can
+leave tset->src_csets with one css_set per task, subtree updates such as
+cgroup_update_dfl_csses() execute O(nr_src_csets * depth) store barriers and
+repeatedly write the same upper ancestor cachelines under global IRQ-disabl=
+ed
+css_set_lock.
+
+Separately, cgroup_post_fork() also calls cgroup_subtree_migrated() for
+CLONE_INTO_CGROUP even when kargs->cgrp =3D=3D parent_cgrp, which dirties a=
+ll
+ancestors under css_set_lock and triggers spurious ancestor kill retries
+despite parent_cgrp->kill_seq already covering that case.
+
+[ ... ]
+
+> +		rcu_read_lock();
+> +		css_for_each_descendant_pre(css, &cgrp->self) {
+> +			struct cgroup *dsct =3D css->cgroup;
+> +			bool populated;
+> +
+> +			/* a big subtree without tasks can take a while */
+> +			if (need_resched() && css_tryget(css)) {
+> +				rcu_read_unlock();
+> +				cond_resched();
+> +				rcu_read_lock();
+> +				css_put(css);
+> +			}
+> =20
+> -	cgroup_for_each_live_descendant_pre(dsct, css, cgrp)
+> -		__cgroup_kill(dsct);
+> +			/*
+> +			 * Removed cgroups can stay on the children list for
+> +			 * long, and only have exiting tasks. CSS_ONLINE doesn't
+> +			 * come back, so skip them without the lock.
+> +			 */
+> +			if (!data_race(css_is_online(css))) {
+> +				css =3D css_rightmost_descendant(css);
+> +				continue;
+> +			}
+> +
+> +			/*
+> +			 * A task that enters an empty subtree moved, and the
+> +			 * walk goes again. But a migration bumps
+> +			 * subtree_migrate_seq before it moves its tasks, so a
+> +			 * test without the lock can see a move half done, or
+> +			 * see the move but not the bump. Confirm "empty" under
+> +			 * css_set_lock, which waits for a migration in progress
+> +			 * and makes its bump visible to read_seqcount_retry().
+> +			 */
+> +			populated =3D cgroup_is_populated(dsct);
+> +			if (!populated) {
+> +				scoped_guard(spinlock_irq, &css_set_lock)
+> +					populated =3D cgroup_is_populated(dsct);
+> +			}
+> +			if (!populated) {
+> +				css =3D css_rightmost_descendant(css);
+> +				continue;
+> +			}
+
+[Severity: High]
+Can this RCU walk trigger RCU CPU stalls or soft lockups on large empty or
+dying subtrees?
+
+There are two ways the need_resched() check is bypassed on non-preemptible
+kernels.  First, dying cgroups whose refcount has reached zero stay on
+parent->children until css_release_work_fn() acquires cgroup_mutex and
+unlinks them, so css_tryget(css) returns false for every such sibling and
+cond_resched() is never reached.  Because cgroup_kill() no longer holds
+cgroup_mutex, concurrent css_release_work_fn() can also set CSS_RELEASED,
+which makes css_next_child() restart from the head of parent->children and
+turns the unyielding walk into O(N^2).
+
+Second, skipping an offline or unpopulated subtree calls
+css_rightmost_descendant(), which walks every child along the rightmost
+spine inside the same rcu_read_lock() section with no cond_resched().  An
+unprivileged user with a delegated cgroup subtree (where max_descendants
+defaults to INT_MAX) can create a large flat subtree of empty or rmdir'd
+children to trigger an RCU stall.
+
+> +			if (!css_tryget_online(css))
+> +				continue;
+> +			rcu_read_unlock();
+> +
+> +			__cgroup_kill(dsct);
+> +			cond_resched();
+> +
+> +			rcu_read_lock();
+> +			css_put(css);
+> +		}
+> +		rcu_read_unlock();
+> +	} while (read_seqcount_retry(&cgrp->subtree_migrate_seq, seq) &&
+> +		 !fatal_signal_pending(current));
+
+[Severity: High]
+Can this retry loop livelock a cgroup.kill writer indefinitely without
+requiring any D-state tasks?
+
+An unprivileged user with a delegated subtree can keep a helper process
+outside the target cgroup that continuously forks fresh tasks into one child
+and migrates them to another before they set PF_EXITING, while padding the
+target with empty cgroups so each kill pass is slower than a migration.
+Every migration bumps subtree_migrate_seq and forces another full pass.  A
+host daemon such as PID 1 systemd (which ignores SIGKILL) writing
+cgroup.kill then stays stuck in write() holding kernfs_open_file::mutex.
+
+Two other cases also invalidate subtree_migrate_seq without moving tasks out
+of their cgroup or across killable processes: cgroup_migrate_execute() bumps
+it even when dfl_cgrp does not change (such as cgroup.subtree_control
+updates), and a PID-namespace init ignores non-forced send_sig(SIGKILL, ...)
+from the same PID namespace so it can be bounced between children forever.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220020240.1706=
+607-1-shakeel.butt@linux.dev?part=3D6
 
