@@ -1,113 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 27C4160B0244
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 17:22:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 90F9860BAC3F
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 17:23:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ikLu5BRU
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=baOqtyWG
 Received: by kanga.kvack.org (Postfix)
-	id 8A0FB6B05B2; Mon, 21 Dec 2026 12:22:18 -0500 (EST)
+	id A53226B05B3; Mon, 21 Dec 2026 12:23:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 851B86B05B3; Mon, 21 Dec 2026 12:22:18 -0500 (EST)
+	id A2A576B05B4; Mon, 21 Dec 2026 12:23:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 740886B05B4; Mon, 21 Dec 2026 12:22:18 -0500 (EST)
+	id 940336B05B5; Mon, 21 Dec 2026 12:23:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 46BA76B05B2
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 12:22:18 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 99FC841648
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:22:17 +0000 (UTC)
-X-FDA: 85568658714.30.6CD7278
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 6F4A91C000F
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:22:14 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b=ikLu5BRU;
-	dmarc=pass (policy=none) header.from=intel.com;
-	spf=pass (imf20.hostedemail.com: domain of lkp@intel.com designates 198.175.65.19 as permitted sender) smtp.mailfrom=lkp@intel.com
+	by kanga.kvack.org (Postfix) with ESMTP id 7BD646B05B3
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 12:23:46 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 037ED41642
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:23:45 +0000 (UTC)
+X-FDA: 85568662452.07.34E6198
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 1DB3FA001F
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:23:43 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=baOqtyWG;
+	dmarc=none;
+	spf=pass (imf15.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797873735;
-	b=HTdzi15Hjbn1tD262iCPpmOb8OczdY640M5vRy16WZlbbB0XTyR2XLkz2WTxq1jZu93js9
-	wkSjZBKCx2MFn9IyACnHDMyQCtWb0yxrusWBDsWsYPckBv12wddkcy60binQ44DiunB8rN
-	s5ZyurWinLntzn2fgjyEuEwv17FRuRU=
+	t=1797873824;
+	b=EZOA7ZFVS4e+67NFIbZHb6KMSV66/nvRS0dYusPhSJcQsf79Rbl9biONGQBbBb8OzvCIge
+	4Iyjq+jsjW6y9lCnYv2EnsQl1nlc89xlfZvfL9rRbMGztHofmRvOLg9NeeTsiVKCMskfzU
+	q9aQ4fG5NNR4hqXw7mwCSTbP/gnajqY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797873735;
+	s=arc-20220608; t=1797873824;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nFJzOB5jajKEjp2iDxEY9mGbo2m0gPtV8Rz20MThK7U=;
-	b=rcPYiXJ19k71B//PNAANv6GjRFTfTf+oLdNaBy3uOX74sQ1uLZ1Oogn8U/nMS5jsjY+/40
-	kfJQgVxmV8+KIa7Blhl+dcySb0tvgOfSwPx4hkAiG3Ivisx05TiebIXw7NIpDP4sFvlsJR
-	Z2+YIBYnrKWsL+0I7DynGuIFswz7NvA=
+	bh=bwsbFPLRYQV5sTPpOc9IR/MvIN4xFcWRbn/wYWpT6jw=;
+	b=EmQRZkAtvuWDZo1umOHhYPKvLgRG50JUdGayzlZPaK3fg393rRrknvB4aJjoKtyn1V+ny2
+	mMIhCdcW+6k0UvOnnsS4vnMNaNgY7cquNxtY3L+CCr1YNdo3JUVdqGAoxlbBAb82rxaQEX
+	MjUocRQHcHBNP72csGdm/Hp1zxp1igI=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b=ikLu5BRU;
-	dmarc=pass (policy=none) header.from=intel.com;
-	spf=pass (imf20.hostedemail.com: domain of lkp@intel.com designates 198.175.65.19 as permitted sender) smtp.mailfrom=lkp@intel.com
+	imf15.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=baOqtyWG;
+	dmarc=none;
+	spf=pass (imf15.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 3EB836239E;
+	Mon, 21 Dec 2026 17:23:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FD471F000DC;
+	Mon, 21 Dec 2026 17:23:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797873735; x=1829409735;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=nFJzOB5jajKEjp2iDxEY9mGbo2m0gPtV8Rz20MThK7U=;
-  b=ikLu5BRUOZ1AWlmcg7GcXeZzsBuEcuuubR5o1HKjFpzl189rEAxu/Yt3
-   NGMOJo7j4lFT43wmSIYeKndFGCTUd48Wi22yY8UaAaqZxzAes0i+IqWWf
-   J6cNezq+eMg4pkAMQuDVr1rM4tvk1xfYqgrqD4l8dwLZ+I2Cv6ZI7voLG
-   7H0I3dwcqHrPR3SE4HHK6sbQv/6ECJNxKVPeR1p8I2Jbvpnzs2Wfewg4D
-   BPNVb+UsVWpEkLFDOXYGIiRj3mRnT951EW1bacJaz6DVcvEGy1Gh4fBOs
-   w7+u6MZX43NMOCtjV6rWeJieCdzLAwHbzOsCd2J9C0Xyf5wm53BtMiQCF
-   w==;
-X-CSE-ConnectionGUID: Y6ndPL7jST6tx7tFNFEdvA==
-X-CSE-MsgGUID: EDu9qC/wQ02mEtD3WXnf4Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7033088"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="7033088"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 09:22:13 -0800
-X-CSE-ConnectionGUID: O1UuAISNSg6iH+1hcwVfJQ==
-X-CSE-MsgGUID: eqU6SiV3QvWHlrdEHdYDFw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="19090300"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa007.fm.intel.com with ESMTP; 21 Dec 2026 09:22:09 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xfh5L-000000000SN-0Pfh;
-	Mon, 21 Dec 2026 17:22:07 +0000
-Date: Mon, 21 Dec 2026 18:21:49 +0100
-From: kernel test robot <lkp@intel.com>
-To: Chris Down <chris@chrisdown.name>, Pasha Tatashin <tatashin@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, Alexander Graf <graf@amazon.com>,
-	Baoquan He <baoquan.he@linux.dev>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, liveupdate@lists.linux.dev,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 5/8] kho: expose handover status in sysfs
-Message-ID: <20261221181722.OAJ9bHlb-lkp@intel.com>
-References: <de00cdeb8932174206b803cdffffc7f0ca536696.1797802756.git.chris@chrisdown.name>
+	d=linux-foundation.org; s=korg; t=1797873822;
+	bh=bwsbFPLRYQV5sTPpOc9IR/MvIN4xFcWRbn/wYWpT6jw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=baOqtyWGwDqDdQkrYthW9VD8AXyMUZ1yjzPdPPjrb1dBQt/zqb8QNAF4zWVO0+MQo
+	 qItyxP+HD+xrP2qXKVrfF2r2nqGPPL/A0K6jszvIUuocnaezLmrGjvvTNCJhLjbczg
+	 cRhQAUwPSXZZhkV334sKNruf5F510AE59PylC0X4=
+Date: Mon, 21 Dec 2026 09:23:42 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Kurt Lin <lylin1023@gmail.com>, David Hildenbrand <david@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka
+ <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, Shuah Khan
+ <shuah@kernel.org>, Muchun Song <muchun.song@linux.dev>, Oscar Salvador
+ <osalvador@suse.de>, Mina Almasry <almasrymina@google.com>,
+ linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] selftests/mm: add a C version of
+ charge_reserved_hugetlb.sh
+Message-Id: <20261221092342.2c50746d1784ce44c67979bd@linux-foundation.org>
+In-Reply-To: <aylGobRm00YAyHTP@kernel.org>
+References: <20261219172300.1922581-1-lylin1023@gmail.com>
+	<aylGobRm00YAyHTP@kernel.org>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <de00cdeb8932174206b803cdffffc7f0ca536696.1797802756.git.chris@chrisdown.name>
-X-Rspamd-Server: rspam11
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 1DB3FA001F
+X-Stat-Signature: 5gysdm44nqtfyrciwra8xhj5e4ape19u
 X-Rspam-User:
-X-Stat-Signature: nbemfpr3jttbpfwgf8znip1oy4ptu3xi
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 6F4A91C000F
-X-HE-Tag: 1797873734-338391
-X-HE-Meta: U2FsdGVkX195PlNPBMtNsm/tFTfhRYfe9fNG7aHPEbiXslUjtqDJGljZFRqOWxA16PXE4RWtLVV5TrBSsrCexd4v5iO98Zn8z0JJRwshRNeg5xRlZybRsriHLUtVD5dv+L1yRiDmrzjPUlJYHMvFneo9y2lW0uf9hX60Rk3ZOTpECHr71J59FWVavEtaTUoZ1LyRM6nnIEW93Iz9yaq1XRLut8fFsbfpUOQ0WqQf9xFL/DsFa3hPdzfNPwxovOX106FMxG3SS5vGANvnFFPkJ4O7ElTYMG1ZRKxDuIrt7sHC537BG6Wv6ggnaRANiRYv2SHXm7lywCFMjk2o1y2QFKE7aDP1AWdUMfNk/LDfLwSXtKlw8JqlRywlpRWNAxSR8t8Qv4ep1GOX6skoLeTyFmbw3xAaTj++L9wE+Sz3rDYyYLaCMRGFAh9LluxvTFc+nwTVrjCaB36WGjaLj+FtM3yyAgS/N2wYY9ZOXkxft6ncdXVR9inX1nngWQGXK+Hyid5BfEFOBSgAUZgUDP+/k4FSU5C92bvtJJHJRix30sbQSqIbt04Txvjm6Spb9wz8+2dtlw7NO7VcujXNYWSOTNe0x3Z4Gb7XGozt/YVEm2gyQJBRrhFPICw6mm8i1B1EPl7ZvIoyiakPTE0oSnPIWDqxGUu+RlXIBH5A6SJim2f83wPHW6qs1LJ5g97ALnh7DPYTkfd1g+Ls3WsGnBAsYy5HT41Y6eMW9jc4qJKeoxEkTSE7WzVJLC4hlI/IbAGZ1mMS5SNGKT0k/6XHjtJ/VEWkzdf82/uE9hMg/L3W3YLSPt2jubusTk3aVO/376YlA8doe+s6SDVCZ7SD99+rh5IwQUvw7AFuBcSa5dy3H58jwVcAIRyTuDBLL1tSR+4UnnzKNBMaiEfqkx5ZerBJbFAGPcYzHIpAhbI1WZs2OT3uLh9DMRr2/XCeJ8TZjHFISMubXaRLAknXjhmeWUR
- 9SBJAGk8
- gfnbKO8Ea3EUkIJb4P3lsgk1Dfl35uF6vujIXVvFtQ0A8gAua4X0rWYugpHBnDTtK37/vPCtuwctHsEliwRDoASHEDkjnHdtxGFmVc3G91xvxqMEbe1Q62AwHKKM4LD9P2Z8JH+SbscN0z33IFIUJhPNkI8YkGZXFpV4uVxTPtC3QF+xDJ7qggwXQDrKTH4esTOv2jONBdK95iMdXzGVROWNyme2gf+izRrJ9gf+u2EOi1QR9YGsX1sNWdCVU38Ue/fOABR4FAFRxyg6OyFHAlgxJZTktJdYbx3qXaUFIxzX7ZL7QVUMTdxVOIY+p0niu+MOQlxY6r/gFch9sWidMOan+ckSY0t5T8wXXrNVbO9Jm3OxozzsN47h7OLBL4Foxz7nUgEfwHwl0ET0GmBqEAXScFtnPsKhZrHcSWNIRjkKcI9k0+PLadDySTSl82w52LbJvGbEIk4xtg5sXLQaTZ+jOCfaDNhwy9dZEZN3MrZJ+jab+lwUgEy2zF2M9weFYLoCBwz+JwOy9ktch5DjCDhjgvwYwB6T+f+ncQQUtQ+uq3vU=
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797873823-155574
+X-HE-Meta: U2FsdGVkX1/Xj+s4NI+gkdH2mp8kL76hT8JSpM4zkkBXN35PiznYd1mGHgEdZsV4j/7KEtpBXmfIa276G0TpYL4cb+rti7vPs+acjDMvdbSrbPSaWfx0yqzQCHz3ngD8AlzUewQOKVjQn09vLdO5ZvxP8NYGa5tERULtczev10WSIkbHPKqqotHF0zSnTS9xLYL2zWykb1GM8SXoNu/cVPa1BdipdE/OUjIJnculaSMUbFXwhFDN96EhR9jqEhJ1kfH+mSVbFK9xL+Me20KaYu+Jki137xvnsS55YQDclpBsE5HK7NnA/Vf8YLIe70OjrL0s4lHOKvUn1EQaXwbE+3Vv59p/nbX3tBay+ndKG1NAocZUnNkCRRg8IDAWsr49jI8U4sZ6S1OUhpG28JYVwCVWXptUOtxrmfbKm+l7ED6RrYWh/HIvo3QUE9+D/guu8tRVo6O9DWx4bizzrOOU5Ebo39Lo6FXtT8pdXYYonFRekhPWcGtXxl6I6khx9fwDVNaLlLWLlkKT4EIG83JoEVPFT3MvapVI0MfuvqEetiykD9AOra7AI7R23ic3xBRoIhPtqqTJHzRicBFxJDDG4oA8HASSdILQ0s45GNcVDQLxG8vx5VYDXamJDpthp1bDmWx9dlE3w+y6GWEUwJeHVPV9JYYlIeOcZnJeOVrFjwlsmg5V2C1WSwb0eKis2Kijpk6eFW4MFl1A0v12AaU9RC5ibdIKn9chv9q1FhFxvbhrIkpp2RonP/6Qwbno45+e7f/doBIz+4QG0/Ejn7K0bly5RnSlt5/+pXjKH9If/8fE93hnMMyTU9nsskzsIBUKOtztlc9dXdBSkCaNrae6XanCxgLmx1yES1CoX/AgdLNARsWJg8GheAtYuNbQXxI6g19ogvX80g/dyIlTEbjVAOrtZDer9Kl5wMda/Zap2T84my+XJHWsF5R2OTbQu7M4u2mzDNNM28nZd0MAlSC
+ NPyP8X5H
+ iVzgLmovYxoZ3Rl/Bs8cJmXXSFgCMph92mlROVDZdqzzLW5umwv+fXffggk00VDscjTQ0WGoPCIS2viyssAyaul//EFtzWret3zS5zFie/XtTqB3txnu1zGRae9Vos4i3dnZkssJaPAxEEvH0D178nopUAWcIrv0VKQOEOqOUmgJXin3B0Ecuig6YanoeywQiTNw0WvaDMOwNwNyrItkj1BFnMNzhToUgYaAM+6cHehZwgukcZ+MNgY9VQtwc+CuN3oh+IgdTO3VsKFWZxD/smnAOFYSnNMxrk/jD/1smaJ50NE1AzDyfUO0/7F2qyoieB0E0+J73JRI4xX8/SOj6dFHjb/XNLU01Q2qmS6+WjZUjGgYHN+XR8cK/pe/5OHKu8sZ4FBsweVcfBfe2/BqOWiT9o/cedjAdOPlAbM9D5rWtRQyHaUwkMoCv52rW3/pcphXHB4brV6dcjKRMjAAWioE6RwAs4TRyxbUxsaPtVvSD4qUc5KvDHRnaGG7iEIV9zUzE
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -116,46 +99,40 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Chris,
+On Mon, 21 Dec 2026 17:32:49 +0200 Mike Rapoport <rppt@kernel.org> wrote:
 
-kernel test robot noticed the following build warnings:
+> On Sun, Dec 20, 2026 at 01:22:59AM +0800, Kurt Lin wrote:
+> > charge_reserved_hugetlb.sh takes about a minute to run, which is too
+> > slow for a selftest [1].  In the same virtme-ng guest,
+> > "charge_reserved_hugetlb.sh -cgroup-v2" takes 62 s, while
+> > "hugetlb_cgroup -cgroup-v2" takes about 0.6 s.
+> > 
+> > Add hugetlb_cgroup.c as a fast C version of charge_reserved_hugetlb.sh
+> > under tools/testing/selftests/mm/, wired into Makefile (reusing
+> > tools/testing/selftests/cgroup/lib/ via libcgroup.mk and
+> > tools/lib/mm/hugepage_settings.h) and run_vmtests.sh.
+> 
+> I like the idea of rewriting the test in C.
+> I still didn't review the tests itself, just one comment how about it's
+> addition to run_vmtests.sh:
+> 
+> > diff --git a/tools/testing/selftests/mm/run_vmtests.sh b/tools/testing/selftests/mm/run_vmtests.sh
+> > index 973cb715b326..bbe7094b9b0a 100755
+> > --- a/tools/testing/selftests/mm/run_vmtests.sh
+> > +++ b/tools/testing/selftests/mm/run_vmtests.sh
+> > @@ -318,6 +318,7 @@ CATEGORY="mremap" run_test ./mremap_test
+> >  
+> >  CATEGORY="hugetlb" run_test ./thuge-gen
+> >  CATEGORY="hugetlb" run_test ./charge_reserved_hugetlb.sh -cgroup-v2
+> > +CATEGORY="hugetlb" run_test ./hugetlb_cgroup -cgroup-v2
+> 
+> Do we need still need to run both versions here?
 
-[auto build test WARNING on 507b1167dcd868ab7ad0fdb92051a723aa4bb44d]
+I suggested that.  Keep the old version in place until the new version
+is up and running.  Then zap the old version.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Chris-Down/kho-reclaim-the-metadata-page-left-reserved-after-kexec/20261220-134116
-base:   507b1167dcd868ab7ad0fdb92051a723aa4bb44d
-patch link:    https://lore.kernel.org/r/de00cdeb8932174206b803cdffffc7f0ca536696.1797802756.git.chris%40chrisdown.name
-patch subject: [PATCH v3 5/8] kho: expose handover status in sysfs
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-docutils: docutils (Docutils 0.23.2, Python 3.13.5, on linux)
-sphinx: sphinx-build 9.2.0
-reproduce: (https://download.01.org/0day-ci/archive/20261221/20261221181722.OAJ9bHlb-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221181722.OAJ9bHlb-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
-   Documentation/ABI/testing/sysfs-class-power-rt9467:1: WARNING: Inline emphasis start-string without end-string. [docutils]
-   Documentation/ABI/testing/sysfs-class-power-rt9471:1: WARNING: Inline emphasis start-string without end-string. [docutils]
-   Documentation/ABI/testing/sysfs-kernel-kho:1: ERROR: Unexpected indentation. [docutils]
->> Documentation/ABI/testing/sysfs-kernel-kho:1: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
-   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
-   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
-   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
-   Documentation/driver-api/basics:42: ./kernel/time/time.c:387: WARNING: Duplicate C declaration, also defined at driver-api/basics:436.
-   Declaration is '.. c:function:: unsigned int jiffies_to_msecs (const unsigned long j)'. [duplicate_declaration.c]
+I've having trouble parsing Kurt's timing data but it looks like the
+new version only takes 1-3 seconds.
 
 
-vim +1 Documentation/ABI/testing/sysfs-kernel-kho
-
-   > 1	What:		/sys/kernel/kho/incoming/state
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
 
