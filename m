@@ -1,36 +1,36 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98099606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 10:43:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9013606A68C
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 10:44:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giS0hn7K
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcU6MP4H
 Received: by kanga.kvack.org (Postfix)
-	id 5535E6B05B5; Mon, 21 Dec 2026 05:43:47 -0500 (EST)
+	id B98146B05B6; Mon, 21 Dec 2026 05:43:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4DFD86B05B6; Mon, 21 Dec 2026 05:43:47 -0500 (EST)
+	id B75566B05B8; Mon, 21 Dec 2026 05:43:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3F52E6B05B7; Mon, 21 Dec 2026 05:43:47 -0500 (EST)
+	id A84C76B05B9; Mon, 21 Dec 2026 05:43:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 0993A6B05B5
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 868FD6B05B6
 	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 05:43:47 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 66B32121436
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id D8C1EA95D0
 	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:43:46 +0000 (UTC)
-X-FDA: 85567654452.22.8FEBF81
+X-FDA: 85567654452.19.4F1BF37
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 468E740009
+	by imf31.hostedemail.com (Postfix) with ESMTP id BCABC20011
 	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:43:44 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=giS0hn7K;
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IcU6MP4H;
+	spf=pass (imf31.hostedemail.com: domain of devnull+pavee.zheng.gmail.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+pavee.zheng.gmail.com@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of devnull+pavee.zheng.gmail.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+pavee.zheng.gmail.com@kernel.org;
 	arc=pass ("kernel.org:s=arc20260519:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
 	t=1797849824;
-	b=VjbKbUBEqOJpZySWYh18kjKKdGHH/zumsH7AwoFNy6gQCg5WibxAe3nPmZDHrb0ByPghQp
-	1K2BYYdjcaa1RmJg+IfP/7xH3cCzKsKPzTLxLrWFKpjA6Cdvcegq+q4dG5QR1Vjs02vH6y
-	Qh6/0sD5de7trukiUWgi7+s87dgmFCc=
+	b=JFxyXIRTIz/Qru0JoKFN6ULWVZLdFn3L6TbrQMmnSEw2GMgqk9oklN0b9p490Og3Da/AYl
+	WhzNzLpIA1nTeTSvdj7Xo/791tzrZLVP0yqIuvPPWsY7bECG1bb3VJxx+1yh/Ctld9qAcn
+	+ECcQxZ09q+H3JGQR2cBhZUH7+W8Fm0=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1797849824;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
@@ -38,67 +38,66 @@ ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=qpa3V+QNOiUuQ2hL/J3KgRoFHPRzjrmI9mLhvUPToV8=;
-	b=5XSb9a19ZomNFypaZKtUOzxTP2usBu8EuYdIFAlBpFu2WHF92UqhYUmjSTSYqTQRGuio0l
-	q7C7+gm3UiyFKWtomhKKKEvUXOUBgU+ohLVnVw5tHDDl50/Y3HOyLW+p1D3r16w+GJZCQU
-	gphhYOkDoeVPWoiGqJ89tPgvlWviLbg=
+	bh=SNs2TzEQsbvRl9rYggQChntu2dRxUVME33+zJlvqFiw=;
+	b=zsLd8kWVrGGEh14S2nxtwIrXCVJ6QqYAYcdpo8PdIuUJBfjW7F5nwM4b/RMCANRk3M2h5H
+	HoUjYSJfRHSYK/QLviGx4L66Fu1Xh910ervgCs4RDJ7It/2YGuutgbE2bkSU/zX7uL7qYz
+	OSoJRLRXnZvE+RN2EPUb89P2sYCKQwk=
 ARC-Authentication-Results: i=2;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=giS0hn7K;
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IcU6MP4H;
+	spf=pass (imf31.hostedemail.com: domain of devnull+pavee.zheng.gmail.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+pavee.zheng.gmail.com@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of devnull+pavee.zheng.gmail.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+pavee.zheng.gmail.com@kernel.org;
 	arc=pass ("kernel.org:s=arc20260519:i=1")
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D102B44D48;
-	Mon, 21 Dec 2026 10:43:42 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 228FD40B61;
+	Mon, 21 Dec 2026 10:43:43 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797849822;
-	b=Ra/QIMa5V9wq4yPMZP152TnxR3HEO9B9e6XUIPd25R+/H4i/k3cs6jCktzIP5HA0Mwl8
-	 jeVpjuKCDjMETIyBQlxaYEQNfHnujWgvf7JkHxmH3IIy2pgiil4RHlejs95Ccd2Fl3QaJ
-	 IJ/uMprPuWj4xHCV1r7Y+CkREEY6ZrR9l5tLqd1Whl2Wbh5flKEp28f+lcu+zhzbnFdAf
-	 8QEihB8KV+XOnbVNgPcnTBuP3ZWCl8fHR8puN8tML/5MTwrm68JCZNUTEM8ZBVfhjRXUE
-	 WY8+1EzCeG3dlirs+cpRHYRgt1HTJBfTgiCBmqmFWj/3V28IYgkG500wO4oAJ/gQLrA==
+	t=1797849823;
+	b=lQAwJw0OxzWM2gzWcrtG8hMgxAQbFt7xkRWPcWw4xBhoyY3D1Agav9YD1dpRcmHyj2HP
+	 jQkQML1GxGTACNdZd8dFRna4fUHfBaDwwSPWzhBwMc9fLgleSk7tRfiEisd41RoeIYfMq
+	 ILe1EGgvrSocC2Q4LPHIDFOvH0aLOFgokTNwJrKByf9KSfayL8NSkFL6iRcXnEUyY9SLu
+	 F28LQefPpvNxfCkHi+nXELT5V0T/n2bscPjZexeRJVKsc3YhYLQ+AjNz0JqUrxr8yhnhY
+	 usTRKYrGrQVtFVOl+RNEWvyqLAwEZA3gSzwn7xlEP3EX4LbwekHmxIeu8j6/avjhK+A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797849822;
+	c=relaxed/relaxed; t=1797849823;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qpa3V+QNOiUuQ2hL/J3KgRoFHPRzjrmI9mLhvUPToV8=;
-	b=QHq/8C/7ngPDWJssUXU5hGF7ofwLdKG5YyHJ1ID/6+3PS9v3Eu0coUs2oOC2YiKPeWQ8
-	 OZdua70jbvUsCrHcAEN2HuWw14yTZ8LuBG3GxP7kCuUZeA1xOT6cnTXG2tiZsTqUVpfuW
-	 vpIUwiHGBZ0sCtBARkaqotS6dYVrBmxfO6idHvCdATSC+6sUd/zBECiO+3QdezX8aBrY+
-	 qyK44Whhl60+CjRgGMCNaf4vCw6M9VHNcMvmINiJ2iY5oUZSC6k0VIB5U8CUss9RDY2eb
-	 jDcw9iHkgsbIhRm6PzeOXFvGAVXrLdv9/i5Sbn9CMg8OqxiOpLlzIDhaJ7jGgnDYEpw==
+	bh=SNs2TzEQsbvRl9rYggQChntu2dRxUVME33+zJlvqFiw=;
+	b=h19hbpV95j/EpOSfPLKc3BVmYTPnzlX5Xy1uLL0vrY5GotShfAoMsVcgtwnu1YbdHWrO
+	 Oq+dYAonfpMGE3BrI4v36+N0NCxtOUN+Devm9a9yVWsNWUM7HqTR5YXUebOTCkAidv1hB
+	 MWz3FFdYN878HhZzmpDD8lfQLTStSGnGSwaq+Zjjz520TxnIEUizHL66xhzcGqp/CxwoL
+	 fl/41oT5Pek4ypnzHfsek8HoyxqZlEAYHzn3yj9fxaezcYyFPE6WbhJSO7BphlPhl07EO
+	 MPBIRuQE166nMXxl+dySjyagJvH0K4hcaOD4mMntI3xfXOvvHu39zBHCIO8dTh2TJjg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AA6A71F000E4;
-	Mon, 21 Dec 2026 10:43:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2A1781F00AC4;
+	Mon, 21 Dec 2026 10:43:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797849822;
-	bh=qpa3V+QNOiUuQ2hL/J3KgRoFHPRzjrmI9mLhvUPToV8=;
+	s=k20260515; t=1797849823;
+	bh=SNs2TzEQsbvRl9rYggQChntu2dRxUVME33+zJlvqFiw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=giS0hn7KlWnfwn+J2RprRpPnxcLAzegRft3BAoVSdUH9lnSD3PkVBcN4qc4DN7MW6
-	 l91ZJXXXA3OgCU79uay9ufHDgu5nTSGs30qEBIbI/f+objKPc9ASPY0ytcx3B/rVuB
-	 4PebztatPSzn4XHXWc77Y4MQ/haO3ZZFF/O21OKkdId2/irWG12xYZGRVH0uJlLtnu
-	 SbjnMIq4Jc7sg6Q+KUFaRHOWRXVNXGq2OplDkBk5K0jTDa5pJoeykJfN9IbJCTW6Hx
-	 QCHYBCVWhFF0UU0GjIJKwFHRWwggDc7NGpeOUPgEHhz+trMwYrRx8tQk1psIQP3AMN
-	 L1uOVgwVx3yzQ==
+	b=IcU6MP4HH67dc2vtGFOsk0mA0/yWS4AfSEs4XR7mgULaDG4yER5ECTXTwNds7AQCe
+	 Zu3mK44Gb6Ad/boTgOd9TkTyBSv5AuRhPr6SIi8Bw1fP2PwMECRGqcUjQ76anGgDi7
+	 /+lRZd88hq9DUZWq6spG96ztP7KSeh8fIBZ/sKMZ+Tuu6NFKGNgvQfC69ByltIy7+v
+	 tcx3EhqSsoM41YhaYw4b8l3IkJWHcx+tzjxL7gVmOsIQ69HZ2KmKyE11Xkcfv3LNDW
+	 HvkdrUZf7kdRwYRjD3PXtCoC3pouB20G2mor4jFeh7S5GiyuvdvwfL1mWev1aZh8S1
+	 0Vj6I1e5oC88w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F31C5561BE;
-	Mon, 21 Dec 2026 10:43:39 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3A539561C2;
+	Mon, 21 Dec 2026 10:43:40 +0000 (UTC)
 From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 18:43:39 +0800
-Subject: [PATCH 4/5] riscv: mm: treat PROT_NONE PUD entries as present in
- pud_present()
+Date: Mon, 21 Dec 2026 18:43:40 +0800
+Subject: [PATCH 5/5] mm/debug_vm_pgtable: add pud_protnone_tests()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-4-ad2d165c88a4@gmail.com>
+Message-Id: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-5-ad2d165c88a4@gmail.com>
 References: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com>
 In-Reply-To: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -136,11 +135,11 @@ Cc: Lorenzo Stoakes <ljs@kernel.org>,
  linux-s390@vger.kernel.org, linux-arch@vger.kernel.org, 
  Pavee Zheng <pavee.zheng@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797849817; l=2827;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797849817; l=2015;
  i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=4GPS7YvbwPCqJOYUNZoaBBzjzHLuAfRHtmGqlfQIG9I=;
- b=I4abaCcDId7wSxHyuSEc+kitKf3OLh7P92Gaw+n+sTdd8ZhQu5Ime+rNbbviRmhVkDi84tD+5
- Oyckg/M6dXtDaS6sUm3P1EunNgDvu+iuXgeupDB0usMVXsZL2mWO0yx
+ bh=0U3T0iu5LLMZnNQeKAeHUBWbOYRppgESX8bZ+L5XZRE=;
+ b=KmCnqu36/31VydkFMi4CWAVArLqE595dYXZtjU9thHHEeCTxt2qvA0vrYA915ekG8bPZM/YM+
+ JfbYicm2tMRCzF9239DZO9x5oQKtiUDzKiNw4INqsvJce6ZTqvr0YiO
 X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
  pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
 X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
@@ -148,20 +147,20 @@ X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
 X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
 Reply-To: pavee.zheng@gmail.com
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam02
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: BCABC20011
 X-Rspam-User:
+X-Stat-Signature: 9hhrfgg68aiwpyohs1imcdbubemx89sp
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: jt537bni9q37jyf9g4awirqybc7t5t5b
-X-Rspamd-Queue-Id: 468E740009
-X-HE-Tag: 1797849824-665028
-X-HE-Meta: U2FsdGVkX1/0GygLCl3M7Y0JPYOLqY3M52yDakSVq9L6aMMlEFX0XlMPOoYEX6x3ZS7Ve5HePRrlXpLG5R+xZtl+NcGjfkNt9JvjcJm9ebA62Nmu+7sUN4J1z+g3Vc2Yw1fBcgkprlcM//rLy3Zd43z3vQOHpIyzBKqIO0DPCHgMO8y/YyFoA8f2F9/hd4FMtBn3yHVikihKVtvRj3G4WdXk940hnzVijIwYICuNSwNrXcidBjhTcs/CAq4F9U4BX+0AMje0Pk7Qs0mDf1D2Mcd8crzUxGxyYE0eblFXzrYFyj/kkPfnl/KVmf/eQ+CRpFKGcE4lpag+DGJWM7c2gA2yAusVaj1WgvP0U3OjVYXfvAtBbLof6GgExSUPo20TGMgSG61nFtszEypaxat2yPPOJucDq04luBkYjIO/Pd25mEg/DgjD/QLOnPb8WlzWkEK66dZ3y2gj/2cW6bhUyQeYM8OTivFh97fiXt1OKTl7KzP2LUkQ85DXYEZSfNZFS2b5GWNn1jXHwX8T+aznupEaRSC+VQ9OUfDS/CqsVoTbT3VSD7TzAQif/dw/AicxnWCzl08N2tzdQNyVcqUyLNUh2Ux1icMkbf3U/1WJmKgfyM76L1rFn4XFWJoFsjmdUfZfQZeIowvJ/FG9NiBiJ6XCjRjHATMKxuGOhJ9JYJg/XM3ediX1/XwmSFZqnsyqRtzG8RgrVcKB/IzUj5mvPRymkVcj4NAjrFmeB4ZbpdO1Cy4Qwf64kT38SW71YzO3KZ+7AJAU+Ut3sclZSRKGrUI+7fCHOdeka0DkadHGKournnYVitljZTRh4SuByQIxDHWSgSuR/JlEGoa3o73IlZ9iGb7j6sR0gv5oeRqR+fVGxCdFvwZjnMlgj6iZttwvVel9kzBMFQAB1ZDdL7Bx/8mYVkSSk2IXO2SYNP3qG0cWhg2R6Ox8ITLLjG/SUAZID3PJ770robXi10E2xcz
- 2Zgf7CMr
- L4EO3Ax14CaTcGBTfeo+9J5XXefI5bdJ1YnZgwVOtdVaG5mxZWtXoz3xl5bDhNKkoQIQ5o1xor3xu2+Jnw6YzkGH30PgQATI5wzd2Krnuek7bMqLjH1mm8bX4ja7H2kY4Jly4yHY9sHUusXsvRbwCPBbqNyZ9MmQGBey+/uLG/CsdGTkFEyOKfjWVmalXulOB7/AppwNGjBljRE2pFopwJgHiGnKkdPAXRyl6xCHpRdd+OZotXZABF2bw2F68UVcbbFn8PWZLaQNRV86r++EJzTst8nAY3nEMe2p6p7UMRaSTyVJZIZQEmLx2d0uLPeD4DC4Xq251IjDL67SYZYZuC4tcftUq+gMyb5uwhXRbmk7QWBdVlm2eR/mARrwoCDxgt7vG36Se+jaK4HiQWBxEGP2EIupIej+k3d8yV6ees7g28k1SXgbCVhJuR2prfX5T49ZoD0OGVqdryQX29Sg5vJnmWQcThUVWjVRpMmnl3PrMclJwZpjrt1DxARvJcUhDx1XPb+/RTRzICA9cE8ETgrhuwUgR6zvQaUlRWqn2WOmLKOpAeRcoy/Mn6EPOxPijg2kfhFQY+2iP6aIG3IYST74dTqPx521bDVW3LWWouarinv9DX8xOp7pWASvkP6xAy5ciSullNDh+V7Mfa3+fcDgYZ1dqmkbHk/VZbIWH049b8/kIgQLGXuE3mMfuoqKqY9CtT7/ws0eUg014VoKv93EMeJjIeDzn+VQMw+NGRjv+NJZbrFUMa5cPwJE2Clyoi0R6kyd5VVnAOqHrKVIeDHLc1GmLYTSJOnBtxAy+hq4WKcXPuH5xo8VP/kz38lyCW4kyIbv6ldjhtX8rgen1shFRHkqK5w6t+F4YDQUQtY+hFuRRrQ8Rgy5utbMxkUdhe3+B5iID+bX8gCMox6SgsvDNnZDOgiaiA6cKB8zt8CDco6cjfVHwciiHW7E/7BYNYFSmlwoJpJAFQNHoCkUPxbfAVPdb
- ntIwCcSk
- lHTSKu0fyNGG6wCPuyD9l3EUcXokj64s6cvbnZE0eOY9jZp9k1I4Cl28FgopOPlIQTyLjo5hL9E=
+X-HE-Tag: 1797849824-804035
+X-HE-Meta: U2FsdGVkX18aXMCzGsPnMfMZx0X7Lh/q6OsEe2zqE10zw+a0catFLWD+2DtLg2ghRI4Ty7KIkCOph7Ln1A+BzE8yhJbOKZwoMZ6us+Wkr2/bH72vAaNsSKqZmiA405hFf4csMj9YnROtvcolkCJGYJnaSTgyvKD2VKScDjkrGen8xjteOs+v05heRV1X7t5iqc4ExjFbwytC1uj0ZhOljeKYmgpLAOw7J+MfwYAF0oOW3gO7vj/VLkiTdinTg9LBQYcMT2U0gR11qhrTOoBp1zxnuPKX/nfVL0h5EK/43CXIwyvjOuq1AvHxkc/PgBvI3mw4nUSfEkVqLfEBOPdp47oBq27uNOBHGBuOEFwOk5oQeGapY2SMtLRSGz82Hv09LpkC7h/0ZWCik4DEfwWhhCNRP18V2JXz9HrrDhkkmk1YhpFFL/+DKlf/MOL2pDfI963ICvK3O8lGYlpZsSnnCOF91i53cumgvYLOz2qdyAR2ARpvdTddP98PdfKuEAoeyEM58WpRPoaYa1j/vMm9cyP+XuiEVIMOiVt3vMR83pdJdFGZ/sbtDTTJopYhq7m6+OkmwIPE+F5vN8/kQ1r7Ubv1BA1qKWVcCjtdA8nmo1hy+RihNACuyKvVPrZYj4G4EI1dKRBMAyBYYsgS8NEb8BnehJTtsDR/UGPd0qxS7N5e2IKjfEZQl+fb/SJrF6FwuYh51lzv/dzAFa45xkWTI61lgRHKW1h03fDqlLaUk8iK6GeyLAIe0ZstWiteI0YMonM3ev8iNUuofx0JS1pfVHw0hASUMtEQY5AK5xXuKPd/LjHikOByfbt8e0jirGNpQBsyJYmBaZ2zYB4EwLqKMtnBKUtglfWGijPB3/lftJ04/9Qo8YjB9j0pR8YKLhKzIpBoxjnUe7OAUCkhklOlGlR1jCPJTrNvKAHnfc5jjDnWZRkroylVbz2coSW5RQMMnKDFgbN1ImIxoMF3Hgb
+ tNR39IwF
+ LwMc6yiw0SRt39/qnqTt/jE2kEV4RJIPEhsQy78QNrxA9QgvJLsTobNmz6RZmKEUJL/lPF4GtmUmXW1YrFC0NUW7hifHI5Bj8siuHM4P+f+Ber/9hpj9jgF0NJwWlApflGKSKCGAzdGOafoA0E3y+cqAK1kOA6FWsqnZUgr+qTFi5T9jRmD656k/vq5qtz2h3s9C7sGlsC2ZIxDuGr6WEn6iuPuFRecbUhuVXi+fe1FTwnPhdGnPRPHWSUA/B5eL5tRqQ5dMSmACe6PKjqsu+DGc8lTyQRm5BeMYkjh/MKHUqRhCL1tIcKp6Hq3iK0NJYk429OeTVhBnlbMrOkkyuOgawkssPOHQqZkBanS/cGQsahHRehmPmGNe0u1iOKqWNDoTwSWpvuTXd7M+wzg/t8qBifcmVyd1GnIIH8FxgfWoBTbxNIRt5wGTwYMReYqLUeZuIZmejDGg1Hd8ADY7RXJftXJ88WrbBlIJEExpvduHIvNxwBbo43bfHFPVrk44SsvX4Zuwudv7R4W5yTrabgqANx2LSc0esMj4edm5lJxXUx9FCfGDiiDdKLuSV64Mm4ZxHX6ZGf2b3sb6BK7u7jt3UPqnRhssbmmS0I83bR95dlBa6dXRxL6H3QxM885NKZSw+JAw7qSdZKXD91nYoNKYbTujTXbWbcRoRlVsByrHr0TmZPB79lJQ5BK1X/l5pyTTrggyRXoOtVePrYkwM8wxaOovLqbKylTvBVyC/UFppiVoomiwj5MzcaAzeQt5k2/ON8H4HcKIYkKJj+FjPw46CZObDuXoYHtMQXR6XWnW97uFEgmc0A9FXq7/xLon+qvU6ztAM4qWS+g9EKUV/01AAGPdAqTtVSDX0y3BhnoISaTBwt9fP5xlxePaqGSK6btO9/h5Ijgc8Q7KspOsS6eykJUd4uF833cEE7lBHxQY50+LUPAFg12z74VsFSAEaPKKZnf90wQBp/PoUL7N35ZZMwtli
+ YnfFB74k
+ aOfDJ+dRmxonAaFR1A1+Gx4WUMpej2X0HAtzyGxhAVnd6bhElCH5AA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -172,61 +171,59 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Pavee Zheng <pavee.zheng@gmail.com>
 
-Unlike pte_present() and pmd_present(), riscv64's pud_present() only
-tests _PAGE_PRESENT and omits _PAGE_PROT_NONE. Because pud_leaf() and
-pud_trans_huge() depend on pud_present(), they all return false for
-PROT_NONE 1 GiB HugeTLB and huge PUD leaves, violating the pgtable
-contract documented in include/linux/pgtable.h.
+Add a boot-time pgtable helper test matching pte_protnone_tests() and
+pmd_protnone_tests() to verify that a PROT_NONE huge PUD entry satisfies
+pud_protnone(), pud_present(), and pud_leaf() on architectures with
+CONFIG_ARCH_HAS_PTE_PROTNONE and CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD.
 
-Since commit 9cb28da54643 ("mm/gup: handle hugetlb in the generic
-follow_page_mask code"), 1 GiB HugeTLB slow GUP uses follow_pud_mask()
-and pud_present() instead of pte_present(). On a PROT_NONE 1 GiB
-HugeTLB mapping, FOLL_FORCE GUP sees !pud_present(), calls
-hugetlb_fault() which sees pte_present() is true and returns 0 without
-modifying the entry, and livelocks in __get_user_pages() until SIGKILL.
-For a PROT_NONE 1 GiB DAX PUD installed by change_huge_pud(),
-!pud_leaf() and !pud_trans_huge() also cause change_pud_range() to
-descend into change_pmd_range() using the 1 GiB DAX PFN as a PMD table,
-and zap_pud_range()/copy_pud_range() to clear the entry as pud_bad().
-
-Include _PAGE_PROT_NONE in pud_present() to match pte_present(). Do not
-include _PAGE_LEAF, since swap entries with _PAGE_SWP_SOFT_DIRTY reuse
-_PAGE_EXEC. With _PAGE_PROT_NONE included, PAGE_NONE PUD leaves (which
-carry _PAGE_PROT_NONE | _PAGE_READ) satisfy pud_present(), pud_leaf(),
-pud_protnone(), and pud_bad(), while swap entries remain non-present.
-All riscv and core mm pud_present() callers handle pud_leaf() safely,
-and gup_fast_pud_leaf() now rejects pud_protnone() before calling the
-generic pud_access_permitted() fallback.
-
-Backports require the preceding commit ("mm/gup, hmm: honor
-pud_protnone() on huge PUDs"). Because riscv inherits the generic
-pud_access_permitted() fallback and disables CONFIG_NUMA_BALANCING in
-defconfig, backports prior to commit c6f11553c067 ("mm: decouple
-protnone helpers from CONFIG_NUMA_BALANCING") must define
-pud_protnone() unconditionally on riscv rather than gating it on
-CONFIG_NUMA_BALANCING, or gup_fast_pud_leaf() would permit
-non-FOLL_FORCE reads of PROT_NONE 1 GiB HugeTLB pages.
-
-Fixes: 9cb28da54643 ("mm/gup: handle hugetlb in the generic follow_page_mask code")
-Cc: stable@vger.kernel.org
 Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
 ---
- arch/riscv/include/asm/pgtable-64.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/debug_vm_pgtable.c | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-diff --git a/arch/riscv/include/asm/pgtable-64.h b/arch/riscv/include/asm/pgtable-64.h
-index eb7708e35cf9..7b8ea0b6a79f 100644
---- a/arch/riscv/include/asm/pgtable-64.h
-+++ b/arch/riscv/include/asm/pgtable-64.h
-@@ -210,7 +210,7 @@ static inline u64 riscv_page_io(void)
- 
- static inline int pud_present(pud_t pud)
- {
--	return (pud_val(pud) & _PAGE_PRESENT);
-+	return (pud_val(pud) & (_PAGE_PRESENT | _PAGE_PROT_NONE));
+diff --git a/mm/debug_vm_pgtable.c b/mm/debug_vm_pgtable.c
+index 2875fd22d7bb..403894df1c28 100644
+--- a/mm/debug_vm_pgtable.c
++++ b/mm/debug_vm_pgtable.c
+@@ -696,8 +696,30 @@ static void __init pmd_protnone_tests(struct pgtable_debug_args *args)
+ 	WARN_ON(!pmd_protnone(pmd));
+ 	WARN_ON(!pmd_present(pmd));
  }
++
++#ifdef CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD
++static void __init pud_protnone_tests(struct pgtable_debug_args *args)
++{
++	pud_t pud;
++
++	if (!IS_ENABLED(CONFIG_ARCH_HAS_PTE_PROTNONE))
++		return;
++
++	if (!has_transparent_pud_hugepage())
++		return;
++
++	pr_debug("Validating PUD protnone\n");
++	pud = pud_mkhuge(pfn_pud(args->fixed_pud_pfn, args->page_prot_none));
++	WARN_ON(!pud_protnone(pud));
++	WARN_ON(!pud_present(pud));
++	WARN_ON(!pud_leaf(pud));
++}
++#else  /* !CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD */
++static void __init pud_protnone_tests(struct pgtable_debug_args *args) { }
++#endif /* CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD */
+ #else  /* !CONFIG_TRANSPARENT_HUGEPAGE */
+ static void __init pmd_protnone_tests(struct pgtable_debug_args *args) { }
++static void __init pud_protnone_tests(struct pgtable_debug_args *args) { }
+ #endif /* CONFIG_TRANSPARENT_HUGEPAGE */
  
- static inline int pud_none(pud_t pud)
+ static void __init pte_soft_dirty_tests(struct pgtable_debug_args *args)
+@@ -1315,6 +1337,7 @@ static int __init debug_vm_pgtable(void)
+ 	pte_special_tests(&args);
+ 	pte_protnone_tests(&args);
+ 	pmd_protnone_tests(&args);
++	pud_protnone_tests(&args);
+ 
+ 	pte_soft_dirty_tests(&args);
+ 	pmd_soft_dirty_tests(&args);
 
 -- 
 Git-157)
