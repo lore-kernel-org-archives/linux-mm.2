@@ -1,106 +1,145 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2F90C606AB01
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 18:48:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D0FE1606A688
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 19:19:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVp0qZcx
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GGgkW3j2
 Received: by kanga.kvack.org (Postfix)
-	id 5729F6B05B0; Mon, 21 Dec 2026 13:48:42 -0500 (EST)
+	id F2A5F6B05B0; Mon, 21 Dec 2026 14:19:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4FCCF6B05B1; Mon, 21 Dec 2026 13:48:42 -0500 (EST)
+	id F024D6B05B1; Mon, 21 Dec 2026 14:19:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3EB076B05B4; Mon, 21 Dec 2026 13:48:42 -0500 (EST)
+	id E18D96B05B2; Mon, 21 Dec 2026 14:19:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 16A386B05B0
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 13:48:42 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 52A55C0A2C
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:48:41 +0000 (UTC)
-X-FDA: 85568876442.03.9E8776A
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 961014000A
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:48:39 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lVp0qZcx;
-	spf=pass (imf01.hostedemail.com: domain of tj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 7B9426B05B0
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 14:19:33 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 07F981615B1
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 19:19:33 +0000 (UTC)
+X-FDA: 85568954226.29.305BA47
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	by imf27.hostedemail.com (Postfix) with ESMTP id A8E6B40011
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 19:19:30 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=GGgkW3j2;
+	spf=pass (imf27.hostedemail.com: domain of luyang@redhat.com designates 170.10.133.124 as permitted sender) smtp.mailfrom=luyang@redhat.com;
+	dmarc=pass (policy=quarantine) header.from=redhat.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797878919;
-	b=Lg3cz7C2XXSXmlHtW4blqbXX/PLfdDswVpwFikqYtsBtQMVNEwm7NJCuIHPT9j0uq8wcxo
-	hymTN+4BJ9swsT6RXGHZZ34bR5PPmjJSP5DjAHLi4F0L7ZR2iN/8KfTe2iRfWlQBBtNL2B
-	xIB6Vk88CpB2DPgbxUe/+wUS17UQ+78=
+	t=1797880770;
+	b=m0HCHYqL6riofEM605wG5ZGuA5GauT8MNRRlqipz4kozyUv3ciW1qxv2BDhlBLwpg9zFmB
+	0L+ux5KYHe90WYyIx5dCLAKYe0x2rkhQE8HF+RDfpc2KQoOTfA+cL3aTsG7gfeKa1oa5yR
+	1JNy0ZvrCLwkExL97mOLzOgC8JiWvQA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797878919;
+	s=arc-20220608; t=1797880770;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=cphYsNF71w7qi2PbsaYP7XJeiira2+BkBNQfbT+9JuM=;
-	b=ohbAZ0smahlRmwr6hrv037ec80YtJXV7OXfqKIVYKWllpgNv9upnXnJCprzucIiLc28raF
-	oYXiDbTLKNcCmvzEWOefNCNtWNwBrZshMnrar8/tEwrbibRcyZ3PIX/4PZuRWwLiGCfNbq
-	GiXt9LoJUMUZE0qKKeCoyT1eiMXgDU0=
+	bh=t9kcnjTN2P82/9LffSnHO+YySouivuJnZjAKDyGwOqo=;
+	b=HVyddUia275OxLE5qJSvILtEBl+YgaVWvWVTDS4lhoFkR3tUWzxlgdnBjYuNk64Lyozq/c
+	lmMgFNN+VC7+cai66GdY4QX1c0WuaAM21ZmoTdFHIL8mknSsk3yFkaSUYawFs6pkMhG+L8
+	Wms5ZH03LKdpajMpwN0lHLepBouK9fw=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lVp0qZcx;
-	spf=pass (imf01.hostedemail.com: domain of tj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C415F44685;
-	Mon, 21 Dec 2026 18:48:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B4471F000D9;
-	Mon, 21 Dec 2026 18:48:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797878918;
-	bh=cphYsNF71w7qi2PbsaYP7XJeiira2+BkBNQfbT+9JuM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=lVp0qZcxT77xU5xwFkIkLxzPICmJxtLMiq8TpABSdrpj20Kwa8Mn+IdgBukZ3EoLD
-	 9dPJD9bdWj6BcnCq8nKlRrPFMe8XlwNRrTAhU4rJuXfkP1ah91RM+zterVT0eGqJc+
-	 KOQGDcXgfYB71KBR+gxlE3DFS1WKg4X2HiPymchdG9DclF7dnJodUPqKtT9dj6Os5U
-	 8vZoYZDaxiykLGhhonhEUbEaGQ+4jDczH4uWPaXKYng+S70Vvk8mXdhC5gY4y93Rqy
-	 6GXe0Iwy/ZN3dH+IV30GF4yEuwn7V46CBt6FU57rCk3pf6VnaPvBP7OLyypa9mJVZG
-	 EaWeQoaXbsDtg==
-Date: Mon, 21 Dec 2026 08:48:37 -1000
-Message-ID: <dbe26a7de00fa862c09386a507959ddf@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Pavee Zheng <pavee.zheng@gmail.com>
-Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>,
- Changwoo Min <changwoo@igalia.com>, Ingo Molnar <mingo@redhat.com>,
- Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- Dietmar Eggemann <dietmar.eggemann@arm.com>,
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
- K Prateek Nayak <kprateek.nayak@amd.com>,
- Cheng-Yang Chou <yphbchou0911@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
- sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org,
- bpf@vger.kernel.org, linux-mm@kvack.org,
- Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Subject: Re: [PATCH 0/2] sched_ext: Fix two lockdep-invisible fork/hotplug deadlocks
-In-Reply-To: <20261221-patch-fix-kern4-scx-fork-hotplug-deadlock-v1-0-69cfb2ec7e8f@gmail.com>
-References: <20261221-patch-fix-kern4-scx-fork-hotplug-deadlock-v1-0-69cfb2ec7e8f@gmail.com>
+	imf27.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=GGgkW3j2;
+	spf=pass (imf27.hostedemail.com: domain of luyang@redhat.com designates 170.10.133.124 as permitted sender) smtp.mailfrom=luyang@redhat.com;
+	dmarc=pass (policy=quarantine) header.from=redhat.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797880770;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=t9kcnjTN2P82/9LffSnHO+YySouivuJnZjAKDyGwOqo=;
+	b=GGgkW3j2Rn0xWG07Z5DN9gfO1YlrKE/7xp6t5YlMoxU0U9i4ouLRydm/CfriR/CFc5JDKb
+	ZKqgI3ZlgM1Ssk9pDNBDL8+TTX82FAHPxfQBSXCieddM5uYIexIIVZ6BbI7o2AQTY0/yJV
+	o0t17lCVLsJj6AFDHusulPMnoJgO3V8=
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
+ [209.85.222.200]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-664-Fl-2ilvYNTmZkfmIjaUGzg-1; Mon, 21 Dec 2026 19:19:28 +0000
+X-MC-Unique: Fl-2ilvYNTmZkfmIjaUGzg-1
+X-Mimecast-MFC-AGG-ID: Fl-2ilvYNTmZkfmIjaUGzg_1797880768
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93909014c85so988858285a.0
+        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 11:19:28 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797880768; x=1798485568;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=t9kcnjTN2P82/9LffSnHO+YySouivuJnZjAKDyGwOqo=;
+        b=wjs+khNkX6oCkhELXr5WCHnfUzwpbHea8uBTdxjbXXazWOGCmujrtwbJTCNzSnObzL
+         OtSu0fuSDGXvn+CZt2vRqlkJGnKq/jrNSDdk2/+gckyGVZ7UeLgZHtFHgFqvxv9/KeZ4
+         gUmoGXDgpmNwfbP6P5F8agtT/7FZ4Bq9mKPbrYA6lNCqIScb6pxVGKOqsCILaLjfNV+e
+         MUZ5OpgViVifupRH1w+6vvkqudb7+gU6bkV1v74xAHITTUjEpuANAjssRz3EN316KaVW
+         DgqvVB5lm0x/WlGYrB6yHXiOVN7VHfRXuwt52rjMpWJ7cbxy9ua+AE/M5iFsWqG/TbAj
+         6yhg==
+X-Forwarded-Encrypted: i=1; AL+hErGIxkhbNhYWxV1kIXTM0FkbM7XVe2KIOS24det73FrNRcgtd3MNpxrTXcNMYJhoPT3muYialtv/3A==@kvack.org
+X-Gm-Message-State: AB4q+uFy+HyE3QrKA0I+mtzf+CZ7xqSlS3uEReUhwwV1EFNy+p48eaOQ
+	UkXp6ShTaUwYZA3ascYm+NeynoNZWFtj4tWx3W2R6qjvfKRiMFwhulsLeXM690G37PBiY6XImyk
+	l188IK+Gugg0I+MvFTbauR1EM4G1wCMBn3dtmO6+FKkpRpKX+RxhX
+X-Gm-Gg: AZFdTZcIGhawj1CWgE0QpVwR9MjhKoVjTm2kVtoWGkoTFzNNmEByYmZoyihwlraVtrf
+	KhVZn2G60hkZ+P6WpxWv7K4OGgjEDkJWzmYDMWNPAU1KhTusyBXUEJDSReBhXtddvchFccz5ZJ2
+	i4g+NYlvlfGunWe2ZcPF5yt2zodBlIiDgGAe/OrHQVuvHdxl/L/Tm2NK2s+R/CLrODN9gagtmmk
+	weFXQgoxI26F0Bx6pSV0RLYZC+Z+kRjp4pZJ0RmBMyGEYgkI5pLvq1ojmJW6nzZqbd+qhjfBXb9
+	nfmVkm+v3dYZKl/THV8UVvFDX1Fpg5txrqlz8wMZ54WtBd5mUULWW0sbZxyut8B0y96YUpHJ6VF
+	lYACdm4bhpgDJrdAjGAVcl3u0Sqx5DYVJtgV5lknsEOfJPsY488v+37euHDRGJqkMs9ZmN8aOBZ
+	j2hqrIx8DDs631
+X-Received: by 2002:a05:620a:440c:b0:94c:b08a:29ec with SMTP id af79cd13be357-951d99afd7emr1490566385a.11.1797880767731;
+        Mon, 21 Dec 2026 11:19:27 -0800 (PST)
+X-Received: by 2002:a05:620a:440c:b0:94c:b08a:29ec with SMTP id af79cd13be357-951d99afd7emr1490559485a.11.1797880767084;
+        Mon, 21 Dec 2026 11:19:27 -0800 (PST)
+Received: from luyang-thinkpadp1gen7.redhat.corp ([2607:fea8:9625:7700:a169:39fb:dc89:866])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dfbf101csm631090785a.32.2026.12.21.11.19.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 11:19:26 -0800 (PST)
+From: Luke Yang <luyang@redhat.com>
+To: Ryan Roberts <ryan.roberts@arm.com>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	David Hildenbrand <david@redhat.com>,
+	Dave Chinner <david@fromorbit.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Kalesh Singh <kaleshsingh@google.com>,
+	Zi Yan <ziy@nvidia.com>,
+	Jirka Hladky <jhladky@redhat.com>,
+	Nico Pache <npache@redhat.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org
+Subject: Re: [RFC PATCH v4 1/5] mm/readahead: Honour new_order in page_cache_ra_order()
+Date: Mon, 21 Dec 2026 14:19:24 -0500
+Message-ID: <20261221191924.2189682-1-luyang@redhat.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <fab67b6d-59b5-496b-a25a-5da62f2f41dd@arm.com>
+References: <fab67b6d-59b5-496b-a25a-5da62f2f41dd@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 5w4pTHWNRNZUQ7KEwSFkQouPNmqK1ND-rEIzdl7gQqk_1797880768
+X-Mimecast-Originator: redhat.com
+Content-Transfer-Encoding: 8bit
+content-type: text/plain; charset="US-ASCII"; x-default=true
 X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 961014000A
+X-Rspamd-Queue-Id: A8E6B40011
 X-Rspam-User:
-X-Stat-Signature: ishpoo3npmumkzdw9eey8qkjeniygkgp
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: 7hznykwtcd1tgtnjgmhexdyx3fbhafbo
+X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797878919-109277
-X-HE-Meta: U2FsdGVkX1+Gomkz0BZzeEqw0kpw78seyfx/MxHbBZK8TQe3AxMIOjlHpx1vXzv6btJQ3wd6G6SM0tpvz5ujPIySH6v4nhvrpS7eEEjbDu9iJ5M/iRt5e3/Y3HptLpetgpYmAWQ1nGX+XppjyjfHjWvEtc0jXFVtWeT5d2sIKS1CjneoBKnYiJ742HHQRqXuB189I1EjGvC2N5rECEzAu/595dS61iQJdfy2vXetxEwfUjDmAR1KEbfN1gs7kBHbhBW+t0K+emQafjY6zewMRTdbEz6Ewzku6x1JjRI2OTNdMvJIupIffEMH9sBJFFGWMO1s4jqL7bLmXb6RDUYDLYvEflLiIR2snlT/dar4U/CkdCzzyXOgjtlEcbYkO7/n2QdYxIJw+WSxRypBiKJ4SdZ/UmVIOb2opJ2OFiL/boxVfp4vZZ+yk8EcOUbHwf5rXOYokKFqe0qruPlQbSa62YjxgaK2nS63BxlX9jtYTjAbw8o8Y5A7YV9ib2spGyBSyWbeLzC3/WBx/+oD//LP1iTkQZOzvfldPGKdfC1p6OiCAz6UdR/Mg8gwHooIh+UoePJSc15WR6cqpIpKzeCojiRa1KcE16PaauvpgS+l/OP452zwqNF221Py2lCPrRwgDexmLXQjPdku34NEAIJA5z7QDkpXi8M6FCqmY5Lp0wL9qWb6Zm/RsDs/I4sr9fMIHBuucBJowCqv4YbmbTkGNsDAM0+GSbOk41qXOZK5cNdC4dK35EVKYCbNHzdryA19xTGjyc1rIb/x4dex/IGE6cGhuDjBrp4JoUZpmo47phRXaMc9yBxVvxUKIJ9vkrSvYWHEPxInp0Xr48yyAMmttEZzfgZO4aN+8g5Sz1+6abwdbmspuUn7K7W7Bakx9DieuvvwLZGXUtFoE4hF+fnooPYqeKneT+T61ieWFzXXKhrcvavBLTG9LeMBvyMo9jAmiQDjlyKlX1pQo7xCHEM
- IYSFMdKF
- GqrqjMkKVIiLCcNuyWyn8e9oCqNByn58DOKlh5wj8VLWWls9TqtU2FG2F/Zg2LQPGNnYHmauMHR0qq9hSGaMaXk2R5zKQryRnCgpJXZUoSV7mq/+ONUasmJiA94OtG/3EuvgFKhkRAI9FIB69Ud49Vtg+kjUXlERl/vR+XGX70xG+/Fpd1cJqzF/SEzM0iJKr1yNCUi/bTeLKrnj1OQ4I+RlOjECt1UB8taconMYTIwLp+RAsnViq0Xw4aEctx5J/XK+XnHz3rPT0vU49j28eLGTSi83obwNRh2asluodRdHn2xIxE0JuU4FUBbDGMInoMV415M9xZ3Y+1H9nYxLBlXb+64kvt+3QqhP3VfnNb08cztwpZ+dzsmYXeIVDvCUaWMfrpCxkaNwBC+MErq78uN4oKETOuwDfZlVLN4SEqSOkxPVRTLkYUhEgGX+NnDBuYsVw/ZvYjXS8jQWWFEgb74T3j2UigdwZNfMUjhIpu0ZH6Sy2GK0S8AnGUl3vzMvlYtCbd+sICnkeAAKymmu36mW13pFM+Ut++v5tkZTomfm2KzAlfhU3IGcbk+b2Lf1RvuRomPUr4UWoF3qSBhlOqY1YU1Ohf45eJuEiJpEtQBGLB2d+ZFqNOM+kxIaS+eKXU7oZp65MJ1Ej4vbxoeyBEe3T/ay/ngwrXMIj
+X-HE-Tag: 1797880770-682995
+X-HE-Meta: U2FsdGVkX1+wbBoWfwlnL0a3zJo2mjgmwabeqMbom699RXy5kGeHanGKzF1YqRF+OgCLaxvgTBHTtadbmPha5WOmw89uyoKC72oy6oGmFDAWbzRoaqvoQwnuNfveRiVcw3uhY5jZRmsmlYup0/eEIaWHbQ7AgGrh4F9F1vPNwkcjTC6tJac1XW59keVBoUUKFr0g4pfUXNTyXLaDa2ctwlT8Hf5MIfBnydmjzX/RpJa++hxNqgsC9G2CzrQSkR1aVJxlZ5wB86Lulcmny03B1JBmLNUJkEtqs7Dzd9s4GinW1k2Jep213+3K+hXDE6gWdbYtlqsfyVjbuDqAkYRwrP9s6MhmBMs4TjXnT5KZziUtjP5RQUvLckrN8+3g14rEDvWKIOI/R+PDgsDfP72Og4x4x05QZNTv0GKJ1DPV+HFa86PkzBRLybh70yqG0Bx7LIwrqxwLhAqDRExoCN3eiGD/TJ3BpAWQ8HkkZNfHaBeyiqeVEiRU7/ZZVaBEiKd+AKgPvoUg5sPod+Ye/hIH3EZr4kWLC4UlzRQ4110VfK3gs7Ob9QtC7DWCEF4zg0ZccsLsKUlcTEJ2rgI6kKgPg7tUJyko2I53wt2LBu+CBSdq43E26/O3vHW/nT0rMpEdX75q8jkEXPkn1xA+FyHddFnTVEZHf3D7aPI83YOH4sTFjKnj0pBb9DaL7fZ+eg+eTn5nG5O0keUWJph9Kh1q5nle3GOKYHSYsMyZ6lss7ldCYmbbFrcXwdG6ZB04pJAuJxME0PMlsXu61EDg4YR85RZslbMAXCJ826PGjtjgox+IxDSPaPurJGYarF2tjis8ZezJEzsEhp4j31yiP6E2q+G+3/dNjoZ5VKkFy2VEuXZD53rSBn2sH/LCxPwBL2njrcdBmhIxTWjf3dWZlyk0c9RdpQXVohrArFRf0aWGPrZJSb19s3H/ObFnX3hwcy/U3XYJbE47Ht5yt0fAGs1
+ vCvc7lPj
+ JyO+62UZ4FOowcRinyTi18gBwXfcMr4kRoQWfSRvc8Q7EwUz7TBxGzyfEZ3G4oijSqv0AFQnZN3b99rB8axn+FIDcLWJ/M+nq+UmIyEJHWmigvzX8TnnOeS3z6uIR9vR70zC05cyUtIZ9zlzyvxrbOgsrwaqVF2FjxatJiAQbHLDtPF0BD0ETrAJAVMgHJ8aiE82wOL8w3XjvGTlESRaSTBtD4ZnIKMB6G0aBwqc9ganqJKSufV0aLocGlNYS1AKPN/WjyTnQ5LDG+WHr6KsfDhKXtNU8v9D/RGsJt5fsPCG80ahX6pcCEkaQeOWx0gSx+FPFcPO9inVSIcp+Yi70cqalJZUol83hy8xbykJyXA5M8unoMV2Cal0Q0srONVVmIW/5ZdDZXJo8QUQpVTSGgSGD/KG5n+HG1pbWxB4fzq5PHAyZs33uCulnLWZfPazveBflPNkfFLklSNxXXPTKNZDFYt2j8MwJV2Pm4hv8RBnrpNncQQHQ1C3TlxGElvdDskWEmz4h0Z0OpOOHCru33Jk9llSZ9Su4nfpP3uWFdlxRppLNrwm+2/VVyzQ9hk4LCNweF9QPA9mUqosskP3FV5+gUr6LfENgzXs0zU4CCM/5HvM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,74 +148,38 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello, Pavee.
+On 05/05/2025 14:00, Ryan Roberts wrote:
+> On 05/05/2025 11:09, Anshuman Khandual wrote:
+>> I guess performance wise this will be worse than earlier ?
+>
+> Maybe, maybe not. If higer order always gave better performance then we
+> would always surely use the highest order? Order-0 is a bit easier to
+> allocate than order-2. So if the file actually isn't being accessed
+> sequentially, allocating order-0 for the cold cache case might actually
+> be better over all?
 
-On Mon, Dec 21, 2026 at 06:29:32PM +0800, Pavee Zheng wrote:
-> This 2-patch series fixes two lockdep-invisible deadlocks in sched_ext
-> between scx_fork_rwsem, CPU hotplug (kthreadd creation via completion),
-> and cgroup_mutex:
+Testing the pread_t100k and unmap_rt128k libmicro benchmarks reveals a
+regression of 10-37% on x86_64, across five host types. Both tests
+re-access the same region (under 128KB) and never reach a readahead
+marker, so the page cache stays in order-0 folios.
 
-Thanks for tracking this down. It's a subtle problem. Given that CPU
-onlining depends on fork making progress, moving scx_fork_rwsem inwards in
-the locking order makes sense to me.
+pread_t100k, 1 thread, usecs/op (lower is better)
+unmap_rt128k, 1 thread, usecs/op (lower is better)
+good is the parent commit, bad is this commit
 
-> 1. Patch 1 moves static_branch_enable(&__scx_tid_to_task_enabled) out of
->    the scx_fork_rwsem write section in scx_root_enable_workfn() so
->    static_branch_enable() -> cpus_read_lock() cannot deadlock against
->    _cpu_up() -> kthread_create_on_cpu() -> kthreadd -> scx_pre_fork().
+Host                    Subtest       good    bad     delta
+----------------------  ------------  ------  ------  ------
+AMD EPYC3 Milan-X       pread_t100k   1338    1840    +37.5%
+AMD EPYC5 Turin         pread_t100k   1338    1840    +37.5%
+Intel Xeon 8351N        pread_t100k   4025    4765    +18.4%
+Intel Sapphire Rapids   pread_t100k   3587    4206    +17.3%
+AMD EPYC3 Milan-X       unmap_rt128k  5411    6618    +22.3%
+Intel 2S Xeon           unmap_rt128k  9632    10622   +10.3%
 
-I don't think this one is right. Can we instead set the locking order to
+Note that these are microbenchmarks of a very specific situation, so
+they amplify per-op overhead and likely overstate the impact on real
+workloads.
 
-  cgroup_mutex -> cpus_read_lock() -> scx_fork_rwsem
-
-and follow that everywhere? Then, the key can keep being flipped under
-scx_fork_rwsem.
-
-> 2. Patch 2 defers scx_pre_fork() from sched_fork() to
->    sched_cgroup_fork() (re-evaluating p->sched_class under
->    CONFIG_SCHED_CLASS_EXT, scx_fork_rwsem, and p->pi_lock) and reorders
->    all four sched_ext writer paths (root/sub enable and disable) to take
->    scx_cgroup_lock() before percpu_down_write(&scx_fork_rwsem).
-
-The direction looks right but picking the class twice is rather nasty and
-sched_cgroup_fork() becomes a misnomer. How about something like the
-following?
-
-1. Rename sched_fork() to sched_pre_fork() and sched_cgroup_fork() to
-   sched_fork() so that they line up with sched_post_fork() and the
-   scx_*_fork() hooks. No functional change.
-
-2. Move the class selection from sched_pre_fork() to sched_fork() so that
-   it's picked once there with __setscheduler_class(), along with whatever
-   else can be moved. AFAICS, nothing in between looks at p->sched_class.
-   What has to stay in sched_pre_fork() is the resetting of the sched
-   fields copied from the parent, TASK_NEW, the prio and reset-on-fork
-   handling and the -EAGAIN for deadline.
-
-3. Establish the locking order.
-
-   - Fork: Move scx_pre_fork() to sched_fork() so that scx_fork_rwsem is
-     read-locked after cgroup_can_fork() and thus nests inside cgroup_mutex
-     for CLONE_INTO_CGROUP. As the class selection is already there after
-     the previous patch, it stays under the rwsem.
-
-   - copy_process(): Add bad_fork_cancel_sched right above
-     bad_fork_cancel_cgroup and drop bad_fork_sched_cancel_fork. When
-     sched_fork() fails, can copy_process() jump to the new label instead
-     of the function calling scx_cancel_fork() itself? The current code
-     already cancels through the error label in that case and it'd keep a
-     single cancel site.
-
-   - Root and sub enable and disable: Take scx_cgroup_lock() before
-     scx_fork_rwsem as in this patch.
-
-4. In scx_root_enable_workfn(), take cpus_read_lock() between
-   scx_cgroup_lock() and scx_fork_rwsem, leave the
-   __scx_tid_to_task_enabled flip where it is and switch it to
-   static_branch_enable_cpuslocked().
-
-Thanks.
-
---
-tejun
+Luke Yang
+Red Hat
 
