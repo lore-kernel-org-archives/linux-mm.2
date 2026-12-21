@@ -1,100 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A0004606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 09:07:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 47FCD606A31A
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 09:07:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rF7VYyMN
 Received: by kanga.kvack.org (Postfix)
-	id 2F7C66B05B4; Mon, 21 Dec 2026 04:07:16 -0500 (EST)
+	id 51C946B05B0; Mon, 21 Dec 2026 04:07:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2A8716B05B5; Mon, 21 Dec 2026 04:07:16 -0500 (EST)
+	id 4F2876B05B1; Mon, 21 Dec 2026 04:07:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 16FAA6B05B6; Mon, 21 Dec 2026 04:07:16 -0500 (EST)
+	id 3E2B26B05B5; Mon, 21 Dec 2026 04:07:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id E3D336B05B4
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 04:07:15 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id A50BA161385
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 09:07:14 +0000 (UTC)
-X-FDA: 85567411188.16.C419B9E
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 4475E4000B
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 09:07:08 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 0E35A6B05B0
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 04:07:55 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 806B3C14B7
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 09:07:54 +0000 (UTC)
+X-FDA: 85567412868.03.A6F7035
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	by imf17.hostedemail.com (Postfix) with ESMTP id A759740014
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 09:07:52 +0000 (UTC)
 Authentication-Results: imf17.hostedemail.com;
-	dkim=none;
-	dmarc=none;
-	spf=pass (imf17.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=rF7VYyMN;
+	spf=pass (imf17.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.215.182 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797844032;
-	b=sLQTrfLxXvWaYKRE7PS/Pd4DJr//7it72rrw+nXDBDXP5li6B/2AT2K+LzcrWznis1n36S
-	B4dTm9IeOQhwnatPssdjxar6cgwRKn3wjOuDSsYCPmVnWEpMcTtqRSrHUkHIS2za2PEugm
-	0/DlSwfBBVLU8UzoCnaBlCqxsrrPyi4=
+	t=1797844072;
+	b=BaDtLKm4W8k6QeA1cYYF+3uKmLOhSVl+H1Cbad+2tPFbjcR3X6rqgpf5hYwKcFvMcpP8Yx
+	VXroCT5eeT2rtRV1vQX4OP2SmA2kHnJknm0QX7bN7c1/Kh7MslNhou2ZoBNzM/3hZ5jQ97
+	UFf0dWgRS6m6XtBAfezvyhCyelaR+q4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797844032;
+	s=arc-20220608; t=1797844072;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=CVV0+la3HsgQ7AjeONSE90WQOg+p2XbWG5EWXj4s/18=;
-	b=vrzv6HHmpAyvIFnSGwuUL0fZ0/moPipygGYDPAV1/FQ7FSC0t+trEXVPv78OqAluKEwTCR
-	QdP9yxdyqkneH+PDoGvsjV5k2roKITt0EBtypjrUDFnlHHHbre0g0mV0A7sPbjHAlo/lSR
-	qWpOiqBcrI16jnYvyEBngtQwUmuehcc=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=d+oH6Ber1BJzVHc5MAw88NIKiT56pTPp6tdb3czIGSs=;
+	b=6kWgttrmiLtD7fOgKWTnt6tuc7D1wWu3z0Cto6pjt6PmGXqCVBEUjYiQTblPtnJKv/6K1q
+	NmsLQk44f0sC7qRjGPACgqrvq0Pz5N/8Zz8Wuzl9BbPjBDVvhQgy8t+vDJLUX4gRTKpwFx
+	ceqoWwMW3G8sTWkx2M0jGEqA1KjoIfc=
 ARC-Authentication-Results: i=1;
 	imf17.hostedemail.com;
-	dkim=none;
-	dmarc=none;
-	spf=pass (imf17.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn
-X-UUID: e10eba10fd1d11f19a56ed5b684f684d-20261221
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:52ddf222-a02b-42c0-99dd-a8b633affec3,IP:10,
-	URL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:5
-X-CID-INFO: VERSION:1.3.19,REQID:52ddf222-a02b-42c0-99dd-a8b633affec3,IP:10,UR
-	L:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:5
-X-CID-META: VersionHash:7db8b62,CLOUDID:9e3a61327fa7f3c7f80f37e8ea609efe,BulkI
-	D:261221164458SIHU3DS2,BulkQuantity:2,SF:17|19|38|64|66|78|80|81|82|83|102
-	|127|153|841|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil
-	,RT:nil,Bulk:40,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,D
-	KP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: e10eba10fd1d11f19a56ed5b684f684d-20261221
-X-User: lienze@kylinos.cn
-Received: from [172.30.70.81] [(39.156.73.11)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 672364542; Mon, 21 Dec 2026 17:06:59 +0800
-Message-ID: <e4f0099d-24d7-4162-8e1a-20f465d7c301@kylinos.cn>
-Date: Mon, 21 Dec 2026 17:06:57 +0800
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=rF7VYyMN;
+	spf=pass (imf17.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.215.182 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce420ef6a49so722806a12.0
+        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 01:07:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797844071; x=1798448871; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=d+oH6Ber1BJzVHc5MAw88NIKiT56pTPp6tdb3czIGSs=;
+        b=rF7VYyMNLAH8/yZPrLiL2AxLaPxWju2Eq9F6l8vg3Dp8cGzkzAvJ7ofZvDrHrwsobO
+         mdG7i/zUZ4FU1MP5dZoPcvG15relt4oYMnpR52fwpHZ7WQYxUSDkUCt2oYZhplr+vUwk
+         aYIVhLMz8ihmFud4/3K68lcbmEin8r9uo+Y1x2Kglxk1AiyUx902VPZ3OqqgW9mKNdK6
+         JG3bddDd+5CZD/fUIZLWR/XfP3RhKcTAUg6AjhD49Eb+/Ty7gd3QhsruUhLVghcRcwG4
+         dzhk0HMw+k3wrnn7xCDs99MzMybikpri4z6OYL8PysJm6mXzieSCxn9EIEFiQgXLZvQp
+         9f8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797844071; x=1798448871;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=d+oH6Ber1BJzVHc5MAw88NIKiT56pTPp6tdb3czIGSs=;
+        b=QCCiE2KcXztfk4FlZJOS6CW0e2EsEQtSxz7vcs5sRJEtURpYIMcAOn4d2JOAbLRql0
+         yV6r7Jd4961uqS030N6A2OF2063C7q/5OUNbfePKBF5TNfhk5qsdX4CwuCGWqAJn4veR
+         mOa0FpT5qjg6TgEYjoUY92/lAaaYXj+G7G4hyS/b/9el0VpeMmKwpvM7gisjSahg8j2J
+         IW7YERiqN4Sa/tsPL2nSV2etTEsVGwTURJi/Spk00Z5AubqWE+sBh++Qp0TAndX5hVfs
+         HB7xr9wEEK36QHjBbMfJSI0cylbWftspp3okIyO5FFYaIvcHqFZDjUzhy2S8c7+HXvWO
+         5N0A==
+X-Forwarded-Encrypted: i=1; AL+hErFb8/nBr6nKqWyGx3jqy7AlLvcGI3Ar8BUUOIQT8KxUtiHo5AHNNCvzZXoYAqV8KI3ol1JzDaK7tg==@kvack.org
+X-Gm-Message-State: AB4q+uFwVDgZg9DmmGT/JurGw/KnvUP347h6O5owV2CiEdffeP8EHi6Q
+	FjWoSh0JuZmYW/AcQSpoXStGO6Kud0TurD2koG3brOAbanx/sAiftugX
+X-Gm-Gg: AZFdTZcK2jluJ+y5UIKruzDZuz1jSe6/DzabGUenqRCGdCV5cscPDr7pSWIRqtUTpRq
+	zTAv0itPEKA2w6vEOV4QeDIVmgkFYzvqLm5Vzh/xxdhYuKaplDrmHR7YaiNOTzljAUWSKfdXZdg
+	ErAQOl9BY5r7fkg/eiD+n9iNsezlSgVeOPVT2355UgLTxiloEvvo00jpDjyrcWAKi1MtDtQsclH
+	4CFeMW+RZmekzxP65xBf+KZsg81yOBnUgSdsX/gxtCQVKRGfyt6WrToNGFekEzPUQz/LdDO220e
+	MQk0Qw8QYbZLoZtcjgLC/CJ9+pwbOo6FqpODF/piTIQmVLbyrJs8yLnhfZ1B/LP3Qdgll33/uMD
+	70UecmJso4J5h4qKNSX7PExXofaRlBgHDYVuA7LM6PpP+aypSdSexRIzFPhpgc84sJh69HA4LHO
+	lXSbz1JG303Ashs7LUx4a6tJfSLqYpQm9hC9Ze32JGs4JjDbnX1HQIbVJbXllqaQLgORQpdO/a/
+	wE/C5KkxQpJZzxA4Y46AGW3XznGnRLI5tZ2EmadXJK19ldKcLbVcOQDwi56/zRFwcnTWjZNVyVQ
+	Xlp2ltEtm0NN0LEXFPyNPCTNqdGuo+93e3lf0+xtPDPgt6inFKIRTwapopDCfx/pJ9YcZSb8Yg4
+	oswgUKrtYcd7W3RkCMKo=
+X-Received: by 2002:a05:6a20:a111:b0:427:e9ea:b65e with SMTP id adf61e73a8af0-42c3dea015fmr4945620637.21.1797844071443;
+        Mon, 21 Dec 2026 01:07:51 -0800 (PST)
+Received: from KASONG-MC4 ([43.132.141.21])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d090324sm5127492a12.4.2026.12.21.01.07.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 01:07:50 -0800 (PST)
+Date: Mon, 21 Dec 2026 17:07:44 +0800
+From: Kairui Song <ryncsn@gmail.com>
+To: Zicheng Wang <wangzicheng@honor.com>
+Cc: David Hildenbrand <david@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
+	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R . Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>, Hugh Dickins <hughd@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Ji Zhang <zhangji1@honor.com>, Tao Wang <tao.wangtao@honor.com>, 
+	Kunli Lin <linkunli@honor.com>, linux-mm@kvack.org
+Subject: Re: [PATCH v3 1/2] mm/shmem: use folio_inc_lru_refs_fast() for
+ SGP_WRITE folios
+Message-ID: <ayjsPpTFuhadFFbk@KASONG-MC4>
+References: <20261221021644.2890982-1-wangzicheng@honor.com>
+ <20261221021644.2890982-2-wangzicheng@honor.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] selftests/damon: skip drgn-dependent tests when drgn
- dump fails
-To: sashiko-reviews@lists.linux.dev, sj@kernel.org, shuah@kernel.org
-Cc: damon@lists.linux.dev, linux-mm@kvack.org
-References: <20261221083400.629876-1-lienze@kylinos.cn>
- <sashiko-outbox-281258@kernel.org>
-Content-Language: en-US
-From: Enze Li <lienze@kylinos.cn>
-In-Reply-To: <sashiko-outbox-281258@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam04
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221021644.2890982-2-wangzicheng@honor.com>
+X-Stat-Signature: 3cr3wjb5rnj57ssyzmtsijjisiqb876t
 X-Rspam-User:
-X-Rspamd-Queue-Id: 4475E4000B
-X-Stat-Signature: iz5tcjgztdhwribkcuax6qxos4yafsku
-X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1797844028-45997
-X-HE-Meta: U2FsdGVkX197X7JF8Ik+izMtJtt0hdZ5kwsFHaPMmaQBu9OpFf0yaY6NN2Hqkc0vsaGq9xog7gu7NXBap1BKiPRhG6F68Ih56eArp2Fj0xrYIthl8olDGZ9TUIouX9QICTkRXwu5esHjrgEfTS3c6v4hpQ8SC2mRe5sJrFkBXRQSNLeIj4tDB+lsIPdxSuq29zS0R1jnmI6amXweZ+76fOlT9CjByhkpNaCgeJUfCy+myvG3Vk4/Tl/NAT/zCeMqyLp8QbX0sFf/CqHRHwk31vkuaeUF5A+RevGVvLR+N3Oqyoyo0c523NYJC+L7gaFEX9zLSS5bew+jT8bTkfoXCxJ8jXKwGv67jfKEpVK3Fx4Hn9XVOfigm4/Js0skF5yhzi/xEQ76IWUFhZPolSB8Ud8O5Vhu/6I0wKB++avJ3Yv5BA7/t38M37RK+yo+hcpdjPen9CdyC1w/I8Y05BzIzdaOkNPadWRrwI0hptSX71DFHxecM+xbGpsfNoZJQzdslX35ZRM3zMmVCmQUkN7ZfsiJlNa9UfuQXrm/WBw7xe0OGNyxyGYOsi12Mssp9t7QF2bIKyNXvRmRN32xrTrxQUeHWPQtEycpdAA2iP8WBZJaAQMMwGRN3rzlARBmIwNUDEe32CcIE4iItucB0fepMQ7XFdV8jq+x4kdA56D5neE9DLJyjZFSgY9q04CZ7Y2CUtAe/5w4nQD6WRcortglstMrok9YkZ5OdcOkn4aE3T6X9l0fNqMvDFDFhU8jakPhsK+utwdks/MXPItVlPXOVA06e3nkZBNIURXbk1KdBPDGVWas02AVBE0EbsHu1oGLND5Kks59+2aVVKt8kNdJ7A8mQKb1tuTX2oZjEFYBxrqIhKeMahBA7snRkrPCueZ9Hb9MzvrkgIeCzLefUvmPDcw/yTQdPyRazPx7wELsKq33cV19/s342K99Bt6WEJqp5zKpQytYdOiyfbCZB9k
- KLpI0a0B
- pSvgYzfyJTjIomLmhDnKe1Mfl0l0ce0YU5KKnbR0/J6Kb9O3lR333penq7vYOdLWE4oZwed83oPK28M6Ma5cPmlscoOFBMS4byRDVoQoAoW8IvQnCcDOAbJrgEmrvlovxuhDb
+X-Rspamd-Queue-Id: A759740014
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797844072-790854
+X-HE-Meta: U2FsdGVkX1+biWGY90mHw5MgO+Z7JclsAm98kXXTMw5PlQJ8xdoqtpWdkUbxeWFD8A66eGP6usbyJf6kbqBvsQOidTbZvwoiP3wkdFL7f/tzF9bcUIb3cfjr+F8gk8eAeMbDy5nJDdIiX+sn5rV5OoNRExLmqyu1OH/HskO/NLenTNcttCvLEGLyFfhFGwyzrH4vR4LdiJfhcq1Rlq3MyeH/zUhw8cVTlJ4fIiKT/CGJio8GCDlJf7prIbxdKnFt04aITFxWb4AsP4UiYSkoiAB/9lZ++gKjGrB1yHNoLtzlRfqEW8B2ULG+1MXXWOwScEPoTTyUcGnqpgX5+7/NrYiyrwRwHWar6qfeP5FdWb6RiKnnk+98EVmIMmn/3OTBCDntvFCu4dZ0rMf4WIXN5jY8ras4atLyLvXiCGHyw45S1xZMFFcRSB07Tn6ebwlSmJcCuqMtYC6GBnQ1Iov7pAYvG/TG9NEb0A7Juv5g1tF9eCIUB/s6yNFVmOrvNHpe/1YFyqSLRNbtnikz4vG64vOUQJ/SscfufQxZ7gNfrU6LFeQXJNDc49qJM24RQNF/rw78ti05fzO1tvJxc9WpfooRWap5rbDtlTaZOQ7WTaKy89hwtHeY8P3iNwqpvgNDcQZf/AeAikbwbKfbvt8gXad79/UyIHwZRFvtgWgLRM14QXyUEdPDKMeQIEPbtp14gu8Rb6P0SO8ArEEPwkUy1eDEwTu9zn5Vh2awTH1SxAZB0WRydmhACusfBmXqIUIfSSZ2u+OIPfm3iEpDJOVhGaI45DMePDP6YOVNvrOoXivnAQMBqcRStTjw0Wk7riNl0CaWNzPlBVQVo/71j3Ee0evrEiQlQWrybAaBromWWwoD2BCNV6IHqFryo9w3YUDHGL0D65s86TPM0IGvGbMPNPsYfc63OMwXwHRi2jDViXhLiQbKNSoN5TwDL8UtSUrXJYb2ogeI8GzDzw7Jy07
+ Kav7jn6m
+ lPMu0kWQz2ICrMHU2HH//KIRtHCl0OR09ZwkQujq3tEB3GeQTaBCCWktbeg5+pfVbLWre7LQ0dXd3fS/2ZT36vZ/sESEdQMORAFV6JMB2JbRrUoyTMfIK9CrNwy85fxnOLCVIVWFwDLEorykSh6YYzfuNUkXAyLIW7aYpyGkyutd3DlmGHbEWWCIrXFcWJ8VPUinbEHqj6gxeENY2U8WEMWb1e+x97OVOPcU2NxKMCriZw59wvInpkqeNutQeDcY8Joas+6Y61Dbaeh99Qslgba+YWivp1dl7XdvC/G2AS0JtuGeYSnNlHA7dFjDdH4eSznhiJhzV92uSvRkt4aG7gyVOxPnu56GSnxVBHrhydRi+i2IloREq4IsWSGJYre5G7RteZMQ46sVfmG/cqSvrUnTd4L1bTg032/Y/6NCfChUCIoiTUYKeGzfMLf/jE8xa56qIxAArLLTcurHjNCFm7zcM2pTC9vdKpQdox3KZz98NR7B3PH2r4zHt+6f7Z/KBNf0VXJtJh5fRZ2dRFFzWrdpamLYUqwHu4oo8FpfUtN7J9SqZSzKrnINK/V1CWns5d+34NzVgOm2B2uL4+6uDQy2kFUr/+D7P7eTSdHH5veJUdg4QkOnA9nqYVWdZ5hpimWmhoMeZIg5NeWJJk20HtMsQTWAhhHsv7p/FyOOiszaaxt3pMrujwIcXaOzKGCUUxLjherMO0dbBRwIvRJ8x30TiXOJZkVOaEJ8y74xptBAtlNukqkaQGR4izDIiYFp9ZUaXPqm77ia7UGvk7+dha0pGDdmKBSmKxLqY
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,40 +134,36 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi sashiko,
-
-On Mon, Dec 21 2026 at 8:44:45 AM +0000, sashiko-bot@kernel.org wrote:
-[...]
-> [Severity: Low]
-> This fixes a selftest bug where missing drgn caused test failures instead
-> of skips.  Should this include:
+On Mon, Dec 21, 2026 at 10:16:43AM +0800, Zicheng Wang wrote:
+> shmem_get_folio_gfp() marks a freshly allocated SGP_WRITE folio
+> referenced with folio_set_referenced().  Under MGLRU that bit is bit 0
+> of the folio LRU refs count, and shmem_alloc_and_add_folio() has already
+> passed the folio to folio_add_lru() by then, so the raw set bypasses the
+> refs count.
 > 
->   Fixes: 4ece01897627 ("selftests/damon: add python and drgn-based DAMON sysfs test")
->   Fixes: 10725cd2b09a ("selftests/damon: test no-op commit broke DAMON status")
-
-Oops... They were left out of v2 by mistake.  I'll add them in v3.
-
-[...]
-> [Severity: Medium]
-> Does unconditionally exiting with _damon_sysfs.ksft_skip mask post-commit
-> regressions and json.load() errors as skips?
+> folio_inc_lru_refs_fast() raises refs from 0 to LRU_REFS_REFERENCED
+> without promoting and without touching the lruvec.  The folio is new
+> here, so its refs are 0 and the result is the same.
 > 
-> In sysfs_no_op_commit_break.py, reaching the after-commit
-> dump_damon_status_dict() call means the first dump succeeded, so drgn is
-> working.  If commit() causes kdamond to exit or corrupts DAMON state,
-> returning ksft_skip hides the regression as a skip.
+> Signed-off-by: Zicheng Wang <wangzicheng@honor.com>
+> ---
+>  mm/shmem.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 > 
-> The same applies in sysfs.py, where main() calls assert_ctxs_committed()
-> multiple times after the first dump succeeds.  In both tests,
-> dump_damon_status_dict() also conflates json.load() failures after drgn
-> exits 0 with drgn unavailability.
-> 
-> Only the initial drgn execution failure should skip; subsequent
-> post-commit dumps and json.load() failures should still exit with 1.
+> diff --git a/mm/shmem.c b/mm/shmem.c
+> index eba2a22af9a0..ea824ae5c513 100644
+> --- a/mm/shmem.c
+> +++ b/mm/shmem.c
+> @@ -2826,8 +2826,9 @@ static int shmem_get_folio_gfp(struct inode *inode, pgoff_t index,
+>  alloced:
+>  	alloced = true;
+>  
+> +	/* folio_add_lru() may have already put the folio on a gen list */
+>  	if (sgp == SGP_WRITE)
+> -		folio_set_referenced(folio);
+> +		folio_inc_lru_refs_fast(folio);
 
-The unconditional skip is intentional, matching what SJ suggested in v1:
-skip on any drgn execution failure.
+Looks good:
 
-Thanks,
-Enze
+Reviewed-by: Kairui Song <kasong@tencent.com>
 
