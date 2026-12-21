@@ -1,114 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E7C8C606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 09:01:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJiKZ9+W
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A0004606A31A
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 09:07:17 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 028D76B05B2; Mon, 21 Dec 2026 04:01:00 -0500 (EST)
+	id 2F7C66B05B4; Mon, 21 Dec 2026 04:07:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F1C066B05B3; Mon, 21 Dec 2026 04:00:59 -0500 (EST)
+	id 2A8716B05B5; Mon, 21 Dec 2026 04:07:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E0A9A6B05B4; Mon, 21 Dec 2026 04:00:59 -0500 (EST)
+	id 16FAA6B05B6; Mon, 21 Dec 2026 04:07:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B6CD86B05B2
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 04:00:59 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 3E4ADA968E
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 09:00:59 +0000 (UTC)
-X-FDA: 85567395438.18.2FB0EDB
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 367058001D
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 09:00:57 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SJiKZ9+W;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id E3D336B05B4
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 04:07:15 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id A50BA161385
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 09:07:14 +0000 (UTC)
+X-FDA: 85567411188.16.C419B9E
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 4475E4000B
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 09:07:08 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=none;
+	dmarc=none;
+	spf=pass (imf17.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797843657;
-	b=56JjAsPjivKcrjKN+y+MwkOyQaKZ64jTqjm4MOTFBQ5wpX5b1weQCaCl3sIKAmovPhwPbw
-	I1etOic+1HdC9R2Z4pmv3qOjC8vgQbodq/bqDVntCpopiyIZNHdjpDF0K3gBx5EAvwM2YX
-	9Jk5CoWOvoVCxx6NEd2PgtDMV3FjKqA=
+	t=1797844032;
+	b=sLQTrfLxXvWaYKRE7PS/Pd4DJr//7it72rrw+nXDBDXP5li6B/2AT2K+LzcrWznis1n36S
+	B4dTm9IeOQhwnatPssdjxar6cgwRKn3wjOuDSsYCPmVnWEpMcTtqRSrHUkHIS2za2PEugm
+	0/DlSwfBBVLU8UzoCnaBlCqxsrrPyi4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797843657;
+	s=arc-20220608; t=1797844032;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=erwh2gFHNwGn8KaVpnEFUEcWYEPpSAOzaX8kQ5eUPc0=;
-	b=LzGK2DGyikVjXjXqbMIJZfGcFKsFQWqmr74o7u+uI8tp9Ob2/ZrUpwgl39BocmbEU3CHIR
-	+w6adU8GDUa1WsY//eLC4YmWHFVTuOpT/DGiQqF/viVl7BxVo3M7lTSLzkHOEjC+6DRCvr
-	ra9wzc+Z5KBJsjFOw93TEo1lLym990c=
+	 in-reply-to:in-reply-to:references:references;
+	bh=CVV0+la3HsgQ7AjeONSE90WQOg+p2XbWG5EWXj4s/18=;
+	b=vrzv6HHmpAyvIFnSGwuUL0fZ0/moPipygGYDPAV1/FQ7FSC0t+trEXVPv78OqAluKEwTCR
+	QdP9yxdyqkneH+PDoGvsjV5k2roKITt0EBtypjrUDFnlHHHbre0g0mV0A7sPbjHAlo/lSR
+	qWpOiqBcrI16jnYvyEBngtQwUmuehcc=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SJiKZ9+W;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 401F344587
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 09:00:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 270FD1F000DC
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 09:00:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797843656;
-	bh=erwh2gFHNwGn8KaVpnEFUEcWYEPpSAOzaX8kQ5eUPc0=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=SJiKZ9+WN5GFDPUw7GwiFK1Luqjesb7eems6B4lXlFWkrvFPl9e5Jt/qBm3F8oA0D
-	 acHxtIoEbXlBCMYP3ZzdMZy7qWC88PzifBYYf6NZaVu7lCRu1Z58db8U7f4b9bO/Z4
-	 MrGQFOPTE3u/ImYamgeeW1aW3Qf7xisR5F5Rkvx1KRU0AecjV6QooWG5T5NRYkt3ZS
-	 +d9PWXncTn8oIi+SnJC99Co5+1xrsQ7JC/5aA2+d8xt8T0DoTLZLBpW1uYcMzTmE0P
-	 lT8Jr7H01wp1AeUrjn1zFGHHdxXGMTZ/nl/2yA8S1jVd1yYqQsbqR9XVqhZwiwe7/J
-	 arwnanqhQeQMA==
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-94b0803169eso459717185a.3
-        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 01:00:56 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH0mGSW6pBL3YjESz5GRteZ3Y6rIwA/pZiCtRR1DGZ9NCUKWVORQRNjNzT2sJ3ytgSrJoFXd/9xog==@kvack.org
-X-Gm-Message-State: AB4q+uEwiBCdwAXc2r5QxwMeyKJq//T2yCkgGqAnURJakHEe80ynMwaU
-	9Fk1aCEdenn3JhRKudwRiVJCeRYZwsYNydk1iwMDRuiBsNhzsdOyeMbAEvdhSTTW6B+qeoEm3H5
-	KlGKr4WqGHbGlBZkhWSzLJgVF0gHwm4U=
-X-Received: by 2002:a05:620a:440c:b0:949:6e5f:7395 with SMTP id
- af79cd13be357-9520c51df8dmr1120427385a.79.1797843655169; Mon, 21 Dec 2026
- 01:00:55 -0800 (PST)
+	imf17.hostedemail.com;
+	dkim=none;
+	dmarc=none;
+	spf=pass (imf17.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn
+X-UUID: e10eba10fd1d11f19a56ed5b684f684d-20261221
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:52ddf222-a02b-42c0-99dd-a8b633affec3,IP:10,
+	URL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:5
+X-CID-INFO: VERSION:1.3.19,REQID:52ddf222-a02b-42c0-99dd-a8b633affec3,IP:10,UR
+	L:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:5
+X-CID-META: VersionHash:7db8b62,CLOUDID:9e3a61327fa7f3c7f80f37e8ea609efe,BulkI
+	D:261221164458SIHU3DS2,BulkQuantity:2,SF:17|19|38|64|66|78|80|81|82|83|102
+	|127|153|841|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil
+	,RT:nil,Bulk:40,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,D
+	KP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: e10eba10fd1d11f19a56ed5b684f684d-20261221
+X-User: lienze@kylinos.cn
+Received: from [172.30.70.81] [(39.156.73.11)] by mailgw.kylinos.cn
+	(envelope-from <lienze@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
+	with ESMTP id 672364542; Mon, 21 Dec 2026 17:06:59 +0800
+Message-ID: <e4f0099d-24d7-4162-8e1a-20f465d7c301@kylinos.cn>
+Date: Mon, 21 Dec 2026 17:06:57 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261221-mm-mglru-clear-idle-v3-1-536e215b2909@gmail.com>
-In-Reply-To: <20261221-mm-mglru-clear-idle-v3-1-536e215b2909@gmail.com>
-From: Barry Song <baohua@kernel.org>
-Date: Mon, 21 Dec 2026 17:00:44 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4yMkjN4ZnH3C_td6bO_WJbJ=nv2ttX7icXZt8J+ce+v-w@mail.gmail.com>
-X-Gm-Features: Aa3M54oLxpk2gLXDRa_F0Dqf0GALiFFHt9jA2wD7D9mLStZQGGXeB1ARp7aIHIE
-Message-ID: <CAGsJ_4yMkjN4ZnH3C_td6bO_WJbJ=nv2ttX7icXZt8J+ce+v-w@mail.gmail.com>
-Subject: Re: [PATCH v3] mm/mglru: clear the idle flag on folio accesses
-To: Aveline Noir <jm5905938@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Brian Geffon <bgeffon@google.com>, damon@lists.linux.dev, 
-	David Hildenbrand <david@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	"Jan Alexander Steffens (heftig)" <heftig@archlinux.org>, Kairui Song <kasong@tencent.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Lian Wang <lianux.mm@gmail.com>, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, Michal Hocko <mhocko@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Oleksandr Natalenko <oleksandr@natalenko.name>, Qi Zheng <qi.zheng@linux.dev>, 
-	Ridong Chen <ridong.chen@linux.dev>, Mike Rapoport <rppt@kernel.org>, Kairui Song <ryncsn@gmail.com>, 
-	sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev, 
-	Shakeel Butt <shakeel.butt@linux.dev>, SJ Park <sj@kernel.org>, 
-	Steven Barrett <steven@liquorix.net>, Suleiman Souhlal <suleiman@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Yu Zhao <yuzhao@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: uw5csrzgxj4k3z1ixkat3ekfrimp17yo
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] selftests/damon: skip drgn-dependent tests when drgn
+ dump fails
+To: sashiko-reviews@lists.linux.dev, sj@kernel.org, shuah@kernel.org
+Cc: damon@lists.linux.dev, linux-mm@kvack.org
+References: <20261221083400.629876-1-lienze@kylinos.cn>
+ <sashiko-outbox-281258@kernel.org>
+Content-Language: en-US
+From: Enze Li <lienze@kylinos.cn>
+In-Reply-To: <sashiko-outbox-281258@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 367058001D
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797843657-195433
-X-HE-Meta: U2FsdGVkX19ZH06bhMl8AVEJYohbfvf6PoHYfubTSbKHzohTN4AsKKcPgUAflQLXDg7Innzhtv34omMFlhMsjlSl9+IC9mSmk8IjqSVfkJbJhWErzEQ7iUKo4oEAbEIXdo28/SyZxcWUnm49u9yz5IFbMKKe68UkUqH9zibJIU0epNoRghmwuOtNCVGF866gCK2cQFhqRrtlx2tfnQF6x7YNCmdik1YAAJUEuvjJn4IICaKiY1/B4YZ1dJ5p8hCW/cW4SUlG2H039EAM71hUMRdVRrIZgblQn0+gquL/1lSMKNHd7x294HIUj2X7G9C8bqnpanNotPHMtKnZT0aNwtiweN8xc8wG9O7v/gBvtIfabd1Cpe8lbyrxHZuV/h7QckSrg+f2uaT4qZjO1X6VHz9r/q5o2kyqoQcPo0od0DvXyM98nc4IQ078Z939ObxAn8tsZxvXELSdBXDe0LRNggk3et1VkCosY3/qfFGMlB5rzRoNeHww6iCM09djWfq3TSczMDHPXFvLhhsuY1JBFKHjU1rg2+GvOAGsdCyO9PvM8nHLpve7isMRdCEg5atEkgIow+UvcM4JKqKIhDSfHvD8gbMgPHKdvEYJ+P6xyV5cOZ28qE8I2ACr76wkMYigNCcTAwiU1B7CF64jfL0bgRDVnza+o+2q3b/VjN1oJ8XNh2p6vJ59I2WUm3NjQUmK20+ZvHNLaLNAzRafZWeTwEqz7moi+fb8gyZi32fODIzA53dvMlxgOTceuWU5l11k5Zd+mnn0e4eJI4bquoBOfmPDRhP+KSJRxTaoL1TSWfqW0c+IVxwxHNGifcJrIUQZwhGpLJTthef2BpBZr2dv9VpkL8EQ+sf7VnPqAJw0K3XfMR/+XZCwbzl/oobB2jx33kXgaa1zda1evVgxejX2+9ujPJCpO1glJFuykaeqr2JxRbzYglPvxMStlr5hIBGt0JQn73EmRC0QKCiG9iZ
- 7hsyPS2H
- sU2mp7Zlkxwco1HfOLKGfoNUU0gq6D50gbK4rJRxOdJtun77LoZ3PG8CNMGhXhRg+YdcApsos+8YWa8aXlSkqfgQ30eG1CBAYvivUyB6aieq/IR7UnS023704MQuKYmOki1LvINJagmCsXUSDs/utfpEA2ChGOhc6oiccQr85VW9xsirnh43N82ocxgYwcpyYmTR5h7RD/PONMADJJMvAyHPdKHMSN2xXI7IjjTp7NLpKEbHPsd17g4eXYkNlhH8VfhYr1HCIi/fQgdxoyfQ3sFe1QLMESHSgBOzvXCN3wFYa+iOkWDcZybMokJ+Xjc7AyqR6ToitiuqVUYJiDn6xnQ64bLbN2UCP1EvUGlrVNFP88Qu06AZx4wgDvU1Ptu+3TXVMzenFHQKmgkCkFi5toOBSiPtu3gUP0eD8S+0ehOYhL2hf7UZuJ9mL8I7qHvz94fF+JsB54vOJEozalXn+rdK8BHZ4Ee9XRSkHIInuVm89A3eOyI7/N4SPVie7ZNIxKp25t20/bQzZRrs/8EW16M3F0p6dPRjlyANYM4udLDeuXY98NoX+sz9iit/9gTjNL0ILKtri/lax9T5KaIDDUW8AqH6L6J61yYLBrmtAwrIoWUV+aaSJj6lQYCpEyD8ATTav
+X-Rspamd-Queue-Id: 4475E4000B
+X-Stat-Signature: iz5tcjgztdhwribkcuax6qxos4yafsku
+X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1797844028-45997
+X-HE-Meta: U2FsdGVkX197X7JF8Ik+izMtJtt0hdZ5kwsFHaPMmaQBu9OpFf0yaY6NN2Hqkc0vsaGq9xog7gu7NXBap1BKiPRhG6F68Ih56eArp2Fj0xrYIthl8olDGZ9TUIouX9QICTkRXwu5esHjrgEfTS3c6v4hpQ8SC2mRe5sJrFkBXRQSNLeIj4tDB+lsIPdxSuq29zS0R1jnmI6amXweZ+76fOlT9CjByhkpNaCgeJUfCy+myvG3Vk4/Tl/NAT/zCeMqyLp8QbX0sFf/CqHRHwk31vkuaeUF5A+RevGVvLR+N3Oqyoyo0c523NYJC+L7gaFEX9zLSS5bew+jT8bTkfoXCxJ8jXKwGv67jfKEpVK3Fx4Hn9XVOfigm4/Js0skF5yhzi/xEQ76IWUFhZPolSB8Ud8O5Vhu/6I0wKB++avJ3Yv5BA7/t38M37RK+yo+hcpdjPen9CdyC1w/I8Y05BzIzdaOkNPadWRrwI0hptSX71DFHxecM+xbGpsfNoZJQzdslX35ZRM3zMmVCmQUkN7ZfsiJlNa9UfuQXrm/WBw7xe0OGNyxyGYOsi12Mssp9t7QF2bIKyNXvRmRN32xrTrxQUeHWPQtEycpdAA2iP8WBZJaAQMMwGRN3rzlARBmIwNUDEe32CcIE4iItucB0fepMQ7XFdV8jq+x4kdA56D5neE9DLJyjZFSgY9q04CZ7Y2CUtAe/5w4nQD6WRcortglstMrok9YkZ5OdcOkn4aE3T6X9l0fNqMvDFDFhU8jakPhsK+utwdks/MXPItVlPXOVA06e3nkZBNIURXbk1KdBPDGVWas02AVBE0EbsHu1oGLND5Kks59+2aVVKt8kNdJ7A8mQKb1tuTX2oZjEFYBxrqIhKeMahBA7snRkrPCueZ9Hb9MzvrkgIeCzLefUvmPDcw/yTQdPyRazPx7wELsKq33cV19/s342K99Bt6WEJqp5zKpQytYdOiyfbCZB9k
+ KLpI0a0B
+ pSvgYzfyJTjIomLmhDnKe1Mfl0l0ce0YU5KKnbR0/J6Kb9O3lR333penq7vYOdLWE4oZwed83oPK28M6Ma5cPmlscoOFBMS4byRDVoQoAoW8IvQnCcDOAbJrgEmrvlovxuhDb
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -117,52 +103,40 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 21, 2026 at 8:47=E2=80=AFAM Aveline Noir <jm5905938@gmail.com> =
-wrote:
->
-> With MGLRU, folio_mark_accessed() returns right after updating the LRU
-> refs and never clears the idle flag. A buffered read of an unmapped
-> file folio leaves no young PTE either, so page idle tracking and DAMON
-> paddr monitoring miss the access.
->
-> The page table walker and look-around also clear the young bit in PTEs
-> without clearing the idle flag. Clear it in folio_inc_lru_refs() and
-> folio_inc_lru_refs_walk() to cover them all, and in
-> folio_mark_accessed() for unevictable folios, which skip the refs update.
->
-> Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
-> Fixes: 018ee47f1489 ("mm: multi-gen LRU: exploit locality in rmap")
-> Fixes: bd74fdaea146 ("mm: multi-gen LRU: support page table walks")
+Hi sashiko,
 
-I'm not sure we need all three Fixes tags, given that they were all
-part of the original MGLRU series. Would the first one alone be
-sufficient?
+On Mon, Dec 21 2026 at 8:44:45 AM +0000, sashiko-bot@kernel.org wrote:
+[...]
+> [Severity: Low]
+> This fixes a selftest bug where missing drgn caused test failures instead
+> of skips.  Should this include:
+> 
+>   Fixes: 4ece01897627 ("selftests/damon: add python and drgn-based DAMON sysfs test")
+>   Fixes: 10725cd2b09a ("selftests/damon: test no-op commit broke DAMON status")
 
-> Suggested-by: Kairui Song <ryncsn@gmail.com>
-> Suggested-by: Lian Wang <lianux.mm@gmail.com>
-> Signed-off-by: Aveline Noir <jm5905938@gmail.com>
-> ---
-> Based on mm-stable, which has MGLRU-FG now.
+Oops... They were left out of v2 by mistake.  I'll add them in v3.
 
-This looks like the right direction for the fix. However, there is
-still a difference between classic LRU and MGLRU.
+[...]
+> [Severity: Medium]
+> Does unconditionally exiting with _damon_sysfs.ksft_skip mask post-commit
+> regressions and json.load() errors as skips?
+> 
+> In sysfs_no_op_commit_break.py, reaching the after-commit
+> dump_damon_status_dict() call means the first dump succeeded, so drgn is
+> working.  If commit() causes kdamond to exit or corrupts DAMON state,
+> returning ksft_skip hides the regression as a skip.
+> 
+> The same applies in sysfs.py, where main() calls assert_ctxs_committed()
+> multiple times after the first dump succeeds.  In both tests,
+> dump_damon_status_dict() also conflates json.load() failures after drgn
+> exits 0 with drgn unavailability.
+> 
+> Only the initial drgn execution failure should skip; subsequent
+> post-commit dumps and json.load() failures should still exit with 1.
 
-Aging and look-around only consider folios belonging to the lruvec
-being scanned, while a single folio, e.g. one backing libc.so, may
-be mapped by many processes across different memcgs.
+The unconditional skip is intentional, matching what SJ suggested in v1:
+skip on any drgn execution failure.
 
-With classic LRU, we rely on rmap walks to detect mapped accesses,
-so we have a single place to clear the idle flag in
-folio_referenced_one():
-
-if (referenced)
-        folio_clear_idle(folio);
-
-With MGLRU, we may clear the idle flag during aging or look-around
-in the folio's own memcg, and then clear it again during a subsequent
-rmap walk.
-
-But I guess that's fine, as it still reflects the folio's hotness.
-
-Reviewed-by: Barry Song <baohua@kernel.org>
+Thanks,
+Enze
 
