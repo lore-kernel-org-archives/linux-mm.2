@@ -1,101 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A06C9606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 15:01:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3E5B7606A31A
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 15:01:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=SFHJ/WaM
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=j2Bl0loR
 Received: by kanga.kvack.org (Postfix)
-	id A49326B05B2; Mon, 21 Dec 2026 10:01:00 -0500 (EST)
+	id 4CBB56B05B3; Mon, 21 Dec 2026 10:01:08 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9F9AD6B05B3; Mon, 21 Dec 2026 10:01:00 -0500 (EST)
+	id 4A2E66B05B4; Mon, 21 Dec 2026 10:01:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8E8066B05B4; Mon, 21 Dec 2026 10:01:00 -0500 (EST)
+	id 3B89E6B05B6; Mon, 21 Dec 2026 10:01:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 2C5436B05B2
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:01:00 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 8E69F8157D
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:00:59 +0000 (UTC)
-X-FDA: 85568302638.17.4B5E4D3
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 863BD10000A
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:00:57 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b="SFHJ/WaM";
-	spf=pass (imf05.hostedemail.com: domain of chris@chrisdown.name designates 209.85.221.53 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 0E8B16B05B3
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:01:08 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 788C91A1533
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:01:05 +0000 (UTC)
+X-FDA: 85568302890.23.1E75A87
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 21F634003C
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:01:02 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=j2Bl0loR;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
+	spf=pass (imf07.hostedemail.com: domain of chris@chrisdown.name designates 209.85.221.45 as permitted sender) smtp.mailfrom=chris@chrisdown.name
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797865257;
-	b=ZUdcRfVmHGCIccTQtL0tSe3htmBRBa5Dj5vZfiskPDZ3amG60A21ZEMKJhBlT2s3TWAfT+
-	n9mIW5X12ZjCbbvJiIihWtX4bsv8+xDYZ26VZmQN6HyZhSoBDYnznojYjQ564WMIynYRm+
-	fmZconadDdI8eaKiOpb1WyP1wD8W/a4=
+	t=1797865263;
+	b=ysGNTHpJR00f70HPSndhlI0GtqbnBjZTJBuHGBXX+LpgSPb3X06SQa6cXCYLlvlD/5IT9T
+	QznONzFo/fHqNmlFremNOcZFEJzSJ37S9+Zs7w+CoHy3xrG56ZjOaBKYxaqoo5n81SOaZ2
+	Wu5oMzislvKxZnXwrZiYGQg4dFw72C8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797865257;
+	s=arc-20220608; t=1797865263;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Kincl2s6PTvY2kSDlPRUY1uVu97wNkP2hM9+aOnFPJA=;
-	b=mN9gwpc/x8V8bM7oTRWhbH25XXKZzTEF2AhP4OCP1e5JFc0qyGFli+/nF1LCOHLGVY6KLX
-	x9zWRA7mJMXl5VKxYJYjinfo8R4PfSgqPPrRpGf13BXfVDIQXIk2E0CC9GNfXg3T9wSOq6
-	3EKI1H8JhLY/eojgdm73MU6df6JWqXw=
+	bh=CdTni9D+c/dL8W5jTdJsBHdSv0Qvm4goJV6qROJPpfI=;
+	b=nD1NcYdcisAq7g0w9H3mUFJutOQuFXTIhtpEAiJYl124X0t6v5yiXpnqSeE5+lfZRICNu3
+	D8UvN8rPa1b2ByDifdX2psoNNon6GA6cRgd+D/N76abiwqGF79KAskEJYEMPlwKoszW6fP
+	Q2dB4oB9JHj29AgftlbxJ4BTpMwoYfA=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b="SFHJ/WaM";
-	spf=pass (imf05.hostedemail.com: domain of chris@chrisdown.name designates 209.85.221.53 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ef23c94113so180379f8f.1
-        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 07:00:57 -0800 (PST)
+	imf07.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=j2Bl0loR;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
+	spf=pass (imf07.hostedemail.com: domain of chris@chrisdown.name designates 209.85.221.45 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so1391201f8f.3
+        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 07:01:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797865256; x=1798470056; darn=kvack.org;
+        d=chrisdown.name; s=google; t=1797865262; x=1798470062; darn=kvack.org;
         h=user-agent:in-reply-to:content-disposition:content-type
          :mime-version:references:message-id:subject:cc:to:from:date:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=Kincl2s6PTvY2kSDlPRUY1uVu97wNkP2hM9+aOnFPJA=;
-        b=SFHJ/WaMQHr7k1uoY7EkoQaRr+9Cz5JstZMk1PHyqulM3szLoHkM9OVMXZDixBkcsj
-         Vjt9pXayDQLD4vwV8aw9RhU9uUaI+aVj4pciAaj0tSAWJsUbR06l5wQBcByY5Ta0Z2uN
-         tHeSj95yXhFYpuikVgbY5pbYpO8AGyJ2KEM0A=
+        bh=CdTni9D+c/dL8W5jTdJsBHdSv0Qvm4goJV6qROJPpfI=;
+        b=j2Bl0loRllSoRrPEqKJWAbKCwFm4yYIKF46KQT1JxQqirHfamg2Fz3kpm130QFHN7j
+         oYDkqIq+U8CSj4gP0CtvHzBfqX140C3ITdWZFhlYffOCKiyIsJtdnz+0u4HK/gp5eDzB
+         Of5c1EhDQDQ65SJVJHJrmWZTkFZ/vCkeETwSU=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797865256; x=1798470056;
+        d=1e100.net; s=20260707; t=1797865262; x=1798470062;
         h=user-agent:in-reply-to:content-disposition:content-type
          :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Kincl2s6PTvY2kSDlPRUY1uVu97wNkP2hM9+aOnFPJA=;
-        b=egcSdMS8A4wNg8UeUK9gCPDnzvZ9p2sk7yoFpSeUrmwzquZw9G4mRbutZzGZStE6kr
-         tF7AoLqA+FwRLeks2UoF0988a9/xLlIMB9rTu6AY0/GoyiisurKUVaodyNXuUUVPr2EO
-         nGxqXDoZyo1MZ8ak7ZpcfZNuw00O8fSWORJXbYnCLmV+xNVH2FT56JYFLxGizp4C+dSg
-         WaJtlBxUzyNMEXZ3N1XvTmpm0z9r2H9T5GURWQ1QAxTtlCk1IyMQJlBwKYfDAwgVkJHA
-         HvuZwL7aR/UATttfsrTSWtWFTxrapIzn8lOC5f+J0lK1F2U6EBJ5LVhXuvuNwBAqgS3Y
-         l4fw==
-X-Forwarded-Encrypted: i=1; AL+hErFuzMG+4NWCK8HGKdvD80fDVDSnS3N+kPZRHPCUE1dZLoOSAoputhGLv4e7n70fKT4j6TVZQ1YipQ==@kvack.org
-X-Gm-Message-State: AB4q+uG4Ezj5MBVJAzSoPHTqbqLYye2gln5RPttOQtFwVbRI8+F0BIrK
-	Lp2wtKIldtD+Ms2q+8J+9+aGRwv7GXBK3k9+QJSkovBM0MvOCaEO7+cJiRd55fbDkpY=
-X-Gm-Gg: AZFdTZeFsh3GOL2FJHRp/LCfCY+leQEGb38icBVUsY4fgcarlJSkZlQMhbw1d8KXpBn
-	k7DmWWaZMt0yTDjAAQG9B7/yguOTmaE7SJaJzzX7a/Dw6NLAk/1KczwOJiMrKEKY0eAAKpWUjzx
-	zgkaqv/bWhP1ffHQgOeAFKaQrUKvtdlyoAqTGGIUUg8CTF6J26nE4C8MIJU+wNX7akZgPSa7kVt
-	uulDWqHiCc2sD8us2k7N1FOt2ypa8VbIJ4D5cg7bLKDflkQLbh4GyhKSXysShYs16k2jqP+zIIc
-	hDwyOD4Xqyy/elR9vqN2mpMLO/1SYYVA1CVNRn3Icy2D54yGl4a/wpfhIG/oIhKrCeJCwA9anJJ
-	SDhTkN5tMdaKo1DjNEfB28ZSpH99g23zZQ/Qto1PQg9LlCAx0o8FloC1glHwGOtfFH+iSnou8sH
-	SZmw9FQRAbKLLNlKBQQB/Plkfiyfqrv61gSqwKjM/VJiYgtDHl6h5Ei0eRA/E5YhT5cG94ULl5x
-	zspzfhB5TTVE//U6Nq1ysESoggy1M/j6jQmO0Ypklghfx85t4sFFdUJeKs8iP0wAH6TfvyQmkuN
-	cySLxUBjAFr148wSgacBRBArPBF8AsVk8V4HMuDMHNUZRde1VUmyP41LLfR1Algaju5VG2BSXUc
-	yWCx1P6wrWUgdzhyyiFq+P7KYWvN5tDc9p/a3Ddc44baBY07rqryASqUY9umlM6M54kcYcrzgjp
-	MjJXfkH/44kztDx+fVufZhFwbyv9ZV3UXCErlIwNiGKtACXSEvpD+h/zANWqGHidd7JkDh5spJk
-	VVswboxkvncJNw8iahxJjHs00yKw6s=
-X-Received: by 2002:a05:6000:41db:b0:4ef:f822:7f40 with SMTP id ffacd0b85a97d-4eff822800cmr227911f8f.4.1797865255999;
-        Mon, 21 Dec 2026 07:00:55 -0800 (PST)
+        bh=CdTni9D+c/dL8W5jTdJsBHdSv0Qvm4goJV6qROJPpfI=;
+        b=bcY61qB+GUsnRHPaprBdFAau+YDfrGbfJ65ELObn5uZOIXLSJ21OV9QlU/3EsvwuHk
+         bfq4bCT5juID/su5aeKkcFtZgw+w6XDCdLJLPMJSxLVOLN4fBKy8HtzR42ky+99YoH7c
+         s9K0V6Ow2ZYwuBbksspAetE0A+2YEU27CuKuvz6Z24vOTQGlkyv2WrH9mGvdhPewcbiP
+         VYfGo9LgR2JOIbcZKYpgaxDva5aXL5BNEJ6/GDlaV6zViT9h+NIxiX0WRKj0g04BbuTI
+         5/P5T964yzB/nQDo9hcQWe4wrihIQ0Ck7l69Sh/yvQ+VZRyIONoFf0hgGqJqEqwA638d
+         jzQw==
+X-Forwarded-Encrypted: i=1; AL+hErE/pc+nFcAbe73VGr3IAnNU8s57EbRFHQXX83G6R+CFkpkmObCLMyRfRJkPGQEglv1xxk2g4ITM3g==@kvack.org
+X-Gm-Message-State: AB4q+uG3k9GtuTd650GWg+HCO1JgXjCN+hX8jRc7qDEyCyX/vgew36RY
+	605U0JFjOnFeqPb/ksb72UCIk4BdNmUqolxdxipfnHuLf09jkiblUu4KiXF6zixZB1M=
+X-Gm-Gg: AZFdTZeHzZtx/fMTXvR3atvBwADWUAvyXsvzcvEMoVioUAbTWDjJvAwhuE67xDNb+de
+	mbmrrMoSVEliqJqdgpDK0xy7df1yeLHIWvFG3kajhdi2UQhpSTywgybXbUk2bQQYgwX2xS0cLmB
+	YX/YlvizP9SdO0XmF4BNU1iOP/WSOpY8JsAocAr4aDZ21VJ41JMMqqbYuOunEaLPo28omkuDVT4
+	CalMjZnoGK+5wzH/MG7mb2QGTNOIHMij7g/drfOm+2iYL8b7m414wNRA8pjK53yB7OP6nSogdZJ
+	L7qdqtBIxnzork3YrCBmRn6MQiBm8Wnma584eZnV8jIlGuVO7/MA6pUjTVcjLOo2xpyctU/pTCo
+	V6rAinHLWu25IUT6u3nQpkSvJcwABggaQ0oXJI8PH4K3f3ktD+UA+blMITL88JmxfBXsGLyEWmg
+	jXwW6NOchyV4RTKwJeuX/glWDSsOtVDwFb283xlAIJBqltxR+FmHpQVIbXMqzeuZnXKJRkw4ivI
+	cEhtxZdq9soKL0E2bPoDQPehIRLzyz+4b/7B6dMc2YEYTeMVIwLXVMNyElITgLxVriNkA6XoCiW
+	Efj16tqB3MKZjEj3tmBcZLkhh2gS7JrQcHCBs+o4+N5wIzhuDDz7NbOQvoao6wBmsobDQb/VTPt
+	h4vbl7C3+/ViIziPqNV/qKIjO0+Gm+CgIxk4SEbqazo4u6cohUZN68gpJm6UtHc3vqT041CK7As
+	HqeJFwrxGrfmEQROrf/5bETeM+0EJ7VQeGTtdyY8Nnus2RH1QDOpENc9xmMH8i5+qlpmjR6f0bw
+	lm0r4N6gQ==
+X-Received: by 2002:a05:6000:460f:b0:4ef:f30f:28dc with SMTP id ffacd0b85a97d-4eff30f31acmr2768737f8f.26.1797865261597;
+        Mon, 21 Dec 2026 07:01:01 -0800 (PST)
 Received: from chrisdown.name ([2600:1900:0:4a05::1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa786d8b7sm12111023f8f.12.2026.12.21.07.00.53
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f460e1sm17790393f8f.16.2026.12.21.07.00.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 07:00:54 -0800 (PST)
-Date: Mon, 21 Dec 2026 15:00:51 +0000
+        Mon, 21 Dec 2026 07:00:59 -0800 (PST)
+Date: Mon, 21 Dec 2026 15:00:56 +0000
 From: Chris Down <chris@chrisdown.name>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: sashiko-reviews@lists.linux.dev, Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
+To: sashiko-reviews@lists.linux.dev
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
 	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
 	Andrew Morton <akpm@linux-foundation.org>,
 	Tejun Heo <tj@kernel.org>,
 	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
@@ -104,31 +104,29 @@ Cc: sashiko-reviews@lists.linux.dev, Johannes Weiner <hannes@cmpxchg.org>,
 	Shuah Khan <skhan@linuxfoundation.org>, linux-mm@kvack.org,
 	Joshua Hahn <joshua.hahnjy@gmail.com>,
 	Vlastimil Babka <vbabka@kernel.org>, kernel-team@meta.com
-Subject: Re: [PATCH v2 3/4] memcg: cache whole pages in the per-CPU objcg
- stock
-Message-ID: <ayk_I4CuZ-MkYWOp@chrisdown.name>
+Subject: Re: [PATCH v2 4/4] memcg: charge kmem pages through the objcg stock
+Message-ID: <ayk_KB8stwHjFyfg@chrisdown.name>
 References: <cover.1796765403.git.chris@chrisdown.name>
- <070c84d893a085c73515f258fc8db1bad04be3b7.1796765404.git.chris@chrisdown.name>
- <sashiko-outbox-257840@kernel.org>
- <axnB4hWDxDTRhhU2@linux.dev>
+ <615d0ab8e0c059511a173a73d7dccfd66dd7eb89.1796765404.git.chris@chrisdown.name>
+ <sashiko-outbox-257841@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axnB4hWDxDTRhhU2@linux.dev>
+In-Reply-To: <sashiko-outbox-257841@kernel.org>
 User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
-X-Stat-Signature: exd1ma34gfa9ns9ui9388i3y5nwrkb6s
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 863BD10000A
-X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 21F634003C
+X-Stat-Signature: uoxjd6k5m1op1shhq9uw1u8w8pxax9bq
 X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1797865257-9933
-X-HE-Meta: U2FsdGVkX1/yRxjaqjgeTJiHhWOvRJ60H5kgeb5kMnteKZGuRXZmXj/b7qMRErTnNsEahXDlvHIVuzKZ9HfUMhKCw97c94QncZMJrO33UjdcanDzA+9pfGD2A1nx2iXbDW0agwk+wu1ASnd1JQ6V8i+Yra1FvPBYI/7rHPMJWFHb17RGcr27G2JJb8MZI6P3mDeUFhisiF+EfqbnzrFYRRwuETDQdo8aZYO4KSDQMgmjZG8JOVXRkOqrKqFE1meSEwjC1utcHamF3X1TI99jTwTrEx8UXiFoEs6aLAyDQUsbSs4Nur/Z4P7ljwjVnw6pVFhdjKA6OjiLsw/6IjxWa5x7frraiGw1Rx/RsJeVFw5yg/iUBGfJxwDfhwoJZs94nbqWL5L+5dUrmisNGcYNmtjR+2QueLmRF87k/GcMOLuUkmVzmH4DPhtHXxEIJxdvCozO6+zbQz7uQJ6zMKbM0dsq++AnxauwfRb2H6qe0kMFVHpYGRVpPq9k5ygBbUxUNVsVlFSa/D5qM5OHRZ5qWUvH6HeUsvwxwVqj3/dWmMTUx8oiI7OD1V13uIufs+hsC9M7DHReGo/juX/gZlJNdhLUYNtv2lD4LusgeWwzR/Pbu912JWsLWQMOij0uC60aUpodSi84fni4oZPQ0SGroGvqbKlZ8XwIYb66fL4EnT44cp3yZgovii2XafszlWCQmTkriyNellvQTIzMyCH9cXTZq9+ZL09js/X0A7W5vjzIsch0TX1kf7Lcxz8oTXfUyDEKFhumistMYfFQiLuQ133JEmKBoo7P5kEOko338Kkh6IH3HCjDzha4Enp9YlsQ/owg1YmqkS5UqrZro3nAdcTGeQphPLErL87gXgvA/yUgS6kD7C8yj1iAv+QoWtwJKbsNf3+Gyr4CX5cRlYmzTNDCgcHlPH0sRxOCICubyM9j3IoHgnBnXCKJeiA27zAvh0YNbZyKYhGztOZo0w0
- A/EbQfS1
- kHqOjDu2RIgITi2FwPntjMGPi39V5A5fly9n5Awo7aUHP+05ApbypLqW5MxMGQEkLr2Av3Bv+BkxVNhXMggBCK2C+rB+Me+3TWyWBapaFfeY+qkQzipaeyiAXebr6+YTRUhJ1sYATUA4OwJk1ltNGXskRicvhMudc6NCpBU0i8DLyDoYN6YVQmNYby1SbdKUMSvOJo6iXGhesWdyOdR+L07ANsjJPdPu4swW4UyxgB4N3I08Y2Gz5OJVHO0xLauRfgEYalDghX081smF5ett5JN48tQ3cPDlEfyZNm8ORGVNtncSQPxz8k14+njixk1wdtD3jAA1l4OqJ0kls1CpYKLWYHgf3DOc83JaT9XiexBHwM/oua2KDNO2N54AVMtY+NQ6SbSAN88jvFvsTm/VLJO5Za7UVv6LOGbl+kNVLE5GaZCPhakz1x4qp3Uody2pYJxlUPx+vOIcZ1nGM5lt+y+QDyD3ryG7a756+cWt1QWXXkpn6F1u4yYqt6FFkN/WEwMLwDEpAV0cXEa1EZv1rATthoYcoNOyI09JfZxUIdZ8ltSw2AVH7QhDai5ZrmH/WjRm6lsl7uRUWD8PteuT3AjOrnMajEXFaHW1drKsVi7ksvRl2l60NwbriWDbggHN1cHAz0MkZox5k2ITxntB9IgCNdFYGYhaOAvRaTf34mh2y+r5bJXy/+iXFPVtMLm8r270ndMyXNE2biWnFwX5hikPW6phSdZ+QEH1C9y43kkCzD/H1QP1q81jmPaEYh1FEGHHXiErXdEXpglI=
+X-HE-Tag: 1797865262-994903
+X-HE-Meta: U2FsdGVkX19e99GcBIeZr4e03FsN82NokU6Yoe0yG/mMfNm38T+lnLj/LB4GesKVLB08CKK50elCvRsAEC07cZSEjLRH/mqGazYiwA+seH8prv8+i88NbQX8ad6lRN4hiZfiHBqlqzRyyRuNVoiDg+X00tAeh4s0KGdUOoK/kpVW+rYdl1DRrzZQcAqgp1qb2NxreDGhdu9zGJBC8jQgQMZcBsmIdWsbvUZ25CUvUK4TK1XBGepyNE4VYqb+UKjl+itmTUqk85Ax/iLWc8rQ2/5bczKTxtMfrFHsF3EWDgYWkPAczjhHSRSv2Vb/LDv3ip4eXzy2kvYwIc8mZr6x/OD+7Fct3l1ln+NLHT7xf93DbPoM+Gq4XnTQPVrq1Hgxt9d5aIZuU8Qhqbfa91nHaSRLMiW8/i6qlW2zkFT9BhCU9kJ+8zecXX0eUeoghMcF+zRWn8NlhB/G35nzBt/RbJiABziyRiqh1l/WyfpLB6z8gIOm3CSLso/K/V2LZtNhHpWaWbBlW5G1jwSMhxD9GtKlT2Piw7Zp/qdgqhxS5eFgYQWBrxKPj80+YDEmQXVc77g44NsXzyf1iwSUCVcNZ9MaEH0jXozYxiTH5RSUvPlnDLAvJc8JL2cjPRmAdVJiasiktg30mlEFYzEr6deRiPCqrxFyv1M1374iB2ThukUvFD8JP10042zePDs3uOo613MPeKCg9Tlqelfb9HLlfUQUGaQkFoa/k4wYvE46My2Li60et73rEp9eE0hv/KGU7uZ1wMTPyMPSbK5pThxGh5as9eKLBGFCWE4ivUQVBUTOkLZa0WDfQoTyvyPWzXMoV2XG2G+Y0sAWKlsWIrhU9bhrxmsYNbPj7h/JNOB77SykAF94O6gdcAPSsDZXIIBbnFti/yraODUu99pMofKmF7ndgGGRUFzlvqLCxPiENegaPJIsdifidlbi42uPkHNCItHVP8WJzhbmKOnAsY/
+ OipWGIjO
+ 5d82j3abKh4aeghghh9e2ab+LLkRz3pCAM6VNraqij65nk7bhjvzoCVVSHTdHJCnR7PYiiYyfd9XfYA12EmXzG1p6RCSe+gfmhYhNW1KOj4IL583QHFIc1ilW1VCdNishtXgGc7N4MviYlwix3s7CZ7gblv96cgNsNiulQuZtHGjo8ME8KJw8rVTmhTZlQHYmY/zv3Cc7BzDkCfg4nf4Thhy3GZObc3eDvNDBQEkbG8nyUSqxTCebbY4To1tsAgjtd1sBVa+9hh3W9LN6qhnL2v9miEY1HnLcc/QzlhMSZbizvkaUOBbN2fjbGeXH1JH9mYT+dLvcXRMvjf7umHo238yZEOKSTniTVLXqu1PO82o9W5LYu4J+jrZ2R21oafr0/+KphJb3qcQ73ygoRf5BgwhzoTi08OgqciIijYCRqb4CbdPckHXfCjTxqzfM8CMOY1JPEefKJH7wh8y33efs74pC/POba7s9asV4hXOx4oIb8GMMQbZCTGE6DPDPkTYMvGTpVEcmKitYHKwbm6CRbcuzg8ai/jNyE3Z6+iPP4y7SNcpN9Ow0cNigx9dgLBKqa9EC+xAe2I70UUUc+y47KFEBo1ihIbCmDDDB5q+ztiJIWb553u+XiEvv379Mv50df6LuNIeO35ycc9cgcGWzo7DF6yxsd5Y2WE550k3emXNrcW7DddsvsxUcbSW+Ml8h4i9LNg9h9fH/L8hnhVKXZWZhCcMWgfbg5MOtvrhyaCBN1u1tigg5t694gSjjT+TNm0V34MKBM0OHF6qRtn1fdEGIS9B+n1jCj9/a
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -137,23 +135,22 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Shakeel,
+sashiko-bot@kernel.org writes:
+>Can this deadlock in NMI context when called from free_pages_nolock()?
 
-Shakeel Butt writes:
->If AI can reproduce this using KCSAN then sure, we can add
->READ_ONCE()/WRITE_ONCE() but I don't see this as a blocking point.
+This and others are the same reports as on v1, and it still isn't new with
+this series, see [0].
 
-Yeah, this is reproducible. If I read a pipe's pages on one CPU while their
-cgroup goes offline on another, after a few minutes I get:
+Perhaps I will indeed start preempting Sashiko in commit messages as
+Shakeel suggested...
 
-    BUG: KCSAN: data-race in __refill_obj_stock / percpu_ref_kill_and_confirm
+>Should __memcg_kmem_uncharge_page() bypass obj_cgroup_uncharge() when
+>percpu_ref_is_dying(&objcg->refcnt) is true?
 
-and the same against __percpu_ref_exit().
+kfree() already puts the objcg of an offline cgroup into a slot, so this
+isn't new. obj_stock_flush_required() doesn't skip such a slot either,
+since with no pages in it the scan goes on to the memcg check as before. I
+don't think that's worth a branch in the uncharge path tbh.
 
-So in v3 I'll mark the two reads in memcg with data_race(), since it
-doesn't really matter.
-
-Thanks for the review!
-
-Chris
+[0]: https://lore.kernel.org/r/axiqdCa5_GN-jlMz@chrisdown.name
 
