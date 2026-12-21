@@ -1,113 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7CB04606A335
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 11:57:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DF6FA606A31A
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 12:36:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=Jk0MVspx
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=blxeNgQQ
 Received: by kanga.kvack.org (Postfix)
-	id 7CD5D6B05BF; Mon, 21 Dec 2026 06:57:39 -0500 (EST)
+	id 9A7646B05B0; Mon, 21 Dec 2026 07:36:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7A4556B05C0; Mon, 21 Dec 2026 06:57:39 -0500 (EST)
+	id 931716B05B1; Mon, 21 Dec 2026 07:36:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6BA406B05C1; Mon, 21 Dec 2026 06:57:39 -0500 (EST)
+	id 7F82B6B05B2; Mon, 21 Dec 2026 07:36:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 46FA26B05BF
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 06:57:39 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id BC91E414CD
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 11:57:38 +0000 (UTC)
-X-FDA: 85567840596.14.E16610C
-Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
-	by imf19.hostedemail.com (Postfix) with ESMTP id B410B1A0017
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 11:57:36 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=amazon.de header.s=amazoncorp2 header.b=Jk0MVspx;
-	dmarc=pass (policy=quarantine) header.from=amazon.de;
-	spf=pass (imf19.hostedemail.com: domain of "prvs=808759899=doebel@amazon.de" designates 52.35.192.45 as permitted sender) smtp.mailfrom="prvs=808759899=doebel@amazon.de"
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 5739F6B05B0
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 07:36:31 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id CA3AD141529
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 12:36:30 +0000 (UTC)
+X-FDA: 85567938540.20.40FF4E9
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by imf03.hostedemail.com (Postfix) with ESMTP id A4A5A2000E
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 12:36:25 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=blxeNgQQ;
+	spf=pass (imf03.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797854257;
-	b=N0BdpR6VnqYvBy5/rohbiXQbog3cCUgg2IubPVuGU2z3YE9nMv4TuIqD6JLHCkUwBq4PTQ
-	AZRE8OYrpicySFibYgbwYvgXQkZxSlKroRcXymDY139wsqHlaDQjrnwaq3A0VgB57/0xss
-	010G6fWsFB8aisbKjbZc4TlfU/i2YHI=
+	t=1797856589;
+	b=ORA/BU6gBdbmFRN8+2RALTbP+sQe0oVBMirq4Zcr8bDIggwz997Vp+pTHG/Ms83Ap38iUG
+	PO7FHYSwqtkyUTYsfiqj1xcKu1G7+WM2l4ayc9canfssmglbh5r/xgCDWUI73aud4UR66g
+	yBvy1fohl1Jsk/EeHL73uersI/XzcZI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797854257;
+	s=arc-20220608; t=1797856589;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=gNIRKjnw684aT6j2mRVP/UCLnSHIKnKhBAK0WI0JkDM=;
-	b=38QMmqMkosSo0df70g0MB3Ztx3u4RcfvrL/d46BRly9VW/f93qn/1mK/xmrY3BBbjyyNcO
-	5BSXorzUdfCI2dycbaxhVRXNLluHYbYDBfPH2+xtBs1b8LeRLV+ooQvq667xIiLNWaoM/n
-	T9dyaHNBzDBHVyXrPgdz5hFFnnsw8x8=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=uWS3VIXFrZaP9+e1iLD/dusQ5tieiDMIZZCTdddcdGk=;
+	b=46ijd36g5KnFkJLQkxSwC8HANVuDxpMAhT/6YiqyVZBOH9MxrebuPSWTTxAuVJfFNC7hM/
+	YR6appcx4WtHO7MjiwyEtdFtyrpjQSm/VXhNTAX38sqkvsWjkipt9S6nGAhgqgWwtdGa5m
+	FJquwRFnpBMSVPY4EpZlaVtcajKySy8=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=amazon.de header.s=amazoncorp2 header.b=Jk0MVspx;
-	dmarc=pass (policy=quarantine) header.from=amazon.de;
-	spf=pass (imf19.hostedemail.com: domain of "prvs=808759899=doebel@amazon.de" designates 52.35.192.45 as permitted sender) smtp.mailfrom="prvs=808759899=doebel@amazon.de"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1797854256; x=1829390256;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=gNIRKjnw684aT6j2mRVP/UCLnSHIKnKhBAK0WI0JkDM=;
-  b=Jk0MVspxcGpshhYtOrumbfdL3M28kKCEQUrrfpzox6W1LWMEMDvqGCyj
-   ronm6LLvgb01qNqVa7ZQzkOFp1QCHNfl/saY8+eMa4xyxIKvwbg3AkIP9
-   4he09LJ32B4LG1nvGKpX5TQLLDleVkafAVpgIM8o6qr2TUN2sIeFmYo3R
-   mYCwZQUIj0Z6HVrJUtot7dvr3C9PSgLAEllZ5EVpeHttYLYdg9O6oSDHz
-   kV+++KomFp48t0Puof8s72ADjQvSahvsTMJ69BxwcNumeJAwDzrNJOjAB
-   +jHLeCMkU8f1Fzqj+1/Q9j/3Q34uokxVIYvNzfOT3ewxs3LFb0ZnMemKv
-   A==;
-X-CSE-ConnectionGUID: fcwsXM4ETV6cHIWuuRQxsQ==
-X-CSE-MsgGUID: l02Kako1S36FyvYfM9mDCw==
-X-IronPort-AV: E=Sophos;i="6.29,118,1794873600"; 
-   d="scan'208";a="37305001"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 11:57:33 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:21726]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.62.218:2525] with esmtp (Farcaster)
- id 4b08ee47-a118-468e-bb6b-b98a7730ef70; Mon, 21 Dec 2026 11:57:33 +0000 (UTC)
-X-Farcaster-Flow-ID: 4b08ee47-a118-468e-bb6b-b98a7730ef70
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Mon, 21 Dec 2026 11:57:33 +0000
-Received: from dev-dsk-doebel-1a-7b355d76.us-east-1.amazon.com (10.169.119.5)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Mon, 21 Dec 2026 11:57:31 +0000
-From: Bjoern Doebel <doebel@amazon.de>
-To: <stable@vger.kernel.org>
-CC: David Hildenbrand <david@kernel.org>, Andrew Morton
-	<akpm@linux-foundation.org>, Eric Dumazet <edumazet@google.com>, "Jakub
- Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>,
-	<linux-mm@kvack.org>, <netdev@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, Pedro Falcato <pfalcato@suse.de>, "Willem de
- Bruijn" <willemb@google.com>, Bjoern Doebel <doebel@amazon.de>
-Subject: [PATCH 6.6.y 6/6] net: skbuff: limit folio refcount when rearranging skb frags
-Date: Mon, 21 Dec 2026 11:57:22 +0000
-Message-ID: <20261221115722.3251064-1-doebel@amazon.de>
-X-Mailer: git-send-email 2.50.1
+	imf03.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=blxeNgQQ;
+	spf=pass (imf03.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B98B51576;
+	Mon, 21 Dec 2026 04:36:21 -0800 (PST)
+Received: from [10.164.19.51] (unknown [10.164.19.51])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4E00B3F86F;
+	Mon, 21 Dec 2026 04:36:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797856584; bh=X9KZW0ql5PqDblmIYalPDlkvL8Lbvxq0st28V54VCpI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=blxeNgQQnFKb/ahGIWRejpmlt/W+cuOXE/bLp+hBMk3pqS7I4Edccgk40jCOo97+2
+	 TtsEPp5vaCwKg1bfcsSA7fsCHNdmXpYM2UG/LClBSu7FBfAFt5GdQBm+H/dqaLet+a
+	 Irq8evcxab1mzll7PaKH0JRMUX4v+1dBqB4w/T5g=
+Message-ID: <c034147d-0554-4419-bd98-2deb92746a33@arm.com>
+Date: Mon, 21 Dec 2026 18:06:18 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/page_alloc: make decay_pcp_high() always make progress
+To: Xavier Xia <xavier.qyxia@gmail.com>
+Cc: vbabka@kernel.org, hannes@cmpxchg.org, linux-mm@kvack.org,
+ surenb@google.com, mhocko@suse.com, brendan.jackman@linux.dev,
+ ziy@nvidia.com, Andrew Morton <akpm@linux-foundation.org>,
+ huang.ying.caritas@gmail.com, Ying Huang <ying.huang@linux.alibaba.com>,
+ Harry Yoo <harry@kernel.org>
+References: <20261215121904.3777003-1-xavier.qyxia@gmail.com>
+ <20b823df-7a3e-44a8-b88d-39b67a56a766@arm.com>
+ <CAEmg6AUTyi-K470dNkDp=HUrjOvz+pKXULjPSi6ZyiffJYBUsw@mail.gmail.com>
+ <f803f760-03de-4cf3-bef9-f1fc46fdfe4a@arm.com>
+ <CAEmg6AVKz9SGW=ToKVBW8ZU_zfJ6u6obyyowCXcN1==utY2PZg@mail.gmail.com>
+Content-Language: en-US
+From: Dev Jain <dev.jain@arm.com>
+In-Reply-To: <CAEmg6AVKz9SGW=ToKVBW8ZU_zfJ6u6obyyowCXcN1==utY2PZg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
-X-Stat-Signature: hjgbej89boyna7shnhtdcdzx4wogio6f
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: B410B1A0017
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797854256-236071
-X-HE-Meta: U2FsdGVkX18dChC3NFM9XEnrAdS7v7M0EfPWtoTn2j7hndXTu3WU+SZJrq5vY+Mfh85pSfcep0P4kZfPTjGtdCorwywq1wwuzZ2NcOCx72QlxGfGBGvcNSrvEEkQ3GmxBSBwCw8ee0sCQVUJ1xk9vhppZ2W1YYrgpUUpcY/ZrA1PQNROp9dDPOnQsMCdCSN7yBiiw1GstgTCaZppvU06nUEZNlfQq6kwfqqOm5QrExeAyyE2OGgeHUDHkB6K3Ik9UcH+eZEcaXuOHM8twx4NZdjADG912CvbTT/tkvxxXVH91RDwm6ks9baHHpztw6lVprcYw/degMS6VBSM3pfGCT/lXRVpUstPMAaagGET1EDGoydN53QmuAkanNKMMw1tXiuB8wm9dVbisZPcfhuLsqvHLae9z2zKum/iitL3SAbkgKfUiOdi1idmMD0V2+oOF/AHbyF3Y/6c5yWjGrnUjtRiMnc3hCSgT7lVE7wef2goAi8qoG6Del43tdVsJPf7XAwsl8E8NPAMgfSQli5mZTP4cq6YgHhcLcgCkm+fVW+zWSRyvGIgqw0NHvvbyozpyAjAKwHKb1yf8Z24j8uSjZAhrrO8gNazLw8pwvSPUYHDUDNsEhf++xveZyAsy7mjGXW4e1h6UvWtScJY6hxsgTB5jpgwDt79Ay5sfhTLXL9cIApMZPIRh3NrAjALQd7r6IKAnV0ZxpYy2fhqHRpYALEyAoTDmqgI4LvE6Q1tBY/IrwltkcPdjMSW9XGRql3zjAMd8PHW7bvXak8ZBi6+/b5tKh9uHsCkMm9SKMxmIMNl01Pvfhtlv14n6hodFDWiTE5fEyfhI2KltMpkwDYnkhZ/bE/vBq/bH+nIGdKwKDN77VT+JkU/gSR4dmAXqobkKcVK5TvCOCOgkacp8lAYyWVQOvCXtVEpIj1jJb7CkUAb9mTbT5QZc4V89kuw76EC0C+Dq7i6WVxoSb8KB0S
- hIiRISTt
- FvPj8oHyWkTNUnOBhPivBtMLEsM7h4ZnQ8r0BBbdHSFL4Ce+NSNoZfXIbt4z6D4r9GRM911d/PnndHW9qRzU8RcTMH9u5MEtrW7Rsf0XXSUGN+X34TK1Mxg4jOv/4zXIloX53mCv4+M/PV/amyIhtPzgQcBfci4y85wiU59sMo5dmCQuwQywCSNpOzPWzeoER2MaI+PI0YIYpLHyoWAYIzvVhV0jD1NL7pmRXlmYFu0AM1eQEKEPdZM62ATlcWT8S5/1BvR1sfLx9kyiW5V9hykuwaSOZkKs/k7terNJt/Uw9znkrimfKUFkhUb1liXWaK/9ykdh3DQq8ob1iZeQQQzmStkGjTsX/mA/8vGkaDqtwkEbJim1TGKJmakmzxhPhvf70OrmLOPfcYSBgcNy8sy1pX7R9K2pzZ/9iHxrRdZqy12dzlwIFpL7L2B61FnRrBLE+ICiY53QUgUhmBpGPLv5oJbitWNlJtyB6MaBarJc2ueVdb5gbWT7AMun6o3EyJ16EV2nd7a5Jl3k/I7O9yfV5CEkykZVpFrvCrI7zjFDyXRpPB/xTbQgZ9YMxyEgNM6KoTEC60q/aHNBDzPIOUfpPL02mSuTH4Qws5CNV58rqRfEjw3k+ZJSRXYccnbCYEiQz8J6XJGrOLB9f9pyLqLSbmGF3ZIERoIrACI/8St6wr62YlFZE4bFD97qt9sXwkRvoNkuHEocDIVL0OLv3vrjFK2P6F/7foqq+BSu2FGCcSTL0c6bB4+bkooZXPgUNwVggWnhAJWgIbmiUl882Vv2v+7ch9g+VnXQYQlHtDD2NN0J5uTXkWMaypg==
+X-Rspamd-Queue-Id: A4A5A2000E
+X-Rspamd-Server: rspam03
+X-Stat-Signature: atdgknexf1p17je6inn5ginthyi66tts
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1797856585-715304
+X-HE-Meta: U2FsdGVkX1+iiJkzlX7zahORxDF/Y7oJwuNkXIA6Dx9tBBkKTOEbYJ+CmIuHkzrTwqzccp6nXdNMn0CmV5TJf5p2VfOiQkxuIV9rgMT8R1iXkD+qJDj0QbKBjBwY5dkRYwU4kLNHfX3Nie/2AjEcgBkAM09y586HlYYHA3T+ZIBr/32vr9TPnwM417o9hSuEfxuFdXc3WcBbwlZ/7MFMJKQ5CrCodIurcMR72nN+qP9xa/OW4O5Fl4HiLrwCCT8aG/fSAo3G6AeGRtalKjRwEYh2uGmOMo+uNWsIIOcXktIHYSBIl++2y8bdPfnrE/cXq0rLA3mLoKRxJp8H2RaWIIo41uRFDT4cN70sNTvRkxt0shhfjRNOHnxjK9RPJl5zk9KfUtiPayb8wGrirpJNo2ouloaEC8R74azRjg0bvu0svmMiaKOnZPHZcyuZEO/WE8FjCo7pw1xha7tFx1qkilMbC+Hd9gUAzfzwG7Y18d80lNWcBcQZTpgiyErSxh+benlV5tTjfM5L5Wh3oV8/5+x9hOvY5VHiQYdeTKYrshTtgFvFhZGBdyBR0mUoesvasx8XYO61XdE+TpKu7WZx8IugdI7/1KFoiC5es019mJ/Yxxf+pNtV4qxrQvOCu8ZoHrdHx3GqnFd9X3iYOTeGWrIrsnNAfVgHRLmIXnyEiBHotVLrJQbM9o1xLiH49w23ABMtqcHE7KsHVLjrWMgV63xT02cmrK0/Us9z9Hel23d128hW2OByzx8dq88PZovxR14zYBcdZwVaxyH2a8vq77w8ooabuzvVn6GtjUZxglC5f2QysZIMt7NwraBB29I/OKFIbDQjEPbHGeMGa15SnWdEyyvWqtyMFuUk4EEyZa2EmKUf3x76f5FC319kOjKMSJuI8fv1z2DtVk0nvOqN9ZEpnsXiU/hAE5ax3NErsWl8zA0quNP/W3cQPQ1iNfYo9wMhuWbFsBG7/EmoFrl
+ 5b0GCldf
+ ZsraehQWf4HdHh/x7mmZ6GLAoohxDCUYzaL4PSzvROnNe1tgi9sJxSRCIKnj1Qy59Wk5bZFS75QWjSs8nYikbQs6Cis/Ks/LsM4Z98zida0kRjBBQ+c+sFu+2OKxYmRooEKii0EWKIERKyAmla0bIt+D3gYsZkDwqQUn81BfUNqCswh1psIIqu9y2/2wVM5evoRQv0MCe8NtG0puqJyA2SdBLcjiLnu2VTL4qh0Ag2ODZ/OsgtTF0DQVHgVBzTuukVpR/dhd7cDSbWmlZy6skn98Akt2LGgyyXEXUhI+nqJS43K46oUfJ+8bVeg+giTEk6g6umbsLuljwQ2k5UA+qXhoLUbOCUnYb4R5g5VDjR3ZEPj8t0K8bMubB3fvCSBVNDNEqocis8HrriygGEtPaiRcYnD9NnRAstcRnsKIA8Hw4Wxdq2uDzBLmjoshEG7a+YTYoJ+ZPvBEjKsPLdJva1u/Gkiju3Tsb0aWzBsDMRd9tBbn1sl+vfsH2nnF1tm7aLFs+eHlpGJUdSFKAqIYkCRKrLq+7jy9TDOcMvqRqvP004ycOmluGIDffnlFkCw+674esWMqN5vvWDOJrgQt7XemuqD99R9hMkZQcnQYxGvluiW0AYJh9yFIElzGb6EFTx4oo5l06+EaDhg5YvSQS5lTijdW5vyuGEvNYEXK3H5z1/kIrdJtxw6hbno+NflDALs3m
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -116,159 +101,149 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+On 21/12/26 5:19 pm, Xavier Xia wrote:
+> Hi Dev,
 
-[ Upstream commit c4c0e59c6b75b620af0bbfd09417c4b314cf658f ]
+Please do not top post :)
 
-Various networking features take additional references to frag pages
-that are still referenced elsewhere when rearranging skb frags, for
-example software GSO segmentation, TCP receive coalescing of clones, SACK
-shifting and MTU probing. This is an effective way for multiplying folio
-references held by an skb, allowing for exceeding folio refcount limits.
 
-This is not specific to large pagecache folios, but with them it is a
-lot easier to reach the refcount limit, as page table mappings can cheaply
-create many references.
+> 
+> I see your point. How about decoupling the decay of pcp->high from
+> the drain limit?
+> 
+> Something like this:
+> 
+> if (pcp->high > high_min) {
+>     int decay = max(pcp->high >> 3, 1);
+> 
+>     pcp->high = max(pcp->high - decay, high_min);
+>     if (pcp->high > high_min)
+>         todo = true;
+> }
+> 
+> to_drain = min(pcp->count - pcp->high,
+>                batch << CONFIG_PCP_BATCH_SCALE_MAX);
+> 
+> Using the previous example, pcp->high would decrease from 16 to 14,
+> while the drain target would still be capped at 32 pages, leaving
+> 48 pages on the PCP for subsequent calls to drain.
+> 
+> This way, pcp->high never increases during decay, and we preserve
+> the per-invocation drain limit. The existing drain loop already sets
+> todo to true, so the remaining pages can be drained over subsequent
+> calls, even after high_min is reached.
+> 
+> Does this sound reasonable to you?
 
-Let's use skb_frag_try_ref() and skb_frags_try_ref() in skb_segment(),
-skb_try_coalesce(), skb_shift() and tcp_clone_payload(). All of these can
-already fail, and their callers handle that.
+I think this makes sense. We let pcp->high decay and still ensure we
+do not do unbounded amount of frees. Let us see if Ying has any comments.
 
-skb_split() can still add one reference when splitting a frag. But each
-split also allocates a new skb that is charged to the socket, reaching
-the refcount limit that way would require a lot of socket memory, and the
-references go away once the data was acked, so it's not that relevant in
-practice. Making skb_split() fail is more involved, so let's leave it alone
-for now.
 
-Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
-Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
-Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
-Cc: stable@vger.kernel.org
-Acked-by: Pedro Falcato <pfalcato@suse.de>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-2-a6f600a5634a@kernel.org
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Willem de Bruijn <willemb@google.com>
 
-[ Backport to 6.6.y: adapted to 6.6, which predates the netmem
-  refcounting (no skbuff_ref.h, frags are plain struct page):
-
-  - skb_shift() refs the source frag before it is copied to @tgt here;
-  - skb_try_coalesce() has no page-pool-aware reference split on 6.6
-    (skb_frag_ref() is a plain get_page()), so cloned frags go through
-    skb_frags_try_ref() as upstream, whose rollback releases the
-    acquired references as plain page references
-    (__skb_frag_unref(..., false)): the extra references do not own
-    page-pool recycling;
-  - tcp_clone_payload() carries the hunk as upstream. ]
-Signed-off-by: Bjoern Doebel <doebel@amazon.de>
----
- net/core/skbuff.c     | 32 +++++++++++++++++++++-----------
- net/ipv4/tcp_output.c |  8 +++++---
- 2 files changed, 26 insertions(+), 14 deletions(-)
-
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 6d2210d13b43b..4c28a818a506d 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -4004,7 +4004,8 @@ static int skb_prepare_for_shift(struct sk_buff *skb)
-  * the length of the skb, from skb to tgt. Returns number bytes shifted.
-  * It's up to caller to free skb if everything was shifted.
-  *
-- * If @tgt runs out of frags, the whole operation is aborted.
-+ * If @tgt runs out of frags, or we cannot take an additional frag reference,
-+ * the whole operation is aborted.
-  *
-  * Skb cannot include anything else but paged data while tgt is allowed
-  * to have non-paged data as well.
-@@ -4081,7 +4082,9 @@ int skb_shift(struct sk_buff *tgt, struct sk_buff *skb, int shiftlen)
- 			to++;
- 
- 		} else {
--			__skb_frag_ref(fragfrom);
-+			/* Nothing has been committed yet. */
-+			if (!skb_frag_try_ref(skb, from))
-+				return 0;
- 			skb_frag_page_copy(fragto, fragfrom);
- 			skb_frag_off_copy(fragto, fragfrom);
- 			skb_frag_size_set(fragto, todo);
-@@ -4747,7 +4750,10 @@ struct sk_buff *skb_segment(struct sk_buff *head_skb,
- 			}
- 
- 			*nskb_frag = (i < 0) ? skb_head_frag_to_page_desc(frag_skb) : *frag;
--			__skb_frag_ref(nskb_frag);
-+			if (!skb_frag_try_ref(nskb, skb_shinfo(nskb)->nr_frags)) {
-+				err = -ENOMEM;
-+				goto err;
-+			}
- 			size = skb_frag_size(nskb_frag);
- 
- 			if (pos < offset) {
-@@ -5821,7 +5827,8 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
- 		      bool *fragstolen, int *delta_truesize)
- {
- 	struct skb_shared_info *to_shinfo, *from_shinfo;
--	int i, delta, len = from->len;
-+	int delta, len = from->len;
-+	bool cloned;
- 
- 	*fragstolen = false;
- 
-@@ -5885,6 +5892,15 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
- 
- 	WARN_ON_ONCE(delta < len);
- 
-+	/*
-+	 * A clone keeps referencing its frags, so we need our own references.
-+	 * Nothing was added to @to yet: we only steal the head of @from above
-+	 * if it is not locked, and the head of a clone is always locked.
-+	 */
-+	cloned = skb_cloned(from);
-+	if (cloned && !skb_frags_try_ref(from))
-+		return false;
-+
- 	memcpy(to_shinfo->frags + to_shinfo->nr_frags,
- 	       from_shinfo->frags,
- 	       from_shinfo->nr_frags * sizeof(skb_frag_t));
-@@ -5892,15 +5908,9 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
- 	if (from_shinfo->nr_frags)
- 		to_shinfo->flags |= from_shinfo->flags & SKBFL_SHARED_FRAG;
- 
--	if (!skb_cloned(from))
-+	if (!cloned)
- 		from_shinfo->nr_frags = 0;
- 
--	/* if the skb is not cloned this does nothing
--	 * since we set nr_frags to 0.
--	 */
--	for (i = 0; i < from_shinfo->nr_frags; i++)
--		__skb_frag_ref(&from_shinfo->frags[i]);
--
- 	to->truesize += delta;
- 	to->len += len;
- 	to->data_len += len;
-diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-index 097deef185e58..5095a1910f059 100644
---- a/net/ipv4/tcp_output.c
-+++ b/net/ipv4/tcp_output.c
-@@ -2385,10 +2385,12 @@ static int tcp_clone_payload(struct sock *sk, struct sk_buff *to,
- 	}
- commit:
- 	WARN_ON_ONCE(len != probe_size);
--	for (i = 0; i < nr_frags; i++)
--		skb_frag_ref(to, i);
--
- 	skb_shinfo(to)->nr_frags = nr_frags;
-+	if (!skb_frags_try_ref(to)) {
-+		skb_shinfo(to)->nr_frags = 0;
-+		return -ENOMEM;
-+	}
-+
- 	to->truesize += probe_size;
- 	to->len += probe_size;
- 	to->data_len += probe_size;
--- 
-2.50.1
+> 
+> On Mon, Dec 21, 2026 at 7:14 PM Dev Jain <dev.jain@arm.com> wrote:
+>>
+>>
+>>
+>> On 21/12/26 4:22 pm, Xavier Xia wrote:
+>>> Hi Dev,
+>>>
+>>> Thanks for pointing this out.
+>>>
+>>> Indeed, FPI_NOLOCK allows pcp->count to temporarily exceed pcp->high.
+>>> However, in that case we still make progress by draining pages from
+>>> the PCP.
+>>>
+>>> For example, with batch = 1, CONFIG_PCP_BATCH_SCALE_MAX = 5,
+>>> pcp->high = 16 and pcp->count = 80, the current code sets pcp->high
+>>> to 48, limiting the drain target to 32 pages. Forcing pcp->high down
+>>> to 15 would increase the drain target to 65 pages, defeating the
+>>> existing cap intended to control latency.
+>>
+>> The point of decay_pcp_high() is to reduce pcp->high. I don't think
+>> we should tolerate a case which increases pcp->high. At that point
+>> you are "reducing latency" beyond what has been set by the heuristics
+>> elsewhere.
+>>
+>>
+>>
+>>>
+>>> In the case addressed by v1, pcp->high can remain at 7 indefinitely
+>>> even with an empty PCP, so no progress is made at all.
+>>>
+>>> I'd therefore prefer to keep the change confined to the second term
+>>> and preserve the existing drain limit.
+>>>
+>>> What do you think?
+>>>
+>>> --
+>>>
+>>> Thanks,
+>>> Xavier
+>>>
+>>>
+>>> On Mon, Dec 21, 2026 at 2:58 PM Dev Jain <dev.jain@arm.com> wrote:
+>>>>
+>>>>
+>>>>
+>>>> On 15/12/26 5:49 pm, Xavier Xia wrote:
+>>>>> decay_pcp_high() lowers pcp->high towards high_min.  One of the terms
+>>>>> it takes the maximum of is pcp->high minus an eighth of pcp->high, and
+>>>>> with integer division that step is zero once pcp->high is below 8.  The
+>>>>> limit then stays above high_min, for example at 7 with high_min 4, and
+>>>>> decay_pcp_high() reports work left to do on every call.  The vmstat
+>>>>> worker keeps re-arming itself once per stat interval instead of
+>>>>> stopping while the CPU is idle.
+>>>>>
+>>>>> Make the step at least one page.
+>>>>>
+>>>>> This needs high_min below 7, which requires batch 1, so it is limited
+>>>>> to zones with less than 48 MiB of managed pages.  In a guest with a
+>>>>> 40 MiB ZONE_NORMAL and high_min 6, pcp->high settled at 7 and the
+>>>>> vmstat worker kept running once a second for the rest of a 40 s idle
+>>>>> window on an unmodified kernel.  With this change pcp->high reaches 6
+>>>>> and the worker stops (6 boots each).  On a zone with batch 63 the
+>>>>> sequence of pcp->high values is the same with and without the change.
+>>>>>
+>>>>> Fixes: 51a755c56dc0 ("mm: tune PCP high automatically")
+>>>>> Assisted-by: Codex:GPT-6.3 Astra
+>>>>> Signed-off-by: Xavier Xia <xavier.qyxia@gmail.com>
+>>>>>
+>>>>> ---
+>>>>
+>>>> The idea makes sense to me.
+>>>>
+>>>> But you could also have a case in which pcp->count - (batch << ...)
+>>>> is >= pcp->high: pcp->count can be greater pcp->high for
+>>>> FPI_NOLOCK so maybe this is possible.
+>>>>
+>>>> So what we want to check is that after this tuning, did pcp->high
+>>>> decrease, if not, decrement by 1.
+>>>>
+>>>> So something like
+>>>>
+>>>> new_high = max3(....)
+>>>> if (new_high >= pcp->high)
+>>>>         pcp->high--;
+>>>> else
+>>>>    pcp->high = new_high;
+>>>>
+>>>>
+>>>>
+>>>>> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+>>>>> index 2fef4092c913..06c79da5536c 100644
+>>>>> --- a/mm/page_alloc.c
+>>>>> +++ b/mm/page_alloc.c
+>>>>> @@ -2596,7 +2596,7 @@ bool decay_pcp_high(struct zone *zone, struct per_cpu_pages *pcp)
+>>>>>        */
+>>>>>       if (pcp->high > high_min) {
+>>>>>               pcp->high = max3(pcp->count - (batch << CONFIG_PCP_BATCH_SCALE_MAX),
+>>>>> -                              pcp->high - (pcp->high >> 3), high_min);
+>>>>> +                              pcp->high - max(pcp->high >> 3, 1), high_min);
+>>>>>               if (pcp->high > high_min)
+>>>>>                       todo = true;
+>>>>>       }
+>>>>
+>>
 
 
