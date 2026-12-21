@@ -1,97 +1,115 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2FE2460F564D
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 17:30:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B5651609646A
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 17:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpiFz3KQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8b6o3V2
 Received: by kanga.kvack.org (Postfix)
-	id 9C46F6B05B2; Mon, 21 Dec 2026 12:29:59 -0500 (EST)
+	id C0E0A6B05B5; Mon, 21 Dec 2026 12:30:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9747D6B05B5; Mon, 21 Dec 2026 12:29:59 -0500 (EST)
+	id B98086B05B6; Mon, 21 Dec 2026 12:30:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 863996B05B6; Mon, 21 Dec 2026 12:29:59 -0500 (EST)
+	id A38A46B05B7; Mon, 21 Dec 2026 12:30:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 5BAEB6B05B2
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 12:29:59 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id BC08412135B
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:29:58 +0000 (UTC)
-X-FDA: 85568678076.05.7AB987A
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 0EF1A10000D
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:29:56 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VpiFz3KQ;
-	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 7F2E76B05B5
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 12:30:02 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id C19BFC07DB
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:30:01 +0000 (UTC)
+X-FDA: 85568678202.17.C6C864C
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 2514A180010
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:29:59 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=N8b6o3V2;
+	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797874197;
-	b=yGj1YJySDCSCWVOsVn4MP3AOHp87SCp+aWbfF7AbPFpuswerUKtAarHav1l7kiw4FixbxA
-	pmAsnyZocYjm6p5K1Q8l3kb6sVB/sruPmy9q4q5UVBtLt4c+YIG9CL2kOgFR6rrBfFj1SK
-	Mh2jidEUyeCepj6mi5LihIt96fd8A3I=
+	t=1797874200;
+	b=tAis+ltBxSLoG2JNDmzvFYu/z4IkN613TrxqXJvyQ8olpJ/5VrsfKq9D+0G+gLETRM5oMG
+	L9r7CZJ/SuK17pd+Br0jujtEgH5ie8nzQH4Mv4obVnX1iDdVfq14l2PHgsn7l3uhRZ4zWV
+	C1oC8FEYxye/qAx5tygAO6SePf4avgw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797874197;
+	s=arc-20220608; t=1797874200;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=445LGeMmS8815ECAYcqTar9IP9xpakgW1a4c656JyKA=;
-	b=FkvRWuOjOL+UnTWXH1FHOZhfDDMqWaVP5f/NpuQcB93Jt3a64cB/7HZNXMuWVMELXnXWxI
-	rpydfhrzwyJG0ZNRGlMDng+Sws8OdXfQD9+aBzKCkj6OTUU08BecsdmroW+Pjsyyom2gQK
-	0aTXqMQ3t+0TjJzhNxKv03fBDZgqkl8=
+	bh=G59JZMReQhlB1vl4+iWUY0vepKippI75zxMbflgRD7k=;
+	b=qLrbNVDi8suDXR0dNStTXF1/JjfDMdz1X03M+dYccu3+2vFFqee5obrSYzP/ITlgakUBcu
+	AS4E/ojo/HUv/13u5HBo2g7a7lGgZ8wjhDElgmI0nvFk1P1AD4DFDbIgqFczX7vrPZK9gq
+	xux+XytPtPnUD/1pQnpnKdjofkKmBuw=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VpiFz3KQ;
-	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=N8b6o3V2;
+	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 022DD454C6;
+	by tor.source.kernel.org (Postfix) with ESMTP id CCC6362480;
+	Mon, 21 Dec 2026 17:29:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 565F61F000DA;
 	Mon, 21 Dec 2026 17:29:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C4001F000DD;
-	Mon, 21 Dec 2026 17:29:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874195;
-	bh=445LGeMmS8815ECAYcqTar9IP9xpakgW1a4c656JyKA=;
+	s=k20260515; t=1797874198;
+	bh=G59JZMReQhlB1vl4+iWUY0vepKippI75zxMbflgRD7k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VpiFz3KQ1myWHKxrRugJ12rsKj6OdWWWk0sAfIZJfVJMRk1hVfMsLp9RDiUM/Pcxh
-	 KJTfOXznslX3+5zKkSRp8QEHe1mCmm0hAH1cFp1Cnpoj8bF3CNkZCu87d3HS3ZDIYM
-	 O5mXjWMiX9oNnTC+XgVfrqiu42DjwwYoeiNi+/pFGl7bsCzvJzC8M+SGoAkkCJ1V7p
-	 AfiKcnFvQLserLV2hSXwXA44PSH9PgS+vS1dKGuefewBZxyZbH3pboV0N4Lxc6kxpm
-	 02gRYjiFqTvSR/SAg4XPfQKT9wSphLX7CXQFa8oq1gDV+ToWR5nqvCWgkkMZXg83Vp
-	 3f2c85+oIZIsg==
-Message-ID: <sashiko-outbox-282070@kernel.org>
+	b=N8b6o3V2HvePCKv8wlWfZcq3YRhyK1QOFtVdQtz+To3u49pfgV79nFg8hjCs5IYXc
+	 fk0s4GboAqyaCdAMEim8Nf6SAvpIofF4edLFY2yag5YJmyI3issp0JOZEzp9SQB09+
+	 QI7vIuzBbhqJWFYgqkBGwfCmwFqbyG69Mw0yVgvh/J4ogdkG77yvUu+HZmzecVS25G
+	 tcY82Xk8bYQ/zv/AC69Ha0rsyJXr67bfRKjx/OqBScI+i0Vv4VJySdemYvdPK6hO4x
+	 EghGagAzzKliWFkXK55g4zj+bTIYCP8If3bPViP0PMCZxzo3QUlhDi0sNO61gF4kWN
+	 LgsPIRgCfeH3Q==
+Message-ID: <sashiko-outbox-282073@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND] mm: unify get_cmdline() and /proc/pid/cmdline
+Subject: Re: [PATCH v5 3/5] mm/mseal: seal system mappings in
+ __install_special_mapping()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Down" <chris@chrisdown.name>, "Andrew Morton" <akpm@linux-foundation.org>,
- =?utf-8?b?RGF2aWQgSGlsZGVuYnJhbmQgKEFybSk=?= <david@kernel.org>
-Cc: =?utf-8?b?TGlhbSBSLiBIb3dsZXR0IChHb29nbGUp?= <liam@infradead.org>,
- =?utf-8?b?Vmxhc3RpbWlsIEJhYmthIChTVVNFKQ==?= <vbabka@kernel.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>, linux-mm@kvack.org, "Paul
- Moore" <paul@paul-moore.com>, audit@vger.kernel.org, "Kees Cook" <kees@kernel.org>, "Chris
- Mason" <mason@kernel.org>, "Willy Tarreau" <w@1wt.eu>, =?utf-8?b?TG9y?=
- =?utf-8?b?ZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, kernel-team@meta.com
-In-Reply-To: <e9037120674765c4b54c6bea454fb100b88442d7.1797724915.git.chris@chrisdown.name>
-References: <e9037120674765c4b54c6bea454fb100b88442d7.1797724915.git.chris@chrisdown.name>
+To: "Chris Down" <chris@chrisdown.name>, "Andrew Morton" <akpm@linux-foundation.org>, "Liam
+ R. Howlett" <liam@infradead.org>, "Lorenzo Stoakes" <ljs@kernel.org>
+Cc: "Jeff Xu" <jeffxu@google.com>, "David Hildenbrand" <david@kernel.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Jann Horn" <jannh@google.com>, "Pedro Falcato" <pfalcato@suse.de>, "Mike
+ Rapoport" <rppt@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
+ Hocko" <mhocko@suse.com>, "Kees Cook" <kees@kernel.org>, "Andrey Vagin" <avagin@gmail.com>, "Alexander
+ Mikhalitsyn" <alexander@mihalicyn.com>, "Shuah Khan" <shuah@kernel.org>, "Oleg
+ Nesterov" <oleg@redhat.com>, "Masami Hiramatsu" <mhiramat@kernel.org>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Jiri Olsa" <jolsa@kernel.org>, "Thomas
+ Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, "Borislav
+ Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, "H.
+ Peter Anvin" <hpa@zytor.com>, "Andy Lutomirski" <luto@kernel.org>, "Catalin
+ Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>, "Mark
+ Rutland" <mark.rutland@arm.com>, "Huacai Chen" <chenhuacai@kernel.org>, "WANG
+ Xuerui" <kernel@xen0n.name>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre
+ Ghiti" <alex@ghiti.fr>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>, "Sven Schnelle" <svens@linux.ibm.com>, "Vincenzo
+ Frascino" <vincenzo.frascino@arm.com>, "Paul Moore" <paul@paul-moore.com>, "James
+ Morris" <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Randy Dunlap" <rdunlap@infradead.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, linux-s390@vger.kernel.org, kernel-team@meta.com, "Jiri
+ Olsa" <olsajiri@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Mark
+ Brown" <broonie@kernel.org>
+In-Reply-To: <212de1ec48fba19e9e4ecad374fd2fdbe263ec7d.1797787473.git.chris@chrisdown.name>
+References: <cover.1797787473.git.chris@chrisdown.name>
+ <212de1ec48fba19e9e4ecad374fd2fdbe263ec7d.1797787473.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 17:29:54 +0000
+Date: Mon, 21 Dec 2026 17:29:56 +0000
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 2514A180010
 X-Rspam-User:
-X-Rspamd-Queue-Id: 0EF1A10000D
-X-Rspamd-Server: rspam03
-X-Stat-Signature: heysw6bo1hp8kswcdsxz9zfnpcqigse9
+X-Stat-Signature: pqceu4fk86gxyenrrqj7g8crdij1srdi
 X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797874196-968519
-X-HE-Meta: U2FsdGVkX18yhrg36hX1Hh24chuNq0EHz4wQj8K0nk3/ApGhY7XrK8D0AXoHbj/e1na9uHu5iqu9We9wipKC0u4RRGpZKH79R3kTui27Meugnb7yFc/aGj2EeqRmSBJvXD8NkMnKVmgmAVRiKT9iytUSZnIvAw157QY+YgSdmEx9YkKZ2BavDJXoYBALUPteVX+58tkTcMygQ28YZvkzQppfVtn9b4vgit9ZiQUaPZiTjFG1z+R4eog3n5YNvDWUX/a24m2wLtfsbqOV2r+LyfwCw+1AEx37vDlYyOuyXo7rbSai0o+AhK6oPIX7WORZzl3KPrnWtDu68zNwggl9sOS7q0ocCcXz/Iys9OeUSOAUtqZsxj7TdmB84J6g20lfrsWWouM+pE7CEogEopSj8mCxM3eAY8Qsd75Coytq1DNSw1SrxtoLWuUcX83DKRpNSmrd780qz79+tiw0HjYCEgydSpG+58weKID1mhGZH57RGypZlt8bElZrRC02RUzwrkvcDCEWjrljNoaHX0OZzPspJHSSFtl5sQa8WH5Iy+jkOzV8kH6N3nonLxhW4YVQ6ZNdF/Xbp2J3yXgmq6Mv9Y1RIHcy2/NGQQZWWJcg/NG9OXPvMspo41Zr8dLbGm4vEOrV0wZ3wiI0uCjWdBNVyZ2OufM1tI3wA1ovllPdNqLKKJacEaGScVq9t4GtcN4aDFdyScZddmFW4VQrQD+IlHpRm+Dw/f0aFT7GXNGTj9lBByZFbwp7R+OT1RkqyWzq2qNA8LT3nYAYuHUS6/mMcWNWlZQC4sroRUKKraVzHnYCtmnbycg8trY2TKRdTxYKy0m/RlE+K4iQ0YXICNUi4hmSR75uXdillvkUetC5CQNsb8VSoZBIrBGTguRFLz2PIc8JEBvmhvMig9eWIdCSyuQSq+D5FOXP7rQKC3taLHiIm4jYcnSm//QBmFuM+S10HqpI8PFERxfPl4tX6nC
- SXuvxQoN
- 5O960Qc+zSINUaWYENsrfG6TDVEgbReJui6j/4pUd2J2F9BdFXqyIwo4YwJJml8EbFxirN13z5dUqcOW7QB9SyrQ7VYgmxWBTnEpvdZIk05/lrK0082ggKWEuv4I4vj6br9wjM5xQD69f2OpIlVOxlwVTWmxpYXuuBGxQ0EC8Jx2HYrtI6vKPyhpYueYxXf1sXeRBrI9hfxMmuo93F/GCgdbn0xdxfScs73kjosimk0fG30x5Ux6LC41bTfLbYi4jk3qZcMjsGs3Tk1b+hIAQ9WhAQIwXXD4V3BWQxmb6qMKMyqt3qSTOW5lUvV7czKQaufFKSgdaq7SE5g8E0y7FMC3GV+gqT5Szx/XjQLP+aA5a43Zbb3QRE1YJLZCyt+Fq4X1s+wwNzI2vpwKVAoIL/3YF4M+oo9Ist+lYnT5dS5vWJqIoaz6hIE7yN6Qujp/xvk1MvR+rGsI7SM72VMzTCy5j1cPsVAAoIU7JUr59kz79R3gxWo1uJ8Z0oCOte3MUKcjzfAnWIkAWZYiI2+omUjaCveNkzHoXrn+EvpHU2TcdN6aui8FTA/l00WbsdPybNWdwb6xLuJNlqifzlQU4gPCZGv7SO8g3h4xR6P/ED8IsP0VUOSGLlevZHPKVhzCnGBTlE+YNwx/3q4zVJ1L+Pu/+1adcWilEx1FibH6GrgBKM5dWDeb4y8QLYmfArOlBiuTAI/LHBTJUwzvrPcZSq3NQwTa4cIFT5u7NVuTGMnb9Pb70mUdAQQeZbi7dn8T0/QXb2nvbZ9+N9wGz/hszAnYuD4pr5OtprO7HkpBGlacJ5B7CiI2QftGYehtWpnROKHGWmvyVfWf0JpiwZrROx1pUAF0e/kNAPYT2HgGjsHNXLtuvG9Z4kborew==
+X-HE-Tag: 1797874199-600477
+X-HE-Meta: U2FsdGVkX1/tNFEwJYrPk30qsuFvPvZ2wz62NnQ9CkCvhowsvVsG0cxJexWk7gxN7Fr2knrBn80KHlqyY54m2nsKg0/AVFRIuaZvL4+mdyxGh0s6UxieiEFILmzGig9+doEBLvIVvy/DkdEQ7kwQaiIxv58WMHRnbK1OLaxWBqdrrBZRoRHmsj6Uh4SEsw9mDqW3b2H9fIwVkw94TlJ2jPzzv9mC/GSzSyYTU61SVhkhiL3vCWXElt2vAuGUwyw/CoHn6HBkz8bC7tDw9XKS0Oc95p4JwvcWnHQv2kbk/ZobSwAaK8Ui+E6csyD3XiF8RwZtr2RTT3HJ8vmclKqU1ASFA7sal7jcj2msQbeN33hTl7/oMe0vTZjEqeUIFVp7tFH0VI1ojh1n/dCTMsDCRvbhy5W0COknFKMjDrOOr0FEFdI6Q7mImPEB98nJFj9Px2Qnvuv4Z9DBFCP4KOKTyrkCgn7UwuATn7X8RyQ2474x666aaE+WvQHwcFuZHBsQN04NGdh4bqh96eh/2RxxsFm+zA96cVkf9Sz2aZdrkrEi6HlvLYOQLo7jh32qM6L171rTiOI5+gQ+QvkY/Rub7Y+aEBOh2tJKXZ0rxgfQU2APPa0OClDPQ0CEoUX9PRisqVni3qxlfSJ5u+pSAZsFDNqgLYP5DYookfVnfTG+nF1jkhJuYXgud+/xz7pRX1+cWEGyj9/zj9wi9KL+zaQjUfiWctxmZDZIjd7c6zebo48L+pV3d06DvNcijwzrIj87fqGk15wKFUsuU1sEmNyfGzjJBuHp9aKNe+3USVTjKe9UpNH9mTTvzv1eVdwwQdxJqFCMHVTg8lltOBxChkTe0wPtte8jKmZKPhPu/jrRTzfp0wPcb/mOCcbESZJsZH2pzOb4H4bzZpY30ClTh3LJbsl8xY5FGbQgzS4x2Af2Or0HFchgfAeTh+B78TyqEHzFD3nMFA1cJW17ltpn3XQ
+ Mod0U/OJ
+ hVRjtvjWEjMeW1RfPiRZPcghqIuXUg8q07MV4KAmlFGXgV7kKSgeamooVb4ZJXDJ5njmqKJ2pfr4kdKie8uxk5HnzFFsrFaKdcxQdyAZY2ILFfpcj3/ZZonRtR+Cxo3jNhEpDhAUC8dsOdOBiho0uAvozblre9Xi1fC/BXZLBsuIwYwhT4Spot6Gn9whJ/QpctMZY7XpND4f8akIQviuvKh+ofsBACrKWutSPN8gr5ukOjAhY2roM7QjIz5OZx/NmFJLGRk9ymZpEXSk8zB/ZyCfMI5/wTFW8BZ0RabfWtNKEHeuK1n6GxoUOC1OE1VkeH2noUskR1bssfZw1Yjmt+nKAK+qfeM+mT4AxC0lREiCCepgEdJ5V34TgyW+1aseUTuOV4tIdQtpLimibMkYHxUcX/YboNU12PbEsaD+Mg3BeO7XqXqGt4ZGODKOTveYYufxWjVjPOgG5n+x513v+usbAesNkwlgTm4HjpribcfleaMoA5vwto8oRf3+ZZQLHrTap2f5MvE/fZZJR1zmKJnKFteYxMXqfboUZiNYG2cQQCFzAGWHjy3fMFB8nXgmVEVnytEwGAdG5olIhmxtl4cEypMzji+o71qRu7xHCm9R2UYmbvG3WWHk898xiiIJi8NetoUT8jmg8jHicPaw6xXuqMLJFcunBg7Wpyu4iqBQm98xtJzvTL6P2EMtFQTDdGtRq5XOzNDlVD9yclMsK+WMA8iB+EtNBGw1plVj2Q3K63Q+/YCfAjFykQ/yt71DIICDUP21r2jlvgckbkVZko+kjSHVEbBe7TqNe
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,83 +120,54 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] mm: get_cmdline() adds extra GUP round-trip and PAGE_SIZE bounce
-  allocation
+- [Low] mm: __install_special_mapping() passes 64-bit VMA_SEALED_BIT on
+  32-bit
 --
 
-commit 38f066e34c4710b171eba300cdccd9a937dd5c3a
+commit 2ac592477e30d204750d79657260ba50a346d585
 Author: Chris Down <chris@chrisdown.name>
 
-mm: unify get_cmdline() and /proc/pid/cmdline
+mm/mseal: seal system mappings in __install_special_mapping()
 
-This commit moves /proc/pid/cmdline's get_mm_cmdline() helper into mm/util.=
-c,
-adapts it to write into an iov_iter, and reimplements get_cmdline() on top =
-of
-it.
+This commit moves system mapping sealing into __install_special_mapping()
+using a new mseal_system_mappings() helper, and adds a no_seal flag to
+struct vm_special_mapping so the x86 uprobe trampoline remains unsealed.
 
-> diff --git a/mm/util.c b/mm/util.c
-> index 8073af6708fbc..61f68cc2a7d58 100644
-> --- a/mm/util.c
-> +++ b/mm/util.c
+> diff --git a/mm/vma.c b/mm/vma.c
+> index da7f3b077007c..d433b73252fa0 100644
+> --- a/mm/vma.c
+> +++ b/mm/vma.c
 
 [ ... ]
 
-> @@ -1043,34 +1083,97 @@ int get_cmdline(struct task_struct *task, char *b=
-uffer, int buflen)
-
-[ ... ]
-
-> +	if (access_remote_vm(mm, arg_end-1, &c, 1, FOLL_ANON) =3D=3D 1 && c)
-> +		return get_mm_proctitle(mm, to, count, pos, arg_start);
-
-[ ... ]
-
-> +	page =3D kmalloc(PAGE_SIZE, GFP_KERNEL);
-> +	if (!page)
-> +		return -ENOMEM;
-
-[ ... ]
-
-> +int get_cmdline(struct task_struct *task, char *buffer, int buflen)
-> +{
-> +	struct kvec kvec =3D { .iov_base =3D buffer, .iov_len =3D buflen };
-> +	struct mm_struct *mm;
-> +	struct iov_iter to;
-> +	ssize_t res;
-> +
-> +	mm =3D get_task_mm(task);
-> +	if (!mm)
-> +		return 0;
-> +
-> +	iov_iter_kvec(&to, ITER_DEST, &kvec, 1, buflen);
-> +	res =3D get_mm_cmdline(mm, &to, 0);
->  	mmput(mm);
-> -out:
-> -	return res;
-> +
-> +	return res > 0 ? res : 0;
->  }
+> @@ -3718,6 +3718,8 @@ struct vm_area_struct *__install_special_mapping(
+> =20
+>  	vma_flags_set_mask(&vma_flags, mm->def_vma_flags);
+>  	vma_flags_set(&vma_flags, VMA_DONTEXPAND_BIT);
+> +	if (mseal_system_mappings() && !no_seal)
+> +		vma_flags_set(&vma_flags, VMA_SEALED_BIT);
+>  	if (pgtable_supports_soft_dirty())
+>  		vma_flags_set(&vma_flags, VMA_SOFTDIRTY_BIT);
+>  	vma_flags_clear_mask(&vma_flags, VMA_LOCKED_MASK);
 
 [Severity: Low]
-Does routing get_cmdline() through get_mm_cmdline() add avoidable overhead
-for kernel-buffer callers?
+Can passing VMA_SEALED_BIT to vma_flags_set() here cause an out-of-bounds
+bitmap access on 32-bit builds?
 
-Previously, get_cmdline() read up to buflen bytes directly into the caller's
-buffer with one access_process_vm() call.  Now every call adds an extra
-1-byte access_remote_vm() at arg_end - 1 and allocates a full PAGE_SIZE
-bounce buffer even though ITER_KVEC buffers cannot fault.
+mm/vma.c is built on 32-bit CONFIG_MMU kernels where vma_flags_t is one
+32-bit word, while VMA_SEALED_BIT is bit 42.  Because
+mseal_system_mappings() is static inline, mk_vma_flags(VMA_SEALED_BIT) is
+instantiated on 32-bit and indexes one word past flags.__vma_flags.
 
-When setproctitle() is detected, get_mm_proctitle() also reads a full
-PAGE_SIZE from the remote mm regardless of count.  This hits
-audit_log_proctitle() on every audited execve() even though it only requests
-128 bytes, and doubles the PAGE_SIZE allocation in kstrdup_quotable_cmdline=
-().
+Although CONFIG_MSEAL_SYSTEM_MAPPINGS depends on 64BIT so the branch is
+dead at runtime, this violates the mk_vma_flags() bounds contract and can
+trigger -Warray-bounds warnings or static-analysis failures on 32-bit.
 
-Could get_mm_cmdline() copy directly into ITER_KVEC destinations without a
-bounce page and cap the get_mm_proctitle() read at pos + count?
+Defining a CONFIG_64BIT-gated VMA_SEALED mask (falling back to
+EMPTY_VMA_FLAGS on 32-bit, like VMA_DROPPABLE) and using
+vma_flags_set_mask() would avoid passing bit 42 to mk_vma_flags().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/e9037120674765c4b54=
-c6bea454fb100b88442d7.1797724915.git.chris@chrisdown.name?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797787473.gi=
+t.chris@chrisdown.name?part=3D3
 
