@@ -1,200 +1,146 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 702D3606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 06:27:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8C16A606A334
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 06:41:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=skIxP5Nh
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y9nznz97
 Received: by kanga.kvack.org (Postfix)
-	id 646FB6B05B2; Mon, 21 Dec 2026 01:27:51 -0500 (EST)
+	id 10EB76B05B0; Mon, 21 Dec 2026 01:41:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5D0D76B05B3; Mon, 21 Dec 2026 01:27:51 -0500 (EST)
+	id 0BF986B05B1; Mon, 21 Dec 2026 01:41:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 471256B05B4; Mon, 21 Dec 2026 01:27:51 -0500 (EST)
+	id EF0196B05B4; Mon, 21 Dec 2026 01:41:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 14AA26B05B2
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 01:27:51 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 6E2041612FF
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 06:27:50 +0000 (UTC)
-X-FDA: 85567009500.10.DCABB61
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012059.outbound.protection.outlook.com [40.107.209.59])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 626B68000A
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 06:27:47 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=amd.com header.s=selector1 header.b=skIxP5Nh;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	spf=pass (imf30.hostedemail.com: domain of Alexey.Kardashevskiy@amd.com designates 40.107.209.59 as permitted sender) smtp.mailfrom=Alexey.Kardashevskiy@amd.com;
-	dmarc=pass (policy=quarantine) header.from=amd.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id BE9E76B05B0
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 01:41:11 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 9D0AC1413F1
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 06:41:09 +0000 (UTC)
+X-FDA: 85567043058.08.422EF05
+Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
+	by imf17.hostedemail.com (Postfix) with ESMTP id A595940002
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 06:41:07 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=y9nznz97;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf17.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.167.46 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797834467;
-	b=6l+a97JEbPxxKoD96KZQmGi9eZi4d+wb6M4XFgkTHmyLupjJpo9MZU4APt+T1HfG92BBtU
-	fjiqMgpvmltj+yXF1EN3ldFciXq6KRKFHZmd+y+CALL8g34NP778tqHVg1pYkjfgOWFrG2
-	2Evl2KfVQNJgeZsRRcQc8YxSZr/k+gM=
+	t=1797835267;
+	b=AarakIlsWB3xLwIlV8aiEN2cMzFQZMYqtUbI3Q1KhyMqs1xO2F11ywx8vliQZlF/FUwBn+
+	C0x5XX1rU5KYfgt3RixfVdxiw4MXNz9gHeECPLWplU8rT6q7qON8kMtUeGXsIpvtpSYIHL
+	SClqvYc7lU/gxK/O2f6++j5W0uZvhj8=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797834467;
+	s=arc-20220608; t=1797835267;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ACh2e+WdaYCgb3Y/tatquavjmXqtLHzwbz3/hhtEReE=;
-	b=vCkBt3OecIWowrzEk7QKAJTuWlcCbwO/GvVx2w2Goe0ph5Aj0yDbRqZyz0+IbWCG0Rg77g
-	V3f+kRDYnL8YHt8+0iPhZu2aOEUH1eOglRtDmqEjj22CG7F1ssCgIaTx5+BuDTgDf5JAsM
-	G/HXa44USYpXfMkN6+XLG2XE7Qm4ajs=
+	bh=Imll3eFhmzCXD76l8f+bn6/v1630phuhy+sCipv6KcM=;
+	b=UEct7910CJAu7qkUHfymqY+ZXmmgKTVqgfmjamCcMiIp5UyktN87sskB0WLyNGz201ulJu
+	dbF1jpUcTz1c52w09cAsfX1mM5Qqni7TtkpkyPSmzEKI3awgbM48HFENR4b1GTYyLaAKt+
+	Xj0EZYBBzKef9mq/ezY9pGHntJxQriI=
 ARC-Authentication-Results: i=2;
-	imf30.hostedemail.com;
-	dkim=pass header.d=amd.com header.s=selector1 header.b=skIxP5Nh;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	spf=pass (imf30.hostedemail.com: domain of Alexey.Kardashevskiy@amd.com designates 40.107.209.59 as permitted sender) smtp.mailfrom=Alexey.Kardashevskiy@amd.com;
-	dmarc=pass (policy=quarantine) header.from=amd.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=upkC8EYtj4vzKNZSfCSAXgwmPBTYJvpbbeUz9c515awIPZCNzg296T7jjAuyIW+AH54kZUj9E2Qlbv3w2sTt0LOu4vndCVYkNrUfZcwWaOaod6Kw1GfFQZZ96xTSS8ApC/VitaimY611Cn//n9JWQ7q33EBMSGlZTKbURpVXnkDrlErX1IYl7oVgZ46l8HuV79UoB6E1sjMVWI3IvvN/8E+2iVYAkSGeX+A5R/70HlpniAeD6C0zjpWfOJ/6WD6CCbOXHJoRs5HDsTpd3xaKRwuU/fvAiE4prWC8/rEsX6IaLIFQPwMfA3bAl3DhVkfzXRbecZqYWVIaRrTWGIK2ZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ACh2e+WdaYCgb3Y/tatquavjmXqtLHzwbz3/hhtEReE=;
- b=DXAFH/iWWZdHaziP74tfPAChIRhU1khMVN4u8hh1jpOcXdXZWjy/H8SEW9iVg3P6M/wWCxxuEYVeu9mtgip+olLUWdsOLvrohYBpbXTqkWUHs+ZCZ0owhgVGqbZI9oMjqw3BqqmHS8vempZ/dzfd+hRndEAhrbo9nrhxAqq1N/YooDZ+PA0Fmq8gieF3Tedy222mq4J+UZVw7mtO6rew+5QqA/R4oFHe9qxUXefV29a21Nmld5SryuDQXx43XF5WOnYX9D+qT2afNpQNSYosqCNdCD22LRjxwCPGZImzPYE+EsBxe6BDSNLcIklbFlwEWNovPHtqXOhcy3Lhp+kZAg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ACh2e+WdaYCgb3Y/tatquavjmXqtLHzwbz3/hhtEReE=;
- b=skIxP5NhSLzHfsbqR10t/PztkAq+G1Q9iL/AX6dpYZlxm891LkNmBPiygF8XXTalbSvo2iRsqXPWeBohx+dUfm1jfwvAL6EN//Mg9pK0Dbf6PmBgitVs9I/iXKjKSmJylX6FRUHGGpeurqLoEUHRFwEMe60uVAGO9UAre+J+Bp8=
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by BN7PPFA8145BD40.namprd12.prod.outlook.com
- (2603:10b6:40f:fc02::6de) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 06:27:41 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 06:27:41 +0000
-Message-ID: <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
-Date: Mon, 21 Dec 2026 17:27:28 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-To: Dave Hansen <dave.hansen@intel.com>, Borislav Petkov <bp@alien8.de>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
- Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
- Andrew Morton <akpm@linux-foundation.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
- Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
- patches@lists.linux.dev
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
- <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY5P282CA0177.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:10:249::17) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+	imf17.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=y9nznz97;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf17.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.167.46 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3a0d969c4so2758827e87.0
+        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 22:41:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797835266; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VA6GBXZ1zrbsnZKOYktW2ZB+EZDW+QzT6Ebnj2QJx9w3i64WxDZZNjhilyRZy4OZo+
+         3eMcFGqS2TYv0aw1GdZEO9OWHUrv2kK8Ujz2MMp2vzpoz9oN6yb8nC14c4OBN/IeyMqL
+         ji2ZPOSRtIPHYPJn+D+WQ4zLTr9/pspc+BhzWX7byHtoH8Jq4qG0vATI8XEVF6ypvZvJ
+         +9vFJOGJeKePrFRAuw1pyJ4g31sdjWX/J20wi1NYY9v0uhCUe/hx7BsHPVj54F+jyTC2
+         Gleq5F0CM7082LMI3iUTXPTYEKJ5taQ/yPelTZLCFvLJEBGb4fUFnPPoJ9/ceQBXJPg2
+         aJHw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Imll3eFhmzCXD76l8f+bn6/v1630phuhy+sCipv6KcM=;
+        fh=quZcxmuGf4DhDO6+JNFrk4Y8aZfTrAe77PETIu3i4eU=;
+        b=gfOBZs4ePTVo1rMBSBXe7ev2SMJ/96GaPYJwnogV0BUPu1TIfKpq2JhEKb03t0/IzQ
+         gkrNd+AjlPPcR5zOdk2sWJjim4lYm+Y3B7Rz8Lq6hjRJBDI8y3Q3m/4RpVeqCdQ0NP+X
+         0HMl1SnDNmAkoxhQCzUabqVwfO7Z5adTghBTsiOvaUVl7qbiGMsIIqbGIFw/sCD7TSDD
+         xhcF4fz8CK1qiWiV5ztQh5gz7fxYovCKzCyU0co0GMvg2NDyp7euJptlk7hhmx7Tga4k
+         nHH/jVgIJxAOkMwhsKzwZhdExou8Z9qDdL0J/22LHJjKEjMuhI/EKFfD1H7HdhVMjwbT
+         IW6w==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797835266; x=1798440066; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Imll3eFhmzCXD76l8f+bn6/v1630phuhy+sCipv6KcM=;
+        b=y9nznz97dXagPXQuPcsEryrs1F+zXgAXTuFRlH1du2AfuSKWeonw9b1dwn5FC5b0KH
+         oVbh9NAmafqR1w6CfgCY2VfqBFMXUiHqb7EFFOf0UzYWRaPs+HXfkLvr6u8JWR/E7nch
+         hIDKVFGA9oskcxgYmTXz0BI8nhLwRARs4IUQzq9ioAY94grEguO80fKwlBpcw4z8ISkf
+         TT2z1L3riHGGyvRf56kMrgq9qTO/mIFSDhEbRSuAC3dwHk4bpJjpogyNFP5iCbjloJt7
+         JITbi51PbSIO1tGeaYjrTe4daLzXUxXVzpDW3v1t2ttKemIOtAcM2tPPNZM1KPemeRGG
+         p6fg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797835266; x=1798440066;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Imll3eFhmzCXD76l8f+bn6/v1630phuhy+sCipv6KcM=;
+        b=zVQ1wXWB4kIvL1FVuiAmT93JXDAp5+Jxmc65Pep71kQL9nl/rjI9pE+t3P6hmkSP6f
+         XW/M1C7Zmqd8cesXyHGHUptWYWwXTBa/xdkePGaWTIY7Kz+nqRrgCCtHU+/E0yNzc3G/
+         gzqw848FQ4WTUDmFzjA1T2yKvXrZ80N9eSaZY3o69NaOlMX2kbwOoG86z+xWD0uObMBY
+         Jb6EBMGOWGGPN+G0+xhsUN/CpnyQXrHccuOPK/ccku5175r1I6oucKimtSl0ddoEamqJ
+         f0BsoFyYzTebkq1aDI62UI2GyYv3ZjgXF9RbyRR8L/Cg0KttPQ1kHDfeNVty051StD1M
+         puYQ==
+X-Forwarded-Encrypted: i=1; AL+hErHIzAeKCGNfU5wpHT+vEhsPXV9Z2o++dob7HouCF4zC6mwfHlvQyQUTu23CUAPxugDT33npHMBJeQ==@kvack.org
+X-Gm-Message-State: AB4q+uEarrxJFZou/SpFHsm+9YV4WWddV55yymlbbU2E02iBkQmis3T/
+	3GNK5URdbG6TCVh2TfQwh3KBZDQoF3oKa4VUepfPQeG/q8FezUkCr0CBlglxLkXWTqJeDgIbQnN
+	787nSLvThYoKPXzBKKxT5mZdxhsn4pdw=
+X-Gm-Gg: AZFdTZcWIYmfKoDfbvsAcrlfdBLgiJfu074aR7ye1Wpx6Kr56gIJjC2eZH1xGNhn1uW
+	lQF+Lmq2YfJvJ6AH+Waqj26rMe++5eYHy5eGLp0f9NWpTUpLQ/I12noX8xVp/svqfMUVME867B3
+	BkZopAL2EkL0wZWdP+rZIHHgaNk0JzB1mi8AYyJ9M666e69fugriJIjGkzwyTLBo8///LVCjcxZ
+	K5lZDaw6zx6Yve2/Xm117IeWhUlDHyNAktWhwt2VnspzqH51mxBSv/g6iRe+5ktvtNq0GQtnje7
+	H6un64UfHfrOEM8/B1iI5welHqPAFh5sR4iV8IYbQgictzFzJDubqKVeeHnHvgwkWLVkgvLafsG
+	8wgjtbFayzydO+E44fitWSVKQ5cRq90rvqBgLKDCm3g7URqhU8rCMWUjwaw==
+X-Received: by 2002:a05:6512:31d0:b0:5c5:1094:9149 with SMTP id
+ 2adb3069b0e04-5c5808bafc2mr1120864e87.9.1797835265511; Sun, 20 Dec 2026
+ 22:41:05 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|BN7PPFA8145BD40:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5b490e67-124b-4a19-cf93-08df5f2b83d5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|23010399003|376014|366016|1800799024|18002099003|22082099003|10067099003|3023799007|261021121427099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261022075727099003|261102123227099003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	SUWFZNvqZVoDBe3WoCbOcmSmJhLUcHuUnmxYibYBRbKgJh5r7bALmJmo7D7C+8OqwK9YJUP49mesXBIs9Y1tUp9XfuQxQkutxpINECFJABTHvk2247WMMU8twnihumtX8l6rRmJRWaBkAv8BsaECu6cqHJL+OE1HSXHsvUxBDE4c3PpCqHL/aBb/pVdLbmoJjpiPzpYvtwMW+oE933dBEznVoaYm29fCJC94+AbFu1V73I0uzDsEV42yUtZEla6vTknm3sH7V4eIsB0XxvDQqwZMb0VMP+31rB38Fm9u7rn8x5ysxLsssx0HVdUZbpdt+eLumKUEmb4yK7PLDH8b/YJOoVMiyG0KSC2i+MITfSXNNjjDxzOGT3H83kdioSw0hAZUC1V5oPoREwswFLBqQKJRzK8LLTne6AN0naIDy3gJRxBaao89VqL0GtgBQTNHH9hSfaF04F7zVm5Xnga71iPDwDsuwlMfQIlZXWSV5WEiN4TfjGuGqUgUpW1eGMUHS1t0ryNkDpQD3mIRwqPyX8EdVie8IvuEoOZt8UoxwwL1VRib7mY7lMfV8xTYfIvwEWQY0WojCcw2Um/28214iMkMcldYrC1mgBw6UIuz8ScFeVEY+9V21lN+zx9JXnXIBAs786shbkT8CQac8Zsf6HH2cQV++ESHE634hgXf7Ac=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(376014)(366016)(1800799024)(18002099003)(22082099003)(10067099003)(3023799007)(261021121427099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022075727099003)(261102123227099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?dGFQZzRubmdRTE5yQkFZTUIzQUQ2eElUUWl3Ui9LMU80WHBhMWxKRWkrc3BG?=
- =?utf-8?B?NjdwN3U0WUw0NldUd1djTnVaR25oUDlGL3NKeUxoVmY5elZyaUNpSVhmYnRz?=
- =?utf-8?B?Rm5JSWFMdng1T05iVmRpMnB2K3RLVkZhc29JVS9OeS92L0pzRFZ2STZzdnhP?=
- =?utf-8?B?enJkUFN2Y3g5aDN3Qmxta3lodkZRWEFqN2duMTQ5Z2wyMkljejg5b3RoaVBs?=
- =?utf-8?B?cEJJQzMzNnp0MWFueUZOK0FYdHczQW9zNVRqU3lwc3p2UlFCdU4xSUhRUWhx?=
- =?utf-8?B?V29VbGgrOXZpU3dxemg0WjdEMThDaldLRnN5QUVXanBtTzJZUGFuNmN6RXZ0?=
- =?utf-8?B?NW9aN3Yzd25DQ2Jha0xyMFIzWEJIWXlBdytzTDlEWFFHZlYzakFtSHRVWEhy?=
- =?utf-8?B?WXQ5cFdZL1prNVg1eThmaUdZdUx0cVZycm5qbjlicXNKZ3JqbjFwOHFpbU5W?=
- =?utf-8?B?bllqcEFNWGpOTjRWWVVCM0RrN3NRQm9NYzRQRkRGVUJFL2ZwN1RLQjZPdzB6?=
- =?utf-8?B?VHdoV1UxRnUxVm9XNysvVDBQMjROdEhnNXdEb1dBUWdCK1VCbHlrTTBlekZ5?=
- =?utf-8?B?UG1jSUk4U3Z4WUVtNjkrQnEvMWs4VWF1b3NLQ1hJYkFGeDBuQlgvTkRlUkk2?=
- =?utf-8?B?emxqcHkzbUpjemVtTnB5L25pdURVZFNxZEsxZlFLUk5oblMzUjZTVjNwMUZR?=
- =?utf-8?B?YU5IWDJHN3JtWWkwWnRGNE52bUZkSzFodjgwVytLeGRPeGlBZkNBMEdsa25t?=
- =?utf-8?B?eUtyNXM0RFpSQU9wanNKd0lzK3hCZjdrQzBWWUVXMVRYVzdFNTdSQTJoTmdt?=
- =?utf-8?B?N0h4Z3FvNVlTYnNuWHY1d3UwK3RHU2RsL3g2cHJzWWNRNStmeEhGeFZHUWF2?=
- =?utf-8?B?VzZQd1k5R3RiSjNxNE12UExZRUhQa3Y1M3pOVzRxR0lmRkpIUmVPMlMybzNj?=
- =?utf-8?B?cG1pYW4vNDJoT1NXSnpSb3hqUzRvcEtYMTQrbXMzbjA4OTFaQm1xUFpDSGQ0?=
- =?utf-8?B?blgyQ08yKzJyc05SN0x6NXY3S21sZGJmOE4yZjFzZEhFandZNUZsTnpVYWVY?=
- =?utf-8?B?TGhGYXRISy9IOW9WYkNNU1B1b1VFQVd6eHhoNHlwbUlMc3NhdzlMUXo3NzRn?=
- =?utf-8?B?TjVUeEJyQlZleHI5Q0taZkw0TkFNRjZ2bG9JUDh6L2tHeEh0b2JCemhNOFBl?=
- =?utf-8?B?OW1ialhHVFNBM3RMNUFUcTVYYUV2TklHZmxCWFAxZXdiNzZwdXR5aWpkdmc2?=
- =?utf-8?B?YmNnUE5lUEhrTE5SN09nbVoyamF3b21kQ2NOdTEzWFVPUUhQU0Z0VHFLSDFU?=
- =?utf-8?B?dkxzSDJsUUxuL1BDa0VTOUtVOTdjb2ZQc2s4S25sVGhEcWtDNVRTMG1tb0ZV?=
- =?utf-8?B?VVdneDJLUmxaS3ZZRUtxQjVWQStjajYwMkNOZjZqMmtjUVJkaEFubVJOOE1H?=
- =?utf-8?B?Z2I3RWl0VXZuZ01XalFVTnU0QStFQlVKZUpWeWYwRm1DUFhDL0FYamwzeTVw?=
- =?utf-8?B?ZmRWSzhQZDhjOUNwNExGRkt2L3hGN2pnd3VHL0svR0loNDVSc1lIT2FlaDd1?=
- =?utf-8?B?aktGN0NQZWNIZEREYWFEYnd2bFMzbVk3M2xnR1ZnUzlPNDJqZ2VmTFdrTzFR?=
- =?utf-8?B?Mk13dTVvYnF2alJzUUdzZWpWVXBkL3hNRW55NzRLMkV1SDF1c2xFWGVJdW5O?=
- =?utf-8?B?MGxYN0hDUG02WUhIbjBMS0xlVzRqT0JEblVQN1VTOWs2eWl3WWQvVHVhdUhF?=
- =?utf-8?B?QjloWE5kSVRhVFcvWlhsdHZTU1VmSXllVW9pdEx5MHNURmc1OWsyRmZNbzhX?=
- =?utf-8?B?ZkdxS1RBc2ZYU0Z1NktySUdLZGNPVXlGMVY1bGM0eDBqMkJWVXlZQTRFV3dU?=
- =?utf-8?B?SndMc0k2bG5OK0pFeEJTLzNiWlZpbUV0WWdjNU5XSmgwSjRNZHNEM3Q5cDJW?=
- =?utf-8?B?WUJWdndMZTRIcFpWN3ZYY0JKdnhWVENXa0liRGJGbjhKeXI5RW5QdElxaGh4?=
- =?utf-8?B?NW56b0I0ZVpBbEw1VmhzVG90VThMRlBFS0hmOGtKeFJOMC9kbkNubzl3Vm5J?=
- =?utf-8?B?UkNEZGVlTWIxUnlaNnZYcFh4TmdGeXk5WFNZM3dOM1dSTWhTRjFkRXFEbG1S?=
- =?utf-8?B?SW8zYTdRaHFFdjI0cWtpWVZLT2hZbk1VSGppSDBXUElCTlJhdmtJaklrZzlm?=
- =?utf-8?B?NENmZmR4bWsyOE1pcmZGOUNGdGhWS2NrTmZ1TTQ5SFJPQ2tDRGl4bjhDQldh?=
- =?utf-8?B?eTRyYzh2NEwxNm9XLzUyckllV0N1MDFGZEV2d0w5TmlySUxtVmdna0NZMGZs?=
- =?utf-8?B?RG5PU1hNMk1YR2JKb1M1UHFRS3VSR25ZYllhMm1BOVBzQmlDeTRXQT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5b490e67-124b-4a19-cf93-08df5f2b83d5
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 06:27:41.1082
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: IU5a+w8NIH2/TEPMs/2ErCMYeiRPQdVxC57kHzhbQ2LMgRtEpe+qKg8Glvkpwqx4pYhVqt5+lKcTpor5OTfBDw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN7PPFA8145BD40
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 626B68000A
+References: <20261215084216.426-1-kanchanapsridhar2026@gmail.com>
+ <20261215084216.426-5-kanchanapsridhar2026@gmail.com> <sashiko-outbox-272549@kernel.org>
+In-Reply-To: <sashiko-outbox-272549@kernel.org>
+From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Date: Sun, 20 Dec 2026 22:40:51 -0800
+X-Gm-Features: Aa3M54pVyEtJkImVa2yk7QnRnS-YGTvPdIo0IPRpnEarcziuLR_tO8rM11JiJ0o
+Message-ID: <CACpmpodEwcUKcnHTxhgCd1KTec9MY1-GisuogQUGNtPKL3Q__A@mail.gmail.com>
+Subject: Re: [PATCH v7 04/10] mm: zswap: Batched objcg charging/referencing
+ and pool referencing
+To: sashiko-reviews@lists.linux.dev
+Cc: hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, 
+	chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, 
+	herbert@gondor.apana.org.au, davem@davemloft.net, 
+	linux-crypto@vger.kernel.org, rientjes@google.com, willy@infradead.org, 
+	senozhatsky@chromium.org, 
+	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: k9sehi7ujh9iqgt8nyr9njif7gdtan5r
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Stat-Signature: yg5998bipfgk799t7bcnsraqkk38b16f
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797834467-447661
-X-HE-Meta: U2FsdGVkX1/sBX6OfmgGw/eCYTwQ/icTw1tTG8oagGESfglEHqppKCb5FaEv7K78rx2HnznYmMu/5g9+RfESbOTQAlUm2vXpdSxcxChWOwN18TSUuNsVoSp9hdN8T7j35Pg58WRqqBJ6nTVOmqv7ftYGnoH5TQeckoZV5Lx779emAbKwMsKDTnGDj7DONLf2iCOaZLdI5r8G8WMJdDDchhfoNsCekJJJbFYgagdE9ZgsuorCQ1Y7bJ99AzrOwuhaYZ3Oa/tGBc2SQw8RtDB1dVHiRa2JA0n1Su1pjCWzTizcQkFA+ebMKPi+M0YlLiYHlLUAnhl+c6oQzRfR1sQuKGqWheoBV3Q9Spzo7WkyhjOLqQIq0MVn8vlFhtK8QhTrYHhCcJOlbei5GsLuBW3fPihPXvF1b/XKysObdKNo+XWeXvSDE4Vw3vV+GhpSsX/zR7bp73uMju+E1gpRfvexfGZEikd+UEjl8M1WBM561a0dyM3ZjrYm4dsM54XYmwKTSaXwNbsrQCpFQg9/mSgtk1N5UEM9qyfTIe79DBMj062ovNe2xD9DLSiO6cuAdZTMr1uaXpBBydwzMCmSXRfgf3uBrxoqtTwN5bRCVlowq4RZ3mEjUceMy0IeT0a3g/UQP65lHJwXGdzb6YiLD1iIM3Krqwkk0hBmxbda2/PSXcFsO6TS0LuiKOHPPTsyU/oeb45gd9Z9d0hRJ+f8LMVREOWqOKzMgx8bQ9tQKPdHOtVP+sFBHvudauF/cwIDsPmPTb4n28RhQUr8NUmlPsY3rVQJ99YlThuULfSR7jVlzOO5L6ihKXKNPsuuadCc38x0hD1C6FWq8lAAhLqftc5qzYrkDm8cJsGAoMmP5HCS7/mo4E9HoAxoYjnwPGIR/26pgh60/YN/JLLqLmkxp6wtTGZ/aYzJ6BCf4NqddGs7hl8DcM8z1zjzl8luM6MafJ8SC0dijH90W3HqVb2aJAG
- zBLk+we5
- CM+gxlNgalazLKRy+2aDG07xlmftIwsfqO0GzxDNSN9zvLEowDv3L6ervQmujDki9X2laJuVc5r4dvgGnneHCMNIZ93ZyOn/u0BNP0BbZyLWbORcjrJuaWWjV/fR3sXQ8NBzR8MuakKGB2V4avEksqV4u6qugRBWVE0h+R83du2F8B/fo6Zo3p/J/X4BWHBfTJcxc1xYoVSB7aycNvG9c5YzJ4IkKfRLrTQ181Zug2rEUmIChmkNuKt50Rodc2c6OMD+B4owq17oRRfUcDEzthqiqqobklP7lggaYjXxf07h6lvGTlZzAdFxther/V0AGwBISG8vj4TnrXlDnO8QVg0zHErkhA1P0Ju33qsTpbsxIGxzEjbkuFqQxzIC/2oetLjTchgkGpmCgU1X8Vt5cO1viG3dj0crgLvQ1fskcV7NOFNBaeTOpSVy3Q6rxM5uWl2ZSPERV9/aXTcozHceB2NfI7flTJcU+0x7sYisDJbApmoDtLlnnZOGgunL804IZpU69lsnfdMGT5Ssbmu2RzrMLVxqfhIPO+wjGNGaABL1s3jagCAS1lhKa7x5xAuS6TKP+a8e+IiPwYxN6oM7B4NJjdW1qLRaVIPdwdj5yN5oSEbsFY9ZXOW+beXusCsqIN7TT4eb2r9P8qGEHVLFCLUBm/doKFOnwUgwYAqEeXA2HWBx+iUx0WSz6IE9S8dw6PViieazK0rsdaVaYemwivCJUl7XLoCpvUDNX2YHpIaAJv/7y8+UxD6ksCpIzRyqgYz0ecgMz9nC0AiYSQehxICKTIsSOOygH3WFBfy4yxdN5/4AUg5s6LTfv9CUUhHZ4K8n+xRdjk2V3Qo6uxsu0k434TGcw1h9DxkS5koKRRiuhTqY=
+X-Rspamd-Queue-Id: A595940002
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797835267-234192
+X-HE-Meta: U2FsdGVkX1+lF/EVljlvPFZYQFr7xETDtNAybV5vIHMOnJnmdetnKc1Rl5229BQ/jXvEo39+If64kBMxt4DkmmU+1GfsXeCKYoNqNmW/FmhJZKvDW0/eekxu8mkMRPgbp7SQTY60QkU5djVjwa2FifSxzYdPflkkDhfPDdmBVZYEa/vwREXTnzPsREhPFjruiMIFUT3Q8uyO+WQcZk1soWybLunhtf2Jh03nfGwL/9zDrm3DbhNgAJBMv1J0jk6HXlH5FLJ1Gey6bIz4KDSWjCk4Vf5xIFEEeQjc0cUye/QGQtHbTsYRoi38W53nab0riM/otWqF1Z7unoGSSHGYxHjMNo66r7IvXU78ZEF/Vss/LrvwSw2HyCYvCNi9/hIeW5Jg6O/pLg4cx1fS2w+Ts/GDChqxTycMAzZdbZy3QMHoZzBRW97vSjbb9uEv0UQW3ZFFatNi8mDPKpJGyFLBhL0e8zH0Owg1SfY2gx7wkvou7QrM/k12XA+hN9qdIfSvETjSsHgPicuatUomgnEYC9s9HlxNPghPW1iRE4yCec+GF1QyPVwK3G8IpMtg0fb4wJOKEcGBpEr0sXGNhktUGC8M93OqnE75MdoaX6GbLld0db9W5c05l95OFofuHEEyDoeT0gxt+ZSyA55GL8E3TFKG1+vmDJa0peuxTDRZafGcKCEmKBGHiLNnthuZqEhMgbjEcpSOrOaV/zI90R7YtGtpQs72BG1TsvBQAUb6oC+WWGU5h6yyYV0i8uTujQ82qRJ8rY09+zlhimNe4myXOOpb00AgTQvU9rFAiY7A0ZWtz9NNW1Qhcg5uHq9oYgJFe3vWwiRXJ4kRH7a3nybTqhnIHXSOaRtmfyjTHrf6te/KqtBYL5c3PtuFba1F+sT6HwFA24c22C57QsO6G+8ebpXHvhDw4E55X5xS+Y/RBAwYXxM/c7KTa0miXj3GKtqgn2xBzHq1/8ZLFh4ZPgJ
+ vuj+WNmW
+ tJiXIsUmC3iwuA3g4GtFMgluXLrc/TK/evHw/g1/AcGt0O5DGAp6djWUBndlhbNt/rjsdDxr+1+19c9fCkGtM8D7nwz1Zq/vS3Yjnp+1e6MJdCebOYJwmK8yhSoTv63ibaVZvPwom7qMlN52VhjcZzQjVjDk2AJ5NKjKIHBuG550ZWlOV5PELuYc1TSjR4jnwcUIdEOTQ0xUs5w1evtDJl39z95ua5qu+K1Ds4fpIiS8OQmmwxg+iZ7ZLaexx8sZl7M553iYwxZann1KrpeTfAEVdyWz6PTY2QhSaYXYa1VK4Gzbp2tOOGH3kcAyvwEsaNWPnjHRArMzTMXBnxierK6y4t4oRFeanxL1+0yn9b2a6CmRdUZO2ztwFmoujVDdDFIO4IEpA+UcC9kUTy5K45FJMUcEMfeKlalSXab0YOYf5SFzLhI7z2ALe4/fB0Da65sdc5hpMDYhd/gLsG++7BZN1BPm5HNo26ygb7jLXALAnPHRR+aDmL5H4aOwZ+IawpSbkJeIad8K0SQ4fV/elYcsY3aROV4V6mP5CNVtX3CKexsCwKsf6jSU5m8QSX2esI7pxpcC3gDzKlM3q3qw8uPyQWwo4cQbM3kT319JvAPCpixCeRrT3fVGjzbpYEgrvZjBxNy/JOWIlugSXaTKpfj8ewGOPiR1mq+sN7/C+CrEiMnx/Wh7FfM7om72eztTl68Fr1BqZ5loSQWmtzkVLnHFVvQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -203,45 +149,164 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 18/12/26 01:51, Dave Hansen wrote:
-> On 12/16/26 18:42, Borislav Petkov wrote:
->> On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
->>> I meant the CoCo firmware stack. As you can see from the existing x86
->>> callers that need zeroed memory, they do memset() after a
->>> private-to-shared conversion because the conversion can modify the
->>> contents.
->> What CoCo firmware stack and what does that have to do with zeroed memory?
-> 
-> IIRC, there are SEV (or maybe it was SME) variants that don't hide
-> ciphertext. 
+On Wed, Dec 16, 2026 at 12:43=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [High] mm: zswap: partial-batch xa_store() failure skips refcounting
+>   and accounting
+> - [Medium] mm: zswap: batched obj_cgroup_charge() defeats obj_stock on
+>   64KiB pages
+> - [Low] mm: zswap: split objcg and pool ref batching into separate
+>   patches
+> --
+>
+> commit 98d5a2edab47c9a9c3aa9b95f5814a7284a24132
+> Author: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
+>
+> mm: zswap: Batched objcg charging/referencing and pool referencing
+>
+> This commit adds obj_cgroup_charge_zswap_many() and moves zswap pool
+> referencing, objcg referencing/charging, and zswap page counter updates
+> in zswap_store_pages() out of the per-page loop to run once per batch.
+>
+> > diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> > index f077e59a339fb..cfc888ba912fb 100644
+> > --- a/mm/memcontrol.c
+> > +++ b/mm/memcontrol.c
+> > @@ -6348,14 +6348,18 @@ bool obj_cgroup_may_zswap(struct obj_cgroup *ob=
+jcg)
+> >  }
+> >
+> >  /**
+> > - * obj_cgroup_charge_zswap - charge compression backend memory
+> > + * obj_cgroup_charge_zswap_many - bulk charge compression backend memo=
+ry
+> > + *                                from compressing a batch of pages.
+> >   * @objcg: the object cgroup
+> > - * @size: size of compressed object
+> > + * @size: total compressed length of a batch of compressed objects
+> > + * @nr_pages: # of pages that were compressed to store in zswap
+> > + * @nr_incomp_pages: # of incompressible pages to store in zswap
+> >   *
+> >   * This forces the charge after obj_cgroup_may_zswap() allowed
+> >   * compression and storage in zswap for this cgroup to go ahead.
+> >   */
+> > -void obj_cgroup_charge_zswap(struct obj_cgroup *objcg, size_t size)
+> > +void obj_cgroup_charge_zswap_many(struct obj_cgroup *objcg, size_t siz=
+e,
+> > +                               u8 nr_pages, u8 nr_incomp_pages)
+> >  {
+> >       struct mem_cgroup *memcg;
+>
+> [Severity: Medium]
+> Does passing the full batched byte size to obj_cgroup_charge() defeat the
+> per-CPU obj_stock fast path on 64KiB base-page kernels?
+>
+> When PAGE_SHIFT =3D=3D 16, struct obj_stock_pcp's nr_bytes[] is uint16_t =
+(max
+> 65535), so any 4-page batch averaging at least 16KiB per compressed page
+> has size >=3D 65536 and always misses in __consume_obj_stock().
+>
+> Each miss then calls obj_cgroup_charge_pages() followed by
+> refill_obj_stock(), where stock_nr_bytes > U16_MAX overrides
+> allow_uncharge =3D=3D false and immediately triggers
+> obj_cgroup_uncharge_pages(objcg, 1), causing charge/uncharge thrashing on
+> consecutive batches.
+>
+> Charging whole pages via obj_cgroup_charge_pages() and passing only
+> size & (PAGE_SIZE - 1) to obj_cgroup_charge() would preserve the obj_stoc=
+k
+> fast path across all page sizes.
 
-The ciphertext hiding (an SNP extension) makes the hw return FFs when accessed with a wrong current ASID (==wrong key) instead of returning cipher text (what all other variants of SEV do).
+Thanks Sashiko, for the suggestion, which I have incorporated in v8.
 
-> They change the memory encryption key on conversions. Reads
-> after this see the old contents, but decrypted with the wrong key.
+>
+> [ ... ]
+>
+> > diff --git a/mm/zswap.c b/mm/zswap.c
+> > index 8343d0505b47c..66c6a1ae42bda 100644
+> > --- a/mm/zswap.c
+> > +++ b/mm/zswap.c
+>
+> [ ... ]
+>
+> > @@ -1668,6 +1657,25 @@ static bool zswap_store_pages(struct zswap_store=
+_context *zc,
+> >               zswap_lru_add(entry);
+> >       }
+> >
+> > +     /*
+> > +      * Each batch entry is successfully compressed and stored in the =
+tree,
+> > +      * and further failures will be cleaned up in zswap_store().
+> > +      * Next, we do bulk accounting for the batch: grab refs to the po=
+ol and
+> > +      * objcg, charge zswap memory, increment zswap_stored_pages and
+> > +      * zswap_stored_incompressible_pages. The opposite actions will b=
+e
+> > +      * performed by zswap_entry_free() when the entry is removed from=
+ the
+> > +      * tree.
+> > +      */
+> > +     zswap_pool_get_many(pool, zc->nr_pages);
+> > +     if (objcg) {
+> > +             obj_cgroup_get_many(objcg, zc->nr_pages);
+> > +             obj_cgroup_charge_zswap_many(objcg, total_batch_comp_leng=
+th,
+> > +                                          zc->nr_pages, nr_incomp);
+> > +     }
+> > +     atomic_long_add(zc->nr_pages, &zswap_stored_pages);
+> > +     if (unlikely(nr_incomp))
+> > +             atomic_long_add(nr_incomp, &zswap_stored_incompressible_p=
+ages);
+> > +
+> >       return true;
+> >
+> >  store_pages_failed:
+>
+> [Severity: High]
+> Can a mid-batch xa_store() failure underflow pool and objcg refcounts and
+> zswap accounting?
+>
+> When xa_store() returns -ENOMEM at batch index i > 0, zswap_store_pages()
+> sets store_fail_idx =3D i and jumps to store_pages_failed, skipping this
+> post-loop block while leaving entries [0, i) published in the xarray and
+> LRU without pool refs, objcg refs, memcg charges, or counter increments.
+>
+> zswap_store() then drops its own pool and objcg references and calls
+> zswap_invalidate() -> zswap_entry_free() on those i entries.  That can
+> drop pool->ref or objcg->refcnt to zero early (leading to premature
+> teardown and use-after-free) and permanently underflows the refcounts,
+> memcg zswap stats, and zswap_stored_pages counters.
+>
+> Later commit "mm: zswap: Batched entry initialization and xarray stores" =
+in
+> this series unwinds those entries locally, but this commit breaks
+> bisectability on its own.  Unwinding entries [0, store_fail_idx) in
+> store_pages_failed or accounting for them before returning false would ke=
+ep
+> this patch self-contained.
 
-Correct.
+Good catch. Resolved.
 
-> It's not quite right to say that the conversion modifies the contents,
-> though. It _looks_ that way, but there was no actual write to memory.
+>
+> [Severity: Low]
+> As reported by Yosry Ahmed on v5 [1], should objcg charging/referencing
+> (obj_cgroup_get_many() and obj_cgroup_charge_zswap_many()) and pool
+> reference batching (zswap_pool_get_many()) be split into separate patches
+> with separate incremental benchmark numbers?  Bundling them together with
+> the atomic counter batching prevents independent review and separate
+> performance attribution for each change.
 
-Weeeell, in early boot an SEV guest preserves memory some time during conversion (copy somewhere, flip the Cbit, copy back).
+My understanding is that all of these were to be in a single patch:
+batching objcg
+charging/referencing, and pool references.
 
-But at no point the PSP FW knows/does conversion or requires memory writes.
-
-> TDX also _must_ write to the memory as a part of the private=>shared
-> conversion process. You get machine checks without them because TDX
-> endeavors to hide ciphertext.
-> 
-> Aneesh, I also think it would be a valuable exercise to collect all of
-> the "encryption" users you are targeting here and explain what their
-> properties and constraints are. That seems like excellent cover letter
-> fodder.
-
-I'd add that there are two distinct cases for zeroing 1) hiding secrets or 2) getting guaranteed zeroed memory. And 2) did not really work but everyone knows to not trust __GFP_ZERO so we have memset(0) right after conversions all over the place.
-
-
--- 
-Alexey
-
+>
+> [1] https://lore.kernel.org/r/axcHGVsHU-iawF6f@google.com
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215084216.42=
+6-1-kanchanapsridhar2026@gmail.com?part=3D4
 
