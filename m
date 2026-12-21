@@ -1,120 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CFF4B606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 15:28:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 87AE0606A686
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 15:32:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=g33mqJCx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7sH3GYY
 Received: by kanga.kvack.org (Postfix)
-	id C11026B05B1; Mon, 21 Dec 2026 10:28:36 -0500 (EST)
+	id 8BE096B05B3; Mon, 21 Dec 2026 10:32:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BE8356B05B2; Mon, 21 Dec 2026 10:28:36 -0500 (EST)
+	id 86E9B6B05B4; Mon, 21 Dec 2026 10:32:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AFDA66B05B3; Mon, 21 Dec 2026 10:28:36 -0500 (EST)
+	id 784896B05B6; Mon, 21 Dec 2026 10:32:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 4A8CA6B05B1
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:28:36 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id B56461415ED
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:28:35 +0000 (UTC)
-X-FDA: 85568372190.23.DC50791
-Received: from pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com [34.218.115.239])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 8563180017
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:28:33 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 5D3A76B05B3
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:32:58 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id CE7C9415B0
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:32:57 +0000 (UTC)
+X-FDA: 85568383194.15.D139B5B
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 1B71580018
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:32:55 +0000 (UTC)
 Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=amazon.de header.s=amazoncorp2 header.b=g33mqJCx;
-	dmarc=pass (policy=quarantine) header.from=amazon.de;
-	spf=pass (imf02.hostedemail.com: domain of "prvs=808d0bda4=epetron@amazon.de" designates 34.218.115.239 as permitted sender) smtp.mailfrom="prvs=808d0bda4=epetron@amazon.de"
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=R7sH3GYY;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf02.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797866913;
-	b=1jgyTYBLmjfRlP3UCpxSi97Yj3mF7sj0wILqzfR85CB0CWuOufgFKNEdAEsparhCX7noS4
-	wFuiMNY90ytKX/y4WnjcoU4lwqKmqky25cYsoa2ASL00UR8XuhH4/4AT9Jf4x2bUd3laUY
-	T5SEXfAkQmmR9ywDIGD5mBahZKMS2fc=
+	t=1797867176;
+	b=OVn6py8JBQpIAHg6raE8JcM4O4aVcRZ+2ybOaQTE+l1a+BWVTVxdX+24wkldAJHhQjW6vh
+	VTrF10U8xxSZbvq03Www2lK2z+hTF5TDZwTTeptybJG0s0nM361JC2v1gbCSmqnk/tUFPL
+	YER+e7Z0DZOXiiW6ubGf8f9uUlnYAjU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797866913;
+	s=arc-20220608; t=1797867176;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=MjblUSXqyqcRIxcN8aDRKpO3LK1H8dGNlRVPvMdLgBk=;
-	b=RUFUu8TdQLJz/Xu6v3nnwapgaCFfEDxDjOE363/qV6ABvu30kAsxmwfT8bU64EPijQNan6
-	FziVBjFkkyOX1vkHFw8z1GorawXG2s9Kvh5bTyOVu4XzzlLQ1cNkK4vR20p5Ih8ekzRryr
-	b84H9prqtf3afGInP3cpDq1ZXOmyoG8=
+	bh=H1OWpCqYajrJ9NMsefk66EyT1VmiO25pOjhEyE+kei8=;
+	b=Z1AwXLPLUH0Wg5dx+jhpVuGbABlC/4uefUUFgb08FmAGDqN49k+pQexXDlWdtHdGgPHwBU
+	rG4W/W944m9IiPK5bnj3blOWiAGETy9UTmFFQ5wvTkEiPb8qXdVd8yf+wigH84We2Si+qZ
+	NYQqNHpo6N0L/CXW4muulfIjOIh5FDs=
 ARC-Authentication-Results: i=1;
 	imf02.hostedemail.com;
-	dkim=pass header.d=amazon.de header.s=amazoncorp2 header.b=g33mqJCx;
-	dmarc=pass (policy=quarantine) header.from=amazon.de;
-	spf=pass (imf02.hostedemail.com: domain of "prvs=808d0bda4=epetron@amazon.de" designates 34.218.115.239 as permitted sender) smtp.mailfrom="prvs=808d0bda4=epetron@amazon.de"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1797866913; x=1829402913;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=MjblUSXqyqcRIxcN8aDRKpO3LK1H8dGNlRVPvMdLgBk=;
-  b=g33mqJCxZgrRmSi9tgJU0paP9kJ8PyCGctrwcKhE6nfU0h1HTHF8UO4L
-   FCwtSXyDvp7eCbpicxDB7Nklz/gj9XCrMGK8qqRKAW5AnEVeOneYyjBuk
-   x6fCoJLPkCNcUWP/z5SRNZpLkiidFbLJMzNQFCPxVUBvAegqf2cvBwXAX
-   9ZHh0b84rE5UK60QS87LlSNHnturfVRQoV1iagZRgqh+Qz/pPwE1ryADw
-   hAo6G/0sgwJaJyzV4k+l2oGKQTGMwCdaDWOqU2n5PS6ea8hJ/kWPsDknd
-   vleDj91qdHhPwMKR9LMXrRwpYyWXPMw+ZATB068iUrky7/XoLACBgmZ2J
-   g==;
-X-CSE-ConnectionGUID: OfAsZ3F0Sny4B3k0D/nKcA==
-X-CSE-MsgGUID: 4WS/1a5HSo6Tydnu21QfgA==
-X-IronPort-AV: E=Sophos;i="6.29,118,1794873600"; 
-   d="scan'208";a="37417834"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 15:28:30 +0000
-Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:18446]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.62.218:2525] with esmtp (Farcaster)
- id d4a60676-dc05-47d7-bac9-2fee79ac9378; Mon, 21 Dec 2026 15:28:30 +0000 (UTC)
-X-Farcaster-Flow-ID: d4a60676-dc05-47d7-bac9-2fee79ac9378
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA001.ant.amazon.com (10.250.64.218) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Mon, 21 Dec 2026 15:28:29 +0000
-Received: from dev-dsk-epetron-n-1c-c320696c.eu-west-1.amazon.com
- (172.19.87.150) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Mon, 21 Dec 2026
- 15:28:27 +0000
-From: Evangelos Petrongonas <epetron@amazon.de>
-To: Shrikanth Hegde <sshegde@linux.ibm.com>, Saurabh Sengar
-	<ssengar@linux.microsoft.com>
-CC: Evangelos Petrongonas <epetron@amazon.de>, Joshua Hahn
-	<joshua.hahnjy@gmail.com>, Harry Yoo <harry@kernel.org>, Vlastimil Babka
-	<vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Andrew Morton
-	<akpm@linux-foundation.org>, Huang Ying <ying.huang@linux.alibaba.com>,
-	<nh-open-source@amazon.com>, Brendan Jackman <brendan.jackman@linux.dev>,
-	Michal Hocko <mhocko@suse.com>, Suren Baghdasaryan <surenb@google.com>, "Zi
- Yan" <ziy@nvidia.com>, <linux-mm@kvack.org>
-Subject: Re: [PATCH] mm/page_alloc: only take the pcp lock when PCPF_FREE_HIGH_BATCH changes
-Date: Mon, 21 Dec 2026 15:28:07 +0000
-Message-ID: <20261221152809.274253-1-epetron@amazon.de>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <92386b2c-afa8-4486-89eb-6775010c00ac@linux.ibm.com>
-References: <20261209140603.75745-1-epetron@amazon.de>
- <20261209175947.3155944-10-joshua.hahnjy@gmail.com>
- <20261209223838.90502-1-epetron@amazon.de>
- <92386b2c-afa8-4486-89eb-6775010c00ac@linux.ibm.com>
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=R7sH3GYY;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf02.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 0FECF44736;
+	Mon, 21 Dec 2026 15:32:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED91A1F000D9;
+	Mon, 21 Dec 2026 15:32:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797867174;
+	bh=H1OWpCqYajrJ9NMsefk66EyT1VmiO25pOjhEyE+kei8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=R7sH3GYYYr5BH40ujECc4evy0Xpv+9xNNU5bbYKKa7GFFw3bHnaycr4juaWghCzlp
+	 +FIYja3/8nwBZIDyTqxk+ICra9xrRQ1llCsBgKO11yvZyakYQYUXBQ6KJjaDrO4K0h
+	 w0RMMFWJ65ux9P6sWAnDSMEgvV3yv+IdMy0j/gqzAEmY0X+4zXLF9ag8H/F1Iv2omp
+	 DG96TiN6tGcrsS+vIK8WCjWqlFwKTgRr3FmZsvfxFrYAoCUlGYaFSVKa4932XFR4ps
+	 qDkinx6ViCTdP1hXCo8dAUyYe0VPEoifWgMW8Y6RokuKetVz8+Y2N1KBToVFNUYS6u
+	 CBgeh6NkpDXIA==
+Date: Mon, 21 Dec 2026 17:32:49 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Kurt Lin <lylin1023@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Shuah Khan <shuah@kernel.org>, Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>,
+	Mina Almasry <almasrymina@google.com>, linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] selftests/mm: add a C version of
+ charge_reserved_hugetlb.sh
+Message-ID: <aylGobRm00YAyHTP@kernel.org>
+References: <20261219172300.1922581-1-lylin1023@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
-X-Rspamd-Server: rspam04
-X-Rspam-User:
-X-Rspamd-Queue-Id: 8563180017
-X-Stat-Signature: 9mjhi5f51xawiub8n65eiohfkqr66s81
-X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219172300.1922581-1-lylin1023@gmail.com>
+X-Stat-Signature: ac8b5ubjbimcnbop1skepmt56c3z5x3s
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797866913-949503
-X-HE-Meta: U2FsdGVkX1+YZ/xfSS1msVG1PvMic6UAnrjoNhBGLcuKzAPtmXXWHTNytlEm0bDQBebhlcFDrITKjhYK0RGN25y74eRfddXOQO26jxE9Pl7CoSIXQE8Z3PwaevryKV5evXveVnyBg2H6VsHGaVU2broLxTf9gE28JxT+HqvTmd01W+dJnPZHg7E5TkI+vwbu6j/AHpoMOUvb9MMZWiBPZEdcgPEv/ZWZU8qH8CZsZOMlXNkeVmiVlM/IObxLvyBQq6We/9QNNPH6+TQrSEE5WiIHnkvv5lmtWPm2V1Wg88KaBg9DNLz1E80GVuUa4+DyAr5wUJEw+PExcJ2R77s3QUvxaXbdqo+3KNzF4VHoE6wpdLO5dQXXh8HZ9ZR9Ce3G+qNddZ44M4JYo0PORCSQSV1X8oDAfaI2qXLx4EXQZRmU3P9n9+J90zcDkHl8lFX2u3NGNofwdkrCKbiZhqCtlTnI6CEobW0d6sLex9vGRese9PDhDv+C+/H3SRA0cm3578TwLWg4PQTE3RcM0wvZqaNr2s0i+orQ5L4dHeA49mJAb1d9KVX47/6hoOfPugGIBSfUJEkuneKnMKuNuN/+40vNVgDQeHYJlqK866vYPhym5cePpO6VKKAs+nmYDL8M88HcvbZth/6ZDLeVG3tewknzdyjydgmSRdmGESAn+CB3Rd1BAwVwx4WNksxgjspeTzTYIR9XR582+y4FYurGU8KjNcORnpB6AoDysV+L2qEp07wbEXsMLqTpqY8dkxnPv6l4bx0/QihKXB31stO/g8WzVvVi2fWCCGDWzxosCFiSQpCUG2TeNiPUsWyvJGFcsQQpeHoijEhgxzyC4Gzo0Le1SC2I2yC+QtPql78Z+hN10a1QCHA75biwxqUUXmNZMmDEucxiBuwIqWgEh4srCwPd2tiZ20DypUlG09weXKYNNECIzmrjfYJl9O6n9O+cVIBEExzndsjxNcX3O5c
- BI41zVFw
- f02UewMU+RtVQeG5liwtJ46OuWjy3AwhTyyWRg4a85AXbxqejQ4bwKyiJei1fsvgicNsKFsBNSoMNiHWgGJujetitJ38QuIyA7MGzwF3KZCmQ6CDEwpyZmR6p4YXXHs5IzO9Ka8RpVjoF646V8qKWUuhFLS/MZ0+5Dh4L6yEQEwsH/TzFxVRh98Kd70tDdh5epN12Rttp7atQ/xwatBdcHfnNwB+TRzvtN3qPwiIr4JmnAAddqWPCTpUQy67eDxgosLXo5SpAd/oCWT5Bf79jhKvOE9rVk+FtVdfkyDBT736/5SXlB6jCsaqol3+6suJ3ePSZgkyvRCk0Vz7s1tR1qqbdThInoVi+ocTMoVX5ri2/hdd6/N0pM6p2Fr7Hv7OZaOvsV9EiwB3rdMVRkC42465x4gZj6EcCTqIXs03GUFUGys0ByWdI/XTTt3afSyXU8yKx+p+VsvUd6zpGbVAGMqlx5XHGtbNoOHJvkB7SM+1mhSzREFvzCpJ8DtlWlzG79tUpFYp27oZCi6XihHcfP/U8mK2OLjC3rhQo1PJbE/JHT8Ae5RRP0z5hRlMjKu9kibkDjH6dO2xzsuHpsVxyj0twFFmLp1p5vkjMNi5Lje8wrZGxZ64BCkdh6Kanm+1+cr6SiU4hXxf4sBLsiLO64t2HRnleTUNnKJ06wxKhCC+kNN7YIET0/hkTT33zzB2Awtq6f+/90/pfQSE6l5O7NSF6iL1y8+BQAt1heXyG0SNXp/sVgLLvbogvBUCrZlVwKcF0azIIpfQYfOQuNYb+5J4mci9WX1lRnnYHu/nSgHsnxP7+b2nq/3nqZQVS3Thdp4pOGfPFqpvP296ia5owrAyQcr1IqW4mw+KpvleinXIJOPE=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 1B71580018
+X-HE-Tag: 1797867175-860889
+X-HE-Meta: U2FsdGVkX18ALjdj5DJaUMT04NQw2BXoBamsCMfuAdUqpFj/p7wSRYWnsOv59jSmF/h0wT9MXFOo7XvJVL99Sm8KfVkkuGdgjmgQ7AuqL0IZVnqtIZ1v9d0Hc84NB8Dk7iCbmPGe0zGeZ5YeHZPZBfbz4v7dZjVc85OCbk4NjqU7z9xTGSJV8RiPgrglXgMq7o+SrXdGI8v4Vzd7D53kRYoh8vGbJBBuc1eE+x1/9jzVfcZI5Plfb+kQljGbxyCJyLE6CjXHRBEQfc1t1rEprxpAsgnuERuxMLV706rh1rboXN51OCSOO/XrMTWhpal7/IRvptXAuSVhdNt8qZtOcIE286ZqeXerXY467oCZhC6F0gC0sVx90BPht1iu609SIUDU7kmiDGQWvvHY8fnlPueJpbx0yrNY51gD3iiTkntvAo7VDOQtkNS8qKgTbDT2KMgBqxYdHYKhSd6cuKt9A83yiI7md8cg+1O+ErGKyEHudfondWvlUmxnhrEShKOqS72sh3r4hBiO6NJrE1lGKThPHhLYY8lefY1UyCV6lq1TutrC3Uycc1Zo3qWpXzlR2AULbDkq/yIC6BL8jQUSkin/c7t09FYYVkygymbYpF6r0OdzNj1azG7Um4wIGWFvAYrqk7ir+xlOE066sXpq/MKvMytoru0JQp6qsQwopXNQUkWsBTmSJsYjHNLyMdqrpevc7riYOj7MFTlB2CBo3pgqgArwz8nIXgp1tu89Qld0fkymkHbf67+Mh1s2ODIINl6UYH0cACtUwISVekloy37ng73lWYInZFJec0rAO2Hzj9GeLaxIDg8QCZvUMXIUGhhIy4TA6xSpMV8eoLpSr3eGSVvwyazk7TihY1JEANj7MvtTOH0eEYw2+nE/UdzlxdL7JESmIlUs5vBgSaUul0fG0gRPzhLoTz2nWmnnCgBpMZ4quUgbBI9SS/kdLEWQVUkJftt7WNuyp9zcEZ7
+ pFqVAsml
+ Vms+ORET4D9RNBp63u4A6izUiZzg3oFJ46OH66CgNLES0sF1JqnXj3a1ustHHnL8ydNCkZgv0omP/L8VVjvBbXHFPKO67UIdLDKdS/91HMLyhQg8rg32pbwRdndKbgNMlWarG7xHImkZ9Km8uGUFXtqSqcI0rQfSSIL3uIHg9ssAYgRlZk98e6v1n4uRtxlBGd2IlOIqKk1PrRont28HzfFQFolPSba+bNoqte9yXHRiIPKaqadsiijijX/II8HTyIwES7QpbsTu1egxprYgZvMTGRIFlKI8pnib2caoEETqAxlE+ix0mpfDIlv6jSkrOzZKrgB3yAccDFYvTADAzM7ekHh40naXvuQ8FJn8D0MEQRtV2v/yj7PHUa9prFevwkHw4BUI1rns3aSK3YnQb+k1GXsPsnsM9L29a+voALh6ORGkeaOD166c1VyqMFO2ErkCpuacn0BTSAmtCdSdwi57EkWIdYQXeCj6koc/+oGhGn+TZFBffm4Q46phDH2csZaipRHq0+piJGpjS44tuQlHT7g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -123,46 +100,43 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Shrikanth, Saurabh,=0D
-=0D
-On Tue, Dec 15, 2026 at 09:01:20PM +0530, Shrikanth Hegde wrote:=0D
-> If these AP callbacks are serialized, and if the allocator can tolerate t=
-he=0D
-> values until all CPUs are online, would it make sense to call it=0D
-> once all the CPUs are online?=0D
-=0D
-I think that is the better fix. It removes the walk over the siblings=0D
-and not only the locks, and mm/page_alloc.c would not have to change.=0D
-The flag is a heuristic, so I expect the allocator to tolerate a value=0D
-that is out of date for as long as it takes to online the other CPUs.=0D
-=0D
-For the boot path this is what Saurabh's patch [1] does. After boot,=0D
-cacheinfo_cpu_online() cannot know that more CPUs are about to follow.=0D
-thaw_secondary_cpus() and cpuhp_smt_enable() could tell it, since each=0D
-of them onlines its CPUs in one loop.=0D
-=0D
-The case I care about most is a Live Update. There the new=0D
-kernel has to online the CPUs it gets back, and that is on the critical=0D
-path [2]. On a 193 CPU Neoverse V3 host with Will's arm64 series,=0D
-onlining 192 CPUs that way takes about 82 ms. The live update path has=0D
-no such loop upstream yet, so I bracketed a downstream helper that=0D
-onlines a set of CPUs. cacheinfo_cpu_online() went from 36 us per CPU=0D
-to 27 us (31 us with my patch), and the update at the end took=0D
-0.04 ms. A live update then spends 5.3 ms in cacheinfo instead of=0D
-6.9 ms.=0D
-=0D
-Once Saurabh's patch is merged and there is an interface that onlines=0D
-a set of CPUs, the siblings can be updated once after all of them are=0D
-online, and my patch is no longer needed. Until then, if we find an=0D
-acceptable path forward for it, I would like to keep the patch.=0D
-Otherwise I am fine with dropping it until such an interface exists.=0D
-=0D
-Saurabh, thanks for testing and for the numbers on the 640 vCPU guest.=0D
-=0D
-Best regards,=0D
-Evangelos=0D
-=0D
-[1] https://lore.kernel.org/all/20261215180206.2250996-2-ssengar@linux.micr=
-osoft.com/=0D
-[2] https://lore.kernel.org/all/20261210103526.27255-1-epetron@amazon.de/=0D
+On Sun, Dec 20, 2026 at 01:22:59AM +0800, Kurt Lin wrote:
+> charge_reserved_hugetlb.sh takes about a minute to run, which is too
+> slow for a selftest [1].  In the same virtme-ng guest,
+> "charge_reserved_hugetlb.sh -cgroup-v2" takes 62 s, while
+> "hugetlb_cgroup -cgroup-v2" takes about 0.6 s.
+> 
+> Add hugetlb_cgroup.c as a fast C version of charge_reserved_hugetlb.sh
+> under tools/testing/selftests/mm/, wired into Makefile (reusing
+> tools/testing/selftests/cgroup/lib/ via libcgroup.mk and
+> tools/lib/mm/hugepage_settings.h) and run_vmtests.sh.
+
+I like the idea of rewriting the test in C.
+I still didn't review the tests itself, just one comment how about it's
+addition to run_vmtests.sh:
+
+> diff --git a/tools/testing/selftests/mm/run_vmtests.sh b/tools/testing/selftests/mm/run_vmtests.sh
+> index 973cb715b326..bbe7094b9b0a 100755
+> --- a/tools/testing/selftests/mm/run_vmtests.sh
+> +++ b/tools/testing/selftests/mm/run_vmtests.sh
+> @@ -318,6 +318,7 @@ CATEGORY="mremap" run_test ./mremap_test
+>  
+>  CATEGORY="hugetlb" run_test ./thuge-gen
+>  CATEGORY="hugetlb" run_test ./charge_reserved_hugetlb.sh -cgroup-v2
+> +CATEGORY="hugetlb" run_test ./hugetlb_cgroup -cgroup-v2
+
+Do we need still need to run both versions here?
+
+>  CATEGORY="hugetlb" run_test ./hugetlb_reparenting_test.sh -cgroup-v2
+>  
+>  if $RUN_DESTRUCTIVE; then
+> 
+> base-commit: 14b95caa99603d7d1c5554485075c7363a5d50f8
+> -- 
+> 2.56.1
+> 
+
+-- 
+Sincerely yours,
+Mike.
 
