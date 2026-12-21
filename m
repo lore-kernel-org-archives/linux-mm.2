@@ -1,99 +1,124 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CDC54606A334
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 08:11:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 307CD606A334
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 08:18:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CIK4UCem
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lp2VPRPB
 Received: by kanga.kvack.org (Postfix)
-	id C39236B05B3; Mon, 21 Dec 2026 03:11:33 -0500 (EST)
+	id 2D31C6B05B0; Mon, 21 Dec 2026 03:18:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BC2DB6B05B5; Mon, 21 Dec 2026 03:11:33 -0500 (EST)
+	id 284246B05B1; Mon, 21 Dec 2026 03:18:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A8AA86B05B6; Mon, 21 Dec 2026 03:11:33 -0500 (EST)
+	id 172496B05B2; Mon, 21 Dec 2026 03:18:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 45FB86B05B3
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 03:11:33 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id C1B05A94F1
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 08:11:32 +0000 (UTC)
-X-FDA: 85567270824.03.0000F45
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 2AE054000A
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 08:11:31 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CIK4UCem;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id E03746B05B0
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 03:18:16 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 3B9841213DA
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 08:18:16 +0000 (UTC)
+X-FDA: 85567287792.10.9DAF45A
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	by imf10.hostedemail.com (Postfix) with ESMTP id C5579C0015
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 08:18:12 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=lp2VPRPB;
+	spf=pass (imf10.hostedemail.com: domain of lkp@intel.com designates 192.198.163.5 as permitted sender) smtp.mailfrom=lkp@intel.com;
+	dmarc=pass (policy=none) header.from=intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797840691;
-	b=osXHvTzCjEBsEx0d2H95+ru1ZpTNJOJaizo5QxK6mQF8MKxUtxdWwKgOq+BgRFYQQEMHnm
-	dFqZbbvVfIjsZXrSwz3uBZHuUyGdd9A7Yb9cr05P6AT98o40HXDtGEJLQY6+awj/+Cf41Z
-	A4j1uscWJqAPMpswaP2S4f+HMuOb2LM=
+	t=1797841094;
+	b=bB0RjbDnr78ERn00ayztFRo3pnE8vCqWe5FNfD+WMmv8/OyQnlyFACBRhE4RjZB+bERF8D
+	PcYnzjhNqL08HrqJmPPSgbYdBhtxw2zX+FKI8Vtw2ANT/aPlz7G2SMl9MHl9RiEicUEsqi
+	QAH3u9tpCJoj6d/DJ/dnxyIC+RF597Q=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797840691;
+	s=arc-20220608; t=1797841094;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=l3uMrC6wZPrJjxPb2BLzUt2bvTHY607/n01MDiykeY8=;
-	b=E5C4/Sm3xfBubBzjR+c5L1IrrdZl3z6Oe0mMxbBkORuVtkMPBo/PXYY4eo3mVokgnejRQe
-	yfBiYr3oYUWlocK3Hti1Fl2W0BZ8RCb72zsf3WVgz2BhH0sOrp55sGvGUVCQyDIJVMPoau
-	48EXBpXJZnXW2X/Ze7RIbPJ2JJjvsLg=
+	bh=J600rJ0ZeKJtmY/kJn8iC12zEbyi8XlmEL0sBncdd84=;
+	b=7/qxOzpFPLqodjWo/vNGsU8Qbpu68sFRFQL474psUa/Jd9v7uiydN+vHqVsBEafE7RoNUI
+	qnl3whdnIrx3N6Yl74Gwa6KtlCr7KyibV0q8nkb/KO/Q91T8vyI9BXxwD6LzgNhTuqiR/m
+	VyqbCIRR0JBWXNQ0UOVBmKyB/NunQTk=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CIK4UCem;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 29B1843C86;
-	Mon, 21 Dec 2026 08:11:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2F061F000D9;
-	Mon, 21 Dec 2026 08:11:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797840690;
-	bh=l3uMrC6wZPrJjxPb2BLzUt2bvTHY607/n01MDiykeY8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CIK4UCemCMevu/F9eniGbzjvyYfYqxuOZXaWpuvrNhJ42xsUoXHpjihq0wdX7hvMo
-	 sy88E2BFnovlY4AEkPaK7i3hfTURVfprTJi8cpiooGhTBRCtvQ8PKi3n1k/U6SpOBn
-	 HyvCFk6X5vQR/yhDRJWYV3+g8+6mFjjNlLd4Q/DdgImA+hZ2elLeEn8ZD7q83Ionrp
-	 j5OkW97PllvDAK2iXaNoVASC8OlbvdkQEPE/FYb4E589MC13ljVNPreZOumyvvm+YV
-	 tIPbMgIkqwl3UR0bOzkmKeWn7eF1WkK3Kxi6H89c+ug6vJVoujItnwnzGKEQw1Zsu+
-	 OBIpiVwkMFfdQ==
-Date: Mon, 21 Dec 2026 09:11:14 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
-	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
-	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
-	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
-	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org, 
-	Linus Torvalds <torvalds@linux-foundation.org>
-Subject: Re: [PATCH RFC 08/10] mm: give mmap_lock the page fault wait type
-Message-ID: <20261221-spielplatz-letztendlich-boxkampf-03e9bed143b3@brauner>
-References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
- <20261214-work-lockdep-nofault-v1-8-0c9180dc78a5@kernel.org>
- <ayE141yVBHzTEt52@gremlin>
- <ayE53ie-R8kvX1Sq@gremlin>
+	imf10.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=lp2VPRPB;
+	spf=pass (imf10.hostedemail.com: domain of lkp@intel.com designates 192.198.163.5 as permitted sender) smtp.mailfrom=lkp@intel.com;
+	dmarc=pass (policy=none) header.from=intel.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797841093; x=1829377093;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=dmQ39ftHoPXaueX3fH1tleTUZE//Yg/7sxZ+tW24Fkw=;
+  b=lp2VPRPBf0WSVXgf9t0BLSxFsp3kg3d3MySqn68ke4CIk/Ik/jiE3N8t
+   iXYij4Znkh6DwYECh4e2N830mfWe51IfiXKtWosO5W85K2vNUjf0j4TNJ
+   aJrrio6xwVbj/yUGP9CNoGjfPn5gPE1QeQz49+CbOuUtCgnSncl6/rF1h
+   qqHz3y9y1BgRA04t5616aNQ0O/TO+vNcS/UCAVqIkyItsJt3+LV+2KZAc
+   nGrVtWFmkJouDP5mPvy6Zj5s46kDO6/lUM3IgwivoF58XaGUlDNp2aNkY
+   4YCDogHqzbUOmaFlofLOIo5Uh/tk7bEqDW0xrFGqPWP2CS5eLiNecCF0e
+   g==;
+X-CSE-ConnectionGUID: KEc/fmiCRLu84UpYZIbq5g==
+X-CSE-MsgGUID: anHwryEQTuy9o3jwZq1mTA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="944848"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="944848"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 00:18:12 -0800
+X-CSE-ConnectionGUID: BNbUJDzbSnKjZz1uuugiFA==
+X-CSE-MsgGUID: EaZ5W76XTE2JmjOuyEnrIg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="20318682"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa012.fm.intel.com with ESMTP; 21 Dec 2026 00:18:07 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xfYaq-000000000MJ-3fJS;
+	Mon, 21 Dec 2026 08:18:04 +0000
+Date: Mon, 21 Dec 2026 09:17:53 +0100
+From: kernel test robot <lkp@intel.com>
+To: Sasha Levin <sashal@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>, linux-kbuild@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, Sasha Levin <sashal@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	linux-kselftest@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Thorsten Leemhuis <linux@leemhuis.info>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 9/9] kbuild: build the tools selected in tools/Kconfig
+ as part of "make all"
+Message-ID: <20261221091128.mQKBQFea-lkp@intel.com>
+References: <20261220024640.1480089-10-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayE53ie-R8kvX1Sq@gremlin>
-X-Rspamd-Server: rspam11
+In-Reply-To: <20261220024640.1480089-10-sashal@kernel.org>
 X-Rspam-User:
-X-Stat-Signature: utumnm1ihyhfmt1qpxncfn5xu9yby8p4
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: C5579C0015
+X-Stat-Signature: xjjrdipjjpms7pw6e34n967nzqarhciz
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 2AE054000A
-X-HE-Tag: 1797840691-532202
-X-HE-Meta: U2FsdGVkX1+5bC2FH/XTQAK5fv4ECucK8T1/Ow/pdTs5w3yDgARxgXja6DFNtDeN6QZh5HU4ew2t6p9Tzeuak5Sw2YN5dm1zd0kqGwnuqvXrQ/BqXYTxOHcu0rFYPrTumz4wl+UNV2X3iZ0CnxCcpcdw9XqFeoOLscR/E9XY+lmetWQiBkKqCl74+Mz+50W/yFJ//Nmm7zr1c7sIRmL3TF6fiaJwnM4sbZmAT/bKgfRGXSHoYuBaiG7JSKJ/YRcZq3oT8dvsDPPUgwMtL+vTNS2oY6HbVCNeKLrQ+pPCMZbc2L8bJollFh6UieO1uXcl3dva43lyVbWBJIfFZLHdrTnu1ODeYycW9OmrYucj/tvvAv5CGc1hMst1V3j1GdEWqkLUNGRNjRxFnL26Vx5lQta67jPox9lvq3IoLcHGjAvk/8XXVkQ/jqWM5+QbfT+IF4OHNrLN79mFlg2vtoJgo6kuXe6z+hKj7YvCndoLMxwMZNGUVcVjWkUOjeT7O2S3lW1RveSzH9U/pKM34z/o5sm977F3JHvMvJGNTajVfbB0gcQ1bCOBxy9dkcycdJDdG2fOnMH286Q1fIRYelRyDBAnIEP0w7U5WOo+YUh5XOXl5R2Qhmp3EsoAw8PncSZR3nyFjk7Z1M3b3WABhbzCofAC9Fb3X3/zW8rFVgUdT/fQeoQrWxQopxdDYccv06XFeDPHzjG1WnvA+K8dhMeS9lylXEBp018CM24XVdWMOJAMd4GuHeYUToc2qPnVO6c98kknQeqk3EK/DUxkHWRsqWbW2JndE8mOM9bZOzv94Nc/0jbMs/v9/Jgf6STNT+SHWESmT2JN9LClZNIE+HiWCYeeA2DlymZqpnH6JS1m56Szo6nD/Ab/bhWVYNcDVQRkCLn59kJNRCY/5vJFOUhzjOA3FOMt+bPcPuuHfVMGW1HpEiIolPEIDESBj6olPVZuJv4Ohwtnuf+w7JggcdE
- lm0xABgb
- tfst5Ue45oPpwB/8qhjHumQBD/qN2PdHV1Iq1dI4AJEa8uQxqpFXkItegxy1vs5vtRjJWvbmLovVUcSIM349uCrFI6s4R/ws2bEbnKCNMC8ocu5UTRtTn7egkjTxoCT8bxGxzRDEgaqQo6h4D6gApm/5JffL+K4gPW+ScUrzHzrytR80qCNtolLVoUqcXmw9sq6Sn5D2/1nD9JFcZhCv73LoKbYgz4wPWBIddpltQrt4b/MKzhg976/dobyxmVm9G7OxyCVpZKti4JkO0AOEHQaCixFSs2dWMMeeVg/8WU+ygrGxJguLEQCTWYJ5upafZFSDJFiFSFDEQcOASCRb9pXyTrUJpY+beVCPhuUynjcKZetKV//V0KrnXaSE9C0mC/7Hnl3RkelJHsLtDZAAgfwHd6Y2KLXYK6vKlkrUHAZFAiscsAMdT5y23VoEr/XLcCOToltdraXgouEWuAbUWR+xwrWNWOp3cyfBBB3xkDsH4cKr0zJuaYMcvKugoAZSLirGkE7IUI9UPJp4ywW2RmQWi2lbnmAJeKa1ex17qvBtGrHpzMFj/AGVDA2HTssoyaJ+Vpw9TdMLnll0mpJ4pGztkuUDZCfp457rK
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797841092-836754
+X-HE-Meta: U2FsdGVkX1/kN9GWz9jI1qT4OrgnQFWtPjQf7OZWPx6Ev9e13EdPSdc7RGqgfuT/Yf7glQ8begdTdYyRCPwI885eG4HSG4076bM4bYnIsp7B/BDV/V92gykf9LxhaLKxPzUh7wjQ+EvzTZkdhAz8J3T7Vf04Vma9dvgCwuARW/De1OuLBX2Uk741zS79TZqnAyJnSpAVEweoQrO/nfaWRtfEDQQi5OrwkWC68P2LO6HJPpa9RQvfBzjIEY3heWuKZEYm0az7FtZwNnMcEzdz2kjfzurMxA0QPpCVPrnKuujq7LAkS+RN5ZrSNHZJby/pFyEwmG8nY8zC3mzbLWY6l5vmzVMgp2GXs4uYI9seasEG2COMt3FFxc+s1TfYzqtehP4LsKuTk1LMHI5P07hUjr/TfRYj7tYKvXZGYDFacmm//YqaW0sPqyNGX30UHZsHA2oGGWsu7PXIED+JeXlh6eZs/9Ic63aqLFWi+l0r2h/qnE5PKtjqhxdXfWe6N4NjFBrCuaOI2PIK25olZJvF0XrSVVRkn9O9LuPHxlIRDGPpmoHmzNu6+Stdqu54gGQIGeOUiHmp5vlJzLhoOl9ZiQLEZ3wVTcwK+VcC5wtu5Dw2p8UwiTT+XV4F1IZi6mfQ+9D/S4Y4q3xfVnVKNArEq1egRET7BK3PfqWp8++clrqeKypAF1//bTaYYj4990yLZqndZ5OyPpi7pkxHHXDO/xjL6G9lB7qCfJxhbgoraNLtRI+xA5bZsIGiBmxWlTvX5QVY7bmYUEuJ8v2rZtrw5JTiWz7sAsnwqpf/uRdNqvjq52vsvwvmbQESlQ3TrMCwv0DUS8wJvCoGFvzewcM+G6kUr4IazdIcELWlf7SVvSfHR0MBnKdszX+OdxFUf8mju8Sl0EhhJBC+0mbjT327EpbkvTVCcHc1/3QeMmLvPRiseosCQjk4sJBGreUd9rsd65/V8npwTDR240cqq+N
+ JqpARZ9X
+ dLQcjDg5q3/DCyUc3cobVPmi3r4GtE5WBPjj69lFQPakvizp1gAfCMoMVLxwrPbHeBFZw4kgS6mxQf3jFEfm1C/NU9KUdpycrRStNQ8g0M1BiN/5HFPl010d9fvq1zFisXSZXKzZWYwDKaDEj+kMuJR+pxwmE8Yo7K/g82ee8CLX2wdbqKutxWUpbKfxmBu1WMBHIMjvcoMJQhkxvBK+nHez2NVLiel0n/x8qVPGMmidz3U4BCDyQbtX14Opv2YR87xe09LWOttr/dVNTBGgwpfrzo3qtpQCYLZhaC4AsG+ZL5BsNB3tujdK8tMz6xIcazg2ahUZZZIWfpseRzwPfk4Xdi97wWhBg/h3iehklGdeLGvbhvIkGcgLfIFZHXzpUxWzKflo8P8RxZSyJSq+mbx+63UqARogGsANKr4Azf2II7yM1Z72oTv22+ASUq6GdlOoCIfO0Eah8SREdXczLwqzlVcY4RBLH8ZsjZtFKsVCQPcHINVHT54nUY+JPnzlbsB37soLVbYSXcUkz4ZCqyg9fWqyx+b6sRjQ/e9/Qk5+01jY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,25 +127,34 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 01:41:49PM +0000, Lorenzo Stoakes (ARM) wrote:
-> On Tue, Dec 15, 2026 at 12:54:50PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > On Mon, Dec 14, 2026 at 07:38:21PM +0100, Christian Brauner wrote:
-> > > might_fault() takes mmap_lock for lockdep and so does everything else
-> > > that may fault in user memory, e.g., gup. And whoever waits for
-> >
-> > I think 'takes mmap_lock for lockdep' isn't really quite accurate, and you
-> > _really_ have to mention VMA locks here, as it's what most modern systems are
-> > using for userland page faults now.
-> >
-> > might_fault() -> __might_fault() does:
-> >
-> > 	if (current->mm)
-> > 		might_lock_read(&current->mm->mmap_lock);
-> >
-> > Which all the userland faulting should call ahead of taking _either_ the VMA
-> > lock or mmap lock.
-> 
-> Oops, no, wrong :) my fault for not checking, only for the kernel.
+Hi Sasha,
 
-I'm still wresting with the precise semantics of all of this.
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on 0c2bc7e77f8a46125d6da37a048612fe7dd4be24]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Sasha-Levin/selftests-lib-mk-define-LINK-c-COMPILE-S-and-LINK-S-when-make-has-none/20261219-214632
+base:   0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+patch link:    https://lore.kernel.org/r/20261220024640.1480089-10-sashal%40kernel.org
+patch subject: [PATCH v5 9/9] kbuild: build the tools selected in tools/Kconfig as part of "make all"
+config: um-randconfig-r2302-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221091128.mQKBQFea-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221091128.mQKBQFea-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261221091128.mQKBQFea-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+   ffs-test.c: In function 'descs_to_legacy':
+>> ffs-test.c:235:40: warning: taking address of packed member of 'struct <anonymous>' may result in an unaligned pointer value [-Waddress-of-packed-member]
+     235 |                 const __le32 *counts = in->counts;
+         |                                        ^~
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
