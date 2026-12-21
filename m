@@ -1,107 +1,113 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E8D4F606C88E
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 17:19:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 27C4160B0244
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 17:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YylEgWYV
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ikLu5BRU
 Received: by kanga.kvack.org (Postfix)
-	id CE01A6B05B0; Mon, 21 Dec 2026 12:19:03 -0500 (EST)
+	id 8A0FB6B05B2; Mon, 21 Dec 2026 12:22:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C91486B05B1; Mon, 21 Dec 2026 12:19:03 -0500 (EST)
+	id 851B86B05B3; Mon, 21 Dec 2026 12:22:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BA5BE6B05B2; Mon, 21 Dec 2026 12:19:03 -0500 (EST)
+	id 740886B05B4; Mon, 21 Dec 2026 12:22:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 7FDAB6B05B0
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 12:19:03 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id F21B41A15BA
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:19:02 +0000 (UTC)
-X-FDA: 85568650524.06.EC54C84
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 11C1C18000A
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:19:00 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YylEgWYV;
-	spf=pass (imf06.hostedemail.com: domain of sashal@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashal@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 46BA76B05B2
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 12:22:18 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 99FC841648
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:22:17 +0000 (UTC)
+X-FDA: 85568658714.30.6CD7278
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 6F4A91C000F
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:22:14 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=ikLu5BRU;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf20.hostedemail.com: domain of lkp@intel.com designates 198.175.65.19 as permitted sender) smtp.mailfrom=lkp@intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797873541;
-	b=zvonegqXJSZUlPfSoWUxzFo3kdMS7/qUHV4IMx3pwMhUjfxLvQ3MJmr9a1xRcsQi6VRXqP
-	gYxNNMQz/b7ghUYhY/txhl5G3O6I1m2BqdpTmznHRpv7Gc3bh1NS1QX9CexDHARdqk1Vs+
-	2c9AtLCHLXkZTev183Fui3rBzOULrvc=
+	t=1797873735;
+	b=HTdzi15Hjbn1tD262iCPpmOb8OczdY640M5vRy16WZlbbB0XTyR2XLkz2WTxq1jZu93js9
+	wkSjZBKCx2MFn9IyACnHDMyQCtWb0yxrusWBDsWsYPckBv12wddkcy60binQ44DiunB8rN
+	s5ZyurWinLntzn2fgjyEuEwv17FRuRU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797873541;
+	s=arc-20220608; t=1797873735;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=QT/nSwgUKIRM5su3HlCllDhbMnnp3n3hd7kqDquSXG0=;
-	b=HElWknhBzMlqZA1YOtj68QggDn6kY/gO9aaP9ucPbp2fYn2IdAdkpIkzLTawuyHaME9RNb
-	YXYlImTKDhxLcepDV1DSAEz1Yz6CHSB5Cy/Wgo4ePSkldhRzjAShL8CbF2ZkmBs9y2Z/kl
-	SJwjVlxRol+/vCWwNVuhIf1M8yF/iOA=
+	bh=nFJzOB5jajKEjp2iDxEY9mGbo2m0gPtV8Rz20MThK7U=;
+	b=rcPYiXJ19k71B//PNAANv6GjRFTfTf+oLdNaBy3uOX74sQ1uLZ1Oogn8U/nMS5jsjY+/40
+	kfJQgVxmV8+KIa7Blhl+dcySb0tvgOfSwPx4hkAiG3Ivisx05TiebIXw7NIpDP4sFvlsJR
+	Z2+YIBYnrKWsL+0I7DynGuIFswz7NvA=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YylEgWYV;
-	spf=pass (imf06.hostedemail.com: domain of sashal@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashal@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1C8884106A;
-	Mon, 21 Dec 2026 17:19:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C8191F008B3;
-	Mon, 21 Dec 2026 17:18:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873540;
-	bh=QT/nSwgUKIRM5su3HlCllDhbMnnp3n3hd7kqDquSXG0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YylEgWYVZUNZzVHXnauIVjH32ywB78Eroym7bmH+7ewJ/nDXunNY+c1+pkFRWhlxZ
-	 0OZgkfLePLB+dObx2hPMtCI+q5i0XmHz4+pYlG0piNv30SMbH+FAp5fBWEx2tAwmbL
-	 93uij9jNYay0btMQpwBNe3CPAJuG0iCTiyOhQlb4hccpMl3ekVwYbeNlvSuK3pTChH
-	 nmUUJEOqvpy1UpwYgUSKfj3D6cy0TpKYo23c1OeZurgmIf4iGkDhnJ0vRKNjJ5CK/N
-	 YqC9OqpYy69Q+JR8H/T9QUDyGdBX8x+h5EEakr+y/W75dLLJZ2G+e6VFGE973AmzuZ
-	 rKij1m4L6qjcg==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Konstantin Khorenko <khorenko@virtuozzo.com>,
-	Tejun Heo <tj@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
-	hannes@cmpxchg.org,
-	mhocko@kernel.org,
-	roman.gushchin@linux.dev,
-	shakeelb@google.com,
-	lizefan.x@bytedance.com,
-	shuah@kernel.org,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests: cgroup: skip test_memcg_sock under cgroup.memory=nosocket
-Date: Mon, 21 Dec 2026 11:51:40 -0500
-Message-ID: <20261221171316.1184659-185-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	imf20.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=ikLu5BRU;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf20.hostedemail.com: domain of lkp@intel.com designates 198.175.65.19 as permitted sender) smtp.mailfrom=lkp@intel.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797873735; x=1829409735;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=nFJzOB5jajKEjp2iDxEY9mGbo2m0gPtV8Rz20MThK7U=;
+  b=ikLu5BRUOZ1AWlmcg7GcXeZzsBuEcuuubR5o1HKjFpzl189rEAxu/Yt3
+   NGMOJo7j4lFT43wmSIYeKndFGCTUd48Wi22yY8UaAaqZxzAes0i+IqWWf
+   J6cNezq+eMg4pkAMQuDVr1rM4tvk1xfYqgrqD4l8dwLZ+I2Cv6ZI7voLG
+   7H0I3dwcqHrPR3SE4HHK6sbQv/6ECJNxKVPeR1p8I2Jbvpnzs2Wfewg4D
+   BPNVb+UsVWpEkLFDOXYGIiRj3mRnT951EW1bacJaz6DVcvEGy1Gh4fBOs
+   w7+u6MZX43NMOCtjV6rWeJieCdzLAwHbzOsCd2J9C0Xyf5wm53BtMiQCF
+   w==;
+X-CSE-ConnectionGUID: Y6ndPL7jST6tx7tFNFEdvA==
+X-CSE-MsgGUID: EDu9qC/wQ02mEtD3WXnf4Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7033088"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="7033088"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 09:22:13 -0800
+X-CSE-ConnectionGUID: O1UuAISNSg6iH+1hcwVfJQ==
+X-CSE-MsgGUID: eqU6SiV3QvWHlrdEHdYDFw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="19090300"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa007.fm.intel.com with ESMTP; 21 Dec 2026 09:22:09 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xfh5L-000000000SN-0Pfh;
+	Mon, 21 Dec 2026 17:22:07 +0000
+Date: Mon, 21 Dec 2026 18:21:49 +0100
+From: kernel test robot <lkp@intel.com>
+To: Chris Down <chris@chrisdown.name>, Pasha Tatashin <tatashin@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, Alexander Graf <graf@amazon.com>,
+	Baoquan He <baoquan.he@linux.dev>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>, liveupdate@lists.linux.dev,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 5/8] kho: expose handover status in sysfs
+Message-ID: <20261221181722.OAJ9bHlb-lkp@intel.com>
+References: <de00cdeb8932174206b803cdffffc7f0ca536696.1797802756.git.chris@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <de00cdeb8932174206b803cdffffc7f0ca536696.1797802756.git.chris@chrisdown.name>
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 11C1C18000A
-X-Rspamd-Server: rspam03
-X-Stat-Signature: gyrbsuszs9u51iz43xywrkzcnci8889c
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: nbemfpr3jttbpfwgf8znip1oy4ptu3xi
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797873540-905080
-X-HE-Meta: U2FsdGVkX19JrBELa/lNj0RYXbrT9CR95U/lLm9Q6NlK277/LNNJaQbStttPRbbNsf5sUPYnvbE+HxsawcVPmSAy4wLVqOCu3VZ/LFuFMKkbdd48VeQMmk1TcPuRhMbrYn/ivMufujFEsXbPlH9VXq53vmw/DzDllMvuzMudknZ0r/4NH1FEdCJdUqqwLB9ojyHizQgxaeeVjQ6iRFAIv6cKsStgigAl5ytm7z5PCIgm5uKG9ZQay3wndjqFbN9lhJy/WfNumF54NbfEzZfgB94Rn8EmfPg8SSxUHQMzAJl22wcgRLch+mhVjQYcBNTZJomLgNXJM+XZ1bsx3fgrEUdUlfMEZp7ERcWgy4VAGGmwPHSnQbNRvcs0OR/uvEpgIbjxz4ZMYpvS/XvBussyEKAI/laEAf5x9UQhm62SSsd7vT4qPjtuS2GTYcDO9MU4UoF14ojv3O975sAJ1GUGJQXXip5Tj5Wos4tml5obS/+1zpxqGvxTdG857VR0Kr+A3idtI33cev3x78RB5pmbgdRMynBK62/ef+WBS1r9WEFfVX/h2mbepAuqEYi3goWRkhX738NCwiP4QWNXcpWrMHhOHvbI6Q4P+eDojzghbbHxUkMIGc03YTsb7R0qgRF+bmorli8ctW6MLOKZVSENFC0w1+0751Oleh+IucbfHIMcX0hvpbtpSd1tD2OykteqwHss3QyzlEcKGDhNGQShLOOFb4eMK1alYEJQArB7+c5vvLwv3qauIZWtVxcwR5GpNNLjVEahuh6zBpeM1jS8g9375vreVB14rVg1yni04+F1O0EdA6eSBV5IbmhcI/UjmC7wmO5QKsrL4tT9js8DWE4Nxkyj6jDTDZtUhwUhsG4gB2ZUbpQF6jfUqphQAG07rhsroG79xeOhoLlKm8s4xM8jzyjz2WFFEMj3+X7xBpn30wX1sXEntrZEQePBAow12tEbF8kpQtqM7P10d1E
- fZOn3QnL
- fiEaXnn9dnzUt7/pz95dzlYaSfpetUBLpKs+6LiYuwZu664Mdtl9EovwG7ZRsPONn9HO4iajmO7CMf3FA2Jy2YQtFHzKnoqPU5M65xrOdSY5RskvIQ7PY+0RMVof5osMbZFzDpUU3KwA+GdhRHaIsdxSS4h9JxrAMvefViR5dP9ZCmOMvjb07L24HqoDN23v9bsqxs2bbiMp6vwiJdf+EFSsisxLp0JFup2G2yDZj97beq8hPTd6V+7WMsX3EmtCYq7Cu0BgKLV/jgQ2Zhhe72hrqaFX866GI1Aaiv/63uynbGuP/ktKuYYE6iNxtU4+y8SwJa4AV8FkG19Gy9slz7yblop6oPblJzA7X6+irJOoq+aK7D4lTD4S5Iy1/5vV0YU+jxfux7HiHKZ6Yf3o/+7pHyyWwioilJG2YwfRHuiPUGnUYaWX4RdCZWcAOtaw0RpRvlXUteqm3w9YsGcYaihYeJon7o5XPMGhWu4MfbXvLQ3swDkHalcv0E8UBB2QKQR9Td9MfsDMOw1QZVUJyJg9FhXbnAgjbtygRsi8cfT3br4+L/ncNw8bkjKsYtbcn030IXfhLeNqqz0TooigFtFL0tZ8pEcAkS396
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 6F4A91C000F
+X-HE-Tag: 1797873734-338391
+X-HE-Meta: U2FsdGVkX195PlNPBMtNsm/tFTfhRYfe9fNG7aHPEbiXslUjtqDJGljZFRqOWxA16PXE4RWtLVV5TrBSsrCexd4v5iO98Zn8z0JJRwshRNeg5xRlZybRsriHLUtVD5dv+L1yRiDmrzjPUlJYHMvFneo9y2lW0uf9hX60Rk3ZOTpECHr71J59FWVavEtaTUoZ1LyRM6nnIEW93Iz9yaq1XRLut8fFsbfpUOQ0WqQf9xFL/DsFa3hPdzfNPwxovOX106FMxG3SS5vGANvnFFPkJ4O7ElTYMG1ZRKxDuIrt7sHC537BG6Wv6ggnaRANiRYv2SHXm7lywCFMjk2o1y2QFKE7aDP1AWdUMfNk/LDfLwSXtKlw8JqlRywlpRWNAxSR8t8Qv4ep1GOX6skoLeTyFmbw3xAaTj++L9wE+Sz3rDYyYLaCMRGFAh9LluxvTFc+nwTVrjCaB36WGjaLj+FtM3yyAgS/N2wYY9ZOXkxft6ncdXVR9inX1nngWQGXK+Hyid5BfEFOBSgAUZgUDP+/k4FSU5C92bvtJJHJRix30sbQSqIbt04Txvjm6Spb9wz8+2dtlw7NO7VcujXNYWSOTNe0x3Z4Gb7XGozt/YVEm2gyQJBRrhFPICw6mm8i1B1EPl7ZvIoyiakPTE0oSnPIWDqxGUu+RlXIBH5A6SJim2f83wPHW6qs1LJ5g97ALnh7DPYTkfd1g+Ls3WsGnBAsYy5HT41Y6eMW9jc4qJKeoxEkTSE7WzVJLC4hlI/IbAGZ1mMS5SNGKT0k/6XHjtJ/VEWkzdf82/uE9hMg/L3W3YLSPt2jubusTk3aVO/376YlA8doe+s6SDVCZ7SD99+rh5IwQUvw7AFuBcSa5dy3H58jwVcAIRyTuDBLL1tSR+4UnnzKNBMaiEfqkx5ZerBJbFAGPcYzHIpAhbI1WZs2OT3uLh9DMRr2/XCeJ8TZjHFISMubXaRLAknXjhmeWUR
+ 9SBJAGk8
+ gfnbKO8Ea3EUkIJb4P3lsgk1Dfl35uF6vujIXVvFtQ0A8gAua4X0rWYugpHBnDTtK37/vPCtuwctHsEliwRDoASHEDkjnHdtxGFmVc3G91xvxqMEbe1Q62AwHKKM4LD9P2Z8JH+SbscN0z33IFIUJhPNkI8YkGZXFpV4uVxTPtC3QF+xDJ7qggwXQDrKTH4esTOv2jONBdK95iMdXzGVROWNyme2gf+izRrJ9gf+u2EOi1QR9YGsX1sNWdCVU38Ue/fOABR4FAFRxyg6OyFHAlgxJZTktJdYbx3qXaUFIxzX7ZL7QVUMTdxVOIY+p0niu+MOQlxY6r/gFch9sWidMOan+ckSY0t5T8wXXrNVbO9Jm3OxozzsN47h7OLBL4Foxz7nUgEfwHwl0ET0GmBqEAXScFtnPsKhZrHcSWNIRjkKcI9k0+PLadDySTSl82w52LbJvGbEIk4xtg5sXLQaTZ+jOCfaDNhwy9dZEZN3MrZJ+jab+lwUgEy2zF2M9weFYLoCBwz+JwOy9ktch5DjCDhjgvwYwB6T+f+ncQQUtQ+uq3vU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,218 +116,46 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Konstantin Khorenko <khorenko@virtuozzo.com>
+Hi Chris,
 
-[ Upstream commit 216a983640bce942e25c62e9d2f901dfba888cca ]
+kernel test robot noticed the following build warnings:
 
-With cgroup.memory=nosocket the memory controller does not charge
-socket memory, so the "sock " entry of memory.stat stays 0 and
-memory.current moves only by the kernel objects accept() allocates.
-tcp_client() then passes on 0 == 0 without having checked any
-accounting, or fails if those objects took a fresh charge batch.
+[auto build test WARNING on 507b1167dcd868ab7ad0fdb92051a723aa4bb44d]
 
-Look for nosocket among the cgroup.memory= options on the kernel command
-line and skip the test there.
+url:    https://github.com/intel-lab-lkp/linux/commits/Chris-Down/kho-reclaim-the-metadata-page-left-reserved-after-kexec/20261220-134116
+base:   507b1167dcd868ab7ad0fdb92051a723aa4bb44d
+patch link:    https://lore.kernel.org/r/de00cdeb8932174206b803cdffffc7f0ca536696.1797802756.git.chris%40chrisdown.name
+patch subject: [PATCH v3 5/8] kho: expose handover status in sysfs
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+docutils: docutils (Docutils 0.23.2, Python 3.13.5, on linux)
+sphinx: sphinx-build 9.2.0
+reproduce: (https://download.01.org/0day-ci/archive/20261221/20261221181722.OAJ9bHlb-lkp@intel.com/reproduce)
 
-Assisted-by: LLM
-Signed-off-by: Konstantin Khorenko <khorenko@virtuozzo.com>
-Signed-off-by: Tejun Heo <tj@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261221181722.OAJ9bHlb-lkp@intel.com/
 
-LLM Generated explanations, may be completely bogus:
+All warnings (new ones prefixed by >>):
 
-## Analysis: selftests: cgroup: skip test_memcg_sock under
-cgroup.memory=nosocket (upstream 216a983640bce)
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
+   Documentation/ABI/testing/sysfs-class-power-rt9467:1: WARNING: Inline emphasis start-string without end-string. [docutils]
+   Documentation/ABI/testing/sysfs-class-power-rt9471:1: WARNING: Inline emphasis start-string without end-string. [docutils]
+   Documentation/ABI/testing/sysfs-kernel-kho:1: ERROR: Unexpected indentation. [docutils]
+>> Documentation/ABI/testing/sysfs-kernel-kho:1: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
+   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
+   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
+   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
+   Documentation/driver-api/basics:42: ./kernel/time/time.c:387: WARNING: Duplicate C declaration, also defined at driver-api/basics:436.
+   Declaration is '.. c:function:: unsigned int jiffies_to_msecs (const unsigned long j)'. [duplicate_declaration.c]
 
-### Phase 1: Commit message
-- **1.1** Subsystem is `selftests: cgroup` (memcg). Verb is "skip". The
-  commit makes the memcg socket-accounting test skip itself when socket
-  accounting is turned off at boot.
-- **1.2** Tags: `Assisted-by: LLM`, SoB from the author (Konstantin
-  Khorenko, Virtuozzo), SoB from Tejun Heo (cgroup maintainer, who
-  applied it). There is no Reported-by, Tested-by, Link, Fixes or Cc:
-  stable.
-- **1.3** Booting with `cgroup.memory=nosocket` turns off socket
-  charging, so the `sock` entry in memory.stat stays 0. `tcp_client()`
-  then either passes on 0 == 0 without checking anything, or fails if
-  accept()'s kernel objects take a fresh charge batch. So the test is
-  either a false pass or a false failure.
-- **1.4** This is a hidden bug fix, but only in the test: it removes a
-  spurious failure in a configuration the test cannot handle. It does
-  not fix a kernel bug.
 
-### Phase 2: Diff
-- **2.1** One file, +21 lines: a new helper `memcg_sockets_disabled()`
-  and a 2-line early return in `test_memcg_sock()`.
-- **2.2** The helper reads `/proc/cmdline` and checks every
-  `cgroup.memory=` option for `nosocket` within that option's token. If
-  it finds one, the test returns `KSFT_SKIP` before allocating anything.
-- **2.3** Category: test logic correctness (false fail/pass caused by a
-  kernel config the test doesn't account for).
-- **2.4** The fix is obviously correct. The early return happens before
-  `memcg` is allocated, so nothing leaks. `read_text()` NUL-terminates
-  the buffer, and `strchrnul` is covered by `_GNU_SOURCE`, which the
-  file already defines. Kernel runtime risk is zero.
+vim +1 Documentation/ABI/testing/sysfs-kernel-kho
 
-### Phase 3: Git history
-- **3.1** `test_memcg_sock` was added by 5f8f019380b86f (Mike Rapoport,
-  v4.18), so the problem exists in every tree since then.
-- **3.2** No Fixes: tag.
-- **3.3** It is patch 1/2. Patch 2/2 (eb69e955de7bd) is a separate,
-  larger rework of the flush timing, and patch 1 does not depend on it.
-  The tree already has the sibling skip fix 2d028f3e4bbbf (EAFNOSUPPORT
-  skip), plus c774ec8f0a5d0 and 0c893d170ff8e.
-- **3.4** The author works at Virtuozzo and has other selftest fixes
-  upstream. The patch went through the cgroup maintainer.
-- **3.5** No prerequisites. `BUF_SIZE` (6e9f5c2eecd10) and `read_text()`
-  are both in v7.3.6.
+   > 1	What:		/sys/kernel/kho/incoming/state
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig` found one revision, v1 [PATCH 1/2], posted
-  2026-10-12. The cover letter is "fix the flaky and vacuous
-  test_memcg_sock". Tejun replied "Applied 1-2 to cgroup/for-7.4" the
-  same day.
-- **4.2** Recipients were Tejun, Michal Koutný, Shakeel Butt, Johannes
-  Weiner, Hocko, Roman Gushchin, Muchun Song, Shuah Khan, and the
-  cgroups, linux-mm and linux-kselftest lists.
-- **4.3** No bug report is linked.
-- **4.4** The series has two patches, and this one stands alone.
-- **4.5** A lei search turned up no stable-specific discussion. The
-  series went upstream in the v7.4 cgroup pull.
-
-### Phase 5: Semantics
-- **5.1–5.4** The only change is the new `memcg_sockets_disabled()`
-  helper and its call from `test_memcg_sock()`. No kernel code is
-  touched. On the kernel side, `mm/memcontrol.c:4281` and
-  `mm/memcontrol.c:4413` only enable socket accounting when
-  `!cgroup_memory_nosocket`, and `nosocket` is parsed at
-  `mm/memcontrol.c:5736`. That confirms the premise: with `nosocket`,
-  `sock` stays 0.
-- **5.5** This follows the existing EAFNOSUPPORT skip pattern in the
-  same test.
-
-### Phase 6: Local tree (v7.3.6)
-- **6.1** The test code and the `nosocket` option are both present.
-- **6.2** `git apply --check` passes. The patched file also compiles
-  (`-fsyntax-only` with `-O2 -D_FORTIFY_SOURCE=3`).
-- **6.3** No equivalent fix is in the tree.
-
-### Phase 7: Subsystem
-- **7.1** This is kselftest for cgroup/memcg. It is peripheral to kernel
-  runtime but matters to the CI systems that test stable kernels.
-- **7.2** The test file sees active fixing in 7.3/7.4.
-
-### Phase 8: Impact and risk
-- **8.1–8.2** It affects anyone running the cgroup kselftests on a
-  kernel booted with `cgroup.memory=nosocket`.
-- **8.3** The failure is a false failure or vacuous pass in the test.
-  Severity is LOW, but it produces CI noise on stable kernels.
-- **8.4** Benefit is small: correct test results in that config. Risk is
-  effectively zero, since the change is test-only, 21 lines, and returns
-  early.
-
-### Phase 9: Synthesis
-- **For:**
-  - It removes a real false failure / vacuous pass in a stable-tested
-    selftest.
-  - The patch is tiny and self-contained, applies cleanly and compiles.
-  - The cgroup maintainer applied it.
-  - There is direct precedent: the sibling skip fix for the same test
-    (2d028f3e4bbbf) was backported to 6.18.y (2fdb6c1e743d2) and 6.12.y
-    (a52f3a289fdee). Two other cgroup selftest fixes from the same
-    period were backported too.
-- **Against:** It is not a kernel bug fix. It only matters with an
-  uncommon boot option. Tejun queued it for for-7.4 rather than
-  for-7.3-fixes.
-- **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Fixes a real bug: PASS, in the test.
-  3. Important issue: FAIL in the strict sense; it falls under the
-     accepted selftest-fix category.
-  4. Small and contained: PASS (+21 lines).
-  5. No new features: PASS (test-only).
-  6. Applies to the local tree: PASS (clean apply, compile verified).
-- **Exception category:** test/selftest fix, which stable routinely
-  takes.
-
-Verification:
-- [Phase 1] `git show 216a983640bce`: tags are Assisted-by plus the two
-  SoBs (author, Tejun Heo); no Reported-by, Link or Fixes.
-- [Phase 2] Diff: +21 lines in `test_memcontrol.c`, one new helper and
-  an early `KSFT_SKIP` before any allocation.
-- [Phase 2] `read_text()` in `lib/cgroup_util.c`: NUL-terminates and
-  returns the length or -errno.
-- [Phase 3] `git blame`: `test_memcg_sock` came from 5f8f019380b86f
-  (v4.18).
-- [Phase 3] `git merge-base --is-ancestor 6e9f5c2eecd10 HEAD`: the
-  BUF_SIZE rename is in v7.3.6.
-- [Phase 3] `git log origin/master`: patch 2/2 is eb69e955de7bd, a
-  separate commit.
-- [Phase 4] `b4 dig -a`: single v1. Thread mbox shows Tejun's "Applied
-  1-2 to cgroup/for-7.4".
-- [Phase 4] lei search: no stable-specific discussion; the v7.4 cgroup
-  pull contains it.
-- [Phase 5] `mm/memcontrol.c` lines 4281/4413/5736: `nosocket` turns off
-  socket accounting.
-- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check`: clean.
-  Scratch compile with fortify: OK.
-- [Phase 6] `git log stable/linux-6.18.y` / `stable/linux-6.12.y`: the
-  sibling EAFNOSUPPORT skip and two other cgroup selftest fixes were
-  backported (precedent).
-- UNVERIFIED: I did not run the test on a `nosocket`-booted kernel to
-  watch the false failure happen.
-
-**Conclusion:** This is a small, zero-risk selftest fix that stops the
-memcg socket test from producing a false or meaningless result under
-`cgroup.memory=nosocket`. It is standalone, applies and builds on 7.3.6,
-and matches selftest fixes stable has already taken for the same test.
-
-**YES**
-
- .../selftests/cgroup/test_memcontrol.c        | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
-
-diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/testing/selftests/cgroup/test_memcontrol.c
-index 047d487f6dd57..6a969b4366478 100644
---- a/tools/testing/selftests/cgroup/test_memcontrol.c
-+++ b/tools/testing/selftests/cgroup/test_memcontrol.c
-@@ -1379,6 +1379,24 @@ static int tcp_client(const char *cgroup, unsigned short port)
- 	return ret;
- }
- 
-+static bool memcg_sockets_disabled(void)
-+{
-+	char buf[4 * BUF_SIZE], *opt;
-+
-+	if (read_text("/proc/cmdline", buf, sizeof(buf)) <= 0)
-+		return false;
-+
-+	for (opt = strstr(buf, "cgroup.memory="); opt;
-+	     opt = strstr(opt + 1, "cgroup.memory=")) {
-+		char *end = strchrnul(opt, ' ');
-+		char *ns = strstr(opt, "nosocket");
-+
-+		if (ns && ns < end)
-+			return true;
-+	}
-+	return false;
-+}
-+
- /*
-  * This test checks socket memory accounting.
-  * The test forks a TCP server listens on a random port between 1000
-@@ -1394,6 +1412,9 @@ static int test_memcg_sock(const char *root)
- 	char *memcg;
- 	long sock_post = -1;
- 
-+	if (memcg_sockets_disabled())
-+		return KSFT_SKIP;
-+
- 	memcg = cg_name(root, "memcg_test");
- 	if (!memcg)
- 		goto cleanup;
 -- 
-2.53.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
