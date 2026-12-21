@@ -1,124 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 68319606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 06:41:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B4AC7606A333
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 06:41:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V4JSxQFC
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JES78nqG
 Received: by kanga.kvack.org (Postfix)
-	id 136036B05B1; Mon, 21 Dec 2026 01:41:18 -0500 (EST)
+	id CCF3E6B05B5; Mon, 21 Dec 2026 01:41:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 10E916B05B4; Mon, 21 Dec 2026 01:41:18 -0500 (EST)
+	id CA6D06B05B6; Mon, 21 Dec 2026 01:41:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0237F6B05B5; Mon, 21 Dec 2026 01:41:17 -0500 (EST)
+	id BBBFA6B05B7; Mon, 21 Dec 2026 01:41:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id D15AF6B05B1
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 01:41:17 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id C3314C144F
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 06:41:15 +0000 (UTC)
-X-FDA: 85567043310.16.C16BADF
-Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
-	by imf13.hostedemail.com (Postfix) with ESMTP id C814B20008
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 06:41:12 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=V4JSxQFC;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf13.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.167.50 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 90EEE6B05B5
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 01:41:22 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 056D2121392
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 06:41:22 +0000 (UTC)
+X-FDA: 85567043604.29.80F9556
+Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 0CDA240003
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 06:41:19 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=JES78nqG;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf27.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.167.51 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797835272;
-	b=3GvSwQSkfTZIl9JjHy5I5XCEpXtz4PiADYiIT5Ld+pin05eJ/HTcpA3rM2ou2TAZRow1jt
-	0RPDd/zILElEE5jnRVRFmLWgKITzHfNP156z0rxyLil0M7Luesye9NmdvceDyDvhuXdC/G
-	MeDhKHbvoE7BMc6If1sPeUZFgRPRHmg=
+	t=1797835280;
+	b=SKVsTOE7PXDxut1jiXw7RMLquf4eIQJayEaKpMeo67EDXMwkQbWPPlqM0g4ILMhkUeKHux
+	t8Hoer4pZ8XwnltquyzDXP/Jo3AxMjnLV4SLAntKN0Fyl7MpN7H3GD9sMN5bLcSflGUrUH
+	a7AnOJvIjYryuJ+dmAJEA89M/oT/LZA=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797835272;
+	s=arc-20220608; t=1797835280;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=q35iuUsuF7v7apzf8F/QFrwPwdszbv6DAVI3/FlQYQo=;
-	b=icqF7s3avUL6R4xj1ns+Md5+q2xm4i633s/j1bgoRc9S8yFEBRYOzbfWYa1flrEmOUyShp
-	VbdG4VewDDWVhaOqBVwb2B/4klqpjIpyIHvl1sgsTo0tByO74rzhiGydCB/Gt2GidZrwUV
-	yYE4+M0C2z7xIvbi14WGoF5r3oarVIQ=
+	bh=hcvTaHSrPwMn4V299RsaaOApmOK2JzH+mcChmscsqME=;
+	b=rRfoX44BPxoQECmpm7oC5bpz0YiOzoLZD7wRLl0v1wxm8ysF4tFWGV7FHSX8YJPucL0cgW
+	RVNERrkWIWfatiCPtQqM+V28mm//l3ABzF/nEg5QiaUGsJjAWdrY7bR3eYQRwE7c6F9yHk
+	Ms2Rbf5tpxaVpJPos6iAsvUyyREMfKk=
 ARC-Authentication-Results: i=2;
-	imf13.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=V4JSxQFC;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf13.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.167.50 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c565597922so80134e87.0
-        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 22:41:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797835271; cv=none;
+	imf27.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=JES78nqG;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf27.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.167.51 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c568849c81so2484956e87.0
+        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 22:41:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797835278; cv=none;
         d=google.com; s=arc-20260327;
-        b=ZTkf2R7dInG+OoLMpv2j46DHfQbz8nwawePP1ER2sE1aPW1vTMv47iY++ytkgbgshL
-         IlqeLjdlTgm686nF6AHQr2sThC9xAEBJT4Nufu6+U28vJS6n9TxQIM+lM4yVBlIMsIVZ
-         V3Q5PVPLQ6Sf5nx3V/MyFtnefv6furucZBAT1lD47a4YBU1OBJ5GsicI97sGmcFubkgh
-         dNgVOse3wpTAU1smZRlTKs1lDleplJDx+t7ozeDntQWYS2w2GUdw9mChmPmZOlFrySlH
-         iK5atUrnuqfOZ6lc2VhF9Ho4r/V55yBdfq9P8UL24ZtjYqzixlCV3GaYvXWxG/zss7m3
-         42Bg==
+        b=XW6Oj4iwUDZNCuSgLgCKOQUMudTVJQKHlUKHmI0piW6KgRfK7FkzEMg7KijOu4a18h
+         AxOgU9EeqYrDNdWdSRVKLGuzaE5O6VDMoTWwlDen5BMnS7irfY/+boG1s9Ki1K4+T80k
+         HOnZypzKXXw0itnedXmknZDBENWfN2s2aOQ1BmlXct8nxqIGGbUAI/KstcKrV7M/n6le
+         phJqY0MrSQMgtXF8yeW4pQShZKpR8oZyAl+JnHadJSYDZ2GqFneNlgrHOfPAXZ3xXjii
+         N7MqQFMjlKtR+2mUh2fDp8Cv022I40mRodv9bTHz0rVuj9d0Aq1v3AkkaZzM/IA9USBI
+         FVYg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=q35iuUsuF7v7apzf8F/QFrwPwdszbv6DAVI3/FlQYQo=;
-        fh=1m+anxvueDsm3NuL1RjF8TYbW48wOb0tsNwwANhMaC4=;
-        b=P7vmfgZoEfiz4dcCMBDuwezP/8jhJSZ/zkS4iQRCTafeOPAfYRlprZR47PdXSP0GHa
-         3rWzjtOIM5Iuum0qcWCVgujzL/+Orrjrrg0nsyLKwaX2/eKDhFtEsCsf+OJ7nur7kI28
-         ZWg5xzv53tO5+J9SmmGZXdacA3X7mxRk3jpd8ujyVi7+7OX6x5qmB3bwg15wvT9pxt7u
-         hm71zShMbDemBkhfemP0T/Wiij4fLHQ0vlZlhAuvSPE8U4QbPYBlm8wA/T6gI9U8f4pS
-         +OrR9lQVOd9zufC+YB+sFcOOVSqBGVDJhoVwa4v9E/HZYB1yCstpEDByCU6aFmDH1Afe
-         +TUw==;
+        bh=hcvTaHSrPwMn4V299RsaaOApmOK2JzH+mcChmscsqME=;
+        fh=gdCs56P2wSS+A8fb3pN0zWyqEJHLcH02ztVsPXeUDis=;
+        b=ZxqGR/2naYwjYlkgVBxKizo+fxrp0Hq5K/+JNeJOhH0g4Kr7JlUXk39NBjboN6Y8Uh
+         Pmbu62C8A6IGk1MwK7SjGd8eZg1/N2gpNLEHVk4+qhc1599Mbi3sRrfCTPCR2hRC/nKB
+         wfvL9jNc8QiOPgVqZ6sPpZiRl8VRQqoXDP6n9VOU/R2XWTgvnJDOdDs38+lW1rz4WWqX
+         AfN8IkIdJUg4qCIYKgsLXPBmXOrXeG2v3TbHon3WC5PEY6V1BgGsSiSQSKU6sEZsOjme
+         4eMPiDfbXcJL5K05b2UnntZCexbODbrpTYPWMMmV10s6ElLRpy0xg6cYnoxaDkD2/CaB
+         xrbw==;
         darn=kvack.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797835271; x=1798440071; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1797835278; x=1798440078; darn=kvack.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=q35iuUsuF7v7apzf8F/QFrwPwdszbv6DAVI3/FlQYQo=;
-        b=V4JSxQFC6a5TcSl8eHoHS0LhnooOWvpDWXU5uymJD4hjX8XFcxbxYBXuoiBXyBqn1y
-         jwlaMoHNYRNFRDKVUpIL0tiB0xTOExLW3uz8JJigkt9DzaDNrOiJYg/2gQo6567n+vp2
-         l7CS9INfBiCJqhqcqGMy5XBC0MjnPdHZm+LoAakJF0tQUflt8FmIje7aPcdruquVBy+O
-         F25RBTyXhkQsaPYNS+fH+Er3+H5nerAUpJEKbYUe+NGV8gmgdDhlx/Lio4qU9o06h/q/
-         lU9Q2hWrjtl4FELcSUJNCVhqvjdUGv2+amotmKFp/MjeNbGIgGbtfqoL5I6111IV+fk9
-         UIbQ==
+        bh=hcvTaHSrPwMn4V299RsaaOApmOK2JzH+mcChmscsqME=;
+        b=JES78nqGw/dXn+A+Oehpt2ORmXpnUWdCeFstW7pNYaNoHppMbwboKmw7NdAOGj0xNr
+         TPlML2iLv0KrGm4RkP2ZqghMv+pU27VA3Q2MGVh933MN54LsPSZSp+J2b2IPEePLnqDq
+         59IpLTW8mOuLOTV9JOQdOi6O/1oIBC5NKVpwfiQxAvQFXMGqLmMw6fnbI0j3v7cd4rfD
+         rYV6NLd4F0HE1wSDYrIv71Y8IbFdbGIAuPyMQxwjPhaC4IzQuP4RdtzSRFj9RNVin7qK
+         uM4EXc1/GRRgFqNEkhLfDL08bYbRNvr7hiSlAeDqkbcNxqFDCBbm+X22pJi1SPRQrVqW
+         ZkfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797835271; x=1798440071;
+        d=1e100.net; s=20260707; t=1797835278; x=1798440078;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=q35iuUsuF7v7apzf8F/QFrwPwdszbv6DAVI3/FlQYQo=;
-        b=Qn7+AAGmlRoDiaKlfjp0/zNXVwOHS2ISc3+d0h2GQrFFJIGD98Nn8YGEmR6kdE9Edz
-         cG6yTWeGiUMlAOyCHaRz/njhiYVtEhiNu94CYuGCsOjTf+BHwFA/BctIfxV5FSL1cIQr
-         XqK1t/SViJY2S7Qyth7+NdRuBD9wDduAqYUiqZv2mEmbtMfhOh+hyFsV8rPGXeGYyXof
-         C5/HFNJnEBX9xPsTiOnq5rqTB8Ih5ygVMNcGpFK+X4NdEDqJQYBqwkhBEEKVItvM+Len
-         c7Ji3ASVxJp4Guc/ff+bnzVBhr1gIau3tS+zB0Z6Ir2Iq0Sdl2afz62tWrxa0+J8sYn+
-         5hgg==
-X-Forwarded-Encrypted: i=1; AL+hErFkPeWKdHIAUiRIqfYmb9QwQNaCeLeUz0ts+ERclv3qzkD+k2FQQ844/J5hjd7CRewRQucmWDP+Qg==@kvack.org
-X-Gm-Message-State: AB4q+uHrAN6vksUt2OO7amC9pCM9EO3X+otVLmW0ew1rznljMSSiOQP2
-	dx9K1YHIoBwuFH/yyBrEMXdvUbZIayiJ0OcmPJwS9XfiUClfFJUFqqlI4YnaeM8C/kilarjJAiQ
-	PVlzHzyl304KNDgPJnBIuzMyXUNDJ0AI=
-X-Gm-Gg: AZFdTZdLFALt4OObx+eifW2AQucd7cy8gZbIEAs1lvSr0eBG9inmUsBZyXsyXxwt8UR
-	ePlu7juxN8J6hnVH0rcN9D1RuMOtdaRDVCW2bJ3ZxbkpjKeducb3dOM8NECSdSdmCVXH5a1IqGP
-	Kb1khsNfPk7M7v1vKQA16dHUkOBUSQtORVhNGGuW54GgfNMEdlQNgnPqEq1CK3viEcWYIbdLi/R
-	e24lo8A5YuXpNqtDyesEHdAvL7Pfo+S/YUdpMiKGcCrdsljPodC+bD5X4mh5wrx4KjZ4/sIHraS
-	osZl8URBs7PmlaAhwvzKlbXTajbaR3Op0MDeHaU/jDePsKiT1s+rUCpebTJXd2w2XCH525YbyoB
-	w5OihOUuywxudpqke5Q6JtavPNiQEQ1oPVDDi0w2QLGoEUu6rjMDAb9SCFkw=
-X-Received: by 2002:a05:6512:3c8c:b0:5c3:a142:baac with SMTP id
- 2adb3069b0e04-5c580a8179dmr1393449e87.55.1797835271003; Sun, 20 Dec 2026
- 22:41:11 -0800 (PST)
+        bh=hcvTaHSrPwMn4V299RsaaOApmOK2JzH+mcChmscsqME=;
+        b=XwERcr7k55WHGw7/gNG2AA9yQHhZ0yEOv0tNbea+ksSJvPe88DglLn3zU1s6SV39F4
+         fF6weExuaaE4ifdfCkJYlc/srmgp9R3LVFs3p0jh7XKw7j6+IkvjpBo1SGbln+S5yoqu
+         kEQrA8MJ186sHfSkkwPr+kOPcJDWVfbQQ1p8d3B7L74s+qAkf28/W8PM76xAjGtwX5Ey
+         sIlBygHaHcQ14OqDN+Utm18bk/VkgiZyRbQNawF5U7jLXmounu0QNzGoMvYutwOJ0pzg
+         bYQaQ4r0/u8HMlc2JuiYVxbHaL64zsmYOwbZjoAJt9ls86MkAyY/VxBgfEksItqJfszv
+         54MA==
+X-Forwarded-Encrypted: i=1; AL+hErGEc4gbSxZhGbafaQCLouClj7sWqfzn96ofJq2nZLzedEo2JYHiRWgBaiMijUNjdWoXk4PpAIOtdQ==@kvack.org
+X-Gm-Message-State: AB4q+uEhbKS/gEHoaOTRPCBHCE2cTM5lQvVf2MmPTMwo7dnLPfpWW61w
+	3Ht8ANWsAfmllZ1ohyGnfG0rbYNEJRBX9hAoKHEKts1fEv51CCPnHENzXfhRtD88szc43J+IBaj
+	FfsEqsRfWUD9tw03hOVHtSSR0h4c+fUIQlQ==
+X-Gm-Gg: AZFdTZdyKuW0C/yOCWvoad3tISDCBhnAxfGtgkwoH4J0oyLgT6Ds8gFoclsK1tDU+ZU
+	znwuLY725iQGp0encDWDEERd8HSUQvMPDBTFUcqkfE7xPCYEPVqyhbzbl8eC23p82RDbfYIhxhY
+	WlDaV4eaUW59RxuZodb0Ero5IRVfs+gYasNF6YsyN3Sv061E3spcTEuGtzKJvbbrqON0iaXOJNU
+	o/IV1gdGS7mgM5LNF7O9wS+KPv+O4grI6AABYFDwZiZcW/SG4NNA+KxrxcJpJPHe/hZw43y96UQ
+	xTDzysw69D8f+eo2bLNOooyDdlsP2Mha9BWKiFEr87sC5Sp+M1Su1XXM8W0qmEyZ8mJ2uv/lDPj
+	8+e69qq5K0yd4CHTX78Rog8dTI7acjoKVmpRh7HIkAMYLzbMSR75gzwKVLQ==
+X-Received: by 2002:a05:6512:3c8c:b0:5c0:c5e:3d7 with SMTP id
+ 2adb3069b0e04-5c580a62711mr1504943e87.52.1797835278347; Sun, 20 Dec 2026
+ 22:41:18 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261215084216.426-1-kanchanapsridhar2026@gmail.com>
- <20261215084216.426-9-kanchanapsridhar2026@gmail.com> <sashiko-outbox-272553@kernel.org>
-In-Reply-To: <sashiko-outbox-272553@kernel.org>
+ <20261215084216.426-11-kanchanapsridhar2026@gmail.com> <sashiko-outbox-272555@kernel.org>
+In-Reply-To: <sashiko-outbox-272555@kernel.org>
 From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Date: Sun, 20 Dec 2026 22:40:58 -0800
-X-Gm-Features: Aa3M54rY9vnDFzOrMoWVCS6SGwbz5MvgL0xC9mEgZ_-QuicDbw_IhQ4637sQavg
-Message-ID: <CACpmpoc_uBqyiZdLMP1wiOiEQT7G-8C-hwrr5RHdkvEx1QyWcw@mail.gmail.com>
-Subject: Re: [PATCH v7 08/10] crypto: acomp - Add trivial segmentation wrapper
+Date: Sun, 20 Dec 2026 22:41:05 -0800
+X-Gm-Features: Aa3M54pSc-E4D52CjlCs5WUQFZqOrYRgVehHAcz8lf1rlsOOkFx8ws7zTER6nSg
+Message-ID: <CACpmpoe63+pA4cO+55SJ4YP3qtNanuK6Y4XKssieZRAchJbAoQ@mail.gmail.com>
+Subject: Re: [PATCH v7 10/10] mm: zswap: Batched zswap_compress() for storing
+ large folios in batches
 To: sashiko-reviews@lists.linux.dev
 Cc: hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, 
 	chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, 
@@ -128,18 +129,18 @@ Cc: hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com,
 	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: 5qorhf613yn65duqkaim441zgtkagpbx
-X-Rspam-User:
+X-Stat-Signature: 4dnr6xabrc7td6bmbw3rrrcaegh1xjrh
 X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
 	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: C814B20008
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797835272-507175
-X-HE-Meta: U2FsdGVkX1/mnk5WukKvOGGfgUFZP9BSBgGmyBB227tGkX0YG6LRtpx40c6FzRi5uLVwIP2CXj3v7o4cbRhLmhUodwWmT7ZM4V64FBjBPK7Sznw0/XUYM7mbSA32wXQBuSnpwJYh4Ki7X1TnAmEAZdVGVyZmtxz6jYD5dLYuPmYquoS7lO8qgyzQB5nCUjimunQZOXFSoi17oTC4wJhEz728f9R43Nve0CUQmV/FqjaEmMjDD31/ezjq7XlZYgc8hpZBFhakN1PidIQePfwf+H/DFRnx36frhr51Rphj0SECEFE35Sl9AcIzIJo5dcQdVAPGn4IG6EzUFbbzSpS+DiCxv7HhtSvPzrqhe4J3xkkrqtKVsklJgiR+11MatZCq2XushSdRTOfhy4Mh7DaXkSlIuwe30EQiQXwLcCWDb1nyDO9f8gYB5favMgexZNYZQsRMgyvDUlNVhzagotmgrFIH7+hSK5SL7lvDKYsXwS1UfsbvrwU1Gnl4G4xAARhCCe7nBaVJRV6I7H77lOf8siHCoHknjyBIZV1vc10EWmHlCIUxCCXwpRLYhmCd/4tdF4BS3U/dit7T6pKJ/lCT6IuuruyzkqGpSdgvvWUUoyX80D8rztZ0Q8lSXmJYji7Jf8KHs8fEHm6WSHOCzlhjkjuzkbPG5EcBJUX7c3p3d9k4s71ShbDfAhdtTMlDku+Y1u8l+k0tc/BCbXMMg2V306KkOB6t2uYXjeadiRpsjgkmpwZXguQjuXnzxzV0/DPfomITBbklaqiDLiys/VERndu0hGRGOdRif01IivFe++/PA9ciOMzRQTeUPN0yTh9L49rv2smTnR0U+fsYV7ymTW2nTm5PN/3Wm/4XJVmPodUGzxez3roGuqtjPVvef42toYYO3VTc7eHHtxt38iFOFaHvGtjpGixUVLNaIjW/jQYQaQQ/hKufKztLbXZy8CWIJie0/0HKXa3HBV6ziDo
- yh/dLwoZ
- Nl8wPExeEF8MDzrORd7yDwEIGmjIVki4uwGBVPaCP8ir35ylIuInD3B2cXNursqHdJzA0pmnbfQu3xNoGim8AMzKCv0/3HoAb6s7kNf3pRa5xHekpYLNydaeKpRhr+XGiEUZcHoCxsCfQ1yfhPWPQDspYB8zO4VW4RdEq8JA0kr7UOyEbfhhAoIMLA9lrMqPZz0g+J53hcRTcwEpE6bt5GOveaYmQRbPaayWKJVyhnbqE95lXmDLzteNPoJO/AZWzM18Ii5W0BVSJTfR/tHSOQ9vP4imwwseU8WIGWgwLtE9ywlY73kzXWEq7bEVWuIe7LYQiKkhqkamv9zMkB7TSk1MzOPknqYVJfgJ9boQRxtZ25oPEAam9fDds3g083cTqtyOjMP/INoHTmXhEfR5s3Q/QjWdoyq3+YxfmtH77n+avV228Rj92P8R7JLyP8WLPbr6izkfXQSXVM25ZmgfwRk/HAoLPaON5aJxVTES4TzqX5acblwT1zTSS4CqOO6a5FYgL/lvGb8ola5cQeUG3KO4uCnp2u1e29pMN073yUJxbehSCaPJzv67rdem20hqV/+ngwmSJRVAB849d8iTUZ0ss6La99IQ9a6YXBa5bbgD+T6Vb0/XoAsqc83ef7aUT5tMiQnYA0Otez4glrNg00dIJqYzLCby/dH/fFfDA8Gz/PBD+gcCA9wdvYyIle9MUef49jujHG4+PLVth3VBhLMZO1PxhFiSbUgPE
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 0CDA240003
+X-HE-Tag: 1797835279-844087
+X-HE-Meta: U2FsdGVkX1+uPxfd/h1a9grBU9cCU9BjO9JarWT1lw8Tbt0qQavKx/xnY0dBNNTYaNMNbLzRX/y5/uoWyndfoeC46h6ejjhiqyYbMMeuZReu6wnmFvPccC04PIKbi8G8OZUo03yyAjxAFfnZRZggb+uKc9CKECf3YmrVP2IOylaNs9SmFNcFrnktK0Qh3EtfMhoqLu06/7rADN4tnrh2PqFlLMqgwUNt4glPA+Nqp8sM5DdZ49V5deMGD/CKk2Tq/dio1LDiGM692iAqCC9tfc70xFg3EAMme55Dz+v5vnt26v71uifZBfLrejDP4bdSY335pgcY2gUutVNX8JVtuyUd/GMjR3mmai1hpi1B6SXQVjl3gXQdzIFNmDPKjR6YhGHwaXIxHldLx7p/E+AizwaEzW4j9mT5jYACEqw/dRGbozlc7nc6W1pAZoeF5RA6xqa/kJOLk6vNHex1i1gx8Rxq5uNn+TgKZdiJWSsN3tf6D36NFIP4vhP7sQOWF0O50ArTRTg3VcptMtlccEf7hqBa0819bUH7ATcGaOsJTICERtBSA4lq+G0fjFYupPVJGWACIRdn2btZ4PHy6AVvLNc79rFgvn6SuMFvfZJWMyJUDa+nhLJcdVpZ+zvySmTtT5bjOQJHUDLnbpCsTyWkTnvClcxkE13PDtFBl5MF8ANzo66gwA5v9lgrweU8gHmexdkF9dB81RVooTfrmlXfKU6mdTlYrMvFIHlxQsMwWZJodyDnVBjHb6UJQ4dazJRCEzp+5LvC1PznfE6nlUnzUW22cOt3oBKNmyoYqbOo5ypOo3q03NasREFP0Nota5B2ZO21DLNh8Qr+kRDeG9fWawIKHfg6J3/zfUF2F5YMHPl0v1wYQRUMK/ixBqRxIck1RAfoUY0f8ZcqoABaWBsYC0rzNDp6qTXxdFuOyt90AnIQUghIIYv/KhjtGyTj/XIkyy+yellu3WFPRYmKs2M
+ KdOW+CGy
+ zX6hD9JGlCwymOWy4ykelh2noBbuFGqm/ifsVhGpf5pGMIn2HewrFr+63w17WGGtpYJizaLkQQA6Jsru6obuK/JLIywczT+x90q55D/DYRRyAGZFHd+U6Xx3/Wb1Ail2vlcYliwmdCoff8EpYj5z4fqVLv1O34zmnjjNNU5TiV/srZ3M2YEQMEqj5zPqW+Ew0VngE19jrXc2J2J3HO2n90RaPEsJy+RxE6gzFqVp8Ij15v4IfV/WzsbV0AEXKwjwgLoavHr1V46cBTo8p1kLaKFV5DQ4fysvZIdqOolgpCGvLmrUtPJkEYt/pmISjqWezGXsuggFUlATe6Glg+QLEKnl1TpQ2Kr8KCudBSHN2xeMnOa9nn9Zl/wjSSveLbcH5K+xEG+Itw1RAekX+VWSrJsbjXUxugeali/1m3ZX49Dljv5YPiEonPv3CaQpXxKHTQ/NJ+B5duWlNSrBnncwHB1jVSUpRtjMWwui0yWfZCmM3+pa6P1zw13qyr01NJkxYcZNH9YuCv7Fx8vEb7D1+eA8mDnf6DFN83Ts3pfN5Rupgtu40UTJxcUniopt704ER8XptGOz8/aV/a/CbsNifp1boTVpwsLByDb7S4kWLpHqMegKF7fWLbo9/Qh3alEDZzXunpz/SdIzjokyS0p2WNlRMFxA9p8ZhiQt4e1UONLdAB8sf6BfBfz9ZjsvTBcKLTn4q/orfe33DIYGBhTY9OShfLxkRjcbOUkFL5A+plon03Yk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,117 +151,228 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 On Wed, Dec 16, 2026 at 12:43=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
 >
-> Thank you for your contribution! Sashiko AI review found 2 potential
+> Thank you for your contribution! Sashiko AI review found 4 potential
 > issues to consider:
-> - [Medium] crypto: acomp: crypto_acomp_decompress() bypasses unit_size
->   -ENOSYS check
-> - [Low] crypto: acomp: unreachable unit_size check in
->   crypto_acomp_compress()
+> - [Medium] mm: zswap: unconditional 4x per-CPU buffer alloc in
+>   zswap_cpu_comp_prepare()
+> - [Medium] mm: zswap: holding comp_ctx mutex across 4-page batch in
+>   zswap_store_pages()
+> - [Medium] mm: zswap: unresolved maintainer Nacked-by on batched
+>   zswap_compress()
+> - [Low] mm: zswap: commit message contradicts struct zswap_comp_ctx and
+>   prior commits
 > --
 >
-> commit 2b30fa9a0bdf87b494e6352d867b6ffb81e41e06
+> commit 00e8ad75811c7554f6a00feab8113f3824291c73
 > Author: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 >
-> crypto: acomp - Add trivial segmentation wrapper
+> mm: zswap: Batched zswap_compress() for storing large folios in batches
 >
-> This commit adds a single-segment compression wrapper to crypto_acomp so
-> existing algorithms can handle unit_size requests and return the compress=
-ed
-> length or error via req->dst->length, and marks the hot-path helpers
-> __always_inline.
+> This commit replaces per-page compression in zswap_store_pages() with a
+> two-phase batched zswap_compress() that compresses pages into per-CPU
+> scatterlists and destination buffers before storing them into zsmalloc vi=
+a
+> zswap_update_entries().
 >
-> > diff --git a/crypto/acompress.c b/crypto/acompress.c
-> > index c8b4b8589769e..48826c4f7e182 100644
-> > --- a/crypto/acompress.c
-> > +++ b/crypto/acompress.c
->
-> [ ... ]
->
-> > @@ -279,10 +287,37 @@ int crypto_acomp_compress(struct acomp_req *req)
+> > As noted in previous commits in this series, ZSWAP_MAX_BATCH_SIZE
+> > per-CPU compression buffers are available for sequential and batching
+> > compression algorithms.
 >
 > [ ... ]
 >
-> > +     if (unlikely(req->unit_size && acomp_request_isvirt(req)))
-> > +             return -EINVAL;
-> > +
-> >       if (acomp_req_on_stack(req) && acomp_is_async(tfm))
-> >               return -EAGAIN;
-> > +
-> > +     if (req->unit_size && acomp_request_issg(req)) {
-> > +             if (crypto_acomp_req_seg(tfm))
-> > +                     return tfm->compress(req);
-> > +
-> > +             if (unlikely(req->slen > req->unit_size))
-> > +                     return -ENOSYS;
-> > +
-> > +             return acomp_do_req_chain(req, true);
-> > +     }
-> > +
-> > +     if (unlikely(req->unit_size && (req->slen > req->unit_size)))
-> > +             return -ENOSYS;
+> > When the first phase finishes, the compressed buffers and compressed
+> > lengths for the batch are available in the acomp_ctx->comp.sg_table->sg=
+l
+> > scatterlists.
+> >
+> > In the second phase of zswap_compress(), a new zswap_update_entries()
+> > iterates through the (up to) ZSWAP_MAX_BATCH_SIZE SG lists in
+> > acomp_ctx->comp.sg_table->sgl, allocates zsmalloc memory and copies all
+> > compressed buffers to the compressed pool.
 >
 > [Severity: Low]
-> Can the second req->slen > req->unit_size check ever be reached?
+> Do these commit message descriptions match the code and earlier patches i=
+n
+> the series?
+>
+> struct zswap_comp_ctx has no sg_table field; it embeds
+> sgl[ZSWAP_MAX_BATCH_SIZE] and buffers[ZSWAP_MAX_BATCH_SIZE] directly, and
+> zswap_update_entries() indexes comp_ctx->sgl and comp_ctx->buffers.
+>
+> Also, no earlier patch in this series allocated multiple per-CPU buffers;
+> this commit replaces u8 *buffer with u8 *buffers[ZSWAP_MAX_BATCH_SIZE], a=
+nd
+> commit "crypto: acomp - Add API to get a compression algorithm's batch-si=
+ze"
+> states that zswap uses the minimum of zswap limits and the compressor's m=
+ax
+> batch_size to allocate batching resources.
 
-This cannot be definitively ruled out, hence, if Herbert is Ok with
-it, I think it is a good idea to preserve this check so it acts as a
-guard before the code falls through to tfm->compress() or
-acomp_do_req_chain().
+Thanks for the catch! I have updated the commit log to be accurate.
 
 >
-> acomp_request_issg() is the boolean complement of acomp_request_isvirt(),=
- so
-> after the -EINVAL check passes, any non-zero req->unit_size always enters
-> the preceding block and returns.  That makes the acomp_request_issg() che=
-ck
-> there redundant and the following -ENOSYS check dead code.
+> > diff --git a/mm/zswap.c b/mm/zswap.c
+> > index b456ff12cecf4..c0073a3569c0f 100644
+> > --- a/mm/zswap.c
+> > +++ b/mm/zswap.c
 >
 > [ ... ]
 >
-> > @@ -293,8 +328,13 @@ int crypto_acomp_decompress(struct acomp_req *req)
+> > @@ -898,10 +918,37 @@ static int zswap_cpu_comp_prepare(unsigned int cp=
+u, struct hlist_node *node)
+> >               goto fail;
+> >       }
 > >
-> >       if (acomp_req_on_stack(req) && acomp_is_async(tfm))
-> >               return -EAGAIN;
+> > +     /*
+> > +      * Constrain the crypto algorithm's batch size by ZSWAP_MAX_BATCH=
+_SIZE,
+> > +      * store this in the per-CPU zswap_comp_ctx's @compr_batch_size.
+> > +      */
+> > +     acomp_ctx->comp.compr_batch_size =3D min(ZSWAP_MAX_BATCH_SIZE,
+> > +                                            crypto_acomp_batch_size(ac=
+omp_ctx->acomp));
 > > +
-> >       if (crypto_acomp_req_virt(tfm) || acomp_request_issg(req))
-> > -             return crypto_acomp_reqtfm(req)->decompress(req);
-> > +             return tfm->decompress(req);
-> > +
-> > +     if (unlikely(req->unit_size))
-> > +             return -ENOSYS;
-> > +
-> >       return acomp_do_req_chain(req, false);
+> >       ret =3D zswap_acomp_req_init(&acomp_ctx->comp.areq, acomp_ctx->ac=
+omp);
+> >       if (ret)
+> >               goto req_fail;
+> >
+> > +     /*
+> > +      * Allocate ZSWAP_MAX_BATCH_SIZE dst buffers for all compressors.
+> > +      */
+> > +     for (i =3D 0; i < ZSWAP_MAX_BATCH_SIZE; ++i) {
+> > +             acomp_ctx->comp.buffers[i] =3D kmalloc_node(PAGE_SIZE, GF=
+P_KERNEL, nid);
+> > +             if (!acomp_ctx->comp.buffers[i]) {
+> > +                     ret =3D -ENOMEM;
+> > +                     goto fail;
+> > +             }
+> > +     }
 >
 > [Severity: Medium]
-> Does the early return for crypto_acomp_req_virt() and acomp_request_issg(=
-)
-> bypass the req->unit_size check?
+> Should zswap_cpu_comp_prepare() allocate destination buffers according to
+> compr_batch_size rather than unconditionally allocating ZSWAP_MAX_BATCH_S=
+IZE
+> buffers for every compressor?
 >
-> Segmented decompression uses scatterlists, so a multi-segment request
-> (req->dlen > req->unit_size) on an algorithm without CRYPTO_ALG_REQ_SEG
-> silently runs through tfm->decompress() as a single unsegmented stream
-> instead of returning -ENOSYS.
+> No in-tree crypto compressor currently sets alg->batch_size > 1, so
+> crypto_acomp_batch_size() returns 1 for all in-tree configurations.
+> Allocating four PAGE_SIZE buffers per online CPU per pool quadruples
+> permanent per-CPU buffer memory (+12 KiB/CPU on 4K pages, +192 KiB/CPU on
+> 64K pages, kept for the lifetime of the pool) and expands
+> struct crypto_acomp_ctx per possible CPU.
+
+The idea behind processing ZSWAP_MAX_BATCH_SIZE pages in large folios
+as a batch is to save latency, as the data shows.
+
 >
-> Virtual-buffer requests with non-zero req->unit_size also silently execut=
+> For order-0 folios, the two-phase loop and per-call
+> sg_mark_end()/sg_unmark_end() also add overhead without batching benefit,
+> regressing 4K zswap_store() latency across all percentiles in the benchma=
+rk
+> above (29.203 to 29.345 us average).
+
+Although there is a slight impact on zswap_store() latency of order-0
+folio with batch compression, the overall zswap_store() latency for
+both, PMD and order-0 folios improves wrt mm-unstable. The minor
+order-0 folio latency impact of zswap_compress() can be more than
+recovered when this batch compression framework is used for reclaiming
+a batch of folios from shrink_folio_list().
+
+>
+> [ ... ]
+>
+> > @@ -918,88 +965,228 @@ static int zswap_cpu_comp_prepare(unsigned int c=
+pu, struct hlist_node *node)
+>
+> [ ... ]
+>
+> > +static bool zswap_compress(struct zswap_store_context *zc)
+> > +{
+> > +     u8 nr_batch_pages, batch_start, comp_batch_iter;
+> > +     struct scatterlist *sg, *dst_sg;
+> > +     bool dlen_err, last_sg;
+> > +     unsigned int slen;
+> > +     int err, dlen;
+>
+> [Severity: Medium]
+> As reported by Yosry Ahmed on v6 [1], there is an unresolved Nacked-by fr=
+om
+> a zswap maintainer on this batched zswap_compress() architecture.
+>
+> This version keeps the same two-phase batched compression path and
+> unconditional per-CPU buffer allocation even though no in-tree compressor
+> sets alg->batch_size > 1, while the ZSTD sys time and throughput deltas
+> remain within the reported CoV alongside a 4K folio latency regression.  =
+Has
+> this objection been resolved before proceeding?
+
+I don't believe the ZSTD Sys time and Throughput improvements are
+noise/variance. Please note that these improvements are seen
+consistently across 10 runs of usemem30 reading the Silesia
+compression dataset under 100% memory over-commit, hence represent a
+lower-bound on improvements that can be expected with real-world
+workloads.
+
+>
+> [ ... ]
+>
+> > @@ -1728,11 +1915,19 @@ static bool zswap_store_pages(struct zswap_stor=
+e_context *zc,
+> >
+> >       zswap_init_entries(zc, pool, objcg);
+> >
+> > -     for (i =3D 0; i < zc->nr_pages; ++i) {
+> > -             if (!zswap_compress(zc->folio, zc->folio_start + i,
+> > -                                 zc->entries[i], pool))
+> > -                     goto store_pages_failed;
+> > -     }
+> > +     /*
+> > +      * Locking the comp_ctx mutex once per store batch results in bet=
+ter
+> > +      * performance as compared to locking per compress batch.
+> > +      */
+> > +     zc->comp_ctx =3D &raw_cpu_ptr(pool->acomp_ctx)->comp;
+> > +     mutex_lock(&zc->comp_ctx->areq.mutex);
+> > +
+> > +     ret =3D zswap_compress(zc);
+> > +
+> > +     mutex_unlock(&zc->comp_ctx->areq.mutex);
+>
+> [Severity: Medium]
+> Does holding comp_ctx->areq.mutex across the entire store batch regress
+> contention and reclaim tail latency for large folios?
+
+I have not seen any regression with usemem30 reading the Silesia
+compression dataset, only an improvement.
+
+>
+> Previously, each page re-sampled raw_cpu_ptr(pool->acomp_ctx) and held th=
 e
-> on CRYPTO_ALG_REQ_VIRT algorithms instead of returning -EINVAL as
-> crypto_acomp_compress() does.
+> mutex for a single compression and zs_store().  Now, for sequential
+> compressors (compr_batch_size =3D=3D 1), one mutex hold spans up to four
+> crypto_acomp_compress() calls plus four zs_store() calls in
+> zswap_update_entries().
+
+Please also note that zswap_compress() latency improves due to the
+compact crypto API for batching, which minimizes per-page SG list
+setup. This makes the mutex lock optimization viable, as demonstrated
+by the usemem30 Silesia experiments run at scale under stringent
+memory over-commit constraints.
+
 >
-> Note that zswap_acomp_req_init() sets req->unit_size =3D PAGE_SIZE on asy=
-nc
-> decompression requests, so hoisting an unconditional -ENOSYS check would
-> break async zswap; validate crypto_acomp_req_seg(), virtual buffers, and
-> req->dlen > req->unit_size here, or leave decomp.req->unit_size at 0.
-
-My understanding of Herbert's suggestion is to add an unconditional
-check in crypto_acomp_decompress() if req->unit_size is set because we
-don't support decompression batching as yet. zswap doesn't
-special-case for decomp.req for the same reason.
-
-
-
+> As noted in commit eb2cb0491cb0 ("mm: zswap: use separate compression and
+> decompression requests"), stores serialize on this mutex, so high-priorit=
+y
+> reclaiming tasks (direct reclaim or MADV_PAGEOUT) can stall up to 4x long=
+er
+> behind a running or preempted store, and a task that sleeps and migrates
+> stays pinned to the remote CPU's comp_ctx for the rest of the batch.
+>
+> [1] https://lore.kernel.org/r/CAO9r8zMbdO7_U_dBYCtYzP7W=3D+46cQEtT_31MKco=
+5VqD=3DYSTDw@mail.gmail.com
 >
 > --
 > Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215084216.42=
-6-1-kanchanapsridhar2026@gmail.com?part=3D8
+6-1-kanchanapsridhar2026@gmail.com?part=3D10
 
