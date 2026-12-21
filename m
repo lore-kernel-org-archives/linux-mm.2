@@ -1,138 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 63C6A606A659
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 18:07:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgtP10fV
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2343606EB0A
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 18:18:54 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 11D4C6B05B0; Mon, 21 Dec 2026 13:07:47 -0500 (EST)
+	id 3F7216B05B0; Mon, 21 Dec 2026 13:18:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0CD906B05B1; Mon, 21 Dec 2026 13:07:47 -0500 (EST)
+	id 380646B05B1; Mon, 21 Dec 2026 13:18:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id ED7136B05B2; Mon, 21 Dec 2026 13:07:46 -0500 (EST)
+	id 24E3A6B05B2; Mon, 21 Dec 2026 13:18:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id BA13F6B05B0
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 13:07:46 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 4B30641672
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:07:45 +0000 (UTC)
-X-FDA: 85568773290.06.D7471A3
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 1CB7CC001C
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:07:42 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mgtP10fV;
-	arc=pass ("kernel.org:s=arc20260519:i=1");
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of devnull+peder.bergan.gmail.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+peder.bergan.gmail.com@kernel.org
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797876463;
-	b=pJa1yvPOAMkDxEiUCqTb/YosF1XGl6yKgrTnkRBxkj4ACZ2FRoVUGauAqfy7CBt95oLGpG
-	nYaL51KD57bn0XZNKU7ghP+hTQAkJx9ANcqgEUMssGC5lnmBWtIXRy5ij0pp0riDZczbbc
-	QP+B3NG4gcp0NJ6FKGu+YpmDX3HT+44=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797876463;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	by kanga.kvack.org (Postfix) with ESMTP id E625E6B05B0
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 13:18:52 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 556C940ACF
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:18:52 +0000 (UTC)
+X-FDA: 85568801304.03.01FD538
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 9AB66120005
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:18:50 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=none;
+	dmarc=fail reason="SPF not aligned (relaxed)" header.from=appspotmail.com (policy=none);
+	spf=pass (imf29.hostedemail.com: domain of 3dW0pawkbAFYGMN8y992FyDD61.4CC492IG2F0CBH2BH.0CA@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com designates 209.85.167.197 as permitted sender) smtp.mailfrom=3dW0pawkbAFYGMN8y992FyDD61.4CC492IG2F0CBH2BH.0CA@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797877130;
+	b=hLuXeP6l/N6P+3/01DO1Afezy5WTQHiE+Gmo4nXjrcGe5WKjeJSGsWAx1KOA8gLrMUpXna
+	sH7DDfvp0JFdRbw41eLxB0oi3e9x3yXj22loBhUZOL1skePmtUsRAVBPp+LIipo+q6dG1j
+	19IZ7+if2Xeh2/8skFrrMyPdlI8BCB0=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797877130;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=x7sBYaZvv8qFh9Uiph9mILM/Nwrv7dJvER85x06FHks=;
-	b=gspu4vJykwxb68roPJG6xxT0vONvAlxUZaf1IhctM7TXQPLT8p5i2gMw13Vn67UIpX7O0g
-	1m6zqUUvtl0anOcJk30bOVonS+Y/TUJLj/V1UBxUSyfGSJ9ioUJJSaQHjoD4pzr4O731YF
-	UXvwiimsnEtRDYAT9Tjd6MwUAodYkFA=
-ARC-Authentication-Results: i=2;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mgtP10fV;
-	arc=pass ("kernel.org:s=arc20260519:i=1");
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of devnull+peder.bergan.gmail.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+peder.bergan.gmail.com@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8F74C60F9E;
-	Mon, 21 Dec 2026 18:07:42 +0000 (UTC)
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797876462;
-	b=E1r4oeaye4iwi2CVCTSGoHBTvvRtIzA6IT4E5O0XH4TYw0dJW71rpG+bHa1YrTaGvwg9
-	 d9eNQm/6reE09iwW7SVm+66VL8MgUQYgaWmBuHR0NYl3U7WzeEg9ZfHxMZrsHR8wBqInc
-	 mmw1cpmzhlxZfEy5Z3K/56zxrqK0jqxQh7sZpJQL/YmbM/NB1xsT1U0Pfo4QZgGCvQ8OS
-	 ui2UrsEz6qVQVdQE4FL5h/EEyQkw04t8dIYgEGu0Gjd8WbeIpfR3O0yHB0SVVF6E7pgSL
-	 LvQu1rP2bGGQrXP0HobahX+vHuHF7/iEEBpfAbHRWGLWQgMShJSetRydgs/JBMqB9Ww==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797876462;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=x7sBYaZvv8qFh9Uiph9mILM/Nwrv7dJvER85x06FHks=;
-	b=26566Hp+toH5PciJUMlferE5nF4lKnIxkgtTWoaCDz3B7OLD061QfKF60i1ji8qDvJPa
-	 AkyE+AwyVR6vvEaR/pFGme5530ZrfvE0qDwQusEbhLvlCHSYsdkppPqdKnAoc5q6ngbCe
-	 iGqV/eG6/X9qg51ZHr63jCBpJzsXhZAnA8C6790qzVg5sD9CWedGoPdjdeM9PGNFPYxgN
-	 H1EU9LQEkvYSr79l0N9gAHbIkoxFmLlylEnLWB+lGLkMqpo1t/clAgauiy1I6uyJFb0Ue
-	 Fb/8rZvnuBFkYCY+T6mBLZ0VsU5KHNXBvWxC8tywpuAf11bhA3WAdEQZL4VlS1h6OOw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CBE141F000D9;
-	Mon, 21 Dec 2026 18:07:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797876462;
-	bh=x7sBYaZvv8qFh9Uiph9mILM/Nwrv7dJvER85x06FHks=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=mgtP10fVAF+CD4EOCGugPQJGtD9XhNG+XVgbQXJsIY9demr6yD4rF9WAZSxSkvEv9
-	 x/zXlneYMpW8hhiT31fH0OTOc5mvNStG5jX4mtUtkRRXcvLa8+02tupHVQHUt5h2H+
-	 r1bxsTlDj6fk1/h+DElApKUVnMDMHC01Jqer99qTfO4ONan0t7o+0yzIdj9O2JzGWO
-	 gaNAArbUy6a1QauD57aZ3lBGB+3QVpQbgS/JRRXBReY4RgwQWAKAyKT/8eySJpQ3qc
-	 KQVOkfdEITjaDF7xISgiR9cZQcsF8MsQVithZQOMRHtEQMMbcXJG9OU6Yd5iYtR3DS
-	 U8ET50V5lVFrw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5EC68563E5;
-	Mon, 21 Dec 2026 18:07:41 +0000 (UTC)
-From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 19:07:33 +0100
-Subject: [PATCH] mm/readahead: skip read_pages() on cache hits with no
- pending I/O
+	 references; bh=hEjXbpKdiTGubuF4KladKZ+iKFwaYJgrurVNbW5RjcI=;
+	b=dx/qZckhv5AqFYa8KjZa+0kLcODNtB0jZSY14XKKIb6TpFz0FKAZ0JfBguJUhBz9dZttTe
+	u5JZ57tC5jBIe0Obuzfyrub3IqbhhsIbJPXpUnuuMVYeGFGzUreGZnKa8NMMVFZqzYh0oI
+	hOZSRF96RaBuXHQvwXnNVvCfFVDl2D0=
+ARC-Authentication-Results: i=1;
+	imf29.hostedemail.com;
+	dkim=none;
+	dmarc=fail reason="SPF not aligned (relaxed)" header.from=appspotmail.com (policy=none);
+	spf=pass (imf29.hostedemail.com: domain of 3dW0pawkbAFYGMN8y992FyDD61.4CC492IG2F0CBH2BH.0CA@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com designates 209.85.167.197 as permitted sender) smtp.mailfrom=3dW0pawkbAFYGMN8y992FyDD61.4CC492IG2F0CBH2BH.0CA@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4c7f887ac6bso6135707b6e.3
+        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:18:50 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797877110; x=1798481910;
+        h=content-transfer-encoding:content-type:to:from:subject:message-id
+         :date:mime-version:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hEjXbpKdiTGubuF4KladKZ+iKFwaYJgrurVNbW5RjcI=;
+        b=IK3qeN2Jw4TY8OZbOJtayOVfF6CVbPnVbJq7s6kg+4sxBoQWU7JaDQR7Y5L2WKBTXS
+         ZHBO3v68E+BvD2ETpnomFnVoVrrPoay1xX94SnVRyOhdTJ5WkvpASKFpis+LqG8wLqri
+         Rogealo+1fOjdIU8vMwcnld1vMsvHaK7oCH0/2Xja58M9cmvyrUHimVE8fbyyK79FRAg
+         ap3ALL9gZB6awLiQbNgH7t4cE9dLacZSA570cbO5P7xwR3zAzTdT6jAFjAe9lUPc78lg
+         W3cd1e2sm2QlidqEhO7M9K2QhFT4mnbi1MfYplew93heE/FTJzLGbj0aiCmhNlE+6Q3P
+         x/mQ==
+X-Forwarded-Encrypted: i=1; AL+hErGMChfFVEFM2Sr2kywgTTV25yQ3vahlSdXNlbvCu7aR78j6qKhUbpVTk9PbEhoLPc0fuhPPAtXMhg==@kvack.org
+X-Gm-Message-State: AB4q+uHurrPwMzgiV7HworC/RJC8GbYdsMkV/ZmUGspLRy4yOffFlHbZ
+	ZxxP0vXh3zeuxXLrl9MAr1QTHQ010vWSnBGLDQcY2drJamXnmfgPe03mQ2/F9g04flDT+a4YTFN
+	sUcC7jAuPZhuobK6rM3p8GX6pNbpN6VYufIR+qWp3Egb7ddvWQIN03JFCxUg=
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-perf-readahead-empty-batch-v1-1-70940599ad55@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAORqKWsC/yWNwQrDIBBEfyXsuUvV0BT6K6UHNWu1oJXVhJaQf
- 6+ml4E3DG82KMSBCtyGDZjWUMI7NZCnAazX6UkY5saghJqkUhIzsUMmPWvfAinm+kWjq/U4KjJ
- iupjraAU0QWZy4XPI748/l8W8yNZu7AujC6FhnazvVcfz6grGePzAvv8A6FtJnqEAAAA=
-X-Change-ID: 20261221-perf-readahead-empty-batch-32eb065b73c0
-To: "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
- Jan Kara <jack@suse.cz>, Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797876461; l=2655;
- i=peder.bergan@gmail.com; s=kernel-contributions;
- h=from:subject:message-id;
- bh=2C20SLVKKqpTXsA/1TJoEfQF1GIOuV4NtUIP8VsEnS8=;
- b=VQJBAT21Wj5mqQlvu32vOkBj9JFOf9Di4Y629qwM36Ye9FwoFnMjEh1Qm1957lvnLATSmkQ7N
- H45km5lDN5mCHU5eqW9+hMDyKIHMNagiK6AoCgNQ5pm+EnROlxdUjYR
-X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
- pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
-X-Endpoint-Received: by B4 Relay for
- peder.bergan@gmail.com/kernel-contributions with auth_id=1395
-X-Original-From: Peder Bergan <peder.bergan@gmail.com>
-Reply-To: peder.bergan@gmail.com
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 1CB7CC001C
-X-Stat-Signature: ndxq9gwi1hrp8zik1y4myjomikae33qh
+X-Received: by 2002:a05:6809:8:10b0:586:85aa:f252 with SMTP id
+ 5614622812f47-58685aafa62mr3150035b6e.27.1797877109687; Mon, 21 Dec 2026
+ 10:18:29 -0800 (PST)
+Date: Mon, 21 Dec 2026 10:18:29 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b296d75.730ae3bf.1c51ce.001e.GAE@google.com>
+Subject: [syzbot] [mm?] [kasan?] BUG: workqueue lockup in vhci_open_timeout
+From: syzbot <syzbot+85c88e0fc446e93ef45a@syzkaller.appspotmail.com>
+To: kasan-dev@googlegroups.com, kees@kernel.org, linux-kernel@vger.kernel.org, 
+	linux-mm@kvack.org, luto@kernel.org, peterz@infradead.org, 
+	syzkaller-bugs@googlegroups.com, tglx@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797876462-536852
-X-HE-Meta: U2FsdGVkX19vv2Z7QbeVEI2fQNSg4rdNr7OZIbu7AhtgbhKIYeRf/UUW6icUvSBgxsmkdQ4TAJm1Mt28/dIeS45QAJzKKVa9FrPyDY+Q87aJ5jZJjHPHwAa9SgYFsJjDwZ1s17Zra5ZyUxneJueFtn7njmg9KJ4ZeqL4es/XtVdkgGbTpAtEcqpCTgQaixvX4AQP1fNb/1fC52PRsj73zKz6uBSSUvBX0ushZj2bDcVqUy2OE1+w1lNQFGM+v8YO8V23/CQI+nhx1TvBscxaHf6QWCxGyfxzr3vU0927sc3andX4spIn68u1JkDK2fAC4IG7yAH8zMuwHpEorB6Ak9eheKFLf7+OfiDvz/6/JO+b0rJrZO8piZ9z/wCLwuLaCard3Ofai70e1/rGFCIF+wPj9ipoKt78RIEoQY3sDxAUfoXF/Ae209qHQUogumPp/t0THI6ZdRmJNDFP7dG0gKcK/WVkK6w1S69m7X3JIvVeVnNnxl1/4rWBY7py59tb3zohF/clwVjVy2G4Rjmmu2Gic680ob+yK42GHBQNW9CE8lZtdM/rA3x2VlfDgv0lgjNju1JGnyx81Sh7RAvleQWshY6fFTAjGAsceRHVyovigCp27tKVxpHPI3wrY/ckUP3nN/cPJjCqgcN62AAZvIr1QIwRVvW+y1+o8kjKlxzs9YPA7m5nfG4cH/P15qZ/6NpnVnIk2wVPqvY7VEAxdJEAtHIE6OweglapEtwZ0dOYuQwzVg6ddkLQepnfc0Vbm79Vmo+/SoF7FOZAIiklgi1ILOsRPQQIq2JjS0QA+6qrsd+ZEHrB7MyqJLBOC1uZszvdyljvzLlsbSWu/r+i4Cs/hJ5zfM6iYzZhbTnCN8dqoq5YiJIYSxG7Uyq/+v7PIsO1YsRmTYrcr88ryPWLNC1Y+XAYOPkKVPdJWh3g1AzEliy0+6F6XO3zSA12hKsV5TNGTDoweH9s+wx4ox7
- TBt7r4ob
- UFKbIRx0r2K0z1C8PD36obar6xb5Q9/l8CkEobxiHAeYBBdnR1SD91NwONTDOVUyErUBz0qBuggemdciUzHTWGE7z22pF9Oc6vYG9vALr0+1xRzxZg6ywT3+xYelCZVF/AgLPE6KPCDgyQc3hJJUBxvf9OkRMSmteb8hfImp/E5FbkbJTD30EaXraqryd/kYy2LGsHE3SbT+m7As5dqTBAuOrTEfL5WWkbu15uVWDqXzPjzdks/8ZC2VdUMcZPssdEepNRH1kbPbiDCgPyYEhRbsKpZQuwotDeDJ2QiGK9hXa3xp3+e6Kz7u/vuWFmjg4x905M4K0ZEtSajmm8RDZczxZotaL3SufUa5KEfNas4Sx+KKMxH+9j+muxc9z4hEIKUjUh+6ZF2GEygDH1hSmxUrZKDL9xPyNjRseYR0AtCirFy445qUYp21CrDkZ3Vf2NNlzy7IF1ckh+S5z7BxQ0P7Luu5qIaKqetRV8bwHy6IJp5ilq/IlOUmZMrzj6Sf50W6oCLt1wZ9YW93rVX3DV9qSKjx9AW6FljAiLHG+Vtbtv8mRvChZAKne4XBEl55VSl4zsBk7lLozkwnYxg233VpRdJ9VS56Zj2nAOs+6rkcUqRJzOmjKravO8oWOlzNx9PdzTP6Fwe8X/tPJqgMZXXjne4EtsrctaeqNRXDnAIfwblYe0YQBlaMsSK43tO20AoWK0Z153/Th8EnnnaFiasst3kYZW68XcrlVf+uxfNB5VBo8Zs5fbJ0wRbmo5x/dDlZeWX6Af8+JmsZqUZYbQZnbZViC91PfxPuOwF7otxD7gvuWZzsEIhdKXgLAowznGn9Nvoe0LiCSHPlnSGBn03VE4jPDpecVBH4igwTQJWl/6BWniycJKtZSpusaktEpgmN7+R+iFJGZ2gwl10cMLWkk+57me8b7exFzvJThYGYvwpwcDyZ2EF7LTBvlWG9wG0lm5Qh2ysO+SCK9oiDSWFFbErqq
- aqBjQ4tX
- E6kPDAnlkUQ=
+X-Stat-Signature: bii6rz79yxwbofo37gce9sbkqai81fdo
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,FROM_LOCAL_HEX,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 9AB66120005
+X-HE-Tag: 1797877130-252918
+X-HE-Meta: U2FsdGVkX18MzY1qfsn4483lpIjLsjKudhN1/SIttrD1bp24fha/1ZSMs8mljjvj3dk4dQEwscHeh5LjH62J9hFI2MHieb1BRZ04Bs+Y82evomw7fCTIPnZjPb2CHdGtiRHjNit4OqVIHMqCSjnHpnTqehbj/2Ch3M/3A3plkdvBpNZmhK0YwXFdkwCPPhTkZ/UoZH0UFaugIXtMTUamPjA825CQqYCbsa/azwfGHCT3OdHKtXdg78iHOhQr9sBBUJ86D40fGEEkwGsCufMfTJ8lWZNV94mq9gLt5rw5qQGtlKO4mmVHdOlJCSSNfy03BN7IOzB+altr5oV7Jl+ddPn3xw1xA9srkoWjlT4M6qv7/6ew9itA6ApuAB8pw6X3dtLgQbi8sDbD4gFwCfOcDz0nH3wk1zZt52I8oH8D60/Q6QSc6DQB+bCTs387+6AARqNjM+gqN6VAAmBlYiCjqB4eEv2MusNBGZB9aLZ1LklYu+13g+0X6klDNk6V98nQS4z3Tx7eVQ8RQ0DTOa3TXQzmOmp30ghhff0EErdqYgjeUBAsRKUO0X0DEAGuVjduOnQ8Bbr+dxPnJHPFqAC+i6uQA1YC/tWRLg/fq/lyVB3+Fq99YuSflObazzGUydu7kr257gxVBQ2Ov76g/H54yfopZgMYHU6DcEA9z/FZ9IVs6mYFerQ9qpslmPH1hXVk0kP7vfN4Ew+n0UEm7m1lajGYSBfr9xTWRYwCtDB1n179IGTdOXp6JbpPYNYx63OfeU7RwHZNcp0m75C0eGV+aKykITUYhrnL8X/Ka55Gk4g66KNUBkXQ0S4Z6+uEOyLFEO3EX9DXvFmM2qLoXPV1FYVdW+y6dP8Zsj4Noj8htZx3iZrHQ219Eumyivk0TtOmXEH5jloEAnn2Ix+YSAFtIGvtsRs8slyW3RSo9bsBhn1x05/qwyGdHxOrax9Dw841wViZZ+rNwuIVJuQJSkZ
+ YK8f8Lhq
+ zbLqZt2vw7+SD5IdHN/ZHme1s5b8qd4gRa28eiwmnA6nWOfVtHoFxnW29Ec3vCS44rpaSG6pbCSnVa+7S5pmPrEbxGFbTkZFsjqtgi/bA+oBUZwLz6Bi/Ag3SINuY9cunUerRB9rucc4hXDhSAW6RH3xJi2XAnQPshUY6Khu3F8UsRUwnPRPLuGNnjT4ZXrQBh6vdaiR1i271sgpOz1gpLYJqPvfdlSBDXEaAB+KdUkHqy+ZlmzLiKpwQwoqNajlBa9nl5hBOCvjIckBNGp7iNOLnQt9VZNkYN+JEVpYv01B1JvslrUfySbfi/MgL8g0CV6czGjnOHnPEtRUDH/XjpayTHFjafp9RxHLmuj6i9F9a5KYQYcDkkeNM4IAdcNJDvs2h1qyQga9a7mV7YO4/DNHf0aEdommwj81aOm8MOn1bJ1EAqAUVRhOJ1CgQnJLBcZu+5Vk8LC9G2N5CTWK5fu8FvCdPFkKwnqjXnqHQm/YeDTDw8EVsBcJyuBsXR8jClAPPejQDe2G5r6jjPhTZ9UkTWfzU8DSdKcsD7/qqIX02FCEiQ4pz4dmCyUmfpCdzZ+Hs25yW/wxEgacurm9oazG9TNb8CKwzG2povmSzcV+821Ov0yQAtgyu9kuf+BBIHtF0oGrPFlcpr1TOepfI+5XizVRvo8VPV8h7988nqy9Ngtxbft/AWddKhW+EljoorOy3maO1rLQFbHMEoRJhdU5sZotgeL9ZQ9pgWu7Nw11ZM7d0bSIQbmNz7WFDjXwZOIdMIEMrklK1WIbeZEWk3YSbtBTaCG7DplxxZ2Erg69Gn/aPn4Io3xpkxVFuRwpmNdj8jhggYmr7xyFUns4KTWQVUmxB0ak6NCneiTzPy8v9zJZTGF2f/hBzvHoXSLCTw80J4bdM0OLP9d2nNnhd/dOuq3Ewgxq9VPl/lsr0UHqKxJGRa3dKqNhXU6x68dhcF81RXbOLaafaFGXbG0sNab4N8m7U
+ TC/61gD+
+ frtfPsG2w//2GJ0QAZzSyU8t/60b8kl30TeElCD7A7Dc57UUXowHT9QG4iVW9jAnm67WISLlALzF0ozdMN8Wc24r8R5BgJt4ZxHqdSBGzJsjlzGfobSwyVkK20vNd3J8/8dgIRK2tFiE5qf1/BmZLksEdCrZJ5K6OputOw5qhHLjEgegScm977calAPXUGmZszZEUPagUXviZags9IfU7Zz06bMIJQBko6c/GC/kd9buJYW7di5RBIK/0yqMKVDYBg1lzFoUqcBRuVeadXThCkZPewE/DVgzegbnQCXX2mOUE8Wq5PciUSNQL03WIJbifUVsEWKh4fnzgXI8HBc1EXeLcDFcr6pmC0D+HTKq0Hul2wc2aiDAme/O9fN3nyfCT5pyhj+2NkR+/Gp1x4iJeA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -141,73 +98,222 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Peder Bergan <peder.bergan@gmail.com>
+Hello,
 
-On a cache hit, page_cache_ra_unbounded() calls read_pages() to
-submit any folios accumulated before the hit. For a run of cached
-pages, only the first hit can have anything to submit.
+syzbot found the following issue on:
 
-read_pages() already returns early for an empty batch, but both GCC
-and Clang kept it out of line and set up its stack frame before
-checking the count. Check readahead_count() at the cache hit too.
-This avoids 32 empty calls in the loop for a fully cached 128 KiB
-request with 4 KiB folios.
+HEAD commit:    9c9253b2eda8 Merge branch 'for-next/core' into for-kernelci
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux=
+.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=3D10d1c14b580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=3D17a56a55036ef4a=
+c
+dashboard link: https://syzkaller.appspot.com/bug?extid=3D85c88e0fc446e93ef=
+45a
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+userspace arch: arm64
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=3D13509687580000
 
-I timed repeated POSIX_FADV_WILLNEED calls on a fully cached ext4
-file in x86-64 KVM guests on a Ryzen 7 9800X3D. Median reductions in
-elapsed time per call across paired boots were
+AI-generated root cause summary:
+wq_watchdog_timer_fn() reported a 37-second workqueue lockup on CPU 0's per=
+-CPU
+pool (pool 2) while kworker/0:7 (pid 5509) was in-flight in vhci_open_timeo=
+ut()
+in TASK_RUNNING state without updating pool->last_progress_ts. The worker's
+stack shows it was preempted at preempt_schedule() upon pcp_spin_unlock() i=
+n
+free_frozen_page_commit() while freeing quarantined slab objects inside
+kasan_quarantine_reduce(), rather than being deadlocked in vhci/Bluetooth c=
+ode.
+Because the worker remained TASK_RUNNING, wq_worker_sleeping() was not call=
+ed to
+decrement pool->nr_running, and other pools across both CPUs simultaneously
+showed 20-42s in-flight delays across 26+ unrelated workers. The exact caus=
+e of
+the CPU starvation/stall (whether extreme CPU contention with KASAN/page_ow=
+ner
+overhead or a host/VM pause on arm64 where kvm_check_and_clear_guest_paused=
+() is
+a stub) is inconclusive from the report because show_cpu_pool_busy_workers(=
+)
+skips trigger_single_cpu_backtrace() when a busy worker is TASK_RUNNING.
 
-                         128 KiB     2 MiB
-  GCC 16.2                 16.6%     18.0%
-  Clang 23.1               11.2%     16.8%
-  Clang 23.1 ThinLTO        4.7%     11.5%
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=3D85c88e0fc=
+446e93ef45a
 
-With GCC the median time per 128 KiB call fell from 203 to 170 ns.
-A hit that does flush a batch now tests the count twice. In a
-follow-up test with 64-page requests, alternating cached and missing
-pages took 0.4% longer on ext4 with Clang. A cached second half took
-0.7% longer on ext2 with Clang ThinLTO.
+IMPORTANT: if you fix the issue, please add the following tag to the commit=
+:
+Reported-by: syzbot+85c88e0fc446e93ef45a@syzkaller.appspotmail.com
 
-Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
+BUG: workqueue lockup - pool cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 stuck f=
+or 50s!
+BUG: workqueue lockup - pool cpus=3D0 node=3D0 flags=3D0x0 nice=3D-20 stuck=
+ for 48s!
+Showing busy workqueues and worker pools:
+workqueue events: flags=3D0x100
+  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D409 refcnt=3D410
+    in-flight: 4863:vhci_open_timeout for 50s ,10:request_firmware_work_fun=
+c for 87s
+    pending: 14*vhci_open_timeout, rfkill_sync_work, rfkill_global_led_trig=
+ger_worker, rht_deferred_worker, 8*rfkill_sync_work, drm_fb_helper_damage_w=
+ork, 36*rfkill_sync_work, 340*vhci_open_timeout, 2*nsim_dev_hwstats_traffic=
+_work, vmstat_shepherd, free_obj_work, psi_avgs_work
+workqueue mm_percpu_wq: flags=3D0x108
+  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D1 refcnt=3D2
+    pending: vmstat_update
+workqueue kblockd: flags=3D0x118
+  pwq 3: cpus=3D0 node=3D0 flags=3D0x0 nice=3D-20 active=3D1 refcnt=3D2
+    pending: blk_mq_timeout_work
+pool 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 hung=3D50s workers=3D7 idle:=
+ 880 4901 11 5118 4327
+Showing backtraces of busy workers in stalled worker pools:
+pool 2:
+task:kworker/0:4     state:R  running task     stack:0     pid:4863  tgid:4=
+863  ppid:2      task_flags:0x4208060 flags:0x00000010
+Workqueue: events vhci_open_timeout
+Call trace:
+ __switch_to+0x2b4/0x6e4 arch/arm64/kernel/process.c:792 (T)
+ context_switch kernel/sched/core.c:5615 [inline]
+ __schedule+0x13a0/0x2bd4 kernel/sched/core.c:7437
+ preempt_schedule_irq+0x74/0x174 kernel/sched/core.c:7717
+ irqentry_exit_cond_resched+0x30/0x40 kernel/entry/common.c:145
+ irqentry_exit_to_kernel_mode_preempt+0x44/0x54 include/linux/irq-entry-com=
+mon.h:453
+ arm64_exit_to_kernel_mode_preempt+0x1c/0x38 arch/arm64/kernel/entry-common=
+.c:108
+ __el1_irq arch/arm64/kernel/entry-common.c:572 [inline]
+ el1_interrupt+0x4c/0x60 arch/arm64/kernel/entry-common.c:582
+ el1h_64_irq_handler+0x18/0x24 arch/arm64/kernel/entry-common.c:587
+ el1h_64_irq+0x78/0x7c arch/arm64/kernel/entry.S:602
+ __daif_local_irq_restore arch/arm64/include/asm/irqflags.h:175 [inline] (P=
+)
+ arch_local_irq_restore arch/arm64/include/asm/irqflags.h:195 [inline] (P)
+ kasan_quarantine_put+0xc0/0x1c4 mm/kasan/quarantine.c:234 (P)
+ __kasan_slab_free+0xa8/0xc0 mm/kasan/common.c:309
+ kasan_slab_free include/linux/kasan.h:239 [inline]
+ slab_free_hook mm/slub.c:2780 [inline]
+ slab_free mm/slub.c:6637 [inline]
+ kfree+0x18c/0x65c mm/slub.c:6930
+ free_cpumask_var+0x20/0x30 lib/cpumask.c:65
+ free_workqueue_attrs+0x48/0x88 kernel/workqueue.c:5010
+ alloc_and_link_pwqs kernel/workqueue.c:5985 [inline]
+ __alloc_workqueue+0xbc8/0x121c kernel/workqueue.c:6232
+ alloc_workqueue_va+0x5c/0x138 kernel/workqueue.c:6282
+ alloc_workqueue_noprof+0xe0/0x130 kernel/workqueue.c:6298
+ hci_register_dev+0x20c/0x8ac net/bluetooth/hci_core.c:2662
+ __vhci_create_device drivers/bluetooth/hci_vhci.c:465 [inline]
+ vhci_create_device+0x328/0x624 drivers/bluetooth/hci_vhci.c:493
+ vhci_open_timeout+0x24/0x34 drivers/bluetooth/hci_vhci.c:653
+ process_one_work kernel/workqueue.c:3497 [inline]
+ process_scheduled_works+0x928/0x125c kernel/workqueue.c:3580
+ worker_thread+0x798/0xbd0 kernel/workqueue.c:3661
+ kthread+0x304/0x3d4 kernel/kthread.c:436
+ ret_from_fork+0x10/0x20 arch/arm64/kernel/entry.S:854
+pool 2:
+task:kworker/0:0     state:R  running task     stack:0     pid:10    tgid:1=
+0    ppid:2      task_flags:0x4208060 flags:0x00000010
+Workqueue: events request_firmware_work_func
+Call trace:
+ __switch_to+0x2b4/0x6e4 arch/arm64/kernel/process.c:792 (T)
+ context_switch kernel/sched/core.c:5615 [inline]
+ __schedule+0x13a0/0x2bd4 kernel/sched/core.c:7437
+ __schedule_loop kernel/sched/core.c:7514 [inline]
+ schedule+0x13c/0x20c kernel/sched/core.c:7529
+ schedule_timeout+0x13c/0x28c kernel/time/sleep_timeout.c:99
+ do_wait_for_common kernel/sched/completion.c:100 [inline]
+ __wait_for_common kernel/sched/completion.c:121 [inline]
+ wait_for_common kernel/sched/completion.c:132 [inline]
+ wait_for_completion_killable_timeout+0x1f8/0x398 kernel/sched/completion.c=
+:293
+ __fw_state_wait_common drivers/base/firmware_loader/firmware.h:104 [inline=
+]
+ fw_sysfs_wait_timeout drivers/base/firmware_loader/fallback.c:44 [inline]
+ fw_load_sysfs_fallback drivers/base/firmware_loader/fallback.c:120 [inline=
+]
+ fw_load_from_user_helper drivers/base/firmware_loader/fallback.c:172 [inli=
+ne]
+ firmware_fallback_sysfs+0x4ec/0x930 drivers/base/firmware_loader/fallback.=
+c:248
+ _request_firmware+0xb30/0xf58 drivers/base/firmware_loader/main.c:898
+ request_firmware_work_func+0xa4/0x24c drivers/base/firmware_loader/main.c:=
+1162
+ process_one_work kernel/workqueue.c:3497 [inline]
+ process_scheduled_works+0x928/0x125c kernel/workqueue.c:3580
+ worker_thread+0x798/0xbd0 kernel/workqueue.c:3661
+ kthread+0x304/0x3d4 kernel/kthread.c:436
+ ret_from_fork+0x10/0x20 arch/arm64/kernel/entry.S:854
+pool 3: no worker in running state, cpu=3D0 is busy (nr_workers=3D2 nr_idle=
+=3D2)
+The pool might have trouble waking an idle worker.
+Backtrace of last woken worker:
+task:kworker/0:1H    state:R  running task     stack:0     pid:4389  tgid:4=
+389  ppid:2      task_flags:0x4208060 flags:0x00000010
+Workqueue:  0x0 (kblockd)
+Call trace:
+ __switch_to+0x2b4/0x6e4 arch/arm64/kernel/process.c:792 (T)
+ context_switch kernel/sched/core.c:5615 [inline]
+ __schedule+0x13a0/0x2bd4 kernel/sched/core.c:7437
+ __schedule_loop kernel/sched/core.c:7514 [inline]
+ schedule+0x13c/0x20c kernel/sched/core.c:7529
+ worker_thread+0x924/0xbd0 kernel/workqueue.c:3676
+ kthread+0x304/0x3d4 kernel/kthread.c:436
+ ret_from_fork+0x10/0x20 arch/arm64/kernel/entry.S:854
+NMI backtrace for cpu 0
+CPU: 0 UID: 0 PID: 5082 Comm: syz-executor249 Not tainted syzkaller #0 PREE=
+MPT=20
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Goo=
+gle 12/15/2026
+Call trace:
+ show_stack+0x2c/0x3c arch/arm64/kernel/stacktrace.c:499 (C)
+ __dump_stack+0x30/0x40 lib/dump_stack.c:94
+ dump_stack_lvl+0xd8/0x12c lib/dump_stack.c:120
+ dump_stack+0x1c/0x28 lib/dump_stack.c:129
+ nmi_cpu_backtrace+0x270/0x2b8 lib/nmi_backtrace.c:123
+ nmi_trigger_cpumask_backtrace+0x1c0/0x430 lib/nmi_backtrace.c:66
+ arch_trigger_cpumask_backtrace+0x30/0x40 arch/arm64/kernel/smp.c:972
+ cpumask_backtrace+0x28/0x38 lib/nmi_backtrace.c:136
+ trigger_single_cpu_backtrace include/linux/nmi.h:182 [inline]
+ show_cpu_pool_busy_workers kernel/workqueue.c:8140 [inline]
+ show_cpu_pools_busy_workers+0x640/0x830 kernel/workqueue.c:8154
+ wq_watchdog_timer_fn+0x648/0x7e0 kernel/workqueue.c:8270
+ call_timer_fn+0x198/0x7f4 kernel/time/timer.c:1749
+ expire_timers kernel/time/timer.c:1800 [inline]
+ __run_timers kernel/time/timer.c:2375 [inline]
+ __run_timer_base+0x530/0x744 kernel/time/timer.c:2387
+ run_timer_base+0x84/0x1b8 kernel/time/timer.c:2396
+ run_timer_softirq+0x28/0x48 kernel/time/timer.c:2407
+ handle_softirqs+0x36c/0xce0 kernel/softirq.c:669
+ __do_softirq+0x14/0x20 kernel/softirq.c:703
+ ____do_softirq+0x10/0x1c arch/arm64/kernel/irq.c:78
+ call_on_irq_stack+0x30/0x48 arch/arm64/kernel/entry.S:901
+ do_softirq_own_stack+0x1c/0x28 arch/arm64/kernel/irq.c:83
+ invoke_softirq kernel/softirq.c:549 [inline]
+ __irq_exit_rcu+0x10c/0x324 kernel/softirq.c:786
+ irq_exit_rcu+0x14/0x84 kernel/softirq.c:809
+ el0_interrupt+0x80/0x240 arch/arm64/kernel/entry-common.c:890
+ __el0_irq_handler_common+0x18/0x24 arch/arm64/kernel/entry-common.c:897
+ el0t_64_irq_handler+0x10/0x1c arch/arm64/kernel/entry-common.c:902
+ el0t_64_irq+0x198/0x19c arch/arm64/kernel/entry.S:607
+
+
 ---
-I used a single vCPU and 4 KiB pages on a7074f67f842. I set
-read_ahead_kb to 2048 on the RAM disk backing ext4, read an 8 MiB
-file into cache and timed advice starting at offset zero. I took
-the median of seven batches per boot after one warmup batch, with
-8000 calls per batch at 128 KiB and 727 at 2 MiB. I balanced boot
-order on each host CPU across 20 pairs per compiler and 12 for ThinLTO.
-The first two builds used frame pointers. The ThinLTO build also
-changed other settings, including ORC unwinding and preemption.
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-Replaying MADV_WILLNEED over 47 cached LibreOffice files on an
-NVMe-backed ext4 guest disk took 67 us before and 51 us after with
-GCC.
----
- mm/readahead.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
 
-diff --git a/mm/readahead.c b/mm/readahead.c
-index 6e5563290287ed..a0cf0dada3d039 100644
---- a/mm/readahead.c
-+++ b/mm/readahead.c
-@@ -279,7 +279,8 @@ void page_cache_ra_unbounded(struct readahead_control *ractl,
- 			 * have a stable reference to this page, and it's
- 			 * not worth getting one just for that.
- 			 */
--			read_pages(ractl);
-+			if (readahead_count(ractl))
-+				read_pages(ractl);
- 			ractl->_index += min_nrpages;
- 			i = ractl->_index - index;
- 			continue;
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
----
-base-commit: a7074f67f842e58e67310f62c9c6cf7f575798ec
-change-id: 20261221-perf-readahead-empty-batch-32eb065b73c0
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
-Best regards,
---  
-Peder Bergan <peder.bergan@gmail.com>
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
 
-
+If you want to undo deduplication, reply with:
+#syz undup
 
