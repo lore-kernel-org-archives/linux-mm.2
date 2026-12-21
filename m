@@ -1,77 +1,85 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5A54F60B0241
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 17:36:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D3DB560B56FE
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 17:38:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ea/9vXKi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHHWqcnJ
 Received: by kanga.kvack.org (Postfix)
-	id 5B4D16B05B2; Mon, 21 Dec 2026 12:36:39 -0500 (EST)
+	id E6C166B05B4; Mon, 21 Dec 2026 12:38:10 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5687E6B05B3; Mon, 21 Dec 2026 12:36:39 -0500 (EST)
+	id E42E46B05B7; Mon, 21 Dec 2026 12:38:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 456F26B05B4; Mon, 21 Dec 2026 12:36:39 -0500 (EST)
+	id D323C6B05B8; Mon, 21 Dec 2026 12:38:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 1CAD56B05B2
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 12:36:39 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 7846B8163B
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:36:38 +0000 (UTC)
-X-FDA: 85568694876.02.DE60D24
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 7607214001C
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:36:36 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="ea/9vXKi";
-	spf=pass (imf23.hostedemail.com: domain of sashal@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashal@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id A84C96B05B4
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 12:38:10 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 2E72E14169F
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:38:10 +0000 (UTC)
+X-FDA: 85568698740.18.8DB5144
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 4938E1C000F
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:38:08 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FHHWqcnJ;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of sashal@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashal@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797874596;
-	b=7lL7o9Yruiaa5jMUTI8qm411o6Xq+WixoNheCHwMwPgap2Vj8YHWD8/O+0XrNqnNY1mhcu
-	2Nw8qVu+GaWrXq3aHoBH/M3nKMjRkCciAnc3MB1nM6i9OQ0xfA0Y//8tznW9w8XEbpflaI
-	iB4hsIbuKHAusw4gTB8EAcUYLO0TREA=
+	t=1797874688;
+	b=SS67210fDw/Warxq8NJLdqG4TLdm9YokG1QN3zEGGuJQkXYXZau2u9fqA/Z2uRpXneXpE1
+	UN/5juTxdAcKZih6Az6V3zBFJEnRwVOVR937skz9JegzLMd12bmz+wt9bj6ri35i1b+dHA
+	2aQFfxXyOQcYf8g6xhmR1Zd3qF8C+yw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797874596;
+	s=arc-20220608; t=1797874688;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ulBjJCFALRxQNbZNFoZUVJXzsMSZhwfn0ewp3sem8pk=;
-	b=7eo3GBo9G0naJEPO0P40pfMUTi+ki1rCkY4PumoiJUrQkP14Azy19JefNUHPxk6Ozy+mdj
-	YlFIx3gMGVu94SRMGQQYenyCNm0HsPARCrXLZuZMQr/4WbQp5nNz4tcrNCPdUNdNhWpNw6
-	atz7Eo8HYoTJc3Yno+UQtcrFMdjdcac=
+	bh=L4F80McIoXuvbzqDQf/W1viofFeMx/EBB6kceBrMayo=;
+	b=40q7rd9/fnh6vihgTWizZRig7MDfWpH31Jt5vqer2wplqEiLCYiJHTfpEGCidESPTyxwuC
+	yFvirdGzmmLf4yHk1Jps1iq6J66QW9AdQZho0wGlWYG9Kxg+bH8qjBDDTI/RR8AcY4DdBC
+	X33cp5AA4sEKyjmGchi+Mo299uNlsVk=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="ea/9vXKi";
-	spf=pass (imf23.hostedemail.com: domain of sashal@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashal@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FHHWqcnJ;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of sashal@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashal@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DF68562494;
-	Mon, 21 Dec 2026 17:36:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1B561F000D9;
-	Mon, 21 Dec 2026 17:36:34 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6C1F74569B;
+	Mon, 21 Dec 2026 17:38:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA3711F000E7;
+	Mon, 21 Dec 2026 17:38:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874595;
-	bh=ulBjJCFALRxQNbZNFoZUVJXzsMSZhwfn0ewp3sem8pk=;
+	s=k20260515; t=1797874687;
+	bh=L4F80McIoXuvbzqDQf/W1viofFeMx/EBB6kceBrMayo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ea/9vXKi7q5sgDgGXlSva3jR9/YLRJnJuvdOi49c88zbbuW90Gyg8r62ifL4bkV9U
-	 4EFFs4aMyOYCjz2mIdz0gwGjPg9yw6EEckM9vQ6yKma4xOS9uJe9BIfuVvHS2s5fdr
-	 rjllVKFW7rRCcZAm3kzT+Xj2rDaj6h0cDO4qUL6Yc2ro1IsU5X1IHxKYMWhDY1icmn
-	 NAsy0WhgEhaWjAU6RSA78vx79RhCoeIKgd8Pmo2OH1zlewU6gV+CcQhCWfjHf/8nvw
-	 jbM1YBhZd0gY2QB5yC19eT6XLpPqEt5JcHKt9udHGAirNsrnTVzqMiyd3cnvf8fgLF
-	 0s8zmvV078gcQ==
+	b=FHHWqcnJUkHtBTZ/ktH3BY4TOYOoUJZo5oEDLXtwo1MfYm/+CcWv7YrvRMdoUJbPw
+	 lTBUDd5YOPZbdd28B9oFIlG+SHTTCjwK5UG58q6GWgrnIYHzHzUIMbI4gkZZXvI7Cm
+	 g/qUe6DvhBWGE7eOmHiS43XRoxdeJn2tC9HOapr+uasItaqY79NRudD3+sJsMuePvk
+	 KlISzzps/0YrGbdzw7ZOt+8Wut/mJE8N/GoaQXG/bXZfjkR/ErJH/zSPvqRA91OERJ
+	 quo7INqxM/4k/ePJV9OsrsEP5hxf4FZUJnN1eRE8DGfl5pZ0PVEl5/c7cLNW+uw4D6
+	 0H3V8L9hiBftg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Tianyi Chen <hi@tychen.cc>,
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+Cc: Konstantin Khorenko <khorenko@virtuozzo.com>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] memblock tests: use physical addresses for region removal
-Date: Mon, 21 Dec 2026 12:01:10 -0500
-Message-ID: <20261221171316.1184659-755-sashal@kernel.org>
+	lizefan.x@bytedance.com,
+	hannes@cmpxchg.org,
+	shuah@kernel.org,
+	mhocko@kernel.org,
+	roman.gushchin@linux.dev,
+	shakeelb@google.com,
+	cgroups@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org
+Subject: [PATCH AUTOSEL 7.3] selftests: cgroup: make test_memcg_sock check flushed sock stats
+Date: Mon, 21 Dec 2026 12:02:01 -0500
+Message-ID: <20261221171316.1184659-806-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -82,18 +90,18 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 7607214001C
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: g6m1xwhjw6qnj37f778m4qmdfqdjsmun
+X-Stat-Signature: wypge999jxgigqtxogori3zu4coxpk7w
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797874596-7197
-X-HE-Meta: U2FsdGVkX19DSHBSc/ZbakYnttsW/XYuwqfBEoQ/IQ3tfZb1HtDKTLjemRM/OXwa3wqVEi3xD3lThVpUr79OgMc05natKre06kMHz+r1R1iMvAP0ewmsIaLUR4+3SUvtser42rwyiKLZjKrmv89gD4zm+6IrireLs40Eup+kXcoxTM430kqUKBYEIyQUv9+IFpPm8m0jA+D630uN/9+m/ldqD/7ZItkojn6XQWuwc/M7WcTlNEkW+GZUXBDpq5II0EgHW62N6UORVJyIHvkGKS5lnkObR0XxGOBz8iPyfhD7SKYdx/hKNYQ18SahbUkgf07thmxuCFuRwOSNwStbrSiwNON/CuYHEH4k3N0WZa++eGz7WgaEYiXyz8E+1NK4FrHmU418INii+4VaiZjq1QUc5JMyHDuhDgwdy23SZEW8BHTpGBeUA6IlHb77smcxkw82ROdq5V2U+GvezhEXSaFLVQDIWni2/2vNkWjNmDnJoP2972T7v5Mz3JfQvHUUh/tgArdNOfPDEpT8nGZGjznhxngNfXeUG3X8444P6MKBGuk7vfkFeVOlWmnNBUnpwpUQ0RKSDpCOkaSxYsBa08qELnPcT0MSaK2fJ1PLQ2XPWYQdpe2vXGbuueFA+M8VWgTHrRRV6Z7v22zjqeY2hl1KvYtpGi9ipbyQ7T6O7JCdDS1YCTSbPUnk+nG7SCECLGBzSnv2hiwZ1HgRENGutChS5VeYvNlDJbWf/ciftiV6z1QGlzKp9Kqr/3Ac7ZbpngjEY06tpudHLBP3O/vy8hPcYf92dQEOs3VnR3npNUu48gEX2fsHNQCcTkKw09NNgMw6cIAdqWMvP/7gd3/8KnMkPBFGYG7nihkvdz2JP/PCUVB6EIMXYV6gfSMHa31CD7saxrDk+JD+5Atcq5bYYmhAJh9qnSXmd0aX+bZYFZ8EGnkBB6qrOj+vlC/ABYxjs962FuEnvYSKFH6Jvx/
- cWyWeu9m
- wPtGZVXPEGJFS4bH00FR9+wX/6i/eo41kZfc+BuuHoIFtDyZ7nCPrSgbBtVUgeLHe0wmS3Za5Xt9IcxpQbFl/6addvgG3UuKFWrYKxIy1d5AjYH84zC0SXXtuViksMyVzuVdsT2Vgu00MrmkX1+z+i12uOg4f+SD0TueSxpC971cmVcCvrv4wcazkOg30B+vD+F433aSlWAZ3aGdYdh2+BmAD3bTKumvgR4r8tKP8n+j4a63Edky5G99wKyHgEwnkVdSODuNVJ2anHWqvl0kuWg9OS4vR1mThr9BY0kLm98LpdHRnDuyZSdZECMoYzlgohkvXUL0LkDurfCwUPw+puRdphOlvGMi2bkPCstPBizMMjxTIFGU8yqUHJc8g8+yBSpKCQA6HQeHzDx2c9bwnhZnz4CJk13SgyADw/iRYkVNcZRbf4HI4jauZKpOs9ykiM8EaDAZY4XUT52w6jDOC23U7Sajg2J/GmVIAnFrCRfHpKNS8pZQmQ2TEgSE4I6Q9wCVyaZAToq0L4qSbm7LhBzV8jQkPSXKRzyZqk2cDyy6agHdvyrWErhIpra/7HEY3WuDw8CZzE2vl8oLSog3upf9RcZvKzToUxzL/aNVrEvxjQBI7XhRwQZV1tXyeimv6fPLQ6VtIV2rmYYI63+k8iUcanIIm3iR/Ybus2boPT8J92LbEMcQMVpr+vUj7tyJwjM/MFbaTaI2ZdVs2vAGtATCGWsp5RgRiDBdgYlprwpGso1Nrmf9BmRZkJdZ+DIXWaqz3hBuEsipEG0F8N/s/PfTELg==
+X-Rspamd-Queue-Id: 4938E1C000F
+X-HE-Tag: 1797874688-556472
+X-HE-Meta: U2FsdGVkX18YJJIonNsxeUQAG0RyyXl6WL4pI25cGjGNZXglNS4qHpeEla1Rh13G4Td1Qa/COoG3DdXZ9mgHVv7gSOfMpnWztk2UuBtPCUoVCqPNqSXpgaAm1eFdPHJSge6pVsbAzVb93CtY2HMaE+JrjHrEWgPFIe9+WNL9qlrhi0ZNQn6IDwHEEusHZQHDFoKeZvWgLdWGBt9VwUJGEggcQ9CdYbbnOs+PjEH3TCX4SQTGMSReTivpmgC/P5FbJgr1GnHvRUMCpym2SfHDlyPJucTkfKRBcX+cy1OHToFnEEt2G/YE+uUMCpySEOTu+F5DvHgFxrrOotQO1MoMCGsZ3cXEV4sOsDQeiZQgHxwQOAwNAu2HQ171VgyrSsGuh3Isx0qTGEkRrPQGuR1g58fWnphCvK+mnossQG/ZlA0x1KimPaQMjFclUP+4dBMypZyIEI4/Nx7B2VM+6nZz7VOidC23ZdKrhx38+4AAVa36pBax0++JFmKsIVGKgrRmnxhEEIADAMSuYwpq5t4BoPD2i8ZnqjPWDIZzQ53E0A/pKj35bVq5hYl3kB8LURXhKzTf1Con6NkZhumq0Oxp6DPxzUaVuWTGnXCE4w6AlVIs5uIl2klG7Thwgv+8INVbDPMAxjs9X60cQDKBBPBoz+uxKVB4gVM2FDKliGR32qhUM+RtBXCSnxovQPT832CTGShOZX9FhJ4Uj5Oqya8G9hK0/26gWLTPr46iLS/TIjHUXcrwuVCKVy/nWXn2rmumH7b6mve5u2rifoAetzq+KzDa67aG/UEWh6kd1Tegoob1U1V8Mk3iITTdKBjapE6Zqc7/LrIwDSG08qEwZqc3Tn9u9PhEI8OM9qefUjRFz+JLVYYKgE3l+MogKYcVtmAVPEcZhVPdK0Psz6RGhL3vTJQS4SkR7CYISSvM/1oCcZSjEUzQ4gpIyzJCxWHa4Idk2mmCUgkeN9d22rpFLzl
+ SBySQOmE
+ 4guWAaXfL+78zFnhqJj5h+DooUfcG8FSzvon9Mdr2v6lL/XmYiaCcVrpH66XtX379vPeIxpbLp83LNUTlbto6/DLUZn/7bE2yZxF9Kj4UYHmt63E0KctwChR+yskVSzDIz9NknejVAoPnprVczdH8SpuZ2aQEJLBCzPJMHTE8fG0hqkxqVXCGPxgsfnIpWWu5QaiYizvVTArtZS8RMJyLTQqrx5VX0Tdx/sWkDWmE9uBVFVx4DF+eP1Ju/BUNjhwdCyLh7hRUkV2Ymihosc5qFG6bXoLaoRO0txFce2xNllvvDLbRcjteiR1r7yqNg6GlY2zsI8CwHLg9gV/BnMPSIXeEV1Peu+n7t7RzJrwKpR0t9Ju2BPBW0pzb3nDQa3dZdPyyOGHaBAZLmasXNb/74qJof2y+xDFUBfUlEc0YY5DaHNjtZTKkx9albh3s9c2O6Jk58nggzGBUp1L+v3G7/+DmBlVfa3K+V3X3L8bSD2FCMkkmWFe2zag6wn+8FCKeShrc+xTn7TXSHNZRIROUFAWrVAmeyx6OKXPITQ18PUM0PnCsrZdgSK0G2p8AxCx54u5I57vgHrkHAhE3M54V/1j8S4mqwHZMQzYLzhh81rXq/YBV/7gKzNBpYlkvvLUEpdJrNHU5J02IWue9LskW/Tm1AQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,388 +110,420 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Tianyi Chen <hi@tychen.cc>
+From: Konstantin Khorenko <khorenko@virtuozzo.com>
 
-[ Upstream commit 9357596afac61154e7f54048c0add9f1293b9eba ]
+[ Upstream commit eb69e955de7bdea6aa932fc4cce413ca439a4a5d ]
 
-With BUILD=32, phys_addr_t remains 64-bit while pointers are 32-bit.
-Casting the address near PHYS_ADDR_MAX to void * truncates it before
-memblock_free() converts it back with __pa(). The reserved region is
-therefore left unchanged and memblock_free_near_max_check() fails.
+test_memcg_sock compares memory.current with the "sock " entry of
+memory.stat. memory.current changes at charge time, "sock " only when
+the memcg stats are flushed: by a memory.stat read once enough updates
+are pending (MEMCG_CHARGE_BATCH per online CPU), or by a periodic,
+deferrable worker. Nothing in the test makes sure a flush happens:
 
-Use memblock_phys_free() for all synthetic physical ranges in the basic
-API tests. This also removes the integer-to-pointer cast warnings from
-the other removal checks. Retain the checks that freeing past
-PHYS_ADDR_MAX clips the removed region.
+- tcp_client() takes 16 readings right after connect(). If no flush
+  lands among them, "sock " reads 0, and the test either passes on
+  0 == 0 without checking anything or, once memory.current shows the
+  first charge, cannot pass any more and fails:
+
+    not ok 11 test_memcg_sock
+
+- The final check waits 3 seconds for "sock " to drop to 0, counting on
+  the deferrable worker, which can run later than that on an idle
+  machine.
+
+Make the test cause the flushes instead of waiting for them. Every page
+of socket or anonymous memory that comes and goes in the cgroup counts
+towards the flush threshold, and MEMCG_FLUSH_BYTES (twice the vmstat error
+test_kmem allows for) is enough to cross it. After that much, either
+another flush has reset the count or the next memory.stat read flushes.
+
+- tcp_client() sets a small receive buffer before it connects. Only
+  the server's socket is charged to the test cgroup, and with a large
+  receive window its data moves straight on to the client; with few
+  CPUs the client then drains it between reads and "sock " stays near 0.
+  A small window keeps the data queued in the server's socket.
+- tcp_client() then keeps reading, comparing after every read, until
+  "sock " is nonzero and matches memory.current, for up to four times
+  MEMCG_FLUSH_BYTES. A comparison can still miss after a flush: one
+  that came midway leaves "sock " behind, and memory.current also holds
+  the per-CPU charge stock. The budget leaves room for several flushes.
+- After the server has exited, the test allocates and frees
+  MEMCG_FLUSH_BYTES of anonymous memory in the cgroup and reads "sock ",
+  for up to three rounds until it reads 0. The socket memory is
+  uncharged before the first round, so any flush that has gone through
+  all CPUs since sees "sock " at 0. A flush still running in parallel
+  can reset the count before it reaches the CPU that did the uncharge,
+  and the read then misses the uncharge. That flush only has to finish
+  its walk over the CPUs for the next read to see it, and each round
+  gives it the time of another allocation. Three rounds are a margin for
+  a flusher that gets rescheduled midway, not a guarantee: nothing
+  bounds how long it can be held up.
+
+MEMCG_CHARGE_BATCH goes to cgroup_util.h, and test_kmem's
+MAX_VMSTAT_ERROR uses it too.
 
 Assisted-by: LLM
-Signed-off-by: Tianyi Chen <hi@tychen.cc>
-Link: https://patch.msgid.link/20260923023126.1910311-2-hi@tychen.cc
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Signed-off-by: Konstantin Khorenko <khorenko@virtuozzo.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport commit `9357596afac6` to the checked-out v7.3.6 tree.** I
-reproduced the failure with `BUILD=32`. The original simulator aborted
-in `memblock_free_near_max_check()` at the region-size assertion. With
-this commit alone, the boundary check passed and the runner completed
-all 181 checks. The patch applies cleanly and changes only test code.
+## Summary
 
-### Phase 1. Commit message
+I'd backport this to 7.3.y. It only touches the cgroup selftests, so it
+can't break the kernel. It fixes a test in this tree that fails now and
+then and often passes without checking anything. The author measured
+that on a kernel from just before v7.3 (v7.3-rc7~11). The case against:
+it fixes no kernel bug, it went to for-7.4 with no stable Cc, and an
+earlier fix for the same flakiness (6360d444ae32) never reached 6.18.y.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `memblock tests`, action `use`. The patch
-passes synthetic physical addresses directly to the physical-address
-removal API. |
-| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Tianyi Chen
-<hi@tychen.cc>` · `Link:
-https://patch.msgid.link/20260923023126.1910311-2-hi@tychen.cc` ·
-`Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>`. These are
-all the committed trailers. The posted patch also identified the
-introducing commit in a `Fixes:` trailer. [Original submission](https://
-patch.msgid.link/20260923023126.1910311-2-hi@tychen.cc) |
-| 1.3 Body | With `BUILD=32`, the simulator has 32-bit pointers and
-64-bit `phys_addr_t`. Casting the start of a range near `PHYS_ADDR_MAX`
-to `void *` loses its upper bits. The free then misses the reservation,
-leaving 2 MiB where the test expects 1 MiB. The message specifies the
-build configuration and gives no affected release. |
-| 1.4 Hidden fix | The neutral subject understates a reproducible
-assertion failure. The other seven call-site changes also remove
-compiler warnings. |
+## Phase 1: Commit message
 
-### Phase 2. Diff analysis
+- **1.1 Subject:** Record: `selftests: cgroup:`, verb "make … check". It
+  makes test_memcg_sock compare memory.current with memory.stat "sock "
+  only after the stats have been flushed.
+- **1.2 Tags:** Record: `Assisted-by: LLM`, SoB from Konstantin Khorenko
+  (author), SoB from Tejun Heo (cgroup maintainer). There is no
+  Reported-by, Tested-by, Reviewed-by, Link, Fixes or stable Cc.
+- **1.3 Body:** Record:
+  - memory.current changes when memory is charged, but "sock " only
+    changes when memcg stats are flushed. The test never makes a flush
+    happen.
+  - `tcp_client()` takes 16 readings right after connect(). It either
+    passes vacuously on 0 == 0, or fails with `not ok 11
+    test_memcg_sock` once memory.current shows the charge.
+  - The final 3-second poll relies on a deferrable worker that can run
+    later than that on an idle machine.
+  - The fix makes the test cause the flushes itself: a small SO_RCVBUF,
+    reading up to 4×MEMCG_FLUSH_BYTES, and up to three rounds of anon
+    alloc/free before the final read.
+- **1.4 Hidden fix?** Record: it plainly fixes the test. It does not fix
+  the kernel.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `tools/testing/memblock/tests/basic_api.c`,
-with 10 insertions and 10 deletions. Eight test calls change. The
-remaining two edits rename the near-maximum test and update its caller.
-|
-| 2.2 Before and after | Each `memblock_free_*_check()` for `simple`,
-`absent`, `overlap_top`, `overlap_bottom`, `within`, `only_region`,
-`near_max`, and `overlap_two` passed its physical base through `void *`.
-Each now passes the same base and size to `memblock_phys_free()`. The
-`near_max` function becomes `memblock_phys_free_near_max_check()`, and
-`memblock_free_checks()` calls the new name. Every reservation and
-assertion is preserved. |
-| 2.3 Mechanism | This is address-width truncation in the test. The
-pointer wrapper uses `__pa(ptr)`, which the simulator defines as a cast
-to `unsigned long`. It cannot recover the discarded bits. Passing
-`phys_addr_t` directly lets `memblock_cap_size()` clip the request at
-`PHYS_ADDR_MAX` and remove the upper 1 MiB of the reservation. [Test
-case](/home/sasha/linux-
-cve/tools/testing/memblock/tests/basic_api.c:2006) · [Pointer
-conversion](/home/sasha/linux-cve/tools/include/linux/mm.h:19) · [Size
-clipping](/home/sasha/linux-cve/mm/memblock.c:190) |
-| 2.4 Quality | The replacement matches the type of the test input and
-preserves the boundary assertions. Regression risk is low. One coverage
-trade-off is that these eight checks now exercise the physical API
-directly and bypass the pointer wrapper. |
+## Phase 2: Diff
 
-### Phase 3. Git history
+- **2.1 Changes:** Record:
+  - `cgroup_util.h`: adds `MEMCG_CHARGE_BATCH 64` (+3 lines).
+  - `test_kmem.c`: `MAX_VMSTAT_ERROR` uses the new macro instead of a
+    literal 64 (1 line changed).
+  - `test_memcontrol.c`: `tcp_client()` and `test_memcg_sock()` change
+    (about +30/−20).
+  - It is selftests only, about 60 lines in total.
+- **2.2 Flow change:** Record:
+  - Reads are now limited by a byte budget instead of a fixed 16
+    retries, and a pass needs `sock > 0`.
+  - The client socket gets SO_RCVBUF = 64K before connect().
+  - The final poll (`cg_read_key_long_poll`, 30×100 ms) becomes up to
+    three rounds of `alloc_anon(MEMCG_FLUSH_BYTES)` followed by a read
+    of "sock ".
+- **2.3 Mechanism:** Record: the test was flaky because of timing. The
+  new code crosses `memcg_vmstats_needs_flush()`'s threshold on purpose,
+  so a memory.stat read flushes. It also stops vacuous 0 == 0 passes.
+- **2.4 Quality:** Record:
+  - The kernel side is untouched, so no kernel regression is possible.
+  - The test itself could still fail in a new way. The author says three
+    rounds is "a margin, not a guarantee".
+  - On machines with many CPUs and 64K pages, MEMCG_FLUSH_BYTES gets
+    large. Mainline has the same behaviour.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `dd45dc071101` introduced the first five casts in v5.18.
-`21a233f68afe` introduced the other three, including the failing
-boundary check, in v6.1. Both commits are ancestors of local `HEAD`. |
-| 3.2 Introducing commit | The committed message has no `Fixes:`
-trailer. The mailed patch names `21a233f68afe`. Its diff confirms it
-added the near-maximum reservation, the pointer cast, and the size
-assertion together. |
-| 3.3 File history | Later changes added tests and changed empty-region
-accounting. The local file still matches the candidate’s parent byte for
-byte. This was patch 1 of 4. |
-| 3.4 Author | Tianyi Chen also authored the related dummy-memory
-conversion fix and low-address allocation tests in upstream history. The
-local `MAINTAINERS` entry names Mike Rapoport as memblock maintainer.
-[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:17030) |
-| 3.5 Prerequisites | `memblock_phys_free(phys_addr_t, phys_addr_t)`
-exists in this checkout. The standalone build and run confirmed that
-none of the three sibling patches is required for this fix. [Local
-declaration](/home/sasha/linux-cve/include/linux/memblock.h:131) |
+## Phase 3: Git history
 
-### Phase 4. Mailing-list evidence
+- **3.1 Blame:** Record:
+  - The tcp_client/test_memcg_sock base comes from 5f8f019380b8 (v4.18).
+  - The `sock_post` poll comes from 6360d444ae32 ("make test_memcg_sock
+    robust against delayed sock stats", v6.19). Both are in this tree.
+- **3.2 Fixes tag:** Record: there is none.
+- **3.3 Related changes:** Record: this is patch 2/2. Patch 1/2 is
+  216a983640bce ("skip test_memcg_sock under cgroup.memory=nosocket"),
+  which is not in 7.3.6. Patch 2/2's context includes the
+  `memcg_sockets_disabled()` call that 1/2 adds.
+- **3.4 Author:** Record: Konstantin Khorenko (Virtuozzo) is a
+  contributor, not a maintainer. Tejun applied the patch.
+- **3.5 Dependencies:** Record:
+  - The patch fails a plain `git apply --check` (context mismatch at the
+    nosocket hunk).
+  - `git apply --check -3` applies all three files cleanly.
+  - It has no functional dependency on 1/2. `alloc_anon()`,
+    `cg_read_key_long()` and `cg_run()` all exist in this tree.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched v2 by patch ID. The
-linked v1 changed only the boundary check. Rapoport asked about Clang
-without NUMA and requested cleanup of the GCC 32-bit warnings. Tianyi
-confirmed the Clang result and expanded v2 to all eight synthetic
-ranges. Rapoport acknowledged applying v2 to his upstream tree. The
-retrieved discussion contains no NAK or stable nomination. [v1 review](h
-ttps://lore.kernel.org/r/179007180279.508753.4595268983388589280.b4-
-review@b4) · [v2
-thread](https://lore.kernel.org/r/20260923023126.1910311-1-hi@tychen.cc)
-|
-| 4.2 Review participants | `b4 dig -w` identified Tianyi Chen, Mike
-Rapoport, `linux-mm@kvack.org`, and `linux-kernel@vger.kernel.org`.
-Rapoport participated directly in review. |
-| 4.3 Bug report and testing | The author described the failure in the
-submission. The v2 cover letter reports GCC 13.3 and Clang 18.1 testing
-with ASan, UBSan, and `-Werror` across seven configurations. Those
-results cover the **whole series**. The local results below isolate this
-commit. An independent reporter count is unverified. [Author’s test resu
-lts](https://lore.kernel.org/r/20260923023126.1910311-1-hi@tychen.cc) |
-| 4.4 Series | Patches 2–4 address sign extension in dummy-memory
-registration, conversion in `virt_to_phys()`, and a GCC warning about
-`end_rgn`. They address distinct issues. [Series cover
-letter](https://lore.kernel.org/r/20260923023126.1910311-1-hi@tychen.cc)
-|
-| 4.5 Stable discussion | I found no stable-specific discussion in the
-retrieved messages. Direct stable-archive queries returned errors, so a
-separate stable discussion remains unverified and carries no weight in
-the verdict. |
+## Phase 4: Mailing list
 
-### Phase 5. Code semantics
+- **4.1 Thread:** Record:
+  - b4 dig found the v1 series "[PATCH 0/2] selftests: cgroup: fix the
+    flaky and vacuous test_memcg_sock" (2026-10-12). There was only one
+    revision.
+  - Tejun replied "Applied 1-2 to cgroup/for-7.4." Nobody objected and
+    nobody asked for stable.
+  - Cover letter data, on a5ebb76233b79 (v7.3-rc7~11), 30 runs each:
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The eight leaf checks and `memblock_free_checks()` are
-the nine functions modified. |
-| 5.2 Callers | Each leaf has one caller, `memblock_free_checks()`. The
-runner reaches it through `main()` → `memblock_basic_checks()` →
-`memblock_free_checks()`. [Runner](/home/sasha/linux-
-cve/tools/testing/memblock/main.c:9) · [Dispatch](/home/sasha/linux-
-cve/tools/testing/memblock/tests/basic_api.c:2105) |
-| 5.3 Callees | The tests reset the region tables, reserve synthetic
-ranges, free a range, and check the resulting entries. The relevant
-allocator path is `memblock_phys_free()` → `memblock_remove_range()` →
-`memblock_isolate_range()` → `memblock_cap_size()`. [Physical free
-implementation](/home/sasha/linux-cve/mm/memblock.c:988) |
-| 5.4 Reachability | Running the userspace simulator executes the
-boundary check during its normal basic API tests. The failure aborts
-that process before it can finish subsequent tests. |
-| 5.5 Similar patterns | The sibling `memblock_remove_*` tests already
-pass physical bases directly, including their own near-maximum test. The
-eight changed calls account for every `memblock_free((void *)...)` in
-`basic_api.c`. [Sibling boundary check](/home/sasha/linux-
-cve/tools/testing/memblock/tests/basic_api.c:1602) |
+    | Kernel | Unpatched passes (vacuous) | Patched passes (vacuous) |
+    |---|---|---|
+    | debug | 23/30 (19) | 30/30 (0) |
+    | release | 30/30 (12) | 30/30 (0) |
 
-### Phase 6. Local applicability
+    It also passed 30/30 with only 2 CPUs online.
+- **4.2 Recipients:** Record: To Tejun, Michal Koutný, Shakeel Butt and
+  Johannes Weiner. Cc linux-mm, cgroups and linux-kselftest. No
+  Reviewed-by tags were given.
+- **4.3 Bug report:** Record: there is no separate report. The failure
+  data is in the cover letter.
+- **4.4 Related patches:** Record: the series' 1/2 is 216a983640bce. An
+  unrelated, unmerged series ("memcg: Batch mod_memcg_state() for
+  MEMCG_SOCK") has its own test_memcg_sock deflake. That series is not
+  in mainline.
+- **4.5 Stable discussion:** Record: a lore search found nothing about
+  this commit on stable.
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected checkout | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The Makefile enables 64-bit physical addresses and adds
-`-m32` for `BUILD=32`. The defective call is present at line 2029.
-[Build flags](/home/sasha/linux-cve/tools/testing/memblock/Makefile:5) ·
-[Defective call](/home/sasha/linux-
-cve/tools/testing/memblock/tests/basic_api.c:2029) |
-| 6.2 Backport difficulty | Clean application. The local and upstream-
-parent file blobs are both `01e836fba4888`, and `git apply --check`
-succeeded. No adjustment is required. |
-| 6.3 Equivalent fix | The local code still performs the cast, and the
-unmodified v7.3.6 executable reproduced the exact assertion failure. |
+## Phase 5: Semantic analysis
 
-### Phase 7. Subsystem context
+- **5.1 Functions:** Record: `tcp_client()` and `test_memcg_sock()`,
+  plus the `MAX_VMSTAT_ERROR` macro.
+- **5.2 Callers:** Record: only the test harness calls them
+  (`test_memcontrol`).
+- **5.3 Kernel behaviour the test relies on:** Record:
+  - `memcg_vmstats_needs_flush()` flushes when `stats_updates >
+    MEMCG_CHARGE_BATCH * num_online_cpus()`. `MEMCG_CHARGE_BATCH` is
+    64U, and `memcg_stat_format()` calls `mem_cgroup_flush_stats()`.
+  - This logic is the same in 7.3.6 and origin/master, so the test's
+    assumptions hold here.
+- **5.4 Reachability:** Record: userspace selftest only.
+- **5.5 Similar patterns:** Record: test_kmem's `MAX_VMSTAT_ERROR` uses
+  the same batch reasoning. That is why it is updated here.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL for runtime impact.** The changed file
-belongs to the userspace test suite for the core early-boot allocator.
-The patch changes no production allocator code. [Simulator
-documentation](/home/sasha/linux-cve/tools/testing/memblock/README:7) |
-| 7.2 Activity | The last 20 local commits touching the simulator
-include build maintenance, new checks, and `9588076ae43d`, a fix for
-stale NUMA reservation tests. The affected casts survived those changes.
-|
+## Phase 6: Local tree (v7.3.6)
 
-### Phase 8. Impact and risk
+- **6.1 Code present?** Record: yes. The 16-retry loop,
+  `MEMCG_SOCKSTAT_WAIT_RETRIES` and `cg_read_key_long_poll` are all at
+  the lines the patch changes.
+- **6.2 Backport difficulty:** Record: context-only conflict. A 3-way
+  apply is clean, and taking 216a983640bce first makes a direct apply
+  clean.
+- **6.3 Related fixes here?** Record: only 6360d444ae32, the earlier
+  partial fix.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Developers and CI jobs running the memblock simulator
-with 32-bit pointers and 64-bit physical addresses. |
-| 8.2 Trigger | An ordinary, unprivileged run of the `BUILD=32`
-executable reaches the failing check. It requires no special hardware,
-memory pressure, or timing window. |
-| 8.3 Severity | **MEDIUM for validation.** The original runner exited
-134 on `rgn->size == total_size`. With only the patch applied, check 37
-passed. The patched 32-bit and native runners each passed all 181 checks
-with both `-v` and `-m -v`. |
-| 8.4 Risk and benefit | The benefit is restoring a complete run in a
-supported test configuration and removing eight misleading cast
-warnings. The change has low regression risk because it preserves the
-test inputs and expected results and uses an existing API. |
+## Phase 7: Subsystem
 
-### Phase 9. Stable decision
+- **7.1 Subsystem:** Record: tools/testing/selftests/cgroup, PERIPHERAL
+  (test code).
+- **7.2 Activity:** Record: active. No later fix to test_memcontrol.c
+  appears in mainline up to 7.4-rc5.
 
-**9.1 Record:** The exact failure reproduces locally, the patch alone
-corrects it, all assertions remain intact, and the diff applies cleanly.
-The limiting factors are the test-only impact and reduced direct
-coverage of the pointer wrapper. Separate stable-list discussion and the
-number of affected users remain unverified.
+## Phase 8: Impact
 
-**9.2 Record:** Applying the requested criteria and the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10):
+- **8.1 Who is affected:** Record: anyone running cgroup selftests on
+  7.3.y, such as stable CI and distro validation.
+- **8.2 Trigger:** Record: normal test runs, more often on debug kernels
+  and idle machines.
+- **8.3 Failure mode:** Record: false failures and vacuous passes. The
+  test does not do its job. Severity is LOW–MEDIUM, and it does not
+  affect kernel users.
+- **8.4 Benefit vs. risk:** Record: modest benefit (a reliable test
+  result on stable) against essentially zero kernel risk.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Preserves the physical address
-width. Verified by before-and-after execution. |
-| Fixes a real bug affecting users | PASS | The supported 32-bit
-simulator aborts on unmodified v7.3.6. |
-| Important issue | PASS | The false failure prevents the remainder of
-the validation suite from running. Its severity is confined to testing.
-|
-| Small and contained | PASS | One test file, +10/−10, 94 diff lines
-including headers and normal context. |
-| No new feature or API | PASS | Uses the existing
-`memblock_phys_free()` interface. |
-| Applies to this tree | PASS | Identical preimage, clean apply check,
-successful standalone build and execution. |
+## Phase 9: Synthesis
 
-**9.3 Record:** The compiler-warning aspect fits the build-fix
-exception. The reproduced assertion failure gives a separate reason to
-backport.
+- **For:**
+  - It only touches selftests.
+  - The test is in this tree and was shown to fail (and pass vacuously)
+    on a v7.3-rc7-based kernel.
+  - The author measured the fix on that same base.
+  - The kernel flush logic it relies on is the same as mainline.
+  - It applies cleanly with `-3`.
+- **Against:**
+  - It fixes no kernel bug.
+  - It went to for-7.4 rather than the fixes branch.
+  - The earlier similar deflake, 6360d444ae32, is absent from 6.18.y.
+  - About 60 lines of test logic change.
+- **Stable rules:**
+  1. Correct and tested: PASS (author data on a 7.3-rc7 base).
+  2. Real bug: PASS (the test is broken), though it is not a kernel bug.
+  3. Important: FAIL in the strict sense. Selftest fixes are routinely
+     accepted anyway.
+  4. Small: PASS.
+  5. No new features: PASS.
+  6. Applies: PASS with `-3`, or with 216a983640bce.
+- **Exception category:** test fix. It is not formally an exception
+  category, but such fixes are taken regularly.
 
-**9.4 Record:** Include the commit in v7.3.6 on its own technical merit.
-It restores the boundary test and lets the rest of the suite run,
-without requiring the rest of the upstream series.
+**Backport note:** take 216a983640bce first so the patch applies without
+fuzz, or let `git am -3` resolve the context.
 
-### Verification
+## Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Read the commit object from `origin/master` and compared its
-subject, body, author, and trailers with the supplied message and the
-mailed patch. |
-| 2 | Compared the preimage and postimage blobs, inspected every changed
-line, and counted the diff. Confirmed eight API substitutions, a private
-function rename, and its caller update. |
-| 3 | Blamed all ten changed lines, inspected `21a233f68afe`, checked
-ancestry against release tags and `HEAD`, and read path-limited file and
-author histories. These establish the introduction releases, surviving
-calls, and related work. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, then fetched v1 with
-`b4 mbox -c`. Read both cover letters, the reviewer exchange, the four
-patch descriptions, and the maintainer reply. Direct web and stable-
-scoped archive requests failed. The broader archive search returned the
-relevant LKML threads. |
-| 5 | Traced definitions and callers with source searches. Read the
-simulator types, `__pa()`, assertion macro, test dispatch, allocator
-clipping logic, and sibling removal checks. |
-| 6 | Checked `git describe HEAD`, Makefile version and compiler flags,
-file-blob identity, path-limited history, and `git apply --check`. All
-applicability checks succeeded. |
-| 7 | Read `MAINTAINERS`, the simulator README, and the last 20 local
-commits touching `tools/testing/memblock/`. |
-| 8 | Built isolated local copies with GCC 16.2 and the default
-ASan/UBSan flags. Initial builds encountered missing development files,
-resolved by extracting dependencies into the temporary workspace.
-Confirmed both `BUILD=32` binaries were i386 ELF executables. The
-baseline aborted at line 2032. The patched build removed all eight
-`basic_api.c` cast warnings and passed both runs, as did the patched
-native build. |
-| 9 | Checked the local stable rules and upstream ancestry. Removed the
-temporary review files and verified the reviewed checkout paths were
-clean. |
+- [Phase 1] Read the full commit eb69e955de7bd on origin/master: SoBs
+  from Khorenko and Tejun, `Assisted-by: LLM`, no other tags.
+- [Phase 2] Read the diff: changes are limited to the three selftest
+  files.
+- [Phase 3] `git blame`: the base is from 5f8f019380b8 (v4.18) and the
+  poll from 6360d444ae32 (next-20251219, v6.19). Both are in this tree.
+- [Phase 3] `merge-base --is-ancestor`: eb69e955de7bd and 216a983640bce
+  are both missing from HEAD.
+- [Phase 3] `git apply --check` fails at the `memcg_sockets_disabled()`
+  context. `git apply --check -3` applies cleanly.
+- [Phase 3] `git log eb69e955de7bd..origin/master` shows no follow-up to
+  test_memcontrol.c.
+- [Phase 4] `b4 dig -a`: one v1 series, 2 patches. Thread mbox: cover
+  letter with the 30-run data, and Tejun's "Applied 1-2 to
+  cgroup/for-7.4" with no stable request.
+- [Phase 4] `git describe --contains a5ebb76233b79` gives v7.3-rc7~11,
+  the base the author tested on.
+- [Phase 4] lei search for test_memcg_sock since 2026-10-01: no stable
+  thread, only this series and the unmerged MEMCG_SOCK batching series.
+- [Phase 5] 7.3.6 `mm/memcontrol.c`: `memcg_vmstats_needs_flush()`
+  threshold is `MEMCG_CHARGE_BATCH * num_online_cpus()`, and
+  `memcg_stat_format()` flushes. The same function exists in
+  origin/master.
+- [Phase 5] `include/linux/memcontrol.h:336` has `MEMCG_CHARGE_BATCH
+  64U`, which matches the userspace copy.
+- [Phase 6] `git describe HEAD` is v7.3.6. The code being changed is at
+  test_memcontrol.c:25, :1336, :1369 and :1462, and test_kmem.c:27.
+- [Phase 6] presence.sh 6360d444ae32 on 6.18: ABSENT, so the earlier
+  deflake was not taken there.
+- UNVERIFIED: I did not run the patched test on 7.3.6 myself; the only
+  evidence it works here is the author's runs on v7.3-rc7~11.
 
 **YES**
 
- tools/testing/memblock/tests/basic_api.c | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ .../cgroup/lib/include/cgroup_util.h          |  3 ++
+ tools/testing/selftests/cgroup/test_kmem.c    |  2 +-
+ .../selftests/cgroup/test_memcontrol.c        | 47 +++++++++++--------
+ 3 files changed, 31 insertions(+), 21 deletions(-)
 
-diff --git a/tools/testing/memblock/tests/basic_api.c b/tools/testing/memblock/tests/basic_api.c
-index 01e836fba4888..47bcdcc115a50 100644
---- a/tools/testing/memblock/tests/basic_api.c
-+++ b/tools/testing/memblock/tests/basic_api.c
-@@ -1730,7 +1730,7 @@ static int memblock_free_simple_check(void)
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
- 	memblock_reserve(r2.base, r2.size);
--	memblock_free((void *)r1.base, r1.size);
-+	memblock_phys_free(r1.base, r1.size);
+diff --git a/tools/testing/selftests/cgroup/lib/include/cgroup_util.h b/tools/testing/selftests/cgroup/lib/include/cgroup_util.h
+index 5d39c709ac7a4..5307f3bf32a09 100644
+--- a/tools/testing/selftests/cgroup/lib/include/cgroup_util.h
++++ b/tools/testing/selftests/cgroup/lib/include/cgroup_util.h
+@@ -21,6 +21,9 @@
  
- 	ASSERT_EQ(rgn->base, r2.base);
- 	ASSERT_EQ(rgn->size, r2.size);
-@@ -1778,7 +1778,7 @@ static int memblock_free_absent_check(void)
+ #define DEFAULT_WAIT_INTERVAL_US (100 * 1000) /* 100 ms */
  
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
--	memblock_free((void *)r2.base, r2.size);
-+	memblock_phys_free(r2.base, r2.size);
- 
- 	ASSERT_EQ(rgn->base, r1.base);
- 	ASSERT_EQ(rgn->size, r1.size);
-@@ -1832,7 +1832,7 @@ static int memblock_free_overlap_top_check(void)
- 
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
--	memblock_free((void *)r2.base, r2.size);
-+	memblock_phys_free(r2.base, r2.size);
- 
- 	ASSERT_EQ(rgn->base, r2.base + r2.size);
- 	ASSERT_EQ(rgn->size, total_size);
-@@ -1881,7 +1881,7 @@ static int memblock_free_overlap_bottom_check(void)
- 
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
--	memblock_free((void *)r2.base, r2.size);
-+	memblock_phys_free(r2.base, r2.size);
- 
- 	ASSERT_EQ(rgn->base, r1.base);
- 	ASSERT_EQ(rgn->size, total_size);
-@@ -1938,7 +1938,7 @@ static int memblock_free_within_check(void)
- 
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
--	memblock_free((void *)r2.base, r2.size);
-+	memblock_phys_free(r2.base, r2.size);
- 
- 	ASSERT_EQ(rgn1->base, r1.base);
- 	ASSERT_EQ(rgn1->size, r1_size);
-@@ -1976,7 +1976,7 @@ static int memblock_free_only_region_check(void)
- 
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
--	memblock_free((void *)r1.base, r1.size);
-+	memblock_phys_free(r1.base, r1.size);
- 
- 	ASSERT_EQ(rgn->base, 0);
- 	ASSERT_EQ(rgn->size, 0);
-@@ -2003,7 +2003,7 @@ static int memblock_free_only_region_check(void)
-  * Expect the total size of reserved memory to be updated and the counter to
-  * not be updated.
++/* from include/linux/memcontrol.h, which userspace cannot include */
++#define MEMCG_CHARGE_BATCH	64
++
+ /*
+  * Checks if two given values differ by less than err% of their sum.
   */
--static int memblock_free_near_max_check(void)
-+static int memblock_phys_free_near_max_check(void)
- {
- 	struct memblock_region *rgn;
- 	phys_addr_t total_size;
-@@ -2026,7 +2026,7 @@ static int memblock_free_near_max_check(void)
+diff --git a/tools/testing/selftests/cgroup/test_kmem.c b/tools/testing/selftests/cgroup/test_kmem.c
+index 437f2d35f205e..30af47ad69793 100644
+--- a/tools/testing/selftests/cgroup/test_kmem.c
++++ b/tools/testing/selftests/cgroup/test_kmem.c
+@@ -24,7 +24,7 @@
+  * the maximum discrepancy between charge and vmstat entries is number
+  * of cpus multiplied by 64 pages.
+  */
+-#define MAX_VMSTAT_ERROR (sysconf(_SC_PAGESIZE) * 64 * get_nprocs())
++#define MAX_VMSTAT_ERROR (sysconf(_SC_PAGESIZE) * MEMCG_CHARGE_BATCH * get_nprocs())
  
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
--	memblock_free((void *)r2.base, r2.size);
-+	memblock_phys_free(r2.base, r2.size);
+ #define KMEM_DEAD_WAIT_RETRIES        80
  
- 	ASSERT_EQ(rgn->base, r1.base);
- 	ASSERT_EQ(rgn->size, total_size);
-@@ -2086,7 +2086,7 @@ static int memblock_free_overlap_two_check(void)
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
- 	memblock_reserve(r2.base, r2.size);
--	memblock_free((void *)r3.base, r3.size);
-+	memblock_phys_free(r3.base, r3.size);
+diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/testing/selftests/cgroup/test_memcontrol.c
+index 6a969b4366478..eae511655195c 100644
+--- a/tools/testing/selftests/cgroup/test_memcontrol.c
++++ b/tools/testing/selftests/cgroup/test_memcontrol.c
+@@ -18,11 +18,14 @@
+ #include <netdb.h>
+ #include <errno.h>
+ #include <sys/mman.h>
++#include <sys/sysinfo.h>
  
- 	ASSERT_EQ(rgn1->base, r1.base);
- 	ASSERT_EQ(rgn1->size, new_r1_size);
-@@ -2114,7 +2114,7 @@ static int memblock_free_checks(void)
- 	memblock_free_overlap_bottom_check();
- 	memblock_free_within_check();
- 	memblock_free_only_region_check();
--	memblock_free_near_max_check();
-+	memblock_phys_free_near_max_check();
- 	memblock_free_overlap_two_check();
+ #include "kselftest.h"
+ #include "cgroup_util.h"
  
- 	prefix_pop();
+-#define MEMCG_SOCKSTAT_WAIT_RETRIES        30
++/* enough page updates for a memory.stat read to flush, see MAX_VMSTAT_ERROR in test_kmem.c */
++#define MEMCG_FLUSH_BYTES	\
++	(2 * sysconf(_SC_PAGESIZE) * MEMCG_CHARGE_BATCH * get_nprocs())
+ 
+ static bool has_localevents;
+ static bool has_recursiveprot;
+@@ -1333,7 +1336,8 @@ static int tcp_client(const char *cgroup, unsigned short port)
+ 	const char server[] = "localhost";
+ 	struct addrinfo *ai;
+ 	char servport[6];
+-	int retries = 0x10; /* nice round number */
++	long budget = 4 * MEMCG_FLUSH_BYTES;
++	int rcvbuf = 64 * 1024;
+ 	int sk, ret;
+ 	long allocated;
+ 
+@@ -1347,17 +1351,25 @@ static int tcp_client(const char *cgroup, unsigned short port)
+ 	if (sk < 0)
+ 		goto free_ainfo;
+ 
++	/* keep the data in the server's socket, the one charged to the cgroup */
++	ret = setsockopt(sk, SOL_SOCKET, SO_RCVBUF, &rcvbuf, sizeof(rcvbuf));
++	if (ret < 0)
++		goto close_sk;
++
+ 	ret = connect(sk, ai->ai_addr, ai->ai_addrlen);
+ 	if (ret < 0)
+ 		goto close_sk;
+ 
+ 	ret = KSFT_FAIL;
+-	while (retries--) {
++	while (budget > 0) {
+ 		uint8_t buf[0x100000];
+ 		long current, sock;
++		ssize_t len;
+ 
+-		if (read(sk, buf, sizeof(buf)) <= 0)
++		len = read(sk, buf, sizeof(buf));
++		if (len <= 0)
+ 			goto close_sk;
++		budget -= len;
+ 
+ 		current = cg_read_long(cgroup, "memory.current");
+ 		sock = cg_read_key_long(cgroup, "memory.stat", "sock ");
+@@ -1366,7 +1378,7 @@ static int tcp_client(const char *cgroup, unsigned short port)
+ 			goto close_sk;
+ 
+ 		/* exclude the memory not related to socket connection */
+-		if (values_close(current - allocated, sock, 10)) {
++		if (sock > 0 && values_close(current - allocated, sock, 10)) {
+ 			ret = KSFT_PASS;
+ 			break;
+ 		}
+@@ -1411,6 +1423,7 @@ static int test_memcg_sock(const char *root)
+ 	unsigned short port;
+ 	char *memcg;
+ 	long sock_post = -1;
++	int flush_rounds = 3;
+ 
+ 	if (memcg_sockets_disabled())
+ 		return KSFT_SKIP;
+@@ -1468,21 +1481,15 @@ static int test_memcg_sock(const char *root)
+ 	if (cg_read_long(memcg, "memory.current") < 0)
+ 		goto cleanup;
+ 
+-	/*
+-	 * memory.stat is updated asynchronously via the memcg rstat
+-	 * flushing worker, which runs periodically (every 2 seconds,
+-	 * see FLUSH_TIME). On a busy system, the "sock " counter may
+-	 * stay non-zero for a short period of time after the TCP
+-	 * connection is closed and all socket memory has been
+-	 * uncharged.
+-	 *
+-	 * Poll memory.stat for up to 3 seconds (~FLUSH_TIME plus some
+-	 * scheduling slack) and require that the "sock " counter
+-	 * eventually drops to zero.
+-	 */
+-	sock_post = cg_read_key_long_poll(memcg, "memory.stat", "sock ", 0,
+-					 MEMCG_SOCKSTAT_WAIT_RETRIES,
+-					 DEFAULT_WAIT_INTERVAL_US);
++	/* the uncharge is done, but a flush still walking the CPUs can hide it from a read */
++	while (flush_rounds--) {
++		if (cg_run(memcg, alloc_anon, (void *)MEMCG_FLUSH_BYTES))
++			goto cleanup;
++
++		sock_post = cg_read_key_long(memcg, "memory.stat", "sock ");
++		if (!sock_post)
++			break;
++	}
+ 	if (sock_post)
+ 		goto cleanup;
+ 
 -- 
 2.53.0
 
