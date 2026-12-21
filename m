@@ -1,96 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 90F9860BAC3F
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 17:23:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2FE2460F564D
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 17:30:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=baOqtyWG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpiFz3KQ
 Received: by kanga.kvack.org (Postfix)
-	id A53226B05B3; Mon, 21 Dec 2026 12:23:46 -0500 (EST)
+	id 9C46F6B05B2; Mon, 21 Dec 2026 12:29:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A2A576B05B4; Mon, 21 Dec 2026 12:23:46 -0500 (EST)
+	id 9747D6B05B5; Mon, 21 Dec 2026 12:29:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 940336B05B5; Mon, 21 Dec 2026 12:23:46 -0500 (EST)
+	id 863996B05B6; Mon, 21 Dec 2026 12:29:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 7BD646B05B3
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 12:23:46 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 037ED41642
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:23:45 +0000 (UTC)
-X-FDA: 85568662452.07.34E6198
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 1DB3FA001F
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:23:43 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=baOqtyWG;
-	dmarc=none;
-	spf=pass (imf15.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 5BAEB6B05B2
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 12:29:59 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id BC08412135B
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:29:58 +0000 (UTC)
+X-FDA: 85568678076.05.7AB987A
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 0EF1A10000D
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:29:56 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VpiFz3KQ;
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797873824;
-	b=EZOA7ZFVS4e+67NFIbZHb6KMSV66/nvRS0dYusPhSJcQsf79Rbl9biONGQBbBb8OzvCIge
-	4Iyjq+jsjW6y9lCnYv2EnsQl1nlc89xlfZvfL9rRbMGztHofmRvOLg9NeeTsiVKCMskfzU
-	q9aQ4fG5NNR4hqXw7mwCSTbP/gnajqY=
+	t=1797874197;
+	b=yGj1YJySDCSCWVOsVn4MP3AOHp87SCp+aWbfF7AbPFpuswerUKtAarHav1l7kiw4FixbxA
+	pmAsnyZocYjm6p5K1Q8l3kb6sVB/sruPmy9q4q5UVBtLt4c+YIG9CL2kOgFR6rrBfFj1SK
+	Mh2jidEUyeCepj6mi5LihIt96fd8A3I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797873824;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797874197;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bwsbFPLRYQV5sTPpOc9IR/MvIN4xFcWRbn/wYWpT6jw=;
-	b=EmQRZkAtvuWDZo1umOHhYPKvLgRG50JUdGayzlZPaK3fg393rRrknvB4aJjoKtyn1V+ny2
-	mMIhCdcW+6k0UvOnnsS4vnMNaNgY7cquNxtY3L+CCr1YNdo3JUVdqGAoxlbBAb82rxaQEX
-	MjUocRQHcHBNP72csGdm/Hp1zxp1igI=
+	bh=445LGeMmS8815ECAYcqTar9IP9xpakgW1a4c656JyKA=;
+	b=FkvRWuOjOL+UnTWXH1FHOZhfDDMqWaVP5f/NpuQcB93Jt3a64cB/7HZNXMuWVMELXnXWxI
+	rpydfhrzwyJG0ZNRGlMDng+Sws8OdXfQD9+aBzKCkj6OTUU08BecsdmroW+Pjsyyom2gQK
+	0aTXqMQ3t+0TjJzhNxKv03fBDZgqkl8=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=baOqtyWG;
-	dmarc=none;
-	spf=pass (imf15.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VpiFz3KQ;
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3EB836239E;
-	Mon, 21 Dec 2026 17:23:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FD471F000DC;
-	Mon, 21 Dec 2026 17:23:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797873822;
-	bh=bwsbFPLRYQV5sTPpOc9IR/MvIN4xFcWRbn/wYWpT6jw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=baOqtyWGwDqDdQkrYthW9VD8AXyMUZ1yjzPdPPjrb1dBQt/zqb8QNAF4zWVO0+MQo
-	 qItyxP+HD+xrP2qXKVrfF2r2nqGPPL/A0K6jszvIUuocnaezLmrGjvvTNCJhLjbczg
-	 cRhQAUwPSXZZhkV334sKNruf5F510AE59PylC0X4=
-Date: Mon, 21 Dec 2026 09:23:42 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Kurt Lin <lylin1023@gmail.com>, David Hildenbrand <david@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka
- <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, Shuah Khan
- <shuah@kernel.org>, Muchun Song <muchun.song@linux.dev>, Oscar Salvador
- <osalvador@suse.de>, Mina Almasry <almasrymina@google.com>,
- linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] selftests/mm: add a C version of
- charge_reserved_hugetlb.sh
-Message-Id: <20261221092342.2c50746d1784ce44c67979bd@linux-foundation.org>
-In-Reply-To: <aylGobRm00YAyHTP@kernel.org>
-References: <20261219172300.1922581-1-lylin1023@gmail.com>
-	<aylGobRm00YAyHTP@kernel.org>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by sea.source.kernel.org (Postfix) with ESMTP id 022DD454C6;
+	Mon, 21 Dec 2026 17:29:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C4001F000DD;
+	Mon, 21 Dec 2026 17:29:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797874195;
+	bh=445LGeMmS8815ECAYcqTar9IP9xpakgW1a4c656JyKA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VpiFz3KQ1myWHKxrRugJ12rsKj6OdWWWk0sAfIZJfVJMRk1hVfMsLp9RDiUM/Pcxh
+	 KJTfOXznslX3+5zKkSRp8QEHe1mCmm0hAH1cFp1Cnpoj8bF3CNkZCu87d3HS3ZDIYM
+	 O5mXjWMiX9oNnTC+XgVfrqiu42DjwwYoeiNi+/pFGl7bsCzvJzC8M+SGoAkkCJ1V7p
+	 AfiKcnFvQLserLV2hSXwXA44PSH9PgS+vS1dKGuefewBZxyZbH3pboV0N4Lxc6kxpm
+	 02gRYjiFqTvSR/SAg4XPfQKT9wSphLX7CXQFa8oq1gDV+ToWR5nqvCWgkkMZXg83Vp
+	 3f2c85+oIZIsg==
+Message-ID: <sashiko-outbox-282070@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RESEND] mm: unify get_cmdline() and /proc/pid/cmdline
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Chris Down" <chris@chrisdown.name>, "Andrew Morton" <akpm@linux-foundation.org>,
+ =?utf-8?b?RGF2aWQgSGlsZGVuYnJhbmQgKEFybSk=?= <david@kernel.org>
+Cc: =?utf-8?b?TGlhbSBSLiBIb3dsZXR0IChHb29nbGUp?= <liam@infradead.org>,
+ =?utf-8?b?Vmxhc3RpbWlsIEJhYmthIChTVVNFKQ==?= <vbabka@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>, linux-mm@kvack.org, "Paul
+ Moore" <paul@paul-moore.com>, audit@vger.kernel.org, "Kees Cook" <kees@kernel.org>, "Chris
+ Mason" <mason@kernel.org>, "Willy Tarreau" <w@1wt.eu>, =?utf-8?b?TG9y?=
+ =?utf-8?b?ZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, kernel-team@meta.com
+In-Reply-To: <e9037120674765c4b54c6bea454fb100b88442d7.1797724915.git.chris@chrisdown.name>
+References: <e9037120674765c4b54c6bea454fb100b88442d7.1797724915.git.chris@chrisdown.name>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 1DB3FA001F
-X-Stat-Signature: 5gysdm44nqtfyrciwra8xhj5e4ape19u
+MIME-Version: 1.0
+Date: Mon, 21 Dec 2026 17:29:54 +0000
 X-Rspam-User:
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Rspamd-Queue-Id: 0EF1A10000D
+X-Rspamd-Server: rspam03
+X-Stat-Signature: heysw6bo1hp8kswcdsxz9zfnpcqigse9
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797873823-155574
-X-HE-Meta: U2FsdGVkX1/Xj+s4NI+gkdH2mp8kL76hT8JSpM4zkkBXN35PiznYd1mGHgEdZsV4j/7KEtpBXmfIa276G0TpYL4cb+rti7vPs+acjDMvdbSrbPSaWfx0yqzQCHz3ngD8AlzUewQOKVjQn09vLdO5ZvxP8NYGa5tERULtczev10WSIkbHPKqqotHF0zSnTS9xLYL2zWykb1GM8SXoNu/cVPa1BdipdE/OUjIJnculaSMUbFXwhFDN96EhR9jqEhJ1kfH+mSVbFK9xL+Me20KaYu+Jki137xvnsS55YQDclpBsE5HK7NnA/Vf8YLIe70OjrL0s4lHOKvUn1EQaXwbE+3Vv59p/nbX3tBay+ndKG1NAocZUnNkCRRg8IDAWsr49jI8U4sZ6S1OUhpG28JYVwCVWXptUOtxrmfbKm+l7ED6RrYWh/HIvo3QUE9+D/guu8tRVo6O9DWx4bizzrOOU5Ebo39Lo6FXtT8pdXYYonFRekhPWcGtXxl6I6khx9fwDVNaLlLWLlkKT4EIG83JoEVPFT3MvapVI0MfuvqEetiykD9AOra7AI7R23ic3xBRoIhPtqqTJHzRicBFxJDDG4oA8HASSdILQ0s45GNcVDQLxG8vx5VYDXamJDpthp1bDmWx9dlE3w+y6GWEUwJeHVPV9JYYlIeOcZnJeOVrFjwlsmg5V2C1WSwb0eKis2Kijpk6eFW4MFl1A0v12AaU9RC5ibdIKn9chv9q1FhFxvbhrIkpp2RonP/6Qwbno45+e7f/doBIz+4QG0/Ejn7K0bly5RnSlt5/+pXjKH9If/8fE93hnMMyTU9nsskzsIBUKOtztlc9dXdBSkCaNrae6XanCxgLmx1yES1CoX/AgdLNARsWJg8GheAtYuNbQXxI6g19ogvX80g/dyIlTEbjVAOrtZDer9Kl5wMda/Zap2T84my+XJHWsF5R2OTbQu7M4u2mzDNNM28nZd0MAlSC
- NPyP8X5H
- iVzgLmovYxoZ3Rl/Bs8cJmXXSFgCMph92mlROVDZdqzzLW5umwv+fXffggk00VDscjTQ0WGoPCIS2viyssAyaul//EFtzWret3zS5zFie/XtTqB3txnu1zGRae9Vos4i3dnZkssJaPAxEEvH0D178nopUAWcIrv0VKQOEOqOUmgJXin3B0Ecuig6YanoeywQiTNw0WvaDMOwNwNyrItkj1BFnMNzhToUgYaAM+6cHehZwgukcZ+MNgY9VQtwc+CuN3oh+IgdTO3VsKFWZxD/smnAOFYSnNMxrk/jD/1smaJ50NE1AzDyfUO0/7F2qyoieB0E0+J73JRI4xX8/SOj6dFHjb/XNLU01Q2qmS6+WjZUjGgYHN+XR8cK/pe/5OHKu8sZ4FBsweVcfBfe2/BqOWiT9o/cedjAdOPlAbM9D5rWtRQyHaUwkMoCv52rW3/pcphXHB4brV6dcjKRMjAAWioE6RwAs4TRyxbUxsaPtVvSD4qUc5KvDHRnaGG7iEIV9zUzE
+X-HE-Tag: 1797874196-968519
+X-HE-Meta: U2FsdGVkX18yhrg36hX1Hh24chuNq0EHz4wQj8K0nk3/ApGhY7XrK8D0AXoHbj/e1na9uHu5iqu9We9wipKC0u4RRGpZKH79R3kTui27Meugnb7yFc/aGj2EeqRmSBJvXD8NkMnKVmgmAVRiKT9iytUSZnIvAw157QY+YgSdmEx9YkKZ2BavDJXoYBALUPteVX+58tkTcMygQ28YZvkzQppfVtn9b4vgit9ZiQUaPZiTjFG1z+R4eog3n5YNvDWUX/a24m2wLtfsbqOV2r+LyfwCw+1AEx37vDlYyOuyXo7rbSai0o+AhK6oPIX7WORZzl3KPrnWtDu68zNwggl9sOS7q0ocCcXz/Iys9OeUSOAUtqZsxj7TdmB84J6g20lfrsWWouM+pE7CEogEopSj8mCxM3eAY8Qsd75Coytq1DNSw1SrxtoLWuUcX83DKRpNSmrd780qz79+tiw0HjYCEgydSpG+58weKID1mhGZH57RGypZlt8bElZrRC02RUzwrkvcDCEWjrljNoaHX0OZzPspJHSSFtl5sQa8WH5Iy+jkOzV8kH6N3nonLxhW4YVQ6ZNdF/Xbp2J3yXgmq6Mv9Y1RIHcy2/NGQQZWWJcg/NG9OXPvMspo41Zr8dLbGm4vEOrV0wZ3wiI0uCjWdBNVyZ2OufM1tI3wA1ovllPdNqLKKJacEaGScVq9t4GtcN4aDFdyScZddmFW4VQrQD+IlHpRm+Dw/f0aFT7GXNGTj9lBByZFbwp7R+OT1RkqyWzq2qNA8LT3nYAYuHUS6/mMcWNWlZQC4sroRUKKraVzHnYCtmnbycg8trY2TKRdTxYKy0m/RlE+K4iQ0YXICNUi4hmSR75uXdillvkUetC5CQNsb8VSoZBIrBGTguRFLz2PIc8JEBvmhvMig9eWIdCSyuQSq+D5FOXP7rQKC3taLHiIm4jYcnSm//QBmFuM+S10HqpI8PFERxfPl4tX6nC
+ SXuvxQoN
+ 5O960Qc+zSINUaWYENsrfG6TDVEgbReJui6j/4pUd2J2F9BdFXqyIwo4YwJJml8EbFxirN13z5dUqcOW7QB9SyrQ7VYgmxWBTnEpvdZIk05/lrK0082ggKWEuv4I4vj6br9wjM5xQD69f2OpIlVOxlwVTWmxpYXuuBGxQ0EC8Jx2HYrtI6vKPyhpYueYxXf1sXeRBrI9hfxMmuo93F/GCgdbn0xdxfScs73kjosimk0fG30x5Ux6LC41bTfLbYi4jk3qZcMjsGs3Tk1b+hIAQ9WhAQIwXXD4V3BWQxmb6qMKMyqt3qSTOW5lUvV7czKQaufFKSgdaq7SE5g8E0y7FMC3GV+gqT5Szx/XjQLP+aA5a43Zbb3QRE1YJLZCyt+Fq4X1s+wwNzI2vpwKVAoIL/3YF4M+oo9Ist+lYnT5dS5vWJqIoaz6hIE7yN6Qujp/xvk1MvR+rGsI7SM72VMzTCy5j1cPsVAAoIU7JUr59kz79R3gxWo1uJ8Z0oCOte3MUKcjzfAnWIkAWZYiI2+omUjaCveNkzHoXrn+EvpHU2TcdN6aui8FTA/l00WbsdPybNWdwb6xLuJNlqifzlQU4gPCZGv7SO8g3h4xR6P/ED8IsP0VUOSGLlevZHPKVhzCnGBTlE+YNwx/3q4zVJ1L+Pu/+1adcWilEx1FibH6GrgBKM5dWDeb4y8QLYmfArOlBiuTAI/LHBTJUwzvrPcZSq3NQwTa4cIFT5u7NVuTGMnb9Pb70mUdAQQeZbi7dn8T0/QXb2nvbZ9+N9wGz/hszAnYuD4pr5OtprO7HkpBGlacJ5B7CiI2QftGYehtWpnROKHGWmvyVfWf0JpiwZrROx1pUAF0e/kNAPYT2HgGjsHNXLtuvG9Z4kborew==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,40 +100,85 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 21 Dec 2026 17:32:49 +0200 Mike Rapoport <rppt@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm: get_cmdline() adds extra GUP round-trip and PAGE_SIZE bounce
+  allocation
+--
 
-> On Sun, Dec 20, 2026 at 01:22:59AM +0800, Kurt Lin wrote:
-> > charge_reserved_hugetlb.sh takes about a minute to run, which is too
-> > slow for a selftest [1].  In the same virtme-ng guest,
-> > "charge_reserved_hugetlb.sh -cgroup-v2" takes 62 s, while
-> > "hugetlb_cgroup -cgroup-v2" takes about 0.6 s.
-> > 
-> > Add hugetlb_cgroup.c as a fast C version of charge_reserved_hugetlb.sh
-> > under tools/testing/selftests/mm/, wired into Makefile (reusing
-> > tools/testing/selftests/cgroup/lib/ via libcgroup.mk and
-> > tools/lib/mm/hugepage_settings.h) and run_vmtests.sh.
-> 
-> I like the idea of rewriting the test in C.
-> I still didn't review the tests itself, just one comment how about it's
-> addition to run_vmtests.sh:
-> 
-> > diff --git a/tools/testing/selftests/mm/run_vmtests.sh b/tools/testing/selftests/mm/run_vmtests.sh
-> > index 973cb715b326..bbe7094b9b0a 100755
-> > --- a/tools/testing/selftests/mm/run_vmtests.sh
-> > +++ b/tools/testing/selftests/mm/run_vmtests.sh
-> > @@ -318,6 +318,7 @@ CATEGORY="mremap" run_test ./mremap_test
-> >  
-> >  CATEGORY="hugetlb" run_test ./thuge-gen
-> >  CATEGORY="hugetlb" run_test ./charge_reserved_hugetlb.sh -cgroup-v2
-> > +CATEGORY="hugetlb" run_test ./hugetlb_cgroup -cgroup-v2
-> 
-> Do we need still need to run both versions here?
+commit 38f066e34c4710b171eba300cdccd9a937dd5c3a
+Author: Chris Down <chris@chrisdown.name>
 
-I suggested that.  Keep the old version in place until the new version
-is up and running.  Then zap the old version.
+mm: unify get_cmdline() and /proc/pid/cmdline
 
-I've having trouble parsing Kurt's timing data but it looks like the
-new version only takes 1-3 seconds.
+This commit moves /proc/pid/cmdline's get_mm_cmdline() helper into mm/util.=
+c,
+adapts it to write into an iov_iter, and reimplements get_cmdline() on top =
+of
+it.
 
+> diff --git a/mm/util.c b/mm/util.c
+> index 8073af6708fbc..61f68cc2a7d58 100644
+> --- a/mm/util.c
+> +++ b/mm/util.c
 
+[ ... ]
+
+> @@ -1043,34 +1083,97 @@ int get_cmdline(struct task_struct *task, char *b=
+uffer, int buflen)
+
+[ ... ]
+
+> +	if (access_remote_vm(mm, arg_end-1, &c, 1, FOLL_ANON) =3D=3D 1 && c)
+> +		return get_mm_proctitle(mm, to, count, pos, arg_start);
+
+[ ... ]
+
+> +	page =3D kmalloc(PAGE_SIZE, GFP_KERNEL);
+> +	if (!page)
+> +		return -ENOMEM;
+
+[ ... ]
+
+> +int get_cmdline(struct task_struct *task, char *buffer, int buflen)
+> +{
+> +	struct kvec kvec =3D { .iov_base =3D buffer, .iov_len =3D buflen };
+> +	struct mm_struct *mm;
+> +	struct iov_iter to;
+> +	ssize_t res;
+> +
+> +	mm =3D get_task_mm(task);
+> +	if (!mm)
+> +		return 0;
+> +
+> +	iov_iter_kvec(&to, ITER_DEST, &kvec, 1, buflen);
+> +	res =3D get_mm_cmdline(mm, &to, 0);
+>  	mmput(mm);
+> -out:
+> -	return res;
+> +
+> +	return res > 0 ? res : 0;
+>  }
+
+[Severity: Low]
+Does routing get_cmdline() through get_mm_cmdline() add avoidable overhead
+for kernel-buffer callers?
+
+Previously, get_cmdline() read up to buflen bytes directly into the caller's
+buffer with one access_process_vm() call.  Now every call adds an extra
+1-byte access_remote_vm() at arg_end - 1 and allocates a full PAGE_SIZE
+bounce buffer even though ITER_KVEC buffers cannot fault.
+
+When setproctitle() is detected, get_mm_proctitle() also reads a full
+PAGE_SIZE from the remote mm regardless of count.  This hits
+audit_log_proctitle() on every audited execve() even though it only requests
+128 bytes, and doubles the PAGE_SIZE allocation in kstrdup_quotable_cmdline=
+().
+
+Could get_mm_cmdline() copy directly into ITER_KVEC destinations without a
+bounce page and cap the get_mm_proctitle() read at pos + count?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/e9037120674765c4b54=
+c6bea454fb100b88442d7.1797724915.git.chris@chrisdown.name?part=3D1
 
