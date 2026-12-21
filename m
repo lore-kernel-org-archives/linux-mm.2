@@ -1,96 +1,116 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 077EC606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 21:42:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A520A606A31A
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 21:51:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MwgHRhJZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XLzX9/Gb
 Received: by kanga.kvack.org (Postfix)
-	id 151276B05BE; Mon, 21 Dec 2026 16:42:20 -0500 (EST)
+	id 6BD766B05B2; Mon, 21 Dec 2026 16:51:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 128956B05BF; Mon, 21 Dec 2026 16:42:20 -0500 (EST)
+	id 66E016B05B3; Mon, 21 Dec 2026 16:51:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 03E086B05C0; Mon, 21 Dec 2026 16:42:19 -0500 (EST)
+	id 55BD06B05B6; Mon, 21 Dec 2026 16:51:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id C3F646B05BE
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 16:42:19 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 38E001C3C83
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:42:19 +0000 (UTC)
-X-FDA: 85569313998.08.C165161
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 8BD6C1C0014
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:42:17 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MwgHRhJZ;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 2485C6B05B2
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 16:51:26 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 63A421A167F
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:51:25 +0000 (UTC)
+X-FDA: 85569336930.28.8F5B82F
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 88689180004
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:51:23 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="XLzX9/Gb";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf16.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797889337;
-	b=jUaoqvmlXqFXtflyOdzsVJ4C2uWP/en05GyTwarXPuev0WnEjzWtU/FdMIqY3klocazT4P
-	ZgEbp5ir9zemu1iuD3xn2Im4insP+vyqcsOPHblnOE/7FglnScAL+R7B4iMKpZB9ohK8Xz
-	hOl18f1+dbPESG9kC9OIzQFXQDxOp5U=
+	t=1797889883;
+	b=SA6qcYP+q/IpDLslFyXN5J6VGeJ5X5xyA7v87+tJMIdRkt9NkauvkXUPADdRyVzqoEOFuj
+	5nHyrO5dRcG3tVC1wfRXSLmGPKPIKdd6uhOl5+sg3ayV9O4fNGXeEU46TDyyXSgGJ90Cx5
+	Ra90M0UMdB/Pm1/TJcHbxstg7F3XjZ4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797889337;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797889883;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=l4H+bdKou/UqS8rX5W/IHTZ4DRD6i09KN2ugnFYTddw=;
-	b=1fa91D2HfZmYSgKuvSobD8PfO6o3ObuGS2pH35ofqYGrFx/umJYI1RB692hMYdq9Qtfdzp
-	HXSLtPhq+Uw1it7vo6LMIMWjBFrl3o6Qjkmq0PAMgcpMGjSQKjxAKFjOsG0iphlL2RNMHn
-	EHMD1D+YctxG4VXAC5ArLwD0Mz6g5Bc=
+	bh=IvHT5VxFV3oVGIfVf9x2SfPDsBHqMCV+MwLiz+t0HF4=;
+	b=P3ma9BQ0Llr153LmCVx+dC1xL6M0HpcZxlrrh3/OzoCMy9sMAkxb/t4HobkpHz9KEtfD52
+	lfqZO28F/WEXRmTlE/e+vd2dJGZXfkW5JZQQFAOqkG+pGiRH9x3Fu3A+t1QV8nhsGO1Z3c
+	XrAKZEFI1A0P4CZ1IN3fWnL5BXVpGZ0=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MwgHRhJZ;
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="XLzX9/Gb";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf16.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2D8E160DC9;
-	Mon, 21 Dec 2026 21:42:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FFC21F000D9;
-	Mon, 21 Dec 2026 21:42:16 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id AAC5C45217;
+	Mon, 21 Dec 2026 21:51:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EC831F000DA;
+	Mon, 21 Dec 2026 21:51:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797889336;
-	bh=l4H+bdKou/UqS8rX5W/IHTZ4DRD6i09KN2ugnFYTddw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MwgHRhJZ/YvMR8ekz2zQ8a63CPm9gIf4PU4FjFRMuYFG3AeWOGmZk1KZx2Q7kHPcM
-	 GscsLBrbBEcs3lO+e4tMwUIN1jh7Wuv822c1BQIYZivCNOjpWAMR2QKwgUeouOo8T2
-	 ZGkdRK+33A0lV66oYgIxbvmWdTkFWBQ0sszQUna8pzEJmenlHo9hfgB2wwYmszRHeB
-	 SVf1fg/AWdzwL5IvOmN/2Xr2C9aGsnZRK1i5BFrPo+Yvpx+DpgOKSpA/ecKtFUyFmU
-	 LdjjtGzGXD8VMxPwpSd+LCDHv2tHdTVNgFq7F1nCxCis23jO3Q6Rz9osIvEFuxDgJh
-	 jsHc0M3xsSKKQ==
-Message-ID: <sashiko-outbox-283359@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 6/8] kho: report how much handover memory is
- preserved and restored
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Down" <chris@chrisdown.name>, "Pasha Tatashin" <tatashin@kernel.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Pratyush Yadav" <pratyush@kernel.org>
-Cc: "Alexander Graf" <graf@amazon.com>, "Baoquan He" <baoquan.he@linux.dev>, "Jonathan
- Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, linux-mm@kvack.org, kernel-team@meta.com, "Breno
- Leitao" <leitao@debian.org>
-In-Reply-To: <5503b3e719928702d49b24044d19b899fecd7666.1797802756.git.chris@chrisdown.name>
-References: <cover.1797802756.git.chris@chrisdown.name>
- <5503b3e719928702d49b24044d19b899fecd7666.1797802756.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797889882;
+	bh=IvHT5VxFV3oVGIfVf9x2SfPDsBHqMCV+MwLiz+t0HF4=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=XLzX9/GbCoSdLu/e4WGkphboLI6cmcDCJkCea0npXT9SUewBTS6+ycaCmhcKVI+ZU
+	 uJ73olyVf9m1k6moUqzhRqgkN/ptx3iyd98AwMPV//0sQM+oeALo1344pWlJFnpIkQ
+	 ZfNZmw2oR9n5091dvwlNcMLpl4gLIGCs6DTyG0KF+hr7oXxkXjirwKRdWV7Eert33N
+	 5aGK2wAThnY7GBUTVByzLvSQxINfGzbUy49FwVdJ0eZhoe+/kj+dMCBxIMKmOBjIvp
+	 IoZ5E5CoEFUJzBPpzYlUUEWkUJ3OTrU8cJfGEFzVGJi8MWf/GK8XH5Uc9atGhUjvvx
+	 CNrviCMPFGfkw==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 21:42:16 +0000
-X-Stat-Signature: ywgdnckkacenhj1kcfdua1sh7759xqws
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4 1/2] mm/memfd: reject seal additions while the
+ mapping is frozen
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Long Wei <longwei27@huawei.com>
+Cc: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>, 
+ Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, 
+ Pratyush Yadav <pratyush@kernel.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Shuah Khan <shuah@kernel.org>, 
+ linux-mm@kvack.org, kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, hewenliang4@huawei.com, 
+ Pasha Tatashin <tatashin@kernel.org>
+In-Reply-To: <20261219104039.40070-2-longwei27@huawei.com>
+References: <20261219104039.40070-1-longwei27@huawei.com>
+ <20261219104039.40070-2-longwei27@huawei.com>
+Date: Mon, 21 Dec 2026 16:51:18 -0500
+Message-Id: <179788987842.2593083.361421434837052867.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2350; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=pN7s6MoY4HGfKUefkqrZU/rqf/EAH+Tu1lLWYA9PXfY=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKZ9YT0Bq/GR5NGEZJwq0idwFCKffYpZTLblOm
+ ccTPM7uyeWJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaymfWAAKCRC7dyhM23N6
+ 3kDoD/0al0ITPAXaBp/y1d+gWoCx2RCNPBUNa7V0soZAU9n9WfCrYWcCkAL6ZS/TfVr/N9YcvTC
+ Ps8/HfDH83AeoTd0GSmfbp6KrztbkW011/G/Pwmd1sK1b7MxUisBbjmbVMxPGFvQGhOL9LvSUpr
+ RUNf4ppzvc1RZE44yvhOFwnDsaS3o3Qz5EXk62qvycqyg0DrOKeytT6bvu9W8kDJn8t2dtNYmCc
+ KOGO6I8qAcrBXfka+REAM8pVYWG3JRNGAkHrOw7Z6U8emhuYJRykmF1MH79iRdiVoaLuPrmgsqT
+ pf8476bJBicVx0ucYeP8aXpiGXpj+Zin346ll+k8QghjBEoXdcyXBCzRjGT1a6wKZ597u3ic4tB
+ NClC+DEa4mFJP69IGc9Yb2e4UzmrfEr6+Q22vYRNCS6tPbBt7aD0n2irj4ruii2wchEYYxE7wAG
+ gf0XOk8MvRnPGVB6upWn92ExVO/0rCuYNlwlrP2r1nTXK5qZcJokyFLLVdkV6WtDAfgWWiy694m
+ aGY/8SnTmcWTgdXsWGOtjETJSW+8TkjU8OfjPTfNihCQ6bHo9S3A0GsjBtAPoqvEqjl5txFi15b
+ 4w3u14mEjREKqUEHgNGalZ/jS/wXvvaEdYcwyTKiOwAKsg+ME5+ES0CK2BaD7Cq6d/oy8r3RqUP
+ kPjjI8UsbgTTD0g==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 8BD6C1C0014
-X-HE-Tag: 1797889337-213815
-X-HE-Meta: U2FsdGVkX1+YKYRoQI28kJDs7TRur6fHKTYueBORY7evxsyryTincNQd805Lwrvd/PPCURKkr4b0fHDdH4oZ6rWlJuN9+Dr2qLM99HyTEMSYSh9BykV3MD5RehnnAq4/LF01QffbO2KGiym5CkYKjJKhXJ4XNEHMa15n0x+mg3Pi9XZ7kdU3SS7SI+HQYb8BMOB2fn/32HKx8tJPAi588B3N73XwFNPm+oQsy/Y/MckC64CcJftvsxIlzH+kCVrvPfovuuLAcuFfRmWoaP9JQxoMWUJErrkws7Eg4NQH07CAkmlZPTnG+ph+JVnB3dib5ObyBUPApmMXE1xpOtnaVz4cdnHPhfWn70y/CAYF6pk0PCcFxT9MR7wJxei8NooI/X9D2B4VahK7lgsVlqgrCTsZfU8sJ9theP8LRhuvLhjoSWOJJyqSzb7Qyr7kAu/POpncrhjI7oEaa2jCk0M1xBEMdKcYEksC+arTVXhdx4iXhPbLwquQaTii3Rv4fexI3k+C2EVdYYgKxXMv/iAFuRrp78U9GnZVIbjl0HtUTxxf1yQSpENdUQWUQiIad04S34o+V8YS3/tMSktvYztgv5DpxqvTr5KBTtnTV5PyWvbs2WDzpvuDT2TX0mzxbAJSjOX3k5fSKOVU3d3G4fYh466Esa9d7V2g+QSKTFjDJUFuY9o8d75lY9nowEBc1nt7A3wGw5O86kHPYxVk9Wb9HwHfL6jAYIYwAPp4F//bJNyRH+XACLC0oPv8H+YtZrm09UoMP+ECz+FTaM5xv0dyeHzVttun1LboYKJ0M2M75ttClDev2bUjzl/FenNqIoDNkUoWP8LbD012jeAMT9tgXiv7Ujt9KyIAPdq/kNJvlk3uJgQGZ3t9YTw1JT7I5BPhm/YRZSmnt6uQOSXitGmrytV/CayvYvSNVMLXxR1W21TCwWUYfOgxqf0sUcv6h2XG4qAvzkqnqPJw5pU9BIi
- +N5K1518
- S/5jV//L4i4VCR3fu4RSxqbF+rJF0+DUx3turXqnfD+KL10+Mw2sSwJiH0cnKKeptHcm+eDqVQSjTTPfprS7zoxnjFEjbGYf1rPXXTumkAmDkAHrBdWExKorIObXBdi4O6Sztzx2EE1a/ZYwN4hs7CfvX2fv+NbU9RnVmEWRWlCyMCVdfmZq6dkVg51NFjSShjFrmyHm4OA4mm7Np+++YANJHYAv9QOHAHHjUL4ZzCx/LNQUe1atmC9c1Vlr1NxzBHMWnqz5a/lqQdaeLtVokSQadkdp55TRSnlPWqXeLEuFEbV2SC7ZwzFxUgpJLKKf4k8A5BXy2w9569BDrurdSwdA7qn8dM276fzhsehNE2820x5jJGjL1KBryUofX273Tj3D+aZrqlct+WFg+fhEGq71R1+ZVXkQxD+v2FNdQDeATOocFbVMBsCejbIXUeFP4J4qPGe6hn5ZGr8zwtE/g8qRpuLOxXIjxCvVVzkRvodCbty5rbBAVyU8x+66JiHzKhEr7uWnTLrqvRMyVQb421oQjzEjZzmA34INwiRMLuzr1WISwZxE3ws1AAlqZMLbDX/d/hpp3eZ0fuZcbRf+toaG3d6GXrOPvFxg0JtnCOLACiIOlUl97Hb6Ist83IAHCESd00XN0TgRpcqEC1uws8X6dZyWHTTlQFL+7dikZ1OEMfuoJGQYFU2kzO+MdifEUKIR6fMklB6Zs/qAP4YLxf+e5AFqOgXKmTgF0FsT1D3Gbi35/sqRZqXDeQg==
+X-Rspamd-Queue-Id: 88689180004
+X-Stat-Signature: u6p9hzngn8pzxw6de85f1je84n3gidb5
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-HE-Tag: 1797889883-236841
+X-HE-Meta: U2FsdGVkX1+gJCFGCYw+SdNs1j5t6OoTI4K4F9fbA29L63mXYqFK8/EG703TmZHLeU1s3hEFHjBDdAfu1uTgI2Wx7YhSWol9Q0EgvbYLdm5C/RW7h6uyZ4JIghQ12CTdhQWCk9YkeO1Mz9SQSQbLDy+WPhqlNp86gkHH2KMHDvJnobvtfFVik6EaSKNX1VgJqvQmZUi4kVpjgno8KToj08H1AjBywGotkhIMoNadvE1o/PMw+Q5u6PvlYwn8CyPUq54Mq6iaLYTfSyh8Bz5oXKEWM9NU4eiVORhFOZ5vONv8NAYhtgnPqy5JXblbJiecoHLbpCwUHnOfpZWebuIKe8Q+Bnc/B9qLP87Mfe/P0oe8YajeCjQH1B3BJFBIEXLCcAgnU3dTu5+FyhAStRr9yKtI8A5d2pSsuGBFZogs+rAkJwOy3fCAip9n6KhIbwjt3RjpqrFzWnMUOTiw4HasdFBWwtaN33g11kBJ0WRw6rf3UM+S1SfYqmQy+R8LzVJF2fFsrhGL2e58UMHO0mWUX1pqC+6Ug38Jx9K6G5AAsZ0GKHKiDaV4zuUsxwmDSlGPMBOcdBGXKOw2XHhHf96rLvL88vkLWS3AXEt1BpWIi2dVJdMS5f++VBxxhnq+FyDRKxTjm7JpEwOvpQoXMo0qb5jltr4w3gJ0AnKUq2wZFDTuGYfX4uo9sAyp2vDOzYjuvlumeClCLSr39YGhs0phFbDnFmSmaAiGQtl12/ck06kowRWTEDLyHS9oKnPSz96OXl2uDFyA+uQbTtBrK7n+fz7IuFNm8PBScVwpt4kF9CBxzjmXpvVApclKMGRZXvl2nTrVNbDFvtW0ZWOfCuvt8Rs1aVAkvBDROHbJRoUqBc91ugH4Ff3MFqwa14aJQNfLW1pkUm/HeCWiuiePGv25rdtgIhMOS90M4JpJvewXS9Nqg2e5oZrYnkJxvgIpijSLCmV1sYXWx0XqFoN95WB
+ 5gV+TLGB
+ bT9IhfDvv48trAVRWR9e/yaChPgwXc5mCrTuQQfiMMsc0Xq83XkVMr8G+U+EyLbHOLEgB0tUXtHI/yIYyq6wvAI/4LKcKOvZ5tqNOgq+CzN7W7K046/rW6v2/5YJ+UnNC2gL2g2i0mIsu8ErnuE5EAAvPSxW9inW0u9WMQ3zhHAh8VIsa05OEWUAGm/iaGLtxsAwLV/W+ehKl3w3H9eqcy3KTY1A9oQuNItF+GRGzbbGQZUHP95hFyIfJjBxq6slWcR2T/K6OwBpyNupIbMZujkDk10RhaoKIvvpRqKWHsAxcHzPGWHqFH5tsRI0IjpKoO4g2QNS0DIrWjbFyOmZDQlkV/PD9UBhJuzqJ6smBNvGCYQRy54SucioZQY+TQPH+wQT+ru96e4vHY3eC70aV0CbLAvnqsajKgZQr1Jn810ePCU1V3bqY5kuQxyluh0XgmVYtiagNv8fvybVxW2AY3dIjlA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,53 +119,52 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] kho: preserved_pages omits range when
-  memblock_reserved_mark_noinit() fails
---
+> A seal added to a memfd after the memfd was preserved with a
+> liveupdate session is accepted without any error, but the seal is
+> silently gone once the kexec handover is over: the retrieved memfd
+> no longer has it.
+> 
+> memfd_luo_preserve() snapshots the file seals into the serialized
+> state, but userspace may keep operating on the memfd until the
+> handover, so the preserve-time snapshot can diverge from the file:
+> seals can be added at any point in the window between preserve()
+> and kexec.  Operations that SHMEM_F_MAPPING_FROZEN already rejects
+> (ftruncate, fallocate, writes past the end of the file) cannot
+> diverge from the snapshot in the first place; the seal set is the
+> one preserved property with a change path still open.
+> 
+> Reject the change at the source instead of resampling the seals at
+> freeze time: memfd_add_seals() now fails with -EBUSY whenever the
+> shmem mapping is frozen, i.e. from preserve() until unpreserve(),
+> and after retrieve() until finish().  -EBUSY rather than -EPERM,
+> because the condition is temporary: it goes away once the live
+> update is cancelled or completes, or the session is finished.  The
+> permanent F_SEAL_SEAL rejection comes first, so adding seals to a
+> memfd that already has F_SEAL_SEAL keeps failing with -EPERM while
+> it is preserved.  Seals that are already present stay addable as a
+> no-op: the call only fails when it would add new seal bits,
+> consistent with memfd_add_seals()'s existing idempotency and with
+> shmem_setattr(), which also allows the same-size no-op truncate
+> while the mapping is frozen.
+> 
+> In-range content writes are unaffected: the folios are preserved
+> in place, so writes to them still carry over naturally.
 
-commit 71ac9984c14a5af53b5655a26aef3eeaad24b98b
-Author: Chris Down <chris@chrisdown.name>
+The commit message is too verbose, I would reduce it down to:
 
-kho: report how much handover memory is preserved and restored
+memfd_luo_preserve() snapshots file seals at preserve time, so a seal 
+added afterward is silently lost across kexec. Unlike ftruncate(), 
+fallocate(), and writes past EOF (already blocked by 
+SHMEM_F_MAPPING_FROZEN), adding seals is not yet rejected.
 
-This commit adds preserved_size and restored_size attributes under
-/sys/kernel/kho/incoming/ to report how many bytes were preserved by the
-previous kernel and how many have been restored through KHO.
+Add shmem_is_mapping_frozen() and return -EBUSY from memfd_add_seals() 
+when adding new seal bits to a frozen shmem mapping (between preserve 
+and unpreserve, and between retrieve and finish).
 
-> diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
-> index 064ad54c8e919..edcaa108e7d3d 100644
-> --- a/kernel/liveupdate/kho_core.c
-> +++ b/kernel/liveupdate/kho_core.c
+otherwise:
+Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 
-[ ... ]
+-- 
+Pasha
 
-> @@ -644,6 +647,7 @@ static int __init kho_preserved_memory_reserve(unsign=
-ed long key, void *data)
->  	info.magic =3D KHO_PAGE_MAGIC;
->  	info.order =3D order;
->  	page->private =3D info.page_private;
-> +	kho_in.preserved_pages +=3D 1UL << order;
-> =20
->  	return 0;
->  }
-
-[Severity: Low]
-Does kho_in.preserved_pages miss a reserved range if
-memblock_reserved_mark_noinit() fails?
-
-Earlier in kho_preserved_memory_reserve(), memblock_reserve() already
-reserved the range before memblock_reserved_mark_noinit() runs.  The
-latter calls memblock_isolate_range(), which needs two spare slots in
-memblock.reserved and can fail with -ENOMEM in memblock_double_array().
-
-On that early return the range stays reserved in memblock while
-preserved_size omits it, contradicting the ABI in
-Documentation/ABI/testing/sysfs-kernel-kho.  Incrementing
-kho_in.preserved_pages right after memblock_reserve() avoids this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797802756.gi=
-t.chris@chrisdown.name?part=3D6
 
