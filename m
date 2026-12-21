@@ -1,99 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED64A606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 13:10:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EA8B3606A31A
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 14:00:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giDBRCuD
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HPXi4jeC
 Received: by kanga.kvack.org (Postfix)
-	id EF9C36B05B0; Mon, 21 Dec 2026 08:10:55 -0500 (EST)
+	id 7285B6B05B0; Mon, 21 Dec 2026 09:00:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id ED0D86B05B1; Mon, 21 Dec 2026 08:10:55 -0500 (EST)
+	id 7002B6B05B1; Mon, 21 Dec 2026 09:00:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DECE56B05B2; Mon, 21 Dec 2026 08:10:55 -0500 (EST)
+	id 63D836B05B2; Mon, 21 Dec 2026 09:00:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 895186B05B0
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 08:10:55 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 0822A14155E
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 13:10:55 +0000 (UTC)
-X-FDA: 85568025270.24.E9BCAC9
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 5F3F940009
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 13:10:53 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=giDBRCuD;
-	spf=pass (imf27.hostedemail.com: domain of pratyush@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=pratyush@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 3C99D6B05B0
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 09:00:48 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id B4F9E41555
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 14:00:47 +0000 (UTC)
+X-FDA: 85568150934.05.0D23CBC
+Received: from mta1.migadu.com (out-54.mta1.migadu.com [95.215.58.54])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 78931140019
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 14:00:45 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=HPXi4jeC;
+	spf=pass (imf23.hostedemail.com: domain of qiliang.yuan@linux.dev designates 95.215.58.54 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797858653;
-	b=auunYZ9cAC3hMabf/cj/UMPQGj4KMy7p0hzjpm1ksEWZcfLU1WuemyubpmtTU+REjkylvy
-	wm7nBMbDcY02m3kVP/x3chG63rGRTFBe8nezcPzYgV88GS9D4iUQnJDS+rnwObWhrM8d/B
-	BlctAfVsVYrdh1xK5z0am3QW3jWBOtk=
+	t=1797861646;
+	b=1wL0mKt5D6SlBj6VB1WW/LxrMOqdIojjYprtdwaujWT+6L8rRDe2NNgk39UQZemfQLoZ+b
+	QIgECd++TYr/GQkdW9izy7Jt0oOAh5Sk6jWdSoUjJiVaUm6El9Nh/qEQAiHKs1/lD2xdA+
+	edFQsD2kj4oMTsAvpN9AGgyRADyWCIY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797858653;
+	s=arc-20220608; t=1797861646;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0QiaDzrEut4NbnXFGj/wIX93BLdfHyrncHdkfGS5ZJ4=;
-	b=RO0VJQ0y4hVskvEodba0iqZfbMMhF4ZAUPSOQwTpuTArBnGlW0CEibpVcpb6GD7l7GqOkX
-	XzDX7BmfwXfFydwSx9zhud/HwiWCezFrviTfNuMgUxdgk6G+x2ZtnZd8LlhRcRXjRgX3xF
-	KOxmCWhXlxWGCVaMEYXmDZjJ3hgVmnM=
+	bh=+qDLpaH0FbLKUF9e97Ixl+Zwk8DBHqnqfqBzLHmwoBQ=;
+	b=Zq70OZXxEOCOtdXcKzRkqcWivV635c4DqXyrK6etMk9AGCvJ7xtKmc6Ycbxymxra2k0KNl
+	mNX0/1hdfj3cfVdHEye7nTtSUr8BynvhKMMSgVEjlU2QCqQyJtg6RYGH1gJcsjWIqB2xcC
+	y8seOckMsO1h1SfSgB/I2ppo2yFSttQ=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=giDBRCuD;
-	spf=pass (imf27.hostedemail.com: domain of pratyush@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=pratyush@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4089E4327B;
-	Mon, 21 Dec 2026 13:10:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261411F000D9;
-	Mon, 21 Dec 2026 13:10:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797858652;
-	bh=0QiaDzrEut4NbnXFGj/wIX93BLdfHyrncHdkfGS5ZJ4=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=giDBRCuD6mFYjcyEmcxSsWh4sJjfPTMxsEYb4O8YPz4f7+xiajO+jk0KqrqZSX44n
-	 X+fgggvN3O/Yw4lg135CL6DgIC+YzHfHt0NJdhY3HTx3xqeGtW3FiGUxRFIyVEdgX5
-	 jZcGnlY6UqUvn19cwqVlyPVoB4+9KrbMQGHr37VNpoNxn2b6jNvETgB8bJoQkSSzhN
-	 u5geFCFx4GXKZ+a4XZ26TvIzd6Zu39Q2TTNbyeG7ECw/ItquMlahsHBKxjs3FTbFNj
-	 Sfx+aSzxhcUVCMUXiWmtCXku9+HpmxOZHp6QymtEsHWTAPPZ2ui0cIwTGrFcycW9zY
-	 hTPtkPY2xoH4Q==
-From: Pratyush Yadav <pratyush@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Pasha Tatashin <tatashin@kernel.org>,  Mike Rapoport <rppt@kernel.org>,
-  Pratyush Yadav <pratyush@kernel.org>,  Alexander Graf <graf@amazon.com>,
-  Baoquan He <baoquan.he@linux.dev>,  Jonathan Corbet <corbet@lwn.net>,
-  Shuah Khan <skhan@linuxfoundation.org>,  liveupdate@lists.linux.dev,
-  linux-mm@kvack.org,  linux-kernel@vger.kernel.org,
-  linux-doc@vger.kernel.org,  linux-kselftest@vger.kernel.org,
-  kernel-team@meta.com,  Breno Leitao <leitao@debian.org>,
-  sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/8] kho: reclaim the metadata page left reserved
- after kexec
-In-Reply-To: <305c0baf2b275db438dd4193136b03b3863094e2.1797802756.git.chris@chrisdown.name>
-	(Chris Down's message of "Sun, 20 Dec 2026 13:41:16 -0800")
-References: <cover.1797802756.git.chris@chrisdown.name>
-	<305c0baf2b275db438dd4193136b03b3863094e2.1797802756.git.chris@chrisdown.name>
-Date: Mon, 21 Dec 2026 13:10:47 +0000
-Message-ID: <2vxzbj6e6ap4.fsf@kernel.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	imf23.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=HPXi4jeC;
+	spf=pass (imf23.hostedemail.com: domain of qiliang.yuan@linux.dev designates 95.215.58.54 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=+qDLpaH0FbLKUF9e97Ixl+Zwk8DBHqnqfqBzLHmwoBQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797861643; v=1; x=1798466443;
+ b=HPXi4jeCvVjFha8ubuIYpmBZ5ezDcxg1l8HcDWtYpQBXcTFxqkWmz9nYeXlL9ryOXAnuDheh
+ jZu+7heayqYblkdajWiWcYlmpM2LmhHFa4YAXIG2kD0tM9ukUTlkPCdTgzxJGKVJO5p5QkzCleE
+ 7x5d0IDCOZifn1cNDQNaWebg=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 5ee0190c104cbc56;
+	Mon, 21 Dec 2026 14:00:31 +0000
+X-Mizu-Trace-ID: 5ee0190c104cbc56
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+To: "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Vishal Moola <vishal.moola@gmail.com>,
+	fujunjie <fujunjie1@qq.com>
+Cc: Qiliang Yuan <qiliang.yuan@linux.dev>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] mm/filemap: read ahead for mmap readers that move backwards
+Date: Mon, 21 Dec 2026 09:00:20 -0500
+Message-ID: <20261221140020.40770-1-qiliang.yuan@linux.dev>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev>
+References: <20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 5F3F940009
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 78931140019
 X-Rspam-User:
-X-Stat-Signature: hec3zzb1x8gm66b9utmssqdo4shx88c5
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797858653-741176
-X-HE-Meta: U2FsdGVkX1+RozOZ2S/324ojiqBIhHV7XTanv7mJs6X6gSK8KDB0JpWmEP7IpKW5tJ1HQiTJDwrvw6dOr2wNc2/8BJmfGJuQ64oV0X/dEvOJ+COaxQ9/TUhv7zC9ECN6OUsxNqX+X1qWuJpAxxoi8az6PSpU7roFAPxPL9X9AZET7TfVQ1mlSaLNXnAarS0e9oPycTi/7Q+FAFvTjyKSH5f2BInk+jjkDpjEv1KCXJQ56rvV+DJ6rLpKdLUTIMokURbNQO2qfrYN/nsKYukKzJ8F36YXflw20myEOmtC2B2ckOfwTqcmlmE07v1c7gI3irqGpcZwOzMBhEhR6BsMJLzL6lmNF5WYqICnffl7iSY5EUSgjASd4W/8VmNkACuJCqAjT/iy+kajvMX+eS6ktEIo5LML2zX9ysNDwSXF89Slq/tZ22Xe572z305c4fJK0TyTHdiRLobGJcSonqoANgYaHV4GZicU21kg8lc3aonMdJcOjImfc1pMhBrZ7Gt1p6hArIz6MrrphImDG+Q3683MVfv2QMqRmxn/KvhVusHekFet1+vLpFwr+yCojBkWQCj1DlV0VHNJU0CJ3cvasvzG4DtaIHlxmn2Xkr5WQMmBFiOKyuhIotYMYjqTCOUzVNKgvRLWcjsLsGTCzJDTGICSDsfHxhVu6svFwOla4iWYpR99KR2GB/CUmfsxF9FtP7HuJEqCNSpTFtEgNTi31YyCrhXA17iUMvBrccDYg+lgeELuc9LY7kldrnFxmUkHZsqRjb/A20Ey4E1edZwqcSVJKQJTwwUzFp3y9zdDXeGXHf4VYtcK2eM8fyJBkFa3FAIBbhemfM6GhxHLzOvy/IvZQ877H6GSkFy7wscAUX+7wHtAT0Y13SBYmWn42JTs3kVk+xLZXTksMINcYlKNRFtdBYvgh6g+GeLiXzML4cJbBaTvzX1NePX8r6ogCwhKa2jpNvzNtph+hvLl1RP
- IXASl8Va
- wMUCf717yxYZcsykq5nwCXl/7xHZh+z6pJxNlSTmMLWDKP7EePCcu5Z3qYiT6uXblxENzdhDw3f9mKBmjhV6bvaAlbdtoDdd6IaIOxxvN7xYIxB25Wcl5l7VyzwfeSSh9CgANMcYXmsRD7uPi8SATcGJb3p3x6dZMjNAxK/YEbplUkuhrebxRfRSuxVazuZKwZt4hG5nAurwb/1B1VLSJ9Wh7uBlZXDrNdVCJSTkuUgLxszM9e8D4XmnuWPWYWS/b1SqSfi/zT4lJuqcCrTA76/QPBM2RU1EWD2oTo75fJHdip5UT0btSYzClAt3JeZI34hY+uuEbMqVvmDCzW/giZ0kxBmcvDUHiFaPqV4T+TrvSVwNVRYZuyb3aeCz0DdSGn+C2mbGHWzFfdbZcZOXN0J5DYl1hLYCwjQ4jarWit7XfPe07XIAbZSEpr8SX6YKLvphy+UTjrP1LSzrJaj/Ba6OGbFxbaOnxcH8N69Xcfo5dl9j8PZzRBZHyaRwnnPfSeomh2UTLui9+7zjwE40T3aCxpCN3+W3YpG0A
+X-Stat-Signature: ho78h1i89957xts14ptf9px89gd1hs8f
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797861645-433162
+X-HE-Meta: U2FsdGVkX1+55LPhf8OVFlfB/OSozBBlwkul8K3kEhPGYFQTxfwO8fHL603l3TMWbr5WlXdyCTMuEi3jdNNFVySR9wjwmTYBXLE54BEnvi1sNbkw7pQIo3QmRjM8cdHQm46cNPYx0oHxdX+8S8reIAYUItvzD1GoP3hIHMMxEN27lRPYLy0xxpZuVdQWAy38WNn6enlHkleyfcAh5kBbQHD3zdq2w8ctMS7b0dV2Hd5CjRJoVC3lQQDyCfb0pdF9xNUXlcQVIZaAxHjxiJN61D2wcygz02YKoAOifsCHR6lLb5xxGe62McG2uhvFuGQU5Z20lOHuBkLBa3+1FK2zu4XVp2wfMu286NurNeRLTId/jqwXN8HMzelTca7+OD7vOD1TZwNGdx/BRIZaykAZgYxS1pnwPfwYrQ/QI7ZalRAwe1wRu8zg+7thKQ8UvhrCIlmIbvo4rlCNQkraiZq9xAqV6FPNa7oVnt41o8kCPuwewVB38ISCGdwE7tHOC1C1Auv3OguLc8C4x4wDgXJE980xDbzbXpFujBLGWMy2ju4wFOnJxKTyVuR8YATBCmrNe0YCBpy8LRdcmZRRg9IlYc0nfrwqkJsqDkArQ73ZubP2UeE8PDU/saQ7s+P9AGmPES4GrxHzMFiCWgABJVIc2eVTdUFqZ2bzLNClZwZJ5C8b5GbrP0Uq+8eSHGU7B572h3tHVslXgnji8YZjFTBDMBXIB84GLEEw5nHR7NbjfLEGXSzOL+Ij8ph90nBld7cDOD5ocUZw0G6fEw7AN8Tb93BjHRqJRx7qUvkMJsmOiHI7JUF/9GMAWMdCBsRovRyeoTOjsRmsZTWo19HgM5NPLMMSeFF0OaJCPsULC+J8wXras2lsJuLEcZhVSPyDOzB8FcS9R55V/3aGVUz4AvwrMl18kwRJxVjGk6v5QX9QvBwpodgBAjUvlkPUjuENbDHnVOv7ln/Iz8B3NIPni1h
+ uOtj8ozZ
+ i1ykROB5Zdx90JoRDRfpQWowza6MPcbgyiUVLOJX3aoa/L86mfcd7Ne0VQHBisgdtSzhFQtlaoI3rVS+QXdUayMth2SiR6wVLy3XrHmkvEnJz7S9r9wx7roRy+oEwdtj0Aeyo8ygM3HLx0ypKCn91eCQRmwJ8Vkcdq3HzCXdKU04mUUXDV1yOfmh5KUUvyBGVKGdrBvGENrQj0k1NDSBj0fb+zpNDAGprLS73JX0s14BaYaRh+OP6EGnkHvDBIfvJ8k7eMlw7pofPn2mlS+JJ/7C4TYgE5O8n0ikYn5SeqRMrDCIgb39BqZby7eZ2Vid0nOI8v3Bje/pRW1HdTfO6Hviutx0++xtNX25hHmdfxWtzLQqt09gINIK+VMYN3NjR/VbYBlXM2a0tzr58uy3R33eUf034BsTM34tYsVQKVnleV2NCAPWhyXIxAlkTIR/9rwISJgLRhmzHm/nMFzYQV2WE2rR00+p02tmp1NPXx21HWU9Pok/6oGiOWiXBaWwRmNnJtU+Sli81wws=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,24 +100,27 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 20 2026, Chris Down wrote:
-
-> After a KHO kexec, the new kernel keeps the page holding the previous
-> kernel's kexec metadata reserved for as long as it runs. It only needs
-> the page once, since kho_in_kexec_metadata() copies the previous release
-> and the kexec count out of it at boot, and nothing reads it again.
->
-> Free it with kho_restore_free() once copying is complete.
->
-> Tested-by: Breno Leitao <leitao@debian.org>
-> Reviewed-by: Pasha Tatashin <pasha.tatashin@soleen.com>
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-
-Reviewed-by: Pratyush Yadav (Google) <pratyush@kernel.org>
-
+On Mon, 09 Nov 2026 05:34:10 -0500, Qiliang Yuan wrote:
+> A reader that walks a file mapping towards lower offsets gets almost no
+> readahead from mmap faults when the mapping asks for it.
+[...]
+> MADV_HUGEPAGE
+> became much slower in 7.2: since commit 0b9c0aeba938 ("mm/filemap:
+> count only the faulting address as a mmap hit"), the PTEs mapped around
+> a fault no longer count as hits and PMD mappings never did, so a
+> backward reader's mmap_miss passes MMAP_LOTSAMISS after about a hundred
+> folios and readahead stops. Each page after that is read on its own.
 [...]
 
--- 
-Regards,
-Pratyush Yadav
+Hi Willy, Jan, Andrew,
+
+Gentle ping on this series. Patch 2 fixes a regression from 7.2: a
+backward MADV_HUGEPAGE reader of a 2 GiB file takes 42.23 s on
+v7.4-rc2 and 0.58 s with the series. It still applies cleanly on top
+of v7.4.
+
+Any comments would be appreciated.
+
+Thanks,
+Qiliang
 
