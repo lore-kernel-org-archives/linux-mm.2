@@ -1,73 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 608D5606A69D
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 18:27:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9A8FB607205A
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 18:31:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZR25V4XZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwIHbtOT
 Received: by kanga.kvack.org (Postfix)
-	id 20FD86B05BB; Mon, 21 Dec 2026 13:27:41 -0500 (EST)
+	id 5E65F6B05B0; Mon, 21 Dec 2026 13:31:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1C0096B05BC; Mon, 21 Dec 2026 13:27:41 -0500 (EST)
+	id 597D46B05BD; Mon, 21 Dec 2026 13:31:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0AF126B05BD; Mon, 21 Dec 2026 13:27:41 -0500 (EST)
+	id 486D06B05BE; Mon, 21 Dec 2026 13:31:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id DBA646B05BB
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 13:27:40 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 5F91E1C53B0
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:27:40 +0000 (UTC)
-X-FDA: 85568823480.29.F97910D
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf27.hostedemail.com (Postfix) with ESMTP id AAC534000C
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:27:38 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZR25V4XZ;
-	spf=pass (imf27.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 1ECD06B05B0
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 13:31:00 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id A394B81633
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:30:59 +0000 (UTC)
+X-FDA: 85568831838.15.ED260A4
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf29.hostedemail.com (Postfix) with ESMTP id D30E212000E
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:30:57 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HwIHbtOT;
+	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797877658;
-	b=60dnEbXOKeVxs2t/kALWu7AdbJ+bkv4JszD4OHwSyHNQZwqGJLSJgHivI/hwIeTDybcGRZ
-	61FmLAULBCpCfwxSQoDXmASikM2Uj3pNAbVurZ5f79q4ieViA0eNhoMwToe6OeEarJxwpJ
-	TcwedXL0AtuHUmy3FyBETbJjtyXHfok=
+	t=1797877858;
+	b=GM804vMhR/BOci0a7TkG/n60aqJGH+uHaCU+NZQnWermtI272piBnuIu2hpLNrn9rgKQbN
+	ad5MEUwwadz4NFG4nyHjK6FPpW7sVoq2El9OoAGmzqlxsFf6OFcNuH4YMtBU+bR6y4i523
+	jOWC1plfcvc2O7EWsBoeToac8Ipp8Xs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797877658;
+	s=arc-20220608; t=1797877858;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=U4M60LBXmvC5wbeIiDjQNyjI9U2ID3RCK0sjuKdrxr8=;
-	b=yTWQI39bg32U0lDtKuuvdvvaF5xU+o612yGvfgyUD9X+3ZkVSlDYenlwKKoXqURZFilEES
-	rTe7eQoy03TDMn7tLwliJFVL2Xj4gFWOAV2Znfewa3UZ2GXTGl5B/gt39AXHytPDtxTZ7h
-	VCSyNJunuP9vRDB42yPSZMCQOUlLgHA=
+	bh=2y3XL021f30XuXsGQofsxTjSBGrE+7Jk0LUz5Zrtp2k=;
+	b=t2UoN0FaDkpXZQQvhPh64IzR4f/89qGZ6v41EpfECCUE3SaNqwY+ySQvkf+aSqT6V+nSrb
+	gx67SFJKg4Bg3N/GUIIjQbu0ZH5A+v3ZaseudkXvBjUT7XDUndA3VGxJrdBSotH/AFRViU
+	6G2fn99fuCkg4IJ4rDDwEVGICqZQ3mM=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZR25V4XZ;
-	spf=pass (imf27.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HwIHbtOT;
+	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1FB756119D;
-	Mon, 21 Dec 2026 18:27:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 480B91F000D9;
-	Mon, 21 Dec 2026 18:27:33 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1D92841293;
+	Mon, 21 Dec 2026 18:30:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B4D21F000D9;
+	Mon, 21 Dec 2026 18:30:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797877657;
-	bh=U4M60LBXmvC5wbeIiDjQNyjI9U2ID3RCK0sjuKdrxr8=;
+	s=k20260515; t=1797877857;
+	bh=2y3XL021f30XuXsGQofsxTjSBGrE+7Jk0LUz5Zrtp2k=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZR25V4XZY1Xhdc8oDyy041PxVwx9PRB5nFdUpDj8Dl5jer23fo14J/OW7vlga/D2t
-	 tFbnceuwGNfCWvbThyl5PGjgM++/qoDCZ+tSj2SHgixeRYIO/wOmVLtfV/HXpQHGHz
-	 89QD4bmD9NPlhllnaLET3Zq+owx/Eyzkq5LylrQXXFrStKsJLPgdZHqJ7opyGIaEpS
-	 hqQ3z/kTtLgctbCzhzqZ4vnlXFrDIn7TdcQyvEJrFy0AsgvshnZ372FuPb6etcc2vt
-	 5rj9mXfNLUVdX7r8pek9cI5Z97pjrogyY58s4L0pdm3WM7O28tj5BMa//H6ZYPfZfw
-	 VLFcsCHwSfvbA==
-Message-ID: <e4539b3c-bd18-4b8b-ad3a-0df5783aee58@kernel.org>
-Date: Mon, 21 Dec 2026 19:27:30 +0100
+	b=HwIHbtOT4fPrqSP6M7DFMXQwnBCIL3j/MAyeS91FaO/RhrpDjrqBwEIQW4KMJ0weo
+	 c2reAksRas/tjBcjxDAbqHtL1i66aTdDDPTuZuv2/njPjqVITq/I1qh9ZDKvcl7ci+
+	 kk7mkpNibzQ50Ta9Qcg+9uCzq4J9xBEkv9PzTfibUmfzQ6MHGZc6K0fp9jxglQT2/7
+	 D6eqm0TWyl2+XyoZoFRl5rQTRahCi7wsC5a3a5TqCFFyxe5gG/2MD+rbtX2eV0v2Zm
+	 Iod5E/pDZquWQk7bahQGd1N3Sd82FqC0MLki4YST4r4P8K33dZ7eMDzzYdEKW0VDcH
+	 Zm8ygLF7Ppf9g==
+Message-ID: <259a9410-9a68-47db-9b51-d66efae34aac@kernel.org>
+Date: Mon, 21 Dec 2026 19:30:50 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: migrate: avoid blocking on folio_lock() for writeback
- in MIGRATE_SYNC_LIGHT
+Subject: Re: [PATCH] mm: migrate: avoid blocking in
+ buffer_migrate_lock_buffers() for MIGRATE_SYNC_LIGHT
 To: Julian Sun <sunjunchao@bytedance.com>,
  Andrew Morton <akpm@linux-foundation.org>
 Cc: Zi Yan <ziy@nvidia.com>, Matthew Wilcox <willy@infradead.org>,
@@ -77,7 +77,9 @@ Cc: Zi Yan <ziy@nvidia.com>, Matthew Wilcox <willy@infradead.org>,
  Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>,
  Matthew Brost <matthew.brost@intel.com>, linux-mm@kvack.org,
  linux-kernel@vger.kernel.org
-References: <20261220131526.3409794-1-sunjunchao@bytedance.com>
+References: <20261220133856.3478257-1-sunjunchao@bytedance.com>
+ <20261220213229.7d546adeaa064fd2d916d3ca@linux-foundation.org>
+ <0b9b1747-2bb7-431f-bd88-801de933eebc@bytedance.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -124,21 +126,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261220131526.3409794-1-sunjunchao@bytedance.com>
+In-Reply-To: <0b9b1747-2bb7-431f-bd88-801de933eebc@bytedance.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: D30E212000E
 X-Rspam-User:
-X-Rspamd-Queue-Id: AAC534000C
-X-Rspamd-Server: rspam03
-X-Stat-Signature: gct4ts643n47cgms68zqcxeozyt5fyqh
+X-Stat-Signature: ycajz4wkwc8tdkdr964c5bkwubet45ht
 X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797877658-403473
-X-HE-Meta: U2FsdGVkX18Fcv7ghF3poSakjbSXhb2LpeSxo7z5DQ68GfRmquTbK+YFB8BS0SjpxX8z/ju+7n52FufFeJAllvnsxdmoO+h0uvDmtSeXgp7Kk2mowP+LvAQQ8vtEuqyWGTnxFhzGLXj7nKw2KngPQmfrs8Ycwy2/CMdlRwsjwoAtYjzzAGy0PVSxvE/aJDLopxCsDb1qoOlLQy/8oJA3vsUb/IZkEJuL/TdiNJQ20d5oQLCKzQBpcWzeGyJrU+vaPt8YjGbFV8QfSWEn2xvlKMw1A6Yh/M9uiWCnIT9bZcXcEY3hF9HZbNZyOlzJljNy2bfBulRq0OqyxrJ9jZfj4Z7SkgWIoitxBnS0QaBDZ3MS2UmM5365Z2NaSea9NkZ3KMItnwkK3l0Bu9DuaF6em90uGleiEhW3glQ1XqN+O43TBaDMjCNXtkXLLKVejEjmVnkMxHk2wZwrnQ3A4WNuhN0+xPaNkx4orQlt6+TAz718LqLhg4YD3Mjl8NKleB/CL7s4hcBQtX2QaPD2vYAb2mvQkOqaJ4Iu6f+tqTAk0jKMYA2oo9SQtzrg8hZDYMQtFVb1djbpVFVrARbi4Y/pv9f5phCqkivE3m3IF2oPqiiu2eewYRUEO3WixwOs1CVc4VGSy0FilR36udv5BHidcs0IM/PdyE/46SX30g012ed2vcuRp4dZDipyi+Qvh0FnfpXsEHW9LsqdvBuokAhGsEuUgRCzodp8TZGQ0vCFxWUoAGROTWeOynifeWeIn/7KTORSGALq4B3ZZNmPkT1gsAiPUghZfEKtfqfBLSm35Brbq3Gl8IAIC0j8Fr7dMcmpz9VsPYvkT/f2F/r6+sQIpPJAK9IdkH8E3wC0hNj7E5xq0EX/bIs3k5J+3ZlPLfkZiKFLtikaXQX9lEiygDlvIeBi2AYdWS26zBX0tkMTb3vdC2Dd6R6lmsiIFQXgb+mcjrCWKNd41OXBeZGXJmL
- 0k1EXnpn
- cylySTvmSY9ttRIYRqMUjNfFsb4xNVcspY+SBgxUQ6C0xQup9uVrsGifT8giP8pTP5VExVtalWcOHXct1RkRIuvLui3ZMYwMRpISSwCbFBVme9pdtK9ot9u/I1RF/8zQaO1+fP2Gg/GlKsF1X9mVW90C4ZE9HvZ5InS1ERCXtBUdfa0HBQJD6mBu6QZ1RHS0tlg00aDjgW1hN81pamsoZEvSOADXayR+HLteRrYQLm1ZBYKJgg4UUmZ9b7EjgndVYo7aV8c4hlcu1CC4FhDHx1o0pV+etCuyWcftKhWB0nfPrl0GsZZKZN8EVVTitiUx1AzQ6glC2TwgosFx9y3flLImA1jjIwda62a0BOjrbJRkHcgFxlrtYSjMDYNyp/iupehJR0+yEgTaT7Xx1ipWfJlnvuh1tsaJbrer7iA+METQmO0EUaMVFF7RVIB4ALKNhwsUXsuLKPsARhfsTq36XmvyA+ZYkeccQC2XYOQmcWTAWFHA3IBDRcC0dYnf7/HP3ygZto/6wtmOeY9bhO2uCveQYE9Q3vbO3ElMLemOaQ+ILlw4J3EAt0RbpA1jxSn0+72lZcKE5+VW+DO0/YGTW/RYfxtK30wr3oDDtUjsaLPGJax2UjzvxBoq0AIBufj51Ot7g5bIvGKXvM05/GnLlnDR3xw==
+X-HE-Tag: 1797877857-822741
+X-HE-Meta: U2FsdGVkX1/bMW4iqZdr6NqG+QhOEDXcrgnu/j1tPx1+GENMbGqIO3vGkwjm0dAaTPGVuidmXBUsQiIBDcqvS/FiPW1ofkJW26gTvcFyKaaxZkKesgkHITYHPOuM7VzF7ZFOwWb/4xNDlwxSFHGQzma/rzK1qwLdIO3nPhh/a4J1BOnGa94KEfLG8NFIZ3XFgStk6kjJCP+iKY5duRhp/Wtf/9SEiwgsvxEbOg4Tpc+uExiT617pxq8d77ozOcpk2yVwkNxPGxRr33cWa5UEXLC4yzXJyV0GloIoEkUoqDIfpixCierHecc5YKz0Fzyn3FFSqpriq4wnWPKvEN+DnHsGaRKJfInqbQIk7MetLBYQiv8xvC15ORQQV/TcsmcuZRBIwRlcUQp7EgWkdPgSyEKx9x2T2+TPUnTDvZbPqNL+tCEBquMJN0agiOPs4jIjMqOl1CLHWbblRYAlg2Z1ib9+IZomSUowzVSA5kg2TcpxYhTRl+S4PRfOT2l/9J9VcuCfSFASOjo0MET/hiKoUlRTYLBoidWGynlVZTHkcMevSaevc8eviv/D7APGjkdYjY/Pkyl5PjC6w1N/cxJOevDCHdp8Sti76/8cQzDKPX8xQFWsfkQR2b5Bf8H41/aHT+Lb7zRBpgrh6GxcU6EjwmuxG2eF7aV6ZRADLM15rdFp//ClkSJ6GsuFPl8tie7/KXM5e3+jhOeWHR28bFi+P7c5QRIQeuX3J5hvQ+sVxWxtnuRnUv6Tz7j0o6wbU2V2rMk4RrsS28zV2vtJsJNmExYjbUKBiqNPV3KQg3Nxul//Jcl5Xh43yU0F+RHGPYY0/tFTVtSDd5SUoy44K2vc6pOsiaX++fgP1roMvdXpAlmTRpgMe+QR8yrvdM/6mI/R3hISP7Yy3D8w8iniFi91xS1Pk253vDAqeUNCs4rmhLRkFEEJuKaURBWdB05w8FpVT7G9YRHOyHU1BZxarye
+ esrpg81U
+ a36R4TRe6rCZomtDrPs6DTf2EHByp6WDQK6tOow0H0WgZDE8/qUQyBGwxvDO7YRgCNPlgRVlNTmHV1JPo54DN5Sk5w6JDuFs2ta2TiVOwR/3vQpYYjpV1YSnh0TbpmwKfPi3yBkIP48HycFfxtc8mtDx7qEHW7Fa9XdodPKAugiRo/G+l1pA8CKzh9j+tMCB+yFdM7ppW7dV99X88DBkBMoJS12yQ4/BsetS0x7jPbmCs0BOwKuEqSy6eGZyKFRt1ryKA/CN2S8hZ8ZhiCx1odALyq01wXyBgUsdbpB5eJ3rHlC4Qr5MCfNWLNoosIOn0pVJrf3AuuMQ97utDOfWjZJI48GATplRf04Rzpe9ruHeveepYqAVZfC1JXpfx2/aGfcMtdJtqTEJS/AWqvL1mxRsrP0o2AoHYgLXlFDf+DWpaSM6u0+zgWQtPAEXHi3mITLW5mv3h3ru56vSIpwf5PsZTdNlGFqtlYS3WE40CZuEpWa8ElOS1xB4niyTotMyQ+indcR2BNe5pnvBtlwOaY4u47SSnSN2MRClA/KdWlUa3UErJ1iNL1L6itNX/H22x1qFYYCjMBnUAgxyWJ8GBaQ7GNYjXr6n1zaW/iZPvmOMKKhFxzIiGCmaSSk0eTvmNHgBGh6J25lXB1XiLpKSZwz2fBg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -147,22 +149,74 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/20/26 14:15, Julian Sun wrote:
-> Commit 4bb6dc79d987 ("migrate_pages: avoid blocking for IO in
-> MIGRATE_SYNC_LIGHT") stopped MIGRATE_SYNC_LIGHT from blocking in
-> folio_lock(src) on !uptodate folios during read I/O, but it does not
-> check folio_test_writeback(src).
+On 12/21/26 08:38, Julian Sun wrote:
+> On 12/21/26 1:32 PM, Andrew Morton wrote:
+>> On Sun, 20 Dec 2026 21:38:56 +0800 Julian Sun <sunjunchao@bytedance.com> wrote:
+>>
+>>> Commit 4bb6dc79d987 ("migrate_pages: avoid blocking for IO in
+>>> MIGRATE_SYNC_LIGHT") made buffer_migrate_lock_buffers() skip blocking
+>>> on !buffer_uptodate(bh) buffers in MIGRATE_SYNC_LIGHT mode to avoid
+>>> stalling on read I/O.
+>>>
+>>> However, dirty buffers undergoing writeback or journal commit still
+>>> have BH_Uptodate set, and buffer_head has no separate writeback flag
+>>> (BH_Lock itself is held across write I/O).  As a result,
+>>> MIGRATE_SYNC_LIGHT callers such as kcompactd can still block
+>>> indefinitely in lock_buffer(bh) when writeback or jbd2 commit stalls on
+>>> slow storage.
+>>>
+>>> In production, we have observed over 100 hosts where kcompactd
+>>> (proactive compaction and kcompactd_do_work) triggered hung task
+>>> warnings waiting in buffer_migrate_lock_buffers() -> lock_buffer(bh)
+>>> (median >600s, with stalls exceeding 24 hours), overwhelmingly
+>>> co-occurring with slow writeback or jbd2 commit stalls.
+>>
+>> 24 hours in a call to lock_buffer()?  Observed behavior in production? 
+>> Yikes, migration is an innocent victim here.
 > 
-> In migrate_folio_unmap(), when folio_trylock(src) fails in
-> MIGRATE_SYNC_LIGHT mode, the caller can still block in folio_lock(src)
-> on a folio undergoing writeback, only to immediately return -EBUSY a few
-> lines later once the lock is acquired because MIGRATE_SYNC_LIGHT does
-> not wait for writeback.
+> Thank you for the list, and you are right -- migration is an innocent
+> victim here.
 > 
-> Check folio_test_writeback(src) before calling folio_lock(src) in
-> MIGRATE_SYNC_LIGHT mode and return -EBUSY right away.
+> On the 5.15 production kernel where these >24h stalls were observed,
+> none of those fixes have been backported yet (some of them are already
+> backported to our newer kernel branches).
+> 
+> To confirm this is not just a 5.15 artifact, I reproduced it on
+> unmodified v7.4-rc7 using ext4 on a RAM-backed null_blk with a 2s
+> synthetic I/O delay (completion_nsec=2000000000), continuous metadata
+> updates + sync, and vm.compaction_proactiveness=100:
+> 
+> - Unpatched v7.4-rc7: even with only a 2s I/O delay, kcompactd0 blocked
+>   continuously in buffer_migrate_lock_buffers() -> lock_buffer(bh) for
+>   4-10+ seconds across slow buffer writes:
+> 
+>     __buffer_migrate_folio+0x263/0x2d0
+>     migrate_folio_move+0x155/0x480
+>     migrate_pages_batch+0x808/0xbe0
+>     migrate_pages_sync+0x190/0x240
+>     migrate_pages+0x2c6/0x4a0
+>     compact_zone+0x302/0x6a0
+>     compact_node+0xb6/0x130
+>     kcompactd+0x25c/0x3f0
+> 
+> - Patched v7.4-rc7: no stalls observed.
+> 
+> Because lock_buffer(bh) waits unconditionally for I/O completion, the
+> stall duration is unbounded and scales directly with the underlying
+> storage latency (well beyond the tens-of-milliseconds limit that commit
+> 4bb6dc79d987 aimed to enforce for MIGRATE_SYNC_LIGHT).
+> 
+> Right now mainline has an asymmetry in MIGRATE_SYNC_LIGHT:
+> - Read I/O on a buffer_head (!buffer_uptodate(bh)): skipped.
+> - Folio writeback (PG_writeback): skipped.
+> - Buffer writeback / jbd2 checkpoint (BH_Lock held while BH_Uptodate
+>   is already set and PG_writeback is not set): still blocks
+>   unconditionally in lock_buffer(bh).
+> 
+> If this looks reasonable, I am happy to send a v2 clarifying the 5.15
+> context and including the v7.4-rc7 reproduction results.
 
-This is clearly something for after the holiday season [1].
+Whatever you do, after the holiday season [1].
 
 [1] https://lore.kernel.org/all/78c81b25-b867-4825-babe-329090390415@kernel.org/
 
