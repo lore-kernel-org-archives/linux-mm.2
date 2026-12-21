@@ -1,99 +1,85 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BFB3E606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 02:04:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPYh+8Ax
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 833CE606A334
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 02:15:01 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 2BAF96B05B2; Sun, 20 Dec 2026 21:04:03 -0500 (EST)
+	id 8A0786B05B6; Sun, 20 Dec 2026 21:15:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 292506B05B3; Sun, 20 Dec 2026 21:04:03 -0500 (EST)
+	id 877706B05B7; Sun, 20 Dec 2026 21:15:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1A82F6B05B4; Sun, 20 Dec 2026 21:04:03 -0500 (EST)
+	id 7B4AE6B05B8; Sun, 20 Dec 2026 21:15:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 8B5736B05B2
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 21:04:02 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 653941A12B0
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 02:04:00 +0000 (UTC)
-X-FDA: 85566344640.07.C0B6C22
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf15.hostedemail.com (Postfix) with ESMTP id A3D98A0003
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 02:03:58 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dPYh+8Ax;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 5AE646B05B6
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 21:15:00 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id CEB5CA12B5
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 02:14:58 +0000 (UTC)
+X-FDA: 85566372276.25.5D2807F
+Received: from lgeamrelo12.lge.com (lgeamrelo12.lge.com [156.147.23.52])
+	by imf08.hostedemail.com (Postfix) with ESMTP id CA96D16000A
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 02:14:55 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=none;
+	dmarc=pass (policy=none) header.from=lge.com;
+	spf=pass (imf08.hostedemail.com: domain of youngjun.park@lge.com designates 156.147.23.52 as permitted sender) smtp.mailfrom=youngjun.park@lge.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797818638;
-	b=NCfAAyGeEKljX7WSSbvOUm9z68Iab0JRz2/11VOgI+LM2IJBdqNhVM/abpnF6K0AiNbVxP
-	Qp4QKOZS03XvYI6VyrcKl/qDv/o7QnkWqzn03tOv5aAyhnF1N61CFsfh/AkKjT+1p0P5pD
-	I4DSC91mq1lmkOFy3pi9Z+CF+FbNCqw=
+	t=1797819297;
+	b=ZZP5smeZvBVO57kfzWqfZ5jc4WFaFuCrC7rDQyYqazGKCJHVJAAovkaMkvS8dMdFlJmPsN
+	xzxI6lgv2D1NOu9GQYX2SegaILqxNx/lFvoSSmFQMXP884Fm5sWUaHXDG0Sw3i0KeGu8Nu
+	mfET7l79Y0zUrJS5A4pm7JeUPLjTxQI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797818638;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797819297;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6C65ylVX5moZLF3IE3/ls1FudESb1AyJfiMPp6oBpYs=;
-	b=YGtdc1eK7E2nD2zdI3TfRsLFpObMi3gsDZ8oYYGoDrJ7W0XbU31jmYcgw+bBXB/D8zqUWH
-	bE39qsDivVSpDHRtqTSpC9f4dFecWBDpRx8WSFSsqwJjj+qd3KOKG2MjAg7yQgNCL/X6e4
-	GO5VGZbDB+eEiZ+Js79e6gKfUx4yUx8=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hjVi0Zmj0W+G1hWpSjm9EXsh4XJpK2pjMi/SxY/ItxY=;
+	b=2UL+QqFm6wmYLPiXeca7+7vtQ8erGaO7vrueZwI50dYvyzFQFLD1i9yRmXMRxip6luIz6M
+	P/BoozqT8nrn5iU9cKifTSprsb/0EGHjBwqEoogpuDBFwYJm3UbQudMV54t/8V+G5cs2Gf
+	2jYXmFCrrD71I4fa7mgtkywYS3zAo9Q=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dPYh+8Ax;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EB8C340363;
-	Mon, 21 Dec 2026 02:03:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ADCE1F000D9;
-	Mon, 21 Dec 2026 02:03:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797818637;
-	bh=6C65ylVX5moZLF3IE3/ls1FudESb1AyJfiMPp6oBpYs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dPYh+8AxzDJmKSh3aNPdVJdx41hlT9mvgwRfvOxxM8r5W9yBTUthxk8jfZq/zfSQc
-	 a6Jnu/TwI5hOhlajlbIHfqvjK9aW6pGl6+Obt27ar3zvm2v7Xuityk8DzUyEsVGU58
-	 AoDbRgg3stjFDxAQIht/aRvb2EQmr3Oj26mZm4NVIFV2I3x91b+mqn1sO8pyBPPkDW
-	 nIFbtiGXPE7ObWtyb46+dxmsu027YWWLwbawuffx7zIO26J85Pf7LUGRbssCtPjjuz
-	 YaV9YSNCpqXG3sx5jdNHDL1EsWiN892qaBBs0rWazOugso2Vx6JMcjlZ9SH3TSYwsj
-	 PaSZL+kWaVXwg==
-Message-ID: <sashiko-outbox-280851@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 7/8] cgroup/freezer: don't hold cgroup_mutex for
- cgroup.freeze
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shakeel Butt" <shakeel.butt@linux.dev>, "Tejun Heo" <tj@kernel.org>
-Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
- Koutny" <mkoutny@suse.com>, "Michal Hocko" <mhocko@kernel.org>, "Roman
- Gushchin" <roman.gushchin@linux.dev>, "Christian Brauner" <brauner@kernel.org>, "Oleg
- Nesterov" <oleg@redhat.com>, "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, "Suren
- Baghdasaryan" <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, "Usama
- Arif" <usama.arif@linux.dev>, "Meta kernel team" <kernel-team@meta.com>, linux-mm@kvack.org, "Espen
- Tveit" <espen.tveit@outlook.com>, "Chris Down" <chris@chrisdown.name>
-In-Reply-To: <20261220020240.1706607-8-shakeel.butt@linux.dev>
-References: <20261220020240.1706607-1-shakeel.butt@linux.dev>
- <20261220020240.1706607-8-shakeel.butt@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf08.hostedemail.com;
+	dkim=none;
+	dmarc=pass (policy=none) header.from=lge.com;
+	spf=pass (imf08.hostedemail.com: domain of youngjun.park@lge.com designates 156.147.23.52 as permitted sender) smtp.mailfrom=youngjun.park@lge.com
+Received: from unknown (HELO lgemrelse6q.lge.com) (156.147.1.121)
+	by 156.147.23.52 with ESMTP; 21 Dec 2026 11:14:52 +0900
+X-Original-SENDERIP: 156.147.1.121
+X-Original-MAILFROM: youngjun.park@lge.com
+Received: from unknown (HELO yjaykim-PowerEdge-T330) (10.177.112.156)
+	by 156.147.1.121 with ESMTP; 21 Dec 2026 11:14:52 +0900
+X-Original-SENDERIP: 10.177.112.156
+X-Original-MAILFROM: youngjun.park@lge.com
+Date: Mon, 21 Dec 2026 11:14:52 +0900
+From: Youngjun Park <youngjun.park@lge.com>
+To: Lian Wang <lianux.mm@gmail.com>
+Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>,
+	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
+	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>, Kunwu Chan <kunwu.chan@linux.dev>,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] mm/swap: mask the off-list bit when checking whether
+ swap is full
+Message-ID: <ayiLnOAV/tueUSia@yjaykim-PowerEdge-T330>
+References: <20261220142710.2727-1-lianux.mm@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 02:03:56 +0000
-X-Rspamd-Queue-Id: A3D98A0003
-X-Stat-Signature: 6em6ucj68961ybdmxyzwd1omqapgowhs
-X-Rspam-User:
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220142710.2727-1-lianux.mm@gmail.com>
+X-Stat-Signature: s5caujjnfogfj53pysbie7aa4tbmc7pi
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797818638-819354
-X-HE-Meta: U2FsdGVkX18MOq38eOZrAiA7ferWgS+nRib4TWRrFE1yfY9yjEwT1CpITghxPLEvzGdbIZOHbxkvLkGe8IuHTKB7taG3+pbOWNEueTHXRHj2KYqTwyYQXVWNfse6Keov8tDrczS5B2X4T4ZzqKuG7g7Uu1vAuBLE10TcY2y+04fuRYDQUqaGk7lVkdHhRbLZ2R4wMPI+Thwy3+0EsfT1Q79nymWXtUUq3L/W9aiZfxOKR4UvHVB2NAQbQNOM4ui1j2yX8p5Tvz3ekaE7eg27nfny2HWczzFINzaCrhfduEJxUjf5yQV4AaDfxEYd9377VxDseg1zEJIAbv4XvIenXSnuTCddR10wPwfLwvyBNXp5wGeGd4e/Vzy005r3JYZixZh83S1SbvT/aTSjgXGKNYLQmd/zIjgVTFIKoXwHMn/N2CgQBgL2lh8/Csauo+VLquAN1R3tjrv2C2Akzp7fQV91hbSy87rIEY+bsIyjSXxbpTAV4m+Pzo5DitPdvNy1kbaEUxpuCxuv5DxGJFx9b3CoA7dUFF4GQ2QDGT/rKO+RhMariEA2MmsFAmny6NjVsz5mhh5nU9pgmcR3O525koGmTLmydvkT9MNLIhLq011QU01RtajTP4OV3W/HY/hU9UfYOz5AijZ/oi30IXsW5fkqTHcz5sGj9KtGzIqVi43l0bPLgYFzRsyQ4WZ5bbWZdgX4ABUl+dWN4PU/keMaapSDSp+GIC2B1O6RDnJRyYMJ0dQDcplxedO6e6V72iH1zh2J60YUOvWQxNhoCmximx2sAwg2zbRNXFXsJYco6Ssj9a9wcIluiqtAyEe35f8eKjviUyE7q6krO5RFBT86N/a8rmZuMXrKvmJysOfSYD+GcK8bsvhjWMZ19VIek6CgWWivdFF0t/PeYxUSWih0iuYzBmVPxZ6FbVSIZ5IANaeLjZ0+7qYbVyAcCIHomVtL2wWA4MH0947ekAnUFE4
- l3/leBiX
- SOpWmYiOe+kJkaAmyLX44ZicjsvZ7ASU8qQiEetPz4paqvXgfrB2aPnLbpjV7MmMj7nqjKI88CvmQYZrOqRoRgcrgZy/Zmp++f0GhGr6zcExU8GYl4JSRsDhVXzNhteiDa4c2q0Du0blPaC9/i78UHDxPDQbIf/DFAwoHO/yaU9R0gtEclf7G8ZH5s8oRpfDcyJWMfVA1O+zqLBD+DuieZ9WnSmHu6l9ZdK6EAIN9MWYBDtbmkB53qMNQt/Pf5uys/nehL3pMXv2gUDiV4n7tdNTzBx/jLoY/Vgtp5acQywV2vW/6jhRlvAJe9tD2KbZArRtYsNmVx5YO/fbok3jXMTQlH+vJJCQ8L9RcaLNg06hf7+OIcEKybRGkXHr1mRxtAydmB+su+qjvTT1TUfHHkBvtND7lian+cZ5gvbwy7jDiadZcfnjVYBeWoGyJSXRiCqhB2XU/5JPjkB387MVY4pUE3OFv8Gea5vH7FVeCSZ+cYeqn5pMYqhUpZKh/WZ9ZZXLf0j/UWTdIzHmUuKBbZOT23JrMgSZrovQd1zr71Hi/E+sCxTR893H61ikxSnfPuFAJkd5r/3F2IT7fhjicIZ+C5cuYyI3vQzKqjawqXIMeofn46+5Mbv7S1fAXvF2bIKeAejYYCZk85wUogeHGjIkRUpOncAV6rm2/J8//pviMIHHRX4vF1DbBftnv9Z5M3FWMHueDmww9VigT+bNJFRpl7p/XOzQFEkIwtspMJKyDpqzfP6i+ic08n1uj5eKAg/jLzyJ5vEivUaJDyuuLfkmk8kNZXRm9h8QufVW9W9AgSAY=
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: CA96D16000A
+X-HE-Tag: 1797819295-958389
+X-HE-Meta: U2FsdGVkX18Bt0tEdiR81HQbS5pkLv3rbL6M46YhcY4xRJ3HNJIYoZq8/Mgrxl8Vw7mFOmEfkJ8JEChqQMTujI/OWY6N6hQJuHB9dc191u6beiqipFEbu+yepDYzd9FgvgwiYCm7+TQvkuqTDjlsla5O4WeouC9sXr8eX+TGAlno0xYCaIDVDsv9uDFBpmlTWBtTpGPu4h22e9OWq4NLqcREl/CCxSs+C8etOkCxFlIHfg9wD3/irl33ozaQsDOMk2QgojHf+l3MS8chvjm7ofQjhAM1inY6k8NOf9S6Yo1qObmoG0KLruC2wUp8EbJBgdhLL/rQpU6Ww2sGFu01D0uFKZBJ6E+Jf/IXZIWTKfSFo5ZgJDFXjauEaUNmacVL6xzMKcz6chii+3dHaK3ZJSIZKSOMgIfotGGXE8aoTTaXGd76AcmCyAwgjlnONwLoTc9UMYGNLqohwjIavk2X6ZjezI+ergwBZUttqqkGMPCWo/BxYpYIkNoAJQdaq3g1nAhyeDuJFB6EojYATu3atwz2nZazJMt5RQ3ijvPoVFt2klZW38Eb28g9qfkZxmD2a9C7ufuJhFrZGFAnN3Z97v6zdcc3PkkO7lbyPMD92N7seGyNVk0adMzufvDYaeJ6TcBU4StZ6zOxhVZJCP0NjuZiTh+3Un6kiNLrctAOHPYCSAegtgTjBKT+HFi7LDFU3YESSwtELaZ8CCG4rXiip+fdbQIMOsAI7odPnd5FnjuxxjAE6MWR3aC3CxsJg+eLSE8IGUICdaljdI1JpSn3nO36QTvY9I1JXYPZlPk1hTA3NsZ80GSnEwoB/ZJbcdo6mV7i7pGA6CVlBze4zKu1w4r2HDMshcSxeDtMr/GFUl+6pPbnHOKmCgKnSYMAiMy1CpWrGj1Fujaw1drwAheHsz/9XcMtTDj2kLSCDpS6QxtK6SfZ2t79xnAtAgYVOJHB3lbNlgGykvhIyze+jCC
+ gMITzgRf
+ Tw8FlPJ8+R3po6+2Lw+ptCAwKd6I390AvbsR6Q3YfVnoDSuQGjuD82NXV++ylXIwINfsjJd5aTjex/CmFFJY3o5f/AXKjPAME4ZkhR9YrIUYKhoVUAgpF8DPcUZou9+OaPG0W6XutVd8DJ3pc42jL8e/dj0+y49XNGQLGs9PiXVHG7od6VgD8QokZT4oOQg8eKhEWUWzUaXskyXCa4BuvJw4NEHO1BhrtJzi8g72dGUzoA9WvF9d7IjJ8OV0f0EPzTHZF3kpB7zgkjtixsoaiLMXLF+5K5FHZ5krwQiWYnC9OruO5hXdNp+4JBX+xyVSksnLdcEOXYERNZQCK8nxb3DYUv0HqsbIzxIISyOTQ1kkGh2k=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,156 +88,57 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] cgroup/freezer: css_set_lock and siglock convoy in
-  cgroup_do_freeze()
-- [Low] cgroup/freezer: redundant css_set_lock and subtree walk when
-  !applied
---
+On Sun, Dec 20, 2026 at 10:26:52PM +0800, Lian Wang wrote:
+> If try_to_unuse() fails before freeing any slots on a full swap
+> device, swapoff calls reinsert_swap_info() while the device is
+> still full.
+> 
+> add_to_avail_list() clears SWAP_USAGE_OFFLIST_BIT with
+> atomic_long_fetch_and_relaxed(), which returns the old value with
+> the bit still set. Comparing that value directly with si->pages
+> puts the full device back on the available list, so subsequent
+> allocations can keep trying a device with no free slots.
+> 
+> Mask the state bit when comparing the page count. Keep the existing
+> cmpxchg so that a concurrent free can still make the device available.
+> 
+> Fixes: b228386cf237 ("mm, swap: clean up plist removal and adding")
+> Link: https://lore.kernel.org/all/f53b388e1bcf6840457fe5041e989a3c0d0cc4df@linux.dev/
+> Cc: stable@vger.kernel.org
+> Acked-by: Chris Li <chrisl@kernel.org>
+> Signed-off-by: Lian Wang <lianux.mm@gmail.com>
+> ---
+> This was patch 10/19 in the v5 swap queue series [1]. I'm sending it
+> separately because it also fixes the current plist allocator. The
+> one-line change is the same. The commit message now describes the
+> swapoff error path.
 
-commit 5bd7021924b4de544f2c9573194b332b4da375f2
-Author: Shakeel Butt <shakeel.butt@linux.dev>
+Yeah. The swapoff error path looks like the only way to reach this in the
+current plist allocator, since frees hold ci->lock.
 
-cgroup/freezer: don't hold cgroup_mutex for cgroup.freeze
+> The xswap v8 series also includes this fix [2].
+> 
+> [1] https://lore.kernel.org/all/0d61898075921b05c626accfa34a60e16472b556.1795439990.git.lianux.mm@gmail.com/
+> [2] https://lore.kernel.org/all/20261203164336.864691-3-baoquan.he@linux.dev/
+> 
+>  mm/swapfile.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/mm/swapfile.c b/mm/swapfile.c
+> index 29a53951b628..3c79ff7f53ff 100644
+> --- a/mm/swapfile.c
+> +++ b/mm/swapfile.c
+> @@ -1326,7 +1326,7 @@ static void add_to_avail_list(struct swap_info_struct *si, bool swapon)
+>  	 * that updater happen to be here, just skip adding.
+>  	 */
+>  	pages = si->pages;
+> -	if (val == pages) {
+> +	if ((val & SWAP_USAGE_COUNTER_MASK) == pages) {
+>  		/* Just like the cmpxchg in del_from_avail_list */
+>  		if (atomic_long_try_cmpxchg(&si->inuse_pages, &pages,
+>  					    pages | SWAP_USAGE_OFFLIST_BIT))
 
-This commit removes cgroup_mutex from cgroup.freeze writes, protecting
-freezer state transitions with css_set_lock and walking the cgroup
-subtree under RCU instead.
+LGTM :)
 
-> diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
-> index 47eda6c7f4f55..18d16aa496aaa 100644
-> --- a/kernel/cgroup/freezer.c
-> +++ b/kernel/cgroup/freezer.c
-
-[ ... ]
-
-> +static void cgroup_do_freeze(struct cgroup *cgrp)
-> +{
-> +	struct css_task_iter it;
-> +	struct task_struct *task;
-> +
->  	css_task_iter_start(&cgrp->self, 0, &it);
->  	while ((task =3D css_task_iter_next(&it))) {
-> +		unsigned long flags;
-> +		bool freeze;
-> +
->  		/*
->  		 * Ignore kernel threads here. Freezing cgroups containing
->  		 * kthreads isn't supported.
->  		 */
->  		if (task->flags & PF_KTHREAD)
->  			continue;
-> -		cgroup_freeze_task(task, freeze);
-> +
-> +		/*
-> +		 * Without cgroup_mutex, @task can have migrated since the
-> +		 * iterator returned it, and cgroup_freezer_migrate_task() has
-> +		 * already set it to its new cgroup's state. Set its trap for the
-> +		 * state of the cgroup it is in now, under css_set_lock. Wake it
-> +		 * up after dropping css_set_lock, still under siglock, so that
-> +		 * the wakeups of a big cgroup don't hold up forks, exits and
-> +		 * migrations elsewhere.
-> +		 */
-> +		spin_lock_irq(&css_set_lock);
-> +		if (!lock_task_sighand(task, &flags)) {
-> +			spin_unlock_irq(&css_set_lock);
-> +			continue;
-> +		}
-> +		freeze =3D test_bit(CGRP_FREEZE, &task_dfl_cgroup(task)->flags);
-> +		cgroup_set_freeze_trap(task, freeze);
-> +		spin_unlock(&css_set_lock);
-> +
-> +		cgroup_wake_freeze_trap(task, freeze);
-> +		unlock_task_sighand(task, &flags);
-> +		local_irq_enable();
->  	}
->  	css_task_iter_end(&it);
-
-[Severity: Medium]
-Can nesting lock_task_sighand() inside css_set_lock create a lock convoy
-that stalls unrelated forks and exits?
-
-Because cgroup_freeze() does not serialize concurrent writers on the same
-cgroup (unlike __cgroup_kill() with kill_mutex), two writers walking the
-same cgroup can collide on task->sighand->siglock:
-
-CPU0                              CPU1
-cgroup_do_freeze()                cgroup_do_freeze()
-  spin_lock_irq(&css_set_lock)
-  lock_task_sighand(task)
-  spin_unlock(&css_set_lock)
-  cgroup_wake_freeze_trap(task)     spin_lock_irq(&css_set_lock)
-    signal_wake_up(task)            lock_task_sighand(task)
-                                      <-- spins holding css_set_lock
-
-The same contention happens when woken threads of a multi-threaded process
-take their shared siglock in get_signal().  Waiting on siglock while
-holding the global IRQ-disabled css_set_lock exposes css_set_lock to wakeup
-latency, stalling unrelated cgroup_post_fork() and cgroup_exit() calls
-host-wide.
-
-In addition, css_task_iter_next() already acquires and releases
-css_set_lock once per task, so this extra lock cycle doubles global
-css_set_lock acquisitions to 2N for an N-task cgroup.
-
-[ ... ]
-
-> +	spin_lock_irq(&css_set_lock);
-> +	if (cgroup_is_dead(cgrp))
-> +		ret =3D -ENODEV;
-> +	if (ret || cgrp->freezer.freeze =3D=3D freeze) {
-> +		spin_unlock_irq(&css_set_lock);
-> +		return ret;
-> +	}
-> +	WRITE_ONCE(cgrp->freezer.freeze, freeze);
-> +	applied =3D cgroup_apply_freeze(cgrp);
-> +	spin_unlock_irq(&css_set_lock);
-
-[ ... ]
-
-> +		/* @cgrp changed above, in the section that tested it */
-> +		spin_lock_irq(&css_set_lock);
-> +		if (cgroup_is_dead(dsct))
-> +			changed =3D false;
-> +		else if (dsct =3D=3D cgrp)
-> +			changed =3D applied;
-> +		else
-> +			changed =3D cgroup_apply_freeze(dsct);
-> +		spin_unlock_irq(&css_set_lock);
-> =20
->  		/*
->  		 * e_freeze is affected by parent's e_freeze and dst's freeze.
->  		 * If old e_freeze eq new e_freeze, no change, its children
->  		 * will not be affected. So do nothing and skip the subtree
->  		 */
-> -		old_e =3D dsct->freezer.e_freeze;
-> -		parent =3D cgroup_parent(dsct);
-> -		dsct->freezer.e_freeze =3D (dsct->freezer.freeze ||
-> -					  parent->freezer.e_freeze);
-> -		if (dsct->freezer.e_freeze =3D=3D old_e) {
-> +		if (!changed) {
->  			css =3D css_rightmost_descendant(css);
->  			continue;
->  		}
-
-[Severity: Low]
-When applied is false, why does cgroup_freeze() still enter the RCU subtree
-walk?
-
-On the first iteration (dsct =3D=3D cgrp), it re-acquires the global
-css_set_lock just to assign changed =3D applied, then calls
-css_rightmost_descendant() to exit the loop.  Because ->prev is not
-RCU-safe, css_rightmost_descendant() linearly walks all immediate children
-(including dying ones) and descends the rightmost spine purely to reach
-the notification path.
-
-Even when applied is true, the dsct =3D=3D cgrp iteration re-acquires
-css_set_lock immediately after releasing it.  Skipping the RCU loop
-altogether when !applied and avoiding the lock re-acquisition for
-dsct =3D=3D cgrp would eliminate both.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220020240.1706=
-607-1-shakeel.butt@linux.dev?part=3D7
+Reviewed-by: Youngjun Park <youngjun.park@lge.com>
 
