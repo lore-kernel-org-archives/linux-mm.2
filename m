@@ -1,106 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C9424606A334
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 10:29:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 15072606A695
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 10:29:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zbk14htw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ma8bcQo6
 Received: by kanga.kvack.org (Postfix)
-	id C62A16B05B3; Mon, 21 Dec 2026 05:29:42 -0500 (EST)
+	id 44CBE6B05B0; Mon, 21 Dec 2026 05:29:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BF4196B05B5; Mon, 21 Dec 2026 05:29:42 -0500 (EST)
+	id 424186B05B4; Mon, 21 Dec 2026 05:29:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AB3936B05B4; Mon, 21 Dec 2026 05:29:42 -0500 (EST)
+	id 3126B6B05B5; Mon, 21 Dec 2026 05:29:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 7C6A36B05B0
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id B18B96B05B0
 	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 05:29:42 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 0300F1C5109
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id E9F1181417
 	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:29:41 +0000 (UTC)
-X-FDA: 85567619004.29.D82F4F0
+X-FDA: 85567618962.27.4EB1AC5
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf01.hostedemail.com (Postfix) with ESMTP id D35BD40008
+	by imf28.hostedemail.com (Postfix) with ESMTP id BE2AFC0018
 	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:29:39 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Zbk14htw;
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ma8bcQo6;
+	spf=pass (imf28.hostedemail.com: domain of devnull+pavee.zheng.gmail.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+pavee.zheng.gmail.com@kernel.org;
 	arc=pass ("kernel.org:s=arc20260519:i=1");
-	spf=pass (imf01.hostedemail.com: domain of devnull+pavee.zheng.gmail.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+pavee.zheng.gmail.com@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797848980;
-	b=5Qaob3y4hIglDzFN0BXF80g4YI634oiKkwI97MvZYoxEMtp44yrtAeF80bSfTlezXCYrxL
-	XU2vWDlf1OdeFJP4LN2bljVskfRLZlY9f7ajGu9mqfuhSz7TsClfpPjomq/k/0Iq1OHwpZ
-	vJb4tTqPnmzy0Qdoc08f7GbPHe+jZbw=
+	t=1797848979;
+	b=wxwXHeXqGAqSo3la/lJMRrRF0VgQSLjDrPq1onPU1gwxGdhjZ3II4yFxK230AHdTLbGFcD
+	mOVRfEtbktrQztt5wsf5M9zRdfmxP6MACUKyC8vHqCKkKBhpnq5U+kelXEo7sYeDCV7yJC
+	pntu6DeVw14FneL/q4s+1hhf8iJhqKY=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797848980;
+	s=arc-20220608; t=1797848979;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=DDN2vq/UTM7qq25fAiTgVG6TqP8R7AKhfoULti0YW60=;
-	b=n8SNUo0EDjJOWjUojhAqzvRwIw5MEroilCSaCDN2eCb10LgfnyQugnS+1Nmmp5OWdNBAmS
-	6M8jG7N3B7btxuhYXcSZ7qiaZFUukCn+90K9cOaSWk7A2ukXX9IYJrv64PBOaEpvaTj4zM
-	bpCm9t9WGtnBpOJbwzKJ5CzMbSdLZTU=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=jPsYnUstJirt6exwwAHGOtDSCogI5akLb/AUaLTrI4g=;
+	b=DAoX+R6ij2MCeyUJ9SCUWeVxqvwsXdaaB9sBjBZvmJdfChCAeFadoYz2UjTPYehehaAyAQ
+	qfKxr7+hnMoMhN96aeEYJ7z9nV8WrI6ZRjqiJjM/NDCrGjU5+DKs0U/iw938anhVVfdDds
+	fyzjj7mdQfM7n1GuDV7jm+lP7ww8y4s=
 ARC-Authentication-Results: i=2;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Zbk14htw;
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ma8bcQo6;
+	spf=pass (imf28.hostedemail.com: domain of devnull+pavee.zheng.gmail.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+pavee.zheng.gmail.com@kernel.org;
 	arc=pass ("kernel.org:s=arc20260519:i=1");
-	spf=pass (imf01.hostedemail.com: domain of devnull+pavee.zheng.gmail.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+pavee.zheng.gmail.com@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 213144497E;
-	Mon, 21 Dec 2026 10:29:39 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id F2B1F43BBB;
+	Mon, 21 Dec 2026 10:29:38 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797848979;
-	b=I/3pA1T6NhzDr/H05npp85MB1O/KWxjzDucVTLp9U9JfuZO6HtImGbW15jhb2T1NlL1Q
-	 U5Ox1/xNRQuI9nt4JwvV0JkWujPcOLE+lDozqoo7/jRsuKgiQlNjVXtAXoZ+oS9nrUvbb
-	 tzNCVhIe551YSYtomVL+uK6AXI3+ZdYZAnTK6YkafWWyJxg8GIX01LzPS+3EFLwKvSliL
-	 CBIEnPWx59pdHQ90Rir2zddX/QYWKQg1eDFO6OViLK15AgFeOb0ZJsrowPU6tSxzmnzmc
-	 tol3jT59ebFoWuvDfgoQbEh/Z38hbuA6HzJqHSKdWaPo3BJm5IfYULx1SO4zn6cd/nw==
+	t=1797848978;
+	b=C7BH45CBp3G8G6pYFOwwxDkq52SI5LZyQGuwuCzTAuNrHuIjNwnf9JH4mqfwpHJVyzab
+	 VNhwg979XBWv1M0JDU+Z1rEGiMGLKYw/n0bc5YFJPK7QVF47py1Mg/voqOqQCWpccEgeE
+	 D7qn7eTcvs14lCn5xkgjSIRXEbn8BJf+ntUxoBq4a1AqXEPchpwxt4QyJySBreBnvQwIi
+	 5j8YTVFU9CotXdQphZL7Ef2rGtKTuw+qt8sf8wrtEUq3tUskEnDe8AGvBLMi5o7WXiMbi
+	 x8X2JBnLIq55/2JAhRFdyH4VnmBlzLHur3LAhi3icE0dtLaJYQ7bm8ivD+cNucYJ0nw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797848979;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DDN2vq/UTM7qq25fAiTgVG6TqP8R7AKhfoULti0YW60=;
-	b=GvXPzQtkfxLDj3AsEibFApghdhhj8pgjX4P/b5V2VsqeNoVbalXIYG4E1mKyR66JhbuJ
-	 6jzNi+Y3hGwsK3lB1PEevloQIujjnOHjBcecyfwxhBUfWljXE3pKcuGAQq2NSRPs2D9xI
-	 Y1BYvvrfRjsJ/1KAswOMQkgpDV3w1ptUFJHcubRhcn5aJOCN1sJCQRj/+XvBLuKT6bsW8
-	 QW0rsqh6Qo+xDq3Wbv6HMb4uP2MozJy01BAiT1cmm8kWlT0TkhFhx4bDonUvR7aKRJiUD
-	 M7HA503zRjJG8o6/ocmKeqoAJeF6Rmcpn0X72DEeGfvzErBJsFVW8WBbaxyh2ltJzBw==
+	c=relaxed/relaxed; t=1797848978;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=jPsYnUstJirt6exwwAHGOtDSCogI5akLb/AUaLTrI4g=;
+	b=Uz65puxsFlp57cseV0Lyjy8Hx2hsxaElo6/0L39nHFrowVmseGLb/pHESBE+7a/JBefs
+	 IBSo0ZpFU62nSyuJTCBA+xnjyKEGd4zXa82sms+7r8LUCPP7Fy8Jufltg9e6G6OIfX7bv
+	 44tU4BUd3yGqfQAatMRGZPsY7+nDp4Z1k/OybXV+xl+z/WxEgOJy/0A4snwt03EGnTHxD
+	 nwVv4awmCGX71Ou1BqESTtC729pmpQJoaXRJGApxQMzDbp3sMS7VHPhKtK8b3FwvuPbru
+	 +U8MZ/vkt9AL9glNa/lJXe+sQq02tbOs9w5U/RX+ifIuupJBp0n85/AzIxx5rsJMmCQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5377B1F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id 3914A1F000D9;
 	Mon, 21 Dec 2026 10:29:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797848979;
-	bh=DDN2vq/UTM7qq25fAiTgVG6TqP8R7AKhfoULti0YW60=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Zbk14htwTbNGRhmlmCn+owIVcV3sThLEnueaeKmC1za343ejoh1wsGJo8vRb0dyTB
-	 1csrxdY0BqVABhTmgVm800CCI+FoafKCkp5i97/UdpLAaLI9DGJKbobs+be6Xs2ohu
-	 diUaBGAQudpYiinjeoLnHcNf0SbzjjPSIKfYPMs7BzyJTp9Sr/QboNWvqx/J+/gL7S
-	 kvmhYbwvFhELr8zAnVvH3el9NCpIdDs9BiS7aWJ9yPIGA+7Gh0ShNdC3nXUsUTu4v9
-	 tT7ksxBakiLuHxvPrII2Ztr6+xoL4uL1BkmRnaaGSX3Q1xFZ0dFbjrBiIcgOsw2CzA
-	 orJZqwIHokQaw==
+	s=k20260515; t=1797848978;
+	bh=jPsYnUstJirt6exwwAHGOtDSCogI5akLb/AUaLTrI4g=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ma8bcQo65DThTSDI3hg1I1Lh3oSoeoYZEyaKq0qpqqDp5eZL0N4UpHamXID14ZR08
+	 d5c3TyA9IocaPPbbuRPGWeGPTvJ7LK7Zt4g/k3w4KpIye/yY42T+ARnKtJxhUZxk8P
+	 VyP6sktCr8XnivylJk2WKIlfkSMsHARxCptSS+lmaLftofuW8TIkCrdA5WHLr11SH0
+	 AN5th7CFZOOXaeY1e7xPX47ySuG2TS7/DF1qCR0DhxM+zf/1oY1VXXEHmNChKIhGT8
+	 yvvXm/ODyr/nlEGujPMmK1gG5epuhqR1j+nKPWafd97yNBcRwEF2f0iX+7hEVzvdv1
+	 UOXzDKljMAhzA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D478956186;
+	by lkml.kernel.org (Postfix) with ESMTP id 8BC0F56190;
 	Mon, 21 Dec 2026 10:29:37 +0000 (UTC)
 From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 18:29:33 +0800
-Subject: [PATCH 1/2] sched_ext: Enable __scx_tid_to_task_enabled outside
- scx_fork_rwsem
+Subject: [PATCH 0/2] sched_ext: Fix two lockdep-invisible fork/hotplug
+ deadlocks
+Date: Mon, 21 Dec 2026 18:29:32 +0800
+Message-Id: <20261221-patch-fix-kern4-scx-fork-hotplug-deadlock-v1-0-69cfb2ec7e8f@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-patch-fix-kern4-scx-fork-hotplug-deadlock-v1-1-69cfb2ec7e8f@gmail.com>
-References: <20261221-patch-fix-kern4-scx-fork-hotplug-deadlock-v1-0-69cfb2ec7e8f@gmail.com>
-In-Reply-To: <20261221-patch-fix-kern4-scx-fork-hotplug-deadlock-v1-0-69cfb2ec7e8f@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNQQ7CIBCF4as0s3YSGQ0mXsW4oMO0IA0QoKZJ0
+ 7uLuvwW7/07VCleKtyHHYq8ffUpdqjTAOxMnAW97QY6k1ZECrNp7HDyGwYp8YqVN5xSCehSy8s
+ 6oxVjl8QBrVL6RprVhQz0v1ykz36tx/Pvuo4v4fYNwHF8APYGlcyNAAAA
+X-Change-ID: 20261221-patch-fix-kern4-scx-fork-hotplug-deadlock-d116726c132a
 To: Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, 
  Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, 
  Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>
@@ -120,32 +122,31 @@ Cc: Juri Lelli <juri.lelli@redhat.com>,
  bpf@vger.kernel.org, linux-mm@kvack.org, 
  Pavee Zheng <pavee.zheng@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797848976; l=5306;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797848976; l=3493;
  i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=+MuONV2qC8U1RvnhdjNHYKOKy8k1s5jFuzL4W4ymD0E=;
- b=D8ellbad6HI6GYOU0eQxnfLBEJUZPuJQygFf/vMSdwG/aMCa8nIcxR6S8/VFPAYqBBHG4fcCS
- y4yUU+hlmZyAtqFKE2mwZUY+zluFzKpqD9/zUsmmzqLlWAjCq8aAckx
+ bh=4sklmT1tTo6BvpTcrkYhaFl2JZTjUmwFCMmt9Wqqykg=;
+ b=2ZP5VJgIm9xOdqUJZ68O7xG4r69sacapah/yCNZdS8X1V6t5sSuHjUP4r4Pi+xMKT6RtqxqIL
+ pYZo0mQPct6Cow7V0ouuAz15At14e0/LNNKRha2PRY/e28k4eaVmm0R
 X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
  pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
 X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
  auth_id=1729
 X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
 Reply-To: pavee.zheng@gmail.com
-Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Rspamd-Queue-Id: D35BD40008
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 8ft4wzj4nwk1c6sigp6bjbs8cg95z59u
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: BE2AFC0018
+X-Stat-Signature: nx8zxt6159gydxxmk7jgamzizngk1rp3
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797848979-744862
-X-HE-Meta: U2FsdGVkX1+1hMK+Ne372FvsQrO8adpVC9kwqC+u4ngS3kVGc2v8y6XzECpZ7tFWtebLIxvgvph8qaZs+YhNaTzU9ebieCuU2yRJMg1e/v0lJGoV5Jomj7S4bMTd9bx5LNi5LB4vA79nnnCL//ttysmr5yqSpsQcxb07CPCAfHEWSaUghH3a/zJOalz5nd5+ASvwjOfz4tJUlZ8cfbRehkzSYGB4EfPHWC+YCyfkIbpati3DwQ62en4lWCZuP9778JjO0cXdwpeMUeqizp1BJ0TD86WXndvsVS9rDAON3aHV0leKaDPkkgAnPpAJxIaqAf7kBXfvUlMx8RLMGQGCpN64ZLhZ/UqCxTMOsLEu1YUzFUblwuozOgtHq9DcMC8WgAZGcqL6ojgUukx4+FyzjVMp66GQsyK3j7CK0j6jU2FBTdBwWKnNmDWWYqp4ji/a52Vs8Nzg3Glfo2z5XGmzB4qro/a84DrR0qAcbzbVsF2bX5BhXbivHlTP2zGm/1xpkxWDDQnlVOoECtsaQDFYZrHrQgal4eFP+VDPQY6k6nlbuYMJGX87i+LKryw+tzr+ljGJZyTiUMv/GBWQyctvnrGVLTR1PKMZvY7yBJtgKGWO9bvi5kHUzypDg7c1wgbpHG+xzuA8ZTHz9W6joAup7sg2VF4u7MYjgImlOoaLU8/oSQlkt5NMR4ai9JgH7hqE62yVG5yCWuY5ATWuG+eqlGSaoCHj/mwe1G4mjiQQElU8XZU3wyFreCen2ksjx5jj4n6plv8t0mwNB+jxzvrMRmO6F9GDQ0VP4wrvdhHHhf4zPwnVmhmnlLMJIE/2KeBX4Inrcmu90SrH8C6dEpitdBZabkqT83ag9rlIUgJUhAJIW0YG3JkHFu/xJIWn/lju9F07VTRru8sSg4W/JVrvaPIaMl6LSI5JCkG5UsXxycedxVV+CkMpLA2cXIie6coEbrxZxctOonG0QUkH5bD
- MxPMq1wB
- q34PS7LgifPxIW+B+lH/Shnfuv/kMPLC0c191OdmvPuSGtN2gMjTPjDASUTywVWmdRBD7Pkjq+DOdZ/1EVI2Wi9lBBtJlbd2qcWzNE+Xv32FrfnlsN4xV7aKrpYStmfOdj9BDigjlYGez5kUOtTitI1LvViTtiJY3UNk3Q6ZoscGP+74wGCaOO0Mae8jLchTLGCf4Hkyv/EO6LHcXbFIgzZ6jJlrOt0p1e9trEl2Y0wglB2QUqQaZOKKzuLEl9yj6dje7CtTu9MOgRyBdAcOlPinOYLD+z/TmE3BJWgcDbrWMUFDJ0fkNKM6Hoxb5dIXlT/Fu0o61UJohDJTZTNwvgarwXWUr0u6M+Fu92EZI0vetjOfxzb4o4rMhLLh21thpJ/VvEOkPePmUqw66pEC4wwOrHukCMPHk08OsgX9zsKTyPahk4+wPLkGXvhl4UykomiyYZuJnnzOxRtsjcJQ1zonGFBU/C3og4iwaYzNM+hBL1av0uvhGjEferuM7TK9VugsXR0IV75RU4uwYAMaK0vkXv2YjU+ae9ATnzV0WIUrY3HUBRZndtURWDJVHF0JlUPbqd0InwZgMBTEXOwmWdCVw7D+JXl+AbE5Rd5wyEuD/1gXnKXHNTYd93LrUfIsU6+/Lftuz5Z0x7dWPJmA0RndsuDso2toXro7sU2ueaoO/BwP5qPwZmX5UK8AMO78Y620HKs9BeO5q8sMAGVJ8E4c6JYKqs1GVLHp8dAlcMzSbKjZiot3LW16F0/U7dqFH8SR/2WCoYOaZ13GFUT/Zn3YmBUU80dgz1ZUQtpAlgl4shrNBlSWK7NgmHEOXlrW5cfouuB83l2xOUwAf6wSlbLiL73nDISXIGSXbuCbg7HOJWHCpBhzuBzKDy004tGIDaHaOd+hSF/OVJCO9tj264qcSLfiZsES4oqiw77tkuWihQeNo6Cp6Naal75D4dbKDFzUIRp4XIgHlZtUWZVqZGYBc1K+E
- y1w6ZuM7
- dAeYX3+JSAzhXM2E1lQ9mGOc92tFcDO5AEHcVuaNNUPulW3xKpoPMfIYEtG11Db1hL0W/4lqJnk=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797848979-666259
+X-HE-Meta: U2FsdGVkX1/o/9UWOGlFpGjLRVX6zyW6pwTNgTC4Zy6+6qqfH3Ti9nW2QfSLEu0T3g48+edCY6Ki+nYuGbaZDiVQIuplE6EjGUWxlhzht8oOuKa/bI4z+xo13kfnU67gYLch5i9WFhNSJo7O1eLdA9evN460KHrAmsZNhV90MN/Zep3dUnEhOV88EjwVyrhnz+jgKcyi2FrNqCW87PamLnyN0KsKVFDfikOZlZLh1UoN35wwgBr1xnNE4JwYEAP2J8GTK/tmB4ABHuqufVzv8igux6QpMuwoJYPTfHCvUcp/0xZkPc0AtbDeUmPauSvBI51DpFXoGgE67713lE/XhF4nma52FeRNMk7bXEoGPZ7EHwUT0ksIWBjkPjteLheJ1V6gBcqmpe+M/5Ftpe2MkiYT/I1SAiN8Cf0Km33KhW5+P76ofVMsUycg12jxKOusGDnpQ1FMnnkaliQeiAB6Nwb1wT6gRxF0FxutGe8C+/KIvarrZ5PdrC0MMpuVodO2gAXAlnmwaVViSbDwiOhkLU4Gi2YspojHF8sC8XDAWx1RlDtULF59gpC9wX9E2PPDV6HMprdz36XvyNpYgwo81wk9RsH4QHd9Q2fdE9SXc5piijYgphuha6b3e7SgHZaexOPD25jVtgt2kqWUqXUbHDlFHnWhXl4SPIzGanHvRNUcYkBE//p353mywdfyaOsn3lNk+hxdSbu9EkTzW1IIHHkjTbiR71vi+Q71WgNSirsIiMVrcaETapKIU3Z8nepuowgXEAMAUy2klPNNWOhhbhlO4bw3nUJijjAcHdAHYHY4oOKvRcoKkuI/RIEkxGmq6dPbxscPggd3h+QygHyNNi28+C0ty166HDUro6j20XmHdO3B4Af8fMVdJhoaWGOfmDfQwQLmCzdyVegm/2wJO8fZqC3dqVXnBDVeGYuQRM1gdN1xjkW8u1aHhV/EIzT7C94Xp4375X00QZeejwW
+ b+Ev68ER
+ 9XGolT6j93WblSHpPuhQKattrFk6xsY2i2pG4Z/Oqvp4qdh72ZIJCwAd3hGm/ZxdavL6Z4bxBjzgETgLP9GOUhgM1cYe6Zb3SDgnvf4Wrstm+YLZOP9EuG3wU/QEBUPNfLcqj0TFLeIfR4f+5re3TqTrgtUR6ZL7xhfepd+m8t6U12GgAcndAbbAnPH8KlfggLRQOmYxSOA4emhC8/tsezucUBkS32k3iO2gYXG+c+vkVG/1O/PAk1m8WM0DsLvOFh60t8AVq5urH/UPZMuBmUZitbI0TsYFC152aV9IdckRepQw9XuFFhSn/matCL/f987Vr0q1ZIXa1TyUpBvPd5hWZooWjemO0ZZcwZOB4rB2CLyQ5cT4tYysfvTIZyztl6+fQKzhnJjaj0felGCwsFxqQA36ZIm/Ii+iNt2YcZlYUpEjUBF64RegWFwN7CPjEphxeWU1Vr6LKvsIfOfcNNcN3D2nY0ARjHpAFygvT4jzPSxyAxG7lDk+5KX/zv6gJw7Nu5lD7yKbB0714qk0J3qeALmO49Ph6f89CMpMnHuTAm10LU2is+QlVlMirrvnJz7uAUEUkh2pRIGuz/0UEobIgb/3kSFfXwVrjEqDt8mPBtHKM4rpAVwrF9cj46ovWXF0SQNj2v8aFWf7P/NLtSk/L1DGZOatD746ObckFOwYwozQCqwSJQNuW2KgNvZ6XgkP1HcdO4aytwYbjxa/CRUZYSoDOhirTZgdCo6lOH0PPjM9zUV49st0wfCoJxpxK9y5srE/rXSfm5eNgPcgVUHL3Mq/PV8BiGuGXVRPqivyGq2jGltBYkeQcOesibA3QE9St3v04JkU5+xKaDjOZeRB7xXLGyzstuMNTv1dojeUqEAT7i8sk4K9VmR8/ae6mKPRfVaOn57LExl4vYUy22zctuuVXPaLGYx9drJP4zmB5ZbDomX03Qqj6oLJ2plcAT8bdkrSmBzsyWqZPkus5QIjrOTBP
+ 6wp8gMBk
+ hhyR+pHABhgv+xaF/V5wTXjFgiF0LJfEA+ciaEvgAF1PvQHtM7a6Ag==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -154,131 +155,76 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Pavee Zheng <pavee.zheng@gmail.com>
+This 2-patch series fixes two lockdep-invisible deadlocks in sched_ext
+between scx_fork_rwsem, CPU hotplug (kthreadd creation via completion),
+and cgroup_mutex:
 
-scx_root_enable_workfn() calls
-static_branch_enable(&__scx_tid_to_task_enabled) while holding
-scx_fork_rwsem for write. With CONFIG_JUMP_LABEL enabled,
-static_branch_enable() acquires cpu_hotplug_lock for read, which
-deadlocks against CPU hotplug creating per-CPU kthreads via kthreadd:
+1. Patch 1 moves static_branch_enable(&__scx_tid_to_task_enabled) out of
+   the scx_fork_rwsem write section in scx_root_enable_workfn() so
+   static_branch_enable() -> cpus_read_lock() cannot deadlock against
+   _cpu_up() -> kthread_create_on_cpu() -> kthreadd -> scx_pre_fork().
+   Keeping the static key avoids adding any acquire load to fork, exit,
+   or scx_bpf_tid_to_task(), while tolerating -EEXIST in the initial
+   enable task walk handles concurrent scx_post_fork() inserts cleanly.
 
-  scx_root_enable_workfn()  _cpu_up()                 kthreadd
-  ------------------------  ---------                 --------
-  down_write(fork_rwsem)    cpus_write_lock()
-  static_branch_enable()    smpboot_create_threads()
-    cpus_read_lock()          kthread_create_on_cpu()
-      [blocks on hotplug]       wait_for_completion() scx_pre_fork()
-                                                        down_read(fork)
-                                                          [blocks]
+2. Patch 2 defers scx_pre_fork() from sched_fork() to
+   sched_cgroup_fork() (re-evaluating p->sched_class under
+   CONFIG_SCHED_CLASS_EXT, scx_fork_rwsem, and p->pi_lock) and reorders
+   all four sched_ext writer paths (root/sub enable and disable) to take
+   scx_cgroup_lock() before percpu_down_write(&scx_fork_rwsem). This
+   eliminates the 4-thread deadlock involving scx_fork_rwsem,
+   cgroup_mutex, cpus_read_lock(), and kthreadd, and also closes the
+   window where scx_root_disable() called scx_cgroup_exit() before
+   excluding forks.
 
-Because _cpu_up() waits on kthreadd through a completion, lockdep does
-not detect this cycle.
+Based on tj/sched_ext.git for-next (31f4eeaf9b7b); verified clean
+against current for-next (b9029d4fb8e6) with no overlapping changes.
 
-Move static_branch_enable(&__scx_tid_to_task_enabled) before
-percpu_down_write(&scx_fork_rwsem) under scx_enable_mutex alone, keeping
-the zero-overhead static key on fork, exit, and scx_bpf_tid_to_task().
-rhashtable_init(&scx_tid_hash) has already completed, and static-key
-patching synchronizes visibility before any CPU enters the enabled
-branch.
+An AI coding assistant helped audit the locking paths, prepare the
+patches and commit messages, and run the container build and QEMU
+verification.
 
-Between static_branch_enable() and percpu_down_write(&scx_fork_rwsem), a
-concurrent scx_post_fork() may already insert a newly forked task into
-scx_tid_hash. Because p->scx.tid is globally unique and monotonic,
-rhashtable_lookup_insert_fast() returning -EEXIST during the initial
-enable task walk can only mean scx_post_fork() already inserted that
-task (and leaves the existing hash node untouched). Teach
-scx_tid_hash_insert() to allow -EEXIST only for the enable iterator. If
-a task inserted by scx_post_fork() exits before or during
-ops.init_task(), sched_ext_dead() removes it from both scx_tasks and
-scx_tid_hash under scx_tasks_lock and the !list_empty() check prevents
-re-insertion; if a fork misses the static-key flip,
-percpu_down_write(&scx_fork_rwsem) drains it before the enable walk
-inserts it.
+Verification (Debian 12 arm64 container, gcc 12.2.0, clang 14.0.6,
+pahole v1.24, qemu-system-aarch64):
+- W=1 build matrix (0 warnings in touched files):
+  - full (CONFIG_SCHED_CLASS_EXT=y, EXT_GROUP_SCHED=y, EXT_SUB_SCHED=y)
+  - CONFIG_SCHED_CLASS_EXT=n
+  - CONFIG_CGROUPS=n with CONFIG_SCHED_CLASS_EXT=y
+  - CONFIG_EXT_GROUP_SCHED=n with CONFIG_EXT_SUB_SCHED=y
+- Object inspection of kernel/sched/build_policy.o: confirmed
+  __scx_tid_to_task_enabled remains in __jump_table and scx_post_fork()
+  and sched_ext_dead() emit a single jump-label branch with no acquire
+  load.
+- arm64 QEMU runtime stress test (4 CPUs, CONFIG_PROVE_LOCKING=y,
+  CONFIG_LOCKDEP=y, CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_DETECT_HUNG_TASK=y,
+  CONFIG_JUMP_LABEL=y): loaded and attached/detached a sched_ext BPF
+  scheduler with SCX_OPS_TID_TO_TASK, init_task, cgroup_init, and
+  cgroup_exit 20 times while concurrently running 87 CPU offline/online
+  cycles, 311 forks, 313 clone3(CLONE_INTO_CGROUP) calls, and 314
+  cgroup.procs migrations: 0 deadlocks, 0 lockdep warnings, 0 hung
+  tasks, /proc/sys/kernel/tainted == 0.
+- Scope limitation: CONFIG_EXT_SUB_SCHED sub-scheduler paths were
+  compile-tested and lock-order audited, but not attached at runtime
+  because arm64 BPF JIT does not yet support private stacks.
 
-Fixes: 41e3312861ea ("sched_ext: add p->scx.tid and SCX_OPS_TID_TO_TASK lookup")
-Cc: stable@vger.kernel.org # v7.2+
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
 ---
- kernel/sched/ext/ext.c | 26 +++++++++++++++++---------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+Pavee Zheng (2):
+      sched_ext: Enable __scx_tid_to_task_enabled outside scx_fork_rwsem
+      sched_ext: Order scx_cgroup_lock() before scx_fork_rwsem
 
-diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index 6e1ce8681352..49a4ef6ab6b2 100644
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -4901,7 +4901,7 @@ static u64 scx_alloc_tid(void)
- 	return ta->next++;
- }
- 
--static void scx_tid_hash_insert(struct task_struct *p)
-+static void scx_tid_hash_insert(struct task_struct *p, bool allow_exist)
- {
- 	int ret;
- 
-@@ -4910,7 +4910,7 @@ static void scx_tid_hash_insert(struct task_struct *p)
- 	ret = rhashtable_lookup_insert_fast(&scx_tid_hash,
- 					    &p->scx.tid_hash_node,
- 					    scx_tid_hash_params);
--	WARN_ON_ONCE(ret);
-+	WARN_ON_ONCE(ret && !(allow_exist && ret == -EEXIST));
- }
- 
- void scx_pre_fork(struct task_struct *p)
-@@ -4976,7 +4976,7 @@ void scx_post_fork(struct task_struct *p)
- 	scoped_guard(raw_spinlock_irq, &scx_tasks_lock) {
- 		list_add_tail(&p->scx.tasks_node, &scx_tasks);
- 		if (scx_tid_to_task_enabled())
--			scx_tid_hash_insert(p);
-+			scx_tid_hash_insert(p, false);
- 	}
- 
- 	percpu_up_read(&scx_fork_rwsem);
-@@ -8951,6 +8951,16 @@ static void scx_root_enable_workfn(struct kthread_work *work)
- 	if (sch->ops.cpu_acquire || sch->ops.cpu_release)
- 		sch->ops.flags |= SCX_OPS_HAS_CPU_PREEMPT;
- 
-+	/*
-+	 * Enable the tid hash static key before taking scx_fork_rwsem so
-+	 * static_branch_enable() -> cpus_read_lock() cannot deadlock against
-+	 * CPU hotplug creating kthreads via kthreadd -> scx_pre_fork().
-+	 * Concurrent scx_post_fork() inserts before scx_fork_rwsem are handled
-+	 * by tolerating -EEXIST in the enable task walk below.
-+	 */
-+	if (ops->flags & SCX_OPS_TID_TO_TASK)
-+		static_branch_enable(&__scx_tid_to_task_enabled);
-+
- 	/*
- 	 * Lock out forks, cgroup on/offlining and moves before opening the
- 	 * floodgate so that they don't wander into the operations prematurely.
-@@ -8960,10 +8970,6 @@ static void scx_root_enable_workfn(struct kthread_work *work)
- 	WARN_ON_ONCE(scx_init_task_enabled);
- 	scx_init_task_enabled = true;
- 
--	/* flip under fork_rwsem; the iter below covers existing tasks */
--	if (ops->flags & SCX_OPS_TID_TO_TASK)
--		static_branch_enable(&__scx_tid_to_task_enabled);
--
- 	/*
- 	 * Enable ops for every task. Fork is excluded by scx_fork_rwsem
- 	 * preventing new tasks from being added. No need to exclude tasks
-@@ -9039,10 +9045,12 @@ static void scx_root_enable_workfn(struct kthread_work *work)
- 		/*
- 		 * Insert into the tid hash. scx_tasks_lock is held by the iter;
- 		 * list_empty() guards against sched_ext_dead() having taken @p
--		 * off the list while init ran unlocked.
-+		 * off the list while init ran unlocked. A concurrent
-+		 * scx_post_fork() may already have inserted @p before
-+		 * scx_fork_rwsem was acquired, so allow -EEXIST here.
- 		 */
- 		if (scx_tid_to_task_enabled() && !list_empty(&p->scx.tasks_node))
--			scx_tid_hash_insert(p);
-+			scx_tid_hash_insert(p, true);
- 
- 		put_task_struct(p);
- 	}
+ kernel/fork.c          | 14 +++++++----
+ kernel/sched/core.c    | 27 ++++++++++++++--------
+ kernel/sched/ext/ext.c | 63 ++++++++++++++++++++++++++++++--------------------
+ kernel/sched/ext/sub.c | 10 ++++----
+ kernel/sched/ext/sub.h |  2 +-
+ 5 files changed, 70 insertions(+), 46 deletions(-)
+---
+base-commit: 31f4eeaf9b7bc78f210475a551e7d61840514c03
+change-id: 20261221-patch-fix-kern4-scx-fork-hotplug-deadlock-d116726c132a
 
--- 
-Git-157)
+Best regards,
+--  
+Pavee Zheng <pavee.zheng@gmail.com>
 
 
 
