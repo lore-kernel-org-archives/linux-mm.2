@@ -1,145 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D0FE1606A688
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 19:19:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 024B1606A31A
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 19:32:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GGgkW3j2
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X+r9C1u+
 Received: by kanga.kvack.org (Postfix)
-	id F2A5F6B05B0; Mon, 21 Dec 2026 14:19:33 -0500 (EST)
+	id D4AE96B05B0; Mon, 21 Dec 2026 14:32:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F024D6B05B1; Mon, 21 Dec 2026 14:19:33 -0500 (EST)
+	id CFC3F6B05B1; Mon, 21 Dec 2026 14:32:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E18D96B05B2; Mon, 21 Dec 2026 14:19:33 -0500 (EST)
+	id BEA8D6B05B2; Mon, 21 Dec 2026 14:32:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 7B9426B05B0
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 14:19:33 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 07F981615B1
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 19:19:33 +0000 (UTC)
-X-FDA: 85568954226.29.305BA47
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	by imf27.hostedemail.com (Postfix) with ESMTP id A8E6B40011
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 19:19:30 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=GGgkW3j2;
-	spf=pass (imf27.hostedemail.com: domain of luyang@redhat.com designates 170.10.133.124 as permitted sender) smtp.mailfrom=luyang@redhat.com;
-	dmarc=pass (policy=quarantine) header.from=redhat.com
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id A09326B05B0
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 14:32:41 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 27114A15FA
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 19:32:41 +0000 (UTC)
+X-FDA: 85568987322.12.85FCB64
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	by imf09.hostedemail.com (Postfix) with ESMTP id E9CBF140020
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 19:32:38 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=X+r9C1u+;
+	spf=pass (imf09.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797880770;
-	b=m0HCHYqL6riofEM605wG5ZGuA5GauT8MNRRlqipz4kozyUv3ciW1qxv2BDhlBLwpg9zFmB
-	0L+ux5KYHe90WYyIx5dCLAKYe0x2rkhQE8HF+RDfpc2KQoOTfA+cL3aTsG7gfeKa1oa5yR
-	1JNy0ZvrCLwkExL97mOLzOgC8JiWvQA=
+	t=1797881559;
+	b=di303i8n14Bc0JtD1qqGWAkVPjSbTiz8+oWS+CSnG5RTqi09o/DvFsAGjQs8V2sUrEAofV
+	ofPBJZVqUCyx3gh+zDbW5gwE+xUjGntZ0+BAiR+23x/c6vWgYBuope1+OFnZ3Fg6LPbULi
+	TYzrvHb0Ce1u9z5pIc2yHwa3n5qtpmY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797880770;
+	s=arc-20220608; t=1797881559;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=t9kcnjTN2P82/9LffSnHO+YySouivuJnZjAKDyGwOqo=;
-	b=HVyddUia275OxLE5qJSvILtEBl+YgaVWvWVTDS4lhoFkR3tUWzxlgdnBjYuNk64Lyozq/c
-	lmMgFNN+VC7+cai66GdY4QX1c0WuaAM21ZmoTdFHIL8mknSsk3yFkaSUYawFs6pkMhG+L8
-	Wms5ZH03LKdpajMpwN0lHLepBouK9fw=
+	bh=u9xLvkcTlGYBpPnQOfKCGzlrWxiF5JWZuN41syEYhP4=;
+	b=8JBzuv+mJfPV9jiAGYR4rmFR7piyAYT8usR5K1LW9gtz0motabZT0iYs7Aru6cCD5TMlc8
+	HCEt6KlDMRLdJFpZ6D1/iOEwI0M/ML5nvfRTy6h4oJD445onA55ErW6Nuo5x8jWsRzE3BX
+	OK/vspIojzW4cFNhpFop//E9Bao6bd0=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=GGgkW3j2;
-	spf=pass (imf27.hostedemail.com: domain of luyang@redhat.com designates 170.10.133.124 as permitted sender) smtp.mailfrom=luyang@redhat.com;
-	dmarc=pass (policy=quarantine) header.from=redhat.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797880770;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=t9kcnjTN2P82/9LffSnHO+YySouivuJnZjAKDyGwOqo=;
-	b=GGgkW3j2Rn0xWG07Z5DN9gfO1YlrKE/7xp6t5YlMoxU0U9i4ouLRydm/CfriR/CFc5JDKb
-	ZKqgI3ZlgM1Ssk9pDNBDL8+TTX82FAHPxfQBSXCieddM5uYIexIIVZ6BbI7o2AQTY0/yJV
-	o0t17lCVLsJj6AFDHusulPMnoJgO3V8=
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
- [209.85.222.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-664-Fl-2ilvYNTmZkfmIjaUGzg-1; Mon, 21 Dec 2026 19:19:28 +0000
-X-MC-Unique: Fl-2ilvYNTmZkfmIjaUGzg-1
-X-Mimecast-MFC-AGG-ID: Fl-2ilvYNTmZkfmIjaUGzg_1797880768
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93909014c85so988858285a.0
-        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 11:19:28 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797880768; x=1798485568;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=t9kcnjTN2P82/9LffSnHO+YySouivuJnZjAKDyGwOqo=;
-        b=wjs+khNkX6oCkhELXr5WCHnfUzwpbHea8uBTdxjbXXazWOGCmujrtwbJTCNzSnObzL
-         OtSu0fuSDGXvn+CZt2vRqlkJGnKq/jrNSDdk2/+gckyGVZ7UeLgZHtFHgFqvxv9/KeZ4
-         gUmoGXDgpmNwfbP6P5F8agtT/7FZ4Bq9mKPbrYA6lNCqIScb6pxVGKOqsCILaLjfNV+e
-         MUZ5OpgViVifupRH1w+6vvkqudb7+gU6bkV1v74xAHITTUjEpuANAjssRz3EN316KaVW
-         DgqvVB5lm0x/WlGYrB6yHXiOVN7VHfRXuwt52rjMpWJ7cbxy9ua+AE/M5iFsWqG/TbAj
-         6yhg==
-X-Forwarded-Encrypted: i=1; AL+hErGIxkhbNhYWxV1kIXTM0FkbM7XVe2KIOS24det73FrNRcgtd3MNpxrTXcNMYJhoPT3muYialtv/3A==@kvack.org
-X-Gm-Message-State: AB4q+uFy+HyE3QrKA0I+mtzf+CZ7xqSlS3uEReUhwwV1EFNy+p48eaOQ
-	UkXp6ShTaUwYZA3ascYm+NeynoNZWFtj4tWx3W2R6qjvfKRiMFwhulsLeXM690G37PBiY6XImyk
-	l188IK+Gugg0I+MvFTbauR1EM4G1wCMBn3dtmO6+FKkpRpKX+RxhX
-X-Gm-Gg: AZFdTZcIGhawj1CWgE0QpVwR9MjhKoVjTm2kVtoWGkoTFzNNmEByYmZoyihwlraVtrf
-	KhVZn2G60hkZ+P6WpxWv7K4OGgjEDkJWzmYDMWNPAU1KhTusyBXUEJDSReBhXtddvchFccz5ZJ2
-	i4g+NYlvlfGunWe2ZcPF5yt2zodBlIiDgGAe/OrHQVuvHdxl/L/Tm2NK2s+R/CLrODN9gagtmmk
-	weFXQgoxI26F0Bx6pSV0RLYZC+Z+kRjp4pZJ0RmBMyGEYgkI5pLvq1ojmJW6nzZqbd+qhjfBXb9
-	nfmVkm+v3dYZKl/THV8UVvFDX1Fpg5txrqlz8wMZ54WtBd5mUULWW0sbZxyut8B0y96YUpHJ6VF
-	lYACdm4bhpgDJrdAjGAVcl3u0Sqx5DYVJtgV5lknsEOfJPsY488v+37euHDRGJqkMs9ZmN8aOBZ
-	j2hqrIx8DDs631
-X-Received: by 2002:a05:620a:440c:b0:94c:b08a:29ec with SMTP id af79cd13be357-951d99afd7emr1490566385a.11.1797880767731;
-        Mon, 21 Dec 2026 11:19:27 -0800 (PST)
-X-Received: by 2002:a05:620a:440c:b0:94c:b08a:29ec with SMTP id af79cd13be357-951d99afd7emr1490559485a.11.1797880767084;
-        Mon, 21 Dec 2026 11:19:27 -0800 (PST)
-Received: from luyang-thinkpadp1gen7.redhat.corp ([2607:fea8:9625:7700:a169:39fb:dc89:866])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dfbf101csm631090785a.32.2026.12.21.11.19.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:19:26 -0800 (PST)
-From: Luke Yang <luyang@redhat.com>
-To: Ryan Roberts <ryan.roberts@arm.com>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	David Hildenbrand <david@redhat.com>,
-	Dave Chinner <david@fromorbit.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Kalesh Singh <kaleshsingh@google.com>,
-	Zi Yan <ziy@nvidia.com>,
-	Jirka Hladky <jhladky@redhat.com>,
-	Nico Pache <npache@redhat.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: Re: [RFC PATCH v4 1/5] mm/readahead: Honour new_order in page_cache_ra_order()
-Date: Mon, 21 Dec 2026 14:19:24 -0500
-Message-ID: <20261221191924.2189682-1-luyang@redhat.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <fab67b6d-59b5-496b-a25a-5da62f2f41dd@arm.com>
-References: <fab67b6d-59b5-496b-a25a-5da62f2f41dd@arm.com>
+	imf09.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=X+r9C1u+;
+	spf=pass (imf09.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=u9xLvkcTlGYBpPnQOfKCGzlrWxiF5JWZuN41syEYhP4=; b=X+r9C1u+R+qoJ3y4SVQEJlCxYO
+	s1DaGGjFzWonqSiHAIKFpdNScr5QQ8AHGNc+oi+Q0G0Mevhp+UkZXp3hHJXC8nxPkJsBZDlIUhiWP
+	SOORsMxokXSFIo84HM6AGvJX9lNTHgOcB2YcGsHh8wUHBxvNs0HBeaRUFjiwOVWTPQ3GsmiKP2TlU
+	MKwt/oqOw02Z/BUYcWzWWfKiEtcy2kfksweBFRIG/ex8sewKc32K3IRDBAa1he33l05j8SldDfKRB
+	MmzRSi4aAnxOw8QwZazgQYKSAuQOO+gc7mgX2RUxCC91TKv5Vn1gAjAj3HPsCLDNFv4qfUkxPuGn1
+	A/sqzSKg==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfj7c-0000000972F-3oCx;
+	Mon, 21 Dec 2026 19:32:37 +0000
+Date: Mon, 21 Dec 2026 14:32:30 -0500
+From: "Liam R . Howlett" <liam@infradead.org>
+To: Alexander Potapenko <glider@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Andrew Ballance <andrewjballance@gmail.com>, 
+	maple-tree@lists.infradead.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH] maple_tree: fix out-of-bounds read in node_finalise()
+Message-ID: <oftmq5smv5qvrypgpuwquhlaatiomsl4qyhmfmsrimhqcvfphl@patxtuwrpep2>
+References: <20261220134402.1021531-1-glider@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 5w4pTHWNRNZUQ7KEwSFkQouPNmqK1ND-rEIzdl7gQqk_1797880768
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: A8E6B40011
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220134402.1021531-1-glider@google.com>
 X-Rspam-User:
-X-Stat-Signature: 7hznykwtcd1tgtnjgmhexdyx3fbhafbo
-X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797880770-682995
-X-HE-Meta: U2FsdGVkX1+wbBoWfwlnL0a3zJo2mjgmwabeqMbom699RXy5kGeHanGKzF1YqRF+OgCLaxvgTBHTtadbmPha5WOmw89uyoKC72oy6oGmFDAWbzRoaqvoQwnuNfveRiVcw3uhY5jZRmsmlYup0/eEIaWHbQ7AgGrh4F9F1vPNwkcjTC6tJac1XW59keVBoUUKFr0g4pfUXNTyXLaDa2ctwlT8Hf5MIfBnydmjzX/RpJa++hxNqgsC9G2CzrQSkR1aVJxlZ5wB86Lulcmny03B1JBmLNUJkEtqs7Dzd9s4GinW1k2Jep213+3K+hXDE6gWdbYtlqsfyVjbuDqAkYRwrP9s6MhmBMs4TjXnT5KZziUtjP5RQUvLckrN8+3g14rEDvWKIOI/R+PDgsDfP72Og4x4x05QZNTv0GKJ1DPV+HFa86PkzBRLybh70yqG0Bx7LIwrqxwLhAqDRExoCN3eiGD/TJ3BpAWQ8HkkZNfHaBeyiqeVEiRU7/ZZVaBEiKd+AKgPvoUg5sPod+Ye/hIH3EZr4kWLC4UlzRQ4110VfK3gs7Ob9QtC7DWCEF4zg0ZccsLsKUlcTEJ2rgI6kKgPg7tUJyko2I53wt2LBu+CBSdq43E26/O3vHW/nT0rMpEdX75q8jkEXPkn1xA+FyHddFnTVEZHf3D7aPI83YOH4sTFjKnj0pBb9DaL7fZ+eg+eTn5nG5O0keUWJph9Kh1q5nle3GOKYHSYsMyZ6lss7ldCYmbbFrcXwdG6ZB04pJAuJxME0PMlsXu61EDg4YR85RZslbMAXCJ826PGjtjgox+IxDSPaPurJGYarF2tjis8ZezJEzsEhp4j31yiP6E2q+G+3/dNjoZ5VKkFy2VEuXZD53rSBn2sH/LCxPwBL2njrcdBmhIxTWjf3dWZlyk0c9RdpQXVohrArFRf0aWGPrZJSb19s3H/ObFnX3hwcy/U3XYJbE47Ht5yt0fAGs1
- vCvc7lPj
- JyO+62UZ4FOowcRinyTi18gBwXfcMr4kRoQWfSRvc8Q7EwUz7TBxGzyfEZ3G4oijSqv0AFQnZN3b99rB8axn+FIDcLWJ/M+nq+UmIyEJHWmigvzX8TnnOeS3z6uIR9vR70zC05cyUtIZ9zlzyvxrbOgsrwaqVF2FjxatJiAQbHLDtPF0BD0ETrAJAVMgHJ8aiE82wOL8w3XjvGTlESRaSTBtD4ZnIKMB6G0aBwqc9ganqJKSufV0aLocGlNYS1AKPN/WjyTnQ5LDG+WHr6KsfDhKXtNU8v9D/RGsJt5fsPCG80ahX6pcCEkaQeOWx0gSx+FPFcPO9inVSIcp+Yi70cqalJZUol83hy8xbykJyXA5M8unoMV2Cal0Q0srONVVmIW/5ZdDZXJo8QUQpVTSGgSGD/KG5n+HG1pbWxB4fzq5PHAyZs33uCulnLWZfPazveBflPNkfFLklSNxXXPTKNZDFYt2j8MwJV2Pm4hv8RBnrpNncQQHQ1C3TlxGElvdDskWEmz4h0Z0OpOOHCru33Jk9llSZ9Su4nfpP3uWFdlxRppLNrwm+2/VVyzQ9hk4LCNweF9QPA9mUqosskP3FV5+gUr6LfENgzXs0zU4CCM/5HvM=
+X-Rspamd-Queue-Id: E9CBF140020
+X-Rspamd-Server: rspam03
+X-Stat-Signature: zxagifzwk4ou3318j9jfdgszngmytqob
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797881558-875033
+X-HE-Meta: U2FsdGVkX19tkho0S8Xygx2hWJbztkc4pCPg7DpU8f+OHUF2V2N+qKmx6wU9vWTUBHYd/gvHymzBgP5L3xPOyWnOpmdkcF0ZmuflJffFvJlpGFw/3gX1ZAGV98Sla8F+FWfLfZpbT1OAiT8n0UeEIItbQK5ttswzERVZ3iVe8geVOURYm1JbLvXY/uMdgw9y42XeNxX/teVo5cm9Wd0NWqwvFY6lP2fOOWDlVSrwnZHUHHiS51b2EEWRsVjCWLbjTL9eP0IGfFk6ol9pQqKRlTP8MAiKv6KhAIAxr/uPlOsSQJBMotmL1Vmhx71WwRGyqHUqfWb8oi19s+ywkSwie/aroEVwL1GjBnVPIGbnuoNXIssLNA58gGAEGBLpvdSKrUOgGiaMxj1zVygHOc3oiqTE1X2/RuCrahX7vFm70cEyAfJEzKAVWBqK/Fa3SS52ckB1SlA+FmkHt2Y5+DFSdmAJDIFR/DoU3ld4qlDA1saMNqKLLmcRO5XuqWLNqJlNSypYNpGo7t0HwNdoMD/CV1djTBEtNb7KLSkQoK5twc34hUVodurWOAsdyIqAk+5u2vNgVAOB0nrfmHYBJOUzwO9QT0UkTYe0FT1rX+W5SXU2Cqy6CCgxIOWJ8QB/5dNIsZ61j/XOPs4zqJOVHrUMHNxXbtDzghXX6mjk/9eqXEZ2O1DMm/SRPIQ3AUtemnrHNEEA/fZZbzfWNEzNj4mpvTyzD7YmwzWWZ3g21mSAh42H1/MqSX3IiTgy9EFxodjCNt4aanq43SpC695NUhWNC1/iUppAPPFQjlGcoF6fQnpinGt3g16Y38kLqVGLEoY4svVUV4sLjvZSmnIss1sAGkoSP5dnWWzHvYMu172m3DFdpKE64A5IJEfkn8DfAa4/dX3Zo8TqSa58DnPJLUVEzmVgAft4R2NsQiCN7OQ5+y0OJqRfwOPLghRW2SxJ/qcGTyCwAAsgPpOfgxYJgkM
+ NxXWR1Y0
+ S8jO9YZFNJaouDFxcA8IpttwT0wt4GhDZNURL7lD3INobT7S5/pzsIoWvOaEqtVHRMJh29zRVC4nhS9RR30WWwaQgLF55g1HZ/Y/tHocJ1Wl0vP2uU+RtLoIO3JL26nvTT+ChFbfszZ/D6FvZfXL/FAJJDT8j86LWeOkcD6KtOxCHAHCPKN7BVCr10B2/dHOBu79X5z8B3kmMrZDXJIZhHRW+ag89iHpG5LSk3HySr52cC53U6LYzHnzz3T3Gp6TIw7b1M5C/M5zKznbGn35+PS+Ax3bm+Q4j6BzJeA7ysoOoqu1XQiDA3b9SJE4rxYTtzb7kJv5ROL6/+QDOGWUKasze2s2ytEq2RVCOfn8j9Vz/NXfnSezSYleRHd0zn/AEbcjsL9OqXnMxAtkSZHEw/Ml/GDG3VytH5n466KYvKYMdlyIu6AOaLDHymIkserc+vPSe/0+oPGALVe5wt7YkFZKHmG/4ZoOMYzqrwX4g5w/A2Td7nOc8Tvi2Do4zLsj1M62boUejqsgmV6fwe7G0CP2EKaqJUy2mxxyfvFOe1zxDfz4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,38 +94,75 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 05/05/2025 14:00, Ryan Roberts wrote:
-> On 05/05/2025 11:09, Anshuman Khandual wrote:
->> I guess performance wise this will be worse than earlier ?
->
-> Maybe, maybe not. If higer order always gave better performance then we
-> would always surely use the highest order? Order-0 is a bit easier to
-> allocate than order-2. So if the file actually isn't being accessed
-> sequentially, allocating order-0 for the cold cache case might actually
-> be better over all?
+On 26/12/20 01:44PM, Alexander Potapenko wrote:
+> node_finalise(node, mt, end) treats end as a 1-based count of populated
+> slots (in the range 1..mt_slots[mt]): it zeroes unused trailing slots
+> starting at end, records end - 1 via ma_set_meta(), and its callers pass
+> counts such as dst_offset in cp_data_write() and cp->end + 1 in
+> cp_is_new_root().
+> 
+> However, the max-gap scan loop in node_finalise() uses an inclusive upper
+> bound (i <= end), so it reads one element past the last populated slot
+> (gaps[end]).
+> 
+> When an internal maple_arange_64 node is filled to capacity
+> (end == MAPLE_ARANGE64_SLOTS, i.e. 10 on 64-bit or 21 on 32-bit),
+> gaps[end] reads one unsigned long past
+> `struct maple_arange_64::gap[MAPLE_ARANGE64_SLOTS]` into the immediately
+> following struct maple_metadata meta (and tail padding).
+> 
+> This escaped KASAN and UBSAN because mas_pop_node() zeroes newly allocated
+> nodes (so the out-of-bounds read observes 0), KASAN does not place
+> intra-struct redzones between gap[] and meta, and UBSAN's array-bounds
+> check loses the fixed array extent once ma_gaps() decays node->ma64.gap to
+> unsigned long *. The out-of-bounds read was caught at boot time under
+> Safe C (-fsafe-c) subobject bounds checking as part of the work-in-progress
+> Safe C Linux port (https://github.com/ramosian-glider/safe-c-linux), and
+> reproduced standalone with the userspace maple-tree test harness (72
+> sequential mtree_insert_range() calls into an MT_FLAGS_ALLOC_RANGE tree
+> reach node_finalise() with mt == maple_arange_64 and end == 10).
+> 
+> Change the loop condition to i < end so only the populated slots
+> 0..end - 1 are scanned.
+> 
+> Fixes: a9c6716e088a ("maple_tree: start using maple copy node for destination")
+> Link: https://github.com/ramosian-glider/safe-c-linux/issues/6
+> Cc: <stable@vger.kernel.org>
+> Signed-off-by: Alexander Potapenko <glider@google.com>
 
-Testing the pread_t100k and unmap_rt128k libmicro benchmarks reveals a
-regression of 10-37% on x86_64, across five host types. Both tests
-re-access the same region (under 128KB) and never reach a readahead
-marker, so the page cache stays in order-0 folios.
+I have the same fix in my branch.
 
-pread_t100k, 1 thread, usecs/op (lower is better)
-unmap_rt128k, 1 thread, usecs/op (lower is better)
-good is the parent commit, bad is this commit
+This does not affect any user - it is benign, as you stated in your
+description.  So we shouldn't be sending it to stable.
 
-Host                    Subtest       good    bad     delta
-----------------------  ------------  ------  ------  ------
-AMD EPYC3 Milan-X       pread_t100k   1338    1840    +37.5%
-AMD EPYC5 Turin         pread_t100k   1338    1840    +37.5%
-Intel Xeon 8351N        pread_t100k   4025    4765    +18.4%
-Intel Sapphire Rapids   pread_t100k   3587    4206    +17.3%
-AMD EPYC3 Milan-X       unmap_rt128k  5411    6618    +22.3%
-Intel 2S Xeon           unmap_rt128k  9632    10622   +10.3%
+My patch also changes the kernel doc to make it clean what end
+represents.
 
-Note that these are microbenchmarks of a very specific situation, so
-they amplify per-op overhead and likely overstate the impact on real
-workloads.
+I've been holding off sending out unnecessary fixes until after the
+holidays but this is the second one of my fixes that has been sent out
+recently.
 
-Luke Yang
-Red Hat
+Thanks,
+Liam
+
+> 
+> ---
+> Note: An LLM helped verify the reproducer and draft the commit message.
+> 
+>  lib/maple_tree.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/lib/maple_tree.c b/lib/maple_tree.c
+> index f7f51f1..2f7e4e3 100644
+> --- a/lib/maple_tree.c
+> +++ b/lib/maple_tree.c
+> @@ -2024,7 +2024,7 @@ void node_finalise(struct maple_node *node, enum maple_type mt,
+>  		unsigned long max_gap;
+>  
+>  		max_gap = 0;
+> -		for (int i = 0; i <= end; i++)
+> +		for (int i = 0; i < end; i++)
+>  			if (gaps[i] > max_gap) {
+>  				gap_slot = i;
+>  				max_gap = gaps[i];
 
