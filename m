@@ -1,72 +1,72 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9165F606A330
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 21:36:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CA03D606A330
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 21:36:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Izjo4QBC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VshAJsUz
 Received: by kanga.kvack.org (Postfix)
-	id 11CBE6B05B6; Mon, 21 Dec 2026 16:36:04 -0500 (EST)
+	id 783F86B05B8; Mon, 21 Dec 2026 16:36:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 080236B05B7; Mon, 21 Dec 2026 16:36:04 -0500 (EST)
+	id 70DD66B05B9; Mon, 21 Dec 2026 16:36:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id ED6576B05B8; Mon, 21 Dec 2026 16:36:03 -0500 (EST)
+	id 5AE9C6B05BA; Mon, 21 Dec 2026 16:36:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id B08EA6B05B6
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 16:36:03 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id E3C59A1670
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:36:02 +0000 (UTC)
-X-FDA: 85569298164.12.36C3C4C
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 3616240008
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 2DC656B05B8
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 16:36:07 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 92D0BC0B5A
 	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:36:01 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Izjo4QBC;
-	spf=pass (imf04.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
+X-FDA: 85569298122.22.9F96A57
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf24.hostedemail.com (Postfix) with ESMTP id C71EE18001B
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:35:59 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VshAJsUz;
+	spf=pass (imf24.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797888961;
-	b=L7KRb/ZJTXTVS0vc08jXiKTvZ0pMNZ+TnKinznwhu8+/Kh+frJnBBjuQjAW8LMkZn6Kwro
-	hlUwOJYiOXOyA8pUJ9h3acCw9BcW+vglvDfU9PvxxtAZcj2zV9cQl6/PSboFyes1fO/W9p
-	DnCnzR2bhmW9JHL+XOUDP6qI9lKg72M=
+	t=1797888959;
+	b=MbGbVoXbgzWw9P9HWIh7ECzy8PLzHXDxYlAMQ9uvdrhkQtVXWiXFQn8IjMPiwDnkxCZqzO
+	3HHdoN3XDVLz6MQQR7dZ7oMj03qFJ2UY+0YQzkx0HULj0m/VX7e1sePXMO72VY/PFgQU+S
+	5S25XK1T2M3XLyYf6oOsrl9DT9nKgKE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797888961;
+	s=arc-20220608; t=1797888959;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=g2Y8DHYh+cX+IReG5aAWCTLtqFh8SZrnH+0tr69oMiI=;
-	b=o614TBxDcy7/R8xzDSQ9XGbDKQHfQ4nrfuqA33kCg+Q5JyXmCDrFLsQc2ET7G5cF3Ce9Xt
-	Pxo7Qc7S3d1K1nrhST8g7VKqDbjwUtwmtC+5MybuEibZHVNfA14YlCVc4FoGLX2q75xmF5
-	gRa+TuSvNUchz1h7MZRrV8KwjoIjwkE=
+	bh=5e9Pvp++7afA6xG83JdAasa7bp87HXgsg6Oq2n8OIM0=;
+	b=C9Q89t1Fwvy7vkf6BClWUTgzlTA95XVhGT9lJ+6g/nEggN73WafuYHbKy7rtW39gydzs75
+	+YppLr0pdDdz/120OoW1l3Nti7wJ33tSZFbjSMC3xMnIhXuPNNmW18BpuAm2B7rTGsB2XA
+	Om7EyKnQMN3oZxa7yYFF9JgqjN7TJU8=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Izjo4QBC;
-	spf=pass (imf04.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VshAJsUz;
+	spf=pass (imf24.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D40C461C91;
-	Mon, 21 Dec 2026 21:36:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A2601F00AE8;
+	by tor.source.kernel.org (Postfix) with ESMTP id 604C961946;
 	Mon, 21 Dec 2026 21:35:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11A8A1F00AE9;
+	Mon, 21 Dec 2026 21:35:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797888960;
-	bh=g2Y8DHYh+cX+IReG5aAWCTLtqFh8SZrnH+0tr69oMiI=;
+	s=k20260515; t=1797888959;
+	bh=5e9Pvp++7afA6xG83JdAasa7bp87HXgsg6Oq2n8OIM0=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Izjo4QBCKEigBljrzAzKPJSbcZla+3bDYyWSK0N3jMtedpVk7p/2H2y9VFOfTIyEc
-	 7INqsxjKR4vEb5AYSBnOFmTHI3wGmhe7RfQuF6UmmdkwhCsqzonw5ePW1u3KxYRJ5l
-	 OI/W8zfFbGm7o2Gcr833K3f+lGiG79iZL5BJMCB0jRa4pjcIS7B8jVDYTuIZgIDHME
-	 GBgzAOu7jkGXARX4EwJfmuT7TuyDAnhhKspL9/wHS0yCikg/NbI2dmQe/LbRW/MP2T
-	 Pu1GjkEI7ktve1km3IwuWnBagLxU9nxHbmgd+vQAw4iDF3HRTwlJoBKsWRBMh+cL2h
-	 uwXipH6C37Fuw==
+	b=VshAJsUzfRkSjLzicR2JO7tUM1C0lUnbcqkl7tZgOo3SuN8SsRpPtn1gt7PY5nAz4
+	 BH/pvWt7fuCPB5b9Mn77896M+APpC9FJLEQZSduIXzwQutdc+7/YTRR4lz8vZiUFA5
+	 mm1z4mAGaN70FhaM2lq1KLur8s6GuQgM5ASKW4gLIuFLzDaFHJvWCflr2UDbOggT7I
+	 ZAOqadni0+yTNxZVug9nc0uzUI53FN6YQARZtYZUDjSqq+volGdwxPuexPIqLD0x56
+	 baq/r+U4OBA1zMyyHXoNosJS3c3n8PDYxnJOpi6SdFshE3gHrI1wVKdMfSN3jfsI3S
+	 9AUh0BcozG8qA==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 8/8] selftests/liveupdate: check handover revival,
- sequence and memory stats
+Subject: Re: [PATCH v3 7/8] liveupdate: expose the sequence number for
+ consecutive live updates
 From: Pasha Tatashin <tatashin@kernel.org>
 To: Chris Down <chris@chrisdown.name>
 Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
@@ -76,40 +76,40 @@ Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>,
  linux-mm@kvack.org, linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, kernel-team@meta.com, 
  Breno Leitao <leitao@debian.org>, sashiko-bot@kernel.org
-In-Reply-To: <59433fe8861b6e4d6b07ee557b893258855c3a95.1797802756.git.chris@chrisdown.name>
+In-Reply-To: <123b51b4c40cba184ce3a33c5ed30d090bb7df09.1797802756.git.chris@chrisdown.name>
 References: <cover.1797802756.git.chris@chrisdown.name>
- <59433fe8861b6e4d6b07ee557b893258855c3a95.1797802756.git.chris@chrisdown.name>
+ <123b51b4c40cba184ce3a33c5ed30d090bb7df09.1797802756.git.chris@chrisdown.name>
 Date: Mon, 21 Dec 2026 16:35:44 -0500
-Message-Id: <179788894485.2551658.12543627613440632665.b4-review@b4>
+Message-Id: <179788894485.2551658.2885307550032897299.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=584; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=RJCx+8h74TL30kFoqXg2ruE12z5/ZgZyyeY8VCKzKRY=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKZu1PpMIWcIobrBozE3UB4uRdu/KMnrW+Gb8b
- wE1bfYU+sOJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaymbtQAKCRC7dyhM23N6
- 3jv6D/4mjeFEX5TxHCLr86D70x8Krwk8TezgN0Gcg5bhuiQBb83+uUUHzb1E7zgVLJtxymM7dFC
- 5I/LG4g1GxoHzdzG/JLCV7ThgzVQBtRpwXT2uop2vVJsa45aex7hBdjRzhte6cv8tFN+vrfpWO+
- Ka89PLLMe2Hc9dkm1d+qMXwj0NjFeU65DpIvzhQzTq9yMXa87F8xTgl5o3X5b5YWRUangICjV0u
- O6NyddZ2lGlMyOXGkCcS8cAPw05aXUqMUeSARiicIeubtf8S8Bt6KM/P8hiPyg+A6WMjvGyk1y+
- MDxNPrs5ok0DvxVmEqTPHSwqBoQXYeCY6KKG/mTmGqsvfJ6tC49of1bkI1EDhauSEATrMFGtVj1
- St1ZoiEHlIgCeSy1eggrqoOri6vN3ih3MMe+MjH79AX2qWbGRHvw5hxp5iqGnMjMTrQpS3GuLBO
- U2gCpyHujicB9542aXuZ+Qvy2yQ+XD7gee3NkvD+nwTpbDRdLcFvGRx3hRozATQNeDCyONOI1Ar
- 8lHFPBQ8iMrvQzt9quOAlf0m2Pl+9VfRujPVfFK6caqK+pbxwyJ8SsGuRQH0QAIuLUY0yXL1iZD
- vpbIKN5uuenZ38fbHXCokN6oZtGldwl1vB+/Qum1ioHNn+ROOeQoE+YQBzA8YhUaNnCY2vWC44p
- QrU6jKobpit2TWQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=442; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=XVZMJZjLxVD0AFDvk98zIi4Clevjz5LB5VQZsL+jX7Q=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKZu1S7Mds160jkgAS8sGrsH1VAHWo5e0JGTSQ
+ QDqE9czNhqJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaymbtQAKCRC7dyhM23N6
+ 3kkED/oDCEtxecRrrGZAJBF6NBwaq5v9+ef7SYWT0Vfb9Hp/O1weZ65Me1IXCB37bdOkMqb7XbX
+ dMa10LKIXGNUlAIQT1ZTxmZF/9m/aDgcfpbeaDmwSU79WaF9XjyTLrB1LdHfddt8C9ZtKNyJcGz
+ qZn6oHHACTulLG95DhCYIVCG3idpiQWVSvtT6SEAvKWZ19IQExEHn9E1eThJwkFmM2FWtlhPggF
+ 3rmeUY5C6VtsBrONL6wdZbM6+WAponcpwbyxbKWpUX6QTDGtxy5kImkmF+r5xaGmPJXOVuPZRYs
+ y+H4aUyZZYqeW5dWouqdqRsvUoiR0irhZd6Yc7+daeeov4bhrYRFGzgVgslV+Bwn2IO55rYUsME
+ WFzTRNM+fXka+uaWb4bTybcTzhYCveHPOkt4rOmVZXGyiLPatbFAx6oP6dBPxdzUjgHboTiufmX
+ /S9z8tZNY1BIncspkaD5DHDVv5qUve6Wg9VxFOV4TVDRRgf2kLk+e9gz1FFmW80XQmCtISIHH5o
+ 16u/t+EZcMJm2HbMHfiX35JBNLO02uTl2E59XgTqj/s2CvJl6afWTDxwYvTdya1uGy3FR41QDWg
+ wnqoKXy6WHxIsfKwz1vigBAw6Lgx5+NheIl3I257FhMiBpUXLuzJL3DMgGjbZlEzAPGFUepWVMZ
+ 83cFEPSYAB1aZng==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 X-Rspam-User:
 X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 3616240008
-X-Stat-Signature: 9ur6izcwfpz8wpiqe5bquct6qsxebh7f
+X-Rspamd-Queue-Id: C71EE18001B
+X-Stat-Signature: 3bz9ywjuggtxdnbtgk7nkdbh1x9ufzb5
 X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797888961-509178
-X-HE-Meta: U2FsdGVkX18ZZWNL7syHpZ3bV5OqfocxeMJByaB4kNvMBVASCk0rQMYTT/UqTVZKUiwBVDhdbs8yUSNV06GR4hYcg83kptn6beZOH8kk7upsgYaeaMZEyuYdoDlx/g1xMO6Ke4XGOcbAXxHUnHxqJfV5qapdiaAMvSPkqvm39vXYJQKoXzE4c0AJkx0Ov+k38uAqhNiOajILXS9jjXj1PLZR+OdKiDXsCXnopauWi0C1Nmqsav+bOmBkuNDb+PpOTUuq768D+jD5DTsbIM8ftLtyVALUzHkmSi2WzVMcVjW7DUm/H3LECAF6wnmZp3Frljkv6jV6sNoHImAV4o8VG0Och9lpNSt307I33IFGmLH/Goce90OnV4bSUJymHcQJ5eK4kDt3S61QHto6XUHYDirAZ2j5Dp9ZAo/Nnm+EcdiVySucPPbrLLFuDIqecJYjfHaWuEOQn1CL/SwrhV4l3u7tXhIppnbQWnxPrVrY/zCPr7c8f1/TDpTlgFFLimAHlTdq9x88EdXmErZZ+22qHoZQcKk9T7v7ryuWIPY9M5/4sb85y5OURynhbobFqhuDTPvmPvmELwDNoQnZoxOi63MNAS3z7DqDM60ZbQ/3Czbdo9GvfOy/z+ivSPUxuFDnFdM4vqxZhCPkfQdj9WYOo2JSktZM6V3KKgbX+IXpLHTpk8+aIngaISGWI3LNMSUFZZm+U5zPQrJJQN1X1eaI+k8k+J8AKQBVTa3AlD+OmD3MWQMefOn7szku32m/4XdsKtgSdvme518FAUVVg355MZKQnGJV/qVONb2ehru8AZNXsyL6S0rG9Be8y5JmdHKOQj1YunkVBEc/Yes0ZdwkGQTLG6qF5ujEADEem1pqgOChjS8AaPg00rB+3Upqj7vttOs0fJOGBAuN9eKfPSkBLS/MCfjM+55gAxZFT8u0TLGmgx7raC2JAmWAMK9A8W5JDGQut9hifT8xAewKzpT
- 0wBMMHwf
- 9M6gfUJe2edDN/59Ap+OIqaJYI+yfjKyYZhQAZ6X4/LIacU+tmyKk+c0crkSl7LphHKH0fjEUzYO2AJ5IDfVKIqucNdReChRYR7O0G0RN9w1yLxTQgRmD6E8mzQztLozlC4LAbTj4IwMSsdwzxfAgdNW8hdJ4IjrbZhg/MqVXp99467GvrExIQZFV852OMz92k5tuSLIK2PupoQFxudn21QdD01SV6fV4aBltoPI1Gz0VXaKB9X0/XU1NY96HxvcQDrzGzDyN+sCSefJGQ+5OZwsTrX/gr+IWAEgJX6OUxm7tmYIuHXo7sXAk5Hyqq4/wZ8M/vNf7JcEpgascAwdYQv39t3JNgdItBXu3Hio8yceBKwsF8VwVYnyYiP1uqcqLOtt9SQ8eBD63J0G5hRLB6GneNovjRHrmHuU0neRbzgUve9G3c8Lw6wQV16ohlfApoJ7WMRrjoUGAzzMgkGbHnqTGlQ==
+X-HE-Tag: 1797888959-74300
+X-HE-Meta: U2FsdGVkX18O5fLeqcDfqjp6W5YcJ2i0qyVgskTU++mRronQKaoVZoeYikStpiUSr9pFLRP6oo6enF1EfFYcC/8hh7QaJnhirvrnM2SaY2LwwCnQJa1UiuLlS4t5EQ3UYrZc6u35wdVUPSxB2zGc7q8SHkM4tKEWwEyrA03JHn41X+nc9YC2uI3ovuYBx+7OWwy4whITTdUd6Kn3pxV9h93Kzs4sec37bFm0DuEQkKf8/npszjMwCR9UbyKHtk5x2hc9OxBPk8DEbzX4RA+MSsA1wGz26vmn9E3nUGaJeWhWGhoLBW/74lkBNbuE5YgHoYfcrs8gauiSgIrNLL2AvVMA7isUI2EaWcc+yOrR8lOt5mU/yiLH6jUPZzQSEgVY7N3ZoJE+6tJ4jy7W8hwbRm/csFBpKtqeY9OEPHc7ykHEyGkbqiVvA38lP9tzhyLIFtUs1vZv29Nj0Wpyu9rSkowuUJpc7Znj5pPRjGsDOTjxoLCC3HCG1zsPyT8ehNX+Hn39KjfmZGZXHQynghroSUtjZzwRSiPoQF5rHh4yQIe+W54d51RXh5cyQYxupgd8Cs4chjz0soaKX3GAGSJeyy7GORhD12PTIRm8VsrPumyKU9jJuULB4ct9gFRqRE+QkiwXrlnSO8GwSIJih+6QULx378hfrwtp78s21vWsrBmv1f74nc95LTXso1FNezx4acDs2/poB1UnXFN93zVw3UQtmUcJ6Ioqjw2/Yo5Dbrx3WsF0GRt6KO3dDu+KW7viTWt3T1ePiwxNhLATRs9caCslinEzIcXbg3hzt9uc0V4d+YFpnf1XHV8OU+nyOimswLnydLAkeFrkriEM56AHniLzDOjCZn286lfNgyf9IoV/FqFHQF+OnxwSoh8PjGP6nwJ8prZPcysVXcuPtTybnAfjYN+B1wDWzBUmVWAqzwEKYijxKCchuGBjlDyt9PKSu/EyQ6YLyMftmC8RTnI
+ SDzqDXS0
+ A3cTKF2dQCN7+PLfwaIeVwPqKfjc5Qm3FAzcB4gEOwYkpKH1X0cEeM19KyrmNZqwzp9cRNuO1Fj22mbXdVtWNSPVLsbGCEyDPLRl2TexIN6aik28mX8dwlIX3RLThXZpSrlXL5Zx76pZRLfzIDC8GgT21c9VTFgc29io4qxloogFqmVVDaeWl8cGzVpvqJQHSfSSjqAftTHZne520ln9LvaIropcEzckXmUipTDyjcFatVUczSU8hu33m6hBEcLhYtLKP5KDZVkA8ZB9Xk7tosbIrsrhOZ5YUJAp+V7a5WuYflGyiFtYVW9CQTjs8/0sSJTyz/egdhZeORKVmKyIh7NlAhSwUTaqxPc++IDRpL8TIfB3HR6XXDVwhivhkuHIVqYC2PNdC1dXqqx73tKtS3JDJqn1HWAp8otg8cT0JU60cz+qi5JFBGXlCz5hbWN0sDzdn6rz2lFRT1six37SO+xz4Ng==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -118,15 +118,13 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 20 Dec 2026 13:41:38 -0800, Chris Down <chris@chrisdown.name> wrote:
-> Extend the handover stats test to cover the new files. On the first
-> boot, kho/incoming/state should be none, liveupdate_num 0, and both KHO
-> sizes 0. After the kexec, the handover should be revived and
-> liveupdate_num should be 1.
+On Sun, 20 Dec 2026 13:41:35 -0800, Chris Down <chris@chrisdown.name> wrote:
+> Export LUO's live update sequence number, so that fleet monitoring can
+> compare hosts on their first live update with hosts that have been
+> through several.
 > 
-> restored_size should grow by at least a page each time a memfd is
-> retrieved or dropped. The memfd in the unclaimed session is retrieved
-> last, once everything else is done.
+> We want this because some bugs, like memory corruption, may only show up
+> after several live updates in a row.
 > 
 > [...]
 
