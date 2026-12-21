@@ -1,136 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 937A7606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 02:15:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8F5DC606A31A
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 02:16:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NvpA2JL4
+	dkim=pass (1024-bit key, unprotected) header.d=honor.com header.i=@honor.com header.a=rsa-sha256 header.s=dkim header.b=NqrAE9RD
 Received: by kanga.kvack.org (Postfix)
-	id B12CD6B05B8; Sun, 20 Dec 2026 21:15:54 -0500 (EST)
+	id EE5DF6B05B0; Sun, 20 Dec 2026 21:16:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AEAA46B05B9; Sun, 20 Dec 2026 21:15:54 -0500 (EST)
+	id E6EAE6B05B1; Sun, 20 Dec 2026 21:16:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A00DC6B05BA; Sun, 20 Dec 2026 21:15:54 -0500 (EST)
+	id DABE76B05B3; Sun, 20 Dec 2026 21:16:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 225B56B05B8
-	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 21:15:54 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 94B1AC13A5
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 02:15:53 +0000 (UTC)
-X-FDA: 85566374586.20.CEC3973
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 18AE114000F
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 02:15:50 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=NvpA2JL4;
-	dmarc=pass (policy=quarantine) header.from=redhat.com;
-	spf=pass (imf26.hostedemail.com: domain of gshan@redhat.com designates 170.10.133.124 as permitted sender) smtp.mailfrom=gshan@redhat.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 736E56B05B0
+	for <linux-mm@kvack.org>; Sun, 20 Dec 2026 21:16:56 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id CE1931C4FB8
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 02:16:55 +0000 (UTC)
+X-FDA: 85566377190.13.AA94521
+Received: from mta20.hihonor.com (mta20.honor.com [81.70.206.69])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 0C806180005
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 02:16:52 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=honor.com header.s=dkim header.b=NqrAE9RD;
+	dmarc=pass (policy=none) header.from=honor.com;
+	spf=pass (imf06.hostedemail.com: domain of wangzicheng@honor.com designates 81.70.206.69 as permitted sender) smtp.mailfrom=wangzicheng@honor.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797819351;
-	b=I5ZLNnF+P10mblYyMgP9XhyTBNa3TSPsRoKyLNvrYlJ8d7/kIFPFXG4tO9Rs6njLb633wd
-	YfYBeCsQWhSYdhWLcyYsG5KOEkRyGG6g3NNwTYX8AGkslGFLechc8hN4XNf2VY9Oo446KR
-	kptFOJRl7DNLj8N2G1vx2/9R6Z+L3GE=
+	t=1797819414;
+	b=bjkj60vt89NrLAyyVsh2yKzfQRAOWLRtXCL55JqgbKTQlMMNNDvmHWXWGUbCPu2/cDpnBb
+	NDIlQ77GJk4UgYeZmPRoyYQwzEa1cU523nvDvz/vDKiN6h7+VBZ1thkk+2OyFG1uv9LorO
+	oXkDnP+B+Zg7yNCBlbgfh+U1/l7wykQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797819351;
+	s=arc-20220608; t=1797819414;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=YTAzF+swqSiWFtOrkzBqZx9LbmeXhMxpLJ2CbQg43wc=;
-	b=xAPI9k2Vgj4VB+kA2a8Y+XIbkqbjeTQzGv6DewJwcgDRMkKuOpbmEAV6S+De1EiWb8eAMn
-	sVUxy+O8ti/MAdl+fEhx8IHwYAcEVq30mJWDlXwJnEha5+Uszo9LEVdBRsYQVWbkZa/+e4
-	91ClHUaKmqa2x2P3n2z0Qa93Klr0sXo=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=qX+XBkZmYQA5kMd+E6zh3xAIG3SO3Uwt439KEqS0/ik=;
+	b=zkgPDVdYuqhXw0nvubM/AuzFzQkV/oD1aCwQR+5DdDlXRBILDvVPlSs/WV2U02Rf71FQ6r
+	2jQFj3GCSzdazfxacAzDGp7pyEw6rIQht1Xmxh3AcwtCyQDUZhFjIZDXKU08lj7c5v5PlI
+	X+fy683F7o0U01zepTJZMmL5+4am1AQ=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=NvpA2JL4;
-	dmarc=pass (policy=quarantine) header.from=redhat.com;
-	spf=pass (imf26.hostedemail.com: domain of gshan@redhat.com designates 170.10.133.124 as permitted sender) smtp.mailfrom=gshan@redhat.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797819350;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YTAzF+swqSiWFtOrkzBqZx9LbmeXhMxpLJ2CbQg43wc=;
-	b=NvpA2JL4+w+poFLAEGwGAAcOtOTomBk8myrBMfE2SIscSMntBl/F6LChCok/z0Zsm4kKtC
-	dTFYdZk8xfgDEUSJzzd/ywWKX9f9ARGUokdXZBZx62RCQf0QDcxIyIVe6nUetafc/TbhQo
-	gQhVHtOC2dXe9DbylI5I9rS0vVHEOE4=
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
- [74.125.82.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-676-KQQdjM45PaegU6MXpw6ZsQ-1; Mon, 21 Dec 2026 02:15:49 +0000
-X-MC-Unique: KQQdjM45PaegU6MXpw6ZsQ-1
-X-Mimecast-MFC-AGG-ID: KQQdjM45PaegU6MXpw6ZsQ_1797819348
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38ab915dc72so889014eec.0
-        for <linux-mm@kvack.org>; Sun, 20 Dec 2026 18:15:49 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797819348; x=1798424148;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YTAzF+swqSiWFtOrkzBqZx9LbmeXhMxpLJ2CbQg43wc=;
-        b=RdzF+xR5D/H9/B0Va57ltAHm5egw+HD6emGamXKOMB+LJSrljpenyP9WjRF7jo76y/
-         DS4QQIn7YmVHQ71WDSL7uTeHXqEg2JwLRYzDzst2fn8wMMKyIV3K9dFVN98q2gEhvGtV
-         0WZlQHCc+FQrBsIFodBcu2NEPCX5RzPma31nqZv9iEwJ32GYaJkf5AtYY8csVzmRgnWX
-         SLecIEYvD0MVVq0qQDF0F1D0lyvFMJJ56EW2v2bG0QeKhYvEQHcax4cKpCNLU2eXsNTL
-         H+LJhVYvIELBdSfNiqliBuE1DLxoElXamHDEhmWW5nJ1Lb0qGwE4iVv1Zn/SDr2mRVno
-         CD8g==
-X-Forwarded-Encrypted: i=1; AL+hErE+Y/vkHUhjkgFxHcYcdlh1C0a/d/wZT3lnZbG3ezaFMtUWxwsXt8+P87LuHn6mTqk1AW/eHyHcyw==@kvack.org
-X-Gm-Message-State: AB4q+uGFuBIQIT3PIRvDfycN+MZtE2xeHjzCzCWzQsOltLTbtz/OHmUV
-	61im4QbVdQQePzN/jiPo9/xX2ZRAtCbU2DHOAEF/l2gr1q5IdfneSUQJTVzQFQwr7Ci0QpRQsLp
-	4IupnMwPe8Y1GWzQFhyf3t5rEXnBEDlXIPS+6W/P0+OLir/vU3rUT
-X-Gm-Gg: AZFdTZeIWL2hAKsz+Y0/p03BHKRyqczn5ceDKYko0mtEaQGvDetYfoLWX/lkC34aTZ3
-	2pyRqTQF+tQexV6gmZ4fyhYWB6TzNrfJr7eTwzNgtye1FEYjtez1Umm8DuIaZB/YGS17l+Ehld5
-	GetWsPCeC/Ct9ZOi8MKFQ+Oei93pVkeviTeldEM9E/qHKCw7sBGMohOVa9j23xr93tiKgKkBWt3
-	nbbd3zmbaHBCPBrdhlKOzK9xytCw4HlNF1zC1TsPrWxOsBBSWGaMdHNzJjdXWLFIccfRjuyKige
-	6cPBOdgYkhyLPxj+YN1SpOW1zuYLp/YDN/ZVVT2wsDchwFxNDtsXPa308HCw26bgm5VnK/ViA3j
-	2CMh+BVcz13bEOI2X7enJyYcarppebe9GsV/tz4sWMvj2U7TrmYBJQMbA/FY6FCW5u6QiXQd3fL
-	ZaXmB3rRg/Byioos+tka2IYJeB2Q==
-X-Received: by 2002:a05:7301:418a:b0:38a:ba87:7158 with SMTP id 5a478bee46e88-38aba877227mr2400068eec.22.1797819347915;
-        Sun, 20 Dec 2026 18:15:47 -0800 (PST)
-X-Received: by 2002:a05:7301:418a:b0:38a:ba87:7158 with SMTP id 5a478bee46e88-38aba877227mr2400030eec.22.1797819347366;
-        Sun, 20 Dec 2026 18:15:47 -0800 (PST)
-Received: from [192.168.68.52] (n175-34-8-244.mrk21.qld.optusnet.com.au. [175.34.8.244])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99cd3e62sm19136449eec.0.2026.12.20.18.15.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 20 Dec 2026 18:15:46 -0800 (PST)
-Message-ID: <7870578f-dce5-4b9c-8716-a8c4f4fc5dd9@redhat.com>
-Date: Mon, 21 Dec 2026 12:15:34 +1000
+	imf06.hostedemail.com;
+	dkim=pass header.d=honor.com header.s=dkim header.b=NqrAE9RD;
+	dmarc=pass (policy=none) header.from=honor.com;
+	spf=pass (imf06.hostedemail.com: domain of wangzicheng@honor.com designates 81.70.206.69 as permitted sender) smtp.mailfrom=wangzicheng@honor.com
+dkim-signature: v=1; a=rsa-sha256; d=honor.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=To:From;
+	bh=qX+XBkZmYQA5kMd+E6zh3xAIG3SO3Uwt439KEqS0/ik=;
+	b=NqrAE9RDzs7IgquE9/YP098Pjh85ta8+nWMgrxG1gIzvwlKbvBWRJWDAir7UVKyu8o6uCgclp
+	NYIFBBJZ3092Xe5vVCoV3Dnhw6pIg40eyKTkh65tCrGGTZ0kZia3G5vlQ0iKRjPtCOeedwdpJ+8
+	VjqaiHS2oss1yedUNGTLmzo=
+Received: from TW006-1.hihonor.com (unknown [10.77.215.153])
+	by mta20.hihonor.com (SkyGuard) with ESMTPS id 4jt22B4H8ZzYl50B;
+	Mon, 21 Dec 2026 10:16:50 +0800 (CST)
+Received: from TA012-1.hihonor.com (10.77.199.132) by TW006-1.hihonor.com
+ (10.77.215.153) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 21 Dec
+ 2026 10:16:50 +0800
+Received: from hihonor.com (10.148.22.188) by TA012-1.hihonor.com
+ (10.77.199.132) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 21 Dec
+ 2026 10:16:37 +0800
+From: Zicheng Wang <wangzicheng@honor.com>
+To: David Hildenbrand <david@kernel.org>, Andrew Morton
+	<akpm@linux-foundation.org>
+CC: Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng
+	<qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen
+	<axelrasmussen@google.com>, Baoquan He <baoquan.he@linux.dev>, Baolin Wang
+	<baolin.wang@linux.alibaba.com>, "Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Michal
+ Hocko" <mhocko@suse.com>, Matthew Wilcox <willy@infradead.org>, Jan Kara
+	<jack@suse.cz>, Hugh Dickins <hughd@google.com>, Johannes Weiner
+	<hannes@cmpxchg.org>, Ji Zhang <zhangji1@honor.com>, Tao Wang
+	<tao.wangtao@honor.com>, Kunli Lin <linkunli@honor.com>, <linux-mm@kvack.org>
+Subject: [PATCH v3 0/2] mm: remove the raw PG_referenced setters
+Date: Mon, 21 Dec 2026 10:16:42 +0800
+Message-ID: <20261221021644.2890982-1-wangzicheng@honor.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFCv1] mm/mglru: Remove protection on prefaulted folios
-To: sashiko-reviews@lists.linux.dev, linux-mm@kvack.org
-Cc: david@kernel.org, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org,
- mhocko@suse.com, akpm@linux-foundation.org, kasong@tencent.com,
- baohua@kernel.org, qi.zheng@linux.dev, shakeel.butt@linux.dev,
- axelrasmussen@google.com, yuanchu@google.com, weixugc@google.com,
- baoquan.he@linux.dev, baolin.wang@linux.alibaba.com, peterx@redhat.com,
- fdeutsch@redhat.com, shan.gavin@gmail.com
-References: <20261221010121.157247-1-gshan@redhat.com>
- <sashiko-outbox-280807@kernel.org>
-From: Gavin Shan <gshan@redhat.com>
-In-Reply-To: <sashiko-outbox-280807@kernel.org>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: pa8gVOcg4BdoDRktfte-fD2GDcsTxhwBM40IeYSFQGU_1797819348
-X-Mimecast-Originator: redhat.com
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam04
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: TW005.hihonor.com (10.72.0.123) To TA012-1.hihonor.com
+ (10.77.199.132)
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 18AE114000F
-X-Stat-Signature: owoy5myugsor7w45tfyfktwwbn5bdj3j
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797819350-85426
-X-HE-Meta: U2FsdGVkX1+ZHWYJCYSC9CLacWc1/2jAKmv+kaztB+8hyi8xRFDxW4UnTP1ouNviAHzDqUsiYVQk9LDvkxDYFk6/aDBowmdtRFaZRocHoypH9JlRh3lSxegGmb2mh6CUsiQDSAkftBR1QqBJeBoMRaUPVxQgjaPJOtLuXrm5nd963jAvuoyd3bVGTSivxX8w//lQRmkb94HAL3Vxz7Sx5/KMSQ2ZEHSmsV3YF+YN0qohpn5YfIn1fTrmz+90KzHYLzXBPGeqyTFASO+mglEQykMEUoIL1lnwhFczZvIrp84tJO2kpJGnNWG69Nym+r8jNmDnG/qD7madyqpOc2od/Qq4k3BHWFJ2pS8vfih7h1h15Qk1E6RIufekkTHA6YGUY43EwMB5AVfJqJO5kug6C9OcWlEHx3+oT5mIqI/qI7/+klteLF6+ebaoq810pp/OUnYNTNcAHBNlViTOCFFaYfzZSKPlVtrI8UpJuvzqMCcI1svJeoeowFXlQ63M28p2ApTcCI8MONjnLNfqteSOvXdjCSOPqtbIHi5zZIXN0WqvapevcbFMYZs15tzYTTarFLgA9XL/R/1aSUt9x8g79oSc0RrFQgWqA+mbLFbezt4P6h9eUM8CNvv2Cn/uX2oDMdaf9WqlxBt9LMB9pSurN0saVWnVcYX7IxhtXSsicIPxB6YBckwMRsEKnQczi+BBLLIEYel6leypNvmHlOnJQ6Av+yzN33YxtnWVtBFGrUN1khoK8FAwehCr3jO54LgeIkLAqtqC0vyK5AIgB4umO3tg0xpGlYRtmcdcdZbi7xacyDGrv8nHU1UA0QpUlBbgZTfJ9mm7SQSIt2q5Tet8PuLjkI6Sn4D8++pX6uJCxuFd0XV6/JgU+pdxNHawlrSRwYXw3r1PbhUpOI2ZWYS0IpZn/g6DT3v5atgzphP43qKrF1f6VzpeXBeC5yoyuJD20QakbR+NzV+qEkEV0yk
- jUjb0Wdh
- 0ojE8wHRKaZfYKxFBwCvZoLD09HrRt682FzQyAhXBdtvZ3rrkiUpce+aNxCKcVsZc1N5waUJ1pGMAEFI1C6Jgv8+H5KpjXruB1YN1fpzMXVvv9dOlRUWu95YnQavwVKOokWbnO5IKVzoI3OGV9ZRuwQxOKgKB9PkWXqbQsODUw+kmdaLKhFm10gkWWrZ5u4tdMMz/GePSIX3wVLNAuoNdXNCaGtkq9DN5nvKEyumqIyXj6UXZbqWxvPE5TfbwAoF+qs5psoL1ITKfLb8sMlD48YunNE+PG8akSbIdHpfCIGoFzsOXetEG9KLs5PPOZEpY7KSPDc/r9LIBPpX+WohL3tM8+VVhEJzqaL+gyA20K2XADCZoKnMy03B9MVxphuTkh5XEVqRJAAUG75z1UTAXtjUuqC0CFm8HeNlGAf7Ep213Kp1a5cTRAHWs3BC9OAv4tvT1FIp6bE+LuC8Jp+N/8OGdXO+MiNFrwTgSbmsNV9OPNBZZ4+FocxHU4Mvr2y+4RIvQ8KLTIETnB/2IEmTqe8D/rFg5HbkWZWy5tr1+4a/QV/HjA1UrEnNKdCoIJSU2EOpsfDnJL6IT+jNy28vuFIe7ZpGtoVJ8AkaTmhW7n/F23uEKfGQcGK9kR28Ok9rWMUdev9nJs6EG7wiWWezuT/29/FkfpjeKH98nya+wiQC4a+d3FUV37LkH5w==
+X-Stat-Signature: wez5u3phttxwd7bzmy3xhdscxfusd5sh
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 0C806180005
+X-HE-Tag: 1797819412-306534
+X-HE-Meta: U2FsdGVkX1+AIfDP/gekRPEhj2Dw3r2I4+PzipZUK61DIm1i26/ZTtaegtaAqApPV/qMs2uzKtso88Kdzq41GZ2ixIBWetYvb5NjXbmVnIEDk1GmsIQsll5Lh73ztYqcpvy30tQJZ9H8bIGsK9igs9AtT3MBXcqsS3+KFcUAMksj/UasgKwk5kzIbwfMgE5njI2b7px+yNcs+0l/W7g42uEFpi3kg3nF53Ndss7k7jMEnOXeBgOoGQupFtMFqHKhp+nntlZYvFso0xWlyIXHLSNG1UZnHG3jYZt3PvVAPYRIyTc2vLEt4hV1lPrrD0QKoiJCRs8m7MP75xPuHqccVRs9yGgV0aYukTTTLo60zeTDhpExibD9ReziCvfAcmc+6+3j6gYcwoxOTxArzuDSuhIdge282QSbE2sEloriSKJjVw6QAsk10NL5n/wELCMK5eqCJdv4cCYzVk/gdOSyWNf1FMPfj8hddEnnAShtVn5HJMjyPTA1260JGOBckJkuwOUHmv5ac043YeYKA1wKTXsD84Xek9ZVrH0EO/KQERbUcbfNRP0XihcVzj0qF9cRtmGDOaYFWfkYjVeJKD3ejXfHKVSQjYapEq7PJomXU4S2g5WVJLWDUe/1roTGFVesYyYmH8VbzI7mCcezxO8Gaanbceql537xhGkQBHSuEY64jk29VC9MWtDdZnRgS479wzHwbv5NCGpHrZybpNrM0dg1XY4hjHebEyqqp84RzK5aM2Rki9FNGOx/DC+t2JIT70LF7flq/VNabmT3KphBr6UdWLWFxCaTsT/usoUG4qBSVhKvCzBOGf3Oz6XSg3TrdpgNHESoW69rRIkD+N5oYAHHuheZyE2ac5q8N62/AbIzK3uYIBtM+W53MYvoqH1+vqq8MjYX86YnJe00VffhFDyCd0r+cGWhE7cODOxTrBf9dVDrB78Wkle8Tc/dWJU2YktURAzJw8u0K30VElo
+ aBVlIPGY
+ LgF/JJMlEzw5k2BjemxDVA2+DTj9gOeE3IMeQ/rkM417+NKHJE1nOnQFl9dCDdIb6pPFwdHmzpyuEa5Xidr5Gbv4N371Rek8kX2KBhxyGZtaeuvoNrcUKulDGJAwhNnkXtdXyp32PDNruVQxO1q3sJUcDxCyA2EnjrojiYtHnUvDfPQpeV2ijfJg0Ko39mPBvyVjtL9LI0VCEfPL4bi7EbG17kMa+S6gtVuLDgVfqbnF2Zv+m8pLWnmhvRCJIsJ/coOQJGqqsxGY/ozUGiEezMtTOaNZ8PnFfuATAPSLMw/T4DNhx4xbnrmCJ9UGF24Iy3MNtv5UUwuHDrszRK4wU4G2TR/74SyMegBet085K5xj2E8xeUN+JLk0EumNRXFY6rJlO9Bml1viJ7pfuBoocpXrkCw05d/kD5jkwpQLHEouEBaiMZrzxESh/FgVMh64pnanp5tMfhEaSRWIiZnvlHy14zfhXOgO5fl6ZKSBU8UirmtOKAvy8H+YbHcyaDswNXHqfk132f0xGb66KH4EJBTZ7JL6xmtwWci7zpupuda508XhV+vxGHGiEmEZlrfaB9qg+1P+gywA2BmoMF8DRiroeriCFCVj9EdRmyC8Gbe63BalkjXhw4tETyA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -139,134 +105,55 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/21/26 11:24 AM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] mm/mglru: incomplete revert leaves stale refs check in
->    lru_gen_set_refs()
-> - [Low] mm/mglru: lru_gen_folio_seq() diagram contradicts active
->    generation logic
-> --
-> 
-> commit 91d595c8548423171ded5e3601eb7332cf7216e3
-> Author: Gavin Shan <gshan@redhat.com>
-> 
-> mm/mglru: Remove protection on prefaulted folios
-> 
-> This commit stops calling folio_mark_accessed() on newly faulted
-> non-workingset folios in folio_add_lru() and stops treating PG_referenced
-> like PG_workingset in lru_gen_folio_seq(), placing prefaulted folios into
-> the oldest generation.
-> 
->> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
->> index 71fa0596ff6f7..fd10b03a19e15 100644
->> --- a/include/linux/mm_inline.h
->> +++ b/include/linux/mm_inline.h
->> @@ -313,7 +313,7 @@ static inline unsigned long lru_gen_folio_seq(const struct lruvec *lruvec,
->>   	 * +-----------------------------------+-----------------------------------+
->>   	 * | PG_active (set while isolated)    |                                   |
->>   	 * +-----------------+-----------------+-----------------+-----------------+
->> -	 * |  PG_workingset  |  PG_referenced  |  PG_workingset  |  LRU_REFS_FLAGS |
->> +	 * |  PG_workingset                    |  PG_workingset  |  LRU_REFS_FLAGS |
->>   	 * +-----------------------------------+-----------------------------------+
->>   	 * |<---------- MIN_NR_GENS ---------->|                                   |
->>   	 * |<---------------------------- MAX_NR_GENS ---------------------------->|
-> 
-> [Severity: Low]
-> Does this diagram change contradict the active-generation logic right below
-> it?
-> 
-> For PG_active folios, lru_gen_folio_seq() still computes
-> gen = MIN_NR_GENS - folio_test_workingset(folio), so only workingset folios
-> land in the youngest generation while non-workingset ones land in the
-> second-youngest column.  Removing the divider and PG_referenced label merges
-> both active generations under PG_workingset.
-> 
-> [ ... ]
-> 
+Under MGLRU, PG_referenced and PG_workingset are the low two bits of
+the per-folio LRU refs count, so both bits clear does not mean the
+folio was not accessed: refs 4 is 0b100.  Treating them as independent
+flags has already bitten twice [1][2].
 
-The point is PG_referenced isn't used to sort out the generation for PG_active
-folios. After PG_referenced is removed from the diagram (for PG_active case)
-by this patch, the diagram is consistent to the existing code on how the
-generation is calculated for PG_active folios.
+folio_set_referenced() and __folio_set_referenced() are the last two
+helpers that write that bit without going through the refs count.  This
+series removes both: patch 1 converts the shmem.c caller, patch 2
+converts the other two and splits FOLIO_FLAG(referenced) into
+FOLIO_TEST_FLAG + FOLIO_CLEAR_FLAG, so the other three stay
+macro-generated in page-flags.h and mm_inline.h keeps its size.
 
->> diff --git a/mm/folio.c b/mm/folio.c
->> index 7a3394e7c5dca..7d37ddaa32c27 100644
->> --- a/mm/folio.c
->> +++ b/mm/folio.c
->> @@ -501,19 +501,15 @@ void folio_add_lru(struct folio *folio)
->>   	VM_BUG_ON_FOLIO(folio_test_lru(folio), folio);
->>   
->>   	/*
->> -	 * For refaulted workingset folios, set PG_active so they
->> -	 * can be added to active generations.
->> -	 * For prefaulted file folios, folio_mark_accessed() sets
->> -	 * PG_referenced so lru_gen_folio_seq() places them into
->> -	 * the second oldest generation.
->> +	 * For refaulted workingset folios, set PG_active so they will be
->> +	 * added to the most active generation. For prefaulted folios, they
->> +	 * will be added to the most inactive generation, waiting to be
->> +	 * promoted if they're really active enough.
->>   	 */
->>   	if (lru_gen_enabled() && !folio_test_unevictable(folio) &&
->> -	    lru_gen_in_fault() && !(current->flags & PF_MEMALLOC)) {
->> -		if (folio_test_workingset(folio))
->> -			folio_set_active(folio);
->> -		else if (!folio_test_referenced(folio))
->> -			folio_mark_accessed(folio);
->> -	}
->> +	    lru_gen_in_fault() && !(current->flags & PF_MEMALLOC) &&
->> +	    folio_test_workingset(folio))
->> +		folio_set_active(folio);
->>   
->>   	folio_batch_add_and_move(folio, lru_add);
->>   }
-> 
-> [Severity: Medium]
-> Does removing folio_mark_accessed() here also require reverting the
-> folio_lru_refs(folio) > 1 guard in lru_gen_set_refs()?
-> 
-> Commit 6cbdd9726fb5 ("mm/mglru: use folio_mark_accessed to replace
-> folio_set_active") added that check because folio_add_lru() pre-set
-> PG_referenced:
-> 
-> mm/vmscan.c:lru_gen_set_refs() {
->      ...
-> 	/* Promote on second access */
-> 	if (folio_lru_refs(folio) > 1) {
-> 		folio_set_workingset(folio);
-> 		folio_set_lru_refs(folio, 0);
-> 	} else {
-> 		folio_mark_accessed(folio);
-> 	}
->      ...
-> }
-> 
-> With newly faulted folios starting at refs == 0 again, a second access
-> reaching folio_check_references() -> lru_gen_set_refs() sees refs == 1 and
-> calls folio_mark_accessed() instead of setting PG_workingset.  evict_folios()
-> then resets lru_refs to 0 before move_folios_to_lru(), so these folios land
-> in MIN_NR_GENS with PG_workingset and PG_referenced both clear and lose
-> workingset protection under memory pressure.
-> 
-> In walk_update_folio() when walk is NULL, the same guard delays PG_workingset
-> promotion until a third access and leaves stale refs == 2 on the activated
-> folio.  Already-workingset folios with refs == 0 also take the else branch
-> and spuriously call folio_mark_accessed().
-> 
-> Restoring lru_gen_set_refs() to unconditionally call folio_set_workingset()
-> and folio_set_lru_refs(folio, 0) once the initial unreferenced check passes
-> would match folio_update_gen() again.
-> 
+Changes in v3:
 
-Well, I knew you're going to raise this question when I posted the patch. Here
-is the answer I had in my mind: The logic of promoting the folio on the second
-access in lru_gen_set_refs(), added by commit 6cbdd9726fb5, gives a bias to
-accesses through page-table with more weight in the promotion path. This is
-consistent to MGLRU design and this is intentionally kept.
+- Reword the "refs are 0" claim in patch 2: refs at the vmscan.c caller
+  are not always 0 during the switching window (sashiko).
+- Fix the stale "non-atomic" phrasing in the folio_mark_accessed()
+  kernel-doc (sashiko).
 
-Thanks,
-Gavin
+Changes in v2:
 
+- Drop the VM_WARN_ON_ONCE() guards and the move into mm_inline.h
+  (Barry).
+- Split the shmem.c conversion into its own patch (Barry, David).
+- Retitle from mm/mglru to mm (David).
+
+Link to v2:
+https://lore.kernel.org/r/20261217133700.659986-1-wangzicheng@honor.com
+
+Tested on x86_64 with CONFIG_LRU_GEN=y and =n (both DEBUG_VM=y), and in
+qemu with 16 MGLRU enable/disable cycles under reclaim pressure, no
+splat.
+
+[1] https://lore.kernel.org/linux-mm/20261202-mglru-fg-v7-13-5965a96d86d0@tencent.com
+[2] https://lore.kernel.org/linux-mm/20261202-mglru-fg-v7-12-5965a96d86d0@tencent.com
+
+Zicheng Wang (2):
+  mm/shmem: use folio_inc_lru_refs_fast() for SGP_WRITE folios
+  mm: remove folio_set_referenced() and __folio_set_referenced()
+
+ include/linux/mm_inline.h  | 4 ++--
+ include/linux/page-flags.h | 9 +++++++--
+ mm/filemap.c               | 4 ++--
+ mm/folio.c                 | 4 ++--
+ mm/shmem.c                 | 3 ++-
+ mm/vmscan.c                | 2 +-
+ 6 files changed, 16 insertions(+), 10 deletions(-)
+
+-- 
+2.43.0
 
 
