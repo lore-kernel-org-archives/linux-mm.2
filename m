@@ -1,70 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7C2E2606A332
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 10:06:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 04FA4606A31A
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 10:06:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W7X1Q8Bf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWytCKAM
 Received: by kanga.kvack.org (Postfix)
-	id 242296B05B4; Mon, 21 Dec 2026 05:06:03 -0500 (EST)
+	id C06056B05B5; Mon, 21 Dec 2026 05:06:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1F20E6B05B5; Mon, 21 Dec 2026 05:06:03 -0500 (EST)
+	id B8F116B05B6; Mon, 21 Dec 2026 05:06:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0BA016B05B6; Mon, 21 Dec 2026 05:06:03 -0500 (EST)
+	id A31AB6B05B7; Mon, 21 Dec 2026 05:06:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id CAEE06B05B4
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 05:06:02 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 4BC08A95F9
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:06:02 +0000 (UTC)
-X-FDA: 85567559364.29.E89C606
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 788096B05B5
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 05:06:04 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id E944141468
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:06:03 +0000 (UTC)
+X-FDA: 85567559406.30.3C546DE
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 916801A0014
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:06:00 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=W7X1Q8Bf;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf10.hostedemail.com (Postfix) with ESMTP id 2C1E4C0019
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:06:02 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oWytCKAM;
+	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797847560;
-	b=L6mldrGSunyvUR8JWHeroG2YkcjUzFWKuOJyBapBY8FJ5ebH3NG6cXXlxrLZXWmlu6Uj+m
-	LbFvOtwB2syIEUoriyN0oxa7nnitUQLWXxcaiIM24TjDwdjW/NA9yNNnhGnMXa9N9Xiok3
-	JzaE4zFDqbKlaMO7l8o8Pa3XOYm6dL8=
+	t=1797847562;
+	b=taJQlip/qvDK7HaFHH5iHaJEypFRz8pGMmGqdTNetwx6jrgAMNG1Ep3z+Om2Si/HAUPcBv
+	SakeJirByVpskFI2In7OpcZ1hnKC3iTnbSTXcyHuHaemYpB3h/v249361+0ytlWusgVhut
+	uhLZSlLWc/KAeTinK7SAjmYu4O3vMrs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797847560;
+	s=arc-20220608; t=1797847562;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Wbyk3fNX5iESGxZ85qOoJnB6pFqGDVYxt43X6XyUKqw=;
-	b=LjPwTAdE5XSNJGkdTRqMvVF3QnYTM7rDCALLhsK309CSUh7SmXr1GW3kFmJ9pEudFCHQwS
-	dPe2o3rfRZrTlyUQ85vx7EekvLGpQdruUg5cD5aYmkW0hnXY2CmLzdMg8BDyecEMrmrEjI
-	1co1gn+ZSrmC/A56jhy/jLNjpgBwRgs=
+	bh=9hp95B1ZUbdCVVW4Mt/vAtdg6NcNC+My1tinkCjciOE=;
+	b=D/KaX5HVQwUKU1+IqzVeDDb7PeCoDXkUkYSN2C83TMs3yey0k41xSN/AucvcVkpAJFwSMl
+	8x0YONFyxbQ8AJpN3WDU4QXWvuK4RxwxKOaQqEaf6m27rBrLBkaqvxuvP3dBmHl2oPh4fd
+	d2ib7YDg+t92iNm6W8Zgxj+3bbHviIY=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=W7X1Q8Bf;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oWytCKAM;
+	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5A48E441C0;
+	by sea.source.kernel.org (Postfix) with ESMTP id 7C46944DB0;
+	Mon, 21 Dec 2026 10:06:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB8EA1F000E4;
 	Mon, 21 Dec 2026 10:05:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA36C1F000D9;
-	Mon, 21 Dec 2026 10:05:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797847559;
-	bh=Wbyk3fNX5iESGxZ85qOoJnB6pFqGDVYxt43X6XyUKqw=;
+	s=k20260515; t=1797847561;
+	bh=9hp95B1ZUbdCVVW4Mt/vAtdg6NcNC+My1tinkCjciOE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=W7X1Q8Bfg85qF3iUcFG5CqdHith0C2DOloyI9TkjZlU0EoYPKwcUwfz8ye1VY2YZm
-	 N/blRvEGSpB/7K0amQpHCN7Mj7emVvOzxS8ueOpNmWCINJeFqcqskKzGLhPoMqcWVx
-	 P3VyGVGGbHh4VXw4F5v7/tsmG12OhoHCcKqeTrutbQugvas0VLh/+SQT/6AFR6G4T4
-	 0uvoJH9AlTwsNnubljmqSecFl2v/j7Nd4HneSbbwkrpT22WQAgMRJZx6AVtOhH9ZOL
-	 wJbQ6Tr2w+eaq5A1XMVVkuoZSHEfz7CA2CjP0DfLIpY+W0L3svP93qsVXniRNkWHNs
-	 JnH22RDFkX+UQ==
-Message-ID: <sashiko-outbox-281421@kernel.org>
+	b=oWytCKAMnjSB0GdaYxjHvXPz/C5s+mBjsX06NW+X87laOraNftAIRMyQ5HBJV10Q2
+	 mQ8dbvSY3QdwO0L0TXtLqi1s/vAiCpIfik8qlKW8IJb79cU3mvfcsWRCXo8G5kFlrY
+	 OqipBKJrFLfv31HNoNt0N7uHGRxR1Jo13yLxzgk4E/IY+IiVR5XMcRvxPwmzWO9iTj
+	 P32cQwjkdVll1xXt6yCk0xRrvfANc3qT+oiWWkchwEpoqhQB4mAt0UgQAN3KKLs3Qt
+	 W9qkveqsCqz+9vwDP5ft8LZU7RZHGWqbe0KdMjJCWPduFF4axkJkruKMvtsjwJDKPS
+	 TQAijxs94ofFw==
+Message-ID: <sashiko-outbox-281422@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 7/9] rust: alloc: sheaf: allow use of C initialized
- static caches
+Subject: Re: [PATCH v8 8/9] rust: xarray: add preload API
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andreas Hindborg" <a.hindborg@kernel.org>, "Tamir Duberstein" <tamird@kernel.org>, "Miguel
  Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
@@ -81,26 +80,26 @@ To: "Andreas Hindborg" <a.hindborg@kernel.org>, "Tamir Duberstein" <tamird@kerne
  Williams" <clrkwllms@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>
 Cc: linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, "Daniel Gomez" <da.gomez@kernel.org>, "Philipp
  Stanner" <phasta@kernel.org>, "Mukesh Kumar Chaurasiya" <mkchauras@gmail.com>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261220-xarray-entry-send-v8-7-c04255faf9f8@kernel.org>
+In-Reply-To: <20261220-xarray-entry-send-v8-8-c04255faf9f8@kernel.org>
 References: <20261220-xarray-entry-send-v8-0-c04255faf9f8@kernel.org>
- <20261220-xarray-entry-send-v8-7-c04255faf9f8@kernel.org>
+ <20261220-xarray-entry-send-v8-8-c04255faf9f8@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 10:05:57 +0000
-X-Rspamd-Server: rspam02
+Date: Mon, 21 Dec 2026 10:05:59 +0000
+X-Stat-Signature: 94arkeouskd5zczmoszuxpsehohemm53
 X-Rspam-User:
+X-Rspamd-Queue-Id: 2C1E4C0019
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: jdnz63ftzzz19iebz5hsexno14jhpxi7
-X-Rspamd-Queue-Id: 916801A0014
-X-HE-Tag: 1797847560-613328
-X-HE-Meta: U2FsdGVkX19RoXL5PiPOFXAspeSuPfRajHg5Fyhe8dPZd3DHg8k87jMtayqU4itnm0LsTYXKW8aOo9njHWlsmlwU5N1XqY7JusEDYRwHT7qF5z4zEUN/ToBWb52QBILh/fr3WGd1FOTweaKCI525JK+AitKx5akSwe70idKqo3PJA2p5iTMmwka9F1EykgLFrTM+GbDXMkmy07Q+jWgvX84cYX4fDZvedroDNRUwIK6qbt5447iDizf03lzcKnF+yaiG87LwGVOzKIWJ5dNI4jf1hWEAJrpQXmRwpHizV30uy68iey6zoTldJPCdfdja3TaJXz6DxxICYIXJtnKwq/RF53gv+4TGGOdEoLeb4NhYTx5u4lG07tvWoyOGbQeQ6umkEJwKJ1YzARbHZNAesxDl6bU9DvNK6I3cbHAkFWaFGGNYSvt3hmGSHBiSYT8WYi7/nljEzTJkMe+RCkeXrOB93347GVeo7cpak48RKiBM1HFl6g/l85y/ifrMJcbjJoevgVhSHEodstqI5+leDgDBwb7s68JzNllV/UihF2UjYfsLGUxQp0SoMmzHy4HNfpwWGzSLBd0RJHdze2rf+Vjg/ZJUtYmKvIWAXHEPdxI03f1hWqciQLhprWz6CbXVqb3Om/8Jfqpw8V419FBzQxC8/Y96+tC2j3T7whPRI8IOoPzs0At+DfAWqxwrI3TCAAin6tpVYKbwZ1bhTtTAM4bj+Uit2Cu7YZKA3tPB0RW9E2c8X6BMgX7wkr+jpy0v0IOsofh40Spxf0yAUwyRbY/uyvtBIcY9SrPUa9h89wrOzi7zKRCelEcOK5RmGi54jC1Px04S0hYerocL+/jV0rYQA9HHhaUeuuYNQvAGm5/Entu5ywJiUbTkfukuAGHXugU2QVsxfC6k4Eh+c0VNiLwu8Pi8lkHudNUPDkMLUle5z6hyAe51OtS+CHkBb12MA/CtGNp4LqREPQDyq+T
- ZojX7kFK
- UDPczM04JvlG2UirVFw8oBiiPD/N9zGVHZeZ876XXPYHDH47gRDvcM+QawnCGGSXAvMDhFxIrdtYMrPYBZ4Ddrqj+2o6g2L+QSxooQwqbrsozBZ6ill7csVscHto2qCDE67zuwJ5W1wUt4gcbw117UISeoQWTUH6tU3JuEjcgGO8HvI27VEBtt+ffiVo8fxBRn/47j6QfTTZeYCSaBijVK72QERdZltw1D0Py8cuJ/7br80FJM2HTDOBBcYO5+eP+XGfoy41mG7pFqebYb+oRk6lhq106SGD3lTMI8l9NeaEFTaRCH/g1tJ7LntjgkspkCpobCO6Fjg3s1FJT9eG7sEJGHVw0r9eEojyZQ5Xyep2fHqdK1QSOoXCJ8ncIaTKYOk4Q7QYtufm9hTUVMmf4szY8LzWUEGDfvogor+JRnuPPYfrT05C2uQFcO0ZSwLuKw5Ob7jMGTuOS8SPBRGOuVGlyrn0pgxqAJHCa7cSeFwL+ZgV2/Na1DuijOXyCMqHtvZ31OyDTtIXUTAqrQoLXOwlMxtoi4oh9lI1PbwNRiDV1jOyWRxvx7i89xvn+KEWSizdQQIvhFY9bnSnbTKdQq0KitcXvHiSblheGeSEIoPIkEh5rt3ZwiHvJEhXCir1tNO7mQJ+Qhl6481fPwaWjJU+Tu9BDWNGdWgtQqG+s95KSh422eFrsohX5+DjfhhFxjwlLyitx4pU77k+/1Uk8lQHZE2tGso6GbM0VJIra+BXRBz8D8WscFXmAmnbG/2zT6XucPxvteEPUYggUFbB3R5hQDA==
+X-HE-Tag: 1797847562-534641
+X-HE-Meta: U2FsdGVkX1/GG9e4W/Sjznl4wweZe92pSFATGxlASzRwMYXLCvjAJzk3Cbs/bfa4E/Fe28P2zvDnhFKkUaXVdQUlHE9tPwXOz6+yWRurxAKGUkPJHN8QeF5aDaUWgPUCR0WUmfJA2mWWJPWFslPH0iwGvUicbqkaT91HcHwhIBYFFqv0uS6A9BuFDJ63Uz1q+DQ046MwGsnyxMoo6MOhKOjs0OMLS5clIddnu+quLlN3f+BSm+02ltVnVZLlxeEUY4MD51yPs+t7lYQzcJGzgfgPFSkm7frGzqRgQNHmHBzihkeoVoT+AuJdMKT3OrYQlYF4BcnG5n4WfRJX5m9hLFkY2bdnE4eYWKdMwIggayfRf2Y7ITq2X7mtncsi8mULNmb9UKoe4/D2VXp8EHwIGiaYFVfr+Rbswq/MYozzPvr1ZlqKS//fT7vnZvWBLzk4wMTAMQRIEI4GUJ1BivX5YtdoMtQA5kXswrEQO6cwztJj2qXdtDjCEAe8hC0V0ahf05SMfwAVo9U40WXiA54s64mMSG8ulxKssRSij8YpEaA5Z7LgzYHNWLM81MhG7qt648Cufw5tMsERpRa5SR6eXzWIGfNnC8HOuXzJN3gAPi9remDK4ABARGXS0gktm0wicyJiZn42GeuQSMG3ShFEErT4FyeoVIGfnal0ZO8QMLksj0K2wnxNNayUW2VNwxRGy/vidTaqYhreH3iJoHu6CFsq11sBWPRdS9unkr3XF8EmEoqhAUfXB4ifnqvd5+HqhIcqMqLIelg/y/ufLdZGh5DeixVRClhs6VdHQZpN0ksNXnWuoFHXZ9pLIPFgEJ7bVqpme2cYMfms9U12yWC+IBWjqgBM9R5Hssx3Jzs6QUfMv96EoKm/ouFgZ+vPgnWh4vT+y0SUNrNf8Ju0tOKfhEl/HtHy2BePMpqzGaWTFevVxWpeCaIHaXYt/TTXCLFC9l+llBmp/MydC5EozGK
+ xs+AEUxk
+ a8cl7LIOqsiXhT+YPkfks+QVk/o3ri4OnhM+eat5RJFL9c6X5mi3ew33uFdiBkCfFbi67GHWMEbv3GU3ZXJx2E4eb2GScYrFY6vI13c/rtTqmia2PJjv05G7hQhT6Cr5NhwXGCLbsol+dfbu9RDNPAxJiTrZBgAT7KMHBoJGZUtR+M9upI7+05AoAPV7wMxCOgYOH6Knis+XzWB2XSUVqIZfgs+ntthgWuY3mVr1qwGxgass+NaYFQZ6iOUZatm9kMHlCj6w1+Hg7KyjTyXCw5dGPh1KXk2IVqmHEgu3suB7zL/qtfHyT8lB78ShATNsUF3GweILscUvXZwe8m9WrhoVfxMkFft7wCn1D+bcp454lpehpANJu25ADrlTJLGsb9uZg9uEyIr1oxs0WYSblOnC+MXwcplIncoGY42SaILQkmfxY/ebpwoY09UUpw+qG2zkf6TyVFrsKkFL0uSCkYTUuYccygB+Kn18iNJGC6pvyVDWTUAdbc8ulLGPO8ZWva0vPqAHZ9wcr7rqqbBY59JVuYcLSWydWMuW83tl8Kf16CobO3diFXkvJ0i7XilmNN8lW3jzVW6VPtu3U8Nu+NzMtAmmH+KAr65yAgQxRU2wM7DzrC8SiMkrSaLoOobmb7jmsFbx60rGlaxZwg05PBywgjPelwal95811OT96VnR4Zbwp0eNZWFXKZIpo7n8N2OMfkwbf4MQ15P7uCs3fiL8Jv2hWpj5r3ArtCIJboHtWP1Ufh3QG8FcufaYr8O8cJy0bPrOpu3Weze3UoZnQtPx5qQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,149 +110,186 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] rust: alloc: sheaf: KMemCache covariance in T allows unsound
-  subtyping
-- [Medium] mm/slub: local_lock() in sheaf APIs enables safe Rust IRQ
-  re-entrancy UB
-- [Low] rust: alloc: sheaf: CacheMode publicly exposes module-internal
-  as_raw()
+- [Medium] rust: xarray: insert() tries GFP_NOWAIT before sheaf and
+  repeats slowpath
+- [Low] radix-tree: export radix_tree_node_cachep with EXPORT_SYMBOL_GPL
+- [Low] radix-tree: set sheaf_capacity in radix_tree_init() for XArray
+  preload
 --
 
-commit 8edff2f73ae87607fbe71f48ef4423a75e0c2201
+commit 57ede4390c984634eeb3acb59b03863aecbe3bfb
 Author: Andreas Hindborg <a.hindborg@kernel.org>
 
-rust: alloc: sheaf: allow use of C initialized static caches
+rust: xarray: add preload API
 
-This commit extends the Rust sheaf abstraction to support static
-C-initialized slab caches, pins sheaf-allocated objects, adds an object
-lifecycle model for caches with constructors, adds sheaf refilling, and
-exports the SLUB sheaf functions.
+This commit exports radix_tree_node_cachep and adds a Rust XArray preload A=
+PI
+(XArrayNode, XArraySheaf, xarray_kmem_cache(), MAX_NODES_PER_INSERT, and
+Guard::insert_entry()) so callers can preallocate nodes in a sheaf before
+acquiring the XArray lock.
 
-> diff --git a/rust/kernel/alloc/sheaf.rs b/rust/kernel/alloc/sheaf.rs
-> index e337df7129893..ecf601b3580c2 100644
-> --- a/rust/kernel/alloc/sheaf.rs
-> +++ b/rust/kernel/alloc/sheaf.rs
-
-[ ... ]
-
-> @@ -82,22 +110,24 @@
->  //! - Creating a regular sheaf takes the lock.
->  //! - Returning or dropping a regular sheaf takes the lock, unless the s=
-heaf
->  //!   was filled from the memory reserves.
-> +//! - [`Sheaf::refill`] takes the lock when it replaces a regular sheaf =
-with
-> +//!   a larger one, as it returns the regular sheaf.
->  //!
-> -//! Creating, returning and dropping an oversize sheaf do not take the l=
-ock.
-> +//! Creating, returning and dropping an oversize sheaf do not take the l=
-ock,
-> +//! and neither does a refill that keeps the sheaf.
->  //!
->  //! Without `PREEMPT_RT`, taking the lock only disables preemption, so an
->  //! interrupt handler on the same CPU can take the lock while it is held=
-. A
->  //! caller cannot rely on a sheaf being oversize, as the allocator selec=
-ts
->  //! the sheaf capacity of the cache. A sheaf must therefore not be creat=
-ed,
-> -//! returned or dropped in hard or soft interrupt context.
-> +//! refilled, returned or dropped in hard or soft interrupt context.
-
-[Severity: Medium]
-Can safe Rust code trigger same-CPU re-entrancy on s->cpu_sheaves->lock
-from interrupt context?
-
-KMemCache::sheaf(), KMemCacheHandle::sheaf(), Sheaf::refill(),
-Sheaf::return_refill(), and Sheaf::drop() are all safe APIs, and safe
-Rust callbacks such as kernel::irq::Handler::handle() run directly in
-hardirq context.  Documentation alone cannot enforce a soundness
-requirement on safe functions, especially Drop.
-
-On !CONFIG_PREEMPT_RT with CONFIG_LOCKDEP=3Dn, kmem_cache_prefill_sheaf()
-and kmem_cache_return_sheaf() in mm/slub.c acquire s->cpu_sheaves->lock
-(a local_trylock_t) with local_lock() instead of local_trylock(), which
-only disables preemption and does not prevent IRQ re-entrancy:
-
-kmem_cache_prefill_sheaf()
-  local_lock(&s->cpu_sheaves->lock)
-  sheaf =3D pcs->spare
-  <hardirq>
-    Handler::handle()
-      KMemCache::sheaf()
-        kmem_cache_prefill_sheaf()
-          local_lock(&s->cpu_sheaves->lock)
-          sheaf =3D pcs->spare  <-- same slab_sheaf claimed twice
-          pcs->spare =3D NULL
-          local_unlock(&s->cpu_sheaves->lock)
-  pcs->spare =3D NULL
-  local_unlock(&s->cpu_sheaves->lock)
-
-Both contexts then own the same slab_sheaf pointer, leading to aliased
-mutable references, double allocation, and use-after-free when the sheaf
-is returned.
-
-Switching kmem_cache_prefill_sheaf() and kmem_cache_return_sheaf() to
-use local_trylock(&s->cpu_sheaves->lock) and fall back to their existing
-non-percpu paths would prevent this re-entrancy.
-
-[ ... ]
-
-> +#[repr(transparent)]
-> +pub struct KMemCache<T: KMemCacheInit> {
-> +    inner: Opaque<bindings::kmem_cache>,
-> +    _p: PhantomData<T>,
-> +}
-
-[Severity: Medium]
-Does PhantomData<T> make KMemCache<T> unsoundly covariant in T?
-
-Because KMemCache<T> is covariant in T, &'static KMemCache<T>,
-KMemCacheHandle<T>, and Arc<KMemCacheHandle<T>> are also covariant in T.
-In Rust, for<'a> fn(&'a u8) is a subtype of fn(&'static u8), yet they are
-distinct types that can have different KMemCacheInit implementations.
-
-Safe code can define a covariant wrapper W<F> with InitOnAlloc for
-W<for<'a> fn(&'a u8)> and Constructed for W<fn(&'static u8)>, create a
-cache without a constructor for the subtype, coerce the handle to the
-supertype, and allocate through Constructed::on_alloc() (a no-op).  That
-hands out uninitialized slab memory as a Pin<SBox<W<fn(&'static u8)>>>,
-and the reverse coercion can cause use-after-free and double free.
-
-Using an invariant marker such as PhantomData<fn(T) -> T> in
-KMemCache<T> would close this soundness hole.
-
-[ ... ]
-
-> +pub trait CacheMode<T: KMemCacheInit>: private::Sealed {
-> +    /// The reference to the cache that is held by a [`Sheaf`] and by an
-> +    /// [`SBox`] of this mode.
-> +    type CacheRef: Clone;
-> +
-> +    /// Returns a pointer to the C cache that `cache` refers to.
-> +    ///
-> +    /// [`Sheaf`] and [`SBox`] use this function to pass the cache to th=
-e slab
-> +    /// allocator. It is not meant to be used outside of this module.
-> +    fn as_raw(cache: &Self::CacheRef) -> *mut bindings::kmem_cache;
-> +}
+> diff --git a/lib/radix-tree.c b/lib/radix-tree.c
+> index 976b9bd02a1b5..be27f4b2ed3c1 100644
+> --- a/lib/radix-tree.c
+> +++ b/lib/radix-tree.c
+> @@ -33,6 +33,7 @@
+>   * Radix tree node cache.
+>   */
+>  struct kmem_cache *radix_tree_node_cachep;
+> +EXPORT_SYMBOL(radix_tree_node_cachep);
 
 [Severity: Low]
-Should CacheMode::CacheRef and CacheMode::as_raw() be hidden in a
-private supertrait?
+Should radix_tree_node_cachep be exported with EXPORT_SYMBOL_GPL instead of
+EXPORT_SYMBOL?
 
-KMemCache::as_raw() and KMemCacheHandle::as_raw() are private, and the
-doc comment above notes that CacheMode::as_raw() is not meant to be used
-outside of this module.  Because CacheMode, Static, and Dynamic are
-public, external crates can still call Static::as_raw() or
-Dynamic::as_raw() to extract the raw *mut bindings::kmem_cache pointer.
+This slab cache pointer was previously private to lib/radix-tree.c and
+lib/xarray.c.  The advanced xas_* API it is paired with, the sibling
+radix_tree_preloads variable in lib/radix-tree.c, and the Rust kernel crate
+symbols are all GPL-only exports.
 
-Moving CacheRef and as_raw() into a private::CacheModeOps<T> supertrait,
-matching how Lifecycle hides its methods in private::LifecycleOps<T>,
-would keep raw pointer extraction module-private.
+[ ... ]
+
+> diff --git a/rust/kernel/xarray.rs b/rust/kernel/xarray.rs
+> index bfa717ac89e74..88953b92ccf21 100644
+> --- a/rust/kernel/xarray.rs
+> +++ b/rust/kernel/xarray.rs
+
+[ ... ]
+
+> @@ -60,6 +73,147 @@ macro_rules! new_xarray {
+
+[ ... ]
+
+> +/// The maximum height of the tree of an [`XArray`].
+> +///
+> +/// A node of the tree resolves `XA_CHUNK_SHIFT` bits of an index.
+> +const MAX_HEIGHT: usize =3D (usize::BITS as usize).div_ceil(bindings::XA=
+_CHUNK_SHIFT);
+> +
+> +/// The maximum number of nodes that the insertion of one entry into an =
+[`XArray`] allocates.
+> +///
+> +/// An insertion that finds this number of nodes in its [`XArraySheaf`] =
+does not fail with
+> +/// [`ENOMEM`]. Nodes that the insertion does not use stay in the sheaf.
+
+[ ... ]
+
+> +pub const MAX_NODES_PER_INSERT: usize =3D 2 * MAX_HEIGHT - 1;
+
+[Severity: Low]
+Does radix_tree_init() need to set kmem_cache_args.sheaf_capacity so that
+sheaves of size MAX_NODES_PER_INSERT stay on the SLUB fast path?
+
+On 64-bit builds with CONFIG_BASE_SMALL and CONFIG_KASAN_GENERIC enabled,
+MAX_NODES_PER_INSERT is 31 (matching RADIX_TREE_PRELOAD_SIZE), while KASAN's
+64-byte redzone bumps the 192-byte xa_node object size to 256 bytes.
+
+With args->sheaf_capacity left at 0, calculate_sheaf_capacity() sets the
+capacity to 28.  Every xarray_kmem_cache().sheaf(MAX_NODES_PER_INSERT, ...)
+call then takes the oversize sheaf slowpath instead of reusing per-CPU spare
+sheaves.
+
+Passing struct kmem_cache_args with .sheaf_capacity =3D RADIX_TREE_PRELOAD_=
+SIZE
+in radix_tree_init(), similar to maple_tree_init(), avoids this demotion.
+
+[ ... ]
+
+> @@ -645,34 +862,79 @@ fn replace(&mut self, new: *mut c_void) -> *mut c_v=
+oid {
+>          old
+>      }
+> =20
+> -    fn insert(&mut self, value: T) -> Result<*mut c_void, StoreError<T>>=
+ {
+> +    fn insert(
+> +        &mut self,
+> +        value: T,
+> +        mut preload: Option<&mut XArraySheaf>,
+> +    ) -> Result<*mut c_void, StoreError<T>> {
+>          build_assert!(
+>              T::FOREIGN_ALIGN >=3D 4,
+>              "pointers stored in XArray must be 4-byte aligned"
+>          );
+>          let new =3D T::into_foreign(value).cast();
+> =20
+> -        // SAFETY: `self.state` is a valid `xa_state` by the type invari=
+ant. By the same
+> -        // invariant, `self.state.xa` aliases the xarray reachable throu=
+gh `self.guard`,
+> -        // whose lock we hold. `new` came from `T::into_foreign`.
+> -        let old =3D unsafe { bindings::xas_store(&mut self.state, new) };
+> +        let result =3D loop {
+> +            // SAFETY: `self.state` is a valid `xa_state` by the type in=
+variant. By the same
+> +            // invariant, `self.state.xa` aliases the xarray reachable t=
+hrough `self.guard`,
+> +            // whose lock we hold. `new` came from `T::into_foreign`.
+> +            let old =3D unsafe { bindings::xas_store(&mut self.state, ne=
+w) };
+
+[ ... ]
+
+> +            unsafe { bindings::xas_clear_mark(&self.state, bindings::XA_=
+FREE_MARK) };
+> +
+> +            match self.status() {
+> +                Ok(()) =3D> break Ok(new),
+> +                Err(ENOMEM) =3D> {
+> +                    debug_assert!(self.state.xa_alloc.is_null());
+> +                    let node =3D match preload.as_mut().map(|sheaf| shea=
+f.alloc().ok_or(ENOMEM)) {
+> +                        None =3D> break Err(ENOMEM),
+> +                        Some(Err(e)) =3D> break Err(e),
+> +                        Some(Ok(node)) =3D> node,
+> +                    };
+> +
+> +                    let node =3D SBox::into_raw(node).cast::<bindings::x=
+a_node>();
+
+[ ... ]
+
+> +                    self.state.xa_alloc =3D node;
+> +
+> +                    // On allocation failure, `xas_store` leaves `XA_ERR=
+OR(-ENOMEM)` in
+> +                    // `self.state.xa_node`, which makes further operati=
+ons on the state fail
+> +                    // immediately without consuming `xa_alloc`. Reset t=
+he state so the retry
+> +                    // walks the tree again, as `xas_nomem` does.
+> +                    self.restart_at(self.state.xa_index);
+> +                    continue;
+> +                }
+> +                Err(e) =3D> break Err(e),
+> +            }
+> +        };
+
+[Severity: Medium]
+Can XArrayState::insert() avoid falling back to GFP_NOWAIT allocations and
+restarting from the root for every node when a preloaded sheaf is provided?
+
+Because self.state.xa_alloc starts as NULL even when preload is Some,
+xas_store() -> xas_alloc() tries kmem_cache_alloc_lru(..., GFP_NOWAIT) under
+xa->xa_lock before touching the sheaf, entering __pcs_replace_empty_main()
+whenever the per-CPU main sheaf is empty.
+
+Under memory pressure where GFP_NOWAIT fails, popping one node from the
+private sheaf does not refill SLUB, and xas_alloc() clears xas->xa_alloc
+after consuming it.  A multi-node insertion (up to 21 nodes on 64-bit) then
+repeats the SLUB/buddy slowpath and root restart per node under xa->xa_lock.
+
+bindings::xas_clear_mark() is also called on each ENOMEM iteration even
+though the store failed.
+
+Extending xas_alloc() to consume a preloaded sheaf or linked chain of nodes
+in xas->xa_alloc (as xas_split() does via parent) and moving xas_clear_mark=
+()
+into the Ok(()) branch would avoid both the repeated slowpaths and the
+quadratic tree restarts.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-xarray-ent=
-ry-send-v8-0-c04255faf9f8@kernel.org?part=3D7
+ry-send-v8-0-c04255faf9f8@kernel.org?part=3D8
 
