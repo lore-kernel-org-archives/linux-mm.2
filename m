@@ -1,90 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7EF1C606F15C
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 17:34:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5A54F60B0241
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 17:36:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BmT7fldv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ea/9vXKi
 Received: by kanga.kvack.org (Postfix)
-	id 846DF6B05B0; Mon, 21 Dec 2026 12:34:04 -0500 (EST)
+	id 5B4D16B05B2; Mon, 21 Dec 2026 12:36:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 81E3E6B05B1; Mon, 21 Dec 2026 12:34:04 -0500 (EST)
+	id 5687E6B05B3; Mon, 21 Dec 2026 12:36:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 75EF56B05B3; Mon, 21 Dec 2026 12:34:04 -0500 (EST)
+	id 456F26B05B4; Mon, 21 Dec 2026 12:36:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 537116B05B0
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 12:34:04 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id D7DF4A9903
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:33:58 +0000 (UTC)
-X-FDA: 85568688156.25.1AD44E9
+	by kanga.kvack.org (Postfix) with ESMTP id 1CAD56B05B2
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 12:36:39 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 7846B8163B
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:36:38 +0000 (UTC)
+X-FDA: 85568694876.02.DE60D24
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 2D0D640013
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:33:57 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BmT7fldv;
-	spf=pass (imf01.hostedemail.com: domain of tj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tj@kernel.org;
+	by imf23.hostedemail.com (Postfix) with ESMTP id 7607214001C
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 17:36:36 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="ea/9vXKi";
+	spf=pass (imf23.hostedemail.com: domain of sashal@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashal@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797874437;
-	b=bC8cqvqdzEYHymS4KMkoTTpOejRGILP0GB5jzhvjRxiD3wQkfKsiMgChfw9OeuvWhBmPn5
-	ajEWbo0qXKJh/gtHocDm2uuwh/ObSs/FcS4f8A+hHUtFvAWWdxumCUiiP6cA840kE/as28
-	U0PNUrQ/q0o2agndfJcChspddeUMdOY=
+	t=1797874596;
+	b=7lL7o9Yruiaa5jMUTI8qm411o6Xq+WixoNheCHwMwPgap2Vj8YHWD8/O+0XrNqnNY1mhcu
+	2Nw8qVu+GaWrXq3aHoBH/M3nKMjRkCciAnc3MB1nM6i9OQ0xfA0Y//8tznW9w8XEbpflaI
+	iB4hsIbuKHAusw4gTB8EAcUYLO0TREA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797874437;
+	s=arc-20220608; t=1797874596;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6c9cRpHsy98I+v3zQpk+LVMPO54OE3aX2AXApCDQgek=;
-	b=Cm81VoAVU9QQWyNatCIXWo7BUmAFwe00+AxTnwrxYquvVqeBaPJV8R/9yaHtB4y1p0Tx+5
-	uOjVWtLAzrNR1tebzZordxHa/+rY9QrFq0W5zLdcKGbbcpknkPKzNB4u7KirQuZkToBuy6
-	wpKTkNgqyNbwJpGLsx2SVCq9Ppqsgzg=
+	bh=ulBjJCFALRxQNbZNFoZUVJXzsMSZhwfn0ewp3sem8pk=;
+	b=7eo3GBo9G0naJEPO0P40pfMUTi+ki1rCkY4PumoiJUrQkP14Azy19JefNUHPxk6Ozy+mdj
+	YlFIx3gMGVu94SRMGQQYenyCNm0HsPARCrXLZuZMQr/4WbQp5nNz4tcrNCPdUNdNhWpNw6
+	atz7Eo8HYoTJc3Yno+UQtcrFMdjdcac=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BmT7fldv;
-	spf=pass (imf01.hostedemail.com: domain of tj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tj@kernel.org;
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="ea/9vXKi";
+	spf=pass (imf23.hostedemail.com: domain of sashal@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashal@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9754C624C9;
-	Mon, 21 Dec 2026 17:33:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FB531F00AE9;
-	Mon, 21 Dec 2026 17:33:56 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id DF68562494;
+	Mon, 21 Dec 2026 17:36:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1B561F000D9;
+	Mon, 21 Dec 2026 17:36:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874436;
-	bh=6c9cRpHsy98I+v3zQpk+LVMPO54OE3aX2AXApCDQgek=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=BmT7fldvI2EjIuKuwPNiecj8l9TMUgIZXSCqk1/MQRN1JgfZWqh3yhvz706Dxmd6c
-	 dmdfz+lwvn/aV2Y6dIjxXkMZrcX1oB5jzHRTlY8YwiDXeMXk+J9mPVDbxg+sD+FIz8
-	 gfcbtgmUnasWRCxjtjKHu+7GKlNLRGGjPPD7h6Pj4GnE+yFHWxMrpfRMWW7ISr5PgA
-	 CIrPsv3I3GLy9vE143TjigTumtkmqgrS8qmdisfjT0FovTaJHSdwEr5vqxVbfLymX5
-	 kxBK9TjOMH6ANe13c7xg5VPuv1+o52FnL2NiXEKQd2QOepKV2PerJt3sR5R+krTS0l
-	 fMS68OeqIucrw==
-Date: Mon, 21 Dec 2026 07:33:55 -1000
-Message-ID: <6673e611312750ae38723d9136fae891@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Julian Sun <sunjunchao@bytedance.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, Jan Kara <jack@suse.cz>, Jens Axboe <axboe@kernel.dk>, Johannes Weiner <hannes@cmpxchg.org>, Shakeel Butt <shakeel.butt@linux.dev>, "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] backing-dev: convert cgwb_release_mutex to rw_semaphore
-In-Reply-To: <20261220114842.3175722-1-sunjunchao@bytedance.com>
-References: <20261220114842.3175722-1-sunjunchao@bytedance.com>
+	s=k20260515; t=1797874595;
+	bh=ulBjJCFALRxQNbZNFoZUVJXzsMSZhwfn0ewp3sem8pk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ea/9vXKi7q5sgDgGXlSva3jR9/YLRJnJuvdOi49c88zbbuW90Gyg8r62ifL4bkV9U
+	 4EFFs4aMyOYCjz2mIdz0gwGjPg9yw6EEckM9vQ6yKma4xOS9uJe9BIfuVvHS2s5fdr
+	 rjllVKFW7rRCcZAm3kzT+Xj2rDaj6h0cDO4qUL6Yc2ro1IsU5X1IHxKYMWhDY1icmn
+	 NAsy0WhgEhaWjAU6RSA78vx79RhCoeIKgd8Pmo2OH1zlewU6gV+CcQhCWfjHf/8nvw
+	 jbM1YBhZd0gY2QB5yC19eT6XLpPqEt5JcHKt9udHGAirNsrnTVzqMiyd3cnvf8fgLF
+	 0s8zmvV078gcQ==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Tianyi Chen <hi@tychen.cc>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] memblock tests: use physical addresses for region removal
+Date: Mon, 21 Dec 2026 12:01:10 -0500
+Message-ID: <20261221171316.1184659-755-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 7607214001C
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 2D0D640013
-X-Stat-Signature: rcy3pg78h1nhrikopp67jobr7odunfyx
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: g6m1xwhjw6qnj37f778m4qmdfqdjsmun
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797874437-518397
-X-HE-Meta: U2FsdGVkX1/0TixAzyy6F2JIeB7HIMcCUdmGzosl4Q4Z4hvYV2bn1NPgksN5IZHJMOQo1sqqGfxKBW3CzDf42PP1Bgsc/B0aLMZNy6awp8oEYKTaRCE8Lo2Feo+uZPnetRCKy792G2Oth2g2x6HOyz7PL4bR6OR5Uecolb4mRqReESk1KWrtCcadOcYvf+I5hZ/jDv9ReNNJ9TOMfFaw0P4GrEPRXJPcENzwrmHwLFgp/ELJfQ6+YhGOm05tAc1AWDwxu3Mzx9nuydxS72KygIfee0ANhEHnTeAxoB6o37u7qUAuwX/H8CYsqUdBaq7+dQacE5ZiowLf33m6k/4BRgwwIRDeFwBRVj1iWRGy3XsTMLjsl/yaq43AJeU7rrCF7SrUNrAkGyI544XLAjQKzHKpEPRINeF/37GSrOPD8J6CjEbIqm2itIEWP79r24M0/yx6V699cjmbLN9HQEBwmMIlK3agyo/GTrsCTsjyg0cf3OKkaeVxlZ4Lbvj80VZUygMNzDzpo3oxAMP5+0tb6xUl/zzq5b6R4ZJH0JfhYjPEzZz/rtnYL7rW/T4QPhjUdNEM9T2+ux1kQs2ej/nL394qCthE5laXbUDVz6wkwWFX1+HTCjHY5DpWEpgyORLch6Ex95OeBgSdL0inlLhKWLzAVeZKTXvzT6Vs06b/0O5VX+UYGULQKhwfq4LX7yO5ODH+QIch58gzwVKKfQnLV6K5bxOw7FMNzbjr37AJrfq3CGUqaKhu0dUhmZWKhEwg+o+UFWyvmcyVpDKdlnWHDVC3NDvT6biesNwWEt7FRrzsxkimeqHu6NCLqFNRaumKcYG2X1u+6VCcVBlPqn6nfg08buL5eZX+9uaf8XW21acwK++Q7JO4jZXTjXiUVlRlSKCjhfMFgCk3cr3elySit8A2uZV/JqjgEGNqW/pqCA/vIZrzeG0wL/nY26XsVKHAJvK5tKfKelpAokm2y59
- oBhI5rON
- jH4DKXai2cLdt/NBCmySo05pA/3xhwf1NlL2BJzywoWA1bdR2oi7efvgWRr4K2ZGIK+l6rF3+hbDRWBEdbXRgkeGkJ9HYt0DqsKrVYLqXyMUrMUDucg219nAobJ5gpp3Q/NdIbNJRNyEQuIy5DvVlRAQbxy/LEtjH9Wj4LAoPOUOJuDcjrhYCgDA2SLGW+TLN6OiY63zEK+QtZTfg4Jb1DIqxHXIdtBHQ0S+AQv/71eby72hgXxjeHsG0B72fEFOyUCUBuPn3MBZl0h5FdboLOmcaHgFA0x/rVgEQ6+xnBbcPmIv2d4cOLwf+DBL0MdQqbdctP7EDgp8KvMWCj+WdhZuOrXkmDVKE0oNG9jKCuVidlLNF8tC7TMDETMIezqKKujPgH0jMuyRuXth0LqOMyF8BLJLUnyU3aHlW0g2pSF1zmzgmJEQhWAncj23c4wTNY/g9WcyufIJGHTajdIMWWrNS3SIWANE4l52gY5j2MlJP2fZOPOUQw5cumla7vMO6SjZMsr3fBY+IC/dGjYAoxoXAFw==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797874596-7197
+X-HE-Meta: U2FsdGVkX19DSHBSc/ZbakYnttsW/XYuwqfBEoQ/IQ3tfZb1HtDKTLjemRM/OXwa3wqVEi3xD3lThVpUr79OgMc05natKre06kMHz+r1R1iMvAP0ewmsIaLUR4+3SUvtser42rwyiKLZjKrmv89gD4zm+6IrireLs40Eup+kXcoxTM430kqUKBYEIyQUv9+IFpPm8m0jA+D630uN/9+m/ldqD/7ZItkojn6XQWuwc/M7WcTlNEkW+GZUXBDpq5II0EgHW62N6UORVJyIHvkGKS5lnkObR0XxGOBz8iPyfhD7SKYdx/hKNYQ18SahbUkgf07thmxuCFuRwOSNwStbrSiwNON/CuYHEH4k3N0WZa++eGz7WgaEYiXyz8E+1NK4FrHmU418INii+4VaiZjq1QUc5JMyHDuhDgwdy23SZEW8BHTpGBeUA6IlHb77smcxkw82ROdq5V2U+GvezhEXSaFLVQDIWni2/2vNkWjNmDnJoP2972T7v5Mz3JfQvHUUh/tgArdNOfPDEpT8nGZGjznhxngNfXeUG3X8444P6MKBGuk7vfkFeVOlWmnNBUnpwpUQ0RKSDpCOkaSxYsBa08qELnPcT0MSaK2fJ1PLQ2XPWYQdpe2vXGbuueFA+M8VWgTHrRRV6Z7v22zjqeY2hl1KvYtpGi9ipbyQ7T6O7JCdDS1YCTSbPUnk+nG7SCECLGBzSnv2hiwZ1HgRENGutChS5VeYvNlDJbWf/ciftiV6z1QGlzKp9Kqr/3Ac7ZbpngjEY06tpudHLBP3O/vy8hPcYf92dQEOs3VnR3npNUu48gEX2fsHNQCcTkKw09NNgMw6cIAdqWMvP/7gd3/8KnMkPBFGYG7nihkvdz2JP/PCUVB6EIMXYV6gfSMHa31CD7saxrDk+JD+5Atcq5bYYmhAJh9qnSXmd0aX+bZYFZ8EGnkBB6qrOj+vlC/ABYxjs962FuEnvYSKFH6Jvx/
+ cWyWeu9m
+ wPtGZVXPEGJFS4bH00FR9+wX/6i/eo41kZfc+BuuHoIFtDyZ7nCPrSgbBtVUgeLHe0wmS3Za5Xt9IcxpQbFl/6addvgG3UuKFWrYKxIy1d5AjYH84zC0SXXtuViksMyVzuVdsT2Vgu00MrmkX1+z+i12uOg4f+SD0TueSxpC971cmVcCvrv4wcazkOg30B+vD+F433aSlWAZ3aGdYdh2+BmAD3bTKumvgR4r8tKP8n+j4a63Edky5G99wKyHgEwnkVdSODuNVJ2anHWqvl0kuWg9OS4vR1mThr9BY0kLm98LpdHRnDuyZSdZECMoYzlgohkvXUL0LkDurfCwUPw+puRdphOlvGMi2bkPCstPBizMMjxTIFGU8yqUHJc8g8+yBSpKCQA6HQeHzDx2c9bwnhZnz4CJk13SgyADw/iRYkVNcZRbf4HI4jauZKpOs9ykiM8EaDAZY4XUT52w6jDOC23U7Sajg2J/GmVIAnFrCRfHpKNS8pZQmQ2TEgSE4I6Q9wCVyaZAToq0L4qSbm7LhBzV8jQkPSXKRzyZqk2cDyy6agHdvyrWErhIpra/7HEY3WuDw8CZzE2vl8oLSog3upf9RcZvKzToUxzL/aNVrEvxjQBI7XhRwQZV1tXyeimv6fPLQ6VtIV2rmYYI63+k8iUcanIIm3iR/Ybus2boPT8J92LbEMcQMVpr+vUj7tyJwjM/MFbaTaI2ZdVs2vAGtATCGWsp5RgRiDBdgYlprwpGso1Nrmf9BmRZkJdZ+DIXWaqz3hBuEsipEG0F8N/s/PfTELg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -93,31 +102,389 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello, Julian.
+From: Tianyi Chen <hi@tychen.cc>
 
-On Sun, Dec 20, 2026 at 07:48:42PM +0800, Julian Sun wrote:
-> Because cgwb_release_wq is a WQ_PERCPU workqueue (max_active = 1 per
-> CPU), multiple cgwb_release_workfn() workers for distinct dying cgroup
-> writeback structures on the same bdi can execute concurrently across
-> CPUs.  Using a mutex serializes all of them: if one worker stalls in
-> wb_shutdown() -> flush_delayed_work(&wb->dwork), all other
-> cgwb_release_workfn() workers on that bdi block behind it, delaying
-> memcg/blkcg teardown across the host.  We have observed this in
-> production, with multiple cgwb_release_workfn() workers blocked in
-> D state waiting on cgwb_release_mutex behind a stalled wb_shutdown().
+[ Upstream commit 9357596afac61154e7f54048c0add9f1293b9eba ]
 
-Do you have a reproducer for the stall? If so, can you confirm that the
-patch resolves it?
+With BUILD=32, phys_addr_t remains 64-bit while pointers are 32-bit.
+Casting the address near PHYS_ADDR_MAX to void * truncates it before
+memblock_free() converts it back with __pa(). The reserved region is
+therefore left unchanged and memblock_free_near_max_check() fails.
 
-I'm skeptical because, AFAICS, a wb is released only after its refcnt
-reaches zero and every attached inode and in-flight writeback holds a ref.
-By the time cgwb_release_workfn() runs, there shouldn't be anything left
-for wb_workfn() to write back, so the flush in wb_shutdown() shouldn't
-take long. Also, as max_active is 1, a worker stalled there would still
-block every release work item queued on the same CPU.
+Use memblock_phys_free() for all synthetic physical ranges in the basic
+API tests. This also removes the integer-to-pointer cast warnings from
+the other removal checks. Retain the checks that freeing past
+PHYS_ADDR_MAX clips the removed region.
 
-Thanks.
+Assisted-by: LLM
+Signed-off-by: Tianyi Chen <hi@tychen.cc>
+Link: https://patch.msgid.link/20260923023126.1910311-2-hi@tychen.cc
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
---
-tejun
+LLM Generated explanations, may be completely bogus:
+
+**Backport commit `9357596afac6` to the checked-out v7.3.6 tree.** I
+reproduced the failure with `BUILD=32`. The original simulator aborted
+in `memblock_free_near_max_check()` at the region-size assertion. With
+this commit alone, the boundary check passed and the runner completed
+all 181 checks. The patch applies cleanly and changes only test code.
+
+### Phase 1. Commit message
+
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `memblock tests`, action `use`. The patch
+passes synthetic physical addresses directly to the physical-address
+removal API. |
+| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Tianyi Chen
+<hi@tychen.cc>` · `Link:
+https://patch.msgid.link/20260923023126.1910311-2-hi@tychen.cc` ·
+`Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>`. These are
+all the committed trailers. The posted patch also identified the
+introducing commit in a `Fixes:` trailer. [Original submission](https://
+patch.msgid.link/20260923023126.1910311-2-hi@tychen.cc) |
+| 1.3 Body | With `BUILD=32`, the simulator has 32-bit pointers and
+64-bit `phys_addr_t`. Casting the start of a range near `PHYS_ADDR_MAX`
+to `void *` loses its upper bits. The free then misses the reservation,
+leaving 2 MiB where the test expects 1 MiB. The message specifies the
+build configuration and gives no affected release. |
+| 1.4 Hidden fix | The neutral subject understates a reproducible
+assertion failure. The other seven call-site changes also remove
+compiler warnings. |
+
+### Phase 2. Diff analysis
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `tools/testing/memblock/tests/basic_api.c`,
+with 10 insertions and 10 deletions. Eight test calls change. The
+remaining two edits rename the near-maximum test and update its caller.
+|
+| 2.2 Before and after | Each `memblock_free_*_check()` for `simple`,
+`absent`, `overlap_top`, `overlap_bottom`, `within`, `only_region`,
+`near_max`, and `overlap_two` passed its physical base through `void *`.
+Each now passes the same base and size to `memblock_phys_free()`. The
+`near_max` function becomes `memblock_phys_free_near_max_check()`, and
+`memblock_free_checks()` calls the new name. Every reservation and
+assertion is preserved. |
+| 2.3 Mechanism | This is address-width truncation in the test. The
+pointer wrapper uses `__pa(ptr)`, which the simulator defines as a cast
+to `unsigned long`. It cannot recover the discarded bits. Passing
+`phys_addr_t` directly lets `memblock_cap_size()` clip the request at
+`PHYS_ADDR_MAX` and remove the upper 1 MiB of the reservation. [Test
+case](/home/sasha/linux-
+cve/tools/testing/memblock/tests/basic_api.c:2006) · [Pointer
+conversion](/home/sasha/linux-cve/tools/include/linux/mm.h:19) · [Size
+clipping](/home/sasha/linux-cve/mm/memblock.c:190) |
+| 2.4 Quality | The replacement matches the type of the test input and
+preserves the boundary assertions. Regression risk is low. One coverage
+trade-off is that these eight checks now exercise the physical API
+directly and bypass the pointer wrapper. |
+
+### Phase 3. Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `dd45dc071101` introduced the first five casts in v5.18.
+`21a233f68afe` introduced the other three, including the failing
+boundary check, in v6.1. Both commits are ancestors of local `HEAD`. |
+| 3.2 Introducing commit | The committed message has no `Fixes:`
+trailer. The mailed patch names `21a233f68afe`. Its diff confirms it
+added the near-maximum reservation, the pointer cast, and the size
+assertion together. |
+| 3.3 File history | Later changes added tests and changed empty-region
+accounting. The local file still matches the candidate’s parent byte for
+byte. This was patch 1 of 4. |
+| 3.4 Author | Tianyi Chen also authored the related dummy-memory
+conversion fix and low-address allocation tests in upstream history. The
+local `MAINTAINERS` entry names Mike Rapoport as memblock maintainer.
+[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:17030) |
+| 3.5 Prerequisites | `memblock_phys_free(phys_addr_t, phys_addr_t)`
+exists in this checkout. The standalone build and run confirmed that
+none of the three sibling patches is required for this fix. [Local
+declaration](/home/sasha/linux-cve/include/linux/memblock.h:131) |
+
+### Phase 4. Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched v2 by patch ID. The
+linked v1 changed only the boundary check. Rapoport asked about Clang
+without NUMA and requested cleanup of the GCC 32-bit warnings. Tianyi
+confirmed the Clang result and expanded v2 to all eight synthetic
+ranges. Rapoport acknowledged applying v2 to his upstream tree. The
+retrieved discussion contains no NAK or stable nomination. [v1 review](h
+ttps://lore.kernel.org/r/179007180279.508753.4595268983388589280.b4-
+review@b4) · [v2
+thread](https://lore.kernel.org/r/20260923023126.1910311-1-hi@tychen.cc)
+|
+| 4.2 Review participants | `b4 dig -w` identified Tianyi Chen, Mike
+Rapoport, `linux-mm@kvack.org`, and `linux-kernel@vger.kernel.org`.
+Rapoport participated directly in review. |
+| 4.3 Bug report and testing | The author described the failure in the
+submission. The v2 cover letter reports GCC 13.3 and Clang 18.1 testing
+with ASan, UBSan, and `-Werror` across seven configurations. Those
+results cover the **whole series**. The local results below isolate this
+commit. An independent reporter count is unverified. [Author’s test resu
+lts](https://lore.kernel.org/r/20260923023126.1910311-1-hi@tychen.cc) |
+| 4.4 Series | Patches 2–4 address sign extension in dummy-memory
+registration, conversion in `virt_to_phys()`, and a GCC warning about
+`end_rgn`. They address distinct issues. [Series cover
+letter](https://lore.kernel.org/r/20260923023126.1910311-1-hi@tychen.cc)
+|
+| 4.5 Stable discussion | I found no stable-specific discussion in the
+retrieved messages. Direct stable-archive queries returned errors, so a
+separate stable discussion remains unverified and carries no weight in
+the verdict. |
+
+### Phase 5. Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The eight leaf checks and `memblock_free_checks()` are
+the nine functions modified. |
+| 5.2 Callers | Each leaf has one caller, `memblock_free_checks()`. The
+runner reaches it through `main()` → `memblock_basic_checks()` →
+`memblock_free_checks()`. [Runner](/home/sasha/linux-
+cve/tools/testing/memblock/main.c:9) · [Dispatch](/home/sasha/linux-
+cve/tools/testing/memblock/tests/basic_api.c:2105) |
+| 5.3 Callees | The tests reset the region tables, reserve synthetic
+ranges, free a range, and check the resulting entries. The relevant
+allocator path is `memblock_phys_free()` → `memblock_remove_range()` →
+`memblock_isolate_range()` → `memblock_cap_size()`. [Physical free
+implementation](/home/sasha/linux-cve/mm/memblock.c:988) |
+| 5.4 Reachability | Running the userspace simulator executes the
+boundary check during its normal basic API tests. The failure aborts
+that process before it can finish subsequent tests. |
+| 5.5 Similar patterns | The sibling `memblock_remove_*` tests already
+pass physical bases directly, including their own near-maximum test. The
+eight changed calls account for every `memblock_free((void *)...)` in
+`basic_api.c`. [Sibling boundary check](/home/sasha/linux-
+cve/tools/testing/memblock/tests/basic_api.c:1602) |
+
+### Phase 6. Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Affected checkout | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The Makefile enables 64-bit physical addresses and adds
+`-m32` for `BUILD=32`. The defective call is present at line 2029.
+[Build flags](/home/sasha/linux-cve/tools/testing/memblock/Makefile:5) ·
+[Defective call](/home/sasha/linux-
+cve/tools/testing/memblock/tests/basic_api.c:2029) |
+| 6.2 Backport difficulty | Clean application. The local and upstream-
+parent file blobs are both `01e836fba4888`, and `git apply --check`
+succeeded. No adjustment is required. |
+| 6.3 Equivalent fix | The local code still performs the cast, and the
+unmodified v7.3.6 executable reproduced the exact assertion failure. |
+
+### Phase 7. Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL for runtime impact.** The changed file
+belongs to the userspace test suite for the core early-boot allocator.
+The patch changes no production allocator code. [Simulator
+documentation](/home/sasha/linux-cve/tools/testing/memblock/README:7) |
+| 7.2 Activity | The last 20 local commits touching the simulator
+include build maintenance, new checks, and `9588076ae43d`, a fix for
+stale NUMA reservation tests. The affected casts survived those changes.
+|
+
+### Phase 8. Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Developers and CI jobs running the memblock simulator
+with 32-bit pointers and 64-bit physical addresses. |
+| 8.2 Trigger | An ordinary, unprivileged run of the `BUILD=32`
+executable reaches the failing check. It requires no special hardware,
+memory pressure, or timing window. |
+| 8.3 Severity | **MEDIUM for validation.** The original runner exited
+134 on `rgn->size == total_size`. With only the patch applied, check 37
+passed. The patched 32-bit and native runners each passed all 181 checks
+with both `-v` and `-m -v`. |
+| 8.4 Risk and benefit | The benefit is restoring a complete run in a
+supported test configuration and removing eight misleading cast
+warnings. The change has low regression risk because it preserves the
+test inputs and expected results and uses an existing API. |
+
+### Phase 9. Stable decision
+
+**9.1 Record:** The exact failure reproduces locally, the patch alone
+corrects it, all assertions remain intact, and the diff applies cleanly.
+The limiting factors are the test-only impact and reduced direct
+coverage of the pointer wrapper. Separate stable-list discussion and the
+number of affected users remain unverified.
+
+**9.2 Record:** Applying the requested criteria and the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10):
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Preserves the physical address
+width. Verified by before-and-after execution. |
+| Fixes a real bug affecting users | PASS | The supported 32-bit
+simulator aborts on unmodified v7.3.6. |
+| Important issue | PASS | The false failure prevents the remainder of
+the validation suite from running. Its severity is confined to testing.
+|
+| Small and contained | PASS | One test file, +10/−10, 94 diff lines
+including headers and normal context. |
+| No new feature or API | PASS | Uses the existing
+`memblock_phys_free()` interface. |
+| Applies to this tree | PASS | Identical preimage, clean apply check,
+successful standalone build and execution. |
+
+**9.3 Record:** The compiler-warning aspect fits the build-fix
+exception. The reproduced assertion failure gives a separate reason to
+backport.
+
+**9.4 Record:** Include the commit in v7.3.6 on its own technical merit.
+It restores the boundary test and lets the rest of the suite run,
+without requiring the rest of the upstream series.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Read the commit object from `origin/master` and compared its
+subject, body, author, and trailers with the supplied message and the
+mailed patch. |
+| 2 | Compared the preimage and postimage blobs, inspected every changed
+line, and counted the diff. Confirmed eight API substitutions, a private
+function rename, and its caller update. |
+| 3 | Blamed all ten changed lines, inspected `21a233f68afe`, checked
+ancestry against release tags and `HEAD`, and read path-limited file and
+author histories. These establish the introduction releases, surviving
+calls, and related work. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, then fetched v1 with
+`b4 mbox -c`. Read both cover letters, the reviewer exchange, the four
+patch descriptions, and the maintainer reply. Direct web and stable-
+scoped archive requests failed. The broader archive search returned the
+relevant LKML threads. |
+| 5 | Traced definitions and callers with source searches. Read the
+simulator types, `__pa()`, assertion macro, test dispatch, allocator
+clipping logic, and sibling removal checks. |
+| 6 | Checked `git describe HEAD`, Makefile version and compiler flags,
+file-blob identity, path-limited history, and `git apply --check`. All
+applicability checks succeeded. |
+| 7 | Read `MAINTAINERS`, the simulator README, and the last 20 local
+commits touching `tools/testing/memblock/`. |
+| 8 | Built isolated local copies with GCC 16.2 and the default
+ASan/UBSan flags. Initial builds encountered missing development files,
+resolved by extracting dependencies into the temporary workspace.
+Confirmed both `BUILD=32` binaries were i386 ELF executables. The
+baseline aborted at line 2032. The patched build removed all eight
+`basic_api.c` cast warnings and passed both runs, as did the patched
+native build. |
+| 9 | Checked the local stable rules and upstream ancestry. Removed the
+temporary review files and verified the reviewed checkout paths were
+clean. |
+
+**YES**
+
+ tools/testing/memblock/tests/basic_api.c | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/tools/testing/memblock/tests/basic_api.c b/tools/testing/memblock/tests/basic_api.c
+index 01e836fba4888..47bcdcc115a50 100644
+--- a/tools/testing/memblock/tests/basic_api.c
++++ b/tools/testing/memblock/tests/basic_api.c
+@@ -1730,7 +1730,7 @@ static int memblock_free_simple_check(void)
+ 	reset_memblock_regions();
+ 	memblock_reserve(r1.base, r1.size);
+ 	memblock_reserve(r2.base, r2.size);
+-	memblock_free((void *)r1.base, r1.size);
++	memblock_phys_free(r1.base, r1.size);
+ 
+ 	ASSERT_EQ(rgn->base, r2.base);
+ 	ASSERT_EQ(rgn->size, r2.size);
+@@ -1778,7 +1778,7 @@ static int memblock_free_absent_check(void)
+ 
+ 	reset_memblock_regions();
+ 	memblock_reserve(r1.base, r1.size);
+-	memblock_free((void *)r2.base, r2.size);
++	memblock_phys_free(r2.base, r2.size);
+ 
+ 	ASSERT_EQ(rgn->base, r1.base);
+ 	ASSERT_EQ(rgn->size, r1.size);
+@@ -1832,7 +1832,7 @@ static int memblock_free_overlap_top_check(void)
+ 
+ 	reset_memblock_regions();
+ 	memblock_reserve(r1.base, r1.size);
+-	memblock_free((void *)r2.base, r2.size);
++	memblock_phys_free(r2.base, r2.size);
+ 
+ 	ASSERT_EQ(rgn->base, r2.base + r2.size);
+ 	ASSERT_EQ(rgn->size, total_size);
+@@ -1881,7 +1881,7 @@ static int memblock_free_overlap_bottom_check(void)
+ 
+ 	reset_memblock_regions();
+ 	memblock_reserve(r1.base, r1.size);
+-	memblock_free((void *)r2.base, r2.size);
++	memblock_phys_free(r2.base, r2.size);
+ 
+ 	ASSERT_EQ(rgn->base, r1.base);
+ 	ASSERT_EQ(rgn->size, total_size);
+@@ -1938,7 +1938,7 @@ static int memblock_free_within_check(void)
+ 
+ 	reset_memblock_regions();
+ 	memblock_reserve(r1.base, r1.size);
+-	memblock_free((void *)r2.base, r2.size);
++	memblock_phys_free(r2.base, r2.size);
+ 
+ 	ASSERT_EQ(rgn1->base, r1.base);
+ 	ASSERT_EQ(rgn1->size, r1_size);
+@@ -1976,7 +1976,7 @@ static int memblock_free_only_region_check(void)
+ 
+ 	reset_memblock_regions();
+ 	memblock_reserve(r1.base, r1.size);
+-	memblock_free((void *)r1.base, r1.size);
++	memblock_phys_free(r1.base, r1.size);
+ 
+ 	ASSERT_EQ(rgn->base, 0);
+ 	ASSERT_EQ(rgn->size, 0);
+@@ -2003,7 +2003,7 @@ static int memblock_free_only_region_check(void)
+  * Expect the total size of reserved memory to be updated and the counter to
+  * not be updated.
+  */
+-static int memblock_free_near_max_check(void)
++static int memblock_phys_free_near_max_check(void)
+ {
+ 	struct memblock_region *rgn;
+ 	phys_addr_t total_size;
+@@ -2026,7 +2026,7 @@ static int memblock_free_near_max_check(void)
+ 
+ 	reset_memblock_regions();
+ 	memblock_reserve(r1.base, r1.size);
+-	memblock_free((void *)r2.base, r2.size);
++	memblock_phys_free(r2.base, r2.size);
+ 
+ 	ASSERT_EQ(rgn->base, r1.base);
+ 	ASSERT_EQ(rgn->size, total_size);
+@@ -2086,7 +2086,7 @@ static int memblock_free_overlap_two_check(void)
+ 	reset_memblock_regions();
+ 	memblock_reserve(r1.base, r1.size);
+ 	memblock_reserve(r2.base, r2.size);
+-	memblock_free((void *)r3.base, r3.size);
++	memblock_phys_free(r3.base, r3.size);
+ 
+ 	ASSERT_EQ(rgn1->base, r1.base);
+ 	ASSERT_EQ(rgn1->size, new_r1_size);
+@@ -2114,7 +2114,7 @@ static int memblock_free_checks(void)
+ 	memblock_free_overlap_bottom_check();
+ 	memblock_free_within_check();
+ 	memblock_free_only_region_check();
+-	memblock_free_near_max_check();
++	memblock_phys_free_near_max_check();
+ 	memblock_free_overlap_two_check();
+ 
+ 	prefix_pop();
+-- 
+2.53.0
+
 
