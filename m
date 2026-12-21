@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98812606A698
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 10:06:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7A721606A691
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 10:06:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2XLFYCy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jWXLl/He
 Received: by kanga.kvack.org (Postfix)
-	id AA63D6B05B2; Mon, 21 Dec 2026 05:06:00 -0500 (EST)
+	id 2908D6B05B3; Mon, 21 Dec 2026 05:06:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A7E046B05B3; Mon, 21 Dec 2026 05:06:00 -0500 (EST)
+	id 267E56B05B5; Mon, 21 Dec 2026 05:06:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9948D6B05B4; Mon, 21 Dec 2026 05:06:00 -0500 (EST)
+	id 090856B05B3; Mon, 21 Dec 2026 05:06:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 73AAB6B05B2
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 05:06:00 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id EA949813E6
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:05:59 +0000 (UTC)
-X-FDA: 85567559238.30.CAE2F3E
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 48BE7160009
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id CD20C6B05B3
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 05:06:01 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 24FCD12139F
 	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:05:58 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=E2XLFYCy;
+X-FDA: 85567559196.08.D68C6A0
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 431AC1C0015
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:05:56 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="jWXLl/He";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797847558;
-	b=ZbJ1HUGjOcfEB2wR0FSCoh3ZwIYlVvheYS5s0/H8CbNeDkC1EN/IZsPSa/8h6UQv/5KOsG
-	ItBD1Hz9r7AmxDG61c74jlyKLWWdXqSwo/7zDhrylT9haslmDy4vk5dfHxSSKxJI+U10oC
-	h03gRTkwxzzQaXaxdQ9Qy2eFwHV9ekA=
+	t=1797847556;
+	b=rnYZLA8cZ+1rONBc+bn5hpAfPNTJLU62nKgWZ+ALauuroPJ6mnbgDg37vNArLVcS7Nk266
+	d4bdG1zt+JV997nvTJmz9DbRJPa05Kku4WrofGQX1tSKwUy5wtxZ3yVIM9eju01IQLDWJR
+	GyKtQlVVtiW5SVI5XgKIIgx0cRBwo5I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797847558;
+	s=arc-20220608; t=1797847556;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0fVsEhYsdVKypWoyAX4MRhYFKEITSTZ7HYw8pjB+mmk=;
-	b=ev6+41XEcqF652CGN6NO3e99spnsS+/JO2VPnZqZbYidMrw4oE55eZwz7ZEnjsQ7t1+N1A
-	wAY65DAn4QdbfwSId1pVGJO7BA+gPsGHJ/vJ3ktUcgh4hP7fNaUwn4iyoQIQmvMFF8+PYF
-	TNFmP8MWkMcIUHjRl4j/xAETcjydH3E=
+	bh=MdE6cFZnXoUfdNmHploth2Y+ZINQS6cDhiWZoYYHpNo=;
+	b=cXuT5bZO8PDgYc+RIKS0PdXjA3Fpg9tM0/cU2kjSgvvsyhiyu44+FVbbF5H3K+2BeJQ8ah
+	DkTGD6a1EWmfqqMdo6WYUo3k62BDZCQVFgyVcTgAQOVXj8eUzD+ns4FkVWIHo8gLbMps5N
+	2DPXW2ul9I4C6yhsWRU0eF5QK6ggSE4=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=E2XLFYCy;
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="jWXLl/He";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 824B944E55;
-	Mon, 21 Dec 2026 10:05:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19F5E1F000D9;
-	Mon, 21 Dec 2026 10:05:55 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B26C243D17;
+	Mon, 21 Dec 2026 10:05:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 742CF1F000DA;
+	Mon, 21 Dec 2026 10:05:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797847557;
-	bh=0fVsEhYsdVKypWoyAX4MRhYFKEITSTZ7HYw8pjB+mmk=;
+	s=k20260515; t=1797847554;
+	bh=MdE6cFZnXoUfdNmHploth2Y+ZINQS6cDhiWZoYYHpNo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=E2XLFYCyFMnODhRDW29V+JTgxemuV7qmPWFIwle/jMbwOKsuWCzEhJgYfX5a1N5B2
-	 IoufU5IPc/RLTMyNf9/iSWP3L1HNXllYqWY5I1LjUrI39VdQOr5ld7ATLWGwzS1DPT
-	 +TmTr7iPesYDTnhoVU8JGEclAu15Kg/5kLk0qNgDAAKUcZvJ72ubNhZ7hsFEYMEqDh
-	 hwZIu8+NRryzvp3gcrcfBXIjGrU0gtJP6cjk/kkuW2bZR2brPBylEpOFd82O0pUaYq
-	 FRbs71h0BaKCeOxfYmoxNEEfkeXeTI0Zcomz6bAfoaOFRBPdLkk5BtcufKnXTiivgp
-	 0IoTzBBhCN8vA==
-Message-ID: <sashiko-outbox-281420@kernel.org>
+	b=jWXLl/He6zNIwxdi1OBq79BX4NaBf065CPd7pRjmW6Kbsda978HjklqxEVC5M3BFL
+	 894NgrmgJs2C4e2y4SoKbZiFfOTOTeDQ4AHCyZJioTsfZrpnW3E/vtBan/fwQNJyEL
+	 s5G81y3/XTSckq0Uw93NGUOGZ/XEuLpds9xNl9k1rtNFF4g61J0fv5N+SL1dSH6L11
+	 mc4Qgrm8MQpWycC16NmlyFY+gmevrf46atfYwr4DDK++rVkw5+pIr/IvKDvt4F8lf4
+	 JdtEcXCElLVhCX3I6fJ+G40OzDAcJSdif7GxdZiz81nhT/P4R6KOnf9NAE8zBYuVHr
+	 Pdri9uJxtMnqA==
+Message-ID: <sashiko-outbox-281418@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 6/9] rust: alloc: add abstractions for allocating
- from a `sheaf`
+Subject: Re: [PATCH v8 4/9] rust: xarray: add `find_next` and
+ `find_next_mut`
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andreas Hindborg" <a.hindborg@kernel.org>, "Tamir Duberstein" <tamird@kernel.org>, "Miguel
  Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
@@ -81,26 +81,26 @@ To: "Andreas Hindborg" <a.hindborg@kernel.org>, "Tamir Duberstein" <tamird@kerne
  Williams" <clrkwllms@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>
 Cc: linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, "Daniel Gomez" <da.gomez@kernel.org>, "Philipp
  Stanner" <phasta@kernel.org>, "Mukesh Kumar Chaurasiya" <mkchauras@gmail.com>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261220-xarray-entry-send-v8-6-c04255faf9f8@kernel.org>
+In-Reply-To: <20261220-xarray-entry-send-v8-4-c04255faf9f8@kernel.org>
 References: <20261220-xarray-entry-send-v8-0-c04255faf9f8@kernel.org>
- <20261220-xarray-entry-send-v8-6-c04255faf9f8@kernel.org>
+ <20261220-xarray-entry-send-v8-4-c04255faf9f8@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 10:05:54 +0000
-X-Stat-Signature: 16w6sukycec7i1676btwar8rbcwc5dts
+Date: Mon, 21 Dec 2026 10:05:52 +0000
+X-Rspamd-Server: rspam04
+X-Rspam-User:
+X-Rspamd-Queue-Id: 431AC1C0015
+X-Stat-Signature: 7tpm3jrepsist8qnxtpngu3rezeb4hqk
 X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: 48BE7160009
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797847558-6281
-X-HE-Meta: U2FsdGVkX186cok05fcjO3I2xU92h2f2rR22IdmymgO1louusmjx7geX6viMeaZS+z08QlUVdOUGDrqFAlsYhfWyx4DEFTQsH94GcBpHoXUGzNOg81wUB6v0FcqBtFKkm2E4w7sfUctTu2chV8yKynoKML6OEUSZS5LA5XN2VRnG22V2msbpiP3BLVq6EKucRR7BDbcw4Nv1hySgEx3/xPkm68OHOKqsl+nhw+rfgOPmN4kAWRd1zPalMCm1YnPs0Dk2X9XmFzdU4QSJ64n3F8oG1JAACrfRy1kXr8IebpnSGMgZiImgAMDJrXa43WvYV29jgH2nRDYWBHdGa1332y4EElmDrzCvv84fX6rtE2QYJhKTdA8iG9OQ2d+7VKnt8c85Xa+UpocHz/Zm3L5vnM7iDanVZWJb/hvlU77caiskVgWi4FsWagpuhSbh7k6SZnAwEzJx8J/SvHTjgFKMGeafBTWJplhmGJP6urRFuuPl6Qn56bUpusqmGwVpy2audDn+OdcN0VUIiZyhqXKHj2c0bOZ+nAzjcTLmnvrRmhEkLgmSdV9klD4TbeAfFvoGd9ENDTqVLEKgGzSHsKpx64zs2zdPIYaxzNWEMIrmUfWzYNUHKSyGzxmKGRx36EB+EYYrHZgGwFCvsXGogLr2dg55VXw05VBBZ3pUFrEj8LsQSvdESNhDBiNiFS4uVACJzL+G9sbez4N7lI50k+C7rQFnSpPoOBhj+iLDFPv8xmsqZ9ULeUZRqeNLhIbEwDF4d9DHz5xbapNbwFTOBveM99HhSHxDoTQSD+9504Hht4s6J2ZlzoTKiRsJUz9Vro0rxTLjv+E+gLy4NJtgSmMLsX3H+6TPif4Irrd4E/FVzovJRneconjf/KckKTxMstjmxw+3hlKjlYbfOPpBjiZP3IWVEJKRDcBo4PG7dJzMg+86UaGSsRqRUvWQveJSfNdFVvNlRL/BuSB/C0GghrL
- SRRIek1w
- Ywlvp55hChvm0L9Vz944lZuqKWACEVDnklxu2sdGuLMiZDTZNA2JzUMyIVETSvgKB6lOpuYq0dw9S9zUsi5rcH1WkB2fOMQAmcYz/uqCh+M95CIl+3BEqoKjtAOoZUj6VMczTHpvDI/XvSNNFZMOUx7SfMJi7xrME4iwrkle507WxhoihbJkCjkdo7KQK2obDEaKxhL/ke6goPjXcZ+IJIcpGx55wP8Qgjf5D7lT3Dn8Owf44mVbF2TJZB2eBzBx4o0i4nUJAgAmZrqtPkmSTlaaBVb4I1QRWzz/TN5lcfaYe0kbJMeBKRxVJ1Y4XDRJHkRzYuVauC6Gg/ljc4IvTRFGRhBogv474EoKEZHdxS2Apo8CYmknXMNKCFHQFUaQK7NhbXnGq5hb8t+TQlQWICootsiZgaJLQmUIRhMuF/nxWi8VMZM5B4TolI+NBz3II8b9QQBMUOxc0orKrrfRQ1yLfbTBjpxa6cN4G/mSaDLLlSKgNCHkasBlVDRRSobbfOJHH01aLrdMZN87EDsRu2Poe+fKAu1n9ve1yUGx4UPWHzHos4HFV+vpFJcmCSBoy+XrHCe+qgsaFvAi+x0EEZu3RUNDhXvqPyOVbfTGZCduj5S+pP1l0+wWcX4Jz/2kAEh6QOPXrsfaKXFEJsM/5Aeq0w27COKcQ2RKXJ9K06B1lgrvuMB54OzdJlg8vwzsDk3rp8WUgLZb7mM/vnabI6J8fKVGCpXQOIjXUgWsIMWpqy2jNMbexzNybNZ9GmoGqfEUH+5NdukxhY6gUQBLMhn6nJg==
+X-HE-Tag: 1797847556-913467
+X-HE-Meta: U2FsdGVkX19jN1fQ2N1KCKPtbkVQTsPPq/fiuYa49V2UMJMNQadFwPWfmNNv+ROYn7r9sJcBUgdBV2qFfD4LlDWLn6D6CWLS04MIf4F/ZKtBt71AIMRCf+cWFEBFkFtYkjLRj7xgVXpHEn/s2tKODcYcg7SND0cqsvOFmHd+kPRldTlUbdEjlzeiN0FSLZAX229aUKh0C1PRXwfhkaRx3vn3AJ511ETWa2cy9Z3UZwJdKc56JuUY7FGUo8tq9FbMxbDyP7cSv8n49J9ftE5CthvqnMP++yTEYRovyfQwnjgxYTwv57NDdiF7iMcWnnUlPkHwN5+Cj8heaqYKncSyGt1AJdxa6eHM121BHiO8BGwLew5S6HVktQvtWSTG9hth+wrXNgA3qnYekBPAeXTwXFnq5I77UZVd/pw4Ovr1X8C6KyZx958VMsHfAAVI8uhzkbqn5ALwlx91qP3fg/C6KIMvR69+bokutDqUBwwUlp2LOoalTz05/KRfsIux0quaBJUZHYhsXPR7BSQwsY5hqwe9k1oLz1fqNrjUZJ9UUR35VyVF/XXvwqxFjk7Z40pgxLhIxLW/wkOaLEPJpf3Bzll5DBWyN+izllYmXOmfZ6z6YhRVMmgatINYgpcYNBNfGu2Qge6QBBhaz9nxKqCvA7pae7cJ65AOrN4SfzMsY/BiSnhu7D0dMQD7h0QcHcirWWrGFciOqlePEIuvJYHvAytZ6kwSwcePwIaBgjPAGmqI15zfloHnDMmKScUwWiVO0pxfAYFeBLd05BBE0jTlsjMZsGrlsK6W9GQ2W+8O1P6n8bcnErGfxRoFuFGZiRblPuf74Zgp8ZQSPrsJWUqoLGW2isVTlfb21zpvV3kNbayxoFpH5gYORazcK8a8Mu0/bw00q2Z9jdxRjch5F+0jikHCUdO4vs2ciIhY03UJkSkYMVSb1QUbbTULdIaDTROxTywqNTN62f9mb4z0hiz
+ TTGpnun7
+ pyxQ3rTEz8mnabDKgKT4Vf1jXBX3d0js9Ki+Xd4+z8WqdTK8/3mD56w9zm+HLttLSJRYV+wa6+aGnqtkxGVlx1bejFs0CSfndC+uXQxCDgR93Oy7rQVD+m3fptWjEleptVPNCApKChqgTGcqTKBE758HI4BHqENfyf8wdQZ5uMvf8SXfyJOqUArEB70h1VV3GxnhRlwoPe2fPUYsXqo1lwWMS5pfn2yvVfMnh8DXt82bO3SGCvDL+8u7E0fFmnCmjcCb6c/qFm1n7jR4416Ef7mlyNdFKG8YX7xylhiiIStswoc7tPyBSDq35xp/6qX7PJEvPWiBATmEMxRZKljU4Dpmr7wZ/9y5DtIAwvDRfn79VqS7EY+V6qZ+4lo7NE++n/ANCGqPVmM5YXI+g2Loj3iNKktY64u+5z6JBZCzpD+t0u1l8zeym4lOt2HzWc5gQQJUhpi3kYiCGNPlhvUIsFVhKg/N8INfjX5WE0myXgdXLwsZV9YHRSb9sQU21NXoqugmbMOOiwbv/NlBou0ne6A25avXXCZGB8BxLSQIM5171urJRvgOD4b3znOW0o8QKnVa52msJirMdGvcqsW1tLaMss0eEcJRgp6QAMu2YoudKTVWVKbbEfVCncNk1KXO3ucDk6P6KCFSmoW/iI28nx8c0X3bv8SJNsqYhiMm5BqGlfyBkhDc3i6dTKBH08lAxCSErcQIh12HiFKDLs2NZVide4c95J2ObNNZsNahoBe/HILLeQe8yAns3POUXEWc/Wz364HAfOkz9MO4JO7kBVJxxr77ie4Q4wbihi9ID0lorOeVgdTW5i8o+ij++T+vT0ZcE
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,107 +109,75 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] rust: alloc: safe sheaf APIs allow IRQ reentrancy into
-  local_lock()
-- [Low] rust: alloc: sheaf.rs multi-item imports do not follow vertical
-  import style
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] rust: xarray: missing inline attribute on
+  XArrayState::load_next()
 --
 
-commit 2598b6c9243b38e2ba71f8e920884d74819fc25e
+commit b8c08597646cd9bea910fdb0c316b3e23c14d3b5
 Author: Andreas Hindborg <a.hindborg@kernel.org>
 
-rust: alloc: add abstractions for allocating from a sheaf
+rust: xarray: add `find_next` and `find_next_mut`
 
-This commit adds Rust abstractions for slub sheaves in
-rust/kernel/alloc/sheaf.rs, introducing KMemCache, KMemCacheInit, Sheaf,
-and SBox along with a C helper for kmem_cache_alloc_from_sheaf().
+This commit adds Guard::find_next() and Guard::find_next_mut() to locate the
+next element in an XArray starting from a given index using xas_find().
 
-> diff --git a/rust/kernel/alloc/sheaf.rs b/rust/kernel/alloc/sheaf.rs
-> new file mode 100644
-> index 0000000000000..e337df7129893
-> --- /dev/null
-> +++ b/rust/kernel/alloc/sheaf.rs
+> diff --git a/rust/kernel/xarray.rs b/rust/kernel/xarray.rs
+> index 92483c4469e96..189ff34047f52 100644
+> --- a/rust/kernel/xarray.rs
+> +++ b/rust/kernel/xarray.rs
 
 [ ... ]
 
-> +//! use kernel::alloc::sheaf::{KMemCache, KMemCacheInit};
-> +//! use kernel::prelude::*;
-
-[ ... ]
-
-> +use kernel::prelude::*;
+> @@ -381,6 +466,30 @@ fn load(&mut self) -> Option<NonNull<c_void>> {
+>          // SAFETY: `xa_zero_to_null` only inspects the value of `ptr`.
+>          NonNull::new(unsafe { bindings::xa_zero_to_null(ptr) }.cast())
+>      }
 > +
-> +use crate::sync::{Arc, ArcBorrow};
+> +    fn load_next(&mut self, max: usize) -> Option<(usize, NonNull<c_void=
+>)> {
+> +        loop {
+> +            // SAFETY: `self.state` is a valid `xa_state` by the type in=
+variant. By the same
+> +            // invariant, `self.state.xa` aliases the xarray reachable t=
+hrough `self.guard`,
+> +            // whose lock we hold.
+> +            let ptr =3D unsafe { bindings::xas_find(&raw mut self.state,=
+ max) };
+> +            if ptr.is_null() {
+> +                break None;
+> +            }
+> +
+> +            // Unlike the normal API, `xas_find` does not filter out int=
+ernal entries. Arrays
+> +            // created with [`AllocKind::Alloc1`] store `XA_ZERO_ENTRY` =
+at index 0 when they
+> +            // are expanded from empty. Skip zero entries and continue t=
+he search, like the
+> +            // `xas_retry` loop in `xa_find` does. Retry entries cannot =
+be observed here
+> +            // because they require concurrent modification of the array=
+, and we hold the
+> +            // lock.
+> +            //
+> +            // SAFETY: `xa_zero_to_null` only inspects the value of `ptr=
+`.
+> +            if let Some(ptr) =3D NonNull::new(unsafe { bindings::xa_zero=
+_to_null(ptr) }) {
+> +                break Some((self.state.xa_index, ptr));
+> +            }
+> +        }
+> +    }
 
 [Severity: Low]
-This isn't a bug, but these multi-item imports use horizontal formatting
-instead of the kernel vertical import style (one item per line with a
-trailing // comment) from Documentation/rust/coding-guidelines.rst.
-Later commit "rust: alloc: sheaf: allow use of C initialized static
-caches" converts the crate::sync import to vertical style, while the
-module doctest import remains horizontal.
+Should XArrayState::load_next() be marked #[inline]?
 
-[ ... ]
-
-> +    #[inline]
-> +    pub fn sheaf(
-> +        self: ArcBorrow<'_, Self>,
-> +        size: usize,
-> +        gfp: kernel::alloc::Flags,
-> +    ) -> Result<Sheaf<T>> {
-> +        // SAFETY: `self.as_raw()` returns a valid cache pointer, and `s=
-ize`
-> +        // has been validated to fit in a `c_uint`.
-> +        let ptr =3D unsafe {
-> +            bindings::kmem_cache_prefill_sheaf(self.as_raw(), gfp.as_raw=
-(), size.try_into()?)
-> +        };
-
-[Severity: High]
-Can safe Rust code trigger hardirq or softirq reentrancy into
-s->cpu_sheaves->lock through KMemCache::sheaf(), Sheaf::return_refill(),
-and Drop for Sheaf?
-
-KMemCache<T> is Sync and Sheaf<T> is Send, so safe code running in an
-interrupt or softirq handler (such as irq::Handler::handle() or a
-workqueue::system_bh() work item) can call sheaf() with GFP_NOWAIT or
-drop a Sheaf<T> there.  Both kmem_cache_prefill_sheaf() and
-kmem_cache_return_sheaf() acquire s->cpu_sheaves->lock with local_lock().
-
-On !CONFIG_PREEMPT_RT kernels, local_lock() only disables preemption and
-does not mask interrupts.  Without CONFIG_LOCKDEP, a same-CPU interrupt
-silently re-enters the critical section:
-
-kmem_cache_prefill_sheaf()
-  local_lock(&s->cpu_sheaves->lock)
-  sheaf =3D pcs->spare
-  <hardirq>
-    irq::Handler::handle()
-      cache.as_arc_borrow().sheaf(..., GFP_NOWAIT)
-        kmem_cache_prefill_sheaf()
-          local_lock(&s->cpu_sheaves->lock)  <-- re-enters lock
-          sheaf =3D pcs->spare                 <-- same slab_sheaf
-          pcs->spare =3D NULL
-          local_unlock(&s->cpu_sheaves->lock)
-  pcs->spare =3D NULL
-  local_unlock(&s->cpu_sheaves->lock)
-
-Two Sheaf<T> values can then own the same slab_sheaf, leading to
-unsynchronized mutation of sheaf->objects[], aliased &mut T references
-through SBox<T> (undefined behavior), and slab double free or heap
-corruption.  Under CONFIG_LOCKDEP this hits
-lockdep_assert(__tl->acquired =3D=3D 0), and under CONFIG_PREEMPT_RT it
-sleeps in atomic context or deadlocks.
-
-The Context doc comment warns against calling these in interrupt
-context, but documentation alone cannot uphold memory safety for safe
-Rust APIs.  Either the C sheaf prefill and return paths need to handle
-non-task or contended local_trylock() contexts safely, or the Rust APIs
-need to enforce the non-interrupt context requirement.
+Small helpers in the kernel crate that forward to C binding calls are
+conventionally annotated with #[inline], matching XArrayState::new(),
+XArrayState::load(), and Guard::load_next() here.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-xarray-ent=
-ry-send-v8-0-c04255faf9f8@kernel.org?part=3D6
+ry-send-v8-0-c04255faf9f8@kernel.org?part=3D4
 
