@@ -1,92 +1,115 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16D02606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 21:17:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EC696606A6A3
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 21:35:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfIWceSs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FKbWE4C5
 Received: by kanga.kvack.org (Postfix)
-	id E123E6B05B0; Mon, 21 Dec 2026 16:17:51 -0500 (EST)
+	id 736316B05B0; Mon, 21 Dec 2026 16:35:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DC21C6B05B1; Mon, 21 Dec 2026 16:17:51 -0500 (EST)
+	id 6E7256B05B1; Mon, 21 Dec 2026 16:35:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CD96D6B05B2; Mon, 21 Dec 2026 16:17:51 -0500 (EST)
+	id 5FD206B05B2; Mon, 21 Dec 2026 16:35:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 621626B05B0
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 16:17:51 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id DB19D1A1672
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:17:50 +0000 (UTC)
-X-FDA: 85569252300.07.74C6C67
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 1CD6040011
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:17:48 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OfIWceSs;
-	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 3B6736B05B0
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 16:35:55 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id ABC2D1C5414
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:35:54 +0000 (UTC)
+X-FDA: 85569297828.26.31111AA
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf08.hostedemail.com (Postfix) with ESMTP id EAF0E16000A
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:35:52 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FKbWE4C5;
+	spf=pass (imf08.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797887869;
-	b=ZnuX6lihZDNE3s+winVs+Zydb+Ze3Gs0zWtQ5cE3ACQZ6BlNwwalY9RDhBiCbwkKtaxVfa
-	jWAsdaQ/Lh9WNIqw7HWqXxUXzFh/x6ofZ9fqQhhBCg78rEUOPLb6iQ333G6g6Hnbsrb5YQ
-	A3GaFB63OsW6hyVA7ciE5sSmgguGNKw=
+	t=1797888953;
+	b=8N/l9XZWiiIxFUsiGoCaC1qAWUw3s0ASdTGPj+JSuZPh0qL0ps2YgvLvWzTzqsWdEhOVJu
+	VhYDRiS8JauJXxc3a0u30Pnl/q7vKaq5RtER4+jxzN8EP9ed7Cod5h/C+omv+Kyu13apOS
+	38Uw77rtYvN68+upX5978LoRoEkd3MI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797887869;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797888953;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ll2S88ZxcSdRvtEfw7Z5Mfwou2UoSo4EuO3ARUvtmu4=;
-	b=7V3+OiG45uWjTkn8XinofZiNNF9xUVzbXqR/8vSXH4eC/5BmmGMSFnluW5u/zPv3RTqf2n
-	gHuLvsxyggKc23O1SEUDBCu6qNDA99j1ey5ac46InHHCtdUfVNSHK2Zvv89AaR29QsRz1z
-	xP9spKH2hB4+L/Y1totuuZdvvLouGYM=
+	bh=Ngi7yMVUNTOQJXVJNAOlLGPegoXTJxuvoKPC5WbN0T0=;
+	b=KTEs3p7MBP9EBCKEwJDxLLpPcOk5beVqVmWfKvvnv20tI9bDYIosZusR9EaHkoFIW51G9d
+	pyZL6zv20AUUFMcqqRJpRSMj6UOnDwnRmwsopASds9o0Yo0n8tZdJB9SofDgmj6OWoQHLc
+	hl7+F8y9vowhqqLVtIBxKXRi/O1UB0c=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OfIWceSs;
-	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FKbWE4C5;
+	spf=pass (imf08.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9578F60D69;
-	Mon, 21 Dec 2026 21:17:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2534D1F000D9;
-	Mon, 21 Dec 2026 21:17:48 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id C48DC44667;
+	Mon, 21 Dec 2026 21:35:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2E971F000DA;
+	Mon, 21 Dec 2026 21:35:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797887868;
-	bh=ll2S88ZxcSdRvtEfw7Z5Mfwou2UoSo4EuO3ARUvtmu4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OfIWceSsYi1uOBO3t0ranVQ/euoblXNBLpdvcR8bSmITNdFdC2wDCwERIdYleJtpb
-	 guxD0f8yoXkJqsDch3LpUisChnb3YERPeN5BzcDdgvQxWHt9PmG4CMkE8dJC4TF+vQ
-	 XciYsIdK0Su3+8mMWAQqqhif/OmcOLkmH0D5/RQsqka6+vbKgw6j3zOt3M+g4KKDhh
-	 H23RrS0U6542xMnNGQxB6frFu4Frhk4q1JfZ2AGHXf3g+t9ExjS8XRsEDUEt3KdL5K
-	 vGopEaPqtwdVIHlqiH9M5SNQRYMcrsN5TFBXXDqHW2dww9X95G6R8ItWJEebMkbL8F
-	 rEsjqNwm6q0Wg==
-Message-ID: <sashiko-outbox-283333@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] selftests/exec: check the relocated AT_ENTRY in
- load_address
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hristos Nenkov" <nenkov2004@gmail.com>, kees@kernel.org, shuah@kernel.org
-Cc: linux-mm@kvack.org
-In-Reply-To: <20261220211637.367431-1-nenkov2004@gmail.com>
-References: <20261220211637.367431-1-nenkov2004@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797888951;
+	bh=Ngi7yMVUNTOQJXVJNAOlLGPegoXTJxuvoKPC5WbN0T0=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=FKbWE4C5ppedBetCw2msgCIzLa4FZ7u01+iYARntENHwkzpd9AzQFqAYKLt26NszP
+	 vwCDzn46w2DyeA5Weh+rzeQ7YKZyEAdI4SqGfs+RPu4g9rv2PgsKE4pLfK5YgpOhmV
+	 txYlc7o1VjWjYUvT3Kr+iwFOn0u+LZ6MXNvtiGTzRxNmYwROt5q0opl9K/7joXeBpP
+	 ieSMntydXyXi0XhHoovxi/KLeElwPAcaI3YBWOkVm4AqcpPIum1G0yl0TlDAD+qGjB
+	 uM8bcLXXwZTYBuDZbDUsVbr2k98JpP6o532I15EOPASiJXbolHj9AOQcn8zL7uzPJ/
+	 VOOSJKcOxS19Q==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 21:17:47 +0000
-X-Stat-Signature: 8b1yd75okgmmqqktnpr8ariow75h56o5
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 1/8] kho: reclaim the metadata page left reserved
+ after kexec
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+ Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, liveupdate@lists.linux.dev, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, kernel-team@meta.com, 
+ Breno Leitao <leitao@debian.org>, sashiko-bot@kernel.org
+In-Reply-To: <305c0baf2b275db438dd4193136b03b3863094e2.1797802756.git.chris@chrisdown.name>
+References: <cover.1797802756.git.chris@chrisdown.name>
+ <305c0baf2b275db438dd4193136b03b3863094e2.1797802756.git.chris@chrisdown.name>
+Date: Mon, 21 Dec 2026 16:35:44 -0500
+Message-Id: <179788894483.2551658.8542818051030492489.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=516; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=2sN0fpY6pu68HIy3HIQKHRDYOJwNkdiUFEhSuxcUUXQ=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKZuynt+KEwJdmEIj+uX5KAdKeIM7waV0hCAmd
+ F7mpz9FGUKJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaymbsgAKCRC7dyhM23N6
+ 3mmREADDOjUFEnyCGoHVPugbaD7+MhKNifei6UDl8TtlA5EM5t/b3/kjkjgNUGEYOfzesxu9JnX
+ lpXP1k2vKWzjheIerkX6YeHpV8jI/8xQ74GEDZAaXbKlxJRTBvVZ7nM4X7LHVQeH8CAW7LwCrw8
+ Ej5CgD3tVoMZUt9J15HoiXtY3a0CG8JY5hUznVW5aq8kW4gY7Nx+zoFWmy4qN25G8f57jtNq8iq
+ gv7XH8+QwEwzHl4m7kXMTlLhl+lzlGiN2HTK0Y98PzFVJcDVXr/D4LwofSkGttAe/Jd+xqs3sBf
+ frvh624WHAbyEqrEi7hAVuVFdb9wSjCYMcgJL7MC7vvZHkPS9B69GFohm2lCrOiZTl6nzSlFF5H
+ aN2gki8qkQmp83fbWz5yLLZpYQKhIswmc09PegkKz5/MGZO0/N1S7p75+Ql5P/ajRLGjxcPYt7t
+ d8tQxwSreEx9YNDwAWIq6/nuefPo1GSjgzYMXcmNZDnFvhZV9JKGGQGE0SDDGwVmqW45aWxRpFB
+ tKxcDzHU/yuc9to1fR6yWn9w1pn2rKrtAcz1VvkDsiXGZPopprpRnly1FYhyWJw0KyJhhY6B8sW
+ /HEQVCG5YhzxREW495Uv3/AtFVpwUOze+4Y8tQGVVXgfF8O4Bb3W+2MTK015JRNnNI3UhjH9ygo
+ eo5G9w313J2r1gg==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: EAF0E16000A
 X-Rspam-User:
-X-Rspamd-Queue-Id: 1CD6040011
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: wb71wfgc3hydph3755auxsn933zum6op
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797887868-170223
-X-HE-Meta: U2FsdGVkX19m2IkSuXlEHXJP2gNHlKoLtd2/s0j2LDa0mrgyDBGetX0MjE4AK2bu3w54QY+2+/UKGZs2Y+rfrBZdgZN9S3SkRtYlPY4Mqe2HC6LPhscHZxgTBmdPcn+sY2XabTLvvXo3VDuptzR2LpAVEYq5q9Cc8mT3AP2y6PAiNj6DjK0NI8sMSelMVP9dZ3F+Asi4E4mN7v7sigEAJHqQrIPFmbX/8tGtz9TAUzypI4J7DVwBME4LhKxAYo4q4gKf2xac9HENrExbmHQVWGAiQKUt8YT2UhTshLmRkQVo2SGFwxGn25LNp5OqU8k1ZXOQ5ZRTkwQWtJV7iZidbPgCtrY2Bs0xwPP5Bsml1tvw5e4tFt0i73gDgasw1Scan+uGm6aNJR7jDsd9ZjZg1xestIW3OmcCBxc1LtQ06eXxD2ap2LvCNTICM26qi7bemMUzMqNGcu9nSvk62ktN9loYrBDZPm71pnC0EkK1Uj6Ixd3ABj7FGF7OEpQYy9e14ElRIndBbKe5pPhflFXMeWfRLulqIICNlyw1+wmjsP4BISiUA7tv3cWHeLNsDYpOVYbxrOOV+0rQCU3kmQS4FFkPJqLq6IB1axDDl1u5lrNoTfmbeDdO1VFhMdXs5S8ex4JF8pTTtxKHZQFsHo/xYF62/SWvnOcEpUEZxVdI/puMP6+MFZ83LThRcEQ1Ss0pXJ+mHCEobqUj0UdVMmVfF76XMohZ6MXX6BXexT6qBk63DYfd6YtU5XAQMtU5fmhd+shOBkl16zKicQxrysxz3gkgmbmnfW8yviq0phRYLd70EM87FPjF+lxaW67V9tgjn/+6f1fGvB+E+BVT5XKaxuwKTxSXavsMBAtlsgb3cKE04ysn8t3Ke26eNI5tpvVKaCqKvp77zIH/iR/PGb2mqnB9G34Bcnjio5AtlLp9qNz6TAuTR5KLVOFoT92LlFhODUGedhH0nmhu4B2fM6E
- GsaWyFKJ
- 5PAqBKmWFFBUgLeNUf0iVJDvTHxDdSvK5HwVayB+JWCqW3kks/cgk5h3fZrBvA2DwTaryANJ+RdWOar8V1oRkP2L82BC1YPNyytpQE5KkfpXFGEK1fr5YvWGZAHh+q/A6Wgaxx2J19YY136dDPUnXdD+AFYsT/ahPmdqcwknpHsizHLqDzDllxJNCqXvpEDBHSZDF5RkvZHyxoxbuC1Mm/1BQKQ0NbGfbqmKcsLWnafQImcrFXgL8ooBazG3h0LXiK5EHVKA5gKNlZgKmx8pAzybVjvNiKFbRHXwEeJVX+FboqbipyKhR+pu+H1MINRBwv++YWuYf8rpDpo/72LoQNsdyeLha0UFT7asM7sX0GApXIdk5WmGnQFEYsuVXjL/vO3rhfDfzIT8pXEvM2vhktqEmqsN51cXW1hIHN6Av60zXgeROf6vRqh6wUEidrW9GvJ3EKtTolu0yYJA6vXBGTKCxt6bs6vOW2agJRREzgyLeAwEjSw6C56VxmK5wIZk5iaHtZB6s5nfka/nm3eUxbUNRN7odma2CdszAFn+nnhiI03snVPAWZD842YdH+fDxkCyF4AbILEo+3Al/pmw3fZlyynGGca7nijaRKqQcMFb8U24WRP7lh9NvCQAFieZSL9kuS7ymkw2nwLnOkgcXmoIBxvgErejLe6TuRrXE2K2ZUcOXSr2q3jheXfSjNPAo8+nv3I9VurX6hwTHCwpnYBkW4bsDYvrdcPRe3OmYE1EMoMzWiozY6RgibRcYtYF/PqzlSdGUAYTHPYiXWmAzhZ2i0tSYxsiuQXQuU5Pt+TNHLhoTrI3W/KriuCN3eN9wf1g/
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797888952-357069
+X-HE-Meta: U2FsdGVkX1/rWBABUX7SB3MQyDmIB584giLd5noYFxCXtIpszLjhZTJuC4iDJ6rCvT6/vOevZ6tVNycJ+y61sEiYQ2jGv0qlPki+wUQQ/Tuu+RVWrbsa7Z5Vfmwezk7oMwp0P4Gg5dAYeJJlyMX5ovwV7kt8Sn7rToT97cHzfV0rls/ei2VMlal/wg2TABJQy0jE65gZ85aWD4GkvsScUDCfYYD+83qGegsH2nO6DxG41q6bwqo8b9sr72hRYOA/qhm8YbJ7ZSVYQkTVJyqxr0PWx6DRvyaBE0KQLPgTIoSPyKPFisJy1HDHLykIyUKdNGicYbnHnl9yt0UZ2jj8yrlpqWIBhAI54wg9PQMxBlZAyUGZGRz/0s3DuAI5e3uum73HLsxf1XYWHDpKTC8V4Evi++kS3PymdthH72ynhAxKPxScoy2EmiKr3/r9kZTC/vAA7z6PukhylpLE/pTWkw7k6AN+v6wbKqV4H05yxDLY+ZL2N/xDjmalpWUSGiDcwWYmyHo2Z7m8SwNoMTEELvNF981VTrARm7HcCHUQe0BYgoilUyO4k43tVRbQak6htmyxoeXCKeJGJI4U2MQV0CPDWynBrQtJAqbN02VWSf55+xq2ql6Vmf7Fmc79vTJFXUdHTrFFzt6HNdZggXwX4FMsISTHR73sGScmsEgOIPkQlEEjDnGJ9g5sO2wwdHrCkBbPJOEABxY+J19dVhOGFxSseTf3wY3E5O0r6OEDs9INKjDPiN86rkpB/yArBtjviJP81FKvdcaXYkrMTJrGlqEmR0FzhrhKzUZ9rrXI5AfqwDoeIXJYNz8c1QCSpYu7opaLFcz7A/bV6VZ5lRC6B/wwfQcN1L/c+e2JnagD67puXoAJJvoiw6UT0prC6NvHkYkQFRnx1hdgCRWTw3Pmwzzpmpc8cw/bDNba9iD2Bp0hq6v/FJZNhp07DtusWFgtDSq5HTPD6aCOJ4lHqmu
+ 6UdESaW1
+ XyqoOoOkprwshGLGrRnrCS/y0iA4agQfzd3HZi2qhoG3QoK+iv7M/uBAcKd46uKzVFnUBddK3+HQrLiQJXSs6cRjaIly27hJFZh3NSNIkw6AcjAgkmBlxYZ09pdE8gzE77gzhpTKV6XaCaCzixzJwqfTwrz6vlcxhraSkWp5REKftbwAeL/AoQK0IypqPjsZ/D+YNQHP4gb+qmvsC3W1iWyLIze/vaokIzKILrWs48pZ0gIz/JRJdYNqM08M0LEIJlAAYq5uBNPpUOHdGf+1Y3YxzxXf+M/B6d512zp1t3K9FyJIX7IOKYHFd9zNpMKa1UX/cluM0WJJ1kuk1yCIS0RolmF2nMlBv2wO6fahwnBAjYY3JJGQVF5utpwLk2Iq1RE3tJaeCTUOvL73jCK0gnm6NjwBtev1odqcDLfU5SkcUvG2leuqO+4EoOXmQTMr/zNbrmTPh5EOHfVH7urojqKm5+g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,64 +118,19 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/exec: check_entry() uses ksft_exit_fail_msg() on
-  fread() error
---
+On Sun, 20 Dec 2026 13:41:16 -0800, Chris Down <chris@chrisdown.name> wrote:
+> After a KHO kexec, the new kernel keeps the page holding the previous
+> kernel's kexec metadata reserved for as long as it runs. It only needs
+> the page once, since kho_in_kexec_metadata() copies the previous release
+> and the kexec count out of it at boot, and nothing reads it again.
+> 
+> Free it with kho_restore_free() once copying is complete.
+> 
+> [...]
 
-commit f32655102f13d6dd616295ae72b1be8b9db5bc7d
-Author: Hristos Nenkov <nenkov2004@gmail.com>
+Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 
-selftests/exec: check the relocated AT_ENTRY in load_address
+-- 
+Pasha
 
-This commit adds a fifth test case to load_address that reads e_entry
-from /proc/self/exe, adds the load bias from dl_iterate_phdr(), and
-verifies the result matches AT_ENTRY.
-
-> diff --git a/tools/testing/selftests/exec/load_address.c b/tools/testing/=
-selftests/exec/load_address.c
-> index 55fd3732f0294..fe82d733ab960 100644
-> --- a/tools/testing/selftests/exec/load_address.c
-> +++ b/tools/testing/selftests/exec/load_address.c
-
-[ ... ]
-
-> @@ -47,6 +48,29 @@ int ExtractStatistics(struct dl_phdr_info *info, size_=
-t size, void *data)
->  	return 1;  // Terminate dl_iterate_phdr.
->  }
-> =20
-> +/* AT_ENTRY describes the main executable even when it has PT_INTERP. */
-> +static void check_entry(unsigned long load_bias)
-> +{
-> +	ElfW(Ehdr) ehdr;
-> +	unsigned long entry, expected;
-> +	FILE *exe;
-> +
-> +	exe =3D fopen("/proc/self/exe", "rb");
-> +	if (!exe) {
-> +		ksft_test_result_skip("Cannot open /proc/self/exe: %s\n", strerror(err=
-no));
-> +		return;
-> +	}
-> +
-> +	if (fread(&ehdr, sizeof(ehdr), 1, exe) !=3D 1)
-> +		ksft_exit_fail_msg("Failed to read ELF header\n");
-> +	fclose(exe);
-
-[Severity: Low]
-Should this fread() failure call ksft_test_result_error() and return
-instead of ksft_exit_fail_msg()?
-
-ksft_exit_fail_msg() bails out without incrementing ksft_cnt.ksft_error,
-leaving the 5-test plan short (5 !=3D 4) with error:0 in the totals.
-
-Closing exe and calling ksft_test_result_error() keeps the run count
-aligned with the plan, distinguishes an environment error from a test
-failure, and lets ksft_finished() exit with failure.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220211637.3674=
-31-1-nenkov2004@gmail.com?part=3D1
 
