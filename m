@@ -1,143 +1,197 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D1E03606A338
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 15:15:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B34CF606A31A
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 15:18:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NcnGxTyR
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PwjVnFjQ
 Received: by kanga.kvack.org (Postfix)
-	id ED8396B05B4; Mon, 21 Dec 2026 10:15:45 -0500 (EST)
+	id C6C546B05B5; Mon, 21 Dec 2026 10:17:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E88B86B05B5; Mon, 21 Dec 2026 10:15:45 -0500 (EST)
+	id C1C7F6B05B6; Mon, 21 Dec 2026 10:17:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D28FC6B05B6; Mon, 21 Dec 2026 10:15:45 -0500 (EST)
+	id AE4AA6B05B7; Mon, 21 Dec 2026 10:17:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 92F496B05B4
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:15:45 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id BBD47A9875
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:15:44 +0000 (UTC)
-X-FDA: 85568339808.26.E19FE97
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	by imf31.hostedemail.com (Postfix) with ESMTP id BF8EA20019
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:15:42 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=NcnGxTyR;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf31.hostedemail.com: domain of kunwu.chan@gmail.com designates 209.85.128.51 as permitted sender) smtp.mailfrom=kunwu.chan@gmail.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 86DE06B05B5
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:17:56 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 074731A1552
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:17:56 +0000 (UTC)
+X-FDA: 85568345352.04.BEB88A4
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011032.outbound.protection.outlook.com [52.101.57.32])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 1EC7C1A001E
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:17:52 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=PwjVnFjQ;
+	spf=pass (imf19.hostedemail.com: domain of jgg@nvidia.com designates 52.101.57.32 as permitted sender) smtp.mailfrom=jgg@nvidia.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	dmarc=pass (policy=reject) header.from=nvidia.com
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797866142;
-	b=XR1nF8bGwwEGMtgWL0QgchQWPxsv9+qVp0ELSd2J8fNT+csvwmzz1hTBihmWLdXXSlVohm
-	WLbc6Gs0y+Zk8vQfdqRHE5EVDvL1/R2d9k3febHlseegJNpm5SYWZlFIymy1UuxWx7MDmS
-	OrBxRCzcik3Aa45RYDYVPDGEreos44M=
+	t=1797866273;
+	b=en8AVQV62yhBZ9NTMoR2FHKoL3LueYyr6jHrFbXAltWWaqK8fjVfpE9n1RtB4jMASMsu9m
+	h8ChwEVZgq7EbcLhAXWwYgiLcuYxDdxGWQ700GQd6Psu0fAHSKGt9NYmTOX3okthoCwZpO
+	lDvnojigeHi0j6y8DbvAKl6o4OaJcg8=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797866142;
+	s=arc-20220608; t=1797866273;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FOuHU06YyLBAOHKP1GdR13vySGWkqYfK37zotJfXkCA=;
-	b=zsFCDLQ36IboWJGIoAiUnXAPuHGccauXbfyknGgzx9YFMSR9OGOFJcPomp6unoWMsk8rie
-	EAky/GRjKvuBAwvEDsjqwlDVpPoZp1kFdiamngM/Q7FDEKp8RZvXIc8KM3L1W3OlYEUWEC
-	5cMYmhGhCnb6qEHBZrgkpJHe7iP+rvw=
+	bh=Gt6sWl9FvhiHB3UlpbHCsNTb4/RD+Ua0c7gzY8+39l8=;
+	b=QaOAScRe3FrBkAkHdvBmvxv2elsUmYzB4rJFRGschXOBhYohuT+GHMd9BwBiQqxT88ziZu
+	FXqKiLHfTeSVTsR57X1a74ZlMLGdRyRQYcbur29HeEi+kX/ZI4qf3Dy1KH0r/SGtrVO3uG
+	kpbY8YcMsVgtLBWdmX1+MUb6V7/dzV4=
 ARC-Authentication-Results: i=2;
-	imf31.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=NcnGxTyR;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf31.hostedemail.com: domain of kunwu.chan@gmail.com designates 209.85.128.51 as permitted sender) smtp.mailfrom=kunwu.chan@gmail.com
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso2750685e9.0
-        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 07:15:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797866141; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gUY7Bry+tvudBGwyge4p7vCFVYPrM0/zDwrHqYVKUP3WoakABiC+UK5og3V4cE752x
-         awHH2s0t8yHiGkFc0hymTMA4oWp1+5raHjZWz9drcRo2N18Aw2Kn19hUaoozyXPrwNkn
-         VkrpSSek46LcA4pAUo31R5UC/D1TKqvERJW1olWoiaednoEf51wG9nuvJ5sjB74qevyq
-         NrsTmElL4JuU3Md2z1B2vpsQME4z9UbBgPY4ma1SpIPjRUj9pjqUST84rfoxl5CSUp1i
-         heEWLhPyYI+Tqk8AxuheBhlP9Lk80MpIeStSDp1W5mXBxHpcPnyd5k2azbYbaSe+UNdZ
-         s1Ag==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=FOuHU06YyLBAOHKP1GdR13vySGWkqYfK37zotJfXkCA=;
-        fh=EoWphVl0pTaAPUbcHdt47N6EA2JkTEREGQsRqr45I2c=;
-        b=AvqqCQAmXJW6L4BMI4vJYHi1pk0vug++DaEJkDv33eJR3uEycWmZXJB1/B4Nw7lZdA
-         RjBe1YjM42RjJX3wR89r9vZylCqsDZqe8OxfaGPy/VocfaihQYHK0R061mtrxOnjTKUE
-         eZcZjiEA9dtZryrzzuPvjo+Iltd9kuwnHj54FzTWhHwQNFaatsvHLBqUUlecFAq5gYnX
-         QyL49x1K50iVvIqcWkDzdnc27bQqu0znWjeNMZXzcD028La7o2/m6ZFL1ey970YSrGLc
-         re3gz7OQffMiOCRPhiMni7knIDXz8NGhgG/+syxau4qQWQKxLTKKbJJyD+1FP8uqgFfF
-         KRsA==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797866141; x=1798470941; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FOuHU06YyLBAOHKP1GdR13vySGWkqYfK37zotJfXkCA=;
-        b=NcnGxTyRGn25u7x2h3ThBBPLgxI890hw0j1r+qQ9oUuFSx+nX1cU9C/bjq6VkhNqdD
-         zguMtVDXVsgizlukv6K2PB9fMi1mBrs9iXqb5uPETCmm4lq5XvupMLzt1rCKqYp42icj
-         NdtFHVHFYMAUUgGhQu1wLUhkvAvwhm1+0L880yRDiRxRkg8iHXUVdwT8acJuM6+sSZtd
-         e/Eeqj5mlIbZ68f8J2RtcwiBbH3cmsTuuO19HvJTkCKNbtwJvOjHjIkCoc95hwaMNMC4
-         jyswF7pwtbl6TJRLVRlBRhzGGDTMo+s0S0uf6mVtJpdoJ20sN9oSKAt8DJL0RdlOXWr0
-         xkjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797866141; x=1798470941;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FOuHU06YyLBAOHKP1GdR13vySGWkqYfK37zotJfXkCA=;
-        b=l8cRBeqR4JqaRXgSVmCgEtdpYvVWlwDazq/RymnqzuGUJ0kiOyFt0bCs82kyz3XQJk
-         QLj+W+Cb+awq8g5zPBIXIHDzSrM9og21X3M4PW6futr4+5vzneDK0cX/oS+G6OMBRDZ2
-         3r0efZKf/ZL1KIKGytEM0ph9iNssWyeV038xE4qVM07CaVKKViDeTg8a7WC75GACmqg2
-         eZFIB3qN4VavPmKO2B3FGi+CGfZdpczzS7ZMYSeTYL8Oxc5E+GXQdKLOnrbsbAeqgsV8
-         rZig9m+iY/LN6AvVGL0QVB41WKXfjnFRn4hUhzWxOfltn44yWBmeYX9pv8l6IAuKkgvL
-         UvyQ==
-X-Forwarded-Encrypted: i=1; AL+hErFjyFAF3uPQPqExGLnaGrGYVa+mcWrswXMUOkEEXbtquzMsBJi/JQ1/Yn27LWVs3pZ1/86iXbHEgA==@kvack.org
-X-Gm-Message-State: AB4q+uFPkoKrfJPhfffOOL4q27zhHh2X5M3sUYtzVIi3I5MoUItiU1fS
-	GAA0Vh5L9PwaK8feByXt6sHGYxWY2gvFzcU3WNh2aUeOMxmbuMpj56Hu1TR70PBgSUMm+6VxbaP
-	+hPM0yLdjk7EWdycE9YJBVKrP7okm7jt3tm4m
-X-Gm-Gg: AZFdTZctPvjgULJTcI7unV5tlWbYn6tLwqeFmQlsprSfm4w320viTENSf4Tov/58/sj
-	SMGVB1+n057og0HXbIhJLrpTQ2Gf1X+BP5CuOELY44AGCKJkCvAEir7Ab2fGHNC70Vjzcg7mp0b
-	n8dSWPLC9F7Dc/Iv9B3ZU749Yk5vpRGPBA+mZXVcFKP8cNdeBTMDVX8oxuxGy0iGpzMuLpFAV7D
-	dUTPLa/lJNH49PNuCzMK03Sz46o7EqpTyeuqPEQl15VqNeW2A3Yuxt6KYCdM+A7QySbzin3Guxu
-	1ZNPs2oNdA0yRa9RxTQ9XByEX6O9OgLSUz6EzUTZgoY2Rv9gHjGumhNXH0WkOnr1eMVCssZwBVx
-	hVDYHXZ2/UtQT8grzRYT/Pijz6cmMt0GEgmfT3yFqYS/6NTR0tCsV9dEjGJrn0oY8OBGPgSlZYA
-	zG/h7/VNnL8+mAlliTPecGmkFhaMWhNu9tlb3HVVKZveJ8y6W+Cc+WYXEntKhENeKU7KcMGTGjt
-	nPktdKHUwIiJxL5xZgBLFi4+g==
-X-Received: by 2002:a05:600c:4ed1:b0:4bd:c706:71c6 with SMTP id
- 5b1f17b1804b1-4bdcce28fa0mr5660985e9.7.1797866141067; Mon, 21 Dec 2026
- 07:15:41 -0800 (PST)
+	imf19.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=PwjVnFjQ;
+	spf=pass (imf19.hostedemail.com: domain of jgg@nvidia.com designates 52.101.57.32 as permitted sender) smtp.mailfrom=jgg@nvidia.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	dmarc=pass (policy=reject) header.from=nvidia.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=WBqLOOFelSc124KefYeSJ1JdqNqmlb9cttJdnLSmjlpG1PN4qQOWD4+Jzw+V9Nh+KNe9OoZnZvqlBJcbonX6UwJe9Od97OPivvp+SrtO36dHzoOfD5izjhh79/mG9z2lPsCmyDV/jRCyKYi0JfZQRzDeAv2b3ADeR7FBPi1lmDKrlUvIYZcOT6wkhi6KhLG0DnAGsy0r7OFfS3ZtWOhFt4AtW6u9PFxvBXvILSDslWXKh9uUIiBu1YMFiYywVqpCzI6dWXqN4MRaz1IhM6he7HNOxhSa2vXoFNJlqQJGy8HsA9QZrXpXvLc7WuqZAb6aKKrqZkkZEIQ2T4VgGDwhvw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Gt6sWl9FvhiHB3UlpbHCsNTb4/RD+Ua0c7gzY8+39l8=;
+ b=ILMDwBQC39UxU7EhKfXL7GvXgMKhIOmBgDAJgbXycu14dRpVkhu84lOGPfyhJVqqOJRpWXXjF9bYFCGF67K2aSxUGun5b5DBuNraG7E+7uHS3OE0hYrZ1tjU0H8rvNwY9ztpqCBpXtUe5rsjZQ1HgQGOf2LyRQgR33HYoLQQwbdfa7zpIALm0hGNp+EQ3sJwFItW1reZ+M2T7Mo9WEgF2Auso5MOFugl4S1pwDWZxeRtpH+8RZPiqu84RA7KNvaFzn2eHSgpGIXbL2uofA8z9hhuxsGGyORGOwOEtbEuXQnFWNkb4tvCzvB1U3a75jB8h7fTxDqVVDlwCj86pWRUAQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Gt6sWl9FvhiHB3UlpbHCsNTb4/RD+Ua0c7gzY8+39l8=;
+ b=PwjVnFjQL0LJF+OqV8UzMAie49Be2GLf/JHLxDLsWltEURH934VSH3Ukx3V/9F1FHFRA0OM/Mdm83vNPrlpZ29ZNfHs0aHTUb5+Vb7WXaQiBvNuOsXnckDWvGMRuPiLaBxzfNBs/D5S26Dqq5om7FJGuqDD3CIvVn6xphDQMsxkTCB+aLY/82cNs6CJNoAc1HhSB6cn8VnUytmGW+rBcLq7Qj5dS7qZzlJfXmmmCPdm0lQQNjG/GSltE93062m2JOU4NTHb1vk+d+CIX6+/MAX37OaNe2jC89Rmw7+gXvfHBguXUFEqMQUdvzWd8PKrOpxxaTKO8PCxAv+/Hx7in9w==
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by CYYPR12MB8962.namprd12.prod.outlook.com
+ (2603:10b6:930:c4::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 15:17:45 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 15:17:45 +0000
+Date: Mon, 21 Dec 2026 11:17:44 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: Dave Hansen <dave.hansen@intel.com>, Borislav Petkov <bp@alien8.de>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261221151744.GD130723@nvidia.com>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+ <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
+ <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
+X-ClientProxiedBy: YT4PR01CA0439.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:10d::12) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261217205838.42752-1-ravis.opensrc@gmail.com> <20261220193709.65224-1-ravis.opensrc@gmail.com>
-In-Reply-To: <20261220193709.65224-1-ravis.opensrc@gmail.com>
-From: KunWu Chan <kunwu.chan@gmail.com>
-Date: Mon, 21 Dec 2026 23:15:00 +0800
-X-Gm-Features: Aa3M54pVEVyjFWNPfjMtfIO9bD_ANQjzLd8AXGTk9DNQSh_B_VWtctjsfGPvn-E
-Message-ID: <CAN_Opa8Xy7GbqTttUfL70C2-gTRFAONNTP5ShFUx=+SHVj29pQ@mail.gmail.com>
-Subject: Re: [PATCH v3] mm/damon/core: add damos_quota_goal tracepoint
-To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Cc: sj@kernel.org, akpm@linux-foundation.org, damon@lists.linux.dev, 
-	linux-mm@kvack.org, rostedt@goodmis.org, linux-trace-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: uy6hme3ipypxrr4aapz579bjpn8z139f
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|CYYPR12MB8962:EE_
+X-MS-Office365-Filtering-Correlation-Id: d561d89b-09d1-4cb8-6ae7-08df5f7590d6
+X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|18002099003|22082099003|261026140227099003|10067099003|261022105027099003|261022075727099003|261021121427099003|261102123227099003|261026121527099003|261028144727099003|56012099006|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	Qb8cyMAxzimRKjj4ASRPmF2ZhnmWhU6/Qk0E0Ce0Zp3ROIyuOM5+1UnGhMYRTIGec715done2i57eix8xTuvDd0wKDq0ugFjbTZgezq9f2nxk3YwPuDV0pjFWdJ5IHfDHCVe8CDJBxZVl1O5LZbXGnQQzt2ucNyQqLIHewiRwjbjkgSaWaGa2LGEMHxtIBSnZciqLPl8QmadUfFqqpX+BNUvYIusj0RVKyHVNX8h/0vTVoicjsWXrdcrijBYFd/ZjgAt40tGwPbUX77W3Q17/fsulS78BnG25JYB0mebnxamimN2KR+K1lbX7k1yPIPP2ydwGWGEAYN+ZDrr7/V6awI18GBp+GkEbypzI9GMPvdB2+8qOCsZdus5Q05dEI6PkdYvoHXVV0O9AgJSu3UousNx/4wB7nNqd+7nr7b104F9gqQVrohhFgOOVq1Qmls209jmlHRochoImLEqr1YKV0b1+cZvIeCJeCx1nrU3SSMCc5qgeVYkhHhLsCo8Oja/RleydWQk3yASS/XSTRHsZs+PArXySpQZINEPjKWcKE+yngOQiPj0QN8+O6OeSLj7TG2JuOb9SgNRm4et+A3jRVIc31HFyTj5dsTJ6PgKS/kRcrAaLzWxFlFcenzXANa6yv+1ExlJ4ZRJR0mCnK9nhCGEYLJKabzq9qJtACFJS+A=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(261026140227099003)(10067099003)(261022105027099003)(261022075727099003)(261021121427099003)(261102123227099003)(261026121527099003)(261028144727099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?UVY2jIx/vnJzp2OrLsXqgQ3836tWJ2ImWEc9JuXUU2yFKRzHdLE0f4Y1vhUM?=
+ =?us-ascii?Q?66oWS20/r8Ge3wvhyk0yHqml32YlmmX0Ge4pDikq9WFc5e/DDzFO1uJM32QO?=
+ =?us-ascii?Q?EzKUqN21JnQPrVe1VdqFouin5sPVj51ZRdfB7IAjj83CI2UN07atqHh0dHsY?=
+ =?us-ascii?Q?BFK/+7gC9lp8vjWFXsdHW0PNPTODok8fVhmQqopR3U4PcA+/G660CXUUobVP?=
+ =?us-ascii?Q?GSrVO53p54eBrkwnj7A9zmOlh79S094gzd9AtM5N8WDV753SupORWMVqVDXr?=
+ =?us-ascii?Q?K4QSFmG7rs73YMOw2Jj9sIZZz+0lNalvfjw7T0SxtxXP7ttSwbT+Ghbch5nP?=
+ =?us-ascii?Q?3KWJu53Gd0vdSoqOSmWSL9srxG5em2KYWLTISjTKF0BZaPElu4GlER7RXTwb?=
+ =?us-ascii?Q?BTq7hRNSOAeP1V/tjTFvPihgvon0TqOVm1ABYVW6GTMredC5eAb4Y5+OHhxr?=
+ =?us-ascii?Q?pdP6RBmR81hFqkVgirNk7RNs84d9aWiQ/VGE42Di3/nLUMo36GPmSfnqkRaJ?=
+ =?us-ascii?Q?8fjZphv0fKPxYl+IBE1GRbLJoPUGTDl0gZeSfdJ2JgonY2RxEVXe/CWwwKPc?=
+ =?us-ascii?Q?asAtMulGpT+5Ama4ikKaT25c4DzTZ78VjU2HPStu9DBkh9NYSiFckfsgwDkx?=
+ =?us-ascii?Q?TIES2kimSOfuRl52APKEpMMZOTNowa3E2U5NPfJ7zRKWKL+I5EBRfEeNqdmO?=
+ =?us-ascii?Q?UPkDZES0d34j+H6+RTzjvD0mWbLHkcaJdi5R6Qtl20lcp1y+/G2VYTFdykZe?=
+ =?us-ascii?Q?jU0iNMCYw9fYw/QoX5bcpM1fZpOBDr9F6CzrBt+gc6YdTtWCNTWR+nlk3TSz?=
+ =?us-ascii?Q?tBxhrZdYnFIRHRQKTcA77+o6GXUoHPOz+3FqdS0in4BZNGWnQlfxv/iTSsYf?=
+ =?us-ascii?Q?1B7CsDSi9UW8mtAV5jXCqXirCz7hDPxOxpZqI/X59izv7UqLYDIY8EVB2tNa?=
+ =?us-ascii?Q?+DztiJL3d7u/Ou1FEKocSXQIQ/uL1uR/WQ2XSW7IApbmGnxQDV0aD3wMLgEf?=
+ =?us-ascii?Q?zsXhGKiMnq9s1LOuxZuu5lA6dmDAMUObwp1O81ec50XY/qaQ6RDk3kIxGUaF?=
+ =?us-ascii?Q?6yDtxSkuSUZDuXdjY7E8eMZ57vfWTa0i2e1I79LnIlqjjr7oEdof6AWCfxh+?=
+ =?us-ascii?Q?9zsmUBSKIl4XQQ7kBC+CrSoosz7Bqx+h32uYrrMfwQJAYT0+f6bVRHfikvey?=
+ =?us-ascii?Q?kspdrEcllrAG8Dc6b+2cZ3GVl4L7au+pKLuqjSndqRSkLa08ALCUtjNFst8W?=
+ =?us-ascii?Q?eO1dUifR5Ve0rhxyJlGzG3Gggs3skuYRVih8dOAaOZRKmOH7/pLw/OOuYeop?=
+ =?us-ascii?Q?P0Y8dutNTRuGjpXXnL3fnO6bMQEUoklHvC19eIFWxzf+0rG8lX44/ZQt5gGM?=
+ =?us-ascii?Q?muZpu8sUVqn6/5tG6vhpTZmyG9n+Qi8vizo0PCTPGvV0DXBkQzA44ftT/oN7?=
+ =?us-ascii?Q?Zc/GIJDZq7tlFxmu0DpFs0Nq0y47QuEWTX5dbBrBdwDdeLWLENksUXs14+UP?=
+ =?us-ascii?Q?S3VXRzv80fLGaFt45+Y/fxsWMVYNQIOm/bqx+g/uiP/0ccb6gnimC51kP3AF?=
+ =?us-ascii?Q?ux5OV6zWBA7C3wIE6ODsVOCk+OyDy1konrYCiGV/EeLgD0GD3I1tm9GVKxbc?=
+ =?us-ascii?Q?abC0K/c4H/3Yul8WrZgs+UBxzSQzZ3BgZ2W1uOLMD53gslRY+XPul41JH0NX?=
+ =?us-ascii?Q?DLkLORlwQlxUcs7M28/W/oepLDn/WxPkKxYrvZOySnFf/Mfc?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d561d89b-09d1-4cb8-6ae7-08df5f7590d6
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 15:17:45.6864
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: v7thSSuuLaiu3y9ZoK+XgJNHGfE5hLLgqGH0L6n9HjQvCcoOvue0ssEocuKGon1o
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB8962
 X-Rspam-User:
-X-Rspamd-Queue-Id: BF8EA20019
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797866142-497184
-X-HE-Meta: U2FsdGVkX18MnlZy0vqDV4K6Y7UrrRMD0J24JVqM+qDcTV4pw5OKCrvEHu5JjbDHm8NyVwWavLdYRQ7y4Xk6vjeLjMTLfrqXGB2rHAVn8Y35Fon4b3fTjBR1e2uMBFGHc1t/SCbwNqo54o4F0Hcj/adTgKOd3VQpSOwPu1R4CSNJuS0ACjrsK3GF0Nhnnm1RvbGPox3HHHBX2/CBq6PXuyf+gySB7TxMeK/p/XxYxOQyQ3ZhY/kR2ChmGqyH6mPMjFl2KfesI6dSp6MbKNozeujao4U0Hz4qUQadOjx9vMaFJeEv1V1DHjOKLfg9NKszltXujI8baUMu7zIRraXDDv5JGT90GGxblRQdDNEVUzf1QFkz+nIReVKyPAyo45trWB6jeV9cxKriG9nzzgHwlP3ZPGJdeb6tUIz18coJjW41v2RTBwCbKGItRdgjhydKbyP6wOJf5V0D7nkDSnGqQisQ02k39WyOzBp+O7lU1Iz8ZhDD5HeJnYluBK0vpkWtkWzJ2aYfki/CbIOquaCE2sGyGjZB12cCU1UDi3wcrz7unWrbXS84mmLdKPtbL4ZazswI5/TR/6QYwHtriPNR2KEIM14KI5ot4TBZMQruMIXVtWzAW5tJxd/VYhl3bu/nt2SSVMrAXO8ulZeWyocmvnxi/BzRyPyCRmVZ9okYYPh662xKYgWQOdT04pVY/t1wK1ZWXzV9f+nR1H29VscPCQQeP/XgCWaV6IDu3rF6IAN3eN/mQ04hoPfrdTOBagq9wRAN/3beIKRbJiWjNsAy1bQUfIcejZj72bLX5V1DocylCWT+O14VIR7JU7hMROmAPKgVK0eXelARo6Kxo2nY2tsh5moZAsEVHz+v1/EHayvY/e4lMoyQnCw8VDr5JzmPtvnDLvqDI91c0+mvOZn1IqzZtz0pXuOzTfBrv5O0WZyLkaTI2psEH3BGeUWklt5lGl+QIplkL8QMZii3IuC
- vq0Bcy6H
- FQuMIXYb+aVeDo02v2l9Wx+yLp/0P4lHyKVk7Yh04RjLo+eAo2/Gr4dE4w8TIDUwRxHNj5Q+9X5GlH0M71Xn7ET4c40Jr3yWfGLJjHFyIIN+p2uBx+ZSJbApYf997yJirNT51XbnBbg432lHRYgKRM1k2p2T7I9G93wU+woyZJJvFjxDlB/0rKv5N0WjDfTUTT1n7uropSpROfqS5FQvVuVwUOqq7bX4hKTB71RdONVvW+m6XufwZzmu4Vd/uG2KlLUssEFZBU0Vu/WI0wR3qggT5oTJV570VKiO0Rm7u/K/rLQ42/Y9KQgIC3k8K7DqwWGB80eMEBBxYcBSFWlLpOIJLAI+1lcQAerq+KSFaD4KrFiOMUtW4Rgaerj3zeWuFsQd2nOOdrfAm8Bp3Go5u8rJy6sq3gmccHnom5/6lkM0uAyMkRZV38hx25D55406CXVN/ZJsEU7ILFLHx4vHgUoqapvJifuHIvprkFmlY8QmOSFYkMq9FDStzXJUMAUy+T4QWSoxDnRq2O0aTwWDezPD/G9PuoM2ML5Q/yH0ZAvMd9nGEMjRsO52OE7AeHd5yQAcaNYIrYjZwmLXiVE7Q/RvswlZC3VdmSQ48rGg+tiKuA9iyL7c3mbgygQc3nMtoc06mrINuHRc75ygNdzOvojRbyeE0bCjaPBscfF4sNtbu1IdUQv8uH4O/P+HDf79f1V57TnWSMEhAxzW3IaT2CvaiZBjBWBZovNIWsEJ0XQG6FLKcB33lxUer4sPMBAxskZ+6NYJk/reIQ+L+d81pQUIDjw/3ysMtw99s
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 1EC7C1A001E
+X-Stat-Signature: eay7mych4f4u4gpuymajzs8tyfigx7w1
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797866272-922812
+X-HE-Meta: U2FsdGVkX197Ycokh0Kn7WfbJHHTaF0iFXfpRV1ms1gZvHR+oTmSxpKRRArP88AO4zDeGGbdEIbsw4Df5EpxDzaAgDEYgo79dFaby7DRuEc/p5q9S1EPkoxxpd8AySBW+UYTFAu+NpTXCqehBo8fxVcTPCr+3yD/s3dpg7sDeHZCXNHZYniBSRKDC2ChSyJiPaO43OvCBdihVsRvBXv5DSjd0siG5mHuzx3M2o0nh6lrU8iy30e5Lv6PmR4XwI0CMMkQY8t9rqbEoLbtbyc4xBrPI63fwt0i0VCf1kWf8yL8yqRnFzG1g6HIvwsTDckFsISKDg9tAR6KTaMBXgkIpk3pKGFvBjxMK194Umu3Tv7kOeQ5iDkPeLGrwp+SGDpWaagpplEoK/qf0xRfkeiP9O8yOfUnHbzE5JEqncUg81tG5Th/MhROEI2tYzTKH3ZhqpWUO1VRYRe0vOtaVWNmSu66UKrFGoFbUoT1o8ytLNpcbie60mS8I61g1e6ul3Y/4wubs6Xn02gZNQZZqw87l16/2hxglthpPHPnVOyepTunNspishke+YUE0YqROVvJTAdbfRymIMRg4mAOoGtkK7d+9LRhbELyWCj9gN2YeF8AHfL3Ki5drvmUz3NMOy0TbabOJRR0sXqmbus+wZNBVxehiKXaVhuulWz8Svgxsr9wcliOf4vHxYG+9LXhoVzkChQ4yUdcKYrVeBsN1//gXevMkIxG4wk+Qkcj8WMV2a6i+CEFfSTGiS5Bdd5q1AdPMGkCaUp+ScliW2KTmHuP492oHbKoI9PihtpG1HjwacovJdcuo+Z91vJhWTmQmq3VFDkLF5qFHKK1/cynl5BwfC/6dbZJWPhCxqXHcD7uwKCEZJahmhve3lWQKmq0Gr5tg9IFptRuRLua0WlhvA4Yh1/BjBGRE4umTmJY9KKLyG5oYmlFn7QeGFm9Dnf5ac00ZpGA1oGGaC6NJlxq4MT
+ jxFGaePE
+ 9W3gesBoGnwjkS+C51JmFq6DblrnE67L2pJ7lD0uOJKQepXCfWQtoiPAAXmEx006uRROTzoypHXokvovbZ/vkr9kzgYKFXHvYQi08JWbWI3FOh0mS8OueKNYH+94IuYpj1Oj54bEL3ALgmcuYnIUATQj0MM45Yqn/z7eXtiQ4Qz9HX31g+DeduH/EqdlezAdoIDaU1MH/IY/ZBjBi1UMQlPD1X2manlq7rc1r0kEyqhfOZTMGNew9bV/2fhYWj6mLmZspMy4W8Ib/mzd61DLfg+1BrQY7W9rrMN4TnZkGA/cRHKPdgWPH8vQ2TyJpIJ+Kn8EB9FGC7n6JlncRyU4tU0zNE8p1UNyL50RnK3kWvrXbvP/GyXIJr5f2XjEMcjb742ntqS9X8XYqmjY6z2pc7A3ylkkyexZfkJmL1kWY65u2AsRhXRyivrVY0pI0mIcN3/FotMHcI+6sk1COW+eYpxbozqlwlCX87hgoPUZEfIFtYlAVgQEAZVnFzk/cvdfi/L36hofkAUFbA3h2ahOxU8uXPeG1ilg3mriI898tcTKeAJ9ntMObxy5uBKNz4+lgVRgWVsoUsIo7Uxx5X8giq2sMIsMXVHBBN0b+APn+Pc1mRolgRkU0gpe63YvzV+fUdXPEtwIgmuDGmSo+FUyt5/O+Vw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -146,204 +200,25 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 21, 2026 at 3:37=E2=80=AFAM Ravi Jonnalagadda
-<ravis.opensrc@gmail.com> wrote:
->
-> With the temporal goal tuner, the effective size quota only tells
-> whether a quota goal is met.  It does not tell how close the goal's
-> current value is to its target value.  User-space tools that adjust
-> goals at runtime need that to know whether a change has settled, and
-> the live current value of a DAMON-measured metric such as
-> node_eligible_mem_bp is not read back through sysfs;
-> goals/<G>/current_value only stages user_input values.
->
+On Mon, Dec 21, 2026 at 05:27:28PM +1100, Alexey Kardashevskiy wrote:
+> I'd add that there are two distinct cases for zeroing 1) hiding
+> secrets or 2) getting guaranteed zeroed memory. And 2) did not
+> really work but everyone knows to not trust __GFP_ZERO so we have
+> memset(0) right after conversions all over the place.
 
-Hi Ravi,
+What? That's not true at all. GFP_ZERO works in the kernel.
 
-> Add a tracepoint emitted for each quota-goal evaluation, carrying
-> context_idx, scheme_idx, goal_idx (matching sysfs goals/<G>), and the
-> goal's current_value.  The current value is the one used for the score,
-> after complement handling.  context_idx is zero, as for the other DAMOS
-> tracepoints.  The indices let user-space tools associate the value with
-> the goal configuration they supplied.
->
+When we have an proper allocator API For shared memory places will use
+it with GFP_ZERO and it better return 0'd memory back. We can hide any
+arch optimizations here about how many zeroings are required inside
+the allocation. For now we should zero during allocation and zero
+after set_memory_decrypted in common code. Does TDX require zeroing
+after set_memory_encrypted too? Or is it safe to read from that kind
+of memory?
 
-Keeping this consistent with damos_esz and damos_before_apply
-makes sense to me. Thanks for addressing my comments on v1.
+DMA API as well, I didn't look at what Catalin was pointing at, but
+the end result better be that GFP_ZERO to the DMA API gives back
+zero'd memory too.
 
-Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-
-> Document the tracepoint in the usage guide,
-> including its fields and current_value units.
->
-> Suggested-by: SJ Park <sj@kernel.org>
-> Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-> ---
-> Changes from v2:
-> - Drop metric, target_value, nid and memcg_id. Keep the
->   context, scheme and goal indices and current_value; users
->   know the dropped values from their settings.
-> - Use trace_call__damos_quota_goal() under the enabled check,
->   as Steven Rostedt suggested.
-> - Drop the redundant comment and wrap TP_printk.
->  Documentation/admin-guide/mm/damon/usage.rst | 37 +++++++++++++++++---
->  include/trace/events/damon.h                 | 26 ++++++++++++++
->  mm/damon/core.c                              | 19 ++++++++++
->  3 files changed, 77 insertions(+), 5 deletions(-)
->
-> diff --git a/Documentation/admin-guide/mm/damon/usage.rst b/Documentation=
-/admin-guide/mm/damon/usage.rst
-> index 3258139dc1a9..7a906c3d28b5 100644
-> --- a/Documentation/admin-guide/mm/damon/usage.rst
-> +++ b/Documentation/admin-guide/mm/damon/usage.rst
-> @@ -1077,8 +1077,9 @@ Tracepoints for Monitoring Results
->  Users can get the monitoring results via the :ref:`tried_regions
->  <sysfs_schemes_tried_regions>`.  The interface is useful for getting a
->  snapshot, but it could be inefficient for fully recording all the monito=
-ring
-> -results.  For the purpose, two trace points, namely ``damon:damon_aggreg=
-ated``
-> -and ``damon:damos_before_apply``, are provided.  ``damon:damon_aggregate=
-d``
-> +results.  For the purpose, trace points such as
-> +``damon:damon_aggregated`` and ``damon:damos_before_apply`` are
-> +provided.  ``damon:damon_aggregated``
->  provides the whole monitoring results, while ``damon:damos_before_apply`=
-`
->  provides the monitoring results for regions that each DAMON-based Operat=
-ion
->  Scheme (:ref:`DAMOS <damon_design_damos>`) is gonna be applied.  Hence,
-> @@ -1091,9 +1092,7 @@ While the monitoring is turned on, you could record=
- the tracepoint events and
->  show results using tracepoint supporting tools like ``perf``.  For examp=
-le::
->
->      # echo on > kdamonds/0/state
-> -    # perf record -e damon:damon_aggregated &
-> -    # sleep 5
-> -    # kill -9 $(pidof perf)
-> +    # perf record -a -e damon:damon_aggregated -- sleep 5
->      # echo off > kdamonds/0/state
->      # perf script
->      kdamond.0 46568 [027] 79357.842179: damon:damon_aggregated: target_i=
-d=3D0 nr_regions=3D11 122509119488-135708762112: 0 864
-> @@ -1123,3 +1122,31 @@ fields are as usual.  It shows the index of the DA=
-MON context (``ctx_idx=3DX``)
->  of the scheme in the list of the contexts of the context's kdamond, the =
-index
->  of the scheme (``scheme_idx=3DX``) in the list of the schemes of the con=
-text, in
->  addition to the output of ``damon_aggregated`` tracepoint.
-> +
-> +Another tracepoint, ``damon:damos_quota_goal``, reports quota
-> +goal evaluation for schemes with automatic quota tuning
-> +goals. It is emitted once per goal each time the scheme's
-> +quota score is evaluated, for example::
-> +
-> +    # perf record -a -e damon:damos_quota_goal -- sleep 5
-> +    # perf script
-> +    kdamond.0 46568 [027] 79357.842179: damon:damos_quota_goal: ctx_idx=
-=3D0 scheme_idx=3D0 goal_idx=3D0 current_value=3D5731
-> +    [...]
-> +
-> +``ctx_idx`` is the index of the DAMON context (currently
-> +always 0), ``scheme_idx`` is the index of the scheme in the
-> +context, and ``goal_idx`` is the index of the goal in the
-> +scheme, matching the ``goals/<G>`` sysfs directory the goal
-> +was configured through. ``current_value`` is the goal's
-> +current value as used for the score, after complement
-> +handling, in the units of the goal's metric: basis points
-> +for the ``*_bp`` metrics, microseconds for
-> +``some_mem_psi_us``, and the user-supplied unit for
-> +``user_input``. Comparing ``current_value`` with the
-> +goal's configured ``target_value`` over time shows how
-> +close the goal is to its target and whether a runtime
-> +change to the goal has settled, which the effective quota
-> +alone does not show. In particular, the live current value
-> +of a DAMON-measured metric such as ``node_eligible_mem_bp``
-> +is not read back through sysfs; ``goals/<G>/current_value``
-> +only stages ``user_input`` values.
-> diff --git a/include/trace/events/damon.h b/include/trace/events/damon.h
-> index 4dfc9467ea4b..adaea64f647c 100644
-> --- a/include/trace/events/damon.h
-> +++ b/include/trace/events/damon.h
-> @@ -74,6 +74,32 @@ TRACE_EVENT(damos_esz,
->                         __entry->esz)
->  );
->
-> +TRACE_EVENT(damos_quota_goal,
-> +
-> +       TP_PROTO(unsigned int context_idx, unsigned int scheme_idx,
-> +               unsigned int goal_idx, unsigned long current_value),
-> +
-> +       TP_ARGS(context_idx, scheme_idx, goal_idx, current_value),
-> +
-> +       TP_STRUCT__entry(
-> +               __field(unsigned int, context_idx)
-> +               __field(unsigned int, scheme_idx)
-> +               __field(unsigned int, goal_idx)
-> +               __field(unsigned long, current_value)
-> +       ),
-> +
-> +       TP_fast_assign(
-> +               __entry->context_idx =3D context_idx;
-> +               __entry->scheme_idx =3D scheme_idx;
-> +               __entry->goal_idx =3D goal_idx;
-> +               __entry->current_value =3D current_value;
-> +       ),
-> +
-> +       TP_printk("ctx_idx=3D%u scheme_idx=3D%u goal_idx=3D%u current_val=
-ue=3D%lu",
-> +                       __entry->context_idx, __entry->scheme_idx,
-> +                       __entry->goal_idx, __entry->current_value)
-> +);
-> +
->  TRACE_EVENT_CONDITION(damos_before_apply,
->
->         TP_PROTO(unsigned int context_idx, unsigned int scheme_idx,
-> diff --git a/mm/damon/core.c b/mm/damon/core.c
-> index 5077eaf32a34..120a91fda46f 100644
-> --- a/mm/damon/core.c
-> +++ b/mm/damon/core.c
-> @@ -3906,19 +3906,38 @@ static void damos_set_quota_goal_current_value(st=
-ruct damon_ctx *c,
->                 goal->current_value =3D 0;
->  }
->
-> +static void damos_trace_quota_goal(struct damon_ctx *c, struct damos *s,
-> +               unsigned int goal_idx, struct damos_quota_goal *goal)
-> +{
-> +       unsigned int cidx =3D 0, sidx =3D 0;
-> +       struct damos *siter;
-> +
-> +       damon_for_each_scheme(siter, c) {
-> +               if (siter =3D=3D s)
-> +                       break;
-> +               sidx++;
-> +       }
-> +       trace_call__damos_quota_goal(cidx, sidx, goal_idx,
-> +                       goal->current_value);
-> +}
-> +
->  /* Return the highest score since it makes schemes least aggressive */
->  static unsigned long damos_quota_score(struct damon_ctx *c, struct damos=
- *s)
->  {
->         struct damos_quota_goal *goal;
->         struct damos_quota *quota =3D &s->quota;
->         unsigned long highest_score =3D 0;
-> +       unsigned int goal_idx =3D 0;
->
->         damos_for_each_quota_goal(goal, quota) {
->                 damos_set_quota_goal_current_value(c, s, goal);
-> +               if (trace_damos_quota_goal_enabled())
-> +                       damos_trace_quota_goal(c, s, goal_idx, goal);
->                 highest_score =3D max(highest_score,
->                                 damos_ratio_bp_uncapped(
->                                         goal->current_value,
->                                         goal->target_value));
-> +               goal_idx++;
->         }
->
->         return highest_score;
+Jason
 
