@@ -1,176 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 215FB606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 20:40:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9B0F7606A31A
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 21:05:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=MLN+Y9xx
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vl4MH+pl
 Received: by kanga.kvack.org (Postfix)
-	id 46EDD6B05B1; Mon, 21 Dec 2026 15:40:34 -0500 (EST)
+	id 36F126B05B2; Mon, 21 Dec 2026 16:05:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4473A6B05B2; Mon, 21 Dec 2026 15:40:34 -0500 (EST)
+	id 31F666B05B3; Mon, 21 Dec 2026 16:05:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 338E06B05B3; Mon, 21 Dec 2026 15:40:34 -0500 (EST)
+	id 20DE96B05B4; Mon, 21 Dec 2026 16:05:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id E957E6B05B1
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:40:33 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 1DEAAC1567
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 20:40:33 +0000 (UTC)
-X-FDA: 85569158346.13.8E72107
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010045.outbound.protection.outlook.com [52.101.85.45])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 2C3BE120006
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 20:40:29 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=nvidia.com header.s=selector2 header.b=MLN+Y9xx;
-	spf=pass (imf29.hostedemail.com: domain of balbirs@nvidia.com designates 52.101.85.45 as permitted sender) smtp.mailfrom=balbirs@nvidia.com;
-	dmarc=pass (policy=reject) header.from=nvidia.com;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797885630;
-	b=NxPcr2H6bAFNQTMmJvy1nvchya884Mdxz/Kfv47JMjDkVq8VFkzOXtmStJRWf+IEW77kUT
-	eaFXHNYUCaNZ+vIFxaJu8VhBk3viduWKL6ddmV+Greg/axb+N33kk9NdxhRamYO0FggvJY
-	biJfjHVhswWDx1tNtAWKuak+Hcaam+4=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797885630;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id D9C496B05B2
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 16:05:40 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id A9F201216A8
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:05:38 +0000 (UTC)
+X-FDA: 85569221556.24.882376C
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf31.hostedemail.com (Postfix) with ESMTP id D166D20013
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:05:36 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=vl4MH+pl;
+	dmarc=none;
+	spf=pass (imf31.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797887137;
+	b=CSbmmNmzfhyBN0FqYsO6Dgh/LsXkexBX8QFR8VrtxIfXNQiFqgY6LYuU1H5RJHfAo6PkSW
+	FCbia9U/Z4ikiTRLAp+Ydu7enHl6L51E1Jae35yxEsO20V/SeN9k66CEpoAHFPj6JQK/WA
+	pb914rPpsD6s86U39sUm24wk4Th3SP8=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797887137;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6aNKsPptm/XFT0Y/G7VKu/7kqktQZ3xF9isSjSsnLJE=;
-	b=Rzs3KFd4RPgNJwhjHJ9qTcFlo3tUFRc9pEwNuDhxYryA1YR+y/RguucY0FCLdiZGm0pXpA
-	/erstfD/ksb3DNGb6vbOqAXgzjqjQgKuiLQn0e3KpaEJX9TtGj3anoxhrJ5rNAeFXq5kMI
-	zyUyz8vakE4hG0yTqXAZGvJ76NuHUgQ=
-ARC-Authentication-Results: i=2;
-	imf29.hostedemail.com;
-	dkim=pass header.d=nvidia.com header.s=selector2 header.b=MLN+Y9xx;
-	spf=pass (imf29.hostedemail.com: domain of balbirs@nvidia.com designates 52.101.85.45 as permitted sender) smtp.mailfrom=balbirs@nvidia.com;
-	dmarc=pass (policy=reject) header.from=nvidia.com;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1")
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xhR1XtMJPzLJX8SwQ2R2nIiMQoqJsc/5/ZSMvyTM04sdnPYg6BZQCqr/5rkpcvbNyWIfoQ1wWHCfPVYHxPxbWF0myhWBkqrbiPkX5cSQhznV0NdfdHBzTzhgUxCdPZgw26mD6N3y8YUiiAkVhZwrMReZtkG954ESR146nu2hU4gdyIqTSu1WXnlvblks45FQP3uBCXYMq9014l4NpNJRvD4JUQ4E1rdzrttByj0Ql8Dn85QLsp0o+8Jk+UrZVXpsnshkDMjMzdnEIlt+BfrZcxvJMQYMsGlhS+NZDzdy+x3pNwyNBCcIedCPPpmggtpWVKtmWtteCXOixXUMx96yvw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6aNKsPptm/XFT0Y/G7VKu/7kqktQZ3xF9isSjSsnLJE=;
- b=GWDmYkOVzWFVWkC4alvUP5HLp0IMTU35nZL5u04q6BZ7q/sF8WGyqOG356/8befEYnaJ0qhkR5wCR0w2PRsO15TlEjdVqFSMD+Tzs87a5FI1BYtP318KajshCwOzbuyK/ALyK6IUxM8Ck9c5S1ph1QKuGjsKTMdoCniheK2BUvjh6zmvalqvCdBSpt/4Dh+kLFxoKaFPByNjSk8pE1UUok6q+CRyVJ2fGJyx9XfQAQ2fTQPbFZ0Xoe2RwvFcvZ8cJuR0RGUhTbkBgTTNbWc4RiGXUxUOP1YWjxJnofgb80DUisZKx93czcTkROzTTz92HQ3Fziq6RnPzymWRJoIfQA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6aNKsPptm/XFT0Y/G7VKu/7kqktQZ3xF9isSjSsnLJE=;
- b=MLN+Y9xxF2HdUseTTjC/RRWS5lRayTTRZ1kP+GtTR5ky9/VW82lakhF1Ri1HNQK4qmZeNRDZLD9imdpqenAA9sO6JccQ+QAOkWBbzRSu6BQnm/Dq7ytV8MTG0iKMtyv4NnIuTDlUksvq0u/vH/+00PxHtr/AxCSTb55QGEFcG2+t1z6pQSCgLyu1kVNqo43Rn8ASOnS8B9XHyUbhcfQG57VQXko5ovk2DgywBWUg/3ounkFj18QzQEt5k/bjGKsD1bxwzb9ULY4UPpNVGQVKAKrbI67H0redbfzLhkzb+Pc1tGJEXm1vPWN26AHBN8BZzOi0M3vnGGYQ+3Tc81zSkA==
-Received: from CH3PR12MB9730.namprd12.prod.outlook.com (2603:10b6:610:253::9)
- by PH7PR12MB8426.namprd12.prod.outlook.com (2603:10b6:510:241::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 20:40:25 +0000
-Received: from CH3PR12MB9730.namprd12.prod.outlook.com
- ([fe80::843d:c1f0:b2ed:4128]) by CH3PR12MB9730.namprd12.prod.outlook.com
- ([fe80::843d:c1f0:b2ed:4128%3]) with mapi id 15.21.0731.009; Mon, 21 Dec 2026
- 20:40:25 +0000
-Message-ID: <4ae2908a-4299-4683-b9ea-3957e7f66c8e@nvidia.com>
-Date: Tue, 22 Dec 2026 07:40:17 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/migrate_device: skip migration when dst is compound
- and src is not
-To: pavee.zheng@gmail.com, Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>
-Cc: Alistair Popple <apopple@nvidia.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
-References: <20261217-patch-fix-mm-migrate-device-compound-mismatch-v1-1-c1782910e1e7@gmail.com>
-Content-Language: en-US
-From: Balbir Singh <balbirs@nvidia.com>
-In-Reply-To: <20261217-patch-fix-mm-migrate-device-compound-mismatch-v1-1-c1782910e1e7@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: ME3P282CA0136.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:220:1c4::14) To CH3PR12MB9730.namprd12.prod.outlook.com
- (2603:10b6:610:253::9)
+	bh=WAFCV7ow6siyNDlSlg4y+g1sHCPCM8NIoD6pGCw6kH8=;
+	b=lwBbpKF8lzvtAxtIOAKKWezr/n82gxx51ZCdUqxpNeX/76/bWGAnlbvvXn9D2CqvGV+WuH
+	TVn7YepYs8Oa7Jg/vDA9QHvQ7CedqxNzOgOWMgbbAjt+RjtMzowkTX8ilzVXPZnDDSAYEw
+	R2iB8Qkn/8iUwt4emfp12/D/B8LtaFc=
+ARC-Authentication-Results: i=1;
+	imf31.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=vl4MH+pl;
+	dmarc=none;
+	spf=pass (imf31.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id EA55A60D3A;
+	Mon, 21 Dec 2026 21:05:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EB741F000D9;
+	Mon, 21 Dec 2026 21:05:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797887135;
+	bh=WAFCV7ow6siyNDlSlg4y+g1sHCPCM8NIoD6pGCw6kH8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=vl4MH+plqYUeCxbMsOdCKAFwfOrc/olzi1IwEoYp2sMfEuQltei/ci4APBYVJCLKj
+	 AN6Ov5nCE0/Gzy/j+o0NlBZcZ1CegeN6yj9wfArSvcWue5Z6z9NQb8omrFbyygEDZP
+	 RDVace5KaF2k4Jy8YwAZWf3YzoRAsq1vbnQwnuoY=
+Date: Mon, 21 Dec 2026 13:05:34 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Julian Sun <sunjunchao@bytedance.com>
+Cc: David Hildenbrand <david@kernel.org>, Tejun Heo <tj@kernel.org>, Jan
+ Kara <jack@suse.cz>, Jens Axboe <axboe@kernel.dk>, Johannes Weiner
+ <hannes@cmpxchg.org>, Shakeel Butt <shakeel.butt@linux.dev>,
+ "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka
+ <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko
+ <mhocko@suse.com>, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+ cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] backing-dev: convert cgwb_release_mutex to
+ rw_semaphore
+Message-Id: <20261221130534.5d259c40dee0122287bbc72f@linux-foundation.org>
+In-Reply-To: <e413d2fe-61e9-4a97-a215-03104b05f3c9@bytedance.com>
+References: <20261220114842.3175722-1-sunjunchao@bytedance.com>
+	<20261220214435.0564bd1652dcc1aeb64eb2c8@linux-foundation.org>
+	<e413d2fe-61e9-4a97-a215-03104b05f3c9@bytedance.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH3PR12MB9730:EE_|PH7PR12MB8426:EE_
-X-MS-Office365-Filtering-Correlation-Id: b09808a9-52fb-477c-092e-08df5fa2a427
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|6133799003|22082099003|18002099003|10067099003|261009223027099003|261021121427099003|261026121527099003|261022105027099003|261102123227099003|261028144727099003|261026140227099003|5023799004|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	KZ3Sm7J0vjAkkgVE//KYQWl+dgv1em+BfIQvKRoPMyA+QP1d0H/tf99n3PjxK4gjJUhngppl5DnKFFCZUa2eDGxH4Se49QhMc3eEWmzoJ7fImFgKKhNRqRg9n1HHWWUjYJUd7dSIXHM1xIxSe0FQb4F0GUIaB8vYPnuJf9QsBgQ8t69r58iJB80kvYgeJYrvW17fYA72MbgXOAei6eLYV2oSvNzoBS1uE1LxdJQ7IFmk3XyI6HpwZMrZF8L3HYU2/10yiGf7WcVTrBFS0W7aFJAo/HN2Ba3A48ODl9nTqSzK4YjyY529ErgwjD8RJXtJFAIfblAnzEYaZ+FvcsOYK1UHc+QyyNsD8MI4dNTLUmMoSIbyLtLJhZ0prST7J+SJOAhiEupPn6p+PaO6f1rTuYBQ1nSoUPWtpIzX3RkdJ22NSjQP155iZS3xzwC7PCcP4NMJz0JvwkQ1Xhe5oNjJVRNYTiMquNrYhGvVM0raSk/1zwYVERCIBQWyPWUPE6MAtJP0Jxge/gshUDwzr2EPHkVoN1+vkFea70SrxvGHJhcdrce+iBObjz6/1649dOkQQWSzwXVNawJt4TNARtZHMIs9fAU2j4Y30iIqOUkt202j0FhxmKgU+d8x4TvBaiSYJZR4iwfGXaaMPiJEctus5w6Pa5Vl+krgi7CsA8XvipI=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR12MB9730.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(6133799003)(22082099003)(18002099003)(10067099003)(261009223027099003)(261021121427099003)(261026121527099003)(261022105027099003)(261102123227099003)(261028144727099003)(261026140227099003)(5023799004)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?OWQvd2thL2hvSUwyYlhtRWpwSXJPZ0pESW1iOGxzTG5hTHdxMWpkWVc2bGxG?=
- =?utf-8?B?aERrWmhIVWtVbWxobGdrMnFJT1RYdWNrNE8vT3ZhbHJHbmRFYzMrbUxSdFF1?=
- =?utf-8?B?SDduUUZKTFlTY2hLdkYyT3FtQUJrL0o1Nk1QU0V0SC9BWmRleFZKVkt3WW85?=
- =?utf-8?B?YmZwTk8vQXpPMTBldC9CQWpXbEV1LzZ0UEgrenZTdTUrS3VzcUIyV0FpeUli?=
- =?utf-8?B?aXdnallYTThPN2hWQXdiUmlXUWdUZGRZYjdZeG51NENkUEt4dmlGUTlLMU5C?=
- =?utf-8?B?WVdocmdCVzEydW1oaHFKeGd1MCtaVmh1K0VrVVFhQTNFL1Y0QzcxcEVuWVlO?=
- =?utf-8?B?UmpnR1pGTHEzNzdzSUVmREdqVW9YUGRnbEtNYVl5U2NwRTd3QzFzUGwyU3JL?=
- =?utf-8?B?Q0orRjh1bUFRKzh2Y1pIems2UTJDVzlhMUpaMVczSzArQ3BzdXpTd0dZNURj?=
- =?utf-8?B?N21tbVArcC9JbytNckJSdnhyR1NwcWE4NmpCWUlrT2F6THF4VUVLMWFhUzZD?=
- =?utf-8?B?d2J4T0d6S2ZudG0xZDRVMk03d05DWkpkTTVNZXVaLy9aLzRUNzREZXJHT21r?=
- =?utf-8?B?d01mY1QyZFpROVNqNlNRY1ZEUGpoMExvZUNTZE1IVksvclRFaFZRK2sxUit1?=
- =?utf-8?B?K0ptdDV2NXdXVjh3WmNYdnZNanI0QUEraStoQmw2bEtvTGcvNTNBUUJVUjRK?=
- =?utf-8?B?cG1oSEw2RWgrb2pKUEdHYzRDY0hWVUdSZE45bVBrakVnN29RNktsNHJBUVpt?=
- =?utf-8?B?MWpOSzRRZXZUUkN2YXBFMFd3RlA5NUpnaUlZV2YzSzZWcUVJcmhQY2FIVkNY?=
- =?utf-8?B?WWE1alhwM2liSjFCSHdWajkxLzUyb3hMVDZ2NWFXLzI5MlhtZlBPY3hmaFFF?=
- =?utf-8?B?eG9kOWFud1N4SHk5czBBTFdjR1pVc2JtWk1Ya1VWSGRvUWN0bXYvZ3ZmZ0Jq?=
- =?utf-8?B?QU55T0E2V0plREp3VUtleFc0WFd4OFZyRGVwTklqb3pHTzVTSTQ1QzZwU2xr?=
- =?utf-8?B?V0x0VVBQMVRVSEU3YmRGVmgxNmdmcUxRcVRyc2duK0dteTBTYnMxOVkrdG1F?=
- =?utf-8?B?TjNGalFLZlIvYzJucVMyQ3YrYnlrNlVEKzZzeUtvRVp6QnpvdFBjZDAwZnJw?=
- =?utf-8?B?Vml6Z0tVM2NDVFkxY0xjRi95Wkp1c0tDS0pxUFIrTFh0ZnpjVkdYOVN2aG1V?=
- =?utf-8?B?ZnB0L250UmR6MlZ5b2pJcXB0SVhXNGNKaCtBQktiblhYUGxvY1pDUEhGUGxY?=
- =?utf-8?B?d043UUU4VnBodEd6S0FyTHpvZFlCdUNpa3dkMWRud1VlWHlSL1BwMFh3UFR1?=
- =?utf-8?B?bEE2YlEwMmxGWmh3WE5nOUlKNnV5czdRS2QwdlZNNW1yVlRkbGNuNDZxeVVx?=
- =?utf-8?B?bTA5L0o1OHlCTHk4bk1MemRTb1pqLzdEZ01jOUZ6NVBPdWdRbzJBRk05UUlw?=
- =?utf-8?B?aUpMREhrL3JlSTMyVUkzWTZMUE5XemlqUTdQTENNWTc1eXZFNE5yZTFuM1N1?=
- =?utf-8?B?dEh6YXViL3M0cGo1dVBJQ3g2THI5bVJ3MlY5UlUwemVSV3poUzd2bVR6Tktv?=
- =?utf-8?B?aldBbVVCbm9VR3JlWEI1ZVJKTEw2UFB1VWI2N2FaOG02bkdsZW1aZ3JIMjlz?=
- =?utf-8?B?QVZERjhDWHl4Zk85UkIvMThrVkxNWUJiRGlRUksxRTcxdXgzS0lEYzc5NERL?=
- =?utf-8?B?RG5rZmhwaE81U2NZSy9GUkN1T0dDWmRzUmtwZjJhS3c2TWFPU2JtWURsSFlP?=
- =?utf-8?B?MFFOQnI3RkNUNUZ0UHFLWkpMSGdhZFkydTNTOGQ1TUdDMHN6amJwL1FLYkRJ?=
- =?utf-8?B?WXpHRE1JRDhieStHV1N2TDM5WktNYjBIVis0Tk14SnZ2WVEwUWs2dkVnc3hX?=
- =?utf-8?B?YXVybUZSbkEySG42MXVCYmkybkpwdlcrSU94c0xTa01qL0ViSTBKQm5RczNE?=
- =?utf-8?B?T25XOW1MWUlqMXJBaUtiRkE4ejF4R0xUbmRNdkxJVHQ1QW5kSVNUQVBXbW1P?=
- =?utf-8?B?RHRmZkliQ0pmbG5EdUoxYUFhZG1CVVFBaUo0ZHozMlZDSHR2THZ0QjY4TVpr?=
- =?utf-8?B?Nllpc0pCOXpWTHpINW00dXY3VURhN3ZuVWhicEozemVkMHl0U3ZWUUtmM0s0?=
- =?utf-8?B?WjN3czhqNXd0L0paMEdZSDRxd3RkQUN6Vm9tRWlqNjA4MFJqZ1JYSFZXUTJ5?=
- =?utf-8?B?aU1kTW1HWlpFc0VKRVZFeXN1TW5sQmQwM2pFQldseEZ3U0JtMHRnaTBTM29i?=
- =?utf-8?B?SnErekYwQWxnK0RyV1czVUwxcXUrZHgwUG9SOVgzMFJsa1IyM2dqT0lVYys2?=
- =?utf-8?B?aG84YXBLNnFvTVZLWjQwdTVVejhYSU0wNCtIU0s0dnJ1aGdvRXRiZz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b09808a9-52fb-477c-092e-08df5fa2a427
-X-MS-Exchange-CrossTenant-AuthSource: CH3PR12MB9730.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 20:40:25.6146
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: aeGb+8iRpZF1j2RMjW38iJgFimYSPSwJKjWakPilfzAQoOI8O5xCOF9cN+k8TpndGDVCRTqcuZ9PVypenqVHFg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB8426
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 2C3BE120006
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: pa8yzafma4ia6hst77chehqdxpgxnczb
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1797885629-275793
-X-HE-Meta: U2FsdGVkX1852rJ9BfuocWTyhKRUG10LVIjcuVPL/DNlNVHhULUYNf8cuVKBdJICmLj8Ax0rjCLtT99dJU3nxGVq4RWKlA+zgVC4/gK0nJURUHKeZUyfVr4NUNWGCRsJnOHrX8piqXYVnrjm9fKTKqjYTDFIBeVUxNkq1cG+Z8I7tIlpbGlMCBi37Dmm+R0mrLuZ3raAWRRsMutcW+3xMYGJ+kkWjyMKwmOWQ7uapcttRMOn0lmPdtcxWUmOMReZt69rqsxB//xXoDWbxPQtaB0SL29ebg39Loglbfi785T02tGitH+wChflND6GFljNob/6IF+LAtC/SZ2aZQxV2G8cPZEKLiVRNOSCdRzlraNLQfVLe0+PlCLCo+nBPi9RyagM6rE7aksHUxO4clVejJaIY5jiXFKQmk7D7g86x12/owmf5rwebNoocvILOM2jaXUFwMTsG2zo7zNsphT/btlvyKHCR9nsunO9xGxVaeeayL6HdoMZ5YfFT0Rea9xPdM/0t7Y8DdlmpyFYYGcAuBa3J5sah/yjPYF6/Mht3thpwa+XFQNrjj4YOWHLfBUluq5oQAO5HKv+pGD2DTJxwANYkQxDRa8crhOOntWIfWwjCN8XROssO4+9DfPdNDFtJCUaRw4sC6+RJwb0z5J/KX4VKOR09+jgAhLNuHp51ZoXGZjSeKesf6p04EW3Ak8SKfaO08gzKHlxl8Es93L2TuGAWX3EuUP2AUw7NyMWcRxZyI63gdWOgnZkFQafmfA6MGoRmUlGgQlbzs5YWqlTNX2F6WrukyBlCH6oThRsfPKXKdtXtreyV4xgOOFN/NpMC0qngb0LEopcykmcCBTnZhvq/VC7w+uin46mP7I9oalMjeGZRVjuZt1gfFza6NwS+xaJN2ZR30FJNE4eGOvXtLnTHRA7xM/xe79lX8pfoimEhr5vgaxH3gjIxpQIc+7p6RixAK+2wI3D7hLWaaH
- 7G17GNQD
- 2s1BW6++2l8dOEOs053sa1p0kJtqHJSL4lnUyUITDnb58a+nxS3pu1WiYhMaQi1yjRGpHp4cbWAm4pMv0oCoUVpQR9HrffGEHBbaMPF6vbj0WZEUR0xbCGCJQBV72R1j4pUS5CEarteYIXqaPvVPAB4+OCHs8ARP03SQ2tF3kuThFrVjpmVKWIbGTOsU8pgFMbG6uMBVG0SNyjJK47q511VASNhxb48tqAXfIEdgNsDyJS2xM+5GFHvDHE0H0MgWv5Ptqo33CmJM9l77vgOnPdYlj4kPZs53eRmzUdkXQgqSrsPUhKdSy3xiTzeFRx15WtuxjtPLWNE8hTgeM0KEr67pCfVQ/3h+baDZCwSo3fgRGfvZJ7ft5DMjd4U1M3odMDSK6KWfcdv6GPnbOPbQbo45BH79dmZIpeEsOeBZxUsZljt9m0IiI7NkJz81/yP6Hpej3ycbN01tCRQ28JkWFAk03WHfuZvPthmWOqDq/OEBW7+G/kbzEuyUAG9J3IBN/DbTm1pLyIdsHDLvGk5Tj4AmneE/K8UbeiBh0pwRyrEbvNO6lCCmmeYejEyG56FF5jmIFepp1VHfMQcJcTWkMILr8hwO0EdTILnSCEN7fuM+yaOXe4Xh3Pz1i76SmAdclXJQICAKckaXsuxLEV+ciOVTwiPl9PhQKRVq+0n7Z8GrCymnRJQzcIpK8ZRLgzpXUWl4SlemkY1XusrVHOm2winAvKo7YQMqpDPXs7nfsb6KZ8CJDwTuvm4oNcVCF/3zTvEiuV9gsFf0A2Asm2e/N0gAWU36BgoZSm5TRj/ul9zT4ZGEzaRz/tK8DSwXP/tlfIRn+k7Qzl1/Q1WcZ8JkIfJi3A5qYav+2K302BJiDBrwNPG0RfT/rToGis/Lbm1vsActJuEmU5xRQJay5g7tE4lr7KYBQwx+94qcWKDU4AOtThCA=
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: dd1tzjzdpnpmowayw9ksc157nd9zx3ho
+X-Rspamd-Queue-Id: D166D20013
+X-HE-Tag: 1797887136-620393
+X-HE-Meta: U2FsdGVkX1/VLG4E9xN10Zz+RPrlOhhln0DLliuXaLvadAWRWQt0bChef3CbQt95CEuJu+9naSvWVluwa6XREw8h1Vz8JZ5/RNkEpKm69uHjqe8WNtT7UUXLn/aNzMalN01lJejCtD8bj08hmpqDWm6lhJ6/6UWW/BBARXsyLGHbfzjyhMoOg29mZAjDktQyIBddWSxe7f8kSNDuIDy2gQ43K23Fh+A6AlYdSOvm+D/8YD+7Qx1fq58yBCeEl8Piuvz9Z2PSFQzSwewsLqzEsqhjjrOQrirIYwMieVmH7469tQySLbBra5jJiaJHmQ5O5MO9t/sXGyScYuky1R0shyfux+/P8bYMTl374/ZKYpvRCGakSqilkfGETaWgnjXsrKYOPdBmUy4vVrGOuS76UrW50sNU7CgsndpaAdxKc44VZ7DpKEWz7lEqma+JpTD+zr7ang+1vJWWYFEKd29xHSfLvGT7+HQr8j+LTlTo/1DcZKSGZE7SzdM5+ZcJxfHCR+90j2LEyYXbZkozoGp9M/KMN1FvQyFX2PL87UPmMTsNWdTmee8qpn97QWrfQuagEV3f0X/qWEllO/dJU2bH8ErhYyZlx4R65skWn1FCaEHzc5bQVt/DNhc4ScLdYPYTI6a8GcRLbjAJL87ctyirv6s/UUxfoPqR4690a8u3jOoTb1kT/ged+lFEehtm/VgrNvHCevxLkX2MOrbbjkHe86F6+ajh8Df6DTJuzYqWv8d99ttAAQNvw1IH9MvDQAMbuzhAQ4/P5sByH5/P6DrLD7H8kQb3KKmf3E+ltzRXiB9MV834U8BISjh52XUTCGj0LufpWfoGjDzJjeyAxd3EqTD0a8uMpWOq2gue8QQQBdiI2D/vcsfh/1WIcTcrh60DmiNkLqXVPocqQZt44KlvDukxNNJ8cpsDTdKFQ9T8pTcorfkiZTANjCHhhCApOttLQpvS9vU0XmAe3Uk88I+
+ xMXNhTm1
+ xeqtlCMV3pJGM+9I9ayKY1sPznGt9MijDZ4TZ7Qc8J6jr4y3gTiKcVqO0pEdca1Jn4ujNZKkc0HJqQTcpz8Z8wQzPmO0fxCorXzDkivxUzvmekYwoYRtPcmTne3q4L0vSljNkt/ZOgoCBRHBl93SxnyenwhO8rFTCpvQ3sIf6tZJO1Vq1jq0SAcSskZ17u030db8L5Uw6YHiQ2edWciTCPWQWSNABCdMDOm9Gw9KPE75T7FLSCazv8YCozXAUXXHkgFxVe2Jfxa9m6Es1q4UHSCLY3ovS+T0uAI1fG4nHu0Rshx1PEqVAf8ozrLuABNos1MTLtKmCi5EYulh22Hlhp1zy13iqULTqP1BBG1wn4tZusC9CuJ5W52i+J4GgOCRdkU4R4V2EFsUYV5Gp4JHidM1Cjt9NcnrGayEO+HIzyBw/OmKFndxv3sMjiw3zHVAW2ZtpHlMc0zrbJ+CkMeHsiO/lWdZoqbS2ORXXg4VLhEykkj2eDVu6mJztkdaBe4VRGbPbdnib95AqUYOFFHuS90eWJStMl0f8nV1PQ2F8mf4g/lIbJO9kwK1Gr37trA8Rtm5uNGpYt/Rv3kE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -179,74 +100,380 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/18/26 1:32 AM, Pavee Zheng via B4 Relay wrote:
-> From: Pavee Zheng <pavee.zheng@gmail.com>
-> 
-> When __migrate_device_pages() sees a destination entry with
-> MIGRATE_PFN_COMPOUND set and a source entry without it, it clears
-> MIGRATE_PFN_MIGRATE to abort migration of that entry, but does not
-> jump to the next label.
-> 
-> Execution therefore falls through to folio_migrate_mapping() and
-> folio_migrate_flags() with an order-0 source folio and a compound
-> destination folio. With CONFIG_MEMCG and CONFIG_DEBUG_VM enabled,
-> mem_cgroup_migrate() triggers
-> VM_BUG_ON_FOLIO(folio_nr_pages(old) != folio_nr_pages(new), new).
-> Otherwise, folio_migrate_mapping() copies the anonymous mapping to the
-> compound destination without accounting MTHP_STAT_NR_ANON and
-> mem_cgroup_migrate() moves the single-page charge onto the compound
-> destination while clearing the source folio's memcg_data. Because
-> MIGRATE_PFN_MIGRATE was cleared, __migrate_device_finalize() then frees
-> the destination folio (uncharging a full compound folio and decrementing
-> MTHP_STAT_NR_ANON) and restores the source folio with its memcg_data
-> cleared.
-> 
-> This mismatch can be reached in nouveau_dmem_migrate_to_ram(), which
-> caches order = folio_order(sfolio) before calling migrate_vma_setup().
-> If a concurrent partial madvise(MADV_DONTNEED) splits the device-private
-> PMD after do_huge_pmd_device_private() drops the PMD lock,
-> migrate_vma_setup() splits the source folio and populates an order-0
-> src entry without MIGRATE_PFN_COMPOUND, while
-> nouveau_dmem_migrate_to_ram() still allocates a compound destination
-> folio and sets MIGRATE_PFN_COMPOUND on dst[0].
-> 
-> Jump to next after clearing MIGRATE_PFN_MIGRATE so the mismatched entry
-> is skipped (with nr already 1) and __migrate_device_finalize() cleanly
-> unlocks and puts the untouched destination folio while restoring the
-> source folio.
-> 
-> Fixes: a30b48bf1b24 ("mm/migrate_device: implement THP migration of zone device pages")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
-> ---
-> This analysis and patch draft were prepared with the assistance of an AI
-> coding assistant.
-> 
-> Compile-tested on arm64 (Debian GCC 12.2.0, defconfig with
-> CONFIG_ZONE_DEVICE=y, CONFIG_DEVICE_PRIVATE=y,
-> CONFIG_TRANSPARENT_HUGEPAGE=y, CONFIG_MEMCG=y, and CONFIG_DEBUG_VM=y)
-> via "make W=1 mm/migrate_device.o" (0 errors, 0 warnings), and checked
-> with scripts/checkpatch.pl --strict. A full kernel build and
-> runtime/GPU/HMM testing were not performed.
-> ---
->  mm/migrate_device.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-> index b4660eeb975a..8b6396b666ec 100644
-> --- a/mm/migrate_device.c
-> +++ b/mm/migrate_device.c
-> @@ -1223,6 +1223,7 @@ static void __migrate_device_pages(unsigned long *src_pfns,
->  				(dst_pfns[i] & MIGRATE_PFN_COMPOUND) &&
->  				!(src_pfns[i] & MIGRATE_PFN_COMPOUND)) {
->  				src_pfns[i] &= ~MIGRATE_PFN_MIGRATE;
-> +				goto next;
->  			}
->  		}
->  
-> 
-Thanks for the fix
+On Mon, 21 Dec 2026 14:12:27 +0800 Julian Sun <sunjunchao@bytedance.com> wrote:
 
-Reviewed-by: Balbir Singh <balbirs@nvidia.com>
+> On 12/21/26 1:44 PM, Andrew Morton wrote:
+> > On Sun, 20 Dec 2026 19:48:42 +0800 Julian Sun <sunjunchao@bytedance.com> wrote:
+> > 
+> >> Commit 3ee7e8697d58 ("bdi: Fix another oops in wb_workfn()") introduced
+> >> bdi->cgwb_release_mutex to synchronize cgwb_bdi_unregister() with
+> >> concurrent cgwb_release_workfn() executions.
+> >>
+> >> Because cgwb_release_wq is a WQ_PERCPU workqueue (max_active = 1 per
+> >> CPU), multiple cgwb_release_workfn() workers for distinct dying cgroup
+> >> writeback structures on the same bdi can execute concurrently across
+> >> CPUs.  Using a mutex serializes all of them: if one worker stalls in
+> >> wb_shutdown() -> flush_delayed_work(&wb->dwork), all other
+> >> cgwb_release_workfn() workers on that bdi block behind it, delaying
+> >> memcg/blkcg teardown across the host.  We have observed this in
+> >> production, with multiple cgwb_release_workfn() workers blocked in
+> >> D state waiting on cgwb_release_mutex behind a stalled wb_shutdown().
+> >>
+> >> All operations performed by cgwb_release_workfn() under the lock act on
+> >> per-wb state or are already synchronized internally (wb->work_lock is
+> >> per-wb, cgwb_remove_from_bdi_list() acquires cgwb_lock, and css_put()
+> >> and blkcg_unpin_online() are atomic).  Only cgwb_bdi_unregister() needs
+> >> exclusive synchronization against in-flight cgwb_release_workfn()
+> >> workers.
+> > 
+> > Looks like a decent change just for more-concurrency reasons, but what
+> > is causing workers to get stuck like this?
+> 
+> Inside cgwb_release_workfn(), wb_shutdown(wb) calls 
+> flush_delayed_work(&wb->dwork), waiting for any in-flight wb_workfn()
+> on that dying cgroup to finish.  On multi-tenant hosts, a single dying
+> cgroup can stall in wb_workfn() for minutes (e.g. draining a large dirty
+> backlog under tight blk-throttle/iocost limits or slow/degraded storage).
+> 
+
+I have a reliable repro for this stall.
+
+tl;dr: your diagnosis is close but not fully accurate.  This patch
+doesn't help.  This problem and your colleague Jia's
+(https://lore.kernel.org/20261221144045.20429-1-zhujia.zj@bytedance.com)
+have almost the same root cause.  A workaround is to increase
+/sys/devices/virtual/workqueue/writeback/max_active.
+
+- The stall is not a cgroup draining a large dirty backlog:
+  cgwb_release_workfn() runs only after the last reference to the
+  struct bdi_writeback is dropped, every attached inode holds one, so
+  there is nothing left to write.  The release waits because its final
+  wb_workfn() run, requested by wb_shutdown(), cannot start: all
+  max_active work items of the workqueue bdi_wq are other cgroups'
+  wb_workfn() instances asleep in blk_mq_get_tag().
+
+- The stall lasts until IO completion lets one of the sleeping
+  wb_workfn() callers free up a bdi_wq slot.
+
+- This rw_semaphore patch does not shorten the stall.  It moves the
+  wait from bdi->cgwb_release_mutex into wb_shutdown().
+
+- Your stall and Jia's have the same root cause: code waits for a
+  wb_workfn() run and the device makes it slow.  They differ in where
+  the waiter is queued.
+
+
+A way to attack this might be to prevent exiting cgroups from getting
+stuck waiting for a bdi_wq slot when possible.  The common case is for
+this path to finally obtain that slot then to do nothing useful with it
+- there's no dirty memory, no writeback is in flight, wb->work_list is
+empty.
+
+This won't help Jia's stall - there a waiter sits on one wb's
+work_list, not on a bdi_wq slot.  Fixing this looks...  more involved.
+
+
+
+So I dunno.  Maintainers call, but my vote is "do nothing".  I don't
+many people are hitting this and you can work around it by increasing
+max_active.  Mainline defaults max_active to 1024 and your 5.15 kernel
+defaults to 256 so maybe the mainline default is enough.
+
+
+How to reproduce the cgwb_release_workfn() stall:
+
+- Kernel with CONFIG_CGROUP_WRITEBACK and CONFIG_BLK_CGROUP.  ext4 on
+  a device-mapper device whose I/O can be stopped with "dmsetup
+  suspend" and restarted with "dmsetup resume".
+
+- Lower /sys/devices/virtual/workqueue/writeback/max_active to 16, so
+  that few cgroups are needed.
+
+- Create max_active + 8 cgroups, with one dirty writer in each, then
+  run "dmsetup suspend".  The writers' wb_workfn() instances now sleep
+  in blk_mq_get_tag() and fill every slot of bdi_wq.
+
+- rmdir more cgroups that have an inode attached, so that each has a
+  struct bdi_writeback to release.  Time their cgwb_release_workfn()
+  calls.
+
+- The releases stall until "dmsetup resume", then all finish within
+  4 to 8 milliseconds.  With two fewer sleeping writers than
+  max_active, they finish at once.
+
+- /proc/PID/stack of the release workers: the first is in
+  __flush_work() called from wb_shutdown(), the others are in
+  __mutex_lock().  show_all_workqueues() shows the "writeback"
+  workqueue with "inactive: wb_workfn".
+
+
+A script which does this:
+
+#!/bin/bash
+# cgwb-release-stall-repro.sh - cgroup writeback release stall
+#
+# Removing a cgroup that wrote to a block device makes the kernel run
+# cgwb_release_workfn(), which calls wb_shutdown() and waits for one last
+# wb_workfn() run on the "writeback" workqueue (bdi_wq).  If all max_active
+# slots of that workqueue hold wb_workfn() instances asleep in
+# blk_mq_get_tag() (the device does not complete I/O), the release waits
+# until the device moves; later releases of the bdi wait on
+# bdi->cgwb_release_mutex.  The script stops a dm-delay device, fills the
+# workqueue, removes cgroups and times the releases; a control pass keeps
+# two slots free.  Needs root, cgroup v2 (io, memory), tracefs,
+# CONFIG_CGROUP_WRITEBACK, dm-delay, loop, mkfs.ext4.  Use a throwaway VM.
+# Usage: cgwb-release-stall-repro.sh [-m SLOTS] [-k EXTRA] [-t SECONDS]
+#   [-r RELEASES] [-n]  defaults 16, 8, 20, 8; -n never stops the device
+# Runtime about two minutes.  max_active is restored on exit.
+
+M=16 K=8 T=20 R=8 NOSTOP=0
+while getopts "m:k:t:r:nh" o; do
+	case $o in
+	m) M=$OPTARG ;; k) K=$OPTARG ;; t) T=$OPTARG ;; r) R=$OPTARG ;;
+	n) NOSTOP=1 ;; *) sed -n '2,16p' "$0"; exit 2 ;;
+	esac
+done
+D=4	# requests the stopped device holds; those writers return at once
+WQ=/sys/devices/virtual/workqueue/writeback
+CG=/sys/fs/cgroup/repro
+MNT=/mnt/repro
+say() { echo "[$(date +%T)] $*"; }
+die() { echo "ERROR: $*" >&2; exit 1; }
+now() { date +%s.%N; }
+sec() { awk -v a="$1" -v b="$2" 'BEGIN{printf "%.3f", b-a}'; }
+
+# ---- 1. checks
+say "1. checking requirements"
+[ "$(id -u)" = 0 ] || die "run as root"
+[ "$(stat -fc %T /sys/fs/cgroup)" = cgroup2fs ] || die "cgroup v2 is not mounted on /sys/fs/cgroup"
+for c in memory io; do
+	grep -qw $c /sys/fs/cgroup/cgroup.controllers || die "cgroup controller $c missing"
+done
+for c in dmsetup mkfs.ext4 losetup taskset; do
+	command -v $c >/dev/null || die "$c not found"
+done
+[ -d $WQ ] || die "$WQ missing: kernel too old for the writeback workqueue sysfs"
+modprobe loop 2>/dev/null; modprobe dm-delay 2>/dev/null
+dmsetup targets | grep -qw delay || die "dm-delay target not available"
+[ -d /sys/kernel/tracing/events ] ||
+	mount -t tracefs none /sys/kernel/tracing 2>/dev/null
+TR=/sys/kernel/tracing
+[ -w $TR/trace_marker ] || die "tracefs not available"
+cfg=unknown
+if [ -r /proc/config.gz ]; then
+	cfg=$(zcat /proc/config.gz | grep '^CONFIG_CGROUP_WRITEBACK=' || echo "not set")
+fi
+say "   CONFIG_CGROUP_WRITEBACK: $cfg"
+case "$cfg" in "not set") die "CONFIG_CGROUP_WRITEBACK is not enabled" ;; esac
+nodes=$(ls -d /sys/devices/system/node/node[0-9]* 2>/dev/null | wc -l)
+[ "$nodes" -le 1 ] || say "   note: $nodes NUMA nodes; max_active may be split per node"
+BACK=/var/tmp
+[ "$(stat -fc %T /dev/shm 2>/dev/null)" = tmpfs ] && BACK=/dev/shm
+say "   backing file directory: $BACK"
+say "   kernel: $(uname -r)"
+
+# ---- saved state, restored by cleanup
+old_max=$(cat $WQ/max_active)
+old_scope=$(cat $WQ/affinity_scope 2>/dev/null)
+old_wb=$(cat /proc/sys/vm/dirty_writeback_centisecs)
+old_db=$(cat /proc/sys/vm/dirty_bytes)
+old_bb=$(cat /proc/sys/vm/dirty_background_bytes)
+old_dr=$(cat /proc/sys/vm/dirty_ratio)
+old_br=$(cat /proc/sys/vm/dirty_background_ratio)
+GATE=0 LOOP1= LOOP0= SYNCPID= MADE_FS=0 NF=0
+cleanup() {
+	trap - EXIT INT TERM
+	say "8. cleanup"
+	[ $GATE = 1 ] && dmsetup resume repro_gate 2>/dev/null
+	[ -n "$SYNCPID" ] && kill $SYNCPID 2>/dev/null
+	for i in $(seq 1 20); do
+		[ -z "$(grep -ls blk_mq_get_tag /proc/[0-9]*/stack 2>/dev/null)" ] && break
+		sleep 1
+	done
+	for d in $CG/*/; do rmdir "$d" 2>/dev/null; done
+	[ $MADE_FS = 1 ] && umount $MNT 2>/dev/null
+	rmdir $MNT 2>/dev/null
+	[ -n "$LOOP0" ] && losetup -d $LOOP0 2>/dev/null
+	dmsetup remove --retry repro_gate 2>/dev/null
+	[ -n "$LOOP1" ] && losetup -d $LOOP1 2>/dev/null
+	rm -f $BACK/repro-gate.img
+	rmdir $CG 2>/dev/null
+	echo $old_wb > /proc/sys/vm/dirty_writeback_centisecs
+	if [ "$old_db" != 0 ]; then echo $old_db > /proc/sys/vm/dirty_bytes
+	else echo $old_dr > /proc/sys/vm/dirty_ratio; fi
+	if [ "$old_bb" != 0 ]; then
+		echo $old_bb > /proc/sys/vm/dirty_background_bytes
+	else echo $old_br > /proc/sys/vm/dirty_background_ratio; fi
+	[ -n "$TR" ] && echo 0 > $TR/events/workqueue/workqueue_execute_end/enable
+	[ -n "$old_scope" ] && echo "$old_scope" | sed 's/ .*//' > $WQ/affinity_scope 2>/dev/null
+	echo $old_max > $WQ/max_active
+	say "   restored max_active=$old_max"
+}
+trap cleanup EXIT INT TERM
+
+# ---- 2. workqueue
+say "2. writeback workqueue max_active $old_max -> $M, affinity_scope -> system"
+[ -w $WQ/affinity_scope ] && echo system > $WQ/affinity_scope
+echo $M > $WQ/max_active || die "cannot set max_active"
+echo 1073741824 > /proc/sys/vm/dirty_background_bytes
+echo 2147483648 > /proc/sys/vm/dirty_bytes
+
+# ---- 3. device, filesystem, cgroups
+say "3. building the stoppable device: file in $BACK -> loop -> dm-delay -> loop (direct I/O) -> ext4"
+truncate -s 512M $BACK/repro-gate.img
+LOOP1=$(losetup -f --show $BACK/repro-gate.img) || die "losetup"
+echo "0 1048576 delay $LOOP1 0 0" | dmsetup create repro_gate || die "dmsetup create"
+LOOP0=$(losetup -f --show --direct-io=on /dev/mapper/repro_gate) || die "losetup direct-io"
+b=${LOOP0#/dev/}
+echo none > /sys/block/$b/queue/scheduler 2>/dev/null
+echo $D > /sys/block/$b/queue/nr_requests
+echo 0 > /sys/block/$b/queue/wbt_lat_usec 2>/dev/null
+echo 4 > /sys/block/$b/queue/max_sectors_kb
+mkfs.ext4 -q -F -O ^has_journal -E lazy_itable_init=0,lazy_journal_init=0,nodiscard $LOOP0 || die mkfs
+mkdir -p $MNT; mount -o lazytime,noatime $LOOP0 $MNT || die mount; MADE_FS=1
+say "   $LOOP0 nr_requests=$(cat /sys/block/$b/queue/nr_requests) scheduler=$(cat /sys/block/$b/queue/scheduler)"
+echo "+io +memory" > /sys/fs/cgroup/cgroup.subtree_control 2>/dev/null
+mkdir -p $CG; echo "+io +memory" > $CG/cgroup.subtree_control || die "cgroup controllers"
+NF=$((M + D + K))
+say "   creating $NF writer cgroups, one preallocated 4 KiB file each"
+for i in $(seq 1 $NF); do
+	mkdir $CG/w$i
+	( echo $BASHPID > $CG/w$i/cgroup.procs
+	  dd if=/dev/zero of=$MNT/w$i bs=4k count=1 conv=fsync status=none ) &
+	[ $((i % 32)) = 0 ] && wait
+done; wait; sync
+
+# Finished releases are counted from the workqueue_execute_end trace event
+# of cgwb_release_workfn; markers share its monotonic clock.
+mark() { echo "$1" > $TR/trace_marker; }
+blocked() { grep -ls blk_mq_get_tag /proc/[0-9]*/stack 2>/dev/null | wc -l; }
+relstacks() { grep -ls cgwb_release_workfn /proc/[0-9]*/stack 2>/dev/null; }
+# prints: releases done since "rmdir", of those done before "resume",
+# seconds rmdir -> last release, seconds resume -> last release
+relinfo() {
+	awk '$5=="tracing_mark_write:" {m[$6]=$4+0}
+	$5=="workqueue_execute_end:" && $NF=="cgwb_release_workfn" {e[++n]=$4+0}
+	END {r=m["rmdir"]; s=m["resume"]; c=0; b=0; l=0
+	for (i=1; i<=n; i++) if (e[i]>=r) {c++; l=e[i]; if (s && e[i]<s) b++}
+	printf "%d %d %.3f %.3f\n", c, b, (c ? l-r : 0), (s && l ? l-s : 0)}' \
+	$TR/trace
+}
+
+# pass NAME NWRITERS STOP(1|0) HOLD_SECONDS EXPECT_ASLEEP
+# sets P_BLOCKED P_DURING (releases done while stopped) P_TOTAL P_AFTER
+pass() {
+	local name=$1 nw=$2 stop=$3 hold=$4 expect=$5 i p t0 info tick
+	say "   [$name] staging $R release cgroups (write 4 KiB, fsync, unlink, sync)"
+	for i in $(seq 1 $R); do
+		mkdir $CG/$name-r$i
+		( echo $BASHPID > $CG/$name-r$i/cgroup.procs
+		  dd if=/dev/zero of=$MNT/$name-r$i bs=4k count=1 conv=fsync status=none
+		  rm -f $MNT/$name-r$i ) &
+	done; wait; sync
+	say "   [$name] dirtying one page in each of $nw writer cgroups"
+	for i in $(seq 1 $nw); do
+		( echo $BASHPID > $CG/w$i/cgroup.procs
+		  dd if=/dev/zero of=$MNT/w$i bs=4k count=1 conv=notrunc status=none ) &
+		[ $((i % 32)) = 0 ] && wait
+	done; wait
+	echo mono > $TR/trace_clock; echo 16384 > $TR/buffer_size_kb
+	echo 1 > $TR/events/workqueue/workqueue_execute_end/enable
+	echo 1 > $TR/tracing_on; echo > $TR/trace
+	if [ $stop = 1 ]; then
+		say "   [$name] stopping the device (dmsetup suspend --noflush)"
+		dmsetup suspend --noflush repro_gate; GATE=1
+	fi
+	say "   [$name] starting writeback in all writer cgroups"
+	taskset -c 0 sh -c 'echo 360001 > /proc/sys/vm/dirty_writeback_centisecs; echo 360000 > /proc/sys/vm/dirty_writeback_centisecs'
+	if [ $stop = 1 ]; then
+		for tick in $(seq 1 120); do
+			[ "$(blocked)" -ge "$expect" ] && break
+			sleep 0.5
+		done
+		sleep 1
+		P_BLOCKED=$(blocked)
+		say "   [$name] $P_BLOCKED flush workers asleep in blk_mq_get_tag() (wanted $expect; max_active $M)"
+		[ "$P_BLOCKED" -ge "$expect" ] || return 1
+	else
+		sleep 3; P_BLOCKED=$(blocked)
+	fi
+	say "   [$name] removing $R cgroups that each own a struct bdi_writeback"
+	mark rmdir; t0=$(now)
+	for i in $(seq 1 $R); do rmdir $CG/$name-r$i || return 1; done
+	while :; do
+		set -- $(relinfo); info=$1
+		[ "$info" -ge $R ] && break
+		[ $(awk -v a=$t0 -v b=$(now) -v h=$hold 'BEGIN{print (b-a>=h)}') = 1 ] && break
+		sleep 0.05
+	done
+	if [ "$info" -lt $R ]; then
+		say "   [$name] after $(sec $t0 $(now)) s: $info of $R releases finished"
+		for p in $(relstacks | head -12); do
+			p=${p#/proc/}; p=${p%/stack}
+			if grep -q __flush_work /proc/$p/stack; then
+				say "   [$name] release worker $p ($(cat /proc/$p/comm)), holds the mutex, waits for wb_workfn:"
+				sed 's/^/        /' /proc/$p/stack | head -8
+				break
+			fi
+		done
+		for p in $(relstacks | head -12); do
+			p=${p#/proc/}; p=${p%/stack}
+			grep -q __flush_work /proc/$p/stack && continue
+			say "   [$name] release worker $p ($(cat /proc/$p/comm)), waiting for the mutex (the mutex_lock call, offset 0x51):"
+			sed 's/^/        /' /proc/$p/stack | head -3
+			break
+		done
+		say "   [$name] tasks inside cgwb_release_workfn(): $(relstacks | wc -l), of which in __flush_work(): $(grep -ls __flush_work $(relstacks) 2>/dev/null | wc -l)"
+	fi
+	if [ $stop = 1 ]; then
+		say "   [$name] resuming the device"
+		mark resume; dmsetup resume repro_gate; GATE=0
+	else
+		mark resume
+	fi
+	for tick in $(seq 1 2400); do
+		set -- $(relinfo); [ "$1" -ge $R ] && break
+		sleep 0.01
+	done
+	set -- $(relinfo)
+	P_DURING=$2; P_TOTAL=$3; P_AFTER=$4
+	[ "$1" -ge $R ] || { P_TOTAL=never; P_AFTER=never; }
+	for tick in $(seq 1 120); do
+		[ "$(blocked)" = 0 ] && [ "$(awk '{print $1+$2}' /sys/block/$b/inflight)" = 0 ] && break
+		sleep 1
+	done
+	sleep 1
+	return 0
+}
+
+REPRO=0
+if [ $NOSTOP = 1 ]; then
+	say "4-6. never-stopped run (option -n)"
+	pass nostop $NF 0 $T 0
+	say "RESULT never-stopped: release took $P_TOTAL s (no stall expected)"
+	exit 0
+fi
+
+say "4-6. stalled run: $((NF)) writers, device stopped for $T s"
+pass stall $NF 1 $T $M || { say "   the writeback workqueue did not fill"; echo "NOT REPRODUCED: workqueue never filled ($P_BLOCKED asleep, wanted $M)"; exit 1; }
+S_BLOCKED=$P_BLOCKED S_DURING=$P_DURING S_TOTAL=$P_TOTAL S_AFTER=$P_AFTER
+say "7. control run: only $((M - 2)) slots held, two stay free"
+pass ctrl $((M + D - 2)) 1 $T $((M - 2)) || { echo "NOT REPRODUCED: control did not set up"; exit 1; }
+C_BLOCKED=$P_BLOCKED C_DURING=$P_DURING C_TOTAL=$P_TOTAL C_AFTER=$P_AFTER
+
+echo
+printf '%-9s %-8s %-18s %-22s %s\n' run "asleep" "done-while-stopped" "rmdir-to-all-done(s)" "after-resume(s)"
+[ "$S_DURING" -ge $R ] && S_AFTER=n/a
+printf '%-9s %-8s %-18s %-22s %s\n' stalled $S_BLOCKED $S_DURING $S_TOTAL $S_AFTER
+[ "$C_DURING" -ge $R ] && C_AFTER=n/a
+printf '%-9s %-8s %-18s %-22s %s\n' control $C_BLOCKED $C_DURING $C_TOTAL $C_AFTER
+echo "(done-while-stopped: releases finished before the device was resumed, of $R)"
+if [ "$S_DURING" = 0 ] && [ "$C_DURING" -ge $R ] &&
+   [ $(awk -v s=$S_TOTAL -v t=$T 'BEGIN{print (s>=t)}') = 1 ] &&
+   [ $(awk -v c=$C_TOTAL 'BEGIN{print (c<2)}') = 1 ]; then
+	echo "REPRODUCED: release stalled $S_TOTAL s while the device was stopped $T s; control released in $C_TOTAL s"
+else
+	echo "NOT REPRODUCED: stalled run $S_TOTAL s (released while stopped: $S_DURING of $R), control $C_DURING of $R while stopped, $C_TOTAL s"
+fi
 
 
