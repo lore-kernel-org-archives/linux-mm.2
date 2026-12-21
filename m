@@ -1,144 +1,113 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F05D0606A332
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 11:53:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 14F90606A334
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 11:56:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zKg05H0o
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=KhiXoMh8
 Received: by kanga.kvack.org (Postfix)
-	id 727916B05B1; Mon, 21 Dec 2026 06:53:56 -0500 (EST)
+	id C840B6B05B0; Mon, 21 Dec 2026 06:56:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6FFDB6B05B6; Mon, 21 Dec 2026 06:53:56 -0500 (EST)
+	id C5C006B05B7; Mon, 21 Dec 2026 06:56:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 61ADC6B05B7; Mon, 21 Dec 2026 06:53:56 -0500 (EST)
+	id B98E46B05B8; Mon, 21 Dec 2026 06:56:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D92E86B05B1
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 06:53:55 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 4AC511414FF
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 11:53:55 +0000 (UTC)
-X-FDA: 85567831230.01.FC92FE1
-Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 5514C14000A
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 11:53:53 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=zKg05H0o;
-	spf=pass (imf23.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.221.173 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797854033;
-	b=22cHD39k7bm6GDRYG7V2ZsGnuZ1O06iynwc1It3oCVdzi3gniC3ucBEYGcBgnpRwnrlu+L
-	RR93oaTK/EqBq84cHU/SLU3LLH7+C8uznMEFKh+GHKy873Wemb84wXbeu3kaso76GNgIRp
-	AxqNfrHnRI601c2JuYzRJKA6ZEcW8Qw=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797854033;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 843526B05B0
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 06:56:05 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 05399A1419
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 11:56:05 +0000 (UTC)
+X-FDA: 85567836690.25.0FE2FA8
+Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
+	by imf20.hostedemail.com (Postfix) with ESMTP id CD3C21C000F
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 11:56:02 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=amazon.de header.s=amazoncorp2 header.b=KhiXoMh8;
+	spf=pass (imf20.hostedemail.com: domain of "prvs=808759899=doebel@amazon.de" designates 52.13.214.179 as permitted sender) smtp.mailfrom="prvs=808759899=doebel@amazon.de";
+	dmarc=pass (policy=quarantine) header.from=amazon.de
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797854163;
+	b=jjBWOAgVyhY9l+PX9Apb5d81bX+lj5ntYPyudUxQ3isfvrIU0fpVNArqkug5NKXihk6rz/
+	GnRFu8ReIlYhr/sy5Cu2zyW8K0RDpqUo3YkZF0EaRJm7clbNgbUtY0s8bCS5xlqCezXEZD
+	j9kErCb0LEi6JJsjpicXrHy/E+mEiyo=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797854163;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jl6ZmpGvgN29aqBLu9yoMCqEqTB+VpkDttU1EuE0W5s=;
-	b=iUwwlsvRsQ3Irf9QMvo3ECzJIM1rUOmim+hEjrHyUa98knZos956udX0ec3bU+DDsIKD/g
-	yDoDL4cylQia8mIEfnW/sisWL1Na9s05aUlj0eq+dnBbJI9klfldeLg4ADQ6nKGNVk9Cmt
-	Ml/wry9LJZZ/6h/w4Tw2DOXS4IswSEA=
-ARC-Authentication-Results: i=2;
-	imf23.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=zKg05H0o;
-	spf=pass (imf23.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.221.173 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5f1da282e4cso31108e0c.0
-        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 03:53:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797854032; cv=none;
-        d=google.com; s=arc-20260327;
-        b=s2JPspoyOnHeZ/NLJPAUVwV5+PHZP3JvnKaSkvZvc/cuHgOCUNrTPCk8AHRxGCMMUF
-         PalvW9eakZUx92JHlTdR96pR39FN5bAjADLEJTlZn4/O99Ekga552fwf05302D+YctOA
-         LbCgf6IenIIpD3npi1X2H2tJmIJembYQZMgh031FWkJ0jrQtdqI2kB7jpE01V5sm9wXD
-         Z/aSZG/nGxMXNETcGP32K2RxKSsqlND5LQFwbD4zWrEP5QcG/PX4QYiGwvQYluHGjbtX
-         gYbYWsNQ4OpGC8U1dgkz75d8j3AivUgw/4HvDR15a1kIAETJS7+njoKSCLcauqe7GuXJ
-         JAWA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=jl6ZmpGvgN29aqBLu9yoMCqEqTB+VpkDttU1EuE0W5s=;
-        fh=hJWEtz4d3T+LQAtEKMqbeFhhAWXcS3exN5DgJkTSM+Y=;
-        b=WB2gAUKa+rFPHJVabaEKVVatlVL2xS1Gh4S4je6VMLYKNb/j4+5and9kZNUt9R5lzf
-         6pI6N/yO+wtY4qvRV4THElV1ppOnFia7Cv7Q9suQQYiNh7ZHaCHo8C9j7nWER4ijmuTK
-         nG1J3Mmyp0YfanO04EyseRx2vpERJP8upgU3BqrGLDR6UZDTmmyDyuApvid+mf/q63ZA
-         aJSqi7hFyICoZ541/XALZu3qscuczU5nl6BEjQbWg+EbI0V2iclMTaLWUSmw7XXcQenH
-         sWlQL/qKFV863q3N5ROPioJwqVxG1KZ9sdDeEyFpS/Hsivv9ptFh7UQX7g4smuDyxzpT
-         8dcg==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=z7R/x3obZheX6No5YlHHGJmKCFIfKWyQvFZ/JEk/pSw=;
+	b=UgkbqgThK/1I/BaLUQIM+Do7Htd24YyL76lrHWjgSvyvexAI+Q6TtpJE1jcoT9dnnFyByX
+	GfKN1CvkCBgG7pnw7XR3fGxAIUt4sYukOUnQ2O6XVynRpGWgQrsZrZjTbPqaX150cfCs9y
+	OnY9arAOi9PaNosT5dd9mxZs63v7a20=
+ARC-Authentication-Results: i=1;
+	imf20.hostedemail.com;
+	dkim=pass header.d=amazon.de header.s=amazoncorp2 header.b=KhiXoMh8;
+	spf=pass (imf20.hostedemail.com: domain of "prvs=808759899=doebel@amazon.de" designates 52.13.214.179 as permitted sender) smtp.mailfrom="prvs=808759899=doebel@amazon.de";
+	dmarc=pass (policy=quarantine) header.from=amazon.de
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797854032; x=1798458832; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jl6ZmpGvgN29aqBLu9yoMCqEqTB+VpkDttU1EuE0W5s=;
-        b=zKg05H0o9qimKp/EowopXHw0x91Bwbr758Togqi8rAyJ4+i+CfVh4q5Zf192oPdeoZ
-         VGxwUf7031ESMejgoj/1WJ897re/A7A6C09RewbQyUzWzdp7AroUSakqTZ0+70oERWrk
-         pIYDyYcLNSje0aGkM6fLpb8CK+EsVOk3lg9nPMh2leCqRHfK4VYdEAXtboPKjQ6RQ8GB
-         CGQV2RcqnV423659PsyzKcd8vhI/IL+YwL6Q2s3S+JX2m0Qn3UHJaBfdkNzmiRb6wKl8
-         S0CUsZVDtlMeI1m2Pf7XPl+7hszGxSiCPMFHv39n94jVmFpBd/HByVTsqkDa76114zQv
-         WBGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797854032; x=1798458832;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jl6ZmpGvgN29aqBLu9yoMCqEqTB+VpkDttU1EuE0W5s=;
-        b=GPhP2K/lCz/fnR5KDLvdgnGl0KmqXKqC+2uzvGUmfVU0dsTCIgp+AjL5SnGACsqKnC
-         LuGwCgOqM1+f8bvpxmPk4zsc8YdpgLs8YcAXyyAGmSEwPYK02k4kC1Tw59caxiNxx78Q
-         BY+DBfWO3985Y58stlWW2LO88BP7R4NSmX2MYbo00y0xRl8gTy9/eOPUIbJF7QfvEvX/
-         BEJU1Yk7JosFnp9ni74JcLRak1kSowYbLeXD7Af8MDfXM04hyV3cWm7hM01V+wEreDRd
-         ey0ArDjW6uUJCfWjmzKx4eSefptGyfnjU94Na2Y84WCDFE9E3qZpUEFF2GbVcXQIGKzf
-         hcsQ==
-X-Gm-Message-State: AB4q+uGhfuzClJCjW6BQGsV0rvLsfGx18zN//6JIJUgsA9zPWzD/FSTh
-	SobNDBI3p3DmVhKF6FXHBIhxvqVYOop8S1PqI7IDvPDb0S3beASC54CmAQ+OxJ7ok/PCSyrUmUH
-	Z0PtuNTcvzckTjvyUb0kUyExoloHl9yo=
-X-Gm-Gg: AZFdTZcV9pcNkXy78LaXvUtqHykz8fi/jlDSzQ5EFjjtkIcd8oCsN0vZIlFDnatlkRy
-	KVIHwrcSeCm6G5/uVufJX5Y8Lbkp9EDN6xkeQjvq4h/squZC6wQAkzzD2ZcY3sOdW+wFC/2gcvz
-	OIgeN///6kI0i2TVPRW58OKJiZy9XOCwwOnud7au4RiN1ZNnBCPf8AvArKc1U5zje7152iphI3p
-	Swjo+fDyV2g36id+D1BVj/qqP/S5rPKiK3fZln6lF7aiLiYA9r2jO1Rx1mYN8/Z69qao4K0WBsU
-	CLBHxQMrE5hyqtU4EmBqo2AXfw0Rw/z4Qtchnow5N24sMghiz6MUHUfapKnMMIswGbJO6VAp+BF
-	2+C+7pPdhm1TUtNGZNzlOU1gLb6EwETw2N1hKzH98T7ScDkLWSqnyl82QPuWJ5lv4lify3f8Nvg
-	CJxMoSFApvdf7WB0bclaXdszCuhGQ17MIUJ0uI
-X-Received: by 2002:ac5:c778:0:b0:5f0:355a:37c4 with SMTP id
- 71dfb90a1353d-5f1d4ba7abcmr1312063e0c.14.1797854032400; Mon, 21 Dec 2026
- 03:53:52 -0800 (PST)
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1797854162; x=1829390162;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=z7R/x3obZheX6No5YlHHGJmKCFIfKWyQvFZ/JEk/pSw=;
+  b=KhiXoMh8j/AyjnZ6XyTgKcRoc5Lt5hPusIpFm+eqBLx9gb2CCZmFu1cv
+   yemt3BLkks/8oomSPgA8KfeeOfqn9FYJZls9XMirqcQ+ltMUqAtCv61Hu
+   bRIlObNuHApVyyjZFkiqRm8jCI9KNGsNZefvD/+YflvW/f896HC95kcjf
+   v5m/q6o2VujgoZ4g8E0EcHspQ5MEXYiEu8m8TTqydJ6EkoUX8/Tfx/WGO
+   jj3Iaj94IkBQ1Bc9p6UZRGkKxk/WOJWz5ytqUsFaK2KE3usHzSwQllcv5
+   gOmtesajMIeZx+Mj1D6MGYVFpINgTackmaikdm8Bi9T915cjkeO1HEFtV
+   w==;
+X-CSE-ConnectionGUID: ATWL0XiaS0mh1CTuI1ICAw==
+X-CSE-MsgGUID: AhOnGOP2TiCF5BLEXHRz7Q==
+X-IronPort-AV: E=Sophos;i="6.29,118,1794873600"; 
+   d="scan'208";a="37547585"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 11:55:59 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:31895]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.47.108:2525] with esmtp (Farcaster)
+ id 50198270-eff8-40e2-b574-0c0dbefa3f54; Mon, 21 Dec 2026 11:55:58 +0000 (UTC)
+X-Farcaster-Flow-ID: 50198270-eff8-40e2-b574-0c0dbefa3f54
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Mon, 21 Dec 2026 11:55:58 +0000
+Received: from dev-dsk-doebel-1a-7b355d76.us-east-1.amazon.com (10.169.119.5)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Mon, 21 Dec 2026 11:55:57 +0000
+From: Bjoern Doebel <doebel@amazon.de>
+To: <stable@vger.kernel.org>
+CC: David Hildenbrand <david@kernel.org>, Andrew Morton
+	<akpm@linux-foundation.org>, Eric Dumazet <edumazet@google.com>, "Jakub
+ Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>,
+	<linux-mm@kvack.org>, <netdev@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Bjoern Doebel <doebel@amazon.de>, "David S.
+ Miller" <davem@davemloft.net>
+Subject: [PATCH 6.6.y 0/6] Backport of the pagecache folio refcount limit series to 6.6.y
+Date: Mon, 21 Dec 2026 11:55:38 +0000
+Message-ID: <20261221115544.3245732-1-doebel@amazon.de>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261220142710.2727-1-lianux.mm@gmail.com>
-In-Reply-To: <20261220142710.2727-1-lianux.mm@gmail.com>
-From: Kairui Song <ryncsn@gmail.com>
-Date: Mon, 21 Dec 2026 19:53:15 +0800
-X-Gm-Features: Aa3M54oB67h_iIbhgHBReRwSkGcOMkHvn0lbRqE1jidfAr3P7PPUIsJbGztBihc
-Message-ID: <CAMgjq7DZdCEMfGNiAoKC2LYku2CgB1fp-gVvqZfYW5kAV10=hw@mail.gmail.com>
-Subject: Re: [PATCH] mm/swap: mask the off-list bit when checking whether swap
- is full
-To: Lian Wang <lianux.mm@gmail.com>
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	Chris Li <chrisl@kernel.org>, Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, 
-	Kunwu Chan <kunwu.chan@linux.dev>, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 5514C14000A
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 X-Rspam-User:
-X-Stat-Signature: 4sosi61bn4ufaqhcm1a8et5dj9c5h1o8
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797854033-128063
-X-HE-Meta: U2FsdGVkX184OMc5C0l+T8ypRDKgiTDsWqmBJh2hbW8lPnZXEo/geTCFr6HUyQVBd+I1aiv+QPBOVpLbWb87VHUp0U6/ZAlmAR5lzdkXFssQHB4yoa2fpMi4Fa4ON6nwV/ch5aeP+R1vkz8I2Wpil+RDKvR5iOgs+iEDcY8OFS+KMqdOD5i3WPG1LkGGoGWhI8tOjt+ye8vnzXLLyC8bB+EDGHCYf/fm8gj1hrYkt/XIV9ODceFoGgI6Jl7yNErOKlCJfYc3uAHqSTdzjt5ah9uGkZI4yadVVeDjymCiSYHCA6xcjN6REQ5KfKWnfCUSb6d9qjDgEw0+G+Jg4tNKzZLC1APdgGpjr209c0Liam1AaB6yxmvXcUR9S3QjEvaQwrT48G4AEykyjkAeZfTQnb7stiMbrDQgEM4VxfIeQsMGiEh/YSB2GRz3w6eZ+uPz8cHWpNhw9D0Sr8BqEUeiO9jaaLvofF6HTwJOHsrK0IejJut85p46m3lrXt/6Q/C4tmxXqaYXT9RU7Juj2hOYGuIL4xK0agXg29E4wOhimNPl81PJ5YPAFxcJ7gtUvn4YPhTMttqDiYeY9tqj3gIs8LCoONPFcrSvsODc0aquwvU95KL08bfViDqU4iNyvzF9xigpVdc0V38p81maptO6eHtKf6O6vb591SC18GJce28F4rEoCRvFV3+P2xcHW5Rxk4H8MHXNul575X+bh96K0uHJKUcpcCLtHLHga+3KDr8zm8D+zNB7WEk8vF+ZuFKYZea0iSRX7CaRMhO2hjfIFs0TAqC8i+Z2dSEZs+FwzZjeloxnnioVa82kLvzPp8dvhfEz4N24bAjMjaVZ3feSAlrvQ7eogaQeDyl+PV11vXGXBBfrvDyTvRUmZdPf4boimfqk9aAoGr6PHv1JAfMFEU7u1oEW393/JMCeg0XLTL3wSCBDfR7AsbbaJpRtrh17M/By3FMhQ9ehRP/8LfN
- 3ijqRi6A
- jt5UEHr8nB991FS1PXEGElLplBLFVsoOACq3oR5OqkPcdiRV08lquOnIDgQPzPnldp9HdFfons9u0J7/kgEl17Ch1Vh+nM8QaITljo587BpqDRJxYtkx1j3+hO/0hN8D+Tr2nYnqAJHxtFXfcGVS8zZJFSfuyPlP1Veu2CEFwLImqMkGW0f4cAO+HHCId/vErDJvxA1yBmUex/2m0YCCC8cruNvA2MqFoUg8cZnT/VUnv1XcopWXlIpZY7eefW6lL2jQcRystKnjQwSQZepqT3Mj2xkTZPzgVOsMnPB/mc0uKYs+RJLTx/A+rxm8ZC4w6HykURC2R0Jk49X7FMKMZjdNXcm2jIOL5VIp9qXrEDvIfIVSwxP5KAGPP18zSJXQ3pfN2AQAusBLG3l58DK51BfUmcWQVQelO8hqbArSPWM6qobTxFe56xUXDQA0L0FblyHk86rHSCjXfRENg6+WKrtNigVJfrZYUThDDUzN37abHAdKK7+a/+1SpnoMEtM0jhww9vTniKv5/4fhYNN+58IFjnq86MkbVdEBkmsfgk3zK9IixJPiPYUlz6qgCbZ8ODt9paf+rXk2Vz69YHEKkwuyk+TYODcSBlY+nbHG5mCVMDKoJBnjudUg4meoJrtKyAmtLEk3i6nr7FsArt7wbO/upoVyY0estXme3FVeCxxLp9BNvNR/n8xCVUI82IkaKALXZu7/4iPtsKAoLaHPoM6rOVzt8P4Keap7pBBruroa1Al+eh9q8Qtw15sK2zSmBLoulgd6j/kSe/e0=
+X-Rspamd-Queue-Id: CD3C21C000F
+X-Rspamd-Server: rspam03
+X-Stat-Signature: ekfppqmnhrgwjtn4mf8uteum4u3n9rae
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1797854162-986927
+X-HE-Meta: U2FsdGVkX1/oufSIgmmp4TVNOM0fCdox8J3gnowOFfyo//yOm6SBzZzF3Cw22z9DOeejna0CVixnRKRsw9jvuKu/+/+fv7Byy6p23HbcNRIU62VJto//4Kp/d69JynrHU4i9uwZBK9z+2R36tgqk34Z9hSO6APVp/Sgc1ZiF56jfh0sXVGNlItMtVy4eBiRGAE/9qQH1rAdGnUcdBMZ5AygiAneojOmQRgHlOL4in058mJmTfuZ0A6+A5AsNof5+9w/3N4uMb2ttoPf9WuzzJe5aq0aJ49wLdykJXFTQ87GX5lMB8I+FX732uv0yEplj1eCcZkc8z9cgzqZX29m48KfXKf4uTdaunDYqGewWBGR5QmHj5s2oGhxl6j4a0aY1SbqVarBMDy4qBKZBYY5dBdkfET2ovAND2HNDHyBY2+ZbOs6QXw09jPxdHeWUkROX9/x0X56OJEXpRDqheUBrzWihm1SSO3UIoDznyu9hSx28VY3LmyyV6HJ7Yc2/j83p3mAQil/tWvJSrFwZZCqRNeXgKocoxcnXcw9IY4XXH++d4ZKjfxjdjL/I2v5S9cq4X4ulD5WR6r5VuBy5J24IqhjCxCqtj81RLCnsdEhuVJhRHRcMpQXqMZu7hxhkNuBd0tLGWBTemLiR9XLnJrXxbKSeLtW/Im599+J4heupkf57Qu9u1V/xA5AqA5Hp/llsSHMH7o3xYe/8ekKcUyIJnab02MdP7W331aJTfehSyttznUm3eHcPooDwNz2WjxZ4lPqcxKgNTG2LO9AG6g9aUZrTvsP+mkbJA+qsoahQa4h/HXXkde8y8GVdird3oQNEf7jfbFNga0i283qnJYibs7/dujuwJlCWcxcTiol3YmnolIw8TrYSd4BLIY/2JvEAT6k4BeY1XfKtLQGo3D10rB04Gy9oV/7O5kif6awH70e04pRNVLl4WeVrZQyzKwCFCxd7rYO4eVcXA0/J3uH
+ 0exUTWoX
+ asI0ZkiNLnUqKr1TbdQyM70QV2X8AcgjilG1keVTKh8ASccwHexgHtkzzRggxqaVuee/h0bhj3uxHSjRhx8Z891v0hNxblffBRlU/NU7KXxSEC7PFDcPadMFKhTu4pusvLPyO/wUmMolMIKgYiO49r25eiNC+kSBDNMP6fPNNdHU/iT1BPRF/I/t/O2oevT9X3GZ+eTR9LjoP8uPYCeHa4TJzF3V9QM0hcWCpNZynkA5AQbEguZRj6tT+vByvtM3p28otDznnZsAnvOlpTc1mg5sDbeNvJ2JFyXaO2sRG31wtndObFDM8Ic98HUnLcNIba7uVfX7MWV/tl0tqvMviPL/SqGA1SxZOpwLZJOem95r3m7KiHgW8y03a7tCWeserhxwHD9h6v9EHs+syV4e8PDcFlFTib2ZZTYQKBVZNLnSruMgrtYVpoIhR/hsokD713UePW0IccSZuHLozPji9xGa+B+Tj9zWc4Et2wTSzgT/dXdO3zPkNH9mZYaqNEunxKsoNkhiVhzd1lZEDFjO4xZUSmXi5BHHoe9zdx/8AsMrUR6Vv1mFmjl6ZSZjyvdj9XcT2QA14l/QEldoyLf+Ay73n6whq/vuk++MZfX0rvWsDtqIvSUk86+KZrNJ+TibB+OYBSiCkQlfJV6qxixMJYu3932Tl6u/KgqDw35TRDL1NnXLHRW35T+1n0UvHb2NSyIPRv6ux1MFJ7Vs86Y4um/UxBUqIwnJRUdMK9ecrUnm+2vN+UWEqa9Fy9eDaoOI1+fhF
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -147,61 +116,81 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 20, 2026 at 10:27=E2=80=AFPM Lian Wang <lianux.mm@gmail.com> wr=
-ote:
->
-> If try_to_unuse() fails before freeing any slots on a full swap
-> device, swapoff calls reinsert_swap_info() while the device is
-> still full.
->
-> add_to_avail_list() clears SWAP_USAGE_OFFLIST_BIT with
-> atomic_long_fetch_and_relaxed(), which returns the old value with
-> the bit still set. Comparing that value directly with si->pages
-> puts the full device back on the available list, so subsequent
-> allocations can keep trying a device with no free slots.
->
-> Mask the state bit when comparing the page count. Keep the existing
-> cmpxchg so that a concurrent free can still make the device available.
->
-> Fixes: b228386cf237 ("mm, swap: clean up plist removal and adding")
-> Link: https://lore.kernel.org/all/f53b388e1bcf6840457fe5041e989a3c0d0cc4d=
-f@linux.dev/
-> Cc: stable@vger.kernel.org
-> Acked-by: Chris Li <chrisl@kernel.org>
-> Signed-off-by: Lian Wang <lianux.mm@gmail.com>
-> ---
-> This was patch 10/19 in the v5 swap queue series [1]. I'm sending it
-> separately because it also fixes the current plist allocator. The
-> one-line change is the same. The commit message now describes the
-> swapoff error path.
->
-> The xswap v8 series also includes this fix [2].
->
-> [1] https://lore.kernel.org/all/0d61898075921b05c626accfa34a60e16472b556.=
-1795439990.git.lianux.mm@gmail.com/
-> [2] https://lore.kernel.org/all/20261203164336.864691-3-baoquan.he@linux.=
-dev/
->
->  mm/swapfile.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index 29a53951b628..3c79ff7f53ff 100644
-> --- a/mm/swapfile.c
-> +++ b/mm/swapfile.c
-> @@ -1326,7 +1326,7 @@ static void add_to_avail_list(struct swap_info_stru=
-ct *si, bool swapon)
->          * that updater happen to be here, just skip adding.
->          */
->         pages =3D si->pages;
-> -       if (val =3D=3D pages) {
-> +       if ((val & SWAP_USAGE_COUNTER_MASK) =3D=3D pages) {
->                 /* Just like the cmpxchg in del_from_avail_list */
->                 if (atomic_long_try_cmpxchg(&si->inuse_pages, &pages,
->                                             pages | SWAP_USAGE_OFFLIST_BI=
-T))
+Hi,
 
-Nice Catch!
+this backports the remaining pieces of the pagecache folio/page refcount
+limit series (David Hildenbrand) to linux-6.6.y, completing the series
+for this tree. 6.6.y already carries "mm/mmu_gather: flush pending
+references early before the folio limit" and "net: skbuff: limit folio
+refcount when splicing pages into skbs" in-tree, and 6.6.166 released
+"net: splice: Drop unused @pipe" and "net: skbuff: limit folio refcount
+when splicing from sockets".
 
-Acked-by: Kairui Song <kasong@tencent.com>
+The series prevents folio refcount (and mapcount) overflows with large
+pagecache folios. The missing pieces for 6.6.y are the mapping/GUP/splice
+mm legs and the skb copy/rearrange legs:
+
+  mm: limit pagecache folio refcount when mapping pages
+  filemap: Add folio_next_pos()                    [ prerequisite ]
+  mm: limit pagecache folio refcount when splicing into pipes
+  mm/gup: limit pagecache folio refcount when grabbing references
+  net: skbuff: limit folio refcount when copying skb frag references
+  net: skbuff: limit folio refcount when rearranging skb frags
+
+The net patches follow the rollback convention of Sasha Levin's queued
+6.12.y backport of the copying patch (ee5c8fcd0263): plain
+try_get_page() acquisition with plain-release rollbacks
+(__skb_frag_unref(..., false)) - the extra references do not own
+page-pool recycling, so they must not be released through the
+pp_recycle path.
+
+Testing: every commit compiles warning-free on its own with
+CONFIG_WERROR; the series was boot-tested natively on EC2: driving a
+folio's refcount towards the limit gets capped at FOLIO_REF_COUNT_LIMIT
+(SIGBUS plus the ratelimited "reached refcount limit" warning). The skb
+copy/rearrange paths were exercised under load
+(AF_PACKET trimmed clones); no reference-count regression was observed
+there, though those runs stayed on the healthy-refcount path and did
+not hit the new rollback paths at the limit.
+
+David: patch 1 ("mm: limit pagecache folio refcount when mapping pages")
+is not a pure cherry-pick - the checks move into 6.6's pre-batching
+copy_present_pte() and pre-is_cow finish_fault() forms, as described in
+its backport note. I'd specifically appreciate your review of that one.
+Patches 5 and 6 also change the rollback release semantics (plain page
+references instead of the pp_recycle-forwarding skb_frag_unref()),
+matching the 6.12.y backport convention; the rest are mechanical.
+
+David Hildenbrand (Arm) (5):
+  mm: limit pagecache folio refcount when mapping pages
+  mm: limit pagecache folio refcount when splicing into pipes
+  mm/gup: limit pagecache folio refcount when grabbing references
+  net: skbuff: limit folio refcount when copying skb frag references
+  net: skbuff: limit folio refcount when rearranging skb frags
+
+Matthew Wilcox (Oracle) (1):
+  filemap: Add folio_next_pos()
+
+---
+ fs/fuse/dev.c           |    4 +-
+ fs/ocfs2/alloc.c        |    2 +-
+ include/linux/mm.h      |   88 ++++++++++++++++-
+ include/linux/pagemap.h |   11 ++
+ include/linux/skbuff.h  |   43 ++++++++++
+ mm/filemap.c            |   29 +++---
+ mm/gup.c                |   28 +++--
+ mm/huge_memory.c        |   11 ++
+ mm/internal.h           |    4 +-
+ mm/memory.c             |   31 ++++-
+ mm/migrate.c            |   12 ++
+ mm/shmem.c              |    7 +-
+ mm/swap.c               |   26 ++++
+ mm/userfaultfd.c        |    4 +
+ net/core/skbuff.c       |   70 +++++++++---
+ net/ipv4/tcp_output.c   |    8 +-
+ 16 files changed, 311 insertions(+), 67 deletions(-)
+
+--
+2.48.1
+
 
