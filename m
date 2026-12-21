@@ -1,94 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 38EC1606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 09:12:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C364D606A33D
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 09:21:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fDKvidNl
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MuBAH67D
 Received: by kanga.kvack.org (Postfix)
-	id 043E56B05B2; Mon, 21 Dec 2026 04:12:15 -0500 (EST)
+	id DC7FA6B05B1; Mon, 21 Dec 2026 04:21:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 01B356B05B3; Mon, 21 Dec 2026 04:12:14 -0500 (EST)
+	id D78EB6B05B3; Mon, 21 Dec 2026 04:21:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E99C16B05B5; Mon, 21 Dec 2026 04:12:14 -0500 (EST)
+	id CB7696B05B4; Mon, 21 Dec 2026 04:21:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id C302D6B05B2
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 04:12:14 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id ABD0F6B05B1
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 04:21:57 -0500 (EST)
 Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 19C82A13B6
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 09:12:14 +0000 (UTC)
-X-FDA: 85567423788.11.ED36B48
-Received: from mta1.migadu.com (out-151.mta1.migadu.com [95.215.58.151])
-	by imf30.hostedemail.com (Postfix) with ESMTP id E0DF480003
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 09:12:11 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=fDKvidNl;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf30.hostedemail.com: domain of ridong.chen@linux.dev designates 95.215.58.151 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 20DAB1C50E5
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 09:21:57 +0000 (UTC)
+X-FDA: 85567448274.11.97886B1
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 3ECCB40002
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 09:21:55 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=MuBAH67D;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf17.hostedemail.com: domain of lianux.mm@gmail.com designates 209.85.216.50 as permitted sender) smtp.mailfrom=lianux.mm@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797844332;
-	b=8ctaO4zWLwaA4g0/tJk/Hxo+BtETYuL8B/TcV1TJjh7pWzoyMMlUBCk6/zPbogwpkUTwCa
-	2VVgitZeZKkolfFscWcKXal/miaS58BrqeG70MUU4EDSSVFjPhCOAi+oSbEzYOxE7B6JTx
-	Tm9uEdNCGukRRrLwK0TyubgweZHxb1I=
+	t=1797844915;
+	b=aHsoAeA5AL2jTFX5IJpaGFoFqyu8XxF7E9hqEfkgstYOg27cdJXZkDENOWjmNtbmeHp3Qn
+	bGXBxTQcIwKOlrmGv4FZTvYUKBApAPL6lDHwHydKFJYch0+ICpI3ClT8OhtNG96pl6xx+A
+	BnkYmU/TEn5FdfMRyIFpxWRV1k+v+DU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797844332;
+	s=arc-20220608; t=1797844915;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=/fgsitIu9I5Eb19ZfY+txdmtAqPCGG8zSCfzW4RQ5Eg=;
-	b=A154dqtOI7cS4ELeKifDll2FCQssRRegYd27ywOF+6orr5xKrQhqBKgLJSK1x5SZAGvSp6
-	LJMYB8II+pRByTM8X/uAXL8yz3dNXdsdNCfCFiTPzhX6R0hEN+Ftc/+XZJ8X7Z38pSgxO5
-	HRHGmbUpbOHprciZaWbkw+5b2l08ti8=
+	bh=Lk95l/a7rqUJgiCcUh+0HR/KY7IoJFWtaUkqFWmysxE=;
+	b=c1WCaLOrUg7SEslfHpvehMPoGZ60hP6qvRuhDfCRxIGtZC3UWcRs7LnFBXMOC852vx8chz
+	kmP+5Dztfhm296YdmnBs/2lb810Fc8yZLO0FC9UZIeFR0uKJnOVUgpxpfdBmL45UU3DSTQ
+	MW+mkjZGO9dAcak8ZznURR+R2rq/FOU=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=fDKvidNl;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf30.hostedemail.com: domain of ridong.chen@linux.dev designates 95.215.58.151 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=TH/r7fbu+/qXBrXwwTasLhksaaRrh7QsbmUYbGSpKHI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797844330; v=1; x=1798449130;
- b=fDKvidNlzHAGi5BqllPveEI2y+Gzbld2SbHnMnvm/1OYkFx2JTHAd05ScH4tzMIp5rGkTaeQ
- lmjSHuBLJsBw1CqUy5mqRmnuWXvb/2J4O1hMnbmG1qOQa41s1qH4cGo9uNKlCaiobbvskRODool
- u0GTRCPC5yOgQcxv1iCaCSIQ=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id ce2713b81dbeeec9;
-	Mon, 21 Dec 2026 09:12:09 +0000
-X-Mizu-Trace-ID: ce2713b81dbeeec9
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <8800fe26-a61b-463b-9397-6ec16c847529@linux.dev>
-Date: Mon, 21 Dec 2026 17:12:04 +0800
+	imf17.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=MuBAH67D;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf17.hostedemail.com: domain of lianux.mm@gmail.com designates 209.85.216.50 as permitted sender) smtp.mailfrom=lianux.mm@gmail.com
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3bb812cb6deso370339a91.2
+        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 01:21:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797844914; x=1798449714; darn=kvack.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Lk95l/a7rqUJgiCcUh+0HR/KY7IoJFWtaUkqFWmysxE=;
+        b=MuBAH67DQhl62fxI6acwfcJEaOF4f6Me7XAQHlu4IycCyAB+dBtb2ChmNmcd8fOxYg
+         IGjo1QSLVC6pAM6OlYuMF2WkomrzE+a+02K92lU4josON+qANMpOx2RKJMOWMO+gV+VV
+         0UT5NY8rUcQPOSliQ5ziZtgdLX3Gha4w4eq1A7AqyI0eg6RnJiuuYQsP/pEWvigEGoZg
+         Mum7UQGmxX0cwWtt2JIiMVvO05DMfwTWV08xyaT7xWdUr/Ih1OiMhOidkqMUxHUXOoWV
+         EocS/ZIyZptLQkwidtUD5k4Q00rIT2qW8fL7uA+xSkei8andQXzv081vqRDytpBYxoAW
+         78MA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797844914; x=1798449714;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Lk95l/a7rqUJgiCcUh+0HR/KY7IoJFWtaUkqFWmysxE=;
+        b=afgEvzcGz9192YlgAMarN8B0v0SPCSjUayMMlpy6v/4Ddo1rHXWu0rZ0W3P1HeMZ2G
+         ZahPZYfdY9mvKNAYmUCrGmXRs96rsMJId7ZU5fkgXwWojx0h4P7Kr6wg5aBL6DuTACbr
+         d2SXAit/8quZmJskorTnGncE5l6ZIOu+9LgIW8rZ+35zYtSaPWOUYyfkTuwDiewTUGPD
+         b6AiuB4diee6Cbm6GhPffMkEtRWYBN/GSfecniRRjdbncgQMtOMiPBYlSAIrcOeG+4Sv
+         bRKwVrHiP6V1AQ29aSv62oX64Zr2MTquklMjc2vKcshb8cuRON19fiGTwNMeeskEADzU
+         4eXg==
+X-Gm-Message-State: AB4q+uFKK9CDvV1DfKrz5TJwj48kRodiOgYU5z2qwllrjJFRFeKD2Op7
+	NjcBALZvN999cm7UH1LIaQfPiRjvfNfF62G0qwDlG6jA5Qrt/rkJo+cYbjn3lhC0
+X-Gm-Gg: AZFdTZd8KF2TWV+/J87te3KAQDLAVEwic4VALaZK12O0ygrJX+EmnLHV24/R/QmRdEY
+	4D4PVQ06+Q0MXDmvfATvrkuG6xd21PjBaBT6CvDNxez99yaokX4VyXeUKqYlI0l2+3dM3Tm+Emr
+	91YEYeqG9bQCGNfj2Y3WNDt1yrv51L5U2I8VtcTizbwbHfo5kNAoHU+YyYwvVFrVraXpIhkyW/f
+	OSdu3XSmCc/MKyp8m3FAwFi3JDrajDphprJdC9d/vy7qSnv8Sn+DhqH6aSrzSbq973HOX3czMqd
+	hXGR6Wr0CYYd9TZXOt0GKAGjkQac4ejB1uCQOWSgcmcwHFNEcasZVNOdFxV/GnzSoL5A55KYFbM
+	DRIjMQIc2G2ZBUDcsbEriClnhSBhAA+5oFAdGGcrx2iM0xnl3yKz1A1xu0CVaSK49gOYWx/7tlX
+	a5pgJ8zrcrdsgcn3dNvSyBIx7OUHdsyv4biFTdAQbkrpkqd4I8NIP93gFFhmDLXQrxUt4E00/n8
+	icbBvClntrAn20sm9GRLWnxou4n5lyuF2xQOm3TXpGB5tHF6YsatezJES3rMMd9ameF2lFHEA36
+	PlqaO80Oopnj4byGU9r5A4bXWfqhAsvzTyRo6OMiRM1q2Wi3a6ih7u+uw/AYq6y2M9nTG36RZT3
+	cfmYinw==
+X-Received: by 2002:a17:90b:1843:b0:3b9:7539:240c with SMTP id 98e67ed59e1d1-3b9b4174883mr4229861a91.32.1797844914044;
+        Mon, 21 Dec 2026 01:21:54 -0800 (PST)
+Received: from HFGF46V04Q.bytedance.net ([203.208.189.8])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462529bbsm5010439b3a.23.2026.12.21.01.21.49
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 21 Dec 2026 01:21:53 -0800 (PST)
+From: Lian Wang <lianux.mm@gmail.com>
+To: Youngjun Park <youngjun.park@lge.com>
+Cc: linux-mm@kvack.org,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Kunwu Chan <kunwu.chan@linux.dev>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] mm/swap: mask the off-list bit when checking whether swap is full
+Date: Mon, 21 Dec 2026 17:21:23 +0800
+Message-ID: <20261221092136.44915-2-lianux.mm@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <ayiLnOAV/tueUSia@yjaykim-PowerEdge-T330>
+References: <20261220142710.2727-1-lianux.mm@gmail.com> <ayiLnOAV/tueUSia@yjaykim-PowerEdge-T330>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 0/6] mm/mglru: allow cross-memcg aging and look-around
-To: Baoquan He <baoquan.he@linux.dev>, "Barry Song (Xiaomi)"
- <baohua@kernel.org>
-Cc: akpm@linux-foundation.org, linux-mm@kvack.org, kasong@tencent.com,
- hannes@cmpxchg.org, qi.zheng@linux.dev, shakeel.butt@linux.dev,
- axelrasmussen@google.com, baolin.wang@linux.alibaba.com, mhocko@kernel.org,
- wangzicheng@honor.com, hanchuanhua802@gmail.com
-References: <20261220060245.11903-1-baohua@kernel.org>
- <ayjTX2b031-ROjJx@MiWiFi-R3L-srv>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <ayjTX2b031-ROjJx@MiWiFi-R3L-srv>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: m4xogo6gnk7uckcyejfiid1sj7nrapor
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: E0DF480003
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797844331-537862
-X-HE-Meta: U2FsdGVkX1+AGZQqnwitVoRpOM9x33HAX2+ZF+RxvEbJ4etqYVWLzMFsb93u+tjaRg7+bef3sZDvcZViI/xOH2EQX0Jk53GO+bH0nPr0pHYF1Q5gp7hCBLxuA+V4hw6RhlsOxAmf9xKvdL2GQ8G9AHaXtrKs8ikVzX9LHRuxbd0k4r7iK2wRPFwqTsPJp2+TKpIZHpDqbpQmwZopJQ4T72jvbHBAj8O/dI7A9Rn0gO6LalsgaWCVt2IAp32uq0dx0DIibuOes3nijxxY/NN9duHFfj0UMUr3kaiyitMcgXXovYweIncZk1bNRqggAx8dvycF/FYk6LwkRV7lA6lG9LrIcKf96S6kfzrtMeztHIetNeDZDvlX+i+8FZ8DcX6J3u/clnGtyJ9topoYT7MhusDMmXtZgcsyhOWtcmhxhKQfa0NFF8CVWCGQUhNU4gHDcNTYh56F3/7xzV4DGfJGhL6U9IRREjIo2+x5a2XftP+kyc4OZKvTlk7I5Zk01ZTXZgDJPlSRJaRDYYOnSQBrbMKYEOf3uYmkOsI3hP/LcZkakz54sKq23BFRVsNuCgtPpUoDqWNKSgtSxK4HvIb9YkF7t7YPrByfXygwGqjHMqknckE6MUZO39ImFnXzh/1IX+SywtVoTGFogiK9OBO4HONenIAJh8oBWe+6aWEbAvzFex+PWBAD0m/g0hqMkh6XETeA9fziSeinlOYvRDvzY2/nnZzy8dw0LibfsGHGjyttu02qoo91PPpq7aCp8sQv6FRU/doVjSbYldmBkRq4PXmxf+3bYDVblY8Lx5CTdS0x3LYnNNg54XW1BWvcZ8emgiAEZFqEPC8bJy5FUieb+fbDOVxhhphMuBjwtOJtZF77hYBrSeQU2J2o4VmkBVpjvtFR0OGod/EGwQTQ4Hjcwn0k41cMC40EdFl0F/C/3wz3mmAN96hXRXgRscII81jjwFbbSeDmENTb/qpMt+6
- 9KfPfzHw
- 7frpNTc7eRdQ/8w/GW9JdXpz5gfsLR5Um7U8umzdfbZiFTB7//STMrNERQXexvRkZlu8yyEesKPCicwU7bnC/5SXB5h+SqUjGvyNg9Bst23sUsscSM6OL7z+JwxB28YITNBzonp5cFJry/qezWHYppo616UcEHrvt9OFwgsNZEYFoeEfkeKWo92FKH/WME+NsH0vDNfy+Mdx650RA7aJRRBUxFGPGNAEPvckCNVs4F/MQvpB2rtxy55K/R3O2ZV6czxaGgEGqrpbb5kjSRq0s6yvkX9bLum2iBPmWnMWVs3t/NCyZdTkJ39VwEDXsAWo5Se1ek4zaI/2IGBiT3AGkTAs2wBc1QrMpHXRfojpdImdAv1egudniG9ViJG5jrcx/5E0OOIFeibYDVkRS31EvhElpvbQ/EwZb9flipY42oggfSMEDbCzlvJ5l6fNu9OF+d4vhL4DEZ+aeNuKwTBjwOYUEKbsZ6WI9YpaFIegHN4KCJrM=
+X-Stat-Signature: 3xsrq79cimh4zeg1sz8huwwpz6wsnxo6
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: 3ECCB40002
+X-HE-Tag: 1797844915-679720
+X-HE-Meta: U2FsdGVkX19ZsLWCvF16draeez92sCoL6w7L8v4aECLz8HUfVmQ2ZnI6yXFwk68c+wL6CT59FT21jIsEtNXDlyq3YzkBt9j1e22PrUf1RQC3ktkp4kwp4HqfA61UdS/2LQbiE4ts7ZrLdobiQkYJpGgnODClX0HY6UG9aqpnKp04JtlDhCvbcMi5uPbIE/OEOVz9/MbPxj0QSf45b12vLBmICPlkQw5R9jm6WnTsi7oUHGZO0KlVtK7+0CqzPhTFxven80Cav5TQV0odcF6GmlypNDxtAIxuHoM2PEQr+yq9e0/eOn3jqt+xfJEF6EGurePFF5NM/YC6y3Wz6ZA980oUR3BtXMdf8Ka7PtPjxZbD6i08X7OMWN1nmjHBJXgnUIPWK5qWHlqsNmiyDaWQeKS3N6sBo8R02pogmhJimXHVxg/v6cCO2k05/DgGOsQOReirM3DSL4h39RPKtKj+uVr7vx++RbkjYbFdGJ0jZnfK50OnoT+MlhPVO1beZJo5xC0FhS0aBZ9+BF+3PlMYp/zUCJY0uT6aFDPC8zJNorJB5MHsenlUzNey+9FLAnH/W8xn1n+6RwO0eGU9KqMTV1i3CcqtOqbFpe/u3o8wdg+hXY1iFBBFeXb+GbiLi0EyPlHi4VWypTFYewGR3Csu4F7XV+neJiGrwmOsMYgwHSx0Y1MycMAMF73M+Fi4HwY/vBWGYHprsUoatjf035AaOHkhMynaxHXkwBKkambuZykbs9qQD4U2X0xc3J76OyDfw9DqP5g74QaT2Ee4Pw9pYYNPN0lgpgtYSgXdwYbaX1ViDvJF29G2fSH8nni6HzuUvDzfz6ET0nK8k4IiHWmEwjOekZSuvlV7en/2H3l/heHI/P0Az1FfX9wK1LXE3SNSBEcgKGhh15K6NqUaA9U+vcSR/46oV/aluy6k2afdM6JIa0Ntf+GND6t696qLYfOLLGVWzn9rliek3szcvE5
+ q2DCACo6
+ f9wYEMIX5iSe0ObGECMYiAWU0H1PxoOa91ZOTdvrL3iB5FYmngp6ndGYG5cRKHdmQFoFDQYeQsz1JwnaFyHCBDYNv+tKPWJQvGsrI76TDYuhZflNJoDm3rWRjjArWr3qccIH9EkyYA4oMQXQ0Whg7Tiop4ieboS7x2pmIiNaKQpEJFHK2b75v7chjnkGInuc8zvx0mQ4SnJSzzPkviOf93Pl7ajgoxblvR3YQiP5hare613c4V753Z3BNr/hSzirHO/h1GzAOHcyM8YClJlDcYwgbBShT/+x/PPqSll1IqhrfDF83xc9Oqg4LywP8QQ/kGEGnHnxf3V5fLAtoTaeDfAQMytvI/ihm/QSfb0U4HoFucinutXKpPs1hb+/Yfa+/N2jjLdqb/WLTUCaGr+ZG+GzrZzuZ8JDj4jg8DndbxNaiwxAyH/WbQ/AMZHkUgEBMqKa31Z31n4DeRkXVMrJpelpDhkx3+dlVqOZg5h0j7O1LCHblNlqlGk+VPTKCiEwy/B6B9lD2b0VgvcWRBiE/ywFyFQANfgmv946gMwwDrTO/knQqGSD+s/80iaRgsxZsl+7GcPRosPlb0l6t5nq/W7kKcSVQAkCaEyFqR1+9t/N+0R/5cvl68JrOKuHxp7WiOYGisZ+Tcp8R3VhxT3BFbQrh8xuRG2z+iZk59S7fmTgEBu20GpYwVD/UgALlYzAgpEaURq+iTM7T/7heAogWIoFLwvJc9SRyku11
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,56 +134,15 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Youngjun,
 
+On Mon, Dec 21, 2026 at 11:14:52AM +0900, Youngjun Park wrote:
+> Reviewed-by: Youngjun Park <youngjun.park@lge.com>
 
-On 12/21/2026 3:21 PM, Baoquan He wrote:
-> Hi Barry,
-> 
-> On 12/20/26 at 02:02pm, Barry Song (Xiaomi) wrote:
->> Shared file folios, such as those backing system libraries, can be
->> mapped by hundreds of processes belonging to different memcgs.
->>
->> Currently, both aging and rmap look-around skip folios that do not
->> belong to the lruvec being scanned. As a result, even heavily accessed
->> shared folios may remain in older generations and eventually become
->> eviction candidates, requiring expensive rmap walks to discover their
->> accesses.
->>
->> Observations on Android show that such folios often reach the rmap
->> path with mapcounts in the hundreds, incurring substantial rmap
->> overhead. In approximately 98%+ of these cases, folio_referenced()
->> finds that the folios have indeed been referenced.
->>
->> This series enables cross-memcg access tracking in both aging and
->> rmap look-around, allowing shared folios to be promoted in their
->> owning lruvec regardless of which memcg is being scanned. This helps
->> avoid expensive rmap walks for heavily mapped folios by discovering
->> their accesses through more efficient page table scanning.
->>
->> Barry Song (Xiaomi) (6):
->>    mm/mglru: simplify folio updates in walk_pte_range()
->>    mm/mglru: simplify folio updates in lru_gen_look_around()
->>    mm/mglru: simplify folio updates in walk_pmd_range_locked()
-> Move patch 1, 2, 3 to a separate series and add some testing stat?
+Thanks for the review and for double-checking the swapoff error path!
 
-Agreed. Patch 5 only makes sense after 1-3, so it could go with them,
-and patch 4 doesn't depend on patch 6 either.
+Wishing you a Merry Christmas and a Happy New Year!
 
-If it becomes a cleanup series, maybe a couple of other things could fit in:
-
-- walk_pte_range() updates MM_LEAF_TOTAL and MM_LEAF_YOUNG in lockstep
-with total and young, so they could be added once at the end instead
-of per PTE.
-
-- After 1-3, the PTE loops in walk_pte_range() and
-lru_gen_look_around() do the same thing for each batch: get the
-folio, batch the PTEs of a large folio, clear the young bits and
-update the folio. A shared helper for one batch would avoid the
-duplication, and patch 6 would then only need to change one place
-for the PTE paths.
-
--- 
-Best regards
-Ridong
-
+Best,
+Lian
 
