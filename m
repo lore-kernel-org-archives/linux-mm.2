@@ -1,97 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9B0F7606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 21:05:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16D02606A31A
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 21:17:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vl4MH+pl
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfIWceSs
 Received: by kanga.kvack.org (Postfix)
-	id 36F126B05B2; Mon, 21 Dec 2026 16:05:41 -0500 (EST)
+	id E123E6B05B0; Mon, 21 Dec 2026 16:17:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 31F666B05B3; Mon, 21 Dec 2026 16:05:41 -0500 (EST)
+	id DC21C6B05B1; Mon, 21 Dec 2026 16:17:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 20DE96B05B4; Mon, 21 Dec 2026 16:05:41 -0500 (EST)
+	id CD96D6B05B2; Mon, 21 Dec 2026 16:17:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id D9C496B05B2
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 16:05:40 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id A9F201216A8
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:05:38 +0000 (UTC)
-X-FDA: 85569221556.24.882376C
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 621626B05B0
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 16:17:51 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id DB19D1A1672
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:17:50 +0000 (UTC)
+X-FDA: 85569252300.07.74C6C67
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf31.hostedemail.com (Postfix) with ESMTP id D166D20013
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:05:36 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=vl4MH+pl;
-	dmarc=none;
-	spf=pass (imf31.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+	by imf17.hostedemail.com (Postfix) with ESMTP id 1CD6040011
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:17:48 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OfIWceSs;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797887137;
-	b=CSbmmNmzfhyBN0FqYsO6Dgh/LsXkexBX8QFR8VrtxIfXNQiFqgY6LYuU1H5RJHfAo6PkSW
-	FCbia9U/Z4ikiTRLAp+Ydu7enHl6L51E1Jae35yxEsO20V/SeN9k66CEpoAHFPj6JQK/WA
-	pb914rPpsD6s86U39sUm24wk4Th3SP8=
+	t=1797887869;
+	b=ZnuX6lihZDNE3s+winVs+Zydb+Ze3Gs0zWtQ5cE3ACQZ6BlNwwalY9RDhBiCbwkKtaxVfa
+	jWAsdaQ/Lh9WNIqw7HWqXxUXzFh/x6ofZ9fqQhhBCg78rEUOPLb6iQ333G6g6Hnbsrb5YQ
+	A3GaFB63OsW6hyVA7ciE5sSmgguGNKw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797887137;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797887869;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=WAFCV7ow6siyNDlSlg4y+g1sHCPCM8NIoD6pGCw6kH8=;
-	b=lwBbpKF8lzvtAxtIOAKKWezr/n82gxx51ZCdUqxpNeX/76/bWGAnlbvvXn9D2CqvGV+WuH
-	TVn7YepYs8Oa7Jg/vDA9QHvQ7CedqxNzOgOWMgbbAjt+RjtMzowkTX8ilzVXPZnDDSAYEw
-	R2iB8Qkn/8iUwt4emfp12/D/B8LtaFc=
+	bh=ll2S88ZxcSdRvtEfw7Z5Mfwou2UoSo4EuO3ARUvtmu4=;
+	b=7V3+OiG45uWjTkn8XinofZiNNF9xUVzbXqR/8vSXH4eC/5BmmGMSFnluW5u/zPv3RTqf2n
+	gHuLvsxyggKc23O1SEUDBCu6qNDA99j1ey5ac46InHHCtdUfVNSHK2Zvv89AaR29QsRz1z
+	xP9spKH2hB4+L/Y1totuuZdvvLouGYM=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=vl4MH+pl;
-	dmarc=none;
-	spf=pass (imf31.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OfIWceSs;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EA55A60D3A;
-	Mon, 21 Dec 2026 21:05:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EB741F000D9;
-	Mon, 21 Dec 2026 21:05:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797887135;
-	bh=WAFCV7ow6siyNDlSlg4y+g1sHCPCM8NIoD6pGCw6kH8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=vl4MH+plqYUeCxbMsOdCKAFwfOrc/olzi1IwEoYp2sMfEuQltei/ci4APBYVJCLKj
-	 AN6Ov5nCE0/Gzy/j+o0NlBZcZ1CegeN6yj9wfArSvcWue5Z6z9NQb8omrFbyygEDZP
-	 RDVace5KaF2k4Jy8YwAZWf3YzoRAsq1vbnQwnuoY=
-Date: Mon, 21 Dec 2026 13:05:34 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Julian Sun <sunjunchao@bytedance.com>
-Cc: David Hildenbrand <david@kernel.org>, Tejun Heo <tj@kernel.org>, Jan
- Kara <jack@suse.cz>, Jens Axboe <axboe@kernel.dk>, Johannes Weiner
- <hannes@cmpxchg.org>, Shakeel Butt <shakeel.butt@linux.dev>,
- "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka
- <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko
- <mhocko@suse.com>, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
- cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] backing-dev: convert cgwb_release_mutex to
- rw_semaphore
-Message-Id: <20261221130534.5d259c40dee0122287bbc72f@linux-foundation.org>
-In-Reply-To: <e413d2fe-61e9-4a97-a215-03104b05f3c9@bytedance.com>
-References: <20261220114842.3175722-1-sunjunchao@bytedance.com>
-	<20261220214435.0564bd1652dcc1aeb64eb2c8@linux-foundation.org>
-	<e413d2fe-61e9-4a97-a215-03104b05f3c9@bytedance.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9578F60D69;
+	Mon, 21 Dec 2026 21:17:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2534D1F000D9;
+	Mon, 21 Dec 2026 21:17:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797887868;
+	bh=ll2S88ZxcSdRvtEfw7Z5Mfwou2UoSo4EuO3ARUvtmu4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OfIWceSsYi1uOBO3t0ranVQ/euoblXNBLpdvcR8bSmITNdFdC2wDCwERIdYleJtpb
+	 guxD0f8yoXkJqsDch3LpUisChnb3YERPeN5BzcDdgvQxWHt9PmG4CMkE8dJC4TF+vQ
+	 XciYsIdK0Su3+8mMWAQqqhif/OmcOLkmH0D5/RQsqka6+vbKgw6j3zOt3M+g4KKDhh
+	 H23RrS0U6542xMnNGQxB6frFu4Frhk4q1JfZ2AGHXf3g+t9ExjS8XRsEDUEt3KdL5K
+	 vGopEaPqtwdVIHlqiH9M5SNQRYMcrsN5TFBXXDqHW2dww9X95G6R8ItWJEebMkbL8F
+	 rEsjqNwm6q0Wg==
+Message-ID: <sashiko-outbox-283333@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] selftests/exec: check the relocated AT_ENTRY in
+ load_address
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hristos Nenkov" <nenkov2004@gmail.com>, kees@kernel.org, shuah@kernel.org
+Cc: linux-mm@kvack.org
+In-Reply-To: <20261220211637.367431-1-nenkov2004@gmail.com>
+References: <20261220211637.367431-1-nenkov2004@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam02
+MIME-Version: 1.0
+Date: Mon, 21 Dec 2026 21:17:47 +0000
+X-Stat-Signature: 8b1yd75okgmmqqktnpr8ariow75h56o5
 X-Rspam-User:
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Rspamd-Queue-Id: 1CD6040011
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: dd1tzjzdpnpmowayw9ksc157nd9zx3ho
-X-Rspamd-Queue-Id: D166D20013
-X-HE-Tag: 1797887136-620393
-X-HE-Meta: U2FsdGVkX1/VLG4E9xN10Zz+RPrlOhhln0DLliuXaLvadAWRWQt0bChef3CbQt95CEuJu+9naSvWVluwa6XREw8h1Vz8JZ5/RNkEpKm69uHjqe8WNtT7UUXLn/aNzMalN01lJejCtD8bj08hmpqDWm6lhJ6/6UWW/BBARXsyLGHbfzjyhMoOg29mZAjDktQyIBddWSxe7f8kSNDuIDy2gQ43K23Fh+A6AlYdSOvm+D/8YD+7Qx1fq58yBCeEl8Piuvz9Z2PSFQzSwewsLqzEsqhjjrOQrirIYwMieVmH7469tQySLbBra5jJiaJHmQ5O5MO9t/sXGyScYuky1R0shyfux+/P8bYMTl374/ZKYpvRCGakSqilkfGETaWgnjXsrKYOPdBmUy4vVrGOuS76UrW50sNU7CgsndpaAdxKc44VZ7DpKEWz7lEqma+JpTD+zr7ang+1vJWWYFEKd29xHSfLvGT7+HQr8j+LTlTo/1DcZKSGZE7SzdM5+ZcJxfHCR+90j2LEyYXbZkozoGp9M/KMN1FvQyFX2PL87UPmMTsNWdTmee8qpn97QWrfQuagEV3f0X/qWEllO/dJU2bH8ErhYyZlx4R65skWn1FCaEHzc5bQVt/DNhc4ScLdYPYTI6a8GcRLbjAJL87ctyirv6s/UUxfoPqR4690a8u3jOoTb1kT/ged+lFEehtm/VgrNvHCevxLkX2MOrbbjkHe86F6+ajh8Df6DTJuzYqWv8d99ttAAQNvw1IH9MvDQAMbuzhAQ4/P5sByH5/P6DrLD7H8kQb3KKmf3E+ltzRXiB9MV834U8BISjh52XUTCGj0LufpWfoGjDzJjeyAxd3EqTD0a8uMpWOq2gue8QQQBdiI2D/vcsfh/1WIcTcrh60DmiNkLqXVPocqQZt44KlvDukxNNJ8cpsDTdKFQ9T8pTcorfkiZTANjCHhhCApOttLQpvS9vU0XmAe3Uk88I+
- xMXNhTm1
- xeqtlCMV3pJGM+9I9ayKY1sPznGt9MijDZ4TZ7Qc8J6jr4y3gTiKcVqO0pEdca1Jn4ujNZKkc0HJqQTcpz8Z8wQzPmO0fxCorXzDkivxUzvmekYwoYRtPcmTne3q4L0vSljNkt/ZOgoCBRHBl93SxnyenwhO8rFTCpvQ3sIf6tZJO1Vq1jq0SAcSskZ17u030db8L5Uw6YHiQ2edWciTCPWQWSNABCdMDOm9Gw9KPE75T7FLSCazv8YCozXAUXXHkgFxVe2Jfxa9m6Es1q4UHSCLY3ovS+T0uAI1fG4nHu0Rshx1PEqVAf8ozrLuABNos1MTLtKmCi5EYulh22Hlhp1zy13iqULTqP1BBG1wn4tZusC9CuJ5W52i+J4GgOCRdkU4R4V2EFsUYV5Gp4JHidM1Cjt9NcnrGayEO+HIzyBw/OmKFndxv3sMjiw3zHVAW2ZtpHlMc0zrbJ+CkMeHsiO/lWdZoqbS2ORXXg4VLhEykkj2eDVu6mJztkdaBe4VRGbPbdnib95AqUYOFFHuS90eWJStMl0f8nV1PQ2F8mf4g/lIbJO9kwK1Gr37trA8Rtm5uNGpYt/Rv3kE=
+X-HE-Tag: 1797887868-170223
+X-HE-Meta: U2FsdGVkX19m2IkSuXlEHXJP2gNHlKoLtd2/s0j2LDa0mrgyDBGetX0MjE4AK2bu3w54QY+2+/UKGZs2Y+rfrBZdgZN9S3SkRtYlPY4Mqe2HC6LPhscHZxgTBmdPcn+sY2XabTLvvXo3VDuptzR2LpAVEYq5q9Cc8mT3AP2y6PAiNj6DjK0NI8sMSelMVP9dZ3F+Asi4E4mN7v7sigEAJHqQrIPFmbX/8tGtz9TAUzypI4J7DVwBME4LhKxAYo4q4gKf2xac9HENrExbmHQVWGAiQKUt8YT2UhTshLmRkQVo2SGFwxGn25LNp5OqU8k1ZXOQ5ZRTkwQWtJV7iZidbPgCtrY2Bs0xwPP5Bsml1tvw5e4tFt0i73gDgasw1Scan+uGm6aNJR7jDsd9ZjZg1xestIW3OmcCBxc1LtQ06eXxD2ap2LvCNTICM26qi7bemMUzMqNGcu9nSvk62ktN9loYrBDZPm71pnC0EkK1Uj6Ixd3ABj7FGF7OEpQYy9e14ElRIndBbKe5pPhflFXMeWfRLulqIICNlyw1+wmjsP4BISiUA7tv3cWHeLNsDYpOVYbxrOOV+0rQCU3kmQS4FFkPJqLq6IB1axDDl1u5lrNoTfmbeDdO1VFhMdXs5S8ex4JF8pTTtxKHZQFsHo/xYF62/SWvnOcEpUEZxVdI/puMP6+MFZ83LThRcEQ1Ss0pXJ+mHCEobqUj0UdVMmVfF76XMohZ6MXX6BXexT6qBk63DYfd6YtU5XAQMtU5fmhd+shOBkl16zKicQxrysxz3gkgmbmnfW8yviq0phRYLd70EM87FPjF+lxaW67V9tgjn/+6f1fGvB+E+BVT5XKaxuwKTxSXavsMBAtlsgb3cKE04ysn8t3Ke26eNI5tpvVKaCqKvp77zIH/iR/PGb2mqnB9G34Bcnjio5AtlLp9qNz6TAuTR5KLVOFoT92LlFhODUGedhH0nmhu4B2fM6E
+ GsaWyFKJ
+ 5PAqBKmWFFBUgLeNUf0iVJDvTHxDdSvK5HwVayB+JWCqW3kks/cgk5h3fZrBvA2DwTaryANJ+RdWOar8V1oRkP2L82BC1YPNyytpQE5KkfpXFGEK1fr5YvWGZAHh+q/A6Wgaxx2J19YY136dDPUnXdD+AFYsT/ahPmdqcwknpHsizHLqDzDllxJNCqXvpEDBHSZDF5RkvZHyxoxbuC1Mm/1BQKQ0NbGfbqmKcsLWnafQImcrFXgL8ooBazG3h0LXiK5EHVKA5gKNlZgKmx8pAzybVjvNiKFbRHXwEeJVX+FboqbipyKhR+pu+H1MINRBwv++YWuYf8rpDpo/72LoQNsdyeLha0UFT7asM7sX0GApXIdk5WmGnQFEYsuVXjL/vO3rhfDfzIT8pXEvM2vhktqEmqsN51cXW1hIHN6Av60zXgeROf6vRqh6wUEidrW9GvJ3EKtTolu0yYJA6vXBGTKCxt6bs6vOW2agJRREzgyLeAwEjSw6C56VxmK5wIZk5iaHtZB6s5nfka/nm3eUxbUNRN7odma2CdszAFn+nnhiI03snVPAWZD842YdH+fDxkCyF4AbILEo+3Al/pmw3fZlyynGGca7nijaRKqQcMFb8U24WRP7lh9NvCQAFieZSL9kuS7ymkw2nwLnOkgcXmoIBxvgErejLe6TuRrXE2K2ZUcOXSr2q3jheXfSjNPAo8+nv3I9VurX6hwTHCwpnYBkW4bsDYvrdcPRe3OmYE1EMoMzWiozY6RgibRcYtYF/PqzlSdGUAYTHPYiXWmAzhZ2i0tSYxsiuQXQuU5Pt+TNHLhoTrI3W/KriuCN3eN9wf1g/
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,380 +95,64 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 21 Dec 2026 14:12:27 +0800 Julian Sun <sunjunchao@bytedance.com> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] selftests/exec: check_entry() uses ksft_exit_fail_msg() on
+  fread() error
+--
 
-> On 12/21/26 1:44 PM, Andrew Morton wrote:
-> > On Sun, 20 Dec 2026 19:48:42 +0800 Julian Sun <sunjunchao@bytedance.com> wrote:
-> > 
-> >> Commit 3ee7e8697d58 ("bdi: Fix another oops in wb_workfn()") introduced
-> >> bdi->cgwb_release_mutex to synchronize cgwb_bdi_unregister() with
-> >> concurrent cgwb_release_workfn() executions.
-> >>
-> >> Because cgwb_release_wq is a WQ_PERCPU workqueue (max_active = 1 per
-> >> CPU), multiple cgwb_release_workfn() workers for distinct dying cgroup
-> >> writeback structures on the same bdi can execute concurrently across
-> >> CPUs.  Using a mutex serializes all of them: if one worker stalls in
-> >> wb_shutdown() -> flush_delayed_work(&wb->dwork), all other
-> >> cgwb_release_workfn() workers on that bdi block behind it, delaying
-> >> memcg/blkcg teardown across the host.  We have observed this in
-> >> production, with multiple cgwb_release_workfn() workers blocked in
-> >> D state waiting on cgwb_release_mutex behind a stalled wb_shutdown().
-> >>
-> >> All operations performed by cgwb_release_workfn() under the lock act on
-> >> per-wb state or are already synchronized internally (wb->work_lock is
-> >> per-wb, cgwb_remove_from_bdi_list() acquires cgwb_lock, and css_put()
-> >> and blkcg_unpin_online() are atomic).  Only cgwb_bdi_unregister() needs
-> >> exclusive synchronization against in-flight cgwb_release_workfn()
-> >> workers.
-> > 
-> > Looks like a decent change just for more-concurrency reasons, but what
-> > is causing workers to get stuck like this?
-> 
-> Inside cgwb_release_workfn(), wb_shutdown(wb) calls 
-> flush_delayed_work(&wb->dwork), waiting for any in-flight wb_workfn()
-> on that dying cgroup to finish.  On multi-tenant hosts, a single dying
-> cgroup can stall in wb_workfn() for minutes (e.g. draining a large dirty
-> backlog under tight blk-throttle/iocost limits or slow/degraded storage).
-> 
+commit f32655102f13d6dd616295ae72b1be8b9db5bc7d
+Author: Hristos Nenkov <nenkov2004@gmail.com>
 
-I have a reliable repro for this stall.
+selftests/exec: check the relocated AT_ENTRY in load_address
 
-tl;dr: your diagnosis is close but not fully accurate.  This patch
-doesn't help.  This problem and your colleague Jia's
-(https://lore.kernel.org/20261221144045.20429-1-zhujia.zj@bytedance.com)
-have almost the same root cause.  A workaround is to increase
-/sys/devices/virtual/workqueue/writeback/max_active.
+This commit adds a fifth test case to load_address that reads e_entry
+from /proc/self/exe, adds the load bias from dl_iterate_phdr(), and
+verifies the result matches AT_ENTRY.
 
-- The stall is not a cgroup draining a large dirty backlog:
-  cgwb_release_workfn() runs only after the last reference to the
-  struct bdi_writeback is dropped, every attached inode holds one, so
-  there is nothing left to write.  The release waits because its final
-  wb_workfn() run, requested by wb_shutdown(), cannot start: all
-  max_active work items of the workqueue bdi_wq are other cgroups'
-  wb_workfn() instances asleep in blk_mq_get_tag().
+> diff --git a/tools/testing/selftests/exec/load_address.c b/tools/testing/=
+selftests/exec/load_address.c
+> index 55fd3732f0294..fe82d733ab960 100644
+> --- a/tools/testing/selftests/exec/load_address.c
+> +++ b/tools/testing/selftests/exec/load_address.c
 
-- The stall lasts until IO completion lets one of the sleeping
-  wb_workfn() callers free up a bdi_wq slot.
+[ ... ]
 
-- This rw_semaphore patch does not shorten the stall.  It moves the
-  wait from bdi->cgwb_release_mutex into wb_shutdown().
+> @@ -47,6 +48,29 @@ int ExtractStatistics(struct dl_phdr_info *info, size_=
+t size, void *data)
+>  	return 1;  // Terminate dl_iterate_phdr.
+>  }
+> =20
+> +/* AT_ENTRY describes the main executable even when it has PT_INTERP. */
+> +static void check_entry(unsigned long load_bias)
+> +{
+> +	ElfW(Ehdr) ehdr;
+> +	unsigned long entry, expected;
+> +	FILE *exe;
+> +
+> +	exe =3D fopen("/proc/self/exe", "rb");
+> +	if (!exe) {
+> +		ksft_test_result_skip("Cannot open /proc/self/exe: %s\n", strerror(err=
+no));
+> +		return;
+> +	}
+> +
+> +	if (fread(&ehdr, sizeof(ehdr), 1, exe) !=3D 1)
+> +		ksft_exit_fail_msg("Failed to read ELF header\n");
+> +	fclose(exe);
 
-- Your stall and Jia's have the same root cause: code waits for a
-  wb_workfn() run and the device makes it slow.  They differ in where
-  the waiter is queued.
+[Severity: Low]
+Should this fread() failure call ksft_test_result_error() and return
+instead of ksft_exit_fail_msg()?
 
+ksft_exit_fail_msg() bails out without incrementing ksft_cnt.ksft_error,
+leaving the 5-test plan short (5 !=3D 4) with error:0 in the totals.
 
-A way to attack this might be to prevent exiting cgroups from getting
-stuck waiting for a bdi_wq slot when possible.  The common case is for
-this path to finally obtain that slot then to do nothing useful with it
-- there's no dirty memory, no writeback is in flight, wb->work_list is
-empty.
+Closing exe and calling ksft_test_result_error() keeps the run count
+aligned with the plan, distinguishes an environment error from a test
+failure, and lets ksft_finished() exit with failure.
 
-This won't help Jia's stall - there a waiter sits on one wb's
-work_list, not on a bdi_wq slot.  Fixing this looks...  more involved.
-
-
-
-So I dunno.  Maintainers call, but my vote is "do nothing".  I don't
-many people are hitting this and you can work around it by increasing
-max_active.  Mainline defaults max_active to 1024 and your 5.15 kernel
-defaults to 256 so maybe the mainline default is enough.
-
-
-How to reproduce the cgwb_release_workfn() stall:
-
-- Kernel with CONFIG_CGROUP_WRITEBACK and CONFIG_BLK_CGROUP.  ext4 on
-  a device-mapper device whose I/O can be stopped with "dmsetup
-  suspend" and restarted with "dmsetup resume".
-
-- Lower /sys/devices/virtual/workqueue/writeback/max_active to 16, so
-  that few cgroups are needed.
-
-- Create max_active + 8 cgroups, with one dirty writer in each, then
-  run "dmsetup suspend".  The writers' wb_workfn() instances now sleep
-  in blk_mq_get_tag() and fill every slot of bdi_wq.
-
-- rmdir more cgroups that have an inode attached, so that each has a
-  struct bdi_writeback to release.  Time their cgwb_release_workfn()
-  calls.
-
-- The releases stall until "dmsetup resume", then all finish within
-  4 to 8 milliseconds.  With two fewer sleeping writers than
-  max_active, they finish at once.
-
-- /proc/PID/stack of the release workers: the first is in
-  __flush_work() called from wb_shutdown(), the others are in
-  __mutex_lock().  show_all_workqueues() shows the "writeback"
-  workqueue with "inactive: wb_workfn".
-
-
-A script which does this:
-
-#!/bin/bash
-# cgwb-release-stall-repro.sh - cgroup writeback release stall
-#
-# Removing a cgroup that wrote to a block device makes the kernel run
-# cgwb_release_workfn(), which calls wb_shutdown() and waits for one last
-# wb_workfn() run on the "writeback" workqueue (bdi_wq).  If all max_active
-# slots of that workqueue hold wb_workfn() instances asleep in
-# blk_mq_get_tag() (the device does not complete I/O), the release waits
-# until the device moves; later releases of the bdi wait on
-# bdi->cgwb_release_mutex.  The script stops a dm-delay device, fills the
-# workqueue, removes cgroups and times the releases; a control pass keeps
-# two slots free.  Needs root, cgroup v2 (io, memory), tracefs,
-# CONFIG_CGROUP_WRITEBACK, dm-delay, loop, mkfs.ext4.  Use a throwaway VM.
-# Usage: cgwb-release-stall-repro.sh [-m SLOTS] [-k EXTRA] [-t SECONDS]
-#   [-r RELEASES] [-n]  defaults 16, 8, 20, 8; -n never stops the device
-# Runtime about two minutes.  max_active is restored on exit.
-
-M=16 K=8 T=20 R=8 NOSTOP=0
-while getopts "m:k:t:r:nh" o; do
-	case $o in
-	m) M=$OPTARG ;; k) K=$OPTARG ;; t) T=$OPTARG ;; r) R=$OPTARG ;;
-	n) NOSTOP=1 ;; *) sed -n '2,16p' "$0"; exit 2 ;;
-	esac
-done
-D=4	# requests the stopped device holds; those writers return at once
-WQ=/sys/devices/virtual/workqueue/writeback
-CG=/sys/fs/cgroup/repro
-MNT=/mnt/repro
-say() { echo "[$(date +%T)] $*"; }
-die() { echo "ERROR: $*" >&2; exit 1; }
-now() { date +%s.%N; }
-sec() { awk -v a="$1" -v b="$2" 'BEGIN{printf "%.3f", b-a}'; }
-
-# ---- 1. checks
-say "1. checking requirements"
-[ "$(id -u)" = 0 ] || die "run as root"
-[ "$(stat -fc %T /sys/fs/cgroup)" = cgroup2fs ] || die "cgroup v2 is not mounted on /sys/fs/cgroup"
-for c in memory io; do
-	grep -qw $c /sys/fs/cgroup/cgroup.controllers || die "cgroup controller $c missing"
-done
-for c in dmsetup mkfs.ext4 losetup taskset; do
-	command -v $c >/dev/null || die "$c not found"
-done
-[ -d $WQ ] || die "$WQ missing: kernel too old for the writeback workqueue sysfs"
-modprobe loop 2>/dev/null; modprobe dm-delay 2>/dev/null
-dmsetup targets | grep -qw delay || die "dm-delay target not available"
-[ -d /sys/kernel/tracing/events ] ||
-	mount -t tracefs none /sys/kernel/tracing 2>/dev/null
-TR=/sys/kernel/tracing
-[ -w $TR/trace_marker ] || die "tracefs not available"
-cfg=unknown
-if [ -r /proc/config.gz ]; then
-	cfg=$(zcat /proc/config.gz | grep '^CONFIG_CGROUP_WRITEBACK=' || echo "not set")
-fi
-say "   CONFIG_CGROUP_WRITEBACK: $cfg"
-case "$cfg" in "not set") die "CONFIG_CGROUP_WRITEBACK is not enabled" ;; esac
-nodes=$(ls -d /sys/devices/system/node/node[0-9]* 2>/dev/null | wc -l)
-[ "$nodes" -le 1 ] || say "   note: $nodes NUMA nodes; max_active may be split per node"
-BACK=/var/tmp
-[ "$(stat -fc %T /dev/shm 2>/dev/null)" = tmpfs ] && BACK=/dev/shm
-say "   backing file directory: $BACK"
-say "   kernel: $(uname -r)"
-
-# ---- saved state, restored by cleanup
-old_max=$(cat $WQ/max_active)
-old_scope=$(cat $WQ/affinity_scope 2>/dev/null)
-old_wb=$(cat /proc/sys/vm/dirty_writeback_centisecs)
-old_db=$(cat /proc/sys/vm/dirty_bytes)
-old_bb=$(cat /proc/sys/vm/dirty_background_bytes)
-old_dr=$(cat /proc/sys/vm/dirty_ratio)
-old_br=$(cat /proc/sys/vm/dirty_background_ratio)
-GATE=0 LOOP1= LOOP0= SYNCPID= MADE_FS=0 NF=0
-cleanup() {
-	trap - EXIT INT TERM
-	say "8. cleanup"
-	[ $GATE = 1 ] && dmsetup resume repro_gate 2>/dev/null
-	[ -n "$SYNCPID" ] && kill $SYNCPID 2>/dev/null
-	for i in $(seq 1 20); do
-		[ -z "$(grep -ls blk_mq_get_tag /proc/[0-9]*/stack 2>/dev/null)" ] && break
-		sleep 1
-	done
-	for d in $CG/*/; do rmdir "$d" 2>/dev/null; done
-	[ $MADE_FS = 1 ] && umount $MNT 2>/dev/null
-	rmdir $MNT 2>/dev/null
-	[ -n "$LOOP0" ] && losetup -d $LOOP0 2>/dev/null
-	dmsetup remove --retry repro_gate 2>/dev/null
-	[ -n "$LOOP1" ] && losetup -d $LOOP1 2>/dev/null
-	rm -f $BACK/repro-gate.img
-	rmdir $CG 2>/dev/null
-	echo $old_wb > /proc/sys/vm/dirty_writeback_centisecs
-	if [ "$old_db" != 0 ]; then echo $old_db > /proc/sys/vm/dirty_bytes
-	else echo $old_dr > /proc/sys/vm/dirty_ratio; fi
-	if [ "$old_bb" != 0 ]; then
-		echo $old_bb > /proc/sys/vm/dirty_background_bytes
-	else echo $old_br > /proc/sys/vm/dirty_background_ratio; fi
-	[ -n "$TR" ] && echo 0 > $TR/events/workqueue/workqueue_execute_end/enable
-	[ -n "$old_scope" ] && echo "$old_scope" | sed 's/ .*//' > $WQ/affinity_scope 2>/dev/null
-	echo $old_max > $WQ/max_active
-	say "   restored max_active=$old_max"
-}
-trap cleanup EXIT INT TERM
-
-# ---- 2. workqueue
-say "2. writeback workqueue max_active $old_max -> $M, affinity_scope -> system"
-[ -w $WQ/affinity_scope ] && echo system > $WQ/affinity_scope
-echo $M > $WQ/max_active || die "cannot set max_active"
-echo 1073741824 > /proc/sys/vm/dirty_background_bytes
-echo 2147483648 > /proc/sys/vm/dirty_bytes
-
-# ---- 3. device, filesystem, cgroups
-say "3. building the stoppable device: file in $BACK -> loop -> dm-delay -> loop (direct I/O) -> ext4"
-truncate -s 512M $BACK/repro-gate.img
-LOOP1=$(losetup -f --show $BACK/repro-gate.img) || die "losetup"
-echo "0 1048576 delay $LOOP1 0 0" | dmsetup create repro_gate || die "dmsetup create"
-LOOP0=$(losetup -f --show --direct-io=on /dev/mapper/repro_gate) || die "losetup direct-io"
-b=${LOOP0#/dev/}
-echo none > /sys/block/$b/queue/scheduler 2>/dev/null
-echo $D > /sys/block/$b/queue/nr_requests
-echo 0 > /sys/block/$b/queue/wbt_lat_usec 2>/dev/null
-echo 4 > /sys/block/$b/queue/max_sectors_kb
-mkfs.ext4 -q -F -O ^has_journal -E lazy_itable_init=0,lazy_journal_init=0,nodiscard $LOOP0 || die mkfs
-mkdir -p $MNT; mount -o lazytime,noatime $LOOP0 $MNT || die mount; MADE_FS=1
-say "   $LOOP0 nr_requests=$(cat /sys/block/$b/queue/nr_requests) scheduler=$(cat /sys/block/$b/queue/scheduler)"
-echo "+io +memory" > /sys/fs/cgroup/cgroup.subtree_control 2>/dev/null
-mkdir -p $CG; echo "+io +memory" > $CG/cgroup.subtree_control || die "cgroup controllers"
-NF=$((M + D + K))
-say "   creating $NF writer cgroups, one preallocated 4 KiB file each"
-for i in $(seq 1 $NF); do
-	mkdir $CG/w$i
-	( echo $BASHPID > $CG/w$i/cgroup.procs
-	  dd if=/dev/zero of=$MNT/w$i bs=4k count=1 conv=fsync status=none ) &
-	[ $((i % 32)) = 0 ] && wait
-done; wait; sync
-
-# Finished releases are counted from the workqueue_execute_end trace event
-# of cgwb_release_workfn; markers share its monotonic clock.
-mark() { echo "$1" > $TR/trace_marker; }
-blocked() { grep -ls blk_mq_get_tag /proc/[0-9]*/stack 2>/dev/null | wc -l; }
-relstacks() { grep -ls cgwb_release_workfn /proc/[0-9]*/stack 2>/dev/null; }
-# prints: releases done since "rmdir", of those done before "resume",
-# seconds rmdir -> last release, seconds resume -> last release
-relinfo() {
-	awk '$5=="tracing_mark_write:" {m[$6]=$4+0}
-	$5=="workqueue_execute_end:" && $NF=="cgwb_release_workfn" {e[++n]=$4+0}
-	END {r=m["rmdir"]; s=m["resume"]; c=0; b=0; l=0
-	for (i=1; i<=n; i++) if (e[i]>=r) {c++; l=e[i]; if (s && e[i]<s) b++}
-	printf "%d %d %.3f %.3f\n", c, b, (c ? l-r : 0), (s && l ? l-s : 0)}' \
-	$TR/trace
-}
-
-# pass NAME NWRITERS STOP(1|0) HOLD_SECONDS EXPECT_ASLEEP
-# sets P_BLOCKED P_DURING (releases done while stopped) P_TOTAL P_AFTER
-pass() {
-	local name=$1 nw=$2 stop=$3 hold=$4 expect=$5 i p t0 info tick
-	say "   [$name] staging $R release cgroups (write 4 KiB, fsync, unlink, sync)"
-	for i in $(seq 1 $R); do
-		mkdir $CG/$name-r$i
-		( echo $BASHPID > $CG/$name-r$i/cgroup.procs
-		  dd if=/dev/zero of=$MNT/$name-r$i bs=4k count=1 conv=fsync status=none
-		  rm -f $MNT/$name-r$i ) &
-	done; wait; sync
-	say "   [$name] dirtying one page in each of $nw writer cgroups"
-	for i in $(seq 1 $nw); do
-		( echo $BASHPID > $CG/w$i/cgroup.procs
-		  dd if=/dev/zero of=$MNT/w$i bs=4k count=1 conv=notrunc status=none ) &
-		[ $((i % 32)) = 0 ] && wait
-	done; wait
-	echo mono > $TR/trace_clock; echo 16384 > $TR/buffer_size_kb
-	echo 1 > $TR/events/workqueue/workqueue_execute_end/enable
-	echo 1 > $TR/tracing_on; echo > $TR/trace
-	if [ $stop = 1 ]; then
-		say "   [$name] stopping the device (dmsetup suspend --noflush)"
-		dmsetup suspend --noflush repro_gate; GATE=1
-	fi
-	say "   [$name] starting writeback in all writer cgroups"
-	taskset -c 0 sh -c 'echo 360001 > /proc/sys/vm/dirty_writeback_centisecs; echo 360000 > /proc/sys/vm/dirty_writeback_centisecs'
-	if [ $stop = 1 ]; then
-		for tick in $(seq 1 120); do
-			[ "$(blocked)" -ge "$expect" ] && break
-			sleep 0.5
-		done
-		sleep 1
-		P_BLOCKED=$(blocked)
-		say "   [$name] $P_BLOCKED flush workers asleep in blk_mq_get_tag() (wanted $expect; max_active $M)"
-		[ "$P_BLOCKED" -ge "$expect" ] || return 1
-	else
-		sleep 3; P_BLOCKED=$(blocked)
-	fi
-	say "   [$name] removing $R cgroups that each own a struct bdi_writeback"
-	mark rmdir; t0=$(now)
-	for i in $(seq 1 $R); do rmdir $CG/$name-r$i || return 1; done
-	while :; do
-		set -- $(relinfo); info=$1
-		[ "$info" -ge $R ] && break
-		[ $(awk -v a=$t0 -v b=$(now) -v h=$hold 'BEGIN{print (b-a>=h)}') = 1 ] && break
-		sleep 0.05
-	done
-	if [ "$info" -lt $R ]; then
-		say "   [$name] after $(sec $t0 $(now)) s: $info of $R releases finished"
-		for p in $(relstacks | head -12); do
-			p=${p#/proc/}; p=${p%/stack}
-			if grep -q __flush_work /proc/$p/stack; then
-				say "   [$name] release worker $p ($(cat /proc/$p/comm)), holds the mutex, waits for wb_workfn:"
-				sed 's/^/        /' /proc/$p/stack | head -8
-				break
-			fi
-		done
-		for p in $(relstacks | head -12); do
-			p=${p#/proc/}; p=${p%/stack}
-			grep -q __flush_work /proc/$p/stack && continue
-			say "   [$name] release worker $p ($(cat /proc/$p/comm)), waiting for the mutex (the mutex_lock call, offset 0x51):"
-			sed 's/^/        /' /proc/$p/stack | head -3
-			break
-		done
-		say "   [$name] tasks inside cgwb_release_workfn(): $(relstacks | wc -l), of which in __flush_work(): $(grep -ls __flush_work $(relstacks) 2>/dev/null | wc -l)"
-	fi
-	if [ $stop = 1 ]; then
-		say "   [$name] resuming the device"
-		mark resume; dmsetup resume repro_gate; GATE=0
-	else
-		mark resume
-	fi
-	for tick in $(seq 1 2400); do
-		set -- $(relinfo); [ "$1" -ge $R ] && break
-		sleep 0.01
-	done
-	set -- $(relinfo)
-	P_DURING=$2; P_TOTAL=$3; P_AFTER=$4
-	[ "$1" -ge $R ] || { P_TOTAL=never; P_AFTER=never; }
-	for tick in $(seq 1 120); do
-		[ "$(blocked)" = 0 ] && [ "$(awk '{print $1+$2}' /sys/block/$b/inflight)" = 0 ] && break
-		sleep 1
-	done
-	sleep 1
-	return 0
-}
-
-REPRO=0
-if [ $NOSTOP = 1 ]; then
-	say "4-6. never-stopped run (option -n)"
-	pass nostop $NF 0 $T 0
-	say "RESULT never-stopped: release took $P_TOTAL s (no stall expected)"
-	exit 0
-fi
-
-say "4-6. stalled run: $((NF)) writers, device stopped for $T s"
-pass stall $NF 1 $T $M || { say "   the writeback workqueue did not fill"; echo "NOT REPRODUCED: workqueue never filled ($P_BLOCKED asleep, wanted $M)"; exit 1; }
-S_BLOCKED=$P_BLOCKED S_DURING=$P_DURING S_TOTAL=$P_TOTAL S_AFTER=$P_AFTER
-say "7. control run: only $((M - 2)) slots held, two stay free"
-pass ctrl $((M + D - 2)) 1 $T $((M - 2)) || { echo "NOT REPRODUCED: control did not set up"; exit 1; }
-C_BLOCKED=$P_BLOCKED C_DURING=$P_DURING C_TOTAL=$P_TOTAL C_AFTER=$P_AFTER
-
-echo
-printf '%-9s %-8s %-18s %-22s %s\n' run "asleep" "done-while-stopped" "rmdir-to-all-done(s)" "after-resume(s)"
-[ "$S_DURING" -ge $R ] && S_AFTER=n/a
-printf '%-9s %-8s %-18s %-22s %s\n' stalled $S_BLOCKED $S_DURING $S_TOTAL $S_AFTER
-[ "$C_DURING" -ge $R ] && C_AFTER=n/a
-printf '%-9s %-8s %-18s %-22s %s\n' control $C_BLOCKED $C_DURING $C_TOTAL $C_AFTER
-echo "(done-while-stopped: releases finished before the device was resumed, of $R)"
-if [ "$S_DURING" = 0 ] && [ "$C_DURING" -ge $R ] &&
-   [ $(awk -v s=$S_TOTAL -v t=$T 'BEGIN{print (s>=t)}') = 1 ] &&
-   [ $(awk -v c=$C_TOTAL 'BEGIN{print (c<2)}') = 1 ]; then
-	echo "REPRODUCED: release stalled $S_TOTAL s while the device was stopped $T s; control released in $C_TOTAL s"
-else
-	echo "NOT REPRODUCED: stalled run $S_TOTAL s (released while stopped: $S_DURING of $R), control $C_DURING of $R while stopped, $C_TOTAL s"
-fi
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220211637.3674=
+31-1-nenkov2004@gmail.com?part=3D1
 
