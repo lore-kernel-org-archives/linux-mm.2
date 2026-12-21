@@ -1,98 +1,137 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35375606A334
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 15:42:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EF605606A31A
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 15:50:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NrgkF/CX
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=ZFlAOKNJ
 Received: by kanga.kvack.org (Postfix)
-	id 5048E6B05B0; Mon, 21 Dec 2026 10:42:46 -0500 (EST)
+	id 11DA86B05B2; Mon, 21 Dec 2026 10:50:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4B49E6B05B1; Mon, 21 Dec 2026 10:42:46 -0500 (EST)
+	id 0CFA46B05B3; Mon, 21 Dec 2026 10:50:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3C9D36B05B2; Mon, 21 Dec 2026 10:42:46 -0500 (EST)
+	id EFE8E6B05B4; Mon, 21 Dec 2026 10:50:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 18A826B05B0
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:42:46 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 8CA111614CC
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:42:45 +0000 (UTC)
-X-FDA: 85568407890.08.EE3E92A
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf07.hostedemail.com (Postfix) with ESMTP id E3E4B4001C
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:42:43 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="NrgkF/CX";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id C736F6B05B2
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:50:32 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 909FC1A157D
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:50:31 +0000 (UTC)
+X-FDA: 85568427462.29.EC6E3FE
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	by imf04.hostedemail.com (Postfix) with ESMTP id A4D994000F
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:50:29 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=ziepe.ca header.s=google header.b=ZFlAOKNJ;
+	dmarc=none;
+	spf=pass (imf04.hostedemail.com: domain of jgg@ziepe.ca designates 209.85.160.171 as permitted sender) smtp.mailfrom=jgg@ziepe.ca
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797867764;
-	b=uFN5891x1CqWW8iKjvwKkH8jhUTBYywmLFDKKbNhU1758txYRRcxg2FiTjAp+sTgeK9upR
-	ySFPJedDYqfU4bdZZhqHjUYgTYc7WPFt2lRqNCYdJX95H/j6XQdh9RT/j35BCenWWkeHAq
-	NodIpZa8+lS119t9tU19NN2V4HY0VoI=
+	t=1797868229;
+	b=E3LeHLGSuuBmowkKFC4FDvrKfZ378tD8eRwlBTfQTxTuRYyTKtBrP13zzLakkaCMa+v/C4
+	AQVTjEZgOarThQ5gNgTGDvXm4k4nEQcfWvMIDUD6qQdfkfeO8S+4UEBGoevB7U0xSJO7CJ
+	zbSgXKGVpoQaFK3tGY+WeRoCgMFH9p4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797867764;
+	s=arc-20220608; t=1797868229;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jj1BpH/zYxqIL2IL3K7kainRYi1dboeGs9WeNNRGMRQ=;
-	b=ow7MxhFpUKMBrr5GZfC4/aYDMJY4yWHVHUoW+Bc7Y9xT+Iex02+rPc1VHnQISZtHqSbKwF
-	RPHXqn/UCtApg/DEAVFnRqLyl8VAypl6dQiOZwfKnLqTa/Yr4QAPSTh4/zUM0qfygadE7D
-	GG06S/vQSrVcaCNWAMOK+Pm++WJ/+jw=
+	bh=Fl6edl/uxLL/9RgZjv60W+zI0nJwrZtEpyuz+vgVpu0=;
+	b=fFI/LPYKYO6jj4Jom/l7oYhbyYVEdmeForEGo/CfJR4AFSPm8Z8Swk0lwEepSnxnMZsP59
+	ZlO8D1CMxHThSL1RqGay8d4SSVv59yTRh/BKjmrE1lsavRYwyIudESW+s6yNR7J+xY6y6X
+	Af8fud3BFU2pnfoQk6YouUjgSsaOMnQ=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="NrgkF/CX";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2AE5460D14;
-	Mon, 21 Dec 2026 15:42:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 114C61F000D9;
-	Mon, 21 Dec 2026 15:42:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797867762;
-	bh=jj1BpH/zYxqIL2IL3K7kainRYi1dboeGs9WeNNRGMRQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NrgkF/CXGAGCBaqQzmDDlyuvi/EFv+e68XqGbnATbftKgycdF1+OtoCybWgl78rRr
-	 olClc6JfY4d/Lkb3gXu8oyWsmfK2mlIYxZwwZYbU187mbeNc9l0BApKw6Jv9gRTqyv
-	 XsjIC3HK00+7AGVD7UekAoTCguV5fvqBetX7VgMcYLHCTZshHX/T+GCoeJJKAWvTw0
-	 9GC2BRJeXJAtGjBOe64Pu0LCqwsjOrcbECxvbHv4HKwJ0GHyYmIsLJ5yhtFmtbHUcQ
-	 ma7vJK6hK/k+hmo7N5DVduePZc0pmzfD9+eeG0LmjtqqQZA1TEWhitYVuRz/NgIN2J
-	 plEFo55vPTUdw==
-Date: Mon, 21 Dec 2026 17:42:35 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	"Liam R. Howlett (Google)" <liam@infradead.org>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	Paul Moore <paul@paul-moore.com>, audit@vger.kernel.org,
-	Kees Cook <kees@kernel.org>, Chris Mason <mason@kernel.org>,
-	Willy Tarreau <w@1wt.eu>, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>, kernel-team@meta.com
-Subject: Re: [PATCH RESEND] mm: unify get_cmdline() and /proc/pid/cmdline
-Message-ID: <aylI6-6RnJRIuQbD@kernel.org>
-References: <e9037120674765c4b54c6bea454fb100b88442d7.1797724915.git.chris@chrisdown.name>
+	imf04.hostedemail.com;
+	dkim=pass header.d=ziepe.ca header.s=google header.b=ZFlAOKNJ;
+	dmarc=none;
+	spf=pass (imf04.hostedemail.com: domain of jgg@ziepe.ca designates 209.85.160.171 as permitted sender) smtp.mailfrom=jgg@ziepe.ca
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-56036ab118dso3212221cf.0
+        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 07:50:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1797868229; x=1798473029; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Fl6edl/uxLL/9RgZjv60W+zI0nJwrZtEpyuz+vgVpu0=;
+        b=ZFlAOKNJN8w1ms3bXhhRSrCkuKXJDHhs5tuFclcBWoRdjENYL5LxY9cGcM1UU1lGxu
+         exvUKeGGGPbx8vL/UmxuI1Q9xvBRiOhuX248alkFdxkL4shW+dwV3JgcUBvxz/NEKkVu
+         czI6hvYWyAWiB7FlALHiBGMdGdE59uCZBVDrL1r/X6YPwY2PV7KQ4i6iMUIIKss98ycR
+         Cj3oQN2MwbG83A4+Na1GHGgYE//rIqEnpMDxC0/KXiDQS68LroIdTdQz/gDLaLTxo93h
+         5oAgfjboEuQxO3CDdcpItsVS26KgC2psakVWlTg0etjA7oJ+iVvSJe+F/VPuQebenhwn
+         x7CA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797868229; x=1798473029;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Fl6edl/uxLL/9RgZjv60W+zI0nJwrZtEpyuz+vgVpu0=;
+        b=0m3+n2dR9JEEX08R8Ut2YL5vZUoW0Zv9m8EqZOwtxy31MWzeZ4lkNjs10gCGbPg41L
+         6J67Fryh+cisLdROL0P7ybLRzPb/XpvWqGyX2Cdam/xHadtEv4tsKmnQkaS/stNz+pMF
+         TDKAAbafYC0Gb1mtkBhdvg45xcgr+ARAflhDI7uRODyBHTSEkLl1rq+q0vME5iMKzdh9
+         Ix1L3hoKGve9EDAZ4a4nqw+uSTcvypypd+UHtQwuhXcwKUGnw0k0lv4c4amiJLdzg/l2
+         EHktNu/N15CZ9KXbLMw4ZG7IgxgmC9+GY8EAdp6Dqo/IIf5QL39Rna4MJTkOhXIJkgHx
+         l3Pw==
+X-Forwarded-Encrypted: i=1; AL+hErE3rmjIuESHaS65+MZ1eokK8D14hAzEt2l93O1t3y75/AqQk/ykw04o9ZEmMhDSKvpLoBPk2UNsJQ==@kvack.org
+X-Gm-Message-State: AB4q+uEYBRqCYJJ6kMA7mJ/ZAq4hKVUPOdckUqvz0u01tQ3ZSCcoF/9A
+	8qNzmqiZHYKL9KA4DkU5RQTCs0hZFLcSXt2nnnoVJ/Z0nLqtDgzPlrv/nFPiWT8Anu8=
+X-Gm-Gg: AZFdTZcGxnN1A7qpmlljZc6T5Ekd0Ib4L9KHal732g9+JuyQyeGL+NGgJy3lU6C8Rdu
+	cjyRQbXAwTvVecGtllm6IuPeIPZ9yWjx0zGRvNIzsLRU3OUebkYYBSXyR0PeIg7r8qRYUcU7Qdb
+	sQr2DBAaE2HWqB6+XQRYveMTme2H6OQ7FgKVU8m8QvQuWi+DPK1WnTgWDIz4TIMCw5XgJVR1jZB
+	AMIFADKkkxPvJkfOjNfU8uZxlAL8TecUO84UveW35FaVkoJ4y703VCY0vEFbZ5uXT85p4cWzwMY
+	8Lr5SFz5N+J4kPdNeE/8kQGk1YHhsnXPPpIgQvDQ7X0Vl87SB9sYwBXTcxZmLaSu2KHWBkMgvY2
+	77jul5swdrICdgEy5B+0ylrQ8w1plsTwZ5daUqlSL29XM3YjIZNV97megj34VHXborXm9XWS2bA
+	oeHvgXhh9yoRxcQTJMAGaYr8nlCz/Ey1XDdOLHCoHN0f1Br9T+NNpdFdNSUuUGusUbjnMc69bN6
+	j9/0lmfBrWOXharH2En4Bbs9zmrJF/7NImNzAjnkJaKuzc91PWZiKsmNM/4Dn8V9QyFstxrT+Rk
+	hOpv8Ed35zStggRbzXO5F9DBsrZ84tSwD3cNe1jgSHplKwlLJdIIzTNjJS6ryM8BmS99QcRdujS
+	QuO2VHehlbrUQXBAj6mTislcnJdy5m8k=
+X-Received: by 2002:ac8:5dce:0:b0:560:25c4:4b33 with SMTP id d75a77b69052e-5608c93c112mr7561631cf.8.1797868228765;
+        Mon, 21 Dec 2026 07:50:28 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92495da04ecsm14887426d6.26.2026.12.21.07.50.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 07:50:28 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xffed-00000000hN1-2nAe;
+	Mon, 21 Dec 2026 11:50:27 -0400
+Date: Mon, 21 Dec 2026 11:50:27 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Mostafa Saleh <smostafa@google.com>
+Cc: Pranjal Shrivastava <praan@google.com>, Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Daniel Mentz <danielmentz@google.com>,
+	Samiullah Khawaja <skhawaja@google.com>,
+	Logan Odell <loganodell@google.com>, iommu@lists.linux.dev,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 0/5] iommupt: Introduce IO page table shrinker
+Message-ID: <20261221155027.GC134039@ziepe.ca>
+References: <20261001230219.818128-1-praan@google.com>
+ <20261002150844.GC3481470@ziepe.ca>
+ <asMuigioXmHZmjO2@google.com>
+ <avG97sxE2NFZFtvE@google.com>
+ <20261109145250.GO663069@ziepe.ca>
+ <aw2Xw-YHULUaP3Iy@google.com>
+ <20261209144939.GD1074888@ziepe.ca>
+ <ayLrAJhj2ox9qvj3@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <e9037120674765c4b54c6bea454fb100b88442d7.1797724915.git.chris@chrisdown.name>
-X-Rspamd-Queue-Id: E3E4B4001C
-X-Stat-Signature: s1ghw5p8rai1cqysfdp9fzuizqeft66f
+In-Reply-To: <ayLrAJhj2ox9qvj3@google.com>
+X-Stat-Signature: rms1u9ibu98h1mogmhj443k4a4c7f4ra
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797867763-312422
-X-HE-Meta: U2FsdGVkX19jx7L/41oAeLhLyq99/R0db1PwBDIdpg0gXlzER1hiUIPTPSmHI7/2rIZ5YLDpJkBLC58wC1VcEwliWMC2gXakjsRDGZ+shG2v/VKb329bY2dQ7i9nadd7xO05Vgx8Ue9/gPMiN6tl0JTjQPHMfUZ6bsssoxOAxs7jRR/9KIYmSMm7h6ao6/HcoeYVciL3kzroXBMGAexaqYkRswu4/kQ4hxgRa1o7m1raebkKqF9YQkTakCLesyEGWKdrUE+nW4ev3+Jl82ikvGSGybLKdQ+1o0sFtkxkjvav4gYszDIuyoA9YwXdJw8d0Ru/FDe09ftdr44GcyDfUNDz9F90ZEynOvg951YV7KH5tdnn/15X8WVowSYQtl2nhQkvMgHTvaohCLCUvAAmnQxYfaHmLwS/eCcdJR/5iEnqniYnHOXH0OoCx9P6l0Rnt8FRLuMT2fIkhJWcgW+eikQNilXntg963VIvtSRLbfotQ8sf1QHYWoJBKtDMPRuLTJt4gTm/z1X4bfmoEhNSFUlDFkW5VM5t5bsaR8pED9r+ZWIFiyJkNn8a7wUVxOhNCh4c1IPcqtX+M3gPD/F7jRYJz++yxOdGfhv6Ka3Cr70mZhMr9XCQh9FNLji0hsycXG5h2z2p99D/Sq6dDMVjZWd2M0BLsn0m8JFV3mp45ABgAO8qy/ejVjm01MnjSBVOAGCX6X271ZAKDvwsjwkpvaYIw2M//uJvisWWt3QOHDMvjJ2/eoGPGnUyMEEPyCBlK0SJ6SgXeNmFxcokDgtjbcHrxh8u5CX/DoQVam6frfaR42M8WsKDFWWJXZde+HWuCXMBfT6qe6m+Wc2KHb1vsy83ykmH9V33AoZnM+2FhnOmSYXnkNLytAOJU6m0GpxVCeZ5ChkXmkRaYGQalEBpR+MALSWdWa/GrOYOVkgvTIbMot2qRut20b02y7LSnnUVkNVLsS/ppb6VFsNIrKY
- sVV8UKJ8
- ZRhPBLV8rMg++0AeJw6FGDzQGvPWNREm3MoPL802Q6GqG3L73SjAN0VjovpdVoZEn4s1zKmlj8GXvUdJgpDWGx2kHkclgCaH1720LNoBZf4Vk6ECm9Y+1K/VvnebhiI1UJ8hH5d4v3UZPA5Xz79v4U2MGmfjZmhvduSM56yxkt2MLT29FpgTpeSaSDZ20oGJ0hTnof25CaKlyw1RXn6qeNjsRhO5hResdF+ki+2IWfmxJDpItrKWG1qeimHXqgtDlHu9unKwh5G9apMk24VN9y0XxSUAeHQr7Vh/bKOATKWGnyeXbW2g0odQ1q5Q5ocg4SwNR6qZtlXtyVyZtYseuchi0L2pCaSkdwJ1finZsXuECzteyaV3frz5k/keWVnfIoNEr7mchITwLnPu03Q7JoL6VFjam1MnjhdZY+LfI70667eLstQ2zOJtvvlvtQxflV3iNvx5vvjit0pUXPNfiLoKNlV7vjOJfcrltEaqiAHRHgV/iEFIH9bXPxBgByNUVY92VVcZTRtGJr171HMRYOup+oxlTL49yBojYxgyxALxESSQ=
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: A4D994000F
+X-HE-Tag: 1797868229-507107
+X-HE-Meta: U2FsdGVkX18LcSoQNiL1ULIMmfzkc9DqY4aCPSqO4BrFpslQ/FpyFdLZY/oRUbJDkHWLXNAHGCZYO97zkXaHarWAiEAQua+o03hdpQSw5F0wvZ97f46tBThslW8JzQgix1JjZM1r04qrQ7RQrIjOyg2bnANUggdlLEEILg7sU1kqzwFICVP4A+upMf9wtd93Ma4qHy6Fq+N1G6RITFzc/qjsUSSXMZ/H7zdG233yDqEcYwum+h1sKZuQJU0wOaSKxoITDrgbXboZp+qitZWIKtbehcX/xLE44qmfxlbHz7OExj3drOGS7yQVakhUVudbfFt4CEi4ixsYrBzLYhqEr10uC/VGk/fLmmB2sX01a1zMQSfSp7nIlz8Wz+zpIVWn9b3MakoyH+Lp1tKU0XgDUsIucAtdmCgxCbTMDrXLThzPEF4hMtTkbgJhoTQd4y9VYNy9Hp9Xa6qATYpDKCDXbjsFjylnfS0+633fx0Pb5VLq19aoacHvtObc2MhgYA61C11bOFBs0QR4pL7rH/43/RnPxjKNjE0EZqYzD06V2Kt0/4q7SVfRbihdinhFN1QIGjXlqZL6MaDeiAfhBjgZRPJHLoAnvNSv/q7csFB8I3f/gNZNrW4G2Vhwk3K+QsfzeIPdHZElbUp0M6Z9jSNXWL4NKS70YurtX/5+1q5lKEWKrb8UxCXZh6mvmXZhMPwO3lw3/FYmlsCz7FZJo7THwNXkR59YfCQwamOl74hHFetZDyizNvrUfqZUX76EBKpYdGcpxMBM/F1nN6E4PA9X35rfwHRuA2IQYNWW0ZHcR5bAan+skTTCUkNWvD9YVEvA7tFbvse52ih79k6y8RIioqM5QpXFKf81PleBFPnW23BH+rrqyysia3+s8Er1A0b6AH3O1hnUPAfnWYAgRcifreqTiLdVCcqHnMC8kV7aw1J0hbVSH2GrhqoEx8SDw1vzNz4c5UpVo3/I8+aZZ7D
+ jPQzoW2I
+ YNeQQCEXMMIvbjg19PKFy9RiBBdEiVwuNtgY37ppChKlFMXy9zSa+mH/CU3HGyxTpdCDtcpdByvoIoooQFDkADJuTFuDA3HpVLLdsb4ZEKef2L/HIfGNs4CzQJyCKeO5AlaC+INSJVlH9Qf0sbiwzJNNUrvvre8tpCetoGdP9JlWMPsEGuIveSr8SjjCeou1LIOGAzoWd8QVEvMpRIkJMXQFk67Ccjs1ELxCTpO7810MnAApyhdwVY90WlaDss2mMmDTlbYqUAbCFxf+cNSBz9qf7CiZfpatlwSg1VeUzITkOuZWDN8G1RDNkPzuVkFefgRCul9zMPDdcmweByL+uwyAScDUepuXu7DOtDIt45LIxOZuq0Sin83GC5J+A0MZHGd0zXFqPQzPLAf9IabtMi1MZoa6ZzW010aexYp+8UbsHsjsyV4sE04E9mxQJPb+sqIR1fFqedHODWzXMwMM/p8OU+yWdmUxlifc8+x51nadNSoEBQQfPPx0N1irdbjt3SZ5r
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,49 +140,54 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 20, 2026 at 09:26:08AM -0800, Chris Down wrote:
-> get_cmdline() and /proc/pid/cmdline each have their own code with its
-> own nuances, despite largely doing the same job.
+On Wed, Dec 16, 2026 at 07:48:16PM +0000, Mostafa Saleh wrote:
+> On Wed, Dec 09, 2026 at 10:49:39AM -0400, Jason Gunthorpe wrote:
+> > On Mon, Nov 30, 2026 at 03:35:31PM +0000, Pranjal Shrivastava wrote:
+> > > On Mon, Nov 09, 2026 at 10:52:50AM -0400, Jason Gunthorpe wrote:
+> > > > On Mon, Nov 09, 2026 at 12:34:54PM +0000, Mostafa Saleh wrote:
+> > > > 
+> > > > > I believe there is a value in supporting other users beyond IOMMUFD/VFIO
+> > > > > (eg. DMA domains) or even outside of iommupt, I haven't investigated this,
+> > > > > but it's worth looking into either integrating the "iommupt clean(gap)"
+> > > > > idea in the IOVA allocator or more generally rely on refcounting +
+> > > > > shrinker (or other method).
+> > > > 
+> > > > The main point is to avoid the refcounting because that is going to be a
+> > > > perf negative for everyone..
+> > > > 
+> > > 
+> > > IIUC, we are also wanting to avoid refcounting for observability, right?
+> > 
+> > Yes, I think we can lock and count just fine for that purpose. A new
+> > iommufd ioctl to query what is under an IOVA range would be
+> > appropriate.
+> > 
+> > We don't need to maintain live counters, IMHO.
+> > 
 > 
-> Unfortunately this has caused some divergences over the years. For
-> example, /proc dropped FOLL_FORCE in 2016 and started passing FOLL_ANON
-> in 2018, but get_cmdline() didn't catch up to that until recently. The
-> two have also come to disagree about tasks that overwrite their
-> arguments, as setproctitle() does.
+> I have been thinking about the way forward for the reclaim part for the
+> DMA(or IOMMU) API case as it is important for mobile, and locking +
+> IOCTLs wouldn't be re-used easily in that case.
 > 
-> In terms of archaeology, commit 21a6457a79a0 ("proc: Update get
-> proc_pid_cmdline() to use mm.h helpers") made /proc call get_cmdline(),
-> but get_cmdline() can only fill one buffer from the start of the
-> arguments, so commit c2c0bb44620d ("proc: fix PAGE_SIZE limit of
-> /proc/$PID/cmdline") gave /proc a reader of its own.
-> 
-> Let's move /proc's get_mm_cmdline() to mm/util.c and have it copy to an
-> iov_iter instead of a user buffer. /proc/pid/cmdline itself doesn't
-> change.
-> 
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+> So the path forward can be either:
+> 1) Add a generic iommu_clean() helper, that can be called from the
+>    IOVA allocator (while trying to avoid the fast path free_iova_fast()) or
+>    unmanaged domains can do it themselves handling the locking.
 
-Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+This is what I was thinking, dma-iommu.c can lock its tree and clean
+it the same way as iommufd can, it just keeps the locking of the
+table in the caller which follows the general design of the
+iommu_domain ops.
 
-> ---
-> v2 at https://lore.kernel.org/r/4e25716adf168f4c59dc0ef1d2caa889f1b4e1a2.1796349991.git.chris@chrisdown.name
-> 
-> v3:
-> 
-> - Send independently since the other two were merged
-> - More comprehensively list the changes (David)
-> 
-> This is based on mm/core's for-next, since it needs "mm/util: don't let
-> get_cmdline() stall on file-backed arguments" and "mm/util: drop
-> FOLL_FORCE from get_cmdline()" from core-7.5.misc, which mainline doesn't
-> have yet.
-> 
->  fs/proc/base.c     | 133 ++--------------------------------
->  include/linux/mm.h |   3 +
->  mm/util.c          | 173 ++++++++++++++++++++++++++++++++++++---------
->  3 files changed, 145 insertions(+), 164 deletions(-)
+If the clean op is callable in an atomic context it should be pretty
+easy to implement, though you need an algorithm to locate the gaps.
 
--- 
-Sincerely yours,
-Mike.
+> And do we want to tie those together in one series or split them to
+> not block the IOMMUFD work, (maybe we need to make one depend on the
+> other)?
+
+I would not try to do dma-iommu.c at the same time. Introduce things
+in a way you can do it later
+
+Jason
 
