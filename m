@@ -1,96 +1,122 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 86FE6606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 11:37:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0848F606A336
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 11:48:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oAFSq8CE
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aX5fmf8L
 Received: by kanga.kvack.org (Postfix)
-	id 35A726B05B2; Mon, 21 Dec 2026 06:37:46 -0500 (EST)
+	id 1ECF06B05B2; Mon, 21 Dec 2026 06:48:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 331B86B05B3; Mon, 21 Dec 2026 06:37:46 -0500 (EST)
+	id 1C3F26B05B3; Mon, 21 Dec 2026 06:48:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 26EC66B05B4; Mon, 21 Dec 2026 06:37:46 -0500 (EST)
+	id 0DAE86B05B4; Mon, 21 Dec 2026 06:48:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 0183E6B05B2
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 06:37:45 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 7217EC14E1
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 11:37:45 +0000 (UTC)
-X-FDA: 85567790490.29.28EA6DF
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 8832840003
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 11:37:43 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=oAFSq8CE;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf27.hostedemail.com: domain of alexandru.elisei@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=alexandru.elisei@arm.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D5CBA6B05B2
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 06:48:51 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 6BB3681499
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 11:48:50 +0000 (UTC)
+X-FDA: 85567818420.09.2A8A33F
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	by imf03.hostedemail.com (Postfix) with ESMTP id AFC8720006
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 11:48:48 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=aX5fmf8L;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf03.hostedemail.com: domain of studyjinhuang@gmail.com designates 74.125.82.178 as permitted sender) smtp.mailfrom=studyjinhuang@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797853064;
-	b=ltZiRuRdDDYtGoAmV7lQ6fOic5zIsLW0x50AVjZ+GRDF0bmFcyxWuQNeik/oEpPEQSZ7nn
-	W9a0sWpx+iX10QTOSJjubKyj/GqUrT8ZH6XPYmIDEMpFC4T4plK2hOfJfrZQfCmnSnidBM
-	btq6My0LjlQ6/HToMhdEAn46Sm6zb34=
+	t=1797853728;
+	b=luDrv1vUC3ZIy9fIjwMjZ12nCRbUrUeENsNHy2vAvnFStrYCb/2zcTxSu6K8sNXLb0GNxS
+	mZxDzSN0qjUSZUyu7TnwsJykmOCAeoHkfpk1B2WYVkTUreDGqTbc9SIXyyUzC15YfUsxir
+	GBsZF+2GVxPdIG02qfHWS/AZA55gd1g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797853064;
+	s=arc-20220608; t=1797853728;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=r3+6KJvUFJcTdnSPU8R7e+TnDDvOWFHWu+cM8zcHM6s=;
-	b=Xr87Ho+TOQ9mYZdAhRAqlpl7o5gdfQ/hIIA/v+rAp7HkMsvB+N/VxGPbcfyMj0Zoe9Gn/V
-	dcNp3pNm6Z97meI2oEpErQuunyvpzJ01t2x/OdXGwUqYZBZV73dr7yVRvsEat44H1yE/Ev
-	ZVYtJkPGTyEeWvwuHplSCukcX9HMb/A=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=6eCAiCIx+t5U4cQGMAT5q/0ovB8acnZ848p2mpCeLwQ=;
+	b=otwC2TM6bjOuSklVIzQtuaV89OULbT9qa4pg+qtCKyt0F7ZtzBT0pGXDGypyLGYNSLRQkG
+	3ChdXW7TBxF2xcbBWvNhxi0lrFsWH5yQRX0w8ROo7FKqUfG2kIHFenLYRU4jqGnuLU1h1B
+	e76pnXpte9RDLDQjUAbb3PCC41h7KNY=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=oAFSq8CE;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf27.hostedemail.com: domain of alexandru.elisei@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=alexandru.elisei@arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id ED1271576;
-	Mon, 21 Dec 2026 03:37:39 -0800 (PST)
-Received: from raptor (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8946A3F85F;
-	Mon, 21 Dec 2026 03:37:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797853062; bh=MHYdLsI1c1VzxFYTAK+5HZ0DNavkGH3RgveeSWVclhM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=oAFSq8CEDQg86u4ymP5KMvHzdbHM/LvRWTfjeKDp9mqHIxgihgb+b2y3uvEqlADSp
-	 Ip85zIRwrhOz5CwA9J041yMa25IwH+NyKtfqL2R+4ZWS8anQCzsx/cMLhodulvmwY1
-	 Q3vZa90ODJF0e/++hfl6LvZIV3swBkB8wgp37aDk=
-Date: Mon, 21 Dec 2026 11:37:37 +0000
-From: Alexandru Elisei <alexandru.elisei@arm.com>
-To: pavee.zheng@gmail.com
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Alistair Popple <apopple@nvidia.com>,
-	Balbir Singh <balbirs@nvidia.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Gregory Price <gourry@gourry.net>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm/migrate_device: skip migration when dst is compound
- and src is not
-Message-ID: <aykPgdxMDR4lCsHL@raptor>
-References: <20261217-patch-fix-mm-migrate-device-compound-mismatch-v1-1-c1782910e1e7@gmail.com>
+	imf03.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=aX5fmf8L;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf03.hostedemail.com: domain of studyjinhuang@gmail.com designates 74.125.82.178 as permitted sender) smtp.mailfrom=studyjinhuang@gmail.com
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38ab58f2d41so2530133eec.0
+        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 03:48:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797853727; x=1798458527; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6eCAiCIx+t5U4cQGMAT5q/0ovB8acnZ848p2mpCeLwQ=;
+        b=aX5fmf8LhZTz5b6PJ8g7UlmRh3T9YDMp11kGwMmkxyoUen+6kn1CBmR2h3NN6sN4RB
+         5gTxauDBfTgm9G41Oa3UzRq3Ke+xyHyKQV5whx3utfNo9YcQGGnqnDAA9XzkwY6Mxn1I
+         h9LfmoWHsmXlFCvdhIeZOFq2ttVJxz/fL/cpTL+vLmnc5gy+uUVZs0j3JIqXKrPEO7az
+         h4ag6uAub/mE7obzEOU80zVEKEXkAZnQsNyK4H7Wltu74c6IAghroOxQZEwqpDePZjWZ
+         CqUrzxx/MHnk2d7t2MR2AiZuld5Gy/g+NY3lxPuefokrb9lE5t2TzdENtBmBvpgEu2eg
+         6g/w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797853727; x=1798458527;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6eCAiCIx+t5U4cQGMAT5q/0ovB8acnZ848p2mpCeLwQ=;
+        b=fgL7FtfI1R1pZezt4tyR+TNI+dbbTC2oNq6IV8xu/nN60TJQoM6vU0GuuzBNzstu7p
+         oFbh+UjaNFv1NPancQlbnmBCFIiwhA2B/ncRWWSNQSQYCWzUT0QKLaJFdncuUscB2H/I
+         ny2j7yYHhhFPGvZM3jGz+EmdPYXhykzEWkoFoA7xYPVGTo4t7nV2aOw8H1wlH4bH1LtH
+         LUIjVGwW9+TdGwhZXJm6scbW1/+w02WQDr1TP1eqqRZt2ufGdmfN/WItNSHMKl6aXG5O
+         /ytospFFGCDcF8jKcM7LBoHPTKIUd1xsR27cOhaBZNqLwVbIModTPPbad32N4+6wmwb2
+         bkQw==
+X-Forwarded-Encrypted: i=1; AL+hErH0h8RA8Oe3Hy8m0XHi6RcNWLSSHSqM8RtOYffdAyUBGqvO9BV3vh6xjyO+yG/OGqo9ZtEFxoAXKg==@kvack.org
+X-Gm-Message-State: AB4q+uHs75EYFNIq94k+D/mB4C5qgx76u3kD1kLmTOhSCF713S2BYsM9
+	tyUmogyCw8Rs/YmWxMxMO5WYzZ3WVZ+/jqG2qA28V2X8TbhloyWnilw4
+X-Gm-Gg: AZFdTZcmLqAYFxNyTES/rnqd7eKLcWVGKPO6cwnWu4vQy+9lbDQIWC9ASKRslSPAeeI
+	ofB+iJlLYoKducYKsGnWBoAzaVwQWl4DaDOwadSencRZcAtdm7fU2P3FAXWQ/9jDthFEqqZw7DS
+	f9QJhObacpENWUtZ2oz3Z+euT4CcYk8CeYyPlFqLAlZicsMIwB9qDnXUF1IIINNuUFuO/8g2deT
+	Z84WQVmnjjYWJENyDsUqUXiLXoEeFuS0n+nZbxYdioLDq4xVaA3CM6b2tdvu6aT7qPcUna8GApC
+	TC1/PIfAvOchVgmNWlTn9Qe/XCKf1VvPl/+7zJIISAivdrmkQXWFZdJQHmGFEbRaBvDTEYZU31j
+	ME+21sJ/CWp1RFo+BQv6idUnq4YliYRZyZ7lqyTQlbxu0ucrX0ANbKtyX0UCD9t3YcQWdohKy0c
+	jCLkSeR+iB04XCNAWZgI+EG37+Fda0jIZgIro3d0EAKfS66mtl4EptZavuTRuzoWWp/kmPby8AM
+	E9bbujcgCXDyaVE8gwYlRiHSHGZ+z/6V8LHXdedz64Fj8HxXTRXSWNDIQX2N6AFdR4DKp20Xqp7
+	fU7aTNkKNB/1+4yu8k4FHtRTpVEHDdPQZ6G+5EcKzuSJJinLhV/3zX7JA1fGqx4QBA==
+X-Received: by 2002:a05:693c:2d88:b0:386:cffd:bda6 with SMTP id 5a478bee46e88-38a9a346013mr10833462eec.5.1797853727292;
+        Mon, 21 Dec 2026 03:48:47 -0800 (PST)
+Received: from jin-INTEL.cs.utah.edu ([155.98.68.8])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm30123059eec.24.2026.12.21.03.48.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 03:48:46 -0800 (PST)
+From: Jin Huang <studyjinhuang@gmail.com>
+To: akpm@linux-foundation.org,
+	muchun.song@linux.dev,
+	osalvador@kernel.org
+Cc: david@kernel.org,
+	hongfu.li@linux.dev,
+	linux-mm@kvack.org,
+	Jin Huang <studyjinhuang@gmail.com>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH] hugetlbfs: fix fallocate() not dropping setuid or updating mtime
+Date: Mon, 21 Dec 2026 04:47:50 -0700
+Message-ID: <20261221114750.102995-1-studyjinhuang@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-patch-fix-mm-migrate-device-compound-mismatch-v1-1-c1782910e1e7@gmail.com>
-X-Rspamd-Queue-Id: 8832840003
-X-Stat-Signature: ijbrgp6y9iki9hic3gjy1r37kr1ggk51
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: AFC8720006
+X-Stat-Signature: stny4uctdw95had7kqtfcj441qahaood
 X-Rspam-User:
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspamd-Server: rspam08
-X-HE-Tag: 1797853063-24533
-X-HE-Meta: U2FsdGVkX18aC+nxHaF22nGoNRpH7s/U7eg0bUi0mP2kEszy36oSxRafhVqIWDNyry/0m4zzoBsi4aaugjfAeENbmFN1Z0t8POg+C3eq1nmC4PQ+6gQaBPzgqHNWyBmtoUWu1j153YRJGwkqZtxAayT1BOuUpuJjkUlT3gUVCtkhTaFfO9a4s5POudgLZSZkEE5OcB8PzbXA4j4gfEPJZ6Yad5/SsArgpQ7gehYiuWq/fzP4u48oyR5PJm09mryZKrpDo7kEOjAQ2fgcW0M+ing9G0w0dDwlBeKStlkYfh3fOWm4sGzndtluyF51SIk3aBgFu+uMl61Vk+TygZ7tjx5xqYxlInxsgVhs/X+1GbQySXLf88rYIcQTJG7YDQeysgpNBUHW8wBQQwG3xmDIyiXz4bHGeT14X+93lTuCT+JTJ72PzHdvYYSFh1DcMopoihLKPCH3GCWNLIFmG60AJjmVrnKCPtSxHsUfmO0e9gbeLgZtphWr6FvWpfGyNlac/eNeqVpUzbmjQ/gmfM9YVlT4YwTBsjc22MVajzS7g42VJN0Rc8snMhJmn9Q52TXKMX3v7n0rgnfipw1d5o2x9AgA4l1eBM+IPq6YyFV1C+kFc32fRgMYhqTU0FOw9SQ170utz8bxQe9M7xApEPH/DnhST1RnwihBTETUORWAtIeggaUopsKXMdQWnZwcK3pTSp0yWQ6GagvqAh9RXTFpWHxnGimvTouLfj9Gb2Mkqo8TkvnVNvs3byDdUmBG2ElqlnZbSaMWUPZ06uTJMoP4wQIzwj1e5h8B/HLnxCNWp8htWqOeVR6fQbb8iF7Gbv8fEGbOzeG//7/WW1pHGC/WJRhae3+JTI+1rOkIeqq/qBV2oSe+FdU7lOXX3AGtkBTZ+u/GQq0rbTmaxxVlh8x2v3JSvPspZRJOqYaA0k1sNlFwh8F79h31DKDI4VrMWV8FFwjZbuUopeX2vngAb6N
- tW6Y+VSY
- ejZrECuj6oXDipt0PJCUENf/lH3IFwWdH72xlM5zVadcyYBEHS+UTdH/gCIA8hUCueGy0i9e98p81o96rWema+wlhsEVf2NpVWrIbNfQlHWeoTv5nOmYbYy0lwEoaTNcBmwiQ5WrhLMufRQSLLmqY+M1uM8hcZGmYTAOB6mDmqz1BW2+TCxaPrceCt4jXvUjndlXqXwSlxRckmYE4Ai5XXbWF0WXQI3sZiZN0TLyCmx3QwH0jIPlAonqUDgbPwLI8QBUkhsqqinFuDj4xH/swsM3+QRiYfYnsyXlCoaD5RJbiJKBcQLOgG+iN7ONr+IW+E4pT9e3KLZYJhBJBsxCgqVx74VKAeHnZopuio6em/WmJuzAIHJLuNYWnhJIdXmjR/vgBv/jTVnalbR7/sTrO9b2PId7qle3XnTdjRLOr/gSwBEO6GvpqqJYyGmFhYIRIKFcoj4vFtnQMS+KhppWTCgWmlJNc+Zd7DkVgBVekl3y8VrO9a3vCHzdJGBYw5VwNc65W6woVNlbBKwEEGcQS36QLiX9JKQsseKOIbcCWOIxFfJNUbTez6svgR7O598dOQAoiZeRapbulDRhOVrsDLd8AUCmzGE91IzBvnUNht8BJ3Qde5q1/pZ3XyA==
+X-HE-Tag: 1797853728-57894
+X-HE-Meta: U2FsdGVkX18NZCd4Dovzss5Ij65Lj7WPBVI7WXiJ25XnQFuN/22JmIwXeRAX2oMvZxLUswIGbhzKWxeILzgOq+8vVf0ieLF5DxR3q7xFFW3uxW0GiDY6sEoggYE04/rQg7q3y//Jk8kfHul6k+eGAFatXEh2l4UDD4clAn702daXqLAK68mUChH/xrHxzf0Hb4a1hLJGJ6aRCmls+ejbXiksXduEFzxH+HqOl73fV1/JIpdiMKib+oyU17kqB1sAYYKxexN04ZzGZhBqdS/LkwzdEvmOuuIpR3MQN7kDyCGRcCAl4EO/AzrxZlV3qQoVtkxxVgWoTXx44twiEgCnr1B44hRWCp+Eb1PQ4CbNHA1R4PIgHFqVUN6deTs8j1TiDf+CZhAPSYgCgKRCVZG+M+GYPtb2yDbmO6NBYm3k7Yzv0xYLYIufe1cw8VrbbKBeUJ0dJ0KfRYWmn88+ZZUhFofRyt8ZkywEoA1L/lndVN/KrLMvhzBo7D7D3du6rnTGR0mW6xw4+5I0o7n8xJD8gcGrfuO0Za+QC0Pyu71h2MblsUcByfPxIQ4CQYu8IQakF4UWQ0PCuQkArokJWbDSfqGumiXkjbFTYK+eI87gUY5zN/jtjC/K+Ny8hL52/jNBd+PN6ExjXSE1NZT4ep8zgek3U3kR8SfJzFdsopu1GhIUTUlJ9T0iccgzYpLque2OJXDBgqBQu12nWtmmUtaRxSVrz8RX44fDYCHUkD1B2LVe6T6AOe1SyiJwKwy7jfdgkvZ2g035d5ZE/6oEKMG44dYKZoGjWmZ0S9xy38xjjmk6lhh1QvLzdQCtPvINaknnof7ACncMEl0oy2R1l5kzh5vEAVTP25MX1M+Y8beF7bciMsVK80Mp83c4grJfJpwME5aJ1CDtxTes05d+QCPH1yuydX1ss7XMJ6Hw0K3nWNTE76zHWaNF62D07skXMhhmf64R6VzpSQ2QycNfhY9
+ p0bS8zFx
+ BdgqfDuLn1J5cdTshMzqxkpgnjvHCOM8UdrSJbAYMxP8eSXU8nrCtGQD999pjKDMk4NeXTeufyYYhtY+jkTukNeRBix8JeuxnxPG2vm6/0l5Li/5FC638MUqcj1TQukuT/Du7Fr+oZPg9csxScr8lfRgw1gf5ue6CV8TR3eNgYXUkhBOIrbG8U7zlWLL6j/qI8Rw1V7wLkRGbCeJjivkuQce/oHZLotuNe6D4pd3XqvqOJqFDyOZ0B7o65XTNxHhuhkOetMjQZu0UfJ/umAXht2ODa+SV+jxhOfuXtP+eTfZEs1oP4T6PlhADynTYv3OqoNfjRKWiDIzwwympNwuTXCFHqHw7xp8q2o5fE72lflG+YjPyCZyZyy81qAkS+Q+LY/fcIEgRHh746LF0C4IQPOGOMHNnaVogC/kV4MR2oNjLHioUriMPipX1HLShX+4YolgXX2yirLOXO3NhQVmVMJWXRnx3DCD+HkhKkPp/oysOWZ0LA/QR6rXR7TllP6jkNlgHkVMWHOfTF0qPjR8u7jJNMvd/7Fya7keRg1s2dWzdqUBrLL29ialTWi+47LAJMwzGB0CZ8hEOT7AXB6H6h5JgAGE4GiruA/HvyfDddni+7+oC/FVfIQQesoEsF6dvW/20EFKip6DlMv8Af9+kLiKG5CsrDPpf7dCr0BKuA/qmGo/Ds1a7UGcuHbG4HkXi8IQ3x4fLZSrLe8U=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,86 +125,129 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+fallocate() can change the contents of a file, by punching a hole or by
+extending it. Like write(), it should therefore drop the setuid and
+setgid bits if the caller lacks CAP_FSETID, and update mtime and ctime.
+The VFS leaves that to ->fallocate(), but hugetlbfs never drops the
+bits, updates only ctime when preallocating, and updates neither
+timestamp when punching a hole.
 
-On Thu, Dec 17, 2026 at 10:32:28PM +0800, Pavee Zheng via B4 Relay wrote:
-> From: Pavee Zheng <pavee.zheng@gmail.com>
-> 
-> When __migrate_device_pages() sees a destination entry with
-> MIGRATE_PFN_COMPOUND set and a source entry without it, it clears
-> MIGRATE_PFN_MIGRATE to abort migration of that entry, but does not
-> jump to the next label.
-> 
-> Execution therefore falls through to folio_migrate_mapping() and
-> folio_migrate_flags() with an order-0 source folio and a compound
-> destination folio. With CONFIG_MEMCG and CONFIG_DEBUG_VM enabled,
-> mem_cgroup_migrate() triggers
-> VM_BUG_ON_FOLIO(folio_nr_pages(old) != folio_nr_pages(new), new).
+Call file_modified() in both cases, as other filesystems do. Call it
+before changing the file, so that the operation fails without side
+effects if the bits cannot be dropped. This also drops the bits and
+updates the timestamps if a preallocation fails halfway, which is
+correct because hugetlbfs keeps the huge pages it allocated up to that
+point.
 
-That looks to be the case to me.
+The impact is low: a user with read and write access to the file can
+also change it through a shared mapping, which does not drop the bits
+either.
 
-> Otherwise, folio_migrate_mapping() copies the anonymous mapping to the
-> compound destination without accounting MTHP_STAT_NR_ANON and
-> mem_cgroup_migrate() moves the single-page charge onto the compound
-> destination while clearing the source folio's memcg_data. Because
-> MIGRATE_PFN_MIGRATE was cleared, __migrate_device_finalize() then frees
-> the destination folio (uncharging a full compound folio and decrementing
-> MTHP_STAT_NR_ANON) and restores the source folio with its memcg_data
-> cleared.
-> 
-> This mismatch can be reached in nouveau_dmem_migrate_to_ram(), which
-> caches order = folio_order(sfolio) before calling migrate_vma_setup().
-> If a concurrent partial madvise(MADV_DONTNEED) splits the device-private
-> PMD after do_huge_pmd_device_private() drops the PMD lock,
-> migrate_vma_setup() splits the source folio and populates an order-0
-> src entry without MIGRATE_PFN_COMPOUND, while
-> nouveau_dmem_migrate_to_ram() still allocates a compound destination
-> folio and sets MIGRATE_PFN_COMPOUND on dst[0].
-> 
-> Jump to next after clearing MIGRATE_PFN_MIGRATE so the mismatched entry
-> is skipped (with nr already 1) and __migrate_device_finalize() cleanly
-> unlocks and puts the untouched destination folio while restoring the
-> source folio.
-> 
-> Fixes: a30b48bf1b24 ("mm/migrate_device: implement THP migration of zone device pages")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
-> ---
-> This analysis and patch draft were prepared with the assistance of an AI
-> coding assistant.
-> 
-> Compile-tested on arm64 (Debian GCC 12.2.0, defconfig with
-> CONFIG_ZONE_DEVICE=y, CONFIG_DEVICE_PRIVATE=y,
-> CONFIG_TRANSPARENT_HUGEPAGE=y, CONFIG_MEMCG=y, and CONFIG_DEBUG_VM=y)
-> via "make W=1 mm/migrate_device.o" (0 errors, 0 warnings), and checked
-> with scripts/checkpatch.pl --strict. A full kernel build and
-> runtime/GPU/HMM testing were not performed.
-> ---
->  mm/migrate_device.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-> index b4660eeb975a..8b6396b666ec 100644
-> --- a/mm/migrate_device.c
-> +++ b/mm/migrate_device.c
-> @@ -1223,6 +1223,7 @@ static void __migrate_device_pages(unsigned long *src_pfns,
->  				(dst_pfns[i] & MIGRATE_PFN_COMPOUND) &&
->  				!(src_pfns[i] & MIGRATE_PFN_COMPOUND)) {
->  				src_pfns[i] &= ~MIGRATE_PFN_MIGRATE;
-> +				goto next;
+Fixes: 70c3547e36f5 ("hugetlbfs: add hugetlbfs_fallocate()")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-b239631f-47a7-4b7b-9062-1750cf879088
+Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
+---
 
-This is definitely a logic error, because a source pfn without
-MIGRATE_PFN_MIGRATE communicates to the caller that the pfn wasn't
-migrated, yet the code migrates the mapping and the folio flags to the
-destination.
+Based on mm-stable, because several hugetlbfs fixes queued there change
+both functions. Applies unchanged to mm-unstable, mm-new and
+next-20261218. On current mainline only the context of the hole punch
+hunk differs; I can send that version if needed.
 
-I think we should skip nr = folio_nr_pages(newfolio) instead though, and
-mark all the source pfns up to i+nr as not migrated. Can't put my finger on
-exactly what will blow up, but it feels wrong to migrate __to__ the tail
-pages of a compound page, but skip the head page.
+Commit a65c9cc06ac8 ("hugetlbfs: don't update i_size and ctime when
+fallocate() is interrupted") stopped an interrupted fallocate() from
+updating ctime. With this patch it updates ctime and mtime, for the
+reason given above. i_size is still left alone.
 
-Any thoughts here?
+No Cc: stable because the impact is low. Precedents differ: the same
+change to tmpfs, commit 15f242bb65b8 ("mm/shmem: tmpfs fallocate use
+file_modified()"), did not have it, those to ext4 and fuse did.
 
-Thanks,
-Alex
+Tested on x86_64 in a VM with KASAN, lockdep and DEBUG_ATOMIC_SLEEP:
+- An unprivileged user punches holes in, and preallocates, a 06777 file
+  owned by root. Before, the bits and mtime stayed the same. Now
+  hugetlbfs does the same as tmpfs and ext4.
+- If the bits cannot be dropped, because the file was opened through an
+  idmapped mount that does not map its owner, fallocate() now fails with
+  -EOVERFLOW and leaves the data alone. Before, it zeroed the data.
+- No problems with sealed memfds, RLIMIT_FSIZE, callers that have
+  CAP_FSETID, MADV_REMOVE on files and SysV segments, or 30 s of
+  concurrent fallocate(), MADV_REMOVE, truncate and chmod on one file.
+- The hugetlb mm selftests and the memfd hugetlbfs tests pass.
+I can share the reproducer.
+
+Tool use: Sashiko found the bug. The analysis, the fix, this changelog
+and the tests were done with an AI coding assistant (Claude Opus 5.5 in
+Claude Code).
+
+ fs/hugetlbfs/inode.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
+
+diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
+index 1c61fe65e121..e95f1a377611 100644
+--- a/fs/hugetlbfs/inode.c
++++ b/fs/hugetlbfs/inode.c
+@@ -662,13 +662,15 @@ static void hugetlbfs_zero_partial_page(struct hstate *h,
+ 	folio_put(folio);
+ }
+ 
+-static long hugetlbfs_punch_hole(struct inode *inode, loff_t offset, loff_t len)
++static long hugetlbfs_punch_hole(struct file *file, loff_t offset, loff_t len)
+ {
++	struct inode *inode = file_inode(file);
+ 	struct hugetlbfs_inode_info *info = HUGETLBFS_I(inode);
+ 	struct address_space *mapping = inode->i_mapping;
+ 	struct hstate *h = hstate_inode(inode);
+ 	loff_t hpage_size = huge_page_size(h);
+ 	loff_t hole_start, hole_end;
++	int error;
+ 
+ 	/*
+ 	 * hole_start and hole_end indicate the full pages within the hole.
+@@ -688,6 +690,12 @@ static long hugetlbfs_punch_hole(struct inode *inode, loff_t offset, loff_t len)
+ 		return -EPERM;
+ 	}
+ 
++	error = file_modified(file);
++	if (error) {
++		inode_unlock(inode);
++		return error;
++	}
++
+ 	/* If range starts before first full page, zero partial page. */
+ 	if (offset < hole_start)
+ 		hugetlbfs_zero_partial_page(h, mapping,
+@@ -735,7 +743,7 @@ static long hugetlbfs_fallocate(struct file *file, int mode, loff_t offset,
+ 		return -EOPNOTSUPP;
+ 
+ 	if (mode & FALLOC_FL_PUNCH_HOLE) {
+-		error = hugetlbfs_punch_hole(inode, offset, len);
++		error = hugetlbfs_punch_hole(file, offset, len);
+ 		goto out_nolock;
+ 	}
+ 
+@@ -761,6 +769,10 @@ static long hugetlbfs_fallocate(struct file *file, int mode, loff_t offset,
+ 		goto out;
+ 	}
+ 
++	error = file_modified(file);
++	if (error)
++		goto out;
++
+ 	/*
+ 	 * Initialize a pseudo vma as this is required by the huge page
+ 	 * allocation routines.
+@@ -840,7 +852,6 @@ static long hugetlbfs_fallocate(struct file *file, int mode, loff_t offset,
+ 
+ 	if (!(mode & FALLOC_FL_KEEP_SIZE) && offset + len > inode->i_size)
+ 		i_size_write(inode, offset + len);
+-	inode_set_ctime_current(inode);
+ out:
+ 	inode_unlock(inode);
+ 
+
+base-commit: 68d9de88d78d51fdc175aef5cb7b8be61336bc86
+-- 
+2.43.0
+
 
