@@ -1,137 +1,124 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EF605606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 15:50:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6E57F606A336
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 16:10:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=ZFlAOKNJ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OUk8jsdp
 Received: by kanga.kvack.org (Postfix)
-	id 11DA86B05B2; Mon, 21 Dec 2026 10:50:33 -0500 (EST)
+	id 69FBF6B05B0; Mon, 21 Dec 2026 11:10:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0CFA46B05B3; Mon, 21 Dec 2026 10:50:33 -0500 (EST)
+	id 6501E6B05B1; Mon, 21 Dec 2026 11:10:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EFE8E6B05B4; Mon, 21 Dec 2026 10:50:32 -0500 (EST)
+	id 5184B6B05B2; Mon, 21 Dec 2026 11:10:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C736F6B05B2
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:50:32 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 909FC1A157D
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:50:31 +0000 (UTC)
-X-FDA: 85568427462.29.EC6E3FE
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
-	by imf04.hostedemail.com (Postfix) with ESMTP id A4D994000F
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 15:50:29 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=ziepe.ca header.s=google header.b=ZFlAOKNJ;
-	dmarc=none;
-	spf=pass (imf04.hostedemail.com: domain of jgg@ziepe.ca designates 209.85.160.171 as permitted sender) smtp.mailfrom=jgg@ziepe.ca
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 2B9486B05B0
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 11:10:12 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 8C38A12158D
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 16:10:11 +0000 (UTC)
+X-FDA: 85568477022.19.C1D1ABC
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 58EBA18000C
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 16:10:08 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=OUk8jsdp;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf06.hostedemail.com: domain of lkp@intel.com designates 198.175.65.14 as permitted sender) smtp.mailfrom=lkp@intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797868229;
-	b=E3LeHLGSuuBmowkKFC4FDvrKfZ378tD8eRwlBTfQTxTuRYyTKtBrP13zzLakkaCMa+v/C4
-	AQVTjEZgOarThQ5gNgTGDvXm4k4nEQcfWvMIDUD6qQdfkfeO8S+4UEBGoevB7U0xSJO7CJ
-	zbSgXKGVpoQaFK3tGY+WeRoCgMFH9p4=
+	t=1797869409;
+	b=UMIH2KuSMRD76LGzz2LUWAYE+oBGHZl8ZxFzH6WaX5SlAj+TfVHVUJNUoNGDDeH/NuttVR
+	uuMDyWjmNKLDRviZOfuKjoMIO7/U2e0hkzMnkMOnBu+kfhkYJ1nOL6iQMs2/s6MlQkQ1yU
+	lo+CDlNwm3sycmgmwoKV5gFbD6+blIg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797868229;
+	s=arc-20220608; t=1797869409;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Fl6edl/uxLL/9RgZjv60W+zI0nJwrZtEpyuz+vgVpu0=;
-	b=fFI/LPYKYO6jj4Jom/l7oYhbyYVEdmeForEGo/CfJR4AFSPm8Z8Swk0lwEepSnxnMZsP59
-	ZlO8D1CMxHThSL1RqGay8d4SSVv59yTRh/BKjmrE1lsavRYwyIudESW+s6yNR7J+xY6y6X
-	Af8fud3BFU2pnfoQk6YouUjgSsaOMnQ=
+	bh=6kqDgIhiyL5ULpeR4Hihy+mMGgLpshJbNlyMbZiHlOY=;
+	b=FY4Q9PmpD//35Ezz1FkD2ceHEIyAnRlfIbYDKBQD7UqgumsneR/mH5SVQ08bMbB4rb2M1r
+	vEarNCja0FFWws2JAGmHjyxEAh0ud37Gri6CvBie5Dk5qHsoihpNEdJ5FU7CxWjS+P7aG/
+	EsEeroJ9WraC9738ML38D1yoinO6S/o=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=ziepe.ca header.s=google header.b=ZFlAOKNJ;
-	dmarc=none;
-	spf=pass (imf04.hostedemail.com: domain of jgg@ziepe.ca designates 209.85.160.171 as permitted sender) smtp.mailfrom=jgg@ziepe.ca
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-56036ab118dso3212221cf.0
-        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 07:50:29 -0800 (PST)
+	imf06.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=OUk8jsdp;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf06.hostedemail.com: domain of lkp@intel.com designates 198.175.65.14 as permitted sender) smtp.mailfrom=lkp@intel.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1797868229; x=1798473029; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Fl6edl/uxLL/9RgZjv60W+zI0nJwrZtEpyuz+vgVpu0=;
-        b=ZFlAOKNJN8w1ms3bXhhRSrCkuKXJDHhs5tuFclcBWoRdjENYL5LxY9cGcM1UU1lGxu
-         exvUKeGGGPbx8vL/UmxuI1Q9xvBRiOhuX248alkFdxkL4shW+dwV3JgcUBvxz/NEKkVu
-         czI6hvYWyAWiB7FlALHiBGMdGdE59uCZBVDrL1r/X6YPwY2PV7KQ4i6iMUIIKss98ycR
-         Cj3oQN2MwbG83A4+Na1GHGgYE//rIqEnpMDxC0/KXiDQS68LroIdTdQz/gDLaLTxo93h
-         5oAgfjboEuQxO3CDdcpItsVS26KgC2psakVWlTg0etjA7oJ+iVvSJe+F/VPuQebenhwn
-         x7CA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797868229; x=1798473029;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Fl6edl/uxLL/9RgZjv60W+zI0nJwrZtEpyuz+vgVpu0=;
-        b=0m3+n2dR9JEEX08R8Ut2YL5vZUoW0Zv9m8EqZOwtxy31MWzeZ4lkNjs10gCGbPg41L
-         6J67Fryh+cisLdROL0P7ybLRzPb/XpvWqGyX2Cdam/xHadtEv4tsKmnQkaS/stNz+pMF
-         TDKAAbafYC0Gb1mtkBhdvg45xcgr+ARAflhDI7uRODyBHTSEkLl1rq+q0vME5iMKzdh9
-         Ix1L3hoKGve9EDAZ4a4nqw+uSTcvypypd+UHtQwuhXcwKUGnw0k0lv4c4amiJLdzg/l2
-         EHktNu/N15CZ9KXbLMw4ZG7IgxgmC9+GY8EAdp6Dqo/IIf5QL39Rna4MJTkOhXIJkgHx
-         l3Pw==
-X-Forwarded-Encrypted: i=1; AL+hErE3rmjIuESHaS65+MZ1eokK8D14hAzEt2l93O1t3y75/AqQk/ykw04o9ZEmMhDSKvpLoBPk2UNsJQ==@kvack.org
-X-Gm-Message-State: AB4q+uEYBRqCYJJ6kMA7mJ/ZAq4hKVUPOdckUqvz0u01tQ3ZSCcoF/9A
-	8qNzmqiZHYKL9KA4DkU5RQTCs0hZFLcSXt2nnnoVJ/Z0nLqtDgzPlrv/nFPiWT8Anu8=
-X-Gm-Gg: AZFdTZcGxnN1A7qpmlljZc6T5Ekd0Ib4L9KHal732g9+JuyQyeGL+NGgJy3lU6C8Rdu
-	cjyRQbXAwTvVecGtllm6IuPeIPZ9yWjx0zGRvNIzsLRU3OUebkYYBSXyR0PeIg7r8qRYUcU7Qdb
-	sQr2DBAaE2HWqB6+XQRYveMTme2H6OQ7FgKVU8m8QvQuWi+DPK1WnTgWDIz4TIMCw5XgJVR1jZB
-	AMIFADKkkxPvJkfOjNfU8uZxlAL8TecUO84UveW35FaVkoJ4y703VCY0vEFbZ5uXT85p4cWzwMY
-	8Lr5SFz5N+J4kPdNeE/8kQGk1YHhsnXPPpIgQvDQ7X0Vl87SB9sYwBXTcxZmLaSu2KHWBkMgvY2
-	77jul5swdrICdgEy5B+0ylrQ8w1plsTwZ5daUqlSL29XM3YjIZNV97megj34VHXborXm9XWS2bA
-	oeHvgXhh9yoRxcQTJMAGaYr8nlCz/Ey1XDdOLHCoHN0f1Br9T+NNpdFdNSUuUGusUbjnMc69bN6
-	j9/0lmfBrWOXharH2En4Bbs9zmrJF/7NImNzAjnkJaKuzc91PWZiKsmNM/4Dn8V9QyFstxrT+Rk
-	hOpv8Ed35zStggRbzXO5F9DBsrZ84tSwD3cNe1jgSHplKwlLJdIIzTNjJS6ryM8BmS99QcRdujS
-	QuO2VHehlbrUQXBAj6mTislcnJdy5m8k=
-X-Received: by 2002:ac8:5dce:0:b0:560:25c4:4b33 with SMTP id d75a77b69052e-5608c93c112mr7561631cf.8.1797868228765;
-        Mon, 21 Dec 2026 07:50:28 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92495da04ecsm14887426d6.26.2026.12.21.07.50.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 07:50:28 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xffed-00000000hN1-2nAe;
-	Mon, 21 Dec 2026 11:50:27 -0400
-Date: Mon, 21 Dec 2026 11:50:27 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Mostafa Saleh <smostafa@google.com>
-Cc: Pranjal Shrivastava <praan@google.com>, Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Daniel Mentz <danielmentz@google.com>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Logan Odell <loganodell@google.com>, iommu@lists.linux.dev,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 0/5] iommupt: Introduce IO page table shrinker
-Message-ID: <20261221155027.GC134039@ziepe.ca>
-References: <20261001230219.818128-1-praan@google.com>
- <20261002150844.GC3481470@ziepe.ca>
- <asMuigioXmHZmjO2@google.com>
- <avG97sxE2NFZFtvE@google.com>
- <20261109145250.GO663069@ziepe.ca>
- <aw2Xw-YHULUaP3Iy@google.com>
- <20261209144939.GD1074888@ziepe.ca>
- <ayLrAJhj2ox9qvj3@google.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797869408; x=1829405408;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=6kqDgIhiyL5ULpeR4Hihy+mMGgLpshJbNlyMbZiHlOY=;
+  b=OUk8jsdphHQAYb75sVFxREY25OXt4DBHcskfbuWq2tUDWl/OWKQWPZIR
+   YLAKPh0iP9FzAU1AWaYc5EmIrti8+iQvtVUSaCaHxANrhAYrSfhEpbDLv
+   G9neRtk0kzr2UmJoDlb3NfhG+X70ECoVtW/spRvb5r9z7INwm6LNtztjx
+   7dS/WFxY6V5TZdzXw8W+B1CHyZndr4/3+HjQHTNxMaHnaqtRKuZTbiv2c
+   zNrp1dOCLLhbLu/+ZMc66hFK/0VNPK0Ya+ClknctsYShtgun5157/of1J
+   ny6A8Tarw2NzAY/quzo908UG++MOs35a9NySets4UbRtXCrsMC6W8G7xs
+   w==;
+X-CSE-ConnectionGUID: /ylzYVktRnKTNOS3rP/c6A==
+X-CSE-MsgGUID: HQxVfFEpRi+F0MktaFavCw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6896879"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6896879"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 08:10:06 -0800
+X-CSE-ConnectionGUID: yGDpbq1YQuiqM4liYuugVA==
+X-CSE-MsgGUID: Gy1EJPuWRuSkTZvEYxZjwQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18863578"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa002.jf.intel.com with ESMTP; 21 Dec 2026 08:10:01 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xffxX-000000000RD-0QOC;
+	Mon, 21 Dec 2026 16:09:59 +0000
+Date: Mon, 21 Dec 2026 17:09:40 +0100
+From: kernel test robot <lkp@intel.com>
+To: Sasha Levin <sashal@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>, linux-kbuild@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, Sasha Levin <sashal@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	linux-kselftest@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Thorsten Leemhuis <linux@leemhuis.info>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 9/9] kbuild: build the tools selected in tools/Kconfig
+ as part of "make all"
+Message-ID: <20261221170532.V1QeQtzu-lkp@intel.com>
+References: <20261220024640.1480089-10-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayLrAJhj2ox9qvj3@google.com>
-X-Stat-Signature: rms1u9ibu98h1mogmhj443k4a4c7f4ra
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+In-Reply-To: <20261220024640.1480089-10-sashal@kernel.org>
+X-Rspamd-Queue-Id: 58EBA18000C
+X-Stat-Signature: 8jujbd95s8s1cbndnpasfdgp5wkotwz8
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: A4D994000F
-X-HE-Tag: 1797868229-507107
-X-HE-Meta: U2FsdGVkX18LcSoQNiL1ULIMmfzkc9DqY4aCPSqO4BrFpslQ/FpyFdLZY/oRUbJDkHWLXNAHGCZYO97zkXaHarWAiEAQua+o03hdpQSw5F0wvZ97f46tBThslW8JzQgix1JjZM1r04qrQ7RQrIjOyg2bnANUggdlLEEILg7sU1kqzwFICVP4A+upMf9wtd93Ma4qHy6Fq+N1G6RITFzc/qjsUSSXMZ/H7zdG233yDqEcYwum+h1sKZuQJU0wOaSKxoITDrgbXboZp+qitZWIKtbehcX/xLE44qmfxlbHz7OExj3drOGS7yQVakhUVudbfFt4CEi4ixsYrBzLYhqEr10uC/VGk/fLmmB2sX01a1zMQSfSp7nIlz8Wz+zpIVWn9b3MakoyH+Lp1tKU0XgDUsIucAtdmCgxCbTMDrXLThzPEF4hMtTkbgJhoTQd4y9VYNy9Hp9Xa6qATYpDKCDXbjsFjylnfS0+633fx0Pb5VLq19aoacHvtObc2MhgYA61C11bOFBs0QR4pL7rH/43/RnPxjKNjE0EZqYzD06V2Kt0/4q7SVfRbihdinhFN1QIGjXlqZL6MaDeiAfhBjgZRPJHLoAnvNSv/q7csFB8I3f/gNZNrW4G2Vhwk3K+QsfzeIPdHZElbUp0M6Z9jSNXWL4NKS70YurtX/5+1q5lKEWKrb8UxCXZh6mvmXZhMPwO3lw3/FYmlsCz7FZJo7THwNXkR59YfCQwamOl74hHFetZDyizNvrUfqZUX76EBKpYdGcpxMBM/F1nN6E4PA9X35rfwHRuA2IQYNWW0ZHcR5bAan+skTTCUkNWvD9YVEvA7tFbvse52ih79k6y8RIioqM5QpXFKf81PleBFPnW23BH+rrqyysia3+s8Er1A0b6AH3O1hnUPAfnWYAgRcifreqTiLdVCcqHnMC8kV7aw1J0hbVSH2GrhqoEx8SDw1vzNz4c5UpVo3/I8+aZZ7D
- jPQzoW2I
- YNeQQCEXMMIvbjg19PKFy9RiBBdEiVwuNtgY37ppChKlFMXy9zSa+mH/CU3HGyxTpdCDtcpdByvoIoooQFDkADJuTFuDA3HpVLLdsb4ZEKef2L/HIfGNs4CzQJyCKeO5AlaC+INSJVlH9Qf0sbiwzJNNUrvvre8tpCetoGdP9JlWMPsEGuIveSr8SjjCeou1LIOGAzoWd8QVEvMpRIkJMXQFk67Ccjs1ELxCTpO7810MnAApyhdwVY90WlaDss2mMmDTlbYqUAbCFxf+cNSBz9qf7CiZfpatlwSg1VeUzITkOuZWDN8G1RDNkPzuVkFefgRCul9zMPDdcmweByL+uwyAScDUepuXu7DOtDIt45LIxOZuq0Sin83GC5J+A0MZHGd0zXFqPQzPLAf9IabtMi1MZoa6ZzW010aexYp+8UbsHsjsyV4sE04E9mxQJPb+sqIR1fFqedHODWzXMwMM/p8OU+yWdmUxlifc8+x51nadNSoEBQQfPPx0N1irdbjt3SZ5r
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797869408-504761
+X-HE-Meta: U2FsdGVkX1/+x55DAZok36grHDIw80o4HiAdzl3eZGJlPT/0Z34gpz6mNj0bFNA80CrT46/SO1HrHJQ+i/C7gDTMNTJOqBcJfUF9U9sPkkMJe+jWoOp5g3Qqns5ZbG+9mRy0tJDQRbkiS9nEiEdT1h9ob0I0Vvk8d4dFf7rYQ19qKiRy4EDFaQJIkQkbqVIHA25uXJBo8mxAkM7vIN1qOBbefzQLqFohILZa5UWL8fXsylVctMUahB5iXqZgCuqaogr5+pw6vLoW5cZigMYEAXu10YQQPXkQ25BH4Sq4u4oXpFyP8moeFp8GTXMbruzvYeai4xIr+jYu7d+lKbkipDScXWUMr5UB/ZPqc6taeJKu3jz8w5pkSzolnH3zw5hisfSz8hDzaWsTrusSdZTc3Wt/9K7HaBEqLXTGKRtnRbGB1B+vnLm2cvwU78v7n2xGhrBe5WzRcK9B76wA6eER+1zb/v8qwJ24fY/KmeoVA50lEmbFmq964hErVUjIbfvlzB1RP3zcPXan+jcEl+wloOLkwjD8N3TlzbkkybRdn76HQZPCb8jhFjqp7rWDLAKSuNgz/EI1qlNcWgo3t1Cc7KFaDl820AQrYCkPJrd0l7jeahx9E2oCtP0T2ax4EA6wNQ/tcyGeTcDGf0ABxNW9ldCWPvK7jc7i2lJwlJWe180pC9un3rtO+xpEiy/1BO3XJVgvRMWSXWQTM01EzK+5AJCM0ocW3oDhCvnibmJ99DEMg7BJzCh6pa3Cx1iox8LmfWYpfzbEEHfwB1aEBdB+BUPi11KFEv7kLpgv4G9uW/cwxoiMdh2SCWLus7UScIw5dKe9d6QaNK2ayVFB0lGhJ2tpljWZOZf3vQYJVA7yy4CqVOvFp3IaHYbTqRGY78JydlOcYk3uPTsj0Nafnb1X+q/S7E3brPrpp9DUnOts1vbjdgIEeajGi0WxFnsuBGvTfVVkjuzYw5v8v0xrv58
+ YODW41x2
+ +wdjjPfWYmXWZ2Rz+A3zEXWSgqCnp6qRynCoYU8SAfSmmPrW6Z8vOzVnEyA94hGAvQ/Wtl6ghdR7SzIUxviEgSL+a7SaB2cet7hJjZMF6QVI7jHN0GhUBrsvyBBLeXYv/SLYXOfw399xyx+jVoNz3P0d5ystB1sVj8LWsP27bVDEdPyGpLqk3ptS6TgFdi+y0d1wTecpf/NHidvE8IdJSDTyByHdsjde+R+SpPbN/j5ku23vMCbIT4hPgpvzArD0DjyNQyejbwxW4Db2Ezbkk/GYscfiBbzWFH9IULCZixODGlIp13//61dU42pfaQVtMP/etFR3gSEtMGwMXww07K2LTRLeP2xhtBOu2AuGjKzQLdKyWQe0LhTSj1w1LQktuifKmfzAz+OY2vSWhAs2Ilvc1OhJuEZYgkRPNN5LFA0cQXkosA1VWzOx9l+7m8HRdzMjw+THzUcx75edPgUEFYIRWMN85dQ/MNNYeJlM7VnBV3s/a0H7smLenQU1u8J7qacobSh/qievWPbL9+eeZoiUijWGEpZg75oSEafsgSvOwVoQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -140,54 +127,43 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 07:48:16PM +0000, Mostafa Saleh wrote:
-> On Wed, Dec 09, 2026 at 10:49:39AM -0400, Jason Gunthorpe wrote:
-> > On Mon, Nov 30, 2026 at 03:35:31PM +0000, Pranjal Shrivastava wrote:
-> > > On Mon, Nov 09, 2026 at 10:52:50AM -0400, Jason Gunthorpe wrote:
-> > > > On Mon, Nov 09, 2026 at 12:34:54PM +0000, Mostafa Saleh wrote:
-> > > > 
-> > > > > I believe there is a value in supporting other users beyond IOMMUFD/VFIO
-> > > > > (eg. DMA domains) or even outside of iommupt, I haven't investigated this,
-> > > > > but it's worth looking into either integrating the "iommupt clean(gap)"
-> > > > > idea in the IOVA allocator or more generally rely on refcounting +
-> > > > > shrinker (or other method).
-> > > > 
-> > > > The main point is to avoid the refcounting because that is going to be a
-> > > > perf negative for everyone..
-> > > > 
-> > > 
-> > > IIUC, we are also wanting to avoid refcounting for observability, right?
-> > 
-> > Yes, I think we can lock and count just fine for that purpose. A new
-> > iommufd ioctl to query what is under an IOVA range would be
-> > appropriate.
-> > 
-> > We don't need to maintain live counters, IMHO.
-> > 
-> 
-> I have been thinking about the way forward for the reclaim part for the
-> DMA(or IOMMU) API case as it is important for mobile, and locking +
-> IOCTLs wouldn't be re-used easily in that case.
-> 
-> So the path forward can be either:
-> 1) Add a generic iommu_clean() helper, that can be called from the
->    IOVA allocator (while trying to avoid the fast path free_iova_fast()) or
->    unmanaged domains can do it themselves handling the locking.
+Hi Sasha,
 
-This is what I was thinking, dma-iommu.c can lock its tree and clean
-it the same way as iommufd can, it just keeps the locking of the
-table in the caller which follows the general design of the
-iommu_domain ops.
+kernel test robot noticed the following build warnings:
 
-If the clean op is callable in an atomic context it should be pretty
-easy to implement, though you need an algorithm to locate the gaps.
+[auto build test WARNING on 0c2bc7e77f8a46125d6da37a048612fe7dd4be24]
 
-> And do we want to tie those together in one series or split them to
-> not block the IOMMUFD work, (maybe we need to make one depend on the
-> other)?
+url:    https://github.com/intel-lab-lkp/linux/commits/Sasha-Levin/selftests-lib-mk-define-LINK-c-COMPILE-S-and-LINK-S-when-make-has-none/20261219-214632
+base:   0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+patch link:    https://lore.kernel.org/r/20261220024640.1480089-10-sashal%40kernel.org
+patch subject: [PATCH v5 9/9] kbuild: build the tools selected in tools/Kconfig as part of "make all"
+config: x86_64-randconfig-r2109-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221170532.V1QeQtzu-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221170532.V1QeQtzu-lkp@intel.com/reproduce)
 
-I would not try to do dma-iommu.c at the same time. Introduce things
-in a way you can do it later
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261221170532.V1QeQtzu-lkp@intel.com/
 
-Jason
+All warnings (new ones prefixed by >>):
+
+   coredump_worker_test.c: In function 'find_thread':
+>> coredump_worker_test.c:241:61: warning: '%s' directive output may be truncated writing up to 255 bytes into a region of size between 41 and 51 [-Wformat-truncation=]
+     241 |                 snprintf(path, sizeof(path), "/proc/%d/task/%s/comm", pid, de->d_name);
+         |                                                             ^~
+   coredump_worker_test.c:241:17: note: 'snprintf' output between 19 and 284 bytes into a destination of size 64
+     241 |                 snprintf(path, sizeof(path), "/proc/%d/task/%s/comm", pid, de->d_name);
+         |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   coredump_worker_test.c: In function 'log_threads':
+   coredump_worker_test.c:317:61: warning: '%s' directive output may be truncated writing up to 255 bytes into a region of size between 41 and 51 [-Wformat-truncation=]
+     317 |                 snprintf(path, sizeof(path), "/proc/%d/task/%s/status", pid, de->d_name);
+         |                                                             ^~
+   coredump_worker_test.c:317:17: note: 'snprintf' output between 21 and 286 bytes into a destination of size 64
+     317 |                 snprintf(path, sizeof(path), "/proc/%d/task/%s/status", pid, de->d_name);
+         |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
