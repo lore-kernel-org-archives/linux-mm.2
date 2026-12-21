@@ -1,109 +1,77 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BED8E606B86E
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 18:24:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4589A606B845
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 18:25:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhtYhwFL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4CWF46d
 Received: by kanga.kvack.org (Postfix)
-	id A93626B05B0; Mon, 21 Dec 2026 13:24:13 -0500 (EST)
+	id 47B8A6B05B1; Mon, 21 Dec 2026 13:25:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A43696B05B8; Mon, 21 Dec 2026 13:24:13 -0500 (EST)
+	id 452376B05B8; Mon, 21 Dec 2026 13:25:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 90B636B05B9; Mon, 21 Dec 2026 13:24:13 -0500 (EST)
+	id 341586B05B9; Mon, 21 Dec 2026 13:25:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6366B6B05B0
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 13:24:13 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id BC24E8164F
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:24:12 +0000 (UTC)
-X-FDA: 85568814744.16.F7E0274
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf30.hostedemail.com (Postfix) with ESMTP id E7B608000F
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:24:10 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LhtYhwFL;
-	spf=pass (imf30.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id C7E126B05B1
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 13:25:20 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 397211416CA
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:25:20 +0000 (UTC)
+X-FDA: 85568817600.15.A513BB4
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 55F9218001A
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:25:18 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S4CWF46d;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797877451;
-	b=bglYlTmf3JjsyInwkeYXGjaooKeJoSwp4mp3ZvplWXJ/CNIWtUAW8VWrJd+4rW6lWFPsPT
-	WYSYdFWKD7Sfbx/OVsIOMACLNsGmYF9cI/pG3RZ4SZ/0H0ZQT+YQY8OS2YYZ+E3yFabHVO
-	fwIruyb8syBXMP5DegAatltVe1Akxh8=
+	t=1797877518;
+	b=VA1PUh8TjNjFKgzPCEffYwgEtOLuG0eS0zpWqr4+mLGzIiVErpeJ92E41vMalUeEpwv2PN
+	Rzq8PRbxUV0oKHi8RZe86cgzFaiH7aS5Xmopq19l0QNHjpoybrK2aoiWuEQcETdAN7lQQd
+	whu1Vq/gK76v9PJSg7F5SgyOAAX3Vwo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797877451;
+	s=arc-20220608; t=1797877518;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=U2M1grJzpbuwpQUwmRwreHK/4UaCWiKiuiidncdz4Hs=;
-	b=Du2160xzU1j87x/23ZxpnwCu2oxwkuFhZEZFTZFMhJ2APHdlQkAMBBnTt+wDqIJopkQij9
-	7hjivccxo7y/ZY0c6gciAmQA39sUw4+kgxCoKYC16I8Tl2SMCsgDr+Pe6Wzk7ejD4qADEe
-	hM5RaeeImaZz4ZhBlZKOFsFVrXO9jFM=
+	bh=n36+BrMQl5Eq6ozX5K6Hyy/KnMvp0XLtyJMbNLlo3jI=;
+	b=0RE9GBNrW8UPnG7Y0hUzsluEC1bvwmaxLhk10hnOl65Ipub9cTEusII537y5c9ppZa0WWJ
+	a9tgxBxnSwaOE3rAbMylxQALGI18WW9tpVZQ4ITdfpYaThgh9ui2yDrvSG0TKKFYFznKlg
+	dUBuMMpH7F3zyDrWOVQ4LDSGuE0/9/o=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LhtYhwFL;
-	spf=pass (imf30.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S4CWF46d;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8A1E361913;
-	Mon, 21 Dec 2026 18:24:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C1AF1F000D9;
-	Mon, 21 Dec 2026 18:23:54 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A0FE94454F;
+	Mon, 21 Dec 2026 18:25:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D7661F000DD;
+	Mon, 21 Dec 2026 18:25:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797877450;
-	bh=U2M1grJzpbuwpQUwmRwreHK/4UaCWiKiuiidncdz4Hs=;
+	s=k20260515; t=1797877517;
+	bh=n36+BrMQl5Eq6ozX5K6Hyy/KnMvp0XLtyJMbNLlo3jI=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=LhtYhwFLj8VRmeAmSClS0jDuLerfkWsSLzNo7zwPGT8s4BKRQK1W7OSbqhC82eMxv
-	 2iA9POO0o7L+Dky1dJuDOAay2SdNqdWIzTIYDlYBRNZNIbSuS4GeijyS3/MwWuBez0
-	 j+oz/geDfNVT0gZNlbG1n1ihKlefMzoS9Wx2vcS231RJneVRDDoCknZqniAI6u6rGu
-	 G8N57uMPm6UWuI5t1OUS8wxqJdvyeDqgcaJFWvTmHu4F1yOvToW8tRw5s11siPxTi8
-	 Sh80tM2f+pL50PHoYEkPPxHJ7oWvq1bUwTjfU706HYv9/8qH4OyhZmQ4DIQCfJUTPI
-	 TEGXw45vtIrHA==
-Message-ID: <804bdf23-8156-4d31-a32a-7ef1ef641ed8@kernel.org>
-Date: Mon, 21 Dec 2026 19:23:51 +0100
+	b=S4CWF46dDGT18yCUbLcxLER4CzFRajR/puryCcoQ68gLzThUWDG+zgrWrudGYLd5n
+	 CiK1ZlKByTpluJNYXnZM4ePdTY4HNLlyW3EdwaT62UOCbdNr/xIDLRPhCbk+zRf4eN
+	 lCPuoZ4DkBkYrTJv+MkgRnyDFKEVGgi5QGbq717PtrS3wV5nEPWYxUNeHzdR6sqrgw
+	 f58bwNvtcGTJTMByrWmeu14ZtJRdKzj9f4cjbumlJASAXEIhZNsq9b8UWlG8xzZnFT
+	 iac/QyhdwKU+9XAtMrbXLF3PnQawNONUc5payKIXdFjeR3DMmkUuBNh/WvNWSBrGBn
+	 WZm11cPEcWIZA==
+Message-ID: <a78189a0-b1c0-48d7-a2ab-7eeed052c10c@kernel.org>
+Date: Mon, 21 Dec 2026 19:25:11 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 0/5] mseal sysmap: Choose system mapping sealing at
- boot
-To: Chris Down <chris@chrisdown.name>,
- Andrew Morton <akpm@linux-foundation.org>,
- "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>
-Cc: Jeff Xu <jeffxu@google.com>, Vlastimil Babka <vbabka@kernel.org>,
- Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>,
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
- Andrey Vagin <avagin@gmail.com>,
- Alexander Mikhalitsyn <alexander@mihalicyn.com>,
- Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
- Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra
- <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- "H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>,
- WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
- Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
- <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Vincenzo Frascino <vincenzo.frascino@arm.com>,
- Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
- "Serge E. Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>,
- Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
- linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, x86@kernel.org,
- linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
- linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org,
- Jiri Olsa <olsajiri@gmail.com>, Steven Rostedt <rostedt@goodmis.org>,
- Mark Brown <broonie@kernel.org>
-References: <cover.1797787473.git.chris@chrisdown.name>
+Subject: Re: [PATCH] hugetlbfs: fix fallocate() not dropping setuid or
+ updating mtime
+To: Jin Huang <studyjinhuang@gmail.com>, akpm@linux-foundation.org,
+ muchun.song@linux.dev, osalvador@kernel.org
+Cc: hongfu.li@linux.dev, linux-mm@kvack.org, Sashiko <sashiko-bot@kernel.org>
+References: <20261221114750.102995-1-studyjinhuang@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -150,21 +118,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <cover.1797787473.git.chris@chrisdown.name>
+In-Reply-To: <20261221114750.102995-1-studyjinhuang@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: E7B608000F
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: s6yhe677wrmjgpe7zjhbwc581de1embd
 X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797877450-854751
-X-HE-Meta: U2FsdGVkX19TNQ6v7xcd5o+uU6lbeDVkmOe+OnZMjz1IkY0YBzsjYEmxA9Q/C2JdL/h/WAq4TgddfaH3KrRYMrhw8ci89yI1ki2KgdAsdlE4FSnLcOQPcrbVzwKBBFJoGEURICOT5rHKCT6YJZaKa0N4J7oA4npkj9F77i0dLpBhyq2chRRuUVCvGkwGHpYXqFKkwU6qF0YlEdjQhT9sR35u56xmQ+oAo4atVzO8myULnoybudRdSX8/4HdGrAEe7t6AJyMvtmNPE3aT3MM3hzeOVakwu/bbUAytiXaTV7L9f8cf8iv86TYHumfSEpoRTvSTpySFeLntsuKCL/16Oym2DBwJbQFtdZ5xadb7lFr3NH6AMFYOid0xwOySRIKHMGX1VuCHdDJO7cow3yL4o85DJggQe4uZNmRw8HHHC5LpnlUumBQbCDazxNcvf/ounHtvLbdfvhY8Qumr5Mwa0qaQ1v5h+2+iFvgq4x9KWo3bpaM+q9AajEqZWowa6lCYd96hdzwTF9/kSGo9rQevRHoQFo6SMva2aKlaxTvtlreVWa2RiyBieBkPbJN3WLNhcs/dxE0dmUUP0uyc/hy5OQXsxNJUXCZ8hn03ItliUOHDb/Z8YZD4r8p7yNmBuKbj4Tw0ZAudvhj6z+cply/D/sONIDrrlUu+bIjIGaqjcVeRqlxQXznj+j/hYNhUWjnsbrGZi1Ohs+K2tEk3euvy5W1/1AkbCj1uvWRhBZ+gAhfDv0lGBohNNfWOnge/HbCTyouob1N362IHtyRr2gdHFhm1WBERNN5tBg3x4HZ29eEcfdiFL0ChmaRidhEkaqAji2J/ac3F4GpLkd2QbMIYXcEbngdtvPUDjKTsF1r1rHkIvgUS2f6Zf6wKpeljaCnSZXoHmfPTzizcmO+L9uP0Sy6zxsFUVxrK/ij86GKbB0cWYFYsRKrGsTIxklZDeJZxXJ1cHjS1r9drm5bm8gL
- 1ws4i/XC
- YmAerVmPH+grX6nvjVDRrGFDDvVeS1oATbAlNjMVA2L3H87NiqGAS679UGDm2WL/Xvqm5hPMK1PUSw5sPfvXr2F0ccez2WVs8Qgcbvzkk1oSrOgHb5PCS4oKo78Jpcu7DWlUqkkTm75WEpOWZ87ysZZzOaTwvuWLKoQBzt4sM8RIpwivzELlJbpuT/nfVYZW2AD1MFSX9vNysPiFc7GvG58bFNxvTdgBG96/cusS679mv87DZXAoNG+8dUBO4JvvrYB+vXJZZhm9iNZqLMVovUGXHHKhtDCT8Nz1kAc1IWIfZPH65spDPVMh92ICj8w2lgZZz209WjuBgiU+tO2y0s6xzRJWtWwk2Fx/K0505qAjYQzBNyMpkP8q/INhasPalju1yAin9uHNRaxB0bnYFu1lmh4N78wlWBSdAafUqIbI5JupNZ5lHRj+eZnXnaQZqJsyqlxg7mRRHm5JYE8x+oWE+6Fly9aqFvxxUusb8J7LQv6N0svw+IQGNovZJYSJP2fWU
+X-Stat-Signature: kp4fb6zyek4wryqwmjmxhp458cckexfs
+X-Rspamd-Queue-Id: 55F9218001A
+X-HE-Tag: 1797877518-931689
+X-HE-Meta: U2FsdGVkX1/TrAvNu6/ZYuMXofg04WmQ2Kmm/X/hInZSXEVznUrYspR/S1VJsDXh4zBSryZmkr7fSlEEGz0BwSWQYaUS/p+pOye+Wvkt7wNM4Hij/lZqpJLGwIRuc/2GUXWZJOdi/HaBOKXI4ReoJzkpNhtml6Sy4t2SC99/VIaiqjuM6uT+T0RF8DwEk3HP9Bt3N1kWuz4Z6R64WWmxz7/FveHZhb6vCpdPkZt5jtF3mCoDJuBbvB1FK3PX/r+ecYC+5gfKRZPT4E5+5JHDlo0ccUNChXdvmepwBPEAD0gExkiZhxBaoDLl3JaJ1Be2maIgV7NXlvFJ+H9EEd1hHYyRK1uTCV6Epa115j0k2U6RlB+rKDpSqZZ9UMEl2qBH0Q/WtynI+lfL6gqd1l8eleEH6dTWiwJiF5dPiQyt8/bjYiXuy8F7yLqapErHNm2nlhu0ISgf5AJmBXrrI5BsgBEtGMEZh+1yliQnf6FpLWLdbGkft0eWmp8t1Z5oV8xDXiZdVXIgiW20bIqA3CVNyAWmK0VSdONKce0tTBBq3XvitZOy0rsdVfdEb28vIdzHwpz45Di0Wdqpj2hx82sIDTwDTrQE9wh/utzNm0z+gd8zTVBUQhtwLqwCHNWvqqIW0HlITJdNub4VSKzC899F01udz1NemAN8o7cavIREIxj6z49npg5w5Uqe+evSjrfcjzvAH3Iu9bU/8225OGHkFyiw474bEOZtNgSlGOjF4abpeCquigIc5i3nt9kv41O5BXsr5dYLNQkVOYkBhXO9+tUtJ/ORcvLPPN6T8A8jqETqS5lzFykkovGChnNGZqDRU66gbQ4FrfW9R8cXOOY0XvKi8X8whH19LHEihBRAHLMt+FBrNvN/opAh0kKs5alKgvk+nATb1IYDZzAAN61xjMosyUy2cZmwQ54Rdg02CdHe8KP/oMeU3SVRGLUdk4acKfa/UaO0hTZWv5z+TYe
+ nwiBqv3j
+ gP0qtR8voh0r9e4UktVApYhmol+GWq5yuz/GN4mWWjsYl3jKF9GA4A7hLXuEqhMp6vc7lWwaR2r2sz7urXJVPBdQpZHx7rlk2eNGJQNuJXbf/swwWrBn6r08F2WHRChKT0J5xpyFNcYUN4L7f3bDW4BvjFD44LzcSTyexrn/4wvbTA3c/KaQpFmXla2iTdLS5aIdeeFw6ITRZFJlR293W+j2bk5LrZjjz/21TRBcSAtdmFa4POgnYpjw6omcQguXAwkXCepB0IH4pOJSlKVnxKdjEJZciMqHC8Rl6et52IDyP/aB5CBtqbgUcdObs2UukNsN1pKrgt8m6P6IlB83FCxURZ6ocfhcof0UdGlxEvNrIfLB5QkUORh3GmeO5L/yg+6KlMQW95/tA6wBTYKLE5zhaAbU6Ez6cgon52dqTD/BxXapKanCnXFkdK3drHDytofvfdgB6smRa68OpPicZfBOxRhTb8nEuVI3S5pmjcjTjUCYstpd0YBBKaNYxcZUtW6cX
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -173,15 +141,28 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/20/26 18:27, Chris Down wrote:
-> System mapping sealing is currently a build time choice. Hosts which
-> want it and hosts which need to move or unmap these mappings therefore
-> need separate kernels, which is not ideal. Let's allow the administrator
-> to choose at boot time.
+On 12/21/26 12:47, Jin Huang wrote:
+> fallocate() can change the contents of a file, by punching a hole or by
+> extending it. Like write(), it should therefore drop the setuid and
+> setgid bits if the caller lacks CAP_FSETID, and update mtime and ctime.
+> The VFS leaves that to ->fallocate(), but hugetlbfs never drops the
+> bits, updates only ctime when preallocating, and updates neither
+> timestamp when punching a hole.
+> 
+> Call file_modified() in both cases, as other filesystems do. Call it
+> before changing the file, so that the operation fails without side
+> effects if the bits cannot be dropped. This also drops the bits and
+> updates the timestamps if a preallocation fails halfway, which is
+> correct because hugetlbfs keeps the huge pages it allocated up to that
+> point.
+> 
+> The impact is low: a user with read and write access to the file can
+> also change it through a shared mapping, which does not drop the bits
+> either.
 
-Let's continue this after the holiday season. Please resend then.
+Low impact shall be ignored in the holiday season [1].
 
-https://lore.kernel.org/linux-mm/20261220110132.7237-1-david@kernel.org/T/#u
+[1] https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
 
 -- 
 Cheers,
