@@ -1,91 +1,126 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 024B1606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 19:32:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35936606A330
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 19:36:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X+r9C1u+
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ehGgZ9lX
 Received: by kanga.kvack.org (Postfix)
-	id D4AE96B05B0; Mon, 21 Dec 2026 14:32:41 -0500 (EST)
+	id 2F2716B05B2; Mon, 21 Dec 2026 14:36:10 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CFC3F6B05B1; Mon, 21 Dec 2026 14:32:41 -0500 (EST)
+	id 2A3C06B05B3; Mon, 21 Dec 2026 14:36:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BEA8D6B05B2; Mon, 21 Dec 2026 14:32:41 -0500 (EST)
+	id 1BAD26B05B4; Mon, 21 Dec 2026 14:36:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id A09326B05B0
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 14:32:41 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D2B756B05B2
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 14:36:09 -0500 (EST)
 Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 27114A15FA
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 19:32:41 +0000 (UTC)
-X-FDA: 85568987322.12.85FCB64
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	by imf09.hostedemail.com (Postfix) with ESMTP id E9CBF140020
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 19:32:38 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=X+r9C1u+;
-	spf=pass (imf09.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
-	dmarc=pass (policy=none) header.from=infradead.org
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 452D9A703C
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 19:36:09 +0000 (UTC)
+X-FDA: 85568996058.12.DA9EF33
+Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 6E3471C0012
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 19:36:07 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=ehGgZ9lX;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf21.hostedemail.com: domain of zhangjiayi1014@gmail.com designates 74.125.229.8 as permitted sender) smtp.mailfrom=zhangjiayi1014@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797881559;
-	b=di303i8n14Bc0JtD1qqGWAkVPjSbTiz8+oWS+CSnG5RTqi09o/DvFsAGjQs8V2sUrEAofV
-	ofPBJZVqUCyx3gh+zDbW5gwE+xUjGntZ0+BAiR+23x/c6vWgYBuope1+OFnZ3Fg6LPbULi
-	TYzrvHb0Ce1u9z5pIc2yHwa3n5qtpmY=
+	t=1797881767;
+	b=1mWXZsP1wuNhXeA35POg0RsXvUyA0afgnrBPmc+JetXRxKVnKIpeDeXh/3mUkOFOKBYCbu
+	a48SdARwXseLdL0AQZ5uYgLvlIhYX1X8r/Kqf3WB61Z8y71r46L+SPyK07LJmy74jqigzq
+	GjGAtxpmO66IcWGd6PmsWp/63x4c4gY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797881559;
+	s=arc-20220608; t=1797881767;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=u9xLvkcTlGYBpPnQOfKCGzlrWxiF5JWZuN41syEYhP4=;
-	b=8JBzuv+mJfPV9jiAGYR4rmFR7piyAYT8usR5K1LW9gtz0motabZT0iYs7Aru6cCD5TMlc8
-	HCEt6KlDMRLdJFpZ6D1/iOEwI0M/ML5nvfRTy6h4oJD445onA55ErW6Nuo5x8jWsRzE3BX
-	OK/vspIojzW4cFNhpFop//E9Bao6bd0=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=4kXNuObVFYSRQvUetTfYy3Tck0EZFV3bKi35/t6SPX4=;
+	b=6s3/PQTSd+OVRse55WFupTQ4tBzMuHg9LnYksxG+lSPo5ogPHP4h2k1HplvY7VAOkGh84L
+	EGIn7V4zAwlQGErvH1MfCvEWqjkneY94B7Ux61SmRhYReEldPscbFPrGDqPhKlWYD7SSFI
+	t8FQIHuK8vcpGbZH7M/j7JQkmkfd9cA=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=X+r9C1u+;
-	spf=pass (imf09.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
-	dmarc=pass (policy=none) header.from=infradead.org
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=u9xLvkcTlGYBpPnQOfKCGzlrWxiF5JWZuN41syEYhP4=; b=X+r9C1u+R+qoJ3y4SVQEJlCxYO
-	s1DaGGjFzWonqSiHAIKFpdNScr5QQ8AHGNc+oi+Q0G0Mevhp+UkZXp3hHJXC8nxPkJsBZDlIUhiWP
-	SOORsMxokXSFIo84HM6AGvJX9lNTHgOcB2YcGsHh8wUHBxvNs0HBeaRUFjiwOVWTPQ3GsmiKP2TlU
-	MKwt/oqOw02Z/BUYcWzWWfKiEtcy2kfksweBFRIG/ex8sewKc32K3IRDBAa1he33l05j8SldDfKRB
-	MmzRSi4aAnxOw8QwZazgQYKSAuQOO+gc7mgX2RUxCC91TKv5Vn1gAjAj3HPsCLDNFv4qfUkxPuGn1
-	A/sqzSKg==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfj7c-0000000972F-3oCx;
-	Mon, 21 Dec 2026 19:32:37 +0000
-Date: Mon, 21 Dec 2026 14:32:30 -0500
-From: "Liam R . Howlett" <liam@infradead.org>
-To: Alexander Potapenko <glider@google.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Andrew Ballance <andrewjballance@gmail.com>, 
-	maple-tree@lists.infradead.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] maple_tree: fix out-of-bounds read in node_finalise()
-Message-ID: <oftmq5smv5qvrypgpuwquhlaatiomsl4qyhmfmsrimhqcvfphl@patxtuwrpep2>
-References: <20261220134402.1021531-1-glider@google.com>
+	imf21.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=ehGgZ9lX;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf21.hostedemail.com: domain of zhangjiayi1014@gmail.com designates 74.125.229.8 as permitted sender) smtp.mailfrom=zhangjiayi1014@gmail.com
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-389b4de3b08so14123eec.1
+        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 11:36:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797881766; x=1798486566; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4kXNuObVFYSRQvUetTfYy3Tck0EZFV3bKi35/t6SPX4=;
+        b=ehGgZ9lXn1fS2QDOzW1XVAI/fX8Ht1P2NTtaQRnvY4ZO0eE4ySsI80L/hpGyuy+BNW
+         S3SuNQSVvlYpaLtFNN87M42GTXPd4SsSoQ+XUJ0QUmXOB95qY0zUQ1nRe2dOVQcxvj+7
+         v2Xby0ku0XDeCQsiOAAoxaZErrFPCqj3IWukBChE9/yK5JK0yWrKawaStq/Bt2faD7h5
+         DR89lGJ6JdkTJQDc4DSuj+Lo4+Yr7G/1ttBtxGzTM9Y5/w8ouagS7hpIfIo1ySil+sU2
+         11Yb/BDHJcbC6Tq5qEiZzK2k6Gy7Mtz6vyNwPf+4Fuplt8igv7LFc0hayDX6NmpJtglC
+         tpWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797881766; x=1798486566;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4kXNuObVFYSRQvUetTfYy3Tck0EZFV3bKi35/t6SPX4=;
+        b=o2Be6mJscCxofl5hGH2P+kDL1jElKZcScT6xGm6y31PYEqzJB/r+c8mrg0pNWyXGL8
+         chN2P88+ieGtUJPCpEer2uSdJrdd/BO5H4yEJkTbDGvS7y8C8AjpLdv/rLteLmcLjhyV
+         Zidefzjiq31G/p1jBivLhw3Gs/Yjux54xq5SqeV/T8oU8tRFCszaliCdQYh80HmgX2FC
+         Xlp31GxQQwpfOEN9PPNkpXkBU9haLCbeLoHRS9tzWIc2bVWmtMy9oBGsrHHQpK+t8IFw
+         H50n2Flc4mfFfvJ8Nm6dyszxEuDM8w0ZBUQ2WEtWOIXe6wqsQxLemqfjqdK2Aa/F4+mF
+         vZ7A==
+X-Forwarded-Encrypted: i=1; AL+hErFg4W+Yr9k0F/KU+HXBzpwkYJtXL9nB1yFWB2w21JnV6nf1pYorU8UW6cP2O8U2WdWQ+72jxPrmiA==@kvack.org
+X-Gm-Message-State: AB4q+uEjoAM9Tvg7V/z1/dR3pnf30Bp4OSuT0aUdH/QP5oi73cUNo2Je
+	zA+BcgT/7MgV8gv0zIwLVEaUj9FUkmZDtFAXO7Bz2Ip0oXmDgN+9ErcB
+X-Gm-Gg: AZFdTZcFyJvh3EXYsPr3bTeZI9UettoUo4lsRB33wZ8QPTAH0+8qsBa243zm6rBvfvD
+	n3iBuSkYrLCVTz+iAWfb7ue00pUVpxEIDB/qFZzQEgUaUV4fbc5rZeqbbpobwwQ4OOqR93NsNDf
+	djCQZzQScYvTt3nw64QD4BeZPM1fT41CZe6jtW7lxtdp/cA9CrSSX4VNFmGF2RpQqbBURT7Ra04
+	dJUJFLsl5ebSU0RLv1hjE4DoZZrF3kN+hhBsI4mQ0mIttNvGuIg1Su2HNB66A4mxsZQX/flHuDU
+	tjz9JJ7Wlg1WQXNOhrIWxPxD9B0VU7vPOwLJ/2RCbN/Bru4+wUFKkMf71UKzbyFYBseCDXYDIAk
+	fIcrn+LruDtkPOXB21VTKrmEDOvxDyNnmre/XG7h+hQGVBR2C2evFlcPfprcZbfpdXJnVaZfHZa
+	do+0X0CqCephMMf0H91+bIwAhRT3V0W5Y6XJMOlWjbHazhReOHPT75dslrrxejHAhZwGm4X9z5M
+	GScN7t/XMutaM+PkNCY0hEpifzEt2h5kW27lqUWfg/LYb1qJQVBmVE8wnPk0XtEZr2TqmjqdzQt
+	EcKlpIExk1BYdY6g8FSUaPPccm5GUu2WzGfJNX6/gGH2bfKlxyIaQcA/BeMYeJzWIIEceRbgEcM
+	ZOw==
+X-Received: by 2002:a05:7301:e04:b0:386:b5ce:4627 with SMTP id 5a478bee46e88-38a9a4d2628mr11969578eec.30.1797881765903;
+        Mon, 21 Dec 2026 11:36:05 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366873sm26917441eec.18.2026.12.21.11.36.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 11:36:05 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: Hugh Dickins <hughd@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Zhu Jun <zhujun2@cmss.chinamobile.com>,
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+aae8bd56cc1c38d50ec4@syzkaller.appspotmail.com
+Subject: [PATCH] mm/shmem: mark lockless accesses to struct shmem_falloc
+Date: Mon, 21 Dec 2026 19:35:53 +0000
+Message-ID: <20261221193553.2875942-1-zhangjiayi1014@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220134402.1021531-1-glider@google.com>
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: E9CBF140020
-X-Rspamd-Server: rspam03
-X-Stat-Signature: zxagifzwk4ou3318j9jfdgszngmytqob
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797881558-875033
-X-HE-Meta: U2FsdGVkX19tkho0S8Xygx2hWJbztkc4pCPg7DpU8f+OHUF2V2N+qKmx6wU9vWTUBHYd/gvHymzBgP5L3xPOyWnOpmdkcF0ZmuflJffFvJlpGFw/3gX1ZAGV98Sla8F+FWfLfZpbT1OAiT8n0UeEIItbQK5ttswzERVZ3iVe8geVOURYm1JbLvXY/uMdgw9y42XeNxX/teVo5cm9Wd0NWqwvFY6lP2fOOWDlVSrwnZHUHHiS51b2EEWRsVjCWLbjTL9eP0IGfFk6ol9pQqKRlTP8MAiKv6KhAIAxr/uPlOsSQJBMotmL1Vmhx71WwRGyqHUqfWb8oi19s+ywkSwie/aroEVwL1GjBnVPIGbnuoNXIssLNA58gGAEGBLpvdSKrUOgGiaMxj1zVygHOc3oiqTE1X2/RuCrahX7vFm70cEyAfJEzKAVWBqK/Fa3SS52ckB1SlA+FmkHt2Y5+DFSdmAJDIFR/DoU3ld4qlDA1saMNqKLLmcRO5XuqWLNqJlNSypYNpGo7t0HwNdoMD/CV1djTBEtNb7KLSkQoK5twc34hUVodurWOAsdyIqAk+5u2vNgVAOB0nrfmHYBJOUzwO9QT0UkTYe0FT1rX+W5SXU2Cqy6CCgxIOWJ8QB/5dNIsZ61j/XOPs4zqJOVHrUMHNxXbtDzghXX6mjk/9eqXEZ2O1DMm/SRPIQ3AUtemnrHNEEA/fZZbzfWNEzNj4mpvTyzD7YmwzWWZ3g21mSAh42H1/MqSX3IiTgy9EFxodjCNt4aanq43SpC695NUhWNC1/iUppAPPFQjlGcoF6fQnpinGt3g16Y38kLqVGLEoY4svVUV4sLjvZSmnIss1sAGkoSP5dnWWzHvYMu172m3DFdpKE64A5IJEfkn8DfAa4/dX3Zo8TqSa58DnPJLUVEzmVgAft4R2NsQiCN7OQ5+y0OJqRfwOPLghRW2SxJ/qcGTyCwAAsgPpOfgxYJgkM
- NxXWR1Y0
- S8jO9YZFNJaouDFxcA8IpttwT0wt4GhDZNURL7lD3INobT7S5/pzsIoWvOaEqtVHRMJh29zRVC4nhS9RR30WWwaQgLF55g1HZ/Y/tHocJ1Wl0vP2uU+RtLoIO3JL26nvTT+ChFbfszZ/D6FvZfXL/FAJJDT8j86LWeOkcD6KtOxCHAHCPKN7BVCr10B2/dHOBu79X5z8B3kmMrZDXJIZhHRW+ag89iHpG5LSk3HySr52cC53U6LYzHnzz3T3Gp6TIw7b1M5C/M5zKznbGn35+PS+Ax3bm+Q4j6BzJeA7ysoOoqu1XQiDA3b9SJE4rxYTtzb7kJv5ROL6/+QDOGWUKasze2s2ytEq2RVCOfn8j9Vz/NXfnSezSYleRHd0zn/AEbcjsL9OqXnMxAtkSZHEw/Ml/GDG3VytH5n466KYvKYMdlyIu6AOaLDHymIkserc+vPSe/0+oPGALVe5wt7YkFZKHmG/4ZoOMYzqrwX4g5w/A2Td7nOc8Tvi2Do4zLsj1M62boUejqsgmV6fwe7G0CP2EKaqJUy2mxxyfvFOe1zxDfz4=
+X-Rspamd-Queue-Id: 6E3471C0012
+X-Stat-Signature: jsbdshm6g7z99kyen6z9dbfowbcsjkrd
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797881767-381949
+X-HE-Meta: U2FsdGVkX1+BNF0AL+AUVSBEOx099qxj405ZbCpgMKe2OhtvgnueZOHSOiiaRu16HfLVpmNftwej+bBjJpqeCn/ofeUOK8+mPoa9Cn4eR9SndlgWmaMdaUAEbYeLL2ir13yj+zjw5dMKUWsVlHJTLvQa0y6OZdIC+0USSZegs4TweJYnJqYn6RBiFrbCzg0Xr22BBQQ0zwH8wt3cJuy+LPrsgzv2bhRgD7tjZTxT3m1Z9Oua5wJl9qNWhokGklLVIgdCmj8rBpCXrko52XpKuCCry8b8QCKyEHH4d8aqyu2L1n5VOBUpk7mlQ/a9jG/Mwi524pmMl0DXB7H6TUhjZjk8nebesrsUJNmrJMk0yVq2SGOWEw8/t0PNkcf+93lTcsw8vWYoDCUDPYI8HBrfzGxRPZSgmBDzhBY8OHQJFG2rJx2/XKe7Qaq/zmtZc18rhqz6avR4TC6uORRxzqwOqV65B43dOzCV4Ot5JSxpUEvMz/wa0eI7vreboVnu5fKteRH0cvDslpucWVyBz8vpq5UHGgDUd6yed8pdrNwLkQORR6xZRKno9T/vOMPfXMjChl7Ecthw/fT8lIp37Da8xWad5666rJl9gSWDxvrERDdBm4qqJjbMiSy26Vu5cvAaF8kKzGptsupuOiV46scyc1VihP0yy5jPlMwIUgZ9ufjeuWMKxn3XWkrvuWD9EglicbrylOTngliBwHC0SpeyANF08bTlhicJEM/1f2T8KjioVQJfHLUHK+NbC6H8SM0BKFwJFLor3Qj6ZvXmd3lnWCSVQKpsHyNggbqjhpsP5eVfIQhoKIyz+spCyNer2UluNLY+Z+RcwRe2OiSlC/OZyT2+Zfi6fZVF/gsR3zHd7l3xkWuPHrrchJEf5E7b9hgO5p7r81i8BrUjCROUYUANK7K4B8P3clArtMgSArubZUQEwwzVddyuIZgwwmZBqSR9L6gf1II/D8oCSerfC8A
+ vXul0WPT
+ PtyeOwxng3xrBTIXcIwHVO8mLJr52DTHvRaCvYuQ1/5m4JTAvb+ZUbn4loEb3vMWU0gx0Xm17+MFS8TQAB6f7vOhJzMfZnSmaGTwqNXbQVohHNqouMGkU0r5+LPmKPj0UGk6qmJjSEzv7h+wuEsMSUHYBK5OAJCNKj2xH/nyIX13Vs1WGKeSgH31wKG4DmTLux0KpDRzvwCVnfoLrYEZWmJVO+/L/n0GuCy8lY8/HIKtXjrBygyJZxM38LATSRnUkcOBT4zlFFW/XLK0nv6lMem+nKy1YO4omezFJN5BO3ztw5kdrzrTvVnCbSPsN7r99KK6lCjTempoqB96W4N+E5mmBVFVoNZVBNTI0XutIxLxq/ZUyh9F+WAvAku/5VRYuZrhwIWmwdRyTlhQpysGqcSH/NqczNXmBsNoO/m+xR9MsjldSrk8flbNT82NCkD1G2OEAItbxnRejii63C01zN27vG/wEc3ApxRcWzzn9WewuzGzw+4pG+t09FnlBMPGVqAbSQLUdc8AUHuC6/mklGJoYK6dCjCihmfNII7W4vIcGiIu4czd7PDNuR4wuFHF4AcU3I0qpr80FNkQAXlZ+rnM4Dy33691mO060fasOnf4VtmjvV54JChaff0BRnGHCSt+fWCMmC9zyhWVJIWj9U7igPk2iHAJhEHUV3bw3a0ac2CPmZMxg7pXkLnXIp3rpw4Klx5cd+h8+lvfPOgPkOfojdhZXdR3HAd5rTtm5c3zMOMVnO1c81FLkFzVMLlY29Mcl5Ck9if4azPPYBZrvXwUd5WdlmJAEE6PTzVaJOrcgaC5AT/9mafihn5Bb22i/KBHn9ZZwqx0Tm1NuU1MLXeJHPjvbO3+J5NRfMyu090xLBfVFTth+btLCoNVgZOL8fDrpqK9kbL7hm5FrRWerVIC7Xk3x/UyU2whyGNXggykOpnIzvQsk7TcyPyUGTHGy1HdftP8h0o35Uj/UarYGzc6Ix0Lc
+ RHx4QO7c
+ 2m9XUbC8gPIbPTxIl5Az1A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,75 +129,93 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 26/12/20 01:44PM, Alexander Potapenko wrote:
-> node_finalise(node, mt, end) treats end as a 1-based count of populated
-> slots (in the range 1..mt_slots[mt]): it zeroes unused trailing slots
-> starting at end, records end - 1 via ma_set_meta(), and its callers pass
-> counts such as dst_offset in cp_data_write() and cp->end + 1 in
-> cp_is_new_root().
-> 
-> However, the max-gap scan loop in node_finalise() uses an inclusive upper
-> bound (i <= end), so it reads one element past the last populated slot
-> (gaps[end]).
-> 
-> When an internal maple_arange_64 node is filled to capacity
-> (end == MAPLE_ARANGE64_SLOTS, i.e. 10 on 64-bit or 21 on 32-bit),
-> gaps[end] reads one unsigned long past
-> `struct maple_arange_64::gap[MAPLE_ARANGE64_SLOTS]` into the immediately
-> following struct maple_metadata meta (and tail padding).
-> 
-> This escaped KASAN and UBSAN because mas_pop_node() zeroes newly allocated
-> nodes (so the out-of-bounds read observes 0), KASAN does not place
-> intra-struct redzones between gap[] and meta, and UBSAN's array-bounds
-> check loses the fixed array extent once ma_gaps() decays node->ma64.gap to
-> unsigned long *. The out-of-bounds read was caught at boot time under
-> Safe C (-fsafe-c) subobject bounds checking as part of the work-in-progress
-> Safe C Linux port (https://github.com/ramosian-glider/safe-c-linux), and
-> reproduced standalone with the userspace maple-tree test harness (72
-> sequential mtree_insert_range() calls into an MT_FLAGS_ALLOC_RANGE tree
-> reach node_finalise() with mt == maple_arange_64 and end == 10).
-> 
-> Change the loop condition to i < end so only the populated slots
-> 0..end - 1 are scanned.
-> 
-> Fixes: a9c6716e088a ("maple_tree: start using maple copy node for destination")
-> Link: https://github.com/ramosian-glider/safe-c-linux/issues/6
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Alexander Potapenko <glider@google.com>
+shmem_fallocate() publishes a struct shmem_falloc through
+inode->i_private, so that shmem_writeout() can see how far the
+allocation has got. shmem_writeout() reads next and updates
+nr_unswapped under inode->i_lock. shmem_fallocate() updates next and
+reads nr_unswapped without that lock. KCSAN reports both pairs under
+one title, for example:
 
-I have the same fix in my branch.
+  BUG: KCSAN: data-race in shmem_fallocate / shmem_writeout
+  read to 0xffffc90005897e20 of 8 bytes by task 8505 on cpu 0:
+   shmem_writeout+0x307/0x9b0
+  write to 0xffffc90005897e20 of 8 bytes by task 8506 on cpu 1:
+   shmem_fallocate+0x764/0x910
 
-This does not affect any user - it is benign, as you stated in your
-description.  So we shouldn't be sending it to stable.
+The race has no functional effect. shmem_fallocate() advances next
+only across the folio it holds locked. shmem_writeout() holds the lock
+of the folio it checks, so its range check gives the same result with
+the old or the new value. nr_unswapped is only updated under i_lock. A
+stale read of it has the same effect as a writeout that comes just
+after the check, which taking the lock would not prevent.
 
-My patch also changes the kernel doc to make it clean what end
-represents.
+Mark the accesses with READ_ONCE() and WRITE_ONCE(), as commit
+5af3f83dcf2e ("mm/shmem: fix data-race in shmem_fault") did for
+inode->i_private. Zhu Jun's earlier patch took inode->i_lock instead
+[1], and Baolin Wang suggested this marking in his review. No
+functional change.
 
-I've been holding off sending out unnecessary fixes until after the
-holidays but this is the second one of my fixes that has been sent out
-recently.
+Suggested-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Reported-by: syzbot+aae8bd56cc1c38d50ec4@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=aae8bd56cc1c38d50ec4
+Link: https://lore.kernel.org/all/20261111084155.80971-1-zhujun2@cmss.chinamobile.com/ [1]
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+---
+Zhu Jun said on 11-12 that he would switch to READ_ONCE()/WRITE_ONCE();
+no new version followed, so this picks it up.
 
-Thanks,
-Liam
+Tested in QEMU on v7.4-rc6 (292ac9b693fa) with KCSAN (strict mode,
+reports limited to shmem_fallocate and shmem_writeout) and lockdep,
+using syzbot's C reproducer and a swap disk (shmem_writeout() needs
+swap to reach the check). Unpatched: 123 KCSAN reports in two runs of
+the reproducer (about 14 minutes), 58 on next and 65 on nr_unswapped.
+Patched: no KCSAN or lockdep reports in three runs (about 14 minutes).
+Built with GCC 8.5 and W=1 without new warnings. The patch applies to
+mm/core for-next.
 
-> 
-> ---
-> Note: An LLM helped verify the reproducer and draft the commit message.
-> 
->  lib/maple_tree.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/lib/maple_tree.c b/lib/maple_tree.c
-> index f7f51f1..2f7e4e3 100644
-> --- a/lib/maple_tree.c
-> +++ b/lib/maple_tree.c
-> @@ -2024,7 +2024,7 @@ void node_finalise(struct maple_node *node, enum maple_type mt,
->  		unsigned long max_gap;
->  
->  		max_gap = 0;
-> -		for (int i = 0; i <= end; i++)
-> +		for (int i = 0; i < end; i++)
->  			if (gaps[i] > max_gap) {
->  				gap_slot = i;
->  				max_gap = gaps[i];
+AI tools assisted with the analysis, the code and the changelog.
+
+ mm/shmem.c |   10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/mm/shmem.c b/mm/shmem.c
+index a571310..0c0a1de 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -1941,8 +1941,9 @@ try_split:
+ 			if (shmem_falloc &&
+ 			    !shmem_falloc->waitq &&
+ 			    index >= shmem_falloc->start &&
+-			    index < shmem_falloc->next)
+-				shmem_falloc->nr_unswapped += nr_pages;
++			    index < READ_ONCE(shmem_falloc->next))
++				WRITE_ONCE(shmem_falloc->nr_unswapped,
++					   shmem_falloc->nr_unswapped + nr_pages);
+ 			else
+ 				shmem_falloc = NULL;
+ 			spin_unlock(&inode->i_lock);
+@@ -4012,7 +4013,8 @@ static long shmem_fallocate(struct file *file, int mode, loff_t offset,
+ 		 */
+ 		if (fatal_signal_pending(current))
+ 			error = -EINTR;
+-		else if (shmem_falloc.nr_unswapped > shmem_falloc.nr_falloced)
++		else if (READ_ONCE(shmem_falloc.nr_unswapped) >
++			 shmem_falloc.nr_falloced)
+ 			error = -ENOMEM;
+ 		else
+ 			error = shmem_get_folio(inode, index, offset + len,
+@@ -4044,7 +4046,7 @@ static long shmem_fallocate(struct file *file, int mode, loff_t offset,
+ 		 */
+ 		if (!folio_test_uptodate(folio))
+ 			shmem_falloc.nr_falloced += index - shmem_falloc.next;
+-		shmem_falloc.next = index;
++		WRITE_ONCE(shmem_falloc.next, index);
+ 
+ 		/*
+ 		 * If !uptodate, leave it that way so that freeable folios
+-- 
+2.53.0
+
 
