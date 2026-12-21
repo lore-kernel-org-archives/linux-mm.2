@@ -1,67 +1,68 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F0204606A683
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 07:06:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F2068606A685
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 07:06:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=uMrtSION
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=n+HlGsdo
 Received: by kanga.kvack.org (Postfix)
-	id 9A9E96B05B0; Mon, 21 Dec 2026 02:06:03 -0500 (EST)
+	id 00DBD6B05B2; Mon, 21 Dec 2026 02:06:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 95B206B05B1; Mon, 21 Dec 2026 02:06:03 -0500 (EST)
+	id F2DED6B05B4; Mon, 21 Dec 2026 02:06:03 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 823356B05B2; Mon, 21 Dec 2026 02:06:03 -0500 (EST)
+	id E3D626B05B5; Mon, 21 Dec 2026 02:06:03 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 5E6076B05B0
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id C23566B05B2
 	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 02:06:03 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id C465916131E
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 07:06:02 +0000 (UTC)
-X-FDA: 85567105764.11.37019D7
-Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
-	by imf04.hostedemail.com (Postfix) with ESMTP id CC28F40010
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 1F154813F9
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 07:06:03 +0000 (UTC)
+X-FDA: 85567105806.12.9D0EFA1
+Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
+	by imf06.hostedemail.com (Postfix) with ESMTP id DA1BA180005
 	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 07:05:59 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=uMrtSION;
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=huawei.com header.s=dkim header.b=n+HlGsdo;
 	dmarc=pass (policy=quarantine) header.from=huawei.com;
-	spf=pass (imf04.hostedemail.com: domain of ruanjinjie@huawei.com designates 113.46.200.221 as permitted sender) smtp.mailfrom=ruanjinjie@huawei.com
+	spf=pass (imf06.hostedemail.com: domain of ruanjinjie@huawei.com designates 113.46.200.227 as permitted sender) smtp.mailfrom=ruanjinjie@huawei.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
 	t=1797836761;
-	b=OL/gjW6wv586U/gD5IOJnRgozUTwis1n5HmhhSB3OiGaK2+2QWsntr5/ZmwIiYOKHJ4W8U
-	5Q2B5jg6BQgy4w982E+DEIlJT5ttpGPtDSXeorn3hgkuWfv7/Ln613cA4fQi3flNV6tWP6
-	/Ujx2oHm5HpIIMVPxcHLbWj1RaQsmUU=
+	b=mIJhFvDPcRoF80Dm0IqbhHY9Lq5Tyopq6/Lu+ojSQvfHBiqZ5brE3xjOMrjypUEW6jVR/c
+	TXN4z52qUdyCvFt2Z+W6y4P+qixNxwWQCmCoPjs0JG6577ss01T4rgFKml2VD7DDqA6BBb
+	BhgwEegqbou2fH2RUfCpHYYJWlAIygc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1797836761;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=5XngbOrJ5tlqk7uKQRJ1XtvsMjqBNUve0BiICKwmC2o=;
-	b=cdfVhuLSNkQLucwQuDeOIZhPmD12OTAYYbOu0vjFAPdoEtWzq/kIKB3OGlEhdUkYDzj+87
-	vdRA0gcGwmT4SF1lnDm8UIpCyQ72jyCxqr3YLxi+N/+svXCP0ORQ7JGOA6Lf7/5N56qgKc
-	etLtOk5T1Z5FAQc+i6XGsY27DKMUaOM=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=uwPy/cDSuols5Si9jxjEyaRLk2kQlqmWwC5RVHr7qpc=;
+	b=Om8T0ONsj8HUWuMDMJWl2SFw+4vyXuz7nH6O695z3dS5xV1geTChnMkhC6XwvEoK9u128O
+	+JqfTKxhaIGx2aQ6FSToN06mUrC6i9Mqkggli+znWSzB/9lMx+7P1Hn6nW9r5DUrwKx/xq
+	BeB5OwKpBaeqaWD6PghZFqRS56kuzLQ=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=uMrtSION;
+	imf06.hostedemail.com;
+	dkim=pass header.d=huawei.com header.s=dkim header.b=n+HlGsdo;
 	dmarc=pass (policy=quarantine) header.from=huawei.com;
-	spf=pass (imf04.hostedemail.com: domain of ruanjinjie@huawei.com designates 113.46.200.221 as permitted sender) smtp.mailfrom=ruanjinjie@huawei.com
+	spf=pass (imf06.hostedemail.com: domain of ruanjinjie@huawei.com designates 113.46.200.227 as permitted sender) smtp.mailfrom=ruanjinjie@huawei.com
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=5XngbOrJ5tlqk7uKQRJ1XtvsMjqBNUve0BiICKwmC2o=;
-	b=uMrtSIONIZDe23n9BaoKYKFcDI1VOCQ0odgeFEhOtf3De/cF09v6L6z2D08PV6ci+PktGmFQw
-	T4Btpfx1hoQEycOc0ckUn02AOkvYCyXn+CysJh7KLuzfis6ItOYFk+D4vDymiramQGE6s0xLUic
-	subo16HlW0Jny54VaaaqvWs=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
-	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jt8Ps2MynzRhR2;
+	bh=uwPy/cDSuols5Si9jxjEyaRLk2kQlqmWwC5RVHr7qpc=;
+	b=n+HlGsdoIBUfFNaFmz/I/ew3RDkJjrsgXrOQk9X58nWRbg9l7UWvaaEWoniOboMqRyw7ixLzU
+	jjHLuotCU6qsH1df+qGaIQEki2sw7UYSqPLgwDmLl6lTtP+8Ngybu32RqX822D6GJq2LaBz7dgH
+	RcFiICfEcuEoXrHYs7EcPqE=
+Received: from mail.maildlp.com (unknown [172.19.163.15])
+	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jt8Ps3NcBznTwB;
 	Mon, 21 Dec 2026 15:04:17 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 4F87C202E6;
-	Mon, 21 Dec 2026 15:05:53 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 5DD3940578;
+	Mon, 21 Dec 2026 15:05:54 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 21 Dec
- 2026 15:05:52 +0800
+ 2026 15:05:53 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
 	<kees@kernel.org>, <shuah@kernel.org>, <maz@kernel.org>,
@@ -70,28 +71,30 @@ To: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
 	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
 	<linux-mm@kvack.org>, <linux-kselftest@vger.kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH 0/2] arm64: Add support for Syscall User Dispatch
-Date: Mon, 21 Dec 2026 15:06:05 +0800
-Message-ID: <20261221070607.1793569-1-ruanjinjie@huawei.com>
+Subject: [PATCH 2/2] selftests: sud_test: Support aarch64
+Date: Mon, 21 Dec 2026 15:06:07 +0800
+Message-ID: <20261221070607.1793569-3-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261221070607.1793569-1-ruanjinjie@huawei.com>
+References: <20261221070607.1793569-1-ruanjinjie@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-X-Rspamd-Queue-Id: CC28F40010
-X-Stat-Signature: s9gfhcz6j6zicorpq7pg15rob8zmbwca
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797836759-962359
-X-HE-Meta: U2FsdGVkX19SYYX7WfZyNT+sCRnkyF6X0sM+eMOru1BLXtEMr47uOK8CPMiYCM1gamZE9lNX0JPdnOgCH0er1Omr0gTXnF9KuNNYBYTi7ye7LJFFOQbe8I7lCkBrZ6y19temKBj5gZTZbg6CgAQ3vVUwiIKZS+ETwdmljO+jFQaZsoz8B54QFcdU1iuJ9g6q5Xid5mo5+4bOD2x6oaNDL7oSX1IKlamKHulVU9Nd+5r0yRRSAAnB3+oOohMPyHgUFsVrAIYVsoDM4SbrXx+FwbvldUAOtHOkG800U9AX/M/O3jSCRmc/AD6CFOE3Uob2y7fIOwCsNmW0SfTlPTfYgIdEVzrbZB0LMu8zDDir4aDyirloSlDZDs5KIflX6Nun2WEqg2Z9A1fdSjwGK3MN0BFnB8Hit3+vUTmC1GrRQmKqSRV5uFE2gJ96aPAAMDJII6TQygzA9azwnss3aDWgeJtUC8LndbgBte22BbS44OHfwxLMdphS5KlfSyDMezUR/2Pkzwhja7KO3djxGoFNiy39Pz71fA5oPsaZAx/rWPUJ3EnxCzntCrqFJqizbUXw+wDrPQImvMFvUSx/9+It1XuxTYb6e52c+awjSjzMDnXpPo6DEyzE6+2Aglelp3NwG58P/urN37QuH7LL3oJT88XeUK9YDtVl5emtPysnH3CRXCPutUpXP1QtxQSdAr0li6W2nXPwkH0MCZJqoulFRe/ijkKEDkXHb9eHgscyLF1gnaYVwojYBrSRSV0OKFV2p8C/3sBVhiE8aKUjWpR5tkGvnFV5Tlt3Eivj2WB/983quZFM2FXq3vXlBZSud0g/hISHIxP2yPDIHtcnGrOMbHGw/WREygKwYIF3JsT9nfut81oxcDUNESb5nrqa8jPiACfvAHcLdo7tgsCVs41WJ39tsunSNbwBtw5tFFOf+Hcxqr2Fjx7bIE/KKyKAXLuv+00AcEmD5jxf85eoOFQ
- HTk4Zi84
- ipyuuSoL2xDzh6Xxn3KsUQ8w4MxYDJEIJUJtYWZR60klHAqgl45+IUEaLORnOX9STMEzhsLcAyCff1mpBs6fTO1F0B2RiqOmzhGmsE5k3CyDXHATjRSA8JA3yDQIuyCUi5dWbt0aLj11GDfff5Utb27wCiRe6oTTFzpZEHd1WNfPGHVFCuZPglPS4go6oNOHUGOHPf+wrp2t9/1GnTb20R5LiX3POVukZkIUJqmiKNlPj0iNLKydMFu5wq7CGnJyCh81tAD4cW7iSHHcdCUmJsvaohuFKB3rl0g29m/uyaIkGcwmxkHQ4d4po/uHhVZrrlbbR1YpQ327CnVRQUgIcOECDLcekXuYJ5eJ5UXYiYEzELwtJjNTAeBAr34bKu/lLfpaOMiXu8/HWNtMgC3+tHtEYMufqFBZLHSsNwlhT65UzI+DZpp7MXIoIigHdVG56/ff690lEtT5ytU5DYif9+q4Yrme8p/6iN3xX
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: qc7ait75zxbhknp3f3sor3peyi4s5ici
+X-Rspamd-Queue-Id: DA1BA180005
+X-HE-Tag: 1797836759-235174
+X-HE-Meta: U2FsdGVkX193f4QzZunZd12V7jkv+2H7sRM8Hod0UR29o07AEhJekvthVmUUIob13a7eOGk64r5HIgkpzdWPkGEhwZEXNgodnJvIA0bcViqUV/Tlegq0iTxo+Yz92Z78/ZANfE/tKkeYDOpwZR2I7B76xZeIIVSqE3tL33HWRVI6MtIo3OwLYO7IUuSLR9Gw4PBjg+RKH1R4NSeGU2VLcDtSkFywBIU3ymMmRiTSpGt69SJ/h4iMvSPE0YmqzICzLePSkrCNSRFFgJTIBvc8uLU6ms5FAvd0ifpCrfJdzBloTNKhOYaV3IL75zWx+jXpK4Ns+nGxpvM1Zws3+0A2b3XMl0DnKSy4MWjHAAMXFtTL9VfYreDjeArNpDeNVQSC5p6pt5nFEhfHGY4TsJA6DSbfM+WxyCoRPUb/yj92KmNuQsnu9h/2Eo/fCtT+WBqcA+cxo9dsqviigWO4TVaQQjTd7caVGC3U1JUGhYtuaWpKhH5M9PH0iruQEQIEV/n0rmhC+7OZsD2GWDLJWulrZJf7t4GRCKqeRB58SuZg6mD5E3F5xW4x38TI4vYAYEKV4Y5SIwnhmYx1lstnbYcyqVR7pxbp5W5vTBwYrVE/0928riRHK8Vd8K+eWY10NY/6ZnNThxfiCM6eH/1LVSUyyzNH71o52cqAjkmnwompPcFjC0n/nS5zeHEvRRDCcws7f97mPnMQ7AvTnz4DqdhUwNrQPeiOj2lzXpk0h+n+kUWWLCMCTAF2klgyU8lWl+kh+bmwFWBVB1dr38p0mtYwig4tV3G/6UQIlXi2ul4fjDjioVyx4TF0iCGtAI2bAA/q6EpKGg3RNXbb5It6IU3vT8xu/D3X0i/GLnU9WOUIlLiRTIG0zK7DdqNxlMAo0IHKlt8qLTKWTVjRmq06wsFsedzLkZhTdynWugKnyOgVa//j/cWPG0JDoAn/3YT8oIfANvZi2m6Df19QIg3QNp8
+ rYVZ16+N
+ PMwDU8glIGH1EGurGlut99enJMLfV2fNOveVGq15RrraRbjz5O4vUrRlT4RJfRssUzqap3ZvdMt5u2JM2SQIph38C2Sz2oIiNsq0xaS1RFFB0yVb8AqNPwHXbrlaMfZlEHWu1TOdyTHPqdcwrRKrPMxR4yCwACLPwlEtE35gKRL31999o8exxKk1o6sLcoDBML2xUtRwLyGfR9rgy51zqLLROPB5WHtm5t/2pTz7ftPqNqNXFWcQo3Qy/ar7G7MXqQKZonkOQCiUjoO+t7Mww2NbSXgllHlOtu9b+xSUbecv8nwjH8YCgBWQUJ6B2lB46+QqqzQfqmzHryco/UR3DICethWNEI2SE7/KMpQQG3mOLNQJcJKiYOxZzfmjA5/2CJjuvmHEPlC2ZTbELxBFG56xz2f+hd9lGNV2+hgBcp+R5RNDmI0luQYemCUETQIyREXqrnR6F68VQ8ZaJ/aqjAe9rXtD0YOy+iTSvT1r3TLXdjOF91bB7ha3GdOQ710SknpAt2sCMgJFvquSD5sro4pDOhnq70XXID0S/rH3cM37eh5q3WhVa5pN1+JYw8r862L6R
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,47 +103,81 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Syscall User Dispatch (SUD) redirects syscalls issued outside a
-userspace-specified address range to a signal handler.  Returning from a
-signal while SUD is active executes the sigreturn syscall from the signal
-trampoline, which must not be dispatched; with a locked selector this
-recurses infinitely into the handler.
+From: kemal <kmal@cock.li>
 
-This patch set is rebased on arm64 for-next/entry.
+Support aarch64 to test "Syscall User Dispatch" feature with
+sud_test selftest testcase.
 
-The patch organization is as follows:
-- Patch 1 implements arch_syscall_is_vdso_sigreturn() for arm64.
-- Patch 2 adds aarch64 support to the SUD selftests.
+On a Firecracker microVM (KVM, pinned vCPUs), sud_test passes 7/7 and
+sud_benchmark shows the same interception overhead across vCPU counts
+(median run of 3):
 
-The SUD support patch is split out from the generic entry series [1].
+        vCPUs   Avg syscall time        Overhead
+          2     332ns -> 351ns         5.7% (+19ns)
+          4     334ns -> 353ns         5.6% (+19ns)
+          8     333ns -> 352ns         5.6% (+19ns)
 
-Testing
-=======
+        # ./sud_test
+        TAP version 13
+        1..7
+        # Starting 7 tests from 1 test cases.
+        ok 1 global.dispatch_trigger_sigsys
+        ok 2 global.bad_prctl_param
+        ok 3 global.dispatch_and_return
+        ok 4 global.bad_selector
+        ok 5 global.disable_dispatch
+        ok 6 global.direct_dispatch_range
+        ok 7 global.dispatch_range
+        # PASSED: 7 / 7 tests passed.
+        # Totals: pass:7 fail:0 xfail:0 xpass:0 skip:0 error:0
 
-- sud_test in a Firecracker microVM (KVM, pinned vCPUs): 7/7 tests pass
-  at 2, 4 and 8 vCPUs (3 runs each).
-- sud_benchmark on the same setup (median of 3): interception overhead
-  is +19ns (~5.6%) at 2, 4 and 8 vCPUs, e.g. 332ns -> 351ns at 2 vCPUs.
-- gVisor systrap getpid benchmark (1M calls, pinned): SUD saves 5.3%,
-  4.4% and 3.0% at 2, 4 and 8 vCPUs compared to no-SUD.
+        # ./sud_benchmark
+        Calibrating test set to last ~5 seconds...
+        test iterations = 15000000
+        Avg syscall time 332ns.
+        Enabling syscall trapping.
+        Caught sys_ff00
+        trapped_call_count 1, native_call_count 0.
+        Avg syscall time 351ns.
+        Interception overhead: 5.7% (+19ns).
 
-[1]: https://lore.kernel.org/all/20260721081858.1169276-16-ruanjinjie@huawei.com/
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Reviewed-by: Yeoreum Yun <yeoreum.yun@arm.com>
+Signed-off-by: kemal <kmal@cock.li>
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+---
+ tools/testing/selftests/syscall_user_dispatch/sud_benchmark.c | 2 +-
+ tools/testing/selftests/syscall_user_dispatch/sud_test.c      | 4 ++++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-Jinjie Ruan (1):
-  arm64: Add support for Syscall User Dispatch
-
-kemal (1):
-  selftests: sud_test: Support aarch64
-
- arch/arm64/Kconfig                               |  1 +
- arch/arm64/include/asm/elf.h                     |  1 +
- arch/arm64/kernel/vdso.c                         | 16 ++++++++++++++++
- arch/arm64/kernel/vdso/sigreturn.S               |  1 +
- arch/arm64/kernel/vdso/vdso.lds.S                |  1 +
- .../syscall_user_dispatch/sud_benchmark.c        |  2 +-
- .../selftests/syscall_user_dispatch/sud_test.c   |  4 ++++
- 7 files changed, 25 insertions(+), 1 deletion(-)
-
+diff --git a/tools/testing/selftests/syscall_user_dispatch/sud_benchmark.c b/tools/testing/selftests/syscall_user_dispatch/sud_benchmark.c
+index 073a03702ff5..6059abe75cb3 100644
+--- a/tools/testing/selftests/syscall_user_dispatch/sud_benchmark.c
++++ b/tools/testing/selftests/syscall_user_dispatch/sud_benchmark.c
+@@ -41,7 +41,7 @@
+  * out of the box, but don't enable them until they support syscall user
+  * dispatch.
+  */
+-#if defined(__x86_64__) || defined(__i386__)
++#if defined(__x86_64__) || defined(__i386__) || defined(__aarch64__)
+ #define TEST_BLOCKED_RETURN
+ #endif
+ 
+diff --git a/tools/testing/selftests/syscall_user_dispatch/sud_test.c b/tools/testing/selftests/syscall_user_dispatch/sud_test.c
+index b855c6000287..3ffea2f4a66d 100644
+--- a/tools/testing/selftests/syscall_user_dispatch/sud_test.c
++++ b/tools/testing/selftests/syscall_user_dispatch/sud_test.c
+@@ -192,6 +192,10 @@ static void handle_sigsys(int sig, siginfo_t *info, void *ucontext)
+ 	((ucontext_t *)ucontext)->uc_mcontext.__gregs[REG_A0] =
+ 			((ucontext_t *)ucontext)->uc_mcontext.__gregs[REG_A7];
+ #endif
++#ifdef __aarch64__
++	((ucontext_t *)ucontext)->uc_mcontext.regs[0] = (unsigned int)
++			((ucontext_t *)ucontext)->uc_mcontext.regs[8];
++#endif
+ }
+ 
+ int setup_sigsys_handler(void)
 -- 
 2.34.1
 
