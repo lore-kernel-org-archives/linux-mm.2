@@ -1,105 +1,145 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 04FA4606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 10:06:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 004ED606A337
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 10:14:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWytCKAM
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MXA9b1SZ
 Received: by kanga.kvack.org (Postfix)
-	id C06056B05B5; Mon, 21 Dec 2026 05:06:04 -0500 (EST)
+	id 0A6866B05B0; Mon, 21 Dec 2026 05:14:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B8F116B05B6; Mon, 21 Dec 2026 05:06:04 -0500 (EST)
+	id 07FA16B05B1; Mon, 21 Dec 2026 05:14:03 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A31AB6B05B7; Mon, 21 Dec 2026 05:06:04 -0500 (EST)
+	id EAF426B05B9; Mon, 21 Dec 2026 05:14:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 788096B05B5
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 05:06:04 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id E944141468
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:06:03 +0000 (UTC)
-X-FDA: 85567559406.30.3C546DE
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 2C1E4C0019
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:06:02 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oWytCKAM;
-	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797847562;
-	b=taJQlip/qvDK7HaFHH5iHaJEypFRz8pGMmGqdTNetwx6jrgAMNG1Ep3z+Om2Si/HAUPcBv
-	SakeJirByVpskFI2In7OpcZ1hnKC3iTnbSTXcyHuHaemYpB3h/v249361+0ytlWusgVhut
-	uhLZSlLWc/KAeTinK7SAjmYu4O3vMrs=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797847562;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id C48526B05B0
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 05:14:02 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 8DE8514038B
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:14:01 +0000 (UTC)
+X-FDA: 85567579482.25.B3DB7EC
+Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 9574F160013
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:13:59 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=MXA9b1SZ;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf08.hostedemail.com: domain of wujianyue000@gmail.com designates 209.85.208.175 as permitted sender) smtp.mailfrom=wujianyue000@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797848039;
+	b=G+wSbfMtlz3aaRnFvlt5+eIMBnVeORb82cUqYoGNGrd2zaNmr5Dhz+X5qjve0gvEbAY0hs
+	2LPd6bKq8xMJilDT46oNLdyLscUDHRABlMn8AdY580IgI3QAsKuhVRFifsCTKaXCeNgWHK
+	R1y6MIPKvR6+T8tU5dK9gehZbHfiVoE=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797848039;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9hp95B1ZUbdCVVW4Mt/vAtdg6NcNC+My1tinkCjciOE=;
-	b=D/KaX5HVQwUKU1+IqzVeDDb7PeCoDXkUkYSN2C83TMs3yey0k41xSN/AucvcVkpAJFwSMl
-	8x0YONFyxbQ8AJpN3WDU4QXWvuK4RxwxKOaQqEaf6m27rBrLBkaqvxuvP3dBmHl2oPh4fd
-	d2ib7YDg+t92iNm6W8Zgxj+3bbHviIY=
-ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oWytCKAM;
-	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7C46944DB0;
-	Mon, 21 Dec 2026 10:06:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB8EA1F000E4;
-	Mon, 21 Dec 2026 10:05:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797847561;
-	bh=9hp95B1ZUbdCVVW4Mt/vAtdg6NcNC+My1tinkCjciOE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oWytCKAMnjSB0GdaYxjHvXPz/C5s+mBjsX06NW+X87laOraNftAIRMyQ5HBJV10Q2
-	 mQ8dbvSY3QdwO0L0TXtLqi1s/vAiCpIfik8qlKW8IJb79cU3mvfcsWRCXo8G5kFlrY
-	 OqipBKJrFLfv31HNoNt0N7uHGRxR1Jo13yLxzgk4E/IY+IiVR5XMcRvxPwmzWO9iTj
-	 P32cQwjkdVll1xXt6yCk0xRrvfANc3qT+oiWWkchwEpoqhQB4mAt0UgQAN3KKLs3Qt
-	 W9qkveqsCqz+9vwDP5ft8LZU7RZHGWqbe0KdMjJCWPduFF4axkJkruKMvtsjwJDKPS
-	 TQAijxs94ofFw==
-Message-ID: <sashiko-outbox-281422@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 8/9] rust: xarray: add preload API
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andreas Hindborg" <a.hindborg@kernel.org>, "Tamir Duberstein" <tamird@kernel.org>, "Miguel
- Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
- Lossin" <lossin@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "Trevor
- Gross" <tmgross@umich.edu>, "Danilo Krummrich" <dakr@kernel.org>, "Daniel
- Almeida" <daniel.almeida@collabora.com>, "Alexandre Courbot" <acourbot@nvidia.com>,
- =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Matthew Wilcox" <willy@infradead.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
- R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Harry
- Yoo" <harry@kernel.org>, "Hao Li" <hao.li@linux.dev>, "Christoph Lameter" <cl@gentwo.org>, "David
- Rientjes" <rientjes@google.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Uladzislau
- Rezki" <urezki@gmail.com>, "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, "Clark
- Williams" <clrkwllms@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>
-Cc: linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, "Daniel Gomez" <da.gomez@kernel.org>, "Philipp
- Stanner" <phasta@kernel.org>, "Mukesh Kumar Chaurasiya" <mkchauras@gmail.com>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261220-xarray-entry-send-v8-8-c04255faf9f8@kernel.org>
-References: <20261220-xarray-entry-send-v8-0-c04255faf9f8@kernel.org>
- <20261220-xarray-entry-send-v8-8-c04255faf9f8@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	bh=zvQ98fyWmEer91K6MBnEhAs3ZmwvCz9SBDnHCN11mpo=;
+	b=4fONgYsZDq3/ozf0OIi5HNTmtvulgXtPjKV++Ab87pVjGGj2Twz8Vhp2ckMsM6I0tvPk00
+	0jiMyz0Sa6u0ivU85xwaepu/dqswVs4yrVhEZy9D4I9y5kEWund8ESfYsDdk6pdFfTU3S7
+	b7YUTGOw7mT9f5ro2jXbn7rNeLeJGQg=
+ARC-Authentication-Results: i=2;
+	imf08.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=MXA9b1SZ;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf08.hostedemail.com: domain of wujianyue000@gmail.com designates 209.85.208.175 as permitted sender) smtp.mailfrom=wujianyue000@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3b04277e6f6so38065401fa.2
+        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 02:13:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797848038; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JF/qtCpOzuw6syn1AgV4/7UYGGcnRMDiIdpPHhaVm4P7CUm8LdpTT3acxbH7TUb6L+
+         LszFcN/VUyN+XWgXziJ5e0zz3f4O+pkXfKEiyWToXD5f5AtAr1SulDTjXadT3OuL9hIV
+         dPxRPmJk9bYDf9uV+zB7Wg1ZrvN0+tTBJv0zFeK9DY0tLQ5mm5l2ztR4ouGXwLV7UWE8
+         6qGl55aKls+lLEmFq7ACeKLxNkIlAqXy1pwzTWCf8f1tmhLHjUhPdWgsPjuR4Jnme2m0
+         froqgV3/D5pgrcwTuc+SRIiM+Jg6JXNN8Axijl7bgLEmuJrTzGbr5iNof+u6MCcAt8fm
+         +4pQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=zvQ98fyWmEer91K6MBnEhAs3ZmwvCz9SBDnHCN11mpo=;
+        fh=7LDO3sKLUFiaRyhcIymh7mTmZfwlUvvyiPRCPZTPDQo=;
+        b=CfvjBY20IVUAPVMYS/7btElEze1OyU2LS03He6njf5t+I0wY0ZbyHSTRu7+ahaJM/I
+         rhl8HfRya6G6FB2ukLJqyK6NX8xvLB3Nwdq2tBIkv/8tJklBU1BPF/L6LRqY+EBUaVjh
+         klyUb/3ZRcgPkm+R4GSpX6i9h8cmIwI3ln7DhS6/z4T/KsbDX4Y0PzfZWWKM1j2VPn7I
+         5Ej/OEzj3cnnWNt9YARaxLwB9+XQ3/PrCdNKJo/ii0hWSpV3pP9H6BKUtp2qoY4drSzF
+         F/HgggzWkEHkZ7T4IB+0BOdF0RwyDHLnuBN9AzCjWK5/t5PtwtFfWViT4TnKWmWgxSod
+         5HsQ==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797848038; x=1798452838; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zvQ98fyWmEer91K6MBnEhAs3ZmwvCz9SBDnHCN11mpo=;
+        b=MXA9b1SZu4CED8LgXZ+ww1jGYsWxa8jLmTFuSw/hTLZlhkeS+PVfo5nOLtWcBDdHul
+         uH0Y2pv7EVHStLhMIaUGSaB7PLSM7P91Csbb2J+wDLu8CM2UkHcGYksSlA03IlFlZrvO
+         j6lZVcQ2n3qZucapKBUKZMM229FEJ3jkdICv9YhL9tTV7K1HUc2SQ0Fdsz42/59s2tRe
+         uJEBVOU/agBgbflPHJIj5s8RHTXhNR6H7VjShdkIHv1JoQdA3tZFGHzLzEL74K6MQ6d9
+         4uAJaiiD8OtR/eKlwGDndqb33ZA5qMzUWm2gXA54I1POkxK3YsJQ2o7MT5L+Qk9A8HbR
+         Mlgg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797848038; x=1798452838;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zvQ98fyWmEer91K6MBnEhAs3ZmwvCz9SBDnHCN11mpo=;
+        b=O8Co0wZQAOblPHJrQ2524pY1pcOvhN1qC9+ulS1KzqfrHSAJvnAN0e8NmtoZ6ulXEr
+         uxddqaYzYVqWG4eSlikLwjOfnp7URkT14DabI1gKk2o6QsZPtsV6GCpsuBvbJ//TUJgw
+         8kBzgY3OWFUp0+oKoxn9zlpcuoPF2y3MtJnyV+648p9rtEl4D7sYX4kj3P7yseJArYx0
+         ZHFaNASXfqEBfHIY/W0/ObyTQKqAcfznWJDpLCQRhCXDZ0ZZ6CQKWVFISJNIyvWKYuLD
+         cJolPWevW7mrEIEp3GT3I+7/qpc/98TeFixPXtLh8PXCI1lElM0lvvAzWe9csd1QnJoV
+         VgCg==
+X-Forwarded-Encrypted: i=1; AL+hErEavFisprekapkUsNNwFEE9N0Q6/l/RudRHnLrIbjDxDBcpveXjGaCBeLqpXivtyDaY/H8USoOtIw==@kvack.org
+X-Gm-Message-State: AB4q+uHMXvtyPvzOvl2HWMgHrk4cHlxpHz3GYENRwu45DVm1PX1nqxES
+	mxHr/Q1gLi07mwamh5zhv+ExIIj/eAM5zTBZYjFuzYJMx24i2AKV4SjuUNEQiQ5oQGFg4xSXo0b
+	w8Pq3up7WpvnlxGvFJp5HCMd8J4urzbg=
+X-Gm-Gg: AZFdTZdWzd1HOozPXJynxpy9I9lCrlwzZFuVRlQAJb2U3ywiHCJV/zSGDJ7/RQhFCeT
+	1/RbO+o7qwU7nUClVlBndfsI41/xfsYCbUX1uIqdLZ5rL0VUTviAY6PJDsZX0KLpdvNKKbeMECR
+	bpAOfJD3n413e7vkp57bRkU7v++25RgcwLxBN59H/2gXWml7NRF5QeLlkx1ze9w9LADOuqOaic1
+	q1qJZju1yi+nWQP1afp+XMsBOHMqdbwNVrlvXysRUmbBB4Pka9VGDfZaRjLcM7xl/6C8pE0AjrV
+	xOIUIz9ZakPQw/XFiWUiPF1GdWHSNg/464TGSX/MNQUgLBAgWvtUqZgSt3OVS5ULzASKiKqQ7Fi
+	gfC2zZKPG3I9caW1NYiCYJUrvBOMrZ99n6ucCGV7py2Yexd1erBhIULQLe9XEWMTAmn8GqbbVZs
+	0HeSH0631cviM=
+X-Received: by 2002:a05:6512:10d6:b0:5c3:a38e:cb0d with SMTP id
+ 2adb3069b0e04-5c580a69143mr1355580e87.58.1797848037504; Mon, 21 Dec 2026
+ 02:13:57 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 10:05:59 +0000
-X-Stat-Signature: 94arkeouskd5zczmoszuxpsehohemm53
+References: <20261220064108.9457-1-wujianyue000@gmail.com> <CAGsJ_4xUEJp2Cz0iprEHgh3eZrGwPWKOu6jfqyCDc2+XBiyagA@mail.gmail.com>
+In-Reply-To: <CAGsJ_4xUEJp2Cz0iprEHgh3eZrGwPWKOu6jfqyCDc2+XBiyagA@mail.gmail.com>
+From: Jianyue Wu <wujianyue000@gmail.com>
+Date: Mon, 21 Dec 2026 18:13:43 +0800
+X-Gm-Features: Aa3M54o0MeIakhULIyWP-XjzbPMGcrAwqv3ZgMe_NNp__cwLWLxPqOVi8qo1AMY
+Message-ID: <CAJxJ_jjNJGObJnVLMwy5rzvXrMdT11YW8cUZYKb9T9gM66OpWA@mail.gmail.com>
+Subject: Re: [PATCH] mm/swap: skip swap areas without a block device for hibernation
+To: Barry Song <baohua@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
+	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Youngjun Park <youngjun.park@lge.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Pavel Machek <pavel@kernel.org>, linux-mm@kvack.org, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: 6658do6oz6gc3onef5x3pd1dq96teq1r
 X-Rspam-User:
-X-Rspamd-Queue-Id: 2C1E4C0019
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797847562-534641
-X-HE-Meta: U2FsdGVkX1/GG9e4W/Sjznl4wweZe92pSFATGxlASzRwMYXLCvjAJzk3Cbs/bfa4E/Fe28P2zvDnhFKkUaXVdQUlHE9tPwXOz6+yWRurxAKGUkPJHN8QeF5aDaUWgPUCR0WUmfJA2mWWJPWFslPH0iwGvUicbqkaT91HcHwhIBYFFqv0uS6A9BuFDJ63Uz1q+DQ046MwGsnyxMoo6MOhKOjs0OMLS5clIddnu+quLlN3f+BSm+02ltVnVZLlxeEUY4MD51yPs+t7lYQzcJGzgfgPFSkm7frGzqRgQNHmHBzihkeoVoT+AuJdMKT3OrYQlYF4BcnG5n4WfRJX5m9hLFkY2bdnE4eYWKdMwIggayfRf2Y7ITq2X7mtncsi8mULNmb9UKoe4/D2VXp8EHwIGiaYFVfr+Rbswq/MYozzPvr1ZlqKS//fT7vnZvWBLzk4wMTAMQRIEI4GUJ1BivX5YtdoMtQA5kXswrEQO6cwztJj2qXdtDjCEAe8hC0V0ahf05SMfwAVo9U40WXiA54s64mMSG8ulxKssRSij8YpEaA5Z7LgzYHNWLM81MhG7qt648Cufw5tMsERpRa5SR6eXzWIGfNnC8HOuXzJN3gAPi9remDK4ABARGXS0gktm0wicyJiZn42GeuQSMG3ShFEErT4FyeoVIGfnal0ZO8QMLksj0K2wnxNNayUW2VNwxRGy/vidTaqYhreH3iJoHu6CFsq11sBWPRdS9unkr3XF8EmEoqhAUfXB4ifnqvd5+HqhIcqMqLIelg/y/ufLdZGh5DeixVRClhs6VdHQZpN0ksNXnWuoFHXZ9pLIPFgEJ7bVqpme2cYMfms9U12yWC+IBWjqgBM9R5Hssx3Jzs6QUfMv96EoKm/ouFgZ+vPgnWh4vT+y0SUNrNf8Ju0tOKfhEl/HtHy2BePMpqzGaWTFevVxWpeCaIHaXYt/TTXCLFC9l+llBmp/MydC5EozGK
- xs+AEUxk
- a8cl7LIOqsiXhT+YPkfks+QVk/o3ri4OnhM+eat5RJFL9c6X5mi3ew33uFdiBkCfFbi67GHWMEbv3GU3ZXJx2E4eb2GScYrFY6vI13c/rtTqmia2PJjv05G7hQhT6Cr5NhwXGCLbsol+dfbu9RDNPAxJiTrZBgAT7KMHBoJGZUtR+M9upI7+05AoAPV7wMxCOgYOH6Knis+XzWB2XSUVqIZfgs+ntthgWuY3mVr1qwGxgass+NaYFQZ6iOUZatm9kMHlCj6w1+Hg7KyjTyXCw5dGPh1KXk2IVqmHEgu3suB7zL/qtfHyT8lB78ShATNsUF3GweILscUvXZwe8m9WrhoVfxMkFft7wCn1D+bcp454lpehpANJu25ADrlTJLGsb9uZg9uEyIr1oxs0WYSblOnC+MXwcplIncoGY42SaILQkmfxY/ebpwoY09UUpw+qG2zkf6TyVFrsKkFL0uSCkYTUuYccygB+Kn18iNJGC6pvyVDWTUAdbc8ulLGPO8ZWva0vPqAHZ9wcr7rqqbBY59JVuYcLSWydWMuW83tl8Kf16CobO3diFXkvJ0i7XilmNN8lW3jzVW6VPtu3U8Nu+NzMtAmmH+KAr65yAgQxRU2wM7DzrC8SiMkrSaLoOobmb7jmsFbx60rGlaxZwg05PBywgjPelwal95811OT96VnR4Zbwp0eNZWFXKZIpo7n8N2OMfkwbf4MQ15P7uCs3fiL8Jv2hWpj5r3ArtCIJboHtWP1Ufh3QG8FcufaYr8O8cJy0bPrOpu3Weze3UoZnQtPx5qQ==
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 9574F160013
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797848039-957936
+X-HE-Meta: U2FsdGVkX1/pwqO8TAwOPOZFIkaIgRylgqhZAFfl9blrcccOwXk1SxwaERZopTsKQm8LZ3/uDETmsypiq0rcExA4ZCurXdaHRN3DTCk4a+LS7yFYaVCOEjTKLtLWmKjxK+uIEnVXKdGN0M9avWoMZhFh1s2ziA1oXikm8SHAcK9fALJiB0FcG4VJFb9F3ggF2KrGGAmbLOTRQuv1hEMdDn9zweWrWm9m3YA8XOy793fKAZD9VsecSGL/ffA52hNbhwD9iT2jaWhtP7eO5T8dTC2Z/pv4OMPYLSRWTWJBUe4zvT3qMTZCWA4HcWUwP3qb7AkAqsNTXTuyY9WKGip7oHeqMgiPrHlNZs6M1s2h/rgO1FSg5iKY+hk1D1sp4ZbT0X9Tp6ykBhHPRMaY7yzMOzSnaJr1fs8whXy0r6YPFjC9nwJc/FzRjfo/LVy5JulSynevEyoRrhsXPhYsb3AhfJMIIlsbRwPk6jglBA209qs68QKAsWKZlXEoJsZDFUgGilsXC66LpEqr0mWocdQ48MOWi9OqnCHCPkoZu3TcCQdsz/WxxGdC+mrokpzulBCHpwOQFjFZnNuHj8dgbB2Ur1wskGepZYTOc884CfNMMVE33JKHofld3vSAjxIKkbaQy/6AJcW7TVIPB5OzlH7lH9ZIiamwrxR2mv3CJujfA3Xkfrh6n7ArJkvDqI2TIwJL5PsLPFimf6W51iQrN2VwryJoIrJ2hSmXjvYDr+k4bjF67EE4UrgO7Oqv9GcfXB/VMXoAPUpsOwm6Zspuj9JoOEEUheaHzhddF3UOAoW8ZkK8K4FmfcrV/975PUMYszo4SaBkIwPpK5WtmaHW4n9660XBgFsswlOKL0JlunYEb0NwIO8HUWSasCmaHqRXqh2CBrLN0gsb2OxF+LKSNaJveiAdvFJNyHHMecIDaSs6vZ8SuWgQSsRLa++vffQuMmJ146AVlTnAfGZurEDW/7n
+ 9Rxntajf
+ +VPereNiMA8fw8Ge1e+DQhx66c4V291tV1/ub0gSP5P7Ll5cWvpECAxykv04vOy5C83rF01B4unfHCKBO70GDJhOfdF8zgwuYaa+/lQbngm3qKTocp/i4uwqDjtIrmoo3WqPXRNxa97INbsbIFXNiOfsX7vVUNsnbDQv8+e0ItrQAn9TPSR/DlDSKSFlzvIVjbI4HnJa9rDiF3Du5fh0w3Q5KSojgn+/6B0eh3VPveY4OYuUbPX9mtEhuZo1s8Ein44UYbVMGZgo3h0euMWX8ghfg0//b1UCnAJFNdGfPd5GAQhV4vVBGrdKNHw6uWauU04cTqhH1RdUzzFeQh9HTpAO1RjKbOb2RFhDQkEKCYO6hD/aY0ju97v5avyiyMcmcsZZvhTx1ddrouNP1kJUmUgejyaZVosIhW65i14h0jzTcTUg936asg93xrUdxIFtBONdeqZrE6tr0QvP0eIAOhyVEoLlKw7s8g+NEXU5vSzgIDlCthHDserZ5OXAsxulhpZDTCuHIHRzZGwRpk5JS/6RfqCKWZn0hRCVwvGGLBvCYQr+c3AxNe/TS0mlhr9t0XDWHYaGBu5L9stbVZGYmtPUPdW+w7v6gMGGfYPoMMdc+NJJeoW3cu3f30Wear7Aisb3SY6u1pSjZS6KoVrEg3LzVSMhpJN5xgwQBOgnI8Q+ycilcBsSpBjZDY9/GdVKnjRqg
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -108,188 +148,74 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] rust: xarray: insert() tries GFP_NOWAIT before sheaf and
-  repeats slowpath
-- [Low] radix-tree: export radix_tree_node_cachep with EXPORT_SYMBOL_GPL
-- [Low] radix-tree: set sheaf_capacity in radix_tree_init() for XArray
-  preload
---
+On Mon, Dec 21, 2026 at 6:49=E2=80=AFAM Barry Song <baohua@kernel.org> wrot=
+e:
+>
+> On Sun, Dec 20, 2026 at 2:41=E2=80=AFPM Jianyue Wu <wujianyue000@gmail.co=
+m> wrote:
+> >
+> > Attempting to hibernate a system with an active swapfile on a network
+> > filesystem (such as NFS or SMB) crashes the kernel with a NULL pointer
+> > dereference.
+> >
+> > Network-backed swapfiles have no underlying block device, so
+> > claim_swapfile() leaves sis->bdev as NULL. Both find_first_swap() and
+> > __find_hibernation_swap_type() dereference sis->bdev->bd_dev for every
+> > SWP_WRITEOK swap area. With an active NFSv4 swapfile on an unpatched
+> > kernel, automatic hibernation crashes in find_first_swap() and
+> > SNAPSHOT_SET_SWAP_AREA crashes in __find_hibernation_swap_type() when
+> > the NFS swapfile precedes a valid block swap device:
+> >
+> >   BUG: kernel NULL pointer dereference, address: 0000000000000034
+> >   RIP: 0010:find_first_swap+0x64/0x80
+> >
+> >   BUG: kernel NULL pointer dereference, address: 0000000000000034
+> >   RIP: 0010:__find_hibernation_swap_type.part.0+0x2e/0x70
+> >
+> > Skip active swap areas with sis->bdev =3D=3D NULL in both lookup helper=
+s.
+> > Regular swapfiles on block-backed filesystems remain eligible because
+> > their sis->bdev is non-NULL.
+> >
+> > Verified with an in-kernel loopback NFSv4 swapfile:
+> > - NFS swapfile only: automatic test_resume returns -ENODEV without oops=
+.
+> > - NFS swapfile before /dev/vda: SNAPSHOT_SET_SWAP_AREA succeeds on
+> >   /dev/vda, and automatic test_resume skips the NFS swapfile and comple=
+tes
+> >   snapshot write and restore on /dev/vda.
+> >
+> > Fixes: 21bd900572f3 ("mm: split swap_type_of")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
+> > ---
+>
+> Reviewed-by: Barry Song <baohua@kernel.org>
+>
+> I'm also curious what would happen if the hibernation device were
+> zram, which is a block device but not persistent storage.
 
-commit 57ede4390c984634eeb3acb59b03863aecbe3bfb
-Author: Andreas Hindborg <a.hindborg@kernel.org>
+Hello Barry,
 
-rust: xarray: add preload API
+Thanks for the comments.
 
-This commit exports radix_tree_node_cachep and adds a Rust XArray preload A=
-PI
-(XArrayNode, XArraySheaf, xarray_kmem_cache(), MAX_NODES_PER_INSERT, and
-Guard::insert_entry()) so callers can preallocate nodes in a sheaf before
-acquiring the XArray lock.
+claim_swapfile() sets a non-NULL sis->bdev for zram, so it does not
+trigger this NULL pointer dereference.
 
-> diff --git a/lib/radix-tree.c b/lib/radix-tree.c
-> index 976b9bd02a1b5..be27f4b2ed3c1 100644
-> --- a/lib/radix-tree.c
-> +++ b/lib/radix-tree.c
-> @@ -33,6 +33,7 @@
->   * Radix tree node cache.
->   */
->  struct kmem_cache *radix_tree_node_cachep;
-> +EXPORT_SYMBOL(radix_tree_node_cachep);
+However, hibernation does not check whether a block device is persistent.
+If hibernation selects zram as the target device, it writes the image
+into RAM. Even with a zram backing device, zram_write_page() stores new
+writes in RAM and the slot table is lost on power off. The write can fail
+under memory pressure, or finish and lose the image after power off. This
+is existing behavior before this patch.
 
-[Severity: Low]
-Should radix_tree_node_cachep be exported with EXPORT_SYMBOL_GPL instead of
-EXPORT_SYMBOL?
+The block layer has no flag for non-persistent devices. We cannot reuse
+BLK_FEAT_SYNCHRONOUS because persistent pmem and btt devices also set it.
+Can we add a new BLK_FEAT_NON_PERSISTENT flag in a separate follow-up?
+zram, brd, and null_blk can set it so hibernation does not pick them as
+the image target. Hibernation can then use another persistent swap device
+if one exists, or fail cleanly instead of losing the image.
 
-This slab cache pointer was previously private to lib/radix-tree.c and
-lib/xarray.c.  The advanced xas_* API it is paired with, the sibling
-radix_tree_preloads variable in lib/radix-tree.c, and the Rust kernel crate
-symbols are all GPL-only exports.
-
-[ ... ]
-
-> diff --git a/rust/kernel/xarray.rs b/rust/kernel/xarray.rs
-> index bfa717ac89e74..88953b92ccf21 100644
-> --- a/rust/kernel/xarray.rs
-> +++ b/rust/kernel/xarray.rs
-
-[ ... ]
-
-> @@ -60,6 +73,147 @@ macro_rules! new_xarray {
-
-[ ... ]
-
-> +/// The maximum height of the tree of an [`XArray`].
-> +///
-> +/// A node of the tree resolves `XA_CHUNK_SHIFT` bits of an index.
-> +const MAX_HEIGHT: usize =3D (usize::BITS as usize).div_ceil(bindings::XA=
-_CHUNK_SHIFT);
-> +
-> +/// The maximum number of nodes that the insertion of one entry into an =
-[`XArray`] allocates.
-> +///
-> +/// An insertion that finds this number of nodes in its [`XArraySheaf`] =
-does not fail with
-> +/// [`ENOMEM`]. Nodes that the insertion does not use stay in the sheaf.
-
-[ ... ]
-
-> +pub const MAX_NODES_PER_INSERT: usize =3D 2 * MAX_HEIGHT - 1;
-
-[Severity: Low]
-Does radix_tree_init() need to set kmem_cache_args.sheaf_capacity so that
-sheaves of size MAX_NODES_PER_INSERT stay on the SLUB fast path?
-
-On 64-bit builds with CONFIG_BASE_SMALL and CONFIG_KASAN_GENERIC enabled,
-MAX_NODES_PER_INSERT is 31 (matching RADIX_TREE_PRELOAD_SIZE), while KASAN's
-64-byte redzone bumps the 192-byte xa_node object size to 256 bytes.
-
-With args->sheaf_capacity left at 0, calculate_sheaf_capacity() sets the
-capacity to 28.  Every xarray_kmem_cache().sheaf(MAX_NODES_PER_INSERT, ...)
-call then takes the oversize sheaf slowpath instead of reusing per-CPU spare
-sheaves.
-
-Passing struct kmem_cache_args with .sheaf_capacity =3D RADIX_TREE_PRELOAD_=
-SIZE
-in radix_tree_init(), similar to maple_tree_init(), avoids this demotion.
-
-[ ... ]
-
-> @@ -645,34 +862,79 @@ fn replace(&mut self, new: *mut c_void) -> *mut c_v=
-oid {
->          old
->      }
-> =20
-> -    fn insert(&mut self, value: T) -> Result<*mut c_void, StoreError<T>>=
- {
-> +    fn insert(
-> +        &mut self,
-> +        value: T,
-> +        mut preload: Option<&mut XArraySheaf>,
-> +    ) -> Result<*mut c_void, StoreError<T>> {
->          build_assert!(
->              T::FOREIGN_ALIGN >=3D 4,
->              "pointers stored in XArray must be 4-byte aligned"
->          );
->          let new =3D T::into_foreign(value).cast();
-> =20
-> -        // SAFETY: `self.state` is a valid `xa_state` by the type invari=
-ant. By the same
-> -        // invariant, `self.state.xa` aliases the xarray reachable throu=
-gh `self.guard`,
-> -        // whose lock we hold. `new` came from `T::into_foreign`.
-> -        let old =3D unsafe { bindings::xas_store(&mut self.state, new) };
-> +        let result =3D loop {
-> +            // SAFETY: `self.state` is a valid `xa_state` by the type in=
-variant. By the same
-> +            // invariant, `self.state.xa` aliases the xarray reachable t=
-hrough `self.guard`,
-> +            // whose lock we hold. `new` came from `T::into_foreign`.
-> +            let old =3D unsafe { bindings::xas_store(&mut self.state, ne=
-w) };
-
-[ ... ]
-
-> +            unsafe { bindings::xas_clear_mark(&self.state, bindings::XA_=
-FREE_MARK) };
-> +
-> +            match self.status() {
-> +                Ok(()) =3D> break Ok(new),
-> +                Err(ENOMEM) =3D> {
-> +                    debug_assert!(self.state.xa_alloc.is_null());
-> +                    let node =3D match preload.as_mut().map(|sheaf| shea=
-f.alloc().ok_or(ENOMEM)) {
-> +                        None =3D> break Err(ENOMEM),
-> +                        Some(Err(e)) =3D> break Err(e),
-> +                        Some(Ok(node)) =3D> node,
-> +                    };
-> +
-> +                    let node =3D SBox::into_raw(node).cast::<bindings::x=
-a_node>();
-
-[ ... ]
-
-> +                    self.state.xa_alloc =3D node;
-> +
-> +                    // On allocation failure, `xas_store` leaves `XA_ERR=
-OR(-ENOMEM)` in
-> +                    // `self.state.xa_node`, which makes further operati=
-ons on the state fail
-> +                    // immediately without consuming `xa_alloc`. Reset t=
-he state so the retry
-> +                    // walks the tree again, as `xas_nomem` does.
-> +                    self.restart_at(self.state.xa_index);
-> +                    continue;
-> +                }
-> +                Err(e) =3D> break Err(e),
-> +            }
-> +        };
-
-[Severity: Medium]
-Can XArrayState::insert() avoid falling back to GFP_NOWAIT allocations and
-restarting from the root for every node when a preloaded sheaf is provided?
-
-Because self.state.xa_alloc starts as NULL even when preload is Some,
-xas_store() -> xas_alloc() tries kmem_cache_alloc_lru(..., GFP_NOWAIT) under
-xa->xa_lock before touching the sheaf, entering __pcs_replace_empty_main()
-whenever the per-CPU main sheaf is empty.
-
-Under memory pressure where GFP_NOWAIT fails, popping one node from the
-private sheaf does not refill SLUB, and xas_alloc() clears xas->xa_alloc
-after consuming it.  A multi-node insertion (up to 21 nodes on 64-bit) then
-repeats the SLUB/buddy slowpath and root restart per node under xa->xa_lock.
-
-bindings::xas_clear_mark() is also called on each ENOMEM iteration even
-though the store failed.
-
-Extending xas_alloc() to consume a preloaded sheaf or linked chain of nodes
-in xas->xa_alloc (as xas_split() does via parent) and moving xas_clear_mark=
-()
-into the Ok(()) branch would avoid both the repeated slowpaths and the
-quadratic tree restarts.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-xarray-ent=
-ry-send-v8-0-c04255faf9f8@kernel.org?part=3D8
+Thanks,
+Jianyue
 
