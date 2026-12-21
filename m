@@ -1,145 +1,141 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 004ED606A337
-	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 10:14:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 47F8C606A332
+	for <linux-mm@archiver.kernel.org>; Mon, 21 Dec 2026 10:22:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MXA9b1SZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m0MLkeya
 Received: by kanga.kvack.org (Postfix)
-	id 0A6866B05B0; Mon, 21 Dec 2026 05:14:03 -0500 (EST)
+	id 32AD36B05B0; Mon, 21 Dec 2026 05:22:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 07FA16B05B1; Mon, 21 Dec 2026 05:14:03 -0500 (EST)
+	id 2B53C6B05B2; Mon, 21 Dec 2026 05:22:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EAF426B05B9; Mon, 21 Dec 2026 05:14:02 -0500 (EST)
+	id 17C836B05B3; Mon, 21 Dec 2026 05:22:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C48526B05B0
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 05:14:02 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 8DE8514038B
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:14:01 +0000 (UTC)
-X-FDA: 85567579482.25.B3DB7EC
-Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 9574F160013
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:13:59 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=MXA9b1SZ;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf08.hostedemail.com: domain of wujianyue000@gmail.com designates 209.85.208.175 as permitted sender) smtp.mailfrom=wujianyue000@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id CD50A6B05B0
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 05:22:37 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 1EC424144C
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:22:37 +0000 (UTC)
+X-FDA: 85567601154.12.2BC7B64
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 9200C40008
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 10:22:33 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=m0MLkeya;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf04.hostedemail.com: domain of devnull+peder.bergan.gmail.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+peder.bergan.gmail.com@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797848039;
-	b=G+wSbfMtlz3aaRnFvlt5+eIMBnVeORb82cUqYoGNGrd2zaNmr5Dhz+X5qjve0gvEbAY0hs
-	2LPd6bKq8xMJilDT46oNLdyLscUDHRABlMn8AdY580IgI3QAsKuhVRFifsCTKaXCeNgWHK
-	R1y6MIPKvR6+T8tU5dK9gehZbHfiVoE=
+	t=1797848553;
+	b=Ynh9rsq1eGaz5W+0kXkTrOjUsXUFiqOK/FQx+Jx7xNDMiCj1ZAgpzAsh0/YapT2n0RCbrD
+	1Y48+tc/FFdfpxjPM5ZlB8I4zGgnht6odVT5CXPSRDc1k16E7Apce86lqGRUPtFXbEYbSZ
+	J1RMkLKJrAcxdTBuMGtzHlZ0C+wUI9o=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797848039;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797848553;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=zvQ98fyWmEer91K6MBnEhAs3ZmwvCz9SBDnHCN11mpo=;
-	b=4fONgYsZDq3/ozf0OIi5HNTmtvulgXtPjKV++Ab87pVjGGj2Twz8Vhp2ckMsM6I0tvPk00
-	0jiMyz0Sa6u0ivU85xwaepu/dqswVs4yrVhEZy9D4I9y5kEWund8ESfYsDdk6pdFfTU3S7
-	b7YUTGOw7mT9f5ro2jXbn7rNeLeJGQg=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=3Fwkwx5IEZRkOK/5XoziBWlVgLppI7UbYxDcL3Y4LcM=;
+	b=X/7BHXcqN/lLBUy1D2VqX3wGOoq+/X8v/6y9QRQmRwMPloHKq0tRgo8cJjfFdO22yVVRao
+	S7CQEpufW6o3SxAzI6vbqxgRFeJEg/8FmhKEOt+j/dMRvV7qrL/N7LFfXkd0JPdHN2DviL
+	1wkv6Zl4vl99uUes3gMh76xWQq63NDs=
 ARC-Authentication-Results: i=2;
-	imf08.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=MXA9b1SZ;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf08.hostedemail.com: domain of wujianyue000@gmail.com designates 209.85.208.175 as permitted sender) smtp.mailfrom=wujianyue000@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3b04277e6f6so38065401fa.2
-        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 02:13:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797848038; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JF/qtCpOzuw6syn1AgV4/7UYGGcnRMDiIdpPHhaVm4P7CUm8LdpTT3acxbH7TUb6L+
-         LszFcN/VUyN+XWgXziJ5e0zz3f4O+pkXfKEiyWToXD5f5AtAr1SulDTjXadT3OuL9hIV
-         dPxRPmJk9bYDf9uV+zB7Wg1ZrvN0+tTBJv0zFeK9DY0tLQ5mm5l2ztR4ouGXwLV7UWE8
-         6qGl55aKls+lLEmFq7ACeKLxNkIlAqXy1pwzTWCf8f1tmhLHjUhPdWgsPjuR4Jnme2m0
-         froqgV3/D5pgrcwTuc+SRIiM+Jg6JXNN8Axijl7bgLEmuJrTzGbr5iNof+u6MCcAt8fm
-         +4pQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zvQ98fyWmEer91K6MBnEhAs3ZmwvCz9SBDnHCN11mpo=;
-        fh=7LDO3sKLUFiaRyhcIymh7mTmZfwlUvvyiPRCPZTPDQo=;
-        b=CfvjBY20IVUAPVMYS/7btElEze1OyU2LS03He6njf5t+I0wY0ZbyHSTRu7+ahaJM/I
-         rhl8HfRya6G6FB2ukLJqyK6NX8xvLB3Nwdq2tBIkv/8tJklBU1BPF/L6LRqY+EBUaVjh
-         klyUb/3ZRcgPkm+R4GSpX6i9h8cmIwI3ln7DhS6/z4T/KsbDX4Y0PzfZWWKM1j2VPn7I
-         5Ej/OEzj3cnnWNt9YARaxLwB9+XQ3/PrCdNKJo/ii0hWSpV3pP9H6BKUtp2qoY4drSzF
-         F/HgggzWkEHkZ7T4IB+0BOdF0RwyDHLnuBN9AzCjWK5/t5PtwtFfWViT4TnKWmWgxSod
-         5HsQ==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797848038; x=1798452838; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zvQ98fyWmEer91K6MBnEhAs3ZmwvCz9SBDnHCN11mpo=;
-        b=MXA9b1SZu4CED8LgXZ+ww1jGYsWxa8jLmTFuSw/hTLZlhkeS+PVfo5nOLtWcBDdHul
-         uH0Y2pv7EVHStLhMIaUGSaB7PLSM7P91Csbb2J+wDLu8CM2UkHcGYksSlA03IlFlZrvO
-         j6lZVcQ2n3qZucapKBUKZMM229FEJ3jkdICv9YhL9tTV7K1HUc2SQ0Fdsz42/59s2tRe
-         uJEBVOU/agBgbflPHJIj5s8RHTXhNR6H7VjShdkIHv1JoQdA3tZFGHzLzEL74K6MQ6d9
-         4uAJaiiD8OtR/eKlwGDndqb33ZA5qMzUWm2gXA54I1POkxK3YsJQ2o7MT5L+Qk9A8HbR
-         Mlgg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797848038; x=1798452838;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zvQ98fyWmEer91K6MBnEhAs3ZmwvCz9SBDnHCN11mpo=;
-        b=O8Co0wZQAOblPHJrQ2524pY1pcOvhN1qC9+ulS1KzqfrHSAJvnAN0e8NmtoZ6ulXEr
-         uxddqaYzYVqWG4eSlikLwjOfnp7URkT14DabI1gKk2o6QsZPtsV6GCpsuBvbJ//TUJgw
-         8kBzgY3OWFUp0+oKoxn9zlpcuoPF2y3MtJnyV+648p9rtEl4D7sYX4kj3P7yseJArYx0
-         ZHFaNASXfqEBfHIY/W0/ObyTQKqAcfznWJDpLCQRhCXDZ0ZZ6CQKWVFISJNIyvWKYuLD
-         cJolPWevW7mrEIEp3GT3I+7/qpc/98TeFixPXtLh8PXCI1lElM0lvvAzWe9csd1QnJoV
-         VgCg==
-X-Forwarded-Encrypted: i=1; AL+hErEavFisprekapkUsNNwFEE9N0Q6/l/RudRHnLrIbjDxDBcpveXjGaCBeLqpXivtyDaY/H8USoOtIw==@kvack.org
-X-Gm-Message-State: AB4q+uHMXvtyPvzOvl2HWMgHrk4cHlxpHz3GYENRwu45DVm1PX1nqxES
-	mxHr/Q1gLi07mwamh5zhv+ExIIj/eAM5zTBZYjFuzYJMx24i2AKV4SjuUNEQiQ5oQGFg4xSXo0b
-	w8Pq3up7WpvnlxGvFJp5HCMd8J4urzbg=
-X-Gm-Gg: AZFdTZdWzd1HOozPXJynxpy9I9lCrlwzZFuVRlQAJb2U3ywiHCJV/zSGDJ7/RQhFCeT
-	1/RbO+o7qwU7nUClVlBndfsI41/xfsYCbUX1uIqdLZ5rL0VUTviAY6PJDsZX0KLpdvNKKbeMECR
-	bpAOfJD3n413e7vkp57bRkU7v++25RgcwLxBN59H/2gXWml7NRF5QeLlkx1ze9w9LADOuqOaic1
-	q1qJZju1yi+nWQP1afp+XMsBOHMqdbwNVrlvXysRUmbBB4Pka9VGDfZaRjLcM7xl/6C8pE0AjrV
-	xOIUIz9ZakPQw/XFiWUiPF1GdWHSNg/464TGSX/MNQUgLBAgWvtUqZgSt3OVS5ULzASKiKqQ7Fi
-	gfC2zZKPG3I9caW1NYiCYJUrvBOMrZ99n6ucCGV7py2Yexd1erBhIULQLe9XEWMTAmn8GqbbVZs
-	0HeSH0631cviM=
-X-Received: by 2002:a05:6512:10d6:b0:5c3:a38e:cb0d with SMTP id
- 2adb3069b0e04-5c580a69143mr1355580e87.58.1797848037504; Mon, 21 Dec 2026
- 02:13:57 -0800 (PST)
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=m0MLkeya;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf04.hostedemail.com: domain of devnull+peder.bergan.gmail.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+peder.bergan.gmail.com@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1")
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id BC8D540BA8;
+	Mon, 21 Dec 2026 10:22:32 +0000 (UTC)
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797848552;
+	b=sAa0IEdK/VfSs5SqtiS4EfcYvNFiq/biSi1PZc2RoilRv8/BDJlmF/oo+Ia9fS6wQokv
+	 AHBSSZqAl3n23+/VVz5y12L6eoNjifbmSUvkUPRA6sv7bxYJ6O5HVjmEw2gQklMnlgEcZ
+	 jlAdmrrSAWaUUJuRs0BK1UJxz5FiNnYq994SfFxXgXylPVpxEU3dtkD7OfNspP6P+PdnO
+	 j4RDAyz3PxXXT8PbVaj8RhngpasVk1jNC+MSSJXyg2+5cGA3Tl+0qpE1nw8UXxaB0DmwC
+	 VowxHrobfup7IRFuRrc/9c2qH4J6MpgLYchzUFTrP0yZeILr7z+zIJ3T4foSDwDUdxg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797848552;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=3Fwkwx5IEZRkOK/5XoziBWlVgLppI7UbYxDcL3Y4LcM=;
+	b=uSGmwfjkW7kkLEBEaL6N21OEaDrRdTU5nh8isITE14+jfFQUFpspA1XU3lmY0aVG1+0Y
+	 Pd22GGYzOO7jyFaRLMxqYR3HwQdkhjS+QzXuy3dZb2bEh/7J1cTj9n6wVYIvMbuPBJX4Z
+	 oLl8jeYsxsfJorjGEnSS1Z0QH91aDWSFihh9FnhbeDgihgNp4qXF5bc2RRGtwENRjBarB
+	 Xu6SvseD/he466rqLDeVxFc6H8zC5jaWU5g0rcYpI5wq8KCEws1HkGuvXKyNHKrShRlGe
+	 UJsTBWjBTew/ejAj1fITwnWkMRG6hMZMTN4PXnqkBPpPxkpmNPKNgLVlEJx4MVoivfA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 33D531F000DA;
+	Mon, 21 Dec 2026 10:22:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797848552;
+	bh=3Fwkwx5IEZRkOK/5XoziBWlVgLppI7UbYxDcL3Y4LcM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=m0MLkeyaiPA93at4ftbtrb/jS7SjvYLduWAWrL04OFADyNtxY+8w9kUM9Jx9/pjri
+	 LXzvGLzZu0rMD4QybAL/RVSt8omUZWy7ouZrxF7anyPtb+C7R8iQVMMqvXVtAzSMpf
+	 NwbCJxudaRKdX845kFVizz3rXrJiVHvsLQo/zEvW7zzM8/tJAL5BAbcLPqJQ2jtkqa
+	 WAEMBcPS2DnH552SGfKWJyv9fCoZeOPranClMpHaeqM8qVxzbsnLinQ5UDrvGRt9y3
+	 HF9/xcWR9FN/5p2qS/qUXEjKcZKMFMg6EViG5xaZHySHhD2OkEEeenZKWZlCDOU3Ce
+	 5nYyYZu/uDMDg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B8B8656165;
+	Mon, 21 Dec 2026 10:22:31 +0000 (UTC)
+From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
+Date: Mon, 21 Dec 2026 11:22:28 +0100
+Subject: [PATCH] mm/madvise: skip the shmem swapin walk when nothing is
+ swapped
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261220064108.9457-1-wujianyue000@gmail.com> <CAGsJ_4xUEJp2Cz0iprEHgh3eZrGwPWKOu6jfqyCDc2+XBiyagA@mail.gmail.com>
-In-Reply-To: <CAGsJ_4xUEJp2Cz0iprEHgh3eZrGwPWKOu6jfqyCDc2+XBiyagA@mail.gmail.com>
-From: Jianyue Wu <wujianyue000@gmail.com>
-Date: Mon, 21 Dec 2026 18:13:43 +0800
-X-Gm-Features: Aa3M54o0MeIakhULIyWP-XjzbPMGcrAwqv3ZgMe_NNp__cwLWLxPqOVi8qo1AMY
-Message-ID: <CAJxJ_jjNJGObJnVLMwy5rzvXrMdT11YW8cUZYKb9T9gM66OpWA@mail.gmail.com>
-Subject: Re: [PATCH] mm/swap: skip swap areas without a block device for hibernation
-To: Barry Song <baohua@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, 
-	Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Youngjun Park <youngjun.park@lge.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Pavel Machek <pavel@kernel.org>, linux-mm@kvack.org, linux-pm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: 6658do6oz6gc3onef5x3pd1dq96teq1r
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-submit-shmem-willneed-zero-v1-1-fcbdd62406dd@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAOP9KGsC/yWMwQ6CMBBEf4Xs2Y3SAyT+ivFAy1TW0EK6gEbCv
+ 9tq5vQmM28nRRIoXaudEjZRmWKG+lSRG7r4AEufmczFNLUxNetqgyysQ0Dgl4xjBHr+IE3ce2t
+ y2qb1oCyYE7y8f/Lb/c/5/YRbirEsbKdgm7rohlIVPG9eOQSekTwdxxdAosmroQAAAA==
+X-Change-ID: 20261221-submit-shmem-willneed-zero-dfb2b2b767fe
+To: Lorenzo Stoakes <ljs@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ David Hildenbrand <david@kernel.org>, Jann Horn <jannh@google.com>, 
+ linux-mm@kvack.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797848551; l=2457;
+ i=peder.bergan@gmail.com; s=kernel-contributions;
+ h=from:subject:message-id;
+ bh=exjJu2s4UjgyeUzbV+n+p69FdW4ZcIuCN5dCiqFH+/k=;
+ b=1gS86eg1PImeZSiRB//ebSGJ+52MWMIGNxCNvzArEzGwlouGq1fClkUJGWK+m5hB3ITJJHhbp
+ oTziQRydSSIAF3sfgS1EIV3vA/Vh1/bVq3WiCbExQlY6g1nlXHm+gg5
+X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
+ pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
+X-Endpoint-Received: by B4 Relay for
+ peder.bergan@gmail.com/kernel-contributions with auth_id=1395
+X-Original-From: Peder Bergan <peder.bergan@gmail.com>
+Reply-To: peder.bergan@gmail.com
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 9574F160013
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797848039-957936
-X-HE-Meta: U2FsdGVkX1/pwqO8TAwOPOZFIkaIgRylgqhZAFfl9blrcccOwXk1SxwaERZopTsKQm8LZ3/uDETmsypiq0rcExA4ZCurXdaHRN3DTCk4a+LS7yFYaVCOEjTKLtLWmKjxK+uIEnVXKdGN0M9avWoMZhFh1s2ziA1oXikm8SHAcK9fALJiB0FcG4VJFb9F3ggF2KrGGAmbLOTRQuv1hEMdDn9zweWrWm9m3YA8XOy793fKAZD9VsecSGL/ffA52hNbhwD9iT2jaWhtP7eO5T8dTC2Z/pv4OMPYLSRWTWJBUe4zvT3qMTZCWA4HcWUwP3qb7AkAqsNTXTuyY9WKGip7oHeqMgiPrHlNZs6M1s2h/rgO1FSg5iKY+hk1D1sp4ZbT0X9Tp6ykBhHPRMaY7yzMOzSnaJr1fs8whXy0r6YPFjC9nwJc/FzRjfo/LVy5JulSynevEyoRrhsXPhYsb3AhfJMIIlsbRwPk6jglBA209qs68QKAsWKZlXEoJsZDFUgGilsXC66LpEqr0mWocdQ48MOWi9OqnCHCPkoZu3TcCQdsz/WxxGdC+mrokpzulBCHpwOQFjFZnNuHj8dgbB2Ur1wskGepZYTOc884CfNMMVE33JKHofld3vSAjxIKkbaQy/6AJcW7TVIPB5OzlH7lH9ZIiamwrxR2mv3CJujfA3Xkfrh6n7ArJkvDqI2TIwJL5PsLPFimf6W51iQrN2VwryJoIrJ2hSmXjvYDr+k4bjF67EE4UrgO7Oqv9GcfXB/VMXoAPUpsOwm6Zspuj9JoOEEUheaHzhddF3UOAoW8ZkK8K4FmfcrV/975PUMYszo4SaBkIwPpK5WtmaHW4n9660XBgFsswlOKL0JlunYEb0NwIO8HUWSasCmaHqRXqh2CBrLN0gsb2OxF+LKSNaJveiAdvFJNyHHMecIDaSs6vZ8SuWgQSsRLa++vffQuMmJ146AVlTnAfGZurEDW/7n
- 9Rxntajf
- +VPereNiMA8fw8Ge1e+DQhx66c4V291tV1/ub0gSP5P7Ll5cWvpECAxykv04vOy5C83rF01B4unfHCKBO70GDJhOfdF8zgwuYaa+/lQbngm3qKTocp/i4uwqDjtIrmoo3WqPXRNxa97INbsbIFXNiOfsX7vVUNsnbDQv8+e0ItrQAn9TPSR/DlDSKSFlzvIVjbI4HnJa9rDiF3Du5fh0w3Q5KSojgn+/6B0eh3VPveY4OYuUbPX9mtEhuZo1s8Ein44UYbVMGZgo3h0euMWX8ghfg0//b1UCnAJFNdGfPd5GAQhV4vVBGrdKNHw6uWauU04cTqhH1RdUzzFeQh9HTpAO1RjKbOb2RFhDQkEKCYO6hD/aY0ju97v5avyiyMcmcsZZvhTx1ddrouNP1kJUmUgejyaZVosIhW65i14h0jzTcTUg936asg93xrUdxIFtBONdeqZrE6tr0QvP0eIAOhyVEoLlKw7s8g+NEXU5vSzgIDlCthHDserZ5OXAsxulhpZDTCuHIHRzZGwRpk5JS/6RfqCKWZn0hRCVwvGGLBvCYQr+c3AxNe/TS0mlhr9t0XDWHYaGBu5L9stbVZGYmtPUPdW+w7v6gMGGfYPoMMdc+NJJeoW3cu3f30Wear7Aisb3SY6u1pSjZS6KoVrEg3LzVSMhpJN5xgwQBOgnI8Q+ycilcBsSpBjZDY9/GdVKnjRqg
+X-Rspamd-Queue-Id: 9200C40008
+X-Stat-Signature: 64uogsca3ipi7wrg5u9ainxa1pesimho
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797848553-267378
+X-HE-Meta: U2FsdGVkX1+cpFygfIEtwbF8dr2ICzxGcQkSUeDysxJ7WQ3YMOIxXV8L6kHzzQq5XbNFJMQif5RXUsVhh7vnV87n5vcyatd0bklGEYoA6QHMYYnVKekNpS3Y8gurm/cX1OQ3jd6ymzlTutnbY8ACevariCivCBCyebGZp7ufOUgRZvmaFTuD5QxoKpDo73aQ/4rYJy3JVIUZYQB0mP5qKFO+qHIi/Btoh4pjMTYJRdN8ueNBee62VYjPBRC87zKtjE/Rv1arSc8tw+2SIATLSzMhZXPExkmDNa0VCUXrB7fSEi5TMTNjTIdei/aLq+y/nXWQBllG8Hy8Y4O0o10Mm32watk/7YwZ20e2q1xMq3vxT0VsHspSc4rv3wxmI+b8v11A2XrdrRFFdjXxYsrmRPw3RY1BgXnF2NKDFM0uIAeAZpxb7L8JXVCVvDXRb54+ii9HB2z83T3khGxrYITZ2CeFQedVNCFU0avkhRPI1/5gu7ZVNRvp9QStfRq/Uxy/Rg2e141+hZB9+MUZVS8VUm/6H60280CXdVlnjzGUN5ZJC8DY15IfJ8/zIFYlVvY41JaewCUkP5oz1goFvqkaYHwHPF1BiRbGb+aXyYbAhpFKp/vQGIhAN+qRFh+MEDqNfjYN5xrnvkok3Lz/+aUALkovtbnebPP6beC/7hZ9bZZMpp3uCYCqFMZTj+VBhH+SSEIpHO4jeGTBC8gdxl/B6gSQW1luF7qAw+xktBFG3qjubeVT+PrlvXMB+RuZSPnWNzXLM76shjeuBp3mgaAEE4blB5ZIJ0wfoTRScpv7ZqyRN9CB+I+HtGgHpqwqPVH4LaS0yL18H2JbUFTsyDtTDlmY8iSrPohQOWVOb2rSCyK9iWychBRrWIUeS5BMWuDrEmpd6WpX8yNnRpvAzPivOP+Mti0QkOCcB6fl62igP5AsB7tcG1EJXVy1HwXAq9XdeGG+v4Q/CGLI/ccvM+j
+ sjFQHm4G
+ otm7U7WqWt8ytW9NLs5JQwRJLqjyx8ujVpxlh5pxptbnCi+FTNpx8wN1G5E1OqnZ+8nkg68mouB1P7pJM7J14ilLVn5P2ZUlCRiOBbs44uoMXgeKgFK1oli74+0ffqJhaiNa6VTGuLqef4nPLnohP1Y2TneKQx19uI2KUp4HXHyzDL1YgjoEuivle7HcmfyLZpIc0MLSQSuAo4fxZlziyROCcqnYWrY8Vb5Wet59G0fihao08wpaVm3+4mMUnpwjw+JtM7LoKWIwSPD8yIXZKP56OqfpPTIwJ3janR/lHnFuN8tY0EzMNIbmOE5w+l0UQSHQprI6GUFDSBlt48P1yM1sHQmgu3UbzBW5B7fQ2cdPX0ac/WgGvyL7BpURXZA9DZnAQMBd38CUlLGT70pTVIwYo053xCEvALU8ce2qXjhHCAt4/VpGsoVaGi0n4ys/2q0TqLDEgUgawfYs/XXdT62wMHQrWKDSXVWuWjAfjJuANpdKGcHQ36FtV2OmmRidgusQRc2gKvJyujYhhy3/WMVF833oim4MionfiH56d9P8ngK4Q/UkntS8lamDl4Bw4tIAeHn38iR/s8fFm4X4xDUYOsRTk4Td/9bVwTlXnFgaBsa4ZPVEjVP/Vy0wS19hrS+wYdLmu7/ANvEqwNNdC41GVuIGXBZ+gY1EQpRcUN7R7G7lBSK9xj5ln2CrDfUxZ0bqhff6MfJTItMCK+ynhlX+H6nN3qk5ZvJPO1sdbNLJFz0U5BBvCaRMtzgoxW+outSWTcjRoWRtgxaqfQR6TZV0KKDdWX41G493a+oFBQOBKCQg3rhtQCEj2moMvpcUnPqW9wdq4f+rVjidBt4Yjwqey4gx1tFBKrw84yeZpXrvPs5XJh2MAi7D527laezYe4tIpjwUHrDPDdohQAO4RaPZtXGd8te3svuL0ZKGQPp0Bko0zLlqcV5LuGjIzx6o2XRlL
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,74 +144,74 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 21, 2026 at 6:49=E2=80=AFAM Barry Song <baohua@kernel.org> wrot=
-e:
->
-> On Sun, Dec 20, 2026 at 2:41=E2=80=AFPM Jianyue Wu <wujianyue000@gmail.co=
-m> wrote:
-> >
-> > Attempting to hibernate a system with an active swapfile on a network
-> > filesystem (such as NFS or SMB) crashes the kernel with a NULL pointer
-> > dereference.
-> >
-> > Network-backed swapfiles have no underlying block device, so
-> > claim_swapfile() leaves sis->bdev as NULL. Both find_first_swap() and
-> > __find_hibernation_swap_type() dereference sis->bdev->bd_dev for every
-> > SWP_WRITEOK swap area. With an active NFSv4 swapfile on an unpatched
-> > kernel, automatic hibernation crashes in find_first_swap() and
-> > SNAPSHOT_SET_SWAP_AREA crashes in __find_hibernation_swap_type() when
-> > the NFS swapfile precedes a valid block swap device:
-> >
-> >   BUG: kernel NULL pointer dereference, address: 0000000000000034
-> >   RIP: 0010:find_first_swap+0x64/0x80
-> >
-> >   BUG: kernel NULL pointer dereference, address: 0000000000000034
-> >   RIP: 0010:__find_hibernation_swap_type.part.0+0x2e/0x70
-> >
-> > Skip active swap areas with sis->bdev =3D=3D NULL in both lookup helper=
-s.
-> > Regular swapfiles on block-backed filesystems remain eligible because
-> > their sis->bdev is non-NULL.
-> >
-> > Verified with an in-kernel loopback NFSv4 swapfile:
-> > - NFS swapfile only: automatic test_resume returns -ENODEV without oops=
-.
-> > - NFS swapfile before /dev/vda: SNAPSHOT_SET_SWAP_AREA succeeds on
-> >   /dev/vda, and automatic test_resume skips the NFS swapfile and comple=
-tes
-> >   snapshot write and restore on /dev/vda.
-> >
-> > Fixes: 21bd900572f3 ("mm: split swap_type_of")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
-> > ---
->
-> Reviewed-by: Barry Song <baohua@kernel.org>
->
-> I'm also curious what would happen if the hibernation device were
-> zram, which is a block device but not persistent storage.
+From: Peder Bergan <peder.bergan@gmail.com>
 
-Hello Barry,
+MADV_WILLNEED walks the shmem page cache looking for swap entries
+even when all populated folios are resident. Check the inode's
+swap count first, as shmem_swap_usage() does.
 
-Thanks for the comments.
+Shmem increments the count before publishing swap entries. The
+lockless check can miss a concurrent swapout, just as the walk can
+miss one after passing its index. This is best-effort prefetch.
+Keep the private CoW walk and the LRU drain in madvise_willneed().
 
-claim_swapfile() sets a non-NULL sis->bdev for zram, so it does not
-trigger this NULL pointer dereference.
+I timed repeated MADV_WILLNEED calls on resident ranges of a shared
+256 MiB memfd populated at 4 KiB intervals. The table shows median
+ns per call over 24 pairs of boots on a Ryzen 7 9800X3D with one
+pinned KVM vCPU. I alternated the boot order between pairs.
 
-However, hibernation does not check whether a block device is persistent.
-If hibernation selects zram as the target device, it writes the image
-into RAM. Even with a zram backing device, zram_write_page() stores new
-writes in RAM and the slot table is lost on power off. The write can fail
-under memory pressure, or finish and lose the image after power off. This
-is existing behavior before this patch.
+    Range     before     after
+   64 KiB        109        77
+    1 MiB        520        76
+   16 MiB       7107        80
+  256 MiB     112633       129
 
-The block layer has no flag for non-persistent devices. We cannot reuse
-BLK_FEAT_SYNCHRONOUS because persistent pmem and btt devices also set it.
-Can we add a new BLK_FEAT_NON_PERSISTENT flag in a separate follow-up?
-zram, brd, and null_blk can set it so hibernation does not pick them as
-the image target. Hibernation can then use another persistent swap device
-if one exists, or fail cleanly instead of losing the image.
+With pages swapped out elsewhere in the same object, advising a
+resident 16 MiB range still took about 7.1 us in both kernels.
 
-Thanks,
-Jianyue
+Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
+---
+For the resident ranges I took the median of seven batches per boot.
+
+I also timed advice plus first touch of 16 MiB swapped to zram.
+The median slowdown was 2% across pairs with one cycle per boot
+and a zram stats read between the two timed intervals.
+
+With 11 measured cycles per boot and no intervening stats read,
+total time rose 1.1% in separate builds and fell 0.5% when I toggled
+the check at boot in the same image. Both 95% bootstrap intervals
+for total time included zero change. First touch alone took 0.7%
+longer in the separate builds.
+
+I also checked private CoW swapin, concurrent pageout, swapoff and
+readback with shmem huge pages.
+---
+ mm/madvise.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/mm/madvise.c b/mm/madvise.c
+index ebb4ce7daf6cb1..adbd756993a168 100644
+--- a/mm/madvise.c
++++ b/mm/madvise.c
+@@ -249,6 +249,10 @@ static void shmem_swapin_range(struct vm_area_struct *vma,
+ 	struct folio *folio;
+ 	struct swap_io_ctx ctx = {};
+ 
++	/* No swap entries to prefetch in this shmem object. */
++	if (!READ_ONCE(SHMEM_I(mapping->host)->swapped))
++		return;
++
+ 	rcu_read_lock();
+ 	xas_for_each(&xas, folio, end_index) {
+ 		unsigned long addr;
+
+---
+base-commit: a7074f67f842e58e67310f62c9c6cf7f575798ec
+change-id: 20261221-submit-shmem-willneed-zero-dfb2b2b767fe
+
+Best regards,
+--  
+Peder Bergan <peder.bergan@gmail.com>
+
+
 
