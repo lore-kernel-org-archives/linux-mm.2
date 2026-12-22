@@ -1,64 +1,64 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 72D3B606A69F
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 03:17:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F103B606A698
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 03:17:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ajwp+Bg6
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PbfWCcga
 Received: by kanga.kvack.org (Postfix)
-	id EA4A16B05B9; Mon, 21 Dec 2026 22:17:17 -0500 (EST)
+	id B49816B05BB; Mon, 21 Dec 2026 22:17:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E55546B05BA; Mon, 21 Dec 2026 22:17:17 -0500 (EST)
+	id B02536B05BC; Mon, 21 Dec 2026 22:17:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D92DC6B05BB; Mon, 21 Dec 2026 22:17:17 -0500 (EST)
+	id A39C46B05BC; Mon, 21 Dec 2026 22:17:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B01A46B05B9
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 22:17:17 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 08D4FA99D8
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:17:17 +0000 (UTC)
-X-FDA: 85570158114.01.A06CFC0
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 803666B05BA
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 22:17:21 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id E85B8A1709
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:17:20 +0000 (UTC)
+X-FDA: 85570158240.26.A455958
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 83953100010
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:17:15 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=ajwp+Bg6;
-	dmarc=pass (policy=none) header.from=infradead.org;
-	spf=pass (imf14.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org
+	by imf13.hostedemail.com (Postfix) with ESMTP id 5289A20010
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:17:19 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=PbfWCcga;
+	spf=pass (imf13.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797909435;
-	b=F7+nShi2UlS4h01mmBtlKoT9rVZwGyIyPRrr33vDznEKK+pvWGp6/ECIgVmFr0TzUw0Yh5
-	UNY3Pnb5oCEBOa5xhzD3gYnqGH8VHN69UZiwgn3JrPUmJJQ/GVI3SV4v3vz1z+5nODK5/A
-	+0Rb+VCWSSGR2bPkGYV2OL9Th/TOGtU=
+	t=1797909439;
+	b=D5C7ncVLXlEvBtGItbU4J/KJUNCeeDLoQkj5sytuwoVypxuVYUc4gqZhV70phhEQHy05V3
+	WGo1uDBnE1ooevt3GWYqrod4t38NifXubhyw9Q0nZF7UPAYd3H16IshRx+Qe0noOHRdh8j
+	Pr0vy1FTob1XOLup9LdFa03ykDuCIgA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797909435;
+	s=arc-20220608; t=1797909439;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=eBd7pFBr0wfIg+Zgj4k69DJtgAnqbtYOQWxO4Sye/Lc=;
-	b=L0SebAfYur9kid9lTIoLo61ptqcfa9oNMWtooKgngtlvI4Vwj13mdATii2+R0VcQI6uIsV
-	I2VEVI/1vhsZy6Soc2ipofZx/WZiiPHRQspzP8mGXLtr7leYELVBY2FJ50Zjy4QOXZaw2X
-	Eid8AW+obRRCtQqr0ssAU8siDvK43Ws=
+	bh=Q417axjuaEU2be8jP5WK2O6vQDVWEhhf6GBu/G006FU=;
+	b=Rd+l7WfU6M3bf7cVhUDyDOL0/SaIsRO6K3+JWfo2ODaym3rfoKmlZ2hsA77bTYGId8cI4z
+	Zj9ZH/xfFwuY0URF/vcRzS/GmhojEBHPtSL/yX8hXvM+aJAFg5npyro/C2fj9/zEgw60vZ
+	+voVLeLmdH0MsxSrSSU1z5jKQu2HUMA=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=ajwp+Bg6;
-	dmarc=pass (policy=none) header.from=infradead.org;
-	spf=pass (imf14.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org
+	imf13.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=PbfWCcga;
+	spf=pass (imf13.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
 	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=eBd7pFBr0wfIg+Zgj4k69DJtgAnqbtYOQWxO4Sye/Lc=; b=ajwp+Bg6PP3KaOLbamSiKbi8fu
-	63yLDjfDV9rAb08uPGwLE4P9xdHDaunWI8yAtbEYoI4cNFUS6oxr2QeX8ZnbudNhC1stp/D5jCtnG
-	O55G3NmJDhVJPccbe1+NW7w+Bq0pBMzwGAwp5Bc/7XMMVYsvWrweiR4ubnvjeYAtt8DMd1FxsIxDc
-	pdXyg4Nproz+NmQ2M7/Ul5fEFggZ9/umBKrwMp6KZgBj4wjBhhTslDTah1MnXRmk6+GG6Z/fHleLy
-	jEtLbR6uw57gULGV9wfvLfDK6+M6YAMZd5CHrn7tQnvqezwKYylvsM7B9bEdM4ygXTxBkAH/8Su5c
-	dLA3wIvQ==;
+	bh=Q417axjuaEU2be8jP5WK2O6vQDVWEhhf6GBu/G006FU=; b=PbfWCcgapJEPQyk8/5jiLQ+wmW
+	GMnFSUPMXVsRp/lEa3DaGBJOy4e7faAK6xEQrvNdv26lboblK+EVoZJd6ABYPK6m2d89iRHE8v6U6
+	D6I7rK7IqGuzVQEND85AhEMomK21CUjYgRDGrEuXlsll/56kmPHHI5gmKyocG8glS9tuJnMCBHJk2
+	uwSmriyEwmXXGyhi9kMlZm6NjYNqmcbAUnR4r8Rb/46tAS7ogodhDg8MJPXuObz9RyMNeZAQxZrb+
+	nLUMCfZb9sYHgLc4Zr6w9pShkPiOqmsg4o302T11fA8s63dYsZikzD9ViVYHoLmlncH5BmNhz5Ogs
+	XokDzx+w==;
 Received: from [38.23.173.19] (helo=localhost)
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfqNG-00000009YMZ-1xJ3;
-	Tue, 22 Dec 2026 03:17:14 +0000
+	id 1xfqNI-00000009YNQ-2XVs;
+	Tue, 22 Dec 2026 03:17:16 +0000
 From: "Liam R. Howlett (Google)" <liam@infradead.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: maple-tree@lists.infradead.org,
@@ -66,28 +66,29 @@ Cc: maple-tree@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	"Liam R. Howlett (Google)" <liam@infradead.org>,
 	Alice Ryhl <aliceryhl@google.com>,
-	Andrew Ballance <andrewjballance@gmail.com>
-Subject: [PATCH 09/45] test_maple_tree: test a reverse gap search over the whole space
-Date: Mon, 21 Dec 2026 22:16:01 -0500
-Message-ID: <20261222031645.121343-10-liam@infradead.org>
+	Andrew Ballance <andrewjballance@gmail.com>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>
+Subject: [PATCH 10/45] maple_tree: Fix potential out-of-bounds read
+Date: Mon, 21 Dec 2026 22:16:02 -0500
+Message-ID: <20261222031645.121343-11-liam@infradead.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261222031645.121343-1-liam@infradead.org>
 References: <20261222031645.121343-1-liam@infradead.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam11
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 5289A20010
 X-Rspam-User:
-X-Stat-Signature: agtr5sauweswkratq68y1j44oh5k464y
+X-Stat-Signature: o6o3bcruecoyae3t4kxogfwzw9gfpxd4
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 83953100010
-X-HE-Tag: 1797909435-632161
-X-HE-Meta: U2FsdGVkX19i/34HP+gnnOpNnAzBkRM2R4AMqg/AEBMnOQBuEjIX3kqEqkTDNjSLEyDx7kYMKyBAhKuPPudBHwcC3EWQ9eyAH9TI85XsFMNdjaj+kKouYrrnNCC+RvhzCcZa8Rkv6fNwGNhx4yRFBtaSbSqOimDx0LX6+GL9zZcQqR22EEJ1CwGnvWj1GwLYSLWsMy9UuLoKIabCfIjKnmV/SlT8lTctF2ySE9Q2EtOFSeVQvW/u2yuMehn9hYzHkGwWAC9+3cCjQBIsVItsUoKEhdO4AirYDhBgxA1CwxJNTlqX0upgMdhFd6IRzABNSQ1Edg+0PEumvj2FzwrDNM6VPpCbeFHNZeOQGe0Se0QOnsytDmtXYl9973ij8d5VQj6Hj2R48X2/obnAQ2MBrJnqMF9rsrw0ty5aZkhoX8yBd4oFQU3NE5ePuByp/aGxc33V3UZ8HblKX5j0uArWwWuym2468R6poJ6Dqhge+tmLAdR0Rzrsi7NBFmJedlIbS9xRAU2oSUw5V0Wx/9CujX3VCkC0QDhTem4OCbiMukhkSS4swHM/51IDoG6PizqvchOFiZK5TwHcMWJZPAUFJg3F6R7Xo44hbAGNhELjJ/BVeHP2WVigMwfhdhx6DAjKNpI11t8QOqMPFZA48OSTiZ0buHhyThVUt/wcSFPPeEy4Gd4PBQYXhbo9G5adzXlG+eA0FxHB3uZvQ4H8LkHByPtjjMPbsnEwY8Hb8vXvKV2aKFDAu7fIiiJEK3rwqJsM3BBUjGwpooS94siVaB29SlLudALsi8DUX4smc3JpwnbSSErBmAhmU5cqf883NHjeunag31Nug8BM/5b2dTOLOS9DMEO/YMSqEgDBj75H2b51Peq2dRWx7GtlH9nMzFtjtLXmAoLSuhYUPopkD0fX7DmPxJpkzZlitXgMcHK0249h59GNqO5/HFBX7rHEvAZFwT9Ef5VqIAMCAgcvdqS
- tPEHQ3X9
- F1qsom6YRTwWwfEEOo94xUtgSkXS041DzYj+ACtGz9dSXvjzaCPsn0n4JDXai6Rj9/itbL13f/++/eR0BM80TrYpi6nt381j9Ug9HxXn9z8z2I/HJtSjUnrdaOqKowQIi1S1buKgq1oiXnAk+lu/UMaR4i4ERLyqTT8LopDWDZDH1UoSF8dbm35hlwLJLeSsf2MpEieGINYxkb/j5And90aI4upcAJ303LRm8FfQdm5bthn+Y0qlQ1ADx27Be4vqyk9pxAfJKKeoHyDd6Repgw1YUIEEugW0PvnSfoQY0dn1r9EwUB8oDqlYiBn6eGUYJZkdi+SA+Hg4lOrSgBY4oU3Ez/vukEt9GxcidYSTV0nwI3URfthOk8XBL9DROfXDzw52rEC+cU5uJNoxzzVvwXE15cQ1dbA9wQZ5C/BQij1zwI7iXo/CgjJZgwB28BdAWCZ8xuW8oN/wxNfwQgPuII6pIRysiyF3OqjmFTKRMSnwgRKg+pR8PNZZ6OpOd7ZDxlusJ3fvWoV/AR3G/7I2NMeWvSBF96kr5HFNtNbWXPOEa2yhQ3byCW871ZO+xy4zjMB4u
+X-HE-Tag: 1797909439-73082
+X-HE-Meta: U2FsdGVkX1/RZjloPlEePohn//7Kh51AO5/cyeFp/BW0Hz5Hj4lMe1UhK4UwqnholkPpfurfsxkS0mv8cfRnp0B/7DQq57Gl1ChTvw9kiWixr6lXTDZ3WiTnvgd+S9/I9etPjJ0aEK8PdJaJeyXDkmZdaodpKlpEyVCO/njLcshar+920FU8xkQZ0DzsqP17Kgg+9Hq7VILKhaAoMOmosbN+EUf2e3bI9Ad41JTyZr4JdpurN7q0Rek5VHbeWyW1Q3hoA9ysBzcMwBxm497FjESHmTo1RSH048UBO8fvC+wuezJcZmlgLMyYGnfx4iYiUKAL3cZGwJy+pwknxuj1AAEKogd6YkZsUp8FmtIlbtUrfawClRilVgh6geoSvBASR+B0TRir6qMYjl793/p90WLhvOfS4J0O72U0GRlPQMasP2kamrLQUSGU8/2Kcu3tB+gXl1y32RIJPdsJanUDgTnKlsMvQXPVr9uCxuIBVwS1a8+T9G7+xc8UsC9GSQ1rxJ0wzIJzpg19KKYTqmfUwoIfFABj33T7zDtYjwu4tUQPAG3e49exWdizc9cChuizLJ6o5zVTeZgbim9EggDeBklaGJRejJW4k884xVsWocxIxREX7ihGuCBAfjKJpIcsfpt0l7PQ0oVlxGL4ibb5Bhig/q0lOEqstE5+x6jaJOssjubaWCcTC+jn3RvRbVUq/j+feNEFghhRZWuFOJNy1kbbFmsh5jmpdiXboe4104IJKm2/WImh9eXBuySKjvn3/4ssG1dcagfqQl1wCI6n7kVmcFi2A05HRm1jiZry66RFnPgXI69IPTZKso01Qqu0sMp+GDg6Ph0CCGWrmBQfjoe5xlMZ6/Ojrnl6DeZPxDNvg21muDbuHL9kcTqz2YV8UjIywCecMZSlFibSy2Xs6Ge7lEtouoJPPD3mMGlH2zSFr/lnahjC4Q09hgj92PbRObaQLoYNA6QZl0fKHKp
+ IDHtvlvQ
+ KNd/G3SrOr2FFKO03BmWUcda0fs/dMZi110Yo6W24BCwwCz7KJdG4pTs3JggPcY0OYXDeKR9IlyQSmzK9xLzoxxBMaFUDHz0p7/NHaUrSvgz1wYxO0QV8VzkQirQwHki14M4C+0X8/wouYcuMvdr9MHfq8bwXpHvzeBuSl2YgaNZm9Wv8+mbg/0VLBMcEqlUjvUmH8uujxHeamqofCu6t9jXdZ9NHdrW3iYPYWa0KLPMI22MpnNvqB4RTlQe+ysDpj4yEvcQd3JcwGw5HZCCUWXXq3TDdsYKzfvdF7VqBo0U3aIyzS8kMr4nbBZqv63oYxxeUlW72LQXhG6o/Yt+zDFDTA1N0Uyns7+Ki6X08FxHUUhQNGQ8seQRc4/SGFaDM0yZQQPrAT5m1jAvfa8EHEVNitL4Sb/WE/nuW/A5sBP0Y9L7bdWK0CrrhqQQNU+ASKKQqcWfKNGrBqEpSQfyDeDzP/sa+ISy9eY5muwD/7/dwaogNPoavF743zPPJfSPhbu0KcRr2OnOplq8hPMeA1sQ8C1hbF3OFjjkw4qvo9w4DSwI1nvsxCDxu9dWu4IzkDeGI
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,61 +97,67 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-check_rev_gap_first() fills the top of the space with singletons and asks
-for a gap that only exists below them, over the whole space, where the gap
-is under the first slot of every node down the path.
+mas_anode_descend() returns with mas_offset == data_end + 1 if there is
+no gap found.  There will be a subsequent call as 'last' was not
+populated yet.  On the second entry it is possible that data_end will be
+pointing to one beyond the slot count (two beyond the pivot count), and
+so the index in mas_safe_min() will index one beyond the end of the
+pivot array.  This is benign as the pivot arrays are still within the
+node structure and the value is never used, since the sanity check kicks
+out of the function immediately after the mas_safe_min() call.
 
+To avoid the situation the loop is altered to record the node position
+prior to mas_anode_descend() and will no longer be called twice for
+failures.
+
+Fixes: 54a611b60590 ("Maple Tree: add new data structure")
 Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
 ---
- lib/test_maple_tree.c | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
+ lib/maple_tree.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/lib/test_maple_tree.c b/lib/test_maple_tree.c
-index 499cd24e54781..1c57e8a1484c6 100644
---- a/lib/test_maple_tree.c
-+++ b/lib/test_maple_tree.c
-@@ -3894,6 +3894,30 @@ static noinline void __init check_restart_no_node(struct maple_tree *mt)
- 	mt_set_non_kernel(0);
+diff --git a/lib/maple_tree.c b/lib/maple_tree.c
+index ec3a4e01c8225..0dda9b2e1401c 100644
+--- a/lib/maple_tree.c
++++ b/lib/maple_tree.c
+@@ -4428,8 +4428,8 @@ static inline bool mas_anode_descend(struct ma_state *mas, unsigned long size)
+ 	slots = ma_slots(node, type);
+ 	gaps = ma_gaps(node, type);
+ 	offset = mas->offset;
+-	min = mas_safe_min(mas, pivots, offset);
+ 	data_end = ma_data_end(node, type, pivots, mas->max);
++	min = mas_safe_min(mas, pivots, offset);
+ 	for (; offset <= data_end; offset++) {
+ 		pivot = mas_safe_pivot(mas, pivots, offset, type);
+ 
+@@ -4561,7 +4561,7 @@ static inline bool mas_skip_node(struct ma_state *mas)
+  */
+ static inline void mas_awalk(struct ma_state *mas, unsigned long size)
+ {
+-	struct maple_enode *last = NULL;
++	struct maple_enode *last;
+ 
+ 	/*
+ 	 * There are 4 options:
+@@ -4570,12 +4570,14 @@ static inline void mas_awalk(struct ma_state *mas, unsigned long size)
+ 	 * no gap found. (return, error == -EBUSY)
+ 	 * found the gap. (return)
+ 	 */
+-	while (!mas_is_err(mas) && !mas_anode_descend(mas, size)) {
++	do {
++		last = mas->node;
++		if (mas_anode_descend(mas, size))
++			return;
++
+ 		if (last == mas->node)
+ 			mas_skip_node(mas);
+-		else
+-			last = mas->node;
+-	}
++	} while (!mas_is_err(mas));
  }
  
-+/*
-+ * A reverse gap search over the whole space must reach a gap under the root's
-+ * first slot, where the window is every index: one more than a long holds.
-+ */
-+static noinline void __init check_rev_gap_first(struct maple_tree *mt)
-+{
-+	unsigned long top = ULONG_MAX - 4096, i;
-+	unsigned long size = 1UL << (BITS_PER_LONG - 4);
-+	MA_STATE(mas, mt, 0, 0);
-+
-+	for (i = 0; i < 2000; i++)
-+		MT_BUG_ON(mt, mtree_store(mt, top + i * 2, xa_mk_value(i),
-+					  GFP_KERNEL));
-+
-+	mtree_lock(mt);
-+	MT_BUG_ON(mt, mas_empty_area_rev(&mas, 0, ULONG_MAX, size));
-+	MT_BUG_ON(mt, mas.last != top - 1);
-+	MT_BUG_ON(mt, mas.index != top - size);
-+	mas_reset(&mas);
-+	MT_BUG_ON(mt, mas_empty_area(&mas, 0, ULONG_MAX, size));
-+	MT_BUG_ON(mt, mas.index != 0);
-+	mtree_unlock(mt);
-+}
-+
- static noinline void __init check_empty_area_resume(struct maple_tree *mt)
- {
- 	unsigned long i, loc, next = 0;
-@@ -4218,6 +4242,10 @@ static int __init maple_tree_seed(void)
- 	check_empty_area_resume(&tree);
- 	mtree_destroy(&tree);
- 
-+	mt_init_flags(&tree, MT_FLAGS_ALLOC_RANGE);
-+	check_rev_gap_first(&tree);
-+	mtree_destroy(&tree);
-+
- #if defined(BENCH)
- skip:
- #endif
+ /*
 -- 
 2.47.3
 
