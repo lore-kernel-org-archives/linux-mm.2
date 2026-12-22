@@ -1,108 +1,132 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1E3DD606A687
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 11:53:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1D1BE606A33B
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 12:12:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=vUGR4byu
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K9yHEYrC
 Received: by kanga.kvack.org (Postfix)
-	id E9BE16B05B2; Tue, 22 Dec 2026 06:53:44 -0500 (EST)
+	id 06BB16B05B0; Tue, 22 Dec 2026 07:11:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E72C06B05B3; Tue, 22 Dec 2026 06:53:44 -0500 (EST)
+	id 01C2A6B05B1; Tue, 22 Dec 2026 07:11:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D615E6B05B4; Tue, 22 Dec 2026 06:53:44 -0500 (EST)
+	id E4EC96B05B2; Tue, 22 Dec 2026 07:11:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id AE6806B05B2
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 06:53:44 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 34B55401B0
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 11:53:44 +0000 (UTC)
-X-FDA: 85571459568.12.E5BBA89
-Received: from out203-205-221-149.mail.qq.com (out203-205-221-149.mail.qq.com [203.205.221.149])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 3563C1C0003
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 11:53:40 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=qq.com header.s=s201512 header.b=vUGR4byu;
-	dmarc=pass (policy=quarantine) header.from=qq.com;
-	spf=pass (imf18.hostedemail.com: domain of 1850029304@qq.com designates 203.205.221.149 as permitted sender) smtp.mailfrom=1850029304@qq.com
+	by kanga.kvack.org (Postfix) with ESMTP id C00DE6B05B0
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 07:11:58 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 3FBAC1A0229
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 12:11:58 +0000 (UTC)
+X-FDA: 85571505516.26.4451520
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 82D6D140015
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 12:11:56 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=K9yHEYrC;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf09.hostedemail.com: domain of wujianyue000@gmail.com designates 209.85.210.177 as permitted sender) smtp.mailfrom=wujianyue000@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797940422;
-	b=D/F/P8mkhI//JoRF7XktoKtgJ5VTdtAaazNfAkDzcfB6DufTl1sB04vJBxbsc94M0nys58
-	SD/5a/mPwhCvbzBqdh8UakrR0DkOtbVBowHT2Xwbs/RUetO3S01eFi30X4ohtF2TpbpozA
-	HJ0jQohk78vQ06UlqD2JsGhm9vABr0Y=
+	t=1797941516;
+	b=epBBWAUcJBPSOlaikf8Z3T4DS4TcVubFnCedtFCiABJDv/vESL3rQtRpXdd1sxLnCgIyqt
+	EXK4Odmh2BZiFkUXjuNNt21ZxRbqj5SNgNcpElFBp6KqmQx9+ohI0hDK0p2hTxQ+9GqLZp
+	SAa0rr6wVkoxhan2kubQLchxPkaIo/U=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797940422;
+	s=arc-20220608; t=1797941516;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:references:dkim-signature;
-	bh=8fFGG3C9fcDdvmvb9ipbVHoxceyz69+Dscn6abKbSzc=;
-	b=z6tbzDDKxpDPcllycwj+XE3eTnVN7ar338/VqrgUVZ2BmwCou0ReNo9pP4SeuO8OYjv6bz
-	ibT9xskEWxAcJsdccKQtleEOdhMN9wcJG5YV2RlJlFCeZvXN7gNFwN4iX/PFluKdqkvuyh
-	lDWqXSTRQwULdBSjvOsH0pin4DFqnBw=
+	bh=OF/FizNsdzzD2WOKYdJW4MsDITzwAiJNaL0TpgyPRcI=;
+	b=JQMseNc9A/ouglazLy4i6SJyCsGIs65fJuTG2W0LuAQqLut3ISE56EEk1AxUmL/y57LTJV
+	TWQWqmzyu2sKKgYjZzRUSGrr5Jws416huQzlmR5Kmz4SKG6rCFXvk/YAoX6TEVqnTUYImt
+	3CTdlAsK9DCwoP42ZOBklQ/DGqHWPkQ=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=qq.com header.s=s201512 header.b=vUGR4byu;
-	dmarc=pass (policy=quarantine) header.from=qq.com;
-	spf=pass (imf18.hostedemail.com: domain of 1850029304@qq.com designates 203.205.221.149 as permitted sender) smtp.mailfrom=1850029304@qq.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797940415; bh=8fFGG3C9fcDdvmvb9ipbVHoxceyz69+Dscn6abKbSzc=;
-	h=From:To:Cc:Subject:Date;
-	b=vUGR4byuGQq3CMTfzigGGGlmUraS+4yy93EqLqFE1RvFpyMOqt9/Ze+6jjM5OXai7
-	 E8Q5aYv+AhGPDLtm3y0Er9SRd4/ZfkisSOdl+P1sKlJp7shI9xzgyigJxOObiCU76e
-	 03BLNeJqvIWeLvTFKdQwquUic+FYlg1Ojsnr2kiw=
-Received: from server36.. ([2001:da8:b000:6213:a00f:43e9:a344:9fa6])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id D602F4AD; Tue, 22 Dec 2026 19:53:32 +0800
-X-QQ-mid: xmsmtpt1797940412togl0s696
-Message-ID: <tencent_B481B41FF2D3D7EDA8645F0E6E5CD5D56E05@qq.com>
-X-QQ-XMAILINFO: Nb8ansPE07sje4o9Z6r2ygEyjaqyEDd1XinAsYCPhlolfWMQohV3mjRDWeY88x
-	 osxGt6zatghaJhil5CoA9KNrKk+GVDFqiQmpnoszBWwZw8fsS6ye3DgmptTLBJdYAJCUParb72OM
-	 UYcLgUoj7p82PSkslPSy1FBA4KlXsboPrXiSeT3KR7FlaAsNzrsZkdwOnOOFVMqiQuBGfsyGFbQs
-	 F7jLgoLHK/RYgIbofWKfKCBScTew7yyR36bqDPZPZGJDFLnlGzeDBC2zn/DZB1wiig6E0NIoT7yQ
-	 x29D2JXO5d83Z8R1Zh6ioI/LKS35Bpps9RhGYdkaqzwxqEAwI7F23LOruCdxTeC1JwRIC5LuSRYX
-	 DexZsk1GYENxl6EvgGER4iWpK1VOWPbz9ujp8Jx5DPjuEsee9jotvMTrKTGeNitknlCETML7PGft
-	 yPFrT7e12n8pLrI5IKy7RXhpW8VS/ClgXmNtnuAb6RS1sIxzQGEc5taYQa7RT2BND+kNXrX8li4m
-	 2uzJLf9kr2Wc0+I+og5Hvd55vC7vOeWPFPrXGnE3kLITW4irKySCB8iNYOnzdtbp9/xV71xF5BB7
-	 WqE4QTu7voVgWXRtz0rLLskX4Uh2/864DsGMMyTdIGjjbJbybxsfvaS/eOHNLFVehyZHCrPTbyX4
-	 twrvrwO+RmRShnm/7c/ozoLYMu3eirMsDXVu6sPorTqB+yklS1wv+/XnBQdLD3Nr8aGcntvW7Aec
-	 N+dj2KDAIH8jA5Ml3U9DTBn6YqhpqeyyL9nUzwnMqZE95ec3jJvkhY6zxmFViw9kafN0xbJxlS0P
-	 ElYydocAUtfD2lPy9pw5uZ4AKkxiL8upvxy8l+FzpL+l6yjIWxlN8ZyumtCjmOJl58dG9zGHO1mX
-	 BqNuTiHrPPMvsz3wkFzN3SBl6lQKZpLHBG9iuDjJS1n3KCO77k7GE2oxx2hxXH8wmzHFaJHmM8lB
-	 BhGmJnjA/36IrqiY+33XFfBHrQPbzNdaWFeknFUU0kH6Z18YvGlRS3iTgZRqIuaMS4BCD5aRnvzB
-	 4zPC9v7w4kjjrTSGJ2cqBCPbMlTECFCy5u0MEgRh70WMuIjQVyrbktC/wjCdMP6MR0txEXX84xis
-	 8iARrIMydUAg4Kfk8bGuNBJdhRXsXTBUUfWO5l
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-From: Syh-Xiong <1850029304@qq.com>
-To: david@kernel.org,
-	gourry@gourry.net,
-	ziy@nvidia.com,
-	akpm@linux-foundation.org
-Cc: joshua.hahnjy@gmail.com,
-	rakie.kim@sk.com,
-	ying.huang@linux.alibaba.com,
+	imf09.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=K9yHEYrC;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf09.hostedemail.com: domain of wujianyue000@gmail.com designates 209.85.210.177 as permitted sender) smtp.mailfrom=wujianyue000@gmail.com
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8f22638ba4dso504402b3a.2
+        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 04:11:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797941515; x=1798546315; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OF/FizNsdzzD2WOKYdJW4MsDITzwAiJNaL0TpgyPRcI=;
+        b=K9yHEYrChnOK6FOA04IvxRp2YPPEKuv9fEDY63+ar3/GS5Ao8O52p19IQ82HIYsMVL
+         mnKTLGxAm7N8n7SPXUMm8LG8eDDbGCIaFoZXAIpQD7ihQd8K+BWNp4sJVFoGCrV4cGC6
+         snf6qEv+mONQe9XQ1eHHb2GEE/Z/VQ9MBAHdQ8i42oBQHFHuFa99n/Q7RK58E/DZPwnD
+         ek5x0w9x5LrpGwi41Yy8FWZrUu6IiRiOBuCqpavyVB7pT73Yfdgnq8DbgJQfE+lwuYoc
+         6v1w9lFR+rJ87xEq3NC7n2k3HoVcN53jwDcUxJh/TYz3F9wqsfWgB5QLHlHLYuXCpMhs
+         gHmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797941515; x=1798546315;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OF/FizNsdzzD2WOKYdJW4MsDITzwAiJNaL0TpgyPRcI=;
+        b=pxMPBlnBfMt40Wv+1Lk3Ue/q9bcwL6TcnwXL4lYbnLWTLonbGWQfTZ8zeNIM71ruaJ
+         JXP0tw/83mr2hVCb+QIxR4qTre998UPcWmX9PQCGIlVl5EidFd/pc1ijJaOpNznVXCzt
+         NMJpUierYiENMCP8DaUWL8khbKKhDk/LfkGuS346W1PZKkw8S3pd9IXDrF0zQqlsnM+M
+         lngccuub/t9Fg5Q+YcoKePaqWHCsuu8tDnLd7HnegUOgV14sm89BNvgQLGys2LKR/e2t
+         oFT7DdYU8Wq8jRUzgaMN2QomfCtpwyKrtCPSJXzMK4WsQFQ7DxbgQqan+xrUw7L0+YXL
+         +yAA==
+X-Forwarded-Encrypted: i=1; AL+hErGZdyjieP0TOrF5gf0MHKUY6pywqdxhab2mkTfXUj1VPucCgsiAR3hhhD7RWYf4ckAHscqJIOmF/w==@kvack.org
+X-Gm-Message-State: AB4q+uEc2Vsih9G+LleHIqXpGViMRmQ/i/w9DWtiNmh4rVCZoz3f9IFl
+	c6pXs5KYJ2CNHko+lMPOvIdEPrYwLZeDOPMkHP6wv/XnwbP0+gnvVmSYroW8VzjG
+X-Gm-Gg: AZFdTZdGLw+9dObIsjCQdF4qdPridwA7COOiKmxFSZFjKZuta+/lfXK4z0BUaiPBLq8
+	UkqRpku4OkV/NmDcNm8KsSHStV+y+7fX4XNqHh0030qWKDaoxttMS/FbF3OJjuszfwH58tB3Lqt
+	SSKdMq/IEGvtwWJ8OEHpHEARk1Ewa3g2qrI32IpZYb7wEax5GIqwHmXSkcsa4teryQWL6/xTOuL
+	vE5gLCDo+8kSmHHJNn6cq4us2zSXqMsnY2RZZEm1iDrSkKT+R5tGwD/ki2kFRrK1tfsXcSgalKW
+	Rccha3usUluIdvsQ9oU17gyoFsu9zfVgnITdQPKzuqscz1dFDxP3Tlnfo5biN8kKbfI0MY19meS
+	NGBLFWuhEVbIy96WtbK15BuwADPfgTOw6NBoLcXS2ur8x+rE9OB1MggQH3O6I4wHQIr77867egv
+	7EIzmRPmPRl7Qwvp4DzGNunNMDckcszFPKkoSvwuptiHsSh3oyT4tZAoPHsQDUzJIGz35T+kUfE
+	x9K8X7UF2toMB9+P5x433UdmpSZx4ryXd8zZLV/ybFq+qUqpalbrDLVlw3VEwMRvZaRMrSJht4/
+	WTz+XT1t+UpoiC72VR+PmO3hXQQ2Q8fwpOwtpmSAZM2Hm76rL8tW8cf0sL3ZEF1gG0HjvpGAGEa
+	JiTDDzYn5lOcbjtds7MtZ
+X-Received: by 2002:a05:6a00:4f89:b0:8e3:1dbe:2bc0 with SMTP id d2e1a72fcca58-8f274c6bd15mr1662521b3a.19.1797941515170;
+        Tue, 22 Dec 2026 04:11:55 -0800 (PST)
+Received: from NV-J4GCB44.nvidia.com ([203.18.50.8])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246294ab8sm8288943b3a.52.2026.12.22.04.11.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 04:11:54 -0800 (PST)
+From: Jianyue Wu <wujianyue000@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>,
+	Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>
+Cc: Jianyue Wu <wujianyue000@gmail.com>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	linux-block@vger.kernel.org,
 	linux-mm@kvack.org,
-	Syh-Xiong <1850029304@qq.com>
-Subject: [PATCH] mm/mempolicy: fix TOCTOU between access checks and suid exec
-Date: Tue, 22 Dec 2026 19:53:29 +0800
-X-OQ-MSGID: <20261222115329.1172275-1-1850029304@qq.com>
-X-Mailer: git-send-email 2.34.1
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH 0/2] block, mm/swap: skip non-persistent block devices for hibernation
+Date: Tue, 22 Dec 2026 20:11:44 +0800
+Message-ID: <20261222121146.209419-1-wujianyue000@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 3563C1C0003
-X-Stat-Signature: rdkkk443qayu3jpsktiqzp567msizhrh
-X-Rspam-User:
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Stat-Signature: 44zz3w8sqayycp4pdx4iqbhsbek7adyg
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797940420-611294
-X-HE-Meta: U2FsdGVkX19d5JeExvaO3xSx8IJcV2pOzH65qOOyv6LQCqb8UJfcLRAK70dTr9qaKkgE75rBxmiJX4kWAkZGK4ndopTQyIi/GMKHFG7iv8/RVBbFniqsVIvsP5ipScc82s0VDMWRLSpeUQ68XTEKbiT4BIZ+g4DunYaDtjD96tL5nAJcpetrIObk9IguaRxWkC4bVGS9jiJI/Ylkr8XFL81o+y1mF6O8fT5qvQlidAd1RlA/kFqTYNfGRrpW1J5ZTsRnll2W23JwT8bcjMp5QG0zNmeP8zF46C9a/31GZrt4m/H7TU5maQuaOW188IlW0gJRIbEsPBbyiyFKVFjZajuMomejZhPDrSvUYi3HPW/QbsAKoL6krkL1rsN0mHeBRVH+/IRuWO2QyBsITxSg0szOXoP1SNRv3EsWiE2XVWgp689tJh3VJDXRhPHmJQz5u0u0GwMYsBzkkCGFmzWjjNGaM6yskNoj0fLOVYNGDKy3wVOuOajhqLFLCrUKH+0ScwFnVUQ3x4QSc55ViyllnV03A+OWhDlJWjTwhy1PEkIBIxwL8C+ItFB2TVtRdcMIbiz69K9Ityi6bQtQ27LbKXRhKJspY6jZLaxSnzKP6DVVvNFVNsPk8EQJy52QtTl+1ot/s/aNQfzn9jVQAGy/H44tufZbyLS0zi/r19z/P7bfeSq8FDzPC17/14LL84TW4IFBYiW/5vZQkDGDG0RCdQd//VDaXrhsUZ2dH4+tcmO95oWJBAfx+f945IwNTDJBp9aAJrCukPG2HcLQR/SESgEdbhazF7FhywWlA9tMNEt64hzBcZmcNaTGVgW1ERc8/IXxdAbQ2osisft4FLpoOs+e8Hf0Om3fXjAFoowUBodU6wRcmJf4i7LL1HkhFs7c/TOu3eALNlByjQoOBnE/N4WdUVKcxPZP/e0khOqG0AAqtWQYrseJgUCrElkP+KVoI22oXDbHJ3h7NhKcv+1
- /ZKonTSP
- 7HXbGVIEQFMNS6f6qRVpXOBaiasp2ZCOM2LeenCXxzrLyyq6iTRKqQHlJlgFZmdsosxGGupo3nQKC8UKhqbtdLGwMKiZTwFpehnuNZDhYCfbXDwXDWH9AdViAoqRA4LyfiQbPZWYp4HCNRGeWZptYZu5JhEqSfBqR23lguBTdXAWcLY+CGf2Ugnb0N7uKZvEHWAzhzx0NiC/L7V34naWcNTeU8oXUC90viZ1LOLe81DCFf/hW6TLVvrkSEXjyMmC8uOYodkYWN4tt3Y28BIDs/wNCo786A2HqNEOOGr9I1eHFHwS3wMw8Rg52/YNRQdCm/w0Hbvn3xpO3GmLZ5oPUuQK++ZUluCf7NZlBi6HNSvWSA3ESJsDXtDSrHz0rNIOC1gnXb5RQxVI6pXmUIIGrCnu/YubXrrYs9/l1GFK/q8MFflT7/tWQrBsCh7mfJVU1BvQNieWeALBfj6p60ickMHQHiGQTK8xIwPtb
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 82D6D140015
+X-HE-Tag: 1797941516-319907
+X-HE-Meta: U2FsdGVkX18iD7avbg9UfNxOcD9rjXpYt/+KauuMnQ89OPATg26NKQ1yYGgDbHH7Ymz6LqrL9BGyP/WxKcO+Zf0lMTlQjpwRC1vs+pM9hCjZwhTCdgkG5xEFV2vakHYpZ8f4uGL2E0A3i4WRQILA3FEck3Ttp2TDuAAYcG1w0wmsfsjfPh+iP2vqV9e++oTVA8vkExZlFth/MktzouK4PijSbvNR9/v9SokS2E5g4Sak9UDIRIs3r4davb8QVX0KZw/qr66O/j9mAi0ZYhrnIbhB+TrnUFb29JERM76KqtHyz6TUK6eZqiAGT2Y000F+mQYBB0hXEOcSVr94NfV6BibTKDSTbqAM9uWNU31078E28inDc9AlRs/i2MHxuQBGHyF8X7w9OhxPHq5S6hEwITudp2fG6aXjjWhOKWkItCTW7XCxN+GtRmp1SEgBoaDWdN6rP/4sqEVx6iO+n7GZap5j0AEXvYbxf6rET7S/48Yn7Vp7+z21SnJ3mTR5xOLwPRdliq4MMk+Wn5/l5Io82hlWF4D2vfmvyA0OTHC6bHk34dn8KKW4Iv+zHzDhTR4Yc6EdOaOVHBMw5i8WcczF5077qmdwhbVq9TcytkLVPNhaEsm/oeJ2NDxqAxBheo+G9tjH0tb0UYRIvAhGSaQohj8lJdG0+cvx9ng+rsWfx16uHnJxHanrNaIMN3D3/XVEe0dreqllN7Zk7UjKI4IUfoLCZ0r2hhiMReWxm6PCRRABrFWF28zFKwfl9JuUGfW5KgCApD43zddWrpKPzX2VUxVVNBONfk2kDOnAx8MLACNMXeRoYh1lQ0mP8kV8V0u3yqk2WFPYh4iAAG9g17Fk9XUZ63S+iK+VedMMon7o89IL7e6wtP0TtKNDfIXZWaWBEQhLYCxI5Hh5djag3kgtSWwXHhNR27/5felbXxirNnY0Oa4IfEdHHCKaHNBCHzg3QHRbWRjTuqn6epHVUTM
+ 06RWxZDH
+ jtwfAU4imIBulfmIn7cQUadam9a4LUlsyUslHSXYxrP35OkqN1PlQ8r2RrXZztObriG3Foy6hHf/iDC53x3W9KK6xL9pJlMbmSmr5tyq8JwJ0oEXulFOR0rACfK2dyo4T+mKDJGBoDVClpTACKfPMf/xHZQHbMrlyQ3Wq5iZwAUn2R0HyR3wudzxVqoItoekLktWkr/hySDO44B4upqXvqzyi0Boffdgec02qXMk/PX4fonkLaQ7WyAVbd+6GoADUrL0pCSGi1RgXIJ8BVuFu55B0V31VJgeA0c4B3OxFsjM/1Gm3SV1/q1xIMoVFCtlXdNhB4AQ4aK0/g0MF61z/zkLdeMkILIFYpm8Aqun9Zv4kpIbrNZPeX5e5elazzZySoqHwxdRwhJVJU921JJpezQbRTocgbyZ8cdOenG3mFepJa1EJNaiyvoRIEjg0COYBYvtAslCjMpEe3F9ob+HDT4pKVkcKQKBVbYXQwdYJFehTbaH53YCuQ0F4SdLjtx/oAeAMH0YlLjaKPIjGXMeBLAxHj5iq1uD7A7dM537VJyDCwA2vJPm5m2hKTHr77t9B+EhjTpw2Nk5Z1lVCET8D/mZ47lvyNTYsG7LMA1eooPdZnhks42ynPb9FXv02H0lmOwW2
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,100 +135,55 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-kernel_migrate_pages() has a time-of-check-to-time-of-use (TOCTOU)
-race between its permission checks and the actual page migration.
+This RFC series prevents hibernation from selecting non-persistent
+block devices such as zram and brd as the hibernation image target. It
+is based on akpm/mm-new (14b95caa9960).
 
-At check time, the function validates ptrace_may_access() and
-security_task_movememory() against the target task's current
-credentials, dumpable state and mm.  At use time, it calls
-get_task_mm() and passes the resulting mm to do_migrate_pages().
-These operations are not serialized against exec, which holds
-task->signal->exec_update_lock while replacing task->mm and committing
-new credentials.
+Currently, find_first_swap() and __find_hibernation_swap_type() accept
+any active swap area with a non-NULL sis->bdev. If a RAM-backed block
+device such as zram is active before a persistent swap device (or is the
+only active swap device), hibernation writes the snapshot image into
+RAM. The write can fail under memory pressure, or finish and lose the
+image after power off.
 
-The target task can therefore execute a setuid (or file-capability)
-binary in the window between the checks and get_task_mm().  The checks
-observe the old unprivileged task, while do_migrate_pages() operates on
-the new privileged address space.  This lets an unprivileged caller
-migrate pages of a more privileged process, violating the access
-control established by the checks.
+- Patch 1 adds BLK_FEAT_NON_PERSISTENT and bdev_non_persistent() in the
+  block layer, inherits it across stacked devices, and sets it on zram,
+  brd, and null_blk.
+- Patch 2 skips bdev_non_persistent() swap areas in find_first_swap()
+  and __find_hibernation_swap_type(). Active zram swap devices remain
+  usable as normal swap while hibernation targets a persistent swap
+  device.
 
-Close the TOCTOU window by taking exec_update_lock for reading around
-the permission checks and get_task_mm(), matching find_mm_struct()
-after commit 13f77972b94c ("mm/migrate: find_mm_struct: fix race
-between security checks and suid exec").  The mm reference returned by
-get_task_mm() pins the checked address space, so the lock can be dropped
-before do_migrate_pages().
+Tested in QEMU with zram, brd, and virtio-blk (/dev/vda):
+- zram only: automatic test_resume and SNAPSHOT_SET_SWAP_AREA both fail
+  cleanly with -ENODEV.
+- zram before /dev/vda: automatic test_resume skips zram0 (zram0 mm_stat
+  unchanged) and writes/restores the image on /dev/vda.
+- zram before /dev/vda: SNAPSHOT_SET_SWAP_AREA on /dev/vda succeeds.
+- brd (/dev/ram0) only: automatic test_resume fails cleanly with
+  -ENODEV.
 
-Fixes: 39743889aaf7 ("[PATCH] Swap Migration V5: sys_migrate_pages interface")
-Signed-off-by: Syh-Xiong <1850029304@qq.com>
----
- mm/mempolicy.c | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+Feedback is especially welcome on:
+1. Whether BLK_FEAT_NON_PERSISTENT is the right block-layer abstraction
+   for devices that lose data across power loss.
+2. Whether explicit resume=/SNAPSHOT_SET_SWAP_AREA selection should also
+   reject non-persistent devices, or only automatic find_first_swap()
+   should skip them (e.g., for test_resume).
 
-diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index ffe4e45cc97d..5c7be897bf9e 100644
---- a/mm/mempolicy.c
-+++ b/mm/mempolicy.c
-@@ -1918,36 +1918,41 @@ static int kernel_migrate_pages(pid_t pid, unsigned long maxnode,
- 		goto out;
- 	}
- 	get_task_struct(task);
-+	rcu_read_unlock();
- 
- 	err = -EINVAL;
- 
-+	if (down_read_killable(&task->signal->exec_update_lock)) {
-+		err = -EINTR;
-+		goto out_put;
-+	}
-+
- 	/*
- 	 * Check if this process has the right to modify the specified process.
- 	 * Use the regular "ptrace_may_access()" checks.
- 	 */
- 	if (!ptrace_may_access(task, PTRACE_MODE_READ_REALCREDS)) {
--		rcu_read_unlock();
- 		err = -EPERM;
--		goto out_put;
-+		goto out_unlock;
- 	}
--	rcu_read_unlock();
- 
- 	task_nodes = cpuset_mems_allowed(task);
- 	/* Is the user allowed to access the target nodes? */
- 	if (!nodes_subset(*new, task_nodes) && !capable(CAP_SYS_NICE)) {
- 		err = -EPERM;
--		goto out_put;
-+		goto out_unlock;
- 	}
- 
- 	task_nodes = cpuset_mems_allowed(current);
- 	if (!nodes_and(*new, *new, task_nodes))
--		goto out_put;
-+		goto out_unlock;
- 
- 	err = security_task_movememory(task);
- 	if (err)
--		goto out_put;
-+		goto out_unlock;
- 
- 	mm = get_task_mm(task);
-+	up_read(&task->signal->exec_update_lock);
- 	put_task_struct(task);
- 
- 	if (!mm) {
-@@ -1964,6 +1969,9 @@ static int kernel_migrate_pages(pid_t pid, unsigned long maxnode,
- 
- 	return err;
- 
-+out_unlock:
-+	up_read(&task->signal->exec_update_lock);
-+
- out_put:
- 	put_task_struct(task);
- 	goto out;
+Jianyue Wu (2):
+  block: add BLK_FEAT_NON_PERSISTENT feature flag
+  mm/swap: skip non-persistent block devices for hibernation
+
+ drivers/block/brd.c           |  3 ++-
+ drivers/block/null_blk/main.c |  1 +
+ drivers/block/zram/zram_drv.c |  3 ++-
+ include/linux/blkdev.h        | 10 +++++++++-
+ mm/swapfile.c                 |  6 ++++--
+ 5 files changed, 18 insertions(+), 5 deletions(-)
+
+
+base-commit: 14b95caa99603d7d1c5554485075c7363a5d50f8
 -- 
-2.34.1
+2.43.0
 
 
