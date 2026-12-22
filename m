@@ -1,90 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 963AF606A33D
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 20:32:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 24658606A33D
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 20:36:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OrCNo7sy
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=s7zUcQ2j
 Received: by kanga.kvack.org (Postfix)
-	id 0ACAA6B00EF; Tue, 22 Dec 2026 15:32:05 -0500 (EST)
+	id 21F426B05B2; Tue, 22 Dec 2026 15:36:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 05DA46B05B0; Tue, 22 Dec 2026 15:32:05 -0500 (EST)
+	id 1EF266B05B3; Tue, 22 Dec 2026 15:36:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EB57C6B05B1; Tue, 22 Dec 2026 15:32:04 -0500 (EST)
+	id 12C276B05B4; Tue, 22 Dec 2026 15:36:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 8D2C96B00EF
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 15:32:04 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id EEF7B1A0462
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 20:32:03 +0000 (UTC)
-X-FDA: 85572765726.15.3913672
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 46954C0015
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 20:32:02 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OrCNo7sy;
-	spf=pass (imf22.hostedemail.com: domain of tj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id EAE0E6B05B2
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 15:36:55 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 6E1B61A045D
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 20:36:55 +0000 (UTC)
+X-FDA: 85572777990.18.1F28E3F
+Received: from mta1.migadu.com (out-147.mta1.migadu.com [95.215.58.147])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 4C229100013
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 20:36:53 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=s7zUcQ2j;
+	spf=pass (imf14.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.147 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797971522;
-	b=5/V2hz2e4joRcDmebvcrtEYHNiqhol7HW9CUAebMKvkXR9ycAq+xlm+lDKBXPD70bgDeyL
-	FRtCrcSFil0M9iBSjtgy/1I9L3SF5GEBwEJlzOfPdTOfIxthS4uMVsJ4Qa7U8MuNVQCVp6
-	J4gmEhRjs/YYl9713+fHLjGo11YtpyU=
+	t=1797971813;
+	b=EQI5exKxriCMVUcFZ0A544IcSDSmj1hphD6g+8ttteED9HQjeRLWwDyF9ETRYL88KGRelx
+	K7X5MJikEAfllzFvQQndBkYLJPtwghLblveDyR5ayefPInli62/GTBBq47vGp5fQREbfIn
+	SnLLxYWIIQep52PAfsg5w8qM/RtjvC0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797971522;
+	s=arc-20220608; t=1797971813;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=D/3vh9rNDvfTEqMmxsX9FaIVqORcuFRoNn+nbx1gIf8=;
-	b=pjQNP4ERxosPEejLVLmwv38bhiEP1PgOcyZMsD4aC9POTV7iSI0spX/Tj/uqdKFlVTK8cx
-	llbjxVhHJmCNK1et6jJN0tTbadm7r3QtyrlCkshgJkY8yVzDQ6QznpoYWal+52PuTFHFwa
-	0l4spGpSAJ2Dhs9cKkABdEN/Jy3cSPU=
+	bh=X0/HGGwvEY4OMJZvV0aXVtQ5pZYdFXSbRH/s0R5apNo=;
+	b=5TVIavlyO04XBMu+ri6Sm1vgM3xkh9ijOYnZVwNdSWEtz2SWYQkEmd+83kh3BhtTMFNXxr
+	WQsLb/zFP0DT3SRBU0FRQVd8BE2aW/K44A2N33kowcnF63VOjsdwk2WvK8K+ImEtIPWIQb
+	6KRHUitzX/ey6ncq06mQ5UvAtxpj+7Y=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OrCNo7sy;
-	spf=pass (imf22.hostedemail.com: domain of tj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D62DE60D72;
-	Tue, 22 Dec 2026 20:32:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 608251F000DA;
-	Tue, 22 Dec 2026 20:32:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797971520;
-	bh=D/3vh9rNDvfTEqMmxsX9FaIVqORcuFRoNn+nbx1gIf8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=OrCNo7syOwrU0vdHkvxL+m50HJwpTFniEP14Uf+pp91WFnF/Hyfmq072etAc6AOd9
-	 Il49ea/WRW4lFKS73z/K8YctFt/xZoEH+hBqLvT9zTh083zdksN7hszs0ufv+xPYZG
-	 09fv/Rufj75BsVoECgqhoLlyyjN31YCeiyHbDIAynysKTHo4VeyRG17Xl5kymn8htX
-	 +cRxHRY52bzj1VctxZ9FCPmEmvMv8yaBNDIGDys5iGODOakyPeL4jnL27xfB+18EDG
-	 3uoBaUjgMvCDdj7jnQCFEpwwR09dRtSdfKpkSI8t9tGZZ8CY1evP/ZPkcAvseIeyGB
-	 l1djnST+9xDIA==
-Date: Tue, 22 Dec 2026 10:31:59 -1000
-Message-ID: <e151448509b02bacf3661be14d6539cf@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, Christian Brauner <brauner@kernel.org>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, Jan Kara <jack@suse.cz>, Matthew Wilcox <willy@infradead.org>, David Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Zi Yan <ziy@nvidia.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, linux-btrfs@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 0/7] memcg: effective high limit that avoids isolation issues
-In-Reply-To: <20261122024737.2741569-1-shakeel.butt@linux.dev>
+	imf14.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=s7zUcQ2j;
+	spf=pass (imf14.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.147 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=iGeDVXVyCCcB0Fy1cXx63iNfZ/W4VueDk5MrMNX3/0w=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797971811; v=1; x=1798576611;
+ b=s7zUcQ2jko26NwfDXDtpj82AaYEl1r2pAEWNizesQxHubvtMATdB5ysPQmKA2YtL2xkSsxoZ
+ BlJd6pdfwK9rMY+3EAQ+xUZUeo8yrp+qJQELNFK70tvTdB76VUkYdM4f5zSlCPndpEbLUXQ02sj
+ H0fcy2ofu6W+k60PfusfOcX0=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id baada39a516de9ef;
+	Tue, 22 Dec 2026 20:36:51 +0000
+X-Mizu-Trace-ID: baada39a516de9ef
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 22 Dec 2026 12:36:49 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Tejun Heo <tj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Christoph Hellwig <hch@lst.de>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, Jan Kara <jack@suse.cz>, 
+	Matthew Wilcox <willy@infradead.org>, David Hildenbrand <david@kernel.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Nico Pache <nico.pache@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-btrfs@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 3/7] mm, fs: handle memory.high overage in buffered
+ reads and writes
+Message-ID: <ayrfO7WGWGidWwcB@linux.dev>
 References: <20261122024737.2741569-1-shakeel.butt@linux.dev>
+ <20261122024737.2741569-4-shakeel.butt@linux.dev>
+ <20261202-entgleisen-erlitt-seelenruhig-b2b94243cd9b@brauner>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: mccwipk7zbr7r91pdce35aem1d93opo5
+Content-Disposition: inline
+In-Reply-To: <20261202-entgleisen-erlitt-seelenruhig-b2b94243cd9b@brauner>
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 4C229100013
 X-Rspam-User:
-X-Rspamd-Queue-Id: 46954C0015
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Stat-Signature: ihcnjst1ez9eth3ssazejugnarnpmhjc
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797971522-853390
-X-HE-Meta: U2FsdGVkX1+hwvi2tIvN3QomYKQ8o7AGzgQrkavu1o3hFY8hAADlle1QDNWlJmpssNrA3fvcYlTbJKS8zWUrHvkCtH/5r7A0QAmqjTNcurqURC1l8HPP1ZWSGArMqeHYC1z6fPjQXenWQC3CXUlc708FjyGdvcaYh9BmqFg8bSJRlJQSh3Wxdnkcd5KECQi5eUaT6dIidM8jX1XtIiL0MbCxHIZIJiaX+pvtGMEy+eAh7BdRn0WAN4xeuVZYGtqjW90/6Hh162M9cBU9SNrIPPxpddMePA9B/zXkEMMFG9Mk6bf2+P80uVk/mT3d3UTfc2AWhW5IekPFxvh//D7HLm9H3l/w5MOBffQQuanvlYZ9h126h8KDi0gd9CihUuPqMIW1ICdSqFCqgIAIYOlgYP3LxiRSKzKiswO76/M/dSmhccWo9V8T3hZjPXjngqfS2ud7YTDydZiKXOGK5B4QVFjAmHs3kmwLFQaQg3to3imtb1kdOQBKFu2xPHHWpj40pmP/gfE3rfWuhNLH4rMm57vCMsS9sVE6sy2lkAFlAHUhK219JNj5jnbP8aagy5O+3WXpRtx5Hfx57GHpKb3gNRYRQGau4i2n1bgxZtJnGcJ5RfBTUy/tEuCwVavZ/VNgmAuHZP0Efu4yzD3BXfEYYXLTrCMOjHt4Q6Z/8KaGBpgjgOi5U+6FevcBbP7n8Piz+Dvt3cRJx6rWuVFrY7elRznx/WUcHsldJLMqS0Pt3289whcLYfc28zdCf7bSP/twwKNBNo8wrOrpYqF0CY5DEbXX3pFF9omCG62uhHhcOdhr3ss54CUFQ/kOVVhd9rmNRwGShHXnh8CSUQaJvMwxcmmoizuz9IsA8jshknjaGtd1YfTcP9MZFDnl8UIcuWZsy2XlcatCdI4YqhcF1lgvJZceIenXrcSCTlkXTzPgEe/SziK7fbIr+5EEYZXul5v8T0TV3BwqVEHoW4Cw/MC
- iQ7ZMqVp
- 3ImFyPjOS2KRZU6Ajop06Tr1U0o52VyKRB1zEe/a+0O/J1UWGLwW8pOgofq3Ui6fhsAikCvkvkSlgTIyk+/qFxNnn0e+Qa+eU+65GtH0LnU+Hoz+PCdliUMJsh+L0qO2TVb3RKK24hYZ9GGUooZACOqwGFhfN5y7obofnNsT1aY8+R4vVtpX5tdS1v8BK02HJsBDPMcIpDVA66z1NEbqXDYkRdZbA/II8ujO2HbZ+cbS+i+HQyJidWsiOvZjSUkyoMDr4ckGh4Ezcj+XPa0lEV6dLyxH40VTCZwfnOgnIqkz8Y2eDdqVmrmYMfLSmcK/gF/sZgrvrJArjR75yqorsz9BLQHM7XSdIl/AnnLSfkGtXJQrtTHEDzL4tg5CGVz+2UemEUJAewUVC3ri1i8xKLRek5uMXME49to08R4ajtjBO8nRalh62XnQAWHfVW9GtTtR9RTTPsReY6ImRFdmD9Alh/ALYqJEgzvxt
+X-HE-Tag: 1797971813-953834
+X-HE-Meta: U2FsdGVkX19vyy7Z7ylVwVV84CiX5wum0u67EFKqhYRc1hDNONAhutdcfgu1v83irGpLwcMvEkpLLqsbxSDmhF3g3BwReYOQWmz64Zg6fZTiMRgFaSUOTMn1EtGHcQqTnMfR+Q5U9bbeS2T2o4bbLNDQ6JYCdC4pmJv0LiX33qyqXNNsdIB+Nm0m5gcvQx2k2KxiiagYulr60gWbBANkpobbPo0b1/BsOJkdItmhBbzCUAmJ/wRFfmlU2J8bd2FTFVgLmJLWSYDf9CVczBXcp5jhJ2Ihj0wkyOxZ7S1jkAO4qLtNRdd1x7e5n1BOCWOEXgmwz2i0MwYR0HD1XBzGFqsk4VWxMPfbqhAl4PskfA6vq5pXBCtNgJ9Neo+Kjas5l9cQmM2I4/3e81uVYyXBipd/YACrnp8lqx23rQNiT7+uzqBx0Bt3gy2ffn4zHIqlO0dZt8FTYlrIV/RN/5N7M6/TGQP81dL/ScUZ/CQF9E5jBgUiKRV6z7TfquHujEYWeXqNFpTocWHZTOMKu+0EWtzcOn6BvdzEoX6fInH68yhT995QpKDcDiFPr6LbIDVWbpwOoMFbj66NYE/u+fh2DUb5vw2q6/bzIRaMac2Pesr/teRi0trq6MsM1yqGwNH9A4k1RgYVgPYeBliJbquOqrHjF9DKHcUKwVoNjO2hRAxkOSzi3fN0D7pzZJWbuU3lssJd4zxj1t8A87QxugAxm/cBh9xXV7KLDXA6T42BxoQG1xdvAs04XzFK8WW3zrLT32IPPkplOemXMTIZnO3vHux6GdsJoFcKgYZJlf8fOxPqDE2wA/FPMx7jqahZsF3DGeGX43YIfYiasKe+Bc+QNKrJvWpdKxqyPPPIgjGJt4YiDsEKuFVD6E6b56+npI/2LwSOVA4GTXCBkgvYQke+cLogM35ntjDJTaUG5vE2SjbP/xRoIK4xb2vsZLH4+ZibZesWYW6AErGOjBHmrIh
+ 38EvTmpa
+ gyqRDg9Xr6nWMMxDOEL+GKbWN5Q9QeR5W5m+ypzTlXad3Vuu04hSjaz6BZQ8fAWPUSMm/H8aC9zwiupwy/mKpgMKZTv7jgo/T+t4iZ8pawL3vFZlFP2k2Zo2S+Mi7etc2xdTn+BQDJYpJlE/wnUKxaSGXP7KuR+7q30JvSaqHgeP6aVOQlkp6T859kSj8JItOBTIGO2QAXT93zzhJB1j7jEaZ5D8csQubvJkuGIZvAPnaCXpVZLxTW55gYq+J930Tlac3vfP91fluEKzmuThAhc/CYuh3Ps31UzS35WOYqkq1UGnM77Iy6nSPBGcUroCLje0eoEkh5WdPhainI0TCsmxj67t4wUtfr2OUDadiRviuNxwQWMPDBHDiAEDixjYNsRx1wH8KRTwpXZe9OAlMVBxB2zyf7R3OmvW+wguDqk8DiTXsq2V9xcwtY7thjjMSqHsqjjjOEeKO9nCB6vN+8eR7dm9A206l3z2h6PFC5pREFiAsLhbhfaaZEGsTG22/DI0Y
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -93,23 +103,19 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello, Shakeel.
+On Wed, Dec 02, 2026 at 10:46:23AM +0100, Christian Brauner wrote:
+> On Sat, Nov 21, 2026 at 06:47:33PM -0800, Shakeel Butt wrote:
+> > Writers hold the inode's i_rwsem there, and dirty throttling already
+> > sleeps under it.
+> > +		/*
+> > +		 * A large write can charge a lot before the task returns to
+> > +		 * userspace. Handle memory.high overage here too.
+> > +		 */
+> > +		if (!(iter->flags & IOMAP_NOWAIT))
+> > +			mem_cgroup_over_high_throttle(high_gfp);
+> 
+> Seems fine to me. Christoph should take a look though.
 
-On Sat, Nov 21, 2026 at 06:47:30PM -0800, Shakeel Butt wrote:
-> This series is a first step in rethinking the memcg high limit around
-> isolation. It makes memory.high enforcement asynchronous (to
-> allocation and charging) again and keeps it effective for large calls.
-> The task handles the overage on return to userspace, and also inside
-> the operations that can charge a lot in one call, where it holds no
-> locks or only the locks of the file it works on:
-
-I generally agree with the design. I'm not too familiar with the mm and fs
-code that the hooks go into, so please read this with that in mind. Note
-that sashiko found an issue in the filemap_read() hook in 3/7, which looks
-valid AFAICS.
-
-Thanks.
-
---
-tejun
+Thanks for taking a look. I will CC Christoph in next non-RFC version after the
+rc1 is tagged.
 
