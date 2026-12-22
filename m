@@ -1,91 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9750A606A31A
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 07:06:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D19A4606A336
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 07:11:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B90IVoiz
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SZiz+byW
 Received: by kanga.kvack.org (Postfix)
-	id ABA1E6B05B2; Tue, 22 Dec 2026 02:06:27 -0500 (EST)
+	id EBBD46B05B4; Tue, 22 Dec 2026 02:11:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A438C6B05B3; Tue, 22 Dec 2026 02:06:27 -0500 (EST)
+	id E6D586B05B5; Tue, 22 Dec 2026 02:11:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 90B316B05B4; Tue, 22 Dec 2026 02:06:27 -0500 (EST)
+	id D5C1C6B05B6; Tue, 22 Dec 2026 02:11:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 65D366B05B2
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 02:06:27 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id C38C4140214
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 07:06:26 +0000 (UTC)
-X-FDA: 85570735572.01.4A0E268
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 253AF180010
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 07:06:24 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=B90IVoiz;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id AA6386B05B4
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 02:11:16 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 30C4C12158A
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 07:11:16 +0000 (UTC)
+X-FDA: 85570747752.07.4C0FB80
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 6059F2000E
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 07:11:14 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=SZiz+byW;
+	spf=pass (imf03.hostedemail.com: domain of kazuruuni@gmail.com designates 74.125.82.181 as permitted sender) smtp.mailfrom=kazuruuni@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797923185;
-	b=Py4hSm8FCTsJO916T9B4m7pD4Znefaw2K1PvC/8uqG0IWa4P9nPtM0imIlL2Y1qR5K4umL
-	r1Cui1+JFHbDiZWu1Os1JtVDxCms/+ctM4etHdUw6EYrYfPR35q4p9dWT75degUfFwi4KL
-	ZpDZa//7odDjkt0TxXoWCGy2PYxXFrw=
+	t=1797923474;
+	b=Z3YIeS6R+AWAmZ0Ulr5SxnUopJtkY/UQLI6cLGmOkpPs+DuEG95wImhwznK0W+GV6mkwi5
+	v7zIXF3bern6iRp9PNRES//Ng/Pj4c7MKMxKs+kxeRW52nHhxxbTk4F0rhFn1NmMG0LGpP
+	MMzFCdJ4OXVDsLPYs/O0wpdkijIRNXo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797923185;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1797923474;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+Lz9u0KjGi/z0SsrtsJhpQgBEDtCcVsL+l2UtBEmPm8=;
-	b=c9NCW6yE+FN5yTD/3g3AYqDRxPkwgB9n7OfZyVUN6ENUugb+i8gbuBS/fbk2e+F6udVHJr
-	mlJdpsMBw+sjv6BMQwdaOVrTTzX0UPBmnq+3YjEVCDkl6sF+uR2e8Q3ezvBrXHQ14paGbU
-	zgxmZ5+dHFdMR8E29LfKbpmF8YyFo7A=
+	bh=R/Qf6mL8vxZ9oN1hZtaJf28flPschXQxvK4pylfgVcw=;
+	b=s9erDip96TuUyAnesfIelMBkcTIt+GBVgXzsZxUa0xvcIL5LaTMee+GSw0YaTfxYRg4FLZ
+	Mh49SXWB9CHCXfyCfslGmkvzIJlM/Zr0WJL8dLOJcgpKlERodwsQ35eOSIeFLsu6+87B/D
+	2Nmxl/vYnzSnNOTSxKnxBmFSdXcMUAI=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=B90IVoiz;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 82CA5600F2;
-	Tue, 22 Dec 2026 07:06:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A238E1F000D9;
-	Tue, 22 Dec 2026 07:06:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797923184;
-	bh=+Lz9u0KjGi/z0SsrtsJhpQgBEDtCcVsL+l2UtBEmPm8=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=B90IVoizAhq6SBxxAnb3Hb1dYTHq52NKTwbHkCTmJdp9ArLBsBVVJ/8xDBvAet7m9
-	 27o5OxfDWM4FCLAnYyUJ8mxl1cxuOpS6TesJZwbSalalQHu7J3oOONVX59r8BxfRJE
-	 TpTvTF3BUroKeGp8Ozi/ZQfhuvsNGJyN9XwqKhkkuPpGkPWiqvMKYHjN21Mm+S3Jif
-	 100Vhl2uiOAfyBux9vGupYF0fz6vdlw6XwfBZCc7QroVh3O1QJQLwJ2fzflXgpGBU8
-	 NMpbHJ5ogaaT213+EQIg+u/JJI1pu+fUI+QIY0j+AZnDXG5XPZRW9jJ3MUedZW8xI3
-	 +1XTF2Xmx34iw==
-Message-ID: <sashiko-outbox-283913@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] arm64: Add support for Syscall User Dispatch
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jinjie Ruan" <ruanjinjie@huawei.com>, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, kees@kernel.org, shuah@kernel.org, maz@kernel.org, thomas.weissschuh@linutronix.de, ebiggers@kernel.org, tglx@kernel.org, kmal@cock.li, yeoreum.yun@arm.com, linusw@kernel.org, linux-mm@kvack.org
-In-Reply-To: <20261221070607.1793569-2-ruanjinjie@huawei.com>
-References: <20261221070607.1793569-1-ruanjinjie@huawei.com>
- <20261221070607.1793569-2-ruanjinjie@huawei.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf03.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=SZiz+byW;
+	spf=pass (imf03.hostedemail.com: domain of kazuruuni@gmail.com designates 74.125.82.181 as permitted sender) smtp.mailfrom=kazuruuni@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38adaf3b69aso452806eec.0
+        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 23:11:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797923473; x=1798528273; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=R/Qf6mL8vxZ9oN1hZtaJf28flPschXQxvK4pylfgVcw=;
+        b=SZiz+byWy9HOIHuS3krhU9LQM2WQKQcR0N3BclRMTnF08+3Ot2G6bKKofSz2oiI+ug
+         8X3MVE3ObYVYa+q0b0xHj38NSllspq5wOEN6QgPrgALpygAtzgDfBCVQeyHFt8JLB9QF
+         ln5dh65mNCCbCqpza3H+F0aPjk8+ktay2wYnz9JePqkp9K0VcEo/1jn/V11Ww7bhpyvQ
+         mQuYdx3p+tOA8+qlNFaO2qoPO9/X9kyhPDNoAdvmXfOV8NkCUmGSSnpMDfikuU/VQFeL
+         FIdXy4/huX8dBo2ctmbJ1xe/8rygZ6Ue4BAyXZsR89syYLv08o/YFfbygwyfNHouw7VA
+         PkPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797923473; x=1798528273;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=R/Qf6mL8vxZ9oN1hZtaJf28flPschXQxvK4pylfgVcw=;
+        b=PTUmOKADCprCDRaVHvv0FoJLun22p14/+8WM3ozh9yaGvmKCE3UC7N0f4PZ+RVYMn+
+         VnBlQIhVR0vn1/Gm8cWMXovjWhmJNFscKvfGvWqVUOJYArdowOhiuHRezmF3Wsyb+SL4
+         FO9McHREu2sKuhUGTPTRk8t47GTF7zkTm8gc0DWuvQQy0jeNLI5IULkZaPD5tas9OZdJ
+         Y8WLmn2tQG8eCJO0CYGRJXwjjpbQ0iBndTg26R97o7MScMi0UUpTH6N/poealojM1zit
+         xjhSzCiAxLEE5A+vtPLHgMgS+YxLj5CbzgjfeTtX+mJ9Bg8XFW9TS4XsVX+RqdYo3Vub
+         X7Dg==
+X-Forwarded-Encrypted: i=1; AL+hErEIUz6FZjDOLiUl9qbT0207BjBrPurBHeZLvlMrp82nFF8+QaUukIfSvtNrIneZnci9b4/O+zdDoQ==@kvack.org
+X-Gm-Message-State: AB4q+uHiwLJKZN306P6pikjdAun6SP2VGsL8W5LKpH3OgqcY6vFTZq5M
+	X6TxKRpa6NNldMvw2MqaTG9plztOFt6LUh3udhtEyEv5+s4lyVsD+psE
+X-Gm-Gg: AZFdTZfANvKHat5zJ70l4iqa8bmVN7qM4nzz1DEyY6PN7fjmVRhaaYrOrTWILxU3/IA
+	oSVKXMeVExZPthfUBtSXr37Kj3gJk0o1ksg8MhywjECY6BtA+Z5KhV1bEMyRZVgvAgQErpzMxde
+	asaFLbNL5n0hEKOECMIeDqoobkS+K82N+poawUxxun5uuIKyGlQ6HZqIRpUnjh0smjXDLkFwyYn
+	kbpZ7uWl0XgAqbftlmllT34uK+XGOZg2G6kBfE3GB2Rru+wtJfMHM0HLkAhHkU95OfpO/o0EwlN
+	Xm6RdewfqWQ9VfaP2RT0j+Uf7bxNqTl5cQT4aXV/Dh8nx3ROCi2fogEXlTD0xF79B29hHuZ8Xpz
+	pvWriuVf2Q6ZWoQDvZF79uClpHvfarrHOQqdQVt5mSKhcynb/xN4AhraKTE8rCBPQa1FZdfEFHH
+	BWe9BBHCatpU5wEb+PMm8R0nW4Z3Pt1t4s8T0oG3CAqCn0FCOE90QS4K7PPQRrMHXqGjRLUXxbB
+	BHxtRBaHp0rlxLaF64VzuZHxUodTI8O6EWsZZWR6bgJbvGQnNz3NFpKWdrSC3wRYhK8S0gz2zBD
+	Gvizh8LrFx6ki1VMPokRTefOEVyHM0KndROpfPwnCu/zFMtZRW8+d9/OcBDhl8BLe4+gwhqo0M/
+	xmPpeSw4ZFFC8HSm6QUC48NRHC7otdv5S4ZIEzhBa0J1vdNLItoGwl3tll27DQywTpmf4YFEf
+X-Received: by 2002:a05:7300:504:b0:379:f7aa:1013 with SMTP id 5a478bee46e88-38b182a901cmr1628175eec.15.1797923472985;
+        Mon, 21 Dec 2026 23:11:12 -0800 (PST)
+Received: from Developer ([102.70.111.57])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm36000863c88.11.2026.12.21.23.11.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 23:11:12 -0800 (PST)
+From: Seke Kazuru <kazuruuni@gmail.com>
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	Alexander Graf <graf@amazon.com>,
+	Chen Pei <cp0613@linux.alibaba.com>,
+	kexec@lists.infradead.org,
+	linux-mm@kvack.org,
+	devicetree@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] kho: restore the linux,kho-scratch device tree property name
+Date: Tue, 22 Dec 2026 09:10:54 +0200
+Message-ID: <20261222071055.597-1-kazuruuni@gmail.com>
+X-Mailer: git-send-email 2.51.0.windows.1
+In-Reply-To: <ayesLWYsZz_OB3H1@kernel.org>
+References: <20261216102159.1434-1-kazuruuni@gmail.com> <CAL_Jsq+3MBrU14r+Zr1XvvqHc_0nSR-+sAPWCQ0q-7xree9L2w@mail.gmail.com> <CAJATrkyeXgE3Ghqv381xzv-Sj846pB9eet=b7YF_m0eyB0Pf9A@mail.gmail.com> <ayesLWYsZz_OB3H1@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 07:06:23 +0000
-X-Rspamd-Queue-Id: 253AF180010
-X-Stat-Signature: b1t1z8wmwn7wmrrhynw6rhonmwj3mphn
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: q59xd55au14kyxccofi5tww9hgs9yrgk
 X-Rspam-User:
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797923184-402777
-X-HE-Meta: U2FsdGVkX18ADfSCmX6ddc+eBw1Ksd6yakUctbtCCO6M6PAkQG7mKmobM9CJ/q82eaGEsoizDfiQJp2PTYLkqEhx5/8+gc4+nescIOnxFT434koQaykyuwxWIWHw9slu8tgs/LbWuAiVladaOXXltASETyDGSnm7o5Yw85octj4DjZSHAHYAgBCo7PL8BVq4lWCdMULNQ/JtjFM2rC50eBwht7oiE9qOlLgilUJHE6ewTrdcNaE0G+hBrPPAN74qXDnLYToy9gpJCAxXm9udyZo+bkT7TBvmxm0YS6NyJLvEXVHHCxmbpzyVI6Rvf9SK3TGXGbyQO44inANL+bUJ5ZzcsSptLkwDbqHAbB+U80Eoc5j3HDHWCC3JaE39RZ+zWEvPF2VnPWIlomjQCFgqQ+ChhpUfXkekHC6hATAwMlDQqSWX/kPIfZVh+jhrm0HI36bpys64Lx/3O+xEBdUI11g4FiJDV3F4BuOPM9MhulVePvDLJB29OeEnJKs8yKixq4Kgp+KLjT3F4DJgyRgMneJ0/rCZLft7Bcx2sH7uSrUy5c44o+ecWzsd3ZQrXF2E2FsWQiKN/oMhZchSJVIrOi0NfavIbY97INyyD7yjZDuefHx7ln194MG90pAa4XmG7RLK47gB4VklnR4u8Iqy5OrDxd6msH1Fcx8Pz4ZikQ3qquGs+71tFdA63iHSxveBFN+lq0liaNIcgKikoLn7plFNrcu1dDbPg8bt/v4QAg3nkPwlBWkW6O4ErQq6fqqpMoEpWJ/gfZsfDxDaelX5Phqtez+h3NY+7O4IjWCIHVSUZyYwcpNQRrHxcOdG0hWuop05Nos0qJ0vKsy0UnxUD9fVsWPmHcNQnRLVI3uOcbYJzB02BjZ/cu6N8zoPTVY8tvejEyVK64wfNKdr8vl33m4ieL2TKW6qm/9roBA672nzDwsUzqp2W4r4G2PFsgX98732jOrthJUAJqHITnb
- UpIbAUeA
- jhmV7uP4R/cUyizwO41/d8KJBsgcAYH3Fd2AeGphf/9ttYjH4xZyiRhFNQvuahLYZ+WR291fGWlyuSc1xGswvKXxV1TCStZ5H+BqDrmIW4oNlU+9JZ/ASW3l0UvMk2qOMnZhZ1r/ISm61jSmIigyWVSNm5cN9OyJbBhB0pRFxXe4frZHRJ9ddBymSeafjdq44vcwH7nU5QZUWUlNHQ5qOYnDyhqJYrprqWJQw/qBH5Vo4RJfpMkcmUg4ofcDfi4/c21fb97PmbnnFY+aH6RSsWJ2fWFhVh5PodHihPDXu55NGevryl2vfmXPyJCbPbDAcGldUAIcduw2I9sbEwrIXCErnvfNOE3SohuYq23xOJ7YX+7RFiuDyga4vvLI3pvTWFc2J1LxesEJk1n2TfZXaREHTcMY7GAA3cc1uFIGch+lowvVq8P16CfXmBvbQbbm5DXmOBNffo3fDwKqziek9/hxAkuFlb4d/U0RLnINztZetA0QDYhE8rsEOPFBQ6ek21nvvPm7rnbiAPV9pc+Kcw7RnNCbuybBfQgW9Ms36CPt5NFM9q+09f19M/uY2V2iyjtf46CejXGQLlv+57SGY2D2t9817q7SaS0toxhrCA+MTvDG68t1cybDMvcOMvey6687ZA7q8rfb2f8lgY5xHS8BaxPSZ8thuKbgsrM2zo1ao9hnHu0N+pEB8OnK0HpuC+j70VQASJISjoHKn3YhnCWFD7493yhqX9cRPx1VVnR5nNvb72zCmBdrK4Sw1gW3o/IKIxwgWwcRYw9k=
+X-Rspamd-Queue-Id: 6059F2000E
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797923474-98697
+X-HE-Meta: U2FsdGVkX1+6NXwinKYiaChCwoQ2A8DTt8Qlmu6eSWIasB7hU9eIpSK4afkuEEsljz/cMpUM8zxeYCj8Ul7aPZNvTS6i9htZeoP8PD+BAlT3h14geBfTmrvhIj7XyrczmFC8unsBndnFZGs9ImUU6HPj2b56AEO6c5gyXxVKSFs4/Kw7u2Xhxv0x5LH14AUayThfOJbbGErAXYoVjNbnbq5lqeMsJXpJwuNeb/B6qea78pj84zzCBSFyXjWHqAFZ7he8DnotiqMtduv4g3S4xKoVD++Avr7DtduDJwnu9m3Z3r/qB1zfxVIBOyqGBbPmT+BiiBdUuK3Z7duArb/5EskRn2KDsoMXeXstrAcs5YWxer8ESOX6r1CGx54xjJqzom95Yxnf9/LSRPTH2dVFCXs8wEUPsvPe7GxukGiDW2oQ1paX6u7GrdIJ2JOARDIE3KACiQHSftvxXAQfK52NQxoCopstZx7YVwnHDLlXtkzVii6azpClvpVwMpOdv5iRMef7oDIOCV20JCdL6VNzVrTu92oy7Xp9FWIj0SCMEtX50nqdadhFKHRF0DbN3e/Mblnu5g3KJNOGiVfmGoATM9g8JfUMKGHvp1bC6+6N1e7RSxUNQ6z0rWdkkC1CKf7+6clQ8K+bUjyNLEImHNPnioXoIecm8VnCMZhKApFNdRA0WFa8vV6wsSsGnI85yQVMjRIHt2dqI+SiTBtprJtt8XJse9mSRf9d0EkBFynJi2R8h+LcOpGzKIaoArSDYrhMssu7kfLVL6Ihyklw+xxVZV7jIJoszzovq/1MqxFCewSRhkEFBX4IUXPVdXzausDaQN/uZTF1MoWtaYPCghpEeaiUUbagVuJMM4OWP9agmoNspPDwNCiJGDUwJLRrgWeXFTMnxlIov0kU09YO228c10Z5g6ywqzvhHZ8d+HzvCd93Afd3hShmLqELXAwmtHTfeFlqsqk1dLsSe59s+83
+ ukk2ORZC
+ EE/1VXqrMy/Wl7w2x6jy8hAFWchpo/dsOUv9UqrxbeXXf8M4t/nnwJUQizLTPKHWxYEUnODvULE/p3vOISDSmEQ83UBQoorZrMZCCwuAfnD1NtzZ/9jvvpl9hLFsbBQHPboy6NwEASw/UOHdWbkO2KUu8JH6JbUEk+TEUNmy147DnIWz/xiKFq8rJc0oiRY0d+3iixbjOvnMyUmPYR20Qzd1HxnD2m6Fwa00KG2Y7z7OyeMWrt+2DEZxCigAsiquhq4DkL/JkLGXLlqe2YRg3cq3BW3CSreQI9/UBmCV+CSV3JZyjLFZ2oXwaLXDEkeRYF7V8jzX7oIfAu0stChfSbPUkyau3//oEoFeoHarsCUe6nmS9mbL9vfTfBMNLJkUAEVv9zXKToivOmufK3kBHTNPNhgDc/VkX9RcJs53DWy56uAFZBZB3qIG5A350oITAQTJfAstd2HrzH9sj0E/kBRR6PsgbtZlUkseiTe8Y/pkjdNUuOBagRwDtZy2yFNdakJq10ypO8FnHcM158vYnO+HQCrSA8THtqGCAte0V2+3z4MhsANWnE9W2dipHLUBOgGYP5dFVsuD8Oeia3GQVnxCyrkqEyy0sEmN7ajbwK3SxNCFz2WJXNUOIpg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,145 +133,31 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] arm64: Syscall User Dispatch Kconfig unmet and syscall entry
-  unwired
-- [Medium] arm64: data race on vdso/sigpage in
-  arch_syscall_is_vdso_sigreturn()
-- [Medium] arm64: SUD untagged_addr() breaks MTE tag checks on selector
-- [Low] arm64: stale or NULL vdso/sigpage in
-  arch_syscall_is_vdso_sigreturn()
---
+Hi Mike,
 
-commit 4db315b9301cee5da72b4a1a843299f5b388aa1d
-Author: Jinjie Ruan <ruanjinjie@huawei.com>
+On Sun, Dec 20, 2026 at 12:21:33PM +0200, Mike Rapoport wrote:
+> Please don't top-post on the Linux kernel mailing lists.
 
-arm64: Add support for Syscall User Dispatch
+Sorry about that.
 
-This commit selects ARCH_SUPPORTS_SYSCALL_USER_DISPATCH on arm64 and
-implements arch_syscall_is_vdso_sigreturn() using a new
-VDSO_sigreturn_landing_pad symbol for native tasks and the sigpage range
-for compat tasks.
+> https://lore.kernel.org/kexec/20260811162642.3504565-1-pratyush@kernel.org/
 
-> diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-> index 9b08b2457a555..30129a47f77d0 100644
-> --- a/arch/arm64/Kconfig
-> +++ b/arch/arm64/Kconfig
-> @@ -87,6 +87,7 @@ config ARM64
->  	select ARCH_SUPPORTS_SCHED_SMT
->  	select ARCH_SUPPORTS_SCHED_CLUSTER
->  	select ARCH_SUPPORTS_SCHED_MC
-> +	select ARCH_SUPPORTS_SYSCALL_USER_DISPATCH
->  	select ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
->  	select ARCH_WANT_COMPAT_IPC_PARSE_VERSION if COMPAT
->  	select ARCH_WANT_DEFAULT_BPF_JIT
+Thanks.
 
-[Severity: High]
-Can CONFIG_SYSCALL_USER_DISPATCH ever be enabled on arm64 with this change?
+> The renaming series should have bumped compatibility string, that's the
+> only fix required.
 
-In arch/Kconfig, SYSCALL_USER_DISPATCH depends on GENERIC_ENTRY as well as
-ARCH_SUPPORTS_SYSCALL_USER_DISPATCH, while arm64 only selects
-GENERIC_IRQ_ENTRY.  kernel/entry/syscall_user_dispatch.c is therefore never
-built and prctl(PR_SET_SYSCALL_USER_DISPATCH) always returns -EINVAL.
+Agreed that the string should change. One thing on arm64: the
+compatible check is in kho_populate(), and early_init_dt_check_kho()
+returns before calling it when linux,kho-bootmem is missing. So with
+"kho-v5", an update from v7.3 on arm64 would still drop the handover
+with no message. On x86 the receiver would print "incompatible with
+'kho-v5'".
 
-Even with the Kconfig dependency met, arm64's syscall path in
-el0_svc_common() and syscall_trace_enter()/syscall_trace_exit() does not
-use generic syscall entry and never calls syscall_user_dispatch() or
-syscall_user_dispatch_clear_on_dispatch().
+Would a two-patch v2 be acceptable: bump KHO_FDT_COMPATIBLE to "kho-v5",
+and add a pr_warn() in early_init_dt_check_kho() when linux,kho-fdt is
+present without linux,kho-bootmem?
 
-[Severity: Medium]
-Does enabling SUD on arm64 break MTE tag checking on the selector pointer?
-
-syscall_user_dispatch() reads the selector with untagged_addr():
-
-kernel/entry/syscall_user_dispatch.c:syscall_user_dispatch() {
-	...
-	if (likely(sd->selector)) {
-		if (unlikely(get_user(state, untagged_addr(sd->selector)))) {
-			force_exit_sig(SIGSEGV);
-			return true;
-		}
-	...
-}
-
-On arm64, untagged_addr() zeroes the MTE logical tag in bits 59:56 before
-ldtrb runs, whereas access_ok() only untags for the range check and
-__get_user_error() preserves the tag.
-
-Under MTE synchronous or asymmetric mode, a non-zero-tagged PROT_MTE
-selector therefore hits a tag check fault in get_user() and kills the
-thread via SIGSEGV.  Conversely, a mismatched non-zero tag pointing to a
-tag-0 PROT_MTE granule silently bypasses tag checking.
-
-[ ... ]
-
-> diff --git a/arch/arm64/kernel/vdso.c b/arch/arm64/kernel/vdso.c
-> index 50596dab23f99..315f86fc902e2 100644
-> --- a/arch/arm64/kernel/vdso.c
-> +++ b/arch/arm64/kernel/vdso.c
-> @@ -342,3 +342,19 @@ int arch_setup_additional_pages(struct linux_binprm =
-*bprm, int uses_interp)
-> =20
->  	return ret;
->  }
-> +
-> +bool arch_syscall_is_vdso_sigreturn(struct pt_regs *regs)
-> +{
-> +	unsigned long landing_pad;
-> +
-> +#ifdef CONFIG_COMPAT
-> +	if (is_compat_task()) {
-> +		unsigned long sigpage =3D (unsigned long)current->mm->context.sigpage;
-> +
-> +		return regs->pc >=3D sigpage && regs->pc < (sigpage + PAGE_SIZE);
-> +	}
-> +#endif
-> +	landing_pad =3D (unsigned long)VDSO_SYMBOL(current->mm->context.vdso, s=
-igreturn_landing_pad);
-> +
-> +	return regs->pc =3D=3D landing_pad;
-> +}
-
-[Severity: Medium]
-Is there a data race on current->mm->context.sigpage and
-current->mm->context.vdso when another thread calls mremap()?
-
-vdso_mremap() and aarch32_sigpage_mremap() update those fields with plain
-stores under mmap_write_lock(mm), while arch_syscall_is_vdso_sigreturn()
-reads them locklessly without READ_ONCE().
-
-In the compat path, sigpage is compared twice, so the compiler can reload
-it between the two comparisons when a sibling thread moves [sigpage] from
-A to a higher address B (with A <=3D regs->pc < B + PAGE_SIZE):
-
-CPU0                                CPU1
-arch_syscall_is_vdso_sigreturn()
-  load sigpage (=3D A)
-  regs->pc >=3D A  (true)
-                                    mremap([sigpage])
-                                      aarch32_sigpage_mremap()
-                                        mm->context.sigpage =3D B
-  reload sigpage (=3D B)
-  regs->pc < B + PAGE_SIZE (true)   <-- false match, bypasses SUD
-
-Pairing WRITE_ONCE() in vdso_mremap() and aarch32_sigpage_mremap() with
-READ_ONCE() here (and using regs->pc - sigpage < PAGE_SIZE) would avoid
-both the data race and the reload tearing.
-
-[Severity: Low]
-What happens here if userspace unmaps [vdso] or [sigpage]?
-
-Neither aarch64_vdso_map nor aarch32_vdso_maps[AA32_MAP_SIGPAGE] has a
-.close callback, so with CONFIG_MSEAL_SYSTEM_MAPPINGS=3Dn (the default),
-munmap() leaves stale addresses in mm->context.vdso and sigpage.  New code
-mapped at that reclaimed address is then falsely exempted from SUD.
-
-If .close hooks clear those pointers to NULL on unmap, this function also
-needs NULL checks so sigpage =3D=3D 0 does not match [0, PAGE_SIZE) and
-vdso =3D=3D NULL does not match vdso_offset_sigreturn_landing_pad in page 0.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221070607.1793=
-569-1-ruanjinjie@huawei.com?part=3D1
+Thanks,
+Seke
 
