@@ -1,94 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F1B25606A31A
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 14:37:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 006CF606A31A
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 14:37:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yIklM7g1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IbLiuJlA
 Received: by kanga.kvack.org (Postfix)
-	id DBF046B05B4; Tue, 22 Dec 2026 09:37:30 -0500 (EST)
+	id 189D96B05B5; Tue, 22 Dec 2026 09:37:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D49416B05B5; Tue, 22 Dec 2026 09:37:30 -0500 (EST)
+	id 112CB6B05B6; Tue, 22 Dec 2026 09:37:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C37006B05B6; Tue, 22 Dec 2026 09:37:30 -0500 (EST)
+	id F1CB56B05B7; Tue, 22 Dec 2026 09:37:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 63A886B05B4
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 09:37:30 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id CE365A02D3
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 14:37:29 +0000 (UTC)
-X-FDA: 85571872218.01.73A9332
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 11A1F20012
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 14:37:27 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id CB2256B05B5
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 09:37:41 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 4F41D1201DA
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 14:37:41 +0000 (UTC)
+X-FDA: 85571872722.19.D0C4223
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 7527220012
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 14:37:39 +0000 (UTC)
 Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=yIklM7g1;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=IbLiuJlA;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf31.hostedemail.com: domain of tom.fw8687@gmail.com designates 74.125.82.179 as permitted sender) smtp.mailfrom=tom.fw8687@gmail.com
+	spf=pass (imf31.hostedemail.com: domain of tom.fw8687@gmail.com designates 74.125.82.169 as permitted sender) smtp.mailfrom=tom.fw8687@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797950248;
-	b=R+JBArwT2OSetGJGcP0+zlEJHk14Nc+b6mDYMJBgdR78VnhNFdUFcOAdGpVYjWvKfxsQsC
-	AsSwvJZL4JrsV7fRtXkEMrVhOQpV2TQDbqzJgfX04+RkEadAP3Oa8TfSYRFmqZIdaoVqBX
-	eFtAUFg5xE+8Q6kn7OHr3WiyK9P/Ork=
+	t=1797950259;
+	b=GhDugIum6wC6hjZt7zP3OunRZWo3A3/W5/UY4BUoKt25e8z7k5DoBOFul2biysplY9PqP1
+	ySr38hFuRGgotyp1DT+px5164AFREM2NJVRwm3AuyOJ+tTX378wUu6yK1cWnPG0iEFO7LU
+	LBdZ7pdPVEAvTB9xQ4ECyYLDNbNOX2M=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797950248;
+	s=arc-20220608; t=1797950259;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=eaejq0P9GaeNCH5/e7VnxywI2UdFciIJoK+kLu8xNKs=;
-	b=g3VQ31aXCQk9e+a3SxFoHf/l3k7vZiSoBPSC3E3Uo4Azg5qRiLmg5KcRHzrPFl6ynrITj3
-	rUSZ7ADUTZALDwIsiI0y4y/TzDqX2ChPfTGRf1MQ6hil3df4mEkuXTGYpAfIWzCQ4KC5Mo
-	YhLs9W9jWCxd0hVA1W2HE2wcWhcw83M=
+	bh=I5le9HWAWLkZKDIzCLBHBOxN+F74Zoex4owPx0y++C8=;
+	b=4U4oM4IUs+HJ7k/+pp0p7hnGa9auY5bPiJ8pAQVfy9kczAxUNe7CcPCv/N6hHI2RTfsy1p
+	IjXyAXaeDDxcemQSxuVlRAT3HqZ+zs2RcO6T55LbJ5sYhOgy4G6GXF8SFIbURDSP2KZFx8
+	068v8IcLRfPoDLL4JuqDNzb6OsfGLCc=
 ARC-Authentication-Results: i=1;
 	imf31.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=yIklM7g1;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=IbLiuJlA;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf31.hostedemail.com: domain of tom.fw8687@gmail.com designates 74.125.82.179 as permitted sender) smtp.mailfrom=tom.fw8687@gmail.com
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38d03109f4cso782054eec.0
-        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 06:37:27 -0800 (PST)
+	spf=pass (imf31.hostedemail.com: domain of tom.fw8687@gmail.com designates 74.125.82.169 as permitted sender) smtp.mailfrom=tom.fw8687@gmail.com
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38af265f23cso1411407eec.1
+        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 06:37:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797950247; x=1798555047; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1797950258; x=1798555058; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eaejq0P9GaeNCH5/e7VnxywI2UdFciIJoK+kLu8xNKs=;
-        b=yIklM7g1y0eRmCETc1ttQm0FV+VwEj2mbiETtrH6L7fZNXQQLTJ+qZuPMWW1FW0zMo
-         pNtZG6pxI2WMEmpJb4qS4x44REP1kK6Vft5Ix6i8bywa8ezNllBN0+gINaMFHwPVhfr5
-         Gp4PakZaK3PChZLsDjLd2v70JhH6E4MN4D5LnnuVAIRl5h++7395tsn4/myxBYWbhr5O
-         k0BOXloXRkf6IKaImHKYd09VpcBwuiq7yziR0l2E1r8lBKvmOBb9JgI1sy9/gZTwvyke
-         30UN1HzPxLlLiBnmD4GnjWRyLGzhEvblBG73ZAxuybhGy0IUpHXJ1UsvfL5PPSyMQ+D7
-         O9TA==
+        bh=I5le9HWAWLkZKDIzCLBHBOxN+F74Zoex4owPx0y++C8=;
+        b=IbLiuJlA2cdEh4Myo40yxJYBY7nEHDUcQAJ5QJvdoNYNiFEZCb03Codg5wsKKRoExx
+         XoPtafATTEbWUS06+fhhf5vT+u2/f/3LNolL51S1OhQrZk/Q9/O3oTWxnReLGMIcn4ep
+         bmAvvFXkuouJRtN8sqFIF0gTufvXxb4k4IvDZfezvd6fwh+MHHubGuS3LAkww09qYg5o
+         Z+f9IP844lJrH2tD7iS1gJW4TsXSocjrN8inRIbW31jpOWzddKx5QD8i69iYx4uvG3fE
+         bihrzrHjF8qw+aV0Lzb9ExV/WThPAgbckFEhaQKfq2Kb3cwwy1iufhjykd8YbgjppEey
+         zH9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797950247; x=1798555047;
+        d=1e100.net; s=20260707; t=1797950258; x=1798555058;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eaejq0P9GaeNCH5/e7VnxywI2UdFciIJoK+kLu8xNKs=;
-        b=ohDl+l73N6a5axPvOCSyMZNik81Yd5nicwdmaUVV62Nul5Gm51hS8/dSOEEl01OjrL
-         996gzT6X4LBqux7Uz0I4J2lSgHt1Wu6lEdCYwZ1S/LrSDyHCE8xVetf1i7dPqsvH0oxs
-         EjHGXIf5WgX4E2lquAY5NtFHJOntdp5/tswi+3M7Gqrph/uukI4yD+5Q4dstMN7ZX9Or
-         FenZkMsEqJTZn5ElK4Cjztm2RcB4+UvC0fsvMZyfk+UBSuxl/4qMnpRip29GFQ4SJ/FD
-         dx9azuSXXv3oqhkT4MhT3d+n28SauE4QeZeg7iTD32cCtlreCLIXcCqrqSMZpmk2uO0j
-         KNpg==
-X-Forwarded-Encrypted: i=1; AL+hErEMIRSEFQBm6zfK/mhKkj5VNwjBv5rI+c6gDKOfuqqjuKbRwhbvQt8B4QS5k2/4vZcNNaHeCedyVw==@kvack.org
-X-Gm-Message-State: AB4q+uHBqxTsPZ52Qmkyxk+IysOUQm7v9Ig5ycxM5X7p1DEA7NCAWp7u
-	KKwgEOvA8w7wsAl1t1r8qnDrk38WOZnKtvCOryWsxmQLRT+LnBMCo90G
-X-Gm-Gg: AZFdTZf4OLWTDZrUoJ2SaVugKXXf7u1JnkHO4XDdNmq1zqG292Mpg/0uU7z1pa5Dhqq
-	ykaKMB4aHNwFs6Pthm6qVYXFCrQ9osgAx6a5RzC68tZqXSUHnFZovUtZQ27sz48eheXaRSderGU
-	GpXnyKD5dHVXN7yZ/kDSVknZkVk1Pz+l1ioS0+rZyxBp1oYe6FhBiF9Z1RJtm6YfcpqBnCBRXNq
-	tZzjBdcQtxcISQ/VNIoEvgXfJvg5v/5wMip2YDEpuQQmM9WbxWueF19/YOk/VUkxojLnRt6GIc6
-	m5c5IST87yII9oUydg9QTjyg2Y78R/WwALt4+v9P+fr1aud4SbHi9RBBuPTl/5fA2829tj5+WER
-	65XCXIkL9CYfJQyVtfRPG3YZi16EJCd3ZfC5uqsxwVs/33GojD71JqSaOcj+vJQzUvfhNOr6TxN
-	BbiAREiBVivgk5ZoAXTvJu8eQRrIigGC5xbQVmw73BqwctSeSna2oFlwXyM1QuvMEmvahiJ+kW7
-	rAbD5FwNRxP7WyPqhJagAeusktp27Oz+xzjw0TJJaWaxNwwJLcIVx7uoPJFE2V3y1GPgKoqkkSk
-	8eoAhIaLPW2WonXNROHDat6xWnmcU9S/vYFHpJN4Ij1/y8BuoYVjckTTBA8=
-X-Received: by 2002:a05:7300:72c8:b0:386:688:7f25 with SMTP id 5a478bee46e88-38b182df476mr2971352eec.18.1797950246611;
-        Tue, 22 Dec 2026 06:37:26 -0800 (PST)
+        bh=I5le9HWAWLkZKDIzCLBHBOxN+F74Zoex4owPx0y++C8=;
+        b=USm6/wHjqMuw2mkmIxi9+JPWuciR7eivbsiko2i156QNFbYEZcOnwBB6TTW20d5SXZ
+         hhYaDoDxvtaq+3kvnLug5FSA3CpT7ktnfxh/4RaNMkE2kk6msc03RSSgPuQBTc5nlvUS
+         heP6+jJ/0QZK8UmTzZqmPPVR6CHgYLcYFfYanuk1XugXK6NAzcIneLuMjhFEVj8TtWNh
+         4+ZFNzwSx5NAlGamYf65y7+Di1Ln4PtLAiyX/VJ5VgE+EoT2NPWJho+BRnmnhe/x6Ax9
+         yB6DpObvLoZK3xcXaZ7NMen3oHuhBmFAvXm1nFxV3AtMkzrVuoEcqyczpHFZJGaaP0K0
+         y2/w==
+X-Forwarded-Encrypted: i=1; AL+hErEec8EDlXznjRKu0BeFYqPWhaHYjsrm0+gF15PbgXC9dbbwjH/mFDzrSr6XMdtpRNNL+suUZ2o3Kg==@kvack.org
+X-Gm-Message-State: AB4q+uEkXRR/cmglze/GvizORxSWa1He/gAiRWcnnm2Ko/5hP/TacYKF
+	kB4iNLOgDSmDF0rrFoJwWc6OhJSSGhsVB2IASqrCJLg1C33gAW1zfKh4
+X-Gm-Gg: AZFdTZfecjZJzE0xWGRnCooHgoBsy/lRi4KEpwyFGWfUzH3jLjpA0egISJ7BGbIq1gl
+	lKxkPfs6LOOH09nwDfuo+/IHdtaIr1qAsHybLHizd/yJGrvD6D6MOEUUxbvXib6/a2+BKx4GLeC
+	GZt+lHLFGJHBjnw9rA0ohM37RSC0QjmFe5fF1Te2MxUST4119DaO46SWtuflI2IJwq+WtUHgf4s
+	xBI3gXq/tWFfVm045XEyWA9V1Gucp0R7SQIeMSl1bhvmYhGcihbq9sO3r9VMJQotpBSj0Zf89Ts
+	BLkSNOc/Jq+dgTn3kBGWTu+SssdjfEUOyxGxByQbnoDzEZi3EFQWT1SfCmIxtRo3frNh4RJbn5n
+	331TJMK25o4Vz80MStLsoyOIVrM0IercrDO+ujD451Nc4ukNrzDiP1Tgusmm8vgj++Ev1vPxr9g
+	fV2haLAeovbVr7wPz3nPj6NKI9UgOS+gVFj5P+xf5cWuwM4ZKxCETWkmRKI+RiciF6TNWrVfxdj
+	P6+z0WPT0EjcSkTKavYjSCKqpTK1t1vlJfeA6QhdXXv+oVsbMOT1LqXJ5dFMeBT51DGCP++ACh1
+	WVndAlGrZUru1sxGLE4DailkLGrokxXMcPHCTrRGOrKcIO6sWQKeGWBv+w==
+X-Received: by 2002:a05:7300:f692:b0:386:b0ea:327d with SMTP id 5a478bee46e88-38b182d1f1amr3417368eec.5.1797950258050;
+        Tue, 22 Dec 2026 06:37:38 -0800 (PST)
 Received: from tom-linux.semidrive.cc ([2407:cdc0:8303:1403::b7fb:32f8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm27590418eec.4.2026.12.22.06.37.21
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm27590418eec.4.2026.12.22.06.37.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 06:37:26 -0800 (PST)
+        Tue, 22 Dec 2026 06:37:37 -0800 (PST)
 From: tom <tom.fw8687@gmail.com>
 To: Muchun Song <muchun.song@linux.dev>,
 	Oscar Salvador <osalvador@suse.de>,
@@ -104,28 +104,28 @@ Cc: David Hildenbrand <david@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	tom <tom.fw8687@gmail.com>
-Subject: [PATCH 1/2] mm/hugetlb: fix reservation loss when UFFDIO_COPY races with mmap()
-Date: Tue, 22 Dec 2026 22:36:47 +0800
-Message-Id: <20261222143648.13115-2-tom.fw8687@gmail.com>
+Subject: [PATCH 2/2] selftests/mm: add hugetlb UFFDIO_COPY vs mmap() reservation race test
+Date: Tue, 22 Dec 2026 22:36:48 +0800
+Message-Id: <20261222143648.13115-3-tom.fw8687@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261222143648.13115-1-tom.fw8687@gmail.com>
 References: <20261222143648.13115-1-tom.fw8687@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 7527220012
+X-Stat-Signature: py5tbhhcwzm5n6nrtxmhac59g999tcg5
 X-Rspam-User:
-X-Stat-Signature: s4wwy4kdkd5dfer5eczx149ywn47qnex
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 11A1F20012
-X-HE-Tag: 1797950247-864410
-X-HE-Meta: U2FsdGVkX1+6Q4822k7RNXqCIPJB6KuwbtWnM2OzG+CRv2cAhRRaijFN+U++PmysIizXhzPy6PIuWc16ElN83xl6YLF1EGXuiuQ5u8/bjVS9rEMm0b6Swcs6zxPkA1XNF7uTJNLVFfYu+3QX/GQ/KyQu2OuxQBFQH92+QX4IoKUn8WXMkk6xDU3g4OqFRQEkE2vj/h31tnoTbtZeQbFS2tvjXwJotu8oTeM/LWAi8KM3Gpu2vhc9xTR3CGp/pfO2FrVetDc8HH2JRfds4CkwFH7gXdk1WsnpJwFgriHkvWLvc+L9WBnTv8jkccEe4BSJs67PNy9J21U2tn6oQd+eG1gzcJOfxvseSPJBQ8SI0Emvbrf0UFN5qJoVjHZK6rFOyIv1I67QBTVDJXK5TjG7JebuvluWPpZqmCJrbTBRBh3evKLDmP+cRZwB5n0++MxEzaXj9jsVkcCo8WX86cWgENjqSo58d+rO9+efNClA6cfQYolhpkkaZQH5ZrxkI6j3zmX9Fp/ji/teRKfWNigh/oTM6+pDnwqE1P2qStUNqcPs2FV3WmAQUlxXKngPjFa9jZTpjoGZWCKaZVGQKDugXmaKGWdUCt0qK16y0H8l06rwytKScv/F++/MSBWA64QLQNYBGptPd3HDo/L0GtowgCwtc2OlPJy07Iv9ZcKf+/4eP4phJIpcJCJaMlrxYWLe4fB7yAW73DQgiYDVCRd7W6B8Y2kLJVZBHMsiEvGlNOIw+Clw2jy+aRlFuBGcwxtjhPyDxQ6hQVONY4IK7b2ksoxGlUgvdjD3gyZ6TgT47Q6EdoZRFAlRwroaSn8FuqflNabSkGCyxDKKQScFfx70udLvPvH3ocBDZ0EuNfP1myLXyLpGals2tngwAFhTYBOk4EUXC5kvklMwO9htn8zmdiy5MD8EMFKjYmDLxYuN1/53jAejiJDlay6Vl8te98ceq2egpYQkLhSK9lwmFIE
- RLt+SDIv
- gPckNobj9+4Zfsz4ZAxMYGCHfLu63kvA+aRcYJ3BVwn6kb6/yORQt6/n18xUoziORQHOG5Dyy0ifmm3V88PvhRca3zrO2ZOEsGJ+zRApIp9pvuXZ/WpbngAkLxgDfCeGIJXx2G6ArvOJkfc80KXNIcN/roiHaKSdVcV6X4vhGfm1eCfHP4jaBkrP7b6cEigz7mXDht3Rju9Czuz99VskI+1jehv5S2kmIDP7UpVeKv6ughMBvCtm8TBKfvoKjNw7JDB28y72nPK6YmNvkxPzIa+nf6EJTQXU0nAtNrPIOuajh7TYyqXL3xYx5uUFUr413sX+riPxjapjwgda2AX2fn+I6qGfZYTKzImUxkmvG78BBqMf+pKKaEnFVjDA63Y/vnb7lPAlMS3l8SqyQ4gMt4ZglRGIf4SkPdtzMvuv2AeRyN3szagIMiH8E1bQKaFkj2hQjUn/mYHeRZmSAK55/JmjLkN0goEppbxvesglo38StTIfobjs9MBR7Y2KO3NTgDEXANkW3WVrAuFp8Qn66oVn30WZJIF8gykp/o5YGTgpApIKnrpFce0copnKRAvaAuF1OXq99TdlbDmg0pB3cxihgQHvgg60lZu+OM5Y5V1YOGN19XiyRtQl6xxyRX+0gZvteFx8aSTeR+V9gEAwbJU5wYmHDXbNJnBkJ+eTMYLmou6GlYxW42z0iMYjZH6gCJedCQd8WdsXsSV7Nt//alZWozf8u2jed4zakm3KxLvDKa5n2FHx8hloDddfDA0w4u0H6
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797950259-48684
+X-HE-Meta: U2FsdGVkX18hHmRincmmNu6D4hNMMJSxzSikSglaObyK4FzTJaoZIggK8Z8s0zIybYek+OsxKsEQQAl9pzOchK5WCpLb9XPUOeuICB3dvaMVxtfHDdjlRj7XfqSXovnPnHZ/swIqd8c8uaLhXyaFLE2JUyqxW77Wip5XB/FMGDCi6d/VOVVFCd7Iod9J+iFCCfz4qgE/QwkCu3AzeepIz1m80VdkSUXtBJ1BQKfekxJhLXTxfRuj1hN1DqS8QiEjyhMijAGrAKgmuDcR3gq5hAjw0eXCT7T79pKSxVCNV4zWDMKA7FVeX0D5IyMYsu3/OA3zxE3CjPtd0GyLR4VoDbFc3G5XIzGZ9l6VAsjZPr9TGMjb4DsWcS3+Sfe/emn8e/PgW9ERZuaULA1CdwKopZWdi65SHKo1AS7wBhXk2zxPfP60hkSGhevCIYZZMmPGIeg+sNJ0rZ6VwGj/ZnVz613xpKDAS2f/E8h7/1ENAmXctVR5J13dRXX/jgD4n85YYJjbuuwjIxCqmEwwzzobrAzBAzAkllcw9BYSV7ppltiotCRE2wSPBtRnFzr7UKEnK+SwuHHLI5GfCKQrRDiVd+xAsX52zRq/QsLouMP1WiGb2f5Ph913+1qJw4VUp3TgBYOsw4nd1IarCwf5nzY4Y7FkaHt1gDRL248SWpwTI0/hYMRR/lFgF/9Z54ce30Ba/uys2wemcAnUCsweNZ8NoJHBBhAeZmr+H9cYq5K+9oVx1qRWFc/KiPWiRIHGk4oUXE/imS7lqltQ1c6CQfXJS2jPPfTeavnphtKasnB/pDTSJYYNN75OTnF4ILJ3F2vtwEnEkmNwCgSxGjcg7u2u3pbD6ld+n9Z63Mndjjd3OzzFkmk+LLrs40/C8CB2msc07v3WLIXf/bmQXHlK7StwAtZ9d6a3AFJKNcwVpcbx36FU9PPWxRqvuGrFlDhdsl35VKJQn00EjVThUn7HxAi
+ lAxRozKj
+ ayOSetlqIBRkNw9cDXE/5bw4ZThIorCZnxAYgGxrZX4tp+079MDYRy5sbbgDJabcc/l4TyjDVDu0SM7kvgl0Dpla3+pCbINiJ9XY6WTkY8J4zA7Sc9gw0oIRqlJ1iccneS993WFQXz/VnA5PDw0Xcrqkgyb9CwttHI+Sp6D0ACm7jAg12/f9ufKLXvRCf8dzMEuqKQiB8b6t9GxkvW3exqM0m0lGIul+8xy9QLEo7t6ya7DdqItXI19OyY50/TMNZmllm447eb5UoSniQzOEpa2Q+X3lorfBNzyHJc0ZHyBi5/N6GHwhDToioXj2J4nN/rDKKTTFOVpONFQS7RO445O7z4GEUELN7ZcXePV1Dt6GMn184M4FHLScb7tk6EgA+xM9NybvnPM+MDW8YHzj7qGgMalnNmD8cE/gXcZ7XmSSy+Z/7vZcImGL2n1mk3NBCV1p26CocoEydH9ZzhWBVfPjE5Wlp13RvHZXn4fTsnSuYgvGZZun+OcVmxZUrFaoC/Mmk49t+j55/qDXHI3sa8JuzUQRqCaRN/4aY5nnLsYGD7USumo1K00nI9UowtzrWM2j3f5L6FePFCYl3mdg+kppHlkhbxrIXWDb6+9YZFPVRf21vwqqcJ8mES07aBFmG1NqKsZXW91Tnt3FMADoPTnS0G+vWFGQc1y9jOvXdrJUNwnH7Mfc+ddj+KNwUhKkKV92hLpRGWp9rwa8VBHjMW1uh/bnMPwJhuM+pmF8wUWwme7mo6/3dCP5HJHCZYdoZ48Hy
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -134,79 +134,245 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A shared VM_NORESERVE hugetlb mapping has no reservation of its own.
-When UFFDIO_COPY hits a missing page, alloc_hugetlb_folio() inserts the
-index into the inode's resv_map without setting HPG_restore_reserve. If
-copy_folio_from_user() then fails under the fault mutex,
-restore_reserve_on_error() treats the entry as pre-existing and deletes
-it, and free_huge_folio() does not touch resv_huge_pages.
+Add a reproducer for a race where a failing UFFDIO_COPY into a
+MAP_SHARED | MAP_NORESERVE hugetlb mapping drops the reservation taken
+by a concurrent mmap(MAP_SHARED) of the same file.
 
-hugetlb_reserve_pages() from a concurrent mmap(MAP_SHARED) of the same
-file runs under inode_lock() and does not take the fault mutex. It can
-lose its reservation for that index in two ways: region_chg() sees the
-temporary entry and reserves nothing, or region_add_limited() finds
-add < chg and releases the reservation. The deletion above then leaves
-the new mapping with neither a folio nor a reservation for the index.
-Once unreserved huge pages run out, faulting that index gets SIGBUS.
+One thread issues UFFDIO_COPY from a PROT_NONE source, so both copy
+attempts fail with -EFAULT. Another thread mmap()s the same file. If the
+mmap()'s reservation is lost, HugePages_Rsvd stays at its starting value
+instead of rising by one while the mapping exists and the page is
+unpopulated. The test checks for that over many iterations.
 
-The -ENOENT fallback is the common way to reach this, so for shared
-VM_NORESERVE mappings skip the real allocation in the first round. Go
-straight to the temporary folio and let the caller copy outside the
-locks. The resv_map is then never modified on this path.
+It needs at least two free hugepages and skips if userfaultfd or
+hugetlb support for it is missing.
 
-Tested on aarch64 with 2 free hugepages using the reproducer added in
-the next patch, 200000 iterations. Without this change it fails:
-
-  # iteration 58: HugePages_Rsvd 0, expected 1
-  not ok 1 hugetlb reservation kept across UFFDIO_COPY vs mmap race
-
-With this change it passes in all iterations:
-
-  # reservation kept in all 200000 iterations
-  ok 1 hugetlb reservation kept across UFFDIO_COPY vs mmap race
-
-Fixes: c37f9fb11c97 ("hugetlb: allow huge page mappings to be created without reservations")
 Signed-off-by: tom <tom.fw8687@gmail.com>
 ---
- mm/hugetlb.c | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ tools/testing/selftests/mm/Makefile           |   1 +
+ .../selftests/mm/hugetlb_uffd_resv_race.c     | 188 ++++++++++++++++++
+ tools/testing/selftests/mm/run_vmtests.sh     |   1 +
+ 3 files changed, 190 insertions(+)
+ create mode 100644 tools/testing/selftests/mm/hugetlb_uffd_resv_race.c
 
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 1247da08a90f..8391d6061a31 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -6664,6 +6664,31 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
- 			goto out;
- 		}
- 
-+		/*
-+		 * A shared VM_NORESERVE mapping has no reservation of its own,
-+		 * so alloc_hugetlb_folio() adds idx to the inode's resv_map
-+		 * without setting HPG_restore_reserve.  hugetlb_reserve_pages()
-+		 * from a concurrent mmap() on the same file does not take the
-+		 * fault mutex, and may share that entry or have its own
-+		 * reservation for idx released by region_add().  Undoing the
-+		 * entry in restore_reserve_on_error() would then drop the
-+		 * mmap()'s reservation.
-+		 *
-+		 * The -ENOENT fallback is the common way to hit this, so don't
-+		 * allocate a real folio in the first round.  Go straight to the
-+		 * temporary folio and let the caller copy outside the locks.
-+		 */
-+		if (vm_shared && (dst_vma->vm_flags & VM_NORESERVE)) {
-+			folio = alloc_hugetlb_folio_vma(h, dst_vma, dst_addr);
-+			if (!folio) {
-+				ret = -ENOMEM;
-+				goto out;
-+			}
-+			*foliop = folio;
-+			ret = -ENOENT;
-+			goto out;
-+		}
+diff --git a/tools/testing/selftests/mm/Makefile b/tools/testing/selftests/mm/Makefile
+index 675ec57d47de..b44c8e738c1d 100644
+--- a/tools/testing/selftests/mm/Makefile
++++ b/tools/testing/selftests/mm/Makefile
+@@ -100,6 +100,7 @@ TEST_GEN_FILES += ksm_functional_tests
+ TEST_GEN_FILES += mdwe_test
+ TEST_GEN_FILES += hugetlb_fault_after_madv
+ TEST_GEN_FILES += hugetlb_madv_vs_map
++TEST_GEN_FILES += hugetlb_uffd_resv_race
+ TEST_GEN_FILES += hugetlb_dio
+ TEST_GEN_FILES += droppable
+ TEST_GEN_FILES += guard-regions
+diff --git a/tools/testing/selftests/mm/hugetlb_uffd_resv_race.c b/tools/testing/selftests/mm/hugetlb_uffd_resv_race.c
+new file mode 100644
+index 000000000000..175d4cdfaa8b
+--- /dev/null
++++ b/tools/testing/selftests/mm/hugetlb_uffd_resv_race.c
+@@ -0,0 +1,188 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Reproducer for: mm/hugetlb: race with hugetlb_reserve_pages() drops
++ * reservation.
++ *
++ * Thread A: UFFDIO_COPY into a MAP_SHARED | MAP_NORESERVE hugetlbfs mapping
++ *           from a PROT_NONE source. copy_folio_from_user() fails under the
++ *           fault mutex, so alloc_hugetlb_folio() has already added idx 0 to
++ *           the inode's resv_map and restore_reserve_on_error() then calls
++ *           vma_del_reservation(). The slow-path copy fails as well, so the
++ *           ioctl returns -EFAULT and idx 0 is never populated.
++ * Thread B: mmap(MAP_SHARED) of the same file, which runs
++ *           hugetlb_reserve_pages() under inode_lock() only.
++ *
++ * Detection: if B's region_chg() sees A's temporary resv_map entry, B takes
++ * no reservation, and A then deletes the entry. B's mapping is left without a
++ * reservation for idx 0. So while B's mapping exists and idx 0 has no page,
++ * HugePages_Rsvd must be exactly one above its starting value.
++ *
++ * Needs: free hugepages (>= 2), and permission for userfaultfd
++ * (UFFD_USER_MODE_ONLY is used, so vm.unprivileged_userfaultfd=0 is fine).
++ *
++ * Run: ./hugetlb_uffd_resv_race [iterations]
++ */
++#define _GNU_SOURCE
++#include <errno.h>
++#include <fcntl.h>
++#include <linux/userfaultfd.h>
++#include <pthread.h>
++#include <sched.h>
++#include <stdatomic.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/ioctl.h>
++#include <sys/mman.h>
++#include <sys/syscall.h>
++#include <unistd.h>
 +
- 		folio = alloc_hugetlb_folio(dst_vma, dst_addr, false);
- 		if (IS_ERR(folio)) {
- 			ret = -ENOMEM;
++#include "kselftest.h"
++
++#define TEST_NAME "hugetlb reservation kept across UFFDIO_COPY vs mmap race"
++
++#ifndef MFD_HUGETLB
++#define MFD_HUGETLB 0x0004U
++#endif
++#ifndef UFFD_USER_MODE_ONLY
++#define UFFD_USER_MODE_ONLY 1
++#endif
++
++static size_t hpsz;
++static int memfd;
++static atomic_int go;
++static atomic_int done;
++static void *map_b;
++static unsigned int spin_b;
++
++static long read_meminfo(const char *key)
++{
++	char line[256];
++	long val = -1;
++	size_t klen = strlen(key);
++	FILE *f = fopen("/proc/meminfo", "r");
++
++	if (!f)
++		return -1;
++	while (fgets(line, sizeof(line), f)) {
++		if (!strncmp(line, key, klen) && line[klen] == ':') {
++			val = atol(line + klen + 1);
++			break;
++		}
++	}
++	fclose(f);
++	return val;
++}
++
++/* Thread B: the racing mmap(MAP_SHARED) that reserves idx 0. */
++static void *thread_b(void *arg)
++{
++	(void)arg;
++	while (!atomic_load_explicit(&go, memory_order_acquire))
++		;
++	for (unsigned int i = 0; i < spin_b; i++)
++		asm volatile("" ::: "memory");
++	map_b = mmap(NULL, hpsz, PROT_READ | PROT_WRITE, MAP_SHARED, memfd, 0);
++	atomic_store_explicit(&done, 1, memory_order_release);
++	return NULL;
++}
++
++/*
++ * Exits through ksft_exit_*() on setup errors. Returns false if B's
++ * mapping ended up without its reservation.
++ */
++static bool one_iteration(long base_rsvd, long *rsvd)
++{
++	struct uffdio_api api = { .api = UFFD_API };
++	struct uffdio_register reg = { .mode = UFFDIO_REGISTER_MODE_MISSING };
++	struct uffdio_copy copy = { 0 };
++	pthread_t tid;
++	bool ok = true;
++	void *dst, *src;
++	int uffd;
++
++	memfd = memfd_create("resv_race", MFD_HUGETLB);
++	if (memfd < 0)
++		ksft_exit_fail_perror("memfd_create(MFD_HUGETLB)");
++
++	dst = mmap(NULL, hpsz, PROT_READ | PROT_WRITE,
++		   MAP_SHARED | MAP_NORESERVE, memfd, 0);
++	/* PROT_NONE, so both copy_folio_from_user() attempts fail. */
++	src = mmap(NULL, hpsz, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	if (dst == MAP_FAILED || src == MAP_FAILED)
++		ksft_exit_fail_perror("mmap");
++
++	uffd = syscall(SYS_userfaultfd, O_CLOEXEC | UFFD_USER_MODE_ONLY);
++	if (uffd < 0)
++		ksft_exit_skip("userfaultfd not available: %s\n",
++			       strerror(errno));
++	if (ioctl(uffd, UFFDIO_API, &api))
++		ksft_exit_fail_perror("UFFDIO_API");
++	reg.range.start = (unsigned long)dst;
++	reg.range.len = hpsz;
++	if (ioctl(uffd, UFFDIO_REGISTER, &reg)) {
++		if (errno == EINVAL)
++			ksft_exit_skip("userfaultfd does not support hugetlb\n");
++		ksft_exit_fail_perror("UFFDIO_REGISTER");
++	}
++
++	atomic_store(&go, 0);
++	atomic_store(&done, 0);
++	map_b = MAP_FAILED;
++	spin_b = rand() % 4000;
++	if (pthread_create(&tid, NULL, thread_b, NULL))
++		ksft_exit_fail_msg("pthread_create failed\n");
++
++	copy.dst = (unsigned long)dst;
++	copy.src = (unsigned long)src;
++	copy.len = hpsz;
++	atomic_store_explicit(&go, 1, memory_order_release);
++	if (!ioctl(uffd, UFFDIO_COPY, &copy))
++		ksft_exit_fail_msg("UFFDIO_COPY from PROT_NONE source succeeded\n");
++	if (errno != EFAULT)
++		ksft_exit_fail_perror("UFFDIO_COPY");
++
++	pthread_join(tid, NULL);
++
++	if (map_b != MAP_FAILED) {
++		*rsvd = read_meminfo("HugePages_Rsvd");
++		ok = *rsvd == base_rsvd + 1;
++		munmap(map_b, hpsz);
++	}
++	close(uffd);
++	munmap(dst, hpsz);
++	munmap(src, hpsz);
++	close(memfd);
++	return ok;
++}
++
++int main(int argc, char **argv)
++{
++	long iters = argc > 1 ? atol(argv[1]) : 100000;
++	long base_rsvd, rsvd, free_pages;
++
++	ksft_print_header();
++
++	hpsz = read_meminfo("Hugepagesize") * 1024;
++	free_pages = read_meminfo("HugePages_Free");
++	base_rsvd = read_meminfo("HugePages_Rsvd");
++	if (!hpsz || free_pages < 2)
++		ksft_exit_skip("need >= 2 free hugepages (Hugepagesize=%zu, free=%ld)\n",
++			       hpsz, free_pages);
++
++	ksft_set_plan(1);
++	srand(getpid());
++
++	for (long i = 0; i < iters; i++) {
++		if (!one_iteration(base_rsvd, &rsvd)) {
++			ksft_print_msg("iteration %ld: HugePages_Rsvd %ld, expected %ld\n",
++				       i, rsvd, base_rsvd + 1);
++			ksft_test_result_fail("%s\n", TEST_NAME);
++			ksft_finished();
++		}
++	}
++
++	ksft_print_msg("reservation kept in all %ld iterations\n", iters);
++	ksft_test_result_pass("%s\n", TEST_NAME);
++	ksft_finished();
++}
+diff --git a/tools/testing/selftests/mm/run_vmtests.sh b/tools/testing/selftests/mm/run_vmtests.sh
+index 973cb715b326..e458b254e622 100755
+--- a/tools/testing/selftests/mm/run_vmtests.sh
++++ b/tools/testing/selftests/mm/run_vmtests.sh
+@@ -275,6 +275,7 @@ CATEGORY="hugetlb" run_test ./hugetlb-madvise
+ CATEGORY="hugetlb" run_test ./hugetlb_dio
+ CATEGORY="hugetlb" run_test ./hugetlb_fault_after_madv
+ CATEGORY="hugetlb" run_test ./hugetlb_madv_vs_map
++CATEGORY="hugetlb" run_test ./hugetlb_uffd_resv_race
+ 
+ if test_selected "hugetlb"; then
+ 	echo "NOTE: These hugetlb tests provide minimal coverage.  Use"	  | tap_prefix
 -- 
 2.34.1
 
