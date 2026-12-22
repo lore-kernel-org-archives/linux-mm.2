@@ -1,94 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0F1FF606A33A
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 20:46:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ACE24606A31A
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 20:50:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FNAuL0dY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RePAIdCj
 Received: by kanga.kvack.org (Postfix)
-	id 16A386B00EF; Tue, 22 Dec 2026 15:46:28 -0500 (EST)
+	id AE9596B05B2; Tue, 22 Dec 2026 15:50:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 11B3B6B05B0; Tue, 22 Dec 2026 15:46:28 -0500 (EST)
+	id AC08E6B05B3; Tue, 22 Dec 2026 15:50:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 00C076B05B2; Tue, 22 Dec 2026 15:46:27 -0500 (EST)
+	id 9FD226B05B4; Tue, 22 Dec 2026 15:50:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C55666B00EF
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 15:46:27 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 2BEBF80465
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 20:46:27 +0000 (UTC)
-X-FDA: 85572802014.13.C0FD6CB
-Received: from mta1.migadu.com (out-233.mta1.migadu.com [95.215.58.233])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 2C83D80011
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 20:46:24 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=FNAuL0dY;
-	spf=pass (imf30.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.233 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id 7F4AE6B05B2
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 15:50:47 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 072A4140330
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 20:50:46 +0000 (UTC)
+X-FDA: 85572812934.29.02D4E8E
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 50DAF40014
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 20:50:45 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RePAIdCj;
+	spf=pass (imf07.hostedemail.com: domain of tj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797972385;
-	b=mif8bZNOQDjlZQEvHyj3HnqEza4fg6VJ+0RBkf+IirEdd5WIZ0pat6oHw1Aylr6b5vsUA/
-	oVWx07p3iAsrMAzp1wSk4pyj8maxwY6qGPNaTcMQ/sWz9uKe3ehsgdUFd3uq66x+uKqhAa
-	VbBO/yU7aUrCLmwzRSR8c99+YMif3LU=
+	t=1797972645;
+	b=GzqMtexg3uNQ26l4Nq36zMnRrw54A8U9PZHxAc+Ml7UyCF2yA0aI3RYRUjtXaa5/QsIT6q
+	1Zz5QXVU7WoXDYRoWJ08w/Yy/XFP8+x7PzoEJzL86g2sO81d8Pz56U4k65vPeJmJI5fNi6
+	cmwj3cIU7RhgYZSYvaWxtyq7v2IahhY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797972385;
+	s=arc-20220608; t=1797972645;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=sYBd8tASAdZKUp/+8192fo0MAb8Fze9QasH2A4jWIO8=;
-	b=2/HPjrk7sG5bDN+RhQEHWnFsqrJX1hq1kRbkf3FLra+MbArCRJbR/owzEtxIvX4ktWgsKH
-	lHFBZmCbXY0iK0h3ZWmbgmFX6K5vFpjbRrD67NB/sZFlj8CDjTMRt1vT1TmLu43Bg4+ef0
-	51P/PHLoJUIPTomDOpq/ZAS/wrlklpw=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=3CSMJNjg4KZR1dhd17QOMF6HAXI2d34NqqpcsOMRo7U=;
+	b=QetjOCn6Rm35u8zM9nQ2FkCaCqyWn/ct62f0+FMFaQwnaZJR+O3UNVhqzdPJiB9N/ZpwR4
+	KErEGC7Hoeev93hZjdC8axHMXzrW1CQvj+qy0K0dvbYuoJ8D4X24NCRgVDYwj8fZgXqpxj
+	sYdTwW8stljXol2AgR40IJiwKkz8Ogs=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=FNAuL0dY;
-	spf=pass (imf30.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.233 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=P0Jv63BcJJhf/Cy8srknQwX9epcb1YDwgtFPcG2h2N0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797972383; v=1; x=1798577183;
- b=FNAuL0dYpi8JkNg/RARn9SdfU2WJGxBJCdSndSJ40eImXhSorvzs68ybI4crdgxLL0gidsKc
- LpF1hSlGJHdbJcOTkO1Y7nOut8sRhcFugzRoEPWj+lAeJ8gL6lqufrEYZ3YwNhCgxpmIwpa5gbd
- G4yvtA3BFufmMK7IN4qlNvSw=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 0102d67b1f525212;
-	Tue, 22 Dec 2026 20:46:23 +0000
-X-Mizu-Trace-ID: 0102d67b1f525212
-X-Migadu-Flow: FLOW_OUT
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@kernel.org>,
-	Mel Gorman <mgorman@suse.de>,
-	Jan Kara <jack@suse.cz>,
-	Pedro Falcato <pfalcato@suse.de>,
-	Meta kernel team <kernel-team@meta.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+ec89757901b5d5e98965@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH] mm/vmscan: skip buffer_heads highmem promotion for DMA/DMA32 requests
-Date: Tue, 22 Dec 2026 12:46:12 -0800
-Message-ID: <20261222204612.2401034-1-shakeel.butt@linux.dev>
-X-Mailer: git-send-email 2.53.1
+	imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RePAIdCj;
+	spf=pass (imf07.hostedemail.com: domain of tj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 6CED544298;
+	Tue, 22 Dec 2026 20:50:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2440C1F008B3;
+	Tue, 22 Dec 2026 20:50:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797972644;
+	bh=3CSMJNjg4KZR1dhd17QOMF6HAXI2d34NqqpcsOMRo7U=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=RePAIdCjCPZFjWJhhcM+ZPij8U6022lb5ORI4YpBLNCt7DfXD5mSOELJpY5pjn/6r
+	 ZFUFJbmYBGSBrw/pT3+iRtcIJ9puie2H/wN23uYlvkxDdxjDszJBgHiiiKvD7j01ZP
+	 HKuFy+ZWymQipp+pm5gZDyh29qNwXix8/SuF/zsZPf6QctP0IIWUEivrg8jWbsEF9e
+	 HoYSSShmCEIzMB5tySZ5TFRW+knJCUj7zjROZUC1rzfWQX4oXgoHXJRqaqSTmYr5K5
+	 nCHAl5dD/fVfXW+6USQUiyeyXDMMnX/89lHR3x9JlhUKF0LLZ8HLQwSOyR9rYidSU6
+	 0XFF9zkuqquSQ==
+Date: Tue, 22 Dec 2026 10:50:43 -1000
+Message-ID: <fe1a839c7f05f52a9112cf6a85d3376f@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, =?utf-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org, Oleg Nesterov <oleg@redhat.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>, Zhan Xusheng <zhanxusheng1024@gmail.com>, Michal Hocko <mhocko@suse.com>, Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, Andrew Morton <akpm@linux-foundation.org>
+Subject: Re: [PATCH 11/13] mm/memcontrol: Walk processes with css_proc_iter in OOM scans
+In-Reply-To: <ayWr04dDn-If5FWL@linux.dev>
+References: <20261215205342.1042564-1-tj@kernel.org> <20261215205342.1042564-12-tj@kernel.org> <ayWr04dDn-If5FWL@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: w687dbk3z7me5yzamfkoo3ipkbu8qsou
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 50DAF40014
 X-Rspam-User:
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 2C83D80011
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797972384-739301
-X-HE-Meta: U2FsdGVkX1+5BenYG1SUR9sCxqo3SKIot2nWWlesneQAfEXfdFc4UlUCR+TWgmb4i47vypB38b8QuO28PHz2YxKN1R30heTRICQzJJQ3z4gB4zYUmn9BkH8O4QuDbKvYuEDpUzczdMLkDUTI/8dw42XiYY0ZOEegHCFlrgyY++vZA91kBiD5eotuGBSxy47m3LCu2ZmAP9hYjo2WleGdO7baNv1dHn4WLc1hTYClGfzQJqo2N+KB0vsBE3W+mRHKjmBm1x4rQZ0rZg0MoFPUHjTpq+PhraJlBM0HI88PKNVyJZR8Kopw9laNscB9M6Yxw+5PyCWClHpKcBRifdZZPwlenAK3bjy93ogRa+ZKz5b5k/3nj4+3ww3y3NDYkzLrp0Y9fpdD8bMPaTIkO39ZyOOaJBkJ2CUYkx3EUkqsrx2tvV3+fi98FmNjvce5Syg7QP1flWJTiQnPij24jJgGPUySkYc1GTI6j6o3DnVqbohgMon6lU42yP3g0xD5+twUuqTwi3bTimPJJe5tXg9cyPXdTqQD6WKBeDS/i4An+3IZ8HJu8MvI+6FSFKbO66teFy7BA6qM20Y5BNyT8TP6MRejahvHYwodbgxDcuV3sk/ZeZfU9oaIYcThhMJ070nI381ZEPd5yqzHU9V9MyIPkprvPrHgWHDtvsBZi2dlfEUq12dCQkP3mxSr8xBGLH9JGtjxW9jI9a4jPl3J34PQz5W307W4kc6rH392FzmpVq1bTmBRK9ZJ3dGdgcCUC+Mt4REg0IFMU1XvVI8YrC3TJjYQPx/xN1VgI+XykJgeItp5sQK2tC8I9ZVyyGeI3o6+88jrSPeORV5fH1DzQB+LDAdDirs887jder3rj1+83c7s2DiAdxo+fsOWm3AHIiLgxmtfYJfAX7AvcwLpHNPvfO5Rucy0tYkyCZ+lRGERXKE6XwUfs2xwAwQYXOFaUcXITXMZ1pkyb60vxO+xJ+1
- WUSPyIeF
- 8nX19OEoisJkaRO+rq7bz1C3QjhXDaeaGONRB4hQSj5EIP+ASYsjvsdx3Hos1lmYoXo60j/XW1NiX3rJ8f49mKYntRCYq9/+nDuUEHxF3jAT1q61IhbtB/vX19HWnJ4NA1t9QESgrjtewjOeBGfMKdSYzcYiVyaICbbYWWbNT9qdflDVikinejIYJyQ+JBBlTZVswR+fyGJHtAiFckZVBuVAFdikRE41woRVgDyEa2uC4tbNjjG/MC53ZMfUJZ1iZvpnZQm57qGB332fgTOI9YtmQ0Ov1Q+0M5w4JRJ+82dMHWOPBvzFJM2WEygMin6TNYja0B7beeNbsRpvjnui5Q1Gx3Y6Dp8lNEc9nl9XynJiBVAOLZnnGRxVeL3sCWCjwrxUcF1/648RiYdSyg1cPS71yM3a+Dyz+Fk66w2ujTLDRPhlX8OkslNx1rmS4s6u3yHyfIOYcCna5+K1nfIlbo2VG3/2Ci/RxOBdtSWrBObhNhkF2/BKfiJf3/UzTV7Z/xKd0CCAxIVxFQz8Ye7yPgJ0T3KfpqSkrI/U77koYuVTpIQ/2LB2qIhgd/I51RktuuN8mi4PTRj86BqCMmkKO+OB1Mp9ou6NVYxUzmuYJrEY1W9TCfNGBG3kgcqXkhSvldYGXs9f8b8ZhpWI+US0mP0F3tLcv/234Z8PgbqiPlIAZFXmFvwNAA+9QfHwTWtlXBgBiBSxtv3BCRPhwASZ9M8g+ww==
+X-Stat-Signature: yc8picfy8nwrgef3uj3xn5osi8q8xbor
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797972645-29156
+X-HE-Meta: U2FsdGVkX1+1shKArrP011jj9OGXTbOv+MyRhJoJCNYqzfohWgdBl4sXFxie8yABBcoGGsDbIG6wJpmIYKleYbwJOwNd/fP6M6Y2wPpeyo9t9nAuwN6lSkbK3sSeTYGWdjWjjXtpZR0E4DLtW7BrDyU78Aqe1iIJikrRXzTLPZdnNjqflwc9JVR3G2A4XHfrHkTcttZyGzwh++y+6uqx/3NVF+SuvBf53kNa+5jtkxtbQ2yT3XNeFE9bdRJ0aZDnJCAvVX/tnNse/CEOuUz1/AVxw9UfHExNcjjaraHR0LXOCtYHz8CFlLasEy7okYcTdIrzvUGaDaI2nD28xfn4K3MgPaH5dBuUJ3BkQCQw3WS8uTcAU99XkwUnfA/X45Umywn0KI3XwV94nasoADmttGFwHZaoZgGriMTyrLyiN7jnO6M7YU8Og8KKy2xFKGZFfVnTnJ3YWvdWS97P2lcxUywvkXEjkPcWnznaAG+V4pG9tXQ3EMyJ5j4hVk1D6z7Sko1XsVLTZkw6ujiNaweShuDsjzRQxnxDBqc8ZMwGbrM7k2bbhZYeBgHbkgtChMD/NjEpeahLVFNHcSYaFmhP5oX/xj0gZ6VDrCUfn7H08mo7hAuMUDazQv5ggeW+xGSQ7HPOH8lQdo+cPUm3whDgIERa9lwO02q/DhFmWG9EovZ4sTrzOll/K4q8YrB8zaniSPAv2fFWnelsC26w5uwioNHY59ppWQLBrkQUSHB/3t5F7T4oiFhI8cAw0vb1R5qObZHs6uc0e30OW1ETvGnelWxtxZAdsNXR8jLWy+HEl/+N5ziTQ5UIb12jOYRan0igdQEpmzZRESLgkefMn4OxvBdaKEp+ZLjXaORNao4BafzszrFK03UN5ElMWy6AUhu0r6GyTG5AO+QYzMs3BdXqiSkbRHEU/Gt1XZ/KzgS/Rt+u/mOZw+cMVA70WgpuIH54OCruNAqfJ8Q9lZ4+l23
+ Q47nhPAU
+ mKHFOhwaG5EKj4RpHN9Lz2G0+V7ncovYP+rDbkDre3KJ5yz/B0IAbGqGXtYyJfV7NZqJ08YzXThWKsCivLpEG+mxfUngQGsUBmQVC+qKaYfYFurSrW6Hs6cRNax4EMDj3ahHvmaksE0FMRPhVTRUjBxTtn72TNZGDQkKBrN+7R3lUYbIvabrMPSmMUK2XRgC+PXRbKNZXfHERUbzcHKt4Ts/8DogjPKqGnylzLfwbNoArdCzt4hsSCmbFCG6/d6zWaXCsF5C7RnBnqhP1sIH0o+g9uhJjl4Hdv+i+TRhJo2353orwCc/Z9kken80tQcf3BfK/6p+MI6rRoqmtwSWIKqvwzt9ATI7dbJODOvqnqwdzu7cDHFhhfE6JPnTwPVqQxu/dB5pePx8wSpeLvgl0bAHveqhSQIB5Goj/G3qEAscf/e9UoKlAO21DSIrTWcv39rgCeYcX3XCjmx6o6JoCNVLer+Jsf8wSdC7PFT2K9e36Ih4jrtUeseFZMxHY9+KjkEp9jgeOBNwZTMUvcqzP59ykpg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,97 +93,21 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-syzbot reported a VM_BUG_ON() in gfp_zone(), called from shrink_zones():
+Hello, Shakeel.
 
-  kernel BUG at ./include/linux/gfp.h:137!
-  RIP: 0010:shrink_zones mm/vmscan.c:6665 [inline]
-  RIP: 0010:do_try_to_free_pages+0xf31/0x1500 mm/vmscan.c:6770
-  Call Trace:
-   try_to_free_pages+0x2a0/0x740
-   __alloc_frozen_pages_noprof+0x1057/0x31e0
-   alloc_pages_exact_nid_noprof+0x32/0xe0
-   __dma_direct_alloc_pages.isra.0+0x34e/0x510
-   dma_alloc_attrs+0x1b9/0x3e0
-   comedi_isadma_alloc+0x331/0x620
-   pcl816_attach+0x909/0xb30
+On Fri, Dec 18, 2026 at 01:59:31PM -0800, Shakeel Butt wrote:
+> > -	memcg = mem_cgroup_from_task(victim);
+> > +	/* @victim's own cgroup is not its process's if it's an exited leader */
+> > +	memcg = mem_cgroup_from_css(signal_css_set(victim->signal)->subsys[memory_cgrp_id]);
+>
+> Any reason we are not changing mem_cgroup_from_task() to do this?
 
-When buffer_heads_over_limit is set, shrink_zones() adds __GFP_HIGHMEM
-to sc->gfp_mask and recomputes sc->reclaim_idx with gfp_zone(). This
-is for 32-bit HIGHMEM systems, where highmem page cache can pin
-buffer_heads in lowmem. But direct reclaim keeps the zone bits of the
-allocation, and __GFP_HIGHMEM cannot be combined with __GFP_DMA or
-__GFP_DMA32. Both combinations are in GFP_ZONE_BAD. So on
-CONFIG_DEBUG_VM kernels, any GFP_DMA or GFP_DMA32 allocation that
-enters direct reclaim while the flag is set hits the VM_BUG_ON(). Here
-the caller is comedi_isadma_alloc(), which sets a 24-bit DMA mask, so
-dma-direct allocates with GFP_DMA. The mask passed to the page
-allocator is valid: prepare_alloc_pages() and try_to_free_pages() pass
-it to gfp_zone() earlier without a problem.
+The charge paths use mem_cgroup_from_task() too. On cgroup1, the threads of a
+process can be in different memcgs and each is charged to its own, which
+going through the process's css_set would change.
 
-Without CONFIG_DEBUG_VM there is no crash, but gfp_zone() returns zone
-0 for a bad combination, which is ZONE_DMA on x86_64 and arm64. So
-while buffer_heads_over_limit is set, direct reclaim for GFP_DMA32
-requests skips ZONE_DMA32 and only scans ZONE_DMA. The allocator skips
-the OOM killer for such requests, so they rely on kswapd and may fail.
+Thanks.
 
-Skip the promotion when the request has __GFP_DMA or __GFP_DMA32. Such
-requests cannot use highmem anyway. Other lowmem requests are still
-promoted. kswapd is not affected, because balance_pgdat() raises
-reclaim_idx directly.
-
-The bug dates back to v3.4. Commit 6b4f7799c6a5 ("mm: vmscan: invoke
-slab shrinkers from shrink_zone()") hid it in v3.19, and
-commit 7bf52fb891b6 ("mm: vmscan: reclaim highmem zone if buffer_heads
-is over limit") brought it back in v4.6. All maintained stable trees
-have it.
-
-Tested in a VM on next-20261221 (x86_64, ZONE_DMA and ZONE_DMA32). A
-test module filled ZONE_DMA (or ZONE_DMA32), set buffer_heads_over_limit
-to 1, and called dma_alloc_coherent() for 4 pages on a platform device
-with a 24-bit (or 32-bit) mask:
-
- - CONFIG_DEBUG_VM=y: without this patch both cases hit the same BUG,
-   with zone index 0x3 (DMA) or 0x6 (DMA32). With it, neither does.
-
- - CONFIG_DEBUG_VM=n, 32-bit mask, 1.3 GB of inactive file cache in
-   ZONE_DMA32: without this patch direct reclaim ran with
-   reclaim_idx=0 and scanned no LRU pages. With it, reclaim_idx was 1
-   and 82 pages were scanned.
-
-The module set the flag directly instead of creating buffer_heads, and
-comedi was not used.
-
-Reported-by: syzbot+ec89757901b5d5e98965@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/6b2aaf04.730ae3bf.1c51ce.0029.GAE@google.com/
-Fixes: cc715d99e529 ("mm: vmscan: forcibly scan highmem if there are too many buffer_heads pinning highmem")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
----
- mm/vmscan.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index bd966d911f04..9db6f2fb93fd 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -7112,10 +7112,14 @@ static void shrink_zones(struct zonelist *zonelist, struct scan_control *sc)
- 	/*
- 	 * If the number of buffer_heads in the machine exceeds the maximum
- 	 * allowed level, force direct reclaim to scan the highmem zone as
--	 * highmem pages could be pinning lowmem pages storing buffer_heads
-+	 * highmem pages could be pinning lowmem pages storing buffer_heads.
-+	 * Leave requests for ZONE_DMA or ZONE_DMA32 alone: they cannot use
-+	 * highmem, and __GFP_HIGHMEM combined with __GFP_DMA or __GFP_DMA32
-+	 * is not a valid zone modifier combination for gfp_zone().
- 	 */
- 	orig_mask = sc->gfp_mask;
--	if (buffer_heads_over_limit) {
-+	if (buffer_heads_over_limit &&
-+	    !(sc->gfp_mask & (__GFP_DMA | __GFP_DMA32))) {
- 		sc->gfp_mask |= __GFP_HIGHMEM;
- 		sc->reclaim_idx = gfp_zone(sc->gfp_mask);
- 	}
--- 
-2.53.1-Meta
-
+--
+tejun
 
