@@ -1,96 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CC522606A333
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 02:52:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 634AB606A31A
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 02:52:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bfusa+4h
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EuNJQrdx
 Received: by kanga.kvack.org (Postfix)
-	id D09D76B05CE; Mon, 21 Dec 2026 21:52:35 -0500 (EST)
+	id 6EFC66B05D1; Mon, 21 Dec 2026 21:52:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C93A36B05CF; Mon, 21 Dec 2026 21:52:35 -0500 (EST)
+	id 6A03A6B05D2; Mon, 21 Dec 2026 21:52:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B33E46B05D0; Mon, 21 Dec 2026 21:52:35 -0500 (EST)
+	id 58F786B05D3; Mon, 21 Dec 2026 21:52:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 1C1986B05CE
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:52:35 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 6FB15A16F7
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 02:52:34 +0000 (UTC)
-X-FDA: 85570095828.09.E53B3A2
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
-	by imf13.hostedemail.com (Postfix) with ESMTP id AB30A20013
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 02:52:32 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Bfusa+4h;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf13.hostedemail.com: domain of lianux.mm@gmail.com designates 209.85.210.175 as permitted sender) smtp.mailfrom=lianux.mm@gmail.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 23DC26B05D1
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:52:41 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 7DEA7801AE
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 02:52:40 +0000 (UTC)
+X-FDA: 85570096080.10.EF3FE8B
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	by imf02.hostedemail.com (Postfix) with ESMTP id BD24880005
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 02:52:38 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=EuNJQrdx;
+	spf=pass (imf02.hostedemail.com: domain of lianux.mm@gmail.com designates 209.85.210.182 as permitted sender) smtp.mailfrom=lianux.mm@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797907952;
-	b=TUNY2ntDMlpNDVUdX8McFblTSyeL1AJ5ASuc32FEJpTL+KfrrlZrShivHPXjwJRFGo/DBd
-	wUc4qSr+MO9JBNNzvlfF1BvaI4ZwS9MzRfyqNRB1OY0dTdOYFq94E4R6DOmRbseqLf0bXf
-	gHYt/tWKO+BaPX00KNT8sfYuPDMV4+c=
+	t=1797907958;
+	b=0GMjqSHXhMwAmeqgzvvj2ylGxUFiAQTUCS3DbIrRTRlM7jbYBS4y+d3UkWscLKR0saIX8m
+	jTyaWVA2FKZ/ZdWIVxp5b0LEKwTJPY+9oV0lAvMN8fUrWQ+rKz1IshINA7GDiPSXAw9Kjq
+	HZ7RSRpimjisWyMUCSuPk7KC4FfBCEA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797907952;
+	s=arc-20220608; t=1797907958;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=/xeE98QbBDnqyQ6RQ9Rio0LX996qeCvKBNpT0u80lOM=;
-	b=gFryQgtTdvJ3FSTWyRgkua2QDwVJ9YJ2QxCLQLzY7t0nZzEJ5sYz7KRdTmlfsHQMNP5jrG
-	P3QQ/iejFde77JfP0ZUBCt96PLXnO1AgFl7X2CjUKTPmKzCOTUXjfFfu+UWz/1PPLt8InS
-	F4N8xFh/o9C4omx+oRJPsEQuzspu+Is=
+	bh=vcjd1VGhrzEj7wxdvU6txwsCJPXEyIB6JZ4GqorAaO4=;
+	b=tteHs2/KrGBpxd9Ohu6OlMu1BZnooKdZ4iCmf7vpfZPmyYVR4YL4/Y6v1vrrW8kuejcaBG
+	yctpQLFTAOn7oKh+736GlpFaOMvVMs113iEFl+IO+Z6+cmYUTFvSPwnXUaZcP5YvUJhq6J
+	Oh6u6fe8wVeEiUG4hxf7XsDuGDkyZt0=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Bfusa+4h;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf13.hostedemail.com: domain of lianux.mm@gmail.com designates 209.85.210.175 as permitted sender) smtp.mailfrom=lianux.mm@gmail.com
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8f262056765so185255b3a.0
-        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:52:32 -0800 (PST)
+	imf02.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=EuNJQrdx;
+	spf=pass (imf02.hostedemail.com: domain of lianux.mm@gmail.com designates 209.85.210.182 as permitted sender) smtp.mailfrom=lianux.mm@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so158064b3a.2
+        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:52:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797907951; x=1798512751; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1797907957; x=1798512757; darn=kvack.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=/xeE98QbBDnqyQ6RQ9Rio0LX996qeCvKBNpT0u80lOM=;
-        b=Bfusa+4hmp5CqCjX8fDqqkkGqecjtCXzqLh8dbebCGMhnxAJNqVwY84O8FCJZqTnb+
-         CpThv86SRDNC8VvswKt0+tFA//kkopvqtKOq3us10Z+GSP2THMsmVF0D0LtLvSc3c39c
-         KNEf1yokwZsmSc1rOppDEXhBKe8rKvdmJQgdXOGzt0lBHJu4G81IlDCRYlSPWmvDJ7wx
-         MoTrOboOStKChAyllmtXB42OCxdKSjmt1bed1wHkCRhKuB1GozBbVPHOZ1sM0EysosZb
-         OAPOqcj9BVSVgw0Xhwif3BeAqLOHM5Itp6/0/HZgL3c2C4gIWnTmP4JS/qnHwNNpf/C2
-         rAHg==
+        bh=vcjd1VGhrzEj7wxdvU6txwsCJPXEyIB6JZ4GqorAaO4=;
+        b=EuNJQrdxGKyeJgw24xEtDXBXiEZ10ubZR7LL5rnFEnpTzFfAvUA4GIOdWf/2HlfJiq
+         60j42lBLkrpkgQd29KcWLtnC5E6Zwm+xHcGhEYw9S0diDyA5dx570CBNe4SxIbVYPuP3
+         2/SZYc1knMvFDiudNmdiVFMOu9ysCoL0Xz61Lz5mZCnXLaKO3trCTqBliyugzSHzDHSu
+         smr1lTUfkn/Ncpn+89Wm7rQo4A8b6KGceLwvdbyUtjcZOvIFW7w4EnEDZmfq+5POW2Dm
+         BaB/wtui930SgUBf/0LhU3M1E32hmXJRf7xMCfLIveyX1Kmp9tzH9g+G+0Zt3p59tGPC
+         jE7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797907951; x=1798512751;
+        d=1e100.net; s=20260707; t=1797907957; x=1798512757;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/xeE98QbBDnqyQ6RQ9Rio0LX996qeCvKBNpT0u80lOM=;
-        b=upsYo6bChhQ5M6l8oFhrt5RysrMFl5465cCWsarPPOuY4pVrvChZEY1p6h+3BR66LH
-         ZMdzvwEijynRH+2J9sINWjfNoWJdU4AKLLDhpBo43LxUocMoj8c/UeRFmliwBUaKicAz
-         UpMwpP+FraEg8wc//w++GQxlpR8nuZXxI0xV/J5P+TMmG4QNbQEiezg99U3U9cY448rK
-         lcjzb+u/+oWMVOFcsDQpks73TtFt3p2shxO8J0X5O6sFx20GYbaitun9OckMDOG0xk1c
-         y7m9/htSHJobEHEQCvC6CvOTCoRgJpropQ1bdXf2IDO47Ryeh2Q7n9dD1P97q6CNvPTL
-         rQFg==
-X-Gm-Message-State: AB4q+uHaOL3AcjWHiRf8hR3rGlt1DVsHVXN/3l3N4OmU+DgBeWfSZc0F
-	b+OtNSyQSv7x8C7WQjZ4rgg/8D8YhviMC6XcSbuGEYGzy1yNpCoChhm1tZFdejFJ
-X-Gm-Gg: AZFdTZf3ZWrLU5W/tNQji3CJoSEuJWxasvJQ0EQJ3hpgWQ/YvV3yiznfwtI3YsDSn5T
-	UZWJyMX+iEHFOBfpbYoHrL53IXO1PA9zAK0/2hOLBRUyhFWEreWEKyxjg4bAwQl/zuWeLZB1AqT
-	3b9wzi6bOxwn0ORf255yU74xStkhJx7K88J5Ekvg1AG1UjZ8ixixAIDCm69sTetCLxSCwBIh+iq
-	OPcpNOiM5wPwBK98ZaDxfYgYMija+WUrBNlnyUX28mKo6Aw+5UICGi/8Wj/dYOshQLWY8GvdFtL
-	SiipnJ8QhS9jEG1pnEpW/yqkHYGcE93t30ZDv8IKvlL5Uy2eriWlZ76uqGjEAqt9p8mKRRGvWUh
-	sIQLJpRUd474xUpfwuoqiDdYDdq1AgrPtZKQD4q3M1WfB+dRqn2c1cAXx7jQsGSekyCzjN4cCSu
-	ZrGPgOa3oO1zHdg5JrDaZbch2v/vfP5mKaClaVT5MzIvn1hyyE3NOCFBpqg/01e8+duof3wn740
-	V8aB9K2VKGUIxKNs3g3Q5l6DXktlKB9iFqK0O9oRkXgo+iv37LR2/G0ApR+CaUwh7wiWIrJOGfU
-	kfxi1lIXiYMFW//e4BGTyFTHxu4RnDoQYozUub4azDXfi7/t0TOdB9wWLMNtOPMrja2fDCN24GN
-	cU32Sz1Vi
-X-Received: by 2002:a17:90b:4c48:b0:3bb:2cd2:8ca8 with SMTP id 98e67ed59e1d1-3bbbb436914mr548438a91.28.1797907951400;
-        Mon, 21 Dec 2026 18:52:31 -0800 (PST)
+        bh=vcjd1VGhrzEj7wxdvU6txwsCJPXEyIB6JZ4GqorAaO4=;
+        b=NwgFa93hZVz9L2fZ69kryhhlyTOwXtuCStNvTyGE/Vhh4vNCDecyLvSQCaDK1YLklB
+         Cxlzlal6VY4cRlUPcsRRzcfMxfnOacUjmX6miEk5wBKZNwJoEEqde0P4VdGuMaD3mdJ1
+         bXK4UdA57R85CuRm9s2bYX0sqiN1MgQwu0w/aF8LQFNR5k6qaotb0R9Bw/Appm70mXW8
+         LRnznCVR/jDkvVteg0iz2/FToBm3h4JCKo/Ii+iqdluvW03raPMlYrN9nyaxygb6VgQD
+         2n7mrqWCvp/S723PQYI80XGAJuLapYz8pDWMJv4ASbf2A4ANggsYGeQR+EiJnQlbqskS
+         oneA==
+X-Gm-Message-State: AB4q+uFZLjlZ9Q01po974XWwjsT3DguXlSODY3zdxYK30pCnilrNV1yS
+	aauhuCHTwZ7LK/PrxUX8Fl1qaHwPX1ZHl4DY1AefAZroy2Xx/UOFFDIY4l9MvHC3OyQ=
+X-Gm-Gg: AZFdTZds8R4ZdHVNZD36t/4QD4xQHngjl5Rqel1n4+liTa/Nz1TvkO0KIwWd5/PMOSV
+	ncx2SaLWEZi+PPFojNOfxyumABCLNryzc+/YJyyObrBXjjBn/ZYq8t6XcRW0sGYWJygPmQTUqyD
+	X1P7IVQvkRvQHfikj+shfViUwLD4wRmmd6TmLJkKRaROGGeozrLWTWbDM7nfR54vA0YlFIGqLDf
+	EOYB1/VOSs3BF4aD3c9ZKSkUCxPQL6fD51BOEp1McG2PGq113agak6ufxO1U6WcTYaoM6LFgOmd
+	zdLxpuKLYfYdbr3XYnofMmTb2QxipTRYz8AnpXiFRbIi4j+0LMiSLH/3F581u1Bfl6B6xFz+btZ
+	hvuOtpfS5rCORj3waUkz8xwp9wC9ozMgAmB9vSZ++OI4R5bDiLySNChmoK7mas0gkxKjQQQEVC8
+	MzcMCJ/fUYMWksKPr+Gy9BtK2WwKcRI2WJ5R3Y1YktdFp3pp21OT3czFqWIyh1/gdFHUPaWYXoc
+	b0qN5laX+Qdi/A7soproya7nTYqDku2wDZF56692AwNSUmzSieZWteLnaG0ANuCCF4NpyUwCSkW
+	WIxV3RTU+MPyv9+10wqpi61IyyMjHLZi9jzaX2uOmw6zxGvuJ32Gsyhod41Sh1UUFflmfEzoMcF
+	WNfd3VE4=
+X-Received: by 2002:a05:6a00:a8d:b0:8e1:899b:ebf8 with SMTP id d2e1a72fcca58-8f274c09de1mr607282b3a.5.1797907957533;
+        Mon, 21 Dec 2026 18:52:37 -0800 (PST)
 Received: from HFGF46V04Q.bytedance.net ([203.208.189.14])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626d04dsm7006605b3a.37.2026.12.21.18.52.25
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626d04dsm7006605b3a.37.2026.12.21.18.52.31
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 21 Dec 2026 18:52:31 -0800 (PST)
+        Mon, 21 Dec 2026 18:52:37 -0800 (PST)
 From: Lian Wang <lianux.mm@gmail.com>
 To: linux-mm@kvack.org
 Cc: linux-kernel@vger.kernel.org,
@@ -107,28 +107,28 @@ Cc: linux-kernel@vger.kernel.org,
 	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
 	Thomas Gleixner <tglx@kernel.org>,
 	linux-hardening@vger.kernel.org
-Subject: [PATCH v6 14/15] mm/swap: extract the discard of one pending cluster
-Date: Tue, 22 Dec 2026 10:50:54 +0800
-Message-ID: <20261222102026.16f384397572-15-lianux.mm@gmail.com>
+Subject: [PATCH v6 15/15] mm/swap: bound synchronous discard to one cluster per swap type
+Date: Tue, 22 Dec 2026 10:50:55 +0800
+Message-ID: <20261222102026.16f384397572-16-lianux.mm@gmail.com>
 In-Reply-To: <20261222102026.16f384397572-1-lianux.mm@gmail.com>
 References: <20261222102026.16f384397572-1-lianux.mm@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam04
+X-Stat-Signature: 3jgi388fxbutpu7drocoa7a564w5jgg7
 X-Rspam-User:
-X-Rspamd-Queue-Id: AB30A20013
-X-Stat-Signature: 5x41ekqzdi54i5wmh6azztkd4eoz9urr
 X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797907952-843881
-X-HE-Meta: U2FsdGVkX18DQE62m3kKPyQOnDWOqNRlcaQuNIRiyw2jfxzB4LsXtYpSk8al+x6H3oXVKlnjJcycWbwJujXlPllx0w/lznXggFT/tD54EMvlK0RRaot/wJVPBsFy7dyrpyPDojfuMpcPvAC42ETefV90z4iGUDpD1I13Gd+iwylDoB8XBA6zHCdog0C0cPFmYjo0Kt77xSNCk0kpyqKb6gQcwY/GhCCykfkothWZJeph+f5N/geagW01Cuk4qeImFjorvhXsKYovDd+0cqAnAUb+8pS8Qq6ef83ReB9dVMyNH3qpiv5U2fpJ3We2typju2SRJqcEdmRG0BFi8JaZtfqawnHnsVHbsWnphGSdfPegF6F48FgGP/j4oZYEea7QFXzuV+RJbHE7tK9g5fR4mazS1uewimpZiNxNvjFyYrriNwSq/Msmv/aNgmJg9Y5BNg1gR+ZAJg8mI6UEsoEjfOprJGHRwDIjheiKLrYdAT6qQhZcqwWDkFAPJMy8SQV/rsy6EJbpu1qoU0cGdx3CYBFqbyiH3U/b+1v6aFbI7C3itjlDYerEWbt64/5RZatZFkPCevHPS0m6PVH4Gwrk+AxpKY1QyhIqKPLNb2ETUDZ5errivOg6Bb0fpSewIcgOYFauE2WHVgsOp78O5VSNLFt8WHFrQnFmEPgnvCVjV1GRF2OidMQzNz3p1RzBaFsFBXZSdUWTLeR28HVSDp6JI+n6FC4wUPhrRu3g7LK/ZQWYxfW83PRB1Jso8fcSGeaUobFFB4cnCkY2y/7JiAD+OQj7v2n8fGEs0S0I8PVKv2GHN923DJH4f6heRolTD8/yoqE4B82ndw2sXv5O46f8VXsCqM/DdlZMq8jv6NABLH7ZmLV85WRYixP8idzAz7fHyCZ7xcjH9Kgq+a9gzQ+mOj/8aRIp7XrIgGKuzlRxWIcIhSTRjQLtYInVtwe48PcakdvL79lwsFhCfc8fKgZ
- 7G/AzC/U
- Tm64JXqMD/daqq2wfwuVP6T1s3cHEGHgAIp7JlMqPTOyZXDbRs0PMrJMF/Y6CQDv9vWgAE6vcjJOXz6JJ7eGyY6qNMGbumEo1NNYtruOZ7+HBVS1tmUM1YbHjTzXgH4mU6fhvHEpHl9nyyEQb/mmeQHxNjAPP9LjRZpNiKpfeSmPf6uPYb28p/YHoLJmDgKzGMoMZzusFvxne5XsZ/MFPLe6jxQxai18SX+nyjk1XREWiDQyOSHtybQJziLbEJQxA05ClCHh0By4w5BAbeH9E94bzMIjF3zoPs/mLISNKZpcm+s3OFqEuVxBdIlbd39VCKYM81oHnPsGgh2ktSbqUbJbgvMINJDe7xtJrKB+Ai1qlSYbUP9MQZ0S1u16hQnojOQ/pi/iw1IAPmQCR37KkMwhD2jQD2LdLGnqjj3BhG09XNYnr2zP5PSo0EzZWaAxCxDRcx0lpJoUZzE3MhqQd0Nh0CN+BTAl2pQlcfKarM6DJv16g82C6EsQmJjTJnzlZl/q/NaIoplTJd4FS2BC3wbuvsOoAlOeALSSmH/J8oJe2WeOCWjUAbgmTJmxPBku1R2UzZKyaxClWQtOHfjzmN7ykb1AST6qjvQi4EfeXLsazeWviYVYeCgoE5+JR/N5nW+7BSGxDdqfAliOb9LVpUs96sVQsEH4/Kv3daqNTl63UTG4e62TBGOJed8Dvpvj6h+WGlre86Kg3Cy452tZWSI13OMmeOi8VNAtte04h5FdqAI8U32k2iycclWNDCgLZ8rWU
+X-Rspamd-Queue-Id: BD24880005
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797907958-564778
+X-HE-Meta: U2FsdGVkX18BdHT9qPFLjeZeJwZ7341y+J6MHnwsE4CvRaWHVqq3YYn6KhNy2jrMKbEEWJnrOb7AezBssSmJAa/u6W2b3sV1hvClAdd/ZEs4AeLPnEef+bHXUZQ/AjD4t2HtbEuzw5K00wQ5b7zg1w7Uq9/BuLyz301ZiMTAHGNR0PXQ1MDxVj0ZDeLthlP6Q7UwcCZdD/XFR0WbyaJjuGS+c3WnnVVk4keyT1JaYBV7mqKkWyduzapuajCaNWsSCuAlc0ExJmxRtWUJ43nY2RsZ8mCQNkPHIIgbq/qbN+Q2rBRpmkl15SliNgk/nuMKI9MQKPZCtIprIxNHFspSnWZvYZCvhEeegVjQUMhXCiCV1ebKCm98GeGXkFInGqNpewbNSHZibRPPRDraCyVJbSDYB6yyTyI85PHi6xYlSIZHIfpbUQ2KOYLEOEmKiOMECnZUFGKWBj5DDFhvf3ShF21p1yP5h1uQuaEB6aloBIl/LMWKIZiAF65e6gIs1h20V++/HLtKfv/ywbT/6KDDdwvAdOqN6b8qawcTMhxteacFNJ2ZT6gEJafIXq8OVLj6dR2f9eKkCuOF4GVqt7AQroTcJg/eLjlpr6Lny5R/UW9KfUI2+RsFVJRHdOxTNK588G4SkmF5LW6IvZriyDxT3vJwzRoLmOtmgtExnVa1Ko0vmh4fmd+k+I8+8GI8ch4269wbhS3/jO0qbaKXzcC6xkXzt/Ifwd2pZc8a9P1A5yoHgSUui38oLqdtnoCSrrewAzd+75kUCi1B07Ru+DaOJb/+vBE0Ga/2w1uyISMyxzSijytgJhLWGaYQcPNq4VEY8Xh81mW9bpiNECek1kzyQkF3UrzXeVqfG4+BZKtimA8RGJsFCGK2x8LLUsJeSzTZuatOJCIQluY9dEfCBaFBi2qOOqrJc5TzWD6x7/RYaqcL62CX6a98sRzvCvqti8SmnjVjg074FheY0c34xDG
+ 7MrvhMwc
+ eIswdjQm7DUB31gvmQS2KLNq3x1B8Rm0TJE94S/dtwNSHeGmGPhSq3ye8LMF6R8axmTq3CPa2U561dD9sHxGVs8gXlaP5uVmcBgZ/zt/6fnNq64XcDlFaAQCzs3HOn4itdVv8lIZ7hES5JKG9CSeinzFON2/gM/Ssnjy5O3m5gpM8j3R6kQKWWsSU5Q0a67RZqGyWP/kE+JbOEX2T70NoxWK8Ug/4B+djsgUdbQ4SCf524d5l3gRGHkvvza8PwWY3v6xvKCenZzez/P3+8Xh1Mnd4CHZYpRKHvvNke//lOVrClaDt93FrTlLiZmTUEcLZy5Z5RnoMYoIh0KKS5e9/pCd1VSf2nHIOtpEFs/trJm3DhNITFp+uAZW/JP7STGZehpumgUefmI5VhoyxSGng9uQWKP2DqEnhCFt6089BIIxwufj4FJ2hoK1hTd9EimwXtSgAjpGbeIP+CBrOSChdplD5DOgyboRn8n6exE3x/AYQ4ae1H33GB2R+wSJgzoZ86w/xYlAgghyhtHt0ZiKg3erD/lEwWOUIrQ/VWx/K7toWGS3a2vqV+PPBZPTWq0bE1SxU2OqTuIrEHtsjXhBZn1LzR+Z/YBPf5T3xOnBoq5BlACCjDmF+oYz+Vs1k+l2s0BLrMU41OS0L2I1P4Es3+Sv2HUd7qzswCbC+qFaLG5CUb/dF4A7xFHZweGxcrPfkJRpdYk9FozEGBjhYDO6c211HrZKdiAtXoq/PTUjBD8l8fgcc2MaTISDg3LepfeQ+NQBy
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -137,107 +137,151 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Kairui Song <kasong@tencent.com>
+A failed order-0 allocation can drain a discard list while other
+tasks keep adding work. Process one cluster, then give the allocator
+a chance to use it. Let the worker drain the rest.
 
-Factor the body of the discard loop into
-swap_device_discard_one_cluster(). It returns true when it has
-removed a pending cluster and returned it to the free list. Keep
-the discard flag set during I/O. Both existing callers continue
-to drain the list in this step.
+Walk the priority-ordered array including full devices. Pin one
+candidate before dropping swapon_rwsem and recheck its list under
+the device lock. An empty list costs no discard budget. A returned
+cluster consumes that type's budget for this folio even if a peer
+takes the cluster first. Track types because queue indices may
+change while I/O runs.
 
-Based on the single-cluster helper in Kairui Song and Lian Wang's
-v5 patch. Keep the change in foreground policy separate for review.
+Adapt the foreground bound from Kairui Song and Lian Wang's v5
+series to the flat swap queue.
 
 Link: https://lore.kernel.org/all/ed722bf572f44133ee44f5b2c3d90f53b99f38e2.1795439990.git.lianux.mm@gmail.com/
+Co-developed-by: Kairui Song <kasong@tencent.com>
 Signed-off-by: Kairui Song <kasong@tencent.com>
-Co-developed-by: Lian Wang <lianux.mm@gmail.com>
 Signed-off-by: Lian Wang <lianux.mm@gmail.com>
 ---
- mm/swapfile.c | 63 +++++++++++++++++++++++++++------------------------
- 1 file changed, 34 insertions(+), 29 deletions(-)
+ mm/swapfile.c | 80 ++++++++++++++++++++++++++++++++-------------------
+ 1 file changed, 50 insertions(+), 30 deletions(-)
 
 diff --git a/mm/swapfile.c b/mm/swapfile.c
-index f809799f0866..9ab45e3050e7 100644
+index 9ab45e3050e7..f27ef5649bbf 100644
 --- a/mm/swapfile.c
 +++ b/mm/swapfile.c
-@@ -869,44 +869,49 @@ static struct swap_cluster_info *isolate_lock_cluster(
+@@ -905,22 +905,14 @@ static bool swap_device_discard_one_cluster(struct swap_info_struct *si)
+ 	return true;
+ }
+ 
+-static bool swap_do_scheduled_discard(struct swap_info_struct *si)
+-{
+-	bool done = false;
+-
+-	while (swap_device_discard_one_cluster(si))
+-		done = true;
+-	return done;
+-}
+-
+ static void swap_discard_work(struct work_struct *work)
+ {
+ 	struct swap_info_struct *si;
+ 
+ 	si = container_of(work, struct swap_info_struct, discard_work);
+ 
+-	swap_do_scheduled_discard(si);
++	while (swap_device_discard_one_cluster(si))
++		cond_resched();
+ }
+ 
+ static void swap_users_ref_free(struct percpu_ref *ref)
+@@ -1594,33 +1586,56 @@ static void swap_alloc_entry(struct folio *folio)
  }
  
  /*
-- * Doing discard actually. After a cluster discard is finished, the cluster
-- * will be added to free cluster list. Discard cluster is a bit special as
-- * they don't participate in allocation or reclaim, so clusters marked as
-- * CLUSTER_FLAG_DISCARD must remain off-list or on discard list.
-+ * Discard one cluster. After the discard is finished, the cluster will be
-+ * added to the free cluster list. Discard clusters are special because they
-+ * don't participate in allocation or reclaim, so CLUSTER_FLAG_DISCARD must
-+ * remain set while a cluster is either queued or being discarded.
+- * Discard pending clusters in a synchronized way when under high pressure.
+- * Return: true if any cluster is discarded.
++ * Return a referenced, discard-capable device in priority order. A full
++ * device can have pending discards, so scan all devices in the queue.
   */
--static bool swap_do_scheduled_discard(struct swap_info_struct *si)
-+static bool swap_device_discard_one_cluster(struct swap_info_struct *si)
+-static bool swap_sync_discard(void)
++static struct swap_info_struct *
++swap_queue_get_discard_device(unsigned long skip_types)
  {
- 	struct swap_cluster_info *ci;
 -	bool ret = false;
- 	unsigned int idx;
+-	struct swap_info_struct *si, *next;
++	const unsigned long flags = SWP_WRITEOK | SWP_PAGE_DISCARD;
++	struct swap_info_struct *si;
++	unsigned int i;
  
- 	spin_lock(&si->lock);
--	while (!list_empty(&si->discard_clusters)) {
--		ci = list_first_entry(&si->discard_clusters, struct swap_cluster_info, list);
--		/*
--		 * Delete the cluster from list to prepare for discard, but keep
--		 * the CLUSTER_FLAG_DISCARD flag, there could be percpu_cluster
--		 * pointing to it, or ran into by relocate_cluster.
--		 */
--		list_del(&ci->list);
--		idx = cluster_index(si, ci);
-+	if (list_empty(&si->discard_clusters)) {
- 		spin_unlock(&si->lock);
--		discard_swap_cluster(si, idx * SWAPFILE_CLUSTER,
--				SWAPFILE_CLUSTER);
+ 	percpu_down_read(&swapon_rwsem);
+-start_over:
+-	plist_for_each_entry_safe(si, next, &swap_active_head, list) {
+-		if (!(si->flags & SWP_PAGE_DISCARD))
++	for (i = 0; i < swap_queue.nr_devs; i++) {
++		si = swap_queue.devs[i];
++		if (skip_types & BIT(si->type))
++			continue;
++		if ((READ_ONCE(si->flags) & flags) != flags)
++			continue;
++		/* Recheck under si->lock when removing the cluster. */
++		if (list_empty(&si->discard_clusters))
+ 			continue;
+-		percpu_up_read(&swapon_rwsem);
+ 		if (get_swap_device_info(si)) {
+-			ret = swap_do_scheduled_discard(si);
+-			put_swap_device(si);
++			percpu_up_read(&swapon_rwsem);
++			return si;
+ 		}
+-		if (ret)
+-			return true;
 -
--		spin_lock(&ci->lock);
--		/*
--		 * Discard is done, clear its flags as it's off-list, then
--		 * return the cluster to allocation list.
--		 */
--		ci->flags = CLUSTER_FLAG_NONE;
--		__free_cluster(si, ci);
--		spin_unlock(&ci->lock);
--		ret = true;
--		spin_lock(&si->lock);
-+		return false;
+-		percpu_down_read(&swapon_rwsem);
+-		if (plist_node_empty(&next->list))
+-			goto start_over;
  	}
-+
-+	ci = list_first_entry(&si->discard_clusters,
-+			      struct swap_cluster_info, list);
-+	/*
-+	 * Delete the cluster from the list, but keep CLUSTER_FLAG_DISCARD
-+	 * set while the discard is in flight. A percpu cluster may still
-+	 * point to it, or relocate_cluster() may encounter it.
-+	 */
-+	list_del(&ci->list);
-+	idx = cluster_index(si, ci);
- 	spin_unlock(&si->lock);
--	return ret;
-+
-+	discard_swap_cluster(si, idx * SWAPFILE_CLUSTER, SWAPFILE_CLUSTER);
-+
-+	spin_lock(&ci->lock);
-+	ci->flags = CLUSTER_FLAG_NONE;
-+	__free_cluster(si, ci);
-+	spin_unlock(&ci->lock);
-+	return true;
+ 	percpu_up_read(&swapon_rwsem);
++	return NULL;
 +}
 +
-+static bool swap_do_scheduled_discard(struct swap_info_struct *si)
++/*
++ * Process at most one pending cluster. Track swap types across I/O since
++ * queue indices can change while the topology lock is dropped. An empty
++ * list only rules out that device for the current scan.
++ */
++static bool swap_queue_discard_one_cluster(unsigned long *discarded_types)
 +{
-+	bool done = false;
++	unsigned long checked_types = *discarded_types;
++	struct swap_info_struct *si;
 +
-+	while (swap_device_discard_one_cluster(si))
-+		done = true;
-+	return done;
++	while ((si = swap_queue_get_discard_device(checked_types))) {
++		unsigned long bit = BIT(si->type);
++		bool done = swap_device_discard_one_cluster(si);
+ 
++		put_swap_device(si);
++		if (done) {
++			*discarded_types |= bit;
++			return true;
++		}
++		checked_types |= bit;
++	}
+ 	return false;
  }
  
- static void swap_discard_work(struct work_struct *work)
+@@ -1925,12 +1940,17 @@ int folio_alloc_swap(struct folio *folio)
+ 		}
+ 	}
+ 
+-again:
+ 	swap_alloc_entry(folio);
+ 
+ 	if (!order && unlikely(!folio_test_swapcache(folio))) {
+-		if (swap_sync_discard())
+-			goto again;
++		unsigned long discarded_types = 0;
++
++		/* Retry once per swap type that returned a cluster. */
++		while (swap_queue_discard_one_cluster(&discarded_types)) {
++			swap_alloc_entry(folio);
++			if (folio_test_swapcache(folio))
++				break;
++		}
+ 	}
+ 
+ 	/* Need to call this even if allocation failed, for MEMCG_SWAP_FAIL. */
 
 
