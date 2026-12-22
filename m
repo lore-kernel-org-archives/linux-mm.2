@@ -1,98 +1,89 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4683C606A31A
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 15:02:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E52CB606B391
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 16:11:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G+Gl2lWh
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uIc4YCjp
 Received: by kanga.kvack.org (Postfix)
-	id 5731F6B05B0; Tue, 22 Dec 2026 10:02:54 -0500 (EST)
+	id 67DC66B05B0; Tue, 22 Dec 2026 11:11:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4F57F6B05B1; Tue, 22 Dec 2026 10:02:54 -0500 (EST)
+	id 62E626B05B1; Tue, 22 Dec 2026 11:11:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3E3C66B05B2; Tue, 22 Dec 2026 10:02:54 -0500 (EST)
+	id 544046B05B2; Tue, 22 Dec 2026 11:11:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 1D67F6B05B0
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 10:02:54 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 9C8E34030A
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 15:02:53 +0000 (UTC)
-X-FDA: 85571936226.15.C916329
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 2606A2001B
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 15:02:50 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=G+Gl2lWh;
-	dmarc=pass (policy=none) header.from=infradead.org;
-	spf=pass (imf13.hostedemail.com: domain of BATV+9288b905114dc1fd110f+8521+infradead.org+hch@bombadil.srs.infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=BATV+9288b905114dc1fd110f+8521+infradead.org+hch@bombadil.srs.infradead.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 300EC6B05B0
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 11:11:09 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 97A33160340
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:11:08 +0000 (UTC)
+X-FDA: 85572108216.19.2A70A26
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 9811080010
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:11:06 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=uIc4YCjp;
+	spf=pass (imf30.hostedemail.com: domain of catalin.marinas@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=catalin.marinas@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797951771;
-	b=LcApdjapK5iRFDSRlkOIqe/aX5ZjnG2aAl4C3kMP4qaj80csOuKsoDMNNQjs14uLMfO2Ff
-	qEWiUVmlpnJXGGcGTB2kt71D8AK4A/iQ2K0/JnH7Hms3B1QftA3hGcxMOCwU7hxyjN4TQG
-	raUWuuuEADIitSwz1IyoaV+I9fawAwE=
+	t=1797955867;
+	b=x1468OWKrAudY4s+iU+o5nD/v9AyVh5FyglnBo7cH97uSR/O8nHqwlTPCZlhhUxjN1N1s1
+	ad/OI2jZ3S5SyLFQKyVblI7cr+R6BxMRz4+W5231RB/Ll6C3llckhX10mQU0g5X1qUrOXl
+	khihAvlOMXxiTPyO7/W5vq9pwZ2xxGQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797951771;
+	s=arc-20220608; t=1797955867;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ZIIfJOXiNfcBtAPVWU6o6nCkoq3AJwKtea/2C7F71E8=;
-	b=Rknkpv5n2C8UAgBRPGRSaQMqPz1S/4tArrMZGOZ+Go0O/AjHVrbCuysNAJZ98skdGorzxB
-	V/8QLlYSWad3Lzgx+i3bkGjD1BDTr0FrU3NhJpYS9zwpJMO7PACyOM4XoxwYHU6F3hZnle
-	PlOIC5YdgtcTGHxjYP6pwdL1Ugu6IHA=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=2dgXy80yfX+JIGxeBzIgUViqyNEZ3e17cWPjuIJn2U4=;
+	b=71gwod96k4QOwZz8MqIVjHs2U8foxl48bIKn630ERbKfHoRK2dSw3TkaUpfkwSBvHIMXpZ
+	B8abiyG/ASImyreqdOdOluqY9L+rKp8lP5pvcXIx5fktowInLUafpGiBas+BAeqSqbg0oa
+	wct/ZvrtaoaqHtBLp2YHKX19dQess88=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=G+Gl2lWh;
-	dmarc=pass (policy=none) header.from=infradead.org;
-	spf=pass (imf13.hostedemail.com: domain of BATV+9288b905114dc1fd110f+8521+infradead.org+hch@bombadil.srs.infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=BATV+9288b905114dc1fd110f+8521+infradead.org+hch@bombadil.srs.infradead.org
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=ZIIfJOXiNfcBtAPVWU6o6nCkoq3AJwKtea/2C7F71E8=; b=G+Gl2lWhqa4ZGMhcCi1724YacW
-	HbOH0+o2G4cnfgMXug9Z/XXlFSWpUgYiCekfq1YyStf9vp/1YbVM0T3b1GLapbIKRc5K9EiDY/n0o
-	C46Cf+bNiHq8o9wRLyEbFWyNZgMlrStktUmyvC0VQIm51KuGn9nHheyT6olzsYASFbosNPHlCFy+B
-	/IDO0uY3VHMuyR3bkVgcfqsiySCq6GXMuNMIqC16o2UDJb4OJp2/4oQ7TqiqWgP3qY/70QNdBVvA2
-	S03oTudKpNB2yM01VWdD4ehIb+iCAkNEGnEDqiDExURrCLYnm6lyPONoDK4iK+oUqjnqZ9gB96iSx
-	vFCgl+jw==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg1Nz-0000000AtbQ-2qXS;
-	Tue, 22 Dec 2026 15:02:43 +0000
-Date: Tue, 22 Dec 2026 07:02:43 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Jianyue Wu <wujianyue000@gmail.com>
-Cc: Jens Axboe <axboe@kernel.dk>, Minchan Kim <minchan@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
-	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Youngjun Park <youngjun.park@lge.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Pavel Machek <pavel@kernel.org>, linux-block@vger.kernel.org,
-	linux-mm@kvack.org, linux-pm@vger.kernel.org,
+	imf30.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=uIc4YCjp;
+	spf=pass (imf30.hostedemail.com: domain of catalin.marinas@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=catalin.marinas@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 90EF9152B;
+	Tue, 22 Dec 2026 08:11:02 -0800 (PST)
+Received: from gaia.lan (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7D69E3F628;
+	Tue, 22 Dec 2026 08:11:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797955865; bh=TEaPTA71R//G4MFQXF3xqTDkABl+rL5Ej6DkR+culbY=;
+	h=From:To:Cc:Subject:Date:From;
+	b=uIc4YCjpoMStLk1bC5VIZrIq/MPWlQ4bh7yGKZomNOW5rsNr7I/AIhewQ0nAgKleU
+	 PnzykaIjohfSLyDwsIzeydD8nDVOg6L3pb4kV/3vMRI9h6phUVlQQRrjn27DJvlwiv
+	 mmpaye/Vn+o3qVVQI/fKWAS7E82RS+exs2Y9cByA=
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Weilin Tong <tongweilin@linux.alibaba.com>,
+	Keqin Zhang <2024302183046@whu.edu.cn>,
+	Breno Leitao <leitao@debian.org>,
+	David Hildenbrand <david@kernel.org>,
+	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 0/2] block, mm/swap: skip non-persistent block
- devices for hibernation
-Message-ID: <ayqRE0ku6lXhipsu@infradead.org>
-References: <20261222121146.209419-1-wujianyue000@gmail.com>
+Subject: [PATCH 0/5] mm: kmemleak: assorted fixes mostly from Sashiko reports
+Date: Tue, 22 Dec 2026 16:10:51 +0000
+Message-ID: <20261222161059.2390225-1-catalin.marinas@arm.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222121146.209419-1-wujianyue000@gmail.com>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
-X-Rspamd-Server: rspam04
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 9811080010
 X-Rspam-User:
-X-Rspamd-Queue-Id: 2606A2001B
-X-Stat-Signature: 88k4pifugjcdzmjek8ffihe7d6984bjy
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1797951770-585496
-X-HE-Meta: U2FsdGVkX18prgJIMl85A+eREMs3GG1bmTC+7IUfvYSDBzpw6DZueY/JH3q7xy5i1QA0hklkAfMpOCZ6AHd+C6dsyzaGSb3JSFNSAaTGwS8MGv25T+/Ct/vCgSh/LaFUEaA/I3LNN/YYKMXcXhAUX0KhuzDBUJ4jjgvpk9oj2ZUkeGVuCVytcefbcGLVdPbyiZWDmffNvFibt/46WpOQI8+s1bzcxugc+c/Pvt2qsgAMo4h9DJTZqunqAQiI0RAdfbOS7itwM4CNzjvWLXAwGQWTMUTh8UouUWIBcTv2+RaUj8xI5NyjNpPlz0cKvyH1/T3OJ4+wlKej+gLAMEJbGPwtMvKwJiWjjuaAQFmDU1nr51MU9K1unBiGoh4dHKGCK75IcuxkhCdH2uZXtNHIlv7Co+6GNx+vhOUnZsg8OsVXAVtTR+FZDRJ5wc6vDsa9o3TEGcro5yXPKMJvsD/Fm49jabeQA6wF8x3a2hdevx7DuKElaprTgt7RkSngCihPYBSKxJDtw+yllOafBCkfI9183h6JXHzDl4jk1EtzqRBu9lXxe8LXCjGANWbrv+Mg0D8355iQOXt1/vXEeufwAXM+aZMCWEi94WDYGWCe/jip65XFuuRg5c09l498n87TahjUu2qFdWnQO22U1fVxIbFlbHEvNjGJQuPk+nArnwxYrg98LuF1R/xU66TsUIMJ1YWwOQmCUNDvTeiYKPGjf4B2FjnW2v6ZbxBg3Uh2xoBRD6UXaiCrrJjA7q/wfFT13hLdpFhLpNQOR073E7LC4+yALhNyrIfayEXuGEORaqNVByMCeSDBDIRTMv9FL/7AYpqC83C1dUry8m38Qxno2kWjjGp4wx6QR/dck6Hvw344/BFwIAzbhfzjckiXhhClZOxpf6t3YzdPBaqmnTaKMXRVmJGGDM1y3nUWMSKnT3GuxWXOrEpMRfxNdc9i8e9AawovqQ+SAx3c0QcZV1E
- XF3q6gNH
- BQl+KcCO+fIExEaKhMtWyJuqmjh3Ipuni5YRILGAQAUatL3ZQLJJOS4k5+zTwlwCAKdyVntyHLa4uLsLx3IbId2334CTsby/GqJq+rcm/XF9ZkHEEdnFv0om6OPS8bXkIZqS8PHh5T+nVTyudXvCYSnIjjB3nUZYGi06w+W8DM0h5ZZHgunHOvJDRcJdx3bCr4yWyFbXvJ4NsbjwPEcDPS70ZJknOLYoxn5c5M3dt8fY8xoRegnSQaFb0K9t7b2Cd3AWFN8DeLEG0LDooVDLjf24pot/P0H/fGa09OuReClpvDGqfHOOZ0nmoAi9KxjdE9bjejM3ghL6JcDDKMqfdQMq6156ulwntHDjfq+E4EVDf8wPDv3jRnaqnl9JY09NEp/6/+gkFtZmYseBv7Vq9HODjJX5T6nY8pTY2NUS+xQjD4keJCBsOn8ysrDTGNm00XwzCfSOmbBjRy172cbEPW7ont1Tz118qjTZ45JzGG5JNwsiuuJP4jm8E5a58WPYHcD5w8RPBnyS2Pu15AQLNcd1xbafHndl66zJ9y+eUVv+VsLeLkvhcxDpKOd9lYhY9/O1zOhdxymgU3clm5JDxALI6juEvnrSYv7jWjLcXX8Ak+SWHvhlHPvDYFEMOqctvge3PTjVel3KxwgNut9NjMOLQFScuUjht04JiPijA5G/L/AgjQ9HHZnFZmwobbi7V6zkWVFyy+cObmCsUEzngJUq6mn47vt7f9+YudfdT6WDwraClCAfV6dyT8bxF+c8EW2nqsQ9finLYJFeHo9hFIvRypUA4c6nNo0eSPAAhUO08kwhEyIJTM4w1mA==
+X-Stat-Signature: m78ynipp4b149wogcud8qxotc9fcu7a8
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797955866-35759
+X-HE-Meta: U2FsdGVkX1+zQ9UjMikwtoX8zbWx7772FbAwKJeHDCl5WEB6xr0jjG79qGJ1iMBP2ZNMdOvT4pWPdmHCS5lN6Ldr2zX36J1RJY14/WlP7mp5dNFRUBPLJ8S+CXeRyOBSTixhgNvXarVeKyPELpQnDA9Qb/dNcrPML7TfpRls0QdeGgVa+hngcWsX8qClD0o+qwbkSvktMl1V3/ItezbJCToMFe+YYKtA3T0d5F+TrKGN2fu8OaP5tBfCGwTmGhFRGAnEdiZOOyEeiUIptsLQpDcBK3vT62mfZAiH2d188w9t380s1fkAJHIzuSzE8yV3NqFmi5DmpvPWMnCSHq2gKPfJtFveNRNcWX2drdsnP9WIwDmz+tWpYE+yANdJLPVloz99XInErBddRUTU5W/qBTwh+ct9zzdPlx2RVjPWRStiQaCeVBWCAZqIFmri3N1nsbz3evY3hIkelSLHCJczV+uG8bitWg/YAPPXAVbyE9C91X1yE/030aXpzR/MJHes+uGWK9g2ir+9/25R9ZVyf6obIaWBr7gSAksczHUzPJukevWkeD2VNnkyugl07oE4tFEHcBLGuIIc6npffc2xddQp/iOINfkHDa3itOeeq4pkpDPntDwBEjSRENBcp1+eBRe8tNjQmYlHkCJ4CcTYPxRslHXW/PB00Fcomp+BhL/InGOvv4svqaRoyN1IZlcDDs213xNwG3CsZJBBiiISaq+JeQT2QLzCNJCpG2DrDtnrc/MwRsOSQtB1knjcCx6OVclGUGML1XyOmlYJf0MzXY1nYgT7k1s7vsPWQWSJEIVLRmD8D5Tq7BQVSF/7rnJlMoESENpgR3SBtCQLFLSd2o62PT7ROclT4qH6T/O0G4Mq/mScpFMh6WNHo+P8us56U4NqvRPrIMaV5S/GEfS6LKNIvfu+KWwTAtx2tRS0lka4F1i6XuPV8/eHzTU9QNxopGXgF5RIQA4XeisWiRe
+ TwgcpzPA
+ MNlNF0SgKvV0ApTrTr6oU/ZDJdCZJB0QvuZa9qf76RlS4wd43zjyfPLyyfpncFIEhnJq0qcKnZVeK5gutrT2xBFtEO1LejgB4Bpv7Tcq7n6A9UjemypbKtnYvRD+XU8D0AFhQKTpsNcZqyy7yW2S/a/SBcy+hBtJHcDFbP7lEFY9oYsuwB1xPBhPBGSwh+CVLu3qbcAeRzIfo2SlwPXpgAelROstiLGuNKxRufBqg+btHW6uQvTrz6nhmdZJwmaD2ldD0LJZZofY7S2kV3HZm4aLhoCMI3xcR6SZo33jZ9fc0rhuVmG6iN6AYgAFpR/YNHXJ4/X3lrpI44b0wkuGiPPzg5AMAz8UdZbvKhC5uoC22JqrtZ6IKT2EgAB64xxA8EoW2eKawLhEMdcq+rPJ4sGYYf/1qLnR5KR6yjeX5U6D/FQih3ren065kVJGuWvcymPeBPew12jt/XuU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,10 +92,61 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-I don't think this has any business in the block layer.  Fix the
-hibernation support to allow specifying a specific device instead of
-picking a random one, and warn when none is specified.  After a very
-long grace period we might than be able to phase out the current buggy
-auto selection.
+Hi Andrew,
+
+These are the kmemleak follow-ups mostly to Sashiko's reports and one
+more finding that turned up during code analysis. They are based on
+mm-new as they depend on Stefan's "mm: kmemleak: keep full physical
+address for OBJECT_PHYS objects". Normally I would have sent them at
+-rc1 but I keep getting patches from others trying to fix the Sashiko
+reports, so I might as well post them now (feel free to queue them post
+-rc1).
+
+Patch 1 fixes a potential page fault during scanning after vrealloc()
+shrinks an allocation with tag-based KASAN enabled. It affects 7.2
+onwards (including the 7.3 LTS) but I left out the Cc stable as it
+depends on object_tree_addr() from Stefan's patch: it would apply
+cleanly but fail to build. I'll send a separate backport once it's
+upstream.
+
+The other patches fix races reported by Sashiko, mostly around disabling
+kmemleak at runtime:
+
+- Patch 2 fixes a deadlock between stopping the scan thread via debugfs
+  and the scan thread waiting for scan_mutex. Keqin also reported this
+  one [1].
+
+- Patch 3 is Weilin's earlier patch [2] with a new commit log as it
+  fixes a different race, with the readers of the debugfs file, when
+  kmemleak is disabled before kmemleak_init().
+
+- Patch 4 prevents the scan thread from being stopped twice or restarted
+  after the disable-time cleanup. It depends on patch 2, otherwise it
+  would deadlock.
+
+- Patch 5 keeps tracking the partial frees until the scanning has
+  stopped, otherwise the scan can fault on the pages freed by
+  vrealloc().
+
+I'm sure there will be more but I think these are the ones worth fixing.
+
+LLM help, other than Sashiko (Claude, Codex): race analysis, testing,
+code and commit log checks/suggestions, identifying the problem fixed by
+patch 1.
+
+[1] https://lore.kernel.org/r/179782980660.186134.4965535990944003511@whu.edu.cn
+[2] https://lore.kernel.org/r/149d93f2cfe20d355f4d9882ce2bf99030217772.1793871596.git.tongweilin@linux.alibaba.com
+
+Catalin Marinas (4):
+  mm: kmemleak: ignore the KASAN tags when splitting an object
+  mm: kmemleak: do not block the scan thread on scan_mutex
+  mm: kmemleak: stop the scan thread with scan_mutex held
+  mm: kmemleak: track partial frees until the scanning has stopped
+
+Weilin Tong (1):
+  mm: kmemleak: hold scan_mutex while freeing the kmemleak objects
+
+ mm/kmemleak.c | 42 ++++++++++++++++++++++--------------------
+ 1 file changed, 22 insertions(+), 20 deletions(-)
 
 
