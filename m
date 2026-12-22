@@ -1,94 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1E029606A31A
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 14:41:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4683C606A31A
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 15:02:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fsDeuBL3
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G+Gl2lWh
 Received: by kanga.kvack.org (Postfix)
-	id E61936B05B7; Tue, 22 Dec 2026 09:41:15 -0500 (EST)
+	id 5731F6B05B0; Tue, 22 Dec 2026 10:02:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E13366B05B8; Tue, 22 Dec 2026 09:41:15 -0500 (EST)
+	id 4F57F6B05B1; Tue, 22 Dec 2026 10:02:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D28B56B05B9; Tue, 22 Dec 2026 09:41:15 -0500 (EST)
+	id 3E3C66B05B2; Tue, 22 Dec 2026 10:02:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id A18D56B05B7
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 09:41:15 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 328D4121839
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 14:41:15 +0000 (UTC)
-X-FDA: 85571881710.19.D773E9A
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 7D4E414000E
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 14:41:13 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fsDeuBL3;
-	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 1D67F6B05B0
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 10:02:54 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 9C8E34030A
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 15:02:53 +0000 (UTC)
+X-FDA: 85571936226.15.C916329
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 2606A2001B
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 15:02:50 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=G+Gl2lWh;
+	dmarc=pass (policy=none) header.from=infradead.org;
+	spf=pass (imf13.hostedemail.com: domain of BATV+9288b905114dc1fd110f+8521+infradead.org+hch@bombadil.srs.infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=BATV+9288b905114dc1fd110f+8521+infradead.org+hch@bombadil.srs.infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797950473;
-	b=tAGn1ts5HhHuGlF+a1QeSa78Z1mEyEYcaG8nZSuVeh23h5Dw6PSwslY6yxZjFVlHTEe0SI
-	yut1QgfskmtQ15abGyLTBdwK4Pkey8ZFLe/0SxJA4zxlp+4G+n3FQTsD5CQFT3G5lfjvs+
-	Pebe8SXjLRv5y+6PX0H3C4Yn5k4EIlE=
+	t=1797951771;
+	b=LcApdjapK5iRFDSRlkOIqe/aX5ZjnG2aAl4C3kMP4qaj80csOuKsoDMNNQjs14uLMfO2Ff
+	qEWiUVmlpnJXGGcGTB2kt71D8AK4A/iQ2K0/JnH7Hms3B1QftA3hGcxMOCwU7hxyjN4TQG
+	raUWuuuEADIitSwz1IyoaV+I9fawAwE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797950473;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797951771;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8s2YqT35iSIeMXxVi7KGg7SjuRHYc/POM6LP3RtUCTU=;
-	b=KeOAQiS3zEqw4ObakRMVSylj3GpASHq9K1qqcliqa1WiFaURPIIFcMh3JsnSSkpVKhkpWc
-	YcShfeLLgBe9tfBqYmWvMbt2Ci0A7E81byb9WaNVSyAuFYAf3haxWemLLPHRM+iTKKko+R
-	zdwINhqisQC1QsBnjy+7hrlrfI9r6TA=
+	bh=ZIIfJOXiNfcBtAPVWU6o6nCkoq3AJwKtea/2C7F71E8=;
+	b=Rknkpv5n2C8UAgBRPGRSaQMqPz1S/4tArrMZGOZ+Go0O/AjHVrbCuysNAJZ98skdGorzxB
+	V/8QLlYSWad3Lzgx+i3bkGjD1BDTr0FrU3NhJpYS9zwpJMO7PACyOM4XoxwYHU6F3hZnle
+	PlOIC5YdgtcTGHxjYP6pwdL1Ugu6IHA=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fsDeuBL3;
-	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 715B742277;
-	Tue, 22 Dec 2026 14:41:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0080F1F000DA;
-	Tue, 22 Dec 2026 14:41:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797950472;
-	bh=8s2YqT35iSIeMXxVi7KGg7SjuRHYc/POM6LP3RtUCTU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fsDeuBL3WR9E3epUpGVP7K8Q/PqTTtC8lqQXrnyU0TP/rxUJXkBTfJai/XlX7TLV3
-	 JjAo0J60vbPmtqmd+BzrZlIQm9AUzFezuqxLVm8SrYLyhbZqmTuP+ixzWw/0jwkUW5
-	 RxZ8GBlvuElcEzlPlJUIwcqF7xEJiZHDcdBs9sT16+cEzHP3HXU+VGf6yg/pK5Lq3G
-	 cf+hZgaDb8dLF/Mq0ye9MS2SUNYByr7hcpPI9/zAZeEykHiUj3HYXreDEnXJFzu+PI
-	 z1knYYn9IcER1cTal6dAHO6BXPMbOMG9hJvLAjn7TAciVQM8OxwSKuL3sfTqSbqJpd
-	 tLPAkGraD5vqg==
-Message-ID: <sashiko-outbox-284478@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] writeback: wake queued completion waiters on writeback
- progress
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jia Zhu" <zhujia.zj@bytedance.com>, "Jan Kara" <jack@suse.cz>, "Christian
- Brauner" <brauner@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>
-Cc: "Tejun Heo" <tj@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, "Julian
- Sun" <sunjunchao@bytedance.com>, "Andrew Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org
-In-Reply-To: <20261221144045.20429-1-zhujia.zj@bytedance.com>
-References: <20261221144045.20429-1-zhujia.zj@bytedance.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf13.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=G+Gl2lWh;
+	dmarc=pass (policy=none) header.from=infradead.org;
+	spf=pass (imf13.hostedemail.com: domain of BATV+9288b905114dc1fd110f+8521+infradead.org+hch@bombadil.srs.infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=BATV+9288b905114dc1fd110f+8521+infradead.org+hch@bombadil.srs.infradead.org
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=ZIIfJOXiNfcBtAPVWU6o6nCkoq3AJwKtea/2C7F71E8=; b=G+Gl2lWhqa4ZGMhcCi1724YacW
+	HbOH0+o2G4cnfgMXug9Z/XXlFSWpUgYiCekfq1YyStf9vp/1YbVM0T3b1GLapbIKRc5K9EiDY/n0o
+	C46Cf+bNiHq8o9wRLyEbFWyNZgMlrStktUmyvC0VQIm51KuGn9nHheyT6olzsYASFbosNPHlCFy+B
+	/IDO0uY3VHMuyR3bkVgcfqsiySCq6GXMuNMIqC16o2UDJb4OJp2/4oQ7TqiqWgP3qY/70QNdBVvA2
+	S03oTudKpNB2yM01VWdD4ehIb+iCAkNEGnEDqiDExURrCLYnm6lyPONoDK4iK+oUqjnqZ9gB96iSx
+	vFCgl+jw==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xg1Nz-0000000AtbQ-2qXS;
+	Tue, 22 Dec 2026 15:02:43 +0000
+Date: Tue, 22 Dec 2026 07:02:43 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Jianyue Wu <wujianyue000@gmail.com>
+Cc: Jens Axboe <axboe@kernel.dk>, Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
+	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Pavel Machek <pavel@kernel.org>, linux-block@vger.kernel.org,
+	linux-mm@kvack.org, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 0/2] block, mm/swap: skip non-persistent block
+ devices for hibernation
+Message-ID: <ayqRE0ku6lXhipsu@infradead.org>
+References: <20261222121146.209419-1-wujianyue000@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 14:41:11 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222121146.209419-1-wujianyue000@gmail.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 7D4E414000E
-X-Stat-Signature: b4ib4fswosztfbzbtfx7bknks4grokk1
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797950473-840275
-X-HE-Meta: U2FsdGVkX1/ELEnuzjandGy+KUtk15dYXCXnYN5/j6POgAx8vM7vlMxE4JAm/nt7W6RDrEEyEj72zee2jcdO+lbwtLH5fBPOUg6baD4SmqKqWLNtra3vpFhD/pbSU93Hq4NYUPMDRhwVArP5P6P1SBb1uQPvCs+EEmsB9/EMOn89+6GnN0M0dO5FhyyeRjWg9xKToSdEr4DGSLEYwBqYGaItTnH/KAkacJISmROZfuodMjUjpOPFHWbrVCB1gpX2dKhOZlJshyLn9b1fqXVH2Jzh9JSQb8rUhUaAkE6H9fZFqDkYBwX5ZpK41xxAPleA3ThcJePVLBB3U+ZxaMSlVeZ6CUe6078lg9XrMI2aHtxn/TLJeHUx5Lc+qBuouo/pH0z/qUVwCUTnzkcD20tY4kK4bjft0ixu6kLuQLiTNQ/4d3TXwYihgRVedbPN9aKPn6SS+EjD4A+dTddlyTKyeBxXG/0BRWv+s4Wh5REA21aiDIi5aiL/4NTCXMH04qQza8r9irEu2hFxZilbitPkBWeFOr+nxDK471bWHLTqHHseJroHr8qRF/MPgIzqIIgfS6n6qD2oWh05Uht30jCqcHzqNEvBMrWoodgY0Ap/JOJ/GkAcH/tLkcqkLDXLUBoM+bLfXBykM42AYrRWSnuMLga1NFaeEpN1Tg+fjLXpo7oJPTgIqhyfZRFxa4ffpHeqaWCPwYCbFzzAK7sXPQOKoXpydP2Y/elPvSFVwA2OM0yH6hpdbuoiMUxQiIYvRr3SBGgaymzwsCCoRcXmuQKe8SwwK1IEcGI/Dsgs8CUhe122sSyTOo+Z2alX9DrpdrvYVJ4yBjPGQlSl9MNGbjGaGM1CSrorcXpE5BLJlxdejpKXo65UnQWWIrZy3IikbFhQBL3vV/h4lfJnDYfsB4P8EMsx0ej0CXeIiddQgbkIRvW0F0NMyUjfzc3rL5xcTHDBoingbr1OoRl7ALII1pZ
- dvpLAWfA
- Tmpj90l16v+Tt0EWmr7rrroQv/tGEzpO/h8vv9YgV5/u3LLx4CqzQVxSVwpkmXP++YgZD3ZtQP20yWlhwOaP6x7arphHv6h6m7qp1mCXFkTWP1FH6HMWSTxhqlCOlVeqec6CPquGkVm3Kq86cMxQqf/su+XVccC3OOHTApCe4J4H6Iyq8YifpPyOwHwoi/16+OoPT/wT/bOXtX7uFXqHiaqqjfN9FZIozPqP3t47HqUPrcPIY3KTx1Bq9rMVGbNRMiCbF/fhg7QM9Os8+PetbuyLnt3wzxBZ1CFpyG9H3P/lC7PMnk39Q+cPFUUSpmdDR9JeJrdSBH/HmsLxZiaYN7lJh0nRuv38gNoRBodR0XTA8ILq8BVswQv+NxdmC1hFbygDeSGdW2ovclaVwWYnHev8aVXbBC6AJFo7qaZ1nHkuHHBuN9cJoD/1WY0sefhmPv53aOehzWYP1ERYML4Q8cOGncfb5SW9iLfzkE/TH4TMxo22V5KcRzZlJfAlPSb4DeXH+RFzleVrUG7NjdRX/6p2D1QjX2uwU1A00gIuDqSKZbgNrDPXG5xn5a7otlBEfVHqGCIUX329OSwFUaoC/LmbsfUwH3VU1VhgMDcP09DFXYgYf/md+K1uDjQ9bae14+8FAPt3WR/iU3WFOXE3bTil9DBuCp0h+qqecn1W/gppe9oAUVZSD5sK7CimMXjxLuAP0xZebKgtPGlVvWFyKQxMutRVoRi35ezh24b2HJnS/t677dApLeV1WPmi/LilTgyYrdsy2LFj28UQ=
+X-Rspamd-Queue-Id: 2606A2001B
+X-Stat-Signature: 88k4pifugjcdzmjek8ffihe7d6984bjy
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797951770-585496
+X-HE-Meta: U2FsdGVkX18prgJIMl85A+eREMs3GG1bmTC+7IUfvYSDBzpw6DZueY/JH3q7xy5i1QA0hklkAfMpOCZ6AHd+C6dsyzaGSb3JSFNSAaTGwS8MGv25T+/Ct/vCgSh/LaFUEaA/I3LNN/YYKMXcXhAUX0KhuzDBUJ4jjgvpk9oj2ZUkeGVuCVytcefbcGLVdPbyiZWDmffNvFibt/46WpOQI8+s1bzcxugc+c/Pvt2qsgAMo4h9DJTZqunqAQiI0RAdfbOS7itwM4CNzjvWLXAwGQWTMUTh8UouUWIBcTv2+RaUj8xI5NyjNpPlz0cKvyH1/T3OJ4+wlKej+gLAMEJbGPwtMvKwJiWjjuaAQFmDU1nr51MU9K1unBiGoh4dHKGCK75IcuxkhCdH2uZXtNHIlv7Co+6GNx+vhOUnZsg8OsVXAVtTR+FZDRJ5wc6vDsa9o3TEGcro5yXPKMJvsD/Fm49jabeQA6wF8x3a2hdevx7DuKElaprTgt7RkSngCihPYBSKxJDtw+yllOafBCkfI9183h6JXHzDl4jk1EtzqRBu9lXxe8LXCjGANWbrv+Mg0D8355iQOXt1/vXEeufwAXM+aZMCWEi94WDYGWCe/jip65XFuuRg5c09l498n87TahjUu2qFdWnQO22U1fVxIbFlbHEvNjGJQuPk+nArnwxYrg98LuF1R/xU66TsUIMJ1YWwOQmCUNDvTeiYKPGjf4B2FjnW2v6ZbxBg3Uh2xoBRD6UXaiCrrJjA7q/wfFT13hLdpFhLpNQOR073E7LC4+yALhNyrIfayEXuGEORaqNVByMCeSDBDIRTMv9FL/7AYpqC83C1dUry8m38Qxno2kWjjGp4wx6QR/dck6Hvw344/BFwIAzbhfzjckiXhhClZOxpf6t3YzdPBaqmnTaKMXRVmJGGDM1y3nUWMSKnT3GuxWXOrEpMRfxNdc9i8e9AawovqQ+SAx3c0QcZV1E
+ XF3q6gNH
+ BQl+KcCO+fIExEaKhMtWyJuqmjh3Ipuni5YRILGAQAUatL3ZQLJJOS4k5+zTwlwCAKdyVntyHLa4uLsLx3IbId2334CTsby/GqJq+rcm/XF9ZkHEEdnFv0om6OPS8bXkIZqS8PHh5T+nVTyudXvCYSnIjjB3nUZYGi06w+W8DM0h5ZZHgunHOvJDRcJdx3bCr4yWyFbXvJ4NsbjwPEcDPS70ZJknOLYoxn5c5M3dt8fY8xoRegnSQaFb0K9t7b2Cd3AWFN8DeLEG0LDooVDLjf24pot/P0H/fGa09OuReClpvDGqfHOOZ0nmoAi9KxjdE9bjejM3ghL6JcDDKMqfdQMq6156ulwntHDjfq+E4EVDf8wPDv3jRnaqnl9JY09NEp/6/+gkFtZmYseBv7Vq9HODjJX5T6nY8pTY2NUS+xQjD4keJCBsOn8ysrDTGNm00XwzCfSOmbBjRy172cbEPW7ont1Tz118qjTZ45JzGG5JNwsiuuJP4jm8E5a58WPYHcD5w8RPBnyS2Pu15AQLNcd1xbafHndl66zJ9y+eUVv+VsLeLkvhcxDpKOd9lYhY9/O1zOhdxymgU3clm5JDxALI6juEvnrSYv7jWjLcXX8Ak+SWHvhlHPvDYFEMOqctvge3PTjVel3KxwgNut9NjMOLQFScuUjht04JiPijA5G/L/AgjQ9HHZnFZmwobbi7V6zkWVFyy+cObmCsUEzngJUq6mn47vt7f9+YudfdT6WDwraClCAfV6dyT8bxF+c8EW2nqsQ9finLYJFeHo9hFIvRypUA4c6nNo0eSPAAhUO08kwhEyIJTM4w1mA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,119 +101,10 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] writeback: wb_wakeup_queued_progress() repeats wake_up_all()
-  under work_lock
-- [Medium] writeback: per-inode work_list read in writeback_sb_inodes()
-  bounces work_lock
---
+I don't think this has any business in the block layer.  Fix the
+hibernation support to allow specifying a specific device instead of
+picking a random one, and warn when none is specified.  After a very
+long grace period we might than be able to phase out the current buggy
+auto selection.
 
-commit ddef6df0d5e0e6e22fc51afc72787166f28253ee
-Author: Jia Zhu <zhujia.zj@bytedance.com>
-
-writeback: wake queued completion waiters on writeback progress
-
-This commit tracks the earliest enqueue timestamp on wb->work_list in
-wb->work_list_stamp and scans queued work items in writeback_sb_inodes()
-to wake aged completion waiters during slow writeback.
-
-> diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
-> index 15260cf2a29b0..d610989cfb44d 100644
-> --- a/fs/fs-writeback.c
-> +++ b/fs/fs-writeback.c
-
-[ ... ]
-
-> +static void wb_wakeup_queued_progress(struct bdi_writeback *wb,
-> +				      unsigned long now, unsigned long timeout)
-> +{
-> +	unsigned long wake_thresh =3D now - HZ * timeout / 4;
-> +	unsigned long next_stamp =3D now;
-> +	struct wb_writeback_work *qwork;
-> +
-> +	spin_lock_irq(&wb->work_lock);
-> +	list_for_each_entry(qwork, &wb->work_list, list) {
-> +		unsigned long stamp =3D qwork->done ?
-> +			READ_ONCE(qwork->done->progress_stamp) : 0;
-> +
-> +		if (!stamp)
-> +			continue;
-> +		if (time_before(stamp, wake_thresh))
-> +			wake_up_all(qwork->done->waitq);
-> +		else if (time_before(stamp, next_stamp))
-> +			next_stamp =3D stamp;
-> +	}
-> +	WRITE_ONCE(wb->work_list_stamp, next_stamp);
-> +	spin_unlock_irq(&wb->work_lock);
-> +}
-
-[Severity: High]
-Can this loop call wake_up_all() repeatedly on the same waitqueue while
-holding wb->work_lock with IRQs disabled?
-
-Every wb_completion shares either &bdi->wb_waitq or the global
-memcg_cgwb_frn_waitq.  Unprivileged threads calling syncfs() during slow
-writeback can queue N work items onto wb->work_list all waiting on
-&bdi->wb_waitq via __writeback_inodes_sb_nr().
-
-Because wake_up_all() does not synchronously update other items'
-progress_stamp, the loop wakes the same waitqueue up to N times.  On SMP,
-tasks woken by earlier iterations can resume, emit the unratelimited
-pr_info() in wb_wait_for_completion_cb(), and re-queue before the loop
-finishes, leading to O(N^2) wakeups and log flooding.
-
-Holding spin_lock_irq(&wb->work_lock) across the list scan and repeated
-wakeups also stalls I/O completion IRQ/softirq handlers in
-__folio_end_writeback() -> wb_inode_writeback_end(), which acquires
-wb->work_lock while holding mapping->i_pages xa_lock.
-
-Deduplicating the waitqueues to wake and calling wake_up_all() after
-releasing wb->work_lock would avoid both the redundant wakeups and the
-extended IRQ-off lock hold time.
-
-[ ... ]
-
-> @@ -2120,9 +2153,15 @@ static long writeback_sb_inodes(struct super_block=
- *sb,
->  		__writeback_single_inode(inode, &wbc);
-> =20
->  		/* Report progress to inform the hung task detector of the progress. */
-> -		if (work->done && work->done->progress_stamp && timeout &&
-> -		   (jiffies - work->done->progress_stamp) > HZ * timeout / 2)
-> -			wake_up_all(work->done->waitq);
-> +		if (timeout) {
-> +			unsigned long now =3D jiffies;
-> +			unsigned long thresh =3D now - HZ * timeout / 2;
-> +
-> +			wb_wakeup_progress(work->done, thresh);
-> +			if (!list_empty(&wb->work_list) &&
-> +			    time_before(READ_ONCE(wb->work_list_stamp), thresh))
-> +				wb_wakeup_queued_progress(wb, now, timeout);
-> +		}
-> =20
->  		wbc_detach_inode(&wbc);
->  		work->nr_pages -=3D write_chunk - wbc.nr_to_write;
-
-[Severity: Medium]
-Will checking list_empty(&wb->work_list) after every inode bounce the
-wb->work_lock cacheline?
-
-In struct bdi_writeback, work_lock, work_list, and work_list_stamp share
-the same cacheline.  Previously, background and kupdate writeback had
-work->done =3D=3D NULL and never touched this cacheline per inode.
-
-On high-IOPS small-file writeback with sysctl_hung_task_timeout_secs
-enabled, I/O completion handlers on other CPUs acquire wb->work_lock in
-__folio_end_writeback() -> wb_inode_writeback_end() while holding
-mapping->i_pages xa_lock.  Reading wb->work_list on every inode pulls that
-cacheline into Shared state on the flusher CPU and causes repeated
-cacheline invalidations on completion CPUs.
-
-Gating the wb->work_list check on elapsed time since start_time would keep
-wb->work_lock off the per-inode hot path.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221144045.2042=
-9-1-zhujia.zj@bytedance.com?part=3D1
 
