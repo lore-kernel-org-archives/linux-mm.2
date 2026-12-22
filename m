@@ -1,127 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7EB32606A31A
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 10:35:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2E61606A333
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 10:44:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUc5LAQV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhRncmpe
 Received: by kanga.kvack.org (Postfix)
-	id E87B16B05B1; Tue, 22 Dec 2026 05:35:17 -0500 (EST)
+	id BDCDC6B05B0; Tue, 22 Dec 2026 05:44:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E39396B05B3; Tue, 22 Dec 2026 05:35:17 -0500 (EST)
+	id BB5956B05B1; Tue, 22 Dec 2026 05:44:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D4E086B05B4; Tue, 22 Dec 2026 05:35:17 -0500 (EST)
+	id AF1EB6B05B2; Tue, 22 Dec 2026 05:44:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id B75446B05B1
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 05:35:17 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 270A21217B4
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 10:35:17 +0000 (UTC)
-X-FDA: 85571261874.15.9D73A6C
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 8BA176B05B0
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 05:44:20 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 16FCB160263
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 10:44:20 +0000 (UTC)
+X-FDA: 85571284680.28.5E49924
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 79AC1C0007
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 10:35:15 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oUc5LAQV;
+	by imf16.hostedemail.com (Postfix) with ESMTP id 54899180010
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 10:44:18 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dhRncmpe;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
+	spf=pass (imf16.hostedemail.com: domain of will@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=will@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797935715;
-	b=Cz03biHazYFpmioclvQF95EA7RaiVo7nJYHOqYHlBiMraRTA6ZndyFHqexUD1EPGtAX/Du
-	HAI7EBmirjsgT54OsnucEFFqmQGphCQoiLSM35IKWZ5QV7PDwCK8JP3hxAcXF6DFYJEdWb
-	THCyQGwDViEy0hOhgtQUMeS0bblCVA8=
+	t=1797936258;
+	b=jxfp9k8nTam5wUYcnbpqN9OiKHC3E2Z71R8Xu0ANaGNdpO0wDEV1rfE3hMmCAsrb7STkut
+	9dUSxi8gAaqfqXJi6f/49fuIXruuDwbNo2AHkQCz554l/Frf+RI2vfYHnFWjIiQRbXWlaw
+	R38G1uPSCZzutZxQWailOPmHS8B+n0s=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797935715;
+	s=arc-20220608; t=1797936258;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FPlw34GDprIZlhinkWX6HaVzFshExORfiV69msB8psk=;
-	b=7fffsSfPO+s5JszcK9pgh18hQFEredN8BTnrOx1SU3QQVi1EiJZq7lNAEv0446VQaB+xF8
-	4NMyaJaNfjrP+Uon6niqFMENCAvkLbfJB0XH0F5XhypYYtfcIOq9hVhybkXNkvQS0NrhnY
-	7wTelbjyJgzeNrBKiRcPe09ayKW83QU=
+	bh=UkiIiiPI28Nvd7YtsE4a77FSZiI6qVnKAWZ8BGAuvVQ=;
+	b=KJ5xAmg04O5wDpGVpEh7pXRcM8mCCuQ555O+5wwx6dy2mqMpmCpHJQYfUM3+3BzhNQczWz
+	ofWPs3rJ9SaAyTte81OpnwLZNM5+JzfWzQ5gjhCoO4iMkVpz44u06hFumoZelDxPIeVYoW
+	T1jCqZ7Mv3KPp7DVDeKm7xqVPfPAf18=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oUc5LAQV;
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dhRncmpe;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
+	spf=pass (imf16.hostedemail.com: domain of will@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=will@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6120F41416;
-	Tue, 22 Dec 2026 10:35:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9C701F000D9;
-	Tue, 22 Dec 2026 10:35:01 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8620742F26;
+	Tue, 22 Dec 2026 10:44:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67C551F000D9;
+	Tue, 22 Dec 2026 10:44:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797935714;
-	bh=FPlw34GDprIZlhinkWX6HaVzFshExORfiV69msB8psk=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=oUc5LAQVvSZUh4SuCYV32Zs0CSbYB2XCKojgA8U3H4OdBZ4AumlgHsX6yMuaUGKic
-	 e6hc0sIwgR/PhriIILMQl53D11BfVNNc0RdF9bqTdunLCdlAapMapd2DbWverV3zm8
-	 MZ/7NYULJMeGhjC39blp2qVJ/3DOlZHU8JTQdHlFZauBZI+yKnh/IyZgi5W7vg2W6y
-	 lZ8rgfOBwOMIijWB6pryXi34rgepWR0Ubkq3iqChdwtYljAi4jblD/RLqDDzQ+4Wr4
-	 g6fxvRLFG38iS0FnO+JRLqkRtObXBif/eoxh8YRb4I8pfRtEFQu5drAY45W8wD1gY5
-	 6niODsAE21dZQ==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>
-Cc: linux-coco@lists.linux.dev, Vasily Gorbik <gor@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian K?nig <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	x86@kernel.org, dri-devel@lists.freedesktop.org,
-	iommu@lists.linux.dev, linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 04/37] s390/mm: Clear memory before making it shared
-In-Reply-To: <e7605911-0d29-4b57-b265-de3588513178-agordeev@linux.ibm.com>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-5-aneesh.kumar@kernel.org>
- <786914c9-1d5c-499a-91c5-7f77aa97f958@linux.ibm.com>
- <e7605911-0d29-4b57-b265-de3588513178-agordeev@linux.ibm.com>
-Date: Tue, 22 Dec 2026 16:04:58 +0530
-Message-ID: <yq5azetxk3hp.fsf@kernel.org>
+	s=k20260515; t=1797936257;
+	bh=UkiIiiPI28Nvd7YtsE4a77FSZiI6qVnKAWZ8BGAuvVQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dhRncmpeN4vFR/CIyuVsm97I6cx1bGmU2vdK+GQy3Jo8Ee8gOgfIeGo6gk5VYob7J
+	 aQOEitnAMBhiTpvAU8mE66K39Jbv9izJodDpOTqPZffhopymL/wH12aYz0PnXhhonD
+	 rJFELGeBxRy6t39L2vb9IOZeUGtPcTRUo1oU73bBzYb2aBlkutFd/jmHARpVp4Budx
+	 JVVlL4mowXFNSu8XfYE+KuqV8IhyoRlSbEHvLmLhQvy5yQjqZq8s8+e+yZfJ+iGIOR
+	 2JVm1C853VNnNFqSzGwR/EHAgTQvoeiRYhWvuBqefNnRrPIqsNow07vrrzuJPSg5WY
+	 J6D/BhzK68V0g==
+Date: Tue, 22 Dec 2026 10:44:10 +0000
+From: Will Deacon <will@kernel.org>
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: catalin.marinas@arm.com, mark.rutland@arm.com, kees@kernel.org,
+	shuah@kernel.org, maz@kernel.org, thomas.weissschuh@linutronix.de,
+	ebiggers@kernel.org, tglx@kernel.org, kmal@cock.li,
+	yeoreum.yun@arm.com, linusw@kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH 0/2] arm64: Add support for Syscall User Dispatch
+Message-ID: <aypUeq1iDFLIDPKA@willie-the-truck>
+References: <20261221070607.1793569-1-ruanjinjie@huawei.com>
+ <aykLUq5PNfLitGn2@willie-the-truck>
+ <2402a4b5-26b1-4a67-b6bc-956aed3e59c0@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Rspamd-Server: rspam11
-X-Rspam-User:
-X-Stat-Signature: rwtkgffwkkuuorm5mwxcsnxw8mynjikr
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <2402a4b5-26b1-4a67-b6bc-956aed3e59c0@huawei.com>
+X-Stat-Signature: 6qs9chyfj4acsnmu8a46e11ypcqoy7wd
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 79AC1C0007
-X-HE-Tag: 1797935715-86796
-X-HE-Meta: U2FsdGVkX1/ZPyv8NJEF4T+ai8sTkJ69Lec1I869yCwy5FraHC2TEZmkP7DNFar2gSZBJA+hG4HejVu7libV2IO5Ydofp5u1WOk38gqyESTyTdKsh1NnJNnxEPUqV2R9xVbmlK7ZufteAJezFLTkU11ezeuP41//+ovEWnug+ccBCtb2H+pLM+HnY3d0pvTXtWz45v4hFoLuzYhdWyHOoDawjNyeS/M925zbiJKqRdMrenjNvrDnZdMsHHD1ihRZ5ntwEEupmkz/Ei3WZIFonZqRVpHmhgic0p4ukuJ+s/m+CqmSXgbwJAX5Y04Smqw9P4nS4ACBNJOqn/JcT5sCDXNxjZwdtqWS8e3DNRCCpsR4bD979D+VT4fxVTfHf01IkCrlCioGM433H41jDhatoQqdbNLMGOgFMyXa09Ij6ySGVHYmjSeaogbE5/addR4qIJJnmDrNB8AhRcc0a0cZKHadkw8NYlh4KZeGQTws7sfVvP5o6BP9pvfR9uvfKBL/gieCs9/102naY5uKta0jG/5Ewjfcpy7ZjPwVu4crw/KNF5EfsHzxoh3jHS24RKAqVHxHJxg9jdIWIIqTN4NcJ64jg8+4z9pbCPmjcATQN31kH8uy1Dc3UfIFjBrzsRPsW1HgR+D1o/tlJiQZ+47IE3Wdb9l38ZGAA6vq9OMgJL8yZEk74+/Apo0rL/1Pbwh030SGJ287/+WLM1xwPv23ILVuYQ2niMXSU2jUIXPw0tOPSPYcmAFpfwGUj71H+XrYSerQy9IuPTs5tBr/USpZKuSimamzem6Cb92g766s0RULh6XTtxpFkVXomrCNxEEQEYRyYzvjqRLlursZ5grg+nic2yEqxFQONIJtQztQhkVJDNdfbTl4Bek6LoR1GrvU/I60MAgiIVP1OFY4m4DRfaOW+ljoK5XF6OKzg0g0xAG74N90F88k1inEW/8Yah2oyPnUzURWuQ8Tj5pkobm
- 2LukUC7l
- 4x9JbmBqDGOU15wfdlkr0GbEivGko/ksl7xl2dHoiTl4jlDPYBQ4X1mIRwRnRaAXv52otnXD1/DlZ1jg47aKE1uYiGLusbAHOTJjqVNmJ18Ejhhf4KeiYlPgc9dh/d+9m6ggCpFSdFrGbWomruNO56WyZNbFm9eWKE7ykrU14tB+Vdv9x6ZcFKFeXwJ4RehNEP/CAT/sFmXGIsmx8Bg15cXoQb3etEYe/a2ihkybj5COQs4wk58YrJW9ID7irXBy17eh63RLLwgMbpnGwriiZ8AbVB9spuGy64CWOznBeaDu0/6w637Eo4vptzSUO4twiChholRqShog3euzTkLin4YaGJBJipl/AEhtx808qvBogf7EJbOxLDdlQ2d3hPtF8EO2gM3AtPzSz5KXr65hr8yF0z5gd+0zmBgRXdTBl6RHuf8+HIhs7I0Kc6FJcrBjvMKwrdUXyiDcnYvgNZQ2VeVCnEdYS5hwuTwnRxOnEO0U+1sw=
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 54899180010
+X-HE-Tag: 1797936258-509075
+X-HE-Meta: U2FsdGVkX1+RbIumpJbbX1scPeCMNkdSS2l9Kfc03dcGliDYBqTbm3/HxVrDupFFeNvVmjT95mV/2aPJLYDHZetK8Pz6TggBzsTUvaJ2QNef5UGDBTX6Vov1ZyfOd3CHqPixP+qNKU5aXHNtJDNA67TziUNyFWkB1J/vxTgAEc97oJmPbikHgeH1hpezMUrIqFaBxWKhK5BvmBQC5qG7FJNfoPPaOieqj6DCBirS36u74KV1Mzy0kB9i6gAjJE+ZQK5aw0cJX33RaVlZlJbHUKNidhfkT8CISGPKZt+R29TKqE7YVPAyoHy5V3cqW66KGmvlJR8kk62ZBsX+2ncDQXIvippnBiLjly6p/u3Xt9NzB8isHbVHdRSxjy0eL9cwfvFEKU4bgSjEgxwoHP1Auq06n4zMhITFju8tWyqzBcgRaMnt5+rqBx3baFg+SwYQizQ2cjSjO/rAAsPTCsarAPWMuYivZv8r+0AAicjI0/tsg70drgvJinncndSORtelhURnW5wVqlD1YBtrGzJFcwd39BrnxCoVaHNm6CXLFfH0SJoPcKqHN+MNT/gFYGEyk3Izhjfv7mBWXeazhFT9GkbDaP6jzZZdgX5rG26k+NgQNWyvdlVMdgQ4HhlnASlJ7x1ZWX/lzM8sdpCwZfIuLmOFBuk3918AbLEHfVxOjgwRSfSkXIsWTaXNxJb0aXUtD/FMjHALm9eHHjIZ83z9OFyKoJozenTmtsnsHny9wXlQTWPK6u1v49LUgmXr4GcLX0HLF0cYgmntykU5xQmRZRUSFTiQU908SXQ4TrfjEasMMjZelnOKO5Agm6M0uZdMBHxlzmSjk0Fh1helJ8dthbMyVN3NG8zzug6N9eA/fxJ2GbSbxE+iUccEFtRfusArDODjJPAQslLiVN4GAsd02NkqMt9RrSKFvyyje3R4EqgpeRmlKrs+pRd8ol4Y44EaW064hjpKr6my+cAYxRh
+ Nu04+BFD
+ ic+DXoPuczjMnJy/Ele4C4PU24aFxzGzEcOhN5qW5FImFjkzTttcItlVeZitGBWdAnpox3yruWJjncdvZTP9pCdkbJgVxhhmSXa97jZ9dlBtstbGUVgJqROjRrGNDaeNAtah8VmedRzkmjtwGmIEEwYyle4HSZBiMeViieUrCfx0i5rrZxQz5nFAOMcaQrLWAInZVCiYvH/ahcK3321P7HWOyUT4YfIU1tALayJxHYyoIgUQt91eaqiUWBKc6a7NUkimBve4rPHKjZzeJrTDlKA4jIaEY6cFmeSTonn9pckCiS3RsTvHa+as3lVC60Euxc1vaJCot7+xjLAAyEJjojy2u42yqYp6+RSgEB6ObBKJywGC1nszmMkeunspWeXVh511IqGrhaImZ8R3PYcR/JFct1jfKyjtjHR473Ju2eBkoEqOK13oF1IYzezNNOApHaxoQRCHJf9Db1Mg1w0ZgvpDCblmALi7L6GJQooE5FbXCetztp6hGFt+cbIb0q+oRVocRB0N0p57Z0xR3e1B5dMnZiQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -130,51 +101,51 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Alexander Gordeev <agordeev@linux.ibm.com> writes:
+On Mon, Dec 21, 2026 at 07:56:48PM +0800, Jinjie Ruan wrote:
+> 在 2026/12/21 19:19, Will Deacon 写道:
+> > On Mon, Dec 21, 2026 at 03:06:05PM +0800, Jinjie Ruan wrote:
+> >> Syscall User Dispatch (SUD) redirects syscalls issued outside a
+> >> userspace-specified address range to a signal handler.  Returning from a
+> >> signal while SUD is active executes the sigreturn syscall from the signal
+> >> trampoline, which must not be dispatched; with a locked selector this
+> >> recurses infinitely into the handler.
+> > 
+> > ... but why? This thing is basically a rootkit in a trenchcoat. Why do
+> > we want it on arm64? The original motivation for x86 was, I believe,
+> > related to running Windows games but we've already got enough craziness
+> > kicking around for that (e.g. broken emulation of split lock atomics)
+> > and so I don't think we should be adding more crap like this for a
+> > use-case that I frankly couldn't care less about.
+> 
+> SUD is not only a Windows-games feature: gVisor's systrap platform uses
+> PR_SET_SYSCALL_USER_DISPATCH to trap syscalls:
+> 
+> https://github.com/google/gvisor/commit/a45d6227b521012109cde9a942d644d778eb773b
+> 
+> gVisor is a container sandboxing runtime and already supports arm64;
+> without SUD, systrap has to fall back to a slower seccomp syscall
+> interception path on arm64.
 
-> On Mon, Dec 21, 2026 at 08:17:40AM +0100, Christian Borntraeger wrote:
->> Alexander, Heiko, Vasily,
->> 
->> can you take this via the s390 tree standalone?
->> Catalin is right that we should memset before sharing.
->> Can you add
->> 
->> Fixes: 64e1f0c531d1 ("s390/mm: force swiotlb for protected virtualization")
->> Cc: stable@vger.kernel.org
->
-> Added the tags and applied.
->
->> Am 16.12.26 um 06:37 schrieb Aneesh Kumar K.V (Arm):
->> > The comment in share() warns that sharing operates on whole pages and
->> > can expose unintended data to the hypervisor. Memory whose previous
->> > contents must remain private therefore needs to be cleared before
->> > uv_set_shared() makes it accessible to the host.
->> > 
->> > The common CoCo allocator masks __GFP_ZERO because a private-to-shared
->> > transition may modify memory contents, and currently clears the
->> > allocation after sharing. On s390, that ordering could expose previous
->> > contents before the clear.
->> > 
->> > Clear the range in set_memory_decrypted() before calling
->> > uv_set_shared(). This also establishes the zeroing guarantee that
->> > subsequent patches will use to remove redundant caller-side clears.
->
-> The commit message does not entirely pass for a stand-along fix tough.
-> Whether e.g. this wording holds?
->
-> uv_set_shared() makes a page accessible to the hypervisor with its
-> current contents. dma_direct_alloc() and the dynamic SWIOTLB pools
-> clear the pages only after set_memory_decrypted(), and the atomic DMA 
-> pools do not clear them at all, so the host can read stale guest data.
-> Clear the range in set_memory_decrypted() before sharing it. 
->
-> @Aneesh?
->
+So this is an optimisation for gvisor? Another piece of quality software.
+That's not exactly moving the needle for me, sorry.
 
-Looks good. One small nit: allocations from atomic DMA pools are cleared in
-__dma_alloc_from_pool(). This may not be directly relevant to this change, but
-the proposed commit message suggests that atomic DMA pool allocations are not
-cleared at all.
+> The patch does not add a new feature or a new ABI. SUD is already
+> provided by the generic kernel code; the patch only implements the arm64
+> hook (so sigreturn from the vDSO/sigpage is not dispatched) and selects
+> ARCH_SUPPORTS_SYSCALL_USER_DISPATCH.
 
--aneesh
+Of course it does. PR_SET_SYSCALL_USER_DISPATCH doesn't currently exist
+for arm64 and you're adding it. That is the definition of new ABI. One of
+the reasons I merged the move to the generic entry code for arm64 was
+precisely because it no longer dragged in SUD.
+
+> SUD is per-thread, opt-in and does not grant any privilege beyond what
+> the thread already has.
+
+When did I mention privilege? It's about being able to quietly intercept
+system calls in a way that can't easily be detected or disabled. I don't
+think that's a great feature to have and so I'm against enabling this
+for arm64.
+
+Will
 
