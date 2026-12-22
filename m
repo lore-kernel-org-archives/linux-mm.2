@@ -1,72 +1,72 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CE0CD606A68B
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 04:22:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 57A49606A686
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 04:23:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yjrj1rNt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kbyy2hFG
 Received: by kanga.kvack.org (Postfix)
-	id 94D4F6B05B5; Mon, 21 Dec 2026 23:22:50 -0500 (EST)
+	id 5F0E66B05B8; Mon, 21 Dec 2026 23:22:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9244B6B05B6; Mon, 21 Dec 2026 23:22:50 -0500 (EST)
+	id 5C8C66B05B9; Mon, 21 Dec 2026 23:22:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 860D86B05B7; Mon, 21 Dec 2026 23:22:50 -0500 (EST)
+	id 3F3A96B05BA; Mon, 21 Dec 2026 23:22:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 678626B05B5
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 23:22:50 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id C780C1A01BE
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 04:22:49 +0000 (UTC)
-X-FDA: 85570323258.19.9BA316A
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 129CC8000C
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 04:22:47 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Yjrj1rNt;
-	spf=pass (imf02.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 1959D6B05B8
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 23:22:54 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 84611A00FF
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 04:22:53 +0000 (UTC)
+X-FDA: 85570323426.04.850152F
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf04.hostedemail.com (Postfix) with ESMTP id A709B40008
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 04:22:51 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Kbyy2hFG;
+	spf=pass (imf04.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797913368;
-	b=wtlfiXdyp3SrkbjfQz7dmWINWLoLV+5gUmGV4fe0oKwOYPIVJi3c8U0kVpY1fKfqfEqg4i
-	tOcukIQgYQsBfjD5aZAPuyqJPZM8QNcPj23lhvreaNb4uC4GEqgAvcjYU1chwg/TPeoAGT
-	lChZiVU3OniIragso6OSLNhgABNguY8=
+	t=1797913371;
+	b=XiVJDHCSadZvt+J4aZR41oHUOoQNaJrQKo9wx00tGvUCHVjjxykzYFlAvMJV527LuGdnmS
+	bDkAW793UGFZhwRzG4zA5R+4FSakk9VKf772L21D+EJ1I9RtShUcYoljloymuFxmZsYmRa
+	cBCYXkpcCR4X/+bH8YjX+MGb+liOWz0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797913368;
+	s=arc-20220608; t=1797913371;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=DbuuOoS6LrRKTc40LJYNmsnvfGn+86ERrXwoAby9VOo=;
-	b=IVfKx/vQDUGay2O4EbSxRf2/InIN32vSnNVZ/gd07aLauyTwPz6SArcq1x3Hjy5I41hhyS
-	agIha3jLQ0OwiYfh+TtpumE/zc4pKOn5oMv1B0kRYDKK1UGowrEzqv2YmZh7YydbyXOIIb
-	oiT0MQApEVf+6liVMM3wJ0I/GOPO6YY=
+	bh=ceXx0YCQVY8t2BAj7oHXcS/ZyQbv1Lj3Z3sKAg8HRaY=;
+	b=w5lM6wy9HUOkOMrA/BRhwtvhznZCaP9XrqW3M2JKW/duX5fX3M3kebEhi+gDjyLB1mG+ML
+	JS84ddxDExzMrS7R29rD5zLFbZi8fe2QIsy09O+ypmM9wFwBG94gUxLSeaoucqlUeZbkrp
+	XT/kkV8bkzg28rYS+UXR9/UgiYZLRxI=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Yjrj1rNt;
-	spf=pass (imf02.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Kbyy2hFG;
+	spf=pass (imf04.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 93B1261177;
+	by sea.source.kernel.org (Postfix) with ESMTP id 00E3244D61;
+	Tue, 22 Dec 2026 04:22:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D6D71F000D9;
 	Tue, 22 Dec 2026 04:22:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D95E1F000DA;
-	Tue, 22 Dec 2026 04:22:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797913367;
-	bh=DbuuOoS6LrRKTc40LJYNmsnvfGn+86ERrXwoAby9VOo=;
+	s=k20260515; t=1797913370;
+	bh=ceXx0YCQVY8t2BAj7oHXcS/ZyQbv1Lj3Z3sKAg8HRaY=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Yjrj1rNt6eU4Ou8PuIJYakbmIsMnba0PfolZg+9W4hk4oZ15go2lOycaiWLGI8cdG
-	 Xm2CKY7beCYF3zYphLEVk4yzTDyE6FOE+Ko616nGKtR9Vxj6MSSxnpEWEosg0qnym3
-	 mhTOmspoboMzUlAy/Tt930nsTyyuIehutdKse7qeuLS/Ob5XF3S6L7Qu3/UdqvIKn3
-	 0lzweJeAfYoeylAdNRrNprGlX1Ss2y8Z9tiEMe0Hp8WX43EwfDPyE8x76EJDZqP/PZ
-	 E0BkOYR0+isMnmny8TiOrqKink7w/0cEToQWsAMPm85Fr+lOn0fIAy13ZRHv/erCrJ
-	 V99+u7osvmtCw==
+	b=Kbyy2hFGEIru/QRLEwBL07MvJfiqtL9tTGw+R6VhdAogxIVbO4MKq/7vslyYWUx8f
+	 fUOlxQLkfa8Sp9bHAbMUnryLsDAOCMgBavp9n1z4I2+vykP23S504g3uPqvktXmgyF
+	 RDwzZ8zGIZAARBkN3FwOeqsEgcTFaVIhKN4uQq0CQY3hjTJzqfBl1S+Esl6CtEa+hX
+	 i/jlZaQrs2L1PevjGjekIuZsJuQXouRyVcEw9qXMyFfUfSEpcfqmBhGnR/HLjQk4C7
+	 ugCkM40tDTZ0k8rpuLKYKZ1ScoGM1xH/+YMw95lRFiNvVFHPcT0KpokIJi2qoi+bho
+	 suSwGZjHqZIJw==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v6 04/27] vfio/pci: Register a file handler with Live
- Update Orchestrator
+Subject: Re: [PATCH v6 05/27] PCI: liveupdate: Add helpers to preserve
+ struct pci_saved_state
 From: Pasha Tatashin <tatashin@kernel.org>
 To: Vipin Sharma <vipinsh@google.com>
 Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
@@ -86,40 +86,40 @@ Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
  skhawaja@google.com, vivek.kasireddy@intel.com, witu@nvidia.com, 
  yanjun.zhu@linux.dev, yi.l.liu@intel.com, 
  Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261102153656.1431701-5-vipinsh@google.com>
+In-Reply-To: <20261102153656.1431701-6-vipinsh@google.com>
 References: <20261102153656.1431701-1-vipinsh@google.com>
- <20261102153656.1431701-5-vipinsh@google.com>
+ <20261102153656.1431701-6-vipinsh@google.com>
 Date: Mon, 21 Dec 2026 23:22:25 -0500
-Message-Id: <179791334515.2593083.15374896852186317914.b4-review@b4>
+Message-Id: <179791334516.2593083.5574882475778515933.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=568; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=2ATXtzZjv7Foc9D3a56W2DNA/xEpdtraDntsNanptlg=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKfsI6pqH7FQ2PchTUewBhx0ykMlrb8EvQJSdL
- EPquV3FpqqJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCayn7CAAKCRC7dyhM23N6
- 3vs8D/9b2C4mQIlm7f+svzjmNZuBdw0O0to2AlegvHgZp59MzrmLqCPbTNAXNec6KNyrO7PuFGm
- KAN9zpQ15h1c90nX6DhBahU6WDxoOzrjVBMSZOq+ar+3XnhoYZ8kgQ2fT1XYHyWdzb8EVX6nkLj
- 64pNZP0OWT/7XVZdQTnX28tlhiZGVNWyN1MNrfK0HHj1KqTJaZJ/D1+cNuEouP+tcZQYU1hZqsL
- DsOK5Bbk/FSJPLSqizv6QH7CVfm/Wyjs0EqBr9myMpLiRs+dHkGuwVSiZOV0UVQOxpV8Jcm6r7O
- dNmESmYRAROVKaL9/BL8UFHMFvdsZ8mStg/tko1gkpfdohfgqZbHB5MN4QWHHiFBJu+JihFhBwJ
- 8ClpRf6ZjMVyaKYuK/r6qeqowseIwpW22TGHgJul1QnpzqipmrTOlwsbQJBS4C0e+xdzbB0XWsS
- i/wyWTGCQpfbq8z4c4KCaRHcEP4MV+bO4zlQ4HaREzSZtH0SLFIGlpIIw4dgGBvJu8ICgKW2lBf
- 9W739fowvbNh8kGx3u7shK6WWaMgh4PT1NLqA3a0kLo2TjPKEz2NDb9dkT8z78xhYHGxNZqJS3n
- kLnTtrK6RLHTYM8EcAh3clkZjMDqto9cW72ho16Tub0Qms0I8H3BSgwK1zpZwD+iUkHriVhCobX
- ZDslYLbU3e5iSBQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=898; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=SiYT8QmZ+i978JTD4HQcbr6xBncLjobpFdnK+luWl5g=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKfsJzHkMh9vFLptb9M3Kwgv4Dr6+HKqYYCgW8
+ roBFRqHtsuJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCayn7CQAKCRC7dyhM23N6
+ 3gugD/49XJSF7nj0+XAnrwFM2don9exi/WCiFvSc3/CpZnEGwRgfOeeu332/ZqWFDrzjaDolPKA
+ WRUy9niv3Trqx3SDYh57pI5czdVSDVCGTPQ6htjj8e2J2gP7qkRjL7Uz+2y2Fqoblrwbv49g8W/
+ LtACcrfxFMDjrilz5MNwkcyQHV5s2RE09BbqYxcoRbE7GnJ0S736iu+zxhDrZQIrunhajrUgfX/
+ TmGq6OH0/4cCUqbAHCfBIDnUzaHTPEiVcKlbPalDUc3MHdXdakxxzhdyLjipYyrD60Jil3x7Qxw
+ V1agkaM732Lp2UnGDyu49UN7mghO2deTXxer8HbDbh0xbIIe2Xj/U5MLAVnRoMCOFjpPSQE97Ix
+ ToPiMdi7KD4sCWGMmy15utAn9iF1gGqt3nIxlGZ+6QFFYPmNbbekC+I9s6Ws/GPcpG770dDBFtK
+ j3vVafVBPWGR4UJgMWN40IB0C14ATFhfYVzLclQqRvJS0eeK2fgkOmHt144UqUSDwIsQefgh8Cn
+ fD8SSxYGVj4x6ylZ7ut+MxSuwqen6XMR2HFejPItV1T6og0S2Rf7D/aeGR/Ya2rBcH8Q7nZvSNN
+ 4bt9Nx55GSN8ciUbmvrG6cWI9s2TVPpKV5pSb84aPAPIojXJu+MrmhkH/8W3vUz5aa3aHPKrj44
+ F/OLXfTDbyITXaQ==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 129CC8000C
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: A709B40008
 X-Rspam-User:
-X-Stat-Signature: ezoygpatme34i7ouogtwccdntxa8qw7e
+X-Stat-Signature: hcbym8fnxrkc7cdkrm7s1xrdj3ganzey
 X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
-X-HE-Tag: 1797913367-797750
-X-HE-Meta: U2FsdGVkX19I+qMBz9nE99BRDs8Iiqt9UuY6kgBW1RcauvtKnKckmNogsCDcP7wax9Eji8mcZ6QL7VDeBb0WIpzsRI4/uFhfIeqCgstTQOCNvy3cw6u06BOWuuo+y76tC6E4OV15B/3dsxv/6QTp0xwIcDRBx2L3v7sUNxNbIfrF0EsUgU4K4Ewi4VmEevz9FjQYim8PYyCPRs6N34jJq/tnvq914DBFsqfYLVJ60sutgn/ddpOydo7OI7IFZHAQv/xluu01e3Dqy8ZMsg5OJAb/MEJYbKacHeSdKAGHnfyicpOkFZsjwakupzB63DtHfxnBfvH67xA0/fedYG47BiP5qC0VOiqPAnQ/gdUVr17/9PTB7ZpXf9q6W3V96LEjh2kswecLvSSzV7wJ0xWcbMLhyA3iFRGDNrsU67CoZ0QLkPo3R9Kc1nuBpDC26LIgCaRZv8DN5LY0Nw5rR3v6nMh3HPv3BK2daBT/utQYZ0/UXrKZf7sAcz1Bxz6emG6yxlJ+U6635M+reZZBtkUSHtTjctSIrJHkhQpzlSWJDGqXPeKZ8wLRgCOTgEijvD1JT06ZlgvIfM6Hd9LjgL2j5rmDGJF8GwCQsf2rjJgJ5+k/apxIW+t5/rB5ZyTTrriOCWDy5sVChEI8RlzQLdWjQy4IqwJXSh1a7ZTJGvvGyNKZLu5uYEXyj6nQix7a04H0woN9T4BkL9e9jyv1sUwSbp1Kw0DvOqF/qa53HsGctR+DuHxmQwjOzT2ink6vQUiSUKsZE5zGBxBLV5KbbUsQe1JLqaGyiCehUZ4eOGhWUMiVlFWZ93pmxOn8/11QcbL6eUNT1cjtGXrLfG9MOCtlhK+p5wRi4iKuEx5MM12cydfbt9txpZFDOfha3u6oMYZtvcgkBnD3UMr6OzhNJ8DVJLwxNdknbFeHe4V+MDb2lrtntlXL1/gcvQRi4mqYEDfBnL66fhulP82s+wdX5gi
- wPsfFXWj
- bbW+dH8XqWJjlILdrR6xZYsVp5Nfb5RdKzuBrTTfDsQ1v3AxlR+otFEQPa7cIumrnHNL9PxLnqVaeU8e3Jc2rB6dBpih1C9aoZlRYJE4gGXtSVbitWq8Kl6YokoLJOlnzIzNopySvieSet5ZU3d1ppKKE7X8DmQl+dkbycCs9y9rm7Ww/wfTArdGWZ6ZSCks5fub9w5d0b4WP4YjOw7g2yk3q6dhIENT4jXKnnIZfe7ld+jcHZxI5EquzyI2iIrcaKH0Nxp/W8ODZpqdzPWn+3GfoTXwYmdFH33IaV3z6idU76YYuYlgbWYPQoKnqrAClfBSgOkshaMghQkqTaoqLGFzxInk2jXrn57hREpS2RtQyuZJb7lgnn559a98/oUWAld2ls3QjfER1HAsi/43+Qs3AkelhE447+kH8clfzGNKYumiLcjN/hDPSdUI2U6YFSB+eXrB8Dh37ceEc+iM+4FyBCGkWTGoPchuevkKOHG0kWgY=
+X-HE-Tag: 1797913371-915098
+X-HE-Meta: U2FsdGVkX194073UcAhkuDyN5krX0G+fP0ZQuJIPKF3WgGuAd28j1jWT+VFM+7NZl8vsWwJpQvhKszl6nSnF87vMEVVRnt+s0k7Dv363Y2bY57TOV3zGF8YHleZ4R5ZphVcHE8r+kURuWQ5dNqs0JAKpXICUMl4EGXBnZV/61F8fqWTm8q3OtuVH7lzMCpKYwggNb6q5ZhnnKzgauLzpaHxmHVQYBPVvdct2IvrL/Ivg9VLJgGTnYL5U1TgSygopk8d5i5WXWvhzAKH+ZarNk+JNKxfYVr/S+CQKO/ty/VfsS1rtI8g18wurX7MkSR6cyg1iRDez2NyWhbWoXBAB5SzqR0pntSjFORIZtqI860ncdGn1iN3Llvrbm06IENgecGEdOYVUTvNvQT6TuykDD/qHj2OkeQV3oo4dfD4vC2t1N1eUNCsyPWnfKw9kdI/YPK7D8TuHbg1FKXGmOt23nwLDUEfjC+OILRC3KO6T7DNmj4oEm0kCtK7JWKMeQvTxEfSbuRnonRQ4KK0OpiYDL3VZLvMRMPfoKJWGRnf6vMofgpa+uRS1REkyp82D53i2WPK9h0PE8l8sfIMqPPqbUSUY2hqxnsKNOrO6q5nZlC2om5+rH7LUwGRLnNnbI1RrpW6qIJfjJ1q39Gg2eKSKYcMvUMTvYWT+TC3uv39RnLYE4CBRIOiyUTN7JIbhzuqXmfldrluKC03NEr7MQ5E2+4sjWbr/rMilSo41QbV5BIt3/lNAuRo0AtD4OXYldq132VyGsHyVwQ6cKxE/dxvMZMBNO7Yod9sDe4jm0ABrb+lSPeQz7dPo3vibRCs5KOQZqjtQ3f/gFJhiEZN8QX89s8P3dwA3vSUzFpBdgZk2YcvDqlrTX6Dt8kQ6z9LBbRRT2y/qo4mH9we1QjbLTUzoV0k0mKMA/C0otj737M20XAn4aooKYORpzrIbao/Y2KF9gWC4L/9FQvv1JJnbZM8
+ qrZo91MA
+ cVCGEq7OpU9Lex8T7JO90s2aAp4yRm2uvUkpP/RIEUS8XR9F/W9FtNygtwDzPeH+zmh7O6fLJPTaFtqGWiIKVtt2YqwiSiJvTJg+H84/Imut53FRZ31mognW0lnV6iFnDMKd32Ia6pWwxiLdKIHK+a3/MDWvvxH8LLrMABDpwPszPl/j7yxwdTT6KyJOtI8iSZdazN5ZrPw1UmNZ7xOommvreh0G3JoMkv0NVQXIczFUWEvs7S7ebiWBjl1bvofRxTyMLXnbBNPufMvx2jdhO7aSmrUWT7e7uK2u68VypvPPi1cY+OjRQbozCYjnfUhwHJle7I9729N4AV+OWFAjekqXj3fzLoCVgAOr9MPKrwtjZPdXjGNS0yBdsa9DviOEdma1Uot9oNIuFa+TAPM+70v0X39eH1u8VqWCk238r5U/FLxX7Slx0rAORnO6txQA//OgZw4Y+O1cKUvPz3aYBlRwXWYHxrdSaRuiYhgFNb+lkXWqHE4sEhB/itprW6Kj7Dp4vYN33fqtqqc2MpuafhnYHedwOzDY7fPTg
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -128,14 +128,19 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 02 Nov 2026 07:36:33 -0800, Vipin Sharma <vipinsh@google.com> wrote:
-> Register a live update file handler for vfio-pci device files. Add stub
-> implementations of all required callbacks so that registration does not
-> fail. Register it with both live update framework and PCI subsystem.
+On Mon, 02 Nov 2026 07:36:34 -0800, Vipin Sharma <vipinsh@google.com> wrote:
+> Drivers that keep a device running across Live Update need to hand the
+> state they captured with pci_store_saved_state() to the next kernel,
+> since the next kernel never sees the device in that state. VFIO, for
+> example, captures it at first open and uses it to restore the device
+> when the last user closes it.
 > 
-> This file handler will be extended in subsequent commits to enable a
-> device bound to vfio-pci to run without interruption while the host is
-> going through a kexec Live Update.
+> struct pci_saved_state is private to the PCI core and its in-memory
+> layout is not a stable ABI. Add helpers to serialize it into a
+> caller-provided buffer and rebuild it in the next kernel with a stable
+> struct pci_saved_state_ser ABI. Using caller-provided buffers allows
+> drivers to embed the serialized saved state directly in their own
+> KHO-preserved data with a single allocation and lifetime.
 > 
 > [...]
 
