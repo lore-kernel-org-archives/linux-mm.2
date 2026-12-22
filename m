@@ -1,96 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3ADBD606A333
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 02:51:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7CCD8606A681
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 02:51:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AZvv7U4p
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qrw+A4DO
 Received: by kanga.kvack.org (Postfix)
-	id 5B5856B05BE; Mon, 21 Dec 2026 21:51:44 -0500 (EST)
+	id 4CAFA6B05C2; Mon, 21 Dec 2026 21:51:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 58D2F6B05BF; Mon, 21 Dec 2026 21:51:44 -0500 (EST)
+	id 4A2AA6B05C4; Mon, 21 Dec 2026 21:51:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 47B9A6B05C0; Mon, 21 Dec 2026 21:51:44 -0500 (EST)
+	id 391216B05C5; Mon, 21 Dec 2026 21:51:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 12E496B05BE
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:51:44 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 841FC6B05C2
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:51:56 -0500 (EST)
 Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 8504A1C54A8
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 02:51:39 +0000 (UTC)
-X-FDA: 85570093518.12.246F17F
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	by imf15.hostedemail.com (Postfix) with ESMTP id A4E40A000B
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 02:51:37 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=AZvv7U4p;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf15.hostedemail.com: domain of lianux.mm@gmail.com designates 209.85.210.171 as permitted sender) smtp.mailfrom=lianux.mm@gmail.com
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id A6E32A01B0
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 02:51:51 +0000 (UTC)
+X-FDA: 85570094022.12.FC2F314
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	by imf22.hostedemail.com (Postfix) with ESMTP id D97F5C0006
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 02:51:49 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=qrw+A4DO;
+	spf=pass (imf22.hostedemail.com: domain of lianux.mm@gmail.com designates 209.85.210.169 as permitted sender) smtp.mailfrom=lianux.mm@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797907897;
-	b=j/FjQiyLvaA6Ece8FN3WP7XVzWFE/lbTPYLluTj4TeKsVbOG9emADQYLFbCBCWnLRycHgd
-	6NUIlgQ6iHFJhGy3b/LpiYb06TyrOMVvqxliOGIWduPB5u7D2whyDlh6LzIgT9cvj8P1p6
-	uUjOhWJnZYlunVGbRkj8ULWWFciBgHM=
+	t=1797907910;
+	b=Jig1D0Lx+U6kYbu1XV4TQKizIRMGqpGa6EfXgSkwMv5ht7uNeqanLZw3Kz+fqrd0QAUYon
+	YV1KqryTmiSWCmoAClMaYb/UsIYRTuKgeSaUmVUDWEnnj/UqxXMqnhLs1QDaDhkVp8rs9k
+	P7qq60JUUN6sjB7f/ndAfu5xQDiVcZI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797907897;
+	s=arc-20220608; t=1797907910;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=fEBdUxapXR6RQGP86HZWgvz3NdPxEIH3N2F0SvvKTtk=;
-	b=tPxf4kBms0qApJogPjuMCTIw8MSlP8mrbnrQq+UtM06YoycrP7iiSeeeoVjSi2ma6PUPYO
-	Cg96xOohs39suQ7ckqep4R3rYoDhZEDmwqNhT/Hz90t5SdC5obhJBkgktNeqrJfrEwuaEu
-	ohbHgkMRT7a57NFVSL6W1dot9HeueGo=
+	bh=73i6Isk2bXecwePs195RcM62zzOpDgyaUdu09G9qJ+M=;
+	b=w9RRWBka2AvWt3QcKhp+nyp8Gs+Wy30zDduNARSr4YhTqxK7Nrb3J9ldRwKvdwRLv5ph+Q
+	7fc+1fBWbCinNGxqpLX/VohMMNmXd/Ha1s6p6xbyjd6gCLym/k6/m99zsdvbK2v3Nz77Lo
+	1g3F+hhvFmLMO37majqwmhAwy1C6jcA=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=AZvv7U4p;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf15.hostedemail.com: domain of lianux.mm@gmail.com designates 209.85.210.171 as permitted sender) smtp.mailfrom=lianux.mm@gmail.com
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so157784b3a.2
-        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:51:37 -0800 (PST)
+	imf22.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=qrw+A4DO;
+	spf=pass (imf22.hostedemail.com: domain of lianux.mm@gmail.com designates 209.85.210.169 as permitted sender) smtp.mailfrom=lianux.mm@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so317379b3a.0
+        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:51:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797907896; x=1798512696; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1797907909; x=1798512709; darn=kvack.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=fEBdUxapXR6RQGP86HZWgvz3NdPxEIH3N2F0SvvKTtk=;
-        b=AZvv7U4pBh8a2S1+aozfE1V98Q08lTL9dbFPfA/TqkJD+9OzCd2ZAyRsATTtVORWDv
-         2+hqHairxyzPbXp7XQZ47rypWUOA4PZEZdXMf8igTWZ2bBw9EYWRcgtbUN6jHQIFn2wO
-         /Ja35GrSYI+BdrMezWJ1jdOjyHKdoZMbiBYtXAa1tg5eP88iMUOwK0zRy6GliBp0UwmG
-         4QLhbuPj2cLmp/H8bSG5snYTDnjEgI6IzI2ejT7D+5mbDa9KP2P+aaWUk0rUkdcl7iUN
-         rTDWk/A9mnozeld9VnabkSev5B0SRMvdRjBmHSxrZfw9fx54toEG86cFGt4qutzAyYra
-         Sixw==
+        bh=73i6Isk2bXecwePs195RcM62zzOpDgyaUdu09G9qJ+M=;
+        b=qrw+A4DO0nVELBaIHqd6NtgeIoDNJ/7DXI9A2X546ZTHWepA0CsXyuFP3wO23JPW+A
+         Z3jvyOq/0mLjUtxpg0JyVn9XEm0Nu0thn7GjYXumP6p7CXzMQBT4CrNJirKhgN3x+TXF
+         OdGozgG4YUqA3qFxKhixcVB+8u/NcRi4xB7cuYiPNqrUtv/DhzO85J7AYFH1Ol5/Isn3
+         Qpq2u7RZKZuqwz9CoSxoTYHv3BDS2LF3Qwuy9dL00HNJtsdYwAb+we+4WLqb10lZAubi
+         ZE4p/X1z7tvKk29q1eBm8vIcU8sbDOo58m7zbcy7F3KHcWtKw0eP0HWKjhbAaWmil+Ye
+         AiKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797907896; x=1798512696;
+        d=1e100.net; s=20260707; t=1797907909; x=1798512709;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fEBdUxapXR6RQGP86HZWgvz3NdPxEIH3N2F0SvvKTtk=;
-        b=cr7VLGXZhZui8stwpnpbbsw6dU1c+zVDh5oeIklEXshyuRtJ6nvr/MjPDE0JYoUDMd
-         lvGoRKJnA1cgCB2UqQcApD3qLvnIoI5n77NODybcVVTpZ6/ZENB5CiYFGZl4JEAdHMJs
-         zDn8z2spN2arjhdm2DNk0BeqOUk/1m8yo/QgFu7ZZqWD6WLzr9CByMeNqYMGsZU8as0B
-         vsuOVDwOPolbyRl1SJ2qnTcS4RriKWzZQiV7tqQjHV4GiZJONctTWOEh4qxmBHc/+nBQ
-         ju/rZzpbOAhip9+Fwg9tE/dYjNG/Ir7EDgDTYfX1ceeOutl/szAAOF2chkbe/9LFj2OK
-         qLVA==
-X-Gm-Message-State: AB4q+uHL+lKJ5/rQ3c0ZuP65j9wtSaQYmY4BUH7IainmoI95bC2iCe2j
-	YC5rEvCZXp+7ONPBiW4UYNk4czaOcWqUv7LUjO9MJNhN0Aw3qOVhDEt+YJHDbyfKxI0=
-X-Gm-Gg: AZFdTZeqIUOF+7QWLXOfpe9lprwSas8mwMwog3AEeQeBAjhN/pilh3XHc5f6CntAlGn
-	MzyP8yX2bOV7W3GFNTcN1CQbr5fckxYJf6UUmk7J7hSs2iPKUOsDWCPTYu/w+BaoG4Ge/5QEmJ7
-	jG4iPfkEm2G4z7TOTV2OoHaotcMKn77rybmvIadQf7RIgUw5Jxi8ILEH1KIHyCB0+0H8WD5Pjlk
-	rdd4Cn4U+PM6DFngUYcB4a080RSx5oJgXXpjVhQwPg4CkLOBGQv9+sRF1JyIQ7wxtubTbszdMLj
-	9kgEX6A2ycfiw6U1ll9F+eqN1zkDG4hy2o8swxG3AOPH4AEjk8mAp5ku8F4ZSAJd1lCtubXrr+O
-	+z/5Mx/6iu38h8qn/KX6E9PnV37HKqcBeigrFjb9nRN4OCrFeSZh/hGnZJc6RC91WdhBGihWBw1
-	ZZz6oAsl++07EFjpE3k+9D4UG4lfsYpNw5F6F1FWZb/xzUcjL8hfzQU9jJeMPFmls2YRwQAPCWQ
-	7PJdW8ijwMvayyY0N87JC5/cyHBQqr8HRPDl1myUiDfhfVOWrC7sCfWLSQoMDZvYm1Vn48eSwuC
-	8vCHcMKA4veaQ8xrH3LXESZSydMa4aHMgUK4eOdAfkAReuKfOODUzUMHJ0UFWJzbNmR9U/bZ41m
-	Cgzrgqt58
-X-Received: by 2002:a05:6a00:3cc4:b0:8e1:1559:8fb8 with SMTP id d2e1a72fcca58-8f274da67dbmr604031b3a.18.1797907896447;
-        Mon, 21 Dec 2026 18:51:36 -0800 (PST)
+        bh=73i6Isk2bXecwePs195RcM62zzOpDgyaUdu09G9qJ+M=;
+        b=oMK01OHf3fKAhTuIPohkSfeqj1osD07D7sIz26SkQNFFyP7Wm3M0S4bepq1G6BPYeL
+         kH6SBC19IGf7WaE4QU5aXK//PuuNqFThhl+Ny1SKwE0zgk9n3l9RDecP7/RA8QMllt2b
+         /tRXA1LBdYkzjo0fDTJxgzNo4htEKIi6ei+Xi4JjobMqwtCaqoooWdmK55elm3jCECE2
+         kGn9nh6uvfDpv9qNSLuSdrMOctDdUQHsIdhPJRLwmK6eqEiBpMdmzks2KKmrMYwh52aj
+         pyKsqLjW0KZFdkfRBYOjqW6a2Yw+8wCvZYft/6PVEnr1aAKbvHfbxo59PVYYSvwsazEa
+         Uc5w==
+X-Gm-Message-State: AB4q+uEahpB2TkF8KYZDn5UxMrteKie2E3c0YzXA09uUakPvf1DSVOF1
+	25WdZmgvnG3/rYiC6gXlNq28/8Y92nKXyQlzqSHAKLcbLhlJ2u9ig31zS3V3QOqp914=
+X-Gm-Gg: AZFdTZfUTlXJOHlE+SSKsqJiVLYzO6Rp2qtgLC4p+pj3zymjE56rB7PL98UPRsaYwQm
+	Kr2kFIquP8++p0AZiOg9LVFThassTxYlpRbjD/wHSQLV5pSZahD9UCBfjSVFCCJDmPV4RkDWfs9
+	c4BGBO1Xo9YK/YBGgSWAhXpUMaGIWxrBc6lRqSg66xeSEZRD53WLVzyNCFY/EDmqM8u0fDGfHZa
+	Oz9vFUSiCrJDKgPcPy/imyEkZN1XOhDqajgj8jt7KZoc1WJNvfQKCqb0lfq0Q6bkkyZ4GTCedvy
+	lIa+oddZNI5Ga5/aN7k+glfVOs+Htw2i6dIWiLqmffodei6SiLTxmWhB1+AcF6BIiLPQZJ3lqax
+	fCiqdAmfSMRYh08GlDGoLQjRnX1FmbmxPGNXU6O2ilzDj+0NanXlRFUMfIyeTl4XfdtC3/+C4XJ
+	QsXGPcUoMpeIVbThE6XAvt/igEGBVxuFjwAh28lHQts7waXLC9Rr7T71BCBaeITxt364r8TbJ6t
+	E64W9whgkkyyJQBjLzWak3ldL4rpzTBtXvs6xHS8ExJ3eGT5KehZpeaobzHA+2tHYyvYHLUcHpi
+	3HRz/0E6rH+lRZhb53J61lOANlm/aCY9hFQBeCDjw7ay/OroBsvVPb47RqBFUiAtqiv4WiWwtIp
+	ktKStWnE=
+X-Received: by 2002:a05:6a00:2e95:b0:8e4:bdfa:20ef with SMTP id d2e1a72fcca58-8f274e02ca8mr555129b3a.38.1797907908621;
+        Mon, 21 Dec 2026 18:51:48 -0800 (PST)
 Received: from HFGF46V04Q.bytedance.net ([203.208.189.14])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626d04dsm7006605b3a.37.2026.12.21.18.51.30
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626d04dsm7006605b3a.37.2026.12.21.18.51.42
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 21 Dec 2026 18:51:36 -0800 (PST)
+        Mon, 21 Dec 2026 18:51:48 -0800 (PST)
 From: Lian Wang <lianux.mm@gmail.com>
 To: linux-mm@kvack.org
 Cc: linux-kernel@vger.kernel.org,
@@ -107,28 +107,28 @@ Cc: linux-kernel@vger.kernel.org,
 	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
 	Thomas Gleixner <tglx@kernel.org>,
 	linux-hardening@vger.kernel.org
-Subject: [PATCH v6 05/15] mm/swap: introduce swap device iteration helper
-Date: Tue, 22 Dec 2026 10:50:45 +0800
-Message-ID: <20261222102026.16f384397572-6-lianux.mm@gmail.com>
+Subject: [PATCH v6 07/15] mm/swap: serialize swap publication before removing swapon mutex
+Date: Tue, 22 Dec 2026 10:50:47 +0800
+Message-ID: <20261222102026.16f384397572-8-lianux.mm@gmail.com>
 In-Reply-To: <20261222102026.16f384397572-1-lianux.mm@gmail.com>
 References: <20261222102026.16f384397572-1-lianux.mm@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: A4E40A000B
-X-Stat-Signature: q887fshu8haoh1kwm1rsapuqeiijkwna
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: D97F5C0006
 X-Rspam-User:
+X-Stat-Signature: jfksdi8b75ssezb7k1otsji9zikkwsd5
 X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797907897-59397
-X-HE-Meta: U2FsdGVkX18gMWAGYzzQ2yVxqln2oaoqmR/bWoR0YCKTqagT4PZYZ3nQLTI7wkZoyDz2QghEFcbb+hPsfoekPDnrxCfw3GT407TTQxEJnWeZjLd16h3nleT+1LxkBmM0HsHYTavjjpMaDp4oeokodIoxRRef4f1XsexYg7uv6BcvFqyd9kfyDEz/tQ5SpbwqHfnrdQh3+OK3p5MQ30qRNAFqvC5iuFPwip5cYHAh7p40CjbVH6B+IgtDaN3jQoColf7U9mUD9f0JCIc1dmCNcckiOD2r8l0Y5xZTy0uqQoFBOn7yNr+FW5nCi4K1DL71YqUyDHIatu1MDscUGRNIBZXTVuNBY0eQbBtM+0E6i6xovr73J94AmeyocEhc1Xcvuiz/PgyzzA9qOaEIHA7Kpb1E4v5YYP9LPxTzX6ATeL1DYdN3eIEbaYpkqZhIhDCfqDX+OFJcTk3d56hJ7/7ex+QpChgL0b0/bDyREJfzc9sjcDQ8KfRc9JKh00DZACJPMOnpE1WK0mpITVCPVQwxZPpXrPD9+JfSuFGDE5d176cnLVP3OUqPHz0j2js1kmU+UdxtbTVx3CUzqiaNFB1B8wwiLUlNyhXXimzcYR6SW36E8ayQkQX/Mh8a9QecHDDCdqfkAibgQe39RezbJ/XDwyrovGJBMDnhZC3xrSsiebONXMKTAXLcgXls5DxCqm4W4HEItyZ9Z/260MbCh9nkv8qKshVM7bDdkoLbk8jwyO7gBKJRIwsg3LaCvK+0080ZCpYCKCLZbx9mz00Yw7Al+xMYywa2d/PuXyz0nVzUUogKaga1Cr/R6aQH/PG8fGw13epIMXcgPOL0bFJPT+uMNxBoEkwawQ1Lkfz73e448ps39d7rOANj2M5PgvI2+a2WMV11UQyz9sbX5BST5YM6BbesC7rnMyzblDqAtEVf/XEy9arAr35wIR5Ync3Ttk8nUmX6VMzq7YaouM0xjFW
- B86d6jaD
- XRndKzp0y1hf/KF6GdpJ9aX59QkYYQVOY3Ym/qQRiDskwI5X+ycJZIUhvybQP3LRRHCqlJHGWK6sncQrbfgMytOPRg8/iS3mTuiZsOkqclsdkR4S8d/FQiBUuEonqNzP+M2xE232SIubrptS4YJ79XtrSFUSV8bRl6LTX/++kH97oBdMik4GVbLbGOMeMTofbSXJcT7VFWVpQTWIydcU1I39YM9cDF5wqU2aQuQsQg9iK6lbob8S+aYdnkvUwt69J6g7qqk6uNQuslJMcrMlK/wUfQNzs5awdM2NpnZtKqn5KY1BSaIZvTQJenAHTCKHroZ6t3XsxI2pqiySm6lYB8pl3J2m1lGe4/ww6qjX99NQcFX9yII+u83XqFp9KwUkHPbUyOJ7dBOD4X20lOHBig9dfwp2gUX/q3exocHrgo2JRGCy3vxdbfM8Q+p3s8UTUov3Ne5vg/M0MleRsavKNY8ZQdguMPD58doLDSCxQgPrpmQE5XTGdU9ErChe6owAc+fflOKp93zrQeQMH3Wz20ByjB26wng0qXj5LYnUIlFXKJJ/1DTQBm7pzRYTiqHpPJTR7g9yg6FD49jwJKU2CKgDw1J7wsg6pzZ2T0aB+uEr7nu3G6pIZZ97d8Gau1TSDUPrBHRly+IVq/a3AwkmoRKIpa34wLkMioMpgNdUTnUxR9Y6o9Q+7Kw19u9eo+HrbRRs2nbZa79L4dQTCuCLFeHuhsl3ja7XfS8PXMXQHI0n04QtpK5gk5qA6PhNcUxSRjlCX
+X-HE-Tag: 1797907909-339861
+X-HE-Meta: U2FsdGVkX19NspOkHDYc8lGQGhwoXslfvISXwEhh14BImMo7b2Rer4dkOB0kU4NOQMhsmK0vAfHnmCJN2Wpf0f9fZo/y9DpjIxt2KTFZYyJht1ZD5e1fiZ4zqtqk4lnaU4ufDqtKU0Ij/Ci8Pm0E3jpQIkI2wq2O75vM1DnyrbIyzHJed7P0LAeoFLb4LSXsBvRyKQu+ynVwUN8Vy1kEWDwJWcj5fmyfzJu1SGRg+7PZiOxfTZPZ1n3w+hU0bZ8EUffzAPJiNPjvaFF1ffpvUXXrOWDxutPD9xbwdRPCHvcnz/HEDst11BdT64DfZXHjcKmCGCAzOWqwCjM1WsTEn7Bm4agIkDo2JCBXw+2fr1Yl0OMl9w2AbK05Qy9YA7Zy+eHrRYQ8lSSx32nYLyEnqHGet1eoBEtN2kPghPeUOvpi2CuwqQRrBrPuPURQFdlQ0XiKeQBeYzKrpZqJFnk5SL4rT9C/MPguFCaM3d26v1dITS9K8x65/f6BFELZZE5XeYttQp6aDD1E6VPGDLLgd1wsjlxCy6T1K9v3hBgYe7W2CnCQepzzVksMFhRhV5kPYlr5BQB+pCW2wf1ehzwHfM5CjvxgpBfOHClK0obXFmsaA8FfXPOmkPvx57gtn+oyLZhJLI0MDwc66lUQ5PwfBCPPrAOXO3uyWg4Ws0uX9PWjbeBMav3+Uwl5GdKE/8AOEqsQKzYUUV/4VnPN713ZNnsAt13OWUDKkep3OOXNJUgUs3WDN+2wTh66nxZHTI8peSC8MrjIbL8jqMSgaMN6zwC3Zeyunn8Xqo6XIxUZmLhijqwV821xYbQFT7HPwX4YRibs/I+ItEyCUXZh/iuk3wAL2PqBLPmOt1x2fYlw202Dg8vL0NaVzYfYaUBCh+R/VL0uAuDeN1kUEAsNCqVQaSc71uS7PKMbg1mRV+astdp5VmbI7FSG12hvmx87LElKFPV+5c5R339IIP0/DgA
+ q4lN5Utf
+ GAQGjQ1txuSuBcdMrsGWgmKesCpAF7ITXkj/8qsSRqSjon250sIpmakc7lMp2puc/B3aLf5hgjLA6sLVqBuXVkP9FkRcYw3XHXHUdXXf9HjIRbepgDwV5EliPueJwUKBeYAsChKNQ4W2CykVeNJ37Fb2eQBW5YO43hf0oVc9tI4vj3k72z5di3AXbzz/UD2LogLS9+FzRngfytuS5dRaWU6daJfQPSi2atqGVe8cVo8DCOQiB6BQqM6FraNKCuEjf2A/rNrM6NAZygXG24/r/1lN6LboVyS2Xq5odKD7ig4OvgFxiM08yo8e9On9oXZ5fL1LigH1cNm/Phzwj5MKf0DA4vmtWnuE+jycW/EburHVbh1lM2p3BcvAy6xu/4NvFsjnDwjuQuDJ/QVqjBc3GzzbMz6woHvMxOalPWZ1vjpChXWHz5GVEOQgeqIm2QDKq5+4NjB3xOlFXbqRJUNReNLlK6pXaTSw6rylUbCvSv5nd7x90o7/aLkDjQ5eWGZutunpag+C8psN7x9yr9FNdGw6jB+2hmGbCa1RsPoifq3tpUmNwobIceJV1bGFbNPOrgdMwNW+gFLhA3H8d0YG/RJYTFQZVLIUMqRWcJSUFQxaqN3zaFY84CA1Fqv/lUFhYqkS3R9sq6dNIjtkXlHYU2Wr6eMjUlJ5eTczuDkXvexqQF+6fb79Bw3/qGHeEyOdruT32DghCb2yTK4bHK7lZQAqoyH1D1WsqESu/8aJwZmQ6hJCmiwsB3cq9Q8qSE5BPlUe8
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -139,192 +139,185 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Kairui Song <kasong@tencent.com>
 
-Separate iteration over allocated swap_info descriptors from iteration
-over writable devices. Hibernation lookups require SWP_USED and
-SWP_WRITEOK under swap_lock. Take a single snapshot for each flag
-test, since unrelated bits in the same word can change during setup.
+Combine swapon_mutex into swapon_rwsem and serialize swap_file
+publication, reference resurrection, and the writable transition in one
+swapon_rwsem writer section via __swap_device_enable_locked().
 
-drain_mmlist() only needs the atomic usage count; walk every
-descriptor without loading flags there. In si_swapinfo(), count
-usage only for descriptors that are in use but no longer writable.
+Before:
+- /proc/swaps held swapon_mutex from swap_start() to swap_stop().
+- swapon() published si->swap_file under swapon_mutex, while
+  swap_device_enable() separately acquired swapon_rwsem (write).
+- swapoff() cleared p->swap_file under both swapon_mutex and
+  swapon_rwsem (write).
 
-Move the live-reference warning from __swap_type_to_info() into
-__swap_entry_to_info(). The iterator must inspect descriptors before
-applying its flag filter, including descriptors whose device reference
-is dead; entry-based lookup retains the warning.
+After:
+- swapon() sets si->swap_file, resurrects si->users, and marks the
+  device writable in that order inside a single swapon_rwsem writer
+  section.
+- /proc/swaps holds percpu_down_read(&swapon_rwsem) across iteration and
+  skips descriptors with NULL si->swap_file.
+- swapoff() clears p->swap_file under swapon_rwsem (write) before
+  closing the file: any /proc/swaps reader that observed swap_file
+  completes before the writer can clear it, and any later reader skips
+  the entry.
+- Users that do not take swapon_rwsem continue to rely on the live
+  percpu_ref (si->users), which swapoff() kills and drains via
+  synchronize_rcu() + wait_for_completion() before tearing down state.
 
+Suggested-by: Kunwu Chan <kunwu.chan@linux.dev>
+Suggested-by: Chris Li <chrisl@kernel.org>
 Signed-off-by: Kairui Song <kasong@tencent.com>
+Co-developed-by: Lian Wang <lianux.mm@gmail.com>
 Signed-off-by: Lian Wang <lianux.mm@gmail.com>
-Acked-by: Chris Li <chrisl@kernel.org>
 ---
- mm/swap.h     | 12 ++++----
- mm/swapfile.c | 84 +++++++++++++++++++++++++++++++++------------------
- 2 files changed, 61 insertions(+), 35 deletions(-)
+ mm/swapfile.c | 41 ++++++++++++++++++++---------------------
+ 1 file changed, 20 insertions(+), 21 deletions(-)
 
-diff --git a/mm/swap.h b/mm/swap.h
-index bcba3196bfff..ebb14df4b31c 100644
---- a/mm/swap.h
-+++ b/mm/swap.h
-@@ -106,16 +106,16 @@ static inline unsigned int swp_cluster_offset(swp_entry_t entry)
-  */
- static inline struct swap_info_struct *__swap_type_to_info(int type)
- {
--	struct swap_info_struct *si;
--
--	si = READ_ONCE(swap_info[type]); /* rcu_dereference() */
--	VM_WARN_ON_ONCE(percpu_ref_is_zero(&si->users)); /* race with swapoff */
--	return si;
-+	return READ_ONCE(swap_info[type]); /* rcu_dereference() */
- }
- 
- static inline struct swap_info_struct *__swap_entry_to_info(swp_entry_t entry)
- {
--	return __swap_type_to_info(swp_type(entry));
-+	struct swap_info_struct *si;
-+
-+	si = __swap_type_to_info(swp_type(entry)); /* rcu_dereference() */
-+	VM_WARN_ON_ONCE(percpu_ref_is_zero(&si->users)); /* race with swapoff */
-+	return si;
- }
- 
- static inline struct swap_cluster_info *__swap_offset_to_cluster(
 diff --git a/mm/swapfile.c b/mm/swapfile.c
-index 46f7eebfce2d..f1eec98a8ad4 100644
+index 8b32734af98a..538e073509ca 100644
 --- a/mm/swapfile.c
 +++ b/mm/swapfile.c
-@@ -106,6 +106,41 @@ static DEFINE_SPINLOCK(swap_avail_lock);
+@@ -142,9 +142,6 @@ static inline struct swap_info_struct *__swap_iter(int *i, unsigned long flag)
  
- struct swap_info_struct *swap_info[MAX_SWAPFILES];
- 
-+static inline struct swap_info_struct *__swap_iter(int *i, unsigned long flag)
-+{
-+	int _i = *i;
-+
-+	lockdep_assert_held(&swap_lock);
-+	while (_i < nr_swapfiles) {
-+		struct swap_info_struct *si = __swap_type_to_info(_i++);
-+
-+		if (unlikely(!si))
-+			continue;
-+		if (flag && (READ_ONCE(si->flags) & flag) != flag)
-+			continue;
-+		*i = _i;
-+		return si;
-+	}
-+	*i = _i;
-+	return NULL;
-+}
-+
-+#define __for_each_swap_dev_flag(si, flag)		\
-+	for (int __i = 0; ((si) = __swap_iter(&__i, flag));)
-+
-+/*
-+ * for_each_swap_dev - iterate over all allocated swap descriptors
-+ * @si: the iterator
-+ *
-+ * Visits all allocated swap_info descriptors, including unused ones.
-+ *
-+ * Context: The caller must hold swap_lock. The lock may be dropped during
-+ * the loop body but must be re-acquired before the next iteration.
-+ */
-+#define for_each_swap_dev(si) __for_each_swap_dev_flag(si, 0)
-+#define for_each_avail_swap_dev(si) \
-+	__for_each_swap_dev_flag(si, SWP_USED | SWP_WRITEOK)
-+
  static struct kmem_cache *swap_table_cachep;
  
- /* Protects si->swap_file for /proc/swaps usage */
-@@ -2283,26 +2318,18 @@ void swap_free_hibernation_slot(swp_entry_t entry)
- 
- static int __find_hibernation_swap_type(dev_t device, sector_t offset)
+-/* Protects si->swap_file for /proc/swaps usage */
+-static DEFINE_MUTEX(swapon_mutex);
+-
+ static DECLARE_WAIT_QUEUE_HEAD(proc_poll_wait);
+ /* Activity counter to indicate that a swapon or swapoff has occurred */
+ static atomic_t proc_poll_event = ATOMIC_INIT(0);
+@@ -3164,9 +3161,9 @@ static int setup_swap_extents(struct swap_info_struct *sis,
+  * Mark a fully initialized swap device writable and expose it to the
+  * allocator. si->users must already be live.
+  */
+-static void swap_device_enable(struct swap_info_struct *si)
++static void __swap_device_enable_locked(struct swap_info_struct *si)
  {
--	int type;
+-	percpu_down_write(&swapon_rwsem);
++	lockdep_assert_held_write(&swapon_rwsem);
+ 	spin_lock(&si->lock);
+ 	spin_lock(&swap_avail_lock);
+ 	si->flags |= SWP_WRITEOK;
+@@ -3176,11 +3173,16 @@ static void swap_device_enable(struct swap_info_struct *si)
+ 	atomic_long_add(si->pages, &nr_swap_pages);
+ 	total_swap_pages += si->pages;
+ 	plist_add(&si->list, &swap_active_head);
+-	percpu_up_write(&swapon_rwsem);
 -
--	lockdep_assert_held(&swap_lock);
-+	struct swap_info_struct *si;
- 
- 	if (!device)
- 		return -EINVAL;
- 
--	for (type = 0; type < nr_swapfiles; type++) {
--		struct swap_info_struct *sis = swap_info[type];
--
--		if (!(sis->flags & SWP_WRITEOK))
--			continue;
--
--		if (device == sis->bdev->bd_dev) {
--			struct swap_extent *se = first_se(sis);
--
--			if (se->start_block == offset)
--				return type;
-+	for_each_avail_swap_dev(si) {
-+		if (device == si->bdev->bd_dev) {
-+			if (first_se(si)->start_block == offset)
-+				return si->type;
- 		}
- 	}
-+
- 	return -ENODEV;
+ 	add_to_avail_list(si);
  }
  
-@@ -2469,16 +2496,13 @@ int find_hibernation_swap_type(dev_t device, sector_t offset)
- 
- int find_first_swap(dev_t *device)
- {
--	int type, ret = -ENODEV;
-+	int ret = -ENODEV;
-+	struct swap_info_struct *si;
- 
- 	spin_lock(&swap_lock);
--	for (type = 0; type < nr_swapfiles; type++) {
--		struct swap_info_struct *sis = swap_info[type];
--
--		if (!(sis->flags & SWP_WRITEOK))
--			continue;
--		*device = sis->bdev->bd_dev;
--		ret = type;
-+	for_each_avail_swap_dev(si) {
-+		*device = si->bdev->bd_dev;
-+		ret = si->type;
- 		break;
- 	}
- 	spin_unlock(&swap_lock);
-@@ -2995,12 +3019,14 @@ static int try_to_unuse(unsigned int type)
-  */
- static void drain_mmlist(void)
- {
-+	struct swap_info_struct *si;
- 	struct list_head *p, *next;
--	unsigned int type;
- 
--	for (type = 0; type < nr_swapfiles; type++)
--		if (swap_usage_in_pages(swap_info[type]))
-+	for_each_swap_dev(si) {
-+		if (swap_usage_in_pages(si))
- 			return;
-+	}
++static void swap_device_enable(struct swap_info_struct *si)
++{
++	percpu_down_write(&swapon_rwsem);
++	__swap_device_enable_locked(si);
++	percpu_up_write(&swapon_rwsem);
++}
 +
- 	spin_lock(&mmlist_lock);
- 	list_for_each_safe(p, next, &init_mm.mmlist)
- 		list_del_init(p);
-@@ -3995,14 +4021,14 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
- 
- void si_swapinfo(struct sysinfo *val)
+ static int swap_device_disable(struct address_space *mapping,
+ 			       struct swap_info_struct **swap_info)
  {
--	unsigned int type;
-+	struct swap_info_struct *si;
- 	unsigned long nr_to_be_unused = 0;
+@@ -3340,7 +3342,6 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
+ 	if (!(p->flags & SWP_SOLIDSTATE))
+ 		atomic_dec(&nr_rotate_swap);
  
- 	spin_lock(&swap_lock);
--	for (type = 0; type < nr_swapfiles; type++) {
--		struct swap_info_struct *si = swap_info[type];
+-	mutex_lock(&swapon_mutex);
+ 	percpu_down_write(&swapon_rwsem);
+ 	spin_lock(&p->lock);
+ 	drain_mmlist();
+@@ -3355,7 +3356,6 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
+ 	percpu_up_write(&swapon_rwsem);
+ 	arch_swap_invalidate_area(p->type);
+ 	zswap_swapoff(p->type);
+-	mutex_unlock(&swapon_mutex);
+ 	kfree(p->global_cluster);
+ 	p->global_cluster = NULL;
+ 	free_swap_cluster_info(cluster_info, maxpages);
+@@ -3400,20 +3400,18 @@ static __poll_t swaps_poll(struct file *file, poll_table *wait)
+ 	return EPOLLIN | EPOLLRDNORM;
+ }
+ 
+-/* iterator */
+ static void *swap_start(struct seq_file *swap, loff_t *pos)
+ {
+ 	struct swap_info_struct *si;
+-	int type;
+ 	loff_t l = *pos;
+ 
+-	mutex_lock(&swapon_mutex);
++	percpu_down_read(&swapon_rwsem);
+ 
+ 	if (!l)
+ 		return SEQ_START_TOKEN;
+ 
+-	for (type = 0; (si = swap_type_to_info(type)); type++) {
+-		if (!(si->swap_file))
 +	for_each_swap_dev(si) {
-+		unsigned long flags = READ_ONCE(si->flags);
++		if (!si->swap_file)
+ 			continue;
+ 		if (!--l)
+ 			return si;
+@@ -3434,7 +3432,7 @@ static void *swap_next(struct seq_file *swap, void *v, loff_t *pos)
  
--		if ((si->flags & SWP_USED) && !(si->flags & SWP_WRITEOK))
-+		if ((flags & (SWP_USED | SWP_WRITEOK)) == SWP_USED)
- 			nr_to_be_unused += swap_usage_in_pages(si);
+ 	++(*pos);
+ 	for (; (si = swap_type_to_info(type)); type++) {
+-		if (!(si->swap_file))
++		if (!si->swap_file)
+ 			continue;
+ 		return si;
  	}
- 	val->freeswap = atomic_long_read(&nr_swap_pages) + nr_to_be_unused;
+@@ -3444,7 +3442,7 @@ static void *swap_next(struct seq_file *swap, void *v, loff_t *pos)
+ 
+ static void swap_stop(struct seq_file *swap, void *v)
+ {
+-	mutex_unlock(&swapon_mutex);
++	percpu_up_read(&swapon_rwsem);
+ }
+ 
+ static int swap_show(struct seq_file *swap, void *v)
+@@ -3560,8 +3558,8 @@ static struct swap_info_struct *alloc_swap_info(void)
+ 		defer = p;
+ 		p = swap_info[type];
+ 		/*
+-		 * Do not memset this entry: a racing procfs swap_next()
+-		 * would be relying on p->type to remain valid.
++		 * Keep p->type and p->users intact. swapon() will resurrect
++		 * the existing percpu_ref before enabling the device.
+ 		 */
+ 	}
+ 	p->swap_extent_root = RB_ROOT;
+@@ -3956,7 +3954,6 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
+ 		goto free_swap_zswap;
+ 	}
+ 
+-	mutex_lock(&swapon_mutex);
+ 	prio = DEF_SWAP_PRIO;
+ 	if (swap_flags & SWAP_FLAG_PREFER)
+ 		prio = swap_flags & SWAP_FLAG_PRIO_MASK;
+@@ -3968,11 +3965,14 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
+ 	si->prio = prio;
+ 	si->list.prio = -si->prio;
+ 	si->avail_list.prio = -si->prio;
++	/* Publish the file, live reference and writable state together. */
++	percpu_down_write(&swapon_rwsem);
+ 	si->swap_file = swap_file;
+ 
+ 	/* Make the reference live before exposing the writable device. */
+ 	percpu_ref_resurrect(&si->users);
+-	swap_device_enable(si);
++	__swap_device_enable_locked(si);
++	percpu_up_write(&swapon_rwsem);
+ 
+ 	pr_info("Adding %luk swap on %s.  Priority:%d extents:%d across:%lluk %s%s%s%s\n",
+ 		K((unsigned long)si->pages), name->name, si->prio, nr_extents,
+@@ -3982,7 +3982,6 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
+ 		(si->flags & SWP_AREA_DISCARD) ? "s" : "",
+ 		(si->flags & SWP_PAGE_DISCARD) ? "c" : "");
+ 
+-	mutex_unlock(&swapon_mutex);
+ 	atomic_inc(&proc_poll_event);
+ 	wake_up_interruptible(&proc_poll_wait);
+ 
 
 
