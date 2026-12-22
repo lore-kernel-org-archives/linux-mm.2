@@ -1,90 +1,88 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1B76760A2606
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 20:53:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6BA0A606A31A
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 20:58:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B16hNDKA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTPFzntm
 Received: by kanga.kvack.org (Postfix)
-	id A2B886B05B4; Tue, 22 Dec 2026 15:53:15 -0500 (EST)
+	id EA4796B00EF; Tue, 22 Dec 2026 15:58:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9DB4B6B05B5; Tue, 22 Dec 2026 15:53:15 -0500 (EST)
+	id E7C416B05B0; Tue, 22 Dec 2026 15:58:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8F46B6B05B6; Tue, 22 Dec 2026 15:53:15 -0500 (EST)
+	id D92AA6B05B6; Tue, 22 Dec 2026 15:58:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 57DAA6B05B4
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 15:53:15 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 2E6E98046E
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 20:53:13 +0000 (UTC)
-X-FDA: 85572819066.04.BCA6FAE
+	by kanga.kvack.org (Postfix) with ESMTP id B90586B00EF
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 15:58:56 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 247CB14027E
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 20:58:56 +0000 (UTC)
+X-FDA: 85572833472.22.C43E198
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 8392D4000C
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 20:53:11 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=B16hNDKA;
+	by imf11.hostedemail.com (Postfix) with ESMTP id 9819040016
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 20:58:54 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dTPFzntm;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of tj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tj@kernel.org
+	spf=pass (imf11.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797972791;
-	b=NoozlTdqeYVP5D6jJDJmqHaW2eZu22VXChLaW47Fl448CEH2usngMiMCebWxlLdTlYiuhG
-	DQ6u7v7AoR07eiXq32D1iZgeWz0KuM0ckqCc06omFM+/pQ1cG/2kDGUecGZ3zxpDefuha7
-	UcXfzam957W2vX4ET6xE0XnQPwTPyu8=
+	t=1797973134;
+	b=Rbm6nKHVufHRLs8cvRAd4y+7yYxR9Xn6Vqf5wQlGipormG9nohBoXZS3eok+C830T25JfF
+	JZ/rD5SZyhxsglpUKDzPVCYMx+yEfQpFFuw5PmhYkrW/g4pB56i/iJBsl2Jhw6mBXbe8lF
+	G2Eob0Oj3WwHuf40l0MIpyGhKuEJUGc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797972791;
+	s=arc-20220608; t=1797973134;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Ihu1Jw2oKv32Nup7zqjOpGzOT7LXFZdZry3clXgn57g=;
-	b=p6Lh8iE4hyq++kPqoIeJBowMRb+cswZB69BgmV6tvxrPwMBu10qCCKSaTQnfZPBKxnjY/v
-	z1RIvWmDJERxyWLzz35edt5b3Hs1oLNRDzJ8rHz7KvUiKGW+lmL6uAfTV2KJ2ymkz0Tunj
-	2E9vsedn0tFYxx4KZK+pd6d0VyjgD6M=
+	bh=wOX89abaI9ShWE3JetmOKuSxOVl9TcM8YL8+TmwiRkU=;
+	b=vCmIMTULD8GWK737Lmvdvti4Rr0simdKtz1To8rB+9U7njSrUodj2pyulT2Gx2UATV5wXz
+	4RkNOWYebadfI5CZnS8DmPZVd19W07gh0Tv7TvOsg+tL8T2cfyXcfVjB/4Z9BADSBXCxo7
+	iMryM730NHLu7CVCahHrYD1aXBw/5Gw=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=B16hNDKA;
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dTPFzntm;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of tj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tj@kernel.org
+	spf=pass (imf11.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B1191406FA;
-	Tue, 22 Dec 2026 20:53:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 698EF1F000D9;
-	Tue, 22 Dec 2026 20:53:10 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id C82D8407AE;
+	Tue, 22 Dec 2026 20:58:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5BC61F000D9;
+	Tue, 22 Dec 2026 20:58:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797972790;
-	bh=Ihu1Jw2oKv32Nup7zqjOpGzOT7LXFZdZry3clXgn57g=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=B16hNDKAeYAK15drQJgzliP7MuqkS1dijhbyipoO4/0gAJrPXYp40rr7dFFoArKL3
-	 ksau8/80ZZkvrOAnjoNYtecnRBUrFRyYg1h73B0PQ8rVGG0MMzHrLEr7ai4wiwYK43
-	 7QMU9aGcnv6frlE4wuxJSzNZqwtI/z91BL19Lo/dzv8af0Kqb2PTRnhA7u6VfLLzik
-	 jgRfVLSHInlx0qOV4yhdox4v4B7bqSWYNY5NLJrhukcfh0WOjpNj7qQky6i094PpYo
-	 oLfIN7i1SiBr/vsFH8xwCbNWq+B/AiiZYh/xaUUuTRum2EOoxoSMufUo+OC2NC8Oh9
-	 Jdeozl8voU7bQ==
-Date: Tue, 22 Dec 2026 10:53:09 -1000
-Message-ID: <fb5cce0d8e3aa81c848cf6646acb6322@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org, Oleg Nesterov <oleg@redhat.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>, Zhan Xusheng <zhanxusheng1024@gmail.com>, Christian Brauner <brauner@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, Ridong Chen <ridong.chen@linux.dev>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Andrew Morton <akpm@linux-foundation.org>
-Subject: Re: [PATCHSET v2 cgroup/for-7.5] cgroup: Give processes their own cgroup membership
-In-Reply-To: <20261215205342.1042564-1-tj@kernel.org>
-References: <20261215205342.1042564-1-tj@kernel.org>
+	s=k20260515; t=1797973133;
+	bh=wOX89abaI9ShWE3JetmOKuSxOVl9TcM8YL8+TmwiRkU=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=dTPFzntmR07Af6QM/aAQU5nF65xy2xoM6845RqXndYVsLqz85wBc0s8SdTi1T6epc
+	 4O8XGUYtf4LOXLffO9RsDVEnTVjOUvvtH1rmppxBXsatksvLUlYVcmt48kUI+pMsOf
+	 5ux023I32BRdA5+GHPeGtwqC6bsJog4+Jamj8wd/hXkhFlOohGLmIPdjbBr6hJgFMd
+	 ZBptQW08EYxX7wHGfaqfzVVEeokx18wtcRJ7Hj/QudgBLneU1xWsmE7gwQs/MLKYSb
+	 ekaXXlQXrDmBLh5yo65XTFvTjn8FzqYcogIrO02EHLqFOmCT1ys1g+DTRleqyVdXQ6
+	 4nWEd9nBEQS3w==
+Content-Type: multipart/mixed; boundary="===============1046511804571981957=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam11
-X-Rspam-User:
-X-Stat-Signature: 3aa1tyf3xiqae5z6ifkne6yijr95nnso
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Message-Id: <c99f41b52f1586afd7bfde2c13ddf09fdad20a3e151ff548471a56b004555241@mail.kernel.org>
+In-Reply-To: <20261222001419.2966196-1-weihsu@google.com>
+References: <20261222001419.2966196-1-weihsu@google.com>
+Subject: Re: [PATCH] ARM: Enable 64-bit freelist cmpxchg for lockless SLUB
+From: bot+bpf-ci@kernel.org
+To: weihsu@google.com,linux@armlinux.org.uk,vbabka@kernel.org
+Cc: harry@kernel.org,cl@gentwo.org,rientjes@google.com,roman.gushchin@linux.dev,hao.li@linux.dev,akpm@linux-foundation.org,linux-arm-kernel@lists.infradead.org,linux-mm@kvack.org,bpf@vger.kernel.org,linux-kernel@vger.kernel.org,weihsu@google.com,stable@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Tue, 22 Dec 2026 20:58:51 +0000 (UTC)
+X-Stat-Signature: kiwdae6znmc9k7rpto3gppofhce719it
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 8392D4000C
-X-HE-Tag: 1797972791-812011
-X-HE-Meta: U2FsdGVkX18OlNEYaAJKA9ZnOb2W71tbnZMBHA718DftGjOBNwFMpv0SEvwa3sXFTmGfwCXXWd78XGq6GrUzDj345fMoWhMJq4rGKHyP8vFEtjauDw7sOB8W2eVB9kRt4RJ9Tm1ohb1E/zX8Up8MnYdoXCzna2/NDC7VuusFXDhYCmeHXQmBWr4SU5vTmPJzLq/7SjIbq53IR55rWRaYA/V78NGzxdhom3iCzvNpwiFiN2uhMQIKPNK6Lqj5l84YSMF1GC5g2yth3LHmukgUHMaSfYZBTREmJ8zHV0NVxDw37B+OXAPW2lvoJJk4nU0m7Ogkrtk0N3lFPyGE4yYHg3EWEdnSQOLXa2X44KV8esUmYTztTjXiU0lt1ziSDSH+hJNgeobNtxq24cRdLC9023nweANzKrD1cRhMh9SUvz9eFd14bUtrQ0fb/JNJ6wJkGDS9BK0v+wPA77UEUmXSRqfVXMsmjSzovVMuzyv4onb+EgLOsdo6EhlhWC35JDq58lBDzvIO7alYZ8yJnmMsVs3CjlY0K7mYd1ZHaXVcJOhMP1v9787qkQDTzVzCgPNTfgGV8Vw6uRWwddGOoB2aVP3hOOXWqRJcqmkt2yVEJk4yILuX56irR1tPZM/crfrBWPjQReSg6s1UW1IYdjIr4GgC3V1Y/gF9kWzZgTrTC8SkDj44YYZEoBjVcmxKLkdZhMpGw8+JNHDzi3jUdM3FFkeaJZiLbiG/X2LQPRIwCDPs//VHvXPevwMusiX5TpgPLY9D4vQWvk51K/Ofec/GtkCeJDCYR6y+o785Q+9EBqgtNWPiATYWgJv1lzP3djPDkuW4nJXOo+H7b99QYu9SgHib1EF6y1abSNiO+a9A/isHz/tZD3RLtvBZC5JWVjq8rATHO2byytd5Wy0AAegYaysFEJ1afNQ3wvPNXvhcgPDTobcgqPCdIM32jC7uG90/IHDSlhGvZ/2e+bV/9mf
- HO7Boihw
- wTjWh6u/Va/CipvPG3sAjANFO5c8CNva+xa2NDw17TMtTlANLmdmzHpsX2dkTmPioyMPFLYPzu+SHj0PBuFeeFFucWzD0Qz0EwtrIZh3xWAynqCri9l3BAoluTBucpsE2w/8ucsMpQRU0wLEtgGlFhohskJ/rp7u6/JNOJBTJDvdjBaIMgLIM143336tPV9oUv9y1/ZSCTY2HQB/dpdozU1ZcVkYZGuw5JW/UY2TqatzrJvFlaW6zkRkU1qUgPx5MmnV+Up4K2r9QMXKwWYbAEgfoZRwstX0hj5YCVbBbMpZDO6rwDR8FxRk7AAhEl7EDbmFsx3YxFaICXikpcFHuJD3ypjiPYZW+n88vjNdLsqDxbuhXkqLGMwDqb8fttOdx1OPLyikgD36WsQKV/SV8erpH7SG6QR64+BUGfuQ0rQNvdu5c//O+y+TSuwiikr5EYHJ8R5DXSH9v1HqF+Ofko8NmoAO4XkZ01Bry8Ff6f+o3xmY=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 9819040016
+X-HE-Tag: 1797973134-845531
+X-HE-Meta: U2FsdGVkX18g8jluQqJ+QkhHJi4KyBvQ0Tci6h0EEN3vozHIQ8NSgr3J+8xDblpc5R8dGCdZKFtUMHP0vpkTNMI7DYlFuu4+Qv3RrtGrgjFuOuHJwtelLdDPkwkyPTl/yevJKJ4FKzezIXV8zDHMMJ+PVAhgHQ6Yb1T3GmcOqdnNe6DLSrQn8xMHw/2u1Y1M5zEOKthGoS5oM+Fv96fpYNZBT6gWXE2Sxtyu9XgCLE723rH4Z/YN+RQx0MeSTM4KgRa5MvRHXHA/B7mpc3zVucHECyjoKmtpdXHx1XZu/UMQXrdVMzSYWpDEbEeI3WjGSA5hBEgaUtUec+UVFD/rsLt3WvbdcnZd6j7i8IwxhgJD995FI9uM/oaPDxoqvGNtjSuffL1FCfYABaV8mhyPM0jLeQ+5eWYUhPZtIgGOy4XQi10dlZew5tmBEw2p8WvJrPxRpLCqmSGXQrl/hOPUT4d517BxZBydZ6TZ9U86Ssg2/kcfANtdUhaYntDtwbFQKWGgbSshLk7vxxjg4NLIbeOEGq/ZkhPosuwXf0hBYEtD9nzxw9uSdpmcN6vi0LbrMKVn7sBle63FnnV/SLygdNFqzYjjAfZRSP9+EomDPH/Y7TPmHFKozmJRtPZpNXzyICxD+boPboPa5EEZqxdmJ1O8384a4ffZIQS2G5eJterZS7fASW5cEXnGBM3l6b5xC4wRytFj+JHL2zw7XuPVuHQz4OBUoGrc9PiBSXgva9epfI+jFMt0qg8hrXnWOvPsFK1nkbqZmKE3LQlbVCG2eiTbVMNNmQjsLEd8cJkjqxS75sCxKZi5BEil6da7nHg5hoazuwHC3pakHc3o6F2hznKOBUXZmwLvMOi+DZcDroomo6kWWX/pPQNShl1VxlBYNmjSO/ZMEfh42I4Pvd70kxXHoYWkxUITJRwyKh6fDfrGNsHLYk9I78dRRHIZOXLvBXmL+QzV0Ex+DhG4nhu
+ Z0YR8XtY
+ NUIUA8wljLJcYA0MTJzbsxVlR5aQNHaMRJAis98WlFUFNtJg1rEG564yej9NwAxFUYryZRxjgNvmmzMb9hFU86Q5jyfLhSfYABPxz7lQcBmRd6fj16Cq/nikU4AwlP0w86ag01zUd4ksnTu85QkzLIT/beffZdyjPD7vn3zuoZ0dwlbjIZzAqnHhis9XJ5TIvDcGTlyx8GhmXVr8/tWTeFymELT5/WltG2Hrv2Np2wTfqAckitrs4eAPsFdZU3H7F2n0dsTVVoJMfbbsCzH8mfkvGkof4BdS9q/iKTYwaeq7dHPFYDYqBAlhp/MhnoU4DS7m1EgtdPmoXNH8mmEd2lcqjNCbRh/C53CzE6TToDneMw4NkxdhmT8GrLOm/9aM049y0bzwpzLR3UaaGeo8VJo+/utyHhUF6FhArjLY6Aso4s2DzE76UcRkYyyOOjnikMWeNsAr1EDLpKsX/6xrItMDS4AHqOfBQuANa00pEBpV7Vss8CiCgE9+vZtkfvaSnUZW1XX2Ex7HKD/zZvw1088XD68Wim0Ue3zJHfKleQL3yHQ1Z6xFDAXemf/o2diYFcZ4fSlm4y6MB8eAtMvIxvOil5W/ThDt3NmAOCNkRQZct3kKckdd6Hn84G0bEnTTcnjDEFqKfHnxpsBiXaND9L1tgm4F68ATspcP2ME2fz4OJmHS6kOXLsZ2XBw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -93,25 +91,44 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+--===============1046511804571981957==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-v3 will have the following changes:
+> ARM: Enable 64-bit freelist cmpxchg for lockless SLUB
 
-- Rebase onto cgroup/for-7.6, which has ff056011e9f7 ("mm: memcontrol:
-  don't lose track of exiting OOM victims"), and pass
-  CSS_PROC_ITER_WITH_DEAD in mem_cgroup_scan_tasks() so that the scan keeps
-  seeing exiting OOM victims (#11).
-- Load the pid under RCU in signal_get_leader() (#1).
-- Check that the flags argument is a scalar before marking it precise in
-  the verifier (#12, Kumar).
-- Move cgroup_signal_free() into cgroup.c so that put_css_set_locked() and
-  css_set_skip_iters() don't have to be in include/linux/cgroup.h (#8,
-  Ridong). The two iterators in cgroup_file_ctx stay separate as the union
-  wouldn't save anything material.
-- Collect the review tags.
+TL;DR: Nit only: the ARMv6K/AEABI condition is duplicated in cmpxchg.h and the
+Kconfig select. The review suggests using !CONFIG_GENERIC_ATOMIC64 for both.
+It says this isn't a bug.
 
-Thanks.
+> diff --git a/arch/arm/include/asm/cmpxchg.h b/arch/arm/include/asm/cmpxchg.h
+> --- a/arch/arm/include/asm/cmpxchg.h
+> +++ b/arch/arm/include/asm/cmpxchg.h
 
---
-tejun
+[ ... ]
+
+> @@ -280,6 +280,10 @@ static inline unsigned long long __cmpxchg64(unsigned long long *ptr,
+>  
+>  #define arch_cmpxchg64_local(ptr, o, n) arch_cmpxchg64_relaxed((ptr), (o), (n))
+>  
+> +#if defined(CONFIG_CPU_32v6K) && !defined(CONFIG_CPU_V6) && defined(CONFIG_AEABI)
+> +#define system_has_cmpxchg64()		1
+> +#endif
+
+This isn't a bug, but the commit message describes this condition as the
+inverse of CONFIG_GENERIC_ATOMIC64, and the same condition is now written
+out here and in the Kconfig select.
+
+Could both the #if here and the select in arch/arm/Kconfig use
+!CONFIG_GENERIC_ATOMIC64 instead?  asm/atomic.h already gates the ldrexd
+atomic64 code with '#ifndef CONFIG_GENERIC_ATOMIC64'.
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/51162830483
+--===============1046511804571981957==--
 
