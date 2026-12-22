@@ -1,98 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A111B606A31A
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 03:21:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1D198606A31A
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 03:21:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E0WS0aRR
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tKtCMaeG
 Received: by kanga.kvack.org (Postfix)
-	id E56736B05E2; Mon, 21 Dec 2026 22:18:29 -0500 (EST)
+	id 008C26B05E1; Mon, 21 Dec 2026 22:18:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E0A0D6B05E1; Mon, 21 Dec 2026 22:18:29 -0500 (EST)
+	id F1C396B05E4; Mon, 21 Dec 2026 22:18:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CD20A6B05E4; Mon, 21 Dec 2026 22:18:29 -0500 (EST)
+	id DBBC26B05E5; Mon, 21 Dec 2026 22:18:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id B95BF6B05E1
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 5DE946B05E2
 	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 22:18:28 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 830524178E
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:18:26 +0000 (UTC)
-X-FDA: 85570161012.21.2B30EE4
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 4843AC15A5
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:18:18 +0000 (UTC)
+X-FDA: 85570160676.28.2FD93F8
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 036D91C0016
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:18:24 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=E0WS0aRR;
-	spf=pass (imf21.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	by imf26.hostedemail.com (Postfix) with ESMTP id AD7FE140002
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:18:16 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=tKtCMaeG;
+	spf=pass (imf26.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
 	dmarc=pass (policy=none) header.from=infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797909505;
-	b=uGn2lCFvNY6PWWwG+stjkKqtIqMZnGf0RzrTyUOlcI7xNWB2Jkvsdh4TnhpLeV934b62gw
-	GRSvuJdGk2mSnTEccVBJA15v09iy8eA5GD7vtnEtlu80KNU6WLinNwJelYb+2M+nHM2bcO
-	0XRHnn+TZV5jgHrkY241OkXQDYLo4Lk=
+	t=1797909496;
+	b=RutEj+sm3PllhvcVDkF6mR4D1H46D6G4Oj7b/5NFYCf7ADwW588Fm+WYFyLnMf65hvxJ6o
+	yGaCer4v2c74a5v43LoIWQAeg/JZGMYTUek8iSLO7HhUpQ2OyH2vUvfsoRBpyQaNC9AzfZ
+	/mfxlUi/7AiEv0trqp1EOOZkYhPLNDw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797909505;
+	s=arc-20220608; t=1797909496;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=mTYrFAes1Hod47V2otHPavKHygxSjVZtSNUdpKdhCaY=;
-	b=mKE1QyzHmG7eEV8OTKNIarblQoVtwyRq5laYlYkFUAOVpckGCPenORn5FNgefYef2y9pa1
-	UaLx3JJDpx8LRKf9HE13cfi7u51NeTChXX9Y7+pgWpHA5Zqlq5OKzLMB+Y1KIgbO7PMwvE
-	2Y6bFW6Y/M1Q0VUagreM3iY45dQkpmA=
+	bh=Juemm/PzVNf8ZCUsbsaxL5pnTya/UpaM4L6u7Ho4ILE=;
+	b=1T2aqiVS9hT2/KEBYEN4OppbG5JkNQIxZ4a1tOJOHpxtb2gvpd8XsKVhLPiwQ1NMVgYJkh
+	1SXDnnQJINqdq6GO8asN6xt2YfuOSzavtHR/ntASyCWVbtlEIoI3ZbsOA5mx5fU5Inlu5H
+	g7zMDB22qLaWpHM6TPyOg3rhFGw0ja8=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=E0WS0aRR;
-	spf=pass (imf21.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	imf26.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=tKtCMaeG;
+	spf=pass (imf26.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
 	dmarc=pass (policy=none) header.from=infradead.org
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
 	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=mTYrFAes1Hod47V2otHPavKHygxSjVZtSNUdpKdhCaY=; b=E0WS0aRRStBTUG2Xv4WCDOk9Y7
-	FduasxFJYhYV6W+qH8SLKeUEkd3sOQq3314svWBYcFJI1J1nOkYJOlVGIto73tNvjN/WngC9HBp6E
-	myv3b6Tu6bIQlmJNK2kIfVTw88bhOzMexHF3POGW8cw/0HHoqCHtg3aPNSnz4wgrkKXowWE2MEYFh
-	slYT31twuNwdoyYMLGPHb+QC79Ol1TbsM6KWdEfBysiddEs4ToeE49ruFVz7JcF9JOj0UT0ockDGj
-	cW7BFyy8CZFHexGVaMzAymprVaXJskUwZ33hX4Dm002nmvJrcn+tcDKSU9n3ZZJDizXZw1gRnMrNi
-	o1pwAMSw==;
+	bh=Juemm/PzVNf8ZCUsbsaxL5pnTya/UpaM4L6u7Ho4ILE=; b=tKtCMaeGpEYx9KDDBWaDx2MPtG
+	WpQIiLET1TKIu9cYfNCK/wml8MxFTh72uQQNCPfQFvfpscMp1H36a3wt2vNMF98ZF4YLMPrAntsDz
+	0ZhKxG1dBA6i7vaHZ07mnxwWhIvoYSxtnxuZsy+ZHaXWcfvpbUciLvpgCdO7yWhfU4QiUI8e3LPWu
+	jCp1RbEhL8MPX/AUSin1aLeImeky3MD3iRz1Wh+nWY674KqtrHKLndsZkQ+nPVRn/52w/w3prDNGa
+	gbM5qOFhWHO0HaQB15FCA+ek0vw74OuHtW+u11eDKKEa8bbPIxFCpQTMBdj9sraOL3nQJhLJtMrrn
+	Quy1Tu2Q==;
 Received: from [38.23.173.19] (helo=localhost)
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfqON-00000009Yot-3ppT;
-	Tue, 22 Dec 2026 03:18:24 +0000
+	id 1xfqOF-00000009Yle-2TJ7;
+	Tue, 22 Dec 2026 03:18:15 +0000
 From: "Liam R. Howlett (Google)" <liam@infradead.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: maple-tree@lists.infradead.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	"Liam R. Howlett (Google)" <liam@infradead.org>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Pedro Falcato <pfalcato@suse.de>
-Subject: [PATCH 42/45] mm: use mas_replace_entry() in vma_iter_bulk_store()
-Date: Mon, 21 Dec 2026 22:16:34 -0500
-Message-ID: <20261222031645.121343-43-liam@infradead.org>
+	Alice Ryhl <aliceryhl@google.com>,
+	Andrew Ballance <andrewjballance@gmail.com>
+Subject: [PATCH 38/45] maple_tree: avoid touching child leaves on non-RCU destroy
+Date: Mon, 21 Dec 2026 22:16:30 -0500
+Message-ID: <20261222031645.121343-39-liam@infradead.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261222031645.121343-1-liam@infradead.org>
 References: <20261222031645.121343-1-liam@infradead.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 036D91C0016
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: AD7FE140002
 X-Rspam-User:
-X-Stat-Signature: zj4p55xb17pjp5w4kn86u4jq3x9yxg5n
+X-Stat-Signature: 9gzmizb6nyfg9db6iu131rcgtad18e9r
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797909504-66654
-X-HE-Meta: U2FsdGVkX18CEIiZMgh9BseqlR3Nvr4O5BrI1zqJmGh+pdACQZ4oV2HvNX/RKMIL1w0eRdHgf03d06fp1sSrCVxcYmOnuJZTIzc/kHAikcR0wfrY7J3VkxLBGleI0UxmWZ1UvPdNWVrUCXaBIa5cEMwx116sJZqeBQTkLBnTJ7fkba2tAOpon0ATlt8QfpZ8VFYKP94Pv/zfz3c6pqECSvfk4ymw6G/g1odlY58oKAIqEAAqcNlvQioYsAsqLUnRoxaUGwpE1NMUa70EinlwVnWRJhdxk6zHR5fg9K5v8inFZXs90k/iKN8vzRguVSUarYlQNe2F0VTw18A9sDWMuku4KT15KkjOfLZ9SxQmIxX0nz0XksAxZrTz79EgomX/FA0yhf5ceCNlEZexPYRDMdAMqd1yHky0xEsMA8QV5EMoyu1B+PDIHA4FXkCMfuGZDcmKedUqKc+uJ44iLpMZdUnRxQau5ET+Myl0AwNu7N3VbJv6Sw0BsuwglmqEHcQPGSDHEv+chJ4VWEOKH+fNuDx4E6eDWNwqs+CuzgFJ9z/Cn/GoQalLX04YMqoeeTFc1ZettMzWXsTRImd9PLXKH7x5sAxSbI0LGXx9vD3vHx01VSd9ovdYHOBKgwq2bG1qE2+zH9hJ2eKvd5slCJrdgUHJELPoiv08DXHEWFaGo2V9Q5fo8Ue3rxckyE0jETTKsm5kZeCCDQ36pgBE2ronJghgAG9g1Zcd7cCHCsQOY8JKEX9wmnOFZNxz2uf8ZSf5b3H2BbRGuEhFuTNDmTi9Uvsm+PLWnQ6Mrt3QBgSR0UpFqEsovbdI/bjE+Fc4ScWTbX/KvlIBoN2xZOy/6tAxLwp9/HuGW79Odfwm9lS7LUxlUc/cZvNCyjjdEcGFq+Go64ktazVn/XmljBvKJ5FPZtNf6SNuYH7GsycgPdqtiI8LjS80U4GXPuFxEbKbXBn6pLVLbW3vlJCGNEvhHAY
- F5fb9IEJ
- eZr0kkB/61QtXWl9R96IcBMQi6J4NvxFFvgWNcEsXzUcXbcdT7PcWuIujnJ5gVRqqwWPYXpNa5BEQwq1ABSsuoZOOcma92JBCXjjrlPQKktoNdqy3n1nofFHMGVPdxdpkzWT5+hg1Hhdr9Hbeq+gwJ2g00CABxxnynrwKGqDnyMF+ZCgVAKx/8Fi4pFx+Ps4GCo4iSrE/G6VlDHVPJEIaC6nPVK3Qi3d8ZzX3OVg64b4uqtDDjdnP2GFgkmFdu4sH6JxPy1JUe+UBatkahZidM28dLVyHROJDfmESNJSFxlZl3MKDiymepGDntp5389Schxd+FsuvwNVSaDjDRfrXBzWpX1gK3TR+n96H7c02l8sx8L4hpPJOSHbYNCyLBClrnT9JCn4+sy3UTtaiXpFe8hXd3l+i3OjRH5eV53OGlfBhMXOVP8UIoMl3cQPXzwey+vnBMqdXC1S6kgoYUkJp9xgFxCyT9urOynQgEhBSo2nn2s1+MbSqanz7ijwUFkzRzNB42ZEfeP7IFF5TWoAE15ewwtU9DK9NsZUaEvi0WEXCT0G/vn2oIZnnOlG1iFr/HFgk
+X-HE-Tag: 1797909496-226842
+X-HE-Meta: U2FsdGVkX1+22lJux+E7GIakL8s+b3plwAq55K3BNshZBYDyZqq8+DlAXzkYI7+907E2q1aaV5cQxX2B0uCP6PnvkHhf1cUsLrf3P8FD1TrpI9Cw+XvEFLFD5YqLE/+cNGRQfpBjKyrCcN6BZOBN2oEK3AQRGd9Y6rXKkRcxauXibLmY77UNdRKOQ2W7gJucxYAgXxU6cXsqdxH5k6ljoSQdzvID3QPQZjyUqlBhkOheZknphFBtKW9nkhMRsVHRJGpEhfXHYcDdOTC1ub/pvZh0XAIQLqxvNsl1dwAVjz5peUbx0uvvm47mRFDan2coWvcvOm2SLoWnJtYJtQdRqr2ZUYbIrNgjXMpLXtygPG2iJC28BUKoA7r1OpkGGPTgMXdaviwepFC/SkHSNL1+2aVQ9DxY8wWOQBGMwN19dZZo8ZKRTRGseUohFqW2nLQ8ZftHC/VWrYl8lsndD2yEaaSXa++UyQ+K1c2ccTjO3v6DCBug0jg6ot4QZP+K5DaJBZbLgbKyS7XU4C4a/T91vkLkOUnlZdPEYK554uO35Ft8kAKzHpmcW1MRAX2iXZlsfzYPIDTTRd4uim+p0KqGq340lKAnu5X/6k23bVZnmLHOmUoZbcFk8ksYzCGo8xbn5WHzFKTVVAO6EzNqYMc6oSG18ifxdLuxkshCsCQMMwgsRDKdo+o8SZUV0xYuVYh2sZnawS6i3Lsb7GKRyuQhNEVq8BrQqIXqIoFEqkd1MAR0yFfLtsCa3UobAapQdavoScn+NfLfRzjGnizqlxh0JXfvPulgBznQKFIyD+f77WIOkBuystDksleWghnau2TbmyQpsgueh71Eu5OKhl9qFfpKvi+Tviv1UB2ppoZ2auzzc1MgmDFz5ac8AeEtbN+GAwdbxvQEwdjwXtfY+pvu5YVPLwgKCo/r3A1k4uSjAlJl5kfXx2ZwagELx8rsoM7WBrTnCb1nS/FooqUn8Xw
+ SPPC69U6
+ tK5zICkd/W0rvekim0YR8adXSYUTbJH9mQ5xXkt8wqDWhQHJ/3VWS3mf9YPYIp+ni2Uw0ltdKrpKIl8d+rsooGaFDHc8/u61jcWH+yTD3dm+twcgE3yDU3kREc0ohSIaYEVXNfKTrySe1jDZduOz2SPHza8GkFW60Vnn1dpnA37zTm2qVy8SJ9Qv8ejN4BOcr7uyjqiFaL7e+S+aZ6jbFhSkbIzTHkB/V1p4tSFZrayeSPAIE+iF6kZauvZBxP9lXgmiPGMJXdmU4ayRo2BGU8zxyomQzPzKyJ07+M90qXUCB9t8g4BNizhnigT6SwXZCkm8fLw5w0WwH+Hu1fHfPirwchl3HjJ34kTPSlhID7qemEYWB8CAQO41IJzeuQzi0PuRHfNHO1KN90nhvwSi+ayHB/CKKM2SNeX5jtoA1Db6QbfVhPkeL67epFVzjs0qEJ8MHiPTySVk7wLD5qXtf9fKn3eRCCuSS1yKQ3HCmCfIbGHQph+cgwCkwhvm3hT1Kx+5KyWoLLD2xvOru4ayizlwx/WlpfIXKMV8r0JCUxDpl8jy0nRhkCv6hZcTnPBosCohj
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,54 +96,112 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dup_mmap() is the only caller of vma_iter_bulk_store(), and it always
-replaces an already-positioned VMA slot in place.  Call mas_replace_entry()
-instead of mas_store(), and invalidate the iterator after erasing a
-VM_DONTCOPY VMA.
+When freeing nodes without RCU, SLUB frees the pointers in bulk without
+inspecting the node memory.  mte_dead_leaves() still dirtied every leaf's
+parent and type fields before freeing them, and mte_destroy_descend()
+checked mte_dead_node(slots[0]) even on leaves.
+
+Remove maple node encoding bits in the parent slot array with
+RCU_INIT_POINTER() when free == true and only check mte_dead_node() on
+non-leaf nodes.
 
 Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
 ---
- include/linux/mm.h | 12 +++---------
- mm/mmap.c          |  1 +
- 2 files changed, 4 insertions(+), 9 deletions(-)
+ lib/maple_tree.c | 33 +++++++++++++++++++++++----------
+ 1 file changed, 23 insertions(+), 10 deletions(-)
 
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index 94fe03e968d6a..be20ffbb9cbdf 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -1894,17 +1894,11 @@ static inline void vma_iter_free(struct vma_iterator *vmi)
- 	mas_destroy(&vmi->mas);
- }
+diff --git a/lib/maple_tree.c b/lib/maple_tree.c
+index 4949428eb8155..3a998024758d7 100644
+--- a/lib/maple_tree.c
++++ b/lib/maple_tree.c
+@@ -4785,18 +4785,19 @@ int mas_empty_area_rev(struct ma_state *mas, unsigned long min,
+ EXPORT_SYMBOL_GPL(mas_empty_area_rev);
  
--static inline int vma_iter_bulk_store(struct vma_iterator *vmi,
--				      struct vm_area_struct *vma)
-+static inline void vma_iter_bulk_store(struct vma_iterator *vmi,
-+				       struct vm_area_struct *vma)
+ /*
+- * mte_dead_leaves() - Mark all leaves of a node as dead.
++ * mte_dead_leaves() - Mark all leaves of a node as dead, or untag for freeing.
+  * @enode: the encoded node
+  * @mt: the maple tree
+  * @slots: Pointer to the slot array
++ * @free: true if freeing immediately without RCU
+  *
+  * Must hold the write lock.
+  *
+- * Return: The number of leaves marked as dead.
++ * Return: The number of leaves in @slots.
+  */
+ static inline
+ unsigned char mte_dead_leaves(struct maple_enode *enode, struct maple_tree *mt,
+-			      void __rcu **slots)
++			      void __rcu **slots, bool free)
  {
--	vmi->mas.index = vma->vm_start;
--	vmi->mas.last = vma->vm_end - 1;
--	mas_store(&vmi->mas, vma);
--	if (unlikely(mas_is_err(&vmi->mas)))
--		return -ENOMEM;
--
-+	mas_replace_entry(&vmi->mas, vma);
- 	vma_mark_attached(vma);
--	return 0;
- }
+ 	struct maple_node *node;
+ 	enum maple_type type;
+@@ -4811,6 +4812,11 @@ unsigned char mte_dead_leaves(struct maple_enode *enode, struct maple_tree *mt,
+ 		if (!node || !type)
+ 			break;
  
- static inline void vma_iter_invalidate(struct vma_iterator *vmi)
-diff --git a/mm/mmap.c b/mm/mmap.c
-index 43e2a1ede9b84..c0c2ebc99cd81 100644
---- a/mm/mmap.c
-+++ b/mm/mmap.c
-@@ -1749,6 +1749,7 @@ __latent_entropy int dup_mmap(struct mm_struct *mm, struct mm_struct *oldmm)
- 			if (retval)
- 				goto loop_out;
++		if (free) {
++			RCU_INIT_POINTER(slots[offset], node);
++			continue;
++		}
++
+ 		mte_set_node_dead(entry);
+ 		node->type = type;
+ 		rcu_assign_pointer(slots[offset], node);
+@@ -4905,7 +4911,7 @@ static inline void __rcu **mte_destroy_descend(struct maple_enode **enode,
+ 		type = mte_node_type(*enode);
+ 		slots = ma_slots(node, type);
+ 		next = mt_slot_locked(mt, slots, next_offset);
+-		if ((mte_dead_node(next)))
++		if (!mte_is_leaf(next) && mte_dead_node(next))
+ 			next = mt_slot_locked(mt, slots, ++next_offset);
  
-+			vma_iter_invalidate(&vmi);
- 			vm_stat_account(mm, mpnt->vm_flags, -vma_pages(mpnt));
- 			continue;
- 		}
+ 		mte_set_node_dead(*enode);
+@@ -4926,10 +4932,13 @@ static void mt_destroy_walk(struct maple_enode *enode, struct maple_tree *mt,
+ 	void __rcu **slots;
+ 	struct maple_node *node = mte_to_node(enode);
+ 	struct maple_enode *start;
++	unsigned char len;
+ 
+ 	if (mte_is_leaf(enode)) {
+-		mte_set_node_dead(enode);
+-		node->type = mte_node_type(enode);
++		if (!free) {
++			mte_set_node_dead(enode);
++			node->type = mte_node_type(enode);
++		}
+ 		goto free_leaf;
+ 	}
+ 
+@@ -4941,9 +4950,11 @@ static void mt_destroy_walk(struct maple_enode *enode, struct maple_tree *mt,
+ 		unsigned char offset;
+ 		struct maple_enode *parent, *tmp;
+ 
+-		node->slot_len = mte_dead_leaves(enode, mt, slots);
++		len = mte_dead_leaves(enode, mt, slots, free);
+ 		if (free)
+-			mt_free_bulk(node->slot_len, slots);
++			mt_free_bulk(len, slots);
++		else
++			node->slot_len = len;
+ 		offset = node->parent_slot + 1;
+ 		enode = node->piv_parent;
+ 		if (mte_to_node(enode) == node)
+@@ -4965,9 +4976,11 @@ static void mt_destroy_walk(struct maple_enode *enode, struct maple_tree *mt,
+ 	} while (start != enode);
+ 
+ 	node = mte_to_node(enode);
+-	node->slot_len = mte_dead_leaves(enode, mt, slots);
++	len = mte_dead_leaves(enode, mt, slots, free);
+ 	if (free)
+-		mt_free_bulk(node->slot_len, slots);
++		mt_free_bulk(len, slots);
++	else
++		node->slot_len = len;
+ 
+ free_leaf:
+ 	if (free)
 -- 
 2.47.3
 
