@@ -1,64 +1,64 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 50B39606A31A
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 03:20:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8B522606A31A
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 03:20:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L2HJbKwp
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qHqywMGb
 Received: by kanga.kvack.org (Postfix)
-	id AD7286B05DD; Mon, 21 Dec 2026 22:18:20 -0500 (EST)
+	id B73936B05DE; Mon, 21 Dec 2026 22:18:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A87D06B05DE; Mon, 21 Dec 2026 22:18:20 -0500 (EST)
+	id B23C46B05DF; Mon, 21 Dec 2026 22:18:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 99DDA6B05DF; Mon, 21 Dec 2026 22:18:20 -0500 (EST)
+	id A39F66B05E0; Mon, 21 Dec 2026 22:18:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 36FC16B05DD
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 22:18:20 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 5C7CFA015E
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:18:17 +0000 (UTC)
-X-FDA: 85570160634.09.75DD6AE
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 02E736B05DE
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 22:18:21 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 231B41C54DA
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:18:20 +0000 (UTC)
+X-FDA: 85570160760.22.4855033
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	by imf09.hostedemail.com (Postfix) with ESMTP id CE8F1140005
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:18:15 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=L2HJbKwp;
-	spf=pass (imf09.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	by imf10.hostedemail.com (Postfix) with ESMTP id 89390C0018
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:18:18 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=qHqywMGb;
+	spf=pass (imf10.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
 	dmarc=pass (policy=none) header.from=infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797909495;
-	b=DdCI+qRc6Rz7l5R9ew13vJouOqfRsJmHgRtgA0hKZGNRLah8aSub9Czdab6F41ZZxAyPcI
-	Ux/e53CeqrhevS8ZDlClhnE2DYEKFb2rRM5yTGkRs3bNfMQhpEw/9SMkmLXe1Luvzwc46X
-	SA4KoyRMctdKr82vf2P8yXhX5wp39sw=
+	t=1797909498;
+	b=C6KPoiSyWGMjwiQ6TMhB/8xMeV9opWJV6zoDpSFHidAV4ALklslrhX+0v2lRwuGBd0GRGF
+	IlG7nW04dm/haXyShUrSHvqxUWs1Kst/ZABgV+lP6BR8vcnQ4Hlrlnc03JQavyYo5kQ92h
+	0CduEdRxN2U48hxWj6y2TswER35IWEg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797909495;
+	s=arc-20220608; t=1797909498;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=v3m+W0qzAYjQgodbtQe1KIczQvVzTeMGyIhg1+8ry9A=;
-	b=BSFbSh+LLmp65J2GssZTzyW5XPDFFNdDGj+n9DJ/6weYJ6Co5F0foVnFxGel7HsTC2rN2w
-	TeUbRdZyyMJdzk0Ri5I68wbl1F993bF4E6F4Ol/huXO/vLXWora5NbntJG30eAtOic9vWU
-	iytGPsl3Rz9lAj7j3nJlTE34DG8LVnw=
+	bh=v/P1YziLUcSJUTrEXqGssQED0Sdcpoi2XiPKViwA4/U=;
+	b=v9ubXpORHcY8J31Qv/RBXnx3tstiZyVkzkSJi9G3MfZrfENkGyvhK5Pov3qcBaF7wz6ugd
+	47b/BLLp+TNQS6HQLv0UiRQT5pgYgE7oSH7xpRsR5aEUhXFZiEhxYtKig2zsYwT8nZ1CAI
+	S0QmLvQP/irgKi9BPB81uxd3zb2tFXs=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=L2HJbKwp;
-	spf=pass (imf09.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	imf10.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=qHqywMGb;
+	spf=pass (imf10.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
 	dmarc=pass (policy=none) header.from=infradead.org
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
 	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=v3m+W0qzAYjQgodbtQe1KIczQvVzTeMGyIhg1+8ry9A=; b=L2HJbKwp/Z14sgrETMvLyvwgUJ
-	Qan3oZgmA1d4rLQwAdQK70Ox6XyzDVuRbr8b7jJCFTqdp6UJNCkjXnAD7ylQ9upnIlYAouiCcA7rC
-	MzUi/3R1VsiCfsSR5ktxaq13SkbsDSQzQ1pMCCE867B1zdS7k58vCvj9GYL9hGmUVdAZ2gWkxGkYA
-	/leyUwOza+CT0ZwgMTXRQII25DsrhpfsaFK8uFMvzicv5s/HswopKOs+OaG94n502F/LOPmSijsvs
-	HQBMpLLIRK0DVhm77D+XM8WCLK+lcuDl0GEhS6MOtE7XLt0a2JATCQrK7jIMAaE+TNlXg9T0S5Jw1
-	n5XcdC6A==;
+	bh=v/P1YziLUcSJUTrEXqGssQED0Sdcpoi2XiPKViwA4/U=; b=qHqywMGbHlZd5NIQ0A4fUgUA8B
+	Xy9ap4IhDdmavP0ZlZw/suMcPt9xYak2VyukyQxhFtXvYdObXCYI13QWPcwRv0x0n0mzKtfxTkPnj
+	9i0bY1NFdxyuXfWeo+qzPj/erite3Xjt05anjtPZ7bX0beWtJ0vth40LzkbN8y2ycmoI4G7Qockf1
+	pyOD17JTxBfC96GkVQ1xnFBmRAgHoFZeknn+rnfkzGb0s3/oOzkRtHHhctoc9aIpuBr2vDNb6CVsR
+	ANTt8UeuuxFxwkmGwmBzKU07r/krbnErSeK7CieEBN1/fyut9swGqc4A1iQdLKp+OZ8WwvCQ7JrZX
+	b7XPZCrg==;
 Received: from [38.23.173.19] (helo=localhost)
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfqOD-00000009Yl5-2PYa;
-	Tue, 22 Dec 2026 03:18:13 +0000
+	id 1xfqOH-00000009Yma-22TU;
+	Tue, 22 Dec 2026 03:18:17 +0000
 From: "Liam R. Howlett (Google)" <liam@infradead.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: maple-tree@lists.infradead.org,
@@ -66,30 +66,28 @@ Cc: maple-tree@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	"Liam R. Howlett (Google)" <liam@infradead.org>,
 	Alice Ryhl <aliceryhl@google.com>,
-	Andrew Ballance <andrewjballance@gmail.com>,
-	Matthew Wilcox <willy@infradead.org>,
-	linux-fsdevel@vger.kernel.org
-Subject: [PATCH 37/45] maple_tree: test overflow and underflow single-index boundary resume
-Date: Mon, 21 Dec 2026 22:16:29 -0500
-Message-ID: <20261222031645.121343-38-liam@infradead.org>
+	Andrew Ballance <andrewjballance@gmail.com>
+Subject: [PATCH 39/45] maple_tree: add VM_DONTCOPY forking tests
+Date: Mon, 21 Dec 2026 22:16:31 -0500
+Message-ID: <20261222031645.121343-40-liam@infradead.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261222031645.121343-1-liam@infradead.org>
 References: <20261222031645.121343-1-liam@infradead.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: CE8F1140005
 X-Rspam-User:
-X-Stat-Signature: w5o1zfpsr797utewrwx64udry6opi7m3
+X-Rspamd-Queue-Id: 89390C0018
+X-Rspamd-Server: rspam03
+X-Stat-Signature: tp7hgztn3ne6tmg7y4rt6ewddf9obg9y
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797909495-979724
-X-HE-Meta: U2FsdGVkX18pbImQOkdjDrSU71danypT6Qs6E7/47Rgnkzd/KkFz0wd4okc8sWnYofTxKIC848+uuv/UNvukKXPzBRYis9pNZ+IGNBV3kXGGKv/ZON0634yb2VGiHueojv8Ym4w2IdZ+2JSv37ZWoC+OMg+9aCQdHKm4b9g4kgAFLtyiKEzoIe9NnigxiUZU2QbB9xy4JxVE6znx0uBG9kzECebDAqeKZoMRvFjfJu1E36RuSlPooZn6QV/9Z8E8mtbDR6niEYMKHDoWVGyUEcgQ4Q7CxfA55msyyiGysShsCHwDRIXbwJOfQ82DaEBvWM51ZT84wLlagWGTQWlneET5LffHcfbC++/o8+OwagSUjQDPndX5fT0S08ePdH3blpGoT+OWNbuRKZrZL0ar6ruTpAlZBiK/8fA9ENb3o+oX6g/Sh9PjgFCwIRlfUfRSdJFQpi19Hb/W+b94QTOADJDfuQ3cOOO23o4UvvNszmIR/g+3cFCZ6E57teI4BChgGP/6AS9xic+AZZkP80TOCICtngF3fxeoSM1KxAOwbUJPjSbaEg2hWPCNAPWXY6hz0bsj3IUT5DBdy+wFRVdlvgKFPN56M5Mi3OOG9m4RnBLoLwDMHlvajYpCqBNjtscGHmHFv+retgGVjcMW66GoA1ovan4fHL+uUg/WlNqCRkFqJO8Bnt93snXKxQqhUcwL25JkuD83ILf0ZBsehh2Pob+kSH3VB1yK4pM9dMXyCkcQvav1cN5ulDT1r4YOKfqcoPgjZGOV7gEplCU2QMqDv+MbHkwgkn3Ki0SkrU4zqNOyyNxXrVFDXbaLDdUAy/rsIUnEVkfS1tAG/vyMmZisbF8Q3OezxGrKHZoyUHXycgcwsxsjYxZmoyKf+GppygOtUOmAuFcfZLmRyZqGjIDLNPLacgDg7W/TbSrIbGWisTfOPA5n8gMEbXGUZmRzKAf8R9e7PxrVzgGIso2Wbwz
- 2r22u67i
- tT2kNQr17MdXOojkkjRvbFxjxs03bHR5SES+4000HYE9f3nmQo806vbV5Y8NO+31dRHGZ/EmLn55IVQhF1FQTYgkDZLXzhlGmNnB703bTaWRi218lox15y22VQgJeZn1rhgaLVwRiGTCM3dRqtcIQufGTZsxwzvjfmrY8JpxFKK5V0p81pLt+LGE5BYqOhQqE9yxz4sqA5iHdm2HsyFDRoDuC17ihyxFuY+pAICZ1DojF5qmpfydCnI4Ml8zLnlWmpkKQbwlpJfaGg4kJxwoSBdHCGbEXYUfEnZTNP/B4x7gPEZCTDYBdeWTWv2Ka/LB98juIkwODjkFT7v+PnR18X7Y0n8wPm0iAmVav8jve4PobFgby5Lcio+u6GKnU3uYNiH2ja2RXVQregOawFcyFqXcr100KGVTikTk7dLnMs+ZE8Ow0N08iRGGSpSNwnm+rLhwS/mpw/D1/9CdEMDk/CQq5iw3epWBS707JNtzwowk95KFeE1Wzw/d3hpCFnPn4TxsA6TObZQSupV2C3XgvR4x5Dmm97B2WXbebgYbWt70z0H9UQO3Idevhk0S/tjJ13XWD
+X-HE-Tag: 1797909498-195950
+X-HE-Meta: U2FsdGVkX185cDrKS1EKHkwu6j3k6pea01EOI5wo1O6ZMTRm7GQajw9mm9dtu83IPFKF2VMoywtiGJue4x3DqM4cue+/YmaFQQoeczI0Nk4OFlkqHPze73Hu4vMJJAGywlOEQA0aRhnRMJg31ZaQndsoq+uYLhHPVFinBVl34iGFu0ONSoFzKVUooiU6SlO0f7Nv8qIGyFS42lSe1CXAjlNQSeP8pUyTtqiOJtzIYUWGubD2YLd6eO3hrF27i9KNqZ9YXb+RuiaT+uwNk7OaVghemlf8jc7W7e7uOGjxtbCyeUBWEy4r8k5K1MExp+q4WyHZJqmuFR2DF35nZpUMkw3yB2TZU7QtFhZPQTqepOuUXP/qtft+tnKWjaTMZY9X8FOWtBNymH0z9RAMzSNMW4UU4C+jVTwSOxGjcA1fgrHBlugMYNZ8/OicbXpRs/yYY1k/4FcTiNHwBvLg3d0kth4qk3cdJ067dz+Ff+gdQk9lGBX2SoXYzJsNj/cWMQ1TlAm/X6PSslcF9C0faoSjAv3VqQhD40XL8q6jpi4xwEFZijFTPYhgCPzpJ02QFT4wZFsbAMYeWn9AEyQm+bT3MFxTadSPygT8T5wRRIyj7HhkPu8AA7k5bHhZrhjoZQBolOG0VRZCa041uuVXwPlxN+fYoZHydaf4L7GpgdiHdZ9hMW3rmnSv28fN+JYg2n1OIsNShAQsjfTIvy4teuY02mZQn0kDZFmsm69c+pz8Q77D+5i+QB/QBAxQxrrrV3pUBxzEtblrTtPWMZr9Xtlx2U7olgM/1EqaaG3HgpCct5aoLdpcBgTJ6SOkQBJG838wxGmBmtdUW8f7BqxgCCNuRlIJ5rkOgPZ0UFTvetciW9UJfzKLBKozeZxJWcbwmTLfSG86iLgUn3ED+I0UvJl/OG0qUD7wH70qa+SPYtRox5ActF5z2iGLrJxt/IzP/LM4zabpQk8sTHz4OnXDo/L
+ 6KLwmNT5
+ PitPdVj1bUCx+2jRyLTmM5A7Z6ttN/gYj+cezoIbMJzIFc2x4/jHNI5117LYQ58Ajg1mJMSVnZM+AAUEOCMWsob3/MuwLUn4DyPXIERVKyYDgPnOS1dOC56SECVL3PGj7a/xNjxwibVHta7jaUDQcal6QCcG/KPDHht60NmRoyIy3rGLqkzW0jFe1W9rJaqEsR4hENeNRomoN0SP/Xgf2ACPGR9nextwP8dnNQVpEmUrFeI5iZHpDsKdENiuS5NKmU4HEVHog7/45AoKR/NqV6WoOI0ckQ/mw23Nv3fJfmZjuaULvG9yEw9WTAdWCJWFFne1JPq6ovncfFo1m8Kaxb6JJBajmPitSD2qsMdN8w6rOK5W4eTRUsBXpp6iSAHdPVMntGuzHgOLq38iZaSRZpdkgnNHhwYE5MuBDNIZnvqSlYNz3brtdSo88JGzw47wrTDaD3wcVHCPRuEudoC6BtIc/aqmsrba/tm+ModbQWZMc7DaqfAYEwM+usU+UcC8Tvv056Zqzi+1Y0EisnzrzaiXhd4ehRj7cUhIOX8xd9417Szw8vYw3C0q+JDW1KDCTKFsA
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,103 +96,210 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Test resuming forward and reverse iterators after overflow/underflow on
-single-index and range boundary entries.
+Extend check_forking() to exercise erasing entries mid-walk across leaves,
+root collapse, dense leaf collapse, and single-entry root pointers while
+replacing remaining entries with mas_replace_entry().
 
 Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
 ---
- tools/testing/radix-tree/maple.c | 71 ++++++++++++++++++++++++++++++++
- 1 file changed, 71 insertions(+)
+ lib/test_maple_tree.c | 176 +++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 175 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/radix-tree/maple.c b/tools/testing/radix-tree/maple.c
-index 1c9f41bed7eb8..34466c9b8c250 100644
---- a/tools/testing/radix-tree/maple.c
-+++ b/tools/testing/radix-tree/maple.c
-@@ -36629,6 +36629,76 @@ static inline int check_vma_modification(struct maple_tree *mt)
- 	return 0;
- }
+diff --git a/lib/test_maple_tree.c b/lib/test_maple_tree.c
+index 2cb24bd8c30f6..0b157b3f30db1 100644
+--- a/lib/test_maple_tree.c
++++ b/lib/test_maple_tree.c
+@@ -1987,6 +1987,177 @@ static noinline void __init bench_mas_prev(struct maple_tree *mt)
  
-+static noinline void __init
-+check_underflow_overflow_single_index(struct maple_tree *mt)
+ }
+ #endif
++/*
++ * Simulate dup_mmap() encountering VM_DONTCOPY VMAs: clearing entries mid-walk
++ * with mas_store_gfp(..., NULL, ...) reshapes the duplicated tree (leaf shifts,
++ * rebalances, spanning NULL merges, height collapse, and dense-leaf collapse)
++ * while surviving entries are overwritten in place via mas_store().
++ */
++static noinline void __init check_forking_dontcopy(struct maple_tree *mt,
++						   int nr_entries)
 +{
-+	static const unsigned int flags[] = {
-+		0, MT_FLAGS_ALLOC_RANGE, MT_FLAGS_ALLOC_RANGE | MT_FLAGS_USE_RCU,
-+	};
-+	unsigned int i;
++	struct maple_tree src, newmt;
++	struct rw_semaphore src_lock, newmt_lock;
++	void *val, *old;
++	int i, ret;
++	MA_STATE(mas, &src, 0, 0);
++	MA_STATE(newmas, &newmt, 0, 0);
 +
-+	for (i = 0; i < ARRAY_SIZE(flags); i++) {
-+		MA_STATE(mas, mt, 0, 0);
-+		void *v0 = xa_mk_value(0x10);
-+		void *v1 = xa_mk_value(0x20);
-+		void *v2 = xa_mk_value(0x30);
++	init_rwsem(&src_lock);
++	init_rwsem(&newmt_lock);
 +
-+		mt_init_flags(mt, flags[i]);
-+		MT_BUG_ON(mt, mtree_store_range(mt, 0, 0, v0, GFP_KERNEL));
-+		MT_BUG_ON(mt, mtree_store_range(mt, 5, 5, v1, GFP_KERNEL));
-+		MT_BUG_ON(mt, mtree_store_range(mt, 10, 15, v2, GFP_KERNEL));
++	/* Clear entries across leaves while replacing survivors in place. */
++	mt_init_flags(&newmt, MT_FLAGS_ALLOC_RANGE | MT_FLAGS_LOCK_EXTERN);
++	mt_set_external_lock(&newmt, &newmt_lock);
++	down_write_nested(&newmt_lock, SINGLE_DEPTH_NESTING);
 +
-+		mas_lock(&mas);
-+		mas_set(&mas, 0);
-+		MT_BUG_ON(mt, mas_walk(&mas) != v0);
-+		MT_BUG_ON(mt, mas_prev(&mas, 0) != NULL);
-+		MT_BUG_ON(mt, !mas_is_underflow(&mas));
-+		MT_BUG_ON(mt, mas_find(&mas, 0) != v0);
-+		MT_BUG_ON(mt, mas_find(&mas, 0) != NULL);
++	ret = __mt_dup(mt, &newmt, GFP_KERNEL);
++	MT_BUG_ON(&newmt, ret != 0);
 +
-+		mas_set(&mas, 0);
-+		MT_BUG_ON(mt, mas_walk(&mas) != v0);
-+		MT_BUG_ON(mt, mas_prev(&mas, 0) != NULL);
-+		MT_BUG_ON(mt, !mas_is_underflow(&mas));
-+		MT_BUG_ON(mt, mas_next(&mas, 0) != v0);
-+		MT_BUG_ON(mt, mas_next(&mas, 0) != NULL);
-+		MT_BUG_ON(mt, !mas_is_overflow(&mas));
-+
-+		mas_set(&mas, 5);
-+		MT_BUG_ON(mt, mas_walk(&mas) != v1);
-+		MT_BUG_ON(mt, mas_next(&mas, 5) != NULL);
-+		MT_BUG_ON(mt, !mas_is_overflow(&mas));
-+		MT_BUG_ON(mt, mas_find_rev(&mas, 5) != v1);
-+		MT_BUG_ON(mt, mas_find_rev(&mas, 5) != NULL);
-+
-+		mas_set(&mas, 5);
-+		MT_BUG_ON(mt, mas_walk(&mas) != v1);
-+		MT_BUG_ON(mt, mas_next(&mas, 5) != NULL);
-+		MT_BUG_ON(mt, !mas_is_overflow(&mas));
-+		MT_BUG_ON(mt, mas_prev(&mas, 5) != v1);
-+		MT_BUG_ON(mt, mas_prev(&mas, 5) != NULL);
-+		MT_BUG_ON(mt, !mas_is_underflow(&mas));
-+
-+		mas_set(&mas, 10);
-+		MT_BUG_ON(mt, mas_walk(&mas) != v2);
-+		MT_BUG_ON(mt, mas_next(&mas, 12) != NULL);
-+		MT_BUG_ON(mt, !mas_is_overflow(&mas));
-+		MT_BUG_ON(mt, mas_find_rev(&mas, 12) != v2);
-+
-+		mas_set(&mas, 10);
-+		MT_BUG_ON(mt, mas_walk(&mas) != v2);
-+		MT_BUG_ON(mt, mas_prev(&mas, 10) != NULL);
-+		MT_BUG_ON(mt, !mas_is_underflow(&mas));
-+		MT_BUG_ON(mt, mas_next(&mas, 12) != v2);
-+		mas_unlock(&mas);
-+
-+		mt_validate(mt);
-+		if (flags[i] & MT_FLAGS_USE_RCU)
-+			rcu_barrier();
-+		mtree_destroy(mt);
++	mas_set(&newmas, 0);
++	mas_for_each(&newmas, val, ULONG_MAX) {
++		i = xa_to_value(val);
++		if ((i >= 10 && i <= 45) || (i % 3 == 0)) {
++			__mas_set_range(&newmas, i * 10, i * 10 + 5);
++			ret = mas_store_gfp(&newmas, NULL, GFP_KERNEL);
++			MT_BUG_ON(&newmt, ret != 0);
++			mas_pause(&newmas);
++			continue;
++		}
++		__mas_set_range(&newmas, i * 10, i * 10 + 5);
++		old = mas_store(&newmas, xa_mk_value(i + 1000));
++		MT_BUG_ON(&newmt, old != val);
 +	}
++	mas_destroy(&newmas);
++	mt_validate(&newmt);
++
++	for (i = 0; i <= nr_entries; i++) {
++		val = mtree_load(&newmt, i * 10);
++		if ((i >= 10 && i <= 45) || (i % 3 == 0))
++			MT_BUG_ON(&newmt, val != NULL);
++		else
++			MT_BUG_ON(&newmt, val != xa_mk_value(i + 1000));
++	}
++	__mt_destroy(&newmt);
++	up_write(&newmt_lock);
++
++	/* Collapse duplicated tree down to a root leaf mid-fork. */
++	mt_init_flags(&newmt, MT_FLAGS_ALLOC_RANGE | MT_FLAGS_LOCK_EXTERN);
++	mt_set_external_lock(&newmt, &newmt_lock);
++	down_write_nested(&newmt_lock, SINGLE_DEPTH_NESTING);
++
++	ret = __mt_dup(mt, &newmt, GFP_KERNEL);
++	MT_BUG_ON(&newmt, ret != 0);
++
++	mas_set(&newmas, 0);
++	mas_for_each(&newmas, val, ULONG_MAX) {
++		i = xa_to_value(val);
++		if (i < nr_entries - 2) {
++			__mas_set_range(&newmas, i * 10, i * 10 + 5);
++			ret = mas_store_gfp(&newmas, NULL, GFP_KERNEL);
++			MT_BUG_ON(&newmt, ret != 0);
++			continue;
++		}
++		__mas_set_range(&newmas, i * 10, i * 10 + 5);
++		old = mas_store(&newmas, xa_mk_value(i + 2000));
++		MT_BUG_ON(&newmt, old != val);
++	}
++	mas_destroy(&newmas);
++	mt_validate(&newmt);
++
++	for (i = 0; i <= nr_entries; i++) {
++		val = mtree_load(&newmt, i * 10);
++		if (i < nr_entries - 2)
++			MT_BUG_ON(&newmt, val != NULL);
++		else
++			MT_BUG_ON(&newmt, val != xa_mk_value(i + 2000));
++	}
++	__mt_destroy(&newmt);
++	up_write(&newmt_lock);
++
++	/* Collapse duplicated range leaf into a dense leaf mid-fork. */
++	mt_init_flags(&src, MT_FLAGS_ALLOC_RANGE | MT_FLAGS_LOCK_EXTERN);
++	mt_set_external_lock(&src, &src_lock);
++	mt_init_flags(&newmt, MT_FLAGS_ALLOC_RANGE | MT_FLAGS_LOCK_EXTERN);
++	mt_set_external_lock(&newmt, &newmt_lock);
++
++	down_write(&src_lock);
++	mas_set_range(&mas, 0, 0);
++	mas_store_gfp(&mas, xa_mk_value(0), GFP_KERNEL);
++	mas_set_range(&mas, 1, 2);
++	mas_store_gfp(&mas, xa_mk_value(1), GFP_KERNEL);
++	for (i = 3; i <= 30; i++) {
++		mas_set_range(&mas, i, i);
++		mas_store_gfp(&mas, xa_mk_value(i), GFP_KERNEL);
++	}
++	mas_set_range(&mas, 31, 35);
++	mas_store_gfp(&mas, xa_mk_value(31), GFP_KERNEL);
++	for (i = 40; i <= 200; i += 10) {
++		mas_set_range(&mas, i, i + 5);
++		mas_store_gfp(&mas, xa_mk_value(i), GFP_KERNEL);
++	}
++	mas_destroy(&mas);
++
++	down_write_nested(&newmt_lock, SINGLE_DEPTH_NESTING);
++	ret = __mt_dup(&src, &newmt, GFP_KERNEL);
++	MT_BUG_ON(&newmt, ret != 0);
++
++	mas_set(&newmas, 0);
++	mas_for_each(&newmas, val, ULONG_MAX) {
++		i = xa_to_value(val);
++		if (i >= 1 && i <= 8) {
++			ret = mas_store_gfp(&newmas, NULL, GFP_KERNEL);
++			MT_BUG_ON(&newmt, ret != 0);
++			mas_pause(&newmas);
++			continue;
++		}
++		old = mas_store(&newmas, xa_mk_value(i + 500));
++		MT_BUG_ON(&newmt, old != val);
++	}
++	mas_destroy(&newmas);
++	mt_validate(&newmt);
++
++	MT_BUG_ON(&newmt, mtree_load(&newmt, 0) != xa_mk_value(500));
++	for (i = 1; i <= 8; i++)
++		MT_BUG_ON(&newmt, mtree_load(&newmt, i) != NULL);
++	for (i = 9; i <= 30; i++)
++		MT_BUG_ON(&newmt, mtree_load(&newmt, i) != xa_mk_value(i + 500));
++	MT_BUG_ON(&newmt, mtree_load(&newmt, 31) != xa_mk_value(531));
++	__mt_destroy(&newmt);
++	__mt_destroy(&src);
++	up_write(&newmt_lock);
++	up_write(&src_lock);
++
++	/* Single-entry [0, 0] root pointer replacement. */
++	mt_init_flags(&src, MT_FLAGS_ALLOC_RANGE | MT_FLAGS_LOCK_EXTERN);
++	mt_set_external_lock(&src, &src_lock);
++	mt_init_flags(&newmt, MT_FLAGS_ALLOC_RANGE | MT_FLAGS_LOCK_EXTERN);
++	mt_set_external_lock(&newmt, &newmt_lock);
++
++	down_write(&src_lock);
++	mas_set_range(&mas, 0, 0);
++	mas_store_gfp(&mas, xa_mk_value(7), GFP_KERNEL);
++	mas_destroy(&mas);
++
++	down_write_nested(&newmt_lock, SINGLE_DEPTH_NESTING);
++	ret = __mt_dup(&src, &newmt, GFP_KERNEL);
++	MT_BUG_ON(&newmt, ret != 0);
++
++	mas_set(&newmas, 0);
++	mas_for_each(&newmas, val, ULONG_MAX) {
++		MT_BUG_ON(&newmt, val != xa_mk_value(7));
++		old = mas_store(&newmas, xa_mk_value(42));
++		MT_BUG_ON(&newmt, old != val);
++	}
++	mas_destroy(&newmas);
++	mt_validate(&newmt);
++	MT_BUG_ON(&newmt, mtree_load(&newmt, 0) != xa_mk_value(42));
++	__mt_destroy(&newmt);
++	__mt_destroy(&src);
++	up_write(&newmt_lock);
++	up_write(&src_lock);
 +}
 +
- void farmer_tests(void)
+ /* check_forking - simulate the kernel forking sequence with the tree. */
+ static noinline void __init check_forking(void)
  {
- 	struct maple_node *node;
-@@ -36708,6 +36778,7 @@ void farmer_tests(void)
- 	mtree_destroy(&tree);
+@@ -2027,8 +2198,11 @@ static noinline void __init check_forking(void)
+ 	mas_destroy(&mas);
+ 	mt_validate(&newmt);
+ 	__mt_destroy(&newmt);
+-	__mt_destroy(&mt);
+ 	up_write(&newmt_lock);
++
++	check_forking_dontcopy(&mt, nr_entries);
++
++	__mt_destroy(&mt);
+ 	up_write(&mt_lock);
+ }
  
- 	check_full_root_erase(&tree);
-+	check_underflow_overflow_single_index(&tree);
- 
- 	if (!MAPLE_32BIT) {
- 		mt_init_flags(&tree, MT_FLAGS_ALLOC_RANGE);
 -- 
 2.47.3
 
