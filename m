@@ -1,107 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 81FAD606A31A
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 06:44:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0CDEF606A333
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 06:53:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XoySWaG4
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=B997URri
 Received: by kanga.kvack.org (Postfix)
-	id 9ED726B05B9; Tue, 22 Dec 2026 01:44:22 -0500 (EST)
+	id 19D186B05BB; Tue, 22 Dec 2026 01:53:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9C5296B05BA; Tue, 22 Dec 2026 01:44:22 -0500 (EST)
+	id 14D9C6B05BC; Tue, 22 Dec 2026 01:53:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8DB246B05BB; Tue, 22 Dec 2026 01:44:22 -0500 (EST)
+	id 08DB36B05BD; Tue, 22 Dec 2026 01:53:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 6B0606B05B9
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 01:44:22 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id E38771C5342
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 06:44:21 +0000 (UTC)
-X-FDA: 85570679922.19.2F41A2F
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 65F8E180010
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 06:44:18 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b=XoySWaG4;
-	dmarc=pass (policy=none) header.from=intel.com;
-	spf=pass (imf24.hostedemail.com: domain of wangyang.guo@intel.com designates 192.198.163.17 as permitted sender) smtp.mailfrom=wangyang.guo@intel.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id DC87B6B05BB
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 01:53:14 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 61D1E1A065B
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 06:53:14 +0000 (UTC)
+X-FDA: 85570702308.25.079A8F1
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by imf02.hostedemail.com (Postfix) with ESMTP id CDF4F8000C
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 06:53:08 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=whu.edu.cn header.s=dkim header.b=B997URri;
+	dmarc=pass (policy=none) header.from=whu.edu.cn;
+	spf=pass (imf02.hostedemail.com: domain of 2024302183046@whu.edu.cn designates 162.243.164.118 as permitted sender) smtp.mailfrom=2024302183046@whu.edu.cn
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797921859;
-	b=gY/w3VWkoQz7Ewmk/IX90Taqc1gkIHglpCbLHtfV6lNRy6CoJrmGBPPxkqFgaOo+iroqjW
-	bs3IjRdv2hkE6WQnNgF8TdpeDkirLH3pwcH9aScHTUy2M+y2OSGoFywC3pKesHXqfCL1Ge
-	qjKjscx/JmQ94ho+zBaBkN0Qsbj4eX0=
+	t=1797922392;
+	b=8ZiSgc0zbyXO+PFPCVtDQThs1KXO8zF0MRcLd8VTH6sH1vWmAU7v7S8DGFq4EWU1UzKtpp
+	hwt5HcRLSUDQ0H8QPd3jbclJS7FR41j89Ztf1RF7vzPrnAN1t6Atlhg8p8WQcDTn9P1yr5
+	aTCfva/SVjOMyx7gR9RtnVneKb8Ng88=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797921859;
+	s=arc-20220608; t=1797922392;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=1/u+yra9ZSw9XOsjJFPF5TGmmzQbBGhcF0deGGPd0UQ=;
-	b=t4T+2ISGWQc4UxAuR2y5K82O2s9/SXDtT7/Hy9EO+cvYOuch8TX7+O0lU/iBkOm2AE9umJ
-	MljqQU/I+PzwJqtpVY0lEdu/ojhLtgBzxoUKYo1nOJnxdx/ZCldjeYd308nY4NHC6lMT9/
-	2MoVWX1wQnbF/dL0257ynBoTXAy6n4w=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=Esmw9ahyTLCmI99u4vSS+RCD7A805aHD4pu3SSiM9ec=;
+	b=nnuwZ81pMBF9PR+8sLYYcFBamaabkTUgmSLMjj93oTjWMRNElW5zGum7JKlfJ6khSodel2
+	fxGoemIJn4WSSVwjBB3zMDJ9yTxaf5Kt/AhIz3s6ZksedOJ66TasfyrTrD06IjkZ8KFOWB
+	zFvwSBlWKYxC0chZACiYJBueIfPE+rE=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b=XoySWaG4;
-	dmarc=pass (policy=none) header.from=intel.com;
-	spf=pass (imf24.hostedemail.com: domain of wangyang.guo@intel.com designates 192.198.163.17 as permitted sender) smtp.mailfrom=wangyang.guo@intel.com
+	imf02.hostedemail.com;
+	dkim=pass header.d=whu.edu.cn header.s=dkim header.b=B997URri;
+	dmarc=pass (policy=none) header.from=whu.edu.cn;
+	spf=pass (imf02.hostedemail.com: domain of 2024302183046@whu.edu.cn designates 162.243.164.118 as permitted sender) smtp.mailfrom=2024302183046@whu.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797921859; x=1829457859;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=1/u+yra9ZSw9XOsjJFPF5TGmmzQbBGhcF0deGGPd0UQ=;
-  b=XoySWaG4r49qLt83nTjhJwPlpVB6oEneTwJTR2lUG60DhwSCzwvyUoMD
-   G8ZjLAnr63ghrwdWrAspo/HdJSpX90Y1GHiKf8J/gwt9KHl8ok/PuMbOJ
-   pvmSKp+/aVeXTaUWnWVISuJWL2VxtoSOkaTsDTQAk36t/p0cK8fHej/US
-   YLzSevuQWIKeVpe5uJTHVQ3897DRtDbus8H/rTWpXtZD0xXDLt214FC4B
-   vJRhsPe7fa/AKnj5WXH1uBDL0tfvW1Kar90FgWo8qpkRI7AJutfGB3sor
-   l95j4DYkTpI6sTM9ZKwpth+ck/p/g3F/sw9zF6L/w/ZhimRLCzLe1GyEB
-   g==;
-X-CSE-ConnectionGUID: iq/oY+WHRS2AB5rBsAlkQA==
-X-CSE-MsgGUID: BWor54NwTtWi6kFsjYfRLA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6623749"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6623749"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 22:44:18 -0800
-X-CSE-ConnectionGUID: RUuJf3jCRh6B4nQdU85Z6w==
-X-CSE-MsgGUID: U35W3adGST+fsv1snVteWQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="18900964"
-Received: from linux-pnp-server-11.sh.intel.com ([10.239.176.178])
-  by fmviesa008.fm.intel.com with ESMTP; 21 Dec 2026 22:44:15 -0800
-From: Wangyang Guo <wangyang.guo@intel.com>
-To: Hugh Dickins <hughd@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	tim.c.chen@linux.intel.com,
-	tianyou.li@intel.com,
-	pan.deng@intel.com,
-	Wangyang Guo <wangyang.guo@intel.com>
-Subject: [PATCH] mm/shmem: avoid false sharing in struct shmem_sb_info
-Date: Tue, 22 Dec 2026 14:25:35 +0800
-Message-ID: <20261222062535.39013-1-wangyang.guo@intel.com>
-X-Mailer: git-send-email 2.52.0
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=Esmw9ahyTLCmI99u4vSS+
+	RCD7A805aHD4pu3SSiM9ec=; b=B997URrisvuqz3kFKv7Z8d9vVoiteHStW5d6s
+	HmJXnCCRkNbIVXR0ZuFrVP6/xgqYhddVcrqNUGB00qASdMTyqfvQZHBEv4g3Ccpq
+	BN8OqU55TGpMDPvUFQAayccqTeJAFTOZ8hFU0Nu8NyJG0zN93Zg5WamCXLaJXiaU
+	pMguxk=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgBnnxpPHipr82mMAA--.50052S2;
+	Tue, 22 Dec 2026 14:53:04 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.66.174])
+	by mtasvr (Coremail) with SMTP id _____wBHTV0PHiprhIwdAQ--.15699S9;
+	Tue, 22 Dec 2026 14:53:02 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm/kmemleak: serialize scan_thread lifetime without
+ holding scan_mutex
+Date: Tue, 22 Dec 2026 14:51:56 +0800
+Message-ID: <179792231621.288180.2459939319253603120@whu.edu.cn>
+In-Reply-To: <aylaOYJgQz74oFxq@arm.com>
+References: <179782980660.186134.4965535990944003511@whu.edu.cn>
+ <aylaOYJgQz74oFxq@arm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 3d5dqzx1prft3emfme5cq8q5eutb8syj
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-CM-TRANSID:Bw4BCgBnnxpPHipr82mMAA--.50052S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYe7k0a2IF6F1UM7kC6x804xWl1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2
+	x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVW8
+	Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26r
+	xl6s0DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
+	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2xSY4AK6svPMxAIw28IcxkI7VAK
+	I48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
+	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1D
+	MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Xr0_Ar1lIxAIcVC0I7IYx2IY6xkF7I
+	0E14v26F4j6r4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_
+	Gr1j6F4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa
+	7sRRdWFUUUUUU==
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgUJCGspRzUfzgAAsn
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 65F8E180010
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797921858-730886
-X-HE-Meta: U2FsdGVkX19YsynZro6rVViWaK6aKIGy5OxNslUr+qU1daPAnNziXxXdGyVeXvCpUT8vwEw3oqV8228ubMWC2WVZFVDyFVQmw6fU5E5yUP20oqnJFQRvSLlfuwXympW8TwEtyFjFTgX+KRv6/38usSERpK41RQX3M3LpB5yWl0xNf7LuNzd0nbzOxzlFPoGZ7Ba/xUuahQX6g+YAlKeagVKF2uogMXWeWQVLtAwUWiQpVEAkme/fccwGrWwaCttBwjk5qEHDDRFMAawOfuKfc9fic52MWxbhg0D9ZGw0CeZNgrXc7O/r2uFpokZq8ySDxnMdf6WoffMQFmZFliDPWWhM6Pc9V8IPZrNT0Yql4cQnJ2kqUwdaF53g688JqkIgkryS73reUptwTMXovoxy1YY6S9Lfu/J1JyX/pYdxDqBfVTiaLf5+9nZH9Rrp5IM/Us0d57EJROXw3MpoE64/0QTQEbo+VQa6S4UB1Nz2uiUaq2mN5KVR9naCEHZtCFHKNB60XZXuxc3FQTxYYiZnyIC6znF+Alpgk9K9T/JKXIRfUJ6K1PK+2t5y/JzfwAXQ7TVzIi7gbc2FNeVWpSSkvp4w6ntzz0W4gxBWbmw0OIFdrJMb0lddpZZFmIB1a3q7A/zW8SSVzPV6+WlZMIF8Iwoh7xrCun9bd6id7D8spaa4oMsQreakB5SB6EEUVTepGYWaLbuObMOUEFDj73wuykv/XCxYLHntCRiqtr9KhfQKNPF4bVh/QtwoJoEeWqnNSn2tvShlyvhfoOowQTck95ckb3oAmCk10udvKHf7HqFpg8Rh9PYm39A2vYtySQWt/0p3bbw3aY7TG6v3X2WnGcWw3/D6iuAbU8W5G/NxDHCVUD4j6kcXAvHyDowQh/GVyfCu/NI8ADn+X2piPLgbAJ7N+NsMObtOmSIi2kF98gLsJ424fAw3PTc5yQ7syLcQOUdvoszQZocpSn49Mc0
- kzAji81m
- KSDTKvCLzdw5q9SYMA0rM+lfstTQFw6CvvDPjfMwkvITqE7PRTolfGYh6ugTFPQ9Qza3k5dodhWBJ3cE8ZetnJRdnBXRdUoBqdtoTrdR1DFQwSTQ0TrsG4qcn/BNMAGafyxk+nKrC9aIDu4qubJEEGxECz6VoQ5mkQ6jzk/BgcoQvoYX+qrHqKSpWLnsvFYS8Delv7CJ0KkeT5kSBwkovnLfoJXiZ80tYXyFsG01NfZb0rqgG5PGj3naAGHmADSLkfLd1X4gsXhRsye4N5jjtsSwL6EyKrh+QIib6+P0U9TpEpirAs2JbWXlm+x9Gy7qdlUb8LZNrA2pmz1PmsSR7iDTvXDTzgBo0h2c2Np4cIzP9qZRDFy8hiDCWjoQg2hpr/4sbDcJvLKHh3Ib5Aw8kj1NmPMWq92GmV8X3FItIMuiVMk0S367YMGgG4iOCaa9BBVZW
+X-Rspamd-Queue-Id: CDF4F8000C
+X-Stat-Signature: r6cax9qwgh43fbi6o3xnexs7pi6z8xmu
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797922388-321211
+X-HE-Meta: U2FsdGVkX19EOt6wpOMrq3UMSaroMCxY5fExeAN5JbJb6d8tWLQqmjjCqJ3sb5NQtul64OKX9FLPtS+0S8gyoUBi5Y3WbKo6tcZYGf00hit5lLE4LFa58QfmmRi5ondDPWohjvZNagtH0IhDHj3Vg1E/pFmwxb/7ObYf0KopFeLfnEkMuH4oEJ4dwV3xWoWVIH2H++b45lqYFc0orUZvh/C8VAZQtJQaehybk/eoy51RxrI+dSoXPzJgupuiYp6vPE+Tf42gfhxM2xbUgjndQn/lgxgPmZZsforOtM+PtQA6/cFlINCc5yPZFgE0WhnhJvZU3utNmKsBiMv/ve0yAdrOZIh6AiLBN8kYrEfXx/vHx9gxAHYlH9txxyfxCpPf/WpRx4bOpP5SwYpeqgGIyoxTLAQ82MgXGNvGz9eSqYowNqiH8VAvjmh1IyzSef90eV7sGc0lnbGlhh66b2o3k6vypQF0tMM/8f9s14RusM4Hv0hJYHn1VOHub72P2oK5P3TKtsqfc6SVCwi45eMlO6mJM0RwWBWY2p7Vm25S8SzggNyCHtXQ6M48aTCCMsgIP3fkW9WS8wbItUH31AcucxsBYOWB3XjQ2wLgDUVG6cSszWII1kZ71+COj2z9iCU78QQrY3deDFSFHSeZXCqI0kn5EPzryDJrKDA+tOSoiJSEAug1vHtqNSSO4J14RWJa0+Q8qRBS3cEfzc5iklrqL/iRBe+pY2IiWT3m0XL0qiSJTQsyFHnXOcx/CGeIorxE7kcp26ynrR1lkpX0tEc6x44goaHA9g+Mu2xhRvnDad4Ucpeex0su+yRNLI4H/c+8PdbEvRakHEMp4ia9QZE3nnuoRlJ1hMRaHFpXcsD20YDCo1V6uPr6io1EuFDVtZVOOVXroxsg+6uT1tUEDGAHdv9tkbZolxW2st6lzhJzbSj0gc6NuQlqBnFfBntpFsWmzfoqrm0tJCKCC8HAI2T
+ kxWYiIfB
+ rer5UKG+SrJQf1NUOHqBG3cKJMPDzbvLANax30SN3GAXCKISeWAYr6PnOqL3wYueIYZFRV8BFWZZUpwbvoK+lDPTNOue1XoMKkaCC3Oiufgmrutiv1ia362qyQTQCCiqm1Cuui7Azkg4p/NwyaEdL033zwMC2BfY3xO11hMFk3RgniiojV9a6kQn8SkxyZQtdI7ZsQK361H9jeJQ160dyITaNMhF5LLkOI3Hdf5b5Vu0e/JjzIRyxqt6o+im5f9plPt9A56RBd66o9FrD8ARVpl0UEK1wk/jQYjIrj6atpjs9MSjxR5JhBF+KyLr3ZPUPYnlv1rvMZpUa2nBm6qGGsNg50pjRk+/fA+EOqUj6FXEyv4cKJt3A3OCxabz+cIkahPhlbeTjrLpp01zodSh9rwhm8dKlCd0o+6stC1QN0gDNAUA0LT7FcXWBbPECW4kXRur3yD7rmYB0PDxXcvN+bzznBLJUkOGUA61iMActpU1eTDlPJaCtMKIsumg//sxr2/vz7xErHdVRQTwzL/TUIiswfRrlm516Lj6sNexGIELSP2Y/g8Unm8C5ZoCge2qf2lYZet36LgTIDZWMjpo9xiwh+H+HDE7g/FMc
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,77 +111,16 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Under concurrent tmpfs metadata workloads, struct shmem_sb_info suffers
-heavy false sharing across its first two cachelines:
+Hi Catalin,
 
-- Read-only limits (max_blocks, max_inodes) share the first cacheline
-  with used_blocks and free_ispace. Every inode create/unlink updates
-  free_ispace under stat_lock, bouncing the line away from readers in
-  shmem_inode_acct_blocks() and shmem_statfs(), and contending with
-  used_blocks.lock during percpu_counter_sum() and batch flushes.
-- Read-only mount options (notably huge and noswap) share the second
-  cacheline with stat_lock and next_ino, causing heavy HITM stalls in
-  shmem_huge_global_enabled().
+Thank you for the explanation! Using mutex_lock_interruptible() in
+kmemleak_scan_thread() together with kthread_stop()'s TIF_NOTIFY_SIGNAL
+(from a7c01fa93aeb) is much cleaner than introducing a second mutex, and
+fits nicely with your cleanup worker fix.
 
-Place the read-mostly fields, used_blocks, and the stat_lock fields on
-separate cachelines. Although used_blocks keeps per-CPU deltas
-out-of-line, its inline lock and counters pointer are still hot on
-statfs and batch flushes. Move the rarely accessed qlimits into the tail
-of the stat_lock cacheline to keep struct shmem_sb_info within 256 bytes.
+I will drop my patch in favor of your upcoming series.
 
-On a Granite Rapids system running 64-client dbench on tmpfs (mount and
-clients pinned to one 64-core socket, 5 iterations), throughput improves
-by 15.5%, with no single-thread regression.
-
-Reproduce:
-
-  numactl -N 0 -m 0 mount -t tmpfs -o size=4G tmpfs /mnt
-  taskset -c 0-63 dbench -t 20 -c client.txt -D /mnt 64
-
-Signed-off-by: Wangyang Guo <wangyang.guo@intel.com>
----
- include/linux/shmem_fs.h | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
-
-diff --git a/include/linux/shmem_fs.h b/include/linux/shmem_fs.h
-index f89b4b151133..e30fb266ffaf 100644
---- a/include/linux/shmem_fs.h
-+++ b/include/linux/shmem_fs.h
-@@ -76,24 +76,28 @@ struct shmem_quota_limits {
- 
- struct shmem_sb_info {
- 	unsigned long max_blocks;   /* How many blocks are allowed */
--	struct percpu_counter used_blocks;  /* How many are allocated */
- 	unsigned long max_inodes;   /* How many inodes are allowed */
--	unsigned long free_ispace;  /* How much ispace left for allocation */
--	raw_spinlock_t stat_lock;   /* Serialize shmem_sb_info changes */
- 	umode_t mode;		    /* Mount mode for root directory */
- 	unsigned char huge;	    /* Whether to try for hugepages */
- 	kuid_t uid;		    /* Mount uid for root directory */
- 	kgid_t gid;		    /* Mount gid for root directory */
- 	bool full_inums;	    /* If i_ino should be uint or ino_t */
- 	bool noswap;		    /* ignores VM reclaim / swap requests */
--	ino_t next_ino;		    /* The next per-sb inode number to use */
- 	ino_t __percpu *ino_batch;  /* The next per-cpu inode number to use */
- 	struct mempolicy *mpol;     /* default memory policy for mappings */
- #ifdef CONFIG_TRANSPARENT_HUGEPAGE
- 	struct list_lru shrinklist; /* List of shrinkable inodes */
- #endif
--	struct shmem_quota_limits qlimits; /* Default quota limits */
- 	struct simple_xattr_cache xa_cache;
-+
-+	/* How many blocks are allocated */
-+	struct percpu_counter used_blocks ____cacheline_aligned_in_smp;
-+
-+	/* Serialize shmem_sb_info changes */
-+	raw_spinlock_t stat_lock ____cacheline_aligned_in_smp;
-+	unsigned long free_ispace;  /* How much ispace left for allocation */
-+	ino_t next_ino;		    /* The next per-sb inode number to use */
-+	struct shmem_quota_limits qlimits; /* Default quota limits */
- };
- 
- static inline struct shmem_inode_info *SHMEM_I(struct inode *inode)
--- 
-2.52.0
+Best regards,
+Keqin Zhang
 
 
