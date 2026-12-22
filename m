@@ -1,95 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 33D54606A6A5
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 16:25:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 14A58606A696
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 16:25:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=swIdm0SE
+	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=dAq40LU9
 Received: by kanga.kvack.org (Postfix)
-	id 58C276B05C2; Tue, 22 Dec 2026 11:25:11 -0500 (EST)
+	id C1BEE6B05C3; Tue, 22 Dec 2026 11:25:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 53C7D6B05C3; Tue, 22 Dec 2026 11:25:11 -0500 (EST)
+	id B7E196B05C4; Tue, 22 Dec 2026 11:25:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3DD2B6B05C4; Tue, 22 Dec 2026 11:25:11 -0500 (EST)
+	id 9F8776B05C5; Tue, 22 Dec 2026 11:25:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 0F85D6B05C2
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 11:25:11 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 8ED4D1C51A6
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D96F96B05C3
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 11:25:12 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 0E7A8801B0
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:25:12 +0000 (UTC)
+X-FDA: 85572143664.18.0D4636D
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 351AB40009
 	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:25:10 +0000 (UTC)
-X-FDA: 85572143580.30.DDE1EDB
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 9DC7B140006
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:25:08 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.s=20260707 header.b=swIdm0SE;
-	dmarc=none;
-	spf=none (imf26.hostedemail.com: domain of matt@readmodwrite.com has no SPF policy when checking 209.85.221.41) smtp.mailfrom=matt@readmodwrite.com
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.s=20260707 header.b=dAq40LU9;
+	spf=none (imf27.hostedemail.com: domain of matt@readmodwrite.com has no SPF policy when checking 209.85.221.42) smtp.mailfrom=matt@readmodwrite.com;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797956708;
-	b=YDf1iU7t5krG5jX7fd55fiYKITn/kKbeEih+8nenl3XXi8JwL3Hs0jEupmjlIIjAcJgfHw
-	UJ3fFwkKIm1591fodJF3mv6hZFPRBoKKoqtPOeeStDL5Qt75COXNzaZdk8YhYfVIPtH/W4
-	CNjT0yDwM72yliWK0GEfWEY36WKN4SE=
+	t=1797956710;
+	b=Y1Xglz+xVNwtzZl0QqDyuPpNqc3O41VaBN6CQMGLTVVrg3p59Oo766aG6iH4VYcDbYoBT2
+	aBg+2/FTOC53l3ySUUzINt9uD4uxDa6VhdCZV1Sb8L/M/3B1aiguNj5jiaH2CVsJ66I025
+	3K+o+bw6P9LHRd/f6BpDNU4JN1bX1Ko=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797956708;
+	s=arc-20220608; t=1797956710;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=isN958bYS5ie4AyMOgzqk8P/pOoBrP/ZYRMhj6tB2lg=;
-	b=AUopxcJ537w4dlMQKu5Shlopd2+v4nxlXbWurS4EzYcjk4EBd+zEZ3MyV8TrwZ2w2F5Q3T
-	av93aoTEWu70VLQNbMPu9DSyWgyPXqREyuiMxkdpcEVHRK/P6kJRLWfdM7GWKXA2rGgYgl
-	NjLs6VC/yRqflxZShyw3Cta5MYpdC/4=
+	bh=HKLVpWy2t49/epIHk4Bag7iM4E7j32m43sLgVcC8W4A=;
+	b=saunYsubh0Gq7iAL7syN6yTX2jg+6GjqEFwxkR34TQ4WrtC4k3rmttmlM+clYat9dSK8Cq
+	AAvqJLu9HHfcv5N0/r+TUlFfa905V8NjWCifTm82Krwg3McoB/k2zAg7e5ga6ngsfpTvap
+	KqLxFlt9C+GZZRiMqu+vQibiRJmd+nM=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.s=20260707 header.b=swIdm0SE;
-	dmarc=none;
-	spf=none (imf26.hostedemail.com: domain of matt@readmodwrite.com has no SPF policy when checking 209.85.221.41) smtp.mailfrom=matt@readmodwrite.com
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4efb90d8790so628737f8f.0
-        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 08:25:08 -0800 (PST)
+	imf27.hostedemail.com;
+	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.s=20260707 header.b=dAq40LU9;
+	spf=none (imf27.hostedemail.com: domain of matt@readmodwrite.com has no SPF policy when checking 209.85.221.42) smtp.mailfrom=matt@readmodwrite.com;
+	dmarc=none
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ec2f1f8ebcso513180f8f.1
+        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 08:25:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1797956707; x=1798561507; darn=kvack.org;
+        d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1797956709; x=1798561509; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=isN958bYS5ie4AyMOgzqk8P/pOoBrP/ZYRMhj6tB2lg=;
-        b=swIdm0SEQrqK8CetlzvqNDSnU7hzKCFETVVQ8NQx8jmbDVw3xZvdpwvP0gDsuORGY3
-         g2SUTv+9v7NM6A02ax8g3d7+qZEeHRDLnp+M7gmuyYFtEwTbz5zFVD8P+psGRZ1ggziW
-         xQLv0tLQw+GFJTJWlFLJTQMLcufkENZawWALME9/KNwx0JHmeXqrryShayf7wVyj0nEV
-         XygRCVjlz3Dr386fRWQQxvnCEfcVuWF2cKhgwPXixqmLzarcLwEv0qkfjNeKzsmZjemh
-         MhOeAFMhjom3/OMguNERdwmcjMgiMjDGdBS6v8G+TwbyUzSM8riQJ9kf4vuSV4kRVdkZ
-         AkYg==
+        bh=HKLVpWy2t49/epIHk4Bag7iM4E7j32m43sLgVcC8W4A=;
+        b=dAq40LU9STQMzvM5TyhsPmlokpXAySP5XEyOc8Cwzx4nfpJpWVBROddWg9v3Qnotvb
+         dQJyK+rVLyjoM1B53fQ7sp89mxiyRjXuYmVs+I0+bHiTbtucoFbdzrOiUNzGokXiK3ls
+         vp8bzjoAUJmBvn9vaxZBSWA7XwbHlrS/K12SXMajqDBXsnGimEWpwmb0mArzzIq50IVs
+         th+XVM5FRzYlBJ1sVuUpwF/NFcoVP7/ZaJWg9ivFlXvu62EdyrFApoAYPloUQikInyIj
+         WmeFWhHmtFuVTSX5vKzaAJ3HkNZmvTHCQ9bzlwo+bDQD65CvPopVTgATL9H/uLzYsqw9
+         /ADA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797956707; x=1798561507;
+        d=1e100.net; s=20260707; t=1797956709; x=1798561509;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=isN958bYS5ie4AyMOgzqk8P/pOoBrP/ZYRMhj6tB2lg=;
-        b=eoamibMp7a7OmDgxJqa68DeTmbL+BaV2MBru3mVKDK34W8DP1hthoKTB6rTnhbx+kA
-         5eoNKm3lD4ClWsAh7So/Wlufzk7Lv9a01YKLuiXhFPOmY19ROPwx1NC1I51kF/LvNZSq
-         x78SYJHFEBu470aphN1+MUW3AL3q1fSM85JbP6nHgV5A1Uq+o0WTBfA7hL+4jowU9Y9M
-         DpLe8FBPyhIhiUesV7atWhkUXqEv4pjYYJ10VY8O0L4yppSEzx+AoRdD/Vy2BSK45rQI
-         b6D/9tMsqX5O/wo1NsIILVamHN/M4hpfUNBoux/5ur+MESzAIkrIqUuOshdzjXP33yV9
-         y4gQ==
-X-Forwarded-Encrypted: i=1; AL+hErHtceVhDQis3q04EXLNBwswuRX0dpymm5tle1LhAaLDIU/mQKuemd5HJ8XUVBKn82Jlwt7zdx55Zg==@kvack.org
-X-Gm-Message-State: AB4q+uEzjePhnlnXFsemVWh3N/G+OeffSgRr8PyBiAd5aKawbCiIEnDJ
-	xwxEF6BarLC1wuJM/676YQlwjqBmBxNwrxrPQhQbMUfFarso5pnxEOhTTooSNdRY8Q0=
-X-Gm-Gg: AZFdTZcN0cIY2MJ/aCiDAwdOfBajlzenqTYFD6bHcvW+giEMYXAslfkwtLl84DpUQ4y
-	Y4sWWwvzmAt0Fg/YP8+31CyCYvgfRPPzFXzlfiARyA737RJyxpg7Pgc6ZizZXSL2CYFhlmPYS8o
-	IiwuLOAmeM6lsOSPzyrb0wOpAf9vyvgWnORFwRhnKYjxyCf9KUbZ/LNFv7h1PJEDaUL2HIQ2bT3
-	fV8zp4CZtrkgeTmKN5kfTXVNpJP4fypx8SBJoK1OeG10GtVFdOdRRhrZR1bJaCdR/+ZBeUlViI/
-	UEDhH6fJCj8071YaSWWZqZJEPA7Di+2xhsKM2bbVpIlFxq/XQRcfGMwmPeSdDzf48RtD28IH5XB
-	WwsRE4DHriYeszTOKg2F5fN3nd8VTNSQCJpr3Gr/fKftv9bgrZwnGYQL9KfyQvo2ww/Zy9tKDO4
-	a1EzxTe2mVWQULuFC9Ux/a/klgTCCi+7F5It/mLmQxBvB6KPDHWRD5CpTEwo9Vd6x33OTpi4rRD
-	EJrlFrAvhgbqkee+hAbLHe06l4s2Vm8jjedIGVTubFh+BU0rsSTgqbMC474wfOvj1q8ujnFRrnh
-	g14m6AJRRk5JWbrw/7Hx1cgtzMoV/nVrm/5bGLEmNhCrZHn9xkHZVKTMqz5HbrEID9SC5VQPqTi
-	++g==
-X-Received: by 2002:a05:6000:240b:b0:4ef:c756:a421 with SMTP id ffacd0b85a97d-4f005ffb974mr5444462f8f.18.1797956707049;
-        Tue, 22 Dec 2026 08:25:07 -0800 (PST)
+        bh=HKLVpWy2t49/epIHk4Bag7iM4E7j32m43sLgVcC8W4A=;
+        b=kVMk3bnY3aZxU5BIqG6DStUVwIRORIjSocLTLIWai1FNYqsASjErWu3n1WlnycSOsY
+         2GLRebKVb+k4eLtL8TUnhDi6wajqjfXT4V1leipprcvu41rH6df+aF/7Q9JHOnXeDDa3
+         NQ+ju1GaooBk2Qbhh9MGdQxERPi+VCgQgMgeZVku4HfZGOEtfiaCdI9FvpIkg1qruB6g
+         IdNptTV556zTzjOJ0sn/ZvyVL0xcWl1Eoo9d0qlWgVDWmfdiphSjgF3yL1Q65sitxYOW
+         HLCrSWHtx/ylDGSLg+DfrNUEHYGtIGVdoRsUQSocdGCSU4ijzCIt13ifBw1dnURi4Lk+
+         xRnA==
+X-Forwarded-Encrypted: i=1; AL+hErGhgfTlgBJU+BzWJBTh1tBPbULnj1BPmgNrJbzKy0J8bw4Mc5L3kUH/R7N+blhKUXe8Bf2gHZ7mrA==@kvack.org
+X-Gm-Message-State: AB4q+uF6Vm3A/SQZqIkD2ZCJ/Rht3c+Sjf1VKJjSMRcJN/pI0Py6PJfc
+	4kU7B3aEkoA8FoqBifaMMbUYZR88kW+eXISJFj6cLuV1OcZB+q1i0oErdnpJujaOnJI=
+X-Gm-Gg: AZFdTZcLDk05IEw9Kq47c2uq2Rg2YUH/Ay6RzyJAQM3wc5hmeMzHZtBmY0gAhrYNUm9
+	R+bT5PquUatKNvOSeFDOVr4glRgcmfzG/HNJvnYnJR4n+0hXsYbo/HDnfALSQRJC7Yrjjn8+RrC
+	1Kgrm/E49Jf7bGel0x06cLxrVVHb8gk7auvfleNdK6kv3ZYpL1VGMSpMDK9kHF+K9L9AP0UHBo+
+	aiVsyz1ylemgBBS9xZxShmqIozRlRmIlEVWDTq92akFzCXjYSQSojRxMjd+p7uuvi8D9lfZYD1p
+	KKPH0CdgU7hr9f7Z09U1COAnwtPkJ1IagwHvrLPnFQgdelbjaO6WUm71YjlznspgpKcw8GQ2imw
+	h1lN0HC1s7+EdIRpmisoSwLLCok2iWv60itb988DLYY3z8usLKau6CeqKBu3iOPU3PqIslj9Z9r
+	qVGZRdksxPtVEiAacVUCnSltJ0pePu67tmck5/Az6w2uQvbZ7bguOYKtXPUEw3Abfvqi8A79c8R
+	yU5LBtBrAdMXnVQx4NnUzP1PKW/cnxvFG6HSElOA6c7UfRJA6QZ92TDdg2bQkjcFgvfpdgZ9A06
+	kwTTpQPXy9hJ6yBkYJlSHAsa8wazIiCdh3KubBGrPiVKN8/jdLJeCJydFubF0fdgspjAIlwzvvc
+	LS4t23vjyGQBiyZFvYdjSbEY=
+X-Received: by 2002:a05:6000:22c4:b0:4d5:a2ed:6764 with SMTP id ffacd0b85a97d-4f00e1d8fb2mr5245127f8f.46.1797956708803;
+        Tue, 22 Dec 2026 08:25:08 -0800 (PST)
 Received: from mfleming-Dell-Pro-Max-14-Premium-MA14250.. ([2a09:bac6:37aa:278::3f:cf])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe6eb15bbsm14470322f8f.42.2026.12.22.08.25.05
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe6eb15bbsm14470322f8f.42.2026.12.22.08.25.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 08:25:06 -0800 (PST)
+        Tue, 22 Dec 2026 08:25:08 -0800 (PST)
 From: Matt Fleming <matt@readmodwrite.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Marco Elver <elver@google.com>
@@ -119,27 +119,27 @@ Cc: Alexander Potapenko <glider@google.com>,
 	kasan-dev@googlegroups.com,
 	dri-devel@lists.freedesktop.org,
 	kernel-team@cloudflare.com
-Subject: [PATCH v6 08/10] stackdepot: Remove stack_depot_fetch()
-Date: Tue, 22 Dec 2026 16:24:49 +0000
-Message-ID: <20261222162451.986282-9-matt@readmodwrite.com>
+Subject: [PATCH v6 09/10] stackdepot: Store compressed frames in stack records
+Date: Tue, 22 Dec 2026 16:24:50 +0000
+Message-ID: <20261222162451.986282-10-matt@readmodwrite.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222162451.986282-1-matt@readmodwrite.com>
 References: <20261222162451.986282-1-matt@readmodwrite.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam02
 X-Rspam-User:
+X-Rspamd-Queue-Id: 351AB40009
+X-Rspamd-Server: rspam03
+X-Stat-Signature: 19fjfzp4tz7c1p314c8pncrbuymebebo
 X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: eqethi6ixwmxknqob86t37gptdxtiw9r
-X-Rspamd-Queue-Id: 9DC7B140006
-X-HE-Tag: 1797956708-159121
-X-HE-Meta: U2FsdGVkX19rBrBIA+jPfH9ZDJRbYxpHXRpyHmF1of84PmlLUOc0/MvBrmjtGzysEVTOqpJxFZhzribaMLHZ4q1tLugbIrkp3eIalJD+R8b92uYyT04a/59pfQ2piFdJuj4j0it3UfSNcS1iS9rsDkNtpT5N5bOt5DOc4NjhsRJ0sK+JOnqLcmRl+TJ19785iEsgj0IeIja3n2tru3PjejC/hXt4bbXglcgdS6P/GVVwPTh16AHyyzAwJh60GIW8UU0fL84uqFDcC2aHZVJ3IBorVKDP/nYd4S4wU7/wfFIrFEREQo28rr4YRkRiSRrUN7XFsL7lum0BOClEw+wMtpI5zzg1ZiCycannDcj4lwbKm0X13sGprcM74q0bMUrQujZ9VaRJEmSIVNCMPo1dFCrzQQO811SmMReTO+CjkIDRdp7oyTLGFspMglGrQFfFycUa6h8wAgSNdKEPPys4Oh2U5C+0tZFG7LxPYW8pzEsjRTOx57kxadMOhJdLs4Yqsu3UhFb/Hz7rLxPWG1bEBxcn+LSgm+HkHeNE9UZLH/O7J7mPoMVX11OHM6EAiY0P/JOCAaK+AljZBHcUqNsl8jlj1inThIk7EPZcoECqGQJSyPw9BSuv8D8qmfSwUGGceDGaQ0IAHDBeTJP5UQZeJYUGZlUNnjeBI2zAw/4viK6yWnfssEvBCYg2NkWcRMEVmaRM3kFR1Y9DaE68KPKffzPEHSSAezum3Is+3998vyV50uMl+X31cblsCm5O13tOz/t3xiUzi7BblNK6ARFFDx8DYLUH8mVSFMXWv4KxhozhLGThkJjOxJzoBQqjWHfHvKTh0uIf84hEeE975scs/z6UIfUnTBUwsM/Gqm3qk+nAXHlx5PXY3bvdXbBZieOTjH+t198FMhJD00T9r6fL0s59zl8LQ0eq1WklnpOVjWb5QvRo6S8LSqb2NCKk4Tymp1aQPM8Meld9VWEGl22
- 2lOgQ1IU
- 9hd6RLwxxSiYU+0P0UwqPSfIgPl6JXMtGmrQPC1IwEYQqeG2BQ2FkkLmPizux6hbEpmCqv+hsrcbbTu7tnLVNS0DZFmkmwYrF4G3M0WbyTnsUY86MeKeMu3tTCdD7q2GnMT4Rc3wjByJJQSC5MjGs7M19cJZ4bmX2KSQmzXj+io001G2QvSBNFjGm6Dg+erQqWiOBnEHJuo2VlMLo1UdauCr7KfIh4MFuM7PITCdDDDvwXldWq3ozly/rsyp/Qti2c1gQXG8s4PwTCEusah83jUhx+K1r+yXiZcDcAhoFzeld1im+DkeQVzuLKhgushKde+blFqjfMzlbEexo4Hs/uwktQduYEhTYq1lf7yGLXPceH3Ka8ZuK6x1ysTYbmG/uu+p/gAzb6CLiIL+84PV31rQ+5aX0RxEIq7t59autclCK3qRXwXY8xPCuXY8VHOq3NFguGi2UmZjHQwGHWtyqoI+jvoC7GxTSJqTBbzoLWJLm+Nw4dTHSGRNT8Wj+cMrzBgk5LQ/2BE+LiUMvmjuCSTEs7PjMk7IInKgOg8dtR0LVwJJRIP7imqJCRVm1qpyZWJEgXw/Y4L9B3ZAy7y2ogk5D3xwIw+FC33pNtv7tLsNQAVWMUWqgtVp+f9nDBDFCwv5HcQMH4OIE6l/8rql1NXObhpzIBZSXjs92
+X-HE-Tag: 1797956710-547072
+X-HE-Meta: U2FsdGVkX19IGU0wQG+NDY4UQUkIoKCKPsOvQK+o45iPd3aa3yXNn6e1SeAYWut51CfdAgRcwOBPOq//hrhl96uQzCFD9DY5/2MBLOmWLxfdEW7bDQX88cR4VwAncZzlPO10xkUPIOms4MF06EjhRs2p1VadiIg6T3SdiMBANHB+W+BTQn+cuK6iJwew9zWouwkGXNJvD19AczsS4tQ+vDT0Ahuj2aSHhKmGTkzQe+7zf+96cWnUTjfTtmBR6Y/vugPyVnPlrsZ2TT8c0iqqxiagp0zhL3QrBzYbV0YCVsuB4bcMlCD1FWn+8uroOHLtbNaN7pro/bNzGdrWIISGccDB747WiYtnk7GgeMk67Z4DO9HyeQ2yiyfeGrdwm3xrI3ccYx75RJJrBtdgtc5M59URawV3A9lZBZVY62EXk322X79C0nvAaI0F34W0dEzIlDbR38UagQxnf5fFvFOWG04TBwU+JnlX5NH9MnWh7eMkfEouVUKL76vOottFQOa6Sk+B2iV8JhraKY7y11bHNJkWY9QA6esUrx+75sgMt1D6qyHdV15uUwR7+XmZ/pGw/IlqHxsArWt0hr6PFoB3gaMqx8Kn0FX51RpQAEkmy0JWMNfGETIJWZOb61pr9FKkEzY9/2T652BZiX3Oc2Uw1Bs9R//J0IpwxfX8KZ4p4dURaX/8H0nNre5dW86oXPOq+QGFdppqCh6v2NbMsD1RjhEEZWT5kigU3Ti+VAYZ/FAeoRYPo0sJ8N10kAj50Fi6/txV9TSsFBYjZPRV6jBA7qKj/I27L6nYcrkrgMXi5PvTOmBIYGuXoFZwkM9No9oHvVUQKdSSHpI7s6vHGR0ePWOVsbiRnWjWumuGFPpy+60sVgtxC5v4zDJ3ekPeOQq7QmdxDWVDWz316ab4IAVLj8ywAHk7Arg7bA6IJaS2GPlrFOLhZX7Or3VMqUyUcsqrCt0q/7nYIuq+QkVfAn6
+ W08lLqek
+ xFxL0XhyF4qj9tYVIwospf6R69ma7tg4G34dQduK/sxxkaoBuWdD++0RaEx1imqnPceQ5heU0GUru0k3DyZhlIjd+IdJ6sTA0Sk5sKEU5bUoSJIK8FEGbx1B95PsHbcn6etli2AJ7evUxFWNoHDu9BsCyf34uBnka0gLFJF9uh9VHV8u8Y0c92tD/5ao4Bqal38yPSmHOEtNOaYtyMeGcudbfS7xefg5a5X5Cb4kXOpN/CA0MmyhJbwjlN0rq8Pvbi83vSms9j7mKQtHo2c0qsOMc5r/vfYTxRj7aNJ5TOJDqBsxVXtKpCPJ0KtL7rPF+1Q73es84I9SgW4ag024TYMWoj98wvQgo0ecvKEvAp+aKQdDH+2ssF6W9KbSD5nLu6Ofsjxl8y3eP4jujHn51M7CwNpYwgsVnxxk993K/qzA8zy8Kq1Bj7ESBjGFvseVELpyana0Fg6JgoiUsRLjQtFbuhE+6G2MI11FNTjrnlQdgxCkdvefmn344aXX5WRy29kHwlotXMKhgkYxyW5A0uX5KOM7wx5gpxKFlRSMsg+082rlpaLUKqIRb2uLGIEwiPapBvA/R0FvsABauh/kjW2ouLWL8pA6YbWTEx8uTy7w3rmsWxDMhRW470skfJDKmQEVDdfRn1zb+BkDaTVSXLBQTg/5HxtV3EQJlrXNw6E9XKNo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,226 +150,428 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Matt Fleming <mfleming@cloudflare.com>
 
-All callers now use stack_depot_fetch_into(), stack_depot_print() or
-stack_depot_snprint(). stack_depot_fetch() hands out a pointer into
-depot storage, which leaks how frames are stored internally by
-stackdepot. This will be undesirable when compressed frame support
-lands in a later patch.
+On KASAN machines stack depot can exhaust stack_depot_max_pools. On
+64-bit kernels, kernel and module text addresses can be losslessly
+stored as signed 32-bit offsets from _stext, thereby reducing the
+number of pools and saving memory.
 
-Add a KUnit test that stack_depot_snprint() output and return value
-match stack_trace_snprint(), including truncation.
+When every frame of a persistent record is within +/-2 GiB of _stext,
+store the 32-bit offsets in a new 'compressed_entries' union member and
+mark the record STACK_RECORD_COMPRESSED. Narrow 'size' to u16 and add a
+u16 'flags' field so the 32-byte header size is unchanged
+(CONFIG_STACKDEPOT_MAX_FRAMES is at most 256). A record with any frame
+that cannot be compressed keeps all its frames uncompressed.
 
+Evictable records (saved with STACK_DEPOT_FLAG_GET) are not compressed
+because those records always allocate the maximum size anyway and
+compressing frames doesn't shrink the allocation.
+
+The hash is still computed over the uncompressed frames, so identical
+traces deduplicate regardless of representation.
+
+Record sizes for common frame counts:
+
+  frames   uncompressed   compressed   reduction
+  ------   ------------   ----------   ---------
+       8           96 B         64 B       33.3%
+      16          160 B         96 B       40.0%
+      28          256 B        144 B       43.8%
+      32          288 B        160 B       44.4%
+      64          544 B        288 B       47.1%
+
+On production KASAN hosts this reduced the number of stack depot pools
+per 1000 stacks:
+
+  arch     uncompressed   compressed   saving
+  ------   ------------   ----------   ------
+  x86-64          15.80         9.25    41.5%
+  arm64           15.97        11.64    27.1%
+
+arm64 saves less because we run a lot of BPF programs whose code
+addresses can't be compressed.
+
+Suggested-by: Marco Elver <elver@google.com>
 Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
 Reviewed-by: Alexander Potapenko <glider@google.com>
 ---
- include/linux/stackdepot.h   | 11 ------
- lib/stackdepot.c             | 68 ++++++++++++++++--------------------
- lib/tests/stackdepot_kunit.c | 48 +++++++++++++++++++++++++
- 3 files changed, 78 insertions(+), 49 deletions(-)
+ include/linux/stackdepot.h   |   8 ++-
+ lib/stackdepot.c             | 116 +++++++++++++++++++++++++++++++----
+ lib/tests/stackdepot_kunit.c | 116 +++++++++++++++++++++++++++++++++++
+ 3 files changed, 228 insertions(+), 12 deletions(-)
 
 diff --git a/include/linux/stackdepot.h b/include/linux/stackdepot.h
-index 223d8fb7570a7..e6a53d0b84bf9 100644
+index e6a53d0b84bf9..c8da7cd2a3f03 100644
 --- a/include/linux/stackdepot.h
 +++ b/include/linux/stackdepot.h
-@@ -191,17 +191,6 @@ depot_stack_handle_t stack_depot_save(unsigned long *entries,
-  */
- struct stack_record *__stack_depot_get_stack_record(depot_stack_handle_t handle);
+@@ -20,6 +20,7 @@
+ #ifndef _LINUX_STACKDEPOT_H
+ #define _LINUX_STACKDEPOT_H
  
--/**
-- * stack_depot_fetch - Fetch a stack trace from stack depot
-- *
-- * @handle:	Stack depot handle returned from stack_depot_save()
-- * @entries:	Pointer to store the address of the stack trace
-- *
-- * Return: Number of frames for the fetched stack
-- */
--unsigned int stack_depot_fetch(depot_stack_handle_t handle,
--			       unsigned long **entries);
--
- /**
-  * stack_depot_fetch_into - Fetch a stack trace into caller-owned storage
-  *
++#include <linux/bits.h>
+ #include <linux/gfp.h>
+ 
+ typedef u32 depot_stack_handle_t;
+@@ -50,14 +51,19 @@ union handle_parts {
+ 	};
+ };
+ 
++/* Set when the record's frames are stored in @compressed_entries. */
++#define STACK_RECORD_COMPRESSED	BIT(0)
++
+ struct stack_record {
+ 	struct list_head hash_list;	/* Links in the hash table */
+ 	u32 hash;			/* Hash in hash table */
+-	u32 size;			/* Number of stored frames */
++	u16 size;			/* Number of stored frames */
++	u16 flags;			/* STACK_RECORD_* */
+ 	union handle_parts handle;	/* Constant after initialization */
+ 	refcount_t count;
+ 	union {
+ 		unsigned long entries[CONFIG_STACKDEPOT_MAX_FRAMES];	/* Frames */
++		u32 compressed_entries[CONFIG_STACKDEPOT_MAX_FRAMES];
+ 		struct {
+ 			/*
+ 			 * An important invariant of the implementation is to
 diff --git a/lib/stackdepot.c b/lib/stackdepot.c
-index b026494d9b097..9100b2388f44b 100644
+index 9100b2388f44b..1624f561f7bf6 100644
 --- a/lib/stackdepot.c
 +++ b/lib/stackdepot.c
-@@ -757,33 +757,14 @@ struct stack_record *__stack_depot_get_stack_record(depot_stack_handle_t handle)
- 	return depot_fetch_stack(handle);
- }
+@@ -36,6 +36,8 @@
+ #include <linux/memblock.h>
+ #include <linux/kasan-enabled.h>
  
--unsigned int stack_depot_fetch(depot_stack_handle_t handle,
--			       unsigned long **entries)
-+/* Copy the first @nr_entries frames of @stack into @entries. */
-+static void depot_copy_entries(const struct stack_record *stack,
-+			       unsigned long *entries, unsigned int nr_entries)
++#include <asm/sections.h>
++
+ /*
+  * The pool_index is offset by 1 so the first record does not have a 0 handle.
+  */
+@@ -94,6 +96,7 @@ static const char *const counter_names[] = {
+ 	[DEPOT_COUNTER_PERSIST_BYTES]	= "persistent_bytes",
+ };
+ static_assert(ARRAY_SIZE(counter_names) == DEPOT_COUNTER_COUNT);
++static_assert(CONFIG_STACKDEPOT_MAX_FRAMES <= U16_MAX);
+ 
+ static int __init disable_stack_depot(char *str)
  {
--	struct stack_record *stack;
--
--	*entries = NULL;
--	/*
--	 * Let KMSAN know *entries is initialized. This shall prevent false
--	 * positive reports if instrumented code accesses it.
--	 */
--	kmsan_unpoison_memory(entries, sizeof(*entries));
--
--	if (!handle || stack_depot_disabled)
--		return 0;
--
--	stack = depot_fetch_stack(handle);
--	/*
--	 * Should never be NULL, otherwise this is a use-after-put (or just a
--	 * corrupt handle).
--	 */
--	if (WARN(!stack, "corrupt handle or use after stack_depot_put()"))
--		return 0;
--
--	*entries = stack->entries;
--	return stack->size;
-+	memcpy(entries, stack->entries, nr_entries * sizeof(*entries));
-+	/* stackdepot.c is not instrumented; tell KMSAN the copy is initialized. */
-+	kmsan_unpoison_memory(entries, nr_entries * sizeof(*entries));
+@@ -419,9 +422,52 @@ static struct stack_record *depot_pop_free(void)
+ 	return stack;
  }
--EXPORT_SYMBOL_GPL(stack_depot_fetch);
  
- unsigned int stack_depot_fetch_into(depot_stack_handle_t handle,
- 				    unsigned long *entries,
-@@ -808,12 +789,27 @@ unsigned int stack_depot_fetch_into(depot_stack_handle_t handle,
- 	if (WARN_ON_ONCE(nr_entries > max_entries))
- 		return 0;
- 
--	memcpy(entries, stack->entries, nr_entries * sizeof(*entries));
--	kmsan_unpoison_memory(entries, nr_entries * sizeof(*entries));
-+	depot_copy_entries(stack, entries, nr_entries);
- 	return nr_entries;
- }
- EXPORT_SYMBOL_GPL(stack_depot_fetch_into);
- 
-+static struct stack_record *depot_print_fetch(depot_stack_handle_t handle)
+-static inline size_t depot_stack_record_size(struct stack_record *s, unsigned int nr_entries)
++/*
++ * On 64-bit kernels, a frame within +/-2 GiB of _stext is stored as a signed
++ * 32-bit offset from _stext. Kernel and module text is in that range on
++ * x86-64 and arm64; frames outside it, such as arm64 BPF JIT code, stay
++ * uncompressed.
++ */
++static inline unsigned long depot_frame_decompress(u32 payload)
 +{
-+	struct stack_record *stack;
-+
-+	if (!handle || stack_depot_disabled)
-+		return NULL;
-+
-+	stack = depot_fetch_stack(handle);
-+	/*
-+	 * Should never be NULL, otherwise this is a use-after-put (or just a
-+	 * corrupt handle).
-+	 */
-+	WARN(!stack, "corrupt handle or use after stack_depot_put()");
-+	return stack;
++	return (unsigned long)_stext + (long)(s32)payload;
 +}
 +
- void stack_depot_put(depot_stack_handle_t handle)
++static inline u32 depot_frame_compress(unsigned long frame)
++{
++	return (u32)(frame - (unsigned long)_stext);
++}
++
++/* Check whether every frame of a stack can be stored in 32 bits. */
++static bool depot_entries_compressible(const unsigned long *entries,
++				       unsigned int nr_entries)
  {
- 	struct stack_record *stack;
-@@ -834,26 +830,22 @@ void stack_depot_put(depot_stack_handle_t handle)
+-	const size_t used = flex_array_size(s, entries, nr_entries);
++	if (!IS_ENABLED(CONFIG_64BIT))
++		return false;
++
++	for (unsigned int i = 0; i < nr_entries; i++) {
++		if (depot_frame_decompress(depot_frame_compress(entries[i])) !=
++		    entries[i])
++			return false;
++	}
++	return true;
++}
++
++static inline unsigned long depot_stack_entry(const struct stack_record *stack,
++					      unsigned int i)
++{
++	if (!(stack->flags & STACK_RECORD_COMPRESSED))
++		return stack->entries[i];
++	return depot_frame_decompress(stack->compressed_entries[i]);
++}
++
++static inline size_t depot_stack_record_size(struct stack_record *s,
++					     unsigned int nr_entries,
++					     bool compressed)
++{
++	const size_t used = compressed ?
++		flex_array_size(s, compressed_entries, nr_entries) :
++		flex_array_size(s, entries, nr_entries);
+ 	const size_t unused = sizeof(s->entries) - used;
+ 
+ 	WARN_ON_ONCE(sizeof(s->entries) < used);
+@@ -436,6 +482,7 @@ depot_alloc_stack(unsigned long *entries, unsigned int nr_entries, u32 hash, dep
+ {
+ 	struct stack_record *stack = NULL;
+ 	size_t record_size;
++	bool compressed = false;
+ 
+ 	lockdep_assert_held(&pool_lock);
+ 
+@@ -452,10 +499,13 @@ depot_alloc_stack(unsigned long *entries, unsigned int nr_entries, u32 hash, dep
+ 		 * Evictable entries have to allocate the max. size so they may
+ 		 * safely be re-used by differently sized allocations.
+ 		 */
+-		record_size = depot_stack_record_size(stack, CONFIG_STACKDEPOT_MAX_FRAMES);
++		record_size = depot_stack_record_size(stack,
++						      CONFIG_STACKDEPOT_MAX_FRAMES,
++						      false);
+ 		stack = depot_pop_free();
+ 	} else {
+-		record_size = depot_stack_record_size(stack, nr_entries);
++		compressed = depot_entries_compressible(entries, nr_entries);
++		record_size = depot_stack_record_size(stack, nr_entries, compressed);
+ 	}
+ 
+ 	if (!stack) {
+@@ -468,7 +518,16 @@ depot_alloc_stack(unsigned long *entries, unsigned int nr_entries, u32 hash, dep
+ 	stack->hash = hash;
+ 	stack->size = nr_entries;
+ 	/* stack->handle is already filled in by depot_pop_free_pool(). */
+-	memcpy(stack->entries, entries, flex_array_size(stack, entries, nr_entries));
++	if (compressed) {
++		stack->flags = STACK_RECORD_COMPRESSED;
++		for (unsigned int i = 0; i < nr_entries; i++)
++			stack->compressed_entries[i] =
++				depot_frame_compress(entries[i]);
++	} else {
++		stack->flags = 0;
++		memcpy(stack->entries, entries,
++		       flex_array_size(stack, entries, nr_entries));
++	}
+ 
+ 	if (flags & STACK_DEPOT_FLAG_GET) {
+ 		refcount_set(&stack->count, 1);
+@@ -588,6 +647,20 @@ int stackdepot_memcmp(const unsigned long *u1, const unsigned long *u2,
+ 	return 0;
  }
- EXPORT_SYMBOL_GPL(stack_depot_put);
  
--void stack_depot_print(depot_stack_handle_t stack)
-+void stack_depot_print(depot_stack_handle_t handle)
++static inline bool depot_stack_equal(const struct stack_record *stack,
++				     const unsigned long *entries,
++				     unsigned int size)
++{
++	if (!(stack->flags & STACK_RECORD_COMPRESSED))
++		return !stackdepot_memcmp(entries, stack->entries, size);
++
++	for (unsigned int i = 0; i < size; i++) {
++		if (depot_stack_entry(stack, i) != entries[i])
++			return false;
++	}
++	return true;
++}
++
+ /* Finds a stack in a bucket of the hash table. */
+ static inline struct stack_record *find_stack(struct list_head *bucket,
+ 					      unsigned long *entries, int size,
+@@ -615,7 +688,7 @@ static inline struct stack_record *find_stack(struct list_head *bucket,
+ 		 * management state unioned with @entries. The refcount is zero
+ 		 * in that case and the below refcount_inc_not_zero() will fail.
+ 		 */
+-		if (data_race(stackdepot_memcmp(entries, stack->entries, size)))
++		if (!data_race(depot_stack_equal(stack, entries, size)))
+ 			continue;
+ 
+ 		/*
+@@ -761,7 +834,8 @@ struct stack_record *__stack_depot_get_stack_record(depot_stack_handle_t handle)
+ static void depot_copy_entries(const struct stack_record *stack,
+ 			       unsigned long *entries, unsigned int nr_entries)
  {
--	unsigned long *entries;
--	unsigned int nr_entries;
-+	struct stack_record *stack = depot_print_fetch(handle);
+-	memcpy(entries, stack->entries, nr_entries * sizeof(*entries));
++	for (unsigned int i = 0; i < nr_entries; i++)
++		entries[i] = depot_stack_entry(stack, i);
+ 	/* stackdepot.c is not instrumented; tell KMSAN the copy is initialized. */
+ 	kmsan_unpoison_memory(entries, nr_entries * sizeof(*entries));
+ }
+@@ -833,9 +907,15 @@ EXPORT_SYMBOL_GPL(stack_depot_put);
+ void stack_depot_print(depot_stack_handle_t handle)
+ {
+ 	struct stack_record *stack = depot_print_fetch(handle);
++	unsigned long frame = 0;
  
--	nr_entries = stack_depot_fetch(stack, &entries);
--	if (nr_entries > 0)
--		stack_trace_print(entries, nr_entries, 0);
-+	if (stack)
-+		stack_trace_print(stack->entries, stack->size, 0);
+-	if (stack)
+-		stack_trace_print(stack->entries, stack->size, 0);
++	if (!stack)
++		return;
++	kmsan_unpoison_memory(&frame, sizeof(frame));
++	for (unsigned int i = 0; i < stack->size; i++) {
++		frame = depot_stack_entry(stack, i);
++		stack_trace_print(&frame, 1, 0);
++	}
  }
  EXPORT_SYMBOL_GPL(stack_depot_print);
  
- int stack_depot_snprint(depot_stack_handle_t handle, char *buf, size_t size,
+@@ -843,9 +923,23 @@ int stack_depot_snprint(depot_stack_handle_t handle, char *buf, size_t size,
  		       int spaces)
  {
--	unsigned long *entries;
--	unsigned int nr_entries;
-+	struct stack_record *stack = depot_print_fetch(handle);
+ 	struct stack_record *stack = depot_print_fetch(handle);
++	unsigned int generated, total = 0;
++	unsigned long frame = 0;
  
--	nr_entries = stack_depot_fetch(handle, &entries);
--	return nr_entries ? stack_trace_snprint(buf, size, entries, nr_entries,
--						spaces) : 0;
-+	return stack ? stack_trace_snprint(buf, size, stack->entries,
-+					   stack->size, spaces) : 0;
+-	return stack ? stack_trace_snprint(buf, size, stack->entries,
+-					   stack->size, spaces) : 0;
++	if (!stack)
++		return 0;
++	kmsan_unpoison_memory(&frame, sizeof(frame));
++	for (unsigned int i = 0; i < stack->size && size; i++) {
++		frame = depot_stack_entry(stack, i);
++		generated = stack_trace_snprint(buf, size, &frame, 1, spaces);
++		total += generated;
++		/* Stop once @buf is full, as stack_trace_snprint() does. */
++		if (generated >= size)
++			break;
++		buf += generated;
++		size -= generated;
++	}
++	return total;
  }
  EXPORT_SYMBOL_GPL(stack_depot_snprint);
  
 diff --git a/lib/tests/stackdepot_kunit.c b/lib/tests/stackdepot_kunit.c
-index 686d95b8626b0..572c4de2de7e8 100644
+index 572c4de2de7e8..6c7ddb2959683 100644
 --- a/lib/tests/stackdepot_kunit.c
 +++ b/lib/tests/stackdepot_kunit.c
-@@ -3,9 +3,19 @@
+@@ -3,6 +3,7 @@
  #include <kunit/test.h>
  #include <linux/array_size.h>
  #include <linux/gfp.h>
-+#include <linux/minmax.h>
-+#include <linux/stacktrace.h>
++#include <linux/limits.h>
+ #include <linux/minmax.h>
+ #include <linux/stacktrace.h>
  #include <linux/stackdepot.h>
- #include <linux/string.h>
- 
-+#include <asm/sections.h>
-+
-+/* Stay below _stext to avoid filter_irq_stacks() truncating the trace. */
-+static unsigned long stackdepot_test_frame(unsigned int i)
-+{
-+	return (unsigned long)_stext - (i + 1);
-+}
-+
- static void stackdepot_fetch_into_roundtrip(struct kunit *test)
- {
- 	unsigned long entries[] = {
-@@ -57,6 +67,43 @@ static void stackdepot_fetch_into_rejects_missing_stack(struct kunit *test)
+@@ -67,6 +68,116 @@ static void stackdepot_fetch_into_rejects_missing_stack(struct kunit *test)
  	KUNIT_EXPECT_EQ(test, nr_entries, 0U);
  }
  
-+/* stack_depot_snprint() must match stack_trace_snprint(), with truncation. */
-+static void stackdepot_snprint_matches_stack_trace(struct kunit *test)
++#ifdef CONFIG_64BIT
++/* Return a frame that cannot be compressed but has the same 32-bit payload. */
++static unsigned long stackdepot_raw_frame(unsigned int i)
 +{
-+	const unsigned int nr = min(40, CONFIG_STACKDEPOT_MAX_FRAMES);
-+	const size_t size = 4096;
-+	unsigned long entries[40];
-+	depot_stack_handle_t handle;
-+	char *got, *want;
-+	unsigned int i;
-+	size_t trunc;
-+	int len;
-+
-+	for (i = 0; i < nr; i++)
-+		entries[i] = stackdepot_test_frame(0x300 + i);
-+	got = kunit_kzalloc(test, size, GFP_KERNEL);
-+	want = kunit_kzalloc(test, size, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, got);
-+	KUNIT_ASSERT_NOT_NULL(test, want);
-+
-+	KUNIT_ASSERT_EQ(test, stack_depot_init(), 0);
-+	handle = stack_depot_save(entries, nr, GFP_KERNEL);
-+	KUNIT_ASSERT_NE(test, handle, (depot_stack_handle_t)0);
-+
-+	KUNIT_EXPECT_EQ(test, stack_depot_snprint(handle, got, size, 2),
-+			stack_trace_snprint(want, size, entries, nr, 2));
-+	KUNIT_EXPECT_STREQ(test, got, want);
-+
-+	/* Truncate half-way through the trace. */
-+	trunc = stack_trace_snprint(want, size, entries, nr, 0) / 2;
-+	memset(got, 0, size);
-+	memset(want, 0, size);
-+	len = stack_depot_snprint(handle, got, trunc, 0);
-+	KUNIT_EXPECT_EQ(test, len, stack_trace_snprint(want, trunc, entries, nr, 0));
-+	KUNIT_EXPECT_GE(test, (size_t)len, trunc);
-+	KUNIT_EXPECT_STREQ(test, got, want);
++	return stackdepot_test_frame(i) + BIT_ULL(32);
 +}
 +
- /* Skip the tests if stack depot is disabled, e.g. stack_depot_disable=on. */
- static int stackdepot_test_init(struct kunit *test)
++/* Report whether a stack with a frame at _stext + @offset is compressed. */
++static bool stackdepot_offset_compressed(struct kunit *test, long offset)
++{
++	unsigned long entries[2] = {
++		(unsigned long)_stext + offset,
++		stackdepot_test_frame(0x400),
++	};
++	unsigned long fetched[2];
++	depot_stack_handle_t handle;
++	struct stack_record *record;
++
++	handle = stack_depot_save(entries, ARRAY_SIZE(entries), GFP_KERNEL);
++	KUNIT_ASSERT_NE(test, handle, (depot_stack_handle_t)0);
++	KUNIT_EXPECT_EQ(test, stack_depot_fetch_into(handle, fetched,
++						     ARRAY_SIZE(fetched)),
++			(unsigned int)ARRAY_SIZE(entries));
++	KUNIT_EXPECT_MEMEQ(test, fetched, entries, sizeof(entries));
++	record = __stack_depot_get_stack_record(handle);
++	KUNIT_ASSERT_NOT_NULL(test, record);
++	return record->flags & STACK_RECORD_COMPRESSED;
++}
++
++/* Frames within +/-2 GiB of _stext are compressed; others are not. */
++static void stackdepot_compression_range(struct kunit *test)
++{
++	KUNIT_ASSERT_EQ(test, stack_depot_init(), 0);
++
++	KUNIT_EXPECT_TRUE(test, stackdepot_offset_compressed(test, -0x123456));
++	KUNIT_EXPECT_TRUE(test, stackdepot_offset_compressed(test, S32_MIN));
++	KUNIT_EXPECT_TRUE(test, stackdepot_offset_compressed(test, S32_MAX));
++	KUNIT_EXPECT_FALSE(test, stackdepot_offset_compressed(test, (long)S32_MIN - 1));
++	KUNIT_EXPECT_FALSE(test, stackdepot_offset_compressed(test, (long)S32_MAX + 1));
++}
++
++static void stackdepot_compressed_frames(struct kunit *test)
++{
++	unsigned long compressible[3], mixed[3], fetched[3];
++	depot_stack_handle_t compressed_handle, mixed_handle;
++	struct stack_record *record;
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(compressible); i++)
++		compressible[i] = stackdepot_test_frame(0x100 + i);
++	memcpy(mixed, compressible, sizeof(mixed));
++	mixed[1] = stackdepot_raw_frame(0x101);
++
++	KUNIT_ASSERT_EQ(test, stack_depot_init(), 0);
++
++	compressed_handle = stack_depot_save(compressible,
++					     ARRAY_SIZE(compressible), GFP_KERNEL);
++	KUNIT_ASSERT_NE(test, compressed_handle, (depot_stack_handle_t)0);
++	mixed_handle = stack_depot_save(mixed, ARRAY_SIZE(mixed), GFP_KERNEL);
++	KUNIT_ASSERT_NE(test, mixed_handle, (depot_stack_handle_t)0);
++	/* Equal payloads must not make different stacks compare equal. */
++	KUNIT_EXPECT_NE(test, compressed_handle, mixed_handle);
++	KUNIT_EXPECT_EQ(test, stack_depot_save(compressible, ARRAY_SIZE(compressible),
++					       GFP_KERNEL), compressed_handle);
++
++	record = __stack_depot_get_stack_record(compressed_handle);
++	KUNIT_ASSERT_NOT_NULL(test, record);
++	KUNIT_EXPECT_TRUE(test, record->flags & STACK_RECORD_COMPRESSED);
++	record = __stack_depot_get_stack_record(mixed_handle);
++	KUNIT_ASSERT_NOT_NULL(test, record);
++	KUNIT_EXPECT_FALSE(test, record->flags & STACK_RECORD_COMPRESSED);
++
++	KUNIT_EXPECT_EQ(test, stack_depot_fetch_into(compressed_handle, fetched,
++						     ARRAY_SIZE(fetched)),
++			(unsigned int)ARRAY_SIZE(compressible));
++	KUNIT_EXPECT_MEMEQ(test, fetched, compressible, sizeof(compressible));
++	KUNIT_EXPECT_EQ(test, stack_depot_fetch_into(mixed_handle, fetched,
++						     ARRAY_SIZE(fetched)),
++			(unsigned int)ARRAY_SIZE(mixed));
++	KUNIT_EXPECT_MEMEQ(test, fetched, mixed, sizeof(mixed));
++}
++
++/* Evictable records are max-size, so their frames are not compressed. */
++static void stackdepot_get_record_not_compressed(struct kunit *test)
++{
++	unsigned long entries[3], fetched[3];
++	depot_stack_handle_t handle;
++	struct stack_record *record;
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(entries); i++)
++		entries[i] = stackdepot_test_frame(0x200 + i);
++
++	KUNIT_ASSERT_EQ(test, stack_depot_init(), 0);
++
++	handle = stack_depot_save_flags(entries, ARRAY_SIZE(entries), GFP_KERNEL,
++					STACK_DEPOT_FLAG_CAN_ALLOC |
++					STACK_DEPOT_FLAG_GET);
++	KUNIT_ASSERT_NE(test, handle, (depot_stack_handle_t)0);
++	record = __stack_depot_get_stack_record(handle);
++	KUNIT_ASSERT_NOT_NULL(test, record);
++	KUNIT_EXPECT_FALSE(test, record->flags & STACK_RECORD_COMPRESSED);
++	KUNIT_EXPECT_EQ(test, stack_depot_fetch_into(handle, fetched,
++						     ARRAY_SIZE(fetched)),
++			(unsigned int)ARRAY_SIZE(entries));
++	KUNIT_EXPECT_MEMEQ(test, fetched, entries, sizeof(entries));
++	stack_depot_put(handle);
++}
++#endif
++
+ /* stack_depot_snprint() must match stack_trace_snprint(), with truncation. */
+ static void stackdepot_snprint_matches_stack_trace(struct kunit *test)
  {
-@@ -69,6 +116,7 @@ static int stackdepot_test_init(struct kunit *test)
- static struct kunit_case stackdepot_test_cases[] = {
+@@ -117,6 +228,11 @@ static struct kunit_case stackdepot_test_cases[] = {
  	KUNIT_CASE(stackdepot_fetch_into_roundtrip),
  	KUNIT_CASE(stackdepot_fetch_into_rejects_missing_stack),
-+	KUNIT_CASE(stackdepot_snprint_matches_stack_trace),
+ 	KUNIT_CASE(stackdepot_snprint_matches_stack_trace),
++#ifdef CONFIG_64BIT
++	KUNIT_CASE(stackdepot_compression_range),
++	KUNIT_CASE(stackdepot_compressed_frames),
++	KUNIT_CASE(stackdepot_get_record_not_compressed),
++#endif
  	{}
  };
  
