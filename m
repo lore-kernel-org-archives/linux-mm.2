@@ -1,64 +1,64 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0EF1F606A333
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 03:19:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F098A606A31A
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 03:19:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j+eyjn2v
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ud6aZGFf
 Received: by kanga.kvack.org (Postfix)
-	id 272376B05D0; Mon, 21 Dec 2026 22:17:59 -0500 (EST)
+	id 9770C6B05D1; Mon, 21 Dec 2026 22:17:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 222766B05D1; Mon, 21 Dec 2026 22:17:59 -0500 (EST)
+	id 94DBB6B05D2; Mon, 21 Dec 2026 22:17:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0EA326B05D2; Mon, 21 Dec 2026 22:17:59 -0500 (EST)
+	id 815F66B05D3; Mon, 21 Dec 2026 22:17:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id D82196B05D0
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 22:17:58 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id E81F2A144C
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:17:52 +0000 (UTC)
-X-FDA: 85570159584.03.511121A
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 4F6336B05D1
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 22:17:59 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id B2A5612019B
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:17:48 +0000 (UTC)
+X-FDA: 85570159416.05.2FDE8EF
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 7098C14000B
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:17:51 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=j+eyjn2v;
-	dmarc=pass (policy=none) header.from=infradead.org;
-	spf=pass (imf23.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org
+	by imf27.hostedemail.com (Postfix) with ESMTP id 2F6FE40005
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:17:47 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=ud6aZGFf;
+	spf=pass (imf27.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797909471;
-	b=XQH4Kckh4J8h2QcNE4RhxkkujFJyzTh+E9jYAb9re18ykqYred03+6piuDTw3IcjVgaaKk
-	1iIvVH5Vs6r8n0tmEZCAjcEsIDmkTM43fEPn+kzpRgY4V03/97ACBrzz3d0s1X0PpnAzq1
-	TiDlS5UmitXsUbGN+jdM7a42bwrNj24=
+	t=1797909467;
+	b=Na51XZoC73i3mjD9ANKcSQcbxFME5dEHlXFtvYiQd5g0kuTH+Kv04op3D+Q/HLquTbBuXV
+	cYseu4mBEFNymFyhFMwNGWdA1DUyrWWP9JIHD9a/6w6aFLyV7StamI/dsBo/GL5UwKWOdc
+	wDKukq6TJqktk4jDI66VovrzzCQhqS0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797909471;
+	s=arc-20220608; t=1797909467;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=eLjysP5QicOKGjOdsigGQ9KZhFYi8MPaAStjJOSEoHY=;
-	b=3acg4u8WI66MLCU0ic6XtN3dlgna4AYO6hZ9Z6ozL0HkEa4OzkkbLW4Z1Ji+Hwi1NSgTQo
-	i7J6Ampt2upyX2eFFz2QaZye3aTO9XdR01gF2MWq2ykIBbxV9NhqsW+Bx+UX1UdA1oCYqj
-	EmX6pxrW6DTzQmQlV6Bgt/jEbYIg2oU=
+	bh=+fzVW+g3WkTKe07Y2dhFFh/bzoWc/fsiQKrh5nxGE1w=;
+	b=m8cSfWAW0zUAJg7lzDzTzLthzqzz6jlq8J0YC/9J2qeI+sKytxnVBFKRG2ogNc1PpBaGje
+	BcY7v+r0biBwJrqX/54XxWg7gzCAdX5lIxSAmMePOOfdfH4MvQEEh+xfBLy+C3WoOL3swU
+	EGLektmhN8SVbLHXhNnVpsqpjGDfcY0=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=j+eyjn2v;
-	dmarc=pass (policy=none) header.from=infradead.org;
-	spf=pass (imf23.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org
+	imf27.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=ud6aZGFf;
+	spf=pass (imf27.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
 	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=eLjysP5QicOKGjOdsigGQ9KZhFYi8MPaAStjJOSEoHY=; b=j+eyjn2vcmjILCIYNZOhReG5Jv
-	8BuDpCeVAnpj5qm37uH58KqvPRks4ZDXgi7STBynI/a+k7Az4YfJJiKrTVfS5tFgoBiLc/AR+tVIs
-	hiZmHzUZFz7AAf+vtIp7MrBbN806eSF+Vb8Zn+4ffuLJJFvobDF5x6vAumqtg3YCs/6wnlWM+hBqb
-	NAETBKCI5yRfBfsieu/BV70sIuIHZ/AJwY/M0/V64zhAZChLwAn94Vd/s/mL9X3LRfrrFID2zIRPW
-	0rO5o7hRkVDUIkbZRf3Wgbf4KmUwbCc72Y+h9f9WsCoRjoT6o/s7wYqfEYypn9XQxXF6k6O4XDzYX
-	gsrqLl8g==;
+	bh=+fzVW+g3WkTKe07Y2dhFFh/bzoWc/fsiQKrh5nxGE1w=; b=ud6aZGFf8QY1EyhmOXu+Y9hTXN
+	vow9Bk3VYjHjZth1I2khklZLBOLktpyReGa2zgZe4ulQzrUkaGmg7EkFHKYPxFfr4NwYt6GusHZ0e
+	aDfeybz8d26yLVjGE40Lwhvi77uzTW5csd1bkiBajQmFzOVNOatpPpYA83eu1nR2RejDwVJdL0icI
+	vCYXh2Qeq7hz5sFgrrkcW0OD0xmLuGnE2vGTG+6mb3Lj55fmpEmqJOp/wxDwnZeJNe1ohhbQ+CHaM
+	K5liJx42uPCN2tk4YmURBYfvCK/2QUXYT1crn9LAOZiThZwxrQEvMb/HhasedIDh0jELTfypAvKFQ
+	4/z4Xg5A==;
 Received: from [38.23.173.19] (helo=localhost)
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfqNq-00000009YbK-1ZRf;
-	Tue, 22 Dec 2026 03:17:50 +0000
+	id 1xfqNm-00000009YZY-0a1L;
+	Tue, 22 Dec 2026 03:17:46 +0000
 From: "Liam R. Howlett (Google)" <liam@infradead.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: maple-tree@lists.infradead.org,
@@ -69,27 +69,27 @@ Cc: maple-tree@lists.infradead.org,
 	Andrew Ballance <andrewjballance@gmail.com>,
 	Matthew Wilcox <willy@infradead.org>,
 	linux-fsdevel@vger.kernel.org
-Subject: [PATCH 26/45] maple_tree: test sheaf refill failure in check_nomem()
-Date: Mon, 21 Dec 2026 22:16:18 -0500
-Message-ID: <20261222031645.121343-27-liam@infradead.org>
+Subject: [PATCH 24/45] maple_tree: test mtree_lock_nested() in check_locky()
+Date: Mon, 21 Dec 2026 22:16:16 -0500
+Message-ID: <20261222031645.121343-25-liam@infradead.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261222031645.121343-1-liam@infradead.org>
 References: <20261222031645.121343-1-liam@infradead.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 1if3y4q6osu68p7trf78oaejrtqit7up
+X-Rspam-User:
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 2F6FE40005
+X-Stat-Signature: h6cte9o9ykbde4zh3briif1qg8e8u8my
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: 7098C14000B
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797909471-706611
-X-HE-Meta: U2FsdGVkX1/2BjXXKTw7GiIY65jL5nTIVhqNe9i/yW/5i4o4jubJAaD2VPA0RyyBMYbKZUkCUPh4x6qEDBNOOKnR9veQSZNAOzIq60aBaYnLXTdp2STxeCgO0TvXDFDKs5raCMd2Vwa4YoZTwMA3WGirbolDzLlmKb9absWPwEOFSFrALXIZG4zcuPHOsdkK/TjKdL+lnrk6NjwvbMlBG5jNgd4xUw7fABz0Cha+wW5uN9spAqyVeSUB4vHRdTYNyYl+xSwnYt9Y2w9XFx4cc8/Q0WQjsucbyf/5Ko+qxYC/GyEMOcy5XZQDsA+i0XGzSZMM8s3OvyLxH9TI+ui4FI4/kcUlbkLrAMypoVM+h+RhS8sOHGSGKaKrptsgwRdBHr/YB/tTSMIRZ59q8uCZEfwVpwFHMKv0jScliyKK1bGZ9xZKSJDLTejWXcZXHypH43rwqySlLcU28Ku3diduQ1bNrJaVAPQngGlXEOaimiGwlPTeJJy91gSqA96Bz/zHTu+wfl+VTiAcVLyJxaWaRxuZolm41K+o7IBSMAHFJOyaNCckwgiDJtWdCGHtApHNjPM6c2sjFUeRYatCTxG/7+i1cieHVV+N0VP86kC2zH06KbIYbOuQ6WxH7kfqRNzQDeDO+PP+JtK+AX5mSTKSevuztZ3EmkMwA/2X/fMYvwFPSxo8n/x3d7CyNZIRIqFxiHYQcsDhKxZYJndvhkclFk/r0ApDsVPGXuRI+1MFrePIszKIzFBqj8nO09oOb7/zyYmhvcxNa8h0e9sfzhVsiOceGU5A1rtKCpalIutix7whio6KoT17gBG/qSvzOrNMQ1oNcEP/NTejMOP5Jp3mdjvK0g74BxCtOemjVZQesrWurOlBg4vt4GTB7URh3YdSibJzmaH8JKmOfafpRUBC+P6zjQkk40ndPs8ULiQBySgjJ7CG6uhmLeaJXyvf9ssuYGp0bMemBwgJpVNrKRX
- fzm7tcit
- vO78I/DqejomJreGKzJcUFN3dKDINGBdxhkVaMrkmPCVN9bECAv0HpkTsWvlfeuw9OKHVHYlzIcVWqSBgsrWQjl8xiT3SFKuE5Q8ytrS1dr1ufsDIGDT0EzsmqzPmk5js8PMlC5Zq373mlXauiV/jgY79DSQ76Go8Y/ZqOIPt2UEvwNC0mjyi175hpr6B7WSYGDs8BXzaZv5pEapJso6FiTjqgh7s5++wzMRVZYJK7F7bdu0eXjG4qivAIBm+4wwGCdmNnqF7UaKdgA4RakN8oWDcDOZl+ZDuh589BLej4uzEg2FOJWZ5Y+gdI93qZ1d3VTwJjDbjjrFUWkv4u/dRSAkpWU5BzZP10fhh6e4B17OGQlrj9YT1o79/hipZyPT2eTehkhYSbTaU44z6mV5KdjlZ7ANdaiB8KOIfvoxA4fOc9C7+eW7AOCjs0sqBW2WO3hIlpdfy37VpoixJ30Pkz6eIfw9YBqFdmHoz5H56Xjy77FjyU8DmN1JBttLu5i3fnNef2FkfYmb+AVqDVaiX9f61Mhh34Pl5hSUm/SBUDNzP8a/kpoIj9x64kSPOw5quKz/w
+X-HE-Tag: 1797909467-257037
+X-HE-Meta: U2FsdGVkX19/O/BWWWWGMn5RK2yK1hK23oaAUHTBFA/WWwgWViV3aUTOMMVo1UxKiaLytPECy+KE4LV42+ViXZxUPBxYJJYtBjc9xbljBJE4ncddW3Ep3bjiA/t7VvcaDA8vgXjFont+1WLTv74AoToYZULxJfvrisWwsShzSusvbEaepXbJh1DElMRF29J4Yth5bz8yCKSkYByeeqD0ijxzzFAjBF8f8YaVH9CokYkNQpj+KMmyhgmWljO0spiBNQMMt6BU00HjVyFqgT9rPcu5QiBfp5IN3ZHDSZgsb4J2fBqcb/qaUCOCz5xeHPWXqojD4w73FQOcg4QD13bDbMVPWIFR7RWHwVHJsrWUvD/X/WR/nvYtcazBB+MP9QnkQNiB0M8IT3cQwcbufsuRsSogIWhVjO3GSt8UsKIS5IjZ8D40PbjFOEs1Ify98c8EK3NStU/cdl24a2d3PS7X1bBzFa5ALATKS9QYGkREVhwtUnaAsRd/rHBX/S1QlIpZvmUxeYbnEMdxDZ9Pq4phWOvyTRuGkWJY0Mm7awtUMwi8seAT18wmvtKlernbIjSIpDaNsYH0lUcd5ZnzTnNI+LXrRGD0VQZ0XZVmDGal1Kb3shwPs6F/tqt5eGeO7taqVueay70lMEQadB7uhYAXDr+6HcEr5OHvzFbYF/9MD3V9/FZFQAUMPnIWQP3Aw9rYLHNZTf30CNgClzlmndvJAC2d86HfCS5302VTMNCsk5YopOTbSmGAPkKu/kCkybPJSueB53zrs8i1kGrnB717uiI24Dpc8dwriOf9m1off4AAv72YSDx84hi5YbBoh/cQJF3ensySZM9M8KOjrAd9aaTPQWhxZhxTAxQyW5lMY6XeLr0bGSvP95NwkpJfPC4glCatlMUFSlOaF00UFVYVQ0MN59Q1J7DSphU0Dv++rdL8vSUUuJAUXMBvbPpmgPizTUVaZ8Xnh+QTej0yWbe
+ /0FEs2Wr
+ OPOj7KB6LTYkbx8v/JlWZywg/4O/76S2Yu6pkJfSImuIBcl/A/E7bbBjL357B6FTlBK9QMkFrl5MhmPph/Sab7S68zFvo6lo2JmhyVo8vjAfS8oX1j6JY/KSExJuc0jMkbZmDfcn8rY2PqwLhPTC3x8ENhhKDwX0G/K7+rzqGTcV/d+9dfuNodbzKOuoCQT8pdznehENIbJHk7/DcCaQV1RQQpLLxiIymMn5yXH631a23CcIqxscCOICtq6KhwCPflNaz6aKRUTfuN2+GY8QmAzRwCC6rOBTmXrKSs+8QwXSkRvMxZhCGCiKfrwGrKwBDy9eFn9ntPyQo4BHotHVXn2swjT+JYexDCaE2KeCNoC1vDpNRseLoAM8XGyE1fTlhlXE7tqvxJ3I0B870uGTCk8MWqenniyZyVM80ETOznT+cpbVvdY1EwKR77KmzyxggRJ36GCX73wcSJEL7e0uGZbA1z/p6Xh008khHJe6zkeBllRv2Lmav29g/67M2R5Pb8hwgW5lnvZPs7ahpUj8wbLbob6J7WoSk4o3awypB04hGIykoHOgHAVqP5DNYdWt78Aws
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,75 +98,31 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Verify that mas_alloc_nodes() clears mas->node_request on reuse and that
-mas_store_gfp(..., GFP_NOWAIT) returns -ENOMEM when refilling a smaller
-sheaf fails.
+Call mtree_lock_nested() in check_locky() so compilation is tested.
 
 Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
 ---
- tools/testing/radix-tree/maple.c | 42 ++++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
+ tools/testing/radix-tree/maple.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/tools/testing/radix-tree/maple.c b/tools/testing/radix-tree/maple.c
-index 9183243480a24..e0b06f739cfb1 100644
+index 220a57d6b6740..9183243480a24 100644
 --- a/tools/testing/radix-tree/maple.c
 +++ b/tools/testing/radix-tree/maple.c
-@@ -35813,6 +35813,33 @@ static noinline void __init check_nomem_heights(void)
- 	mt_set_private(NULL);
+@@ -35859,11 +35859,11 @@ static noinline void __init check_locky(struct maple_tree *mt)
+ 
+ 	mt_set_non_kernel(2);
+ 	mt_set_in_rcu(mt);
+-	mas_lock(&ms);
++	mtree_lock_nested(mt, 0);
+ 	mas_store(&ms, &ms);
+ 	mas_set_range(&ms, 1, 3);
+ 	mas_store(&ms, &reader);
+-	mas_unlock(&ms);
++	mtree_unlock(mt);
+ 	mt_clear_in_rcu(mt);
  }
  
-+static noinline void __init check_nomem_sheaf_refill(struct maple_tree *mt)
-+{
-+	MA_STATE(ms, mt, 10, 500);
-+	int i;
-+
-+	mt_init_flags(mt, MT_FLAGS_ALLOC_RANGE);
-+	for (i = 0; i < 60; i++)
-+		MT_BUG_ON(mt, mtree_store_range(mt, i * 10, i * 10 + 4,
-+						xa_mk_value(i + 1),
-+						GFP_KERNEL));
-+	mtree_lock(mt);
-+	MT_BUG_ON(mt, mas_preallocate(&ms, xa_mk_value(999), GFP_KERNEL));
-+	mtree_unlock(mt);
-+
-+	for (i = 60; i < 6000; i++)
-+		MT_BUG_ON(mt, mtree_store_range(mt, i * 10, i * 10 + 4,
-+						xa_mk_value(i + 1),
-+						GFP_KERNEL));
-+	mtree_lock(mt);
-+	mas_set_range(&ms, 10, 50000);
-+	MT_BUG_ON(mt, mas_store_gfp(&ms, xa_mk_value(777),
-+				    GFP_NOWAIT) != -ENOMEM);
-+	mas_destroy(&ms);
-+	mtree_unlock(mt);
-+	mtree_destroy(mt);
-+}
-+
- /* Checking for no memory is best done outside the kernel */
- static noinline void __init check_nomem(struct maple_tree *mt)
- {
-@@ -35850,6 +35877,21 @@ static noinline void __init check_nomem(struct maple_tree *mt)
- 	mtree_unlock(mt);
- 	mas_destroy(&ms);
- 	mtree_destroy(mt);
-+
-+	mt_init_flags(mt, 0);
-+	MT_BUG_ON(mt, mtree_insert(mt, 0, xa_mk_value(1), GFP_KERNEL));
-+	mtree_lock(mt);
-+	mas_set_range(&ms, 5, 5);
-+	MT_BUG_ON(mt, mas_preallocate(&ms, xa_mk_value(2), GFP_KERNEL));
-+	MT_BUG_ON(mt, ms.node_request != 0 || !ms.alloc);
-+	ms.node_request = 1;
-+	mas_alloc_nodes(&ms, GFP_KERNEL);
-+	MT_BUG_ON(mt, ms.node_request != 0);
-+	mas_destroy(&ms);
-+	mtree_unlock(mt);
-+	mtree_destroy(mt);
-+
-+	check_nomem_sheaf_refill(mt);
- }
- 
- static noinline void __init check_locky(struct maple_tree *mt)
 -- 
 2.47.3
 
