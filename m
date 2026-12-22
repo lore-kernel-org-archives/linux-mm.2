@@ -1,109 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6721606A6AD
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 16:26:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CDEBC606A686
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 16:30:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ivltPyNf
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BCsyVvBf
 Received: by kanga.kvack.org (Postfix)
-	id B34C76B05B3; Tue, 22 Dec 2026 11:26:39 -0500 (EST)
+	id AC9A56B05B0; Tue, 22 Dec 2026 11:30:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B0CB36B05BB; Tue, 22 Dec 2026 11:26:39 -0500 (EST)
+	id A7A1E6B05B6; Tue, 22 Dec 2026 11:30:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A23A66B05BC; Tue, 22 Dec 2026 11:26:39 -0500 (EST)
+	id 969216B05BB; Tue, 22 Dec 2026 11:30:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 7EE996B05B3
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 11:26:39 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id C276BC037E
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:26:38 +0000 (UTC)
-X-FDA: 85572147276.18.B035B2D
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf23.hostedemail.com (Postfix) with ESMTP id C142D140016
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:26:36 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 5CA686B05B0
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 11:30:53 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 9E7AF1C2210
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:30:52 +0000 (UTC)
+X-FDA: 85572157944.13.548E5CF
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	by imf23.hostedemail.com (Postfix) with ESMTP id DFF69140022
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:30:50 +0000 (UTC)
 Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ivltPyNf;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=BCsyVvBf;
+	spf=pass (imf23.hostedemail.com: domain of lorenz.b.barta@gmail.com designates 209.85.128.49 as permitted sender) smtp.mailfrom=lorenz.b.barta@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797956797;
-	b=OjsWV46N+4R5J8bFQsWqpdC72S3kKQQ3GK3MezIVXtKv6e6+y0NzTHE4T8oieUxvOs5W96
-	x9D4VrfGLeRaoLHkF2xwuVt1+e0E+pmjHYch5saAwiG11v/fEa0Y9ZF08Aszh6M5SxFxqQ
-	l1aG3HSvgUhz0tkEsY2siCJwossEad0=
+	t=1797957051;
+	b=XC/wNVqc1oNrogvX4NlPHUOZtGeFtBlSAImmawTpE77ElzL9tihaosxweeMBwQo9cilydZ
+	5zOUV7y6ywATf62HPgbagD2pVZ9w9g7uOFl1Dteb2CJoe8Kkfb0x1pgW+lJJuXo3J1J/FF
+	GkJ6LWeyIxuDe855Iu42tK1nbZ50AFs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797956797;
+	s=arc-20220608; t=1797957051;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Zx7Pfwp2/GdD9VkO+Jm8xi803RfMHbKlqYcRKw3tCus=;
-	b=ha79TWkPwo1YBwBmHrSBnVGHxZ4H8OYu28MBcqYQGWWmuaF6OPHWcWUHTo3TKDrchZeNwU
-	MzIgZmo/p+ViJX0l5OxwvYHkMlkhUQYhTN8GdOjsZ4XOZzUNyCvSwUztkZodjTj5M/8YgN
-	FBPwLcU5O4iiTFQOzBROX5lGNGuDNek=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=988jDt9U9cceV09vcnuedQxvjhyo08sr90L1lu4I8Ek=;
+	b=Abq2nP6RWlomsOeJA6+hpxRCdEyY5vqdUYAYCm0gOWO83ql/epPRzHFB104oVq8a4x2mr0
+	TrF1as4hoab6o4TaJK6e/MqdDam9/ef85dd7iIV18Q9FGn+keBz+R9XGCty9J+BnMGPoJx
+	T232XoETN5O2vxZKw6ELSoMqotaUixQ=
 ARC-Authentication-Results: i=1;
 	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ivltPyNf;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 160CB4469D
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:26:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF5041F000D9
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:26:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797956796;
-	bh=Zx7Pfwp2/GdD9VkO+Jm8xi803RfMHbKlqYcRKw3tCus=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ivltPyNfSby34UrppAV+uwiZSsUwbcMn80H84+VQMSRfkEcRmwzo/gybvCglzxbxz
-	 HHu2W81FvRHb94cc2bwPockD65M6if+pCGQpj5NJ2HSydURIBFAJa6yye8o9Kk5mNi
-	 yeaNLgRj7decofUuI8GvkEfRP2sSIxTTg0txgAFzeQ1xjDkBaLVQzqAChFrSsxEstI
-	 A8xZiFBPOisWDWjqHvnon9keOuGjYf5/DpRnan+ElRjcgICdnLY/th3/y+ii5xcJzF
-	 BjrTv+TnRIMztj6zFJq7AM84GM61ftQ2F/ITqkJKckBK8+fk3GSuC3uWGG1PZecZLV
-	 cCK9Kow12E9mA==
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5678b92ac1so149769166b.0
-        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 08:26:35 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFxyw0OR6gJR58t76qaurQFfbqkcQ1yQbQxvr1l+I4hdlld7TRBsoN9rxuctFHlksK4pFgdEKkVqQ==@kvack.org
-X-Gm-Message-State: AB4q+uEc4SSVmwyKYfgE3MBMSas3Yycuxf3AWeSFOmEGzObvZts63ieX
-	B2cC1SkIN/HbsTOccmbyCHIGyPFhxVi5lBUEY9n+y/JMBrSUj/HPcGQ/e2KGlKuRUdqOWWWYuN8
-	6OYKkdcCqIRZzQwZpp7nIUEAWmSJCdjk=
-X-Received: by 2002:a17:907:7294:b0:c59:97f5:bfed with SMTP id
- a640c23a62f3a-c59ea816613mr178110866b.26.1797956794921; Tue, 22 Dec 2026
- 08:26:34 -0800 (PST)
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=BCsyVvBf;
+	spf=pass (imf23.hostedemail.com: domain of lorenz.b.barta@gmail.com designates 209.85.128.49 as permitted sender) smtp.mailfrom=lorenz.b.barta@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so9640685e9.2
+        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 08:30:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797957049; x=1798561849; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=988jDt9U9cceV09vcnuedQxvjhyo08sr90L1lu4I8Ek=;
+        b=BCsyVvBf8Eg5l584i+Pij+ISY5QJzn7KNOZnQ7nqBSOlcg1l2bv6Ib1IWozgm7HQRh
+         X6ml8bzOeK4JfSKMPZVP6uhUh4Ap6qIQTAWznscsKOq+oRMU+T092TdPllSgnGPcEKAa
+         RGoJ42vBbxtNyAx6LpOwKnd+rfnyu6/vZszhpkGn8rqaPkTyXgv3PfPSa5IU4zxy3p63
+         GcSxlp8iOLEqP8O/KsxePHwSGnYc8ms4No4LucY2fSzEjpKnTpCmmRxzhRIbUByThU2P
+         FoIN6shydbQ6bJEpjpAXgHEb4jSJLt//vTwBJjXt4YgrOLieGVhscRX8jTBI1+vLBs7h
+         riCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797957049; x=1798561849;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=988jDt9U9cceV09vcnuedQxvjhyo08sr90L1lu4I8Ek=;
+        b=OUoBVgjldcE1WCrtViYSVotlMEwR+WVT0hsPH5gonlJlxTCMSwn4f2lu+C3DVeQd/Q
+         H57OxX+LLYfWayn6YAZhQB96wxO07bYuHxITC2UUKveQ2nRIdYlck+aVUo6TIl+asRmr
+         xkY/0IejncxJMKPKGlAwezsrwUkRc1kcIUx7KevrEGclj36ry2ek+a8WcyCPJeld+ARQ
+         luYRlNoYkBA0tDgJFmB5w9F57HXlFeQvQnUiUPQpvv66kqIiSWWfakt1Ci45pcyGL6kR
+         n2fHEUWWz85CCWyhSzdCxC8zYYOXBxqRr/YSzJfteLWYOx98o+urFXrCEygtZOnv1lxc
+         0mbw==
+X-Forwarded-Encrypted: i=1; AL+hErERxDwajy+Cgc4FkY6HltcBP11HtmgGDzVovg/9FkIQEauxjLHCFmbf2765mIXb2WKkAi5APLHZ4A==@kvack.org
+X-Gm-Message-State: AB4q+uEzlwk61DPvcbjgaZo5vR5W4jVm6o1r2VWuMIEanQJmjED0MklY
+	xQXS116CjQs0Mq2GPiBCQ1QbfvQD95aHRxB0c7UF6AAYW2VNlmzP8/Eu
+X-Gm-Gg: AZFdTZcjeT0XTlADr+q2z8XC4Wh8RC2L3NJXrfH0x7NjcsKebbTXIf06CPuiHU5iTyl
+	HIOG3u9v+GebRAoDJWwogkqOJUr3bSYthyDa7KoVTNcHm7lGmCz7BRl7fND4gYXBxByoQnv1F+L
+	XFq/ByEncjv/uTsbNKrzKgxQiwHipNVV8hCUZfoBfoFQ/yqVO8D2QJZUY4dh0xIbfYBmSNCElGN
+	8DpH6gIhPexNnnbruT/g1rr49T3xytIxHm4Z6pgbpX7grGjfKF0UIV2EdjHpWKOIyQhWnNoa69r
+	Fbo3svP+1qQfZoSMyRsUysx9sx1LyWp9iU0yWnZC5Gftek552mRKERHUqeJr61XpTfiMQAkuQTt
+	NVHp1g65Ttzobfr7r+YS6KDYFkhXTw2gNQdKzqSHS8p0A5q/OS/fX0IkfVEzbgQKqriLzIN0gRo
+	wZDC8NzSI/Hg9QszZTGS5JQJn0aElCKoumouKk1wNOtD5C+Rin+7iP2kCBrrMBp/6XRI71p5SfL
+	UI+3b4VHsAb7v/+v+42Imv2UJkXe+1ro/md7WXUUgCfVSlghXA5yanUINDT/PSIQthsOenk3kiV
+	S80ih3c8Nh8y4oynzEI6UvVvYPXac/kWk2bolb95BbFtY5D2FQRbIfB/zAN0fxqbj0Dpwwl+Dp6
+	MjUsUAJXFH95r4NqpvRnh3u7v/xxxi0j2
+X-Received: by 2002:a05:600c:4688:b0:4bd:b775:74f7 with SMTP id 5b1f17b1804b1-4bdcf8b94ecmr52149015e9.5.1797957049369;
+        Tue, 22 Dec 2026 08:30:49 -0800 (PST)
+Received: from lorenzcoder.home (217-149-165-214.nat.highway.telekom.at. [217.149.165.214])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm134541585e9.13.2026.12.22.08.30.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 08:30:48 -0800 (PST)
+From: Lorenz Barta <lorenz.b.barta@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Shuah Khan <shuah@kernel.org>
+Cc: "Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
+	Lorenz Barta <lorenz.b.barta@gmail.com>
+Subject: [PATCH] selftests/mm: cow: check malloc() return values and fix memory leaks
+Date: Tue, 22 Dec 2026 17:30:41 +0100
+Message-ID: <20261222163041.67416-1-lorenz.b.barta@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261211163954.2782889-1-yosry@kernel.org> <20261211163954.2782889-10-yosry@kernel.org>
- <ayIjmOQFqxfKdU8x@google.com> <20261217114002.82045-1-lianux.mm@gmail.com>
- <20261219080037.83640-1-lianux.mm@gmail.com> <20261219103917.15356-1-lianux.mm@gmail.com>
- <CAO9r8zM8N2mNL3kZnATcUSKhGbbOhFn2SAs=2tA5i+p4TKd8Cg@mail.gmail.com>
- <20261222023229.57936-2-lianux.mm@gmail.com> <20261222090743.24057-2-lianux.mm@gmail.com>
-In-Reply-To: <20261222090743.24057-2-lianux.mm@gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Tue, 22 Dec 2026 08:26:22 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zNEeFuVBisH1qzcJk-cEUomGc4HeTV-aU7MKVE8bEuxSA@mail.gmail.com>
-X-Gm-Features: Aa3M54qpstsMOShrNJ_j-JEAfU7BuADAOnaD4fkcKBo0yOG5RkupIWo-HchewBc
-Message-ID: <CAO9r8zNEeFuVBisH1qzcJk-cEUomGc4HeTV-aU7MKVE8bEuxSA@mail.gmail.com>
-Subject: Re: [RFC PATCH 09/10] mm: zsmalloc: batch size class locking when freeing
-To: Lian Wang <lianux.mm@gmail.com>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, Minchan Kim <minchan@kernel.org>, 
-	Hongfeng Chen <hongfengchen@xiaomi.com>, Hongfeng Chen <chenhongfeng0212@gmail.com>, 
-	Barry Song <baohua@kernel.org>, Chengming Zhou <chengming.zhou@linux.dev>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam11
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: 963bw5z33rc3wq9y4dwif4pwsj95riwk
 X-Rspam-User:
-X-Stat-Signature: 6rng5wd6ax4drn9qw1i9f1hpcxbdejzw
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Rspamd-Queue-Id: DFF69140022
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: C142D140016
-X-HE-Tag: 1797956796-523342
-X-HE-Meta: U2FsdGVkX18Y/Wj34QB7F1LTohN3524/WseCglF6Kpa2ZAd0YtRu12rFtKE/7sls/J/pX4GKZ6tIJVtQ1Y85+ai16Nthg9WgumglAj1VvhtiJ3h0pszHgDmS0wmBi8EHlJ+fKiGJDF0YngFJ3MscmnYZoFbIY1RUSftGMCw9RblDaZYPlm6PfSKfLn3JeHT+FHaTrjKCUk8M5mTWW8gU5EB0CxgHG4wyxYWoXDxypCFDw1xDZchEbHBNe6pE4lZCBV//2Bzvyk1XyWxfF+T8JYesyPvIKX6hy+tnS9OHAaJWjwXbuXSQ+XxoRNX9+WIBfNKr7j86LVmTlnsAwX4dupFrCd3qDnB2XUGl82R/CQzOwQy6EXkihuVUKMjs/DWiBmDu7zoSRlzwKAmGj/oOd02sIVZycOXQRtE2XUnOycufIK8Rs5pP5RigGznNwgnnjvj7vAoaKdqmdXqHnUSqtnuf+JeU8CqCwNlUXe6keNdSeJU57E17m5sUwAdoax4sEbYZKfUs62s5PR8KEZYS6/WWepWQP5dNM1rjocHtR8k883oQaH9865I61fXYpJF8hKr1wxrFQV6e897kgKQJbnXpcMd6XrI5fwfgSvsCCLgrbKeqTTXD32Ku5++6fqU3CtFRZFkbosWK+o+MtUyIGAoUfbVcINdLzJV5ms9e8QMac2dCmH84uoxaZXdJrgN7LIMueq/qKbut7dwo7oa8ty/u5mD20kdEza9Z/it6Ddj4qq2vK3bGiDvDdWCOt+SCP++DLjzqRtJUPAZsIFfhbe22c5q3+50Dakn+ii7nL4i9Q/IYL0HXedsMGWLOKp781kNXMVIMDTuajxZNU8HlOaQl1MDpGOVbBSWquCO0CdgjuSLIOetGN/G6nrvaQX13t6piBOaBxlPvArePuerIqsNqLJqQNr2nxNZ8uqGjgV5FlbsNBYaNQQNqSfMrH+DiPB7G4CRcGBkJPioWSub
- kEkDgru8
- 7D1XAv3jYOz11NSbMSeJkzdP8Rc9K4IZoaiLXnO4T+qPPZ7Z7hRypbgvVsYsYbmHyhsyeSPfasv8zwpiBlSs15mLKTEOkJQb2EZiza5FKW+ESotfGtVhE0DC3vIw+S7iyGPYoSzmP2L8KrNiPwwgPRgUSyi7bP/hNS+hfsfu7eUrU287mAXkDZEJYDx0p6qYBRMg8D3mhcivN7CbP26H/mnpiQU2B86PfVbc+tG8FButYYRolTLaXns0dX7wVA3C34FoWojAzzF03sE9d+Fg1G6KSZlMB9/mRQjbzfIlRxLN9FsbPCQQ1G/C4oes+GFxdK6ixfvzEHi8hZ4UzbDJUhWbthJo27j3mKZW30qs2VkzjD5G0HaZB0crvPDS2p89WCwLSDmMRsHhNiMt8++L+TUdT8uW+9RfuCTpMsFc8XBLyAigEa07mwkmEYnG5LYeUw2oZDXmfKv4EywwFyi+8GWUtR65VfQiCmf1oLP34sc9qBxB0uTgsSmgrxryizQJjEfeelanZMAdz51HLhNQXhF9lygt+ZaMlFrI2MMN4EfwjSo2qgv8kuP9m4ghf+g0nqy3k0l7ikkH+DXnSWgs0SWn6uVzHpehvhKQauJ7wYsFYZYo=
+X-HE-Tag: 1797957050-188525
+X-HE-Meta: U2FsdGVkX1/+2LaSsgVjaiPMO2/azgvWzHg5oOZ539a/eJb6claa+GnclQ09BHGIcPLxTxjHFNGk4HfT0Nag4xYg/tiz5FDQuIkOcdbmmGiLWhFV10SNtKlR7Uwjo31lJRlrkQ4y27hukKGGr6wSAXraqkpaSaA8xDOY6cYu1VD0MG6UEXHYz+I/b8N466lHLkGZVM4EYSWyxbg4Lp3kxlgL7wGCUy5SJh1AgCx++IeidRub/hb6iyLeKXCzBl76WGYJcF1AcQsmnnOS9X3Nm2stU25VG+wK8mQnKoRPKICaOkpG/akQO8py3NF9j0NrYeOPCQyTxmE/U6Mld+W1V7Ernnn6KhP0MeJ0yZYJluidxnqTK1C9R3FxJC8+nWDa2zkOzrAUKw5eNhNXuy+DLyu5G3rA7Tt8wXFEmYfHHdW3sdEda+FB/CWGfOwAJ52T7VGmotaRm1V1sEa9LhsONoHJFCiIt+Aw7X+bkaK8mOu0OHQ0Ldb9z1ROXpN0X26LIy68d5OU14SBkYx9qnSu4zpLkSquzzAf34LphCa2RLyxEAXregIO0Y4gWOX/P9n0XqiqPQTctF7i71zuUPOocEva++7t+kTDIK6KMj0rD4N/t7g/mqvWzx2Q4FVnbrwKlv1hcFIQNm5DhBTaJqKfC1Zly8c3F+/AWyK91YywroOYOVo33Otmt5fH8+fFo4INCEAx2LW7aJ3j1CF2gRsshHKim2GuobsBnodTRWlcEOv67VkOAKg11oH8jge8vW+lt5B8ovI263iJl2MMx6Qd3ZVgotW79Izo/DzQCaVWXZlIGDnR0dqwB75BQlxwKjOszL7SCiY5WsBZN3GL6UrZgc10/N52RHAnY6isOjEz6V/8vqWhUHtRD3LY3YMTca2MGMhW4+atYZuyMr1v0y/HXR/X1fDSNjfF4tTxY6hUthLy7aXA9JujlEkp+pQc2BDiD/1SNu8TS9JzmWlHdnn
+ ePXOw5Qr
+ po2yNTnAupS4O6ImQrkifvrkAQeuPTf0gnrhKfrOnBM9TAS1XNwXqtk+GDembQZAkh4ytkjuV0C+B1btLVuCPk/i8B2owHISec5gntNPWUVuvuHqUo35r4adkHZpVpSCRntlxGcr7rEm+J1hTLIaR9NIaQGUveA+hkoVAaiHnI81IuT9H9B0uw5OYsc8y/GCUNP3gnKuvk2JlDqt9dQQdZAHyc5K/DZXJcozT2YB5MizA+q/TZXACb9tI9IZ0/rld6VPJCP7w4c3GmvwzasHOZ20rppUqpxC7InNJoJlWaS1EBBgxoQ9AH3CLg8hKoZ/O4fMYNhpRWaKEKR6EUfUP0j7lfibxZu0+t8wp92t16xyII0DzGvgodO2eeeQnuvXrCMIPBu/xouK4ORUrI41m1b0KM4Ja0aQhAvN5mldSJLORFHLTKrAp36Util9CFRftQtKE+0EMUYVxgmTVW5DurftHNxhiBkuUZFbcuAyL627GwdIhcwVgBEhuT9URyyk7kRM7EoFtDI9khNuzeXXOMgZb9gVrUNv00FrR9O5ehlXyHlQzCFPNQs79+jyPzky1z+sCZTDSUJfTzCPsQ5cngPsfn7oK7Q5So7AuEUrDrxr1wB0fcM7Bdy3QfOrja52kYJhL/ccCt7S1DAXeW147oHcSJmReqx2ERFTBTOqDeWQ2Pc0v+gD7bBl/U718xOeaa71DVIgoUVNLv0M=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,56 +128,145 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 22, 2026 at 1:08=E2=80=AFAM Lian Wang <lianux.mm@gmail.com> wro=
-te:
->
-> Hi Yosry,
->
-> On Tue, Dec 22, 2026 at 10:32:12AM +0800, Lian Wang wrote:
-> > I was wondering whether there is also an opportunity to batch
-> > frees across non-consecutive ranges from the same pool when
-> > the caller already has those entries available.
->
-> One important detail I forgot to mention is that our production
-> kernel is based on v5.15. Sorry for the confusion.
->
-> The gaps I described were observed in swapcache_free_entries(),
-> where the per-CPU slot cache can collect non-consecutive swap
-> entries, and sorting by swap device can further disrupt their
-> original order.
->
-> Looking at current upstream, I realize that this particular
-> behavior no longer applies following commits
->
->   3b644773eefd ("mm, swap: reduce contention on device lock")
->   4f79384a25d5 ("mm, swap_slots: remove slot cache for freeing path")
->
-> The current freeing path already passes contiguous ranges to
-> swap_range_free(). So my earlier numbers regarding batching
-> across gaps are specific to the older freeing path and shouldn't
-> be extrapolated to current upstream.
->
-> The question of how often size classes are interleaved within
-> a contiguous range is still interesting.
->
-> I'll repeat the measurements on a recent upstream kernel under
-> higher concurrency to get more representative numbers for
-> this discussion.
+Check for NULL return values from malloc() in child_memcmp_fn(),
 
-The numbers you shared above make it seem like sorting is not worth it
-in practice, especially that currently swap_range_free() only operates
-on contiguous ranges. However, as you mentioned, this data is based
-mostly on replays. The win from sorting+batching would come from
-reduced contention (e.g. concurrent decompressions from faults,
-concurrent unmapping/freeing, etc). So I think it wouldn't be visible
-in the testing scenario you mentioned or the userspace replays.
+child_vmsplice_memcmp_fn(), do_test_vmsplice_in_parent(), and
 
-I believe that Hongfeng is trying to collect data from production
-workloads, which should give us a better signal. If you can also
-collect data directly from production workloads that would be very
-useful, but I understand if that's difficult.
+test_cow(), and free allocated buffers on all exit paths.
 
-Anyway, all that being said, I know that sorting may or may not be the
-right tradeoff. I was experimenting and it seemed like a cool idea. If
-it's practically useful we can pursue it, if not we can drop it.
+Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
+---
+ tools/testing/selftests/mm/cow.c | 64 ++++++++++++++++++++++++++------
+ 1 file changed, 52 insertions(+), 12 deletions(-)
+
+diff --git a/tools/testing/selftests/mm/cow.c b/tools/testing/selftests/mm/cow.c
+index 3264a82857..2c0df7f625 100644
+--- a/tools/testing/selftests/mm/cow.c
++++ b/tools/testing/selftests/mm/cow.c
+@@ -120,7 +120,10 @@ static int child_memcmp_fn(char *mem, size_t size,
+ {
+ 	char *old = malloc(size);
+ 	char buf;
++	int ret;
+ 
++	if (!old)
++		return -ENOMEM;
+ 	/* Backup the original content. */
+ 	memcpy(old, mem, size);
+ 
+@@ -130,7 +133,9 @@ static int child_memcmp_fn(char *mem, size_t size,
+ 		;
+ 
+ 	/* See if we still read the old values. */
+-	return memcmp(old, mem, size);
++	ret = memcmp(old, mem, size);
++	free(old);
++	return ret;
+ }
+ 
+ static int child_vmsplice_memcmp_fn(char *mem, size_t size,
+@@ -144,26 +149,39 @@ static int child_vmsplice_memcmp_fn(char *mem, size_t size,
+ 	char *old, *new;
+ 	int fds[2];
+ 	char buf;
++	int ret;
+ 
+ 	old = malloc(size);
+ 	new = malloc(size);
++	if (!old || !new) {
++		ret = -ENOMEM;
++		goto out_free;
++	}
+ 
+ 	/* Backup the original content. */
+ 	memcpy(old, mem, size);
+ 
+-	if (pipe(fds) < 0)
+-		return -errno;
++	if (pipe(fds) < 0) {
++		ret = -errno;
++		goto out_free;
++	}
+ 
+ 	/* Trigger a read-only pin. */
+ 	transferred = vmsplice(fds[1], &iov, 1, 0);
+-	if (transferred < 0)
+-		return -errno;
+-	if (transferred == 0)
+-		return -EINVAL;
++	if (transferred < 0) {
++		ret = -errno;
++		goto out_close;
++	}
++	if (transferred == 0) {
++		ret = -EINVAL;
++		goto out_close;
++	}
+ 
+ 	/* Unmap it from our page tables. */
+-	if (munmap(mem, size) < 0)
+-		return -errno;
++	if (munmap(mem, size) < 0) {
++		ret = -errno;
++		goto out_close;
++	}
+ 
+ 	/* Wait until the parent modified it. */
+ 	write(comm_pipes->child_ready[1], "0", 1);
+@@ -173,13 +191,23 @@ static int child_vmsplice_memcmp_fn(char *mem, size_t size,
+ 	/* See if we still read the old values via the pipe. */
+ 	for (total = 0; total < transferred; total += cur) {
+ 		cur = read(fds[0], new + total, transferred - total);
+-		if (cur < 0)
+-			return -errno;
++		if (cur < 0) {
++			ret = -errno;
++			goto out_close;
++		}
+ 	}
+ 
+-	return memcmp(old, new, transferred);
++	ret = memcmp(old, new, transferred);
++out_close:
++	close(fds[0]);
++	close(fds[1]);
++out_free:
++	free(old);
++	free(new);
++	return ret;
+ }
+ 
++
+ typedef int (*child_fn)(char *mem, size_t size, struct comm_pipes *comm_pipes);
+ 
+ static void do_test_cow_in_parent(char *mem, size_t size, bool do_mprotect,
+@@ -298,6 +326,12 @@ static void do_test_vmsplice_in_parent(char *mem, size_t size,
+ 	old = malloc(size);
+ 	new = malloc(size);
+ 
++	if (!old || !new) {
++		ksft_perror("malloc() failed");
++		log_test_result(KSFT_FAIL);
++		goto free;
++	}
++
+ 	memcpy(old, mem, size);
+ 
+ 	ret = setup_comm_pipes(&comm_pipes);
+@@ -1512,6 +1546,12 @@ static void test_cow(char *mem, const char *smem, size_t size)
+ {
+ 	char *old = malloc(size);
+ 
++	if (!old) {
++		ksft_perror("malloc() failed");
++		log_test_result(KSFT_FAIL);
++		return;
++	}
++
+ 	/* Backup the original content. */
+ 	memcpy(old, smem, size);
+ 
+-- 
+2.53.0
+
 
