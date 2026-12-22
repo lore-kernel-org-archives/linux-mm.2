@@ -1,145 +1,109 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A6EBA606A333
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 00:03:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 12D39606A31A
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 00:14:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=BJ7+yWKS
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z6PUFK2r
 Received: by kanga.kvack.org (Postfix)
-	id 799046B05B0; Mon, 21 Dec 2026 19:03:17 -0500 (EST)
+	id A70F06B05B0; Mon, 21 Dec 2026 19:14:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 723FF6B05B1; Mon, 21 Dec 2026 19:03:17 -0500 (EST)
+	id A21DF6B05B1; Mon, 21 Dec 2026 19:14:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5EAAD6B05B2; Mon, 21 Dec 2026 19:03:17 -0500 (EST)
+	id 936ED6B05B2; Mon, 21 Dec 2026 19:14:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 2E0EB6B05B0
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 19:03:17 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 842EAC0137
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 00:03:16 +0000 (UTC)
-X-FDA: 85569669192.22.D3739BD
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 9681780010
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 00:03:14 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=ziepe.ca header.s=google header.b=BJ7+yWKS;
-	spf=pass (imf30.hostedemail.com: domain of jgg@ziepe.ca designates 209.85.222.171 as permitted sender) smtp.mailfrom=jgg@ziepe.ca;
-	dmarc=none
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 324096B05B0
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 19:14:27 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 55FFBA9B22
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 00:14:25 +0000 (UTC)
+X-FDA: 85569697290.26.2C74DAA
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by imf05.hostedemail.com (Postfix) with ESMTP id A9B5710000F
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 00:14:23 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=Z6PUFK2r;
+	spf=pass (imf05.hostedemail.com: domain of 33cApawYKCGYaIMLWYKSSKPI.GSQPMRYb-QQOZEGO.SVK@flex--weihsu.bounces.google.com designates 74.125.82.199 as permitted sender) smtp.mailfrom=33cApawYKCGYaIMLWYKSSKPI.GSQPMRYb-QQOZEGO.SVK@flex--weihsu.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797897794;
-	b=oorZ9oz46Y5oUD03L51LQdwhXYizC76GkOZsGYqHsxvkfn8Do9I9zurcYUHfA2EWWouIEK
-	/QORpOxWQyqwjd9Vt47C+Chl47MqEanOkCd3CgNM/jOwZe+S2lvw1Gf3bvdHFdbhQ/PI3H
-	Y9TFIfZg5lRFDfqaGnJ8KOgYDutu5y4=
+	t=1797898463;
+	b=bLz/976DqfzhWoi0+pg/VpdIVJZIzQz+8qcL9RZ4fahGKf0085UBq70Ra27Mhmr1BVn/Qw
+	U0pDZQyW+kqeOo5aBA/nvjerQQ01JlOevuvqcqHiwpYZKIbIGydCs+EUFaE3FImaTLT3cv
+	0eKHjABHcupwYDFIcjYmMHn+FX7Ku7w=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797897794;
+	s=arc-20220608; t=1797898463;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=r7JJqKH1Jv04b6j8HPlozQuXJkzMab7hTLKBLti+3TQ=;
-	b=CD7GWmxXDhA3s2Zk+6PjsXZwh1j2uuQfRhjMfzKeRN6pEYxLsoxj5fWSc09m7SxpFpycpd
-	r+jO87DEg8GhdqM1q2juvLnzZn4IdDvhaBY99Y5IC/HHMHL4q81UKHTXaUEBCsrI4Y/s4U
-	ob84zyxqwOSMziM5HL5aHsHoz22Sd7M=
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=eh5duoE3jXveRhwNn/3WG2yAkrKsiU4a0dsV36c3qKU=;
+	b=iJkUAb+kQeCbG+1UHdYzQf+966S/FqdNiJZvur7yrxRsRLCC/lote4kV1gtvrd2V/2kJJR
+	yPiHIq6r532MRrRVP3is9nIUM644ejLd/K8AvDBKrq5wXjFqtCQsxe6CFEKLD1cKtSwVgV
+	LWtUsfxOxnm2xVW7OfHEevM+9n3pkq4=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=ziepe.ca header.s=google header.b=BJ7+yWKS;
-	spf=pass (imf30.hostedemail.com: domain of jgg@ziepe.ca designates 209.85.222.171 as permitted sender) smtp.mailfrom=jgg@ziepe.ca;
-	dmarc=none
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-954564905e3so16503485a.3
-        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 16:03:14 -0800 (PST)
+	imf05.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=Z6PUFK2r;
+	spf=pass (imf05.hostedemail.com: domain of 33cApawYKCGYaIMLWYKSSKPI.GSQPMRYb-QQOZEGO.SVK@flex--weihsu.bounces.google.com designates 74.125.82.199 as permitted sender) smtp.mailfrom=33cApawYKCGYaIMLWYKSSKPI.GSQPMRYb-QQOZEGO.SVK@flex--weihsu.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38ab915dc72so287307eec.0
+        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 16:14:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1797897794; x=1798502594; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=r7JJqKH1Jv04b6j8HPlozQuXJkzMab7hTLKBLti+3TQ=;
-        b=BJ7+yWKSUGmcN0QM3XhkVzZOTeYlUe6RGrwPFqA7egGelRmfQn0/LmPuqGALkG6VCR
-         NaL6B9ySu0niNOx91jZWEGOv5TcuKC8G/KyEYuPm0XYtvxkn+y/T3D/y36xUaV+AfhQ1
-         +duCRLfjVD14AOaaPdLfKYOT9SZ7QleuuaUWslcvqa4muDvrv2jqQ4OxMpeOSQwrmOts
-         hFzku3UTTkYN6yZ0skf905gik14wBQloJtx3TyCs4n3/ISUFTlKc+3tcrn83/HxkGuHj
-         DJTSY7cGy2wCvhd9f4ptiIfU5P1p7rTom45sBI5BFejPotUOgmu2K23v6eaJEACAIpXY
-         9gTA==
+        d=google.com; s=20260707; t=1797898462; x=1798503262; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eh5duoE3jXveRhwNn/3WG2yAkrKsiU4a0dsV36c3qKU=;
+        b=Z6PUFK2rSVze3r0+gHty6QEGPaVsbYLHm9UYIFr8pt9zPEe1hqAtgoLKkAwbSEWm0T
+         txipaHHZLOpivc3m3/Jbo5lFPFMS4YEeI9q7k3EV5AjKmB8IK6CjcySVbGpbl8olG2yh
+         OF7oZXIXETYhVE0Qh+B4RMWPc5MsbXDoARfFzGaaHhXLehZ1b/Zgi2dMkbmXJaz/beWN
+         t6u6vUa37Zn3aNDvtUqWAglsV+0ZmdiDRSlNisRX9GypAKlV91jYXIP50JJo6qGRhTTM
+         0ppz4Gw7vHxPyc9EzHjayVZmcXamKzka1CuSQBL554+PJLFENhgGaWy4Sd1+1p5nyeig
+         /saQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797897794; x=1798502594;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797898462; x=1798503262;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=r7JJqKH1Jv04b6j8HPlozQuXJkzMab7hTLKBLti+3TQ=;
-        b=iNxkKO/Tx5fbC03V0s/gMZwmHDPSzOoQUtOtW6AFX36PpGKBMketBd3GdIuIjjAKQQ
-         LP1VBvW6VT3vQe75euglO5L6pZuSYD+AWin7s/NSsnfk/Ge7QWQX4JghOCIxWLGyMXRA
-         n1g+F2HlAw9DlTdHERf5kM0M2OYnCEtx8wEMToXH5fGNSn0ZUtR8SvDVvXmAIo9pH2Im
-         5vYrTq7hUEdJts7tss4yXbbUnVKkXfYOVK6MVlHJHpmqWyIbmmS49uypyxh4gBk4Mx3x
-         r5OJP3MLxyqL1U6l3LniLfnQfhsHRSiQQ4CQln8O0Bpz2yoMQ/S4CCaq/FTgr28lQJg6
-         FwLg==
-X-Forwarded-Encrypted: i=1; AL+hErEmL5UjB4LxwANP1VlRgSuQq4B14o78lHlaUSBesLX/hJjMRItWYi3lU5S7niPcdqJdZzxQuqJimA==@kvack.org
-X-Gm-Message-State: AB4q+uHLuavvJvHhbsCdDx1FC9ET527UigPqsSOHvFQtLQ+EDjSlQLFa
-	M2aufDeFkX4FoRWBYHQxtTZTnQAI3fPrdY55c2qPcahS8rL/EvIcxWHTBVJ5sv4skyU=
-X-Gm-Gg: AZFdTZfh4OPUtrNCJJTMSFdVLGZ78Wv1DWhet/He8duUd/nSIxgybGkIHa01GWA85SB
-	vEn7nGyAaiE6MVTMvgBmXDmQz3vSqyKpXGsPwhFm8sNII9JX5qnpMkZqEoLGY4LeUilubputoe1
-	J7LtekECAxtpNk9bNcoZDpy9N7feLa5XxqUTL92bZiRG87TYzBlYmGKSA+agcaE/7SEU1rwC9Ch
-	JN8KdZYe/XAzp5DbcKFQz9bvjQW/mWdOYmM/ptNi+1lfXnUQRrK4fNpW868yL63WXVziB0O6F0S
-	hc/1x/JjyoZ/942G5bExedWPXBDVgMag19dMlJloF6hzmVqLmbujqkoxjauHejoaLR2Tv+ZFZ96
-	4WSfaB9Qkib9c+QtmZN/52H+Hb0pOPAIESEVMK9A0zw6AVHBdzVnuDbcTHba+E8vhljqs4xZJYG
-	Wm5tu+aXl8bs1WOsqeN+PBVA+uZJaUDCXDOcMhHFNBGnyGPN3LstZObnm24vNG0WJi2VolUiNlJ
-	d0jW7x7kyzhEfF+/fCB6xWVOF6TTk4/Jim+YXdOi0HEZuQ7C2Uc9tQK4EmhmuIEaQk2y1wbfmVP
-	fFvxRv5T6+Uo7Mvt8NtDirjlEUAJ3EEs+bFrdHuAvK33extQUX6GtrlFEmF5oeYErAYtWJRYhzp
-	0knD02NheC3t5HIaFc9vh4WVFDhPsjg1Ge+uCEkAtsUS6kHon98l3+w==
-X-Received: by 2002:a05:620a:31a2:b0:949:68b6:db42 with SMTP id af79cd13be357-9562b3666d1mr34304385a.23.1797897793548;
-        Mon, 21 Dec 2026 16:03:13 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f6b37sm666795285a.25.2026.12.21.16.03.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 16:03:12 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xfnLT-00000001i2e-3hyK;
-	Mon, 21 Dec 2026 20:03:11 -0400
-Date: Mon, 21 Dec 2026 20:03:11 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Summers, Stuart" <stuart.summers@intel.com>
-Cc: "robin.murphy@arm.com" <robin.murphy@arm.com>,
-	"helgaas@kernel.org" <helgaas@kernel.org>,
-	"intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"Roper, Matthew D" <matthew.d.roper@intel.com>,
-	"Brost, Matthew" <matthew.brost@intel.com>,
-	"thomas.hellstrom@linux.intel.com" <thomas.hellstrom@linux.intel.com>,
-	"leonro@nvidia.com" <leonro@nvidia.com>,
-	"Tauro, Riana" <riana.tauro@intel.com>,
-	"Yang, Fei" <fei.yang@intel.com>,
-	"linux-mm@kvack.org" <linux-mm@kvack.org>,
-	"m.szyprowski@samsung.com" <m.szyprowski@samsung.com>,
-	"Vivi, Rodrigo" <rodrigo.vivi@intel.com>,
-	"lukas@wunner.de" <lukas@wunner.de>,
-	"linux-block@vger.kernel.org" <linux-block@vger.kernel.org>,
-	"Teres Alexis, Alan Previn" <alan.previn.teres.alexis@intel.com>,
-	"Vijay, Anoop C" <anoop.c.vijay@intel.com>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"logang@deltatee.com" <logang@deltatee.com>
-Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
- DMA mask
-Message-ID: <20261222000311.GJ134039@ziepe.ca>
-References: <20261217184021.GA2764435@bhelgaas>
- <779b828d-c590-41ec-a78a-54ffede87d05@arm.com>
- <75074c08e81176873d183c39aab3a3b014ecca58.camel@intel.com>
+        bh=eh5duoE3jXveRhwNn/3WG2yAkrKsiU4a0dsV36c3qKU=;
+        b=FUNSBdp/QIvfCfNLuHmliBVx01L1aGHs+uaT9c7iRs06++o18olib/W1TZEN3fwjE6
+         nfLZ1EShIm+bFL5CPp114QLfDaC06fFA8Re8CVjLdP2G437q83px8T2F5AZz6arjsLVY
+         DfWTidHhfGqC2Uf/Z5vWPaEmoArqz6nvZAfI6TuEOfDFRYqxechtZIHyqyo/1DnND/E3
+         5mKh3RTMHoK/TwndXXvTtHgqBZdSQvxe0FdlkHbf00RVUaShzyubg3Rk+wmuL8LNlufZ
+         feipXtrTtCP5ns63g97xoZdU0UQCjjAUUh9i3/Ff+gm5Ok5o1QSIRK369WUhKrnfUgUf
+         70Hw==
+X-Forwarded-Encrypted: i=1; AL+hErEjYlgujBB1wtlEuzUDiBCAtSBUnFhZs8ZxORp5XQF6Jpj9y8IkuE11yLgtT+Pt6cRUHyd/CjTj6Q==@kvack.org
+X-Gm-Message-State: AB4q+uFW4KUPV9j62E98cu3y2ROUu5w1CLu0TQyG3OhDemzXqzuopxM4
+	JAjN/M39XDJId3Kiu30/CXSNL4zNBhHwzCo0uU5RPh9FxaaY6ESqXRgdjIpW44tYovryjmCu3Jh
+	92rONpw==
+X-Received: from dybry4.prod.google.com ([2002:a05:7301:4d04:b0:386:9a0b:1f64])
+ (user=weihsu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:72cd:b0:378:1191:43ca
+ with SMTP id 5a478bee46e88-38b182dd204mr313412eec.18.1797898461456; Mon, 21
+ Dec 2026 16:14:21 -0800 (PST)
+Date: Tue, 22 Dec 2026 00:14:19 +0000
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <75074c08e81176873d183c39aab3a3b014ecca58.camel@intel.com>
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 9681780010
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261222001419.2966196-1-weihsu@google.com>
+Subject: [PATCH] ARM: Enable 64-bit freelist cmpxchg for lockless SLUB
+From: Wei-chung Hsu <weihsu@google.com>
+To: Russell King <linux@armlinux.org.uk>, Vlastimil Babka <vbabka@kernel.org>
+Cc: Harry Yoo <harry@kernel.org>, Christoph Lameter <cl@gentwo.org>, 
+	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Hao Li <hao.li@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org, bpf@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Wei-chung Hsu <weihsu@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-Rspam-User:
-X-Stat-Signature: arnznw7ucxpy6gqggushpj9r5hd3g5ky
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: A9B5710000F
+X-Stat-Signature: hs467id8s9rj4ep1cyimpqkzjow91fxc
+X-Spam-Status: No, score=-27.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797897794-210329
-X-HE-Meta: U2FsdGVkX18HZyR+VGtU2eI11ZLfWmIfEVQD1oLqVUqQeZukhFXdBI2SRZToqitiojWqmQrb/R7eBCCD5hmqahlkPAgj/yEM2YVH3wz5V9P7DjvO0Rcwg/W2kzUtR4+wBebcmOGqYxVeP1G3HAPW3ZhTSrpB4Ha05sLi0UVO2ftgCbn0LGcsWKD+waFON8TpR+Nv0EBwO8lfWStKdXyoSxj58UsgSHH0GG8kpB4ffETx0icZ7eu7b0Z19pk6he9qiy1FmUKIs8Bvhd7hg2kXv24hJwmjdOSY/VI3omM0QmjRZ46SY7AVlkZGlagfSJByF+ohv6ojmU08pGWLcHOXUTinLo3/R3YL4D/q7Gd+mA0Gm3XIkZrxDfAZCO9S/WWOVIJ6ekURsYwkYoBOR2VBBwLCypGKi7X18cwR856j7hR67XeSaVriEcjldcuZZCxJHp04kFq+VBukxxIEkySsBsDX3gSo63n9Uvn85zgMNnHScwc0aEQ48t55tms59fDtEMzRsLmoUw3zMoYArt916cQuapZsnki7WDFLFAkPuogvOq5DW875MqS3jQVcB581PQYN1OxoYr0mrzUj+abypo44ob9JlI40NMOCGlXJ8ZXomURfLdxJzP/aGuM9Wg4f+F/6jR1mLkYD+PF+BHBjQCUKTfc4cVWMl1esu1tLgTs7vvLY30t9lb+nuNXDh0J7YsUuchOAKTPlK7u491YBlcFmqZuxJO/K0Ho5xcNj/xyykFNcqQZZMAFKY6JkzRPhHPq/EjEaVbMLkR/KJdtIP8fGu9BA8D2FbN6YjGZwpidq8uZis5Ba++GJzRI7xHgCy/xhBbl5oPvz/OmPihEQzI8lPcirE0un59uO3TLT5GqZ3oLrUe/lR+K3c4KPDHd9lptY8+5ScFw7drPXjWTip0uMRvagFH6dzwBsSntzPzmLz67bjBosskUxAr3fEOasz8TxLJ0W1SW7gjlsCkp
- eTi7PjAc
- GxTYc+dUYVCTYqfU8MafpcVd3G2WXFNNrvUBxAu0A0aXr3lFNzZMimt52LaFeCGHDM8dLQYAxTg5O0H7scz8cteTzW1dtkonD4LKM9Worl6CVNhcjSsz+SNik+ZxaiIRtlB+TPADp78OxZV/q2AfAZYVqFuYDz2Od4rTuiDy0ebfaJswPllAFSBB6EXcQNSQJ4YWa40IUDvgYSfQGcr/bnHm0HCqzSTFqhJyZSKvQHWCfwnEi47HIQF+XAV7EYcWAQnwLm+zM/eGP9k+a9AoxxE/3SDNn8ksTtjRlQq81uHrOQs+aYZIgChH3qXAkdcIVScB9uPkTiA/M5Qw/Pob50SWPJXQHie9jPEygF77B0beSAxz/ELxvM4Zu3SO644p3Zzch0RwvXpBFN2TGTdAcwm/TEIso9gSuEwbTfzMpL/Qcw1rIp9xdjRbEegrX+foLnOYUsQ41xk/TwCX4sFtK/A99Q5iXLYaCA59fTZbH4tGsZuhTSqnYk8/Jb+DSlYuZPj2w
+X-HE-Tag: 1797898463-818267
+X-HE-Meta: U2FsdGVkX19Fyvd8+/JgqpuWJ99WAnIg5hLTMjYDFc+NoWHDljgMvYeywjDC+V6JiJfMpvLccqme6/Cu+be+Yt/XWojp1m0jce8w7pG4J+fMlnnjpq3VBynAkMmYfSGhf5htnDsX3scI4kOgtYsImpD/Uq4tZZVvIdseWmep0vP5FRzbPbyRt1jb5XG7LcRNqcTJ8acjYL5h4mgX1w+nyvG7s5xE9iJ9gvYMMQhFoq1aNcXJaQ+9yFBzwNvs6HgaxdkF71ABFnqufXEqbEwOVMPUfvO2QxGFfLTgei/RntARmydK27dkQlyn2Zl4gfL820/93pB7nZwo582cA3AuSHWPDyw+i5DrSUfdNzqJ6bgNa/a4CF+Jgle+Vm27/fVVNZFD76srUL0+cncJa7Vudu0YxXYoo9PHehAY9uRwQTHgnlsjScu1kVN6zjOsqD4yXt0gtawvNgOimeEBEm2cZsxORaEXbw6ZofVzcl9V6bCRY+1ZwERaDvH3CKcySZ6YABiQonePqCJWTlbOc7bxODfSl5tdM65xosTIub4xBknnyswof/IxssJ6235CQdPe+T8it7XmhK1O4mBxvI11ezJzRzDXilsZa02x94ceZyRUlK/rqOxm+qNxJTSPV5HsEyOnIXINY5AiqIMxD6KxZtNrd1NLvpqKPs4ytLPSTPZ97dqVbN71hf3TkLjni3RT2YKivYRnRO4kbARhSbT/Z5LloShU2ECb6CDbyvuRkTM7RFPKTKOS+5SKDsC8Pz76RpSgYob8hcFwVNNLlmokh8TF6gre8qssIIP9CWUcYUKZ228bLvgHBVHB0XpovtXP8x10roDvlX6gcSED2dj3nPUXWGzKwZgXG2mTMC8MwWlOnyfOvRz6Yx/k5tZBUpsfovjJ3qTT2y8FFRcddCG4TjVznhn5vSZnolp+L2CLkLrNk6pSd6+2Uh6SbNtNliBSBwWJRY7k4viNYsvY921
+ gAxDE2Tg
+ stsVKXmhHZDYfIwPx72QkB5tN6ugwohcEaRldNW4QTv+e6ruBCXbgQ1/ECaha7gomnJo/8ePYsDWDNw57iumc0yNfinFukbTR3GT95Zrj4jRFIsZLh3bYe74/XJKWop89SClKCjCV6ACpcOhjRS45gbZjGEKza8ppLOFgOmsMkLWwqoQlP8wQSrv1SoIfmwwF2djbsBxz9N9I9WIqWl/kNRy3zzgVv4y4GepRsLBwnYcYB/2VnPQKphg5nvUtLLUEPpPDMgkI7CtrpaHDLKrqdUJ2RQysICVZcAiY7QNqTL0Wiy7aMszp4vTOgUocgMEArWJdXzRa3uhIxqDL9g7rkltRlF3OnA/YV3wo1FykLbUgICovbS4qWycxEjCkr7ZirXuRFVkPNM9soFGtROYH1GUstM1kJOxu504Z10YBXxL5lHxNyY5f4LIzCZzKCIlPIdanyCRN9t9u5BLvZNXwde3/AHdjLEgVcuJPN9K5v4oPzpQ8xyWrol3EcrDMAmHVO3gPZcX8Cpb23YgPFAIHZrUuy33TYCc/2emeQGVijhyW0GyO6cucdoaR4+feih+hEjPGWOTlMEkF1z78WH7QzmCimcX1GnHPN3372NcSGEZ9cANHUhehkapIwGX+O8fMHX8iyfSciu6hATtZvN08qdaA1pj/tG1BDw1TnhqLk8zVYsxhHwfeVGyqI0fq2YhUPFxEC/sTUI4vdmsKPiY2z55drH12pN2LcsWvzO6GyHa94xdXMnLGo0RMYwwPqgC5njGwHe8B9bypdEc5tJo3efZv1DrSz62JcTR4
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,45 +112,78 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 06:11:48PM +0000, Summers, Stuart wrote:
-> On Thu, 2026-12-17 at 20:33 +0000, Robin Murphy wrote:
-> > On 2026-12-17 6:40 pm, Bjorn Helgaas wrote:
-> > > [+cc other P2PDMA and DMA mapping folks]
-> > 
-> > Thanks Bjorn.
-> > 
-> > > On Wed, Dec 16, 2026 at 09:58:40PM +0000, Stuart Summers wrote:
-> > > > PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address
-> > > > directly,
-> > > > with no IOVA allocation or dma_capable() check. A client with a
-> > > > DMA mask
-> > > > narrower than the provider's BAR bus address is handed an address
-> > > > it cannot
-> > > > reach, and silently truncates it.
-> > > > 
-> > > > Return DMA_MAPPING_ERROR if the client can't support the address
-> > > > width
-> > > > requested.
-> > 
-> > The general principle seems sound, however I'm not sure what the
-> > current 
-> > expectations are WRT whether devices with significant DMA limitations
-> > are expected to be supported for P2P at all...
-> 
-> Yeah I think generally this should be true. Our device is a bit
-> unorthodox in that we have half of the device that supports 52-bit PA
-> and the other half that supports only 46-bit PA. We have deployments
-> planned to take advantage of both of these and we want to make sure
-> larger addresses aren't going to the 46-bit capable half.
+Commit 5063e7758899 ("bpf: Use kmalloc_nolock() universally in local
+storage") switched all BPF local storage allocations (socket, inode,
+task, and cgroup storage) to kmalloc_nolock(), joining bpf_timer and
+bpf_wq allocations in kernel/bpf/helpers.c.
 
-It is sad that people are still making narrow width PCI devices, but I
-also think erroring out in the P2P subsystem makes sense vs passing an
-unusable dma_addr_t back.
+On 32-bit ARM, mm/slab.h leaves system_has_freelist_aba undefined unless
+both system_has_cmpxchg64 and CONFIG_HAVE_ALIGNED_STRUCT_PAGE are
+enabled, so SLUB clears __CMPXCHG_DOUBLE and __kmalloc_nolock_noprof()
+unconditionally returns NULL on non-debug caches. That breaks
+kmalloc_nolock() callers (including BPF_MAP_TYPE_SK_STORAGE, bpf_timer,
+and bpf_wq) on 32-bit ARM.
 
-Also agree that PCI spec compliant switches have to forward the full
-address without limitation, and spec compliant devices have to support
-a full 64 bit address decode on their BARs. So it is only the
-initiator that needs to be checked.
+ARMv6K and ARMv7-A (CONFIG_CPU_32v6K && !CONFIG_CPU_V6 && CONFIG_AEABI)
+already provide lock-free hardware 64-bit ldrexd/strexd compare-exchange
+via arch_cmpxchg64_relaxed() in arch/arm/include/asm/cmpxchg.h and
+already select ARCH_HAVE_NMI_SAFE_CMPXCHG. Guarding with
+CPU_32v6K && !CPU_V6 && AEABI matches the exact inverse of
+CONFIG_GENERIC_ATOMIC64 in arch/arm/Kconfig.
 
-Jason
+Define system_has_cmpxchg64() and select HAVE_ALIGNED_STRUCT_PAGE under
+CPU_32v6K && !CPU_V6 && AEABI so SLUB enables __CMPXCHG_DOUBLE and
+native NMI-safe kmalloc_nolock().
+
+struct page size impact (measured on ARMv7 multi_v7_defconfig):
+- CONFIG_MEMCG=n, CONFIG_SLAB_OBJ_EXT=n: sizeof(struct page) stays
+  32 bytes (already 8-byte aligned; 0 bytes overhead).
+- CONFIG_MEMCG=y or CONFIG_SLAB_OBJ_EXT=y: sizeof(struct page) grows
+  from 36 to 40 bytes (+4 bytes per 4 KiB page, or +1 MiB per GiB RAM).
+
+Tested on ARMv7 (QEMU virt cortex-a15, 4 CPUs) with
+CONFIG_SLUB_KUNIT_TEST=y: slub_test passes (9 passed, 0 failed, 3
+skipped; test_kmalloc_nolock_and_friends_kprobe: 16029/16029
+kmalloc_nolock() allocations succeeded, 0 failures, 0 slab errors).
+Compile-tested mm/slub.o across ARMv7 (ARM, Thumb-2, UP, with/without
+CONFIG_MEMCG), ARMv5 (multi_v5_defconfig), and OABI (assabet_defconfig).
+
+Fixes: 5063e7758899 ("bpf: Use kmalloc_nolock() universally in local storage")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wei-chung Hsu <weihsu@google.com>
+---
+ arch/arm/Kconfig               | 1 +
+ arch/arm/include/asm/cmpxchg.h | 4 ++++
+ 2 files changed, 5 insertions(+)
+
+diff --git a/arch/arm/Kconfig b/arch/arm/Kconfig
+index 0cc289a71..fb65649eb 100644
+--- a/arch/arm/Kconfig
++++ b/arch/arm/Kconfig
+@@ -82,6 +82,7 @@ config ARM
+ 	select GENERIC_SMP_IDLE_THREAD
+ 	select HARDIRQS_SW_RESEND
+ 	select HAS_IOPORT
++	select HAVE_ALIGNED_STRUCT_PAGE if CPU_32v6K && !CPU_V6 && AEABI
+ 	select HAVE_ARCH_AUDITSYSCALL if AEABI && !OABI_COMPAT
+ 	select HAVE_ARCH_BITREVERSE if (CPU_32v7M || CPU_32v7) && !CPU_32v6 && BITREVERSE
+ 	select HAVE_ARCH_JUMP_LABEL if !XIP_KERNEL && !CPU_ENDIAN_BE32 && MMU && (!PREEMPT_RT || !SMP)
+diff --git a/arch/arm/include/asm/cmpxchg.h b/arch/arm/include/asm/cmpxchg.h
+index 9beb64d30..35e86ea2d 100644
+--- a/arch/arm/include/asm/cmpxchg.h
++++ b/arch/arm/include/asm/cmpxchg.h
+@@ -280,6 +280,10 @@ static inline unsigned long long __cmpxchg64(unsigned long long *ptr,
+ 
+ #define arch_cmpxchg64_local(ptr, o, n) arch_cmpxchg64_relaxed((ptr), (o), (n))
+ 
++#if defined(CONFIG_CPU_32v6K) && !defined(CONFIG_CPU_V6) && defined(CONFIG_AEABI)
++#define system_has_cmpxchg64()		1
++#endif
++
+ #endif	/* __LINUX_ARM_ARCH__ >= 6 */
+ 
+ #endif /* __ASM_ARM_CMPXCHG_H */
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
+
 
