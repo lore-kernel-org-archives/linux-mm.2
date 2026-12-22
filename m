@@ -1,97 +1,122 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94D04606A338
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 06:29:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0FD68606A31A
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 06:30:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=u/CfvAuU
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=FoxCgrjj
 Received: by kanga.kvack.org (Postfix)
-	id AB6BF6B05B2; Tue, 22 Dec 2026 01:29:04 -0500 (EST)
+	id 27A406B05B4; Tue, 22 Dec 2026 01:30:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A8D806B05B3; Tue, 22 Dec 2026 01:29:04 -0500 (EST)
+	id 251926B05B5; Tue, 22 Dec 2026 01:30:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9CA2A6B05B4; Tue, 22 Dec 2026 01:29:04 -0500 (EST)
+	id 167EA6B05B6; Tue, 22 Dec 2026 01:30:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 794996B05B2
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 01:29:04 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id F3D0C1C27B2
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 06:29:03 +0000 (UTC)
-X-FDA: 85570641366.11.03C01B4
-Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 39ED740003
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 06:28:59 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=inria.fr header.s=dc header.b="u/CfvAuU";
-	spf=pass (imf17.hostedemail.com: domain of keisuke.nishimura@inria.fr designates 192.134.164.104 as permitted sender) smtp.mailfrom=keisuke.nishimura@inria.fr;
-	dmarc=pass (policy=none) header.from=inria.fr
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id E58F46B05B4
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 01:30:04 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 5F1901201DF
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 06:30:04 +0000 (UTC)
+X-FDA: 85570643928.25.D31427F
+Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 1B5C64000F
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 06:29:58 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=FoxCgrjj;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf11.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.101 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797920942;
-	b=W5CM01c5XvV68UNbA1ud5RdSb1WnaUZiXrzsNaUU1WfJ3bmzumRKjeQLmKB2j7ahxNQfda
-	4v75f72dOyVmXXxPrCJoWVadGOvPYM7Fhtv+Kq7ebaZ0JifPCmQaE1i2w8TuIkEvfDk+8c
-	GvkSXzEH5Gnl82i9burs++UdbU70UsM=
+	t=1797921002;
+	b=Qc+U/aQOBViR8o+uZK9QS/2bM1s0l1Cs2f/Eqh0TeNvlkmylYPDoGBtHJnEXN61ailgSxt
+	RAu4Es4DzBicPppmw8fPLsmzYlNEpsCc0Fe8oBuYivBzGcyt+bUcSyLK85fgoS06sFrP2J
+	R0mxR6AbegUrNzqWNbVsWRp2PdZ2DI0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797920942;
+	s=arc-20220608; t=1797921002;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=PrJJW2h6RtGy9Sg+tH+XFp2kExPl3xced6PoO+7KevM=;
-	b=rqC7sdUPjLbXimgw9WQ4xd4cemdxu/t45gJCxZeDZWPSxt3Yv8++4C9Cr+0R91ySeRr9mh
-	ui7ICj1V4xU0eHDkwG+imykNw++afwUkMu7qDJHN7gJelxwyLcw9w/vaGEUJyRV/211wlA
-	R79oSOA1MBa8e06ZDumOnod0Gb9VR3Y=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=iM7TRyEjEoNg7mSluptCJXf+Nyv3LxNwOiQ4/d0rqXs=;
+	b=RJTnD+TM1W0JWpbHz0gzGi0m8t+0Ec+2xDPqzCzmQnZJQ2hzxU0fbLyrYldnurQSVyJFfl
+	ftugt+UOOBIy+VtNqRaHicfROGtCGkcFThC7qBZd/O9qsxzg/B3hHMuLgReTRDWeCUfmVU
+	U+zQ+06dy5W9GZaxX5bcCX4PGh6PpXg=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=inria.fr header.s=dc header.b="u/CfvAuU";
-	spf=pass (imf17.hostedemail.com: domain of keisuke.nishimura@inria.fr designates 192.134.164.104 as permitted sender) smtp.mailfrom=keisuke.nishimura@inria.fr;
-	dmarc=pass (policy=none) header.from=inria.fr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=PrJJW2h6RtGy9Sg+tH+XFp2kExPl3xced6PoO+7KevM=;
-  b=u/CfvAuU4kQ8160coMlwf9C29EQI+mWG0lkniy2mLbF7pniqpOnbVmoh
-   w/MQN/y9oBotBVuYx91mBI9zu0i8bbKn3Q78yMX2CtOVz7Iid/H358IHc
-   r8/QrwOb9rtSedV9YsoGmbKpnV4oxhrHFXKQhlbIh1ReYN5Kg5+0NFiSb
-   s=;
-X-CSE-ConnectionGUID: C76JXCdzSwOXkI+GakRIcg==
-X-CSE-MsgGUID: 8g0a1YeNTtSMFdmL38+psQ==
-X-IronPort-AV: E=Sophos;i="6.29,119,1794870000"; 
-   d="scan'208";a="166291768"
-Received: from nr-lil-536.grid5000.fr (HELO grappe-3.nancy.grid5000.fr) ([194.254.60.35])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 07:28:55 +0100
-From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-To: Vlastimil Babka <vbabka@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Mel Gorman <mgorman@techsingularity.net>,
-	Dave Hansen <dave.hansen@intel.com>
-Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Zi Yan <ziy@nvidia.com>,
-	Harry Yoo <harry@kernel.org>,
-	linux-mm@kvack.org
-Subject: [PATCH] mm/page_alloc: Fix PCP high calculation when a CPU goes online
-Date: Tue, 22 Dec 2026 07:28:24 +0100
-Message-Id: <20261222062823.338501-1-keisuke.nishimura@inria.fr>
-X-Mailer: git-send-email 2.34.1
+	imf11.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=FoxCgrjj;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf11.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.101 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797920993; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=iM7TRyEjEoNg7mSluptCJXf+Nyv3LxNwOiQ4/d0rqXs=;
+	b=FoxCgrjjowRu1/qVRghjM+cXS1vkVgwqDWGEohYvSbDqyfdcv7covsB89dIugk64d06wXflRr2+eCxlJfHRxXv/CouiHJI2mDCYAmWivHH+B+9/RfvJVQybe4XjfwN+IU46J6m/HeSXNQwlH5qDAJV7ZR9+uRbFmfwdMOLwfhWw=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R731e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038125;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=62;SR=0;TI=SMTPD_---0XI2PCSu_1797920982;
+Received: from 30.74.144.130(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XI2PCSu_1797920982 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 22 Dec 2026 14:29:47 +0800
+Message-ID: <5a03f36d-ae2d-4db7-bbe9-33f6be7c1444@linux.alibaba.com>
+Date: Tue, 22 Dec 2026 14:29:41 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 39ED740003
-X-Rspam-User:
-X-Stat-Signature: c7qbekjdimpdqwqu8ynee6z5z673c4zg
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 18/28] mm/shmem: don't pin inodes in the huge shrinker
+ without __GFP_FS
+To: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Balbir Singh
+ <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>,
+ Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>,
+ Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>,
+ Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
+ Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>,
+ Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Naman Jain <namjain@linux.microsoft.com>,
+ Michael Kelley <mhklinux@outlook.com>,
+ Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>,
+ Gerd Hoffmann <kraxel@redhat.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Anshuman Khandual <anshuman.khandual@arm.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
+ Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>,
+ Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
+ Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Kemeng Shi <shikemeng@huaweicloud.com>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
+ <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-18-294d43c772ab@kernel.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261216-fixes_core_4-v1-18-294d43c772ab@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: ngpegawity8otn1au3kpj6jycg4ekjur
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797920939-26696
-X-HE-Meta: U2FsdGVkX1+VIDli7rmJuJzJc1VSOIlqbBINLhHp4amg97tzhA8eschXisqQ5Im9nGq6fegp9ldKwxIzbL4BG7cSauj9PAHAruQqiFZ4wI43QRWgoQd+hfLhYXEbAGbIQ2Tgfy/ySrcsL4CUBqMxCb2nm4i3ZHwWjNJIKwHCnRucgxypD+Tfaq790+HA0eLvXeIJUxYxAKrTmSrz1bfn6B9RP6x+jB58ZatwOgkK7QWEiEoYAmJGLfvDpErUnxcGa/WLKHYnDiwJ+InHHXGHNElcXoQzZZ1+FyX7Q9WYqqQtXEaqT7hlWXeKJykixnD5S99fS3zgN8UsA9X/d1nxXA3Z3ZUc2V+pJvROBGyPB2i7zaJ130EFm+qOKGtPy/lJdogwVRCgcHnMKaQ8qLo4akd5Dh3JtM/hpjgEtbHlsVsMwM77iSfACryztDzTbIOnXjqEgzrN+cXWSvkWwdeXfmYgudr+IHxSpYLq7OGZyECX9IeqLKS/tp1oRdxZagsEWr+JKU01wTKuUDqsPLLyXfK3d1RVshjcwd8vyMgB+9rXP8OXdieKm3jWx6yJPv0xQ+csQAI+Uu7USw3KDQDr/oHTp84on/8KFU/g2a9BlifqlN6jvu6wNs7ogEZJLPQ3oS7MSZwGHDKw+r8tFevADSsAoVZlc7Ni+dcbPMZBpTILVXpTJ7aa5SbRd11iYJcWs3Ks97SdDiRAAPlAXZ9XQ5ru576DHxYieTWmwYsvCUaJEBBwD3NXu+9wUxz0wZLX1P0xII9Ay0DSfqDQYRSbOV6tyFkvfvKsmkeBUNxMJogRB2Vhi/G2SBAHsz8jZLMlPFWIkCHAJwS2+bG5zjUZo8KyoHLkk0iQPDbRd8PUIMkmUyisCMYQnol7swtbppEhU6IWDShg92EvSQM0Y4Uc5u7fNtGDN8Y8YmIZ+SEpHGwlsCDCd/abPwvM1QLl0rmNQ1DVmxk6/ao+tQHq4v/
- fheyjGG4
- i4Roweh66qjyybtbZbz/ql1Le93qG969aYyAZlCBP32JGIyzQxxT7odoEEwgYcWoJzBZMKwHKkHdfFbmC2gQ8BDa4vP46nAdxXwous+2+YmGBcRYguugmeco8lIqJjo5muNxhc/RKoz/68BpHAsRBZQxuBI3/43yAwXNui+MGB2Noks0GUS/v06KjuNn3rBTaZM4k6bMHOzByA1FeGtEnMgAeVtxUqsXY6w7tSxC4w9gJ9URnFGpqCym2o5grwV6U8CkV9mcSUSPifmEU159hVQ+uB2tgbc4jbGOmOV+v1BpHn4NJECMrn33qZMQ0bQEwYPdYVXkG8LHEzV1ayTEqNgU0rw==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: 1B5C64000F
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797920998-349386
+X-HE-Meta: U2FsdGVkX18hnHKhTNN941mTRwJrZxx765mFqdUiMy01+8L8SbHJyQTQp4SXX8EELjdz0+cUcJKdmWHRMWFpvrt+on+6TLEk2CehbuexXMFwjvalJvpmsmQcctJASmIw1HTbRKfSIaiwQqDNwpK0zcFW56S/T0ck+mlsWXy93/1D0kdJq4EG5eNjZ8Hh+YiCKgGDG/Txr48fMYkzqYDCKCwky+ASHzz1QFzHwlIJ0wrXlGtbIzwo/DFyq1CPIoSjz4nrgHo8lvz3ScWYc+FoSQHXSKbVheGSHQ40pXCytcGyVtfIo70z+hoEHzmJofcOC1hjNVJDkHqGf7IgOL1SVpVWs2qWPx5MBpZd3JVywMuEdFtbMPDBc+nrSTcbeUjz0WW3yzOQhU7eIqw6vzN6qdiYoKGdzp2vG0SvNcHA3zXtMpKhWX32UvwQwzIdPM6Ut8dTXENhHPh6C1TCEqLgkYcGxsKSVWWUVCpBH9MnzyEiFnER3ZPmzfwXN6SJyCQWBANGllVnbdDE26Gp6VN3N9CuWHdEizlBa5DfnbeEe1bStK+NC3S5uduSBTo7sqRcS5Az5JG/CSauJClYjX2ZfledcjslktIEc1sj0/pktThnClnMFiqG7jLKlTQqigETy0TOjGQoSoZTeEBQI9GT1qDik3VtBEurOg7+TdmseSLk26JemsvL323iF3vUfeC1uD2Y6cHI2nIg8hr+flaKPISmgOOMxrz5lx4VzOgn/UOLfqZuYPC73KUxCIEC2ZCX4N5vm0Z5EwA5PNp50IDkKUCjLxNT2uIY7+DUabXBsr7P2dhBIz9FpNkdXw2gkPj/HaZnoRMTWwy93HRNkXpH+YLb/n5CzMp4yGxCor4JmeX1JAb4ufVU3roydDYb+6w3FMU+BftiRrXfun5FyPtzNPlter0E+4RFWlnlo05p9Mi+aiR106nc2bSRaqYlfN6+3XIs70I/t5i/D39njBn
+ 3BvBGxIg
+ vfkZWoXeghPl/Wj7IkdO7rfSnsL6+XTjGTXahp2yYi1IBobj1KBoeV2mTwkP/3uIJk4zwp4XTLJPW9shv+z8oU8lR7y9PD1b4KulSQCwQvZ+TCBJ168YHgZcSH9RC6RukCibols2sWhfuURrnNglW3JvSr9Rk0w5YoT9MYxKNoPRjrVEhMpLCrmTRuXztpD55doRgArlpjpByJ9xOXTU98xhkfViehy8zyTaYCuxKKpcKTnwkQQ6Pv7MXOH6cs46HZ2ocwhed0FrQDwAfPXTgzhIJRYgvNrM6S7DsIoATbXYRmPS1NRsCITh45t3t+t8wDM8uxHRxwAGBtkRRlyzdWTNuv2kpgqum3HyTxVx1dTu3sHUWpeY9PUHFnDGJC36ubskl3eeXwEyA0x0Ksgm55XNcgAoD7wl4zqFRg9vdbpjiAvfA7sNEbIo4+eCmxx5R+xZuB0+0Z8hMEZjMzPiiCETU63Q/1NPl8he7Y+257EGs0+cyEepH1IUAEsd8vw1xfcliYXQCvNOTMohHJ+cS1Fsm2Q2lqgDelWeGTJLsh8PNLvvNGk7DsOQSWaSlqe9MF9uC6oXJxPpU2GQ2Hh2DueubTA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,158 +125,44 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a CPU goes online, zone_highsize() incorrectly adds one to the
-local CPU count for every zone, even for zones on other NUMA nodes.
-This can lead to an incorrect PCP high value.
 
-For example, consider two zones on different nodes:
 
-                    Zone 1                  Zone 2
-             CPUs   nr_split_cpus    CPUs   nr_split_cpus
-             ----   -------------    ----   -------------
-Initial        2          2            2          2
+On 12/17/26 4:03 AM, David Hildenbrand (Arm) wrote:
+> shmem_alloc_and_add_folio() unconditionally calls
+> shmem_unused_huge_shrink() when running out of space to split large folios
+> beyond i_size.
+> 
+> However, as it doesn't check for __GFP_FS, shmem_unused_huge_shrink() might
+> drop the last reference to an inode. Eviction then waits for swapoff (or,
+> since commit 8f59173b5ca3 ("mm/shmem: hold off eviction in
+> shmem_writeout()"), writeout) of that inode, which might in turn wait for
+> us.
+> 
+> For example, the loop worker of a tmpfs-backed loop device used for swap
+> can trigger this.
+> 
+> Let's fix it by not grabbing temporary inode references without
+> __GFP_FS, like we already do when eviction is disallowed. To have that
+> check next to where we grab the reference, forward the gfp mask to
+> shmem_unused_huge_shrink().
+> 
+> Without __GFP_FS, we therefore no longer split large folios beyond i_size
+> when running out of space. That only affects unusual setups, such as
+> tmpfs-backed loop devices or NFS localio, or writers in NOFS/NOIO
+> contexts.
+> 
+> Maybe in the future we can just avoid the temporary inode reference?
+> That would clean all that up.
+> 
+> This has low urgency, as it requires an unusual setup, and we were not
+> able to reproduce it. Still, CC stable.
+> 
+> Fixes: af53d3e9e040 ("mm: swapoff: shmem_unuse() stop eviction without igrab()")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
 
-           <After bringing one CPU online on Zone 1's node>
-
-Before fix     3          3            2          3
-After fix      3          3            2          2
-
-For zones on nodes that have no CPUs, this also skips the fallback to
-num_online_cpus(), as nr_split_cpus becomes 1 instead of 0.
-
-Fix the calculation; pass the ID of the CPU going online to
-zone_highsize() because the current implementation only receives a flag
-that indicates that a new CPU is added.
-
-This issue was found through random testing. I used coding agents to
-help write this patch.
-
-Fixes: 04f8cfeaed08 ("mm/page_alloc: adjust pcp->high after CPU hotplug events")
-Fixes: 203c06eef579 ("mm/page_alloc: split pcp->high across all online CPUs for cpuless nodes")
-Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
----
- mm/page_alloc.c | 36 +++++++++++++++++++-----------------
- 1 file changed, 19 insertions(+), 17 deletions(-)
-
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index aa1ed599c7c6..e7f65f39e399 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -6224,7 +6224,7 @@ static int zone_batchsize(struct zone *zone)
- }
- 
- static int percpu_pagelist_high_fraction;
--static int zone_highsize(struct zone *zone, int batch, int cpu_online,
-+static int zone_highsize(struct zone *zone, int batch, int new_cpu,
- 			 int high_fraction)
- {
- #ifdef CONFIG_MMU
-@@ -6252,13 +6252,15 @@ static int zone_highsize(struct zone *zone, int batch, int cpu_online,
- 	 * Split the high value across all online CPUs local to the zone. Note
- 	 * that early in boot that CPUs may not be online yet and that during
- 	 * CPU hotplug that the cpumask is not yet updated when a CPU is being
--	 * onlined. For memory nodes that have no CPUs, split the high value
--	 * across all online CPUs to mitigate the risk that reclaim is triggered
--	 * prematurely due to pages stored on pcp lists.
-+	 * onlined: new_cpu is that CPU, or -1. For memory nodes that have no
-+	 * CPUs, split the high value across all online CPUs to mitigate the risk
-+	 * that reclaim is triggered prematurely due to pages stored on pcp lists.
- 	 */
--	nr_split_cpus = cpumask_weight(cpumask_of_node(zone_to_nid(zone))) + cpu_online;
-+	nr_split_cpus = cpumask_weight(cpumask_of_node(zone_to_nid(zone)));
-+	if (new_cpu >= 0 && cpu_to_node(new_cpu) == zone_to_nid(zone))
-+		nr_split_cpus++;
- 	if (!nr_split_cpus)
--		nr_split_cpus = num_online_cpus();
-+		nr_split_cpus = num_online_cpus() + (new_cpu >= 0);
- 	high = total_pages / nr_split_cpus;
- 
- 	/*
-@@ -6336,13 +6338,13 @@ static void __zone_set_pageset_high_and_batch(struct zone *zone, unsigned long h
-  * Calculate and set new high and batch values for all per-cpu pagesets of a
-  * zone based on the zone's size.
-  */
--static void zone_set_pageset_high_and_batch(struct zone *zone, int cpu_online)
-+static void zone_set_pageset_high_and_batch(struct zone *zone, int new_cpu)
- {
- 	int new_high_min, new_high_max, new_batch;
- 
- 	new_batch = zone_batchsize(zone);
- 	if (percpu_pagelist_high_fraction) {
--		new_high_min = zone_highsize(zone, new_batch, cpu_online,
-+		new_high_min = zone_highsize(zone, new_batch, new_cpu,
- 					     percpu_pagelist_high_fraction);
- 		/*
- 		 * PCP high is tuned manually, disable auto-tuning via
-@@ -6350,8 +6352,8 @@ static void zone_set_pageset_high_and_batch(struct zone *zone, int cpu_online)
- 		 */
- 		new_high_max = new_high_min;
- 	} else {
--		new_high_min = zone_highsize(zone, new_batch, cpu_online, 0);
--		new_high_max = zone_highsize(zone, new_batch, cpu_online,
-+		new_high_min = zone_highsize(zone, new_batch, new_cpu, 0);
-+		new_high_max = zone_highsize(zone, new_batch, new_cpu,
- 					     MIN_PERCPU_PAGELIST_HIGH_FRACTION);
- 	}
- 
-@@ -6390,17 +6392,17 @@ void __meminit setup_zone_pageset(struct zone *zone)
- 		per_cpu_pages_init(pcp, pzstats);
- 	}
- 
--	zone_set_pageset_high_and_batch(zone, 0);
-+	zone_set_pageset_high_and_batch(zone, -1);
- }
- 
- /*
-  * The zone indicated has a new number of managed_pages; batch sizes and percpu
-  * page high values need to be recalculated.
-  */
--static void zone_pcp_update(struct zone *zone, int cpu_online)
-+static void zone_pcp_update(struct zone *zone, int new_cpu)
- {
- 	mutex_lock(&pcp_batch_high_lock);
--	zone_set_pageset_high_and_batch(zone, cpu_online);
-+	zone_set_pageset_high_and_batch(zone, new_cpu);
- 	mutex_unlock(&pcp_batch_high_lock);
- }
- 
-@@ -6553,7 +6555,7 @@ static int page_alloc_cpu_dead(unsigned int cpu)
- 	cpu_vm_stats_fold(cpu);
- 
- 	for_each_populated_zone(zone)
--		zone_pcp_update(zone, 0);
-+		zone_pcp_update(zone, -1);
- 
- 	return 0;
- }
-@@ -6563,7 +6565,7 @@ static int page_alloc_cpu_online(unsigned int cpu)
- 	struct zone *zone;
- 
- 	for_each_populated_zone(zone)
--		zone_pcp_update(zone, 1);
-+		zone_pcp_update(zone, cpu);
- 	return 0;
- }
- 
-@@ -6762,7 +6764,7 @@ void setup_per_zone_wmarks(void)
- 	 * and high limits or the limits may be inappropriate.
- 	 */
- 	for_each_zone(zone)
--		zone_pcp_update(zone, 0);
-+		zone_pcp_update(zone, -1);
- }
- 
- /*
-@@ -6990,7 +6992,7 @@ static int percpu_pagelist_high_fraction_sysctl_handler(const struct ctl_table *
- 		goto out;
- 
- 	for_each_populated_zone(zone)
--		zone_set_pageset_high_and_batch(zone, 0);
-+		zone_set_pageset_high_and_batch(zone, -1);
- out:
- 	mutex_unlock(&pcp_batch_high_lock);
- 	return ret;
--- 
-2.34.1
-
+Make sense to me.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 
