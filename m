@@ -1,93 +1,117 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BF79C606A338
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 02:36:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 940F6606A333
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 02:46:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RjUBdG0D
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Fkfn0K2k
 Received: by kanga.kvack.org (Postfix)
-	id 8777E6B05B2; Mon, 21 Dec 2026 21:36:45 -0500 (EST)
+	id 4708F6B05B0; Mon, 21 Dec 2026 21:46:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8282C6B05B3; Mon, 21 Dec 2026 21:36:45 -0500 (EST)
+	id 448696B05B1; Mon, 21 Dec 2026 21:46:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 73DFC6B05B4; Mon, 21 Dec 2026 21:36:45 -0500 (EST)
+	id 311EF6B05B2; Mon, 21 Dec 2026 21:46:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 50CFC6B05B2
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:36:45 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id A6BC3A16FA
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 02:36:44 +0000 (UTC)
-X-FDA: 85570055928.06.4D5DD21
-Received: from mta1.migadu.com (out-139.mta1.migadu.com [95.215.58.139])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 8B9124000B
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 02:36:42 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=RjUBdG0D;
-	spf=pass (imf01.hostedemail.com: domain of kunwu.chan@linux.dev designates 95.215.58.139 as permitted sender) smtp.mailfrom=kunwu.chan@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id 09AF66B05B0
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:46:34 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 5EA5AA13DF
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 02:46:33 +0000 (UTC)
+X-FDA: 85570080666.15.6BB5919
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	by imf29.hostedemail.com (Postfix) with ESMTP id B56DD120012
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 02:46:30 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=Fkfn0K2k;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf29.hostedemail.com: domain of wangyang.guo@intel.com designates 192.198.163.14 as permitted sender) smtp.mailfrom=wangyang.guo@intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797907003;
-	b=HHUv4+jnTN8GvFNM01vetp7VXD0LbFtrthL1t5WBgq04hbiSq33jcfhnfKd0vjgaPLLENS
-	rOssTyTU25osPzL6gQVcDk4HUGBqF/xwj/q9oH59QZgegl2+sWqeyHjqZGLzX5TOYVuTFi
-	B4j1NlAS4D5YyfdwV+TPh2ixJc5Sngk=
+	t=1797907591;
+	b=vQdwiToE8QhageRiPBZd72KOOPaQzc+7a4e2qLpH2K824u5gJeTB1pqHR/KnGAf5Ec9TJf
+	6U+r+b2lGPFCSr3KRUB2EJj4tnyD+PqLjy7jOISIuBeGCta0w2Nr+IQ0ARIp56Y9lQSEgn
+	G4AjDfQlroB5/Xbo6T35uMDjDtukluc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797907003;
+	s=arc-20220608; t=1797907591;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=LhPwMArNbe80MnjokXa+dCNAWF2a//kNuyO++oSLClM=;
-	b=Em3chAnzSllnw2hR2wdcydppFcoKZdvP0g1PELwPnxKfL/mcsG16tH68/9Na5wGgXs39Nf
-	M/KJ2bTxytzfJffI6GfFxSEWrkFIJi2oQMfIqRU+giVvIIapkGRy7X4O2pJ5g8UycRDmDH
-	bBqljddtOKLS6EUObXbE0d7AYIeOoIg=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=Roz4mljNDReKrKpifRgSgspBP3QQjTwtlMTxee+1PZQ=;
+	b=XzMimamwqrHRCvg+GOsdSmrUaird0MW1vZjVacztatvoOpj6wWhUwP7TEjb2ktTUy7I90t
+	8ApcDcAEWcLoxlpVJeAXLDjChkAKjydnPeqxjYUjniZ0fAEgH6u+7+lzTmpepHHgjHnE/r
+	m1lJH19BBHjlXY70BoHAdTLPPc2uhrM=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=RjUBdG0D;
-	spf=pass (imf01.hostedemail.com: domain of kunwu.chan@linux.dev designates 95.215.58.139 as permitted sender) smtp.mailfrom=kunwu.chan@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=qC+aa5gv+UPu2Rq1FLzlVAyQC3H3cieHTIOBOP/0FV4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797906999; v=1; x=1798511799;
- b=RjUBdG0DHF5Uidau2/IBZoJOUMRsue54z7Of3QyutbHX2jfywRbQ60DDNoNPDuBir96wkMzL
- sbYUIqwtPYLZSNdLWh70hz5tHrR2L5CkD2hbMSHUvpZ+WFspwfFAukO3gtF1XQ2fT0gvopVEGGx
- +kBTWQhfW1ht39Zd1H7nWNP8=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 78839bc24c27830e;
-	Tue, 22 Dec 2026 02:36:39 +0000
-X-Mizu-Trace-ID: 78839bc24c27830e
-X-Migadu-Flow: FLOW_OUT
+	imf29.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=Fkfn0K2k;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf29.hostedemail.com: domain of wangyang.guo@intel.com designates 192.198.163.14 as permitted sender) smtp.mailfrom=wangyang.guo@intel.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797907591; x=1829443591;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=Roz4mljNDReKrKpifRgSgspBP3QQjTwtlMTxee+1PZQ=;
+  b=Fkfn0K2kaaxcBCG6Snz5LTpgTnvYTgu0e1WTVt8EGBfdNj3AWolNKKAI
+   V5bOxgIUacLfeIsIjOeCWc6Qg2ARI5zs1O3oWD6w6FPPRqeMeIqz4Moqw
+   QN9WNk3yXnkwg2gUhFES5Cf9HXgULyl0J6R1AagQKqngTFM85YViYcgqt
+   mU/nz+ZbKhAqoGCyipqz25Ah2RItadglijSBdkqQUoQOCIX2FdbJc1Us0
+   nM/ocYELOw8dhtR41O/yVSD3kWIDRQrtSttgpcutMkP9nMXYKV31YPAb/
+   qHfyj+NcYEgUWeAa1SkcH5jcbkjamzn4n5jDV+AeXrHrE67AvcR+cEVrI
+   A==;
+X-CSE-ConnectionGUID: W6MkFVAiRSaxTmahYkdXAw==
+X-CSE-MsgGUID: 5rWaPU5SScG78BrKP2L40g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6981018"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6981018"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:46:29 -0800
+X-CSE-ConnectionGUID: fqAYafWmSx+TkkBHYftBfg==
+X-CSE-MsgGUID: jnJ8I8axQt25C0VoTvcV/A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18816329"
+Received: from linux-pnp-server-11.sh.intel.com ([10.239.176.178])
+  by orviesa003.jf.intel.com with ESMTP; 21 Dec 2026 18:46:25 -0800
+From: Wangyang Guo <wangyang.guo@intel.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	David Hildenbrand <david@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Zi Yan <ziy@nvidia.com>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Tim Chen <tim.c.chen@linux.intel.com>,
+	Tianyou Li <tianyou.li@intel.com>,
+	Pan Deng <pan.deng@intel.com>,
+	linux-mm@kvack.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Wangyang Guo <wangyang.guo@intel.com>
+Subject: [PATCH 0/2] mm/compaction: reduce zone cacheline contention
+Date: Tue, 22 Dec 2026 10:39:30 +0800
+Message-ID: <20261222023932.2685672-1-wangyang.guo@intel.com>
+X-Mailer: git-send-email 2.52.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=utf-8
-Message-Id: <DNQWU8M62M6N.1VXK9795O6NG0@alps1.migadu.com>
-References: <20261220142710.2727-1-lianux.mm@gmail.com>
-In-Reply-To: <20261220142710.2727-1-lianux.mm@gmail.com>
-Subject: Re: [PATCH] mm/swap: mask the off-list bit when checking whether
- swap is full
-Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Chris Li"
- <chrisl@kernel.org>, "Kairui Song" <kasong@tencent.com>, "Nhat Pham"
- <nphamcs@gmail.com>, "Baoquan He" <baoquan.he@linux.dev>, "Barry Song"
- <baohua@kernel.org>, "Youngjun Park" <youngjun.park@lge.com>,
- <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-To: "Lian Wang" <lianux.mm@gmail.com>, <linux-mm@kvack.org>
-From: <kunwu.chan@linux.dev>
-Date: Tue, 22 Dec 2026 02:36:38 +0000
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: 8B9124000B
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 88fgnmkuahniqegspdf1rqoizmwpangm
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797907002-992375
-X-HE-Meta: U2FsdGVkX19Rr2b0elNZQez16A/0dxHdA31xtqdu0GqjgCBiwFOGFF6sSXW8Jm/DohipwditMS/O7chiA99HbHSa5drgQEM+EsjXtVWJr7/j/pbqcZ3rZertV/T9xKJ5Y1ibDZVcxhmHcdDamfWVon5Ca54xnTUwoY3ZxgDdcwA7LlqnXBDA51T4hgncHyWrP9HHIb6HyJXJN0i04w5g4z2LOdTFXDC+dXstt77JLJhu5D5xB1IG2zoIwk1aEHGu8Gkjv/ak1J2zwOqEOmGQsUo7uedbDt/O+yuggV3hdL6bkCG+v8NKHvZ7tE2zluHkrYrCfCiALgtExJ2lH37g2oipO+G75xMa8T0BrN7qRa4LoCgagECtTdApNvphRf0gsE96mfbNcv2pMtOPJKtf/nKAJJ57DZCumjsX3r5zwolMSH40XOOtBjE78hD9Q5iJNDzrRtIECIepo++hlkvK0P/dQiycqyFjdzyuqINnI3PoTDwNP0jVOlqwn21gljXNyjSCyQ60g590saISdSIpXBPsei/yuGZJVaC9Cf2nNetBDznrYGBcMcgGN+a6njbB1YgGS+t/acQQf0lwfrF9TxXIvbo1sUnNPvE/Q6iDLz8TCKDnuUj/5pf97ibZcZlbZmg+OquZWzSLdAYZKOvjhrSCkNprbBZTv8vbuHN9zUwPSk9eJqRwhj1JndZjjjRKu8Hx8Zeh4PM7sDheNfDw/fkWsIRtMaxZih5wP3sNqU2S7Ub5rrfhpmIJzyvfu3xKsJBSzqs6Lp7njoMb/4LTlupSdWvVw9qsQw/xq1V9rdZrxfwf8os4PggHW6Urljr5oWkXy7XZT/0g/8vd7utICxvUCkbzICDpJEpszlWgcDVWQt++5d6omWzl1hNXYj2MXGFnHU8IEycs6i5Lssoo29sckILi+P6QUY2uaohF0Uf6C9lML9WFQlDvdsGJKqSasPPgkxJ1UkB1r7CRHXg
- ejcMo7vP
- xupwgNKPSZ8mM3E+E28ksKSGOE99IFDpBto0s3yu1EVdyJ9PRY+rwOmNLuPqp3VG3dRKDpWnCp7aoluIH6vMxVivAAjpd6YjmBJ6hXRlZhBuIR6VLsdCuxSDdDEdNKbFtHdeUX8JjW2EllML+ExmA/Ri6tQWkoeHuZyNYmetjEO0UoRI90r5w7gBtPH72W8A9oCIg2frm2ZCPSrvnmwjb9tZTCK4oYOa8xi6x6tlVHZhau6ZTdGduIAGjlAMaUgOGb8h0/ur8iA8NhzjnWtdFzilvXwZWQ3q8b7D68NqS2IEdpxuq8iwcArwLlyXzdflA6z+F+Ge4dcoJQ8lLgQGLndHWIDbmtj90KV9n3m8zOFups3iJPUBatpfFtkYmIYAWMCwlawL9FBjk43a3bM542O1mQWbeHwHJa4mJw8kJ6Kph8yzmHTBpNsYj5BlhgDmqgCrCDXUQ165yQZcltchkurw6MIc0ATn20uofsPjPu4cmWb72x7J2KehsxJsmRGrxQO9DZq396pf6Q53VTA9PmBDufVQS0aeXiqsn5LeqBLi5Dk/SpbTbDVVQ3pXXsZT2JcsDj1gkDI2NNOy5ZRol8lXjvQ==
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: 936ggzbyz9wjm9snku4bfi98cqm8ff69
+X-Rspamd-Queue-Id: B56DD120012
+X-HE-Tag: 1797907590-344932
+X-HE-Meta: U2FsdGVkX1+MCnKHe8USwtIkB5OwKTdb0/S4cv2NAH3gCgaZ+BPXy+sChQoZKCFXBKUW8SWGw+8pjTsyFh09aGsmvy2IVL/eUKNZt2COTSSGQRUNBqXZ7PhaAtSUl2GvJ+5C8stT6dMziXHQVf4+aeMzRb0ffGEIH9Ck4IxYngnpCSU11/Ht50edAwTwYnoKZc2R1X/OkKokpf0yv7cVVud+Ae/wYD+KXldKcgB7mEYOwejiraM2daL5uulekq6EHjSJNwpHiSUbotqs9jHvVBPWRxU0fIiiEv1DTaPfQWiQ4BX/h6xa1OnXLXmjMBbbARHejI+7r0btF2smki2HfSJ5mqEz8Y4nEq9W1+egRqdrq0iW+tzvVjl0rpdrJ8+uhFonutgajHPzWESSlkIf9L4Zb0OEs9tOCDzEyRP2/UYBSuX8KuXwJXmjF+AakQtkShvtOFExYBoolWOwt+owDpR/unOWFaVgHAbVNrNfililbTd9MoJwnnjPHDtAUTWp2Qa9kmPhD18OCksl+ocfKB2h4LD5rziTDjuxqo6K0uEsCWe1ApADDlWBvpjyKkrZP5Xy8X8ttSIX+mKEL2L1oQztELSUGafadXHkHNHQPFosnZoGWysHIwkXaoQbVMiH8BKGhwrllB0hvYjhyIp/szPRaK8TEL2GfF0Ea2M2uYMGFQFmo20RHtpQ070i0opkVXh6mlP/qL7fE5DNQ3lzzl3IBXufCpeUnRdlFeD5YyQYrzAAjrh14tLkAco6ObhKywdgr8YncLy7dMWNc3KKXZ7Pr+uVvIPtMFX+Q/x1K9GtnSaJxZjsLtGldrSoNdL198On4sBSu1fihACe6Ipynn80t0BL919Jkzld5vH8/IJlEjffrvtj6y8AXtZ/cv0+VEpCTqEWRuPqMaU8YWTCjGKI4aCCemUpdsNWGX6F64ec10MRthXr/6B1+oKJ0ytOdJfXLF4uBC4Gt6APHI6
+ I/kz82lF
+ 69zXpOERgW+jAPKkCvzPKS5wk7ITAcNupzMY03bTPZK7E0ZsE7xGme3SGMIPfMMSG0iOErBLRej5UPxkU1uMcaC6hvgZN3kBt7h5DFYmQAXGFRcZs6V+P6l0dW5Iac9G1Lph4pXUiOEFnJqZDZdJlZ53tdTQ2T3ifXV/znNXBxWbmx7PubuNfXs8IIk6s+c+ruV+/7v8u+Vdzu1sBdRgZUIa3Iso2Rx6dABwXI2LHwe9uoMAXQgXHEeeTjJD6uoGHNx+Mw5JoBGsSSbR8AFCphuRnqrRfXnNAbrFnz5NPVTgcNyvOxBBLroUWLmPyckwI6m7dmkRhA28YGK0nPQve7svSUFCIJlJHiC+DcKoLErAs5bzJANxpyNErpQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,59 +120,42 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Under concurrent direct compaction, isolate_migratepages() triggers heavy
+cacheline contention on struct zone's compaction cacheline.  Threads
+scanning runs of unsuitable pageblocks repeatedly write to
+zone->compact_cached_migrate_pfn[], bouncing that cacheline across CPUs,
+and also read read-mostly zone->contiguous from the same cacheline on
+every pageblock.
 
+This series addresses both issues:
 
-On 2026/12/20 22:26, Lian Wang wrote:
-> If try_to_unuse() fails before freeing any slots on a full swap
-> device, swapoff calls reinsert_swap_info() while the device is
-> still full.
->=20
-> add_to_avail_list() clears SWAP_USAGE_OFFLIST_BIT with
-> atomic_long_fetch_and_relaxed(), which returns the old value with
-> the bit still set. Comparing that value directly with si->pages
-> puts the full device back on the available list, so subsequent
-> allocations can keep trying a device with no free slots.
->=20
-> Mask the state bit when comparing the page count. Keep the existing
-> cmpxchg so that a concurrent free can still make the device available.
->=20
-> Fixes: b228386cf237 ("mm, swap: clean up plist removal and adding")
-> Link: https://lore.kernel.org/all/f53b388e1bcf6840457fe5041e989a3c0d0cc4d=
-f@linux.dev/
-> Cc: stable@vger.kernel.org
-> Acked-by: Chris Li <chrisl@kernel.org>
-> Signed-off-by: Lian Wang <lianux.mm@gmail.com>
-> ---
-> This was patch 10/19 in the v5 swap queue series [1]. I'm sending it
-> separately because it also fixes the current plist allocator. The
-> one-line change is the same. The commit message now describes the
-> swapoff error path.
->=20
-> The xswap v8 series also includes this fix [2].
->=20
-> [1] https://lore.kernel.org/all/0d61898075921b05c626accfa34a60e16472b556.=
-1795439990.git.lianux.mm@gmail.com/
-> [2] https://lore.kernel.org/all/20261203164336.864691-3-baoquan.he@linux.=
-dev/
->=20
->  mm/swapfile.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index 29a53951b628..3c79ff7f53ff 100644
-> --- a/mm/swapfile.c
-> +++ b/mm/swapfile.c
-> @@ -1326,7 +1326,7 @@ static void add_to_avail_list(struct swap_info_stru=
-ct *si, bool swapon)
->  	 * that updater happen to be here, just skip adding.
->  	 */
->  	pages =3D si->pages;
-> -	if (val =3D=3D pages) {
-> +	if ((val & SWAP_USAGE_COUNTER_MASK) =3D=3D pages) {
->  		/* Just like the cmpxchg in del_from_avail_list */
->  		if (atomic_long_try_cmpxchg(&si->inuse_pages, &pages,
->  					    pages | SWAP_USAGE_OFFLIST_BIT))
->=20
+1. Defer update_cached_migrate() in isolate_migratepages() using a local
+   variable, flushing before cond_resched(), before isolating a block, or
+   on loop exit.
+2. Move zone->contiguous into a read-mostly cacheline, filling an existing
+   4-byte hole on 64-bit without changing sizeof(struct zone).
 
-Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+Tested on a 2-socket Intel Xeon 6767P (128 CPUs/node, ~125 GiB/node),
+mean of 3 cold boots running 64-thread MMTests thpchallenge after
+fragmenting Node 1 (details in patch 1).  Combined results vs v7.4-rc5:
+
+  fault-huge Amean:  -81.0%
+  System CPU:        -83.8%
+  Elapsed time:      -76.5%
+
+In perf cycles profile, isolate_migratepages() takes 88.1% of total cycles
+before this series.  Together, these patches cut its cycle count by 96.5%.
+
+Wangyang Guo (2):
+  mm/compaction: defer update_cached_migrate() in isolate_migratepages()
+  mm: move zone->contiguous out of compaction cacheline
+
+ Documentation/mm/physical_memory.rst |  6 +++---
+ include/linux/mmzone.h               |  4 ++--
+ mm/compaction.c                      | 18 ++++++++++++++++--
+ 3 files changed, 21 insertions(+), 7 deletions(-)
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.47.1
 
