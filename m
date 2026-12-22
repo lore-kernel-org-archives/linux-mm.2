@@ -1,153 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E53DF606A333
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 06:17:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94D04606A338
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 06:29:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kdPDjSKp
+	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=u/CfvAuU
 Received: by kanga.kvack.org (Postfix)
-	id D32FD6B05B2; Tue, 22 Dec 2026 01:17:28 -0500 (EST)
+	id AB6BF6B05B2; Tue, 22 Dec 2026 01:29:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CBDA16B05B3; Tue, 22 Dec 2026 01:17:28 -0500 (EST)
+	id A8D806B05B3; Tue, 22 Dec 2026 01:29:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B84926B05B4; Tue, 22 Dec 2026 01:17:28 -0500 (EST)
+	id 9CA2A6B05B4; Tue, 22 Dec 2026 01:29:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 845F16B05B2
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 01:17:28 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 2F0C4417AF
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 06:17:26 +0000 (UTC)
-X-FDA: 85570612092.12.1804BDF
-Received: from mail-oo2-f6.google.com (mail-oo2-f6.google.com [74.125.231.134])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 39D6E40006
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 06:17:24 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=kdPDjSKp;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf27.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.231.134 as permitted sender) smtp.mailfrom=jm5905938@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797920244;
-	b=4pzmGbrcUgYRgzVR+emiBnK960+6ODim+9EL7kK9HWRFjGstCsa6L/IEKuC1h9EmtsKEtZ
-	Y6t9+85TEuocMf3QJo9xVZonZyV8flO+X4MDQocS4UrBdC0o7fEbvY/okTcmzukFh4zFO0
-	ztFDwoMgrmsR+cJzCcmtXdwJVCeQzDo=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797920244;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 794996B05B2
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 01:29:04 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id F3D0C1C27B2
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 06:29:03 +0000 (UTC)
+X-FDA: 85570641366.11.03C01B4
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 39ED740003
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 06:28:59 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=inria.fr header.s=dc header.b="u/CfvAuU";
+	spf=pass (imf17.hostedemail.com: domain of keisuke.nishimura@inria.fr designates 192.134.164.104 as permitted sender) smtp.mailfrom=keisuke.nishimura@inria.fr;
+	dmarc=pass (policy=none) header.from=inria.fr
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797920942;
+	b=W5CM01c5XvV68UNbA1ud5RdSb1WnaUZiXrzsNaUU1WfJ3bmzumRKjeQLmKB2j7ahxNQfda
+	4v75f72dOyVmXXxPrCJoWVadGOvPYM7Fhtv+Kq7ebaZ0JifPCmQaE1i2w8TuIkEvfDk+8c
+	GvkSXzEH5Gnl82i9burs++UdbU70UsM=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797920942;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=SZtMc0g4HORNRdlrKJcjGIIhj18wSbzP78hBqwJBVHw=;
-	b=vyg8B/guzFrELNt30llu65BOK93w79M0zoZgqzAk2zL50mw6QyaHs3r06Td8zvnmMQli/N
-	jVR9PCCTOc55vA1rn1LXr3/MGPAiZz7DSMiIHIrweszOa0Vhdc1n2D0XhyGwvSe+s9YCDB
-	tGQ81ksIbCcI11c8UlaMLAO4nbpChnM=
-ARC-Authentication-Results: i=2;
-	imf27.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=kdPDjSKp;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf27.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.231.134 as permitted sender) smtp.mailfrom=jm5905938@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-oo2-f6.google.com with SMTP id 46e09a7af769-8666b65d9a3so210367a34.1
-        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 22:17:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797920243; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gDsHuYijr3wqtASE09GqZqBVkAz6ebasT2HCNqRAXC5MOTvQlqE/UnSuArZY9kgzxD
-         2xIkZkTQI/7k/YRWuZZ6epUvGzN05YcHA9BbkaObqcSbO+oaLhbt2mFKHR/hRObX0GHU
-         0iOgsW5rIBdRM5KKqEKRe/XMNsx9Gi6MFh1p0lh0xvQIFEm2a+caZyTv65quZBPwoS5e
-         Zbgs6C55eH3O4+AIjhQRfxwOE3cKpzp/yBhlOV0h5hpW/mE3eYNDwLOOIjmbzi0fgLmG
-         pkQ6VnkEDNXBoQdNJKUwIqZtY20m/3Rn/YqPtY7VdQZ4cU/ooh1ZjZCZXzizaUF75aL3
-         9OrA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=SZtMc0g4HORNRdlrKJcjGIIhj18wSbzP78hBqwJBVHw=;
-        fh=R1p0vaaO0vE1N+3SlWV4CNeofMph1ikfq8MKFvd2+cs=;
-        b=TSZw99hR3yKzVGF6Mb0kgREpqdQxaGOpraF8VwW8TSfzLupuawd2lib6KZlHsrpHjX
-         1zNoCSjHmmQxj12rXltYvY+M9TYsrhtX28JbnfG575ajmhBkZCQ9nXNKHLGmK5a6ifL8
-         Dond5HH4wnCCzrj3jIxJXeUOd8+ZNGm2nqEgYtN4xOngnN+cduicV2+TZ5+niW59RE+j
-         G+jog3xlipepacBTQV/DronzJ8UAocH7feMIA/S20tFeLJajzI10MZmLgskHnJNbLYqQ
-         Turw8vMiPjty8kt3iy0qYJ22by+zl2tOY8IM+ojrZYmm/7Zx0CX/2NzfcKH+SoaNdlXc
-         6h1A==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=PrJJW2h6RtGy9Sg+tH+XFp2kExPl3xced6PoO+7KevM=;
+	b=rqC7sdUPjLbXimgw9WQ4xd4cemdxu/t45gJCxZeDZWPSxt3Yv8++4C9Cr+0R91ySeRr9mh
+	ui7ICj1V4xU0eHDkwG+imykNw++afwUkMu7qDJHN7gJelxwyLcw9w/vaGEUJyRV/211wlA
+	R79oSOA1MBa8e06ZDumOnod0Gb9VR3Y=
+ARC-Authentication-Results: i=1;
+	imf17.hostedemail.com;
+	dkim=pass header.d=inria.fr header.s=dc header.b="u/CfvAuU";
+	spf=pass (imf17.hostedemail.com: domain of keisuke.nishimura@inria.fr designates 192.134.164.104 as permitted sender) smtp.mailfrom=keisuke.nishimura@inria.fr;
+	dmarc=pass (policy=none) header.from=inria.fr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797920243; x=1798525043; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SZtMc0g4HORNRdlrKJcjGIIhj18wSbzP78hBqwJBVHw=;
-        b=kdPDjSKpBw49r1T58O7FFsZ+Nx8SlLhh3DkRpqo6MYDTEczKug0GAaXl70ASjtMtuQ
-         6mv9U2UFLziqAA0anFjGrx9jhu/Or8Bf+pvZQ1fMCsraL4tZh+aG+Q+qBYe9/3QXHY0G
-         UfOM2vX5VWIJlDfPs0Ekb/ifb1FRT/DSxuKZM0m7CIkEFDsSYGZzQayoP+umhiSKo/+i
-         6wp5GiPuSKh/SQH+g72d9TL08dhftiYqSdwHzooP4rvx6TtIsrK0eeg5U13wkwVDGkDG
-         WvwCfcB8ZD3c0XcRjL3dadpPnyyNLrnZTY29xuBpH5dxllHwKlyu8dNGYQjg+nIqbbVo
-         mQyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797920243; x=1798525043;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SZtMc0g4HORNRdlrKJcjGIIhj18wSbzP78hBqwJBVHw=;
-        b=JAUsArEd8Zo6cemXx9Kw05T7/tiz6zSSKjW575h5SMFYx6YYi0DWm3RwTFIjEEYd0O
-         Nl8mejGADdsJ9cNO7uzModgVAx5qZ5Fv9NOe9N4BVCv+qFrNu4g2NNjsu+vcwRKlIP79
-         sCETxYiJMzeH1wXq0o9WsLx2KG+CwWgLKMNqmerprqc3oiH+rreZFyxQ2/yEgfHTR2qD
-         Av0rGByYX9gPfkGeHVnG2kFElgKAsCyR/Dudp2mFJqZuAHgB8r8kgjc/k7ybkCR28S3h
-         VuEOrmK4lML+Aocvs6/1wSmM6vbBS9MF7DQX7yqSeS8PykmMMKXFQs1Yv2D8YM1kS+IN
-         G+oA==
-X-Forwarded-Encrypted: i=1; AL+hErFoezy7kd0CymuCVEv36lRhConNL+dfhH7RdZ07wQhnoTAIvaJdNQFiWRhrEj8+j6VSkWIIi4jS4w==@kvack.org
-X-Gm-Message-State: AB4q+uFZLgeLbEsOHAzBCgJ2oa5tMFXu1ZuIabnEMh2JT3djyFWJKaIE
-	bzf0jhJF2nRY7acne7SnoQvciDYqFYlsayvPKlxkAHlb8to3SL8ZTkj4/E3PKPRkJvuT+oujpug
-	sRq7P1t0hiFFnIOVY0HRTvY/DM3gF8i4=
-X-Gm-Gg: AZFdTZdAbbx1myUVTxJhPn6s40kJsVx0s0O386gVJv4TW90bv7n/xdHI1c2rZpzLgO0
-	OWKOYHgKf8s9BDworqB4B0nqDauNYRQKElkWsyF38C1kaObH1FuldTow9NFWtOUAxBI9r5UpGOj
-	9bcS5gZonZjAw7gd9S/Vqts2f4H4pzQzIfZhlG4f/H9S3aIcsYJsh3M8hATfeBqsv3KXvY4oaV4
-	swaN+aK/Mr1Y4PE5hWmT5/z3psUXVxDbYYGeNgxIWohnzoO57HjAQznd6YTzRAqVKxoWbBZAkAw
-	f3wuW5pQaTPfQ8tCUSfk6lvTID0aUUflPLD6p7fkf0aM8X5bMVCxllqMgfCKX3YUuxIX7qsNuFY
-	XEeHfVDYXIxwVm91MHl8JY+LdkK4qdPrEJepJmFW5aI8xTPKwWQRkhqNM4zAGwrV8sK9V4T/r5S
-	LIaOFzQIiUlC9FBc33B2MFABU4ud7HWx7A4T4W7Qqfpu8Uww+i
-X-Received: by 2002:a05:6808:1b0a:b0:57e:e1fd:f9e0 with SMTP id
- 5614622812f47-5899e4ba965mr970131b6e.41.1797920242984; Mon, 21 Dec 2026
- 22:17:22 -0800 (PST)
+  d=inria.fr; s=dc;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=PrJJW2h6RtGy9Sg+tH+XFp2kExPl3xced6PoO+7KevM=;
+  b=u/CfvAuU4kQ8160coMlwf9C29EQI+mWG0lkniy2mLbF7pniqpOnbVmoh
+   w/MQN/y9oBotBVuYx91mBI9zu0i8bbKn3Q78yMX2CtOVz7Iid/H358IHc
+   r8/QrwOb9rtSedV9YsoGmbKpnV4oxhrHFXKQhlbIh1ReYN5Kg5+0NFiSb
+   s=;
+X-CSE-ConnectionGUID: C76JXCdzSwOXkI+GakRIcg==
+X-CSE-MsgGUID: 8g0a1YeNTtSMFdmL38+psQ==
+X-IronPort-AV: E=Sophos;i="6.29,119,1794870000"; 
+   d="scan'208";a="166291768"
+Received: from nr-lil-536.grid5000.fr (HELO grappe-3.nancy.grid5000.fr) ([194.254.60.35])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 07:28:55 +0100
+From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+To: Vlastimil Babka <vbabka@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Mel Gorman <mgorman@techsingularity.net>,
+	Dave Hansen <dave.hansen@intel.com>
+Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Zi Yan <ziy@nvidia.com>,
+	Harry Yoo <harry@kernel.org>,
+	linux-mm@kvack.org
+Subject: [PATCH] mm/page_alloc: Fix PCP high calculation when a CPU goes online
+Date: Tue, 22 Dec 2026 07:28:24 +0100
+Message-Id: <20261222062823.338501-1-keisuke.nishimura@inria.fr>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261221-mm-mglru-clear-idle-v3-1-536e215b2909@gmail.com> <c72a2803-6123-4a31-a46b-5476dd557073@kernel.org>
-In-Reply-To: <c72a2803-6123-4a31-a46b-5476dd557073@kernel.org>
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Tue, 22 Dec 2026 17:17:12 +1100
-X-Gm-Features: Aa3M54okEFy8rCwko3f_TTBfpyQT5FjIiuqc2uuLuFSpMM8w3cX_FPrNDXZaT3k
-Message-ID: <CANOyQmF1SE5-JCf+D83=dp+8xhsaG6VVSQ_=o6_Q6jpX3xJUUA@mail.gmail.com>
-Subject: Re: [PATCH v3] mm/mglru: clear the idle flag on folio accesses
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Barry Song <baohua@kernel.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Brian Geffon <bgeffon@google.com>, damon@lists.linux.dev, 
-	Johannes Weiner <hannes@cmpxchg.org>, 
-	"Jan Alexander Steffens (heftig)" <heftig@archlinux.org>, Kairui Song <kasong@tencent.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Lian Wang <lianux.mm@gmail.com>, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, Michal Hocko <mhocko@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Oleksandr Natalenko <oleksandr@natalenko.name>, Qi Zheng <qi.zheng@linux.dev>, 
-	Ridong Chen <ridong.chen@linux.dev>, Mike Rapoport <rppt@kernel.org>, Kairui Song <ryncsn@gmail.com>, 
-	sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev, 
-	Shakeel Butt <shakeel.butt@linux.dev>, SJ Park <sj@kernel.org>, 
-	Steven Barrett <steven@liquorix.net>, Suleiman Souhlal <suleiman@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Yu Zhao <yuzhao@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam11
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 39ED740003
 X-Rspam-User:
-X-Stat-Signature: wfk1b5t76emznuf3y8pxbr11jzudfa4a
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 39D6E40006
-X-HE-Tag: 1797920244-970466
-X-HE-Meta: U2FsdGVkX1/rCzGO3LWd0JGyVaFapKTLDnALFU9HDQLlKijpvDsIsXUNRdcbCsIWWEXQdY7HvltGbzKZLTnxzzYo+YsSeWRr60agGICkYcUEeR1BgrxE3CcJVVdcra3KxQOjY62QdcSP03X11XmW3RmARJHq04aBKh1mtFSY340cssU/hM1OYuDsjf3WbmBjL5DIkcbh4UkQ7yecXYVwbQDjdFEGU0b/6d8jpnQ6sXZbXTBMI5eKAQTaycOePVY6s4z1NBKBHEzJnKf8Ru6WFmVrZL45SdRblHhg58DA9wtrG08BDHTvA3FydDBDWY+Wtl1OAIDWqRnlSwlPPHU73Hqu06uc1GIKgYlQQLZovswTdAfznZxFVLd+m9hRn/4bYM4da608gtz4qLMOd0FO1ZUWTfMOHJyL4QKIicCEutao4QaNv81cTM6RBabtjfVT6ifL9lYnh0otNvdtRMmb7uT92nDBxqDYfRHUuSnUCIsKubgMCSPCNEXg4JEgKIWyz9QIw0KKTrMiWj0VYrmmGiNn4IZH7E+cXXMyRoS82UL8NG3Fyvk6uOSgNzduyd+dD/8IOEpMGzlx1kZZTRHYvX41gMqxMag95t5IJ3kl2oCsMcs16SQ31f6DVsZqEA79LUH6VygB8rItodnEzTiN1crL7I/LY3gAqnWdXW2aM5gn+fj8mAjNpVXQkGsrsgz9t4EicMXhslb0a4nxGv6pYSgbRahF/il18V1EdhMHmC3cJoT4u/puIMBx+ylLEthc5fiJMzCSCc5NVCuhyrH2ctmGzdlSoAlXSGXa5eP4S12Lms3HQ7/Oc8GHqhh/raz03KEi0viJ76RV0/T1WnL5X4zcBk7gd5c6GTcsMAkZYf2CufgNh4MYsUGvWcjesoY2wOtGbDjAFCaA5A+GJX4V04EnwWtsr68heNRZcvSEFbrcEj4IeUjyY1BI5FskLhWiGPbVICRQ7oBTUWcpxxY
- t++pJhqJ
- tbcXFCAjLB7aerc5IeLFMC2gQEauTlHNhkgQatJtxCy6UdpAG4utOmgWmM9Ey+EqyZ7jWyC+YxdKWOYfftQ46NFv+TXdcqgHguVmoEiVQH13vZ2gHGdmJKmSFmZ+jwnKKWcelcar/BVq4UuNDQmHQmLds6oF16ljgRhj+30y20Zvm8MEO8slmPDAJuQeLMsE6B4zNQU5FBsc+beCAON1bJP68geWoNQfr/Rxe49PmfzyB//or38AhuBmT89TJ2QJpy03uMSHNuFAe9RjS/Tog29Dqza13gETrFDwvV1tfr4ME0BpsKkMhnAw1G0uXQmvHVGSycDzGNISgw1zUUz/WaMNNZB7qzaJU/AL2AJmIWdg4z+gaTaTebmJlqofllfJ/+gJoKnGDKWIzshUWYoo1PvX9O/ZjODN35mJ26CEMKg0z68SQndN1JEMsdc97/NV4pNDW8bOpLb7bjQzrmjWQ9ard2hvavYC5l2RJu1fOGB0JNdBhGzrwyBl81H9MLhMYZQTqiu9AQC0s4Qix5xNw4yHv3NxyFWRfZrm5p0sk0KoXSGP6mSbrxxyUyCphPMh7iM7PPP2EmopfbLA/13CQrJdYIFNXx/mAsmDIBPHTU5lk+RtzPlsN898PEvlwFcipiOpp6hxXFtTAVnwYiWHKG3/ddf+X7AKftPixd6SN5ZtcSEOA0PiQJcfpY+58h7tbmCegwkX4vbTAlJ3LeMJ7M6zZE7zLE3jkj4S3NEAD+03Hoq4=
+X-Stat-Signature: c7qbekjdimpdqwqu8ynee6z5z673c4zg
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797920939-26696
+X-HE-Meta: U2FsdGVkX1+VIDli7rmJuJzJc1VSOIlqbBINLhHp4amg97tzhA8eschXisqQ5Im9nGq6fegp9ldKwxIzbL4BG7cSauj9PAHAruQqiFZ4wI43QRWgoQd+hfLhYXEbAGbIQ2Tgfy/ySrcsL4CUBqMxCb2nm4i3ZHwWjNJIKwHCnRucgxypD+Tfaq790+HA0eLvXeIJUxYxAKrTmSrz1bfn6B9RP6x+jB58ZatwOgkK7QWEiEoYAmJGLfvDpErUnxcGa/WLKHYnDiwJ+InHHXGHNElcXoQzZZ1+FyX7Q9WYqqQtXEaqT7hlWXeKJykixnD5S99fS3zgN8UsA9X/d1nxXA3Z3ZUc2V+pJvROBGyPB2i7zaJ130EFm+qOKGtPy/lJdogwVRCgcHnMKaQ8qLo4akd5Dh3JtM/hpjgEtbHlsVsMwM77iSfACryztDzTbIOnXjqEgzrN+cXWSvkWwdeXfmYgudr+IHxSpYLq7OGZyECX9IeqLKS/tp1oRdxZagsEWr+JKU01wTKuUDqsPLLyXfK3d1RVshjcwd8vyMgB+9rXP8OXdieKm3jWx6yJPv0xQ+csQAI+Uu7USw3KDQDr/oHTp84on/8KFU/g2a9BlifqlN6jvu6wNs7ogEZJLPQ3oS7MSZwGHDKw+r8tFevADSsAoVZlc7Ni+dcbPMZBpTILVXpTJ7aa5SbRd11iYJcWs3Ks97SdDiRAAPlAXZ9XQ5ru576DHxYieTWmwYsvCUaJEBBwD3NXu+9wUxz0wZLX1P0xII9Ay0DSfqDQYRSbOV6tyFkvfvKsmkeBUNxMJogRB2Vhi/G2SBAHsz8jZLMlPFWIkCHAJwS2+bG5zjUZo8KyoHLkk0iQPDbRd8PUIMkmUyisCMYQnol7swtbppEhU6IWDShg92EvSQM0Y4Uc5u7fNtGDN8Y8YmIZ+SEpHGwlsCDCd/abPwvM1QLl0rmNQ1DVmxk6/ao+tQHq4v/
+ fheyjGG4
+ i4Roweh66qjyybtbZbz/ql1Le93qG969aYyAZlCBP32JGIyzQxxT7odoEEwgYcWoJzBZMKwHKkHdfFbmC2gQ8BDa4vP46nAdxXwous+2+YmGBcRYguugmeco8lIqJjo5muNxhc/RKoz/68BpHAsRBZQxuBI3/43yAwXNui+MGB2Noks0GUS/v06KjuNn3rBTaZM4k6bMHOzByA1FeGtEnMgAeVtxUqsXY6w7tSxC4w9gJ9URnFGpqCym2o5grwV6U8CkV9mcSUSPifmEU159hVQ+uB2tgbc4jbGOmOV+v1BpHn4NJECMrn33qZMQ0bQEwYPdYVXkG8LHEzV1ayTEqNgU0rw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -156,9 +100,158 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 22, 2026 at 5:23=E2=80=AFAM David Hildenbrand (Arm)
-<david@kernel.org> wrote:
+When a CPU goes online, zone_highsize() incorrectly adds one to the
+local CPU count for every zone, even for zones on other NUMA nodes.
+This can lead to an incorrect PCP high value.
 
-> Is this urgent? If not, it shall be ignored [1].
- Feel free to do that. Happy holiday :)
+For example, consider two zones on different nodes:
+
+                    Zone 1                  Zone 2
+             CPUs   nr_split_cpus    CPUs   nr_split_cpus
+             ----   -------------    ----   -------------
+Initial        2          2            2          2
+
+           <After bringing one CPU online on Zone 1's node>
+
+Before fix     3          3            2          3
+After fix      3          3            2          2
+
+For zones on nodes that have no CPUs, this also skips the fallback to
+num_online_cpus(), as nr_split_cpus becomes 1 instead of 0.
+
+Fix the calculation; pass the ID of the CPU going online to
+zone_highsize() because the current implementation only receives a flag
+that indicates that a new CPU is added.
+
+This issue was found through random testing. I used coding agents to
+help write this patch.
+
+Fixes: 04f8cfeaed08 ("mm/page_alloc: adjust pcp->high after CPU hotplug events")
+Fixes: 203c06eef579 ("mm/page_alloc: split pcp->high across all online CPUs for cpuless nodes")
+Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+---
+ mm/page_alloc.c | 36 +++++++++++++++++++-----------------
+ 1 file changed, 19 insertions(+), 17 deletions(-)
+
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index aa1ed599c7c6..e7f65f39e399 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -6224,7 +6224,7 @@ static int zone_batchsize(struct zone *zone)
+ }
+ 
+ static int percpu_pagelist_high_fraction;
+-static int zone_highsize(struct zone *zone, int batch, int cpu_online,
++static int zone_highsize(struct zone *zone, int batch, int new_cpu,
+ 			 int high_fraction)
+ {
+ #ifdef CONFIG_MMU
+@@ -6252,13 +6252,15 @@ static int zone_highsize(struct zone *zone, int batch, int cpu_online,
+ 	 * Split the high value across all online CPUs local to the zone. Note
+ 	 * that early in boot that CPUs may not be online yet and that during
+ 	 * CPU hotplug that the cpumask is not yet updated when a CPU is being
+-	 * onlined. For memory nodes that have no CPUs, split the high value
+-	 * across all online CPUs to mitigate the risk that reclaim is triggered
+-	 * prematurely due to pages stored on pcp lists.
++	 * onlined: new_cpu is that CPU, or -1. For memory nodes that have no
++	 * CPUs, split the high value across all online CPUs to mitigate the risk
++	 * that reclaim is triggered prematurely due to pages stored on pcp lists.
+ 	 */
+-	nr_split_cpus = cpumask_weight(cpumask_of_node(zone_to_nid(zone))) + cpu_online;
++	nr_split_cpus = cpumask_weight(cpumask_of_node(zone_to_nid(zone)));
++	if (new_cpu >= 0 && cpu_to_node(new_cpu) == zone_to_nid(zone))
++		nr_split_cpus++;
+ 	if (!nr_split_cpus)
+-		nr_split_cpus = num_online_cpus();
++		nr_split_cpus = num_online_cpus() + (new_cpu >= 0);
+ 	high = total_pages / nr_split_cpus;
+ 
+ 	/*
+@@ -6336,13 +6338,13 @@ static void __zone_set_pageset_high_and_batch(struct zone *zone, unsigned long h
+  * Calculate and set new high and batch values for all per-cpu pagesets of a
+  * zone based on the zone's size.
+  */
+-static void zone_set_pageset_high_and_batch(struct zone *zone, int cpu_online)
++static void zone_set_pageset_high_and_batch(struct zone *zone, int new_cpu)
+ {
+ 	int new_high_min, new_high_max, new_batch;
+ 
+ 	new_batch = zone_batchsize(zone);
+ 	if (percpu_pagelist_high_fraction) {
+-		new_high_min = zone_highsize(zone, new_batch, cpu_online,
++		new_high_min = zone_highsize(zone, new_batch, new_cpu,
+ 					     percpu_pagelist_high_fraction);
+ 		/*
+ 		 * PCP high is tuned manually, disable auto-tuning via
+@@ -6350,8 +6352,8 @@ static void zone_set_pageset_high_and_batch(struct zone *zone, int cpu_online)
+ 		 */
+ 		new_high_max = new_high_min;
+ 	} else {
+-		new_high_min = zone_highsize(zone, new_batch, cpu_online, 0);
+-		new_high_max = zone_highsize(zone, new_batch, cpu_online,
++		new_high_min = zone_highsize(zone, new_batch, new_cpu, 0);
++		new_high_max = zone_highsize(zone, new_batch, new_cpu,
+ 					     MIN_PERCPU_PAGELIST_HIGH_FRACTION);
+ 	}
+ 
+@@ -6390,17 +6392,17 @@ void __meminit setup_zone_pageset(struct zone *zone)
+ 		per_cpu_pages_init(pcp, pzstats);
+ 	}
+ 
+-	zone_set_pageset_high_and_batch(zone, 0);
++	zone_set_pageset_high_and_batch(zone, -1);
+ }
+ 
+ /*
+  * The zone indicated has a new number of managed_pages; batch sizes and percpu
+  * page high values need to be recalculated.
+  */
+-static void zone_pcp_update(struct zone *zone, int cpu_online)
++static void zone_pcp_update(struct zone *zone, int new_cpu)
+ {
+ 	mutex_lock(&pcp_batch_high_lock);
+-	zone_set_pageset_high_and_batch(zone, cpu_online);
++	zone_set_pageset_high_and_batch(zone, new_cpu);
+ 	mutex_unlock(&pcp_batch_high_lock);
+ }
+ 
+@@ -6553,7 +6555,7 @@ static int page_alloc_cpu_dead(unsigned int cpu)
+ 	cpu_vm_stats_fold(cpu);
+ 
+ 	for_each_populated_zone(zone)
+-		zone_pcp_update(zone, 0);
++		zone_pcp_update(zone, -1);
+ 
+ 	return 0;
+ }
+@@ -6563,7 +6565,7 @@ static int page_alloc_cpu_online(unsigned int cpu)
+ 	struct zone *zone;
+ 
+ 	for_each_populated_zone(zone)
+-		zone_pcp_update(zone, 1);
++		zone_pcp_update(zone, cpu);
+ 	return 0;
+ }
+ 
+@@ -6762,7 +6764,7 @@ void setup_per_zone_wmarks(void)
+ 	 * and high limits or the limits may be inappropriate.
+ 	 */
+ 	for_each_zone(zone)
+-		zone_pcp_update(zone, 0);
++		zone_pcp_update(zone, -1);
+ }
+ 
+ /*
+@@ -6990,7 +6992,7 @@ static int percpu_pagelist_high_fraction_sysctl_handler(const struct ctl_table *
+ 		goto out;
+ 
+ 	for_each_populated_zone(zone)
+-		zone_set_pageset_high_and_batch(zone, 0);
++		zone_set_pageset_high_and_batch(zone, -1);
+ out:
+ 	mutex_unlock(&pcp_batch_high_lock);
+ 	return ret;
+-- 
+2.34.1
+
 
