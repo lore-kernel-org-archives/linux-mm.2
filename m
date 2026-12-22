@@ -1,64 +1,64 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 060FE60A3812
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 03:18:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B104C60A382E
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 03:18:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cxMpSnOd
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mglysFdX
 Received: by kanga.kvack.org (Postfix)
-	id 30C6A6B05BD; Mon, 21 Dec 2026 22:17:24 -0500 (EST)
+	id 137F36B05BE; Mon, 21 Dec 2026 22:17:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2BFFA6B05BE; Mon, 21 Dec 2026 22:17:24 -0500 (EST)
+	id 0E91E6B05BF; Mon, 21 Dec 2026 22:17:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1FB346B05BF; Mon, 21 Dec 2026 22:17:24 -0500 (EST)
+	id F3E086B05C0; Mon, 21 Dec 2026 22:17:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E5C036B05BD
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 22:17:23 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 3D5FE801B5
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:17:23 +0000 (UTC)
-X-FDA: 85570158366.30.A4200B7
+	by kanga.kvack.org (Postfix) with ESMTP id C59C16B05BE
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 22:17:25 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 37A9081766
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:17:25 +0000 (UTC)
+X-FDA: 85570158450.06.3F5070F
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	by imf20.hostedemail.com (Postfix) with ESMTP id BFFB51C0009
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:17:21 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=cxMpSnOd;
-	dmarc=pass (policy=none) header.from=infradead.org;
-	spf=pass (imf20.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org
+	by imf29.hostedemail.com (Postfix) with ESMTP id B50F6120005
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:17:23 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=mglysFdX;
+	spf=pass (imf29.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797909441;
-	b=3lf7SuY6gOruqaL8+3Z6vnwTmC0lvKIWz75Cx2w3pPQg5JBRxJ45GdyAa0HID7fSxG26mN
-	Y3uwQYjj/9OSFsSyQmyK5A7ZiYH5b6pL5pTzOlBbeRwpV8Gds0w92cF9udCXsZwWYIA0HJ
-	cd1yuU1WsPDMVJFLNrDC+dbwTLYv4CU=
+	t=1797909443;
+	b=kQ3144+m0eFzBOhyMbqxfg9nxySyZMTDI14Wqk0FBw1hWOkzIuo9YCYWyNK68j3axztJra
+	4areqvSGkynELfMWbXneho+944jr4Kb3DlJsMS8Qix72hlIPrgdKWkkROLz2jRl1GZ1iVJ
+	2NJ+jf9qf9RpUjuXn2mbAw3yH7V0PNg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797909441;
+	s=arc-20220608; t=1797909443;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=vLKzFD2HZw8hi3isWPIVh9ZLowdn4HR0OA3/LK3kEok=;
-	b=2k25dFNFcTlG/LHGcVM2oODH6uSHehbIvjjdeLWM7ryL5IR8t8QymDIwfIo1Kcj+ALN50g
-	9v91VHs9n9wF1ksTSdA0phiwv8cuDq1eRUUqghHkDPfoHhJ9Q+VkhRzUuRQQryzSnWQ+tk
-	o6frjiz6Z0CjEuTev85zEfQoFHKsB/8=
+	bh=jLoTYHGkaGRCdT8jyeDgt3kvlWABkzFSlNDpvSAhtGE=;
+	b=18YF0pSsJ0JYZu73YwDkNbx4zhUWkaJgd3Hvng0GaxRS+qgHRit1ows+SIqOjBEjay7O1m
+	KP0GiDu2vn83a+OfDtAHhhX/vSK7bms1IL39nHN80XO9u8QUYPUDXrijGpfSRCmruontSm
+	9JUoSh0Objw5QkrqqjXIYidDti8kF2I=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=cxMpSnOd;
-	dmarc=pass (policy=none) header.from=infradead.org;
-	spf=pass (imf20.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org
+	imf29.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=mglysFdX;
+	spf=pass (imf29.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
 	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=vLKzFD2HZw8hi3isWPIVh9ZLowdn4HR0OA3/LK3kEok=; b=cxMpSnOdXGwSbX5PkxO3MKmb6D
-	g3EFG3VnVBGEnjsoKQXTaL3K8uGKePqtzPzCo/O/tqnPFfbpEBgCYT8JmsFddpaL0JHC0pIt7UjLe
-	5dYxH6j2qOVNiLjM7H753SC2ckg2vYUw3nNg6IHeKWRipqo+PJcbCsElTP2hg33cC3A9a2n1OoPHY
-	gsUlOAbvNxq+ivhN7RlFzq1Z+o7UpY7vohik9gESwz82uAAYKSARKsWQGVbQ5bwMpKuW0d62+XHWo
-	y6q4KFLmSjpvFhbWr9U0XHQKtbOW7ciMiQ2magX8rpTFe9k9wkmS8ZVz2rg6IjDPY1PERh9CbEc4y
-	TnoOeo1Q==;
+	bh=jLoTYHGkaGRCdT8jyeDgt3kvlWABkzFSlNDpvSAhtGE=; b=mglysFdXT9CGtFzWqt+Kx8LaFA
+	h5DObVnL9M2FxgYBQSAPwmFWQg2Nz3Ov8lpNKMukJ2x6MFCXruOgGz2rTTxdQXJq/cqav9rVxX/mh
+	2DaV4uFjYmkKscGUldK1Tp5ylvgWHnFNi4Ek+SEKArp7w66pkdFOVl8sCUBenSNt8IYqr54WyKxB+
+	FspfTHCabQBAqItVgC3JyARXoEd2QP67FHIPHEwfBBRhhmeaEsC/j/jJ3AU5RmasUBCJdMvhWOhd/
+	kCB9ODRLjiJzPm07E7rksKoNm5a/J1OEGG4jn6562HnMbnq3dwYLZcm+LXk6GlilwtRHk76ZnycUq
+	Am2+uJrA==;
 Received: from [38.23.173.19] (helo=localhost)
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfqNM-00000009YP9-2yjO;
-	Tue, 22 Dec 2026 03:17:20 +0000
+	id 1xfqNO-00000009YQ8-2lC6;
+	Tue, 22 Dec 2026 03:17:22 +0000
 From: "Liam R. Howlett (Google)" <liam@infradead.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: maple-tree@lists.infradead.org,
@@ -66,30 +66,28 @@ Cc: maple-tree@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	"Liam R. Howlett (Google)" <liam@infradead.org>,
 	Alice Ryhl <aliceryhl@google.com>,
-	Andrew Ballance <andrewjballance@gmail.com>,
-	Matthew Wilcox <willy@infradead.org>,
-	linux-fsdevel@vger.kernel.org
-Subject: [PATCH 12/45] maple_tree: Avoid 64B specific test on 32B
-Date: Mon, 21 Dec 2026 22:16:04 -0500
-Message-ID: <20261222031645.121343-13-liam@infradead.org>
+	Andrew Ballance <andrewjballance@gmail.com>
+Subject: [PATCH 13/45] maple_tree: Ensure entire maple_metadata clearing
+Date: Mon, 21 Dec 2026 22:16:05 -0500
+Message-ID: <20261222031645.121343-14-liam@infradead.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261222031645.121343-1-liam@infradead.org>
 References: <20261222031645.121343-1-liam@infradead.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: BFFB51C0009
-X-Stat-Signature: r4g9xjgtx6p5og3zuho5psmsn18t6w6t
 X-Rspam-User:
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: B50F6120005
+X-Stat-Signature: fsxr8yy7uht9o91f8arkxp6dehff16xw
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797909441-410937
-X-HE-Meta: U2FsdGVkX1/bp/FCJzKirEH4J3b5n+kuzgnL/6hca7UW09oEE08BwMQwCk4qTA3ji9CXjenXiYR27NywOK3mDhJqW1xFex1ljChNOOC39Q+qf6RZp58GQGN50rkihJrv9w4kNqSHHmNeFVowNH8AHDaPscSxyFnQ8W8hY1Fekuce/PfjyKFDFCj1Ko1yOYZZt0RsEJRqzSdbc5/en5Ede4wjEQtXCEZW/OH18HFgBravEuN6GppA0oQTvcWknHb/X2QaELhBg7+RiFbq718EU1U8eyV/kHwwm6fUL2VepO1qRJIta5IKxZHxNi85EpC2jjn077LsnZnRAnDfeknHLOusu4avQZFx65o7aCUdOeF0Xt5crCtjwtkrFtc/Zh4aAHOtG20UTP+pcSgYMWujL9isQEP/q+rvVHv0RPrJ3tZXe4grUQ0qOjhvewoD64lEv1zcwsw9vALZtISTrEqOwOdk4d0GHx88D9bpDSUNbeGfzgOPJ+NJ3EWuXvvn1FPONqAi4Wkwto10BXdvUDv/uyzpfmi+8NMSczRFmQVXToAHmuYBRKdqpalAOyFRYZ3X80iqGS5jl/nOi3bVdiW2TQH6Mv4w9PrfyR2epS+fJemXJd2Odjk1DisMwmGkqzp27jfB1ut6P4zbq0icommi7cbY45Od4z+WFgTfdLsmsFx6mNx3wM0YtjwqqWTqEcq5cn/a2Qskt1+XelHADqscSRtuaH2y9EnrYmKPF+yQnk0pmx3l2MYikbI0W+ZtN4uA0A9B+0mVmcAB5DmAgw9TjMceZcrHJoN3BMi4584jqMYEYSbALtfComSTXVOfTgsoxeePCqmxlE35yGKSGt+z1J+E+YG+lDCMYbO97aOPcTf3KK6cz5Y4Pfx769TJMUYnAyWUY94HzO2+8T8VKrGDwDNjvsNU0s43Ubrf5yWwPaSZ8YYIxVgSH8X/dVEiEEbblbDv1yQwST3w7pZSFqI
- +lxcnWGm
- /1dVG2vQqmJka+nNmh+ow3qo2llkmax5O9x+HVCbks3+xZBmjDQ5ZGEEP0BMBNbfsZQq7d6i5D7mb1zmKDdHSRzyEi7xfZEb5CP1Wqg3ilv3d5+tYsH9W7apb4ydZLxvEDnicBkwiOdiDNSkmUfEeqXblmgzWeN8NfOYOxlsk7GvzbRYFF7dlvZ7ze01eMNcCjFMx2qBjXdek1Wx4BZwmykzzYXoOV+sPbKAEJo6UREYdxlC8KZKXkVwOrCSlX397ZsjJ8JhxUQEpUUkR2kFa/uFCq2bOeD49ZrwF7n9L6GnoQ3EGC0OxGjxDR85rk2Rp5Wo59m+auU3UNqCvDXDxQmy2iscVR5wJ10dH+jAYzhI69DRYDisuIxYzDzsIcHPEZcoETkXhIPXFxh9fnIeIqPPr0sBo55bPFCZAkN6j3Gt9Xh1jg3hI+uay8qTzIXxlKLhPQN76/g4mPWaDPPJaPn2sZ9/zAHy8tx8BVHd+xeDCzJE9nPjBfqkkz7iOknYuXkRXal1DyuEkopIXWvTt1ONpMJ5PP76ifyj9KeLtk8i4hlvv2gc/fuaogEIwQIpv9rjmePsQD/kozIl1xzqJjklkeA==
+X-HE-Tag: 1797909443-217713
+X-HE-Meta: U2FsdGVkX18ibXkCaqp7W8IthgOA0+W36AULM9WywpdIgfZKQrvt/l6kjiV+2Nr/bGkRE62fP0WOY3IxrqONTH9AiRYxZmK66bkfmk4zxl+HMJ+c2OqNRph6aHcIpqAyH9Qnlc9F2iI0FmQwnZayxNTtSv146k2qFk86U6R1COm0+NcW1PAq4bAEQkqqjTSe6i/BXOua0BmjvZHTbNZbaNeVkcwZeQN4XU+tI365ePiizT3osteOvnU5xw1G+wFb6yuYi+yT3l/LW+iizWs6xTpSiwRFeEa+t/tulsTkAlkt4XuYxc4UzsZ/nBXwawRoioUOVoFN5H6pKV08Er2BnorRGzcqEr0prTNEndB16SHoWvgJTjq8Vky31BKGydqiQXKdS4Pka7oAdLKlv1HRR4pe0SwPVrSq/PGGGNoWBcppjN+/caagm6Jo/z8pZUoNt9Bc3Fai4nMie8SKuihAYSKSYKDqIjd878rpnNBf0hdwzJALoUlmbVxV3wzftEYHJ+hX+inVl9Nk+uaAIpT2k8FAu/mDFDuYicNJQHJfImstEfbCBJ2kGM5jt/essANMtotOjsQZHY9qpwT3yR4QxOZcYGbe/oN7V1aF/7gbB3GgRn2gA47G1Up5gkqMPFIQbAc1sNgD1M1zWeTjSFtwBfZhVKZxcEA46bHWeo69z6TsTcLPYdz++t0pXS+ayVhehteVi3+Gitvf7IxyIKpvjceHbtoljdEKt2yVC2hvC+QTIZy5hFr2+xwFMxbArGdAJm8t2eQI/+MqzoMu7giMhK8kurcNm+i85L64N9ssx/pOjgxQ8/xNKWg9wUCVxeRJ74Gn66YJAXKEmpXpICIVYDltCtSYmBPlN/OrIsfoojwoWPHUZ4IephIFvFqqXWrcYJ0u4plkUFk7dVTZp1I1tkBdaYlohL1+imQ+Jb/jEIG5eOpdyMwO/6/0vBFqDk6EJKppnyc6CKyqggxU5SY
+ c/cNkx/p
+ yUGC1iW03h2Jg0KNXiySnbFTxg5/1Wuu/8Qj/jRu1BxQp7JgKNVrBf607+fPMBAWP9s1NKeZ9xh6An0mRwRal2A/Wx3a86lFWPkuJh/+Sd9o+f1rw9+njvSQtdP6eZ4xFaktvjlZO8yxhgX7VI1VrIZQqUQ7o5O667Ql9sacqhsAnTPM4M+OwKm/jbUcgB8kfD/AWKPcI7QEofBYtwc8489aQbjme6/0uU2bF/1wpW50+hwpkdUlmUrsgNHdrS7xOFlZtNP499Y08omAmj8TeJozPsY5Ph0x2q4/WnifZnw8zI/HKMsXJ96kwcpJWuP+ot8BIgjYUR5vnayAxpzwhecbII1xQ0sr8PW2d5Ay8Y1xQxlJvVFvoIcVuAhaGohhcWZZ38TugZtpLj8JDRVh4T/60KpMDI30i7NM8QiOlh0+SjcuIoJULHhtwjQ+57O7kJaZMxEEAUN7wKjyMeeeoFf4P9RACAQkjJLy33Ji5E0JafSGP0Mz3ul/AiT5WzPeEkE/tl+aoBlKuf4XCu5AW6qMOmIFLTDsiYwmboonfy1jnpoDsF+f/2bgQX/g4FcY0wQTC
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,33 +96,44 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When running in 32B testing, avoid running a 64B test as it will fail
-validation.
+Avoid any unused area in the metadata from leaving uninitialised data in
+the tree by implicitly clearing it on set and clear.
 
 Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
 ---
- tools/testing/radix-tree/maple.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ include/linux/maple_tree.h | 1 +
+ lib/maple_tree.c           | 6 ++++--
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/radix-tree/maple.c b/tools/testing/radix-tree/maple.c
-index 9d1c6c83f325e..2d15951917c45 100644
---- a/tools/testing/radix-tree/maple.c
-+++ b/tools/testing/radix-tree/maple.c
-@@ -36384,9 +36384,11 @@ void farmer_tests(void)
- 	check_mtree_dup(&tree);
- 	mtree_destroy(&tree);
+diff --git a/include/linux/maple_tree.h b/include/linux/maple_tree.h
+index 3892201d7efd5..5fd429e055fd1 100644
+--- a/include/linux/maple_tree.h
++++ b/include/linux/maple_tree.h
+@@ -75,6 +75,7 @@
+ struct maple_metadata {
+ 	unsigned char end;	/* end of data */
+ 	unsigned char gap;	/* offset of largest gap */
++	unsigned char pad[sizeof(void *) - 2];
+ };
  
--	mt_init_flags(&tree, MT_FLAGS_ALLOC_RANGE);
--	check_erase_rebalance(&tree);
--	mtree_destroy(&tree);
-+	if (!MAPLE_32BIT) {
-+		mt_init_flags(&tree, MT_FLAGS_ALLOC_RANGE);
-+		check_erase_rebalance(&tree);
-+		mtree_destroy(&tree);
-+	}
+ /*
+diff --git a/lib/maple_tree.c b/lib/maple_tree.c
+index 0dda9b2e1401c..d5176522f8583 100644
+--- a/lib/maple_tree.c
++++ b/lib/maple_tree.c
+@@ -761,8 +761,10 @@ static inline void ma_set_meta(struct maple_node *mn, enum maple_type mt,
+ {
+ 	struct maple_metadata *meta = ma_meta(mn, mt);
  
- 	/* RCU testing */
- 	mt_init_flags(&tree, 0);
+-	meta->gap = offset;
+-	meta->end = end;
++	*meta = (struct maple_metadata) {
++		.gap = offset,
++		.end = end,
++	}; /* implicit clearing the padding */
+ }
+ 
+ /*
 -- 
 2.47.3
 
