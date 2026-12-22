@@ -1,71 +1,72 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1567C606A68B
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 04:22:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CE0CD606A68B
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 04:22:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzbNQMFy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yjrj1rNt
 Received: by kanga.kvack.org (Postfix)
-	id 777CE6B05B4; Mon, 21 Dec 2026 23:22:47 -0500 (EST)
+	id 94D4F6B05B5; Mon, 21 Dec 2026 23:22:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 74CB16B05B5; Mon, 21 Dec 2026 23:22:47 -0500 (EST)
+	id 9244B6B05B6; Mon, 21 Dec 2026 23:22:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5EF936B05B6; Mon, 21 Dec 2026 23:22:47 -0500 (EST)
+	id 860D86B05B7; Mon, 21 Dec 2026 23:22:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 387F96B05B4
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 23:22:47 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 8EF05801DE
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 04:22:46 +0000 (UTC)
-X-FDA: 85570323132.13.378268E
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf24.hostedemail.com (Postfix) with ESMTP id BAA69180012
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 04:22:44 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YzbNQMFy;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf24.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 678626B05B5
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 23:22:50 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id C780C1A01BE
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 04:22:49 +0000 (UTC)
+X-FDA: 85570323258.19.9BA316A
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 129CC8000C
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 04:22:47 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Yjrj1rNt;
+	spf=pass (imf02.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797913364;
-	b=tPnRS1Mg5qWso4h2/arC12H/i4gGoQNeFi+BSe3Ps5iVGqBgLcz6LCeaSvs9YbpAOcK9kQ
-	YyOpms8Nrgbk31jRVHEuKM4XcMyIS2b67e0sB818jCOXn8VG7IFAja6pzph2RQ1Ktg+vU3
-	4+/mliBUSAG3B/40PG8XG50D3f9LxqI=
+	t=1797913368;
+	b=wtlfiXdyp3SrkbjfQz7dmWINWLoLV+5gUmGV4fe0oKwOYPIVJi3c8U0kVpY1fKfqfEqg4i
+	tOcukIQgYQsBfjD5aZAPuyqJPZM8QNcPj23lhvreaNb4uC4GEqgAvcjYU1chwg/TPeoAGT
+	lChZiVU3OniIragso6OSLNhgABNguY8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797913364;
+	s=arc-20220608; t=1797913368;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Mn4ANb6XE7Jc6OSTfsj19Y2UD52Uja546chpHCEjGmE=;
-	b=fwoHritvDnAWv3SPZqnh+5SylR8C13XDyq4KoOAuag2qqNYA87nMqHg6Nhqru6eSXVZtWh
-	KfnCvPuhRSKSKNscE1TkaneGU7ph8d9PWub3xZWXfm3rbLHJU8yAuXORS0P8IM5bPFTVAL
-	EkJ0sSFMIjOQh9+vR7LM19cOXAZzoRM=
+	bh=DbuuOoS6LrRKTc40LJYNmsnvfGn+86ERrXwoAby9VOo=;
+	b=IVfKx/vQDUGay2O4EbSxRf2/InIN32vSnNVZ/gd07aLauyTwPz6SArcq1x3Hjy5I41hhyS
+	agIha3jLQ0OwiYfh+TtpumE/zc4pKOn5oMv1B0kRYDKK1UGowrEzqv2YmZh7YydbyXOIIb
+	oiT0MQApEVf+6liVMM3wJ0I/GOPO6YY=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YzbNQMFy;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf24.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Yjrj1rNt;
+	spf=pass (imf02.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 12D3544D98;
+	by tor.source.kernel.org (Postfix) with ESMTP id 93B1261177;
+	Tue, 22 Dec 2026 04:22:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D95E1F000DA;
 	Tue, 22 Dec 2026 04:22:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF9DB1F000E8;
-	Tue, 22 Dec 2026 04:22:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797913364;
-	bh=Mn4ANb6XE7Jc6OSTfsj19Y2UD52Uja546chpHCEjGmE=;
+	s=k20260515; t=1797913367;
+	bh=DbuuOoS6LrRKTc40LJYNmsnvfGn+86ERrXwoAby9VOo=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=YzbNQMFyZFavquO1JQxazFV2ow+K4huTsCDgz11Cyn82jMRk3rpscWIzohUdCwAXu
-	 x+69+b86qoiMEEbA5EOHrEvo2s1+itAa2eEmqBGQdRsfIM4UXbsJh11J7FWhOa0pve
-	 y8FvrNb3uhnvrdaPcjyTZyC+z7vdh3zScrBBQy6HYuWq0y5llrniFy55PajHFg5afd
-	 dYoW6xVLy1JqdFMvVd62Ur8QJaw2jirwBhqAWPcPxzZUju97paeU9tsDITl6f1qduR
-	 BgeHtvldY01atw3osGFUEE6yySiRLIh+dNz8PfSwaofUIcTgFHex4txLBOL/FsdZO2
-	 c6vWqcikcQYbQ==
+	b=Yjrj1rNt6eU4Ou8PuIJYakbmIsMnba0PfolZg+9W4hk4oZ15go2lOycaiWLGI8cdG
+	 Xm2CKY7beCYF3zYphLEVk4yzTDyE6FOE+Ko616nGKtR9Vxj6MSSxnpEWEosg0qnym3
+	 mhTOmspoboMzUlAy/Tt930nsTyyuIehutdKse7qeuLS/Ob5XF3S6L7Qu3/UdqvIKn3
+	 0lzweJeAfYoeylAdNRrNprGlX1Ss2y8Z9tiEMe0Hp8WX43EwfDPyE8x76EJDZqP/PZ
+	 E0BkOYR0+isMnmny8TiOrqKink7w/0cEToQWsAMPm85Fr+lOn0fIAy13ZRHv/erCrJ
+	 V99+u7osvmtCw==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v6 03/27] liveupdate: Export symbols needed by modules
+Subject: Re: [PATCH v6 04/27] vfio/pci: Register a file handler with Live
+ Update Orchestrator
 From: Pasha Tatashin <tatashin@kernel.org>
 To: Vipin Sharma <vipinsh@google.com>
 Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
@@ -85,40 +86,40 @@ Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
  skhawaja@google.com, vivek.kasireddy@intel.com, witu@nvidia.com, 
  yanjun.zhu@linux.dev, yi.l.liu@intel.com, 
  Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261102153656.1431701-4-vipinsh@google.com>
+In-Reply-To: <20261102153656.1431701-5-vipinsh@google.com>
 References: <20261102153656.1431701-1-vipinsh@google.com>
- <20261102153656.1431701-4-vipinsh@google.com>
+ <20261102153656.1431701-5-vipinsh@google.com>
 Date: Mon, 21 Dec 2026 23:22:25 -0500
-Message-Id: <179791334514.2593083.7814062695648240884.b4-review@b4>
+Message-Id: <179791334515.2593083.15374896852186317914.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=332; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=w3dJ5WlwJdTMb7tvYRw+7jRRGbsv8uWmi7bkp2rVgg8=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKfsIeA3ylwQa5Hkcg91YRXjo0eLVVz5QSCU1e
- nI9yIk884WJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCayn7CAAKCRC7dyhM23N6
- 3gWmEACIkPITJTGs+6m6rbBl7U/K5oVJ78hfLiIXb1YkZZEjgmv1cUDLBPW0c54V3dNuZVE/ogN
- EfjXnBA0EIEiYMecPMSleNsX8hv0gK5ACMiJswrM0EckkFei6p+VLWJO8HbPe7r1hdkPjI2KATY
- 19Qtc+/RTQvlIKKzvrNTJS01KCNCQZiUOry69zk2ry54bJnQUPn2M8gM64fyQy+2T6yNhMgmPmB
- cscC/AOYIA938Htm2Ir8mHDbwm8E8c33bvhrbqSWaEVQo8KQzgwPDVMraTkl1PfCIA8Z8PNEWUk
- hVvXXsgebCzfzJslHyqVMRIvlRKEDrQeRKRZorpd4IofOf4VU55ETH1Ugxr8XZvUStIXxNXXtLc
- K3LXAvUT31NzAscNlTI2Wos//iNno3MwOEbhOLOrvKUJ0Ed32ues95kYgvBPkoMRmYmQR+KYO18
- cuHo1QopeBLKAOYtZ97DR/jsyhw7otZwO3tjeCYMV0gSU8zFRERn+5nAdpW63pzsKlEW8+Xgedv
- TDKk/Of6h+3qc44d9jcH0ucSghgNBogqIXfNkZVFryEFXfYZaLtevtkMrndZy5n7Od/hr+WLW1Y
- 2NyzEMIIoUJyzLK4xLguzHCLYC+GpV0NGbN1tGuFJQIBkMfQyD8k00PY7BvL3eabqpyJ/L8PZ5y
- LqG7dh7yh7TeVrA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=568; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=2ATXtzZjv7Foc9D3a56W2DNA/xEpdtraDntsNanptlg=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKfsI6pqH7FQ2PchTUewBhx0ykMlrb8EvQJSdL
+ EPquV3FpqqJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCayn7CAAKCRC7dyhM23N6
+ 3vs8D/9b2C4mQIlm7f+svzjmNZuBdw0O0to2AlegvHgZp59MzrmLqCPbTNAXNec6KNyrO7PuFGm
+ KAN9zpQ15h1c90nX6DhBahU6WDxoOzrjVBMSZOq+ar+3XnhoYZ8kgQ2fT1XYHyWdzb8EVX6nkLj
+ 64pNZP0OWT/7XVZdQTnX28tlhiZGVNWyN1MNrfK0HHj1KqTJaZJ/D1+cNuEouP+tcZQYU1hZqsL
+ DsOK5Bbk/FSJPLSqizv6QH7CVfm/Wyjs0EqBr9myMpLiRs+dHkGuwVSiZOV0UVQOxpV8Jcm6r7O
+ dNmESmYRAROVKaL9/BL8UFHMFvdsZ8mStg/tko1gkpfdohfgqZbHB5MN4QWHHiFBJu+JihFhBwJ
+ 8ClpRf6ZjMVyaKYuK/r6qeqowseIwpW22TGHgJul1QnpzqipmrTOlwsbQJBS4C0e+xdzbB0XWsS
+ i/wyWTGCQpfbq8z4c4KCaRHcEP4MV+bO4zlQ4HaREzSZtH0SLFIGlpIIw4dgGBvJu8ICgKW2lBf
+ 9W739fowvbNh8kGx3u7shK6WWaMgh4PT1NLqA3a0kLo2TjPKEz2NDb9dkT8z78xhYHGxNZqJS3n
+ kLnTtrK6RLHTYM8EcAh3clkZjMDqto9cW72ho16Tub0Qms0I8H3BSgwK1zpZwD+iUkHriVhCobX
+ ZDslYLbU3e5iSBQ==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
-X-Rspamd-Queue-Id: BAA69180012
-X-Stat-Signature: uiq9qufnkh6rup7kmgbhsmnsc7rizsnr
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 129CC8000C
 X-Rspam-User:
+X-Stat-Signature: ezoygpatme34i7ouogtwccdntxa8qw7e
 X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797913364-294367
-X-HE-Meta: U2FsdGVkX1+7eAmenxArFtKvKKIOhWpxbVnPenJT3V0/DFb2QnunNOq/qngj90A8WuaINV9GyVvct2q0c3gUsqIPIAmW9C3mIQ1Gl0GLkcmtDvLGRxu33s8s41RIoBNKUDHM1LcJsyQiftx/dAdx+10+ZrMvVig4kd9B8qr3uZiJsbllpc4MsXerKV6Sz8rCLrTuW2obBBAsflAWCwXMakeW7fcjXkVlQgyXk01b4bwGR0f9Fl75mlf10czYX8vBKhL6Zx+YLZmwP5NCTPu4wg2jDuh60xnaOqIG6d03B1cykvv02m8+rfzEVV4Vb8x4UpjVWgy/C3QWOmcBfPg+bwdL+H5ArQJKSspbV/qWV3jnkPjq4x6uclmJr+GOLiQDZaaR+ViMnJyNWXpiqHiSfj2nVBHs9ozyF6zRX6Oyu79zTe4prTXcQ+iE40UQPo7CBSYJ1FNqDTbU2TMdJoEmHEXSNpQ8IZpNhXoy7M8wcJir3vLPNFtv/AA/fIhEqrxpsAyzDFr6GdNxlx5ResplRwcm6g+/sk3y269KXDzFqE8urcHImZqYiQWOXlqkO7nZeepV79Tpi0juXYA9aToRjFBMOWsYYW7VGrgJ6lmKhQfn8qAuC0E3ckBDQwUFX/K3QF7jNGID/vGM5MIvwn0IjYz4mOiZCtkoDvmYjwBdcRYvV90FZzgs8TbptX24KkA6oBCjonQdbpb6eqNvl27IEpQGlCYErKMHMo+vsacTjr8aXevkmU8Z7zwxR+T+8kLEJicvcdnNqMJX95IJ5I0R61ZBDTNdh6cbSHTxQYntDfUbSkUB/lO6lqV3kLZSw0ykwJKogNPnEtlqBTcXracTib60v40SpyB4FzSC7vY6aWbhVTb5EouRHkRaqpNg+aLhzAt/6dpCkY3Eq3GYC7bN78vyIl2/dPW0mbi3jS9Hospmca4u0q/xNwQ9/Qdx4wxyukIUPct7caREMgzmYUW
- E/rVzoka
- M+7tDHrk+NR/rmk2rCD41k6rcem3RxrENR+bFIwbGf7l4bQV5CEsu7GkO4AQ37cCjx315DeaBPMZ9WDkspHI9eOv07wUBefo7aDMUzfa5+j5U7XelbaadAfpOmMg9/6383cnKtH0ANltURY/+eV/kbM+WZ8BuW09YZGVmtB8XG/Nx0rOlvNWbdVVe4bO8b57E+1t3Yg35Xo0bAhW791yJFsT0qX0XQnmHOZ2BcjQZ8ih13skLBCSN33qRPxwplHhEGxwzKoVmozAsS3D27xoiEEp71UKD+sDK3OmKxAM9ea1ZtfmHyDqTGbxQ15rzCr17DVHIlB/ZMXB7lHnzmW2PAY4BwQnyWlqSVQvNl/xjXbc6TbwWaKuiWQypzvVtWk16aB/ANOgNlULbpmEgKDzWJ3aHEkaWsDSKc5U4n7CmnU5KwXi6NNxII2vIecrpXgklda270TkIrrZT5jktWa8vvekEC4DOIKa+d+rRiNInFMcaQsg=
+X-HE-Tag: 1797913367-797750
+X-HE-Meta: U2FsdGVkX19I+qMBz9nE99BRDs8Iiqt9UuY6kgBW1RcauvtKnKckmNogsCDcP7wax9Eji8mcZ6QL7VDeBb0WIpzsRI4/uFhfIeqCgstTQOCNvy3cw6u06BOWuuo+y76tC6E4OV15B/3dsxv/6QTp0xwIcDRBx2L3v7sUNxNbIfrF0EsUgU4K4Ewi4VmEevz9FjQYim8PYyCPRs6N34jJq/tnvq914DBFsqfYLVJ60sutgn/ddpOydo7OI7IFZHAQv/xluu01e3Dqy8ZMsg5OJAb/MEJYbKacHeSdKAGHnfyicpOkFZsjwakupzB63DtHfxnBfvH67xA0/fedYG47BiP5qC0VOiqPAnQ/gdUVr17/9PTB7ZpXf9q6W3V96LEjh2kswecLvSSzV7wJ0xWcbMLhyA3iFRGDNrsU67CoZ0QLkPo3R9Kc1nuBpDC26LIgCaRZv8DN5LY0Nw5rR3v6nMh3HPv3BK2daBT/utQYZ0/UXrKZf7sAcz1Bxz6emG6yxlJ+U6635M+reZZBtkUSHtTjctSIrJHkhQpzlSWJDGqXPeKZ8wLRgCOTgEijvD1JT06ZlgvIfM6Hd9LjgL2j5rmDGJF8GwCQsf2rjJgJ5+k/apxIW+t5/rB5ZyTTrriOCWDy5sVChEI8RlzQLdWjQy4IqwJXSh1a7ZTJGvvGyNKZLu5uYEXyj6nQix7a04H0woN9T4BkL9e9jyv1sUwSbp1Kw0DvOqF/qa53HsGctR+DuHxmQwjOzT2ink6vQUiSUKsZE5zGBxBLV5KbbUsQe1JLqaGyiCehUZ4eOGhWUMiVlFWZ93pmxOn8/11QcbL6eUNT1cjtGXrLfG9MOCtlhK+p5wRi4iKuEx5MM12cydfbt9txpZFDOfha3u6oMYZtvcgkBnD3UMr6OzhNJ8DVJLwxNdknbFeHe4V+MDb2lrtntlXL1/gcvQRi4mqYEDfBnL66fhulP82s+wdX5gi
+ wPsfFXWj
+ bbW+dH8XqWJjlILdrR6xZYsVp5Nfb5RdKzuBrTTfDsQ1v3AxlR+otFEQPa7cIumrnHNL9PxLnqVaeU8e3Jc2rB6dBpih1C9aoZlRYJE4gGXtSVbitWq8Kl6YokoLJOlnzIzNopySvieSet5ZU3d1ppKKE7X8DmQl+dkbycCs9y9rm7Ww/wfTArdGWZ6ZSCks5fub9w5d0b4WP4YjOw7g2yk3q6dhIENT4jXKnnIZfe7ld+jcHZxI5EquzyI2iIrcaKH0Nxp/W8ODZpqdzPWn+3GfoTXwYmdFH33IaV3z6idU76YYuYlgbWYPQoKnqrAClfBSgOkshaMghQkqTaoqLGFzxInk2jXrn57hREpS2RtQyuZJb7lgnn559a98/oUWAld2ls3QjfER1HAsi/43+Qs3AkelhE447+kH8clfzGNKYumiLcjN/hDPSdUI2U6YFSB+eXrB8Dh37ceEc+iM+4FyBCGkWTGoPchuevkKOHG0kWgY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,10 +128,16 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 02 Nov 2026 07:36:32 -0800, Vipin Sharma <vipinsh@google.com> wrote:
-> Export liveupdate_register_file_handler() and
-> liveupdate_unregister_file_handler(). All of these will be used by
-> vfio-pci in a subsequent commit, which can be built as a module.
+On Mon, 02 Nov 2026 07:36:33 -0800, Vipin Sharma <vipinsh@google.com> wrote:
+> Register a live update file handler for vfio-pci device files. Add stub
+> implementations of all required callbacks so that registration does not
+> fail. Register it with both live update framework and PCI subsystem.
+> 
+> This file handler will be extended in subsequent commits to enable a
+> device bound to vfio-pci to run without interruption while the host is
+> going through a kexec Live Update.
+> 
+> [...]
 
 Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 
