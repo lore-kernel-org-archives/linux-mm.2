@@ -1,131 +1,132 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1453F606A334
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 02:21:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9DEEE606A31A
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 02:32:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=AXMBxYdT
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y2t/H2nb
 Received: by kanga.kvack.org (Postfix)
-	id 287FE6B05B2; Mon, 21 Dec 2026 21:21:08 -0500 (EST)
+	id 5FDE66B05B0; Mon, 21 Dec 2026 21:32:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 238B76B05B3; Mon, 21 Dec 2026 21:21:08 -0500 (EST)
+	id 5D55E6B05B1; Mon, 21 Dec 2026 21:32:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 127216B05B4; Mon, 21 Dec 2026 21:21:08 -0500 (EST)
+	id 4C59C6B05B2; Mon, 21 Dec 2026 21:32:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id DC78A6B05B2
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:21:07 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 639F01A014E
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 02:21:07 +0000 (UTC)
-X-FDA: 85570016574.25.8C047D6
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 300136B05B0
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:32:52 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id A39EEA9B47
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 02:32:51 +0000 (UTC)
+X-FDA: 85570046142.21.4A3778D
 Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	by imf10.hostedemail.com (Postfix) with ESMTP id B743BC0004
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 02:21:04 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=AXMBxYdT;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf10.hostedemail.com: domain of sunjunchao@bytedance.com designates 209.85.216.52 as permitted sender) smtp.mailfrom=sunjunchao@bytedance.com
+	by imf22.hostedemail.com (Postfix) with ESMTP id C5A01C0009
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 02:32:49 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="Y2t/H2nb";
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf22.hostedemail.com: domain of lianux.mm@gmail.com designates 209.85.216.52 as permitted sender) smtp.mailfrom=lianux.mm@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797906065;
-	b=sLH/hLXrYLDUsAQL8Qu8JE6lkQ7rWg3u7bSmYE89a6XxAkOylS6O/ePMXLgSNKZ1kaLo6E
-	fnlodg2WVwEKOqEC/Vg+hYjtMJr+v7FpVvXSfg4DArL7EbiLFYuwYimthqc0HwPMGFQQNQ
-	KSYBImRe7jDix2a+GTUtcoz29OK5nIk=
+	t=1797906769;
+	b=zUVryfoxKKs0SwutSVHCPCyZkcXow/QTpKsw+AsZBjl0NbBzStucXqF2/YV87RU8Wdw3sI
+	pMU6o8VRfCpXNMNhQho5ckEvaxMq4LwZDt8nye532nLWetH/UwSoRE8lQgkWBC6cbqFAa4
+	gpJYIzFg6v8nR+A5owgJyfSSsLMKQI0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797906065;
+	s=arc-20220608; t=1797906769;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=RZt25VOY1xKxDDU9EYT0bv8Op462U1B9FWYGtjugKNQ=;
-	b=QXIK7xDS5q2eFOAPelyx1FIXxnWyuInUEtqdiAM43tvCJ9uvfPtPEKiUaszvlYmw35eEHU
-	fCImItIhDhPPJtC4KGT4b1iRG42RFs2hLNsBgIPnZuv29AU1AHUfSka5ssWZBQM5agY9t2
-	AQ2Z5lVBZkZY4gOLpXkxQg6IaXX/vOo=
+	bh=LB/I02+pFM5Lfs8XzhRD+FOQW0IGnvDIhFZ6Y+OdDdI=;
+	b=AD9aEu6BMl7ev7ToBlHDAI7kTUtByg40cbKClOY3EsXsyDEAf0iLs6ndTA1xbz38201yl5
+	BwNwNiU0pQBuXmMigMjD0x6F9Cp2+EqBNwxX+8E1oNWDwL7wZZYIH5OEwbML+tgZua59bd
+	SgghrT5OaRm61vNVW97rEGYlqnCuy/w=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=AXMBxYdT;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf10.hostedemail.com: domain of sunjunchao@bytedance.com designates 209.85.216.52 as permitted sender) smtp.mailfrom=sunjunchao@bytedance.com
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b9619b0d0bso119152a91.2
-        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:21:04 -0800 (PST)
+	imf22.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="Y2t/H2nb";
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf22.hostedemail.com: domain of lianux.mm@gmail.com designates 209.85.216.52 as permitted sender) smtp.mailfrom=lianux.mm@gmail.com
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b43d30822fso127951a91.3
+        for <linux-mm@kvack.org>; Mon, 21 Dec 2026 18:32:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797906063; x=1798510863; darn=kvack.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=RZt25VOY1xKxDDU9EYT0bv8Op462U1B9FWYGtjugKNQ=;
-        b=AXMBxYdTsk+EC7EJ0emJQPL+uX5YZgsB5Ye3Kk7KSbWk91+NvZFj+S3W+eKa553wWk
-         B2Cogu+cpaS3zE2WpsvgCrnNG7hqdaXOY0jFcH3740XQRV5spLn625YkAzcSeO27Ro3f
-         sihqTEjiYcc56K53sXjMDfRjkD7x47zPc61Om/w3U7JdkuPPIVSCsZcLu/O4SIHOmC2e
-         NaGJxNQ/yhndMXFY6uuL7Hl3e1Adr07r724yUecyG85jjn98BMRvGoiUwGuosXV8leq1
-         GSR230xNR+GcLOaJddXHU8FKOjmETphbQQ5m5UMSc90oi8cCApB2IVJ+Lh3CFeVwLByU
-         fCRw==
+        d=gmail.com; s=20260707; t=1797906769; x=1798511569; darn=kvack.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LB/I02+pFM5Lfs8XzhRD+FOQW0IGnvDIhFZ6Y+OdDdI=;
+        b=Y2t/H2nbCJrH/OxxfS7fcPv9VJOZsTJFaepVU1nLVVbMVvIrVsaJizpiFbBOBMoTPx
+         9xLmoa9q2P9CBQSliS+ubPp7hokkk7PwRA2nxm8HMt6R9Mb+GSzch5C+ADcUzVORYrzw
+         LMpEIZO1SnfKBzTxPOJzAMgSJgJxDqQpO1qx4JdwVXOhA4rxeFG+XaJGYFDwX592YIZs
+         bUWAlIcAb/SGV0GbeqiEblaAXEDKJXEbBPg6jNr/5NF0DS318LbXg1vjitQAif7B+aq0
+         f5n0Sk97XYolKYzX7Sk8S3/yNTIsmGXN8iMO4IMChysc8oRUSFrZXsqzJi9JodkV3SLF
+         AZiw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797906063; x=1798510863;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+        d=1e100.net; s=20260707; t=1797906769; x=1798511569;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RZt25VOY1xKxDDU9EYT0bv8Op462U1B9FWYGtjugKNQ=;
-        b=Biz/AYrmESyCzjieCMPKjvBiffnMbMhQJlLO25QyfUdHnj52/gJNLbYkTzmRI8DxuR
-         X6YNeE6wGvmn6ZNmSN8oBbWoFlVD+McSO8Pi4C+VjnuErFzlc5BGxThiEbWWWKksa6UO
-         KOx2nrlP3knwzzVACRgWJqSY0okTRWT06X/jde2tRUHxIBxsrjk95PhfUyN1PNm8Of2i
-         xxJLdRMHjYAch/Q1/61Z41vOe2rqoV9hOo616W8TNqzxW1grOCSwT7xWXCMH+arSC39f
-         FPhtYhUmk0Zb5wQ1AdTbRy+20dcKC62eNjN7NvAexlBKbvVQJqdSoI1vgUJ9/mpkQEVz
-         DFiA==
-X-Forwarded-Encrypted: i=1; AL+hErHSg/CPNkK42SQ1EWsB/YsENgxQh2DrxM7gbTLqMjq5CTFZn4P6IKOENirYn9vqNg2SwAqa5YzqYw==@kvack.org
-X-Gm-Message-State: AB4q+uGTpwkZbOpRMq1t78Q3BozGVtgG9Ct2yZJIrEq6LW5ogShGusIv
-	fmguq32pBUESxVGgs+JAE+kMwC03/6gbTZaIracRbl13JJm2QwsIVNvKRGIJHyU5JrQ=
-X-Gm-Gg: AZFdTZfzUdGUESDHISG+pS50nwZH+AqjwKf8TNpvVIr4nGSba0wu6VW5Qq5cw6DQG7i
-	mrDcGQ+RgsA8YTLf8vNpXdhbqX6TKQl4qcn2ITUBBAwvvBOso7gjZ+i8gh2ykpJNDVebkfhqTsP
-	sAOA1evcpe4DEZ6MrvgEiijx1jx0jhLFrIeciMkzMCg37uSbNUyCgP456EraGhpVPmITOLzUkS7
-	uNl6aih8QB6npv2zBkk4d8tChQ7HZRHHthnSBk2tySxrJmS3as52Ns5TJJQZ4pV/43qj+7svG41
-	PBywCZRBTWx546Bo7ut1THrAXwthYaHDqfuXJr/ERYLPh9yPL7WyCcZR2DI/k6d14+Rrp778aed
-	2mLMrWtY0ZMJPtNyioa0cbsL1J4Yj3a1lQWVWVAHXtbsQIIlrHSxKD8uiqWpxnLJkiJbWJixzZI
-	8PnKEybbOWiv1KEtw96K/cnxoXjsguefUCA7yNE6WWtLOgef7CHJ1tgMfPbP1VpZhLYlQsoUCfv
-	PMzS7viXJnOuAxgFct2QE1grSf38IF7EzXZhJdDSfd0pLERiWk05NzW9df5M0j3fML0gTFD8A5o
-	4jVdUgsKb0/pxGxjKkNT+TK9Lj+eJxR1YFkAkRWk5SeWc/CTuXicZ4BHnHqlnsz5LLDDqABYwe4
-	sXXPA2HPRJmDPgVfSGw==
-X-Received: by 2002:a17:90b:1847:b0:3bb:6693:8b6d with SMTP id 98e67ed59e1d1-3bbbbbca703mr540683a91.61.1797906063207;
-        Mon, 21 Dec 2026 18:21:03 -0800 (PST)
-Received: from [100.81.23.93] ([61.213.176.55])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b08d8900sm14052872a91.11.2026.12.21.18.20.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 18:21:02 -0800 (PST)
-Message-ID: <b6247df1-2781-458d-9324-73ace59f25f8@bytedance.com>
-Date: Tue, 22 Dec 2026 10:20:58 +0800
+        bh=LB/I02+pFM5Lfs8XzhRD+FOQW0IGnvDIhFZ6Y+OdDdI=;
+        b=gDz99BRk2WYuutC5E8bkdFrF1RR22H2r9oh1OWg12VSKWQdDHLUtsKojr2JBM+ePaC
+         tg4s51cFVtqLXb4nGBCRuoOUDiGes0zv35+yJEP3I9MtESpUbkZDeEO+KPLf5+ugNy3O
+         nsPiO/ctyvyH4I7X2LX7vYK7Uc7EdCoRbp7fZhXh3HALBnTDiZAqVrhe8HBezhNOgKkd
+         znIxB6pAnxURszMFZejc6Kuqu4M1Wn9nFq0g/I0T5gGoCaM6L0Y8E00FzXg29ZOLF3/M
+         uN3ExX4FDd/F9m57xcWa68B1+nHBhZockqrWArz0TuYzY9vZii5sUZkywqjfyWUacDMD
+         Ktgg==
+X-Forwarded-Encrypted: i=1; AL+hErGIdlzcBTcz/8KiVMeIr65JUCY5gWcftUAzjghF4ZtnePTly5/RiT7XV/AORc1o0EUk6KAvYC0A7w==@kvack.org
+X-Gm-Message-State: AB4q+uHuI7qbz757bRFDEfpTvMzm3QI0VH+kDO2q4ISYzCAzWzvhu7Yt
+	+biMC5dRxf8yO730hovw1nBt/t+DnuXpKOFCgHcw+HU97D+32c6Hb551
+X-Gm-Gg: AZFdTZfxVG0LpF6IeRjehRCt3txqz9HM1SCBuLpf/y48Vbyy91C0OeYNVZnJ3PYtDUg
+	Ai+cL8LBJevhAB5pAbIlO7Iv6T9YypeD/ou+3kbq81LXZwOJX50K0q9QxRA8gJ0tBIwRcyHzDYo
+	IVybcT65EhIA3PwCe5B+YbXMvqvY7gDL6biLrJz1vd/TrR3VLXygkBioJhzOnr9Zz53gCfod2jW
+	Lu8M3eb+fX7L16J1W2hPvHLnFhtb3PpVmg4h16MW5qjL0/JEVwQ4EMpQUs1GC1xtK852LMbkmbQ
+	S7XnTK8N5zQ1XMrf5Nq5EsPKJHuYRiAdj2f0Buppn2hmmgZW14Cs2J1AcHXjuRs+I6LrLwU8/fa
+	877WBcUtwQG23x1iSnu8A/IU5siuYiYP1UToVD7t3Jo8n98fnIAg0L6E+N1483E/TwzvZtn2qyX
+	uQJx6QKe2jgohp/mM/FBINYdI2v2dnuwlDS/iJQ2WDFGVTgXLJRKGrrll61IAnyghksDCY/gD7V
+	+z81vrnnFwDlW6+ocAT6yJRBezrvczJltv4M5we5kJ7j+h8FnoVGas3BCy0OsciiLpiof745S8P
+	dhhQwWGXHd0R57VVfKqNEsOBJZWiGaP/Fv4hQmEXkSBy+o2m7jXfJDAZGx0oKve5Nc2kdKsYo2t
+	y0FV6eUk=
+X-Received: by 2002:a17:90b:510c:b0:3ae:6fda:78b1 with SMTP id 98e67ed59e1d1-3bbbb7d2593mr650322a91.43.1797906768428;
+        Mon, 21 Dec 2026 18:32:48 -0800 (PST)
+Received: from HFGF46V04Q.bytedance.net ([203.208.189.14])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98939a3casm9480473a91.0.2026.12.21.18.32.43
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 21 Dec 2026 18:32:47 -0800 (PST)
+From: Lian Wang <lianux.mm@gmail.com>
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Minchan Kim <minchan@kernel.org>,
+	Hongfeng Chen <hongfengchen@xiaomi.com>,
+	Hongfeng Chen <chenhongfeng0212@gmail.com>,
+	Barry Song <baohua@kernel.org>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 09/10] mm: zsmalloc: batch size class locking when freeing
+Date: Tue, 22 Dec 2026 10:32:12 +0800
+Message-ID: <20261222023229.57936-2-lianux.mm@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <CAO9r8zM8N2mNL3kZnATcUSKhGbbOhFn2SAs=2tA5i+p4TKd8Cg@mail.gmail.com>
+References: <20261211163954.2782889-1-yosry@kernel.org> <20261211163954.2782889-10-yosry@kernel.org> <ayIjmOQFqxfKdU8x@google.com> <20261217114002.82045-1-lianux.mm@gmail.com> <20261219080037.83640-1-lianux.mm@gmail.com> <20261219103917.15356-1-lianux.mm@gmail.com> <CAO9r8zM8N2mNL3kZnATcUSKhGbbOhFn2SAs=2tA5i+p4TKd8Cg@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: migrate: avoid blocking on folio_lock() for writeback
- in MIGRATE_SYNC_LIGHT
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Zi Yan <ziy@nvidia.com>, Matthew Wilcox <willy@infradead.org>,
- Douglas Anderson <dianders@chromium.org>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Alistair Popple <apopple@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>,
- Matthew Brost <matthew.brost@intel.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-References: <20261220131526.3409794-1-sunjunchao@bytedance.com>
- <e4539b3c-bd18-4b8b-ad3a-0df5783aee58@kernel.org>
-From: Julian Sun <sunjunchao@bytedance.com>
-In-Reply-To: <e4539b3c-bd18-4b8b-ad3a-0df5783aee58@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 9tuuyjajscy69gnx4mwbjjp537nbtyef
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: wtugtwm4wx345znccfxmb9twrjiax5s3
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: B743BC0004
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797906064-762631
-X-HE-Meta: U2FsdGVkX18cdl6hXAa3jxn7Rvsl9B4T708ZqP1tansMU8eeCCmfFaM66KXybdv3l11rJAuPSAGMMYmMtnP9HieQnLxjaTVC1WeN+v3bnBXW/+8oGmE8BGLb32U9BjHrFkpXyk2owSmupglMB95dsgyKJN0YOSZ5WtqEKvLymroUBePFha62WPGOwEllrsAn+qrZ0Q9Ag5rxd3FwYO9b5OVpkoPK/jiLkPf20/fKR4GEiC+FEhujhHnmQg74qYZYRPpL9rwckBSGwuK9hLxtLqjiuzNoyEVWw8UuYQrY60vO3VKOd26KIYd7QOazkBN9s9RIpjeVvCj72LzTg819K4KpctMzclRymmndyEf9GILjQFNXmTL4C4tUESnLNmbV3xFnl9gys9rfyy1CPoEy9FzwIPjMjueGCJVhPkKxWdglF47CgG4RwvnfhPX9fAX7aDftl8itOjlZSJkDBwJ65Og/XTjtoqr3rQHjkCaxMVPMgAmsXGaFlSZyyHSrIKYGnR5jgttnTMSqbLJUOVCoZ3IuE4KrscMMtuWz3Hd/MQwQykUZZCUfoeQbgXkyrkuvC7OzKBGoERFIM3NE7BjKvqgZG8dWAEbEITN5/CXe3gv5c7NZFOJhVWILjGFyAX2pjm2XZFkWVFuXtDUWLE0wT8g/sFOV2RHiuL5peWsxoeSv5F46fAmuFlTltlLF0TyZDclpcbqllXywzW13Zn1RUfAsNUyiUJkojN5y9WrsVWHcaBvNEDFX0PU04G9xoUJBR6yRS1kOBs/sGpGGsKHVMCExC/4WbQUaG1t6KiW7pwjUZiocJxEXQHWZgfGR6KULAzqRDZW0ajKzluian2lomRSezFGSz9aJDEQ8C+e03TswwUrhiH7Xuy0OTaU2yDWGb0WmtWJSs+9XX/rjhCTsiOAmgzNxdZIT2s0mPIpNA1AwP+ZCIBN4sOQ/M9c61wP0I41eASyw+Bmuj2L7YAa
- n4vS9Thl
- TzqMLoV7cW/8Y7/N4vEYolSBtSzrsWnGRDfPUUv4ik6T2jpWSEbmT7ItL+pIaPJU/F4rCDe8k0xpaINc0ihVuX7JbUWKbno0BytbagRwIiOIYDabi3tZgRwtY5GJirjK0K9Zxsuen7CwRXcZRRGk7HAc8IhRq7JwRGivrO712s/keKYNuHH9WyM3PJ6LPWO+TqZvvV/n1UZFaB8Tss1XhFmwT2C2B4/SZ0Z4SfLeNxfL6Erja9aHE8bS/GbS/ANvMI5QQmvUo1gtfu0ScZ9QSNLTJlB475Pq2UTGQsN2gcjTEK6ksnBrPZL2ZItMRvHDrK66woKmZNv5cazjXygNHWx1DJQEx9xtZjWNu6wsrB6I67Tv446Tljo78Mj2v6KZOzFvHpQkzyyTBAy3lNRndJJ36xMYLdMJzNOVdGFp5XCTQeEvNos+2wAfj8JJP42tADWeIgzA5Zpj/AqB7m73srC0B2A/KqLW0qYjV3at2FJGvBMICRRVpylFTY/RLr6CXOJvP41hLjzHBqdeArltkFOP1hAH7xETwM0jQcSiA4XVEA0ZSADuuFMBIkG/sOc8z8KT9ZKm9S1IHxA7idg80073PKwH7M0YjIzNbwk6QiDyYNWiy8mctXd0+Z1CU5A1/pB9XVT+S4joHz14ISAXm692gX3yQZ/0F46hOlYQsllzjzvn0v7Cno5MoEHjxxQQ+6Nn6fdl8Ody46DLvKARzRxj0up90/0Ex1P13
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: C5A01C0009
+X-HE-Tag: 1797906769-601712
+X-HE-Meta: U2FsdGVkX1/21PT4PWj3AXgr2PCbK4OzaGaFA1gX1a7acukxo20bG/ctrZDCEJ0wiBkTuj7fXwGpi2b20ZudKFNqPFQeP97r9z5C5Ji92BZ/6EbSyIJ3ZVzXo+qmZwsHpFawM2+gHh0i7wT0PwMgWW80QSE6VHpU8RBCg14jLtlXc60Gtb/Y+aU8pmnLEw2BYPTUaDAZyuObHNoMAf2r3TPxAwQf/N/833kBwtSx/cthA9f4kHTwLal9NjrfJQuVrra7StfpsGLX+vUvxCMBSrwa48qcGsa660aQCTCo6Lhr63gGrSq40+i16qw18DuDOimYgp5UZ4SrBV75S8qYTo556LJBAVhBz+Cxj3ROmZeG0hOinJ6LWRB1uN5yhmBhOBoy+1og2etoKH5BFOhCIBudoM45Tr562DSEcGR7U8N/q2ArmpQrqnUW0GRDy79/pq2yR83ro8Nz+jRayDpmBPhyiZRV1LPM0gM5/LZg0ypm/2qhXa9amadyEOOgc5aDEtShIOro6lwqykcnGR2fJKNEBQxP55nlS+knFM4Y04L3xK5WGZyEwGf3BFg2F4o9n2H5JG/eW7rp4EKVrzpG/mRVYeRajUGPer+HxUXmrI+n6C2Ep3irRaeBZljypO1ABdlok+GVdJ7pg1+7oCBUppCEdthCMUXww8qhitdXmYoh0TAiy+By4/H8y6ukEO84Nznl/GVLX/r4xB7tgLuya5EzdK8IZeTvaZH2bwFoQmyRf1Kcb+Ie7iErKCpTFh0zmLNiwfW7aznx0fxCATEs5oHHIw3Cv5hJ0iOlNYLGChMB2+D9xDPdKfV0qotvYkwMWhZkRAAGkZvUN1sa3UFRb1htFmGSPl/Jv3s/YE3a48do8G+/T0lS6Cz3Db6w6EpG7nUujqKXA6EraARkLI+QTDXs1VGJWXGGC5OLJbbjvNRlrdn4rXX9y5b8GImAInbZnTH1/cfWhCRzrusLSlB
+ FP/xeDmW
+ EjQ4sEqTR1nLnLwbGCJu8sjckwnGTXE/IDaUYVJPn96dpf8Tlqr2SvNgt6Rx4uMCINpPlFECZ/paIx+fzJWhvmEP2Bw4xbFXU7Gs/EB+KDWZnvltTjut6POmPQBXnuSTUlRL5lSv+OwlVQM43czj0YVBYL8bo/td4a6fj5iQUY9Gn/nv0P2vKzpisbZkFafOSBbyOR1QXGTyndWe+uHMSEMO+XHRhMtsDcbpjn9SZUW0tYHPC5N4an9C2qYOHRDlxGiwuz+CpdoFkJ21aPnKlSHBZ2suLmaRGUFx+jOgRUcvmqg7VkHpZWdzelWDKQdRLKVZdMv+Lacwzcn4TgE/QSHPmayUdCgSBeeF62gGhRLpoev4S1JFMjNRe2zCcco+arEvZ2u8RpXO7wJ/NLSTpHEFNfNtP7Q1aej4bbSqLwwqW0LvQiKojSsFRoqDmt57B41gXG9aQQFz4Qb8V0JUetZtwvuu+gBXQgAfLR5jjfbf9/rUgrPiUtU3S+qY01v/L8ZXV+B/y10ZRuFXfQLOQCaRVHWhDjTMtAIghnR+BJvI3eKKAPlCiW9q8GlwE+y+rl2o7JvYai/8WrV2genQQ+VOjIo9shqYqnWjbANNhowxHu8uCEmI9sQ0yKaYQanFa6oCMNgU8sUZEUInvZaCsieC5v996cp02y8wG
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -134,30 +135,140 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/22/26 2:27 AM, David Hildenbrand (Arm) wrote:
-> On 12/20/26 14:15, Julian Sun wrote:
->> Commit 4bb6dc79d987 ("migrate_pages: avoid blocking for IO in
->> MIGRATE_SYNC_LIGHT") stopped MIGRATE_SYNC_LIGHT from blocking in
->> folio_lock(src) on !uptodate folios during read I/O, but it does not
->> check folio_test_writeback(src).
->>
->> In migrate_folio_unmap(), when folio_trylock(src) fails in
->> MIGRATE_SYNC_LIGHT mode, the caller can still block in folio_lock(src)
->> on a folio undergoing writeback, only to immediately return -EBUSY a few
->> lines later once the lock is acquired because MIGRATE_SYNC_LIGHT does
->> not wait for writeback.
->>
->> Check folio_test_writeback(src) before calling folio_lock(src) in
->> MIGRATE_SYNC_LIGHT mode and return -EBUSY right away.
-> 
-> This is clearly something for after the holiday season [1].
-> 
-> [1] https://lore.kernel.org/all/78c81b25-b867-4825-babe-329090390415@kernel.org/
-> 
-Got it, thanks! I will hold off and send v2 after the holidays.
-Happy holidays!
+Hi Yosry,
+
+On Mon, Dec 21, 2026 at 12:35:21PM -0800, Yosry Ahmed wrote:
+> I don't understand what Gaps allowed means? I thought it meant
+> batching class->lock acquisitions from non-consecutive slots (i.e. via
+> sorting), but the previous email has different figures for the sorting
+> for whether gaps are allowed or not.
+
+Sorry for the confusion. I was referring to gaps in swap offsets
+when forming a batch.
+
+IMHO, it helps to separate how we form a batch from how we group
+objects by size class within that batch. Please correct me if I'm
+missing something here.
+
+For example, suppose we free the following slots from the same
+zram device within one swapcache_free_entries() call:
+
+    Swap offset       100   101   108   109
+    Size class          A     B     B     A
+
+If we require consecutive swap offsets, we get two batches,
+[A B] and [B A]. Sorting within each batch still leaves us
+with four class lock acquisitions in total.
+
+If we allow gaps in swap offsets, we can collect all four
+objects into a single batch, [A B B A].
+
+    Merge adjacent objects     [A] [B B] [A]    3 acquisitions
+    Sort by size class         [A A] [B B]      2 acquisitions
+
+So even without sorting, allowing gaps can give us additional
+opportunities to batch class lock acquisitions.
+
+In our production trace, only 0.60% of objects were in full
+32-object batches when requiring consecutive swap offsets,
+compared with 26.26% when allowing gaps.
+
+> What is the tradeoff? How much time do we save from avoiding the lock
+> acquisition? I guess it's more nuanced because contention reduction
+> has effects across different threads while the sorting is just local.
+
+Agreed. The 84 ns figure is the estimated sorting cost per
+additional lock acquisition avoided, based on the userspace
+replay. I haven't isolated the time saved per acquisition yet.
+
+For the 2.34 million objects in our higher concurrency production
+trace, allowing gaps gave us the following estimates:
+
+                              Adjacent merging    Sorting
+Fewer lock acquisitions
+compared with freeing singly            20.8%       47.5%
+Grouping CPU time per object          2.27 ns    24.62 ns
+
+Sorting would avoid another 623,722 lock acquisitions compared
+with adjacent merging, at an additional CPU cost of about
+22.46 ns per object in the userspace replay.
+
+Over the weekend I also implemented a local zram prototype
+using ideas from both your series and Hongfeng's, and tested
+it on bare metal with four zram devices and 32 workers.
+
+I replayed the swap-in and swap-out rates observed in our
+production sandbox workload using memfd and MADV_PAGEOUT.
+Each run lasted 60 seconds, with about 18 GiB swapped out and
+7.3 GiB read back.
+
+                         System CPU   Pageout P99   Refault P99
+Original                   102.74 s       7.12 ms       2.43 ms
+Collect and free singly    106.31 s       7.62 ms       2.42 ms
+Merge adjacent classes     101.55 s       6.99 ms       2.40 ms
+Sort by class              105.61 s       7.51 ms       2.45 ms
+
+System CPU is summed across workers. The latency figures are
+per 1 MiB operation. This was one run per configuration. The
+replay approximates the production traffic rates, but doesn't
+reproduce the exact sequence of size classes or reclaim decisions.
+
+I also ran separate burst tests with 2 GiB of mixed pages.
+Here are the median changes over four runs when adding sorting
+on top of adjacent merging:
+
+                         Refault       Discard
+Throughput                -0.53%        -0.22%
+System CPU                +0.37%        +0.19%
+P99 latency               +0.77%        +7.55%
+
+> We were looking for numbers from production workloads. If
+> sorting+batching is a net positive for most workloads, then we
+> probably want it?
+
+So far I haven't seen a net benefit from sorting in these tests,
+despite the reduction in lock acquisitions. In separate tracing
+runs I didn't observe class->lock slowpath hits in the batched
+free path either.
+
+That said, our production sandbox workload can put a lot of
+concurrent pressure on zram, and I don't think we've exercised
+that level of contention sufficiently yet.
+
+I'll repeat these measurements at higher concurrency, comparing
+individual frees, adjacent merging and sorting, and measure
+class lock contention alongside throughput, CPU time and tail
+latency.
+
+I'm particularly interested in whether the tradeoff changes
+once the class locks become heavily contended, given the
+potential benefit to other threads that you mentioned.
+
+> The plan is basically to merge both (and separating the zswap-only
+> changes). I would coordinate with Hongfeng to make sure the work is
+> not redundant.
+
+That sounds great!
+
+I've looked at Hongfeng's series. My understanding is that it
+passes a contiguous range of freed swap slots to zram, while
+your patch groups handles by size class within a batch already
+passed to zsmalloc.
+
+I was wondering whether there is also an opportunity to batch
+frees across non-consecutive ranges from the same pool when
+the caller already has those entries available. Does that
+make sense to you?
+
+I'll coordinate with Hongfeng to avoid duplicating work and
+share the results of the higher concurrency tests.
+
+I also have a few other ideas for reducing lock contention
+that I'd be happy to share in an RFC once I have more
+measurements.
+
+Thanks again for the suggestions and discussion!
 
 Thanks,
--- 
-Julian Sun <sunjunchao@bytedance.com>
+Lian
 
