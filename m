@@ -1,90 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 858E0606A334
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 18:48:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DF6B3606A31A
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 19:01:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zf36WpWl
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MYuNQsVo
 Received: by kanga.kvack.org (Postfix)
-	id 8C8806B05B0; Tue, 22 Dec 2026 13:48:35 -0500 (EST)
+	id B30256B00EF; Tue, 22 Dec 2026 14:01:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 878DB6B05B1; Tue, 22 Dec 2026 13:48:35 -0500 (EST)
+	id AE09D6B05B0; Tue, 22 Dec 2026 14:01:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 78E6E6B05B2; Tue, 22 Dec 2026 13:48:35 -0500 (EST)
+	id 982546B05B1; Tue, 22 Dec 2026 14:01:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 0B4E66B05B0
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 13:48:35 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 80E5D1C543F
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 18:48:34 +0000 (UTC)
-X-FDA: 85572504948.11.8D678BD
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf28.hostedemail.com (Postfix) with ESMTP id D79FEC000B
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 18:48:32 +0000 (UTC)
+	by kanga.kvack.org (Postfix) with ESMTP id 73EC46B00EF
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 14:01:25 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id D66B81C54C2
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 19:01:24 +0000 (UTC)
+X-FDA: 85572537288.23.5AFF583
+Received: from mta1.migadu.com (out-69.mta1.migadu.com [95.215.58.69])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 7DA68C0020
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 19:01:22 +0000 (UTC)
 Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Zf36WpWl;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of tj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tj@kernel.org
+	dkim=pass header.d=linux.dev header.s=key1 header.b=MYuNQsVo;
+	spf=pass (imf28.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.69 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797965313;
-	b=elWy687xM80q3bRk9QwH+9lHS9CIKmwct2Ro+Vv4Kg8aZMuaQWaBhNsOKksD6K+Dx2GhI0
-	0xGLA0tfnQLe4AEAKegxw695kSkyPRpG1MEoQcgyhaUv5HQ4ovxyPV9HtQvZ3tHqz6+Ikq
-	ozB3wuAgpk2PIoBbv+EXSUNO+HWrPrE=
+	t=1797966083;
+	b=1pxhrbZhwGnI7n5PWbhr6xdvuZTSeM29P0YD6OUk2MKtlXuQfyQkcPq/21Nl4Kha1a3n1o
+	2q3OdzqSlebjRyasP7EhTsBnH0A79gnIiOlHY4gAp6u6BztLaNH8Kl2ALUqY+jkHbwezm4
+	mxtu4V9SmV/l54KJgmUjZAaniF/wW5o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797965313;
+	s=arc-20220608; t=1797966083;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4GLcbeXbFmiQnU6U7aUuJ7s8aQzlqm5ei66A2laBAHc=;
-	b=6QGvd59FJQM6LD0Qe8aThKznWATWLwpMhfNVho1gTbz4TEbB+tfURrz4qST4oDpmXCC3HH
-	KVEnwXuE9sCoBR+XKm6J/IQMIj/BU6tDjLdefIiXlqfNVuuypPuYSx1jAS7mOCSCTtHcGK
-	SI96IAVlpLsl1sxeqaCsArl9r75JNDg=
+	bh=KRcqMdSWNav2rGbtnZIUqalMREIx+Xafr53eGsxN4nc=;
+	b=ubgGe8ImQaw4NbTcZV9XfgeQDZjGjwVyytDGMJkHLDOKocc5g8cMSmTOnEQPXCBcx+KSol
+	v5USW3nhwzMFRX3HhztbsLHM1axAKuPyBW3UYPoBUcE+svvEx22sKEAwiH9WPCcBp3Tr7r
+	7QYD01KNPlzIAEVY4ORviy4f50W8KfU=
 ARC-Authentication-Results: i=1;
 	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Zf36WpWl;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of tj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tj@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 575F3605FD;
-	Tue, 22 Dec 2026 18:48:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB3FF1F000D9;
-	Tue, 22 Dec 2026 18:48:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797965312;
-	bh=4GLcbeXbFmiQnU6U7aUuJ7s8aQzlqm5ei66A2laBAHc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Zf36WpWlz8oqNGgkABY3XPgNb/jrGtW7seUHwi7zDX6M4Miu9WAAbR4Hq6yGh5Bml
-	 +dwQ+1DSKjFfQsgE6I1BPpTMscXIm+4l+jJqgeOhbehvTOPOuA2c8tYmMVldpad3RG
-	 W9gDBKz5ZuV/ymVzincupWSvr3e807I0R9HnRDVuaDovgGORb2mOgsG0gkAGI/Tuxr
-	 d6lN3Wg+PGnWHrVzPkxuh5P81nnJoqAuEZkGggbaWV8QPZz5j0yJb+anxcltEchMu9
-	 bzVk1tWziergMIuYFJ0cH3Osr9ePFF+PqisirTjVP0BJG7nS8Boibf39Eq6QdHrX/7
-	 j6vA+lzSVaUeA==
-Date: Tue, 22 Dec 2026 08:48:31 -1000
-Message-ID: <50e92efa2fbec41802a865ceec2c0a61@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 0/8] cgroup: don't hold cgroup_mutex for cgroup.kill and cgroup.freeze
-In-Reply-To: <20261220020240.1706607-1-shakeel.butt@linux.dev>
-References: <20261220020240.1706607-1-shakeel.butt@linux.dev>
+	dkim=pass header.d=linux.dev header.s=key1 header.b=MYuNQsVo;
+	spf=pass (imf28.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.69 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=sLwtRCtHAPm+kxlbPOs4Hh8XBRjwcBZGeyrpoLYHtiM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797966080; v=1; x=1798570880;
+ b=MYuNQsVom6Bis6RdEt7RHWEvmJ22053P4cOT3xX6JezZC8km5ZCCgNApq9wbt5fmYqwi73bk
+ 0lxUbpYxOq8h44M+K+DxGziZ//1O595DySswG7RBncxIaX3pvWlE0Y2PKmxSEQnKZ+JkFF11OK6
+ cAq87aEi/T3E2pfYOBndpiGM=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 130bdae3d0363aec;
+	Tue, 22 Dec 2026 19:01:20 +0000
+X-Mizu-Trace-ID: 130bdae3d0363aec
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 22 Dec 2026 11:01:19 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Barry Song <baohua@kernel.org>
+Cc: Chris Down <chris@chrisdown.name>, 
+	Andrew Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+	"Liam R. Howlett (Google)" <liam@infradead.org>, "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Michal Hocko <mhocko@kernel.org>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, David Stevens <stevensd@google.com>, 
+	Ridong Chen <ridong.chen@linux.dev>, Thomas Andersson <thomas.andersson@gmail.com>, 
+	Yuanchu Xie <yuanchu@google.com>, kernel-team@meta.com
+Subject: Re: [PATCH 1/2] mm/mglru: actually full walk on memcg_full_walk
+Message-ID: <ayrHA6xJEcxwqcbu@linux.dev>
+References: <cover.1797540904.git.chris@chrisdown.name>
+ <aecb4711f69942b318211b87becbd12accf42f87.1797540904.git.chris@chrisdown.name>
+ <CAGsJ_4y_5wLjg9EXB4_K69R_r_Xz+HjvGQQ+LgiZ5ijNiErzRg@mail.gmail.com>
+ <ayk65K650irphmo8@chrisdown.name>
+ <CAGsJ_4xJ8T5p2Yj2HULYv2pdpB2zyUZzaBQ6t4kdjdWTUcnsyw@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam11
+Content-Disposition: inline
+In-Reply-To: <CAGsJ_4xJ8T5p2Yj2HULYv2pdpB2zyUZzaBQ6t4kdjdWTUcnsyw@mail.gmail.com>
 X-Rspam-User:
-X-Stat-Signature: synegim67i3rtyzcbfppgiweod9c7iaf
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Rspamd-Queue-Id: 7DA68C0020
+X-Rspamd-Server: rspam03
+X-Stat-Signature: dr9dsgeceu6zawkjswhtbenzoqt8y3to
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: D79FEC000B
-X-HE-Tag: 1797965312-75914
-X-HE-Meta: U2FsdGVkX1+Ug1nQWmcpiQgL5JC+EOaZ1hEg48g+hHH1pKUFBW44nuDB1W6SP4hYXfuvl+rgMS01ejgcSd+JVhwmKwIWmRYp7ayeUuIkTEWf6dPOotn8GJ/tpccUzHnre4C/LUs5QEr9kDwwCdT4z2+nboM7nDyAbFFnsDwTMJ42gYBw+Fsfj7jw3y1+Rqp2ygbZ4eluKbFdx1dy8tBboPkyADDaHgRzMdgF84xL0CEiMcywANXObTwABGwXlRBCuUY72iVnjcZpgwSdxSBbMe3/M+AQbWwu5qD+PAMZSQ5S/GXTlnQYc5x7JgdKpKmm9myFpcXLofnbAP45xkhnKfQoTVN6x1QbC1oIgdpT477N7YECaaYNLqrzWZKMxUZxchWWfGxHcC2u5P/T6R74xXLGFcJJEpEW5hhI7v+uUrnsdgGMmt1i4qzuO9dPvN21mWXc+uSyRh3VR+2W4iJQN/rtcRTrgtgx3Z+JA5XS3LdXej8nOCH15sZaRWNd3Q+bQy7IAyPdvvqKlK47FqJWOCH6rfWWOU+aRqOe5gisI06Ljr/ABjmDVPOoJYw7g+l1sGJWhwgwZRlOLuv3gQ0qw7q39XAKjUhiqN60JVsDXmSmjyETpDKtuPMNbdwFLymWIix7almA7qYlEZ2x4omTKgxE4p15ZhvT62Mg4Y/aaKxi7aTk9ap2UmCJkb6CqxRWuPtN1whN/KrXiqRS5FiKSqYU1Sdcxc7b1k9a5ZdF6lzBdtvUS+8EdCDXxldOpgSzuVZx8gnLe5hjtsou+NOzrUNUbUfYZVE1qNE9D2RObweE82BQXf9plRQBA8+hYRmAheKbXMIgzQ2nD5f0EypjKQI6+1dcVNWXhw/l4U6dtptjDMiGVp1ADOD5kYtcdjFB43wLgFP8grLsrMHZIwdLI7oAEWxP9aW4OIwTKvOez0JNFq9eQBrxWkq64wxvB9Wy9LA4bhN8faO60IkZ7Wo
- qTHw/N+l
- O4HlIsNxFbhG2SPRiokCtEqs8ADEG3AYRc8BjCVGNBLVXq0x65IbP/MljHcMLh00Xq45LooMwUH1ivcJApZT0FOWzCEU6amj5Oq3mUYuFEt90RK5Tjw4jsMRidjpCDbdItV3GIGS412UFT4tuCOA/uzf8dwns8ukEt0sL9gzeWvIlpd6PttYOA3Df6zRAS3586Y/g6FWEbfnb1VbQfG/tPvl8HvkD6MvzNU6MIbWsBRuQ6uxJxt0eDQhtbpWkOBwQ8sblkZMt6+mqfSWp6NaG64iGo8mAyMXWZdK1Z5OrPKOLJ8rv8yi6slVjnW0ATArKtxXFqFhSVey7BLyUtRJToSsdDj6PhNXGmU6vvO2ESP75zPprlq9p2egdRU/bB4wTpaIWGMSDhRxPyFvK45fD4zuxEOLVOYnNVzJ3Vp0d1FPpFjbUlCFtjYIxoFz5vK8AT91SvrehdB41wilCOik+ddYFHTld/f2cWK+kNakO/QI4qVdtXKaKOIqVYJ5GJwXlUpMIOMIHYLyFC1spbtYyKHJpqA==
+X-HE-Tag: 1797966082-590673
+X-HE-Meta: U2FsdGVkX1/V/VMV8mg4umSCUAT+QcXXGWhB/nNR4zSZO5i6dCc9SICFZdh3hOYbDVC6v8fcZ3daHv+CP6oH8458HJeLz/wLEEb1YmKq//Rz9y6mPp3EaKrNmHsudhv9Y4Euaskgg38+eLMV7Ddr4MBhOV9dIz3d97P3iIAoth6njQAu3o0H+Gk7cjbYoByUZZOryfzqQytFkY4iqbK7DXlZCgF1AJNsf0ka3bB3+FbyfPCkBPrImDr/FgeOQEc/Vq69HfktgbUapOpamP43MumHbyYR3iyfkr2q5HNsakT2QNrskWaPMA2UWG732tcS1OK+tGsqPNZMUG8eeFFulz5B6SMQ22/QcZYAnX4mGe1K5ZuIdpR3iIWrf22jHX8O/olJXqMzIS/wVUhls/2O6dNKwwSodZIroR1PxnD4qixU4s2jDSx8Q0YcLtQgWB3VHuc3xsBPLe9z1vsNx9MsE+713Rj1hFhdPgNxrUWeiVYS69QEABXI4QtYOYO5guWC5BFGYYoDTXTpacaJwbM9bqhwkhH/xuMclU+ab9RKNYdsfxwIHHdtzCwVPVj62sIurDq5ECmVydhOSqaTtM1zRQ+mOYJScJ0ExAjBaskCiweeqU4actGuQBx2R7grhRMSpmkVw4aqMe957FrkX5ncgHeViuiXrEiqRQ0rOc1mgLmS/rHqG9HIIQZV4l1IeNIilrLBsgfxh1ELLk3OD4liW1yh7UeI4ZqwWKYdN07CfR8OYCy12dlcZLWgmMdvCRVrQFN69eDmbefK69tLZKHdX4uDnNzGS8L+nq/tI5R0FCPP+B5xMdzJ+QRYH/gb4lOcDQ3FDcJf3dYk4aqNkjdxrXaNEp+LTUQf8iobAJLBHoMQ5ZSroIhXicpU6uVJ1zrj+9tBvDkS/aTDfXfPCg9INX98cpEML0PJIYczhnhMOJZL6lZHRd3arZLlRplZzmYmD2DPN7hqHe1avrrrALY
+ iCYvltht
+ 9VexY6jLmToqr/W3OcWoYRAl4LcGmwwyudpIvnXOZjhNCDHZeLrgv2hIk2pbhbjASkDSPFtpALZssYK9j4BH3a/36y3GmhMwjkv3esSftczFFQ6nC0TtDtGSjBAH006wZ81FU5TL2lfYw0je9CDNwN6BAKwOXtJ+3of9RcuK2ZT+cM6XncXtkAhVKT/W06OOmc6hacyY0gLCW7/vxT9BJ8ViO5cVr+Y6M5rNZXXpSJgTMuN8Vkib5tnzGGEQaOmNAZQb2CtLH8hmPDA08GI1zpBsy/se+/MBLVF72fnig0v3FW9bKsGwGn0yH+qbBYKJJTRRc/VZUG7zi2c8WnAGxcqv2laht2e/eWRumBhRn5MNle1F3rTYtbO8WUvQnc2w4zt+7AUMfqQ+vM/HMJNjvl2tWmqjxNQ9S6fmtM5iFdQHx2j788oIV0LiHYMk8u1xLIIQkhQ/v9bvi3w72CfT1JGYBPID//qwbn3uBMFe6rUdQTnkLs9fvcQ7SHPv5DPknSMeTfxKIHxwQqHVuquqEuFfFDzTf9tAHpz8qcVILsTbWsMKoPNu6X5oWZfYTjfTpX4QT+rZ5V8sqBCrkDotOR1I98QLzu7vLFX1y
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -93,55 +103,23 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello, Shakeel.
+On Tue, Dec 22, 2026 at 06:25:25PM +0800, Barry Song wrote:
+[...]
+> Hi Chris,
+> 
+> We've seen complaints about classic LRU on Android with the per-PID
+> memcg model, where a single phone can have around 1,000 memcgs.
+> To ensure fairness, a full walk continues scanning all memcgs even
+> after the reclaim target has been met, which has been a significant
+> source of long reclaim latencies.
+> 
+> We'd therefore prefer not to reintroduce into MGLRU the very latency
+> issues we've been trying to move away from with classic LRU.
+> 
 
-On Sat, Dec 19, 2026 at 06:02:32PM -0800, Shakeel Butt wrote:
-> cgroup.freeze (patch 7) doesn't serialize its writers. New cgroups
-> inherit the freeze state under css_set_lock. For each cgroup, the walk
-> sets the freeze state from the cgroup's own cgroup.freeze and its
-> parent's current state, and updates the frozen state, in one css_set_lock
-> section, then sets each of its tasks to the state of the cgroup the task
-> is in at that moment, and wakes the task up after dropping css_set_lock.
+Just to be clear, this "preference" does not matter in the face of a broken
+user-visible feature, i.e. memory.low. So, let's continue to work on a mutually
+agreeable solution, but ultimately, fixing memory.low takes precedence over a
+possible regression.
 
-Two problems show up without cgroup_freeze_mutex. Both reproduce with a
-sleep added before the walk:
-
-- 7/8: A second write of the same value returns while the first writer is
-  still walking. A second "echo 0 > A/cgroup.freeze" comes back right away
-  with A/B still frozen and its tasks stopped.
-
-- 8/8: P has no tasks of its own and its child C has cgroup.freeze set
-  with a frozen task. On "echo 1 > P/cgroup.freeze", P reports frozen 1 at
-  once. If "echo 0 > C/cgroup.freeze" comes in before P's walk reaches C,
-  C's CGRP_FREEZING_PARENT isn't set yet, so C thaws, P goes back to
-  frozen 0 and the task runs until P's walk gets to C. This doesn't happen
-  at 7/8, which reads the parent's state under css_set_lock.
-
-So, the mutex is needed after all. Can you bring it back with a comment
-which explains why it's needed? The above should make that more obvious.
-
->  - Moves inside the tree: a migration, or a CLONE_INTO_CGROUP fork, bumps
->    a counter in every cgroup whose subtree holds both its source and its
->    destination. The kill walks again if its cgroup's counter changed
->    during a walk, until the writer has a fatal signal pending.
-
-A writer inside the tree gets SIGKILL from its own first walk and doesn't
-walk again, so a task which moves inside the tree during that walk
-survives. With a sleep added after each cgroup's task walk, a task moved
-from a cgroup which hasn't been walked yet to one which has is killed when
-the writer is outside the tree and survives when the writer is inside.
-
-Patching this up in the loop becomes nasty. Kill and freeze are doing the
-same thing here: push a state down the subtree, apply it to the tasks and
-catch the tasks which get in while it's in effect. How about unifying the
-two instead of having kill piggyback on the freezer? ie. the cgroups get
-marked as being killed the same way they get marked as freezing, a task
-which gets into a cgroup which is being killed is killed on the spot, and
-both go through the same walk under the same mutex. Then,
-subtree_migrate_seq, the re-walk and the fatal signal test can go away.
-
-Thanks.
-
---
-tejun
 
