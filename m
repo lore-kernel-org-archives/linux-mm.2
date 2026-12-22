@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 845D0606A6AD
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 16:11:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D83CB606A68F
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 16:11:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AkcW3Lyf
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YrgTmIg2
 Received: by kanga.kvack.org (Postfix)
-	id B5FDF6B05B4; Tue, 22 Dec 2026 11:11:17 -0500 (EST)
+	id 3E6616B05B5; Tue, 22 Dec 2026 11:11:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B3E296B05B5; Tue, 22 Dec 2026 11:11:17 -0500 (EST)
+	id 3BD836B05B6; Tue, 22 Dec 2026 11:11:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9FF956B05B6; Tue, 22 Dec 2026 11:11:17 -0500 (EST)
+	id 2D3866B05B7; Tue, 22 Dec 2026 11:11:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 7BEE06B05B4
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 11:11:17 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id F22721418F7
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:11:16 +0000 (UTC)
-X-FDA: 85572108552.01.5C06C31
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 03B706B05B5
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 11:11:18 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 7349D41921
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:11:18 +0000 (UTC)
+X-FDA: 85572108636.22.31774F9
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 16EC21A0006
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:11:14 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=AkcW3Lyf;
-	spf=pass (imf19.hostedemail.com: domain of catalin.marinas@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=catalin.marinas@arm.com;
+	by imf22.hostedemail.com (Postfix) with ESMTP id A2AA8C0007
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:11:16 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=YrgTmIg2;
+	spf=pass (imf22.hostedemail.com: domain of catalin.marinas@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=catalin.marinas@arm.com;
 	dmarc=pass (policy=none) header.from=arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797955875;
-	b=0kAce1DfhUpt9rcS0ZLozPisjUeZoz1nVJ6uEOgwO/v/w9BWSJfwstrdEuEbaU4NZQZ3zQ
-	Nx1QQWN1YSpd0Da0ooxWd/zpkvH8NFni8aK2i+uxgTKCgBD5nUljpkSV/fvDkj4eDpEbnz
-	vudDo2cSHrZ4LxGHjk4rwLiyp1YI0e0=
+	t=1797955876;
+	b=iMSeoRYA6BnAba0xpzuJJ3lxMRJclnfRLZ0v8lcQLRh/GPDRlvkiSvnz7Sh0YH9rHlaU5O
+	8IWHw47szHQ/4c4mPxuLMVXINIi7cdIAqmz/YFLWzNZwjkDlNz7mgV6cFDnlvjqYD7rErs
+	+j5pXUf0Is7QcT+3uAotK1PqoV8XvNs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797955875;
+	s=arc-20220608; t=1797955876;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Nxe6VnyxCmkbcjog4mltERVjTQsP5hKpRp36HnCrusQ=;
-	b=kre+lsjAYHkN55RIQL/wSGs4LrE4I6//nWf+fojL0sBX2++zoFv1SR2+osEKukf1WECOyv
-	o74/W+VfSnbU7P96I7iWsUg1JhEt7OKSB8CMrlup/ea3HqyjoOgFqDSbtVlGruBpnV4mXD
-	eqSS0rG57dJMlDa+qwCM7BimqD2BKrM=
+	bh=RlLp6KMhpwrypz1JPSS1MMORYvyTe9M+/1KWkyYONxE=;
+	b=VQ8sk+ccWvupedg06/n8aQS6kmaUKrDmQCcOAVb1CsrPdpobQO8BPH9AvvUhLjXoY0hnNg
+	WxxqYOaXv7JlS/LkOv7B6m8PzD3xI2+dbZfnezqXqci1zmCnvP1ME89NhD1uDoNrDgbk7h
+	mt3tpbg5lfmyXYY5VIWGhBcFE6/x878=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=AkcW3Lyf;
-	spf=pass (imf19.hostedemail.com: domain of catalin.marinas@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=catalin.marinas@arm.com;
+	imf22.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=YrgTmIg2;
+	spf=pass (imf22.hostedemail.com: domain of catalin.marinas@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=catalin.marinas@arm.com;
 	dmarc=pass (policy=none) header.from=arm.com
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 47D8715A1;
-	Tue, 22 Dec 2026 08:11:11 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0672A1576;
+	Tue, 22 Dec 2026 08:11:13 -0800 (PST)
 Received: from gaia.lan (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 948C13F628;
-	Tue, 22 Dec 2026 08:11:12 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4E1513F628;
+	Tue, 22 Dec 2026 08:11:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797955873; bh=+1UDjW7id6fg0hayFTckjIbkGyHcuOJ2fDC5pM0SVl4=;
+	t=1797955875; bh=IT1HGPmIdsOLiOmM3YGBKvBDzt1nkyKXB/s4hcvwZZ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=AkcW3Lyfz+se1J0YR2FEQKjinGFknwW9FwmHAiBCmFOK5r8cTbI7U3d5bRTkbuH8P
-	 h9BsGiTlkjS1yKUB2IzdxJljk5nPHHSEloFchP5ITGPj1iR1M+K5+qV1aoGS2zjtuo
-	 AoLNXxe6C7ZR9h+Zt0y1jOwRwazuXiozwbuOIjIY=
+	b=YrgTmIg2fZilLW9MUEmwOTMf4C+Z+joIgOC47lHCC9Q8lbcXkuxaSEoKm0+bTr6XV
+	 q4pvQLHQ0lXTE7lQmwdxKSodnF6EXLjUWb3YjmPrK+vBPzIQQXsQC+vpgVTWrLOvRY
+	 39GGt/glTE75t5PEPAughXzv4iknelSscGTbfvyQ=
 From: Catalin Marinas <catalin.marinas@arm.com>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: Weilin Tong <tongweilin@linux.alibaba.com>,
@@ -65,27 +65,27 @@ Cc: Weilin Tong <tongweilin@linux.alibaba.com>,
 	David Hildenbrand <david@kernel.org>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 4/5] mm: kmemleak: stop the scan thread with scan_mutex held
-Date: Tue, 22 Dec 2026 16:10:55 +0000
-Message-ID: <20261222161059.2390225-5-catalin.marinas@arm.com>
+Subject: [PATCH 5/5] mm: kmemleak: track partial frees until the scanning has stopped
+Date: Tue, 22 Dec 2026 16:10:56 +0000
+Message-ID: <20261222161059.2390225-6-catalin.marinas@arm.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261222161059.2390225-1-catalin.marinas@arm.com>
 References: <20261222161059.2390225-1-catalin.marinas@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 16EC21A0006
+X-Stat-Signature: qpzixyrcadbt7nriufept83qw78w4st4
 X-Rspam-User:
-X-Stat-Signature: 3izdyii4jxhofeq7gti8x4s5znusrj1x
+X-Rspamd-Queue-Id: A2AA8C0007
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797955874-127358
-X-HE-Meta: U2FsdGVkX1+S+EgMf08HBsRDpoxA+QoNRbnIzggPEK7KiCwpqi8yYq13YeX9aAxE3xssgppQlCNMItoxI1lp1rs6VdR2wn5dkwr8/Em0OLP6HbH2247VLBBEqzqjqwz/lECKP1iWl0eYisOJQuIQRK8b2Fx3tZdvHcS6vQfPSxliVOiUjBhBccmuhvFzpCF9dhaXJjTijdwAYSvqUDTZXoeG8EDeSNs4t9c/ceI6FKIuMd/R0B4eG0AM9miZWx/EisAcd94dSKmKMDQNdxsgJchBX2bgf1FlMPLcNg6ScKYUKTiqrp/bTybSl6jDveSeSva25KB+mhLvHu4BOp0j6MSR8zoSRw7YvjNZf83dAKdbfkZMaj5KX7yvzPtJuSp3t8ojwTQjIrD+MRn2irQns7gVCN311j2tymdSpsslibYtez2PDuYitYNbuv+HUEiAGiHKKiZpenL7WDVwNgJMVMZHWI+ASZG8S9cAOEy0JdmgGyRxusbEIoQdFjFk+WwjJ63HVb3Sw+fjLxAeIcWn1iJhvPxC4zyi3djLjCAoobMZ5K1vmiMkfs7AiypMhBartNqxKey28TCF8AX1j7CWMWWUw+F0UE+2eg2L8pscVObHrMVgX06XSyRFUoEkVqkR2jwvjFq1HaXBbJUuLbqX1Jjq0nUvyJ7E3Ar2XxyZVJsEsBaQwFlLiZOYxxxuwfKPnz33+Qd+1g3NiLkKb5PBV0plCMDfPe8wjVFeWLqDgY3wlTIP3ktkRNr4bFnPSNfI48dE6wdCmerZeCP+CR3pVf01Hjl+AY8+vE1YmG38VJ+/GRxIZmcnc3z8NXzRzRrswLvyXMMiBrPLJqKLLNx/qoCQreYWbYVxElsPoM/aSe3o3DZesT8gjZX4I9v7twaIYlUBXGpvOIvDgQneQI8dwsKghOHcwTUkvXQmHfNi7nzXOqGabTTCc2MMakdxrmK4X57AqLINd/gWnf8aARJ
- TR7PTzRE
- RMaSzqsWDqTm3a06JNJ/LQsZqk+Wy4BXSPXYJnXpA0XSzYgb6U/528HaMQIGEHWKM1qPVoZXKCO+X7VMkE3Ms/1HdlSAuobjZQ7eZ/cLv7exkSFEdkKsktTY3QcdsEzu81wIOEzSwd/6qEHHxQVFj801trPvgFw6u+/U+ZPMw1dk++1r0xKy4fK/UMyAY+jwr3dGbGm/ICytgw+OBvBrLiYKfCcMQRLq9CFKPWG0lMR1YqWozXNxvBxHpHy32nHtlgoV3hEYHQ9bXSe8kRhEuSueFwBVejyf1XpMFZK7nAb2ttib8xmnEIt3HAIKvEsK2HWTBy/QpKyiPFv2RvknzaEsv0ouySlX6yRXOixdFBVYXl0moNJ4o4gHtz74jXpQmFSpDd7t+f77RcwFq3+RizyV+cXsYUmY/JtlfB4AHxBJbbH9TavwSNZ6+/9oZ7PndfaVDs123agxqfwah1a4IMCoDxP/MCLrqKaqU2+n78cNOrtz94E1oQElcN8nsUxn/w9lPkhqAG+BYDZdHUaSvRRSj3/EyjEcKIyIr2nuGGPjgfo7LHl709oebV+ow/GslcgypOxy0QokVi26DqEzK7n7zgkdXKmtZ/iy7mTlHkB8YqNCn2QyHNaTl8EitMoIMNBSD+roDhf/7kEo=
+X-HE-Tag: 1797955876-38223
+X-HE-Meta: U2FsdGVkX1+73YfdTRKyZULO3x8vd1WVgjqD81rbPNQ7HFxwCwMba2oO74HFW36xA3a4px34UY9sNYYhsrOMqY9WtDu4gAgg/IwU2p7nOfQaEFomQa1KMMyceXvKQFNHHo28ikAWe1OAmB8bZEx3+wyRNhklsQbHIcsm02idM8OVu6f+V4HbheW6zg2IfAmhrvP+D0TZ1OEzcwSgpCQVpnOYEWRF4Br7IHTbVIBoNum5DUS2kddwIAsTEjEtk60aNG2Py6XyZtUHdGZ8Yq46Tz4H5nIzlbbPC339IXORHaUGFHzIpUp1Kg/sVhbvkeCOhqz5EDKwrocTWdx5Hit3GyFFpfUWCKNziwo8sF5K6fcr5sWgA2uH+nAwQph3J8f91iIlZ/zbHtybtTdBsQ3xBDEZG5/SJBDJ/Ro5e7MvlYRexXHagXZ+Xh284rDzxfqoatnXjgIOUHpGpgkZgwR29vhLIDlCJdBpHFHKLL9FTncvqquT3hbKCj/1Ovx2RoeOQFphj5ExaasWlzQYB55ZXLsHli4Srn6kRm5Jb0FfT8HGIMEmw8I977lDSUBMFWw6aPL+A0Ey+6QQ11p8pSTb3YsUq1IqaSA8mECB7dgkeqx6oQz3I8XDODns3W7+ioBMmnDSmBi4QEzWE1OvgLWUkxy9WenFzU9L1aZpPRYEy51vaHEJIU5umKBrnj9n3IFvpWZEpvz8+ubVsHkXg/oYtpWVm9nz4lHC1rfmGi26DYQU+V/aafTs1kVMjsZHR51mXjQJ+bNkQtMJZfH8KrZqcFKAYievB5l7fIho8kxSFV6PKGEt79vfG/liVaNPNnmz3jDOJc/jQ/F5YF5BvXm70ihv2CGJN55X/g3YWOIZuDEmCQJ+XMc97E0bvrGQelO0d/wwnipR11lgDifDPMhaSqwzre41L3I2TATyoMWDOnbHOhszgVFcq2J7aplHj2ApwcLiJoUgzitJ2VtAkuG
+ fuqOu713
+ RVXxbpsSeFtOxMdQMXgagLDt+KyWdu+K3qHyOSTrraLgGoXoygQhpfdkcMDYaORelpW6wihLhSZPqEL0kQ3+KekOq4SFNmeJV1PrxhKOJlX+rF+PiHk0ute7Jo3wLCNkabcfS8VBqvGZycw7s/7JpejsSPJcvXnjxynsrnvUDfYxCtNHXKwGw7IcZPkTPuNvwomFvnDlIsZz1Aq4WJgCWFNHm6GfREDLyNSRLOCAf52PqfyMZB+pHFZ0WaHBuikgwFNeK/oxy2NxdBInaM+U7PGhmb8q0ClL+20bagLB3ttRRPwcLTFNMAnW254Pt+mFp0PjpVGpV84yBQh/C+qyvxyEw/12TeZ/4ci+gVLmUNDdaWm39fYCxxVJiKJL8bjCq6TRmt8J87Qf+llxQ/HH64ffJVveS6B+CpdTxj8OM1ARoZ6eipcWiUsdkY5X+/o1aASYQgwsOuzcF3P8IRnqzvNX/zUZMkSNJ2JOiwY76F9ZiVPquHss7Jhi7tBJZgvxLLwJrB16tOBthmw6Kn1oz5MAG3d+fR741AgB8AIFIC4rM0Sk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,61 +94,86 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-kmemleak_do_cleanup() stops the scan thread before taking scan_mutex. A
-concurrent "scan=off" or "scan=N" write can stop the same thread,
-calling kthread_stop() twice on it. The second call can use the
-task_struct after its last reference has been dropped. A "scan=on" or
-"scan=N" write that passed its kmemleak_enabled check before the disable
-can also start a new thread after the old one has been stopped, which
-then keeps scanning with free tracking stopped. So can
-kmemleak_late_init(), as it checks kmemleak_error before taking
-scan_mutex.
+kmemleak_free_part() does nothing once kmemleak_enabled is cleared, even
+if a scan is still in progress. Similarly, delete_object_part() leaves
+the original object in place if it fails to allocate the metadata for
+the remaining parts, which also disables kmemleak. If this happens when
+vrealloc() shrinks an allocation, the scan can access the unmapped pages
+and page fault.
 
-Take scan_mutex before stopping the scan thread and do not start a new
-one once kmemleak_enabled is cleared. This relies on the scan thread
-waiting for scan_mutex interruptibly, see commit "mm: kmemleak: do not
-block the scan thread on scan_mutex", otherwise it would deadlock.
+Use kmemleak_free_enabled for both partial-free hooks and always remove
+the original object, even if split metadata allocation fails.
+__delete_object() waits for any scan of the object before the tail is
+unmapped.
 
-Fixes: 5f369f374ba4 ("mm: kmemleak: do not acquire scan_mutex in kmemleak_do_cleanup()")
+Fixes: 5ea8ec74c57c ("mm/vmalloc: free unused pages on vrealloc() shrink")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-c33597ea-2b64-4f63-88e2-d70a5fa0dd28
+Closes: https://sashiko.dev/#/bug/linux-3b938e86-d841-4808-8931-cd320d86f1c7
 Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
 ---
- mm/kmemleak.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ mm/kmemleak.c | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
 diff --git a/mm/kmemleak.c b/mm/kmemleak.c
-index 62fb469ac941..d04372931f3a 100644
+index d04372931f3a..a85c8697de87 100644
 --- a/mm/kmemleak.c
 +++ b/mm/kmemleak.c
-@@ -2289,7 +2289,7 @@ static int kmemleak_scan_thread(void *arg)
-  */
- static void start_scan_thread(void)
+@@ -922,13 +922,12 @@ static void delete_object_part(kmemleak_addr_t ptr, size_t size,
+ 	kmemleak_addr_t start, end;
+ 	unsigned long flags;
+ 
++	/*
++	 * Kmemleak is disabled if these fail but the original object must still
++	 * be removed as a scan in progress may access the memory being freed.
++	 */
+ 	object_l = __alloc_object(GFP_KERNEL);
+-	if (!object_l)
+-		return;
+-
+ 	object_r = __alloc_object(GFP_KERNEL);
+-	if (!object_r)
+-		goto out;
+ 
+ 	raw_spin_lock_irqsave(&kmemleak_lock, flags);
+ 	object = __find_and_remove_object(ptr, 1, objflags);
+@@ -942,11 +941,11 @@ static void delete_object_part(kmemleak_addr_t ptr, size_t size,
+ 	ptr = object_tree_addr(ptr, objflags);
+ 	start = object_tree_addr(object->pointer, objflags);
+ 	end = start + object->size;
+-	if ((ptr > start) &&
++	if (object_l && ptr > start &&
+ 	    !__link_object(object_l, object->pointer, ptr - start,
+ 			   object->min_count, objflags))
+ 		object_l = NULL;
+-	if ((ptr + size < end) &&
++	if (object_r && ptr + size < end &&
+ 	    !__link_object(object_r, ptr + size, end - ptr - size,
+ 			   object->min_count, objflags))
+ 		object_r = NULL;
+@@ -962,7 +961,6 @@ static void delete_object_part(kmemleak_addr_t ptr, size_t size,
+ #endif
+ 	}
+ 
+-out:
+ 	if (object_l)
+ 		mem_pool_free(object_l);
+ 	if (object_r)
+@@ -1235,7 +1233,7 @@ void __ref kmemleak_free_part(const void *ptr, size_t size)
  {
--	if (scan_thread)
-+	if (scan_thread || !READ_ONCE(kmemleak_enabled))
- 		return;
- 	scan_thread = kthread_run(kmemleak_scan_thread, NULL, "kmemleak");
- 	if (IS_ERR(scan_thread)) {
-@@ -2299,7 +2299,8 @@ static void start_scan_thread(void)
+ 	pr_debug("%s(0x%px)\n", __func__, ptr);
+ 
+-	if (READ_ONCE(kmemleak_enabled) && ptr && !IS_ERR(ptr))
++	if (READ_ONCE(kmemleak_free_enabled) && ptr && !IS_ERR(ptr))
+ 		delete_object_part((unsigned long)ptr, size, 0);
  }
- 
- /*
-- * Stop the automatic memory scanning thread.
-+ * Stop the automatic memory scanning thread. This function must be called
-+ * with the scan_mutex held.
-  */
- static void stop_scan_thread(void)
+ EXPORT_SYMBOL_GPL(kmemleak_free_part);
+@@ -1426,7 +1424,7 @@ void __ref kmemleak_free_part_phys(phys_addr_t phys, size_t size)
  {
-@@ -2604,9 +2605,9 @@ static void __kmemleak_do_cleanup(void)
-  */
- static void kmemleak_do_cleanup(struct work_struct *work)
- {
-+	mutex_lock(&scan_mutex);
- 	stop_scan_thread();
+ 	pr_debug("%s(0x%px)\n", __func__, &phys);
  
--	mutex_lock(&scan_mutex);
- 	/*
- 	 * Once it is made sure that kmemleak_scan has stopped, it is safe to no
- 	 * longer track object freeing. Ordering of the scan thread stopping and
+-	if (READ_ONCE(kmemleak_enabled))
++	if (READ_ONCE(kmemleak_free_enabled))
+ 		delete_object_part(phys, size, OBJECT_PHYS);
+ }
+ EXPORT_SYMBOL(kmemleak_free_part_phys);
 
