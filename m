@@ -1,104 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B00C1606A31A
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 04:44:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2CCB7606A333
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 04:52:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=l89rKIrY
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=stld7HW7
 Received: by kanga.kvack.org (Postfix)
-	id 3D8276B05B2; Mon, 21 Dec 2026 23:44:49 -0500 (EST)
+	id 3E95A6B05B0; Mon, 21 Dec 2026 23:52:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3885D6B05B4; Mon, 21 Dec 2026 23:44:49 -0500 (EST)
+	id 39AA66B05B4; Mon, 21 Dec 2026 23:52:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 277996B05B5; Mon, 21 Dec 2026 23:44:49 -0500 (EST)
+	id 2DD196B05B6; Mon, 21 Dec 2026 23:52:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 026FF6B05B2
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 23:44:48 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 38549A9B85
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 04:44:48 +0000 (UTC)
-X-FDA: 85570378656.03.10D26D1
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 7EDB014000C
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 04:44:46 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=l89rKIrY;
-	spf=pass (imf09.hostedemail.com: domain of linu.cherian@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=linu.cherian@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 0A4A76B05B0
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 23:52:25 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 3EBB11613AA
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 04:52:24 +0000 (UTC)
+X-FDA: 85570397808.19.CE7E008
+Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 2B03240007
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 04:52:21 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=huawei.com header.s=dkim header.b=stld7HW7;
+	dmarc=pass (policy=quarantine) header.from=huawei.com;
+	spf=pass (imf04.hostedemail.com: domain of longwei27@huawei.com designates 113.46.200.225 as permitted sender) smtp.mailfrom=longwei27@huawei.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797914686;
-	b=C3XDPA5bzkwJuGGqs7hCSjwz/R06H2JB1pr3G6Qfk2Aw2vwcrjDLxsoYXeJrLrKlqlZh4V
-	fulPbd9bQVpkDyfNg7n7bGlGCigRTffMcaqZN6wKvqARRVERtbjDY37M7Y49u4jrONzvVT
-	ldOssFhZGQxSQotmlcBAfT21SjOuHzc=
+	t=1797915142;
+	b=7qz5lOpW5niNRY4oQDMSBUsZtoK93Zif7tb38C+uUp/xF+YCNn7/aEl//EBruiy36idLMr
+	pqgBDfvn+Ro2Lp6HSdANuK42r8v3ff5Ot5TIfsBPjsEonLPeK9b2KGyCZb5vW5cq4UKbJs
+	vKpMQYQ7bW/7yF008wwhQcnUlABkwuo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797914686;
+	s=arc-20220608; t=1797915142;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=DI5TwSgoSB4nBGGUuFfUpD4lQgXEOlpRFSkuaLgWA3A=;
-	b=nxj99ReX+PIVfyIEbKpD4zrp5N7lKV5xB/Q1pHQFdwlN4R30fWO//+bAMgQG0XnkBm+Apl
-	XYSYmhd2uzTp4I32leM6lHvk46tTgu0/HM1oUhISANH4wdXVr23t5b3JjzBtALrBqjQ9H4
-	TILFmqLtd1SP+1aynI9F4RDb2WS6C/w=
+	bh=YsDR6V+kurflc7huBfsQsU6KN2Fy73x2G7kSS3fNucQ=;
+	b=SiNEoA7Kz1YQrTVkLbP6ojoOzBEwWf834xTyvMgfZhREoMfDAbmAaB+srJL8tbiN3oDzfQ
+	d2K9Udqe0kDc7Pj7WRkC+pF94o6LSbmNmXu6Znh9P+p9Y4tKNurni111wgDve8/bYMvCTy
+	h4YTJKJRUXHvSGcJdMrskTxkssX2ED4=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=l89rKIrY;
-	spf=pass (imf09.hostedemail.com: domain of linu.cherian@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=linu.cherian@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BB6251576;
-	Mon, 21 Dec 2026 20:44:42 -0800 (PST)
-Received: from a079125.blr.arm.com (a079125.arm.com [10.164.21.43])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 12A873F628;
-	Mon, 21 Dec 2026 20:44:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797914685; bh=ptoBBSPHiss4Y8xYrNI/EOLTM5ofNHIGMTUokMGGAmI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=l89rKIrY09oAZVXAWXPtEk8tdj00r01NCF/Tia1m1zZ2LDJCLCzGblPjYlUEw79yj
-	 G0LEFYD1Pf95+V0kb90W0RQadz4JmhoOFzYN4p/jmVNgQhKHg8ssHRak9+67BPilZy
-	 hK4Ngw//36TXfn5cudMw0wkrPlLbfZOk2UXBkTXI=
-From: Linu Cherian <linu.cherian@arm.com>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Mark Rutland <mark.rutland@arm.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	David Hildenbrand <david@kernel.org>,
-	Dev Jain <dev.jain@arm.com>,
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
-	Nick Piggin <npiggin@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mm@kvack.org,
-	linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Linu Cherian <linu.cherian@arm.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] arm64: Remove level 3 TTL hint from flush_tlb_page
-Date: Tue, 22 Dec 2026 10:14:04 +0530
-Message-ID: <20261222044404.275475-3-linu.cherian@arm.com>
+	imf04.hostedemail.com;
+	dkim=pass header.d=huawei.com header.s=dkim header.b=stld7HW7;
+	dmarc=pass (policy=quarantine) header.from=huawei.com;
+	spf=pass (imf04.hostedemail.com: domain of longwei27@huawei.com designates 113.46.200.225 as permitted sender) smtp.mailfrom=longwei27@huawei.com
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=YsDR6V+kurflc7huBfsQsU6KN2Fy73x2G7kSS3fNucQ=;
+	b=stld7HW7CkdqngRkQZnJLNmFleeJm/81T+RwoDFlqwpDQ1VDLfg1Oh/Af1Wr+1htOm5gWTlN7
+	6hYX2ZcT/7A9PySHsn74QzQluKbnakahimmSLn85T23f5UgvDQShbvNzVrGukmDY4j9uLAM+2Rm
+	7sGoaXw66ewzl+4V3UFyk74=
+Received: from mail.maildlp.com (unknown [172.19.163.15])
+	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jtjPF74cYz1K9XB;
+	Tue, 22 Dec 2026 12:50:41 +0800 (CST)
+Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
+	by mail.maildlp.com (Postfix) with ESMTPS id E505440586;
+	Tue, 22 Dec 2026 12:52:17 +0800 (CST)
+Received: from localhost.localdomain (10.50.159.234) by
+ kwepemo200009.china.huawei.com (7.202.195.26) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 22 Dec 2026 12:52:17 +0800
+From: Long Wei <longwei27@huawei.com>
+To: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>
+CC: Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton
+	<akpm@linux-foundation.org>, Shuah Khan <shuah@kernel.org>,
+	<linux-mm@kvack.org>, <kexec@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+	<hewenliang4@huawei.com>, Long Wei <longwei27@huawei.com>, Pasha Tatashin
+	<tatashin@kernel.org>
+Subject: [PATCH v5 2/2] selftests/liveupdate: verify seals cannot be added while preserved
+Date: Tue, 22 Dec 2026 12:50:05 +0800
+Message-ID: <20261222045005.1049317-3-longwei27@huawei.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222044404.275475-1-linu.cherian@arm.com>
-References: <20261222044404.275475-1-linu.cherian@arm.com>
+In-Reply-To: <20261222045005.1049317-1-longwei27@huawei.com>
+References: <20261222045005.1049317-1-longwei27@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ kwepemo200009.china.huawei.com (7.202.195.26)
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 7EDB014000C
-X-Rspamd-Server: rspam03
-X-Stat-Signature: hesq1h67euanrac1zcbn4r49sy3th7t1
+X-Rspamd-Queue-Id: 2B03240007
+X-Stat-Signature: 16w3k14c1baeiraqx7rzycaizydh9qs6
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797914686-667473
-X-HE-Meta: U2FsdGVkX1+VlKRPhRGxgWAqCC48tavLtrbQqT76d8r9IelNxI5MEKWP1oOaHk3fMs0o+UjUwOFee2+qs9H/nToNyKLFAT1G25G04bhzn5236I8vnOGzCK+bHbLKjqyjfhM24KSorsd8Rb0Dz6kmMR583HrU2ldqbVa/qNY+6bk+c3gJbF0aN+ImBM+ALnNQTdOO9cQaDG9UcjVsuD2Rt9Hoig7ymGSVdUzrds3Ry6KypaW27QYk3XXPUZz3OHSWde12dwT612f3stxMmMlnBoi7jIn84eHri73Or06CjQAx6ve0ap8vJJ2fQuacMsH8fPvt1H5wmzjbkWToTnTsMCD/uLvY89VGON9D93e5X/Oa0SHyyAYcW1W25Bstvm4FSd1cACN1UTs9+4TTKyFWTMnNa8luPQxLqfCNGRn+gQBxcZNkm7XSUbtpMlHtx1tUYSfBiwmLYsOo++zVvUNOWd5+bTqCsQNoyT0PDb/OpFa1MEFo3URhZFtceCx+EqeMj5onv4g2LC4pnFe/TBTr1cJARhM+LwLgJnXioI/rHeaubirFU3lkleHTn4/1bLGMQk4229vD9xxYlR3jPXY5Dmt2rijYVc3kSi2++Nthz1BBfAN47EQudHU7sOF3p0tqNm3HiIs/qVQQyD/ET8+0Rk25Tv6JMEx9Ho9V+ciZjHST0SBP+ce8n5TPgsOE2h1eKOwn96VosExEjCtz1XrVpbIKZTmwlRUKqeMdcUTx6YnsGQ1knna0heIdH5D2RuNHELDfK/lQ9Rl+KZjT9/a/x3oY1rMQ3fOilEJI8sshFu67F8h61YIw9Y4TcFaTHdFZziytopbMikIDzuisx0fUr2LC9N8OQG7LcRmIdeu3KXXpaXUQbB5G/BXBkIny/VoJ3FZVN9JtxrukPSXYpUoKnk+aM1Q53NaJOlWrEWXTgnzn3ysxkXgWxcGWsGzq+BJji7XzGu0LcFqoBDDO8wI
- RUsQ5vBF
- RCbBmp6/7Ns12b7frNlNb6JktfIReR8PqSHVgiaBh8jlCCjakRyaiq6n2m5OFOgYTd7k51IdYrS5s1kJljB4/oY0byhJ+YDRc5njyjHxc657RFezTNaHedVrp14Fh0qucjoPxonH69AmuWPOgTDCirgEoFiBLyRQ1Fu8/nbzpCesKhPdx6Div7JwPcU7U/1sbuPe06wKg9ef0p8ak7CSV89CITcfCE8mPhWlQCpb1OtBNiZLxp5+b8ZAqiqqE/Yhd3DeZTh04aB2RUveDaj5hM/JZi6s52PazpSIwYL/HBY0dASRqQ8teb3+Cfgboanfw9IcVzSePGe1XLqnGsGWzNhHiDWumdiwtQJm4PQltAk07xL+Gly1e7pDVnOg7XScLKswA80PVtpJKEO+/Pt2qQuepGJ8hfu7thari3qTr2bDnjvupfp17VBunxMbAfOka0705oIoZBt0omnW0Xaroe0E/xv879GcTwPVZJBXtK5pI5ym/GFEsV6stTSCQuABTQtAc29XikW+ONybNzjmgeyfZ+diJwcdYIafC
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1797915141-581713
+X-HE-Meta: U2FsdGVkX19hPEOFVWTeSvgdvPuAFxRcsmHrxTdvCnReKsJ1igNwLlwLfT9MI1oLku6uHTEaXx0t53l6Z48vRZ9kUMNIUYw96RG+qKXQhU2RD/XviqunlpBPfe+rIYlLVex4ojzmV986uBq7pMQV/Ct/wd9hgkbq0eqaca+Ib7POZOG2ZmUmZMUXJhy0q+STOhZ+Kd/EF6BHKjMGIs9hTCIlkrtBmwamOQvh1lypYUqQmPZBI9trtuP4+jmJmMVlPEqfVuCLlgmLhGZoYmbemThIx4nHpUHX30jclLyovK1fmHoq9YbPE9BGOKJ4AKHIpaoBKoGNtlsyJAlyOAZs+YsMbX2PHV+1zFaPXiY9AUiI5AW+PPbBJfgV4Wmkmd4DkR5xbPrtfhiWZYMdfRmkDq+hZk4oKgbzMDN6yl9zYc405J/gHgvvh1iLWZrZRTFEOnDUhKcu74REH7aD4T1z759wxXmyLTvWCxKSG2D96fMt5OmyFbL90lwP8fKmiQAEUzsSzQVpvVBNQDDQ2scLJYONHD5DlRbTuuP9FMEzFB5TZF6uq7uXfIFjx9az/rDQaqjcvS1411f59I287sPO5Ru394qrSS9xxKDYiVW2HdSMac18WVn4nrOTJhZZWwQEXyiYVKMcUX4tKuNNAbxf39+/gM6vxDCYxHs5iLdaN8DYROFPMsd8+G5fH/d02v/zSOJxmy8j8a6HGOGEL+HOfuGIX7rwl54WGGAF9ByJ63koDqtGUX4q+0SuV4a5F0rbf1H2hWGAvDaoLqJ1RsOwt7Agw84Ojq1vDVYJ5NWyF92AE0bo+voYN5NpOoOnr3is2A1RJuBejLIiSs/DLxQlhhKAy/WsQ6J1+CKy9qajDgbeOrdvDbABZmYWSLZk+LeG9DdKPEiDgpUyYqqqhJ11TeLbTEuXprYEzAcsjAirZNte1Uh8yERoGwnzN42vqzYFZs6zxPyz0O0rs+Nkcbv
+ qBWSGtLP
+ fxWvce0g6tQ09VJs5o8TAANHyvCOs5k5LtcJ60LDByuvaOuTA/EAaFBX7GGiSs7A/niPwC9OLznQkYh+zYWNjwyqgTs531OPCcSQW0Ww40qLjT5kRxUNfLppMk9moxTDbPzHRYacWZ0Symxhl2BpMlj4lxe03YQFnqfhNraZ9wD+mzo2mdu7SrvUOtt/K5cKbJeXPakHu+xRS1e4A4P/6OOZYk8lHPQZEX7A6JYx8PtW/WyR99tjt0I59jvPDIZvYJ0cYJqF0lmd27BUK9HOveaGst2qIqHye8Y85APndRzaaVlDgdnG26Vi0GyC9VbXzoASrjk5tPXsDUDBIQ2oNLJt1Qf6dlIKyUHz1RgDZEYJWLon+hOWKAxhsnDibX9ttv+ZKCxb2ZYjx0j6bFvkWV2kDMRYEB0SW+eVSVUked3C6+kVzYxTm4eexBsvpJR1+RxaIKlSbNxIp9IwcHY7q/3Omew==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,42 +106,95 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-flush_tlb_page API callers do not guarantee the cached translation
-to be always present in level 3 of the page table.
+While a memfd is preserved, adding a new seal must fail with -EBUSY;
+re-adding a seal it already has must succeed as a no-op; adding any
+seal to a memfd that already has F_SEAL_SEAL must fail with -EPERM,
+which takes precedence over the frozen state.  Sealing must work
+again after the session is closed and the memfd unpreserved.
 
-Fix this by partially reverting commit 752a0d1d483e
-("arm64: mm: Provide level hint for flush_tlb_page()")
-to remove the level 3 TTL hint from __flush_tlb_page().
+The test creates its own memfd with MFD_ALLOW_SEALING instead of
+using the create_and_preserve_memfd() helper, which creates the
+memfd without it and thus unsealable.
 
-Fixes: 752a0d1d483e ("arm64: mm: Provide level hint for flush_tlb_page()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Linu Cherian <linu.cherian@arm.com>
+Signed-off-by: Long Wei <longwei27@huawei.com>
+Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 ---
- arch/arm64/include/asm/tlbflush.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../testing/selftests/liveupdate/liveupdate.c | 62 +++++++++++++++++++
+ 1 file changed, 62 insertions(+)
 
-diff --git a/arch/arm64/include/asm/tlbflush.h b/arch/arm64/include/asm/tlbflush.h
-index a05520d3a013..618ec7480242 100644
---- a/arch/arm64/include/asm/tlbflush.h
-+++ b/arch/arm64/include/asm/tlbflush.h
-@@ -347,7 +347,7 @@ static inline void __tlbi_sync_s1ish_hyp(void)
-  *	__flush_tlb_page(vma, addr, flags)
-  *		Invalidate a single user mapping for address 'addr' in the
-  *		address space corresponding to 'vma->mm'.  Note that this
-- *		operation only invalidates a single level 3 page-table entry
-+ *		operation only invalidates a single last level page-table entry
-  *		and therefore does not affect any walk-caches. flags may contain
-  *		any combination of TLBF_NONOTIFY (don't call mmu notifiers),
-  *		TLBF_NOSYNC (don't issue trailing dsb) and TLBF_NOBROADCAST
-@@ -647,7 +647,7 @@ static inline void __flush_tlb_page(struct vm_area_struct *vma,
- 	unsigned long start = round_down(uaddr, PAGE_SIZE);
- 	unsigned long end = start + PAGE_SIZE;
- 
--	__do_flush_tlb_range(vma, start, end, PAGE_SIZE, 3,
-+	__do_flush_tlb_range(vma, start, end, PAGE_SIZE, TLBI_TTL_UNKNOWN,
- 			     TLBF_NOWALKCACHE | flags);
+diff --git a/tools/testing/selftests/liveupdate/liveupdate.c b/tools/testing/selftests/liveupdate/liveupdate.c
+index 2dedd5fc2534..cbd05e04c023 100644
+--- a/tools/testing/selftests/liveupdate/liveupdate.c
++++ b/tools/testing/selftests/liveupdate/liveupdate.c
+@@ -359,6 +359,68 @@ TEST_F(liveupdate_device, prevent_double_preservation)
+ 	ASSERT_EQ(close(session_fd2), 0);
  }
  
++/*
++ * Test Case: Prevent Seal Addition While Preserved
++ *
++ * Verifies that seals cannot be added to a memfd while it is preserved with
++ * a liveupdate session: F_ADD_SEALS fails with EBUSY. Sealing must work
++ * again after the session is closed and the memfd is unpreserved.
++ */
++TEST_F(liveupdate_device, no_seal_while_preserved)
++{
++	int session_fd, mem_fd, seal_fd, ret;
++
++	self->fd1 = open(LIVEUPDATE_DEV, O_RDWR);
++	if (self->fd1 < 0 && errno == ENOENT)
++		SKIP(return, "%s does not exist", LIVEUPDATE_DEV);
++	ASSERT_GE(self->fd1, 0);
++
++	session_fd = luo_create_session(self->fd1, "no-seal-while-preserved");
++	ASSERT_GE(session_fd, 0);
++
++	mem_fd = memfd_create("test-memfd", MFD_ALLOW_SEALING);
++	ASSERT_GE(mem_fd, 0);
++
++	/* Seals that are already present stay addable as a no-op */
++	ASSERT_EQ(fcntl(mem_fd, F_ADD_SEALS, F_SEAL_SHRINK), 0);
++
++	ASSERT_EQ(luo_session_preserve_fd(session_fd, mem_fd, 0x1234), 0);
++
++	/* Adding a new seal is not allowed while the memfd is preserved */
++	ret = fcntl(mem_fd, F_ADD_SEALS, F_SEAL_GROW);
++	EXPECT_EQ(ret, -1);
++	EXPECT_EQ(errno, EBUSY);
++
++	/* Re-adding a seal the memfd already has is a no-op */
++	EXPECT_EQ(fcntl(mem_fd, F_ADD_SEALS, F_SEAL_SHRINK), 0);
++
++	/* Closing the session unpreserves the memfd */
++	ASSERT_EQ(close(session_fd), 0);
++
++	ret = fcntl(mem_fd, F_ADD_SEALS, F_SEAL_GROW);
++	EXPECT_EQ(ret, 0);
++
++	ASSERT_EQ(close(mem_fd), 0);
++
++	/* F_SEAL_SEAL keeps failing with EPERM while preserved */
++	session_fd = luo_create_session(self->fd1, "no-seal-while-preserved-2");
++	ASSERT_GE(session_fd, 0);
++
++	seal_fd = memfd_create("test-seal-seal", MFD_ALLOW_SEALING);
++	ASSERT_GE(seal_fd, 0);
++
++	ASSERT_EQ(fcntl(seal_fd, F_ADD_SEALS, F_SEAL_SEAL), 0);
++
++	ASSERT_EQ(luo_session_preserve_fd(session_fd, seal_fd, 0x5678), 0);
++
++	ret = fcntl(seal_fd, F_ADD_SEALS, F_SEAL_GROW);
++	EXPECT_EQ(ret, -1);
++	EXPECT_EQ(errno, EPERM);
++
++	ASSERT_EQ(close(session_fd), 0);
++	ASSERT_EQ(close(seal_fd), 0);
++}
++
+ /*
+  * Test Case: Create Session with No Null Termination
+  *
 -- 
 2.43.0
 
