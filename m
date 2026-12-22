@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C1D7B606A333
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 04:44:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B00C1606A31A
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 04:44:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WWEL/ZAH
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=l89rKIrY
 Received: by kanga.kvack.org (Postfix)
-	id 3B1886B05B1; Mon, 21 Dec 2026 23:44:43 -0500 (EST)
+	id 3D8276B05B2; Mon, 21 Dec 2026 23:44:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 388D46B05B2; Mon, 21 Dec 2026 23:44:43 -0500 (EST)
+	id 3885D6B05B4; Mon, 21 Dec 2026 23:44:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 29EBE6B05B3; Mon, 21 Dec 2026 23:44:43 -0500 (EST)
+	id 277996B05B5; Mon, 21 Dec 2026 23:44:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 08F916B05B1
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 23:44:42 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 6E30316018F
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 04:44:42 +0000 (UTC)
-X-FDA: 85570378404.16.DE720C7
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 026FF6B05B2
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 23:44:48 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 38549A9B85
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 04:44:48 +0000 (UTC)
+X-FDA: 85570378656.03.10D26D1
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 684FE80004
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 04:44:40 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b="WWEL/ZAH";
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf30.hostedemail.com: domain of linu.cherian@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=linu.cherian@arm.com
+	by imf09.hostedemail.com (Postfix) with ESMTP id 7EDB014000C
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 04:44:46 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=l89rKIrY;
+	spf=pass (imf09.hostedemail.com: domain of linu.cherian@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=linu.cherian@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797914680;
-	b=rEFVg5bLR1TYzuMXwAcguQ/nqbvdACRDkYEGam9BU+MVKxpSN9fHIO3xUYXrofE+k3vx4a
-	vBxBkzLhX126jFB9OdnUCOzv1DtOLLqDwJxPiON0eTb8W+I5FWLdzIboI3ngeRaOgUXt9T
-	FhT/oNFjqJHv5xMPlU398opoe05Gmh8=
+	t=1797914686;
+	b=C3XDPA5bzkwJuGGqs7hCSjwz/R06H2JB1pr3G6Qfk2Aw2vwcrjDLxsoYXeJrLrKlqlZh4V
+	fulPbd9bQVpkDyfNg7n7bGlGCigRTffMcaqZN6wKvqARRVERtbjDY37M7Y49u4jrONzvVT
+	ldOssFhZGQxSQotmlcBAfT21SjOuHzc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797914680;
+	s=arc-20220608; t=1797914686;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=NvEQuTXY1zaSntp2q8++pDsnsNZo/0KC312YBE3HNao=;
-	b=j5+ucbmRPCUvGA4609vvycNZE+rqPquMyico5G/BREQTSwRlU0Ua/XsACN1kxDVdGMx2jy
-	uCUTIYf7AVUEidzLhjnVumrKCFuBJlVW2MX5dyTZg9OXHsPFqPL71bIjgW91/PctchsPaY
-	cxV82WEWRHCf/9Byp5MUuL2Mq/NCccY=
+	bh=DI5TwSgoSB4nBGGUuFfUpD4lQgXEOlpRFSkuaLgWA3A=;
+	b=nxj99ReX+PIVfyIEbKpD4zrp5N7lKV5xB/Q1pHQFdwlN4R30fWO//+bAMgQG0XnkBm+Apl
+	XYSYmhd2uzTp4I32leM6lHvk46tTgu0/HM1oUhISANH4wdXVr23t5b3JjzBtALrBqjQ9H4
+	TILFmqLtd1SP+1aynI9F4RDb2WS6C/w=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b="WWEL/ZAH";
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf30.hostedemail.com: domain of linu.cherian@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=linu.cherian@arm.com
+	imf09.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=l89rKIrY;
+	spf=pass (imf09.hostedemail.com: domain of linu.cherian@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=linu.cherian@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CCD081650;
-	Mon, 21 Dec 2026 20:44:36 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BB6251576;
+	Mon, 21 Dec 2026 20:44:42 -0800 (PST)
 Received: from a079125.blr.arm.com (a079125.arm.com [10.164.21.43])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 5ED083F628;
-	Mon, 21 Dec 2026 20:44:34 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 12A873F628;
+	Mon, 21 Dec 2026 20:44:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797914679; bh=FxYrbQagD7tZlnq3qPy/MmpCvHirjVQG70/6yCuY/Xo=;
+	t=1797914685; bh=ptoBBSPHiss4Y8xYrNI/EOLTM5ofNHIGMTUokMGGAmI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=WWEL/ZAHX9sYPuDXDT3EmsrvJk9ZYmOQ+fmX6TvwTZxPRN2l7xGn5XwHw0LxONYr5
-	 zxZ+DNaSB/2dguaIZTYVlT5Nea5FvxSQay+ycHqtdyKeMHC6OMVYIbfploxakyIKKT
-	 qD1QKf65E6Teaxfdsp9h+WXOynOBaJ2B25M+pE1s=
+	b=l89rKIrY09oAZVXAWXPtEk8tdj00r01NCF/Tia1m1zZ2LDJCLCzGblPjYlUEw79yj
+	 G0LEFYD1Pf95+V0kb90W0RQadz4JmhoOFzYN4p/jmVNgQhKHg8ssHRak9+67BPilZy
+	 hK4Ngw//36TXfn5cudMw0wkrPlLbfZOk2UXBkTXI=
 From: Linu Cherian <linu.cherian@arm.com>
 To: Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
@@ -76,28 +76,29 @@ Cc: Mark Rutland <mark.rutland@arm.com>,
 	linux-arch@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Linu Cherian <linu.cherian@arm.com>
-Subject: [PATCH 1/2] mm: Clarify size/leaf level assumptions for flush_tlb_page
-Date: Tue, 22 Dec 2026 10:14:03 +0530
-Message-ID: <20261222044404.275475-2-linu.cherian@arm.com>
+	Linu Cherian <linu.cherian@arm.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 2/2] arm64: Remove level 3 TTL hint from flush_tlb_page
+Date: Tue, 22 Dec 2026 10:14:04 +0530
+Message-ID: <20261222044404.275475-3-linu.cherian@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222044404.275475-1-linu.cherian@arm.com>
 References: <20261222044404.275475-1-linu.cherian@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 684FE80004
-X-Stat-Signature: tyrt1bro4zjncbmsb7p4xtzwyj3mg8am
 X-Rspam-User:
+X-Rspamd-Queue-Id: 7EDB014000C
+X-Rspamd-Server: rspam03
+X-Stat-Signature: hesq1h67euanrac1zcbn4r49sy3th7t1
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797914680-311077
-X-HE-Meta: U2FsdGVkX18qEbpI8+y0HX47r0CrIFr9PNS8Q52ns065rW0zDnpZpDoMA8NAFOu7lSGBkLnOqgldsQfxZE3wqR1GJtY92D1T6z1PC3+HYtZzaTpPFMLpNxVVLaw43ouS05Lt9X9jXJ6lNLvBB11y79hxk8/qd3WFkndBB0XnqGRL0Ky1I/cadTMoUtMucgsv/gvUlZfWQxh9OjzJmhTVBAMF8Vb4UDKgi3I40S3qaC+g2S0DsuzEGzSY5X4rWzXDp5sLkwnqyJ4c1t6R0n2ckGRIQH4/Iel45XtSeptByNpRudIX2yc+o/JKx5VJU1w4nG37eteObfs9ubtJ/svCMx+9o6IgvJhNZ8nH8saPALtMVHSLQcm53agqfMjY4WQ2cyMZce6X6jhvdrFSglv1An8RLKJ85HjSjpI+gLCeHZA0FtwiU6d3GbdEr7QVEMrLKJdau4nYboyxqHpba4+AXtnKqKEdXov8RG+QuoZgCIiFFmz50TxFiODvpn9Dl96IfM36LJIdp2NgSLqa11inIGx5vZ0yIVvA1YsAlGdI7nI2IhQNSinf1OQc9jhMTopRg33QJ4oGFRhMPZ7je8RNbaCoDh5b7VVEywm0hJT/kjZza2oAcYTurrL4BxGNSXEXbAgTypIXpcODiKqsn+A1aWRDJP/1YXCAK5F0n7O39a+K6ONW1lwrN7R1QZ+V4SnKH6bcl7qvT0fbIIFWOuqU8rLFkGCl2l7F9mp6KbsopwEj6hpd4imPZGr+MuVsoVcw1WJ2bVue5qvk1CmMjS1ZgUFPiRk+zLgF2qbSVm/DAgORwA50iGkgG9vxJfT1L7pM9YN0S8ocSAFBCyVzjK+ajqllsOy/GoCvyUzdYrtCJ0673RZ2kdEh0EgeMyAd5kO4ZuijncKpt/yvgWmwGjQKygMQVvtNGljHBdHmm9Yqab98j43fcDIHgqGAO+T+3C/7XvNxLYglIc6k/12fJao
- unuYAlhL
- ngmdZqSXBxbwaTZ0fBb7wsKP5WCNmcsLm6ijAvMq42omgHaviyCYGwBmil3mpWl5j6Qpntw+i6tkt2h5LAezXuAmuqGBtOxmEks9qXuw2SCz6esDrWUul/DXmjD62mAgdu23YkxRZAgGE9Gvmw5g4Ws7YF1EmuR1M93676sGX3gE8tXzdole6fBv8THLty7IGHmfSRCgoul9Wz4fHQnl/6+FS56SrRwHw8N7vRab9RzOxsZWPV5AILen1SkINPyL5vN1AJRgQCdtOmI4dWxi2XhLdL34i3DukkZ3MRczhuncX3Yd8r/GdRg+CzleQ/z6FimTJgE0Fos+7c5GMrXKqLTJdFdDoJbQUd4vwyt+1bHis5+PtM8Ia1YR8o8ysDi5FeXbQzCO8mf4GABve07zibzOLLNe5x8Asr8Gx+C8SNZDza4OIfc5Q45fD4Ee3zqifjQ1uRcLpYaRxg5SkHGaxUWJ0G7k85755QT+V3rov4EFfNgveruBOw6sW4TPoDjQEkwNAfxb3afmzk5A=
+X-HE-Tag: 1797914686-667473
+X-HE-Meta: U2FsdGVkX1+VlKRPhRGxgWAqCC48tavLtrbQqT76d8r9IelNxI5MEKWP1oOaHk3fMs0o+UjUwOFee2+qs9H/nToNyKLFAT1G25G04bhzn5236I8vnOGzCK+bHbLKjqyjfhM24KSorsd8Rb0Dz6kmMR583HrU2ldqbVa/qNY+6bk+c3gJbF0aN+ImBM+ALnNQTdOO9cQaDG9UcjVsuD2Rt9Hoig7ymGSVdUzrds3Ry6KypaW27QYk3XXPUZz3OHSWde12dwT612f3stxMmMlnBoi7jIn84eHri73Or06CjQAx6ve0ap8vJJ2fQuacMsH8fPvt1H5wmzjbkWToTnTsMCD/uLvY89VGON9D93e5X/Oa0SHyyAYcW1W25Bstvm4FSd1cACN1UTs9+4TTKyFWTMnNa8luPQxLqfCNGRn+gQBxcZNkm7XSUbtpMlHtx1tUYSfBiwmLYsOo++zVvUNOWd5+bTqCsQNoyT0PDb/OpFa1MEFo3URhZFtceCx+EqeMj5onv4g2LC4pnFe/TBTr1cJARhM+LwLgJnXioI/rHeaubirFU3lkleHTn4/1bLGMQk4229vD9xxYlR3jPXY5Dmt2rijYVc3kSi2++Nthz1BBfAN47EQudHU7sOF3p0tqNm3HiIs/qVQQyD/ET8+0Rk25Tv6JMEx9Ho9V+ciZjHST0SBP+ce8n5TPgsOE2h1eKOwn96VosExEjCtz1XrVpbIKZTmwlRUKqeMdcUTx6YnsGQ1knna0heIdH5D2RuNHELDfK/lQ9Rl+KZjT9/a/x3oY1rMQ3fOilEJI8sshFu67F8h61YIw9Y4TcFaTHdFZziytopbMikIDzuisx0fUr2LC9N8OQG7LcRmIdeu3KXXpaXUQbB5G/BXBkIny/VoJ3FZVN9JtxrukPSXYpUoKnk+aM1Q53NaJOlWrEWXTgnzn3ysxkXgWxcGWsGzq+BJji7XzGu0LcFqoBDDO8wI
+ RUsQ5vBF
+ RCbBmp6/7Ns12b7frNlNb6JktfIReR8PqSHVgiaBh8jlCCjakRyaiq6n2m5OFOgYTd7k51IdYrS5s1kJljB4/oY0byhJ+YDRc5njyjHxc657RFezTNaHedVrp14Fh0qucjoPxonH69AmuWPOgTDCirgEoFiBLyRQ1Fu8/nbzpCesKhPdx6Div7JwPcU7U/1sbuPe06wKg9ef0p8ak7CSV89CITcfCE8mPhWlQCpb1OtBNiZLxp5+b8ZAqiqqE/Yhd3DeZTh04aB2RUveDaj5hM/JZi6s52PazpSIwYL/HBY0dASRqQ8teb3+Cfgboanfw9IcVzSePGe1XLqnGsGWzNhHiDWumdiwtQJm4PQltAk07xL+Gly1e7pDVnOg7XScLKswA80PVtpJKEO+/Pt2qQuepGJ8hfu7thari3qTr2bDnjvupfp17VBunxMbAfOka0705oIoZBt0omnW0Xaroe0E/xv879GcTwPVZJBXtK5pI5ym/GFEsV6stTSCQuABTQtAc29XikW+ONybNzjmgeyfZ+diJwcdYIafC
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,43 +107,42 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The existing wording describes a PAGE_SIZE-sized translation,
-although the cached translation covering the requested page may
-be larger.
+flush_tlb_page API callers do not guarantee the cached translation
+to be always present in level 3 of the page table.
 
-Clarify that the flush_tlb_page API name does not imply
-size or page table leaf level of the cached translation
-on the TLB.
+Fix this by partially reverting commit 752a0d1d483e
+("arm64: mm: Provide level hint for flush_tlb_page()")
+to remove the level 3 TTL hint from __flush_tlb_page().
 
+Fixes: 752a0d1d483e ("arm64: mm: Provide level hint for flush_tlb_page()")
+Cc: stable@vger.kernel.org
 Signed-off-by: Linu Cherian <linu.cherian@arm.com>
 ---
- Documentation/core-api/cachetlb.rst | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ arch/arm64/include/asm/tlbflush.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/core-api/cachetlb.rst b/Documentation/core-api/cachetlb.rst
-index 889fc84ccd1b..835f596e1da0 100644
---- a/Documentation/core-api/cachetlb.rst
-+++ b/Documentation/core-api/cachetlb.rst
-@@ -72,13 +72,16 @@ changes occur:
+diff --git a/arch/arm64/include/asm/tlbflush.h b/arch/arm64/include/asm/tlbflush.h
+index a05520d3a013..618ec7480242 100644
+--- a/arch/arm64/include/asm/tlbflush.h
++++ b/arch/arm64/include/asm/tlbflush.h
+@@ -347,7 +347,7 @@ static inline void __tlbi_sync_s1ish_hyp(void)
+  *	__flush_tlb_page(vma, addr, flags)
+  *		Invalidate a single user mapping for address 'addr' in the
+  *		address space corresponding to 'vma->mm'.  Note that this
+- *		operation only invalidates a single level 3 page-table entry
++ *		operation only invalidates a single last level page-table entry
+  *		and therefore does not affect any walk-caches. flags may contain
+  *		any combination of TLBF_NONOTIFY (don't call mmu notifiers),
+  *		TLBF_NOSYNC (don't issue trailing dsb) and TLBF_NOBROADCAST
+@@ -647,7 +647,7 @@ static inline void __flush_tlb_page(struct vm_area_struct *vma,
+ 	unsigned long start = round_down(uaddr, PAGE_SIZE);
+ 	unsigned long end = start + PAGE_SIZE;
  
- 4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)``
+-	__do_flush_tlb_range(vma, start, end, PAGE_SIZE, 3,
++	__do_flush_tlb_range(vma, start, end, PAGE_SIZE, TLBI_TTL_UNKNOWN,
+ 			     TLBF_NOWALKCACHE | flags);
+ }
  
--	This time we need to remove the PAGE_SIZE sized translation
--	from the TLB.  The 'vma' is the backing structure used by
-+	This time we need to remove the cached translation from the
-+	TLB covering [start, start + PAGE_SIZE - 1] where start is the
-+	page aligned 'addr'. The 'vma' is the backing structure used by
- 	Linux to keep track of mmap'd regions for a process, the
- 	address space is available via vma->vm_mm.  Also, one may
- 	test (vma->vm_flags & VM_EXEC) to see if this region is
- 	executable (and thus could be in the 'instruction TLB' in
--	split-tlb type setups).
-+	split-tlb type setups). Implementations should not make assumptions
-+	about the size or page table leaf level of the cached translation
-+	that covers the requested range.
- 
- 	After running, this interface must make sure that any previous
- 	page table modification for address space 'vma->vm_mm' for
 -- 
 2.43.0
 
