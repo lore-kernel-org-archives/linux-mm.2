@@ -1,147 +1,127 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 421F2606A31A
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 18:07:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 63758606A31A
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 18:20:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p0+Etuxs
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zAK02VH0
 Received: by kanga.kvack.org (Postfix)
-	id 588846B05B0; Tue, 22 Dec 2026 13:07:52 -0500 (EST)
+	id 46B496B05B0; Tue, 22 Dec 2026 13:20:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5394D6B05B1; Tue, 22 Dec 2026 13:07:52 -0500 (EST)
+	id 41CA16B05B1; Tue, 22 Dec 2026 13:20:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 401DD6B05B4; Tue, 22 Dec 2026 13:07:52 -0500 (EST)
+	id 30BAD6B05B2; Tue, 22 Dec 2026 13:20:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id B96C36B05B0
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 13:07:51 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 3CE9A1218C5
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 18:07:51 +0000 (UTC)
-X-FDA: 85572402342.02.1ECAA77
-Received: from mail-vs1-f50.google.com (mail-vs1-f50.google.com [209.85.217.50])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 3DD1780011
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 18:07:49 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=p0+Etuxs;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf30.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.217.50 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797962869;
-	b=3Uo+JUiW2rSs6B5nyZ+wAis8qhl4f/+mk6leqPK9kQ8Pv1O4zQfWvabTmRv/6tFGDXpKOC
-	HgiRxL20b7hdwlsQGyT23plmvAAuKV0aRMNJTchOirVk3oXgBRCx6F4jckH6wVF2WLVNLY
-	aELW4yqSqODwPKk7wrYY1QYlc/A/hWI=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797962869;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id EEC1C6B05B0
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 13:20:12 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 5F186C03BD
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 18:20:12 +0000 (UTC)
+X-FDA: 85572433464.25.E35FD31
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 7B4591A0004
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 18:20:10 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=zAK02VH0;
+	spf=pass (imf19.hostedemail.com: domain of david.laight.linux@gmail.com designates 209.85.221.50 as permitted sender) smtp.mailfrom=david.laight.linux@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797963610;
+	b=WACughRSuTCHUVTQto6d5NC6qmRUxKFA5GAsbYxAFhH/4yB8DiKZTl0A1BcsE5W9RYvkuw
+	CC4qGkucnVUCvBHRpXICjx3/tmWp8JeZsx8l1J8EYTQJSRb4gtXm27/zOSxFsw9NgArakK
+	3FYQoVXtSTNx+ZqiW9QHzbAR/UkQmy8=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797963610;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=woj+TeEVrF4O3hpntqSgl1YjlYNi4UDwUXzhCaXQCHM=;
-	b=LHaXj1OzmVKn2Q2DvfO4Kju7UcPwrPgHaJIIJyCbtj6ug1L7QxBmKy2n8XFgTy7ex0EZtw
-	zZq8rwnCsoGktLcqEeqd9PSaQsB8RNDYqWWHUlW9bXSPWwEVfCgVp2s5wdLuGVBmOtPnab
-	p8F4ttz7RF6Qh200Wp7df/6NHeXuCXk=
-ARC-Authentication-Results: i=2;
-	imf30.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=p0+Etuxs;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf30.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.217.50 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-vs1-f50.google.com with SMTP id ada2fe7eead31-7dd8fd40c89so312447137.2
-        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 10:07:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797962868; cv=none;
-        d=google.com; s=arc-20260327;
-        b=r1yT7ly0ZUWvuUtnKQLD4JJSCqOoBpaoJaqUr6w0nmUJNJtuBG+c6vjvquIuZuB8Iv
-         yuweaHhGsSHprSjSd2AC5nGV8xkJw0CJF8DdLnwZdM4iAqhxL4hOIbXD7+RccBGTgTgd
-         /ZMbXFUan/ODeS7PRhZzvjWv3G5YJa8PAlIHxDNpCmfF02lQDBsuaNT9xhZu+u3AhXV0
-         FFC1Ri+HdugEyGbZ4KQsfpTlOj6U9jWDU+PLkDoN812tW1cZ2ywwO1fAOMX/nlEJGM0z
-         7ODBB4urqaOchjPv1WgvyGArOUrGFmMYOyfLkuQFAS34TYYgl3lJTBLu85o+W4Qo+UOU
-         1ujQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=woj+TeEVrF4O3hpntqSgl1YjlYNi4UDwUXzhCaXQCHM=;
-        fh=DkxPh7CFLRoesFBYkf2ZA4nJT5kf6qZ9dp30kwsfeN8=;
-        b=KsOFBOLo4Rfk93nPMOkocxNVkZ16atov+1gOLCQji5Xy9Lao4zqlWzlWHRbqEOj2Dc
-         JA84ma8g/7kwJ13uLl0vpiaiIxOe7wS9HU4aRfqfKZGqomBO5JY+/TMslMDaqEW1XzJW
-         LX43S+Ke3KACfuFsegq8+6CWfPsYydtLxHduRqtXZ0ExvmWF+uedLN5mE18mbrsW3eXF
-         3BcHXv/K+AAcGIE42y6+h3egljRLZOJ99n3Ns4kWXDi+SSS4Z+D1QPJbjnU7gyKsx/Uf
-         HM1g4l+qVF2Ie7WpCUhBYd/SSvci98t7Sp3WmrsgQm3mArIFr2AqzRh+1VwYHIka54sy
-         zeXw==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	bh=ZhqqmPVa1WWn4L/Ea/PUYYP2Dkkvhg3NHIPT3xYZPog=;
+	b=13HhXp0QRIz/GIFJ93fW8Av8QRAVjcnuuDKLOYHiT2ty/QfZkCF0L0u46mnIJSBQtqOjQy
+	6q4FtE/GNZdQrp+T2JeHEQaHksXZaVu/1FPJ9B9japkUw/dFYvQvddDNxFrlTuR4SfCP6S
+	87Jb5NiLyxku4GoN0GmlLBWxqg6dAIw=
+ARC-Authentication-Results: i=1;
+	imf19.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=zAK02VH0;
+	spf=pass (imf19.hostedemail.com: domain of david.laight.linux@gmail.com designates 209.85.221.50 as permitted sender) smtp.mailfrom=david.laight.linux@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ef23c94113so1009703f8f.1
+        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 10:20:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797962868; x=1798567668; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797963609; x=1798568409; darn=kvack.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=woj+TeEVrF4O3hpntqSgl1YjlYNi4UDwUXzhCaXQCHM=;
-        b=p0+Etuxs23VcDCEu2SYpKahHsRREnGaueuwm5YNddLO0yPVabKL2pfw4jEFwq0ZGXQ
-         Un+qyWaVQU5D/vBERw1SG+keDf1jTDPOeH7Pnu2V7QXHD8+/t7dgraEbBSzMncf0xmgw
-         9xPLVkjZfcc3NvOmSLJMWdjWgIq31PMgLdPOTdFrynFGgozjvnHxGVRTA2w9S8VCr0da
-         eIi47OnVZJlU6+USDr9ztTKznnxrotE8UYMQpuNnvxjLvCTn6WesBHsUczobyg8k8sLX
-         vq9sbr23Ylmu70A9MBHjvtZ5fIbIaWXBKcVlOLEyiYAZY/liDZ/cvkMb+drqEbHE9omX
-         QENg==
+        bh=ZhqqmPVa1WWn4L/Ea/PUYYP2Dkkvhg3NHIPT3xYZPog=;
+        b=zAK02VH0uKcTit9Ml5Jmn2okBLHTeoNkCAiePwu3lMRO86CAJTvH0ehCiIjrg7p/Pb
+         aa7mCMv5MwRPqYRPROcuEgVsM3DNYPEQm57eym/FAvQjDalPQy+lz+dQ9sv3E9LIO+qK
+         Ds7Ew6JHQaL+tLuY6rAO18DnzmK/2Hi0IsvbIBXDPbvNdudStbaW0yC5h3MyAL0OrGEr
+         /vv24M0cPPw8Euc8RV6yQ8FGYyqooKyE5hiu3yeqP8UWm61G1B2Kk1wVOuzr5/kTwyHy
+         Y24DojH0U/wfrp/DvfFoJ9qemzJ4K536Fa5fTNZ3d7K8zypEg4/lPuQ/5K7Jc05kET3P
+         QO1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797962868; x=1798567668;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797963609; x=1798568409;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=woj+TeEVrF4O3hpntqSgl1YjlYNi4UDwUXzhCaXQCHM=;
-        b=lLzls86PCrxEp7g4jcPh4BXXy2kBcWI0Z2BdauP21FxEkBJNdHMk8jUvBLNa8u0kJK
-         hBXCsDmVotzpUOgWTJPjz11ObQAP5nZq/m3wM1dqicfIWtpV0lgDyHoZpybdsSG2rCoJ
-         kf3Rh73LEMpgbE4twDX4vLpkVapslvzq0yK9legDch+DhOrYP06FEQjy+9h7nV0J31lS
-         C4h4IJ5CRmbkdjRhAxblWWNMIpT0MGJYZHbwkVCJeuw6OJ96rtFNLWIVzxBQbVUKCzus
-         F//oyCdnIqySxFPYiw2Jly1lQJKPUu+X7G6wfhpQexBebDhlQw48OdogZqQAFHjkHSy6
-         MrKg==
-X-Forwarded-Encrypted: i=1; AL+hErGxs7BWE34WD+VLzLxXKM28HJt1JVChVq4u+gQJxGIt/jjqVs42fS9T2MY3+6JgcejmVvF/64yPAA==@kvack.org
-X-Gm-Message-State: AB4q+uGbJnMI0Hca5Hd15MqCLT7pIAPwDtX1xNZwu+oRyWL7RfyF044W
-	+cmZixNDQ29/pzD52Mj0aaRbsWfDVJYpC4+RHMW/9Vh7julRb9gHQOsdrkQv/92r7ycvdJxISaA
-	NgaCFaByl0PrYtPnwaV/rTqyOEq4j16g=
-X-Gm-Gg: AZFdTZeSyUfu3zdBR833PV8+HiOg/3tb6YUJMgVSK+/gQwKvGFYM9Y85xAIXBBGs0Dh
-	aPTETCCcMw/w+rog6ZTQilszHsES9k1bu7JMdhfGeLnmr7Ktahlrgnum9pXvIWMiEZpCeUCL21+
-	G/swp2+s57z9Niwc8mRR2IN9pLzNd1Ypl9heHZALk5QQfsrCzv/IBrpnjehp6DIZxGQUi795X0y
-	PVJuqL2WIFGInJX0nA2yZ3jlncZiGpuO67HBiM87SP+gR9tDfWazpFfWvRwme1R0cqMS7z3JFHi
-	OYwzsHIAJh7AZaYSdtZgMH7ECLs9OC6JIzR9EBJ44K07EUqzchWvkrzM5Mg90DaLMXmA7UidHqi
-	CafwKIxx2Q0nLcqiuzwc3t9UfECRHgfR5RzWZ7pQfAkxfgL86xKNtuozhJmy1wPilXfMG+hTMSC
-	BhNqpvszSrdK24ww==
-X-Received: by 2002:a05:6102:41a6:b0:7db:6b:d0e5 with SMTP id
- ada2fe7eead31-7ddc0092c06mr1123197137.31.1797962868060; Tue, 22 Dec 2026
- 10:07:48 -0800 (PST)
+        bh=ZhqqmPVa1WWn4L/Ea/PUYYP2Dkkvhg3NHIPT3xYZPog=;
+        b=M0iOQTk7/Vt465AiPrz4tZVmBoOqlCjAYuMaOrU0SRG3X07OaKp79Lsm2BNLFpnikR
+         vu94B3+U3ZGYfYcsi0r/nMS/uY6yVgi0fBROfpv2w3XBoAxO55bxlxP7dLcLUdfuVJRn
+         c6lqN0IGq+zIkVnxo9zjc9GS0i/ubW728yXZXLjJNZHFlOcYjPgrjTUo+oM49kJaQv/K
+         WkucAzOZp8ktjGfvNuCQBtbnLzsLYfwaeYugzZlr5JHh3Khu5AZQmlgtLePxhaxCZktd
+         Z8tS4IH9dTwfA1mMqSGrnqcVfl+xppXCHoPdryJqhC93yEZR0o/WF4oudaI4LDXp4RqT
+         nDOQ==
+X-Forwarded-Encrypted: i=1; AL+hErHe0klux9w7AtnFvb4xuIDnO6SqkmwnmXGoCGeKa2C4TunYxyJ0QCgdndn+94DhGmk8K/CqSUMxcw==@kvack.org
+X-Gm-Message-State: AB4q+uFSnq3q+ZzVECXJZ3RH2E5x0lejMCsEBeENOsj9quHaN26xOzA4
+	9QdrOAbmmDEVW7L1r7/NOtOGYHCPDLK1paSLx2XsKPMcvnysftn/R8F5
+X-Gm-Gg: AZFdTZd68pBIDds90kYnJLW0KGK6B7izHLVnw65+E7DnC0cnVsMf8lCWnSxzs32UXXD
+	NI4o+US/tTYzltC6iEtN849UBnIYm3FBCiTVdMt8LVYDQQUvSuhVU1LrqPUDuJxhqgHWF9pyp6N
+	Znv2qGrXsLVfaU4m11amD8hCxDt6ftc0NpkzEal9r0/LD77wt7RIhYz6gDJQikorblclj8meFnV
+	XRIYUQIgtwsE9wb4rBaYXgusr1+kNWx9k3lax3RDNrQdFFOVIeeCmNCDkkfbTwTMrnBBm1+A0n7
+	bx90wwBf0n65fIBKtO69Gy1DoZCkHfT9uJyvh9nTK3idmkH7iX/GkcZV5jwxJb1LDZOj88Ftmrm
+	G/bhqFpvYH+2VR3DhKIhYUCxwZd9+nPqoxw5PBXjokt6ZH7xJ/pJNZ5eTEmFbFJHMbR0kDJcz0K
+	JF5XZvj6VqlEIxfDT7v0m6Sb2Umgu/PU1qJVHHbZF1ZF0ko+Y6G80mSQVceaf+LkLYRXKBPUMgP
+	r9h93a7zFSp5RoeXVzblYFX38AAqm+mY6jgiZegxYc05Zg89YW3mStwdGZGK5A1F1MjxE480n1k
+	yVw7WO67hfEyJIjB+HN/bbGtySMwxwLEhBQdchkk1w/OI1iNwuBgucEgMKlD7WUgGsi9bxYbkjQ
+	duUPC
+X-Received: by 2002:adf:e013:0:10b0:4e2:b53c:87b9 with SMTP id ffacd0b85a97d-4eff7c29f96mr5889236f8f.25.1797963608725;
+        Tue, 22 Dec 2026 10:20:08 -0800 (PST)
+Received: from pumpkin (host-92-21-235-9.as13285.net. [92.21.235.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13f133095sm71752f8f.14.2026.12.22.10.20.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 10:20:08 -0800 (PST)
+Date: Tue, 22 Dec 2026 18:20:07 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "Liam R. Howlett (Google)" <liam@infradead.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ maple-tree@lists.infradead.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 01/45] tools/testing/shared: take the word size from the
+ compiler
+Message-ID: <20261222182007.3998be66@pumpkin>
+In-Reply-To: <20261222031645.121343-2-liam@infradead.org>
+References: <20261222031645.121343-1-liam@infradead.org>
+	<20261222031645.121343-2-liam@infradead.org>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261217141511.3973653-1-usama.arif@linux.dev>
- <CAO9r8zOE0BgzA049Rq+QQibvxmyrhaRPqbd6U+1Ae4W2hH-uHw@mail.gmail.com>
- <e897bb93-3cdd-44a3-b4b5-a9be122b47e0@linux.dev> <CAO9r8zMa_GvsSAN=3_4RNt_FAnDLAbmYiAEkmf-Z2FnNj-XwCQ@mail.gmail.com>
- <e5cf78c9-35df-431a-82e4-bc06340d153e@linux.dev> <CAO9r8zP6ibRdzndW5HFm+i48Jekskh8rcQ1aDMG+J9bqQXTNRw@mail.gmail.com>
- <347652fc-1c80-46a3-b9b3-06e98a2bd865@linux.dev>
-In-Reply-To: <347652fc-1c80-46a3-b9b3-06e98a2bd865@linux.dev>
-From: Kairui Song <ryncsn@gmail.com>
-Date: Wed, 23 Dec 2026 02:07:10 +0800
-X-Gm-Features: Aa3M54rfwJ_UWSinSgxGEX1iVjAaKed8qk6ttt9lfm4LJMubKq2wOeuxAFQvQrA
-Message-ID: <CAMgjq7CBsA5U7tvnpNHwa+FAjiDTQY7mtuigACsgdKW9wPzoag@mail.gmail.com>
-Subject: Re: [PATCH v3] mm, swap: prefer nonfull clusters when zswap is enabled
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Yosry Ahmed <yosry@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, chrisl@kernel.org, 
-	shikemeng@huaweicloud.com, nphamcs@gmail.com, baoquan.he@linux.dev, 
-	baohua@kernel.org, youngjun.park@lge.com, alex@ghiti.fr, hannes@cmpxchg.org, 
-	chengming.zhou@linux.dev, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam02
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: fu3sr6otjby5s4nsskdozzmjnt3d61z3
 X-Rspam-User:
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: oijzb7bs4fqsir3qdqeffqourc13bhis
-X-Rspamd-Queue-Id: 3DD1780011
-X-HE-Tag: 1797962869-843593
-X-HE-Meta: U2FsdGVkX1+wj+YCJDqeyFAWs+5HLIc4bb4kkatVz/ltWW31gXsiSSi7X4Y/Zs+nf3ETv0UX1iCCJPZdVJ/2YYMW32bbbI0U+vEd3jM3L4wmp8h1m8CTmO8GvKv8ymmDEYpWCIOQYN66eCGiH1tz/tODCiRiNeZ25DQ0ueL6y6fpN3zhRPEFM0eMjKfqoadxFyRvpDXz25hnhpYdsQrwq4ED403/cdYMDy/rhdlDAFfsz6QnbZKBjTDCDa6C9wCmjMSh9GRxDaHwN3lkDEGfk+8LS5boNQbNrj1b493FdKjGa8DAbmhPA2aM3av5YlI9AQkPjlly8RDZgm6bPZ5RjY4pcHQiDGXrF18Bvv8GzbxwNJEse2wazCexZ6OFI1qMv8DgQaX9eBhNDlR869TgiVpy0b+NbESlIeQm2roHIOagPYOOr6ZGfqn+Ax0rwmIUzU0/PffAFGnTRsN0E8HIoPnKqKt1ReopZxJ9065Z+u9wt+C2MMzl7iAmTukNqNbJTSW9ZPBrXdqIbJliittZ7s37an/uat3cBCUNsSjgvJb/+/DLmXSMQf89YUkkN6i43jVrnY9v5DDWLs7tSZhPKaFbOAeW0898jF0iZepij+8h7dYVoCYQI+C68ZpHgL4DXwVKEC5Oku3NA0t7rpYyOBd//AOI2Gyh3uq8p8+5iTH6iwGhwy94F/LVot2lRks3krjI6Qr5WdtGYTyfXxp+ZOMpr7IOWTem3pEnxSE4o8W2mvioSdNMJvaRXhOsl3Z/3DWbM2LFrhIFck01k5FUm7OCwPgP/pTy4x6a0P0ANID5z5kPsZfZ3yXK1YncwmSCMRYAW5PTCbejDQc9G7CjHQXJBjBxdmwSoP33nGax8BPuk2nmprOIF2U4BgmBL/c+ZbdvrdkH3JGIlZnRm6G/QhZbGfi7SVUs4EgPW1LJCP19ybKlHcgWHcAmL8dK1KhGD1uHysDtmPQYt8O9S3l
- 9Y0Zk1ws
- dePgaqNJV4mqCDMZen/6NsvYmClceFDmDOF/XXt5HbH0flHNskvC5Ika7nxCDaDkU8JFsChoLw7w/Bga1gQAPAt1aPuU26Hc7yI64MPkw3sQhYPdFRMG0ZBAIHYoaiJ1It5is6efNFuro5WLXgFzmraGmLhkHHJ8ybi5CyFkNkGFIjv3I5+u8QIlMVQq9/Ltu7K01UsTGYyTodwhDFCayD9shyzW4P3wapb+DXCg6iqgrd5ZBSZ9J1fW7mnUPQwuH7c/sGUQhEs4ewydK5EdWWeGcZ0yb1Y4B+d7VorOAh2E+d51h8u2UglQknjX7W0kFnqpCSV1JJdlkp0D7eSspGGscXMXzrQvXsUjOlLECYsY6r/6xSdUmKcThBaSVq67WkCnCXQiQelbMgGSnghH6uU3lI0zT8T1g2T1UIxFAf478siunCxmUueyzP/B9GCSrbLOjg+uPzzqzxwAMn8tUmnZkmdxi2qRHcBcFyGDiXwbbvqa7tX/HeWm5A6B4ozE3zz/wwmynSi3kloTGGih3CfcQVmv0k3D+B31JgFrjyW5jZzhOLtaWsU/dU/KWQz8rEvWGmak63YHj5aEcQ+O9JoMjAJmDxkgL12pf3wtsSGZz2P1AmDdklfK++Q==
+X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_2 autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 7B4591A0004
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797963610-120239
+X-HE-Meta: U2FsdGVkX1/3nkC0qrUnLzrjJPnQnq0fJ5i1uHUkETr+4gFZihZ6caTSHc3ljQSf9Qn/GysgvePZdugH5QjQBYGP88M7JUAOnymAki+DY2R3REKVWJhsP6WF+m3Oi7Zoxe/ZQ7mRWhXHfEMa4xpe6S2uYs87Qza1R+TWOJhk70Bu2W57aOMbAYfi2+4Di1lm3H3+rmV2P2YXLuku19rAwstIrQnfypmScIffsa1n9WT36zAWWxlUcycxJC9yE+0oTy8cLhgLyEX5+II4iFhsKBLkbbHrKv5MTnzc0t6ZCNJNMsoXDxTbAqWV5Fr4bh0j2rmc2nyZe+FDo+KDXVFtABAOGkmKapibkjoYDjMsCf8xTs9EXjp2wU3ypw+XJikUdX0SNxkWyiCMVODcDnLSJWLRkIpZuFsoS2kEDdPqFM3E6VzgTaL5gn6IqB+B4N770z11LLCHuw0aoMR0ualmJFlfk9cbvo6KHyrsJrKJmF04KcyLKJCFAyXqy72WYmVqPKIBlK7Jq+5z15UiWxSodYAB6/AI1RrQuU2X+El+AJP8GVFnPTzo/4b5aCkzNzuyoY8vqJtFUubNGiez/qMXioyQAsxMkVEsP+UasAKlUutAQx9Sw9IprEArDp6WZVA8BgH0jFLp/Sdae1CLa1mqRCfiLSd+wxVYIAZ00qTA+4wWnD/aBaIZNvaTUAx4l0XPPxkswv8yOzcqfKKt/w43bkyIgDwYbVPyGkknFsg69dc7LbYC7QgGbgq2o5+ekLcg/fHWkiGR5ci7+2+laXtonMIxfp4g6Wg8HDZ1mMvmpdZOO1LJeX1prL3w8d+BArQIXknG/qsrB6LNOIUga7I8cxVvctIcugwmyEy/omACsqhzXggsqtXXILAmaC8eyslDZLySxIIVtpiybwEJ9OlCWte9HELudFGJDOlM2EbRwcWNg0ZADFTlitigVWCCDdnjtLnVyUHmFMcmbi6wAQS
+ uiruA2vF
+ 5mtGUHgiDHsdYOo2NdsWenJA3nnV5abT+1rlW9V4FN2UbMGdF6FPYW6efCsoa+dgF+/sDuW6EaCvBzdeS5cbUxPfqEigNma9Bw8u8As0gshmILUiJTuoq/6HqG6yh5cS33+ytkGwwxx9pddjBjOesxrtQZ6MgQ9q8wGWjaRsJY3fvN4E5VkP1JuUjjYFLo2ATwEXmRiB2tc8Iwo8sBxGy3u9qsErWj2XTkAmwjp4vhC4sv0QSdU5deqIMXJdiCPB7Fk25xc6RSmiUbQuzsBCFRFbLEBjmdVmw88K9StU6o/Y2MEMPpTWzu7oL7YAy2rqGbTGL5LPNPz+CT8ncYts8jp6fZw7EmW0sJQ9qbKpYt8N2Vswtztni6nRV44BpXOt208u6/+ULkjCIQAGuy8k2wR3n8xDrE9DcGQUK/ylNuxKoOTgvob2VKorpZ7kVgoWBVyeN6ZLpZ4mlnV1dtjgk7rH+ng/nC9WRCqjt9EbytMd5GB8l1D4+T+79P+nyuHhBuYQQ2i2kUiQhsW0hnROSvB0NEe/pfwRXK3wnEoM32620+tBPTgOpx+au+7yWsiUfa1Ymw871ABP8j3aadeziv0GrnsUgmqfDQ2cNaZ8cEnoiXW5qZPsGfKXP/qcSKRqYVBNCeFd+YCjp2TZXw9/L5bauh6j1AOYvwqqEug94nyJqbTeaVmpX8p+6Gd+CmMHJu84i9YwMt4Z/lgo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,99 +130,51 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 23, 2026 at 1:49=E2=80=AFAM Usama Arif <usama.arif@linux.dev> w=
-rote:
-> On 18/12/2026 07:56, Yosry Ahmed wrote:
-> >>>>> zswap_pool_reached_full is transient, unlike the rest of the items =
-we
-> >>>>> check here. It could be a sign that zswap is heavily used, and even=
- if
-> >>>>> it goes below the limit it may hit it again soon, but it's all very
-> >>>>> hand wavy tbh.
-> >>>>>
-> >>>>
-> >>>> It's transient, but while it's set zswap_store() rejects every folio
-> >>>> until usage drops to the accept threshold, so those folios go to the
-> >>>> device at swapout, and shrink_worker writes back stored entries at t=
-he
-> >>>> same time. The flag can stay set after usage drops, but only until t=
-he
-> >>>> next store rechecks it. In a VM with the pool always full, a cgroup
-> >>>> writing 192M to swap needed 244 write requests with free-first and
-> >>>> 19,623 without this check. With a small pool that fills and drains,
-> >>>> the check removed a third to a half of the extra requests.
-> >>>
-> >>> But do we often hit the pool limit in practice? I wonder if we should
-> >>> just only check the shrinker.
-> >>>
-> >>
-> >> Not often: on a given day about 0.4% of our zswap hosts hit it. But
-> >> the ones that do usually hit it thousands of times a day, across a mix
-> >> of workloads, and about half of their device swap writes happen while
-> >> the pool is full. They run with the shrinker off, so a shrinker-only
-> >> check would put those writes in nonfull clusters, which is what
-> >> 2ec6ad932675 avoids. That's the 244 vs 19,623 write requests case from
-> >> my last mail, so I'd rather keep it, but I can drop it if you feel
-> >> strongly.
-> >
-> > Yeah let's keep it if we have data to back it up. I thought you just
-> > included that check for completeness.
-> >
-> >>>>> I am generally not a big fan of this heuristic, but IIUC this is ju=
-st
-> >>>>> temporary until vswap lands, so it's probably fine, as long as we c=
-ome
-> >>>>> up with something reasonable and not too tailed for a specific
-> >>>>> situation.
-> >>>>
-> >>>> Yes, it's meant to hold until vswap. Once that lands, we won't need
-> >>>> this.
-> >>>>
-> >>>> Until then, hosts that only use zswap regress memory usage as soon a=
-s
-> >>>> they pick up 2ec6ad932675, for e.g. upgrading to 7.4 will result in
-> >>>> increased memory usage of ~180M without this patch within 2 hours
-> >>>> of running one of Meta's big workloads.
-> >>>
-> >>> I was gonna say let's revert 2ec6ad932675 instead, but apparently tha=
-t
-> >>> fixes a regression from 9a42aed48421, so we'd need to revert both. No=
-t
-> >>> sure how people would feel about that.
-> >>
-> >> Yes, as Alex said, reverting both wouldn't help zswap: before 9a42aed4=
-8421
-> >> every device was free-first, which is what 2ec6ad932675 gives non-sync=
-hronous
-> >> devices now, and it would bring back the zram mTHP swapout fallbacks
-> >> that 9a42aed48421 reduced. Reverting only 2ec6ad932675 brings back
-> >> Alexandre's regression for disk swap. zswap needs nonfull-first for
-> >> the folios it keeps, on a device that stays free-first for the ones it
-> >> writes.
-> >
-> > Yeah, it seems like we are stuck between a rock and a hard place, and
-> > the heuristic is probably the easiest way out of it. So I am not
-> > objecting to that.
-> >
-> > I am curious though, when did all of this start? The swap table
-> > rework? Or were we always doing something similar and it's just that
-> > new workloads started hitting that problem?
->
-> The swap table rework. Before 6.18, swap_map and the swap cgroup array
-> were allocated for the whole device at swapon, so slot placement
-> didn't matter. Now the tables are per cluster and freed only when the
-> cluster is empty, so spreading slots costs memory: a fully populated
-> 256G swapfile needs 640M of tables, against 192M for the old arrays.
->
-> 9a42aed48421 made allocation nonfull-first in the same release, so
-> free-first and per-cluster tables didn't meet until 2ec6ad932675.
+On Mon, 21 Dec 2026 22:15:53 -0500
+"Liam R. Howlett (Google)" <liam@infradead.org> wrote:
 
-Hmm so if we shrink the metadata down to ~1 byte per slot then we are
-also good? I have a series for that (discussed about that many
-times... plus the recent objcg_map) but considering the load of
-ongoing works in swap I deferred that swap table shrinking series on
-propose to avoid more conflict, and pushed on other parts first.
+> The harness defines CONFIG_64BIT or CONFIG_32BIT from LONG_BIT, which
+> shared.mk reads from getconf when it is not set.  Where getconf is
+> missing, the generated header says CONFIG_BIT and nothing selects a word
+> size, so a 64-bit build takes the 32-bit slot counts with 8-byte pointers
+> and every maple node comes out larger than 256 bytes.  The kernel test
+> robot built the vma tests this way.
+> 
+> Ask the compiler instead: __SIZEOF_LONG__ is what the objects are built
+> with, and it already follows -m32 for BUILD=32.  Stop with an error when
+> the word size still cannot be determined.
+> 
+> Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
+> ---
+>  tools/testing/shared/shared.mk | 7 ++++++-
+>  1 file changed, 6 insertions(+), 1 deletion(-)
+> 
+> diff --git a/tools/testing/shared/shared.mk b/tools/testing/shared/shared.mk
+> index 5bcdf26c8a9d5..4d3c530617856 100644
+> --- a/tools/testing/shared/shared.mk
+> +++ b/tools/testing/shared/shared.mk
+> @@ -34,7 +34,12 @@ LONG_BIT := 32
+>  endif
+>  
+>  ifndef LONG_BIT
+> -LONG_BIT := $(shell getconf LONG_BIT)
+> +LONG_BIT := $(shell $(CC) $(CFLAGS) -dM -E - </dev/null | \
+> +		awk '/__SIZEOF_LONG__/ { print $$3 * 8 }')
+> +endif
+> +
+> +ifeq ($(filter 32 64,$(LONG_BIT)),)
+> +$(error cannot determine the word size; set LONG_BIT=32 or LONG_BIT=64)
+>  endif
 
-But anyway, having a smarter swap_prefer_free_cluster looks good to me
-at the moment, we can always simplify it later.
+Why not just:
+LONG_BIT := $(shell echo __LONG_WIDTH__ | $(CC) $(CFLAGS) -E -P -)
+ifeq ($(LONG_BIT),__LONG_WIDTH__)
+$(error ....)
+
+Should be a lot faster - even without the awk.
+
+David
+>  
+>  %.o: ../shared/%.c
+
 
