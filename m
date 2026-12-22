@@ -1,103 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 99F85606A333
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 11:53:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1E3DD606A687
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 11:53:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=pSk6zNDZ
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=vUGR4byu
 Received: by kanga.kvack.org (Postfix)
-	id 377E26B05B0; Tue, 22 Dec 2026 06:53:36 -0500 (EST)
+	id E9BE16B05B2; Tue, 22 Dec 2026 06:53:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 327B66B05B1; Tue, 22 Dec 2026 06:53:36 -0500 (EST)
+	id E72C06B05B3; Tue, 22 Dec 2026 06:53:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 23DB06B05B2; Tue, 22 Dec 2026 06:53:36 -0500 (EST)
+	id D615E6B05B4; Tue, 22 Dec 2026 06:53:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id EF97A6B05B0
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 06:53:35 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 17DD4817ED
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 11:53:35 +0000 (UTC)
-X-FDA: 85571459190.25.3318FEC
-Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 743E8C000C
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 11:53:31 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=pSk6zNDZ;
-	dmarc=pass (policy=quarantine) header.from=huawei.com;
-	spf=pass (imf22.hostedemail.com: domain of ruanjinjie@huawei.com designates 113.46.200.216 as permitted sender) smtp.mailfrom=ruanjinjie@huawei.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id AE6806B05B2
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 06:53:44 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 34B55401B0
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 11:53:44 +0000 (UTC)
+X-FDA: 85571459568.12.E5BBA89
+Received: from out203-205-221-149.mail.qq.com (out203-205-221-149.mail.qq.com [203.205.221.149])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 3563C1C0003
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 11:53:40 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=qq.com header.s=s201512 header.b=vUGR4byu;
+	dmarc=pass (policy=quarantine) header.from=qq.com;
+	spf=pass (imf18.hostedemail.com: domain of 1850029304@qq.com designates 203.205.221.149 as permitted sender) smtp.mailfrom=1850029304@qq.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797940413;
-	b=zusWQazIo89gMf1mQPExeMFGrwptZXdaCDaG6cKO1BpuQleXQlg5D74SIWlzWrSqOuRU0Y
-	+2CxMDcMq31kK8jWpYhKQ9ZzOLB96JJK5P6IlQUrjqlvjI611MF3TrrsvmGRDYgZQz0Hrs
-	koe0K2xkWS5sWhtJorWc183p2RCjwzU=
+	t=1797940422;
+	b=D/F/P8mkhI//JoRF7XktoKtgJ5VTdtAaazNfAkDzcfB6DufTl1sB04vJBxbsc94M0nys58
+	SD/5a/mPwhCvbzBqdh8UakrR0DkOtbVBowHT2Xwbs/RUetO3S01eFi30X4ohtF2TpbpozA
+	HJ0jQohk78vQ06UlqD2JsGhm9vABr0Y=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797940413;
+	s=arc-20220608; t=1797940422;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=KzAO91N59Hk3BGAr44NkD8PTtlWPNMOmZcQ/c4iF2/8=;
-	b=tpJSBPETlNiTkM/P0jeJBKuVkzpILYqD7Vj98T5zt+CQOlTq9vQcA4I0zm/opwqFNBLA8F
-	0N3uik/g3lk/kTVK70b/w2kQYi4ku3I3w+Ol478UmJCqYMOrp6598oxm8bxvrNMoQBMm7j
-	fp7lnbARUFOMLrLINt2s6nOMcKIWs4E=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=8fFGG3C9fcDdvmvb9ipbVHoxceyz69+Dscn6abKbSzc=;
+	b=z6tbzDDKxpDPcllycwj+XE3eTnVN7ar338/VqrgUVZ2BmwCou0ReNo9pP4SeuO8OYjv6bz
+	ibT9xskEWxAcJsdccKQtleEOdhMN9wcJG5YV2RlJlFCeZvXN7gNFwN4iX/PFluKdqkvuyh
+	lDWqXSTRQwULdBSjvOsH0pin4DFqnBw=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=pSk6zNDZ;
-	dmarc=pass (policy=quarantine) header.from=huawei.com;
-	spf=pass (imf22.hostedemail.com: domain of ruanjinjie@huawei.com designates 113.46.200.216 as permitted sender) smtp.mailfrom=ruanjinjie@huawei.com
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=KzAO91N59Hk3BGAr44NkD8PTtlWPNMOmZcQ/c4iF2/8=;
-	b=pSk6zNDZjcvKbKQy3xgjBDVa5uZBthgTCClfBjQtLVIwAkZRWQTrylDcJxBH0xOxrx6jLjSFv
-	gz1KJbCYbv8b157ongSKrdGMjpDx6l/j3QspAt0Ck8iI7VBkVJSa657BLTk71o9zHQ1XF8hdPBb
-	7PbKMQiRaE1CbdOrV5FHInc=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jttlH1XmJz1T4Fx;
-	Tue, 22 Dec 2026 19:51:55 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id C95FC4057F;
-	Tue, 22 Dec 2026 19:53:23 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 22 Dec
- 2026 19:53:23 +0800
-Message-ID: <dc04c59e-4bfd-4b65-be13-aacea5b9d965@huawei.com>
-Date: Tue, 22 Dec 2026 19:53:22 +0800
+	imf18.hostedemail.com;
+	dkim=pass header.d=qq.com header.s=s201512 header.b=vUGR4byu;
+	dmarc=pass (policy=quarantine) header.from=qq.com;
+	spf=pass (imf18.hostedemail.com: domain of 1850029304@qq.com designates 203.205.221.149 as permitted sender) smtp.mailfrom=1850029304@qq.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797940415; bh=8fFGG3C9fcDdvmvb9ipbVHoxceyz69+Dscn6abKbSzc=;
+	h=From:To:Cc:Subject:Date;
+	b=vUGR4byuGQq3CMTfzigGGGlmUraS+4yy93EqLqFE1RvFpyMOqt9/Ze+6jjM5OXai7
+	 E8Q5aYv+AhGPDLtm3y0Er9SRd4/ZfkisSOdl+P1sKlJp7shI9xzgyigJxOObiCU76e
+	 03BLNeJqvIWeLvTFKdQwquUic+FYlg1Ojsnr2kiw=
+Received: from server36.. ([2001:da8:b000:6213:a00f:43e9:a344:9fa6])
+	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+	id D602F4AD; Tue, 22 Dec 2026 19:53:32 +0800
+X-QQ-mid: xmsmtpt1797940412togl0s696
+Message-ID: <tencent_B481B41FF2D3D7EDA8645F0E6E5CD5D56E05@qq.com>
+X-QQ-XMAILINFO: Nb8ansPE07sje4o9Z6r2ygEyjaqyEDd1XinAsYCPhlolfWMQohV3mjRDWeY88x
+	 osxGt6zatghaJhil5CoA9KNrKk+GVDFqiQmpnoszBWwZw8fsS6ye3DgmptTLBJdYAJCUParb72OM
+	 UYcLgUoj7p82PSkslPSy1FBA4KlXsboPrXiSeT3KR7FlaAsNzrsZkdwOnOOFVMqiQuBGfsyGFbQs
+	 F7jLgoLHK/RYgIbofWKfKCBScTew7yyR36bqDPZPZGJDFLnlGzeDBC2zn/DZB1wiig6E0NIoT7yQ
+	 x29D2JXO5d83Z8R1Zh6ioI/LKS35Bpps9RhGYdkaqzwxqEAwI7F23LOruCdxTeC1JwRIC5LuSRYX
+	 DexZsk1GYENxl6EvgGER4iWpK1VOWPbz9ujp8Jx5DPjuEsee9jotvMTrKTGeNitknlCETML7PGft
+	 yPFrT7e12n8pLrI5IKy7RXhpW8VS/ClgXmNtnuAb6RS1sIxzQGEc5taYQa7RT2BND+kNXrX8li4m
+	 2uzJLf9kr2Wc0+I+og5Hvd55vC7vOeWPFPrXGnE3kLITW4irKySCB8iNYOnzdtbp9/xV71xF5BB7
+	 WqE4QTu7voVgWXRtz0rLLskX4Uh2/864DsGMMyTdIGjjbJbybxsfvaS/eOHNLFVehyZHCrPTbyX4
+	 twrvrwO+RmRShnm/7c/ozoLYMu3eirMsDXVu6sPorTqB+yklS1wv+/XnBQdLD3Nr8aGcntvW7Aec
+	 N+dj2KDAIH8jA5Ml3U9DTBn6YqhpqeyyL9nUzwnMqZE95ec3jJvkhY6zxmFViw9kafN0xbJxlS0P
+	 ElYydocAUtfD2lPy9pw5uZ4AKkxiL8upvxy8l+FzpL+l6yjIWxlN8ZyumtCjmOJl58dG9zGHO1mX
+	 BqNuTiHrPPMvsz3wkFzN3SBl6lQKZpLHBG9iuDjJS1n3KCO77k7GE2oxx2hxXH8wmzHFaJHmM8lB
+	 BhGmJnjA/36IrqiY+33XFfBHrQPbzNdaWFeknFUU0kH6Z18YvGlRS3iTgZRqIuaMS4BCD5aRnvzB
+	 4zPC9v7w4kjjrTSGJ2cqBCPbMlTECFCy5u0MEgRh70WMuIjQVyrbktC/wjCdMP6MR0txEXX84xis
+	 8iARrIMydUAg4Kfk8bGuNBJdhRXsXTBUUfWO5l
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Syh-Xiong <1850029304@qq.com>
+To: david@kernel.org,
+	gourry@gourry.net,
+	ziy@nvidia.com,
+	akpm@linux-foundation.org
+Cc: joshua.hahnjy@gmail.com,
+	rakie.kim@sk.com,
+	ying.huang@linux.alibaba.com,
+	linux-mm@kvack.org,
+	Syh-Xiong <1850029304@qq.com>
+Subject: [PATCH] mm/mempolicy: fix TOCTOU between access checks and suid exec
+Date: Tue, 22 Dec 2026 19:53:29 +0800
+X-OQ-MSGID: <20261222115329.1172275-1-1850029304@qq.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] arm64: Add support for Syscall User Dispatch
-To: Will Deacon <will@kernel.org>
-CC: <catalin.marinas@arm.com>, <mark.rutland@arm.com>, <kees@kernel.org>,
-	<shuah@kernel.org>, <maz@kernel.org>, <thomas.weissschuh@linutronix.de>,
-	<ebiggers@kernel.org>, <tglx@kernel.org>, <kmal@cock.li>,
-	<yeoreum.yun@arm.com>, <linusw@kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<linux-mm@kvack.org>, <linux-kselftest@vger.kernel.org>
-References: <20261221070607.1793569-1-ruanjinjie@huawei.com>
- <aykLUq5PNfLitGn2@willie-the-truck>
- <2402a4b5-26b1-4a67-b6bc-956aed3e59c0@huawei.com>
- <aypUeq1iDFLIDPKA@willie-the-truck>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <aypUeq1iDFLIDPKA@willie-the-truck>
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- kwepemk200008.china.huawei.com (7.202.194.74)
-X-Stat-Signature: ajb6os1sz4wo9rjerg4wobgki1c7mxru
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 3563C1C0003
+X-Stat-Signature: rdkkk443qayu3jpsktiqzp567msizhrh
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 743E8C000C
-X-HE-Tag: 1797940411-869808
-X-HE-Meta: U2FsdGVkX1+hYvMYKb1Cp0Xq87qQXltoWpbYZA11sSiiRDTkalCIXNWRh7BQeUkzdWQI2pkhAquBBRWPToHG68q2JR5jZ9mMe13VqIhsYgt60o8DPDBFh5aRBjXhcNWJt5ovTZEGlY5GbquHQhxNG0VY//WkrtOq0uGRTN+8vblHIA4g6gkvB6qzMs7NZvo3atHKUjGDSLikikbYkeYZgf4ijxdm2U+6vC/hPo1aoTM/JQPG5n+YjLYBB5JDCjCQiKLK3gHzl/3SIFjEr9l6ma71dWQkq0KC394Ad/KvM2aa+gy19amkZO4JEVZk68jfG/wlfys12HPx1aBqgd2KrAd9YCm2vb2C6fU1ua5QlOCWTZoiye1O1TKbUuieElDbXd1xd/Hc8wuuEJlfEQGXMixEI/wVeewEwcpVm7Nt5PdqtQ/piNmSCPM2UvGReIPx7NcpaIj1hyHJGP7k3sZr/Li3LXS1rWVCCqcY97BOz/J8IiWIihRp/FPazz+c/0j8KrkaAs4FA3zmaeSsVbfrOilx5mMGZvWqJm1BbXz+6WrNqS9zlPgsC10MhF+da9xRZuVaksPLXg0X+xbHr3Ub6TNbrlzqtcqTtQHjXOop6qgx9m/q61UIJnC9F1tOLAN8duZ17+y/xoRoVC8+r6v0R2EoALuWTIxOkMwfFYFB6GQrf6g3Fa55yEi2ixvm9kLKNdzeWV/amdeN3o+jY8RaeZfkaxZtrSjcozvG+nV2oZxF1AhLWkgiqgvuOM63FuuDUxwXdzGhpozQgUChd4mzz9AhguYkHgZBtYGzSrFo1Ok80E3k9KoSP7j4KG+J4MNRX48WzCKS4UHFsZrsqircX6E+nEsxl2P5cRq07uARXePZoGLV1bD/YVgPTnpLp9Yiczv8JYAaR3OAufFxfeYV1Hfs6kt5ahpeKfd/TE2tAV5nYVf6GNcGQRdK8Ch8CLcKvvLzHOYayXbFCWNijAg
- D/C26Xft
- 4X7ysjr4UlUyR5umpsI4m296Wuvczg4My6LpmcCzXTNn+bXZLoZ14SC2cKb6d4vv8XKpbBfhZI5IDOmqJrLbFvSFPdydd5+h2QOWbnLCcuFLL/4WRJTs+JYr6ySsnp95faCNwhZCPUe/VPyqneCLw9jwV4KAqBt3iUH/CP9IuRdl/9/rIXvquBu8px3+im0u6FIehJExLE9hVY62VS9dnNWSUfOyfYk68CxBl1AQ3IUbF741kLt1eDS4OaXvpSQ6MsjVQ6qXfDvXkACyJ2Bwj585bb4rs4+2NdDFA/6qV8960eNG++FL80rProSh4fUNmpWrND6VDcalgW3w1HFchtgy1eBQc47MAo5NHdIECaOKbZr39flM3OAl3vEh1nVDIYPUCKz/GzMweKL3LtPKy4np6N+Bs3wtcNhyjDGlNEWzl0fleo4dZP2Bt+ASSnJTdMuNL3vqGlLxvu4vVgAfOVDtGetwts84ODU/RjOIXM4hYmY+mS4Pu32SdAzYNsR0MEsyGnVDsdSLWN1Y=
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797940420-611294
+X-HE-Meta: U2FsdGVkX19d5JeExvaO3xSx8IJcV2pOzH65qOOyv6LQCqb8UJfcLRAK70dTr9qaKkgE75rBxmiJX4kWAkZGK4ndopTQyIi/GMKHFG7iv8/RVBbFniqsVIvsP5ipScc82s0VDMWRLSpeUQ68XTEKbiT4BIZ+g4DunYaDtjD96tL5nAJcpetrIObk9IguaRxWkC4bVGS9jiJI/Ylkr8XFL81o+y1mF6O8fT5qvQlidAd1RlA/kFqTYNfGRrpW1J5ZTsRnll2W23JwT8bcjMp5QG0zNmeP8zF46C9a/31GZrt4m/H7TU5maQuaOW188IlW0gJRIbEsPBbyiyFKVFjZajuMomejZhPDrSvUYi3HPW/QbsAKoL6krkL1rsN0mHeBRVH+/IRuWO2QyBsITxSg0szOXoP1SNRv3EsWiE2XVWgp689tJh3VJDXRhPHmJQz5u0u0GwMYsBzkkCGFmzWjjNGaM6yskNoj0fLOVYNGDKy3wVOuOajhqLFLCrUKH+0ScwFnVUQ3x4QSc55ViyllnV03A+OWhDlJWjTwhy1PEkIBIxwL8C+ItFB2TVtRdcMIbiz69K9Ityi6bQtQ27LbKXRhKJspY6jZLaxSnzKP6DVVvNFVNsPk8EQJy52QtTl+1ot/s/aNQfzn9jVQAGy/H44tufZbyLS0zi/r19z/P7bfeSq8FDzPC17/14LL84TW4IFBYiW/5vZQkDGDG0RCdQd//VDaXrhsUZ2dH4+tcmO95oWJBAfx+f945IwNTDJBp9aAJrCukPG2HcLQR/SESgEdbhazF7FhywWlA9tMNEt64hzBcZmcNaTGVgW1ERc8/IXxdAbQ2osisft4FLpoOs+e8Hf0Om3fXjAFoowUBodU6wRcmJf4i7LL1HkhFs7c/TOu3eALNlByjQoOBnE/N4WdUVKcxPZP/e0khOqG0AAqtWQYrseJgUCrElkP+KVoI22oXDbHJ3h7NhKcv+1
+ /ZKonTSP
+ 7HXbGVIEQFMNS6f6qRVpXOBaiasp2ZCOM2LeenCXxzrLyyq6iTRKqQHlJlgFZmdsosxGGupo3nQKC8UKhqbtdLGwMKiZTwFpehnuNZDhYCfbXDwXDWH9AdViAoqRA4LyfiQbPZWYp4HCNRGeWZptYZu5JhEqSfBqR23lguBTdXAWcLY+CGf2Ugnb0N7uKZvEHWAzhzx0NiC/L7V34naWcNTeU8oXUC90viZ1LOLe81DCFf/hW6TLVvrkSEXjyMmC8uOYodkYWN4tt3Y28BIDs/wNCo786A2HqNEOOGr9I1eHFHwS3wMw8Rg52/YNRQdCm/w0Hbvn3xpO3GmLZ5oPUuQK++ZUluCf7NZlBi6HNSvWSA3ESJsDXtDSrHz0rNIOC1gnXb5RQxVI6pXmUIIGrCnu/YubXrrYs9/l1GFK/q8MFflT7/tWQrBsCh7mfJVU1BvQNieWeALBfj6p60ickMHQHiGQTK8xIwPtb
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,61 +111,100 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Will,
+kernel_migrate_pages() has a time-of-check-to-time-of-use (TOCTOU)
+race between its permission checks and the actual page migration.
 
-在 2026/12/22 18:44, Will Deacon 写道:
-> On Mon, Dec 21, 2026 at 07:56:48PM +0800, Jinjie Ruan wrote:
->> 在 2026/12/21 19:19, Will Deacon 写道:
->>> On Mon, Dec 21, 2026 at 03:06:05PM +0800, Jinjie Ruan wrote:
->>>> Syscall User Dispatch (SUD) redirects syscalls issued outside a
->>>> userspace-specified address range to a signal handler.  Returning from a
->>>> signal while SUD is active executes the sigreturn syscall from the signal
->>>> trampoline, which must not be dispatched; with a locked selector this
->>>> recurses infinitely into the handler.
->>>
->>> ... but why? This thing is basically a rootkit in a trenchcoat. Why do
->>> we want it on arm64? The original motivation for x86 was, I believe,
->>> related to running Windows games but we've already got enough craziness
->>> kicking around for that (e.g. broken emulation of split lock atomics)
->>> and so I don't think we should be adding more crap like this for a
->>> use-case that I frankly couldn't care less about.
->>
->> SUD is not only a Windows-games feature: gVisor's systrap platform uses
->> PR_SET_SYSCALL_USER_DISPATCH to trap syscalls:
->>
->> https://github.com/google/gvisor/commit/a45d6227b521012109cde9a942d644d778eb773b
->>
->> gVisor is a container sandboxing runtime and already supports arm64;
->> without SUD, systrap has to fall back to a slower seccomp syscall
->> interception path on arm64.
-> 
-> So this is an optimisation for gvisor? Another piece of quality software.
-> That's not exactly moving the needle for me, sorry.
-> 
->> The patch does not add a new feature or a new ABI. SUD is already
->> provided by the generic kernel code; the patch only implements the arm64
->> hook (so sigreturn from the vDSO/sigpage is not dispatched) and selects
->> ARCH_SUPPORTS_SYSCALL_USER_DISPATCH.
-> 
-> Of course it does. PR_SET_SYSCALL_USER_DISPATCH doesn't currently exist
-> for arm64 and you're adding it. That is the definition of new ABI. One of
-> the reasons I merged the move to the generic entry code for arm64 was
-> precisely because it no longer dragged in SUD.
-> 
->> SUD is per-thread, opt-in and does not grant any privilege beyond what
->> the thread already has.
-> 
-> When did I mention privilege? It's about being able to quietly intercept
-> system calls in a way that can't easily be detected or disabled. I don't
-> think that's a great feature to have and so I'm against enabling this
-> for arm64.
+At check time, the function validates ptrace_may_access() and
+security_task_movememory() against the target task's current
+credentials, dumpable state and mm.  At use time, it calls
+get_task_mm() and passes the resulting mm to do_migrate_pages().
+These operations are not serialized against exec, which holds
+task->signal->exec_update_lock while replacing task->mm and committing
+new credentials.
 
-Fair enough, understood. I'll drop the arm64 SUD patches.
+The target task can therefore execute a setuid (or file-capability)
+binary in the window between the checks and get_task_mm().  The checks
+observe the old unprivileged task, while do_migrate_pages() operates on
+the new privileged address space.  This lets an unprivileged caller
+migrate pages of a more privileged process, violating the access
+control established by the checks.
 
-Thanks,
-Jinjie
+Close the TOCTOU window by taking exec_update_lock for reading around
+the permission checks and get_task_mm(), matching find_mm_struct()
+after commit 13f77972b94c ("mm/migrate: find_mm_struct: fix race
+between security checks and suid exec").  The mm reference returned by
+get_task_mm() pins the checked address space, so the lock can be dropped
+before do_migrate_pages().
 
-> 
-> Will
+Fixes: 39743889aaf7 ("[PATCH] Swap Migration V5: sys_migrate_pages interface")
+Signed-off-by: Syh-Xiong <1850029304@qq.com>
+---
+ mm/mempolicy.c | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+index ffe4e45cc97d..5c7be897bf9e 100644
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -1918,36 +1918,41 @@ static int kernel_migrate_pages(pid_t pid, unsigned long maxnode,
+ 		goto out;
+ 	}
+ 	get_task_struct(task);
++	rcu_read_unlock();
+ 
+ 	err = -EINVAL;
+ 
++	if (down_read_killable(&task->signal->exec_update_lock)) {
++		err = -EINTR;
++		goto out_put;
++	}
++
+ 	/*
+ 	 * Check if this process has the right to modify the specified process.
+ 	 * Use the regular "ptrace_may_access()" checks.
+ 	 */
+ 	if (!ptrace_may_access(task, PTRACE_MODE_READ_REALCREDS)) {
+-		rcu_read_unlock();
+ 		err = -EPERM;
+-		goto out_put;
++		goto out_unlock;
+ 	}
+-	rcu_read_unlock();
+ 
+ 	task_nodes = cpuset_mems_allowed(task);
+ 	/* Is the user allowed to access the target nodes? */
+ 	if (!nodes_subset(*new, task_nodes) && !capable(CAP_SYS_NICE)) {
+ 		err = -EPERM;
+-		goto out_put;
++		goto out_unlock;
+ 	}
+ 
+ 	task_nodes = cpuset_mems_allowed(current);
+ 	if (!nodes_and(*new, *new, task_nodes))
+-		goto out_put;
++		goto out_unlock;
+ 
+ 	err = security_task_movememory(task);
+ 	if (err)
+-		goto out_put;
++		goto out_unlock;
+ 
+ 	mm = get_task_mm(task);
++	up_read(&task->signal->exec_update_lock);
+ 	put_task_struct(task);
+ 
+ 	if (!mm) {
+@@ -1964,6 +1969,9 @@ static int kernel_migrate_pages(pid_t pid, unsigned long maxnode,
+ 
+ 	return err;
+ 
++out_unlock:
++	up_read(&task->signal->exec_update_lock);
++
+ out_put:
+ 	put_task_struct(task);
+ 	goto out;
+-- 
+2.34.1
 
 
