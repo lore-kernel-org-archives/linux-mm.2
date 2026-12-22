@@ -1,116 +1,139 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D7526606A31A
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 08:55:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EF6E4606A333
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 08:58:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=H/jB4czQ
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Cggj4/4a
 Received: by kanga.kvack.org (Postfix)
-	id 9B06D6B05B1; Tue, 22 Dec 2026 03:55:29 -0500 (EST)
+	id 0B4336B05B4; Tue, 22 Dec 2026 03:58:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 961AD6B05B4; Tue, 22 Dec 2026 03:55:29 -0500 (EST)
+	id 065366B05B6; Tue, 22 Dec 2026 03:58:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 84FFE6B05B6; Tue, 22 Dec 2026 03:55:29 -0500 (EST)
+	id E96DE6B05B7; Tue, 22 Dec 2026 03:58:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 51CE26B05B1
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:55:29 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id E91E88022B
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 08:55:27 +0000 (UTC)
-X-FDA: 85571010294.15.EC047B6
-Received: from mta1.migadu.com (out-13.mta1.migadu.com [95.215.58.13])
-	by imf31.hostedemail.com (Postfix) with ESMTP id E0CE92000F
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 08:55:23 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="H/jB4czQ";
-	spf=pass (imf31.hostedemail.com: domain of hongfu.li@linux.dev designates 95.215.58.13 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797929726;
-	b=hhX3g44+Gh7mK5/re57o7We/MlelylqloYBykg71NEX+OWcWc5hTS/EHVwi33f1S338Ltq
-	/VZtS57bRD6FAHNlOOcb1n4lo7sCidLjS9hQHe0Y77NhShQMLY8ZsIM+S35dwFUhSLFusW
-	b7LCM7i08YuQHfzBah5gAzIBkbpY6wk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797929726;
+	by kanga.kvack.org (Postfix) with ESMTP id B2B1B6B05B4
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:58:01 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id F39F8A964F
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 08:58:00 +0000 (UTC)
+X-FDA: 85571016720.07.761E11F
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 17C90A0004
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 08:57:58 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b="Cggj4/4a";
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf25.hostedemail.com: domain of glider@google.com designates 74.125.82.44 as permitted sender) smtp.mailfrom=glider@google.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797929879;
+	b=ljCQmoF3RiKT6u/FR6VX/Ol9o9bm2xqHnoJG/bzUNTQ9tQZYMRgdQb5ZFd+BEms1L5iqUW
+	JkU0C5Gul2SPrUjZQT0X3gkZzGZgLqNSKOu7h0m27psISQdA0iSK8IjRMXxkoLdrCQUveo
+	QmKC7xpEcPl9OlMJlweQ14noDx9fw44=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797929879;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ig5sEc0g0EhVgdV1d8TcN+igdhHHy8yslyBrhzSztbU=;
-	b=R/dEBYjIRfCTm6Bd0sYuc5PSqAcsvsKphjzYqxS628dMFU3JPM5T+IWkZpnb/uba2DYnlN
-	yN3a4HHTLw9jUJKgw548vwL3Ib8bgNVrkVZ5dZuuckvfEtn/+/qTIlrQ/OP166ymC8rkOp
-	g9viKdo9z1ltDobuT5aGJWlqGIkvCTs=
-ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="H/jB4czQ";
-	spf=pass (imf31.hostedemail.com: domain of hongfu.li@linux.dev designates 95.215.58.13 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=+k2TeY09NGpuauTd3dDOj6SwHsj9qa6KFw6Qq5B8O6s=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797929719; v=1; x=1798534519;
- b=H/jB4czQ+aLRCfblPR7uG/niQJtSDwhr2RgiUSCZpjRVVaM6IuVbqBGcQ2pPbmHRxPlrPsZ7
- ChrA4Lb6ngJQpsEmoJNiaSLFTtZ+GXBJUrGjgRkBdr5KEAsRkiNlVpcvnYW+v2VPkTsyXr09lgZ
- 9hs0a22MPYbSQ4T91jDEjzLY=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id f40ea4b5b7cb7ed2;
-	Tue, 22 Dec 2026 08:55:14 +0000
-X-Mizu-Trace-ID: f40ea4b5b7cb7ed2
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <49c32a27-5bc5-4ec3-af9e-3aaf9eb71f0b@linux.dev>
-Date: Tue, 22 Dec 2026 16:55:02 +0800
+	bh=M1xn3yaYe4Kdca1N6e0TyqkuQwqVyTj+x8HoTzc9CNU=;
+	b=8H+s467QpLkZhCdp7eZe9TDbWuIxWoMaHCOXYWTSNThpPwUGDxYU/qTTkQSDkyaohLmegE
+	hWBcVqdKvVWHJ8ZLmyobSOCxjJmIaTv/HpaPjG3wwJoA42LlIdMqKhmBrGC5UU1vlyVTXZ
+	CfTcKjaopTsTdW36OQFp7tNOrQR2OsU=
+ARC-Authentication-Results: i=2;
+	imf25.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b="Cggj4/4a";
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf25.hostedemail.com: domain of glider@google.com designates 74.125.82.44 as permitted sender) smtp.mailfrom=glider@google.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1a3c08d6928so659007c88.0
+        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 00:57:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797929878; cv=none;
+        d=google.com; s=arc-20260327;
+        b=s20W0vnrYAq6t+ZAsP6+rCgX9pzCBgamr6at5BGUe2W6tnMky0T9J12b7r7+X26Ivb
+         5S9QyKxOa8U971DhIpb7+PVs1QK4LPcGgM15NhCQ8AF8kCo+7DwPIuseIKjIeZxY6xv4
+         peKicgBKQwgg4PgEbUm+BHPcopzk4Boop+nCO4gSoMKf6kMUaxRO/4gWfBIyDAHzhnA3
+         MGDfmDRnH5lkHLhheAKpUla/6vVvQxwqSUVqgQmiU+Yd1Pi8rnpERuErdhDgzHv4RJa0
+         ukO2OZoUg+nNk4OCmdXyr4i4Ys/Pqgiqrl2RqBLbQwsIHseacLBbMfO/PI9Uf9DE6O3e
+         fUWA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=M1xn3yaYe4Kdca1N6e0TyqkuQwqVyTj+x8HoTzc9CNU=;
+        fh=ou1z+kQwuI2Ws/H9t8yRgcQZh6BHOgBPpx4l80qGANw=;
+        b=Do6t1+wq5VYn1IwpWrgIGYq7Ob5FnV7VsihXl71YpAM7v0+R7Qyz97P1KM0X5f+nZE
+         ms7kZ842oCyM6kccwecR1y9H/PKyVcC0z7z23MOUtyMJbn1u3OWDqbCD4UoS5/zhx6bZ
+         xdWvrPS2y52NdmQVsNJRjVv6HtgxlB/gDtgLn7BRzFP9PzJGKqoRZPtYVSMT/fezkx/U
+         eg/bq+vqKfk8ixqSkAdV80xyg97gj4wJzdchod7am1p2xMaelYSv9hzThpLYxftJBPmH
+         dI1JhhH6IckDMCt9tudu/jX5p0wc30QljA+3RUF+RaXUCJ+ASXKQ8kQf85OElYpW8+EQ
+         HVdw==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797929878; x=1798534678; darn=kvack.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=M1xn3yaYe4Kdca1N6e0TyqkuQwqVyTj+x8HoTzc9CNU=;
+        b=Cggj4/4aDpnM09IU+1TEqJvmTe8+SpxffIPlb0/hydQ7qtq1LzV1dKospRoaRw4uKx
+         XuToCE6d1OARuwEA04uxpwKFL6y92Z6/hDxuGba+L4Xx5oTL0mltNmdLpQXf18BUDv63
+         C9IB2xOdc+lVzCkATT9Q3R8IusP4wvRbK5zsgJCT02+FArjLkFzNw0B32PUKYYWlX9eI
+         K+F9JSuFs+p60MnV5IX7gwvtadtTDeAu4EvfWlY0Li4enU8U/lB5Jl5pmstVCUE8bVF0
+         B6ZXqewvc07jZr19aXVkBwCu25VbZnFNKfLlohQfL44hYH6XXpBLO/JsJZZBlQFVm1aQ
+         +1Ug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797929878; x=1798534678;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=M1xn3yaYe4Kdca1N6e0TyqkuQwqVyTj+x8HoTzc9CNU=;
+        b=O7h4m7uPb/iCtRDImPJeJdqhQrjfVrRfeGFjrTVD5KUv8M5fduBq2An1w3BFf8oaR5
+         ZgjshjYP9zrl3PYzi+80ZlZb8O/NZ0oZxFyXL8N1RXdw2+imJWFyCA0xBUQRFCbkj60x
+         r5rPlR5qeuQDdpipGPkwxzGYG3pRhBHwxSeFWyXksve4+0DUTUnNB+omRvbSRGfssPPJ
+         2NEvJN9hF2Ur8dqAh3gAHICga+99iBXuQeAoXLQqcylC6XAahfxjedi8rLCZL0wx7w5w
+         zZCbPWxI8zjDhD25OcbeDkADMun/LgzNHeUxUIYfNLCsAxDaCW5o5+Kf7wPIoiHkNfKC
+         AD5A==
+X-Forwarded-Encrypted: i=1; AL+hErG7riyLU04xu56VUnb5bUp/tn63XloYlM1rHXq7RgUi3y3Y0DbBZsMKMj9Lqctj85JvnF+hPz0apA==@kvack.org
+X-Gm-Message-State: AB4q+uEGHiHikJKsm4+QSx6hGamsmFcYRZn1PBooSBcLei3wkq7MnXyW
+	K4GXOW3QrW4Ez97S385mn63B8JLz3DPv+5yEsb0pn5gbpInEF6SVzk/5oYlkKp3x6G3YIo/jxq3
+	a4UrMgVKcLtUxaYyMJl86+SZgOs0l4F+zo3KA2MiM
+X-Gm-Gg: AZFdTZf7Yyjnj8ONjms2ZIdFcrqRb/039Ioss/8BRu5UvSMaegotgX02qyi2UFs3peJ
+	W+QKt2B9GF63GEgucGDBHZoBiIPoPgp9tQjKzaHRxWGqLIMBxnF5XUmJWVjevv+4gxwujD5xkXq
+	yAwKMQatslnk5peazTha/aTzvgnRbSryw2glxFxcGLPf0jq+fn/qxj/yM9KW1e62vhmyCKNF/rL
+	XeQ1KpD+uPZPDYiFLwSujP34s4ELPRj07Ses2lHL3/q7UqxVCBVktkwNNrWxdfoAddVhrZi/9tt
+	q9qXe0m0QX8T2kAkVD/NVibzOLZIOcl3zyKvnxYg3gizy1iTvbCaFD/JrVpOg01CAZ9ejjlNW78
+	A3GzhKI7jawkQtCmRzAHs54ixUmO2I8x2J+VzzN8wTF9Zqpk/ureJ+8/eIzCix+40m7MJDVQFFU
+	9ZzFOo32p+I6/F
+X-Received: by 2002:a05:701b:418a:20b0:151:2e62:fe6d with SMTP id
+ a92af1059eb24-1c9b731b855mr1320806c88.22.1797929877085; Tue, 22 Dec 2026
+ 00:57:57 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: hongfu.li@linux.dev, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
- John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>,
- "Gregory Price (Meta)" <gourry@gourry.net>, Dave Airlie
- <airlied@redhat.com>, dri-devel@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- iommu@lists.linux.dev, linux-mm@kvack.org, kexec@lists.infradead.org,
- linux-kernel@vger.kernel.org, Hongfu Li <lihongfu@kylinos.cn>,
- Luca Boccassi <luca.boccassi@gmail.com>, jackyli@google.com
-Subject: Re: [PATCH 0/3] iommufd: charge memfd folios to the mapping owner's
- cgroups
-To: Ackerley Tng <ackerleytng@google.com>, Mike Rapoport <rppt@kernel.org>,
- "David Hildenbrand (Arm)" <david@kernel.org>
-References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
- <a970129a-57eb-4771-82d9-5089b0464b9a@kernel.org>
- <9c324260-0022-4d1a-9318-d430e118249d@linux.dev>
- <31673a10-a223-40c4-8800-fa4ffaca0741@kernel.org>
- <ayPy3eSzEWcAfZCw@kernel.org>
- <CAEvNRgF_rv2-bd2fQK7a+UP+fp60tqCOHFP=9E+KvkdKwD4wqQ@mail.gmail.com>
-From: Hongfu Li <hongfu.li@linux.dev>
-In-Reply-To: <CAEvNRgF_rv2-bd2fQK7a+UP+fp60tqCOHFP=9E+KvkdKwD4wqQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+References: <20261220134402.1021531-1-glider@google.com> <oftmq5smv5qvrypgpuwquhlaatiomsl4qyhmfmsrimhqcvfphl@patxtuwrpep2>
+In-Reply-To: <oftmq5smv5qvrypgpuwquhlaatiomsl4qyhmfmsrimhqcvfphl@patxtuwrpep2>
+From: Alexander Potapenko <glider@google.com>
+Date: Tue, 22 Dec 2026 09:57:19 +0100
+X-Gm-Features: Aa3M54oPMaSgJj7O8YljHRdSSqMs6WcgBFp-xNY95SaKcFSzrW79cCepye7qVGU
+Message-ID: <CAG_fn=W6tFYVY_MJjDf6MYU8ZQJ1XsgBgm1Uqg4Gu8n+TKNGnA@mail.gmail.com>
+Subject: Re: [PATCH] maple_tree: fix out-of-bounds read in node_finalise()
+To: "Liam R . Howlett" <liam@infradead.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Alice Ryhl <aliceryhl@google.com>, 
+	Andrew Ballance <andrewjballance@gmail.com>, maple-tree@lists.infradead.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: E0CE92000F
-X-Stat-Signature: mnmbnp8oroaqji4sbtrwyj93xion79tm
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+X-Rspamd-Queue-Id: 17C90A0004
+X-Stat-Signature: jx5rg1pwhcmgdbpondqikx8hm38sohuz
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
 	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1797929723-923612
-X-HE-Meta: U2FsdGVkX1+meHhXeQtvIZGOzimcjXvaxkVqXEL3UzaZjw8bpVI2SlXJ2ann6KrR0kUhOQchg4C+vWVklX6g981HSBX1TOAm7EKonRubCqaPvQUXZhqk5zl3qUnG+c+roin8KYbq++Bs2mcMTDPwKC+YGaQix+m07IwUSigE1qf16/OCWiHT0VzkwwQK2u+PerPgdy7PP6ODDnouJNaLqm384pnv/sGp9FcylBL8Tm8BJ+E0FcGB996COGtsMLDcBjxFg6FfaW7VqUguUviYprKayF5GvzIc9z5sFTRXLO9rwpldBYYyr+sgZRvrVgpJkATdTQaqyqKP0rk0eaOqYsCSl/LO9fdUlBtsSoEwaEkifa/PRb3yMKQpztES7ibo2MGLxFjYWgK0ZuAhcJSZJ825bYb/aQpBCKMQ+6gi5KuvK4W3qiRJk579miUu6MBshrZfy1HJ+4Xyo8Y18zji6DXyxcJcUh+LjaTBjjYY/PhI8icxembAc5Bs+11zEHdVC/fPYtHoaMJnZJA7AM1HrSpbjXfRYRQZaxC2mNEqgSKHmgdh11/h9U+wefWl16k92W5RK2hqHR+zz7Omd3SWJ9im2re877u/YyPfrka7TaA12WQp8lPP0o6t9hshDhXWK9wQR0nTN4Ht2snWuLz5JJ9F7WztmlUDTCpCygv8CmLor1BT4l4t3ASVjDAh1N3J76yo+buV293VEOkq/YqfOro8juYudG9hW04YfcnWqcSOF/eIQInROvcaaNMVH77HxaWRAF/2E7P9w5osiB2fbMnQxBwPu14KTLCDnBu8yGlZsfFpjIxXfFYZfwfARhFA2J0UH4Mf96hQIhcn0/uk5BlukssSqDvzDJKvPqJPyqHohNd/c7Vb0AhOw2XC2PnHHQhkrJB0T+AyhZEOkcX9IylFN+cdn4kNsAAYqn/pb1vgG5yeEwrdQKgoLiQEartjnct5iGpsNG4A7a/Djhc
- Juwl5k1i
- 9JJMLPxAGrym3VuWzFgf4WqgwqfTyROitbMuvr+xuyNEyISleLo+y7N6QUCk8Zp67v3nAkHJQBEnOIqo8pNEhCX2+eXYT1wUnReDGgd9t6xrw07XHvG+Y8m0vKvh6dQyN8LylCWDkKo4GibODb9En4qZan0OW9K2xKJYmUuuBx4oydfPGFK7MQmPkub6p+g1iaPcaIVAU/a7tGw5WAJT73qGwyW60FiKpUUjNoGUlkn+TysNBZrr+17crQf4YBgavPBvzuYMcZ5Qn/yQqMMZWSI3oh6sSYEytM5hD4+uyneQSBCj9oXW6P8ldC+nt0u7Yub4Rc1NoA7cBd4+JGM4M8pG5UeMxd8oYPibtlylHqB219z4t5eaLqQ4Cea9F0JloN1TrKBWoFmkvmTmVO3X1YwkY/C1AoqaS9JDXcMT5c0p3uX7aDfiuDMXCdPnfazvN3K2vEgQmryIqM1Gu/p4xCWLYicPw22eP+XnqHO/hCFirSxPEvyXUlCp6geeGgfK3R61mq+hZTOZk+hKCcY0Qn3IvrlOtqmxXdHA/Y4RYTXx/UmtKn66WMfPXH1EATGX1+KfwMQPOohLbAn827scarVRtR/FSR3u51q0wSAaUA65yUjI=
+X-HE-Tag: 1797929878-436441
+X-HE-Meta: U2FsdGVkX19lcR2k0A5yJqy3mZsuQW5lni8eYcJAxeI7XdQTWCkaxPVzfi4DE5XhwkgtA1NHGACWkwPyw2uGsEvHQHxvrbWZmRtUB0Cwx0Ex6QvpLrKWaV+kyMv0/NKClyzBid4Atfy79ChxkLyDr2+hs5nhdRun2CndxAJpVxe2Ury9oaFmCpFcqcOw3iOUslV7u+HmNqDoMuU/pvlaht18ck3fOqu8H9BHVy9P0X9BCh8vVsfHP6WAMsLA6NuxcSJPJjUOFzAe7PjTbThDQ+5oCJZDhM7BA55wD30P/mJWiwaQYIeFEzGhub6nFA+5NIodET5LspaGjHiP9SqHVioa6lrNgnvl7T40T8QLpqb3iOEVgA+zt6W1x/BoZd/GkMYyeD3zXcHK3bmPiq40ru0ibyD1Ib+4nqIKOjEVeQgf1CShwUlFoe4sMXbIpEUVF4afiMPEHbjFr9DnL1zHIaUv8B0NIT4/RW6EPUniOxbxTjU7n9jb6V8iFiiLSJLz+XerNvRSULXhshXXhzplTsAB1PnWxx9NYJ3UrOL9mImk9xDMDWQq3u5WeOB3Ddp0u2pATVbxK0jjpJWhmi3BahYV2zvThOYl223XWekBcsSDRdWM+PX3xj/1lFIVgFOZdE35Yf/7GoK/JvVQN20HaFKFbNRXhhi73s9KLl9ut4BY0oN6pmqMOKF2oJ3TvNDWtXCI/omuLowv0fcJMbHxKhTOvtv+o+hPpqxkPFXpT17+XFASNeEROZuVotjrNoPLPCfgxooybrjH95tmJPf5wIVFU+naT7QzIxH4G3Ey7GSpQocbrFh+HgALmzmogqDgg7CVe6OF9oJrjaHtYxVcjFRJJWq+XWkMOqnvvWvQC/anXnsR19j3Nh9q9TIszPWlH8FgQ/8p6JpdYQNp1M/z+BS1FkZm7FpSkau8UITkoeV41OcYiYeJfF0UrnUbPiCJ6AK/yZb24qfnn9Acuy2
+ vob7A6lk
+ fFK3br1IWNsuYXyChXabOtXU8o9sI0YAhkMb9Q4QWVUwKOVQL3X71ykhaNEmOPUEiU/763C/CThJ0m/JVRgP/EV7TwZgNrWBgPWTsa0scRZrWA6vcibiWVkDEeZ+p7jkbD7xJNiQV4g0x0lKf5vf2mekNGbHNdZFgLLQeQ5MgFSxYOT8n5J6yFnwIe98Y9ZszWE3Zqk2K6+dOtalxE2lCQrTx2KwruTZxpzX/QOCc66hnLToSDjF6KAquyq60gIRFKFvh/bhSGBgCMyUsCvRQVboE8cOmS2ewAD1CPHg8+fca2O2CsY6rcOUd8CLw6OVSoNquDktfQ1NCfbSTdT5Blm9TrxfXc7WIOZQ+1IaEVhuYcDoZOQqb0Fl3q9Mnbqnwcxn4RPNmlJkyMa3Y/fCFcTDmVpygWqXlzXD8QnMCgW+Fz4+TfCv1FdACWG+mrxa1lHiDfb+lZTi4PwlFdlz5ioF2bPIz/+HnXgQ+olj6S/mIhxSIqkaWFC32gRxPxgCKLSgs
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -119,135 +142,17 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+> I have the same fix in my branch.
+>
+> This does not affect any user - it is benign, as you stated in your
+> description.  So we shouldn't be sending it to stable.
+>
+> My patch also changes the kernel doc to make it clean what end
+> represents.
+>
+> I've been holding off sending out unnecessary fixes until after the
+> holidays but this is the second one of my fixes that has been sent out
+> recently.
 
-在 12/18/26 00:12, Ackerley Tng 写道:
-> Mike Rapoport <rppt@kernel.org> writes:
->
->> On Thu, Dec 17, 2026 at 10:33:28AM +0100, David Hildenbrand (Arm) wrote:
->>> On 12/17/26 09:36, Hongfu Li wrote:
->>>> 在 12/17/26 16:05, David Hildenbrand (Arm) 写道:
->>>>> On 12/15/26 11:29, Hongfu Li wrote:
->>>>>> A memfd mapped with IOMMU_IOAS_MAP_FILE remains unpopulated when its
->>>>>> IOAS has no iommu_domain attached. An IOAS that only serves emulated-IOMMU
->>>>>> devices, such as an mdev, has no such domain, so the first access can come
->>>>>> from a kernel thread instead, for example vfio_dma_rw() in the i915 GVT-g
->>>>>> worker.
->>>>>>
->>>>>> memfd_alloc_folio() then allocates the missing folios, and the hugetlb
->>>>>> reservation and folio charges resolve their target cgroups from
->>>>>> current->mm. For a kernel thread current->mm is NULL, so the memcg charge
->>>>>> lands in root_mem_cgroup and the hugetlb cgroup charge in the worker's own
->>>>>> hugetlb cgroup (usually root), instead of the mapping owner's cgroups. A
->>>>>> process confined to a hugetlb or memory cgroup can then bypass
->>>>>> hugetlb.<size>.rsvd.max, hugetlb.<size>.max and memory.max.
->>>>>>
->>>>>> The series makes the folio charges use the mm that owns the mapping:
->>>>> Is that only a hugetlb problem or also an ordinary memfd->shmem problem?
->>>> It is also an ordinary shmem memfd problem. Patch 1 handles the hugetlb
->>>> case, and patch 2 handles the shmem memfd case.
->>> Ah, I missed that piece, thanks.
->>>
->>>>> Charging to the owner is just like what we do during ordinary GUP, right?
->>>> Yes, charging to the owner is what ordinary GUP/faults do: when a
->>>> fault or GUP faults in a page for an mm, the charge is resolved from that
->>>> mm (vma->vm_mm / mm->owner), not from the task that triggers it.
->>>>
->>>> The memfd folios are populated without going through a VMA fault, so the
->>>> series uses the mapping owner's mm recorded in iopt_pages->source_mm:
->>>> patch 1 passes it down for the hugetlb charge, and patch 2 sets the active
->>>> memcg to the memcg of its owner for the shmem charge.
->>> Ok, so the general idea of not charging the caller makes sense to me.
->>>
->>> ... but passing in an MM to memfd_pin_folios for charging purposes? That looks a
->>> bit odd to me. Why not pass in a memcg?
->>>
->>> But I also wonder: shouldn't we have a different mechanism to set/remember who
->>> the memcg of a memfd is?
->> It gets even more interested if memfd is sent with SCM_RIGHTS. The memcg
->> charge remains behind which is an issue for systemd's fdstore AFAIU.
->> Adding Luca as well.
->>
-> +1 Google does have this issue too, in the context of guest_memfd (or
-> guest memory in general).
->
->>> I have the faint recollection that this was raised before by Ackerley regarding
->>> guest_memfd. Let me CC him if he remembers what I have in mind.
->>>
-> Yes, thanks for reaching out! Jacky and I raised a subset of this
-> issue.
->
-> == How we had this issue with guest_memfd
->
-> * guest_memfd is used for guest (VM) memory
-> * We want allocations to be charged to the guest's memcg instead of the
->    VMM's memcg
-> * We initially did the allocations in thread configured with the guest
->    memcg, only to find that it still gets charged to the thread group
->    leader's memcg (in our case the VMM's memcg)
-> * Why: all threads share the same mm, filemap_get_folio() charges
->    current->mm's memcg, which is the VMM's memcg
->
-> == Why I think this issue exists
->
-> I agree with David, I think memfd_pin_folios()'s oddness begins with
-> mem_cgroup_charge(), which accepts mm instead of the memcg directly.
->
-> This nudges callers to make allocations in the entire thread group to go
-> to the thread leader's memcg. filemap_get_folio() also got nudged to do
-> charge to the thread leader's memcg. guest_memfd uses
-> filemap_get_folio() so gmem also charges the thread leader's memcg.
->
-> set_active_memcg() could be a workaround but that seems awkward.
-> (Looking at get_mem_cgroup_from_mm(), maybe the part that considers the
-> active memcg should be refactored out of get_mem_cgroup_from_mm().)
->
-> For shmem, is charging the thread leader and ignoring the configured
-> memcg a bug or feature? Now that shmem has already been charging the
-> thread leader, is changing that okay or is it a userspace breaking
-> change?
->
-> == Sending fds is a problem for us too
->
-> We have exactly the issue wrt sent fds that Mike raised. Continuing the
-> scenario from above, we always want the guest to be charged for the
-> allocations even if the other process (a little like virtio-vsock),
-> touches the memory first.
->
-> I think for IOMMU_IOAS_MAP_FILE it is a bit more obvious that the file
-> being mapped by IOMMU_IOAS_MAP_FILE doesn't really belong to the
-> mapper. When the fd is sent, it isn't that clear to the kernel who the
-> owner is.
->
-> == Fixing this...
->
-> I would prefer all fds (memfd, tmpfs, HugeTLB, guest_memfd, etc), to
-> have the same way to handle this charging.
->
-> Jacky (IIRC) had the idea of storing the memcg at fd creation time.
->
-> When this was discussed at the guest_memfd biweekly, David raised the
-> issue that if we were to track the memcg, there will be extra complexity
-> since coming from memcg offlining.
-
-Hi Ackerley,
-
-Thanks for the detailed explanation.
-
-Are you, or Jacky, already working on a fix for this issue? Or perhaps
-you already have a better approach in mind. If so, I'd be happy to drop
-my patch series and let you take this forward, so we don't duplicate
-effort.
-
->>> --
->>> Cheers,
->>>
->>> David
->> --
->> Sincerely yours,
->> Mike.
-
--- 
-Best regards,
-Hongfu
-
+Cool, thanks for taking care of it!
 
