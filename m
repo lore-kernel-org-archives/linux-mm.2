@@ -1,145 +1,109 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6BA0C606A68A
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 16:25:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6721606A6AD
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 16:26:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=EZtc6M+O
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ivltPyNf
 Received: by kanga.kvack.org (Postfix)
-	id D7B156B05C5; Tue, 22 Dec 2026 11:25:19 -0500 (EST)
+	id B34C76B05B3; Tue, 22 Dec 2026 11:26:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D05836B05C6; Tue, 22 Dec 2026 11:25:19 -0500 (EST)
+	id B0CB36B05BB; Tue, 22 Dec 2026 11:26:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BCDA36B05C7; Tue, 22 Dec 2026 11:25:19 -0500 (EST)
+	id A23A66B05BC; Tue, 22 Dec 2026 11:26:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 7060F6B05C5
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 11:25:19 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id A220E1614F7
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:25:13 +0000 (UTC)
-X-FDA: 85572143706.14.4E7A90B
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	by imf05.hostedemail.com (Postfix) with ESMTP id C7F91100017
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:25:11 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.s=20260707 header.b=EZtc6M+O;
-	dmarc=none;
-	spf=none (imf05.hostedemail.com: domain of matt@readmodwrite.com has no SPF policy when checking 209.85.221.46) smtp.mailfrom=matt@readmodwrite.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 7EE996B05B3
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 11:26:39 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id C276BC037E
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:26:38 +0000 (UTC)
+X-FDA: 85572147276.18.B035B2D
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf23.hostedemail.com (Postfix) with ESMTP id C142D140016
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:26:36 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ivltPyNf;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797956711;
-	b=ImqJrJ0xmK5tvX+uFgCGbUOo8Hb2JCGbNYk6PwcQSdYI1ZO7MaGS5TYnIrOEwvEZnCpoEM
-	Lad3yqtI4vekmS1yYL9uOWlh6g/jk6Tcg3DC7ltX27hnjED9k77HLXJHV+L/xB5MQZG9m5
-	WL9oEEtDAaNd3X6TKafrQKVyuIGA2oI=
+	t=1797956797;
+	b=OjsWV46N+4R5J8bFQsWqpdC72S3kKQQ3GK3MezIVXtKv6e6+y0NzTHE4T8oieUxvOs5W96
+	x9D4VrfGLeRaoLHkF2xwuVt1+e0E+pmjHYch5saAwiG11v/fEa0Y9ZF08Aszh6M5SxFxqQ
+	l1aG3HSvgUhz0tkEsY2siCJwossEad0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797956711;
+	s=arc-20220608; t=1797956797;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=hN7uDdE/IE+NKFoHN6l3rTZHpoE+j921Ima8ofSg0MU=;
-	b=su9COVjomPPX92sHQtRCnvxKBIMvLnBugW2Sv8UntxgB8Dg2U+YmJLEaIxEA04b02YdPst
-	SAS4SOi4nxOL6BVXm/KOfv0k4Zn71I0SmYXTpoe2dCl3GdOdJIPRAAuK8ZhO7o/tmqdt1n
-	fSRUdRI1sTcQkrjKVgG387S2+D/qkVo=
+	bh=Zx7Pfwp2/GdD9VkO+Jm8xi803RfMHbKlqYcRKw3tCus=;
+	b=ha79TWkPwo1YBwBmHrSBnVGHxZ4H8OYu28MBcqYQGWWmuaF6OPHWcWUHTo3TKDrchZeNwU
+	MzIgZmo/p+ViJX0l5OxwvYHkMlkhUQYhTN8GdOjsZ4XOZzUNyCvSwUztkZodjTj5M/8YgN
+	FBPwLcU5O4iiTFQOzBROX5lGNGuDNek=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.s=20260707 header.b=EZtc6M+O;
-	dmarc=none;
-	spf=none (imf05.hostedemail.com: domain of matt@readmodwrite.com has no SPF policy when checking 209.85.221.46) smtp.mailfrom=matt@readmodwrite.com
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4efdb556955so495982f8f.3
-        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 08:25:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1797956710; x=1798561510; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hN7uDdE/IE+NKFoHN6l3rTZHpoE+j921Ima8ofSg0MU=;
-        b=EZtc6M+OOSpCvuqRJulDspmSNnYCdhQarc2KmyEWm2/Zl/vmGv2rw+Kwk0rzp7Li2v
-         GFjm7I11fWs6JhicLYg1Tdtw4tLfxEhmrQhu6/D1Vk78Hy7suu7OfZYCJIz2RVJ9Dp37
-         PVdfPp2nBpBn/fHDZyRvMmGKJyEEVYrCHsinV6xFlzmBdbXYitNgWz/BvUSvEKQ25Q8f
-         PnmDk/I3HpW+Krq2NhXO5Pbx5z914pBsucvMcezDX93i98+pV5jW5bh5gQrzkggM0oAd
-         Aq+RYzjtOryIuZCXPTs2XsmgXsKYEOvg0FfgQNLboht88fhCERYEPEzdbQtt/vp+iyYQ
-         W0YQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797956710; x=1798561510;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hN7uDdE/IE+NKFoHN6l3rTZHpoE+j921Ima8ofSg0MU=;
-        b=AfyWI5wjpVVOdFifAHkXWt5/PlrkQ6s8FhFlnvSDN5Y82/iBsJSfcQEzql7OmTSnEN
-         yv7BBSeHZRYs+bCBvrRkMfsbuO+rwmGwk/dWs353AzuCV8DjbNjcekDYcnVRrYfOAbRC
-         csvnX7cksgq1MTpDWDXhJNgaoDetS5+R3jjfpa+VZ7aXxHAsrcEk9HATMUu4PyeLGa9r
-         q99oeNpKlywcfG+kzdjLLz93Xogo1bhJ9S36i8x14e+GspItCbwZIJB3vpJQpQRxLeHM
-         3BSfzqwijUIvKz9npd89UMYPPkhEZvnJ1sZChYqI+GTHYKqkKaIRaCIs6khJS27ahEev
-         Q6Ng==
-X-Forwarded-Encrypted: i=1; AL+hErGYkhkJYhdaOAeLV9IeCvruP5LxU741wIEFTnXYrfB+HZUrTVjElkKVKJnsmmQOphkziiL0s8/CMg==@kvack.org
-X-Gm-Message-State: AB4q+uE13S4rOpuEFkXuWk1cPlwZpvN285eL4+v13ne8gUWZP3jL2xMz
-	TDluAFFL0986kLgJwtR3qGv6THTnJ3MaCV4sWYN2yX2ftnDxCfXUs8xai/VRlfjzgUA=
-X-Gm-Gg: AZFdTZdMIb5pwTHv2IgAC3eSw39NhwmDxys7ica/lE1mu8L/5gnmHmIOcGG7dtgx/Ws
-	pEwof/KFcDd+I8u0omAdYDeni8Sq/cd70eUQfo5Mbl3wcnyoj3H6P/JVLtFZKhhXmsr84Han096
-	52xZf/XOdoFxBrKB9qliC3txazj04L4PDyrmC9jH3v6ykMM0Jrh4FVOXuvKPJmAJSuTOx1F/Fs1
-	JkmDWMpTFGtNrBtB0s8Vmor8/HMFyxyM3BNkmFy3Hr/5/XCvvwJ+uMnRr+DKKO6KEuvrfr7swtT
-	0stvyndzOhKjWn4etKzk5WEbsQTxcvzys2BG6JDzcGuF7Zhln8ue8mlZhjhY5qnG9EUhzcnkV5v
-	+6meashYajjjb06ENuXeTF45uWEU7MEP+6FSu3DL4T2INXOW5tQKxLXlpol3Dav9HjMP0OhN+8U
-	bgjpUpzc47ev6NUMig72lNdDPGomN8XRQ+VoZBR0C3kxjSTmPj/uZiPJP3YO22/hiVG2+v0rjvh
-	BQWgQdgUDuPWwdTeJzaXscwOmBTGndnextoGXz9eqwffYiNk7xECslkEIzWALYffOJFN21lQDQY
-	Of4TFK8tM00Qxygf6ZnwE/bjq23uate4xQavU/wlaBCHx6kRdvzIxEvmgyKzWV61d9k0y2XMzyR
-	B1A==
-X-Received: by 2002:adf:e012:0:20b0:4ef:f9b2:b41d with SMTP id ffacd0b85a97d-4f005ffb7cdmr3781662f8f.19.1797956710462;
-        Tue, 22 Dec 2026 08:25:10 -0800 (PST)
-Received: from mfleming-Dell-Pro-Max-14-Premium-MA14250.. ([2a09:bac6:37aa:278::3f:cf])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe6eb15bbsm14470322f8f.42.2026.12.22.08.25.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 08:25:09 -0800 (PST)
-From: Matt Fleming <matt@readmodwrite.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Marco Elver <elver@google.com>
-Cc: Alexander Potapenko <glider@google.com>,
-	Andrey Konovalov <andreyknvl@gmail.com>,
-	Dmitry Vyukov <dvyukov@google.com>,
-	Oscar Salvador <osalvador@suse.de>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Harry Yoo <harry@kernel.org>,
-	Hao Li <hao.li@linux.dev>,
-	Christoph Lameter <cl@gentwo.org>,
-	David Rientjes <rientjes@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Jani Nikula <jani.nikula@intel.com>,
-	Jan Kiszka <jan.kiszka@siemens.com>,
-	Kieran Bingham <kbingham@kernel.org>,
-	Omar Sandoval <osandov@osandov.com>,
-	Caleb Kan <calebkan1106@gmail.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	kasan-dev@googlegroups.com,
-	dri-devel@lists.freedesktop.org,
-	kernel-team@cloudflare.com
-Subject: [PATCH v6 10/10] scripts/gdb: Decode compressed stack depot frames
-Date: Tue, 22 Dec 2026 16:24:51 +0000
-Message-ID: <20261222162451.986282-11-matt@readmodwrite.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222162451.986282-1-matt@readmodwrite.com>
-References: <20261222162451.986282-1-matt@readmodwrite.com>
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ivltPyNf;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 160CB4469D
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:26:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF5041F000D9
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:26:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797956796;
+	bh=Zx7Pfwp2/GdD9VkO+Jm8xi803RfMHbKlqYcRKw3tCus=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ivltPyNfSby34UrppAV+uwiZSsUwbcMn80H84+VQMSRfkEcRmwzo/gybvCglzxbxz
+	 HHu2W81FvRHb94cc2bwPockD65M6if+pCGQpj5NJ2HSydURIBFAJa6yye8o9Kk5mNi
+	 yeaNLgRj7decofUuI8GvkEfRP2sSIxTTg0txgAFzeQ1xjDkBaLVQzqAChFrSsxEstI
+	 A8xZiFBPOisWDWjqHvnon9keOuGjYf5/DpRnan+ElRjcgICdnLY/th3/y+ii5xcJzF
+	 BjrTv+TnRIMztj6zFJq7AM84GM61ftQ2F/ITqkJKckBK8+fk3GSuC3uWGG1PZecZLV
+	 cCK9Kow12E9mA==
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5678b92ac1so149769166b.0
+        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 08:26:35 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFxyw0OR6gJR58t76qaurQFfbqkcQ1yQbQxvr1l+I4hdlld7TRBsoN9rxuctFHlksK4pFgdEKkVqQ==@kvack.org
+X-Gm-Message-State: AB4q+uEc4SSVmwyKYfgE3MBMSas3Yycuxf3AWeSFOmEGzObvZts63ieX
+	B2cC1SkIN/HbsTOccmbyCHIGyPFhxVi5lBUEY9n+y/JMBrSUj/HPcGQ/e2KGlKuRUdqOWWWYuN8
+	6OYKkdcCqIRZzQwZpp7nIUEAWmSJCdjk=
+X-Received: by 2002:a17:907:7294:b0:c59:97f5:bfed with SMTP id
+ a640c23a62f3a-c59ea816613mr178110866b.26.1797956794921; Tue, 22 Dec 2026
+ 08:26:34 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261211163954.2782889-1-yosry@kernel.org> <20261211163954.2782889-10-yosry@kernel.org>
+ <ayIjmOQFqxfKdU8x@google.com> <20261217114002.82045-1-lianux.mm@gmail.com>
+ <20261219080037.83640-1-lianux.mm@gmail.com> <20261219103917.15356-1-lianux.mm@gmail.com>
+ <CAO9r8zM8N2mNL3kZnATcUSKhGbbOhFn2SAs=2tA5i+p4TKd8Cg@mail.gmail.com>
+ <20261222023229.57936-2-lianux.mm@gmail.com> <20261222090743.24057-2-lianux.mm@gmail.com>
+In-Reply-To: <20261222090743.24057-2-lianux.mm@gmail.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Tue, 22 Dec 2026 08:26:22 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zNEeFuVBisH1qzcJk-cEUomGc4HeTV-aU7MKVE8bEuxSA@mail.gmail.com>
+X-Gm-Features: Aa3M54qpstsMOShrNJ_j-JEAfU7BuADAOnaD4fkcKBo0yOG5RkupIWo-HchewBc
+Message-ID: <CAO9r8zNEeFuVBisH1qzcJk-cEUomGc4HeTV-aU7MKVE8bEuxSA@mail.gmail.com>
+Subject: Re: [RFC PATCH 09/10] mm: zsmalloc: batch size class locking when freeing
+To: Lian Wang <lianux.mm@gmail.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, Minchan Kim <minchan@kernel.org>, 
+	Hongfeng Chen <hongfengchen@xiaomi.com>, Hongfeng Chen <chenhongfeng0212@gmail.com>, 
+	Barry Song <baohua@kernel.org>, Chengming Zhou <chengming.zhou@linux.dev>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: fw5n19b34bk9aahih56f9p7bkt4w7e5y
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: C7F91100017
-X-HE-Tag: 1797956711-831756
-X-HE-Meta: U2FsdGVkX186ryDjtTgdI0Bxoxt8H1uTF0VwsFSqa/VKWu8GLp3ObKOYrBHTP4AGFtlq52ag4mFZRs4uBh1DTA9UHn3paa69zE5ZOS80ThhuuHhcWToMvk8oWnIoF6oSqa7URhtyH1qAEpWiaGqMd6JdUUy0OWJqpa1f0UeKfXkqBvY5b9e0N3eogFoOb8tqWyMA6At/sG9GIC+Klb2j0s3ETI9sEmmhRwVQUy9pqOOayeIPLpqBDpCnrwMYyKAxrmJ6kEhKlQzRdXPgYW96Vp1ghpLJnz3h1JHXHFv9/5m2cgIECkMAPOgOO0miF9Pr6kyqd4pwA19s1s/ofGo+OGAWdNb+q9fF/KknLjXrPDFOQn+6kekRu5z5FE2bDO2F4CCKjLts30gkpNxPeVEzQey9c5kAo4Wtg7gqqW4A6kCIDGJmS5JEL4E+Ej1RHuOwTEzmuoBY2gnmdVRpAUdxMGTgjIaYkREOUY5PrQuVYt3KDQf+ApO1yk2Fz85oGVjrqHbSaFgFmkNTarHq/bb/yKkWgOxaY8REE9+U3aeyPAU8pHsepAczforJButEoPz3HR54cILQQsYv74RW3ZzqoyhJYtLNnRJMZUjD0PjpwO7eboIhmmo1PsFoz4xWVb4LIlSESqRKUKtIrBusGTaUgI6RlTfMQGdMRDD2e5zalOAXjl6EdfTvlRb8u8ihuZSC0Hn68wmMwXjYFdRKhx4DkTK38LUXAd42acETTT/WG30JdJ91a72R3wH1JUE86zurB1pwCjmwbNtuSXYPYTwV7yMegcYwI+vM2MGyM4/fcotzC+z3GX4k2rNCmuU2zmk0WvlkI6jOlNk9c5em8PZuGQ80pcmSTU0LAfsZ2xT/pCEpqLSm/0UeeYG05XprE6fZBw1ZLeFT/0gQwmUOeaxzEeWCT3bXMrCxZzw8Ui/oH5gHz1j/sT/Epcn1JqkelI7wyAvsXh52VaS1Dpuh42y
- fxSSpetr
- Wt6n7s2UJICnY59Ye9PplVlZQzwM60dhVJSCaNKzPl+acxomI7vMktLb5d7mVQXwNn96qtEMwTOYluafFCGEvnKpZHrrkGiUBAWOH88+6Q6ZUmokPp9W5dJqLypoMACpjZf5fNDD+Im1YOVIjdnPN9nByXMww1EJ+rfjq4dTkcoepbWq4BzZZiNrOZbNqd194x4oYgDi5TyT86hNGHRHZoN3i+rKKd0DAL3R6dPEY9NZmtmuIxXgdHc8NNwfInR9C+W+fA+qiNTnWkE/8DBUmx4tIvEKWUklj1+VAIEEVPJiK2eHE9cMc/NVG7glq3mw69XftswcEmSuicVDOb13ZLxOodV40BKL1AB53h4VcFkAqhDjTaxEFvtjbCE5Fu2H6pIay5lKPPqohPK2JUeotVWmLUxZXJAUtBWKrA9Lq1Muouj5Vie5S1SUp8EHpjhIlHnTXRL9WBBz6VBNQRt+2Hi9VJnSMQR5gruUEPa2OYVNEzamYVAtyNww2JmXxqm2mbT9jAJbFXC2YQB+nars0tQCK1OH3OVOxCMeuArO5wfj6Zw0nFUcgO/2QL0McBTTq+vY42jTMrzMqHbHurMq3GBA0aKJ+IZGbUkrYnAagYKUgH9jDDqyTyAaVLQ==
+X-Stat-Signature: 6rng5wd6ax4drn9qw1i9f1hpcxbdejzw
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: C142D140016
+X-HE-Tag: 1797956796-523342
+X-HE-Meta: U2FsdGVkX18Y/Wj34QB7F1LTohN3524/WseCglF6Kpa2ZAd0YtRu12rFtKE/7sls/J/pX4GKZ6tIJVtQ1Y85+ai16Nthg9WgumglAj1VvhtiJ3h0pszHgDmS0wmBi8EHlJ+fKiGJDF0YngFJ3MscmnYZoFbIY1RUSftGMCw9RblDaZYPlm6PfSKfLn3JeHT+FHaTrjKCUk8M5mTWW8gU5EB0CxgHG4wyxYWoXDxypCFDw1xDZchEbHBNe6pE4lZCBV//2Bzvyk1XyWxfF+T8JYesyPvIKX6hy+tnS9OHAaJWjwXbuXSQ+XxoRNX9+WIBfNKr7j86LVmTlnsAwX4dupFrCd3qDnB2XUGl82R/CQzOwQy6EXkihuVUKMjs/DWiBmDu7zoSRlzwKAmGj/oOd02sIVZycOXQRtE2XUnOycufIK8Rs5pP5RigGznNwgnnjvj7vAoaKdqmdXqHnUSqtnuf+JeU8CqCwNlUXe6keNdSeJU57E17m5sUwAdoax4sEbYZKfUs62s5PR8KEZYS6/WWepWQP5dNM1rjocHtR8k883oQaH9865I61fXYpJF8hKr1wxrFQV6e897kgKQJbnXpcMd6XrI5fwfgSvsCCLgrbKeqTTXD32Ku5++6fqU3CtFRZFkbosWK+o+MtUyIGAoUfbVcINdLzJV5ms9e8QMac2dCmH84uoxaZXdJrgN7LIMueq/qKbut7dwo7oa8ty/u5mD20kdEza9Z/it6Ddj4qq2vK3bGiDvDdWCOt+SCP++DLjzqRtJUPAZsIFfhbe22c5q3+50Dakn+ii7nL4i9Q/IYL0HXedsMGWLOKp781kNXMVIMDTuajxZNU8HlOaQl1MDpGOVbBSWquCO0CdgjuSLIOetGN/G6nrvaQX13t6piBOaBxlPvArePuerIqsNqLJqQNr2nxNZ8uqGjgV5FlbsNBYaNQQNqSfMrH+DiPB7G4CRcGBkJPioWSub
+ kEkDgru8
+ 7D1XAv3jYOz11NSbMSeJkzdP8Rc9K4IZoaiLXnO4T+qPPZ7Z7hRypbgvVsYsYbmHyhsyeSPfasv8zwpiBlSs15mLKTEOkJQb2EZiza5FKW+ESotfGtVhE0DC3vIw+S7iyGPYoSzmP2L8KrNiPwwgPRgUSyi7bP/hNS+hfsfu7eUrU287mAXkDZEJYDx0p6qYBRMg8D3mhcivN7CbP26H/mnpiQU2B86PfVbc+tG8FButYYRolTLaXns0dX7wVA3C34FoWojAzzF03sE9d+Fg1G6KSZlMB9/mRQjbzfIlRxLN9FsbPCQQ1G/C4oes+GFxdK6ixfvzEHi8hZ4UzbDJUhWbthJo27j3mKZW30qs2VkzjD5G0HaZB0crvPDS2p89WCwLSDmMRsHhNiMt8++L+TUdT8uW+9RfuCTpMsFc8XBLyAigEa07mwkmEYnG5LYeUw2oZDXmfKv4EywwFyi+8GWUtR65VfQiCmf1oLP34sc9qBxB0uTgsSmgrxryizQJjEfeelanZMAdz51HLhNQXhF9lygt+ZaMlFrI2MMN4EfwjSo2qgv8kuP9m4ghf+g0nqy3k0l7ikkH+DXnSWgs0SWn6uVzHpehvhKQauJ7wYsFYZYo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,96 +112,56 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Matt Fleming <mfleming@cloudflare.com>
+On Tue, Dec 22, 2026 at 1:08=E2=80=AFAM Lian Wang <lianux.mm@gmail.com> wro=
+te:
+>
+> Hi Yosry,
+>
+> On Tue, Dec 22, 2026 at 10:32:12AM +0800, Lian Wang wrote:
+> > I was wondering whether there is also an opportunity to batch
+> > frees across non-consecutive ranges from the same pool when
+> > the caller already has those entries available.
+>
+> One important detail I forgot to mention is that our production
+> kernel is based on v5.15. Sorry for the confusion.
+>
+> The gaps I described were observed in swapcache_free_entries(),
+> where the per-CPU slot cache can collect non-consecutive swap
+> entries, and sorting by swap device can further disrupt their
+> original order.
+>
+> Looking at current upstream, I realize that this particular
+> behavior no longer applies following commits
+>
+>   3b644773eefd ("mm, swap: reduce contention on device lock")
+>   4f79384a25d5 ("mm, swap_slots: remove slot cache for freeing path")
+>
+> The current freeing path already passes contiguous ranges to
+> swap_range_free(). So my earlier numbers regarding batching
+> across gaps are specific to the older freeing path and shouldn't
+> be extrapolated to current upstream.
+>
+> The question of how often size classes are interleaved within
+> a contiguous range is still interesting.
+>
+> I'll repeat the measurements on a recent upstream kernel under
+> higher concurrency to get more representative numbers for
+> this discussion.
 
-lx-stack_depot_lookup reads stack_record->entries directly and would
-misread compressed frames as full-width addresses. Export
-STACK_RECORD_COMPRESSED through constants.py.in and decompress frames
-the same way as depot_frame_decompress().
+The numbers you shared above make it seem like sorting is not worth it
+in practice, especially that currently swap_range_free() only operates
+on contiguous ranges. However, as you mentioned, this data is based
+mostly on replays. The win from sorting+batching would come from
+reduced contention (e.g. concurrent decompressions from faults,
+concurrent unmapping/freeing, etc). So I think it wouldn't be visible
+in the testing scenario you mentioned or the userspace replays.
 
-Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
----
- scripts/gdb/linux/constants.py.in |  5 +++++
- scripts/gdb/linux/stackdepot.py   | 19 +++++++++++++++----
- 2 files changed, 20 insertions(+), 4 deletions(-)
+I believe that Hongfeng is trying to collect data from production
+workloads, which should give us a better signal. If you can also
+collect data directly from production workloads that would be very
+useful, but I understand if that's difficult.
 
-diff --git a/scripts/gdb/linux/constants.py.in b/scripts/gdb/linux/constants.py.in
-index dab8b80bed698..da6b39c3dc13f 100644
---- a/scripts/gdb/linux/constants.py.in
-+++ b/scripts/gdb/linux/constants.py.in
-@@ -22,6 +22,7 @@
- #include <linux/radix-tree.h>
- #include <linux/maple_tree.h>
- #include <linux/slab.h>
-+#include <linux/stackdepot.h>
- #include <linux/threads.h>
- #include <linux/vmalloc.h>
- 
-@@ -112,6 +113,10 @@ if IS_BUILTIN(CONFIG_PAGE_OWNER):
-     LX_GDBPARSED(PAGE_EXT_OWNER)
-     LX_GDBPARSED(PAGE_EXT_OWNER_ALLOCATED)
- 
-+/* linux/stackdepot.h */
-+if IS_BUILTIN(CONFIG_STACKDEPOT):
-+    LX_GDBPARSED(STACK_RECORD_COMPRESSED)
-+
- /* linux/slab.h */
- LX_GDBPARSED(SLAB_RED_ZONE)
- LX_GDBPARSED(SLAB_POISON)
-diff --git a/scripts/gdb/linux/stackdepot.py b/scripts/gdb/linux/stackdepot.py
-index aaa18af25cd12..49927f03baf47 100644
---- a/scripts/gdb/linux/stackdepot.py
-+++ b/scripts/gdb/linux/stackdepot.py
-@@ -20,6 +20,17 @@ def help():
-     gdb.write("Unrecognized command\n")
-     raise gdb.GdbError(t)
- 
-+def stack_record_entry(stack, i):
-+    if not int(stack['flags']) & constants.LX_STACK_RECORD_COMPRESSED:
-+        return int(stack['entries'][i])
-+
-+    # Mirror depot_frame_decompress().
-+    payload = int(stack['compressed_entries'][i])
-+    if payload & 0x80000000:
-+        payload -= 1 << 32
-+    stext = int(gdb.parse_and_eval("(unsigned long)&_stext"))
-+    return (stext + payload) & 0xffffffffffffffff
-+
- def stack_depot_fetch(handle):
-     global DEPOT_STACK_ALIGN
-     global stack_record_type
-@@ -40,7 +51,7 @@ def stack_depot_fetch(handle):
-     pool_index = parts['pool_index_plus_1'] - 1
-     if pool_index >= pools_num:
-         gdb.write("pool index %d out of bounds (%d) for stack id 0x%08x\n" % (pool_index, pools_num, handle))
--        return gdb.Value(0), 0
-+        return [], 0
- 
-     stack_pools = gdb.parse_and_eval('stack_pools')
- 
-@@ -48,10 +59,10 @@ def stack_depot_fetch(handle):
-         pool = stack_pools[pool_index]
-         stack = (pool + gdb.Value(offset).cast(utils.get_size_t_type())).cast(stack_record_type.get_type().pointer())
-         size = int(stack['size'].cast(utils.get_ulong_type()))
--        return stack['entries'], size
-+        return [stack_record_entry(stack, i) for i in range(size)], size
-     except Exception as e:
-         gdb.write("%s\n" % e)
--        return gdb.Value(0), 0
-+        return [], 0
- 
- def stack_depot_print(handle):
-     if not constants.LX_CONFIG_STACKDEPOT:
-@@ -61,7 +72,7 @@ def stack_depot_print(handle):
-     if nr_entries > 0:
-         for i in range(0, nr_entries):
-             try:
--                gdb.execute("x /i 0x%x" % (int(entries[i])))
-+                gdb.execute("x /i 0x%x" % entries[i])
-             except Exception as e:
-                 gdb.write("%s\n" % e)
- 
--- 
-2.43.0
-
+Anyway, all that being said, I know that sorting may or may not be the
+right tradeoff. I was experimenting and it seemed like a cool idea. If
+it's practically useful we can pursue it, if not we can drop it.
 
