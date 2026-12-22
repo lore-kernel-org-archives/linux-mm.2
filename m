@@ -1,121 +1,146 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6DF90606A31A
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 21:06:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EF0F1606A31A
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 21:18:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRshoy77
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AQREMAyc
 Received: by kanga.kvack.org (Postfix)
-	id 2CEE96B00EF; Tue, 22 Dec 2026 16:06:02 -0500 (EST)
+	id 8693F6B00EF; Tue, 22 Dec 2026 16:18:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2A5576B05B4; Tue, 22 Dec 2026 16:06:02 -0500 (EST)
+	id 841086B05B0; Tue, 22 Dec 2026 16:18:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1BC576B05B5; Tue, 22 Dec 2026 16:06:02 -0500 (EST)
+	id 730AA6B05B2; Tue, 22 Dec 2026 16:18:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id EAEF96B00EF
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:06:01 -0500 (EST)
+	by kanga.kvack.org (Postfix) with ESMTP id 448E76B00EF
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:18:51 -0500 (EST)
 Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 74B6AA9BF5
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 21:06:01 +0000 (UTC)
-X-FDA: 85572851322.12.3C3C25F
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf23.hostedemail.com (Postfix) with ESMTP id D23BD14000F
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 21:05:59 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IRshoy77;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797973560;
-	b=nNw50jQ+ZzLz0PzQXTU3Bh3G1pNgVwKDrr0nh0u6fIUTvPsT2VY0i61otrYRRtGyzjtfkE
-	734u9UC7wI+W8wy0Mq8/LwsT4h8AlF2dScs6h+3DQ9UwrWpqT3u9TUlxPgIX4tY97SffER
-	40JFynfBrDH/Mspa/nVgeAyVwCcWKNs=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797973560;
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id B490780424
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 21:18:50 +0000 (UTC)
+X-FDA: 85572883620.12.13C439F
+Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 93D4B80016
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 21:18:48 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=AQREMAyc;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf02.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.167.45 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797974328;
+	b=sM2sertFZ8zox8IJvxi6CyxJ3o2ROvjaTY458encd/NtSCTDZ80FJ0QuII1hyxwmrPNFZS
+	/5X/MvCINyHMS/1Ob5GiIOY65xQWdsvxN1nheFPDugrI5vT2FvC8BRCWRqF/r7JpntYmtz
+	eLmS7CPagkgKWqkNosnsLdshc2swgks=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797974328;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=L8BQrgy2BnZEN3YA++b6rIXqhH6DUjJKx5sJ1f7ZB+E=;
-	b=QOddKkufSUMO3BhHIhkPWq+a6HoQla/5VBBvvIgxQXD4CQ7LQNsTYanGOS4Zm9FtIk9SYy
-	KS2Pn1GFokQBkHvnUy95QP3Pwp8LyypBOMutw7LApmDV2vY7YRzRRk+kCSwXHskHLAuvaz
-	/i3yc8iCfa0u2jaeMnwHRwqaS2knzW8=
-ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IRshoy77;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 400486020D;
-	Tue, 22 Dec 2026 21:05:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A790E1F000DA;
-	Tue, 22 Dec 2026 21:05:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797973559;
-	bh=L8BQrgy2BnZEN3YA++b6rIXqhH6DUjJKx5sJ1f7ZB+E=;
-	h=From:To:Subject:Date;
-	b=IRshoy77g1vxLTcRGWTsZIvsQOpCADhoa99tc6FITN+u+7GZbth20Lwb97JMvxf7v
-	 S8JumJhMkaRV3rZDcoU6yBAx/F/NvAb+ZyvEIUVHm+rNdyDEeXSK9AIxYkxDxmGCyf
-	 1IbOE6YCGjvqcXj07CwDk6Cwx+ieKs2XUChdelKCjOSI/wHHBKcOCPrjOzacxgJtvv
-	 fkIabesDg1zVazTzPvrms//heSMi7Cq6COBEgcSCXaZKdCr7GzEqm0NK+GceDwn/YX
-	 /c35seIVPzVvMNKXI6DHnDUj25gMh7QfPkED24VCe+6cpVl8FLkcry0U5WU5Zm/7iw
-	 htcWlUocGYH/A==
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Pasha Tatashin <tatashin@kernel.org>,
-	Alexander Graf <graf@amazon.com>,
-	"Andersen, Tycho" <Tycho.Andersen@amd.com>,
-	Anthony Yznaga <anthony.yznaga@oracle.com>,
-	Baolu Lu <baolu.lu@linux.intel.com>,
-	Chris Down <chris@chrisdown.name>,
-	David Hildenbrand <david@kernel.org>,
-	David Matlack <dmatlack@google.com>,
-	"Heyne, Maximillian" <mheyne@amazon.de>,
-	James Gowans <jgowans@amazon.com>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pankaj Gupta <pankaj.gupta.linux@gmail.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Praveen Kumar <kpraveen.lkml@gmail.com>,
-	Sagi Shahar <sagis@google.com>,
-	Tarun Sahu <tarunsahu@google.com>,
-	Vipin Sharma <vipinsh@google.com>,
-	Vishal Annapurve <vannapurve@google.com>,
-	"Woodhouse, David" <dwmw@amazon.co.uk>,
-	Luca Boccassi <luca.boccassi@gmail.com>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Jork Loeser <jloeser@linux.microsoft.com>,
-	Chenghao Duan <duanchenghao@kylinos.cn>,
-	Zhu Yanjun <yanjun.zhu@linux.dev>,
-	Sourabh Jain <sourabhjain@linux.ibm.com>,
-	Daniel Kiper <daniel.kiper@oracle.com>,
-	Dongli Zhang <dongli.zhang@oracle.com>,
-	Saravanan D <saravanand@crusoe.ai>,
-	Pranjal Shrivastava <praan@google.com>,
-	Ackerley Tng <ackerleytng@google.com>,
-	liveupdate@lists.linux.dev,
-	linux-mm@kvack.org,
-	kexec@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [Hypervisor Live Update] Notes from December 14, 2026
-Date: Tue, 22 Dec 2026 16:05:50 -0500
-Message-ID: <20261222210554.2712385-1-tatashin@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=o3QFVEuX1inJ7fOOJz3mRoIhKFZL54reNklw4fgl5nE=;
+	b=3fcW6CxiPVG1Dom3odNKTsAl84UfeU9u1gmkIECR86sHnziP66sq4EPDB+S8mqrZmqGg/V
+	Shg7FNPH50iSEXD0DVzYymDzR3ZQ/QCuhMPOQAs0S5e22DnLZ2MbMzmjhF8OsiezdFl1VT
+	dpeb6OEMQlz7rZ2EoUMg1pvpWOcYCfI=
+ARC-Authentication-Results: i=2;
+	imf02.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=AQREMAyc;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf02.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.167.45 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c5c22a44d7so237300e87.1
+        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 13:18:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797974327; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iMfH2y0qt4455SC5SMv9ZMYif/pYL+P+70fn05++bmnyw2+GevXJ0E9jZs2yevWzLu
+         Jap+f498B3fdyMjkAHY0Ed1yCcrTN3+jDaneH1VAyKqpO8CldKGNa4+j966g3zZNtdb6
+         355ya1Oqgfrv2MkEaWuUruYRmL2cJ/0JdAucfaZToH4F1rHcifarPdLuKPSvE6mDoa8d
+         qZvDJU0eZ8rtZobQNDCphfVkvnrTI4E+aTW5SzkhccuXtifY6ibTHEtttMSlZ6wmfkur
+         /Lyf6grCmEOznRcKXKVuNzQ8IH0OOzKjqBx2EGLaVWIiapjZ6V1Uz+F9FZ8JypdU65b2
+         vvsQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=o3QFVEuX1inJ7fOOJz3mRoIhKFZL54reNklw4fgl5nE=;
+        fh=6UL38H//vMBXEsyLjCaOxts+yhsMnptZBwW9ORFOYg0=;
+        b=CTNWIaO9x1eD5PwWTQigrYe7HxlGe4xiM7KRjveK09OKbIaLrqqg6sY1M8JoX8IcP2
+         QPDzYLHywYL9BRHCKFb5O/BUEeIFSjOAc1i+lf0vaX9OqI7an6tWX6ePp2ujZhozU/9j
+         0Bwz5EhUB9AU6aYsbHE3TI5e8AKQxEJtZdN502KXCj1GHJYZzrX/GajEWqaH2U+OQcJP
+         gkTUeOeboqkWRhJ+xRhY72r8GqUWn6KJ0Zqb10b6aBMDbW+iVFX/OR6+Bzevql7TAkP/
+         7/TqyNBTqk34xZvDVxYKOytYm20KcYf2fkNr6pYFedmdwYicTTS/aLIrmDkTfPfb1Mb3
+         t1CA==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797974327; x=1798579127; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=o3QFVEuX1inJ7fOOJz3mRoIhKFZL54reNklw4fgl5nE=;
+        b=AQREMAycErrkEVrgTi4Sh950fhONM2NQX0YoCTKs+eUUGdOe9WA5qmJ2fOKggrsYG8
+         wAGvAF1sA0Pi2o3oAYEVWwHDRb1MctQViixDCPDHfsmH8XkgDwegPOVq8IiTSBXTazCn
+         yT/PVoCLqrx/nxPV4UwEIl2qYqCvEIeXxT7qnEmiime/Yj8JTBu63SGT9t/y9KWYux/U
+         GdfvJlh3KDaw59KdAU1YCjYdaahitCV70FlosHSYpvPCqf6MW4+L6Y3FFaPwA91q/xTm
+         boyfBC1PSFCjQkQBLSl2dn++RIOY2xoMFxX2i9vzLhf2X5uu4S5o1+CIxow0fc25g+XO
+         zwsQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797974327; x=1798579127;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=o3QFVEuX1inJ7fOOJz3mRoIhKFZL54reNklw4fgl5nE=;
+        b=BPy3hfvK/6fGFhG/3e7OVErMVZOjSuZ31y8e3Cc99P3cbXfiUyvuPPT0BuAu4zgJeY
+         YEbs58AUrE4y6OBG1b1l1FQ4MxCGfl7CpLYXJuU0+4LYH3jDG4nG93C3UKgsG7OJMufk
+         O+/MHDjNilNT+CKJwUcOw1CnynUYOlg9BRZ993LEO78YVPOBiHV1OVJvreCaVRnbF01J
+         8VlBrFc0ekJz1GVMfNd0e3kG3YjxI5DHe0a8w/wxPFrs8YXL+ip7KWoxJ5N0ErEIAH30
+         pO9yVSwdNhp8QbwfatcpoD+B/kuEXdbyag9RubZX9+UKFwvx6mCUYgNJsPl2Ii1t/5cb
+         VnjQ==
+X-Forwarded-Encrypted: i=1; AL+hErE3hnkEO5WCEpM5Ltf9ab8xuTzR0lAziYVeDsvZPKpxvSCYAcIo+jc9SzHVIWiLKcQ6P8gK8R7iKg==@kvack.org
+X-Gm-Message-State: AB4q+uFxQl+64YLXsDa9b+qhoO+2IA0PvXiq4FDX54X3slIF1g4oxc4B
+	2E9RTV6Uu2taPzJpgC3iTeP4NJkgZSNPkAHKK9tAxdGZt2/gFsOPA3TGM2rNHg65XU8cWXm7Ayd
+	T4yp/C+zcmIJ0KHZn5eGVuK82s+IDIZ0=
+X-Gm-Gg: AZFdTZdqAvquaC2LSR8iLppmTw8YZPmqAcFRW65sPZX40PC+a+CeiN2fH8sSDYyEXXE
+	uag9auPXp2DQml+Hq73nyTp45AnQzcaDiT+k87+BMUkEZ0edgM6L4dytH+1dDWpbp33mnad88BF
+	/TbrUAOjp/+KqwPDHxoft5rGu2Y/STHDhB/AlE46fpNGb2usqkyH2VdhzbZpN3DzWdQkOQLV7UX
+	DwTzQSkjrl8Oui3VB/U53/mFQvZQkoIoR1ixU5Kc+mdCKmQhItEFG43Dhbtladz8vG7qUssUIH9
+	rkbA/W2Y4Se6ZU7EAkToT6ROCcwVSxjBWS/7qxqrOBHCMOSHFv7GcRlkZ2Gy5JdYeYlbAZpQFdg
+	5xJEAz4LZZcjMaF0J6FpTTT6Gr67MU+CtALf9Aaw1jLUVPF4K7R3OYYRaXg==
+X-Received: by 2002:a05:6512:2522:b0:5c5:7623:b74b with SMTP id
+ 2adb3069b0e04-5c5a3d09d37mr938099e87.24.1797974326600; Tue, 22 Dec 2026
+ 13:18:46 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: D23BD14000F
-X-Stat-Signature: 81aiz7by1paubwg36xmmxw8ofsfiaq3n
+References: <20261221064238.7333-1-kanchanapsridhar2026@gmail.com>
+ <ayq3lrKLGJKSF6eq@google.com> <CACpmpofnM+VO8U6XbusUmezbbW7hi4Qz1TQnmTGPMbu1OTpRrw@mail.gmail.com>
+ <CACpmpof3GSNBFZm03wOGsPh16cspDrTmqq1tt0XNgiC+Cf-EAA@mail.gmail.com> <CAO9r8zPnMrOodssRw2vw6DLW5R1S6sKOxan3g-ms3SOR=fEXyg@mail.gmail.com>
+In-Reply-To: <CAO9r8zPnMrOodssRw2vw6DLW5R1S6sKOxan3g-ms3SOR=fEXyg@mail.gmail.com>
+From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Date: Tue, 22 Dec 2026 13:18:33 -0800
+X-Gm-Features: Aa3M54q2uNoaONxeYp4LI3-mnqIN_vrarlRDqnt8wtpE0q0hSKwv0F8NX5SvG0g
+Message-ID: <CACpmpoewrx1gjBJCJXk9-cYCuuUAZhKKcz_qGAzX3D6NaQ6ODA@mail.gmail.com>
+Subject: Re: [PATCH v8 00/10] Batched zswap_store() framework with compression batching
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
+	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
+	davem@davemloft.net, linux-crypto@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, rientjes@google.com, willy@infradead.org, 
+	senozhatsky@chromium.org, baohua@kernel.org, 
+	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797973559-710141
-X-HE-Meta: U2FsdGVkX1912t39BU9HDywjMJqU4LSozMcRTWeK/SSD1lhNipVGrViOXAU+liiIPcTB85wfiMvMzWoXwNBsS0ABQVoHJEiTxejy/HM5L2dgJsmudxu9hI9/nJk7uxfv9Kew+HkmuxIGh1FLa8Mrawukg8VxZn48eBV3DGEdhHezfgpvl7ln0LWML+bFWeMq2h2odp3jW6mJ8xz9yx8O1c0FJ161TITvZiUyXAH7B80my9FZPlds8yFOlgc/3E159/kk/Ggo7MmigcDtNGUBSi7Mrb5pljqyGIt0XI9tQUxLvE34b+Kzel299SZC1BSJXlFmVJwQquDBEbjlDeSgsBbC4VcQ15o0JOEIm8mAsTLD7o3WuOqlkdDuI+N2b0BhIjxar9MVbXvWpP2q8DVurugtbnmvjG+fRRzoAtUxuwlOUHtFxfGa/OmYUK+KVgIEgXEdZ+PRw4hNcCYT+bAiyWXSHhtlyHYrd59jEfRYSL9yZth5ERotXmTxUVZrgDOgSj7ohVaUyBpBA0u2PM9dSev1XTp73X5TMNjpdBpKUOKPrTVQleV+CZ2bfjR8Nrrxuax2C9x/8pmZhHUUIL9qO+wquTG3RKHpkWvqvNhFvgluCigjpiDXhDG/Im5Z4lxLSTk8vcxVURPSjFWqAEp4GsXuQTwzApohxaRcMt6Ra2ny3gbtST/iHOWhmeOfoewDlXlAs7u+ecb4v22wBYSmaZNrkS9IW9W/e0YkIWWfMftA/lbuJiQzd8Z+OIQcVo7il+DvwHfdjsDIdG91JRd35ijElxUFvkoC+t2LSTESvhfqC57LD66UJDK8gKz+43g/Wjmdifmdz7PlBvtMxdNMa9TDbz5znh8ud/AqiVKmHuh06aWSFfQHblCOp9GxuR9lTmxV/+OYfXlh8SB/UN9sT4Ng5HDt6paI7LQxowiBOofZtZwCyeLxOdygKSKfyiof//g9TXt2M7eT2vlBUPY
- HUGGIfpq
- aXR3/i61YGcGBtB9o3cNvtm2ss9T0yObyqUOi+xDilhAFM2pE1EXufqWa8yiVWeKQpfGGIBjedvaD4QlGckzzKylkH1qqMmOmtqgamKW76sRkstLyjJDtNwweXvpc5+Qb3j7SSonAFENDr9i6Gg4NEIoE1DVQ2o79G1BLR0q6qzpjPiZAbKOd1YubcsbPDP/ujdeolihAAlZOKK+dnPOPsx7yAM8S6aab/dlcp2VMk6pSi47heRdshdrbra28WtjRvhKIIifbS+gOEKMqoyLF7dnRv8EqeN3BepwJCMlxdrDthKqQunYoxirL1VzQnirgQ/rHzb8ZyCiBXzuh4oA8stnzLFbSUE7bfA2kbPhgS8Thk3Wafn2QSqDQMLcGeOCEWnSuJ7oMrmjHZhLE5DPke+sYZDIEOSIHTG50H+G9I/adfFXxR+TwzTdRHz77RjKg8SKhJTnSKZ1RAv5Br5CDESo/PjRcI/tfOLGm4cN/a9SMZTAXy4j5bxbB7bI70YcVXMZam8nsNmsShDQMLox3uLUj4ZZWzqagyxeA+p9pWxhL0Y7BrHOGs159V/tc4A16OVpzLjXmEAMJtv4ETJjDZ+eE25klM7bEYMKIKEIW5aPAUY+GjKTRIAndQREks++Ehj+pOU5MlL24VY06RXA0grNzzCJ9xX4K1Khs6BByAnBD3Gbe6R2hGRN+DJSAw4/DjfpgwYafkIlM1EjvQuiI2tAVOMX4UnP2YGOXK/YTqdOTs0ChJEwbc4Ejc7g3Z4up2piukOitCHSCA0YnzPWpex2NPVqow3zpq5Bb7EJw+9cME87k4vj9MW6W32blLYxlqfIRQ6Fi2Z0oSo+xVj02Qr/EqQ==
+X-Rspamd-Queue-Id: 93D4B80016
+X-Stat-Signature: kxkgzfwkb5ph6ucc8jjgsips7jxt3yor
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797974328-684934
+X-HE-Meta: U2FsdGVkX190v0WW2uikg0Il8EDcU0/5zZCRtnjlqvuHRigUkTzlXyJqHb+9EEmq4OfFu7rKpwlvMIVoE/Kiw8nNqgTnNMoVIJs49vCCLRhcGhgxUuRyhK68npIszCexC/vmiPbrqt4gneVvrpZ/ZrOnndjzbjLGeQkcgb+33csyEfOG03eedWNS6fhw8F0lmgibzJVEKbq+K52+LU1aIz044but3mbvHEMlGEql4z2CTlTVpXrDyJLqtiqkrcVwfQFcODMgW0yWv/y5VRPrOE4oYqGx6vM7m7KEaafsK5oItTfv3u0t2iWTCagKn9eFnbxU2JaT4fyxbRvCQeEVq9g62Z1K76gMvga+DBpzPbocPsoiv83ogSqmmvWdViGApjoNfrpJZoQMp9MGPr6MFf5it5BzLxaOe+UQpSxbvrm3v3z5XdIutI7hWTjxmAzrRKmsiDCyOXYY67+GAvltNnrSoHFDnFccxhw9aSuJYPS7NUORw8JMRe3H8D9Yteu6VyVU2MDJtyJTtWHYx2HK8wiIjQm+CMh5/5R0OOyFzZtiXLwU/N946H6UCT1y8GJMEMSMh+nYZSlNvP1NmsAClTClbKTngXD+0dSaDGRyGNw6XyPY24tVAnXVfS5uJozTqq1KBS031lWAfjAk0HKcrCFeoNhlL5+C/GiQ/JvL4xQtmnw8sn07Ltqm9MNG+Qrb9gG0VC5m0VTL2DTBU5Am1K3TW5uYRCvYWRRiH1S48gHRcJalc0I9bqkbGa7tZ9cNK/DHzfRQfpgLDYHp9ZbV8a5cVgjUUhOxp9Rs8yf9FgUeEyWMMAK32qNrhyubSEusku2v/vzWNENNhKxwzOderd4KGOizGHLVAm7rF6+FCY/bxdW01DzPeHYW3A9P53kVVna9nJ7lGvKy7YmbTjyvj3LfRi+6LtUHHNZwh7jd/YLCxeFYxJ4nbTaELgXykdDilPOsOqAU6Vyj8UPjR2z
+ 664D1TGe
+ ht49FO78hKegcPne1CR+FZHWDr5zUz1UYY6n5k0MY70GA0UzNgDYjd1G14+nW1r5czEJU5IAtnUor5Ay1U9emEWBuI2yLjmGviGEfMobo0Y4OV09uWoDz7HUpQCP0fxB3RCEH8wXcEE9vfqapDNnFDFLBsyivuw63k1YfvKywKN3/JhNEosfnKfQsRBeuBxai5+zdaoH148Vr2JidztmgvxatP+5YGWchNTchia6hXtNkP9TnTmsncsc9+dRHDHl7h6rye5yHeUPERTaYfkBaL+EpaPKjU3wszyDmbRRW7SEHLNkpE1hkMxhPp8ZA4Xvq1Jtc07Acoh/gyY0OQ08y5JqaUqb5OG05lq6DcbqpbZLicI2wuoaRyZ8jv+er3HaEXhP9j1Ts9Q/7c3xMSkskPv31cHRbTsC3OLLUgToNMzuymxrpPahJhX9pYOiuouJQ/kgGJXrjiYQ4qbQxW4F4mlcloS6cPcH6ms/bpcRQyhL9Im1FvbnyQiQJQ9Xalwuhx8T62Z74eJWlhmnduzG/vIe23cZnOoMYy4XpbfUk2syIjURBUf3eLmK2URc3c2npaEI9MII7gdddhZAesmhRDEWRIgdFneiP3I/QFUTqRI1Zn2wXH3FKjbysc89VyZ4dgQNSZdHoKGlbP3Ah3n8ufBFJUeoYRsSX5mzncDzMb87DAy+jgaa7y5yaAQsq+wPk/Xu/wx0mRL4mgqyMAQON6cz/YQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,299 +149,300 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi everybody,
+On Tue, Dec 22, 2026 at 12:38=E2=80=AFPM Yosry Ahmed <yosry@kernel.org> wro=
+te:
+>
+> On Tue, Dec 22, 2026 at 12:15=E2=80=AFPM Kanchana P. Sridhar
+> <kanchanapsridhar2026@gmail.com> wrote:
+> >
+> > On Tue, Dec 22, 2026 at 12:11=E2=80=AFPM Kanchana P. Sridhar
+> > <kanchanapsridhar2026@gmail.com> wrote:
+> > >
+> > > On Tue, Dec 22, 2026 at 9:53=E2=80=AFAM Yosry Ahmed <yosry@kernel.org=
+> wrote:
+> > > >
+> > > > On Sun, Dec 20, 2026 at 10:42:28PM -0800, Kanchana P. Sridhar wrote=
+:
+> > > > >
+> > > > > v8: Batched zswap_store() framework with compression batching
+> > > > > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > > >
+> > > > [..]
+> > > >
+> > > > > (B) Kernel build benchmark, ZSTD, on 94 CPUs with cgroup memory.h=
+igh=3D 7G, tmpfs:
+> > > > >     =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D
+> > > > >     32kB, 64kB, 128kB, 2048kB mTHP sizes enabled:
+> > > > >     =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > > > >
+> > > > >  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > > > >  Kernel build            mm-unstable    v8 zswap compress        =
+Gain
+> > > > >  allmodconfig, -j 94      12-17-2026         batching            =
+ v8
+> > > > >  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > > > >  real_s                       792.40             786.93         -=
+0.69%
+> > > > >  user_s                    45,218.93          45,223.00         +=
+0.01%
+> > > > >  sys_s                     19,609.18          19,056.00         -=
+2.82%
+> > > > >  zswpout                 308,609,490        302,862,583         -=
+1.86%
+> > > > >  zswpin                  149,674,096        146,199,176         -=
+2.32%
+> > > > >  pgmajfault              147,704,752        144,205,190         -=
+2.37%
+> > > > >  zswpwb                            0                  0
+> > > > >  m32_zswpout                 770,122            779,214         +=
+1.18%
+> > > > >  m64_zswpout                 527,230            532,531         +=
+1.01%
+> > > > >  m128_zswpout                567,832            577,849         +=
+1.76%
+> > > > >  m2048_zswpout               238,916            233,277         -=
+2.36%
+> > > > >  mthp_swpout_fb                    0                  0
+> > > > >  mthp_zswp_pct                50.26%             50.41%
+> > > > >  high_events               1,509,536          1,476,912         -=
+2.16%
+> > > > >  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > > > >
+> > > > >  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D
+> > > > >  Kernel build, 94 processes: vmstats & zswap stats:
+> > > > >
+> > > > >                                mm-unstable      v8 zswap compress
+> > > > >                                 12-17-2026               batching
+> > > > >  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D
+> > > > >  pswpin                                  0                      0
+> > > > >  pswpout                                 0                      0
+> > > > >  zswpin                        149,674,096            146,199,176
+> > > > >  zswpout                       308,609,490            302,862,583
+> > > > >  zswpwb                                  0                      0
+> > > > >  pgmajfault                    147,836,759            144,337,101
+> > > > >  32kB-alloc                      3,132,638              3,131,813
+> > > > >  32kB-zswpout                      770,122                779,214
+> > > > >  32kB-swpout                             0                      0
+> > > > >  32kB-swpout-fallback                    0                      0
+> > > > >  64kB-alloc                      2,908,235              2,909,640
+> > > > >  64kB-zswpout                      527,230                532,531
+> > > > >  64kB-swpout                             0                      0
+> > > > >  64kB-swpout-fallback                    0                      0
+> > > > >  128kB-alloc                     2,581,200              2,581,140
+> > > > >  128kB-zswpout                     567,832                577,849
+> > > > >  128kB-swpout                            0                      0
+> > > > >  128kB-swpout-fallback                   0                      0
+> > > > >  2048kB-alloc                    1,564,567              1,564,578
+> > > > >  2048kB-zswpout                    238,916                233,277
+> > > > >  2048kB-swpout                           0                      0
+> > > > >  2048kB-swpout-fallback                  0                      0
+> > > > >  zswap_pool_total_size                   0                      0
+> > > > >  zswap_pool_limit_hit                    0                      0
+> > > > >  zswap_written_back_pages                0                      0
+> > > > >  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D
+> > > >
+> > > > I had my LLM try to reproduce these results and do a deep dive on t=
+he
+> > > > source of improvements, please see the report below, which makes se=
+nse
+> > > > to me and is inline with what I have been saying.
+> > > >
+> > > > TL;DR: Most kernel build improvement (which is minor, but still an
+> > > > improvement) comes from patch 2, and there are minor improvements f=
+rom
+> > > > patch 4 that are observable via perf, but do not really move the ne=
+edle
+> > > > on kernel builds.
+> > > >
+> > > > Please send patches 1-4 (and address prior feedback on them) and dr=
+op
+> > > > the rest, otherwise my NAK stands. I don't plan to spend more time
+> > > > discussing, reviewing or testing this series until that happens. I =
+asked
+> > > > for this too many times at this point.
+> > > >
+> > > > LLM report:
+> > > >
+> > > > I tried to reproduce the v8 kernel build results on Sapphire Rapids
+> > > > (pinned to 96 CPUs on one NUMA node), matching the setup in the cov=
+er
+> > > > letter (linux-7.4-rc6 allmodconfig, make -j 94 on tmpfs, memory.hig=
+h=3D7G,
+> > > > ZSTD, shrinker disabled, mTHP 32/64/128/2048kB).
+> > > >
+> > > > 1) Base vs full series (means across 8 runs each, with CoV%):
+> > > >
+> > > > metric        base (CoV)        full (CoV)       delta
+> > > > --------------------------------------------------------
+> > > > real (s)      1372.3 (6.1%)     1390.8 (1.6%)    +1.35%
+> > > > user (s)     51440.6 (0.1%)    51468.1 (0.1%)    +0.05%
+> > > > sys (s)      29278.8 (2.0%)    29147.9 (2.3%)    -0.45%
+> > > > zswpout       374.1M (1.9%)     377.1M (1.8%)    +0.80%
+> > > > zswpin        172.9M (3.7%)     177.4M (3.9%)    +2.61%
+> > > > pgmajfault    174.1M (3.9%)     178.8M (3.8%)    +2.71%
+> > > > high events    2.00M (6.9%)      2.06M (2.4%)    +3.44%
+> > > >
+> > >
+> > > Hi Yosry,
+> > >
+> > > Thanks for sharing this. A quick observation: there is a significant
+> > > slowdown in base metrics, as compared to what I see. Are you fixing
+> > > the CPU frequency, if so, can you share the frequency at which the
+> > > cores are running?
+>
+> CPU frequency was not fixed. I am not sure I have access to change CPU
+> frequency on the host, it appears to be firmware-managed. I am not
+> sure if fixing CPU frequency would be representative of real setups.
 
-Here are the notes from our Hypervisor Live Update call held on December 14.
-These notes are intended to bring those who could not attend up to speed
-and to keep the momentum going between meetings.
+That explains it. For performance benchmarking, the gold standard** is
+to do all the following to generate reliable apples-to-apples data
+comparisons
+I automate this in the performance validation scripts used to generate
+the data I have posted in v8 and all earlier versions:
 
------>o-----
-Announcements & Schedule
+1) Build the kernel with this added to the GRUB_CMDLINE_LINUX_DEFAULT
+in /etc/default/grub:
 
-* LSF/MM/BPF 2027: Call for Proposals is open for April 27-29, 2027 in
-  Porto, Portugal (invitation request deadline is January 27, 2027). KHO,
-  MM, and live update topic proposals can be submitted via the CFP thread:
-  https://lore.kernel.org/all/20261119-lsfmm-2027-cfp-b7edcf7eee48@brauner/
+GRUB_CMDLINE_LINUX_DEFAULT=3D"intel_idle.max_cstate=3D1 processor.max_cstat=
+e=3D1"
 
-* Dedicated Mailing List & IRC: The new liveupdate@lists.linux.dev mailing
-  list is active (moving live update discussions off kexec@lists.infradead.org
-  onto a dedicated list), alongside the #liveupdate IRC channel
-  (irc://irc.oftc.net/liveupdate) requested at the previous call.
+intel_idle.max_cstate=3D1 caps intel_idle at C1 (keeping deep C-states
+like C1E/C6 disabled to eliminate wake-up latency jitter, without
+falling back to idle=3Dpoll, which would waste power and risk thermal
+throttling on 32-cores / 94-cores runs).
 
-* Holiday Break: We are skipping the December 28 call for the holidays. The
-  next meeting will be on Monday, January 11, 2027 at 8am PST (UTC-8).
+processor.max_cstate=3D1 acts as the fallback cap for acpi_idle in case
+intel_idle does not bind.
 
------>o-----
-Upstream Review Overview (PCIe, tmpfs, IOMMU, KHO & LUO)
+2) Build 'cpupower' from source (you may have to install libpci-dev):
 
-* PCIe Core Selftests, tmpfs & Save State Refactor (David M):
-  - PCI Live Update Selftests (00/18 -> v2): Most discussion over the prior
-    two weeks centered on patch 1/18, which exports
-    liveupdate_register_file_handler() and
-    liveupdate_unregister_file_handler() for modules. Christoph Hellwig
-    argued the export is unsafe. Although the selftest driver itself could
-    be built in, iommufd and vfio-pci need the same exports. Pasha advised
-    keeping the patch in v2: KHO already exports preservation functions, and
-    if an attacker can load a malicious kernel module, the running kernel
-    (and thus kexec and live update) is already compromised and cannot
-    safely act as a bootloader for the next kernel:
-    https://lore.kernel.org/all/20261202003955.3607156-1-dmatlack@google.com/
-    (Post-call update: David posted v2 on December 14:
-    https://lore.kernel.org/all/20261214182938.3188494-1-dmatlack@google.com/)
-  - tmpfs File Preservation (v5 -> v6): Quiet since the previous call until
-    Pasha's December 13 review pass, which left only minor feedback:
-    tightening the naming of the new global helper functions so they clearly
-    reflect retrieve-only scope (rather than sounding like LUO can track or
-    claim arbitrary files anywhere) and folding tracking into that path with
-    a small tweak to the LUO arguments. David will prepare v6:
-    https://lore.kernel.org/all/20261123233924.3970932-1-dmatlack@google.com/
-  - PCI Capability Save State Refactor (v2 -> v3): Received thorough reviews
-    from Lukas Wunner on the PCI core side; David is preparing v3 for early
-    this week:
-    https://lore.kernel.org/all/20261106004218.604799-1-dmatlack@google.com/
-    (Post-call update: David posted v3 00/20 on December 15:
-    https://lore.kernel.org/all/20261215215406.985352-1-dmatlack@google.com/)
+cd ~/gh/mm-unstable/tools/power/cpupower
+make
+sudo make install
+cpupower frequency-info
 
-* VFIO SR-IOV Preservation & Cross-Session Dependencies:
-  - Responding to Dongli Zhang's question on whether future SR-IOV
-    preservation belongs in PCI or VFIO, David Matlack and Vipin Sharma
-    confirmed changes are needed in both (as well as LUO):
-    * PCI core: Preserving a VF is currently rejected. Supporting it
-      requires dependency tracking to ensure a VF is only preserved while
-      its PF is also preserved, plus preserving the SR-IOV capability on the
-      PF (today SR-IOV is reinitialized during post-kexec enumeration).
-    * VFIO: Needs SR-IOV PF/VF enablement and preservation support
-      (including VF token handling), planned after noiommu mode lands.
-    * LUO cross-session lifetime: Samiullah Khawaja noted a PF and VF may be
-      preserved in different LUO sessions, risking the PF session closing
-      and unpreserving the PF while the VF stays preserved. Rather than
-      checking strictly at global kexec freeze, the group aligned on
-      checking at VF freeze time that the PF is already frozen. Pasha noted
-      that because early session freeze has both uncommitted (still closable
-      and unpreservable) and one-way committed modes, the PF must be both
-      frozen and committed.
+3) I have a script "cpusetup.sh" that does this:
 
-* IOMMU Persistence v9 -> v10, ATS, Hitless Switch & Target Release
-  (Samiullah Khawaja):
-  https://lore.kernel.org/all/20261214011648.1324877-1-skhawaja@google.com/
-  - v9 & Orthogonal Fixes: Samiullah posted v9 addressing prior reviews.
-    While preparing v9, he identified three separate orthogonal fixes and
-    cleanups to send outside the main series: a LUO race between module
-    registration and file handler registration (found by Sashiko), an i_size
-    race in memfd_pin_folios(), and an Intel VT-d cleanup. Initial Sashiko
-    reviews on v9 flagged documentation context, minor performance
-    improvements, and corner cases, which Samiullah plans to fold into v10
-    next week. (Post-call update: Samiullah posted the memfd_pin_folios()
-    fix and VT-d cleanup on December 14, and a separate LUO FLB file-count
-    serialization patch on December 16.)
-  - ATS Support: Answering Saravanan D, Samiullah confirmed ATS support was
-    intentionally excluded from this series to keep scope bounded; he has a
-    local implementation and will send it separately later.
-  - Hitless Page Table Switch vs. Adopting Old Page Tables: Testing
-    PCI/VFIO/IOMMU preservation in QEMU cpr-luo for a PF device, Dongli
-    Zhang asked whether—if kexec downtime were only 0-2 seconds—adopting the
-    preserved DMA page tables directly would outperform switching to newly
-    created ones. Samiullah and Pasha explained that the preserved IOMMU
-    mappings and DMA page tables remain active serving DMA across kexec and
-    during VMM bring-up until finish. Adopting them would require adopting
-    extensive prior-kernel software state, whereas userspace already
-    rebuilds its mappings, page pins, and HWPTs during VMM bring-up either
-    way. The hitless switch only updates hardware context entries (or stream
-    table entries) to point to the new page table—independent of VM memory
-    size (1 GB vs. 300 GB)—keeping switch downtime near zero (expected under
-    1 ms), even without the Caretaker.
-  - Target Kernel Release & iommufd Review: After initially mentioning 7.5
-    (possibly slipping to 7.6), Pasha and Mike Rapoport noted Linux 7.4 is
-    at -rc7 (with the 7.5 merge window over Christmas) and the Linux 7.6
-    cycle starts in early January. Maintainers will want a series of this
-    size soaking in linux-next early in the cycle, so the group targeted
-    January / Linux 7.6. Two major patches still lack Reviewed-by tags (with
-    only minor comments left). Although Will Deacon advised finishing
-    subsystem and driver tags before checking with Jason Gunthorpe on the
-    iommufd plumbing patches, Pasha encouraged Samiullah to ping Jason now
-    rather than waiting. (Post-call update: Mike sent the liveupdate-v7.5-rc1
-    pull request on December 20, including PCI Core Live Update and RISC-V
-    KHO:
-    https://lore.kernel.org/all/20261220-liveupdate-v7.5-rc1-80d52f3874f2@rppt/)
+# Turn off Turbo boost:
+echo "1" | sudo tee /sys/devices/system/cpu/intel_pstate/no_turbo > /dev/nu=
+ll
+echo -e "\n/sys/devices/system/cpu/intel_pstate/no_turbo =3D $(cat
+/sys/devices/system/cpu/intel_pstate/no_turbo)"
+# Use the "performance" scaling governor:
+sudo cpupower frequency-set -g performance > /dev/null
+echo -e "\n/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor =3D
+$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor)"
+# Fix the min/max frequency for all cores at 2.4GHz:
+sudo cpupower frequency-set -d 2400000 &> /dev/null
+sudo cpupower frequency-set -u 2400000 &> /dev/null
 
-* OrphanVM / Linux Caretaker RFC v2 (Pasha Tatashin):
-  https://lore.kernel.org/all/20261207040844.3940737-1-tatashin@kernel.org/
-  - Posted the updated RFC v2 design using a Linux kernel as the Caretaker
-    to host orphaned VMs while the main host kernel reboots. Internal
-    discussion with Sean Christopherson was positive on the overall approach
-    (noting it is clearly needed without expected conceptual pushback), with
-    advice to engage x86 maintainers early on CPU preservation where the
-    most scrutiny is expected.
+source cpusetup.sh:
+/sys/devices/system/cpu/intel_pstate/no_turbo =3D 1
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor =3D performance
 
-* KHO/LUO Observability, extmem, Bootmem Sizing & Distro Defaults (Mike
-  Rapoport, Pasha Tatashin):
-  - Tarun Sahu, Chris Down, and Pratyush Yadav were unable to attend, so
-    Tarun's items (kho_header_ser, CMA OOM RFC, memfd_luo OOM-killer
-    avoidance) were skipped for the call.
-  - KHO/LUO Observability (sysfs): Mike and Pasha aligned that sysfs is
-    reasonable for LUO (since it is tied to stable UAPI), while KHO should
-    avoid sysfs for now except possibly a minimal global enabled/disabled
-    indicator. Pasha will review Chris's next revision more closely:
-    https://lore.kernel.org/all/cover.1795857773.git.chris@chrisdown.name/
-    (Post-call update: Chris posted v3 0/8 on December 20:
-    https://lore.kernel.org/all/cover.1797802756.git.chris@chrisdown.name/)
-  - NUMA-Aware Boot Memory Carving (extmem): The command-line carve-out RFC
-    is currently stalled after pushback from both MM (David Hildenbrand) and
-    x86 (Dave Hansen) maintainers; waiting on a new approach:
-    https://lore.kernel.org/all/20261202001946.1226273-1-suseendranb@google.com/
-  - KHO Runtime Disable & Distro Defaults: Mike noted Avi Kivity's
-    runtime-disable v4 series will not fly. The root cause was Ubuntu not
-    merely compiling KHO in, but enabling KHO by default in 26.04 builds
-    (later disabled in 26.10, which will flow back to 26.04 via its kernel
-    update). That thread prompted Mike's patch clarifying that KHO is an
-    expert feature (applied for 7.5):
-    https://lore.kernel.org/all/20261210-kho-runtime-disable-v4-0-1cd6fb99a347@scylladb.com/
-    https://lore.kernel.org/all/20261210-kho-expert-docs-v1-1-5dc14bb88f7a@kernel.org/
-  - Bootmem Flexibility & hugetlb_cma: To minimize bootmem overhead, Pasha
-    suggested starting with a small pre-reserved region and growing it
-    dynamically (similar in spirit to deferred struct page initialization,
-    using the KHO tree on subsequent boots); Mike noted the core tradeoff is
-    guaranteeing contiguous memory while still keeping it usable as normal
-    memory, and said Pratyush or Chris may explore that direction. On
-    hugetlb_cma (Chris Down's RFC v2), both Meta and Google hit KHO
-    interactions with hugetlb_cma; Mike felt the current patches are not
-    there yet, though the direction is right and making them coexist cleanly
-    will remove several issues.
-  - Other Upstream Patches:
-    * Long Wei's memfd_luo post-preserve sealing v2: Pasha reiterated seals
-      should simply be disallowed while preserved, noting Pratyush's ongoing
-      memfd freeze work should align with this (deferred until Pratyush
-      returns):
-      https://lore.kernel.org/all/20261130023247.2728481-1-longwei27@huawei.com/
-      (Post-call update: Long Wei posted v3-v5 rejecting F_ADD_SEALS while
-      preserved.)
-    * Lorenzo Stoakes's MAINTAINERS cleanup v2 removed inactive KHO reviewer
-      Alexander Graf:
-      https://lore.kernel.org/all/20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org/
-    * Han Gao's RISC-V kexec_file CMA fixes were noted as general kexec work
-      outside live update scope.
-    * Sasha Levin's <termios.h> selftest fix and Nevzat Kutay Aydogdu's
-      KSFT_SKIP fix (applied by Pasha on December 13) were briefly noted.
+I fix the CPU frequency for my runs at 2.4 GHz. The command I run for
+benchmarking is:
 
------>o-----
-AWS Collaboration: CPU Preservation, Spin-Wait RFC & Parallel Hotplug
+source cpusetup.sh; sleep 60; 'cpupower frequency-info'; echo; cd
+~/gh/mm-unstable; JOBS=3D94 MEMORY_HIGH=3D7G kbuild.sh
 
-* Introduction & Proposal (Damian Dinoiu, AWS): Damian (AWS, Germany) joined
-  after reviewing OrphanVM RFC v2 and offered to contribute to parallel CPU
-  hotplug (including scheduler domain rebuild optimizations applicable to
-  normal kexec and CPU preservation) and to help fast-track CPU
-  preservation.
+'cpupower frequency-info' should report:
 
-* Spin-Wait Workload RFC: Damian plans to post an RFC this week implementing
-  a minimal spin-wait workload on top of a subset of Pasha's RFC v1 CPU
-  preservation patches. The goal is to avoid the firmware round-trip on ARM
-  and provide a small, useful workload for CPU preservation (potentially
-  usable with plain kexec without LUO) without waiting on the full
-  Caretaker.
+analyzing CPU 70:
+  driver: intel_pstate
+  CPUs which run at the same hardware frequency: 70
+  CPUs which need to have their frequency coordinated by software: 70
+  energy performance preference: performance
+  hardware limits: 800 MHz - 2.40 GHz
+  available cpufreq governors: performance powersave
+  current policy: frequency should be within 2.40 GHz and 2.40 GHz.
+                  The governor "performance" may decide which speed to use
+                  within this range.
+  current CPU frequency: Unable to call hardware
+  current CPU frequency: 2.40 GHz (asserted by call to kernel)
+  boost state support:
+    Supported: yes
+    Active: no
 
-* Internal Progress & Performance: Pasha shared that Google's internal CPU
-  preservation implementation is significantly further along than RFC v1 and
-  working in testing, preserving ~500 physical CPUs in under 50 ms on x86
-  (Intel/AMD) and ARM (also bypassing firmware on ARM). Because standard CPU
-  hotplug APIs are fixed, parallelization is done inside LUO's CPU
-  preservation path while relaxing certain hotplug assumptions.
+**The LLM's recommendations:
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D
+Disabling Turbo Boost and locking all cores to the nominal base
+frequency (2.4 GHz) eliminates clock-speed drift so that changes in
+Sys Time, throughput, and bpftrace nanosecond latency reflect real
+kernel differences rather than hardware power-management noise.
 
-* Upstreaming Scope & Collaboration: Pasha estimated the baseline CPU
-  preservation series at roughly ~4,000 lines of code (before
-  parallelization and hotplug optimizations, which will be a separate,
-  longer effort). Echoing Sean Christopherson's advice to line up reviewers,
-  Pasha welcomed cross-company review and collaboration across x86 and ARM,
-  and offered to connect Damian with the Google engineer leading CPU
-  preservation upstreaming.
+Why Disable Turbo Boost (no_turbo=3D1)
+Eliminates thermal and power-budget (PL1/PL2) drift: Turbo frequencies
+depend on package temperature and moving-window power budgets. Early
+iterations run on a cooler chip and boost higher; later iterations
+throttle down, inflating your CoV above 1% and skewing A/B comparisons
+depending on which kernel ran first.
 
------>o-----
-Oracle Follow-Up & Linux Caretaker Management-Gap PF Handling
+Prevents A/B frequency feedback loops: Turbo bins shift dynamically
+with active core count and instantaneous power draw. If your patched
+kernel improves concurrency or reduces lock stalls (keeping more cores
+active simultaneously), the CPU can actually downclock relative to the
+baseline=E2=80=94hiding real gains or making a slower kernel look artificia=
+lly
+faster.
 
-* Oracle Follow-Up (Daniel Kiper, David M): Daniel Kiper (Oracle) noted that
-  Oracle internally decided to pick up an item from David Matlack's earlier
-  proposal (correcting himself after saying "PCI core") and asked David to
-  check his message on #liveupdate IRC to continue with details.
+Avoids SIMD/AVX frequency downclocking: Vectorized paths (e.g.,
+AVX2/AVX-512 in zstd/lz4 or memory copies) trigger lower turbo
+frequency licenses than scalar code, adding unpredictable per-core
+clock swings during compression bursts.
 
-* Mellanox PF Drivers During the Management Gap (Saravanan D, Pasha,
-  David M): Saravanan D (Crusoe) asked how VFs stay functional during the
-  Caretaker management gap when no host PF driver is running—specifically
-  citing Mellanox NICs, which have limited on-chip SRAM and issue
-  steady-state requests to the PF driver to allocate host memory and offload
-  state (e.g., when creating RDMA objects inside a VM). Pasha explained that
-  the Caretaker runs without PCI/VFIO subsystems or host drivers; VFs keep
-  operating via preserved DMA mappings and PCI BAR mappings exposed to an
-  enlightened VMM via the lc-dmabuf exporter in RFC v2. If a PF driver must
-  actively participate during steady state, that PF itself must be assigned
-  to a VM as well—noting this may not be trivial depending on driver and
-  firmware, though it is an approach previously worked out with NVIDIA.
-  (Post-call update: Saravanan followed up on the OrphanVM RFC v2 thread on
-  December 14 to continue the discussion on-list.)
+Keeps time-based metrics proportional to work: Both bash Sys Time and
+bpftrace @store_ns measure wall/kernel nanoseconds, not CPU cycles. If
+clocks wander between 2.4 GHz and 3.5+ GHz, identical instruction
+counts produce wildly different latency histograms.
 
------>o-----
-Agenda Rotation for Next Meeting
+Why Fix the Clock Specifically at Base Frequency (2.4 GHz)
+Highest sustainable all-core clock: The rated base frequency (2.4 GHz)
+is the maximum frequency the processor is guaranteed to hold
+indefinitely across all cores within TDP=E2=80=94meaning even a 94-vCPU
+saturation run won't hit power or thermal throttling.
 
-* Deferred Topics First: Because Pratyush Yadav, Tarun Sahu, and Chris Down
-  were unable to attend and the Upstream Review Overview plus open-floor
-  discussions (AWS CPU preservation collaboration, Oracle IRC follow-up, and
-  Caretaker management-gap PF handling) filled the session (ending ~10
-  minutes early), the rotating workstreams retain their order starting with
-  KHO & Boot Memory (including the KHO map RFC), PowerPC/LoongArch/RISC-V
-  KHO Support, Resource Accounting & Session Handover, and QEMU & Userspace
-  VMM Integration on the January 11 call.
+Removes DVFS ramp-up lag: Even with Turbo off, letting the governor
+scale between scaling_min_freq (e.g., 800 MHz) and 2.4 GHz introduces
+ramp-up delays after idle gaps (between usemem phases, drop_caches
+sleeps, or kbuild link bottlenecks). Setting performance (or min =3D=3D
+max =3D=3D 2.4 GHz) keeps every cycle a constant 0.417 ns.
 
------>o-----
-Action Items & Next Steps
+Matches intel_idle.max_cstate=3D1: Capping C-states prevents deep-sleep
+wake latency, while locking the P-state prevents frequency-transition
+latency.
 
-David M:
-* Prepare and send PCI Live Update selftests v2, keeping patch 1/18
-  exporting LUO file handler registration symbols (posted post-call on
-  December 14).
-* Address Pasha's feedback on tmpfs file preservation v5 (tighten global
-  helper naming for retrieve-only scope and fold in tracking/argument
-  tweaks) and prepare v6.
-* Address Lukas Wunner's reviews on PCI capability save state refactor v2
-  and send v3 (posted post-call on December 15).
-* Check Daniel Kiper's message on #liveupdate IRC and share details on the
-  work item Oracle picked up.
-
-Samiullah:
-* Send the three orthogonal fixes/cleanups separately from IOMMU v10 (LUO
-  module vs. file handler registration race, memfd_pin_folios() i_size race,
-  and Intel VT-d cleanup; memfd_pin_folios() and VT-d patches posted
-  post-call on December 14, and FLB file-count serialization posted
-  December 16).
-* Address Sashiko's v9 findings (documentation context, performance, corner
-  cases) and send IOMMU persistence v10 next week, targeting Linux 7.6
-  (soaking in linux-next in January).
-* Ping Jason Gunthorpe now regarding review and landing strategy for the
-  iommufd plumbing patches rather than waiting for all subsystem/driver
-  tags.
-
-Pasha:
-* Connect Damian Dinoiu (AWS) with the Google engineer working on
-  upstreaming CPU preservation and parallelization.
-* Review the next revision (v3) of Chris Down's KHO/LUO observability series
-  closely once posted (v3 posted December 20).
-
-Damian:
-* Post the RFC for the minimal spin-wait workload built on a subset of
-  Pasha's RFC v1 CPU preservation patches.
-
-The Group:
-* Consider submitting live update, KHO, and MM topic proposals for
-  LSF/MM/BPF 2027 before the January 27, 2027 deadline.
-* Cc liveupdate@lists.linux.dev on new live update submissions.
-
------>o-----
-
-Next meeting will be on Monday, January 11 at 8am PST (UTC-8), everybody is
-welcome!
-
-Join Here: https://meet.google.com/rjn-dmzu-hgq
-
-Please let me know if you'd like to propose additional topics for
-discussion, thank you!
-
-Best regards,
-Pasha
+One Caveat Worth Noting for LKML Cover Letters
+CPU-to-uncore/memory ratio: Running at base clock instead of Turbo
+makes cores slightly slower relative to fixed-clock subsystems (DRAM,
+uncore/mesh, NVMe swap, or offloaded crypto accelerators). For pure
+CPU-bound compression (zstd/lz4), relative percentage improvements
+translate cleanly; for memory- or I/O-bound paths, relative CPU
+speedups are slightly conservative (or slightly amplified if CPU was
+the bottleneck). Stating "Turbo disabled, cores locked at 2.4 GHz base
+frequency, C-states capped at C1" in your methodology section is
+standard LKML best practice and gives reviewers immediate confidence
+in the numbers.
 
