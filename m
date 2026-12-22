@@ -1,93 +1,156 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 259D5606A31A
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 17:53:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 959F3606A684
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 18:03:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WmeTCtVq
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Mt6Z+rXp
 Received: by kanga.kvack.org (Postfix)
-	id 16FBD6B05B1; Tue, 22 Dec 2026 12:53:05 -0500 (EST)
+	id 7A1A46B05B2; Tue, 22 Dec 2026 13:03:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1209C6B05B2; Tue, 22 Dec 2026 12:53:05 -0500 (EST)
+	id 778F16B05B3; Tue, 22 Dec 2026 13:03:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 00E566B05B3; Tue, 22 Dec 2026 12:53:04 -0500 (EST)
+	id 668196B05B4; Tue, 22 Dec 2026 13:03:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 813ED6B05B1
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 12:53:04 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id DC4C5A983E
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 17:53:03 +0000 (UTC)
-X-FDA: 85572365046.19.3F0E319
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 4ADDA10000A
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 17:53:02 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WmeTCtVq;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of yosry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=yosry@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797961982;
-	b=nFxYt+x5QJHmyoz4H8YM3HSoZsxC2Q3ssTW4G0/jKiXVa+xj+2K+3VUGA2+Pbb8lw/wvwp
-	22H0KVbaotvG+p+9Gc57CHuDo+Gh4UzwaDr57TgEhtl5YN3f6PkZWQBmSARv2qVkNXMIup
-	rVheCqw7TO/CfPbwnj+8QyAG6IoCA/k=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797961982;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 45F6F6B05B2
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 13:03:26 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id CC0BD40F41
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 18:03:25 +0000 (UTC)
+X-FDA: 85572391170.03.91FC836
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	by imf12.hostedemail.com (Postfix) with ESMTP id D340F4001F
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 18:03:23 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=Mt6Z+rXp;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf12.hostedemail.com: domain of surenb@google.com designates 209.85.160.181 as permitted sender) smtp.mailfrom=surenb@google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797962604;
+	b=5dnnyBNP0qFufG0rTKjui9vdE5AxS6SXdiOepSaF9bLsfPJ8Atzkltjho7LsEgs717IdAs
+	3FLrWN6mm5i9Q/O7tUtuEjaMXckI8AakplV0esjjvk+NVxYcG6y6ht/Gi8Vyzo89zB9cMO
+	SKh0i0lGvUHzRUwTlgY2mDFVzC/1b8w=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797962603;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=zD3wIOV+/fmzC623HT56jMAtMsC5B5acIxx+8l7dwBQ=;
-	b=Znn/vE0308C9gD58CtRSMSc2sYOqrtuZnbOo5pZnAsjB/8zE+muWyMNUXH9GPSBUotC867
-	6PeU6Ur56cxNIDCjl+KzjjUkozt62qWJpo3/jqbIgV4wPmzsjsZbzezEKTOAw8zKUA12L8
-	hN+wA+KwiE1wUo5+VY0d3hYHUZY4OlU=
-ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WmeTCtVq;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of yosry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=yosry@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1453960E2C;
-	Tue, 22 Dec 2026 17:53:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D34D1F000D9;
-	Tue, 22 Dec 2026 17:53:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797961980;
-	bh=zD3wIOV+/fmzC623HT56jMAtMsC5B5acIxx+8l7dwBQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WmeTCtVqUbwNyw0D54KyJcU/xt1U6sd3epL+QI81t9OfYjgar9784Au4jL8spHCFQ
-	 VzS1Z6GWiv1ZKR1MYMH10EClUEXsyqng9+KbDUGBXJGdjHeAlGgsJ2fK1+IViXkJUP
-	 N1/LMtnVTHHwimyehyE2HW+WMlyKFK1uEoO2wNODYo4dYQsQ3hzeoS9y/wO4jPCcAF
-	 TWMKSryyRLV2cLCp/dP+s76yzoaz00F+1qsS2uCT/ocQf6QDQazo6O+c27Q3bX8iKo
-	 0WLoBBCi8arx2bCap4IWlVXNo0yvjG22FlgMl5/vADLU0e9w6CMipQBgZEWmnxCpL9
-	 Xb99EoWWkm95w==
-Date: Tue, 22 Dec 2026 17:52:58 +0000
-From: Yosry Ahmed <yosry@kernel.org>
-To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
-	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
-	davem@davemloft.net, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org, baohua@kernel.org
-Subject: Re: [PATCH v8 00/10] Batched zswap_store() framework with
- compression batching
-Message-ID: <ayq3lrKLGJKSF6eq@google.com>
-References: <20261221064238.7333-1-kanchanapsridhar2026@gmail.com>
+	bh=cQ00vmWCbqGzXDgxMLp0Xj9krdBJf0T+R04vTYNSF44=;
+	b=ZdrQmTBxh+B+/Fx0BkLMa3e6fLHlX3mjej/aV/vB24cNPTjVzeJfoV8J2PlIPb4vdSN92/
+	sejqSfZpKNtxMAyyImE59FGwpU3b9471iNHDSIEAkXnBWovjBL3oU8I/0sqvz2UFAffmb+
+	8XwyCwwnGGouOFRrCOw4cVNi1R2Gq2g=
+ARC-Authentication-Results: i=2;
+	imf12.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=Mt6Z+rXp;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf12.hostedemail.com: domain of surenb@google.com designates 209.85.160.181 as permitted sender) smtp.mailfrom=surenb@google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-56076953dc9so439941cf.0
+        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 10:03:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797962603; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RT22UekunUS3uY9GsqXcEp4SyfmLI2ghhXZAzDrGWcwBEm2nbnm19SrFd2MdXA+c7p
+         viZQI0709IJtiTI5ppWxf0dwFDWsNV0Ni71pA4w6s3lfBbXgRU/zcQ8QMOafsfKz2q53
+         5dhEaIbKglEfFc0DIQlr9EdDXv5Q/r/XzMRnb3pWl4pOU7ZvbXNC93mkGNK2hak/W348
+         ePB0WvbV71U3/HDu8GtMeyZpFOvxlBNsDnX00HLtOAkbFCcncEGVfxmLYAxl/MvgWvtw
+         xVkrrtxUDudMeIRc0ic7Mk+yMDdaKbOYIo6CdYPbweMvkl9GeuMn0MaNtQMvBy2ERd9q
+         5pBA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=cQ00vmWCbqGzXDgxMLp0Xj9krdBJf0T+R04vTYNSF44=;
+        fh=vaqZPCBWOxoNGKS5NMBAznZazK9RsBK+M2nC6Ju743o=;
+        b=N3Sll1teoJTAF75fWXPlzfysjWpS+uDkR3pBuUiI9XQonr0fpKwTQ+cTWsKfhl2YLn
+         oUea5mwnN06TMAMJ6cxStFlga1KGclzBk6izGpnRJ1RNXQtu3x7lWMEDyCaW0W3Dynw3
+         rdhj2Btk64i8nKowi3p4pVWZ4E7x0TX74/Fh4SZlM0QHd4WbR3oKgGN2EmfK6gxXp6I7
+         ZVThW4lNsCpem05rMJc5dtbcSkLG6Pcvoc3p946oWYVKx7DUvSfAFWutNeCyvQeqJa3C
+         8CspTlPHC8LZl9YvyHi8qv+UgMy/jWHPgTKsJaAbr4jtLi1bQKguxH3sJr3h7gMour5o
+         /RSg==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797962603; x=1798567403; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cQ00vmWCbqGzXDgxMLp0Xj9krdBJf0T+R04vTYNSF44=;
+        b=Mt6Z+rXpbR2r+21U1kCUvRUrJRLcFJoY3ltfXvFQdEl1Vx7HiTWheKi+zm7sWxGv7/
+         kR3g6YGd5jwweSz3Pbgy4JME61eNhr0pAS6eFX5U2hSHDKBMCpQaSnxXIbXQaWiIpS+y
+         HSaIPEEgF1PUW4tOSi8mvLDDMckpH83tj3merb+W55ZXQGzX7hVtuGzCL+1gX+9m0/fl
+         OdZK9LuMGne0whHxl9igG4tV+5U+6L1e9+oBzInHzvB3R0BNpoFFIoGN4yXU1yXeBaSd
+         Krjn5DtvJJPIMNhWkdfAXhSx5Xmmi9BkvTE2zCIXBPrKbq4+HEnIh0N4NgmkpMjlrp2A
+         hUlg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797962603; x=1798567403;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cQ00vmWCbqGzXDgxMLp0Xj9krdBJf0T+R04vTYNSF44=;
+        b=dV+ryeufAj4T1dmQU4w9Q/7/cm2S30PFFWrO3xPCay81381Ou2AubjZNr1tmd6cbmk
+         fhThoMXLmQbMMSO3zk1mUiCbVknM1AE6b8bLj8zbLSMv6mjwPlhd+gzhrwW7muIYOHBB
+         h2vBc7YPLAq1I4t7SMLME4KcCK2Qdi2c3twieMizHd7drsHr6mG3V9/pSWB2R8d4ZFsO
+         TSNa4dFGl7M0tliqVEZOT/17XbSsr5V5EzoqzJl4w03AjrKTNrxeBHyfzuwIF+ipoHxK
+         QXHVa24MNCrbgsMrXS9gHVA9jpEjmmFWK7kKQgWXG9gvmRUb0oMlKU2yQXnwijOXAGvH
+         Q0Pw==
+X-Forwarded-Encrypted: i=1; AL+hErElsgJCnnj834khJjHqNs/760/TugkUy2FvZVN6qywK5ktkFIJSfZIvVnUdNJ6F09KLcVNqhYpENg==@kvack.org
+X-Gm-Message-State: AB4q+uGSAOcHn1ixl6xNAq3c/G3yHotjKCwKFPQUJOb3M3dfPyvKM1FF
+	G/f28JbQlvjHiEXgVliKdV9Sbv+1awIHl6snfe2cPhkI2TLK8Bb4Jl/naMUJ5252d0Mk6FyhIgr
+	0rNGyMvh5nVg6tzVQuE77iNZEcWvi4ncVypflaUeT
+X-Gm-Gg: AZFdTZeN7nEjtdo5r9neSnjhVA/Wu041uvrxQYQfN3+j4zq6PYM0PcPaLxPDoACp8mW
+	OmLB7LG8NBFYJ1RpsQIu+HCp5RTAmxQS6Igdnu5f97YUKi/9gZAAIU3n1k/UNwpVLjcX7tQTJ1t
+	PhSL2uiKhQXOfMN2upQDWtJi4B2bwSGwC7dyRMbd++XrXoN9DHK5UjsqTf3VmucEHZXtb8vg6NI
+	DVAXKJ0s3dULe3Vt0gq+NcCy8xnZaPDswaylF+MJsiGz04nansjYD4nfhmR5L7D/eGbikd94U/Y
+	AhhHdRNraqBCZu855+abC5SswVw1x/uwBVZj86CYRkIrQUbfTRx5kVaQJGotci54J0bnmoaWa5R
+	4PORY8sjvgiTYgd/NVutoVGxWNcsbtWViiMC/v7Pm+4dx2Nx0VyaumjPUn+SYNhiBFZt8BLX8EF
+	UjNPeQmXoL225MFHa4dqhI37TJGKSWQIq+n5wNp7fAo1gOM9exSLaXGVJipTNrsL+S88OW9A==
+X-Received: by 2002:a05:622a:401a:b0:560:6ea9:5ea3 with SMTP id
+ d75a77b69052e-5608e523a15mr9584631cf.23.1797962602334; Tue, 22 Dec 2026
+ 10:03:22 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221064238.7333-1-kanchanapsridhar2026@gmail.com>
-X-Rspamd-Server: rspam02
+References: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
+ <9afaa6b5-851f-4df9-960c-7499ec84f885@kernel.org> <ayPzHjoPXMe8kEgT@KASONG-MC4>
+In-Reply-To: <ayPzHjoPXMe8kEgT@KASONG-MC4>
+From: Suren Baghdasaryan <surenb@google.com>
+Date: Tue, 22 Dec 2026 10:03:11 -0800
+X-Gm-Features: Aa3M54qaCPlQUpVGMurPSBd2CrmGb7dE9PcpswVvEcve9mC2K_GGF7e0xED7B9Y
+Message-ID: <CAJuCfpHYp0=KYgfjCxKcbMm3S8XWyP_G3sJq=02xEswGSd1b2Q@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 0/4] mm/mglru: walk page tables under per-VMA locks
+To: Kairui Song <ryncsn@gmail.com>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Chuanhua Han <hanchuanhua802@gmail.com>, 
+	Barry Song <baohua@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	Chuanhua Han <hanchuanhua@xiaomi.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+	Wei Xu <weixugc@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Michal Hocko <mhocko@kernel.org>, 
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Matthew Wilcox <willy@infradead.org>, Yu Zhao <yuzhao@google.com>, 
+	Kalesh Singh <kaleshsingh@google.com>, Hugh Dickins <hughd@google.com>, 
+	Ridong Chen <ridong.chen@linux.dev>, Zicheng Wang <wangzicheng@honor.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: D340F4001F
+X-Rspamd-Server: rspam03
+X-Stat-Signature: hr9ztjt8utdz7ft1ad613iga1ro67knr
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: 49tzaaox3c8gdt6kycx9ns7sszckgtzz
-X-Rspamd-Queue-Id: 4ADDA10000A
-X-HE-Tag: 1797961982-611836
-X-HE-Meta: U2FsdGVkX19ReMmTNECHtVpP3A1oQq6Rf5J3NurK33j7bD9HVj+XxMyHRu30RnJF/dabOuhYApB/iesek8iaHIUhiIvzpJstkJsWMyOYNXxUwDWkDUobiMN4hmy5MLsPrWIEICqtWsRtKukYKPiSX2YqjK5ztNyzWKKuwY+44mlolciFAR9TQC2u59OxHBdsmi50i4nvs5CaKzzpyENt7MzU8GLI/z5ZmYb27ViZp7lT4meKBsMaRZ8EXM6uaSJPuqUNOT425+Qspvftrau9KRRlv0acktsmIWId/IQ7ZJCAD0GY9/nYrVsh3PifQhXEdX7eBqEGJjPpn69vZfKBj7OYlIldDn5mCNes1WPhkIX4V58OVQviD13NbKW+G/knQknj4AWTTFVhK0ZxS2qlpOceplKGzIjB6sX89KG0yRyQGk4PxrIAWK3l/GZT6IQtLXbGafkj/M8Y7WekCwHfYqR+KmMN1cQSeHyAiE9svn7c9IjVRSOQ3BrRU6RkCm+mjqcPyaaYAxtKDDMPN8mjrDFuEaZ1V31p9ufUO69PgblMWkJU1YNxyw5pW+Dnl3ubye8VJUg7cmwak8Dv0bke4/7ZOWcAwyDmHpHzUoa0FA8Ikuv4TT5pl7CFr7jXPs3HOIKljkrQGqjDlsrYj2OugTyvDq1Ib3xwe8u6hWu3cvw9WL7DJrP+uo/rUH3J211WJTjv37XQZBb/8MKH4wy21ZyQmfcosuZBr2GhwjwrsqGFf1N8ouyCd87w0ZIAwL0CiEgOYGMgkxTXEB4lUVc+PL9PeBl5BUm8f2KneKvW8elsDW2OoOBKznLvvV3qLi0BD9gTaM2ZUC/gDW7GMLcGk2710aFtDQhykB0bp+RAjwEtnpdCWwX8D4KIyIelWKPOZ301oyUWFjcSfZfYxQqNzXSngIXsaCsHG8eTFi/GyIOSnmJH5TJrpYF5Awhe03ZmyyrvJ5JxnfjoF8kKPR0
- /pPL28N5
- puPu8GqOzyczLOu3bpqlHjXI7YHCm/cmhAprqRuKjFeNUcTZus3jBhVpLW0yt3mvqx7NqAwt5nMBpcilDmwGU6CWB2kJiuXs6mJgQ22qVlYQyMVifdivsZ2L7VvO4b/pz2W37pu1Gc2c9mqfsQKtCN3C7pbKZca3+g1GxcrleNV8gMnTwwM0JzgtnyWui52bhF9CU4SKjicfwUwofEtvtRmFMz5pwMW1lkQ+lkHVXK8kxiBXHHcu60lMYhkpn/Y7hmyopCv1MX6QC3GxRFzp2hPSFWHUd0IYY+8t0ADDG/WdauQmLkMo0Vy8gwmGn/mE3489v6zk9kyZzWEOhLwSRuYql7VN5SY7bpI8he5Y393Ykj3Gtj5ZLVB0QGiaS7cTM7PlsgB82PepWFuWXQDaLmq0U3MWWmQx+hLQaC/Avamcvcd5UnthfSf6erjOjyEvGYRq10kr00hn6oCu9hc5CviYfOu2M38dPURLqNxgYCWTyq9QB970tBkzOGyTpdjiXJyzOoTv62ZzJ/eFIrDj2VKdeXT7wHYPltQ+9fAeGBAbJ97dS2Ybb1aM0fA==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797962603-176942
+X-HE-Meta: U2FsdGVkX1/W3/eOTS/6+RRfOo6BCOkO91fRaZaSF3UKBs2CD+cbcIFIXnW9t6EpWZ3b8ZtiYw/xUudCMifWKc+3b6+EAQmQJajfWaeWwsFPc8I4negEY9GjmprINY5K7V9FDCfZJ7joDuZO2X3FGoRoWnkqIaR53jCmvhmqU5LWOKhE+lgwl7K+L/IbWSjMUsNPUppGEugb0b49/Vm5YZ6VDTfXSDshb7veQOOUv26ryKGbnOqjUKiT7ma9r18urKwGwg5WsUpRog3yyaEFszMkaPD0SsdwfBJrxLUsRYDcv+9o8PGDOotzdyIfKFfz7QHGhqbDaiL14GOM3fcbtHIDAeZLFeFIZ0UbW9m8s5+cU/Z+tNjWWv69JhBfN7xyrbn0r/TH6M7pNxBScdY2Er3se/Kdr3DyfmaSjEbySq3Ai0koiRnhS/SxMmraqLjhptxDVoH2cMoivytwgYe/Rq20OpJP19wuyTtabjVCfhgig0r7bcm449xvfvkJb3qNVfWRhlWDRMA4SlDeYqMfQhBOB9Kkfb02ly13YEQq/k/ZP+Nx9j7XttdPGbKmDMbsnIEf9Rj0wfCrNsbPFonunvdCLpCkCCM4nz0L9Ny8HRPHRXQBoGr0PloP56rHXvolIKQzPS0X8LMX+nwZc95Jzf1Ee35CqQRc0WP3Rs+9hxUOC43l9OiK7Y3Vc+SgeF69pwpH7Wa5OiSuI6QqnegVwoE6pjYcMASogViHFbsvZ+1o8KEsYy9q9l1kQRhz3Q1s/975Ilq8h1cw1iRhEuPWLNAjUxRZNnOqTtphBQ635QOa0yZbBxlXs3xSvr9PYjZSy6U5pynf5ZKpxXfbqLnwLWhGhjI3CaJobI8Qz0fmVPyKNpCOxWBINKz7bTtPNJK0gflkb9WkLtd3ZNkyrNgKHA7eX6XZmKoOUiOzt4emfRPwyFUIPCtdlPlWTGQkjZDCiis+RcH6HsfUTwPmY+M
+ 4ZZqxNqu
+ gF6ip7a6heH74p7K+3FixBvjgOykxqx+ij591qyHNJf8u23kjZwFVgqPfPE4FROmWevKmZj3rgIwcGkWuRvZo+RzyijeazPsQTDnqX/nMilovSh4YQx4B9TwqRLjzyMF1MzUs0OKg2YIwFAjToG5fsy9LT9O86a58LxXRO+5TToTQv+1wyS/G/CwxZP1sx+Yh3Urz6E3eyaPIfdTUKPYESUekMTpTTLemNgqOB1X38hs5i6HoY3Z2crnqhcltcZ2icBJH3COG9xf60eIcUJvB0OEPh/k9jEwkAPHcHUN7wM3Pc+NbFvdUG4ZOz99KWQyic1ieEfD2MOCDlPuf/0HxasRHruv8OIvaSagiF0wiDTAsbSscO8SdIAe8BeK5wanZdEKis7cXl4A1LS2Aei4QcCCAlVt1GNI5d/VHqA3o7Ayrc0T/uX11IjUvhyjGJJCHYNUpO7Gz+/ZcdyR/pVFJuErep26PhwzVC/NS5U1sclBLtbNp5orBm7Glp4qz7zQA2T/f
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,145 +159,78 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 20, 2026 at 10:42:28PM -0800, Kanchana P. Sridhar wrote:
-> 
-> v8: Batched zswap_store() framework with compression batching
-> =============================================================
+On Tue, Dec 22, 2026 at 8:25=E2=80=AFAM Kairui Song <ryncsn@gmail.com> wrot=
+e:
+>
+> On Thu, Dec 17, 2026 at 03:21:20PM +0800, David Hildenbrand (Arm) wrote:
+> > > Series layout> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > >
+> > >  1.   Preparation, no functional change: should_skip_vma() takes the
+> > >       VMA and the walk, so that the new walk can call it directly.
+> > >
+> > >  2.   Walk each mm under per-VMA locks instead of mmap_lock.
+> > >
+> > >  3.   Keep the PTE lock across a handoff at the PTE level, instead of
+> > >       dropping and retaking it for each VMA in the table.
+> > >
+> >
+> > There is a lot of hand-crafted VMA lookup+walking code in there that ma=
+kes me a
+> > bit uneasy.
+> >
+> > Does it really make sense that vmscan.c implements all that itself?
+> >
+> > I mean walk_trylock_next_vma, walk_mm_per_vma and get_next_vma_rcu.
+> >
+> > From a quick glimpse this is open-coding too much in vmscan.c
+> >
+> > VMA (lock) maintainers, please have a look if/how it should be done cle=
+anly.
+> >
+> >
+> > Last but not least, it was raised in the past that we don't want to mak=
+e MGLRU
+> > ever more special. What's the plan here?
+>
+> What I have in mind is, for the page table walking part, it can be
+> merged into the generic walker, and optimize the generic walker instead,
+> so others can benefit too, while de-bloating the code. I had a try locall=
+y
+> and it worked fine, with even better performance for some cases, while
+> removing the burden of re-implementing page table walking in vmscan.c
+> competely.
+>
+> Once mentioned this somewhere but not every one reads every lore
+> discussion...
+>
+> https://lore.kernel.org/all/CAMgjq7DzLFcznTqVaRneoN+qa9StPTvcBwHMdLM52Zbf=
+Z-ffEQ@mail.gmail.com/
+>
+> But I think it better be done after the recent cross memcg promotion
+> from Barry and PUD filter from Baoquan, there will be a lot of conflicts
+> with them, and the implementation may have to change a bit after that
+> two series.
+>
+> Also add Barry, Baoquan here, how do you think?
 
-[..]
- 
-> (B) Kernel build benchmark, ZSTD, on 94 CPUs with cgroup memory.high= 7G, tmpfs:
->     ============================================================================
->     32kB, 64kB, 128kB, 2048kB mTHP sizes enabled:
->     =============================================
-> 
->  ======================================================================
->  Kernel build            mm-unstable    v8 zswap compress        Gain
->  allmodconfig, -j 94      12-17-2026         batching             v8
->  ======================================================================
->  real_s                       792.40             786.93         -0.69%  
->  user_s                    45,218.93          45,223.00         +0.01%
->  sys_s                     19,609.18          19,056.00         -2.82%
->  zswpout                 308,609,490        302,862,583         -1.86%
->  zswpin                  149,674,096        146,199,176         -2.32%
->  pgmajfault              147,704,752        144,205,190         -2.37%
->  zswpwb                            0                  0               
->  m32_zswpout                 770,122            779,214         +1.18%
->  m64_zswpout                 527,230            532,531         +1.01%
->  m128_zswpout                567,832            577,849         +1.76%
->  m2048_zswpout               238,916            233,277         -2.36%
->  mthp_swpout_fb                    0                  0               
->  mthp_zswp_pct                50.26%             50.41%               
->  high_events               1,509,536          1,476,912         -2.16%
->  ======================================================================
-> 
->  ===========================================================================
->  Kernel build, 94 processes: vmstats & zswap stats:
->  
->                                mm-unstable      v8 zswap compress
->                                 12-17-2026               batching          
->  ===========================================================================
->  pswpin                                  0                      0
->  pswpout                                 0                      0
->  zswpin                        149,674,096            146,199,176
->  zswpout                       308,609,490            302,862,583
->  zswpwb                                  0                      0
->  pgmajfault                    147,836,759            144,337,101
->  32kB-alloc                      3,132,638              3,131,813
->  32kB-zswpout                      770,122                779,214
->  32kB-swpout                             0                      0
->  32kB-swpout-fallback                    0                      0
->  64kB-alloc                      2,908,235              2,909,640
->  64kB-zswpout                      527,230                532,531
->  64kB-swpout                             0                      0
->  64kB-swpout-fallback                    0                      0
->  128kB-alloc                     2,581,200              2,581,140
->  128kB-zswpout                     567,832                577,849
->  128kB-swpout                            0                      0
->  128kB-swpout-fallback                   0                      0
->  2048kB-alloc                    1,564,567              1,564,578
->  2048kB-zswpout                    238,916                233,277
->  2048kB-swpout                           0                      0
->  2048kB-swpout-fallback                  0                      0
->  zswap_pool_total_size                   0                      0
->  zswap_pool_limit_hit                    0                      0
->  zswap_written_back_pages                0                      0
->  ===========================================================================
+Sorry for the delay. I went over the patchset and I'm also not happy
+with the amount of custom code used to walk the VMAs under VMA locks.
+We do such walks in other places with the difference that they fall
+back to mmap_lock while in here we just trylock. Have you tried making
+the fallback versus trylock behavior an attribute of the walk and
+reusing the same mechanism?
 
-I had my LLM try to reproduce these results and do a deep dive on the
-source of improvements, please see the report below, which makes sense
-to me and is inline with what I have been saying.
+Another detail that seems very fragile in this series is walking the
+VMA tree while dropping mm_users. AFAIK we never walk the VMA tree
+this way anywhere else and I think that conceptually doing this is
+wrong. You explain why it is safe today with regards to exit_mmap()
+path but this sounds like a side-effect of the current implementation
+and could easily break.
 
-TL;DR: Most kernel build improvement (which is minor, but still an
-improvement) comes from patch 2, and there are minor improvements from
-patch 4 that are observable via perf, but do not really move the needle
-on kernel builds.
-
-Please send patches 1-4 (and address prior feedback on them) and drop
-the rest, otherwise my NAK stands. I don't plan to spend more time
-discussing, reviewing or testing this series until that happens. I asked
-for this too many times at this point.
-
-LLM report:
-
-I tried to reproduce the v8 kernel build results on Sapphire Rapids
-(pinned to 96 CPUs on one NUMA node), matching the setup in the cover
-letter (linux-7.4-rc6 allmodconfig, make -j 94 on tmpfs, memory.high=7G,
-ZSTD, shrinker disabled, mTHP 32/64/128/2048kB).
-
-1) Base vs full series (means across 8 runs each, with CoV%):
-
-metric        base (CoV)        full (CoV)       delta
---------------------------------------------------------
-real (s)      1372.3 (6.1%)     1390.8 (1.6%)    +1.35%
-user (s)     51440.6 (0.1%)    51468.1 (0.1%)    +0.05%
-sys (s)      29278.8 (2.0%)    29147.9 (2.3%)    -0.45%
-zswpout       374.1M (1.9%)     377.1M (1.8%)    +0.80%
-zswpin        172.9M (3.7%)     177.4M (3.9%)    +2.61%
-pgmajfault    174.1M (3.9%)     178.8M (3.8%)    +2.71%
-high events    2.00M (6.9%)      2.06M (2.4%)    +3.44%
-
-I couldn't reproduce the wall-time, swap-volume, or page-fault
-improvements from the cover letter, likely due to run-to-run
-variance: even consecutive runs of the same baseline kernel varied
-by up to 5% in zswpout, 10% in zswpin, and 12% in real time. Since
-raw sys time tracks swap volume closely (~1,600s swing across runs),
-a ~2% drop in swap/fault counters also accounts for most of the
-cover letter's -2.82% raw sys time delta.
-
-However, adjusting sys time for total zswap pages (zswpout + zswpin,
-accounting for the fixed non-zswap sys time of the build) does show
-a ~1.6% (~470s) sys time reduction on full vs base.
-
-2) Patch-by-patch bisection:
-
-Bisecting across the series shows that the entire ~1.6% reduction
-already appears at patch 2 (storing nid in zswap_entry and switching
-to node-agnostic kmem_cache_alloc()), with patches 3-10 adding no
-further measurable improvement on ZSTD (all values are means):
-
-kernel     n   real(s)   sys(s)   zswpout  zswpin  s/Mpg*  adj sys**
----------------------------------------------------------------------
-base       8   1372.3   29278.8   374.1M   172.9M  53.54      --
-patch 2    4   1409.6   29163.8   377.4M   177.7M  52.53    -1.65%
-patch 3    4   1397.8   28517.5   368.4M   169.1M  53.06    -1.14%
-patch 4    4   1426.6   28427.7   368.5M   169.9M  52.81    -1.58%
-patch 5    4   1412.6   28935.9   374.7M   174.6M  52.68    -1.52%
-full       8   1390.8   29147.9   377.1M   177.4M  52.57    -1.60%
-
-*  sys seconds per million zswap pages (zswpout + zswpin).
-** sys time delta vs base at equal (zswpout + zswpin) volume.
-
-In particular, full vs patch 2 is +0.05% (+15s, well within noise).
-So on ZSTD, the batching framework and compression batching patches
-(patches 3-10) do not show a measurable kernel build win over
-patch 2 alone.
-
-Profiling zswap_store() with perf explains why: zstd_compress()
-accounts for ~94% of zswap_store(), leaving only ~6% for everything
-else. Patch 4 does cut list_lru_add() and zswap_stored_pages
-overhead inside that remaining ~6% (shrinking total non-ZSTD work
-in zswap_store() by ~20%), which could matter more with faster
-compressors (e.g. LZ4 or hardware accelerators), but with ZSTD it
-is too small to move end-to-end kernel build time.
+While looking at the series I also realized that trylock_next_vma()
+should have an end parameter so that we don't lock a VMA past our
+search range and then realize that we overshot only after the fact.
+I'll incorporate that in the next version.
+Thanks,
+Suren.
 
