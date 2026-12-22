@@ -1,104 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9989D606A31A
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 01:12:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A70FF606A31A
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 02:17:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=wuxFkV97
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dEVXaAtn
 Received: by kanga.kvack.org (Postfix)
-	id A7CBF6B05B0; Mon, 21 Dec 2026 20:12:21 -0500 (EST)
+	id 601946B05B0; Mon, 21 Dec 2026 21:17:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A2D5B6B05B1; Mon, 21 Dec 2026 20:12:21 -0500 (EST)
+	id 58B9C6B05B1; Mon, 21 Dec 2026 21:17:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 942C26B05B2; Mon, 21 Dec 2026 20:12:21 -0500 (EST)
+	id 4529F6B05B2; Mon, 21 Dec 2026 21:17:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 73DC46B05B0
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 20:12:21 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id DE7E0161101
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 01:12:20 +0000 (UTC)
-X-FDA: 85569843240.25.0EF7AC3
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
-	by imf15.hostedemail.com (Postfix) with ESMTP id B1E07A0012
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 01:12:17 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=wuxFkV97;
-	dmarc=pass (policy=quarantine) header.from=huawei.com;
-	spf=pass (imf15.hostedemail.com: domain of longwei27@huawei.com designates 113.46.200.218 as permitted sender) smtp.mailfrom=longwei27@huawei.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id BCD616B05B0
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 21:17:13 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 008214012A
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 02:17:12 +0000 (UTC)
+X-FDA: 85570006704.17.5DA706D
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 3D23820005
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 02:17:11 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dEVXaAtn;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797901939;
-	b=GILYugdU4b45X5u5rEEeUaWeBQTAnXNJqv6OUSnWIVYFEGKOKFn/sugc6lxG1TYa8pZCzp
-	RdwbtiK6Ue3CvBA4OYkMIXPqjK+imsmVMpwC9nf6Plt9S3u4LROK7jjraCstCvBz9K2z/i
-	2o91jxHOeHYDhhVXOEZgt9RNl4JJndM=
+	t=1797905831;
+	b=77OaGxppW7igvU7QwwEGlldBxkPcqhQaIRovW73DAYY4PFPqjPm43vWhDMF/AhlLoSS+1v
+	yuO7bAKVrlEA0QLtW7zl3uxhMBqjfR+uZgm6NUeTo4G3UGTlqg23vmAty2HNNWixY78vXC
+	Y22JMETEr9LIsxEnGjMW2lm9iIpThp0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797901939;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797905831;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=qm0YxZ4+QPNjqobOuIAOY9e3PKBSe3baRy/FKvD3sNo=;
-	b=a3r3gaVTAjckzXCxs8zX3vIddjFIPhR9YiBMH0SbuPenVddvirYyx+jjUZZ7ja5EN0qSvD
-	O+LVQCcsdIQlC7RWb0BcQeP5N/VapQvNzTv2zIOhGy2f1O5BBnXm81/na0/NVpGqmYRsEu
-	N+224vq4YGfJl+4hUhsxEsRFx6Z/FRE=
+	bh=zUjw/R3eRJrA32fgQzJ7rAj9d/H9uHrUfbsSh/0iQxg=;
+	b=Oaq19J1hPf7c3ZJuzTqTE6ohuEwnGonhtkTaFGe9E1NEBdJg7+OHKjh1My4bKI33yDx4NM
+	6mSg2OQyK2YbHPRNu99HMHbKzchbnxY+8t5adK/bdrcODOvfYKrJ42kKkTMgqKyEQ8EhJR
+	biwWCjEHhKLQ//nhN2WdAbHbiEW9kA8=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=wuxFkV97;
-	dmarc=pass (policy=quarantine) header.from=huawei.com;
-	spf=pass (imf15.hostedemail.com: domain of longwei27@huawei.com designates 113.46.200.218 as permitted sender) smtp.mailfrom=longwei27@huawei.com
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=qm0YxZ4+QPNjqobOuIAOY9e3PKBSe3baRy/FKvD3sNo=;
-	b=wuxFkV97iYZ0rESaEcojUJSJSVLSRpEQ9N2SydZAau/A5MdTnGBC83ZMOgxwmdMuTcNqFeul9
-	eXPqJTcTiW4msQNSCqn6sYtAQuEUwQIvZPkLQW9Hiz50GhQBCOrvQzOHpls0pJw4RLOhas17t1O
-	jB4RZ71637lKqOiWzqZAFg8=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jtcW363p6zpStF;
-	Tue, 22 Dec 2026 09:10:23 +0800 (CST)
-Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
-	by mail.maildlp.com (Postfix) with ESMTPS id ADBAA4058C;
-	Tue, 22 Dec 2026 09:12:13 +0800 (CST)
-Received: from [10.174.185.4] (10.174.185.4) by kwepemo200009.china.huawei.com
- (7.202.195.26) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 22 Dec
- 2026 09:12:12 +0800
-Message-ID: <987600b2-e8c4-4a8f-b397-5659b04faa96@huawei.com>
-Date: Tue, 22 Dec 2026 09:12:12 +0800
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dEVXaAtn;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 35CBE403AE;
+	Tue, 22 Dec 2026 02:17:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37FD81F000DA;
+	Tue, 22 Dec 2026 02:17:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797905830;
+	bh=zUjw/R3eRJrA32fgQzJ7rAj9d/H9uHrUfbsSh/0iQxg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dEVXaAtntx44ZDkmIfzb8KTTz+y26jXCnmVg056uNY6IwHiL9Mdx48tFYDH3IhnRC
+	 UkmBaSNMrg1DD+rC4fiydthte6mjHj/OCfm0PylSY3j8sn+oHXiDXjGLE5Ii64OaLr
+	 mKHaDOK8Er+InHA6Lo4qV8sdIC6g8L23fH+gHwnnnVi6ihb2sq/nfhNBQjY7eBRCSG
+	 iQntrE1g1EuLb5GF81lzhj+PqEFYgj29f/htpWxqkXU5Yxy5MnMAEm2kU+rEn2L1r9
+	 h0+TZVZSHs1+W+kZ2Kc1UiNY4m5crryITqbsPKlGjTDHCROLtbglEDwHhPPI+IVltf
+	 0taWggr/f2NRA==
+Message-ID: <sashiko-outbox-283621@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/2] mm: remove folio_set_referenced() and
+ __folio_set_referenced()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Zicheng Wang" <wangzicheng@honor.com>, "David Hildenbrand" <david@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>
+Cc: "Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, "Qi
+ Zheng" <qi.zheng@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Axel
+ Rasmussen" <axelrasmussen@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "Liam R . Howlett" <liam@infradead.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
+ Hocko" <mhocko@suse.com>, "Matthew Wilcox" <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Hugh
+ Dickins" <hughd@google.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Ji
+ Zhang" <zhangji1@honor.com>, "Tao Wang" <tao.wangtao@honor.com>, "Kunli Lin" <linkunli@honor.com>, linux-mm@kvack.org
+In-Reply-To: <20261221021644.2890982-3-wangzicheng@honor.com>
+References: <20261221021644.2890982-1-wangzicheng@honor.com>
+ <20261221021644.2890982-3-wangzicheng@honor.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/2] selftests/liveupdate: verify seals cannot be added
- while preserved
-To: Pasha Tatashin <tatashin@kernel.org>
-CC: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>, Baolin Wang
-	<baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <shuah@kernel.org>, <linux-mm@kvack.org>,
-	<kexec@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <hewenliang4@huawei.com>
-References: <20261219104039.40070-1-longwei27@huawei.com>
- <20261219104039.40070-3-longwei27@huawei.com>
- <179788987842.2593083.8933576121192547386.b4-review@b4>
-From: Long Wei <longwei27@huawei.com>
-In-Reply-To: <179788987842.2593083.8933576121192547386.b4-review@b4>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- kwepemo200009.china.huawei.com (7.202.195.26)
-X-Rspamd-Queue-Id: B1E07A0012
-X-Stat-Signature: 5wi6idy6idsrdoc6ug1e1bjr5srsq6qc
+Date: Tue, 22 Dec 2026 02:17:08 +0000
+X-Rspamd-Queue-Id: 3D23820005
+X-Stat-Signature: 9pgz34tznbsq9fcn1mix3yngj4k94oox
 X-Rspam-User:
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspamd-Server: rspam08
-X-HE-Tag: 1797901937-112167
-X-HE-Meta: U2FsdGVkX18LpfV1+y2kXFRIZXIc6MJWD2yO+SFmwOWJ9zsty+42AHt9an98DTCa98+5XW4+BeEjasfmP67TpnGgdWM05GIWfPGxnheJNaNlyBTEV9qIp82mPCxmAYVt1lSIKfg2Vj3/PPBgzor3NKsQU4jgIznku2cVI1EdFa5Rr5/Wzhp1pSg5QtrISeN4iOMjtwBz0yaO9yFI7/SwV4bv2f9cPMSL/143OhWxslC4Fl6XcdWf0DT6EWO4Kmsg8B1dqOT9+uV4DKMQDDbQUGo7zGlq2nZaWbYCSjXChZOtR4c7JQ5UyQcd9yMh/fkavMRu7GbhKDTcXZ/tr/2571jAftpIwHWs6kw95puK/P7UoBgr34tPgXj7Gfy5w3YK8RYiV6iEKaaDUkE4MXdYNKSxTSmuJBmVrukS50SnhNfBRrlyYM/H8FNy1pIf4LpvQEtc1qswcJ3pn/F7zEIIgz0sX4pJvMRvwxw0jGkpXIHEDNbHrkD6YCUcM2+8Ow35HdvSG9yF5UXnexrGDy99bO3nhCK5YmEIFN9KA1WLHn1yAnXseLzft8kRb/bkK9CD/LsZNss8MKbNrDI+AR5eMfl5NSShgQrWVLdcN8HuOkpuWiUebVUXJq4d6u0bteWeUmx3gRX29vS6OIf3kW8bDL2KstYHhZjJdZ1BI8GruZkM+l3Eei17KkkQ8FLcxCt6S08wTnNckudsgmVrFu295diY10Ql7velSv4/JZM3ygbGN78JzL1+d6sNgBSnr10nF99ntCPg66WGlUP1Ys36xEbznw7jzX9XTu8JY+sifMHuOPsJmWjRrLE4dfnkbVSdwdcB30qDs6OSeq2LOJCZyf+m7M1Zh1sk14/Z3Zq2RacBOQRmOW+wVt7KAMwsqXWH0VkJ9laPXNWR34F9U65g8oVHwdsI2cOM+yaUfmFJG0jj1zlnrHLozxqGXnMZL5stXYpH/szMoxGjW3r10Yq
- c0hEo5gN
- jPCm9c0O7nAZaSaTp0wb7r3hAEWZLE1efp70vEI+lX0X3F5+lLeyl6Z0f6M7GosEZDhuy+AHz9xLk71NUsxtrU18OYpAuVhoI0uG2USXjomb+K4xsidO7HsZEy8Gw6o11bQMVqUpMKp5TFvoVMqtCxBJdGpWUW+GLdoTMruNYFu+y6QmP/fGtjHzNcQUMVqEPWMWqZGDaLN5b7Xgz4McOEwJRBf+Jle9AO1VROI4MCXr10TqoAH8CAi2zF3eBNEt6RSHtib0OdvZSA5Yo6lxfAuUopMsmOTF++2xcQZiCTEQHm5BfL95p33T3LYe/UTXP3bF+V9zECCzMdBAw+RUO35HWNrII2QAvhqyxJnJ23vjADL5LVaFasJwcAqxORHora5+S5fJfvx4McbcqaNZ7ORrrnKTIgdJOZLkZVJloihrzb3kfRg54Y+H4hl7TTDjuvQZnjpqXTu0ugag1b+tlnQZlR7LhxB0xJX16MPG2gjI7XpE=
+X-HE-Tag: 1797905831-824059
+X-HE-Meta: U2FsdGVkX1/OyzwKHBD1YMRU9/cZD3BnviNKGTgjboFINaonYcF/Z35j8OShdJiWfyCfu3zgc98cxfTusEToAwl0JrnY8HXbrAf7oN6qeb2evG+R1eBkYdz2bKzt62G/w9XqmL3rkGukimpdjMdEpPW4A/0qpXbjomb07tVoqDnEVA2/n7mXQPRa0LE7PQpsgs/nMGrfLghlav7K+kSiSisdJziFkZ6gHUDEVXjFU1GfFNGGylftEJHoc/07LUhEF47B+9X7mMOsEZy08hOs+hcGG79C2dcvO4ohWJc8OFiU0TYTd7F1mG3LO9plLnxRFUZ2K9Lq6HpXNJusItoeN+uFuZWI2Zs0Ab1LugJ8yBDOJbK5ZJorbLeBz2D6JwI/fLoOuiHQaPerOJaXrCqF+2qXtPHrW73Spuj0WWg9WLt3aTFQwY73JD3qwuRt0NzFRfj5r4r7N/HyZyD+l5h0/AAgz0lH+GF3o3ipW9S1qfefy+rmxpMLt1YA0LnSyQ7BpLxGXpQGiITDS2qUb5kKogohVcNi/i2OZQ7ffbCnm7Lkj9YLBhaxQyRpY7LfpjcEBZOnNAyc+DMXPoOoNb00h3S5wj00W8fqRO/ePywmKIERuzD3x1SuR/DgWMVLk3FNHKG1o5D07yFZVZSiPLht2sYnDfvGq8bYKaPYfyr5mC/XEx1lTjHn5FyGgtHwRCgiRh1mUEaEhWzgJgX2rplbilRHzDcuIf0bYsVHtrToYQO+lKdx7zbThv6lMPon6ZC5oB2rSXuwNIFtYUYXQqlALRZYQ9jrioqltQNzLTlx9wtpOiw3tLaAejXFuCjq7qXrzCq+mYve/8e5H0TDt8EUVmHKrJDK9NSCQxRmkKTATHJwzE2Umv2x84EvoVByfTO8b7jcNfVlzqNa/X2azd7SiygluVzZiwUpTVzxSySdFpy+IWHq9WkSSSqh0aIZLmUgnw/1b+T8fbu/iYo3QNh
+ h09oi9DB
+ 7wd+dfeizX1EALCNbx+s5uTiKFX8W5sNXwynhE0zMGu/7CvGgNYUDSQOkQU51lMWiw4vcZ31mlZUybtQVWmToiF2P1jpxpslH8q8LeIHso7SA2z3w+vv6dIhe6O++LyK/+y7XLshmzsVseB7PsoQb5Mnzen66/l183X//kovXIxpSxuIAepqrVIltK8Jaj7kU1UozqtLb2//ipJjZxl25Qh0uzMI4vSbmRZzFIo+wy/TpwbKlQeKspRfIkVEN2nJxOu2LauMsvRvcgBcXYBJcyJJDjFcU0BaMUivMwqUXZgdN3tDS41wAc0l3qrQpw3PrXMFZp6ESUlXO5oftTYNYdGe4ylix1sa7n21P0kT+JurexZlm+QHfuKwmy5/zhRvXKCrpD/bM4av3Nm/HTktnPKdkv88tXbjLTsXtJXCgRBqlOVe9QNM997VXLs6+Sm7wuSZJLrDlshn1RXV7DQQt1pJcBR0HujpEjU44omXfJDPrLTDvGBaZUkro8exGmkf4s2JRSgTezFEZ2uOuTlV0EJR7uRsthWLt5TeC92fa4j0IsDV5DpnvUS63XTdDA4ZWxmjegj8letlMad2aSmy0rhZqJ5j9+tLzggiNNIx3Zw7I/BMHp4Roc6n0bH3tx7cx5rNy4kjH8gE8XOQrhAT4Nc5x+2q6dHuP4NIMGJW0l5oPw79YlMmjIoDwG1TMMM6aQwsW65Av11ClqbyWtnajsrAKdTfPUPpMExeZuEqbNWuV5IatYkEA/IHhjbcytz/zc1aR5YHTVPmkJnlkOmOTRlGg2JDbFkmmf0qDztiDU3Y0gJjmL78Lrueg6TN+Fl5TTci0/BFagClY9lJsewgOICopxqNz1i6Bkx2A
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,30 +104,56 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm: unnecessary atomic cmpxchg on new folios in
+  __filemap_get_folio_mpol()
+--
 
+commit 90968fcc1cc33fc7ac54cb44a34f40f8e9466731
+Author: Zicheng Wang <wangzicheng@honor.com>
 
-=E5=9C=A8 2026/12/22 5:51, Pasha Tatashin =E5=86=99=E9=81=93:
->> Add a non-kexec case to liveupdate.c.  While a memfd is preserved,
->=20
-> Drop the first sentence, it isn't needed in the commit message.
->=20
->> adding a new seal must fail with -EBUSY; re-adding a seal it
->> already has must succeed as a no-op; adding any seal to a memfd
->> that already has F_SEAL_SEAL must fail with -EPERM, which takes
->> precedence over the frozen state.  Sealing must work again after
->> the session is closed and the memfd unpreserved.
->>
->> The test creates its own memfd with MFD_ALLOW_SEALING instead of
->> using the create_and_preserve_memfd() helper, which creates the
->> memfd without it and thus unsealable.
->=20
-> Otherwise:
-> Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
->=20
+mm: remove folio_set_referenced() and __folio_set_referenced()
 
-Thanks for the review. I'll drop the first sentence as suggested and add
-your Reviewed-by tag in v5.
+This commit removes folio_set_referenced() and __folio_set_referenced(),
+switching their remaining callers in __filemap_get_folio_mpol() and
+folio_check_references() to folio_inc_lru_refs_fast().
 
-Thanks,
-Long Wei
+> diff --git a/mm/filemap.c b/mm/filemap.c
+> index b529d7511cbd1..3974708a4600f 100644
+> --- a/mm/filemap.c
+> +++ b/mm/filemap.c
+> @@ -2067,9 +2067,9 @@ struct folio *__filemap_get_folio_mpol(struct addre=
+ss_space *mapping,
+>  			if (!folio)
+>  				continue;
+> =20
+> -			/* Init accessed so avoid atomic mark_page_accessed later */
+> +			/* Init accessed so folio_mark_accessed() is not needed later */
+>  			if (fgp_flags & FGP_ACCESSED)
+> -				__folio_set_referenced(folio);
+> +				folio_inc_lru_refs_fast(folio);
+>  			if (fgp_flags & FGP_DONTCACHE)
+>  				__folio_set_dropbehind(folio);
+
+[Severity: Low]
+Does this add an unnecessary atomic try_cmpxchg() loop on newly allocated
+folios?
+
+Here the folio was just returned by filemap_alloc_folio() and has not been
+published to mapping->i_pages or any LRU list, so it is private with zero
+generation and refs bits (just as __folio_set_dropbehind() below assumes).
+
+Replacing __folio_set_referenced() with folio_inc_lru_refs_fast() adds a
+full-barrier try_cmpxchg() and redundant checks to every new
+FGP_CREAT | FGP_ACCESSED folio (for example via filemap_grab_folio()),
+adding per-folio overhead on weakly ordered architectures like arm64.
+
+A non-atomic initializer for new folios (asserting LRU_GEN_MASK and
+LRU_REFS_FLAGS are zero under CONFIG_DEBUG_VM before setting PG_referenced)
+would preserve the MGLRU invariant without the atomic overhead.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221021644.2890=
+982-1-wangzicheng@honor.com?part=3D2
 
