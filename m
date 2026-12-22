@@ -1,108 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6E2AD606A334
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 21:32:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 22AFF606A31A
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 21:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S/+uLDbP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=krzu1/Eg
 Received: by kanga.kvack.org (Postfix)
-	id 5F1736B00EF; Tue, 22 Dec 2026 16:32:44 -0500 (EST)
+	id 1DD7C6B05B4; Tue, 22 Dec 2026 16:37:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5A2626B05B0; Tue, 22 Dec 2026 16:32:44 -0500 (EST)
+	id 18DF76B05B5; Tue, 22 Dec 2026 16:37:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 490A56B05B4; Tue, 22 Dec 2026 16:32:44 -0500 (EST)
+	id 07CA96B05B6; Tue, 22 Dec 2026 16:37:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 2BDD06B00EF
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:32:44 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id A3B921C5342
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 21:32:39 +0000 (UTC)
-X-FDA: 85572918438.08.57A92A5
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf01.hostedemail.com (Postfix) with ESMTP id CB0B440012
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 21:32:37 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="S/+uLDbP";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id E008D6B05B4
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:37:30 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 57057160423
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 21:37:30 +0000 (UTC)
+X-FDA: 85572930660.06.82178DE
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 8338D2000F
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 21:37:28 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="krzu1/Eg";
+	spf=pass (imf31.hostedemail.com: domain of yosry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=yosry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797975157;
-	b=MaFdWkG7H9q1dP3mr+Dk4FRlwoa2m6wTqzIQLGRtnRpKMDfy1lzhAhs9sD80d0FeT2Jp+9
-	m5q0sfg8RQS0jXcxAP1f1uOVaiU14mnhScVhIJd7S8oOKCR2MW0UHAzKcyHVKTxMMmivwA
-	2j/gWY2b7ZzNBuvDh0gdMPDVB9N57qo=
+	t=1797975448;
+	b=WMlTBOXZiGCOa7RqjEpXKmrivZ+9qjH5pNTa6q+M3b2BqeYCLtNA57w6zKImIIwPcNx/Go
+	jH5lSZAsRxz+ZK8lQw8nsHSwD51wNXSaEceQWgHDr4gqdvDVavx8EqMtjSl1g2WQBDy+ZB
+	GZNC5jb/iIpXN5iRVT8hZFNH5nVGRQs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797975157;
+	s=arc-20220608; t=1797975448;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=X3rgKCj4iizyxqKr22jmCKlYGAoMAXFh8/Wpea5TE/c=;
-	b=IZoN96yIzr4kniPuVBSjUW6HR8T9By2LFGUgeI3ShKyRl/hYtZURwV8TBEEYiZ3phFgDnO
-	wHD1PsvOwxKFxT+f4mJAtKQ/V4nt+ktfiO5f6w/GES9DEQBOwHd2fIXTSubwWrR9kWfBDf
-	sMEiyyWjTbTlxxr1YVF2/PrOUIz4LDk=
+	bh=M9pBVtZH1wPPtQNbn4kjegvLcKOkZHKZduQjmUTRqa8=;
+	b=8OSOSLeMvdZXweo236SubBlClClrVs/nT4n8B3/lhn75iS/U98AnZxF95tu5s9cWfIQx/l
+	XfhR6+4/1XJ2e//MU4T8fM4FOrbSnffih11z32kPJ+D9wFRFriHajtfdH9FOJNvmRz3Iot
+	Threj9yGW1wkxwobTgcym4KqWddXvLg=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="S/+uLDbP";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="krzu1/Eg";
+	spf=pass (imf31.hostedemail.com: domain of yosry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=yosry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4E2C445377
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 21:32:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E7BC1F008B3
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 21:32:36 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id EEBDF6117D
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 21:37:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A596C1F008B5
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 21:37:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797975156;
-	bh=X3rgKCj4iizyxqKr22jmCKlYGAoMAXFh8/Wpea5TE/c=;
+	s=k20260515; t=1797975447;
+	bh=M9pBVtZH1wPPtQNbn4kjegvLcKOkZHKZduQjmUTRqa8=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=S/+uLDbP1Pzm9/zTZ+CFg53BUDMnmkhQZfJk+FJE5mtFOFRsPJXqld8GHXgdOahuD
-	 1ESOKc0PWAq6n2IEGvwxOJwNLv3m6xa8bhbCpJVqIK9bArwHGbLp3NS0lxJyxAxKi/
-	 vt/BvAxkbWzyPJDw/2lm7YnY4TS4uvcQ98upD0mQwKl005wMvLzkrXOfRt/KBTbCnC
-	 U/0F/cVV7BMIzAO5dy13BTwd1fbhJOTfR3aNOGCa0GdvlRXhMLi90XHlCUH/X+2Bgh
-	 C7R87oxFf8M7aGnMe7CUQzGCeB4zFbA3WrUcqBeFZ/1kqeWusIVR98Jf1IYEcutZ44
-	 Vq5q+/MmrNmIA==
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-953d77ea9dcso131805685a.1
-        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 13:32:36 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFO3Tq2nISYy749YXJ7wjthMaBjemyzGEIgcBDR1WV09SoeaBpA9kAo6O843a9TFysfN98/vRyOAQ==@kvack.org
-X-Gm-Message-State: AB4q+uEmp9jizm8VaNnDhJb5sUKkXXeyUzonXb36wkTvFXp4SROhSy6u
-	CocTaaByK/TtuBs7wQfe1/qLu/ANzrfIBtCkVAnEE80oj+YS603/pkueLdV+lGxmHOQy+LyxmEF
-	NlMgYimGvMJNkBhD4DGEtxkNImxdn9s0=
-X-Received: by 2002:a05:620a:4506:b0:952:a916:a06f with SMTP id
- af79cd13be357-9562c00417amr655861185a.22.1797975155514; Tue, 22 Dec 2026
- 13:32:35 -0800 (PST)
+	b=krzu1/Eguez27MjbCrTroa4VLPDTPJZ8G9YwWeMyzXUWw+nghaTioTaHWXgI3inkP
+	 EabnLofzMHwZKOCMcAbkG5GRkP5AaE2W7jD+mgEyrynAu1XEmKvkcOGD9b4o1/yVAN
+	 O0K40CW3j0avwRGBYMlp85f5CrY/+6HNmq1wlOjzCAG3aUZd4cyaKORedcfFUD908P
+	 7HX9B/1KX56VKv7IOcQn0CIRUvmm7U1hlAWFqjFXc8c4M688B7Y4ZUOLrwYtnal7Gx
+	 GxtpClr0gFXA7Mgfwzq3hCASmVJ7V6IHXkCudvY0Vn12og7aunwVXHjJDp8wVxu2nI
+	 WNOJq9X8EojwA==
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c559930c761so158009066b.2
+        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 13:37:27 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGevUDd7hgsXwPvCdKeBoiC7Yg2e1r3mj9sdF3rI6r8+uAwnebzkjuw1aL3hvcDIebngOXI215b6A==@kvack.org
+X-Gm-Message-State: AB4q+uGpJjRRvXoUDsP+TBz3FHVyIUPRqmSQzoGtPvgtZLTih+uheANO
+	VTJRRGDg+h1EC0+JrvRA2vYHYF8EFL3XL34ZePeR4RM7hT/YsjTcMGO6NiYG5f5k9xLlijuebc+
+	n0814yGrIXRD6v78Nfkz8gRgNrt4yYy4=
+X-Received: by 2002:a17:907:9611:b0:c59:bf78:7048 with SMTP id
+ a640c23a62f3a-c59ea960f85mr222072066b.48.1797975446587; Tue, 22 Dec 2026
+ 13:37:26 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261222121146.209419-1-wujianyue000@gmail.com> <ayqRE0ku6lXhipsu@infradead.org>
-In-Reply-To: <ayqRE0ku6lXhipsu@infradead.org>
-From: Barry Song <baohua@kernel.org>
-Date: Wed, 23 Dec 2026 05:32:24 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4wgFLHqWfdwSBr1J5BFqLoyOQNxEYgYxrwfuJG=D3=ZKQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rP6CB1YdpfrZU4bSYLcW3IxLcCUc47fiKFacH689Lug3GA8goFf6WFkeM
-Message-ID: <CAGsJ_4wgFLHqWfdwSBr1J5BFqLoyOQNxEYgYxrwfuJG=D3=ZKQ@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/2] block, mm/swap: skip non-persistent block devices
- for hibernation
-To: Christoph Hellwig <hch@infradead.org>
-Cc: Jianyue Wu <wujianyue000@gmail.com>, Jens Axboe <axboe@kernel.dk>, 
-	Minchan Kim <minchan@kernel.org>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, 
-	Kairui Song <kasong@tencent.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Youngjun Park <youngjun.park@lge.com>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Pavel Machek <pavel@kernel.org>, linux-block@vger.kernel.org, 
-	linux-mm@kvack.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261221064238.7333-1-kanchanapsridhar2026@gmail.com>
+ <ayq3lrKLGJKSF6eq@google.com> <CACpmpofnM+VO8U6XbusUmezbbW7hi4Qz1TQnmTGPMbu1OTpRrw@mail.gmail.com>
+ <CACpmpof3GSNBFZm03wOGsPh16cspDrTmqq1tt0XNgiC+Cf-EAA@mail.gmail.com>
+ <CAO9r8zPnMrOodssRw2vw6DLW5R1S6sKOxan3g-ms3SOR=fEXyg@mail.gmail.com> <CACpmpoewrx1gjBJCJXk9-cYCuuUAZhKKcz_qGAzX3D6NaQ6ODA@mail.gmail.com>
+In-Reply-To: <CACpmpoewrx1gjBJCJXk9-cYCuuUAZhKKcz_qGAzX3D6NaQ6ODA@mail.gmail.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Tue, 22 Dec 2026 13:37:13 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zMAvxY50wEv9BRNGvTS6-+izXtA1DxVRE3LJKPrc5_xrA@mail.gmail.com>
+X-Gm-Features: Aa3M54psJbrnhnmNYQ_AJqOt6KvauK_TzzBQEw9mACfPPb30xBkbexrJCtOZP94
+Message-ID: <CAO9r8zMAvxY50wEv9BRNGvTS6-+izXtA1DxVRE3LJKPrc5_xrA@mail.gmail.com>
+Subject: Re: [PATCH v8 00/10] Batched zswap_store() framework with compression batching
+To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
+	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
+	davem@davemloft.net, linux-crypto@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, rientjes@google.com, willy@infradead.org, 
+	senozhatsky@chromium.org, baohua@kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam02
+X-Stat-Signature: c91816bt1y8f9ucohg5o91qxb1ps4snj
 X-Rspam-User:
+X-Rspamd-Queue-Id: 8338D2000F
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: i6ddnwunm3kq96ipfz5f717qe95nyfot
-X-Rspamd-Queue-Id: CB0B440012
-X-HE-Tag: 1797975157-224694
-X-HE-Meta: U2FsdGVkX1+lo0Pwu5LXEjBpGbPPgn10rQduZWxEv684jlpOfoNf2J3sxHJv1xKIu9xsRbcMd4WBaIc5pRW4/TPSc0/OBmsR3XFZ//LylXFvsSp+tsSJ8RbfgZWL/tqlyvK1EFIqWovM45tLILjqTJSB044eUGDUzWAkG6Id+jElfCLgKlxyf2xk8MlBQJqrhmJg+cI4lC4PfT0s0eqja27j9t/d8EZZolIwVtRsFBqlgESvLMurQo+kUnLfkuKZZYbWIN9W4CcEd3KkAB4I18Qtz2pA8jOIAkbVJRCnSqg8d7XJET7xo/xu+tJMWJoG9O2wyMc0uzP6ZfUGQ2TFgHUMdwru9UZssnssVNrDRM+hT78qDQRB8PJdd5SEJjtLLsQ+NxPVay1Jy/zmSVSV+j3NIs0m8JQWSb07WkTdRbbnNfmiWldv1A6ig1y7qvVGcgISDl4hvyGALRmlDEsYTPlrS0AxzXe12wtZyE95m/UqVwFe3hZ15ptfPGnt2P0QpGaMhXbyY4Z5FKG90owMbMqHPnn7FneRX5sGWJtZh4P8SWTrSlqmne0nmn14zNotFH0S8XYwQXTa2llSv8KfB7/tVGHEZU7sBQdLV9g26aWAJmA0J7qCarwqv3f2c6YCEeOWeKEMkQl17t8lJeguETRLsGVElwWrJ3OvwsVN/zX6KckkZ4GicbU35mbk0W26jDk+1wgTXwG0RQb96I5RIAtyOWPutzeZHV/YUXrs9Rh3t5pxBoarLbR5RhOtVUF784i7j6V6Igho5ZUduBVoRadT44MLFv+7WKMkgKcOIu1pJEyEjBfaRHxVYZZlAXNI+Tl51SsF7ZlLns2Pdi2qoV2a8duQG4mb7CWoQrQcCagIzzzK3xRefLyFjU0bh9XXmE03lrQ5GUhLAaDRr9t7bNRlaOfjlBcmT8Jgv/LH+C8TALXgLr+5ZT0q1eF9NXJlJkbjzfWSb/znD9CLlKx
- dUdsPvmn
- hBpEQ6/SddVkeuOWrBf4YlAtLVnsTlQyoy+GB2xtZDlkVAaXV8551/kTqG+xxapy8zJTXCbS1pwbNOi9oI7F+mv3gO+LKjIeBm/Hy05cM7EtROch+4paSj23TkrK69pfLp17kGSUQFcissWXXX3Dbb3QP0ij9aBgeWKJN4x9yEbtDbGbA7eqPMTwb90H2EB2gsIbxnOpdiKijbmkA87cwWbZEX5L1cdHChHI65jtiLxEOzr0XJHt4L8+glwVMP/C5U+2hNyd5wGcyNuXX/a+godwBXp6tnOx++0WCzf8+L08KFjoAlp5a86boFUPDbT2Zimr1tWLPgdyIZ9+hmpWefOgcXckWoWYcbRego/RGSGJiQE7FW9KECSJ+UVbe0xP8p8lIpoRkhJFSRYrKqVZkytxmG/O+HHCqsJaYdaHPDshcEDpxqBCoGhmSSOZGmDrrrv9yoaoOtG6rtkkXEO2VlthriCBzwlQ06ztmGDy23pIw2uJd59VSTi+O//BrQaVWhKV8PDMCi1NVvVgU9ZKBGboHbLN/kHHKmZ/IDWrq+9SF2042MvGy1uXVDhJhp+IwGGT+
+X-HE-Tag: 1797975448-729781
+X-HE-Meta: U2FsdGVkX1+Htt8VcQP2DuyqCXhS1yKAY60S58z9b09hWEzo5pWs9fmIUPj/lgtMazaXLroYGdWWzK+DRmz6soj7xv4Z3xU8RV28gXZ0jel9vu0h5klwTrf6hZVbC4EYyzYTkJdfsnrkzvfNikrrqmA40VzzApf/UqaxirDTdVYW8e7aoP83NYn83bmwmeYITDj/SW7W0/d3KokY6Hwn0iXi4IeiujHRabRhq6dm3kuOUr6HSKYwg296dWzptDNoz3nNbXgqntzYb7sOugppbP35BFqDmX/JzJdEhRIOpXxZrxGFnsgHTioLxdGEUQH8vKvrJkbePjQ/yaWJ8IT/VQLnQK2r4xOyc5Tlt0FVCLyt3OEI9PWI7+3YFu25HhzdAQV6hTWNWxpM0/gm1xVvogbXfCNJEAe2iHmb8lTY7ayqWyZdiwy9CHN7yDdT+6pAd7Qo9sIiAyHMxawXxEnLei3U4LmZ+El16sxn1PccVf8jcG2B2b9DRegKPdWvy3Qi7ArhGaHmH4grPXW1A4XtBQuIYdcynR7+GYnsTNtd3SB8+unYa2zY+KiWl4CLZrceqEUizj3m7lIy/RJSFoLF/kxIScGkq4jAUXcZlbRk/6B5TJg8CiCjp40nbFR49UTrI2wP0ZB4iGKbarhHRdkMmEa0Z7N+tpJMAZXaXt9t4v5AHlfWtiO2cAwsdHJMD8bKkEjwmJnps/Y1RNC+G77gsDyyjSGKQUoD4MmyGSNznu9XZjzkvhJ4chI7v50Z6ngVbX0h0UN+MFjds+7wWNs91LKzKqwns1dy6EHxFk4asw8v//WCpkj7C4C0nIMZ6250hWSaiR4CU4XpXPb41aUAzfozYdiqJlYNLdf7FNlaHPykumE1qaXqVoihI9lm+73epG5hpLwD0X/JnQQXwI+NB6mFp/zEWXS3rasfegZHKRNXc8e33R/rKTEcNxHWBAhUzgqfD5JdpPahp2HdK0L
+ NYeovM1G
+ FHByyhc3vSfyBjxpVh0++k704ubvsEfvr11NiJTib3Zs8PwVO3ZngWvgo8pC87L2RoTzua09vxymqqarEmbGq5z+5L4TWUpmVo+gM6s47EZgA08J2+7K+qBi/j/51mJru2eNhTuDrqpcM0UTxVg/M/1bFAmQFvNXBJkjMTb1ZNfu+VXSABLfwafSYPw32awq66/DcCeesc7vcEI2e37PjtDXAMpXi2JmkHHd8bqT4BmYtts0uTToEIyzbizi4b0wabx2bN8bdHrfoyfJ4tgd+XFLNM4HGSdqiUEORqoF3OPjJvlQuVC/XBHdgjqGifn48zZDUiRgqfWt9sw5iIt6vX5y3EKT9K5RibkP8zs1TBZKdXhPhmUF1iYFF63xea+EKCCV+tjAzTVPyVouFDUNoKBzDoyYx1khM25IcWqY63MF7x8Lf1k4DhBJOcB9FWyrbm8M9o1cLbcZ+DOdRk3yikFftYbIC6QWHvUxK7nA7IbMOfNuUO/Ib/s50Y9r+SkmKLEvBrVy8QtObatkxymAc/FCA/fM9Aaw4PRUX0b+UwY8yhj3S64ex2lrcJA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,34 +109,27 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 22, 2026 at 11:02=E2=80=AFPM Christoph Hellwig <hch@infradead.o=
-rg> wrote:
+> > > > Hi Yosry,
+> > > >
+> > > > Thanks for sharing this. A quick observation: there is a significant
+> > > > slowdown in base metrics, as compared to what I see. Are you fixing
+> > > > the CPU frequency, if so, can you share the frequency at which the
+> > > > cores are running?
+> >
+> > CPU frequency was not fixed. I am not sure I have access to change CPU
+> > frequency on the host, it appears to be firmware-managed. I am not
+> > sure if fixing CPU frequency would be representative of real setups.
 >
-> I don't think this has any business in the block layer.  Fix the
-> hibernation support to allow specifying a specific device instead of
-> picking a random one, and warn when none is specified.  After a very
+> That explains it. For performance benchmarking, the gold standard** is
+> to do all the following to generate reliable apples-to-apples data
+> comparisons
 
-We already have interfaces for explicitly specifying the hibernation
-device via resume=3D and resume_offset=3D, as well as /sys/power/resume
-and /sys/power/resume_offset.
+I don't think people usually do this for performance tests, at least
+not people sending patches to MM, but I might be wrong. I also don't
+have more time to spend on this. I did reproduce (minor) improvements
+in sys time with your series, but they came from patch 2. I don't
+expect this to be different with CPU frequency fixing.
 
-So I assume what you are suggesting is to deprecate the fallback to
-find_first_swap() in swsusp_swap_check(), warn when it is used, and
-eventually remove it altogether?
-
-        if (swsusp_resume_device)
-                res =3D find_hibernation_swap_type(swsusp_resume_device,
-                                                 swsusp_resume_block);
-        else
-                res =3D find_first_swap(&swsusp_resume_device);
-
-> long grace period we might than be able to phase out the current buggy
-> auto selection.
->
-
-Would we still need to prevent non-persistent devices from being
-selected during the grace period, though?
-
-Thanks,
-Barry
+I won't discuss this any further. Drop patches 5-8 if you want to make
+progress here.
 
