@@ -1,95 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1A5DE606A333
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 16:25:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1F3A2606A33D
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 16:25:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cAB9nmj/
+	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HS9UNzOq
 Received: by kanga.kvack.org (Postfix)
-	id D541C6B05C0; Tue, 22 Dec 2026 11:25:07 -0500 (EST)
+	id 230B06B05C1; Tue, 22 Dec 2026 11:25:10 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D05BE6B05C1; Tue, 22 Dec 2026 11:25:07 -0500 (EST)
+	id 193CF6B05C2; Tue, 22 Dec 2026 11:25:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BF44A6B05C2; Tue, 22 Dec 2026 11:25:07 -0500 (EST)
+	id 035826B05C3; Tue, 22 Dec 2026 11:25:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 8F0576B05C0
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 11:25:07 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 04BA5A9CB8
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:25:06 +0000 (UTC)
-X-FDA: 85572143454.05.6FB96A1
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 19A4840007
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:25:04 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.s=20260707 header.b="cAB9nmj/";
+	by kanga.kvack.org (Postfix) with ESMTP id B27316B05C1
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 11:25:09 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 30797140375
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:25:09 +0000 (UTC)
+X-FDA: 85572143538.21.E4ABC17
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 4F42F1C001C
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 16:25:07 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.s=20260707 header.b=HS9UNzOq;
 	dmarc=none;
-	spf=none (imf27.hostedemail.com: domain of matt@readmodwrite.com has no SPF policy when checking 209.85.221.53) smtp.mailfrom=matt@readmodwrite.com
+	spf=none (imf21.hostedemail.com: domain of matt@readmodwrite.com has no SPF policy when checking 209.85.221.54) smtp.mailfrom=matt@readmodwrite.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797956705;
-	b=zbaCpfCBxOdaeoOAGb/hQMQmtEGQSTrDTWH20q0HLg47UD6cBtu6sWEODJe1Q+CHaeVcqS
-	crw2l5fIyr6tO5gO76nMHAXWUuDgNL4w0DVldYnLr9WEJtfQkQzT6VCymo/xLXapzos9Sn
-	hWMgzEIoMGetnt6YBf39o1e/2SRhmgE=
+	t=1797956707;
+	b=Doko/s4WjxhTW6PxOOSpVB++gYkObEjXt68c+onOu0XiV1vzET1ETwt9lcrpGLdpqfb3NG
+	zkoWxjke0CvOqFDq3Ojq/MCCH17SrPpFAvSmnW6tVe+07gQTAY7akWc0m6CHm5xe9SE9yv
+	SKIylz6DO5rdPVp9jRwi5FBPeU8WwuI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797956705;
+	s=arc-20220608; t=1797956707;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=SP0bYQmJMt0Py4Y/1bDx4AMIJjzKSW+UfZPDtiEcAQc=;
-	b=JYb6OnhXhaMQMaxbqIuQh3o1aDn+HgGdlWphbCY+qEOIpaJOlJ8eJloVIFu0E3bL+OlyNh
-	isBHTfGy95SgKJBSsqKN5Kmf8aeGg44VQ/ck3GUjjSpWqcxr/DVMMD3YNfkMm7QPvKs/Mi
-	XQSVF9Plj9JeibUaN+Bqg9CBAt9gFqA=
+	bh=IPIgGCGkZsUomVZyozP+7IfyzuH5mtMUlIWom0R/4y8=;
+	b=SdrjcKMydABLvpvIsyn54HGqf5T8NSY4qy7cTPUJaWrVL34+gF96afViaK7A+dqKvXCOx8
+	HJSyMD1IXjvY+uxOenZbbantuFE1xm/ltFjTDWrwUF8Lw9T0x03bNscID+DDNQh108xlHO
+	AR7glPjON7Hell7M+OpH1KkRGKzHaVY=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.s=20260707 header.b="cAB9nmj/";
+	imf21.hostedemail.com;
+	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.s=20260707 header.b=HS9UNzOq;
 	dmarc=none;
-	spf=none (imf27.hostedemail.com: domain of matt@readmodwrite.com has no SPF policy when checking 209.85.221.53) smtp.mailfrom=matt@readmodwrite.com
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4efce28383aso633242f8f.1
-        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 08:25:04 -0800 (PST)
+	spf=none (imf21.hostedemail.com: domain of matt@readmodwrite.com has no SPF policy when checking 209.85.221.54) smtp.mailfrom=matt@readmodwrite.com
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4efa36da9ccso619391f8f.0
+        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 08:25:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1797956704; x=1798561504; darn=kvack.org;
+        d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1797956705; x=1798561505; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SP0bYQmJMt0Py4Y/1bDx4AMIJjzKSW+UfZPDtiEcAQc=;
-        b=cAB9nmj/CekZ83CMUSrdnf4hOn46RvHsTjls4qIhDv9gd8oAAfTG0Z+MCGoxKNg/Lh
-         GhoO/9vF89QHBv92Xt+8rHMpTnnU205gRvvTh7z4UNjHbIJJxFVXu6L5lMQ/qdgqijnw
-         s0AsoQ8Dp+QKSQi7MM1b6RgbzMXkY5tSunxGOfA4ZqRbpcCo/PGaBz8e67PTRpBMiFzM
-         U5oTl28k8hsoABpup5l9yOXQXfb8Lo0pOw+O7WcgWQR4qfd/xjol/fsQVkMhrzHrNOGS
-         9Vw32NBAAXjwfgdM/G2dE27qdM2QkS+nCznxe4gWF3K6zWM+kdJfZmnSeSFKPU23sin6
-         6Miw==
+        bh=IPIgGCGkZsUomVZyozP+7IfyzuH5mtMUlIWom0R/4y8=;
+        b=HS9UNzOqJZRYJwS41ychx0enku0PTEoQWXrJ+cEmAQvTAESWYpuKH+N4fJRruFePV0
+         ZJIpsatHgt8tijpmbwBYylQDPa08kV7kncqr1Mf5Hayo1un9sym2sDuv/B8NOLNxnhwp
+         hJqL84unFxYso0BLxFOMyOyfrXPOBwuSlF4VsiGWwogrg9LCwe6GggN/x3Calji8UWMB
+         FCUKbperrvBqXQVA9JE6NszT/UaZfW5tWsvkd5K4AYFP9Bfm9+/tvXVCRZpY0HizOTtj
+         egP7/1e7qJJBic5Q9kGUdKaBJUbe/H3TvWx76vmVlICYgsEA4Yil0NtA+pXWYx6zkLUF
+         53Vg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797956704; x=1798561504;
+        d=1e100.net; s=20260707; t=1797956705; x=1798561505;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SP0bYQmJMt0Py4Y/1bDx4AMIJjzKSW+UfZPDtiEcAQc=;
-        b=LwCJ+0WitJ2BIQzUcwDVaI/Rr92DUwJR5ZZNh6+wax+2XrpCAg+NsrJaMuCc1AjHxX
-         2MdOMNxohAaI2gF52MaWbnM9KUNb4aERvUeAzyXWwEpDR+l/ldpx7ilYqvAFGaP3Sdp2
-         E5SRdbHuttu/Z9iiYWJ/YhXQz6iaZcv0/SaAwnqMT6qLxNlhX7sArbUwSTzyF6mQG4ZW
-         LD6VWGAOL93sYjyHrjcdLjyiDsJtveXk/2xYkn1uZXBoUqc41Gp3IMpg0FERhixAxVff
-         mKHTNoyRLU8lgebwBaGyB9AXbK9KLTyk4J3oXlpq9tGH+PaoxT1Y+phUmk4wyTlEQXwG
-         TuHw==
-X-Forwarded-Encrypted: i=1; AL+hErEQrZfYmsPg1ulHXg+6R+L0bzVqDsdJKKh0iCfxTgztPDJ2YdY29s4kE57xM0XVEG8BEMkIeUDsOw==@kvack.org
-X-Gm-Message-State: AB4q+uErIho+XzKftzdpRu5QufQRg/a+RBVgjdtwa3RWlYo0CGiFq3sc
-	DbUU8AwCDSNBkIY2iugyZJktVVhn6oQrU5rWZIT4FMnKRqmm78JpjrapEiCP0kulvvk=
-X-Gm-Gg: AZFdTZdnb5R6D6U0co0MOfXpBVFH5T5wzRHwi3+ZGwVuxNPn9Na5iafrjeUKvgCygNo
-	9LoapOQ0BsyaGXSPc5TxHNzuaegEA9OCaD4r5UA8g1/JbXVSqI9L5+pGEFo8FKVqfqFv2ORhy0U
-	p7O64pLLA1pY7o5+5Bu4SQutRi9rVA4wPypfDwjlR4IKh7m6majVT1yM8uuVKk/gZhFgcYeXYVi
-	E4GYSvGO+6oA4E77KmsEce5wK8Ly9BsUIDGpQ0oI5jSfvXwzUDDjvMsDfSVShvydehyO8kkN6mG
-	GAMd2QXvYkSEkHjy9zIUyBVh5lU1p3LBm+6xi6/ypB38TM8r3SOOqwBefkyfC44WcB4Kptis4uv
-	x6QO84Jcsb+ISQXHvSpvERGT5Hah4KuyeFoYi/qOQjpkd8lqzZElEP4iSd22jSlvWq63OAgt24k
-	y3hWF+Og/TSAZDDum+SRw9tGB25sCQ1GdtXu4KbvCGq0w3rus/Z+TzajAY0EHJ1EN7CDFXhwICL
-	kzdS2qkXx4db2zHMNcde35+ortpdNfMJbkw1cXjXegU1Yvzu5tcnWaiCb5WSNqCrMLYGdxeXne1
-	kKRQfKrQdMZPIhS8nZXHYblZN3jVel52vH/V+UusIxgZNt2Iv1to4GApmT0X/MQnqyA8KMyBrLk
-	v9g==
-X-Received: by 2002:a05:6000:41d3:b0:4ec:2bfa:c4b2 with SMTP id ffacd0b85a97d-4f005f071fdmr5261869f8f.24.1797956703654;
-        Tue, 22 Dec 2026 08:25:03 -0800 (PST)
+        bh=IPIgGCGkZsUomVZyozP+7IfyzuH5mtMUlIWom0R/4y8=;
+        b=bGKUsajUyTcdir+5hpgvqSz8D6kcOrbnyaLnMfa3LHAAQ4sUh0TULoX5bh8N5Rh5B9
+         6OSnhkmudeq5V3YoKXHTCwOeyzpEpUDlNtdoJnr9T5tnQdtN/8TWXYhXPv30KYbdz3Yb
+         Bx7FExySKnP10Ecr92dd+8n1ChDWV25esJBFl81UEYa9pGZIgWtT3JnJNSoAbE2k7aa0
+         9VNh5YB4kB2xedPlpy4OAgpGs39zfx4BkW/pen5hkVBuCnuBLT+HEN4ZrbyVARxgs0CI
+         dVrv0M+dsTHHen7URphw5lpS6FjWP3Y3ymyJavfXODiFJ0rDMnRu3lsyIqUzVXwa7rSK
+         044g==
+X-Forwarded-Encrypted: i=1; AL+hErGjkAZDOu86MvDaKzQ2suZPNy4044oRSWODn7CuYyG/QWgGLtx1PGHMZ5FUNV0RvcKi3dQm/GJo9Q==@kvack.org
+X-Gm-Message-State: AB4q+uGBa+YTDMFTZN+fEhJtDGYapd9Cd9XvTyLqUXapqNNApnVBezME
+	ENPwOaqCY9bUcWRVBsOTs7psHjgIHGNa4RVIl8DJpdpZca7G67sHLrxB5y0KxWdLUR8=
+X-Gm-Gg: AZFdTZdtR8NDzc4L02cllFfwdC9Xh11kMoCXKdOkdp8Aoc3DpUVdSMIDJtDF3EYmfkr
+	gZVNP04xZenuZaob+/Y2DDmnzzMkIm4nZ1qi71RE9hjG6OlTtMU96xnQLddOmlAhj/GKZSLWxAs
+	s5WOJdFToQQ4E0jAXPeHBYJ/rrgr10owOeHMAuRlqR+JsCah3yMjbZIqA1+7gYmrwCWT7yXztCH
+	y8UOwVRWfXmEJgDlYPsEaKTGmU/2E//WHZ55NMWUfbBOox1fy1gCETE/B8oloCU5TZcjkoRRYcP
+	mwZx/Lz6R3i0MRmsiSH7YEA2R17l513OdAw5HP6MYoji4QE1WaRBv9+CNTDlugo6TzwG4RvXHSt
+	m1lKjZ0LTBou7NpRSw/7M90+x7BKkeXftTW+ZDag2NcXbWDEN7xPuZyLJLVVlkA1XyOxOrKRQXs
+	w1ijgQFUvvOXermmgsLAPFszbFuFtS3kzejoEGZ9clVRhTVf/sttzs1/IYqmqmmHcsgvWc4mjyn
+	ZuKyDw27pnt9y013xy9X6INIbTjK8KBJHs4/hGiWzk4wrQXTQ0G0UwYdboPtCfa4hULu20ClxgQ
+	4DbPaqGw908sJtT4MrKVgu5iJUkeHMBp1nDS3hf0pDLkFpTuxoidsxL2VHEJmcOysE/JyUTt2Hv
+	w/kA9MJiwt445hTXhollbk0s=
+X-Received: by 2002:a05:6000:40c9:b0:4ef:f7c7:a3ff with SMTP id ffacd0b85a97d-4f00dbfcee7mr4518629f8f.20.1797956705343;
+        Tue, 22 Dec 2026 08:25:05 -0800 (PST)
 Received: from mfleming-Dell-Pro-Max-14-Premium-MA14250.. ([2a09:bac6:37aa:278::3f:cf])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe6eb15bbsm14470322f8f.42.2026.12.22.08.25.02
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe6eb15bbsm14470322f8f.42.2026.12.22.08.25.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 08:25:03 -0800 (PST)
+        Tue, 22 Dec 2026 08:25:04 -0800 (PST)
 From: Matt Fleming <matt@readmodwrite.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Marco Elver <elver@google.com>
@@ -119,27 +119,27 @@ Cc: Alexander Potapenko <glider@google.com>,
 	kasan-dev@googlegroups.com,
 	dri-devel@lists.freedesktop.org,
 	kernel-team@cloudflare.com
-Subject: [PATCH v6 06/10] drm/locking: print deadlock backtraces with stack_depot_snprint()
-Date: Tue, 22 Dec 2026 16:24:47 +0000
-Message-ID: <20261222162451.986282-7-matt@readmodwrite.com>
+Subject: [PATCH v6 07/10] mm/page_owner: Read stack traces with stack_depot_fetch_into()
+Date: Tue, 22 Dec 2026 16:24:48 +0000
+Message-ID: <20261222162451.986282-8-matt@readmodwrite.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222162451.986282-1-matt@readmodwrite.com>
 References: <20261222162451.986282-1-matt@readmodwrite.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam02
+X-Rspamd-Queue-Id: 4F42F1C001C
+X-Stat-Signature: hpj5d96fddwusa54hk379sk7dqd4hy7a
 X-Rspam-User:
 X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: nu93zeqrjyjsqg9sspyeznd4wtqb88tc
-X-Rspamd-Queue-Id: 19A4840007
-X-HE-Tag: 1797956704-590872
-X-HE-Meta: U2FsdGVkX1+6npcPgBei0cWVsZAzP5RY8e84/T2Lt5QGmEvqL4zw1LjlvxlU5mldypR6Vk/mCsdTW/LhHN23VIEcI8ar6GkGs0W/rHItH2NisQy12znnKsyoUAlBs+hRd0MdgyJv8/6pvjSrmDwYAWrt4tkA+JU6zmH65ZA4DrNiGTEUCbzwVkGO9ig3dXCrin9v8HPKbIb3O7tLhTZ48CkmxM+OkiVkxtDJ4DWxMvLXz4gUz6dxpuT5cVrgxQ1ng5kcNy/32DD1hsubckZuEeOBbc21KsovWd6YT893+hPZCS381kFXcE5cn3zi/679fUtzEh8n1n4m7tF5dhklvqZf+sY19OFDjVHShv1eA5nXK2VkyoLpUmT5zPM03KBFB6ISKqw58FrWXHN3nIASd/dj+9+hQIuvvWNE6J4MF7XBGEfpatSrV8uDpiU26DxCf7MpGY2n7YpKomrACYyP+aBF/kbNRIuihLq+jBt/v+xDeksJVp2kna5KndHiMaS2n9UXEbVcshxjfge8ZJYIahcCYrl9FczvrkM1Kw3uuumUv9k8FA542Dxj6LEnA4Pcl9lFGgsHegHuOlrKVaIK4QffGcGZfv4lMyCfC+lg7UtR+zLtK3DXBhU1UWP9yCXQYu1njICV8T6HB2sebDrzVDMWO5tovnSG65pEAYPqtAEAVIPzOda5008KB+A3GcKr49tuL+DO6o9xHz9RPqC0W7YSaWhFePKvDy4hmOc/xynoWVv2ySzU1p434nsyUCF4DyqjgF78uYm6c81ESJ+2oZoJr/533esBF5u7yU4NYHqFC3ALugxd3B6kQINrn5YhsaP7NWFwRqgUUVF9zUUwI8GmLQJJ7bM9nInnHM9eOna5hQJt8oQUSIHsNyzQNklmnmzJymcaGMNHyzLz8ucawoPHofawvhs9eLFnboW7IzdE7/cQ4iFnttWG0Kcfi61GI7i5p/oftLjp+WlZANB
- vH+oKzdy
- 6+Glrp4WhUHtEeM0j5EN14V/FwAkI5ulqTiVpkfW05az0985cDU3MMhHxz4Jmc7fuGPN1kxo0YMYkcA2xuN4gqZP1h8gb9vZzy250LHL3enECSFrU3OZbNvkXo/Boz23pw21Z/HuF7Ju8FfXTh1T78vwawFstIkgeFw2EtvwemWu0Uu+HBHdNycqQ45y9z3RCqLkRHyPCI+MQ3nBPm42WBe8J6ArKSsf755bkBYWCjoEhpfgr1c6SVQCxxBhqofCM+1v0dj4loQNmUBp5BEk0QUauZnsqSif5Wc24ng/TKWuTKcnl+V3hUvYuvwA1eq2i0mWmykv0bd2CrP01v9/2Yq7OaohU50T7mL/AGf6EZcNlnEWaJb8amIlKtdIyRXvhrYlQwR3Bg5zBfq0spSCmMzDeQO10of2bdjjT004fW1LxDzR3xCuvuJNfqdjCRrsHsTwxOG5PZMWTVWmO4J7BmmekvWRF8ZCh4QtBY8ecWdNa1RAZ4zrtunrzn3XqZdmNyVs9gznS4hS6sZxpmgis3IsIKqWltTHzv9OxoCMsqLvZ1lpxxcLM/d61EaD0sMGcooaAY8ccL1GTkgVYq6rMEv/UGMOQA2FGw3pSg6cY9uAZYuBSoFdM2BC15zU+gmx/0HYYx5LRZ1f7GSQ=
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797956707-65093
+X-HE-Meta: U2FsdGVkX1/Nas9deTW53NgbSq6ydXzDgLaZ90NIKJ2xsU439Drto0SdBXcJ/sxAqvUSrcAkSGxr8V/knTl4OhOEl7mqgS/3aqWbxV1n9dYePDSrdUxpVrrNv4SlPaOd6/Sho+j5PDp/O7Gm+6NyeaM4if3epHIjnom+6/XfIPp6jJ+vf670C7TO/Fn3YnO8IPDPJrTlRi20EZgh1jeYQz+hffhdlqrI/CAaZb/MjJrVincF89pRLcPiy6mFrp5m/0d7MWw6GWrFQfV7qMX64RpUTATyevlzFtCFtnhdAiKk7ln/BGgKN85hkS4tNiuC2lyOHMjQ02HgOqgZnTn7vnq3pKEiq4cfHYt0BnwAMVaPb1OsX/qC3347QTqaNpNJyO4N90i6IsOR3B9efIsLesDaBcyOFtLz09LnMPsbLa9BH4kgZBk2VI+x6K2MqyDRErb2Zkf5ek5/j/H53yopHTdN2DFS82b8ERxXOMUUfPXUlOgrciydC0dKfES39uwkX3lK8EdevHMLBzoQPa+ZE6/0EEOAeGLLCgxxkMZy8wOEF/iYRRcAhxajcWCoYO8Ka0obm1pVGimbkb9oa5YRFt1aWywQeLcqP1e9ZGw7wubQ3PICWUOrpIwZV0p9GOUaJvSIMKmvCacsPmMmyBptbmZAEsHONoNpRghvAfCtm+/VBkep2oAZMBNkAlBTellOIsym7702rvlAJvrRynvuV4A6QVJZvSGjm506wVGETQCrQM/yZDH6aF1Mz5enRKYhokZpY/uO/R517XInJvCSb5Bi7Hcm7ZgdhhPvTli1JTVVkt42ZP7Bzy3gHA2MzmeJK9xSErZUaWhEiU1C2dTz4wRNZSzabKhMbmK4/G1K8GKiSXCxAaOoQrld4UwivpLSqJgTLgbRuaV8qXBzlTjgxCh7v4e2o44HWOm5G8tjRFBBpHtImJMhckkxOgGXWTepYexhzfP7Hm4FgWgegtx
+ qZ57D/J9
+ kTIVDIt+ga+B4+/0Xr9GMKB1Zl6MFpxwVZ2dWHaGBcc+bMlaH1Ejk6KiVUk3L2J+qZzburrShV4ldz3DKKZOcSkcJ0fJikvutTPurN6o3m0H2qun5VGcUBaasa+MQOLEBfVwf4u6JmrsiJZlnY4SlxohjomU7Sh1R5KtmRfCHtbT/J9G5bww82rTM4bmkcYAik4WvAHCvbUxQh1qKTYMyq4v/+Rv/xt07SWlGNniGRqv8srdaqYGJdlDuWjjnZcKzNdINhhXxWJM6TLpaVKWKpR/Hszh0yPg2tsMIxVvO2k6n5VIevtHbKLb+8I46GmBVDv+EpoSxyPTWdThaZSGWgVRl5Uj3svbtROpEaqgbYUH/kUG9mVErIkw2WCAPTtubWn5sU7ccbL2Dxo86ba0J0CYG/Ms17iESek9OUoyl3UhEJaEapCLJ8RCH68pyYPbLOhwsfiV73tqs1pUcFYn4D7IjMlL3/uFxiv9kys/cIoI42JmpPUXjBgZhvbN8p9POOddE8fbvUTBAqjRH9/oMOTlksJRc6RopH/ekW7ISCPDJsoD3jzq+bsZrqqcPOk2569LUm6xa86rhy0vBo/6HYugAWa3LPKT88jItUS4lsL76rGSf/sknN0UwYfQ7J/Q2FzWT8ut075nRLt0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,48 +148,47 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Caleb Kan <ckan@cloudflare.com>
+From: Matt Fleming <mfleming@cloudflare.com>
 
-When a modeset lock acquisition returns -EDEADLK, DRM saves the call chain
-and prints it if the caller later attempts another lock or drops its locks
-without first calling drm_modeset_backoff(). This diagnostic currently
-fetches the saved stack through stack_depot_fetch().
+stack_print() reads stack_record->entries directly. A later patch
+stores compressed frames inside struct stack_record, so rather than
+decompressing those frames let's use stack_depot_fetch_into().
 
-Later patches compress the frames of persistent stack depot records and
-remove stack_depot_fetch(), which cannot return a pointer to them.
-Use stack_depot_snprint() to format the stack. Keep the PAGE_SIZE
-buffer and leave the warning text, existing indentation, and backtrace
-unchanged.
+Copy the trace with stack_depot_fetch_into() into a stack-local buffer
+with PAGE_OWNER_STACK_DEPTH elements, which is the maximum number of
+frames page_owner saves.
 
-Signed-off-by: Caleb Kan <ckan@cloudflare.com>
-[mfleming: reworded for compressed frames]
 Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
 ---
- drivers/gpu/drm/drm_modeset_lock.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ mm/page_owner.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/drm_modeset_lock.c b/drivers/gpu/drm/drm_modeset_lock.c
-index c8efa89c69daa..43316687f7f8b 100644
---- a/drivers/gpu/drm/drm_modeset_lock.c
-+++ b/drivers/gpu/drm/drm_modeset_lock.c
-@@ -94,16 +94,13 @@ static noinline depot_stack_handle_t __drm_stack_depot_save(void)
- static void __drm_stack_depot_print(depot_stack_handle_t stack_depot)
+diff --git a/mm/page_owner.c b/mm/page_owner.c
+index cfc31c92d7657..16429e70e00df 100644
+--- a/mm/page_owner.c
++++ b/mm/page_owner.c
+@@ -1068,8 +1068,8 @@ static int stack_print(struct seq_file *m, void *v)
  {
- 	struct drm_printer p = drm_dbg_printer(NULL, DRM_UT_KMS, "drm_modeset_lock");
+ 	int i, nr_base_pages;
+ 	struct stack *stack = v;
 -	unsigned long *entries;
--	unsigned int nr_entries;
- 	char *buf;
+-	unsigned long nr_entries;
++	unsigned long entries[PAGE_OWNER_STACK_DEPTH];
++	unsigned int nr_entries;
+ 	struct stack_record *stack_record = stack->stack_record;
+ 	struct stack_print_ctx *ctx = m->private;
  
- 	buf = kzalloc(PAGE_SIZE, GFP_NOWAIT | __GFP_NOWARN);
- 	if (!buf)
- 		return;
+@@ -1083,8 +1083,8 @@ static int stack_print(struct seq_file *m, void *v)
+ 		return 0;
  
--	nr_entries = stack_depot_fetch(stack_depot, &entries);
--	stack_trace_snprint(buf, PAGE_SIZE, entries, nr_entries, 2);
-+	stack_depot_snprint(stack_depot, buf, PAGE_SIZE, 2);
- 
- 	drm_printf(&p, "attempting to lock a contended lock without backoff:\n%s", buf);
- 
+ 	if (ctx->flags & STACK_PRINT_FLAG_STACK) {
+-		nr_entries = stack_record->size;
+-		entries = stack_record->entries;
++		nr_entries = stack_depot_fetch_into(stack_record->handle.handle,
++						    entries, ARRAY_SIZE(entries));
+ 		for (i = 0; i < nr_entries; i++)
+ 			seq_printf(m, " %pS\n", (void *)entries[i]);
+ 	}
 -- 
 2.43.0
 
