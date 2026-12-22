@@ -1,64 +1,64 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 37216606A31A
-	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 03:20:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 50B39606A31A
+	for <linux-mm@archiver.kernel.org>; Tue, 22 Dec 2026 03:20:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=npk+Vf5w
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L2HJbKwp
 Received: by kanga.kvack.org (Postfix)
-	id E0B446B05DB; Mon, 21 Dec 2026 22:18:17 -0500 (EST)
+	id AD7286B05DD; Mon, 21 Dec 2026 22:18:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DBC626B05DD; Mon, 21 Dec 2026 22:18:17 -0500 (EST)
+	id A87D06B05DE; Mon, 21 Dec 2026 22:18:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CF8FD6B05DE; Mon, 21 Dec 2026 22:18:17 -0500 (EST)
+	id 99DDA6B05DF; Mon, 21 Dec 2026 22:18:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 170416B05DB
-	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 22:18:15 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id ED6391A01A6
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:18:13 +0000 (UTC)
-X-FDA: 85570160466.14.6083655
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 36FC16B05DD
+	for <linux-mm@kvack.org>; Mon, 21 Dec 2026 22:18:20 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 5C7CFA015E
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:18:17 +0000 (UTC)
+X-FDA: 85570160634.09.75DD6AE
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 6DB2EA000B
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:18:12 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=npk+Vf5w;
-	dmarc=pass (policy=none) header.from=infradead.org;
-	spf=pass (imf15.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org
+	by imf09.hostedemail.com (Postfix) with ESMTP id CE8F1140005
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 03:18:15 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=L2HJbKwp;
+	spf=pass (imf09.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797909492;
-	b=ZbVerEYPAaV/9IF6SAY6GRSlmaeAYyDCJDvIFJsqfNnNCsR3oy8Bjsyh9oElKFfJtyJX8F
-	1bU2fkfdrUcchAmvPXsKww9veCnTmkR+4BCbFr500Ig0SbmtsaG6M9wxZqhpu+GmfHdi8B
-	RRmu7RtLdUrEogg7iQksaqza5BmHKWc=
+	t=1797909495;
+	b=DdCI+qRc6Rz7l5R9ew13vJouOqfRsJmHgRtgA0hKZGNRLah8aSub9Czdab6F41ZZxAyPcI
+	Ux/e53CeqrhevS8ZDlClhnE2DYEKFb2rRM5yTGkRs3bNfMQhpEw/9SMkmLXe1Luvzwc46X
+	SA4KoyRMctdKr82vf2P8yXhX5wp39sw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797909492;
+	s=arc-20220608; t=1797909495;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=P5oyAH3YB3NYbnSn3OYtPSGNZn2AQxiYMHApRO3sOPA=;
-	b=i/MwYo1sl0Q9zu8uomDZhvZIIBu04DQer+YxeLTlTD35Ej5NUIRWJqWznbu/4kY3W0dvNe
-	MQWXYGzrGm7qHfVP0YaiOIG6rtcwE7hIcQC5pkGFyZCtXHV8t4ngxnixnWRLyI9+nsOgGk
-	y4v8V3hDayfm+GLChKnsMAX7CsklxSY=
+	bh=v3m+W0qzAYjQgodbtQe1KIczQvVzTeMGyIhg1+8ry9A=;
+	b=BSFbSh+LLmp65J2GssZTzyW5XPDFFNdDGj+n9DJ/6weYJ6Co5F0foVnFxGel7HsTC2rN2w
+	TeUbRdZyyMJdzk0Ri5I68wbl1F993bF4E6F4Ol/huXO/vLXWora5NbntJG30eAtOic9vWU
+	iytGPsl3Rz9lAj7j3nJlTE34DG8LVnw=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=npk+Vf5w;
-	dmarc=pass (policy=none) header.from=infradead.org;
-	spf=pass (imf15.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org
+	imf09.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=L2HJbKwp;
+	spf=pass (imf09.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
 	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=P5oyAH3YB3NYbnSn3OYtPSGNZn2AQxiYMHApRO3sOPA=; b=npk+Vf5wR0iQvCAv1c7MUpaChk
-	AgPXyxqoV05Ce+TB5sDDfegtVaU1ZUfeVmQvDuTNnn3Tp9WWJvhQrYot2Y+Ag0/3QMiRzLr77L7NO
-	dUHuY32CX4R3hX5+tCX4oYNP+8/YJH8YieC40T7YiXunHPoui0/c3RRE7sPZlBgDwUCuHpYrpQNaa
-	aEYFv/NusgGmNjTqQfGSgLiFWyU3goMVYpE8uhNU3ZIvY8FisS1VbG+Qprfm4diB/ULNFNwos9T8I
-	myqFaLzXFC9WuvYPWpktUMYoxttAeMBSlgow+KZ6+5MWN4eJp5igu4/cqq/MIJIDp4hj/Jh2H+vSq
-	4eJ1UCfg==;
+	bh=v3m+W0qzAYjQgodbtQe1KIczQvVzTeMGyIhg1+8ry9A=; b=L2HJbKwp/Z14sgrETMvLyvwgUJ
+	Qan3oZgmA1d4rLQwAdQK70Ox6XyzDVuRbr8b7jJCFTqdp6UJNCkjXnAD7ylQ9upnIlYAouiCcA7rC
+	MzUi/3R1VsiCfsSR5ktxaq13SkbsDSQzQ1pMCCE867B1zdS7k58vCvj9GYL9hGmUVdAZ2gWkxGkYA
+	/leyUwOza+CT0ZwgMTXRQII25DsrhpfsaFK8uFMvzicv5s/HswopKOs+OaG94n502F/LOPmSijsvs
+	HQBMpLLIRK0DVhm77D+XM8WCLK+lcuDl0GEhS6MOtE7XLt0a2JATCQrK7jIMAaE+TNlXg9T0S5Jw1
+	n5XcdC6A==;
 Received: from [38.23.173.19] (helo=localhost)
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfqOB-00000009Yk7-29m8;
-	Tue, 22 Dec 2026 03:18:11 +0000
+	id 1xfqOD-00000009Yl5-2PYa;
+	Tue, 22 Dec 2026 03:18:13 +0000
 From: "Liam R. Howlett (Google)" <liam@infradead.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: maple-tree@lists.infradead.org,
@@ -67,28 +67,29 @@ Cc: maple-tree@lists.infradead.org,
 	"Liam R. Howlett (Google)" <liam@infradead.org>,
 	Alice Ryhl <aliceryhl@google.com>,
 	Andrew Ballance <andrewjballance@gmail.com>,
-	Wei Yang <richard.weiyang@gmail.com>
-Subject: [PATCH 36/45] maple_tree: fix ma_overflow and ma_underflow state setup
-Date: Mon, 21 Dec 2026 22:16:28 -0500
-Message-ID: <20261222031645.121343-37-liam@infradead.org>
+	Matthew Wilcox <willy@infradead.org>,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH 37/45] maple_tree: test overflow and underflow single-index boundary resume
+Date: Mon, 21 Dec 2026 22:16:29 -0500
+Message-ID: <20261222031645.121343-38-liam@infradead.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261222031645.121343-1-liam@infradead.org>
 References: <20261222031645.121343-1-liam@infradead.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam11
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: CE8F1140005
 X-Rspam-User:
-X-Stat-Signature: f7kgxz6wd4696id6izpt6o387hiarqau
+X-Stat-Signature: w5o1zfpsr797utewrwx64udry6opi7m3
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 6DB2EA000B
-X-HE-Tag: 1797909492-370759
-X-HE-Meta: U2FsdGVkX18F92NOwM4Is1EAfJCYZACqeedjf58iIuzMMCtMT4fJijjIGtxJm2HMpPEdipq1Zlk4nbzMho1nKdsGAuOhuX24p9HJatZhfUmiW66hRhk/qufYHxER8Y1zVytKkxxRbMAuz6DOMyf4cx4gRRcNUylDNuWS6Q6qyoXnf9vsuAMtYAWGOB0ltFfZwKr94kVNiNfOcMFr1ZOKEQQLiRrQXkeJI0kgxYfqEUi91a1ZzLJoCpd9+5QBk22MAkL0/1zKSpobaITNlYOWjFrp2AU+k0BI2lu/LHLxBI1pez1/wrUJkqE9usq+5ggNXP8hALzeLShiPCX7alX/2YS8y0rGHoc+O6yhqTTVDIiHtvCfHRlvXYpOhZBdpBVapLKTJO8GhdOpkv/wfqsYL9p3APZZckqOG6Hac84DboJl8nsyDmtdUixDJLBm5D6MtYgGAqNCNtinhpT2E+/574m+xE9h54Uf38pje1+ThGDKK6cw5h46o87LOkgyd+l8ISWifcLqtVCZFX4wgeFNEhRGLnT+5NmQ6c/s/bfyphCWzOEOyOuFbsH6wx2daI+3I1sUUAv01uN4mUqxkIxtHbQ8tTd8PbzJI5AzRaQQ4Ty3vWaIj/Zl0t/lM7s27u1HUdb+zuEt1l+RS3NEBzTUKORrlXmV8gAcTPgL2+KEF4Un5geq1PLuv1b3x2FOhsH3l1+Pj4mY455eYH48K4ORQJcLjkYVltNazSsrqbdnb2NG0eeWx7laMhm0Tt120AnyAwh6PL/adn10oppL1vQ9Uh5zGK2quz//XUOwYoDu0EqDn+TulkTzV0iBDduZLQOQC0PiYi4QIlAfHuVDkP/6vPICI7Q8sVhQNPrjbo10PJ20Wc05bD4T5BtVntmq7/L2lgFNCQHTwWpF5GKcD4jle5EPdGA44HCYFLLsizIZDomCLwxKJfiy0q5FK4zkQcp7dliqvnaA2kZoiGgr0bk
- OaL/DI3e
- THE/qy0vamIK3Dx65OHw+gAfyS8oEwGl9V9VSDgOcwv1Mg2ZaTWkXQNCG4cXaGJXv/IU/XOXq60HGbZv451AOJW4nV6Sz428VX2+ta6hpwhhBeNdb4YU46DyEXUfqyWC8gaV9IpojZUB8oC4uDU7D6oTnNvxBjwSF+XhX0VyS7Gp2BfHaA8rGlgzbOuK/bopRHJo96dtVO46gh/1GdkC+mSzsav5fRQTtoKKia524UuImX4FgH9do+dQeyZ4N4h4/inBknrLNKQQGDytgA1W0A+e1fpAGlcnBn7kJdErV6AQlMU0PowV66xcDrDxPr8MsiE24Rkn+NHAH+jG2wejttIR1Cs4p1xxlez3k4VroARu+sQrbTsq9TH7EbkLz5FRwhEsWMh92YI2DZ4FtyjM1jI0T/HHVZ6K5F2pjcmmMp92IzrCaz6ebVhbY14QymgNkXsIH7Dg9y3WobUc93uX5pRc5BSTWqPEVEaem+4lkLqU7Cr0yRx/j9f9kPt3VjD8qxbd9kt14Mu5nD2y9ymOXgFLKKC5QJq1IUPt/7eEQIYmWZ9cnhoPavznV6VB2zf2LTRS9Tr64aVpU3y+sS4n2vyxaydItmIHd1+ns+UFP46N7/ZfyaPPKfEU1pIdiVXji5n1inhS1z82Uco+G58jD83DAI4dalzSPkxokcmq3PjIFWj5HPmlTuG8c5w==
+X-HE-Tag: 1797909495-979724
+X-HE-Meta: U2FsdGVkX18pbImQOkdjDrSU71danypT6Qs6E7/47Rgnkzd/KkFz0wd4okc8sWnYofTxKIC848+uuv/UNvukKXPzBRYis9pNZ+IGNBV3kXGGKv/ZON0634yb2VGiHueojv8Ym4w2IdZ+2JSv37ZWoC+OMg+9aCQdHKm4b9g4kgAFLtyiKEzoIe9NnigxiUZU2QbB9xy4JxVE6znx0uBG9kzECebDAqeKZoMRvFjfJu1E36RuSlPooZn6QV/9Z8E8mtbDR6niEYMKHDoWVGyUEcgQ4Q7CxfA55msyyiGysShsCHwDRIXbwJOfQ82DaEBvWM51ZT84wLlagWGTQWlneET5LffHcfbC++/o8+OwagSUjQDPndX5fT0S08ePdH3blpGoT+OWNbuRKZrZL0ar6ruTpAlZBiK/8fA9ENb3o+oX6g/Sh9PjgFCwIRlfUfRSdJFQpi19Hb/W+b94QTOADJDfuQ3cOOO23o4UvvNszmIR/g+3cFCZ6E57teI4BChgGP/6AS9xic+AZZkP80TOCICtngF3fxeoSM1KxAOwbUJPjSbaEg2hWPCNAPWXY6hz0bsj3IUT5DBdy+wFRVdlvgKFPN56M5Mi3OOG9m4RnBLoLwDMHlvajYpCqBNjtscGHmHFv+retgGVjcMW66GoA1ovan4fHL+uUg/WlNqCRkFqJO8Bnt93snXKxQqhUcwL25JkuD83ILf0ZBsehh2Pob+kSH3VB1yK4pM9dMXyCkcQvav1cN5ulDT1r4YOKfqcoPgjZGOV7gEplCU2QMqDv+MbHkwgkn3Ki0SkrU4zqNOyyNxXrVFDXbaLDdUAy/rsIUnEVkfS1tAG/vyMmZisbF8Q3OezxGrKHZoyUHXycgcwsxsjYxZmoyKf+GppygOtUOmAuFcfZLmRyZqGjIDLNPLacgDg7W/TbSrIbGWisTfOPA5n8gMEbXGUZmRzKAf8R9e7PxrVzgGIso2Wbwz
+ 2r22u67i
+ tT2kNQr17MdXOojkkjRvbFxjxs03bHR5SES+4000HYE9f3nmQo806vbV5Y8NO+31dRHGZ/EmLn55IVQhF1FQTYgkDZLXzhlGmNnB703bTaWRi218lox15y22VQgJeZn1rhgaLVwRiGTCM3dRqtcIQufGTZsxwzvjfmrY8JpxFKK5V0p81pLt+LGE5BYqOhQqE9yxz4sqA5iHdm2HsyFDRoDuC17ihyxFuY+pAICZ1DojF5qmpfydCnI4Ml8zLnlWmpkKQbwlpJfaGg4kJxwoSBdHCGbEXYUfEnZTNP/B4x7gPEZCTDYBdeWTWv2Ka/LB98juIkwODjkFT7v+PnR18X7Y0n8wPm0iAmVav8jve4PobFgby5Lcio+u6GKnU3uYNiH2ja2RXVQregOawFcyFqXcr100KGVTikTk7dLnMs+ZE8Ow0N08iRGGSpSNwnm+rLhwS/mpw/D1/9CdEMDk/CQq5iw3epWBS707JNtzwowk95KFeE1Wzw/d3hpCFnPn4TxsA6TObZQSupV2C3XgvR4x5Dmm97B2WXbebgYbWt70z0H9UQO3Idevhk0S/tjJ13XWD
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,124 +98,103 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mas_next_setup() skipped mas_walk() when ma_overflow fell back to ma_start,
-leaving mas->node NULL or pointing at an internal node.
-mas_find_rev_setup() forced ma_active unconditionally on overflow or
-underflow instead of using mas_may_activate() and skipped walking on
-overflow.
+Test resuming forward and reverse iterators after overflow/underflow on
+single-index and range boundary entries.
 
-Walk when falling back to ma_start on overflow/underflow, and fix the
-inclusive boundary checks so single-index entries at min/max are visited.
-
-Fixes: 12f1d7931283 ("maple_tree: fix status setup on restore to active")
 Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
 ---
- lib/maple_tree.c | 37 +++++++++++++++++++++++++++++++------
- 1 file changed, 31 insertions(+), 6 deletions(-)
+ tools/testing/radix-tree/maple.c | 71 ++++++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
 
-diff --git a/lib/maple_tree.c b/lib/maple_tree.c
-index 965089267babf..4949428eb8155 100644
---- a/lib/maple_tree.c
-+++ b/lib/maple_tree.c
-@@ -5197,7 +5197,8 @@ static bool mas_next_setup(struct ma_state *mas, unsigned long max,
+diff --git a/tools/testing/radix-tree/maple.c b/tools/testing/radix-tree/maple.c
+index 1c9f41bed7eb8..34466c9b8c250 100644
+--- a/tools/testing/radix-tree/maple.c
++++ b/tools/testing/radix-tree/maple.c
+@@ -36629,6 +36629,76 @@ static inline int check_vma_modification(struct maple_tree *mt)
+ 	return 0;
+ }
+ 
++static noinline void __init
++check_underflow_overflow_single_index(struct maple_tree *mt)
++{
++	static const unsigned int flags[] = {
++		0, MT_FLAGS_ALLOC_RANGE, MT_FLAGS_ALLOC_RANGE | MT_FLAGS_USE_RCU,
++	};
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(flags); i++) {
++		MA_STATE(mas, mt, 0, 0);
++		void *v0 = xa_mk_value(0x10);
++		void *v1 = xa_mk_value(0x20);
++		void *v2 = xa_mk_value(0x30);
++
++		mt_init_flags(mt, flags[i]);
++		MT_BUG_ON(mt, mtree_store_range(mt, 0, 0, v0, GFP_KERNEL));
++		MT_BUG_ON(mt, mtree_store_range(mt, 5, 5, v1, GFP_KERNEL));
++		MT_BUG_ON(mt, mtree_store_range(mt, 10, 15, v2, GFP_KERNEL));
++
++		mas_lock(&mas);
++		mas_set(&mas, 0);
++		MT_BUG_ON(mt, mas_walk(&mas) != v0);
++		MT_BUG_ON(mt, mas_prev(&mas, 0) != NULL);
++		MT_BUG_ON(mt, !mas_is_underflow(&mas));
++		MT_BUG_ON(mt, mas_find(&mas, 0) != v0);
++		MT_BUG_ON(mt, mas_find(&mas, 0) != NULL);
++
++		mas_set(&mas, 0);
++		MT_BUG_ON(mt, mas_walk(&mas) != v0);
++		MT_BUG_ON(mt, mas_prev(&mas, 0) != NULL);
++		MT_BUG_ON(mt, !mas_is_underflow(&mas));
++		MT_BUG_ON(mt, mas_next(&mas, 0) != v0);
++		MT_BUG_ON(mt, mas_next(&mas, 0) != NULL);
++		MT_BUG_ON(mt, !mas_is_overflow(&mas));
++
++		mas_set(&mas, 5);
++		MT_BUG_ON(mt, mas_walk(&mas) != v1);
++		MT_BUG_ON(mt, mas_next(&mas, 5) != NULL);
++		MT_BUG_ON(mt, !mas_is_overflow(&mas));
++		MT_BUG_ON(mt, mas_find_rev(&mas, 5) != v1);
++		MT_BUG_ON(mt, mas_find_rev(&mas, 5) != NULL);
++
++		mas_set(&mas, 5);
++		MT_BUG_ON(mt, mas_walk(&mas) != v1);
++		MT_BUG_ON(mt, mas_next(&mas, 5) != NULL);
++		MT_BUG_ON(mt, !mas_is_overflow(&mas));
++		MT_BUG_ON(mt, mas_prev(&mas, 5) != v1);
++		MT_BUG_ON(mt, mas_prev(&mas, 5) != NULL);
++		MT_BUG_ON(mt, !mas_is_underflow(&mas));
++
++		mas_set(&mas, 10);
++		MT_BUG_ON(mt, mas_walk(&mas) != v2);
++		MT_BUG_ON(mt, mas_next(&mas, 12) != NULL);
++		MT_BUG_ON(mt, !mas_is_overflow(&mas));
++		MT_BUG_ON(mt, mas_find_rev(&mas, 12) != v2);
++
++		mas_set(&mas, 10);
++		MT_BUG_ON(mt, mas_walk(&mas) != v2);
++		MT_BUG_ON(mt, mas_prev(&mas, 10) != NULL);
++		MT_BUG_ON(mt, !mas_is_underflow(&mas));
++		MT_BUG_ON(mt, mas_next(&mas, 12) != v2);
++		mas_unlock(&mas);
++
++		mt_validate(mt);
++		if (flags[i] & MT_FLAGS_USE_RCU)
++			rcu_barrier();
++		mtree_destroy(mt);
++	}
++}
++
+ void farmer_tests(void)
  {
- 	bool was_none = mas_is_none(mas);
+ 	struct maple_node *node;
+@@ -36708,6 +36778,7 @@ void farmer_tests(void)
+ 	mtree_destroy(&tree);
  
--	if (unlikely(mas->last >= max)) {
-+	/* Callers must not pass an error state (mas_is_err()). */
-+	if (unlikely(mas->status != ma_underflow && mas->last >= max)) {
- 		mas->status = ma_overflow;
- 		return true;
- 	}
-@@ -5216,13 +5217,23 @@ static bool mas_next_setup(struct ma_state *mas, unsigned long max,
- 	case ma_overflow:
- 		/* Overflowed before, but the max changed */
- 		mas_may_activate(mas);
-+		if (mas_is_start(mas))
-+			mas_walk(mas);
- 		break;
- 	case ma_underflow:
- 		/* The user expects the mas to be one before where it is */
-+		if (unlikely(mas->index > max)) {
-+			mas->status = ma_overflow;
-+			return true;
-+		}
- 		mas_may_activate(mas);
- 		*entry = mas_walk(mas);
- 		if (*entry)
- 			return true;
-+		if (unlikely(mas->last >= max)) {
-+			mas->status = ma_overflow;
-+			return true;
-+		}
- 		break;
- 	case ma_root:
- 		break;
-@@ -5341,7 +5352,8 @@ static inline void mas_rev_root_ptr(struct ma_state *mas, unsigned long min,
+ 	check_full_root_erase(&tree);
++	check_underflow_overflow_single_index(&tree);
  
- static bool mas_prev_setup(struct ma_state *mas, unsigned long min, void **entry)
- {
--	if (unlikely(mas->index <= min)) {
-+	/* Callers must not pass an error state (mas_is_err()). */
-+	if (unlikely(mas->status != ma_overflow && mas->index <= min)) {
- 		mas->status = ma_underflow;
- 		return true;
- 	}
-@@ -5362,10 +5374,18 @@ static bool mas_prev_setup(struct ma_state *mas, unsigned long min, void **entry
- 		break;
- 	case ma_overflow:
- 		/* User expects mas to be one after where it is */
-+		if (unlikely(mas->last < min)) {
-+			mas->status = ma_underflow;
-+			return true;
-+		}
- 		mas_may_activate(mas);
- 		*entry = mas_walk(mas);
- 		if (*entry)
- 			return true;
-+		if (unlikely(mas->index <= min)) {
-+			mas->status = ma_underflow;
-+			return true;
-+		}
- 		break;
- 	case ma_root:
- 		break;
-@@ -5519,7 +5539,7 @@ static __always_inline bool mas_find_setup(struct ma_state *mas, unsigned long m
- 		break;
- 	case ma_underflow:
- 		/* mas is pointing at entry before unable to go lower */
--		if (unlikely(mas->index >= max)) {
-+		if (unlikely(mas->index > max)) {
- 			mas->status = ma_overflow;
- 			return true;
- 		}
-@@ -5660,18 +5680,23 @@ static bool mas_find_rev_setup(struct ma_state *mas, unsigned long min,
- 		mas->status = ma_start;
- 		break;
- 	case ma_overflow: /* user expects the mas to be one after where it is */
--		if (unlikely(mas->index <= min)) {
-+		if (unlikely(mas->last < min)) {
- 			mas->status = ma_underflow;
- 			return true;
- 		}
- 
--		mas->status = ma_active;
-+		mas_may_activate(mas);
-+		*entry = mas_walk(mas);
-+		if (*entry)
-+			return true;
- 		break;
- 	case ma_underflow: /* user expects the mas to be one before where it is */
- 		if (unlikely(mas->index <= min))
- 			return true;
- 
--		mas->status = ma_active;
-+		mas_may_activate(mas);
-+		if (mas_is_start(mas))
-+			mas_walk(mas);
- 		break;
- 	case ma_root:
- 		break;
+ 	if (!MAPLE_32BIT) {
+ 		mt_init_flags(&tree, MT_FLAGS_ALLOC_RANGE);
 -- 
 2.47.3
 
