@@ -1,101 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A2155606A334
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 09:30:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 225E1606A33A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 09:44:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=a1vMMSGC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMiuYImh
 Received: by kanga.kvack.org (Postfix)
-	id 8E0916B05B2; Wed, 23 Dec 2026 04:30:36 -0500 (EST)
+	id 7049B6B00EF; Wed, 23 Dec 2026 04:44:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 891B96B05B3; Wed, 23 Dec 2026 04:30:36 -0500 (EST)
+	id 6B52F6B05B0; Wed, 23 Dec 2026 04:44:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7A7946B05B4; Wed, 23 Dec 2026 04:30:36 -0500 (EST)
+	id 5CA906B05B2; Wed, 23 Dec 2026 04:44:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 4608F6B05B2
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 04:30:36 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 88E8B8065B
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:30:35 +0000 (UTC)
-X-FDA: 85574727630.29.2E5BC04
-Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
-	by imf14.hostedemail.com (Postfix) with ESMTP id E719A100016
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:30:31 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=a1vMMSGC;
-	spf=pass (imf14.hostedemail.com: domain of ruanjinjie@huawei.com designates 113.46.200.223 as permitted sender) smtp.mailfrom=ruanjinjie@huawei.com;
-	dmarc=pass (policy=quarantine) header.from=huawei.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 37D616B00EF
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 04:44:13 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 03A9D120647
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:44:10 +0000 (UTC)
+X-FDA: 85574761902.08.5EA91F8
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 0A034140015
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:44:08 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NMiuYImh;
+	spf=pass (imf09.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798018233;
-	b=QkuHaY5z/eGaiPKms6ic2spOxQM1XXTER6oELDCBnn2j4RZ+wfg3X9zHrYsQ8PYmhgTFM6
-	p7vdU4gWsYnrs0HEOJnxpYqVpbR9/7NfSsvA+AH6jCPlLwUKyCEoXJn2AIF75FNJbd+eTY
-	6FoU8Y/RcrEOE247YGV0KYSkTNIpA88=
+	t=1798019049;
+	b=A8atNJtdQfFY8RlHfXYrpHKv9wnQeYnSU3SrjiGrreVzOzWqZigWxAV95e5LF0mhwNyFF2
+	NsbewbJoSJNgbQ42KIxtDGMQ46aDmz6ZeLHNgWoNRLLCJ657tjnlwJ1ouRf20mnV6zmuRO
+	ljS5hOJd5UGlRY/hb0zukQTw0EMixPM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798018233;
+	s=arc-20220608; t=1798019049;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=kxyN/CWezhdBvwMU4tqgolt3DyZNdNWIKBTUtDAPlEs=;
-	b=0OTD+PA/806mQHlbwCepN3HbrK1Hxzieiw/eSfCdo27bfanYRv8pH9hZ1ZzfyITs8bAs04
-	RHJPY5pHE059KP1JzqpvwTiWHjTrtTGbTIaaQd3kJpQNAbXqinGcyRcp26n0UGmV09w5q0
-	+8OnPXLAQ/U06zXetB1Hxcv4d5UXF54=
+	bh=x2Z/8snw51iqYJsoUnG6Lf//e6OUt0XF3C6p4DeAQ7o=;
+	b=JGZBHlKWC7f3JP8IgT1poCJnzIqtoqwDJJ66IevwxzbqBiOot8xJXm7GqKhpfbu2TTc0C+
+	zTVnFhdqmYTKP+Nx0J7qfHhroJ3cjP/k5sSSHR05zfzZXomVjyR3eh/mbgpd5GQzAd50ji
+	WUIIv6CeJ/f719XNd998Ry9R4BbPy+o=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=a1vMMSGC;
-	spf=pass (imf14.hostedemail.com: domain of ruanjinjie@huawei.com designates 113.46.200.223 as permitted sender) smtp.mailfrom=ruanjinjie@huawei.com;
-	dmarc=pass (policy=quarantine) header.from=huawei.com
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=kxyN/CWezhdBvwMU4tqgolt3DyZNdNWIKBTUtDAPlEs=;
-	b=a1vMMSGC/kZk5pdqw/gKavje4Q/Yqe4B+YPLdIc20gfmyDn5vYqBF7tz/PfFnG++sfyPQGmvU
-	dLab1bWtGr0qM7nCWWD2IrM+Y7ZIgijZnFC4XAjnim4kSL29XjuSIX3Ijj9sKCGWzQH1jcWmPX7
-	ampyu9ojCpzPJBnCgb9y5mQ=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
-	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jvRWb5PnTzmVCr;
-	Wed, 23 Dec 2026 17:28:43 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 5B49A40563;
-	Wed, 23 Dec 2026 17:30:27 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 23 Dec
- 2026 17:30:26 +0800
-Message-ID: <02b4cb2b-940f-46c4-9cb2-d4fafc7b79ab@huawei.com>
-Date: Wed, 23 Dec 2026 17:30:25 +0800
+	imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NMiuYImh;
+	spf=pass (imf09.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 2E1BB43AA8
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:44:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12F9A1F000DD
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:44:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798019048;
+	bh=x2Z/8snw51iqYJsoUnG6Lf//e6OUt0XF3C6p4DeAQ7o=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=NMiuYImhBeTs54HQ+6RaF9qIMDnjK8d+QFM2XBGunIJ9XRfp4O/Cw3gVGsgI2foo2
+	 DoCsrRmXM0tGDHiqVV9L92A9RunrOo4yaaOC2yBIC6smz+r6IQKNBVTLpxbTsw8vHg
+	 fe2ohb2nbc/o+KHZvHhpzCGKLiYg9E+RNivO6I23KDv37gGLtacrtc+T/XJ6QQVcyu
+	 l3BGNQI80qeLSIy+9T7hl5kO8bI8qJx9vS5oFcPZotqa++Z0oZ3AHiz+HenKY2HdWh
+	 LTfT3Xs1EUqtv2U39QcgrndSrSZ7P4UZBzHoyYmsF+VC7+GYph/9Z7fhuunglqrWc7
+	 v6Evhrp7nK+Lg==
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-95157d59e0cso176896885a.2
+        for <linux-mm@kvack.org>; Wed, 23 Dec 2026 01:44:08 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHcOX5Q4k3Asmfm1TlZaJ0m50tLzDK+pV/0uRiW4NLmGLU7kkkHazxc0gK1ws9VU68ODlZ8ulkcCQ==@kvack.org
+X-Gm-Message-State: AB4q+uGGlU2Dbciv6V/wgz2rSqwHWv1vjhxw5Ceg8K74nv+wZP/QEnCr
+	1yTUY+A0oTYgccIuUtikOyoNYMYijamCJ1RdZ79y/EzQP9vp7A3QFLwiMcDis3xODIhrkwJg3Dz
+	/NvayxwTQIyktBCAhNZmb7RF/6e03nlI=
+X-Received: by 2002:a05:620a:410f:b0:94a:cd97:52d4 with SMTP id
+ af79cd13be357-9562b2686afmr838708285a.20.1798019047380; Wed, 23 Dec 2026
+ 01:44:07 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH -next 2/2] mm: move multi-gen LRU implementation to
- mm/lru_gen.c
-To: Qi Zheng <qi.zheng@linux.dev>, <akpm@linux-foundation.org>,
-	<hannes@cmpxchg.org>, <mhocko@kernel.org>, <shakeel.butt@linux.dev>,
-	<kasong@tencent.com>, <baohua@kernel.org>, <axelrasmussen@google.com>,
-	<baoquan.he@linux.dev>, <baolin.wang@linux.alibaba.com>,
-	<linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>
-References: <20261223085442.2106710-1-ruanjinjie@huawei.com>
- <20261223085442.2106710-3-ruanjinjie@huawei.com>
- <8630ba2b-0b0a-4f67-a653-a8866582ea25@linux.dev>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <8630ba2b-0b0a-4f67-a653-a8866582ea25@linux.dev>
+References: <20261223085442.2106710-1-ruanjinjie@huawei.com> <20261223085442.2106710-3-ruanjinjie@huawei.com>
+In-Reply-To: <20261223085442.2106710-3-ruanjinjie@huawei.com>
+From: Barry Song <baohua@kernel.org>
+Date: Wed, 23 Dec 2026 17:43:56 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4yHTNC0RYsHid1sUq7DL=RE=+CsducApHj7qq5Ms00OHw@mail.gmail.com>
+X-Gm-Features: Aa3M54ow7nSyr4Wu1krUc5M_W4pvO-ZG27Ep9mWIVewdbP55JT1g4bw5ZerKGXk
+Message-ID: <CAGsJ_4yHTNC0RYsHid1sUq7DL=RE=+CsducApHj7qq5Ms00OHw@mail.gmail.com>
+Subject: Re: [PATCH -next 2/2] mm: move multi-gen LRU implementation to mm/lru_gen.c
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: akpm@linux-foundation.org, hannes@cmpxchg.org, mhocko@kernel.org, 
+	qi.zheng@linux.dev, shakeel.butt@linux.dev, kasong@tencent.com, 
+	axelrasmussen@google.com, baoquan.he@linux.dev, baolin.wang@linux.alibaba.com, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- kwepemk200008.china.huawei.com (7.202.194.74)
-X-Stat-Signature: p8hwmkc6knziq9eutda6zqpazfsqkpj6
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 0A034140015
 X-Rspam-User:
-X-Rspamd-Queue-Id: E719A100016
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1798018231-869061
-X-HE-Meta: U2FsdGVkX19hPijPXDug6TYpMOGeN30KbzFmLLUb2eCsBY1x417qC0uz06duJycUeInICyzBvTNCrsoL9vHn8nfjUzqs1XKJRWqr6WkFd9HpJc76AQpd4zexLgHqqeuzVapY3SGAEs0Fh5RHR9FDz7+kznOjCn7tpQ7FHiI/IkczWxfhSbhhVm+QCzQm3eFGfFtl1kSwvY++tqX4bZBg5COQI9Vs2VNrMhQx7rbTLYmd90zRBrjZQl2h+KuQTsOIK7TRN/HO+uWbLxeCjjBd+mzR8+vkJx/u78lbaeXzVx78sgVKfPJ3TUM2Oj7eRHK4g986babmnccM1UVQuM/sMH+yRFFbaHNqWUe3dbC2aXzH3jrEQC1Ef50Phq+9LqXtgJ45DV2v9IlQbStmEj+N4qMDGpTQClMPLoRAcycWdDxZIaaWiOs/os31SlKkWlUj6qQmOYxDCA5ovoQp1iHNudamOzPJ5802F7nNBLDStIcbTMW2K+VXO5DXu4NYa5cEvwmB+3mT7bxIS0ZukL/0eVgyAhMRRAkCxwG9aa0cQQTdkoXlfaXDRbAT/VN8JucRtVVe+grFtXXv8uBqA4aQnmlVB/WnD7kuSvft9eZsDblusIAHjGtYiKABaVXDvkDWdtJZlfM2BKRwIT8PAWDBZS4qmRUgzWfMYdV7788vQ78hfwtgQlyqtYtUK/Nnyyf13GcPVsDDcxvqnC7dZMEogT4hlZqk9wUqtuGxgPDvUPAX2AAYncFnzFBoCX1G1lx0TftaklPRHrevAhFR8Zlqyhs62/61OIQUF03BsZKtZu4H0i8zSB1vB9FOls8pvKVBr9tWmHiopDzbMX3kM7bUo3HNeIyenkp0poDB+aRCrEm7E750mOzi97tasLNLndcwqz9iPxdfObN5MhVYnsGuQGX0lXDqU6jJeNHsz8QBxvClj2kWWWKnpdjsNhohPUkkp5tu12oe2/CMsgjf5J+
- UtMPMu9n
- XXK9Wfi8dpIjLL5YYsWs0iUQxQyY6EjwVUDVXBCrsFxdALgicgd1zfx7jRNxODjJHHz0GjIfa+ufIe0gctAy6Pq9iQw5dvcpxhA10gfXg1bHl+ePyhoieCpllJ3sA0JKVfJD7lU0g97URLQXwqjkemh7QktX6bO3ieOKBYeTna6C8k6t145Yp3n4weOWviACMFS3cxcouirN6QGj4TX2pdWwZ4YrEjGq97CwrJJTlNTC+f4c8zc3nW85YokG3HCUcLWNAr5uywFV4X3JlpTuUnOn4gHt96UBln5D6YzZqx2B8LaV065Oybm7tyUKQEtx8jqhH/EIwLjOYQtbdIWaLdYCwyb0fFnt9o9V1nr5281E5PPJoH8DAp1xT1TYb4QTINJbE0gGXyXcJeDUxjtz2N3F8GHMBUbbibuTp8h0FWQkcKUe15G3HByOladISInglINm2ABPUa+n3d0MAmsYNNSjGErk2YDoP6YZPUuRHJh4UZzzrirLSqttTgI622QXeZTO4DUcKLwh4ZEDo7bi8PQLs7eNKrjNzwaP/
+X-Stat-Signature: kmugeznqipag8686hdbog1affbbgum7i
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798019048-233451
+X-HE-Meta: U2FsdGVkX1+8pJ6ZH+u+m96eN864Cc6ZWyPXu8F1TZ8kkfW4Jtfx7K05TJX615HWG80iUbpHjbnn200muUojrMSjLhoirmg8DJq9lY2s5VuYNts9hLFgWlEnX1QxVhvx4P+WcoxqVMpLzh30G6UaiiBH/eHkII8HSCCmmqoFY/93wafuCm43UDpKqECHDU5KWNfZmzLFhc22qjCzOffNeD1R1XbzEvetPCyhnQoIYvpovSYTYgv4vWil/siDfAvaEmEdGBcJzoCjbZDDqWPeOlGHNa8aihbnfoeX3067BuiutiIN6+XRjUj5ur8l3l4cTiXySE0gh9QTOgFuBj7DLQEmBzvNkoBjhRtCDlAbocSd1k62jAZQDrF9HZBdBSH8vhxSNQ4P8l0MMFRVnkXth6PhjAN9/u5iBaUi7CAHtocZ7J6Ymk+7LHcnTdajYbeZWSCCMhCEeYOwEhVddd3/XSDnKv3Efj6rMHK/N6Ybr2KRlvxdWbgJQCqhwXT5SkpWDaOJicj8RilHKoL3MldwGIa/Rvm6MW8FkJ8kTXodhr3aDO+loRFc3DnCbbQLoavLgXwb6PpJIWNjLnGRsTdkIhDeEqmxYSqls2Ak+izuPao9/DMYy2oIWl+LjE3/pR1Klrq+PxfiPJCHHNLRZl9e9ITsNQz7/yy97e+WZS31oCFzi3+BwyuTZ0Dw/zkOn7D3bqMm5KJKT4MZfp3kqVlnrrXvREsT6xJnaoBjzji7Og+JlJj60A0Pxn/8w/MpyTqsVaXLeYp38/mTu8zU/Y+kUyRK3tg/8IkVzMJBLVYzkfDLRMMf4F3YBZau65W5ra7D2bei5QIDwR6PAcIvOdXqnTfqIyLV+sTGpIsKizo7TPp2ObWKqjFBzgxO/fQ8regXXa1Sl6AJnHTSEvzbhbh4TP937Q3rkG32pa0KoHm2n2iwTmAurtYC10k1O7UArVk8b/RPfcd5vrKEjzJMu+F
+ C89NIEaX
+ TJLvWPtmMhCyRycXfZBVbdsg/k6AFjG3ZM4x4xrIacZecJbHwVeIpR8T5BbyloqJapCbYfcgqTPMm8gS5euosHoopYqXYDs7PDuwAP+mfRryzcd1TLHsn3t6ks8cV1vd5c3Ep898a4pw65jY/PyPGnbqb3GL53/qmCX3tnGqZwVBALu+lfS9aQE6dvsTJEdQlw7DMRffM+tnJSG6mvP5rfiOKeCUMWEpvZgaVbSp85VbYOkQRXPZmxnYVN2xQhsjCJj4lhDwR+Fix2UbxPrNpro9RJK8luO4GWBQCLOjZWXo0cH6t273ul3vdFZf2XJNzMo/Rf5FcNZAqfmoI1XVJCIcTtx8elkN9ezSyW/o5E7yCqD+N7zRM6NqqWh4BhoodGGnaHgCd++D7g/gvnr1rWu/xBhoPGk03TBnmc1wZagRhq+XgGztr3OtZVlQ4TFOQ9dwoV82bCUDCX/JUX4J1JfU2GhBJydAWkDXLOEHP9t1CuSOjlXemvcalgkYPEKM9mcwXu7cCJ4SdTwX7Iyl9JokfRGxIImdSMCMIJa9pERzieUHyyRiHxCEg6K0aY0KZiRn/OCIb4va5a4I=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,41 +107,85 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Qi Zheng,
+On Wed, Dec 23, 2026 at 4:54=E2=80=AFPM Jinjie Ruan <ruanjinjie@huawei.com>=
+ wrote:
 
-在 2026/12/23 17:18, Qi Zheng 写道:
-> Hi Jinjie,
-> 
-> On 12/23/26 4:54 PM, Jinjie Ruan wrote:
->> mm/vmscan.c has grown past 8500 lines, with roughly 3500 of those
->> lines being the entire multi-gen LRU (MGLRU) implementation wrapped
->> in a single #ifdef CONFIG_LRU_GEN block. This makes the classic
->> active/inactive LRU reclaim path harder to read and forces anyone
->> changing MGLRU to navigate a very large file.
->>
->> Move the MGLRU implementation, along with the referenced-count
->> feedback helpers, into its own mm/lru_gen.c, built when
->> CONFIG_LRU_GEN is enabled.
->>
->> No functional change intended: the code is moved verbatim apart from
->> removing the enclosing #ifdef and keeping the entry points called
->> from vmscan.c non-static.
->>
-> 
-> No objection to the change itself.
-> 
-> But the `MEMORY MANAGEMENT - MGLRU (MULTI-GEN LRU)` entry in MAINTAINERS
-> should also be updated.
+[...]
+> --- /dev/null
+> +++ b/mm/lru_gen.c
+> @@ -0,0 +1,3818 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Multi-gen LRU (MGLRU) implementation.
+> + */
+> +
+> +#include <linux/mm.h>
+> +#include <linux/sched/mm.h>
+> +#include <linux/module.h>
+> +#include <linux/gfp.h>
+> +#include <linux/kernel_stat.h>
+> +#include <linux/swap.h>
+> +#include <linux/pagemap.h>
+> +#include <linux/init.h>
+> +#include <linux/highmem.h>
+> +#include <linux/vmpressure.h>
+> +#include <linux/vmstat.h>
+> +#include <linux/file.h>
+> +#include <linux/writeback.h>
+> +#include <linux/blk_plug.h>
+> +#include <linux/buffer_head.h>
+> +#include <linux/mm_inline.h>
+> +#include <linux/backing-dev.h>
+> +#include <linux/rmap.h>
+> +#include <linux/topology.h>
+> +#include <linux/cpu.h>
+> +#include <linux/cpuset.h>
+> +#include <linux/compaction.h>
+> +#include <linux/notifier.h>
+> +#include <linux/delay.h>
+> +#include <linux/kthread.h>
+> +#include <linux/freezer.h>
+> +#include <linux/memcontrol.h>
+> +#include <linux/migrate.h>
+> +#include <linux/delayacct.h>
+> +#include <linux/sysctl.h>
+> +#include <linux/memory-tiers.h>
+> +#include <linux/oom.h>
+> +#include <linux/folio_batch.h>
+> +#include <linux/prefetch.h>
+> +#include <linux/printk.h>
+> +#include <linux/dax.h>
+> +#include <linux/psi.h>
+> +#include <linux/pagewalk.h>
+> +#include <linux/shmem_fs.h>
+> +#include <linux/ctype.h>
+> +#include <linux/debugfs.h>
+> +#include <linux/khugepaged.h>
+> +#include <linux/rculist_nulls.h>
+> +#include <linux/random.h>
+> +#include <linux/mmu_notifier.h>
+> +#include <linux/parser.h>
+> +#include <linux/swap_ops.h>
+> +
+> +#include <asm/tlbflush.h>
+> +#include <asm/div64.h>
+> +
+> +#include <linux/swapops.h>
+> +#include <linux/sched/sysctl.h>
+> +
+> +#include "internal.h"
+> +#include "memory-failure.h"
+> +#include "page_alloc.h"
+> +#include "swap.h"
+> +#include "vmscan.h"
+> +#include "trace_vmscan.h"
 
-Thanks for the review.
+It looks like the entire list of includes has simply been copied from
+vmscan.c. Do we really need all of them in lru_gen.c?
 
-We should really update the MAINTAINERS file.
+Could you please clean up the unnecessary includes in both
+lru_gen.c and vmscan.c as part of the split?
 
 Thanks,
-Jinjie
-
-> 
-> Thanks,
-> Qi
-
+Barry
 
