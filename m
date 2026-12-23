@@ -1,56 +1,56 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 18700606A33A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 11:56:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B39BC606A339
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 11:57:02 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id CCC3C6B05B8; Wed, 23 Dec 2026 06:56:47 -0500 (EST)
+	id 23DB66B05BC; Wed, 23 Dec 2026 06:56:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C7DC66B05B9; Wed, 23 Dec 2026 06:56:47 -0500 (EST)
+	id 1C4F76B05BB; Wed, 23 Dec 2026 06:56:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B63266B05B9; Wed, 23 Dec 2026 06:56:47 -0500 (EST)
+	id 01A136B05BE; Wed, 23 Dec 2026 06:56:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 9235F6B05B5
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 753026B05B3
 	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 06:56:47 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 15C6EA06FA
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 11:56:47 +0000 (UTC)
-X-FDA: 85575096054.09.1215A97
-Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 9BB124000F
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 11:56:42 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id E8BE31206C8
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 11:56:46 +0000 (UTC)
+X-FDA: 85575096012.30.096BE17
+Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 98EF610001A
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 11:56:44 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
 	dkim=none;
-	spf=pass (imf11.hostedemail.com: domain of yebin@huaweicloud.com designates 124.71.94.104 as permitted sender) smtp.mailfrom=yebin@huaweicloud.com;
+	spf=pass (imf14.hostedemail.com: domain of yebin@huaweicloud.com designates 124.71.93.112 as permitted sender) smtp.mailfrom=yebin@huaweicloud.com;
 	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
 	t=1798027005;
-	b=uSbDQ6iduHi/Bh19t5eVFQOV7I93iKSBMJJtZerOVcKGquGMPqPQ4q+jKgKnMU2K2SHjka
-	C23ISlJiwTECUJfYdpTEtkZBZezU+UEOl93bdOo7/KsZ6aPc9VOvYCo3vELI0n7J/oiIYx
-	tnSSvlaFD+bVkSUmGd9xc0f9wn31HjI=
+	b=nNtOzmnyKDhjnNb8Adr73Nc5xPnxw8ThrShSpDF4R/LB+eoXaAtc+WrpA9xh6i637B1fEL
+	aNuCzFxNMTENPk5aGDD+yMukOWUusxbDfHjMw9CSBtocIjNNXArqPcsINnkQIggRn5zxeU
+	d8rfGAPoQSogeQBBdQHOl0bH97t/aNE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1798027005;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=7ZGBPD4iRKWNz+I+4R0yxFLnfdAMt/ikqdfPJyPsTRA=;
-	b=53DVzlp+T9y0bwIhoeDf+u93jn7TcNhcyYzZpfZtmCd0SJWgBoo803SpjVpSBqwf6PkARI
-	GwEz6Jp06v/3v13uufm0ilVz9FPci4q7O2c3ulk0s49U6GaPaqeO15BXyZn68UNorflnnJ
-	ITpw77ighz79dzYgjLOKfFXtnlRUmko=
+	bh=sHvQFYCpm10UMJLUhaQ5TZLvy9zP/CXSpP/Eiho7vjI=;
+	b=ZRATh8uIwHS30HDxZLju/xbNBeqBeN4UmU1UqFupT0xkNbjXuPJEGmg/OYiwkU9qD0Hfr9
+	cckuu2uKOoStTJ5L1iUtrocFy9o6VRXF2EB1DwcRqrZ5tzRBaYwAMJ5tjuj8/nEJzZTfVZ
+	XcS6L5P57eU4gLVzu73JOMwgZCiPLFI=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
+	imf14.hostedemail.com;
 	dkim=none;
-	spf=pass (imf11.hostedemail.com: domain of yebin@huaweicloud.com designates 124.71.94.104 as permitted sender) smtp.mailfrom=yebin@huaweicloud.com;
+	spf=pass (imf14.hostedemail.com: domain of yebin@huaweicloud.com designates 124.71.93.112 as permitted sender) smtp.mailfrom=yebin@huaweicloud.com;
 	dmarc=none
-Received: from mail.maildlp.com (unknown [172.19.163.177])
-	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jvVnF0kWxz1rrjF
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 19:55:45 +0800 (CST)
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jvVnD6JG0z20Hs
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 19:55:44 +0800 (CST)
 Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id DF21E409FE
+	by mail.maildlp.com (Postfix) with ESMTP id EED184056E
 	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 19:56:38 +0800 (CST)
 Received: from huaweicloud.com (unknown [10.50.87.132])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpX2titrxW_TCA--.10773S7;
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpX2titrxW_TCA--.10773S8;
 	Wed, 23 Dec 2026 19:56:38 +0800 (CST)
 From: Ye Bin <yebin@huaweicloud.com>
 To: Jan Kara <jack@suse.cz>,
@@ -77,46 +77,46 @@ Cc: linux-ext4@vger.kernel.org,
 	Andrew Morton <akpm@linux-foundation.org>,
 	Christoph Hellwig <hch@infradead.org>,
 	Al Viro <viro@zeniv.linux.org.uk>
-Subject: [PATCH v4 03/12] ext4: use read-only dquot lookup in ext4_statfs_project()
-Date: Wed, 23 Dec 2026 19:56:27 +0800
-Message-Id: <20261223115636.275396-4-yebin@huaweicloud.com>
+Subject: [PATCH v4 04/12] f2fs: use read-only dquot lookup in f2fs_statfs_project()
+Date: Wed, 23 Dec 2026 19:56:28 +0800
+Message-Id: <20261223115636.275396-5-yebin@huaweicloud.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261223115636.275396-1-yebin@huaweicloud.com>
 References: <20261223115636.275396-1-yebin@huaweicloud.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgDnzpX2titrxW_TCA--.10773S7
-X-Coremail-Antispam: 1UD129KBjvJXoW7ur4ruw1rtw18Zw17Zr4UCFg_yoW8GF1Dp3
-	ykCF4fGF95ur1xuw4xGan7XryDKw4xWF9rWrWF9w18XFy7X34furyUta4YvFW8XrWfWrnY
-	qF4UtryYy3yfK3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUP2b4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUWw
-	A2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
-	w2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
-	W8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMc
-	Ij6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_
-	Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI
-	0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG
-	67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5MI
-	IYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E
-	14v26F4j6r4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr
-	0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8Ru
-	WJUUUUU==
+X-CM-TRANSID:cCh0CgDnzpX2titrxW_TCA--.10773S8
+X-Coremail-Antispam: 1UD129KBjvdXoWrZr17Gw1UKryrCry5tF13urg_yoWkZrcE9w
+	4S9FW093yfAF1Sgw47Kr4UX392gw4SvF1DWr1ayF15Jr4YqFWfXF4qq3sxWr15WFW5J398
+	GwnFqFW0gFy8WjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbgxYFVCjjxCrM7AC8VAFwI0_Wr0E3s1l1xkIjI8I6I8E6xAIw20E
+	Y4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l82xGYIkIc2x26280x7IE14v26r126s
+	0DM28IrcIa0xkI8VCY1x0267AKxVW5JVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xG
+	Y2AK021l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14
+	v26r4UJVWxJr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAF
+	wI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2
+	WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkE
+	bVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7
+	AKxVW8ZVWrXwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02
+	F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_Wr
+	ylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr1j6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI
+	0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x
+	07j7GYLUUUUU=
 X-CM-SenderInfo: p1hex046kxt4xhlfz01xgou0bp/
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9BB124000F
-X-Rspamd-Server: rspam03
-X-Stat-Signature: etx9b56qhf67w947p8hwgytiznqnz4jn
 X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798027002-214385
-X-HE-Meta: U2FsdGVkX19ehD5+newwjpm4LPZGIJFEtGCoRyGWwbp68w9Jbae/HqL8NEZ2VCWxXoezZxzryg7qM7J+ZCtjTCYID5lOnPUXjrB9KZk7VMtipbqYRTy3/zOApPMit9JdP4+Qqu4GV77Pz9Lrw9rSAh2Bo68a3P1T9ufKMG+VRokO6nIppJ9f671+hLGaolOnLz5RRgSDESbhnFupqOSkE28nvhYAgeWBV8di1oYhYJGAvqUQDM8MYeCo52eV1YxN8J/1xtbF8yd7Zz3YGXRdM51+dc4ejQKuUidu/cXMnfIlNVZZ7mIulvw/9TQBfdwVVbqP5TsmiUmVuFe3qAq7vemeOV3Ja9GZMQnNqwJzcO2SWqcqbkWObvznrZkZ3yE0olQ7HzzNJKraUlW9+zfcLEyJ7i4CuIWbnZhjPljIyOpPxbL2BM25x0Oaf5+yqHQ+BU4U0D9TmXjTI+7VmfXbhESbExfipw09t/KTU9YnRq1cWLT8xuyxwn3Om+c5gOuej5ghun1jkiCVsvc0fpGU8eW82gY7rmU7ngifb/A5+sQpJaod1LFFeNhcD8DB23lKHQdwUdiTKb7emHQRI99bhsfO7mx1hO3avV8YBE0Rzyouf/LHLAtg5924iKt1BylyU0eAr+ylJ93kwXI2NdZt8bCqm3m3LHJDXvfxXbU0Fycq2J3PLCQSqdcxi4LsdY/MlHg6zFqwiZeQBk7UyI+GdpGsNa/R+Ohr8hJOIndoJrIRf2w7Ca2Wn6v/ibGo0n37707mhNdnD5drMMq8ztnY7+qhY5Un8JFp51RaZrX+iJXI0gB0s0fRLzRd3A8I6zbdzKw+xlDXu1/JOPXjZads/0URGh9zQlMpNcztxOveFZeBsdL7ov7Ca4P/shEMnqS+NYCeUEKhc6QpfY8VTwZPVLO9vAoAXiRSe4EiCMXEuZRNwRCUgmI3MhY1vz6ysT6HXl5gr/GAvJR08tKcnpQ
- k1pmdDIw
- hEgQHPjSuyH+en00UzTCD03bkFZcK6IFWjnNgIFhw3GfB7fyyLBh5xCoPVjLsXQsROXp7byMEuVycnFVEiXg7OVKq324/2N3p5AdQeIfeGqAzLVF688eGQJfUDb5r/hvudhFysq55YDxoATI+IKeGS/869Yy21ldy4JRmdSdScX3pm02m/Rs/j1NL8Q6ZuN7eEw1NzbwewVMUChzob0xHIP+72Ifx0RCOyMHFuglzvB9LbDUpZdniPsXkp595cQRDgnu0oK2j1bRM/B2mNUi52v1E87MXtgxKCZ8H
+X-Stat-Signature: 1qqczna6tgmkk5q1ugi4ah1zh6nixyuh
+X-Rspamd-Queue-Id: 98EF610001A
+X-HE-Tag: 1798027004-341370
+X-HE-Meta: U2FsdGVkX18o6mh32DAHTiRjd3is980SHVxfSXJ52GlmEB0+vAILntvFdQ7ioTt/S8W4DVAH8s+e+RwyfQM+W7y53fIjgee0qCZ32EbK54U8dl9HvdUk7lktyZQoAKwlYjVyR4JU5tM7chIlVQ5GWYuGFox+ocs4rBzyxLyqhWFdWnbqEjAwIT/8KOkGPdN0xjcKTEuysX12TWHwwF+ozratAYZM7eC6jTF8HFKaPlQBjXrJbOEUP3vwlGPp6VzwwocGKx65QHGIJsDjipmqbWkZnNFRLU0qAIG6/8oMrMhDCt8XPuujepAl9yJed2CpcvjbwDm7u+ieEiduLcAYj4LUVP0Dq05LX9ii4dMVANZwvWRrgG5vwU3azCHimb3KPNkDJo9K6dzg4P9Tg0ySfNdjBPn6qmUzLikOUne3h6VQIgC6CII76hwk++e8tb7BwnJquVb/y3XT9rqflca+IUbcwDrvHwcD2Me6d3umkHdj79bkbUFy4IUkGFEsSxVrgHZO0US2ut1nD60SvlpTRN38TmfuVeT20y9JfVNyRD+bG9pETiuFlqcHwd7pHU++jvH3+dYqIRViGmCu1nGjwx1GYLN7ALfenVFuoAn6afdSBu6HhUcSbmtr1F1+e2u6jaSr5jV+y5Sj210J6eolRUJAGp+cc6b5MinrnfkE5D1WRZ6MXGPhXfkG54TMTpeVlyhZ8LbJNWQSfzvBe1/Fk7BUtb993pVusAcONhjdREjWG5LgM5X1E1mxmIu4whfrO4p2NjBV+lXi2DzoFsHCgDq4YB6c4Tfd/geYdZVDUlh2Ol6AmUjkPEl80fTT45FJo0Bm0eCA/Wf3fUwSZqhhwFzB4LApD95cDz4aY4XTiBFQx4bSxxaAAexxMchi0trpWIJQPX/DFwy6nOvEy0sh4DU/FB7dndvVPlxRx09hSGPkeuR2jRqEvsAIHZgfIKxX6dZU0sZf+ATD9W76vY+
+ Byl+1b0n
+ 3JATLfCY0o5dAOE/GQ5Il3tDjX3FKtfwJsSsb0kyLguzGCr1u3ggbuMRt6osHEpiLBK6H1HCNj+p3xeUOMlgPjilujFuY3/drUaNo9gB5YifHrozT+5lXtmb53worJi4/HiB7BhE89K4k5xaLqb/BHMCKyJRkUwsWaM4wPNjssH+ohI5fUOlLWnDRlVEkGuNaCwRZqZYB3bWTqWDZleduOP4pm1aeHo4ZQcDUBTfD8kPvMq5caQdookvLTy+NkXiQTAVPoVWk3DIYyzepFHC2mh2+U1xFCG85JvvT
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,27 +127,23 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ye Bin <yebin10@huawei.com>
 
-ext4_statfs() can be reached from ustat(2), which holds s_umount for
-reading.  Instantiating a not-yet-cached project dquot through
-ext4_statfs_project() starts a transaction and deadlocks with
-thaw_super(), which needs s_umount for writing.
+Like ext4, f2fs_statfs() can be reached from ustat(2) with s_umount held
+for reading.  Instantiating a not-yet-cached project dquot via dqget()
+writes to the quota file and can deadlock with thaw_super().
 
-Make statfs a truly read-only operation: use dqget_readonly(), which reads
-the dquot from the quota file but never instantiates it on disk.  This
-removes the deadlock; the reported limits come either from the quota file
-or from an already active cached dquot, so the result may still reflect
-in-memory changes of an active dquot.
+Use dqget_readonly() so statfs never instantiates dquots on disk and reads
+limits either from the quota file or from an already active cached dquot.
 
 Signed-off-by: Ye Bin <yebin10@huawei.com>
 ---
- fs/ext4/super.c | 7 ++++++-
+ fs/f2fs/super.c | 7 ++++++-
  1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index 8f2046ba1514..e639e51e28df 100644
---- a/fs/ext4/super.c
-+++ b/fs/ext4/super.c
-@@ -7063,7 +7063,12 @@ static int ext4_statfs_project(struct super_block *sb,
+diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
+index c7eb784b9656..f3e2088d8e17 100644
+--- a/fs/f2fs/super.c
++++ b/fs/f2fs/super.c
+@@ -2229,7 +2229,12 @@ static int f2fs_statfs_project(struct super_block *sb,
  	u64 curblock;
  
  	qid = make_kqid_projid(projid);
