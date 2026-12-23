@@ -1,78 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2A1C5606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 06:28:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5E1BD606A337
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 06:29:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Un1BfGZc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdJsz+o1
 Received: by kanga.kvack.org (Postfix)
-	id 180EE6B05B2; Wed, 23 Dec 2026 01:28:33 -0500 (EST)
+	id 552A16B05B4; Wed, 23 Dec 2026 01:29:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 10AA76B05B3; Wed, 23 Dec 2026 01:28:33 -0500 (EST)
+	id 4DB526B05B6; Wed, 23 Dec 2026 01:29:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F148F6B05B4; Wed, 23 Dec 2026 01:28:32 -0500 (EST)
+	id 37C836B05B7; Wed, 23 Dec 2026 01:29:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C21456B05B2
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 01:28:32 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 27EAB1A060A
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 06:28:32 +0000 (UTC)
-X-FDA: 85574268864.08.385F905
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id E72106B05B4
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 01:29:04 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 46E82121900
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 06:29:04 +0000 (UTC)
+X-FDA: 85574270208.16.33F0B03
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 68DA44000A
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 06:28:30 +0000 (UTC)
+	by imf04.hostedemail.com (Postfix) with ESMTP id 83BE340007
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 06:29:02 +0000 (UTC)
 Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Un1BfGZc;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UdJsz+o1;
+	spf=pass (imf04.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798007310;
-	b=YB5l4asr8+6CII+5sErQ1sg8RXhsyaGs9EvdXZxjFwYsnfw3B+KwWSg6/f7mvMEF8AILSk
-	tdGECumIruHEm0yVhD5Auz8H/AC4JE2pRO5HnATGt1KRX5grP5UbRGljJFOke8YSbN4d29
-	gNstwAan1VUxDmgk8Rx2w8gtm7Traic=
+	t=1798007342;
+	b=x2wgGktuItdRDcdsh4Vru5dng1dqbatSuSxR9b7he3Ff0/JaH9cKHUcSu3kNmvEoEW5VY3
+	FPWPEONJLkNPEvCNawsI0uApxpvOTl/JQ12K2Jms2fCWDy22+8SHWXa+PrXdBSgrArOwV2
+	zGmt8yFJ08Eo6J9NnhMyp4tSfi0tBus=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798007310;
+	s=arc-20220608; t=1798007342;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=cQyLOPeE0LHtAa6ZspGa67aKRoRvsOKK4qGS8BiFn6U=;
-	b=jx5Y8QoB9bMkWeC6MZvAxAhvrSkCNaRxN+J7rLrtKfaXg8Y+1iIq5NeMfa8HdS9U8fS9pR
-	XRXuTWOzeDTGoC/0I3rkcDINkEiLC5CdYK+I25JJZjarpf23a2YDbCwaoTLvXcv6m8HEcZ
-	f/nDBEZx6xuXyoto4vMmr0atCSjANYM=
+	bh=8vp5vvlhVW8qSNSDp/BR0vKcL2X3i5wWrvPJZRl4H/g=;
+	b=0q1DsbJI51tCSuWO6HXVAOg5D4i1pIJUyrxpvJkSBMFAgZabEdfA/OY89sc2CPFydUj0H3
+	BCo23aW1VXcJZbC5SZrReRjPJdoY6YQIM7YPB8Oio7YH3oVZ41YT9xA3qkWNYwUtYDFnBS
+	0kduUB2+71jpXULjBul03+C4bb0xtWo=
 ARC-Authentication-Results: i=1;
 	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Un1BfGZc;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UdJsz+o1;
+	spf=pass (imf04.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E32A46111A;
-	Wed, 23 Dec 2026 06:28:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C425E1F000D9;
-	Wed, 23 Dec 2026 06:28:26 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 138E26111A;
+	Wed, 23 Dec 2026 06:29:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 359091F000D9;
+	Wed, 23 Dec 2026 06:28:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798007309;
-	bh=cQyLOPeE0LHtAa6ZspGa67aKRoRvsOKK4qGS8BiFn6U=;
+	s=k20260515; t=1798007341;
+	bh=8vp5vvlhVW8qSNSDp/BR0vKcL2X3i5wWrvPJZRl4H/g=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Un1BfGZcNTwRbFqet/jUxHKiLsKqJbextJaro7Dimvrjmqvx/VXY78nOB03PqqtbV
-	 Cs93AAiKZHXw+Mqz3jFAJTgCpNgGv4wi4AJvA7YUYhKdKGbBOCePI7V4SdpOBtr6Yb
-	 VQZTdaXmzsEez7XFp/2uyqBEe+e/takgIzEvVczcFT7+S6BBkJYCDrCXs7TCGcFHio
-	 H+EdQ5Z5RjqTzBZZ5lcQti3CL5SMj/q06BZe1Qn34PWo2beUoajYXk2mr1mtR0r5YO
-	 k0lGHNW4Cpfo9q27RtItY7lQkwB++TFRfbX4rrftyuv7HQ/7zEsXqN+ZO/F+TNI/Qb
-	 vLe1JQ3jgwx5Q==
-Message-ID: <ac466baf-460e-4292-ac33-1965a9b58aa6@kernel.org>
-Date: Wed, 23 Dec 2026 07:28:23 +0100
+	b=UdJsz+o1hr5aUiO/WvFMkcSN40ZAiPucPR2/xRGzRZHCGpIqd/hxaeUMNr5pRMWyJ
+	 4Fm4kbgOsNW4xieeTDeeUGhtTNPEbKeBAxqE0o5t36hwaKlNhhg+PcUzbrPcoDfEPr
+	 nPX+c0b3AEX7Jb9nu0DT9VDviX7q8weIbcLqHYh4OLUCQSvH8x3Ok9wLoqXf1ALzc3
+	 0CS1QSWv4lOY5c3Yx+rNErvsXopvERn2E4JeXNFczzYcGao9SJjQ5ZUsF6aFH8iGE9
+	 kSQAikGx/9By0ggkAEp1ruHrBuOnV4wolbiWOCEJmtOiadYOoNYrP6JpnGqwPcZ2jL
+	 5c2DH6QK3AAUQ==
+Message-ID: <7e0365b2-5403-4fe0-980d-c0fdff798fb3@kernel.org>
+Date: Wed, 23 Dec 2026 07:28:49 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/shmem: avoid false sharing in struct shmem_sb_info
-To: Wangyang Guo <wangyang.guo@intel.com>, Hugh Dickins <hughd@google.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, tim.c.chen@linux.intel.com,
- tianyou.li@intel.com, pan.deng@intel.com
-References: <20261222062535.39013-1-wangyang.guo@intel.com>
+Subject: Re: [PATCH v3] mm/mglru: clear the idle flag on folio accesses
+To: Aveline Noir <jm5905938@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Barry Song <baohua@kernel.org>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Baoquan He <baoquan.he@linux.dev>, Brian Geffon <bgeffon@google.com>,
+ damon@lists.linux.dev, Johannes Weiner <hannes@cmpxchg.org>,
+ "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>,
+ Kairui Song <kasong@tencent.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Lian Wang <lianux.mm@gmail.com>, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, Michal Hocko <mhocko@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Oleksandr Natalenko <oleksandr@natalenko.name>, Qi Zheng
+ <qi.zheng@linux.dev>, Ridong Chen <ridong.chen@linux.dev>,
+ Mike Rapoport <rppt@kernel.org>, Kairui Song <ryncsn@gmail.com>,
+ sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev,
+ Shakeel Butt <shakeel.butt@linux.dev>, SJ Park <sj@kernel.org>,
+ Steven Barrett <steven@liquorix.net>, Suleiman Souhlal
+ <suleiman@google.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Yu Zhao <yuzhao@google.com>
+References: <20261221-mm-mglru-clear-idle-v3-1-536e215b2909@gmail.com>
+ <c72a2803-6123-4a31-a46b-5476dd557073@kernel.org>
+ <CANOyQmF1SE5-JCf+D83=dp+8xhsaG6VVSQ_=o6_Q6jpX3xJUUA@mail.gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -119,21 +136,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261222062535.39013-1-wangyang.guo@intel.com>
+In-Reply-To: <CANOyQmF1SE5-JCf+D83=dp+8xhsaG6VVSQ_=o6_Q6jpX3xJUUA@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: m58s6phz7gx9a8kdshtrtijw87def3ga
+Content-Transfer-Encoding: 8bit
+X-Rspam-User:
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 83BE340007
+X-Stat-Signature: ro7bgbs54u18i1hrb88hs3defwxy7uxm
 X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: 68DA44000A
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1798007310-692208
-X-HE-Meta: U2FsdGVkX1/FOFZ04FHaWRrW8rO6MAAMOOu9BUBdgUeMYKvfM+1ok1GNt/sHDjRPbZBZ9T+Glqv19A9uMj9GJvC/Fj580nbTwbf0T099l5rUyCXG8f7V0KwgpuiWdjy49KboirxQwo1YqZ0oXyivFO/cMkzBwEJOeYEQM7/hfS/kdc26LjNHG/LSUHoIlCvtw8+Y9YavDhnD6gshyyDY5TAEMZdnUHuKBvzIeBf14i+EHe0JLMXu9sxYv6jjyUY2POZ+OUuV+CgRX1J8Gn5bCDg1JIdrbS+FryDNxZ46UMdpLuLfpcpKF3OmMqmyEgrq4eqzxPkLoRD4UJkOGhyZ3y2sv9YGggxCgU3vUGb+0Mk37+MXec4mzvAyPgCZX84txaoAsYlVgID9OMA1QCxKsnzGytwLZXtr41m1K4GFPXCkcBC6j0hKIaBfMa7R7m0ln0DEwnOxPGI7Rg98Am0KwruLMwoZsZOFgigDwyfeNaINlADmP/JTr7Qx9F2rLs0EZKJLICoLafSvQEdxYA3R7PgYJ/Fy+MylvSuv7moFr2aa0Nvh5fnPG8/8Eh3tCdahn2+Yav5O9uCQQvKCyVFObhG7Yt14cQCLt/GaIhhpvhVDFoPG00VcIXT1BLd8DR3VpphwffLRhXAKlrxzGEM97RfdVQdThACThckED73Sad3SCQMH+SWN61hYxmOjj6cT3cCUvro2fd3qX9q3qRvnLD0NgaGp+ez/xYBTpr6AeXU2iILazsemO7Bn1k9+1Q9/+r+b6gEDxkwyRCiJHe1FaLS1yHF8aCcAJ924WMbzJnBI+bn/Nld2mSVkwJTWp+hbjF6nFnUywAqm+IQBy836Zs9ooLvFBEjLnP1RzyZU0/oLx31jZK0I5J0D9Y/qGj4N3WXB88ndZmNC8XnRBuWGTSybGTFdzEjj3xJd+c/8bzVnudy2UpOHAoXwcAxpLA8Zj4Ehr9buFoJQu9Ascct
- YEyDDhCP
- Ulafj+D9ctOJO9FgJkgZdFaOYlCVXVUI8SWa4w+Rv57gCr8Oc04lnVIvI2q3V9CVZOdNjPFSGS+eS0ilc9s5XCqZ0Tmdv2vIgcSJpzq3hFoi3he00vj4lMTtRYEAZfNsmbwIWJnd3aL0y2OnzFs7w/ABNJCYPS4koHgr1LMO6h/a2KLnDcFl2GOgTTWZBSL11dmCqmOg3LBTlC5wURGn6snkidLqZMsKBW/buyaWWrGvP9i9lupbTm3vXoIqsjYOYnnyXbEIea60GOzvJbw5f+IQ+1ZZi07mXn8ZxJf4xRtUgsJ5eCpdvBMhIfkLu9swRS+VU3TlP7HLiFJtsislUKx7skUGUL0lfNBWVhjKdoN2lSIVOCTSMcPmV88TW97yhxQ4yJlO8kkWzgLA+tlhJiYX5nTHoHrcut3Vz9hX1jjVt1AVvAs/YNcnO8KHqtr7LdxBuwbHmoiZQdqwVwis38KTfr+vFtPVBismzrJGhkeC1TzqWcUsmF1VjYohaO0nLlylkP/xeKIPM6ZStmrWmfGHnQmXLmEp4Txuz04T19OR2J3Y=
+X-HE-Tag: 1798007342-407118
+X-HE-Meta: U2FsdGVkX19Zwvd5z0tN2/RS/Su0Eo7YeLvyaHoTLwgx3zYOEGADPxje1nuaDVPQ0rFgnTLZv1lYXkanGLtz5dr3flQsAhaiaZT1YR5PWpYyfnea94jb410rG3mgIB1u9gusNaZF7FCIrLS6oTDo5k2qSBmzzDZLYWo6pZ+z1wBDS0J7mdniZ+splz4cLm+pFenYUmTQIZHzNa37zweNvnjiM6pJOLVO5+CK0Q4jq+/epwyeXU4K1vUEVBOttSPmg/I/8l2mzgdsOa4rEm/vlo7ISMTH6exvfORSe8/yMH1Y+oINYW1A22b4/j/kB/8V9uYHYsQWrvFzVsWm5Ks63NWRSNNAs/9PdOfo67ULhhRW1x9yL+zeuMYW+Qfs5ePpR5oHTLvjc7NbdwYNZb/iQC19GI38jI+fBZfcGNHK6tuRk/PYEiwQ8NHvL6H1ndGKqprvc96csEzjG9qVCLCLgs0OOIyna9v6cJ/2Ao7zd5kXbOM97R3s3PqXSxEr4h+PRU5/zzMU9MwFHjhg2wV3vPl4/eK58AmCwRrX0p5YdCh6odIQI8CZrnjLSRFEu4Zy33EeQJYNIfnDR8SkCb0CRBzKXQgx4ZbuRIGoUXeoYoTKfZTlUS+AnXrIe9KPjLUx/9CCWQ7vnLmMFOhrzX0ASGLeRjfjKeNUsOxpBIgrUklp/l/ElJ6di3/EEZ/vgFhklO5hR9Wg2Qm/ImVrendro5UhP2yiVqQmlH2IiCahxWHIsUc+gfgzvByH104Qs2lbrqGEhSnQDBqYTn+y/22hJrSTZWFUmU2bvEfeX9rcqPOjXK1gSTVX0XSPkLXYPegd3Xcm7SOHpPUPLsZ2TP1Vvtdo6dNX8CXOWBysYNk+7jXeKjZCGGy6pi1708Jz28G6sEo8zatRkQCXqnxXMB5QY4eBqDLOxm6XVKJLM/Dn6P/w3NJVQ1OxdGY8zSOR+KLmLmlFs2uUOj064WznKUY
+ EY050/5b
+ UlOvwPXnjMYJUNtuJpJmFC+ePYsGHD+Kjm0Za7ucxHkmLTUJrdM7KgAuak0ZhQnSftW678E0xiihkf2WwBJOsG3R0AwwwWtP6TybqbypheNeHq51j4QEFrkqCIv1iF7p5lgzZFq+bQm7fd+N2/jh/5aIOwUTDdG/Tr8C6OYBsuQ0jS/7+/atIOsKpv7JKFwrdudgSN/MJnvA0/mA1ye0oLwtTFAb3FLo+bnjSNIzN/I/XMpXYOx/FuQ8l1+kvtpISMl9zmRg8oeQvDNFROBR6RiT4EaU60fd8s/gQLwnFUpIa4LRNTnkeC1IigBtosDfgOZIfdFAH2UMsF0nSfOiy3busTozSdOqQ2jG9fnsApW5ln33K9Anz1ocMoric5N6Lxb+4TVwIVkIdcc88JgWC7YqbejJCIQAViTHw07nFfj4LtN4VCn0zhioZUwNfMcJ/3Og3TfsziOJWXgyEfScZYikTtH/8oVb9eDO7DCbRX8wCjvpcx4R3cCg4BMuH3p25j3DI8OWteN15X0ZSNePEN86c4zwgit7UBTPLO/hX2PJ3BRXTFEGtnXaudjd8Z+le6bzfgfpnr2qhTUjJ2sZlhfYhSo/1790Uoqudo6Y8HZQB8Rx/IrF85SY8mmCFz8oaUNBZ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -142,39 +159,14 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/22/26 07:25, Wangyang Guo wrote:
-> Under concurrent tmpfs metadata workloads, struct shmem_sb_info suffers
-> heavy false sharing across its first two cachelines:
+On 12/22/26 07:17, Aveline Noir wrote:
+> On Tue, Dec 22, 2026 at 5:23 AM David Hildenbrand (Arm)
+> <david@kernel.org> wrote:
 > 
-> - Read-only limits (max_blocks, max_inodes) share the first cacheline
->   with used_blocks and free_ispace. Every inode create/unlink updates
->   free_ispace under stat_lock, bouncing the line away from readers in
->   shmem_inode_acct_blocks() and shmem_statfs(), and contending with
->   used_blocks.lock during percpu_counter_sum() and batch flushes.
-> - Read-only mount options (notably huge and noswap) share the second
->   cacheline with stat_lock and next_ino, causing heavy HITM stalls in
->   shmem_huge_global_enabled().
-> 
-> Place the read-mostly fields, used_blocks, and the stat_lock fields on
-> separate cachelines. Although used_blocks keeps per-CPU deltas
-> out-of-line, its inline lock and counters pointer are still hot on
-> statfs and batch flushes. Move the rarely accessed qlimits into the tail
-> of the stat_lock cacheline to keep struct shmem_sb_info within 256 bytes.
-> 
-> On a Granite Rapids system running 64-client dbench on tmpfs (mount and
-> clients pinned to one 64-core socket, 5 iterations), throughput improves
-> by 15.5%, with no single-thread regression.
-> 
-> Reproduce:
-> 
->   numactl -N 0 -m 0 mount -t tmpfs -o size=4G tmpfs /mnt
->   taskset -c 0-63 dbench -t 20 -c client.txt -D /mnt 64
+>> Is this urgent? If not, it shall be ignored [1].
+>  Feel free to do that. Happy holiday :)
 
-Hi,
-
-note that anything non-urgent will be ignored during the holiday season:
-
-https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
+You too, please follow up in the new year :)
 
 -- 
 Cheers,
