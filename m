@@ -1,129 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 795F6606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 22:52:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 70F38606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 23:17:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IHyKsbA8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVFuOib9
 Received: by kanga.kvack.org (Postfix)
-	id 62F696B05BD; Wed, 23 Dec 2026 17:51:54 -0500 (EST)
+	id 494CC6B00EF; Wed, 23 Dec 2026 18:17:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 607946B05BE; Wed, 23 Dec 2026 17:51:54 -0500 (EST)
+	id 4461D6B05B0; Wed, 23 Dec 2026 18:17:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4F5B86B05BF; Wed, 23 Dec 2026 17:51:54 -0500 (EST)
+	id 35BF06B05B2; Wed, 23 Dec 2026 18:17:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 29DAA6B05BD
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 17:51:54 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 9B35BA09A3
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 22:51:53 +0000 (UTC)
-X-FDA: 85576746906.26.85C7E45
-Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
-	by imf14.hostedemail.com (Postfix) with ESMTP id C0EB1100016
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 22:51:51 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=IHyKsbA8;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf14.hostedemail.com: domain of ndokutovich@gmail.com designates 209.85.160.172 as permitted sender) smtp.mailfrom=ndokutovich@gmail.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id F33B96B00EF
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 18:17:35 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 7E7811A0979
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 23:17:30 +0000 (UTC)
+X-FDA: 85576811460.27.4695188
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf27.hostedemail.com (Postfix) with ESMTP id BFD7840005
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 23:17:28 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AVFuOib9;
+	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798066311;
-	b=ZyWcLbnaToNOh8noL4ZOUditHv9XruUzFYCvyHkhhRyHsLTk1H5EdJGsAjFaHmsIIyheF2
-	8CG3g0Cj6ut9uSSXOoWYsGoqc4m9yFxsfzO0twiSNwAAWBCEHdpu9LN+4Skcn4t7f5PuzH
-	wp1s5TwGO3sJJYJCDJRvSpLHIfZHJzc=
+	t=1798067848;
+	b=e3A19rNVhtjtZE/U1q7AcnvMDRUy6u4PPAfDnX0ciJKDHLwOdBPOx/vXCh4P5lF0VOM2hT
+	Vr3pjJfCR2gWPhtzKo9vafCQ8Zp68iPO+jgRUujQZMGnLMitXZTWhYpE/DxyeraJMCBPyI
+	XyiX/Rw/IObQ1QxIoADmYKWz0O5NSCw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798066311;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798067848;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+RPbYqCeZ4AHfwxTtzCaeoO1rXZdL2+lPVBtCSPGyuo=;
-	b=3jKOtzKGj80RfC8OGHlXPAJCmU7jHgkgvS0BmDtbcZDASDeb5WEqeJb4RcAD+vJYWUUd1N
-	RO4dOqUEJHW2rpSMZGL7YeA74Bo8PSmE+6RsmRVnXeiEGyZIIzyX1z4tUJq/ZBiIEliOHK
-	V1mWF0AsA3VlnnRD00U7+QbOktJ7PCQ=
+	bh=tbOJugBSgFhriYMzHgjvRtyXZRjO3GbAqv+WY5teVBQ=;
+	b=Qq+sNwx0E0T7LhE74nwFkAqpDFHQUxzXi8wGjUMPSGUjcO+21Z4hTj4iNVodV/c1JL5x6W
+	JKBO43ba7Smp4b+iFwoMFOf2L7Ok6lw/LiZbDCILtnEYimWB8xqsiZtG4dLBIVbXF+A1lE
+	9gFPcNwPmuMWv9+BS6us+1TkvjdakYI=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=IHyKsbA8;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf14.hostedemail.com: domain of ndokutovich@gmail.com designates 209.85.160.172 as permitted sender) smtp.mailfrom=ndokutovich@gmail.com
-Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-56078cd1033so30979611cf.3
-        for <linux-mm@kvack.org>; Wed, 23 Dec 2026 14:51:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798066311; x=1798671111; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+RPbYqCeZ4AHfwxTtzCaeoO1rXZdL2+lPVBtCSPGyuo=;
-        b=IHyKsbA8xVvLHG8oavl+tHItmf60/ReAMf6eD3lIZ8h98Eo8BpkyWGNCLPcJJWi4+N
-         5dhI+jWVKB5oxbstEMtyZR/3znCxgedlBhdasVl9JjnTHOCcmdj7BOUaNGL3aPSdKyZp
-         iZHPOwAy7R57Gx3oc0V8ZxQ7/dojGu4Z22IcmoCi9CXFJ7YkKypG8jaKKPsqzslEgVuq
-         XJwD3rT4D8uDmjKqpSWN8PhAVc4Tkr/NPQzZzG3mS2JJ7a2+Z1gNadr5KrrhJ5j5taHy
-         qNUiQCeOc3fgo9pamPpOIq9Wo7gJg1ecTvfXmGz5LQZVv149Cmr2DT0yzWlBCjiVAT0c
-         Vb+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798066311; x=1798671111;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+RPbYqCeZ4AHfwxTtzCaeoO1rXZdL2+lPVBtCSPGyuo=;
-        b=Og6HU9lgjQ2mUvMbnC+kc6v8jMoh0rJ1cNzJ84p1AhxZK3No0u+NILLUhJZuyNE4CE
-         xiplMYVnAaGTG4cVcbSf/vg2vQOhjdlEaa8PhuPRWyBOZPtXddot+/oP2cVW8fPEidv1
-         1rLGoykrywb/JjiCODm3NETsJvb3yYUutTJGJnDNhAYKDbFi6dKMv1XPr/T//0VXwubc
-         liBaBY8xt3dRZUo1bjAkO7EsoCxirUFR/U93gNmAPGOtnNiiuFNk22XO4QzR1QuZoMS/
-         CdLahZ1eSofS4o9A+Shid3GspCWH91Bk90G90UOmjGIc4Z1hI/JSTB8EHryLpt+o9jZz
-         nxUQ==
-X-Forwarded-Encrypted: i=1; AL+hErEEWJ6iWEx9cqnjevqh+bIsX/wYwYW87sS3/MnwR8Jtc9gZsx63NHZdno4LSrR0AGRPUX/2nERbNA==@kvack.org
-X-Gm-Message-State: AB4q+uEQUBLGtu66yrG9K40UUvwkgUby+zUsuVaUmgkq8XCsZplAJgKX
-	vJRF9s2beR+nHEvvW7453uV1ye17mDhVc4uZt2lt9CuEKjkleDN4u0LH
-X-Gm-Gg: AZFdTZeUVWQHvarVBYLwl9G4hzzLP8BEy6y9NTVOl4CFBfWw+ru2pdIEJl7BtavUQuO
-	Pdy1t9nMXij7oBAXrFdFxxyyBAE7Bl6DJp0KDwtywz9hz3+4FdPOIfPnZ5cBOuoRKGk6krkjDMp
-	Uig8nFRggAdefsMIaeR9rdDvd1lvWL3r9LAdnJ+nfnn2/6Q56M66zanr2SuF4kanLHPLqzM49RB
-	tVSc83mXKTY8nvc+Ioci4zFMPwPGeDodVAkYg3n5daAlJp+WBrlPvPeMdbnqiCTT16d5aZCYMLE
-	SvaaZ/8LrkidjZ6frVW+OFNEYuDPlYLkRWV88oQ/0AaqRFMiEI/nICKhfDwKREjpL/lpQUCwE6N
-	eoYVlLa2K9iRW0GSmU7QW+8I7WrFT5nbOCakm87PILChDvbwXAS7kBY5xEUefKHxrCiCaXbBwT7
-	2u0ldw5KKkx0FYAxG48VIhS06zryw9WpgBwjDA1TvKwrk9Uvp36P0X/o/+nWjZPqf+e3Y+HT/7r
-	bZwnkJzcvu+JpPCtpCMXiFt0afTriqwaXDufI2DS760yrz2iAu/YNplNhPWuwmDL1i7YDjVm1I4
-	Xw7nv/mifDerP2JuRFBvYUnoE3LvNdwttejeaMMMMLk53ITBzQpeNTkq35QQ6MV270flJVJUS6J
-	gAb0f6Uk8S/QxQoh5ScJpPeXv7FmWhGbi68ktydVzQpHOocx2
-X-Received: by 2002:a05:620a:44c7:b0:953:2649:e4b9 with SMTP id af79cd13be357-95627c1e89cmr1333727385a.10.1798066310964;
-        Wed, 23 Dec 2026 14:51:50 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951def4cffasm1184391485a.8.2026.12.23.14.51.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 14:51:50 -0800 (PST)
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: jack@suse.cz,
-	konishi.ryusuke@gmail.com,
-	brauner@kernel.org,
-	viro@zeniv.linux.org.uk,
-	willy@infradead.org
-Cc: linux-nilfs@vger.kernel.org,
-	linux-ext4@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Nikolai Dokutovich <ndokutovich@gmail.com>
-Subject: [PATCH v2 10/10] fs: fix 32-bit truncation of directory page count
-Date: Thu, 24 Dec 2026 01:51:21 +0300
-Message-ID: <20261223225121.304-11-ndokutovich@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261223225121.304-1-ndokutovich@gmail.com>
-References: <20261223225121.304-1-ndokutovich@gmail.com>
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AVFuOib9;
+	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id E8CE8605CA;
+	Wed, 23 Dec 2026 23:17:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 460B91F000D9;
+	Wed, 23 Dec 2026 23:17:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798067847;
+	bh=tbOJugBSgFhriYMzHgjvRtyXZRjO3GbAqv+WY5teVBQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=AVFuOib91GX/A+7VvjFBsxT1O8XlYj9eBcziaagYCBEAVj9AyErNj4Gugw+cr5cGZ
+	 L6yysIXgicH0874XLSeQz6YdM/bt5ouOcHCqYXBM8CPJVfOj8pwFX6j9yypQpQamC1
+	 fBHFGjEgsEic5jzml7aZw+farOP2jSsKkylA8aD520pJjFAcX+s0/vxT/2B1lwuaSf
+	 DSQTGY75auT6XAVCDPqf4B4ewv9PQNG8+FKjAReFJ/wUXJhLU8VSfr+EcDBInDcgGp
+	 Ml0l1AcdM87YAiPixiIRUgs7BrryYwH5WDkzJlNc2PeRXYCuSoylk3/Xd4vl10kJOO
+	 AK760qvk8YrCw==
+Message-ID: <sashiko-outbox-286645@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mm/memory: avoid stack protector and double pte_val()
+ in vm_normal_page*()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?Q29saW4gU2Now6RmZXI=?= <colinwsnm@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>
+Cc: "David Hildenbrand" <david@kernel.org>, "Anshuman Khandual" <anshuman.khandual@arm.com>, "Liam
+ R . Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>, linux-mm@kvack.org
+In-Reply-To: <20261222231703.319357-1-colinwsnm@gmail.com>
+References: <20261222231703.319357-1-colinwsnm@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam11
+Date: Wed, 23 Dec 2026 23:17:26 +0000
+X-Stat-Signature: pa5qcjkpojoce3pbu4cbnjdmyh99saq8
 X-Rspam-User:
-X-Stat-Signature: rubndam71xcngit3rt44hii3f7gqgqyx
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: C0EB1100016
-X-HE-Tag: 1798066311-312315
-X-HE-Meta: U2FsdGVkX19q+hryVJZ+lYBajPmJE6q0T/V8QPQREPfpZ6CEwuVq0+GMVOJ7Wgb1C42Ctb1NvNnAIF+OJmJMTTPLzAinNZpxpH8kjrzEJ0ATtRWhvFWZRYSU+wtdi0GPE++JyGPiHuIqewsLvs0dRd+dJXfYl88tNUxYLBhtUUKtrh6dViv6YR0Ct3DFJklp/QRlhB9Q+Fj4RYrwD/DbcNnSy/XY8r1WZ3ISQ/xgTYWVf+M+kErjsDJQ+y3NwJZ2JDN8vPKOeqprB5gHVIVtOH50WJY9VqKHLysPg0dD4u2gOE7fSbS6G86+Qu9h/+A9QB4qlcPZvWTwXDmrHXpANNP+VJr3S1o2Uo9mf3Cy30XvaP3MfH1zzTbRWvl4eg/Vdjs8T0QkX9ku3gCNtv+ksC3DI+b1Wd40pWWlYy3wJu232o3lEfNYN5NcH3yG0S9z1QpQYdbdaA58V/vAULJnwOt4pKE+DG6EqXfRKFEwzYaRrN4C5Bfpojit8jBqt7pl5uXff7Sfgvb0bu6Facu4kWx6PdxwtxYtRI5PPBRYM0h9KMYkaJ7I3C13qINqrWNp3u+6DsbnVWqyu/W6e/dF/A25cEeuOFJ/hhCOlvOd2b7ysoj6WiViw92tAt+B/RVLoed/Pi1Sep+z5tc0IJsOZoRNwfRYT2F/Yzdm6QuH0FjeP8yO/DdBiIokIIXTuYkQQ0Z3MSec5aVJbkTh1po7zpjAeXlO03E4srDZpxj3Hy5mMPFNpLk9ILfN9qIYjQHKCS9PKBErdMQ4m48Wl2KSflXOsz9oV8V2d+66dbwUWC2UT7Eqkf7w0/J4Vm94PitkpCfKoMTCkEQCvLqSwui3TAYyaBz47dhFn/SLQa2bpFqVbVni0qx9aHYAuMQO4fU26R70Lfp57FDHm/EhDntQls3z/ESbb73cpB6OsPhakn7eB676DEqWEMWiIsTEcFdr1MzTqRvEiTmFCa70wzy
- oFTrQBci
- 51vBpjTkAvCV4VV0rK0LK+9vkDt33uMjde/6g7gkO4K0aFJXZyuCbc6fAEk0Job0mmQwKhQe7vhsAoN4WKmR6oUWeBbD4M/ktT40nIzdfIoTYyiDa2PiUbkOqKeH42va2+SsLXWwbZJSvGcuS+DaG75v8GjX5beoY3OvwKPs2ldTqS8sM/WJ5ZMt+nFNFe0R1whsx4dDC4u+iImHn8hfNNVKXCC2IwkFHamsi+LJumQE7xMZkyJ14fsfmGoqoZcgvejUai3RNohotv8SInqNbxOJPm3JFkEe71lXcyUfk6baMH7KZHe5SNwjU8xsMYOgAHcRvHeFBbtGXsBYAeF2eX+8E5qUqLHc91cy6V/d9ls7MQExIgUB0quudaI/w/XBgF0RlMXhIB7mxA8n0kkKoUt/7PXRFIGfkwpSpkTgeEV+JlwDJam0VvHoSxYdvGsNObdvTN5OoFMtR/gQF+GAcW/YTQEwuHssJEFeTWodFQXCy27h/dQTt2jXSDdQ54aoTRFb1RW3tIP2DmI77LgwgPqHmeiHuSGycy8rBCMKMAO1JMzGXYal+V47IIPRliaOoohCTw/6otF0T44Oqh/jxCyCP7QlXESe7JeKoNeMcOR0DeV5NaVSPSKlKDnTVQZVvYcwHW9XyNIkagUSML0RQsdRnJ6MDB0SpA4DnZ3cTOFUmdxe4aUwQK9fc+xixkM1+yzLuAFhfmlDWEi9con6AYQYPeTpB/RQM9SmYiJVQ9Vxh0QL13NNc46ztvx0dHDGx2u3Q
+X-Rspamd-Queue-Id: BFD7840005
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798067848-598974
+X-HE-Meta: U2FsdGVkX184O31jI89hlE+V9ShzbcFvxnfAlDU3+l4xa0KkzowWaOjY3IJkR0YcmoFkGOiUgLBjyWILE0TAKhHr8DbFteRrUs0idcdkWJ4oLdoL5SDELKkXYsk0mJ0gYA59pToN+KYgGO/FhHWhxO2nhQXXNHtzDXeu2o2CVT6jE6MEnaXT7pF+kVMPlz6+/MK+98gtUHkiknwz92g34s9zzianWM/29o2Up/PxQv6ELKEtIByHCUfnCdeyWBNhl95yQQMzwSuuTDdIw7VpknAqZdDUnNfHrj1/FZee5s4Ph0T3eMfaLQBf9M2tLp2afy7tEzXEPCLXHn/sXAyQCGdT9FpiVHIwYFpzW5dqYeDBJIEU/RtH4pcbjmdUyFsAixTmmSg5T0PrjAmhzeL4xfFHlSyeooRRxvgtWeQCWW2yOw5peTKfvMRCgxtnS1cIIjISULi5HYnr51dYK4NTjGMBDdNqkk1oC9ANSR6NTZI1oU2SS6qNdPuTVV0QxeWxNY/FisI4zrBH5G/ZD5AgJa6QNY5PD2Ui9HeKz+xmC3K3SFjsDrO41pOXPGsAKokC9pKn2oucmNIkHR1BBOAgpIIxs8oMRV6kaUCTyMgwIOym/dBr1ZjJuZLBuOd9I3FaOHiWf13Va3twlP9o8/wNcS1AtcLpB0K5aMOr9yKUPlQFqvRHFTPfKPCS/XBjGlswFwKHicblpmmfJkmWeSatlCibGKPec8pKHAwc8FK1x46CqTTMHIrasbctctP6xsphX+dBzypy4gacezCKRWhe8+KTz7/TsnFL38pboswqyoSuEuYpfFVLBw6kuTnXZ/0kLWMrXNcoFBiNWuqEJvgNYsqbJuTyjFKMaVNKIoRGIdpO3aEjem1bRA87ewTHcg7/nGjTWasSiKuHO+fp1isBLhWCu4sTo7jxaK3Am6Pdlf+MjYE4FCQKYYBr0hRiCjsHk6/oOiA8z0MWUoUcfpV
+ 2uoWAtQa
+ bGdNj7C/93tLfcxI1a3m1hhuPIg4b3p+QQiUj+iHW+RhZHtlr7pqG7fV7vMpOX/DQEjtnzQIutfMNGd/MyiLu8psfbUGSIAe2wmFqpBYTcThxphHguh3Fb5tqLb6sQYNMZsr8+z+jnrYYoIQ1+oSKFUzX3VGMah+XpSat65yRvrhcl4JRWNg7SLNy3njU96YljxsZPUhews0Erl7BqitWen7ml+tf2IopTYgQUi3Q1SoQUWjYGixl+YBNV8exniq0xOxYPfg0TXcchrFDiLIssA2qoFkBCcjAg0UCjeRi+Q3wPJhTEo0POFeJ+uXBpC047l/kJdxPPWlcVtUxux9U17DGc4Q8a7n7TyDy4EIc2rNc3jPEatKGNa25ZfQvOCP7OiQm5ua0E9R6pDMlSdMI27uhVJR78If+aQS+32R+mD8gLnCXxZH9pxmkwL/n680t7MNNMlfwk/jcRAWe7SRSBz0ngkRSS785K9po+4Zr8kDupvfdwSP0n9NkjSlpOd9mZ40T+3cG6nUSPErm/wPnArjqpS3HTlh61CTkPw8lAqeNWXIB01VI9YFW+hhp1pIJIzjkvXwVqHbiddbG4csDPqFpsdlBRWAKM4JsyxaJYrzgM4OHdc1M+m6LRGLRfd2VTzzrLi5KCzjXSWp118l7A+Q/WIYUWb8tXGwiBRYXRFzWyLmVlSi64ko0F5Y6vc1+dqUL1DyHQdJajCs0lSxuaGozDTF/Ly591vhN7g8sQhSHDvXhD2LcVqQMq/E/s57St+LOphxx1RiH0d3qOQVlbYbrINHf47tRrHLHQbAi8+L9qYG746AG2aRmWU5ZsQ9ZWlO0
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,70 +97,94 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dir_pages() computes the number of pages in a directory as:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm: commit message misattributes double pte_val() and misses
+  Fixes tags
+--
 
-    return (unsigned long)(inode->i_size + PAGE_SIZE - 1) >>
-                           PAGE_SHIFT;
+commit 7f6538af244cfeecc7837658ea00d6b41a3cf865
+Author: Colin Sch=C3=A4fer <colinwsnm@gmail.com>
 
-The cast to unsigned long is applied before the shift.  On 32-bit
-kernels this truncates inode->i_size + PAGE_SIZE - 1 to 32 bits, so a
-directory whose size exceeds 4 GiB - PAGE_SIZE reports a small wrong page
-count.  On filesystems supporting large directories this can cause readdir
-and lookup loops to terminate prematurely (UFS2 and nilfs2 support 64-bit
-directory sizes and s_maxbytes above 4 GiB).  The preceding patches fix
-the 32-bit page-index-to-byte arithmetic in ufs_last_byte(),
-ufs_readdir(), nilfs_last_byte(), ext2_last_byte(), ext2_readdir() and
-qnx6 last_entry()/qnx6_readdir(), make minix use a 64-bit readdir
-position, and reject directory growth past the on-disk or s_maxbytes
-limits in ext2, ufs, nilfs2 and minix, so that those paths are correct end
-to end when dir_pages() starts returning the real page count.  The fixes
-in the preceding patches are prerequisites for this change.
+> mm/memory: avoid stack protector and double pte_val() in vm_normal_page*()
+>
+> Commit 092836fedd82 ("mm: standardize printing for pgtable entries")
+> refactored vm_normal_page(), vm_normal_page_pmd(), and
+> vm_normal_page_pud() to store the raw page table entry in a local
+> variable and pass its address to __vm_normal_page() for
+> print_bad_page_map() error reporting.
+>
+> This introduced two hot-path regressions on every call across all page
+> table walkers (munmap, fork, mprotect, gup, smaps, etc.):
+>
+> 1. Taking the address of a local variable (&entry) triggers
+>    -fstack-protector-strong, adding a stack frame and TLS stack-canary
+>    setup/check to vm_normal_page*().
+> 2. Under CONFIG_PARAVIRT_XXL (enabled by CONFIG_XEN_PV on distro
+>    kernels), evaluating pte_val()/pmd_val()/pud_val() up front
+>    duplicates the PVOP_ALT_CALLEE1 call already performed inside
+>    pte_pfn()/pmd_pfn()/pud_pfn(). Because GCC emits pte_val()
+>    out-of-line, ALT_NOT_XEN only patches its body while vm_normal_page()
+>    still executes two out-of-line call/return-thunk round-trips even on
+>    bare metal and KVM.
+>
+> Avoid both by having __vm_normal_page() return ERR_PTR(-EINVAL) on
+> corrupted entries and deferring print_bad_page_map() to __cold noinline
+> per-level helpers (print_bad_pte(), print_bad_pmd(), print_bad_pud()).
+> Because __vm_normal_page() is static inline, ERR_PTR(-EINVAL) folds into
+> direct jumps to the cold error path while preserving arbitrary page
+> table entry widths.
+>
+> Benchmarking /proc/<pid>/smaps_rollup in QEMU/KVM (-cpu host, 2 vCPUs,
+> AMD Ryzen 5 7600, GCC 16.2.1, CONFIG_STACKPROTECTOR_STRONG=3Dy,
+> CONFIG_MITIGATION_SRSO=3Dy, median of 40 runs):
+>
+> With CONFIG_XEN_PV=3Dy (CONFIG_PARAVIRT_XXL=3Dy):
+>   workload             before      after    delta   (mitigations=3Doff)
+>   anon_4k_priv_128M   0.857 ms   0.736 ms  -14.1%   0.235 -> 0.199 ms
+>   anon_4k_sh4_128M    0.893 ms   0.768 ms  -14.0%   0.250 -> 0.224 ms
+>   sparse_4k_256M_50p  0.892 ms   0.769 ms  -13.8%   0.252 -> 0.227 ms
+>   shmem_sh4_64M       0.453 ms   0.391 ms  -13.7%   0.128 -> 0.118 ms
+>   pfnmap_sh_512M      2.047 ms   1.510 ms  -26.2%   0.497 -> 0.446 ms
+>
+> With CONFIG_XEN_PV=3Dn (pure -fstack-protector-strong overhead):
+>   workload             before      after    delta   (mitigations=3Doff)
+>   anon_4k_priv_128M   0.608 ms   0.568 ms   -6.6%   0.186 -> 0.174 ms
+>   anon_4k_sh4_128M    0.657 ms   0.609 ms   -7.3%   0.211 -> 0.200 ms
+>   sparse_4k_256M_50p  0.647 ms   0.590 ms   -8.8%   0.210 -> 0.196 ms
+>   shmem_sh4_64M       0.328 ms   0.297 ms   -9.5%   0.108 -> 0.098 ms
+>   pfnmap_sh_512M      0.945 ms   0.741 ms  -21.6%   0.324 -> 0.266 ms
+>
+> mm/memory.o .text shrinks slightly (65758 -> 65724 bytes, GCC 16.2.1).
+>
+> Google Antigravity (Gemini) assisted with perf/disassembly analysis,
+> patch drafting, changelog writing, and the QEMU/KVM benchmark harness.
+>
+> Fixes: 092836fedd82 ("mm: standardize printing for pgtable entries")
+> Signed-off-by: Colin Sch=C3=A4fer <colinwsnm@gmail.com>
 
-Use DIV_ROUND_UP_POW2() on one i_size_read() snapshot so the arithmetic
-is 64-bit and overflow-safe, the numerator is evaluated only once, and
-32-bit SMP does not see a torn i_size load.  Return zero for a
-non-positive size so a corrupt negative directory size cannot turn into
-a huge page count.  Include <linux/math.h> directly for
-DIV_ROUND_UP_POW2().
+[Severity: Low]
+Is the attribution for the second regression accurate?
 
-Do not send this patch to stable on its own: the arithmetic fixes and
-growth limits in the preceding patches are prerequisites, and the four
-growth-limit patches intentionally carry no stable tag.  Queue a
-coordinated backport of the series after it lands.
+Commit 092836fedd82 ("mm: standardize printing for pgtable entries") only
+introduced the local &entry variable that triggers -fstack-protector-strong.
+Before that commit, vm_normal_page(), vm_normal_page_pmd(), and
+vm_normal_page_pud() already passed pte_val(), pmd_val(), and pud_val() by
+value to __vm_normal_page().  Under CONFIG_PARAVIRT_XXL, those expand to
+asm volatile with a memory clobber via PVOP_ALT_CALLEE1, so the compiler
+already could not eliminate or sink them.
 
-Fixes: b57c2cb9ea1a ("pagemap.h: move dir_pages() over there")
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
----
- include/linux/pagemap.h | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Those up-front evaluations were introduced by af38538801c6 ("mm/memory:
+factor out common code from vm_normal_page_*()") for pte_val()/pmd_val()
+and 2db308160b5a ("mm: introduce and use vm_normal_page_pud()") for
+pud_val().  Should the commit message attribute regression (2) to those
+commits and also include the following tags for stable backporting?
 
-diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
-index e180e6ef21dc..57a783b2519c 100644
---- a/include/linux/pagemap.h
-+++ b/include/linux/pagemap.h
-@@ -8,6 +8,7 @@
- #include <linux/mm.h>
- #include <linux/fs.h>
- #include <linux/list.h>
-+#include <linux/math.h>
- #include <linux/highmem.h>
- #include <linux/compiler.h>
- #include <linux/uaccess.h>
-@@ -1580,8 +1581,11 @@ static inline size_t readahead_batch_length(const struct readahead_control *rac)
- 
- static inline unsigned long dir_pages(const struct inode *inode)
- {
--	return (unsigned long)(inode->i_size + PAGE_SIZE - 1) >>
--			       PAGE_SHIFT;
-+	loff_t size = i_size_read(inode);
-+
-+	if (size <= 0)
-+		return 0;
-+	return (unsigned long)DIV_ROUND_UP_POW2(size, PAGE_SIZE);
- }
- 
- /**
--- 
-2.43.0
+  Fixes: af38538801c6 ("mm/memory: factor out common code from vm_normal_pa=
+ge_*()")
+  Fixes: 2db308160b5a ("mm: introduce and use vm_normal_page_pud()")
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222231703.3193=
+57-1-colinwsnm@gmail.com?part=3D1
 
