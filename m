@@ -1,125 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 05A0E606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 08:47:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 46EE3606A683
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 08:54:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1F2Xm2b
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=UK93n21B
 Received: by kanga.kvack.org (Postfix)
-	id E70BA6B05BA; Wed, 23 Dec 2026 03:47:01 -0500 (EST)
+	id 310A96B00EF; Wed, 23 Dec 2026 03:54:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E21BF6B05BB; Wed, 23 Dec 2026 03:47:01 -0500 (EST)
+	id 2C1706B05B0; Wed, 23 Dec 2026 03:54:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D113F6B05BC; Wed, 23 Dec 2026 03:47:01 -0500 (EST)
+	id 1B1916B05B2; Wed, 23 Dec 2026 03:54:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id ABB5F6B05BA
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:47:01 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id E26C51C5752
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 08:47:00 +0000 (UTC)
-X-FDA: 85574617800.29.AFB2202
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 3DDDE1C000F
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 08:46:58 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=F1F2Xm2b;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf18.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 9CDDD6B00EF
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:54:34 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id B31F8141940
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 08:54:33 +0000 (UTC)
+X-FDA: 85574636826.26.C29178D
+Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 2D011100010
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 08:54:30 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=huawei.com header.s=dkim header.b=UK93n21B;
+	spf=pass (imf05.hostedemail.com: domain of ruanjinjie@huawei.com designates 113.46.200.227 as permitted sender) smtp.mailfrom=ruanjinjie@huawei.com;
+	dmarc=pass (policy=quarantine) header.from=huawei.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798015618;
-	b=hxyeHK3Nu+S63aDv5pNFh+jvajrJxUeLEq5lQ/RwGDK2zcWj1dDK8q+xxUVS7lOrNoeana
-	nlVH6dHswdRzTTXwIrVcjmK4djd1O4y0s6tSYxQoY/JQSIviAOTDI6y3Dciv1dU8bnqQRw
-	qNPAMPEIYHteLZGGJ9IYLptc+rX4pxk=
+	t=1798016072;
+	b=Ahn466oMT5sJ8MnHcIf8NDUeUs6oh440aSBQ7RTJxpNESYbC+KuytcbIEWtfed8fLKgZLx
+	LA7s4fLFVqgqzs02ZX5avH8lkhdrwb4CvT+pVdFvWz3D+Ibf62a7Hc8TUUyf/Li93jPZHq
+	u7xZZ4eRMJT1g/kLO8V2W7od5JkeNOU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798015618;
+	s=arc-20220608; t=1798016072;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6fYCuELcnK1+6GIwXnL8M/b6XE77oe9ZR/lWKTG26ww=;
-	b=VsnTNIXvLc+oqaeReG2oCJ8RwoGdZm7AovxCulizo2WZ3xfnfhq9S3zfS+X5msIDsJGpPr
-	XhyPr2rKeBFz/lA4bCpPVMBhbW2aNIIA/Wzs8m6M2xLeBflvTh/gavhCuAwZhqk8/Oibxk
-	mtAAAMhjy/0OWuuCBAMIZdMs/4+CVlY=
+	bh=Nvlwc9/dKTztCXMKvQep9aiEXygAO2MzmbMY3fpTyhg=;
+	b=iHQdNYTuMsvrIAG0A8Yvt9WxN5aKeo+VEqlfRKLDmeGY4cLAgbzqgDv83zM3CPAlV/A54V
+	Zr9ncF/vwrivGsuL3g+d20xtYwRpyfXRmLdEwqpMvtH33b5l+F2LmVblifKXfg4x4aAbR6
+	qfQ5LrdM3AFEqc6FieVepEtWLi4xZhU=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=F1F2Xm2b;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf18.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B30FF6010E;
-	Wed, 23 Dec 2026 08:46:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A32821F000D9;
-	Wed, 23 Dec 2026 08:46:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798015617;
-	bh=6fYCuELcnK1+6GIwXnL8M/b6XE77oe9ZR/lWKTG26ww=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=F1F2Xm2bZR6bkI7U7iYFlW2rC72W8NDGmto4i4Hy0zKnQjr0jYvYAfjxeBEasRB5z
-	 YEAbQhYBwUyS0proFB7fog9vKBDElxfG7yoO8EcniNNyyRNnebQ4XDRwqBQK11uram
-	 zvb3f9W+T2xuv2CZIduusho+ux+RfJxPjyz+3mhpCGG9j37HR5uJbMvbojbqeOQLs8
-	 LTj1cUMaVHYGwkdPhrwyagx6g+NvGcGCfF6f6eUAhMcfJ91sUU0JBwnewiP8OQM/4f
-	 MGMgjVnbhn9FxvXz+5/zbAAAHKIGVWsBcDLlA7jvsocKll9Nmd2N8U4Oe5Hyw4/kYI
-	 DQhI9XXqUaeeg==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
-	media-ci@linuxtv.org
-Subject: Re: [PATCH v12 02/37] mm: Add an allocator for CoCo shared memory
-In-Reply-To: <sashiko-outbox-274528@kernel.org>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-3-aneesh.kumar@kernel.org>
- <sashiko-outbox-274528@kernel.org>
-Date: Wed, 23 Dec 2026 14:16:43 +0530
-Message-ID: <yq5a5wwkl6z0.fsf@kernel.org>
+	imf05.hostedemail.com;
+	dkim=pass header.d=huawei.com header.s=dkim header.b=UK93n21B;
+	spf=pass (imf05.hostedemail.com: domain of ruanjinjie@huawei.com designates 113.46.200.227 as permitted sender) smtp.mailfrom=ruanjinjie@huawei.com;
+	dmarc=pass (policy=quarantine) header.from=huawei.com
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=Nvlwc9/dKTztCXMKvQep9aiEXygAO2MzmbMY3fpTyhg=;
+	b=UK93n21BeLKQzdGXHcL4C21KGH/TPJvE7pmDzRIcwGH/XXHVPgYM1yJbvEJ22macwAc8eiNct
+	zWG3h6/inuYGy+suJM5le7BhAWsJLQCh1mpqLyGWOMvCVdmD+Jtimv42WQM3RtcmsdiTiBKn01J
+	zJjZIL8dhlZ7kEKQzEJRiY4=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jvQk94BLNznTVM;
+	Wed, 23 Dec 2026 16:52:49 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 4ACDD4057A;
+	Wed, 23 Dec 2026 16:54:25 +0800 (CST)
+Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 23 Dec
+ 2026 16:54:24 +0800
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+To: <akpm@linux-foundation.org>, <hannes@cmpxchg.org>, <mhocko@kernel.org>,
+	<qi.zheng@linux.dev>, <shakeel.butt@linux.dev>, <kasong@tencent.com>,
+	<baohua@kernel.org>, <axelrasmussen@google.com>, <baoquan.he@linux.dev>,
+	<baolin.wang@linux.alibaba.com>, <linux-kernel@vger.kernel.org>,
+	<linux-mm@kvack.org>
+CC: <ruanjinjie@huawei.com>
+Subject: [PATCH -next 1/2] mm: expose vmscan reclaim helpers for multi-gen LRU
+Date: Wed, 23 Dec 2026 16:54:41 +0800
+Message-ID: <20261223085442.2106710-2-ruanjinjie@huawei.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261223085442.2106710-1-ruanjinjie@huawei.com>
+References: <20261223085442.2106710-1-ruanjinjie@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-Rspamd-Server: rspam04
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 X-Rspam-User:
-X-Rspamd-Queue-Id: 3DDDE1C000F
-X-Stat-Signature: 7nwqas46pm4ypy6rnj9nso6amppnbkz9
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798015618-707369
-X-HE-Meta: U2FsdGVkX18fyGxUfh5evZ7YekBjnBW+0o3r++oSV5jennNphFg32Ln40XIHdkPnFdI8ibXD3YO/sDVgaR8KNwE8L7oXCqCPis+zGjaqs3EY5qx61o0jSfC4pe5cOnyqA7u0Ru/VsmwSP4T59w/+JPCv6PvmelWGB51MqDN8UYH+ET1e33vU37CX+XoHljegfReXfA6ZiS69eMtaiUI2kRn0AuyR35m6uFVzsaHbTuH4zNjSQYh43LUQjAjNWBur3fAQRx9+pjxsqomj9ae3WRxnpSY1ID7UfHpOUsP9l6wNqglMRxkNl8czYm6FrMPVm6Tc9EdZfmmNhC+UGGgguJV9m2vs1HvXbcRmQwhtn4WPqER1eMC6aiMb7OGI/ngOrY0aw3irYzvjSLSgVotxgA/T8w7rZHvh3JVyMrBeGoo54BqNzVzjTIJGtHG2oz9yR6SA3Saefl3rXFajToWxhk3k4wQlia8uQ/bo1abQKjlot6/29Mo87668NZMpE4bO9sphn2T9QPGuG78YA88WRDNrN6jRh70YKaSqavqYEV0o+DCyMeoEJW/ihlNvPUyM91crdTRXhNTq/b5wKgqfmatWx9r+cQTKIIuYD8sLLSIsf9CWW7DNdYR5PyLlsc/KfnunLvI7iZbxxmphWp8SvZ/wDYMw6FXwZkN4UspfgmQ2jJqcVzHHqy/sgUvhSRb+JS+SC+jBun7N4N7KKUGK+YOdPqVcHG7hPdgZdXkFuhnnfIgbyculwKEPxwUNWenKJYjkQgKZ27K2yhTJVuM1+XdmW5A77t3OnVz4d/Dh6UJroyNxPkEe/K5MHjEnHAHfoTzXA9oYXjvWIcRT4zWeMEVgztyIyFAWTK/I2UNV87bxLiXWV1BhIreeADDZ1ll19nt/CPPKCIDxgDfNVlgWXN9dwbP9HisG+eDFJy3sje9JiGrM9mEeqlWOTrm644I6wc9ZWNP4DcSLGnrX+ym
- MJIVmuBW
- VV9cc+1SpMC65ISTV+op2zXjn47bnoVhKUVgP6KcZYkORqBdp8Ku7buajTy14i3QuerFTGQ8CJvFgEk+weACPe0g0WBSUg1ImisRRpF5dCs5cPwr0egQEtckDwSxSVEb43Qx7wRVHICrUzE36gBllPdw8a8RYp5iktrFz9Yyxg1vDuZ7fX4gMPKDZkPxL91UqVkyVtbGSAcDetv9VX8c1o6aGB7uMcCURM8hcNESnhddfsVNiEsvduHk758Eb/qDNniFugG1dIo3MkuSgp8tICLdzShSGnd/ghd8xHVPWr48h+KJE+rAxwD0+ZFURQkpv9RQxmWqwCxUOILaorlwSo/FoSID0hCe5D7IWq52nOiWTNZ1I667Bd2Wg3P8UippcsxkDGETQh6TJ4o7HI7yNGrbwx+iJycObCZc4Qj69dxzSXHlAo6yFJ6JtUZxx5W6eHOzy4EkpdjS6j3O7S0kmESF6rg==
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 2D011100010
+X-Stat-Signature: otxmcssnk5od6ngpz3x9cdo4hx16b8jt
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798016070-319114
+X-HE-Meta: U2FsdGVkX1/efgMgLhhXWRyDJ1FafnY3pJPaAwoxHltrQc71AGumLQvFt8ekBjNYI4cF4KMHBuDnKnlGKKDebR9i5LS2aWW6K8Fxz03TgAH8GkGdQrcG2EwjX2j4m40iT1uLKKb8/Zeij38dgS2HIePVIGKNBwSuR3sbFsBw5+V0fP1zsNjkROovMWJXrSmbwTC8wmUaVQYLSRRF97lZj1Brw9EnHwWOJAODHaPmuBdmsDH0lB3+s7/T9zvVGohChSuEAJnUkihSvzy8MTi8vVowjR76gKBHY7qrKuRp8R/7tRd6roasv/NkkQ0rTP2G3FayIMPBM/52wP19aBYpotsxFMP4inIa1HF2VXNSZtqRLVQGJjSdL/6/mQ7c7+4StaTvxCfViH6jMG3T7NWFoIH5TfjnmZQpZiRPUsOGqfAw6c02x+BIn4LH/U2w4vThz3Mw4CsMB5h5wWGz7zYcNH6fER+muzEwvrnd3RJ+AOFiRyMMiLGOFVYCU19HpIOlZCPsue30uZLyyxBYqlsZXBU0F3X0uXdmfoJgftNKIrEPeQNKGZGKfBaB7FRLmhWmp0TTUsPGsbujDVffNVQ20x0UGzQCgUml+KgjGzQqInFkU++pf9eeNR6o1xLHUf+VIg1raQk6GOyS3hXeHNCEvmEDfyv3Px+XST2LYhmM75LqitWUSGjZ+85UdREQY1SjShzrX6co3dBTJyDfdj1w6uZ6uUcoBHTyLyOcpsnjlqmi103NOmzzxZrKhqcPFhxghXU8SYOY21/gF4IWUsOBZHoQgqjRnmwnGuSpEiM0sEpSF3PYNzqAydgupBm4DVg2SdNYPDlc/VEbmxF4ws+Ut9p/qbV+/q3uHhFOObobnH6nUAiDEVJmnrVDQJ8B1HrhOjzqxEMtZ30Grry4x8xDseG+3TMgS96RbNEUDiSucWBw81MLFdTrf+cLJJ0Q5As6Z0CHPe0nK2HA5ctGKg+
+ Vv+gykVi
+ +W05vUmEEdjlFAtMCE1s/OlJty1cpX1JvtjqtGlqUyD7uji0EeXJ64CORx4G64Hv5oCcntkdDwwrmgjJ7pgNA766wh4iFFcg541BClosz8hucmcTBdsyv4BFIJlYTljD0LZUYRwarrvkiSanrQMMsSagEN2g+A4qaG6tLB98rrMffnjDkxFiot7cmYPtpMIEn6Q1wBNiMRnk/2ducB/kvJutH3kjG250dRbVvDdjPjKzSLAafR2+QCN+plzo0QQYRsH2RhogoJt3b47fOeSy7qIxoyjYMJvs88KTPAxfIkcMlM2DCk65sqnBSWn5tQXCnyMRvh7VK7NbwU0zVkJHsnKJzMKTu1OFNNuIhIQeH7jOzDsGlDtqpojC2ioWDP2QZfDeb6wVSwls4yNpspD8Mi5hl3pBtA7PlxcciVbRLYBbvYJgNzjwwnWv4ksbQ/gtv/CCp
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -128,82 +102,409 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-sashiko-bot@kernel.org writes:
+In preparation for moving the multi-gen LRU (MGLRU) implementation out
+of mm/vmscan.c into its own translation unit, expose the reclaim
+helpers that both implementations need.
 
- [ ... 41 lines skipped ... ] 
+mm/vmscan.h already holds struct scan_control; extend it with the
+declarations of the helpers called across the boundary and drop the
+static keyword from their definitions in mm/vmscan.c, including
+folio_inc_lru_refs_isolated(). Move the is_exec_file_folio() and
+prefetchw_{prev,next}_lru_folio() inline helpers to the header so both
+files share them.
 
->> +int cc_make_shared(void *addr, size_t size)
->> +{
->> +	int ret = cc_validate_transition(addr, size);
->> +
->> +	if (ret)
->> +		return ret;
->> +
->> +	return set_memory_decrypted((unsigned long)addr, size >> PAGE_SHIFT);
->> +}
->
-> [Severity: Medium]
-> Does passing a KASAN-tagged addr to set_memory_decrypted() and
-> set_memory_encrypted() fail and leak memory on arm64 CCA Realm guests?
->
-> Under CONFIG_KASAN_SW_TAGS or CONFIG_KASAN_HW_TAGS, page_address(page)
-> returns a linear-map pointer with a non-0xff top-byte tag.  On arm64,
-> cc_validate_transition() succeeds because virt_addr_valid() and
-> virt_to_page() strip the tag, but __set_memory_enc_dec() checks
-> __is_lm_address(addr) without stripping it and returns -EINVAL.
-> alloc_cc_shared_node() and free_cc_shared() then permanently leak the
-> compound allocation.
->
-> Under CONFIG_KASAN_HW_TAGS, hardware MTE tags written during alloc_pages()
-> are also not preserved across a destructive private-to-shared transition,
-> risking tag check faults on subsequent accesses.  Passing
-> (unsigned long)kasan_reset_tag(addr) in cc_make_shared() and
-> cc_make_private(), and accounting for MTE tags under CONFIG_KASAN_HW_TAGS,
-> would avoid both issues.
->
+No functional change; the multi-gen LRU code still lives in vmscan.c.
 
-TF-RMM currently hides MTE from Realm guests, so hardware-tag KASAN is
-not enabled in that configuration. However, I have not found a statement
-in the RMM specification that rules out MTE support for Realm guests.
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+---
+ mm/vmscan.c | 113 ++++++++++++----------------------------------------
+ mm/vmscan.h | 100 ++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 126 insertions(+), 87 deletions(-)
 
-For an implementation that supports MTE, would we need to restore
-allocation tags after a private/shared transition?
-
-@@ -284,6 +285,9 @@ int __set_memory_enc_dec(unsigned long addr, int numpages, bool encrypt)
- 	if (!is_realm_world())
- 		return 0;
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index bd966d911f04..7b61e06d96b0 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -70,50 +70,17 @@
+ #include "memory-failure.h"
+ #include "page_alloc.h"
+ #include "swap.h"
++#include "vmscan.h"
  
-+	/* Callers may supply a KASAN-tagged linear-map address. */
-+	addr = (unsigned long)kasan_reset_tag((void *)addr);
-+
- 	if (!__is_lm_address(addr))
- 		return -EINVAL;
+ #define CREATE_TRACE_POINTS
+ #include "trace_vmscan.h"
  
-@@ -314,9 +318,22 @@ int __set_memory_enc_dec(unsigned long addr, int numpages, bool encrypt)
- 	if (ret)
- 		return ret;
+-#ifdef ARCH_HAS_PREFETCHW
+-static inline void prefetchw_prev_lru_folio(struct folio *folio,
+-		struct list_head *base)
+-{
+-	if (folio->lru.prev != base) {
+-		struct folio *prev;
+-
+-		prev = lru_to_folio(&folio->lru);
+-		prefetchw(&prev->flags);
+-	}
+-}
+-
+-static inline void prefetchw_next_lru_folio(struct folio *folio,
+-		struct list_head *base)
+-{
+-	if (folio->lru.next != base) {
+-		struct folio *next;
+-
+-		next = list_entry(folio->lru.next, struct folio, lru);
+-		prefetchw(&next->flags);
+-	}
+-}
+-#else
+-static inline void prefetchw_prev_lru_folio(struct folio *folio,
+-		struct list_head *base)
+-{
+-}
+-
+-static inline void prefetchw_next_lru_folio(struct folio *folio,
+-		struct list_head *base)
+-{
+-}
+-#endif
+-
+ /*
+  * From 0 .. MAX_SWAPPINESS.  Higher means more swappy.
+  */
+ int vm_swappiness = 60;
  
--	return __change_memory_common(addr, PAGE_SIZE * numpages,
--				      __pgprot(PTE_PRESENT_VALID_KERNEL),
--				      __pgprot(PTE_PRESENT_INVALID));
-+	ret = __change_memory_common(addr, PAGE_SIZE * numpages,
-+				     __pgprot(PTE_PRESENT_VALID_KERNEL),
-+				     __pgprot(PTE_PRESENT_INVALID));
-+	if (ret)
-+		return ret;
-+
-+	/* The transition may have destroyed the allocation tags. */
-+	if (kasan_hw_tags_enabled()) {
-+		struct page *page = virt_to_page((void *)addr);
-+		int i;
-+
-+		for (i = 0; i < numpages; i++)
-+			kasan_unpoison_range(page_address(page + i), PAGE_SIZE);
-+	}
-+
-+	return 0;
+-static int sc_swappiness(struct scan_control *sc, struct mem_cgroup *memcg)
++int sc_swappiness(struct scan_control *sc, struct mem_cgroup *memcg)
+ {
+ 	if (sc->proactive && sc->proactive_swappiness)
+ 		return *sc->proactive_swappiness;
+@@ -132,7 +99,7 @@ static bool cgroup_reclaim(struct scan_control *sc)
+  * Returns true for reclaim on the root cgroup. This is true for direct
+  * allocator reclaim and reclaim through cgroup interfaces on the root cgroup.
+  */
+-static bool root_reclaim(struct scan_control *sc)
++bool root_reclaim(struct scan_control *sc)
+ {
+ 	return !sc->target_mem_cgroup || mem_cgroup_is_root(sc->target_mem_cgroup);
+ }
+@@ -166,7 +133,7 @@ static bool cgroup_reclaim(struct scan_control *sc)
+ 	return false;
  }
  
- #ifdef CONFIG_DEBUG_PAGEALLOC
+-static bool root_reclaim(struct scan_control *sc)
++bool root_reclaim(struct scan_control *sc)
+ {
+ 	return true;
+ }
+@@ -177,14 +144,8 @@ static bool writeback_throttling_sane(struct scan_control *sc)
+ }
+ #endif
+ 
+-static inline bool is_exec_file_folio(const struct folio *folio,
+-		const vma_flags_t *vma_flags)
+-{
+-	return vma_flags_test(vma_flags, VMA_EXEC_BIT) && folio_is_file_lru(folio);
+-}
+-
+-static void set_task_reclaim_state(struct task_struct *task,
+-				   struct reclaim_state *rs)
++void set_task_reclaim_state(struct task_struct *task,
++			    struct reclaim_state *rs)
+ {
+ 	/* Check for an overwrite */
+ 	WARN_ON_ONCE(rs && task->reclaim_state);
+@@ -199,7 +160,7 @@ static void set_task_reclaim_state(struct task_struct *task,
+  * flush_reclaim_state(): add pages reclaimed outside of LRU-based reclaim to
+  * scan_control->nr_reclaimed.
+  */
+-static void flush_reclaim_state(struct scan_control *sc)
++void flush_reclaim_state(struct scan_control *sc)
+ {
+ 	/*
+ 	 * Currently, reclaim_state->reclaimed includes three types of pages
+@@ -235,8 +196,8 @@ static void flush_reclaim_state(struct scan_control *sc)
+ 	}
+ }
+ 
+-static bool can_demote(int nid, struct scan_control *sc,
+-		       struct mem_cgroup *memcg)
++bool can_demote(int nid, struct scan_control *sc,
++		struct mem_cgroup *memcg)
+ {
+ 	struct pglist_data *pgdat = NODE_DATA(nid);
+ 	nodemask_t allowed_mask;
+@@ -294,9 +255,8 @@ static inline bool reclaimable_anon_is_low(struct mem_cgroup *memcg,
+ }
+ #endif /* CONFIG_SWAP */
+ 
+-static inline bool can_reclaim_anon_pages(struct mem_cgroup *memcg,
+-					  int nid,
+-					  struct scan_control *sc)
++bool can_reclaim_anon_pages(struct mem_cgroup *memcg, int nid,
++			     struct scan_control *sc)
+ {
+ 	if (memcg == NULL) {
+ 		/*
+@@ -402,7 +362,7 @@ void drop_slab(void)
+ 			     PGSCAN_##type - PGSCAN_KSWAPD);		\
+ 	} while (0)
+ 
+-static int reclaimer_offset(struct scan_control *sc)
++int reclaimer_offset(struct scan_control *sc)
+ {
+ 	CHECK_RECLAIMER_OFFSET(DIRECT);
+ 	CHECK_RECLAIMER_OFFSET(KHUGEPAGED);
+@@ -1092,7 +1052,7 @@ static int folio_inc_lru_refs_walk(struct folio *folio, struct lruvec *lruvec,
+  * Return: true if the caller should activate the folio, false to put it
+  * back in an older gen and wait for a second chance.
+  */
+-static bool folio_inc_lru_refs_isolated(struct folio *folio, const vma_flags_t *vma_flags)
++bool folio_inc_lru_refs_isolated(struct folio *folio, const vma_flags_t *vma_flags)
+ {
+ 	unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
+ 	unsigned int refs;
+@@ -1105,11 +1065,6 @@ static bool folio_inc_lru_refs_isolated(struct folio *folio, const vma_flags_t *
+ 	/* Promote second page table access or executable */
+ 	return lru_refs_is_workingset(refs) || is_exec_file_folio(folio, vma_flags);
+ }
+-#else
+-static bool folio_inc_lru_refs_isolated(struct folio *folio, const vma_flags_t *vma_flags)
+-{
+-	return false;
+-}
+ #endif /* CONFIG_LRU_GEN */
+ 
+ static enum folio_references folio_check_references(struct folio *folio,
+@@ -1451,7 +1406,7 @@ static void memcg_wait_writeback(struct folio *folio)
+ /*
+  * shrink_folio_list() returns the number of reclaimed pages
+  */
+-static unsigned int shrink_folio_list(struct list_head *folio_list,
++unsigned int shrink_folio_list(struct list_head *folio_list,
+ 		struct pglist_data *pgdat, struct scan_control *sc,
+ 		struct reclaim_stat *stat, bool ignore_references,
+ 		struct mem_cgroup *memcg)
+@@ -2323,8 +2278,8 @@ static bool too_many_isolated(struct pglist_data *pgdat, int file,
+  *
+  * Note: The caller must not hold any lruvec lock.
+  */
+-static unsigned int move_folios_to_lru(struct list_head *list, unsigned long seq,
+-		bool do_rotate)
++unsigned int move_folios_to_lru(struct list_head *list, unsigned long seq,
++				bool do_rotate)
+ {
+ 	int nr_pages, nr_moved = 0;
+ 	struct lruvec *lruvec = NULL;
+@@ -2413,10 +2368,10 @@ static int current_may_throttle(void)
+ 	return !(current->flags & PF_LOCAL_THROTTLE);
+ }
+ 
+-static void handle_reclaim_writeback(unsigned long nr_taken,
+-				     struct pglist_data *pgdat,
+-				     struct scan_control *sc,
+-				     struct reclaim_stat *stat)
++void handle_reclaim_writeback(unsigned long nr_taken,
++			      struct pglist_data *pgdat,
++			      struct scan_control *sc,
++			      struct reclaim_stat *stat)
+ {
+ 	/*
+ 	 * If dirty folios are scanned that are not queued for IO, it
+@@ -2953,8 +2908,9 @@ static inline void calculate_pressure_balance(struct scan_control *sc,
+ 	*denominator = ap + fp;
+ }
+ 
+-static unsigned long apply_proportional_protection(struct mem_cgroup *memcg,
+-		struct scan_control *sc, unsigned long scan)
++unsigned long apply_proportional_protection(struct mem_cgroup *memcg,
++					     struct scan_control *sc,
++					     unsigned long scan)
+ {
+ 	unsigned long min, low, usage;
+ 
+@@ -4700,7 +4656,7 @@ static bool lruvec_is_reclaimable(struct lruvec *lruvec, struct scan_control *sc
+ /* to protect the working set of the last N jiffies */
+ static unsigned long lru_gen_min_ttl __read_mostly;
+ 
+-static void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc)
++void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc)
+ {
+ 	struct mem_cgroup *memcg;
+ 	unsigned long min_ttl = READ_ONCE(lru_gen_min_ttl);
+@@ -5849,7 +5805,7 @@ static void shrink_many(struct pglist_data *pgdat, struct scan_control *sc)
+ 		goto restart;
+ }
+ 
+-static void lru_gen_shrink_lruvec(struct lruvec *lruvec, struct scan_control *sc)
++void lru_gen_shrink_lruvec(struct lruvec *lruvec, struct scan_control *sc)
+ {
+ 	struct blk_plug plug;
+ 
+@@ -5870,7 +5826,7 @@ static void lru_gen_shrink_lruvec(struct lruvec *lruvec, struct scan_control *sc
+ 	blk_finish_plug(&plug);
+ }
+ 
+-static void lru_gen_shrink_node(struct pglist_data *pgdat, struct scan_control *sc)
++void lru_gen_shrink_node(struct pglist_data *pgdat, struct scan_control *sc)
+ {
+ 	struct blk_plug plug;
+ 	unsigned long scanned = sc->nr_scanned;
+@@ -6618,23 +6574,6 @@ static int __init init_lru_gen(void)
+ };
+ late_initcall(init_lru_gen);
+ 
+-#else /* !CONFIG_LRU_GEN */
+-
+-static void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc)
+-{
+-	BUILD_BUG();
+-}
+-
+-static void lru_gen_shrink_lruvec(struct lruvec *lruvec, struct scan_control *sc)
+-{
+-	BUILD_BUG();
+-}
+-
+-static void lru_gen_shrink_node(struct pglist_data *pgdat, struct scan_control *sc)
+-{
+-	BUILD_BUG();
+-}
+-
+ #endif /* CONFIG_LRU_GEN */
+ 
+ static void shrink_lruvec(struct lruvec *lruvec, struct scan_control *sc)
+diff --git a/mm/vmscan.h b/mm/vmscan.h
+index a2c7e5446f97..b64b3f93e1aa 100644
+--- a/mm/vmscan.h
++++ b/mm/vmscan.h
+@@ -1,12 +1,20 @@
+ /* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Shared declarations between the core vmscan machinery in mm/vmscan.c and
++ * the multi-gen LRU implementation in mm/lru_gen.c.
++ */
+ #ifndef _MM_VMSCAN_H
+ #define _MM_VMSCAN_H
+ 
+ #include <linux/gfp_types.h>
+ #include <linux/mm_inline.h>
++#include <linux/mm_types.h>
++#include <linux/mmzone.h>
+ #include <linux/nodemask.h>
++#include <linux/prefetch.h>
+ #include <linux/swap.h>
+ #include <linux/types.h>
++#include <linux/vmstat.h>
+ 
+ struct scan_control {
+ 	/* How many pages shrink_list() should reclaim */
+@@ -119,6 +127,71 @@ struct scan_control {
+ 	struct reclaim_state reclaim_state;
+ };
+ 
++int sc_swappiness(struct scan_control *sc, struct mem_cgroup *memcg);
++bool root_reclaim(struct scan_control *sc);
++void set_task_reclaim_state(struct task_struct *task,
++			    struct reclaim_state *rs);
++void flush_reclaim_state(struct scan_control *sc);
++bool can_demote(int nid, struct scan_control *sc, struct mem_cgroup *memcg);
++bool can_reclaim_anon_pages(struct mem_cgroup *memcg, int nid,
++			    struct scan_control *sc);
++int reclaimer_offset(struct scan_control *sc);
++unsigned long apply_proportional_protection(struct mem_cgroup *memcg,
++					    struct scan_control *sc,
++					    unsigned long scan);
++unsigned int shrink_folio_list(struct list_head *folio_list,
++				struct pglist_data *pgdat,
++				struct scan_control *sc,
++				struct reclaim_stat *stat,
++				bool ignore_references,
++				struct mem_cgroup *memcg);
++unsigned int move_folios_to_lru(struct list_head *list, unsigned long seq,
++				bool do_rotate);
++void handle_reclaim_writeback(unsigned long nr_taken,
++			      struct pglist_data *pgdat,
++			      struct scan_control *sc,
++			      struct reclaim_stat *stat);
++
++static inline bool is_exec_file_folio(const struct folio *folio,
++		const vma_flags_t *vma_flags)
++{
++	return vma_flags_test(vma_flags, VMA_EXEC_BIT) && folio_is_file_lru(folio);
++}
++
++#ifdef ARCH_HAS_PREFETCHW
++static inline void prefetchw_prev_lru_folio(struct folio *folio,
++		struct list_head *base)
++{
++	if (folio->lru.prev != base) {
++		struct folio *prev;
++
++		prev = lru_to_folio(&folio->lru);
++		prefetchw(&prev->flags);
++	}
++}
++
++static inline void prefetchw_next_lru_folio(struct folio *folio,
++		struct list_head *base)
++{
++	if (folio->lru.next != base) {
++		struct folio *next;
++
++		next = list_entry(folio->lru.next, struct folio, lru);
++		prefetchw(&next->flags);
++	}
++}
++#else
++static inline void prefetchw_prev_lru_folio(struct folio *folio,
++		struct list_head *base)
++{
++}
++
++static inline void prefetchw_next_lru_folio(struct folio *folio,
++		struct list_head *base)
++{
++}
++#endif
++
+ #ifdef CONFIG_LRU_GEN
+ /* Number of pages of @type in generation @seq below @max_zone */
+ static inline unsigned long lruvec_gen_size(struct lru_gen_folio *lrugen,
+@@ -133,6 +206,33 @@ static inline unsigned long lruvec_gen_size(struct lru_gen_folio *lrugen,
+ 
+ 	return size;
+ }
++
++void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc);
++void lru_gen_shrink_lruvec(struct lruvec *lruvec, struct scan_control *sc);
++void lru_gen_shrink_node(struct pglist_data *pgdat, struct scan_control *sc);
++bool folio_inc_lru_refs_isolated(struct folio *folio,
++				 const vma_flags_t *vma_flags);
++#else
++static inline void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc)
++{
++	BUILD_BUG();
++}
++
++static inline void lru_gen_shrink_lruvec(struct lruvec *lruvec, struct scan_control *sc)
++{
++	BUILD_BUG();
++}
++
++static inline void lru_gen_shrink_node(struct pglist_data *pgdat, struct scan_control *sc)
++{
++	BUILD_BUG();
++}
++
++static inline bool folio_inc_lru_refs_isolated(struct folio *folio,
++					       const vma_flags_t *vma_flags)
++{
++	return false;
++}
+ #endif /* CONFIG_LRU_GEN */
+ 
+ #endif /* _MM_VMSCAN_H */
+-- 
+2.34.1
 
 
