@@ -1,105 +1,127 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1A61E606A33A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 15:33:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 81034606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 15:39:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHGXiC9X
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JM1R4bZZ
 Received: by kanga.kvack.org (Postfix)
-	id D2E166B05B6; Wed, 23 Dec 2026 10:33:23 -0500 (EST)
+	id 23C9E6B05B8; Wed, 23 Dec 2026 10:39:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D04406B05B7; Wed, 23 Dec 2026 10:33:23 -0500 (EST)
+	id 1EDF66B05B9; Wed, 23 Dec 2026 10:39:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C41CE6B05B8; Wed, 23 Dec 2026 10:33:23 -0500 (EST)
+	id 103ED6B05BA; Wed, 23 Dec 2026 10:39:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id A34A36B05B6
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 10:33:23 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id DE3D9160789
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 15:33:22 +0000 (UTC)
-X-FDA: 85575641844.08.B395308
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf21.hostedemail.com (Postfix) with ESMTP id AD4911C0005
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 15:33:20 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IHGXiC9X;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id E72A76B05B8
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 10:38:59 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 3D3D71C3CEB
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 15:38:58 +0000 (UTC)
+X-FDA: 85575655956.17.EB821AC
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	by imf27.hostedemail.com (Postfix) with ESMTP id D278F40003
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 15:38:50 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=JM1R4bZZ;
+	spf=pass (imf27.hostedemail.com: domain of peterx@redhat.com designates 170.10.133.124 as permitted sender) smtp.mailfrom=peterx@redhat.com;
+	dmarc=pass (policy=quarantine) header.from=redhat.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798040000;
-	b=4IQmlSKyrIpZK4BL2JtG11I8EhX5DoSBa8qivrg/jqRrjiiKTW9vpfjUJ7/fDsGqBH685Q
-	/Vz2L8g47mawx45dzz2eY0RaRVi3qSRbXqaaW24wm2q6o74ZPSzNsd290Rb9swlf9+SaTu
-	182JvQBj2kcRh5ueg6wv1wfXqeFLR6M=
+	t=1798040331;
+	b=4HETazLmFWNTKuAKnHbw6iW6da/a9M1acKbE4B/0fk0mJC2IH40eqiK1ModIaIoomcET2T
+	vbzkhLiXoS0gumlbiURpwc3+KiDxOozpAMrCl8/TY1ikkuJvaF2QFYeIHmUZK5ep/blNbh
+	vLJvhQIFVZWIfYzzF4hEEOZ/En68MWY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798040000;
+	s=arc-20220608; t=1798040331;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=vwXqZsjKKYriX5kAWCNxXNDGXUQswZjTvw8VC3+Dgdo=;
-	b=bhXyIYNol9fljysXiWJNOo8LPIGHrsQnpvsb6ucWglVJ8QF7UwOzvY1D9a0yFFLBhsLb2Y
-	GYVrNfwHEE7dNZZGGgRtrWPlGA/xsJIAsXlrG2CHgX9FofzHkLotc9yQwFM6D+EA5/NDrK
-	uZp3uyinXGPu7tCGfmm7poiW/yhB2o4=
+	bh=HGe54ZgrgBSpCO2YFYFhaRu0n0bMFmn36aA1TwewIpg=;
+	b=4Yt/hfWaEkLZzByjPL6ktI7OY5h3iK7qUMq5Pwxy8gf1V5wuGS7kSUFaQmiqxvGn+pb4BB
+	JEU6NDx26X3rZXhNlGZd0QoqnOkE/Y6DpZPN5GD7tXaUHsKjDxixsAHeVgfHXLl+joYd6p
+	1j/Am45GdstLRlnRxV9kPq9420ZnNBc=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IHGXiC9X;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C10534220B;
-	Wed, 23 Dec 2026 15:33:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92D821F000D9;
-	Wed, 23 Dec 2026 15:33:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798039999;
-	bh=vwXqZsjKKYriX5kAWCNxXNDGXUQswZjTvw8VC3+Dgdo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IHGXiC9XKpryM/7J2wYBtJjEilSvbFJdTPjpH6SPDSYysGYEsrvGICNRis8jEitTL
-	 M+QmMS4NXuhVyBHEnLxJTWCEtCvmp2dA+N/Rwtn3snGRmJUy0DGnKWK3Q8dCBrAFhJ
-	 T2SXQ/uVwlP00qkvA/v1gzhyCP1RYW5wV8o1qol+hOpdr029xI4YhicdTZAnua9yzT
-	 n+p2DlD46NMy5lX5AYE8xOrOuy/WkIbnG2i2FQC6YSDJ1Xm/CxKOc1YgdyaROuTQ2z
-	 yw7+AOYGvCpCYXfqyI1uYLnPlCdMv0RQ0jSVIInsM+kEwwT/Lx+ugF9VMojYDX35W8
-	 a9rVhTVugf+4w==
-Date: Wed, 23 Dec 2026 15:33:10 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org, 
-	daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com, peterz@infradead.org, 
-	jannh@google.com, eddyz87@gmail.com, memxor@gmail.com, mhiramat@kernel.org, 
-	jolsa@kernel.org, akpm@linux-foundation.org, liam@infradead.org, surenb@google.com, 
-	david@kernel.org, vbabka@kernel.org, hughd@google.com, kees@kernel.org, 
-	mingo@redhat.com, tglx@kernel.org, x86@kernel.org, gourry@gourry.net, 
-	martin.kelly@crowdstrike.com, andrey.grodzovsky@crowdstrike.com, 
-	linux-open-source@crowdstrike.com, linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH bpf-next v2 0/4] uprobes: Don't stall fork() when
- mmap_lock is busy
-Message-ID: <ayvpoqhS0PES-hDM@gremlin>
-References: <20261216034126.786115-1-jp.kobryn@linux.dev>
- <DNMI008AK7YW.1EILB8ME2WB5D@gmail.com>
- <af0c8f42-5a02-4c19-9e78-ff5acd6b10af@linux.dev>
- <ayVQdeotgdsx7ZI9@gremlin>
- <1e514b3b-1661-4913-9cb9-d8d32ff5b534@linux.dev>
- <ayV0ZGOfSrMpPRdE@gremlin>
- <ayV13vZnYfP-M4NO@gremlin>
- <8a28bfcb-8404-459b-8ccb-c145b13b754c@linux.dev>
+	imf27.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=JM1R4bZZ;
+	spf=pass (imf27.hostedemail.com: domain of peterx@redhat.com designates 170.10.133.124 as permitted sender) smtp.mailfrom=peterx@redhat.com;
+	dmarc=pass (policy=quarantine) header.from=redhat.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798040330;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HGe54ZgrgBSpCO2YFYFhaRu0n0bMFmn36aA1TwewIpg=;
+	b=JM1R4bZZ49HBsAw8d1iMAmTWyXnJ3pjvzgIjp6oV6HWwJwkKwk7nLShGkCk92b4gNwNUB7
+	7rbo+byreuSitarVBFchlGSoZZUssiNNThcNN+1nTYjFwxRt6GkL7+1HY5Lsfv99ks1kJM
+	XITTA05jhkBA51A9S0nZFHLB1jRRDDM=
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com
+ [209.85.219.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-614-oJ5q-ofIPD2BphplPItHBQ-1; Wed, 23 Dec 2026 15:38:48 +0000
+X-MC-Unique: oJ5q-ofIPD2BphplPItHBQ-1
+X-Mimecast-MFC-AGG-ID: oJ5q-ofIPD2BphplPItHBQ_1798040328
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-926551e1f83so9516466d6.1
+        for <linux-mm@kvack.org>; Wed, 23 Dec 2026 07:38:48 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798040328; x=1798645128;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HGe54ZgrgBSpCO2YFYFhaRu0n0bMFmn36aA1TwewIpg=;
+        b=woECe+S5MYoK8AaEe82RZN+ZiHsvZccWZILMDrJjSbx/w09lQTgEIeEgEpF60Ptq1R
+         1wTSzCOUFKMqR+1/VlFdNWVirDYWGBIQIMaEgS03CXbgiOTO6SoQ123szwxHySxYOp+W
+         dyMAXLMRv6Fs+sQxv4dTPgclFTD9pc1mn92SxrgjIwndRnM0oKfW+JDtPZSfqg0H5psU
+         +TJkXmp9/48wv4SIq5fOHJYR1zp/e8T65lcMpyMo88xTIJ6Mdpz75mn4vR5iBJ3TPgdr
+         Wzgpx3ADmgbHVFneKpg69SkvB88xbe3nTfrNAwqaduFhDkR8tSypIyiWLMhf4R223PpQ
+         bgow==
+X-Forwarded-Encrypted: i=1; AL+hErEl2aGPaP5b8eYl2DzrAn6zChhgJpC1sCWHRzJ7vvCuWlyd4o8sCYeO9ymNH1ugEb0e0JK1ra5nog==@kvack.org
+X-Gm-Message-State: AB4q+uGMcRT7IB0l9rM46sikkhAws2y4cynAp+4zlNkrWn1SG7O6uZxy
+	Sih+9zK9UhTgkMinnyXzbYAMG0cycKR8LmqVXDvHmdRJoDipgkK0up/q0z/lYqN4OGuqQJmHhI2
+	lhs6XWz3G1gwivsUnl0e7Jsqz2AqJj450b5KJynOxz4WeWKNU+8ce
+X-Gm-Gg: AZFdTZej4129uRWVTeAggvYKmdnhG3gxpBE6DfczMXinYk0Gc/jrbBMwZ96Fy8tE0N2
+	+lmH/JgLgJuzoVKr5pmJITQPw7jM5Qys/pd1EnVANAK8laKJ3HWam1d3TUSd8s/Q0Higkd50jhn
+	6cHwgvw/LhCgnJwPsZP/b5WH6fGT30mwI+Cv7s0e/9jUvolWPcCGpKTMpUTCq1ceQdF9wIsCTbk
+	epr0ZDfWilpM6tJrsAuOKmvkgArta3gRJDb5lgQvy+nEhWf9VZsjf2hWj0PvVB3qDrzpfafC4+s
+	ahh6H8j1TNLNGcnl0nTr9ClLIYQzH9yI+REpyW2/DOLOi7l0kf+xuPNZvmHC/X+eqY/zEwJEp7t
+	GUPrci9tBzpTblw17GgZyU4KCHQ/gvU4ciJ53B5j5MkVMjGfA6Uu83i8=
+X-Received: by 2002:a05:6214:230b:b0:924:963a:63d0 with SMTP id 6a1803df08f44-9249fe7e269mr112543336d6.54.1798040327686;
+        Wed, 23 Dec 2026 07:38:47 -0800 (PST)
+X-Received: by 2002:a05:6214:230b:b0:924:963a:63d0 with SMTP id 6a1803df08f44-9249fe7e269mr112542926d6.54.1798040327223;
+        Wed, 23 Dec 2026 07:38:47 -0800 (PST)
+Received: from localhost ([142.188.212.246])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924e16c51d5sm47566086d6.17.2026.12.23.07.38.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 07:38:46 -0800 (PST)
+Date: Wed, 23 Dec 2026 10:38:45 -0500
+From: Peter Xu <peterx@redhat.com>
+To: Shawn Shao <shawnq1@163.com>
+Cc: akpm@linux-foundation.org, rppt@kernel.org, linux-mm@kvack.org
+Subject: Re: [PATCH] mm/userfaultfd: wake copied pages after result copyout
+ faults
+Message-ID: <ayvrBXi4lOGTE7s7@zhexu-thinkpadt14gen5.rmtcaon.csb>
+References: <20261207144353.4092886-1-shawnq1@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+In-Reply-To: <20261207144353.4092886-1-shawnq1@163.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 2v3Z9pS8NH4N-fGUKftjpt-pudbUsexcQcF-F_JWrbQ_1798040328
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <8a28bfcb-8404-459b-8ccb-c145b13b754c@linux.dev>
-X-Stat-Signature: 5fasygb1495rrod6ho3jyzzygmcffwns
-X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Stat-Signature: 8x8ya5wsjyuj1r9hwgtjdft5mi663gby
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: AD4911C0005
-X-HE-Tag: 1798040000-684295
-X-HE-Meta: U2FsdGVkX1/R15UutiAQLPcl41IAXO1w6WpDHhNA9aaFTx0b+RG+XHL8AOSPdGVsvBgvIcH/yZDcEgu9QQqrDRO+x66/wX+emMbmKTe7puajRmLe5v1SYy9PuMyc3u+EyIrQEBVqyrvMnHXZhuf+QkAOH1ndhDqnTs4fW9TxAwmoKuTib4mJ/i4LZkOLNg30pEmg+opgCbxQasLigDPaWq2qKvbgTgT0YDIvogbKZv10yL/QUkmklwuxkIXtXBT7s1ggItvRCWiXCLPBtqxhIBRIFdzguvkDJKHCD8ISpfAQGni+x0QTpJAMZgtgS+8Uv1F+mjBTL+A43bTCw98+LgCH/qfZt7y3bQJClPAawnw4nqhqtd3tA9x4jichx6dRi6cWxEvYsS7Qi9UgD8y0D/bdWGzt30NEf0JUU/VXJldim7MiieH9FmBThA0a1/yAOebvXqIy1CJqP4We3iL7anfpmPEH6fijOAFtzq54tryjjW/TrSL7siiiBr1gzv0x54+C4cgA9SNU0BvTZgY+i4+vtvUx4vgHzL/tqyYVOmXfZNYxnvv/mdybadQwdrfLpFvmzxnPN/+iVWuoFZqlOAyqXLMw0DqdbMEcv9aPCBIJr7H7d0RFeezLM8LhWmls/EmOdR/1FgrpMuStBLw3+mEVoqeNVJqMnDnD5pK6NDqajMexKFUsLG3XIGMkkF3ryBspZnm78JMZQRim0dkHqT4h1L6grE+rauKd7AT+GAM2tx9wx70SI4/m2jm1mm4v/Dl/5CKam/XKd5YNgs7ds50QpdVR1Jutj7PxMqk6HRAaT+aYR4vDQ3QTJNR1AtZL1utV/lkcf4V0eEsnyFc+cT0dXy9HoSJMUJMjSpC/Wg4f9DClS8CC1AhLPSlwD+IdfOc6lKbaIGpfIzi4IhwMsChGYERhMmEvqj29gTK8fK2Wy5yxujJR2hh7P1mpBjy7CMRQW+xrXgizKn3rb4E
- 8HMc7+27
- T2oYSA3bP8bnE5+B9xlIGeqo4N+C+rI3PVdFP+0WKvJx10ecJf/aNAihlOsWaWtvFZFUz3KoOwYT7vi/GB8vZoPLZ3c3aYF6iTI2u8U1rsiWsyLoizNIWBB2W9cj6Uap4jdkTCCGjPvkHXVUW2OR97i4CT3v3FQK/9MMsa+rav2Cehq/HaFaCY+eK+7PEI/mvfkru2zJ80odr7C0PuuSEY26D3sJmP2P4SJHSLNTtuL8V4mRQLC4yV9zfnIj/DItRu1MW87nfVsB+AWtovoWQdD1PngIwZCLeX+y17sbaronlCwqgDHqbNzgaJmmonJTUP624w5zanS2CnKPMnZoAhd+pINxbSgSadWv7VT5IZaSP2hZS/Kj+7E0bDDTDvsD2+LBuFRepncNEj7bB+YFOhwMAfBD/I8j4gu7zZT42jOaqb2x0OGVKv7+qEmXzgmmqm03P0mBzrLunERmZdRy7UaA98n+R3eziAevratz8wAEeBVwiPKKyy3xTyqfBMLcZGwV0cg4ouysyMD9G725XfUgqDtxMp4vp7nk+iSzVSHSbhD/rZKcnA8Vme8ZNzgocYIGCeUzjZMQsZ5pYwffWR1SczNr8KqwRfH59
+X-Rspamd-Queue-Id: D278F40003
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798040330-355244
+X-HE-Meta: U2FsdGVkX198tlV+B5j9jPt7rNf/KEVHL4Zx2Ew7gxd4X7Q0O5tPb3a3xfJqlt0GXq3w4yfbgvyFerfQsW9eyX2NbUEgatL3pyZOGmCkKpwLGm7okcPRP99guBX+jBf+M9gVlJJ5JeH0s6KtJq21l2eHxYGtBJPFWhMW3/a06ph126p0QNSJcERbi3U9WMez+nPgVBf97Xfj96SIgxyTsZHsz+KlcM+6SsXyQN5DWhdHTcjOtKMQr0s81iy6wnoX1KUOyAwY0BJr8JWexPu79Na4gka1L0nMw6Om1Qv/6kAjPin5WSTv2cZLZSk7TtfQqTLwj5GHQCDpcbOtU6N8bwSifBVSPk+zdx9huFiW5x8daM4S/ep8sy/jON4xEHwixgYkxukGlpoxbZfZOPcwjoDu4qjLljkA/J12XTv+V4onIvH2V34PtKtzxv73xpLexGoF8ZZLzc7oMpgwKABQT/Wy7SOLVELQYxS+VJ8Uv5PwM3lOoFGFfAGI573dann6NfImaRF7698JdoKPRCPM68l2CJ90Krsc3xMbobv9pMwd7Ar8SXsAYfJY2bCt+0oJmUTREsIZ253MQ7U6wzxz1nh4l0AVPSTNVMSV74WYS+qOSva5MNRx3CL0VmDTl4669Lc98pRrDypcblhzwfxmBUAq6uAcewj3Q4a2A4iLT+blYMxjwYglt9AHJhCMlU0Yh+cAtj0HmyxFUr8cQUSGQ4nthX0jx5aJR1fIGPKTcwIQ0v6mq4WPkDYIG/6hkxSRC3zJLYyERuPNOhw4GW+JXMPEfUA89CXnmCxqTwvnnH/wBBJnxO9O7mJAPhy2bfHwns7gJmTFmWOetlpyvG6F/NidDZDrP751UwuvvP8wtp+LztcseqHij5+eRJIFHJ3Yhq9fkNZdY0mgYUAit7il/kjAp+n0Al5T3LbMujUTmYWdGTARGsPUnAltokm0lCp44GFCimM5dBWG77QHFpB
+ jDg1kRfT
+ oyZ84LHa7Xq97fL0BSMN+Jlq9Zz5ATCOyDCICDDw2Mkg2SvF3ayvmoKYFAq9mWiQud7LCGFum6K/F5GZNMUw6hDhcimcgEnipudycZfUsA+Y+hi0wutnZZ1VROR5EksoUC1laUUds+xcKKivjBpsyyRNxQp85Agbo3YymDYYEY51ObOiAiJGScbDtw0qa5yFqYApoiivoKiS5TQR3oGQSBYY0Wy2OZ/A85MksQJhvW8d+Objku1xpxiHzIeavLiwk5BNRWonLVy8CgmD/aR3HAV+iflyW0kLFL1XiaelxcCkTPr7Mp8eyIu2CdX9/6/E6Jv1KPzXz2xqZL4jpK1IHQhnSdqTiZ5d7FBZq4Zpj156LgsjSsU9jTw0qIYm+rVMd4kdqJta5sLzDA4WLLv4jK9U/Wo9Oz+WeG74QEVgD8FeLnh5ZxK+qNpfGwA+G+sFy92rWwATHRvum9IlMxgpBRWhsez3tNekHDRmVivCBUOGXpjBwvdWoEY/kNfiJH3QCL9bfWpJo0LS/vsNQEA4LR95XyO1cSCV3e9A52cijt5y9EzNiMlDxOYHeb80EucGxxjDgZLS5ndA6/j3D49oOzK8rUyMQXVz7tWV0uXjiQHVmWCWqDw8NEuAjFyBEvH6W70vsV2j4S7G/34QYg2Shw+1Ro9GxwKPXaNCkrMBFaMRrC9I=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -108,37 +130,90 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 10:51:21AM -0800, JP Kobryn (CrowdStrike) wrote:
-> On 12/18/26 10:05 AM, Lorenzo Stoakes (ARM) wrote:
-> > On Fri, Dec 18, 2026 at 06:01:09PM +0000, Lorenzo Stoakes (ARM) wrote:
-> >> Hmm but we're talking about quite a big redesign in v3? It's last working day of
-> >> -rc7 and you're talking about a respin right?
-> >>
-> >> You're also putting a bunch of work in the fork path too potentially here in
-> >> dup_mmap().
-> >>
-> >> I don't want any of that merged until VMA maintainers have had a chance to
-> >> review it, and Linus said to send early and not later.
-> >>
-> >> So can this wait until 7.6?
-> >>
->
-> v3 might not be the final revision anyway so I think that would be ok.
->
-> >> I am also on holiday from, well now at least in theory :)
->
-> Enjoy. I'm going to explore the SRCU approach in parallel and I'll just respond
-> to this thread letting you and others know how it goes. I'll wait though for
-> your input before a v3.
->
-> >
-> > I have no issue with you sending patches 1 + 2 separately for 7.5 obviously.
-> >
->
-> Let me go ahead and split those off.
+On Mon, Dec 07, 2026 at 02:43:53PM +0000, Shawn Shao wrote:
+> Hello,
 
-Thanks for all and happy holidays :)
+Hi Shawn,
 
---
-Cheers, Lorenzo
+> 
+> userfaultfd_copy() installs pages before writing the byte count to the final
+> copy field in struct uffdio_copy. If that put_user() fails, the function
+> returns -EFAULT before reaching the default wake_userfault() call. The pages
+> are visible in the destination, but a thread waiting for the missing-page
+> fault remains blocked unless userspace issues a separate wake.
+> 
+> When the copyout fails after a positive result, wake the installed range
+> unless UFFDIO_COPY_MODE_DONTWAKE was requested, then preserve the -EFAULT
+> return.
+
+Did you hit this in any reasonable workload?
+
+Say, if the userspace unmapped or mprotect(RO) the vma that holds the input
+buffer during UFFDIO_COPY, it's an userspace bug.  If it's an attacker but
+didn't cause any harm to kernel or other processes, then imho there's no
+point fixing either.
+
+Thanks,
+
+> 
+> On two baseline QEMU boots, the faulting-result case returns -EFAULT, the page
+> is resident with the copied byte, and the worker remains blocked for 500 ms
+> until an explicit wake. With the patch, the same operation still returns
+> -EFAULT but the worker wakes immediately. The valid-result case wakes
+> immediately, while the DONTWAKE control remains blocked until explicitly
+> woken. The patched harness's positive-case assertion expects the missing wake
+> and therefore reports that condition as not observed.
+> 
+> The Gist contains the reproducer, initramfs builder, kernel configuration, and
+> baseline/patched console output.
+> 
+> HEAD commit:    28a23309c8e40d651faf4cc3cc9b71458a11b987
+> git tree:       e278a1c710c228a94d5da930ac0404597987c57e
+> source version: Linux 7.4.0-rc5
+> architecture:   x86-64
+> compiler:       gcc 11.4.0, GNU ld 2.38
+> QEMU:           QEMU emulator version 6.2.0
+> 
+> Gist: https://gist.github.com/shaos26/4d97732b3b67da399648a2aa8db4bc98
+> PoC: https://gist.githubusercontent.com/shaos26/4d97732b3b67da399648a2aa8db4bc98/raw/3a588b315e986fd43bf58cfcd6754bc08cf4a827/poc.c
+> Console output: https://gist.githubusercontent.com/shaos26/4d97732b3b67da399648a2aa8db4bc98/raw/b65cf39da0f900f80c032c46fb010430db8ad7c4/console-output.txt
+> Kernel config: https://gist.githubusercontent.com/shaos26/4d97732b3b67da399648a2aa8db4bc98/raw/39b94c93dfe48facdbad39f513506d2df1040007/kernel-config.txt
+> 
+> Thanks,
+> Shawn Shao
+> 
+> Fixes: 86039bd3b4e6 ("userfaultfd: add new syscall to provide memory externalization")
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
+> ---
+> mm/userfaultfd.c |    9 ++++++++-
+>  1 file changed, 8 insertions(+), 1 deletion(-)
+> 
+> diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+> index 65f7399e79b65..fbfa5efc194de 100644
+> --- a/mm/userfaultfd.c
+> +++ b/mm/userfaultfd.c
+> @@ -4140,8 +4140,15 @@ static int userfaultfd_copy(struct userfaultfd_ctx *ctx,
+>  	} else {
+>  		return -ESRCH;
+>  	}
+> -	if (unlikely(put_user(ret, &user_uffdio_copy->copy)))
+> +	if (unlikely(put_user(ret, &user_uffdio_copy->copy))) {
+> +		if (ret > 0 &&
+> +		    !(uffdio_copy.mode & UFFDIO_COPY_MODE_DONTWAKE)) {
+> +			range.start = uffdio_copy.dst;
+> +			range.len = ret;
+> +			wake_userfault(ctx, &range);
+> +		}
+>  		return -EFAULT;
+> +	}
+>  	if (ret < 0)
+>  		goto out;
+>  	VM_WARN_ON_ONCE(!ret);
+> -- 
+> 2.34.1
+> 
+> 
+
+-- 
+Peter Xu
 
