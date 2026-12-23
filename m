@@ -1,35 +1,35 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2420D606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 03:24:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 24E7F606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 03:24:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S68dFmAY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GNI82TOJ
 Received: by kanga.kvack.org (Postfix)
-	id 3B4E96B05CC; Tue, 22 Dec 2026 22:22:28 -0500 (EST)
+	id 4776C6B05CD; Tue, 22 Dec 2026 22:22:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3654D6B05CD; Tue, 22 Dec 2026 22:22:28 -0500 (EST)
+	id 4007A6B05CE; Tue, 22 Dec 2026 22:22:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 22D2D6B05CE; Tue, 22 Dec 2026 22:22:28 -0500 (EST)
+	id 2C8BC6B05CF; Tue, 22 Dec 2026 22:22:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id CB05E6B05CC
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 22:22:27 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 6830F403A2
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:22:14 +0000 (UTC)
-X-FDA: 85573799388.04.CF42E7E
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id E536E6B05CD
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 22:22:29 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id D78338056D
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:22:13 +0000 (UTC)
+X-FDA: 85573799346.16.2C9E9E6
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf14.hostedemail.com (Postfix) with ESMTP id A2E66100013
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:22:12 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S68dFmAY;
+	by imf04.hostedemail.com (Postfix) with ESMTP id EAA7F4000F
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:22:11 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GNI82TOJ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
 	t=1797996132;
-	b=UZmFylu8Dq78Ko/P4nQc2yuWKf1qX8K20BQvPQhy1pxw5q8f6t3akE2D/0Tkdg2zH7xVUw
-	II+S8DMAOx5gY2NnNUtFBzIRd47Wg6EaEH3Lim3A6+wwNyMzmqVgGRWrHoSQvIaZe9Zexe
-	sdbYWEKmLR1pUlaUDNyMb8Ew6js7V6A=
+	b=lH+CdsyF7mXZLeK3TZm9g/9asQHK7QDk0R1WA+iDfyMTMgVSKL73PUeCbe8m6Hfh7mHSZB
+	x4jILbrepo44xhXMAKtNoarmGYOT+RDvcPzvSG0q6xUhc5V7sAgM+wWj5Y2Jd+A68ZV6M1
+	Sj2iSuz3mssLzotdZ5U5VbU7zASuKqE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1797996132;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
@@ -37,60 +37,59 @@ ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=g4YUtMT4bXxSZs98StF82yhdy9C8vxpcC6VOjINQlIU=;
-	b=nMXdnVrwQFK5dCVGkE4p6hy8zrvWMvcUfTviFX28NpPYUGeppsP7+liZkXtA3aPF1zQzL3
-	LrZ6kIN07XjpcqDq9rrcRUgdlDM5j7HAOI1lwE9uda8RNMBiDjnUq/VI8qqbQHcTPfRob5
-	W5o6Tx5zaOZY88jtlR+ggLdzGA3YPf0=
+	bh=z36oF7OKSLbqodnu1hpIZR+he4j31tFtKCaYV5NoQqo=;
+	b=rNL6isxVtOHgaLZyeZt3HnJn7QdZVMbZS8QqeKFE/XSLuJubPD7ZWryPwQi8+FFYI7w6w4
+	gRYubGJNDJdYcP5uK524NpNBAAkyRL3JIdvAckppShVhHLW9vPqqEDMBwIeSalEf1fRkjq
+	TkiqfRJxtzPS8wSxi10oqUaAUDtnWf0=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S68dFmAY;
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GNI82TOJ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3EB8060E6D;
-	Wed, 23 Dec 2026 03:22:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B12F91F000D9;
+	by tor.source.kernel.org (Postfix) with ESMTP id 8955A60098;
 	Wed, 23 Dec 2026 03:22:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E09B91F000D9;
+	Wed, 23 Dec 2026 03:22:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797996132;
-	bh=g4YUtMT4bXxSZs98StF82yhdy9C8vxpcC6VOjINQlIU=;
+	s=k20260515; t=1797996131;
+	bh=z36oF7OKSLbqodnu1hpIZR+he4j31tFtKCaYV5NoQqo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=S68dFmAYIu/Z14E5wuyZEbzePlnT7dhM7E/LgAJKJ++5BR3POb080d26gGjNpaxNH
-	 3lrq4mThySOvyb0/90qtIDwS5jYp52XaWRwZw+QvcIYbrKc/AeWFCqUxoExqbzzn54
-	 wfedr6P3Ar/wmgu3KkJfGVMOcXCQHpVT0tso5IZfsRHh3B7A6n8UzSPkRcUw/RkK4e
-	 fHToBOCT5wyb4T5usqX8Zpogv/OTSLd/PTWKRmVKMo+mgAwqUGjpDGiS5Vh3ADY+tO
-	 2U7g21n06IcE/4Q2tpNBM6W4IpsO3nwp1LU9X8D2ccR3x2ZeeQtTlDzg+rm5DhfmkH
-	 3seMExaCMc4UQ==
-Message-ID: <sashiko-outbox-285382@kernel.org>
+	b=GNI82TOJva//Rdyh9acmPoilIQqq48iDiA+urosyLRbyE7gea/HtXY8hKrXYIscMK
+	 h67o+fFCQF4YVsp8zkTrERWcBxAy4t2PiOi6KIREV8fP+8G7nqFmp5b84+A/hL/PTi
+	 c7fH/Ava3lWgJ91ZWl70Tt6d1uyNYV7IKBmBJok1PxhIM8Oyf38fdMtK4oCxKuCdY/
+	 RDloxIsF28ZKlKro20/6WdZKzgbv1ocfOIoPDOpa4b6oUsYJLXSSG+C60udI/tN/C5
+	 NAtq+JEqt3ytOSF40zJGo/ZpYyMOgVxBqqSnU4CE1Hqa1OQECajxt3d8yyUJe4ksr4
+	 7BJRRbbQxs6aA==
+Message-ID: <sashiko-outbox-285381@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 44/45] maple_tree: read node->parent once in
- mas_ascend()
+Subject: Re: [PATCH 43/45] mm: use vma_lookup() in lock_vma_under_rcu()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TGlhbSBSLiBIb3dsZXR0IChHb29nbGUp?= <liam@infradead.org>, "Andrew
  Morton" <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, "Alice Ryhl" <aliceryhl@google.com>, "Andrew
- Ballance" <andrewjballance@gmail.com>, =?utf-8?b?TWF0dGhldyBXaWxjb3gg?=
- =?utf-8?b?KE9yYWNsZSk=?= <willy@infradead.org>
-In-Reply-To: <20261222031645.121343-45-liam@infradead.org>
+Cc: linux-mm@kvack.org, "Lorenzo Stoakes" <ljs@kernel.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Pedro
+ Falcato" <pfalcato@suse.de>, "David Hildenbrand" <david@kernel.org>
+In-Reply-To: <20261222031645.121343-44-liam@infradead.org>
 References: <20261222031645.121343-1-liam@infradead.org>
- <20261222031645.121343-45-liam@infradead.org>
+ <20261222031645.121343-44-liam@infradead.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 03:22:11 +0000
-X-Stat-Signature: unmd971iww3cdk4pqi33ojisuzqcirj9
-X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Date: Wed, 23 Dec 2026 03:22:10 +0000
+X-Stat-Signature: ar35zfp8htmth4q9tgp44wkad4rgdcpi
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: A2E66100013
-X-HE-Tag: 1797996132-510961
-X-HE-Meta: U2FsdGVkX1/YqAdKX1KF/UYRHnxDGqAPYm7HBMWuuqdEojahu+I9aKGZYhltbucMsW+lrTGHQ0iKb7ZBTKz+guMmi0ntbZnrh856v2tHgnOZ265iI1l9MsuP2gQeHh7TH7Bm+ltIefEPKyCCvOrJFPwUcuG8ftF35F2IjKRXhWC2pzBVX8vSDPaaNd2kGO/fkzWkUKWlAzOgTB6i/30f5pIz7zwxVi/yws/eH/UZgsMlD7bScY6S+hQvtE2oWdirCJ+VfFLePJF58cpDksK7v5A5gGrFh8zNphIK4EpPrpMs3+VxM8I0AxVsP1eANu9SDvG8zNEBm+dXpl3S6i3dIlAlCSeK52KaRPnHdcG6VG8udgSCUCDi/N2lt1VqM5fDSaewMicluKl2INjyemj7ktDo9+0xRETC1qbGRBF3Eg435IrZMAD4M11LsmgA3+2xTWk3XdgrOzmLL8XOoA9AS5bQbCKiRo2sBYznRPKaTscnMuCp6lgAwbJu52B2F6gSSHWiwKy4iQ6p/kahuTsWy+f/AeWUff0dCoSn2nYF4Id126zBZOBmsLkYUhriLBSR3CoTOgFUyQm59uQ6OIxR78d4bNS7qzJ8Iq0pW49G3gt2rJj+jMR8/suFV2IC2bhlww1UyE/Fdek6xP4gJlG0/BHkUjGNIAiNNo85/Hg3UoXTThTL1Oc4VXs5wa7nMs6mYikeFtLfwbUP6RnsNP9jrHNu9ZHx8cFJve5iAygja1c7olOIjo/u4BlAwoMbCq2IWVlG8UacWXTqx9mn6RH01XSp1/UIo9SyTl16LqMsGF+rOD1YYaD0onZaQBVJpZNKZkPE3Sa7GQAgu+tyF0UhzlfRSRykr+3TSREGsxwL9gqZx81YagdXD6kRuWiK3RRPkFGNSTGy048+1cRv5/gDzsNV84uIhDgrrSFlps04msFNauaC+tC+vtmSOLlsMKQYGsVrx6bi1/I2mMc+jHA
- bTf0H2EP
- rksGLogjsQyByvmCgiQG1gFeV3N4YyTxltvZEAUa7r6oCCZ+b0Dgh4Vwmg2jadjungJ2efq13Vhn3ENLkp6bXu/quijvXCFX8spl/K0b+lyYdJVUwgR1XXyJGYZSoEZnXbpDjOEIG361h49lUVj3Hn3pOZD02EUaUE+IolOfEhzZ5VMQQveny2SjVWjC8d7lTfYbwJGkWqC4xn/qfb4e/EX3edGjAC2jMdjH4XClXz8rWjULdYWzGaZVo4sjEP6C8GftJFSRNCJIT+Kqndy9lABORYzFM2yLEydf+0daxYdiR8q+Mkpj9OmgcFmH2Ue9qExoTcawP8gn+BqZyknhcY9+x/JiBl1e6W7hmVuHfUhF98OEcCfRrHvJtTjFhc+4zM9czHITCZKJgCpZlIuqV0BikgTVzpXLRPA081r538tTFV4Dt8EVNYknrw+R7dSXOkFEy9c0Td+Tb6iyP0MJxaPs0CqdMlkhJrxn/pBG6wKU6KVl4jp8IQ6Z2XQTJ83x6vLEyWsdOcUGcExIh1DlzTMkVZcfbPSgCD0eZc97eg38AQFO+PdioEqsmB7JkRA7Z7r6SIc3AyqAa/4gS2IE7kNSuROlRJBzdpdomC+TG5jtKtfAdwW3+XIqKPLn/UjULOxYJTI5bNtFXgEW4cZ+nZQGGb2fcgrqz91uuMK2Xk6XxCqWmbuAXA30jL8VcMjYoouwMoESwT+D5Is97XAhah3LLGJ7W20VfUCzBM5Wase8Jc1Q27FEj0n7dXkQX5k8xgEMxfH+4b3SYLzAMUnlxHdhRcdqzGkH6ds0rEmR4KMnZklc4o0vQo71oOeUChqJHZ4Rs+COLBK6J6tiAihH9Dozy+izp1BN82ho1gKMoAPqzpbSchxi8y1NtXffhRnqgS/24tVKPFxzujJvnQKPkv0e9FXZdFBO5zCzXCkYstOdwyoI=
+X-Rspamd-Queue-Id: EAA7F4000F
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797996131-685520
+X-HE-Meta: U2FsdGVkX198Irubi/U5nHPKrsMp+dPbmUR8OPXMAVS1le48e7QqYf1MUaHSkpSXxrUrhJj0TiPKEDW04LCyZG3qAg0JlFjrV9rDYr2qCc90SLrQg8XIf2HM7tOYfbT/XvJ6kJNwclEfg/Cfdm0L6fB7c4XlYlp/Wp7sKa4VLDHP8Q3ThDw7DXgdP0nt00/saFDFwjSll4YINO7+H141F0qlmAtLuiyVQZEM2ZEF13XgTzx+2ykEEXKqg/bZy1BqO89Vzzq3lL7cGqQxRBrY4N/lkNGRWMUSpZbyEdCD1fSzqKbPLoJYChEE51BEQXOLYLBfu+Cep1e3xt6Vy7lPKcgwcDn1GcSABYA9iOBaDHFEXRR3OCakcfauXTPtPd7As9GygJyFUytyBBikkOw1sVxHpoR+d0tIHVpk4a0SYN4NXeKSNADTYIpDmw7vUo7FqfVfU1l2riGdBQltv4K9suUpNwl+yR1TNXpItmGGxiRLuVXgbR0vGvYB/m9P20OssBHl3T043iSEc/qgZ8gOpv1DFQ0A/HNsBBJautsRCFlBfe+26+oVOcil9VGshfPiqno7YB52qcka+DtnlW8qm5VZLUMHTnw1SQTZWOvSuK3lkO3f9UEVMl7vtJyJRYRCY5LOvLdWBWmdQo149b6IGdFW1kkkR7eTiWeFtyE5eT0ncMmcHyGzRY4X/vFxn6GDSQrxCXjPAbrTU4JpM+BQnFR/3sa/3GfuXIlpMSKhDy1u/zW0NpTeU57VxnaZVpKpEP0icTGg03TL+FMXFtzPL7J+pTrZm64I6iwGyf21usOyCbg8CFc0emZIj/bO0hp+IUhRJA1xc5XlIpWEHOAjLEPcysOpvdzUsm0I93mYO9z0y20ciRzECfKkGik8RKYeJhCOoQI92FcTBzNq3OTnFHtuyZw1NcihU3VsqfagQ30BkiXSyW/DgLv5Aq0FrJNsMB5c9JYaeLnBWIshoVo
+ hlja61ue
+ O20p1BP1gDdyRN4EjkPolz0iIt788zbkzNSRJ8Es0T3xaAj6iLmKFHbDs42fQOkoCJm2l1Vcyv1R24pH6hAATVttAxzF2AD10WUvmwDUy6KEKgpW2e8hrD9TeTnJqU7FUy7kTRU3X/4uSxWO0oaTQbf59oJxz5yOKKiceMziXwXz5g4EiizrRxzHfamRoehNK3EeWCMrKsBq3shKXWv3Ax2aym2rQgT6qyzgTLbkJJoKnLxFqg+Zp6w45FCX15Ze6rboFQ1mt4BJg82pfKpGLnLn/BBSlXCPWstqydts4PzHhLyEAP1i5ofVSycz+knIf7/dxDVxCxypCi5irDOshq2KqZxWTH1yXJWCWUk+nPe/m1KMZkKNfadnLz42FV4jzMMXTFlDCrUT4CirX/BPRAMlukU15gowLRsdaAuY6vV6mUBvBaotTOKGEg5jxgfbVJg4vo/c1WG7tIMpCFkxCNg7XjO5joHDLL2wnyKA8pEr5eIENmrFiOogQr+gu9BXJsDXBA0dix/TZb5uMge3mW69rZYb02dMnkH3QPqWlFh2YOSL4llApkDAscLkAnnsZJ0M578aOgd7V+JcH0/V95wKp00Be4w0SsYHc8Xnt7xltYS5vO0RzdJLWwEE8185HyE2ECxzOD2dmEOJA+1e7HSWMCqx69eP1cGELT4Yl8+yJB6cWMbEe1zBpr+3llfQqJu5TrLqISXNJ6CmE7V35dTRpSPJ1dZzntqo6hcFbuxjAk4PqDdXwzH14c2EGYUaq/FN8ECSAn/2t/1ow73r6GizbtB9bRhvKXUNbNn5pUFa2RkMSfHdEpaudfxYK+kJhcN5wjUu4DxNV+GxEJVFtbkDNJ8AOqc8MT3UEo/W3BOoo9eL0hnaIzllr9QEYScd30stM
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,37 +100,54 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] maple_tree: commit message inaccurately describes 32-bit/64-bit
-  reparenting
+- [Medium] mm: redundant nested rcu_read_lock() in lock_vma_under_rcu()
+  via vma_lookup()
 --
 
-commit 277f176ffc771a26ad773c07c17a79f79511ec89
+commit 9f6fc7ff41ca37a4a2dea7637e72ff5a83892eeb
 Author: Liam R. Howlett (Google) <liam@infradead.org>
 
-maple_tree: read node->parent once in mas_ascend()
+mm: use vma_lookup() in lock_vma_under_rcu()
 
-This patch adds helpers to access node->parent with READ_ONCE() and
-WRITE_ONCE(), and updates mas_ascend() and mas_parent_gap() to decode the
-parent pointer, type, and slot from a single snapshot while checking node
-liveness and MA_ROOT_PARENT during ascent.
+This commit replaces the local maple state and mas_walk() in
+lock_vma_under_rcu() with vma_lookup().
 
-> mas_ascend() read node->parent multiple times while decoding the parent
-> pointer, type, and slot.  Under RCU, a concurrent reparent between a 32-b=
-it
-> and 64-bit node could tear those reads and read past the pivot array.
+> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
+> index cadd85b304eaa..f989c5aa49dd2 100644
+> --- a/mm/mmap_lock.c
+> +++ b/mm/mmap_lock.c
+> @@ -322,14 +322,13 @@ static struct vm_area_struct *vma_start_read(struct=
+ mm_struct *mm,
+>  struct vm_area_struct *lock_vma_under_rcu(struct mm_struct *mm,
+>  					  unsigned long address)
+>  {
+> -	MA_STATE(mas, &mm->mm_mt, address, address);
+>  	struct vm_area_struct *vma;
+> =20
+>  	if (!IS_ENABLED(CONFIG_MMU))
+>  		return NULL;
+>  retry:
+>  	rcu_read_lock();
+> -	vma =3D mas_walk(&mas);
+> +	vma =3D vma_lookup(mm, address);
 
-[Severity: Low]
-Is the commit message accurate about reparenting between 32-bit and 64-bit
-nodes?
+[Severity: Medium]
+Does calling vma_lookup() here add a redundant nested rcu_read_lock() and
+rcu_read_unlock() pair on every VMA-locked user page fault?
 
-enum maple_type has no 32-bit internal node type; mas_set_parent_slots()
-only encodes MAPLE_PARENT_RANGE64 and mas_pval_type() only decodes it.
+lock_vma_under_rcu() already holds the RCU read lock, while vma_lookup()
+calls mtree_load(), which unconditionally enters and exits its own RCU
+read-side critical section.
 
-The torn-read hazards in mas_ascend() instead come from concurrent updates
-of node->parent to a dead node via mte_set_node_dead(), to a root parent,
-or to a different 64-bit parent node and slot.
+Under CONFIG_PREEMPT_RCU (default on PREEMPT, PREEMPT_RT, and
+PREEMPT_DYNAMIC kernels), __rcu_read_lock() and __rcu_read_unlock() are
+out-of-line calls, adding two extra function calls with
+rcu_read_lock_nesting updates to the page-fault fast path.
+
+An RCU-held lookup helper (such as mtree_load_rcu() asserting
+rcu_read_lock_held()) would avoid the nested RCU overhead.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222031645.1213=
-43-1-liam@infradead.org?part=3D44
+43-1-liam@infradead.org?part=3D43
 
