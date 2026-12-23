@@ -1,107 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C098D606A333
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 14:37:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16520606A339
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 14:37:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UatSgcpd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AD5wZH59
 Received: by kanga.kvack.org (Postfix)
-	id B4BAB6B05B2; Wed, 23 Dec 2026 09:36:59 -0500 (EST)
+	id 1AE786B05B3; Wed, 23 Dec 2026 09:37:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AFC576B05B4; Wed, 23 Dec 2026 09:36:59 -0500 (EST)
+	id 185606B05B4; Wed, 23 Dec 2026 09:37:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9EAA06B05B5; Wed, 23 Dec 2026 09:36:59 -0500 (EST)
+	id 0035A6B05B5; Wed, 23 Dec 2026 09:36:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 7637B6B05B2
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 88C046B05B3
 	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:36:59 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 0246640749
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 14:36:58 +0000 (UTC)
-X-FDA: 85575499758.28.3C76CD5
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 0C8111604DB
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 14:36:59 +0000 (UTC)
+X-FDA: 85575499758.05.F25193E
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf01.hostedemail.com (Postfix) with ESMTP id E7C2F4000F
+	by imf02.hostedemail.com (Postfix) with ESMTP id EDC5B80003
 	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 14:36:56 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UatSgcpd;
-	arc=pass ("kernel.org:s=arc20260519:i=1");
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AD5wZH59;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of devnull+daejun7.park.samsung.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+daejun7.park.samsung.com@kernel.org
+	spf=pass (imf02.hostedemail.com: domain of devnull+daejun7.park.samsung.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+daejun7.park.samsung.com@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
 	t=1798036617;
-	b=2LURGaAFxKDdQjrVym5cJcoXPXuhIsNoRHyzw5KjGsY/lxZh/l6Je23GjmW5DksA+qRBeL
-	6Aqy/oa28l5FDEG1WQEEga6TNk2V/5NsXI1wcrRnf7un6EvVFJmfU8nfwcLKsQblRyHpZ1
-	zXXL9txQv4z0Mka8SDtlRgtfkCBT0uE=
+	b=H4ljkZLtsR5jUQ40sLUH4G+iZOk8jRiC9OMB8rQv+jSpPn7t7Ya+YmCPeLhLe3JwPpiMRl
+	kEZV6Tpe+t8vHCmkexW6TFfSThuAs6Gl8o8jspn3918nYXiHiFJ7gbgEdUlt1FCbJes+4N
+	3FexZf3nUcH53NcYO55MtA4WGWO4JwE=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1798036617;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=q+k/PS3dHW809iNXytvm2jxCwUQSJ3SV1Pv3UpoGgsc=;
-	b=sm6WNID4hnPPWcZJkrZrA9eyd9wE02aBQZRNRH0cLY3ZIg9Q2yRylRrmq6sDH1l8Txaa3l
-	YOhipMHCHlGHSK0OugZ1pnWnrW74vW1dj+aa0U6r4zzHuR1S5hD+meR1euopV9vhJyiF0A
-	Ieg/Xy1BDRp/LTq7LSy+ptZQYALkLFA=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=Cni7CBXPTjCVtACDkjLHqGaM64L7vfWuw8zWjbVqBxs=;
+	b=6nnmyxzYJ/gxmYLzyKIibZRmJb58Zb10Lw+P06yV5cpkgEZfrGH52YIWST1rguYkAdODo3
+	ZsyAzCK3EKZvRBTp4qKck48QLCy5FQ10Dj9JrCJtaYn15AKFzBaFk/KPf9y7bY0sjm7rwL
+	/4AbyskQH31ue8R0BODRmocgCo8xDoI=
 ARC-Authentication-Results: i=2;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UatSgcpd;
-	arc=pass ("kernel.org:s=arc20260519:i=1");
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AD5wZH59;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of devnull+daejun7.park.samsung.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+daejun7.park.samsung.com@kernel.org
+	spf=pass (imf02.hostedemail.com: domain of devnull+daejun7.park.samsung.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+daejun7.park.samsung.com@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1")
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6DE6462082;
+	by tor.source.kernel.org (Postfix) with ESMTP id 81D9E62095;
 	Wed, 23 Dec 2026 14:36:55 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798036615;
-	b=icTeihBAFIf/5BOG7KEweydEctYOEHlNIM2miOpFe1hQgmFvs48z7C0QfD7VEFf1CxQO
-	 O9Qs9ox6Kz9ui8OyD20L/CSlxRQeDjk5ST0yF5f5c+Uzc4WF2aNh/1InekCFysnXpQYCN
-	 eqaqZCO3+wnOK74de1EWQq5N3vLe1D2gVy3uVikIVECX8LW+W4xTU3+3ht+4ana5G0LgS
-	 R4qm04BhBq9Qu/ceA0m2T+s9XsR+NHnNuUk7bSX/ff68yHvZ8qLEiBL6nT6ZvBY6vsuhr
-	 Pe43C5tKDDhFmwS4sWaC2E34AoVnRo4mhseRf3qmvW/QeaVsWNZjOiq+NZa+pccGqOQ==
+	b=YcX1ulMamlD7UcXFNmOASRvorSliz8dylkfvV2rPwZhXDplUn8iwmHrWvbTYG+CqzI7b
+	 Oi7+StNKW4iCCIf0nxMdL93676qBtP/Yup9IPjPGoW+ibLnxgZoGqH4pWLXPAfMqyKO1j
+	 /2suHJCUKiaekJnX7jY2XaeKo+mRYv5HXlBZjHp3FQ1W5KSXIfPh4oLzX8TfECnIQa0wp
+	 ArLV7kqjdzZjaXeCK+XeLQwDdSYD0DOSoVsjwYkiNid+qdVjunUARxVVjmGHUhpVUZzPj
+	 QW5BfNEUTgI7N9BBvjLhnVcjmH9JfqkVYuFbW3R/b1V2hK0g2NvmMRor3K5I5Fgj1jQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798036615;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=q+k/PS3dHW809iNXytvm2jxCwUQSJ3SV1Pv3UpoGgsc=;
-	b=xF6s9m7hyfS9Z0vyICQ/GnrSu3dhIQuYBDhhziulHcSnTAEkK63b1LRQvOrZCk6W65hp
-	 miz1978Gnxz7vgZTBKugvb8EgL+d2BDP5Z9bZjdyAoJk7Ai3GLO6ToKuZ6/HokyN8jtmK
-	 E+uundg8K0Alky5xP/GrDsALxKLhGPpk+tXdC2Dffb5fUhXPtckSTIFYGqFYXV37meBdS
-	 UxnU79xV/TvF16BqvGTUSopHH3w/NZgvse4t5vTsSudpfnAdYqEUP6adOP+nw68zbwETa
-	 Xy30ii/RavnYIOYb5kFwc7HocLMwgVBX7CHM148kURhb8dp88LZTUqnc4DDg6npbSPQ==
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Cni7CBXPTjCVtACDkjLHqGaM64L7vfWuw8zWjbVqBxs=;
+	b=M6RodivUaClfJViHWtdJ7lWh6GUukXXtT+kSIG2VuBwogyeSvLXI0Z/v9ZATCtKRbrWW
+	 zgR6BBw8ves1P2PxeRZ3ZIPmfxYd9HAlIHRUG1wUirmHYRzR4FuWiAZhDlxFl+21OKgop
+	 j2Ph9/GZfLuzNsnqc9Ma7s3O8f4U7k50BCGk3VduQ5bhVHVv2k9LFah1uqvzaadL3ttiI
+	 jmMBMNggAoiFYYSWMwUK14YysuHQF9GLC/nVgk8cyLm5lbtuQp+EYaZDRWuuO0YM/02FX
+	 peJqZNJIc6glzUGY/3C3oBncpWR1t9MrcJ9MDVNSwX7xVD+Vc9iR51UPSEH48940nTQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8BE131F000E7;
+	by smtp.kernel.org (Postfix) with ESMTPS id A73E21F000DA;
 	Wed, 23 Dec 2026 14:36:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798036615;
-	bh=q+k/PS3dHW809iNXytvm2jxCwUQSJ3SV1Pv3UpoGgsc=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=UatSgcpdpr2tKNf2QToDfHCDIUaF20wOe7mPH01X+RdOWwv/GRyql0SWScuOneyjN
-	 FJzY7h6JVooRMEcFRum9jG7Rx7pqY6BOkPNg3mv6GL87eKzFFTQeGwgmUfgWAyFLI6
-	 u1uYMsvDZnJ0k/04QeVTB04Wpp+fjhMyjPhNbbVBf3w4jiOQaSjzu1yJzSTqjTxQjr
-	 XtraLAMPnuvit5eO9JdfnvHaOMWOh/1rx9FovPqgYPfIj04KMKa58txZ6efhYm6q7+
-	 7+ogMnBbN7sao+Z6R9043lACz6eEEsM3U6qHicWOKSWTfBzEBYgbFOK0z5FrMXvvTM
-	 SpLQ7/hjKbTBQ==
+	bh=Cni7CBXPTjCVtACDkjLHqGaM64L7vfWuw8zWjbVqBxs=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=AD5wZH59Fa+t81F5qh6+X7m799j4hojPqlZHxH2TXtv2OKjBx5loR3r+pxRy0xu3z
+	 4Yzmmu4njBmVR/Ny47ZLDAVYDMnQyFGZbRLwDeA4B7fsX2IphbHC83yCucUEd1v780
+	 FJyqvKB3eaqyQBbhPkTokRCdz0j8laA2xWM/P2luqA9AlOm2GjhrMrodxgnfATrz12
+	 uGY5Oc8a5GP31UvL++ClH1tBoPPVoVAS85ZKlM5zurrzQos+a+F8Ff9vMwqxD9hAzn
+	 JesTWYvLZbuYKvlMOFRiojig3JoIBPNSkd6ERW22pr17usrUMwFDKP825H4W9CAKzg
+	 y8c9aNUDV6LmQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DE17457006;
-	Wed, 23 Dec 2026 14:36:53 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 31AD456FFC;
+	Wed, 23 Dec 2026 14:36:54 +0000 (UTC)
 From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Subject: [PATCH 0/2] mm: zswap: stop usage from growing far past
- memory.zswap.max
-Date: Wed, 23 Dec 2026 23:36:53 +0900
-Message-Id: <20261223-zswap-max-recheck-v1-0-4303ee403756@samsung.com>
+Date: Wed, 23 Dec 2026 23:36:54 +0900
+Subject: [PATCH 1/2] mm: zswap: check memory.zswap.max again after
+ writeback
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAIXcK2sC/x3MSwqAMAwA0atI1gZMKgpeRVzUGjWIH1rQonh3i
- 8u3mHkgiFcJ0GQPeDk16L4lUJ6Bm+02CeqQDFxwRcwG73DZA1cb0YubxS1YjyX1RGxM5SB1h5d
- R4/9su/f9ANY8d+djAAAA
+Message-Id: <20261223-zswap-max-recheck-v1-1-4303ee403756@samsung.com>
+References: <20261223-zswap-max-recheck-v1-0-4303ee403756@samsung.com>
+In-Reply-To: <20261223-zswap-max-recheck-v1-0-4303ee403756@samsung.com>
 To: Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>, 
  Nhat Pham <nphamcs@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
  Tejun Heo <tj@kernel.org>, 
@@ -116,29 +115,30 @@ Cc: linux-mm@kvack.org, cgroups@vger.kernel.org,
  "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, pdaejun@gmail.com, 
  Daejun Park <daejun7.park@samsung.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798036613; l=941;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798036613; l=3821;
  i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=mPjL1/tgvbwEgj1Por37tmyG+Bf3Gi4zQtjYJf8v0e4=;
- b=mELspb4+ssdaPH3NWReLVSuDH3buLPPvCZiYQFU7gaGzq5uRFriaK1tFvO4ry9hsQBy9eIyl5
- W/xIWVggy7lDcQ+qBWs9bAa605pcWPfsp+Q2Vvu/6AMt7NQaQyw37UD
+ bh=gqKAN3FXtZFC+BpVqGL5uvRvaiueTmNEDPFfp/hwohQ=;
+ b=j3HJ74FJLi++7hiVqJXZ5o+a/sUiSuDUpLGi6C1Fvhwlr7a51J4Hi16PjrZ7eoi/P0pV0ryty
+ 4cE88sADTGLAEt11SJpcmdVDdef+JEGm1gQ2cSdNH3c4y3Lq45YhLqQ
 X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
  pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
 X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
  auth_id=1122
 X-Original-From: Daejun Park <daejun7.park@samsung.com>
 Reply-To: daejun7.park@samsung.com
-X-Stat-Signature: wpzg3n611x7fz1kmfbqq5g3kxan6rb5h
-X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: 4yzf98d3x8zriwtmnx8n47cjoawmwzab
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: E7C2F4000F
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1798036616-231655
-X-HE-Meta: U2FsdGVkX1+bEA8BtBsVqPxVmGJKpT3kREFGfRj+LTfDI3IfwFbVzZNkQ5vRX/gJer/w2tamIhpU6VVKinfMSGQ5Oan90LpaqD+OaGpicBiDjupOX9dmzAv1CG6F/2PIS9HUAiVdMeOe9PyvxL72jmJvkyafi9sBcJtEXCHCU2WYS+ZiIFp8Hbx7m2GraAUNI0qyN/U7Wd2K5ZoPPbV/e1CtVW9+1dwOF4QqkT99QjizVCFEyh9EJ2+Zl/GP7PBD9g4n/6f4kWLgPIja4AGR3s6RzXKwD95Ovt09pY8nZXOB18RmIz0+DUjzFODZYWaM8N6+owCYdr+zlq2NssQvEZgSb7t4Vs06DdPvCo5KBCtegbDqAtjp8+2/t5ynB13w0KsyjN6B5oJLXZq49dy5fImvvdUl/GSbXnUDI7owoZzIc+qBkzckGE+uTrHy1aKaHJYoh1xm6ZC/oA8QIsNKfcvKyfCBI+mjvyzwfMZ1WVBK8xs5MPEmXMFJ/aPDMcinKJhuctt4X/nh+xEQRwF1ZhlFw6o1TOykqEgBdToMkC78nNfT6DFhFVgEoeMvrWJfVTNhPMQUsE1VXQ6PmK2b1/Ns/KvRMF4PF/e7SeVJmoCly9KniD/eMHqR2xtwMIlkjSv2a1PxjFc3W/G7mMfyLrO4W0Ezjo3iDbCmFzTBZfbN+HA62cY1B/QinQlyb7AP0gUXEVoTeuG86GLsdeY+2/ShEl8gDrZ/B+soCdiEnezxS66muIfpSPjl8E9jVl4QWqzAlsUjKJKYAu90buzkL7LmCChoLpTsWqBFBQjXmYZlvpr2nl+CrtzpiXRYt6wGdGOhL1qDJkEUJ2rLSnQ5A9C5dmwsMhiibmmPxwiWUtgXDrZCQNARk7fgQMwLKQPY7ta5QGP/M+1qrymELk7A/oV7Ardt6aI7YyhqYcrUk8T2xiqXYzI9tGNge1ovzFgx4BiPBw50hcE2pFt1yuJ
- Bof018o5
- tlxblaZVeUeG5xhbs64CBh7q43r8fPk6SLDiN8VytHdUDz4fFOa0ui1F61pmhp6i+tJA7HQsGfCOrO3UdjbLJiYF7EbCNvuYiN90Tyo327NzImOoxSM9DBqssdbYAa2276Up0ARX1qevAgUf6GzEP8N4doMn8mzQdbVis4947md1BvaubLIWHoneb5ycrjbb5OsoO79kEh1mK0xnWMXdkqxEuspSEBGcoAwYWIBuyehLAS4ZgoQ3ZbuyiXjqQrXdOtiIfpxxyRwFs7a/BOGlrwkUDqk+MrraSd70snW/8HM2SqmfI87LR1BvsXjD4mqwd75dsHDHQK8/2SLRATlaUdF+jmkuyzDcxpAjTJbbS4s/FLKwGUpbTZptqIU/WCZHueIRW4BOBqgSsoxDJ9345BPvKuy/OmFFBByXV1mKGcEvph/dz/74lSryEm62AZylYRza6iNkRWvT8uqJ+HjEEpYWY3ShgYnGvh3VzgHYLkktEB9AZLLN/i153/vdCF9EC/J3+wmsGAbUgzhkBTUoXmEPTcdAwfphXqBk8rfmDem5127JqjFoVE71UoQIMvPry3qci0k3Yd8XvKG6KXE9p8qYSPJPeXJbjkzrsfL/Ippj8qQLP3vXP7JXaKSGpI1zMqiF2KsgNHWfy6pIk+Df2PthBOnfiQx9Vi+X91Tk6akgiu7Dtt+47WiS9aIDHsFdvkG3ZAuljbooqlV+s5eXbU29Cl60wCvKX0EdHL53b3qF7J01dq4bIPqERuQ==
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: EDC5B80003
+X-HE-Tag: 1798036616-242490
+X-HE-Meta: U2FsdGVkX19d7veFXaZd8gzDfrt3HLUGrwDgUq1WFPVqIzm/1O/3+IPUfUvOS5HiSshETq0nFWN6q6sA0TztObA5+2744SzYKX3CZ6Q5EG/FPu7SPins7sG0SdyJK4Ox/nl4MdlZLQtmzu/AEW3PDjEO6117OlAglCanpBq++5U84LEeFULtOLHi098wkgfYhpLBo74Gd7Fj64UjH8Nw3cV0k1JlhY2uK7Lk98a27FcejIRMEdbhNv6r/kp8vd7EV9/VptdlbYpTW9zTW8QM31MKHqwEE6b0h6cijmqhEb0EZSFYYgHR4ZS5BEs72U1n7q7hDICKt7FZsl2QjctYhNx7f9KHYOZH7eeXtc3DwNpULDOWJQ/REIyB6OhgA35y+GS8XpV4MgouJP7fud7y6UzyBg6YKjI7dhGDLMGUfIsVr64Oy6yxx4o0IJDWPQc2bvZ+fUNLrTSNHEvUcgNPY73AghE3GhN/jBGs7JWCpStE5wJitLQsNQMIWu2TbeIJUuHJSeQ8sBQ1Gy4KB2KnErtCnkDex4gRiJAKgEFuWuEXKUEg/KrsLTTIsmSw6RKiVVNLpl7oca8xXigwc2OMOzjRJXBpAIXeEtRwMF/X3MwnfELerj2TNiK5XziIjKpej4DIOxYmWgYRJvUftTnZNS4uy+YNECIsUeQnsUB4JdW7vuzWam7883TApYSw1YPgLtP/LNXwd+NVzbWG4+TgmM5Kjd7kG+m8KA2DkSjgF1fkCki5gIn+pPEzZHGTAvC8XKXZ45QH8fc4n8REFogcs8fyLRETYN5LSGDFnv2YC4Vn2E0dCyhmqdjm2JdMI5V/TZGfZ6RU8QKBK3YSxGFWRqrYcp1vSxFiG3Z9RmS8g6ak0fwwZoPch+ODIBL+wHP14Y7LedSKGZ09CIz2XTNugLYEkBfj72oWglnuF3qA5zNjbcOPUATFiBoX8vVCImiyCzsXXFYQd608zssWsS1
+ 50yF7rta
+ 3wVjqQrd8IIS0EUYNXQAuq4KmuPNAJcglPA9w3/D9EQZVWO3GuWBZ/ERNAlVJfzmEeN90PFYRd2hxnJWR80sgvoRCgoiI6l/7aLgrnjMwfpR3irCUCGSB88N46iTtFV0MAf8x4d1jMjiIcZZs0zDNrAiqH69LfwLuA/gL5YZnAWeqJxKsXIkvIXDLgS88Ipuf3wR855rPCHR/y6Dxv+t2WvNJs7AN/KWNk54IKseYKc+oDiQXOUzby61FVkOsNXyRzEnzzKjWlyDq9dcqRD5oc/m+0S0MSWHkwxXYB8WYh4kyRWPvYQqTB2O8DLo8kKki2oJZIDfLnFTLm+94D2KP8HRBihs8Ovj+WljXl88FCIZodSlUQAHN4CburI1Og04jIjipHfKYAoZoJpGFMYsEHOyClYQdCVofos/8pvoJNdsEb1/AAXk/qUDOvznDkeNchZdfiir0FyPSLKxgLBTG+3/GgLC1KfolYWcY3IRsT+neLvTB8sTfmhgtQtqoxH5yyW4KdUI5/pxrXsyZWQXEMbnHr6mbXUH8lgfVMv+ckq9t8+qvFxSeAKwPb/DE6SPScX4EFFvVN1cHceGQWuPuoN+nm71XFEH46i/E/HhK//vEQUEOSYmPJVvt79Yv3nsbWh2jwMIonGsPhPWHTq6d8wRJDdKPEMEfGPxVnAQwjf1R2sLKGHgJry1UKurJXMTd533whR+eld9UDYNtnBYpcRGGmptJhBP3kYOusMjEhIh8pF6JAv23yDvL4qTsOsE/zOwO9W1k09Y5pre+PMyGhUl0s78MAe56pjlPV1/1aNa6JwY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -147,30 +147,89 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Mostly with large folios, zswap usage can grow far past
-memory.zswap.max. Patch 1 fixes that and patch 2 adds a test.
+From: Daejun Park <daejun7.park@samsung.com>
 
-In 220 runs of test_zswap per kernel, with the zswap shrinker off, the
-new test failed 219 times without patch 1 and passed 219 times with it.
-In the remaining run on each kernel, the program was OOM killed in
-test_no_invasive_cgroup_shrink, which puts the program itself under a
-memory.max of 2M.
+memory.zswap.max is documented as a hard limit. But when a cgroup is at
+the limit, zswap_store() stores the folio if shrink_memcg() wrote back
+at least one entry. With single pages the number of entries then does
+not grow. A large folio adds one entry per page, so usage can keep
+growing: with a limit of 16M, reclaiming 2G of 2M folios took it to
+260M.
 
+Check the limit again after the writeback. Do it for all sizes, because
+single pages can exceed the limit too, when they compress worse than the
+entries they replace. That case is older than large folio support.
+
+More folios now skip zswap at the limit: 96% of those 2M folios instead
+of 75%, and single pages while a 2M folio keeps usage above the limit.
+
+Fixes: b7c0ccdfbafd ("mm: zswap: support large folios in zswap_store()")
+Suggested-by: Yosry Ahmed <yosry@kernel.org>
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 ---
-Daejun Park (2):
-      mm: zswap: check memory.zswap.max again after writeback
-      selftests/cgroup: test memory.zswap.max with THP swapout
+Limit 16M, one node, lzo, zswap shrinker off. In all rows but the third,
+half of each page is random and 2G are reclaimed.
 
- mm/zswap.c                                  |   2 +-
- tools/testing/selftests/cgroup/test_zswap.c | 134 ++++++++++++++++++++++++++++
- 2 files changed, 135 insertions(+), 1 deletion(-)
+                                                    base   patched
+  2M folios, peak usage                             260M     17.1M
+  128K folios, peak usage                           186M     16.1M
+  4K pages, later ones compress worse, peak          34M     16.0M
+  2M folios stored in zswap                          25%        4%
+  256K folios stored in zswap                        46%       26%
+  4K pages stored, 32 next to each 2M folio          66%       34%
+  4K pages stored, 8 next to each 2M folio           40%        8%
+
+In the thread about a zero limit, Nhat expected the excess to be bounded
+and self-correcting, because the number of entries does not grow. That
+does not hold for large folios. It does for 4K pages: in the third row
+the base is back at the limit within the next 64M of swapout. There this
+patch is stricter than what Nhat described. Checking only large folios
+again would leave that peak as it is and give 66% and 52% in the last
+two rows. I can send that instead.
+
+Yosry named this second check as the simple way in that thread, but was
+not sure it is worth fixing there.
+https://lore.kernel.org/CAO9r8zOeR-t6PC2DutwuciVn5S4DYppEEo4Vquqt8gR4SaJ=xg@mail.gmail.com
+
+At the limit, the second check flushes the stats again for 3 to 7% of
+the 4K stores and for about half of the 128K, 256K and 2M stores. With
+one reclaimer, swapping out 1.5G of 4K pages took no longer (5 runs per
+kernel). I have not measured many CPUs. For the flush that is already
+there, Joanne saw 0.6 ms of CPU time per store with 20 processes on 80
+CPUs.
+
+Scanning one entry per page of the folio instead of 32 would keep half
+of the 2M folios in zswap. But with a limit of 64M, swapping out 1.5G of
+them then takes 504 ms instead of 121 ms. That can be a separate patch.
+
+Not changed: each concurrent store can still exceed the limit by one
+folio. And after lowering the limit from 256M to 64M, usage was still
+256M when another 484M of 2M folios had been swapped out.
+
+No Cc: stable. Before commit 6f34b4126b8b ("mm/zswap: support batch
+writeback in shrink_memcg()") in v7.3, one call wrote back a single
+entry per node, so this check would reject most large folios at the
+limit there.
 ---
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
-change-id: 20261223-zswap-max-recheck-7f41b112336c
+ mm/zswap.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Best regards,
+diff --git a/mm/zswap.c b/mm/zswap.c
+index cbaf928f869a..033f72840879 100644
+--- a/mm/zswap.c
++++ b/mm/zswap.c
+@@ -1636,7 +1636,7 @@ bool zswap_store(struct folio *folio)
+ 	objcg = get_obj_cgroup_from_folio(folio);
+ 	if (objcg && !obj_cgroup_may_zswap(objcg)) {
+ 		memcg = get_mem_cgroup_from_objcg(objcg);
+-		if (shrink_memcg(memcg)) {
++		if (shrink_memcg(memcg) || !obj_cgroup_may_zswap(objcg)) {
+ 			mem_cgroup_put(memcg);
+ 			goto put_objcg;
+ 		}
+
 -- 
-Daejun Park <daejun7.park@samsung.com>
+2.43.0
 
 
 
