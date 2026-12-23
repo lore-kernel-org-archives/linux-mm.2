@@ -1,96 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8350E606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 14:37:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7D492606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 14:38:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzvHRhi6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OMVgvKAZ
 Received: by kanga.kvack.org (Postfix)
-	id 979416B05B8; Wed, 23 Dec 2026 09:37:57 -0500 (EST)
+	id AD8176B05B9; Wed, 23 Dec 2026 09:37:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 94FA16B05B9; Wed, 23 Dec 2026 09:37:57 -0500 (EST)
+	id A39BF6B05BC; Wed, 23 Dec 2026 09:37:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 866596B05BB; Wed, 23 Dec 2026 09:37:57 -0500 (EST)
+	id 901A96B05BA; Wed, 23 Dec 2026 09:37:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 5A4DC6B05B9
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 598CA6B05B8
 	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:37:57 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id C3F15160734
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 14:37:56 +0000 (UTC)
-X-FDA: 85575502152.30.566DAC7
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 23CC780016
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id D9A2B1A0794
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 14:37:55 +0000 (UTC)
+X-FDA: 85575502110.22.4DA3A85
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 2943B180006
 	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 14:37:54 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bzvHRhi6;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OMVgvKAZ;
+	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798036675;
-	b=hEVPWdSaSUMAFsGmu4dWTeFFgb+fZ2yoEn/mbIGmUi07pZd5FgECu8GqtWhQuXAtMRwJmW
-	OvKqaOrdRJ7NWWorwW85dyGlF7MkltemhwVWtLuUdQTvtxrPsEwu51NyUWnoQ+VafBD7bE
-	rHQgbSVRMTA2ef+bdI007WUsdy1j9zE=
+	t=1798036674;
+	b=LWLxGY1T84/eFuLcllq7UTP1ab2MSM7ul5aayzqGGotwKfXPpzBzjfbgFEcXzaYJR5l9fk
+	P0aWqgYmtnWmVcsUd6C4/T9DEsnq+rH3Cl6DkH9UhvJQVVIFW11T44zirs015RI38nqyC9
+	G7f2RoexCVZI+r0tJiKeW22HNtwL5dM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798036675;
+	s=arc-20220608; t=1798036674;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=WHgTCmBnsoTs9tIH5P/jTWpdiss9P8qUN10JWy/1i4U=;
-	b=6jGBQu1bOBcRh9h+8fpvQFA2JZ91d+Bo6o2RpiGxFzMs4axncLuoztrJQAXtVsGSfdi/ow
-	0FDG3ffiKbXteEp3pjwP7ggF1SJzP74WBagbwQB4zUOZ6m+RqVeEC7JwSfyi3r1I1wU42k
-	p/HC0LXP9v/jci79P9sX6Rl/d5t+X8k=
+	bh=EwcniavL9Ny6kAAwish+1Za5GgCDdcQ1E8SIkhIsIkA=;
+	b=XAWyMepJ44FFpT0AJsGqMqWuWBzzS1v2hAETuSlJK16eBfmQQu40ic4VC4PvgISxpMsiJv
+	s66vj6vY1U03EPL6LphWszIPL8cG0qg0AS6kIA/GRBgbXc91ol9fBpEa5PvwbpxYKm78n5
+	ISz4qYge50mZ55YP8rTTGvQkkxn7U1g=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bzvHRhi6;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OMVgvKAZ;
+	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AE6FD60622;
-	Wed, 23 Dec 2026 14:37:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D47EC1F000D9;
+	by sea.source.kernel.org (Postfix) with ESMTP id 79D4F43F56;
 	Wed, 23 Dec 2026 14:37:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC73E1F000D9;
+	Wed, 23 Dec 2026 14:37:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798036674;
-	bh=WHgTCmBnsoTs9tIH5P/jTWpdiss9P8qUN10JWy/1i4U=;
+	s=k20260515; t=1798036673;
+	bh=EwcniavL9Ny6kAAwish+1Za5GgCDdcQ1E8SIkhIsIkA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bzvHRhi67SsfQYpz16NHdbZ0+uJFjAGfyqhmrJVMdqJhfT+Ozr9a1ye6HPcNeunCU
-	 po3pR+DWxKaZNqH9zxiT8X2ZdlpNHWPlyPoe3QIQKO/dnz1/sr/VdHd32wSV9z29Nc
-	 KDZovtTez56QP20FdHIWHHBMfSdeuld7xAWqF6EfjCaMIDqaP4GfXZtxIqZcByE8Rc
-	 pEaNisA0nRVTZ7gQuWSbZ+ed8dHvghnL+4YhHtNhpHvGXF/hwR7VScXdYRl/WgFuhV
-	 9CeRamugghewS2N7fC93bKbx3Bi1kzPOqPPEc4v8aLeunQPD/w5VaHa3hIyyNqRseQ
-	 LUqIh2+66MoCw==
-Message-ID: <sashiko-outbox-286290@kernel.org>
+	b=OMVgvKAZmRYKOWRRz4dtJ0wKUlpqmN8yKM4zP0oZ6oTjpjFlVy/+dwW8I1nqdmLDQ
+	 t2UpE5uqCWXXlg7QmnmyMyPdm08LwEtFagmqoXli1rthD74GEkR1GL0XE97fR3MrA/
+	 jXjDavduJPF4qTZLd4bK4c56CtTHP0f6ZSkP/4Jx8PcujlNjCZORbnCow/DORXunie
+	 JWedqV/r5OOJGafLhWxSTqdXSe8KV3icjuOJEzsEEwH587AjmBVTm5CZ/FmRX6hHAe
+	 vtD3h6HApjIMkPbtZdbFZGEjPkhyUGbkE4LQLUKbVQi/i0cQx3TH7djcjNiA2DT1le
+	 XAod48hE7ep6Q==
+Message-ID: <sashiko-outbox-286289@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] selftests/mm: add hugetlb UFFDIO_COPY vs mmap()
- reservation race test
+Subject: Re: [PATCH 1/2] mm/hugetlb: fix reservation loss when UFFDIO_COPY
+ races with mmap()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: tom <tom.fw8687@gmail.com>, "Muchun Song" <muchun.song@linux.dev>, "Oscar
  Salvador" <osalvador@suse.de>, "Andrew Morton" <akpm@linux-foundation.org>
 Cc: "David Hildenbrand" <david@kernel.org>, "Liam R . Howlett" <liam@infradead.org>, "Vlastimil
  Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
  Hocko" <mhocko@suse.com>, "Shuah Khan" <shuah@kernel.org>, "Andy Whitcroft" <apw@shadowen.org>, linux-mm@kvack.org
-In-Reply-To: <20261222143648.13115-3-tom.fw8687@gmail.com>
+In-Reply-To: <20261222143648.13115-2-tom.fw8687@gmail.com>
 References: <20261222143648.13115-1-tom.fw8687@gmail.com>
- <20261222143648.13115-3-tom.fw8687@gmail.com>
+ <20261222143648.13115-2-tom.fw8687@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 14:37:53 +0000
+Date: Wed, 23 Dec 2026 14:37:52 +0000
 X-Rspam-User:
-X-Rspamd-Queue-Id: 23CC780016
+X-Rspamd-Queue-Id: 2943B180006
 X-Rspamd-Server: rspam03
-X-Stat-Signature: appt5wjtuft8g6bcmqz9tbnjudznao3w
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: e3s7gywccasgzopmy4xmbgw9zn57mfrr
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798036674-724857
-X-HE-Meta: U2FsdGVkX1/Spz1woK7bCDY5vLZckCb4xWzjOgVn9qdZut19/w4tiplvNEjYw1Ig3T5kM77Qi70fqDi1vJnAmA8+D2s/bRN1LpfsW4dRTFBEbRfsUSkPdXm7LXkpaZ5CEj823b4fUs2vPTODvL0mNanpVF8tvrH6dVhKkne/pyjC/+IqNFfX77j2H7sWUVlKM2N6EFZnVABDomg+er2mPacA2AN0vbwrYXHqXJwnnGxj4R/QSVEY9KPZateehDNKil1JT7H5GgAzbTTiIIMULVB14Qe6O7l4F2sN14g038Tq+E/r9iKR5ZXcVYjbQfPRTWv2BufQTt8h5w8jYCvae+NDm2CEJ0N3MmpednU58hHgvtmqQmzN9Pw4Lzwkv624T0me6g5z7y3wu3djQL+R2I3lOb3Sf+OvgHb3/QQ/n5a/f020Ya9C3fOw0ShaCHBF5RW2tE8y5uLpK8a7+XB5U4h8xxg2iWT5QHHr6rt+6heRATJpd/wjOnTIQFJYa02v98D0cok5W9b1mlNMMIJDP/UddyvDrBwINeufPzzYYeOsB0gXNf0AFn5JG7NZKGU+xyhfEiZcarS42T6ROtVy2P6pUgERfOyU9BFocH/uM1p9oRdqd7C8y/R2/ShFop+t5Js8BTDtyPqQ50PuQYAF5sl/qIedRQ63uud4yZf8W35uNcR08/ei5A01ii8sbP5zVrn1+S88Fz4dANBeaRNJgY9tmO66FUt1Fr0rTHutih6YGOJE+weRLID5UJBmzt6GKQ/30JtrXQgLXyTDClGcxN9TvhMqxT0EGGZjDWWPSqDWuSccTvT8stVfHJQuU2EDHT9tn46944jrL1rNEGLSijGB/xhp95lN3mTvoidD4XyDTUpiN0Rzwwp7Ennw3yfvO0HgOuCRn5eWYxbbpVDuCoqz3xqfohGL7KS417iLUrB9Qv8HlNaVGDXeTvYyq6BmwwOikdXxIJrHhM4i4hy
- iZBkmxRJ
- 6lUNynompTslwBJ41RuKUYaZpbCiUX7LQFM7Jw2goO30Bri5OKhtwl1xk9EVrCjKaaqBfmM83Tuxk6yf5HevjZdV/LNcY0c3Qwk9t+WjsZ/hIAf7/+KcgvqOHymfBG5QDEVssxu2A+sk5JWJERi2i8vandYKF3w81lS8zHTAaVAmobuu0hACutBeucYutiMCHQyW9n2uB7qcGpfkx9GBijGRXAima7nNQqahgC050VijoCHgjq1QkfddgWFsTiueXBoVOcuVgmc/AJcpCTSOJbMlaqq1nqR/QxOZq4fUgkShv7yOeZP3bP7TW1sXU7IBWrY4AqP6OfuMRXSFzi6nZfuT0x3DqU790XWFdYKTMFcJNfAwMD0dfKQsW0KAdolNcBGeSL0dmmxqsHdEW/UPpli8HHk4SRuFqoRsoOL4ZrUHjhXkpBs8XZXAB2zHhZuNt/LnzCkT9LBKYyoakpuhh72+bwNnhsBGiiUFjVa/4anx5Bs/TZLDz6NxeOu0OpkSgURCGU6UkaHr3k0wfSIa0wUSud3hTbyfpzCjV/j68Zkl6qBShLXIlrkb/8+mqqrJoEJp7YS4ykna91R9fA8Oy4aXkBXLEk+JUB+8dd0gVbHpL442C8tsmMPWPWuadIqnSpu2f5bC0kQ406G4rSWVfGuH5RTG2ccWqeVMruxPEzr5E3GyRFYvKyFmibk86A4ZK3keaLNJugX93YUTCb51BgMAAMPgua18h6bLCDRtdHPzULrqwP1tNllXCaTOh/MfBoNysR+tqbRbPJUbpTDuZbb2NQBibW8yMxMv0lquUDsjZi3yoaD/xeVEMM5/xi4E1EYDtrtGyLqgj2E3zBH+EYgeXucpG/Jc+d5e4jLstBYvf3Uq1tKRxQfmw7btCEIJDNAQcdQEIERj7mxU=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798036673-690033
+X-HE-Meta: U2FsdGVkX18hMD2mI55OlMV73LWA68nmh9yjQxSCge7lhRYd/Uwg4U93c6q1QxOkqH4gnG8VfPdsNXeK5ddlwAPEnwQI7WNMFfPpoMJ9R+rKIzWnW5IHbeINA85dSUcLnsy4Rw6kTGtzcMwD7aNpfy3NpyPaFHSVVmKiomjR5K54Tgl8ZtaBQotoySxfGzYKjA9IF9OyR0xRiyuE84JPZcn/mBXOIp23UitowNCGLN7GvbJPyWa31QXZ+6DShrA4GSoiid5AiFPmZLIoIHkgpgQkZFbuYD9RaXTZn14FnJJAzch5DsMgUWlF8uEoS16aQgWHC7e8LqN7p4izhJHqJBgZ7KFfXDhWVxSw1afCMtn+qhOj2PnNDIy76NELMEU8yn57F667/tEg9vGSQnRT2v4TcJ+MpbOMq0hE9GKGo0Gu7cZEsDoXpbOasjB8luvjxLWDn3NyiwPSekt3zehpXjq7H77q4UxkV5XEmshsQJjNOld9II2axkaJvX7C+jZTwGaJe8P99tVnvQBVG+kZTZfWPsIOIgFi/FAbNAAWWOAlEgH7uGdRynTpoSrdDhkipwDTHjS2bBzHzpe9wtaDv9ohe6SeHoGJPD6wOSA+xPJRSwSPOJMccdcOGqunsZGRkQfHEBpbU36FtFpSUNtMYjbzm+RViU3lPTCv3okHP0ubbT/RNuiVf3xiIcVY2UO9Rge5zHaOkM4c+KpwHkX8FitzFJFfPDJuNGFlQmulaLaIn2joMKc49JvsnM+RKm8sYVkt+3OaXqCum+Ydkm0GJnn7rljlkqnhZkfLuBsQUzlgVaz/x1bPGWqxb4KuO6X/24ZL1iWSJYrOhQIAuvZIjsw9TqtFBdI/OOrGmZUgfhWUUjazvH1BTK1BA9bb3cSJOr+qbZ2aD5/nkdwPz9Fr6RSSpugspfV7IAgsqkxsxPVScOxqwPG6yGVB7aZ9Kre2Yti3iZ1QVK+QHHyovuO
+ Lswhyvsw
+ NT5n37W8t/ao/EAjoZUcNhPP7+BgHFejOwr/h/tHOohb5bLuvtiQmJHtspk8c/X08BmIENVESh+oIxrPBfEY2y+yNffDakwT7ItdUXK/TbXCmEKjkp1OMU/xUJo9fvY4e5uR/NalXNykPSxjz/1YwJTRBQVt/atLGA74BmPMXUu8aYA9ElFEzJlpgsF+9o1DNvdJQWfV1Eazare34UbSHFQ5FSzNNiuXKiH/9irQOaXMRRtVsmYbtnsqHe6RDcLPqVnZl9QX8NlAeS4aQjeNi0SAzhpZncrrqDXxYGyLrnCjISBaVbwehjRkD4OkfpFqmSjvHCxtBmuga+MfVqad754mOhuOH56Op7qCehwb+sFOLihStI5bq/BoGdz1a6eB9OHWhG3ct306LGig8YCvlddOD34RTYRavHMH847NAKxUiciWcLkg3CHNNZTwRiY2/kcHSrk1PLY3iCyTaovcoefGcf4OJgks/cp15rOVKsMPMxjpghM2zhZE2zgzSGMKZzuv8GTEXVgpKsSujqb+7fIrs1SuebcOLE4Zz0NTgNV7msJ/ioxxba+YBSAd89bFvoS+37ZKcQ8kRxTNo++Z41RZGhkd+TtZvGOSHCmReIQ0w0XCM6RPTFwHNamF0tbIwvp6R61JA/wfLULnAYI2RbsNMUnrSoot2dgIOkTxbfM8PxRWqw2QGRLopFIoJstqs0LB+phJV/DiBiRIckfx4Zj4gdgTnWUZoMQo5h2Rs0uehIzCPxdhzkGPUhLdCn9jHiPpYS0d7Qp1A4Kneb1687X/x/aOg4MpPmTbJSNBFgi1kxzNqbT2gg1fGYnZqwlqIPp/lFQidZmNyxc8C6irdvb+lt9gJcKRY2QvxkaAzCkYLVVgIIU9wDFZkoxI7UfEZ5vs2WzavUqWhmSQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,225 +99,152 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 9 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] selftests/mm: hugetlb_uffd_resv_race skips under
-  run_vmtests.sh without setup
-- [Medium] selftests/mm: wrong free hugepage check and MAP_FAILED false
-  pass
-- [Medium] selftests/mm: 100k per-iteration thread/meminfo cycles risk
-  suite timeout
-- [Low] selftests/mm: one_iteration() calls ksft_exit_skip() after
-  ksft_set_plan()
-- [Low] selftests/mm: read_meminfo() error wraps to unsigned size_t in
-  main()
-- [Low] selftests/mm: unchecked negative read_meminfo() return for
-  HugePages_Rsvd
-- [Low] selftests/mm: unused write-only atomic variable done in
-  hugetlb_uffd_resv_race
-- [Low] selftests/mm: unvalidated argv[1] in main() allows 0-iteration
-  false PASS
-- [Low] selftests/mm: tight busy-spin in thread_b() starves main() on
-  1-vCPU
+- [High] mm/hugetlb: UFFDIO_COPY bypasses pool and cgroup limits via
+  temporary folio
+- [High] mm/hugetlb: shared VM_NORESERVE UFFDIO_COPY fails with ENOMEM
+  on tight pools
+- [Medium] mm/hugetlb: UFFDIO_COPY breaks NUMA MPOL_PREFERRED_MANY and
+  node fallback
+- [Medium] mm: unconditional -ENOENT path in hugetlb_mfill_atomic_pte()
+  degrades perf
+- [Low] mm: inaccurate Fixes trailer citing c37f9fb11c97 in hugetlb
+  UFFDIO_COPY fix
 --
 
-commit 74c750b7031ae61cc0f1cdef2545cff407326c50
+commit 78268ffad7d30135db8195c0fbd3cad3128bf1bf
 Author: tom <tom.fw8687@gmail.com>
 
-selftests/mm: add hugetlb UFFDIO_COPY vs mmap() reservation race test
-
-This commit adds a hugetlb selftest that races a failing UFFDIO_COPY
-against a concurrent MAP_SHARED mmap() to check that the mapping's
-hugepage reservation is not dropped, and wires it into the mm selftest
-Makefile and run_vmtests.sh.
-
-> diff --git a/tools/testing/selftests/mm/hugetlb_uffd_resv_race.c b/tools/=
-testing/selftests/mm/hugetlb_uffd_resv_race.c
-> new file mode 100644
-> index 0000000000000..175d4cdfaa8b6
-> --- /dev/null
-> +++ b/tools/testing/selftests/mm/hugetlb_uffd_resv_race.c
-
-[ ... ]
-
-> +static size_t hpsz;
-> +static int memfd;
-> +static atomic_int go;
-> +static atomic_int done;
-
-[Severity: Low]
-Is done still needed here?  one_iteration() resets it and thread_b() writes
-to it with memory_order_release, but nothing ever reads it because
-pthread_join() already synchronizes thread completion.  The <sched.h>
-include at the top of the file is also unused.
-
-[ ... ]
-
-> +/* Thread B: the racing mmap(MAP_SHARED) that reserves idx 0. */
-> +static void *thread_b(void *arg)
-> +{
-> +	(void)arg;
-> +	while (!atomic_load_explicit(&go, memory_order_acquire))
-> +		;
-
-[Severity: Low]
-Can this tight busy-wait starve the main thread on a 1-vCPU VM or
-oversubscribed host?
-
-one_iteration() creates thread_b() before setting go to 1, so if thread_b()
-is scheduled first it spins without sched_yield() or a blocking barrier
-until forced preemption, burning a scheduler timeslice per occurrence
-across up to 100,000 iterations.  Using pthread_barrier_wait() or calling
-sched_yield() in the loop would avoid the stall.
-
-[ ... ]
-
-> +	uffd =3D syscall(SYS_userfaultfd, O_CLOEXEC | UFFD_USER_MODE_ONLY);
-> +	if (uffd < 0)
-> +		ksft_exit_skip("userfaultfd not available: %s\n",
-> +			       strerror(errno));
-> +	if (ioctl(uffd, UFFDIO_API, &api))
-> +		ksft_exit_fail_perror("UFFDIO_API");
-> +	reg.range.start =3D (unsigned long)dst;
-> +	reg.range.len =3D hpsz;
-> +	if (ioctl(uffd, UFFDIO_REGISTER, &reg)) {
-> +		if (errno =3D=3D EINVAL)
-> +			ksft_exit_skip("userfaultfd does not support hugetlb\n");
-> +		ksft_exit_fail_perror("UFFDIO_REGISTER");
-> +	}
+> mm/hugetlb: fix reservation loss when UFFDIO_COPY races with mmap()
+>
+> A shared VM_NORESERVE hugetlb mapping has no reservation of its own.
+> When UFFDIO_COPY hits a missing page, alloc_hugetlb_folio() inserts the
+> index into the inode's resv_map without setting HPG_restore_reserve. If
+> copy_folio_from_user() then fails under the fault mutex,
+> restore_reserve_on_error() treats the entry as pre-existing and deletes
+> it, and free_huge_folio() does not touch resv_huge_pages.
+>
+> hugetlb_reserve_pages() from a concurrent mmap(MAP_SHARED) of the same
+> file runs under inode_lock() and does not take the fault mutex. It can
+> lose its reservation for that index in two ways: region_chg() sees the
+> temporary entry and reserves nothing, or region_add_limited() finds
+> add < chg and releases the reservation. The deletion above then leaves
+> the new mapping with neither a folio nor a reservation for the index.
+> Once unreserved huge pages run out, faulting that index gets SIGBUS.
+>
+> The -ENOENT fallback is the common way to reach this, so for shared
+> VM_NORESERVE mappings skip the real allocation in the first round. Go
+> straight to the temporary folio and let the caller copy outside the
+> locks. The resv_map is then never modified on this path.
+>
+> Tested on aarch64 with 2 free hugepages using the reproducer added in
+> the next patch, 200000 iterations. Without this change it fails:
+>
+>   # iteration 58: HugePages_Rsvd 0, expected 1
+>   not ok 1 hugetlb reservation kept across UFFDIO_COPY vs mmap race
+>
+> With this change it passes in all iterations:
+>
+>   # reservation kept in all 200000 iterations
+>   ok 1 hugetlb reservation kept across UFFDIO_COPY vs mmap race
+>
+> Fixes: c37f9fb11c97 ("hugetlb: allow huge page mappings to be created wit=
+hout reservations")
+> Signed-off-by: tom <tom.fw8687@gmail.com>
 
 [Severity: Low]
-Should these ksft_exit_skip() checks move before ksft_set_plan(1) in
-main()?
+Does the Fixes tag point to the right commit?  Commit c37f9fb11c97
+("hugetlb: allow huge page mappings to be created without reservations")
+predates both hugetlb userfaultfd support and restore_reserve_on_error()
+deleting resv_map entries.
 
-kselftest.h notes that calling ksft_exit_skip() after a TAP plan has been
-printed misuses the API.  Probing userfaultfd and hugetlb UFFDIO_REGISTER
-support once before ksft_set_plan(1) would also ensure that any late
-SYS_userfaultfd failure on a subsequent iteration is reported as a failure
-rather than a skip.
+The UFFDIO_COPY -ENOENT rollback path calling restore_reserve_on_error()
+was introduced by 8cc5fcbb5be8 ("mm, hugetlb: fix racy resv_huge_pages
+underflow on UFFDIO_COPY"), building on 846be08578ed ("mm/hugetlb:
+expand restore_reserve_on_error functionality").
 
+> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+> index 1247da08a90fb..8391d6061a31f 100644
+> --- a/mm/hugetlb.c
+> +++ b/mm/hugetlb.c
+> @@ -6664,6 +6664,31 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+>  			goto out;
+>  		}
+> =20
 [ ... ]
-
-> +	if (map_b !=3D MAP_FAILED) {
-> +		*rsvd =3D read_meminfo("HugePages_Rsvd");
-> +		ok =3D *rsvd =3D=3D base_rsvd + 1;
-> +		munmap(map_b, hpsz);
-> +	}
-
-[Severity: Low]
-Can a read_meminfo() failure here or in main() be mistaken for a
-reservation bug?
-
-read_meminfo() returns -1 if /proc/meminfo cannot be opened or the key is
-missing.  Without checking for < 0, a -1 return in one_iteration() fails
-the *rsvd =3D=3D base_rsvd + 1 check as if the kernel dropped the reservati=
-on,
-and a -1 base_rsvd in main() shifts the expected value to 0.
-
-[ ... ]
-
-> +int main(int argc, char **argv)
-> +{
-> +	long iters =3D argc > 1 ? atol(argv[1]) : 100000;
-
-[Severity: Low]
-Can an invalid argv[1] make the test report a pass without running any
-iterations?
-
-Passing 0, a negative number, or a non-numeric string such as -h makes
-atol() return <=3D 0, so the iteration loop never executes and main() falls
-through to ksft_test_result_pass().  Parsing with strtol() and rejecting
-non-positive values or trailing characters would avoid silent false passes.
-
-> +	long base_rsvd, rsvd, free_pages;
-> +
-> +	ksft_print_header();
-> +
-> +	hpsz =3D read_meminfo("Hugepagesize") * 1024;
-
-[Severity: Low]
-Does a read_meminfo("Hugepagesize") error wrap around when assigned to
-unsigned size_t hpsz?
-
-When /proc/meminfo lacks Hugepagesize (for example on kernels without
-CONFIG_HUGETLB_PAGE), read_meminfo() returns -1, so (-1L) * 1024 wraps to a
-large non-zero size_t.  That defeats the !hpsz check below and prints a
-bogus Hugepagesize in the skip message; checking the signed return for <=3D=
- 0
-first (or using default_huge_page_size()) avoids the wraparound.
-
-> +	free_pages =3D read_meminfo("HugePages_Free");
-> +	base_rsvd =3D read_meminfo("HugePages_Rsvd");
-> +	if (!hpsz || free_pages < 2)
-> +		ksft_exit_skip("need >=3D 2 free hugepages (Hugepagesize=3D%zu, free=
-=3D%ld)\n",
-> +			       hpsz, free_pages);
-
-[Severity: Medium]
-Should this prerequisite check subtract base_rsvd from free_pages, and
-should one_iteration() fail when thread_b()'s mmap() returns MAP_FAILED?
-
-In the kernel, HugePages_Free includes HugePages_Rsvd
-(available_huge_pages() computes free_huge_pages - resv_huge_pages), while
-each iteration needs two unreserved hugepages simultaneously: one for
-thread_b()'s MAP_SHARED reservation and one for UFFDIO_COPY's folio
-allocation.
-
-When HugePages_Free >=3D 2 but fewer than two pages are unreserved, main()
-does not skip.  If thread_b() reserves first, UFFDIO_COPY fails with ENOMEM
-instead of EFAULT and causes a spurious failure; if UFFDIO_COPY allocates
-first and thread_b()'s mmap() returns MAP_FAILED, one_iteration() skips the
-HugePages_Rsvd check while ok stays true, silently turning mmap() failures
-into a passing iteration.
-
-[ ... ]
-
-> +	for (long i =3D 0; i < iters; i++) {
-> +		if (!one_iteration(base_rsvd, &rsvd)) {
-> +			ksft_print_msg("iteration %ld: HugePages_Rsvd %ld, expected %ld\n",
-> +				       i, rsvd, base_rsvd + 1);
-> +			ksft_test_result_fail("%s\n", TEST_NAME);
-> +			ksft_finished();
+> +		if (vm_shared && (dst_vma->vm_flags & VM_NORESERVE)) {
+> +			folio =3D alloc_hugetlb_folio_vma(h, dst_vma, dst_addr);
+> +			if (!folio) {
+> +				ret =3D -ENOMEM;
+> +				goto out;
+> +			}
+> +			*foliop =3D folio;
+> +			ret =3D -ENOENT;
+> +			goto out;
 > +		}
-> +	}
+
+[Severity: High]
+Can calling alloc_hugetlb_folio_vma() before alloc_hugetlb_folio() bypass
+hugetlb pool, subpool, hugetlb_cgroup, and memcg limits?
+
+alloc_hugetlb_folio_vma() -> alloc_hugetlb_folio_nodemask() dequeues free
+persistent pool hugepages without cgroup or subpool checks, or allocates
+fresh buddy hugepages via alloc_migrate_hugetlb_folio() without checking
+nr_overcommit_huge_pages or cgroup limits.  Returning -ENOENT then makes
+mfill_atomic_hugetlb() drop locks and block in copy_folio_from_user()
+while pinning that uncharged folio.
+
+An unprivileged user using UFFD_USER_MODE_ONLY and a stalling src_addr
+(for example, an unprivileged FUSE mapping) can drain a host's persistent
+hugepage pool or pin unbounded uncharged 2MB buddy hugepages across
+threads, leading to host-wide OOM.  This also regresses error handling on
+an empty pool or zero-quota cgroup, returning -EFAULT on a bad src_addr
+instead of -ENOMEM.
+
+[Severity: High]
+Will UFFDIO_COPY on a shared VM_NORESERVE mapping now regress to -ENOMEM
+when only one free hugepage remains in a fixed-size pool?
+
+Round 1 unconditionally dequeues a temporary folio into *foliop and keeps
+it pinned until after round 2 calls alloc_hugetlb_folio(), requiring two
+hugepages at once even when src_addr is resident.  With the default
+nr_overcommit_huge_pages of 0, round 1 consumes the last available
+hugepage and round 2 fails in alloc_surplus_hugetlb_folio().
+
+For gigantic hugepages, round 1 also fails with -ENOMEM whenever
+available_huge_pages(h) is 0 (such as when another mapping reserved the
+index), since alloc_hugetlb_folio_nodemask() cannot reuse reservations
+and alloc_migrate_hugetlb_folio() returns NULL for gigantic hstates.
 
 [Severity: Medium]
-Could 100,000 full setup/teardown iterations push ksft_hugetlb.sh past its
-900-second suite timeout on debug or slower kernels?
+Does unconditionally calling alloc_hugetlb_folio_vma() regress NUMA
+fallback for shared VM_NORESERVE UFFDIO_COPY?
 
-Every iteration creates and joins a fresh pthread, maps and unmaps the
-immutable PROT_NONE src region, creates and registers new memfd and
-userfaultfd instances, and parses /proc/meminfo (recomputing global VM
-statistics each time instead of reading resv_hugepages from sysfs).
+Unlike alloc_hugetlb_folio(), alloc_hugetlb_folio_vma() drops mpol->mode
+and passes allow_alloc_fallback =3D false to alloc_hugetlb_folio_nodemask(),
+which adds __GFP_THISNODE for buddy fallback.
 
-Reusing a persistent worker thread, mapping src once in main(), reading the
-sysfs resv_hugepages counter via hugetlb_nr_resv_pages(), and using a
-smaller default iteration count or time cap would keep runtime bounded.
-
-> diff --git a/tools/testing/selftests/mm/run_vmtests.sh b/tools/testing/se=
-lftests/mm/run_vmtests.sh
-> index 973cb715b3266..e458b254e622f 100755
-> --- a/tools/testing/selftests/mm/run_vmtests.sh
-> +++ b/tools/testing/selftests/mm/run_vmtests.sh
-> @@ -275,6 +275,7 @@ CATEGORY=3D"hugetlb" run_test ./hugetlb-madvise
->  CATEGORY=3D"hugetlb" run_test ./hugetlb_dio
->  CATEGORY=3D"hugetlb" run_test ./hugetlb_fault_after_madv
->  CATEGORY=3D"hugetlb" run_test ./hugetlb_madv_vs_map
-> +CATEGORY=3D"hugetlb" run_test ./hugetlb_uffd_resv_race
+On multi-node systems, MPOL_PREFERRED_MANY no longer falls back to
+non-preferred nodes, and overcommit allocations return -ENOMEM when the
+preferred node lacks contiguous memory even if other allowed nodes have
+it.
 
 [Severity: Medium]
-Will this test unconditionally skip under run_vmtests.sh on default systems
-where nr_hugepages is 0?
+Is it acceptable to demote every shared VM_NORESERVE UFFDIO_COPY page off
+the single-copy fast path even when src_addr is resident?
 
-run_vmtests.sh does not pre-allocate hugepages for the hugetlb category,
-and hugetlb_uffd_resv_race only checks HugePages_Free without provisioning
-hugepages.  tools/testing/selftests/mm/Makefile already links
-hugepage_settings.c and vm_util.c into every TEST_GEN_FILES binary, so the
-test can call hugetlb_setup_default() (which checks existing free hugepages
-first and restores nr_hugepages on exit) and reuse default_huge_page_size()
-and hugetlb_nr_resv_pages() instead of hand-rolling read_meminfo().
+Always returning -ENOENT allocates and copies each hugepage twice (once
+in mfill_atomic_hugetlb() and again in copy_user_large_folio() under the
+fault and VMA locks), drops and reacquires all VMA and fault locks with a
+fresh VMA lookup per page, and triples global hugetlb_lock acquisitions.
+
+When available_huge_pages(h) is 0 or 1 and alloc_hugetlb_folio_nodemask()
+falls back to alloc_fresh_hugetlb_folio(), each temporary folio also
+triggers paired system-wide HVO TLB shootdown IPIs on optimize and
+restore.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222143648.1311=
-5-1-tom.fw8687@gmail.com?part=3D2
+5-1-tom.fw8687@gmail.com?part=3D1
 
