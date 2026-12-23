@@ -1,97 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3500C606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 03:24:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 93687606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 04:35:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbHQg/E+
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=usq+gAXi
 Received: by kanga.kvack.org (Postfix)
-	id 710836B05CA; Tue, 22 Dec 2026 22:22:47 -0500 (EST)
+	id 6521A6B00EF; Tue, 22 Dec 2026 23:35:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 699766B05CF; Tue, 22 Dec 2026 22:22:47 -0500 (EST)
+	id 603256B05B0; Tue, 22 Dec 2026 23:35:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5885F6B05D0; Tue, 22 Dec 2026 22:22:47 -0500 (EST)
+	id 4F20F6B05B2; Tue, 22 Dec 2026 23:35:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 5689E6B05CA
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 22:22:14 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id C53BD14059B
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:22:12 +0000 (UTC)
-X-FDA: 85573799304.12.43B8B69
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 262C520005
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:22:10 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="gbHQg/E+";
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id D1ECC6B00EF
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 23:35:38 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 96CA61405C4
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 04:35:36 +0000 (UTC)
+X-FDA: 85573984272.14.98ED971
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	by imf15.hostedemail.com (Postfix) with ESMTP id BEA70A000B
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 04:35:34 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=usq+gAXi;
+	spf=pass (imf15.hostedemail.com: domain of luckilystar08@gmail.com designates 74.125.82.41 as permitted sender) smtp.mailfrom=luckilystar08@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797996131;
-	b=RBjkEg+xFtLk6L7BVccHuFey8OmIWlWt1oDXU45Y3/SePPhi2isgrA3gHjzYmfXFlpsnoy
-	BloRpcDYyb5iggRtr48O0f4CB5rUVTP/MvDNci5f3/rtVzWeY+RxAj8nR3wG0j9Tge6nAG
-	JV4vWipC+pY8dkQglUJDBwvOth9fgI4=
+	t=1798000534;
+	b=HECiPhqzxK4r5W/ozyvbUG2uJZ/6a3T2AS8f7NAwuLhamgyKSZt4sZI/UghA/nbLE7II3Y
+	/0xe/Jn9xTRmmBQiUGMkgSMSmoqtV7266qJsqyZt4NIasNYhJoJBcdOP+6sDCLS+uHntU/
+	c7j10CIzzsNF38rFXdjKRXTiOj7hIS0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797996131;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798000534;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=X/FfBpBDNcm64ZuWGtSlFN1shjfrmMFzMycRBYTTz0E=;
-	b=3EoXO0PjbAMoLgGg5cjyD+iszPPxYIW8KM5Rih2EH09KchIOFw5UTOH1uo+Vclx77FYPDE
-	qeUq8JrwU7o+bOM8Jox5RPiGxCfQeLqPnxUWMAIND/Oyxgl2YF8tEmHEEZ4Ql1dJ87LWgf
-	olIfKTv195XxFzRG3NNnCO0V/35HzwA=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=XZeCrQxi6M+B5V0aZf/oWxqFokG0K0S4G9bZWFJRS+w=;
+	b=ch1AT1SPmEdUSFWndjrbvCGBXI668RbGpb5625/EheA7P5URI26soLpzY9S+pCc3Zrp09s
+	1GtlK6FlFnElRyoF5sad0NAYMqhUKG5nQ5oKXtxHkPewaj1KL7hG0989NvJSx1jWSOqDia
+	aLWAf2SkePlSMEOSjj4Z664sbbIwO4c=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="gbHQg/E+";
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B564C6133D;
-	Wed, 23 Dec 2026 03:22:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 097391F000DA;
-	Wed, 23 Dec 2026 03:22:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797996130;
-	bh=X/FfBpBDNcm64ZuWGtSlFN1shjfrmMFzMycRBYTTz0E=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gbHQg/E+IMOKcchfq5qmNRxbH94ArgLXTpU2SGg0CARzyKGopKHuTybgtjb9hbCTR
-	 S7DDaGIdZZu1PVgydbgTkda29EepApFTL4I4idtD0QhEcS5JfSE3p/m5uRcMjsx6nc
-	 StR3t7malI66tvYcRbWrRVT1Ou3T/U6IWuSX++istbFREmCOu/eImhRekseHHclz4w
-	 P3setPC0vLNzHf6EnE07ilhZYbPncR2oZb8E/Lf6AV8+a/FPZXowesSqagjXzjqWeC
-	 dDdnLSGgWUOI2378Zqxs8/jRQnOollCXIF2QiS84qjGtqsbosfhiV406ELrFRxb6ew
-	 fU0yRP4DsNrfw==
-Message-ID: <sashiko-outbox-285380@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 42/45] mm: use mas_replace_entry() in
- vma_iter_bulk_store()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TGlhbSBSLiBIb3dsZXR0IChHb29nbGUp?= <liam@infradead.org>, "Andrew
- Morton" <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, "David Hildenbrand" <david@kernel.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
- Hocko" <mhocko@suse.com>, "Lorenzo Stoakes" <ljs@kernel.org>, "Suren
- Baghdasaryan" <surenb@google.com>, "Pedro Falcato" <pfalcato@suse.de>
-In-Reply-To: <20261222031645.121343-43-liam@infradead.org>
-References: <20261222031645.121343-1-liam@infradead.org>
- <20261222031645.121343-43-liam@infradead.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf15.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=usq+gAXi;
+	spf=pass (imf15.hostedemail.com: domain of luckilystar08@gmail.com designates 74.125.82.41 as permitted sender) smtp.mailfrom=luckilystar08@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5ffcf1681so2053457c88.1
+        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 20:35:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798000533; x=1798605333; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XZeCrQxi6M+B5V0aZf/oWxqFokG0K0S4G9bZWFJRS+w=;
+        b=usq+gAXiQdZjc5xgLCN5uOHfuOH6WXbA71DizguZ4lmQu+k/q/WWGzh95LinMuY9SE
+         e8++wCQpZovwVgaoLTppZK22JaQMo5Lr6PQLdQhpE991bQaQH9IQL+yAM35bHBgSuHmF
+         3Licl2SA9X9t/5ADlyFZYJ3HNsMFW9rJaDlkP56/lWne4H28WtyvIngBo51TiCH21nup
+         Wok9zKe9LofU59t6MTa6JvJgeRgSXwbwoK7gZ0Coth3tJwg+BtveY9ORznZ5ghEjZ2Gg
+         WjF6Nj2uuTNI0jFIijCOyZwXBsFz2ObUhxtNpwf2wlJdUhAO2VWsGC/zLZT8es3XTUiN
+         oINQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798000533; x=1798605333;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XZeCrQxi6M+B5V0aZf/oWxqFokG0K0S4G9bZWFJRS+w=;
+        b=KDeHzNVWO327P/0UPL/d1fwTQkHw1SVyrM5uDJV1iyQPQCqU0HZNJlz0fXFoHdOuok
+         NO3412uXH6Z/IQlMgULPNgMEQQNQuj8FwkVvTtBfAPwDfBfVAV2Hy9WYOLOgNYZ0RMVi
+         fiZ42KifIhs8rqdM+A26zoA2wKTgDnVMF+ZuxDxm2BJ51P8pZXQ7eSP8zh1osOrI9rZr
+         FIQm/X7zJwHMm1lxU8DEocAv2HwCObco4fWjGRY88WyX+MMajSrbG8sKbWMW5atmjuzG
+         c5GyUvNMAml1LC3FQakxt0ryILcl3PMdhiGlxs+D1ZDEOlFfn1VKB13+7gk4V73jmiRN
+         H7MQ==
+X-Forwarded-Encrypted: i=1; AL+hErEyoninS9C2GBOdsyN9uwGcCXVaRiWdjm4FTKuPhUuqCyzB+Kp5auURbtjozQDX+yQlZDmJDVTQAQ==@kvack.org
+X-Gm-Message-State: AB4q+uGbR6+4l9zLre/oWwhiCqMF3DgW2nKiCZUepnQtFmvmNq8D50Ed
+	Jj6xywRUjuLBVzz5eELVUdwjujZ/gY/YCrMj/mX6JD56vWcoJdMEpvZW
+X-Gm-Gg: AZFdTZeMQh8n+tTXZ8/W69sOzb13Q2TYIMsOY7NRDjKT1hSjOWxB8t03h5FH+l0IVpU
+	AH+gpqxmo/tq+HrPrZ3+0VD4502RnIGQFCWwleP6+Zip/LlW+uzQ4OzVS8qAILAq1DYKOknWrPL
+	hOLwmFWczWuDILpzIcRaQkDyDkBLfc7v8w2PVQXCL0ABGWkV4VOTDvhCyxJhXozSZzXNRAacIc6
+	jqxvN8sXMyBrKPd9i5sim29YLd9OEP0sJSy0CAqiTBYG7Rmlmb09bL5qIiGLRilKNP3WFUVlTzH
+	KGng5B8wLNxlaVce/Z27kGfLwh253JOn62wK+EEwZEnRP/CQZDATkPboGSbYiWpIVgoY0hVway7
+	QQ9CYa0pO6HL6S0nrMi89kpNkXTbLJ+nmc+MJ8GryT9o7M66UCw3vLKV39noan+ubqHE2Lep2BW
+	OKfhL5Iu1l0pmPffA/CctFNtj0LesWBHq+OEW873iPwGapHhZdvGaCsWODE1HLEiEpZwAV+KiGI
+	kWmxT4wwebv3/8o1oMSYnoFaYx0CWvWicgN/VYPoU87dEJrIrT10kq7h8ydJzg6Z3jVcet7tlNk
+	+uwZnnIAwCQ/cOtYM7GLjtf2jv19zYg1MgUZLDWRORUm6DiX1GquQ7xonU5cAZymJPSfaM2jJ+E
+	i2nVwOX4BXBfW12vk6nn0nIp1EnUKs2M7taZWnIA6NTI/JQnOb4VYJN1mWw==
+X-Received: by 2002:a05:7022:b183:20b0:1c5:b555:1310 with SMTP id a92af1059eb24-1c9b837630dmr3670077c88.6.1798000533323;
+        Tue, 22 Dec 2026 20:35:33 -0800 (PST)
+Received: from C9P9279WY4 (151.240.142.34.bc.googleusercontent.com. [34.142.240.151])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm36913407c88.15.2026.12.22.20.35.30
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 22 Dec 2026 20:35:32 -0800 (PST)
+From: Ng Tian Xun <luckilystar08@gmail.com>
+To: linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org
+Cc: brauner@kernel.org,
+	viro@zeniv.linux.org.uk,
+	jack@suse.cz,
+	hughd@google.com,
+	david@kernel.org,
+	baolin.wang@linux.alibaba.com,
+	akpm@linux-foundation.org,
+	Ng Tian Xun <tianxun.ng@bytedance.com>
+Subject: [PATCH] tmpfs: Keep NUMA node lists intact in statmount option arrays
+Date: Wed, 23 Dec 2026 12:35:25 +0800
+Message-ID: <20261223043525.51023-1-luckilystar08@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 03:22:09 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 262C520005
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: 4a1rmtb1jamy8c5turjrn4eme9dyzzjd
 X-Rspam-User:
-X-Stat-Signature: knkg5w7iyjo6o9rieitrdgxxrs76ropb
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Rspamd-Queue-Id: BEA70A000B
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797996130-997285
-X-HE-Meta: U2FsdGVkX18JPlcmaRW5UlLwLc0k+YObUgSPQc2sZXRCIRzd7UWQT0RRyN7s4zY9QmCOHM1lxVlFpCbcesJVudyIoDroxjS2jrA4hlCnlyf5k07an1X6upGaoNXC48Q6AUkJPmIb0ZzJHGpMClIIw/PjG3+QqzmI4PqJiUYA0HInUT5KHuBvv66yH+na289VBoliFN22DY6bkVkyDnDq5Uyq5O4fY0s0uLYTAP0Fr9CZGobtBL51tJNgq4rGAkkY7JmgARyP5EFSRQqLdqHvnBR8snjaBLloDWEnnB394GZPofUI9oZq6zhndO7m8PH69gmpwivhyk+7w9FuBUuHcIkbgDPAg0PXH5JbQPY5aIIKMJWG0XvoBXUoMPCJTTWrZp6J78dgZQ0d9Tpe/fu9JlUQ6q6tpGaDXO1r1DBAKhWxjFBy5rbvaocANsxIRAeNGyPeijTScmUgHVA1ce+j61EHCCLWURT45MdtSoyOR8VVvw9G4RiGqBo+An0uqmrMR9sKB2qa62WBhcFQE0UYcD12OAGt3Dgov4t2F/zy3d+1X0DBRCFS/zW7fpGHOUnFcrYvrcfH7CmYVqImeuNB3XgdET+60Dp4NhStyFtr80YTUScABqfFhic00XvNxvqlSAkGoC7eYM9QcoUlWlPudpufoZ/bx6fYaSZHmFbRWNRvIcnLZOyN/Mx2uKiicGD6YpGMngOzc1a5K5k39CpoRBOeRpKpzEqBByeeJpvM3bGTMCGZ+jOFJfsq1T6myduf4yPYN2jC4Fqx8QIsrSvKmJLa3xNRyIQxPnzubxs/2ytY8WFif8W4P8Gytla5R01aMnO2EzWEGAa2JNTcfTPUGoVkTm0UI9GtlkGIbjUtQxixDjqfPsaz8+C2Av34TWmEIcgR0vlnIX6/1+U10qkgMTxOl++piURyNMBI0yGs5NscpccIX50t2hzw0KSX61BgDJMq+JWx3GryREp9/QO
- C7UMO3c/
- XiWe34cIN1jGv21rnfW3LR/c6a+TLJOTKsovbK02+gu549HahoDrQTLDNTLJK2Sd/SXxK9xrUZ6i7/9o/asHFtkWgPGmhbJljTzy7bMPPIUiK2oqTLWpK4ynVWPPJn8kOe1VLFSPslVVdMTagGDq+ciSbygxJPf1YEk3ZSIAXkkcYAND8LTv7mrCWy41TETT/RHTDF88e2C7ymQ6XntYiXy7D89LMTzNPyvpqkhZM5ULKcpvjZkx3GvoTNqmOtegmmYRjov6UPBMkjODDjR5fIKBsM0BR+67X20UbFrBn2ILTKaQFzZklu0noEsd4XW3VLyIn+wf2ecjA4juHaSicAP7Xs11XNXRxqGcPFXEA6OpcgKiFZ7tRtmnRUTDf3zrS4hn5cu9HvuD6w44KTMWKjXublbl8BQnOO66/DtOM4RS6LU7mvZUtcmO7EV8SEK7gLw69jl5yGwQy8hnhD+1cLXGht7gUqh13ZMOXxdcYQsx6CFhihI6Uz70ER3AsI6Q2iLLRZu5B6+IazNcS0DlYOB3GvqC3QkBMXrznMTHfaVzCU/6Ibv5+fs+30QlGlDkJ2nBAcSEOucoAA6lGcQI1WNswy/CDTItnZCKUZeycxi5zd+UjxtALOt+ZuYQDANr2RHwIfcrNif3wHxIc8BT0OKvbk2M7f/Ae4IN/84G2OX23OCiUoueJdaEh/ea9n3RAWXjGRXl5K1uETO3qfvolGwr9clrH6bl7F7xlqoEDu90nzlMTi5sPDsahbisGCSB/9rrSICec1i2sEpY2ZEQcZa0G2XLVfwhRGkKAO+8FdO19vd9kEf9HNpyXdtSFCVjZAysbBu0faV7eJ5kqLi8HNAguSRwIHVv2VITLEblTdaTqdVYsyOuL4On3cZE04DJ3vCAhzhRM+O9+xdc=
+X-HE-Tag: 1798000534-914311
+X-HE-Meta: U2FsdGVkX1/6ZVVqfxtOvLVemBcvKNgz1kvIG1Kj4hUlAYyXTdJaaOgkW2nscH1xK8NHi6Kt59B1gyJ6yr0LPQYunXTc3XYLyj6hpPYo1xQPJenaPVWux5hGY6wZPcQ1j+9iiSNUZKeMPACDqDmEaOAIOoBVVN+GNpJ3qVcAbH3iDwmyPVisP/71lF1AJryHyQ/0HR7A8aTr7WkvuDoS+TSvvfpVVN8yGZaVNE1AVlWqXLD70d4QAV1z1gI05V9J5U7q8xwIeowZM9Ndw1lupHRS41Td/FWYWhuircM/sQ6iH6Uj7vuFIN3UgKLlE0PPiZE8ixHuX5t0lZEqJHXEPCfXLOgz9yinwR+yrI/XEIvF8IVRw9nFcDxGgWEt1nh30PgibR0cYhtwBgJkrfH8KWwt64g1pXlxs3YcB0Db9dVOJYNsgVC+pCKpOlIWMa29t4B5ZGI+H8y7KZ4C38YPPMdDcvr1kY7ukg+b8DygVeDy6AdYMtomzUJzdCcs4G4GnCFzpwPACMm7qSafndSguCBofYj1wQytjIkLIGEePQ+oDr4qc59lE3KgNmeD1azJcF0ueGKmqD2IUKukRGrRPHjq5CIGJHCscoa4uWlo5KDlP8Ji39YStvc1wHhTvpXmB9x6HDQxCnR+jrEx7rPsceteWjZLEcqT8dSG8J7PY553FwazKtiJRt3dyE3LPO3nU7/qNO5VmSHzPN0O7tRDcQQ07nFE9KW5FeDwnlwBNSid220eDX3PeZy7M/sy7dCIA+bNhJmDmnNKee6T8vuzSmYDjhMbRFL/WW4k8dsxAWwDopbinjPcC7UasyeMlS+FGfXNN57ud/XdEK0DB/xkh5A+DuV69BkKc2cNT2dyTkPfxQp6XRZv9GBNKjrIWKszQ5YgKn8PL+ybfPdnL1H2tLBCkuuO5yUo2kHu5hEWSfJaEXZnbAk/I8SXKvWsgyDjN5KiYvSc4g+h46CFHA2
+ rpMQB2q8
+ EvavUpktuVH+sYVRI8Jim5qQzuYCAnMCeRuMROTnMCWVHM89pZeuU8heBgbQeQ2YsHHFvu9HHQmIlmMU5g7x6cVafipeCdTZqQfCO/YA0pn7gdvugcldOaUj1G+WS1y5GhSALfzKNbN9pID2c5/zPuVX6MlQmJVCdeeTDmwB/q4NN7GixgPnLKobFJCPgFFfY+vB/4RyoOxE/Olh6TZTnCd0/L1t8E+VHur/yBM8X9z9kufDFe05AadSAJ3yvZlQc/Pwoy8uMclwtxvm6ZHneBe95GH1zAGWe7wxxJ/Ulw8Qz0lQGh8JoAJIJQb6mVFbOkEB2yX07NS4gRJOqAHnPRJ/NsgJJ+LWLWTUO4dqfdg48g1ZZsaS/Aqm/xRw7doOA2Y1cKcKu9cv9NchVPa4vC2i5vkfNPMHh1uVOHP5P19KxA3VKQwKlvEE7rGab72U0cJO7VJ9zD898XgJD6Zj/gt4oagWx+inS8bIDp6xYkz70juH8lAS/0CFdT8CRmhbZSJxFmd6emYg+x0NZdRrbZl7Eep62vT6ijsAFbQL8KZqWKcza71pD4ekne9SStMq1P/JnywFLVxQFtaCm/i+UA2gL5lTD2k59sCgMe6lNThHt9eKm0X0gjfEGDA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,55 +128,75 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm: unnecessary vma_iter_invalidate() in dup_mmap() forces
-  tree rewalks
---
+From: Ng Tian Xun <tianxun.ng@bytedance.com>
 
-commit 60052232391b22e5105d9720f56670ef52af9f01
-Author: Liam R. Howlett (Google) <liam@infradead.org>
+With mpol=bind:0,2, STATMOUNT_OPT_ARRAY returns "mpol=bind:0" and
+"2" as separate options. Passing the reported options to fsconfig()
+fails because tmpfs does not recognize "2" as an option.
 
-mm: use mas_replace_entry() in vma_iter_bulk_store()
+The array parser splits the filesystem's output on literal commas
+before unescaping the individual values. tmpfs leaves commas in its
+NUMA node list unescaped for the legacy mount listing.
 
-This commit changes vma_iter_bulk_store() to use mas_replace_entry()
-instead of mas_store() and adds a vma_iter_invalidate() call in
-dup_mmap() after erasing a VM_DONTCOPY VMA.
+Tell the filesystem when formatting an option array and use
+seq_show_option() for mpol in that path. This keeps the node list
+together without changing the legacy listing or STATMOUNT_MNT_OPTS.
 
-> diff --git a/mm/mmap.c b/mm/mmap.c
-> index 43e2a1ede9b84..c0c2ebc99cd81 100644
-> --- a/mm/mmap.c
-> +++ b/mm/mmap.c
-> @@ -1749,6 +1749,7 @@ __latent_entropy int dup_mmap(struct mm_struct *mm,=
- struct mm_struct *oldmm)
->  			if (retval)
->  				goto loop_out;
-> =20
-> +			vma_iter_invalidate(&vmi);
->  			vm_stat_account(mm, mpnt->vm_flags, -vma_pages(mpnt));
->  			continue;
->  		}
+On x86-64 and arm64 guests with three NUMA nodes, all 23 statmount
+and listmount selftests passed before and after the fix, with no skips.
+The tmpfs policy matrix went from 4/9 to 9/9 on both architectures:
+all five sparse policies now replay through fsconfig(). The options
+in /proc/self/mounts, /proc/self/mountinfo and STATMOUNT_MNT_OPTS
+were unchanged for all nine policies.
 
-[Severity: Medium]
-Is vma_iter_invalidate(&vmi) needed here, or does it force unnecessary
-root-to-leaf tree walks for every VM_DONTCOPY VMA?
+Fixes: 2f4d4503e9e5 ("statmount: add flag to retrieve unescaped options")
+Signed-off-by: Ng Tian Xun <tianxun.ng@bytedance.com>
+---
+ fs/namespace.c           | 2 ++
+ include/linux/seq_file.h | 1 +
+ mm/shmem.c               | 5 +++++
+ 3 files changed, 8 insertions(+)
 
-vma_iter_invalidate() calls mas_pause(), which drops mas->node and sets
-mas->status to ma_pause.  On the next for_each_vma() iteration,
-vma_next() -> mas_find_setup() leaves the O(1) in-leaf mas_next_slot()
-path and falls back to mas_walk() from the root.
-
-Because dup_mmap() clears RCU mode via mt_clear_in_rcu(), every
-vma_iter_clear_gfp() store path already leaves vmi.mas valid: in-leaf
-erasures update mas->end in place while keeping mas active, and
-rebalance or spanning stores already rewalk via mas_wmb_replace().
-
-In workloads with many MADV_DONTFORK mappings, this turns O(1) in-leaf
-advances into O(log N) descents per VM_DONTCOPY VMA while
-oldmm->mmap_lock is held for write, increasing fork() latency and
-write-lock hold time.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222031645.1213=
-43-1-liam@infradead.org?part=3D42
+diff --git a/fs/namespace.c b/fs/namespace.c
+index 24c3751203d7266dc8c3a37cdf062afe308148ee..c2b46e3373b9c1781c795e9ba448348b4311ea23 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -5877,7 +5877,9 @@ static int statmount_opt_array(struct kstatmount *s, struct seq_file *seq)
+ 	if (!sb->s_op->show_options)
+ 		return 0;
+ 
++	seq->escape_option_commas = true;
+ 	err = sb->s_op->show_options(seq, mnt->mnt_root);
++	seq->escape_option_commas = false;
+ 	if (err)
+ 		return err;
+ 
+diff --git a/include/linux/seq_file.h b/include/linux/seq_file.h
+index 834daff48b7da905bab4fe0cd9777b5c2e964946..62af463aceb03ee40253b8d09264787f7f621751 100644
+--- a/include/linux/seq_file.h
++++ b/include/linux/seq_file.h
+@@ -24,6 +24,7 @@ struct seq_file {
+ 	struct mutex lock;
+ 	const struct seq_operations *op;
+ 	int poll_event;
++	bool escape_option_commas;
+ 	const struct file *file;
+ 	void *private;
+ };
+diff --git a/mm/shmem.c b/mm/shmem.c
+index 7eca9d89e8c3fa792daf6da01806adf307ff55d0..078d392539787823caa113b07f5485abe6aa36ce 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -2091,6 +2091,11 @@ static void shmem_show_mpol(struct seq_file *seq, struct mempolicy *mpol)
+ 
+ 	mpol_to_str(buffer, sizeof(buffer), mpol);
+ 
++	if (seq->escape_option_commas) {
++		seq_show_option(seq, "mpol", buffer);
++		return;
++	}
++
+ 	seq_puts(seq, ",mpol=");
+ 	seq_escape(seq, buffer, " \t\n\\");
+ }
 
