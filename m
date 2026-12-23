@@ -1,104 +1,126 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 225E1606A33A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 09:44:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 623E0606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 10:16:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMiuYImh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOCA77Vs
 Received: by kanga.kvack.org (Postfix)
-	id 7049B6B00EF; Wed, 23 Dec 2026 04:44:13 -0500 (EST)
+	id 48FCC6B00EF; Wed, 23 Dec 2026 05:16:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6B52F6B05B0; Wed, 23 Dec 2026 04:44:13 -0500 (EST)
+	id 43FE96B05B0; Wed, 23 Dec 2026 05:16:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5CA906B05B2; Wed, 23 Dec 2026 04:44:13 -0500 (EST)
+	id 32FBE6B05B2; Wed, 23 Dec 2026 05:16:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 37D616B00EF
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 04:44:13 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 03A9D120647
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:44:10 +0000 (UTC)
-X-FDA: 85574761902.08.5EA91F8
+	by kanga.kvack.org (Postfix) with ESMTP id BD7E86B00EF
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 05:16:12 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 3CFA812197D
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 10:16:12 +0000 (UTC)
+X-FDA: 85574842584.26.FDF6675
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 0A034140015
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:44:08 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NMiuYImh;
-	spf=pass (imf09.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	by imf26.hostedemail.com (Postfix) with ESMTP id 611B6140013
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 10:16:10 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lOCA77Vs;
+	spf=pass (imf26.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798019049;
-	b=A8atNJtdQfFY8RlHfXYrpHKv9wnQeYnSU3SrjiGrreVzOzWqZigWxAV95e5LF0mhwNyFF2
-	NsbewbJoSJNgbQ42KIxtDGMQ46aDmz6ZeLHNgWoNRLLCJ657tjnlwJ1ouRf20mnV6zmuRO
-	ljS5hOJd5UGlRY/hb0zukQTw0EMixPM=
+	t=1798020970;
+	b=CgqjCx5fVcNouYnzhGmnSzHFJ+zHRlKCvpG8s2yfQ1SzhEH3z1grNfmPHPBGG6nKEh1IjC
+	HskQfWEsGaJTYIuU0m2WVvPF7zTvhl0p1vAgqBjARyFq3+vF1nacecyqmQoojTFZnjU0Uf
+	7fjuXLVyM7vCgYJBrCnouyNs/PaWdxE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798019049;
+	s=arc-20220608; t=1798020970;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=x2Z/8snw51iqYJsoUnG6Lf//e6OUt0XF3C6p4DeAQ7o=;
-	b=JGZBHlKWC7f3JP8IgT1poCJnzIqtoqwDJJ66IevwxzbqBiOot8xJXm7GqKhpfbu2TTc0C+
-	zTVnFhdqmYTKP+Nx0J7qfHhroJ3cjP/k5sSSHR05zfzZXomVjyR3eh/mbgpd5GQzAd50ji
-	WUIIv6CeJ/f719XNd998Ry9R4BbPy+o=
+	bh=0XsB/UPfXH7cH0QCxqYAI5X0XJox5pQ/lBasemNDqas=;
+	b=nZ6AJTWezfRyWhXPLitdoZT1Jh1Us18RWfJ0Ft8mVGm58u04zX5rzzC0nz/E/6ExVu7Wzk
+	wRFIm75MdPH8XFBxqMkzVPB/fp34EuTMvO746JxYkpE0A343anzMPYq7vUcvtQQfPfO4aa
+	5V2Om0NaWr7WwZ3YkslvJLibvwY06Ys=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NMiuYImh;
-	spf=pass (imf09.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lOCA77Vs;
+	spf=pass (imf26.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2E1BB43AA8
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:44:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12F9A1F000DD
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:44:08 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8B22E4220D;
+	Wed, 23 Dec 2026 10:16:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 179DF1F000D9;
+	Wed, 23 Dec 2026 10:15:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798019048;
-	bh=x2Z/8snw51iqYJsoUnG6Lf//e6OUt0XF3C6p4DeAQ7o=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=NMiuYImhBeTs54HQ+6RaF9qIMDnjK8d+QFM2XBGunIJ9XRfp4O/Cw3gVGsgI2foo2
-	 DoCsrRmXM0tGDHiqVV9L92A9RunrOo4yaaOC2yBIC6smz+r6IQKNBVTLpxbTsw8vHg
-	 fe2ohb2nbc/o+KHZvHhpzCGKLiYg9E+RNivO6I23KDv37gGLtacrtc+T/XJ6QQVcyu
-	 l3BGNQI80qeLSIy+9T7hl5kO8bI8qJx9vS5oFcPZotqa++Z0oZ3AHiz+HenKY2HdWh
-	 LTfT3Xs1EUqtv2U39QcgrndSrSZ7P4UZBzHoyYmsF+VC7+GYph/9Z7fhuunglqrWc7
-	 v6Evhrp7nK+Lg==
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-95157d59e0cso176896885a.2
-        for <linux-mm@kvack.org>; Wed, 23 Dec 2026 01:44:08 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHcOX5Q4k3Asmfm1TlZaJ0m50tLzDK+pV/0uRiW4NLmGLU7kkkHazxc0gK1ws9VU68ODlZ8ulkcCQ==@kvack.org
-X-Gm-Message-State: AB4q+uGGlU2Dbciv6V/wgz2rSqwHWv1vjhxw5Ceg8K74nv+wZP/QEnCr
-	1yTUY+A0oTYgccIuUtikOyoNYMYijamCJ1RdZ79y/EzQP9vp7A3QFLwiMcDis3xODIhrkwJg3Dz
-	/NvayxwTQIyktBCAhNZmb7RF/6e03nlI=
-X-Received: by 2002:a05:620a:410f:b0:94a:cd97:52d4 with SMTP id
- af79cd13be357-9562b2686afmr838708285a.20.1798019047380; Wed, 23 Dec 2026
- 01:44:07 -0800 (PST)
+	s=k20260515; t=1798020969;
+	bh=0XsB/UPfXH7cH0QCxqYAI5X0XJox5pQ/lBasemNDqas=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=lOCA77Vs8CsNZx9ZHq1JD82rUKiEf5cnPZOuWe9w1etVDVWA6MReGtcWBtYUve5Wd
+	 RnwEa8DByt4znQk2Yg3siW/nOdAwv6FNYwBQ2mjAXxYlOZubS6yxCykGJuwRD0nTcV
+	 sBMWShV8R/OpJ7LWn7GbimzNzUzM+W7Smk0xS0FGd4RR5D9H+GuWFXzV2wZAH/X5UA
+	 7G/ZhvHDUi0DwFStakJKFKh/He1T7HFnbXZ/cL6fgK2m9CDe8IAQU6FvVZelOsjYQz
+	 DjP6QQsG2YQLTcYGApMOrDGYlP6MxKw9HTujLAU2LwXmIcxddOEueiV1lWcK4aeL5l
+	 r0eThy9KjkeFQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
+	media-ci@linuxtv.org
+Subject: Re: [PATCH v12 14/37] drivers: hv: Allocate shared VMBus chunks
+ with alloc_cc_shared_node
+In-Reply-To: <sashiko-outbox-274540@kernel.org>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-15-aneesh.kumar@kernel.org>
+ <sashiko-outbox-274540@kernel.org>
+Date: Wed, 23 Dec 2026 15:45:55 +0530
+Message-ID: <yq5a33rol2uc.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261223085442.2106710-1-ruanjinjie@huawei.com> <20261223085442.2106710-3-ruanjinjie@huawei.com>
-In-Reply-To: <20261223085442.2106710-3-ruanjinjie@huawei.com>
-From: Barry Song <baohua@kernel.org>
-Date: Wed, 23 Dec 2026 17:43:56 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4yHTNC0RYsHid1sUq7DL=RE=+CsducApHj7qq5Ms00OHw@mail.gmail.com>
-X-Gm-Features: Aa3M54ow7nSyr4Wu1krUc5M_W4pvO-ZG27Ep9mWIVewdbP55JT1g4bw5ZerKGXk
-Message-ID: <CAGsJ_4yHTNC0RYsHid1sUq7DL=RE=+CsducApHj7qq5Ms00OHw@mail.gmail.com>
-Subject: Re: [PATCH -next 2/2] mm: move multi-gen LRU implementation to mm/lru_gen.c
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: akpm@linux-foundation.org, hannes@cmpxchg.org, mhocko@kernel.org, 
-	qi.zheng@linux.dev, shakeel.butt@linux.dev, kasong@tencent.com, 
-	axelrasmussen@google.com, baoquan.he@linux.dev, baolin.wang@linux.alibaba.com, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 0A034140015
+Content-Type: text/plain
 X-Rspam-User:
-X-Stat-Signature: kmugeznqipag8686hdbog1affbbgum7i
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 611B6140013
+X-Stat-Signature: oghck1e8w8zcnuqwatnaqa6h7d8cmr6n
 X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798019048-233451
-X-HE-Meta: U2FsdGVkX1+8pJ6ZH+u+m96eN864Cc6ZWyPXu8F1TZ8kkfW4Jtfx7K05TJX615HWG80iUbpHjbnn200muUojrMSjLhoirmg8DJq9lY2s5VuYNts9hLFgWlEnX1QxVhvx4P+WcoxqVMpLzh30G6UaiiBH/eHkII8HSCCmmqoFY/93wafuCm43UDpKqECHDU5KWNfZmzLFhc22qjCzOffNeD1R1XbzEvetPCyhnQoIYvpovSYTYgv4vWil/siDfAvaEmEdGBcJzoCjbZDDqWPeOlGHNa8aihbnfoeX3067BuiutiIN6+XRjUj5ur8l3l4cTiXySE0gh9QTOgFuBj7DLQEmBzvNkoBjhRtCDlAbocSd1k62jAZQDrF9HZBdBSH8vhxSNQ4P8l0MMFRVnkXth6PhjAN9/u5iBaUi7CAHtocZ7J6Ymk+7LHcnTdajYbeZWSCCMhCEeYOwEhVddd3/XSDnKv3Efj6rMHK/N6Ybr2KRlvxdWbgJQCqhwXT5SkpWDaOJicj8RilHKoL3MldwGIa/Rvm6MW8FkJ8kTXodhr3aDO+loRFc3DnCbbQLoavLgXwb6PpJIWNjLnGRsTdkIhDeEqmxYSqls2Ak+izuPao9/DMYy2oIWl+LjE3/pR1Klrq+PxfiPJCHHNLRZl9e9ITsNQz7/yy97e+WZS31oCFzi3+BwyuTZ0Dw/zkOn7D3bqMm5KJKT4MZfp3kqVlnrrXvREsT6xJnaoBjzji7Og+JlJj60A0Pxn/8w/MpyTqsVaXLeYp38/mTu8zU/Y+kUyRK3tg/8IkVzMJBLVYzkfDLRMMf4F3YBZau65W5ra7D2bei5QIDwR6PAcIvOdXqnTfqIyLV+sTGpIsKizo7TPp2ObWKqjFBzgxO/fQ8regXXa1Sl6AJnHTSEvzbhbh4TP937Q3rkG32pa0KoHm2n2iwTmAurtYC10k1O7UArVk8b/RPfcd5vrKEjzJMu+F
- C89NIEaX
- TJLvWPtmMhCyRycXfZBVbdsg/k6AFjG3ZM4x4xrIacZecJbHwVeIpR8T5BbyloqJapCbYfcgqTPMm8gS5euosHoopYqXYDs7PDuwAP+mfRryzcd1TLHsn3t6ks8cV1vd5c3Ep898a4pw65jY/PyPGnbqb3GL53/qmCX3tnGqZwVBALu+lfS9aQE6dvsTJEdQlw7DMRffM+tnJSG6mvP5rfiOKeCUMWEpvZgaVbSp85VbYOkQRXPZmxnYVN2xQhsjCJj4lhDwR+Fix2UbxPrNpro9RJK8luO4GWBQCLOjZWXo0cH6t273ul3vdFZf2XJNzMo/Rf5FcNZAqfmoI1XVJCIcTtx8elkN9ezSyW/o5E7yCqD+N7zRM6NqqWh4BhoodGGnaHgCd++D7g/gvnr1rWu/xBhoPGk03TBnmc1wZagRhq+XgGztr3OtZVlQ4TFOQ9dwoV82bCUDCX/JUX4J1JfU2GhBJydAWkDXLOEHP9t1CuSOjlXemvcalgkYPEKM9mcwXu7cCJ4SdTwX7Iyl9JokfRGxIImdSMCMIJa9pERzieUHyyRiHxCEg6K0aY0KZiRn/OCIb4va5a4I=
+X-HE-Tag: 1798020970-725900
+X-HE-Meta: U2FsdGVkX19bNAePvp8O5dCSgvG5SrrZZer65UIjLxYlNP/FRRCNNHbYhWq8+J8Lx1GDDs9VO9xkkYtuvD5tRvrplANHxB0CtMQO3paf9APpvwutTLQE5HCLJohp3ny8bUcCl0bN8v9T1w5nMS5GA5S3xZGj+rLSb4AzdFtL2MrBgqOSDofO1RWB6pRHRGhLFBKbilgzYC1iIY60+PC3KIcItB0TU3HE8QyFAcdvmkxOJ/FOsjDT0C+JO0gZHK58hucWpgu16xgdEBFjRJuIYrsybwv/l3B6qVXjGaR3jJUUTKZ/oMLH22v+EiqvkaNJml2lVzFn0oi/MeXfUmJ7+96jeOFCD1eQBG1nv5RFeKhBIb7eIwy0ZX58/UEWdOjD7cWhvepp3+NwBMilTdSe40VzTrla/8656pDh/ZOnm7sbvjzuV9dPDWj0XPPwrGexKxv1iWC1ZHcV49AE/9Knr62htTc2ep3Xh5oJqre7JnMtkv/DkvF6ULLoesXKX94WIuuLBhtyQnzGMytJvGFCitz/qYaWWdyQxEx/oCTWhTg/voptM7PTLXF4D2iO/B7vMzvMBoXOzvtIFuPnivsMg4BBvPnBqp88iEWrhVQuuQlfapRPI79orJEisHeR/aAcIav41rmHUs3EECk7YNai2iAva633zeSvPaAPPtIxw0w02Ht61VF6anUu3q3C0eO2LhRy1/Q03xqlt8ts3QfwChsj5n3UgE41YV4/nWqppKXTNmWtrMZ10NJSE/YirKu6N4xCh1t8IaLN9Unv4gxSB/yWIlIPp/gpt/Rmf9UCE9LKhlRpvkvNXsOY9a4YVWr+NGAXQeZXgY2Npmg5e7LJCvUiFK9LaRowBsb9R2Yhv0/h85fUZpIfDVuyLXN8XiVQ2YbtOAWhX3/rtTCpuEB9sWiZLmVocBbMYNY6CpvGDRBCpqn1dnuKj6+/brzSjgO8BCrpL3h6ey6R6VVnsQr
+ r7LhMlzn
+ VT3Bx3Poq/vLd8EYTBcjNTZ12Z56GnqCoON2jY5sMkCbTaxsdLPs59iQuj3qaTwvhtZOskABBmggK2VJlq/mUPBtzc3u38CWOoO6HIBo9OYLuxTrhaZVzoDpkcoCccehMfL2JZ2PcQ3Z/T6lVVMTpaeJ7ELbjvVAybtyWLpjFZ3rAByBmX/GZ7+esOsM6HJdCq8VowUXuM2GxRMBMO/c2LvJ2GxMKp+BgpdRWTSJ5Dad3ZwusChWhq3lkKQ37axDL99ioWTUNoOJNJb/KmjZkvonQHXKqETgtUEITYYkhAJb0Rir5CcQtaRa8Ayt99wGziK89PAB8xrtxqpDYSYpEACNKPyHfqDV4RcGPzz6l+T6bi7LMKAfvJx1/eNR8D0r8VxXQi6Z98x9ukrWZ+NIL82aYxNyQ9U3ueQBEeWMVoy1TNECMERIEuuzaJm0pGkOk/JgPdvcF1yheTL2bRDDL6FrW9gOO1sXy4JCs5Zq48biqyC5vgTGp8XQ/y+MCYWxPuFTI
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,85 +129,72 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 23, 2026 at 4:54=E2=80=AFPM Jinjie Ruan <ruanjinjie@huawei.com>=
- wrote:
+sashiko-bot@kernel.org writes:
 
-[...]
-> --- /dev/null
-> +++ b/mm/lru_gen.c
-> @@ -0,0 +1,3818 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Multi-gen LRU (MGLRU) implementation.
-> + */
-> +
-> +#include <linux/mm.h>
-> +#include <linux/sched/mm.h>
-> +#include <linux/module.h>
-> +#include <linux/gfp.h>
-> +#include <linux/kernel_stat.h>
-> +#include <linux/swap.h>
-> +#include <linux/pagemap.h>
-> +#include <linux/init.h>
-> +#include <linux/highmem.h>
-> +#include <linux/vmpressure.h>
-> +#include <linux/vmstat.h>
-> +#include <linux/file.h>
-> +#include <linux/writeback.h>
-> +#include <linux/blk_plug.h>
-> +#include <linux/buffer_head.h>
-> +#include <linux/mm_inline.h>
-> +#include <linux/backing-dev.h>
-> +#include <linux/rmap.h>
-> +#include <linux/topology.h>
-> +#include <linux/cpu.h>
-> +#include <linux/cpuset.h>
-> +#include <linux/compaction.h>
-> +#include <linux/notifier.h>
-> +#include <linux/delay.h>
-> +#include <linux/kthread.h>
-> +#include <linux/freezer.h>
-> +#include <linux/memcontrol.h>
-> +#include <linux/migrate.h>
-> +#include <linux/delayacct.h>
-> +#include <linux/sysctl.h>
-> +#include <linux/memory-tiers.h>
-> +#include <linux/oom.h>
-> +#include <linux/folio_batch.h>
-> +#include <linux/prefetch.h>
-> +#include <linux/printk.h>
-> +#include <linux/dax.h>
-> +#include <linux/psi.h>
-> +#include <linux/pagewalk.h>
-> +#include <linux/shmem_fs.h>
-> +#include <linux/ctype.h>
-> +#include <linux/debugfs.h>
-> +#include <linux/khugepaged.h>
-> +#include <linux/rculist_nulls.h>
-> +#include <linux/random.h>
-> +#include <linux/mmu_notifier.h>
-> +#include <linux/parser.h>
-> +#include <linux/swap_ops.h>
-> +
-> +#include <asm/tlbflush.h>
-> +#include <asm/div64.h>
-> +
-> +#include <linux/swapops.h>
-> +#include <linux/sched/sysctl.h>
-> +
-> +#include "internal.h"
-> +#include "memory-failure.h"
-> +#include "page_alloc.h"
-> +#include "swap.h"
-> +#include "vmscan.h"
-> +#include "trace_vmscan.h"
+ [ ... 80 lines skipped ... ] 
 
-It looks like the entire list of includes has simply been copied from
-vmscan.c. Do we really need all of them in lru_gen.c?
+>
+>> +		page = virt_to_page(chunk);
+>>  		chunks[chunk_cnt++] = page;
+>>  
+>>  		for (i = 0; i < (1U << order); i++)
+>
+> [Severity: Medium]
+> Does vmbus_alloc_buffer() handle cc_shared_granule_size() larger than
+> PAGE_SIZE properly?
+>
+> alloc_cc_shared_node() rounds len up to cc_shared_granule_size(), so its
+> minimum order is granule_order = get_order(cc_shared_granule_size()).  If
+> fragmentation drops order to 0, __GFP_NORETRY | __GFP_NOWARN is cleared on
+> a multi-page granule and order stays latched at 0 for all remaining pages.
+>
+> Each remaining page then allocates, zeroes, and transitions a full granule
+> just to map one page (16x memory and transition amplification on a 64 KiB
+> granule for a netvsc receive buffer), and the inflated chunk_cnt multiplies
+> free_cc_shared() transitions on teardown as well.
+>
+> Even without fragmentation, non-granule-aligned tails like the 255-page
+> netvsc transmit buffer split across every set bit in remaining and allocate
+> a separate granule for each piece.  During fallback, decrementing order from
+> granule_order - 1 to 1 also repeats the same rounded-up allocation.
+>
+> Flooring the minimum order at granule_order (dropping __GFP_NORETRY |
+> __GFP_NOWARN there) and consuming min(remaining,
+> cc_shared_alloc_size(chunk) >> PAGE_SHIFT) pages per chunk would fix this.
+>
 
-Could you please clean up the unnecessary includes in both
-lru_gen.c and vmscan.c as part of the split?
+How about the change below? It uses the actual allocation size without
+requiring VMBus to know the CoCo sharing granule. The allocator sets
+__GFP_COMP internally, so page_size() reports the full chunk capacity.
 
-Thanks,
-Barry
+I have also updated alloc_cc_shared_node() to return ERR_PTR(ret) on
+transition failure, while retaining NULL for allocation failure. The
+loop now aborts on IS_ERR(chunk) instead of falling back to a smaller
+order after a transition failure.
+
+
+modified    drivers/hv/channel.c
+@@ -696,6 +696,7 @@ void *vmbus_alloc_buffer(struct vmbus_channel *channel,
+ 		goto err;
+ 
+ 	while (remaining) {
++		unsigned long nr_chunk_pages;
+ 		struct page *page;
+ 		void *chunk;
+ 		gfp_t gfp;
+@@ -725,10 +726,11 @@ void *vmbus_alloc_buffer(struct vmbus_channel *channel,
+ 		page = virt_to_page(chunk);
+ 		chunks[chunk_cnt++] = page;
+ 
+-		for (i = 0; i < (1U << order); i++)
++		nr_chunk_pages = min(remaining, page_size(page) >> PAGE_SHIFT);
++		for (i = 0; i < nr_chunk_pages; i++)
+ 			pages[page_idx++] = page + i;
+ 
+-		remaining -= 1U << order;
++		remaining -= nr_chunk_pages;
+ 	}
+ 
+ 	addr = vmap(pages, nr_pages, VM_MAP, pgprot_decrypted(PAGE_KERNEL));
+
 
