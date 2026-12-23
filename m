@@ -1,126 +1,110 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B758E606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 14:42:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 93D8B606A33B
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 15:20:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=euJrQWeG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bm2/teEU
 Received: by kanga.kvack.org (Postfix)
-	id 84BED6B05BE; Wed, 23 Dec 2026 09:42:56 -0500 (EST)
+	id A78DB6B00EF; Wed, 23 Dec 2026 10:20:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 822C56B05BF; Wed, 23 Dec 2026 09:42:56 -0500 (EST)
+	id A027C6B05B0; Wed, 23 Dec 2026 10:20:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 73A136B05C0; Wed, 23 Dec 2026 09:42:56 -0500 (EST)
+	id 8C9836B05B2; Wed, 23 Dec 2026 10:20:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 1F2C56B05BE
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:42:56 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 9F96FA07C6
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 14:42:55 +0000 (UTC)
-X-FDA: 85575514710.12.6601E2C
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 979554001A
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 14:42:53 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=euJrQWeG;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of cel@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=cel@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 68CAF6B00EF
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 10:20:46 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id D0AF01A056A
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 15:20:45 +0000 (UTC)
+X-FDA: 85575610050.11.6C3387C
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 73FBA8000D
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 15:20:43 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="bm2/teEU";
+	spf=pass (imf30.hostedemail.com: domain of frederic@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=frederic@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798036973;
-	b=PexmKuwkR90BBBJuC3cCXcfkhdujLZ/MppqS2wdU8gc40GlJxeNc9kkxPHCOT+HOlkcaWr
-	7IxNHk4HlF256HG8EU3d2l2AY5eAn0JmYj0aNMK1CvnSNXYdFf3uaP9qCMPhpTz5E93oiO
-	Pakdjg+ZgxN2uzHpISXoc1aLRjlGUSY=
+	t=1798039243;
+	b=3wRyjrYcKUJpU0FWV+CRsn+OM2lLleIdCk69EbHYQfW+8End/hcv8+8LHxPLcZJtn08hC3
+	IM25MxWebWE3HT/9LOcOVD+fatEzdWRJTCXl0dSal0//fTcak4m03XTvjPnQWCQAJCal8F
+	BjJvZDCES6xU29pW5fb/JusCw3eULVU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798036973;
+	s=arc-20220608; t=1798039243;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=EgNKiE+ZpDXOQOji1dNNm8aZUNykRTDNa87gTfNGgR8=;
-	b=kHJinkGTtlQZkebu3lw7jMz0qiU/KyS1B1Bd+tF/ndVdygMNJVUueVNUTZL0FnDNlRdBdz
-	R14HhPx+TqN+OZIjS4/+E6jQI2dPhe4WicGIyzSilHXoZTsxS7QGt2ie/qL4gmmkRC0yoE
-	DHVKqyLysWz8ct/h+E0N6JW+TsFmKJ4=
+	bh=u/klrIQvA+n7L7Z0mtWV0iucTquW87Po3w4EHbr2/nI=;
+	b=CYZgJyM5PLgz0PLMp0X1lV9jAfDuIZABSu4F7l6G8H8R7PBqwmgo8UG/ISyd6sJZUwLx9e
+	rgLG33Yzhu8pUocBt69BPnM3F7iMoKxgEZeLX11p250SNCGx/SiudA1ZFNxEpjAS+3QshK
+	ebp9mhAMzwWyzkjAPLUJ1967SA/5R5o=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=euJrQWeG;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of cel@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=cel@kernel.org
+	imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="bm2/teEU";
+	spf=pass (imf30.hostedemail.com: domain of frederic@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=frederic@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B9EBF61D1D;
-	Wed, 23 Dec 2026 14:42:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 223C31F000DA;
-	Wed, 23 Dec 2026 14:42:52 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3F76441113;
+	Wed, 23 Dec 2026 15:20:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A02EF1F000E7;
+	Wed, 23 Dec 2026 15:20:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798036972;
-	bh=EgNKiE+ZpDXOQOji1dNNm8aZUNykRTDNa87gTfNGgR8=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=euJrQWeGTZxtv2bQxdd1Cv2Su/8bujHnI/ZV6QKW8vq8jXlSZkIzpXFX2HckL5hM3
-	 JkSdPh+uJFnk1zbiDXWApxyTmNOtDxsyXBJD4xarNZl+EWhGz52e5PHpjmFE+53R2V
-	 ZUjDQpJYIUyM4Tt+nhb7FK92YwNavotxuKD/ShoK2Ue0zVEqPjAVxmdsaSusJz63+J
-	 dH4bKqtIVxEDE0/Fg4pAqmjY2kp1hzLskgcakFULNBsjg6F9sD8nyRE6PRbfVma9nV
-	 4GvZpTsmXafe903jjwtj/y7wdtjv48qDMpHRYAaJl7bWJSE5JbntbEfVGDaoI+EOTU
-	 Bw/gnRgzSYyTg==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 6DDBEF40068;
-	Wed, 23 Dec 2026 09:42:51 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Wed, 23 Dec 2026 09:42:51 -0500
-X-ME-Sender: <xms:690ra5DdVMHVSRa2SxZ_sw_hokFs4kSbDSo7DqTxcWYYTRQOUcozOw>
-    <xme:690rayWKgIw-8y1YbcbDTXagP-0_0H1ue_DpwFBwmSnw-xa-3a-7iwr6IswntKif4
-    uqrKCqygEc11VL3laW03wVJXYPCr4nXAflZsF0MJ3X2UwcbI-nfEQY>
-X-ME-Proxy-Cause: dmFkZTF4EvLtLAWX0REz2Z/Nqsw5PwtyRjFo3megf1j6IZRHz0fo0t+qA8NJpfl8qQQWzb
-    50uy41kXqVv4fC0BoQPaIfy9EGKiffTE5jo7OSRdx8uHYuR0bOkLxmkpYeiPlAbuv7wK0m
-    XJofbD8VPJJwwa6P2Fpq5a4jN5PSUQWQWF/LMpteMKaaTOAcrH8petKDB5Tksp9XqZNYSK
-    C8Wb1f2FgKCrfqXaKVb0Nfn6iCGdSYs7zDrigWvJy0GjCD54mmpYy+0TTClGuWCbkQ6OJp
-    a5m57KQuN6KOwmJP1poiCtaaLJ1vpJ/67XPbQ8NFw8PxiDdY+DGysN3TUuqq9oouwXfSNr
-    EqouxCPiPc4ANbCs7jG7QXBKXrazRAjogfqoASzDG5s8yUoAcM1GQIIbQZT3k/PzQGxnRK
-    TrOJbOxy6LVhOmRUtZ81Ic18PrrPz84UjyjQwJuP/CzYq4MeaPjpJrLg/WRujTtFwN1pFB
-    rZUbR/1kzGLBQmjX/KT/E8nezjvKAiyUsYQmtb3zFKgZRHldt2d4SQ1ZsgWUM5rXdixANO
-    C0VJm/LWpLoxy8C744PamVic2i35Tx/lWBcgpL2ymtWdUnaWxNuArF6hEnobYQ7vnm1X+I
-    Rs/zrkqhyUyxpSomtTWkta+cgbQ0W6mfP3Rgm10XRFs8JbS4CHA84bl/XDRA
-X-ME-Proxy: <xmx:690ra2tHWPfeKVDLx3EE15sNmXIs3wt9PmCxJ7dHJCMQO8oXENVXTQ>
-    <xmx:690raxcCZxrPbOM95LGD0ti0vUqv2dAx_At7vkH74F2l30b1hScXmw>
-    <xmx:690ra8n2sDyuma9yFHXdpkzQGtBaEmDH-FmAtIil0THLS-77YE9UzQ>
-    <xmx:690ra0C6z2bKfLK6wyy-1yb_f5Se5ToN0ggvGL95W3Coc6MMbxP5zg>
-    <xmx:690ra2OPQiRF1TYdvfrqclPpxL8YEh1foxaw3nQp0EyiOu4041mCCc25>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 50BA2780075; Wed, 23 Dec 2026 09:42:51 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1798039242;
+	bh=u/klrIQvA+n7L7Z0mtWV0iucTquW87Po3w4EHbr2/nI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bm2/teEUZGPndSJyN3H3TYuDiS9jTUi7bfOlx9BFHH8oEHwrT6Yoah7RtdQfhsIFa
+	 mYkpJwKi4QBWVvOivSAZ3UsdWzZ93rfrQV8eKO33YX+JNeFObm18drf1Bgk0EmRdXv
+	 ZGry2nG4P80NDtZpFm0ahHJ+BJ/gOTR2go32ty5df41ysMCCgspxiwbspu+96nUda0
+	 0I0z3U9NLC6eYlN5WYr8R2mL9+9Z2QkvSXMoJ2WNMumoBxckJsb0XoSswtPhc+6JX7
+	 5qQBcgKDhC563El5eroSyk5MFmiPlGB8FNCw+iPcO0fKiiNbVwfTMLsaUWZk/hWDs+
+	 4P3TkjPj3XGyg==
+Date: Wed, 23 Dec 2026 16:20:39 +0100
+From: Frederic Weisbecker <frederic@kernel.org>
+To: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+Cc: Kees Cook <kees@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	David Hildenbrand <david@kernel.org>,
+	Rik van Riel <riel@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+	Frederic Weisbecker <fweisbec@gmail.com>,
+	Wanpeng Li <wanpeng.li@hotmail.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Ingo Molnar <mingo@kernel.org>,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [PATCH v2 1/4] sched/cputime: Clear pending vtime at fork
+Message-ID: <ayvmx4rD0Q_FnStj@localhost.localdomain>
+References: <20261223131830.478701-1-keisuke.nishimura@inria.fr>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: A0V41plNWars
-Date: Wed, 23 Dec 2026 09:42:31 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Benjamin Coddington" <ben.coddington@hammerspace.com>,
- "Christoph Hellwig" <hch@lst.de>
-Cc: "Mike Snitzer" <snitzer@kernel.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, "Jan Kara" <jack@suse.cz>,
- linux-mm@kvack.org, "Christian Brauner" <brauner@kernel.org>,
- linux-fsdevel@vger.kernel.org, "Jeff Layton" <jlayton@kernel.org>,
- linux-nfs@vger.kernel.org
-Message-Id: <b3f82396-2c2c-4e21-ae13-8d9b06692b6b@app.fastmail.com>
-In-Reply-To: <41D6A2D4-26C6-4DD1-8A5C-5974BD17E975@hammerspace.com>
-References: <20261208040551.94273-1-snitzer@kernel.org>
- <aybV-VcjXdxKfNNf@kernel.org> <20261222070233.GA7845@lst.de>
- <41D6A2D4-26C6-4DD1-8A5C-5974BD17E975@hammerspace.com>
-Subject: Re: [PATCH 0/5] mm, NFSD: fix WB_DONTCACHE_DIRTY drift, skip redundant
- DONTCACHE kicks
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 979554001A
-X-Stat-Signature: r6w3e584o1xgogs3yw63jw4xn6sz4w7g
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261223131830.478701-1-keisuke.nishimura@inria.fr>
+X-Stat-Signature: ftaa5xu73ahpi7t1yrojoisw56ehi3mz
 X-Rspam-User:
-X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1798036973-229871
-X-HE-Meta: U2FsdGVkX18NV+Y9anTw5J7LaI6y5rnXxKihuqTAsoeM30QS06qf+xi124re+8PzUl0DMbIXlKzjxwdIhnQJbxzBRcs22O1BH2xEd7n5tIxLZIIOSmdRFBHCcf0k46JazgNSulnN7q4dyRYcyDGZn8WkXETcQRfv1m7MF/NziTtFEVkC8gnrZrhAVzfCcQUrR74Qerph14unp1Jhz3tWXrljqYlxlqh7Q4q7CUMVtIYAoFrH5s3pz6aoQMI54IV0bjX7pA3YtddaGazSkKkNQPz12Ytk4dahCCgVJdaqhBHRqfZJFyzGHYGnd3V/K8X2Cx5lGosIvZG3nNcUJQbjVCLvwvoL5icfNcl3bLL442BMldXfEb3kp0VeEytwcB/Dg1w5Sz/E1iKTyvd2Z9LNYB8SuJC6g9FxuYrEijPZXvCUxqVavhqSg/KzZXYt5DmA+DDFgQiD52D8lbayBpeZcwcLy8m2rjZol5hP6hCQbi/nvsXJtu16KBkgpb9FQ6lSbTCEVqbAroEHEW4TaPPUO5NoRtqeNesVy4nqlJl86A5wOX7fsnZ+xqrsRZkQw/GLwiBFhT5N8MjlTrPJ5l4O8I24zZkPJ6nzS7ZXPMrknd0k0pDsPFbJnI9oFGNtJi5JSpv+S0eM/3qETOCG/LJ2tQ8S3YxUeD2IVOCJ28AEF1f5y2W53AaRQPCj90RtjTCSkr/Kae8Rik1e7bIrsGXZDnmGqPWyvvYTvHpSZE8yA8Y8GViECNftm/9zuV34STLCjQNZeNt6UrGG1ngZshLLp6A4dveNnM9Ooj/9d1y+Y4UOPuSfCkiyKrnyK280rjzOuY4RVG2+NfOCRFYi29mMUQssQjBfM9nia7MtMK9PkMDLf5/rlWLCzs+gbvX8jGaMytBs3wJu2WMOJRaXGJiICYc7OOdrrmB4iWIzADqgt78batj8gD0PjoZ4/yAmbFC1AZTFH2QnvjF3QrVHFLG
- jcHYTENB
- BtPxZI4NxLw+w6lhPimrch5N4PdKyzxA9AzTB8rNZiV5L0wqN0NodXyQw1pKnFmzhl6Gbh1VIkwMp2RZ/Dk7t2HrfmIQgSth9PV5b2GhR1fhVjvpzKnTuMZ2pywPOcguyGJbHKF5Nuj3QB8pt4NHR31siA3WQBk7hmSzbbuK4mq3TPKbZPasWZNMtm/ZrQZtNce621cP0+4TgvNiGakrAsyoPmBmUh7KBQkZlXTP9jyoUx2I5L5cG0VMMuEIuWKINNvk2WEafm4Kw0lIxPYpBi0jBbFoMwOaG9mUxZj8e6myw5l7b6dkxmW5gae5Cuhl37nvH03jjlRfS0zp1CJ42DrGPxV0Q6U0rlkNuElzYd0Z/4ilAtnFlTPSomCCJFpdymDC95jUdnuzoUu0UUQdvc200aR0FI2fe1v1spp3ASzq9A5XGrGSG+MA5ojg08EmODMj4sS13nhkwKnBQcBywjd5Fcg==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 73FBA8000D
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1798039243-689832
+X-HE-Meta: U2FsdGVkX190pu9qqXP1rdCzwvH48RMxGa3CWsoTJ4K/ds1fhwgPV/xoj5bA2WJyhqT1h8+2MVMJ4e47AtqCft6GjDK/iM1roX1zREpYE+WMJqQlsKckQJmYLRWYrgB679DlIt7FMHKSMFq/GFS8KpGstkPSZ1+ynIK8PpXn/Cxm5Ydo3ZoJw163OFIVMptVsxNOQi+fWJTQgy+kB7/DcvYk/IjAxfc4cZ9t+gsMpyBqSoM018KZwtQcz7htn5bYSCuff0uKUqIDU2dF2EwWirM7KeAhnFcOo3f+0ymwouEvd88MPzUThl5ZIvQO9T7m3U3WGeFSNdlXNHel7+Uei9DfGM+KIzn6bdj2XrhvFVI9KRqSTvqlZYNKTkwm8tdtPCm6GS4mV7bGZFxlGR/965C7Oe/5sEwk8qcvgmZaFEsauaIjlgqRpBoSWD/Vv+8kb2pHo4zcaPb3iT6+n1Hg9wvQkpKZxjh4B6nzAKi8zHtL9XY5KQkddZtbFQao217jrQaS8CbrD+Qksvfk8zesagSQTuA9qqUDMb2CHB2r7U1AlG38gg62hTCbvZnlmvEzMooEwF7KVm4LbJpILLD2P+1mc7m+PtPS7OWjR5AXeS4UEvAII/WXqt2D9Ip5/sJEF4DMylf5VjI/AdYhnZ+Oovt9jK5Zi7liWENunhSzADtjqZDo76OWwhOLvVt1nM7CNHpQQR14rk9g6/tSr/Jksfkw6Fq3s6ckHjErIL+GFzy386GKBVvhH2MVNvVlrIOK1WB0HMCiElmD1X47m317cs8GNSEmg+PrO62Icx+OhQQ5x9/Xi/GHl6Ycd+6PqEUw7ahh6HgN6J5kzCEo4WrYcUhkx5VuDrFZXuNU5/izYDbHSZycDm1YTglT7IUU9EnDx4L9/NA/dXOwITX2yWlaTBojXOybFUWlYgG4AbRVv5X1ZjyY/5ITaxuj8R3omFQGwqnwSEmyY7q1cfgpbeu
+ SXWCXPQ2
+ DfRsp1ILshZ3crUcwsgsyjGK9R0J5Z9pYyQZ7HFUtMB2iSPFd1B9lDNRVNqEaVDrjmaIPJflvE9yp6hZjP7swfqcLK8eb506Wj3+KzdusToag/vReRRp8LQBFNa24ANSRRWzn4hOJEv4Ra0T0xQmUdOgsiSkcqwc7Nlfky21yZmA0XGlXx/iWd345mmooI0gxPxOiZBgpwIod2lceuSpH5l23snoaRmQvq6XEnoU50Tfz14xF2sISmjW1eugKdGWRGd663sjujEYvMSfrmUJPn+lE5rPynVJr5gjMihjQM5IVBnja8Qi31L/9WoSnvlOzytpVUvRfYRGSqS+QpcZL4nAsp4nY5S8KF/J2fAXou7WpQhMrr0ZHOU/8suiJWKDS63JnDulrr9iPCIKAsJFjuo6BKTmzMWwrsRx4m1Fk0HT1g/9MgP113p/tA66XZBFleVb/T3hKVMDm/t/trL56thyhijCe5YKlcrven4tBhVgQ7gUmNhNpGrkKQC0Egi00Pp3qNlJmUcgqihA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,39 +113,22 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ben!
+Le Wed, Dec 23, 2026 at 02:18:28PM +0100, Keisuke Nishimura a écrit :
+> With generic vtime, CPU time below TICK_NSEC stays pending in
+> task_struct->vtime. A forked child inherits the parent's pending vtime,
+> which can then be accounted twice.
+> 
+> Clear the pending vtime of the new task in copy_process().
+> 
+> This bug was found with the help of verification and testing. I used
+> coding agents to help write this patch.
+> 
+> Fixes: 2a42eb9594a1 ("sched/cputime: Accumulate vtime on top of nsec clocksource")
+> Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
 
-On Wed, Dec 23, 2026, at 7:55 AM, Benjamin Coddington wrote:
-> On 22 Dec 2026, at 2:02, Christoph Hellwig wrote:
->
->> On Sat, Dec 19, 2026 at 02:07:37PM -0500, Mike Snitzer wrote:
->>> Can a maintainer please pick these fixes up for the 7.5 merge?
->>
->> Only 1 and 2 qualify as fixes, the rest is still as controversial
->> as ever.
-
-Breaking up the series and moving 1/5 and 2/5 first makes sense to me.
-
-
-> 3/5 reports the counter that 2/5 repairs, in debugfs. Jan and Jeff have
-> reviewed it. What is the objection to that one?
-
-This isn't an objection, but pedantically speaking that isn't a fix.
-Neither are the other two: you even used the words "clean up".
-
-But I agree that these need MM maintainer attention. <nudge nudge>
-
-
-> Mike, you might add that to the 5/5 changelog, with the kick counts and
-> throughput on nfsd-next.. I think 4 and 5 should probably go through Chuck
-> with an ack from Christian on 4/5.
-
-NFSD is lower on the totem pole. Generally subsystem maintainers (eg,
-VFS, MM) prefer to handle broader changes themselves rather than Acking,
-these days. That's why I asked that these to go through MM rather than
-my tree.
-
+Reviewed-by: Frederic Weisbecker <frederic@kernel.org>
 
 -- 
-Chuck Lever
+Frederic Weisbecker
+SUSE Labs
 
