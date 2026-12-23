@@ -1,56 +1,56 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D3C37606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 11:57:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5E4EF606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 11:57:15 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 4138B6B05B3; Wed, 23 Dec 2026 06:56:48 -0500 (EST)
+	id 5C1E06B05B5; Wed, 23 Dec 2026 06:56:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 375076B05BA; Wed, 23 Dec 2026 06:56:48 -0500 (EST)
+	id 571B96B05B7; Wed, 23 Dec 2026 06:56:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 23C1C6B05B3; Wed, 23 Dec 2026 06:56:48 -0500 (EST)
+	id 263556B05B9; Wed, 23 Dec 2026 06:56:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D2AB76B05BD
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id D22056B05BC
 	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 06:56:47 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 4BA011406F7
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 576361C56FD
 	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 11:56:47 +0000 (UTC)
-X-FDA: 85575096054.26.455FD80
+X-FDA: 85575096054.07.D9B27D5
 Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 5024BA001D
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 11:56:44 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
+	by imf27.hostedemail.com (Postfix) with ESMTP id 1108F40005
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 11:56:42 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
 	dkim=none;
-	spf=pass (imf15.hostedemail.com: domain of yebin@huaweicloud.com designates 124.71.93.112 as permitted sender) smtp.mailfrom=yebin@huaweicloud.com;
+	spf=pass (imf27.hostedemail.com: domain of yebin@huaweicloud.com designates 124.71.93.112 as permitted sender) smtp.mailfrom=yebin@huaweicloud.com;
 	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
 	t=1798027005;
-	b=lFi8aKqwaC41weOi6j+qKyxLTEM7fLAqzPCPHCKfOLSHCirK4QT2khH6kmuh/n8sJoKzeg
-	0YOEdbL5r11dAW1jBAe7ewe+99Y0VdKessw5xiV9S0VKD4hDFTKf2ZcBtPd8xawRsc2+XL
-	mtE7sKkGgLqPR/w8xxWgYLciUtnW9f0=
+	b=z8Z/oy0xAf96uh20RYu7dkP52bizot2PreNv77iLyLYfMM3VjcTSzkoxMKUipoixRkxVcn
+	/T5dwstTnHVuk7yOkyr3UMn47bEVQauPGdR62GVa0hHpMDIqrev+fQmxHlpPwvFiGKslmP
+	epkbvAvUYJNiI8f8J1ez5g4D7t4v+Jc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1798027005;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=KPKC7t6C4xmQeg1vo8+dPa8jekv31Gqjdavm6+BFcuQ=;
-	b=zlTGND3pEHtmCwYQlVGuC+b3A0NMXk+Pi8CEjEOLFKArIFwbSLPdG+WwywBUnWkLghDzKB
-	M6AUnx2QwhqfbvEl7sFCW3En5uVcxtvsmei7HzpZiO0YIMCaRmzy6kJLpvopy6IT6ALC57
-	xSGPetd5HuW+zr83vq/pXwkKGw6KQ4A=
+	bh=VuwfwwXhkOKqVu2brL16Y4A2IfUS+WoqhFFJ5gNqkcQ=;
+	b=uXPI538RuOEyrkU0aOQsGj8CEOedyZULxchLBgNvK8x7K8bmPfhMT54TPX8G9ku0orSVjD
+	CMDx9Gv3IX8BkcV13Ve03TZP/WLSDWteG+5Ms4Vbas97pe0fb9+vDMaBt1diALaV9kGq+v
+	6HAyiTnLZPJgrkZDmAvwOEVVxKy95c8=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
+	imf27.hostedemail.com;
 	dkim=none;
-	spf=pass (imf15.hostedemail.com: domain of yebin@huaweicloud.com designates 124.71.93.112 as permitted sender) smtp.mailfrom=yebin@huaweicloud.com;
+	spf=pass (imf27.hostedemail.com: domain of yebin@huaweicloud.com designates 124.71.93.112 as permitted sender) smtp.mailfrom=yebin@huaweicloud.com;
 	dmarc=none
-Received: from mail.maildlp.com (unknown [172.19.163.177])
-	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jvVnD75Q5z20Gr
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 19:55:44 +0800 (CST)
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jvVnF0zL2z20NG
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 19:55:45 +0800 (CST)
 Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id 18C6F40A1C
+	by mail.maildlp.com (Postfix) with ESMTP id 3A00D40570
 	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 19:56:39 +0800 (CST)
 Received: from huaweicloud.com (unknown [10.50.87.132])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpX2titrxW_TCA--.10773S9;
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpX2titrxW_TCA--.10773S10;
 	Wed, 23 Dec 2026 19:56:38 +0800 (CST)
 From: Ye Bin <yebin@huaweicloud.com>
 To: Jan Kara <jack@suse.cz>,
@@ -77,19 +77,19 @@ Cc: linux-ext4@vger.kernel.org,
 	Andrew Morton <akpm@linux-foundation.org>,
 	Christoph Hellwig <hch@infradead.org>,
 	Al Viro <viro@zeniv.linux.org.uk>
-Subject: [PATCH v4 05/12] f2fs: protect dquot acquisition against freezing
-Date: Wed, 23 Dec 2026 19:56:29 +0800
-Message-Id: <20261223115636.275396-6-yebin@huaweicloud.com>
+Subject: [PATCH v4 06/12] quota: serialize dq_dqb initialization in qtree_read_dquot()
+Date: Wed, 23 Dec 2026 19:56:30 +0800
+Message-Id: <20261223115636.275396-7-yebin@huaweicloud.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261223115636.275396-1-yebin@huaweicloud.com>
 References: <20261223115636.275396-1-yebin@huaweicloud.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgDnzpX2titrxW_TCA--.10773S9
-X-Coremail-Antispam: 1UD129KBjvJXoW7Kw43Cry5Aw4xGw18Zry7Wrg_yoW8Cr17pr
-	Z3Ca98KFWDGrW8uws3Kan5A3s5trW8W3Z8Gr4S9F1jqw1UXF1rta1ft34Fvry8Cr9Ivrn0
-	qF4jkrWrGFW7A3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:cCh0CgDnzpX2titrxW_TCA--.10773S10
+X-Coremail-Antispam: 1UD129KBjvJXoW7tFyDXw1xAFyDJr4xZFW7twb_yoW8Zw1xpr
+	n0yFZ5JFyUJryUZan5Jw4rZFy7K392ga1jqr95Cay7Xr1aqrn5XryYya4Yqr48Kry3ZFs3
+	WF4Dta4kJrnxGrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUPvb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
 	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUAV
 	Cq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0
@@ -105,18 +105,18 @@ X-Coremail-Antispam: 1UD129KBjvJXoW7Kw43Cry5Aw4xGw18Zry7Wrg_yoW8Cr17pr
 	v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuY
 	vjxUxrcTDUUUU
 X-CM-SenderInfo: p1hex046kxt4xhlfz01xgou0bp/
-X-Rspamd-Server: rspam02
 X-Rspam-User:
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 1108F40005
+X-Stat-Signature: dzhhgyxfnd16q6rwx7ihwj45x9owonps
 X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: ia54xh1rz3nnxiaquzqjrchtpgbnnen7
-X-Rspamd-Queue-Id: 5024BA001D
-X-HE-Tag: 1798027004-937359
-X-HE-Meta: U2FsdGVkX18ixR5k3S5UpzHMxp/9xQh0pfn6KDtwDXo56tpVANf6dKSEbXPLylARWcDfJcV1lhsTCjni2Hu1LZUmcHuVEBq63KV3G/QgAbH/VjS9WwJiB9ruPbk7a5bZYXmvnhkWIWF3qkD0ZgUpF7HwKH+HWxCi6dOMAGDjbm9nowwHz+g+odzyXH3cCFimC4500oiARvy/qUeGmZ3za7HRjMWiJK6G/UjpQ57adMkAhwNzK0U5zKRc625RpsaoQiGZQzOD1U5lYNixDC4ETWXvr/igcAoPd/0n3lpWcx6F/RQ4swMYsj5DDHXwcMo+S/14772+bQg00KAXZMNUq0qGS7kQ6oWiJZ3fZypZgWTn6KRix9q73DBtcF5IEl4XhU1xlXOCiHLB4jZQl258BJmFa9TMnONwknUBrTZK2K4sogxJxk2ftTQ7NH11UQhPcbZSKcIsfZhTcuyY8lgJP4/IBjXwVoTykDBu+6UXMiJZUeTAf1W9ocJrTijOcCVMDXq6+Hkp5qnBUPLwhTO0XWiRBP0IGHv0Cc9uABqQ5tUCZfwMSM17KXxmdOuSnulDBt2iZGN+4pkR7X6XeQ/sP8LGVUFMzDCHH/GQtuS0Hos2lJiIrfcz2errfLWFmc096WHG0IvvZxppozK6YHhgd9lpMimQAKZNU5U9a8NrYx5SZlVFNcIhDtNN9EEZuElCdtrkysHD11ufCxZDs2fKyldnp2+ewVjNUg1XLV/q3dDGFKYXbzmlpW5nT+FWWFGPCeHXemhBB+tmjkJ5/okWmeYUKMCGeD9wMDEh/amZK2Ew6J3bPFftoHdu7MXlyI8HsuMSudqfBNlaigC1OOaoG/dkiV10geOBDVUHOeGZ+CqJ9AEN7qJdaLgNbsRAy2CBR3KpO1YG5xqMs3iwjj2jHW4Ll4DmHekb8/BZoYiQG6Dzd96w4QlUnaaF0ihjZQmBGav9Vh1WxKPVy7q9+aj
- RbUX4xWv
- vswCTpbX7SRcx+ZTcyIsXi3c0MmqW2Igks0zvomFCwPNi4aIvO6SlXhMKHC/JsGLQd2iOq+2XA56GLdvZ+IDICUv5mdjiuNo49P9gGBSD/lWaL9HwteAQGoYJvohoIitVerTPbA6l7PvHHykefQ/WM8Ctm0GEyWTvGoSQEt8QPSkUIGWC0xs5S+648cVm6d4Uf3Ccx+CDxo7F3geaJQIgCSjFIW6z0qqtu6tLTieY5LLlSDU=
+X-HE-Tag: 1798027002-23187
+X-HE-Meta: U2FsdGVkX1+MZb4JLbQwwgkAtD63oXU0zKXWKXvqG9JxZxOkMUEqn0IIC4YEqujMvHkhyYuzGKahWv1AAbXfCMwLMib09dKXRNlecGtOymfvSqOydcT916iGI9Yt/vh0bAcd/f1MPOpISR5xgqI2yFCyemAGG/hkJ7el/oSsoAWxv0u/P2UIVEKPWNScgkY2/jMeWojYcFgJ8Dkn/nBCOsLepId3HowawwmvxqvA4lVb8RoPafXrNlrB2IzG1WOvEGQfSMTWaUgi7RCY1g6lclVNxJ8cn7mQIvT6Z9zKol6iOTWqKadRWJj07waJFIuLxH+XiI+dG5qOpM2EMeiHPCQKqFT8PDfE8iY39GLUP9YR+sHd+3G15kDbWzAccIFX+O+haD+zV7AQRzjsd73ys19U6Z5dNDkS6nOaQMzK9NRBmlYyVVvZkBqPijD03Sl1CLaqOC5PTlTRRePNglfNDg++iIbY7EXXVsQNP5ivqOgw0pReVRGOPlLyb+C0b+YrQ1/SzGyPSBTd3a3/jQE0swPI/nRfhbsuvRAwP3FI7L3Loq2eW8sO4W0AhLiQa2ndGrqC9e3+8FyTWzwxblocNQxAnePvUSQMtd9zl8Zq6yjUINHyTZeefVvscVkAdiBJKxB/Hpv+ITAQbapg6Ujgznt7DeBIl7lVastGiRXAHmn1aNyGO91Q/7YALEvJyMNs5uUBglXsKOnOjjRJzH4ErMfg8oaDHXAUBFvubz6AJy+8ulDe0awvnz5fArJ9Z6CNdWRKUCfDheJx2kHfAL2OjGcZadu0uO+s4fmKkIjDhJpZm0khKDk0+vtUsvFYxsWM4YEhwMol0hwpweIbCgIxr5ZK0DW6kNGiy8IRi1ralGitQSSjsOa9kd57J0C+JszBOZ6pdI9SdBHTgA7kA5RvIhNCMrzFDP4daMbsjHjIJsJO27J6TH5sQabVhYNLkILOgb7dfF+v0rX23leImfU
+ IMWQawrN
+ YCKxbwkDtxc+EzMbVx3DByDSBPPDXvjXmBkn2x9D5wSE170Pb9zPvgu+qRqDXw29YFwXSJNXvf72S4KFdklTwzwx8EkI3/4xkCP14eyqHA+OLj5BUHbSoF/RS92sMKT0ADn3JJl+k5CaULxI1Hbc1Gu7lj9DnMK2TnX3vsX1zE6IKvdKp1lrxot106/xmcpcHavfS0vXOspP2MLj2IK7osJAoFQ9cPQfhnwyEK5WqHk7s6GoQvxuCVdArOVo1Wta7gzmkf29qIUZiLrPUsDUVOhmq3HlSw41g7sZT
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,51 +127,53 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ye Bin <yebin10@huawei.com>
 
-Writable open reaches dquot_initialize() through dquot_file_open() without
-holding any superblock write (freeze) protection.  Quota acquisition may
-write the quota file through f2fs_quota_write(), which can dirty quota
-file pages after the filesystem reached SB_FREEZE_COMPLETE and violate
-the freeze snapshot.
+qtree_read_dquot() clears dquot->dq_dqb when a quota entry does not exist
+or when reading it from the quota file fails.  These two paths update
+DQ_FAKE_B and zero dq_dqb without holding dquot->dq_dqb_lock, unlike the
+successful read path which performs disk2mem_dqblk() under the lock.
 
-Take sb_start_intwrite() around the writable acquisition in
-f2fs_dquot_acquire() before taking quota_sem and dquot->dq_lock, matching
-the freeze protection used by other write operations.  Read-only lookups
-do not write the quota file and skip the protection.  Also do not mark the
-quota file as needing repair when a read-only lookup fails, since such a
-lookup cannot modify the quota file.
+Readers such as dquot_get_dqblk() only take dq_dqb_lock, not the dquot's
+dq_lock, to copy dq_dqb.  Read-only dquot lookups keep the dquot inactive,
+so a concurrent lookup can call qtree_read_dquot() again on a dquot that
+another task is already reading.  The acquire-side locks only serialize
+qtree_read_dquot() against other quota file operations, so the unlocked
+writes can race with the reader.
 
-Fixes: 907f4554e252 ("dquot: move dquot initialization responsibility into the filesystem")
+Protect the absent-entry and read-error paths with dq_dqb_lock just like
+the successful read path.
+
+Fixes: 1ccd14b9c271 ("quota: Split off quota tree handling into a separate file")
 Signed-off-by: Ye Bin <yebin10@huawei.com>
 ---
- fs/f2fs/super.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ fs/quota/quota_tree.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
-index f3e2088d8e17..d6b94ecc2daf 100644
---- a/fs/f2fs/super.c
-+++ b/fs/f2fs/super.c
-@@ -3729,11 +3729,20 @@ static int f2fs_dquot_acquire(struct dquot *dquot, bool readonly)
- 	struct f2fs_sb_info *sbi = F2FS_SB(dquot->dq_sb);
- 	int ret;
- 
-+	/*
-+	 * Writable open can reach quota acquisition without freeze
-+	 * protection.  Take it before quota_sem and dq_lock so writing the
-+	 * quota file cannot race with freezing.
-+	 */
-+	if (!readonly)
-+		sb_start_intwrite(dquot->dq_sb);
- 	f2fs_down_read(&sbi->quota_sem);
- 	ret = dquot_acquire(dquot, readonly);
--	if (ret < 0)
-+	if (ret < 0 && !readonly)
- 		set_sbi_flag(sbi, SBI_QUOTA_NEED_REPAIR);
- 	f2fs_up_read(&sbi->quota_sem);
-+	if (!readonly)
-+		sb_end_intwrite(dquot->dq_sb);
- 	return ret;
- }
- 
+diff --git a/fs/quota/quota_tree.c b/fs/quota/quota_tree.c
+index afceef3ddfaa..415896b0363f 100644
+--- a/fs/quota/quota_tree.c
++++ b/fs/quota/quota_tree.c
+@@ -741,8 +741,10 @@ int qtree_read_dquot(struct qtree_mem_dqinfo *info, struct dquot *dquot)
+ 					    from_kqid(&init_user_ns,
+ 						      dquot->dq_id));
+ 			dquot->dq_off = 0;
++			spin_lock(&dquot->dq_dqb_lock);
+ 			set_bit(DQ_FAKE_B, &dquot->dq_flags);
+ 			memset(&dquot->dq_dqb, 0, sizeof(struct mem_dqblk));
++			spin_unlock(&dquot->dq_dqb_lock);
+ 			ret = offset;
+ 			goto out;
+ 		}
+@@ -758,8 +760,10 @@ int qtree_read_dquot(struct qtree_mem_dqinfo *info, struct dquot *dquot)
+ 			ret = -EIO;
+ 		quota_error(sb, "Error while reading quota structure for id %u",
+ 			    from_kqid(&init_user_ns, dquot->dq_id));
++		spin_lock(&dquot->dq_dqb_lock);
+ 		set_bit(DQ_FAKE_B, &dquot->dq_flags);
+ 		memset(&dquot->dq_dqb, 0, sizeof(struct mem_dqblk));
++		spin_unlock(&dquot->dq_dqb_lock);
+ 		kfree(ddquot);
+ 		goto out;
+ 	}
 -- 
 2.34.1
 
