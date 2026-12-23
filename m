@@ -1,94 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 70F38606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 23:17:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C198F606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 23:18:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVFuOib9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfFdvMOX
 Received: by kanga.kvack.org (Postfix)
-	id 494CC6B00EF; Wed, 23 Dec 2026 18:17:36 -0500 (EST)
+	id D97116B05B0; Wed, 23 Dec 2026 18:17:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4461D6B05B0; Wed, 23 Dec 2026 18:17:36 -0500 (EST)
+	id D47616B05B2; Wed, 23 Dec 2026 18:17:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 35BF06B05B2; Wed, 23 Dec 2026 18:17:36 -0500 (EST)
+	id C5CA86B05B3; Wed, 23 Dec 2026 18:17:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id F33B96B00EF
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 18:17:35 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 7E7811A0979
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 23:17:30 +0000 (UTC)
-X-FDA: 85576811460.27.4695188
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 9A70D6B05B0
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 18:17:56 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 13A081C43D1
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 23:17:56 +0000 (UTC)
+X-FDA: 85576812552.18.017E171
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf27.hostedemail.com (Postfix) with ESMTP id BFD7840005
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 23:17:28 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AVFuOib9;
-	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf21.hostedemail.com (Postfix) with ESMTP id 433401C0013
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 23:17:54 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hfFdvMOX;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798067848;
-	b=e3A19rNVhtjtZE/U1q7AcnvMDRUy6u4PPAfDnX0ciJKDHLwOdBPOx/vXCh4P5lF0VOM2hT
-	Vr3pjJfCR2gWPhtzKo9vafCQ8Zp68iPO+jgRUujQZMGnLMitXZTWhYpE/DxyeraJMCBPyI
-	XyiX/Rw/IObQ1QxIoADmYKWz0O5NSCw=
+	t=1798067874;
+	b=g21zuegZKTOpI//uZZtXqeTew5pQEz0hNQQalTidRXEkTesE78krFm/b1Gs3Je+BartCbw
+	NWjPHia47PmzDOlKog1tRlIu7Jw0ZnYhc/+PDDHtAygQgw7v39EOOHNWGtMKSd8TAt5ORa
+	D4sfbWn3+N+X4z+TxctS3nvynBWIbjM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798067848;
+	s=arc-20220608; t=1798067874;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tbOJugBSgFhriYMzHgjvRtyXZRjO3GbAqv+WY5teVBQ=;
-	b=Qq+sNwx0E0T7LhE74nwFkAqpDFHQUxzXi8wGjUMPSGUjcO+21Z4hTj4iNVodV/c1JL5x6W
-	JKBO43ba7Smp4b+iFwoMFOf2L7Ok6lw/LiZbDCILtnEYimWB8xqsiZtG4dLBIVbXF+A1lE
-	9gFPcNwPmuMWv9+BS6us+1TkvjdakYI=
+	bh=CIEJmcz6cEGCqAlEzgZ16/bf852JUEhutDu2o5dkou8=;
+	b=zHK339ygTKsErUVyEAXEVtgeIfCu9hy5iGsvRwfYwDU4gdlgxrR0q1MT7+EvmsXK1df8gT
+	PUjHcm4usgbJpAB00XCABwTo1ykzK03Muqdak1ilmOC9YAfRBk3LT4lqcIOoDcILmbipqF
+	WqO59oSxkUC8NvAYV2VxXP8y40kUHJE=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AVFuOib9;
-	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hfFdvMOX;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E8CE8605CA;
-	Wed, 23 Dec 2026 23:17:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 460B91F000D9;
-	Wed, 23 Dec 2026 23:17:27 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C9CC8605CA;
+	Wed, 23 Dec 2026 23:17:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23DF21F000D9;
+	Wed, 23 Dec 2026 23:17:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798067847;
-	bh=tbOJugBSgFhriYMzHgjvRtyXZRjO3GbAqv+WY5teVBQ=;
+	s=k20260515; t=1798067873;
+	bh=CIEJmcz6cEGCqAlEzgZ16/bf852JUEhutDu2o5dkou8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AVFuOib91GX/A+7VvjFBsxT1O8XlYj9eBcziaagYCBEAVj9AyErNj4Gugw+cr5cGZ
-	 L6yysIXgicH0874XLSeQz6YdM/bt5ouOcHCqYXBM8CPJVfOj8pwFX6j9yypQpQamC1
-	 fBHFGjEgsEic5jzml7aZw+farOP2jSsKkylA8aD520pJjFAcX+s0/vxT/2B1lwuaSf
-	 DSQTGY75auT6XAVCDPqf4B4ewv9PQNG8+FKjAReFJ/wUXJhLU8VSfr+EcDBInDcgGp
-	 Ml0l1AcdM87YAiPixiIRUgs7BrryYwH5WDkzJlNc2PeRXYCuSoylk3/Xd4vl10kJOO
-	 AK760qvk8YrCw==
-Message-ID: <sashiko-outbox-286645@kernel.org>
+	b=hfFdvMOXtPQPhFBMm7qC2TctOF8pCizp1wChz5dwSsP6vLOlptxpADEcd/8U1g3C6
+	 5oljy7IRCc9cOmzs+Ky5RyIhvgOEhN4C56o4sWg6gf07cUfEPqb9Pd6fnUVgRKovTV
+	 yBkmaghX9eitficdDis5bUTyxOLQT+16Q43CeCyJSzpqpH/iJbjBM6TP3gjViOD2aa
+	 twAhDBlXlCUlfHSsgB6wMPYP2lYlOGYYlN6zKcH7aIk9geH6+o3gMVKd1/1vj5XBC1
+	 fmv8ZcZfns78OkqonkcgiGmzVtbWkB84rL5HUcItFD/TBazHOLD/LBNEdcp4209YYH
+	 GaC6Fi0JKBjGA==
+Message-ID: <sashiko-outbox-286646@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm/memory: avoid stack protector and double pte_val()
- in vm_normal_page*()
+Subject: Re: [PATCH 1/3] fs/proc/task_mmu: skip non-CoW VM_PFNMAP VMAs in
+ smaps
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?Q29saW4gU2Now6RmZXI=?= <colinwsnm@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: "David Hildenbrand" <david@kernel.org>, "Anshuman Khandual" <anshuman.khandual@arm.com>, "Liam
- R . Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>, linux-mm@kvack.org
-In-Reply-To: <20261222231703.319357-1-colinwsnm@gmail.com>
-References: <20261222231703.319357-1-colinwsnm@gmail.com>
+Cc: "Lorenzo Stoakes" <ljs@kernel.org>, "Liam R . Howlett" <liam@infradead.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Pedro
+ Falcato" <pfalcato@suse.de>, "David Hildenbrand" <david@kernel.org>, linux-mm@kvack.org
+In-Reply-To: <20261222231710.319374-2-colinwsnm@gmail.com>
+References: <20261222231710.319374-1-colinwsnm@gmail.com>
+ <20261222231710.319374-2-colinwsnm@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 23:17:26 +0000
-X-Stat-Signature: pa5qcjkpojoce3pbu4cbnjdmyh99saq8
+Date: Wed, 23 Dec 2026 23:17:52 +0000
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: BFD7840005
-X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 433401C0013
+X-Stat-Signature: 5m1p8hgr6enwb8cojxeknt7qnbh5cxhw
 X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798067848-598974
-X-HE-Meta: U2FsdGVkX184O31jI89hlE+V9ShzbcFvxnfAlDU3+l4xa0KkzowWaOjY3IJkR0YcmoFkGOiUgLBjyWILE0TAKhHr8DbFteRrUs0idcdkWJ4oLdoL5SDELKkXYsk0mJ0gYA59pToN+KYgGO/FhHWhxO2nhQXXNHtzDXeu2o2CVT6jE6MEnaXT7pF+kVMPlz6+/MK+98gtUHkiknwz92g34s9zzianWM/29o2Up/PxQv6ELKEtIByHCUfnCdeyWBNhl95yQQMzwSuuTDdIw7VpknAqZdDUnNfHrj1/FZee5s4Ph0T3eMfaLQBf9M2tLp2afy7tEzXEPCLXHn/sXAyQCGdT9FpiVHIwYFpzW5dqYeDBJIEU/RtH4pcbjmdUyFsAixTmmSg5T0PrjAmhzeL4xfFHlSyeooRRxvgtWeQCWW2yOw5peTKfvMRCgxtnS1cIIjISULi5HYnr51dYK4NTjGMBDdNqkk1oC9ANSR6NTZI1oU2SS6qNdPuTVV0QxeWxNY/FisI4zrBH5G/ZD5AgJa6QNY5PD2Ui9HeKz+xmC3K3SFjsDrO41pOXPGsAKokC9pKn2oucmNIkHR1BBOAgpIIxs8oMRV6kaUCTyMgwIOym/dBr1ZjJuZLBuOd9I3FaOHiWf13Va3twlP9o8/wNcS1AtcLpB0K5aMOr9yKUPlQFqvRHFTPfKPCS/XBjGlswFwKHicblpmmfJkmWeSatlCibGKPec8pKHAwc8FK1x46CqTTMHIrasbctctP6xsphX+dBzypy4gacezCKRWhe8+KTz7/TsnFL38pboswqyoSuEuYpfFVLBw6kuTnXZ/0kLWMrXNcoFBiNWuqEJvgNYsqbJuTyjFKMaVNKIoRGIdpO3aEjem1bRA87ewTHcg7/nGjTWasSiKuHO+fp1isBLhWCu4sTo7jxaK3Am6Pdlf+MjYE4FCQKYYBr0hRiCjsHk6/oOiA8z0MWUoUcfpV
- 2uoWAtQa
- bGdNj7C/93tLfcxI1a3m1hhuPIg4b3p+QQiUj+iHW+RhZHtlr7pqG7fV7vMpOX/DQEjtnzQIutfMNGd/MyiLu8psfbUGSIAe2wmFqpBYTcThxphHguh3Fb5tqLb6sQYNMZsr8+z+jnrYYoIQ1+oSKFUzX3VGMah+XpSat65yRvrhcl4JRWNg7SLNy3njU96YljxsZPUhews0Erl7BqitWen7ml+tf2IopTYgQUi3Q1SoQUWjYGixl+YBNV8exniq0xOxYPfg0TXcchrFDiLIssA2qoFkBCcjAg0UCjeRi+Q3wPJhTEo0POFeJ+uXBpC047l/kJdxPPWlcVtUxux9U17DGc4Q8a7n7TyDy4EIc2rNc3jPEatKGNa25ZfQvOCP7OiQm5ua0E9R6pDMlSdMI27uhVJR78If+aQS+32R+mD8gLnCXxZH9pxmkwL/n680t7MNNMlfwk/jcRAWe7SRSBz0ngkRSS785K9po+4Zr8kDupvfdwSP0n9NkjSlpOd9mZ40T+3cG6nUSPErm/wPnArjqpS3HTlh61CTkPw8lAqeNWXIB01VI9YFW+hhp1pIJIzjkvXwVqHbiddbG4csDPqFpsdlBRWAKM4JsyxaJYrzgM4OHdc1M+m6LRGLRfd2VTzzrLi5KCzjXSWp118l7A+Q/WIYUWb8tXGwiBRYXRFzWyLmVlSi64ko0F5Y6vc1+dqUL1DyHQdJajCs0lSxuaGozDTF/Ly591vhN7g8sQhSHDvXhD2LcVqQMq/E/s57St+LOphxx1RiH0d3qOQVlbYbrINHf47tRrHLHQbAi8+L9qYG746AG2aRmWU5ZsQ9ZWlO0
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798067874-949575
+X-HE-Meta: U2FsdGVkX19OTrR+jJpTu19M1ueilDyYheySk2oS5ng3ZqHHoAtqhND7S9MRKNgDpgjV/pG1CvBGksf1UD3Dg/ZJtq2zE7/dpfyYDTDj9cyrsJKPdQdZE5+e50RrPMJfjLcNTAbNRCpK/ni190HZ+XJZK/Ur1cUeK0YA093fMhamrBGKtZJs15S8uGZqUQOnAt5WGn1BsUltwezcaHg4xMQgLhj3Ylabca/Kz0k3FLbT6gfQthsh1LCRBfLrr4yutD0+QxKdQRLYTEXxPyn9V/i210g6LGbX4epA0XMmvgRJY1+eycfeh4amajfqYejz0ljqELvq56D94MCEUIFU/FsRjDJCPWCmVp4Td4U4/xzi2hGZvc+pWkggs8itcJE+lIYA2dMS1XbkG7Su9T4/AymT8d1WD2UCMEvg9+3CEd5XeSpf4PHOLNn4Hu7bxcaqTEJyQpPEIm0nudTcgrGjPb1jbe75KWLv8keD2n1qXfMxD69H+gffRB2gMvAT8wXRQ0Zy88UYYZb97hl6tkfolt+Kfo8Y54P2OJP1XwtpENaJGgKzjC5XKGeZlaGoNX+ho7GYqIf//u/dh4i2d1I7poxd/5wMyoBjrNVsNDdwbOyGNw22nHufYnZSCWInFLAviwATmHzjl/uXjBy0EPiZJ1IniZSbOpwLFyixVAqF6fG6SgMrD+r9nXO5tlForF/HvHUhIqWyG4j1Rvwg03Gw6IuKFW+8OsRk3pu1Jyc0yOjUD9xw/feHtHCC5ayhb9vLH5LRf15Xd5RBT2aUp1C33UQymGwb4AWoZjwEGoFiNOOPb8an6DaDe0g9ssASm4uMj0cWtTpzlC8QqyV8FfJKef8e4T9elZvbwFdGMGyqFZyx71utId/0UBTOP/9MiPjlh14WtNxq6bayCbVlkjCyDQBZRfY8plCyylWL0Wl3zwliEbbs4+SVFrzUrO+T8p/GMobjNERvz+PefyU3e8U
+ WRdYHY/T
+ pq9brmsvSxDrEdxKkeBTkajuBu3n/8orrAvEeGTBkvM7CuWJn1Kba9/EVAYbeBo7zQHpOGfIM14hhtHhWRTmcP+RwCBZd2SCEy4GxiUjEg1nTctrHwoYEZj+NMtRXbPcRUdbe9UcAg7B0bSWDElPrLgW4urqXjIFeXDTVLA4ugc8suWUfV+O/VPBJlXQ0wd9ug1GYXeGovkEWXaTKl7Kxt5g4bitXmqnfSCB/9VS7AxJFV60ZeZYCpNdZgGyEQuf56fNN4ZFMea5d+PDaj2tGUwK2XO4BpM1UE4lpjFsWMMv1xIHaTb7Oh4oMzpcAF93cccBiaPnqK5+l5D/LmPyKXZM4TZGSJGG5Cf7DwNPrJWJ3tfVvSn25A++xCipUiqX9lDW+95O5jsbeW2X2SbaHmEub42XXOJZVcrVPwZq6pNvBE1pOlxO4qmGcYEoaT5QmEZ/hxOeIRxQESricRE6uomCGZP6BzbZ52DTUgPSbvrG+1KykMZ/ndSRsmOGfkb/5SKP/za3NjMcTbZ8viDIGBgI5jGJvgJk03mSIg8/YvWwI2bSncrod021kC3VrvqdZhVyITqyn3/7OC41X/7Xm8bYqP/QQ3lz0euJCr7p8PEt+c6w0avN6u5okT/yXsYNuswB7opUBJiP8iEiuQ2KzNMYyb0xOKvbavGy8gkWNpmFNgKkdoh4JbmSKgAAK2rs8q/hFOaUXXPHA6E4XAIy3+hgUXSqqZ6t48cewqoREhIpe3mShMb8D6vJCnpnhMY5E/cvWl4cpd0CVAERbmpNSzuy4YloH9yVzu8utZHvABkrlt9UG0aD0wbXLtQaHURQx6P49
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,92 +100,62 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] mm: commit message misattributes double pte_val() and misses
-  Fixes tags
+- [Medium] fs/proc: unbounded RCU section without cond_resched() in
+  show_smaps_rollup()
 --
 
-commit 7f6538af244cfeecc7837658ea00d6b41a3cf865
+commit e6ede51f78f2f20c173d6a3a970bd7a5fd991049
 Author: Colin Sch=C3=A4fer <colinwsnm@gmail.com>
 
-> mm/memory: avoid stack protector and double pte_val() in vm_normal_page*()
->
-> Commit 092836fedd82 ("mm: standardize printing for pgtable entries")
-> refactored vm_normal_page(), vm_normal_page_pmd(), and
-> vm_normal_page_pud() to store the raw page table entry in a local
-> variable and pass its address to __vm_normal_page() for
-> print_bad_page_map() error reporting.
->
-> This introduced two hot-path regressions on every call across all page
-> table walkers (munmap, fork, mprotect, gup, smaps, etc.):
->
-> 1. Taking the address of a local variable (&entry) triggers
->    -fstack-protector-strong, adding a stack frame and TLS stack-canary
->    setup/check to vm_normal_page*().
-> 2. Under CONFIG_PARAVIRT_XXL (enabled by CONFIG_XEN_PV on distro
->    kernels), evaluating pte_val()/pmd_val()/pud_val() up front
->    duplicates the PVOP_ALT_CALLEE1 call already performed inside
->    pte_pfn()/pmd_pfn()/pud_pfn(). Because GCC emits pte_val()
->    out-of-line, ALT_NOT_XEN only patches its body while vm_normal_page()
->    still executes two out-of-line call/return-thunk round-trips even on
->    bare metal and KVM.
->
-> Avoid both by having __vm_normal_page() return ERR_PTR(-EINVAL) on
-> corrupted entries and deferring print_bad_page_map() to __cold noinline
-> per-level helpers (print_bad_pte(), print_bad_pmd(), print_bad_pud()).
-> Because __vm_normal_page() is static inline, ERR_PTR(-EINVAL) folds into
-> direct jumps to the cold error path while preserving arbitrary page
-> table entry widths.
->
-> Benchmarking /proc/<pid>/smaps_rollup in QEMU/KVM (-cpu host, 2 vCPUs,
-> AMD Ryzen 5 7600, GCC 16.2.1, CONFIG_STACKPROTECTOR_STRONG=3Dy,
-> CONFIG_MITIGATION_SRSO=3Dy, median of 40 runs):
->
-> With CONFIG_XEN_PV=3Dy (CONFIG_PARAVIRT_XXL=3Dy):
->   workload             before      after    delta   (mitigations=3Doff)
->   anon_4k_priv_128M   0.857 ms   0.736 ms  -14.1%   0.235 -> 0.199 ms
->   anon_4k_sh4_128M    0.893 ms   0.768 ms  -14.0%   0.250 -> 0.224 ms
->   sparse_4k_256M_50p  0.892 ms   0.769 ms  -13.8%   0.252 -> 0.227 ms
->   shmem_sh4_64M       0.453 ms   0.391 ms  -13.7%   0.128 -> 0.118 ms
->   pfnmap_sh_512M      2.047 ms   1.510 ms  -26.2%   0.497 -> 0.446 ms
->
-> With CONFIG_XEN_PV=3Dn (pure -fstack-protector-strong overhead):
->   workload             before      after    delta   (mitigations=3Doff)
->   anon_4k_priv_128M   0.608 ms   0.568 ms   -6.6%   0.186 -> 0.174 ms
->   anon_4k_sh4_128M    0.657 ms   0.609 ms   -7.3%   0.211 -> 0.200 ms
->   sparse_4k_256M_50p  0.647 ms   0.590 ms   -8.8%   0.210 -> 0.196 ms
->   shmem_sh4_64M       0.328 ms   0.297 ms   -9.5%   0.108 -> 0.098 ms
->   pfnmap_sh_512M      0.945 ms   0.741 ms  -21.6%   0.324 -> 0.266 ms
->
-> mm/memory.o .text shrinks slightly (65758 -> 65724 bytes, GCC 16.2.1).
->
-> Google Antigravity (Gemini) assisted with perf/disassembly analysis,
-> patch drafting, changelog writing, and the QEMU/KVM benchmark harness.
->
-> Fixes: 092836fedd82 ("mm: standardize printing for pgtable entries")
-> Signed-off-by: Colin Sch=C3=A4fer <colinwsnm@gmail.com>
+fs/proc/task_mmu: skip non-CoW VM_PFNMAP VMAs in smaps
 
-[Severity: Low]
-Is the attribution for the second regression accurate?
+This commit adds smap_should_skip_pfnmap_vma() and returns early from
+smap_gather_stats_range() before drop_rcu() for non-CoW VM_PFNMAP VMAs
+without VM_MIXEDMAP or vm_ops->find_normal_page().
 
-Commit 092836fedd82 ("mm: standardize printing for pgtable entries") only
-introduced the local &entry variable that triggers -fstack-protector-strong.
-Before that commit, vm_normal_page(), vm_normal_page_pmd(), and
-vm_normal_page_pud() already passed pte_val(), pmd_val(), and pud_val() by
-value to __vm_normal_page().  Under CONFIG_PARAVIRT_XXL, those expand to
-asm volatile with a memory clobber via PVOP_ALT_CALLEE1, so the compiler
-already could not eliminate or sink them.
+> diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
+> index 1a3e04c4fd78b..876fddc7afcc3 100644
+> --- a/fs/proc/task_mmu.c
+> +++ b/fs/proc/task_mmu.c
 
-Those up-front evaluations were introduced by af38538801c6 ("mm/memory:
-factor out common code from vm_normal_page_*()") for pte_val()/pmd_val()
-and 2db308160b5a ("mm: introduce and use vm_normal_page_pud()") for
-pud_val().  Should the commit message attribute regression (2) to those
-commits and also include the following tags for stable backporting?
+[ ... ]
 
-  Fixes: af38538801c6 ("mm/memory: factor out common code from vm_normal_pa=
-ge_*()")
-  Fixes: 2db308160b5a ("mm: introduce and use vm_normal_page_pud()")
+> @@ -1295,6 +1310,15 @@ static void smap_gather_stats_range(struct proc_ma=
+ps_private *priv,
+>  	if (vma =3D=3D get_gate_vma(priv->lock_ctx.mm))
+>  		return;
+> =20
+> +	/*
+> +	 * Non-CoW VM_PFNMAP mappings without find_normal_page() are treated by
+> +	 * core mm as special PFN mappings with no normal struct pages, swap
+> +	 * entries, or hugetlb folios; skip walking their page tables (e.g.,
+> +	 * large GPU/DRI VRAM mappings) and avoid dropping RCU for them.
+> +	 */
+> +	if (smap_should_skip_pfnmap_vma(vma))
+> +		return;
+> +
+>  	/* Might sleep. Drop RCU read lock but keep the VMA locked. */
+>  	drop_rcu(priv);
+
+[Severity: Medium]
+Can returning before drop_rcu() here create an unbounded RCU read-side
+critical section without preemption points in show_smaps_rollup()?
+
+Unlike show_smap(), which drops RCU in m_stop() as the seq_file buffer
+fills, show_smaps_rollup() takes rcu_read_lock() once and loops over
+every VMA.  On the uncontended fast path, proc_get_vma() ->
+lock_next_vma() moves to the next VMA without dropping RCU or rescheduling.
+
+Previously, smap_gather_stats_range() dropped RCU and hit cond_resched()
+in smaps_pte_range().  With this regression, reading /proc/self/smaps_rollup
+on a process with many consecutive VM_PFNMAP VMAs (up to vm.max_map_count)
+can delay RCU grace periods and trigger scheduling latency or RCU stalls.
+
+Checking need_resched() on the skipped path (or periodically dropping RCU
+and calling cond_resched() in show_smaps_rollup()) would avoid this
+without hurting the fast path.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222231703.3193=
-57-1-colinwsnm@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222231710.3193=
+74-1-colinwsnm@gmail.com?part=3D1
 
