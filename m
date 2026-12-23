@@ -1,125 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 93687606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 04:35:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 609FE606A333
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 04:45:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=usq+gAXi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ebutx/u+
 Received: by kanga.kvack.org (Postfix)
-	id 6521A6B00EF; Tue, 22 Dec 2026 23:35:39 -0500 (EST)
+	id 752F46B00EF; Tue, 22 Dec 2026 23:45:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 603256B05B0; Tue, 22 Dec 2026 23:35:39 -0500 (EST)
+	id 703266B05B0; Tue, 22 Dec 2026 23:45:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4F20F6B05B2; Tue, 22 Dec 2026 23:35:39 -0500 (EST)
+	id 5F1366B05B2; Tue, 22 Dec 2026 23:45:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D1ECC6B00EF
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 23:35:38 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 96CA61405C4
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 04:35:36 +0000 (UTC)
-X-FDA: 85573984272.14.98ED971
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	by imf15.hostedemail.com (Postfix) with ESMTP id BEA70A000B
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 04:35:34 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=usq+gAXi;
-	spf=pass (imf15.hostedemail.com: domain of luckilystar08@gmail.com designates 74.125.82.41 as permitted sender) smtp.mailfrom=luckilystar08@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 2DCE36B00EF
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 23:45:05 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 9C6981C4F68
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 04:45:04 +0000 (UTC)
+X-FDA: 85574008128.07.E00236A
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf20.hostedemail.com (Postfix) with ESMTP id E9A701C0004
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 04:45:02 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Ebutx/u+";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798000534;
-	b=HECiPhqzxK4r5W/ozyvbUG2uJZ/6a3T2AS8f7NAwuLhamgyKSZt4sZI/UghA/nbLE7II3Y
-	/0xe/Jn9xTRmmBQiUGMkgSMSmoqtV7266qJsqyZt4NIasNYhJoJBcdOP+6sDCLS+uHntU/
-	c7j10CIzzsNF38rFXdjKRXTiOj7hIS0=
+	t=1798001103;
+	b=7MtSdnSIqszB/5QcjvF75Dkmq9OD5Qm/d+xz9q/0oCQ0HZ4xaEzxnfeAGvO/PGupeONT1+
+	XZPrINab9y6dZNpw7uU7Yo4fOX4LYgTnVY81BFlQdFN1rIgt/bn8tfzYaTnwUy59mgvDFm
+	JZO2bjw6tghJWp270Q+YKlW1eFxSJBM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798000534;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798001103;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=XZeCrQxi6M+B5V0aZf/oWxqFokG0K0S4G9bZWFJRS+w=;
-	b=ch1AT1SPmEdUSFWndjrbvCGBXI668RbGpb5625/EheA7P5URI26soLpzY9S+pCc3Zrp09s
-	1GtlK6FlFnElRyoF5sad0NAYMqhUKG5nQ5oKXtxHkPewaj1KL7hG0989NvJSx1jWSOqDia
-	aLWAf2SkePlSMEOSjj4Z664sbbIwO4c=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=GKIol8GlsoeccaC9Bty4dKn/pjDwiSVDgt0g+F42iHs=;
+	b=QRK3jvq+toXQwbkmYsTewgyA79cKsNtLKSH3s4H4yVaFRuYaD/iFLvwuyz4pFoUcfGi2wf
+	3G0lOpkMdVKBFSVeyERmsvq4KOajOvNMXpwRiotWF6j1GxPZ0N4c+JsBQwF0e/cnbPPxeV
+	roG1X7zYu40E84aXuASwm4EHTSq5c64=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=usq+gAXi;
-	spf=pass (imf15.hostedemail.com: domain of luckilystar08@gmail.com designates 74.125.82.41 as permitted sender) smtp.mailfrom=luckilystar08@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5ffcf1681so2053457c88.1
-        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 20:35:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798000533; x=1798605333; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XZeCrQxi6M+B5V0aZf/oWxqFokG0K0S4G9bZWFJRS+w=;
-        b=usq+gAXiQdZjc5xgLCN5uOHfuOH6WXbA71DizguZ4lmQu+k/q/WWGzh95LinMuY9SE
-         e8++wCQpZovwVgaoLTppZK22JaQMo5Lr6PQLdQhpE991bQaQH9IQL+yAM35bHBgSuHmF
-         3Licl2SA9X9t/5ADlyFZYJ3HNsMFW9rJaDlkP56/lWne4H28WtyvIngBo51TiCH21nup
-         Wok9zKe9LofU59t6MTa6JvJgeRgSXwbwoK7gZ0Coth3tJwg+BtveY9ORznZ5ghEjZ2Gg
-         WjF6Nj2uuTNI0jFIijCOyZwXBsFz2ObUhxtNpwf2wlJdUhAO2VWsGC/zLZT8es3XTUiN
-         oINQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798000533; x=1798605333;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XZeCrQxi6M+B5V0aZf/oWxqFokG0K0S4G9bZWFJRS+w=;
-        b=KDeHzNVWO327P/0UPL/d1fwTQkHw1SVyrM5uDJV1iyQPQCqU0HZNJlz0fXFoHdOuok
-         NO3412uXH6Z/IQlMgULPNgMEQQNQuj8FwkVvTtBfAPwDfBfVAV2Hy9WYOLOgNYZ0RMVi
-         fiZ42KifIhs8rqdM+A26zoA2wKTgDnVMF+ZuxDxm2BJ51P8pZXQ7eSP8zh1osOrI9rZr
-         FIQm/X7zJwHMm1lxU8DEocAv2HwCObco4fWjGRY88WyX+MMajSrbG8sKbWMW5atmjuzG
-         c5GyUvNMAml1LC3FQakxt0ryILcl3PMdhiGlxs+D1ZDEOlFfn1VKB13+7gk4V73jmiRN
-         H7MQ==
-X-Forwarded-Encrypted: i=1; AL+hErEyoninS9C2GBOdsyN9uwGcCXVaRiWdjm4FTKuPhUuqCyzB+Kp5auURbtjozQDX+yQlZDmJDVTQAQ==@kvack.org
-X-Gm-Message-State: AB4q+uGbR6+4l9zLre/oWwhiCqMF3DgW2nKiCZUepnQtFmvmNq8D50Ed
-	Jj6xywRUjuLBVzz5eELVUdwjujZ/gY/YCrMj/mX6JD56vWcoJdMEpvZW
-X-Gm-Gg: AZFdTZeMQh8n+tTXZ8/W69sOzb13Q2TYIMsOY7NRDjKT1hSjOWxB8t03h5FH+l0IVpU
-	AH+gpqxmo/tq+HrPrZ3+0VD4502RnIGQFCWwleP6+Zip/LlW+uzQ4OzVS8qAILAq1DYKOknWrPL
-	hOLwmFWczWuDILpzIcRaQkDyDkBLfc7v8w2PVQXCL0ABGWkV4VOTDvhCyxJhXozSZzXNRAacIc6
-	jqxvN8sXMyBrKPd9i5sim29YLd9OEP0sJSy0CAqiTBYG7Rmlmb09bL5qIiGLRilKNP3WFUVlTzH
-	KGng5B8wLNxlaVce/Z27kGfLwh253JOn62wK+EEwZEnRP/CQZDATkPboGSbYiWpIVgoY0hVway7
-	QQ9CYa0pO6HL6S0nrMi89kpNkXTbLJ+nmc+MJ8GryT9o7M66UCw3vLKV39noan+ubqHE2Lep2BW
-	OKfhL5Iu1l0pmPffA/CctFNtj0LesWBHq+OEW873iPwGapHhZdvGaCsWODE1HLEiEpZwAV+KiGI
-	kWmxT4wwebv3/8o1oMSYnoFaYx0CWvWicgN/VYPoU87dEJrIrT10kq7h8ydJzg6Z3jVcet7tlNk
-	+uwZnnIAwCQ/cOtYM7GLjtf2jv19zYg1MgUZLDWRORUm6DiX1GquQ7xonU5cAZymJPSfaM2jJ+E
-	i2nVwOX4BXBfW12vk6nn0nIp1EnUKs2M7taZWnIA6NTI/JQnOb4VYJN1mWw==
-X-Received: by 2002:a05:7022:b183:20b0:1c5:b555:1310 with SMTP id a92af1059eb24-1c9b837630dmr3670077c88.6.1798000533323;
-        Tue, 22 Dec 2026 20:35:33 -0800 (PST)
-Received: from C9P9279WY4 (151.240.142.34.bc.googleusercontent.com. [34.142.240.151])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm36913407c88.15.2026.12.22.20.35.30
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 20:35:32 -0800 (PST)
-From: Ng Tian Xun <luckilystar08@gmail.com>
-To: linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org
-Cc: brauner@kernel.org,
-	viro@zeniv.linux.org.uk,
-	jack@suse.cz,
-	hughd@google.com,
-	david@kernel.org,
-	baolin.wang@linux.alibaba.com,
-	akpm@linux-foundation.org,
-	Ng Tian Xun <tianxun.ng@bytedance.com>
-Subject: [PATCH] tmpfs: Keep NUMA node lists intact in statmount option arrays
-Date: Wed, 23 Dec 2026 12:35:25 +0800
-Message-ID: <20261223043525.51023-1-luckilystar08@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Ebutx/u+";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 0AD6960F40;
+	Wed, 23 Dec 2026 04:45:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E41A61F000D9;
+	Wed, 23 Dec 2026 04:45:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798001101;
+	bh=GKIol8GlsoeccaC9Bty4dKn/pjDwiSVDgt0g+F42iHs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ebutx/u+knOrc2WD+9QmxxD6mK16T2HRne3ZsrivEJIDHOvV/QepIExKJc00qkUrC
+	 Lxa6qofSjpRZF+yKhXU8p07daynKk4O6KdaxCWE+1bk78nvz+l33SJXB4DEm1jOQHR
+	 aE9DNsil7K8O3vEYW1iE/4ZJ66SOzlcxuf4Ti6BI6LzYJ3oj/gCxYm5ljlxEyApZKc
+	 yZYjU8UtQOvX/Ha0aGJcqSijbcjntb+kdSkU1Y8q3OxE8Tyr6gsRI9HaXNKUgWyJeK
+	 4I+NULP7KXRP+0+yHPk+erIcycH/2pbRbiG8UPV+n4busRjBX88LKARK2A4h4Ux2YE
+	 GQE6KW9FBPHWQ==
+Message-ID: <sashiko-outbox-285525@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] mm: Clarify size/leaf level assumptions for
+ flush_tlb_page
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Linu Cherian" <linu.cherian@arm.com>, "Catalin Marinas" <catalin.marinas@arm.com>, "Will
+ Deacon" <will@kernel.org>, "Andrew Morton" <akpm@linux-foundation.org>
+Cc: "Mark Rutland" <mark.rutland@arm.com>, "Ryan Roberts" <ryan.roberts@arm.com>, "David
+ Hildenbrand" <david@kernel.org>, "Dev Jain" <dev.jain@arm.com>, "Aneesh
+ Kumar K . V" <aneesh.kumar@kernel.org>, "Nick Piggin" <npiggin@gmail.com>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, linux-mm@kvack.org
+In-Reply-To: <20261222044404.275475-2-linu.cherian@arm.com>
+References: <20261222044404.275475-1-linu.cherian@arm.com>
+ <20261222044404.275475-2-linu.cherian@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 4a1rmtb1jamy8c5turjrn4eme9dyzzjd
+Date: Wed, 23 Dec 2026 04:45:00 +0000
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: BEA70A000B
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Rspamd-Queue-Id: E9A701C0004
+X-Stat-Signature: 96ipmdzhrdmrg4ei9codfm8ca7o9hbo5
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798000534-914311
-X-HE-Meta: U2FsdGVkX1/6ZVVqfxtOvLVemBcvKNgz1kvIG1Kj4hUlAYyXTdJaaOgkW2nscH1xK8NHi6Kt59B1gyJ6yr0LPQYunXTc3XYLyj6hpPYo1xQPJenaPVWux5hGY6wZPcQ1j+9iiSNUZKeMPACDqDmEaOAIOoBVVN+GNpJ3qVcAbH3iDwmyPVisP/71lF1AJryHyQ/0HR7A8aTr7WkvuDoS+TSvvfpVVN8yGZaVNE1AVlWqXLD70d4QAV1z1gI05V9J5U7q8xwIeowZM9Ndw1lupHRS41Td/FWYWhuircM/sQ6iH6Uj7vuFIN3UgKLlE0PPiZE8ixHuX5t0lZEqJHXEPCfXLOgz9yinwR+yrI/XEIvF8IVRw9nFcDxGgWEt1nh30PgibR0cYhtwBgJkrfH8KWwt64g1pXlxs3YcB0Db9dVOJYNsgVC+pCKpOlIWMa29t4B5ZGI+H8y7KZ4C38YPPMdDcvr1kY7ukg+b8DygVeDy6AdYMtomzUJzdCcs4G4GnCFzpwPACMm7qSafndSguCBofYj1wQytjIkLIGEePQ+oDr4qc59lE3KgNmeD1azJcF0ueGKmqD2IUKukRGrRPHjq5CIGJHCscoa4uWlo5KDlP8Ji39YStvc1wHhTvpXmB9x6HDQxCnR+jrEx7rPsceteWjZLEcqT8dSG8J7PY553FwazKtiJRt3dyE3LPO3nU7/qNO5VmSHzPN0O7tRDcQQ07nFE9KW5FeDwnlwBNSid220eDX3PeZy7M/sy7dCIA+bNhJmDmnNKee6T8vuzSmYDjhMbRFL/WW4k8dsxAWwDopbinjPcC7UasyeMlS+FGfXNN57ud/XdEK0DB/xkh5A+DuV69BkKc2cNT2dyTkPfxQp6XRZv9GBNKjrIWKszQ5YgKn8PL+ybfPdnL1H2tLBCkuuO5yUo2kHu5hEWSfJaEXZnbAk/I8SXKvWsgyDjN5KiYvSc4g+h46CFHA2
- rpMQB2q8
- EvavUpktuVH+sYVRI8Jim5qQzuYCAnMCeRuMROTnMCWVHM89pZeuU8heBgbQeQ2YsHHFvu9HHQmIlmMU5g7x6cVafipeCdTZqQfCO/YA0pn7gdvugcldOaUj1G+WS1y5GhSALfzKNbN9pID2c5/zPuVX6MlQmJVCdeeTDmwB/q4NN7GixgPnLKobFJCPgFFfY+vB/4RyoOxE/Olh6TZTnCd0/L1t8E+VHur/yBM8X9z9kufDFe05AadSAJ3yvZlQc/Pwoy8uMclwtxvm6ZHneBe95GH1zAGWe7wxxJ/Ulw8Qz0lQGh8JoAJIJQb6mVFbOkEB2yX07NS4gRJOqAHnPRJ/NsgJJ+LWLWTUO4dqfdg48g1ZZsaS/Aqm/xRw7doOA2Y1cKcKu9cv9NchVPa4vC2i5vkfNPMHh1uVOHP5P19KxA3VKQwKlvEE7rGab72U0cJO7VJ9zD898XgJD6Zj/gt4oagWx+inS8bIDp6xYkz70juH8lAS/0CFdT8CRmhbZSJxFmd6emYg+x0NZdRrbZl7Eep62vT6ijsAFbQL8KZqWKcza71pD4ekne9SStMq1P/JnywFLVxQFtaCm/i+UA2gL5lTD2k59sCgMe6lNThHt9eKm0X0gjfEGDA==
+X-HE-Tag: 1798001102-812527
+X-HE-Meta: U2FsdGVkX1/bKEDiAl4O7+RGd9bG1wTLcmLaxzAUpA/sBnke7FSOCABUfdG/aALaXQsQXsQlt1UTT/NMBA6x5DQGlcivv1rqMwV2gsu7tl4WD7ZcJA+Xxcfm6Um0QOd5qpQySmAqi1iYMa/z/9LwUgnyBr/B7DJX29ZwRT4MLjia1qFp3C3o/WjLdjHJrVBjYIlj+E+KkesBwbb3KviolEly6CyWyQ0nFczHnsDF91MMFqPpnXnB4g9B/URz1GoPR3g1vpCzQmS+Di9oZEwjkrD9LuBN7a3NNYy6BuQb/SY+yKu4XtoH8wByJnx1j2CD+0MrfvIkI4dylO0fEhNtpn6lAupx6bpIUAPyS/SvnG4xMrk52GQarSFUBdo3I/26owQ51aCfDPTsX+zylH33chtPXg0T+zdheYGO0RMrARZBK0C5JX5Kcn0RQaBvrhzHhPukWnawXYmMnE/rk+vIYduUJqPGi7apfE0Y/oU2jUXLSSSghuOXcc/yVlb9zmitJ7j6F938JdlVC4gLw3RwZHsh/0nh+TipL06BUk1Wq58wDPdot/JrAoHvadd1FUnGBghCoaRevNbBWAhyZFGnnICq93AlMbigyUW9vCkMsH6oQ9GbYp9arNKPagG7rWBwubh87yoV2j2iyrxlackJoX3aaE7wabEpqQ1ml1teY22ItYl7a9QOg0R6zBHrtWBMZ4BAXpWYkD+WiWz8HQ5lzfcLhDJUuCwU9nl+1M4TJhdbF4SYcHYqqI5N4lspRrdOGP+SlLp4vXe76EJ0DtITgwn2cxVeWd+QYctwbOHWeXc3w84LTu2tUELzWeTHK/eB5I3JnVxvgAsM3yhFGLB2lCGK+aTIViVnEuZ8lAya03l02hDidAXADcp7doIZ89GPDEUEMAmpp65OhaW6LQ7iY2YZFAST8ijxaKIg3dQXUmyE2K6tDm11mk0fsoznCxrasXt6bXB32NVX02atz6r
+ w2Xyuztk
+ bWsIv4lVHHP3l+CJPwTpfavjKOjieROiEGZ7kiigSedAgncaX89IM7bCIB1XUVmeEBnhS3vjIS0b0J/Xgo253EA4Ij3WCVSUD3SzGkVVVon8+xHKkEPGEAfxNIVBew/miTjGUNHA+XFEsnCTAdqMz8v0Bjvfj4xao4RZCuxlSdBTCxS3VcdV634wdwJLhuRIHTsZ9MoKCn4M2tqGl0sIkKvSdzORoZQjbVLsS/8Xn8BTNsU3hkwdnUQ0N4vwCaxrtxaDymcILxIyyEHV9QtfF4/5GfFCBW5RPQUgnGa0tLbZaszVg11X4t7QGuS1+8TxQ35SDW6EMsw8vqiN9YK/F6sACP3XhMqXVvaFg+ixPUVDKZCAPbjktpEdTh86zG1z9WFcyPSE8dCtCtP2j1GHstwWV0YTG8lk4YQi5Hkud1DclEUDky59NAqGmRhlbCwDLOeEtn9cei/i+pc/c9mJkDxgJEqsxZ9UQW3HIJe7saJ7+ZGEBoBqtnMaKc4XkKDc13uPDYkGDa1iX2QpSgEzY5SU94dKSipPT3Mb+fCOx1qQ1YPJ2tMnWDRc0HoDgjHzHWVqyukAxxIUFyYlNE5+2eCCxEbTKpnU4oRGsYDFkotqhhrxekhO1C1rbfEt8AJt9UPLahUN0jZREk5P9efSrd3DcLPeihj1DWWOsUe+w+gHLftMXWa8krXJQKPaeodJ2MOLXmDvgn3+2g9VCemcivLIeRRaVx5PsLLOs5WZu6n8V7VO2b076WQMGhGUWNB0twOakiSrTf/4hOw2nXE31vtyVTtA/SAYC88rxHnBsRBWvqPN415Ku2xnqvqGc5PvTIwPVQ4sBlZ0jOsMBpkCtobp39UDbYHGMLw52
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -128,75 +101,84 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ng Tian Xun <tianxun.ng@bytedance.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] docs: cachetlb.rst flush_tlb_page() contract contradicts powerpc
+  radix
+- [Low] docs: cachetlb.rst leaves flush_tlb_page() walk-cache semantics
+  unspecified
+--
 
-With mpol=bind:0,2, STATMOUNT_OPT_ARRAY returns "mpol=bind:0" and
-"2" as separate options. Passing the reported options to fsconfig()
-fails because tmpfs does not recognize "2" as an option.
+commit e0875337dcf758ea97a11e72d520a9ed2c3f5e53
+Author: Linu Cherian <linu.cherian@arm.com>
 
-The array parser splits the filesystem's output on literal commas
-before unescaping the individual values. tmpfs leaves commas in its
-NUMA node list unescaped for the legacy mount listing.
+mm: Clarify size/leaf level assumptions for flush_tlb_page
 
-Tell the filesystem when formatting an option array and use
-seq_show_option() for mpol in that path. This keeps the node list
-together without changing the legacy listing or STATMOUNT_MNT_OPTS.
+This commit updates the flush_tlb_page() documentation in
+Documentation/core-api/cachetlb.rst to clarify that the cached
+translation covering the page may be larger than PAGE_SIZE and that
+implementations should not assume its size or page table leaf level.
 
-On x86-64 and arm64 guests with three NUMA nodes, all 23 statmount
-and listmount selftests passed before and after the fix, with no skips.
-The tmpfs policy matrix went from 4/9 to 9/9 on both architectures:
-all five sparse policies now replay through fsconfig(). The options
-in /proc/self/mounts, /proc/self/mountinfo and STATMOUNT_MNT_OPTS
-were unchanged for all nine policies.
+> diff --git a/Documentation/core-api/cachetlb.rst b/Documentation/core-api=
+/cachetlb.rst
+> index 889fc84ccd1bd..835f596e1da05 100644
+> --- a/Documentation/core-api/cachetlb.rst
+> +++ b/Documentation/core-api/cachetlb.rst
+> @@ -72,13 +72,16 @@ changes occur:
+> =20
+>  4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)=
+``
+> =20
+> -	This time we need to remove the PAGE_SIZE sized translation
+> -	from the TLB.  The 'vma' is the backing structure used by
+> +	This time we need to remove the cached translation from the
+> +	TLB covering [start, start + PAGE_SIZE - 1] where start is the
+> +	page aligned 'addr'. The 'vma' is the backing structure used by
+>  	Linux to keep track of mmap'd regions for a process, the
+>  	address space is available via vma->vm_mm.  Also, one may
+>  	test (vma->vm_flags & VM_EXEC) to see if this region is
+>  	executable (and thus could be in the 'instruction TLB' in
+> -	split-tlb type setups).
+> +	split-tlb type setups). Implementations should not make assumptions
+> +	about the size or page table leaf level of the cached translation
+> +	that covers the requested range.
 
-Fixes: 2f4d4503e9e5 ("statmount: add flag to retrieve unescaped options")
-Signed-off-by: Ng Tian Xun <tianxun.ng@bytedance.com>
----
- fs/namespace.c           | 2 ++
- include/linux/seq_file.h | 1 +
- mm/shmem.c               | 5 +++++
- 3 files changed, 8 insertions(+)
+[Severity: Low]
+Does this new requirement contradict the PowerPC Book3S 64 Radix
+implementation?
 
-diff --git a/fs/namespace.c b/fs/namespace.c
-index 24c3751203d7266dc8c3a37cdf062afe308148ee..c2b46e3373b9c1781c795e9ba448348b4311ea23 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -5877,7 +5877,9 @@ static int statmount_opt_array(struct kstatmount *s, struct seq_file *seq)
- 	if (!sb->s_op->show_options)
- 		return 0;
- 
-+	seq->escape_option_commas = true;
- 	err = sb->s_op->show_options(seq, mnt->mnt_root);
-+	seq->escape_option_commas = false;
- 	if (err)
- 		return err;
- 
-diff --git a/include/linux/seq_file.h b/include/linux/seq_file.h
-index 834daff48b7da905bab4fe0cd9777b5c2e964946..62af463aceb03ee40253b8d09264787f7f621751 100644
---- a/include/linux/seq_file.h
-+++ b/include/linux/seq_file.h
-@@ -24,6 +24,7 @@ struct seq_file {
- 	struct mutex lock;
- 	const struct seq_operations *op;
- 	int poll_event;
-+	bool escape_option_commas;
- 	const struct file *file;
- 	void *private;
- };
-diff --git a/mm/shmem.c b/mm/shmem.c
-index 7eca9d89e8c3fa792daf6da01806adf307ff55d0..078d392539787823caa113b07f5485abe6aa36ce 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -2091,6 +2091,11 @@ static void shmem_show_mpol(struct seq_file *seq, struct mempolicy *mpol)
- 
- 	mpol_to_str(buffer, sizeof(buffer), mpol);
- 
-+	if (seq->escape_option_commas) {
-+		seq_show_option(seq, "mpol", buffer);
-+		return;
-+	}
-+
- 	seq_puts(seq, ",mpol=");
- 	seq_escape(seq, buffer, " \t\n\\");
- }
+In arch/powerpc/mm/book3s64/radix_tlb.c, radix__flush_tlb_page() and
+radix__local_flush_tlb_page() only handle hugetlb VMAs and otherwise pass
+mmu_virtual_psize.  Because tlbie/tlbiel and pseries_rpt_invalidate()
+encode that base page size, cached 2MB or 1GB THP entries are not matched.
+
+Existing PowerPC callers avoid stale THP entries today because the PMD and
+PUD invalidation helpers flush immediately, but leaving radix_tlb.c
+unmodified leaves a spec-vs-implementation mismatch if future core mm code
+relies on this guarantee.
+
+> =20
+>  	After running, this interface must make sure that any previous
+>  	page table modification for address space 'vma->vm_mm' for
+
+[Severity: Low]
+Should this also clarify whether flush_tlb_page() is permitted to skip
+intermediate page-table walk caches?
+
+Even with commit "arm64: Remove level 3 TTL hint from flush_tlb_page",
+arm64's __flush_tlb_page() retains TLBF_NOWALKCACHE, and PowerPC radix
+uses RIC_FLUSH_TLB rather than flushing walk caches.
+
+Under CONFIG_PT_RECLAIM on arm64, MADV_DONTNEED in zap_pte_range() can
+clear *pmd and defer the walk-cache flush to tlb_finish_mmu() while a
+concurrent finish_fault() allocates a new PTE table and calls
+flush_tlb_page().
+
+That leaves stale L2 walk-cache entries pointing at the old zeroed PTE
+table until tlb_finish_mmu() runs.  Spelling out whether leaf-only
+invalidation is valid would remove the ambiguity for arch implementations.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222044404.2754=
+75-1-linu.cherian@arm.com?part=3D1
 
