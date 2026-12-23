@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B11F606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 02:53:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ADA1D606A333
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 02:53:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aawPy7/r
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lczszi1y
 Received: by kanga.kvack.org (Postfix)
-	id 0B38A6B05B2; Tue, 22 Dec 2026 21:53:03 -0500 (EST)
+	id 7B8DD6B05B3; Tue, 22 Dec 2026 21:53:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 064456B05B3; Tue, 22 Dec 2026 21:53:02 -0500 (EST)
+	id 71B8B6B05B4; Tue, 22 Dec 2026 21:53:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EBCD16B05B4; Tue, 22 Dec 2026 21:53:02 -0500 (EST)
+	id 60A816B05B5; Tue, 22 Dec 2026 21:53:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id D29066B05B2
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 21:53:02 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 44A791604DA
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 02:53:02 +0000 (UTC)
-X-FDA: 85573725804.29.66DB9CB
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 7A88B180017
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 02:52:59 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="aawPy7/r";
-	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 345666B05B3
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 21:53:06 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id C742EA95C0
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 02:53:03 +0000 (UTC)
+X-FDA: 85573725846.20.1D729F1
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf04.hostedemail.com (Postfix) with ESMTP id C832540008
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 02:53:00 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Lczszi1y;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797994379;
-	b=OJjftKkDw5cHxOTmx4pf8LgpOqIE/zL/pugtHxJXVfXrhhHZnQxvyFdX9h4/CCncYHvuyc
-	mY70Ag4cw32/5wWXZe5pAJzsIDr7J6ZXpcWUX2MHYQYtTDIAeE2QkS2uY/Zajo6jPzu+82
-	FkG2o5KzxzwPwaOHAnJvFZg0xg7fRlQ=
+	t=1797994381;
+	b=2KhuQnOBUwYJumW2v5b1VaIELaEQZkHueycheqiUQLPHffo+1dI0iaQ2mqZmCmra/Tqqr8
+	zlByITBzGI3iYBFWoeQg5MNM7xfWaEA0+UG8exKJT/pj69eElp2u4TJjrCGJ3j+Ae4elUQ
+	yTQgZ2ba2dHMbBnDqpZhhyK3jJ/ZNog=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797994379;
+	s=arc-20220608; t=1797994381;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=qGCjSGdBk4Si9cKPIpl9zBzY9MQp8Ka75DowvKnyRds=;
-	b=Ge8KvvhF83MsCY015vpod7ZBGwBuou6xB/0G6Kz1HiiSkluIRmgr8+lONfhI214E3/AYCQ
-	k3u0bgsQG/JmCpNmmxxj+u+BUkLGCa3twkDpsBULLo/60bwK41QKoe3PaFUXIPFjMtpNqC
-	7diNoYXUC15UaPm4iYL2E0DtDK5gMxY=
+	bh=AN9Hp5m+Evt+DRSV1Aus5kK2kbtLuvf+DHIfAhObYiY=;
+	b=NyKGT6MotVoM/EwTBc/IjyIYA0VSelr/IcpYMlmSJOAtulZ8n/7KTNP7dPC0QBs10egMNf
+	pfWlbqnS4aDcRYOqvU1dWYHDbwxGcE++RtroPVEdCYeW9qM+fhEnjGYINze0JfkJm4Fis0
+	G+9BLou+SyIn7KpZl1zR3xOENDY+qYs=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="aawPy7/r";
-	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Lczszi1y;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 169DD61401;
+	by sea.source.kernel.org (Postfix) with ESMTP id 04C8A4030F;
+	Wed, 23 Dec 2026 02:53:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44DA01F000D9;
 	Wed, 23 Dec 2026 02:52:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DECCB1F000D9;
-	Wed, 23 Dec 2026 02:52:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797994378;
-	bh=qGCjSGdBk4Si9cKPIpl9zBzY9MQp8Ka75DowvKnyRds=;
+	s=k20260515; t=1797994379;
+	bh=AN9Hp5m+Evt+DRSV1Aus5kK2kbtLuvf+DHIfAhObYiY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aawPy7/rETYXgJ6caBBgLiFG7eDR0/GgDRV+TA2MyJ7qyZR8wBunxMKK+yy01iHLi
-	 BPmqT6GG4OwCw7oGLwPwE7K/I6978Qt5XzYdjvcuVnFvIke3u9XJCqHJFV9xMCGFtt
-	 xhNTwdd+7ncJdqwjoQ9DCFLdLTvzT1z/D5QgyRCBMi59J2HyGkNV3KtQUJaWHvkN2s
-	 0vurrGn8/PrfDjUgCgQHjs76TOVXDBnFc6Y1se6L/ji3T6hbvQuaZd4AMi4OmtP6ac
-	 bpu3ptZUCs2HoFxAINSt+vpkbtY3epe6Hqu1tPR9vDTI9vLsZZ9Y+aZkbRuk8pjQpb
-	 AYJ8QreAgpFqA==
-Message-ID: <sashiko-outbox-285299@kernel.org>
+	b=Lczszi1yXa+2kre339l2bBCP2fWqttUHyvLxpfS8l4f+iqE/O3DJEdxs8DX0CfIV4
+	 t/f0dJSohymr1wGeVz9rRjf9iw9RrhcyqVQ3g+jSA6/OEn2y81wxChEn4wCRscTtoy
+	 nFvxGf0JAyuORaQvnAvjGkdBl0I65JYg8lpgT7bsTPXLauMLexhjcqZHHpY5hogCZJ
+	 jgmp/DRdfT6B1/52CTrs2kOOfIoblAjCNaBUR2G4zU4VC/q/QUK/avZTP1/9F3Cq73
+	 iANXVqDnNwPIzKP8/JzbzzL98OmzBviDVSgcuFg9MfMR0W5DT/J9kZmMbyC3rsEDDA
+	 gPy4NDiASwatg==
+Message-ID: <sashiko-outbox-285300@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 09/15] mm/swap: change back to use each swap device's
- percpu cluster
+Subject: Re: [PATCH v6 10/15] mm/swap: avoid direct reclaim when populating
+ swap cluster metadata
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Lian Wang" <lianux.mm@gmail.com>, linux-mm@kvack.org
 Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Chris Li" <chrisl@kernel.org>, "Nhat
@@ -72,26 +72,26 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Chris Li" <chrisl@kernel.org>,
  Park" <youngjun.park@lge.com>, "Kairui Song" <kasong@tencent.com>, "Jihan
  LIN" <linjh22s@gmail.com>, "Kunwu Chan" <kunwu.chan@linux.dev>, "Kees Cook" <kees@kernel.org>, "Gustavo
  A. R. Silva" <gustavoars@kernel.org>, "Thomas Gleixner" <tglx@kernel.org>
-In-Reply-To: <20261222102026.16f384397572-10-lianux.mm@gmail.com>
+In-Reply-To: <20261222102026.16f384397572-11-lianux.mm@gmail.com>
 References: <20261222102026.16f384397572-1-lianux.mm@gmail.com>
- <20261222102026.16f384397572-10-lianux.mm@gmail.com>
+ <20261222102026.16f384397572-11-lianux.mm@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 02:52:57 +0000
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 7A88B180017
+Date: Wed, 23 Dec 2026 02:52:58 +0000
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: wzpq46rmo8cf48r4zdd7basw8hpdkew6
+X-Rspamd-Queue-Id: C832540008
+X-Stat-Signature: 8fs7ndexecji8fysd99p1dq3kxm8bsw1
 X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797994379-511213
-X-HE-Meta: U2FsdGVkX1+L28EGWuR8GjXiXZbWQhKNxTDLzyQoTjKPSxpFbRpOqdulfMpxpx2FgUBuBVqpFMVQD7ODndeodnrfwWhAMzg49IfJAHC++MMnFBUMBM4M/NFoc6xoRksnXAwHa/Of1ANx60KlVSPsX26+I9oNL1ivpd4S0cv1fZCCFyue8SwSXjGdGuD3Vt2n6E5oumJ6bJJd4n9ZHN537qRdRv6L17pFhico7oAIGUeBiX5Qqm2tb1cWjoe37oL5zf9gZz2aRz232E9ckGx8OYJJUGX8gNWglJTF+w6Nmm1+4GJJqKXKZROkCWWvsC7ot5URF8zXf4NWh+QDkncJ7uXFENBjTO9DuFuxA+EmJlhx9OUpIo/u3zulQa0UgKS4Dw8NanKswrVcH0kp/MgL4Ky9LOyDNAMwnYyu4BlxMyQwFOVK/EfMAQ7Er9Gw608v6KFbmh2zNnCkfrnQ6SvlRob+f/kZGWyVMsvEJ4OwSmqpMqRwknyaRuAc0ZLKMXsnqw6XAyc4PyneL6ZOh4+NletG2N2nCdyP5yeyBUVHwfV+eL1aI6zXmM5RsnTLghTTsR7o6xaLiFYYfMS2hp2jCrXJvkyof64weWzDhk1UeNj66kPJ7oYEYUQkhs/LYdPcXfla2F0oy5EYmseZ/nx9ccBQmWa9h5hu3ATDQPJ1Juonl611/vAHG9YjPLtHELl3QUkm3bZ+Bte74Iht6nzdiZZjzzA0gLWsphiu1HukPQdvu/gfpbouhovIewEwKnDJ1lA21dJzE+8HHV+nV03Fa54eCUX9Brz7Lg3E6IIP7aFDdm/k5N4AphRWGkXVK7JVWzF9zu70ihnbHSTIfuDj5G719FMm7Xov5pFUda5lFYo1oRNLt/M0W/AY9D2jHD0eqexgLYfQaYmR601a+qk7Zqe5fBWrKwpXE9EbHBObOroVi1H7FqyLGKLSzw42jamTZcX1ilw5+wlXlGkKDB4
- 5Q4zNNqC
- inFFWSZd6okkLYs6k0pFmIKyJ/q98W7bg1UrToKLv7TlaOLxobfj/FLmGsvtCPJhCzd7xU2XYnGTjcvJdfwL9vVUfMzTFLYvL66DUFefIiQeJDbpScv0tx7UO6uNuKZjIGayaYME1pi5yjmJXvvHtHXp/YHiyBVUK+H7PZ+5Pel3kg/yLtPqRi/Z2ylVznYSgbtnQRBJM8J2LpqOOt2m1Rjkd52cxAWGVKu/xdsJS3HiJHcDXUuUkmW+SDXHATbIRPmXQQXyNIVjng45YQsWLLwoW9D9oJzFLblS0Wt1cPvtkJMnT3qdasoJUTKKeKOVt1E4VL6gqrdLtdJ7JogTckDEVuuxKK5CHDu37g76KYLOiNX/q3+RgW97H6indnGbjXcyNGGsI5xKmx0jfz2qGankfNzT+3jqntPcinMDu5Mc5GTZbnjeJybg9Yo1TqYiKxX5WaSeWLnzFrF3QDuSDR4xUD57v8GE2VJPxOv2BSzbC+2xcsTIHJsnJUgcPic4UxrdTtOq8mhykdnGBChVn+5Z5sr8HAuhsDhBn1/yP+nKqTP6xVJEIrc/VdR9Vf/M2pyDM0AG0FCKFhArH9jeOn6uQklDaHoOOTw4aieDV4uIg8dy7EIO54P4rh6aqm0pk9ra+3GCtiQNWBdVv7A0M6/e3IUIeQuh5LOwNdhmJ7w630XV7NRYO+4RmO64+SNSmcHejcHe6nPSE2WVla3kX+m6n16maT4R+NI0gxaXCYjsgd/xrxoDvX7zcgg/FqPACXP4YBGDOJWC4eLDUPaK6gZFyL8Akv/oPv5t8cRtH4xgkHeOkshoo0bm0ZSt0EdwIa6Z5JD5V09L+yBPD2IEl5qrqxQojj4hqsKuwDmTVdoyeEV1DmXKEsdHg7A==
+X-HE-Tag: 1797994380-296726
+X-HE-Meta: U2FsdGVkX1/FLo+WsUYftt4kXvuufSzXkfg9YznEs6dLY2DYZ4DksqapN1yw3yYqNnoYImYIMG/ehS8T2SFXR5Yo53g6mCyMREog863zUD3cvRmJ3qoRx8U7K9ZROFtj9J6VmKRQcz8JJ4H3vp/zpGeQwCrIf2Fh6TR4Nd20p3f7I4NnI1u8hL7YYvtJ0OSe6YN1KkECE4Ym0/5ePGVr3lxtI/j+zNaAcT/cTR2SWOySw7+1rY0OJwhkNC8mvR3p3+GI5DghrNnpjZhL204J9Y0Ub7sAU62cJD+uTM69tGYL8Z94f676TcNu7IK4m/02lxcqAf3qCaBxVfkWUuW49UAOPJ6bBOAbdjnekQPBc/N9nQjP1Pw69ASgZfc8V2wGf1GbVw5Ql955bc4JGXBwF/JLoPnHMo7NB0Q/dcB0oA9V2NBwp8d1IBbilHSrCxUZcH9dX9XuWaDB9kh9KXOMm5ADZYN48UK5RGtONAZJX1vc5U3F7b+IOHMP4olFfXNa5/7X1l1XGwdMO/svAHQwcXkfEE+s7Hwa3o32H6Fga59IN4JXobcsK9EeStt0e7lQQ6lhhcMcGmt2D54CVMd34WSeY0wIjBRQYUO+xlG9OsvXnGHwXIye6aBx54yeh9qcouocIdwyLDqecgSjT8NhQY5bRGss1A+cgnguueGFL+W1qHguQhL+QqF9meM4tZWw/G0zVybJjKUwQx0W0BiHdN3KOjtFOEOaTNrs3j/LTN9Hxi1f2VgQnQTx+qdv7D54Emp7cfv5/2AgsZyWouVn6/RuOsx1IIKUgeh3Q3Kr0Nh4R1nHHjDEOWj+dwI2fuDx6dxp2HBB06V7libEmzUpglxff8CmY1i9Yl0oT7UTHO6wZhYxhXgDr97ezpkjSuiEVpd53qI1ZaCVoOeLKau9XEPbHiLXKBOhtKo0asQ3PWZw11r9g80GGva2l6M5F2Gm+KSy9pA2htQ/yqh6r5v
+ k/NDkbCe
+ nu6lRDFOMEeoIhz17q2bUwFGORCjiX9eBy0BheaD+xeCNJmCErxTvp4/tNOT2z011LIeHVAi+Ks4ja/GcS1kBWCwQPtFQN29glTMVB0c0hlgCHqrbWF91fuGmyMMgplGe8bGd2YyF00TOIpVWiyLQ0m8M1NRoH6XPwNcqyW/z1AzwMQ+QDVnswqkFOcbo7QGkY91d1roWP2n6cZ5u901z1gG+6e7uxQdab262z+HUQWmKyc9xjyfJIPtL6Eydv1kKQb5TnT3GfmT/6NmHQt4gtcsf1cINj4Um6DnqfQf/ZjNGjPnISWtv4ge54RJ+DGOay/6w0SfDQyY33xENYE+8wm30ZK3abbcNgXWwbQrla4OrtqJlA8tYHcI1lwTA8xDZ4IruTrFwCZDZk5+kGc0KX2cd6G4o76VKueIkMYNUAdUw3Z4PByCriFaBvMoCOyzwMGw+J64JqUAI7kn/81nXwcfziIRrV74s1i2+wS/Yov0ijKgFw4f9OgnPQs3bHb4kAU/4XiXi5oHlm/snJsxnTPAJSMjKn3di/f070FNQ6wC1yXfSom+//iFjesKchAgCWIw6i5oWWCv6+rz8Xyj9c6NrTiOkvs3JSE7xJkxq3/DA16uyAN6wNanqDQ2Mv+quhee+b16fehmPVOS975kzA0p2N1AVEOf3M5vrbo+SJaOScX4o+B4gtfkg3DMsSl7Qh31AEwD4UjlPFZWs9C8RzZ8WZPnGXeU22pQ/gXWdeSTec8n6F24GaVBbgLprvnSKK0NmtRwlrO9DXnG2FoL6tDfkqljS88PTiOBWIl8ys0k8RpqakPr50TB8I94ykknYkpGo1j3vxR0y00m7jOwgwveKCkm7IFg8U6bT
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,51 +100,108 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm/swap: false sharing between inuse_pages and percpu_cluster
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm/swap: redundant lock-drop retry in swap_cluster_populate()
+- [Medium] mm/swap: clearing __GFP_DIRECT_RECLAIM regresses hibernation
+  swsusp_write()
 --
 
-commit e141f216fb8954e01546d0a5d0e9d01191807a9b
-Author: Youngjun Park <youngjun.park@lge.com>
+commit 2177c7346e7363f343c62c3110b6d79718325fcd
+Author: Lian Wang <lianux.mm@gmail.com>
 
-mm/swap: change back to use each swap device's percpu cluster
+mm/swap: avoid direct reclaim when populating swap cluster metadata
 
-This commit reverts commit 1b7e90020eb7 ("mm, swap: use percpu cluster as
-allocation fast path"), replacing the global per-CPU swap cluster cache with
-per-device percpu_cluster fields in struct swap_info_struct.
+This commit clears __GFP_DIRECT_RECLAIM from the fallback allocation in
+swap_cluster_populate() so populating swap cluster metadata does not
+reenter swap allocation through direct reclaim.
 
-> diff --git a/include/linux/swap.h b/include/linux/swap.h
-> index 2aa48afa5ae3a..d1dd28a843417 100644
-> --- a/include/linux/swap.h
-> +++ b/include/linux/swap.h
+> diff --git a/mm/swapfile.c b/mm/swapfile.c
+> index 4eb0adc6522e6..ea378222cc11d 100644
+> --- a/mm/swapfile.c
+> +++ b/mm/swapfile.c
+> @@ -589,13 +589,15 @@ static void swap_cluster_assert_empty(struct swap_c=
+luster_info *ci,
+>  }
+> =20
+>  /*
+> - * Allocate swap table for one cluster. Attempt an atomic allocation fir=
+st,
+> - * then fallback to sleeping allocation.
+> + * Allocate swap table for one cluster. Attempt allocation under the loc=
+ks
+> + * first, then retry with the locks dropped without entering direct recl=
+aim.
+>   */
+>  static struct swap_cluster_info *
+>  swap_cluster_populate(struct swap_info_struct *si,
+>  			 struct swap_cluster_info *ci)
+>  {
+> +	const gfp_t gfp =3D (GFP_KERNEL | __GFP_HIGH | __GFP_NOMEMALLOC) &
+> +		~__GFP_DIRECT_RECLAIM;
+>  	int ret;
+
+[Severity: Medium]
+Can clearing __GFP_DIRECT_RECLAIM unconditionally regress hibernation image
+writeout in swsusp_write()?
+
+During hibernation_snapshot(), kswapd is frozen and pm_restrict_gfp_mask()
+clears only __GFP_IO | __GFP_FS so swsusp_write() can still do non-IO direct
+reclaim.  swap_write_page() calls alloc_swapdev_block() before draining
+in-flight bounce pages with hib_wait_io() and without PF_MEMALLOC.
+
+With __GFP_DIRECT_RECLAIM cleared, __alloc_pages_slowpath() wakes the frozen
+kswapd and fails immediately, aborting hibernation with -ENOSPC when clean
+reclaimable memory is available.  Using GFP_NOIO (or keeping direct reclaim
+for hibernation) avoids recursive swap allocation without this regression.
 
 [ ... ]
 
-> @@ -263,8 +270,8 @@ struct swap_info_struct {
->  					/* list of cluster that are fragmented or contented */
->  	unsigned int pages;		/* total of usable pages of swap */
->  	atomic_long_t inuse_pages;	/* number of those currently in use */
-> +	struct percpu_cluster	__percpu *percpu_cluster; /* per cpu's swap locat=
-ion */
+> @@ -613,9 +615,11 @@ swap_cluster_populate(struct swap_info_struct *si,
+>  		return ci;
+> =20
+>  	/*
+> -	 * Try a sleep allocation. Each isolated free cluster may cause
+> -	 * a sleep allocation, but there is a limited number of them, so
+> -	 * the potential recursive allocation is limited.
+> +	 * Drop the device and cluster locks before retrying. Metadata allocati=
+on
+> +	 * must not recurse into swap allocation through direct reclaim: callers
+> +	 * can retain outer synchronization across cluster population. Restrict
+> +	 * this request instead of granting the task PF_MEMALLOC, which could
+> +	 * give allocator hooks and failure cleanup reserve access.
+>  	 */
+>  	spin_unlock(&ci->lock);
+>  	if (si->flags & SWP_SOLIDSTATE)
+> @@ -623,8 +627,7 @@ swap_cluster_populate(struct swap_info_struct *si,
+>  	else
+>  		spin_unlock(&si->global_cluster->lock);
+> =20
+> -	ret =3D swap_cluster_alloc_table(si, ci, __GFP_HIGH | __GFP_NOMEMALLOC |
+> -					     GFP_KERNEL, false);
+> +	ret =3D swap_cluster_alloc_table(si, ci, gfp, false);
 
 [Severity: Medium]
-Does placing percpu_cluster right after inuse_pages introduce false sharing
-on the solid-state swap allocation path?
+Does dropping the cluster and device locks to retry swap_cluster_alloc_tabl=
+e()
+still serve any purpose once __GFP_DIRECT_RECLAIM is cleared?
 
-inuse_pages is atomically updated across all CPUs on every swap allocation
-in swap_device_inuse_add() and every free in swap_device_inuse_sub(), and
-percpu_cluster shares the same 64-byte cacheline.
+Masking ~__GFP_DIRECT_RECLAIM from GFP_KERNEL | __GFP_HIGH | __GFP_NOMEMALL=
+OC
+produces GFP_ATOMIC | __GFP_NOMEMALLOC with inert __GFP_IO | __GFP_FS bits.
+Because both attempts set __GFP_NOMEMALLOC, they share the same watermark
+budget, and waking kswapd is already safe under the locks.
 
-As a result, reads of si->percpu_cluster in cluster_alloc_swap_entry() and
-alloc_swap_scan_cluster() hit avoidable cacheline invalidations under
-concurrent multi-CPU swap workloads, including on failed allocations that
-do not touch inuse_pages.
+Dropping the locks under pressure allows CPU migration and reopens the
+CLUSTER_FLAG_NONE race window.  A second partial failure also queues another
+call_rcu() deferral of an order-0 swap_table folio and triggers warn_alloc()
+since __GFP_NOWARN is omitted.
 
-Moving percpu_cluster next to read-mostly fields such as flags or
-cluster_info would avoid this false sharing.
+If direct reclaim is not wanted, a single locked allocation with
+GFP_ATOMIC | __GFP_NOMEMALLOC | __GFP_NOWARN avoids the lock churn and dead
+flags.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222102026.16f3=
-84397572-1-lianux.mm@gmail.com?part=3D9
+84397572-1-lianux.mm@gmail.com?part=3D10
 
