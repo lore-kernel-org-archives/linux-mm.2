@@ -1,98 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B5A2D606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 12:12:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 30C5A606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 12:20:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsZWYpdr
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Y7nbJHO2
 Received: by kanga.kvack.org (Postfix)
-	id 8EEAC6B05B4; Wed, 23 Dec 2026 07:12:12 -0500 (EST)
+	id EF4D76B00EF; Wed, 23 Dec 2026 07:20:10 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 878816B05B5; Wed, 23 Dec 2026 07:12:12 -0500 (EST)
+	id EA53D6B05B0; Wed, 23 Dec 2026 07:20:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7196E6B05B6; Wed, 23 Dec 2026 07:12:12 -0500 (EST)
+	id DBAF56B05B3; Wed, 23 Dec 2026 07:20:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id CE5EC6B05B4
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 07:12:11 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 5C9DA1C577E
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 12:12:11 +0000 (UTC)
-X-FDA: 85575134862.30.F65E451
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 9F736A0010
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 12:12:09 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RsZWYpdr;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id A74C66B00EF
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 07:20:10 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id B11111206D1
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 12:20:09 +0000 (UTC)
+X-FDA: 85575154938.18.A43189B
+Received: from mta0.migadu.com (out-117.mta0.migadu.com [91.218.175.117])
+	by imf16.hostedemail.com (Postfix) with ESMTP id E0E64180017
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 12:20:06 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Y7nbJHO2;
+	spf=pass (imf16.hostedemail.com: domain of usama.arif@linux.dev designates 91.218.175.117 as permitted sender) smtp.mailfrom=usama.arif@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798027929;
-	b=sZUbqZDIzuVXgei2sPyEn8GnWO9ZmT643yUmrYvYT5fzfiKOWMq3vZK1c6LZ+gJS0caL3o
-	1vUD3XAQC98w/M5hzQncS+ctrfK/0H/bjH5WD+V/BoTeXWa/ZNSzmWkwuOVmb9Ti5dO2GI
-	Px+L4ygg58qNFVuDMryRq5Sje720y18=
+	t=1798028407;
+	b=h7S1xz990s2ic5ETOSe8h5iPkolx07JiOitCeLXaDajTYV/LD94ffr/EIEuBjzbOIAyjNR
+	GUtF0QhXiW3zwaxNB6ShZ+tplakULn8Ani0M1aKtlF99v0Z/Mz+2p7MHYsSI7kSiAE9Cyk
+	ahk94EsKc7kLCafh0EnuP2WPMG+9dAU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798027929;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798028407;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=eSIqkY8ZcWWAXIn3u6RFObrnrO+N6f6829UsR/cB/xU=;
-	b=1hJP6gOFMd/Z+w9qa1C5uVl3o58134KKePU9/ODisZ87lScINeptPN+yvLOMW+HuXzO8FF
-	p3jjzgeek03e7rIuVUWCzaL5NazkCguCgYAklKBoGIUAOBm+2qOMaCnM8kh5mHfKujejRt
-	w6WWcEk3k8T8fYzfHtDRbBq2OoBfnEk=
+	bh=KMaHC8bMLkJtM09p53zr/0G7rniztsu6fZ3Du4w+ASM=;
+	b=l/G1vTkSKpa9a2Axk1BDw/F+o6gWFYqlsLye4vYetXZttUvRefS6Pr2B0hzrclNN01xegM
+	RLVApRhgv+MFDGjhWl07ZrpX4B2ZhHBaoDGnyKnqAATZ6u98k2tykETC4/DakEwOYsJoez
+	2RTVkeh0QDTeAuFamqoBz1G7AOYlgAI=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RsZWYpdr;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EED5741FDF;
-	Wed, 23 Dec 2026 12:12:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34E0C1F000D9;
-	Wed, 23 Dec 2026 12:12:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798027928;
-	bh=eSIqkY8ZcWWAXIn3u6RFObrnrO+N6f6829UsR/cB/xU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RsZWYpdrhERkBxT4Ij4FPtKilxw90nP+5RbqXuNKL1jI4HhYJnI9Ml3d2w8HxNg5o
-	 M5biCpv7xu2bQed5KIFRrlb+LD6qnTOUAkua7Dxgq+sRA0LrC7gn9WwfX92+FwQoSD
-	 L6u6iUQnwL6n7V3xk3DNSGb3U4yhWKjkawtbjmWjob0xB3HmK34+TN4JWIrRxSGQTM
-	 WRZ/dLP6831/pBUWcMqaGSyGsNmfSE4v3p4niBcHn53YdzF8mBYmf4gzZZI3D74MJI
-	 V3lYPH+S16elYHDMNF+7xmLV9msqyb+K/sEfm/4lJw5t8NiChqEUo6/Ek57iBsIRwk
-	 0TPSD8mxuAyPw==
-Message-ID: <sashiko-outbox-286065@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 2/2] mm/swap: skip non-persistent block devices for
- hibernation
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jianyue Wu" <wujianyue000@gmail.com>, "Jens Axboe" <axboe@kernel.dk>, "Minchan
- Kim" <minchan@kernel.org>, "Sergey Senozhatsky" <senozhatsky@chromium.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Chris Li" <chrisl@kernel.org>, "Kairui
- Song" <kasong@tencent.com>
-Cc: "Nhat Pham" <nphamcs@gmail.com>, "Baoquan He" <baoquan.he@linux.dev>, "Barry
- Song" <baohua@kernel.org>, "Youngjun Park" <youngjun.park@lge.com>, "Rafael
- J. Wysocki" <rafael@kernel.org>, "Pavel Machek" <pavel@kernel.org>, linux-mm@kvack.org
-In-Reply-To: <20261222121146.209419-3-wujianyue000@gmail.com>
-References: <20261222121146.209419-1-wujianyue000@gmail.com>
- <20261222121146.209419-3-wujianyue000@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf16.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Y7nbJHO2;
+	spf=pass (imf16.hostedemail.com: domain of usama.arif@linux.dev designates 91.218.175.117 as permitted sender) smtp.mailfrom=usama.arif@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=UNMZTK3ZBEA00vl7Vba7H5ws5h8+YCwOuiwtPemeA6s=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798028403; v=1; x=1798633203;
+ b=Y7nbJHO2lTQARhTQrsNj0RXMft+5McFLuJK19/vkHGcl17w0uQ+ESsY17134kBRqV9K8vwZE
+ 1GgdeC6ugAe597h5tXhjT3iyVQLR4Hg3+nrqM2GOtuelTOt5QuWa1Zyq7useRnbHxb13zt6bpTe
+ 777xd1RZ0vaSVz3SwHHdvYUU=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 3d42c4728f10f7cd;
+	Wed, 23 Dec 2026 12:20:02 +0000
+X-Mizu-Trace-ID: 3d42c4728f10f7cd
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <2660ea7a-0f40-439e-bf38-14db34dbfb42@linux.dev>
+Date: Wed, 23 Dec 2026 12:19:56 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 12:12:07 +0000
-X-Stat-Signature: iz88nb8si7kc5uoq8giwpkbcf1y3cu7u
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] mm, swap: prefer nonfull clusters when zswap is
+ enabled
+To: Kairui Song <ryncsn@gmail.com>
+Cc: Yosry Ahmed <yosry@kernel.org>, Andrew Morton
+ <akpm@linux-foundation.org>, chrisl@kernel.org, shikemeng@huaweicloud.com,
+ nphamcs@gmail.com, baoquan.he@linux.dev, baohua@kernel.org,
+ youngjun.park@lge.com, alex@ghiti.fr, hannes@cmpxchg.org,
+ chengming.zhou@linux.dev, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+References: <20261217141511.3973653-1-usama.arif@linux.dev>
+ <CAO9r8zOE0BgzA049Rq+QQibvxmyrhaRPqbd6U+1Ae4W2hH-uHw@mail.gmail.com>
+ <e897bb93-3cdd-44a3-b4b5-a9be122b47e0@linux.dev>
+ <CAO9r8zMa_GvsSAN=3_4RNt_FAnDLAbmYiAEkmf-Z2FnNj-XwCQ@mail.gmail.com>
+ <e5cf78c9-35df-431a-82e4-bc06340d153e@linux.dev>
+ <CAO9r8zP6ibRdzndW5HFm+i48Jekskh8rcQ1aDMG+J9bqQXTNRw@mail.gmail.com>
+ <347652fc-1c80-46a3-b9b3-06e98a2bd865@linux.dev>
+ <CAMgjq7CBsA5U7tvnpNHwa+FAjiDTQY7mtuigACsgdKW9wPzoag@mail.gmail.com>
+Content-Language: en-US
+From: Usama Arif <usama.arif@linux.dev>
+In-Reply-To: <CAMgjq7CBsA5U7tvnpNHwa+FAjiDTQY7mtuigACsgdKW9wPzoag@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: E0E64180017
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9F736A0010
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798027929-715150
-X-HE-Meta: U2FsdGVkX1+nnUGnoJgL7nh4ZjxrvO61hRxHVlNDyjCTFD1EhEb4CVPQydYVbf5lRgKX7lfkkovSp9S+jyK70yBuMQPgbHMMV5Ajc7yUlH4ipb6d/UcJ4CErD1Zo1WwqmEsmhJAPCS3RiEmrBpLgaA1Fa8PT4rMUQ9zBmuT65AvwRpPEzNNxb7ITZAw2dXzYGLMJ+3HJKneSlG2+1fnKymAtgqVNH4OWH9okFdnfD5ktJlx7/8PHeP7pHJ1ri69nXzdZEhUeNPuleUOtw07cZ8+5V+xB10KL1aDVPlWey+FXbnIGipnA9oh0o1EO0SIT6y2iLa/BxwEaYy6Og64rHwmWSYWJYsZ2BZDulnxE6Ua+iyDys0/0vWQrU2TyIkC4+CG7JSQPlxo3HozapXHOjJvral+LSpwjJbdkA7Nt+GGx/MJHWIPvftK2GiFDUdr0KkwtuVvddQ/aIZn/8VOv/TC0CUAOET/nUhB+xpnUWnFke1UzOS1k+usixSFyOWRUTaJyel4/ie4EsB7Bp6YCp2z+L+tWki8lM6XYvfJd5CvcwKsFvqrEUFSLj7GG1N0aYMFTHAk5VHynk8Ss/im0USqSzJfOyi3TNsnpBQL9w7QZRAf8e0eRUcTX4ZBNq/0WdCPc6g144F3+MqoZB1avmvouqW7ETru4j3vrYwSDtITkqS5WJJ9SYxYZ1uErTZO723mVPXzvvRWf98vXzfPgFyMX/5xRZ60Ti8vv4BkE6QB2PkzarX1cuYYfEb50pElVfnbt68XymNpNWbht1TsBaW77r8OI9gUnuAKp7U03H9M2lWx1/05aJhHpqypWiOJQ+fUKUy0CcfFqYoAsX1vJUNpxbLL1kf0CZmSSsu3zwhub4OFmB8TDOxVmuoB+adLmXEZViSCJjX8LfLmrSD2Ii7YZBCZ47VIkR9cG5uWscd7xLtNS29bEzezzlF7Un488SeUJiBKoN/ZJq3xYMTU
- CMuafeqc
- g2IhfVpHxP/J1T0yM893zV5COCoMJeg7yO348GtfZeOrXJseZYIje3LQ6h1Aw2Ki3b2Zfcq0Nk6XqOyPpI7azwwdP7KbZZPxx5aSpAGgojecxYmOkflGxfKS2DnqaVVZZOyPrMcyXyygUGBNuB8hOUSBxkIc0Oh6r3jyUNYczTKAmx1vrqEsQsWRvP9vwl2isoYEIEv50VQeZwTt28dZAaTBunzGHIPuuefD4hvZf0o3Y8/bfH8vM0Qo8ib+cQf0UACpbEMiw3gorzBwO8ez7y8VOq4e3+BtvOP4Y/1leEVb+XQXs3vWhQrKHZxVEPot+Nl0ooWOZ779n0OslqbyDm0ZOacP7DdhdX5cIL4cM3w953nDUbqXRM4p+x1aGxv6sv7cEnEjDhgc9sxRrQHNXhiqPxjEKcL58BKpsWPd/ELiCaRuMuFwj6zZDvnJyaqZrIizNq0WYtYXstI6RDg2JnziUH0D7G8FjSo8UUl2kd0d2kGvPz19HTZnxxENeb0vHJE+snwDsKe8IUqxhnu2ctMmSJ66gPwpWQEK9D4p0K2fHXULIvtnCWYic4JF2EP4ppXWPznJZC/QAlIFaJ1eUwa0luUVt3JdKL9nzTbSAvGhvJx05TeZLm+l3pwr0wZpBIRm60YDI93Em7UUdgm1tQA6RsSM04hbPA//ceA4WItWpDAkuv0NO+VShg28lElDH114wwj/LSl+O5ZtD5o6fHDfoNAwj2NSVWSkaeMuOScc1mG0VUOk7CDf5lFV0jMdMjtbFh26ZJ0A5WbSylYZUHfIQwg==
+X-Stat-Signature: 1df6u5tgh4534jpdpjyaxa6mmn9mz7yi
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1798028406-573273
+X-HE-Meta: U2FsdGVkX19/CueriNI2eGjq1LZOD70wHPu+0/ZPCBGCXvn7q4QWtV5ReaIx9efzWB2vTz3SPMxKIU1r6DzrtjPFLTECX0Dk0/2mkuEaptS52/NQR3fgcvP5FZK1Oiqz/tS7ncXjO1QZgHMUyu2O0HQyNzIghIyGAgPw9NJyVniYKpLojJQIFjDzR9tDyBQ5q0DG8EQ9pFrWIop3v/rzRteY+2LuW3x1l/aFwo0qJGNHq68rcLqvacHmnOObrZiXs60+SrC21L9WpN+uFEmF6+8phWeDiFx5ivVOvJHPXyR9qXrvN7cKvgYGUnR0LMtmxSObIxdJeSe/1h54c6Sm3Y9yegJaeN6oloq1NKljvwzoSyH4Rf5J8eW71jaDq+VQB9HO7TS36LgrsIobzFp4NY2SwyNMRlmTlPu8U363tdwt8ToTHzWrQpK1O/qs5tya2ngN5BoAuK7jsX4jhHTf2QpF69SHvp0u5ntvc/BeOtVreAW8PPMXp4P/1lH8oBa+CfxeIwr3OQ8PYy5RJCZB9qz8qcSFCTGQmGH7pIs+EyqalL5zyUEDFnF+rwW68YeXuRpEpL1xCDQcQd1SVzkeNQlyosMbaFR8AdTMvjC3LGcaBzWDFSaa80Cxejgr6Xm8xhV8B4PvLMhV61/ZvpQUY3Jq2Ougf0SvH+gHKnf8Wu4h5zDiloTWdGjlnFrVd1lV2B3Vs72FmDFpgf8UCm+vcNQYwUu/VydlxLe9F2XDk+o1TOwSXGYXy8FBdv+id7UgOxZ7jtB+Hd+3uDTdxfL4OB6KjhwhZHVrQHn3qWSTcGl8EJghxN3g1VXrNg1HVXPiGr3KqMA/LrOKtIdDsqx0NrPwC/e4zjup5u4buuCQevn+j94gl1fr7VPGGizBaJqNxJv5xPPbv7p1E/6GQVRaxmIjZOqDWPoKMZ5wGtiPFQGTCzcncmade0BbRyifXRz3JLTXqB6fiDisGB7ioUK
+ HO2Pdyju
+ UUhO6WKOf0iLnRFQJ0YSxFtAyUq3Q6wNxjw1Y5f+d27l+38ZhNknubDG8nF8JoP3Ncu877U4dJkYNjUrg5okfo+kOjyxUrocpnCUKVUZqofJkNAfuaGzYe9B2HTeuTx+ISSRzoulWOL6v2pJpjm8oQIwha1u92lkVO2FZualnDX/+xCERL+8YpFpAO2Jt6zdu1y//w8eAn5x+URObPMhP7bCbPQlTJwHlFiDsOlSPyf/XIzuIfjYGqvA2SrGlAoY9eA1+cmu2ajz/FSTCMfFSzdtbIqCj5Fa67yXkC11vqEnzIX6ws5BgZvjYBokBa5sgl+uh+8UvalWLK/s116mvkMs7RqmM51H3byqmkk6Di/kW1j0nWCVSlGjkS7sbHCZwrmGSfev7g42dlMLUo3EY3R0B3Fd5LqZMUUA8Bi1RGOszKKR8p1jk6l/5EXkH9CKvCsdj6HwAYWLdO5NNjo4z5URWiS+C7ZoOOLFLjmp5jg2eyJcSbrY47hMJ5gvd5OQboxvmk+7HFSEc1GY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,59 +105,101 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] mm/swap: inverted sis->bdev NULL check falls through to NULL
-  dereference
---
 
-commit 928e63a861a373ca8edb4d6586e4580d6e1fdbd5
-Author: Jianyue Wu <wujianyue000@gmail.com>
 
-mm/swap: skip non-persistent block devices for hibernation
+On 22/12/2026 10:07, Kairui Song wrote:
+> On Wed, Dec 23, 2026 at 1:49 AM Usama Arif <usama.arif@linux.dev> wrote:
+>> On 18/12/2026 07:56, Yosry Ahmed wrote:
+>>>>>>> zswap_pool_reached_full is transient, unlike the rest of the items we
+>>>>>>> check here. It could be a sign that zswap is heavily used, and even if
+>>>>>>> it goes below the limit it may hit it again soon, but it's all very
+>>>>>>> hand wavy tbh.
+>>>>>>>
+>>>>>>
+>>>>>> It's transient, but while it's set zswap_store() rejects every folio
+>>>>>> until usage drops to the accept threshold, so those folios go to the
+>>>>>> device at swapout, and shrink_worker writes back stored entries at the
+>>>>>> same time. The flag can stay set after usage drops, but only until the
+>>>>>> next store rechecks it. In a VM with the pool always full, a cgroup
+>>>>>> writing 192M to swap needed 244 write requests with free-first and
+>>>>>> 19,623 without this check. With a small pool that fills and drains,
+>>>>>> the check removed a third to a half of the extra requests.
+>>>>>
+>>>>> But do we often hit the pool limit in practice? I wonder if we should
+>>>>> just only check the shrinker.
+>>>>>
+>>>>
+>>>> Not often: on a given day about 0.4% of our zswap hosts hit it. But
+>>>> the ones that do usually hit it thousands of times a day, across a mix
+>>>> of workloads, and about half of their device swap writes happen while
+>>>> the pool is full. They run with the shrinker off, so a shrinker-only
+>>>> check would put those writes in nonfull clusters, which is what
+>>>> 2ec6ad932675 avoids. That's the 244 vs 19,623 write requests case from
+>>>> my last mail, so I'd rather keep it, but I can drop it if you feel
+>>>> strongly.
+>>>
+>>> Yeah let's keep it if we have data to back it up. I thought you just
+>>> included that check for completeness.
+>>>
+>>>>>>> I am generally not a big fan of this heuristic, but IIUC this is just
+>>>>>>> temporary until vswap lands, so it's probably fine, as long as we come
+>>>>>>> up with something reasonable and not too tailed for a specific
+>>>>>>> situation.
+>>>>>>
+>>>>>> Yes, it's meant to hold until vswap. Once that lands, we won't need
+>>>>>> this.
+>>>>>>
+>>>>>> Until then, hosts that only use zswap regress memory usage as soon as
+>>>>>> they pick up 2ec6ad932675, for e.g. upgrading to 7.4 will result in
+>>>>>> increased memory usage of ~180M without this patch within 2 hours
+>>>>>> of running one of Meta's big workloads.
+>>>>>
+>>>>> I was gonna say let's revert 2ec6ad932675 instead, but apparently that
+>>>>> fixes a regression from 9a42aed48421, so we'd need to revert both. Not
+>>>>> sure how people would feel about that.
+>>>>
+>>>> Yes, as Alex said, reverting both wouldn't help zswap: before 9a42aed48421
+>>>> every device was free-first, which is what 2ec6ad932675 gives non-synchronous
+>>>> devices now, and it would bring back the zram mTHP swapout fallbacks
+>>>> that 9a42aed48421 reduced. Reverting only 2ec6ad932675 brings back
+>>>> Alexandre's regression for disk swap. zswap needs nonfull-first for
+>>>> the folios it keeps, on a device that stays free-first for the ones it
+>>>> writes.
+>>>
+>>> Yeah, it seems like we are stuck between a rock and a hard place, and
+>>> the heuristic is probably the easiest way out of it. So I am not
+>>> objecting to that.
+>>>
+>>> I am curious though, when did all of this start? The swap table
+>>> rework? Or were we always doing something similar and it's just that
+>>> new workloads started hitting that problem?
+>>
+>> The swap table rework. Before 6.18, swap_map and the swap cgroup array
+>> were allocated for the whole device at swapon, so slot placement
+>> didn't matter. Now the tables are per cluster and freed only when the
+>> cluster is empty, so spreading slots costs memory: a fully populated
+>> 256G swapfile needs 640M of tables, against 192M for the old arrays.
+>>
+>> 9a42aed48421 made allocation nonfull-first in the same release, so
+>> free-first and per-cluster tables didn't meet until 2ec6ad932675.
+> 
+> Hmm so if we shrink the metadata down to ~1 byte per slot then we are
+> also good? 
 
-This commit skips swap areas backed by bdev_non_persistent() block devices
-in __find_hibernation_swap_type() and find_first_swap() so hibernation does
-not select RAM-backed swap devices such as zram or brd.
+It would take care of most of it. In the 2-hour replay from the commit
+message, free-first's extra ~180M was ~100M of swap and memcg tables
+and up to ~80M of zswap xarray nodes. At ~1 byte per slot the table
+part would drop to ~10M, but the xarray still needs a node for every
+64-slot range with an entry, so spreading would keep costing zswap
+until vswap.
 
-> diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index 29a53951b6283..0cf40c6bae934 100644
-> --- a/mm/swapfile.c
-> +++ b/mm/swapfile.c
-> @@ -2300,7 +2300,8 @@ static int __find_hibernation_swap_type(dev_t devic=
-e, sector_t offset)
->  	for (type =3D 0; type < nr_swapfiles; type++) {
->  		struct swap_info_struct *sis =3D swap_info[type];
-> =20
-> -		if (!(sis->flags & SWP_WRITEOK))
-> +		if (!(sis->flags & SWP_WRITEOK) ||
-> +		    (sis->bdev && bdev_non_persistent(sis->bdev)))
->  			continue;
-> =20
->  		if (device =3D=3D sis->bdev->bd_dev) {
-> @@ -2487,7 +2488,8 @@ int find_first_swap(dev_t *device)
->  	for (type =3D 0; type < nr_swapfiles; type++) {
->  		struct swap_info_struct *sis =3D swap_info[type];
-> =20
-> -		if (!(sis->flags & SWP_WRITEOK))
-> +		if (!(sis->flags & SWP_WRITEOK) ||
-> +		    (sis->bdev && bdev_non_persistent(sis->bdev)))
->  			continue;
->  		*device =3D sis->bdev->bd_dev;
->  		spin_unlock(&swap_lock);
+> I have a series for that (discussed about that many
+> times... plus the recent objcg_map) but considering the load of
+> ongoing works in swap I deferred that swap table shrinking series on
+> propose to avoid more conflict, and pushed on other parts first.
+> 
+> But anyway, having a smarter swap_prefer_free_cluster looks good to me
+> at the moment, we can always simplify it later.
 
-[Severity: High]
-Should both checks use !sis->bdev || bdev_non_persistent(sis->bdev) instead?
-
-Regular swapfiles on blockless filesystems such as NFS have SWP_WRITEOK set
-with sis->bdev =3D=3D NULL (via claim_swapfile() and swap_fs_activate()).
-
-When __find_hibernation_swap_type() or find_first_swap() scans such an entr=
-y,
-the check evaluates to false and falls through to dereference
-sis->bdev->bd_dev, causing a NULL pointer dereference.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222121146.2094=
-19-1-wujianyue000@gmail.com?part=3D2
+Thanks! Agreed, it can go away once the tables shrink and vswap lands.
 
