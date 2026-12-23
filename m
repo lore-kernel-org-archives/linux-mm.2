@@ -1,103 +1,156 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6D7AE606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 12:24:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5C687606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 12:40:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gVoZRGC/
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xz8ZyzuJ
 Received: by kanga.kvack.org (Postfix)
-	id 7FA506B05B4; Wed, 23 Dec 2026 07:24:53 -0500 (EST)
+	id 2514B6B00EF; Wed, 23 Dec 2026 07:40:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7D1666B05B5; Wed, 23 Dec 2026 07:24:53 -0500 (EST)
+	id 1DB896B05B0; Wed, 23 Dec 2026 07:40:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 711656B05B6; Wed, 23 Dec 2026 07:24:53 -0500 (EST)
+	id 07BF16B05B2; Wed, 23 Dec 2026 07:40:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id E0FD26B05B4
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 07:24:52 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 68E89A0712
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 12:24:52 +0000 (UTC)
-X-FDA: 85575166824.07.35E0445
-Received: from mta0.migadu.com (out-189.mta0.migadu.com [91.218.175.189])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 5F801140007
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 12:24:50 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="gVoZRGC/";
-	spf=pass (imf09.hostedemail.com: domain of usama.arif@linux.dev designates 91.218.175.189 as permitted sender) smtp.mailfrom=usama.arif@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798028690;
-	b=kmIhBIAaIrn4+YJiMYIiDHx9MpBFx1ruqJAPRz4v5AAvBrDiXhGdPL7Xh/PruATIJ65U7N
-	ARU4lZ8fwm849esENy9nRwOkSLCsrw4b8ioDV8Zqdid7YqGSQmCjSqAVVBWM4LQ339X6Hc
-	0XudS3vjK20DwcPlZD/9EYe4gBLXPwQ=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798028690;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id C97886B00EF
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 07:40:47 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 4C99B41A13
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 12:40:47 +0000 (UTC)
+X-FDA: 85575206934.08.DE50A0F
+Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 39E2B40007
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 12:40:45 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Xz8ZyzuJ;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf04.hostedemail.com: domain of hanchuanhua802@gmail.com designates 209.85.167.51 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1798029645;
+	b=5hlx2yM2aNm2KNOG29KjGXm5SePaDlPBau0QVI/VkLo79/r1iqvJRntUn0rbRTWBnFnz96
+	1dQS2I56ltlzuFBVsFX+oyRhmMZQ7BtHpL1ALmxg2iphTaGa0WwK5efwVA0e6c4fXl83Ld
+	+Y4M/Vwtbk1g+JuEFjMdbGC4t48oYE0=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1798029645;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=hbfF+HhasksbutFW6PfiYKVsZYZYE1+sJfo8ijlmAe0=;
-	b=Rf/ca/4QVBTBXX3xtcGQPzMajOnkDE+igdKeRDPCSLcrOEK8Ntk2ZItGX5YZiS5zHJ6ZRP
-	/euHveRrU0td4dZWji8DnZOrFg3Fe136w4Cex12YCrdQ0sv4M3jtteyslKPMQruVe514zw
-	wXr1Y9QKs9snPTyGNpDBx6jJ6oyiTDM=
-ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="gVoZRGC/";
-	spf=pass (imf09.hostedemail.com: domain of usama.arif@linux.dev designates 91.218.175.189 as permitted sender) smtp.mailfrom=usama.arif@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=M/PvXfuQERVODYEQCbpvSOP55lKRwa89ckrmUm975xo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798028687; v=1; x=1798633487;
- b=gVoZRGC/TC4mwRKGApnUXGeFUzmnP9qisAdCCoST6pVXCSZnoHHMdTIeec5vCIGe4bBa6Ruj
- Qt22jFQyBWelJ5d+PV5sYCTtj4DFVogTn+BAUfizEOA4bz4EYR6igkmEVbgbPIw0++5MfiTHp1q
- Vv4g1Fp6DOAZ2Vu8COfBFi0E=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 93ee13dd57f32d10;
-	Wed, 23 Dec 2026 12:24:47 +0000
-X-Mizu-Trace-ID: 93ee13dd57f32d10
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <376a6105-9d36-4041-81fb-649b1951e5b0@linux.dev>
-Date: Wed, 23 Dec 2026 12:24:46 +0000
+	bh=VKgxruYOnp9/Ikvy6M24YqMH9EYcjxoP5xX8ZguG700=;
+	b=1rHDxsHa70qBvH5AqFgu7xZCULzOF4kcLjopMTXIMMVKi8yIRDycQQqzqrBpkjwiuImJ9P
+	ZK8CQSk99bKaHllAPNcZ0sY5Pnj9V5vFvdt8KTGtV2P4wLmQV0l6YDNzT4lwNhjLCAhDzm
+	uGcfkyugsnjG9O8EHVvr1jlJbinIz9M=
+ARC-Authentication-Results: i=2;
+	imf04.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Xz8ZyzuJ;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf04.hostedemail.com: domain of hanchuanhua802@gmail.com designates 209.85.167.51 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c53f6d81a6so135694e87.3
+        for <linux-mm@kvack.org>; Wed, 23 Dec 2026 04:40:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798029643; cv=none;
+        d=google.com; s=arc-20260327;
+        b=sXsEKkV25rH2NFyFaxKQ9lVXhglatQ7EGlyIXQelsDrLzLNCk9Tq3tSe9hpxsBvp1g
+         1pCqR6T7ynRk5WDfmmoEBVQw0X0XXPEKZaQ/Yr6f2+KmxwKgijXFmexOJGUpwgHg4wL3
+         gdcdYAaWn2AHyuPQ2adtz0VJ+qqBXbDkuLOgXlwtZ+rA+d2/NFZjlVedSN/1JuXDzk6X
+         bzOwTu1Oy0LfHASlEvKxT745UhExPkcOOxU9LgCFMdOj9DUj0B1F404joTQsLBDCvBcp
+         GE73LzRn2ajDKJdfyUizRpNwzzGiPaz2VryZ9BCoc0BRAxRHvbLqxCcTytxa/Fs/b+oL
+         FWOA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=VKgxruYOnp9/Ikvy6M24YqMH9EYcjxoP5xX8ZguG700=;
+        fh=E8tba4MzHh83JA9TjUHdHtbqIbr8KY0/rumn9rNfdCU=;
+        b=NzDb9JxqR39Ayx6RShtBVZBMkK2AABl3+EOVBuipbm5aR0DlyFuqUevy+4oZAaNfts
+         3YeWwY8HU1qBqqNMVvULuEWlhXA/nHTu9BvDmWFMOg5MOi4uCC1CV8iRvz0hsid9jdnZ
+         eRnaVdVCfj20LGhHw8GxRAapZVlh1Oun3E68s1PJ6YP6GnqW1MypDYdu/EUdPZNqhMht
+         FkseLl1T+le26Y9MJXeMrtYBwlyPCVxmLp3Qj1Zhofo1x21qqYwbLM74rYOp3cNzWUjt
+         sq6TyPn66wOsj6EEiUZaU9DPTrXFIqSN36SUhSKA0HaFkbmlgLAtCjhztjjwZ5gcT4E2
+         TQEA==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798029643; x=1798634443; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VKgxruYOnp9/Ikvy6M24YqMH9EYcjxoP5xX8ZguG700=;
+        b=Xz8ZyzuJAoSYH09/o3tbXhRY3WdQnZW34OCFj/+NYx+wTzjiD5D8WG4pgMev18vj2F
+         FdFtGg/hN3uI+xKtNnd1ul3voZSfY9NqcBkER0rjKc/cbMx5XoRfruf8D7FBZIzWQyrV
+         M09rr6dN8Jbgkjuwr3apQF5RRhYsgo0eerfT1caAtYAT1QpquVNxZ5qbqbkBVdCrNlrK
+         y3Owc8aDy2zXbnUcD8sW5aYr6bIEC/NB7UQ9h0P0m1UoG+6ouYv3dJkFrVOIDpChM4Gq
+         rEwmbdLdp9SXsSdA5gaxUvVRVaYKVIlPcLRdbezuWHhV8VBnmRU28HizZQwHCkIvrpmh
+         wdVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798029643; x=1798634443;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VKgxruYOnp9/Ikvy6M24YqMH9EYcjxoP5xX8ZguG700=;
+        b=KCe02dCLc+dX+7FVwhXXFq1QbZqdXGbRg/stanyD6K1QfU0o3us3k381QYOtCJLB5o
+         3DIG53/I6UzmEWArjhEvMq/iOvkBIMaWaA/m8Hh0YEYJ+vp+cHnAi1m9ei8rYsHA9ZBX
+         pRoNQ8veGZK950Zx0iY5ItzvoW32rf4xIEU1XOQD3TQebBM1RZ2KVHpt4YvHFtOwq4P/
+         tI+mvQuSs1PzO+EOqD82wtQK3s6jKoFdcS9UYs2lTdc4CT0CGYTHbS4YMnvK977RFjxK
+         Qe+rfPHiy5i/WCdGdD5QdyUYq27PbMf5oOLv5rkTo/SkZLuL2f4mPxTz5Uuzo9afYVJz
+         AvZg==
+X-Forwarded-Encrypted: i=1; AL+hErH0o+JcwCsoKP+gN6VRbgpa1rAuOwMWMQ+iezI9dws58L25XSLhGQ8qsBImZQoYUIFXzHsGPxSJ3A==@kvack.org
+X-Gm-Message-State: AB4q+uHjZKoTv3VfPM7F/N7H5jFSnptyPz2AImDazKPAH76yDD+R32Rt
+	bsMLvybiubCy06jLIQ9wFB0S8vFaoiQJnIqUIT4fJ3Tm/ShaVHpCHknJI/umNoCSGAqChkWoEkl
+	oIFqgKoFghN7w6/fvYNO4UUyIdlVC1Qo=
+X-Gm-Gg: AZFdTZenuKGxfzQHe7qJ3GUsTpfIQ6sesOykfz1RbU76hxvN5edMqbfnWBrS1J7Crud
+	G3ZijF4zxlUn6nQzoIvDHsBsODgKYGmJEWK5xv05FuCxmr1WNVuwKIRJ8m/V9qGC7L3QDrGdd6Y
+	sc6Sw4th/zDu2JHyw3fVfrPuMfXu/WvHR571pnQf4udY+NPg7i2HWKYMGQNkf52XvJDRoQLssCo
+	oqFfLAYk+uYhvlKrVug60mZRxJq21l2TSLY7T1hWnxqvItaLsnYYQp1Sk5kNkdNcjan8oroyH47
+	Ih3+SbzeASL94+DgAHlO+jgv713tKxbSb9MWoyDO+3MtTCbs3hC6d43yDKsMS83ZNoPtkvWk48K
+	Kj5Dle0HM2773T7umqaS7RnD1esNkhvb2qzI8/tASEQmy9bPcGOz5XuV+NZ6dLwxmaKFZ7SS93T
+	BKxt3A
+X-Received: by 2002:a05:6512:3d94:b0:5c3:9d9a:1b64 with SMTP id
+ 2adb3069b0e04-5c5a3d2b0b9mr1577661e87.5.1798029643039; Wed, 23 Dec 2026
+ 04:40:43 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] mm, swap: prefer nonfull clusters when zswap is
- enabled
-To: Nhat Pham <nphamcs@gmail.com>, Kairui Song <ryncsn@gmail.com>
-Cc: Yosry Ahmed <yosry@kernel.org>, Andrew Morton
- <akpm@linux-foundation.org>, chrisl@kernel.org, shikemeng@huaweicloud.com,
- baoquan.he@linux.dev, baohua@kernel.org, youngjun.park@lge.com,
- alex@ghiti.fr, hannes@cmpxchg.org, chengming.zhou@linux.dev,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
-References: <20261217141511.3973653-1-usama.arif@linux.dev>
- <CAO9r8zOE0BgzA049Rq+QQibvxmyrhaRPqbd6U+1Ae4W2hH-uHw@mail.gmail.com>
- <e897bb93-3cdd-44a3-b4b5-a9be122b47e0@linux.dev>
- <CAO9r8zMa_GvsSAN=3_4RNt_FAnDLAbmYiAEkmf-Z2FnNj-XwCQ@mail.gmail.com>
- <e5cf78c9-35df-431a-82e4-bc06340d153e@linux.dev>
- <CAO9r8zP6ibRdzndW5HFm+i48Jekskh8rcQ1aDMG+J9bqQXTNRw@mail.gmail.com>
- <347652fc-1c80-46a3-b9b3-06e98a2bd865@linux.dev>
- <CAMgjq7CBsA5U7tvnpNHwa+FAjiDTQY7mtuigACsgdKW9wPzoag@mail.gmail.com>
- <CAKEwX=PhUvwHYv0_Zhy5GWoSgPmKK7cHgTGbYsvHKQFV6NGw7Q@mail.gmail.com>
-Content-Language: en-US
-From: Usama Arif <usama.arif@linux.dev>
-In-Reply-To: <CAKEwX=PhUvwHYv0_Zhy5GWoSgPmKK7cHgTGbYsvHKQFV6NGw7Q@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: k4k7thoq4m3cd71f3eog8e34869pn1ym
+References: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
+ <9afaa6b5-851f-4df9-960c-7499ec84f885@kernel.org> <ayPzHjoPXMe8kEgT@KASONG-MC4>
+ <CAJuCfpHYp0=KYgfjCxKcbMm3S8XWyP_G3sJq=02xEswGSd1b2Q@mail.gmail.com>
+In-Reply-To: <CAJuCfpHYp0=KYgfjCxKcbMm3S8XWyP_G3sJq=02xEswGSd1b2Q@mail.gmail.com>
+From: Chuanhua Han <hanchuanhua802@gmail.com>
+Date: Wed, 23 Dec 2026 20:40:31 +0800
+X-Gm-Features: Aa3M54pImJa-RbY01eXC2EQS07q0a2bFbnBL3vr8FwrDTkqOdz7OXW7oIqSkMV4
+Message-ID: <CAD0eUrZVEPfJ3sfyP3Oy=p8_d8w3txCMoodZ9a9R45wsZHbnrA@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 0/4] mm/mglru: walk page tables under per-VMA locks
+To: Suren Baghdasaryan <surenb@google.com>
+Cc: Kairui Song <ryncsn@gmail.com>, "David Hildenbrand (Arm)" <david@kernel.org>, Barry Song <baohua@kernel.org>, 
+	Baoquan He <baoquan.he@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	Chuanhua Han <hanchuanhua@xiaomi.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+	Wei Xu <weixugc@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Michal Hocko <mhocko@kernel.org>, 
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Matthew Wilcox <willy@infradead.org>, Yu Zhao <yuzhao@google.com>, 
+	Kalesh Singh <kaleshsingh@google.com>, Hugh Dickins <hughd@google.com>, 
+	Ridong Chen <ridong.chen@linux.dev>, Zicheng Wang <wangzicheng@honor.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: cqepz1hei3qau1jnyspahx1sz1dgf18y
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 5F801140007
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1798028690-27827
-X-HE-Meta: U2FsdGVkX1/+3ve/KDVq3mO/G09NvmLuIG4Cup1pC2XtUR/5nAPWLJU//ZE/P+RgztT2ylGrlGNeAemMNSKGxeQWLtu0QvF3lMqhwJIZnQabWbuDPzTMqXS4uAYqSdCLp3nAo3UY29B60cvy7ZFH6hGBwzRBwQ4eskpgZJIKr9xCAJvhiI1Cl6baAtmYqKAEvjvXDblUAQurqhIiBUxNqNOOJbcKhTzrDZkyEhGdh61y6KeDZrqjKhW2B4s+y3Vcn8sOJdZ51x7aOlmjFp4tAmVqiu1+eT05rD4u1A0vActY22DNVyZf0ZpvBnTMkgthCRcwwBqg7tuz9NQQaxf0ibdiQHjOX4vhhV1gdTDHKWjgOi2PrGAW5Co8C422aR5luunaTnLKz5PXv5gnJdI2dML7jXKfqBZdUP0/ZrMLOhdj6U8955AT+tWwCW2ePHXL2J0lCw8yfskZxGVfdQH/eT2JifkG95Vub9BZrHgeG4qwc5D/LUANanY1bh5zhEPBbHnVIgsCx1ZRHLok/mqPRweJi6SqcIITeiN/7+3hYcy7HFJuxiqN69RBommpWz3N5fjQLQCRGgaikV+zq4ZvNfAvlWUr41M2dusmuE/wAfKCtxgAp4ck5amKMRcLCkKv9+wDApPi9zxweMk1hPSKbIf+or2OIKGL4tBm8c00Jh1pP3E8N2+3DtyUnzNSqxqLgtePocjAMpBo2edjixhgOfv7F7v7U04vNWkOr25WFknkLOB5ey3jd+P3N4bhFNL4NBNh/0joWE3AU7aTKhs+GhC6S08h/P+v1rsOGYga1tuJkoijAbtz4G1iVkiVGQf8pgzsSz+X3KTw0U8grwXM5f77baLaezNhhxe3lhjUenEHc55TKW5I9g/l4J03lVToc9tvfnXX3ORXI/1y1+qsoLSsQCahwMi+vhgYx61SXj5/8Uch5NQIdyjwd/mllxnysqBePqSoFheAXf3IYOL
- g+yoNdxz
- yckDh9lLG0aO1s3lnInnvQvjRN1I85HM/EfMrAsNG5yjzGHQJfHfuZd3jXOMHatHlaFvoK3VstFW8GheFW7LqZOaQ2n9j2IuJr6bIpU02aDlI2ooEiq1q4uFgUUhdwIWjqNpD/cRdYzG/xrsQzAKTig5d3QCO1xctzwIe6dSeDMAcNhUEqn53z9G7tdPe0JvKcRKiv85TQHj0QoEqcg1bqsdI/1Q3+BqHJ1YfWpeCC9di8zO8OnuqD6hR1s3HKUQbqXH020vmI3/VFvCnDinhFITHWK2u2c25yztjWadSG06ItQQ1WzYIO/PwCtw4a3eH4e6kliucUsmfV5ySPCmLx+02rD8yA4pBLhIi3/DsisX1CkaVZlmtMOIhefNgtzaZDgOj6SJffl2y5U++1tsMvrBS/B9OSmqWh7mxC78JI3kcXOPF517LKGDG66yZ1H1JDsy+7KeU2rPjhHOyFaxt3E2UT2R7Ei/OfGsavTCFmC4NF5BkPZLEp0rcszxJ1sO9gfW1hMw3jY8bEXiL7cc10tGN0FFi1aQQZH0j
+X-Rspamd-Queue-Id: 39E2B40007
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1798029645-573813
+X-HE-Meta: U2FsdGVkX1/YY8XEAc1GA/6Y9hg0cWE5w5VKHc1vYdEAPyrz9KRshVamOrX2zkx0Ydevzuy7e55IvS89iJHw6k1+bccWeTIBq8KP1MprjXq6Qlb4upZ7Ui/i+dTojNQX2avTaTQzmOVgVEXRCq1KcHFsb0RDXYsCaqRLZE4kU8q6LqGAaeVtUf5NPbIz3nAywTjIzg56dQwXXWrJ8vpFl76CnsmLoh8GK8hDhaxdnxQ/L3R1UCk0N+7inaeIRl4NRZNqRJ41mhjf58AYx1akIewqEEETQLjIjyUBaszOcsFIbvZz/VGPHfHgd7oJ9UHEF183showa3ONDQ8qRMfMUGQzIO+2mQUwZQ/bCMOmw579UYACO+TlV6yeBxq+tX3FhgyJxEfpHmtcOHQrWzWzxZUdjoWmEqDZKN9i2qqu7ZElJZ38GOcpy3znnFEQv7kTK9tmubhK3r9sW3ACd2CdfEeGqr8ZkmScB4A+HhbyhBRTsfDN07P/oK3Im27hXFY7XrB8K3IzvJk4acQMfo3TVyzZ4SVdRQ25vD+klVZs20fIEgsEcR5pXbp44LT959Um5Ca/0yuzzCYx3Jjn7OooDaIQH/rFTqTevdgwJy/bbruWabS5nEeRvVJRo9N6lVqz0VGxcWQ5XG6i5GTCyETaCj9ZrKlTw+AbqT0yijfUPHAP+dOhrZVkr/+rOIvPUQdCX4H/2A4bXPgbgVCq/ioibuyGQxgKPnWM6AF/v2qK0klJlFvbqF+erwIXgpK+4EpO2l4YXMMCSlpTR3GciZIMPvqNdKHTLWdw9hRlqfRutRDfJ9FseITgVH3KUsx4Psl44Ie/6mc+3REM2zceoXDuMNTg5S56bHguKge21yXAXIfFp2TojDyoAfr4kfk/x6TEvq+7e7mBJDTuE+RWGuDz7WSnqSeSsbqejmeXspCIiCf5A8jGYNrZb+PKKS15LCEqGWwMdWhSY+BoG0V1QNc
+ X1udu0Ev
+ dw2iVyrXDcjiJXBXhSqGNsrcaegcKHXXJDsPzpP0a2R+m2m98e2nadV4x/iBpnGf9sFN7JAbfBVxgdWUsb1/nm8x+m1v3vMq1XzqPjHzAg8Z5k/jXwWZbJMyGnrGzjKY6v8YyJ5Wd40ZKRb4kTkSWR2av6EksVcm9IDAwi0RwtFYAve9CBGFYKszPGj6f+ZqCSu0mfpB6ZN/pICMveYJ005KabBrvPT4EHUQf0+3j4CNDknyRitmcFLYNHAqpgaouNNpDVeDV/rfy/XlbTkl77mQoVfkDg8eGcDNTKRYjTFozKvAC5uNMHv8O293fkpXBSjO1iAkX76kkc1n3pcWXs2i/7tlNVriD/C8cpEmI14FS8PCCjtZXKKM5et5+HIvMIMt8Amac9IVto+WKHi9nRqQ9QH5IBDNb79mfs9Mj2WsFEvup3ZnzIYDYmMIZhMv2FgVc8OherT1hrzkT8KVW62Os9aVTmzrgLQ2UtgxV32h2o6UR20RPeyj+jP12h3IwUJxYdscBCjC/WCNjliAHtxemmge1yvbRcTZWcMYhEelB2Wi4ULpKtujmtw1qMuYXbEBrvVikaHg+okTdlmHacfc2vOoSVXNXUC0KQfxdwhzC9lHq4J9l4V0yq9Ge9G5NqDz4ISWmXeU/tZwmZWY/JieF8WxZ8+bi4HFpGl+Qw9sShSc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,115 +159,58 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Wed, Dec 23, 2026 at 2:03=E2=80=AFAM Suren Baghdasaryan <surenb@google.c=
+om> wrote:
+> Sorry for the delay. I went over the patchset and I'm also not happy
+> with the amount of custom code used to walk the VMAs under VMA locks.
+> We do such walks in other places with the difference that they fall
+> back to mmap_lock while in here we just trylock. Have you tried making
+> the fallback versus trylock behavior an attribute of the walk and
+> reusing the same mechanism?
 
+I agree there's too much custom VMA lookup in vmscan.c. I haven't tried
+making the fallback-vs-trylock behavior an attribute of the walk, but
+I'm fine with trying to reuse the existing mechanism instead of MGLRU
+having its own lookup. Aging has a few requirements of its own, though:
+it never falls back to mmap_lock, it skips VMAs it can't lock, it locks
+the next VMA before dropping the current one when moving within a page
+table, and it needs mm_users pinned while it walks (that's the part you
+commented on below). I can see which of these fit in the shared walk and
+which should stay in MGLRU. If you have a preferred API shape, I'm happy
+to work with it.
 
-On 23/12/2026 00:28, Nhat Pham wrote:
-> On Wed, Dec 23, 2026 at 1:07 AM Kairui Song <ryncsn@gmail.com> wrote:
->>
->> On Wed, Dec 23, 2026 at 1:49 AM Usama Arif <usama.arif@linux.dev> wrote:
->>> On 18/12/2026 07:56, Yosry Ahmed wrote:
->>>>>>>> zswap_pool_reached_full is transient, unlike the rest of the items we
->>>>>>>> check here. It could be a sign that zswap is heavily used, and even if
->>>>>>>> it goes below the limit it may hit it again soon, but it's all very
->>>>>>>> hand wavy tbh.
->>>>>>>>
->>>>>>>
->>>>>>> It's transient, but while it's set zswap_store() rejects every folio
->>>>>>> until usage drops to the accept threshold, so those folios go to the
->>>>>>> device at swapout, and shrink_worker writes back stored entries at the
->>>>>>> same time. The flag can stay set after usage drops, but only until the
->>>>>>> next store rechecks it. In a VM with the pool always full, a cgroup
->>>>>>> writing 192M to swap needed 244 write requests with free-first and
->>>>>>> 19,623 without this check. With a small pool that fills and drains,
->>>>>>> the check removed a third to a half of the extra requests.
->>>>>>
->>>>>> But do we often hit the pool limit in practice? I wonder if we should
->>>>>> just only check the shrinker.
->>>>>>
->>>>>
->>>>> Not often: on a given day about 0.4% of our zswap hosts hit it. But
->>>>> the ones that do usually hit it thousands of times a day, across a mix
->>>>> of workloads, and about half of their device swap writes happen while
->>>>> the pool is full. They run with the shrinker off, so a shrinker-only
->>>>> check would put those writes in nonfull clusters, which is what
->>>>> 2ec6ad932675 avoids. That's the 244 vs 19,623 write requests case from
->>>>> my last mail, so I'd rather keep it, but I can drop it if you feel
->>>>> strongly.
->>>>
->>>> Yeah let's keep it if we have data to back it up. I thought you just
->>>> included that check for completeness.
->>>>
->>>>>>>> I am generally not a big fan of this heuristic, but IIUC this is just
->>>>>>>> temporary until vswap lands, so it's probably fine, as long as we come
->>>>>>>> up with something reasonable and not too tailed for a specific
->>>>>>>> situation.
->>>>>>>
->>>>>>> Yes, it's meant to hold until vswap. Once that lands, we won't need
->>>>>>> this.
->>>>>>>
->>>>>>> Until then, hosts that only use zswap regress memory usage as soon as
->>>>>>> they pick up 2ec6ad932675, for e.g. upgrading to 7.4 will result in
->>>>>>> increased memory usage of ~180M without this patch within 2 hours
->>>>>>> of running one of Meta's big workloads.
->>>>>>
->>>>>> I was gonna say let's revert 2ec6ad932675 instead, but apparently that
->>>>>> fixes a regression from 9a42aed48421, so we'd need to revert both. Not
->>>>>> sure how people would feel about that.
->>>>>
->>>>> Yes, as Alex said, reverting both wouldn't help zswap: before 9a42aed48421
->>>>> every device was free-first, which is what 2ec6ad932675 gives non-synchronous
->>>>> devices now, and it would bring back the zram mTHP swapout fallbacks
->>>>> that 9a42aed48421 reduced. Reverting only 2ec6ad932675 brings back
->>>>> Alexandre's regression for disk swap. zswap needs nonfull-first for
->>>>> the folios it keeps, on a device that stays free-first for the ones it
->>>>> writes.
->>>>
->>>> Yeah, it seems like we are stuck between a rock and a hard place, and
->>>> the heuristic is probably the easiest way out of it. So I am not
->>>> objecting to that.
->>>>
->>>> I am curious though, when did all of this start? The swap table
->>>> rework? Or were we always doing something similar and it's just that
->>>> new workloads started hitting that problem?
->>>
->>> The swap table rework. Before 6.18, swap_map and the swap cgroup array
->>> were allocated for the whole device at swapon, so slot placement
->>> didn't matter. Now the tables are per cluster and freed only when the
->>> cluster is empty, so spreading slots costs memory: a fully populated
->>> 256G swapfile needs 640M of tables, against 192M for the old arrays.
->>>
->>> 9a42aed48421 made allocation nonfull-first in the same release, so
->>> free-first and per-cluster tables didn't meet until 2ec6ad932675.
-> 
-> Just to be clear, before swap table rework, it's *always bad*, i.e
-> either way we're paying the full metadata cost, which is statically
-> allocated.
-> 
-> After the swap table rework, we get to be smart with the allocation strategy :)
-> 
+>
+> Another detail that seems very fragile in this series is walking the
+> VMA tree while dropping mm_users. AFAIK we never walk the VMA tree
+> this way anywhere else and I think that conceptually doing this is
+> wrong. You explain why it is safe today with regards to exit_mmap()
+> path but this sounds like a side-effect of the current implementation
+> and could easily break.
 
-yes!
+I don't want to keep relying on that ordering in exit_mmap() either.
+mm_users was dropped early because of commit d14514c66cb9 ("mm/vmscan:
+prevent MGLRU reclaim from pinning address space"): a walker preempted
+in the middle of an mm shouldn't hold up exit_mmap() of a killed
+process, and pinning mm_users for a whole round brings that back. The
+current way avoids it by keeping the tree alive through a locked VMA,
+but Sashiko already found a data race there: exit_mmap() clears
+MT_FLAGS_USE_RCU in mt_clear_in_rcu() before free_pgtables() waits for
+walk->locked_vma, so a later RCU lookup can race on mm->mm_mt.ma_flags.
 
->>
->> Hmm so if we shrink the metadata down to ~1 byte per slot then we are
->> also good? I have a series for that (discussed about that many
->> times... plus the recent objcg_map) but considering the load of
->> ongoing works in swap I deferred that swap table shrinking series on
->> propose to avoid more conflict, and pushed on other parts first.
-> 
-> Always good to reduce metadata overhead (to save it for something else
-> *hint hint*).
-> 
->>
->> But anyway, having a smarter swap_prefer_free_cluster looks good to me
->> at the moment, we can always simplify it later.
-> 
-> But yeah I agree. I think this patch is small, works out of the box,
-> and is backportable. This will unblock real deployments.
-> 
-> Let's just land this now? :)
+Both ways have a cost. I'd rather not go back to pinning mm_users for
+the whole round, so if there is another way to keep the tree valid,
+that would be better. Otherwise, would pinning it for the round be
+acceptable? I'll rework this once we agree.
 
-Thanks! I will send v4 with Yosrys' guard(rcu) recommendation in the new
-year and hopefully that will be good!
+>
+> While looking at the series I also realized that trylock_next_vma()
+> should have an end parameter so that we don't lock a VMA past our
+> search range and then realize that we overshot only after the fact.
+> I'll incorporate that in the next version.
 
+Yes, that would help.
+
+--=20
+Thanks,
+Chuanhua
 
