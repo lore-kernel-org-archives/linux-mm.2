@@ -1,93 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 31A85606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 16:51:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ADFCA606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 16:51:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tQaYdf9u
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtfeEGbR
 Received: by kanga.kvack.org (Postfix)
-	id 17F016B00EF; Wed, 23 Dec 2026 11:51:32 -0500 (EST)
+	id C2DC36B05B2; Wed, 23 Dec 2026 11:51:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1570E6B05B0; Wed, 23 Dec 2026 11:51:32 -0500 (EST)
+	id C055E6B05B3; Wed, 23 Dec 2026 11:51:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 06FD46B05B2; Wed, 23 Dec 2026 11:51:32 -0500 (EST)
+	id B42246B05B4; Wed, 23 Dec 2026 11:51:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id DE0076B00EF
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 11:51:31 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 1906BA8BD7
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 16:51:29 +0000 (UTC)
-X-FDA: 85575838698.25.5302DEF
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 8D0FA180019
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 16:51:25 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=tQaYdf9u;
-	spf=pass (imf24.hostedemail.com: domain of catalin.marinas@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=catalin.marinas@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 930DF6B05B2
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 11:51:39 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 0F3211606EA
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 16:51:39 +0000 (UTC)
+X-FDA: 85575839118.19.33E2AF3
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 3BF981C0018
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 16:51:37 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dtfeEGbR;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798044687;
-	b=XtB3ZSnN13zx2oKG07wb1b31POBfNGHtBYoBahfN/fi6LnNpKR1FhbSbLMkz09CtNs8q4X
-	RXvWrQHkHzgskf33w/FRWxneYeNjOItM7wV0WzcQjEFrh/NAFi1Epix9ss1vGidA1XfL9z
-	dlTXbzXJr4tEqKYvv8GNBXXwjeRsUf4=
+	t=1798044697;
+	b=Yf+iFDozrIhidhuBxAwK+J8kbS83Vl2HdELqv1SFdKT4bsb/IfKPZPRL10QhLN6yMOTkOY
+	rQx6leSCr1QTi9QakJaSdE559GoAVdILE8oxtqN/7EylXZuUTbDhGMw2dqV3bdAfdO09Ye
+	zEOZIK0cbATfE+pW+EpHOqtoZQ2SQ6A=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798044687;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	s=arc-20220608; t=1798044697;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=TVkDpwDXSf7xc7edLZpuhMw29N00Dh0d12eA9vZWkdg=;
-	b=jGZhNQN8UNLWhwUeJJMqzNI6LL26yLM+i3bU9M7huK2vg3Y98fa5blVV1wq08y8q/ayF+M
-	uIY9PHB6h2PeSe8SGW9lVO7lgo8Yzs9kpbQyKa5cEhDhfdym0Ju1nTJWPiLQ1Ws/Aq6J+X
-	szAkiqjYdWURYdJNx6hGIav+/wiX6co=
+	bh=FSwAIZbbf1R+cg5Nup6UZ6PgxSS+qV3iAiapQNMgs0Q=;
+	b=e5Hlr9F8xpMqGC+5cNTlQIFtCBvH5tyM5tqyxjBlYS/7tx2rB8HvN9xzZB9iqnKZW/wwRx
+	JKkEepxXjbgo2703P7XLroksXvV+F2/vTXy8K4HdlmQCZYvrXxaUUxcwWSCyobADVdb+l1
+	YjrjAzZ2yml99v5evWCd+ujFWw0E1z4=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=tQaYdf9u;
-	spf=pass (imf24.hostedemail.com: domain of catalin.marinas@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=catalin.marinas@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AD267150C;
-	Wed, 23 Dec 2026 08:51:21 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 23B8A3F628;
-	Wed, 23 Dec 2026 08:51:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798044684; bh=QskxH/VTZBApu3NgCHXZ6UPJdLOVgdMpl1eMJ3AiLcg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=tQaYdf9u4pBqDRyKUvAIqBWq2l1XI8ZwbFjFKtSq0eil8BueC4ttNUwB6Fit2Gzt6
-	 KcG0DNjJRmQOGsTJDHmMK3osWDPF7JMK8X6FmsaczrCNjUg4zh6rJSXiCJa59aElvI
-	 hiP41PlT49+TT5SOXIW43s/1dlgQfYdP4+0YiPxs=
-Date: Wed, 23 Dec 2026 16:51:20 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Weilin Tong <tongweilin@linux.alibaba.com>,
-	Keqin Zhang <2024302183046@whu.edu.cn>,
-	Breno Leitao <leitao@debian.org>,
-	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org
-Subject: Re: [PATCH 5/5] mm: kmemleak: track partial frees until the scanning
- has stopped
-Message-ID: <ayv8CIZteDIUUo9R@arm.com>
-References: <20261222161059.2390225-1-catalin.marinas@arm.com>
- <20261222161059.2390225-6-catalin.marinas@arm.com>
- <sashiko-outbox-286365@kernel.org>
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dtfeEGbR;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 60B36442BC;
+	Wed, 23 Dec 2026 16:51:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06F3B1F000DA;
+	Wed, 23 Dec 2026 16:51:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798044696;
+	bh=FSwAIZbbf1R+cg5Nup6UZ6PgxSS+qV3iAiapQNMgs0Q=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=dtfeEGbRZ5ZhYBx9lhFSgvv83TQitdVJ0DoL68FLDB5pMYP86lxrpS2Mj3sm61hvh
+	 SjLIq/VBqDvr2KNKAjI6moXyGOgN8pHZkNUAbhcIPRQXu2vjROsTDu4n3nE7sjNBPd
+	 ys1gJm/czOurQyXMY6GRIOXLqUgW/Ed3bUSyjiOd47LdpG++xnyKNMGjoLdsv43R/a
+	 SiQZFeSwWEUWgBtM/Zl67hfD/9CLGoP/VqV8B4rUp8zAJhp2v/FPRLXj7VkZQrbaOy
+	 9odyIQWV4marhd5zuHKU1Y/AfM8VHoSO3pkJB1SDsgdqiwCXFuKsKorIjW4sjYz+Fh
+	 DVzzYh6IG0zrg==
+Message-ID: <sashiko-outbox-286432@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mm/memfd_luo: snapshot the file position only at freeze
+ time
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Pasha Tatashin" <tatashin@kernel.org>, rppt@kernel.org, akpm@linux-foundation.org, linux-mm@kvack.org, pratyush@kernel.org, liveupdate@lists.linux.dev
+In-Reply-To: <20261223153030.2289743-1-tatashin@kernel.org>
+References: <20261223153030.2289743-1-tatashin@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-286365@kernel.org>
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 8D0FA180019
+Date: Wed, 23 Dec 2026 16:51:35 +0000
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: 8esriwr5w66xxjn7q7cbe7xjz3gqfkkb
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798044685-498981
-X-HE-Meta: U2FsdGVkX1+5T6MIDRz0FSowhCQ9ExOlY/tPU9DzfR5Gl2rZN1uSaKSq7KCSEHXMfb8VAWJ01H6YR5iSwZaQXjIihRmhFofh1mcK0nB/jWNeFxLG68foXOI83Sk+GrzfmOXd2UoXFjHlWj+y3XXPjKOW0XEx92TU+/UC6WMx1dXautFp4lFrFf70HVZKi+9gVFJCAT26hV22utLZwTSNUIeG3gioqz4wMsO/KgMGwyldZ1xUTFYR2d+oLKFXCmpHLE342R4uO8qdRMhIPpsjS3K5dCTaUdtCF7o5TBAKIPfa2dQwvs48UCBxLo1+RC/nC+faeY0qF5FIyP7jo7DxXHY1YWHB705y5p39RJCMdyTXPQ5NUFf+R/LsmuXAtoMUzs/QQ1UQEvl6VbdvOQxNlayfrszB+5p+bYQZ8HoWADq59U5Vt26Anc4y4Cpkpi4tla6HszGi8ZwOFTyKH9B1G4RCP558GnwSVGpcGz17s1uQ0Dqmim4mLHKCsZY+OGNEoLQ4eKP8beZeTr4T0jUVrjDChSOxv0oHWVC6YOv2JUpCynxc853LAjgscDqCBKbPxDjANLszyab195XvLS3KbODDUj8xrXYlWZWKW1qXtfJnsp113pBYM0bOcuy1yhJXTMK1zQ5JWWCdNtxjcfSjGosIMulZqWHTpBCHR7pLJ6aOuUGYe+BetZldPya54PJKAOHUFK/t6dziMZps7h7BY0Tv6mYZkzfHY1ZZVc1YBYjZIpr3YfUkQqbem3eAix1NnHZAOwD35kqdYt29/lC03+k10Jd0qeY3Z9xXCcdEYwm2Yr7zEQQgzYyeQhkBgBEJH3R4/ON+S+ze7bviFE0HLhJBC7u37DZdm8eT2tAS5TyQ6PDtnr0lZJtdzve4cg12QuC/6vOSnB4B3quOgohsDTkEmgALSap6F/rDAM14BnMrIo8rTkWoS99ufL+V6XUQ712WKMS5bJUXmfWKTX/
- I678Q5hU
- UlJaQZUdidq42ZmdpWAsgkndWBHe+zgOE3BImwoaV122faASs0D1CxR8BBn/+NQsUwPqUPdkNwfxZluGlF4sIbGiUZMV5GRIEDA8+hbIoujkUhORtokWXmPNGiXW6RbRpfyemC3F1MRLoXPKyX4739FtqI96bsbW32cGdlNpwVI1ksj0DK2PB54RHCzEQL+Qs+thdnL5hDzfXvUMm1dxxBYMsb3LozsX+ofJe7zAtSnv968uoUDD3/S+Z1UOb2yrS/RxaQ1COfEp+EMAZ4GdaGHrM+v+0vkZPeevpnctmYaphc0/7bDtG+J6zqQ5IQEknD3NHlBazwxSxWfBXn5pAdbX8VK4va8WZREZBOGKS7H/o8W3oOdp3pBvvige520EcEiR3Ck6RqO9AgywD3Yp0ayJdMG2Lm22TC3paQHmD32r4cqAstE6yUmaF8s4ajwqnLohClzLDlKfUQC1B2JSbgUqAe9p3yn2HuiGST61M5a2IVRtEriCvtz1oufAm2hTfoTYKuvEMtsiSpCklMQoygXCse8938uecGMK+
+X-Rspamd-Queue-Id: 3BF981C0018
+X-Stat-Signature: 49i3wz68a7atreiutzwko4n7q1riyxfx
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798044697-700196
+X-HE-Meta: U2FsdGVkX190Z7jMJx154r32SHM+V9dn+B5KbC8eQQrBc/XwyVQd6nrtO0JOR/heZEOJhIePXcDZQhkyZMhSY15sXBbUEG4XnduHLCy112lxGeorv9bJ29JBQPVahc+xokhWKAfoYcWOC8+VPoFunLaDdq2IxJJGfF60buHOVptmREPIjkv025bJn+A68rrAA9SevHVj5C3OsUnk92wv5m5+uo7Ttqhlt2ngPmB5Z8tDxRq/oDJTiK9aCGHB5qgXqQGySElA+skvlsHMRAPWPrC1r25+1RHM41YtXHTDv6L0ax2/HCssdDg4fq9Epnl0iXXvrAPd0UdOxQXyNe7Fr9dt/IM5KmFFaeBbNm6m+o7RQPA2/VV45YhQEbruyD6p9Q5J7Q5Fu1vtBYB0M0xSyq3aPJnCM048QKFRvgeykw5zKOfunobz948n+wQHaXRCfXEMWMIc37VlUpyzhNxuBIwBjFB5Ng65hO6QPWutjjCR+4CKQpktifItnBZZ4jk798E3GhAcyi4yQmDN4DQhm4UB0GnhockuHzPgidR8MZAQbL1aIdJ6dooE4GiOD1eK7SAEAdzc4j91XvH6COaaiT5cI7t/EFHVDo26oVYw6sjMcR0qxQEmV35HYcHENEdRaECGgGDeL1Unye+xIdbGDLCo5YiJRRpcw21rw09qORYB6/fZezPdrJ3wsneeaKypVtYnbPpVvTHnjQUCLSJ65OVj3f+V3D6jswlwKdcFV5w0i2gDlwCrBCyXz25PsoeSy1SZf01VWDC1IkgbPOuoL2Qdz0uBalOA2N1JXagoSgvAgbhzeli6XgU75Hk3tQ95ptg6MJ4R6KGSwRQTYZ1NiGdQ6wXfFvgpt9xTd2dRTem5fNfvVALNh2mMnzGzhQbbLGLsgJ0pOFxdfTKxmQwHZSh8I02yow9mwLYTlGqCzBTC/MpxTuBk7xC7HWQegG/HFtPyHZclnwX7aD8qcso
+ HTP41Vay
+ M2UBy0xoM6+ECdkjjZy5xteHgDbJcMuoMnAZ+O+BK0sWSwPU/y6eh3xi6lepWukkYSRsZldQLzBqkm6XNq84m3IK2/81xJ5JnBhjpW5qMcQypUNw2F5zf65urvbWzLhsMoWyy1IZPZ8xEkYSVzPjm0ySRo7qJYYSqcqQYgJiGw5IGLpzXDQ42XKLTjEmGA8b7IUSv/MIPlwtvGw+eS8UQQufORo//SOBAPeyuMOPEaiIdOsqJV/ORWGdC9BTZiCnCaPrYXJWWoItjlyKLN0V4FCFtSxhse08PMmuiilmY1RkuZaO23E7dOb9Yr7aQSSoGSjoyohC3R3gcVklq+vClwEYqvUPPD0zuenbcBUMtl1XavH7DpLVvGhhVYQGKbL+XSy1+04mfqYYsNPLUsTUQ2RLuAY/Ip7P4xSK06o4dk0AQJsoldZt8AopTII0Up09UJKid/0JEs9RMrbQBm5IA+w1fIvHP3dYueWMPAFCgd5eB5LSj8+w9iMYU1bS4TW8rAsf8WHdUl2FhkMIZ0zcqkHTORYooFh0gBj0vO+wupl3Z1ejWf0+VvBuAuYo1+D4qmZF+ymwo+6gudCIJGRPuvj9rYNYlOwoNWapRP0PWAIzTxlQFBJhmRLDdkBRCudLk7h09tERl9V70CyqzKbmfJg/1lOgYyl3kWpbcheyvzd8O/ZfBEbguSfIGLLdZqCHFwCWAn9K29J6BZxjtVTk0ci/L2BOi8PQo6QOd0z+7VrorMVuwT6iGLjEZok6i66td8tfiTBPjjZ7Wi4pVXGYNprFTtinwIJt/qAMUgcph4eW8qmnBjWtRvY4YfA7QRjhziOwF
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,71 +94,42 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 23, 2026 at 04:11:52PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] mm: kmemleak: delete_object_part() allocates split objects when
->   disabled
-> --
-> 
-> commit 57e5fd06d321efe190e1f60061aaafccad5bd3e1
-> Author: Catalin Marinas <catalin.marinas@arm.com>
-> 
-> mm: kmemleak: track partial frees until the scanning has stopped
-> 
-> This commit switches kmemleak_free_part() and kmemleak_free_part_phys()
-> to check kmemleak_free_enabled and updates delete_object_part() to
-> remove the original object even if allocating metadata for the remaining
-> parts fails.
-> 
-> > diff --git a/mm/kmemleak.c b/mm/kmemleak.c
-> > index d04372931f3a1..a85c8697de871 100644
-> > --- a/mm/kmemleak.c
-> > +++ b/mm/kmemleak.c
-> > @@ -922,13 +922,12 @@ static void delete_object_part(kmemleak_addr_t ptr, size_t size,
-> >  	kmemleak_addr_t start, end;
-> >  	unsigned long flags;
-> >  
-> > +	/*
-> > +	 * Kmemleak is disabled if these fail but the original object must still
-> > +	 * be removed as a scan in progress may access the memory being freed.
-> > +	 */
-> >  	object_l = __alloc_object(GFP_KERNEL);
-> > -	if (!object_l)
-> > -		return;
-> > -
-> >  	object_r = __alloc_object(GFP_KERNEL);
-> > -	if (!object_r)
-> > -		goto out;
-> >  
-> >  	raw_spin_lock_irqsave(&kmemleak_lock, flags);
-> >  	object = __find_and_remove_object(ptr, 1, objflags);
-> > @@ -942,11 +941,11 @@ static void delete_object_part(kmemleak_addr_t ptr, size_t size,
-> >  	ptr = object_tree_addr(ptr, objflags);
-> >  	start = object_tree_addr(object->pointer, objflags);
-> >  	end = start + object->size;
-> > -	if ((ptr > start) &&
-> > +	if (object_l && ptr > start &&
-> >  	    !__link_object(object_l, object->pointer, ptr - start,
-> >  			   object->min_count, objflags))
-> >  		object_l = NULL;
-> > -	if ((ptr + size < end) &&
-> > +	if (object_r && ptr + size < end &&
-> >  	    !__link_object(object_r, ptr + size, end - ptr - size,
-> >  			   object->min_count, objflags))
-> >  		object_r = NULL;
-> 
-> [Severity: Low]
-> Should delete_object_part() skip allocating and linking split objects once
-> kmemleak_enabled is cleared?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm/memfd_luo: missing Fixes trailer for f_pos data race fix
+--
 
-Yes, we could, but not worth it. This is a very unlikely case of
-vrealloc() racing with kmemleak disabling. We also pass
-gfp_nested_mask() which reduces the reclaim cost.
+commit 7c995e082fa1c74862a26802cda4ad948fc069a8
+Author: Pasha Tatashin <tatashin@kernel.org>
 
-For the vrealloc() case we could just reuse the existing kmemleak_object
-as we are removing the tail. But that's for a later optimisation.
+> mm/memfd_luo: snapshot the file position only at freeze time
+>
+> Sashiko flagged an unlocked read of f_pos in memfd_luo_preserve().
+> KCSAN confirmed races with concurrent lseek() in both
+> memfd_luo_preserve() and memfd_luo_freeze().
+>
+> Drop the redundant snapshot in memfd_luo_preserve(), since
+> memfd_luo_freeze() always saves the position before handover.
+>
+> Userspace can still access the memfd during freeze. Taking f_pos_lock
+> would not exclude all position updates, as sendfile(), splice() and
+> copy_file_range() can update f_pos without taking that lock. Waiting
+> for the lock could also stall kexec behind an ongoing I/O operation.
+>
+> Use data_race(READ_ONCE()) to take a best-effort snapshot without
+> blocking or failing the update. Userspace must quiesce operations
+> that change the file position before freeze if it needs an exact
+> offset.
+>
+> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 
--- 
-Catalin
+[Severity: Low]
+This fixes KCSAN-confirmed f_pos data races originally introduced when
+memfd preservation was added.  Should this include:
+
+  Fixes: b3749f174d68 ("mm: memfd_luo: allow preserving memfd")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223153030.2289=
+743-1-tatashin@kernel.org?part=3D1
 
