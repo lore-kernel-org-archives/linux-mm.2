@@ -1,95 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 447C4606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 03:22:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D1FC4606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 03:22:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKV317vk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BRlTs8gN
 Received: by kanga.kvack.org (Postfix)
-	id CB4C76B05B6; Tue, 22 Dec 2026 22:21:59 -0500 (EST)
+	id 9588A6B05B7; Tue, 22 Dec 2026 22:22:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C8B476B05B7; Tue, 22 Dec 2026 22:21:59 -0500 (EST)
+	id 930A96B05B8; Tue, 22 Dec 2026 22:22:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B7A126B05B8; Tue, 22 Dec 2026 22:21:59 -0500 (EST)
+	id 86D436B05B9; Tue, 22 Dec 2026 22:22:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 7A3386B05B6
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 22:21:59 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id BFE8180563
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 10AB56B05B7
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 22:22:01 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 4FE2A1C48A7
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:22:00 +0000 (UTC)
+X-FDA: 85573798800.02.24B9723
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf29.hostedemail.com (Postfix) with ESMTP id AC584120006
 	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:21:58 +0000 (UTC)
-X-FDA: 85573798716.14.7CFBFF9
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 12BD81C0002
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:21:56 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UKV317vk;
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BRlTs8gN;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797996117;
-	b=SlyYVdgHIsp43gIhbO+gsEgKaCBErKciKV3K95lFLVdOvwLhK1TvjA5Cc/2ATI0XGNPM+O
-	OAS25SioShzsTonQOsicD1H3mJMGQyIHfEFNKCM559Dk09iL6TyyO0J0r4unJzqbMmZM09
-	7vBbP+TGnaeAdzP2c5QI0O+YKa18DvQ=
+	t=1797996118;
+	b=ZN27E6wXd7ezHuic0PEeSk0bbj1dbwTY29GSqZ6LSfKIaO70nR4xOUkSytkIupBgx+8zmU
+	UzhBsfxERPoLO12Wa49K8oMwidnxMqBNYBsfH7vBqsPmrXDh2X8xdzpGuKKX7SLH9J4C4q
+	stKJyHvogMDQWN8pdN0CRatpOau8Ltw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797996117;
+	s=arc-20220608; t=1797996118;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6vBNAAK6wy6MuwvpJT2Ho7fdB+sA54QwC56FgDV7Kbo=;
-	b=kFBKwsce0sWUZojBCxVcSnHicKzg9/tb7uIVj2mkKPr4lILyxQ/Pdp8BVV1WtN2jE3gotq
-	J1SNstx1R4k+bkmZG4buNkyJfn5vWZx6HQoQFSV9w6rRgyVoJLh6//+DGzMXcbCzFRvCD/
-	0KsrwYY9juUrybROgDp5AtlIeGRxAFg=
+	bh=O1IkjpWleKITri8XDSvT/mzgS41ySD9MpiqvkRnxnUE=;
+	b=8Ff9mK7c+tuugAntNhEl05kYXC+B1XSffEeU94ayN3qY/Di0L3oIYZIrr2vCBDUWK51Nwc
+	Zs6wKAxbZOu/m7DU+MJYoGEfLkhMw21qGI5Hr5BGN7pzSTj1wed7MuPwXZeA+rFUPZiTDC
+	8yNJBZLJCan4orTk/sZxMh91qjqfhH8=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UKV317vk;
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BRlTs8gN;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 113C941693;
-	Wed, 23 Dec 2026 03:21:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B99931F000D9;
-	Wed, 23 Dec 2026 03:21:55 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3E5D060098;
+	Wed, 23 Dec 2026 03:21:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9F261F000D9;
+	Wed, 23 Dec 2026 03:21:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797996116;
-	bh=6vBNAAK6wy6MuwvpJT2Ho7fdB+sA54QwC56FgDV7Kbo=;
+	s=k20260515; t=1797996117;
+	bh=O1IkjpWleKITri8XDSvT/mzgS41ySD9MpiqvkRnxnUE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UKV317vk58JMrg2FQUEphhsvVCxky/aAv353ybYjfjgBBVPyntgdXv/gvLGsUeAbd
-	 SAoqSFCKcQnyVtQ3awAKpxWHQKdwPVjisAV/B9fEkHSG13bkZHB7T5CKTcAU+20X/K
-	 VR2ks62ftOx++Ksxk9uRXIZ7QlwJMcl1rYjbAm+k6nCsiOO8Gtug8+zhReNOSgIedv
-	 HKqca2Wy6EGnjUbmKfIb9JqprLew5KHVFnhzCnIA+uqYrXUR6tMgsCjJkwCsz5WW72
-	 BgLmUl2fMGMW4HucYr5NCWHGg4v8UOMDhjNCjzgBsIRxpXFPuym9YBGhD4OWcNFt/Y
-	 Zhk6jSi10KDmw==
-Message-ID: <sashiko-outbox-285349@kernel.org>
+	b=BRlTs8gNuRXxulc5fkqBWdTYpnC/PadpMfHla6F52+lzvGHFmqiNmlbSiJjkyeC3p
+	 u46oHwbTdyEOL+YcMmxBpYMPnmaLCfJKK08uHa3xGRX5hjfgwSFXYM7yO5Nyszi8KZ
+	 FYmNxHZjLMPgusY+FCwwAlQfJkbeJeZy7WHHbx9ou1gTZBzcbO/HMTRe9ezECzerHb
+	 YmXUu28OUdvOPuKJ56UNEhRUA0Ai3nWN8ka7yscupyo3lHIKfLEHjo+eEMMkS0xpFW
+	 mpqr3Jd9U4VU54j03hBq7ZX19+ZgIfJ4TUVeM4MwW1jfIul4z9mAZz5vHqFompX0dT
+	 /UwaD4CVmvHjQ==
+Message-ID: <sashiko-outbox-285350@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 11/45] maple_tree: Make rcu free testing tree shape
- agnostic
+Subject: Re: [PATCH 12/45] maple_tree: Avoid 64B specific test on 32B
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TGlhbSBSLiBIb3dsZXR0IChHb29nbGUp?= <liam@infradead.org>, "Andrew
  Morton" <akpm@linux-foundation.org>
 Cc: linux-mm@kvack.org, "Alice Ryhl" <aliceryhl@google.com>, "Andrew
- Ballance" <andrewjballance@gmail.com>
-In-Reply-To: <20261222031645.121343-12-liam@infradead.org>
+ Ballance" <andrewjballance@gmail.com>, "Matthew Wilcox" <willy@infradead.org>
+In-Reply-To: <20261222031645.121343-13-liam@infradead.org>
 References: <20261222031645.121343-1-liam@infradead.org>
- <20261222031645.121343-12-liam@infradead.org>
+ <20261222031645.121343-13-liam@infradead.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 03:21:55 +0000
+Date: Wed, 23 Dec 2026 03:21:56 +0000
 X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 12BD81C0002
-X-Stat-Signature: pcccbqjhyiq5z6xcp64nskfje7xjugst
+X-Rspamd-Queue-Id: AC584120006
+X-Stat-Signature: ci7wf6pp5qhp7ceys89xchxiry8jifwg
 X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797996116-317777
-X-HE-Meta: U2FsdGVkX18PlIhdw76sMu/i4iF6dCzt33ecKOijDIp5WhitDwenAl3pnjsFn5U+Cj5Y5Ri9oYxxl5brH3FGj2QA5XA4irMi4+WrkSFkAkC+3IC3Im+pCfnu/9XyI3xwy0cPxsQ1c8kwlJNtik5nQjbeYR0xB9D0NEPlner0YBIQTtKz5dki+usRPtMUETbwxuq2oQ/0zmEiguzMrU0n6eRCYYZGPKktncbT2yNMpRsxclNiiSLQf1do8CmcsRfRPvukjrJ3atoQpX1jmEQ5MIz63HymPO8DflVh8jZgpddhhQrgkMqb7qQfUXoa18MRCcz/tdxT5CuaLdbyKPrh91dU1S0DM2R263/SnJTZpiyijOXmOaEVg4Gm2LYzBRkBenT+kfa186N5J/VNylO/SbhVKJv72GG+zznwTYVekVk3W/fH8KY/hLCTHAvtW2dYvr+LK/ELY9WwCNhW9tMVIFvGWsp7SiPkYuggr2u1VlckWUNv975P25tKGrpLdg6eutAMzvi7U//QtWGu4RiyLpz7+0z1OHNrkkZfvCmVHtc8/gOL+e8ZymTBaMsyT1EcNCeSpQx5il+Q/iZ64Luy6K0S+fpUgGO3/S3dWtMNhwJxfFm4ZW2+YEYyK0xpwUgYTHrH9gHYYPX5EAUD2CuE7oj7IzKzQeJEh8JhPKqBnWaZtTEdqBBIoA/DulxN97Jo4MMtadH+5+JbNWl+1QFA9yR3u3nWEYNG22b003LTfO+1e/YJlSXxuCtowsfG52hE+jHa1h+eJ2P40nl0vdEayvKWmo1eAFMDUmquR9np0poPRlxyFVm14eLlW6gCL55C9pv3/REyi1BaxaxcA42iytxV66ZEOxgQPF60QnbhmeVT7oyoaPZjlotx3JrXl4TTW51mrwLonvCFeTreLFsYqIbwcFqk58vnATWJzchqKz/c6BVJLYnijUr9m8wgMU69+n7D+I0/qbCwJ4xpXX6
- AfIPoSht
- Z52ua98tUAWQQXG9Yw0RrRad/uWXEeKToEt610W5oH0k8Z0SnoEc+DV1wLrGMnrf3j09jpeeHXrEOhTJdvLVpofQnQtrcbLY019gWipVsvs9TRSYCh5BeRhfiS5RMVtLqk8Pe4KIYkNviazXWPDgg7AUxwby423WW0fpZ1CQLWiY5eNh5DLZBHN5gur9x8MqhNic058DmziptmQXtOSxBBduYtGnBmmbQr2ObxSEQ2MuGtw2nTeB+lWKNhO2HcLxV/6eF+QYOHy9NYJ8zoFw3/J5LJW5epwkywMGkKdRI/5dS0tMai6KN9PqnJiL0Nfw9yAAQmcYZUwZITECJ7NrQ0VZ1iA0qdjvnPBU7ToToXuYYx46vjjJ0HPwHX6iDKO2GoLlylNJouQ6a5Vsv73zyOX1q/ceqffZJ1eJO47iG/IgPoynNT9TfBH0IRC0mYQDpnKhaHsVi6101ikKa/qafWCr2m3/uCWpP2JsNODiMZFCI0gsGzjJQRnE5kAy1mW3IT6rTF8SPdzSNBI+jGZYFvC22Mkr1GXo+X/pRkJ6uQkyDkA24Fu+M+pZErf8UOi0DEfBNt3NVx4bVNqIjypE+ljuQMro4wDqVTgykhaVt63jCPHegapqkGxCzLwNjf3o4Ur2DpnomnrS69sRutsfB8guY1Nii6h0/cg2BML4rrwqizfUZ5OeUoY/vYb6M2pQGsPOU7ioOVhjHzsEdTK3H9k78cYkb59dhGrDpR4/XK1uoibz/8A9N8GREnuOOj78CxwF7SLHrYSkTM9lzWcGJcQKGvLumaBZJXb89LxDwUOJbUzeHEXaSgWJyd2Lk29FbpDu8xe2RuS30dPsr1oLvWg6nOiacv6mQv/IYK87cjkv5Npao8Qm48N/sxD+TSIrDJZ9Bv2/e13iN5VFTcTRlN5f+pZPAk1Wedk7h
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797996118-282058
+X-HE-Meta: U2FsdGVkX1/OXkLF1/nooAR+L/qFEluutUi0bQM2Fg36Uz9lvxfgT0SBL4ZB33iLFnupJbRau6A8XxdLJHPyr7QaDGKJpFAi4TvgmpKsqtK3hi0zMJCl5IyI7cixbQuyYlXo3Qox1OVI1sfiWraCPDmoryWJffIoq6exzbpE3EVvi/a9gZOOzjjGhLjVUrnbZ8ra52yjxgxim3+G5NzWxcluHpNiO7VHenSt6byJR8gVsEhl1B6N8vKmeJnPBygkdez0FN3xohmnLNJhwIXlpP1KF+ukwL14uHy9vfkqbq+LpHIrMaW2d5TO4uc90e1deCgklwmJFTcTy355izc0VvYE2Z41IEdvEVuBzYsysvcuTDgTf/1+8cIcDZPt0T2+KD4YPwwD04ZIgM+a337MCqLknwKGZOmtVlD30A3skMfeEpmV8qVZ//2X7n3UeMATkLoej1me+N+ZvoMErSqBJ1EVlRPoap23Tttu0ZuactwWgSpCCVXpMtkOqB62U77+kKZL2Hzz9t053ewE9UPgi0e1n55zhkdCqQ9TW7c2by5HKRpSCsEyqKnDOokSwLuDNDCMYm7Se+ffgf9G7DTjx+KM3F0m+wa3yUPwk4kOCw+DjXZ74RJskL3VEbSmGfndgk6c1bS2/4kXIe4WGHNytncTWH9ngkt9hkoCwQhMoTqWVa9wUVlv0ZwNcsbt0dtM++Y76KlNvRQs4vKmZxYk1H1z4SXkkmSD1zLqazyTrRxvNXfwdZr8l/q+QBLGMtXPk1Vn0JscB9Q6mtDcUac9x5RP6Q2O1X7QXiQjA7S2pdkT3cy5nGkuiqWB/AwI/yOOFCVB3YKbXAr9r4RJgCy84QcuJh1e+Dhga4A6W5SZbMOOulp4VOsntrDLGtmjSeKrgttbjwENmiIU8RlMnBkZkhluzlGzhXYj3PtcsxWJMc7zC2IiSvRR7oQWy4lSBlkJaZyBmTJC7TUBkkGILFt
+ F/7pCgzj
+ DAbRJTHSg7HhgHngaGStXE15vj9rGccOuYwsz+4vtOQt09y2CABDeKdB1Sfnllh1yS1HWJlpA01qBBJgBphVYwD6BnOVOz5AD7MwLjcKvJV+m7BGU3X8YduDf0wqrgBrjPNsHYxRF7YHIDcRWpMTe/HrnJkK8Vi7qOu7EZsffBMwP0kDlvVOyB6yIHFZy6x+dtBXY+0rZgdpziY6EkBjZ3aACnu9+1fjnpwsNOHWMVJOECPN7AhgJHEwgjSY1GoO3P4otr14BsvDNLNRb3+HJx/fqkfttlsX06K/gNU37zMbQrb6CTmPdBzxOg6o08EzmDXmpf18e7dZq+6bqHMzz2jjdNyCpePRiPsoBQyHTnd08a18GTk7oEYI5hb3jjmYCrOt+xLcsFl4MM+1QEeNUtRlCwXqyEGICYJW8elm+5NrR/SHuF1HlFhkd9WR+CdhCEW++yKJErydIa0xiIbLyzviUiwm5K92uHPaXjR1AdWpDvtcCQXg20KFLSR4zezby038Ps9uHl9BHPCMIW/SMG/qVFYbe2qS41aZfs/1VD3jHNxzBYX3joFS43ljrPe3h2CjYcS0Zlboe6B4cc0s9B3Bqfu2HPAQ8ThzZX7aokb+bNaWXVz1M0+VsqXAdaCDVbv1/Qm4OQDIICPvKUcSyxWC1SDGMlTPjfqy4YgLsuPcg9ock2lRNGF8L1YLAZ951iu8oIPRaFRDMx0yW1zr/lkK3XwsdOgfhDMxVi1+/sHvjCuqYLIZIDO1DxS0s+9Bw0ZzM+d1DdjOLO0M6LSHmXbX0RirUWH1YBcvFuxCjfr2EyIOVlwJCcG4kySX7od19SdLWBrBS+I8vrBkXeJstPzRroVM3ezunwDy4BS4AYCmAfUJjvcBWTIUzgn8fE2gAAiLVfGj6kGvITMMfWtGxf5dM+qFMV+jOBrAU
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,123 +97,29 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] maple_tree: unbounded loop hang in check_range64_in_rcu() on
-  insert failure
-- [Medium] maple_tree: GFP_ATOMIC pressure and spinlock holds in
-  check_range64_in_rcu()
-- [Low] maple_tree: quadratic duplications on leaf rebalances in
-  check_range64_in_rcu()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] maple_tree: missing Fixes trailer for commit ebfee00c0bc8
 --
 
-commit b0b084f7c032db72a215ead89099208894aa2770
+commit fa91a829832346c7a04bfec1bd98ef1b0bdcc6e8
 Author: Liam R. Howlett (Google) <liam@infradead.org>
 
-maple_tree: Make rcu free testing tree shape agnostic
-
-This commit rewrites check_range64_in_rcu() to grow an RCU maple tree
-along the right edge to height 4 and duplicate and destroy it as the
-tree fills, instead of using hardcoded entry counts.
-
-Link: https://lore.kernel.org/all/20260916-fix-maple-tree-range64-rcu-v2-0-=
-0b09de37eb69@cslab.ece.ntua.gr/
-
-> diff --git a/lib/test_maple_tree.c b/lib/test_maple_tree.c
-> index 1c57e8a1484c6..36b315a6811d6 100644
-> --- a/lib/test_maple_tree.c
-> +++ b/lib/test_maple_tree.c
-
-[ ... ]
-
-> @@ -3945,6 +3902,51 @@ static noinline void __init check_empty_area_resum=
-e(struct maple_tree *mt)
->  	mtree_unlock(mt);
->  }
-> =20
-> +/*
-> + * Duplicate and destroy the tree under RCU at every upper-node fill lev=
-el while
-> + * growing to height 4 along the right edge.
-> + */
-> +static noinline void __init check_range64_in_rcu(struct maple_tree *mt)
-> +{
-> +	unsigned long i, grow =3D 0, dups =3D 0;
-> +	unsigned char end, last_end =3D 0;
-> +	struct maple_tree new;
-> +	MA_STATE(mas, mt, 0, 0);
-> +
-> +	MT_BUG_ON(mt, !mtree_empty(mt));
-> +	mt_init_flags(mt, MT_FLAGS_USE_RCU);
-> +	mt_init_flags(&new, MT_FLAGS_USE_RCU);
-> +
-> +	for (i =3D 0; !grow || i < 2 * grow; i++) {
-> +		MT_BUG_ON(mt, mtree_test_insert_range(mt, i * 10, i * 10 + 9,
-> +						      xa_mk_value(i)));
-> +		if (!grow && mt_height(mt) =3D=3D 4)
-> +			grow =3D i;
-
-[Severity: Medium]
-Can this loop run forever if mtree_test_insert_range() keeps failing?
-
-When CONFIG_DEBUG_MAPLE_TREE is disabled, MT_BUG_ON() only logs and
-continues.  If insertion fails persistently before height 4 (for example
-under memory pressure), grow stays 0 and the loop never exits, hanging
-boot or module load while calling mtree_dup() on every failed iteration.
-
-This also makes the post-loop MT_BUG_ON(mt, mt_height(mt) < 4)
-unreachable.  Breaking out of the loop on insertion failure (or bounding
-i) would avoid the hang.
-
-> +
-> +		mtree_lock(mt);
-> +		mas_set(&mas, i * 10);
-> +		mas_walk(&mas);
-> +		end =3D mas.end;
-> +		mtree_unlock(mt);
-> +		if (end > last_end) {
-> +			last_end =3D end;
-> +			continue;
-> +		}
-> +		last_end =3D end;
+> maple_tree: Avoid 64B specific test on 32B
+>
+> When running in 32B testing, avoid running a 64B test as it will fail
+> validation.
+>
+> Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
 
 [Severity: Low]
-Does checking only the leaf mas.end trigger full-tree duplications on
-leaf-only rebalances?
+This fixes a 32-bit test validation failure in check_erase_rebalance().
+Should this include:
 
-When inserting along the right edge, push_data_sib() repeatedly
-rebalances the rightmost leaf into its left sibling before splitting
-and adding a child to the parent.  Because end <=3D last_end fires on
-every leaf rebalance, 75-80% of duplications have no upper-node change.
-
-On 32-bit, where MAPLE_RANGE64_SLOTS is 32, 2 * grow reaches ~61,500
-entries and triggers ~8,000-10,000 full-tree duplications and over 120
-rcu_barrier() calls, stalling boot or module load for seconds.
-Duplicating only when an upper node grows would avoid these copies.
-
-> +
-> +		mt_set_non_kernel(UINT_MAX);
-> +		MT_BUG_ON(mt, mtree_dup(mt, &new, GFP_ATOMIC));
-> +		mt_set_non_kernel(0);
-> +		mtree_destroy(&new);
-> +		if (!(++dups % 64))
-> +			rcu_barrier();
-
-[Severity: Medium]
-Can duplicating a height-4 tree with mtree_dup(..., GFP_ATOMIC) under
-internal spinlocks hit spurious -ENOMEM failures or stall the CPU?
-
-mtree_dup() holds both tree spinlocks across mas_dup_build(), keeping
-preemption disabled while allocating and copying up to ~517 nodes on
-64-bit (~2,054 on 32-bit) without direct reclaim.  Under
-CONFIG_DEBUG_MAPLE_TREE, a transient GFP_ATOMIC -ENOMEM hits BUG_ON(1).
-
-Batching 64 destroyed RCU copies before rcu_barrier() also pins up to
-~33.6 MB of deferred slab memory on 32-bit (more with KASAN or
-SLUB_DEBUG), and the loop has no cond_resched().  Using an rw_semaphore
-with __mt_dup(..., GFP_KERNEL) like check_forking() would avoid this.
+  Fixes: ebfee00c0bc8 ("maple_tree: add test for rebalance calculation off-=
+by-one")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222031645.1213=
-43-1-liam@infradead.org?part=3D11
+43-1-liam@infradead.org?part=3D12
 
