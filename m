@@ -1,117 +1,126 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 34884606A680
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 10:35:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DCA34606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 10:36:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jU31ZIW8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FwxO9XqX
 Received: by kanga.kvack.org (Postfix)
-	id 1ADAF6B05B2; Wed, 23 Dec 2026 05:35:17 -0500 (EST)
+	id 079776B05B4; Wed, 23 Dec 2026 05:36:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 15E006B05B3; Wed, 23 Dec 2026 05:35:17 -0500 (EST)
+	id 029566B05B5; Wed, 23 Dec 2026 05:36:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 04D7E6B05B4; Wed, 23 Dec 2026 05:35:17 -0500 (EST)
+	id E5B816B05B6; Wed, 23 Dec 2026 05:36:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id B78626B05B2
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 05:35:16 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 1BC9B120681
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 10:35:16 +0000 (UTC)
-X-FDA: 85574890632.19.25C23D1
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id C75986B05B4
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 05:36:58 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 4DEF9806C6
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 10:36:58 +0000 (UTC)
+X-FDA: 85574894916.08.F9ACB2E
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf10.hostedemail.com (Postfix) with ESMTP id F33FCC0004
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 10:35:12 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jU31ZIW8;
-	spf=pass (imf10.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	by imf11.hostedemail.com (Postfix) with ESMTP id AA01740002
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 10:36:56 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FwxO9XqX;
+	spf=pass (imf11.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798022113;
-	b=uJaKn6eaaWMaYeix//hL2zz7X9reEkSaAdNuJ9qrfqWVwOMAiVVG3E59lLaZiqyt+9f5ex
-	Yqnc2OtgrjRQ9hcqkcy3tVL3PL4ZtX9Rdrf+H1njMOUPOklG84sHOgbRynt7NDBtbHT4qj
-	1QUNSADmsoZOZyhN5Go8VW4u4f9Vm6k=
+	t=1798022216;
+	b=oBUFTCDSJg2T1gcU5Db/HLxvmjSi0Wrcc1fC9WJHVlj3V0yagbhecTSSnt3pH8ZmpTNcx+
+	cXtHMNRAyHS7ftzcDIv/+Zs3ZOBxAGkiyHOONQQhj+dj2mq2qebPPgt3QJHgndMTA4Vpcy
+	KwL9ymfOM36r4h8N8FeaGlrYpInsLrM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798022113;
+	s=arc-20220608; t=1798022216;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=orAQcVrwk8aNST/gsADWFYkFphjZ1vkaaGnkEt4ijlI=;
-	b=C5Trrc0JdfMPNF0aQEnvpikNx9LKmlfZ/pKMY0GTEY/s5jClA2REEDDvoBuo7cVEm0Tf68
-	uiYG2Nlt0Z5m2yzSZ8hNJWHDbEJclrAFwVSdmkawMVj6IrcgdDdqrCVvwz312s7fc56vDV
-	meeCOpsaFnRiazM2rLnpRQubV7vyVh4=
+	bh=kcGwJz8g0kMUrOHSs5YupJiKKkdy/QZ1H0U3B1h93nY=;
+	b=Nm77nhqL7TXQ8L1hCuEI7/L5vVCwMrRWBJlbCiTK3N4phbXE6zqZqczGOuGBAsrGM0HQLI
+	ugaxwq4kGF6WN9R7UkRh77cDWiJy8jU2ZvlSG39F6hDGI/elGzBxV46ZUad77ZDb2V3c/H
+	m/fdCLGC9+OPOnFy6Og00PmKEwAUs2g=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jU31ZIW8;
-	spf=pass (imf10.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FwxO9XqX;
+	spf=pass (imf11.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2239745083
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 10:35:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09D091F000D9
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 10:35:11 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 13328443BD;
+	Wed, 23 Dec 2026 10:36:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DA951F000D9;
+	Wed, 23 Dec 2026 10:36:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798022111;
-	bh=orAQcVrwk8aNST/gsADWFYkFphjZ1vkaaGnkEt4ijlI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=jU31ZIW84Lm/5NFeo4xN+6PpCQehieHrO8H/SYHyMBKBgHzMbyf2jTEOqhCCGczaZ
-	 z5BbELTQjhtiHd3wbEU5kZUdlX5KyEiLoW8Z3y5NH3my29VR/+8O9T51DKwwNhgi2Z
-	 sbjFfHfh7zsTgh9+ntLzbcMGIs22N5lR+YW/YrMpff4dbLytuhY5OkRAd64bwRH3uB
-	 JVOmARm4iz0dnfK35R7i4WHJRwW+cMQv+dQJsumIZAKThw+P5oiU8+JB3N9yrtUInU
-	 1cxOfFu9vFYMfW7leFSorOWFD2pQlHxnnOic16REHFxj/KMHq1aKXV64qbzcwUna2+
-	 Ohals9mROeEvQ==
-Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-921cf98f9e4so10553456d6.3
-        for <linux-mm@kvack.org>; Wed, 23 Dec 2026 02:35:11 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH6h5cSZ73gFT9Qa8vINjvUPItmCFGoyzNSf763p9Bse5XYNGV0BilVQCzq7Pf7HKA4ovH4xtC3ig==@kvack.org
-X-Gm-Message-State: AB4q+uEfU5GoAmqSnEyjAr9CfU13Ng58u5dRp4EbCN+0l1jQkrl4zsth
-	OcywlgpxsQRvDQ09awtKYjpQlu+CG5pGNGKNBnWGiyMVf7Iqx0haS/xiiFRV7PaWjxKkDs/K02y
-	I15urALPB0iQjEfujIEHUrWrj8aMr2fc=
-X-Received: by 2002:a05:620a:4552:b0:94c:a370:37db with SMTP id
- af79cd13be357-9562e0f21famr876914685a.58.1798022109984; Wed, 23 Dec 2026
- 02:35:09 -0800 (PST)
+	s=k20260515; t=1798022215;
+	bh=kcGwJz8g0kMUrOHSs5YupJiKKkdy/QZ1H0U3B1h93nY=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=FwxO9XqXjQeuZiFMaakYrzqfD0pID7qqZ3sBnau5gnJiE87CJUprW3oGQ7vnKtQ6c
+	 /b3XmZGtvxxKYMECIslFy2od01YwF+Dg48+GeocwWI+RC+O2yQ1kjTjI1spncn63ec
+	 SKbtyzQwTR+5EAdNzCSvsGl3SjsxTExFlb0/i7GK2IEAS0FX2/gIPxQW/2neMVNycq
+	 7NCn6sSlNlF+8CkQhDoEXb9FGBFdTUHWKvka6frS/gW5wwOe/PCmcti4Zg3dHL8qwk
+	 Qq3zu1tA2k+SC0a5UlT6UkU4EDu7agAwEo0qzXLLQ0gCn7QDb0YddypyR36oSPzUMF
+	 2YSCoFmVM8HPA==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
+	media-ci@linuxtv.org
+Subject: Re: [PATCH v12 36/37] dma-buf: system_heap: Allocate shared buffers
+ using CoCo shared memory allocator
+In-Reply-To: <sashiko-outbox-274562@kernel.org>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-37-aneesh.kumar@kernel.org>
+ <sashiko-outbox-274562@kernel.org>
+Date: Wed, 23 Dec 2026 16:06:41 +0530
+Message-ID: <yq5atsk4jnba.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
- <9afaa6b5-851f-4df9-960c-7499ec84f885@kernel.org> <ayPzHjoPXMe8kEgT@KASONG-MC4>
-In-Reply-To: <ayPzHjoPXMe8kEgT@KASONG-MC4>
-From: Barry Song <baohua@kernel.org>
-Date: Wed, 23 Dec 2026 18:34:58 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4zFXUzM2Y1y-eNYvRTBJYHmdoe2+g6+ukUXFm6Bnz3vxA@mail.gmail.com>
-X-Gm-Features: Aa3M54oonLZ5VdipZSLXr1l4holFpD842zqaZ_AffUUAXAJnH1oxlPxnTtLJgKg
-Message-ID: <CAGsJ_4zFXUzM2Y1y-eNYvRTBJYHmdoe2+g6+ukUXFm6Bnz3vxA@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 0/4] mm/mglru: walk page tables under per-VMA locks
-To: Kairui Song <ryncsn@gmail.com>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Chuanhua Han <hanchuanhua802@gmail.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	Chuanhua Han <hanchuanhua@xiaomi.com>, Suren Baghdasaryan <surenb@google.com>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Mike Rapoport <rppt@kernel.org>, 
-	Michal Hocko <mhocko@suse.com>, Michal Hocko <mhocko@kernel.org>, Pedro Falcato <pfalcato@suse.de>, 
-	Jann Horn <jannh@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Matthew Wilcox <willy@infradead.org>, Yu Zhao <yuzhao@google.com>, 
-	Kalesh Singh <kaleshsingh@google.com>, Hugh Dickins <hughd@google.com>, 
-	Ridong Chen <ridong.chen@linux.dev>, Zicheng Wang <wangzicheng@honor.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: F33FCC0004
+Content-Type: text/plain
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: AA01740002
 X-Rspam-User:
-X-Stat-Signature: qja7r4n6gxwhayfiwhfso9k6fpgdsykr
-X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: 43ipisa4qqq9gfzsjoroc1dt83491n9h
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798022112-66948
-X-HE-Meta: U2FsdGVkX1+ZB/iW+wqwqM16B+EvOg4+O6AZjUElNuDA5a0xWVMguxB/DDQGIHlwXqWGUbI1L7c6a3XLFO3tBqpBmQdj81Z6vZl6IHb0ZIrAC3ZoPQ1BlKX34PjtsHwmXPDfQy+ZHvd7N/F+7vje6+a5TK/WvFQEjPhlERfbCQsVUGk0HlTaXMJ+v8FkjLaI/1Mf49zcwUO0cXRCaYP1Lywbzxnn8iXSPvsuvHo7dGlwJyCKKrqsswaaj6gNjFm06Mcenmyru1hWXEDeYiTfclqztO8ecgj7ogIehRRBauh0QS1Qc/W+qjzJb4szvh6h7Zm5AXdIq6yg6beiWppHxjJz/Rrj6EjesbhKhjo7NsicZ5uZmmKP48XjG9GtW2PHmXLvvWk4ZVasO/8pxyUksK1ux8ycBI/bvEqTpGTpG57+SK7L+PPqrLv+UoU95cuwyrbN1WunOEIca3da9sGY7WdAw90gygvic0Q3LzId5hyMbq1dJDNvtEOAy9bL7LBKBW80GimuJsHnq0ddgDtnp/k0fEkfALAgCv3YTk4cR5TOund2Kq38ha4jNK6FGveu3DhjY9YkAeaxUS6faSnmw7LsjAE+u7ktt+JKpY17KdnqsA0iLPtNIciHHydynENERlULv5wIsyreV52QWB0lnoUwtJY9oCAVoi6dRKLVMz1CjkYBdkh2ktSt/TBw5UUlJZI22TfHaYaOYd+Ox031/1+A93Q9AcdzzFVSkRNrTsfkGOU12SFMvJIj3tQIcA6jkmOvdNhgzTMLodUn1jK5yJajO1AbSppned/Qvt3Yxl3qO4EBwkCRd8WrI9sFtfOsoiFfmz+fVTMXBYuPFk5aWxsrOBuHzQ8tBc61971m3WptUnaP0L++vdXhYjD/azXuyHI2Rv/G8rzChYHGyVEL0IqYHKK2NSuBoz5/P2wDjDVd+sZgqCpBISM26lb7luoJYEwJQmr72/0M5lljTKA
- xNJrqU+l
- i+DELhoJC8QcDhvYK6R5kvC4r2XP3G74M36Mk+ZX3rRCiVMiaNOhPqERTunzMn4rSTIJOZAamSCQYITHwcFyGFxNHueD2T7frZacLeMxWrBA+s3HedrC3id43FsHUgiyPQazvWGQbmvAdaF0pjo52SlR1/GG59lsRMZoucxA/YQ3/tQe+eduahq7/nZKBre4iwvvC0z4ME+/VEVmYOFzHcCIu6nKtkWWdrEJPIpMcK78IDLSEy+jNeTksMXWJFlCROuCPCiihST/0y3Wxg1FEtkI1+HS8QpsW5gCaJkmPp+FdGaIqDcB+7aH5H6gy4JnSifNz88p5LSTjwVefNnDd8FkxyOqt6hVdvbIYHZjc/3+nxsruOFuKdmipW1azcUu3Qcm4/vzHsaWJjqzFS8OQhXKyytmYpimAue0R1CJhdK5FT8nDQRY+ew+AEv2YQhKo6vUAA7FE4a11H9FtSNT5+SpmmZ/Sens3c2BHqYo2ZGoAnneFAB7B8XaxSRpeH/iQtBodZJp1paxeSPLK7PJ2OeQHMxqChWOaqQpYLUR+g6kl44moBLudZNqN3g==
+X-HE-Tag: 1798022216-975072
+X-HE-Meta: U2FsdGVkX1/AzPT8GGD3SO75bCeUqSn8YWUWcdynmwvbHcLFm7yhcXKr6koEuEC0x3YfJz3QztEPEYRwDoucRaHSMxPEtnbmYwbEWSYhO5KcCSYui6lmsX3qyap/7p8AHAV9WNxB2kO3cHmq+Y7EnRiVXPuNX3mzT7sGJzj3N4aoNCwPRG7K+VoLPF8P0vsWpRnyR4TB87qAst2paKP+w/1JVQoSix5/Vt9KDeQTKbwjbXcNCyPhRlcqBpk9NXKJY6im2EiwPwhkkEC2Gp+a1KMHDrPfm1pFO6kz0G0RNZPsUs/8tuogRHCX2DyxNU1CfqpDeygp3A5nHY6f/oyD76LfSrVNg7W/gLatJv/H7KzyeoDmlXg04+VXivhL3lh+ZQRSMwgNYhvwd3VCD18ZtkUm6kfofygbhbjSB6Sp4fOBcETjZ0xYnTO8RqQZUv0zgtAk7Xd07CYqSI65jL4FfiHHrW/niuoq94AqDgAEGXlEtQSp61KEfCZyy577dxadevRhDo0HFcaLJvxZI8eu2H5hu7BJa/4va43Pvz/+NSxCRA7USLC/EXP0P3eBXavv8QeCc3unappSkdCC4qmXgissYRN8rw0iRLvASl2FIWvQas10omjpSIfYYzmL6UrzI6d7EjqG/hQ6M7h5/bKzhVTTIXdKTYp1SZFNzQUhY+BKNIF6uA6qlUoayaIYpXSXEv4GHAvS+9GU7Wf6S2iO+bTWfltLUghKLKSGKZzaKfCGiqGV2c7phwEKIqMVSGUmXpmWhK4+Wfa2VzBtbw53LaAZugpGS5jiWmHZF7+OOlTrBwYOieCx6+D4kuamoLhvbu7ckb8U5kxV132oRgzrVZ9G6TPLR5vLy/f/EUZSGpHQ5njRYiOANt8nXlHiap2LiaGJrrCzXHa2Rrv5N0q37VGFB/Am+HZqMz7n/b7DNdZF8/xnZBgGgxLi6aaHPfbG+gkB+Dyr9o3GkX0jLB4
+ naTPfOC9
+ urXz64uXgOEBDwmeya/U0JQZpaS9QxJBML/jvu2znAoDkdr9anuzgxl4CbDFiYAZMtzvlxvdGXgLiJ497kJ0zL49RKIjnS9zuVe+iiUXYjg7qsUnKED3qt1T7ZekYPQu78rLP21Hm+hU25UAeIO7VZD06VmWUS0bUPxkYOBop1G456nVFITl/QNgG1Lu7lySyuezYEeL0eYCUF3MbWD4pUG/tvavKH6nJBGQtqFGEg0zvKLpuMaJcq7f0f92ITCDKJMg7/Rn077jRo89Ez+HZmeBYQs7V64K0fyJk0RHeXHmpJtsa68NlRrr9Hx48v1Ih8O4d5BNv82a1ki31rkxtSTR90ggFxQkBWEEOcQ2dabyETaExHY2xUPBcv+FzTxYuLnbruaG5NJJyfhwo642r1/81qPZnHpXjj9mV8pjaJuwMLeQ64U+wgzr8cZWCxKxTHHq5cDinU3+OWoOpuaZcVCALaQN5gNhCtq+g76voNxw80dfxiTSjwfkNwQ+KY5PHS6ch
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,70 +129,102 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 23, 2026 at 12:25=E2=80=AFAM Kairui Song <ryncsn@gmail.com> wro=
-te:
->
-> On Thu, Dec 17, 2026 at 03:21:20PM +0800, David Hildenbrand (Arm) wrote:
-> > > Series layout> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> > >
-> > >  1.   Preparation, no functional change: should_skip_vma() takes the
-> > >       VMA and the walk, so that the new walk can call it directly.
-> > >
-> > >  2.   Walk each mm under per-VMA locks instead of mmap_lock.
-> > >
-> > >  3.   Keep the PTE lock across a handoff at the PTE level, instead of
-> > >       dropping and retaking it for each VMA in the table.
-> > >
-> >
-> > There is a lot of hand-crafted VMA lookup+walking code in there that ma=
-kes me a
-> > bit uneasy.
-> >
-> > Does it really make sense that vmscan.c implements all that itself?
-> >
-> > I mean walk_trylock_next_vma, walk_mm_per_vma and get_next_vma_rcu.
-> >
-> > From a quick glimpse this is open-coding too much in vmscan.c
-> >
-> > VMA (lock) maintainers, please have a look if/how it should be done cle=
-anly.
-> >
-> >
-> > Last but not least, it was raised in the past that we don't want to mak=
-e MGLRU
-> > ever more special. What's the plan here?
->
-> What I have in mind is, for the page table walking part, it can be
-> merged into the generic walker, and optimize the generic walker instead,
-> so others can benefit too, while de-bloating the code. I had a try locall=
-y
-> and it worked fine, with even better performance for some cases, while
-> removing the burden of re-implementing page table walking in vmscan.c
-> competely.
->
-> Once mentioned this somewhere but not every one reads every lore
-> discussion...
->
-> https://lore.kernel.org/all/CAMgjq7DzLFcznTqVaRneoN+qa9StPTvcBwHMdLM52Zbf=
-Z-ffEQ@mail.gmail.com/
->
-> But I think it better be done after the recent cross memcg promotion
-> from Barry and PUD filter from Baoquan, there will be a lot of conflicts
-> with them, and the implementation may have to change a bit after that
-> two series.
->
-> Also add Barry, Baoquan here, how do you think?
+sashiko-bot@kernel.org writes:
 
-Hi Kairui,
 
-From my side, feel free to post the RFC without taking cross-memcg
-aging into account for now. As for the PUD filter, I'd also like
-to hear Baoquan's thoughts on this.
+ [ ... 65 lines skipped ... ] 
 
-How to sequence these patchsets is a separate issue, but I'd be
-really glad to see your patchset early to get a better understanding
-of the full picture.
+>
+>> @@ -439,12 +429,14 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+>>  			goto free_buffer;
+>>  		}
+>>  
+>> -		page = alloc_largest_available(size_remaining, max_order);
+>> +		page = alloc_largest_available(size_remaining, max_order,
+>> +					       cc_shared);
+>>  		if (!page)
+>>  			goto free_buffer;
+>>  
+>>  		list_add_tail(&page->lru, &pages);
+>> -		size_remaining -= page_size(page);
+>> +		/* Sharing-granule rounding can exceed the remaining buffer length. */
+>> +		size_remaining -= min(size_remaining, page_size(page));
+>>  		max_order = compound_order(page);
+>>  		i++;
+>>  	}
+>
+> [Severity: Low]
+> Does setting max_order from compound_order(page) defeat the order-fallback
+> latch when the sharing granule is larger than PAGE_SIZE?
+>
+> On a 64 KiB sharing-granule system with 4 KiB pages, when orders 8 and 4
+> fail under fragmentation with HIGH_ORDER_GFP and order 0 succeeds with
+> LOW_ORDER_GFP, alloc_cc_shared() returns an order-4 compound page.  That
+> leaves max_order at 4 instead of 0, so every remaining chunk retries the
+> failing HIGH_ORDER_GFP order-4 attempt before falling back to
+> LOW_ORDER_GFP.  On a platform with a sharing granule of 1 MiB or larger,
+> orders[0] and orders[1] also round to the same order with identical
+> HIGH_ORDER_GFP flags and repeat on every chunk, contradicting the comment
+> in alloc_largest_available().
+>
+> Latching max_order to the orders[] entry that succeeded rather than
+> compound_order(page) would preserve the fallback behavior.
+>
 
-Thanks,
-Barry
+Updated as
+
+ static struct page *alloc_largest_available(unsigned long size,
+-		unsigned int max_order, bool cc_shared)
++		unsigned int *max_order, bool cc_shared)
+ {
+ 	struct page *page;
+ 	int i;
+@@ -368,7 +371,7 @@ static struct page *alloc_largest_available(unsigned long size,
+ 	for (i = 0; i < NUM_ORDERS; i++) {
+ 		if (size <  (PAGE_SIZE << orders[i]))
+ 			continue;
+-		if (max_order < orders[i])
++		if (*max_order < orders[i])
+ 			continue;
+ 		flags = order_flags[i];
+ 		if (mem_accounting)
+@@ -381,8 +384,14 @@ static struct page *alloc_largest_available(unsigned long size,
+ 		 * does not set __GFP_NORETRY.
+ 		 */
+ 		page = system_heap_alloc_order(orders[i], flags, cc_shared);
++		if (IS_ERR(page))
++			return page;
++
+ 		if (!page)
+ 			continue;
++
++		/* Keep the requested order, independent of allocator rounding. */
++		*max_order = orders[i];
+ 		return page;
+ 	}
+ 	return NULL;
+@@ -429,15 +438,19 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+ 			goto free_buffer;
+ 		}
+ 
+-		page = alloc_largest_available(size_remaining, max_order,
++		page = alloc_largest_available(size_remaining, &max_order,
+ 					       cc_shared);
++		if (IS_ERR(page)) {
++			ret = PTR_ERR(page);
++			goto free_buffer;
++		}
++
+ 		if (!page)
+ 			goto free_buffer;
+ 
+ 		list_add_tail(&page->lru, &pages);
+ 		/* Sharing-granule rounding can exceed the remaining buffer length. */
+ 		size_remaining -= min(size_remaining, page_size(page));
+-		max_order = compound_order(page);
+ 		i++;
+ 	}
+ 
+
+
 
