@@ -1,93 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7A020606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 03:22:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B9AA2606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 03:22:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QoXggGsJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QvsXLnkJ
 Received: by kanga.kvack.org (Postfix)
-	id C3EB46B05B4; Tue, 22 Dec 2026 22:21:57 -0500 (EST)
+	id 2A15A6B05B5; Tue, 22 Dec 2026 22:21:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BEF6C6B05B5; Tue, 22 Dec 2026 22:21:57 -0500 (EST)
+	id 2517F6B05B6; Tue, 22 Dec 2026 22:21:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B04866B05B6; Tue, 22 Dec 2026 22:21:57 -0500 (EST)
+	id 18F4A6B05B7; Tue, 22 Dec 2026 22:21:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 86A846B05B4
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id E11DC6B05B5
 	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 22:21:57 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 3347E16045A
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:21:56 +0000 (UTC)
-X-FDA: 85573798632.22.3802AE6
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 8AFD2100005
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:21:54 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QoXggGsJ;
-	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 38B2C1A04DA
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:21:57 +0000 (UTC)
+X-FDA: 85573798674.03.71358BB
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 51780140006
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:21:55 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QvsXLnkJ;
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797996114;
-	b=gdtw9+f4mEht3agP+pII4P72I3bJtImgUZrNXXoRa163clCXGCmrB3qRZLDCmBLfDqGmIh
-	QGgD4E4Z0W+OZf5Gn3pemQJjxQbMkwMxwsGhjLzpoWUGOzJvjuZCXsYY2lzTY60XHY1Wrw
-	jR0r/69WQ45L7TdxN3oeOhGpaavHvXA=
+	t=1797996115;
+	b=ccCe4Nbn7rEwO3R5IwtIT2+1I3dYjxiOMbZ54yqN3dCU4awSM2i1rXocsOVrSd2TI7Gx10
+	NRM970lkXdy1VvtJ/Gyqaw+oBvpVVvsvjzH1SDODibAlIDlYITdjYDKEODs/EC6cPgLi1P
+	Ne3as9vLPPL6CyNXJW/ng18MvyUzlL8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797996114;
+	s=arc-20220608; t=1797996115;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=YtNvX+EST1O8yQP9/OCP+Gp9mSKc8O5piZQWrNIf50I=;
-	b=JnmUDgzJOCIOAJHENWBbgd3g8MdDnatqYPYF98MXje582h93BKggk06BSfWolGqQxppImI
-	HRvk402bXJ/dl9yzLf70r0SQ8ojVZFRgGy01Sb5KGEmJ5bs4hEZez2MC9oXTOb+HygclED
-	fGQhV2ZPcN/e0za9v1i5fu1gG1DqzeI=
+	bh=oHgX5uLHBlUZKH3ClB90bck+Bjj9PtTFv3qIs3f16ks=;
+	b=2uwa3FuWi2Mi7BJSNANilJKpywyafgVIcJmaw50Z2gXYO1kKlIlyoSTIX+wfwusztE3B4H
+	MovOdjv2CJ9wdLffHcsfmN/CJxuLFFIHUIHSQDhj0K5dyYD5gMyGTMa8m9vgb88LAz36AB
+	386A1OP0NT2wzb4Y3gYtk9ivUQS9FtU=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QoXggGsJ;
-	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QvsXLnkJ;
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2916D60098;
+	by sea.source.kernel.org (Postfix) with ESMTP id A981F43DAA;
 	Wed, 23 Dec 2026 03:21:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B45151F000D9;
-	Wed, 23 Dec 2026 03:21:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5827D1F000D9;
+	Wed, 23 Dec 2026 03:21:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797996113;
-	bh=YtNvX+EST1O8yQP9/OCP+Gp9mSKc8O5piZQWrNIf50I=;
+	s=k20260515; t=1797996114;
+	bh=oHgX5uLHBlUZKH3ClB90bck+Bjj9PtTFv3qIs3f16ks=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QoXggGsJiF3JCzQYPLpSychwJydDz79112EEOrHObeQCN9hPfmZaSRQJh1pQFbnRQ
-	 Q2Bojub0Qcpi0zaFTkl7zUAjG90xR7FJL5ifxelRCAu8xdY8U8H9INhB5hR+k/tWCR
-	 460EtP6GPpzE7K3rNgjqeNLfY6f6t4BelTuY+y8UBmaTwWLtzdB1DG1l98jqMTM51l
-	 kY3KyhdYlDgm4S+wd/NltgB9OyoVIAij7xw3M2kYVBrAab4UWNO5mtyINBbkq2DqqP
-	 gxeN2QLok4EsEvLDgqWhY+sUbJgWbhzCFbzqv1Igaz0UMNlGfUTA25Jeo0/4eYvhQE
-	 MojTeY0rTRaVQ==
-Message-ID: <sashiko-outbox-285343@kernel.org>
+	b=QvsXLnkJC3k1+IAdN8NjPYfoBff0622ImuhC556a+G5BTa4JDk3GalJg5Ez1pLs46
+	 5SJAbyVW8twY5RWTtvwK6rJPjHmyKcZd+4xgpBmmwqjpCmp6ufpv1rzVAeteboFM9Y
+	 Dt9FyAR4KxQrhAyiUWVMXEBzB4JNpilRk4F00dIp69QOiFbkCH/aAxOhAXeJn2vwdc
+	 papzMiCH0dZTHKkoqbQCB9jNna9S8wuw49uPWciiawQgDAG76a9cy3Fcq7XrJQBb6H
+	 bfYg7fo3U9J3j7QZqo9/KO4a0evWWhwVTg1MJ6b9ai9ZkF9WbNT/TTZaA8BcMBoaKn
+	 vSp2tir4St/7A==
+Message-ID: <sashiko-outbox-285345@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 05/45] tools/testing: Count maple nodes freed by kfree()
+Subject: Re: [PATCH 07/45] test_maple_tree: test mas_empty_area() resuming
+ from its first slots
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TGlhbSBSLiBIb3dsZXR0IChHb29nbGUp?= <liam@infradead.org>, "Andrew
  Morton" <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org
-In-Reply-To: <20261222031645.121343-6-liam@infradead.org>
+Cc: linux-mm@kvack.org, "Alice Ryhl" <aliceryhl@google.com>, "Andrew
+ Ballance" <andrewjballance@gmail.com>
+In-Reply-To: <20261222031645.121343-8-liam@infradead.org>
 References: <20261222031645.121343-1-liam@infradead.org>
- <20261222031645.121343-6-liam@infradead.org>
+ <20261222031645.121343-8-liam@infradead.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Date: Wed, 23 Dec 2026 03:21:53 +0000
-X-Stat-Signature: zbi7gf61kg88k5isymot4wpxipufhrz7
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 51780140006
 X-Rspam-User:
-X-Rspamd-Queue-Id: 8AFD2100005
-X-Rspamd-Server: rspam09
+X-Stat-Signature: jdwrsn61qymadnps48m6ymrscgm8oidh
 X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797996114-773933
-X-HE-Meta: U2FsdGVkX19nSW8hbVW3NojRxAnAWe3tmAvcwPJ/jMc1MABQ7JqcJQM0TZ/BqQ/wf3a6KOxFluzCiyHcqOLISvImvs6ArnVEH5vkkR0CMswlQ2qtoKOiHnkdNJZ/j7zhBTuFp4qfBnTmfcbM/18tEKOT8lgAyxwDS8qiIr6Bpgexb5hlcz6zvWFJivra/HSa3I04eWg7ISGqsrw6j3k2DVrFO9pAqXLdzBzlaI6yHZP/UTQifTQ81OgdtS90acocm6B1dhVahvCfjiPINylUPY5Tz/IimFLmAKPZGceiQJkUWbPXZk2sRjG1/UMiuwCCf8SsPX4ClyKbNvsm+D5e71ZWmroy1CBOGsqYIpvsdud/UHRnku83B2X0Xr3tJwjf/wEXuifZJxqafzkqwNq9KLiu9xuOCJfeLTVG1H7kx69gZ83A6bl1WeSxOSDOOPymaYLqfW3fsxdzOfwWbCXDWxuF7QiL8NHUI/4Bj3vLHASLNLQNm/bsKlgwpKcN3Lh5toja7HZLglfB+5I40tNaEYnpjjJYHz+18chc6VyM9jE/5zmDU2wffQBdNH3/5F7Ld3wWj0PmQZA68P948W52T551OE1/EX4AohAMG0QKh2epW80W4dqRMPNnZ8ZM8D9Vwp/5kS4ktD5qQJUf6GsdiEBvj7Zw37nGdGHLMqgZbmcNE/BRRPdwIL81vGQNochsEU7Bk7USXeNKgshzG2ym4nFtPZjo1IVo623MHnTcb5XcJj82HhTo4XGguzyYnrfnCtbTU2KnSSXis/jp8Q2qDQ7SosCiErVe3+UQgnIZOc1B4O0uCQTr+dQV9Bq64DNy+mNEOFcltYv3tTXj0QXcDLRMImENzBrcMvN9XKSkm79z3XxcdyxUPyF0UTB7sl4edaH5DUrUhsQd9mGnY2wAmHSsAVp04jcohIGpXlqH+WvL70GZ1nb3LQle3E1J5sAKab53Qbi5cwH51Dn9spw
- dPr3j4+E
- lUK3ibGelaScvbbZxZ8nYitUe4OJpgQ/ZWa9ybvEXBLD4qKP/2vNyFkl9/tG+PzAzf93u6oPIWN1uFzzMaXyPXZIldVvOpxLA+W54QtzA5R+9ie6DMF4O+epXMjpsSBd6Jj3CPHW5NY6wMmzqC0L5fHH+EgFfsVtc5RBXkibN3MH6J/Wuajs+nUjNNENQSBa1jRAUSXORnRmYc1qsTimwHO9E4gOdmQTooI34D3MNwHVT/uvEzH9oWjRH9HkzPU/S5qlrlK6ZcYZXJCREZ85W3WKvcqwwiEpKm/qjtRU90RhOQFFWMXPsbgpTw/+tZxYqRGqjWSBd5ZqMgDose50arhXH6XXMt3wuxXyYMbetGrEgulK2sQbvEWJy89UjMOiW+CXw9FmhA1RiPTE2fmBQtb2kAv6F0415ttKhb2gNMGLS7DdmK4Q1kUL4YjxYSmowWenMgj1W/512MW/SySgM84Nw5zZpeasROkqOyAZMIczBZUzuuUIXD8/3LefGT3OGnr//8GzgR7jE5MwIt6l3TGlzLch/15UB77V6JXADmBAj7lPb+XY6rB11oYVjTJvrLf61+EBXvYKWQnQmtnw/F7f1KUBAG1kBMqUngV5FDeF9vEP1YHb3Y9MR9xj9T+SSjKt9C0GQ8xaVrVSMb6gJ4jDr8LmBxFQN78zVOiH65YwOccKLNntlHpijRn4Qp2h85j5L/DzGVM2ewQ2YSX0ICSmLKaWCkxTL7O9mllB5UZ4g74X7o7bb8dCtdqWUx2OWhfQ0Qd13nxW4t0Lon0hEpKFaDLzCiRr2/RzdYHUqnX2fSuDO8UC1DVi8EX9sGrpUS1gsAh7ZTpjZClFCHyq24wmdSA==
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797996115-530180
+X-HE-Meta: U2FsdGVkX19C2IjEKxvB/pUU2K0YqUdVK7PHnXhGGW5F93niHnanIxpTPCSw+ucKyUCUEsf5D5RMqC/RE1MahJ1VM+b/5+Byg945V6T9aOlt/yMu1U8wVxtfgEZsN8Gm5HdW5hib0AoMWmDXy8GzNMiGArccsKLpqdS+WqOYgIsnICwUa6Ijgco7N0VmUd/AgfZRV9HYaJulZx1g1z1h0u7JldYbT4DqoN4pa40Iv3w8j3wujseVzBwtcYBqcDA6tPkTjaBHT5WrwcjP6lg6uJ+jIWVFl3gGYQpxHwztK+vJFnH0WOBUzjM+ST1Ti/x15YY7T6RXVHYOI+/9I9Zsd/EFrW42HViPdFYRXR/7ra73lxzRNOIe31Pivrqtm1FnB0QknSUlK43ozbo40j9+jB4I+1Q/uoNBOizUaiIRGb66RPHfhbTCNe5EL9oyLCOlKPA5S+P9F6Ejn/MhCywWbGKYMaN7kEZeA083Ge7qtidV/XkfoQMBz2yvB8mqG2X2fyUfzzwcQGF0uaLgLs9OSrZDvM1vnQiBVU8M0AGj+s9jUagOH5jDWvP8k7J2sCChNNwJu36nJwECHjgnnHMdEPURHBxcFUosvFKpAIeQWCEU4AKL1ptxgDe1GJeCMKpjz704LuwXGF6XgPOwq9SvQCX6HpXPrWytM0G810y+YF6GHYtBcmykAFSYpYNKQsB9b4l4tOiDtLgxSABqf32puClSCPvMbSEN2Fb569JcdO+/jQaGbDiIShZJtGuiyT5FqxKx4Ukrn7NR7OTL/6bfbBdU6NeYJ42WP98D0X8AJTTdA6Sle+BedEv/kr0a5j8Fh+im4Z91tkyZRPvjS2N6w5jHOTVPeuV3qcCihmRdjimmgYhARw2ApBA70aEkcgcajA1W6SDDkqynY1tTwbHVcohlk0hFaYrfNcuzMgWgAwhWCO02rqS5inJ5sl2Bo4CDqpXsul175cAHGmZE3wV
+ 46UVUe92
+ Sp+N5JTLkwN+c5eMBXz6bPcXLRH4ig5fKI2aDVidGpEFrWB2ibw+p4prnNH3s96sfDP5R1pIl+s9k2KGKr57mBqtxpQXyPwWD2s+fL9T5sa8bAaFqZ9i2lmmc/xyrSp8SGyVMAnCFqsjHwZDrl7bvM4dOJMT6S9jXvevGv5fGLxF7FOrDdNOWg4ToHDEdKgQJzTBx6rBd/fzt0AjyqlYH331vN11+J20vX8kJhQsaaVBmiXBu0XzuHB48v1GZAxCn+GbTWEJDwcIHdkWzNbRah8wXCX5BnLMhdBi11PZLPEiOtGARvioMAPulirMIXme/G0wRFPzQA36OsQYkR0/Q5t6twkqRr7ipku8G8RiHGr0zR8jlrxyk7/3tnlm2T8xVRZ+LJtTCjUF4DBFQUYfQl9HmiC4BfXW6VSN1Oslujg/7ujXCV7WwsDUgx4GWISJsAjAEl/tAw1+mtqXZ9OOQ91LYhXEhDrHnVhkF6QXoe8IUVzC9rqqiLJturfUZpK5+bgf4Z53iXqjttcBCDehtIHi0z4kSE17bfsdfNs6clv/GQC/y1c4lMIkEhCrDuhv+aS27VPOf5UgslwImSJA6ySDqXAf23jGsZRsBzSsGfxQUfIhmcxYQA6BI8G90bc1fiCTtbnMY3W7XJ70YxBVq/GTupLUbKMpKlEtKqj27t4utf6Dw1W+dbTDbdZSu6jAitgJqgUjtnGIR2+QrbR8piEad86Nw5UGbBjUvc5iaC0/qLaNIzMybKBFTI3JPJdsNSjhL0n9RuEv+Y+e0cI8zI2b3iYZ+1CSu7nPl2ZAd539+AJee3DvsgLY1ZxEKvmpcMcpox5szl/kfS4TX4iiP7xDy1DMhuewNBtc5OjYPXpu9b1Je2XcJIj04YPk0ipnLTB9gDWIRNF4AnS0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,33 +98,101 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] tools/testing: missing Fixes trailer for maple node kfree()
-  accounting bug
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] maple_tree: unrelated blank-line deletions bundled in
+  test_maple_tree.c
+- [Low] maple_tree: MT_BUG_ON() double-evaluates mutating calls in test
+- [Low] maple_tree: uninitialized loc read on failure in
+  check_empty_area_resume()
 --
 
-commit da43693c916eb9c849910f3ee5349c54b8f1eddf
+commit 41ff7fa587fcfea76e45b2f46b89bf4c4b1ce6d5
 Author: Liam R. Howlett (Google) <liam@infradead.org>
 
-> tools/testing: Count maple nodes freed by kfree()
->
-> Since the sheaf conversion lib/maple_tree.c frees some nodes with kfree().
-> The harness kfree() is free() plus a kmalloc counter, so the node cache's
-> count never comes down for those and a leak check over maple nodes counts
-> them forever.  Send them back through kmem_cache_free() around the include
-> of maple_tree.c and rebuild when the shim changes.
->
-> Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
+test_maple_tree: test mas_empty_area() resuming from its first slots
+
+This commit adds check_empty_area_resume() to test resuming
+mas_empty_area() from an active state and allocating the gaps in order
+with mas_alloc_cyclic(), and invokes it from maple_tree_seed().
+
+> diff --git a/lib/test_maple_tree.c b/lib/test_maple_tree.c
+> index 48e08dda4952d..499cd24e54781 100644
+> --- a/lib/test_maple_tree.c
+> +++ b/lib/test_maple_tree.c
+> @@ -202,7 +202,6 @@ static noinline void __init check_dup_insert(struct m=
+aple_tree *mt,
+>  	MT_BUG_ON(mt, ret !=3D -EEXIST);
+>  }
+> =20
+> -
+>  static noinline void __init check_index_load(struct maple_tree *mt,
+>  					     unsigned long index)
+>  {
 
 [Severity: Low]
-This fixes a maple node accounting regression in the userspace test harness
-introduced when lib/maple_tree.c switched from mt_free_one() to kfree().
-Should this include:
+Should these unrelated blank-line deletions be dropped from this patch?
 
-  Fixes: 025f93101bb4 ("maple_tree: Replace mt_free_one() with kfree()")
+Twenty hunks across untouched functions from check_dup_insert() through
+check_state_handling() remove extra blank lines unrelated to
+check_empty_area_resume(), adding review noise and potential merge
+conflicts when backporting the regression test.
+
+[ ... ]
+
+> @@ -3917,6 +3894,33 @@ static noinline void __init check_restart_no_node(=
+struct maple_tree *mt)
+>  	mt_set_non_kernel(0);
+>  }
+> =20
+> +static noinline void __init check_empty_area_resume(struct maple_tree *m=
+t)
+> +{
+> +	unsigned long i, loc, next =3D 0;
+> +	MA_STATE(mas, mt, 0, 0);
+> +
+> +	for (i =3D 0; i < 1000; i++)
+> +		mtree_store(mt, i * 2, xa_mk_value(i), GFP_KERNEL);
+> +
+> +	mtree_lock(mt);
+> +	for (i =3D 0; i < 1000; i++) {
+> +		mas_set(&mas, i * 2);
+> +		MT_BUG_ON(mt, mas_walk(&mas) !=3D xa_mk_value(i));
+> +		MT_BUG_ON(mt, mas_empty_area(&mas, i * 2 + 1, ULONG_MAX, 1));
+> +		MT_BUG_ON(mt, mas.index !=3D i * 2 + 1);
+> +	}
+> +
+> +	mas_reset(&mas);
+> +	for (i =3D 0; i < 1000; i++) {
+> +		MT_BUG_ON(mt, mas_alloc_cyclic(&mas, &loc, xa_mk_value(i), 0, 1999,
+> +					       &next, GFP_KERNEL));
+> +		MT_BUG_ON(mt, loc !=3D i * 2 + 1);
+
+[Severity: Low]
+Can this read an uninitialized loc on failure?
+
+In mas_alloc_cyclic(), the error paths jump to out: before writing
+*startp.  When CONFIG_DEBUG_MAPLE_TREE is disabled, MT_BUG_ON() only logs
+and continues execution, so a failure on the first iteration leaves loc
+uninitialized when checked here.
+
+> +	}
+> +	MT_BUG_ON(mt, mas_alloc_cyclic(&mas, &loc, mt, 0, 1999, &next,
+> +				       GFP_KERNEL) !=3D -EBUSY);
+
+[Severity: Low]
+Does MT_BUG_ON() evaluate mas_alloc_cyclic() (and mas_walk() and
+mas_empty_area() above) twice when an assertion fails?
+
+Both definitions of MT_BUG_ON() expand their argument twice when non-zero:
+once in if (__x) and again in pr_info().
+
+If mas_alloc_cyclic() fails or wraps unexpectedly, the second evaluation
+runs it again, mutating the tree, mas, loc, and next and logging the
+second return value instead of the failing one.  Storing the return value
+in a local variable before passing it to MT_BUG_ON() avoids this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222031645.1213=
-43-1-liam@infradead.org?part=3D5
+43-1-liam@infradead.org?part=3D7
 
