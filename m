@@ -1,98 +1,89 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1D871606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 07:24:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 966C4606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 07:46:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c/+SjPTW
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OtKHBKMM
 Received: by kanga.kvack.org (Postfix)
-	id DB6786B05B2; Wed, 23 Dec 2026 02:24:03 -0500 (EST)
+	id AB1F66B00EF; Wed, 23 Dec 2026 02:46:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D40006B05B3; Wed, 23 Dec 2026 02:24:03 -0500 (EST)
+	id A13746B05B0; Wed, 23 Dec 2026 02:46:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C2E7C6B05B4; Wed, 23 Dec 2026 02:24:03 -0500 (EST)
+	id 8DB8A6B05B2; Wed, 23 Dec 2026 02:46:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 581D56B05B2
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 02:24:03 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id CFFD98038F
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 07:24:02 +0000 (UTC)
-X-FDA: 85574408724.20.5A2CD03
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf04.hostedemail.com (Postfix) with ESMTP id DE8324000A
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 07:24:00 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="c/+SjPTW";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 6D82B6B00EF
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 02:46:33 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 1B4EDA95BA
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 07:39:49 +0000 (UTC)
+X-FDA: 85574448498.26.BCAE3D5
+Received: from mta1.migadu.com (out-37.mta1.migadu.com [95.215.58.37])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 0F474180014
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 07:39:46 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=OtKHBKMM;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf24.hostedemail.com: domain of xu.xin@linux.dev designates 95.215.58.37 as permitted sender) smtp.mailfrom=xu.xin@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798010641;
-	b=0ik5vUJ+r0pouDqvH2YSbi+dfHYv9+URs8P5ur3b+AlohfD23mYuO2X5/t19Z6JcwSv5mx
-	6uuhMBkXIctFafKGRj4h50Q/Fh3a2RHhjXStZlH1Tp8QFZkiRyrDGIL7PkplgYNwAuE82j
-	vFrT30RKcSupvLYdQdkkE3iPsgS3e90=
+	t=1798011587;
+	b=NwHT7GMR1r9WR9RL3vYx4waJCzRWPvUnLmYFUsT/ckntHQSXR2alhxkF74fb55fGCtR6os
+	PzIFpWx7jHjcs7MWiQA/EMXk3S3B81x8zyxQLaI3o2Abl5oJQJXJc+/IkcNWRLdDDiIeCT
+	YvIbzX19qzSl/Jrm9nlv7gbL+//ZY6U=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798010641;
+	s=arc-20220608; t=1798011587;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=I7bWUFcFg0ZYcpFcIqEwzViZVU3bXv4j1j6MOdeWV0I=;
-	b=7h+QZmnvPZSiYVYKSLB34bfdbL0RQkv0+WTSNMYL0lXSIdxu6bsbZDFZfzK3S03Yj2wbBp
-	bgNU1rHenTMfw1+bllnavabiYZJhQu7/6dFPNDO1a3jSstYYaVR56VtkSJah+VlicTK4B8
-	AmngNE44XDi4FICd3cn+6Vz4an8ZBHo=
+	bh=YQSD3wYQCp7IsBrNLE9S1LTGlJj01P29ucRalNtTu74=;
+	b=nokLJtTrXe0XrOAhZaEdHmdVn6ytKH91HLDSjG8bjf4vSPP12C4gkTpy4hMOYg/p7hlLx1
+	u7rynJQsv/2y0R9D3CLhxODxw4vT6m7Wa7u82uzNjzHslo4Ln+G0GmKiN54P6gt4B4z+L0
+	H3m9H29SzkS65z4Z560e73O8Z6qIZWI=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="c/+SjPTW";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0880960CFA;
-	Wed, 23 Dec 2026 07:24:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 593AE1F000D9;
-	Wed, 23 Dec 2026 07:23:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798010639;
-	bh=I7bWUFcFg0ZYcpFcIqEwzViZVU3bXv4j1j6MOdeWV0I=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c/+SjPTWMp5CuDX7sYnmG5uFSo54IXmWjDeJmYDrTOj6r3ssREkLDaEMeQOCVi69X
-	 5OU+kgzR8OZC3nrtbwC5Is4Hsg2yXyq31lYNlwCY3aTyhGsx2If6gALbljY0CXoVx/
-	 EiPD1sTCzTc80Y7tX/wOeM5z2jyno3xv4IzTKKOJ/zk8jYmub7apoi63chGBscYFho
-	 0XWygUJAzmhXewvRgI8j15WE0lPF+KJ1bqVkYdrvbWohkpZcpWyBFlwfCCnq5X820F
-	 ifIklFFgJnfWbem+HEIn2CDYZcoLGIT+P/ClWqyMAvwp18Qwmn09jDkB0cqLYPI/F/
-	 ga0T2J+qTMz8w==
-From: SJ Park <sj@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: SJ Park <sj@kernel.org>,
-	Lorenz Barta <lorenz.b.barta@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <shuah@kernel.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH] selftests/mm: cow: check malloc() return values and fix memory leaks
-Date: Tue, 22 Dec 2026 23:23:46 -0800
-Message-ID: <20261223072347.65676-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <eb774f10-e148-4102-9d2a-466c2a04a79f@kernel.org>
-References: 
+	imf24.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=OtKHBKMM;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf24.hostedemail.com: domain of xu.xin@linux.dev designates 95.215.58.37 as permitted sender) smtp.mailfrom=xu.xin@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=6m/iIu6KhxbUQSDNtz2wG/0akU4W29IEqpMjXBeJ44o=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798011585; v=1; x=1798616385;
+ b=OtKHBKMM0T7E3i1M5L3g6tk+GYifoxQ0qxSamr1qy7taLVsNI0D6XG5bRgXRmjtEwKBRASGL
+ n786qTZiwk+UpU9vUsjDL8kTWYiJqqSd5lo3UFpFDY43Z9Txp7qMZVHmGxjNiIoI1l5aMTgcd64
+ IKSyn0GvnkJtdiayRRjB5svc=
+X-Envelope-To: linux-mm@kvack.org
+Received: by mta11.migadu.com with ESMTPS id d67d1f6e6661a778;
+	Wed, 23 Dec 2026 07:39:45 +0000
+X-Mizu-Trace-ID: d67d1f6e6661a778
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 23 Dec 2026 15:39:33 +0800
+From: "Xu Xin (vivo)" <xu.xin@linux.dev>
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: david@kernel.org, chengming.zhou@linux.dev, akpm@linux-foundation.org,
+	shr@devkernel.io, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm/ksm: reject a zero or truncated advisor pages_to_scan
+ bound
+Message-ID: <ayt6tQmGufqOHFbX@dgvxl46587.localhost.localdomain>
+References: <20261223071623.1954855-1-ruanjinjie@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam02
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223071623.1954855-1-ruanjinjie@huawei.com>
+X-Stat-Signature: 5axfm61iufs7acyfpfupfi5fthaso3eq
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: yuzinad33etn9mmhr417t9zs4r535ohk
-X-Rspamd-Queue-Id: DE8324000A
-X-HE-Tag: 1798010640-888327
-X-HE-Meta: U2FsdGVkX1/TcfYJN4xfNsvqt+E/JuiZK55iJNsVLlKEVDohzpFAss7ddtauBejzh0WHgdWSqW02vpIPW6/cUjCe4cHqDbv1mv30uM1bywZwE2T7YHIt5iQhDTBC8UGSVyqD4Ev4Def7FEsP732vygXPz05nzzZXDuQdXXg2/1rDpg3tiPu6UKbZh204Z10Szes0UWhVptB/aj8VUEC/c0HPBpkEKdLGv/sWY2qdtBvgkHYJogU+iGrkLvYWadrVkS82EG/MZbL8B6EJz3SfOKBhJhpET8+HQJUoiiB4rpPxUvE0y/wcZXFxwynDRlat1sfQAjKTTg0HKN1Z87ZF7xznBNFEKl76jYaxMJPtXoJQJg7tgzMBGQaCGHUQX1Xun9I+J2rKZMViBTVSoTjF6ZkgQBbmMuo6LR9GvccoD9cicb7y4pqmslQ6QDU8jErRVPH+JtNpfHrfzNosmoL1hLWaB0nY8Mjy7SQkpTQgrXbz5WfyUgoDVpa4e9l4CTgqg0eI0cEOJM8Bv9+DuYfDQKzD+aENIYpbwwdkLvgM84qQNZGshpwQilgEsWNhy04bQ0T3tMS9boPsUf1978gGmRT7OeZJf4nI9Uri9mbfzs6T7haZeh3wNQwsw931kzygpghRekUNiryXPVBwiO0p+vQpAb3zUhE1cBgUYDl3E7TKiuAkd2z/8cQiRm4sQCYazCU7BIFVab/Z4zm4pVicj03/cW3FeqQ6rL3kEzyb1MxzrFLiFB9yOA2iSNsjlIqdcEerv87XbK7/y/nRFXiCtSZsdwPUyif+ajqWrRCJamE5zWN7OCtUPDjnvSiri5RySLr365JUCbvpJamU/azehFNv/okuPaRlSJN9vUaActhdm2vM0jU5uI9Dkldpr/8tlEPMP9RQzgimCuMhcp0Wtw7XhM9wUZWRN6u8UBl/63ps7p3uU54v8eX/faQG77hn+9imeY3kzaYk3pVoDaa
- BTV4vK9l
- t4OJIlR52qqNZj1++ydFPYYEJ4G4Ba6Wql01c0fPpeg1peFOYn0UDtGxc3iSiDkrfGm8MN94UaPPJa0DH8IHawAyFLndLj9gDmF1BxCWO3DuMnVb0/GOHGmePCq+ClluzlQzNIE1pfPiVuH3DYiNnKCTNpRZta/W/IvdffTHeGXo553xth0i9HIxGbXNIk0mTYP8IVrKd0r6ajyspfr++bqIlNDmuRqb5nTEeohIJQV3lRoZlyzNJpOwLGy3nKgdcI6EPBlVgsFv9RbvrtdUIaPgXxpN4LZxtMzjZ8Tse2X679NbtqcpXzEJNqVhuto3MPMzBMTqVxxwQWAetqjseHGDnrt40jSyEavw+QTy7kMvwKgXpMXcHM7LlqTTAGP+btqx4dXO98/demaUDe/K3xP0c545S5vI73m959/seOJA4tMQTeP9HI5uxuXp8/Uxor/W+ykQ5SQIbfufb+pras6qcykrZzYF4aAMlw5hJMoA5T4I2hTDi57uf4KLdGDqwX2lazg6dnzeJ2CpadCFsAjwIAg==
+X-Rspamd-Queue-Id: 0F474180014
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1798011586-11760
+X-HE-Meta: U2FsdGVkX193OSlfnwzqzGynx7kxAeMbi4p+IMkTEz5mRUn4+K4YKS9nNNcGcSEfePU5Z3ZbM0t/qV5Z1R3u6Zeipe4C3dTy/EX8TW6SuoeD+laGOcdVT96V4S0FiBseErA8vvGoGMk623ifh4h+JhlAm2WL3lw0L93xB9nSBxeDM/gZeKpjp01h6t9Xhea/dwFmXbYsCQFt8R+rAYozXLJXDSjf2cAgbSqVu0Lu4fiHuIJ4G3vtP5xJ2tvfnkWKeYunJPTnWWvLWq/L73rn5+S+g++qf/7bVRqnyitwDmANKASu42bs+wkTBhtKxvIL0ilAcSohktLe7v834VKFgnLTAznm18fJc/cwk85bKfP/qIAsj01Kxn0/L8Hf8ioYC1Uwvu+gMoDOBOgVFeoqOfjareLHVGSPblbQQONjRwnSAihfpNnIFyCxOVJhZMH53yn8hn1p6JxlL78tJBV1W+pmqBSG++g6SgW9TIHjkTgPCSe1uRH3cv9sXZhM2KKmV5vT1tMQ3ENtXUL1Ivyhqsq4pUaE0he5pfOMhB5iLtQrh7toNQ6U4NmvvZG9wTQ81LxD+eXHjHQNv3t/wM9ffR0dasH/XzYDLce5x93EeuJ/9uD8mFl2Zjfpf3O/5U1Wa6rNn0ZTEtDQQXwyopnL0i0J0hFjClfSvBvpundySI0s8K8nP2Z+BQF4Kw/hNMPzYGPZdQ1XNKvlWakeb9kyN6DKp5HtoGkfqmyq1jGVrmK8it+Hk91YkNN/6IFhvDkngtoyf1IYT5Kn/RTD+9ybslEheRCsLR/mgEUddrWhNKmp/C87KaOwOEdxeli+g2hvdcVn1jXdrm3CSEVcwm30X+1mDoOBbAHT5jdaGbtssMVoa9DFfmWVLFMfvKbXScSNep7c/1Ysbwjzy6uKS+zA4I6ijRkiWl6HbQhKNMWlDxl+m8HxDp4k8pLtTYw4WpdaFLGfi1hqrTP8jilE6K0
+ +l1KhYan
+ d1/A1V1sf9IKPmYIVeuqC1k21nZliDfLc/FYqO4TiM9cJ6sUa/yEFYWCtzqb6MGqYzv0Kx8vkrlgbXnEKvTWs9qTfMw/5hfQimcqfWLl9/n6V26I1FXCgXd2jiGdwVb7/SKV5HTURSVkHdxw257SqmKlEEjEd4MsG8kPSoUSgNm/Jn1pL27euUpm8EhA4lh4gUzF6WfUYBPTRVQsHqlPnK4hV/09fojMQRjvt+eB4L91NwCuTOVFTEuMKBYs3wiIxOLalpm+KQf5FxZ0Ru1ioUCUnIXrcNekQ3T87NyeNFiLeRIVv6FcXM1+Am4jrZD2XSYkb7kOPn5TQp149nBzIqTFsYMqBFUfRJ3K9Y9AbTukdiOf6XW4/mUswMVYqsuMafZrguurPROK9rAjupOmTwZwtwCs7pw8JgvzyKYosp90GNwcQLYKklJ5lWq7uS04u9A2+cHvVcUV9GdTlPz8jYSXEDn53UCmrO9FsNjCaMZcX+FKjRSQf+KTOk79tJrsb80+MGzXTuB4qe4R840/a2I9mdFrPEz6ot++8
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,27 +92,74 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 23 Dec 2026 07:18:19 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
-
-> On 12/23/26 03:04, SJ Park wrote:
-[...]
-> > Reviewed-by: SJ Park <sj@kernel.org>
+On Wed, Dec 23, 2026 at 03:16:23PM +0800, Jinjie Ruan wrote:
+> The scan time advisor only recalculates pages_to_scan at the end of a
+> full scan. Once pages_to_scan is zero, ksmd scans no page and no full
+> scan ends, so the advisor never runs again; with pages_to_scan_store()
+> rejecting writes while an advisor is enabled, only switching advisor_mode
+> to none recovers ksmd.
 > 
-> Yet it will be ignored during the holiday season:
+> set_advisor_defaults() copies advisor_min_pages_to_scan into the unsigned
+> int pages_to_scan when the advisor is enabled, and scan_time_advisor()
+> caps the unsigned long pages by advisor_max_pages_to_scan before
+> assigning pages to pages_to_scan. Both stores accept zero, or a bound
+> that truncates to zero in that assignment. Reject them in both stores.
 > 
-> https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
+> Fixes: 66790e9a735b ("mm/ksm: add sysfs knobs for advisor")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> ---
+>  mm/ksm.c | 13 +++++++++++++
+>  1 file changed, 13 insertions(+)
+
+
+Thanks for your work. Make sense to me.
+
+But Just as David said:
+
+"we're closed for everything except urgent stuff during the holiday season, please try
+again next year after we had a decent break"
+https://lore.kernel.org/all/78c81b25-b867-4825-babe-329090390415@kernel.org/
+
+AFAIS, you can resend it in the middle of Jan next year, since it's not urgent.
+
+and feel free to add my review tag
+
+Acked-by: Xu Xin (vivo) <xu.xin@linux.dev>
+
 > 
-> And so should you, because we don't want to encourage flooding us now with
-> non-urgent stuff (and this one here has priority < 0 ) :)
-
-Ack.  I will pause reviewing non-urgent patches until the end of the holiday
-season.  Thank you for encouraging calm holidays for everyone, David.
-
-Happy holidays!
-
-
-Thanks,
-SJ
-
-[...]
+> diff --git a/mm/ksm.c b/mm/ksm.c
+> index d24b129932bf..11c274aa79e4 100644
+> --- a/mm/ksm.c
+> +++ b/mm/ksm.c
+> @@ -3965,6 +3965,13 @@ static ssize_t advisor_min_pages_to_scan_store(struct kobject *kobj,
+>  	err = kstrtoul(buf, 10, &value);
+>  	if (err)
+>  		return -EINVAL;
+> +	/*
+> +	 * set_advisor_defaults() copies this bound into the unsigned int
+> +	 * pages_to_scan, so a value that does not fit truncates; zero
+> +	 * leaves ksmd unable to finish a scan and run the advisor again.
+> +	 */
+> +	if (!value || value != (unsigned int)value)
+> +		return -EINVAL;
+>  
+>  	ksm_advisor_min_pages_to_scan = value;
+>  	return count;
+> @@ -3987,6 +3994,12 @@ static ssize_t advisor_max_pages_to_scan_store(struct kobject *kobj,
+>  	err = kstrtoul(buf, 10, &value);
+>  	if (err)
+>  		return -EINVAL;
+> +	/*
+> +	 * Zero stops ksmd at the end of the next full scan; a larger
+> +	 * bound than pages_to_scan can hold truncates when it caps pages.
+> +	 */
+> +	if (!value || value != (unsigned int)value)
+> +		return -EINVAL;
+>  
+>  	ksm_advisor_max_pages_to_scan = value;
+>  	return count;
+> -- 
+> 2.34.1
+> 
 
