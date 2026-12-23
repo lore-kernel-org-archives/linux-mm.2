@@ -1,93 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 33BC7606A333
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 20:22:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8BF06606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 20:34:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4Vlk9NTA
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=qh08+gz/
 Received: by kanga.kvack.org (Postfix)
-	id E5CCC6B00EF; Wed, 23 Dec 2026 15:22:23 -0500 (EST)
+	id 7E9346B00EF; Wed, 23 Dec 2026 15:34:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E0F506B05B0; Wed, 23 Dec 2026 15:22:23 -0500 (EST)
+	id 74C3B6B05B0; Wed, 23 Dec 2026 15:34:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CFDD36B05B2; Wed, 23 Dec 2026 15:22:23 -0500 (EST)
+	id 5ECBD6B05B2; Wed, 23 Dec 2026 15:34:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 94C226B00EF
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 15:22:23 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id E6D4BC090D
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 20:22:22 +0000 (UTC)
-X-FDA: 85576370124.27.9DB6242
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	by imf04.hostedemail.com (Postfix) with ESMTP id AE9344000F
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 20:22:19 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=4Vlk9NTA;
-	spf=pass (imf04.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
-	dmarc=pass (policy=none) header.from=infradead.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 362C96B00EF
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 15:34:31 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id A911C40904
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 20:33:54 +0000 (UTC)
+X-FDA: 85576399188.01.F619F28
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 854E2100029
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 20:33:37 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b="qh08+gz/";
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
+	spf=pass (imf05.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.41 as permitted sender) smtp.mailfrom=chris@chrisdown.name
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798057341;
-	b=wOOLMwvhbwGOWVh+lM8dqRl8AnPGugYCHHtZAISbGQkhLhlJ8iBlbGyYMc2vQpEoibsqno
-	xCHo90CCj9CbVWsVMwP+UoT9id/ULgi5blm7QI42T1vCI1TUCqUgEutl79mpMN4XRXZFnX
-	C79BxX751R3brp3V51YiYNaXCg98hiI=
+	t=1798058018;
+	b=XNEHJj8LFnve/xebr5Gf2xfV7ii88umclXisxu1SUkTGPj2fuMf4ZfEOiXSx61hVtmVk+U
+	33m/oJ3cQygS0Ra4u9p/CG56ojCNb/g5VqKOMKn11+w1Xp23a+XDcrJ6sbiv3ConZfvDWq
+	DuyrYA94G4SPIrvEkeTEhD283lmVLdE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798057341;
+	s=arc-20220608; t=1798058018;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=MQT13PYK/5agxigvLaBqfyHEK7Y+m18HX7xoLukOCLc=;
-	b=x+//5o+vPfBGjBCOSwm+OSAlxvhUty8UDqUniezt4VFpxBFa5xfJMOxdTjQ8DXHKli3XyU
-	oa1yprKxJg95cqk1ii2b134rgLoIwFQl26AK4/uFmBr2KUZ4OhXWpgQMiERRPap4jTeQMe
-	57Jo1csKDYNmen0xAO506OD1HNhsyos=
+	bh=7uYc7FFoxoj9HLQ45U9W4oFLJcmSULQt5TNJvtwy+Is=;
+	b=lq1BfRItRmMX4coJ5tjYj73fIipDT4njfhBotH/v5Ad8UB+E0veKJykv9HB59DJnKwUge8
+	mleafNC3LfexaItEZROGXF1TaH/gLQjiRSPp3ynRcwPVJE4dgvuM9cPN7g/dbLSIiAcST+
+	tVXgvPejCrCu/z0fqadvf6Bxjw8+UBM=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=4Vlk9NTA;
-	spf=pass (imf04.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
-	dmarc=pass (policy=none) header.from=infradead.org
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=MQT13PYK/5agxigvLaBqfyHEK7Y+m18HX7xoLukOCLc=; b=4Vlk9NTAoc7+WSLgTKZB30WnqQ
-	kA70XgjSvH8g3AyPjjaSadikAXFIIWWojDj0Z6BH2mbyVZoW2zh03aG6bhRbl+Vi/zaj+zQF9CT4l
-	B01TyBZ8k+4Pg0Cp/rsDaFV8k2sxnC4gdczncO5pm0WKzMERJQ7r82TP+Wkhfe2OXTyJ14aCva666
-	8SzuVQyXyOQPmEOIt9ylUiAEKkzF+mycb4opkjTfZ9OLfxsYOTYJz+EXMf1VxgVqEVIfZKV5KaOxs
-	LIgRG4JEjCOc28VpfBtaWYB6bB9ZSOU27OlH0Hp8zbOZISUtA6U2Gp0yX4jB6bqDK8rWWV2u8fGn9
-	Jz9d+6vA==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgSql-0000000E4s6-1bNX;
-	Wed, 23 Dec 2026 20:22:15 +0000
-Date: Wed, 23 Dec 2026 15:22:07 -0500
-From: "Liam R. Howlett" <liam@infradead.org>
-To: Francesco Francesco <francesco149@gmail.com>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, David Hildenbrand <david@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Pedro Falcato <pfalcato@suse.de>, Tal Zussman <tz2294@columbia.edu>, 
-	Paul Gofman <pgofman@codeweavers.com>, Muhammad Usama Anjum <usama.anjum@arm.com>, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [BUG] fs/proc/task_mmu: clear_refs loses soft-dirty tracking of
- a page under migration Attachments: clear_refs_migrate.c, fix.diff
-Message-ID: <75jst44qcdxjwmb7j33v4lo4p4sqexsqat6kjzvtrqarm2pkfb@kfatstdrlp4b>
-References: <CAKUCg-YXscUjKwuYsn53ue4ZYEvWAaS5yhDYdu5NUOp0NGLZYw@mail.gmail.com>
+	imf05.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b="qh08+gz/";
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
+	spf=pass (imf05.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.41 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so16659715e9.2
+        for <linux-mm@kvack.org>; Wed, 23 Dec 2026 12:33:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1798058016; x=1798662816; darn=kvack.org;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=7uYc7FFoxoj9HLQ45U9W4oFLJcmSULQt5TNJvtwy+Is=;
+        b=qh08+gz/47mtQvOR2FPKma8wPTvbQnHlU7ZICJaEQJ0wpkKywTzwaUTIywRHUPVMut
+         vNv7ZYMrrIvaIwZMADoK5DZkCjEuN+6jxCMUlYkicmJGYg1PEEdFqtPH9/90hm6Miep4
+         4IW8YJWcupUmZHVSol+uK9aIQ8/j5cO9ig164=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798058016; x=1798662816;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7uYc7FFoxoj9HLQ45U9W4oFLJcmSULQt5TNJvtwy+Is=;
+        b=Bao2RQ1C3vogLasahz0DdPJYZQeP6fcgXWDwN/5zfahRrQWm71T7r11AnbF3DEFga5
+         c06c6BMY+ETvQgZMfi88adu45X9u2HmTqlBDpRhclKFEyj9uMqPBXZio54GjX6qklNH7
+         +2p7V4m6cGlpDhCB6XmaOHgvgK4y/JjnONkQ5CC32X7gWlOmInm2t1X3Tt1cmxEgp5OL
+         m/paviMER1Y2JMMoV9VRVx1IfyGLjGFwH7ghoe3Enfb4OLz/GRkW8xl0tJeiTC6OvTTA
+         mN+FzZl9UGdQfFsnk/eBDY4kL1hiUB1MaWFS5Y/AdGYIV+1vpjag614O7+D1RiipDInA
+         JXxg==
+X-Forwarded-Encrypted: i=1; AL+hErG9eweYw2psjWXytq8jsHqsk3RTaJmTWTxvPqLZCiR5PBah2Cy5zlVAHO1TyeShLAaxNRsjsB+DDg==@kvack.org
+X-Gm-Message-State: AB4q+uGDkIi9XC8XtCmc8dhxFY/OowSptXmC2l2rCmhOcmmC494omEAy
+	nPkZXXEbxco3vTXpSDifcZUyOkEK0Jldx+WjnJharHjTJe4dS5rr5+XJoy1vd0fykdISN+K419K
+	zjazE3xI=
+X-Gm-Gg: AZFdTZf3MgqT36APBbJHZ2rR+AOYjoIx84kOwY6umRJ2SMNJQ4VZeZt3r5G3V7z8Otn
+	4zP22xAdVF8L6gYc7ZfIXS3kmPQw8wvy+/+D9g63369fadq2y8vaeqLwuwm2egae8zCMrKeUwud
+	5Enw4GZQ2+hFjnLvlDPrinfuh39MCe5oiVHz10IBIdNJ97indOpVz0qRHjPNvRPb1ZzdxI5ukb/
+	MsFPQRlCNsilOwYIsOM7CqZJimzscPSEImf5rcSC4cZXsvdnPligkCUBS1jAqzY24DbZ1u/rqnU
+	OI7dWvxvFriOooTn2zb5WUp4OZv3fIDgTpMla41ufRPpmDHDo674WCkDCQS86xfV+jBUu+cg7dy
+	nnc9WUI+RJjOmr9CnFv2ftXXVIRF0caQEkR4kJKwtN3s7cw0JLoOfeJbkHoo+wzP84o9ohjCulC
+	cEYIT6V5jKd//xNEy1JVPT3dZfr01rQVN8ZY8AcWcVmRtUbsOHOkC0wIRXt3VJMlNQERI1GT98z
+	j0H56s7h7eY/aKubd5aPvRnyIMZPiL7MjXIKr/MXiwNnvoQufGWAJJaqAQ+L5woaHrNaoZlR6HT
+	JzRoJQcUWfWVdK8cOwJniUUe1Lx9Wi/FzPv9hLHZMA6H7pBxQZX10GUu9Q/kyx3lcYZMH6oic2L
+	ylXTuTtqqyPAmtYi025ji/NjCf5AUUBgFKDO8GXa9aVvi4oOije2tQx4IxHZ+miukcn7XkjwuH6
+	nkQ3O3L0NaGXpXH4HxQ+xJ2p/O2u84O6iyT+KwRAImGn99F1AZtKXGhm4Z4HdFStwst6ynJHrsD
+	bQjE6Fn
+X-Received: by 2002:a05:600c:4ecd:b0:4bd:bb06:c608 with SMTP id 5b1f17b1804b1-4bdcf8b8dfemr123524945e9.27.1798058015954;
+        Wed, 23 Dec 2026 12:33:35 -0800 (PST)
+Received: from chrisdown.name ([2600:1900:0:4a00::])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm412610025e9.3.2026.12.23.12.33.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 12:33:35 -0800 (PST)
+Date: Wed, 23 Dec 2026 20:33:32 +0000
+From: Chris Down <chris@chrisdown.name>
+To: Long Wei <longwei27@huawei.com>
+Cc: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <shuah@kernel.org>, linux-mm@kvack.org,
+	kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, hewenliang4@huawei.com
+Subject: Re: [PATCH v5 0/2] mm: memfd_luo: reject seal additions while the
+ memfd is preserved
+Message-ID: <aywwHKQjFVR8qOtN@chrisdown.name>
+References: <20261222045005.1049317-1-longwei27@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAKUCg-YXscUjKwuYsn53ue4ZYEvWAaS5yhDYdu5NUOp0NGLZYw@mail.gmail.com>
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: AE9344000F
+In-Reply-To: <20261222045005.1049317-1-longwei27@huawei.com>
+User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
+X-Stat-Signature: 5a38gty9u93fteh6st5x8zt9rmnqnrhg
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Rspam-User:
-X-Stat-Signature: o53fdd183a53yhfo7txowi7wn4nwoxma
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1798057339-84374
-X-HE-Meta: U2FsdGVkX18Ed5ADfnyTsLTW6U7XMRKYh1YqdwkeM/SQzST1sUT26R5QjpJ9FLj8GWgjK3QcbzL+5kAbHBuMXbVxWfRvOvhDimQYZSyojQHZfeK8dh/bS+wfXQFyEiv5xPJvu9dv/lUkwbxjsUIq78N6CLbLlV8mWdcqvHS4s0SISVgsrlpd2S/JMRgku7jmtheLwc8u5a0XgdxIqU4u6P1k65Tw5SVEYGOUI5SIEKjiwJak/11mlclsjlPdhVxbtLQgYhLlbIZiELk+NPuc31edobO/G9lpGIq7zO74RFV89lDufOxTcRFe14gD9RgLXlH9r7t//+Odruaf9/l2Mr7KocgLR9mqh0FBkbhSlMzcugkdsTnxeP1VSY7vFZUpByfPbZy4+XbYXldPSYo4bB38jrDBT1xZy0GxNgbT7RfFxmE2Toz1wr15G+oEgcZrJfBCci7PQmbdve8ddGYVv7Ln16TjghgQymcoOuPs7jxDq0QipXr/GqnGWGIOFJr+LXCml/iPJOXAd7S9CImkv2xAWm/YqdDJx2dUF/1XPwldl0YTPyjrL/G52/BoSX32pTxM12qkSE41lLbFqs43NEARJRfM3gVMU/qx6KQy9zt0UjXwjzYHRSVSCKWoUT8YXecxH7EvbmzH+a7hgEtF+ReeqSpGOsv5/WZNhekaGiaHEds49qFLTxwCEvO88uCGEMjqSwUDMAsLOvPdjdAK7rcA6y9ZBOQECCvjHslIyOiLgT1wr4P7l/fxCeVghegMWwVgn29NTp/SfQQfve+hiALBDw0Os80bYrlS0hUM2tkjw/JF7Ibph8M/g7uf1HUNSjmbfclueNSPUqKOR1/SlalraaZVaaO9m6tapfY5GMm2+vA4hTk+uVqnieZwr0G2N7F55sibKAx1mUl4vFlY0TLxhK3v75P+hENmB1l1hKnCiVP9N6mf+dsJFXvYdGyPq9tCjYZ0iQNWkbH6DvP
- LFwX19ZU
- /J+6hW1DEiCTFCdUn9MBlNmn8Fc68Cunh6qiXenkV70KhSeTJ7v1qkCAvSsgGFeT4zGfOrdmNKunG+ntTbWnloadEUlZIXccLKUdxr6KeO2W2eTCdTjUggryh5WfP3mGI1RGjF6H626SEYjQwu5ImCbmGkfniDx6HqLNtLq/buHydyWAE0FwgY+JXJByd/a+bGZRgf8S1DFLrBIprIzmPT1UdJM5NkAX7BZWJ5Al4Kk951VDRKDsA7ZWI3yUwwXI/VQP0exzg1Uvt/3qb1GHQmbHMXvvgHRVPqdeyb7OThFqM5YT6SFL0BrrAgcj/XzK5KKi4K13BcP5IiMSmn1UQVk+uIo/kE6vOKy4uj0YgQTBWtUjYOjzwt4LyChpH0QWbEUBaNtpXs6+boTm0S058rli5CUoBbWfGZ0tE6FQZkNFm8TwGnwSzyjjlYuVYWn9BhFSCwq9r1M+kVw+mPajkiPrN0VPKYg4cTkDyNYGzTdnAejxST6Vo6JS70p9NE9rEsajLgy+X6ohfJFAUebNXYhQTCoN0n1L51HNHPTRLP/RdqiaYsfyZqUBctQ==
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 854E2100029
+X-HE-Tag: 1798058017-34535
+X-HE-Meta: U2FsdGVkX1/fp3S8W1ZKTFq93aX8Pofmr3hqdScOYwZyPbuueEn7C7xF2DpRIaF9dK5juCBcOAuWxb/IgdIHmwY2iH0wxjC3BK/sL5Og8mtbjj30c2iRaFbYyV+r1631CVKXYcD/4o9E4gdo8vTGOSDHl9skBkZNTZr1R+vAYIDLzaBCyVoDhTZqZh158yCzHP6NSXNujNXMWYCQ5aOB8WAa5N+142mIktUntxPGxQQaIzEAxp2ROhppRrAa/QxUI83TaRObkZRZqzCSroMGe7MuFzwVXs/qm/tkNOE8YBB0a5Jf6KIhUWnkKTIB0bcMe/JABZy5nNcnCn9SmWNFiJW87w9WGyxbU33T0r7Ly05+bgrmzzY5ZzRgwb4VCTnnmc+OVWi5v+F9mqom/YxEt65yGwd1N4sjAgs14btF5n608zQEVI36p+6H+UwLnWX28FLehoK1pesubfuS3E2mg+m3zOaFhduJjLJTPLToy48v2tcZsSTnkJ6uHcqnl5uLdeAAr8FPhM11jtaZ/LliG35aAFCCo52YraHxICK5jm/9RMwb6L3AZZCGDmPBuS44/dfCmuJ9MMay8eoou4rrcdwVYE4knaydUEmMY665q32HnAisVDTMBboz01HwZwQOP7b6+x12BaMAi5fcZeN8Jvm4LR2M4czh3BKLu4pnr/+A0IF1Ndd8rdLC73T+2TGsu3Wua9wUP82cBl+GbPL+l7g2DCEklNb51dOjP9XN/liZ47qhaZFtFkfsEx7r/Pq0KJe8iSbMjTRFYtnkd+AOKdB95dMB7RepcLvll0DfsUIa5QA9CbSYwv+lRy+mMbj/kx1atHA/ZvIPh+CF7WdaJNn6OLEygcOJUejf7MXLDxZHFpFhE2Lea5vFYTRcyvh4uNvS+ZPYLR5K6aOVdt84HjH2FjVv2Jw30Ow6g8a4FcfssxntuKtGnIAtWiHctAK9XXrUzg4LJB/pSWOxQj3
+ uAgr3khY
+ bUXFVEsbp7pe2kJ/i9KcYiuia/a5ZJ4Jdi1/l+2vN+OSjhrLMWL3KZcDsRKpWB0DW4LPamwEYh5xBPXhElgKdyXVlze5ktSoJlQKCtXSu5W/PbMzcv8+cW/cDS44fILeAkdu0jHlaC1WHga1fB9c9fMDwnhOt8KPX9DSpy6/Vw48gtVAyJBOF70MC24ON52aG0IewR1SN8PEs2T2O0be3aaTqUBYAkUkFzy5lk/0uS7utWcheuwXuhJRs2AGv5F5Vl2PegwmSoaV81UdA23/5sjb/rtWtqac54JRrchuL3XJZLHvYyk+3iO915FMFvhGlU4I9etBzLrdUgamr+Xth+N6jcs2mapkicKxQ5pTXIv8GcMZzO7QXq+UYgYUp93DGUtszwS0TZZLzuqVhztusr+nJlFDb/w5N/8EqtVM2WU71Ec9gaQA9WI6PHGiVUvbuQ/ZTZQNbeeXDa/Hb+JXLcO8jG5XlMGKxxUNvoOdxN9ty8PDyNciK+rsKHO3u4RoOH1M3i5WpeaiW7i2h4gkJxTDRiXq6hRf7vbgK+8q6Bp7QR4VR3+HPRzaOhrCrqL6Myu28sFjOaprZ4f4IbNPskqzX999MUCjcFxQZqTnftrFoc1b5ibT+HSmeeW5bYOdXd/KdkhUj3ko9cbb14BgEbfAsQcQvdjxfU7l0otkSnyuvdcw1yRIfG05wX47CyskrorchdTf0kBYjS7Y0T4dh9LthqCFpoKLRFCEInPhP2mRcPrf3Vnn/Tcn19WshFG8V45bEIi7hF9GFf/g=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,85 +134,15 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 26/12/23 04:48PM, Francesco Francesco wrote:
-> Hi,
-> 
-> writing 4 to /proc/PID/clear_refs while a page is under migration can
-> lose all later writes to that page: the soft-dirty bit stays clear,
-> until the next clear_refs. A user of soft-dirty then misses changed
-> memory without any sign of it.
+Hi Long Wei,
 
-Thank you for your email.  This looks to be very much a real issue.
+Thanks, I've reproduced seals added after preserve going missing in the
+next kernel, and have verified that this series fixes it.
 
-You have not signed off the code you sent in the fix.patch and did not
-send it as a [PATCH] following the normal procedure, which makes it
-difficult to accept your patch as-is.
+For the series:
 
-This is broken in huge_memory.c as well, but your testcase doesn't catch
-it on amd64 because:
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Tested-by: Chris Down <chris@chrisdown.name>
 
-/* NOTE: this may contain setting soft-dirty on some archs */
-        if (folio_test_dirty(folio) && softleaf_is_migration_dirty(entry))
-                pmde = pmd_mkdirty(pmde);
-
-So we need to fix this on the thp side as well.
-
-> 
-> Cause, as far as I can tell: clear_soft_dirty() write-protects a present
-> PTE, but for a migration entry it only clears the soft-dirty bit. The
-> entry stays a writable one, so remove_migration_pte() installs a PTE
-> that is writable and not soft-dirty. The next write does not fault, and
-> nothing sets the bit.
-> 
-> It is the same problem that 0bd74db2c585 ("fs/proc/task_mmu: downgrade
-> writable migration entries in PAGEMAP_SCAN write-protect") fixed for
-> PAGEMAP_SCAN. The clear_refs path still has it in mainline.
-> 
-> From reading the code, it became visible with 055267feaecc ("mm/migrate:
-> preserve exact soft-dirty state", v6.9). Before that, pte_mkdirty() in
-> remove_migration_pte() set the bit again on x86. I have not tested older
-> kernels.
-
-That's where the fixes line should come from.
-
-
-> 
-> Reproducer attached: one thread moves a buffer between two NUMA nodes
-> with move_pages(), another repeats clear_refs, write to every page, read
-> pagemap. In a two-node QEMU VM, x86-64, 20 seconds each:
-> 
->   7.3.6 (Arch)                  684709 of 20193280 writes not marked
->   mainline 204d9a62039b        1038076 of 23494656 writes not marked
->   mainline + attached fix.diff       0 of  7909376 writes not marked
->   any of them, no page moves         0
-> 
-> I first met it on a normal desktop, single node, while the kernel was
-> compacting memory: about one lost page in 4 million writes.
-> 
-> The attached diff makes the entry readable, as change_softleaf_pte()
-> does. It was tested only with this reproducer, with CONFIG_DEBUG_VM and
-> CONFIG_PAGE_TABLE_CHECK on and no warnings. clear_soft_dirty_pmd() has
-> the same pattern, but I could not make it lose a write on x86:
-> pmd_mkdirty() in remove_migration_pmd() sets the bit again. The diff
-> leaves it alone. Feel free to use the diff in any way, or to fix it
-> differently.
-> 
-> Disclosure: an AI assistant (Claude Opus 5.6) found the cause and wrote
-> the reproducer, the diff and most of this mail. It was hunting a random
-> failure in a test tool of mine that uses soft-dirty.
-
-If you respin this, please send it in the correct [PATCH] with a git
-commit message, and fix teh thp side.  Also, the comment from claude is
-way too verbose.  Have a look at the rules about sending patches against
-the kernel.
-
-If you'd rather someone else fix it and get a Reported-by: tag, then
-say that as well.
-
-If you don't answer then we'll be forced to go the Reported-by route due
-to the lack of singed-off-by tag.
-
-Thanks,
-Liam
-
+Chris
 
