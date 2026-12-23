@@ -1,106 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 15847606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 01:13:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32031606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 01:14:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2KjIjPU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KvUv5pQ5
 Received: by kanga.kvack.org (Postfix)
-	id 1F6F96B05B2; Tue, 22 Dec 2026 20:13:22 -0500 (EST)
+	id 3801E6B05B3; Tue, 22 Dec 2026 20:14:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 180CA6B05B3; Tue, 22 Dec 2026 20:13:22 -0500 (EST)
+	id 331B86B05B4; Tue, 22 Dec 2026 20:14:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 047F36B05B4; Tue, 22 Dec 2026 20:13:21 -0500 (EST)
+	id 26DD26B05B5; Tue, 22 Dec 2026 20:14:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 92FC16B05B2
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 20:13:21 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 056181404B7
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 01:13:20 +0000 (UTC)
-X-FDA: 85573474602.19.4CB8C6D
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 64EFE4000C
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 01:13:19 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j2KjIjPU;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 06E836B05B3
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 20:14:51 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 88B8AC0527
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 01:14:50 +0000 (UTC)
+X-FDA: 85573478340.13.900DEE6
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf04.hostedemail.com (Postfix) with ESMTP id DF21E40008
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 01:14:48 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KvUv5pQ5;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf04.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797988399;
-	b=1YpJIxnoGdpo+VYKyI95ddOUkl/OXMWvw5wtN2YBh+JP3n7y4+2iJUHZ15qW4NFtIF3P/g
-	2pwFPAUDUSsVdB8ubCNAFTBEfBf8RY6/zUgJ2U7Mq/7AzEuPTkotv/s1dbFkvfLERVmY5j
-	MtLSKVdwI8WRbKFnAwSM2trDXgD0taU=
+	t=1797988489;
+	b=ENMDD6O2MO46t0WU9MxbpWZ+WD5GzOC41wgBUOTF3KXm5WnTiWWLYpuwhA2eo1RXvo1E/Z
+	visM4ySD3Rx5QEMOPTQQkPtqdxukLEDFftRUPIBPPkqTANvT1nqr9DLEvaBnCpy0Ik9PTd
+	kFZGcoy8NloCe2lDg2grIKenMGarDcE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797988399;
+	s=arc-20220608; t=1797988489;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=fm/4dDkCutokZWz0KoYJCo5+GXsxiKSuckT7g2rau4c=;
-	b=qO9tzvm1rNqV6i/i6xomNTUweswxO0jlFiD/dgj8L1WHnA+hHyKPQdZ+oS9vQOn9ebiiRF
-	zpxBJaUM4akImkS4SAJqgXzzIrwIM4A6tsfp6/ohov7OlXfw93b0pIFfFKA8nHEGuhhBUd
-	m5Yl/NBsxNZwh67Psejbj2RWDSk/6ew=
+	bh=p4wl4Pb+Z1UeTlTupSccZV+tSbr3RkbeALlgmtcyeEw=;
+	b=to9LLBgUNM3cBNDS3NQhbCJFMgKj4lzxWOylypGMO769TkHILX7dIrGisvTDcUg1xJ30JE
+	692wKGYt7OMpvBRz72S48DV7mxitet5k7Tp61NVeNk8wAFylfGPrBQMY6CaxZrG0MCSfr2
+	PMf8C2iJHrsYcIDvviQ5azAff7wqJIs=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j2KjIjPU;
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KvUv5pQ5;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf04.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 908BB42D15;
-	Wed, 23 Dec 2026 01:13:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE54F1F000D9;
-	Wed, 23 Dec 2026 01:13:17 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 15CF660D1D;
+	Wed, 23 Dec 2026 01:14:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F5151F000D9;
+	Wed, 23 Dec 2026 01:14:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797988398;
-	bh=fm/4dDkCutokZWz0KoYJCo5+GXsxiKSuckT7g2rau4c=;
+	s=k20260515; t=1797988487;
+	bh=p4wl4Pb+Z1UeTlTupSccZV+tSbr3RkbeALlgmtcyeEw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j2KjIjPUXdM88+BN8qI/bC4nsE6pEwtZhiLvUEjm6qiuHU5k5tYmo45GavYcOk3X3
-	 FjXevWol5KlUxp75Mjj6FfhDggyxjcLqFIYVvn2nOjlTZw9s9fPqJbOT1VhnxZwUnM
-	 mfarRU5l0d8oEe0D1/+iLcGqnYCQ5Vd22dAnFHQ/G1sWyhzP86QPr5Ej00C3tsXgdA
-	 Iyj5P5KblzJJW2GXtv1RE6Ugb7kb1OHwY8zmBfp52Ezg6vcUaz+oNYKov9edrE8Tb8
-	 6BuMCvoEKE85w07zo0TyH91e+diw2WhoW2wNeVo3i/2MP994aaCY3e5CVlRJiuNpa4
-	 gcBtth3t9goBQ==
+	b=KvUv5pQ5UFdF50xmna5frQlaXHwmk47nny1XYXWCTJ05Go+dafvkHB8eGcwMwS1md
+	 jbQJFke+3cYPlotsopV6+azv+L1k7z3U/IIHkS4f/pyaIn9glxqoA6YUEOu0yEn1wn
+	 /GrOysJ4dOZe4ItnDXt6Mkemj/8ZjGIQc8YWbkVQaon4wWMtZTRssqQW57a0DRXk5u
+	 assDd65M+ApyeJF4Avy8MIm91YZX9Gj38F7RTCDvqC/RI1lNVFM3FF+QMnGBwtqMah
+	 eO/D44INGELQ/1dSKaa58gbkxTZsDEUu3S0ojsvWKAAEnJ2ndVLpX+wzBwUWffNOVI
+	 kll34wVAfqoNw==
 From: SJ Park <sj@kernel.org>
 To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 Cc: SJ Park <sj@kernel.org>,
 	akpm@linux-foundation.org,
-	dave@stgolabs.net,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	gourry@gourry.net,
-	rientjes@google.com,
-	weixugc@google.com,
-	corbet@lwn.net,
-	bijan311@gmail.com,
-	ajayjoshi@micron.com,
-	honggyu.kim@sk.com,
-	yunjeong.mun@sk.com,
-	akinobu.mita@gmail.com,
-	lianux.mm@gmail.com,
-	kunwu.chan@gmail.com,
-	jic23@kernel.org
-Subject: Re: [RFC PATCH v6 0/9] mm/damon: PMU-agnostic hardware-sampled producer
-Date: Tue, 22 Dec 2026 17:13:10 -0800
-Message-ID: <20261223011310.24457-1-sj@kernel.org>
+	rostedt@goodmis.org,
+	linux-trace-kernel@vger.kernel.org,
+	kunwu.chan@gmail.com
+Subject: Re: [PATCH v3] mm/damon/core: add damos_quota_goal tracepoint
+Date: Tue, 22 Dec 2026 17:14:39 -0800
+Message-ID: <20261223011440.25745-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261223004702.99759-1-ravis.opensrc@gmail.com>
+In-Reply-To: <20261223004327.99638-1-ravis.opensrc@gmail.com>
 References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: jcc3f68bxzmx7f8kz9jit1snr5ckoank
+X-Rspamd-Server: rspam11
+X-Rspam-User:
+X-Stat-Signature: ordkwx31q7a6gyayniexemsdpfn1xn6b
 X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 64EFE4000C
-X-HE-Tag: 1797988399-938754
-X-HE-Meta: U2FsdGVkX18AF8AECu4/7SvaWpAvYS2uFvq7hzL6NX7jUayxWH4W321XmNtk6T9RGOFl6zhAdh0WzRK57Bl1yNDxRdPXB43XseoKh5qp7/ZBp9eIvUuDHcUNEWuj+OK+dsSVYHHca7kNVegfnP7QlL9FAy3G4jvlYHXf3nVVaMLiysrm5PJ3MTRGPGmLG2yx44VBkr/i7lDFx9kkD7BFZkRqOicLopGMCqxN1zXsP5zkpzEbL3WKlJid5O15QJz3cp6z5/gX1xpW9CbDcXgf6iKzOZ2GqkIC1r1K42Gm50WYfuBbHGaSHczOKqf9Uvjj51TpwHMcioYcSwa4gmEKdU00E9zbGOEA6EuvwswpYTdssR6SrjJ0brcznlVxnJRlHbWgI65cP76h1nhC/YQH9GXZHb5Zr9igyJKXNfmm+nlggiJpLbAx1nsdp9UDi5IDVTsFVmFpuPlt/UPnV2scgh+DiTOhjFNUsNibzXqkKXzx5WJBw20P2SEUAY0rqKgdQaB37cTbIh+kPTR8fdmzAScijbGS64mSYeXf5P/eC1YsDjr2qdR8+sX+ExXWR0BrbMHhXj8m5lEfjbvARwNgcLtexMmG+I+Ra9W1vtqPOKHbkhseA9FYtcg+oaQsAEh/ZCy9SDard/izd4INzyTZwoD5/eQK/wzs5yCH7BvtzTrfEEAcMMaw9lvNPbNzeRfilJrVe3ROqgQkyNVVLS4X2AfRsTZiTxkS0VHEH8x0ZsK1HdG6nKwX075IZ9O3Qye5XZeJ84Wniemf1yPxjQ9JSN4rIFeej2y4h80vfDCkXrQJmlrr5El9+OJTqVpBXjDugkFYHFFjfJ9uMcvznHSZ1i9xelZ3mrzmyhJhj1a0yxSlwviSi6at84stAl6jnOZ6/odo+Q9AAA7xqF3YDmSyf8vyW7XKjitgzO663T/OTJX6cT2z6ZUVR6zmvVDhDcrKRKBwLTYSFYgl8ewQMSX
- AzGsSMLi
- XI0LKa97yB4HzazRHlmdlOERd8bXgsxHAoLf+Mw7BDHaVcXO4s9y+53efATtwVx4fQzlt8yAO2ZRGyAkfSQN/SQSv8QWsjUhrdt9A83376AjklEZiJ1Chn5G9jzdzVZz3kU+8NWZ5del55ne2IO7M1MbLmmmwy+lMfUEcKCAh1CAscg4j+iEBAktzo3EDUceMnHSIhrXhIV2CdBUOmIumusMY6vcBpsaTwHFhIwkekLF5GFP8Afoxkruj7X6GnXPruiHb+JMjvPP1GrfN4RuawrZxOzG40lfBqDpdVaSP2RjPDM+TyVE0+GI8l1t77ndSdJ4RphZoIb8xxCw5l6J2Me2zRz7Wt9l6AZToZk2aQPZctX0IXJDJJ/BF8m8dp4dW/WSGPhjL/89JSFFYD9YVlwXTrmsTXQiYM5XnSAHNRlNwEB2Kusw4OdUO3u8jXaKoOwyeFHLkjfRvRjf5gDZPNGQTuePFdOR4ZrgfFDd1F2KW/fZJUZ7vnlygJHtJh7XxCf+7kX48Q3SATdJU4RHEVjHEwbw3ILdXuD+1
+X-Rspamd-Queue-Id: DF21E40008
+X-HE-Tag: 1797988488-899258
+X-HE-Meta: U2FsdGVkX18AWt1Um+zGUJZ/89RQIImIg2InXwfyMfa+YGhFgOA1hhVTEw2u6g9IQ3n7QVxEhAQbZebPmc5iqJccbDIB1KHJzeaO4/Mv7t/kAn8Oc4YBfSBBDNh/ZYOZzgapDdN3z1X4OD3ho4nMUFp9ezrbqjChvQ+slaI2C1wDGv1GrqEz5jWRw4JgxOTEoi7lwPFSyj6JfTtAWJueSjBsimvwsNaNmxa4udKNAMZybItbjbTz4B6YG83Zk523WdzxQAQ50tQsIg8dxW/O3cknPdFcEHt4jSy0prCSgzQTxlBvEHa2uqBHmyZ75aPrNM604Nufh9yqNKBUEmL0Ou6kjPaZkRdPf2uXDFMXOeQ9UVF6lvG2eXobVfY8M4xy8idHIDJuY9PMZxT/q9mB3B1zVwAtj6oNv2LBEdeVyDCJo5EQp2YI/1p4LZZ7XtjDBUcDhmK6iIjK/H55ShgdOETdCQdlXwetw2s60l2NyMSVliMbe8W+pvWI0QXAJ05z8gt+Rd71xrh4q0zN4YGDKQroSDlADPsg1/24QkXA0koPsF/Rx4KChuUWGJLEgcFAsQk8By80FxQ1wWGFjUnYQOcgZ8M3qU0auwuFgAv5ynLzSS2mjIPrEttvIpBj1X+7+w2SptXV5MKY87ycLOqV9Pr1voTePrW6JB21yQswPRxmXWs4t/Do9blP0P25BtdcNDl8NnepxaI/amrNlLbM/K2Bm0jfimANc4zYt0tO9TlVA22pp4kzGNDwocWW99Dc2iiiIt4bAsCrV1t8+Zp6TKosnfitVg/fVI9FRl46Iii1BmueXrzY1nK17Ppj+xGYzp/hgtc39N0Z4J2dFfAWTtxYjOLpXxDZX+DVhP36pFEktAoNqZcA4DRng8IpIMWUvaSFLEexCYBzvFFsPRZE8GcUFRfnNqmx7+rh5cbYS75Gk1xOuTo2AgoRXzeaNYhJajNzBeaT6/j3C5Sv0gj
+ cGhcKs7c
+ 2jNf1WheGpoxHadxQlZtK3CP4SdDDomxQ+tSQgodWiyYUP4aTLmz4yVDoWTlZhumlci7j4XRQdBZ4oJp/jKhGkPdwY79ImRZ/4DMgjNDFuVSXrcBNQlyDCXJEArJmlY+yXSkg44mk5eCC8ItSJnq+Ymt6OTXQs12BCIQoJxbo4Nt50H8kCJn0p2Hzro8FjfcxvcyG78M0ICgEuShpexRTw+teCjKHq+51PfE638xraJBelZxQfEBxjrQsc2AhH5tWcwhmPNBtuSwPKeAsf3sJTLSvgyidUWACkaDfY6FlhruiXklJWgkjADNP26RA0skXadK6C7Z0GNlNMVV+4yHG++w3YJQZMICVTXz2N3f1+UGtTmj4LlmWtnduw/ZxksvccmkqumQcdW921cGcPmmOUy1Pdj39U1b2XYJuR+K3Y6e5RuyLciYgmG0Iuep9eMXIVobtjOcVSzfxbw0rf7/kS6mYMhcGVCD8E3LqmC8fkd++mPBVakH2Urhev6yLW9dTfLPM5/7YGqIKPemCzpIKrdyEqI1XO/yrdRU9pLOTENE+apXUWsHcjXgHY0jEj2i0FX9wLPclMjSODXQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,15 +98,14 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 22 Dec 2026 16:47:02 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
+On Tue, 22 Dec 2026 16:43:27 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
 
 [...]
-> Thanks, SJ. I'll keep the interface provisional and follow
-> up once milestone 2 gives us a clearer basis for review.
-> I'll drop the companion links from the next cover.
+> Thanks, SJ. I'll leave the existing examples unchanged and
+> shorten the field descriptions as suggested.
 
-Thank you for accepting my humble suggestions and being patient.  Hopefully we
-will make it on the planned timeline, owing to your patience and contributions!
+Sounds good, thank you for accepting my suggestions.  Looking forward to the
+next version!
 
 
 Thanks,
