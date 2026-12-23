@@ -1,106 +1,136 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE13C606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 05:40:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 239AA606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 05:52:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AnovPeVG
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BIZXatee
 Received: by kanga.kvack.org (Postfix)
-	id CFC5F6B05B2; Wed, 23 Dec 2026 00:40:01 -0500 (EST)
+	id 2DD166B05B3; Wed, 23 Dec 2026 00:52:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CAE7D6B05B3; Wed, 23 Dec 2026 00:40:01 -0500 (EST)
+	id 2B49D6B05B4; Wed, 23 Dec 2026 00:52:03 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B9B996B05B4; Wed, 23 Dec 2026 00:40:01 -0500 (EST)
+	id 1CBCD6B05B5; Wed, 23 Dec 2026 00:52:03 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 4A0836B05B2
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 00:40:01 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id B2FDE1A0618
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 05:40:00 +0000 (UTC)
-X-FDA: 85574146560.19.6A716FB
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 0DB3A180013
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 05:39:58 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=AnovPeVG;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf24.hostedemail.com: domain of 3rV4rawwKCHgvdajsajheWjcckkcha.Ykihejqt-iigrWYg.knc@flex--zhenwenliang.bounces.google.com designates 209.85.167.198 as permitted sender) smtp.mailfrom=3rV4rawwKCHgvdajsajheWjcckkcha.Ykihejqt-iigrWYg.knc@flex--zhenwenliang.bounces.google.com
+	by kanga.kvack.org (Postfix) with ESMTP id D88CE6B05B4
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 00:52:02 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 2E78A4048D
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 05:52:02 +0000 (UTC)
+X-FDA: 85574176884.20.427B773
+Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 49001C0006
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 05:52:00 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=BIZXatee;
+	spf=pass (imf10.hostedemail.com: domain of flashhhhha@gmail.com designates 74.125.227.138 as permitted sender) smtp.mailfrom=flashhhhha@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798004399;
-	b=VDZOACsm7/frq7CdR8hKMT58FJ6ecsERWlo3k5cWGy14JqYQQ9mc/2bnJ/wCkMtC2MeJV7
-	K3qYSbdQoSVKLeIq2zbQaXV3jcfBafeEuDwIcBz138cB5UBK4rYI6BMx1Uma+yDh55l1tU
-	DFmkk8DLQb2h0fwDLtJ+74YUdqLWLP8=
+	t=1798005120;
+	b=O/P3prISAvp3dSqPB/a5Z2riPYb6iSV0xAPaHmsHcT0FbDz/0CEJQbba0eaxxwmDnGGKX4
+	R9f+c69CCC25U2we8eQzNzHns87i2RQRAk+Xzhdu32M/IwmBSiLDJOQCYFeoVIv8tV/CkI
+	8Kp5pYFOKZBnQBc8MEckSb9tx5HMnN4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798004399;
+	s=arc-20220608; t=1798005120;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=jz2k18ZEBP8C4Y0GIR8zB/czB6Su7ptZ2RbpB6nS4qA=;
-	b=XW7qL0tRBJo97GwJhfHx2a2nM5mneo+TiUYzuaIl0VW+vyJrRCou/MNegeZwkV/WwkVqg+
-	BzKRIDqCkqHOnxgCzMARNkCIunnAHvj0Y5UPE+vkkz/zbLzf3FQrY3slinTD6FZIkZvRoZ
-	MTF5088kPKBI3kMhlJCf36/l1pTdHhg=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=JUSPLTSxYDTzE7T+WjXHGQ3lk6tZ0LKqOLqfaWMVNyE=;
+	b=vrroGD7nqYnwbj5TJBHBu+luygHv4/GNieYzPqXlr+yXuivGPe1AF6EN+JkqABvKddsn1m
+	JBFOGNT1zRYH1Z0MfWK0+lD/sBgomyjS4BiIr8KX3IeRZ8Hwk9Bvtw4qzsUV+YykKyFsyl
+	6Q3ON2HQHbKPUWV7dcNoxRJLUrwUSOo=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=AnovPeVG;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf24.hostedemail.com: domain of 3rV4rawwKCHgvdajsajheWjcckkcha.Ykihejqt-iigrWYg.knc@flex--zhenwenliang.bounces.google.com designates 209.85.167.198 as permitted sender) smtp.mailfrom=3rV4rawwKCHgvdajsajheWjcckkcha.Ykihejqt-iigrWYg.knc@flex--zhenwenliang.bounces.google.com
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4e778acdbc6so1540463b6e.3
-        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 21:39:58 -0800 (PST)
+	imf10.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=BIZXatee;
+	spf=pass (imf10.hostedemail.com: domain of flashhhhha@gmail.com designates 74.125.227.138 as permitted sender) smtp.mailfrom=flashhhhha@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pj2-f10.google.com with SMTP id 98e67ed59e1d1-3b9893509f3so966602a91.0
+        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 21:51:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798004397; x=1798609197; darn=kvack.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jz2k18ZEBP8C4Y0GIR8zB/czB6Su7ptZ2RbpB6nS4qA=;
-        b=AnovPeVGb7TIsk8AxYLHh8mviqngfWeXlf3X2r0CyuO245iwt1djOKvzGANJuxYc5l
-         C2rj3TTj3VomBe1Su0wO7Fvm2kU8AhGHGkBtfcsjihGC+sdwWCkPZf++CI7cQbGhyIik
-         vhfTXZqG0fM/QCs1liY7U1kzcxCTD9zFUKJwbAGRaLim7dFAvsFrrZZYyHUt19sqAMuJ
-         a5kzLtaIIp8eZ43Bj/qzp8ka+rk06Zm1keDkQ/tXhyD8D9ZXPNw41bQBA/gxDZb6zkzK
-         98pOD4OOl4UH+ifG1a8XIKIDdhxdzmqky/rdNMlpBIzMkvzB+ZrvASFOfKVl2btqdIdV
-         ux1w==
+        d=gmail.com; s=20260707; t=1798005119; x=1798609919; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JUSPLTSxYDTzE7T+WjXHGQ3lk6tZ0LKqOLqfaWMVNyE=;
+        b=BIZXateeouqVN3vDym2rMiVjUfW4B5l+JGdeCoDr+STHL9Vo5YP0lI/x35zJGNtZWV
+         D6Rf92r30NLMKT+mcseXvNaEWWygBEPe9EbNDPQaZT/K7pPMzTzLZFlRhF9Wfvb4mJLr
+         oNJqAfQ+SAllr2IgKwFVouCczem54j5xU43HdGRNwK2+46K4IX2nDge4abc/P3/9zh9w
+         qy6mbKeGJYC5WW3Rpeze+7WxV1KlUKy5AmpgZ+vsht1eXVxxmZTF59JbprpzyMSuAhAk
+         wIL3rP6Ivw2k8uAJN7Gou5kg+k3e3Dflagqy8XKOKcMHLVdpg7j5SqEoIwdZd19u4TE3
+         nSvg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798004397; x=1798609197;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jz2k18ZEBP8C4Y0GIR8zB/czB6Su7ptZ2RbpB6nS4qA=;
-        b=C7NBFEwSXyLCpMyvPBaPTSmhtlO+6cXQnqTzeY6yAKhZt7fLF86bJ+IYtkg1hpOlD/
-         4jE4Lq7VEaVHRATdBDR01/BQs9PApFuxp9+hix3q5XOb6z16+ZkjKensj1Rj2EZO5l2/
-         n39UvumNrsB+ZVOU3sMuWWMdoOZB3Z6Qr6hKcDn3quPZvg/hTPRHKE/Ozwt0hceKl86b
-         G45k6qVK/brUUvT/IoKMByzYAqfqu1DL6pEYfJXVBsQpxgh10G6t8W4kfCiQ2c+Vg3GO
-         q+w42n3IoSaIKrBoK6Mx9BQB9hTQRpVz8lx8E/9fOCtJPEu0RIb6i8oR4gFyrRfi3cpH
-         grpw==
-X-Forwarded-Encrypted: i=1; AL+hErHoRB8ot+FMTSq0GXx/vNvK8YxvXcHve2x6N3vRgemvzXPkahV9rvNNok6HUIUMoT83C/WzjsOApw==@kvack.org
-X-Gm-Message-State: AB4q+uFm8C+qtrhZGVDtSbrf8zLM2PHRIyqQ5IGfY5qHYV8f0qgyvKSd
-	p+9CZJpO8r1SCe3CoZEsJm0VMSceEzH+8+RLjYpvWgoGiF0nmvS8KqDhcHii9HnUjoUjTrGtc7f
-	SvR2VqZjZ4iD/RaRPJ0nUHqdtSa8xHA==
-X-Received: from iozh5.prod.google.com ([2002:a05:6602:8c5:b0:9ee:36c6:871d])
- (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:1302:b0:57f:c90:bbbf with SMTP id 5614622812f47-589a451eef4mr3773547b6e.34.1798004397435;
- Tue, 22 Dec 2026 21:39:57 -0800 (PST)
-Date: Wed, 23 Dec 2026 05:39:56 +0000
+        d=1e100.net; s=20260707; t=1798005119; x=1798609919;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JUSPLTSxYDTzE7T+WjXHGQ3lk6tZ0LKqOLqfaWMVNyE=;
+        b=T/JqRPR6QRxwFXj1xUvm6oe51TsB1m+xQJLlMZOWSUuudL5/zun49eLomV7r1sTjAV
+         iUe/+9CRVSL//OnxymCMpqCLs4Qapny5T9vBKl68NCh/datmb2cfsVBD841lvPkt6UiH
+         S+sA5qWdyCXLjh/+op2RPLR/f0RvpklIzrBQearRx2tzSKVDaPmKZlgHwZuPRMFvMsxo
+         FCbZc8OSUVSGqAgmAiD/4gQNSr81hrsuroV2qHjMCWU8amn/xVd6jQof8zmjVgMGXyp7
+         UFKPDSBoFuqtvkzySbna0TUJ20yci6QDJifV6/bd3K1t9B3EE6aDM3rlPOq8yojxAhhb
+         DuBw==
+X-Forwarded-Encrypted: i=1; AL+hErG8HJ/TW1eEnPkEwd8jiTXXE5CJSGuf/YuLNrjjKhGGsRAPzyd18nLQa0IyZkGlWH8bJ9g35IREdw==@kvack.org
+X-Gm-Message-State: AB4q+uGrCxmLRkJ7Ef6bviMZvsw+U0p1AmpfxTZ1/53yDqL8nnSZqleK
+	4qQO6v8jmEccvrQkda/kpzxBEwPAFcWAw627KvmjC45B7xbEQey/iWU+
+X-Gm-Gg: AZFdTZc97P0SfthuJ+3RGMvlPpUEPxKDkCZIQConmM5oivK0L615Kka/fELpGvUDPXk
+	cHrmgZKA2f0bEWa40nfFCDT0j8pxP581f5m03ghww46b5Y1tfGPLIcxQY5iQDLXLTRQYFvyfgem
+	2X4Xx5eRVaRbIyXzWpVTyh0HWCKt1/sZiT0HCFU+JMvQPDtUkIo2D4QB9hhnoov4keTFHmZ7tZW
+	7U6QzO6dDVIYz98N9eDgVmZMujNUL1BQZhykYiYNhPzULk8P1547lyy7qVWWdBsLzltzcTA/tAz
+	/khXY3g/GHB4JgBi4sCDOVONlKjyb6l2p+zCc0tLkvco/CWQgOT+BzOsk0PREp0ID8Accgs1o6L
+	JwvDTZYrSmbGaUW9Onxy1Ht4OkO08Ccuqordn7FDL+67Fb21n3rSHLSvDLO+DZkRSbpqKS/t9YK
+	Ao20iXf50uZmJmeldI2Lzljwanbbo0rDGO4F+AFyL2Ws49/7v1Ui7yEk8pKXQbhBy/1govwlgbr
+	amFkS075N1CuoEaVsR5RkAMPgWv8oxr3k62PNExTrciKcG8lHYMfsvmQ2bomMU/bHIyziGpNB54
+	4RbFwvIbJK3D33WDxfFdrZQaEDbfai4M0zZ/gFvRLDlVgO+fFrmybVvplBVsRQ==
+X-Received: by 2002:a17:90b:3ec7:b0:3bb:98f3:ddda with SMTP id 98e67ed59e1d1-3bbbb7d41b4mr3739444a91.44.1798005118651;
+        Tue, 22 Dec 2026 21:51:58 -0800 (PST)
+Received: from kernel-lab.tail5e91bb.ts.net ([38.80.189.151])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd5be0efcsm3713107a91.11.2026.12.22.21.51.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 21:51:58 -0800 (PST)
+From: Yingjie Wang <flashhhhha@gmail.com>
+To: Willem de Bruijn <willemb@google.com>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Simon Horman <horms@kernel.org>,
+	Florian Westphal <fw@strlen.de>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	netdev@vger.kernel.org,
+	netfilter-devel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next] inet: frags: charge reassembly queues to the netns memory cgroup
+Date: Wed, 23 Dec 2026 13:51:37 +0800
+Message-ID: <20261223055137.2751746-1-flashhhhha@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <willemb.256c4de5afa9@google.com>
+References: <20261213081138.2237272-1-flashhhhha@gmail.com> <179746647810.3147.4254481929577127743@kernel.org> <willemb.256c4de5afa9@google.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261223053956.168184-1-zhenwenliang@google.com>
-Subject: [PATCH] mm/hugetlb: mark boot-time gigantic folios as not tagged
-From: Zhenwen Liang <zhenwenliang@google.com>
-To: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org
-Cc: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	David Hildenbrand <david@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: 7jcresfmz7i555jruubu9i4k1fi1t6qr
-X-Spam-Status: No, score=-27.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 0DB3A180013
-X-HE-Tag: 1798004398-834730
-X-HE-Meta: U2FsdGVkX1/RkWwvnFsAqWtgGVUHJwi7Y8QY/rvTKq34PhALO01GlCE39BuvTJl5q4R5jwDpWwSvSYbhNPnpUL8ld7Ps7GIipoTq6FQznvDK5OC9/Hsm8POICOazTGv80sADhbYDH9udt5yz1Sd0iDa2jbtyZ5DBmqOZ0YfZYocVFHsuADUOONXXJRWqq6iPyF12ORuxKjbJgtfXUqHz8YRgiYuFGn9iIsyhnPEt2+F0AIuSMh5lfGPgMSwwPvRo70eSszYQo1gSp/1o2evD1KeoNKAAVcegr/qPDmO9ZdbOJ4i10If9cztujttJ3e+74VSBHqrYk1VEEdWEGA+vdb4b2HWpKx68UgiaoXJHhX/xAHil6BZLb63Co4UPzgLjy6XWnFY+R0nyvgM4Bwlzeg7mmsKbTeHa3gmkz+hzt87WWCP3ldp7jBA7Clz9VgsZylJJ+ZydqtrkgcDI32OeeHd7bJ8bWhBazSqc2ehFRprHNy7JfwwPc9WupkgGyltJPmfPj9rpCgoPEFLyN6Gtxy3kL8Jvd83gKlbX+o75x82SaxQDQytkDSB30brCX8sGfkJmDGbWLZ54Uor4yITe8XeZeQ8ZTB59s8RLC+Bbpyiem8EhQ0oCXqUAyKCt7IJIyTdku+jQiJEMhJpxGB9Sa42JeU5w3wbL+WVQTVOgWK/3OjYqMiAsxelJaSdO6MJlfv/kGqUWKX/C0yBst0wCuOM9piMEyEFWJGikijysBiXa+bKaWQlBBtUmjsIM0Q/ghVwNvOPuI3bMA36Y4W/g0QDwdJlDXv5g0ofP3aM6jdUv8vJjuXggmE+jggLABVIxQwDAJiJTeOLEosYRCpiwwOkatiOVwamQUyabvZhZl5J0L8bKcwe3U5YFxYP6cAlL7k6UtoHicpiGFVT2MitiQEWautNOdqC+Tjog6InCJqOC0BIpZ8fQS0eyZpgdlSw/wDuCes1iN7O+xATDFmb
- COABMIvU
- Qo3p6CuimSbuf/wLCG/AnSz0K1rZrwFNFK3E5Zhpl1WprVB4fVBFNU0sg8aMQv8mvYIhr+223xhtuP5d1uJarldcPZo7P1/kTqdUaAwQCyLEX1vawffJpt9/000G8g5kJjcW3sbiFj+vQ8tfPiuP5Cn+9++okhPhQkWUtWhgRbcINXC6QySWCJMKQk3m8mGFoRGFSZPpj8DnOL0MSevNYWyck+cDf8CrIDWzZtyEQKxa/i0lH0dQA2lDkyLIS2skwIu3HZIHJGrR7/L0rwLthgXW/mL51JtULAAN7h9q7ma79U6cwRxLkwC3U6HIvTNoWFxXwEQj1XtmBQBb9WPP+2LQDJMEldPFeKb/LgxZr+CCLakhKhPYkB0Q7fHLh8xbs6ok3fD1UCoIoWJ+pp3lNG71dB9DgZtgOYRra2BI+3mgnRChiL9zedJtD+/seXJTjDdvZaMZHKShV9NCUqUbuYWczWOU4d8WSGH49LdEK3ih+tBcRYf+yyEBoa6FdqN/dOVu0MUgBWxHQDV040nlCi4/XQBh6ztHizU64pbuKe/u4jM6dmILlnemlD2CIvWlGrhZidU0OiY+SFiDCOJdWHVn5N3sbcvRD46A5UNZpgI501OmCJReXPCiW7/TFEwZYhPkKMhFOVL2RigFdI/Jn2kHDagD3H5Jk62cWABZ7wm2UQyfUbJLeHtahyrbe8eUbKKffAXIO/bzJD6ltUPpRTg9UT2BOdauFvBfRzj77MaD9D3+z53TDpVQSF/7xVcPKkq/HLZerjqny/hJHXilP2tnaXciRuiUxlN0aZpL5C8sYbLHvoH8T0ZmO9A==
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 49001C0006
+X-Stat-Signature: q9f9c8nqua444kpa88xdphi3f9r8gq1j
+X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1798005120-117608
+X-HE-Meta: U2FsdGVkX1+9joX4elL7tlG7Upp9eIlR2CqpBY0fFexDcFqiYgrgA0AMZRQTRUw9997MMRyHIFxvQYGbpkFOwwx7rr6/gutETl3DkFQA6dYL/2AhaTnjlzV4M/M6hSB42B1utz418aMYtdaP25TSU/0QyEBDIl7m24R/1MbYStIIc+TeldOD+cFOXWk13EdDmeliZ2Kb4g21hg/M/WwZ6cFnRylLTrgNwDbkv8+/aLehVZHPAm+itVaw9F3NfLocKgYeS75M2norHcQXvfe/5oPE8ERIu87K58Ldlyx+yBujDbOcNZzMGbKXe/BzSviw+au4xMvQjgVLVzOYl/KrOWT/w00s+xq/DWmePs4Gg7OH3Idlx8RQcMWG2vZ9ZEccThsu8ajhek8xAFkBipFc0xkm0DXcJ7xK53ucqdSN1DcNnvwT/Nn5yuZg07gt1siOt7sDFewm1gSyJ6NGK4pBvndjxz961DeNICGKPXTOEjA0L6behp8y8ZTO9lcptU3u+c3zi5GKJKKjF4CuahRap+PlwkL7BjPbUCLDJdDEyXbazuYarH4+z6uCmUvE9Rltf52t+q1Ym+Aeum1c11mbRxnGgWWESouqKfJS6EfCmCkr30qGkz3SYcTwsKN7YckXdhIJTDKg9tXOKqxi1k3eJFgDkeYLt+VAzrKrNgfmLBEfQhKZt4QZSklFnMVnrtroYkj32P/W0SOJ2KcZwOHFmG1XGZ+kVDsf9wrIy1pIfbJx23F7or7JzqUe2W/cAJ2CRGudHmNqrnn+CW4dVnbQ2lvCLmWiwvulJIndHcAgnNZaDTtH5R4BwrmXfaqAL21e9WZ8P6vdCniTcqNqhrsb9srbbA0IEw4ZRQ7V0sT9hmuv0msxPlpPz/2mNMduhpeV6z1FAhYzALDJUX6Jg7dx+hl+nmUpTEzyHX6kthC/J6HrflAZaTGH26n3wu1Gv2C0+30im2OBZtxYZ9kZ87d
+ 1Wbf1IhG
+ wjY8O6QsGNdyY8wvhWpLDDlYEglhYEbgBziWFej3zA+G9+NOJdEZxSHUeqSN58iIujqMAdVXxRwZOBzxeVLunr0mg5kw+0ierJkH3dLel1Eq33BfdW5B5LwNu/21qaoHxGn5pypcpAdmy2uszBtU4qjPSzuvtsMmFlHm3qg/ktwUekjQ18UPlxGs2wm2ILdawyqIPq3gsYU9aCn8u4f97GykN6OtHmTNLP7QEq+YU1WC794lVLhIEsol8YLS7Dretxx5JUB6iScEtpiF834AtZFP/m2XSfNlM7Tt2tZmwQc5DqGu9QzUz5UDM/g3n1N1zVLbFf9SR4XtF3ZH0IkYK62fimRkE5281jZLKwYpLkbL6nROuy2t4Rbe3sJtIeY6Omznk34h+H+0aBEa+3W6n0WmOVRsjRc9azMBcR5QXfGwUk4CJn6Zyfkn7XLvHCX1QdXpSZG4q+bg78Qr1GtQ1tS4gfi0jAIU6VxBVlDG9sfny+IsILorSZTC7Pk3zWjrtNmEUZdGwFTpq4vmSSIpRqfYCr/ESP02fjn4N6ogEgayehb4CF+KrbkENp/jHR6qBjp3fezyLhjkMy14nywv2ZXuCrLNCDt3kwJscXBimg9n8PwadAw/5+S/pE9qe3rgzJK71
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,71 +139,41 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Gigantic folios reserved from memblock at boot never come from the page
-allocator, so their allocation tag references are never set. With
-CONFIG_MEM_ALLOC_PROFILING_DEBUG, freeing such a folio warns "alloc_tag
-was not set" in pgalloc_tag_sub(), and demoting it warns in
-pgalloc_tag_split() and again when the smaller folios are freed.
+On Sat, Dec 19, 2026 at 03:48:02PM -0500, Willem de Bruijn wrote:
+> Both medium points look valid.
+>
+> The series also does not apply to net-next currently.
+>
+> Please address or respond to these medium comments and rebase.
 
-Clear the tag reference of boot-time gigantic folios, as
-__free_pages_core() and init_cma_reserved_pageblock() do for other
-never-allocated pages, and clear it on each new folio when demote
-splits an untagged folio. CONFIG_MEM_ALLOC_PROFILING_DEBUG enables
-early page_ext, so the clear takes effect.
+Agreed on both.  They have the same cause: the queues are allocated
+because packets arrive, so they are charged in softirq to a cgroup that
+did not send them and cannot reclaim them.  A GFP_NOWAIT charge then
+drops fragments for a container that sits at memory.max with page
+cache, and whoever created the netns pays for its traffic.
 
-Reproduced on next-20261217 with hugepagesz=1G hugepages=2: shrinking
-the 1G pool, and demoting a 1G folio and freeing the 2M pool, warn;
-with this patch neither does.
+The problem I set out to fix is narrower: the owner of a user namespace
+can raise ipfrag_high_thresh, ip6frag_high_thresh and
+nf_conntrack_frag6_high_thresh without an upper bound.  Instead of
+charging the queues, v2 would not let a netns owned by a non-initial
+user namespace set these above the current init_net values.  Such a
+netns could still lower them, or raise them up to the host's values,
+and could still hold that much outside of its memory cgroup, as it can
+today with the defaults.  6LoWPAN already does not expose its
+thresholds to such a netns.
 
-This problem was found with AI-assisted search for siblings of recent
-fixes; I have reviewed the analysis and the patch.
+This partly goes back on 52a773d645e9 ("net: Export ip fragment sysctl
+to unprivileged users") and 18dcbe12fe9f ("ipv6: export ip6 fragments
+sysctl to unprivileged users"): writes above the cap would fail with
+EINVAL.  Would that be acceptable?  If you would rather keep the memcg
+charge, I could charge only the queues of a netns whose thresholds are
+above the init_net values.  That avoids both points with the default
+settings, but needs to track per fragment what was charged.
 
-Fixes: dcfe378c81f7 ("lib: introduce support for page allocation tagging")
-Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
----
-Tested in page_ext mode only; the compressed tag mode was not exercised.
+The patch still applies to net-next as of 73726e7bf8e6; the contest
+failure was a conflict with the pending net patches of 13 Dec.  Either
+way, v2 will be based on net-next after it reopens.
 
- mm/hugetlb.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 1247da0..639a0df 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -3474,6 +3474,8 @@ static void __init gather_bootmem_prealloc_node(unsigned long nid)
- 		VM_BUG_ON(!hstate_is_gigantic(h));
- 		memmap_init_compound_page(page, pfn, zone, huge_page_order(h));
- 		init_new_hugetlb_folio(folio);
-+		/* pages were never allocated from buddy */
-+		clear_page_tag_ref(page);
- 
- 		section_set_compound_order_range(pfn, nr_pages, 0);
- 
-@@ -4105,7 +4107,7 @@ static long demote_free_hugetlb_folios(struct hstate *src, struct hstate *dst,
- 
- 	list_for_each_entry_safe(folio, next, src_list, lru) {
- 		int i;
--		bool cma;
-+		bool cma, untagged;
- 
- 		if (folio_test_vmemmap_optimized(folio))
- 			continue;
-@@ -4114,6 +4116,7 @@ static long demote_free_hugetlb_folios(struct hstate *src, struct hstate *dst,
- 
- 		list_del(&folio->lru);
- 
-+		untagged = !pgalloc_tag_get(&folio->page);
- 		split_page_owner(&folio->page, huge_page_order(src), huge_page_order(dst));
- 		pgalloc_tag_split(folio, huge_page_order(src), huge_page_order(dst));
- 
-@@ -4124,6 +4127,9 @@ static long demote_free_hugetlb_folios(struct hstate *src, struct hstate *dst,
- 
- 			clear_compound_head(page);
- 			prep_compound_page(page, dst->order);
-+			/* untagged folio: mark the new folios as untagged too */
-+			if (untagged)
-+				clear_page_tag_ref(page);
- 
- 			new_folio->mapping = NULL;
- 			init_new_hugetlb_folio(new_folio);
+Thanks,
+Yingjie
 
