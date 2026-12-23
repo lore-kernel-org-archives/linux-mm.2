@@ -1,120 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7DF25606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 11:05:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5B15F606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 11:54:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=OcOFXme3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PgoaY8NJ
 Received: by kanga.kvack.org (Postfix)
-	id 2DD076B00EF; Wed, 23 Dec 2026 06:05:49 -0500 (EST)
+	id 5B9A36B00EF; Wed, 23 Dec 2026 06:54:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 28E136B05B0; Wed, 23 Dec 2026 06:05:49 -0500 (EST)
+	id 56A856B05B0; Wed, 23 Dec 2026 06:54:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 17D136B05B2; Wed, 23 Dec 2026 06:05:49 -0500 (EST)
+	id 480366B05B2; Wed, 23 Dec 2026 06:54:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E41456B00EF
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 06:05:48 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 09DD981913
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 11:05:48 +0000 (UTC)
-X-FDA: 85574967576.07.B67327D
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf01.hostedemail.com (Postfix) with ESMTP id ACDAF4001B
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 11:05:45 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=OcOFXme3;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf01.hostedemail.com: domain of catalin.marinas@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=catalin.marinas@arm.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 271566B00EF
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 06:54:01 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 96AD2160622
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 11:54:00 +0000 (UTC)
+X-FDA: 85575089040.12.81D5EB7
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf14.hostedemail.com (Postfix) with ESMTP id ED2AE10001A
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 11:53:57 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PgoaY8NJ;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798023946;
-	b=8r/u0Wn+ndBJwENP+FpASkOMPcptICi3kdM3Fn0sCw/1OzhArQjxuhVCgThBt3OIoGZwV5
-	I+pQOYBd5mzPtVGEPQJi6QvhEcvkQCeBYBfwxKuPjKWVMbhJpOhVvVVreWUX1WDWx06Low
-	g8WHIWZIHl3qH3AHphwvXleytG+Cnn0=
+	t=1798026838;
+	b=XG/U2GXjNqorYgthFFVdzHeo9b7GOZXO46dIHWnz5F9rcIsXf8FMpu0Xmd10yH9DFwZRb1
+	+GRScO8VsN5rV3V/oArsomi7/CGch0UecF+cSJMpcHUQ2fFlE5nIFmWic8bBltt0ScajUS
+	3awNdNn0e4lV4WjNQJ70BqqITnmnhmA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798023946;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798026838;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bQAWoqnhqCUbR5TbhjQJsRdsyA6OJt6jjGMeVkA428w=;
-	b=vHdwwCy1wsQzlS8rYQaUFawWrOLYnVQ3wuuSRoxMeXd8zrk1crvL8loBNYDygJQ3JYKM2T
-	mr5ZEkrYqzFiuTlUJNR5n94URS0Bzbn5+NLC7X7GAdTtrK8B3Y3jflC3R/PUqN+M7stSW4
-	TnnPAWji5DPSSv9j+IYlQ8OJuKSjjA0=
+	bh=Afv0Kznsvo+tetjxLEFAnhOrjbmy2bYpyAKMxQyw0qg=;
+	b=e3y9P52pdAOUPqJ0+LEyWT9X/tint6yc2j+mTXJ/Jt8G7ccuV8EYetGSL1pZNO8oQHZY+d
+	qhB5244aD0zKd861T3P0Wz56XlY7YhGr8VEpVPbtWqBH7Di7649tjHq5iKc6lufY/JAeNK
+	efaq4X/oAhr+acfaAnS1FGR9Y1e49As=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=OcOFXme3;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf01.hostedemail.com: domain of catalin.marinas@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=catalin.marinas@arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3BFAA152B;
-	Wed, 23 Dec 2026 03:05:41 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 76CA63F85F;
-	Wed, 23 Dec 2026 03:05:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798023943; bh=8kSJaAgdoYEVBOzZ1bhGrczOCz48ZsSNcXDHLbEFqg0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=OcOFXme3bf4UJK5I9dEsDoZERD2FjfZ7jvsKUHmJY23hzXzeYrfIpM9v4zprwZ8mu
-	 KCvMwrOf7MOxj4Lx7pHLDscIOO6OcTaBlro5nwTrlMpHiybAdh+5TBPKRGw0yNW8RZ
-	 L9pwhKKfBLMSMRoeaC4s1ThQ+TUWhIF0uVlsgqfc=
-Date: Wed, 23 Dec 2026 11:05:37 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
-	media-ci@linuxtv.org
-Subject: Re: [PATCH v12 02/37] mm: Add an allocator for CoCo shared memory
-Message-ID: <ayurAeiHP6nowCcH@arm.com>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-3-aneesh.kumar@kernel.org>
- <sashiko-outbox-274528@kernel.org>
- <yq5a5wwkl6z0.fsf@kernel.org>
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PgoaY8NJ;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id DA4F340301;
+	Wed, 23 Dec 2026 11:53:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F7861F000D9;
+	Wed, 23 Dec 2026 11:53:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798026836;
+	bh=Afv0Kznsvo+tetjxLEFAnhOrjbmy2bYpyAKMxQyw0qg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PgoaY8NJhMDgwp+9hu+F1J1OnbBosgSP5Uql16uXViQYk3itZ0IhsGFvJmE3HE/Pw
+	 UjNI7/9Y0e6VD1mELCUO3iuOvo9r7gCeF29pIlsbrvFuAtplwfeL/vqSa+WfzNcU4d
+	 TAMG0qPajo7eH12BQVVIrGi6+Tl5tumjiE37wEBpEl6rcaPgSyL3+gngYFpsMwj2Eh
+	 1HQ+dyyO1ctFwRxsOsOL4946f6jzp0s6AWLz6gIWLCuk2FjuChjG6vOVGwSSxAMnSW
+	 0prXOS2mKvfmgX3dMr+Pz0UQnr44iu2MMjkQaeBvvqTR36Ao49A1I7VPbQc1GfThmk
+	 G8A4Bmg5R61cQ==
+Message-ID: <sashiko-outbox-286029@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mm/mempolicy: fix TOCTOU between access checks and suid
+ exec
+Reply-To: sashiko-reviews@lists.linux.dev
+To: Syh-Xiong <1850029304@qq.com>, david@kernel.org, gourry@gourry.net, ziy@nvidia.com, akpm@linux-foundation.org
+Cc: joshua.hahnjy@gmail.com, rakie.kim@sk.com, ying.huang@linux.alibaba.com, linux-mm@kvack.org
+In-Reply-To: <tencent_B481B41FF2D3D7EDA8645F0E6E5CD5D56E05@qq.com>
+References: <tencent_B481B41FF2D3D7EDA8645F0E6E5CD5D56E05@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <yq5a5wwkl6z0.fsf@kernel.org>
-X-Rspamd-Server: rspam04
-X-Rspam-User:
-X-Rspamd-Queue-Id: ACDAF4001B
-X-Stat-Signature: qmqc1q1skgt818ow9j3icgy5cjgxtw8o
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+Date: Wed, 23 Dec 2026 11:53:55 +0000
+X-Stat-Signature: o8owapro8bwxdgtutuhj1athxcff9rds
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798023945-682727
-X-HE-Meta: U2FsdGVkX18NRjTLUgbsaznU4RQOdlV1mkrfH0d9lVrcVV+vyuYOwJ09sxivtu1uj1CKJ2s9n5BMr3cegGMxuy9Goz8KwXFAH0BKOHCU383d1OpH7PFhPeKZfEYRUYOKPRYlbjNECvEJgKBQkY+Bk6jukMFkxp6H3FRdieFzI4o49NrZeNgAgBuw90tBz5K5RZzB6BSRhXuCi4aqxyVoUNBBhLJ0sTH8P4C++fBu9/uXymDxi7GTg85td6S88dlkp1kHyQ+WKKnTXPqNJXjQRjyu76OGUTuQzE+0Zk9NC+ZlE1ojiXNY2MahG3BVg5oqReit9QQyeIjQKDVqmgJDjzl3PQKCyDl15MhR9K97B1+iIKMRSCV4+c7KmY8tUdueHH9oqlQcEBKatN3kiJihYi6wcS1d5Rvw5j1vlWHVYDiMlWrG9Kt0Rufx41Vxbg+RfA8I30fiRnaFuAT/E14jOOsKDDeybiUM5lf8ez5OpJPgraYIDqPAwYbxefPNkZo7dRLhmpAd7m/A4rhjpWRtJDCckUVOM51HPCa3kSL9t3ZjxTPfHhO+HMOWH3otwpZLv11dIEwmTOBAON8+BF0Qokfq5iey4JbDb+D3VHs9ZjjX7wBx3RcIFcKdlXnRYBDPdymxUcebiOVOOay5GUkgdlaICkN3b6XG/9dVE0Gln/8LHEOLSeXUJKic697xP3qIEytb1exQhvGZzyfIpNPUXuOsonTmMoeLF1SxKKPfIW71M1P3eJXnCXFRmyQi7REter6Ccchyi34Qcr8HwG1dhEAEXDWSG9pdJbNJNSL2VBkrB9pWHHSFnXpRJ/93y7TCDrRwzD3IEca5kypI4uObaC43h5fGBQKyOr9RtO1B7n4PFDNSEDNlfqPr61LQqlDUvMIKJUXw9QcbUyggssrN5rrxulrPTLBs10u6V4VsFlFvOi+o2afTYLKrJ3AyEURSOeswLjfOQZDvuupUI7q
- /mtJpv3G
- uuvlifoF2wFwW3mx6OdHUsM6O7WxThU45dPbRUrltjN15Iw5zm00Aat5EDnU/dnfoJZXc2gZgeLJenqSQcP38/IX5G8kQ28l/snq53NrEd1GqDApsywimJXlq7pyJYH0knXhVp3MGCtjak9gjiiMDy+f9fDU9tP9blrQD20KT6IMJ1svU6lE5rR6z+mXzu5FmxbOLnwLNa2P0+2rPljV06IMZiQOzoVUolPkoOYOjmIJSS2KIePJ46wT5XApZSDxU4Xhv/uo/cDMkxoot4GUFpslHHFeD8ort1BkKtavuiw06w9ZSpTqSpz77EX2UlgpgCTMbssTfIuIyXxej+KPBjKy8kIYapj8xQ9ieMHGvvmz4e3YsHpPUcqX1Ak/IK04ttsQnfTEEgRDfnjCtUbHrtJ/jOhSIrvMrNrG7NSN5EMQfLFfj44lvOBaUFwhRcO2dpClTIpIBd2Blsnd7xbb+LKQZo4EMxZafrClIBBhSkF/FPdw=
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: ED2AE10001A
+X-HE-Tag: 1798026837-902539
+X-HE-Meta: U2FsdGVkX193AB4cXtiLrFhMyiob8Yxa4hTjFEXfwo8loG219cevP/JJLagYoWo19z077hZ6K8el+bfbxstthQId2DqiQNAKKwbGnU0kpS7OBUR9UpXmQA0zKhHTpLK41oGkKGljNMH8pL/F8vmLa322BCJRQ9h42nNLueAokLlsJrENdJN0gc1OUvi+K4g9tOxNvdkAKg4SR6F2wB2tFjZBaVq1tJmbhoIhU/iP4qeHvP/xUtjR2vBXi9HZjgTvZ733CubTEN3ohpC0cRQ/LhCz4JG3pA6Cy77XykoaMKF82WbaMGE61IERTVJRdMpXUxj3tQX2nVaBg31b2juxYyh+H8359taq6evoWltPPax/DXqkzAboI+9xkZuaAc8RY9nS9+oUgBEqOmlOOKQMBdX2+v5bCL9nLUHLZofsG2sTCkDi8kSoxvq+TL6mfR/yoW/RhW9WTABq9gHNaiGjhhN9q7kP7OzeSTshxv31f/9kANZLKSTOoRcoTuaK/NwIYDRR3j/6mHH2DJ4OKT+nUCH8A03okw6ThaX5kidc7ODQPETHpcUpDCH3pSYwJ8POB3hvphdRy1q5DPMXrIZSrxCGTxKq1+B5jdRVSiaofOCXMWKRkNWWRmAOogaSRKiWojeT0ErsVLqQbB0PNChTtiOM9UhKRgm/GXRFjrhMc5L2wdpSMzZx0oyhmVWSU87Vm/XooIt51UjAh43wvMb06DRPMUf9x+T2mo3UiZxWOC1QkH/2rgjrJDZWCh+83ulDxtsipvOEslktDBU7fufIg40XqO81DIz9l1/K6X2nNadFWWsHdmhy60InH+nBwwWQTP9d0kSSA1lEVoQH7xjU5iZ9ozStIcxcyHj0Lp5sYeFakENlHb6Ne4/ezfBwaSNqHDwOuM7/bM3NNJdC+aZaZHLygEvW4pp8KR5A+3FR4Hb9aBqYDHwRD0fIGpUZ/IsyWOyW6wewBQ0npFmTd5K
+ IeXGp5PA
+ vBJXxj0ojdVf2BwzjRqsce7CJLyOsswIDdLp/QI77uJ3gl8ZVMOJRtxnGEBD3sR30fbF8wSNezWogPqgmccplXzxfxxsw8bk9xlafAJyGLbbUmlgIRL9sPMvngVMR1vhj9DMmycoSFoAqCXNYaBgkrL1a9c4u1hBttBIIiGDLlcBzYG0FpMM/G8HduqSgHyY2fjKqLI5RjzSuVsaKvhlyzTSvK1Y7yPV9lt88/BxKHKzLWxX3J7mfua448xiS2DGW8JsLBxRkSvJkA9TmpGTetixIonkMztB93WB+nmEpheepZeVRRhNNB/0Lt0Nk0NgTjC7F3XzlUsGfMSrpPJgfiYMPL+obOprsCMvv3UWqvP7rJNt7maej31O8JUfEVlsndh4fVSgTFsE3i/VbKx0OCGTBX0eycisple0xDZqBtIAQR5dPo2SGe+IjQlqR6rLhn9aEoGgEjr4Ga5LWAmsq6qXEalwIJsszjeWjooJpEUO3JyxhdndzPrTLPbb496rY+H2oF6HRoX48K8t4DN8ojTt9Ui1WT3ltU0Bxd1m/qxSbihFeGE2743tnVEyMPKAx3K0ITgHc33+S8E9fgRvArVS4pnvVcsS+ObQfsIzz2FKy9X7mxF2MJa3FfEyuH1p+Q4F/LOy9UN9fDz/sF6gsLg3uyNuHJIxo2dG7tMaTgHKvFg+1HNkBgXNUzB831pCLt0aXQenNcUKYNyfdrN4wuoD7tRCAHPix30JMu37rsXTPLUUSQkBvJ+y8MNQpK4p7dZM0FHy8MrJiiVj/ZutqeXSV8ch741pnT2L538umZk+xbABkOHw+rap4TkDRdvel/2/sOgSu8Fm4w2Tvcx71E0kvsg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -123,112 +95,68 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 23, 2026 at 02:16:43PM +0530, Aneesh Kumar K.V wrote:
-> sashiko-bot@kernel.org writes:
-> 
->  [ ... 41 lines skipped ... ] 
-> 
-> >> +int cc_make_shared(void *addr, size_t size)
-> >> +{
-> >> +	int ret = cc_validate_transition(addr, size);
-> >> +
-> >> +	if (ret)
-> >> +		return ret;
-> >> +
-> >> +	return set_memory_decrypted((unsigned long)addr, size >> PAGE_SHIFT);
-> >> +}
-> >
-> > [Severity: Medium]
-> > Does passing a KASAN-tagged addr to set_memory_decrypted() and
-> > set_memory_encrypted() fail and leak memory on arm64 CCA Realm guests?
-> >
-> > Under CONFIG_KASAN_SW_TAGS or CONFIG_KASAN_HW_TAGS, page_address(page)
-> > returns a linear-map pointer with a non-0xff top-byte tag.  On arm64,
-> > cc_validate_transition() succeeds because virt_addr_valid() and
-> > virt_to_page() strip the tag, but __set_memory_enc_dec() checks
-> > __is_lm_address(addr) without stripping it and returns -EINVAL.
-> > alloc_cc_shared_node() and free_cc_shared() then permanently leak the
-> > compound allocation.
-> >
-> > Under CONFIG_KASAN_HW_TAGS, hardware MTE tags written during alloc_pages()
-> > are also not preserved across a destructive private-to-shared transition,
-> > risking tag check faults on subsequent accesses.  Passing
-> > (unsigned long)kasan_reset_tag(addr) in cc_make_shared() and
-> > cc_make_private(), and accounting for MTE tags under CONFIG_KASAN_HW_TAGS,
-> > would avoid both issues.
-> >
-> 
-> TF-RMM currently hides MTE from Realm guests, so hardware-tag KASAN is
-> not enabled in that configuration. However, I have not found a statement
-> in the RMM specification that rules out MTE support for Realm guests.
-> 
-> For an implementation that supports MTE, would we need to restore
-> allocation tags after a private/shared transition?
-> 
-> @@ -284,6 +285,9 @@ int __set_memory_enc_dec(unsigned long addr, int numpages, bool encrypt)
->  	if (!is_realm_world())
->  		return 0;
->  
-> +	/* Callers may supply a KASAN-tagged linear-map address. */
-> +	addr = (unsigned long)kasan_reset_tag((void *)addr);
-> +
->  	if (!__is_lm_address(addr))
->  		return -EINVAL;
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] mm/mempolicy: deadlock in kernel_migrate_pages() with Landlock
+  TSYNC
+--
 
-Just use __tag_reset(), we do this in other places where we invoke
-__is_lm_address(). Note that this is needed even without MTE if the
-guest enabled KASAN_SW_TAGS.
+commit 4e0c3e1ea5b274219aeb4d37ba1823708cdcf4e1
+Author: Syh-Xiong <1850029304@qq.com>
 
-> @@ -314,9 +318,22 @@ int __set_memory_enc_dec(unsigned long addr, int numpages, bool encrypt)
->  	if (ret)
->  		return ret;
->  
-> -	return __change_memory_common(addr, PAGE_SIZE * numpages,
-> -				      __pgprot(PTE_PRESENT_VALID_KERNEL),
-> -				      __pgprot(PTE_PRESENT_INVALID));
-> +	ret = __change_memory_common(addr, PAGE_SIZE * numpages,
-> +				     __pgprot(PTE_PRESENT_VALID_KERNEL),
-> +				     __pgprot(PTE_PRESENT_INVALID));
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* The transition may have destroyed the allocation tags. */
-> +	if (kasan_hw_tags_enabled()) {
-> +		struct page *page = virt_to_page((void *)addr);
-> +		int i;
-> +
-> +		for (i = 0; i < numpages; i++)
-> +			kasan_unpoison_range(page_address(page + i), PAGE_SIZE);
+mm/mempolicy: fix TOCTOU between access checks and suid exec
+
+This patch takes task->signal->exec_update_lock for reading around the
+permission checks and get_task_mm() in kernel_migrate_pages() so a
+concurrent exec cannot replace the target task's credentials or mm
+between the checks and the mm lookup.
+
+> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+> index 03974f08d3ae4..7eb4f2faa7c3c 100644
+> --- a/mm/mempolicy.c
+> +++ b/mm/mempolicy.c
+> @@ -1918,36 +1918,41 @@ static int kernel_migrate_pages(pid_t pid, unsign=
+ed long maxnode,
+>  		goto out;
+>  	}
+>  	get_task_struct(task);
+> +	rcu_read_unlock();
+> =20
+>  	err =3D -EINVAL;
+> =20
+> +	if (down_read_killable(&task->signal->exec_update_lock)) {
+> +		err =3D -EINTR;
+> +		goto out_put;
 > +	}
 
-The RMM spec doesn't explicitly exclude MTE from guests. That's just our
-TF-RMM implementation. So, yeah, we need to handle it one way or
-another.
+[Severity: High]
+Can taking exec_update_lock with down_read_killable() here deadlock with
+Landlock's LANDLOCK_RESTRICT_SELF_TSYNC when pid is 0 or a sibling thread
+in the same thread group?
 
-The problem with shared pages is that the host can still change tags and
-inject unexpected faults into the realm. So for shared pages we need to
-change the memory type as well:
+CPU0                                CPU1
+landlock_restrict_sibling_threads()
+  down_write_trylock(
+    &signal->exec_update_lock)
+                                    kernel_migrate_pages(0, ...)
+                                      down_read_killable(
+                                        &signal->exec_update_lock)
+                                        <-- sleeps in TASK_KILLABLE
+  task_work_add(..., TWA_SIGNAL)
+  wait_for_completion_interruptible(
+    &all_prepared)  <-- waits for CPU1 to run task_work
 
-	if (encrypt) {
-		clear_prot = PROT_NS_SHARED | PTE_ATTRINDX_MASK;
-		set_prot = PTE_ATTRINDX(MT_NORMAL_TAGGED);
-	} else {
-		clear_prot = PTE_ATTRINDX_MASK;
-		set_prot = PROT_NS_SHARED | PTE_ATTRINDX(MT_NORMAL);
-	}
+Landlock queues its sibling task_work with TWA_SIGNAL, which sets
+TIF_NOTIFY_SIGNAL and only wakes TASK_INTERRUPTIBLE sleepers.  Because
+down_read_killable() sleeps in TASK_KILLABLE, CPU1 never wakes to run
+the task_work while CPU0 holds exec_update_lock waiting for it.
 
-With this, the unpoison loop you proposed is only needed if
-encrypt==true, otherwise the mapping is untagged already. I think
-pgprot_decrypted() uses are fine for now but worth checking.
+Both threads remain deadlocked in the kernel until killed with SIGKILL.
+Skipping exec_update_lock when same_thread_group(task, current) avoids
+the deadlock, since de_thread() kills sibling threads before exec
+replaces mm or credentials.
 
-Alternatively, make MTE incompatible with is_realm_world() as a safety
-mechanism. If we deem them incompatible, we might as well update the RMM
-spec to make it explicit (I think pKVM doesn't expose MTE in guests
-either; not sure what the plan is longer term).
-
-I think I prefer the latter - effectively force arm64.nomte if running
-in a realm. You still need the __tag_reset() above though.
-
--- 
-Catalin
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_B481B41FF2D=
+3D7EDA8645F0E6E5CD5D56E05@qq.com?part=3D1
 
