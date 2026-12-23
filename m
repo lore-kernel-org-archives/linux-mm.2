@@ -1,89 +1,88 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DEE64606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 17:34:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BFA09606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 17:37:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyQPdcvU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJEIviKU
 Received: by kanga.kvack.org (Postfix)
-	id D57716B00EF; Wed, 23 Dec 2026 12:34:29 -0500 (EST)
+	id B397B6B05B2; Wed, 23 Dec 2026 12:37:10 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D08766B05B0; Wed, 23 Dec 2026 12:34:29 -0500 (EST)
+	id AE93E6B05B3; Wed, 23 Dec 2026 12:37:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BD0266B05B2; Wed, 23 Dec 2026 12:34:29 -0500 (EST)
+	id 9D8486B05B4; Wed, 23 Dec 2026 12:37:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 450B96B00EF
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 12:34:29 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id B764D802A1
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 17:34:27 +0000 (UTC)
-X-FDA: 85575946974.15.4A15AAD
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 77E966B05B2
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 12:37:10 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id E9DB6C0892
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 17:37:09 +0000 (UTC)
+X-FDA: 85575953778.14.D01BCF5
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf23.hostedemail.com (Postfix) with ESMTP id BE035140015
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 17:34:25 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OyQPdcvU;
-	spf=pass (imf23.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf06.hostedemail.com (Postfix) with ESMTP id 6D43C180007
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 17:36:53 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CJEIviKU;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf06.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798047265;
-	b=DFj5DzxP4smikVL5zeX0Z+gEKmHMSmqETnfKhMKpoTtRia7ogo+5B3dfEm8ZV9TDCaiuMv
-	5SRnDUHdzPPZp5TAebUkHOpITZxlHKJO2pMAUcjPrOJbIq8far5tey4T33uIPTGT6UpdK7
-	QFZHkCt83vJFOFoinRp1WNljhXyaw+c=
+	t=1798047419;
+	b=SEmrtxGvEXJDg1pqT0tJExm0g/BRJowEEv5A70aivRqseLUhfBQfX6rE40hnQoIU1Gake1
+	ZUEQ2iJfhMnNNBz4CmuQp1XGJU16vPHtg7F3meqkmHtIInKPmIc3KDLDeNX/J2AHg48WN6
+	EXNaEzYinC0fZ/URE5YrjPUIIEIynG8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798047265;
+	s=arc-20220608; t=1798047419;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Ja2JXIY/ZSmBWwzf2SUBf3PFlq5Uovz6slwpxJfJXmY=;
-	b=3ffsqpVqS+8dB61vHN1yvuKxvZSMpF1oO2E7wgKVh2ZEMTVbCJPHza4nQea6TXa5K2kD8X
-	TJnWLD5YNimRmPMEBDQKKtke1n08fA4rTbhQQdCObQSiPW3+04lNmh2HJcW9K6v+Ol/o57
-	1wVzCW9fmciKVjuvaXgGI2p011r+eNY=
+	bh=IphrknYYIvyqXv90Ue15k4Jk3zDS6/VfCb8GW93DS1s=;
+	b=wI5NUft4u9WBToPDuoHzyQQ48Uxp8CCd+kHvBWO/oKIEbabbd2pG6HLJcrg2s5lNbTHVWm
+	PjpldPIT9x04MH1a5QURVhk6nLdlcjvo5Fl4psudzOTSNAEu3z1mN0vueHCuNLTT+Pswdl
+	wByJI84dedmqjhGG1nqPozI5ejFpfdQ=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OyQPdcvU;
-	spf=pass (imf23.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CJEIviKU;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf06.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EB9AB44FA8
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 17:34:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3C891F000D9
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 17:34:24 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 95BFF44385
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 17:36:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76B911F00ACA
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 17:36:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798047264;
-	bh=Ja2JXIY/ZSmBWwzf2SUBf3PFlq5Uovz6slwpxJfJXmY=;
+	s=k20260515; t=1798047412;
+	bh=IphrknYYIvyqXv90Ue15k4Jk3zDS6/VfCb8GW93DS1s=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=OyQPdcvUWj3sM4jP8/mfPLWw3o90BNMxh5NkMpNBFrHnFqXM0xJlRnD8Cy2zSS6Xm
-	 nBmoySUGoFnVYSgjXRoP1+7b/RRe82ZmT4ZaG4ssPLhsve+DQt3345ryFGmudRsJ+M
-	 KGXQ0SGyBgaqYviv1FgzJj3uhpfw/AuVcZ1JytXzDAV3sku0HGCSX9Qs3r1nlcQP1S
-	 zsKLj9aMKLQFSaRJiiM4HYvKhfCmVE21dgyXkAG8UvZL+TmApmjcR6jDXuVo5W5BT6
-	 JQvMHQBuHfaPIi+rqhUg+wg+iyO3Ht16jqCIc0VJUi8YooR+qC+/WxVl80LFSXG9pQ
-	 +z9goSKqJYk6w==
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c567aacc198so331828766b.3
-        for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:34:24 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFtt8TGfWWo01rx10LmkzW5cUsZfuaVB4F3T4+AuxfEMDir+1x3lAAVZDX2rjIO8BcO+NhZJKh4Gg==@kvack.org
-X-Gm-Message-State: AB4q+uFI/bgHcQpvHc3Fc1Kg07zUz/4Kj2z7FSV+rxJdY18Dt1zND3zP
-	zJPO2W8eRz4ogFszuDrI0nrw8dDR79L3anImCHLnYz8qgoBd2nVsWUhr63MkWjfbT6sHMB+OJVy
-	f4sZRJeBYzXzlF9zAfV9ita4qBND8exo=
-X-Received: by 2002:a17:907:94cd:b0:c59:9aac:59e9 with SMTP id
- a640c23a62f3a-c59ea5d8262mr487284666b.2.1798047263582; Wed, 23 Dec 2026
- 09:34:23 -0800 (PST)
+	b=CJEIviKUZuYMp0Da99R5apEaAqRqqRDkUoij766ga2QHmzNUBl1SFFofJlhOEeSOF
+	 WO5cZXyKjav/jvSP3+gCq6BFz+QfFqOxDNFQe9KSz6N+9xkK90PNx8t9GXdfg4MwA2
+	 aCOdfALs0jyPyU3aGUfOzLiSFbBKDMqW1KX7HT7ykk70CJMtmO/qW1cAP2anyvmWrC
+	 Gcrxe4wj8iTGaM7UBzB5pO0wywZJL/LNqfh4W0Y+cOgGHtuvn6GSd4dFTOjfPOktM1
+	 46+lVMAXKaruPzmwNcnIIVSl7S8bFsEoHTt+h3oNzT7PSmldeJrMo3fZEm5zve2rM5
+	 lBJlsjez51/Kw==
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c59f95a796eso173560466b.1
+        for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:36:52 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGl14j+MnleLbbJPBAmCWSRp2P+6hBaBPZQuCRoDK+tlgXrzpQdAUfWppPqrT+Jz5yw8Oa+fDxQ0g==@kvack.org
+X-Gm-Message-State: AB4q+uEeBV840tJ/BvALKY9gC5wJoklQlWzCXHPYG676rlH2EwhUdERI
+	vy0PWn1U8+nW41AijJnMvjI+MAfyVcdrtOOodMni8pbphaooFuDuzBXaNJI+/MwhUjMqUlvemsM
+	NtpYPRaUzheKWL/MROQ96k438eaWCKNY=
+X-Received: by 2002:a17:907:d312:b0:c51:8c15:7eba with SMTP id
+ a640c23a62f3a-c59ea801d97mr431211666b.16.1798047411328; Wed, 23 Dec 2026
+ 09:36:51 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261223-zswap-max-recheck-v1-0-4303ee403756@samsung.com> <20261223-zswap-max-recheck-v1-1-4303ee403756@samsung.com>
-In-Reply-To: <20261223-zswap-max-recheck-v1-1-4303ee403756@samsung.com>
+References: <20261223-zswap-max-recheck-v1-0-4303ee403756@samsung.com> <20261223-zswap-max-recheck-v1-2-4303ee403756@samsung.com>
+In-Reply-To: <20261223-zswap-max-recheck-v1-2-4303ee403756@samsung.com>
 From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 23 Dec 2026 09:34:11 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zNX9XKBkMfLoL3o-wnCt_F1hdcEutauzyLXsNg88JV-kA@mail.gmail.com>
-X-Gm-Features: Aa3M54qjXWt7No4z_zW3CEC4gs2kZ8Ew17mbrl3gYjwubW1__-T8sWmnfUHZsO0
-Message-ID: <CAO9r8zNX9XKBkMfLoL3o-wnCt_F1hdcEutauzyLXsNg88JV-kA@mail.gmail.com>
-Subject: Re: [PATCH 1/2] mm: zswap: check memory.zswap.max again after writeback
-To: daejun7.park@samsung.com
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Tejun Heo <tj@kernel.org>, 
-	=?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+Date: Wed, 23 Dec 2026 09:36:38 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zO1yE_P8qTEngHMz4TnJm_sqyYhxFGsKG7xR0tmcMWK_g@mail.gmail.com>
+X-Gm-Features: Aa3M54qQKBUcvjZ8a2zDLgqYVBRMOcD8IhKuyWIYJg3TAJ4xy01vg91H3T4DW24
+Message-ID: <CAO9r8zO1yE_P8qTEngHMz4TnJm_sqyYhxFGsKG7xR0tmcMWK_g@mail.gmail.com>
+Subject: Re: [PATCH 2/2] selftests/cgroup: test memory.zswap.max with THP swapout
+To: daejun7.park@samsung.com, Nhat Pham <nphamcs@gmail.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Tejun Heo <tj@kernel.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
 	Shuah Khan <shuah@kernel.org>, linux-mm@kvack.org, cgroups@vger.kernel.org, 
 	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	Shakeel Butt <shakeel.butt@linux.dev>, Joanne Koong <joannelkoong@gmail.com>, 
@@ -92,18 +91,18 @@ Cc: Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>,
 	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, pdaejun@gmail.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Queue-Id: 6D43C180007
+X-Stat-Signature: qku1gzgm5bxtpkmixak45r8m9gamf9ix
 X-Rspam-User:
-X-Rspamd-Queue-Id: BE035140015
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 8d8p3orbyjrupmgkna41aw94kbn7f46x
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798047265-169470
-X-HE-Meta: U2FsdGVkX19g7A93eR/AXGg+fqUmV/UhGlS4M/eikvoOEY/oHzQN2dpvNcXEJqzt4QNAU9PFOM0mjNwWYeLUZzVlzhP/XDMb8BPDQcPmFJXR8+P4qcMdtst1Sjbs4odtMLmr8bHVaQKRGD/P/Z/rDdnUEpXtQQlIOt/khTnJeJW/ay5ZcGoWbO8TnS4YbHkUEGFmA3wRL3q9JpXWVjT5/UYkdeQPRfBrX+SX7vyEGAXUSMdvwhoQ5fIC5agJXL7H6ORwXu0FYjEYtaqGFagMlMc6wa8i1ZYQqFja3l/wfaqIjwYBTeW5RhXiJ2Tx34zREcEgiaZuWNVIz7EXSvKFeWXqKf3kIbSjslxX3Ik9iuMZjFNwzEyAzQ4+5ptRsZaQTQyBjk7rW/dh2cmZBB8dDpLtEJBRwRoRIkb5sTTGJCfFyLRwimW09YjAQlwajX7gsNZen6kEdW/+H66GO49xu7mgXe11ezRpYwchj57NzpwuL4fJ3UMKc12kOt1yZf8ZYDCQr76Gza7W1T7+Pp+RiSkB6CajTbc+uRMgCvfxvsgte0Aa/k10zDmU4uqnUdutR3JsBQD2s3yq+/HMFpa/ljUuiHBXkXz/BiR5Md6TzUWvcTT/6Jbp9kE4djY60WvCq19DA08fnSiGshCw1HfMtNH2JCMiC5DD5wLxSLl71LltyDjDJ3JmmNp2fajev4JriDB4HlGVh2TICS71KXbDUXeXFhUGR6er3+iXGbHpMIzhmztfaHkMPCOfWi/f5Oiw0qS2L4JefzeqaHrNc0Njg/led6L9HC/gPZWHbqMNWiMnvSisBQcRNCGXs5MAqsF0nLucr23q7QWbphRRviuJE+nf0SisV83pl1bnZzxBf1qVxSJU0+M9h232e8VUWQLGhFWZsdF0/C/PfVTKBgxqFiz+NzImaSHMykaFHBsBXJmoeOivLq8ii77GMesmZf0M2zjkdKUx+cvr6t/wxnz
- 8SM2Arng
- 4c+jY1LdF7IVx2z3NmjNwwmISBpAVI5nkaoayiiCqg6vt00SSwfHiTEM/ir37jYgUJnX/7zG/i6z/7wAca6DGYwThWji75vZZInYrkqDjENb+esv6Hrier4TPixX5/RMM5MsPOqaNJaohopFr7BdFLKkk9tfDyOzuJQC35FGmeM89Y6er7UAcmuT3XyDeNNppml8v2/f2euQ7V/aruZPPw2J9SOQUiDbC4OC7NY+XyXn3CAJpg4/HHKX4OjbDC8e3Eq3y1HU8V8kGdeSXWYa5ZwiiwTp/Id6L2Z5O2OxyqR8b0E2j2HDK5hzICkdd6i50j2CWH8WK1CGWQAENjhdEUJmV20SmgsNHV4J16zlckJgq7cXV791bKybsX/6eCY3hHdWWhHdWCf0o0uL7Z99Yt5vdAEXU9q/kZQXmIgBFr8z9j7FcrURdSBi2eIob137/vK4wfetHOcUrb0xQY+x9Hd3YwlyhNuCifi3YidNhk9hRHP2v3Dxah/CAeG61mzYv0zCTD6qFBdrN44RJiLPub11zWrxUsAgfkpPs6sm42vA+wn4HIAiAgixVqJD1BzFnj6NkXEhnZTSyDcvoiPH6YTqzLwv8QwWDYsc/ccMFSFg7qAyLZqDbtyQfgyrwV/rpsC15zmN7RW/ui5RwWQD6ouMs6w==
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1798047413-834497
+X-HE-Meta: U2FsdGVkX18ypWlHQPiBW189cfc3Sfhp6PdJ9Slv6QA999QDABbaZfqmdYEOYyCIo2WDrch+spJdoo+4d93xHbjMD9PTrZdgj1XyDXxW91ms6RJw+nFVf+ayKHV0CU2Gr3pFfaXq8ae5SBEqLgGgVFU6p0nxKiiuthbLbi+AIcVZWdk7lsyOkQR429teU5oYVyn653XNjco4JHXgKPcMnW5IyCtXt28U8zL/sDWdDlmmF0hlVZl+swjODyrT8TQVkwgqGM7qbjQM419/AgVp8xZ0w+jABp9pkCEKsPC0gMFADOs6ZKVo/TrC+VV/qN8C6QWAafRFg+dvU/7KA7Yc5sJNcxoGWcZxFcgO5LAmwnRiDRpyA05YMxoNgsRMPui7tHun7S5D2kIttacJyov/sBx8Pkib/3Dn0xMek2baY5WfOqVtc4hS8kZ8wflo794fVYpEg3Z234rxKPm0O59r1bMs7FHP3NZwApZv6g1NFp7YajHiWUHMlBFToqzAeV5a8xgNuivAzBokVLz48bICml9shoOe5pw+VsOJ2XjcFgKA5EhPD/EDd2wxcM+pyU+4Bx5e/tHC2hxpgyIS2cdH2LcXHHNn9Fu6ZX2w/3wPazZ8MgKZyhfs1N74E8gEREqD9nvm783fvWNqJlvYJihMI5sIJbkhRl2121FB6YqN2vn+9iTNExYCRfDtPCU95Tb3IXbN/pj2/5f3TauV+/RAAZqy4wCPD5wPZ9GaSVtFagCj+33dEr2B4TT+ePsAJtMh+eVZviohbIg/oHRtpuJVbnLzgKKR4kDZUTjd+GjqFPU0wesqUv3cvbjeJp684blAIB+O4473p0raMH+EOEt/GEMyyFPr6RysPEMfafEW/DwhZGHDmgLqBiFrTNGUhgZJjc4RJfffkCvcyikvxNk3E+9nhX2OwVvNZ085b95lYZCSmZuvLRnN/vRlRBZosmrdmxEnVhKmQJfzaKU0tXI
+ LTBRBgsy
+ bnlhGVdsvC1+sZBrPWcpWURZHJg2CNozvx9Cp6XnoyZNK5rh/XHECfh1nq95xo8//0V5xv15xIzKKEUX1XQ4xrY+XBmlRllHSMu+7kJbgjVFKLfxwSqd4uUcnay9f1hfDW0GE7V8c6oOEtrLU+dvImRsmIYcgVx+SOsRjiVi4J0Y4SKr6OC6Onp5SOa+wlcJyfnK5n628ToNqMVOHgVNP+yFY+fEN7LGM/3uh5tW9a05SaSeLAvUniAOo1fT/qH62FXr98acMpjjmut+drC5QzjiwVcSOYkmd17hsfVlAl+VCi4Khg1EsWObXVWbSZntZbG6M8URPoWlnnYQKx86etmbIUAXpFf6DsWTcKw6g+Vxy4swAT8iNx4QNMNq5ZZO2b8AIq4tH52sKYHv6zVCh+d6awlTAelRMCNn83McGOdXF+vSnk75UqGm0BuDNLvi/nJ0ULtlSaD/VK+X/aAOsVWKOM1BJWpfJ+OZgfzSPZ6IqXhASoh02ff9KAleGavUNvYzK0NXBqVqni59Ko9YMCZqTiwLxo0q4jLCwpvTW66tKUw0dAk3lLQtp7WxSwwl/gNwWSXlnMRW7oq5AQ5x2vj4LC7d2C+CbLSIjiatC9tk3zyKBfiWKOyIS3xPeulu9tVJQ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -117,99 +116,211 @@ On Wed, Dec 23, 2026 at 6:36=E2=80=AFAM Daejun Park via B4 Relay
 >
 > From: Daejun Park <daejun7.park@samsung.com>
 >
-> memory.zswap.max is documented as a hard limit. But when a cgroup is at
-> the limit, zswap_store() stores the folio if shrink_memcg() wrote back
-> at least one entry. With single pages the number of entries then does
-> not grow. A large folio adds one entry per page, so usage can keep
-> growing: with a limit of 16M, reclaiming 2G of 2M folios took it to
-> 260M.
+> Swap out 64 THPs from a cgroup with memory.zswap.max set to 1M. Fail if
+> memory.zswap.current ends more than four THPs above the limit. One is
+> for a store that starts below the limit, the others are for concurrent
+> reclaimers such as kswapd.
+
+I love more tests but I am not sure if this is a good one to have, it
+seems a bit arbitrary. Zswap limit enforcing has never been super
+strict, and it seems like we are setting an arbitrary acceptable range
+here (four THPs). There might be a better way to do it, I didn't look
+too closely.
+
+That being said, I haven't been keeping up with zswap selftests, I
+will happily leave that to Nhat :P
+
 >
-> Check the limit again after the writeback. Do it for all sizes, because
-> single pages can exceed the limit too, when they compress worse than the
-> entries they replace. That case is older than large folio support.
+> Without "mm: zswap: check memory.zswap.max again after writeback", usage
+> reaches 17.3M with 2M THPs.
 >
-> More folios now skip zswap at the limit: 96% of those 2M folios instead
-> of 75%, and single pages while a 2M folio keeps usage above the limit.
->
-> Fixes: b7c0ccdfbafd ("mm: zswap: support large folios in zswap_store()")
-> Suggested-by: Yosry Ahmed <yosry@kernel.org>
 > Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 > ---
-> Limit 16M, one node, lzo, zswap shrinker off. In all rows but the third,
-> half of each page is random and 2G are reclaimed.
+>  tools/testing/selftests/cgroup/test_zswap.c | 134 ++++++++++++++++++++++=
+++++++
+>  1 file changed, 134 insertions(+)
 >
->                                                     base   patched
->   2M folios, peak usage                             260M     17.1M
->   128K folios, peak usage                           186M     16.1M
->   4K pages, later ones compress worse, peak          34M     16.0M
->   2M folios stored in zswap                          25%        4%
->   256K folios stored in zswap                        46%       26%
->   4K pages stored, 32 next to each 2M folio          66%       34%
->   4K pages stored, 8 next to each 2M folio           40%        8%
+> diff --git a/tools/testing/selftests/cgroup/test_zswap.c b/tools/testing/=
+selftests/cgroup/test_zswap.c
+> index 751cb2286610..b123928ae0a7 100644
+> --- a/tools/testing/selftests/cgroup/test_zswap.c
+> +++ b/tools/testing/selftests/cgroup/test_zswap.c
+> @@ -22,6 +22,7 @@ static int page_size;
+>  #define PATH_ZSWAP_ENABLED "/sys/module/zswap/parameters/enabled"
+>  #define PATH_ZSWAP_SHRINKER_ENABLED "/sys/module/zswap/parameters/shrink=
+er_enabled"
+>  #define PATH_ZSWAP_STORED_PAGES "/sys/kernel/debug/zswap/stored_pages"
+> +#define PATH_THP_PMD_SIZE "/sys/kernel/mm/transparent_hugepage/hpage_pmd=
+_size"
 >
-> In the thread about a zero limit, Nhat expected the excess to be bounded
-> and self-correcting, because the number of entries does not grow. That
-> does not hold for large folios. It does for 4K pages: in the third row
-> the base is back at the limit within the next 64M of swapout. There this
-> patch is stricter than what Nhat described. Checking only large folios
-> again would leave that peak as it is and give 66% and 52% in the last
-> two rows. I can send that instead.
+>  static int read_int(const char *path, size_t *value)
+>  {
+> @@ -559,6 +560,138 @@ static int test_no_invasive_cgroup_shrink(const cha=
+r *root)
+>         return ret;
+>  }
 >
-> Yosry named this second check as the simple way in that thread, but was
-> not sure it is worth fixing there.
-> https://lore.kernel.org/CAO9r8zOeR-t6PC2DutwuciVn5S4DYppEEo4Vquqt8gR4SaJ=
-=3Dxg@mail.gmail.com
+> +#define ZSWAP_MAX_NR_THPS 64
+> +#define ZSWAP_MAX_LIMIT MB(1)
+> +
+> +static int zswap_max_thp_child(const char *cgroup, void *arg)
+> +{
+> +       size_t pmd_size =3D *(size_t *)arg;
+> +       size_t size =3D pmd_size * ZSWAP_MAX_NR_THPS;
+> +       s64 usage, zswpout, swapped, split, limit =3D ZSWAP_MAX_LIMIT;
+> +       char buf[BUF_SIZE], *map, *mem, *p;
+> +       size_t thp =3D 0;
+> +
+> +       map =3D mmap(NULL, size + pmd_size, PROT_READ | PROT_WRITE,
+> +                  MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+> +       if (map =3D=3D MAP_FAILED)
+> +               return KSFT_FAIL;
+> +       mem =3D (char *)(((uintptr_t)map + pmd_size - 1) & ~(pmd_size - 1=
+));
+> +       if (madvise(mem, size, MADV_HUGEPAGE)) {
+> +               ksft_print_msg("MADV_HUGEPAGE failed\n");
+> +               return KSFT_SKIP;
+> +       }
+> +
+> +       /* Half of each page is random, so that it takes space in zswap *=
+/
+> +       for (size_t off =3D 0; off < size; off +=3D page_size)
+> +               for (int i =3D 0; i < page_size / 2; i +=3D 256)
+> +                       if (getrandom(&mem[off + i], 256, 0) !=3D 256)
+> +                               return KSFT_FAIL;
+> +
+> +       /*
+> +        * Small pages can write back the whole excess, so all of the mem=
+ory has
+> +        * to be THPs. Read smaps_rollup, because memory.stat can lag beh=
+ind.
+> +        */
+> +       if (proc_read_text(0, false, "smaps_rollup", buf, sizeof(buf)) < =
+0) {
+> +               ksft_print_msg("cannot read smaps_rollup\n");
+> +               return KSFT_SKIP;
+> +       }
+> +       p =3D strstr(buf, "AnonHugePages:");
+> +       if (p)
+> +               thp =3D strtoul(p + strlen("AnonHugePages:"), NULL, 10) *=
+ 1024;
+> +       if (thp < size) {
+> +               ksft_print_msg("not all of the memory is in THPs\n");
+> +               return KSFT_SKIP;
+> +       }
+> +
+> +       /* Reclaim may stop early while writeback is in flight, so try ag=
+ain */
+> +       for (int i =3D 0; i < 10; i++)
+> +               if (cg_write_numeric(cgroup, "memory.reclaim", size) !=3D=
+ -EAGAIN)
+> +                       break;
+> +
+> +       zswpout =3D get_zswpout(cgroup);
+> +       if (zswpout < 0)
+> +               return KSFT_FAIL;
+> +       if (!zswpout) {
+> +               ksft_print_msg("nothing was stored in zswap, is there fre=
+e swap?\n");
+> +               return KSFT_SKIP;
+> +       }
+> +
+> +       /*
+> +        * A store that starts below the limit can exceed it by one THP. =
+Allow
+> +        * three more for concurrent reclaimers such as kswapd.
+> +        */
+> +       usage =3D cg_read_s64(cgroup, "memory.zswap.current");
+> +       if (usage < 0 || usage > limit + 4 * (s64)pmd_size) {
+> +               ksft_print_msg("zswap usage is %" PRId64 " with a limit o=
+f %" PRId64 "\n",
+> +                              usage, limit);
+> +               return KSFT_FAIL;
+> +       }
+> +
+> +       /* The excess adds up over many THPs, so a few of them prove noth=
+ing */
+> +       swapped =3D cg_read_s64(cgroup, "memory.swap.current");
+> +       if (swapped < 0)
+> +               return KSFT_FAIL;
+> +       if (swapped < (s64)size / 2) {
+> +               ksft_print_msg("not enough memory was swapped out\n");
+> +               return KSFT_SKIP;
+> +       }
+> +
+> +       /*
+> +        * The pages of even one split THP can write back the whole exces=
+s,
+> +        * so a pass proves nothing.
+> +        */
+> +       split =3D cg_read_key_s64(cgroup, "memory.stat", "thp_swpout_fall=
+back");
+> +       if (split < 0)
+> +               return KSFT_FAIL;
+> +       if (split) {
+> +               ksft_print_msg("THPs were split on swapout\n");
+> +               return KSFT_SKIP;
+> +       }
+> +       if (zswap_shrinker_enabled()) {
+> +               ksft_print_msg("the zswap shrinker can hide a limit overr=
+un\n");
+> +               return KSFT_SKIP;
+> +       }
+> +       return KSFT_PASS;
+> +}
+> +
+> +/*
+> + * Check that zswap usage stays near memory.zswap.max when THPs are swap=
+ped out.
+> + * Each THP adds more entries than one round of writeback can remove, wh=
+ich is
+> + * SWAP_CLUSTER_MAX (32) per node.
+> + */
+> +static int test_zswap_max_thp(const char *root)
+> +{
+> +       int ret =3D KSFT_FAIL;
+> +       char *test_group;
+> +       size_t pmd_size;
+> +
+> +       /* Larger THPs would need gigabytes of memory and swap */
+> +       if (read_int(PATH_THP_PMD_SIZE, &pmd_size) || pmd_size > MB(2) ||
+> +           pmd_size / page_size <=3D 32) {
+> +               ksft_print_msg("no THPs of a suitable size\n");
+> +               return KSFT_SKIP;
+> +       }
+> +       if (cg_read_strcmp(root, "memory.zswap.writeback", "1")) {
+> +               ksft_print_msg("zswap writeback is disabled\n");
+> +               return KSFT_SKIP;
+> +       }
+> +
+> +       test_group =3D cg_name(root, "zswap_max_thp_test");
+> +       if (!test_group)
+> +               return KSFT_FAIL;
+> +       if (cg_create(test_group))
+> +               goto out;
+> +       /* Reclaim can start while the child fills its memory */
+> +       if (cg_write_numeric(test_group, "memory.zswap.max", ZSWAP_MAX_LI=
+MIT))
+> +               goto out;
+> +
+> +       ret =3D cg_run(test_group, zswap_max_thp_child, &pmd_size);
+> +out:
+> +       cg_destroy(test_group);
+> +       free(test_group);
+> +       return ret;
+> +}
+> +
+>  struct no_kmem_bypass_child_args {
+>         size_t target_alloc_bytes;
+>         size_t child_allocated;
+> @@ -837,6 +970,7 @@ struct zswap_test {
+>         T(test_no_kmem_bypass),
+>         T(test_no_invasive_cgroup_shrink),
+>         T(test_zswap_incompressible),
+> +       T(test_zswap_max_thp),
+>  };
+>  #undef T
 >
-> At the limit, the second check flushes the stats again for 3 to 7% of
-> the 4K stores and for about half of the 128K, 256K and 2M stores. With
-> one reclaimer, swapping out 1.5G of 4K pages took no longer (5 runs per
-> kernel). I have not measured many CPUs. For the flush that is already
-> there, Joanne saw 0.6 ms of CPU time per store with 20 processes on 80
-> CPUs.
->
-> Scanning one entry per page of the folio instead of 32 would keep half
-> of the 2M folios in zswap. But with a limit of 64M, swapping out 1.5G of
-> them then takes 504 ms instead of 121 ms. That can be a separate patch.
->
-> Not changed: each concurrent store can still exceed the limit by one
-> folio. And after lowering the limit from 256M to 64M, usage was still
-> 256M when another 484M of 2M folios had been swapped out.
->
-> No Cc: stable. Before commit 6f34b4126b8b ("mm/zswap: support batch
-> writeback in shrink_memcg()") in v7.3, one call wrote back a single
-> entry per node, so this check would reject most large folios at the
-> limit there.
-> ---
->  mm/zswap.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/mm/zswap.c b/mm/zswap.c
-> index cbaf928f869a..033f72840879 100644
-> --- a/mm/zswap.c
-> +++ b/mm/zswap.c
-> @@ -1636,7 +1636,7 @@ bool zswap_store(struct folio *folio)
->         objcg =3D get_obj_cgroup_from_folio(folio);
->         if (objcg && !obj_cgroup_may_zswap(objcg)) {
->                 memcg =3D get_mem_cgroup_from_objcg(objcg);
-> -               if (shrink_memcg(memcg)) {
-> +               if (shrink_memcg(memcg) || !obj_cgroup_may_zswap(objcg)) =
-{
-
-What if shrink_memcg() just returned the number of freed entries? We
-can compare that to the number of pages in the folio to that, and only
-proceed if shrink_memcg() >=3D nr_pages. This should be much cheaper
-than checking the limit again. WDYT?
-
-It is possible that the written back pages were more compressible than
-the incoming folio, but that was also the case with order-0 folios
-before. We can revisit if large folios exacerbate that problem. We can
-also try to shrink more than what shrink_memcg() does by default, but
-that would add synchronous work to this path which I am also skeptical
-about. So let's just do the simple thing for now.
-
->                         mem_cgroup_put(memcg);
->                         goto put_objcg;
->                 }
 >
 > --
 > 2.43.0
