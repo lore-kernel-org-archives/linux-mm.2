@@ -1,95 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2B67606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 03:23:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3A4C4606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 03:23:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ET169WzR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VfLzWhc6
 Received: by kanga.kvack.org (Postfix)
-	id 4C3E16B05B9; Tue, 22 Dec 2026 22:22:03 -0500 (EST)
+	id A694F6B05BA; Tue, 22 Dec 2026 22:22:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 44DCD6B05BA; Tue, 22 Dec 2026 22:22:03 -0500 (EST)
+	id A1A5E6B05BB; Tue, 22 Dec 2026 22:22:03 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 365986B05BB; Tue, 22 Dec 2026 22:22:03 -0500 (EST)
+	id 908576B05BC; Tue, 22 Dec 2026 22:22:03 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id BAB046B05B9
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 22:22:02 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 2137A140557
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 693886B05BA
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 22:22:03 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id D2D171A0586
 	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:22:02 +0000 (UTC)
-X-FDA: 85573798884.23.7EA949C
+X-FDA: 85573798884.07.3652271
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 35AF9140008
+	by imf08.hostedemail.com (Postfix) with ESMTP id D80CA16000F
 	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:22:00 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ET169WzR;
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VfLzWhc6;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797996120;
-	b=Zqc3YlW14MmJdQY22I2jFOe6BvJpMKB+j0dhrwzvQZXYTjCIC4WOLhEvfFQljIZyXWSOxV
-	OOHLnZFqXWslfuB+P+CkHXJgwTSDC5tR/liMD/vdl2n9g1I5jKRwdw+Vg7ZSrPjAeKnf2U
-	1V6G5NjenYPSJ12/8riZaEx2gFOBPYw=
+	t=1797996121;
+	b=gALg4/V/vdHdEH9KCC+wZNXgQwLFT5h1szxfgoNmMgPZYh/1tVSPvoRZGnZ1Y2JafV1uNP
+	LS9MpuhesL7CnjOlbaOJSE8WQFdpOf/to0iBAbNV0nGkZkrcHwXco8e8pK3izy/65pyKmr
+	eepjmzW45mZJ0Tvgmpyviv52rHJSnQk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797996120;
+	s=arc-20220608; t=1797996121;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6CICFjZ91fzBgr0d7LK4A23DxTQVNmi2DY0LkknwZAU=;
-	b=LxWqOyu/eoNVG4ZD4KPk5cVg1mEzwhlK/dYg8pouUCtdRbT/z+gRzQ7rVGiW6hSrjrVvc6
-	VgaIud1jp/Kp9EJd5tPnrsFH6R43AdewviSl9YvquJt224bUpSXLNKuHjCqU5/enX/jCGW
-	ejwM+YFC3TDVR6h3UlkdUrOkZEB2o5w=
+	bh=N4zcp5IOERCpQQJl3Zjy3Kfoxe2J4+jTf637TVdcw/o=;
+	b=GvviWYeXm7vTK1pmjfnY6MryXnwXNEqmNMyKjXazV8USdrsTbYqIHtotLA6smVe2r2WRul
+	SmESmIbxl0AiPJLBhh5BzGta4DTJuv76DEuV/Y7ICF5/Lt7/dJZZYvhuiwWWI+c4BQPMQO
+	xBLB8yg+4mbG6DfMBbCo07HJSFx/Crk=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ET169WzR;
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VfLzWhc6;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 783AA40EB1;
-	Wed, 23 Dec 2026 03:21:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FC251F000D9;
+	by sea.source.kernel.org (Postfix) with ESMTP id 355124224A;
+	Wed, 23 Dec 2026 03:22:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0FD51F000D9;
 	Wed, 23 Dec 2026 03:21:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797996119;
-	bh=6CICFjZ91fzBgr0d7LK4A23DxTQVNmi2DY0LkknwZAU=;
+	s=k20260515; t=1797996120;
+	bh=N4zcp5IOERCpQQJl3Zjy3Kfoxe2J4+jTf637TVdcw/o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ET169WzRB9vbfwEBs43IXcM8lKjLMaxzn1ikAo87175ziLuPXOhYOa0CLo0x8yNSx
-	 aq/Mgbf/8lkVgs5aDD4uhs3ASgo4CmA0gaGVqTAgmLmjxIl59yzJ0VPxqGtDUXh0vg
-	 112NMI/q8ypmuYi6QXv9pHyvrIp5eGccLSKmx42bm+Ldqr/u7uo+MNRds1lIvlLeqa
-	 0lOATBmzjBqkeOLR+FWur1u38bZfS7a9s2WABB47FCqQBveW+huXYqLbkzO6VfxDGI
-	 2fsbn4xbOpdxPV1TtiUQxJV1jnGuh0hZlLaDseovvFEAZSPP9LyzbCQ23b3k5t87Ku
-	 1ytr4PNq3mQnw==
-Message-ID: <sashiko-outbox-285353@kernel.org>
+	b=VfLzWhc6iUgePPCiwLhtFKhnwPDvZ8fxdh9WD3H5A2Y+b5CoZk03y9gYLOMAVFQru
+	 lebcjvScvts7bOw2CcqJ2Wpz2O/G5MJr5VRLUnV70p+2RV/u+wXzU5JoSHHn4NvrZD
+	 fT5Jr8BNBZdJAbFSnAXeG/SXnUULmnaVVKy5/InbrBqcG/pXLuWTAV09pWEdxJDWJU
+	 umhNiTK81OwatfUvkhOB2LMC6AJrJ8r+HWfHD6HkyFf505VP0OH+xX/FNhpXKpKPFJ
+	 KMOjUWJJlGBaPC/ZI9+PQI4WgUwCRTZCpFO0FRFmDaYI5YSIcTUoucAZvO/ojksbBA
+	 Cwe0U//NajNhA==
+Message-ID: <sashiko-outbox-285354@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 15/45] maple_tree: clear stale write heights when
- starting a write walk
+Subject: Re: [PATCH 16/45] maple_tree: test write heights across mas_nomem()
+ lock drops
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TGlhbSBSLiBIb3dsZXR0IChHb29nbGUp?= <liam@infradead.org>, "Andrew
  Morton" <akpm@linux-foundation.org>
 Cc: linux-mm@kvack.org, "Alice Ryhl" <aliceryhl@google.com>, "Andrew
- Ballance" <andrewjballance@gmail.com>, "Sidhartha Kumar" <sidhartha.kumar@oracle.com>
-In-Reply-To: <20261222031645.121343-16-liam@infradead.org>
+ Ballance" <andrewjballance@gmail.com>, "Matthew Wilcox" <willy@infradead.org>
+In-Reply-To: <20261222031645.121343-17-liam@infradead.org>
 References: <20261222031645.121343-1-liam@infradead.org>
- <20261222031645.121343-16-liam@infradead.org>
+ <20261222031645.121343-17-liam@infradead.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 03:21:58 +0000
-X-Rspamd-Queue-Id: 35AF9140008
-X-Stat-Signature: yiy1jswfqhpixdzfcwm84f9swyuiksmd
+Date: Wed, 23 Dec 2026 03:21:59 +0000
+X-Rspamd-Queue-Id: D80CA16000F
+X-Stat-Signature: g95ewpwyipfm8gzrz7jzr99hqxgfehnh
 X-Rspam-User:
 X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Rspamd-Server: rspam08
-X-HE-Tag: 1797996120-615902
-X-HE-Meta: U2FsdGVkX1+YTCQBuNgBFy8TjScKwZ/xcWFglrxyGlYjycluLD44L4hflOtVZZ88YOVivU8H5NnxoSCx+ExONPNEqU8xO9wBX5aHpPKzxjGXJ9kLV4OxOjI8NC1TaQN73ZRmtQT05cVu0OJHK05Ih5q9k+gkr6/2ptds52JXYPrNQzgnJTvvh9Emmh3OaZIQT7WS1XcPCUiirST2Tk3Iex4FDFifkAk6Zu9nuqD3Ng5/uJhHhqjrN654491/ZuTJljowj+YJ+5AHO4WJS7voN1Yph2R9yNWJLiv0qhKGMI/e7YpgI3UGoPxmW+Z+Dw+Hssx8Ns+yR/VxvbU8NZQfyb10USEtbuZTG/fjxxYXu5Ph7a+mpZwWWaKrqolKAqX6v8/hiNoagQbjVd529gQxZQ/gO0kC8tUydEi8NTlFjBqDfL799fNEwQ90ls/48xXTJHPOd5fimfDb/sEDghNmtxyUzDy7DftEvhUMrS34u0iHubDhVXJYcIkf3zKqaRJlVsfiAJtAWhp1sPhGidT9HU//arfhIDlPYpaqxzbY9okM1/rGuV7H+c0vvOleKTHvjLIc5WGdrI7fajakJvN0CVshi4uIFk8vqxoVqIWRrtNMch4h0CmUe6ytmr3HD9h76VAc8wFDYVl1cjrxqvU5HJwxuLZCRwcpXsbzyCtMQP+mLoZXu+PxP6Zq70UK3d7NjPHBLobrTxgeEVXwbIni2olllbNCrf5ZdRfQIGRfTHvN1hLrSynLximepo7r7L2qXed/UsL2fNE7x0rZ7931+kVcZYKfjh+Uw5sw+C09X5EeOudlir9S8tQiNbXVqTRnuNC2w9WNyzuKxbD8Ty7NOWirMq0ODLWRV6Snj4opi27g9kM+p18tgWiJsuwqjjNtdJdzYryLnkOBI6LhnQX1j004XHkXfr3y/gtwQid2D1BmOIXQUuSiajs1GCt5hgJppgHSs3wkmZ3he1O1KIK
- sRMD0/Fx
- a47M9aJpVgDcEufrquXS+2uf31/jTBM4wzZtm6UK37cBFcgUVBGORje+dkLomTP1y/dDA/OV+VPzjQ6mQjtKhdL8TI9BHAPwk7u7qY9UOrAuD5QAyxdSBFgCIUmuQysvMpFxQlFZK/emryPn9I3UQN4QPMi/3ZKQoV0pgs4uCSO3MVi9wCO+Y0kVDd1g1Dnl91Ra+FO14ILzF27MD/u2EjRxe1J/CPzLh2wEeelyJGMP6PE9LldG2Rp4bdvINu7K4/OL32tEZFUPtNFlwrZ5zXKdlpgWQWtNHup1UpaMscKahf4CSeDDSwE5SW7chBNlLgxncD10R+yILLCUQsShlQS1H3euGno5pLbpg9bTn4vaCVRvt/khxCX3yGsm146ZOGVT4UBbSjViGzTE9xVZFiOG19g/ObMcwuWCN4hNH3IvPeH8wrFEq/281OY5FIDR0B7McLzw3bt92iwTmJpsBalGMrnDBlkB7+AkMF9XK8z41dnGeCL/51dfQAgDoE5oUaWttQYr+M747Ih9tGmTy7keRza5UVpoo8bot9ZcrMzWT7+ZafeU882lyask0OAzJ0n6IcmNlaaKNlJV2C/tGllCteaRvTcipbDkv7jVMSojnW8dsoKr3F9dffKQwZ/xe3PSLcAu9yvIL0IgbQDOoj3tKSg9UmUZ2dNKrf1KBa9Qaja8acshtESZbad9SdgfNdAlbSWChKLOe10WA3fsl6Hv8XPqJ5/IoHm9Hl1TCRVMYaU5VwStZjyppjLkwdKS5rVIh6BCWvZCPfZXGyWXYorWMBxv4czEHyiItEAJ5dEXYQ+Z/V7PRd6zywLWKa5MpMekoaLtsXs26o6opsDoABsqIk0YLY98eUD/y2mj+JiSEUQ5ccZF7+8lyU4vw4i05uJdQNFEzrhEktB0=
+X-HE-Tag: 1797996120-975112
+X-HE-Meta: U2FsdGVkX1+TczoqsUqI+zX7B0HnQOH4K72AppS0qPjHcLOc2XkxZ749zrHY5i/+9LV3Nzl35sDjYVqJA3zag/uOWaqwuFqUYLAm+v1PXF3GBwDnpGoOqeiv7RAix6jaUCXNlEee6KE3RDdxaYHLlwNi4iu4aaXV87OGy8HtnUZY0oKe800QX87ew9E6mVX542S+dI7zKyFdDWGS8/mNDz0UdJ1+gd/CGTMRO4m2StqZDpCvzc+y6OGNvnUEoDvZTBBFTdCcLNeOX0jn87R3KxG8/BDjW2CWeUdY4m8Bdl6RBJPF7lAPkag95rXfFIQxHdTSNEWUSReGlFxRbHh4LJeESSD2upeSnAeSlQWlCsuIh0wiiXVxLrYUPB6DuoLlEDGqh+AnO8u5AH+ghCZ2t3XQWy+/PLmPcGBaGk3+hQ2w/w6E5oO4xM7jTpXTH/3XYd4ipweHW0v/YH9CTaJCPVxjrXU042CAIbhx/OAA2be7BKDxElHdUXRFq2SlYFGnBq1zumo+SvxuAvTk8NSE5/fxEq8sN8gqp42Mlp/stiQFpZTpI2AFEr89e8CbNcu8TasbYiBecqv9wR+WgQaK979yheWbPjrIKWHIwYbCsOFGpYpfIsYIQMoj08L3pl4tqNxAHfyWuDhn7uHMSLJGOn/mnBNpRHGdgXblusUHzL53Pg8vHTZaEPmuRT+IqtE0t5+WMIh31QfSHyscZ2wuQIN8r8oqfixzF1ofAZTDs22skHRnilfamktDHq7dE25ZaJphCk48NdMOxuE6Wq2sKyKAgiw1PqTrPhaLbiEk2Dm3aLGrpABa+xozYA56Cb25HCpSt63XZEypbNHEtim+20lhwnvVoAJoJPzpq+tI5VhdjxIseEWLKZjspvrvlv6+llVHIVnOCafc2w4H63Hps0a52JH7fYASTtsmAYa2bipm2m7nTjHkTxD8iSO54vmG5WMR7Wnph20RjZuieMi
+ PPWDI/yB
+ cFCDuAni+09t9FOFgRYV3YME0f3evLTmDWb2dKYSlHU0WQnvL8DrNNqCtLT8DVj3M+fxWt+zq6r6dtokIUvr+CddVHowcWhfAdNfcsVuOrzLj8ykV970DXuB70d6QgxyJgVEQUyK+d/rMg7oXEgCSNfE3r2Re5jQoG2s1XCaGJ0RieRbxjPLSe7tonoid1cMBfuBGETDpvt3SfFWG2Xe2Ron1x/Y0h33uMy1WNPDo9xsibyTWquneel4ndZ3/TmPIobmdHxeRPFeDk07Qq6BeHOBHHAfIQALAHCjESejAqkMDCTKtdW7nRUOh4XkIroiacHfYMk2IrtsM9Nt5fQzpMZVUTqxwZ0YxjHjnCou1ZxplyS0cqBN6gs8Dc9VUlQY/ayNB+tqAoUsiPzTfruitKCoF7+yGnu8wJ/ZuaB3OwnEaPf4Ng0HerRgFeYSJP489NR/XW/eeXrkfleHQC9Xf8dT/D6hVF4DgxBuElntI4L6F08iGvktjltKP/a4YUe3O8YuIpGgu0gXo+aTZCnosJ+WQo7VXnStWo7/+GSMklatkWPUdRoh73QOaGXJTBlh2i15DzWmP5qfGF4UwGRW5GrA/IdPrgurpNg7m+y6TEBgUZrLCf0b5pnFLc5cSezT9NuN1+T7aM4BLd1p408FyU0dybVnPAXqndfaGZBSzzsYt2b3LAF2Sv3uYToSEtaqq6yMOnErikjf7P2o718AXpqNn/s1UbavLWNXhy7UnN8Xq5mtzy3VlcT8aIPYGL5Zvq1zJAPK4bZ7IfPOS7DtCCbsu9iQ9AcKGcV83E8ggJAoj2EeP60j+95DuCSW7aaZtWwGSVsFOxrgOccPBj5xba7WqdFcGgd9D9j4/BgvUqN8dFeCubuHmwqseYipqzEe0Q+ukyVroacN30xE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,68 +98,112 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] maple_tree: unused mas_wr_reset() contradicts its doc and commit
-  message
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] maple_tree: subtest 3 in check_nomem_heights() passes
+  vacuously without fix
+- [Low] maple_tree: unrelated blank-line deletions across 10 untouched
+  functions
 --
 
-commit cde91e7596f181ec6a18029ef6a51bee98a90441
+commit 20cde4a7cb64e3f72a8c403574e59a8cfabd1879
 Author: Liam R. Howlett (Google) <liam@infradead.org>
 
-maple_tree: clear stale write heights when starting a write walk
+maple_tree: test write heights across mas_nomem() lock drops
 
-This commit adds mas_wr_start() and mas_wr_reset() to clear
-sufficient_height and vacant_height when starting a write walk, and updates
-mas_wr_prealloc_setup() and mas_insert() to call mas_wr_start().
+This commit extends check_nomem() in tools/testing/radix-tree/maple.c with
+check_nomem_heights() to test that mas_store_gfp() and mas_erase() recompute
+vacant_height and sufficient_height after mas_nomem() drops ma_lock.
 
-> diff --git a/lib/maple_tree.c b/lib/maple_tree.c
-> index e93b974f9a9e6..91c71178f140d 100644
-> --- a/lib/maple_tree.c
-> +++ b/lib/maple_tree.c
-> @@ -1315,6 +1315,27 @@ static inline unsigned char mas_data_end(struct ma=
-_state *mas)
->  	return mt_pivots[type];
->  }
+> diff --git a/tools/testing/radix-tree/maple.c b/tools/testing/radix-tree/=
+maple.c
+> index 2d15951917c45..787aa184faadd 100644
+> --- a/tools/testing/radix-tree/maple.c
+> +++ b/tools/testing/radix-tree/maple.c
+> @@ -87,12 +87,10 @@ static noinline void __init check_erase_testset(struc=
+t maple_tree *mt)
+>  					     15003, 15002, 15008, 15012, 15015,
+>  					   };
 > =20
-> +/*
-> + * mas_wr_start() - Sanitize write state heights and start a write walk.
-> + * @wr_mas: The maple write state
-> + */
-> +static inline void mas_wr_start(struct ma_wr_state *wr_mas)
-> +{
-> +	wr_mas->content =3D mas_start(wr_mas->mas);
-> +	wr_mas->sufficient_height =3D 0;
-> +	wr_mas->vacant_height =3D 0;
-> +}
-> +
-> +/*
-> + * mas_wr_reset() - Reset @wr_mas->mas to ma_start and sanitize @wr_mas.
-> + * @wr_mas: The maple write state
-> + */
-> +static inline void mas_wr_reset(struct ma_wr_state *wr_mas)
-> +{
-> +	mas_reset(wr_mas->mas);
-> +	mas_wr_start(wr_mas);
-> +}
+> -
+>  	void *ptr =3D &check_erase_testset;
+>  	void *entry[2] =3D { ptr, mt };
+>  	void *root_node;
+> =20
+> -
+>  	rcu_register_thread();
 
 [Severity: Low]
-Is mas_wr_reset() needed here?  It has no callers in this patch or the rest
-of the series: mas_wr_prealloc_setup() calls mas_reset() and falls through =
-to
-mas_wr_start(), and mas_insert() calls mas_wr_start() directly, which also
-leaves the commit message inaccurate in saying both helpers are used there.
+This hunk and 17 other hunks in tools/testing/radix-tree/maple.c delete
+20 unrelated blank lines across 10 untouched functions.  Should these
+unrelated whitespace changes be dropped to keep the patch focused on the
+new regression tests?
 
-In addition, the comment states that mas_wr_reset() resets @wr_mas->mas to
-ma_start, but calling mas_wr_start() invokes mas_start(), which checks locks
-and immediately transitions mas->status out of ma_start.  A future caller
-expecting mas_reset() semantics would receive an already-started maple stat=
-e.
+[ ... ]
 
-Dropping the unused mas_wr_reset() helper and updating the commit message
-would avoid both the dead code and the misleading contract.
+> +	for (k =3D 1; k <=3D k_e; k++) {
+> +		mt_init_flags(&probe, MT_FLAGS_ALLOC_RANGE);
+> +		for (j =3D 0; j <=3D k_e; j++)
+> +			MT_BUG_ON(&probe, mtree_store_range(&probe, j * 20 + 10,
+> +							    j * 20 + 14,
+> +							    xa_mk_value(j + 1),
+> +							    GFP_KERNEL));
+> +		mt_zero_nr_tallocated();
+> +		mtree_erase(&probe, k * 20 + 10);
+> +		if (mt_nr_tallocated() >=3D 7) {
+> +			k_erase_target =3D k;
+> +			mtree_destroy(&probe);
+> +			break;
+> +		}
+> +		mtree_destroy(&probe);
+> +	}
+> +	MT_BUG_ON(&tree, !k_erase_target);
+> +
+> +	mt_init_flags(&tree, MT_FLAGS_ALLOC_RANGE | MT_FLAGS_USE_RCU);
+> +	for (k =3D 0; k <=3D k_e + 120; k++)
+> +		MT_BUG_ON(&tree, mtree_store_range(&tree, k * 20 + 10,
+> +						   k * 20 + 14,
+> +						   xa_mk_value(k + 1),
+> +						   GFP_KERNEL));
+> +	mt_set_in_rcu(&tree);
+> +
+> +	ctx.fill_count =3D k_e;
+> +	ctx.ran =3D false;
+> +	mt_set_private(&ctx);
+> +	mt_set_callback(nomem_erase_unsuff_cb);
+> +	mt_set_non_kernel(0);
+> +	MT_BUG_ON(&tree, mtree_erase(&tree, k_erase_target * 20 + 10) !=3D
+> +		  xa_mk_value(k_erase_target + 1));
+> +	mt_set_callback(NULL);
+> +	MT_BUG_ON(&tree, !ctx.ran || mt_nr_tallocated() < 7);
+
+[Severity: Medium]
+Does this third subtest in check_nomem_heights() pass vacuously even
+without clearing stale wr_mas.sufficient_height across mas_nomem_nofail(),
+leaving sufficient_height recomputation in mas_erase() untested on both
+64-bit and 32-bit builds?
+
+The probe loop stops at the last entry of the first leaf (k =3D 7 on 64-bit,
+k =3D 15 on 32-bit), where mas_wr_walk() hits mas_is_span_wr() at depth 1
+and returns before updating heights for the internal child.  That selects
+a wr_spanning_store (allocating 10 nodes) instead of a wr_rebalance.
+
+Because mas_wr_walk() exits at depth 1, only the root can set
+sufficient_height =3D 1, requiring mas->end > 2 (at least four children).
+Populating tree up to k_e + 120 creates only three root children on 64-bit
+and two on 32-bit, so sufficient_height is already 0 before the lock drop.
+
+Even if sufficient_height were 1 initially, mas_prealloc_calc() requests
+7 nodes for wr_spanning_store, which kmem_cache_prefill_sheaf() allocates
+right after nomem_erase_unsuff_cb() zeroes the counter.  On retry, stale
+sufficient_height =3D 1 still requests 7 nodes and passes the >=3D 7 check.
+
+Selecting a wr_rebalance target instead of a leaf-boundary
+wr_spanning_store, or growing the initial tree to at least four root
+children and checking mt_nr_tallocated() >=3D 10, would exercise
+sufficient_height recomputation.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222031645.1213=
-43-1-liam@infradead.org?part=3D15
+43-1-liam@infradead.org?part=3D16
 
