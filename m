@@ -1,94 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ECB7F606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 03:21:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1B9C0606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 03:22:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ge+lHhvy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AR6kx9Ze
 Received: by kanga.kvack.org (Postfix)
-	id A982B6B00EF; Tue, 22 Dec 2026 22:21:55 -0500 (EST)
+	id C65016B05B0; Tue, 22 Dec 2026 22:21:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9F46C6B05B2; Tue, 22 Dec 2026 22:21:55 -0500 (EST)
+	id C16B36B05B2; Tue, 22 Dec 2026 22:21:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 90A5B6B05B3; Tue, 22 Dec 2026 22:21:55 -0500 (EST)
+	id B04ED6B05B4; Tue, 22 Dec 2026 22:21:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 602156B00EF
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 6EB8C6B05B0
 	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 22:21:55 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id B960F1C4758
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id B20F280568
 	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:21:54 +0000 (UTC)
-X-FDA: 85573798548.21.E35F1E1
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 2CB211A0002
+X-FDA: 85573798548.26.581FAA9
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 15F6140003
 	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:21:52 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ge+lHhvy;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AR6kx9Ze;
+	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797996112;
-	b=K7r7TBQ4RohFsBa/g6vziX9QbdrQpT3DTWJITqFODwGXxWlayJ5v23QfsK4TXcU2BiJYLL
-	kDMzhThv+dD96mrHI4Qx//pSDfemkuDVnNclMJGL/N+IWPSoIAG8tSf0MowvQICH4VqAi1
-	9HSpGyWB6SVJsnMBLlGCNBT8hUjS/1o=
+	t=1797996113;
+	b=mcg81xe1vaD6kb4hU3PawKO7KOAXN6GG3ywSn2Gsvzqd3mNIy9LmQBuWyFVjq7aTnVkr7M
+	0qUDfBZ/2bx0DhhFwF0YPbV/GoyW6BmfEAnlDZ7p/DK9qM43yPG7AZD8oCkYMS7jDRuNaP
+	w+rsmnYj/yvYnxDnYGB0Kyu8OUeFGRI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797996112;
+	s=arc-20220608; t=1797996113;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=HAgx3ZzOd8w4Fp073LDjiZlJ/6xBe+loarvlEO2REFk=;
-	b=dTaePi0LemaRP90og47vrqXWuWOmJ7+spW441rSyFMAeifrilNbSipsUrqsYGqiqFqoxm6
-	GhLdboFDG8j5VW/4uPYtvtyKwf7GfJvkbkrShaLiQfb6fYr3T3G2XahAUzKvVJNwDoBjZa
-	AqLLmoeluNPIhnlURvlZw1UVMwDgEMA=
+	bh=lOvk0uHIDF9QV7E1jhQl+8urNUELOGa62CUniww+6zI=;
+	b=2foDfCit0FDM9hrQikjh27Y1/KobjWikYtDy9+53QwYD4k1utXJZRGKgv6fgSQPMCex41P
+	9/yu3wwF/ocRG6RsmdHpAWmXZtw6e+kI86x9NX+tCd127SQAgQ1HwcwGaY98iKAk6DCQOd
+	u7jOIUopjnzMMLIFxfiNTNCjC7N5fBs=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ge+lHhvy;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AR6kx9Ze;
+	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 687746062E;
+	by sea.source.kernel.org (Postfix) with ESMTP id 04F7D42451;
+	Wed, 23 Dec 2026 03:21:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F0EC1F000D9;
 	Wed, 23 Dec 2026 03:21:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 037841F000D9;
-	Wed, 23 Dec 2026 03:21:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797996111;
-	bh=HAgx3ZzOd8w4Fp073LDjiZlJ/6xBe+loarvlEO2REFk=;
+	bh=lOvk0uHIDF9QV7E1jhQl+8urNUELOGa62CUniww+6zI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ge+lHhvyiNSufwJWjfur0rDqUvKSEbgHbUUcgdd57hV9HYdB2Iq1C6rCfqhbPPPfS
-	 Tb7/3S1DoR+v5w4OV4rYWeonWZkCpdkjRxwQogbRzNj263/uNp1cUFzggAiPaMK49Z
-	 r4zJUvG5hsreVcHbE+uieNqcNeTYX47bgr1CXJkZNRL2sr/F8jmW2AnA5/5EcS75T0
-	 OHxyojzSJPnLbpFn/wvGC02XmH8ZQvfyBg2D1ca2slmy+FKsxZY4hW/yQK6cgNOwCu
-	 GZEamo9hO4wsaDl+e8baAsEYj6WMRLvGet97wKifdt32ekFeFlTEGOdfluWFX0wRIW
-	 gG/cF1Jc+qyqg==
-Message-ID: <sashiko-outbox-285339@kernel.org>
+	b=AR6kx9ZeoBTBJGtzvGomhBujtRdTTRssQ7OJ06muuHhDiXyp7KcnZCkmlP7ry6hUD
+	 Dyz5r3X6rAfpFZflgAvpvaImO7WHZddekDT2dMQcz1OjuWoxDEt06mOBmxT9f5+F5s
+	 DovM4Bj40gg80ykfEtslVUh3VhRVYTJ59jNilGSGumxVva3yoBrBDj7z6oyIMYSD7W
+	 GkOeytC5pLelZg+uySiHja4phCgHmt6oP48jVGAk63XPJxon0auOHMfdTPWeRrWLIZ
+	 paf+HYl4o0GHrUOlUnOOn9IjMrE28HDOJ5KaHBm4sBKJaEhH5Fx2OENtogrIMcYXCn
+	 zNkt0k3XAu5GQ==
+Message-ID: <sashiko-outbox-285340@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 01/45] tools/testing/shared: take the word size from the
- compiler
+Subject: Re: [PATCH 02/45] tools/testing: build maple-shim and tests for the
+ host's word size
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TGlhbSBSLiBIb3dsZXR0IChHb29nbGUp?= <liam@infradead.org>, "Andrew
  Morton" <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org
-In-Reply-To: <20261222031645.121343-2-liam@infradead.org>
+Cc: linux-mm@kvack.org, "Lorenzo Stoakes" <ljs@kernel.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Pedro
+ Falcato" <pfalcato@suse.de>, "David Hildenbrand" <david@kernel.org>
+In-Reply-To: <20261222031645.121343-3-liam@infradead.org>
 References: <20261222031645.121343-1-liam@infradead.org>
- <20261222031645.121343-2-liam@infradead.org>
+ <20261222031645.121343-3-liam@infradead.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 03:21:50 +0000
-X-Stat-Signature: 7dkcz3s5zih66pk59rupe47q1p4zudqz
+Date: Wed, 23 Dec 2026 03:21:51 +0000
+X-Stat-Signature: 85yw377wgjpo5txh6dy549siwkinxn4u
 X-Rspam-User:
-X-Rspamd-Queue-Id: 2CB211A0002
+X-Rspamd-Queue-Id: 15F6140003
 X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797996112-206536
-X-HE-Meta: U2FsdGVkX1/V5Jg12tPjdbiPnPv4WKlFaJWltpJqhvR3mlRV/4n6X0cOJkhAQnMWsiX/MXFbzdpuH/tmeNjDmPsOHqthwiT2jf0bGVDPlQ5kNPmYHc8nF4B/phgvVShmxHZS/3GWghRmliQB7PB7mFivIFhzrc5Db4BKUgizm78ikXZlJBik2sDosO+ihysHLKbhg8gXUVCbbvCegUFSk++xW2EUprVTPPemBktDHqretA5IUCZOrlg1heU0RXCuqRiYoerxpdrq2WHwpvH5aNspSVYICczVBvTH0goBJNaGA1jz9PI1+ElAksKWpcXfMGK2zHT+dKU0j9BFh0IP+87MC080HcIFZivYYG3r9Io4O7TkD48g9w+TKBMIhtQb/fWNiDsI9qDeGvOiO0/tKDSeL4OeZ8ACPo40NVlRCJYHIEWj+iHwqYO7EzUYwhJ68Oq90Fw+vs4TqIb/Ei1gr3h+uxpOdAFMKqRf2VSDcoCiVX6YA0YiTVZNXF19MPlxXzKI0+CSQx7bw8G/LBK5+Y21f2RzBIqREK/UJtX2TElPlKsbfSR8Ny4sNmQRXN4e6zsOEcGpbNZoJ3EmKqKbybJKXvq+tQ+ACi37h0kRc4gbPpBclPUhgLoRKIJgz3322gEzeFsgStlWOUd3YkNoqNxHtIemU8DVsrnuewtu+zep6gdKUGpMDZFlA1CPMkhDeDoZQlZU72eJMtRz71TSxi5WWZhNiZPps2o90emNgA+XOmUZmfd8lWZvUMBEFP2HXfvJR37z6TD0q4R48wTvvbAuNBjhlFhb/5hYlYJnkEjpaXXLaAZhOHcP+dCy9Q/HWwn1nSeJOxtMIE2nJ2Sd+3ykkJ+K7bM4aGKD6kVVlq6NDDNaIeVjgXDz+pagawQtCFqOJ0I/Ua7cUU8eN0IXyV0GGqaODjcgUUm8BR5wmoZbOk6xSyKLI4+jpBVVbDYOSxMLqMdMPmnSHjfAfmf
- U/CGgyc4
- NrHBR86RTJrgRVSQjU0YyhMxdEd4NrrwWLakbm3c9DxJA+7JlKhuwNqW+FJo5pcCkgBhKDow391YPC3KF6okUet0vrl8vWl9qCKXPu9Uj4UuVx/0Bij6mgMvHYUuzgnj4Mn1+BzhcKIyVXpfcjLBTG+GVKf6Tr6xjna6V5BqRu6agtqwA3VkUbCYP4100XDh7d/2XcDjjNi56QOqvh1hmZ2ioYDgli06VKk/RIlpWo5GdbZUHFbReg05qYXFV96xbNUHTOJmeo2YGRwVlQezVprDmKBsSApKe3tED3Ws48Uu2VAX/0SWYEbDfBKSITIYqC1CVX8ipa/WVmvRk3xMFRe5Grnw5HDQqcTo8jT0tVDZTrC0/uGH0AVliGhODxCqUawjbxHBG6H1M2MUOZ3cMExIEPaAfKtXTVLNtnud/4/Nj2qkJTJG78jwvGkldfdTu2Ssp5HU6mXOsHrv57D3ZwDkFQ3BNndDwkTH0xXwbcVwiPBcLM2r2mT8+xELjC+ku/DVKcDmvJKzY9D5zxCpJ8d14jg7zi2MVVXS0BTtszkhVEQA+jJddTZJAlQjTzAVSphV6hU1rvnNkiQ54Wu8QVrmss+gcd1KFtxydxcknzwuFy56VATx627ES3Nhgv4J7JsXXvA7lbawfGsszOUs/e/9XoOvZ+zYfSIkz9/PEEC/dpxIniGoflddolBEjhaa9x3hVxWyf9u6ynjA446gu1CoDub+hgP1YYvmBmobTt6n9STOXAw1p98pSAzP/e8mT35DFtJ1QCO+AssGGIwQgoE1QIVQE5j021XMRHcs9Hw5WaEaPqYkzHPR5+f6SQ7IEaxJdoC1qndkGIeHpCTRqJKVFRg==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797996112-463958
+X-HE-Meta: U2FsdGVkX1+eU5bxwQcfyVU+3eoTkIur2m701wpFmvgLXaLHFma32L8+iyJm95F3BfGJgoqaQJYP+7VQCfC7l78dIGVXueap3mwpMDxf5BXX+KU7A5M7krSgulh1f6qrT3Q5oLNie62+z9I60n19TZjhCpBibWrJ+HCHdObmHCtQ7kyJFqotRYB2R5GxfvTWYe7OsbiLXiBu4XWKIuZehBerF9gGSoZO3b+Ca337/Fy0oIlLahI8hNSTV/BWmbUUGAzoCHSVuhNaJPph1+lqQoHay8imIAmJlO1+eMk7/jT0NwgiA2Jwia/l+zUuIYAdbE5eks0NSnsRyLkQSH/+D6T5g3doYoExlDOqf6r7p+JDshxyVOkmBfxdxv+FXsY4EAh2XB+waWu1aVe54YfaktIzPgb0t+ziHdq17YrfNDm9QSeOdxCfjovNBZ2usMRQJfsQCaqeaiD4y8uAjgxU4tL49AMvBvodWF6TqA6eMTPwvIfknOVpwROE8rcMjhzUWh/Q70x/ISzuuA4kZrHdzkWCePOT3T8/EWZHS2jc6d8sp6BwPRXNysgh3Lgua7UGjueQQ3rsuT3B3g+DmPYF8I8ALdW+DjG83K0IxYypWSIzAPvX5admxUxFpbs/t6cR20DaexuIaBIwiSw1fABlSduR0cwB87cgjkSDfP9BMxDyXBcYA3QI/YkrDCUKMbG6o5qColsS4PWEeX80s7yqurICVil5ijjqLB6M4V7TA8M3JEluanHxC+PmVCWUw6/jgTVRsI5d3xeFgyLlqPSg2CeL6R2N6XwpkCIgJINBumR6P8o7QILm3eQYq/HmKI73diViVab+ZcEiG2Rmd7rntjMnzYr6FtoOw23jxdPmBR9V6oect3nj8xc6M7HNy7AobIq3b2FH2372EKZgGAfBZZqsg1WtBqWTQonY599aOHOvxmrAVQEraOLzfm4cWD1AYQ/Rzyh1dvRTo9xVxJV
+ 6WGwWA7B
+ YOG4+9LBkHh+f+3FVc4ZKawlbN36sZTMQzV3XwiiNrpJJQfj70FPGuez/5rtP/u+d2+P0QqJhZd2rtzGgvZxV282cEQ35WFg8pZ7BSFypkRPBq9RiNXAl+2wpCno/1cdtn/TRHZW16XTNWL6QLq4C+5RZnJDjEQcUz5g6myh1AppQFg5ziRCe/J7YAItP0ZBTBY7Hk61SESyeSW7TCqasbhXaetdyQt2AKqFvWqa13e7A8MR5aV+4u+KZS4sM+Ce5WHsn5dbGcwClor4d2jO/aCvbKjaVMoAk6cSH6g3iknJsD/6NuVYuglw3ImpT1tGM1ntADYmBqb4rfJllfcSqxG5xdTNAylZyoRYYynqg6TZyhVyIvYJhc3UE/8BZKoFq59e1Y0LwRppRNf1ON2nP1E7ycvoeCTS9dopLCcKtNJKUIM2wnRbO9DAtX6FNKKMkcGO8NQqq5Ieo8hebPEBaYn1eYWjyiq32oqr6uGLdNPENeLd7RogAUirdQvjKHEe/FFDFTk4pI6qwU6i73ZLs7YIFT3rChbR1wBrAGff9D2YdKqz/HYSCWKOPOeuDZrJrW1URYCOmN2NzSaW9cLptz48/Lz3gz8mx8ii7sLGxMSJDzHOLd4y4VodDqBSNFBdaIVw59OO/oue5bboTowjw7SoEDfoZZkRWeShpF/JvBdSNLrhQrgg09Q7j3IfhzZSJ/+PWSq85PSyU/VdL25VgDCRanWtGgFrOK5JJRJY+gNn4OcI/r4UJRI83VPlP6CnBCs2PosNZtFnjY/ms5fS6G2BQoQi6Z4PQDzIosLtGztQDGNXuXbLEketq3g2hbNmBg2LUvX76GFqQCXno63rCk7vpXw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,72 +99,37 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] tools/testing/shared: parse-time LONG_BIT error breaks make
-  clean without CC
-- [Low] tools/testing/shared: missing Fixes tag for getconf LONG_BIT
-  build failure
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] tools/testing: missing Fixes trailer for maple-shim word-size
+  bug fix
 --
 
-commit a9732ccac295389865c2f8038faa16ac15a53f3f
+commit 07451435beb771c5cf5788a19122b4fc0ee4bfec
 Author: Liam R. Howlett (Google) <liam@infradead.org>
 
-> tools/testing/shared: take the word size from the compiler
+> tools/testing: build maple-shim and tests for the host's word size
 >
-> The harness defines CONFIG_64BIT or CONFIG_32BIT from LONG_BIT, which
-> shared.mk reads from getconf when it is not set.  Where getconf is
-> missing, the generated header says CONFIG_BIT and nothing selects a word
-> size, so a 64-bit build takes the 32-bit slot counts with 8-byte pointers
-> and every maple node comes out larger than 256 bytes.  The kernel test
-> robot built the vma tests this way.
+> maple-shim includes lib/maple_tree.c, which needs bit-length.h set to
+> create the right size nodes.  Without including bit-length.h, the 32bit
+> nodes will use 8 byte pointers and cause the nodes to be 512B, which
+> will disagree with objects that do include the generated header.
 >
-> Ask the compiler instead: __SIZEOF_LONG__ is what the objects are built
-> with, and it already follows -m32 for BUILD=3D32.  Stop with an error when
-> the word size still cannot be determined.
+> Include generated/bit-length.h in maple-shared.h and share the
+> maple-shim.o rule in shared.mk so both tools/testing/vma and
+> tools/testing/rbtree build with the host word size and depend on the
+> generated headers.
 >
 > Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
 
 [Severity: Low]
-This fixes a build failure introduced when getconf LONG_BIT was added for
-generated/bit-length.h.  Should this include:
+This fixes a bug introduced when maple-shared.h and the shared build
+rules were split out without including generated/bit-length.h or
+defining a maple-shim.o rule.  Should this include:
 
-  Fixes: 120b116208a0 ("maple_tree: reorganize testing to restore module te=
-sting")
-
-> diff --git a/tools/testing/shared/shared.mk b/tools/testing/shared/shared=
-.mk
-> index 5bcdf26c8a9d5..4d3c530617856 100644
-> --- a/tools/testing/shared/shared.mk
-> +++ b/tools/testing/shared/shared.mk
-> @@ -34,7 +34,12 @@ LONG_BIT :=3D 32
->  endif
->
->  ifndef LONG_BIT
-> -LONG_BIT :=3D $(shell getconf LONG_BIT)
-> +LONG_BIT :=3D $(shell $(CC) $(CFLAGS) -dM -E - </dev/null | \
-> +		awk '/__SIZEOF_LONG__/ { print $$3 * 8 }')
-> +endif
-> +
-> +ifeq ($(filter 32 64,$(LONG_BIT)),)
-> +$(error cannot determine the word size; set LONG_BIT=3D32 or LONG_BIT=3D=
-64)
->  endif
->
->  %.o: ../shared/%.c
-
-[Severity: Low]
-Does this parse-time $(error ...) break make clean when CC is unavailable?
-
-tools/testing/vma, radix-tree, and rbtree Makefiles include shared.mk
-unconditionally.  Running make clean without a default cc (for example,
-after building with CC=3Dclang in a container without a cc symlink) now
-aborts at parse time instead of removing build artifacts.
-
-LONG_BIT is only used in the generated/bit-length.h recipe.  Deferring
-the validation to that recipe would keep make clean working.
+  Fixes: 74579d8dab47 ("tools: separate out shared radix-tree components")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222031645.1213=
-43-1-liam@infradead.org?part=3D1
+43-1-liam@infradead.org?part=3D2
 
