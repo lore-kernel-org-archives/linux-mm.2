@@ -1,92 +1,128 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A9DBF606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 01:16:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 91639606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 01:17:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nB64obGZ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gndBoHFE
 Received: by kanga.kvack.org (Postfix)
-	id 77B9F6B05B4; Tue, 22 Dec 2026 20:16:40 -0500 (EST)
+	id 536836B05B0; Tue, 22 Dec 2026 20:17:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 72CCF6B05B5; Tue, 22 Dec 2026 20:16:40 -0500 (EST)
+	id 50CA26B05B5; Tue, 22 Dec 2026 20:17:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 642C56B05B6; Tue, 22 Dec 2026 20:16:40 -0500 (EST)
+	id 3FC376B05B6; Tue, 22 Dec 2026 20:17:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 40F4A6B05B4
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 20:16:40 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id BBEA91A0518
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 01:16:39 +0000 (UTC)
-X-FDA: 85573482918.05.8BDB3EB
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 28D5180004
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 01:16:37 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nB64obGZ;
-	spf=pass (imf30.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 158B76B05B0
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 20:17:47 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 8F4381203BB
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 01:17:46 +0000 (UTC)
+X-FDA: 85573485732.27.E90C8A0
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	by imf07.hostedemail.com (Postfix) with ESMTP id AB94D40014
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 01:17:43 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=gndBoHFE;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf07.hostedemail.com: domain of vernon2gm@gmail.com designates 209.85.214.173 as permitted sender) smtp.mailfrom=vernon2gm@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797988598;
-	b=EebIjXoTg7tZkfmDmhyueKZwODEFkUYIiKwsZ4dkzYlPu+67q3L3FmuPPXSeKAJEIt8Bbw
-	fdtIrJRYPhwIlvutNFryYRozj3yOajDuGfgkf7Mu81Bxz7Hk4NjcApVmX/gXO1QshjZmb/
-	E8/p2mShe1PHm1PS5M7rCvYzboivg8g=
+	t=1797988663;
+	b=0MXN1tkmHpGDQ5TMT8nxoTeTXX4cw89yBJrvqIvSMNJ7ZTb6QacIDQ+IpHhm2B1jQ53feN
+	E2hQsHoDPGlphYdHAfqKd1YzKXm/fTvhty1axrTEM2fIMm0NI47vQ9e3oqNiA3RE3GW8TF
+	0c1AwiGX3Ru9aONp/laJdeZAi3Vzp4s=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797988598;
+	s=arc-20220608; t=1797988663;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ozMYr0mwXKbfEul113ltWP81tDY2qoFsUyczc9exE58=;
-	b=MWxHwudGSf0yiP9bauYGjndNnqjTVOq30Ar7lZ8NcC1+d8d4vTyyKGVopopukHqEtDWpME
-	BTITR08DjWo9YxkBeJRR/CcCe7bpYW4yJlnFe3n4ld1S6fTRdVb1lGhwPVkHBFv08ucl+h
-	m9oRV6/E2Um9wD5Gq3xNlzIbrUGPdmI=
+	bh=Ryfv9TaAu7UhBp9Bi6uyxq0mf+RG7oSEQkk8YBvgaBI=;
+	b=55mvOerGySOsf+lKkORtkWZoocq+v1kUqDelPmrAj9BmVjhYFe+xevKbLy1hg5MJzLFyHL
+	WXvXMHkJnvhfdZY4eFPIl1xUdsAp3FqmLrAI2atDYHLevfKEr+NeHgiPDpsUISqQs8bD13
+	nep32cDIsKjGt+ssI0VvAb3k3XpVagQ=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nB64obGZ;
-	spf=pass (imf30.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9431760D1D;
-	Wed, 23 Dec 2026 01:16:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 244711F000D9;
-	Wed, 23 Dec 2026 01:16:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797988597;
-	bh=ozMYr0mwXKbfEul113ltWP81tDY2qoFsUyczc9exE58=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nB64obGZ/m4h/66hLFBBhr/qx6twetABPYEeHT3V4grQ/nFuqkVAPlU6TFe4Nbgzs
-	 ++ElqOjsFqrpMltCB8BgLOtEMLyfOUW69ZAuijStUo1RRRgRqsQXzX/p7bJPOdm2a1
-	 dba32Z6ujpbGaemx3aevk/QTmMeKUadpMT9xVGBI2BpPoBiMgdguDKw5/n+byuQo9B
-	 xE4U+Kryhqoi8yECeTOPeAG9lKvLSVhn33+sT5GsxpOrG78J6Yecz4TCTcSn58BIpU
-	 O2zNMbQ11wxVG5u45aiUdZxqiJAzpYjtTa6ErgrkHxfwjbo4nH9g5IJtqTdQY8syWo
-	 C17f0E4ip2JEw==
-From: SJ Park <sj@kernel.org>
-To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Cc: SJ Park <sj@kernel.org>,
-	akpm@linux-foundation.org,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: Re: [PATCH v2] mm/damon/core: apply non-addr/target core filters to node eligibility
-Date: Tue, 22 Dec 2026 17:16:29 -0800
-Message-ID: <20261223011630.30712-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261223003406.99366-1-ravis.opensrc@gmail.com>
-References: 
+	imf07.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=gndBoHFE;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf07.hostedemail.com: domain of vernon2gm@gmail.com designates 209.85.214.173 as permitted sender) smtp.mailfrom=vernon2gm@gmail.com
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f596345d15so7623585ad.1
+        for <linux-mm@kvack.org>; Tue, 22 Dec 2026 17:17:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797988663; x=1798593463; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ryfv9TaAu7UhBp9Bi6uyxq0mf+RG7oSEQkk8YBvgaBI=;
+        b=gndBoHFEO1v5lNuk+yVCOsXMK2KXXbAPjtLIS4vI9wUxVeh1Cs5aMiSs7d13ZqnJl2
+         2LP/xiMyaarpLwgwlNlFU2ZdiJKpITm03oc+dPZT7iiqr74gM2Kvi8oppWXwU8rgAOv8
+         IDK0Zsyve5W22xP7QK9vE3lGX4vlfY8OR7LxaSP20ECCOVOGguDjDd8+d8f0JCNCjfrp
+         1aJp+PktNcMiHxLu+RdKxi3IC8jNb5wJeKeiSDuqYgrC4vsFAc3/aj3modnO1SprkxfM
+         lDr1Gm5QdaNsd2fKUWsRqQ2CBvUDS8sHh6Nkee7m/6Uwy0oBkfWDQ1WFU1BJUBhiUQd7
+         NIVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797988663; x=1798593463;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ryfv9TaAu7UhBp9Bi6uyxq0mf+RG7oSEQkk8YBvgaBI=;
+        b=iBtJfTgw+tLz33Y4hpIVQPYbvFZ+pXccm+4NZe+OY2HY5ZRk/Nsa6TYBIIhMnMuxRX
+         /oYfEfca1Zw4t8mpjFemYfy2PM8xoMMg/1faYkiYMQzSZCK6VqHJ1FjJbRPk9040MoHr
+         FGkwhlXTJRlsbTnMRmJ8HkXV3YGZ54nzk17YE2QywwgqVDjLe8qZYGGlFBSLZ0IhYEXU
+         FDC8fSgT99jIalZa9+MQzFHU6wai88glsPZTUlvF1B5GVphfSJm+3QSC1xeo06sKxtH/
+         9E0wkeYybxjj+3WSBZLegNhD52/ToOhw604vXAVNZEVNDsEj+GqOqCYGWc9/jDSvOAms
+         QLUQ==
+X-Forwarded-Encrypted: i=1; AL+hErHfDHKyhIp+o0O9Kb8jdostVfOR+pEvzUfss5drhR2s9dpk3vMfX8dNqmxCTBoWw0txTj2gMrYtlQ==@kvack.org
+X-Gm-Message-State: AB4q+uEIUxb3fawXloOR7oCd/ttJcSVgub4f5syHxDPfgmoA1LSvcnJr
+	XNzhUQzDPScBChQygWgtJRPUHjXRM3T9my+2wL8MQbba72iE+VKRgX3qc/a45S+b1LM11w==
+X-Gm-Gg: AZFdTZc6xh3cb/bjbqD18nPyOVNn6pAZZE9ucOvW45sSOMJcjxmNy6Kgjsgo7irI0hZ
+	BrYJOQIxVZ44rZ94UtfEFoyd2BoZVY5ybpdUP4+Yi+CMpI/RJ4suJLTe1dWmcTkTtsr3I6Om7Aa
+	pjIP5YK5A/X5s0M/cYVTQ7t7fgHYEOcJgOo7LLwBGgHTEGcVQEJxoaKmjykgV7aBvYQR+kPh/yN
+	+E+EKro9ye2TTf67wTwpgLzzkRkDOWvoCo4ER5xw2y2eH7ORP40ODxbOVbJ4U+SVvI6cBXZRt/l
+	+sqj7yD1Yiv6wHc+mnVHrg9wYxBtC4jtXUtnRc1xfxSWRPEJ9xnhT4blW7qMcSr/YHKG0zziL6x
+	tCggg0WxlwJ+sloGQ4W6EXjktWmt/PvOofzlE38NVM5PmKA3Z5bPJfcwLn7rn3xJ7FGw3rU4O/C
+	6MHsGI8oNexi207wq/C6f37PkNgpvhtAXg/6ehWw/wMIDK32ABVWynQnawGgkmM2TPEFkxysK4Y
+	lyc/1r8y/fEv9+xx3rytVFeOyqh+3jlAbQHGwD7Wcx9sRj5ADXz3S91AbowvMpOlX1msw8vm28S
+	FA18EkIRhQo3XWA5lpa4aqYefOisJaacQ74UuuCDc4dvSHi4sCE/uj4NaXO9/gWylgTIP+z7238
+	BDI0Px38iyX4=
+X-Received: by 2002:a17:902:db04:b0:2f7:2ec8:a778 with SMTP id d9443c01a7336-2f7722e78cemr35207555ad.17.1797988662431;
+        Tue, 22 Dec 2026 17:17:42 -0800 (PST)
+Received: from localhost.localdomain ([240e:b8f:1df9:a600:c693:b19f:ada0:748])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212449sm78698925ad.25.2026.12.22.17.17.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 17:17:41 -0800 (PST)
+Date: Wed, 23 Dec 2026 09:17:36 +0800
+From: Vernon Yang <vernon2gm@gmail.com>
+To: Kairui Song <ryncsn@gmail.com>
+Cc: "Barry Song (Xiaomi)" <baohua@kernel.org>, akpm@linux-foundation.org, 
+	linux-mm@kvack.org, kasong@tencent.com, hannes@cmpxchg.org, qi.zheng@linux.dev, 
+	shakeel.butt@linux.dev, axelrasmussen@google.com, baoquan.he@linux.dev, 
+	baolin.wang@linux.alibaba.com, mhocko@kernel.org, wangzicheng@honor.com, ridong.chen@linux.dev, 
+	hanchuanhua802@gmail.com
+Subject: Re: [RFC PATCH 6/6] mm/mglru: track folio accesses across memcg
+ boundaries
+Message-ID: <840a4c12-931a-45db-87db-f76af5e8b855@gmail.com>
+References: <20261220060245.11903-1-baohua@kernel.org>
+ <20261220060245.11903-7-baohua@kernel.org>
+ <ayqir7OxbYQfKgR1@KASONG-MC4>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 28D5180004
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayqir7OxbYQfKgR1@KASONG-MC4>
+X-Rspamd-Queue-Id: AB94D40014
+X-Stat-Signature: z4imts5tfwuetjer5nq8ej3wdoxbrr1u
 X-Rspam-User:
-X-Stat-Signature: nfrhakmjhkayfhsyuzagknky7955dh7p
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797988597-62895
-X-HE-Meta: U2FsdGVkX1+Z5BZRQRe7KbOlSb5ohRH4A2+9CoKS8ZxfZbuXBzMKVwDPZNGKVw7NwsNS0a0wKaimq++JKSc1PRkUu4RuTeGweU1exHWVMMpt6I0EcW694tnJBypoEXz1gvcrwlgDjE8oAdDvv8gsgfOhMnXCeY8w3uZ+S8SkG0bJQkNeneSxoFojU6b4yAAoWyuRk7KIOw3KsS5Z7o7Z1Ud+RnbPWbGnQEy+aTRNqYioS/rdDM2Ob86HwY8qP8qitXJsrKKJf2yxYL0hxro7zMGUtCBT/s6TXplmPGGVENtQkQpG8OTBK2tqFpZ1S60PLPCgTi7gnArEManBP3GtECUqNFx4gcwZbmcRBxc8AOUwugh48iFRLrdwIwZE0XKn2HqpCtP/oRdQSedBzH6HgTR9Q9grZ2Szg8A9A2GDdBTPILbJ51zB1te0j0VACYH3MOE0nQCwdwtkJ1uNZxvDfp/bgCYfGkeJaS2q74M8KxdCqbElZ6AadcEMSo3/mjoO6PDH2I0qo2tVNR38tQrzt8kNu0+BR0ufxd39R9ka/enuFCzhZt+G/cl5FAlDF8b9LhV05OESXWbpxZS2U3K11aHV84HyJIZvG4x84fYu+K1fn/bJFAPOllqUYh2E+wAzmGHcmWYaIk4+EdVx6XsaBG5xVy12Pa80lIdVLJBwKiRIWUH2fgUdtDEkq2rfIovxyZAwUUvty6V7oTpR68wYstuROcZoriSXUlaY+0X772zStU/dLh8rRFo9MsV7MTNHTt5NZIPMbON576++ST8xtroQNeZr/2TlHHS1+QC/8l62E0GgLHZaZpEHStNBz9VwReS/RVNSMaQL2pZiGmeAGFuxMl5dOK65VEERxenvT2qXLlr98IBKmQw7ZWDBOaCGRBkh/3748mbAdZZnTTx6M8zVoafMmSFCunJ3BB1eBfr0QTd54ojgN92rASPc058lDb4Zg0Yp79c9mWrdUO8
- QfCen42S
- XYnH7G49pfjg/Kn4zuwbAyjd9fkFmLaHXZK6HDoLN9/pXN8ES4JR1RPyEP1FmPUz88L+B2XB1i7iYAjqxw2W5Br9cdd62rTpW/KY7gpcpK9r5op31uDUFvMCRtucHobmDh8h+OVllM2m8AGsbVnSuc9/YFbbZuN4SJK0HPhvT5+BkF9WijuZoCTnKvHQI+XIyJ4hmxh+yDqlxCiQ8qoQrZqnV4ID6XdJL+jLirMWfD8cV9ZZdk2fEPoTkoDFeDr4LWBTw9b1VkTWDOXlwQCFDGcpCGnfLBBVygh11E91ObWpwHiS4hhg8xUOvSlJo0mqf6moJtOsVPt308wXX03JQrcG5I5q7uFR9IUv1uILofoEiNmiJ9GAorT4wTXO0xdNIMcJ5d+l8zfoimGJb657muFNAHIaRMci/3tbFm2DL94zFZGTymTZZfENUQT8s1foG2P4kV/OrawKKZxyUJSYxFd9tO9hIBpPk6cYfdpVhtf10CkyoG+FwqaiIblmYJnF7vfyqqPc/duJle7Gp0+LtcxKZDw==
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797988663-599990
+X-HE-Meta: U2FsdGVkX18YIsZ9FJQaHEXLWGrvPvkBViMjJmKPRHubD3fG9tRqyhGPHnHmGEoFVhQkhTNZIavSn9nPPg5dDnpg4WDi10LPbPvhyBSWqtwt3UBAzxPVHHdPdTEb5lbgPW4VTPsc7RqVmfbwnDRtV7S+b0RbWrbB1RJkg00nHjj/LHn7yZ+Tx48qx1H5lZFBa6rgtodi5LF5IFyHaKJHoTomcaJ6p/32zx9m3TR+6iCLmSmtmQXHkw0IdVu6L0YM9QXGGr1X8dI6qElOk0x7nKMe24F233R4c6C4G6wST1PPwM9qosIiERVXuFRso3NwolmvU4EayapR6v/Gj/pKrxX/WY+ASLPnvRFB8iUsuhofC3aCQAJcxKgMqW/XpsZpgscuS60AaXUl/XPVpfEYSySUWTCKZmhnuaewmn78pkvgoIulTsDl+H/FmUmiNG8SlR9FJpqfePPU5sq4bi2X0A/emTI6UxJ9DLxm7+2cuNecHrkqsQc9/+23pDuB7gQw9lcFLpke7le/wth6VGZ9dxlboW/h+Mel4N7pvxsTSgAjj0hd0MysKYbZZGSIvDE0iOI/Y9UdCPAoOwsoIRw3MMpyxjuXIeFxxM+I5TTi6xnOPt6aFMlEErCedVNJ2A4g2I7CxZACDxtTt0ge6fX/jTJ0gsYTbLyPyVBtkmbH1de2FvL+vSWcTpdkot5H1BKp3Xh3YH+2Mukb5oveiGT6b4Ir+GsyQne/lArUIE/q0cwBX2SxRw5mq624a59qUmL5qrVE8wwwYwcr0Sn/53sRMqsoJZRX0oGaywxCiLVw+WzYWbvsmAjziw10TwDFdFcucDirQeyfWy9So3B30NoZI1HkleXliBSluROHr+VbYmTa/FZPVJlRcQFx95ntO5d5f5ccDPYdHBYYpGZK5FJnJNRicy25jVtjW2fFeYw01COEBP/qq6swP4+6fzW4cpPou6ZSX0abJFxdlr3s05q
+ gz3M4Z3J
+ W+pi+2cR2wgU8FbPDH5jbYikICXab/mIcUxxaGgPzJz/xetbz3PeWzGd3V1W2jKLMEULi3O1Vli9OLvfwak/ofIObfpLA1DtuVgxIdaJWmln+Jf7+/EXvLMKWcTCQSzb6S7KTryFGvsPJAjgsTaLwsh0dUQoffi8hyuspyWdpYvlOpkM1KyjKvjUKubTpzdDad2jgbmRZHl41mbum9rZ93NKUWSxGH+vE8RuyDmaBQZb/vjBN2x9j6u925QdL4mAFL4s0U0y7G/8ozUQH2WvEaYhbEW7EAg8Ms8AVSOwTKfVmOj39dMeN+Pu60SoYZ5BUZ8WGAZ7ygpbvZA0B1WCxILOoAIz4nuR+PLEpm4qE2KjSmB1Psbp4Sn9kbF0bOun3AuYwCZox3z+btR1fQgjJVH5IlQ1Zy16Eo/QOI33HOUtxEGO5bfmYvYr3uwm+N5XgkHkKNUQNIY4ymtHdvSMAJxVch2OwDyBLZt7+0LlPOKsrUbYfhDJ+CwQbdmpmu9t9g8c4FQCW8dRCt8Io8oSylmFJRwNFyUPDWHKy9LLtw/IpFBqsCuHIRTogzLPbcYOb/6THM9BCP5NjztR4i0BoSd3zODNDf6YB3uz2P0ThXso0kUKbM5AyDF2flEkz/nBtZ3PU7QeYULgc+vwsJpCzYcBFgIkZAW/hoXof9DighWdkXHyaxFkoAhmgC1Ded0vwPdPqhTZ7yNFnK3iKMHEp9wG5rzXy4pv2XyPL
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,19 +131,74 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 22 Dec 2026 16:34:06 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
+On Wed, Dec 23, 2026 at 12:20:31AM +0800, Kairui Song wrote:
+> On Sun, Dec 20, 2026 at 02:02:45PM +0800, Barry Song (Xiaomi) wrote:
+> > Shared libraries are commonly mapped by hundreds of processes
+> > belonging to different memcgs, especially on Android. A single
+> > file-backed folio can therefore have hundreds or even thousands
+> > of mappings, while being charged to only one memcg.
+> >
+> > Currently, MGLRU skips such folios when walking page tables of
+> > other memcgs, missing opportunities to discover their accesses
+> > through efficient page table scanning. When these folios later
+> > become eviction candidates in their owning memcg, MGLRU may have
+> > to resort to expensive rmap walks to discover their accesses.
+> > The cost can be substantial for heavily mapped folios.
+> >
+> > With the frequency-guided promotion infrastructure, access
+> > tracking no longer needs to be restricted to the memcg being
+> > scanned, as long as updates to cross-memcg folios are not batched
+> > into the current walk's lruvec.
+> >
+> > Allow get_pfn_folio() to return cross-memcg folios and pass NULL
+> > as the walk argument to walk_update_folio() for these folios.
+> > This falls back to folio_inc_lru_refs(), which handles promotion
+> > and accounting against the folio's own lruvec.
+> >
+> > This allows MGLRU to better exploit the efficiency and spatial
+> > locality of page table walks across memcg boundaries, potentially
+> > avoiding expensive rmap walks for widely shared folios.
+> >
+> > Retain batched updates for same-memcg folios.
+> >
+> > Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+> > ---
+> >  mm/vmscan.c | 23 ++++++++++++++---------
+> >  1 file changed, 14 insertions(+), 9 deletions(-)
+> >
+> > diff --git a/mm/vmscan.c b/mm/vmscan.c
+> > index 9c422f7594de..300d822c407f 100644
+> > --- a/mm/vmscan.c
+> > +++ b/mm/vmscan.c
+> > @@ -3792,7 +3792,7 @@ static unsigned long get_pmd_pfn(pmd_t pmd, struct vm_area_struct *vma, unsigned
+> >  }
+> >
+> >  static struct folio *get_pfn_folio(unsigned long pfn, struct mem_cgroup *memcg,
+> > -				   struct pglist_data *pgdat)
+> > +		struct pglist_data *pgdat, bool *cross_memcg)
+> >  {
+> >  	struct folio *folio = pfn_folio(pfn);
+> >
+> > @@ -3802,8 +3802,7 @@ static struct folio *get_pfn_folio(unsigned long pfn, struct mem_cgroup *memcg,
+> >  	if (folio_nid(folio) != pgdat->node_id)
+> >  		return NULL;
+> >
+> > -	if (folio_memcg(folio) != memcg)
+> > -		folio = NULL;
+> > +	*cross_memcg = folio_memcg(folio) != memcg;
+>
+> I think it looks better if we just drop the check here and reduce the
+> repeated pattern in below helpers?
 
-[...]
-> Thanks, SJ. I'll keep the eligibility patch focused, move the
-> arithmetic and KUnit changes into separate patches, explain why
-> eligibility skips those filters, and shorten the documentation.
+Completely agree. I did the same work and PATCH #1 does it this way.
+see [1] for details.
 
-Thank you for accepting my humblee suggestions, Ravi.  Looking forward to the
-next version!
+Whether Barry integrates my patchset directly or lets me send the next
+version of this series is fine.
 
+[1] https://lore.kernel.org/linux-mm/ayqir7OxbYQfKgR1@KASONG-MC4/T/#m58d1cb12cb7e7626c2aa06a7bc954077f809dc0c
 
-Thanks,
-SJ
-
-[...]
+--
+Cheers,
+Vernon
 
