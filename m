@@ -1,92 +1,122 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5B15F606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 11:54:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PgoaY8NJ
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0C3D5606A682
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 11:56:48 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 5B9A36B00EF; Wed, 23 Dec 2026 06:54:01 -0500 (EST)
+	id 179A66B05B2; Wed, 23 Dec 2026 06:56:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 56A856B05B0; Wed, 23 Dec 2026 06:54:01 -0500 (EST)
+	id 152826B05B3; Wed, 23 Dec 2026 06:56:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 480366B05B2; Wed, 23 Dec 2026 06:54:01 -0500 (EST)
+	id 041466B05B4; Wed, 23 Dec 2026 06:56:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 271566B00EF
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 06:54:01 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 96AD2160622
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 11:54:00 +0000 (UTC)
-X-FDA: 85575089040.12.81D5EB7
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf14.hostedemail.com (Postfix) with ESMTP id ED2AE10001A
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 11:53:57 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PgoaY8NJ;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id D38F16B05B2
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 06:56:46 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 588F81C5759
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 11:56:46 +0000 (UTC)
+X-FDA: 85575096012.30.D8DFD9C
+Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
+	by imf04.hostedemail.com (Postfix) with ESMTP id A58C440008
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 11:56:43 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=none;
+	spf=pass (imf04.hostedemail.com: domain of yebin@huaweicloud.com designates 124.71.93.112 as permitted sender) smtp.mailfrom=yebin@huaweicloud.com;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798026838;
-	b=XG/U2GXjNqorYgthFFVdzHeo9b7GOZXO46dIHWnz5F9rcIsXf8FMpu0Xmd10yH9DFwZRb1
-	+GRScO8VsN5rV3V/oArsomi7/CGch0UecF+cSJMpcHUQ2fFlE5nIFmWic8bBltt0ScajUS
-	3awNdNn0e4lV4WjNQJ70BqqITnmnhmA=
+	t=1798027004;
+	b=XuDX9RMPzqc20l5y82x/kn66W0ZY/bsDf6a07UYvvvmEgWXH0/LaxMRQU1Y1/HWFtKqodx
+	fbUCn2VG4AVijV0wONW7EkKlpmYidsjAABp91UBFFWEvTphDM4RRN9LroHhmxUyCS1quQW
+	qxkcO3bsMPOtd2SHpSthiICFk7rqmXE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798026838;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798027004;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Afv0Kznsvo+tetjxLEFAnhOrjbmy2bYpyAKMxQyw0qg=;
-	b=e3y9P52pdAOUPqJ0+LEyWT9X/tint6yc2j+mTXJ/Jt8G7ccuV8EYetGSL1pZNO8oQHZY+d
-	qhB5244aD0zKd861T3P0Wz56XlY7YhGr8VEpVPbtWqBH7Di7649tjHq5iKc6lufY/JAeNK
-	efaq4X/oAhr+acfaAnS1FGR9Y1e49As=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pLQKXhK7RZ1ZzsK37QTtDR4BR1nmXag1QrXAYtherEU=;
+	b=v/P7lucRt8pNhVKTHeCYXNpwSgialsJgCTSZ5+LhnAccVqYotz0Ni6EReMCjin3WTDEp20
+	kVnhPpaNUpYabLmHlAH+ea+m1FOfLkNd8qnNVcKroJPhgS0WN28h5YJtC7IZ4vgPYBBa0M
+	sFZf4PbzQ/XBO7NIBjzMnxM1+TRpg+w=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PgoaY8NJ;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DA4F340301;
-	Wed, 23 Dec 2026 11:53:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F7861F000D9;
-	Wed, 23 Dec 2026 11:53:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798026836;
-	bh=Afv0Kznsvo+tetjxLEFAnhOrjbmy2bYpyAKMxQyw0qg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PgoaY8NJhMDgwp+9hu+F1J1OnbBosgSP5Uql16uXViQYk3itZ0IhsGFvJmE3HE/Pw
-	 UjNI7/9Y0e6VD1mELCUO3iuOvo9r7gCeF29pIlsbrvFuAtplwfeL/vqSa+WfzNcU4d
-	 TAMG0qPajo7eH12BQVVIrGi6+Tl5tumjiE37wEBpEl6rcaPgSyL3+gngYFpsMwj2Eh
-	 1HQ+dyyO1ctFwRxsOsOL4946f6jzp0s6AWLz6gIWLCuk2FjuChjG6vOVGwSSxAMnSW
-	 0prXOS2mKvfmgX3dMr+Pz0UQnr44iu2MMjkQaeBvvqTR36Ao49A1I7VPbQc1GfThmk
-	 G8A4Bmg5R61cQ==
-Message-ID: <sashiko-outbox-286029@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm/mempolicy: fix TOCTOU between access checks and suid
- exec
-Reply-To: sashiko-reviews@lists.linux.dev
-To: Syh-Xiong <1850029304@qq.com>, david@kernel.org, gourry@gourry.net, ziy@nvidia.com, akpm@linux-foundation.org
-Cc: joshua.hahnjy@gmail.com, rakie.kim@sk.com, ying.huang@linux.alibaba.com, linux-mm@kvack.org
-In-Reply-To: <tencent_B481B41FF2D3D7EDA8645F0E6E5CD5D56E05@qq.com>
-References: <tencent_B481B41FF2D3D7EDA8645F0E6E5CD5D56E05@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf04.hostedemail.com;
+	dkim=none;
+	spf=pass (imf04.hostedemail.com: domain of yebin@huaweicloud.com designates 124.71.93.112 as permitted sender) smtp.mailfrom=yebin@huaweicloud.com;
+	dmarc=none
+Received: from mail.maildlp.com (unknown [172.19.163.198])
+	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jvVnF1fpLz20QB
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 19:55:45 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id 4EE7840579
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 19:56:39 +0800 (CST)
+Received: from huaweicloud.com (unknown [10.50.87.132])
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpX2titrxW_TCA--.10773S11;
+	Wed, 23 Dec 2026 19:56:39 +0800 (CST)
+From: Ye Bin <yebin@huaweicloud.com>
+To: Jan Kara <jack@suse.cz>,
+	Theodore Ts'o <tytso@mit.edu>,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	Chao Yu <chao@kernel.org>,
+	Mark Fasheh <mark@fasheh.com>,
+	Joseph Qi <joseph.qi@linux.alibaba.com>,
+	Dave Kleikamp <shaggy@kernel.org>,
+	Hugh Dickins <hughd@google.com>
+Cc: linux-ext4@vger.kernel.org,
+	linux-f2fs-devel@lists.sourceforge.net,
+	linux-fsdevel@vger.kernel.org,
+	ocfs2-devel@lists.linux.dev,
+	linux-mm@kvack.org,
+	jfs-discussion@lists.sourceforge.net,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	Heming Zhao <heming.zhao@suse.com>,
+	David Hildenbrand <david@kernel.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Christoph Hellwig <hch@infradead.org>,
+	Al Viro <viro@zeniv.linux.org.uk>
+Subject: [PATCH v4 07/12] ocfs2: support read-only dquot lookup in ->acquire_dquot()
+Date: Wed, 23 Dec 2026 19:56:31 +0800
+Message-Id: <20261223115636.275396-8-yebin@huaweicloud.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261223115636.275396-1-yebin@huaweicloud.com>
+References: <20261223115636.275396-1-yebin@huaweicloud.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 11:53:55 +0000
-X-Stat-Signature: o8owapro8bwxdgtutuhj1athxcff9rds
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:cCh0CgDnzpX2titrxW_TCA--.10773S11
+X-Coremail-Antispam: 1UD129KBjvJXoWxGFWUWry3JFykWw1DXw1xAFb_yoW5Cr1kp3
+	95Ca1YyF1kJF17uryfJw48u34S9w4vgF9rZrn7A34fJF1UKwnYqrn5t3WYqFW5t3yfAFn8
+	XF1jqry5Wan7CrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPvb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUAV
+	Cq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0
+	rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267
+	AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E
+	14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7
+	xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Y
+	z7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2
+	AFwI0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAq
+	x4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6r
+	W5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF
+	7I0E14v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14
+	v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuY
+	vjxUxrcTDUUUU
+X-CM-SenderInfo: p1hex046kxt4xhlfz01xgou0bp/
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: A58C440008
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: ED2AE10001A
-X-HE-Tag: 1798026837-902539
-X-HE-Meta: U2FsdGVkX193AB4cXtiLrFhMyiob8Yxa4hTjFEXfwo8loG219cevP/JJLagYoWo19z077hZ6K8el+bfbxstthQId2DqiQNAKKwbGnU0kpS7OBUR9UpXmQA0zKhHTpLK41oGkKGljNMH8pL/F8vmLa322BCJRQ9h42nNLueAokLlsJrENdJN0gc1OUvi+K4g9tOxNvdkAKg4SR6F2wB2tFjZBaVq1tJmbhoIhU/iP4qeHvP/xUtjR2vBXi9HZjgTvZ733CubTEN3ohpC0cRQ/LhCz4JG3pA6Cy77XykoaMKF82WbaMGE61IERTVJRdMpXUxj3tQX2nVaBg31b2juxYyh+H8359taq6evoWltPPax/DXqkzAboI+9xkZuaAc8RY9nS9+oUgBEqOmlOOKQMBdX2+v5bCL9nLUHLZofsG2sTCkDi8kSoxvq+TL6mfR/yoW/RhW9WTABq9gHNaiGjhhN9q7kP7OzeSTshxv31f/9kANZLKSTOoRcoTuaK/NwIYDRR3j/6mHH2DJ4OKT+nUCH8A03okw6ThaX5kidc7ODQPETHpcUpDCH3pSYwJ8POB3hvphdRy1q5DPMXrIZSrxCGTxKq1+B5jdRVSiaofOCXMWKRkNWWRmAOogaSRKiWojeT0ErsVLqQbB0PNChTtiOM9UhKRgm/GXRFjrhMc5L2wdpSMzZx0oyhmVWSU87Vm/XooIt51UjAh43wvMb06DRPMUf9x+T2mo3UiZxWOC1QkH/2rgjrJDZWCh+83ulDxtsipvOEslktDBU7fufIg40XqO81DIz9l1/K6X2nNadFWWsHdmhy60InH+nBwwWQTP9d0kSSA1lEVoQH7xjU5iZ9ozStIcxcyHj0Lp5sYeFakENlHb6Ne4/ezfBwaSNqHDwOuM7/bM3NNJdC+aZaZHLygEvW4pp8KR5A+3FR4Hb9aBqYDHwRD0fIGpUZ/IsyWOyW6wewBQ0npFmTd5K
- IeXGp5PA
- vBJXxj0ojdVf2BwzjRqsce7CJLyOsswIDdLp/QI77uJ3gl8ZVMOJRtxnGEBD3sR30fbF8wSNezWogPqgmccplXzxfxxsw8bk9xlafAJyGLbbUmlgIRL9sPMvngVMR1vhj9DMmycoSFoAqCXNYaBgkrL1a9c4u1hBttBIIiGDLlcBzYG0FpMM/G8HduqSgHyY2fjKqLI5RjzSuVsaKvhlyzTSvK1Y7yPV9lt88/BxKHKzLWxX3J7mfua448xiS2DGW8JsLBxRkSvJkA9TmpGTetixIonkMztB93WB+nmEpheepZeVRRhNNB/0Lt0Nk0NgTjC7F3XzlUsGfMSrpPJgfiYMPL+obOprsCMvv3UWqvP7rJNt7maej31O8JUfEVlsndh4fVSgTFsE3i/VbKx0OCGTBX0eycisple0xDZqBtIAQR5dPo2SGe+IjQlqR6rLhn9aEoGgEjr4Ga5LWAmsq6qXEalwIJsszjeWjooJpEUO3JyxhdndzPrTLPbb496rY+H2oF6HRoX48K8t4DN8ojTt9Ui1WT3ltU0Bxd1m/qxSbihFeGE2743tnVEyMPKAx3K0ITgHc33+S8E9fgRvArVS4pnvVcsS+ObQfsIzz2FKy9X7mxF2MJa3FfEyuH1p+Q4F/LOy9UN9fDz/sF6gsLg3uyNuHJIxo2dG7tMaTgHKvFg+1HNkBgXNUzB831pCLt0aXQenNcUKYNyfdrN4wuoD7tRCAHPix30JMu37rsXTPLUUSQkBvJ+y8MNQpK4p7dZM0FHy8MrJiiVj/ZutqeXSV8ch741pnT2L538umZk+xbABkOHw+rap4TkDRdvel/2/sOgSu8Fm4w2Tvcx71E0kvsg==
+X-Stat-Signature: qysxu6wpeqpxs7ja76h46dz5w7re4ot5
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798027003-368958
+X-HE-Meta: U2FsdGVkX18A6eYmheyxqmTwgKxcUB74YcsaaY871XDcn0osbgvr2cTy37P9sIYedElWYHmXoNke0BqkMW6zvCUET789dsAxTUq0lJ5FMWkNvqGBYXAJkId0hnBfcV7/GmSRrJg7NnHlbVxMUt3YxPro4pLGtQ4/r3ifQbCzseYYibLtRXnDZy/RV7frhkTOAeX7r+9JWFwDoNGjN6ClJje6Yl15NWAukV1rZNYOPHwmlGpsSjKVZFyDsndnb0LAbtJLc+4qyknpkjGk38B81cr0hfSM/bOAfWdii8kHMUd/9NErLHoLHDjdt6czAUdsvV81IJgdk6Ft3tVslANYqGCAsIIVDwEMFYJmYaj4DQFP08+VcxRbWkzte3FLoHODktaRoDbJ5/ybnFG7XhWi10kp2gbIE+s+zNtQdMlNkg/Bp3NswU7Ckc7Sa1ZmbdYeTUIyV500DPak08xP3dzmGQS70d7PhtxjquzA/TlJhYNUQrdsZvWi4NARCmTj0qnWzsssOBBaNRnErMcVhoLueOZgpPat8jQ16Pn2nEBSyvy7zP9tUVO2GdWNOwC0HNsXx5fDcp29/Z3Bj7ZAv292D5mLs2uNyEmOzphUpWhMius//mJ/j//Gu/a/eSML4u+hWAmNAqxGTF0vVX7yz3UET/btSHEiOePgbiOZvqObQx1S3SoaAIKoTMt4qJqXKYifQcfassJZOC/21JH3I+0kWYcLHrI3J115k4nSOMkYGIwXGUeLdQg8lZWUJpqWANmpJqO4r7usX/sE+JmJ0w4al2Av94H6uDTgif4gmbdSlKiQXXa5Y/Bnx6Z3jGRz5iRgkzlM3lf09xngxnitEBFHregCMH0Nglx4qIevYOE+m99oUsKuj0TCi/YqnJq5pALhjhjxe2DaLOIJHpHXLtqqTS5y/rQUDaG5MD2wq1hUh2r2ELtDVbZW9BsIE1EAQwIp9rqlDlmM8TLQ0lYlgIO
+ aJTIklF8
+ FnrBLkNaU+mYzkESMIt6FtaqS9/TQ5nJe+F37KzG+c8SjU+RPJT7N1HKNtCpg/V2p46Yci7tk8pMzdkTC2fX2WCOv56atopwMZiWXPp76lUfWsZ4uztTtfhG/saS51G79h/Ha8v2SzgL+teqiwtwkXLZl/ddu4umQRC4TRwrTDBqoMNbRLdHQhxYlINmFdkIqfkhQdAidDVNv8u9rB1N0tntyw3I5pXWzSTASYopq8jK2UyjmsVS/pENQ6ZmVzaQQesUbEqPbxHX+B1eFU81XxxOwpjo3R9SPyb5n
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,68 +125,82 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] mm/mempolicy: deadlock in kernel_migrate_pages() with Landlock
-  TSYNC
---
+From: Ye Bin <yebin10@huawei.com>
 
-commit 4e0c3e1ea5b274219aeb4d37ba1823708cdcf4e1
-Author: Syh-Xiong <1850029304@qq.com>
+The VFS read-only dquot lookup now passes the read-only flag to the
+filesystem's ->acquire_dquot() callback so each filesystem can handle its
+own locking and on-disk state.  OCFS2 only implements acquire/release
+operations and currently returns -EOPNOTSUPP for read-only lookups, which
+would make quota queries fail.
 
-mm/mempolicy: fix TOCTOU between access checks and suid exec
+Handle the read-only case in ocfs2_acquire_dquot(): read the structure from
+the global quota file under the shared global quota file lock and the qinfo
+lock, exactly like the read part of the normal acquire path but without
+updating the on-disk use count or instantiating anything.  Drop the cached
+offset before reading because another node may have deleted or relocated
+the entry while the dquot sat on the free list.  Since the dquot stays
+inactive, ocfs2_release_dquot() will not run to clear dq_off, so reset it
+again before returning; a later normal acquire will then search for the
+entry from scratch as well.
 
-This patch takes task->signal->exec_update_lock for reading around the
-permission checks and get_task_mm() in kernel_migrate_pages() so a
-concurrent exec cannot replace the target task's credentials or mm
-between the checks and the mm lookup.
+Signed-off-by: Ye Bin <yebin10@huawei.com>
+---
+ fs/ocfs2/quota_global.c | 33 ++++++++++++++++++++++++++++++---
+ 1 file changed, 30 insertions(+), 3 deletions(-)
 
-> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-> index 03974f08d3ae4..7eb4f2faa7c3c 100644
-> --- a/mm/mempolicy.c
-> +++ b/mm/mempolicy.c
-> @@ -1918,36 +1918,41 @@ static int kernel_migrate_pages(pid_t pid, unsign=
-ed long maxnode,
->  		goto out;
->  	}
->  	get_task_struct(task);
-> +	rcu_read_unlock();
-> =20
->  	err =3D -EINVAL;
-> =20
-> +	if (down_read_killable(&task->signal->exec_update_lock)) {
-> +		err =3D -EINTR;
-> +		goto out_put;
-> +	}
+diff --git a/fs/ocfs2/quota_global.c b/fs/ocfs2/quota_global.c
+index 3ac33ce14aeb..bcfacf42e795 100644
+--- a/fs/ocfs2/quota_global.c
++++ b/fs/ocfs2/quota_global.c
+@@ -818,7 +818,9 @@ static int ocfs2_release_dquot(struct dquot *dquot)
+ /*
+  * Read global dquot structure from disk or create it if it does
+  * not exist. Also update use count of the global structure and
+- * create structure in node-local quota file.
++ * create structure in node-local quota file.  When @readonly is true, only
++ * read the structure without updating the on-disk use count or instantiating
++ * anything.
+  */
+ static int ocfs2_acquire_dquot(struct dquot *dquot, bool readonly)
+ {
+@@ -834,9 +836,34 @@ static int ocfs2_acquire_dquot(struct dquot *dquot, bool readonly)
+ 
+ 	trace_ocfs2_acquire_dquot(from_kqid(&init_user_ns, dquot->dq_id),
+ 				  type);
+-	if (readonly)
+-		return -EOPNOTSUPP;
+ 	mutex_lock(&dquot->dq_lock);
++	if (readonly) {
++		status = ocfs2_lock_global_qf(info, 0);
++		if (status < 0)
++			goto out;
++		status = ocfs2_qinfo_lock(info, 0);
++		if (status < 0)
++			goto out_global_ro;
++		/*
++		 * The global quota structure may have been deleted or relocated
++		 * by another node while this dquot sat on the free list.  Drop
++		 * the cached offset so qtree_read_dquot() searches for the entry
++		 * again instead of trusting a stale offset.
++		 */
++		dquot->dq_off = 0;
++		status = qtree_read_dquot(&info->dqi_gi, dquot);
++		/*
++		 * The dquot stays inactive, so ocfs2_release_dquot() will not
++		 * clear the cached offset.  Reset it so a later normal acquire
++		 * searches for the entry again instead of trusting a stale
++		 * offset.
++		 */
++		dquot->dq_off = 0;
++		ocfs2_qinfo_unlock(info, 0);
++out_global_ro:
++		ocfs2_unlock_global_qf(info, 0);
++		goto out;
++	}
+ 	/*
+ 	 * We need an exclusive lock, because we're going to update use count
+ 	 * and instantiate possibly new dquot structure
+-- 
+2.34.1
 
-[Severity: High]
-Can taking exec_update_lock with down_read_killable() here deadlock with
-Landlock's LANDLOCK_RESTRICT_SELF_TSYNC when pid is 0 or a sibling thread
-in the same thread group?
-
-CPU0                                CPU1
-landlock_restrict_sibling_threads()
-  down_write_trylock(
-    &signal->exec_update_lock)
-                                    kernel_migrate_pages(0, ...)
-                                      down_read_killable(
-                                        &signal->exec_update_lock)
-                                        <-- sleeps in TASK_KILLABLE
-  task_work_add(..., TWA_SIGNAL)
-  wait_for_completion_interruptible(
-    &all_prepared)  <-- waits for CPU1 to run task_work
-
-Landlock queues its sibling task_work with TWA_SIGNAL, which sets
-TIF_NOTIFY_SIGNAL and only wakes TASK_INTERRUPTIBLE sleepers.  Because
-down_read_killable() sleeps in TASK_KILLABLE, CPU1 never wakes to run
-the task_work while CPU0 holds exec_update_lock waiting for it.
-
-Both threads remain deadlocked in the kernel until killed with SIGKILL.
-Skipping exec_update_lock when same_thread_group(task, current) avoids
-the deadlock, since de_thread() kills sibling threads before exec
-replaces mm or credentials.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_B481B41FF2D=
-3D7EDA8645F0E6E5CD5D56E05@qq.com?part=3D1
 
