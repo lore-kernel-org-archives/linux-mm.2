@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8EFD4606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 02:53:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 70D65606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 02:53:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PH+DYLOS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PG8AulRV
 Received: by kanga.kvack.org (Postfix)
-	id 854EC6B00EF; Tue, 22 Dec 2026 21:53:00 -0500 (EST)
+	id 0DB7D6B05B0; Tue, 22 Dec 2026 21:53:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8060A6B05B0; Tue, 22 Dec 2026 21:53:00 -0500 (EST)
+	id 0B2DD6B05B2; Tue, 22 Dec 2026 21:53:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 71BB86B05B2; Tue, 22 Dec 2026 21:53:00 -0500 (EST)
+	id F32206B05B3; Tue, 22 Dec 2026 21:53:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 517326B00EF
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 21:53:00 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id B1298140595
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id CBF616B05B0
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 21:53:01 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id AFA51C0483
 	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 02:52:59 +0000 (UTC)
-X-FDA: 85573725678.14.32FFA75
+X-FDA: 85573725678.08.51A9209
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 216091C000E
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 02:52:56 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PH+DYLOS;
+	by imf02.hostedemail.com (Postfix) with ESMTP id 1B80D80005
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 02:52:57 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PG8AulRV;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797994377;
-	b=Dtsb5nAUo4pC867hugWf81Muoe7Ya1rWurTWuhsFOqV524PSC5rP8nMIpxvp9BkQ1401iB
-	0P6IxVhQgRNnXi4K26Is+UQJHJRUiWYMBbvoVqkMd0UyuyBUQ4/LQxjV+tg5nv5JucKzl4
-	6lqhNO8zq6zCDGxhikoZc/WsK4CeJ5M=
+	t=1797994378;
+	b=eczerm4gL3/44LgswwNV4ed72QMDmUMeJyvvaU7iCEjO2nJgQStglZvppaQMCj9JhPZEKt
+	ZT2FcIftQY0y3k0bZwoVIeE6N3owavRg8wZfVO1zFCx/HiE1nyd12EHP02/Q/uNJg8x01W
+	NkgIG8EA2aposP5iqGtilV5+JqGFryo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797994377;
+	s=arc-20220608; t=1797994378;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bdtLbT1zwRs3vuex7cI/ldWhkxQjsj4BVJ0T0n3WVnU=;
-	b=BAscwst0bIUp8Bbp97+vtew0rnVsZQ2HxkIf4GUYr3TEyoZhkSVXbCiA1t+SeBlBZ0RqQA
-	kij/q3BFd7tmurJF3a9nFtltgeqL+ACvdguGL5Uk6sUJt1mWDszyYQJD0sbLyWgBKGASOK
-	hwsodQoeSBcbdAiHe6IL37GDZYyeFcI=
+	bh=FYEHab7GkXWk7u25mrKZJMyTGxAAoXIFhazazh/Iu+Y=;
+	b=yFjwc8cOBnYoMBsb2LRwGFUTyVuQ0t8nB5VRTWKUkmvJYDqKvIn0QfLtTaI2U79vZbyVQu
+	Mdt5RZQfRiVMBpH8Gujpdw2pH1vtoHG8Z1/6P1e4sMBIxBgdLafsHOMWeIY/5XtYgo7k8Z
+	k0YOsUrAcuPtkd/c5r0Ef45o4sH7PoQ=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PH+DYLOS;
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PG8AulRV;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 92D6C60E6D;
+	by tor.source.kernel.org (Postfix) with ESMTP id AF9666122E;
+	Wed, 23 Dec 2026 02:52:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C01F61F000D9;
 	Wed, 23 Dec 2026 02:52:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6A3D1F000D9;
-	Wed, 23 Dec 2026 02:52:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797994376;
-	bh=bdtLbT1zwRs3vuex7cI/ldWhkxQjsj4BVJ0T0n3WVnU=;
+	s=k20260515; t=1797994377;
+	bh=FYEHab7GkXWk7u25mrKZJMyTGxAAoXIFhazazh/Iu+Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PH+DYLOS9vgjDpQ7MADSH/1r+oNvQ/IxRFv6eOYQCzRSmnRqhpg1ho1Bt3DUvtHzd
-	 KD9TA3ZXQLA4jSSmeIxq/HV5DFfkca2Y9Eere6AvdvpaYLhUHpnHpWqPDxsQd0e9Gx
-	 DNDzdRQnQLRh1ZOQNJqWcS1Q80laE3kUhGIFMYBjhdlPYMd30txZ9es6oQNcnxy+1S
-	 dKe2h8bALU2A/h+VwulVaCsRu+Mg4kIq73zuWVFab/O/1YbgR7eV1F3HAJIlKyK57z
-	 CJWzaPWpysCipOpN+StJaorK90BwRQk/n9L9SsckdOQP/0QvLXRaCDP//3S2ALxmV4
-	 FCYplau0yrUUw==
-Message-ID: <sashiko-outbox-285294@kernel.org>
+	b=PG8AulRVWugBR18X0azpj3P0eplZDyJ+YY8+2Xh93i+lY+LpLfQ8Gw4pAkZugd6Ni
+	 ASnihftVJGO1glHMImv5yeGCo3ymEMIIdnqxtAM1YCmWEdg3jmuJSitZE9lI5TnqTx
+	 8uATpnICpFSTSLeJ+6TUib8BOtUUiqaONWOIcXTa+/Z4N7vzv1Y7EkssFUvmv5rken
+	 QeiX2ZAqyafQco4Bj3hzV0cajdyIKjWYInrKvRnIM6Y/jIXB35/KxJLMa4tDaS51J0
+	 pfcNOr0uZ4sHdAf2yqkBw8AyUiq9Wx4b7pfexJP/DxKAa9b6ebE/SmFexT1grUIkIS
+	 uL/V/eTUrnbYQ==
+Message-ID: <sashiko-outbox-285295@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 04/15] mm/swap: clean up and document swap device
- availability flag locking
+Subject: Re: [PATCH v6 05/15] mm/swap: introduce swap device iteration
+ helper
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Lian Wang" <lianux.mm@gmail.com>, linux-mm@kvack.org
 Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Chris Li" <chrisl@kernel.org>, "Nhat
@@ -72,26 +72,26 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Chris Li" <chrisl@kernel.org>,
  Park" <youngjun.park@lge.com>, "Kairui Song" <kasong@tencent.com>, "Jihan
  LIN" <linjh22s@gmail.com>, "Kunwu Chan" <kunwu.chan@linux.dev>, "Kees Cook" <kees@kernel.org>, "Gustavo
  A. R. Silva" <gustavoars@kernel.org>, "Thomas Gleixner" <tglx@kernel.org>
-In-Reply-To: <20261222102026.16f384397572-5-lianux.mm@gmail.com>
+In-Reply-To: <20261222102026.16f384397572-6-lianux.mm@gmail.com>
 References: <20261222102026.16f384397572-1-lianux.mm@gmail.com>
- <20261222102026.16f384397572-5-lianux.mm@gmail.com>
+ <20261222102026.16f384397572-6-lianux.mm@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 02:52:55 +0000
-X-Stat-Signature: n3miwd3guuu45kqr4gc7xcbtd64mu6tz
+Date: Wed, 23 Dec 2026 02:52:56 +0000
+X-Stat-Signature: mgsdb17kniyhpb1wudrkqf8fz1n375cn
 X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 216091C000E
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797994376-981275
-X-HE-Meta: U2FsdGVkX19YeypmJ2fswAS517UXo7TSF9D4S/AIBoc/g66jwiwgUhpKFxqQ0RsY9SgyYXBVk7OaiuxzYDgJCz01Mw9IG403COjYAKq5rqRv3Pzv5Fgpz92q2hxJAEEVNBR4g3S9oOGEY60F6hS6qdI4R/MyJd14bqF6MTKMi2oiRaS+TX4DOAAhLRdejjHA5/wELkGofJDZ5EHN50bd5ySWmt2gMifvhSllzlHHHzX1DxoCK6ruxglzZNsbX9VUQmGFiwGYjwgv0hyRcZtWSzjrWu8rgbGH/71vINBpCM+i+F40xZhLeSmi2wu/1QPzblVUTUj/RGmfriMjvmuFSKHB0wMMqsIBd1/OvUcQVTBzR0DnJBXB6k7cujzNbTDwbN28qJ7UXmkFIbpZFchBJY7LXgdITsnCYZENpOHfdyMGNNd6PapHwpPSzPkCNuwd79GNYVHxC6IUPQqQOOVCbaN5JRHQgrH2W89Tp61mWpRsOIm/gKFlVvFq7r112W5HjWfXynokIGTXV8rRArnCHwG+buDH0CsV3tlRduJrG30JHfYHASOWdpR3gwlmTrWDtfimB3aC4E12uoGltOM+ABdKJ85mH5etMfYTI6wP37sk0QjKWW2YEo43npSvySss4/xzt5lD+5osiXKMU1J5sI6V92t0ByhPAKmYApavj/Mfebodewa+T+owf6MvNOC9j9gD7rktNcd+WLvUmCULtUTyLfl3Tji3j8vCYb2dHt8G7Fe3tLHjn9TWTQfmbm4UgzhKzVKCBt33YtHOCd6WY7E7AmBrQVWYWEnJmt15QBZDOnfKZpKOQWOu94MyL64CTpbvDJtnf3VPEEmU5KmzH78IJXzhrXXWztCjGI/AT0bAxmKX/8ECCM8gHZJUNVv8yJ3uJxckKeQ6li7UGCMsKXB4szIaId/6jlW1micYCEWMt+ASMPmVBxRS/MfXGljhPq34/4t3xpIlQTn5wca
- 8BfvlM9i
- ZWddj7749y7Ghd5POlKoj4Cg2RK69BN4Ie18KRbel7PBAFRe0iLaMNCePEuWP9c/K0+X1AsRIpWBNfg6KrPumPG+Z33RDxuUBLvyEM2bcGw1StRHlEHM2mi76YITryn+o/AE5xy00V7mVIa5EriiNG5c2WQfLH3ZiOUAq7BIRROJIvD/6esfJ9BX7YSn8PDQJTWshlzvCyKsm5fCw3lxDEp4YW4c552blnRS2+9WAWTdt2ZuF6Rf/N30pDbH0adSP8vUwIplzRx3VjKNgcKZfIbkmxd1zrn3vKrg16JAKoYU47dlP8tlGuotSze6DIXB8PxDQ4zUuQ1oFLxntuCTU1xzOI3La3yagUnftgwXHTD++uRhu6rlVJXnquu+4ddmWHco4Ue/2n57k1fYYefoChRb6Ha4dYtUP3hbrZfpAejcLS19oEdFUDohrqU1crO5xLiu0R+N+DrAL75Pjsc0L0qXg9Jl38azkoWQv3onDLZu6ecxALiYh5uRlrSb8NG38YVOGRxVWyti6U1hfRXqbJYblOIcQRMQr62CYGiLX0lIlUQsKH9M21HNEKjIxysezX6BdkHVKEOC65B4cSapRknyHJ8qBvPOI19stJo/ETA19ukDzhPvNa0aeLbTC6BVbwukgGXNMDE3dEQB4/6w/1xcY+J2tRoUIb2AdW+b7xOEgMrBgOStg482Zk9vZZLjOPlzuZygmT1v/a/9RWGGLHP09e07o1KyufrLT8+7Gc4tj0VG8GH5pIztVSBw0m2BVvyuTm3W0fNScY5brV/TOosv7NM7a6Xj2bIv6WImAUFtqWw3oXVrZhUzO9ec55SW9STFP93x18AIXffnSiqhMiUpnjuc/nPqMEWHv6sc2nKDwUp5q3Xp94oZstg==
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 1B80D80005
+X-HE-Tag: 1797994377-653757
+X-HE-Meta: U2FsdGVkX19gcQTlWmP2gfXgXvaaqWM5yT9VmZkWKEkHNx+vjn8IVxIRqKdmTLh5EfBj5butp/8wUnSo+QOAhcr69mha9OVvAs7y5mopV6OGTn6ZSBDtYWISjF9rDOj+GgFP8pDT5JAwOEjgxR3u2Z7LCnhL5VMmM3TUCl6gQdsh2w7F8o28dtCx4ljpht2iC+7n3Py3GAGnJT8wJcjxMN7QbGFTrreaTBri5HBpWRfZICtuDs4H4Qk9xembws3nkCa9moWQ28kxthpHMOkiCtK7PHQt01iK0VtkzuEFZjAIznyMPNi7HNVptlwC254KIvyYmZhJki/HRCoRvnFDizy+boNS+oo0zlrSrBiVOMdJweSzTPETjF1RfLs2SlVMyIzuYGuZksB7IwHQuQIYDeNyUBJDn37ektjKztVquVA517bCntDCbM4HXUkNcihsxpMWpdzH+622/jy057+P/f8KJ7TnT3SexIn8xQBPz8HhZQ6RqjSgW1EBY3QmdzxX59qb1ReO0FESZDc0giJc6GSIidAkstStinmEXBrAjvBoM7H/LKsw2dw3q++I7xjOqx6JnVTs/5kVQz70b4LV1bJNJxUJjDz8hBjQ9cXR438zst/2afZZg79mpAr/x/I3+dUJkqGsS1nQJ/U/cjJFg0VXw9AQ/fQMM+6vpgxpFPMtAMgSKIPWIMrqCS+KMKo0s7miVWAMIyZci25Xoecxs61d1gxKBh441C8Gp8CpaY5nc1x3VBjvogTAd8JsuY5r+JbOOmt23U2Y0bCuLEXcXYtHs1ILrGGD2Fs527M31sC1MWfc8a5Xwayio163hQOT7d1/FX7ti9fU8/yuCB/XYhj8D1gsV7mqIgHuC0UvEI7lWxZwAWISTkV8UCEUPVr77xjq2WLxhAyjlW09m3lukvVaTeKF6xW2Guo7/oaqfSTVOQVOg11p8bYBzpytBc4+tVMC9BWgt4QUE/mfxTf
+ 38hIywOn
+ Rdtge7Z/konr2UrDNPsagCa1PQ+UCBhHkqwjTiwZUGj/vCA8PR6qbWjsAnL7zg18Ks9T3GXfZBfewa+ff+nQ75q4HkPgK5PgEms5E0/0kZDf7GcY4P2hvQbCjh1NhETDRnvKVIIg3ExFuUnD+s+Fgr8+MSsKY8nScLluiQkqH2yDjFIrdgH3ltUwp2LbjJOg6paZIjLlp9Rl2jAoUp+FUCU3l8+gQaDcINlTC+i3qyNMsfOMGwrCzP8/2LCrLvY+9jZzjqw/b0dueTLnXALSRvjT/jZVg3svj796KYMFhwFXYs0exRNrwLnQY0QWV5xdhK1G1dYkv2+RMWVEDHKyURqE6I2+Q1+Oxh/jOdUesMpgOUIouKJPcq1Pgt+N54grxuhReIV72dqJmMi8jzqfykIdaweE3rEayfpxbFC7WJ3sGB4qmsyfT16TKpXflwNRADUQxmqP/u1VuRkdjzjFmrsfSVaWxx0r7FImuLt6FmrLVZ5TI5XYrdmJCt7qUj/hB2EficfSCnDM5GMfYJtdN99NSDAzKKH8LaXga3K/boK1JYNT124MAPJjMKDNRdPi1elpwIdGrJSVFR4Vd8F/KLl+zZocaAHo4GbzWe6xIQrcreXWlcxX/mUCCgK+SX0n/geBujZ6rHHhkYql5zIz7fOYrN8rYQ6L290xGNLkSZljbYVxVneIj/xXORGBAMysBu16RjxxNiqxEBG/ZxYgsfJxDrGWDsxX1cj4s8xVFXdAwDgQ5WqpY+lZpCtGbJ+fjS44euEsTgiaxoy7T9wLJCaq1tPf3gtWin92oAIpBOCof9MZc2Ifr9F1714G+oZbOvBBh2zS6bs4IU9d0HHufvBcJ6iR5A6NmxkAOrHF7j2QFDzcJfaARR0jzUg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,70 +102,79 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] mm/swap: swap_device_disable() counter reorder can underflow
-  cgroup v1 memsw
+- [Low] mm/swap: unpaired READ_ONCE(si->flags) races with unmarked flag
+  writes
 --
 
-commit 45ad8b90987933a1589a40c6691449d9dd3ba0ce
+commit 2aa82c536b241e90f4b0b92104f0cc313333b7eb
 Author: Kairui Song <kasong@tencent.com>
 
-mm/swap: clean up and document swap device availability flag locking
+mm/swap: introduce swap device iteration helper
 
-This commit narrows lock scopes in swap_device_enable() and
-swap_device_disable(), removes the swapon parameter from
-add_to_avail_list(), and documents swap device flag locking in
-include/linux/swap.h.
+This commit adds for_each_swap_dev() and for_each_avail_swap_dev() helpers
+that iterate over swap descriptors under swap_lock using READ_ONCE(si->flag=
+s),
+and converts hibernation lookups, drain_mmlist(), and si_swapinfo() to use
+them.  It also moves the live-reference warning from __swap_type_to_info() =
+to
+__swap_entry_to_info().
 
 > diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index ad694890359c2..46f7eebfce2d7 100644
+> index 46f7eebfce2d7..f1eec98a8ad48 100644
 > --- a/mm/swapfile.c
 > +++ b/mm/swapfile.c
-
-[ ... ]
-
-> @@ -3182,12 +3187,14 @@ static int swap_device_disable(struct address_spa=
-ce *mapping,
->  	}
->  	vm_unacct_memory(si->pages);
+> @@ -106,6 +106,41 @@ static DEFINE_SPINLOCK(swap_avail_lock);
 > =20
-> +	/* Serialize with the WRITEOK check in isolate_lock_cluster(). */
->  	spin_lock(&si->lock);
->  	del_from_avail_list(si, true);
-> +	spin_unlock(&si->lock);
+>  struct swap_info_struct *swap_info[MAX_SWAPFILES];
+> =20
+> +static inline struct swap_info_struct *__swap_iter(int *i, unsigned long=
+ flag)
+> +{
+> +	int _i =3D *i;
 > +
->  	plist_del(&si->list, &swap_active_head);
-> -	atomic_long_sub(si->pages, &nr_swap_pages);
->  	total_swap_pages -=3D si->pages;
-> -	spin_unlock(&si->lock);
-> +	atomic_long_sub(si->pages, &nr_swap_pages);
+> +	lockdep_assert_held(&swap_lock);
+> +	while (_i < nr_swapfiles) {
+> +		struct swap_info_struct *si =3D __swap_type_to_info(_i++);
+> +
+> +		if (unlikely(!si))
+> +			continue;
+> +		if (flag && (READ_ONCE(si->flags) & flag) !=3D flag)
+> +			continue;
 
 [Severity: Low]
-Can reordering these two decrements underflow cgroup v1 root memsw usage
-during swapoff?
+Does adding READ_ONCE(si->flags) here (and in si_swapinfo()) leave a data r=
+ace
+against concurrent unmarked writes to si->flags?
 
-Previously, nr_swap_pages was decremented before total_swap_pages, so
-mm/memcontrol-v1.c:mem_cgroup_usage() always observed
-total_swap_pages >=3D get_nr_swap_pages() during swapoff.  With the new
-order, a concurrent lockless reader can run between the two updates:
+After alloc_swap_info() publishes swap_info[type] with SWP_USED and drops
+swap_lock, swapon() updates si->flags outside swap_lock via plain
+read-modify-writes in claim_swapfile(), setup_swap_extents(), and
+SYSCALL_DEFINE2(swapon); destroy_swap_extents() also clears SWP_ACTIVATED.
 
-CPU0                            CPU1
-swap_device_disable()
-  total_swap_pages -=3D si->pages
-                                mem_cgroup_usage(root, true)
-                                  val =3D NR_FILE_PAGES + NR_ANON_MAPPED
-                                  val +=3D total_swap_pages -
-                                         get_nr_swap_pages()  <-- underflow
-  atomic_long_sub(si->pages,
-                  &nr_swap_pages)
+CPU0 (swapon)                     CPU1 (sysinfo / hibernation)
+alloc_swap_info()
+  lock(&swap_lock)
+  swap_info[type] =3D p
+  p->flags =3D SWP_USED
+  unlock(&swap_lock)
+claim_swapfile()
+  si->flags |=3D SWP_BLKDEV         lock(&swap_lock)
+                                  READ_ONCE(si->flags)  <-- data race
 
-When si->pages minus used swap exceeds NR_FILE_PAGES + NR_ANON_MAPPED,
-the unsigned long val wraps to near ULONG_MAX, which spuriously signals
-all root memsw eventfd thresholds in __mem_cgroup_threshold().
+Marking only the readers with READ_ONCE() while leaving concurrent writers =
+as
+plain read-modify-writes still triggers KCSAN data-race warnings and risks
+store tearing.
 
-Keeping atomic_long_sub(si->pages, &nr_swap_pages) before
-total_swap_pages -=3D si->pages preserves the previous invariant.
+In addition, alloc_swap_info() reads swap_info[type]->flags without
+READ_ONCE() under swap_lock while a concurrent swapon() can perform those
+setup writes before acquiring swapon_mutex.
+
+Should the concurrent setup and teardown writes to si->flags use WRITE_ONCE=
+()
+(or hold swap_lock), and alloc_swap_info() use READ_ONCE()?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222102026.16f3=
-84397572-1-lianux.mm@gmail.com?part=3D4
+84397572-1-lianux.mm@gmail.com?part=3D5
 
