@@ -1,126 +1,149 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E03F2606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 08:16:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6A3D8606A334
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 08:28:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouUIkTHY
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hco1fIAC
 Received: by kanga.kvack.org (Postfix)
-	id 6B0376B00EF; Wed, 23 Dec 2026 03:16:03 -0500 (EST)
+	id 82D306B00EF; Wed, 23 Dec 2026 03:28:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 661056B05B0; Wed, 23 Dec 2026 03:16:03 -0500 (EST)
+	id 7DD3A6B05B0; Wed, 23 Dec 2026 03:28:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 54F406B05B2; Wed, 23 Dec 2026 03:16:03 -0500 (EST)
+	id 6CEB66B05B2; Wed, 23 Dec 2026 03:28:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 2CCA26B00EF
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:16:03 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 12DF61A01AF
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 08:16:02 +0000 (UTC)
-X-FDA: 85574539764.23.7217581
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 6B6B81C0017
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 08:16:00 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ouUIkTHY;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798013760;
-	b=5QjWm/yic4HqiK6RJ6QwwZkDHsigWHt3yWydOWyia7Yf+qyuOduhHVbI6MCn/Z4wC3Dprk
-	Lkrrv9GpaNVrg1nAvL48iFOEtKWz2eugka0G6ik2hVclwpLrP9z5oOkKpng3sgk2bCNHrZ
-	Pxwyp9zYO1ZCzBMbMzLPfi/3qC+ripI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798013760;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id F3CD16B00EF
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:28:49 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id EECFCC198F
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 08:28:48 +0000 (UTC)
+X-FDA: 85574571936.03.8E19C4F
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 8337C180004
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 08:28:45 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=hco1fIAC;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf06.hostedemail.com: domain of nphamcs@gmail.com designates 209.85.128.51 as permitted sender) smtp.mailfrom=nphamcs@gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1798014526;
+	b=Cw852XzlpsHABsrn/mKGJbYo75yn+om7iWyOcNd64YeXwh0DxKu0CmATN7cWtbjKz3mEjd
+	j+LJXMOfgytaK5A6klkff/2aVX8E4j6t026RTssb06DCL9HUhvOWkpp9rNIHTLKfwOzGlh
+	/MkssIRGZ0lFH6m+BjsKihyL0ZdlRoI=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1798014526;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=/RT8KL7MOnhmlY2Stn/jWNCAMfqLGg4Mb2im9qtt/9A=;
-	b=ZD2NiNvsC5eIn04zQ3jO4fWTcxZv4ECDkH5+KjQZ6RyhakDLAL61qnKk04qc8ej5U1yGDa
-	N6TZ9N3XXY9UHWRjEOXuOayiVq/mGoaKLs9GPxKJ1VT1TKjTMSJo2PwE/BFeK5p/0lgvav
-	tx6MrWi907G728gv+/3UFKo6XVY9dgc=
-ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ouUIkTHY;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C496841356;
-	Wed, 23 Dec 2026 08:15:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A5FB1F000D9;
-	Wed, 23 Dec 2026 08:15:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798013758;
-	bh=/RT8KL7MOnhmlY2Stn/jWNCAMfqLGg4Mb2im9qtt/9A=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=ouUIkTHY9ofdUR8B0dWXsX/ztagfjnvsXveWjiL12LtbcIzuhDXe/zuDE9RjM6SyD
-	 UvEZMwiHEcdUaqQ4M5R8G2Y8PtojzU6MZ+T9+RWlsVcZFhQ8c1HSAwqqxu+08F1aln
-	 NzvmKCNfFhMnAyoRRoxHWkZsQ9hY4xRMU2J41FXGw27vcO2YT5NYI9SLXVQdJiedrF
-	 js4odVgO+K+pE/4FZ9BoZ8l4EIK1PxGE3Xl73wF95P2HBDZ9jaV8thE4pRmmMSRBKC
-	 zyH0y3614iF8IGYpqC5mZC4va7DDJP8gpdUz1M7r4rZpuSQuX0mA0YP3mnXh64plfs
-	 2+1YZTHiO1Mbw==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: sashiko-reviews@lists.linux.dev, Marc Zyngier <maz@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
-	media-ci@linuxtv.org
-Subject: Re: [PATCH v12 20/37] irqchip/gic-v3-its: Allocate shared tables
- using CoCo shared memory allocator
-In-Reply-To: <sashiko-outbox-274546@kernel.org>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-21-aneesh.kumar@kernel.org>
- <sashiko-outbox-274546@kernel.org>
-Date: Wed, 23 Dec 2026 13:45:45 +0530
-Message-ID: <yq5acxqsl8em.fsf@kernel.org>
+	bh=EkecIJPZYn4fAce/pnJUgKl5MZHJdff87twBWJBH+w8=;
+	b=lQ6oq5IHZ0QxcR2eaz3QGPO89ArafYgvuzbUKVPnwgHCT37D9spd0kjIdIEJmSKhRpPii1
+	yKUbZkGDnMtTpsEMaKO6L9qlPRVoXSsQ6WawSPVYzkWNRLHGm7K+lhrggp4mxpGDPw7dWh
+	0YMXhQPHD0D/EN5LjFNwpvn5JXwNFpA=
+ARC-Authentication-Results: i=2;
+	imf06.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=hco1fIAC;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf06.hostedemail.com: domain of nphamcs@gmail.com designates 209.85.128.51 as permitted sender) smtp.mailfrom=nphamcs@gmail.com
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so12830865e9.0
+        for <linux-mm@kvack.org>; Wed, 23 Dec 2026 00:28:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798014524; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jXTCo4L0Zj3u8C6TC8w2zHdsgiJkSthMXewZD2YKP+mSaTkHkYbSJNsnW35wVUx8Hc
+         O56C7oXlO3G3baETBfI77pwMWMIb/6mlrHa9ftXhb5P3vQUVPPdaHb5X0h4WOcC2NUm4
+         StbIZ1I8oqln8+wDPzuNkb0KfNoLBsvQ1mWbkGQOVPPS6lYPg7A1UqlKNbvAt7cNl/bn
+         VmijJb4XKZ5PW76MOut9COvLztjtuarhkEsJiq16qdUBTHbWapTiZB6hJUPLBVKS/lja
+         NGxYhCc/9Q2e6FTsIck+LsSleqmX8U286Wn0Qyx4VaOl8LbrzRnYkS189HN2QGixLz4f
+         dp+A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=EkecIJPZYn4fAce/pnJUgKl5MZHJdff87twBWJBH+w8=;
+        fh=wxQAIEXtBvf/3X3OJe6RVKIB0I5Eznbf4fg8UcBEkeY=;
+        b=Xh/UbMcmc92M4kLF0zDWzqDM8JlLA+g/M7JxIBCBc+Ej5rkmvlWOHb3UUYXEs61j4i
+         vAGrg5WMp3VnbYrlTOt3rAtlytIid5rqslUZyo3xAKjVXvOxGpgJH72yrBgaG67B/NOJ
+         67O9vO0KbWCirD6eOP1n8ek7SHuycYzF0whnUjgyjsw2PHuv4LKpXYLCoTpg43KCLx2k
+         L/am9rdjlE6RpVQeazvQVfacYLMAblCt3n3J6Klveo6XZqU1Z40lzL9rPjxMepu8p90n
+         p3RGPEGJTaGa3EDw0wLCXlCOGrLs4gLSNcB5AGuxCRqd6zs6Hqno4ukmmYmDNoNdHlvj
+         gC7g==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798014524; x=1798619324; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EkecIJPZYn4fAce/pnJUgKl5MZHJdff87twBWJBH+w8=;
+        b=hco1fIACG2LU21f0ryZ/gjildbXJmhfcGBb67s1p4qnb5mik/3kG0Tk75cBeZ95COM
+         FKxAcoXc4cOSppRsjPWUmHmRZmXxVQrDSNkRhRBg2H2ji3x0tJ+DyoivIVKl6LE7rbH0
+         wXbA3EtNjBbe67VxOHnopBC0Dfv+a6Lwrx04yCnakhfmtw/NVYcmGMsJxH1GCL3rChnJ
+         lTRj4X8eSVlyoaTSjrGB13Q+YSAcSzorwU2N+Cb6sgJhWkPRZPu2XMy+OCsG+fXf+Fc/
+         T5/yB7FyOlrwlkIdy24uKpMMycsmIYafPJx43Xg7xkhmE7/oe4rjrSSOhFzi1inohRjI
+         v8LA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798014524; x=1798619324;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EkecIJPZYn4fAce/pnJUgKl5MZHJdff87twBWJBH+w8=;
+        b=C6NSCkB1SUIcdrBqKhU7k80g7RTp/zUDDUVzDKoQ970aBiBqTiSues5xJaBlYACr7N
+         DKqjFnEb30Finf3rBuzBnBbtMOqXdoexXgQBnlIsprTxEYUU6Omsd0k8gqDHekKCU747
+         UHOzsXaAfOBWT9kIYvd9hY5xdLhcWrjz12s3Cn2Ht75XpYGaLUWA3sTpewHiWhjV8vaZ
+         z9YX2DU42Pt722KBFQnzzgBkvvIC6+uxMcWqz7AcI3WjeUGgIix01aePBk4G+YYDnBEZ
+         v4NrDlDgHE2m4NPUZNmajp2x5BZyve0L7sxm4fFHdQG9NxjgmQpMiRIzLxEQPEcgtW23
+         Z+Gw==
+X-Forwarded-Encrypted: i=1; AL+hErHCTHyKHuTvu88zyEIx70/7Fwa6hCkczPakPnlaI29LtvM6whgG+10end+ucj8jbS9jiSlysS3j/w==@kvack.org
+X-Gm-Message-State: AB4q+uEkzTPsISb5zylGu/iMB3LEJZAOE/VosnNNJ+bXys5UT6w7KakT
+	t5CrCqZdh6uz/ef7/l7+4g4r7pvSCG3ampFS0TIyaSpGG55ULXo0gG0V1W0jFXgX/kqYQZIUy1Q
+	QqT5ID2TLCI4uIftdmCaIfvOXl8N/hIo=
+X-Gm-Gg: AZFdTZdMldozU6jmXG/8GHHhrPuvV+PAOgJ3H4ahfm9EPpwM8W48T+qRRlXsBGWi+BO
+	VtD7atON141f4TKYQ+dnsYnqEskfDuhqFut9N9NhLQzUP2Cn/5w9LNL8gbpz2YndMMO2hFiPPjR
+	qVIMtp2lSCzdcv5Qax1A6suwEFjNLFaWTZM/7HqyusPe1VYhbaCIgxh2+kEnRMQSSF3aCW+Yqpa
+	fyWuuq7mimemDwYLJ5wrQz/X1XWvVhAlAHQjs+SaY4JP6tfkdVZdE3akEijRtjmKknJOVgUycPk
+	rMHXuTm+NrM7gKAKBqjhH6fdTLLk6zXM4a1fPIlzio4dCUySRqW1MtYsClZJiXjKeOiyw81rr57
+	Ms+7RgM4fBpU/4m53booB7wlSC2PI55KSXiGr3S+53aafhmCAbiOi6pcA1MAbz281Ojg2XFqWTN
+	3pSZ9E0NpkI5CFl/x9I6Gin1qKBrNtKOfj6g89xoqT6DRpKByhCxtDGnHrmThdeNf+wwrkhtPeM
+	t/o
+X-Received: by 2002:a05:600c:3e11:b0:4bd:c5d1:e11f with SMTP id
+ 5b1f17b1804b1-4bdcf8ed148mr87400045e9.34.1798014524391; Wed, 23 Dec 2026
+ 00:28:44 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Rspamd-Server: rspam02
+References: <20261217141511.3973653-1-usama.arif@linux.dev>
+ <CAO9r8zOE0BgzA049Rq+QQibvxmyrhaRPqbd6U+1Ae4W2hH-uHw@mail.gmail.com>
+ <e897bb93-3cdd-44a3-b4b5-a9be122b47e0@linux.dev> <CAO9r8zMa_GvsSAN=3_4RNt_FAnDLAbmYiAEkmf-Z2FnNj-XwCQ@mail.gmail.com>
+ <e5cf78c9-35df-431a-82e4-bc06340d153e@linux.dev> <CAO9r8zP6ibRdzndW5HFm+i48Jekskh8rcQ1aDMG+J9bqQXTNRw@mail.gmail.com>
+ <347652fc-1c80-46a3-b9b3-06e98a2bd865@linux.dev> <CAMgjq7CBsA5U7tvnpNHwa+FAjiDTQY7mtuigACsgdKW9wPzoag@mail.gmail.com>
+In-Reply-To: <CAMgjq7CBsA5U7tvnpNHwa+FAjiDTQY7mtuigACsgdKW9wPzoag@mail.gmail.com>
+From: Nhat Pham <nphamcs@gmail.com>
+Date: Wed, 23 Dec 2026 15:28:32 +0700
+X-Gm-Features: Aa3M54rXYyzOFrG9xdeZY882G8olSBq5Pfc5uzXljxC7DxRvD6q-2cvJnypIeYQ
+Message-ID: <CAKEwX=PhUvwHYv0_Zhy5GWoSgPmKK7cHgTGbYsvHKQFV6NGw7Q@mail.gmail.com>
+Subject: Re: [PATCH v3] mm, swap: prefer nonfull clusters when zswap is enabled
+To: Kairui Song <ryncsn@gmail.com>
+Cc: Usama Arif <usama.arif@linux.dev>, Yosry Ahmed <yosry@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, chrisl@kernel.org, shikemeng@huaweicloud.com, 
+	baoquan.he@linux.dev, baohua@kernel.org, youngjun.park@lge.com, alex@ghiti.fr, 
+	hannes@cmpxchg.org, chengming.zhou@linux.dev, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Queue-Id: 8337C180004
+X-Stat-Signature: 9czkfcjbcksxo18a77szypuf3n3bmkjm
 X-Rspam-User:
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: 6o7wt6q6m7o1whi533u4ffbtuonggwe1
-X-Rspamd-Queue-Id: 6B6B81C0017
-X-HE-Tag: 1798013760-684740
-X-HE-Meta: U2FsdGVkX19OxZp+1lFHXyxUqyVn3Nu8QolSBpzdxhPK2E3peweyYwcEZnqOURqoyRcHxOW6JK+wSDUtNyU/iW3dUkoeCq+kPjro4K9L/rnoiLhZagUFieo+jEoq41mSabdeRdYGFYa8DYlQUZ01sC7WWRRtN5/l4W/eUqHplE7ceJhd2soqEMnLCLWeE8mMQXxGX+ioZMeyGRPGpXCp2Cs2c4sQ8jW0pjkHQ5sIWOuoanClTEVQJT/ElXEp8SgDE29Nw0GDYPtTxyYhHsX9MvxeXVgN4VAs2peNHPCBhCBE0gozFRdOuEANuu4IGjjzUDFeyPGxkJLzkoTOmmukc24o6lz7k6moEad8/qSv3WLGZ0Hs4OpPybQRsPXqxcy7YavUHzvp2pDaL83c/kVaoX+NvkCPobGk72RYDCprVSagMNm8qAbssT5Gf4pwgg9XeaAYaokahIVlexgTJCkbCzrX8ZMhKvqE2YD4+rxhqSgddqYFM78JFbjFCiJI4b1qPBSb3T4Z/xSSPwPRyMS66AWnDMleDzyKvrgZMw7fi90dDGR1hBfZv3wx4Ous8PY1JASubVuRrOnZRykixJQK+lqh6+DcuKPx/kQJl0cxWiCYh4Iv1cPOuarlyil5k2lbVztn6ie3H3P2S9jk0hd383AWJlHzsosCwdiXxIFMXgIehGXbdxRd1n3pT6QYsZbdQGE8qQFEtYCG00nm4PwXh3JeclKeTa0ga5xuF/pyf5kTysFudKDKVK7iUkENpATfgKsUZEjMSqEx17q4zVEdv4CK9BzZBQeCwIpIa79KYDMcdIVlEq+b3OVxC4ksgEiltARVgvWlbRlLyIkZsdhYywa4qcpksr1BdUPzCGrfVB9VMtR+RJphwZWKaWioyTkj7jfSrHl5BUxoSSaL7GvRACAnfrWF7I/+FriQeB5x8i8NYotciQeLGVLegspWgTWUcI14AC7f1em2N2Pplgq
- qIg4hJLp
- wU1KJKzytFICZziMoXa8nkQ92qvk0Hh7/is+DtwReVVoJLB24OXTX1anFfBGUPs3LrVybJBCjlYcZoU32G1ImOpCZr9eZxYNFgqp6LY22hGGaX4du1wR1q602T46wEIgC/IjNMNfvmJHZLM76DVQYmYNTLtpLUwbv98H2cfDGzCzctjWFnT6F1bjOppMYcuOKMtgD4+EDxefhaEqma/VEvRlNOtehglFrlPiBb0ey4CmrxUa7tjBmrETU3SID/sVZW/h9a54du/L367Ud3UY1ia8TmNl+gl+Mtf1Pqg8CRUKIwGFN8tww1AIZzHQdsZpQpTNr8i3eEBKkogC4SDLLPl/zEGxPV4ogPwCHiHA2QVhkBhUypN/sSiM01gaBuqIUsOHOze2HSM53x975bDkWq/YH3749YsAq8euxcPniLCCx1utzEF1iMj8QS2sMUdt5WFlE+s8aMhG5lPfjG/LW2qPETw==
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1798014525-182251
+X-HE-Meta: U2FsdGVkX1/AcVyFgdZU1VoY62IgZ9dgxWrllSl60/ZZ/rLqfqvz1qjhwoVhJ3s3jZJVStcJL7NZafPYq/OjML6pSfsqYaUpBDB6/v6yNbsZiC3mTsH75jfRIlLCwufVe2YO1MdHlTeKkM92vx+OU3iP2P3d8bWMinlHOLame20lKrNbr3TDyY1AuRL2DLvOZayc7h6lHhWPCugYQ/Bh5/42dPyhNZJU9J+TZosdIoXa86NFOhg6IhCpi5vASKeRyvrW0hCHdcW4SpUVVlVi4V1c34+2/CBKjA/to1EMYuvzi07agXKKk6V/Qv1PhUj54AQxhs3Jagei8mLKwdNAuOq7Bze4LNEbzyVWyoiDNlT1eVzFN+WHRmI8H80IHTjOYvk28yR+32TdlAbYtRDSt7ijp4R34XiJP+SGS0k8ReQ3nrRl8HXH3nu7OqtvY0lK15bHFFwLMuRT/ngprUqyR20sXlMWYa6/2klajEVTl5XzMs0KfbZlHu3gP4HwlVnKocFdYU07QKG+RTU7okezyXMOH/5u2yMwhxSjUYTiN9ExXWghDfGRtt6BzVyzm5bNB8CMvN5djBMM1QBYS/86kPCvPEfxXPq+nSNLUTO5brUbRmqQnpMTK+Un4dBH52M2sGAzHcmQ9AmZkThInjYzajcj0ih0PV3BRXvB9/dJhI+xNDRmLP3FAtVchV94pqojtA0XfzovqfRTcNKJsLKcVEAxzEzMCz288gBfJFiJhJK9eLuDoKLY0JJJvPvzN7YfwlOTnYqWb1HUS2VlVzEMfr6IdgfGKsE+RHDUZOPu8wRrhzSPEzpuoFXjFVUkr2esBUY6cqyKBhBsc5LWwE/I4VWlCnOmCfJfV5mtwnOAsC/JYKofoj2rXtWbg4kLDruV7EGak4a09tiDoPX9Q0L7ughRbrQWo0TVNaWJMFcZMGK+asiCuK66HtBkUcRubzB/BI+sy+NVxCqDmu+CBSW
+ fQtjsVoA
+ x+FS6BUQHjl4OtKq4DX1k6HrDR0Kc9xrsbF134P9QzihCy4KnqcGV/Az7unvst6BofxWvrUrbG+HbOZvhVRKxDEAylVxxSvoWj2j3LZCpXc/cWtQwnkYrVcUeZlnMOP+WhmLUSKKMFKKVQHPKJfc/Gxho1k8uLH9GhUrEz478Th3Byxn3dzWuezLryTIQCUUtTggqoXTGGCDx8Ptb6cjSslibVpBpZDCGEpTEKF0jPn3Sk1SQYxnLTvojEI1J4ZKFrcjiGmrxG/66NKm0kEQSSe85uQvi+xJB2RH9c9jBL1LOss/FPNRF3Ey9pkX7OQECfY6BtRiQh0+H3JWpqnngsLwXxkWbCTTj2galw5xjYjkIcaacA6fDzoTEZq4imhSDAFBZsNX33gJsQaTwp5iw8zibvEpUqJcr6VY//cg1DockiYjvA8xAC4dn1g2/83CCswPmymKB2X42CHynfSrj34PPc8M4uagfKyCKo4k6zP2SApyQ5zEwDgkEMLGeJ7HYWhOojUvjeBqE0iQSgilRwwG2Ss1drwZbE5Pi/5FoNcS6y/1OZ2FNOLD0M/pIyfLUM9gqpQOkYTpPo+HSUXmjifEdX/EU8Jp8ZjoxFWOEd0Ctpp1ciRsnTXowaeeUmokYnRK6fI9hCSCB4VI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,71 +152,131 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-sashiko-bot@kernel.org writes:
+On Wed, Dec 23, 2026 at 1:07=E2=80=AFAM Kairui Song <ryncsn@gmail.com> wrot=
+e:
+>
+> On Wed, Dec 23, 2026 at 1:49=E2=80=AFAM Usama Arif <usama.arif@linux.dev>=
+ wrote:
+> > On 18/12/2026 07:56, Yosry Ahmed wrote:
+> > >>>>> zswap_pool_reached_full is transient, unlike the rest of the item=
+s we
+> > >>>>> check here. It could be a sign that zswap is heavily used, and ev=
+en if
+> > >>>>> it goes below the limit it may hit it again soon, but it's all ve=
+ry
+> > >>>>> hand wavy tbh.
+> > >>>>>
+> > >>>>
+> > >>>> It's transient, but while it's set zswap_store() rejects every fol=
+io
+> > >>>> until usage drops to the accept threshold, so those folios go to t=
+he
+> > >>>> device at swapout, and shrink_worker writes back stored entries at=
+ the
+> > >>>> same time. The flag can stay set after usage drops, but only until=
+ the
+> > >>>> next store rechecks it. In a VM with the pool always full, a cgrou=
+p
+> > >>>> writing 192M to swap needed 244 write requests with free-first and
+> > >>>> 19,623 without this check. With a small pool that fills and drains=
+,
+> > >>>> the check removed a third to a half of the extra requests.
+> > >>>
+> > >>> But do we often hit the pool limit in practice? I wonder if we shou=
+ld
+> > >>> just only check the shrinker.
+> > >>>
+> > >>
+> > >> Not often: on a given day about 0.4% of our zswap hosts hit it. But
+> > >> the ones that do usually hit it thousands of times a day, across a m=
+ix
+> > >> of workloads, and about half of their device swap writes happen whil=
+e
+> > >> the pool is full. They run with the shrinker off, so a shrinker-only
+> > >> check would put those writes in nonfull clusters, which is what
+> > >> 2ec6ad932675 avoids. That's the 244 vs 19,623 write requests case fr=
+om
+> > >> my last mail, so I'd rather keep it, but I can drop it if you feel
+> > >> strongly.
+> > >
+> > > Yeah let's keep it if we have data to back it up. I thought you just
+> > > included that check for completeness.
+> > >
+> > >>>>> I am generally not a big fan of this heuristic, but IIUC this is =
+just
+> > >>>>> temporary until vswap lands, so it's probably fine, as long as we=
+ come
+> > >>>>> up with something reasonable and not too tailed for a specific
+> > >>>>> situation.
+> > >>>>
+> > >>>> Yes, it's meant to hold until vswap. Once that lands, we won't nee=
+d
+> > >>>> this.
+> > >>>>
+> > >>>> Until then, hosts that only use zswap regress memory usage as soon=
+ as
+> > >>>> they pick up 2ec6ad932675, for e.g. upgrading to 7.4 will result i=
+n
+> > >>>> increased memory usage of ~180M without this patch within 2 hours
+> > >>>> of running one of Meta's big workloads.
+> > >>>
+> > >>> I was gonna say let's revert 2ec6ad932675 instead, but apparently t=
+hat
+> > >>> fixes a regression from 9a42aed48421, so we'd need to revert both. =
+Not
+> > >>> sure how people would feel about that.
+> > >>
+> > >> Yes, as Alex said, reverting both wouldn't help zswap: before 9a42ae=
+d48421
+> > >> every device was free-first, which is what 2ec6ad932675 gives non-sy=
+nchronous
+> > >> devices now, and it would bring back the zram mTHP swapout fallbacks
+> > >> that 9a42aed48421 reduced. Reverting only 2ec6ad932675 brings back
+> > >> Alexandre's regression for disk swap. zswap needs nonfull-first for
+> > >> the folios it keeps, on a device that stays free-first for the ones =
+it
+> > >> writes.
+> > >
+> > > Yeah, it seems like we are stuck between a rock and a hard place, and
+> > > the heuristic is probably the easiest way out of it. So I am not
+> > > objecting to that.
+> > >
+> > > I am curious though, when did all of this start? The swap table
+> > > rework? Or were we always doing something similar and it's just that
+> > > new workloads started hitting that problem?
+> >
+> > The swap table rework. Before 6.18, swap_map and the swap cgroup array
+> > were allocated for the whole device at swapon, so slot placement
+> > didn't matter. Now the tables are per cluster and freed only when the
+> > cluster is empty, so spreading slots costs memory: a fully populated
+> > 256G swapfile needs 640M of tables, against 192M for the old arrays.
+> >
+> > 9a42aed48421 made allocation nonfull-first in the same release, so
+> > free-first and per-cluster tables didn't meet until 2ec6ad932675.
 
+Just to be clear, before swap table rework, it's *always bad*, i.e
+either way we're paying the full metadata cost, which is statically
+allocated.
 
- [ ... 142 lines skipped ... ] 
+After the swap table rework, we get to be smart with the allocation strateg=
+y :)
 
 >
->> @@ -2270,21 +2243,20 @@ static void gic_reset_prop_table(void *va)
->>  
->>  static struct page *its_allocate_prop_table(gfp_t gfp_flags)
->>  {
->> -	struct page *prop_page;
->> +	void *addr;
->>  
->> -	prop_page = its_alloc_pages(gfp_flags,
->> -				    get_order(LPI_PROPBASE_SZ));
->> -	if (!prop_page)
->> +	addr = its_alloc(gfp_flags, get_order(LPI_PROPBASE_SZ));
->> +	if (!addr)
->>  		return NULL;
->>  
->> -	gic_reset_prop_table(page_address(prop_page));
->> +	gic_reset_prop_table(addr);
->>  
->> -	return prop_page;
->> +	return virt_to_page(addr);
->>  }
+> Hmm so if we shrink the metadata down to ~1 byte per slot then we are
+> also good? I have a series for that (discussed about that many
+> times... plus the recent objcg_map) but considering the load of
+> ongoing works in swap I deferred that swap table shrinking series on
+> propose to avoid more conflict, and pushed on other parts first.
+
+Always good to reduce metadata overhead (to save it for something else
+*hint hint*).
+
 >
-> [Severity: Medium]
-> Should its_setup_lpi_prop_table() and its_cpu_memreserve_lpi() pass
-> cc_shared_alloc_size() to gic_reserve_range() instead of LPI_PROPBASE_SZ
-> and LPI_PENDBASE_SZ?
->
-> alloc_cc_shared_node() rounds up and shares a full sharing granule, which
-> can exceed the 64 KiB LPI table sizes.  Across kexec in an EFI CoCo guest,
-> the unreserved tail pages of those granules can be handed out as normal
-> private RAM while the granule remains shared with the untrusted host.
->
+> But anyway, having a smarter swap_prefer_free_cluster looks good to me
+> at the moment, we can always simplify it later.
 
-I can use page_size() here so the EFI reservation covers the full
-backing allocation, including any rounding by the shared-memory
-allocator.
+But yeah I agree. I think this patch is small, works out of the box,
+and is backportable. This will unblock real deployments.
 
-Marc, would you prefer this as a separate patch, or folded into the
-patch introducing shared allocations for these tables?
-
-
-modified    drivers/irqchip/irq-gic-v3-its.c
-@@ -2328,7 +2328,7 @@ static int __init its_setup_lpi_prop_table(void)
- 		gic_rdists->prop_table_pa = page_to_phys(page);
- 		gic_rdists->prop_table_va = page_address(page);
- 		WARN_ON(gic_reserve_range(gic_rdists->prop_table_pa,
--					  LPI_PROPBASE_SZ));
-+					 page_size(page)));
- 	}
- 
- 	pr_info("GICv3: using LPI property table @%pa\n",
-@@ -5471,7 +5471,8 @@ static int its_cpu_memreserve_lpi(unsigned int cpu)
- 		gic_data_rdist()->pend_page = NULL;
- 	} else {
- 		phys_addr_t paddr = page_to_phys(pend_page);
--		WARN_ON(gic_reserve_range(paddr, LPI_PENDBASE_SZ));
-+
-+		WARN_ON(gic_reserve_range(paddr, page_size(pend_page)));
- 	}
- 
- out:
-
+Let's just land this now? :)
 
