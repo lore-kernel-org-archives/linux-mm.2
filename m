@@ -1,119 +1,144 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 24E35606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 14:12:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C098D606A333
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 14:37:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qQA1UVkp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UatSgcpd
 Received: by kanga.kvack.org (Postfix)
-	id F092C6B00EF; Wed, 23 Dec 2026 09:12:09 -0500 (EST)
+	id B4BAB6B05B2; Wed, 23 Dec 2026 09:36:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EBA396B05B0; Wed, 23 Dec 2026 09:12:09 -0500 (EST)
+	id AFC576B05B4; Wed, 23 Dec 2026 09:36:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DD0C36B05B2; Wed, 23 Dec 2026 09:12:09 -0500 (EST)
+	id 9EAA06B05B5; Wed, 23 Dec 2026 09:36:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 725F26B00EF
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:12:09 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 5F8B6C07B6
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 14:12:07 +0000 (UTC)
-X-FDA: 85575437094.11.1CF7129
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 22B9D1C001E
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 14:12:04 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=qQA1UVkp;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf21.hostedemail.com: domain of chelsyratnawat2001@gmail.com designates 74.125.82.50 as permitted sender) smtp.mailfrom=chelsyratnawat2001@gmail.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798035125;
-	b=ubKs+qF1lX+ItKa79UppW9qVhR2F/T2BdN5ihQGm7W2KYsrEf/1TGzX27h4EB4jf3Xg66G
-	fbbKZExCDmO41BxHkJv6wlHWS9xzpP+BiggYpUkbLLnd4cs2QMWpRJm/RaiY+XBXLhAAdp
-	vhDCj4OsoRnSwaezuYV5n9WOVvtAo1Q=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798035125;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 7637B6B05B2
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:36:59 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 0246640749
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 14:36:58 +0000 (UTC)
+X-FDA: 85575499758.28.3C76CD5
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf01.hostedemail.com (Postfix) with ESMTP id E7C2F4000F
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 14:36:56 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UatSgcpd;
+	arc=pass ("kernel.org:s=arc20260519:i=1");
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf01.hostedemail.com: domain of devnull+daejun7.park.samsung.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+daejun7.park.samsung.com@kernel.org
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1798036617;
+	b=2LURGaAFxKDdQjrVym5cJcoXPXuhIsNoRHyzw5KjGsY/lxZh/l6Je23GjmW5DksA+qRBeL
+	6Aqy/oa28l5FDEG1WQEEga6TNk2V/5NsXI1wcrRnf7un6EvVFJmfU8nfwcLKsQblRyHpZ1
+	zXXL9txQv4z0Mka8SDtlRgtfkCBT0uE=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1798036617;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=m1H6RwTr+M5KCkogxrY998AouFobwKPkp+evmyvE+Vo=;
-	b=LiDO0WiVqS+ODJB9Lejg6rvYo1nDmywrp7R6zqNbCxKA+QvBILbrw9hvkEibpmUk1bINSj
-	NzvEnJ6ED9IwXrrMGvFHMZkZ23I3NR7Oj05PKqIdB/aOvOION8SkLfWnBYU7JnSIpDNEog
-	sGZdxY1pOeR/8JL6vJMRZtO5aE0cUks=
-ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=qQA1UVkp;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf21.hostedemail.com: domain of chelsyratnawat2001@gmail.com designates 74.125.82.50 as permitted sender) smtp.mailfrom=chelsyratnawat2001@gmail.com
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so1355679c88.0
-        for <linux-mm@kvack.org>; Wed, 23 Dec 2026 06:12:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798035124; x=1798639924; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=m1H6RwTr+M5KCkogxrY998AouFobwKPkp+evmyvE+Vo=;
-        b=qQA1UVkpWBnv0tO1fznv/bjqMdN8jYcbqz0C2b7F3sLKrLe4mV+wujhPd74BZ/skdh
-         oyGK+GAA81t7E5Vn/TAW7HZPq65ZbhEvUi/NYjfGeX8rvDDqnB+DawINKZiaYXOltnif
-         mSCSmqgfswyhUc7UDpCLOBFagX4RMowyzocI2LKjgQ3p8EC8YKKiqwPNK1q8aiLcFDiV
-         8xlUf9EpgxGNg+p7UISgWgx6+0P1cw10T0f/rJZDIHck9LEmLVfymwphFDrcg1weZTzi
-         5gf4HoUG6bIWfAZ7vb4QpYibsRrVBkJ8AtWcYh7wIrY6Df/SKE1/ZVNfWs1XGkwwpv0+
-         ipiw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798035124; x=1798639924;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m1H6RwTr+M5KCkogxrY998AouFobwKPkp+evmyvE+Vo=;
-        b=X46ultbBtl1AOn7xXeBcPCEe60mE+Uu1TpipS1FeSBPk6GDUL0BjnIpgYk3ynMqeZp
-         ilhehItml5A8wjF0mhl9r4qSu7mbJsfUuYTsAtu5Az66r1nPFG7WRfnf3osPMQsBHxSf
-         DkDRDLDIselXn6FAsINoon9evtasP7DaWreB3eh/T4wYHHUronksn13XkFs2uyPTl9s6
-         Rn0RNjqjNyGasz24q0W4ndSa82g4HY77yazj28XJ6hSb1V/JzpDQr0bXSCaWuKZvtdF9
-         5fvRaWLuvSJ5QYLTZsVPKInHj0i3YqK4Y5URRVWufcEyDOR8GCS41gdz6Rn1+lHS4LOT
-         cTRg==
-X-Gm-Message-State: AB4q+uFUVewqDSyF5+h1PjM8Kzeg7YaeBKBpCwKgcVzHkJbd4NehdIqN
-	kpC5d3qtO1++bFRsEowBKiXjKDhWAa4LMcLvnTw8NHVHEdMxtCArww48
-X-Gm-Gg: AZFdTZd6WxbqUmQygxc/Q1C0ZJGA2fWoTkVN7XSTFIXoUgcT93WJOzj91apn5MQYhp+
-	Qc2yQZfSQs4eHZMfnEffgk+ETzZwwJZhXm2bFvWFKeHy/Pd2TbbiLt4UO96wxPb1voLJh554wqU
-	vdmSaQ6HOOXKHB5h7/DL2RuDKZW6ZOI+PUkMjGwQcBdrNWczCD1/2KYnwoFU8IfXwwpqPXpDw5O
-	ePJ3I7z5oqvPMgs8FLcHZVEfev+EcrVXTpg2+OTdtMSVkZQWwlJPv4TTN4iHUAjaQP+5WTrA5+a
-	OFBshIqrj4dZceRBKvY0kPt39cIh7muy29o3jkQ43QamLiLhTJdHYEzEuvZpquExe/87+OtS2Gp
-	42r4+UiZbH8cUJxflm0XRQfZkkg8z7N6fKgHWaHJ0zUmIridddkTf4MYhT3fPzo7q9GC61cU10a
-	ldRe5rXsMy097G7q9U1/AbYrMOnaetEcFmrwj7VuwsrEwyQdpE5DPgNRB3s0fOb00U4V7yyy1V6
-	x+Eaa3v4lD6+lz82H7/CtfYyfwP0kGkU86IZvrLWNtsvzGDNbv5tHUREmEdOeZ5jn4T1K1Jgtmc
-	eZ9M+gmJ+GoN1IMvp363dfH/VJ9Il/Ulj4xPSu3ie+/2BALASb57NGQajTF2ZjzTEl1KZpkTIdU
-	Eft0irE46NatiVYnrtxGSRa2MtggFuYus+t1H
-X-Received: by 2002:a05:701b:4594:10b0:1a6:53cc:7454 with SMTP id a92af1059eb24-1c9b94dfe3cmr4747985c88.27.1798035123677;
-        Wed, 23 Dec 2026 06:12:03 -0800 (PST)
-Received: from ub-linux711.fyre.ibm.com ([170.225.223.17])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18dd03sm42829363c88.5.2026.12.23.06.12.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 06:12:03 -0800 (PST)
-From: Chelsy Ratnawat <chelsyratnawat2001@gmail.com>
-To: hughd@google.com,
-	baolin.wang@linux.alibaba.com,
-	akpm@linux-foundation.org
-Cc: linux-mm@kvack.org,
-	Chelsy Ratnawat <chelsyratnawat2001@gmail.com>
-Subject: [PATCH] mm/shmem: use seq_puts() for constant strings in shmem_show_options()
-Date: Wed, 23 Dec 2026 06:11:36 -0800
-Message-ID: <20261223141136.528110-1-chelsyratnawat2001@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=q+k/PS3dHW809iNXytvm2jxCwUQSJ3SV1Pv3UpoGgsc=;
+	b=sm6WNID4hnPPWcZJkrZrA9eyd9wE02aBQZRNRH0cLY3ZIg9Q2yRylRrmq6sDH1l8Txaa3l
+	YOhipMHCHlGHSK0OugZ1pnWnrW74vW1dj+aa0U6r4zzHuR1S5hD+meR1euopV9vhJyiF0A
+	Ieg/Xy1BDRp/LTq7LSy+ptZQYALkLFA=
+ARC-Authentication-Results: i=2;
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UatSgcpd;
+	arc=pass ("kernel.org:s=arc20260519:i=1");
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf01.hostedemail.com: domain of devnull+daejun7.park.samsung.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+daejun7.park.samsung.com@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 6DE6462082;
+	Wed, 23 Dec 2026 14:36:55 +0000 (UTC)
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798036615;
+	b=icTeihBAFIf/5BOG7KEweydEctYOEHlNIM2miOpFe1hQgmFvs48z7C0QfD7VEFf1CxQO
+	 O9Qs9ox6Kz9ui8OyD20L/CSlxRQeDjk5ST0yF5f5c+Uzc4WF2aNh/1InekCFysnXpQYCN
+	 eqaqZCO3+wnOK74de1EWQq5N3vLe1D2gVy3uVikIVECX8LW+W4xTU3+3ht+4ana5G0LgS
+	 R4qm04BhBq9Qu/ceA0m2T+s9XsR+NHnNuUk7bSX/ff68yHvZ8qLEiBL6nT6ZvBY6vsuhr
+	 Pe43C5tKDDhFmwS4sWaC2E34AoVnRo4mhseRf3qmvW/QeaVsWNZjOiq+NZa+pccGqOQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798036615;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=q+k/PS3dHW809iNXytvm2jxCwUQSJ3SV1Pv3UpoGgsc=;
+	b=xF6s9m7hyfS9Z0vyICQ/GnrSu3dhIQuYBDhhziulHcSnTAEkK63b1LRQvOrZCk6W65hp
+	 miz1978Gnxz7vgZTBKugvb8EgL+d2BDP5Z9bZjdyAoJk7Ai3GLO6ToKuZ6/HokyN8jtmK
+	 E+uundg8K0Alky5xP/GrDsALxKLhGPpk+tXdC2Dffb5fUhXPtckSTIFYGqFYXV37meBdS
+	 UxnU79xV/TvF16BqvGTUSopHH3w/NZgvse4t5vTsSudpfnAdYqEUP6adOP+nw68zbwETa
+	 Xy30ii/RavnYIOYb5kFwc7HocLMwgVBX7CHM148kURhb8dp88LZTUqnc4DDg6npbSPQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8BE131F000E7;
+	Wed, 23 Dec 2026 14:36:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798036615;
+	bh=q+k/PS3dHW809iNXytvm2jxCwUQSJ3SV1Pv3UpoGgsc=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=UatSgcpdpr2tKNf2QToDfHCDIUaF20wOe7mPH01X+RdOWwv/GRyql0SWScuOneyjN
+	 FJzY7h6JVooRMEcFRum9jG7Rx7pqY6BOkPNg3mv6GL87eKzFFTQeGwgmUfgWAyFLI6
+	 u1uYMsvDZnJ0k/04QeVTB04Wpp+fjhMyjPhNbbVBf3w4jiOQaSjzu1yJzSTqjTxQjr
+	 XtraLAMPnuvit5eO9JdfnvHaOMWOh/1rx9FovPqgYPfIj04KMKa58txZ6efhYm6q7+
+	 7+ogMnBbN7sao+Z6R9043lACz6eEEsM3U6qHicWOKSWTfBzEBYgbFOK0z5FrMXvvTM
+	 SpLQ7/hjKbTBQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DE17457006;
+	Wed, 23 Dec 2026 14:36:53 +0000 (UTC)
+From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
+Subject: [PATCH 0/2] mm: zswap: stop usage from growing far past
+ memory.zswap.max
+Date: Wed, 23 Dec 2026 23:36:53 +0900
+Message-Id: <20261223-zswap-max-recheck-v1-0-4303ee403756@samsung.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: tmzr9xe8iye9grgde4nmd9smbgzxciw4
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAIXcK2sC/x3MSwqAMAwA0atI1gZMKgpeRVzUGjWIH1rQonh3i
+ 8u3mHkgiFcJ0GQPeDk16L4lUJ6Bm+02CeqQDFxwRcwG73DZA1cb0YubxS1YjyX1RGxM5SB1h5d
+ R4/9su/f9ANY8d+djAAAA
+To: Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>, 
+ Nhat Pham <nphamcs@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
+ Tejun Heo <tj@kernel.org>, 
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: linux-mm@kvack.org, cgroups@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Shakeel Butt <shakeel.butt@linux.dev>, 
+ Joanne Koong <joannelkoong@gmail.com>, 
+ =?utf-8?q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>, 
+ Hao Jia <jiahao.kernel@gmail.com>, 
+ "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, pdaejun@gmail.com, 
+ Daejun Park <daejun7.park@samsung.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798036613; l=941;
+ i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
+ bh=mPjL1/tgvbwEgj1Por37tmyG+Bf3Gi4zQtjYJf8v0e4=;
+ b=mELspb4+ssdaPH3NWReLVSuDH3buLPPvCZiYQFU7gaGzq5uRFriaK1tFvO4ry9hsQBy9eIyl5
+ W/xIWVggy7lDcQ+qBWs9bAa605pcWPfsp+Q2Vvu/6AMt7NQaQyw37UD
+X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
+ pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
+X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
+ auth_id=1122
+X-Original-From: Daejun Park <daejun7.park@samsung.com>
+Reply-To: daejun7.park@samsung.com
+X-Stat-Signature: wpzg3n611x7fz1kmfbqq5g3kxan6rb5h
+X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 22B9D1C001E
+X-Rspamd-Queue-Id: E7C2F4000F
 X-Rspamd-Server: rspam07
-X-HE-Tag: 1798035124-550826
-X-HE-Meta: U2FsdGVkX19Ad4qPOFoxeUWp8q2SU/iKsxDpIHxPdeqEgbvIjb2FFXP9t60Qia391EBF6d3Ck0uUpsc1QLqwHisrHe1BgQr14ZUdvO3bQqsptnNzCzTuDPVKPXZHLB997TKbE+8cc4FGeGUzhz8TqwgRoocKxzFkrm8MNvWjt9xc6ykDNvlkpm8NSejx9aQO23/4YYgjmbaZih8+MNGmeXBdUbkA64Pt4YL5gwJt4va/GrZGCsAGpzKeFcWiTSrsZLVb/vxpgDXxEApYbr1XyuyuARMFkVvqn+8QmLcfkw63iwE4khg3n1WLyYE+7GGmrLyYy86duF71CQB4sEjO5wuIYeuw7JhcFaj+hspHNe43Muk9ue0hDu2xVV5jmWZGrPPNfJeGoUhhH7StF78RmcEWMAyr45xG1wT1QCUW2TWnz3Gqqy6QQyU6RI23aNPg2K77SoZ9anzoYE0DfNbn0JL1hwWW8tviPqi1DtUHWNZ0ZLt2NOQFDVEXgVgXfUU84r8PMaM+7n7w5A1mn/5wrTl/SUYNuaK6Fr11DXVvAHPBfOf/jakDtSd4wh6TwBxcfYPCP2zr4dh4ZVc+wWCf/VMHMJkB1WhXrun4qTcK0tQc+0tEq9+HtMrY5UFNoyM+oCruKFG9jWG/xA+kokXlwvfa/8cDY05A9DSithwaISN4vHAHHgafk4Im6ZOygbidNx1iO2s8Tj5t6hvrNuznzs47/q9CSGOKuJlGJ4GS/jSOe4mYMcS0WOY/F6X7gBx5rkVtkpWbKitXrDrSIhlRF+pvD+wsXYybrq6AtB9y05tiF2NNGXSWHFqFnlc8lDWe1Jjfdmf9So14trvd0GaJ2hQQ5/JCZxdwuXHGUqXJDtT05/9cVL2C4N2nMHbRXkC1qpuQVv2Fa73Z5si49pm9t/XLbshg/E5JPFC5a7v8sNr6htI7OcH+/L/dUplYKckTEncjUS1T1Xm2pVEMDqJ
- uDkuJFad
- xiFwRvuc57wr5hNUB4p4gLU8WRaIzhVDSr0Nqs8CE9mIAkI1Dd2sScv+IX6NfS7+Cxh3/h1UrDPbkw9LqK2eCk9o/h4/71WRSscifuSBtMArfuDHzAnBMfhOBuGAZcYKRnZyroA86sAhq3T1XirFFblwowwCq7LlhPJ5qhfKeQNNUsB09IDLysMu36ulvd3UL417AtV9+t8bj5FCO8OmFkFKp+1ZODEZSPIxRTkrMTAfezj3OYWKkqZ/fyFqDiDaeIYCgSoNmpdA8RPgVEWgo9NqLiLPBSzSm52wYxtBTr6csiWTydqdgT+Edx8fU69B0cIYCrDwZPeugbCz/Kg4OdOI7PT0g7X+0U6Ih9d+QR25sMoWKtZi4rnkBwl/PlFlMOxlQp3J8/loJIxQpHEZoT4QUxtlJHs6eyk2fvMieIt8+LMezWCzcY488B+iwJkwuXsyuY6IpFo4DERVqASoQbsFo3M+6Tzeb9vkqrkVeXLQddMpxSCAj4OyBmC1pgdvDmt6cB9YHTuI1BDfRRMsaFbdvjL7l4Gx5djUpRsmufLGgGyA5yIPTnMPZNM4NFwStI61xdJdYPBgr8ovVUCtX/8ChgBbn3s9lOqAWd9Q37C4sbFrDbDkgo0M3gHvJ6j2Enov5KZI4ek2qKD0qDV9n/7SvU21A0tGzHigvjjZy+vM9gbA=
+X-HE-Tag: 1798036616-231655
+X-HE-Meta: U2FsdGVkX1+bEA8BtBsVqPxVmGJKpT3kREFGfRj+LTfDI3IfwFbVzZNkQ5vRX/gJer/w2tamIhpU6VVKinfMSGQ5Oan90LpaqD+OaGpicBiDjupOX9dmzAv1CG6F/2PIS9HUAiVdMeOe9PyvxL72jmJvkyafi9sBcJtEXCHCU2WYS+ZiIFp8Hbx7m2GraAUNI0qyN/U7Wd2K5ZoPPbV/e1CtVW9+1dwOF4QqkT99QjizVCFEyh9EJ2+Zl/GP7PBD9g4n/6f4kWLgPIja4AGR3s6RzXKwD95Ovt09pY8nZXOB18RmIz0+DUjzFODZYWaM8N6+owCYdr+zlq2NssQvEZgSb7t4Vs06DdPvCo5KBCtegbDqAtjp8+2/t5ynB13w0KsyjN6B5oJLXZq49dy5fImvvdUl/GSbXnUDI7owoZzIc+qBkzckGE+uTrHy1aKaHJYoh1xm6ZC/oA8QIsNKfcvKyfCBI+mjvyzwfMZ1WVBK8xs5MPEmXMFJ/aPDMcinKJhuctt4X/nh+xEQRwF1ZhlFw6o1TOykqEgBdToMkC78nNfT6DFhFVgEoeMvrWJfVTNhPMQUsE1VXQ6PmK2b1/Ns/KvRMF4PF/e7SeVJmoCly9KniD/eMHqR2xtwMIlkjSv2a1PxjFc3W/G7mMfyLrO4W0Ezjo3iDbCmFzTBZfbN+HA62cY1B/QinQlyb7AP0gUXEVoTeuG86GLsdeY+2/ShEl8gDrZ/B+soCdiEnezxS66muIfpSPjl8E9jVl4QWqzAlsUjKJKYAu90buzkL7LmCChoLpTsWqBFBQjXmYZlvpr2nl+CrtzpiXRYt6wGdGOhL1qDJkEUJ2rLSnQ5A9C5dmwsMhiibmmPxwiWUtgXDrZCQNARk7fgQMwLKQPY7ta5QGP/M+1qrymELk7A/oV7Ardt6aI7YyhqYcrUk8T2xiqXYzI9tGNge1ovzFgx4BiPBw50hcE2pFt1yuJ
+ Bof018o5
+ tlxblaZVeUeG5xhbs64CBh7q43r8fPk6SLDiN8VytHdUDz4fFOa0ui1F61pmhp6i+tJA7HQsGfCOrO3UdjbLJiYF7EbCNvuYiN90Tyo327NzImOoxSM9DBqssdbYAa2276Up0ARX1qevAgUf6GzEP8N4doMn8mzQdbVis4947md1BvaubLIWHoneb5ycrjbb5OsoO79kEh1mK0xnWMXdkqxEuspSEBGcoAwYWIBuyehLAS4ZgoQ3ZbuyiXjqQrXdOtiIfpxxyRwFs7a/BOGlrwkUDqk+MrraSd70snW/8HM2SqmfI87LR1BvsXjD4mqwd75dsHDHQK8/2SLRATlaUdF+jmkuyzDcxpAjTJbbS4s/FLKwGUpbTZptqIU/WCZHueIRW4BOBqgSsoxDJ9345BPvKuy/OmFFBByXV1mKGcEvph/dz/74lSryEm62AZylYRza6iNkRWvT8uqJ+HjEEpYWY3ShgYnGvh3VzgHYLkktEB9AZLLN/i153/vdCF9EC/J3+wmsGAbUgzhkBTUoXmEPTcdAwfphXqBk8rfmDem5127JqjFoVE71UoQIMvPry3qci0k3Yd8XvKG6KXE9p8qYSPJPeXJbjkzrsfL/Ippj8qQLP3vXP7JXaKSGpI1zMqiF2KsgNHWfy6pIk+Df2PthBOnfiQx9Vi+X91Tk6akgiu7Dtt+47WiS9aIDHsFdvkG3ZAuljbooqlV+s5eXbU29Cl60wCvKX0EdHL53b3qF7J01dq4bIPqERuQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -122,39 +147,30 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The ",noswap", ",usrquota" and ",grpquota" options are emitted with
-seq_printf() using constant strings that contain no format specifiers.
-Use seq_puts() instead, which avoids the format-string parsing and is
-the preferred helper for plain strings.
+Mostly with large folios, zswap usage can grow far past
+memory.zswap.max. Patch 1 fixes that and patch 2 adds a test.
 
-No functional change.
+In 220 runs of test_zswap per kernel, with the zswap shrinker off, the
+new test failed 219 times without patch 1 and passed 219 times with it.
+In the remaining run on each kernel, the program was OOM killed in
+test_no_invasive_cgroup_shrink, which puts the program itself under a
+memory.max of 2M.
 
-Signed-off-by: Chelsy Ratnawat <chelsyratnawat2001@gmail.com>
 ---
- mm/shmem.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Daejun Park (2):
+      mm: zswap: check memory.zswap.max again after writeback
+      selftests/cgroup: test memory.zswap.max with THP swapout
 
-diff --git a/mm/shmem.c b/mm/shmem.c
-index 3b5dc21b323c..c8a4f43bdb31 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -4945,12 +4945,12 @@ static int shmem_show_options(struct seq_file *seq, struct dentry *root)
- 	shmem_show_mpol(seq, mpol);
- 	mpol_put(mpol);
- 	if (sbinfo->noswap)
--		seq_printf(seq, ",noswap");
-+		seq_puts(seq, ",noswap");
- #ifdef CONFIG_TMPFS_QUOTA
- 	if (sb_has_quota_active(root->d_sb, USRQUOTA))
--		seq_printf(seq, ",usrquota");
-+		seq_puts(seq, ",usrquota");
- 	if (sb_has_quota_active(root->d_sb, GRPQUOTA))
--		seq_printf(seq, ",grpquota");
-+		seq_puts(seq, ",grpquota");
- 	if (sbinfo->qlimits.usrquota_bhardlimit)
- 		seq_printf(seq, ",usrquota_block_hardlimit=%lld",
- 			   sbinfo->qlimits.usrquota_bhardlimit);
+ mm/zswap.c                                  |   2 +-
+ tools/testing/selftests/cgroup/test_zswap.c | 134 ++++++++++++++++++++++++++++
+ 2 files changed, 135 insertions(+), 1 deletion(-)
+---
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+change-id: 20261223-zswap-max-recheck-7f41b112336c
+
+Best regards,
 -- 
-2.43.0
+Daejun Park <daejun7.park@samsung.com>
+
 
 
