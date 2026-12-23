@@ -1,95 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 973E9606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 09:03:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 70BE2606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 09:18:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=KyZ54s73
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QOEtRowE
 Received: by kanga.kvack.org (Postfix)
-	id 659666B05B4; Wed, 23 Dec 2026 04:03:16 -0500 (EST)
+	id 8291C6B00EF; Wed, 23 Dec 2026 04:18:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6098D6B05B6; Wed, 23 Dec 2026 04:03:16 -0500 (EST)
+	id 7DA4F6B05B0; Wed, 23 Dec 2026 04:18:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 51F0A6B05B7; Wed, 23 Dec 2026 04:03:16 -0500 (EST)
+	id 6F4DE6B05B2; Wed, 23 Dec 2026 04:18:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 2913E6B05B4
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 04:03:16 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 9105D121963
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:03:15 +0000 (UTC)
-X-FDA: 85574658750.17.6BFB8EB
-Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 63FA840016
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:03:13 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=KyZ54s73;
-	dmarc=pass (policy=quarantine) header.from=huawei.com;
-	spf=pass (imf04.hostedemail.com: domain of ruanjinjie@huawei.com designates 113.46.200.223 as permitted sender) smtp.mailfrom=ruanjinjie@huawei.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 4D91B6B00EF
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 04:18:18 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id C2FE9141950
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:18:17 +0000 (UTC)
+X-FDA: 85574696634.24.0DAB07C
+Received: from mta1.migadu.com (out-12.mta1.migadu.com [95.215.58.12])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 206FEA0003
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:18:13 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=QOEtRowE;
+	spf=pass (imf15.hostedemail.com: domain of qi.zheng@linux.dev designates 95.215.58.12 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798016593;
-	b=66Lvp4WYVf8ID0G8JPQg1GAoalbOUzQcnrU7mL2pj+BomdYpBNRqtYOTZfkqpQcfS4FNz6
-	XDFeF0NzwP2jGelKjxIUd9kr+Zo6XkDySBSYsiFSWaHVH1YBFV0ufYpfm+ui+annC1u5WG
-	nPYlKguEYBoqQN6RpVRuSc/DKMhBvro=
+	t=1798017496;
+	b=ohmvuzYUt/XLOljaTTD7i7US67AO9adOGFldFmB4gB8ZMGFLKk49GzNaMb09DCw9i/WuUC
+	OHFSGgdaGsndds7WVs+kPSHHkNIRh+ibcz2mfLo5F44dSLlHfK/rfnYilro1YWKHQ4D6gg
+	SLLo6lUwygbWswkrbNkdRWCi5lCsXtg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798016593;
+	s=arc-20220608; t=1798017496;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=PkPQ3s7v/iIDkkfqtkzW7CzBC3SyPpOcZFxyz6JOC6g=;
-	b=wS/tLu+tnHFJRzGTPStdU8wWeuNaVnHe69DwXVTvLGOxgqOBD/8Nk7DiJxPt4P47RmXKef
-	ctnwaDpeZB7nKGkLVWQLAM9ISMJUFv6LzBaiGldS64IZ9Dlx152mJAxf/FSNhMCYX4zZ4e
-	vMXT8k0KBpwpp9zgAJlm/YwLktbWxRs=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=qo4i4F/y0ooFk2Xsupji9L43WmSJgvHeHH92Joz4//o=;
+	b=A2OYU1BcN/hibe5GOBt/a9tbYEUapMAeq0a4wfZNw4EgLOfQMu/3nLRv9ObBPeKQHcbpUf
+	2nmtaA7poILeRDavpVhu161xukqlnFIspM6Dr6KdQ6an+U0aPQyfaCeEOaHHW79Ok/sVRK
+	8TEQ4SS7z8A+CXHGKwqtHnwrTKob/uU=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=KyZ54s73;
-	dmarc=pass (policy=quarantine) header.from=huawei.com;
-	spf=pass (imf04.hostedemail.com: domain of ruanjinjie@huawei.com designates 113.46.200.223 as permitted sender) smtp.mailfrom=ruanjinjie@huawei.com
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=PkPQ3s7v/iIDkkfqtkzW7CzBC3SyPpOcZFxyz6JOC6g=;
-	b=KyZ54s73ZyCFrYWQrOyqQpAQQ5LV+gMf+KLip3LCL81PBKxTga9GHDpeNbJIeOj6GwlhvPGFx
-	EpagM6aFvB/W009pXX2ILusgdphwhObcX2TthVjR2eVm/+9fWNpuYypX/OUgAjVmT+UNmF7YkHl
-	gC7Zv1Nwt4YLGO961BqyRno=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
-	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jvQw61qfrzmVCf;
-	Wed, 23 Dec 2026 17:01:26 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id D13004057A;
-	Wed, 23 Dec 2026 17:03:09 +0800 (CST)
-Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 23 Dec
- 2026 17:03:09 +0800
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-To: <akpm@linux-foundation.org>, <kasong@tencent.com>, <baohua@kernel.org>,
-	<qi.zheng@linux.dev>, <shakeel.butt@linux.dev>, <axelrasmussen@google.com>,
-	<baoquan.he@linux.dev>, <baolin.wang@linux.alibaba.com>,
-	<hannes@cmpxchg.org>, <mhocko@kernel.org>, <linux-mm@kvack.org>
-CC: <ruanjinjie@huawei.com>
-Subject: [PATCH -next] mm: name the recurring memcg reclaim decision helpers
-Date: Wed, 23 Dec 2026 17:03:25 +0800
-Message-ID: <20261223090325.2137720-1-ruanjinjie@huawei.com>
-X-Mailer: git-send-email 2.34.1
+	imf15.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=QOEtRowE;
+	spf=pass (imf15.hostedemail.com: domain of qi.zheng@linux.dev designates 95.215.58.12 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=jZAC3z+syiY02fMRivyLJ+T32PYy0S22AAjdRAkv0hU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798017488; v=1; x=1798622288;
+ b=QOEtRowEi5ACKdRrHYNgz1UikwL1rV1b/fQyjSOP23oIpX00iM6Rt7sM84fh/7SkSO5YJaIK
+ vr3mfnxngqMojPrPJa+CPay1T2jKRuKBdAhDK0EaOSHtVuzqBTdGKv0hWKAMitnwoSVE0tMUuvV
+ Fr07yruuGCQLtCf9YVVAocxE=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 2c1cf6bad23d29fa;
+	Wed, 23 Dec 2026 09:18:07 +0000
+X-Mizu-Trace-ID: 2c1cf6bad23d29fa
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <8630ba2b-0b0a-4f67-a653-a8866582ea25@linux.dev>
+Date: Wed, 23 Dec 2026 17:18:01 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- kwepemk200008.china.huawei.com (7.202.194.74)
-X-Rspamd-Server: rspam02
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH -next 2/2] mm: move multi-gen LRU implementation to
+ mm/lru_gen.c
+To: Jinjie Ruan <ruanjinjie@huawei.com>, akpm@linux-foundation.org,
+ hannes@cmpxchg.org, mhocko@kernel.org, shakeel.butt@linux.dev,
+ kasong@tencent.com, baohua@kernel.org, axelrasmussen@google.com,
+ baoquan.he@linux.dev, baolin.wang@linux.alibaba.com,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org
+References: <20261223085442.2106710-1-ruanjinjie@huawei.com>
+ <20261223085442.2106710-3-ruanjinjie@huawei.com>
+From: Qi Zheng <qi.zheng@linux.dev>
+In-Reply-To: <20261223085442.2106710-3-ruanjinjie@huawei.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Queue-Id: 206FEA0003
+X-Rspamd-Server: rspam03
+X-Stat-Signature: cy3otmu9hh5sphig8wr339rz41tuw8qk
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: hzapyrccpbykpp9oyaa8pm1pzgcg6s4t
-X-Rspamd-Queue-Id: 63FA840016
-X-HE-Tag: 1798016593-667851
-X-HE-Meta: U2FsdGVkX18WRdBNQCmCBJgCz7cPE1kczM/Mr/fBYHA/zyUVQiaf2RJnMJ4WVvR4ZZKWEgXPv2rQMhZ8ne8nwm+hTcvBPdIggTY6Kpv3n6DY5c++kZiG8oVGS+UOq8TDapzNGJq2jauCdnNhsw+xJKZWek6o4HtLtVxyvl3NC/KrEQzjjS5rEWvGBtt8wh3uq3+qBu9u4el37oA9G320/K6vcCEAxQ9tLzyUiU4KH10ZKvlOkgKoK2+42LLmxiNhJMXvnfzKrPUuLGSphxEUtQZCrvSZ8B0V0OAejiZt/UVq/ZkVhfZCoFBIrjmoTiyeJ2uUGj1+wXziS8wsW8g7N5vhV1wObGSyTT414F7oXwBxuTppHd8CtuQGXdF/+vC6/Q3hot1XYvH8+MCgiWN6NH91GPf2DI6oMwMrfXvZr/AP8Ltc1ZRdB7UVYUFTvwxgR7ang64NBbQKvUZgEW1Vc8sukCRAlXBgCk++RXfC9BHAPa+9gG/O0hE7kwj2/hjBlBiVYXCLzeQRa/1hrdkTymIS+9onGfrrWHMhKhQuB2Kc6K6cTPCsR36gBLnnGW8Jdav0ELLzVyFIsKzZI0zABYvfVtQUmDkJoVU7MsaW5rxrooKTnJf4Rkv95SP+3oy9/jubgyliWd9ouJXsnV+2TEGBZzsz5On+AG99GD8Ob4olr8zs6zDaiMUER5QaiNnaT2kNNqBGYrL4ll0rMcLI6wFnRHhcAzXRMBKPoAxvBykWxZcaQ/80/LMmc9yM/X23DYDDv9ePO2O+wktes5sSC54rFi2OAL1cdT04at/jEYIn93OKVHIzdcA6rrrOJmddxGd/jfnztf7dW4gh9fZmdiMAGLzGcfZ5vmHK5kMdNot8NIy1m/12b7/8gJmdaS3yE0AtGCLfYUF3jbXXF1OVYy5p9DTpFraxT+wxizBxJGhqnlYinTmHC/5Bfskv98CFbDYU7G/9l7jRi27/OrW
- rGMY4fbI
- U5g6n5rxfrTCOdZujJxy/PQHSv3iZYngyOcxZsCXvjirEFiiTWo+JJYze0VGLbz0G4QJGfEqRqQCwnAer0XEy4GoQSEEIcJAi0sllFHH/XZDjfrdtKnooyFz3sbwSzYQhFYEgdWjyFaKPUmiXWFZEhgZ/Iw8qF9e5ayLRfj5f7e6DRldNOOrjMOZfc7VOp9vHjMiar5GMMHM8KWOJfCRfWhk7nMnvjk1fuzWbD5TFsNv2K9J0LykhCKruo+/gfhIxeCeAIKcvauVsjJfjgBFNq4oifSol5dI4GHqRqB8s257f2JAjO6H5nc5kF4ZLP8wrVFrnVeNKOKBq+HaY4X0sDcimBZG7bWXXOrWG5+59ByzSQvwIu/LCltVDzM1OrJAIzeQnElmQbxDSk7I6MAjn7UJvCClbmJJtwcpy5UYZTA8339SqKVcZcTsQRvvLP/Owaorr
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1798017493-114922
+X-HE-Meta: U2FsdGVkX18mC/ZEjl9xVsJdQ6tOej0cuAPUicJNqejiQxZo41dilNLZ0mk4n1fvR8xfpZiZ5mM0sKbeHuGQ6PSS/MHxNDl0M9qCBdRoG5em5BTCvOcCIHGIEvSfN+n9LO8cUWXa/MxZKVRYtvvrCpQ9JmF8XmgInHEx4g3LS1QIuXSLoZ60pJ20HPVvXr4CbBI6Yqzlj96MkcCMFcaikY9aDOskohwm6cIHKHKRphYmYebgduR8yJ8iXEND9hjGBs3rJ40iDt4RgOVNYVXKNSaCUMJJxz1Mgro61FhAOteoT9VR7jQGN7+28xBHiFld2j2pkkxZcFjghDm3armrpA4eXDaL+rmtC6u85AKa/0UFcsf5wTfnyJg3w7NJfd2B73cbvAW4c0r9nLlBuN15Fv5JlPkungJnih49RMGPLzNM1mHJALYPwpUhXxs2pnqFHxTvQN3f2PVarnx1V0XLLYqyjMc5I76C89z3QykhmhQZj7S7ZkoHZT+mzcpQahwS/ZY5FNSHyXbAG5G3BHqKKwv4JRKAsiMBDzAB9qR/AheI076NUYb/2ra25Szjdo2IdWtyTl6HHpOkah9XAEY5xLdq3HVO0a0Fe5bpmqf0BDd4WOkYGAEWOzhlmiaVaPkhBGoZOKfbZlFf9qf/sP4VCFHhLIYDaPMn76DSmgvkeVLFI1Zqo/lhG27Psk+tokhgwzCsuEcWH01/N2uelSDuH/PwtqE8KpskQudprIk7RVLJwv4fYKV58h+/YtBAWLMGJ1Z/gY71HnD29n6LgUlF5FfdYUZMmH36VaFGSFZz0YeegoKV4cpjseRte1XbAZPeGvZbggB/Ywb4X1sBxAOSazpztvCjPMaN1p7a+hrCdSrGnTcUYXTfkAiy7mhm44UTVVBT9eAxvywxafy9xCQb3DSmJa2GdqmwKet4CA7FVtkcqFt6vJvYWnmkr325i1QCMfckkDtUUErMCXiKyZq
+ wtTpmkoy
+ cSOdi/Tvqc7zhUbp0os94nDqaj2tk5sKBqY+OJEnH7qUaHuaqjTmEqzYGjIflpLgYE03oVl8OX/exdLvm+WFR+caqZILwpFu8+qxTXxu9rrdLwHMpKCs44rwphicicXw2G4jljkCz15J/EzxyqCEF1dz3tQLxxoKM1IiXli+XM4sgrTYJbt79YoLKdj3p39A4JXRXPbrUwkE/HnUm1tkAsZt4dy61+VDWf5Rm13ZhiiDCvzx8jlw2tQAsB3FThdOyh7cdz5Gc6CBr3TADVqSQfx0uNnMLeSFHHDSzC0BFKsF0BygQA5xG/jkw+R+eC4B81h1R8YL8eaZUMd/cs/sStMcqcn5i/h59hloqHHlKxz0jMle8CzhWky74QkH7cJngOdF5BU+Iwo4RrxCwFhtSSYryIwOUHa7Q3qxq0vRWgeev4Ga7tsAeYzMSJKf37glh+B7NWIo2LF89Zgt3ezxDWxOLdGWi7td7+5xQYSEva+OLBoPidpoXW5LY+JV0Wk+YM7s7GqXPo7JgHkrtGcLqNcPj38gHsYXO/hE0
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,152 +97,30 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The reclaim code open-codes the same memcg vs global choices in
-several places: whether to read lruvec or node statistics, whether to
-use the memcg swap limit or the global swap pool, and whether to read
-per-memcg zone LRU sizes or zone state.
+Hi Jinjie,
 
-Pull these into named helpers declared in mm/vmscan.h
-(reclaim_lruvec_page_state(), reclaim_nr_swap_pages() and
-lruvec_zone_lru_size()) so the callers state the policy and the
-mem_cgroup_disabled()/memcg branches live in one place.
+On 12/23/26 4:54 PM, Jinjie Ruan wrote:
+> mm/vmscan.c has grown past 8500 lines, with roughly 3500 of those
+> lines being the entire multi-gen LRU (MGLRU) implementation wrapped
+> in a single #ifdef CONFIG_LRU_GEN block. This makes the classic
+> active/inactive LRU reclaim path harder to read and forces anyone
+> changing MGLRU to navigate a very large file.
+> 
+> Move the MGLRU implementation, along with the referenced-count
+> feedback helpers, into its own mm/lru_gen.c, built when
+> CONFIG_LRU_GEN is enabled.
+> 
+> No functional change intended: the code is moved verbatim apart from
+> removing the enclosing #ifdef and keeping the entry points called
+> from vmscan.c non-static.
+> 
 
-Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
----
- mm/vmscan.c | 50 ++++++++++++++------------------------------------
- mm/vmscan.h | 29 +++++++++++++++++++++++++++++
- 2 files changed, 43 insertions(+), 36 deletions(-)
+No objection to the change itself.
 
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index bd966d911f04..8b7d1ad687ae 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -272,17 +272,9 @@ static inline bool reclaimable_anon_is_low(struct mem_cgroup *memcg,
- 	if (!sc || (sc->gfp_mask & __GFP_IO))
- 		return false;
- 
--	if (memcg) {
--		struct lruvec *lruvec = mem_cgroup_lruvec(memcg, pgdat);
--
--		anon_pages = lruvec_page_state(lruvec, NR_INACTIVE_ANON) +
--			     lruvec_page_state(lruvec, NR_ACTIVE_ANON);
--		swapcache = lruvec_page_state(lruvec, NR_SWAPCACHE);
--	} else {
--		anon_pages = node_page_state(pgdat, NR_INACTIVE_ANON) +
--			     node_page_state(pgdat, NR_ACTIVE_ANON);
--		swapcache = node_page_state(pgdat, NR_SWAPCACHE);
--	}
-+	anon_pages = reclaim_lruvec_page_state(memcg, pgdat, NR_INACTIVE_ANON) +
-+		     reclaim_lruvec_page_state(memcg, pgdat, NR_ACTIVE_ANON);
-+	swapcache = reclaim_lruvec_page_state(memcg, pgdat, NR_SWAPCACHE);
- 
- 	return swapcache < (anon_pages >> 6);
- }
-@@ -298,24 +290,14 @@ static inline bool can_reclaim_anon_pages(struct mem_cgroup *memcg,
- 					  int nid,
- 					  struct scan_control *sc)
- {
--	if (memcg == NULL) {
--		/*
--		 * For non-memcg reclaim, is there space in any swap device?
--		 * And under GFP_NOIO, is there enough swapcached anon to make
--		 * scanning anon worthwhile?
--		 */
--		if (get_nr_swap_pages() > 0 &&
--		    !reclaimable_anon_is_low(memcg, nid, sc))
--			return true;
--	} else {
--		/*
--		 * Is the memcg below its swap limit, and under GFP_NOIO does
--		 * it have enough swapcached anon to make scanning worthwhile?
--		 */
--		if (mem_cgroup_get_nr_swap_pages(memcg) > 0 &&
--		    !reclaimable_anon_is_low(memcg, nid, sc))
--			return true;
--	}
-+	/*
-+	 * Is there space in any swap device (or, for memcg reclaim, below the
-+	 * memcg's swap limit), and under GFP_NOIO does it have enough
-+	 * swapcached anon to make scanning worthwhile?
-+	 */
-+	if (reclaim_nr_swap_pages(memcg) > 0 &&
-+	    !reclaimable_anon_is_low(memcg, nid, sc))
-+		return true;
- 
- 	/*
- 	 * The page can not be swapped.
-@@ -355,12 +337,8 @@ unsigned long lruvec_lru_size(struct lruvec *lruvec, enum lru_list lru, int zone
- 	int zid;
- 	struct zone *zone;
- 
--	for_each_managed_zone_pgdat(zone, lruvec_pgdat(lruvec), zid, zone_idx) {
--		if (!mem_cgroup_disabled())
--			size += mem_cgroup_get_zone_lru_size(lruvec, lru, zid);
--		else
--			size += zone_page_state(zone, NR_ZONE_LRU_BASE + lru);
--	}
-+	for_each_managed_zone_pgdat(zone, lruvec_pgdat(lruvec), zid, zone_idx)
-+		size += lruvec_zone_lru_size(lruvec, zone, lru, zid);
- 	return size;
- }
- 
-@@ -3218,7 +3196,7 @@ static int get_swappiness(struct lruvec *lruvec, struct scan_control *sc)
- 		return 0;
- 
- 	if (!can_demote(pgdat->node_id, sc, memcg) &&
--	    mem_cgroup_get_nr_swap_pages(memcg) < MIN_LRU_BATCH)
-+	    reclaim_nr_swap_pages(memcg) < MIN_LRU_BATCH)
- 		return 0;
- 
- 	return swappiness;
-diff --git a/mm/vmscan.h b/mm/vmscan.h
-index a2c7e5446f97..aa0ad2c9ebcd 100644
---- a/mm/vmscan.h
-+++ b/mm/vmscan.h
-@@ -3,6 +3,7 @@
- #define _MM_VMSCAN_H
- 
- #include <linux/gfp_types.h>
-+#include <linux/memcontrol.h>
- #include <linux/mm_inline.h>
- #include <linux/nodemask.h>
- #include <linux/swap.h>
-@@ -119,6 +120,34 @@ struct scan_control {
- 	struct reclaim_state reclaim_state;
- };
- 
-+/*
-+ * Named helpers for the recurring "is this a memcg reclaim or a global one"
-+ * decisions, so callers do not have to open-code the mem_cgroup_disabled()
-+ * and !memcg branches.
-+ */
-+static inline unsigned long reclaim_lruvec_page_state(const struct mem_cgroup *memcg,
-+		struct pglist_data *pgdat, enum node_stat_item item)
-+{
-+	if (memcg)
-+		return lruvec_page_state(mem_cgroup_lruvec(memcg, pgdat), item);
-+	return node_page_state(pgdat, item);
-+}
-+
-+static inline long reclaim_nr_swap_pages(const struct mem_cgroup *memcg)
-+{
-+	if (memcg)
-+		return mem_cgroup_get_nr_swap_pages(memcg);
-+	return get_nr_swap_pages();
-+}
-+
-+static inline unsigned long lruvec_zone_lru_size(const struct lruvec *lruvec,
-+		struct zone *zone, enum lru_list lru, int zone_idx)
-+{
-+	if (!mem_cgroup_disabled())
-+		return mem_cgroup_get_zone_lru_size(lruvec, lru, zone_idx);
-+	return zone_page_state(zone, NR_ZONE_LRU_BASE + lru);
-+}
-+
- #ifdef CONFIG_LRU_GEN
- /* Number of pages of @type in generation @seq below @max_zone */
- static inline unsigned long lruvec_gen_size(struct lru_gen_folio *lrugen,
--- 
-2.34.1
+But the `MEMORY MANAGEMENT - MGLRU (MULTI-GEN LRU)` entry in MAINTAINERS
+should also be updated.
+
+Thanks,
+Qi
 
 
