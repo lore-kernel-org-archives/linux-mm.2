@@ -1,88 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94570606A338
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 01:09:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 15847606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 01:13:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FU6HjYO2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2KjIjPU
 Received: by kanga.kvack.org (Postfix)
-	id AC6716B00EF; Tue, 22 Dec 2026 20:09:14 -0500 (EST)
+	id 1F6F96B05B2; Tue, 22 Dec 2026 20:13:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A76B56B05B0; Tue, 22 Dec 2026 20:09:14 -0500 (EST)
+	id 180CA6B05B3; Tue, 22 Dec 2026 20:13:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 965A66B05B2; Tue, 22 Dec 2026 20:09:14 -0500 (EST)
+	id 047F36B05B4; Tue, 22 Dec 2026 20:13:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 3BC936B00EF
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 20:09:14 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 9263DC052A
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 01:09:13 +0000 (UTC)
-X-FDA: 85573464186.11.59434F0
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 92FC16B05B2
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 20:13:21 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 056181404B7
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 01:13:20 +0000 (UTC)
+X-FDA: 85573474602.19.4CB8C6D
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 01C73180002
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 01:09:11 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FU6HjYO2;
+	by imf27.hostedemail.com (Postfix) with ESMTP id 64EFE4000C
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 01:13:19 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j2KjIjPU;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
+	spf=pass (imf27.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797988152;
-	b=K7Ec9P9Ge/fv9vQROj06SgFyjjFkD0n3zii8fULbZU2N/7g3+/K1/LmpLunB6NzEm/1a06
-	45QhLjwNGO24g5sneFCinQSl3Czwe9uECPpmgvqU7hgcLHp+KNN4zwx/DE3WVFYaQSuWjH
-	c06MCa9gjeNCJ5bqPAcCxO2I6KzdskY=
+	t=1797988399;
+	b=1YpJIxnoGdpo+VYKyI95ddOUkl/OXMWvw5wtN2YBh+JP3n7y4+2iJUHZ15qW4NFtIF3P/g
+	2pwFPAUDUSsVdB8ubCNAFTBEfBf8RY6/zUgJ2U7Mq/7AzEuPTkotv/s1dbFkvfLERVmY5j
+	MtLSKVdwI8WRbKFnAwSM2trDXgD0taU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797988152;
+	s=arc-20220608; t=1797988399;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bvXQvAxcgIeambxbYvzxfrRC2qwgDx9BAS7yZVCXGw4=;
-	b=pjDv0tTPTM+ovS2WEkgiefjcYL1HLmybA4F99sG7jZl/a55iKa9TCgnFaBaa3UHJMQ90A4
-	vV6aqZ19K/WfJ9ueiDNNkP6UFFUnHqsimDBq6wVw4SjDBcDbCaxrs9GB9w2M3Q/f3EpT77
-	yEkaCu57aI+m/x4v6tEWASDsJi9lTWk=
+	bh=fm/4dDkCutokZWz0KoYJCo5+GXsxiKSuckT7g2rau4c=;
+	b=qO9tzvm1rNqV6i/i6xomNTUweswxO0jlFiD/dgj8L1WHnA+hHyKPQdZ+oS9vQOn9ebiiRF
+	zpxBJaUM4akImkS4SAJqgXzzIrwIM4A6tsfp6/ohov7OlXfw93b0pIFfFKA8nHEGuhhBUd
+	m5Yl/NBsxNZwh67Psejbj2RWDSk/6ew=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FU6HjYO2;
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j2KjIjPU;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
+	spf=pass (imf27.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 21C4643EDD;
-	Wed, 23 Dec 2026 01:09:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15EC91F000D9;
-	Wed, 23 Dec 2026 01:09:07 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 908BB42D15;
+	Wed, 23 Dec 2026 01:13:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE54F1F000D9;
+	Wed, 23 Dec 2026 01:13:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797988151;
-	bh=bvXQvAxcgIeambxbYvzxfrRC2qwgDx9BAS7yZVCXGw4=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=FU6HjYO22XAyUYu+nkVHUAEzFHuJqaGfqTvxAek3+bNiZnDR7SlDRnC/FxltK/VMY
-	 agdyOJuJsrkLsktEBTE6aVHaHSigrgLp8CJAmj8Cpk9LGD5G/8QHHu1bbwL7QkwfHp
-	 g2yahtIo6fN2Ekw17Sdb199RJ8MvnMo2pSnIbv2bfaI1G4MHtQMRfYBw9G2lAJTnuh
-	 EctxBxLohEcLCaa107l/7RplY6EzrbZ6MMWVgAqaLtwplFv0ONvoy0hf/Qj3DkJHgF
-	 WlnOnYjTwgCb7IoAwZC9XMD5nz0IzU+lwr7rg0WQIaUAAOBya2NCQoS+9fwpgpdcnh
-	 qUqBENLOu866g==
-Content-Type: multipart/mixed; boundary="===============6101101385890930005=="
+	s=k20260515; t=1797988398;
+	bh=fm/4dDkCutokZWz0KoYJCo5+GXsxiKSuckT7g2rau4c=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=j2KjIjPUXdM88+BN8qI/bC4nsE6pEwtZhiLvUEjm6qiuHU5k5tYmo45GavYcOk3X3
+	 FjXevWol5KlUxp75Mjj6FfhDggyxjcLqFIYVvn2nOjlTZw9s9fPqJbOT1VhnxZwUnM
+	 mfarRU5l0d8oEe0D1/+iLcGqnYCQ5Vd22dAnFHQ/G1sWyhzP86QPr5Ej00C3tsXgdA
+	 Iyj5P5KblzJJW2GXtv1RE6Ugb7kb1OHwY8zmBfp52Ezg6vcUaz+oNYKov9edrE8Tb8
+	 6BuMCvoEKE85w07zo0TyH91e+diw2WhoW2wNeVo3i/2MP994aaCY3e5CVlRJiuNpa4
+	 gcBtth3t9goBQ==
+From: SJ Park <sj@kernel.org>
+To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+Cc: SJ Park <sj@kernel.org>,
+	akpm@linux-foundation.org,
+	dave@stgolabs.net,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	gourry@gourry.net,
+	rientjes@google.com,
+	weixugc@google.com,
+	corbet@lwn.net,
+	bijan311@gmail.com,
+	ajayjoshi@micron.com,
+	honggyu.kim@sk.com,
+	yunjeong.mun@sk.com,
+	akinobu.mita@gmail.com,
+	lianux.mm@gmail.com,
+	kunwu.chan@gmail.com,
+	jic23@kernel.org
+Subject: Re: [RFC PATCH v6 0/9] mm/damon: PMU-agnostic hardware-sampled producer
+Date: Tue, 22 Dec 2026 17:13:10 -0800
+Message-ID: <20261223011310.24457-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261223004702.99759-1-ravis.opensrc@gmail.com>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <dcfe723c2acafe056d7b888aed09bc0dc09f27da0d3fc725102df3e0e77f00df@mail.kernel.org>
-In-Reply-To: <20261217155756.3506853-6-surenb@google.com>
-References: <20261217155756.3506853-6-surenb@google.com>
-Subject: Re: [PATCH v2 5/5] mm/vma: add struct vma_read_context for VMA lock or mmap_lock readers
-From: bot+bpf-ci@kernel.org
-To: surenb@google.com,akpm@linux-foundation.org
-Cc: david@kernel.org,ljs@kernel.org,liam@infradead.org,vbabka@kernel.org,shakeel.butt@linux.dev,pfalcato@suse.de,jannh@google.com,rppt@kernel.org,mhocko@suse.com,hanchuanhua802@gmail.com,baohua@kernel.org,wangzicheng@honor.com,ast@kernel.org,song@kernel.org,jolsa@kernel.org,ihor.solodrai@linux.dev,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,yonghong.song@linux.dev,emil@etsalapatis.com,brauner@kernel.org,jack@suse.cz,adobriyan@gmail.com,corbet@lwn.net,skhan@linuxfoundation.org,rdunlap@infradead.org,surenb@google.com,linux-mm@kvack.org,linux-doc@vger.kernel.org,linux-kernel@vger.kernel.org,linux-fsdevel@vger.kernel.org,bpf@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed, 23 Dec 2026 01:09:07 +0000 (UTC)
-X-Rspamd-Server: rspam04
-X-Rspam-User:
-X-Rspamd-Queue-Id: 01C73180002
-X-Stat-Signature: 4mdhjj4oi4q9ci45a5xbb1ydi1bdi5sz
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: jcc3f68bxzmx7f8kz9jit1snr5ckoank
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797988151-513728
-X-HE-Meta: U2FsdGVkX1+r+uICd0KKh43tS/dCXjBffs2OeUKqBeC+z2zNxSi5uB/z3IcaZJQv6c3MtR/Ej6/DB3irhwMBfCha04lNzIGoGiUclxmKjVA8YAnpLcwTbyLrumQ9E21r2b49aqB1jS+eb5jB2WprO2P3WBTdjg0s6Z4Vg2+fRqv/btiIgz0uPxIT0b/7VsLKiKR0LE9Umjdpjrg5gBpgvnM9QfbUI0Sqz57I5L2FH+prGXivqCWutfPrF/EEyHNLOahMfekLnlN6WqDTj/WHdaQGIBy6qWH+ya8nEh+B75pp3P2ocHO33Ce3ECyVIRQc4NQYf1EtsAmod1kaktaTWeBbDvoP3A+c1K6w2ZIzArAhXoeZ2Yi4vZWXaukWLpi5gKPmrXXHwprXGSBb5Fh/UgDpAqupHsL8vV30/jLF4DOOlmVYlw4PI9q0rVXfyRlC3YAOt8aYxHmtrAHVZAbIHj1LVJHNmCvDsmfETZ7xx4pDq5PYDTYcwRMTb4OTw4bHjcU8L0G9Kpe3Ce8BvxRGd3CJajLOPr554k2zUdoevI+IA0Z5gOidGKlrmZmpavX0u5kdQjVc0kdN3Jsaa8bJddS1ZeENnpkVsQt1TaEj+sJpFJAuMmwvMz9JVSSSWn7gG+qdqviCbXpU+9w39MhB7DMAeUFoBubN2k8NhHohvn0A8hmQO10RMiVb5JjewDE3tYFudoMRwyU1HAmaCXlCzj3igTbXhxho3Bg5wzDldHZkaI4GhDvoE1ffO1j5C63O06/5Fyyh9oav+QYNqk5mt2p53xLBkAIq4F84WmjXT2PC3VxmvaEP0j4zXA2o9MD/I6um4HKiJpRMxhIkcbNqHDZDp0yhk1gEW+/lhBPSKGg+zxvka8CxZJ8iNOnL3Btwie3YHeF4vxlIRdLHjTcDLIAADMGWmvZGV3zE5HcndnmK9aRcQfelfEUB6tJ3FTfN4bkDRlxfl3H87Y8H4Nl
- tgJtp+Zq
- cXru2j1rtvYLQB+8yAgfs3FtSPM5PqGjSzuS1qYfwzaRur72musa7m3QlC471qegewT7IGAhJStltmtMtVliQt2AO0JnvA6FDAxrYxzSl6J38a/uBZKN0FfuSvBQiUqeW4PkmS4vj/qbuf1ByYSJneAuz/Z3VLgyvt3PnxJWzBOhlrGVrlxwT5iUpgW0Ag02kggYC5NS2ZYwzfYWfHFgZCksAXSRQEK9c7CXIBiUtmGEkyYTzc/pG74dh+Yh8L8TzHjGvBmDpeTxNGUaeHET64TJHbXE62CA5eettk86knBr3hKbniyNqNlgDR04bjV8015EMgli1qeB8e+XyvPq/3Tv+lOrTcRgEFE4EKfOO/sUDaISM3XUVNJIn1PC8CmSIWB+iZfDawdTRRCdHT0MIoGCWx2wUdfbMWnKWifm9LA7i/K3cPqglwPNavVxfjhpUf0wWEwZk+ad0iZSfxpHrN3T6g+ib+yUDtRE/pA2ib4g07mZntgJ2U7EUGMZc3JR32zwLbijP+oyCa/nQHlLQvtnMsgiZVXMTQj82F2gkwb47QqtIfK/PMoqyKMHARyrPViGvKoQskHcyGsWuZ2YNYk/4omMnJoapo6dTZ4xcV+7bJgvuKOnOOAwLtw3MNbDhzIXy0lLx/D+Ll3yE10CfXntNoKxZ/JMe6+0/vPzuchCnotPamxVjZbGxxCtfisNqE2siMrm+a3xwdZvmyzBgOeiC3s+kahnyynTFdKgPFspEgA4rYZaqmqOJ7RMnce0GZ0k8u8cQRJWCwrw=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 64EFE4000C
+X-HE-Tag: 1797988399-938754
+X-HE-Meta: U2FsdGVkX18AF8AECu4/7SvaWpAvYS2uFvq7hzL6NX7jUayxWH4W321XmNtk6T9RGOFl6zhAdh0WzRK57Bl1yNDxRdPXB43XseoKh5qp7/ZBp9eIvUuDHcUNEWuj+OK+dsSVYHHca7kNVegfnP7QlL9FAy3G4jvlYHXf3nVVaMLiysrm5PJ3MTRGPGmLG2yx44VBkr/i7lDFx9kkD7BFZkRqOicLopGMCqxN1zXsP5zkpzEbL3WKlJid5O15QJz3cp6z5/gX1xpW9CbDcXgf6iKzOZ2GqkIC1r1K42Gm50WYfuBbHGaSHczOKqf9Uvjj51TpwHMcioYcSwa4gmEKdU00E9zbGOEA6EuvwswpYTdssR6SrjJ0brcznlVxnJRlHbWgI65cP76h1nhC/YQH9GXZHb5Zr9igyJKXNfmm+nlggiJpLbAx1nsdp9UDi5IDVTsFVmFpuPlt/UPnV2scgh+DiTOhjFNUsNibzXqkKXzx5WJBw20P2SEUAY0rqKgdQaB37cTbIh+kPTR8fdmzAScijbGS64mSYeXf5P/eC1YsDjr2qdR8+sX+ExXWR0BrbMHhXj8m5lEfjbvARwNgcLtexMmG+I+Ra9W1vtqPOKHbkhseA9FYtcg+oaQsAEh/ZCy9SDard/izd4INzyTZwoD5/eQK/wzs5yCH7BvtzTrfEEAcMMaw9lvNPbNzeRfilJrVe3ROqgQkyNVVLS4X2AfRsTZiTxkS0VHEH8x0ZsK1HdG6nKwX075IZ9O3Qye5XZeJ84Wniemf1yPxjQ9JSN4rIFeej2y4h80vfDCkXrQJmlrr5El9+OJTqVpBXjDugkFYHFFjfJ9uMcvznHSZ1i9xelZ3mrzmyhJhj1a0yxSlwviSi6at84stAl6jnOZ6/odo+Q9AAA7xqF3YDmSyf8vyW7XKjitgzO663T/OTJX6cT2z6ZUVR6zmvVDhDcrKRKBwLTYSFYgl8ewQMSX
+ AzGsSMLi
+ XI0LKa97yB4HzazRHlmdlOERd8bXgsxHAoLf+Mw7BDHaVcXO4s9y+53efATtwVx4fQzlt8yAO2ZRGyAkfSQN/SQSv8QWsjUhrdt9A83376AjklEZiJ1Chn5G9jzdzVZz3kU+8NWZ5del55ne2IO7M1MbLmmmwy+lMfUEcKCAh1CAscg4j+iEBAktzo3EDUceMnHSIhrXhIV2CdBUOmIumusMY6vcBpsaTwHFhIwkekLF5GFP8Afoxkruj7X6GnXPruiHb+JMjvPP1GrfN4RuawrZxOzG40lfBqDpdVaSP2RjPDM+TyVE0+GI8l1t77ndSdJ4RphZoIb8xxCw5l6J2Me2zRz7Wt9l6AZToZk2aQPZctX0IXJDJJ/BF8m8dp4dW/WSGPhjL/89JSFFYD9YVlwXTrmsTXQiYM5XnSAHNRlNwEB2Kusw4OdUO3u8jXaKoOwyeFHLkjfRvRjf5gDZPNGQTuePFdOR4ZrgfFDd1F2KW/fZJUZ7vnlygJHtJh7XxCf+7kX48Q3SATdJU4RHEVjHEwbw3ILdXuD+1
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -91,86 +109,19 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============6101101385890930005==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Tue, 22 Dec 2026 16:47:02 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
 
-> mm/vma: add struct vma_read_context for VMA lock or mmap_lock readers
+[...]
+> Thanks, SJ. I'll keep the interface provisional and follow
+> up once milestone 2 gives us a clearer basis for review.
+> I'll drop the companion links from the next cover.
 
-TL;DR: Design question, not a bug: vma_read_context_trylock() still duplicates
-vma_start_read_unlocked() and keeps the mmap_locked fallback, though v2 review
-agreed to share a helper and drop it. Was that meant to be included?
+Thank you for accepting my humble suggestions and being patient.  Hopefully we
+will make it on the planned timeline, owing to your patience and contributions!
 
-> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
-> --- a/mm/mmap_lock.c
-> +++ b/mm/mmap_lock.c
 
-[ ... ]
+Thanks,
+SJ
 
-> +struct vm_area_struct *
-> +vma_read_context_trylock(struct vma_read_context *context,
-> +		unsigned long address)
-> +{
-> +	struct mm_struct *mm = context->mm;
-> +	struct vm_area_struct *vma;
-> +
-> +	VM_WARN_ON_ONCE(context->locked_vma || context->mmap_locked);
-> +
-> +	/* Fast path: the VMA read lock, without touching the mmap lock. */
-> +	vma = lock_vma_under_rcu(mm, address);
-> +	if (vma) {
-> +		context->locked_vma = vma;
-> +		return vma;
-> +	}
-> +
-> +	if (!mmap_read_trylock(mm))
-> +		return NULL;
-> +
-> +	vma = vma_lookup(mm, address);
-> +	if (!vma) {
-> +		mmap_read_unlock(mm);
-> +		return NULL;
-> +	}
-> +
-> +	/*
-> +	 * Trade the mmap lock for the VMA read lock if we can. This cannot be
-> +	 * done without VMA locks or if the VMA has too many readers, in which
-> +	 * case the mmap lock is what keeps the VMA stable for the caller.
-> +	 */
-> +	if (vma_start_read_locked(vma)) {
-> +		mmap_read_unlock(mm);
-> +		context->locked_vma = vma;
-> +	} else {
-> +		context->mmap_locked = true;
-> +	}
-> +
-> +	return vma;
-> +}
-
-This isn't a bug, but in the v2 discussion Lorenzo Stoakes pointed out that
-vma_read_context_trylock() is very close to vma_start_read_unlocked():
-
-  This is so close to what vma_start_read_unlocked() does that it'd be nice
-  to avoid the duplication. ... Then this simplifies to
-  'vma_start_read_unlocked() but with a try lock' ... And also you can just
-  eliminate the mmap_locked stuff altogether, since you're _never_ holding
-  the mmap lock.
-
-The suggestion was to fail when the VMA cannot be read-locked, as is already
-done for mmap lock contention, and to factor out a shared
-__vma_start_read_unlocked(mm, address, try_lock) helper.
-
-That was agreed to for the next revision, but this version still open-codes
-the lookup and locking sequence and still keeps the mmap_locked fallback in
-vma_read_context_trylock().
-
-Was this change meant to be picked up here?
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/51210123307
---===============6101101385890930005==--
+[...]
 
