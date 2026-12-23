@@ -1,78 +1,80 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 436DC606A334
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 06:15:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5B478606A334
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 06:16:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pfsg8ySv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9NQ/7OB
 Received: by kanga.kvack.org (Postfix)
-	id 55DB46B05B8; Wed, 23 Dec 2026 01:15:14 -0500 (EST)
+	id 6BD866B05BA; Wed, 23 Dec 2026 01:16:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 533876B05B9; Wed, 23 Dec 2026 01:15:14 -0500 (EST)
+	id 695576B05BB; Wed, 23 Dec 2026 01:16:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 449656B05BA; Wed, 23 Dec 2026 01:15:14 -0500 (EST)
+	id 584EA6B05BC; Wed, 23 Dec 2026 01:16:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 0B7AF6B05B8
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 01:15:13 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 5F010A05D7
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 06:15:13 +0000 (UTC)
-X-FDA: 85574235306.30.52E4925
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 78D0AC001B
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 06:15:11 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Pfsg8ySv;
-	spf=pass (imf28.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 30A146B05BA
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 01:16:41 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 8352C805EB
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 06:16:40 +0000 (UTC)
+X-FDA: 85574238960.01.AF79F99
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf18.hostedemail.com (Postfix) with ESMTP id B87BD1C000E
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 06:16:38 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="U9NQ/7OB";
+	spf=pass (imf18.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798006511;
-	b=E7ZZyyHxeGcNIuJs080oY1XCLOenCVfJ+liJABTYSgOugKHSCJjw23u3AqlWDQHzX+tZli
-	RKBKzpXnvmDU5drE+XsfWLI778InFvXt5unbczLVpqXpOw0YlInQJVCKpF7ggyaP5U9/nN
-	IQUmyjy/io5O5wAasAeITVnrz40Ka2g=
+	t=1798006598;
+	b=PDwtpv+v2ZorXx/DHu5lEpDfkNB/YQntJKLoaD3KHt1d0nMWuh0iiZzoTytz8stgOYTn1w
+	b+XQEo6jQJrbv3KWyLqh+NgRPVqBz3Lj1k01unqEVOpTyyxI9hlsfy+iLYfmnpPSUE+3I9
+	px323z3CsG+1U+aGt34zPln3Cfz4rNo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798006511;
+	s=arc-20220608; t=1798006598;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=aLQRT10ntO6oXa46G6n5WpZxT23CqasIF2gQhKNOLZg=;
-	b=dD9fsztz/4MXE/kc9rmU72yGgUc2dMClHvIxWunsge+c18R2lqwdaXPFeZNhZnntaoGJve
-	vuf7jm0Ni7QP7uz/9JYy9EivLDpZuA/eQ7UShzfxPIXwPhLGyJjGyOcPhgxCYSxeVjiaf1
-	hEfjsGJCEGKAuKXXstlqHuBDyHz6LOo=
+	bh=TUs4TxkFd5lCi0JHI/QJv5rbv4Kk8/wAQHBWnSKJR6A=;
+	b=CTc700ba4BMsPre7KF+UNDyEnR3hhYIlywqoOduh3mD7VEJolClDcwEG7L7jqNdap9+KLv
+	g1oFXu8OKlqPEXoZP5scqWkm10fVhAQS0CtVBRf0ThahkFRr157EObHMTTQWAgbwuGjcl8
+	CyToojpVkz7a6BFoJLQ/SJ30TqO7Fow=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Pfsg8ySv;
-	spf=pass (imf28.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="U9NQ/7OB";
+	spf=pass (imf18.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9BD6B42292;
-	Wed, 23 Dec 2026 06:15:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E6581F000D9;
-	Wed, 23 Dec 2026 06:15:07 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 25F8A60F82;
+	Wed, 23 Dec 2026 06:16:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F3AB1F000D9;
+	Wed, 23 Dec 2026 06:16:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798006509;
-	bh=aLQRT10ntO6oXa46G6n5WpZxT23CqasIF2gQhKNOLZg=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=Pfsg8ySvVLsQ5QT9dTk0HO7u5Oz9QTqEITzBlYsxo2FocegXn/tCAZX4j7vx03V+O
-	 rgcCmQsbqIH1ElvMX3B6mA8BjQk5q0A9mJdrpyXv2RSz4NTBEVpZ38EdwttBmXVC2x
-	 ZglAhY3X1OUk/RdqRAonmhh00y4oJXSLpji9F83M2nMVs8jSoSZIlBKG0PbVMJSYOC
-	 2LY7PxF1mMc9orZWccco+1whXO7ENa02VbeDuxjctfEE9ugUhoqam1/CCSqhhOdPR+
-	 mt0xPZhv9L7R/FfZK0EWZoZ6l2rMJ32gXp56KwyrB2u+wPuzoJu2XG+bp7yCWXYqSX
-	 0DYvnHgM2bRHg==
-Message-ID: <2145fb3e-ddb1-4308-b0b5-391cca951288@kernel.org>
-Date: Wed, 23 Dec 2026 07:15:05 +0100
+	s=k20260515; t=1798006597;
+	bh=TUs4TxkFd5lCi0JHI/QJv5rbv4Kk8/wAQHBWnSKJR6A=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=U9NQ/7OBbYCVfezl54kk6vAMJ2f3OV6/cmfLS3s7DXOTOem3gsSGGbnv64e4ZCvdl
+	 p6lQIO7qU+/0qy0C/EhJtr/2lym/jbyROK3uzxWTLHsK0L9YP6aRvLta/LqzsQckZs
+	 LS8i73wlMCukVdunCAOyTC2GU3sNagBQKJ3CucNlTGgEKnk2DhCjYzN436iIgXRobC
+	 PPBN6rSKyipj3mc9ffqXzT0jeIIu7emYh4WLDSTOnrTJupwcqDs+uNVFumnVYt0lzv
+	 8OudA1YDdYIAiRy5N34B7raze4p5VqMtizFTIKxp48fWDx/sz388S1PWcCHqNhA6of
+	 xoSZwuGuD0UcA==
+Message-ID: <d45743d1-5e70-422c-ace1-f0ce77ae3cd0@kernel.org>
+Date: Wed, 23 Dec 2026 07:16:32 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/hugetlb: mark boot-time gigantic folios as not tagged
+Subject: Re: [PATCH] tmpfs: Keep NUMA node lists intact in statmount option
+ arrays
+To: Ng Tian Xun <luckilystar08@gmail.com>, linux-fsdevel@vger.kernel.org,
+ linux-mm@kvack.org
+Cc: brauner@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz,
+ hughd@google.com, baolin.wang@linux.alibaba.com, akpm@linux-foundation.org,
+ Ng Tian Xun <tianxun.ng@bytedance.com>
+References: <20261223043525.51023-1-luckilystar08@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-To: Zhenwen Liang <zhenwenliang@google.com>,
- Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org
-Cc: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>
-References: <20261223053956.168184-1-zhenwenliang@google.com>
- <1e3c8d10-c84d-4409-ba04-773104df7b2e@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
  xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
@@ -118,21 +120,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <1e3c8d10-c84d-4409-ba04-773104df7b2e@kernel.org>
+In-Reply-To: <20261223043525.51023-1-luckilystar08@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: by4gxpoinhm7iamycd5onogf68ofh7hp
 X-Rspam-User:
-X-Rspamd-Queue-Id: 78D0AC001B
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: B87BD1C000E
+X-Rspamd-Server: rspam03
+X-Stat-Signature: am9fnz4s9t9mi3pew7389cf33ai836h1
+X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798006511-492102
-X-HE-Meta: U2FsdGVkX1+WdV8yAYlX+SqBASoJK5USf697BewDSKhuZ+M0TbG4bCQQw72ADgNyrQMmBbNzFxo7gMomkIKMRmcvD/vgZ56TqSeD0BlwRkZ1JBQPhfuhnLDDS1eaFezcHSut5S81O41HtAy13eMe7ICEH+WlNEgwcoYgZ3d9jBmk50BJqIoTAnOs/GF+X1N2oii5lGvPgzgUwzS/EnYMq8JEpDaz4PZTBRWPlL8NZopbtLO7HZqmd5tU3KJVTojWjTAK+VTuqSmLK4fKXkmzuNmOJB87jDnDJe23IAcdIn188Lm3oicB52VPttC6/3iHeHzsqXEJfBCOQ8UF+n2PyvMcbUQzQ61L2Iw3Hsc88cjpoeaMtlH3abFPwIwX0qrsCYLDr4+4yEdhUbbFuXayjDGgtoCE5JDJX9Qjh7u+w6hyr5WHbi5pp771TFOQ0vRd1xyPCyGAFYSBBdTo7f3ZxrH/0d/A4jGuBRAXIqT4ZONR0MD0xoi08D8JBYJMlO8rjjMEt6GoUq8tN6M0IMhDTo5sCv/Qw/Ca25OWkIidXY3pfIepj1HIMPrGKFb0JzayQJjbaQtBmuw+Yy6QdTp1Oelvyf4D/oLjEvrlA2PFtVNukJTx81AmmVHM7Uef+qLh2Sd3RF+3NvuHcpmwv1HR9it0qMHihCa2Hnq6f9bYfwRSG2115udHS675fgPzgkk0DMj9QLBr4tM3lekh/3d3jjuH3feCvMVa+2/PcuamzBUyGKYgDhVXjwGoNLK4m3fPAlmulDVkZWzfKxvmJwDwIv0crr98NIsauVo2Fkk/WFsb93zflICW+dTWvOPXCxtQ4unk0M65IXjjv2MBperitNU8D9xzyf4emFv9ZvZcxgXniMWf7ElNCVRb1NpJB6NunTq3ZN3qzJXlyfGVnmAZWDhsyxxvbl0l7Sma+5kSbkUb2VSnkoy+1VInToAHheKHkM1hYf/yvvmIDXe6eJH
- YO0m1GJI
- KFUH6KYCUj+0xTuegXvsfvFPkd0F2xBgEZNbECXko7Oqz+MCWkPausXDx/nnCB34a4vwwP15hFaUNTsO5BBtE5Vj8OK5eWyipRmzGN7k+nE0v17Tw1IXfL57pcrJfaDHMUiFENrcSC08MpdpalTX8Ctq+QNCoQ/AHbyTqbolEokuwKoYHFSqzFDDzPNUp74IzQYMsWuLnT4NX3qR5DvHWjwKVbRHOHhIXCBrH6VMWWXz5gSf1rmAgDbmKy9l4ruPZKpX6fZcoRO3p0sQuEwx7nH0V2HVknDcdP1/LCz1OaVk+x5O9Xz7XQbeyh6fQ0reTH2Zw/qiSviRiA29xjvEQk7PM8jaDRs6czpfZue0XKZWHcPIoWQ85D/h/dRHmEzNllZFdYSq3txrkbUHGWHzqQV0ESTJ0qwdC7gfVkh+RwSSUYubsRFCP6e1Es+6iP2scqjs7/19i9ihwHP6VMY1dQy31RF61lmudkQPG509nzEPrgumk/YjP6pdaRl9jYD6I26tU
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798006598-29625
+X-HE-Meta: U2FsdGVkX1/vqq5BvVVOL8uP+vJqxirfkV7ZvehnNG8HElxePFq50zNHzm2G/j9G2UOgdHMTLO1IXSMVSmvl8Y9a8XPUcGf08lkUd/8ISARL9VP/RjE/tD+TLrR6maMHkTfZTvSCr7hRIu0URrnfWpaCcbjoqXN1dhA7saFnMHWKlrJf7yyTpQgEd9S0zUO7GxzTsqsvPnNnm6hzo0DTH4WRyQx2iRI3DqjUtXMdf82vFIfUq0negNowMWV2Vixa8PvRmJ9jey1sbf47s7YacdNzom6aHPz1QY0T64/BaOY8YTqoypHg+qqNPuLgX+edCNzOK2NQsrAcqIXlijB/6ziW2uYzyWPd8HPDRafQFK1mz7WeX97pWtUy/Gxi/3mwaoAy2n8jNdLrHCE1SqJTSPD1+O+NtDUSb288RgbfFY6eyS3dI0vaEMwt2dFhqid0eTNKods3eemvvCs6TcRbl+KOJxCG5TLHm5EyOkgxpsn/yIuvvyZg/C8q7qamPmrwXYvOK5MAHLUR+yLXLRRUV1uAmguHUXf0n4FUp0euOVrzAGYRVZp/gy4MOmegdSnjc8OlbtbkolQEP/x/h/jIy5WyKzMqJ1ZxMZ/TPlVE/H/J4PIZXGPeLvrCOFPoy7QLUGtXPqdMzr6skSyPG/hj8VEdXHhaB1OnItWLCBrezFg4c7KfgOvH+9D5NGl6cCUNQn/42jKKIBz0L91NsmGYwLLQwoPsHKx5VY2ZNhFbgl7b2wg2bqiO+3Gayiq5ERL/ERKNhQryr/A3AlD4k29ltRSMC11J6SwKN3kToc3cXUFVaAvpymnyqhJ/gLLQiJ4Y/nlX/+gtms0xi9rsbH0kV2uFJVoEJLuiJfpZLyMICcamN1B4MgoDg3FVpLudIG2A7Wd5tFB+l4RcQJUN26qOsEbu7NMrx9LLc19jXW5HVxs7lOXnBTsfcm09SA0vQ9mNn0cHk8GDK/3PRDW9HJw
+ w53ybn+u
+ IJY9R2C6Y71Qbpo+OxnvXXQx1yAipghxUNR5jSSE50oRZ30uBodFZO3AXQ7bYXMZbH/VqFRkJ9KeVaxeXAgjjr33da/idpQ8+g+CwP6frnToBn0n/5RZQETAgFAxXZ7ZL1e88w0Q88PaukEdYdNgSYwbOAg0OgM2VEZqFHY4NSY2peUOYt3U3PA9zzz9gfG8wIuyvDKyDv+k18wvdpzmoNF1uHbsRoqZISrVV12P4bjEjs+E9efPBg1gQQ5FUtJ78+170VTJGwVRPvVYeEry/jKWoxleldRemvnKBgI8+jmqe5TKjoxCjpOc0Q9R1c63oCKQpCU2DfJQkjeLpdEO8xd53ugYH6Gx7SrBbB2bfbOqg2/MhBRASu3bwdFo9HaJIuhjFQs4lN0+qSR3loaJRvYhZB8TyBGqCiXcbwF9gki5tN8dtkPr9U5b7r4zngR/FTqDEvvMgibnD2nRmCKvUxzy7JjzZVd5SVxhnBia2vI6F9CZPLHyyCpGXOKj+mchvPLXfGZEkA4/6VCa+3kwAfAJrfg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -141,38 +143,37 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/23/26 07:14, David Hildenbrand (Arm) wrote:
-> On 12/23/26 06:39, Zhenwen Liang wrote:
->> Gigantic folios reserved from memblock at boot never come from the page
->> allocator, so their allocation tag references are never set. With
->> CONFIG_MEM_ALLOC_PROFILING_DEBUG, freeing such a folio warns "alloc_tag
->> was not set" in pgalloc_tag_sub(), and demoting it warns in
->> pgalloc_tag_split() and again when the smaller folios are freed.
->>
->> Clear the tag reference of boot-time gigantic folios, as
->> __free_pages_core() and init_cma_reserved_pageblock() do for other
->> never-allocated pages, and clear it on each new folio when demote
->> splits an untagged folio. CONFIG_MEM_ALLOC_PROFILING_DEBUG enables
->> early page_ext, so the clear takes effect.
->>
->> Reproduced on next-20261217 with hugepagesz=1G hugepages=2: shrinking
->> the 1G pool, and demoting a 1G folio and freeing the 2M pool, warn;
->> with this patch neither does.
->>
->> This problem was found with AI-assisted search for siblings of recent
->> fixes; I have reviewed the analysis and the patch.
+On 12/23/26 05:35, Ng Tian Xun wrote:
+> From: Ng Tian Xun <tianxun.ng@bytedance.com>
 > 
-> There is an alternative fix on the list.
+> With mpol=bind:0,2, STATMOUNT_OPT_ARRAY returns "mpol=bind:0" and
+> "2" as separate options. Passing the reported options to fsconfig()
+> fails because tmpfs does not recognize "2" as an option.
+> 
+> The array parser splits the filesystem's output on literal commas
+> before unescaping the individual values. tmpfs leaves commas in its
+> NUMA node list unescaped for the legacy mount listing.
+> 
+> Tell the filesystem when formatting an option array and use
+> seq_show_option() for mpol in that path. This keeps the node list
+> together without changing the legacy listing or STATMOUNT_MNT_OPTS.
+> 
+> On x86-64 and arm64 guests with three NUMA nodes, all 23 statmount
+> and listmount selftests passed before and after the fix, with no skips.
+> The tmpfs policy matrix went from 4/9 to 9/9 on both architectures:
+> all five sparse policies now replay through fsconfig(). The options
+> in /proc/self/mounts, /proc/self/mountinfo and STATMOUNT_MNT_OPTS
+> were unchanged for all nine policies.
+> 
+> Fixes: 2f4d4503e9e5 ("statmount: add flag to retrieve unescaped options")
+> Signed-off-by: Ng Tian Xun <tianxun.ng@bytedance.com>
 
-Ah, no, that was about memory allocation tags, not allocation tags.
 
-> 
-> ... and this is not urgent material [1], so it will be ignored during the
-> holiday season.
-> 
-> [1] https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
-> 
+Hi,
 
+per [1], non-urgent stuff will be ignored during the holiday season.
+
+[1] https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
 
 -- 
 Cheers,
