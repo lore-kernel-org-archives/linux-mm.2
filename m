@@ -1,126 +1,117 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 119B9606A339
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 10:30:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 34884606A680
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 10:35:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSdmrv4k
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jU31ZIW8
 Received: by kanga.kvack.org (Postfix)
-	id D61B46B05B0; Wed, 23 Dec 2026 05:30:11 -0500 (EST)
+	id 1ADAF6B05B2; Wed, 23 Dec 2026 05:35:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D12576B05B3; Wed, 23 Dec 2026 05:30:11 -0500 (EST)
+	id 15E006B05B3; Wed, 23 Dec 2026 05:35:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BD9C16B05B4; Wed, 23 Dec 2026 05:30:11 -0500 (EST)
+	id 04D7E6B05B4; Wed, 23 Dec 2026 05:35:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 45E4E6B05B0
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 05:30:11 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 763E0121941
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 10:30:10 +0000 (UTC)
-X-FDA: 85574877780.29.BDFAB0E
+	by kanga.kvack.org (Postfix) with ESMTP id B78626B05B2
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 05:35:16 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 1BC9B120681
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 10:35:16 +0000 (UTC)
+X-FDA: 85574890632.19.25C23D1
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf01.hostedemail.com (Postfix) with ESMTP id C8D1D40013
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 10:30:08 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WSdmrv4k;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
+	by imf10.hostedemail.com (Postfix) with ESMTP id F33FCC0004
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 10:35:12 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jU31ZIW8;
+	spf=pass (imf10.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798021809;
-	b=nvCOsWQtroFr6E+egPeiGNQ94PO+xtVqDfXbHKSPaBLX54pJAfgEIjFUyMBaVTCCD/GWzp
-	QAAfCIg839vMOUGxSqrzdGP6UL5T70ey8dBwCCDwCEsWqMUlqve5hl2RRqeBxJpJkrBpnC
-	tl53UWsYl6NnbVsZm8prYpIAWj8RUAA=
+	t=1798022113;
+	b=uJaKn6eaaWMaYeix//hL2zz7X9reEkSaAdNuJ9qrfqWVwOMAiVVG3E59lLaZiqyt+9f5ex
+	Yqnc2OtgrjRQ9hcqkcy3tVL3PL4ZtX9Rdrf+H1njMOUPOklG84sHOgbRynt7NDBtbHT4qj
+	1QUNSADmsoZOZyhN5Go8VW4u4f9Vm6k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798021809;
+	s=arc-20220608; t=1798022113;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=C7y/zd1aNBjIZGRDn/E6DvuELCr18stT9+fKStqHTuc=;
-	b=Quo9ukJ3RodOPMnnDi3k1p2JZTQEpcacRDFColhq7hug4xUWqXMtUPwcxbhNj44sNxbdDD
-	ixgMgeXo3O1DXYWZus+XUIEh1E5YK6hsjPWmrjJUCacn7+iURPwAWtEB/3gc//vzxCcfCh
-	oq8NtN/L0T7nCcW8OCuU/oaCe1eukLU=
+	bh=orAQcVrwk8aNST/gsADWFYkFphjZ1vkaaGnkEt4ijlI=;
+	b=C5Trrc0JdfMPNF0aQEnvpikNx9LKmlfZ/pKMY0GTEY/s5jClA2REEDDvoBuo7cVEm0Tf68
+	uiYG2Nlt0Z5m2yzSZ8hNJWHDbEJclrAFwVSdmkawMVj6IrcgdDdqrCVvwz312s7fc56vDV
+	meeCOpsaFnRiazM2rLnpRQubV7vyVh4=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WSdmrv4k;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jU31ZIW8;
+	spf=pass (imf10.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8E27B417B3;
-	Wed, 23 Dec 2026 10:30:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF2901F000DA;
-	Wed, 23 Dec 2026 10:29:56 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2239745083
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 10:35:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09D091F000D9
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 10:35:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798021807;
-	bh=C7y/zd1aNBjIZGRDn/E6DvuELCr18stT9+fKStqHTuc=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=WSdmrv4kqWvY5NB7ws4GouTZ7+Opvjrhw3xSPin6WWbnco9EB6zUHEH08a/qxhOBk
-	 jmrcK92x2DVZv7BhenA1kKZllnzYELwvczubP9jS7u/0HFk2Kr4cymXIAcp2wxC6u8
-	 +GgdLRYWqKz2Q+fvUgPYK5B63WnZVrTPPlMCsd2uROLufrExE8TR54gTfPzgZTqEs5
-	 xjxu/PetgTNR5M98Ci23DMFh6tv9xrmXVzEPEamubBSL1Jre63TGxPJtBCgXUzQ4P4
-	 Kyj2HO7nTAQ+L0V2/UbUY4AQcwBYVxrW3qN1k4y6sRbxHGapSjX18ARwqbMAxV83tW
-	 mzFWbPgM/jSCQ==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
-	media-ci@linuxtv.org
-Subject: Re: [PATCH v12 29/37] swiotlb: Use the shared allocator for dynamic
- pools
-In-Reply-To: <sashiko-outbox-274555@kernel.org>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-30-aneesh.kumar@kernel.org>
- <sashiko-outbox-274555@kernel.org>
-Date: Wed, 23 Dec 2026 15:59:53 +0530
-Message-ID: <yq5awlp0jnmm.fsf@kernel.org>
+	s=k20260515; t=1798022111;
+	bh=orAQcVrwk8aNST/gsADWFYkFphjZ1vkaaGnkEt4ijlI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=jU31ZIW84Lm/5NFeo4xN+6PpCQehieHrO8H/SYHyMBKBgHzMbyf2jTEOqhCCGczaZ
+	 z5BbELTQjhtiHd3wbEU5kZUdlX5KyEiLoW8Z3y5NH3my29VR/+8O9T51DKwwNhgi2Z
+	 sbjFfHfh7zsTgh9+ntLzbcMGIs22N5lR+YW/YrMpff4dbLytuhY5OkRAd64bwRH3uB
+	 JVOmARm4iz0dnfK35R7i4WHJRwW+cMQv+dQJsumIZAKThw+P5oiU8+JB3N9yrtUInU
+	 1cxOfFu9vFYMfW7leFSorOWFD2pQlHxnnOic16REHFxj/KMHq1aKXV64qbzcwUna2+
+	 Ohals9mROeEvQ==
+Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-921cf98f9e4so10553456d6.3
+        for <linux-mm@kvack.org>; Wed, 23 Dec 2026 02:35:11 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH6h5cSZ73gFT9Qa8vINjvUPItmCFGoyzNSf763p9Bse5XYNGV0BilVQCzq7Pf7HKA4ovH4xtC3ig==@kvack.org
+X-Gm-Message-State: AB4q+uEfU5GoAmqSnEyjAr9CfU13Ng58u5dRp4EbCN+0l1jQkrl4zsth
+	OcywlgpxsQRvDQ09awtKYjpQlu+CG5pGNGKNBnWGiyMVf7Iqx0haS/xiiFRV7PaWjxKkDs/K02y
+	I15urALPB0iQjEfujIEHUrWrj8aMr2fc=
+X-Received: by 2002:a05:620a:4552:b0:94c:a370:37db with SMTP id
+ af79cd13be357-9562e0f21famr876914685a.58.1798022109984; Wed, 23 Dec 2026
+ 02:35:09 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Stat-Signature: f7koiyoi8e6yt4r81g3qctg39p8at91o
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+References: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
+ <9afaa6b5-851f-4df9-960c-7499ec84f885@kernel.org> <ayPzHjoPXMe8kEgT@KASONG-MC4>
+In-Reply-To: <ayPzHjoPXMe8kEgT@KASONG-MC4>
+From: Barry Song <baohua@kernel.org>
+Date: Wed, 23 Dec 2026 18:34:58 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4zFXUzM2Y1y-eNYvRTBJYHmdoe2+g6+ukUXFm6Bnz3vxA@mail.gmail.com>
+X-Gm-Features: Aa3M54oonLZ5VdipZSLXr1l4holFpD842zqaZ_AffUUAXAJnH1oxlPxnTtLJgKg
+Message-ID: <CAGsJ_4zFXUzM2Y1y-eNYvRTBJYHmdoe2+g6+ukUXFm6Bnz3vxA@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 0/4] mm/mglru: walk page tables under per-VMA locks
+To: Kairui Song <ryncsn@gmail.com>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Chuanhua Han <hanchuanhua802@gmail.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	Chuanhua Han <hanchuanhua@xiaomi.com>, Suren Baghdasaryan <surenb@google.com>, 
+	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Mike Rapoport <rppt@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, Michal Hocko <mhocko@kernel.org>, Pedro Falcato <pfalcato@suse.de>, 
+	Jann Horn <jannh@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Matthew Wilcox <willy@infradead.org>, Yu Zhao <yuzhao@google.com>, 
+	Kalesh Singh <kaleshsingh@google.com>, Hugh Dickins <hughd@google.com>, 
+	Ridong Chen <ridong.chen@linux.dev>, Zicheng Wang <wangzicheng@honor.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: F33FCC0004
 X-Rspam-User:
-X-Rspamd-Queue-Id: C8D1D40013
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1798021808-945348
-X-HE-Meta: U2FsdGVkX1991JyZSEl2Jdf26JwKUkTB55o4TuJQQ+oF9FZnVlY2/Pr4C6Hy+oSh4EWpKkZEVIOA34God/Qrt90RNnK4gv+h3qExKqelUpvf94+wTNALfxDFisW0zcv7dVUf7K4Wy5DSZ1Cg9ggbixyNMVqW+xGc4xNJnMsRWx51Glkyh+6Bei/LdtfrIXzjzSGzDKLEOBbTnRq6yfwXbPgOUWQsueOkybS64JmgbmmAMDcoyaFofOVARxIBzoSMzh5H8CqvEuOVRbZlglYFQTGqbkyOB8yiicPGAxmnsDVV1Cc5P+cRXyzmfNW2z2OwqZ/x4g8HNTATmGFS2I32T8Z4aZRw/waBTdXVjE4cDY1NlXFPTeisM1m91UuLNVWVKZAWmxEbPN5qoBMLSgc0K3epksTu408MZpubmkn4qYRRzQfSU1XlMFKGOEt3yB2HNHHn15pCF7cMWMy4dAkkjJDrIyb5hHWfXhEZ3P7RfPWOHWrtBHXg3zHITWywHFgu5ugOpcXhwkGWEd7pmuuq4LuzsdqxuV33xwfFsQp8g1xyBOF/c41/MW0GnxssOMHb9CjKLGri7HEMj8BFeBicRrxJSAvzhbaRgzDAV2x3BCupupinb+P0QC6nZcjjE3CYJS1mL43LqkUH8zWgCtUIuY3OElxQV0Rcru0gTnBri+Hyazv0+qAgAJbWZn20LMMVeHErToemx5kzSfuhFGH1EJKWDEPY9ahn3zWeRqKP3cVIfbTc1KEmOiy+S5EI2QuqoCDxsQbbR/GlBAxMbrt2igRQo5uNVdQ7PEj3qM44m0VbFwGTyo5KBySm0ae2loWZ3A4dPAGK78nMfdvQTW6vgrgly1/D4yoVSDgdR6YxAzIBYUi2RLI79li6CpMzzW7QXI6GXJ+du8jneQbsLZN1+ZFmJVu1CptZ8hSBIIR+xGllOS5ng+mGGcgpwvAqJfIk+oyxEiF8cWKS5Knrhle
- vr5C78Y2
- ikdbSM6RHgfMf21DijB7TI76MI2j37POtOA1/U0t9sNdJksaCPQsbyU4U+j8KKTl/+NvunsZamTvQnAwL80Xbz9RJCEUfi0g6AZKU5/JFQFTYtPknhwChktoOUTEzrfOux/EojoLBfrwrAEoW+CtWtwC0leV6fRAmhYkTx/OiAdxy5ZD8bQ1ReRVttF7wkh50ylj6OXHJsG3ACx+vk6ULWw00ivrm+pgydf7q8XFKz3/lDybwjsonnExbqs4h3/l7gmIfU6mlIo1xkpmJ6k3j6Z/gJUkfIDGh9B+DxafdL+5XnZJ1DXPYH8IndYElyLI6DfC9gS5ZNew27MwdXcx7nHTPDAFjwAcaq53IqpARfegyI/RtYeNxnzCeBGhlGCf8qV0Bsa0qH+K6z+yv30ZMZ2CrK6uwzRATQuyJEc2Dk5Evm6dLIxSODSUO8sIW+1Zqq2W9nFkIWyxiN+jbkZGCZ3amxw==
+X-Stat-Signature: qja7r4n6gxwhayfiwhfso9k6fpgdsykr
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798022112-66948
+X-HE-Meta: U2FsdGVkX1+ZB/iW+wqwqM16B+EvOg4+O6AZjUElNuDA5a0xWVMguxB/DDQGIHlwXqWGUbI1L7c6a3XLFO3tBqpBmQdj81Z6vZl6IHb0ZIrAC3ZoPQ1BlKX34PjtsHwmXPDfQy+ZHvd7N/F+7vje6+a5TK/WvFQEjPhlERfbCQsVUGk0HlTaXMJ+v8FkjLaI/1Mf49zcwUO0cXRCaYP1Lywbzxnn8iXSPvsuvHo7dGlwJyCKKrqsswaaj6gNjFm06Mcenmyru1hWXEDeYiTfclqztO8ecgj7ogIehRRBauh0QS1Qc/W+qjzJb4szvh6h7Zm5AXdIq6yg6beiWppHxjJz/Rrj6EjesbhKhjo7NsicZ5uZmmKP48XjG9GtW2PHmXLvvWk4ZVasO/8pxyUksK1ux8ycBI/bvEqTpGTpG57+SK7L+PPqrLv+UoU95cuwyrbN1WunOEIca3da9sGY7WdAw90gygvic0Q3LzId5hyMbq1dJDNvtEOAy9bL7LBKBW80GimuJsHnq0ddgDtnp/k0fEkfALAgCv3YTk4cR5TOund2Kq38ha4jNK6FGveu3DhjY9YkAeaxUS6faSnmw7LsjAE+u7ktt+JKpY17KdnqsA0iLPtNIciHHydynENERlULv5wIsyreV52QWB0lnoUwtJY9oCAVoi6dRKLVMz1CjkYBdkh2ktSt/TBw5UUlJZI22TfHaYaOYd+Ox031/1+A93Q9AcdzzFVSkRNrTsfkGOU12SFMvJIj3tQIcA6jkmOvdNhgzTMLodUn1jK5yJajO1AbSppned/Qvt3Yxl3qO4EBwkCRd8WrI9sFtfOsoiFfmz+fVTMXBYuPFk5aWxsrOBuHzQ8tBc61971m3WptUnaP0L++vdXhYjD/azXuyHI2Rv/G8rzChYHGyVEL0IqYHKK2NSuBoz5/P2wDjDVd+sZgqCpBISM26lb7luoJYEwJQmr72/0M5lljTKA
+ xNJrqU+l
+ i+DELhoJC8QcDhvYK6R5kvC4r2XP3G74M36Mk+ZX3rRCiVMiaNOhPqERTunzMn4rSTIJOZAamSCQYITHwcFyGFxNHueD2T7frZacLeMxWrBA+s3HedrC3id43FsHUgiyPQazvWGQbmvAdaF0pjo52SlR1/GG59lsRMZoucxA/YQ3/tQe+eduahq7/nZKBre4iwvvC0z4ME+/VEVmYOFzHcCIu6nKtkWWdrEJPIpMcK78IDLSEy+jNeTksMXWJFlCROuCPCiihST/0y3Wxg1FEtkI1+HS8QpsW5gCaJkmPp+FdGaIqDcB+7aH5H6gy4JnSifNz88p5LSTjwVefNnDd8FkxyOqt6hVdvbIYHZjc/3+nxsruOFuKdmipW1azcUu3Qcm4/vzHsaWJjqzFS8OQhXKyytmYpimAue0R1CJhdK5FT8nDQRY+ew+AEv2YQhKo6vUAA7FE4a11H9FtSNT5+SpmmZ/Sens3c2BHqYo2ZGoAnneFAB7B8XaxSRpeH/iQtBodZJp1paxeSPLK7PJ2OeQHMxqChWOaqQpYLUR+g6kl44moBLudZNqN3g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,60 +120,70 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-sashiko-bot@kernel.org writes:
-
- [ ... 89 lines skipped ... ] 
-
->> @@ -865,7 +883,7 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct device *dev,
->>  
->>  	tlb_size = nslabs << IO_TLB_SHIFT;
->>  	while (!(tlb = swiotlb_alloc_tlb(dev, mem, tlb_size,
->> -					 phys_limit, gfp, &tlb_vaddr))) {
->> +					 phys_limit, gfp, &tlb_vaddr, &tlb_size))) {
->>  		if (nslabs <= minslabs)
->>  			goto error_tlb;
->>  		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
->> @@ -873,6 +891,8 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct device *dev,
->>  		tlb_size = nslabs << IO_TLB_SHIFT;
->>  	}
->>  
->> +	nslabs = tlb_size >> IO_TLB_SHIFT;
+On Wed, Dec 23, 2026 at 12:25=E2=80=AFAM Kairui Song <ryncsn@gmail.com> wro=
+te:
 >
-> [Severity: Medium]
-> Can expanding nslabs to the full allocation size cause mem->total_used to
-> underflow when a transient pool is unmapped?
+> On Thu, Dec 17, 2026 at 03:21:20PM +0800, David Hildenbrand (Arm) wrote:
+> > > Series layout> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > >
+> > >  1.   Preparation, no functional change: should_skip_vma() takes the
+> > >       VMA and the walk, so that the new walk can call it directly.
+> > >
+> > >  2.   Walk each mm under per-VMA locks instead of mmap_lock.
+> > >
+> > >  3.   Keep the PTE lock across a handoff at the PTE level, instead of
+> > >       dropping and retaking it for each VMA in the table.
+> > >
+> >
+> > There is a lot of hand-crafted VMA lookup+walking code in there that ma=
+kes me a
+> > bit uneasy.
+> >
+> > Does it really make sense that vmscan.c implements all that itself?
+> >
+> > I mean walk_trylock_next_vma, walk_mm_per_vma and get_next_vma_rcu.
+> >
+> > From a quick glimpse this is open-coding too much in vmscan.c
+> >
+> > VMA (lock) maintainers, please have a look if/how it should be done cle=
+anly.
+> >
+> >
+> > Last but not least, it was raised in the past that we don't want to mak=
+e MGLRU
+> > ever more special. What's the plan here?
 >
-> For non-cc_shared transient pools requested by swiotlb_find_slots(),
-> alloc_dma_pages() rounds *alloc_size up to PAGE_SIZE << order, making
-> pool->nslabs larger than nr_slots(alloc_size) whenever the bounce buffer is
-> not a power-of-two multiple of PAGE_SIZE (for example, a 2 KiB mapping on
-> 4 KiB pages yields pool->nslabs of 2 instead of 1).
+> What I have in mind is, for the page table walking part, it can be
+> merged into the generic walker, and optimize the generic walker instead,
+> so others can benefit too, while de-bloating the code. I had a try locall=
+y
+> and it worked fine, with even better performance for some cases, while
+> removing the burden of re-implementing page table walking in vmscan.c
+> competely.
 >
-> swiotlb_search_pool_area() only adds the requested nslots to
-> mem->total_used via inc_used_and_hiwater(), and the extra slabs in a
-> transient pool are never allocated.  On unmap, swiotlb_del_transient()
-> calls dec_used(dev->dma_io_tlb_mem, pool->nslabs), subtracting the inflated
-> pool->nslabs.
+> Once mentioned this somewhere but not every one reads every lore
+> discussion...
 >
-> Once mem->total_used drops below zero, inc_used_and_hiwater_real() assigns
-> the negative count to unsigned long new_used, wrapping near ULONG_MAX and
-> permanently corrupting mem->used_hiwater and io_tlb_used in debugfs.
-> Keeping the requested nslabs for transient pools, or decrementing by
-> pool->areas[0].used in swiotlb_del_transient(), would avoid the underflow.
+> https://lore.kernel.org/all/CAMgjq7DzLFcznTqVaRneoN+qa9StPTvcBwHMdLM52Zbf=
+Z-ffEQ@mail.gmail.com/
 >
+> But I think it better be done after the recent cross memcg promotion
+> from Barry and PUD filter from Baoquan, there will be a lot of conflicts
+> with them, and the implementation may have to change a bit after that
+> two series.
+>
+> Also add Barry, Baoquan here, how do you think?
 
-Updated as 
+Hi Kairui,
 
-modified    kernel/dma/swiotlb.c
-@@ -1778,7 +1778,8 @@ static bool swiotlb_del_transient(struct device *dev, phys_addr_t tlb_addr,
- 	if (!pool->transient)
- 		return false;
- 
--	dec_used(dev->dma_io_tlb_mem, pool->nslabs);
-+	/* A transient pool has only one area. */
-+	dec_used(dev->dma_io_tlb_mem, pool->areas[0].used);
- 	swiotlb_del_pool(dev, pool);
- 	dec_transient_used(dev->dma_io_tlb_mem, pool->nslabs);
- 	return true;
+From my side, feel free to post the RFC without taking cross-memcg
+aging into account for now. As for the PUD filter, I'd also like
+to hear Baoquan's thoughts on this.
 
+How to sequence these patchsets is a separate issue, but I'd be
+really glad to see your patchset early to get a better understanding
+of the full picture.
+
+Thanks,
+Barry
 
