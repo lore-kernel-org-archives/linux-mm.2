@@ -1,111 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E0E6A606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 15:28:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 49EE1606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 15:30:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKYl5oB+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c/0aNNzp
 Received: by kanga.kvack.org (Postfix)
-	id 81A886B05B2; Wed, 23 Dec 2026 10:28:51 -0500 (EST)
+	id 38AC66B05B4; Wed, 23 Dec 2026 10:30:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7CAF66B05B3; Wed, 23 Dec 2026 10:28:51 -0500 (EST)
+	id 33AE66B05B5; Wed, 23 Dec 2026 10:30:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6DFA06B05B4; Wed, 23 Dec 2026 10:28:51 -0500 (EST)
+	id 2778A6B05B6; Wed, 23 Dec 2026 10:30:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 477146B05B2
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 10:28:51 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 75F8D14082E
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 15:28:49 +0000 (UTC)
-X-FDA: 85575630378.18.517E7B0
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf04.hostedemail.com (Postfix) with ESMTP id CED5740013
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 15:28:47 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PKYl5oB+;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id F07CE6B05B4
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 10:30:36 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 61FFD407C1
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 15:30:36 +0000 (UTC)
+X-FDA: 85575634872.24.1EADF64
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 710284000A
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 15:30:34 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="c/0aNNzp";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of frederic@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=frederic@kernel.org
+	spf=pass (imf01.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798039727;
-	b=3LS7wcQNkmHZUutmLZx1M7t43ntHkR7V10yvubgGwdRfSCqTH3Q+pQDlFJ5L/xp/i1bXGD
-	JhReRW9UwPUYylLdIAGEBfBuvlTDMb06+sbhnEkTVRBLBlK1KQSf6RkOcxQURnq9xTMwTJ
-	ZEEmJX2bRFmf5ajvkCI6Q9mZp8MGTZ4=
+	t=1798039834;
+	b=i80ZNNS7DEFrClANAxyB+Kqh8Jsc56LAP607snrHfjQX+q+xi3Y++u6PVTVfT6AUh8UFPe
+	0wNek1gZrs0rtyRizW7znSHRNiYnr9+ikGndCbaTTK1DtzwO8Oc6fmr/OwPugKmljFDsP0
+	UBlDFI15PKtk4JSNvRwkdP6phEl+Uew=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798039727;
+	s=arc-20220608; t=1798039834;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=MWODydPtZYEPBCvBCOh0A0RLUaqo/wDu1v/e7u0rhbo=;
-	b=W8hPMxf7BXIY6Gb/sSp4U1HBLG04Zw5sU515yWfcdhBhCc5L90sj5nuLjYuxeptONYiNbg
-	0p0oLsNe2BR3nRgmAk/uJweQRqFU6csCpKvTcGiwiWigcJiqQl1k0IjPiasRlu1ExoHHF2
-	U9mw/0+anb1VZoSf8EDyfEFuGM+D5kU=
+	 message-id:message-id:to:to:cc:mime-version:mime-version:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=nXtKU0hUjwUUcs9+B8rlT4DUcEo1O0wgvMdS87pDjjg=;
+	b=oqRL661vJtQIKHunQ5ds0v/+Iz972OQOXvEkEXQCmAq1QMXcTbLzhGFX2g+plm5UntMAf/
+	UsZ+FhH6t7t+ZcEBvjU98JowUTcZ/GPV5s50AbS6oYfit/0MIb51Wuf7Ez8HOg7HVTCfc0
+	twelZ47Ean2hfjrbTmHti51S71ll88E=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PKYl5oB+;
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="c/0aNNzp";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of frederic@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=frederic@kernel.org
+	spf=pass (imf01.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 854B34034C;
-	Wed, 23 Dec 2026 15:28:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E93941F000D9;
-	Wed, 23 Dec 2026 15:28:45 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5A5D3618B0;
+	Wed, 23 Dec 2026 15:30:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 859961F000D9;
+	Wed, 23 Dec 2026 15:30:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798039726;
-	bh=MWODydPtZYEPBCvBCOh0A0RLUaqo/wDu1v/e7u0rhbo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PKYl5oB+h7BfEndDOOeBZGdVWLf3wJBzA/oFCk9W09dRTRiiIME8efdGCXXIcClaH
-	 d5rO/XizT7OiLZ0eUuACdoW+kbb/srY28RQhpk6Sq0oEqXRdm118ewlzH8oAvroyGw
-	 rhIOjILZvJE/Va1v5eP8/t07iIuB8Jp+SbZ+KAlrvb9JKrOm8yRs6D5DBBeZ6rFO6O
-	 uP9U4wbxOcQNVOYoV2t5A9NQlqImw2kPOLghaKFmf0RyRgJDQ+BzjyhsIiHNpCkqA1
-	 0SFQVRm3aTyHPYmRosvGwnXo7ZUd4JEqkKHSUh7bFy8TymoBlqm1+hydt+GnmzQX4K
-	 oz26L77emtEsA==
-Date: Wed, 23 Dec 2026 16:28:43 +0100
-From: Frederic Weisbecker <frederic@kernel.org>
-To: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-Cc: Kees Cook <kees@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	David Hildenbrand <david@kernel.org>,
-	Rik van Riel <riel@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
-	Frederic Weisbecker <fweisbec@gmail.com>,
-	Wanpeng Li <wanpeng.li@hotmail.com>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Ingo Molnar <mingo@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [PATCH v2 2/4] sched/cputime: Flush pending vtime when TASK_DEAD
-Message-ID: <ayvoq9jpN6suYTTG@localhost.localdomain>
-References: <20261223131830.478701-1-keisuke.nishimura@inria.fr>
- <20261223131830.478701-2-keisuke.nishimura@inria.fr>
+	s=k20260515; t=1798039833;
+	bh=nXtKU0hUjwUUcs9+B8rlT4DUcEo1O0wgvMdS87pDjjg=;
+	h=From:To:Subject:Date;
+	b=c/0aNNzpTS/c+qzHfNW2A76VpyDLaJEIfj0b1QEQOjYS8hnMFfXyfk01Gwd/6fcUt
+	 0R7D3NoDvrWzEbeE2uPOi34ZBOdHtgu5AzXb9lBhp23tQSIXkm9D1FOawLuOcDSZ1M
+	 6R/hkFt7V2JA/uEAiUVPTMBAUDvURVbanBUvZ4d1EaKD2qMHDXquxtvKW3mnhriWTr
+	 S1+YwHSBPWM/wycjbNm2mx9rsOsX8E7oRS3FSR0gTSV7+PikcByimZRuEQ64xnYOV0
+	 4lVYn+WeCAbJtEixvskZcCI8BwE4hNAau9/i62ckx/FgeZXtuG/V5w/otyUINnS5wk
+	 voazFWCdoUzOA==
+From: Pasha Tatashin <tatashin@kernel.org>
+To: rppt@kernel.org,
+	akpm@linux-foundation.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	pratyush@kernel.org,
+	tatashin@kernel.org,
+	liveupdate@lists.linux.dev
+Subject: [PATCH] mm/memfd_luo: snapshot the file position only at freeze time
+Date: Wed, 23 Dec 2026 10:30:29 -0500
+Message-ID: <20261223153030.2289743-1-tatashin@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261223131830.478701-2-keisuke.nishimura@inria.fr>
 X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: c13sf583q3r3t959tk5j5askijewhqd9
-X-Rspamd-Queue-Id: CED5740013
-X-HE-Tag: 1798039727-22908
-X-HE-Meta: U2FsdGVkX1/3TcvzXifNdx9sSD/Rv/6pIXaecoHj9PSD95Y0EoBY1ryh0b56nJB1Cw0VnLvPesiJ+Jdc1l8QVzqhPdWpB+QqugCQvLDwKaoiy4JlUjIVZq/S9fs6OWdhMxOEB/p+VzKA5uuyMbZDD3Xr/yRdBun9wHhIjErN+aC5Jb8UjD6iyLaG287wYn/nebnZk+SCVTM83qdbFbmGFTZVgt4ahHYYy1YB2/rtTrK/UKUHen5jM4HyZBDI/GPfHCJHukYEWCLvGWJAg5efhBiT/YwdgZxGaOmzeaqFwas3FJt+2EJRdvXCJCSvOE2jp0R9Ss+0kQ1Q9aPd7zJuirkhB6M1DYZOQtUh5cEIFTtMvLuG4JxidT32W41wQDPrGXZSotERn6tt2aYDJDP/5QUik5w/5ZWcikSS1qO6L0nkonGZO1PxuQky3RT4IJON1mJZBkfcbuVwMY5p3wEbQ+GbGbo7Y5UfxHc8TzRjINuJ5z7mt+aTED5coeXr7YFKVqFdzlyqnGc4SA2FF5Vr++28/6a013vwCUYifRDc9aefWytnBVdiSfQbgOeGq2bAwwqdeRnG34XlQKM0G5OgvUz1iFZ2bFJI9E8fquQKNayPfwI8IxvFNvamuE1oC/PCN/ZcM+kFzk48XpYMCtsUdlnhKZxyZvNQf8p3tzAQQuVGJjgQ/2o0parkLJUNAakO10syalwXr/WCNn8Z1MfgW96LJKLZBiVc5kFbmwajzZ3RYbaRKEjmBSpMdwA0oCaJJIZne9giF95NJumrYx77JCkatt7DsB2XRTNK3hU9ghCRfrt3996yNZjKkJZZe9oYEQoKoqjvCQ8tfIY3fhU2Z8eDb9MF4//oN4xLbZ9Pqtud+kcmkP7ynU+/5v6ZlHEQnBcLmXJiChkmRrBwColNTWL8GMCKn4PF/8AabkV/XqvfCzp5OpTEEP39QIy4VbGaZFkhtP8RZkImSz1+8rl
- Bo3EZCsq
- O6DHg8/uFiVtuYpSx4tSQGKrcq+dZUWQIyvL4lp6UbM9+zQ2jL5YObC+hYXOlOPI0eSlI1wRW8SoWf+MoO7jnZVyU3DaA4bQtB/6dw1tbOOi34+xQbM4H8JVU1veuq2qnb+3LkP5GJejwgL20M+tMDdiEQVobCUKfnwvvAZSWFWEz0ofOEqW3y41QNeZFe1sGjF1AeiDyKrQco8W39Y6/vnF2bpYpa4nyATV6U/PIwsSSMc2ccxqP5JOuYZmQjkMSIMWB94NDHQa9Wr6oERw0I3anTdiCwTauO3X+GwIWYn8kHhpDZXp64iAZtDk7GbFIAMEUCoR/2faGY4aMFLNSOFT9AANIqABLuOxaJ8ANkHVENLHmhyMW9OFOjo9gBL2iIJNFBcqkwT43ynv9WmWaYfvzLeCzj6x3T7fDcagSTfuPN2fjBytqk1lIuueTABvMcFbA80GL4dL2aBtDnvNBqU8hgcdMeGUy9qOn9IkKQqBJtpp1A8574lud+yOcKGOxQMGVtpTWiBIfGEokzEQTxmUR8c8922Le2d5ECgibvDCwqDPk+XLBm5qtxA==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: 3jxnee3fkkx9gfrs9yugdecfoeyk71hr
+X-Rspamd-Queue-Id: 710284000A
+X-HE-Tag: 1798039834-549071
+X-HE-Meta: U2FsdGVkX1+C0U6ckjjnb5lSQDPvOBQ5iW23sD+aEGQIezXfQIBzqP9U3OcsJxwqQIfj/xfSYmEiNw7535uxVo8LOIJXUB5MIsJZYMBo3X1Fi6yKVx8H9HE7YzZWz1oKcxy1iwvcl4hOiz5IGxtLQljCOdz8FuFKLcfcGtPBIblJNfuvO0m8UzHm4VNrKVIdnSpYgkjnuf1DyY3F7atIWuZ98XBfkXS0Z/pEFH2ab2bEBhH5vS/GNUutiU2tTqWzEU+6Tf7p+dDCtQOJ1wwLP2yQduE2Hewy8CsQNbmfYimTrbANI4gD2caJazgq6pCnCvuKGZ6NdodqhAPY8N+HbFMpi67YQsPPYJtXmPjTLm8v8yRUMUWdcNTFtT7GIdQvn856Lvrs2bnNtiMh1YodJPh2GxrdRLqihLLhVyVUKxJ22WUA/GOm0h/KWeSUmlCQw4Z6B+C+MXr84fjPKfwTHTmjCuT6ib8f+QrMh1NGoIIpeYxi+V0l5gEuRoV1T/T830levwSTKshlYpxsZj5oo9kG1wDwy9rwrUhVcWTDkQNQvTswBDxIqscaBRwaBrIaK4cJFJCKFXGcmagbH1zKDJHXMP91SCn8+Crub/H6YUEr+YGtYTjyptOvGzaqBRljeVduPrcge+hrIRRU8zjTQA3UFRaY8mBVICoGrk6zIT8svkcWFk9ZSDHmhRIR1l5KBfW71CHPOQiLaokqOoLQZyxoRTxb61JFfJ6Y+AfLD99+2B/tSuBwtEJOsdcA4vecK+FhfAbez7mrccH60XMr9ga+XJifK6Iee8MWY1si3RS16HQeDmGvs7p8KEtCoT5gx1pqWPBW8+0LVtLkuh7WJ+tzudslJOS6Phsx2upK5dEmrXzAEZZK4Fx6+0mpl1WFiqyflE/YFD0z4lex/0OQ4y6a/dgHWy17sVu1PN4VLravY4T8q9gT2Pao2wfJ9OlTamoIY8zsjqF8d9Hq+9Z
+ uARpeL1S
+ xTerfhA7naG+04uyr8onoc4WC+19aH599SgApIw8DwaOvhU/5HDCPKNr4YgXYId10tBqf6UY5e8q4D/0gY6Zcv0Dmo42w8xLhWx5xf1IotAUkUfOQHnRwc4r72/4bFKcv0LaxEfHuxKNvk9L7J6fbJtim+hVnsNLVHOHeYBPpvZvD63/d05c7xlYSfP+mo2j+qBuclF43mVnwz/NG3UgBNJn3epRH25lCvWjhX90E6eYeG+Jr48n10MF3si//iwoe1OvL1VMktV9A9K1AiMfKzGJizV3LsCUKpVuk8J71oXHzywqm/oQcqZakjZUueKz5LUMmYQBzqsQ0fX+uJGMD02kq18iyiYZO3WYOv67svoRsWwvBqr3spfnS5g0Y8/OzCsEwrGwbKxx1E73RG+XIxAnFQytbvM0+25jB+/lELsTvlq1Mtmm6QcqYRPrlCEWK2e75s6sQx1CEhDbbN0Uu5b7NYFEv8bQahchwojNW1tFFntxmuqXxC2tx8PkpcY3uR0Ccb+xBbqYsKvskHYP0C0JXNTZGh6qJP3ST
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -114,23 +94,63 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Le Wed, Dec 23, 2026 at 02:18:30PM +0100, Keisuke Nishimura a écrit :
-> With generic vtime, CPU time below TICK_NSEC stays pending in
-> task_struct->vtime when a task is switched out. If the task exits, the
-> time is lost.
-> 
-> Flush pending user, system, and guest vtime when the task is dead.
-> 
-> This bug was found with the help of verification and testing. I used
-> coding agents to help write this patch.
-> 
-> Fixes: 2a42eb9594a1 ("sched/cputime: Accumulate vtime on top of nsec clocksource")
-> Suggested-by: Frederic Weisbecker <frederic@kernel.org>
-> Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+Sashiko flagged an unlocked read of f_pos in memfd_luo_preserve().
+KCSAN confirmed races with concurrent lseek() in both
+memfd_luo_preserve() and memfd_luo_freeze().
 
-Reviewed-by: Frederic Weisbecker <frederic@kernel.org>
+Drop the redundant snapshot in memfd_luo_preserve(), since
+memfd_luo_freeze() always saves the position before handover.
 
+Userspace can still access the memfd during freeze. Taking f_pos_lock
+would not exclude all position updates, as sendfile(), splice() and
+copy_file_range() can update f_pos without taking that lock. Waiting
+for the lock could also stall kexec behind an ongoing I/O operation.
+
+Use data_race(READ_ONCE()) to take a best-effort snapshot without
+blocking or failing the update. Userspace must quiesce operations
+that change the file position before freeze if it needs an exact
+offset.
+
+Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+---
+ mm/memfd_luo.c | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
+index b8b995f65e8c..82932e610192 100644
+--- a/mm/memfd_luo.c
++++ b/mm/memfd_luo.c
+@@ -84,6 +84,7 @@
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ 
+ #include <linux/bits.h>
++#include <linux/compiler.h>
+ #include <linux/err.h>
+ #include <linux/file.h>
+ #include <linux/io.h>
+@@ -387,7 +388,6 @@ static int memfd_luo_preserve(struct liveupdate_file_op_args *args)
+ 		goto err_free_ser;
+ 	}
+ 
+-	ser->pos = args->file->f_pos;
+ 	inode_size = i_size_read(inode);
+ 
+ 	ser->size = inode_size;
+@@ -423,11 +423,8 @@ static int memfd_luo_freeze(struct liveupdate_file_op_args *args)
+ 
+ 	ser = phys_to_virt(args->serialized_data);
+ 
+-	/*
+-	 * The pos might have changed since prepare. Everything else stays the
+-	 * same.
+-	 */
+-	ser->pos = args->file->f_pos;
++	/* Userspace must quiesce f_pos updates for an exact snapshot. */
++	ser->pos = data_race(READ_ONCE(args->file->f_pos));
+ 
+ 	return 0;
+ }
 -- 
-Frederic Weisbecker
-SUSE Labs
+2.98.0.rc2.307.g244b56dba8-goog
+
 
