@@ -1,94 +1,116 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7A362606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 16:33:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6B21E606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 16:35:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6p0S/sV
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CW0KnDps
 Received: by kanga.kvack.org (Postfix)
-	id 0452F6B05B2; Wed, 23 Dec 2026 11:33:44 -0500 (EST)
+	id E04936B05B4; Wed, 23 Dec 2026 11:35:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F381A6B05B3; Wed, 23 Dec 2026 11:33:43 -0500 (EST)
+	id DB4FB6B05B5; Wed, 23 Dec 2026 11:35:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E27CF6B05B4; Wed, 23 Dec 2026 11:33:43 -0500 (EST)
+	id CCB1E6B05B6; Wed, 23 Dec 2026 11:35:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id C44616B05B2
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 11:33:43 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id D2E36A0225
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 16:33:42 +0000 (UTC)
-X-FDA: 85575793884.29.40161F7
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf14.hostedemail.com (Postfix) with ESMTP id A78F610005A
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 16:31:10 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="i6p0S/sV";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 98A6C6B05B4
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 11:35:12 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id DBE251607DF
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 16:35:11 +0000 (UTC)
+X-FDA: 85575797622.13.1CEB039
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 4DBC71601B1
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 16:34:15 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=CW0KnDps;
+	spf=pass (imf08.hostedemail.com: domain of 3BvgrawkKCAclhnslzoh3nvvnsl.jvtspu14-ttr2hjr.vyn@flex--eagleshaw.bounces.google.com designates 209.85.160.200 as permitted sender) smtp.mailfrom=3BvgrawkKCAclhnslzoh3nvvnsl.jvtspu14-ttr2hjr.vyn@flex--eagleshaw.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798043470;
-	b=t3fbRRs5i7qGGB+UK0E1ogTLziI0gq9n/n4tVGBo9/HitgvEuiJbf02LE+fz4uhCPlqNbJ
-	m70CNxOy5gT043YIsCFP4BG8vUsFMEaO33nUIGcJNquuB/UJemqhzAsv02OdBqC9oEjItE
-	JFzw0lnFcAwfCHLeYmvPxlv9SHs4Pd0=
+	t=1798043658;
+	b=8mY9JEn5Xu6vEW8SRMh/FzpC+7snHn5rpiqmLhpyWkBwEj1VB4xXjmafBJ5CCVMRme078/
+	e/9JOigGfTwFGCl6YTvT94PbEZJY6qiZbIUyY8M6bZlRBg8rvh+eGd478+3EfwBrreZxwM
+	xulZpofl5LbrdzA2zOkYVf/gTuMQx2k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798043470;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798043658;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Ac3IjRrSvtZ32G4cseImATxJCuZyafopKEJ2anh74r0=;
-	b=mbYIKmNxTD1ZPq98sU9Mh9LnVkepWpx5tIXbAwMaiIQ9VqVj0XQEtWlgPcZehSJbJI+VXg
-	03XvMygJ5Lx28pCULtuqjlNvvG8MOxBlnEeT2ccSTcfhCKKZ79gpniw9ftaaWlS/YwQRsc
-	ARvGR/x5RRPtF1HhZQKW3Py8RNeviMA=
+	bh=GiyUwvmu41T+VnxY9Y4fkDPUFNXHFYi1YqvjEIkuqtM=;
+	b=jMR0MGO5wFqiEBXSF/vw0/659+2gEgQJ7P6rubtSqjDCDTeARzr2eluKt50Mt63/VS6kVW
+	orVMUISlBQwwpFGPSx9D5p2rg1DfPL2ZdH3H49s4EydlOoiuqoBb80h6qPgo7kKhI4+9cB
+	HZv3ykrDB3hF3rkrzVJwqBRijGYW01U=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="i6p0S/sV";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CD82260AB0;
-	Wed, 23 Dec 2026 16:31:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C7211F000DD;
-	Wed, 23 Dec 2026 16:31:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798043469;
-	bh=Ac3IjRrSvtZ32G4cseImATxJCuZyafopKEJ2anh74r0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i6p0S/sVk9R5W1QZb6g8UPx2xlcIrR6ffVuUzhDal12+JbdYYCVT2O2wvIbZmeMaq
-	 Vul/iK3CFmyyYB04oUteScy2igxKRcVXzJN4V4+T7fJfA+fd4czVJj9gjR9fyZJeOJ
-	 eMJzh76IDLKE+Oh3ABwbYtdngmMQYwJpK3RNOETpV5/NAW6CCgunCFXAZRGvR8fpbN
-	 TBzJKp6UmYdnCrjbLuq5/NqtX1/ibwTeE+NJ3hc3hQs1ECAGA5BesrG31Tdw8L68Z+
-	 ciKqyF3Fw12p716lA+HeRtw4xSh6cI1//xfU238c7BTogIJE6tXLk+cAWZ4OnulFm+
-	 SIWzkGP6Gnssw==
-Message-ID: <sashiko-outbox-286407@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] selftests/mm: cow: check malloc() return values and fix
- memory leaks
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lorenz Barta" <lorenz.b.barta@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>, "David
- Hildenbrand" <david@kernel.org>, "Shuah Khan" <shuah@kernel.org>
-Cc: "Liam R . Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>, linux-mm@kvack.org
-In-Reply-To: <20261222163041.67416-1-lorenz.b.barta@gmail.com>
-References: <20261222163041.67416-1-lorenz.b.barta@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf08.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=CW0KnDps;
+	spf=pass (imf08.hostedemail.com: domain of 3BvgrawkKCAclhnslzoh3nvvnsl.jvtspu14-ttr2hjr.vyn@flex--eagleshaw.bounces.google.com designates 209.85.160.200 as permitted sender) smtp.mailfrom=3BvgrawkKCAclhnslzoh3nvvnsl.jvtspu14-ttr2hjr.vyn@flex--eagleshaw.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55f803d850aso33821021cf.2
+        for <linux-mm@kvack.org>; Wed, 23 Dec 2026 08:34:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798043654; x=1798648454; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GiyUwvmu41T+VnxY9Y4fkDPUFNXHFYi1YqvjEIkuqtM=;
+        b=CW0KnDpsFi7pmEH1E07y2HZMJqETdXz0j4hQgzVvWFuAdIKDgyG0RUmIeEDPUTbcUa
+         QhMmdSBge3Ae9vw3BN9Yl9DGEvwXtzXMs8v7MWCbppJyz8CFKMUhKCuhIJ2JL0JYIMMm
+         rOLdhDdHQ0PLGsmethZj27Jva0Yzy+kJq8KEGsLp/rBoclXoK/F9/4oqkiLWvpsC5ZmR
+         2qNUAUloGpxA3GAkHKVtJq5s3tMQJStRWmFudoUlSlu3lGNqlYJNw67R3Y2UmliQG1JX
+         j4/55x6wd11wk0fSiKSv7V/HgxMz8rvXwDgdWGO/E6/kniWrbsqLPp0bC+A2RCtlSexU
+         Chfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798043654; x=1798648454;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GiyUwvmu41T+VnxY9Y4fkDPUFNXHFYi1YqvjEIkuqtM=;
+        b=L4ym1RULW3Jue0+h1F/1wp4+cFLQgNEpgu+XNHmgGha8RZ+3kdb9NztqvuZkYhrC62
+         JzPWLTmBokjjEavWEHRFvw9LB8ADqv1xtd2nX1a+gDdPckpSXoNGHF7pU2yfBZ2mYUGQ
+         O8adsmFtqvt/CTu4BFCPkFRifqyC1QPMk3R5Huo9T9b3qHe8jgJHJJS64oitw/I2WCPX
+         wiR5zxQJ2RBOxWXE4EE7Edo5Zo+ad6q8VhIJmSRQgBqtKX3cv5dSgm0KYHdgArLKFHC7
+         +H89qmo76a5+RDutmPQqjNquiNo7HOLqn5UEmT3Mxr5ZEB7QywCCsNwiwlVRbDSv7J85
+         8Wxw==
+X-Forwarded-Encrypted: i=1; AL+hErGijvupAD2KG4QcGNf7eIf6kwCi3hT1lEUcUeCj9nunpYhyStypc1Yj2mZpn3IwuM0b5LHKDc5+Mg==@kvack.org
+X-Gm-Message-State: AB4q+uH0/x+gsjI5wfG5D5qSmH/j5dbhvZqdYUtRmLomsZZsoVkRaUtO
+	czkuA6wfnjLGhcpo6ud4bjIeZZCLHYvaTbEJAyXPnYz8E71VBJByUASqUiAVndMGTdSjzQZG6oN
+	9Z+Kyo+WZceVQVrL3Xw==
+X-Received: from qvre2.prod.google.com ([2002:ad4:42a2:0:b0:924:8347:35f3])
+ (user=eagleshaw job=prod-delivery.src-stubby-dispatcher) by
+ 2002:ac8:6545:0:b0:560:8bda:5b8 with SMTP id d75a77b69052e-5608f48d6e8mr106786011cf.54.1798043654311;
+ Wed, 23 Dec 2026 08:34:14 -0800 (PST)
+Date: Wed, 23 Dec 2026 16:34:12 +0000
+In-Reply-To: <20261117155431.1654298-1-eagleshaw@google.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 16:31:08 +0000
-X-Stat-Signature: 5bdgzhuqabzmsqrzaqj6xqd6estxynag
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Mime-Version: 1.0
+References: <20261117155431.1654298-1-eagleshaw@google.com>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261223163412.2131173-1-eagleshaw@google.com>
+Subject: [PATCH v2] dma-buf: heaps: system: zero pages after set_memory_decrypted()
+From: Ying Xiao <eagleshaw@google.com>
+To: Sumit Semwal <sumit.semwal@linaro.org>, 
+	"=?UTF-8?q?Christian=20K=C3=B6nig?=" <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, linux-mm@kvack.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+	linux-kernel@vger.kernel.org, "T . J . Mercier" <tjmercier@google.com>, 
+	John Stultz <jstultz@google.com>, Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+	Brian Starkey <Brian.Starkey@arm.com>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	Jiri Pirko <jiri@nvidia.com>, Jason Gunthorpe <jgg@nvidia.com>, Jacob Moroni <jmoroni@google.com>, 
+	Xuehao Hu <xuehaohu@google.com>, Ying Xiao <eagleshaw@google.com>
+Content-Type: text/plain; charset="UTF-8"
+X-Rspam-User:
+X-Rspamd-Queue-Id: 4DBC71601B1
+X-Rspamd-Server: rspam03
+X-Stat-Signature: dyhwrwobqd5uqgo94g3juknunuihtcui
+X-Spam-Status: No, score=-27.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: A78F610005A
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1798043470-420870
-X-HE-Meta: U2FsdGVkX18s7CpBMd5XbABCcx2rMZlXPJrC4lOIAu53asvdp1AxXqSe96udHTuFJkb8kM931kC973bG5tBBZnbtc1NEGak0Y3mOhsDRvYJCteymy2yd0UZmUcjHlflkfz7lFqmSmJpXZeb435IHR8iGxnyBTSFco/T6HE5jOjqvYUBd5JwtTbHdpfePDgQ3qquAchyKDxnmWu33T4qSZ6/gDa+QqHC/h3yVFIt8VaZORvwxAELT8rhAtCLMSlL05qu++TigdUOBfcRi9W034XlasptW9Aq3UJYPSxk/qiHLqIRDx3DRTgCkChXyCQ0DQk3H8b3js0mAYbLZDCFJ4zF3hvtuUNfPnex7Sz4aqyB8nsZn5KUhx9pOsFXYf+IUD7eOkOpFolBCNmuqKQWP4fTrP7Wt53MGm/rOsi8iONrIOu9od5kP0oDgYd5SmsipDqwbrsnKbi50HXlN4ZPK87sCTedboOjwl6GFLq2uau5B5dlmgW0RE2+Vbl0yZJYxx/FcibAvTz5nlI3NF/0QZ4n4yRwActSUezb4VJc1vY5snzWZ2liN4nDAt099iqqzDmMgFVb3aoee9Y9Zv/ASrJSLsHaCmdd4O/jCpqx8RPAl5frq5uIEu5ltfInctDVkBZPOc6xGS5CtiwGdDUwnFIw60owLvyLMQ2eCcdaVfeV2TilWIQgxReo11O3+DU9oWAGGtea0u/GhtziYBr4pnGy8ndkEDvDImgqsnsBlBBunK4pvmHBtimIU9NGIqaZzSDdd/TCJWmR2gKqeOxUWP3/bCisO2y0vKJnUOq+e5cvMRq5laPB7BmZc5TdH6BYv28So9MC0WeMBrd1BPe8lfIoLMQKT1KHfyA0ksrAP2dU44/QdIRnVED/4Mp0RJC/m/uug9l1W2huVrGH61NzEIUbkubRFi4imZG1Vv6/Eebnjy52jCRaS/LEXn8oxjM6alTLBf3ttRWvTvLrVlfn
- XnwZnGuy
- rB9KR7ZccGEMNOCmyZ2YDGn09Gy3Q3m/EFhy4gntnAnNrx5QSa8ptogsDF92CeBW6slKBhrHt5h3QyRSNqfyCqe8pGy+NtxC/a3/2shlgfTpq4T/aAgPBnxefBR3LKxTb3nNfoa9Kjp6pxDm9Hbct3CqU+y7/lhx4Ynhsf3xyok5M7k0xtJggx+1GyiQ7U02Mlwc1CSPK/uLB7UBUeGf5zhuU2W/3tn6Ji7V29/EJSSF/X8W2yra5AdX/JN+cgnr4Htv/ewFl0LYkWCgmPOrIbn+n0bMK4V9nGfmzNQldPRRl4qfYzLrBkesggm2gOC2cSOQcQBZPLXrR8+ZIeclhNu/ve+fVHXKCuIJ8W7tybOewv0M1GKq3skvsbE/fGMygzM85I4nm4g7G9A1IYQ6Njy/UQv7Rtb3czt2zb3wy1xn7isFJ7iTdWM5BvfAokhC0FBnL5lQVeALtBmU9fPPaMlmaLToNVfakVsfH3Ol//+xkzGlbFi4+7mAn7puBQQibmv0TYX0/3Twb4W9YwqquYTevMmMm2zLsL90Bun5p/DiWVS9T2fAD/4bmzV4//94VjrKVm3TmKrk0hEjv397FCyMuhaYSBnLq4IU6IMO3KTDGkAgMTSWjrsQ8ZffMiiT6+1NE/6LZ4Ztbe9BAHu6hPy4dclqwOIvfDZN9iLqVUs6z4d+3o40lsHSGtF+lkLmIIl070RXX1dRznzbQVhrH0juJ3ftV1EZFOGKQo17PhU9AnYRnlAxcB35xUBH+U3x/GgR0+AV1xotAxdJRDoFU6tR6ypQzsqa/0+zb/Se0ZE4FdVSgjUuTeP5nRIDsMDVzxqa8um3JWxIIjnz0qB2Vwy7Bdw==
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798043655-634387
+X-HE-Meta: U2FsdGVkX1/XLpvfG/hhEUWg5GVWDqOd9xO4Pbs0pM0HNc399tYBLPoTpS/RGd/LL1rEdOFd2+N2VdqxkGGp6GT46G+dgy9fpbl1d6sbWhseUwlBt0iTkV+5mB5gh5axkikVdPqv1VUmu+qDgAEYt3McYNaZEkMd7ncduWi5AfdyLHKxiayAo85Y7mVbuRul9iyVnonFYTz0V02MPkMRICU1TIBhFjekuTT5chT6n2pbCESUOaX5gNSS0yZo8HCLX6gEv/sbZVeGhDgdRrHCCBk1Gwf7YidYNy2r/76tpN6dbZ/RDhCXabLJJ4z+TfnJXH1M3z9WHnA6MDXxmbbRZ9wYC0TaecNNeI3Ix3Ouc4Q5Ix/qRkL2geTC22jjXkKyyalWo4ObG+OhUqEq0shLSkpxIZpX6ZpCfvG4ql5HviNR69bvrekjJ2fl4R00lkOhWYnmlXEjOzDBifAq1EL+NNqArAVGDULQrVK6RxK48sIJNTF0Om0Ik1dQon2k+sgI6fH5zYzSnR0+AI7Eory6qfouJptwRij6jfRC2RtbGa6vGXO5phV+cj/5X3wFr0iGmPPZwWjUGVcKZSNhHdLNQO2vt06HNMbFTw7G+cevFLzLuGlVsymbqDZ8wxGlZqkaVqIwKrBFleSy+n36Iw7O1YuSCXQjBJTIXd8PLQXzcw6jWhx9Kf+76C+GQWmHElyZ1b/7wVGi8wbNShRYIXKJSO0LWb0yYiRQ3MfTcl51YxvIQi9ef6D0Xrn05AaMJczOpXjPxqJNyXWTnNFRyLRha2e2IGs1lSaem7qbndSLQ9eIzWRplj9EZPOTKeq5XzF69KDL9UUzsD+RzSmxVFmbAi0Kp5p4tOGFsotEQsemI+7Lt3wMUt3tfsQSEDU8OinUr3Uxyn6WXuCoNUopHn/wQufUqtEHoOsZTixHgv4oQc740u7QOIFCHiedxmJRT3bRxCYmejbvMVk6X74nzC4
+ a5FwfCdY
+ 5sha0jexMfwM47hWz83xDGW28xet1itrIjqEQbp/Q/icnVlSFrJmk5WQfCzpMLWucYU4qjbPVfTm9ZL7tNSu5QN+CvP2VEKHovTvXOTKyoaf/bNBH959TKcRgg3ZuZJKkDau7/r0Ec+aPOgXdAEs9Iw41yrgBAIli1Hqljmxg5ajRKhXd13iKg22UxCeLSca8VXsquxb37d9U48EXCG2NjxMYUan2nneQMPYcaXiroJZ52wLaCBPdWq0MhPgXFGV3EWABu8cgykld3vvc/yIK0z8I6Laqhm2Dc7qJ6By/S+BswXKukgzuCsJCIqhorG6ZLXPF0XyOMyR0aDmez+ekVfBxj74Va+xZp1DvoMBmkMse8h/qfnvZ/tZnTn9Bmrl6GHRNTTJt/+MH6+dC0qI2np9rprSnnerA4eOQVJM/3v8MiO/JBaefLGZE6okjVsB81hApR/owIGY+pLIGHZJbmtDFkHVWAvA/gO7+5kzyoH1XUCewmQ8Aa8O203x8mIysjsbgiGRJAUjiLyQ1uz0vdAHB1GEQ0exOLJDq46FF0szZe+HdfT1XX+wSUUl7/kogq3I/xzJHPMt4YDv5c9EPqG0sVgwZkRLKaVMVuApua8yq8MfiUEu8RMkeJex/bxruSxWhQzZ3jNdfgpagHq1cl6iywOsvlOcS6+FqMXrsQ7IO5arWKtFFHD+dBNYVVQVKZ+lqSgUOWzsbxHpx497zKfCxznDBJaP/rfz5HXshgleswYNRVTe6JEb9z2iJSxkJvQwtz2NyYrQhH/hoVdZjWDWSkyIP4YX9aqPsNA6E3CWkdg2OA2TtFmXan9BRDnKubUkBVdnigKjp7wzhoGkWA2qJ6CDQGBZ2Ui9REQnZjPYQGz8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,86 +119,62 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] selftests/mm: early child error returns in cow.c deadlock
-  parent
-- [Low] selftests/mm: missing Fixes trailers for cow.c bug fixes
-- [Low] selftests/mm: back-to-back malloc() in cow.c may clobber errno
---
+system_heap_allocate() allocates pages via order_flags[] with __GFP_ZERO
+while the direct map still has the memory encryption bit set. For the
+system_cc_shared heap, set_memory_decrypted() subsequently clears the
+encryption bit without re-zeroing, leaving ciphertext in DRAM on
+confidential computing (CoCo) guests instead of plaintext zeros.
 
-commit 1819f0806795fa2706a1ceb69902b1c98faf524c
-Author: Lorenz Barta <lorenz.b.barta@gmail.com>
+Keep __GFP_ZERO during alloc_pages() so private guest memory is zeroed
+before becoming visible to the host on platforms whose
+set_memory_decrypted() preserves page contents (e.g. arm64 pKVM and
+s390), and zero the pages in system_heap_set_page_decrypted() after
+set_memory_decrypted() succeeds.
 
-> selftests/mm: cow: check malloc() return values and fix memory leaks
->
-> Check for NULL return values from malloc() in child_memcmp_fn(),
->
-> child_vmsplice_memcmp_fn(), do_test_vmsplice_in_parent(), and
->
-> test_cow(), and free allocated buffers on all exit paths.
->
-> Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
+Fixes: 78b30c50a7ac ("dma-buf: heaps: system: add system_cc_shared heap for explicitly shared memory")
+Signed-off-by: Ying Xiao <eagleshaw@google.com>
+---
+Changes in v2:
+- Drop the `flags &= ~__GFP_ZERO` optimization in alloc_largest_available()
+  that skipped encrypted-side zeroing for cc_shared pages; on platforms
+  whose set_memory_decrypted() preserves page contents without pre-zeroing
+  (arm64 pKVM and s390), skipping __GFP_ZERO exposes unzeroed private guest
+  pages to the host between set_memory_decrypted() and memset().
+- Drop v1 Reviewed-by/Acked-by tags due to the allocation change.
+- Link to v1: https://lore.kernel.org/all/20261117155431.1654298-1-eagleshaw@google.com/
 
-[Severity: Low]
-This fixes unchecked malloc() calls and missing cleanup originally
-introduced in two commits.  Should the commit message include these
-Fixes tags?
+ drivers/dma-buf/heaps/system_heap.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-  Fixes: 69c66add5663 ("selftests/vm: anon_cow: test COW handling of anonym=
-ous memory")
-  Fixes: f8664f3c4a08 ("selftests/vm: cow: basic COW tests for non-anonymou=
-s pages")
+diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
+index c8959eadc71d..08881bf76e74 100644
+--- a/drivers/dma-buf/heaps/system_heap.c
++++ b/drivers/dma-buf/heaps/system_heap.c
+@@ -72,11 +72,19 @@ static int system_heap_set_page_decrypted(struct page *page)
+ 	int ret;
+ 
+ 	ret = set_memory_decrypted(addr, nr_pages);
+-	if (ret)
++	if (ret) {
+ 		pr_warn_ratelimited("dma-buf system heap: failed to decrypt page at %p\n",
+ 				    page_address(page));
++		return ret;
++	}
+ 
+-	return ret;
++	/*
++	 * Clearing the encryption bit does not clear DRAM, leaving ciphertext
++	 * from when the page was encrypted. Zero it now that it is decrypted.
++	 */
++	memset((void *)addr, 0, (size_t)nr_pages << PAGE_SHIFT);
++
++	return 0;
+ }
+ 
+ static int system_heap_set_page_encrypted(struct page *page)
 
-> diff --git a/tools/testing/selftests/mm/cow.c b/tools/testing/selftests/m=
-m/cow.c
-> index c8c26b26ff629..98a040eca578c 100644
-> --- a/tools/testing/selftests/mm/cow.c
-> +++ b/tools/testing/selftests/mm/cow.c
-> @@ -120,7 +120,10 @@ static int child_memcmp_fn(char *mem, size_t size,
->  {
->  	char *old =3D malloc(size);
->  	char buf;
-> +	int ret;
-> =20
-> +	if (!old)
-> +		return -ENOMEM;
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
-[Severity: Medium]
-Can this early return deadlock the parent process?
-
-Both do_test_cow_in_parent() and do_test_anon_thp_collapse() keep
-comm_pipes.child_ready[1] open and wait in read(child_ready[0], ...).
-When child_memcmp_fn() exits before writing to child_ready[1], read()
-never sees data or end-of-file and blocks forever.
-
-The same happens on the malloc() and pipe()/vmsplice()/munmap() error
-paths in child_vmsplice_memcmp_fn().  Closing unused pipe ends and
-handling read() <=3D 0 in the parent (or writing a status byte before
-exiting) would let the parent reap the child cleanly.
-
-[ ... ]
-
-> @@ -298,6 +326,12 @@ static void do_test_vmsplice_in_parent(char *mem, si=
-ze_t size,
->  	old =3D malloc(size);
->  	new =3D malloc(size);
-> =20
-> +	if (!old || !new) {
-> +		ksft_perror("malloc() failed");
-> +		log_test_result(KSFT_FAIL);
-> +		goto free;
-> +	}
-
-[Severity: Low]
-Could the second malloc() clobber errno before ksft_perror() reads it?
-
-If the first malloc() fails and the second succeeds, errno may be
-overwritten before ksft_perror("malloc() failed") prints it, in addition
-to making an unnecessary allocation.  Checking old before allocating new
-avoids both.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222163041.6741=
-6-1-lorenz.b.barta@gmail.com?part=3D1
 
