@@ -1,108 +1,142 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 46973606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 13:21:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 43138606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 13:49:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=WXMH6y/0
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=PQ3pXEfD
 Received: by kanga.kvack.org (Postfix)
-	id 1ECB16B05B8; Wed, 23 Dec 2026 08:21:53 -0500 (EST)
+	id EAC1C6B00EF; Wed, 23 Dec 2026 08:49:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 19B4A6B05B9; Wed, 23 Dec 2026 08:21:53 -0500 (EST)
+	id E83C86B05B0; Wed, 23 Dec 2026 08:49:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0B0B66B05BA; Wed, 23 Dec 2026 08:21:53 -0500 (EST)
+	id D71E56B05B2; Wed, 23 Dec 2026 08:49:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id D78716B05B8
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 08:21:52 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 5D0391606A0
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 13:21:52 +0000 (UTC)
-X-FDA: 85575310464.11.57DED03
-Received: from mail3-smtp-sop.national.inria.fr (mail3-smtp-sop.national.inria.fr [192.134.164.98])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 19572180002
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 13:21:49 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=inria.fr header.s=dc header.b="WXMH6y/0";
-	spf=pass (imf06.hostedemail.com: domain of keisuke.nishimura@inria.fr designates 192.134.164.98 as permitted sender) smtp.mailfrom=keisuke.nishimura@inria.fr;
-	dmarc=pass (policy=none) header.from=inria.fr
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 77E436B00EF
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 08:49:22 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 0317FC0624
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 13:49:21 +0000 (UTC)
+X-FDA: 85575379764.09.FA90A99
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 0B71640007
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 13:49:19 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=PQ3pXEfD;
+	spf=pass (imf07.hostedemail.com: domain of chris@chrisdown.name designates 209.85.221.50 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798032110;
-	b=h51GAVxj98isd1A8/Q5rdVILAxDAWLucuLSih6t2TcGnK5vm5o2Rlv7c5brHiE7SAb6AVV
-	9B6a1GiCgvir8p/+WCNVB0J6HrmT3etXOOf35LIcnWbm75uafB+Bh81ZHlod3oazybkhTX
-	LMyyGWb43SvVDK29tm7h0rvePFybxm4=
+	t=1798033760;
+	b=BObGIvi6p2ygnWpRasSPTaRvhiNdXg4+PM5ByWHiA4XUVjkxEGugtchBNM7VOWTimALhBb
+	lFwzj6VPJhqxP4LkBCcK2TSQyrfk4yUx158X0iax2rEwMrYYZ42/cYMCswtpVClUd3ai7T
+	a4QDYO4GyUPMxHQP+LkDzSBeYvKEhIs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798032110;
+	s=arc-20220608; t=1798033760;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=JxMOtBL+l6egLiQceUQRpakPBlKeYy9K3BJmkZPQd8k=;
-	b=t0iAalF7O5BnnkruSd1HmDxrw7CZjDTJMmmFNv6OWOGhW4HhXsWOsrw9fPvfsCeewWJjM4
-	N6Ea5IQ+V8DewWR24uRbwPHshQsrCbML0uKjjwd6fkxt+hVeo7ta2KQwRJST6h4iXZi50u
-	JUZdpc8VLzpAZms09ZsriySpiZlEbD0=
+	bh=VsR7q7Fmuzphs1oe3AWY8vRAwI62Qgs8qzqtSprS3Pw=;
+	b=OZWfrTF2yXjt9GAQ8+D2RHfdZOzphNEZzW6uAw+RuHIQfuTZcJLJfQyOQR/17wLwXDW0QF
+	cDQsMCDPdSKEiZiOJOnQuhtpEhE3GRNF25+c1QiSqu2PEdvGuJ8sPMw+svWa6Bc4okisk4
+	NsUkmwmo9pcj/xF3affhfoMrRkoMrKA=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=inria.fr header.s=dc header.b="WXMH6y/0";
-	spf=pass (imf06.hostedemail.com: domain of keisuke.nishimura@inria.fr designates 192.134.164.98 as permitted sender) smtp.mailfrom=keisuke.nishimura@inria.fr;
-	dmarc=pass (policy=none) header.from=inria.fr
+	imf07.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=PQ3pXEfD;
+	spf=pass (imf07.hostedemail.com: domain of chris@chrisdown.name designates 209.85.221.50 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4f10ba7c9beso1257029f8f.0
+        for <linux-mm@kvack.org>; Wed, 23 Dec 2026 05:49:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=JxMOtBL+l6egLiQceUQRpakPBlKeYy9K3BJmkZPQd8k=;
-  b=WXMH6y/0reIA7yZeotZPEtRTrlQJton7ENuMBOs4XgHtLzHDGqN2h0In
-   A594KzwVlrYhbfe/GLno4DW7EohJ1Cq5trf2o5SLh2Zia7C4rZQg9hRav
-   lZpqhhQPn9YX7uIajWiuVm1vGP2yIjljPPZaD6/96oq9SKAQr/wCIJuH2
-   A=;
-X-CSE-ConnectionGUID: 4FW0N9uFTz6ORVJebuw3VA==
-X-CSE-MsgGUID: 8LqYrmEcRxaDu6TmQzhjWQ==
-X-IronPort-AV: E=Sophos;i="6.29,122,1794870000"; 
-   d="scan'208";a="166399643"
-Received: from unknown (HELO [10.20.176.145]) ([193.52.24.23])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 14:21:47 +0100
-Message-ID: <1ca9e7bd-4dbd-43df-922e-e7bddb278483@inria.fr>
-Date: Wed, 23 Dec 2026 14:21:45 +0100
+        d=chrisdown.name; s=google; t=1798033758; x=1798638558; darn=kvack.org;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=VsR7q7Fmuzphs1oe3AWY8vRAwI62Qgs8qzqtSprS3Pw=;
+        b=PQ3pXEfDcF5+kdoquEC/w9M/jSUBDlFxsMW9n7tqf780At0h0OhSA6+yeeCXrEZl/N
+         YPPOBTN87bmjjx7EMls3bq5xNJTC00qNwv4qJTtAv1UJEavPlqRJcDzvaMeSmdxGY4I7
+         6HR2bh8cHINQwQLKECyheChJzSS9T805E6b0w=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798033758; x=1798638558;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VsR7q7Fmuzphs1oe3AWY8vRAwI62Qgs8qzqtSprS3Pw=;
+        b=UrGgpY0kTngg+6xJWYlrxukVhvq8H/CatHuS2eJCZColEh5AglC/kz/HjdD1DW8PHl
+         6PXHhHww45+gP18htl6x2QGnw8/iqtcrxelJuDJDNSVNUi6nsfKrEKe81VF5R4NZzp/a
+         PxlhUZqvajmCR1kRalR47KJcHy9je3mMMTH9Wn5A/xDCG/+lebXOaS4QMylFwg8yJjjJ
+         6PLC1rfGeO4L3YWVOKfq7EFuIZ3WEVzPc1rSwbXOFVGaLbyDY3etNdkVS3Kp5I3n/zMD
+         U7o48Yyk2pG90U084XCLo510OYBXTdU45BhGonNHAU3aJbpx8rGZk10XUUse/KUF8gN1
+         +Zrw==
+X-Forwarded-Encrypted: i=1; AL+hErG36wdZRpwbwjqPsVgijkxOCNiG5CW2N5BlgrNL0PbqXjd5aZnrEqs9KZGCWtbGp9/OUS0XzXs5gw==@kvack.org
+X-Gm-Message-State: AB4q+uF2rQ0jM2hHvxFMt4k5C+jkbrVNc9uGb80S3Ntua4x3ouagxQww
+	IbLzwfu1vC91PFHF/HvrtUi2mrHAnxSK/uyMMOL9oE9PLUSCbXmoa7FiR3WDQsjAWuQ=
+X-Gm-Gg: AZFdTZf8tdoisVHGdTlcSGaSvTTuUkXWpddFIVgvm8ORB/sQi6stMoEEGmb1jjhLDQY
+	WP1BwESxjuT6s4T/pg2PNENw+9YMhNj3gxyl1u8E5IlMfBUXURCHSHtQXYyCYFvKpMaOcP3/IWJ
+	xCvwY6uuqz8jrTSpre1d6iqbJTq8OvJak9J9R3b+rVUHBMXTsIAmTzfCWttZ8p7rD8mlEB+Gnvq
+	mkHNK2Iyy7fpRDTQ4shtktmJSXLjPeiJfHXHUvG60bs4t3e2QUcF5W0Au6DdX1gHLOjPY5BcLGp
+	aW2/BEhtr9Z4M4sJcIg0IoOJzZmSpmKZOFSlWY9JDiVRslOcyi5+Bb4tBLPubsEKWlnWio+D/gH
+	WVOU2lnQFcGaoLmLQChl7Oz2Db86hyth7e9QKrZlQ/YYansPYxSXXvtopO/cfpZAllDbh/W9sBT
+	DYNv74ISk2PlM1C0q0hpSwc6jHsW3qo1OI7YlW4rkhCBa9DFGRWHWxVwaZvvpFxE5TpwrGcZ9G+
+	qskXEEQyqA3TqgyGq/joJadVGoEFeOAYfJrUMt2vmttrhTAt7uAZu3Qg9ssAtrWfDFnuAHvms+z
+	xZHZlhEhSZf+tcQR+SLx7LpLcjGQN2o5rb8xG6XyMuYBT7zeORxkQ2hZ9i2KO7kcesRZD4pygkl
+	NthXw4qBE70llsbp8KOA1KGflsIfxMd58ZPbhhEEwEmlyuA6Dk4IWtAGCh0ylLYL4N7K9ytffzN
+	v80cDnJmUZXDNlhwjNVhk4UckkyeLFCCw401YarWUVof6piYC55aZ5jQ8UcvLNTdkoDtHzcrA0b
+	HpG+PpiD8S7
+X-Received: by 2002:a05:6000:2681:b0:4ef:dbab:1696 with SMTP id ffacd0b85a97d-4effe8c38c1mr10359356f8f.18.1798033758296;
+        Wed, 23 Dec 2026 05:49:18 -0800 (PST)
+Received: from chrisdown.name ([2600:1900:0:4a05::c01])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef7e07b22fsm30351628f8f.44.2026.12.23.05.49.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 05:49:17 -0800 (PST)
+Date: Wed, 23 Dec 2026 13:49:08 +0000
+From: Chris Down <chris@chrisdown.name>
+To: Barry Song <baohua@kernel.org>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	"Liam R. Howlett (Google)" <liam@infradead.org>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Michal Hocko <mhocko@kernel.org>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org, David Stevens <stevensd@google.com>,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Thomas Andersson <thomas.andersson@gmail.com>,
+	Yuanchu Xie <yuanchu@google.com>, kernel-team@meta.com
+Subject: Re: [PATCH 1/2] mm/mglru: actually full walk on memcg_full_walk
+Message-ID: <ayvRVLTTPVdunAjR@chrisdown.name>
+References: <cover.1797540904.git.chris@chrisdown.name>
+ <aecb4711f69942b318211b87becbd12accf42f87.1797540904.git.chris@chrisdown.name>
+ <CAGsJ_4y_5wLjg9EXB4_K69R_r_Xz+HjvGQQ+LgiZ5ijNiErzRg@mail.gmail.com>
+ <ayk65K650irphmo8@chrisdown.name>
+ <CAGsJ_4xJ8T5p2Yj2HULYv2pdpB2zyUZzaBQ6t4kdjdWTUcnsyw@mail.gmail.com>
+ <ayrHA6xJEcxwqcbu@linux.dev>
+ <CAGsJ_4z60W1+MTZE7PeA3Nnh9=3v38fP51etnb6EWJmXbGE-9w@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] sched/cputime: Fix leaked and duplicated vtime at switch
- and fork
-To: Frederic Weisbecker <frederic@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
- Juri Lelli <juri.lelli@redhat.com>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- Dietmar Eggemann <dietmar.eggemann@arm.com>,
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
- K Prateek Nayak <kprateek.nayak@amd.com>, Wanpeng Li
- <wanpeng.li@hotmail.com>, Thomas Gleixner <tglx@kernel.org>,
- Rik van Riel <riel@redhat.com>, Frederic Weisbecker <fweisbec@gmail.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
-References: <20261210144948.361872-1-keisuke.nishimura@inria.fr>
- <ayE9zh6vO4_Kd-4l@localhost.localdomain>
-Content-Language: en-US
-From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-In-Reply-To: <ayE9zh6vO4_Kd-4l@localhost.localdomain>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: tg6gafidcj5nya7ask5zpwikk7ju7r1o
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAGsJ_4z60W1+MTZE7PeA3Nnh9=3v38fP51etnb6EWJmXbGE-9w@mail.gmail.com>
+User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 0B71640007
 X-Rspam-User:
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Stat-Signature: mqygrrdcfurykszuc1jha5sthqc98m3e
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Rspamd-Queue-Id: 19572180002
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1798032109-45876
-X-HE-Meta: U2FsdGVkX18F5SZOAXpF2Ir4SDhm6BKddNI8gCOR3Q7dwStBFTTq+xe36uXQQ0X07+hulpb23rPNl7cKbiYAUFhqVCxvCeSGtvw+Kn6xUoyxwXDCACTAhNh1cqVKRXnIAgsvTdDUGjFn8/bZR/vh4i/6wFG3vw3u0fIxUMY17Xsz/fag36p781Gcy6GSspzD2A8RdkA8bhIKkO30bouyJC3DCzeicoAbHVC20jOdD4r4oSSJFtRxgsTnA2G2es6xWrHW22RLjYol386QLCRTK5ivaoVjRG94rR2SMkO6XTK6cidTbn8G5Hp1MRzl2ua63l2Gv5SZIRVYjr0yvxFCbJ1eIVBKQ05jjta3SXR9Al43xcduk7fDsv9NDCjmcDc0AlwCMPq2jaAZuawVnQRr5l1N+U5eUZMUXMEyrlX5ks5pN8/JdWc/cAkX7H8WsB1r1bqLTCz59wIZU9+bb28KVYSu4Z2lJdoCeVbq7nq+YBPngxgWGQnw2OsEHzQLjhrzgEDtV4/VK5wW4PABZIknZh0LjwUd7NwuXqOafrIUcQTe5W34PwTONnOasZnXI/fb9oaryQOJcN1R0EjLJjosQM2zjMoJ6hFKVXDf0he6GiBRzCqz1yqdFIenO5R0s3lR6OfPTTq8DoVPJuqvs+bFNtYhD1FX4tX/JjX4ZTmRBhbvOIdsMxgUFg1kAgOzStn/Vj26hzXrlsOW45neIT7xDZiXtFoClNRaInwvsObfFY+ORIxNr8Y6bVfQXuXYniqvh3TI659vUXCqPoW9uZT01gWfKdv1elwnGAdkTAyY6rZu0jLu2eYm5VHPqyzy0DobMyN+PwietuXSbC1xbRudSk91bMTqglYZnGc0H5n2BgTUhWWa8vn7ZSkQoH9lkD/9uIGLVplVwZzTcJ37LGlYzrcfBF7iBU7az1hAu1/TUYCEOzBDdFIcX8JWheZyxc38ATVcBSXikOG5qErhSm7
- lLZQkmBo
- UpzLwBlf+T/iqYGSRgZRzPcRe4dY1aqw+jpg//tLk2ykIII5L0KC4kaHgklpMyMr4HNylVOQiVKFdZYnb0LS14RiEbGLnAGr5zwFGMN/JvMEdYgRWi2AlGPQhu1pUCRcvymj8WMf6KHFcZdH3DLzhTOMvyUKy46/Y+lFCpVIFs1UnOgklAvisxi1H1l9YyoNJrh9asxBFv2fQz1qtHwHY2IP9lLH0XqCWBKCpqL1JzMKLHcjpNW9CgjrhjPzfG1l6ei+R5MNiwpBr9kQVbbGdAdgZ4Z7oQ9M6arTViWDoAQdB7rU8Bb80NMoxXNFbNwUMqRGWkGCk2Ml0duifrc6laD7QyZwE0iqs2OLIkZEP5lUfey8KbnDE4nxFcFQNIgcB121ovkoxgooPL951YlPHUvKBuyi1xPhjWdhOEmWOklItjH6V+8jLS/QSzLXJPcSAz26aup5W+gusdHT8dlL0ySBFC4Ymco8CG0t7MmbKw6OQsfvoB8aUgIfAAoPN1feUFSE3
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1798033759-265353
+X-HE-Meta: U2FsdGVkX1+1ByMJygGIQhAgpmeKw84t0LRz9hQgYDuiMt6OH6ieRM14458XJlLpNMQw+4L0jrVzHwE6QkW3PHLJjXTSAq1AR+474EddjXY3SR72G0+jCK8F88CxI//roxdAmiVWaa/TmurXknIpKU/cKydqTpUvhaOr/OBuXtm4jYPCqMBJvGYGT1V4+zG8kVN01EvFrTXNze2xdpzySB53+D08g0qc3uavwbz9TugkDfb5udoFhC8HtEwFScFD4UyRxdoMWMhO4lOB3NSHH4qT1AKIQa9/an3y1/Jb0qpdOy+4UElm4mHS69sEdPMxX9EKwjoXQPfRS2Jl92RzGUrpY3z7Xx+XrVQIyuelRTAFoUXaTk82vG81MsRUw9a1MjDww37y3WABGWLsfiNHmrF76UQg2O0BbISLerhy6OcUZOIe29DASR3OAljtqL4dUmWYB7V+3nv8JPr0FVySlvP1h3LXxxkWZMrK1CmoMcgqaqChlDSIe+KX4wA5KVMRKz0ErZTIDYFmMaVIeq2dO9AUIB+8uu77Fun65okb3Z7k3v7gjxQ0n9/05roVjspBuqne1h8LA6SWKU/64hImUwWBho6b7/tO7S+yr9MqsmbKEKCZpQCt+pbrOXWM6dIQdxhoQkQ1ohLuxd6X8qt5CWm9xWVQ7NK2rVx2+v/QuCYE9vySrsQFgcXArD3IB62GsADEP4zXs8etq+sLLu+akr6LBgLEJf8MWmrgBftFn3y3oQ9tnwCpt41eX57QS3eqnq+cPw457kCWEF3Cx7/CT3lVCvIn99h2BSkVe1GOLzGfez9KKOLQpTuzK8V1KkUWZeJl1JEu6R3GTRFVVAz7+vtvZx6cT/4TWMGN7hryuDMvpqaemdAttXTXm9mwFSo4LNSO8r8rYuHbOuwK7kgL53q+G3u8Cg9POemPij0wIJw0M2Dllp/+oGcEUtxHNcMBdxjvV9EF0Q/i+xZLncF
+ pPhfNrZu
+ ic6ChqhXVMGe+0CK65CatMb7UVPLYGkmaNu9n8kj7S8ovunCOdGf3e5nl22Usrb5pIQI0eDez2+LDYv+l7YvZQ88BJ/swxZgx13wtdVXW8Hb16PPre+GGL5ZAO4vInHdTsZ87ZCn4vhk/105zf82iGIc13C/JV6fX4VEut/EfnP92VrGdPaHmGCeBqdPvYY+w9UXS16AruLNw/4kLN1Sfk0gFe1FIW5GCG9O2e8IcFhWSW8kW3ZY9+fphVn9wOv2fDChASjq4ODq+z689xPHxuHKzYHNAS7AdnQmsdIzD2BO3baz6f4FrAGqY44GNJ4vslrZyR2fgFPd8TUiyHRrosPxDMG6az5Sz/n/+sGdiWG4ZSw2hIh63u08xaTVuUVW7DJ/7rMIMXanYxRsjBq2rM1UQrwOU4uhzEXA7jKuY/AXZFAym92XSWWT1FbQ+l+ewko+dUp1NiV2JJ5ENxne2cBKoNRS/ps/mvHVSiff8gBFTFhEp/lWpCuaaGD8nZQm80fws1eava9CWNVw981uo6W1jxRn1pNTJsAMM9r2twzzEXYg0NGPWUQuTs+kz/x0nYN5LTd32jerhj6EY21uJwYAf2rjMW0XNkFHbbAE067KZMNjgGJ377PdA/aTF7/4/3jleRj2RMi28b2K6+1MyhyK1akjG4cRXH0tB5bstZiXPV+7yAJ90PgWWE/b+wXxelzxH8dXBuwkd1Chkvs9LRyA+n3RCZ8Z++FhNOnFt0bEFWClUKwCEqt/MONcPlXnXq1EaRQKBxOF3cY+oUWiLVt7izw0q6U86qErQbgaMyMQuat6RaEO1lsweTQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,118 +145,38 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Frederic,
+Hi Barry,
 
-I sent v2, where pending vtime is flushed only when prev is TASK_DEAD.
+Barry Song writes:
+>My preference here is motivated by a real latency concern. In fact,
+>the long reclaim latencies associated with full memcg scans are one
+>of the reasons Android-18 is pushing to move away from classic LRU.
 
-I also included the other two patches about pending vtime. Patch 4 uses 
-your 2022 proposal as a reference
-  https://lore.kernel.org/all/20220928121134.GA233658@lothringen/
+I agree with Shakeel's point, and hopefully we can satisfy both (but most
+importantly memory.low semantics must be preserved).
 
-Best,
-Keisuke
+Ultimately stopping at the target doesn't change when memory.low gives way.
+That still happens only once reclaim has failed (that time without
+breaching it).
 
-On 2026/12/15 14:17, Frederic Weisbecker wrote:
-> Hi Keisuke,
-> 
-> Le Thu, Dec 10, 2026 at 03:49:49PM +0100, Keisuke Nishimura a écrit :
->> With generic vtime, CPU time below TICK_NSEC stays pending in
->> task_struct->vtime. A forked child inherits the parent's pending vtime,
->> which is then accounted twice. As pointed out in a previous discussion
->> [1], prev's pending vtime is not accounted to the CPU's kcpustat at
->> context switch, and it is discarded at exit. The duplication at fork and
->> the loss at exit have opposite effects and can partly cancel out.
-> 
-> Those are two different issues, can you split fork/exit fixes in two patches?
-> 
->>
->> If the accounted system time is zero (e.g., the pending vtime was
->> discarded), cputime_adjust() counts all runtime as user time. With many
->> short-lived children, this biases the children's times towards user
->> time.
->>
->> Flush pending vtime when switching a task out. All CPU time accumulated
->> during its execution is accounted before it becomes inactive. Also,
->> clear the pending vtime of a new task.
->>
->> To measure the effect, I ran UnixBench (spawn and shell1) and the GNU
->> coreutils 9.5 test suite ("make -j1 check-TESTS") on tmpfs in a QEMU/KVM
->> guest. The workloads ran on a nohz_full vCPU in an isolated cgroup v2
->> cpuset partition. UnixBench throughput is in loops per second (lps) for
->> spawn and loops per minute (lpm) for shell1. For coreutils, the last
->> column is the wall time of the test suite. The table shows the mean of
->> five runs.
->>
->>                      GNU time        cgroup v2 cpu.stat
->> Workload  Kernel    user      sys      user    system   Throughput/Wall
->> spawn     Before  21.30s    8.69s     6.91s    23.09s         12701 lps
->>            Patch    6.85s   23.14s     6.84s    23.16s         12391 lps
->> shell1    Before  46.84s   13.15s    30.06s    29.94s         13166 lpm
->>            Patch   29.93s   30.06s    29.93s    30.07s         13248 lpm
->> coreutils Before  36.48s   16.72s    24.55s    29.64s            88.22s
->>            Patch   24.27s   28.67s    24.66s    29.26s            87.99s
->>
->> In GNU time, user+sys is about the same on both kernels. Before the
->> patch, much of the system time is counted as user time. With the patch,
->> GNU time matches cgroup v2.
->>
->> This bug was found with the help of verification and random testing. I
->> used coding agents to help write this patch.
->>
->> Fixes: 2a42eb9594a1 ("sched/cputime: Accumulate vtime on top of nsec clocksource")
->> Link: https://lore.kernel.org/all/YzQB8afi2rCPvuC1@hirez.programming.kicks-ass.net/ [1]
->> Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
->> ---
->>   kernel/fork.c          |  1 +
->>   kernel/sched/cputime.c | 12 ++++++++++++
->>   2 files changed, 13 insertions(+)
->>
->> diff --git a/kernel/fork.c b/kernel/fork.c
->> index 5efceb8d58a7..ebf5efa58423 100644
->> --- a/kernel/fork.c
->> +++ b/kernel/fork.c
->> @@ -2229,6 +2229,7 @@ __latent_entropy struct task_struct *copy_process(
->>   	seqcount_init(&p->vtime.seqcount);
->>   	p->vtime.starttime = 0;
->>   	p->vtime.state = VTIME_INACTIVE;
->> +	p->vtime.utime = p->vtime.stime = p->vtime.gtime = 0;
->>   #endif
->>   
->>   #ifdef CONFIG_IO_URING
->> diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
->> index 17f3cbd5d403..035b483d44f7 100644
->> --- a/kernel/sched/cputime.c
->> +++ b/kernel/sched/cputime.c
->> @@ -1001,6 +1001,18 @@ void vtime_task_switch_generic(struct task_struct *prev)
->>   		__vtime_account_idle(vtime);
->>   	else
->>   		__vtime_account_kernel(prev, vtime);
->> +	if (vtime->utime) {
->> +		account_user_time(prev, vtime->utime);
->> +		vtime->utime = 0;
->> +	}
->> +	if (vtime->stime) {
->> +		account_system_index_time(prev, vtime->stime, CPUTIME_SYSTEM);
->> +		vtime->stime = 0;
->> +	}
->> +	if (vtime->gtime) {
->> +		account_guest_time(prev, vtime->gtime);
->> +		vtime->gtime = 0;
->> +	}
-> 
-> task_cputime()/task_gtime() already handles the pending utime/stime/gtime
-> that is fed to cputime_adjusted(). It seems that we only lose the pending
-> time on exit. So how about doing the above flush only when prev->state ==
-> TASK_DEAD ?
-> 
-> Thanks.
-> 
->>   	vtime->state = VTIME_INACTIVE;
->>   	vtime->cpu = -1;
->>   	write_seqcount_end(&vtime->seqcount);
->> -- 
->> 2.34.1
->>
-> 
+So to that extent it may be possible to make shrink_all() stop once it has
+reclaimed enough in v2, if that would work for you?
 
+>While we certainly need to fix memory.low, I don't think we need to
+>rush into adopting a particular solution. I'd rather spend some more
+>time exploring an approach that addresses both concerns.
+
+Sure, there's no rush. Stopping early leaves two problems:
+
+1. Each walk starts at the root, so the same memcgs always pay first.
+2. Without THP, direct reclaim still averages is about 4x slower than on
+   mm-new. Most of that goes on trying every priority twice before
+   overriding memory.low.
+
+I'm happy to look at other approaches if you or anyone else has any in
+mind. Let's pick this up again after the holidays. Have a great break!
+
+Thanks,
+
+Chris
 
