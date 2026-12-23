@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B0FDF606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 17:14:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 10D23606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 17:14:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=knSrpJ47
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QInqOjvN
 Received: by kanga.kvack.org (Postfix)
-	id E0FB36B05BB; Wed, 23 Dec 2026 12:14:27 -0500 (EST)
+	id 7F59C6B05BD; Wed, 23 Dec 2026 12:14:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DC1196B05BC; Wed, 23 Dec 2026 12:14:27 -0500 (EST)
+	id 7CD716B05BE; Wed, 23 Dec 2026 12:14:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CD6E16B05BD; Wed, 23 Dec 2026 12:14:27 -0500 (EST)
+	id 6BC746B05BF; Wed, 23 Dec 2026 12:14:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 4E9066B05BB
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 12:14:27 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 7C67E1A0641
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 17:14:26 +0000 (UTC)
-X-FDA: 85575896532.21.D82203E
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 47B2A6B05BD
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 12:14:33 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 58A35160722
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 17:14:23 +0000 (UTC)
+X-FDA: 85575896406.29.C17E4A9
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf21.hostedemail.com (Postfix) with ESMTP id CA8651C0012
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 17:14:24 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=knSrpJ47;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org
+	by imf05.hostedemail.com (Postfix) with ESMTP id AB2C9100013
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 17:14:21 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QInqOjvN;
+	spf=pass (imf05.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798046065;
-	b=78CVpbaRvnL2nd+hQvN51asrfkjEdXgurryFn9nRZAOnMQvnVHTVBITliaxjmVgQiwGCf5
-	gQfFtWr83zNLCA3KbSrcx85w5zQmx0GVrl69uBbjC6okSQCmbJ99/pnKXA6tCaluUAqlvW
-	n0bRtGRNVJi/5oLBM6uV3fQmsUlBELg=
+	t=1798046061;
+	b=YO9iUFOzyq0EGpIfoI9LTd9gqTjyg3zkG2vRB/1ubPMQ6INKIBwBEQPGwrZ01Rtp6IYofl
+	bffy1DEdykYko4NdbA8DJcBP0ESeS9MowdoaK+NvhXb3uu56IFvkdWUtjjzFnM2HaDjUhy
+	IZQ1u5gkyp0NO37NlcUxEtgx7jeUvTA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798046065;
+	s=arc-20220608; t=1798046061;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=AtXrN4E8NjhvRSVC5z1O6d0vUSEYsfct57MMXjKQRNw=;
-	b=NQpAooh0Gt1UAAhkuOcYJX/9SumPjH6y0ZF04IL/S+DCx0j53yMv389QYZM8iI17d5lRjv
-	vCckKldLQ6cqUCbRl+vve4anzDpA/Oa1vXrffTqBbiji3uiufsFvdRNMNSzFKMZyfqRb0U
-	00av1R8CHef8C1sJ5WnwVI301k65Q1A=
+	bh=Lxr/ivOz9EsHFvqTn3gHdl5ENf2527QxgE/31GpQ31Q=;
+	b=ELL7KyCP2pycHg5HmpvjwRrbYS0zTq928LtVouT1+lpff/uPuZXdYxQQjsNAGVKTz9mojP
+	j9zJSe9gGxibonX4+dNw8dq0A5InMFlDtTds7lxD2lBCV7olj0Bqcr4+iVX2xUTsYRJ+ID
+	v53HOHpsbiEWNzv+2KyYALlhHNEj898=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=knSrpJ47;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QInqOjvN;
+	spf=pass (imf05.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A221544F54;
-	Wed, 23 Dec 2026 17:14:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 899891F00AE7;
-	Wed, 23 Dec 2026 17:14:23 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0CC4B44E97;
+	Wed, 23 Dec 2026 17:14:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE07D1F000D9;
+	Wed, 23 Dec 2026 17:14:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798046064;
-	bh=AtXrN4E8NjhvRSVC5z1O6d0vUSEYsfct57MMXjKQRNw=;
+	s=k20260515; t=1798046060;
+	bh=Lxr/ivOz9EsHFvqTn3gHdl5ENf2527QxgE/31GpQ31Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=knSrpJ4761vK5mVGa/fXvM0ZeIOL/FGY7X2vFfv9Mxsom/acEebco/clqrpiCGiYp
-	 eBCHZheosnw6Mg9uph394M0+oEe6li0maZEygE9b89YGzcBCdnAs5LVe+S1DYN9gfi
-	 FzKuVHElQ5TG2UU+uIfl48HZ6wVLAu9mIq7Dct1ATHyM1GsrsSaLqzqn+KjIruRJLl
-	 1lt/yk96jzQrsaJxD+tutAzJ1I+p/NmsU++SyIGOdraAeD/0MX/F1om15I/JzGr2+r
-	 hb7cwe9FxkEq/7e0FUJ61bbx+aDwnl7L+KuS9B/5yR8P5lp+5ol2voVgAbFtRXjR+B
-	 Ehu+mdjucSghQ==
+	b=QInqOjvNgvyM8/71iF4BwCIKykZigjvqcHh/9bRX3CQQzryUG1J4a1D64sqmdu1N9
+	 sA56bT7AvaaAYV8BLWQEGGAhZrn1E2V54YUcg+eD4+dyk7Q43j4B4AZ+83DOiaRt/C
+	 EVuq/rBjb9fn66OLh2/ZEURK4D+TQpq8gsA/K/aoKEyGFYYuAtrflVfFlTg/O22H1s
+	 Oz/18hy2iQiNV8Gx6/wUd0angV/Sp0ZBZoAN7+6IE5mJfHqnKGtUOJX0JjrMxlO3hb
+	 dvyiW1dpLpKpcTcyPJk7WmNVHG+klLq0Ue91pViXEgpqF8jIt5zIjUsGtmqwmuVLy3
+	 YigI5FXmR7Uqw==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: akpm@linux-foundation.org,
 	corbet@lwn.net,
@@ -75,27 +75,27 @@ Cc: graf@amazon.com,
 	liveupdate@lists.linux.dev,
 	rdunlap@infradead.org,
 	skhan@linuxfoundation.org
-Subject: [PATCH v7 6/6] selftests: liveupdate: Test LIVEUPDATE_SESSION_FREEZE across kexec
-Date: Wed, 23 Dec 2026 12:14:00 -0500
-Message-ID: <20261223171414.2923988-7-tatashin@kernel.org>
+Subject: [PATCH v7 3/6] liveupdate: luo_flb: serialize outgoing FLBs incrementally
+Date: Wed, 23 Dec 2026 12:13:57 -0500
+Message-ID: <20261223171414.2923988-4-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261223171414.2923988-1-tatashin@kernel.org>
 References: <20261223171414.2923988-1-tatashin@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam04
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: AB2C9100013
 X-Rspam-User:
-X-Rspamd-Queue-Id: CA8651C0012
-X-Stat-Signature: uzxf9yuhuxe17w5dp5fctifxaef1mh9s
+X-Stat-Signature: 7b39cy77981ar3pz3w31s844373iif5k
 X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798046064-251971
-X-HE-Meta: U2FsdGVkX1/8HtlW5Cp+szFgROwc5IM55By8PFadKu0NuyGs+/6znbjFD6tcnAdK7ywgT4Ue7OaVomK/y1rabHoF1294C7jmJ/ARF/CjZgds7v0OjZhO8u5thv+ZwOVH4Eo5ZTCnlqH8IA5c6B//eLSakAz0IXBU2uVHaq2jvln+THrJwo/AnXT6M2whODyBO/ataSBmGKO9wkYchFIn0OdDDPnXCytVzSuoCCOj077vYV93MTveIIEF59H4sGkNKB5VIE2DYkmeiQzYcNLnIx1G1wno+OVBOBc0Uq37qKzMj5H3iNX0ZxSXv+V/s6CxhlvWjTuoeVKxXhZidWv9pWInWNDG31Anv7UNeUZykZ8n5ExZYPs/+AIZENbCGTplxVpBF3dL5Jgt5MAV0O5VDmG9qQfCtIvBPUCT/LSxMqr6Qa6Q6EtAlfb5FVJN2D1qkm087JzZFqCXVKMXQ6vxxKtonxSfvGC4iYAIH0TCwbiVNcO/dsJpXSIy2DUdDn8VXxhOFadyVEd+5QhjHVwYnzzTe0q1xbW4gv+zjRJ0F0TGRmpaD/jjeh748DJ2Zv4vqxyQ+yla0jSyOH+I+aWCfQvMGZKl/SUT/0nZDwTDFgMqxHRAq6mPzER9oJyx77sOAQrfGdm4OdsDSpHIsGWMQFy3K7Fl8KLtOVXiERj9mQodw96eDts0MQB4x020pX4CRU0C9Pi83eoEvyDRhWmaiq+eyuQBgzBEZSFKdZUdWRIly4brC4ynf1AByMb0SB7ynqFlnzYf+k+MjtckwuJCH0IDhjIVi19+xtlj+vWQ+k0HVBZEdrhLp4C8bmAGZ/BetF9NWgzFtVS3VkpbgQjWjlz2UdZP54YLATRrsVpWVwwVCFs1iOzWPHnqWx4LqBJT/26Un6wg7HmYiAKiuFXwYEb35kh5AehRyHfvNbW0R/YHsrl0Mm6KBtxfWjH9H/lxnRBLaJon1Rt3Q1e1utb
- LNP09YuL
- m4EwopatwXsywRBGnmhl0pZTlFih8uDV/IC8XBcEPbLrIOtaw4nT7sXzIM8CKUZlnnsK0pz7AedsOTUhBsBfipIkcZ5ZHQbLRMe27tY/sO+DVByvcAQ0TkS9ssVnj3BJnp3IEUn5+ISfTVop7GI9uZaNpI8JTGflpeyLvVvkO5gD5fXAOjrvUsZJ4mRdAeoTVmsEs9pOc5Y3PjEinHmAZm8jTAbljppbirK9gHfKGmD5JO4kVi8/0gs0n41yEk0lgSFkMf7yJuUTE5WH+95+Rf2WsOpJd1KIXgfx/UuDR3tGDzM65Jv2OqSLCEkGWDX4Y0ECxxFlu+Xi8IxaeGGlhRh2WlwH8jpWzHI2MKQfWKQ48H1kfLqsCtLsCbqDysBVuUdcD9Y/to5kEsi6ct6yvpKm9fIz5O9Uw8aLiNTjglyCiRujXmONJIwGGrzBIIJiL7pbUdPOxeIy/ODgq1fhvs+6OmlFmC6IPQjWFboF0H7zWGspiVckLfBjvFBSt+QxdIGps
+X-HE-Tag: 1798046061-104512
+X-HE-Meta: U2FsdGVkX1/dAR2trWXkwPvaOZrVS4uwuhR9pbSa+dS4w5hBFJLgVc15B/i/JfOdNS4WrdVEQRRCrlSnKTMAeIgmRFlvADz7ZRX17svTT39U8js5zU65Wf4f1klEq4OWAYdJIwm8pT652SlErFFOLJepUehVdQE3B0k9DiBtcepSOG27GJm0TQ/XaJM7na2rIVNhjsYfGUuP3VFyhmxhB0SmuuUcZQFKGTLnUZIoGzkxq1NSiTs6QejK2LI8YIlhfi0j1J7MWYBe53tUVanDwB8dpDzZa2JAqlMDu+56bAjLEtQsOoIAU6O5fSpoDGzbAelSpZQVmfDT2TDsVk9eQXREPcIkGT2yMHDm7LGa0gppgxdFlZttq0gv6DNwumrPMlrJpniclE5FDpxkL/K3o2YOTG+tmT+0k/ljS9U9Vj6KhcJHU/dPqnN4dLCNoh8FwuSETwEcACp9OQp66OBcsl5G/MFV7B1XeyZ4IxJMU82C45uqHxE2gvWcY+teuDBozToPNADo/f6HQyTA4vzIDgYPBWS1XIL9RIsefMwlEz5i1HBSeVUtDtjaHWd/vHyr+rEjKBr2Ps3bNTrD/POcJ2wkAtJTGQ9LLEXcMuWqGi1iV0EaudxwPoA7YQyp4HB3rVV0eLw/9yqOrABPmwVjpwJvmHxDCA9SAw+29rPQ4eKXCrooOqyclpIhej6mWWLMPbeZtMWipA1bEnJV4C4Wn+V3uUL23w/z6EAHIgTqR/OPEbmqDeNlPfBHW8DY8fz1ADGwHycRtwBQ/LAexs66o4FvU14/9CWKV8+0ttAROFagWpyQzHjYxZu0N6YPEIzHkFHhFRJ5yyFB7M/uaaKK3+FsJNux9gNBaG/CUxDn/ujajhRWKI2HyS+g6V2Fs/YQGTgtubgNy1jemA7mcjW1vAePRJCFXzZGlv272cKNz5EiD+ShyeinacRuFTtNaiVPVqzAJf6Dr053nJ3NceX
+ 2TSgnuBn
+ QbaN9udqzFPXOImaus7aeZq6A3LpCltkJxewT8oCPMmZeIX9dZboDytYmBEUKpGMfS2ZX8AzismPiaGj6oucfgMdhxB/V0oVY7Wjv36pFTDOB01avLowkCXh0T7MqXKlfEJUS5X25nE2UJUeiMZHemPF+fhr6lhycraBuyl32VLBs78vlEE6olOgCz9tQxO3OJwphJcq0RkOq9+Jb/fLX0Uw82lnEfz6V9gxw1fEbqJP0793XhDRiN2SNQYpAKpmsyPldDmzHlcKOUdkCmjglpLReTZG5z1AZbLlNQsNinLu7kkVee7ar+WDAKeNxysnZB+AKb+2WEzZmNlrb5LXBtAr7Cvo94ZHH84Fhz+Oe6Pg68QyQwMAv4K5W5BpoadZn79gsNaTSqtvgN4JmcJ7RBpbP6hfQi09/E9UQNiaIo40Ai8lOt0KQoNWS8ErG/waGcht7H+ceSaMnm+z6dARmf6vnFLXvpCSYeSTqLglOAdosRwVNcM+8rEJ2SIblrI5O+Y7C
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,256 +104,294 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Exercise both one-step and two-step commit in the multi-session VM
-test. Check that a committed session rejects further freezes and new
-files, and that closing it releases neither its name nor its memfds.
+Currently, outgoing FLB metadata is written in a single pass by
+luo_flb_serialize() during liveupdate_reboot(). When sessions are
+serialized ahead of reboot, any FLBs their files depend on must also
+be serialized at that time so the outgoing KHO state stays consistent.
 
-Change a memfd's position between FREEZE and COMMIT and check that
-kexec restores the position captured by FREEZE, not the later one.
+Serialize each file's FLB dependencies in luo_session_commit_one()
+and drop the separate pass from liveupdate_reboot(). This keeps FLB
+counts unchanged if session preparation fails. Hold the registration
+rwsem for read once per nonempty session.
 
-Verify across kexec that committed sessions and frozen sessions left
-open are restored alongside automatically frozen sessions, while a
-closed uncommitted session is not. Check that freezing an incoming
-session returns -EINVAL.
+Serialized files stay preserved until reboot, so their FLB handles
+remain valid. Cache each FLB's slot in the outgoing KHO array on first
+use. For subsequent files, increment the slot's count under the outgoing
+session header write lock without scanning the array or taking the FLB
+mutex again.
 
 Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 ---
- .../selftests/liveupdate/luo_multi_session.c  | 150 +++++++++++++++++-
- 1 file changed, 148 insertions(+), 2 deletions(-)
+ include/linux/liveupdate.h       |  2 +
+ kernel/liveupdate/luo_core.c     | 21 +++-----
+ kernel/liveupdate/luo_file.c     | 19 +++++++
+ kernel/liveupdate/luo_flb.c      | 91 +++++++++++++++++++-------------
+ kernel/liveupdate/luo_internal.h |  9 +++-
+ kernel/liveupdate/luo_session.c  |  8 +++
+ 6 files changed, 97 insertions(+), 53 deletions(-)
 
-diff --git a/tools/testing/selftests/liveupdate/luo_multi_session.c b/tools/testing/selftests/liveupdate/luo_multi_session.c
-index aac24a5f5ce3..9fb16d2d456b 100644
---- a/tools/testing/selftests/liveupdate/luo_multi_session.c
-+++ b/tools/testing/selftests/liveupdate/luo_multi_session.c
-@@ -9,28 +9,103 @@
-  * files.
+diff --git a/include/linux/liveupdate.h b/include/linux/liveupdate.h
+index f01e9ab68d99..3837739d2d72 100644
+--- a/include/linux/liveupdate.h
++++ b/include/linux/liveupdate.h
+@@ -198,6 +198,7 @@ struct luo_flb_private_state {
+  *               (preserve/unpreserve) lifecycle.
+  * @incoming:    The runtime state for the post-reboot (retrieve/finish)
+  *               lifecycle.
++ * @outgoing_ser: Cached KHO slot protected by the outgoing session header rwsem.
+  * @users:       With how many File-Handlers this FLB is registered.
+  * @initialized: true when private fields have been initialized.
+  */
+@@ -205,6 +206,7 @@ struct luo_flb_private {
+ 	struct list_head list;
+ 	struct luo_flb_private_state outgoing;
+ 	struct luo_flb_private_state incoming;
++	struct luo_flb_ser *outgoing_ser;
+ 	int users;
+ 	bool initialized;
+ };
+diff --git a/kernel/liveupdate/luo_core.c b/kernel/liveupdate/luo_core.c
+index 34422b81beaf..d386bde87028 100644
+--- a/kernel/liveupdate/luo_core.c
++++ b/kernel/liveupdate/luo_core.c
+@@ -208,29 +208,20 @@ late_initcall(luo_late_startup);
+ /* Public Functions */
+ 
+ /**
+- * liveupdate_reboot() - Kernel reboot notifier for live update final
+- * serialization.
++ * liveupdate_reboot() - Prepare live update sessions for kexec.
+  *
+- * This function is invoked directly from the reboot() syscall pathway
+- * if kexec is in progress.
++ * On failure, LUO undoes only the freezes performed during this reboot
++ * attempt. Previously committed sessions are unaffected.
+  *
+- * If any callback fails, this function aborts KHO, undoes the freeze()
+- * callbacks, and returns an error.
++ * Return: 0 on success or if live update is disabled, or a negative errno
++ * to abort kexec.
+  */
+ int liveupdate_reboot(void)
+ {
+-	int err;
+-
+ 	if (!liveupdate_enabled())
+ 		return 0;
+ 
+-	err = luo_session_serialize();
+-	if (err)
+-		return err;
+-
+-	luo_flb_serialize();
+-
+-	return 0;
++	return luo_session_serialize();
+ }
+ 
+ /**
+diff --git a/kernel/liveupdate/luo_file.c b/kernel/liveupdate/luo_file.c
+index 7b8eab21e2b8..3efa0222e5ff 100644
+--- a/kernel/liveupdate/luo_file.c
++++ b/kernel/liveupdate/luo_file.c
+@@ -381,6 +381,25 @@ void luo_file_unpreserve_files(struct luo_file_set *file_set)
+ 	kho_block_set_destroy(&file_set->block_set);
+ }
+ 
++/**
++ * luo_file_serialize_flbs - Serialize FLBs for all preserved files in a file_set.
++ * @file_set: The file_set being serialized.
++ *
++ * Context: Caller holds the outgoing session header rwsem for write and
++ *          the owning session's mutex.
++ */
++void luo_file_serialize_flbs(struct luo_file_set *file_set)
++{
++	struct luo_file *luo_file;
++
++	if (!file_set->count)
++		return;
++
++	guard(rwsem_read)(&luo_register_rwlock);
++	list_for_each_entry(luo_file, &file_set->files_list, list)
++		luo_flb_file_serialize(luo_file->fh);
++}
++
+ static int luo_file_freeze_one(struct luo_file_set *file_set,
+ 			       struct luo_file *luo_file)
+ {
+diff --git a/kernel/liveupdate/luo_flb.c b/kernel/liveupdate/luo_flb.c
+index cd715a7c1d99..01d8ceb65394 100644
+--- a/kernel/liveupdate/luo_flb.c
++++ b/kernel/liveupdate/luo_flb.c
+@@ -34,6 +34,10 @@
+  * This reference-counted approach ensures that shared state is saved exactly
+  * once and restored exactly once, regardless of how many files depend on it,
+  * and that its lifecycle is correctly managed across the kexec transition.
++ *
++ * LUO stores each FLB's handle in KHO once and counts the serialized files
++ * that depend on it. These files stay preserved until reboot, so the handle
++ * remains valid. Handlers may still update shared state under their own locks.
   */
  
-+#include <errno.h>
-+#include <stdbool.h>
-+#include <sys/mman.h>
-+#include <unistd.h>
-+
- #include <libliveupdate.h>
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+@@ -296,6 +300,56 @@ void luo_flb_file_unpreserve(struct liveupdate_file_handler *fh)
+ 		liveupdate_flb_put_outgoing(iter->flb);
+ }
  
- #define SESSION_EMPTY_1 "multi-test-empty-1"
- #define SESSION_EMPTY_2 "multi-test-empty-2"
- #define SESSION_FILES_1 "multi-test-files-1"
- #define SESSION_FILES_2 "multi-test-files-2"
-+#define SESSION_FROZEN_COMMIT "multi-test-frozen-commit"
-+#define SESSION_CLOSED "multi-test-closed"
- 
- #define MFD1_TOKEN 0x1001
- #define MFD2_TOKEN 0x2002
- #define MFD3_TOKEN 0x3003
-+#define MFD_CLOSED_TOKEN 0x4004
-+#define MFD_FROZEN_COMMIT_TOKEN 0x5005
-+#define MFD_CHECK_TOKEN 0x6006
-+#define MFD_EXTRA_TOKEN 0x7007
-+
-+#define MFD_FREEZE_POS 111
-+#define MFD_COMMIT_POS 222
- 
- #define MFD1_DATA "Data for session files 1"
- #define MFD2_DATA "First file for session files 2"
- #define MFD3_DATA "Second file for session files 2"
-+#define MFD_CLOSED_DATA "Closed session data"
-+#define MFD_FROZEN_COMMIT_DATA "Two-step frozen then committed data"
- 
- #define STATE_SESSION_NAME "kexec_multi_state"
- #define STATE_MEMFD_TOKEN 998
- 
-+static void expect_error(int ret, int expected, const char *op, const char *name)
++/**
++ * luo_flb_file_serialize - Serialize FLB metadata for a preserved file's handler.
++ * @fh: The file handler of the preserved file being serialized.
++ *
++ * Adds each FLB associated with @fh to the outgoing KHO FLB array on first
++ * use, or increments its serialized file reference count by one.
++ *
++ * Lock hierarchy:
++ *   luo_session_serialize_rwsem -> outgoing sh->rwsem -> session->mutex ->
++ *   luo_register_rwlock -> private->outgoing.lock
++ *
++ * Context: Caller holds the outgoing session header rwsem for write and
++ *          luo_register_rwlock for read. The write lock serializes updates
++ *          to outgoing.header_ser, outgoing.ser[] and the cached slots.
++ */
++void luo_flb_file_serialize(struct liveupdate_file_handler *fh)
 +{
-+	if (ret != expected)
-+		ksft_exit_fail_msg("%s '%s': expected %d, got %d\n",
-+				   op, name, expected, ret);
++	struct luo_flb_header *out = &luo_flb_global.outgoing;
++	struct list_head *flb_list = &ACCESS_PRIVATE(fh, flb_list);
++	struct luo_flb_link *iter;
++
++	luo_session_assert_outgoing_write_locked();
++	lockdep_assert_held_read(&luo_register_rwlock);
++	list_for_each_entry(iter, flb_list, list) {
++		struct luo_flb_private *private = luo_flb_get_private(iter->flb);
++		struct luo_flb_ser *ser = private->outgoing_ser;
++		u64 nr;
++
++		if (ser) {
++			ser->count++;
++			continue;
++		}
++
++		guard(mutex)(&private->outgoing.lock);
++		if (WARN_ON_ONCE(!refcount_read(&private->outgoing.count)))
++			continue;
++
++		nr = out->header_ser->count;
++		if (WARN_ON_ONCE(nr >= LUO_FLB_MAX))
++			continue;
++
++		ser = &out->ser[nr];
++		strscpy(ser->name, iter->flb->compatible, sizeof(ser->name));
++		ser->data = private->outgoing.data;
++		ser->count = 1;
++		out->header_ser->count = nr + 1;
++		private->outgoing_ser = ser;
++	}
 +}
 +
-+/* COMMIT retains the session until reboot, so only test it in the VM. */
-+static void commit_and_check(int luo_fd, int session_fd, const char *name,
-+			     bool freeze_first)
+ /**
+  * luo_flb_file_finish - Notifies FLBs that a dependent file has been finished.
+  * @fh: The file handler for the finished file.
+@@ -587,40 +641,3 @@ void __init luo_flb_setup_incoming(u64 flbs_pa)
+ 	luo_flb_global.incoming.ser = (void *)(header_ser + 1);
+ 	luo_flb_global.incoming.active = true;
+ }
+-
+-/**
+- * luo_flb_serialize - Serializes all active FLB objects for KHO.
+- *
+- * This function is called from the reboot path. It iterates through all
+- * registered File-Lifecycle-Bound (FLB) objects. For each FLB that has been
+- * preserved (i.e., its reference count is greater than zero), it writes its
+- * metadata into the memory region designated for Kexec Handover.
+- *
+- * The serialized data includes the FLB's compatibility string, its opaque
+- * data handle, and the final reference count. This allows the new kernel to
+- * find the appropriate handler and reconstruct the FLB's state.
+- *
+- * Context: Called from liveupdate_reboot() just before kho_finalize().
+- */
+-void luo_flb_serialize(void)
+-{
+-	struct luo_flb_header *fh = &luo_flb_global.outgoing;
+-	struct liveupdate_flb *gflb;
+-	int i = 0;
+-
+-	guard(rwsem_read)(&luo_register_rwlock);
+-	list_private_for_each_entry(gflb, &luo_flb_global.list, private.list) {
+-		struct luo_flb_private *private = luo_flb_get_private(gflb);
+-		long count = refcount_read(&private->outgoing.count);
+-
+-		if (count > 0) {
+-			strscpy(fh->ser[i].name, gflb->compatible,
+-				sizeof(fh->ser[i].name));
+-			fh->ser[i].data = private->outgoing.data;
+-			fh->ser[i].count = count;
+-			i++;
+-		}
+-	}
+-
+-	fh->header_ser->count = i;
+-}
+diff --git a/kernel/liveupdate/luo_internal.h b/kernel/liveupdate/luo_internal.h
+index afca10c473d4..9acc428d63e8 100644
+--- a/kernel/liveupdate/luo_internal.h
++++ b/kernel/liveupdate/luo_internal.h
+@@ -104,8 +104,15 @@ int __init luo_session_setup_incoming(u64 sessions_pa);
+ int luo_session_serialize(void);
+ int luo_session_deserialize(void);
+ 
++#ifdef CONFIG_LOCKDEP
++void luo_session_assert_outgoing_write_locked(void);
++#else
++static inline void luo_session_assert_outgoing_write_locked(void) { }
++#endif
++
+ int luo_preserve_file(struct luo_file_set *file_set, u64 token, int fd);
+ void luo_file_unpreserve_files(struct luo_file_set *file_set);
++void luo_file_serialize_flbs(struct luo_file_set *file_set);
+ int luo_file_freeze(struct luo_file_set *file_set);
+ void luo_file_unfreeze(struct luo_file_set *file_set);
+ int luo_retrieve_file(struct luo_file_set *file_set, u64 token,
+@@ -118,11 +125,11 @@ void luo_file_set_destroy(struct luo_file_set *file_set);
+ 
+ int luo_flb_file_preserve(struct liveupdate_file_handler *fh);
+ void luo_flb_file_unpreserve(struct liveupdate_file_handler *fh);
++void luo_flb_file_serialize(struct liveupdate_file_handler *fh);
+ void luo_flb_file_finish(struct liveupdate_file_handler *fh);
+ void luo_flb_unregister_all(struct liveupdate_file_handler *fh);
+ int __init luo_flb_setup_outgoing(u64 *flbs_pa);
+ void __init luo_flb_setup_incoming(u64 flbs_pa);
+-void luo_flb_serialize(void);
+ 
+ #ifdef CONFIG_LIVEUPDATE_TEST
+ void liveupdate_test_register(struct liveupdate_file_handler *fh);
+diff --git a/kernel/liveupdate/luo_session.c b/kernel/liveupdate/luo_session.c
+index 24f5cfa2cd6f..0ad4d218d48f 100644
+--- a/kernel/liveupdate/luo_session.c
++++ b/kernel/liveupdate/luo_session.c
+@@ -207,6 +207,13 @@ static int luo_session_insert(struct luo_session_header *sh,
+ 	return 0;
+ }
+ 
++#ifdef CONFIG_LOCKDEP
++void luo_session_assert_outgoing_write_locked(void)
 +{
-+	int mfd, extra_fd, check_fd;
-+
-+	/* Keep this memfd open to check ownership after closing the session. */
-+	mfd = memfd_create("commit-check", 0);
-+	if (mfd < 0 || luo_session_preserve_fd(session_fd, mfd, MFD_CHECK_TOKEN))
-+		fail_exit("Failed to preserve check memfd for '%s'", name);
-+
-+	if (freeze_first) {
-+		if (lseek(mfd, MFD_FREEZE_POS, SEEK_SET) != MFD_FREEZE_POS)
-+			fail_exit("Set position before freezing '%s'", name);
-+		if (luo_session_freeze(session_fd, 0))
-+			fail_exit("Failed to freeze '%s'", name);
-+		expect_error(luo_session_freeze(session_fd, 0), -EBUSY,
-+			     "repeat freeze on", name);
-+
-+		/* COMMIT must not take a second snapshot. */
-+		if (lseek(mfd, MFD_COMMIT_POS, SEEK_SET) != MFD_COMMIT_POS)
-+			fail_exit("Change position after freezing '%s'", name);
-+	}
-+
-+	if (luo_session_freeze(session_fd, LIVEUPDATE_SESSION_FREEZE_COMMIT))
-+		fail_exit("Failed to commit '%s'", name);
-+	expect_error(luo_session_freeze(session_fd, 0), -EBUSY,
-+		     "freeze committed session", name);
-+	expect_error(luo_session_freeze(session_fd, LIVEUPDATE_SESSION_FREEZE_COMMIT),
-+		     -EBUSY, "repeat commit on", name);
-+
-+	extra_fd = memfd_create("extra", 0);
-+	if (extra_fd < 0)
-+		fail_exit("Failed to create extra memfd for '%s'", name);
-+	expect_error(luo_session_preserve_fd(session_fd, extra_fd, MFD_EXTRA_TOKEN),
-+		     -EBUSY, "add file to committed session", name);
-+	close(extra_fd);
-+	if (close(session_fd))
-+		fail_exit("Failed to close committed session '%s'", name);
-+
-+	expect_error(luo_create_session(luo_fd, name), -EEXIST,
-+		     "reuse session name", name);
-+	check_fd = luo_create_session(luo_fd, "commit-check");
-+	if (check_fd < 0)
-+		fail_exit("Failed to create check session for '%s'", name);
-+	expect_error(luo_session_preserve_fd(check_fd, mfd, MFD_CHECK_TOKEN),
-+		     -EBUSY, "reuse memfd from committed session", name);
-+	close(check_fd);
-+	close(mfd);
++	lockdep_assert_held_write(&luo_session_global.outgoing.rwsem);
 +}
++#endif
 +
- /* Stage 1: Executed before the kexec reboot. */
- static void run_stage_1(int luo_fd)
- {
- 	int s_empty1_fd, s_empty2_fd, s_files1_fd, s_files2_fd;
-+	int s_frozen_commit_fd, s_closed_fd;
+ /*
+  * If freezing fails, the slot remains reserved. The caller must restore
+  * sh->it and truncate the block set to the saved position.
+@@ -244,6 +251,7 @@ static void luo_session_commit_one(struct luo_session *session)
+ 	lockdep_assert_held_write(&sh->rwsem);
+ 	lockdep_assert_held(&session->mutex);
  
- 	ksft_print_msg("[STAGE 1] Starting pre-kexec setup for multi-session test...\n");
- 
-@@ -57,8 +132,10 @@ static void run_stage_1(int luo_fd)
- 		fail_exit("create_and_preserve_memfd for token %#x",
- 			  MFD1_TOKEN);
- 	}
-+	if (luo_session_freeze(s_files1_fd, 0) < 0)
-+		fail_exit("luo_session_freeze for '%s'", SESSION_FILES_1);
- 
--	ksft_print_msg("[STAGE 1] Creating session '%s' with two memfds...\n",
-+	ksft_print_msg("[STAGE 1] Creating session '%s' for single-step commit...\n",
- 		       SESSION_FILES_2);
- 
- 	s_files2_fd = luo_create_session(luo_fd, SESSION_FILES_2);
-@@ -72,6 +149,34 @@ static void run_stage_1(int luo_fd)
- 		fail_exit("create_and_preserve_memfd for token %#x",
- 			  MFD3_TOKEN);
- 	}
-+	commit_and_check(luo_fd, s_files2_fd, SESSION_FILES_2, false);
-+
-+	ksft_print_msg("[STAGE 1] Creating session '%s' for two-step freeze and commit...\n",
-+		       SESSION_FROZEN_COMMIT);
-+	s_frozen_commit_fd = luo_create_session(luo_fd, SESSION_FROZEN_COMMIT);
-+	if (s_frozen_commit_fd < 0)
-+		fail_exit("luo_create_session for '%s'", SESSION_FROZEN_COMMIT);
-+	if (create_and_preserve_memfd(s_frozen_commit_fd,
-+				      MFD_FROZEN_COMMIT_TOKEN,
-+				      MFD_FROZEN_COMMIT_DATA) < 0) {
-+		fail_exit("create_and_preserve_memfd for token %#x",
-+			  MFD_FROZEN_COMMIT_TOKEN);
-+	}
-+	commit_and_check(luo_fd, s_frozen_commit_fd, SESSION_FROZEN_COMMIT, true);
-+
-+	ksft_print_msg("[STAGE 1] Creating frozen uncommitted session '%s' and closing FD...\n",
-+		       SESSION_CLOSED);
-+	s_closed_fd = luo_create_session(luo_fd, SESSION_CLOSED);
-+	if (s_closed_fd < 0)
-+		fail_exit("luo_create_session for '%s'", SESSION_CLOSED);
-+	if (create_and_preserve_memfd(s_closed_fd, MFD_CLOSED_TOKEN,
-+				      MFD_CLOSED_DATA) < 0) {
-+		fail_exit("create_and_preserve_memfd for token %#x",
-+			  MFD_CLOSED_TOKEN);
-+	}
-+	if (luo_session_freeze(s_closed_fd, 0) < 0)
-+		fail_exit("luo_session_freeze for '%s'", SESSION_CLOSED);
-+	close(s_closed_fd);
- 
- 	close(luo_fd);
- 	daemonize_and_wait();
-@@ -81,7 +186,9 @@ static void run_stage_1(int luo_fd)
- static void run_stage_2(int luo_fd, int state_session_fd)
- {
- 	int s_empty1_fd, s_empty2_fd, s_files1_fd, s_files2_fd;
--	int mfd1, mfd2, mfd3, stage;
-+	int s_frozen_commit_fd;
-+	int mfd1, mfd2, mfd3, mfd_fc, stage;
-+	off_t pos;
- 
- 	ksft_print_msg("[STAGE 2] Starting post-kexec verification...\n");
- 
-@@ -91,6 +198,11 @@ static void run_stage_2(int luo_fd, int state_session_fd)
- 			  stage);
- 	}
- 
-+	ksft_print_msg("[STAGE 2] Verifying closed uncommitted session '%s' was not preserved...\n",
-+		       SESSION_CLOSED);
-+	expect_error(luo_retrieve_session(luo_fd, SESSION_CLOSED), -ENOENT,
-+		     "retrieve closed uncommitted session", SESSION_CLOSED);
-+
- 	ksft_print_msg("[STAGE 2] Retrieving all sessions...\n");
- 	s_empty1_fd = luo_retrieve_session(luo_fd, SESSION_EMPTY_1);
- 	if (s_empty1_fd < 0)
-@@ -108,6 +220,15 @@ static void run_stage_2(int luo_fd, int state_session_fd)
- 	if (s_files2_fd < 0)
- 		fail_exit("luo_retrieve_session for '%s'", SESSION_FILES_2);
- 
-+	s_frozen_commit_fd = luo_retrieve_session(luo_fd,
-+						  SESSION_FROZEN_COMMIT);
-+	if (s_frozen_commit_fd < 0)
-+		fail_exit("luo_retrieve_session for '%s'",
-+			  SESSION_FROZEN_COMMIT);
-+
-+	expect_error(luo_session_freeze(s_files2_fd, 0), -EINVAL,
-+		     "freeze incoming session", SESSION_FILES_2);
-+
- 	ksft_print_msg("[STAGE 2] Verifying contents of session '%s'...\n",
- 		       SESSION_FILES_1);
- 	mfd1 = restore_and_verify_memfd(s_files1_fd, MFD1_TOKEN, MFD1_DATA);
-@@ -128,6 +249,27 @@ static void run_stage_2(int luo_fd, int state_session_fd)
- 		fail_exit("restore_and_verify_memfd for token %#x", MFD3_TOKEN);
- 	close(mfd3);
- 
-+	ksft_print_msg("[STAGE 2] Verifying contents of session '%s'...\n",
-+		       SESSION_FROZEN_COMMIT);
-+	mfd_fc = restore_and_verify_memfd(s_frozen_commit_fd,
-+					  MFD_FROZEN_COMMIT_TOKEN,
-+					  MFD_FROZEN_COMMIT_DATA);
-+	if (mfd_fc < 0)
-+		fail_exit("restore_and_verify_memfd for token %#x",
-+			  MFD_FROZEN_COMMIT_TOKEN);
-+	close(mfd_fc);
-+
-+	mfd_fc = luo_session_retrieve_fd(s_frozen_commit_fd, MFD_CHECK_TOKEN);
-+	if (mfd_fc < 0)
-+		fail_exit("Retrieve check memfd for '%s'", SESSION_FROZEN_COMMIT);
-+	pos = lseek(mfd_fc, 0, SEEK_CUR);
-+	if (pos < 0)
-+		fail_exit("Read restored position");
-+	if (pos != MFD_FREEZE_POS)
-+		ksft_exit_fail_msg("Expected freeze position %d, got %lld\n",
-+				   MFD_FREEZE_POS, (long long)pos);
-+	close(mfd_fc);
-+
- 	ksft_print_msg("[STAGE 2] Test data verified successfully.\n");
- 
- 	ksft_print_msg("[STAGE 2] Finalizing all test sessions...\n");
-@@ -147,6 +289,10 @@ static void run_stage_2(int luo_fd, int state_session_fd)
- 		fail_exit("luo_session_finish for '%s'", SESSION_FILES_2);
- 	close(s_files2_fd);
- 
-+	if (luo_session_finish(s_frozen_commit_fd) < 0)
-+		fail_exit("luo_session_finish for '%s'", SESSION_FROZEN_COMMIT);
-+	close(s_frozen_commit_fd);
-+
- 	ksft_print_msg("[STAGE 2] Finalizing state session...\n");
- 	if (luo_session_finish(state_session_fd) < 0)
- 		fail_exit("luo_session_finish for state session");
++	luo_file_serialize_flbs(&session->file_set);
+ 	if (!*sh->sessions_pa)
+ 		*sh->sessions_pa = kho_block_set_head_pa(&sh->block_set);
+ 	session->serialized = true;
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
