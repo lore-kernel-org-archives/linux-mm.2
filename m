@@ -1,97 +1,126 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 69AC8606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 14:41:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B758E606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 14:42:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QjR4Y++I
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=euJrQWeG
 Received: by kanga.kvack.org (Postfix)
-	id 70FC36B05BC; Wed, 23 Dec 2026 09:41:36 -0500 (EST)
+	id 84BED6B05BE; Wed, 23 Dec 2026 09:42:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6C18F6B05BD; Wed, 23 Dec 2026 09:41:36 -0500 (EST)
+	id 822C56B05BF; Wed, 23 Dec 2026 09:42:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5D7276B05BE; Wed, 23 Dec 2026 09:41:36 -0500 (EST)
+	id 73A136B05C0; Wed, 23 Dec 2026 09:42:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 373006B05BC
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:41:36 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id A6FB01C410E
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 14:41:35 +0000 (UTC)
-X-FDA: 85575511350.28.29AAEAF
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 1F2C56B05BE
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 09:42:56 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 9F96FA07C6
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 14:42:55 +0000 (UTC)
+X-FDA: 85575514710.12.6601E2C
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf24.hostedemail.com (Postfix) with ESMTP id F1BC2180013
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 14:41:33 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QjR4Y++I;
-	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf04.hostedemail.com (Postfix) with ESMTP id 979554001A
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 14:42:53 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=euJrQWeG;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf04.hostedemail.com: domain of cel@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=cel@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798036894;
-	b=L16Ok+OkzpFlAkejDt9wSRaT4KKPVWrZn2Eeby7Hj7wFoVED9Pw8+u+eRx6LDf4IuajtcI
-	KU6xScn+uDfQcHUxqYyAa8EgNQEVtfR3GvYsf1TGMOCOa2eYNXl8XEPOIPPkldb5KAKEy1
-	70QP76S06UdqZE+6bicj10ahc6jHZps=
+	t=1798036973;
+	b=PexmKuwkR90BBBJuC3cCXcfkhdujLZ/MppqS2wdU8gc40GlJxeNc9kkxPHCOT+HOlkcaWr
+	7IxNHk4HlF256HG8EU3d2l2AY5eAn0JmYj0aNMK1CvnSNXYdFf3uaP9qCMPhpTz5E93oiO
+	Pakdjg+ZgxN2uzHpISXoc1aLRjlGUSY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798036894;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798036973;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=IMA00CFAisWOXvTG6k8bAH9K0DsPIBkT4vPTi2vwgc0=;
-	b=qmDZBvyJPnfLGsHDCakcheFt6qk17R099nfwGwSbvqKcs5G54Mfl/JJTMxx8x52tZe1JdB
-	AwRjbsUjhyIE+IwxhDDPlV9tI1PNC8DGq/BYFrIAyjaFWvonZ6UsgVVkEkWG/sXuaePeAm
-	oEr5l9nw1Pc6ztZXU8lA84WR+kQVFwA=
+	bh=EgNKiE+ZpDXOQOji1dNNm8aZUNykRTDNa87gTfNGgR8=;
+	b=kHJinkGTtlQZkebu3lw7jMz0qiU/KyS1B1Bd+tF/ndVdygMNJVUueVNUTZL0FnDNlRdBdz
+	R14HhPx+TqN+OZIjS4/+E6jQI2dPhe4WicGIyzSilHXoZTsxS7QGt2ie/qL4gmmkRC0yoE
+	DHVKqyLysWz8ct/h+E0N6JW+TsFmKJ4=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QjR4Y++I;
-	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=euJrQWeG;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf04.hostedemail.com: domain of cel@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=cel@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3D28D60018;
-	Wed, 23 Dec 2026 14:41:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ABE71F000D9;
-	Wed, 23 Dec 2026 14:41:32 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id B9EBF61D1D;
+	Wed, 23 Dec 2026 14:42:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 223C31F000DA;
+	Wed, 23 Dec 2026 14:42:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798036892;
-	bh=IMA00CFAisWOXvTG6k8bAH9K0DsPIBkT4vPTi2vwgc0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QjR4Y++IQGsCdatR3gb5ROc0eGMkYeZd2jYpSggCMxDSvTw/UuLCbVPy2TL6QeWhu
-	 Lpo/Hk/iMhtL1VdiPimkOydfc6oSa6lzTY7W31OsyLqCue+QXCqomXIuzyuLaiUhPJ
-	 5KEK/etbU4XOKBjWtJY4MDG869hcWTPhfEfv62cdJ2gqKz0M/Oo9Lo4B1+J/FJmYXn
-	 R6O5vwat3qQ/YVbZwPBIMQpfRdy3tviTiYyW4eadaNedNDQr1MQXyaeCLBwMPuW3a6
-	 /PvIKMnyBEW/Y0rdkYITUB3CgUIrEwrEtSYDKr1/tgtItmG2E5bJ5QYZ/MUwq0yiK1
-	 qLt787foDAPOw==
-Message-ID: <sashiko-outbox-286294@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm/page_alloc: refresh percpu_drift_mark when
- watermarks change
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Keisuke Nishimura" <keisuke.nishimura@inria.fr>, "Vlastimil Babka" <vbabka@kernel.org>, "Johannes
- Weiner" <hannes@cmpxchg.org>, "Andrew Morton" <akpm@linux-foundation.org>, "David
- Hildenbrand" <david@kernel.org>, "Christoph Lameter" <cl@gentwo.org>, "Mel
- Gorman" <mel@csn.ul.ie>
-Cc: "Suren Baghdasaryan" <surenb@google.com>, "Michal Hocko" <mhocko@suse.com>, "Brendan
- Jackman" <brendan.jackman@linux.dev>, "Zi Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "Liam
- R. Howlett" <liam@infradead.org>, "Mike Rapoport" <rppt@kernel.org>, linux-mm@kvack.org
-In-Reply-To: <20261222143940.389413-1-keisuke.nishimura@inria.fr>
-References: <20261222143940.389413-1-keisuke.nishimura@inria.fr>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798036972;
+	bh=EgNKiE+ZpDXOQOji1dNNm8aZUNykRTDNa87gTfNGgR8=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=euJrQWeGTZxtv2bQxdd1Cv2Su/8bujHnI/ZV6QKW8vq8jXlSZkIzpXFX2HckL5hM3
+	 JkSdPh+uJFnk1zbiDXWApxyTmNOtDxsyXBJD4xarNZl+EWhGz52e5PHpjmFE+53R2V
+	 ZUjDQpJYIUyM4Tt+nhb7FK92YwNavotxuKD/ShoK2Ue0zVEqPjAVxmdsaSusJz63+J
+	 dH4bKqtIVxEDE0/Fg4pAqmjY2kp1hzLskgcakFULNBsjg6F9sD8nyRE6PRbfVma9nV
+	 4GvZpTsmXafe903jjwtj/y7wdtjv48qDMpHRYAaJl7bWJSE5JbntbEfVGDaoI+EOTU
+	 Bw/gnRgzSYyTg==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 6DDBEF40068;
+	Wed, 23 Dec 2026 09:42:51 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Wed, 23 Dec 2026 09:42:51 -0500
+X-ME-Sender: <xms:690ra5DdVMHVSRa2SxZ_sw_hokFs4kSbDSo7DqTxcWYYTRQOUcozOw>
+    <xme:690rayWKgIw-8y1YbcbDTXagP-0_0H1ue_DpwFBwmSnw-xa-3a-7iwr6IswntKif4
+    uqrKCqygEc11VL3laW03wVJXYPCr4nXAflZsF0MJ3X2UwcbI-nfEQY>
+X-ME-Proxy-Cause: dmFkZTF4EvLtLAWX0REz2Z/Nqsw5PwtyRjFo3megf1j6IZRHz0fo0t+qA8NJpfl8qQQWzb
+    50uy41kXqVv4fC0BoQPaIfy9EGKiffTE5jo7OSRdx8uHYuR0bOkLxmkpYeiPlAbuv7wK0m
+    XJofbD8VPJJwwa6P2Fpq5a4jN5PSUQWQWF/LMpteMKaaTOAcrH8petKDB5Tksp9XqZNYSK
+    C8Wb1f2FgKCrfqXaKVb0Nfn6iCGdSYs7zDrigWvJy0GjCD54mmpYy+0TTClGuWCbkQ6OJp
+    a5m57KQuN6KOwmJP1poiCtaaLJ1vpJ/67XPbQ8NFw8PxiDdY+DGysN3TUuqq9oouwXfSNr
+    EqouxCPiPc4ANbCs7jG7QXBKXrazRAjogfqoASzDG5s8yUoAcM1GQIIbQZT3k/PzQGxnRK
+    TrOJbOxy6LVhOmRUtZ81Ic18PrrPz84UjyjQwJuP/CzYq4MeaPjpJrLg/WRujTtFwN1pFB
+    rZUbR/1kzGLBQmjX/KT/E8nezjvKAiyUsYQmtb3zFKgZRHldt2d4SQ1ZsgWUM5rXdixANO
+    C0VJm/LWpLoxy8C744PamVic2i35Tx/lWBcgpL2ymtWdUnaWxNuArF6hEnobYQ7vnm1X+I
+    Rs/zrkqhyUyxpSomtTWkta+cgbQ0W6mfP3Rgm10XRFs8JbS4CHA84bl/XDRA
+X-ME-Proxy: <xmx:690ra2tHWPfeKVDLx3EE15sNmXIs3wt9PmCxJ7dHJCMQO8oXENVXTQ>
+    <xmx:690raxcCZxrPbOM95LGD0ti0vUqv2dAx_At7vkH74F2l30b1hScXmw>
+    <xmx:690ra8n2sDyuma9yFHXdpkzQGtBaEmDH-FmAtIil0THLS-77YE9UzQ>
+    <xmx:690ra0C6z2bKfLK6wyy-1yb_f5Se5ToN0ggvGL95W3Coc6MMbxP5zg>
+    <xmx:690ra2OPQiRF1TYdvfrqclPpxL8YEh1foxaw3nQp0EyiOu4041mCCc25>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 50BA2780075; Wed, 23 Dec 2026 09:42:51 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 14:41:31 +0000
-X-Stat-Signature: jxmfj57gcb1afoiecfcnpdzhdnmntr6x
+X-ThreadId: A0V41plNWars
+Date: Wed, 23 Dec 2026 09:42:31 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Benjamin Coddington" <ben.coddington@hammerspace.com>,
+ "Christoph Hellwig" <hch@lst.de>
+Cc: "Mike Snitzer" <snitzer@kernel.org>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, "Jan Kara" <jack@suse.cz>,
+ linux-mm@kvack.org, "Christian Brauner" <brauner@kernel.org>,
+ linux-fsdevel@vger.kernel.org, "Jeff Layton" <jlayton@kernel.org>,
+ linux-nfs@vger.kernel.org
+Message-Id: <b3f82396-2c2c-4e21-ae13-8d9b06692b6b@app.fastmail.com>
+In-Reply-To: <41D6A2D4-26C6-4DD1-8A5C-5974BD17E975@hammerspace.com>
+References: <20261208040551.94273-1-snitzer@kernel.org>
+ <aybV-VcjXdxKfNNf@kernel.org> <20261222070233.GA7845@lst.de>
+ <41D6A2D4-26C6-4DD1-8A5C-5974BD17E975@hammerspace.com>
+Subject: Re: [PATCH 0/5] mm, NFSD: fix WB_DONTCACHE_DIRTY drift, skip redundant
+ DONTCACHE kicks
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 979554001A
+X-Stat-Signature: r6w3e584o1xgogs3yw63jw4xn6sz4w7g
 X-Rspam-User:
-X-Rspamd-Queue-Id: F1BC2180013
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798036893-147573
-X-HE-Meta: U2FsdGVkX19PuDYlJY5BYSRlIw01SmC8XFrp7HtH4fjxNoy2xGgksHkXgUccUvsi4omxT9P3uH9kTT2LXP532IMsVmcJc1XLHRUtN6RP1GzhHb6O71dRBAthCgvQ4evW1o+m+I14hGq2Z4xOL/tiJXSloWUPyUlxPnRZWwHqwHEq5dpkUZtqFkrkntkCnmQ9I25Hz6a5YY7l1X6qxWGTzVv/mRFnfF7/qMh84i83ket/GKBA4AsTNzGiWcfcH4ySWz/UtjHbaC2HAk8twTwnsF/zOfmA1alJoaXAiEavQX1mgpUFtg3puKMS8QcBOa9QppTwL0AxyJEbT7E16iCRpVjnkaBEUu6kX/Dc0iZbcaPZMIW+6rZNig+DGxAP3kOGwPPq+PC+inCkPxu38NCHaqo14p2N7KeaHfvnQKv/GFzt8uRupqM3izrNkN67z52E1etomzIinrBLREiVDASc38JjXuKPg8HPKwmv2cb3W0yXLzEERXcCXfHp+5qgwDZ+wKNgt8g1IwfRCtq/cnW5y40XrdiHTA6BtFnTOYQt3hSqZInTwph1pHBmdrytqwv2UJ6B3oAIphzC5HXGiJy1cHpeWBa9f2keAAKOaC5fFGxPVzP0VK0gvg4ci9UJ8/iSxLck28mbc8kUZ0G+/tI6GRidSmbb85Y9lsG9eooONT04ptretWpgSYr+m6UpH/1vx9Sv8Nwi3FV8aB9APTHszIrOduziDD6z8Up9WP0CXKJXAb7tWMCHz6UngSEp7z7LoYkpj7mJaTiph2NF11P0xvBC5TkpaaMIWjSgQ5vQG+UIvejFFc40WL/yKbro44F6zqOXneTTLKfW61YCF1T4pK783gAlmewijUSYT5AZ+mLHf3UTE8AdZcWk3tt9B22NcA3kNQe87hcSccze2pcNT5wR4SfDK0o281Rihp2EeW9Otty6D4aLZ9hvxfO0GYlk5Vd4J3/C8AoYwICCcpf
- iChD6yfZ
- hg14r5wfqS6R3L+WaJjhTklRkc+hwduxVfFDcWnlu6T0+b9VdduwMUFtGkbkqxuVdNI9q6GnJAnOoC5MaKktU60uGO2QSVTxVEmDcmwHHeXCvoPHegfCCyfiCRH4ZDj3wtUQHcaBH3ZjBOCKuDlB5tM9+R2CCXIGJR+QEtxmatMRlP0tInSWj/rL9UH8aI/g5fYslOsHgY7wA9q8P1XDN2wScOV/o/DXuJYIC0B9FvjF2mY5SXtT6LVnPzyUPfv0GZlHTqThCTGLgs7+vOtSJNOE5omK+Aloylb9pTDXkM2dvTesKikyzWfiHZOVVyaszf1wIpujaMgh+v2n2bBlT8aZ78OsTZ7DiS1wELbtqNBlfF35IKOtHAEe7SGA0I3RYHY6Yh6UK2hhjjwNoj6AP4CqEqSyHLGlsMSG1p9s46+FKX1mDCcFgy8GxCrnQ4esfggZH8+/N5sHH1w/oAKTf8BnAywt0eRTUCygZD7h4xj+yzy7VLEb/z98DIqWE9NYG/ederul3VqqcZ+ZP9M9QmVqFGtRZdnhRpeeNVBycHpgTZqk3NZNB/VfrQmTIetInhf3r2YVvHlNbuszp6vyhhl/gUmQBKn4hN/uJo98MXj2P0vlrjR0HaIp24moLBXGIiuTqx8nTieYIYJxwEp6Fdb+aaRbI7GTuB7RhpNE9wmSIc97MK/fhKr0qX/Fi1vaZx7/gdNkeO/ik64SMRzaZt/shKzRG0aB6cG2vDILDo2ws5XIAgrH5dPs5qMO4M/b+2Mvg0YPxBKbqCM3SOEt5b6roSHJ63a+mn3E8
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1798036973-229871
+X-HE-Meta: U2FsdGVkX18NV+Y9anTw5J7LaI6y5rnXxKihuqTAsoeM30QS06qf+xi124re+8PzUl0DMbIXlKzjxwdIhnQJbxzBRcs22O1BH2xEd7n5tIxLZIIOSmdRFBHCcf0k46JazgNSulnN7q4dyRYcyDGZn8WkXETcQRfv1m7MF/NziTtFEVkC8gnrZrhAVzfCcQUrR74Qerph14unp1Jhz3tWXrljqYlxlqh7Q4q7CUMVtIYAoFrH5s3pz6aoQMI54IV0bjX7pA3YtddaGazSkKkNQPz12Ytk4dahCCgVJdaqhBHRqfZJFyzGHYGnd3V/K8X2Cx5lGosIvZG3nNcUJQbjVCLvwvoL5icfNcl3bLL442BMldXfEb3kp0VeEytwcB/Dg1w5Sz/E1iKTyvd2Z9LNYB8SuJC6g9FxuYrEijPZXvCUxqVavhqSg/KzZXYt5DmA+DDFgQiD52D8lbayBpeZcwcLy8m2rjZol5hP6hCQbi/nvsXJtu16KBkgpb9FQ6lSbTCEVqbAroEHEW4TaPPUO5NoRtqeNesVy4nqlJl86A5wOX7fsnZ+xqrsRZkQw/GLwiBFhT5N8MjlTrPJ5l4O8I24zZkPJ6nzS7ZXPMrknd0k0pDsPFbJnI9oFGNtJi5JSpv+S0eM/3qETOCG/LJ2tQ8S3YxUeD2IVOCJ28AEF1f5y2W53AaRQPCj90RtjTCSkr/Kae8Rik1e7bIrsGXZDnmGqPWyvvYTvHpSZE8yA8Y8GViECNftm/9zuV34STLCjQNZeNt6UrGG1ngZshLLp6A4dveNnM9Ooj/9d1y+Y4UOPuSfCkiyKrnyK280rjzOuY4RVG2+NfOCRFYi29mMUQssQjBfM9nia7MtMK9PkMDLf5/rlWLCzs+gbvX8jGaMytBs3wJu2WMOJRaXGJiICYc7OOdrrmB4iWIzADqgt78batj8gD0PjoZ4/yAmbFC1AZTFH2QnvjF3QrVHFLG
+ jcHYTENB
+ BtPxZI4NxLw+w6lhPimrch5N4PdKyzxA9AzTB8rNZiV5L0wqN0NodXyQw1pKnFmzhl6Gbh1VIkwMp2RZ/Dk7t2HrfmIQgSth9PV5b2GhR1fhVjvpzKnTuMZ2pywPOcguyGJbHKF5Nuj3QB8pt4NHR31siA3WQBk7hmSzbbuK4mq3TPKbZPasWZNMtm/ZrQZtNce621cP0+4TgvNiGakrAsyoPmBmUh7KBQkZlXTP9jyoUx2I5L5cG0VMMuEIuWKINNvk2WEafm4Kw0lIxPYpBi0jBbFoMwOaG9mUxZj8e6myw5l7b6dkxmW5gae5Cuhl37nvH03jjlRfS0zp1CJ42DrGPxV0Q6U0rlkNuElzYd0Z/4ilAtnFlTPSomCCJFpdymDC95jUdnuzoUu0UUQdvc200aR0FI2fe1v1spp3ASzq9A5XGrGSG+MA5ojg08EmODMj4sS13nhkwKnBQcBywjd5Fcg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,190 +129,39 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] mm: setup_per_zone_wmarks() resets kswapd pressure
-  stat_threshold
-- [Medium] mm: unlocked watermark reads underflow tolerate_drift and
-  clear drift mark
-- [Medium] mm: unserialized refresh_zone_stat_thresholds() races on
-  nodestat threshold
-- [Medium] mm: setup_per_zone_wmarks() doubles hotplug vmstat sweeps and
-  zeroes nodestats
-- [Medium] mm: clearing percpu_drift_mark races with kswapd
-  stat_threshold update
---
+Hi Ben!
 
-commit 9226cf5164ea131929c74cab7fbcaca27c8c0379
-Author: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+On Wed, Dec 23, 2026, at 7:55 AM, Benjamin Coddington wrote:
+> On 22 Dec 2026, at 2:02, Christoph Hellwig wrote:
+>
+>> On Sat, Dec 19, 2026 at 02:07:37PM -0500, Mike Snitzer wrote:
+>>> Can a maintainer please pick these fixes up for the 7.5 merge?
+>>
+>> Only 1 and 2 qualify as fixes, the rest is still as controversial
+>> as ever.
 
-mm/page_alloc: refresh percpu_drift_mark when watermarks change
+Breaking up the series and moving 1/5 and 2/5 first makes sense to me.
 
-This commit calls refresh_zone_stat_thresholds() at the end of
-setup_per_zone_wmarks() (removing the separate call in
-init_per_zone_wmark_min()) so that percpu_drift_mark is recalculated on
-sysctl watermark updates, and clears zone->percpu_drift_mark to 0 when
-max_drift no longer exceeds tolerate_drift.
 
-> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> index aa1ed599c7c6b..c4810d4b72e8d 100644
-> --- a/mm/page_alloc.c
-> +++ b/mm/page_alloc.c
-> @@ -6763,6 +6763,9 @@ void setup_per_zone_wmarks(void)
->  	 */
->  	for_each_zone(zone)
->  		zone_pcp_update(zone, 0);
-> +
-> +	/* percpu_drift_mark is based on the watermarks, too. */
-> +	refresh_zone_stat_thresholds();
->  }
+> 3/5 reports the counter that 2/5 repairs, in debugfs. Jan and Jeff have
+> reviewed it. What is the objection to that one?
 
-[Severity: Medium]
-Can this call to refresh_zone_stat_thresholds() clobber kswapd's pressure
-stat_threshold when watermarks change at runtime?
+This isn't an objection, but pedantically speaking that isn't a fix.
+Neither are the other two: you even used the words "clean up".
 
-When min_free_kbytes is updated via sysctl while kswapd is awake,
-refresh_zone_stat_thresholds() unconditionally overwrites every online
-CPU's per_cpu_zonestats->stat_threshold with calculate_normal_threshold().
-Because kswapd_try_to_sleep() only installs calculate_pressure_threshold()
-upon waking from schedule(), the higher normal threshold stays in place
-until kswapd's next full sleep and wakeup cycle, weakening WMARK_MIN
-protection against NR_FREE_PAGES drift.  Similarly, if percpu_drift_mark
-transitions from 0 to non-zero while kswapd is awake, stat_threshold is
-not lowered.
+But I agree that these need MM maintainer attention. <nudge nudge>
 
-The note acknowledging this regression is also below the "---" separator,
-so it will be stripped from the commit message when applied.
 
-[Severity: Medium]
-Can concurrent calls to setup_per_zone_wmarks() race inside
-refresh_zone_stat_thresholds() and downgrade per_cpu_nodestats's
-stat_threshold?
+> Mike, you might add that to the 5/5 changelog, with the kick counts and
+> throughput on nfsd-next.. I think 4 and 5 should probably go through Chuck
+> with an ack from Christian on 4/5.
 
-Previously, all runtime callers serialized refresh_zone_stat_thresholds()
-under mem_hotplug_begin() or the CPU hotplug write lock.  Calling it from
-setup_per_zone_wmarks() outside the static spinlock allows concurrent
-sysctl callers (such as min_free_kbytes_sysctl_handler()) to overlap:
+NFSD is lower on the totem pole. Generally subsystem maintainers (eg,
+VFS, MM) prefer to handle broader changes themselves rather than Acking,
+these days. That's why I asked that these to go through MM rather than
+my tree.
 
-CPU0                              CPU1
-setup_per_zone_wmarks()
-  refresh_zone_stat_thresholds()
-    ... finishes ZONE_NORMAL ...
-    enters ZONE_MOVABLE (thresh=3D8)
-                                  setup_per_zone_wmarks()
-                                    refresh_zone_stat_thresholds()
-                                      nodestats[cpu]->stat_threshold =3D 0
-    pgdat_threshold =3D 0
-                                      ... finishes all zones (sets 125)
-    nodestats[cpu]->stat_threshold
-      =3D max(8, 0)  <-- downgrades
 
-This leaves per_cpu_nodestats->stat_threshold stuck at the smaller zone's
-threshold, increasing atomic pgdat->vm_stat[] updates across all CPUs
-until the next refresh.  Calling refresh_zone_stat_thresholds() without
-cpus_read_lock() also allows cpu_online_mask and num_online_cpus() to
-change mid-loop.
-
-[Severity: Medium]
-Does calling refresh_zone_stat_thresholds() unconditionally here cause
-unnecessary cross-CPU vmstat cacheline thrashing and double the work during
-memory hotplug?
-
-calculate_normal_threshold() depends only on zone_managed_pages() and
-num_online_cpus(), so watermark changes do not alter normal thresholds.
-Still, refresh_zone_stat_thresholds() zeroes
-per_cpu_nodestats->stat_threshold on every online CPU (sharing a cacheline
-with vm_node_stat_diff[]), forcing concurrent node vmstat updates to flush
-to global atomic pgdat->vm_stat[].
-
-On THP-enabled systems, init_per_zone_wmark_min() calls
-setup_per_zone_wmarks() and then khugepaged_min_free_kbytes_update() ->
-set_recommended_min_free_kbytes(), which calls setup_per_zone_wmarks()
-again even when min_free_kbytes is unchanged, doubling this sweep on every
-hotplugged memory block.  Updating only zone->percpu_drift_mark on
-watermark changes would avoid rewriting per-CPU thresholds.
-
-[ ... ]
-
-> diff --git a/mm/vmstat.c b/mm/vmstat.c
-> index c6beac6be2bc7..e22797d54e52b 100644
-> --- a/mm/vmstat.c
-> +++ b/mm/vmstat.c
-> @@ -315,6 +315,8 @@ void refresh_zone_stat_thresholds(void)
->  		if (max_drift > tolerate_drift)
->  			zone->percpu_drift_mark =3D high_wmark_pages(zone) +
->  					max_drift;
-> +		else
-> +			zone->percpu_drift_mark =3D 0;
->  	}
->  }
-
-[Severity: Medium]
-Can an unlocked watermark read in refresh_zone_stat_thresholds() underflow
-tolerate_drift and clear zone->percpu_drift_mark to 0?
-
-__setup_per_zone_wmarks() updates WMARK_MIN before WMARK_LOW under
-zone->lock, while refresh_zone_stat_thresholds() runs after
-setup_per_zone_wmarks() drops its static spinlock and without zone->lock.
-If a concurrent min_free_kbytes sysctl raises the watermarks:
-
-CPU0                              CPU1
-setup_per_zone_wmarks()
-  __setup_per_zone_wmarks()
-    zone->_watermark[WMARK_MIN]
-      =3D new_min
-                                  setup_per_zone_wmarks()
-                                    refresh_zone_stat_thresholds()
-                                      tolerate_drift =3D old_low - new_min
-                                        <-- unsigned underflow
-                                      zone->percpu_drift_mark =3D 0
-    zone->_watermark[WMARK_LOW]
-      =3D new_low
-
-Because tolerate_drift is unsigned long, the underflow makes
-max_drift > tolerate_drift false and takes the new else branch, clearing
-zone->percpu_drift_mark to 0.  Independently, two concurrent callers can
-also finish refresh_zone_stat_thresholds() out of order and overwrite a
-newer non-zero percpu_drift_mark with 0.
-
-Once cleared, pgdat_balanced() skips zone_page_state_snapshot() and kswapd
-skips lowering stat_threshold in set_pgdat_percpu_threshold(), leaving
-NR_FREE_PAGES drift protection disabled until the next refresh.
-
-[Severity: Medium]
-Can clearing zone->percpu_drift_mark here race with kswapd and leave
-per_cpu_zonestats->stat_threshold permanently stuck at the low pressure
-threshold?
-
-refresh_zone_stat_thresholds() writes the normal threshold before clearing
-zone->percpu_drift_mark, and does not synchronize with
-set_pgdat_percpu_threshold() in kswapd_try_to_sleep():
-
-CPU0 (kswapd)                     CPU1
-kswapd_try_to_sleep()
-  set_pgdat_percpu_threshold(
-    ..., calculate_pressure_...)
-    sees percpu_drift_mark !=3D 0
-    threshold =3D 1
-                                  setup_per_zone_wmarks()
-                                    refresh_zone_stat_thresholds()
-                                      zonestats[cpu]->stat_threshold
-                                        =3D normal
-                                      zone->percpu_drift_mark =3D 0
-    zonestats[cpu]->stat_threshold
-      =3D 1  <-- overwrites normal
-  ... later, going to sleep ...
-  set_pgdat_percpu_threshold(
-    ..., calculate_normal_...)
-    if (!zone->percpu_drift_mark)
-      continue;  <-- stays at 1
-
-Because no other runtime path restores per_cpu_zonestats->stat_threshold,
-affected CPUs stay pinned at the low threshold until an unrelated watermark
-or hotplug refresh, forcing frequent overflows into global atomic
-zone_page_state_add() updates on the page allocator hot path.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222143940.3894=
-13-1-keisuke.nishimura@inria.fr?part=3D1
+-- 
+Chuck Lever
 
