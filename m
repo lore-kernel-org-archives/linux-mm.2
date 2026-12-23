@@ -1,94 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2FEBF606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 03:23:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2B67606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 03:23:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aH2fFSNH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ET169WzR
 Received: by kanga.kvack.org (Postfix)
-	id 427EA6B05B8; Tue, 22 Dec 2026 22:22:02 -0500 (EST)
+	id 4C3E16B05B9; Tue, 22 Dec 2026 22:22:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3FF3F6B05B9; Tue, 22 Dec 2026 22:22:02 -0500 (EST)
+	id 44DCD6B05BA; Tue, 22 Dec 2026 22:22:03 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2EF206B05BA; Tue, 22 Dec 2026 22:22:02 -0500 (EST)
+	id 365986B05BB; Tue, 22 Dec 2026 22:22:03 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 06F126B05B8
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 22:22:01 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id F25D680568
+	by kanga.kvack.org (Postfix) with ESMTP id BAB046B05B9
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 22:22:02 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 2137A140557
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:22:02 +0000 (UTC)
+X-FDA: 85573798884.23.7EA949C
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 35AF9140008
 	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:22:00 +0000 (UTC)
-X-FDA: 85573798800.16.740395D
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 59766100010
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:21:59 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aH2fFSNH;
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ET169WzR;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797996119;
-	b=PVZBieq1VUUiGRgZaIHZRNukd2h8xm2I2wtGr/m7ShGvGV2grGuYg5qFTvqOvtyek2Dkh6
-	PDteP/W2j+W2/3FGe2aiWZTa7r8zl7n+PFP9kycjb7cBH0X9T/M03qZPnuDMVUm80liyp5
-	pUdpZOWQKX3tT+epZJmM9j4FlTIuPUo=
+	t=1797996120;
+	b=Zqc3YlW14MmJdQY22I2jFOe6BvJpMKB+j0dhrwzvQZXYTjCIC4WOLhEvfFQljIZyXWSOxV
+	OOHLnZFqXWslfuB+P+CkHXJgwTSDC5tR/liMD/vdl2n9g1I5jKRwdw+Vg7ZSrPjAeKnf2U
+	1V6G5NjenYPSJ12/8riZaEx2gFOBPYw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797996119;
+	s=arc-20220608; t=1797996120;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=fS9QQAM5+4EF5mdtUQ1JKsf/h0av7+JTrIgh2QiLec4=;
-	b=X3i5a5kha927GOgPvcHMv3SU8gC63dHsZ+kt7zVV4MA6BY5C9O6k1sVfB2QCqh242ghYFf
-	XwHD5r3wJVVuOR34535O+wn4L1u1yEhmzUKMROnGWsYlzmJHIn19oa8U8Ievr9cPunA8qj
-	NWMdfbPwgVkPA9+TfzSPf5DHNNOJ9yU=
+	bh=6CICFjZ91fzBgr0d7LK4A23DxTQVNmi2DY0LkknwZAU=;
+	b=LxWqOyu/eoNVG4ZD4KPk5cVg1mEzwhlK/dYg8pouUCtdRbT/z+gRzQ7rVGiW6hSrjrVvc6
+	VgaIud1jp/Kp9EJd5tPnrsFH6R43AdewviSl9YvquJt224bUpSXLNKuHjCqU5/enX/jCGW
+	ejwM+YFC3TDVR6h3UlkdUrOkZEB2o5w=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aH2fFSNH;
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ET169WzR;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E7F8F6062E;
-	Wed, 23 Dec 2026 03:21:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BF541F000D9;
-	Wed, 23 Dec 2026 03:21:58 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 783AA40EB1;
+	Wed, 23 Dec 2026 03:21:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FC251F000D9;
+	Wed, 23 Dec 2026 03:21:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797996118;
-	bh=fS9QQAM5+4EF5mdtUQ1JKsf/h0av7+JTrIgh2QiLec4=;
+	s=k20260515; t=1797996119;
+	bh=6CICFjZ91fzBgr0d7LK4A23DxTQVNmi2DY0LkknwZAU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aH2fFSNHpqp+3xP+D/FYyx9aMeAxQYmEA2lnZ20dTmtXS4ZLRbqVcjq/PoPGTQKhY
-	 Hv3R6mAnmy606P084fbHBqd9z0U0BvzWlAlwDNzGdUBknJRHTjnCp9hnzyRhcbdNrn
-	 b1LHFugALWRuFULx3Do3oJuoe4UnDYTP+GQTPhcU96r3w8+7vxFZI9eTIESeROS+KC
-	 yJL7KAXcqg5byjushbQCJLGsRy7VBJCStC9P4o3ravtoR8jv/VQYjJLzN1NcaHiop0
-	 vVrTiu0LO9VJbyeMmuueMKgdDWEftds7ksTs5pInHN8f+JwO9jq4GxX8mXls/n3Vat
-	 XyqBnJYgrmnlw==
-Message-ID: <sashiko-outbox-285351@kernel.org>
+	b=ET169WzRB9vbfwEBs43IXcM8lKjLMaxzn1ikAo87175ziLuPXOhYOa0CLo0x8yNSx
+	 aq/Mgbf/8lkVgs5aDD4uhs3ASgo4CmA0gaGVqTAgmLmjxIl59yzJ0VPxqGtDUXh0vg
+	 112NMI/q8ypmuYi6QXv9pHyvrIp5eGccLSKmx42bm+Ldqr/u7uo+MNRds1lIvlLeqa
+	 0lOATBmzjBqkeOLR+FWur1u38bZfS7a9s2WABB47FCqQBveW+huXYqLbkzO6VfxDGI
+	 2fsbn4xbOpdxPV1TtiUQxJV1jnGuh0hZlLaDseovvFEAZSPP9LyzbCQ23b3k5t87Ku
+	 1ytr4PNq3mQnw==
+Message-ID: <sashiko-outbox-285353@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 13/45] maple_tree: Ensure entire maple_metadata clearing
+Subject: Re: [PATCH 15/45] maple_tree: clear stale write heights when
+ starting a write walk
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TGlhbSBSLiBIb3dsZXR0IChHb29nbGUp?= <liam@infradead.org>, "Andrew
  Morton" <akpm@linux-foundation.org>
 Cc: linux-mm@kvack.org, "Alice Ryhl" <aliceryhl@google.com>, "Andrew
- Ballance" <andrewjballance@gmail.com>
-In-Reply-To: <20261222031645.121343-14-liam@infradead.org>
+ Ballance" <andrewjballance@gmail.com>, "Sidhartha Kumar" <sidhartha.kumar@oracle.com>
+In-Reply-To: <20261222031645.121343-16-liam@infradead.org>
 References: <20261222031645.121343-1-liam@infradead.org>
- <20261222031645.121343-14-liam@infradead.org>
+ <20261222031645.121343-16-liam@infradead.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Date: Wed, 23 Dec 2026 03:21:58 +0000
-X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 35AF9140008
+X-Stat-Signature: yiy1jswfqhpixdzfcwm84f9swyuiksmd
 X-Rspam-User:
-X-Stat-Signature: kcofu5zy7fcwn598nbgwwf58zza3twqa
 X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 59766100010
-X-HE-Tag: 1797996119-916123
-X-HE-Meta: U2FsdGVkX1/YTKt/7MLs38zMkEgUWhzlOr8E9rEGeGnn8xwjJ2hbNYx7tbnFUd+AzRmJqTHfYrGxiwdoPFFsCbyyTXy9fjve8ivZ+Tcvk2RrQV2/WmIMPYFOFUT14VBEVQRXesof1DOmcDEtVl8uZp4r0uGciBmmM0+Wp4JQfjN/2JMrmM84q7QOOM4XhGUEtulDEzyUDEarjCbvm/0hyv2aF2iTuCaxMGOV1Rj7CQM3vW8iXSuA0JvxD6UnR2lGcg3TOKQbz1/mb6Rs/Gtmz5tz+L1QetskfdHBvN33ylP5/tIsXxHJ+dmT3RTplOXLKMHE3oWner2/T7KavEyrh1GkIvAzR2QYa/WqfZCsJJL8nyd94GqmAD1YCiuSLt24mrqEt1YPpxKUmL8NwBep4TA0uwruk0FxjZTOWlPPpXSGQaiNzigMommXM2i3DlLavjdnyS8sO8nuAXoXfI/n/uvlEpVh5ThrVG9zYRRAF8SizR9ok0ClaT0upLOFXngvePu1avFaj9wNhDVGO79nucYVlBRoVO4RGFKhNszQie4UQVr3L5wjBFbYZ8LfUc9OfO9ytfgYuTJsooGnoZzWS1DH0DuP/RXgwhd6b0egQ8O5zhek/f6y/vAH+ZbziskhkKkkf2ppNdJL4mzUpzj/YpmCRuUmW0eT+KjCNy7YLLLeQrcqKlTcbpeRCE+8JibD6Y358x+nnjV9flf2QrZBbA363XlOh29wc00VCfrAhPYiVjVMB5OkmrycnqXjwH/0jvWo+hu9qiWvGPoHq3b+gfsoXoftcZ154UKFbRVVV/cBl/CZOt8d11vMbtMSrmr+dPMtmCCjV667bKHupvhCRNw2JyewJKP/mpCnY2VyQ8m27tBeRoeSz8klBKHqZuF6YE33i/RaczL1Js2WrQKQ7DIlBq8v4E567DbE9EiZd2X46WIwFfLk3vRUFzV3aAjWDbG6plvUTe4dEX5BKhX
- gCZ5AlSC
- fHb0w+HJDEqZEOX7i81iPg+sa5diy4XlbTCbZNKN3H0kkkxF3I/+1V8+WUdJ/9y23CZlED4whVtQocuFWzLuGNMuevaG+gdKG9FdoGezVhwbbVkubdqlU6GeVhNNsiNCztPzHKNZgTpQmw9ZTYO7YNpF6Ps3r2V1l61YX0QF5G3RgtJmx9agSfZLOhjaoU6AaQRcZl5yDPVgYeSk4w63vB69imV1wtipg0eibngAE2rVVjOhZn2ULlIOACNMmxuZCJ4u5CDmNAvYOt//hq6JOesgMBQJcF1sPr7mep0IvPPNVqGXJmSfnMpkDTMQEjPJcB/qobn2TJD//nEocIOJPQWkKZiRPicPhzHBt3mnD+08ffLHp1l+YJ2GTIBZo8vKAap6eXNeYKSzyTJn0ZIL970STFZ5XIizd79/X+lMitMR9G7pPK6KC2txGpulmYcy6C7T15hbsjcY0/gUe2HH030+P/dVTUYuAL+xE3HHg3rBYmYGm3/QkQIL04KbM5/qkUaQhNj4pU7oFQFsiz7I546OYyam4Q5EmSjKbA/fW6bbRjx6hqBns3GRX/0wAmU7zQCN2t+VpFhh/vbNqA4eqQ6FOdpGeFM05nWLBfrsl5ekr27xBhHvH1yka9cLpCMVjIUO/dOY8GFBSZBzFfyNlKhP8E6gJcOi6I0Kt1P7/hzc1hio18k/1kM4ES0G+2lS0SPFw7kEoJXBrFfCsAhsGhyivg5nrOOMOS7cYP8WCqWruZzoMSrT9+9n6GvjciRQEhSZ2jNQ4WQvXx1WsPTtl5Y5s/08vpC/4CKwRmCq8xS9MOzHO/L5l4ejzI8X4FmREY5tjF9h3O5g9fRrGhQlgZIbNGXJQT4R3ReH6PpnCGOJ0ExS/Qu2iRms48FPDJagEoRSd
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797996120-615902
+X-HE-Meta: U2FsdGVkX1+YTCQBuNgBFy8TjScKwZ/xcWFglrxyGlYjycluLD44L4hflOtVZZ88YOVivU8H5NnxoSCx+ExONPNEqU8xO9wBX5aHpPKzxjGXJ9kLV4OxOjI8NC1TaQN73ZRmtQT05cVu0OJHK05Ih5q9k+gkr6/2ptds52JXYPrNQzgnJTvvh9Emmh3OaZIQT7WS1XcPCUiirST2Tk3Iex4FDFifkAk6Zu9nuqD3Ng5/uJhHhqjrN654491/ZuTJljowj+YJ+5AHO4WJS7voN1Yph2R9yNWJLiv0qhKGMI/e7YpgI3UGoPxmW+Z+Dw+Hssx8Ns+yR/VxvbU8NZQfyb10USEtbuZTG/fjxxYXu5Ph7a+mpZwWWaKrqolKAqX6v8/hiNoagQbjVd529gQxZQ/gO0kC8tUydEi8NTlFjBqDfL799fNEwQ90ls/48xXTJHPOd5fimfDb/sEDghNmtxyUzDy7DftEvhUMrS34u0iHubDhVXJYcIkf3zKqaRJlVsfiAJtAWhp1sPhGidT9HU//arfhIDlPYpaqxzbY9okM1/rGuV7H+c0vvOleKTHvjLIc5WGdrI7fajakJvN0CVshi4uIFk8vqxoVqIWRrtNMch4h0CmUe6ytmr3HD9h76VAc8wFDYVl1cjrxqvU5HJwxuLZCRwcpXsbzyCtMQP+mLoZXu+PxP6Zq70UK3d7NjPHBLobrTxgeEVXwbIni2olllbNCrf5ZdRfQIGRfTHvN1hLrSynLximepo7r7L2qXed/UsL2fNE7x0rZ7931+kVcZYKfjh+Uw5sw+C09X5EeOudlir9S8tQiNbXVqTRnuNC2w9WNyzuKxbD8Ty7NOWirMq0ODLWRV6Snj4opi27g9kM+p18tgWiJsuwqjjNtdJdzYryLnkOBI6LhnQX1j004XHkXfr3y/gtwQid2D1BmOIXQUuSiajs1GCt5hgJppgHSs3wkmZ3he1O1KIK
+ sRMD0/Fx
+ a47M9aJpVgDcEufrquXS+2uf31/jTBM4wzZtm6UK37cBFcgUVBGORje+dkLomTP1y/dDA/OV+VPzjQ6mQjtKhdL8TI9BHAPwk7u7qY9UOrAuD5QAyxdSBFgCIUmuQysvMpFxQlFZK/emryPn9I3UQN4QPMi/3ZKQoV0pgs4uCSO3MVi9wCO+Y0kVDd1g1Dnl91Ra+FO14ILzF27MD/u2EjRxe1J/CPzLh2wEeelyJGMP6PE9LldG2Rp4bdvINu7K4/OL32tEZFUPtNFlwrZ5zXKdlpgWQWtNHup1UpaMscKahf4CSeDDSwE5SW7chBNlLgxncD10R+yILLCUQsShlQS1H3euGno5pLbpg9bTn4vaCVRvt/khxCX3yGsm146ZOGVT4UBbSjViGzTE9xVZFiOG19g/ObMcwuWCN4hNH3IvPeH8wrFEq/281OY5FIDR0B7McLzw3bt92iwTmJpsBalGMrnDBlkB7+AkMF9XK8z41dnGeCL/51dfQAgDoE5oUaWttQYr+M747Ih9tGmTy7keRza5UVpoo8bot9ZcrMzWT7+ZafeU882lyask0OAzJ0n6IcmNlaaKNlJV2C/tGllCteaRvTcipbDkv7jVMSojnW8dsoKr3F9dffKQwZ/xe3PSLcAu9yvIL0IgbQDOoj3tKSg9UmUZ2dNKrf1KBa9Qaja8acshtESZbad9SdgfNdAlbSWChKLOe10WA3fsl6Hv8XPqJ5/IoHm9Hl1TCRVMYaU5VwStZjyppjLkwdKS5rVIh6BCWvZCPfZXGyWXYorWMBxv4czEHyiItEAJ5dEXYQ+Z/V7PRd6zywLWKa5MpMekoaLtsXs26o6opsDoABsqIk0YLY98eUD/y2mj+JiSEUQ5ccZF7+8lyU4vw4i05uJdQNFEzrhEktB0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,39 +98,68 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] maple_tree: commit message inaccurately claims metadata is
-  cleared on clear
-- [Low] maple_tree: missing Fixes tag for 88f87f881240 in commit message
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] maple_tree: unused mas_wr_reset() contradicts its doc and commit
+  message
 --
 
-commit 9e05f0ee6f7f9f10e3ec2e7dcf02a361281a2722
+commit cde91e7596f181ec6a18029ef6a51bee98a90441
 Author: Liam R. Howlett (Google) <liam@infradead.org>
 
-> maple_tree: Ensure entire maple_metadata clearing
->
-> Avoid any unused area in the metadata from leaving uninitialised data in
-> the tree by implicitly clearing it on set and clear.
+maple_tree: clear stale write heights when starting a write walk
+
+This commit adds mas_wr_start() and mas_wr_reset() to clear
+sufficient_height and vacant_height when starting a write walk, and updates
+mas_wr_prealloc_setup() and mas_insert() to call mas_wr_start().
+
+> diff --git a/lib/maple_tree.c b/lib/maple_tree.c
+> index e93b974f9a9e6..91c71178f140d 100644
+> --- a/lib/maple_tree.c
+> +++ b/lib/maple_tree.c
+> @@ -1315,6 +1315,27 @@ static inline unsigned char mas_data_end(struct ma=
+_state *mas)
+>  	return mt_pivots[type];
+>  }
+> =20
+> +/*
+> + * mas_wr_start() - Sanitize write state heights and start a write walk.
+> + * @wr_mas: The maple write state
+> + */
+> +static inline void mas_wr_start(struct ma_wr_state *wr_mas)
+> +{
+> +	wr_mas->content =3D mas_start(wr_mas->mas);
+> +	wr_mas->sufficient_height =3D 0;
+> +	wr_mas->vacant_height =3D 0;
+> +}
+> +
+> +/*
+> + * mas_wr_reset() - Reset @wr_mas->mas to ma_start and sanitize @wr_mas.
+> + * @wr_mas: The maple write state
+> + */
+> +static inline void mas_wr_reset(struct ma_wr_state *wr_mas)
+> +{
+> +	mas_reset(wr_mas->mas);
+> +	mas_wr_start(wr_mas);
+> +}
 
 [Severity: Low]
-Is "on set and clear" accurate here?  This patch only modifies
-ma_set_meta(), and there is no metadata clear helper left in
-lib/maple_tree.c since mt_clear_meta() was removed in commit
-baed735a956f ("maple_tree: fix maple_range_64 crashes in RCU mode").
+Is mas_wr_reset() needed here?  It has no callers in this patch or the rest
+of the series: mas_wr_prealloc_setup() calls mas_reset() and falls through =
+to
+mas_wr_start(), and mas_insert() calls mas_wr_start() directly, which also
+leaves the commit message inaccurate in saying both helpers are used there.
 
-> Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
+In addition, the comment states that mas_wr_reset() resets @wr_mas->mas to
+ma_start, but calling mas_wr_start() invokes mas_start(), which checks locks
+and immediately transitions mas->status out of ma_start.  A future caller
+expecting mas_reset() semantics would receive an already-started maple stat=
+e.
 
-[Severity: Low]
-This fixes uninitialized stack bytes left in the final metadata slot when
-non-RCU mas_wr_node_store() skips clearing it for new_end =3D=3D node_slots=
- - 2.
-Should this include:
-
-  Fixes: 88f87f881240 ("maple_tree: optimise mas_wr_node_store() when not i=
-n rcu mode")
+Dropping the unused mas_wr_reset() helper and updating the commit message
+would avoid both the dead code and the misleading contract.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222031645.1213=
-43-1-liam@infradead.org?part=3D13
+43-1-liam@infradead.org?part=3D15
 
