@@ -1,95 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F3AA606A333
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 03:23:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 082A2606A333
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 03:23:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lG2PSOcs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hmINKe9Q
 Received: by kanga.kvack.org (Postfix)
-	id AB84B6B05C1; Tue, 22 Dec 2026 22:22:08 -0500 (EST)
+	id 365346B05C0; Tue, 22 Dec 2026 22:22:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A68A16B05C3; Tue, 22 Dec 2026 22:22:08 -0500 (EST)
+	id 316C66B05C2; Tue, 22 Dec 2026 22:22:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9318F6B05C2; Tue, 22 Dec 2026 22:22:08 -0500 (EST)
+	id 2538A6B05C3; Tue, 22 Dec 2026 22:22:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 6C74E6B05C0
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id A46E46B05C0
 	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 22:22:08 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 784E51A0589
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id E2E42A04CD
 	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:22:07 +0000 (UTC)
-X-FDA: 85573799094.04.3D9300C
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 6F73240009
+X-FDA: 85573799094.03.36C48EC
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 0F56D180014
 	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:22:05 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lG2PSOcs;
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hmINKe9Q;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797996125;
-	b=R70MXsaUWqSjj9oIYj4I7KwzAybezBTV6LpkTdAjTg/AqpdjEZYZZ2uUzn8rpj5FvxbaHn
-	Vlj2tuqHHMuuVaypSPP4StaUTBq2xwRycJBhYd9glbRUkYWaA+/tZVgykwhyA6jwIjhr1e
-	ruO9jfLMEwLhVN9rbn4JeJgNnCRPwGc=
+	t=1797996126;
+	b=JISbvCMa0wzn0qOnoA4KefKbdPOhgLcFS2t24q3kyRr4yZFtKjtMUQoIm9Nnl8XOMzNHCc
+	EREJsRt+nR9RZFeFkc3msBYA6glWzo87nCfNVPEoodrI6zPBI3I9mGlwd5Ok5cs7qkZe+B
+	XkUdRJBXHNiQysvuzhzoo+WF2L8PkUk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797996125;
+	s=arc-20220608; t=1797996126;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=UX5FiaNOUVxsIjp+i7e1c4ZlNKYwgYXDaoJs3SYcXq0=;
-	b=bth58pyxaalzZQ4axd4mqUEM1XCBz7nBxnYzl0XJ+N3XHz2rBCAoL5g0dYJHqs3pn0AAwH
-	K0NIcQtnfzBPuwG05MdE0VZaOMYoPH9YScgamfpqNsf+EsII7Om0lNKYaz9qQCJ5ecPN5W
-	l+K+Zowfhz/3iQTG6ldoC42NxWxy4zg=
+	bh=hDoBE2zb0c3mC2hAwn9WAQIlJOJyJpYurDVHJAB4WYY=;
+	b=lXIqQ5pIzpjmrMGNbZUnmhqNlBWldziv/ZVj3ABDTT6FygzoRTQKGDMKSkTeKyNq3ls3yL
+	qPzf5tWWavfi5YwRfT6QVNM8DeIKHflN3zKLx9ziu24XtBNRqidDENOVWzc8yEh8bgYEOP
+	cekYwbgoah7+PXWdaMpcspBbTkj6Fs0=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lG2PSOcs;
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hmINKe9Q;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C47C3416D8;
-	Wed, 23 Dec 2026 03:22:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C7E91F000D9;
-	Wed, 23 Dec 2026 03:22:04 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A835A60A6C;
+	Wed, 23 Dec 2026 03:22:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 258681F000D9;
+	Wed, 23 Dec 2026 03:22:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797996124;
-	bh=UX5FiaNOUVxsIjp+i7e1c4ZlNKYwgYXDaoJs3SYcXq0=;
+	s=k20260515; t=1797996125;
+	bh=hDoBE2zb0c3mC2hAwn9WAQIlJOJyJpYurDVHJAB4WYY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lG2PSOcsK2TY4O/ZkiqybcdpWvzi66v4mJ91xECDeWYxm1oCi9C/glCo8SsmUknaC
-	 0H3ZOjhA8Etun/GA3fftsyHdgQpExIxRZW5ACPsd+dE2qDneGRp9myTH/CkeFXLe5S
-	 gz9mavLpQamhSrfctkiUCLiShhKU2YvzVSwoQ4zNoURuiHoHpH1H52rvui5CQmUL2P
-	 hBDfvlV0BTTDnxycgDruMD6q6/qi9zI+SLX5bitNaCXeZnTvvZ+emaCu6TowSqKH5G
-	 XMww/MC73/PJjHna8OWagBc7/jn7jAF60duB9seD5Ou7vLshxxxGwAhHPexUJ4maMY
-	 nYZnQBoCgEmUw==
-Message-ID: <sashiko-outbox-285362@kernel.org>
+	b=hmINKe9QFHr0dPyWM4aZjPNYxo6aRfMUBMx4j4cO51DZLO0+UAYE0oGxciAMFuarD
+	 uVocTr+lJ3SaWRbnZXvr3mClCbW3kgrJGgu3BYFYk3dtnah0b7Ad6/q3M/u781XwzG
+	 efB0WXO7xy+SEMkERf6haiE3Cz/JQ7c+RHAI+E6p9xXKGcuQVpnHnsRvYDluaxbItG
+	 v5hh4BBuVHrDbUxWGL3VyLmW/Q1jZvXtypikfFfVCdRyqqJFBco5eqXVKz9gzqU4xg
+	 5tiNVafD8r/cax/K2Nx+83WM7D2dXC458K3NztaK9MMSwaXQwcN7u2pgZtqTkRK7HE
+	 O4f0caRncL6Wg==
+Message-ID: <sashiko-outbox-285363@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 24/45] maple_tree: test mtree_lock_nested() in
- check_locky()
+Subject: Re: [PATCH 25/45] maple_tree: stop mas_nomem() retrying on failed
+ sheaf refill
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TGlhbSBSLiBIb3dsZXR0IChHb29nbGUp?= <liam@infradead.org>, "Andrew
  Morton" <akpm@linux-foundation.org>
 Cc: linux-mm@kvack.org, "Alice Ryhl" <aliceryhl@google.com>, "Andrew
- Ballance" <andrewjballance@gmail.com>, "Matthew Wilcox" <willy@infradead.org>
-In-Reply-To: <20261222031645.121343-25-liam@infradead.org>
+ Ballance" <andrewjballance@gmail.com>, "Vlastimil Babka" <vbabka@kernel.org>
+In-Reply-To: <20261222031645.121343-26-liam@infradead.org>
 References: <20261222031645.121343-1-liam@infradead.org>
- <20261222031645.121343-25-liam@infradead.org>
+ <20261222031645.121343-26-liam@infradead.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Date: Wed, 23 Dec 2026 03:22:04 +0000
-X-Rspamd-Server: rspam02
-X-Rspam-User:
+X-Stat-Signature: 1d775j937pc1tqz91taap7o6a4b5nie7
 X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: ye853h1j5dfmqswpshrw55x9roudsfsw
-X-Rspamd-Queue-Id: 6F73240009
-X-HE-Tag: 1797996125-640592
-X-HE-Meta: U2FsdGVkX19nucyJJ18VNW8UPv321X4htpZ4On6AbIKty5w8GLOdJbI814U65d5qHHC2rZTr/G0liBhG7S3cXy9oRxHMyFc5WsZrZKLzewVFOsdW85UyLjU+yoL2JQNbccDXcK0nbRYjs9xxkmr4r+I0G5xE27Y3ajbp76hplNn67vb590INwyYzUzmf9cyCphtZ47+okYheRuYqEoWAUz4r1zrxOUxU801V09O1YF9UGUk3R8QmiEQZsX1QzwFRqG02SBs20eGmuy46ARMsei26W3aQbATk0DYakgaJczVb1F7ncJE8vNYpzZ2BvS+2zsOZgM7/hsWY09ql/G2EvqvOp6wV1bJ7egztF83PYFCBFR02ZlbQBmGbpnlfrzBEkrmAIMeL63b3HbDVYkVmxJB7y3JNncx+cyxGHLFhSUxRGdqVnkwc9fu6tfI7MNuykgiL8Jm1GLXP1kJBPxEj9kdFb+yXju9azhx/aRjHAlcEQjajswmgAywVgumRM2k6tlcXKdgRyPcBlxqgtvclTTGiGybObJeb4Qa0MmZztRElRJKTrS8dBjRGCTI4HKtAjW6+KBGHxQ7a4ACCZTz+vcaLDqiiBa+H8l7x/Lle9o7dJZZi+l7cwZQOsF96F+Mqiqel0PFEVd5Db/jqTP5rORl/zHcSQ1HxmbPOXdr4n0exp71xcHlUAFcYFdazgGIHdMriY82xKsGecQvhbHesoFYnICquEcaLXoWsz/lQ91OqG76T7e9dxpsvp0WgjD5I/6ZAJGEJ3OImcVVVn8dWwXPARkerr3Dr+81rIfi6JndbocZbQLCAf7tFbpu3MCBGhWUBdp/4DuhIvFJ/FB3LlnHckwLugft/DbnKGuPo2k07b8uiEOEgBkOFdK8nsP6URogvqlVHRy3KvKXp1OiGxG1N8re/VuvPrc3txoSrBE5ipEd0/PhWptYV9mOmwQ5zUJ+9kcXR3mmW6Qzfrve
- CFPInUsX
- Sl+Ffeg4fsX+Qcl10FMJGv5noC0nBtVgudYT3DRbz50ffbjO4RawAGN7FiBVZs6MGaOMqjCxGCZ7bUyTvEKXyWPI30hpB8KoUw87aPaLNdiS3n8eSxQlZNtwbwmCqNksqiF50p1SFyvBH2btrXjhloaB8eXJIyd6AwsME9gFCrlf/WuKenbyUV3iYinYwTm/D4OGOv6PEvDVYmUGH+0p1nwaYo8oKrtEICqgoaZdDmgFu0VTZhTeO71XUG9/gLUgXqMOwt4mfaIwk5nVwd+cuAsD6DswOTrLI4FrNckKDwPamlCbcLJcIyjUDOnlHxyRIX2Oc+vNX2TKCK68pDF+28LqH3XNfB7ZlkJIMjXPWD/I5+//VfqVlTUcufhzqcnUzeE66DwWhPvImib0k5lcRoonW9ruK4KpxQgoS7Y2AP16kvYvHs8Pku/66yU5y+lJfwPVifyzkLETnPRIxVrUiCN4peEnbDwfWxH7sC7BIkL/wEk1EnvCUfxLc3YCvam8R8bKpTsNfk2AWekZNxRhCP0NpqJxBLdTGAbOE7GwjrrGkuzNDDkq/87wXXCuBri8/Y2362C2Lwv82+bbBxwJ3I03K3DZveXhcKM8qX2Lj8IheDmySgufSUb4xxdnWrHSk4cb5NxhUiBzh11O0kyAAg3r/XfxOwdXt8yfQsUZiG1XXyENCyNigXfTkB2w9g2B1otPeyox9Zo5c6KKBVKBLCg99hxbrqvC+O5cVXMu+kSRVbofdyRAunER5h4f2/VkbOrXgRbxMUhTB7L3LAlu7uHlip/cSYq5QRBBN/dbD/LfAL/OMpeAe2/aeWi1eOObGTGeyfB0q4ZI/9QOh6kWiwIk/nUEFet7DD4F/f1xCfouRgJaDA3hbXkbnea8ZxU7XFb6XtJ3CuIhZERU=
+X-Rspam-User:
+X-Rspamd-Queue-Id: 0F56D180014
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797996125-60236
+X-HE-Meta: U2FsdGVkX1/dEE0aNzKVkIl6PaUdWD6zNq/m1aKSKzcWrcZRCyo6DU6VgekmxMi0h6JMTwUqfgZBSKCqUB9DmrqMp4LahbAzf3n5OZAqczfnVJ6qbnVWxEWaoM8xKy4VhXcK1QBKvjtj87/gviswIQgvuDuwLC2BbSB45SqN7uQ/2aGtSdw+MxbPAiRRl7RQ7XrecGg0dSByoivAkUF4Y22ImRWWsE1xRIvKK1Ob+7Xj4ROofLHG1uxcrmWzqy8E4LEIaOcid84A5wJ/Y5zeoaRbY9NdRyzoIvCJ8vSO/veZOtMKerh3Y3XbkNEuy4BLI16KG25WXF4aPGmUzolFKL1xEiwXpzcGTqDZ+1JXsMqECwE++zfKNhqlvb2ioZ3UBs24DDEW1RNgNpnftA4LyGR/apo8m18fHc7iUT6yJwQuIP5KmSQ2MgEORIGP3RdRocB4YWTQG9XWtNRyBD/6cMbJkYMWZRzCVRABJGF2MP2sqf8mY3xjYTcX7s7V5odx+aLGGbD1Gm/SNbWhuxH1WGaFR0N7D56fHlKYZh90SuZ4r3QLfvAlrOvBJrgDCa7WV4FcS0I52uBDTyuiI/DEzrka0loUG+lbkw593N5mE8YbGyeERKXrlqmbvOK0qBjvEydjGQs2RNIF/pGx3810djMzHhnoFFp94yaHTjvf7FSlkSMEUBgrCBCam4Vn/5hUk3St5fdfdo7Dor6qDJVtcQSgjBmTwZiNcso/EVdBZY4+KPZrhD4ph2grx94I/h3yAtp6n75FlJIxn3AlLU2YBWGXi/NK91r3vTF6lrxhfXuKL/4DReZljAYd4poc5hUny8fBzFwBSXrJyFW5ZwkiliztJOc8Gw/ZuezMLHCEIZBFIR3OKeeScarxAyuonB2azHdWkOw89aoB0zRE58rYw3EXwHsRoEJmp3N/hZW+zVOlt3j4TXfjHFvt24y6/GcN2FA5Sf9P3gFUSLzosGC
+ ObI/V+kR
+ AiItcDxJQSrfjAAf+B+Rql3EQEr6qt8Z2a0egPPxT3iDO8ilfMli/y2+73aL7fZHUHU3Li0Tr/zkJLc9+fLuxhw2JET0QACvVAiTuFgO39jRgeY21mGSubuHNiNCU4BZq47ojJs7Wkit2hAbPEkKJo+Pat+8ENGBhyz7O3X8NHIEN+5flVNyoQg6DdbdNQ1kpnAD8dobnJjAIU+uvI455xuhNkAd1n+xhMi1J5JlnX5udKgJwDWkYGl6usv66nNES/2NZSrmhYp47rDTOPDBDt1O7aYd60FqLZU344soctjs7g+tXR/qF+FZsaV+VXHEW14czLKo1FdRY/97V0v6M3VCGTdSx38X7O8665s5AMpB+iJjtGEmdJOu+B1SYuiDqPGnuFgMjHbFE+CiWz3hiqsyjwB6NUPCwuBI+8SeXse1Tfpj2aTlDelbM2f9ELM2mtoca3nkeKzmNJVQLDwUJeT0+34DzVF1ysbGL0OKZxOnTjoLDPuGV9scebkCLn2yE8xZRbFUy6zE1SpV7GbkMh6Bu2f1bGVY1VJyAhJ3NBH+hAUAUH5LKe2/a/w87sgx6qz9DygZnKei6RxRScZrRWtFgCvP0DJEFGNi7WpgZasW7SfoSDwIIWogBNa8zI7oL2HABYLA7IDljldXvYhDAMRsIdLuYqJBp+ej4agMuzzwvurP2xFmx2U2Caicb7IJwFk20RW1J3idl5HGAgmHEJuSJtRwDwncePJ2AiH1v87eBVMLYES77HtN6ByymCxg8x8nBiIQFl+0c2LdbkQfQ81s7YwJIHTSm81euQzeM8IrdYyIQCfhw4yNmtMGilRyQ3WP59g9qOCqCqaA8Sy2u0AEmgtD2HfQQ9W7sAzrfXUD8vM39EI2iNOPHcM2u51xr6GRb
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,51 +98,67 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] maple_tree: check_locky() fails to compile-test
-  mtree_lock_nested()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] maple_tree: mas_nomem() fails with ENOMEM after sufficient
+  sheaf refill
+- [Low] maple_tree: mas_nomem() kernel-doc and inline comment contradict
+  new return
 --
 
-commit 93265f8031f526ae3e7067361b9be445bbdbc1a0
+commit 3d89bf6cfcf8b3c25503db69338b4e7e7e119710
 Author: Liam R. Howlett (Google) <liam@infradead.org>
 
-maple_tree: test mtree_lock_nested() in check_locky()
+maple_tree: stop mas_nomem() retrying on failed sheaf refill
 
-This commit replaces mas_lock() and mas_unlock() in check_locky() with
-mtree_lock_nested() and mtree_unlock() to compile-test mtree_lock_nested().
+This commit clears mas->node_request when mas_alloc_nodes() reuses an
+existing mas->alloc, and makes mas_nomem() return false whenever
+mas->node_request is still non-zero.
 
-> diff --git a/tools/testing/radix-tree/maple.c b/tools/testing/radix-tree/=
-maple.c
-> index 220a57d6b6740..9183243480a24 100644
-> --- a/tools/testing/radix-tree/maple.c
-> +++ b/tools/testing/radix-tree/maple.c
-> @@ -35859,11 +35859,11 @@ static noinline void __init check_locky(struct =
-maple_tree *mt)
-> =20
->  	mt_set_non_kernel(2);
->  	mt_set_in_rcu(mt);
-> -	mas_lock(&ms);
-> +	mtree_lock_nested(mt, 0);
+> diff --git a/lib/maple_tree.c b/lib/maple_tree.c
+> index 19c2012238217..a08e10162d920 100644
+> --- a/lib/maple_tree.c
+> +++ b/lib/maple_tree.c
+
+[ ... ]
+
+> @@ -5823,7 +5825,7 @@ bool mas_nomem(struct ma_state *mas, gfp_t gfp)
+>  	 * not happen as we try our best to reclaim.  The user would need an
+>  	 * external lock with a non-blocking gfp in a low memory situation.
+>  	 */
+> -	if (!mas->sheaf && !mas->alloc)
+> +	if (mas->node_request || (!mas->sheaf && !mas->alloc))
+>  		return false;
 
 [Severity: Medium]
-Does calling mtree_lock_nested(mt, 0) in check_locky() actually test
-compilation of mtree_lock_nested()?
+Can this cause maple tree writes to fail spuriously with -ENOMEM even when
+mas->sheaf already holds enough nodes for mas->node_request?
 
-Because check_locky() names its parameter mt, even the broken macro before
-commit "maple_tree: fix mtree_lock_nested() macro parameter" expands to
-spin_lock_nested((&(mt)->ma_lock), 0) and compiles without error.
+When mas->sheaf is a regular-capacity sheaf (32 nodes, e.g. reused from
+pcs->spare with fewer than 32 nodes) and mas_alloc_nodes() calls
+mt_refill_sheaf(), kmem_cache_refill_sheaf() calls
+__prefill_sheaf_pfmemalloc() -> refill_sheaf().
 
-In addition, tools/testing/radix-tree/maple.c is only built by the userspace
-test harness, where tools/include/linux/spinlock.h defines
-spin_lock_nested(x, subclass) as pthread_mutex_lock(x).  That drops the
-subclass argument and never exercises the kernel spin_lock_nested() macro.
+refill_sheaf() tries to fill the sheaf to full capacity and returns -ENOMEM
+if it falls short, even when sheaf->size has already reached
+mas->node_request.  mas_alloc_nodes() then jumps to error without rechecking
+kmem_cache_sheaf_size(), leaving mas->node_request non-zero.
 
-Adding a call in lib/test_maple_tree.c that passes a tree expression not
-named mt would compile-test both parameters in kernel CONFIG_TEST_MAPLE_TREE
-builds as well as the userspace suite.
+Previously mas_nomem() returned true and the retry succeeded immediately;
+now returning false aborts the operation with -ENOMEM.  Checking
+kmem_cache_sheaf_size(mas->sheaf) < refill before jumping to error in
+mas_alloc_nodes() (or returning 0 from kmem_cache_refill_sheaf() when
+sheaf->size >=3D size) would avoid this regression.
+
+[Severity: Low]
+Should the inline comment above this check and the kernel-doc for
+mas_nomem() be updated to match the new return behavior?
+
+Both still state that mas_nomem() returns true on partial allocations so
+the retry path can allocate the rest, whereas returning false whenever
+mas->node_request is non-zero now stops retrying on any partial allocation.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222031645.1213=
-43-1-liam@infradead.org?part=3D24
+43-1-liam@infradead.org?part=3D25
 
