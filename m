@@ -1,100 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 133CA606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 08:40:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 05A0E606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 08:47:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ppq5g7C0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1F2Xm2b
 Received: by kanga.kvack.org (Postfix)
-	id E128D6B05B6; Wed, 23 Dec 2026 03:39:59 -0500 (EST)
+	id E70BA6B05BA; Wed, 23 Dec 2026 03:47:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D75106B05B7; Wed, 23 Dec 2026 03:39:59 -0500 (EST)
+	id E21BF6B05BB; Wed, 23 Dec 2026 03:47:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C3FE26B05B8; Wed, 23 Dec 2026 03:39:59 -0500 (EST)
+	id D113F6B05BC; Wed, 23 Dec 2026 03:47:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 931FB6B05B6
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:39:59 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id DEDDC1418E5
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 08:39:58 +0000 (UTC)
-X-FDA: 85574600076.03.5031DEA
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id ABB5F6B05BA
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:47:01 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id E26C51C5752
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 08:47:00 +0000 (UTC)
+X-FDA: 85574617800.29.AFB2202
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf31.hostedemail.com (Postfix) with ESMTP id BEA7120006
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 08:39:55 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ppq5g7C0;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf18.hostedemail.com (Postfix) with ESMTP id 3DDDE1C000F
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 08:46:58 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=F1F2Xm2b;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798015196;
-	b=NezRTKYw4Hl5KgU4AjmfHBaZbirgXwAvW8ib7YDYM9TS0pKTHYPZvLEuOxKKKOBr3xQbaE
-	kkXohxTO5oTKCewEWhsbAiFbQ+xP0TIAaypwix4TBp/9lHW33RE2G590U72N2TWNQRLseA
-	MX3Wc1chBYhkbE0c+7sNlqW53SMLIjg=
+	t=1798015618;
+	b=hxyeHK3Nu+S63aDv5pNFh+jvajrJxUeLEq5lQ/RwGDK2zcWj1dDK8q+xxUVS7lOrNoeana
+	nlVH6dHswdRzTTXwIrVcjmK4djd1O4y0s6tSYxQoY/JQSIviAOTDI6y3Dciv1dU8bnqQRw
+	qNPAMPEIYHteLZGGJ9IYLptc+rX4pxk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798015196;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798015618;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+FoMWgLzzQXTN9CG+dPV/jE/+X1q/NauhW50b8qQQGI=;
-	b=Ge6t5boUm/lni417XQv9daGfojd9ff+Zs9RiFsNzRp7mQUjGilMZinkSVsPCmAykGlArZF
-	oi7j7uOy7Sm6lMXxD6hm4UjXkoHCLi0c9RymTnx6X0ns+qe1wxU5jtwQFsAep1qFjaUHn/
-	oaWSiQUY28IqqBBKb2DfwLk/s0qM+TI=
+	bh=6fYCuELcnK1+6GIwXnL8M/b6XE77oe9ZR/lWKTG26ww=;
+	b=VsnTNIXvLc+oqaeReG2oCJ8RwoGdZm7AovxCulizo2WZ3xfnfhq9S3zfS+X5msIDsJGpPr
+	XhyPr2rKeBFz/lA4bCpPVMBhbW2aNIIA/Wzs8m6M2xLeBflvTh/gavhCuAwZhqk8/Oibxk
+	mtAAAMhjy/0OWuuCBAMIZdMs/4+CVlY=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ppq5g7C0;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=F1F2Xm2b;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1BA0961E08;
-	Wed, 23 Dec 2026 08:39:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0CE11F000D9;
-	Wed, 23 Dec 2026 08:39:53 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id B30FF6010E;
+	Wed, 23 Dec 2026 08:46:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A32821F000D9;
+	Wed, 23 Dec 2026 08:46:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798015194;
-	bh=+FoMWgLzzQXTN9CG+dPV/jE/+X1q/NauhW50b8qQQGI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ppq5g7C0CuROYUB6rElj0NLeifNswJa9ldokEC8/6Yz3BEZiW8zP6mSm/9GEVXIrG
-	 WwmfBu7JlDrAZfjvrMD8yC6UgBVXI/EZNRaWBBglQsKhF3BaYxv9gFxntKvA9xmsKN
-	 lxGdlGGzIxq11Xjukqij9O/fscKhBcQrIyrOsJ2UtgGjtNJgzMBvDfk9Xh+/oaJ8s9
-	 7h03p/UBbEo1I4ijYG235lasBlZLsY/RL6wGoQbds7EZoFF1HsDWSmpnKtgGMAl1US
-	 Nmtu8awwsbHaCGsHZ0khPVugsjoDMMWYps7bnJwsriEvDuhXoOxe61Abi4G6NwJuKZ
-	 W6UvmTK8GZ+Qg==
-Message-ID: <sashiko-outbox-285818@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.1.y] mm/slub: tolerate faults when reading a stale
- free pointer
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kalesh Singh" <kaleshsingh@google.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Harry
- Yoo" <harry@kernel.org>
-Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Sasha Levin" <sashal@kernel.org>, "Hao
- Li" <hao.li@linux.dev>, "Christoph Lameter" <cl@gentwo.org>, "David
- Rientjes" <rientjes@google.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Andrew
- Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org, android-mm@google.com, android-kernel-team@google.com, "Willy
- Huang" <willyhuang@google.com>, "Martin Liu" <liumartin@google.com>, "Suren
- Baghdasaryan" <surenb@google.com>, "Mike Rapoport" <rppt@kernel.org>, "Will
- Deacon" <will@kernel.org>, "Quentin Perret" <qperret@google.com>, "Oreoluwa
- Babatunde" <oreoluwa.babatunde@oss.qualcomm.com>
-In-Reply-To: <20261222083928.1848659-1-kaleshsingh@google.com>
-References: <20261222083928.1848659-1-kaleshsingh@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798015617;
+	bh=6fYCuELcnK1+6GIwXnL8M/b6XE77oe9ZR/lWKTG26ww=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=F1F2Xm2bZR6bkI7U7iYFlW2rC72W8NDGmto4i4Hy0zKnQjr0jYvYAfjxeBEasRB5z
+	 YEAbQhYBwUyS0proFB7fog9vKBDElxfG7yoO8EcniNNyyRNnebQ4XDRwqBQK11uram
+	 zvb3f9W+T2xuv2CZIduusho+ux+RfJxPjyz+3mhpCGG9j37HR5uJbMvbojbqeOQLs8
+	 LTj1cUMaVHYGwkdPhrwyagx6g+NvGcGCfF6f6eUAhMcfJ91sUU0JBwnewiP8OQM/4f
+	 MGMgjVnbhn9FxvXz+5/zbAAAHKIGVWsBcDLlA7jvsocKll9Nmd2N8U4Oe5Hyw4/kYI
+	 DQhI9XXqUaeeg==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
+	media-ci@linuxtv.org
+Subject: Re: [PATCH v12 02/37] mm: Add an allocator for CoCo shared memory
+In-Reply-To: <sashiko-outbox-274528@kernel.org>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-3-aneesh.kumar@kernel.org>
+ <sashiko-outbox-274528@kernel.org>
+Date: Wed, 23 Dec 2026 14:16:43 +0530
+Message-ID: <yq5a5wwkl6z0.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 08:39:53 +0000
+Content-Type: text/plain
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: BEA7120006
-X-Rspamd-Server: rspam03
-X-Stat-Signature: r7w4jbnn5fqsa5s4m3e8qkm89bnf44hk
+X-Rspamd-Queue-Id: 3DDDE1C000F
+X-Stat-Signature: 7nwqas46pm4ypy6rnj9nso6amppnbkz9
 X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798015195-892800
-X-HE-Meta: U2FsdGVkX18/fXIwM6c1AyjcIH4n7WtGKO12Jofu/dw7w2hteOxzG1HOmPfJrkqwVb9j8onjmUlhl6HVZOiQKRybOMzAm0WitYcWvK9dOkT3r7UXklM8F/ek6INDutDf2+IBew8/kHQnQlLRtNcWShf7Uye73RORnO0a1tthBiolotVQ6pRICiFjg11uVrSLz5K9uF9YtD7aPeBt4eyzKnh+IAxDzbHgj/nAiT554vsAajnox2uKlbOTu5O3jOi6FXe3G/xVKmyfNX6Q2r7a+ovmrmnvt+bmMFXvolBHfn4HyV+pDzw9CpjD4GW3xLIfSugezdz9ZjtxMhLmVedMZkovL41n/8liaC23u6UyykgDqulaNcVVhOn/92vTGLToTIbls/OqwlUb64/NC8pTGfFYGrHQFi1DcfhQpw4KldShLdSAtoeSd2LJRNKXrjyfRQE+sWhEpIkHEablerAywxrDxZ+eWG+ebgN9Hg1I8LjHJUsvxghIrWurPpWnnLwdmfLmeLcTpiSSAq+TRSD+ReMLnYQVACABhp4L1BiAbJ9mrqNaTBeDk+lwZa5iKmtax+0emZLFJDHVZSLTlrLsbszmTIznGDn3KeTsRQrS9WPwBjp0CFN4z+TY5Jk75l5F0O1hBCl6rQE+uqBswbfxhvYoUivISTLvSyq2Dgl037CzNWkrg2GloZ0FnT2fadIxcDH4AFP4P+HrCmt4TEiwgtrbaZNXzkduiKGcu550Lz2xzatEgQIOwNvi9C1CXXxHT5iCk7IryTxi5PMlRCkS9RtLpMucHr6Dmdgarbd4ATWXiH6hnwEhEAMUvTXE8cQ0bruWlx4scT8rgX8KiFaKUXnVx01Tx2Q6AdDNgQGhJ47FTPJ8SZx5xIli2WRuHHmw0C7+DqS8Gb6P0IVtGMWWf/XqVgoDl6i6dwL7ldeGs2IzoDF4FO0MhaYNe5QF2mI1F+a9Gzhg6mh0kkKFWgk
- 3ewJRCa0
- mEdHIsh2W7fEk9vZT9xE1sbog5kThu5x7eQvZ4mbdgITmTuHgFRa6ntbgtDqIGFedhSO7Nu/wOkCct5OcHhhqi9krQwQph4mvITpNmqrS2WVJFcs3s8XtpdvmYHFz4pF2yTkznPYSnOt6CCzMON6FbW2BUq2oS/GECDVUWqhm+ZKNS/hbkpBOe7WXQ5l1U6B8jgLyFDWStcs9PdJPOZXuSEpGeskrHg2cMKq2z6rzkUUInmhKS/EHAWA79t8DO+Nwbu/sCv+SZ4zS+iiIQ/Ed7v2gTDPWMRFRZLf1e8ZFMHn3PGy+QBNZYhsd1JeQ5hpS6fxfPoAO45csGwq6tzlT3Bndq1pY/RZGyiz46oL7xxBDwCHPn4HWGYWqUrO1hAtnzoUMOIyv0czR2GcjWQrhWz+R5q2GyQEFBMsT94DKTMbutljG90EGMpEjD0XNPlnz4ya/a9rUa5SrvCgTkuVgOfOR1fYNh+x4ePvJHzDDfpFt6wbKk/KkJNNGn2mgyD04SstQ8S2pW8Ud080i2q9+NA17Y608i+SAhKR4feNktwjtGidXmcbTXu4zy85gfMYD3+VEfAeu0BQq8gXU9CLhx3BARhvxbVA1cNAvnAxaVGC2yGJqC/RKFR1xp515sYG6g98Ae94/8/I99tao14hEUZDkkrEz/+QCCUdS2Q6e6TdDl+k05dSyFtrfvvzQjhNt1KlHxELAMVhLS3gJer2HvyJK+xOwM3KKeplGg2FZHnceyBPO8LIgTwDvHo5nzQ8g4wXeiuZpB6Yo0yE=
+X-HE-Tag: 1798015618-707369
+X-HE-Meta: U2FsdGVkX18fyGxUfh5evZ7YekBjnBW+0o3r++oSV5jennNphFg32Ln40XIHdkPnFdI8ibXD3YO/sDVgaR8KNwE8L7oXCqCPis+zGjaqs3EY5qx61o0jSfC4pe5cOnyqA7u0Ru/VsmwSP4T59w/+JPCv6PvmelWGB51MqDN8UYH+ET1e33vU37CX+XoHljegfReXfA6ZiS69eMtaiUI2kRn0AuyR35m6uFVzsaHbTuH4zNjSQYh43LUQjAjNWBur3fAQRx9+pjxsqomj9ae3WRxnpSY1ID7UfHpOUsP9l6wNqglMRxkNl8czYm6FrMPVm6Tc9EdZfmmNhC+UGGgguJV9m2vs1HvXbcRmQwhtn4WPqER1eMC6aiMb7OGI/ngOrY0aw3irYzvjSLSgVotxgA/T8w7rZHvh3JVyMrBeGoo54BqNzVzjTIJGtHG2oz9yR6SA3Saefl3rXFajToWxhk3k4wQlia8uQ/bo1abQKjlot6/29Mo87668NZMpE4bO9sphn2T9QPGuG78YA88WRDNrN6jRh70YKaSqavqYEV0o+DCyMeoEJW/ihlNvPUyM91crdTRXhNTq/b5wKgqfmatWx9r+cQTKIIuYD8sLLSIsf9CWW7DNdYR5PyLlsc/KfnunLvI7iZbxxmphWp8SvZ/wDYMw6FXwZkN4UspfgmQ2jJqcVzHHqy/sgUvhSRb+JS+SC+jBun7N4N7KKUGK+YOdPqVcHG7hPdgZdXkFuhnnfIgbyculwKEPxwUNWenKJYjkQgKZ27K2yhTJVuM1+XdmW5A77t3OnVz4d/Dh6UJroyNxPkEe/K5MHjEnHAHfoTzXA9oYXjvWIcRT4zWeMEVgztyIyFAWTK/I2UNV87bxLiXWV1BhIreeADDZ1ll19nt/CPPKCIDxgDfNVlgWXN9dwbP9HisG+eDFJy3sje9JiGrM9mEeqlWOTrm644I6wc9ZWNP4DcSLGnrX+ym
+ MJIVmuBW
+ VV9cc+1SpMC65ISTV+op2zXjn47bnoVhKUVgP6KcZYkORqBdp8Ku7buajTy14i3QuerFTGQ8CJvFgEk+weACPe0g0WBSUg1ImisRRpF5dCs5cPwr0egQEtckDwSxSVEb43Qx7wRVHICrUzE36gBllPdw8a8RYp5iktrFz9Yyxg1vDuZ7fX4gMPKDZkPxL91UqVkyVtbGSAcDetv9VX8c1o6aGB7uMcCURM8hcNESnhddfsVNiEsvduHk758Eb/qDNniFugG1dIo3MkuSgp8tICLdzShSGnd/ghd8xHVPWr48h+KJE+rAxwD0+ZFURQkpv9RQxmWqwCxUOILaorlwSo/FoSID0hCe5D7IWq52nOiWTNZ1I667Bd2Wg3P8UippcsxkDGETQh6TJ4o7HI7yNGrbwx+iJycObCZc4Qj69dxzSXHlAo6yFJ6JtUZxx5W6eHOzy4EkpdjS6j3O7S0kmESF6rg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,84 +128,82 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm/slub: redundant arm64 PSTATE.TCO MSR toggling in
-  get_freepointer_safe()
---
+sashiko-bot@kernel.org writes:
 
-commit ff7480c6eab99807b44d3c1ea8614d053070ced4
-Author: Kalesh Singh <kaleshsingh@google.com>
+ [ ... 41 lines skipped ... ] 
 
-mm/slub: tolerate faults when reading a stale free pointer
+>> +int cc_make_shared(void *addr, size_t size)
+>> +{
+>> +	int ret = cc_validate_transition(addr, size);
+>> +
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	return set_memory_decrypted((unsigned long)addr, size >> PAGE_SHIFT);
+>> +}
+>
+> [Severity: Medium]
+> Does passing a KASAN-tagged addr to set_memory_decrypted() and
+> set_memory_encrypted() fail and leak memory on arm64 CCA Realm guests?
+>
+> Under CONFIG_KASAN_SW_TAGS or CONFIG_KASAN_HW_TAGS, page_address(page)
+> returns a linear-map pointer with a non-0xff top-byte tag.  On arm64,
+> cc_validate_transition() succeeds because virt_addr_valid() and
+> virt_to_page() strip the tag, but __set_memory_enc_dec() checks
+> __is_lm_address(addr) without stripping it and returns -EINVAL.
+> alloc_cc_shared_node() and free_cc_shared() then permanently leak the
+> compound allocation.
+>
+> Under CONFIG_KASAN_HW_TAGS, hardware MTE tags written during alloc_pages()
+> are also not preserved across a destructive private-to-shared transition,
+> risking tag check faults on subsequent accesses.  Passing
+> (unsigned long)kasan_reset_tag(addr) in cc_make_shared() and
+> cc_make_private(), and accounting for MTE tags under CONFIG_KASAN_HW_TAGS,
+> would avoid both issues.
+>
 
-This commit changes get_freepointer_safe() to always read the free pointer
-with __get_kernel_nofault() under pagefault_disable(), instead of falling
-back to get_freepointer() when debug_pagealloc is disabled.
+TF-RMM currently hides MTE from Realm guests, so hardware-tag KASAN is
+not enabled in that configuration. However, I have not found a statement
+in the RMM specification that rules out MTE support for Realm guests.
 
-> diff --git a/mm/slub.c b/mm/slub.c
-> index bafb09a3c00a4..99c88734932ea 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -400,15 +400,29 @@ __no_kmsan_checks
->  static inline void *get_freepointer_safe(struct kmem_cache *s, void *obj=
-ect)
->  {
->  	unsigned long freepointer_addr;
-> -	void *p;
-> -
-> -	if (!debug_pagealloc_enabled_static())
-> -		return get_freepointer(s, object);
-> +	unsigned long fp;
-> =20
->  	object =3D kasan_reset_tag(object);
->  	freepointer_addr =3D (unsigned long)object + s->offset;
-> -	copy_from_kernel_nofault(&p, (void **)freepointer_addr, sizeof(p));
-> -	return freelist_ptr(s, p, freepointer_addr);
-> +
-> +	/*
-> +	 * The lockless fastpath calls this before its tid cmpxchg confirms
-> +	 * that the object is still at the head of the per-cpu freelist. If
-> +	 * the task was preempted after loading the object, the object may
-> +	 * have been allocated since, its slab freed and the page removed from
-> +	 * the linear map, e.g. by debug_pagealloc or memfd_secret(). The read
-> +	 * below then faults. That can only happen once the object has left
-> +	 * the freelist, so the cmpxchg will fail and the value returned here
-> +	 * is not used.
-> +	 */
-> +	pagefault_disable();
-> +	__get_kernel_nofault(&fp, (unsigned long *)freepointer_addr,
-> +			     unsigned long, fault);
-> +	pagefault_enable();
+For an implementation that supports MTE, would we need to restore
+allocation tags after a private/shared transition?
 
-[Severity: Medium]
-Does calling __get_kernel_nofault() here add two redundant PSTATE.TCO MSR
-writes to every lockless SLUB allocation on arm64 kernels using
-CONFIG_KASAN_HW_TAGS in async or asymmetric MTE mode?
+@@ -284,6 +285,9 @@ int __set_memory_enc_dec(unsigned long addr, int numpages, bool encrypt)
+ 	if (!is_realm_world())
+ 		return 0;
+ 
++	/* Callers may supply a KASAN-tagged linear-map address. */
++	addr = (unsigned long)kasan_reset_tag((void *)addr);
++
+ 	if (!__is_lm_address(addr))
+ 		return -EINVAL;
+ 
+@@ -314,9 +318,22 @@ int __set_memory_enc_dec(unsigned long addr, int numpages, bool encrypt)
+ 	if (ret)
+ 		return ret;
+ 
+-	return __change_memory_common(addr, PAGE_SIZE * numpages,
+-				      __pgprot(PTE_PRESENT_VALID_KERNEL),
+-				      __pgprot(PTE_PRESENT_INVALID));
++	ret = __change_memory_common(addr, PAGE_SIZE * numpages,
++				     __pgprot(PTE_PRESENT_VALID_KERNEL),
++				     __pgprot(PTE_PRESENT_INVALID));
++	if (ret)
++		return ret;
++
++	/* The transition may have destroyed the allocation tags. */
++	if (kasan_hw_tags_enabled()) {
++		struct page *page = virt_to_page((void *)addr);
++		int i;
++
++		for (i = 0; i < numpages; i++)
++			kasan_unpoison_range(page_address(page + i), PAGE_SIZE);
++	}
++
++	return 0;
+ }
+ 
+ #ifdef CONFIG_DEBUG_PAGEALLOC
 
-On arm64, __get_kernel_nofault() wraps the load in
-__uaccess_enable_tco_async() and __uaccess_disable_tco_async():
-
-arch/arm64/include/asm/uaccess.h:__get_kernel_nofault() {
-	...
-	__uaccess_enable_tco_async();
-	__raw_get_mem("ldr", *((type *)(__gkn_dst)),
-		      (__force type *)(__gkn_src), __gkn_err, K);
-	__uaccess_disable_tco_async();
-	...
-}
-
-When mte_async_or_asymm_mode is active, those run SET_PSTATE_TCO(1) and
-SET_PSTATE_TCO(0) on every slab_alloc_node() fastpath.  kasan_reset_tag()
-already sets the 0xFF match-all tag, which bypasses MTE checks in hardware
-via TCR_TCMA1 without toggling PSTATE.TCO.
-
-As noted in arch/arm64/include/asm/mte.h, re-enabling tag checking with
-SET_PSTATE_TCO(0) is expensive on arm64 microarchitectures, adding hot-path
-overhead to every lockless allocation beyond the non-MTE figure.  A nofault
-load without TCO toggling would avoid those MSR writes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222083928.1848=
-659-1-kaleshsingh@google.com?part=3D1
 
