@@ -1,80 +1,81 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B104F606A333
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 06:18:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8C513606A333
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 06:19:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1MxWRyl
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nTjvpo1k
 Received: by kanga.kvack.org (Postfix)
-	id C8D7A6B05BC; Wed, 23 Dec 2026 01:18:29 -0500 (EST)
+	id 787C56B05BE; Wed, 23 Dec 2026 01:19:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C3DDC6B05BD; Wed, 23 Dec 2026 01:18:29 -0500 (EST)
+	id 737A86B05BF; Wed, 23 Dec 2026 01:19:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B2DC36B05BE; Wed, 23 Dec 2026 01:18:29 -0500 (EST)
+	id 64DE86B05C0; Wed, 23 Dec 2026 01:19:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 896ED6B05BC
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 01:18:29 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id E9567A05C8
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 06:18:28 +0000 (UTC)
-X-FDA: 85574243496.03.3E4DB41
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 3052E6B05BE
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 01:19:41 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 89CBE1A0630
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 06:19:39 +0000 (UTC)
+X-FDA: 85574246478.16.76D6C95
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 09A1720011
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 06:18:26 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j1MxWRyl;
-	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	by imf05.hostedemail.com (Postfix) with ESMTP id 2310F10000A
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 06:19:36 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nTjvpo1k;
+	spf=pass (imf05.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798006707;
-	b=M42gERmHb4ugHwNtk27+sLlZDiQQE/yBYeG5Lat7OySiL/bTg049QMGX7BQXT833CKClyK
-	qloyU4jLRiDCrI7I9g/+Ila+tC1EUo2cvvp6tHmAqnHwvRVnZo2ZEUDrh81JDOXG4pkaX+
-	w1UG0VvnjOoPacNbASu0DfekhnJt10c=
+	t=1798006777;
+	b=phk1fC5EMThPukTUv2Ba1UjLoFQTJmnSWl7E8tc80vHnegMB1bq497xykdTlXzpfO4bwSH
+	7CRfqA87F0kcRS+Xc3GTiAXjAPLmdusDLfeOLjNu5Ab2GX2D8rPtoR3PTGshRDFHji7b5N
+	9/eMa6hF/Gir5qEAEqYjBi6oJt4eeIg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798006707;
+	s=arc-20220608; t=1798006777;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=C4sGXxye8LaSqLp2yzsXCNU2ZAweHV/JLEEpFdyjrEk=;
-	b=3PqiQej9wXLvG4/Pxh7ZcxcR9/0JZ4/qoyrrKRy8DMbIkKbybTDe/wIkf/PGjYUi7gXf8W
-	tTPrB/NSpAb8oCHagzYtvo3o3OjiRSnLUjCNkHzSAfG26x64xpeCPzW0qaf7qGg8qecrtW
-	7Ln+F6KqHgIJ4/c/rwWolgtpoegK/0c=
+	bh=flEyor/lJ0CsluzUlFVLCMUarApB6TVu6pv0XVoyWTw=;
+	b=1s17J9maweNK1Zq0OuGQp81mqI9cGLBRlBWaY3lEJzKtAMCmH9t6ogEkmP+K0rBDN8SgcD
+	AOEQrkCj+ZUKFibsPl3L4Tf+Nw/It4aNfwcUYYpC5FT0EWSg6Fm860anQ4Qq/mMnVtTPQ6
+	2PpdoPdr/KDipWYs+KejeZ88+9pMo6s=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j1MxWRyl;
-	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nTjvpo1k;
+	spf=pass (imf05.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EE08640799;
-	Wed, 23 Dec 2026 06:18:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E89741F000D9;
-	Wed, 23 Dec 2026 06:18:22 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1E5D140414;
+	Wed, 23 Dec 2026 06:19:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 877F71F000D9;
+	Wed, 23 Dec 2026 06:19:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798006705;
-	bh=C4sGXxye8LaSqLp2yzsXCNU2ZAweHV/JLEEpFdyjrEk=;
+	s=k20260515; t=1798006776;
+	bh=flEyor/lJ0CsluzUlFVLCMUarApB6TVu6pv0XVoyWTw=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=j1MxWRylZtqQR+6T9/yxmV85bwhtf/CJYUChdPGwgQdcQXkq4gO9awP/bHnzlVnWD
-	 m6/Fpu3qWLbpJOX9buVcq3CGt9zsG9mChIeVNGoG3BdAmN3spVZ7+ycS7GTuKhXteX
-	 7mPGtnom9oy4PEhUlAbFENPlWSsBNLX5QlPATjkNYcHIVu2mqmVFJyD0YJchsz0vGV
-	 4Qklx6ZH1n/YwY4IGKS2CmIOI6yK2MEW15t9YBqtm4iV0/Bulip0RkZ0z7mDeNhxU9
-	 9hmWjsVrOeerKDLnGl6ieaUW6JFrlIf7YqLHK3IwTcqMg3Ia51/N1Lj/BG5qmGMRyD
-	 H5chHvw14y6Rw==
-Message-ID: <eb774f10-e148-4102-9d2a-466c2a04a79f@kernel.org>
-Date: Wed, 23 Dec 2026 07:18:19 +0100
+	b=nTjvpo1kU1bGDISTL+IxQvfTArG5MN99/NxmLgqTrtq9qPCR6iMbz+pqYWXanYeCa
+	 LWN+lP7pqF/bMjXjZNKbT6e9+NtBN7nNLXNsLeOuEXnAsEx0vujK8SM6i4fWMbzzsB
+	 apJVjKKIE7AUGcHYWCbV1Qhmnd0eId2KlpWOlFR2sh55Dvc3h9tac5QG9/LBeGMFP2
+	 PcueFKlgOYqwi4Ea0x3OcAiBfOa9+DNMBLARfj/+z5v3ZGYxSoqn0djtni7gx9kUGV
+	 ny5lN5ICHgG+6gCpjkrYDqWsnmNa56STGjmOAZLfHJdm4gmzpkTvmkDcqQ5/SZlxxu
+	 +UNgB2LxQ5mow==
+Message-ID: <4112cb80-5275-445d-af95-bf11eece979a@kernel.org>
+Date: Wed, 23 Dec 2026 07:19:30 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] selftests/mm: cow: check malloc() return values and fix
- memory leaks
-To: SJ Park <sj@kernel.org>, Lorenz Barta <lorenz.b.barta@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Shuah Khan <shuah@kernel.org>,
+Subject: Re: [PATCH] mm/memory: avoid stack protector and double pte_val() in
+ vm_normal_page*()
+To: =?UTF-8?Q?Colin_Sch=C3=A4fer?= <colinwsnm@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Anshuman Khandual <anshuman.khandual@arm.com>,
  "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka
  <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
  Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org
-References: <20261223020430.95602-1-sj@kernel.org>
+ linux-kernel@vger.kernel.org
+References: <20261222231703.319357-1-colinwsnm@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -121,22 +122,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261223020430.95602-1-sj@kernel.org>
+In-Reply-To: <20261222231703.319357-1-colinwsnm@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: nkfjt8rf9fx6izcqkzb96y3mhxhkxmgk
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 09A1720011
-X-Stat-Signature: 5u6hd3dyy73zh88znj6jdy1qwggtmas1
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1798006706-842240
-X-HE-Meta: U2FsdGVkX1+cvo2l75AhzBFr03vxK58E9+AB5polwaZODVBtSUhf5GMDrZdMCkFlh4+f1YR2jXiQPqjsC9WcPGNdwb7obgzruYMj6hThRMmnTLpcMM94rbYFkKYFTMyRWfkhCK9CjwAqdQc5VRAFK5iegLGD+8KuIySaztVNACNzumaBtx9zhmNI2dNhk4zCFAHb9BINiAIQnxd5HbxH3LOW25ob2lcG8Q+6QCzvYrnk/mltwDyIlgfMR1ZO2EB0rg7r8kpgJoekLY5cjt5gpkXxAXDZXuOqYKvnZTR43Ln2Pbb1KDU8FBz3Q0YW8BFxzkHHtwosdCs0bjdj3VJoYMut7ugUTV9t9lo7g6DqiC4cpUv7dQ4i77NjBtTkOPxq3ThWkL1MZnhfJhCvePlWo2csW7qexsPe1+NVn89AjZZ9wO9Xwpps5ZgbmTgstYWl6Vs/0Ijte+VCDaQSfgjM2W3FOM3QxshXFCVK3OPUWnADvCWGck5DH4kAqOLBeBS0g19o0WRF5ndpUZP3pVYRIUA2W768WKoBCC1x+T/U56fDemUv0AfV3FOoUB+c0PWQq4JJxrmRKLtfckauonWnGrP98stQyHgYf70qnugpV+KNwxOErWIOdVOuhahLVd2r4Vb48yWqonDzZ6qzyuLFUdH5pe01cIZZRKZbZcLmdFoCTpLNPd/HKOyqrsOXmO/btSP6E2DjNpjhdZ1yoZTg+NHBiCyp21zQtif+RqGv0g/payqFDK+nEMiY/dZF990Y4cG2qLqJ05sSisj6Eyn0yBZyr5k/yehPK5dlOpkqgIaHhsBKBUMupwjJ4h6VBy9+QJloSS7kjDkVn14x4o1o94+yt1B6ymBfM9ztfxutWcs7fHtT1p68IzDtf2Lqh6BpcvHi9fMYF4km8cncRpguC5hddk6xj0XjwC8CiwHYEzSU49lS+kh4/fQi6l2Z8nn447/qvB2XSAm/UC3cfRj
- VnFSCtwt
- UcHeKJOaI1zfhhGN8yeCG9BRwWGeFGj4rjTn7CdsBg2wIwMJ4KtnjBeGAF6MAAt4N/oO7Q0FQHMyPElTZYMeNRDPqyVVCrH516k81YnGnaa0ek5m7l6CTNmH7MpWT6wsRIWOLJwYbRem0jECZNfarNRYg3ubEoIBXloe5IN0xQ3ethIW7dDXNzOcXMYdy6ofLAMFOs0IcN7G8LL8oov7+eg7uaz/RkDriOtg+bjh7ReNQ8NnD4jH75evQLvjs+5qTCYoIQiaamPaK1iY2vgUn8gOcH+NbBxywRbVxeNuQaUVdquwU1r6ixMCI8+O1ZKwsDG9S7czob5f1pAUN/arruO6oZCooqtTJ/mTNQ+27euZjMdXe069CkZQgu/qPjtUL5sXwsUJ8Y/jLpqQkpIV3fENEXj8X5w7hOeGeVTLyn9YbpuAshEOnZDj7I+HywFRYmxP+0j0c3QzLPQh5SJ7Deh7Hzhz02rk/ma0eipDAsDlnRRPcGHlKjKh6jdrFHeZYlAAVavLSxah8gdEdYgftrfseFQ/o1vnOyFOWsyVE88OFjuF/nm7BYDL3phoFzTW5afq66CeV5wc/eWSlwWrryrfLOxAWUR+b3KaH
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 2310F10000A
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1798006776-253869
+X-HE-Meta: U2FsdGVkX1+6BzkgRQMa251XgVhNJ6puTX7D/pw8WbsgDLM4fBKomH7Mybdy5rc3RkJ0fYFcByJS500FlPFEIwznLkDMLsmVA0n3wncbfBxCTW6PMOXWafGqgf8Fe7mc3ls9VjVN9LkApqBcNNGG4dmvEooDviyqVrm1BPzf1iAvutIWLE2GCKYxcz2eHBOFa5FpAadbFjmwiJWspnqKxYDMojpWDLuonJ3QXvvfYqY0wmk34NV0by96yaPxNbWgB5wXl0c2VowIZQrqT9qBo1+LCV018FxPzZwaBRHpU7PIQhBRaADBv0hpar+s9PlhhDgoVmCLjxiQir/97HTEhpuP3EfnT54SYVFLrLALgfATGKdoaVM6rlfUquayWzb+/zx1DwDJuXHVUEtLI0Q9aeVy6CZxTy+1HIHcxj0hwOr72HkB+jQ8o7NdxmqbfVt63NiRjq5dw/c1a+aOcswGVozgn0pskwJjs1GhxOKq6M9BByVcYZCHWdjq1nrVlcGiX/lJoo2O+U+Hems2pCGleBnp9r2HBIaU7eR7RolLJU4ME5xjrpwkR1gxDoiZys3T8zgqT7uQsvuUekZbZ37kSy5/xf/7xqKkAlmV/oUYm0QxB4Vk6QWW3x154lv24j03DSBKsJLWTvZ7EWyLHjnb2pgMrFHUiinlhsXtv8GzVbUiiw9p8v3hm4RWIpB8PMENM3MrrzucgzTxBtLQ3XrSdJBy9ibLmNYucMmi0lcWWlzo1yNlZLtxmHFf6vD8FoeGSYq5mrVRTp71NDDEG0oDL8TIy+pN0ieqmqkgWNLmWooKC5OBFwyZ7HSBCGEWTKSfuEVeOL9TeQezHEjTRLa1s9W0EoW97KTN/gH5B4rasWIBgAVaXIN858GG58fjyrtsaN5wN4boajgOKl8cDEAYfL0yuaQoFTpKOqVqmiSTT2pg5AKiMdd3l+oJChwbwbAvpdYnyZiJuRwYNI8dSJf
+ 7Q0egGsY
+ MBnbq+Fn5em2XIV2Bc56KErJlvnQweTn6PXPEbX0NXY9kLacSjCJyA+zEJzfR92ygqXOnulBo8vR7IandXuwW0hT5ztnYinkW9KQ3GhhkYVVjLLc60viL+ATQPsoj5KOIob1Kal8fOU/bqHhOpx6hSa4wdTf07EIteXeqGznBsWyZgtOVMO4O3X1loeXmCSnlody5oLLI/T6b5uFJP1zuSRvQw5Zw2o44DzKpM6uK7T8ytem9bG7O7o7OzryZoDDxfweKLbiLApIqxf73liJb3QiuIb3Mav8MUlmeUe7P0duq31/3iZxpuf9iWp8rvQms4EZ59e8+PU1crX857kJ/CeoWPDIYmQ970kqn0sdv/Z5PY+ub3y5ycfDJ/JLcIO2QongpXNpVy2VSv+HLMbvrztI8c7QjLE/ptDqIYjznsv5/Jkq3vN7L1kJRtloiNFU/ZPL9NRqAGqgIJnPqppUWJ3LWm3alRI3UudYpz5o9W/Asako76mgphOlyQNqO0JtyhVzkRAC4xaBpwmHrD42UcQvYpvFbBz+lSwLnDG8+Qb9i/hKxE308+9QfFPIEIkjn7Ho1i4BMN6N60IU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -145,41 +145,65 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/23/26 03:04, SJ Park wrote:
-> On Tue, 22 Dec 2026 17:30:41 +0100 Lorenz Barta <lorenz.b.barta@gmail.com> wrote:
+On 12/23/26 00:17, Colin Schäfer wrote:
+> Commit 092836fedd82 ("mm: standardize printing for pgtable entries")
+> refactored vm_normal_page(), vm_normal_page_pmd(), and
+> vm_normal_page_pud() to store the raw page table entry in a local
+> variable and pass its address to __vm_normal_page() for
+> print_bad_page_map() error reporting.
 > 
->> Check for NULL return values from malloc() in child_memcmp_fn(),
->>
->> child_vmsplice_memcmp_fn(), do_test_vmsplice_in_parent(), and
->>
->> test_cow(), and free allocated buffers on all exit paths.
->>
->> Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
->> ---
->>  tools/testing/selftests/mm/cow.c | 64 ++++++++++++++++++++++++++------
->>  1 file changed, 52 insertions(+), 12 deletions(-)
->>
->> diff --git a/tools/testing/selftests/mm/cow.c b/tools/testing/selftests/mm/cow.c
->> index 3264a82857..2c0df7f625 100644
->> --- a/tools/testing/selftests/mm/cow.c
->> +++ b/tools/testing/selftests/mm/cow.c
-> [...]
->>  
->> +
->>  typedef int (*child_fn)(char *mem, size_t size, struct comm_pipes *comm_pipes);
+> This introduced two hot-path regressions on every call across all page
+> table walkers (munmap, fork, mprotect, gup, smaps, etc.):
 > 
-> Seems the above new empty line is unnecessary.
+> 1. Taking the address of a local variable (&entry) triggers
+>    -fstack-protector-strong, adding a stack frame and TLS stack-canary
+>    setup/check to vm_normal_page*().
+> 2. Under CONFIG_PARAVIRT_XXL (enabled by CONFIG_XEN_PV on distro
+>    kernels), evaluating pte_val()/pmd_val()/pud_val() up front
+>    duplicates the PVOP_ALT_CALLEE1 call already performed inside
+>    pte_pfn()/pmd_pfn()/pud_pfn(). Because GCC emits pte_val()
+>    out-of-line, ALT_NOT_XEN only patches its body while vm_normal_page()
+>    still executes two out-of-line call/return-thunk round-trips even on
+>    bare metal and KVM.
 > 
-> Other than this, looks correct to me.
+> Avoid both by having __vm_normal_page() return ERR_PTR(-EINVAL) on
+> corrupted entries and deferring print_bad_page_map() to __cold noinline
+> per-level helpers (print_bad_pte(), print_bad_pmd(), print_bad_pud()).
+> Because __vm_normal_page() is static inline, ERR_PTR(-EINVAL) folds into
+> direct jumps to the cold error path while preserving arbitrary page
+> table entry widths.
 > 
-> Reviewed-by: SJ Park <sj@kernel.org>
+> Benchmarking /proc/<pid>/smaps_rollup in QEMU/KVM (-cpu host, 2 vCPUs,
+> AMD Ryzen 5 7600, GCC 16.2.1, CONFIG_STACKPROTECTOR_STRONG=y,
+> CONFIG_MITIGATION_SRSO=y, median of 40 runs):
+> 
+> With CONFIG_XEN_PV=y (CONFIG_PARAVIRT_XXL=y):
+>   workload             before      after    delta   (mitigations=off)
+>   anon_4k_priv_128M   0.857 ms   0.736 ms  -14.1%   0.235 -> 0.199 ms
+>   anon_4k_sh4_128M    0.893 ms   0.768 ms  -14.0%   0.250 -> 0.224 ms
+>   sparse_4k_256M_50p  0.892 ms   0.769 ms  -13.8%   0.252 -> 0.227 ms
+>   shmem_sh4_64M       0.453 ms   0.391 ms  -13.7%   0.128 -> 0.118 ms
+>   pfnmap_sh_512M      2.047 ms   1.510 ms  -26.2%   0.497 -> 0.446 ms
+> 
+> With CONFIG_XEN_PV=n (pure -fstack-protector-strong overhead):
+>   workload             before      after    delta   (mitigations=off)
+>   anon_4k_priv_128M   0.608 ms   0.568 ms   -6.6%   0.186 -> 0.174 ms
+>   anon_4k_sh4_128M    0.657 ms   0.609 ms   -7.3%   0.211 -> 0.200 ms
+>   sparse_4k_256M_50p  0.647 ms   0.590 ms   -8.8%   0.210 -> 0.196 ms
+>   shmem_sh4_64M       0.328 ms   0.297 ms   -9.5%   0.108 -> 0.098 ms
+>   pfnmap_sh_512M      0.945 ms   0.741 ms  -21.6%   0.324 -> 0.266 ms
+> 
+> mm/memory.o .text shrinks slightly (65758 -> 65724 bytes, GCC 16.2.1).
+> 
+> Google Antigravity (Gemini) assisted with perf/disassembly analysis,
+> patch drafting, changelog writing, and the QEMU/KVM benchmark harness.
 
-Yet it will be ignored during the holiday season:
+Hi,
 
-https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
+please don't send non-urgent stuff during the holiday season, as it will be
+ignored. [1]
 
-And so should you, because we don't want to encourage flooding us now with
-non-urgent stuff (and this one here has priority < 0 ) :)
+[1] https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
 
 -- 
 Cheers,
