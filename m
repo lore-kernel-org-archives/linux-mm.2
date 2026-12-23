@@ -1,95 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 24E7F606A31A
-	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 03:24:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E37F8606A31A
+	for <linux-mm@archiver.kernel.org>; Wed, 23 Dec 2026 03:24:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GNI82TOJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XP9hrpJ4
 Received: by kanga.kvack.org (Postfix)
-	id 4776C6B05CD; Tue, 22 Dec 2026 22:22:30 -0500 (EST)
+	id BCAD26B05C9; Tue, 22 Dec 2026 22:22:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4007A6B05CE; Tue, 22 Dec 2026 22:22:30 -0500 (EST)
+	id B2D5A6B05CE; Tue, 22 Dec 2026 22:22:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2C8BC6B05CF; Tue, 22 Dec 2026 22:22:30 -0500 (EST)
+	id A1C7B6B05CF; Tue, 22 Dec 2026 22:22:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E536E6B05CD
-	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 22:22:29 -0500 (EST)
+	by kanga.kvack.org (Postfix) with ESMTP id DAB6A6B05C9
+	for <linux-mm@kvack.org>; Tue, 22 Dec 2026 22:22:14 -0500 (EST)
 Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id D78338056D
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:22:13 +0000 (UTC)
-X-FDA: 85573799346.16.2C9E9E6
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf04.hostedemail.com (Postfix) with ESMTP id EAA7F4000F
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:22:11 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GNI82TOJ;
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id DB2988056A
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:22:12 +0000 (UTC)
+X-FDA: 85573799304.16.E2F5C35
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf09.hostedemail.com (Postfix) with ESMTP id D766A140014
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 03:22:09 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XP9hrpJ4;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797996132;
-	b=lH+CdsyF7mXZLeK3TZm9g/9asQHK7QDk0R1WA+iDfyMTMgVSKL73PUeCbe8m6Hfh7mHSZB
-	x4jILbrepo44xhXMAKtNoarmGYOT+RDvcPzvSG0q6xUhc5V7sAgM+wWj5Y2Jd+A68ZV6M1
-	Sj2iSuz3mssLzotdZ5U5VbU7zASuKqE=
+	t=1797996130;
+	b=MQmpQC/MkkCThIGq4bOYi6Z9Cf9/kSjg+MBoKRymeP+e8UGpjrKBRZPkoomYEYgN32bmBh
+	3hg3RhSHDLY/B02EFWuLUFA+YWzAjumtOWA5e7PLW7HtTFlXvKrN048RoxY+gZXANmSDfG
+	trQzMXKBsRiqXA+r3zyKiR0QjwrFXTE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797996132;
+	s=arc-20220608; t=1797996130;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=z36oF7OKSLbqodnu1hpIZR+he4j31tFtKCaYV5NoQqo=;
-	b=rNL6isxVtOHgaLZyeZt3HnJn7QdZVMbZS8QqeKFE/XSLuJubPD7ZWryPwQi8+FFYI7w6w4
-	gRYubGJNDJdYcP5uK524NpNBAAkyRL3JIdvAckppShVhHLW9vPqqEDMBwIeSalEf1fRkjq
-	TkiqfRJxtzPS8wSxi10oqUaAUDtnWf0=
+	bh=ypsO6Er17REH2FoECIDNOgEcT8kaAzu9TUB3JqU8If4=;
+	b=k49Fu6tljUIie7eyrJNSURvqkN3gK6dYUZw3pXeO+cp8rCgi+X0dLScfPr0agF2tYM5gi+
+	4BNEP0ENUQaySxBoAS8n7lRSr3ZgNceSvPdH5NyGoGfQ27opMkmXR+t4pcRRjyMI5zhoIv
+	vcJrlkwNx631qkPHILDMM5dEyxxJvRk=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GNI82TOJ;
+	imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XP9hrpJ4;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8955A60098;
-	Wed, 23 Dec 2026 03:22:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E09B91F000D9;
-	Wed, 23 Dec 2026 03:22:10 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A3AAD40976;
+	Wed, 23 Dec 2026 03:22:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5834F1F000D9;
+	Wed, 23 Dec 2026 03:22:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797996131;
-	bh=z36oF7OKSLbqodnu1hpIZR+he4j31tFtKCaYV5NoQqo=;
+	s=k20260515; t=1797996129;
+	bh=ypsO6Er17REH2FoECIDNOgEcT8kaAzu9TUB3JqU8If4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GNI82TOJva//Rdyh9acmPoilIQqq48iDiA+urosyLRbyE7gea/HtXY8hKrXYIscMK
-	 h67o+fFCQF4YVsp8zkTrERWcBxAy4t2PiOi6KIREV8fP+8G7nqFmp5b84+A/hL/PTi
-	 c7fH/Ava3lWgJ91ZWl70Tt6d1uyNYV7IKBmBJok1PxhIM8Oyf38fdMtK4oCxKuCdY/
-	 RDloxIsF28ZKlKro20/6WdZKzgbv1ocfOIoPDOpa4b6oUsYJLXSSG+C60udI/tN/C5
-	 NAtq+JEqt3ytOSF40zJGo/ZpYyMOgVxBqqSnU4CE1Hqa1OQECajxt3d8yyUJe4ksr4
-	 7BJRRbbQxs6aA==
-Message-ID: <sashiko-outbox-285381@kernel.org>
+	b=XP9hrpJ4eJj8wlZYXNMmBVDmZEgM6K5kwqKVMN84/LtpsdLAzOQjcbRwphmfhwvtz
+	 ZkNKiC8Ib70+YiEqrh9Z4vhPoV6aL0cGPuJN5Kr9LkUkFLKUuhUT2LOKNzJjpGOT9W
+	 KL/UMB+ELN3ckteBuuING9onRtYeCzs9sbixQaGtePnz6FY1nOBKrtdwgQs3iSg23h
+	 q4v1UaXbb9HyEClVSYg/uXeTlc7zSsjQUrt/IwWbLWdd8/un78suomunYZzXQKlodV
+	 9VXu346oJmxHvhpey7WZKqYGb7xEP3a08P3QhuWopC7D3qYjpP6QfhLKij408X9mVc
+	 /RhsboJHPhC2g==
+Message-ID: <sashiko-outbox-285377@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 43/45] mm: use vma_lookup() in lock_vma_under_rcu()
+Subject: Re: [PATCH 39/45] maple_tree: add VM_DONTCOPY forking tests
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TGlhbSBSLiBIb3dsZXR0IChHb29nbGUp?= <liam@infradead.org>, "Andrew
  Morton" <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, "Lorenzo Stoakes" <ljs@kernel.org>, "Suren
- Baghdasaryan" <surenb@google.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Pedro
- Falcato" <pfalcato@suse.de>, "David Hildenbrand" <david@kernel.org>
-In-Reply-To: <20261222031645.121343-44-liam@infradead.org>
+Cc: linux-mm@kvack.org, "Alice Ryhl" <aliceryhl@google.com>, "Andrew
+ Ballance" <andrewjballance@gmail.com>
+In-Reply-To: <20261222031645.121343-40-liam@infradead.org>
 References: <20261222031645.121343-1-liam@infradead.org>
- <20261222031645.121343-44-liam@infradead.org>
+ <20261222031645.121343-40-liam@infradead.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 03:22:10 +0000
-X-Stat-Signature: ar35zfp8htmth4q9tgp44wkad4rgdcpi
+Date: Wed, 23 Dec 2026 03:22:09 +0000
+X-Stat-Signature: rwhh46wzpshkp7scnysa7bhbrca1agfn
 X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: EAA7F4000F
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797996131-685520
-X-HE-Meta: U2FsdGVkX198Irubi/U5nHPKrsMp+dPbmUR8OPXMAVS1le48e7QqYf1MUaHSkpSXxrUrhJj0TiPKEDW04LCyZG3qAg0JlFjrV9rDYr2qCc90SLrQg8XIf2HM7tOYfbT/XvJ6kJNwclEfg/Cfdm0L6fB7c4XlYlp/Wp7sKa4VLDHP8Q3ThDw7DXgdP0nt00/saFDFwjSll4YINO7+H141F0qlmAtLuiyVQZEM2ZEF13XgTzx+2ykEEXKqg/bZy1BqO89Vzzq3lL7cGqQxRBrY4N/lkNGRWMUSpZbyEdCD1fSzqKbPLoJYChEE51BEQXOLYLBfu+Cep1e3xt6Vy7lPKcgwcDn1GcSABYA9iOBaDHFEXRR3OCakcfauXTPtPd7As9GygJyFUytyBBikkOw1sVxHpoR+d0tIHVpk4a0SYN4NXeKSNADTYIpDmw7vUo7FqfVfU1l2riGdBQltv4K9suUpNwl+yR1TNXpItmGGxiRLuVXgbR0vGvYB/m9P20OssBHl3T043iSEc/qgZ8gOpv1DFQ0A/HNsBBJautsRCFlBfe+26+oVOcil9VGshfPiqno7YB52qcka+DtnlW8qm5VZLUMHTnw1SQTZWOvSuK3lkO3f9UEVMl7vtJyJRYRCY5LOvLdWBWmdQo149b6IGdFW1kkkR7eTiWeFtyE5eT0ncMmcHyGzRY4X/vFxn6GDSQrxCXjPAbrTU4JpM+BQnFR/3sa/3GfuXIlpMSKhDy1u/zW0NpTeU57VxnaZVpKpEP0icTGg03TL+FMXFtzPL7J+pTrZm64I6iwGyf21usOyCbg8CFc0emZIj/bO0hp+IUhRJA1xc5XlIpWEHOAjLEPcysOpvdzUsm0I93mYO9z0y20ciRzECfKkGik8RKYeJhCOoQI92FcTBzNq3OTnFHtuyZw1NcihU3VsqfagQ30BkiXSyW/DgLv5Aq0FrJNsMB5c9JYaeLnBWIshoVo
- hlja61ue
- O20p1BP1gDdyRN4EjkPolz0iIt788zbkzNSRJ8Es0T3xaAj6iLmKFHbDs42fQOkoCJm2l1Vcyv1R24pH6hAATVttAxzF2AD10WUvmwDUy6KEKgpW2e8hrD9TeTnJqU7FUy7kTRU3X/4uSxWO0oaTQbf59oJxz5yOKKiceMziXwXz5g4EiizrRxzHfamRoehNK3EeWCMrKsBq3shKXWv3Ax2aym2rQgT6qyzgTLbkJJoKnLxFqg+Zp6w45FCX15Ze6rboFQ1mt4BJg82pfKpGLnLn/BBSlXCPWstqydts4PzHhLyEAP1i5ofVSycz+knIf7/dxDVxCxypCi5irDOshq2KqZxWTH1yXJWCWUk+nPe/m1KMZkKNfadnLz42FV4jzMMXTFlDCrUT4CirX/BPRAMlukU15gowLRsdaAuY6vV6mUBvBaotTOKGEg5jxgfbVJg4vo/c1WG7tIMpCFkxCNg7XjO5joHDLL2wnyKA8pEr5eIENmrFiOogQr+gu9BXJsDXBA0dix/TZb5uMge3mW69rZYb02dMnkH3QPqWlFh2YOSL4llApkDAscLkAnnsZJ0M578aOgd7V+JcH0/V95wKp00Be4w0SsYHc8Xnt7xltYS5vO0RzdJLWwEE8185HyE2ECxzOD2dmEOJA+1e7HSWMCqx69eP1cGELT4Yl8+yJB6cWMbEe1zBpr+3llfQqJu5TrLqISXNJ6CmE7V35dTRpSPJ1dZzntqo6hcFbuxjAk4PqDdXwzH14c2EGYUaq/FN8ECSAn/2t/1ow73r6GizbtB9bRhvKXUNbNn5pUFa2RkMSfHdEpaudfxYK+kJhcN5wjUu4DxNV+GxEJVFtbkDNJ8AOqc8MT3UEo/W3BOoo9eL0hnaIzllr9QEYScd30stM
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: D766A140014
+X-HE-Tag: 1797996129-79436
+X-HE-Meta: U2FsdGVkX188bJZCNY0OykzuueIzKgE2usrQ3cxwdjAqVffSlEkrUKIaNF5ZSMSJyRy2wBfeo/4Mlkhvsh6ploC6KyBcKjPDpYeuUjTDAqacFJGCXeGsob40GS6qSxaOFTBOJTYWc/omGSou0AcmQI0gwlqCk1qOOPvztnLgrFhZskus2E+aRJwyyBWyjlfv3nB+Xu2NbVzeLsEf6rlCNUpaVgAdRdly9gYAaro/vi+tqkwbJ9obSS5FoZEH4ktua+n/Zieq96dOrM8U+7h+dpTXofcol//qatJbbXcQqMNtOVt9mxTr0+FlH3swW/YUje7Xf+NfrQkXSRdM+1VmZ/rgYIQ5oMD3YMiJ4Z6VecThjcaP/5dEkj18qOPJsEk55pnFLGWNI1orcu4nmsANS25Bd331f1R0p7UvKZmTVRlSZCwMvUfFnuJRjrhR+bTTxxopJoT5C/ifg3h+usbT5dYpNAPACU5buCTVcTnAg8Numokx+yR5dTJ2xwMKv/aWJsvAB7Wz3uujTLYIE+9x5QilO+e641zCkbS3/IfVka5pKV5SPENUzM3ZZ3qZE08u2SOmjRflDB04WECIvVHYH847WLxETrVKu4Z0RmPL8LY9rk8Ucwr6sewqxTXTG5t954y1LfOYceLjJ2219D/YkIMzl2L+BmKVj0wrLwJPYCyqozcHHy1XJ86/fiTTeBipTT9736Sht0UZfcrPagUIRTWrfq3VZ4gt0mcSRcbLUscHr4K/4NDx8Tgg6R0Gl5H71dfY1MBoqm6SpJN9sBjzWtHjkdOy85iZwFqk2mANwSMxu+WjT+cXGkV32xEUULbDQmb78+aOVFT8vfN+Qu6DoiCaUwx+51/HdXLqPcw+HXmulHFXn7Rhfo7X41KVo+ssIx9GI+xt94jOjHT0JmPYS3ZhnixMY0KSSq7HaBV8hPL0qn1iVvhLtjkvNChiit86c1tJ3yJBCVx68GR4pFX
+ nzk8cDoy
+ MzkXC6H2e5F7ny89ZDnZGuRQsJEcp7eWuDTdWFv8K92vXkmJ55D4/G+Jmm0CpYBlqNUHhNp0l5iaSFpiMoc/h+MA5cHvuHaoguwdb2hODWGYvMAeYklPNV4APi/jp6NGdl2gphzHp4zR0oyQBsfS4WSkidJWiBB4JuhT4Xd5sDmOTIjnFD7cqFVxLeVpEm21MrSmnjE0Mmn/H/sed09wM4f9LglXelRgjk8gwEp316wC6sMdtXsTpRNQNCpI1HufduD06Pw0waZnwkuNUh9stdKGbO3V+skcmukLGMh0gJnYIQOK3vrQUU0VUqN2UDdnIRriSfwQoUYD8O3H9KVTBgoi9Csw+Do/4njXDV/3fdoKGDe3dNV5dshG5LHgbmXxzbX7kkOuaGhz8vg1XX2kCb5wmPQt3WuC9Gb6iEdNNLNWdYdM0o1/I+HTf8qRoTZSbe8o7LbQzM2M/h8mKlAH12vARp4ogBqHu5qUgZTLjtunVy09xwu6g4i1ALS7bFE/6TxT4myD3x7U0z1HwcIbbtWYBHBWSCvMeSrQxINJFejAXNMlH2pIUqn5+p1SP2A9Ej0vxPFWogHrHlUFxN7yij9xnXZI7Azt/5b4KC76dz4E3KunKQGGrAce0P4V6OxVJEs75GjYfnvQKgJhBvJzDqPFHJhDkleG6rYk02R6mXCNVZmD8sZbm9GcBvZGJBXrIDIr2Joa+7VgnN/ZkKxcQY9PjwBaoTfBXgdRIb+0HmmgnjN3fXi9+mJHWm3cfoqqNlRYWqvLPLyc5qCNYMwk/w1CkFlHKLlunvjpmz0YSDktp35EWYRg3sYJ/yxieBk7OxuG5B20Xess8gr3a/ZnPk1wHjBnrZreDTlbQymuVxuu+Qj207CcDzg9/F5tW55ZvPm+jZDBFL3AkeYM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,56 +97,84 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm: redundant nested rcu_read_lock() in lock_vma_under_rcu()
-  via vma_lookup()
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] maple_tree: commit message cites mas_replace_entry() instead of
+  mas_store()
+- [Low] maple_tree: commit message and comments falsely claim dense leaf
+  collapse test
+- [Low] maple_tree: check_forking_dontcopy() omits load checks for
+  entries 40 to 200
 --
 
-commit 9f6fc7ff41ca37a4a2dea7637e72ff5a83892eeb
+commit 86c645310c2f77b94de4af4f002aea737ca729f2
 Author: Liam R. Howlett (Google) <liam@infradead.org>
 
-mm: use vma_lookup() in lock_vma_under_rcu()
+maple_tree: add VM_DONTCOPY forking tests
 
-This commit replaces the local maple state and mas_walk() in
-lock_vma_under_rcu() with vma_lookup().
+This commit adds check_forking_dontcopy() to lib/test_maple_tree.c and calls
+it from check_forking() to exercise erasing entries mid-walk in a duplicated
+tree while overwriting surviving entries in place.
 
-> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
-> index cadd85b304eaa..f989c5aa49dd2 100644
-> --- a/mm/mmap_lock.c
-> +++ b/mm/mmap_lock.c
-> @@ -322,14 +322,13 @@ static struct vm_area_struct *vma_start_read(struct=
- mm_struct *mm,
->  struct vm_area_struct *lock_vma_under_rcu(struct mm_struct *mm,
->  					  unsigned long address)
->  {
-> -	MA_STATE(mas, &mm->mm_mt, address, address);
->  	struct vm_area_struct *vma;
-> =20
->  	if (!IS_ENABLED(CONFIG_MMU))
->  		return NULL;
->  retry:
->  	rcu_read_lock();
-> -	vma =3D mas_walk(&mas);
-> +	vma =3D vma_lookup(mm, address);
+> Extend check_forking() to exercise erasing entries mid-walk across leaves,
+> root collapse, dense leaf collapse, and single-entry root pointers while
+> replacing remaining entries with mas_replace_entry().
 
-[Severity: Medium]
-Does calling vma_lookup() here add a redundant nested rcu_read_lock() and
-rcu_read_unlock() pair on every VMA-locked user page fault?
+[Severity: Low]
+Should this commit message say mas_store() instead of mas_replace_entry()?
 
-lock_vma_under_rcu() already holds the RCU read lock, while vma_lookup()
-calls mtree_load(), which unconditionally enters and exits its own RCU
-read-side critical section.
+mas_replace_entry() does not exist yet, and check_forking_dontcopy() uses
+mas_store() in all four sub-tests.  Later commit "maple_tree: add
+mas_replace_entry() for in-place replacement" adds it and updates the test,
+leaving this commit's message contradicting its own diff.
 
-Under CONFIG_PREEMPT_RCU (default on PREEMPT, PREEMPT_RT, and
-PREEMPT_DYNAMIC kernels), __rcu_read_lock() and __rcu_read_unlock() are
-out-of-line calls, adding two extra function calls with
-rcu_read_lock_nesting updates to the page-fault fast path.
+> diff --git a/lib/test_maple_tree.c b/lib/test_maple_tree.c
+> index 2cb24bd8c30f6..0b157b3f30db1 100644
+> --- a/lib/test_maple_tree.c
+> +++ b/lib/test_maple_tree.c
+> @@ -1987,6 +1987,177 @@ static noinline void __init bench_mas_prev(struct=
+ maple_tree *mt)
 
-An RCU-held lookup helper (such as mtree_load_rcu() asserting
-rcu_read_lock_held()) would avoid the nested RCU overhead.
+[ ... ]
+
+> +	/* Collapse duplicated range leaf into a dense leaf mid-fork. */
+
+[Severity: Low]
+Does this sub-test actually collapse a range leaf into a maple_dense leaf?
+
+In lib/maple_tree.c, maple_dense nodes are never created or converted into:
+mas_root_expand() and mas_new_root() always use maple_leaf_64, and
+dst_setup() preserves the existing node type during rebalances.
+
+This sub-test only erases single-index entries and rebalances maple_leaf_64
+leaves, so this comment, the check_forking_dontcopy() header comment, and
+the commit message are inaccurate.
+
+[ ... ]
+
+> +	for (i =3D 40; i <=3D 200; i +=3D 10) {
+> +		mas_set_range(&mas, i, i + 5);
+> +		mas_store_gfp(&mas, xa_mk_value(i), GFP_KERNEL);
+> +	}
+
+[ ... ]
+
+> +	MT_BUG_ON(&newmt, mtree_load(&newmt, 0) !=3D xa_mk_value(500));
+> +	for (i =3D 1; i <=3D 8; i++)
+> +		MT_BUG_ON(&newmt, mtree_load(&newmt, i) !=3D NULL);
+> +	for (i =3D 9; i <=3D 30; i++)
+> +		MT_BUG_ON(&newmt, mtree_load(&newmt, i) !=3D xa_mk_value(i + 500));
+> +	MT_BUG_ON(&newmt, mtree_load(&newmt, 31) !=3D xa_mk_value(531));
+
+[Severity: Low]
+Should this verification loop also check entries 40 through 200?
+
+This sub-test populates 17 trailing ranges [40, 45] through [200, 205] that
+the mas_for_each() walk should overwrite with xa_mk_value(i + 500), but the
+mtree_load() checks stop at index 31.  If a mid-walk rebalance caused
+mas_for_each() to skip later leaves, stale values would go undetected.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222031645.1213=
-43-1-liam@infradead.org?part=3D43
+43-1-liam@infradead.org?part=3D39
 
