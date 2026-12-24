@@ -1,96 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4E166606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 16:23:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2C95D606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 16:35:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAwNNFc6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlJADRMM
 Received: by kanga.kvack.org (Postfix)
-	id 5019E6B05B0; Thu, 24 Dec 2026 11:23:14 -0500 (EST)
+	id 210786B00EF; Thu, 24 Dec 2026 11:35:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4B2496B05B2; Thu, 24 Dec 2026 11:23:14 -0500 (EST)
+	id 1C1216B05B3; Thu, 24 Dec 2026 11:35:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3C81E6B05B3; Thu, 24 Dec 2026 11:23:14 -0500 (EST)
+	id 0D8486B05B4; Thu, 24 Dec 2026 11:35:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 1B2166B05B0
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 11:23:14 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id D85DB6B00EF
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 11:35:34 -0500 (EST)
 Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 9635D160B56
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 16:23:13 +0000 (UTC)
-X-FDA: 85579396266.10.6B3633C
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 07EB44000E
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 16:23:11 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kAwNNFc6;
-	spf=pass (imf01.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 3FAE21A0ABA
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 16:35:34 +0000 (UTC)
+X-FDA: 85579427388.10.7434F04
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 7931418000A
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 16:35:32 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nlJADRMM;
+	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798129392;
-	b=2kRO+sSWcHP9Iqe8U1RHAdUnjdDTZjc2sdx0si5h5Gqp7BVuXpw8FhSEP2YtjqD6BcakT0
-	lt/bE5Wr42gHjOt7i9Ss8/6B2x6znvXKCfClMIZ0lOtJAQM2201cMesJ8erJ72NXk7A+zI
-	OvI8JdW+NPgw/LMf2mmCPe1TkXk9sCo=
+	t=1798130132;
+	b=Rd5J5tHSAXQjcPX5e/7cMXTo1uR6qsjw83WYupaNS1/lsgY2LjEY37klFv7YSNh3+WNX+j
+	LWPhioiRmY3STtyxO/7giCS7rTD/sSkpxOF9HmDVjp+2aBiGIP/stXDZ35dqU1HZtK2lZu
+	PURbfBT57l8Xm3b9yWWjRSREvXlx03E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798129392;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798130132;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FkiHhNzOR8ATHgrplPvxJ4eRcUasAINC5QPiOCYfjLA=;
-	b=wkiTBGBmamjcMJYV/QSeAbvlxhP4k5P1eq71l2hps6IJafzuVM9a3rGp4kJ7OgqOnEB7vB
-	9v7Q/jFxK6UEhLyLsay4Y5hIWGc/PFh9pBMkX0EVqDktBMHmtxd4YXFD7fe6kN/IDfw/hD
-	ZozG+PlR78PorMEY3aMpaKwGxX6hb0c=
+	bh=9xVR4Y/sEhggtZKH5jj31YJt2Jv0+dgua3NKwv71syA=;
+	b=KeFJTWTDLRNSgH5XJzOQebG9gK7FHtp22ZSLDcDYd+1CscvEoNKQzTmFrRybmDEFnFn5NN
+	er61jsbb4n9luHKLwXobuDQPQFV3Ykz+Gt/7DwMeeXVSoEbvAHPOkEGfT4oytbmMGXlS38
+	lpOXoJw+52/eQI7VyjR0WPTm8pKt1fs=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kAwNNFc6;
-	spf=pass (imf01.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nlJADRMM;
+	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 499DB60CB1;
-	Thu, 24 Dec 2026 16:23:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7DA71F000D9;
-	Thu, 24 Dec 2026 16:23:07 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8CA5542DF2;
+	Thu, 24 Dec 2026 16:35:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 127E01F000D9;
+	Thu, 24 Dec 2026 16:35:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798129391;
-	bh=FkiHhNzOR8ATHgrplPvxJ4eRcUasAINC5QPiOCYfjLA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kAwNNFc60BMXBqeMCBaV37D1mCTcJVV/TwOli1irPEVGzVZLJlYLJb8t8rsUAKmOu
-	 Q4dc70unGdg/5lohpZmZPZyPTAPvFmUWD1elTA05v1MM9WuNJZvhYS72yQVY8jWzNv
-	 HWTpeUGXt9F/WxpT0zxgE0kyMAKfsg+jahoCBHTj9sRUU2B6OjU5eXaZ8K1DITeokd
-	 fi6Dk6+zbfdw6sgQPEBSgMB8OtMr8rcP80ehACZreNC4NkIaB16bQMCl3Lx2QHVNeh
-	 +vFEtsuvHVvkAIaO9zOOgWkSrV3k+DcIL57EYwrjDqtIRKODa/qaM17LA5L5uOO3W1
-	 4Yr0bWZGMtDxw==
-Date: Thu, 24 Dec 2026 16:23:05 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	Hang Zhengyang <hang.zhengyang1010@gmail.com>, stable@vger.kernel.org, Rik van Riel <riel@surriel.com>
-Subject: Re: [PATCH v2] mm/mincore: use correct swap entry for large swapped
- out shmem folios
-Message-ID: <ay1GwWQbBvDJjTSO@gremlin>
-References: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
- <1e82acdf-63fc-43ce-b57e-ba9022a0b9a3@kernel.org>
+	s=k20260515; t=1798130131;
+	bh=9xVR4Y/sEhggtZKH5jj31YJt2Jv0+dgua3NKwv71syA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nlJADRMMUHo+WLYSHVTjjB8YjirfGmAXqY0bPRw6BFYN002r3qnU9FJ9xsACF/Lwj
+	 dWN2BYBN48vi/H1Heze9CmBeAtLWbVCdXwiA1EA3KsnpvqLQKUMusRRArfDz4AyYT3
+	 U5rp2Sg9tEXfr++LsIqYYs1EPl9/+8VyYAtT8mfCjyZYT9dp/Mg058ihwOE94u9dII
+	 ZEhUQN51MuYs8tqUK9ZHycV1mgFHGg98eKEAnL8iEmPReDhkbCubhkH9tfHv2nBq/l
+	 R85DN+QKCVge6v9ZuTbYjYqAqoPt5rUU27wF+DZP2xXszOEbgclXmy6jJNw5XgM6cl
+	 IiiOzHsCG0udQ==
+Message-ID: <sashiko-outbox-287510@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] dma-buf: heaps: system: zero pages after
+ set_memory_decrypted()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ying Xiao" <eagleshaw@google.com>, "Sumit Semwal" <sumit.semwal@linaro.org>,
+ =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, "Philipp
+ Stanner" <phasta@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, linux-mm@kvack.org, "T . J . Mercier" <tjmercier@google.com>, "John
+ Stultz" <jstultz@google.com>, "Benjamin Gaignard" <benjamin.gaignard@collabora.com>, "Brian
+ Starkey" <Brian.Starkey@arm.com>, "Marek Szyprowski" <m.szyprowski@samsung.com>, "Jiri
+ Pirko" <jiri@nvidia.com>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jacob Moroni" <jmoroni@google.com>, "Xuehao
+ Hu" <xuehaohu@google.com>, media-ci@linuxtv.org
+In-Reply-To: <20261223163412.2131173-1-eagleshaw@google.com>
+References: <20261117155431.1654298-1-eagleshaw@google.com>
+ <20261223163412.2131173-1-eagleshaw@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1e82acdf-63fc-43ce-b57e-ba9022a0b9a3@kernel.org>
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 07EB44000E
+Date: Thu, 24 Dec 2026 16:35:20 +0000
 X-Rspam-User:
-X-Stat-Signature: bb4unuqrdenctqnxuhu46chq3yziu18q
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 7931418000A
+X-Stat-Signature: prtwpd7yb9uacd9o76543hq6ed8q4uwd
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798129391-704093
-X-HE-Meta: U2FsdGVkX19STOv1BNnA10VQl+xspPEx7Lf/RzXQOg1DmtfPTfJqmKebIswlImsGjdR1dqrFCOu7xzuPoI5DkXua4QqOYXKEhtavb/rD1fsPmgqAqJvlMfz3/7P8I4AEABjFoYwJTMg2w6q6ZLj3UTNOO0+RSfXrsW+YPglPxnc2fhMAdiyC2RNcBLrSANFP5CH0nlFY0JhYBXG4RvAwWFu/6AHCgM+YhrSOV7wj6H6HwnF3ndQpC7pIOcLilOQjydUS8neoTLCH9pyQViBpP5kRAtYFQKPZTpcSBm0xAAsVy9vtzTWo5HXWODh0em5nG4BWXYQfG2Zg0k61FSD4qWoQPquvP2pyOZm50sAnVSeNlxWt6j4R/bb4DUubWRtVxq/0wbQgCeMwB0yI8hqWbovkWrVIg5GMuAFeNkL6fwKsK/aXIZWo7YNiat/lCfl6Wt6mgzTPWhG7dayrLLJu5cL44/iD7txPRnVRJJyll6JxkCb7uaeQ4KwcXvkS9NLv4kh0ZSUC52P9fjaHsmzIQ29kVwsEC3/dstHmdHX1iIhJzoiVXQrx0tW480m8viy8RekGK1sIoc9D9ywvOkiMu02mvTmWnE+9GBGWw0B2kcdiW7fNXzgeMwYSBbjUcymcsnVlhnq1tq9PEqorIZmR9onv6z6aVIKKxd9fzgPXpldcHJfmriJ33APEdTQYA/uCo0lDVIBL0h4M80gJBwEQi3Xv/SiNyZNi9U4r6stcY2Zv1mYF70vWtu/Sr/LgF3vZZq3dY6BedDmnuuko35EGnCyHmpsE7TPayaGdIorx954r4O+Aed61EAYEIbZX3V0PnEFpmjh/OGdlJjRLcWwdO1NvOpNUdi3R2dt3pH8jNRDCNTcTeI9zdwWLrfLmoHcL/wr2rMcBhLmhy/iPhtTwnXkL587FJ6yhk8yfFIw68+TcL3MxOdsBUKIOkNq5LcZ9RSOythKFsOZdyuANRH7
- Uc52zf4p
- l+D5Yv6Xmi9rSYGXCmC4w5uAqwvLcGxxvCsNuHiabEEg+AJpaERNVtsGER8CKSZLOA8kx0GAt+ndbyU4RvXfNDkMC9+Us9fkGy7/yhleDDtzBEzbPCs7YuFp6izbXjbbIU21D/x4xwTolmQfBLcNKqppOo0j5MJE70Q+lzsj+VC5ek1fplY0Pm7ZGfdEGk36vT3j//h9pqcY1Ls8y3m8PY3wiv0Tpkx7B8k0RBDVrkd6MWYf6utDJNH6Yuj2pTbh+em2BrsGrR1OSx1QgocAKwiFsaaqaRsXHZrjK6oUCSq/f/9Y0RRCRMsGFbgFSLokntDm2UfqTJdAwC29XDy5TqOGNuCrVW1a9i1gUYTF5UrXJsKUcDwrJ2tRnT1dxDiPBqyxjtfjKUkNJ9NEc+q/DWdeh4mnIA6tUEJ+sBl2nmUHF0s1157pWiaYHIDeJMXa2HqVxwUhNomAA87BfaISWE2hB7QDVRuiHLIw3WAIrSxFy3Xq0vdTFr4c/aPNcsBWxBJdkjXt6Fb7pxfvhgMnKMN752hw/DZgku+OReX7DB8wTkVX26neVAgDhj+BKxUOrVTwN9s2nI1Fee8v4Zn2IoYDEYQMtpUbZa7DaR6kSQqNeM01DtjHJkSa8WZTwwYtnF5PNYrOzkljsVfH55+Q5Yz0HUA==
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798130132-431796
+X-HE-Meta: U2FsdGVkX19lhRTIScu1ehT/GSmKqx3hLc8jlOIfugzfjCIPwMUN3co2y5poKTwhjEpGGMtgZL3su54zXTjbIkfMtgnVuwXKQUO0HrMUe1Auw4xzJJ4PM4y6svuCvUbjoUBfo+XjnAuBugtTyvHAZpuY2y434AU8QbmQF/h0uVuxwyjcGNei1QRSQIDcQ0scS0DqOgQDjxAHgraFQfE4l2pnAL5SSLDEnxtQNEfmeKeOq8BLUmAXz8pIq+z4NigDC+Z4GnUEm88GSoSXkIBC4Qd9rQm+O+visY4q6BH42QgKZRtpD6NVJ+jGyaS31NKKD+Uo4wkDszPeOGkHJ2vkf/MLD7uWETnRxGGEPaE4mCv78DJP+IkJodVetH4PsB4DuCtsYgmjR6bfUhYqIa7Klb7qJ7k8DMLvDVZz6gij2TKe1wrp7+Ql9MB6OFOOSfdX7pMVMtIwsxrPEo7BMqIE/pzxcgtU3Vqre6k916uQFTd98/5UUFjj+1y54YkKpWnVTpSB2MgbXkaoTwOeBN6ydAs2QR3IbGty8q+UOGguC+FuvxRvhWcj73IgtiIo6EVv1tCGKROFAdEPQv9W1oJAJT/X7Ku/xiOEzgnLkkJBYn2jVY9JIJ1yQH06eq/1Xd2BzLn7ET2Ka3hHGai1A/eV6mzyGs3SA/VF3PCZo8ypxWQyZobVcAWZHoXK4E1kIaxbzlJhXNNaJVnuucp7oTXupmcaSzXP6899DewvWlby4Vwf5VVYnnpNAKfEcrDkhhu0TxbmbwvKZB7p/WmHWY5KQXTR/4NSDqOnntABTObRFXt3gC4s9HT8VCXWkr/TC7aMfURbpg1lK51GyHizet9KVJaRNpcXrGxJnmUsPO/SxMj8j2Y/0pQfSGLDRZoE7+eKvCBZMkn/ryxb+F5sK+g2+qbkaQVludx7I+c/qlGGXcm1Ua+bokU6QIl6nsOO1F6w6QNGHtl0MIEbMI3VyRT
+ xME3i+HD
+ I2oxuqITPJcw+7gqi8aEZIHXEzjW5H4VYbBqtvIJiZs3sI2B4uTBGBOuqlQwH3xRHWQnfdbwJZJN/2Anw2aWd5a2AHB+wX7mJc1aUKgMKgXnKc6fHRjK1+DNolxAJMj9j04Kmfn1KNo8BL684L9ReS6lWsb0OwCF+TY5bRXXjf8arrdVZc6gbnvu4hDe9MTzOQkIbuS9x1fsXyy05aAyICpEKvNlPwDeqCFspkCxSdarPULZ8axJTCEvaiEwbsY7hazyHL916wiXG7zWWoCzVWbgleHMjCjAtt+xlmY1M5GJJO2UogI0epq+GvNzMzhYLbDH+zhpiHMD+EDDnZqHKBCb2DIOWdBeOKacYv0vJLg6Lnlctk4GUVtnrx1fbuF+BX5X7YuaFhw1u/MeWD5efzdhAtIaY+oe7ozMtqPGlcbIufcK4R/qO3ngEF1FZBSswCeusaGg02+hKyOxTBtRJ7gnSs9N0htBRIFMh0qPvz/FOGoCbDsGDq19RSBbnARcrXLCwTXHz3CKF3iZyyDHCB0/goYi4W/gSyLgrlQQVt19yVEgeNNRtMlzrja62onC/r+b441KqYo4WgT/CK5TL9TpR9wcPyJV6MPTFYIePjEuovm/JYz/w6a9UNzmuZ5oGDY+irYSSog5xcRgBLkukoQZG/1J5ZoDO+z/QTiGXZP17ziECo4uf+/ltZ0ZsaEssdwdAA6onloyhm4cQ6HRwTOo+rL5keobnvSZtty5zLQFGr0IWS/t2RWxq0f7OVUHp7Mvt3NWFk967dGH0Fy5r9y+11VEtMEwJkhqlnapfGN4Sis8VVDW//ZaDR/Wn/fIvKehC
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,56 +102,63 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 09:31:02PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/15/26 17:46, Lorenzo Stoakes (ARM) wrote:
-> > A swapped out large shmem folio is stored in the page cache as a single
-> > multi-index entry, which however contains the swap entry of its first page
-> > only.
-> >
-> > mincore_page() as a result incorrectly looks up this entry for every page
-> > in the folio's range and checks the swap cache for the first entry only,
-> > thus misreporting residency.
-> >
-> > This is an issue as the swap cache may contain only some of the folio's
-> > pages if it is partially swapped in.
-> >
-> > For instance, madvise(..., MADV_WILLNEED) could read in only the first page
-> > of a folio, after which mincore() reports the entire range as resident.
-> >
-> > Fix this by introducing shmem_swap_entry() and using it in mincore_page().
-> >
-> > This function looks up the entry and its order under the i_pages lock and
-> > offsets the swap entry to that of the page at the specified index.
-> >
-> > While here, de-duplicate shmem swap sub-entry lookup with
-> > shmem_swapin_folio() in shmem_swap_sub_entry().
-> >
-> > Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
-> > Reported-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-> > Closes: https://lore.kernel.org/all/20261206042154.2023282-1-hang.zhengyang1010@gmail.com/
-> > Cc: stable@vger.kernel.org
-> > Reviewed-by: Rik van Riel <riel@surriel.com>
-> > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> > ---
-> > v2:
-> > * Factored out a helper for offsetting into a large swap entry and used it in
-> >   shmem_swapin_folio(), as per Baolin.
-> > * Collected Rik's Reviewed-by, thanks.
-> >
-> > v1:
-> > https://lore.kernel.org/r/20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org
-> > ---
-> >  include/linux/shmem_fs.h |  1 +
-> >  mm/mincore.c             |  5 +++-
-> >  mm/shmem.c               | 66 ++++++++++++++++++++++++++++++++++++++++++++----
->
-> This is ... mostly shmem.
->
-> So I will take this through core.git ... once we approach the new year :)
-
-Ah OK, was wondering if it made sense to take through the VMA tree, but
-yeah... that diffstat answers the question I think :)
-
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dma-buf: missing cond_resched() in system_heap_allocate()
+  zeroing loop
 --
-Cheers, Lorenzo
+
+commit 7ffbb3b4d8d1516ef224f8a3b9bb68ccca6e9bfe
+Author: Ying Xiao <eagleshaw@google.com>
+
+dma-buf: heaps: system: zero pages after set_memory_decrypted()
+
+This commit zeros each page in system_heap_set_page_decrypted() after
+set_memory_decrypted() succeeds so confidential computing guests do not
+leave ciphertext in newly shared buffers.
+
+> diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/=
+system_heap.c
+> index c8959eadc71d1..08881bf76e748 100644
+> --- a/drivers/dma-buf/heaps/system_heap.c
+> +++ b/drivers/dma-buf/heaps/system_heap.c
+> @@ -72,11 +72,19 @@ static int system_heap_set_page_decrypted(struct page=
+ *page)
+>  	int ret;
+> =20
+>  	ret =3D set_memory_decrypted(addr, nr_pages);
+> -	if (ret)
+> +	if (ret) {
+>  		pr_warn_ratelimited("dma-buf system heap: failed to decrypt page at %p=
+\n",
+>  				    page_address(page));
+> +		return ret;
+> +	}
+> =20
+> -	return ret;
+> +	/*
+> +	 * Clearing the encryption bit does not clear DRAM, leaving ciphertext
+> +	 * from when the page was encrypted. Zero it now that it is decrypted.
+> +	 */
+> +	memset((void *)addr, 0, (size_t)nr_pages << PAGE_SHIFT);
+
+[Severity: Medium]
+Can this memset() cause scheduling latency spikes or soft lockups during
+large system_cc_shared allocations?
+
+dma_heap_ioctl_allocate() passes userspace-requested sizes directly to
+system_heap_allocate() without an upper limit, and system_heap_allocate()
+calls system_heap_set_page_decrypted() for every scatterlist entry in a
+for_each_sgtable_sg() loop without calling cond_resched().
+
+Under cooperative preemption (CONFIG_PREEMPT_NONE, or
+CONFIG_PREEMPT_VOLUNTARY on arm64 pKVM and s390 where set_memory_decrypted()
+never yields), decrypting and zeroing a multi-gigabyte buffer can trigger
+RCU stalls or soft lockups.
+
+Calling cond_resched() in the loop would avoid monopolizing the CPU.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223163412.2131=
+173-1-eagleshaw@google.com?part=3D1
 
