@@ -1,106 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1C556606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 10:47:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E5DCA606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 10:54:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgFf8JHV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i7CW6e/8
 Received: by kanga.kvack.org (Postfix)
-	id 21EDF6B00EF; Thu, 24 Dec 2026 05:47:20 -0500 (EST)
+	id 696AF6B05B2; Thu, 24 Dec 2026 05:54:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1CF336B05B0; Thu, 24 Dec 2026 05:47:20 -0500 (EST)
+	id 66E4B6B05B3; Thu, 24 Dec 2026 05:54:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0E5EB6B05B2; Thu, 24 Dec 2026 05:47:20 -0500 (EST)
+	id 5AB796B05B4; Thu, 24 Dec 2026 05:54:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E08936B00EF
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 05:47:19 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 61EB7A8787
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 10:47:19 +0000 (UTC)
-X-FDA: 85578549798.28.9D1E518
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 38EA76B05B2
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 05:54:36 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 14C31120ABF
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 10:54:35 +0000 (UTC)
+X-FDA: 85578568110.27.6BCE59E
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 7F8861C0009
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 10:47:17 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JgFf8JHV;
-	spf=pass (imf20.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf21.hostedemail.com (Postfix) with ESMTP id D6A221C0012
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 10:54:32 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="i7CW6e/8";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf21.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798109237;
-	b=jOQgZ2CYRd7sFnYZ1ryQLcJs4iGzFmPLvEUQUEwFv2GHQ9uFUb4pM7FS9HNVkwK0r0ZSBI
-	gxcB+qqjM7VJQ/eqEVmcwmeq5oLmJDRDCxm3jO/qwCjLYhIWtlZNfDSq1+dbcRXq9i5vo2
-	PWc+tCIrxOakw0XKzQ9JL7hpAfGHPf8=
+	t=1798109673;
+	b=Y5a7MjqKw4pwv0mm82rGnsHwZaaT+/i9DahgPAWsmbfm2ChIZqjddXJ5YxeQMy0ExHuhWU
+	MZXoqd+u1mVmwl8BihX+rENxAmb/WESq5VlNqLfWMohxuHPR9+BxM6unm7hLhoFnpMbwSd
+	yafTDFiXKzOpvXGckEs2D/a3HboczKI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798109237;
+	s=arc-20220608; t=1798109673;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=gXrtbq+Tlcw6QSh8DGJXHM0XJsQucfBG/+Yyhg4cmsM=;
-	b=vPAwegoWI9OgorSoz1D8tvmzrq74mmOU5zE+Ju3pYQBc5kiqhZs1T25ta7MvuCczQqkPWr
-	azGbY53ZO5rHreWb+tDpvfnJUuXs2NVOY3b+YHW0wh47NFFcbnvr6NIrRCSXK21YzsCvQQ
-	19jz9d+90qyR6o3S443+kdtO5isGMdY=
+	bh=kldUuKnRlp2j8JmdfwjqliJS/0pRdCTwMnrgT8IquIw=;
+	b=IT+3Ga4AIVWi+N15HzNmgc53mtk+uBqZ+TtS8w5eQbMBcbU7CesjDxxknSYgLwL+qsEl4W
+	b5P0HEHkrnTIkWB9u2MyCtbKpNo3qcT4oGLUa1lh62vrGvY/0A+Zpg2VDJSElW24gCriyC
+	XiqAFYj34+KRLJ28rE8ay2BFGmtbD4Y=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JgFf8JHV;
-	spf=pass (imf20.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="i7CW6e/8";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf21.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AF1E940B37
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 10:47:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 922EF1F000DA
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 10:47:16 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E497F403A2;
+	Thu, 24 Dec 2026 10:54:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D6F11F000D9;
+	Thu, 24 Dec 2026 10:54:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798109236;
-	bh=gXrtbq+Tlcw6QSh8DGJXHM0XJsQucfBG/+Yyhg4cmsM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=JgFf8JHVJ/9lYP8vW8nU79oBWcOBw+VEnX3POh2BnFgros90VzhUaGDIV41X8hYC4
-	 cbR7QOEgLflSiLkUF4RwkIwQJZQfEHNe3Iku8jz/rrJt8MHgRFEceDlrNViGSIhr7j
-	 iVNji2f4YDnZapJGJG90vfElc/LF7TkB6td8qvEjSlmPUMwWiAErnvSY0RnwAJUyme
-	 ZS4I0zNbQuBqwHIXVTLjyY4Z1bib7hn+0nfyuomxtAcHwuSMb/H0Aql7bmtKGlu1if
-	 qEmt2/WcFjrMYn8OIr8shEWGpZQQWiRxj/p3x9F8hKsoZ56VQvLx+uFMmn87J5DXMQ
-	 D+5xcf4FLLfMg==
-Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-5608e3fb864so29921421cf.3
-        for <linux-mm@kvack.org>; Thu, 24 Dec 2026 02:47:16 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEV1g/kWgIuU3XYj77qvog4824xkCzh8G9kq38jdlZnoovk+0w6pbC/NxEJKPIlTgB7pAGzOItPxQ==@kvack.org
-X-Gm-Message-State: AB4q+uEqDGJ0dRTSUXagahICbU9rzprS8inrQH9PINbClrUupMr8zOtO
-	Ubod8Mvgj5g9/4Fzmi35v6VpjCdW8QUlC46Fg+UyR4sVddL3+U7SJCtcQs0eDpdAZyl+QIxWkQB
-	WRzv/OjYmCInU/sP41oPCP/w77EA28pE=
-X-Received: by 2002:a05:620a:459e:b0:949:6e15:e1d4 with SMTP id
- af79cd13be357-9562cca570bmr1579736485a.56.1798109236017; Thu, 24 Dec 2026
- 02:47:16 -0800 (PST)
+	s=k20260515; t=1798109671;
+	bh=kldUuKnRlp2j8JmdfwjqliJS/0pRdCTwMnrgT8IquIw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=i7CW6e/8M1P0/heQrxCHmGPvs0HePsqxf9v9OHqY4wao+qrXptN9nfXEVw4OI4SrA
+	 XV6LH+qOfCwk81kv3sl6ULkZQ3mYTXw4SShMQkBXifARItJRoNpv6zK6si/9KdNzd4
+	 Yfmxb6IXyeJzHUP/bOlSFvvmLSnyblqUkAz6oXo3MpbCYE1NzH6u3nRu6roq5Vq33p
+	 OSXA5pqR7mSGq63YuQzJVu9M1OyDVzx0rKa+ebdRzIqFtbOq+yVMAbczFIbbWd5bLX
+	 xQ8h+QU6CRZC9+I4ASJFSCbxlyBEzSF2txg6+rsVe+ARVFTHxsYqaUJ33Hc7INkeF1
+	 BewWBfCrXRx1A==
+Date: Thu, 24 Dec 2026 12:54:26 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Pasha Tatashin <tatashin@kernel.org>
+Cc: akpm@linux-foundation.org, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
+	pratyush@kernel.org, baoquan.he@linux.dev
+Subject: Re: [PATCH] MAINTAINERS: remove Andrew Morton from KDUMP and KEXEC
+Message-ID: <ayz54jSAgghuJmc7@kernel.org>
+References: <20261222195745.1699770-1-tatashin@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261224034938.2193023-1-ruanjinjie@huawei.com>
-In-Reply-To: <20261224034938.2193023-1-ruanjinjie@huawei.com>
-From: Barry Song <baohua@kernel.org>
-Date: Thu, 24 Dec 2026 18:47:03 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4yrxvZm932S3pHGQ5nc+DbS_iQeDG+8e-PQMacanTFjCA@mail.gmail.com>
-X-Gm-Features: Aa3M54rGAI6eP5kNOe5wGAo63wwLumMAhxwI9cJiUcO0gW1ZeKKhGqASMxeNWpo
-Message-ID: <CAGsJ_4yrxvZm932S3pHGQ5nc+DbS_iQeDG+8e-PQMacanTFjCA@mail.gmail.com>
-Subject: Re: [PATCH -next v2] mm: let mem_cgroup_get_nr_swap_pages() accept a
- NULL memcg
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev, 
-	shakeel.butt@linux.dev, muchun.song@linux.dev, harry@kernel.org, 
-	akpm@linux-foundation.org, kasong@tencent.com, qi.zheng@linux.dev, 
-	axelrasmussen@google.com, baoquan.he@linux.dev, baolin.wang@linux.alibaba.com, 
-	cgroups@vger.kernel.org, linux-mm@kvack.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 7F8861C0009
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222195745.1699770-1-tatashin@kernel.org>
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: 5hw7gkuzrprguoiug8qyfmj4qjnn5sw1
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: D6A221C0012
+X-Stat-Signature: yb9s396bjo1iwqczsor1g7jiim378e98
+X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798109237-868466
-X-HE-Meta: U2FsdGVkX1/0Q62XItxg0R2Z7iqh7z3E7AGkrnFq0MzoNxeNPCe8H7Iimnz1oVBkbxaC3TOuAlBdIXVM99Na/dQjaAKVEoTF2V0MYKn/6675gLpUw+2HEzU26AD+izhy0J5Sa6aRNTbCMTmf9f48y1P6fNdZS2SBRMlQAihGkTy4BT5G3D9NTAkez+A2bUz8SYFlUJXkqO+2yI0oqq+Sek6NTVqjLIhJfnIhR4pC2LNbxMUP/7yxo6MYzr6zP0CEJf1tJ0ssD2FgO7w0cNtV8B1oMulHAHn9mOXV/p2MUOqsLgH4Qy7WNTKsVntKTVbMMMVhfoAIPt6yge55xr8/LBzQ81M6Ka1IWABj4werHufXtAex1EWynXPXL4VeZt5ep6Iyfr43WquQjac5sJTpaekOsC6jeFJ+EJdAr80bVc5r5mRR9k+U7eDNNN4Paf15WTmtG1hDxev7xGkJAWAmlgmb71pkMBL8C/9MknciBjX6rzmtF7+V/ONjy6NFUvrzV1AU8eKvlVZ8mSltQJ1P/88yQbAjBLWGjqBuIKAuGhsGuzoZRCCT6Srfs7FM4nC1GxCNP+H3eTs8WnzKJTEYCr4xcF5wGkWKs7rHSZVNW9QH+0bpYhUKVegBJ6pscNxopMIM1W/NG19elw7IT+P9THUCEEzvCCn+96Lz4R9xry4lv9lhvbyGD1DyfVBXPkyOSq/PuCmE8jPJL7gpEWOqczh9bV16MG2cTPxoteoDjutb3F7kGEy1k1IUoW8yalsSes1HnkInzU1JP4+x9u7FCUHA05RCa1R76DRwFZ15RY8OtAhTtiGv8cLe/rNmFv/f2TrXTGeCWn2HkX5sxSe5LwkfMjZbfqE9dvvytYCnS3qSs88z8HNPpyvYV8kTNNpR3TT0BWa3EbZtiKiroPH8j6V58zbSD4i6cFp4clAPddNAfh3+VyJ+ansWL70f/kHjdZeyVCbosb9aYepxe+1
- PUZMsz/0
- 1ZBzAJ2sQFA11OLvve2CFdl2+fQrBGtbF3JYMJiExYkoy7ieV5gDbK1w5/vPRA3U//on1EKnIO4UE4icb2rTrCe8fNBV1HjV9IO9LIPPCoR8hdsJzsFo34/MAbEYF0MuNCGteYVJDz+qYJjFJagGsnCsXczlZRzzPYjOiWe44IuYKhM5PV3JxUKiC6kKUPalgJyrb/O6joN96iPDaQvdmzmCWBJH89M6SIru35sfFbIj0/b2Jy9sefV0/csb7U4ZYSCBQA9Cyo4qboBE9GbR1CbREan2+9goB36XMeNQhPLB4OTqk+1w2o0K7V9kGy0TktfrelcvKoK6KqHgVKX3Vuz70PbsWLaT6x+DI24YIsJ9eoOBBoiXLDVw/KHkIAGiqWIMEhjgx4g18DlGHws/3BMYuCFgadLWfrXXLEOr0FIHX5O84/G+cKxnD9EbrBEWx/H3lngAkp4JXXrAjlX9M/dWflE/tc6HjYq6+aYUJDqz9f4+9NewwC5OxusWjrPOrF96t1qLl+aYRLNMEWL1Aa0PqsCGqKNPTap7iGfNDZgfE2Bx0vvdC9vQ2BllQmaXNq5FgS02XYNFz1K5gkDkHdO4Rnla9wGRj4bJR
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798109672-116469
+X-HE-Meta: U2FsdGVkX1+0t3mz6trJprVbEwbtkPqc3qovldmz6Zvvd/G8/xTPsDj65VYE3rKdbn8FRkRc3WdaEm/aXZdNp9BQe1aupqbWrfF3ww8tqhTDcBdIyr3Qr65k8UpQQQ5GUoLoGRh5M13ZgXuOsOB6x6mxCjALHNrcnewiMC06djYHf5uSAvCoaZiFnc3I+w9D8B+DNSaGRbWxgldXdML1NZmlWy3K+ucWwD/Qi7iigblp8KOjUurQ2ANZIs3xmIZIY1II0HVYQE/ye988Dl2ORDOPFbntx0AVPgz/UGoJMeqrP6ojcJjTr8ldveAOY2XFRshvjS9ZGB2a4DjqIZIIM75oAWMPHxdZ12h5I/968EfW5EToZqfkpg4+ayzqbz/c9Xs285fY8YH9vmu9UaLHFSzI6eACkxwyu/NWbJVLRd7IGv79kyn3ZAXrRR0SFPSFZgTwyPppK0C1fS1ZYkm50MDMhza0ZPCzszB3l+eSEXDA/L1+ejnIYE32lZixkwiAyh2/eGT1bvEd3OKO+z9kRLbDbsiTkxkvAY2qxTV6JfYfbhcde27YAsmOQTfbj3QE6wCXmAOosi/RquqR4hSsaEX1rQjnZF9MXFwTokkeb7239QZx1uDcDJj+EhtVpEctPalcS6NJz18eS2XySNgshgFoxlETlyOF6HkdnKXMx71mW/uWWVKTSqsMTw5KuCPL4EBfS6Bg/fbap037jf2EbMaOjc2D11BjBbu57wxVbX5MaV4YEIBtT5w2XpPktgng/Sz3etC5Cio98QTi33fvnyZWxOx+nnF7qPti0NeJCACCnH7pSeKrdLIUWPZGBGe1Bwetqcod8G9KkujnB+DH11WCddjWUpTFQlDOk812N6q3ldZMZY0xfObpzEdbxgH/xdsF3d6YPpIBF4tlYaeOGQQOZcI5MzA+3lSR7a4azM5V8bJKmJb2pRqQ/Fa+syhOgFIuU752s05qaDnY/+O
+ NxlyEdhM
+ WuZwxbq2F5dHzpqYlOl/XEsjqD8zZVt0ADNruP7DAwsaryB63kEzY5yJh89tiN5avqusEp3Pdy122/DauYYBsfBdixgu//VJiQf980c9LfaEs4fDg8r5211D/BrK8WMQZHCG0lnR7zS6rh8eVthE0/9yRCZqNRD1oBqf52Ca+73wgYWF0gqJFKPMfBAm6zvgvyGN4Gy4KqhxYMuIc4ku/6CG6S97kTBS2Qck10i//ZP2sfMZKrdga7fyzdH9z1H1DA3bLKh6GYVyNKVEWYXlnT20VvdkWekb+31JJG3z+l2VaRX5rFiNEXaFlDvM9WNPA98ZJVDI1SS9vQkKfnV6IlWBzX+dAgf5FdFhnPljn20i+E00cbXvtk7WK5Ga3Y5meCvcalAgWo9Z+ZKMvKiG6SOHsWa9HyYC6tgKoh7hAsEJ5zFBTDc+Sv1y+y7BpKJ+yd+5npWkvfKUTOI9nHvk5omRKx+F5UIY4SuND2Ky12NDSi6pwwuSx8aEYTQKKLZe/xcgnbsj64+QIsGnFzltQoXplqGrSsTsWH9+6xFrKwErsfW3Ltt65IoBpOA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,21 +95,50 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 24, 2026 at 11:49=E2=80=AFAM Jinjie Ruan <ruanjinjie@huawei.com=
-> wrote:
->
-> can_reclaim_anon_pages() duplicates the swap-space check for memcg and
-> global reclaim, branching on whether the memcg pointer is NULL only to
-> pick between mem_cgroup_get_nr_swap_pages() and get_nr_swap_pages().
->
-> Make mem_cgroup_get_nr_swap_pages() return the global swap space when
-> passed a NULL memcg, and drop the branch. Callers like get_swappiness()
-> and workingset_refault() already pass a memcg that may be NULL when
-> memcg accounting is disabled, so this also makes that contract explicit.
->
-> Suggested-by: Barry Song <baohua@kernel.org>
-> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> ---
+On Tue, Dec 22, 2026 at 02:57:45PM -0500, Pasha Tatashin wrote:
+> Kexec and kdump changes have been going through the dedicated liveupdate
+> tree (git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git)
+> for several cycles now.
+> 
+> Remove Andrew Morton from the KDUMP and KEXEC MAINTAINERS entries to
+> conclude the handover. Thanks to Andrew for maintaining kexec and kdump
+> and helping with the transition.
+> 
+> Acked-by: Andrew Morton <akpm@linux-foundation.org>
+> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 
-Reviewed-by: Barry Song <baohua@kernel.org>
+I'm picking it up for the next cycle, the plan is to send it to Linus in
+the first -fixes pull request :)
+
+> ---
+>  MAINTAINERS | 2 --
+>  1 file changed, 2 deletions(-)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index bbd8d7748bd7..bec10df2bb02 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -14423,7 +14423,6 @@ F:	lib/Kconfig.kcsan
+>  F:	scripts/Makefile.kcsan
+>  
+>  KDUMP
+> -M:	Andrew Morton <akpm@linux-foundation.org>
+>  M:	Baoquan He <baoquan.he@linux.dev>
+>  M:	Mike Rapoport <rppt@kernel.org>
+>  M:	Pasha Tatashin <tatashin@kernel.org>
+> @@ -14772,7 +14771,6 @@ F:	include/linux/kernfs.h
+>  F:	tools/testing/selftests/filesystems/kernfs_test.c
+>  
+>  KEXEC
+> -M:	Andrew Morton <akpm@linux-foundation.org>
+>  M:	Baoquan He <baoquan.he@linux.dev>
+>  M:	Mike Rapoport <rppt@kernel.org>
+>  M:	Pasha Tatashin <tatashin@kernel.org>
+> -- 
+> 2.98.0.rc2.307.g244b56dba8-goog
+> 
+
+-- 
+Sincerely yours,
+Mike.
 
