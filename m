@@ -1,101 +1,149 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 08546606A31F
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 18:09:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E0D18606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 18:15:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cRsYTHb/
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LkAC6fi5
 Received: by kanga.kvack.org (Postfix)
-	id D68B76B00EF; Thu, 24 Dec 2026 13:09:13 -0500 (EST)
+	id EFC676B05B2; Thu, 24 Dec 2026 13:15:10 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D18F36B05B0; Thu, 24 Dec 2026 13:09:13 -0500 (EST)
+	id EADB86B05B3; Thu, 24 Dec 2026 13:15:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C08F06B05B2; Thu, 24 Dec 2026 13:09:13 -0500 (EST)
+	id D9BC76B05B4; Thu, 24 Dec 2026 13:15:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 8D6C66B00EF
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 13:09:13 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id E5839140C84
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 18:09:12 +0000 (UTC)
-X-FDA: 85579663344.24.6EC6ED6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	by imf30.hostedemail.com (Postfix) with ESMTP id C4EDF8000E
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 18:09:09 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b="cRsYTHb/";
-	dmarc=pass (policy=none) header.from=intel.com;
-	spf=pass (imf30.hostedemail.com: domain of lkp@intel.com designates 192.198.163.7 as permitted sender) smtp.mailfrom=lkp@intel.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798135751;
-	b=6/9q90umbE0c8sUEMTfSRRP0WTrmMS34G2UO07RGCbcW+WuYutxFwIY25qFaVIb466RXjT
-	r/Y8/rbUI1qbpGb6pPIq1VoVMl/GLbroLo4fgETQXjhOig6cNGY8p9JUmChTJB7B4RecPK
-	jVPlUCsmNowghPMdl8rLDoSmpjs430E=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798135751;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id B2B216B05B2
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 13:15:10 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 2C0E7120B52
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 18:15:10 +0000 (UTC)
+X-FDA: 85579678380.15.136F752
+Received: from mail-vs1-f41.google.com (mail-vs1-f41.google.com [209.85.217.41])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 3537E180019
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 18:15:07 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=LkAC6fi5;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf16.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.217.41 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1798136108;
+	b=EUnaPhfs6Vaotq8XUjxRmGjlM3t1Mr1x5jgDd81Hvor8zxaIBbMf+y3+pik/b98V1hFCaG
+	/hpK3mrXwAwyojPc3OB/Df2gpNs+0n9r+VPVrJNYKbMC4O5sU0x9gQzybwj6LpKfZGi/6d
+	oCfpnIyDHctdPFzMwAfYN0hW8NGgC3M=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1798136108;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references:dkim-signature;
-	bh=6nLvx8iMDsHo6AFwQi9YYOan8n8m03xCZy6e1soR34U=;
-	b=mv5GXyE3Ii28JRvA2/eW7J/4hc35drPCukhd+wXJKCaYmERde+s4MMwj7bK37QH/PbAcsL
-	QW4YX94KWLAEfOFIyizsKmP+h9GwotVJdRB03NfQZtYpZyk/9/gu5ngsdd9dFHkKvDfPE/
-	JWuJ2FGqBmOl2pSWH39Apdw+CRRVFeI=
-ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b="cRsYTHb/";
-	dmarc=pass (policy=none) header.from=intel.com;
-	spf=pass (imf30.hostedemail.com: domain of lkp@intel.com designates 192.198.163.7 as permitted sender) smtp.mailfrom=lkp@intel.com
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=CxSy/r+uVMGmASsjKE0PW69zCgr3QLdy1OAM9979zrE=;
+	b=ZptYU+h7PlAh5f8H32ft/12vnsHoDljunaDJR/4jYhM/7ZJ0HCgefMnBuB9DYGPlRB/1vv
+	85dT0vdO7sLl8liXR/rhfQfe3toe7Ak4u+mJLHXZBCZSot4Kz340ffnQ9Jofk+Vuj1kJkp
+	ra0DB3KPg3dPA/MojGwUxu3HNRZRPCc=
+ARC-Authentication-Results: i=2;
+	imf16.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=LkAC6fi5;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf16.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.217.41 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-7dd8fd40c89so862518137.2
+        for <linux-mm@kvack.org>; Thu, 24 Dec 2026 10:15:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798136107; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YooW09GykpJMMTqteXiwPp6mhl55vfxPcr1v0yIH6zA2+GBqrksmf71M18fxyQ3asF
+         PRFZ/eT+e4nM2v4Ymsy830Q88n7LiOOoSjwIeXmrhX5CKrMxvx0DdiDOy0sOk931tVeJ
+         W62iAcjkW6xAUrTHLfz72BWlybAScQpIHcbsTn4iOCd3JyvCqzAvHU8aOOFlJaaku3Up
+         OxfpcESr9tfuspwzPZPLWczN/sN5rreAVVe0ZrYtePARPKHyBbfcXO/l6RfwzB3fdMJz
+         xhcDuYR6lX51onfhbGUttmrN1+JXKI+dwObjWKBCSrU6LCbkf2lMdFIVuQIWbT/rEp2x
+         sAaQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=CxSy/r+uVMGmASsjKE0PW69zCgr3QLdy1OAM9979zrE=;
+        fh=TRXefvzwNJq2xK4dR9vnsMYtwgt+5EpY3MbZb0erH7s=;
+        b=ITR79wTf1JOnQmNih6gqKYJ8A7YumGyJov/9CByxEqxejLqa2EFLdD9W6hOclH6PUT
+         djefRbSBvNY4HWqwy+2w63CQSgyPbIFizcD9pffsmk2zlrGmwlNOu8YS2tvME0kalvQx
+         CkZ692thoy0g1RZ5OxpPoIOC4LgmFSE7RBMsePtazWAcmPiu3rButZHxer49ZLw/AX0u
+         anlEO9Sj+nbNTl0D2wJc6CKCHpuwn8fyzdWf5bECkxxvKgUcva+8G3RTB2wG0W5tqPN9
+         P5TGOeWTTXgvX9HWZeuOEb0xBEFPEld4B980Aj0NEpRhFSO/I1o2A8Rs79/bBoEqfW7J
+         jFTw==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798135750; x=1829671750;
-  h=date:from:to:cc:subject:message-id;
-  bh=6nLvx8iMDsHo6AFwQi9YYOan8n8m03xCZy6e1soR34U=;
-  b=cRsYTHb/wUUPKHvfm7sVCuG/xRqLCUs37sX7FblW/dVbZPmtnGONCKD+
-   dgeUikvznCNaRNvYCB0nbsf9zlbnwF84J0IaVxJkbxhrzQCI0ldTI1jBr
-   VP7ADcu9lUmuNahFOgs9xsocO+yPJZLfJXguJKUROlMYtykrMCJ3J2FCx
-   B5EDeEGlOIcCCfAIafBycbdg+kVZDyi8NwtCsUm9R7ebf++aGj45cgIRk
-   e7viTr+1yuFQJsytLJ2277ca2whugdm0RAOfmI0uFyDXFbFN5NPQSSFzT
-   GyxfEefmZikhvr2SuNOpPtMAXL4HQpCe/k8aV6AXr3/ZeHURJFovJGncy
-   Q==;
-X-CSE-ConnectionGUID: Ziw3yJ/hQJuAdBXtb7wAbQ==
-X-CSE-MsgGUID: MB8Ks5kFS1uYbLMnGFSLJA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7106910"
-X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="7106910"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 10:09:08 -0800
-X-CSE-ConnectionGUID: YjcNeM2/RvyNhaDesvAkXQ==
-X-CSE-MsgGUID: 9CgozvWgRvGKJPok2Lh88A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="19747741"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa007.jf.intel.com with ESMTP; 24 Dec 2026 10:09:06 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgnFQ-000000001vL-0wr7;
-	Thu, 24 Dec 2026 18:09:04 +0000
-Date: Thu, 24 Dec 2026 19:08:55 +0100
-From: kernel test robot <lkp@intel.com>
-To: Sasha Levin <sashal@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Andrew Morton <akpm@linux-foundation.org>,
- Linux Memory Management List <linux-mm@kvack.org>
-Subject: gen_lineinfo: error: no known absolute relocation type for
- ELF machine 94; refusing to emit line info from unrelocated DWARF
-Message-ID: <20261224190129.pw4If1QJ-lkp@intel.com>
-User-Agent: s-nail v14.9.25
-X-Rspamd-Queue-Id: C4EDF8000E
-X-Stat-Signature: q6dkakd6jfj3tzgutktwktipgwgsxp9k
+        d=gmail.com; s=20260707; t=1798136107; x=1798740907; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CxSy/r+uVMGmASsjKE0PW69zCgr3QLdy1OAM9979zrE=;
+        b=LkAC6fi5voRkpI8+Ha+jfTeBG+FRFtMDgvIX4NeFa01HctyWzJ0tYWlBNuI4SGkkbg
+         87tZ8BDi3ziu0UWfrVqbiPS7noB+PPaVx6q+Y7ZtnTz40bBnLrL9k4Z/jDfLdDfBO7m3
+         sQvPBuPDdNve4efN8Qayah7v8tjZImdg+EUkVMDHbAtfXn9vZ3+ZpB2lsFL+DeTYM8kM
+         y3mAWKq6KJzIOtb9Cc1YcjjfWsFHCx+MSrLEH/xyl3Mac9ZLbojIbyv+fbvLvCIb+2xy
+         BLEB0sehqNbaXniC49Dd3M7QtDalePyuj4PobG504HqXAOhl7WXSwodhEQA26XDKIxVW
+         ntNQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798136107; x=1798740907;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CxSy/r+uVMGmASsjKE0PW69zCgr3QLdy1OAM9979zrE=;
+        b=KW4pG5agMLCR8IB6JuNYDfvxbQjyseckp3yX+Ukxh1A6XD2hakemNfM0e8Z5oItqb0
+         rxC5dgxY18gK7SDtKNZhs9hG+6CjbAHSyUCY3xQ2CGQLJ7VdouYnMoog3s0mVT/HvK9F
+         7T7vmhi6wY20k8zBpb81WMNd3x8LvTxqtjeg3ZOJG82m/uOZKlsHkXAaPdQMP6f18e7F
+         XaMprU0scOS/7MwIPLggUvk/SKC9li21q49SV/oO8Pyyv4EfOuyaNxoG4JMxFyV7molq
+         r8Zqdg1XaSUWW2jzPV8aSShKl34P2Jsr0k29UqQ54z1akiU66Y3IyFqQQKChJifb/oHC
+         iqIQ==
+X-Forwarded-Encrypted: i=1; AL+hErHKbVWwNNxj1eUL0XRdPhemNYTVt3Wwgo2WRWhRp2FQGyu4ArbDlewVklRPVSsie8jWOTvSyDRjjA==@kvack.org
+X-Gm-Message-State: AB4q+uHhY1yL64YZ1Y9A0GuwzDcmr4GDtb6qZrc69NbXHpEn8o6xnuXD
+	h783ppr/w0PjcU+PcEIA7iFIBzjgqzNzZFCdK5F+8HaanOWC8IhmAKl25gtruue/3Gd7bFL8pVq
+	RT2WSlijmtjOgFpuHHRpBNchgOKfVIfA=
+X-Gm-Gg: AZFdTZf+8vCEd8wUeEKaguicSFaoc8mMnd81cgbqtdCoabPz7qwJDjrde1Br0xt5yax
+	QIJf8Mxua1uaCwn5I1e9+lQ+btC6qq/Fcg5nKIt2ALiWTyJ9MNt5DvCL0pliNCjtugOUE4hW92D
+	lu44WkWw9h08T11D2q7gZwg8ILKmhLNLTpyxOCakkox+Pc2wJeJShCLMSj0H8Gp1COEeoU3s/Rh
+	UELF6HdnBsgre96BL+zEFWXJ4m3w7gkFjNXm5hUk0kPIBVyC0f2z9yPVz+wkRwGAVRdXFlbnIfY
+	QplWAkdfTsM8P7hTwY6PZuHiWR7p7KLdteXFWkfW2jUd5UlTtA3jZPNIiHHq2+LWzyj8QZdqhJz
+	4myDPPL6Tfy3mOHywWA/j2keMEWwfNSAjT+20miPzv99IZ7ighv2apU6P5ZvLy4OPG7iKrCBzcn
+	k8vDPN/xwY/yfroycwqMr8ZE7OiFyUdCrMEj1+
+X-Received: by 2002:a05:6102:14a8:b0:7db:1584:4987 with SMTP id
+ ada2fe7eead31-7ddbffd8a49mr2832091137.8.1798136107187; Thu, 24 Dec 2026
+ 10:15:07 -0800 (PST)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+References: <20261217141511.3973653-1-usama.arif@linux.dev>
+ <CAO9r8zOE0BgzA049Rq+QQibvxmyrhaRPqbd6U+1Ae4W2hH-uHw@mail.gmail.com>
+ <e897bb93-3cdd-44a3-b4b5-a9be122b47e0@linux.dev> <CAO9r8zMa_GvsSAN=3_4RNt_FAnDLAbmYiAEkmf-Z2FnNj-XwCQ@mail.gmail.com>
+ <e5cf78c9-35df-431a-82e4-bc06340d153e@linux.dev> <CAO9r8zP6ibRdzndW5HFm+i48Jekskh8rcQ1aDMG+J9bqQXTNRw@mail.gmail.com>
+ <347652fc-1c80-46a3-b9b3-06e98a2bd865@linux.dev> <CAMgjq7CBsA5U7tvnpNHwa+FAjiDTQY7mtuigACsgdKW9wPzoag@mail.gmail.com>
+ <CAKEwX=PhUvwHYv0_Zhy5GWoSgPmKK7cHgTGbYsvHKQFV6NGw7Q@mail.gmail.com> <376a6105-9d36-4041-81fb-649b1951e5b0@linux.dev>
+In-Reply-To: <376a6105-9d36-4041-81fb-649b1951e5b0@linux.dev>
+From: Kairui Song <ryncsn@gmail.com>
+Date: Fri, 25 Dec 2026 02:14:30 +0800
+X-Gm-Features: Aa3M54oO3YuF-CYum-KPBzgSqx2kEtCHmOgQoHwPNQYU_kZDc5E-klCQxhos0RM
+Message-ID: <CAMgjq7AV3vHhZ=uJU8EVf2839q1KvU41UY71poidm_De=01wWg@mail.gmail.com>
+Subject: Re: [PATCH v3] mm, swap: prefer nonfull clusters when zswap is enabled
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Nhat Pham <nphamcs@gmail.com>, Yosry Ahmed <yosry@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, chrisl@kernel.org, shikemeng@huaweicloud.com, 
+	baoquan.he@linux.dev, baohua@kernel.org, youngjun.park@lge.com, alex@ghiti.fr, 
+	hannes@cmpxchg.org, chengming.zhou@linux.dev, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1798135749-441871
-X-HE-Meta: U2FsdGVkX1+9n8aFfTwgdK6cdiRVfyCWEVmYWKnx+V3MGGW0nAPB7tNtuQ69OCEQhWqlllePyqh0t/te+W9mBk/r+A/FJNQjjlnb2mi5sZ1GHAs9HFSjFjGr9Q2BBTIaRzMhUKyV/uXQvomMJxfqBgBmrc+ny4JyK7Xtxl+GLVd1meFwudEspiCb82afvefYpYfAzrRhgvnxsQhmKRgvqDdn/b5qT4bUvAYvIq7eXVNJNpOdnjQkRuDaWDUPIQtka6hIuSg11qu43M9b/h89DMEqRvfdkWEIWHt5DY84jr6cP/UL7WZNGLtD11c2JrCs5qSM/1DqoOWYVxCskhjn6gad1v7nxehJpHbZQDnbjG4YXlYhg6sEQwQcEnb3DQjObDY+ZkVMur8zDQnNLig+5YYppVtQnoC7CFWiBtnkmZLVlU0UvR9ABRTnp0nSLW6qy09K7kKYmoQeaspU/1XsrQ4d0y8oWVfGobY6Em73nalkqC2ZVp4jNP6B1IALMMd5ft/aBlOVJuVCu2Dd9MpqqWDaeoQzvVEUIP0hfdQvDI5NWITFyGCI12TKthxr8tZ+tml0NL8h7vFcnTClqbzGd5vCmsgfMbRufRVVZouafLMqwMLFeUVweFzaJx1WKswoPi/R2mXsf62ih38NDeqfidhLQJ3S8Pj5K1SmzR6XjoqxU1ss8v0lW8A5ITLRyj1Jbb2YyktPgVftG1OBqSwW6HACJsgtRmXWXo12Eeb8Go75//xMUPGbtyMo67MRsod+enx4w26d2uw911+bgv94DpVvb/Hp7tuWk0wQ2ImhFs3zjjHiASjukNlzmmzbyVuH+DDke2flpABaWh+l4ff3EYATtk3JG8zF0kOwSJ6HR53i4HVcM26MqGuynUliXoIWoc3YjJKHUObtlY5UhcX4JCXs8eOwy9SeOBH1WTm4zYlEkLVFFUhlrTnKrLzEcU3xEnfQNEFHe2Rm6xQx8jL
- BXlW2uaC
- f0q3K50ezCOvVrqxArOfNnW7ecjckQ9lguCTUVl125yE/YQL9iZV99sgDKRQu2imZcnuQ+30MQ3mBU7G6dWcujvTlX7IG8OQWEYdoHiVfWtf2add4ZkfCS87mET/UGrYP4tCXdeh6EdzGY7SN9kMire/+59MF4c3JbGvABUboMD6Sy9/YBLIdufW2LuJgtmFqFbMs34r7Nb2imX7A4Zx1UqaVWDrm3el5m0iYsBO9jxQudgithYLMfsrS/IPIuaWcftPwmM4t9clVsMgtprU2EqfFIkZ/bexQ7iH3mz3QhIrauGEOnbORknbE2fASK3jXKdFVzaiQvd52bQWZwIvoiJgJO/YDykH215Tslyl4JdwDDI8HQASK4N8MaLqYRbiqFLnvrxVJG+kJGUEjCyxllmxFp+Isx3olR+9Hp4t+fScg6ZQyj4rEqOqmWHNY3QqBfIh9+v7YZHG1fCyjyJ0wvocFBru0wI8sCsuqSlW3qHsKgjiBOFzdDKiqntls7UnE92zvVP8b855XXeG60VhQbCv6C8atYe/aZWpXFzf/V+20IeA=
+X-Rspamd-Queue-Id: 3537E180019
+X-Rspamd-Server: rspam03
+X-Stat-Signature: 66ydeoh56iezodcwqcttutcx83u1zc34
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1798136107-491693
+X-HE-Meta: U2FsdGVkX19qzKalB3atm3f/OycOXAO7TnA2jAB7am+GGyNWlhTCiaq31vKzkD21nnZ+TP/dECoyoYU8hDb/+5un1ImblUhGeKZHkv4clGCE3DBjt2iGmn5AFiZICxt6D0Ct2/Z74dNOQ/ymebmhGHP3KdRYPfdY+uxAbTQ8OH4oxAxUR8AOidukY0lXxJ46YOzFSkMhKI3UsrY2rrxb/0C0TwX1pSjUTjcv3IqS5e2QCgQchsqNi02PlmW1mFG07vVPDAi6mqhg3yVgrFKj+NUGGYDa5UwunXjCXF7fYFiQoQBB14CUWzdPxfu44cx3/QUcN1JcMEDrDxoJRQIWRdXfgo0i73VEakM1icuB95EG1XHcM+f7ChGZSA1Qq08n/Rl1JJB06RXEZ1TQk4+PxlBfnq0XEvXA/73PxKg1u09k06dv5XBs+pfhgWv0Ho/jfEyMVH+iEqV10l1EeRCUDZC4i83dupdrjbkp6MjXYcINhUDQ02tItAgqZYU7KPqdekWajc2YM+KMQtQGBUPQENBhcHOJof3kPOwkfK3ugYSOJDWg45EBx6RNoD5M+XF9rucI5aWHmvL6zvZS2vasrDSAZVwI8HhBDAu1iJx7S6hpdL9Jugek0PxWxQJAij4VzK+nDMDlA6VKdZgUx+F9chc0c2a9tZ9euwkkjfjuY2bIewU+hxy/YSFgdhSQ4NFHkeZV05ljq5usmzPtHuUFqhGyPjRkLTlr2xHQbUNkC0W7qcno9RvW7D7UN0Io2m/8UXR7NP1ozPAGRFbYcJwoimGE+c5XqkfMXUy5RjJDKb2Zi+HbzszESzOQveph82LPS0fgr1ljuSF5c9iJyzRQQoflMJpg6Otxds9msqiGA21d9v+WYGyGiBA3f9byGBX/3CAP2JcD1H2FplqVcQiNaVRWIjuEkVjU7Qo9QNsXYs6C55BvQGwrA0aaVELZxU/R4+U/6n8T3oSoT0mZqfj
+ Eod4D30w
+ 77WxFHGtnVo5IYywqfnG9y76bv9cPXIvdNyP2nAiWTGrvqmCOg4qrFDSZHB7HJXXsClOQjAwirJrjm35R/u7kJg0Uz+oJgDdErNrD+cAQEAdhSFK0lbDllMpfMgVV7/lMKwJbthQkkI2SVEgKIiOrrPo7vRmbEW+TWcVEPvcuRgK/14hzL+8ACVEzJ+B0G+/+6q1ZSn8TRJjbbC/8RASCh1Nu8JniBUsb4+Fk00L6LGLkCEhy0cauqVOJ8OOwULgT9KFdTg3O8IObp51nYGSIMOF7EnzEzI73TjmY7bgF31AovCsXD9xHJG/SDCTLIvQD4MEk9ctcutPd048S5Hg9AfYcTk/tDbwEgGSY46hx81V0h5O+DBdYLcyGnw/q0u8jRKM16LoGTmpBuGIDC3RKAAb98fUo761RDevfxFuQWfYFbtoAJvPLb41xUp6jMcKRrSUKxuXj/3zMoL8GOy9OODOEBKRtLPA9DAEknEaSHpl430mgcPC8g6n4BPKSVaNVp8tYgLxDnSFR733e0a1sjb8yUmrkz2mHtNFh3BJWVG2ceJM8AqOjlwofn9HHOYlM16SZnJxu6vruhVWIr/d+9nF8NSNX+Z3q0EBThy6CTDNVmKySl5IibXRO8g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,28 +151,44 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   19ccdec18fd37b0d8444f1eccf231f2e344450a2
-commit: 407872437c31fa810fabc1257f0863383ccb41dc kallsyms: extend lineinfo to loadable modules
-date:   2 weeks ago
-config: xtensa-randconfig-r2305-20261222 (https://download.01.org/0day-ci/archive/20261224/20261224190129.pw4If1QJ-lkp@intel.com/config)
-compiler: xtensa-linux-gcc (GCC) 8.5.0
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224190129.pw4If1QJ-lkp@intel.com/reproduce)
+On Wed, Dec 23, 2026 at 8:24=E2=80=AFPM Usama Arif <usama.arif@linux.dev> w=
+rote:
+>
+> On 23/12/2026 00:28, Nhat Pham wrote:
+> > Just to be clear, before swap table rework, it's *always bad*, i.e
+> > either way we're paying the full metadata cost, which is statically
+> > allocated.
+> >
+> > After the swap table rework, we get to be smart with the allocation str=
+ategy :)
+> >
+>
+> yes!
+>
+> >>
+> >> Hmm so if we shrink the metadata down to ~1 byte per slot then we are
+> >> also good? I have a series for that (discussed about that many
+> >> times... plus the recent objcg_map) but considering the load of
+> >> ongoing works in swap I deferred that swap table shrinking series on
+> >> propose to avoid more conflict, and pushed on other parts first.
+> >
+> > Always good to reduce metadata overhead (to save it for something else
+> > *hint hint*).
+> >
+> >>
+> >> But anyway, having a smarter swap_prefer_free_cluster looks good to me
+> >> at the moment, we can always simplify it later.
+> >
+> > But yeah I agree. I think this patch is small, works out of the box,
+> > and is backportable. This will unblock real deployments.
+> >
+> > Let's just land this now? :)
+>
+> Thanks! I will send v4 with Yosrys' guard(rcu) recommendation in the new
+> year and hopefully that will be good!
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 407872437c31 ("kallsyms: extend lineinfo to loadable modules")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261224190129.pw4If1QJ-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> gen_lineinfo: error: no known absolute relocation type for ELF machine 94; refusing to emit line info from unrelocated DWARF
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Sounds good to me too :-), I'm trying to lay low on emails a bit while
+most folks are in holiday mode. See you on v4, I'll check that out,
+and happy holidays!
 
