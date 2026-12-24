@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BCF41606A33D
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 22:29:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6570D606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 22:29:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e38VXRr/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CVqko0Ye
 Received: by kanga.kvack.org (Postfix)
-	id 63C406B00EF; Thu, 24 Dec 2026 17:29:45 -0500 (EST)
+	id 37E386B05B0; Thu, 24 Dec 2026 17:29:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5ED2C6B05B0; Thu, 24 Dec 2026 17:29:45 -0500 (EST)
+	id 354D46B05B2; Thu, 24 Dec 2026 17:29:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 503146B05B2; Thu, 24 Dec 2026 17:29:45 -0500 (EST)
+	id 1F5CD6B05B3; Thu, 24 Dec 2026 17:29:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 2D3786B00EF
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id CDB5E6B05B0
 	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 17:29:45 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 8388AA0CC8
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id D5F58140CD2
 	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 22:29:44 +0000 (UTC)
-X-FDA: 85580319888.29.C6705D8
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 0466B40004
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 22:29:42 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="e38VXRr/";
+X-FDA: 85580319888.03.06D10AB
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 475374000F
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 22:29:43 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CVqko0Ye;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org
+	spf=pass (imf12.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
 	t=1798151383;
-	b=NulUwSRg5jTK8z3Po91Z6vyvj1nsn/qSg9lOgLz2pO9WuhsjvNqHxS56G+o4KNQdLYj/ER
-	JoZl9rOdzfM7oEJw0a3pZwmyyrAM6HzQbhJi7pRBYX8aWjSdGrr5SdQaLN42WY8Th3dgHG
-	opQYyssZCudea2pHJC9X9r/exjfLz+E=
+	b=CFbKH2I9Idd0mIoXUiuSvWlZrsK1HZbOXx860BBD8qso6EawGrlpi02cQ1u5jh9QhQS/Bm
+	TegJ1Bjq4Bc7drjbsZUi4R8REvJqgfUy97UfvKyXmUABptbPYqf/elxu2Q6Y0i+tPunN8G
+	1iUxuLStr/Vn7v4AThp1kfgixuEWFqs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1798151383;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=5JMGGEcM5aDgDdgOq3kq+eGnKn6sHcsZqo2jgZZiCiw=;
-	b=RxGhrZj+ZtgP4p2nf6Yb62JeNdZXyl+SxOxSb+Hm+3Eywuya/n5/oJntxE8XO4DCYC1kFI
-	Hc29loqH6TcwBuqNQJJJ/AMhalqFkASYWDwM80KQlZOeNuoXzO+IN9/yjkTJnRGVI6YJUB
-	71Js2Qz1fgRF1dfBHR40ONePUyLAmIE=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=w/i/9A2irz54QTpH8zGLFSyYZ7qlUz4dvzCI/zMdDoI=;
+	b=5RUGUbrgjLktLQIzZcxY5LOg5lZM7on4fiL2gCQWkDR8vhDsH9xwySQiwLlNg7ephIxgS4
+	lQ+cumoW2a94opCbNElAzWEpKN+vlZpnM9s0UFAfEoBUsmhLag05l1hvWNLMKWiTwyTqMo
+	GoFWV3G6M56CZJUhQKuVyYk22ZFigNI=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="e38VXRr/";
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CVqko0Ye;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org
+	spf=pass (imf12.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 70F1A439A2;
+	by tor.source.kernel.org (Postfix) with ESMTP id 8233761164;
+	Thu, 24 Dec 2026 22:29:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84B941F000D9;
 	Thu, 24 Dec 2026 22:29:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F9C11F000DA;
-	Thu, 24 Dec 2026 22:29:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798151381;
-	bh=5JMGGEcM5aDgDdgOq3kq+eGnKn6sHcsZqo2jgZZiCiw=;
-	h=From:To:Cc:Subject:Date;
-	b=e38VXRr/xJG7XZv8pvntOe/LbHVoDXtJiYR2qkwCEBZ9TyfbR0SdWqSCA/qn/f7IL
-	 s7opvpcWOUPgxzUgQaF71O4B6J0N5wlYkRBekMqSRgW90MzjVJXjPTHlqEl6ICksjV
-	 fqEqQ8ip+hRdrVIs8jmKYma1AZugExYLHE6mXsx7N8XhBAqtck3kx58Z0vyfNvSazW
-	 8mwWpKO5K+r3tB8hiJhBaWNknzeUvZ0S4nt2tcvMO8EHFoQPHaTUtJ113AwV3JUOtY
-	 28xCyhZkXy9ZkgdepjhVvcHI1FACTzSrvHTmJI4Pm+o+aznjg+XanZRiPpEgh49byc
-	 XMABxeOiuA8iQ==
+	s=k20260515; t=1798151382;
+	bh=w/i/9A2irz54QTpH8zGLFSyYZ7qlUz4dvzCI/zMdDoI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=CVqko0YeKUXBjykFQ1i25HgXXOPhR4793SrqH2wr/a7bY7bo09qvtTzq36kG1ro5f
+	 fyAcZQPDxx+i4x1308a8tHMKY5BOhO9bRVEi3UA07haWC4ny5yR3oqTEvJtCQWSnPy
+	 3n2O0cfE4YJo55sbfsRzc5WuzouWHilKPAFLj9XXG84UV/5uLkBGXcWQAN7DTetWeP
+	 GXmxUJyJlShILjKsd1usTHGECV95PG8sh4VJqUrr55Ne8IukwT3yUCRHiqMxsI+GjL
+	 fxgkZkl2+m0YbkVeag7Db3B4Q8NeRZKr3JgAQxWaR8tmnvbDjez72xACKcwhcgCXgz
+	 iUmEZ1bMrg+6w==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: akpm@linux-foundation.org,
 	baoquan.he@linux.dev,
@@ -74,25 +74,28 @@ Cc: devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-mm@kvack.org,
 	liveupdate@lists.linux.dev
-Subject: [PATCH v1 0/3] kho: fix FDT property access and stale handover data
-Date: Thu, 24 Dec 2026 17:29:35 -0500
-Message-ID: <20261224222938.811248-1-tatashin@kernel.org>
+Subject: [PATCH v1 1/3] kho: read 64-bit subtree properties with get_unaligned()
+Date: Thu, 24 Dec 2026 17:29:36 -0500
+Message-ID: <20261224222938.811248-2-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+In-Reply-To: <20261224222938.811248-1-tatashin@kernel.org>
+References: <20261224222938.811248-1-tatashin@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: r68rpbkjs1hgwkerypamaj5ebrurycma
-X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: rf5ittumay5n3jakpficdjfngk97exjo
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 0466B40004
+X-Rspamd-Queue-Id: 475374000F
 X-Rspamd-Server: rspam07
-X-HE-Tag: 1798151382-951498
-X-HE-Meta: U2FsdGVkX1+VQttwMnb8kLnY3xRh9qiwGH63sn1wvlUtha+9mEVH0DJ/8I2IKqWwa9jiQB+GqnlEEj34ULlXUoOfEACm1SC7YkQUqY0/dhG3yK6pHFWZTZRP/1M84dfATm95/Sdgl4Hi2FQ9vDeaE2Ieas78nYuU9X8VwwB3K71k2U+Jglv2ShX+pO/FFyWSoe0YYY78vrQ6CEGs6wa8dY+yXPhf5HJgb61KTwH78edH5HcdpWiBZchrwRpYFAvdG0uUbwjB/+fdDM/x7xS40drmxpKAzeVwGm1/tBeRtVlTjpNL8+M/KvmfMQrPuLIC4gW4a03db9tlABx5wmuUyXJzcVoOIwjTIYGXNjnvPULfuvEF3w22+CQJ5GuYM0kxCxKHJxLIpXM0SxGgjslH9EflaqdYx3aBPFvgRN16L+4I3FZ4wmCkFqF9urvLZhW6PUe5OshH2/9a11jGFXc5Qs1/3VZMe5z/x4ZbRpG+hamG2mbfNLnGlTcPMJXlu6tfAgLSLRcoMkJ/cyxG7b9yvNjL/UAstoxkm3H54AtwhlVuS39+gLMyKp1FeAkcMtwBbzIS6+z+pDwRnMqCVw2G02lDe5PZYvAug3NkMagV21RkraXDsGjrlLNlFdJRCyOzUxhCZTz/VktU2HJU28XQVsqnVGDMO3zBDle8YOiNHMHOWmrSTYgcFfkN9+o0f2WBAWBfxW2bq+sPHAgke0dBK5XPi9hTdy/PffgRkOJ5Pz3UBz/0h72Kb3zofq1xMphiUb7oBWP4Uay+hHoI7cvY/3X+7kfFjB/ZstWJaTQxrVb8EsVEGUAUsR738YeYihDgk7TmjpSQJoDvZKkRhXnXApMJYtLT8xHmC726vJ9Vn9PJoDn1gvXh6n3V3TRu4Q0NIKipbKIOEObFb2opgsjs1ZFQByorT2vWpVv9Vl3MaOYqc3Q9KaWPwAfCZyN6dXJzgub0K3Bayl1U4XxjzW3
- wR4PE8Qh
- C2C6q35+JRgymivVCdu3WhYkDFx8LEmLjxucwrT8Cqtev+NHsnoSw03U1ZX4nhbTWJa+GS34DNFOAFdq2uQMUsW7DQHm0HansEAMONQjQ4JbEIlH5KIRLbAWAc3bs7/SgedUUsPsJ5bqPD2GtA13r05lUylqrfd9GAoTdj8sjXp/Ae9tBHE5cb0+VzpSVi2m7pqeapCwWRnt+JMbXK6GYkqgcNS0aX/9BFWB1fw7nbWuXiBgDi9Dwmh3tyY0gtCuGwFjr/A/jpRllKP/1mG0dQu7PhbyzWvi+fMHUXwlyaR7yga8ZufCqq0ybO0o7HoIo80iAsQRlg2PiS/nOhWy0Owny6MXGbiKYWgcZW6HatnezNE1IADBmk1Wfo87Bsauf7m2RqpEthKggldyNz8/7cZjRl2vFQQ8n5dVPrFZacMAP62rsvOtlZkBafA==
+X-HE-Tag: 1798151383-605810
+X-HE-Meta: U2FsdGVkX19IWCgIRyR0KICcw9eM6u5i9e3+2VR+CbuM0L901zWC0XAR3gjTv1GAe6q14lR//xEeoR72FsQPLKcn/3ohb8WRVGWha0FXL5e2aRpflkg+z53pXOF5/DbOIPsLFSM9utV1QtzsPdOqthgZAYbeQg6aRDWbNLXnAciFR2jZ83s1qnAVNZdJ5AKbGBTKtpfPDHDYTDFlMu031ZmSHe1srnN/5HPk4yYxpZ7A9N9U3fjCst4zwXa4vb1LhBjfDI5Iqcy96GknL8agCqSzTnBqo8tGS5ULJ1sbwpOsh7jJMc2hzMvn+/v2eY1/LnvBUTozIZTu5n6H8GOwYEq1ugSigVJJKhMMV0+8FqDsdlzIqNFnc3UYW7QIfk6to+/PDU7VdI87MXmmzeOw4OTbjFWEQURky+Uc60xV5fS2BbcKFygRiAFjXoNgUDMLeaq/Zw8+oL0FxPhqETlEG/jRP+dZL3QZ/3JGBFTgpepQrKcXO10wxMqO57ybJzBdiLn1dG046VsyPWNM4FAv+vRbID4PsdADYVEFKj2tqHrIollcqESSz/9hVWp+0EroDvvVgrZPRxqgL+w6O6HqAPZ8FwQ++dmC1N6b0a7kvbEj7OOBDyCsFFesgLbgwlJME09spC6lgdps3C2ypDd8mq88eWIQh4T+wRnbbRTjxUU51HzUqhTVisHMSsNW4Z2f3pnSuSk4iBrskpEHm/mBHK+33QXUaXpb8pgBhkrySTudvc8quCJ6fq/sy6lAGeqf0E5wTa1YmwIi2gPYgMuILtr5QMt/WjqVtMYzeCErk82+LeCJLcTLzhHskQDcs/EqqW0QRpgDUFBG7yTqIkB9KDGkbqV8syWVx4/fihQGmpWucxwzNloMHMiPZqL82ujFgOABTWzrrt0TCcggX0vom0QJgFZvXA9L5Yiwf32j3nNBi1QbZViG+jqwj2Sw61Bka0Gq2Ptn/msCpe8GFdD
+ +yd6L1tw
+ crSmDb43Wmjd0C7tSXdNPIVw2OH1idUmYVS2Aobcon+RpkUcp7CssGdemuwkQ7VSWIj8OdSLrgF8Bt9wpEpZ0eZD1aIxRXj3gIF5/txSgxh0KPu1rFl1KSSgmqadDwvHNRCqQxoDI/7CiV+PY41xojlIP2SUixdEOd5TaNldoBcfFglSe4winedkjd2pDhvH8OVzm5AVeYcKgaLbfcTdEVHD/lHd7lRvOeSRsZriZ3giSjY3+zH+iDbXgY88OpdAJ8uaasOulI+c7R+ve+LlNMq5D77ZXglvmnbnQRGKU+romcq7NDYSIX/n9VZ/PxqYdc/IcrmwtED8Lx0IGBj8PDqeFcAl3ae1JaisRzNcdjkp+lTjW9yDvfuOW5l38YqFO7rydDg0ITYBxHBaEd8sKxbP3VPATuZiHKukOGwUR4xPLmcvg5Zc2XGb06iHqST3osHdibOMwOoRiOxnnA9RrxSKTh7Nkej53sTs/li8v5ROvnHVkdifUvW8wwLNGS9q2+c2B
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,36 +104,52 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A couple more fixes from working on kho-ro series...
+The FDT guarantees only four-byte alignment for property values. The
+preserved-data and blob-size properties each have a 12-byte header
+and an eight-byte value. Their values are 20 bytes apart, so one is
+always misaligned for a u64 load.
 
-FDT properties need only be four-byte aligned. With
-CONFIG_UBSAN_ALIGNMENT=y, a regular kexec exposed misaligned 64-bit
-loads in kho_retrieve_subtree(). With reserve_mem=, the same problem
-showed up in memblock. The first two patches use get_unaligned() for
-these reads.
+A regular kexec with CONFIG_UBSAN_ALIGNMENT=y reports a misaligned
+load in kho_retrieve_subtree(). The same access can fault on machines
+that require naturally aligned loads.
 
-The last patch fixes a separate issue with successive kexecs. A
-kernel built without kho support can reuse the memory described by
-inherited /chosen properties, then pass those properties to the next
-kernel. Remove the stale properties when copying the device tree,
-even when the current kernel cannot provide a new handover.
+Use get_unaligned() to read both properties and to compare the saved
+address in kho_remove_subtree().
 
-The x86-64 QEMU tests covered kexec with and without reserve_mem=.
-Host tests using libfdt also checked that the outgoing device tree
-drops stale properties with kho both enabled and disabled.
+Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+---
+ kernel/liveupdate/kho_core.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-No need to backport these to stable, so no Fixes.
-
-Pasha Tatashin (3):
-  kho: read 64-bit subtree properties with get_unaligned()
-  mm/memblock: use get_unaligned() for kho memory reservations
-  of: kexec: remove stale kho properties even without kho support
-
- drivers/of/kexec.c           |  4 +---
- kernel/liveupdate/kho_core.c |  6 +++---
- mm/memblock.c                | 16 ++++++++++------
- 3 files changed, 14 insertions(+), 12 deletions(-)
-
-
-base-commit: 507b1167dcd868ab7ad0fdb92051a723aa4bb44d
+diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
+index 055e0fa3e604..0c7dd2e9dbb9 100644
+--- a/kernel/liveupdate/kho_core.c
++++ b/kernel/liveupdate/kho_core.c
+@@ -1176,7 +1176,7 @@ void kho_remove_subtree(void *blob)
+ 		if (!val || len != sizeof(phys_addr_t))
+ 			continue;
+ 
+-		if ((phys_addr_t)*val == target_phys) {
++		if ((phys_addr_t)get_unaligned(val) == target_phys) {
+ 			fdt_del_node(root_fdt, off);
+ 			kho_debugfs_blob_remove(&kho_out.dbg, blob);
+ 			break;
+@@ -1717,7 +1717,7 @@ int kho_retrieve_subtree(const char *name, phys_addr_t *phys, size_t *size)
+ 	if (!val || len != sizeof(*val))
+ 		return -EINVAL;
+ 
+-	*phys = (phys_addr_t)*val;
++	*phys = (phys_addr_t)get_unaligned(val);
+ 
+ 	val = fdt_getprop(fdt, offset, KHO_SUB_TREE_SIZE_PROP_NAME, &len);
+ 	if (!val || len != sizeof(*val)) {
+@@ -1727,7 +1727,7 @@ int kho_retrieve_subtree(const char *name, phys_addr_t *phys, size_t *size)
+ 	}
+ 
+ 	if (size)
+-		*size = (size_t)*val;
++		*size = (size_t)get_unaligned(val);
+ 
+ 	return 0;
+ }
 
