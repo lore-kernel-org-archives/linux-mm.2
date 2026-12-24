@@ -1,97 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EFBF0606A320
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 08:29:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CDB3B606A31F
+	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 08:39:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W4imQsYV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsaWfFcg
 Received: by kanga.kvack.org (Postfix)
-	id A0BAD6B00EF; Thu, 24 Dec 2026 03:29:33 -0500 (EST)
+	id B800B6B00EF; Thu, 24 Dec 2026 03:39:10 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9BB836B05B0; Thu, 24 Dec 2026 03:29:33 -0500 (EST)
+	id B30416B05B0; Thu, 24 Dec 2026 03:39:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 85ECA6B05B4; Thu, 24 Dec 2026 03:29:33 -0500 (EST)
+	id A21FB6B05B2; Thu, 24 Dec 2026 03:39:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 1AE3E6B00EF
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 03:29:33 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 831A31A0B41
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 08:29:32 +0000 (UTC)
-X-FDA: 85578202584.19.FA19327
-Received: from out-146.mta1.migadu.com (out-146.mta1.migadu.com [95.215.58.146])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 6CCB180002
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 08:29:30 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=W4imQsYV;
-	spf=pass (imf02.hostedemail.com: domain of hui.zhu@linux.dev designates 95.215.58.146 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 77BB16B00EF
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 03:39:10 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id EE9CF1606B4
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 08:39:09 +0000 (UTC)
+X-FDA: 85578226818.16.6196141
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 51F4D180012
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 08:39:08 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QsaWfFcg;
+	spf=pass (imf24.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798100971;
-	b=tUjx/OTcP04Omm4qRWzIlBMfIYiWtnxGssEJinABKtE9Uyi7Jkl5f8uLTIoVsQefFvwh/y
-	/yX18k9I0YUcDKx6SZSW9bPmfhU8CEz6YWx6o11xebGqdzKX8/E5LIrq4TxtGKhml4Tqi7
-	3j+6PlIoqHjt+VIlkc3DyW9TNlidJeQ=
+	t=1798101548;
+	b=KjhpOqRD+2r5gY0Nb79OeWZl5LDGF+42KMHL8TM00SXk76m74euP8P622nMn6FDSDm8xod
+	wYU2GV1aMSvXgjh6KhqGs1VdJ04apLyZ7Kp7tmn1tWPJzYBZNQD5nMhryAURfHlj1EESVe
+	8q/857HVYG1VPFw69GbWoRKM/i/8wh4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798100971;
+	s=arc-20220608; t=1798101548;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=y+ZYznJm4sudoUIpVh2OQAZTKFMSGusu3LDLK0PvXUk=;
-	b=o9qfeYsV6rLnjuqPAgjWRvY5CC3QWCMz6afIzOHlJzIofqPjWBv/vgm43sb8RWRuLBWbCX
-	k2P1VEbjjmTT1IjsDcWSEH+iCm8WKyAC9ECGw/QPBOeATZ0pzqVC1Gb/pcZSWsSnerQpIp
-	3myINf8Es6DVL+7h/kSx5p0Yk95UmOI=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=kgkf5YMfM1as9R1fRiS+3a4JtuuBI00TDJbI8jjmE0s=;
+	b=rlj6UY5t8ckPQMZCoBucQE1CdmjBMnWm2nPVBV8m6FJ1tA3nt0erw8+vVYwcGTGIYST97r
+	km9ysvuUVOiWCcwz2udNBkA+j/dZGyOlOBuhOs2nEUSjESqV23Vun6CHqVkB2U3Exk8XJe
+	bCRD7OuWvf94sT48QSQqJRs6SJmmhtk=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=W4imQsYV;
-	spf=pass (imf02.hostedemail.com: domain of hui.zhu@linux.dev designates 95.215.58.146 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=Q3WawLkyg0OCwOL1GnU8lz6slDqzgmgAyVyB0K23xEw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798100968; v=1; x=1798705768;
- b=W4imQsYV+DKQUGht9aDQrvmiiBT7bJa21p2J08kWgbhvctOZWmlFu2+B/ylFvsB8JCR+GSRl
- NiO7kNSOgPwSco92C1SNV0AejES2fDefmRZdI1rhFv6p+p3YUgzAYCTfx0cUecXHZQDyVuYh9mD
- L7exFlz1fmnQZaHTuearXQeU=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 5658fce3cb0dfd56;
-	Thu, 24 Dec 2026 08:29:28 +0000
-X-Mizu-Trace-ID: 5658fce3cb0dfd56
-X-Migadu-Flow: FLOW_OUT
-From: "Hui Zhu" <hui.zhu@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>,
-	Barry Song <baohua@kernel.org>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Koichiro Den <koichiro.den@canonical.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	linux-mm@kvack.org
-Cc: Hui Zhu <zhuhui@kylinos.cn>
-Subject: [PATCH] mm: vmscan: hardcode MIN_LRU_BATCH in evict_folio_lists()
-Date: Thu, 24 Dec 2026 16:29:01 +0800
-Message-ID: <20261224082902.65005-1-hui.zhu@linux.dev>
-X-Mailer: git-send-email 2.53.0
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QsaWfFcg;
+	spf=pass (imf24.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 5122D40B8B;
+	Thu, 24 Dec 2026 08:39:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A4881F000D9;
+	Thu, 24 Dec 2026 08:38:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798101547;
+	bh=kgkf5YMfM1as9R1fRiS+3a4JtuuBI00TDJbI8jjmE0s=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=QsaWfFcgYcl5y8187nZUkiVg3t0YM8nen6yPQ5vK9L3LLCeee20Gj5IAXbNCZdtmH
+	 dSWAb898vAKa1+2oWKpb0aUZjt4PKNH3uf5cUqjvO1dlT/rPlbUtxKZC2tG39aQ29c
+	 +PjowSNePfILCIR8GYO7+I+Evf8pJv4pDXo5c20jQ2R+BH1grL1G7ZZiIPn6G67nkD
+	 /SupwUr0k+8QdV9YTrzjoQQ+BsDYXDCueYjTQ31unFSAxGFPLPq7lpjgOxQhsyqOIb
+	 i8rNgqfvlypMbScaUS1Ysc7RgIn4EUZk2HAc15/+1YO1Umc1b8bc7Yig0UAsa71t5+
+	 vUHbMT0NJv0wA==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Alexey Kardashevskiy <aik@amd.com>, linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 23/23] swiotlb: Make rounded shared pool capacity
+ allocatable
+In-Reply-To: <69043123-0cfb-422f-9452-54e1ab3545b7@amd.com>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-24-aneesh.kumar@kernel.org>
+ <305d14a8-a67d-4ec7-8fa7-574633e03758@amd.com>
+ <yq5ah5gdk794.fsf@kernel.org>
+ <69043123-0cfb-422f-9452-54e1ab3545b7@amd.com>
+Date: Thu, 24 Dec 2026 14:08:52 +0530
+Message-ID: <yq5ah5g33wf7.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 6CCB180002
+Content-Type: text/plain
+X-Stat-Signature: skw1cwiqwciszyakn15ue6tb43749a3n
 X-Rspam-User:
-X-Stat-Signature: u95o4db5kd5b9tj6wp8cug61h9zzity6
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798100970-206347
-X-HE-Meta: U2FsdGVkX1/4u3Vp7mdTHyXBoj8xdu4YuYEslAXlcf0c08WGZ/M5Y9xOyuILX3Obc6HnARgTa01OKd8Yt/PfeuayRJzE3bHqyciw8BZgA9TZSafBx7ar3IcefSW7cnD2cOnNbEB7RYSA7yGS/9fNcJpztLNEQ+vCKW3Az4uAsYyWWQnaav1z5REvX43fwzLIUDkVBsB0jSLXn7slglqEexV3Ru+vCWY3YN/kfVZlzC/FL0XbvN9jzQYEMOOT7BZaFqaG7sTHLfrpk5fEuW3nO4lTmb6cMf37BXPNDMZ/5tfiV+0YZs4ED5sd48UzU/UB6Ha8Kb0Cu8jwcKXgbUgLF3GusdzqjbfPsrWe5964HJOYSvwW1F+Vu8SCF9DuWP0X//lQJ/wn34CztLL051U2vx7442IIUgJetsq9l5C0wX0+XjC+04P7zpqL7MxZ+HEuXGl4D7veJXjNhF6wHtStgou/eT0FlmqbzGLp7jqEO7JumfT5L/HUhPkc5Or4sjAe1jUWZCACc7JPsGsMg5jiutHKcqx4by3mPv876w/B8Kpfed9edFnTbkwAW+GzWOxJqrHtsrkg4kaIH6XyHAdE59F1bGal/N2JA8HHz1JRRFSz2Q9o9EBNjUsJ2n/OI/WsdK3BqJXpN+pCdaAoHELhzuljAQs9db7EZcjHp3nlhxI2io5fYdgoqJniQVLMWzWEf7pUP66OqlSmpAHaDjFEYit0T795i7+aVNYNOPuXyXLIsv4QUhhWWfilSgB/AqSK+42ncBE+LIylozMTvDWPsFryozScWUJ3riaeLbOWHbm45aBFZU6qVnwsEiZB7WyFWt+qUiV1FvVRt9IWkjCw55BQAPH6ss90BLAohuffacokKz+cpzW01XJNpTgOtAfzAZRH9xkPKUzBwtJdATRrhzptgeKV7SRLrMopqndA//FOrVg0JCo2XZQ9Ec5b6KqPwngOtOA9J9SxpxYp/GH
- d396hIvF
- 7jVVCpaYUziV6JCFqPZtgTgYQgFuoZBzNoBXkGA4MWSyCOAnPEOwMEB6a9Y1cr8yjjrrz+Y5JyHJN+tw+U4oozPOn0r3XosDMFuXstgvu/A4k+/oRiXRTkmNfwQwayDKMGXunuK2efh+oc9GdYZ790DrXN81jOhSjDqNNjyO8zNAyHkMPtyP8gdRT7/Ca3Q/+Yac4um8iZp1z2KajgEhnsds8TzUc7Y0d6K4dV4AS4IpBbP3FqOTSt+tp/CzCgJC6UegZOBtzF3lhYcOsxnJeS24tJ0TrpW1BmDXSJcBM6Eq6Ay4OepDyfBlhnn485iNPQTAN4Az8JfKACu9y5X1MdIXnd8ErzxeQauPg4/GnNncUeiEeoGgTZEe5pV5shyCmghGpKHkKxb4lpZFa8e3epuvEOo9qCA1u5aaiEwQ59WqbYScRVPsMjH3X30bKppPss9fmL+DLH3ktE6A=
+X-Rspamd-Queue-Id: 51F4D180012
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798101548-513002
+X-HE-Meta: U2FsdGVkX1+yOme3D++YUPJcca8n3QO51kfXCF3zw4BVpz2cd77P9OXGgAJpL3MTpGYjJ9x+DREZ4VgJQ7rTTUoc3Q7P6XDrEl0dDhi72MWavj74hVb/GMTpnAifBptxkPCDrJYlAe64h8eirlcmaeSKr7BebxCeE4AYrKOyLbwEzRfkNjR70plEkGPSB3j/Hj2WRqK2SimCZszMmd0oQPxp/wxJsGm+m3p0aCgy9ettW9HvIfka1e7XaezTGS4+eDis3slBAQubJgPVE/fsCO/2QEloK2G7WQRQQom2XnlBONslDvFHBGcjjVM5Yv7P7A3noYeanEVho2eToIZMUo84eY/SOY/Wk3Hft1EHfdLR5Hy761RAfEcCYLElurbtdj5JBRaynhpZVLE94GkqHnQgJZ+zFoxJEt2RgbsRoJR41ssl1tdAzkfAE9j6eie8x/0QhUqVUPqfcqLbo4zF+7wrLvmoYHdBSwg//cEJSmTG3T5nXm92EiYIj0kC9EmY0kLJTqBrNU/blXGnmDMtY3KN8W8jCoJgOQvxRGZcbG4Adp77To+2jMN0+liVmdngHB5gIe1Kyu4uhrgt/3Q2VRKtRTtFbOzUhaTPkVWwMrQHAGSJ4M9EztAU9Gugj7Hu8mi/prjj0rOEKew/4WZA8VzcmlVtnVYtMl7mYYPq21ew+BvpTo/+op3QQIGtjylGh0XsfZaXhoq7uHy3Ebd1kd2nEBh95q42Uvko4yd47imMba8pkCpodz3c1rOH+AjIL6eiSh/rouSOk77Z/BC7sgS1gzC7tdUHdPEnfcIi6MBDuiXtrwcfogEX6titpDHdBb16MUbPZa/PSUusFYtL12KiSptMX183kkNd+TZWJkptcB8dWZ5IPveSYAomZHBiZEP5bnb+X4I4L9PAsHhqIY1oegplrzJzC1K99/ovLcO3gHTk9v1Lrz722du4TC3sve0bRwb53YSl2hCgMVV
+ UOfwhOtw
+ +8DBhc/olPpjwnOUpTiyPBVkHUcASUyHvGkPtITE6RxOC/QhKTxTJu+vHtR2Cg3fv0AF6/3E8x8wUI/d7xhRJXaEn2Pu/bwP4bR69JAcGavPabJg4dhxijsQMHtGf+by+DtUny+EVjsfsSFgLAgkMJcX8YsE5l4VjCTwAtYff6MZlbI3hB2gTuvxXOUzhkPvsvvvnngy4DfkqMk89V/fww5mg5f4rns6FVomvbltItw8hQFNQvJ0gjIgAJuQJTL7I0Ql2Uy9KvK/HXQBMz/Q122s/QC8BnFEJib3LqrnAHJqhKgmD4kgmU6v9SyRkQdT7JyLaouqK5WNm7VTtVc0fPtis+mbLTDt+m0eyrjwbE15wWkhOuaQLrbsPqXfcBCXrI+3q9kgEFoq867RjBuoh5KJ/qp0HZAtQmxBovrVPv41CCB+FLBDmo7CwecegMHu2VlCwYJ8945z0ZC0M/MgTMipRbA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,67 +133,72 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Hui Zhu <zhuhui@kylinos.cn>
+Alexey Kardashevskiy <aik@amd.com> writes:
 
-run_eviction() passed MAX_LRU_BATCH (4096 pages) while
-try_to_shrink_lruvec() passed MIN_LRU_BATCH (64 pages), allowing the
-debugfs lru_gen interface to hold the LRU lock for up to 64x longer
-per scan pass and overshoot nr_to_reclaim before the outer loop checks
-progress.
+> On 16/12/26 18:35, Aneesh Kumar K.V wrote:
+>> Alexey Kardashevskiy <aik@amd.com> writes:
+>> 
+>>> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
+>> 
+>>   [ ... 117 lines skipped ... ]
+>> 
+>>>> @@ -496,14 +508,16 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
+>>>>    		swiotlb_adjust_nareas(num_possible_cpus());
+>>>>    
+>>>>    	nslabs = default_nslabs;
+>>>> -	nareas = limit_nareas(default_nareas, nslabs);
+>>>> -	while ((tlb = swiotlb_memblock_alloc(nslabs, flags, remap)) == NULL) {
+>>>> +	while ((tlb = swiotlb_memblock_alloc(nslabs, &alloc_nslabs, flags,
+>>>> +					     remap)) == NULL) {
+>>>>    		if (nslabs <= IO_TLB_MIN_SLABS)
+>>>>    			return;
+>>>>    		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
+>>>
+>>>
+>>> The loop is trying to allocate 2 times fewer memory on every iteration
+>>> but swiotlb_memblock_alloc() bumps the nslabs to the granule size if
+>>> the requested memory for nslabs is smaller than
+>>> cc_shared_granule_size()). Hardly possible in the real life I suppose
+>>> (although I am considering making cc_shared_granule_size() return 2MB
+>>> on AMD) but confusing, do I miss something?
+>>>
+>> 
+>> 
+>> No, you are correct. Once the request becomes smaller than the sharing
+>> granule, reducing it further does not necessarily reduce the backing
+>> allocation.
+>> 
+>> In the series, rounding to cc_shared_granule_size() is internal to the
+>> allocation APIs. Callers retain their requested sizes and existing
+>> fallback policies. After a successful allocation, callers that can use
+>> the additional capacity obtain the actual size with
+>> cc_shared_alloc_size().
+>> 
+>> The dma-buf system heap is the other example. alloc_largest_available()
+>> tries the existing candidate orders even when rounding produces the same
+>> backing size. Those attempts are still useful because the final fallback
+>> allows reclaim and does not set __GFP_NORETRY.
+>> 
+>> Other examples are atomic_pool_expand(), which reduces the requested
+>> order, and the SWIOTLB allocation loops, which retain their
+>> IO_TLB_MIN_SLABS limits. swiotlb_init_late() also bases remap retries on
+>> the requested order rather than the rounded allocation size.
+>
+>
+> May be make IO_TLB_MIN_SLABS = max(IO_TLB_MIN_SLABS, cc_shared_granule_size()) ? thanks,
+>
 
-Both callers now use the same batch limit, so drop the max_batch
-parameter and hardcode MIN_LRU_BATCH inside evict_folio_lists().  The
-outer while loop in run_eviction() iterates until nr_to_reclaim is
-satisfied, so total reclaim throughput is unchanged.
+The intent, as mentioned in my earlier reply, is to keep rounding to
+cc_shared_granule_size() inside the allocation APIs. Callers retain
+their requested sizes and existing fallback policies. After a successful
+allocation, callers that can use the additional capacity obtain the
+actual size through cc_shared_alloc_size(). Allocating more than the
+requested size is an implementation detail;
 
-Fixes: af827e090489 ("mm: vmscan: apply proportional reclaim pressure for memcg when MGLRU is enabled")
-Suggested-by: Barry Song <baohua@kernel.org>
-Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
----
- mm/vmscan.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Using a granule-aware minimum would avoid some repeated attempts, as you
+suggest. I would prefer to keep that as a separate optimization rather
+than make callers depend on the rounding policy as part of this series.
 
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 6dd70ee19225..1163102fae92 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -5461,7 +5461,7 @@ static bool should_abort_scan(struct lruvec *lruvec, struct scan_control *sc)
- 
- static long evict_folio_lists(unsigned long nr_to_scan[], struct lruvec *lruvec,
- 			     struct scan_control *sc, int swappiness,
--			     unsigned long max_batch, bool *drained)
-+			     bool *drained)
- {
- 	int type;
- 	unsigned long batch, scanned, total_scanned = 0;
-@@ -5474,7 +5474,7 @@ static long evict_folio_lists(unsigned long nr_to_scan[], struct lruvec *lruvec,
- 		if (!nr_to_scan[type])
- 			continue;
- 
--		batch = min(nr_to_scan[type], max_batch);
-+		batch = min(nr_to_scan[type], MIN_LRU_BATCH);
- 		scanned = evict_folios(batch, lruvec, sc, type, swappiness);
- 
- 		if (drained && !scanned)
-@@ -5530,7 +5530,7 @@ static bool try_to_shrink_lruvec(struct lruvec *lruvec, struct scan_control *sc)
- 			break;
- 		}
- 
--		scanned = evict_folio_lists(nr, lruvec, sc, swappiness, MIN_LRU_BATCH, &drained);
-+		scanned = evict_folio_lists(nr, lruvec, sc, swappiness, &drained);
- 
- 		if (should_abort_scan(lruvec, sc))
- 			break;
-@@ -6213,7 +6213,7 @@ static int run_eviction(struct lruvec *lruvec, unsigned long seq, struct scan_co
- 		lru_gen_balance_scan(lruvec, sc, swappiness,
- 				     nr_to_reclaim - sc->nr_reclaimed, nr_to_scan);
- 
--		if (!evict_folio_lists(nr_to_scan, lruvec, sc, swappiness, MAX_LRU_BATCH, NULL))
-+		if (!evict_folio_lists(nr_to_scan, lruvec, sc, swappiness, NULL))
- 			return 0;
- 
- 		cond_resched();
--- 
-2.53.0
+-aneesh
 
 
