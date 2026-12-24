@@ -1,148 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9BA76606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 02:29:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C26B4606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 02:30:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KFVRPKsz
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Lx6xfkSC
 Received: by kanga.kvack.org (Postfix)
-	id 8D7686B00EF; Wed, 23 Dec 2026 21:29:57 -0500 (EST)
+	id 333A16B05B2; Wed, 23 Dec 2026 21:30:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 887A16B05B0; Wed, 23 Dec 2026 21:29:57 -0500 (EST)
+	id 30A966B05B3; Wed, 23 Dec 2026 21:30:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 776616B05B2; Wed, 23 Dec 2026 21:29:57 -0500 (EST)
+	id 221466B05B4; Wed, 23 Dec 2026 21:30:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 44A536B00EF
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 21:29:56 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D0FEF6B05B2
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 21:30:54 -0500 (EST)
 Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 4B755409E6
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 02:29:56 +0000 (UTC)
-X-FDA: 85577296392.20.45AFAD8
-Received: from mail-pj2-f1.google.com (mail-pj2-f1.google.com [74.125.227.129])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 586E2180002
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 02:29:54 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=KFVRPKsz;
-	spf=pass (imf06.hostedemail.com: domain of pavee.zheng@gmail.com designates 74.125.227.129 as permitted sender) smtp.mailfrom=pavee.zheng@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1798079394;
-	b=QxO2t6TPDhmUekuLrKigkTa6tSt3Mp95iQbKmA4vO+vuJWvxdd/+Cd6xV/oU3R4b/PgYfs
-	49vEbapwWjvCUY75IW4MvDY/POYdS89DFzepaHgASD/XEec3cLDiuclo9PGVEfpn3TNaaj
-	BImhuNLQFQlGQqAQLr0yavIakz3RzX4=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798079394;
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 13B80140A3B
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 02:30:54 +0000 (UTC)
+X-FDA: 85577298828.20.818488D
+Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 1A8E540010
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 02:30:50 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=huawei.com header.s=dkim header.b=Lx6xfkSC;
+	spf=pass (imf04.hostedemail.com: domain of ruanjinjie@huawei.com designates 113.46.200.225 as permitted sender) smtp.mailfrom=ruanjinjie@huawei.com;
+	dmarc=pass (policy=quarantine) header.from=huawei.com
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1798079452;
+	b=6H+q2oZWlXUo2QEnLWurtihffobxyt4sOMRXQfXP+FgwN++dQ7Z+EDBy8eEkNYT+1Ua7J9
+	v1Yo7cfesd9iPln/fugugLfwd0JErSk+Om0BlNy9x3zyGpQ2YWGPjlMXoK8X67q+o79OKD
+	mcmdkIixessg48uU+24LrONtK1wBxyE=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1798079452;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=l2Fa1MtiUrYmhNDiPPMA2eNw41o05Bz/KwgH/LL+Yzw=;
-	b=QSfKpi2URZOns2ITLgWzTLidyLt1BZZNaSXrSDMmy0CH6sKhmlTOvnAz6pLgE/i0PbHeVC
-	yaO+Wvi2gn/RcCx3IYTjpzPAowBg5FKXbURU5SlqbXYmjMYMMWJFZZ77NtBa02Gx2loMZF
-	TkPonJ71jxexoHst316RgxNdapR5JkM=
-ARC-Authentication-Results: i=2;
-	imf06.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=KFVRPKsz;
-	spf=pass (imf06.hostedemail.com: domain of pavee.zheng@gmail.com designates 74.125.227.129 as permitted sender) smtp.mailfrom=pavee.zheng@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pj2-f1.google.com with SMTP id d9443c01a7336-2f7779e325dso1583905ad.0
-        for <linux-mm@kvack.org>; Wed, 23 Dec 2026 18:29:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798079393; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YgfPTvOyGvOgSOOHXTsWYwktMQB3B8MgvqmIXXUSjMpZVKMuWNw/1o9yA9YTAlYSe3
-         YHKr7JRV4BJwJOCJcakUk01w1JcKENMo3twfKhOMJwtlMe2hIrfmHWEcY7/SHOd0LfbD
-         WHR7pmAYzAJ53d2g/CTORkmx8wOkcDdAhZggHPbooMtaZ9hIY6yTJPwcJJNd0/qw00ij
-         7xHD4R7NA7SYoYP0LJVjRkRpSfDVSjSRRacFIuOgh6nu2BIFZpumLTUF3i+A+enhFTwj
-         R9IkbnzMjQIJMpHs+l9UQzjSBj+74/u0ZVCLgL+rBUJQH9jYVqvrDINeeP21oDcM4kUC
-         Ee2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=l2Fa1MtiUrYmhNDiPPMA2eNw41o05Bz/KwgH/LL+Yzw=;
-        fh=3ie4+bmTj87SLW5s53RYdjENreUhQTBa6dyZ2UmA5bU=;
-        b=os0eMlwMKBHJ14lx85nX1OUD9gPFkJkPGcaGBxdB0foT6zPQpNlZn/uhGHD0g9cCQQ
-         XAqjuNuFQYePBQNI7ftaTVX091eXTWiwYESSVHJRgDiF5v8onzV5xVPfLfuJ7MnTLh9Z
-         Y1KXX3FlQAiknf0yjaAH6Xthgir3mY1WcR10u0P8sciWjuUYXKKHyFvxBlN8EWZEXAUj
-         tfF4j/W2K6s8+5KUbHdA1zk3960//fXNzt94D+zVfG0C2soGbTnTSyFQbceyDF0+TFJu
-         BYLC2CUN84500sauBiUdlW1E28v0ctOwsfWDxLvCJajibGUI4O6w3WJz6OoWYwcyk3WC
-         C8Fw==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798079393; x=1798684193; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=l2Fa1MtiUrYmhNDiPPMA2eNw41o05Bz/KwgH/LL+Yzw=;
-        b=KFVRPKszQWrxqjRFOiEDIxo5IFt8GbxFp6NXGwC4Af8Xy7PBPpQ3E0z4sUmrh/NJjc
-         MmR2adNMRYzBpcUERw4raQ+wAIMaXlAg1NSP9b3LUFxvXYCFMbNIz1AE0NSj4Yl2XEa2
-         atoNFHLFbRVPVYw9hLu22Uh3DexrNbpZpeZB6/xdoIQoWyhTnECEIMpmOXDBowFf6nEo
-         /53vSQtcC+s46p6vS729ugYawaZFejqnHH1lQp4opx1AtwUGAs+iCJa4CEFkZsfR9yBg
-         kyZGVVMICb+qJokGydDevnHTMJpxLuIybGPFn7GhepHOBuIo2OOHiRvH7m+fBeaZFzDF
-         8XlA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798079393; x=1798684193;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=l2Fa1MtiUrYmhNDiPPMA2eNw41o05Bz/KwgH/LL+Yzw=;
-        b=c+Ze7IJw2f5je+jZCjoYXnwwyU7BdOYSjIfw43ZxOyJkdNRrcPrWWGXcVC0AN/JqHU
-         tr49AfVE21w2J0N9ORfmM1tBnt6QoV0KDVZ1kILEERkfNfV1b6dcRZWgtu2UaTfjKVrL
-         Ss+idIej/czK7VRh7u5e/25Zgw6681s1T/dvudJGhA6DS9w6tmRMMkwOt2KJ5/wZ6mLf
-         OjZ5Cj1CtRlpjEuMJTgpdb9XhZkgfyYPHOnyFF1uzWYXzjTFT/n+62PlcTZjBPz/hPu5
-         GA6t08XP7+jKwD+InbvR+UnV0dJ/hS9E7p0njeVg1VBF6PY2xAXlJGUJZKIp9632TkvL
-         qupQ==
-X-Forwarded-Encrypted: i=1; AL+hErG4ZGE2h0FEFGjyr39MMcrsQYt6xOkcieR+c/vp26ClW4Ki29phnXvUvpLhvfW7flSlgRqBEFrxqA==@kvack.org
-X-Gm-Message-State: AB4q+uH4xXKsDXSStZGp1VacLAeHX+ovNGRBiD/FOccZN1nQjXEW27y9
-	NOBOObhgLK2QLVgt5LQS8kjgGy+8KDJVzNQdR6MyG3wL+zW3RGN+b9DkSNwz2zMkSkP8xuoz8/8
-	yHb4SRhmfc4yW7WW43A/CyJ+fJc3ay0I=
-X-Gm-Gg: AZFdTZf0xqqgIuPIMUPIsIhPCw87+bbrFCGRQ/I+JUDz1W5nB+sNewnx/0KUOiB74Ku
-	xVhuo+ifd410f5PQDbbK2xAixmKer1y0fEYfgqBF11+coMV2TuRZxr0qGog76VsRty4aqOUipjQ
-	YUkaRhUkEnBBIqhMP8+DlizPm1O3p0s3r3UFhldb/I0ce88G03KIFnQuwQ1H2Z9qDb5ywpnbvLc
-	5yzpRJs6vzjrskhcez0rKAOPHVfU8mM8a+l5KiOvwMQa16EBWmakxAAv7+h3mKNK/IlR4WlITSz
-	RAbAd4a7OhZwbOBAstrlhET+bKSUrwJdXPEIJgfg1wv9Oj1Z6yHch/67vtKaYluof5DdXGWO8Fs
-	K8+zzNnJzOwlmGaVsNrVe+cb3b6QoDJdFDyBlFL1K15uKmoZeHVNl3pnmutRXuFqi2MLh35tBiQ
-	==
-X-Received: by 2002:a17:903:9cc:b0:2f7:5605:4f10 with SMTP id
- d9443c01a7336-2f772373befmr76088895ad.57.1798079393008; Wed, 23 Dec 2026
- 18:29:53 -0800 (PST)
+	bh=X1VhND56Ze7f8zvtXtQfdD4PHMNvlsjbXrRmjj0ZJe8=;
+	b=UQ0iA7KzSa8US1TIJpAvvyjlOkUI/q/JztLVOadtH1+QNJhTKSGXF5lT1QF+RDYExty7+e
+	L3CtQTa5VJIwLPrgGuHXvwxnMVoJTPwYQEoqqpSzQEf7r1pZ9hMQC62PA5iL43HxJl+YE5
+	5xj7RMZ4S/kwYuXt0fnFopkXGRd+0Gw=
+ARC-Authentication-Results: i=1;
+	imf04.hostedemail.com;
+	dkim=pass header.d=huawei.com header.s=dkim header.b=Lx6xfkSC;
+	spf=pass (imf04.hostedemail.com: domain of ruanjinjie@huawei.com designates 113.46.200.225 as permitted sender) smtp.mailfrom=ruanjinjie@huawei.com;
+	dmarc=pass (policy=quarantine) header.from=huawei.com
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=X1VhND56Ze7f8zvtXtQfdD4PHMNvlsjbXrRmjj0ZJe8=;
+	b=Lx6xfkSCNLrr7Jfd6YqhG68iRl7EAULcfkGBjtjfOIoFGQ9zVPF/GRX+RyXiH4cpS6emDdEpE
+	5TRWh2qgtznu+lRp16ck1711cyjjYOK7FV76/hp4b2IJ9DvRiXFGK7pGv751LSfsTW2Cm+QKTwC
+	m3Z+1649a5Ab1ZdC2ZoGno0=
+Received: from mail.maildlp.com (unknown [172.19.163.15])
+	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jvt904Dyvz1K97w;
+	Thu, 24 Dec 2026 10:29:08 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id AB71240586;
+	Thu, 24 Dec 2026 10:30:45 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 24 Dec
+ 2026 10:30:45 +0800
+Message-ID: <8ade52e7-b045-492d-8653-c9d162a71013@huawei.com>
+Date: Thu, 24 Dec 2026 10:30:44 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261217-patch-fix-mm-migrate-device-compound-mismatch-v1-1-c1782910e1e7@gmail.com>
- <aykPgdxMDR4lCsHL@raptor>
-In-Reply-To: <aykPgdxMDR4lCsHL@raptor>
-From: Pavee <pavee.zheng@gmail.com>
-Date: Thu, 24 Dec 2026 10:29:41 +0800
-X-Gm-Features: Aa3M54q_siG5DS8y06uvhg7_u7C4raCpvfmMZJeVEWYGTln3G9xK9e-9cx4FGZA
-Message-ID: <CA+razEP3c3WyBoLzBSEWtCaX1WAkWmQ7YCnHkLVbSRhWZ4FOEw@mail.gmail.com>
-Subject: Re: [PATCH] mm/migrate_device: skip migration when dst is compound
- and src is not
-To: Alexandru Elisei <alexandru.elisei@arm.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
-	Alistair Popple <apopple@nvidia.com>, Balbir Singh <balbirs@nvidia.com>, 
-	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH -next 2/2] mm: move multi-gen LRU implementation to
+ mm/lru_gen.c
+To: Barry Song <baohua@kernel.org>
+CC: <akpm@linux-foundation.org>, <hannes@cmpxchg.org>, <mhocko@kernel.org>,
+	<qi.zheng@linux.dev>, <shakeel.butt@linux.dev>, <kasong@tencent.com>,
+	<axelrasmussen@google.com>, <baoquan.he@linux.dev>,
+	<baolin.wang@linux.alibaba.com>, <linux-kernel@vger.kernel.org>,
+	<linux-mm@kvack.org>
+References: <20261223085442.2106710-1-ruanjinjie@huawei.com>
+ <20261223085442.2106710-3-ruanjinjie@huawei.com>
+ <CAGsJ_4yHTNC0RYsHid1sUq7DL=RE=+CsducApHj7qq5Ms00OHw@mail.gmail.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <CAGsJ_4yHTNC0RYsHid1sUq7DL=RE=+CsducApHj7qq5Ms00OHw@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 X-Rspam-User:
 X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 586E2180002
-X-Stat-Signature: thq49x4q7oxnc4sk8ix8tgg4849ttcym
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798079394-636035
-X-HE-Meta: U2FsdGVkX19ranca4pMS9mwb+TjAP/GZhtLnBVCZ7Q8Fb/aHCrs7vGQsKfdDkW7ZfbicZSyTxTcLTFU1MTr1SzMLMcyQB4tO3CZwOR0RGablOZ0c6+x9WvWZMuK/oxrzPnBpivERya0sTC5Qr1ns4q400yBsqSoMFEFI1jOhliB/nKTmEz15nmN2P05cp5ech7QKd7twYZueLja80bdAQ4R9Co/ZwZ301K3ys1JFc5yoUA7Pl5fB/fGcj4FAIEmW95ubCjCb49eJExz5Qo/msarc0MChOyBWw9sn3E0W6RkvQQKHv+DF2p0FBMdCUHmlwvbUVM20pm4FxXErh3M5CXOMOcnF6bRHVxPnYneqedAgA89y5SzB5NR+GYrlUUERDWR3dapd/rVl410rx+WLRWpT8e6GYfLICy14FrXXN1XHRODYWgIDhrhEA3Flcsca+uCvEKrWaHcnHVmhW5rYmv5HYaMJwxy6UxlHJqhzbWadQM164Is87YjvIdC7KNCbO0AzbpCfkrnc374vY28J3NmstcatLlXqA0XXkdhazEDUjhIWwrEl7Ugrzx179/F05cXELf9r+EeUU0xa4i0gaw7RSvsHnWQO1TxU/2REaYItTOE21LF9WuY1bbLR4iA4/61kbNkj7oLmAq6wm7A4wcM53sxybeoIu6EBRIiBhywaOlJN0iZcwBL9MuKPDRE3iY0Nd+74HJYKuKINXiH9l2y3kTsiMFGABLfsKntf9p1Y5GjOOGPAwGJb0LOyUBaqi+vrZhE35A/qJwafIvcw/Dj1+Ax/VSq4No+3fmh3jtu9FcTiltlVpFE02IVj81VWGWoamgWHEpp9revPTCQuPuWaTi0Tg75bzMSAEweasWKn9IN8yq/xiNkImZ+daQWkYkjxCKQUmVrDOL7mZUbutRC+BihlWyddBUOYBa/kaV2oLGfFT/gcHcihcd4F4GhXswc750JHga7PuPzMqW9
- niYiRvYW
- jLYiR6WpAlxsdVV/96Sj8m1JGAlvMZsrGVi2EMpw8EzDKTtb2bGdsF7VigUSfaN6kveAPo6+Uo/IlRJ09/HGXJ0DA4LPEdYEfbRvFRQGxcyRCxejC/EvR/sBNV+ZNoLRok6SUs4FDGG9b/S5FeV6wlkToQ1DcsKhXwG7Oy9ELPUZn9wjuMcjRe038M4DK8OHZFiznVFR0wlKkCaO4C6H0R3+U676NV/So+y6iiJvm3SKHZL5q5V/cphW8jL2m8g/6epsZvhvv4VbO7FfDLAWGZDee+jtYRuLTvpbbi19itay+clO6nTnHvBhZz7YK4VcdwW1yWSgx4k3NeiKTbVFu/PBgLUKb3Y/g1w2D5muZGsXwXC78Lx9K6zF/burUYdxAUZoyTrRdnUkDQSaOEtE1hYcprMqHxS2ErN0Y7J+1yHmATY/aq2OUg2lsma5bEXYAk5DO4lT+byWVoUQWb9wiDTn3gUKD5i25VBypDtTb4z3ly+is74GC6qjFVIVDQpnrjhsbrqGgtI36hsl5pzSGmQrbHQxGne3tm0N7hwSiJoxGD+Ensw2s4IYaVc30YqVpuyQM3ti1P2CaYC5S0btkd9AyqwMPlfKmggPvK9uNGR+kc6TcT3rXYHi8GUNHA4h9BVXclw842JUWxqWoIDgtgSRvRWQD1A76rGt323L/FI2iFEdC22ZQsJ+K8Am+pBE9LxCF9PLKqzVJEUnSVo77BBTqpA3LqvlThkVsYV7wJCAKLTQ7MTroEUNZAsrg2u7mHg/d6DPkApmfbklWq6Qe+YJaruFJZu4sp3OTpsWNzbXt4biU+hMD6pwQ/AY5Ajx6All3+VnJwCB2wdXVxt/+LSjY/A==
+X-Rspamd-Queue-Id: 1A8E540010
+X-Stat-Signature: fzwdq66w4yaweop9wpczoswgehga5odz
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798079450-512704
+X-HE-Meta: U2FsdGVkX1/hJleBX2srlXD/ZWblcJ9fyPe4USzu7M7vtaWXeKv7eh7eTl+f3B+pwA/t1KXEPtVIAOMfbmwrr3/FYZ4DvhWHNnZXAooq05bFtj3kmcpuKP7OU0Ehs0kaF/2t8jaMGTbf0ElqGSkXRiM9VkgqgXJC29NyeCD39bCt1LMiWfxQRfSJfcgCWJPqCVQZ7EJWYVY1vURyqFu/kIlZFYW5zhhIc1JCyEiGem8TVakGFqUs4rLvQmLUd5wPHCUslBwF+IMwgTrS/mIn9fDd5wCbsl2KYmvH37eRUIA2FR71P9STCQx7ojm5nwcRWgw2AoFMPvvyDnXh3AkLPXRN/3+8vQCfeaJusxeQebXKP9ptrlFA6dOLYU6yt1oL8s2cZiAKIAPwOdkMgddmiCIJFIisYZ6+2iTpAkN6cO/BfQN9tPfO+UpgmtI+iuSHd9Dy2EskYBmR8XkAYfvEmEscLVb5K7SWjAmdGF7XHL4UHuZB2IYlupEMqBMxiz454GiF/Uldz9K6Pt9V8/XEsOj3bxvsVep71h+f0E8ePl0hwncn/9ncIFpalTBCJkNIL8lTKv5zBt1UDb8ImBx7YHnlBDNIdsyBIV9acMpshLPfQJSzYnuCm6NxaxSNK5a0kJOpM2lDdClglWhKsacdCelHp363/Q7GyP+Mk9UjpMvPA0JTeL9OL+V1fQq/fho9LgyYUdGPhzfMMuaIeYoDTVidlIH8ekmXvcP3CwUAyM+h0wMchZNtx9aXOWiLIOPecetQ7U/+KQqh/c3TxzMIA99ZKuQfJtDEZ2uIDPg76m3w6ObYI1ENx2/Z62ZoEbvmSUxoEuWKx4tSXhtcDFeIEvwAtOjId3o1lnBd2wJ21eGu6T+G4IkoH6N5CgFztV+nyUSoMsVkpCorALDCBKihnrcB7zmQj9uBoXZ3turPWdKUBCckCxawkfaTgOktWWHeVFqC/f+5YN4x2m51tNF
+ F3kbHZW4
+ 0MYI47weq+k+/h2Zwo/eBRyvGdec0hNO+FVyDlDAIGvftw6YbYxC7bR2JV29jqahVURQjPWyE6Js+cPu/nze6z3hov60xDPy3rlKGi6oJbQJHehEsRglZtXW0CuuqAQB96wWumi11q0vbusjIQutHwq7WV67HZiJuckPdqCOrZ7R4Vt/t6aQJE+somSrWPuoywZrhP31iQyaA8M9xtAO9U9XQhdMz8p93afhF0UvjVJJI7XQ8jKRwrMuMK7bfSxIeA2aPUGUnzscGsboLhRZoNWGZI7kvb+B1Swto44QpoUl6P+nGc2AT+Sa5qzo3gkI8CL1Sb464kwVFYrcuh5AciLnMPAMoLc4f1W8gL4VyWkN1Qp9hCXMBshyfLWLpliRViKurlo9Egukti+ubBO7f0B4ijkPP7oHmU3UqRWWy5kcCCkyL5NYT6jls3/Bqypo+siOsEk1qxKHCNUUQiY70mQ/yYTTiLVyDO4SNr2xT68IYEI+FfLT+W/Gxt0Ex5ai8M/M78SbxKc0gFzTMtA/jRP7W0imv5wOBKPphXQbtM//N3QuGsk42CqpJKw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -151,126 +105,97 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Alex,
+Hi Barry Song,
 
-Thanks for taking a look!
+在 2026/12/23 17:43, Barry Song 写道:
+> On Wed, Dec 23, 2026 at 4:54 PM Jinjie Ruan <ruanjinjie@huawei.com> wrote:
+> 
+> [...]
+>> --- /dev/null
+>> +++ b/mm/lru_gen.c
+>> @@ -0,0 +1,3818 @@
+>> +// SPDX-License-Identifier: GPL-2.0
+>> +/*
+>> + * Multi-gen LRU (MGLRU) implementation.
+>> + */
+>> +
+>> +#include <linux/mm.h>
+>> +#include <linux/sched/mm.h>
+>> +#include <linux/module.h>
+>> +#include <linux/gfp.h>
+>> +#include <linux/kernel_stat.h>
+>> +#include <linux/swap.h>
+>> +#include <linux/pagemap.h>
+>> +#include <linux/init.h>
+>> +#include <linux/highmem.h>
+>> +#include <linux/vmpressure.h>
+>> +#include <linux/vmstat.h>
+>> +#include <linux/file.h>
+>> +#include <linux/writeback.h>
+>> +#include <linux/blk_plug.h>
+>> +#include <linux/buffer_head.h>
+>> +#include <linux/mm_inline.h>
+>> +#include <linux/backing-dev.h>
+>> +#include <linux/rmap.h>
+>> +#include <linux/topology.h>
+>> +#include <linux/cpu.h>
+>> +#include <linux/cpuset.h>
+>> +#include <linux/compaction.h>
+>> +#include <linux/notifier.h>
+>> +#include <linux/delay.h>
+>> +#include <linux/kthread.h>
+>> +#include <linux/freezer.h>
+>> +#include <linux/memcontrol.h>
+>> +#include <linux/migrate.h>
+>> +#include <linux/delayacct.h>
+>> +#include <linux/sysctl.h>
+>> +#include <linux/memory-tiers.h>
+>> +#include <linux/oom.h>
+>> +#include <linux/folio_batch.h>
+>> +#include <linux/prefetch.h>
+>> +#include <linux/printk.h>
+>> +#include <linux/dax.h>
+>> +#include <linux/psi.h>
+>> +#include <linux/pagewalk.h>
+>> +#include <linux/shmem_fs.h>
+>> +#include <linux/ctype.h>
+>> +#include <linux/debugfs.h>
+>> +#include <linux/khugepaged.h>
+>> +#include <linux/rculist_nulls.h>
+>> +#include <linux/random.h>
+>> +#include <linux/mmu_notifier.h>
+>> +#include <linux/parser.h>
+>> +#include <linux/swap_ops.h>
+>> +
+>> +#include <asm/tlbflush.h>
+>> +#include <asm/div64.h>
+>> +
+>> +#include <linux/swapops.h>
+>> +#include <linux/sched/sysctl.h>
+>> +
+>> +#include "internal.h"
+>> +#include "memory-failure.h"
+>> +#include "page_alloc.h"
+>> +#include "swap.h"
+>> +#include "vmscan.h"
+>> +#include "trace_vmscan.h"
+> 
+> It looks like the entire list of includes has simply been copied from
+> vmscan.c. Do we really need all of them in lru_gen.c?
 
-On Mon, Dec 21, 2026 at 11:37:37AM +0000, Alexandru Elisei wrote:
-> I think we should skip nr =3D folio_nr_pages(newfolio) instead though, an=
-d
-> mark all the source pfns up to i+nr as not migrated. Can't put my finger =
-on
-> exactly what will blow up, but it feels wrong to migrate __to__ the tail
-> pages of a compound page, but skip the head page.
+I don't think so.
 
-Good point, but I think we're fine here: for a compound dst only the
-head entry is populated, so the tail entries are 0. They hit the
-!newpage check at the top of the loop, which clears MIGRATE_PFN_MIGRATE,
-and nothing gets migrated to the tail pages.
+> 
+> Could you please clean up the unnecessary includes in both
+> lru_gen.c and vmscan.c as part of the split?
 
-If a driver did fill in the tails, __migrate_device_finalize() would
-blow up anyway, since it would unlock and put the same folio for each
-entry.
-
-So I'd lean towards keeping the one-liner, but happy to send a v2 if
-you'd still prefer clearing the whole range explicitly :)
+I'm fine to do the header clean up.
 
 Thanks,
-Pavee
+Jinjie
 
-On Mon, Dec 21, 2026 at 7:37=E2=80=AFPM Alexandru Elisei
-<alexandru.elisei@arm.com> wrote:
->
-> Hi,
->
-> On Thu, Dec 17, 2026 at 10:32:28PM +0800, Pavee Zheng via B4 Relay wrote:
-> > From: Pavee Zheng <pavee.zheng@gmail.com>
-> >
-> > When __migrate_device_pages() sees a destination entry with
-> > MIGRATE_PFN_COMPOUND set and a source entry without it, it clears
-> > MIGRATE_PFN_MIGRATE to abort migration of that entry, but does not
-> > jump to the next label.
-> >
-> > Execution therefore falls through to folio_migrate_mapping() and
-> > folio_migrate_flags() with an order-0 source folio and a compound
-> > destination folio. With CONFIG_MEMCG and CONFIG_DEBUG_VM enabled,
-> > mem_cgroup_migrate() triggers
-> > VM_BUG_ON_FOLIO(folio_nr_pages(old) !=3D folio_nr_pages(new), new).
->
-> That looks to be the case to me.
->
-> > Otherwise, folio_migrate_mapping() copies the anonymous mapping to the
-> > compound destination without accounting MTHP_STAT_NR_ANON and
-> > mem_cgroup_migrate() moves the single-page charge onto the compound
-> > destination while clearing the source folio's memcg_data. Because
-> > MIGRATE_PFN_MIGRATE was cleared, __migrate_device_finalize() then frees
-> > the destination folio (uncharging a full compound folio and decrementin=
-g
-> > MTHP_STAT_NR_ANON) and restores the source folio with its memcg_data
-> > cleared.
-> >
-> > This mismatch can be reached in nouveau_dmem_migrate_to_ram(), which
-> > caches order =3D folio_order(sfolio) before calling migrate_vma_setup()=
-.
-> > If a concurrent partial madvise(MADV_DONTNEED) splits the device-privat=
-e
-> > PMD after do_huge_pmd_device_private() drops the PMD lock,
-> > migrate_vma_setup() splits the source folio and populates an order-0
-> > src entry without MIGRATE_PFN_COMPOUND, while
-> > nouveau_dmem_migrate_to_ram() still allocates a compound destination
-> > folio and sets MIGRATE_PFN_COMPOUND on dst[0].
-> >
-> > Jump to next after clearing MIGRATE_PFN_MIGRATE so the mismatched entry
-> > is skipped (with nr already 1) and __migrate_device_finalize() cleanly
-> > unlocks and puts the untouched destination folio while restoring the
-> > source folio.
-> >
-> > Fixes: a30b48bf1b24 ("mm/migrate_device: implement THP migration of zon=
-e device pages")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
-> > ---
-> > This analysis and patch draft were prepared with the assistance of an A=
-I
-> > coding assistant.
-> >
-> > Compile-tested on arm64 (Debian GCC 12.2.0, defconfig with
-> > CONFIG_ZONE_DEVICE=3Dy, CONFIG_DEVICE_PRIVATE=3Dy,
-> > CONFIG_TRANSPARENT_HUGEPAGE=3Dy, CONFIG_MEMCG=3Dy, and CONFIG_DEBUG_VM=
-=3Dy)
-> > via "make W=3D1 mm/migrate_device.o" (0 errors, 0 warnings), and checke=
-d
-> > with scripts/checkpatch.pl --strict. A full kernel build and
-> > runtime/GPU/HMM testing were not performed.
-> > ---
-> >  mm/migrate_device.c | 1 +
-> >  1 file changed, 1 insertion(+)
-> >
-> > diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-> > index b4660eeb975a..8b6396b666ec 100644
-> > --- a/mm/migrate_device.c
-> > +++ b/mm/migrate_device.c
-> > @@ -1223,6 +1223,7 @@ static void __migrate_device_pages(unsigned long =
-*src_pfns,
-> >                               (dst_pfns[i] & MIGRATE_PFN_COMPOUND) &&
-> >                               !(src_pfns[i] & MIGRATE_PFN_COMPOUND)) {
-> >                               src_pfns[i] &=3D ~MIGRATE_PFN_MIGRATE;
-> > +                             goto next;
->
-> This is definitely a logic error, because a source pfn without
-> MIGRATE_PFN_MIGRATE communicates to the caller that the pfn wasn't
-> migrated, yet the code migrates the mapping and the folio flags to the
-> destination.
->
-> I think we should skip nr =3D folio_nr_pages(newfolio) instead though, an=
-d
-> mark all the source pfns up to i+nr as not migrated. Can't put my finger =
-on
-> exactly what will blow up, but it feels wrong to migrate __to__ the tail
-> pages of a compound page, but skip the head page.
->
-> Any thoughts here?
->
+> 
 > Thanks,
-> Alex
+> Barry
+
 
