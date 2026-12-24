@@ -1,99 +1,132 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 96A31606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 08:20:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 394B3606A31F
+	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 08:27:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iC/FOttC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abVmyLdL
 Received: by kanga.kvack.org (Postfix)
-	id 64E056B00EF; Thu, 24 Dec 2026 03:20:53 -0500 (EST)
+	id D384F6B05B2; Thu, 24 Dec 2026 03:27:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5FE5E6B05B0; Thu, 24 Dec 2026 03:20:53 -0500 (EST)
+	id CE9346B05B3; Thu, 24 Dec 2026 03:27:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 516BF6B05B2; Thu, 24 Dec 2026 03:20:53 -0500 (EST)
+	id BD8A46B05B4; Thu, 24 Dec 2026 03:27:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id CBC8A6B00EF
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 03:20:52 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 2A52F40A59
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 08:20:52 +0000 (UTC)
-X-FDA: 85578180744.10.8AD3465
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 1EFA2A0004
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 08:20:48 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=163.com header.s=s110527 header.b="iC/FOttC";
-	spf=pass (imf25.hostedemail.com: domain of evers_chen@163.com designates 220.197.31.2 as permitted sender) smtp.mailfrom=evers_chen@163.com;
-	dmarc=pass (policy=none) header.from=163.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id A08C46B05B2
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 03:27:01 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 06123A8973
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 08:27:01 +0000 (UTC)
+X-FDA: 85578196242.04.636C9C0
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 6F2E5180013
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 08:26:59 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=abVmyLdL;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf24.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798100450;
-	b=pSUmIcGFXf/9SCwDgs5O2BhYkriKdmYvHA23aIZiSaF4LhyiZt5gB5/++gj+CmMPxGWKeV
-	9KTKpkp3BHoeqAxMF2zPT7aKwanL5MLPDXHWcD5spKx56eRgPI8PJ/qIiKC54CzHERqGeF
-	hUc36zsZS5yXA41lEuudeGyuvS8a+OU=
+	t=1798100819;
+	b=dXHBfjZzT69Cblckn3INTxhaht+m9mGM70uWWlrAeJPBozGvDVXBRG8RRifxmnTL4HEN//
+	2luuqvNbpO03ewv/OtrZxCdpDBSf4zIOrp1mCxhCKKQ3YP6eVouwn2BX5GqSdty/z95RPT
+	2qWtLtc11zkNr5xJUemlxVq/Hds7Rkc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798100450;
+	s=arc-20220608; t=1798100819;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=kms0dAu9cEi69meVReOrnJy+stKcduCHl26hQZHL1XA=;
-	b=KsLAFZJgFj+iH1z4qHaBG36i/uIDw+mD8afkdgoStLOQBQ97ktY9m5tM9XEQHw5/NKVBgy
-	so+nZDaq7W8/QRMqY8aL4taL2gaKJBnAoCnui7H3gUt0k9Nv8grjMqopiT1M9uEHRJGGcw
-	qVNwvR52fYNAZS9nX4gevBw81zD+4Oc=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=REZidI2LU9Epm3ytDC3IWSZJEfopR6bRB4rDar2Hrk0=;
+	b=Ni0yWcJshl758wODjzRCNIVEO+ExTODJ+7tl3OyrvVMh9/NYMmrs4ygEQ1/fcHRJiZnqW3
+	suG6TLpkEUYC5SC7NUhDsGETBED/zGXv8qRfMSOYLFIX1XyILLpZjhpCrvUwWNu9U64fQ4
+	lHniNqYwg24CeNwplJvyp4mwKqMojIs=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=163.com header.s=s110527 header.b="iC/FOttC";
-	spf=pass (imf25.hostedemail.com: domain of evers_chen@163.com designates 220.197.31.2 as permitted sender) smtp.mailfrom=evers_chen@163.com;
-	dmarc=pass (policy=none) header.from=163.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=km
-	s0dAu9cEi69meVReOrnJy+stKcduCHl26hQZHL1XA=; b=iC/FOttCLy+/Melm8M
-	sRvTTZHxgOtlvnTSUofcoaCqm/YoUuGq/3smNIFPf8ArPPcrDWxkyz+3tGFT7lwS
-	jTgA/jWb0Cw/1cL13RAnvv3PtR7XLOZ/sNw2K7RsN9O6KrLGAg0cFOerCCfFujNQ
-	zXb3HODth0wAB3IShm95ns35A=
-Received: from 5219-2604 (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgD3P5u61SxrR6_MNg--.33789S2;
-	Thu, 24 Dec 2026 16:20:20 +0800 (CST)
-From: Xionggui Chen <evers_chen@163.com>
-To: Vlastimil Babka <vbabka@kernel.org>,
-	Harry Yoo <harry@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>
-Cc: Hao Li <hao.li@linux.dev>,
-	Christoph Lameter <cl@gentwo.org>,
-	David Rientjes <rientjes@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Suren Baghdasaryan <surenb@google.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	evers_chen@163.com,
-	Xionggui Chen <chenxionggui@lanxincomputing.com>
-Subject: [PATCH] mm/slub: Clear stale sheaf pointers to avoid kmemleak false negatives
-Date: Thu, 24 Dec 2026 16:20:07 +0800
-Message-ID: <20261224082007.8829-1-evers_chen@163.com>
-X-Mailer: git-send-email 2.53.0
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=abVmyLdL;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf24.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id A02F4600ED;
+	Thu, 24 Dec 2026 08:26:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B96261F000D9;
+	Thu, 24 Dec 2026 08:26:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798100818;
+	bh=REZidI2LU9Epm3ytDC3IWSZJEfopR6bRB4rDar2Hrk0=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=abVmyLdLwBKJHnNfRLuN7KemETvUf99WsPUFjke5EWD2f1pSHXPy7fg+ZYi+oOIaR
+	 vUl6z5khUu/zcHnHts9rtIGAgS5sALKhmpxAG+2tC0OUIm3sLDiecquBgbdXhZ+nM1
+	 b5Ak8IKYlRykN43kEEsXCfS6E0yPixv1+thqtv6RiG7UYH5Om0vciWRZUouPX5sKr5
+	 GXpnyvpV+rWgk0buRnjNYDwFaU7M+ScD24qcf9sbHirN+oOLSz8IEkNDEVp79BjbQD
+	 0qvXZTxvuUSLXS82Z2LDBBd8Jam4DGmOuSqhZc5tgBsI/H5WEGgiCAWfLGUNrMDhhY
+	 xCfnt4xF+tVsw==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Alexey Kardashevskiy <aik@amd.com>, linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the
+ CoCo sharing granule
+In-Reply-To: <2929e574-d04b-4cc4-b618-40f5f0aee83d@amd.com>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-17-aneesh.kumar@kernel.org>
+ <244c7754-f82a-4e9e-97b2-b00bfac28afe@amd.com>
+ <yq5ao6alkazv.fsf@kernel.org> <yq5ald5pk82x.fsf@kernel.org>
+ <95fc9bb4-bafc-4ef8-934e-5239eb5c0912@amd.com>
+ <yq5a1p7gjsga.fsf@kernel.org>
+ <2929e574-d04b-4cc4-b618-40f5f0aee83d@amd.com>
+Date: Thu, 24 Dec 2026 13:56:43 +0530
+Message-ID: <yq5ajykz3wzg.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgD3P5u61SxrR6_MNg--.33789S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXw13Gr1UJFW5tFyrAw4DXFb_yoWrCF43pr
-	WIgw15trWrZF47Kw4rAa4kCF4fKr929r18uFyagr18ZryY9r1v9F1rtF98ZF98Jr93A3Zx
-	trsYqFW3WFyDAr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEZjjJUUUUU=
-X-CM-SenderInfo: xhyh22pbfkv0i6rwjhhfrp/xtbC7ASMlmss1cR04wAA3z
+Content-Type: text/plain
+X-Stat-Signature: cyejnr174uuk55t1gdor3rygwwqmeums
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 1EFA2A0004
-X-Rspamd-Server: rspam03
-X-Stat-Signature: ecc3jokkb7mkwycyxbk7tu3c9dg656gn
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798100448-513065
-X-HE-Meta: U2FsdGVkX1/n+veIOCwCHQkdbtkkgrjnX0KCyJBmwdumiUbz1EvhOxOJiWj71ftqQvuOp4xK9N4/aIMs7g6aK/JyHnqX+etbohZ4fdHKafx9OE+m68jz/9TXAOmrftmDry8yGO5nfKpyBuaNbj4fM/LW1NWy/Sh4hHoSHyqn99oHWW07pxATEwOKiXTkR/YSJ8qPcPuqXtSgKKTCaLJTsBRHzhAnBjgEuBcy9dCVqb0PwAG7ECHLztGKpnYuoet0hW9szvFhUzlaagapTeOUNxV0xaOcZY3sBHWVo5t8tKNgss3eoD4nvg1rPnlYALWVTYoS6ehR9AbHJumDe+fsfrRGsYlOr7/XQnqBM1w6Jlbt1Ftl1kcirLRIUXBFuxPv4iXa6ctYUNzpPHlDrAFy5rGqzIqQ9kuhKf2jf/Uxo1FMLfjQWrl9cX6+/c5eVgiSm+qOyNA2fSONzl5O4waPIrmdkyaAbot3+mtee6WyOArg7BnKJBdEjKErcBn6ogx0cCOW1VkCz2970oOX7eSu8CEEN4dRX3veAHUPipH9aaZtCyHQOKG47kIDxVeZqnjHZoX0rka/9M6ugqdNFMJityLZzPNnOGdcU9rgIzl6zEwkUZ1tgAutzXuLNZNazYZyAFf6/Yvf827IRyiD+MARmTef8ZPrMgiRPwGgSo8+wj7mWC8OsARBnNbIb7FcQBnU2cNlsC6XRnoYHlZ9E4f6jXp0F02ASOQMn3TCf2G4++UixlCc3jMMiNvZdiEahBY7eRCLyOxQl8Vw7DPzPGSSGUs2BaM+SjCRUvX/8/C82uKvSQJ3TxhXEKP4esnoIZJIU7TBrPu127lZ3fhijxcxu+BLy3qYh9UTZIeE6hCokB0CceInkSjWbDfA6gkKQcqcLZcClh5VoQvppr6F4GRtQuBpDNeCay0qIbR0lw+tELU7KelCQ3Dei1t0zypDsl5CHZg8+EUlZXQ9FZqI9wA
- HPyYOWED
- 0O+8xkItBTtwC8xe+OCznxGbPTqMOKW1ks61Xt/nxW4k4o/BfbaVi3eLaQmvLsr1N7E+C1vVG533xDgdtfstFNNoMlrqtTACDr4wGH1PFCrhS9026qQ6TH3THhwu6hBx+0vSTbdfwN0C261X+GynS2pRkYjKd5l9kSr+8t7UTUNbJtrk3viKG14yQ84wlHbcBHFO0kUfqojAZTdfSrvYuyq3gWauHZ5MFn9bilkE1j0Gd5lZBsEpnNguk6/sCvCUI2dy4dtqOA1IJA4bRJ7ve6F+s15jvWFwAK9Cp0VKlDoO9BqOzHU6iOwMpttf3HPDBj+4wL23IwWyPAM3z+P/cztLV3kTVCumuX4ucN00Ws3N/CrEjF9DqsCmqnK0cnWV+mm+ZYDl+UYMOTA+nSyU3NpbwZ7oIK3c7UI1u2ULIVSZTjgktOdS5Nn4vq3l6eYh/W+iZN5lVyaDIsjbB/7PwxkjU9UoXseKaBcxkmqxonBzcmLAxdKUpBcG+74iGTwupILnytTLspwlSqqk=
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 6F2E5180013
+X-HE-Tag: 1798100819-8738
+X-HE-Meta: U2FsdGVkX18PFe0VnyI51kNbQbKW0DDx5HvMXnX9JeULH24UjHhThBnehp5W3xp3GoBIYer8s2Oui6Y+q+FYSq1Fv9rEzcq5wXXnVUc00/PIyhlzqHgHi/waFGSf2B+y/XQwsRHIvPX6OTJ4DcdWixDGcxKl0vPDPpF8k3VrM60mJqJdv494r4Gy4ThD4BI/SXQD12najYXxflgaRs6Lxj3snqQLgpv70wV9pmPSMYjabuQbPAEBeY56OKZcP+K06J9GEhcDdDP+QTfL/wFOjK8KU/aL0H0bgMF8SW27Irkllma0vqxBSvo341bw4mP1SJhOJUNN/BTEtSMs7xBGyZ4zKFvz1ulviJxQzF+fy9Czx3BihpSVCS95ACgPTMHPPWCJRNxHEqFBtmeiHkvOThs99g3s0M68sssXTYGz/YoOG0cs8EqjkxjYvOzG4mTDAPFFjGtZC2MULy8V0kchw7z87y434bJjO4Z6p5zrMikgq07EKHCV/owYOUBh7udS2CGRf1/is1KK3hERWMUeO/g1s0aPqIIWCl7mN3oYxf94dq/bwcd+CHWZJjND/iCq1aWQep4kMlstQO14itZn1N32GZGsjs1OJfVvFTP9OWAyF7MiEYuJv5DBYEHTHGexK2HdcdFc43lxWCZbu4tLQ3UCXQ/AGEyUaCzToBb29GW+LztlW4vgaKDPcJjgzUTabxr2eu6eJezouC9kN3OU1xNq9gMVQAYxyPfeI6w6hAmYPfXOshkDC9QYS6lkGvyh9yV5bj9PdxM+nmCXRe7SU1g+03jdt2Az8jC9TliQlqYVr0M9M8S1GQftosVO/ZRAobO7Ufwjxo52X9kqc1qO5ReLj3mngofgQR6z7xRNZ32YTbKgeKCXnX8u5mJjJpZDkoOWkcow1JTG+5xz8befUbpmPUmYM8EKpghzURH5kAR5yOy6rArLTrX6zcnRf9fu6TQfLaNFdhGDYvKoGbT
+ dvSFSBZe
+ CUWNLoUM+CvrLM6hgV9r3DUBm4IKcvaojvm2DrEKAd+cpIjYvwdd/FgqKkhEF+ylKFHiHHVM+nUIdBB/1le10L6DfqWBiW+LmkPKHFesOssLPkla1zavHMIPdNa5UpwIy/5/8eGI06ekBd6vHZNPIjb6Bmxd0NuLOm6aaA4L0J9KlCeSZsQd6gzdGsZdG3P2AG8EbuQuvgh0/8YMjue3j2pDy80ApLSkdPNwceXFJlBay3xK8z3Jojg2cvO/IMlKYGOZlBllpB86sVLtmd1huhbuBNy88/9jwJ3G34amDIYzYYAv393GblP68UG8avak7NVuq9xbU9niHkqHpX43J5OlnHYlNhIHS72lW3V/qtMdXWZOwBDWzDRiYv9bMNXL7D0i4vostILl0uaDDsir5eseZJ4WPp9tM08r4CTnZbvQdjRYxkjow57l3EKxq6UZzST7R2KwFf/GxzeLEJUPA5J3grkAn/ZpIsICEiKqXAY13Khw=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,125 +135,45 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Xionggui Chen <chenxionggui@lanxincomputing.com>
+Alexey Kardashevskiy <aik@amd.com> writes:
 
-SLUB sheaves store cached object pointers in an array allocated
-according to the sheaf capacity. When objects are removed from a
-sheaf, its size is reduced without clearing the unused entries.
+> On 17/12/26 18:07, Aneesh Kumar K.V wrote:
+>> Alexey Kardashevskiy <aik@amd.com> writes:
+>> 
+>>> On 16/12/26 18:17, Aneesh Kumar K.V wrote:
+>>>> Aneesh Kumar K.V <aneesh.kumar@kernel.org> writes:
+>>>>
+>>>>> Alexey Kardashevskiy <aik@amd.com> writes:
+>>>>>
+>>>>>> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
+>> 
+>>   [ ... 141 lines skipped ... ]
+>> 
+>>>
+>>> Back to my patch, I thought since we say "SWIOTLB is always shared",
+>>> enforcing it right away would be easier to follow.
+>>>
+>> 
+>> We currently use shared SWIOTLB memory in CoCo guests, but we track that
+>> explicitly through io_tlb_mem::cc_shared. I think DMA addressing should
+>> follow that field rather than assume that every SWIOTLB allocation is
+>> shared.
+>
+> sure but returning modified attrs from an allocator is just weird imho
+> - the caller asked one thing and got something else. thanks,
+>
 
-Kmemleak scans the allocated memory rather than the logical size
-of the sheaf. Stale pointers in unused entries can therefore
-keep otherwise unreachable objects marked as reachable, causing
-false negatives.
+Another option is to reject allocations from a decrypted swiotlb pool
+when the device's allocation request requires private memory, instead of
+changing the requested attributes to match the pool.
 
-Clear unused entries when objects are allocated, flushed or
-transferred between sheaves. Also clear stale entries left by
-RCU sheaf preparation and failed bulk allocations.
+The pool's cc_shared state would then have to match the allocation
+request; otherwise, the allocation would fail. We do this already.
 
-Use kmemleak_erase() for individual pointers and condition bulk
-clearing on CONFIG_DEBUG_KMEMLEAK so that kernels built without
-kmemleak support incur no additional pointer clearing overhead.
+struct page *swiotlb_alloc(struct device *dev, size_t size, unsigned long attrs)
+...
+	if (mem->cc_shared != !!(attrs & __DMA_ATTR_ALLOC_CC_SHARED))
+		return NULL;
 
-On a 32-CPU RISC-V system running Linux 7.4-rc1 with sheaves
-enabled and SLUB sanity checks disabled, all 50 SLAB objects
-from the kmemleak test module were reported after module unload.
-The 42 objects retained by the module were not reported before
-unload and were all reported after their references were removed.
-
-Fixes: 2d517aa09bbc ("slab: add opt-in caching layer of percpu sheaves")
-Signed-off-by: Xionggui Chen <chenxionggui@lanxincomputing.com>
----
- mm/slub.c | 25 +++++++++++++++++++++++--
- 1 file changed, 23 insertions(+), 2 deletions(-)
-
-diff --git a/mm/slub.c b/mm/slub.c
-index 45e077c7526c..89bbda1126d6 100644
---- a/mm/slub.c
-+++ b/mm/slub.c
-@@ -2962,6 +2962,9 @@ static unsigned int __sheaf_flush_main_batch(struct kmem_cache *s)
- 
- 	sheaf->size -= batch;
- 	memcpy(objects, sheaf->objects + sheaf->size, batch * sizeof(void *));
-+	if (IS_ENABLED(CONFIG_DEBUG_KMEMLEAK))
-+		memset(sheaf->objects + sheaf->size, 0,
-+		       batch * sizeof(void *));
- 
- 	remaining = sheaf->size;
- 
-@@ -3021,6 +3024,9 @@ static void sheaf_flush_unused(struct kmem_cache *s, struct slab_sheaf *sheaf)
- 
- 	__kmem_cache_free_bulk(s, sheaf->size, &sheaf->objects[0]);
- 
-+	if (IS_ENABLED(CONFIG_DEBUG_KMEMLEAK))
-+		memset(sheaf->objects, 0, sheaf->size * sizeof(void *));
-+
- 	sheaf->size = 0;
- }
- 
-@@ -3040,6 +3046,7 @@ static bool __rcu_free_sheaf_prepare(struct kmem_cache *s,
- 
- 		if (unlikely(!slab_free_hook(s, p[i], init, true))) {
- 			p[i] = p[--sheaf->size];
-+			kmemleak_erase(&p[sheaf->size]);
- 			continue;
- 		}
- 
-@@ -4905,6 +4912,7 @@ void *alloc_from_pcs(struct kmem_cache *s, gfp_t gfp, unsigned int alloc_flags,
- 	}
- 
- 	pcs->main->size--;
-+	kmemleak_erase(&pcs->main->objects[pcs->main->size]);
- 
- 	local_unlock(&s->cpu_sheaves->lock);
- 
-@@ -4976,6 +4984,9 @@ unsigned int alloc_from_pcs_bulk(struct kmem_cache *s, size_t size, void **p)
- 
- 	main->size -= batch;
- 	memcpy(p, main->objects + main->size, batch * sizeof(void *));
-+	if (IS_ENABLED(CONFIG_DEBUG_KMEMLEAK))
-+		memset(main->objects + main->size, 0,
-+		       batch * sizeof(void *));
- 
- 	local_unlock(&s->cpu_sheaves->lock);
- 
-@@ -5158,6 +5169,9 @@ static bool refill_sheaf_from_barn(struct kmem_cache *s,
- 		memcpy(&sheaf->objects[sheaf->size], &src->objects[src->size],
- 		       to_move * sizeof(void *));
- 		sheaf->size += to_move;
-+		if (IS_ENABLED(CONFIG_DEBUG_KMEMLEAK))
-+			memset(&src->objects[src->size], 0,
-+			       to_move * sizeof(void *));
- 
- 		if (src->size) {
- 			barn->sheaf_partial = src;
-@@ -5382,8 +5396,13 @@ int kmem_cache_refill_sheaf(struct kmem_cache *s, gfp_t gfp,
- 			return __prefill_sheaf_pfmemalloc(s, sheaf, gfp);
- 
- 		if (!__kmem_cache_alloc_bulk(s, gfp, sheaf->capacity - sheaf->size,
--					     &sheaf->objects[sheaf->size]))
-+					     &sheaf->objects[sheaf->size])) {
-+			if (IS_ENABLED(CONFIG_DEBUG_KMEMLEAK))
-+				memset(&sheaf->objects[sheaf->size], 0,
-+				       (sheaf->capacity - sheaf->size) *
-+				       sizeof(void *));
- 			return -ENOMEM;
-+		}
- 		sheaf->size = sheaf->capacity;
- 
- 		return 0;
-@@ -5430,8 +5449,10 @@ kmem_cache_alloc_from_sheaf_noprof(struct kmem_cache *s, gfp_t gfp,
- 
- 	ret = kfence_alloc(s, s->object_size, gfp);
- 
--	if (likely(!ret))
-+	if (likely(!ret)) {
- 		ret = sheaf->objects[--sheaf->size];
-+		kmemleak_erase(&sheaf->objects[sheaf->size]);
-+	}
- 
- 	/* add __GFP_NOFAIL to force successful memcg charging */
- 	slab_post_alloc_hook(s, gfp | __GFP_NOFAIL, 1, &ret, &ac);
--- 
-2.53.0
-
+-aneesh
 
