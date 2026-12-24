@@ -1,132 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 90FFB606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 06:42:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DEDC7606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 06:44:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dZW6ESr+
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T64x241V
 Received: by kanga.kvack.org (Postfix)
-	id 9883E6B00EF; Thu, 24 Dec 2026 01:41:59 -0500 (EST)
+	id C9A736B05B0; Thu, 24 Dec 2026 01:44:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 95F2E6B05B0; Thu, 24 Dec 2026 01:41:59 -0500 (EST)
+	id C24C96B05B2; Thu, 24 Dec 2026 01:44:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 89C016B05B2; Thu, 24 Dec 2026 01:41:59 -0500 (EST)
+	id AECDF6B05B3; Thu, 24 Dec 2026 01:44:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 547A46B00EF
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 01:41:59 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id BBCA640322
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 06:41:58 +0000 (UTC)
-X-FDA: 85577931516.30.7FD1FD7
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
-	by imf30.hostedemail.com (Postfix) with ESMTP id DCB2C8000D
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 06:41:56 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=dZW6ESr+;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf30.hostedemail.com: domain of vernon2gm@gmail.com designates 209.85.216.41 as permitted sender) smtp.mailfrom=vernon2gm@gmail.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 742E56B05B0
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 01:44:16 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 0743CC0AB7
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 06:44:15 +0000 (UTC)
+X-FDA: 85577937270.22.84B685F
+Received: from out-100.mta1.migadu.com (out-100.mta1.migadu.com [95.215.58.100])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 18D25A0003
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 06:44:10 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=T64x241V;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf15.hostedemail.com: domain of qi.zheng@linux.dev designates 95.215.58.100 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798094517;
-	b=a899a+myajL9NllOTsNi/3CN2Pe/U7EwgF7/UhTOhbNLfWGUqNZkClZAxFgFw7DfeGPbP8
-	Vq9wjGTVczJDncgRF4AD35ZjGIKS4uaPG8soe7gAtz6qc+NsiTWDbVMFdkDnd8Lm3njTPZ
-	M5XDM0uZYj8Wzqc4qVKrvMnaU1K4QVY=
+	t=1798094653;
+	b=sCpAA7z7Ak4ocaNHnZw1/df2bUWaUfRlDDHsFIwQqFfwvs+FC16vlVqPHmTYtYbE4oz3zp
+	5KKQulYw02Bb8vLVQE0z3B/I+g1tAzuNvWBf5w+JWwCuSpKMI7WLi4r8mjt3cwbt+e/THT
+	94NHV9B9qFvu0COnkPyMKBV8b5ILKBE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798094517;
+	s=arc-20220608; t=1798094653;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=iZHB5nXUZuJL78McVzNzpWns+qmn9GAsiEq8hwCXCcU=;
-	b=YCMZNC8+oTzpNeKZ/JbLEHf6eZod+eGOILLV7cCg5yw4zUP2lqLb7nQyzSui5dY59+zlxt
-	LfSz4RkuK4hcDrbL8MNBLxzZYsPqqKPWG7zBi1MHVCzzhwJc7a/KTuael5WDdVxUcz/jVC
-	cQFjY0579pChrUusBuS2fl4/Ul34u4o=
+	bh=8T51NY3NKiLJzOQQ9gSL2zzJQrhVq6sTKYcwqY7jAxA=;
+	b=huxoFi/2mZn97qkSJedyV/3X6wgWVxgzWabeivJqZcpsu+AyDNrZzGwRtyJjXRz/QqR0qw
+	erOGWPWa8EsaOmaeKRvLc1AY7TpjngiXaeNYOE3Ub6NdIgCPH9fnJw2oRnIIERWLucqCX7
+	tkjcIro0s9Wsgd6Hd+7sJOSdbNKlDRg=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=dZW6ESr+;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf30.hostedemail.com: domain of vernon2gm@gmail.com designates 209.85.216.41 as permitted sender) smtp.mailfrom=vernon2gm@gmail.com
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b9c5e97dbfso1558624a91.0
-        for <linux-mm@kvack.org>; Wed, 23 Dec 2026 22:41:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798094516; x=1798699316; darn=kvack.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iZHB5nXUZuJL78McVzNzpWns+qmn9GAsiEq8hwCXCcU=;
-        b=dZW6ESr+AWejrcymPa6bF7/YUSsAvuyLYXR4wSfDhdBtsYG787iIbjiTQnkTH2hH06
-         nKbI9n6u+Zssutxeh/kv6iMUo8vw6uDmaQQV5MHUsQcr15Xl3GsZmcgYexNxp9GxIHX1
-         V4C+QWLt/8RPFkhxYABfcyaluBYqvJujW2y2swp6RFwSfGtEpPFXw4iyA2qWUbdzfcqB
-         5D40wb3tqPbFS7TL7jHCYuT9ZTslpjsX16sotuVhkMUPTlQqS8t9hMOmknP6GMIYwaLb
-         96oo9INsKIc37Z2b/wIA0FEtBO7rfLcEIjp4pf+O4JuVawyFVdj/Jr4zjT5Qzy9fZmk0
-         EFJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798094516; x=1798699316;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=iZHB5nXUZuJL78McVzNzpWns+qmn9GAsiEq8hwCXCcU=;
-        b=Fs06N/aFtdhQCaqXEjV0jJpnZ3552yipCUJBQKnjU8XccOigN47DsjFzWbHaqT25pC
-         h6UR6dQ2TwFv0aVKd4jkmBG/U3GRp/hO8LY57tmu+fX7Z82gCLv2PGcMciIJM24QIEOh
-         suQ2Ufiml+HNybfvwiQo5FIZeovOXXd1MmpvLnvgBDO5mTjtmMz762bPndxlROHRTdT6
-         ZI+aDrqQ0qv3xLqfF+/iuD1e0PQZ+uzKoMbkfESSqcgLzsE8HPkJhQKdOlmvXWBaFIta
-         Va6aqUnHfANaByyyXQgYyekGgYljxjQ//umvba0zrnsTQuJuDupkfn5d6sANyHpnV4Op
-         b1Xg==
-X-Forwarded-Encrypted: i=1; AL+hErH8Wd99peA05KIatoIj7GYERpp4IQtAvKlbbXVxuxgDnHp8c3Coq/kTPI63zH8hCt3kRK96Wafy8Q==@kvack.org
-X-Gm-Message-State: AB4q+uHMGpAExOsbgfiOFNdCQiXpO+79qON+QvCRtO82oTpYf2EKps2O
-	YwoKu9A9Sv+JDw7WBmEcngIIbrEE6vi7LdeUqmFDRnVOY0lEkgAhn0kN
-X-Gm-Gg: AZFdTZcxbG9rdYDswEvVcjcjzZb9zYYT1ZCiTTG+0C8xmLBr06UPqyueyV6zov8nq4D
-	OSMkPCpxvwhH9G8jQp4dY3lCDpgMFWKp0L0h9Qy4/TyHZDFTXSn+Vbj6WjJrfvROZFrqA2AQuBj
-	L6+QrpfVbSthugENWGTaDzVLPu864DE8m1Kg/ba4F/tQtnVHmoujl/3Kb2AKOxnMUasapSh1xcr
-	tlPdTpuBddR9h2jtoemwMWG6oOI2JnF7MwNX/6ClxoLHRr6tXkaO9oMn6u8sCMSMQpO0a8Ss0IU
-	D99ypk1H8r9C18iaw5/M0MOqjvE4eWl0KXeFoTy1ZKdwYlyZ2XCc7hqlFqFexNDkU8WuO/C6UzT
-	2hNWCFFD96cBnC6vgomBu3p6SBaSuFZXW5QFjj98MN5OyOVOVk/yhZ015zJSHnAsNYkFL3y9Nnn
-	d+J7eoJeRTqo1R2A78bdGVGtS/uFmwmwnu3NCD1sxFp9ifY9pgibWCMFUKt3lmQmnrLSk/QcqTJ
-	2TdznYroag5GVpHe/eWdq6hgLGjWvDNz3DrhO8TEpsTH9Zb717MUNXYqmik97/4Taq35yblD0vH
-	afsj1g3RKqMs9uJZ6xG4cdsE9GWlDRrvODdS5/mTzwsc+63amZnfZWKLFy4Z28ToR9ktUxeo4x0
-	0ZSPeL96UQ5o=
-X-Received: by 2002:a17:90b:1fc3:b0:3b9:ba42:53a2 with SMTP id 98e67ed59e1d1-3bbbb6b97d9mr6906834a91.43.1798094515629;
-        Wed, 23 Dec 2026 22:41:55 -0800 (PST)
-Received: from localhost.localdomain ([240e:b8f:1df9:a600:c693:b19f:ada0:748])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbe7c50692sm7201061a91.7.2026.12.23.22.41.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 22:41:55 -0800 (PST)
-Date: Thu, 24 Dec 2026 14:41:47 +0800
-From: Vernon Yang <vernon2gm@gmail.com>
-To: Barry Song <baohua@kernel.org>
-Cc: Kairui Song <ryncsn@gmail.com>, akpm@linux-foundation.org, 
-	linux-mm@kvack.org, kasong@tencent.com, hannes@cmpxchg.org, qi.zheng@linux.dev, 
-	shakeel.butt@linux.dev, axelrasmussen@google.com, baoquan.he@linux.dev, 
-	baolin.wang@linux.alibaba.com, mhocko@kernel.org, wangzicheng@honor.com, ridong.chen@linux.dev, 
-	hanchuanhua802@gmail.com
-Subject: Re: [RFC PATCH 6/6] mm/mglru: track folio accesses across memcg
- boundaries
-Message-ID: <31e594d0-b923-4ad3-88a4-86646709fef6@gmail.com>
-References: <20261220060245.11903-1-baohua@kernel.org>
- <20261220060245.11903-7-baohua@kernel.org>
- <ayqir7OxbYQfKgR1@KASONG-MC4>
- <840a4c12-931a-45db-87db-f76af5e8b855@gmail.com>
- <CAGsJ_4xYr7wpWjvZeK6od7v5z5yVXZUVeqy3S_gtCYAUoEQx8g@mail.gmail.com>
+	imf15.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=T64x241V;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf15.hostedemail.com: domain of qi.zheng@linux.dev designates 95.215.58.100 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=i9FucOzCRTbACTDu4awSZzNV0UzXjY5YLJDr0u/xTiM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798094643; v=1; x=1798699443;
+ b=T64x241VAUS9yrfev09iK05RqdUPwzKV6bRX8QZUUF3C02u3iR5ip/Dgz8nQcyr7VbaCnOIo
+ yaLO+p9QtW+ScveO+KFI9ChqjQoPDYAr/nVMzFH4zoFEpnYVzT1GFyJEaREo2KE4+svN2UW4I2p
+ 8F/Yz03BLcwn4fTjCFO1Sbr8=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id e5ea0a178b73d2ed;
+	Thu, 24 Dec 2026 06:44:02 +0000
+X-Mizu-Trace-ID: e5ea0a178b73d2ed
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <ab1aa783-b72c-4367-9eea-cfbcd9366657@linux.dev>
+Date: Thu, 24 Dec 2026 14:43:51 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAGsJ_4xYr7wpWjvZeK6od7v5z5yVXZUVeqy3S_gtCYAUoEQx8g@mail.gmail.com>
-X-Stat-Signature: tggunqmgwng7tiupffb98y9o9ybzm9io
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/2] mm/mglru: skip lru_gen_age_node() during boosted
+ reclaim
+To: Xiang Liu <liuxiang.277@bytedance.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Kairui Song <kasong@tencent.com>,
+ Barry Song <baohua@kernel.org>, Bo Zhang <zhangbo56@xiaomi.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Yu Zhao <yuzhao@google.com>,
+ wang lian <lianux.mm@gmail.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
+References: <20261216084713.3037720-1-liuxiang.277@bytedance.com>
+ <20261216084713.3037720-2-liuxiang.277@bytedance.com>
+From: Qi Zheng <qi.zheng@linux.dev>
+In-Reply-To: <20261216084713.3037720-2-liuxiang.277@bytedance.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: DCB2C8000D
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1798094516-63469
-X-HE-Meta: U2FsdGVkX1+AEB+EMc8gwsHYfi66FWCQe8SMo2s31Qzqyow4kYlup+Xhtrpfjl+VEpjsDkBJt8LYXN9FLB0LW3QlIXIEH42BA2iu2MU5CzMjmHL35kMglKeDXunYizChm72GSEKILe1hacoHgcpl1xD4vh8qiL6JW2Z3qcBhhNvyhHSHJfwIVeVp5r0KwywB9RAeBHTuhLC7oK1eMUJnAeETvo3AjN0HX7YGW66Ng9CQYzOvNqOyrK2hTTg6PlTuVZgzctYN8XQIQd+4wpWVUTaSztq+9XDKzgsUFVKxwYxc+I199PfG74s4DsTsCq+qX6CVIGcJ2Q2JW6EYVE6uflKrEpCCh42Vb5H9bKLaYlf1VFa3CpOPxHV6M3SNgRHRQikQ6aAaGXdRD9LA8j7zRYO63xjsoMk7k+haMv1fK7SLyCjkjvR0ukkcHQcSGtNHnoftI8acZu6R7Y9ZN6+fH9okTMU0huS/CZPuKce0m39Q11Gxj/sIvxKSjV9X/8b2F6apZtq1RPeTFJDioVq4B3n/GQ95Cywt+cltvIThvKf8gGyuetrCSJ8Os5u+d7Ix4nV+S36FiTdTANanEtTCVF/mqTNj6NqorGCel7g6PtD8M1ffSDpKMGhuqZK6izwcw7mU987Scp3BppJ4OQVIFZ68q/GExQZqfTC3Ibblr18PLY4LNrbs9WCCpCKiAyulHjw5DjJFiP34fXt9QAc9aZd7iyDu+b72/Om4hPBVj+6pWIPM+Sg05jQv7Et+zdbRMdgpvX996izrL9xBvOVk8N0y/Gg2dy7orp56XE1VmOZECON7YjkGf1auqq25mfyO04T0406bEfL2cgySTDMRpExycfyEEZrfrcSFuvrNy/dgDuNHnzun8CTZQiScQUYxRvfnBCu0eoqsqi1C6NjmiDGdtA2UXkJE+UMVVLJ1TF7blnJNC+yR+M1da1Wd2+QHfACqPODwf49HR79M0OG
- b9/bIXf2
- pBakHTYql37kPXtIMbCfiK01bZdP8zt7LwM4KExmxBEt4BPt1Yruo8qWzxQ68C5YFuikG58iwW7uaXpe2Aw9JwYio/pkFd4f1WQDmh6moogLMYgF+io3IUrD9BgcLthFUkgU/QlEiLY7+ANhI6VcOwkLfhtRaA7x8FdY0UG8eLzErkwqawE+qozQtXYID1r4ylI+tvZHSljbwqNV2bqaKrqkLxY6Habcr4k1LS/D43LdE41Jv4RTzUeoAylbEpvpaATway3IlcLoC1AMSKa0Tu/niqVgyN7fmspkovUYlrbKYqhQNAuWR1qwimugCfdFNZf7q69bDnA90mGLREaqef6mTrOua3UoN/yC6LBIpoujjHhKriAm7ahK4jl8XDO7A/OhfqNVdgnKG0+DywIuZiDmH3iZKMZSwdlui/bveIgIICfokRtcRldJbJ5GNXtj17sBZrXxCszMl9+YbBdL0mMDiqtjw+Rp3CwoWxSkiJXL3JoKzmU2XfoTpmzJ55Chx0ZqmS/IAIRbKFd1BCEhZvbPYK/OacSypk5WEcIxIkydCwOtoooG9gqXLCwbRKTcI7Xz1LNT/ka0rnM3eZYuzgYIvnrFMqMQd42q+NzCUUimaL3GYgalopE683uSSgrXTfCWpO0m09k1HxJMI4XbB2EaKX2mvwz0vI5JLG5ndIZ7XPOwPgYolO4tKLpGYNpDknjuSO5sqQN5WN98vl9Wo0+RObyoO0804O9TAs0o3378K9KI=
+X-Rspamd-Queue-Id: 18D25A0003
+X-Stat-Signature: go74eb5gfqadxjcapj3ookfq3ws1qouc
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1798094650-982360
+X-HE-Meta: U2FsdGVkX19PofwETbV5Bxw8ml/+OZ4jrAITDxhL5V3qQBiWDb0RfSQGpQGgaKFOgx23vqsIwXiY7JGxGNH9IGUfBfPCZ9097LTFG7G+KqxFhikWS8yzXbOvzk5bS5iKB8CgQPX6fEMqoDLLD4w6J6RiydFvXnsLPEyDh+LA6nerwiolpY6uY/odwt01sCmQ3Gz086M59xzea4NM+KI3TCzsU/uhxyIw485C5R7D9qqhq+gW91nEUGEo2qnsVdLDE+Eo+Oz7OXEoO4otzL+3NUTk/mRNGlMaFU3BbyoWaTBCmVy3QDxPstJ5GZLcy6HSgAKOu3YkbmlJUdltiggIglFm/9+Y/NUhsnV5uuxATRW0FGKD3teVR0J1XGfOGtnjIHmxCRXMk2nQZhmc2XEqGEXfEB44EdMOH8uSqZx02jW+mObvpnrnJtWY41XMzD7PpwllYrUpVZjyHRrMfQEYFSCAc4KzepIkGCR9oDKIRATKq0iCQO99aTEXuHOGV/VJR9q8iMTkPq68+jLxI2I+awzcE8fra63iyaEc8HEeIC/ZlY4rrNOS1usOXO5IAldh3ODcLFa1JOTQPnm1lUTWfn1kBzilaXsKH04myHYBEd9fRt2vXO2tRhws3bkFlerIqJUVcJVyZ1K2KsLSW+ZppoWgSisdTZsyE61vGK/MOVVSa5VdACAWS4P1TRzJyJFTPLohKpbaP2OB4riSR3ZXA8vuSLwh09GT4Aoffw1aX0sCK4XMK7GfneHwAry859jakhf6iMSYGbgL+tHYqq317AzLv97tCGrn5k8wTTbGkTzLj/v8xR9kID08OFxe0IJJzjKDRNH+BYnWaGnYRscY33Wq5U2+njFTbLehVEkIwaolGcsqn1ql6TrVDAfhWf64N4BoZh9jGMWj2IckpFtw8UmIw7NM0eqI8H9wdo31zrWELm38Rn3L/pAOX951BTH5JnAK4YskUfEieAXIG5D
+ jSnjidou
+ 5wstV2U193JDnq3WH2Naxm13L0bd2qQMEZrZOosd3yj+11jvwIylAPSvV+3YvIIWuiu4nZiJ5H1YdssACgFfA0c8Aaf5dLDeGDKs76G33MUi7oxqQE3A2arFiIWGbdUdoVbjRUjKMhapKSVbGKlKJZQjkWBkrnEJTyRRpQK4j1DxepIUNUWdBgFKW8hHcWctLgV1bM2r0lheECDTbohxHT0DkOf/Snz0bDneJgEmMZDzfchl0Vzomy+EbdfCjpuZi4/Bk8AhITnkn+6vGmdHmBJmv+wcFjNeqig5mwA6ius2dN7RnvjxPFiHBoVL2Q4ZQ+A98CXfW2Dj5EHDshrYZru7fsWUHuS5tVH4oubCfhEjArHKLCojNg+hcDeLq1W4ebL0tU2Hd6bsqR1kCuHaDuuqs0q/VFjcRudMVZBYdo4PXocz5cfH9jxLT8KCi7Gs2x9vtEFr8Lu46oaw6SDAuZXCTai1SCiYCM9igxONvRZC/hIEINbLSfNPZCIs7cdrIIwxr02yAbR57/VKE3wDxCRJJc/yVB0s/qY7CcBOWTnDt5OpB/VKsDsZ1movebiR9gZzUz4dWiynMvX0NFXyLqKPCaOmVLmjF8I1tOIw52y/9yAAQSHzzzZDQbP/c8xea72QdTgOK0XvyC4pSkLlnXuKAEQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -135,123 +103,103 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 23, 2026 at 10:08:54AM +0800, Barry Song wrote:
-> On Wed, Dec 23, 2026 at 9:17 AM Vernon Yang <vernon2gm@gmail.com> wrote:
-> >
-> > On Wed, Dec 23, 2026 at 12:20:31AM +0800, Kairui Song wrote:
-> > > On Sun, Dec 20, 2026 at 02:02:45PM +0800, Barry Song (Xiaomi) wrote:
-> > > > Shared libraries are commonly mapped by hundreds of processes
-> > > > belonging to different memcgs, especially on Android. A single
-> > > > file-backed folio can therefore have hundreds or even thousands
-> > > > of mappings, while being charged to only one memcg.
-> > > >
-> > > > Currently, MGLRU skips such folios when walking page tables of
-> > > > other memcgs, missing opportunities to discover their accesses
-> > > > through efficient page table scanning. When these folios later
-> > > > become eviction candidates in their owning memcg, MGLRU may have
-> > > > to resort to expensive rmap walks to discover their accesses.
-> > > > The cost can be substantial for heavily mapped folios.
-> > > >
-> > > > With the frequency-guided promotion infrastructure, access
-> > > > tracking no longer needs to be restricted to the memcg being
-> > > > scanned, as long as updates to cross-memcg folios are not batched
-> > > > into the current walk's lruvec.
-> > > >
-> > > > Allow get_pfn_folio() to return cross-memcg folios and pass NULL
-> > > > as the walk argument to walk_update_folio() for these folios.
-> > > > This falls back to folio_inc_lru_refs(), which handles promotion
-> > > > and accounting against the folio's own lruvec.
-> > > >
-> > > > This allows MGLRU to better exploit the efficiency and spatial
-> > > > locality of page table walks across memcg boundaries, potentially
-> > > > avoiding expensive rmap walks for widely shared folios.
-> > > >
-> > > > Retain batched updates for same-memcg folios.
-> > > >
-> > > > Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
-> > > > ---
-> > > >  mm/vmscan.c | 23 ++++++++++++++---------
-> > > >  1 file changed, 14 insertions(+), 9 deletions(-)
-> > > >
-> > > > diff --git a/mm/vmscan.c b/mm/vmscan.c
-> > > > index 9c422f7594de..300d822c407f 100644
-> > > > --- a/mm/vmscan.c
-> > > > +++ b/mm/vmscan.c
-> > > > @@ -3792,7 +3792,7 @@ static unsigned long get_pmd_pfn(pmd_t pmd, struct vm_area_struct *vma, unsigned
-> > > >  }
-> > > >
-> > > >  static struct folio *get_pfn_folio(unsigned long pfn, struct mem_cgroup *memcg,
-> > > > -                              struct pglist_data *pgdat)
-> > > > +           struct pglist_data *pgdat, bool *cross_memcg)
-> > > >  {
-> > > >     struct folio *folio = pfn_folio(pfn);
-> > > >
-> > > > @@ -3802,8 +3802,7 @@ static struct folio *get_pfn_folio(unsigned long pfn, struct mem_cgroup *memcg,
-> > > >     if (folio_nid(folio) != pgdat->node_id)
-> > > >             return NULL;
-> > > >
-> > > > -   if (folio_memcg(folio) != memcg)
-> > > > -           folio = NULL;
-> > > > +   *cross_memcg = folio_memcg(folio) != memcg;
-> > >
-> > > I think it looks better if we just drop the check here and reduce the
-> > > repeated pattern in below helpers?
-> >
-> > Completely agree. I did the same work and PATCH #1 does it this way.
-> > see [1] for details.
-> >
-> > Whether Barry integrates my patchset directly or lets me send the next
-> > version of this series is fine.
->
-> Hi Vernon,
->
-> Thanks very much for your work!
->
-> For patch 2/2, I'd encourage you to send it separately, as it actually
-> fixes a pre-existing bug.
->
-> The existing look-around mechanism already provides limited,
-> opportunistic cross-memcg access tracking through rmap walks,
-> but only for folios belonging to the same memcg as the triggering
-> folio. This is rather unreliable, as shared file folios may be
-> charged to arbitrary memcgs.
->
-> However, it can still hit the bug you describe in patch 2/2.
->
-> For example, when reclaiming folio F in memcg A, the rmap walk
-> in folio_referenced() may reach a VMA belonging to memcg B.
-> As long as the following check allows it, we can still perform
-> look-around in B's page tables:
->
-> invalid_folio_referenced_vma()
-> {
->    /*
->     * If we are reclaiming on behalf of a cgroup, skip counting on behalf
->     * of references from different cgroups.
->     */
->      if (memcg && !mm_match_cgroup(vma->vm_mm, memcg))
->          return true;
-> }
->
-> If some neighbouring folios mapped by B happen to be charged to
-> memcg A as well, we can discover their accesses and promote them.
-> However, the Bloom filter feedback goes to the wrong place.
->
 
-Thank you for the explanation. It is confirmed to be a pre-existing bug,
-and I have submitted a separate fix patch as follows:
 
-https://lore.kernel.org/linux-mm/20261224063133.2723749-1-vernon2gm@gmail.com/T/#u
+On 12/16/26 4:47 PM, Xiang Liu wrote:
+> Before commit 30d77b7eef01 ("mm/mglru: fix ineffective protection
+> calculation"), lru_gen_age_node() returned early when
+> sc->priority == DEF_PRIORITY.  Because boosted reclaim exits after the
+> first pass (at DEF_PRIORITY) when no pages are reclaimed,
+> lru_gen_age_node() never ran its min_ttl OOM check during boosted
+> reclaim.  That commit removed the early return so that protection is
+> always calculated on the first pass, inadvertently exposing boosted
+> reclaim to the min_ttl OOM check.
+> 
+> In balance_pgdat(), boosted reclaim (nr_boost_reclaim > 0) stays active
+> only when pgdat_balanced() is already true (if the node is actually
+> imbalanced, balance_pgdat() clears nr_boost_reclaim and restarts normal
+> reclaim).  For boosted reclaim, balance_pgdat() clears both
+> sc->may_writepage and sc->may_swap before calling kswapd_age_node().
+> Immediately afterward, lru_gen_shrink_node() bails out via:
+> 
+> 	if (!sc->may_writepage || !sc->may_unmap)
+> 		goto done;
+> 
+> without scanning any memcg, and balance_pgdat() breaks out of the loop
+> because no pages were reclaimed for the boost.
+> 
+> However, because lru_gen_age_node() still runs with sc->may_swap == 0,
+> get_swappiness() returns 0 and all anonymous folios are ignored.  As
+> also described in the Sashiko bug report:
+> 
+>    "Furthermore, during watermark-boosted reclaim (nr_boost_reclaim > 0)
+>    on an already-balanced node, balance_pgdat() clears sc.may_writepage
+>    and sc.may_swap.  Unlike lru_gen_shrink_node(), which skips reclaim
+>    when !sc->may_writepage || !sc->may_unmap, lru_gen_age_node() still
+>    runs with sc->may_swap == 0 (forcing swappiness to 0 and ignoring
+>    anonymous pages) and sc->priority == DEF_PRIORITY."
+> 
+> When min_ttl_ms is enabled on an anon-heavy workload with very few
+> evictable file folios, kswapd can trigger a false OOM even though the
+> node is already above WMARK_HIGH, swap space is available, and no
+> shrinking will take place.  Note that capping priority at
+> DEF_PRIORITY / 2 (64 pages per memcg) alone does not prevent this when
+> evictable file folios are below 64 pages.
+> 
+> In a 512 MiB QEMU VM with 512 MiB swap, ~270 MiB of expired anon pages,
+> < 64 file pages, ~172 MiB free (well above the ~10 MiB high watermark),
+> and a ~6 MiB watermark boost, kswapd invoked the OOM killer during
+> boosted reclaim even with patch 2 applied.  With this patch, 11 boosted
+> rounds returned early without walking memcgs or invoking OOM.
+> 
+> Mirror lru_gen_shrink_node() by returning early from lru_gen_age_node()
+> when !sc->may_writepage || !sc->may_unmap.  This prevents the false OOM
+> and avoids a wasted cgroup traversal.  Skipping
+> mem_cgroup_calculate_protection() here is safe because
+> lru_gen_age_node() is kswapd-only, lru_gen_shrink_node() will not call
+> shrink_one() under these flags, and non-kswapd reclaimers calculate
+> protection themselves in shrink_one().
+> 
+> Fixes: 30d77b7eef01 ("mm/mglru: fix ineffective protection calculation")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/bug/linux-bb7f3c07-5870-4b5b-b75a-4316b8d441a0
+> Cc: <stable@vger.kernel.org>
+> Reviewed-by: Barry Song <baohua@kernel.org>
+> Signed-off-by: Xiang Liu <liuxiang.277@bytedance.com>
+> ---
+>   mm/vmscan.c | 7 +++++++
+>   1 file changed, 7 insertions(+)
 
-> As for patch 1/2, I'll integrate your changes into the next version
-> of my series along with some other changes, with appropriate
-> attribution depending on the final patch.
->
-> Thanks,
-> Barry
->
+Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
 
---
-Cheers,
-Vernon
+One nit below.
+
+> 
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index 3db55735b862..fc8153cadeec 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+> @@ -4557,6 +4557,13 @@ static void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc)
+>   
+>   	VM_WARN_ON_ONCE(!current_is_kswapd());
+>   
+> +	/*
+> +	 * lru_gen_shrink_node() bails out immediately in this case, so skip
+> +	 * both the cgroup walk and the min_ttl OOM check.
+
+Better to explain the actual reason here, or just say:
+
+/* See comment in lru_gen_shrink_node() */
+
+Thanks,
+Qi
+
+> +	 */
+> +	if (!sc->may_writepage || !sc->may_unmap)
+> +		return;
+> +
+>   	set_initial_priority(pgdat, sc);
+>   
+>   	memcg = mem_cgroup_iter(NULL, NULL, NULL);
+
 
