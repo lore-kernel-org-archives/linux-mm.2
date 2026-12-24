@@ -1,98 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED564606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 12:16:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0A0C7606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 13:18:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIFnIY7c
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kij66E5d
 Received: by kanga.kvack.org (Postfix)
-	id 45D716B05BD; Thu, 24 Dec 2026 07:15:45 -0500 (EST)
+	id 003B16B00EF; Thu, 24 Dec 2026 08:18:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 435766B05BE; Thu, 24 Dec 2026 07:15:45 -0500 (EST)
+	id EF6BB6B05B0; Thu, 24 Dec 2026 08:18:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 323DB6B05BF; Thu, 24 Dec 2026 07:15:45 -0500 (EST)
+	id E0C646B05B2; Thu, 24 Dec 2026 08:18:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 0F5826B05BD
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 07:15:44 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 6BF50140C59
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 12:15:44 +0000 (UTC)
-X-FDA: 85578772608.30.4340F52
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf11.hostedemail.com (Postfix) with ESMTP id C11F140019
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 12:15:42 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KIFnIY7c;
-	spf=pass (imf11.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id C874B6B00EF
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 08:18:48 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 2D2A8120B3B
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 13:18:48 +0000 (UTC)
+X-FDA: 85578931536.06.72F769B
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 7AAB0140013
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 13:18:46 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Kij66E5d;
+	spf=pass (imf23.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798114542;
-	b=lBUtSp6Uw7n7pJ1weVt6W8Cy0hvCIPYeU9QsgS8yQmlAxyTZ2Y1UZs0xFDnley0D0LV+Du
-	vrZgfyjEDR1EbzaVhF/c6snczHa5Z/R08lcvYbftGN94OAv7mJx9IU+SPsTqbl/PINfd78
-	YgYHnk6OfoJ68h179ll8jJyyxQz0GzU=
+	t=1798118326;
+	b=httdBWd0mNQL33ijbNv3f5sHgjeO2LN7SigOxUeHY6SwsoeDdBZkeEvRtRREnBlUMzdp5D
+	sMnzu4WS/U37PzkVbkQr2g3tlSMUaeEaXtyWMXU4hyTpctELOVgNvq2lsfxc1G0g0ERXSo
+	bgNjNKNJr1tjxTyklKVD7D/pD4XuXOE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798114542;
+	s=arc-20220608; t=1798118326;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=HML0CLlTN32TBvCTe75UFt2WS1+KDepYdOu+zwfF1/g=;
-	b=qnpLe+Nlp7hDjMZC0MSiYZm/XqP33lrNGixqE7dGQnY3DIFaWFMf4GuLyMUtIvCu7a6zru
-	M5LnY/IWgX6dK9IHsYP9W8JkRCmhLVzcXMv2eQHfRbR2LwUCg2y9KRy2DYG5PbxNObMLxV
-	V7pJhYMRskT7b1shrTMsDT6gJ+SxMy8=
+	bh=GzhrGiJFyDwu6KBJ3gCwVNGRn2I1V2PrUPn+0VzVj8g=;
+	b=qqrYZ0smMpckyt1h119QQufQmTVPPlbjkV4/LHIsypjjrAxPonFC0J7NIbqhLQWmm/v7qK
+	bl970C6lqlEFScJ9Q1udOMgWvVd7kLFwdhvl+J6GXobH6y1L4M4A2sd05bHUJDK5VxHVSo
+	xR/yunt8pET97DfDpUicsvByK8hmFHQ=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KIFnIY7c;
-	spf=pass (imf11.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Kij66E5d;
+	spf=pass (imf23.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 50FDF60F96;
-	Thu, 24 Dec 2026 12:15:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD20A1F000D9;
-	Thu, 24 Dec 2026 12:15:37 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 9AB93446D9;
+	Thu, 24 Dec 2026 13:18:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 107461F000DA;
+	Thu, 24 Dec 2026 13:18:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798114542;
-	bh=HML0CLlTN32TBvCTe75UFt2WS1+KDepYdOu+zwfF1/g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KIFnIY7c911NXwIcFe+4w/Bj4wkoxLIUpW5uFtfqhLuDLVy65sfa2ZRsCgDj+Rr7Z
-	 R5Z8x1PkFirBfkez/1h0Gjp8VfZhmt8/ed8E7dCZfAqwxYpGNgrZAPj/9U4cfGv+Fu
-	 wWrslnWVB7Gx6tFEU4MvX5S4mhvhH0H0zQhsHeqe/E4sAUcBoBSyM0zSl/Fwwf8U/w
-	 WK9fh2ZWjrMqdAXfg9fTZYnfw0k+06ZslqCgN13cWH8/PEM91se9mVNPLuG6tK9XNX
-	 tNKum7+cb5L4p/U3Ql1yyCt97vMk8YznxEvOXqiizcFu02MeLegAfkG0Kwyp6HA7wP
-	 /t1gXWqHuANjQ==
-Date: Thu, 24 Dec 2026 14:15:34 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Pasha Tatashin <tatashin@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, liveupdate@lists.linux.dev,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/8] liveupdate: expose incoming session state in sysfs
-Message-ID: <ay0M5s-LZdaBjXSP@kernel.org>
-References: <cover.1797802756.git.chris@chrisdown.name>
- <5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris@chrisdown.name>
+	s=k20260515; t=1798118325;
+	bh=GzhrGiJFyDwu6KBJ3gCwVNGRn2I1V2PrUPn+0VzVj8g=;
+	h=Date:Cc:Subject:From:To:References:In-Reply-To;
+	b=Kij66E5dX/hUrZJyLB5wFBjfCm/a6EG2i5wI21xB22zLK+u/7keCT7abnOaLgIL28
+	 g29r3VzUerVzdNFaUOgSy6h55Qhko71dcc2g5sH71NTTDJ2Ow81SZKzzGTYMORNRbz
+	 leOpEVoRoFr5IFxmMvf0Gffw5itmz9XxlHx4cQhCAswa4O7XgyGSzmGiBKGrVPwkUQ
+	 5ta7KiElnMtrd/NtjIkV5W++UGMfXrJoGd2wQwtZv+87N0IB5OlJm4TgWX/k/XY9RD
+	 CBBurcl5a2L/CK2CJ60fLSPxaeCSC+E86ajWXhYHTpG7Nr0EeFSQSvlBzteqyLzbgR
+	 3t7G+UMkF4Q7g==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris@chrisdown.name>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 24 Dec 2026 08:18:44 -0500
+Message-Id: <DNSZQYKAH6H5.2FYIY4IF7VS9Y@kernel.org>
+Cc: <akpm@linux-foundation.org>, <linux-mm@kvack.org>,
+ <linux-kernel@vger.kernel.org>, <pratyush@kernel.org>,
+ <liveupdate@lists.linux.dev>
+Subject: Re: [PATCH] mm/memfd_luo: snapshot the file position only at freeze
+ time
+From: "Pasha Tatashin" <tatashin@kernel.org>
+To: "Mike Rapoport" <rppt@kernel.org>, "Pasha Tatashin"
+ <tatashin@kernel.org>
+X-Mailer: aerc 0.22.1-11-g2477b438ad1f-dirty
+References: <20261223153030.2289743-1-tatashin@kernel.org>
+ <ayz2OfFCVnN69LoM@kernel.org>
+In-Reply-To: <ayz2OfFCVnN69LoM@kernel.org>
 X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: C11F140019
+X-Rspamd-Queue-Id: 7AAB0140013
 X-Rspam-User:
-X-Stat-Signature: ntkcc9k14z6ubankwyodo1yt31drqdue
+X-Stat-Signature: z684edbfk6r1hqnefhc8njeox3b3yjop
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798114542-607418
-X-HE-Meta: U2FsdGVkX1/bf34uxkQmio2jB/nkJnKWxc3PeOVqDdXVsrZD6GIM+Vj8vZqDFXqBwmUb92vcSaYR8uDjG0imEFE0Fq2f7pmJfoYchOIJKi130uqg8DfsUPsqIPdnAYMZCNF/scmZKK6aq3RLCmExuYqrKF6K3x/i6Z2z8Ys7LVYRMekAHK9hGYQU8ibWdytrvDlqLpoT0Vu1BlBjXOAn+zu4hUEOBYxK4YOwcXWQ7vBv7xBTkQwVSrw7Gcby6sqNPHk1aXOeMVThr8Wmk6PqtIVheBrS35UlFQjXGE1yGEYqgipeBvwrLxpBE7z1b9qzkxjTkfIZzv9oD6e4/+bZ9dxjNyZSN6l1MVIHdCb/RsgkeG8GZSdduzq3KdP8RIP1ufTS5+mjdxaKG3oHGlcdQytg1cf+j+6FiIeV5Okc+CSh5W+eNPDouYcCvz2Uv15g3L4KVIT5Jzde2H81MVXx39SFml2TsHWyXHal+sjoGvDCRUSxvCVqYLEvST146tsALXwwWnOcRo4VR9vB+BxY6UKXA9hWiBe9qolibowMfdgTAb2k2k1F+VXxg6JpguMkVchwcmdqIBYvMc6qx4pRvNd6x96I/s1+JbqmSJwxuwm6DU4mMFvY1SOlejLzD5xUwQTiaoem084NcOuJlzHjHOVv2FlZEqYVebtM+umqMPNYR39spLXH6npftSK/XQSg/bpNLSqxmlQsQYqZnNhdZV0HBSrwcu8f09p+5raISCMCHQ4t9iuChSn5SFuw+H7lUjiHG5bTzPsDnGJb1SHHo5kI2pFR9yXMdoHJDwONwpg4Cr2t8cq/DNCmtwdy6A2U7LSMRHH8RzeSjTiG1r32eAqnOsNEChIQXDV5ZFh8lk22bmObhNkCkEfq70bLJL+PNvNCfpFY9qwNVGLQ8/TCHZ8FRAeQfJid6QPw3URzoFhE81uFwL51dgOiuviX0YLnj3xG5zkZR6Owq9TlFiz
- za0APbk5
- qVa73boNHpEWz0wqAHgsfPv0IRdd/XSLBtLY6g4885u9W4aZ+xc6WgVpW0K1EmkxLvcFVChVylJ7IX6mm3yZvfvcgu4Ps+8RDarxY/7jUjRdO1LD8VtAGHXeYnGHdVZHNwcJV0CEh91bjL+rkTSNADgd6KmXSWQwuOhnaFywX77NI6RpG7OQFEhGpQedDbr0HcWVFfrxjZTtIlQf7fBph2apMKuwVTSXcQHTkdI24RYArqy22B+87HIBa4poGzMXsQ+EMasFAj+Sqqo/uKFesXQh9UQYOxw9JZte/V9PGHnhHNTdpzVcDzG4V12jqTkpe2AssTQp5YlNy9QUvjC0rkh8EKqGg9Au8D1VCZWGl4En2Q/VyPd8eKZbO8uXwrPmwIKH3u+ymJ5m9Wq3SL0bVFWZMMsIHjFViNeKlEjtanb8DgStzcfR0X01tCxiHSdt4AeowuJ/gtFAHEfnev2SQ7YmiDYtXuwFkXwnB
+X-HE-Tag: 1798118326-957654
+X-HE-Meta: U2FsdGVkX19jrgaVQoIOuBftlF2Pw7UzJ2Ci/BYpi5RTM8W5XLAopUBcmGit/95AQg9KkCZq7tKSVh/sfese9uQGy4jz3Bwbz43RmMle9IPFCjrzz/OONKbW6L7NXb/PqeUyIA6ZJVIc5xTqvrxLOTA4UVD3AMVBNNdN8sAxk3uoLmWlyh+ghrSXKVIBlmFBUiQ0HSqSFIvVKCYmGA+TUhbUP1522weVXGAPeZD1D8CIAIWLIRCDMBaRMQ9r9058UyGSGdNXYbX5zXE6V22sgQLtuDRmCuKIRIa/3vu+c33rww3qm7/02oGWEED5s3sTn4Z125gQQz+pqs6C4V/lkZLF/FVKq4ZocyavWF7H3hLD1AQr8Z1yjeiS/EPIgCeNgO/2HT5nwbi63rpOpeO3pX/GnkfrjGhoi9VejFK0Rofux1agEgWI5t32NDXbPb+RV8N3x76lCvtGFIicMPwQxAEpYH+yhl067BjjeecqPumd0Z1bPDTyXTMLscbEa4cbdiaBGLub5dUZaF/96JIpytpkhC+EdaeWJj5a6Dca2cBI2JceUfiIVAxDdlIrGCXhhHZdcLjzakCkY3jvqeWfk/giJQiSTAI7cWiG4QI/d7w2PFqt8ssSyD9bMsLCsjtjGR5i69PijSHmsYytROy78t418bgGD4v3ecs/bSiWaXIz7JX4pemQrny3S5wm717CiaDd61IUJNJA9BVkKPHi+Aq2Uo5ICHEpoTljWqhQ7qy3Cpx92sGckmCoJPHg6Gyeoa+JYbMSwMNUP5b5dW3dXe2bTB+x44D5o+r2F2fA72Hv3olzVAEI3fvdIOV4pHWtGguSXCHq78oUvvCX9Og8CTW35g+/hGS+m2nvaWfvKax0uRDKAhVO5LfnjwuPwTGYVNIk8VJyj/iC8asWnD99C4qbRtSN3KXxxz6iDQWNd1ZwdxRyesP/t2ih/5omnf5YolecwE+TMUHauKEu5Sb
+ NOvskX3K
+ oXYy9+kQZSbU5sdkNK8jdp+7euSAdWvH9nxGQRk5gdIVnYshGNZKX4p8K5d46mLRVjvPd+1dvlN/V6JTi4FASS/xv/wJf1CRxAz4ikxbmsuo69dh6IIFbLTRxVTbD7dXkbr1gyt2kLKAqg06dIIGffujWk9hL6yeGItBQ9CatfK3rcKXWzxe2jbw90Q8bZS4wsPcM/vLh3laKxJQxwo0nUwFAnO3t+uV3N+gzvgB9WdvQgAqh9cckxYA2aJojBAy+FnfGFUhWV/2FdsBHYgOruDeOgIdVBu3plUYyBTnpXz23VHk2JGohLNN5RSmbKGE/999fBi+VApZBb1sM2hNnNqyrzqJelVfC4S1Lu6CoJeCrCoqR2ySj9grxz6FsaV/2WTvrv8K3EAPawjSeapzgZKuFV/m6jFtXjTGIpgxa5asqHGbXtVt27lnGN8p7lbLDp6g60wjh6QUy0F59YqVXVYdxVnBOdk537Ln/v87am7g/O+3LMm5OYNIEyyhYKJSTGi/NIoC/X9wHVbqtkEKWhSFkknixysKe6KKf
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,85 +99,38 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Chris,
+On Thu Dec 24, 2026 at 5:38 AM EST, Mike Rapoport wrote:
+> Hi Pasha,
+>
+> On Wed, Dec 23, 2026 at 10:30:29AM -0500, Pasha Tatashin wrote:
+>> Sashiko flagged an unlocked read of f_pos in memfd_luo_preserve().
+>> KCSAN confirmed races with concurrent lseek() in both
+>> memfd_luo_preserve() and memfd_luo_freeze().
+>>=20
+>> Drop the redundant snapshot in memfd_luo_preserve(), since
+>> memfd_luo_freeze() always saves the position before handover.
+>>=20
+>> Userspace can still access the memfd during freeze. Taking f_pos_lock
+>> would not exclude all position updates, as sendfile(), splice() and
+>> copy_file_range() can update f_pos without taking that lock. Waiting
+>> for the lock could also stall kexec behind an ongoing I/O operation.
+>>=20
+>> Use data_race(READ_ONCE()) to take a best-effort snapshot without
+>> blocking or failing the update. Userspace must quiesce operations
+>> that change the file position before freeze if it needs an exact
+>> offset.
+> =20
+> I think it makes sense to add something along the lines of the last
+> sentence to the docs.
 
-On Sun, Dec 20, 2026 at 01:41:19PM -0800, Chris Down wrote:
-> At Meta, we want to use live update to upgrade hypervisors in place and
-> preserve service fd stores across systemctl kexec. Our kernel rollout
-> stops automatically when host health checks fail, and it needs to stop
-> if the new kernel can't give back state that a VMM or service handed
-> over.
-> 
-> Today only the process that opens /dev/liveupdate learns whether the
-> incoming sessions could be deserialised. Opening /dev/liveupdate to
-> check would itself trigger deserialisation on the first open and can get
-> in the way of the real restorer because the device is exclusive-open.
-> The collector polls procfs and sysfs, so it needs a result it can read
-> after the event.
-> 
-> Expose the incoming deserialisation state as
-> /sys/kernel/liveupdate/incoming/state, so a collector can stop the
-> rollout on state=failed.
-> 
-> LUO has no sysfs directory yet, so this adds /sys/kernel/liveupdate in
-> its own file, luo_sysfs.c. incoming/ is a kobject of its own rather than
-> an attribute group, so that the next patch can add directories below it.
-> 
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  .../ABI/testing/sysfs-kernel-liveupdate       | 22 ++++++
->  MAINTAINERS                                   |  1 +
->  kernel/liveupdate/Makefile                    |  3 +-
->  kernel/liveupdate/luo_core.c                  |  2 +
->  kernel/liveupdate/luo_internal.h              | 24 +++++++
->  kernel/liveupdate/luo_session.c               |  3 +
->  kernel/liveupdate/luo_sysfs.c                 | 69 +++++++++++++++++++
->  7 files changed, 123 insertions(+), 1 deletion(-)
->  create mode 100644 Documentation/ABI/testing/sysfs-kernel-liveupdate
->  create mode 100644 kernel/liveupdate/luo_sysfs.c
-> 
-> diff --git a/kernel/liveupdate/luo_internal.h b/kernel/liveupdate/luo_internal.h
-> index 6c034be2d390..964261c55975 100644
-> --- a/kernel/liveupdate/luo_internal.h
-> +++ b/kernel/liveupdate/luo_internal.h
-> @@ -77,6 +77,30 @@ struct luo_session {
->  
->  extern struct rw_semaphore luo_register_rwlock;
->  
-> +/**
-> + * enum luo_incoming_state - Deserialization state of incoming sessions
-> + * @LUO_INCOMING_NONE: No incoming sessions.
-> + * @LUO_INCOMING_PENDING: Deserialization has not finished.
-> + * @LUO_INCOMING_DESERIALIZED: Sessions are ready to retrieve.
-> + * @LUO_INCOMING_FAILED: Deserialization failed.
-> + */
-> +enum luo_incoming_state {
-> +	LUO_INCOMING_NONE,
-> +	LUO_INCOMING_PENDING,
-> +	LUO_INCOMING_DESERIALIZED,
-> +	LUO_INCOMING_FAILED,
-> +};
-> +
-> +/**
-> + * struct luo_incoming_stats - Incoming session state
-> + * @state: Deserialization state.
-> + */
-> +struct luo_incoming_stats {
-> +	enum luo_incoming_state state;
-> +};
+Good idea,I will send v2 soon.
 
-Nit: in this patch the struct name reads a bit off :)
-And even after the next patch actually adds stats, it's still somewhat
-misleading because it mixes state and stats.
+>
+>> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+>> ---
+>>  mm/memfd_luo.c | 9 +++------
+>>  1 file changed, 3 insertions(+), 6 deletions(-)
 
-> +
-> +extern struct luo_incoming_stats luo_incoming_stats;
-> +
->  static inline struct liveupdate_session *luo_session_from_file_set(struct luo_file_set *file_set)
->  {
->  	struct luo_session *session;
-
--- 
-Sincerely yours,
-Mike.
+--=20
+Pasha
 
