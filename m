@@ -1,93 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2F63B606A31F
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 22:53:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 25B4C606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 22:53:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WpGIK9X7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rx4qa3pp
 Received: by kanga.kvack.org (Postfix)
-	id 2C9656B00EF; Thu, 24 Dec 2026 17:53:00 -0500 (EST)
+	id 38C0B6B05B0; Thu, 24 Dec 2026 17:53:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 279BA6B05B0; Thu, 24 Dec 2026 17:53:00 -0500 (EST)
+	id 316056B05B3; Thu, 24 Dec 2026 17:53:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 18FCD6B05B2; Thu, 24 Dec 2026 17:53:00 -0500 (EST)
+	id 1E25A6B05B0; Thu, 24 Dec 2026 17:53:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id ACCA76B00EF
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 17:52:59 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 16342A665C
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 22:52:59 +0000 (UTC)
-X-FDA: 85580378478.21.27AF0D0
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 59C20C000B
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 22:52:57 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WpGIK9X7;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id B0CE66B05B0
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 17:53:00 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 2929D1A0C9F
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 22:53:00 +0000 (UTC)
+X-FDA: 85580378520.29.1DBD155
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 7E3D220002
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 22:52:58 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Rx4qa3pp;
+	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798152777;
-	b=30/Zc86QSJ9PpwmbQ7scz/ozB+YihhjioMWdPgvRxJaCPR/wANnmTOUnvedhaPNkkGaz4K
-	9kFw48PTRLS0kvDS1UWlT4QMil0m4d3nfklhfCsTbRg4g+Ei3veU1H9x9GYODO5iDdwWDM
-	ipM9D85uI4GD4vaUpYrBpYMwQ2UzL2U=
+	t=1798152778;
+	b=O2YxaAmSaC636SHuS4TtAxtXWqaQ6gbCSnyZZKOlSs923gqyBqJSaaB3jDY1oZPzHOzU5m
+	cOQPP4byLCAqJttl3v6ltqQmg87z8uRZkawgGCx8Gr2+QM1iZ6129Eh//9u6W/iQgxedMa
+	WytaNHiwFtOCD3DAe1tYhvV5eBetWd8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798152777;
+	s=arc-20220608; t=1798152778;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=VB3QY/uc57eMIH3v3feh9DyLYHE41uHxhSaSBFhh/no=;
-	b=0x2tHfw+Kt4fhIAt/yC5WiCvlVI3PtZ7PgfAe8RR0Zk5Me2YxNflVlZCIu4Bro4HnRUTLi
-	Jg4K2lIf/MuV1uxgwVD2F0bIaSITUiXxxJtwYdebF4y8dcp3lKZWNhuSs++gF7nN9DGJ3F
-	2IMdlKesmOPen/PjKwTr5tdndmeQbcQ=
+	bh=qWESz6CqKaaqGkKcrVNTrb8WvMM3+JINfNIIQ8sW6MQ=;
+	b=5WLX3J9MdrSohmjReFHz+MUH2wgNh1bK7j4dnHvXN1Mbb/8l7S9NQKdn7LyXK9qzzYkgWB
+	jEUvZHBrjuvpt8H0Ra/Euwokzi6VBI8oVdoHqKiEOoT8luCCmLFzM4nv1X6LYo0el6hQi7
+	pvQskVVp7YSSjG2HGjgmKeuRfk38MXg=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WpGIK9X7;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Rx4qa3pp;
+	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E0D85605F1;
-	Thu, 24 Dec 2026 22:52:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CB551F000DA;
-	Thu, 24 Dec 2026 22:52:56 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 999F842A42;
+	Thu, 24 Dec 2026 22:52:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D9231F000D9;
+	Thu, 24 Dec 2026 22:52:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798152776;
-	bh=VB3QY/uc57eMIH3v3feh9DyLYHE41uHxhSaSBFhh/no=;
+	s=k20260515; t=1798152777;
+	bh=qWESz6CqKaaqGkKcrVNTrb8WvMM3+JINfNIIQ8sW6MQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WpGIK9X789PQI0D+8BTIr3yVdvyhs0V69HJGecTZsOp+962dvMHrC3TYF5VWqY2C5
-	 b0Gb3QojYKgQP8sJKP6kYkIV+FMBsrug4ya8gDpE2Ts1e7Gtriu09Zjunq11hfaRV1
-	 W+m/nWBsXMbhqRw0LiWr/qlqSDn0KyJdSzLg/5UIxUsHmlaXIlKwoPtfWsqyQ9KAnj
-	 xeTnYHAKKcbY6RLC3Q0Mho7VMmhIkwDYC2Th7kf26HbdhPkOVeRCeaV1grHCjw9s4A
-	 wBITS/2Q1IZQhyhe08D/IjqztNorL3C6Z4/WnZuAYANqNkh/q8q1/tHmvm42tS0AkA
-	 kew9He45Tc1Jg==
-Message-ID: <sashiko-outbox-287728@kernel.org>
+	b=Rx4qa3ppI1Z77k/SKQGA+h46SgOAECDsKMc4ZURo590G5oYmX4o2O1p/rLLxg44uC
+	 Wn04sKnrLSbZtRfYiBGBS2qABMxLbWzv7KbWfHAs2wZgQprqMX4uzwqSkCMHZoL0yg
+	 d9X57iQ8umS8PozzDQ+2QDWMqbBhTjU8AOrZFkqwxZ8oT3VPlEpeSpT08ujpaQCFyU
+	 grncWOc+P8LttKUZWyOFSF///iVydKmeM57OHLIW2gsQpm2OzNieVI4Fs9HSdQiBFj
+	 euTiuKt/PiCC89k50+8YwlaIIFwe/lXQE4CWoOe2SwXnlyFGFSHE8bw6tQE/LG2S3x
+	 G7jFQJtBv0quQ==
+Message-ID: <sashiko-outbox-287729@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 01/10] ufs: fix 32-bit truncation of directory page
- offsets
+Subject: Re: [PATCH v2 02/10] ufs: reject directory growth beyond max file
+ size
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nikolai Dokutovich" <ndokutovich@gmail.com>, jack@suse.cz, konishi.ryusuke@gmail.com, brauner@kernel.org, viro@zeniv.linux.org.uk, willy@infradead.org
 Cc: linux-ext4@vger.kernel.org, linux-mm@kvack.org, tytso@mit.edu
-In-Reply-To: <20261223225121.304-2-ndokutovich@gmail.com>
+In-Reply-To: <20261223225121.304-3-ndokutovich@gmail.com>
 References: <20261223225121.304-1-ndokutovich@gmail.com>
- <20261223225121.304-2-ndokutovich@gmail.com>
+ <20261223225121.304-3-ndokutovich@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 22:52:55 +0000
-X-Rspamd-Server: rspam04
+Date: Thu, 24 Dec 2026 22:52:56 +0000
 X-Rspam-User:
-X-Rspamd-Queue-Id: 59C20C000B
-X-Stat-Signature: ccurietrotrhjjrf6gfo6jh39nf54uag
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 7E3D220002
+X-Stat-Signature: a36yryk1e3xhqzf448zafoo7d56uzobf
 X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798152777-846970
-X-HE-Meta: U2FsdGVkX1/0WhnYARJ5Q+ZKL0V+vSydjnXsylLFbfYxorQCqpT4Cjd6ISlMjwWDk4KSfG+daDGsIOxUwOlKMjQV1pOUHcaup3QaI/kvF4csiFHFSvHywustdaenQd5UVTuCcNih1fyPpm/do/tSmQ64dF+JyXD84HzJa2vd4xSf2dfrOm99gPxEDUySFP3n+CRVeXPDibMac+U+FmQCwY+ak9JQ60QsAwgpS6L+S8lAZW48oGduXs5ilhdi9f3SFM/Svij5z9qp+B15KBSdA7gnqXEf2S2hcvtqVFCgJdft0ZQKzjVDwd7imdO4M7vmn+V/a3Oztw71azfaaSIZZjJ0usKlzW+XlKBqdhYV0wOgR7hbqrbHcmUbJpcUI5ze/VJPQ1GzRXdoRvpcecL9k/SAYhUG6XSCA3wT/aRrEKhVixRK1PEx12nIHzFX5iw4umiL+3o6+lImCnVZvWseqVUdD3UUg1R5MirUU1fIYpZbj+2e5YtEMgYm2hZYEHRid8v6yrxhVJWMwOrs0mQHQMHbvZvWNVMmjHUQG/45oCILk+2kWxLN0EagLZsCgIJb0GF6hlubPtwNOpqVbf+In/auxPvJzb7ePn+5IXIAJQBdfsmX6dUhmZCCKo8rkw2+/KJ83uFpZKRzeij6hxydScUOM8ALmaDT+iJ+HKgICkf1K3uC41iRkpOa0LmgmSHdjmH3xLSdiqNgpcYXN08ZhJg9rt3L6MDJSXoIKRdDuBDFS8DailwiID4+vzHSJULa2hIPS6uPaSvKjIkkKiiuYcWJpTGjXZ/+C2gwerZxqueI6HTxXighMOFpqZzB22ol3u9402nqFMZ3/j2R3AB18CPd4OY+BlefNUrdMghZzyKUEP0FD2wUfRVS4z+3NMmy+O/n7+M/ia6ZFbONnJDAMxTXxExSEmoLlYvFjU5dhKj2SIPJHhc4xPEKiWKHLHzbCgJlu8/m95lrWZdAePF
- jjenYvTZ
- 3X7cIJjv/x+sieQMYpRuuKc6YHPkoV7OCpBat2ZgL008zmdps2EIfXTX8NqLHDfQou+9FuBKcwzeItIHaoCufoUp0UlK1NJN6SRyYtEoU115XGoQvX2XM3GgZkwavMGbf3SeLpxJ+2+xhvYrfvGro/+QknDTHNpx+taQc4wugSGwMPEcooX6/RJifJIU2fR1CsRaC4QQJnVpp/oEjUdqGP7HHvvTDoK8ysk0w2pNRYy6jC/O53Tv0FGy+liBDh4LJ1yxTZFjEgx16CFEfTtIP//cfVesChEziPu+7qBLkfsjhEI4+AnCeJ1V7LIgPUmwgx8thpC8LuDt91+2AJjraGNOVCFwb/rQoY0CywEhVy8+xaX6r1Qm3+JpkIXaFdUK718PxGW26nbcgcXu157r+lq+q6VKXfWLFWmRtKVsZcCNlGY0N6qNr3b9CHaFajsI6Kck/IN4VhvPFg/6PBYC+c9bubTxTB7K/zxFXurUQbn5Lt/AEsYJcjc+AVlCUv2D4HEgiHPR+ipO03C3DYPRoRFgj00HTcoDU4FC7L3LdKTFBNrcLyOUlcY+ML5g0yiGTMi4xNtYITDD/rrk+rheem5Nn6bH6/pJeq46MjLgFqDsrW/TGo8ohnEFuiHPPFHcNdfQCxtr7zpX2noDDizGJl8UneOpzQY1loxO3ekzKS0EiKahFUKh9W/jBJ2JEOtkIaWpcQuW5Y5AOuHhxjQ4qb6gqRAvAaZN5kRerV80FvmjSohSAZ2oRlkqrrI+4DUvm1cNbJPydGEYhAmt4rl2qlk0V2D2mEUF4H2YAuXCaQXjlzDzx8+yXsyG7qjf+32n7pz51Vb8n5ciygO38NNAF1TOfQQ==
+X-HE-Tag: 1798152778-413118
+X-HE-Meta: U2FsdGVkX181bYetsAf7gPV4vIiV89gMwhO9RahhXFJ1Ans6Gg4zvTLrLfnKBFcdQ01WwyKEMW14gNy5bjxocqZxbMOaKWY45lc4CEXGvfePpRjzgH88ycNucBlzvv4K+DuuI86bARhPrsT17chovFcpROGSLAUZiRtcC2ZcgLwG6RDeLSnfLSqGTsgy4o45g82wzNBHPsZ6FSbzYLuL7Jsiytg+xZLnmrkFC7Y1xVrbPeIlya1rnDDc85KJAGyLqj1PJcJgIseyjEebdIXh4PKXdZSacqoFsmKwul5h0DrLSxIHcGGBpR7GVSi1eAO3pLczOZm5GuSubSgOS5oeXnUcgoqpoz+yuoUiH6j71qQQDeFmiIsgEwmTrWvLOlhQE4GGiuF17an3JfDltk54h+qw9mwhGStPSkQa/zo9NloivGJlhlG+Bp6i3UB2EgNg6eFUN5mpqIQZCi5IwYYd6HpHT0UrB6Tv21lvhE63odAHbNfKLYiAkTpnaeEjgVAkm1kcqQDI3wle/hL3vamsUwPZ8vaelOv5wvfDGUQu5wai0c/nP+/VE804Pysb445+yAETIxnc+m1IyCsZ4wbo/IniXBFTp/ToMnPzRWg7mQXKVUIB+TqWvn1AkvfE8AllcNSwJj93tWU8RgZF2xZfYMKimSnaweIr8m1EuCb6CIWy5MHleoZlCQCwdvWl+Gqu/GmaqGAkQqNZFoyqTuTN0JCTptl8k1BnK5femri+K49eIeMjPuPAU9qP95RKBHHt4IU8H6Xzhq8HIK3EBeRlD5pz8RJTM7VW8hky0Cm/O8i6jybSeYGbEOlb87nloDDzy0FJ5nH9LoIWNlA4UEDt2PYKgyHdIQKYKTVH+5UoFHKziG3IgvEGFniWn3n2KF+MQ7dPohMvY6eIEF2QTuK2nyLHlP4II1qyFg8k8JEUH8ki8gD70wDNtpEJ/9jesxluTlEpcMM2ErtUFhMm0HT
+ ulyCbnSi
+ 807bzIyRUvvcSnjguSK/2/p3myT6cfTsbQEHS1Rv9t52hr3yLi7Q4W86g7yyQ5y/RBxtqJIqmphc/BsPf6v5CyNP5R4Aukrrpx5f+7joHocADRYQwZPbjI2QR46p1N3wW8QwE7Dl07r+o7t449na6uM90pGESi3XjNJ45EamUvk639DVlFgnysm20zVkowYYjHfnc9lJjdNDbr8ppcNwkI7GOoXZVmPZdA339dAHnjwCj7a+htLRmDcvdwQ78CFb6zLM2gLyYl7iBClda6ftQ0UtTofm46uK6eq9jtDqV/sPEt7a5Kn1Ayn94uX6wygwQhHpxToo2VxRg6Y/jOSLVLwgVnpJ1CHLIWTBSS2d/b4p2j3uZ7TgAan7r1dumb6CoYEAkzqXdKGh87wGc3LZp9JGXDclUFO+kw+OyPpIYlQ61NLz6v9ANvIItP3DBLL3Qvj/CvosZpFY1Xut3fiUd+MO+/lPzWuuPuoM4BztPwuE5QGEE9uZWEYIfcwfF3+XsefiIGPe57MCeJpaSKrD4ep21WIjQFwsRC5UOVmSupJ6BMFxUQ0nYv8/8ErhZkfIn5w5xPbmbur8aKDb3fXIGHfTqjTBLiTTepU5edlhPW9gBsdJJ7/Ty885W9En04amF2xZ+7yacOpAQ18W0257DFVbPXxu4EKaRZbXbrYrVo1nZeRaewNj0linL3dyDTXKcx8LVAOxzVHjbztTiCKSELj8y7iYvlYXKy+vV/7Ljw/d6FIpWbdBMBXqNC3b+5yZsumxvbYteXtEuzaN9LeMZ6c8aR819FNbzOTqEIddnJHrP9UkHKwt5jNT6+4QpBXxoZUhgxndWVkQRm6Ro1iL5wpdHXQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,65 +98,59 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] ufs: ufs_add_link() installs folio at ULONG_MAX index on
-  32-bit
+- [Medium] ufs: ufs_add_link() caches folio at npages before s_maxbytes
+  check
 --
 
-commit ced55304be77279451c3f199fa4c4367e608804d
+commit 159f067f57642b9b387db143bd2fe6500553ab9a
 Author: Nikolai Dokutovich <ndokutovich@gmail.com>
 
-ufs: fix 32-bit truncation of directory page offsets
+ufs: reject directory growth beyond max file size
 
-This commit fixes 32-bit shift truncation in ufs_last_byte() and
-ufs_readdir(), uses i_size_read() and i_size_write() for directory size
-accesses, adds bounds checks on directory entries and debug prints, and
-rejects invalid directory sizes in ufs_iget().
+This commit adds a check in ufs_add_link() to reject appending a new
+directory chunk when doing so would grow dir->i_size past
+dir->i_sb->s_maxbytes, returning -ENOSPC.
 
-> diff --git a/fs/ufs/inode.c b/fs/ufs/inode.c
-> index fec701330d67f..e653f04851354 100644
-> --- a/fs/ufs/inode.c
-> +++ b/fs/ufs/inode.c
-> @@ -681,6 +681,12 @@ struct inode *ufs_iget(struct super_block *sb, unsig=
-ned long ino)
->  	if (err)
->  		goto bad_inode;
-> =20
-> +	if (S_ISDIR(inode->i_mode) &&
-> +	    (inode->i_size < 0 || inode->i_size > sb->s_maxbytes)) {
-> +		err =3D -EIO;
-> +		goto bad_inode;
-> +	}
-> +
->  	inode_inc_iversion(inode);
->  	ufsi->i_lastfrag =3D
->  		(inode->i_size + uspi->s_fsize - 1) >> uspi->s_fshift;
+> diff --git a/fs/ufs/dir.c b/fs/ufs/dir.c
+> index f23e607a3b2cf..0d73fa9d34159 100644
+> --- a/fs/ufs/dir.c
+> +++ b/fs/ufs/dir.c
+> @@ -343,6 +343,10 @@ int ufs_add_link(struct dentry *dentry, struct inode=
+ *inode)
+>  		kaddr +=3D folio_size(folio) - reclen;
+>  		while ((char *)de <=3D kaddr) {
+>  			if ((char *)de =3D=3D dir_end) {
+> +				if (dir->i_size > dir->i_sb->s_maxbytes - chunk_size) {
+> +					err =3D -ENOSPC;
+> +					goto out_unlock;
+> +				}
+>  				/* We hit i_size */
+>  				name_len =3D 0;
+>  				rec_len =3D chunk_size;
 
 [Severity: Medium]
-Can allowing inode->i_size =3D=3D sb->s_maxbytes here let ufs_add_link() in=
-stall
-a folio at page-cache index ULONG_MAX on 32-bit kernels?
+Does this leave a folio cached at index ULONG_MAX when ufs_add_link()
+returns -ENOSPC?
 
-On 32-bit kernels with large block sizes, sb->s_maxbytes is MAX_LFS_FILESIZE
-((loff_t)ULONG_MAX << PAGE_SHIFT).  After commit "fs: fix 32-bit truncation
-of directory page count", a directory of that size has dir_pages(dir) equal
-to ULONG_MAX.
+The s_maxbytes check runs after ufs_get_folio(dir, n, &folio) has
+inserted the folio at n =3D=3D npages into dir->i_mapping->i_pages.  Even on
+64-bit, a full page-aligned directory at s_maxbytes caches an unneeded
+folio past i_size before failing.
 
-When ufs_add_link() reaches n =3D=3D npages =3D=3D ULONG_MAX on a full dire=
-ctory, it
-calls ufs_get_folio(dir, ULONG_MAX, &folio) before the s_maxbytes check
-added by commit "ufs: reject directory growth beyond max file size".  That
-inserts a folio at index (pgoff_t)-1 and leaves it cached after -ENOSPC.
+On 32-bit at MAX_LFS_FILESIZE, with commit "fs: fix 32-bit truncation of
+directory page count", dir_pages() returns ULONG_MAX.  A full directory
+reaches n =3D=3D ULONG_MAX and leaves a folio cached at (pgoff_t)-1.
 
-Page-cache index (pgoff_t)-1 violates the MAX_LFS_FILESIZE invariant.  Duri=
-ng
-inode eviction, truncate_inode_pages_range() finds that folio at
-lend >> PAGE_SHIFT and truncate_inode_partial_folio() wraps end to 0,
-skipping pass 2 and risking BUG_ON(inode->i_data.nrpages) in clear_inode().
+During ufs_evict_inode() -> truncate_inode_pages_final(),
+truncate_inode_partial_folio() wraps *pend =3D folio_next_index(folio) to 0.
+truncate_inode_pages_range() then sees start >=3D end and skips Pass 2, so
+clear_inode() hits BUG_ON(inode->i_data.nrpages) if Pass 1 skipped a folio.
 
-Should ufs_add_link() check whether appending a chunk would exceed
-sb->s_maxbytes before calling ufs_get_folio() when n =3D=3D npages?
+Checking s_maxbytes before calling ufs_get_folio() when n =3D=3D npages,
+while keeping the dir_end check for a partial final page, would avoid
+instantiating the folio past i_size.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223225121.304-=
-1-ndokutovich@gmail.com?part=3D1
+1-ndokutovich@gmail.com?part=3D2
 
