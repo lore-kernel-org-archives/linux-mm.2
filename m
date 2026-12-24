@@ -1,72 +1,72 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9818E606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 11:46:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6E20B606A320
+	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 11:46:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nU69CWSl
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zd81KyQo
 Received: by kanga.kvack.org (Postfix)
-	id B72FC6B05B0; Thu, 24 Dec 2026 06:46:17 -0500 (EST)
+	id 7F0C66B05B2; Thu, 24 Dec 2026 06:46:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B4A026B05B2; Thu, 24 Dec 2026 06:46:17 -0500 (EST)
+	id 7A1026B05B3; Thu, 24 Dec 2026 06:46:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A5FEB6B05B3; Thu, 24 Dec 2026 06:46:17 -0500 (EST)
+	id 6DDF16B05B4; Thu, 24 Dec 2026 06:46:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 7F5C16B05B0
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 06:46:17 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 01AA21C4638
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 11:46:16 +0000 (UTC)
-X-FDA: 85578698394.03.ECBAC87
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 61CF6C0008
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 11:46:15 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nU69CWSl;
-	spf=pass (imf28.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 4F5A86B05B2
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 06:46:22 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id C4DACA8C18
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 11:46:21 +0000 (UTC)
+X-FDA: 85578698562.09.449F208
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 26D161C0004
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 11:46:19 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Zd81KyQo;
+	spf=pass (imf20.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798112775;
-	b=rPoudxQiTKqKWlsFoY60knqYuOJvysFNK6EVfQ/44rTag14wnDCSTylroAAayZXSnVHwYY
-	zL4GqN1EfuaJoAAq9jqR6yazx+C00e4EK8/7OYTf9b0SD/OM5v2036Nw/i5rWsLLYoGvai
-	Ag27mPn8uo62CYmvuqOksTMYIlOLvKg=
+	t=1798112780;
+	b=xGBSqLrO/EtGLic7sxOZaywu2zFNpFt/8G4gpieVQQxuPTazpmTR2ZysptI16Tr6f/WXYH
+	yKfOqBZDIokuiUrpHV5hIs2uxKIFJV48nlE3mkenjkGYgfOmKKIrUrUex+WGhCtNkUx9js
+	BRXcvyMW6sIuIbcEiRBAEPwQyHpQJ1U=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798112775;
+	s=arc-20220608; t=1798112780;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=PCnMXDKjF1n7ZobIsRpnyOfKd3idOanNUK9xBFfKlpI=;
-	b=UJON4Z+nKVwzDb4t3GcevIodI3f4+5iu3EYKrfvwTe7q5NTFxBrY9XPDJbNKF+5ndzoyx8
-	QTHzu4iK46FrxG9Wc9jcEf3YaBndXYsoLwlXMZDv+nyRQyh3QHS9MfDYA0VIGxJMN3Yft0
-	y+yzvzfFit1Q1OXIzc6v6zniZhYWAYA=
+	bh=w5dnOwhVVi6fSAQSEzuNEXn2QHI2gxrIW54gsSx886I=;
+	b=8MZwpZ/8/cO8NHXAM2fUbJ8+ZMsnfutN/9Xi8XYNLq7gEILDemwjPDkh8mTZRAQPe4yCC9
+	2PVL1ykR5dtGdk8GvV3NuqrxPUbbHSDc/ghHh41Tm4dE9iitNFQh50fEqpi0yiw42Iapa3
+	+XBBfGTfh5w+MZUg0Y9IZudqItGyUd8=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nU69CWSl;
-	spf=pass (imf28.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Zd81KyQo;
+	spf=pass (imf20.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 21D61601F1;
+	by sea.source.kernel.org (Postfix) with ESMTP id 6E67A4183F;
+	Thu, 24 Dec 2026 11:46:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50E5B1F000DB;
 	Thu, 24 Dec 2026 11:46:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF51B1F000DA;
-	Thu, 24 Dec 2026 11:46:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798112773;
-	bh=PCnMXDKjF1n7ZobIsRpnyOfKd3idOanNUK9xBFfKlpI=;
+	s=k20260515; t=1798112779;
+	bh=w5dnOwhVVi6fSAQSEzuNEXn2QHI2gxrIW54gsSx886I=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=nU69CWSlTQEyS5Wfs4zUmuDtA1cu8f0ZrMSY5J+jPFfRUpghq2oT5GdNAcvUlOgDc
-	 cB4lvlE+GrGyAvmgcv2Ul2nl8SyCObtPn5fPWfKZJ/cHNyruHevbFpES3kU6RK1LLQ
-	 HL9YO480PjLO4sCh8Tx4LoLebTl5AAgFfi3inUby6a3uCCYYDDWceFNznAz6clN8K9
-	 kEMOe41hXjh8Z7oxHWvXPBY+iS12hKPtODM1A5F1EA/NIECKyf+G1vFPMyeRNct9w5
-	 CEOWo5oQHeSeURE5K+Sa+gCGY1lk8hCW+IrAspiGGkZJy76kmNupVijvPrHKOvjvHl
-	 TS4NFG9qhLBVw==
+	b=Zd81KyQoHp+/2mAV3T0lvIaF56uMYDl5pe9z+rr9n8l78ixQZCJv9SG1iNNARswbp
+	 jyfbxQaq5wia/gdFxMoHjmSVohJGirdVua4ZKBv8pYeR/kfegn6dR7XehWfC6c00f0
+	 w/Aqgziyr/BeF2nPBXZ98FqXYa13lNwu6HJaxLySM+pIgrXuuUe9zkZaQ/kZ466Em6
+	 2p19wYCTsY4Bm+WlTbczn5gBpqpGNXaqymZR2XkVqAAgvaJuCB8YiTP9y9rkW71Yzn
+	 P9AfTOMi28JzdBfbwXmuEnsC4Tx8KLuKaaeC1FPinTkhumjRWALyAAGfauJGj4Cb18
+	 bWdU3NKcavlsw==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 03/18] selftests/liveupdate: Add tests for preserve
- and retrieve user argument
+Subject: Re: [PATCH v5 06/18] liveupdate: Don't WARN if tracking a
+ retrieved file fails
 From: Mike Rapoport <rppt@kernel.org>
 To: David Matlack <dmatlack@google.com>
 Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org, 
@@ -83,24 +83,24 @@ Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
  Samiullah Khawaja <skhawaja@google.com>, 
  Shuah Khan <skhan@linuxfoundation.org>, 
  Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>
-In-Reply-To: <20261123233924.3970932-4-dmatlack@google.com>
+In-Reply-To: <20261123233924.3970932-7-dmatlack@google.com>
 References: <20261123233924.3970932-1-dmatlack@google.com>
- <20261123233924.3970932-4-dmatlack@google.com>
+ <20261123233924.3970932-7-dmatlack@google.com>
 Date: Thu, 24 Dec 2026 13:45:59 +0200
-Message-Id: <179811275979.3033804.6488676130386092791.b4-review@b4>
+Message-Id: <179811275979.3033804.7765342552140987311.b4-review@b4>
 X-Mailer: b4 0.16.1-dev
-X-Stat-Signature: ubp73qio1ywep8b5zo6z3xqdfftm3r8d
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 26D161C0004
 X-Rspam-User:
-X-Rspamd-Queue-Id: 61CF6C0008
-X-Rspamd-Server: rspam09
+X-Stat-Signature: xuk5j5u8wrktxirin6e6rbgwzq5gg15k
 X-Spam-Status: No, score=-10.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
 	autolearn=unavailable autolearn_force=no version=4.0.1
-X-HE-Tag: 1798112775-917589
-X-HE-Meta: U2FsdGVkX19Z7SIIZY8HOvA0784INlANbXAXx7rgw2n0B5NoTzY6UOJI+OseftwS75oU/gPzzg03lnphV4iRNg3h6Zu238/poXAmf6WWWIQLa4OWRedm2e44g2y0f3ICpap8b4ZEWRQf+qHhj+BkQ3M7eWBzMWlUhmLmJMIbgHRl6lZXX9q7H6D9zLEj/OS4IkQX6e4mYXk+S7qQXqbTsaw0SssFbjfmhHu9wr6mNJ2Vl1lLDaawaYeUDWN8KLBEEzzVkMyrdjTyI78lIzrNXUs4rXyuV98r5Z9ZaI8RqnROV2f+KyDRhCMrJDt92s6qK9aEeWfG2Ul63GHwwt8VFhdr+LmqcSz6B/z57ZudelwwpTRM3t/3RTx/0eKp5ES2OmieNltnxQuyhnjwwV3HcRxwMz9OBeX9IovRWg908lZ8HCnDtJ5/lI5UasNXJEYzUSC3y6WH40V1TCh47ekD7fvEwSStnMM8RZEzrRKKqf0zwH88T+xAuHYXYq3R9LIddNpjhtUH4IX8l8sPgIW7cSPR/6Wp9ot9y6unYZsmLo+aVwotBYKgYju7oKSW4zGU0ZucR6WtFckpyBju5Df+LQZrURvVizT9uleVHfmTifWUtysw64dNhI3TH2j8ye4ThQ0YqqFuMoTZ11UP2OcTPUp7joTKwMQs6SPM85b7G42jUipt5uzRh6h2HDbUKcR5WeyK6od7Lr3FGCu0gDhc6kyqZEuvTLtWdjIwa1szEmcP2ju5KGnFVvPEOWjN64ekM7xZ6GWzMSdFcLWoUcwENH9wkcaKfTQFh84ZqbzHtRTF9xfxgQjRU9cfLgM9SZyktumHF4UrLgxlhJ9LFSvEYaR2e0IUK/AMNLLJ+IEPCAe+X34d0Nu3VcGHlqbyHlefrHspygHUec1hlg3KVAGxtl+x1yONsHRkiPHtjhMPmLh772uPE2mSl+WrrFiBzXQQCdy0D/5ncx4/B2W5nGs
- fdiPA8nz
- n80u8mq7+GenrR+EpMbMjjXH3eQpXNRWKDpk1JmIbplSrxtKf5BIOFYPAhbyA4yCw1Ij1HN7jfNAw1eaYjK2w6c5EbRkIZQtwDm5f4yJF1jRbKiaClKIsB3UGY3ktgWvvNPo1TE+YHgFGbEViWHyFRDUaxUm/TDb4pTHiaG4ozeTBP8eDO0SVrizbiyFETAJSnvoVZGscj54rw+g5nC1NNB/1qlDZsmgegomorHf51ATfOuv2ZgT9UmSZb5kedfvzw12U4//o83iygZauh9W4yVb8i1TVkD/Of7u+8IOfczJNO7G+/Tp16JLtxHQAhmdY4ut7IYjw4e75BWsIUYxBUa5gMb+UrEbI2Jy1qxOAU8ju6EGT+YdZTWhDSK7f91TMfwPctHBM3ORUXOdNt3nsK05y/dQ9lISOarPORvzEJFGeUH2ioq/wOa0S+x5oziq46Wr08uArarGLT295n/n0UAruwA==
+X-HE-Tag: 1798112779-388006
+X-HE-Meta: U2FsdGVkX1/EjjuQsOiQjWWwkg3zV8PNu+jETGj7Pe0KrPKIBxxxBvwfoOf/FFXxDcOEs955fyZ+Qk5mgdetOiAr4J2HNZuCI1lRcI9kXv8LjG+u9HxRStJsp710R2HrCkzcVIECHlPTzEjre2tUqeg1UxUC2LupSY78e8PEtg3KAzfYoku79jksHJBXLcThf+kjCffMEctKDJnoSjfxft7O6PuLGxao+JbIDG/5Rf66kpfCvfgken1nGcXvwjW/tR7GwoMOYzjRtm59+dzbwx3pB5xiw04waKVDHZWs1Qcc7crqxjJbUiFj78BDae/jT/ng4/MH0KRN3RW3Rae+RyRRipYYtQKQwnlXnmy9/JrvMf63/1QlWM8YunbY2L0YN751xYnwZIaT4gSLl0uBXhCRVWF/GZsmOdQF5kNDB5J+Yqnc9JJ+gvAyJeAm4VUaGFEeAjM+jk6crnqZmEqJFT/LurHpkfeTDB3hoYmwDHEuEdZjMEy3mAuLWP+9LOR5G3iA1gWO6U5XPKA5WFZ7/QL6AyP/z2Iuo+kxsu6uTVaMjjs3l4Xw8rvQtIxXlteRfn147+mJgsiV7ryExOItUC88weOHLZrxT3Y82oPN6IP6kqk2fPZVBm72eqO8GSAXuOa9JDISfVLf085P0FrCFBULC11skUKKHTT7ymESOhhq20OpVO0nWXUioEUge7XjUMa/cKeNjLubM1vEjmFQY7Fmsopb3t6JfkadE42Sk+XO+MGfpPey57AlkfYvrCWyf3ioiOSU2g3fH+h7f97FQ7yoDKm/Sa4m+08c4r7PblWhQFwwmXlDqMoKDP14vcdv2AEumCS+2TFLNzRKre+YR1TMExQv3Q24pbBh4iqxOre/TlRWpMuBcaBtkAPPnmVLp0eztZS7Kh8PuwW+gjHgnf0I5aP+EoQUHwnnMfOyE4P+NPbnkgsJUIO5DHpkPJKmR0sTZsmxf/54DTtfFsV
+ R+B7/ZTj
+ B/uN6dqPBDsBFPTvmcX1rhkZIhyZFcrsZZhG0thjxhRhJCHAihMDf7daEXKag39mMFIBMN4fgkRqBlg/9yd+F6Etm2wEfL96ODDvHICsZAH9rtJ/Yn8giNpbj2mBRpWulTtentr7urwvehfxW3ckW5Yffe7Cp47tZju4Bu+Cu5TXrqfIzphcA8gPQqG4sX7OeQ9F9bHRm7V0uxvLwDZbUsFB/XEOjDPZvcHyHPRQX6dTJeIWkrCEinRLpZoplU6R2AESITlWxxqxj95fHNhC/lIWZ6MU0h31hZY+6GurwetlyhjC9cGamaVdxKUU1+VnJdFsDAixxDL2RfxNrNBpzuoUjGzgfMBm4vW/KCWTc7nnJCtDxhCxTr9xKamxhSLccN4b32SvXXJ+J47EUmicxrYXEDY3gOmCouBS67/QbZW5kMTjCj0jX/HJGuD7tPRkFt+RI
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,17 +111,26 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi David,
 
-> Verify the user argument support in LIVEUPDATE_SESSION_PRESERVE_FD and
-> LIVEUPDATE_SESSION_RETRIEVE_FD. Add luo_session_preserve_fd_arg() and
-> luo_session_retrieve_fd_arg() helpers to libliveupdate so tests can pass
-> a handler-specific argument.
+> Handle a failure to add a retrieved file to luo_preserved_files instead
+> of triggering a WARN_ON(). Make the failure permanent, and keep the file
+> until the file set is finished, like any other retrieved file. Only warn
+> if the file is already tracked (-EBUSY), which would be a kernel bug,
+> since a retrieved file is always a new file.
 > 
-> Add a preserve_memfd_with_arg test case to verify that memfd
-> preservation rejects a non-zero argument with -EOPNOTSUPP, accepts an
-> explicit zero argument, and remains compatible with callers passing the
-> legacy struct size up to the token field.
- 
-Maybe add a test for E2BIG as well?
+> xa_insert() can fail with -ENOMEM, and userspace can trigger that with
+> LIVEUPDATE_SESSION_RETRIEVE_FD, so warning about it lets userspace crash
+> systems with panic_on_warn.
+> 
+> The handler has already consumed the preserved state when this happens,
+> so the retrieve can't be retried. Keeping the file ensures that its
+> resources are not released before the file set is finished. When
+> finishing the file set, only erase successfully retrieved files from
+> luo_preserved_files, so that the id of a file that was never added
+> doesn't erase the entry of another file.
+> 
+> Fixes: 00d0b372374f ("liveupdate: prevent double management of files")
+
+I think it makes sense to merge it earlier as a fix. What do you say?
 
 -- 
 Sincerely yours,
