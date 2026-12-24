@@ -1,93 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6D295606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 05:40:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 70782606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 06:25:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RpJ1L52Q
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dGZddRWL
 Received: by kanga.kvack.org (Postfix)
-	id 5CA426B00EF; Thu, 24 Dec 2026 00:40:18 -0500 (EST)
+	id 6CB476B00EF; Thu, 24 Dec 2026 01:25:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 57D2B6B05B0; Thu, 24 Dec 2026 00:40:18 -0500 (EST)
+	id 67B6D6B05B0; Thu, 24 Dec 2026 01:25:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4914D6B05B2; Thu, 24 Dec 2026 00:40:18 -0500 (EST)
+	id 592036B05B2; Thu, 24 Dec 2026 01:25:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 2295E6B00EF
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 00:40:18 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 9EB081C4368
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 05:40:17 +0000 (UTC)
-X-FDA: 85577776074.16.AED0C8A
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 0040280004
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 05:40:15 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RpJ1L52Q;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 3BCEB6B00EF
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 01:25:28 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id B681DA06E0
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 06:25:27 +0000 (UTC)
+X-FDA: 85577889894.01.82DB0FD
+Received: from out-166.mta1.migadu.com (out-166.mta1.migadu.com [95.215.58.166])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 82FB61C0002
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 06:25:25 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=dGZddRWL;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf18.hostedemail.com: domain of qi.zheng@linux.dev designates 95.215.58.166 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798090816;
-	b=YSBDXT0P8j9HIBn2J8sz95N7RV2wt/OClQ9FBgO5+SYihhU2HEt+ibq8s12AwiKN+CwnwI
-	ZEGdT+3f6L3ZROYpQoNZ445ddjeUSDM81ntfw24wvyamZOCAEDeCOnQ+APzhoVN6bUBq3y
-	IH7/OdUyY0A0kdGuLgU+feqkb0V4Oyc=
+	t=1798093526;
+	b=tB/cRvLTuW3zlYzGknq3QE0XkIs+nkQR7IL9+/bByLz21FB7M6l8k28XF409UPXIuTyfQh
+	yJXz/wxhOeB9A9J+JM6WaccBFmttoMVWokuojh0ZfOJrVxjUZoibgPEUgFXbVj91MKD79b
+	jqh5XMzBAA20hFDNSuZLt7r7MBj8jl8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798090816;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	s=arc-20220608; t=1798093526;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FeTec0OJNpKbTPPi/IhmQqP5Fn/H0FN1p4XBEYY0POQ=;
-	b=IqhEU8QrIVxrpeZ+S4xLSO3RJRCKzrzgwtlcdwAVNJGc4qHT4C6vg7mu1z1nnEJusdkxJe
-	ROX4Wt7/mC1ZofW3bOpUSnddnMrFPr7BwTllaJhuIuAOc9P8zqzYXMB+dsBhJq00SvoPVz
-	JdLEG8WDWrEAATQuO/IxicDgVlKTv6I=
+	bh=RuikMftlR/mskphUSVhfzRRFxwNmISL8g8BQG5MfmSM=;
+	b=ve5tYrEPfAZgVWOzdjFM6y+HSQIg/K3IPkew3y1v/HrszlK3rWUl+hB/Pf+nZy3v/eItm4
+	I/E6i/7OjIvJONSAQLPnV9jirmjNAJNl6fs7c04DjByw41Puf56Ccc3+DWN/c8HFI2Mid2
+	3nFV4VplWo0xVkycYNed2NR5U+wvzis=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RpJ1L52Q;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 44E18601F7;
-	Thu, 24 Dec 2026 05:40:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B07151F000D9;
-	Thu, 24 Dec 2026 05:40:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798090815;
-	bh=FeTec0OJNpKbTPPi/IhmQqP5Fn/H0FN1p4XBEYY0POQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RpJ1L52Qzc3qdSzWiWAqtjxw9R588j1MebJGH2rz0GUkAFRSnrSq+uQx9ItCKl+Pd
-	 /zv/nro45b1EcH8lCtMEyxb9utcx3o3MOi0UdOx7N6XxpWn1O7Oz0/8Pv9iPRjc6U1
-	 CYdPdCH6pzIQOkz/SwGV8mjh2b9gCuVvWmoLsBao2Ut3kKIc67EHgCDldAJceHuKPt
-	 XMS3eHBfCWWg/QYi4sBzYOJRNbQaq+s7IW1G+u1kF40IcyIIG+4Z2AigFH/z9eAUVo
-	 c+K0MwbfJ5+6+cVGrfXhYqRO10yiR1GQJ2sYB7yLzjYBNcBf7MeiFUJB8RWo4CX2fd
-	 edWEYr7CTfyRA==
-Message-ID: <sashiko-outbox-286900@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm/hugetlb: mark boot-time gigantic folios as not
- tagged
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zhenwen Liang" <zhenwenliang@google.com>, "Andrew Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org
-Cc: "Muchun Song" <muchun.song@linux.dev>, "Oscar Salvador" <osalvador@suse.de>, "David
- Hildenbrand" <david@kernel.org>
-In-Reply-To: <20261223053956.168184-1-zhenwenliang@google.com>
-References: <20261223053956.168184-1-zhenwenliang@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf18.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=dGZddRWL;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf18.hostedemail.com: domain of qi.zheng@linux.dev designates 95.215.58.166 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=5uAAUCql4U05JY61ZGW+iF/oUn8B4ySSC+QWEj8HOqU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798093523; v=1; x=1798698323;
+ b=dGZddRWLUrlJzzhvI5TDUXvaWvmYfV3ak6oCeLhJcab3akQ1Eb3EpocLNzP5P3vOIWaUjLOb
+ GMMZPUma7bff8/W/lUiW09KzgwuJOHjaEcZswHN+QklcHQyFJ8V2/ueIJgyRpmCF0Vb4Sc9bPr9
+ VTbzHRQvCWjxnYAOHtCO4PJU=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id b53c88cc731f39af;
+	Thu, 24 Dec 2026 06:25:21 +0000
+X-Mizu-Trace-ID: b53c88cc731f39af
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <b9b25f3f-49d5-44cd-bb05-db71ca865db6@linux.dev>
+Date: Thu, 24 Dec 2026 14:25:12 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 05:40:14 +0000
-X-Rspamd-Server: rspam04
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH -next v2] mm: let mem_cgroup_get_nr_swap_pages() accept a
+ NULL memcg
+To: Jinjie Ruan <ruanjinjie@huawei.com>, hannes@cmpxchg.org,
+ mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev,
+ muchun.song@linux.dev, harry@kernel.org, akpm@linux-foundation.org,
+ kasong@tencent.com, baohua@kernel.org, axelrasmussen@google.com,
+ baoquan.he@linux.dev, baolin.wang@linux.alibaba.com,
+ cgroups@vger.kernel.org, linux-mm@kvack.org
+References: <20261224034938.2193023-1-ruanjinjie@huawei.com>
+From: Qi Zheng <qi.zheng@linux.dev>
+In-Reply-To: <20261224034938.2193023-1-ruanjinjie@huawei.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 0040280004
-X-Stat-Signature: e7a84ur1zrqatozpwouembdsg5ceze7w
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798090815-939359
-X-HE-Meta: U2FsdGVkX19rJxazWLBzQNlRP8NxTO1+ZfFETFHC71EUeE4h+DRcSr/x6JUWR08yH+JyNYgRCzZCmT/e8CvzJM4LzIzOBZxnEe1uHpJvpwLQQAIUNTz53AnpHc4QemmeZ5uSPgR0SIolRe0AuRaMtBYDY6vA6oWJ+XGRoZNK2BdPmX2m2fVgeD8J5j82N1hQm5lUXIUXlWgWhDK+/mASV78ZUDWjorreVXZpkMUdgaQGuqWMyTb7hZiCB1BM8NIzKwYLEWQRFJfgngPdNwJapgpWwM6pu0fAZWHrKYjICL6d1x2bnPMXPSQbHGPI0Ncp/jYPOQcYj08t1Yrdsk+rEzXk2LmI5NtDRrkamfgIGu4XpwIQIPvXwdXjgGvgfYHYelL78fPfHZlJottFv2g1uJ0Pqxe7u9oBZH0S8EAAo0lt5bflOH0QkJqebxJ8KtnZ2GMaVeGnAnc2u5EUqKrt8wPTiVV2CRx3f952FcKdKpJz2Wd7RZ5tqrPdCabc8asNtqBpdHclBtuuetGYINAaDIZrPkOt0m320yVXB7HUsIQ2cdOj3wZaLY2wAxOFNwhrf206I7bvhvhQ6wXHcOGTwPBZaYYa6LlMSu8hu6HNyjJXOcLr+zNqpbE9VxOCVpx+KG0kRflIoXUjrd9MFlIquAmQWz+HTomvyLAR3LO1VLWtIcXu+D6SklvRt16bGZp3Sds/dcjKXl4JjdyKvogZOcDr5Mj4vAR6fQ3iJ5lPoKP9tQo+HDKOY7sy3yIFDXfOH4mdi++d2b0AG7zebx76eqa0zFTuUJeqpQMXTOi21XM0JJyJ5nVxaKuzEDj4yMvZkUTlAcdk/XKY5JFe8uLQ5O3lrrj46CtTvUBCrhcG0n1+/2RNTGcVLw0DYYXm/2ZHu1wur+Y5W50SMt1kUAiSQtyvt/DQUO8kuiz7rbozw6Lz29vyXT8qpxStGgr2GOHJ5vp29k5fhN9Uqcrm38r
- KbDz1U+a
- jUF6U33YOMz4b904xBEtGZNCsCYsatUvX4Y6j0l5pALU29a/wila1hXW2KaCwlCqmaResLiEgWLHYILUkDIq8ne9nNhfaoj4u2J+5iz5f4oId6AY0XzyTg8NV9vtc6hN0QXxOeT2Tf6Mi3PDsWakB4R8oPstr/SPxZMMjo1k1j89F5E32q6qGoaGoyH+Ab7dV7d9oMI7d4Rzh+PhsHK3vceJYtAKudUVLwVFNBLILpHWPQ+tZn950Xh2HqTceA14jdtD+TkXNI23YLdORnZfz1yka1Qd0/Mmh2eHxFtVvc06wnwOHGZ6lyV1tStyhOSGCrUHOXn0uFFZ+SKb/GsPic8pec7oxpSMqILmuhyivhpfOWzTAxJQ1J3R0QfmabsIA88VWGDuwPH6xsB9VCHpr9OuRoJ+4fRGTJCAeKgk4lVx7QCcaDP89Iglp894Zc8PG2P7PDSb8Sbzk9hoB58SBFA8ieH76myg67vJLr6mM9GxQgPv651TqH0MOH1YpxI3GTji5BTludFC1n2I6Zi3AwN/fxjRAkFmJTrGARt4Ox9Znvdsud/IlGybAoMEIykqnXBJeNRKn4EQ5Vmt3ok1QTAwTet5lXrpowQyotJya8ODCZLxCjUVx22oAJcy3XoN7TxJne2akB40BJEnYSbvq1V47hUMyys+CPYkGfUT6m+dx6SOParyNikfyjLkElFGFpwZYPcuYcVd1UQ0cPJ4G69977mr91iDEmnOgLChHiIlXFRJdi/GrJD0fZGgZszEf0VMcTO27PbS6lVo=
+X-Stat-Signature: dgufrzbcokqay8yzsqf1xnupcxma1phk
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: 82FB61C0002
+X-HE-Tag: 1798093525-7490
+X-HE-Meta: U2FsdGVkX1/3ckLIxJvViFFKTqjVKw5zQSr+hVWvUFain0mt3lsyTiNChnEH/aEBg5nYRUbJ41qPS0KW1bYFOHHLUsB2m2EI8+ranByRMGB1Zc60VlTJVUp+ORfc205Wv4GVrF/oaCRik9uSUVlM29m0Bh7JLJB9J9ncacsLG8H4Dv9t2lhHgj76pqAz0yNpLBIDZTQ9N4Ss6zj44sZuqSVHK8lOUX+DefUxxFcbtYRRzZ4mkeERtGSIO0dcUmg1dzR7SSX0C6q+L4+KImUbjxmxDrEI74dmM55w/uRWX/Zn39fK9sO34TOW/Ev5BFpVgz6ZfwAp7G+L90sBA/eDdC+25zbGNbghvNcKLsK878kx5YmGKppj9Sg5lck3wMfdZa5wj4l18JOpsHzzoR039SjlRRD6gwPYiSxnV0qhOjKRc/qX4uipVWWCnJbbObRnTUfCG0bYFirtqIXsL8/n9GYcFaKKgCXMUfPoDTKtxRPzOxGJ+f+Miamnx3fixLM/IMw2hLObd0V2jul7RkKp3xOWWipM+Ws0w+RmzIY+/xOXR5QB1NjhySMJQsJYMhgOhohfvdLZxnDOsSinVW4Wd+vfKZ2XN+ZesN/dEXTZsnQqLyWx9FASMsleePfyvyo66lRRjGOsDUCP7Nm8aJkX009WMh/q7FdLGfFyLm/19IVjrwz8Pv4L64DDu4xoWheVEF3PvZkvf/kFN7OrNSzPLDOBsFLbanrmmZYQjwtGKkFQRjRWavPaB8etXQ5IHbaHw7ax7z8ov53Aw70z9yGtWyIJesjXxgpwGHynqrWXaTVgS6Kvjj7fyfZ21yhVaxCMVSsVs+1ICKOUbCKzLwc5uYlyIYKbDjjqTo5TBSX8F9c63xux/pZ1iQTeRh+MmhrJfUnoXJNZO8BgSbAUUyu9XBidc5FwjnYRKcML/+HgRK/33BSiyOTx0iqVL+Eo9zI2KvfXy77Xqv4B/sPBjum
+ nzOAP1ux
+ cP4PJoIpogo+15B2Gck94nJWiISj9JmXFA6VPBh/37l9R/ro9y88878DYZd5msMEwcPOpuguKAZ0L1IYmxBQaR+AVowu6R9lT9YaVwXbK9e2+5eHxICt5/rELMClO/9hj+t6DG2XVKDcjaRsEy2UwoVR0otzKEixS8KlaOJ4lalOmj3BaEmQJ0D/kR7mpUXOuWt7w/a1oz1nqpwvGDvgtBQcMEaLh8Qz3fHc/HP2yX5MoPo8R7Duh2Krfgb3/d4DVleQxdkNeZ6SmlQWCmj8KGap3iWLMNMuLmdc6A5oBvxT8/oo7arEjvbTHHvXkh78yUJxF8CtHWGF7otfpeyVlYUIYvkx1WQe8AKHF3WuMylQZe7YPCbCiwKZxjQSSiKLwU+S52Hx6Up9sh2K3h6N3sjUojVE80Il4p8jr2gdejb9uj9fpT6NurJRjfbkJj910pbq/z+3i1YHEfYpC9TcQO5GBGTUMuWv2CaG+lfmA1btSXqcGOVpNmb7VgImwEE5TU3kbLno/A3VfcZrwxwSnQNDVQw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,115 +98,34 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mm/hugetlb: demote_free_hugetlb_folios() races with
-  vm.mem_profiling toggle
-- [Low] mm/hugetlb: handle untagged splits in pgalloc_tag_split(), not
-  hugetlb demote
---
 
-commit 46637125c8e2ba68a9fa04d33c5f528eaf290266
-Author: Zhenwen Liang <zhenwenliang@google.com>
 
-mm/hugetlb: mark boot-time gigantic folios as not tagged
+On 12/24/26 11:49 AM, Jinjie Ruan wrote:
+> can_reclaim_anon_pages() duplicates the swap-space check for memcg and
+> global reclaim, branching on whether the memcg pointer is NULL only to
+> pick between mem_cgroup_get_nr_swap_pages() and get_nr_swap_pages().
+> 
+> Make mem_cgroup_get_nr_swap_pages() return the global swap space when
+> passed a NULL memcg, and drop the branch. Callers like get_swappiness()
+> and workingset_refault() already pass a memcg that may be NULL when
+> memcg accounting is disabled, so this also makes that contract explicit.
+> 
+> Suggested-by: Barry Song <baohua@kernel.org>
+> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> ---
+> v2:
+>   - Drop unnecessary layer of abstraction, and instead make
+>     mem_cgroup_get_nr_swap_pages() return the global swap space for
+>     a NULL memcg (Barry Song)
+> ---
+>   mm/memcontrol.c |  3 +++
+>   mm/vmscan.c     | 26 ++++++++------------------
+>   2 files changed, 11 insertions(+), 18 deletions(-)
 
-This commit clears the page allocation tag reference on boot-time gigantic
-folios in gather_bootmem_prealloc_node() and propagates the untagged state
-to split folios in demote_free_hugetlb_folios().
+LGTM, so:
 
-> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-> index 1247da08a90fb..639a0dfda900a 100644
-> --- a/mm/hugetlb.c
-> +++ b/mm/hugetlb.c
+Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
 
-[ ... ]
-
-> @@ -4105,7 +4107,7 @@ static long demote_free_hugetlb_folios(struct hstat=
-e *src, struct hstate *dst,
-> =20
->  	list_for_each_entry_safe(folio, next, src_list, lru) {
->  		int i;
-> -		bool cma;
-> +		bool cma, untagged;
-> =20
->  		if (folio_test_vmemmap_optimized(folio))
->  			continue;
-> @@ -4114,6 +4116,7 @@ static long demote_free_hugetlb_folios(struct hstat=
-e *src, struct hstate *dst,
-> =20
->  		list_del(&folio->lru);
-> =20
-> +		untagged =3D !pgalloc_tag_get(&folio->page);
->  		split_page_owner(&folio->page, huge_page_order(src), huge_page_order(d=
-st));
->  		pgalloc_tag_split(folio, huge_page_order(src), huge_page_order(dst));
-> =20
-> @@ -4124,6 +4127,9 @@ static long demote_free_hugetlb_folios(struct hstat=
-e *src, struct hstate *dst,
-> =20
->  			clear_compound_head(page);
->  			prep_compound_page(page, dst->order);
-> +			/* untagged folio: mark the new folios as untagged too */
-> +			if (untagged)
-> +				clear_page_tag_ref(page);
-> =20
->  			new_folio->mapping =3D NULL;
->  			init_new_hugetlb_folio(new_folio);
-
-[Severity: Medium]
-Can this leak alloc_tag byte and call accounting if vm.mem_profiling is
-toggled concurrently?
-
-When CONFIG_MEM_ALLOC_PROFILING_DEBUG is disabled, root can toggle
-mem_alloc_profiling_key at runtime via /proc/sys/vm/mem_profiling.  Because
-pgalloc_tag_get(), pgalloc_tag_split(), and clear_page_tag_ref() each check
-mem_alloc_profiling_enabled() independently, a folio holding a live alloc_t=
-ag
-T can be latched as untagged while profiling is off and then have its tag
-references wiped after profiling is re-enabled:
-
-CPU0                                CPU1
-demote_free_hugetlb_folios()
-  pgalloc_tag_get(&folio->page)
-    -> NULL (profiling off)
-  untagged =3D true
-                                    proc_mem_profiling_handler()
-                                      vm.mem_profiling =3D 1
-  pgalloc_tag_split()
-    alloc_tag_ref_set(..., T)
-  for (i =3D 0; ...)
-    clear_page_tag_ref(page)        <-- wipes T without alloc_tag_sub()
-
-Even if profiling is re-enabled after pgalloc_tag_split(), the i =3D=3D 0
-iteration still wipes T from the head page.  Because __clear_page_tag_ref()
-clears the tag reference without calling alloc_tag_sub(), later frees never
-decrement T->counters->bytes or T->counters->calls, leaving /proc/allocinfo
-permanently inflated.
-
-Handling untagged propagation inside pgalloc_tag_split() under a single
-mem_alloc_profiling_enabled() check and head-page lookup avoids this race.
-
-[Severity: Low]
-Should untagged split propagation live in pgalloc_tag_split() instead of
-demote_free_hugetlb_folios()?
-
-Working around pgalloc_tag_split() here duplicates the head-page tag lookup,
-redundantly clears i =3D=3D 0, and writes every sub-folio's tag reference e=
-ven
-when CONFIG_MEM_ALLOC_PROFILING_DEBUG is disabled (where tail tag references
-are already NULL).
-
-It also leaves pgalloc_tag_split() returning early on CODETAG_EMPTY for oth=
-er
-splitters such as __folio_split(), which can split untagged high-order foli=
-os
-from kho_init_folio() and leave tail sub-folios warning on free under
-CONFIG_MEM_ALLOC_PROFILING_DEBUG.  Checking is_codetag_empty() on the head
-page inside pgalloc_tag_split() and propagating CODETAG_EMPTY to tail
-sub-folios covers all callers with no overhead when debugging is disabled.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223053956.1681=
-84-1-zhenwenliang@google.com?part=3D1
+Thanks,
+Qi
 
