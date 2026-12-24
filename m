@@ -1,149 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E0D18606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 18:15:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3B5C2606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 19:48:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LkAC6fi5
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=ed+CEikN
 Received: by kanga.kvack.org (Postfix)
-	id EFC676B05B2; Thu, 24 Dec 2026 13:15:10 -0500 (EST)
+	id AA20E6B00EF; Thu, 24 Dec 2026 14:48:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EADB86B05B3; Thu, 24 Dec 2026 13:15:10 -0500 (EST)
+	id A790D6B05B0; Thu, 24 Dec 2026 14:48:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D9BC76B05B4; Thu, 24 Dec 2026 13:15:10 -0500 (EST)
+	id 9681B6B05B2; Thu, 24 Dec 2026 14:48:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id B2B216B05B2
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 13:15:10 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 2C0E7120B52
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 18:15:10 +0000 (UTC)
-X-FDA: 85579678380.15.136F752
-Received: from mail-vs1-f41.google.com (mail-vs1-f41.google.com [209.85.217.41])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 3537E180019
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 18:15:07 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=LkAC6fi5;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf16.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.217.41 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 594116B00EF
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 14:48:36 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 231F2A8962
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 19:48:34 +0000 (UTC)
+X-FDA: 85579913748.11.ABAB5CC
+Received: from sender5-pp-g120.zoho.com (sender5-pp-g120.zoho.com [165.173.182.120])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 1CF0520006
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 19:48:31 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=bmak.me header.s=zmail header.b=ed+CEikN;
+	spf=pass (imf31.hostedemail.com: domain of brian@bmak.me designates 165.173.182.120 as permitted sender) smtp.mailfrom=brian@bmak.me;
+	dmarc=pass (policy=reject) header.from=bmak.me;
+	arc=pass ("zohomail.com:s=zohoarc:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1798136108;
-	b=EUnaPhfs6Vaotq8XUjxRmGjlM3t1Mr1x5jgDd81Hvor8zxaIBbMf+y3+pik/b98V1hFCaG
-	/hpK3mrXwAwyojPc3OB/Df2gpNs+0n9r+VPVrJNYKbMC4O5sU0x9gQzybwj6LpKfZGi/6d
-	oCfpnIyDHctdPFzMwAfYN0hW8NGgC3M=
+	t=1798141712;
+	b=sRJIP5W59MtdBqporqnz1L99a+5SwYN3zoacHmPvNHWcIATS99aacEpljknzZmaca/vvqw
+	KRM0jP4V2FkihXHwXr/ZK0RTP56zS5KB23kUsL011H2fvzBKm2ka4yztqukd9W3RoQiNGk
+	3hjwiuS99yRPaNVyZboAMHEMHkwpe0M=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798136108;
+	s=arc-20220608; t=1798141712;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=CxSy/r+uVMGmASsjKE0PW69zCgr3QLdy1OAM9979zrE=;
-	b=ZptYU+h7PlAh5f8H32ft/12vnsHoDljunaDJR/4jYhM/7ZJ0HCgefMnBuB9DYGPlRB/1vv
-	85dT0vdO7sLl8liXR/rhfQfe3toe7Ak4u+mJLHXZBCZSot4Kz340ffnQ9Jofk+Vuj1kJkp
-	ra0DB3KPg3dPA/MojGwUxu3HNRZRPCc=
+	bh=hPaYjIQSPfAqeKN0awkp4h4xV6zHQl+0IWdQejhS60A=;
+	b=xmJMu8u6Bh4Dpoj9kUDr/NrwISjOgw86DipFzNWHLPylLGWbZtbEq4FTPwuyAZADuHB17p
+	vUdBZYAD/74Cc0uxLWCipEMB8zaWWDKwi5vK5LqN8xCfMVNAPIe6c7wbyhR8dge77lpD/r
+	PJzONLB112IAez1/xBIDZdl6QUVW+/Y=
 ARC-Authentication-Results: i=2;
-	imf16.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=LkAC6fi5;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf16.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.217.41 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-7dd8fd40c89so862518137.2
-        for <linux-mm@kvack.org>; Thu, 24 Dec 2026 10:15:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798136107; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YooW09GykpJMMTqteXiwPp6mhl55vfxPcr1v0yIH6zA2+GBqrksmf71M18fxyQ3asF
-         PRFZ/eT+e4nM2v4Ymsy830Q88n7LiOOoSjwIeXmrhX5CKrMxvx0DdiDOy0sOk931tVeJ
-         W62iAcjkW6xAUrTHLfz72BWlybAScQpIHcbsTn4iOCd3JyvCqzAvHU8aOOFlJaaku3Up
-         OxfpcESr9tfuspwzPZPLWczN/sN5rreAVVe0ZrYtePARPKHyBbfcXO/l6RfwzB3fdMJz
-         xhcDuYR6lX51onfhbGUttmrN1+JXKI+dwObjWKBCSrU6LCbkf2lMdFIVuQIWbT/rEp2x
-         sAaQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=CxSy/r+uVMGmASsjKE0PW69zCgr3QLdy1OAM9979zrE=;
-        fh=TRXefvzwNJq2xK4dR9vnsMYtwgt+5EpY3MbZb0erH7s=;
-        b=ITR79wTf1JOnQmNih6gqKYJ8A7YumGyJov/9CByxEqxejLqa2EFLdD9W6hOclH6PUT
-         djefRbSBvNY4HWqwy+2w63CQSgyPbIFizcD9pffsmk2zlrGmwlNOu8YS2tvME0kalvQx
-         CkZ692thoy0g1RZ5OxpPoIOC4LgmFSE7RBMsePtazWAcmPiu3rButZHxer49ZLw/AX0u
-         anlEO9Sj+nbNTl0D2wJc6CKCHpuwn8fyzdWf5bECkxxvKgUcva+8G3RTB2wG0W5tqPN9
-         P5TGOeWTTXgvX9HWZeuOEb0xBEFPEld4B980Aj0NEpRhFSO/I1o2A8Rs79/bBoEqfW7J
-         jFTw==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798136107; x=1798740907; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CxSy/r+uVMGmASsjKE0PW69zCgr3QLdy1OAM9979zrE=;
-        b=LkAC6fi5voRkpI8+Ha+jfTeBG+FRFtMDgvIX4NeFa01HctyWzJ0tYWlBNuI4SGkkbg
-         87tZ8BDi3ziu0UWfrVqbiPS7noB+PPaVx6q+Y7ZtnTz40bBnLrL9k4Z/jDfLdDfBO7m3
-         sQvPBuPDdNve4efN8Qayah7v8tjZImdg+EUkVMDHbAtfXn9vZ3+ZpB2lsFL+DeTYM8kM
-         y3mAWKq6KJzIOtb9Cc1YcjjfWsFHCx+MSrLEH/xyl3Mac9ZLbojIbyv+fbvLvCIb+2xy
-         BLEB0sehqNbaXniC49Dd3M7QtDalePyuj4PobG504HqXAOhl7WXSwodhEQA26XDKIxVW
-         ntNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798136107; x=1798740907;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CxSy/r+uVMGmASsjKE0PW69zCgr3QLdy1OAM9979zrE=;
-        b=KW4pG5agMLCR8IB6JuNYDfvxbQjyseckp3yX+Ukxh1A6XD2hakemNfM0e8Z5oItqb0
-         rxC5dgxY18gK7SDtKNZhs9hG+6CjbAHSyUCY3xQ2CGQLJ7VdouYnMoog3s0mVT/HvK9F
-         7T7vmhi6wY20k8zBpb81WMNd3x8LvTxqtjeg3ZOJG82m/uOZKlsHkXAaPdQMP6f18e7F
-         XaMprU0scOS/7MwIPLggUvk/SKC9li21q49SV/oO8Pyyv4EfOuyaNxoG4JMxFyV7molq
-         r8Zqdg1XaSUWW2jzPV8aSShKl34P2Jsr0k29UqQ54z1akiU66Y3IyFqQQKChJifb/oHC
-         iqIQ==
-X-Forwarded-Encrypted: i=1; AL+hErHKbVWwNNxj1eUL0XRdPhemNYTVt3Wwgo2WRWhRp2FQGyu4ArbDlewVklRPVSsie8jWOTvSyDRjjA==@kvack.org
-X-Gm-Message-State: AB4q+uHhY1yL64YZ1Y9A0GuwzDcmr4GDtb6qZrc69NbXHpEn8o6xnuXD
-	h783ppr/w0PjcU+PcEIA7iFIBzjgqzNzZFCdK5F+8HaanOWC8IhmAKl25gtruue/3Gd7bFL8pVq
-	RT2WSlijmtjOgFpuHHRpBNchgOKfVIfA=
-X-Gm-Gg: AZFdTZf+8vCEd8wUeEKaguicSFaoc8mMnd81cgbqtdCoabPz7qwJDjrde1Br0xt5yax
-	QIJf8Mxua1uaCwn5I1e9+lQ+btC6qq/Fcg5nKIt2ALiWTyJ9MNt5DvCL0pliNCjtugOUE4hW92D
-	lu44WkWw9h08T11D2q7gZwg8ILKmhLNLTpyxOCakkox+Pc2wJeJShCLMSj0H8Gp1COEeoU3s/Rh
-	UELF6HdnBsgre96BL+zEFWXJ4m3w7gkFjNXm5hUk0kPIBVyC0f2z9yPVz+wkRwGAVRdXFlbnIfY
-	QplWAkdfTsM8P7hTwY6PZuHiWR7p7KLdteXFWkfW2jUd5UlTtA3jZPNIiHHq2+LWzyj8QZdqhJz
-	4myDPPL6Tfy3mOHywWA/j2keMEWwfNSAjT+20miPzv99IZ7ighv2apU6P5ZvLy4OPG7iKrCBzcn
-	k8vDPN/xwY/yfroycwqMr8ZE7OiFyUdCrMEj1+
-X-Received: by 2002:a05:6102:14a8:b0:7db:1584:4987 with SMTP id
- ada2fe7eead31-7ddbffd8a49mr2832091137.8.1798136107187; Thu, 24 Dec 2026
- 10:15:07 -0800 (PST)
+	imf31.hostedemail.com;
+	dkim=pass header.d=bmak.me header.s=zmail header.b=ed+CEikN;
+	spf=pass (imf31.hostedemail.com: domain of brian@bmak.me designates 165.173.182.120 as permitted sender) smtp.mailfrom=brian@bmak.me;
+	dmarc=pass (policy=reject) header.from=bmak.me;
+	arc=pass ("zohomail.com:s=zohoarc:i=1")
+ARC-Seal: i=1; a=rsa-sha256; t=1798141694; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=YpMkUUibNr13HtjjB6rTFcY+vue/Qxc1eVka5cXFr75zUBv3RlTwD+qNBAu+6DTyJjeKlrfhYxdOGndiCazBorfXo/7XqBTPHkUVhPQwF/0mR/Hn1z2RonJ0R7TJix5mr+Vj2de0J3JfdrX6PWBwvgMlQNodhZ+NCeaiV8XyrXI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798141694; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=hPaYjIQSPfAqeKN0awkp4h4xV6zHQl+0IWdQejhS60A=; 
+	b=jtv2feCbeKQyLglGe0zSFXZwNLUzvjMGkr+Ndg63O1rKtDJ9QNdpd04ecgTtXzdZBSxQteco2gcJpIfXLVeCt6iXr77X0e4PLGAbs0yRqwcQghw9kat6j5ZyErxlGfa+ROSRRlfHaagwe6zKPLPSNXjvvXeppyWThjeH69dk7tg=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=bmak.me;
+	spf=pass  smtp.mailfrom=brian@bmak.me;
+	dmarc=pass header.from=<brian@bmak.me>
+DKIM-Signature: a=rsa-sha256; b=ed+CEikNygZ5/1Lhq/yZia3X1d55Xs43lL0vujKzhjlHW6T/x1jdWpSiQVLEyqY0zd+kDXUeuQQ4PfeODjlVCaFt1N3Eafpl+2B3wBWZRHUoO9IL1Ef+qhslzqH3iyfQdcI0SLnnqD9r9OEkjEJYD24a8HK2NEB2FY2Y+ylEp/A=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=hPaYjIQSPfAqeKN0awkp4h4xV6zHQl+0IWdQejhS60A=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798141692644692.9053774229825;
+	Thu, 24 Dec 2026 11:48:12 -0800 (PST)
+Date: Thu, 24 Dec 2026 11:48:10 -0800
+From: Brian Mak <brian@bmak.me>
+To: Jingyi Sun <1045704958@qq.com>
+Cc: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+	David Hildenbrand <david@kernel.org>, Pavee Zheng <pavee.zheng@gmail.com>, 
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH RESEND] riscv: mm: make pud_leaf() only care about the
+ leaf bits
+Message-ID: <ay10-UVMJblwp4hf@bmak.me>
+References: <tencent_7367D11A5AF64E6FDC8F74BD2A6884C6E009@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261217141511.3973653-1-usama.arif@linux.dev>
- <CAO9r8zOE0BgzA049Rq+QQibvxmyrhaRPqbd6U+1Ae4W2hH-uHw@mail.gmail.com>
- <e897bb93-3cdd-44a3-b4b5-a9be122b47e0@linux.dev> <CAO9r8zMa_GvsSAN=3_4RNt_FAnDLAbmYiAEkmf-Z2FnNj-XwCQ@mail.gmail.com>
- <e5cf78c9-35df-431a-82e4-bc06340d153e@linux.dev> <CAO9r8zP6ibRdzndW5HFm+i48Jekskh8rcQ1aDMG+J9bqQXTNRw@mail.gmail.com>
- <347652fc-1c80-46a3-b9b3-06e98a2bd865@linux.dev> <CAMgjq7CBsA5U7tvnpNHwa+FAjiDTQY7mtuigACsgdKW9wPzoag@mail.gmail.com>
- <CAKEwX=PhUvwHYv0_Zhy5GWoSgPmKK7cHgTGbYsvHKQFV6NGw7Q@mail.gmail.com> <376a6105-9d36-4041-81fb-649b1951e5b0@linux.dev>
-In-Reply-To: <376a6105-9d36-4041-81fb-649b1951e5b0@linux.dev>
-From: Kairui Song <ryncsn@gmail.com>
-Date: Fri, 25 Dec 2026 02:14:30 +0800
-X-Gm-Features: Aa3M54oO3YuF-CYum-KPBzgSqx2kEtCHmOgQoHwPNQYU_kZDc5E-klCQxhos0RM
-Message-ID: <CAMgjq7AV3vHhZ=uJU8EVf2839q1KvU41UY71poidm_De=01wWg@mail.gmail.com>
-Subject: Re: [PATCH v3] mm, swap: prefer nonfull clusters when zswap is enabled
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Nhat Pham <nphamcs@gmail.com>, Yosry Ahmed <yosry@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, chrisl@kernel.org, shikemeng@huaweicloud.com, 
-	baoquan.he@linux.dev, baohua@kernel.org, youngjun.park@lge.com, alex@ghiti.fr, 
-	hannes@cmpxchg.org, chengming.zhou@linux.dev, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <tencent_7367D11A5AF64E6FDC8F74BD2A6884C6E009@qq.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/298.138.61
+X-ZohoMailClient: External
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 1CF0520006
 X-Rspam-User:
-X-Rspamd-Queue-Id: 3537E180019
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 66ydeoh56iezodcwqcttutcx83u1zc34
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1798136107-491693
-X-HE-Meta: U2FsdGVkX19qzKalB3atm3f/OycOXAO7TnA2jAB7am+GGyNWlhTCiaq31vKzkD21nnZ+TP/dECoyoYU8hDb/+5un1ImblUhGeKZHkv4clGCE3DBjt2iGmn5AFiZICxt6D0Ct2/Z74dNOQ/ymebmhGHP3KdRYPfdY+uxAbTQ8OH4oxAxUR8AOidukY0lXxJ46YOzFSkMhKI3UsrY2rrxb/0C0TwX1pSjUTjcv3IqS5e2QCgQchsqNi02PlmW1mFG07vVPDAi6mqhg3yVgrFKj+NUGGYDa5UwunXjCXF7fYFiQoQBB14CUWzdPxfu44cx3/QUcN1JcMEDrDxoJRQIWRdXfgo0i73VEakM1icuB95EG1XHcM+f7ChGZSA1Qq08n/Rl1JJB06RXEZ1TQk4+PxlBfnq0XEvXA/73PxKg1u09k06dv5XBs+pfhgWv0Ho/jfEyMVH+iEqV10l1EeRCUDZC4i83dupdrjbkp6MjXYcINhUDQ02tItAgqZYU7KPqdekWajc2YM+KMQtQGBUPQENBhcHOJof3kPOwkfK3ugYSOJDWg45EBx6RNoD5M+XF9rucI5aWHmvL6zvZS2vasrDSAZVwI8HhBDAu1iJx7S6hpdL9Jugek0PxWxQJAij4VzK+nDMDlA6VKdZgUx+F9chc0c2a9tZ9euwkkjfjuY2bIewU+hxy/YSFgdhSQ4NFHkeZV05ljq5usmzPtHuUFqhGyPjRkLTlr2xHQbUNkC0W7qcno9RvW7D7UN0Io2m/8UXR7NP1ozPAGRFbYcJwoimGE+c5XqkfMXUy5RjJDKb2Zi+HbzszESzOQveph82LPS0fgr1ljuSF5c9iJyzRQQoflMJpg6Otxds9msqiGA21d9v+WYGyGiBA3f9byGBX/3CAP2JcD1H2FplqVcQiNaVRWIjuEkVjU7Qo9QNsXYs6C55BvQGwrA0aaVELZxU/R4+U/6n8T3oSoT0mZqfj
- Eod4D30w
- 77WxFHGtnVo5IYywqfnG9y76bv9cPXIvdNyP2nAiWTGrvqmCOg4qrFDSZHB7HJXXsClOQjAwirJrjm35R/u7kJg0Uz+oJgDdErNrD+cAQEAdhSFK0lbDllMpfMgVV7/lMKwJbthQkkI2SVEgKIiOrrPo7vRmbEW+TWcVEPvcuRgK/14hzL+8ACVEzJ+B0G+/+6q1ZSn8TRJjbbC/8RASCh1Nu8JniBUsb4+Fk00L6LGLkCEhy0cauqVOJ8OOwULgT9KFdTg3O8IObp51nYGSIMOF7EnzEzI73TjmY7bgF31AovCsXD9xHJG/SDCTLIvQD4MEk9ctcutPd048S5Hg9AfYcTk/tDbwEgGSY46hx81V0h5O+DBdYLcyGnw/q0u8jRKM16LoGTmpBuGIDC3RKAAb98fUo761RDevfxFuQWfYFbtoAJvPLb41xUp6jMcKRrSUKxuXj/3zMoL8GOy9OODOEBKRtLPA9DAEknEaSHpl430mgcPC8g6n4BPKSVaNVp8tYgLxDnSFR733e0a1sjb8yUmrkz2mHtNFh3BJWVG2ceJM8AqOjlwofn9HHOYlM16SZnJxu6vruhVWIr/d+9nF8NSNX+Z3q0EBThy6CTDNVmKySl5IibXRO8g==
+X-Stat-Signature: uazi34daj5hdh831xmnxsr6r8tu5ahu7
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798141711-730211
+X-HE-Meta: U2FsdGVkX1/q35WS6Ub57KN+huGeGXoerJlTLhgcdc4qeBEq1kPwN9lV9BRjIPbWpsMqjwTPDZA90G1LWipEGJMGY0YXGD4YtrUntr2efNtt6p8vc9cwrwVcNILL2XGOXisaj5+ajKqpnUVGNHXr8lglnUVy1jQiG2MpkC9AR2FJ/b+8Md6UJIOkFPDu4sX7daOqsPh58/UVfP55hDy2DAMCP5CIHWPQYY1tUktyjtMmNPPM/j2wDcmgYvIW5xFSWRXPxx2ilem68DqyLwcGo3LEexslFxwJkK9XkPFQtsyuP8JNpOQJvy0f6B4fuO604d1vETsKN8CiCK/cqKBUPjd8gfIRdE5VzT6khvARb9DTBFsjMNuV0HNA888OnE+EbXAU+mvCZErIGTHKlMWxWQak8XYMpKyqBaaUnwP6NKiNeLmYxpA2Z3aC3Q+/Bz4k0rAb6QaPskxDtGDcrM/zQm9A+S7ifGup7L5DzIOyVywJWYct5MhTMroXkpLbGSdvSJ9FQFQl+WsFHweGg3iFIyJjdt8xHEJ61076y8qbQkf+trR47DgvpwoDJNIa8I8/R3N6MxfksJp36KcKNxQefJ9TK4OOhnCAWv1YrUuHRabg3a6tYCMyZ6DWFge9tWo2Gmg3Dz4HbiUXyyBz7VJWVr1YR1ON5Qj5PEoSYGiPOKnQXoihrdOEnT94D09lNN6+GbfYU35XuCazqgg37Vvxatd0RGViiaVvcC9e9EKD3+8HK3HidFi8307d1v3iFZCqZKUXBwBsuri5eeW7c4ZPR086bzsBkDiRX91s2GhoZt0jBNEOVw5ZP7OYXcuYJmakd8awLXy0Nj2yCJwZDNxLrC9iB/PvnAU9Bp6Vbww2KCMRvCW1Dvfy+FH5W35/9x4FWRYtImP1pIlU+MUF9YCchEBW2h4s9OZts+wIZLfU9xwpdK11FNyCy7EplOUlRwbID84ND4FjBT2h/KGE27r
+ mPjMX3js
+ eD2L6Of/d/PlQYXGbaLVXZAzhD5Vnpuzm7wvO1yAOwlNcyDaYRd2puL1L8E9oZr72oEbTcLJC4qbyJVQslYJlyLiJ1S20Tr4Q35syV5HQMkz54i60US6WPvkbOQu1uvDaiF+XzNVsuW76DOQpEvTK4BY+xxX2Lwl8H4BQjrAslldQlkDsBsHlf7/2p/EptGX2fia7CAtcU0gQqAerk3Gq8xfcdCsVnPugJOlJoql6fJFg/iIr6K7C0vldKN3vr8B2fmenLWOeIj+E6yP76bw/MUK9Z7oaWjo+sbVALbJJeIAwLjZiHaQ0reOiI+w/aU/0q/0JmA7CMl/iF9nNDpB9se3XUNMFuxMGvX/IeBVUzds1HJ0LzMVkIhr8IcClTpZMFpKCedOjrFmdyypxaWxY/BkW/q+nKbXijFGNmq0JvXur2j1nESF/xQeW6UUtVTZxj5924MB0y1gvjw+MtI7/yFZYc2gNI9zZ2G39+iV/kTS1owYNwLPp2bkfoUcoP3c/xJvsynSzVvqzspF9T8C9h0tqtRwa+3XszJ027qCjACd/TvkbTA9N0PyRRqCT2zpEBF4IxyDg1KYNDxrC7ZtInE/smqXfwZpALRA0pDvIupQ7x0DDvVouXLj1Z0uRBTWmCwUvyNLCW+QG8NJDA3CJEnA1m1YdmghHEFwQqJbPPkx6J88XPrPbdAORrqgHrqcdTcUMKQlY6H7WKOqVnZQdp55H1UoW/dhefSohIh5c6IWVzLNx5hysETF+Jq2H/TTu+bPWsRhN91+2PS6H36yz1IzbMvP160QOGcC1TxsctBZjbvdJyLgVQ7DuTumwL5yjN7js52LMalQRlbuMBqrNZy2S6P2PrhrCJnfvN3hJbpk+/DiMnLY5kf/zQmgnIfp+PW0/
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -152,43 +101,69 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 23, 2026 at 8:24=E2=80=AFPM Usama Arif <usama.arif@linux.dev> w=
-rote:
->
-> On 23/12/2026 00:28, Nhat Pham wrote:
-> > Just to be clear, before swap table rework, it's *always bad*, i.e
-> > either way we're paying the full metadata cost, which is statically
-> > allocated.
-> >
-> > After the swap table rework, we get to be smart with the allocation str=
-ategy :)
-> >
->
-> yes!
->
-> >>
-> >> Hmm so if we shrink the metadata down to ~1 byte per slot then we are
-> >> also good? I have a series for that (discussed about that many
-> >> times... plus the recent objcg_map) but considering the load of
-> >> ongoing works in swap I deferred that swap table shrinking series on
-> >> propose to avoid more conflict, and pushed on other parts first.
-> >
-> > Always good to reduce metadata overhead (to save it for something else
-> > *hint hint*).
-> >
-> >>
-> >> But anyway, having a smarter swap_prefer_free_cluster looks good to me
-> >> at the moment, we can always simplify it later.
-> >
-> > But yeah I agree. I think this patch is small, works out of the box,
-> > and is backportable. This will unblock real deployments.
-> >
-> > Let's just land this now? :)
->
-> Thanks! I will send v4 with Yosrys' guard(rcu) recommendation in the new
-> year and hopefully that will be good!
+On Thu, Dec 10, 2026 at 07:23:39PM +0800, Jingyi Sun wrote:
+> Since commit c3cc2a4a3a23 ("riscv: Add support for PUD THP"), riscv can
+> map huge PUDs, e.g. 1G pfnmaps of VFIO BARs. mprotect(PROT_NONE) on such
+> a mapping goes through change_huge_pud(), which writes back
+> pud_modify(pud, PAGE_NONE). PAGE_NONE does not have _PAGE_PRESENT, and
+> pud_leaf() requires pud_present(), so afterwards pud_leaf() and
+> pud_trans_huge() return false for an entry that still maps 1G.
+> 
+> Core mm then treats the leaf entry as a pointer to a PMD table:
+> 
+> - munmap(): zap_pud_range() skips zap_huge_pud(), and
+>   pud_none_or_clear_bad() reports "bad pud 00000001000001e2." and clears
+>   the entry.
+> 
+> - mprotect() back to PROT_READ|PROT_WRITE: change_pud_range() calls
+>   change_pmd_range(), which uses the physical address of the 1G mapping
+>   as a PMD table. For a BAR that address is not in the linear map, so
+>   the kernel takes a paging fault at 0xff60000380000000 (the linear map
+>   alias of the BAR) and oopses:
+> 
+>     epc : change_protection+0x498/0xf74
+>      ra : change_protection+0x2e4/0xf74
+>     [<ffffffff80263f4e>] change_protection+0x498/0xf74
+>     [<ffffffff80264c18>] mprotect_fixup+0x1ee/0x32c
+>     [<ffffffff80264f96>] __riscv_sys_mprotect+0x240/0x344
+> 
+> pmd_present() already treats _PAGE_PROT_NONE as present, so PMD-sized
+> mappings are fine. x86 had the same problem with PUDs and fixed it in
+> commit 144bb0aee33a ("mm/x86: make pud_leaf() only care about PSE bit"):
+> PROT_NONE entries must still be reported as leaves. Do the same for
+> riscv and only check _PAGE_LEAF in pud_leaf(). pud_present() is left
+> alone, so pud_access_permitted() and GUP-fast still reject PROT_NONE
+> PUDs.
+> 
+> Reproduced in QEMU (riscv64 virt, Sv57) on v7.3-rc2 and on mainline as
+> of 2026-11-19 (v7.4-rc3+), with an ivshmem-plain device (2G BAR) bound
+> to vfio-pci in no-IOMMU mode. The reproducer mmaps the first 1G of BAR2
+> at a 1G-aligned address and touches it; vfio-pci dynamic debug shows
+> vfio_pci_mmap_huge_fault() with order 18 returning VM_FAULT_NOPAGE.
+> Then:
+> 
+> - mprotect(PROT_NONE) + munmap(): "bad pud" in 3/3 runs, 0/3 with this
+>   patch;
+> - mprotect(PROT_NONE) + mprotect(PROT_READ|PROT_WRITE) + access: oops in
+>   3/3 runs, 0/3 with this patch (the data is read back and written
+>   normally);
+> - mprotect(PROT_READ) + munmap(): no "bad pud" (control).
+> 
+> x86_64 with the same reproducer shows neither problem.
+> 
+> The issue was found with a research static analyzer for
+> cross-architecture inconsistencies and confirmed with the QEMU
+> reproducer described above.
+> 
+> Fixes: c3cc2a4a3a23 ("riscv: Add support for PUD THP")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jingyi Sun <1045704958@qq.com>
 
-Sounds good to me too :-), I'm trying to lay low on emails a bit while
-most folks are in holiday mode. See you on v4, I'll check that out,
-and happy holidays!
+Seems Pavee Zheng has a series that would also fix this a bit more
+broadly:
+
+https://lore.kernel.org/all/20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com/
+
+Thanks,
+Brian
 
