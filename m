@@ -1,101 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 26CE5606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 12:16:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED564606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 12:16:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFRFCKME
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIFnIY7c
 Received: by kanga.kvack.org (Postfix)
-	id 19DCB6B05BB; Thu, 24 Dec 2026 07:15:32 -0500 (EST)
+	id 45D716B05BD; Thu, 24 Dec 2026 07:15:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 175B36B05BC; Thu, 24 Dec 2026 07:15:32 -0500 (EST)
+	id 435766B05BE; Thu, 24 Dec 2026 07:15:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 08B4D6B05BD; Thu, 24 Dec 2026 07:15:31 -0500 (EST)
+	id 323DB6B05BF; Thu, 24 Dec 2026 07:15:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id BFADF6B05BB
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 07:15:31 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 3B0C480BCD
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 12:15:31 +0000 (UTC)
-X-FDA: 85578772062.22.102E574
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 8A7A3C0019
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 12:15:29 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BFRFCKME;
-	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by kanga.kvack.org (Postfix) with ESMTP id 0F5826B05BD
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 07:15:44 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 6BF50140C59
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 12:15:44 +0000 (UTC)
+X-FDA: 85578772608.30.4340F52
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf11.hostedemail.com (Postfix) with ESMTP id C11F140019
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 12:15:42 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KIFnIY7c;
+	spf=pass (imf11.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798114529;
-	b=D4pmDuIAXQ9kalstiBlaUV5p/bjdrIaRExuc7rJJlUUHpDPP2jOAmM8/4FVXTogAIFHTG/
-	z4+bbTBmapGRdGeNVR7Vltm1lj5oJQe3cZpsrMplYhTGVEutNZW3U6WlEMJgZP20EcxCeY
-	jcavNli6oojIfKXJ1LsJxCq1i4SO6Bw=
+	t=1798114542;
+	b=lBUtSp6Uw7n7pJ1weVt6W8Cy0hvCIPYeU9QsgS8yQmlAxyTZ2Y1UZs0xFDnley0D0LV+Du
+	vrZgfyjEDR1EbzaVhF/c6snczHa5Z/R08lcvYbftGN94OAv7mJx9IU+SPsTqbl/PINfd78
+	YgYHnk6OfoJ68h179ll8jJyyxQz0GzU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798114529;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798114542;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=WNXarrgOE7TtkUbjI/tKkLcVgxvJvqYrqaxO3bIdYS8=;
-	b=frUengGIoUN9fHfPziqq2BKsBMtkop7zksnVLwB07uCUALkJXeFIdEFOw6aoetkti1oASI
-	ARXZVRfjVu0IsoD/JOoZJmzDFlL0zr6gCDDbe1LT7YB1rAwpVIAcDNLCwH1FB5ZJjQRu9g
-	q97AxP85RWivpZh2fRRqPQaMba/v1cQ=
+	bh=HML0CLlTN32TBvCTe75UFt2WS1+KDepYdOu+zwfF1/g=;
+	b=qnpLe+Nlp7hDjMZC0MSiYZm/XqP33lrNGixqE7dGQnY3DIFaWFMf4GuLyMUtIvCu7a6zru
+	M5LnY/IWgX6dK9IHsYP9W8JkRCmhLVzcXMv2eQHfRbR2LwUCg2y9KRy2DYG5PbxNObMLxV
+	V7pJhYMRskT7b1shrTMsDT6gJ+SxMy8=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BFRFCKME;
-	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KIFnIY7c;
+	spf=pass (imf11.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E3C0941977;
-	Thu, 24 Dec 2026 12:15:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E346D1F000DA;
-	Thu, 24 Dec 2026 12:15:27 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 50FDF60F96;
+	Thu, 24 Dec 2026 12:15:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD20A1F000D9;
+	Thu, 24 Dec 2026 12:15:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798114528;
-	bh=WNXarrgOE7TtkUbjI/tKkLcVgxvJvqYrqaxO3bIdYS8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BFRFCKMEWifSH+pgYXTpoe7lMYQWJAbRjIzc20efNAFD/c19ozZ1PNwG8XyUuz19Z
-	 G+q3Z5ykVBqmz34R/i0ROLUcU3HImK8psGTRZ5aKrJ5nekjF0S6e356ao/puxLGzMW
-	 1+A1HDiZnX2nNUJg79LkKbwvU8kd75V8CMiE4dpOUNnXPQ+l9pLFmF60+ayn8qo8Dp
-	 xFAAUcR95j+pZ/XYAqOL6u9bzsMA70WRPiLxr/Fwb+QRk9W+NnC+fU63IHM7HSW7JD
-	 zhSJcvaG+Cd0HII+2kDX60/KTza8vHkkPrgQNnR2WdxVfvRxhwUjEomAr1pz0q8hai
-	 Xj+ZwOeVR0TWw==
-Message-ID: <sashiko-outbox-287293@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [f2fs-dev] [PATCH v4 12/12] ext4: protect ext4_acquire_dquot
- against freezing
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ye Bin" <yebin@huaweicloud.com>, "Jan Kara" <jack@suse.cz>,
- =?utf-8?b?VGhlb2RvcmUgVHMnbw==?= <tytso@mit.edu>, "Jaegeuk Kim" <jaegeuk@kernel.org>, "Chao
- Yu" <chao@kernel.org>, "Mark Fasheh" <mark@fasheh.com>, "Joseph Qi" <joseph.qi@linux.alibaba.com>, "Dave
- Kleikamp" <shaggy@kernel.org>, "Hugh Dickins" <hughd@google.com>
-Cc: "Ritesh Harjani" <ritesh.list@gmail.com>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, linux-mm@kvack.org, "Al
- Viro" <viro@zeniv.linux.org.uk>, "Christoph Hellwig" <hch@infradead.org>, ocfs2-devel@lists.linux.dev, "Andreas
- Dilger" <adilger.kernel@dilger.ca>, "Ojaswin Mujoo" <ojaswin@linux.ibm.com>, "Heming
- Zhao" <heming.zhao@suse.com>, "David Hildenbrand" <david@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, linux-ext4@vger.kernel.org, "Joel
- Becker" <jlbec@evilplan.org>
-In-Reply-To: <20261223115636.275396-13-yebin@huaweicloud.com>
-References: <20261223115636.275396-1-yebin@huaweicloud.com>
- <20261223115636.275396-13-yebin@huaweicloud.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798114542;
+	bh=HML0CLlTN32TBvCTe75UFt2WS1+KDepYdOu+zwfF1/g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KIFnIY7c911NXwIcFe+4w/Bj4wkoxLIUpW5uFtfqhLuDLVy65sfa2ZRsCgDj+Rr7Z
+	 R5Z8x1PkFirBfkez/1h0Gjp8VfZhmt8/ed8E7dCZfAqwxYpGNgrZAPj/9U4cfGv+Fu
+	 wWrslnWVB7Gx6tFEU4MvX5S4mhvhH0H0zQhsHeqe/E4sAUcBoBSyM0zSl/Fwwf8U/w
+	 WK9fh2ZWjrMqdAXfg9fTZYnfw0k+06ZslqCgN13cWH8/PEM91se9mVNPLuG6tK9XNX
+	 tNKum7+cb5L4p/U3Ql1yyCt97vMk8YznxEvOXqiizcFu02MeLegAfkG0Kwyp6HA7wP
+	 /t1gXWqHuANjQ==
+Date: Thu, 24 Dec 2026 14:15:34 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <tatashin@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>, liveupdate@lists.linux.dev,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/8] liveupdate: expose incoming session state in sysfs
+Message-ID: <ay0M5s-LZdaBjXSP@kernel.org>
+References: <cover.1797802756.git.chris@chrisdown.name>
+ <5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 12:15:27 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris@chrisdown.name>
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: C11F140019
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 8A7A3C0019
-X-Stat-Signature: 1bgpj3ottmof5o73om6bd1b4qqgsdhwa
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: ntkcc9k14z6ubankwyodo1yt31drqdue
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798114529-659096
-X-HE-Meta: U2FsdGVkX18FQM+J9emxUleOBGSsuIlVbZ6Dx1ymUVP4jnIYnIrl0cM1zKzMuabzbZ9c1MfcW5e4Liq6bkv3DxnrwHeVJs7sC5YV2LpXElZIHIfIU3EKAcH+tDc8f0+BAx6O5Z3hH7AEL1fiXATp0rpI50g8l0Mm5q4VrTl0d3BnKkTtME2ids1WOqPjr5HfQ2wm5aGyYO7RRGgm12Sk6F9OhyGRvONkAiOxw1od+Y/KWtbOrfqOA/xYRdJeLx53UPSohFoDahauMBFLMxnWmlCnXaeyxG546OHpeeQsc4LK+AITaQPi/9yqoFHaTQ55mJ0CqHrRJYXy5MRZKvi46OuZEIr4Qonb6gg7VhJBJDCORzFgj6HRuH0/GaViFTd1xa5QODPh5fQr+eE9/ZA7nQ/CdPXAka2kdqL2pKEJuiORdNyTzINAfyex4ORNlg351pKmKosG8IqnF+qco9HMIED17qFlxw1FU31+A/TT3InBuYZa/Iyvp5xl+YCTXs/JVi0F8mWdY4Zh4P1rR79GCPqvi8kON4Pvlbj1qTAjLD3CqvovcyKpncL+k9m2SvisY+AxFOAFA/tnSBk09W4YYWuund5wS9evC1WUOe5cHJBtbYub5MPDT+Tscot5ZwUfLEhI1Eow4jO2YK4b50UqlMeej1WAnNUYcZHKa12wwHQbpywTmhX+u8Bf3jv0ixim6UJhWJZlesYk1D4fG9YH+yeJtzUdBM/NJOIoUF7nusyhCjDyV3VoRfDlfCK9GpaAizHx0zqV1mNmvFcPTvE5TaLoza2j6lk3VohjLfibumkzLKSVKxZgnEG7BgIt5yzDZF0CoYVoQzvtntAb22Y/kFLGCj0kUtfiwy/AGIZh5yrbtiDxlJ8XC1T2nd+SVuN5lEang1w74M+bAXmzswEjpu9DyvzI86+3xO1Y0HzLtIaKPkxLDhJhk37FTzyeER03Ym6y4DtgU339ydovO3T
- gWkYK+xa
- MN8gdvd+NmSwX5taO4zjJn2iaxqtt5HSaGo162UoBQDBx2WYQd2WQ8zYr5iaCrZKXzxUcM0uCFkB8LyleDXz6nReZJ2sk2Nr7fN17QX6zV06gW2UmC24gdWV+s3T0/rXYLJRkKw1oba7l2Fk96MPqw/oyIBpZIcnCdA0++ClVUspJ6PqcjUoUnAWTINpm1XDfM++YPIjxNcK4PXM6JWh9Xxt+8CvgFTaQXsV6H19v2JuKxC0awU+x4sNzlHRxw4mo3fIfBbC8gUFGvD/krYEFBGabn2UXHcxw7EFS+uwZz6KACHuHH6vAB7SA4eh8hSGjBn/dWdCh06r3f3tdFIvDiFnM2MKxW0Q65hD8oI2+NFj7DL/wL13033dc2ro/Zt1yo0VvXW2mj6m3VLFAlOgZYgOkl7UscPy0IrOlGq+j/wehNx1V4mrAptwD3B0LMKrSENJh9xTfhMZXwCIFcS4IwdXZkdoU6yQ9qnTKiF3eTjNa0D+ewMwb0T948F7wpWrjJGWyFT5gpT5on/gJXbif2hwgdXMy0ac8mjFrrRczU9FNnhYw898ZZLAUqWxj4HmCktyl1k2dznEa3iNVujF0wYKuixFJlMvMwsqfORMGm9eqPphgu9f6d7u956TjizbmVyAtXsY+xOZQ5yQvu5QgOIndy0bm+huIB7zZdE2e8FZwDSIbB8ldFAZFMKxbq1CDnOzHu5WtoB8rXls6TbG+op4Ibbw+eRK0lxutBz6sn5QSHX6cF6YS9GGuvx3yQncwiFOwvSwpXEznJYm7hzBg2DXCmxXOm5vyYhU1VmPas+v8M3+MqYaU1aoJBSZ1aVSgyCX3R88MA7KW9J/Fbq5exwZtFFyoMarQdDzOlq5yZXeLpXFyZJHtpm6prkrDf4GHBgJYyzHuOThp0/LEVXLNn2Y7Uet03kQKpRCiQ39Q54nc1K/5Xr2vmb+3P8wdP0YhEuI9t1lR7+vwgEA=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798114542-607418
+X-HE-Meta: U2FsdGVkX1/bf34uxkQmio2jB/nkJnKWxc3PeOVqDdXVsrZD6GIM+Vj8vZqDFXqBwmUb92vcSaYR8uDjG0imEFE0Fq2f7pmJfoYchOIJKi130uqg8DfsUPsqIPdnAYMZCNF/scmZKK6aq3RLCmExuYqrKF6K3x/i6Z2z8Ys7LVYRMekAHK9hGYQU8ibWdytrvDlqLpoT0Vu1BlBjXOAn+zu4hUEOBYxK4YOwcXWQ7vBv7xBTkQwVSrw7Gcby6sqNPHk1aXOeMVThr8Wmk6PqtIVheBrS35UlFQjXGE1yGEYqgipeBvwrLxpBE7z1b9qzkxjTkfIZzv9oD6e4/+bZ9dxjNyZSN6l1MVIHdCb/RsgkeG8GZSdduzq3KdP8RIP1ufTS5+mjdxaKG3oHGlcdQytg1cf+j+6FiIeV5Okc+CSh5W+eNPDouYcCvz2Uv15g3L4KVIT5Jzde2H81MVXx39SFml2TsHWyXHal+sjoGvDCRUSxvCVqYLEvST146tsALXwwWnOcRo4VR9vB+BxY6UKXA9hWiBe9qolibowMfdgTAb2k2k1F+VXxg6JpguMkVchwcmdqIBYvMc6qx4pRvNd6x96I/s1+JbqmSJwxuwm6DU4mMFvY1SOlejLzD5xUwQTiaoem084NcOuJlzHjHOVv2FlZEqYVebtM+umqMPNYR39spLXH6npftSK/XQSg/bpNLSqxmlQsQYqZnNhdZV0HBSrwcu8f09p+5raISCMCHQ4t9iuChSn5SFuw+H7lUjiHG5bTzPsDnGJb1SHHo5kI2pFR9yXMdoHJDwONwpg4Cr2t8cq/DNCmtwdy6A2U7LSMRHH8RzeSjTiG1r32eAqnOsNEChIQXDV5ZFh8lk22bmObhNkCkEfq70bLJL+PNvNCfpFY9qwNVGLQ8/TCHZ8FRAeQfJid6QPw3URzoFhE81uFwL51dgOiuviX0YLnj3xG5zkZR6Owq9TlFiz
+ za0APbk5
+ qVa73boNHpEWz0wqAHgsfPv0IRdd/XSLBtLY6g4885u9W4aZ+xc6WgVpW0K1EmkxLvcFVChVylJ7IX6mm3yZvfvcgu4Ps+8RDarxY/7jUjRdO1LD8VtAGHXeYnGHdVZHNwcJV0CEh91bjL+rkTSNADgd6KmXSWQwuOhnaFywX77NI6RpG7OQFEhGpQedDbr0HcWVFfrxjZTtIlQf7fBph2apMKuwVTSXcQHTkdI24RYArqy22B+87HIBa4poGzMXsQ+EMasFAj+Sqqo/uKFesXQh9UQYOxw9JZte/V9PGHnhHNTdpzVcDzG4V12jqTkpe2AssTQp5YlNy9QUvjC0rkh8EKqGg9Au8D1VCZWGl4En2Q/VyPd8eKZbO8uXwrPmwIKH3u+ymJ5m9Wq3SL0bVFWZMMsIHjFViNeKlEjtanb8DgStzcfR0X01tCxiHSdt4AeowuJ/gtFAHEfnev2SQ7YmiDYtXuwFkXwnB
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,58 +101,85 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ext4: inaccurate freeze comment and commit message in
-  ext4_acquire_dquot()
---
+Hi Chris,
 
-commit 5dbee6514d45ff600e9e8c7fca46bd63b1cdec8a
-Author: Ye Bin <yebin10@huawei.com>
+On Sun, Dec 20, 2026 at 01:41:19PM -0800, Chris Down wrote:
+> At Meta, we want to use live update to upgrade hypervisors in place and
+> preserve service fd stores across systemctl kexec. Our kernel rollout
+> stops automatically when host health checks fail, and it needs to stop
+> if the new kernel can't give back state that a VMM or service handed
+> over.
+> 
+> Today only the process that opens /dev/liveupdate learns whether the
+> incoming sessions could be deserialised. Opening /dev/liveupdate to
+> check would itself trigger deserialisation on the first open and can get
+> in the way of the real restorer because the device is exclusive-open.
+> The collector polls procfs and sysfs, so it needs a result it can read
+> after the event.
+> 
+> Expose the incoming deserialisation state as
+> /sys/kernel/liveupdate/incoming/state, so a collector can stop the
+> rollout on state=failed.
+> 
+> LUO has no sysfs directory yet, so this adds /sys/kernel/liveupdate in
+> its own file, luo_sysfs.c. incoming/ is a kobject of its own rather than
+> an attribute group, so that the next patch can add directories below it.
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  .../ABI/testing/sysfs-kernel-liveupdate       | 22 ++++++
+>  MAINTAINERS                                   |  1 +
+>  kernel/liveupdate/Makefile                    |  3 +-
+>  kernel/liveupdate/luo_core.c                  |  2 +
+>  kernel/liveupdate/luo_internal.h              | 24 +++++++
+>  kernel/liveupdate/luo_session.c               |  3 +
+>  kernel/liveupdate/luo_sysfs.c                 | 69 +++++++++++++++++++
+>  7 files changed, 123 insertions(+), 1 deletion(-)
+>  create mode 100644 Documentation/ABI/testing/sysfs-kernel-liveupdate
+>  create mode 100644 kernel/liveupdate/luo_sysfs.c
+> 
+> diff --git a/kernel/liveupdate/luo_internal.h b/kernel/liveupdate/luo_internal.h
+> index 6c034be2d390..964261c55975 100644
+> --- a/kernel/liveupdate/luo_internal.h
+> +++ b/kernel/liveupdate/luo_internal.h
+> @@ -77,6 +77,30 @@ struct luo_session {
+>  
+>  extern struct rw_semaphore luo_register_rwlock;
+>  
+> +/**
+> + * enum luo_incoming_state - Deserialization state of incoming sessions
+> + * @LUO_INCOMING_NONE: No incoming sessions.
+> + * @LUO_INCOMING_PENDING: Deserialization has not finished.
+> + * @LUO_INCOMING_DESERIALIZED: Sessions are ready to retrieve.
+> + * @LUO_INCOMING_FAILED: Deserialization failed.
+> + */
+> +enum luo_incoming_state {
+> +	LUO_INCOMING_NONE,
+> +	LUO_INCOMING_PENDING,
+> +	LUO_INCOMING_DESERIALIZED,
+> +	LUO_INCOMING_FAILED,
+> +};
+> +
+> +/**
+> + * struct luo_incoming_stats - Incoming session state
+> + * @state: Deserialization state.
+> + */
+> +struct luo_incoming_stats {
+> +	enum luo_incoming_state state;
+> +};
 
-ext4: protect ext4_acquire_dquot against freezing
+Nit: in this patch the struct name reads a bit off :)
+And even after the next patch actually adds stats, it's still somewhat
+misleading because it mixes state and stats.
 
-This commit wraps the journal transaction in ext4_acquire_dquot() with
-sb_start_intwrite() and sb_end_intwrite() when no transaction is already
-running.
-
-> diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-> index c1de068424ef9..309aa21817deb 100644
-> --- a/fs/ext4/super.c
-> +++ b/fs/ext4/super.c
-> @@ -7180,14 +7180,31 @@ static int ext4_acquire_dquot(struct dquot *dquot=
-, bool readonly)
+> +
+> +extern struct luo_incoming_stats luo_incoming_stats;
+> +
+>  static inline struct liveupdate_session *luo_session_from_file_set(struct luo_file_set *file_set)
 >  {
->  	int ret, err;
->  	handle_t *handle;
-> +	bool freeze_protected =3D false;
-> =20
->  	if (readonly)
->  		return dquot_acquire(dquot, true);
-> =20
-> +	/*
-> +	 * A writable open reaches dquot_initialize() and thus dquot
-> +	 * acquisition without any freeze protection.  Take it here so that
-> +	 * opening a file does not start a transaction on an already frozen
-> +	 * filesystem (which warns and then blocks in jbd2).  Running
-> +	 * transactions are already protected from freezing and taking
-> +	 * sb_start_intwrite() inside one can deadlock.
-> +	 */
+>  	struct luo_session *session;
 
-[Severity: Low]
-Does a transaction started on a frozen filesystem actually block in jbd2?
-
-Both this comment and the commit message say that starting a transaction
-after SB_FREEZE_COMPLETE warns and then blocks in jbd2 until thaw.
-However, ext4_freeze() calls jbd2_journal_unlock_updates() before
-freeze_super() sets SB_FREEZE_COMPLETE, so j_barrier_count is already 0.
-
-ext4_journal_check_start() warns and returns 0, and start_this_handle()
-does not check sb->s_writers.frozen.  The transaction therefore proceeds
-and can modify the frozen filesystem after needs_recovery has been
-cleared.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223115636.2753=
-96-1-yebin@huaweicloud.com?part=3D12
+-- 
+Sincerely yours,
+Mike.
 
