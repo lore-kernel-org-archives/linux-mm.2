@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A80CF606A336
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 12:15:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7FDD0606A320
+	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 12:15:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iw/0DBCP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U7H/x81N
 Received: by kanga.kvack.org (Postfix)
-	id 7911D6B05B2; Thu, 24 Dec 2026 07:15:21 -0500 (EST)
+	id 3E82F6B05B3; Thu, 24 Dec 2026 07:15:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7415A6B05B3; Thu, 24 Dec 2026 07:15:21 -0500 (EST)
+	id 3BF6D6B05B4; Thu, 24 Dec 2026 07:15:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 67DF66B05B4; Thu, 24 Dec 2026 07:15:21 -0500 (EST)
+	id 260136B05B5; Thu, 24 Dec 2026 07:15:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id F01C36B05B2
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 07:15:20 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 33BBDC0C26
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 12:15:20 +0000 (UTC)
-X-FDA: 85578771600.10.0949212
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 6DEBA180004
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 12:15:18 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="iw/0DBCP";
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id EC3046B05B3
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 07:15:21 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 695D440B8F
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 12:15:21 +0000 (UTC)
+X-FDA: 85578771642.19.F2E161B
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf04.hostedemail.com (Postfix) with ESMTP id C317C40019
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 12:15:19 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="U7H/x81N";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798114518;
-	b=TTeyt9mUJ/fojsBRhC+n9m8ldCWTAelEUdu+hyUsdbbh7I30bS1gfDjtqiUsxLNaQTJMJx
-	rL+GNKk8C5XyLSoQwUXYbhYfu9HFvlMh05XCLQVN1Ff0Yc+/VSkdYzO5Lx8Q3bNF4oqrIk
-	MpSoVjkiIcGMep52X8vTpIvHEyL/dhs=
+	t=1798114519;
+	b=yObuokhKrdrwq0A+hoZ1DskcE2lE+/1L1Serux1DtODvKoI0JYEzIiwSrCH7m9Tqj91wt8
+	5E8dcE5ik38QJw2eolH55CxEiKDlz8cQm0rpeGkS4Arpoev2RKCG/tB49dCnu2gysWbN5y
+	/vRIWqgc0+w0LltzOIUKPpLe/k6sgEQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798114518;
+	s=arc-20220608; t=1798114519;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Pc2LZoMkBoPW1QbBitatA0GHj/XH1126eC+ofViIRBs=;
-	b=vKuKPbSgjMbhFKmUEZTipihAWK60m3HOR2R84EP0rVGf2tkAWEC1ZMtD6NwIh8UwRsjdoS
-	JiOeMwU2qtTLZdLLGhDhM7rP8TBjzcFnupurN9PL+l/ahL2qfhcbAg4uK5gv1NTz4HhfK1
-	zQN9XldiHHxSzhiT5jS8MB3UGxtEwRg=
+	bh=lo3hR6e88PrFJkEkdCL3fitR1RAxc3Y3/WWDC94qW70=;
+	b=eFZWzYFRqTDlENRvFxk1yD9n9o+bWgxB4uz7/DreJ5vmx0Xmecr2cTXI9PfCNcyBCsMVDE
+	tLEwC8K1DNb25J11UZSLFHEoMIGtwaTmsxZKX7kqImR666HfOFBkbZywTxTx1lRpwXiwqd
+	tOJAO4Hb7au+53B5zefjiKlutw0Zc8Q=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="iw/0DBCP";
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="U7H/x81N";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B11654384E;
-	Thu, 24 Dec 2026 12:15:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A36EF1F000DA;
-	Thu, 24 Dec 2026 12:15:16 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 56DDA61D71;
+	Thu, 24 Dec 2026 12:15:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18B891F000D9;
+	Thu, 24 Dec 2026 12:15:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798114517;
-	bh=Pc2LZoMkBoPW1QbBitatA0GHj/XH1126eC+ofViIRBs=;
+	s=k20260515; t=1798114519;
+	bh=lo3hR6e88PrFJkEkdCL3fitR1RAxc3Y3/WWDC94qW70=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iw/0DBCPAsZkq+wCxoZTkmM19Td1seyt97us2udipi4ahF2Jp4y5Mamptth7EPYnI
-	 n7O4REqGYmIkwqf/Pur6icfjg0FQ3H+1oVf9nYwe6raGvMGBROuLOMZmJ4WjwhfRJU
-	 FQasq/Et2K6rIpvZooP+Cz0gptxMVeAwBgfWqZQPrOq6khyJkCfZD9QUXF0t8s+Iod
-	 qeC7ZnxPXeVFLGOc5Udtjsw3PK1CHO9Jd0ix8KtsNp76gaz9YBQP3P/oXMYdGa5WFk
-	 Wbdgf4Ki20wCoQahW8qlFqBegdRQ7BVEo2/dUSfMu0pBXOHU4XArdUSEPgjlGeGvPX
-	 1ilsBWvrl9NYg==
-Message-ID: <sashiko-outbox-287285@kernel.org>
+	b=U7H/x81N2H7MsJ+ZXxaBEFVCXYcvR1Slu5CMAlGRCKV7xv7IEyyEi3XfekO9enXhm
+	 4R0th7nMpWk6EBwrHBr2jkSxCagnfoGUvUXU/LybyJLd04+7/RurmQDE8m6v0mj5fm
+	 KVPFiM5atXG2DFQTgHNHYyTf7ceBISRVwlelDZZBYE9L5b+wHst1wdCmsBd6ptIWxQ
+	 lVtJ9bHTXrqcqM0/6otoqS6b4Xl3EJ0wCSB6ddMkNM05+7F8rGtJQc1Rm9qMLqXgJt
+	 U85RDJrbsQJ91CRmK+JIlrtV3qLCKCDisgAKf+YFHCmPoopHbKYjNf/AbyujL5yidr
+	 3kphONc0cpJUg==
+Message-ID: <sashiko-outbox-287286@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [f2fs-dev] [PATCH v4 04/12] f2fs: use read-only dquot lookup in
- f2fs_statfs_project()
+Subject: Re: [f2fs-dev] [PATCH v4 05/12] f2fs: protect dquot acquisition
+ against freezing
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ye Bin" <yebin@huaweicloud.com>, "Jan Kara" <jack@suse.cz>,
  =?utf-8?b?VGhlb2RvcmUgVHMnbw==?= <tytso@mit.edu>, "Jaegeuk Kim" <jaegeuk@kernel.org>, "Chao
@@ -76,26 +76,26 @@ Cc: "Ritesh Harjani" <ritesh.list@gmail.com>, "Baolin Wang" <baolin.wang@linux.a
  Zhao" <heming.zhao@suse.com>, "David Hildenbrand" <david@kernel.org>, "Andrew
  Morton" <akpm@linux-foundation.org>, linux-ext4@vger.kernel.org, "Joel
  Becker" <jlbec@evilplan.org>
-In-Reply-To: <20261223115636.275396-5-yebin@huaweicloud.com>
+In-Reply-To: <20261223115636.275396-6-yebin@huaweicloud.com>
 References: <20261223115636.275396-1-yebin@huaweicloud.com>
- <20261223115636.275396-5-yebin@huaweicloud.com>
+ <20261223115636.275396-6-yebin@huaweicloud.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 12:15:16 +0000
-X-Rspamd-Queue-Id: 6DEBA180004
-X-Stat-Signature: 1xsg15ez6c7r3rfxo6ue4azy8o7e6nf3
-X-Rspam-User:
+Date: Thu, 24 Dec 2026 12:15:17 +0000
+X-Stat-Signature: wrtwneg8jdnptok69ki6b3ke1xant7ue
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1798114518-934212
-X-HE-Meta: U2FsdGVkX19h/R8og2bUR6nfDdqseMjrIkyP3tqNYHYnLCA/FH9hgGy8pN++1BUfx7QmnnErMG7+oayyWh+tboT1I6WGOgM3QQHwW29mXkzQ/H/D+qvd5lEE7z+ZQmgYDispoUuWAufr4uP5hJhlQnF39cLxCogIv83kAScrPB5pHK6/Cyjbz5GdEqfxF6rEBmWgXT9Wo3gDhmHb9wiTydqc5mK91+0uckov4SVW/gYrd3uDy9kqChawDDua/5XprMuObNMwxefi0h2eJFpTR1ldf/21saJSIM1V3rRPYM48KMn1vU8+VDlA3snejQc7/YSiXqlfnts2XDqBXq1gV+2nCKeUCPejhBA1tXt5D63OKw5PedyBjUSNgA5mVdfMdChnZKQJfyqLHELRNDyxBTt0F+3OQG5YwtiCN2QYXVEgkhOdaFdd0qSV60bGnMVwhvKTjrtKiIOX7eTR3wuQWGH1CR++/XmWBYQgpvmc7dWWBApLyVLrVTKdg2ZtC29+NvtxbqV/OLdmUnr0jWpQDrSKaJjCM/47PhhzypnZQ+XUwWDYpFsRDs2V1j5g+UOtnwkoSCL1lDa1QATXh8i2RKG3ZHTh2zwEcQALmNhOPFj1bZbpKx1B7jr9GpWgT87iSWktfYSumK6vvvR/TuGKl54o2GV7Ok1VdpxyduBEcrOWKVG+dKkGxDMCy02ipHeum8QwFCAKsJmVTiSYlDbVeR+nfZT5xN5Yuux6vywdZlZQeNDLI36xOQLVsA2rKJK4on7eCwG4L2mUXwn12YsvyxJHC9LLLvXnIeRUgkap0e6KQefYDCDGv0I7oXntdoMNaye41nmlw0gMet+9TRihidUPXKtZ71YvLO9ut+sX1hXMfSIHH9P3sZQ+PHuFNaIjpwioRV72AuOz/oiAQ/0Z7nX6pd/NEioNlbsszN5mYxjOImOZrskc1WB4KDYWiFENbpE0ttVD7APZhDj77I4
- 3vfXOzO/
- hcq/K6/EYTOv31odFToiokew8Xv5l4HPKTYIQoj2+vo1jGGEurwkZz7Hs3uEcpmv0R2Bg5YABWDKvUdndoTAze+5DMs7SWaeektQ1uU1O8bEA041VaTquZ8e80DrFWo9gCQ+7UL0xMW1XlV/hhKIhN5xAVkPi05MjUNuuBYvIoVpVvZyjvgZ7DgwP8BKqSSETYv644hn+p/9IQ0wzPkY/HuwDA/7uzuwlemstWTRyLmzwMTagAoO2iZuyI1iXjmJzd6odcY+EKgsE7ovzkQM/uG5t3rbYJGOZsdK1e0QWz6k3HqbBoJfLrtCBsYr+gJH1o6vIkFZNU+ecIOG5iWQkmC98LA4MlCVC7rzpDnQUiqMqVkTFylKqNBr/+wft3e8zkuy3vYZN1e/yKelVm3YuFeIvU507PXHd9VArwsS76DTbhhL73qMQUUHxAAR7TxZ/qkXzROCnEfmc02XmmpMlFY+XCH01vpxI8lvpA0fhzY5bWWolgQ+vgiKocwk/k4YUgXyb3ePDD81OQOU8akezdikFy39ERvtetSY2VpUr+p5QdR0z4ns7FXqWH8SUM8FAbK09D83Y8SADmJeFbzeca/TDAxpHvfzZHoeLW7aO51hV8LW6eoUZYf8A94iImFwgL6xHUYPWIpf13Kfa9lsW+ZldNsSmFR+bQ7CTjDDBftb/6u3kXAIsRj1FnCl99pb2/gC1FfZgj2jDDPGeyAp6Mm+QMT1ArEaDJOSJbzUHdD7o6mNVMTkbx4DPr5BT99grnrDmp7VImjQd+m4uYtYXfAY4vTs9a04W6UYGEHi3dSS7bD+RRgvdG/Vk2iDiEJXMOORAub5lR0E9UiBW3tXY3Ng8cHZMuBnFtq6eUmvrCX5JOBB+Cr2Jyf+3hGkTca9tM3OPsQtWOg16FX6Yek7d8SLVBLvkyRPKMBknRo7NgD8Ij/E1Oqo4hQD17nPb3X1E1P07bbk44w5g8Vc=
+X-Rspam-User:
+X-Rspamd-Queue-Id: C317C40019
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1798114519-379371
+X-HE-Meta: U2FsdGVkX198cCTODZ3MciehhOslKz26hr6LD8rhJpGzwNp/cbkdtUHAc0AcoTMDVz8ysd8Y5jdZoMZs7MkwI+1Zhpzrwuv8APMXD8G1jqAOrrwrjVxxJ7vnnECtIsMnM2fmJKmjuJJvotOhmduoqqlgip5fA9EH2J7oSsOyvigst697c6WeGTgGZPrS9GYK7zHfdqDeY7vegiFVOXmewR9I1srr3aE2souuqEVeRg9PL7PpfcP/7tlulvtLHqBXKoQOKTO+jtOVxjLndIAzlls4GQ9uTR26f+HghYtSoAwki+yc4SOCZ/iaDJJswkuxOptg8oH8zgC8lo2h5RTIRnUVG4Vq7sN9BgQYUEPVRmBW/y55U5K95o7/92ICLIjsR+JcFun4DK58pYhQMhzYPsxI0f4rWl9xUMDRVBiEsQPZOQTHBIk1L3wooY/fiBHwu7+0SAy+C0m9943hOrSbdkTUJZa24ayoUI3Rxpx5KSwmI+dnwdawg+9j7klIRCD494XGNYY8ynepAvX7hSh3SNVOqX8x7jX1pnKH4MOC4QQGtMuT9QquY3GuUx9evXUwsmIncv6ZTT1U8hAcVQvWf+yCjy6WlUkfrtHJsGqw8isVXJ93o31ClyJPft9jL30ikpIHYfoUzPpQVwRHdcBqZg2f325pDnrDUaIf/BtupfdGih6OfgUCe8eTO/RqhTr+Uz7kLqHWO1gRH43a7GX9qFexDebKcQEIbqnGrx5gA83m1rsRCNgkbvalkLvgj7bXG+UcNpYJxhDG69anIiNrW9SOShI53qdBq/c8ADSpj2qCtvbSbrTGHMDL6WQXwdoepqNjsw1fKQE5ZKjJB89myFI8wdYiYWvkUzFZHggGNfT7IPGae2HdRfr4jXgXQlM4CL7f8MTM9Y9VxZ4DK+rmM2wWSt8HJNCiVcjmJCT1JPtgazlPunVxkUuCMNpAkbZGdwnqpzwfFmMbr3Hq298
+ AprN0bF7
+ SC96r0/ZYtDQZpLgyf9TcYsotqQfYWSLJF53Qk0gsg7QmnAIg47LDMEMTcktDK88Is5LTT3pEHJ0WB0tyEq3UGNksH6C2bkikA44wwKFc7tPyadL0JzL4uB7cq/GNO+M0pxg+tqJA2gVtR4pPkNSQAixPx3hgVSkMi4NOy3STUwXJWAZ/VFfrg1gjImXEcZF6by2+kB8zbsT3hXF570ByHqqhxe09F1v7K4r0DSdVxF+zDBH3QIhgrjXjXX2tWD/gFLzFHOHAJ37jMlusF68KPdt/qHiVBjCq8+5sZvYXYPYZTfrYecnczoX7VRoYCz7Uz3dJCRuPBNI8GkKp4sQbvLrFUaWkB7NMk9bJxiP4t3/bAhixvWwUDoxMI4HhP6ELcChvOppbbx5dfAFqZEasj+QUjEIsDUyRLw9IMFViF7MrhokcVIW/3pNlJEi9DLHwIRHpZB70J8Yv0S3THflGeYmgmfEFDUQr2y3Wp58/mmHIM2kNKyyMxNwbkdeqFcTX2u8Fzwq+kAEguVJTjjp8sqoApyiCJUhDkTaUFcqnGaQFzgM21zeioROfnrKaJkM8IagF8qExv33SkD7gj4UmHNzpd8glkhJ2XViaien2qvix87cqmPBU4x0gVXsInLXSpk4ysR3n9UTuVoXuA0T9Lm91GHB5NzH+t+2/Bd1RxuQkSqPtc4Iy60/QySW6S87xIQf/sph21gg3EaKb7KOCsdihqUAbqsuf2qUwF6atZWCtLTUphP07E1N4q9kRITwGTTqKN0lCD4hgItu2Gqw30unt1sKhjqBeMjYM+PTtbGRmWUwVwibCaqBmL0xNMGXiMKGeH7OWMlZq45jJhwxiyWAvywDqdWCi/hhauzVrhEmG9fOg4wCQsMqtUh8hj7RMRcBwuXkfhSgIBGng3Vw99svGYg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,91 +104,250 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [High] f2fs: dqget_readonly() in f2fs_statfs_project() contends on
-  quota_sem
-- [Low] f2fs: missing Fixes trailer for f2fs_statfs_project() deadlock
-  fix
+- [High] f2fs: shrinker deadlock via f2fs_delete_inode() calling
+  f2fs_dquot_acquire()
+- [High] f2fs: recursive sb_start_intwrite() via f2fs_truncate() in
+  drop/delete inode
+- [High] f2fs: unconditional sb_start_intwrite() in f2fs_dquot_acquire()
+  deadlocks
+- [Medium] f2fs: Q_XGETQUOTA deadlock before patch 10 in
+  f2fs_dquot_acquire()
+- [Medium] f2fs: cp_rwsem vs SB_FREEZE_FS lock inversion in setattr and
+  setproject
+- [Low] f2fs: f2fs_quota_read() sets SBI_QUOTA_NEED_REPAIR on readonly
+  lookup errors
+- [Low] f2fs: Fixes tag cites 2010 commit predating f2fs quota support
 --
 
-commit 583650abe5b63fb744d39a1960fb95161f397bfb
+commit 6940034ea32c9b64d2cde3588ca11854e7220958
 Author: Ye Bin <yebin10@huawei.com>
 
-> f2fs: use read-only dquot lookup in f2fs_statfs_project()
+> f2fs: protect dquot acquisition against freezing
 >
-> Like ext4, f2fs_statfs() can be reached from ustat(2) with s_umount held
-> for reading.  Instantiating a not-yet-cached project dquot via dqget()
-> writes to the quota file and can deadlock with thaw_super().
+> Writable open reaches dquot_initialize() through dquot_file_open() without
+> holding any superblock write (freeze) protection.  Quota acquisition may
+> write the quota file through f2fs_quota_write(), which can dirty quota
+> file pages after the filesystem reached SB_FREEZE_COMPLETE and violate
+> the freeze snapshot.
 >
-> Use dqget_readonly() so statfs never instantiates dquots on disk and reads
-> limits either from the quota file or from an already active cached dquot.
+> Take sb_start_intwrite() around the writable acquisition in
+> f2fs_dquot_acquire() before taking quota_sem and dquot->dq_lock, matching
+> the freeze protection used by other write operations.  Read-only lookups
+> do not write the quota file and skip the protection.  Also do not mark the
+> quota file as needing repair when a read-only lookup fails, since such a
+> lookup cannot modify the quota file.
 >
+> Fixes: 907f4554e252 ("dquot: move dquot initialization responsibility int=
+o the filesystem")
 > Signed-off-by: Ye Bin <yebin10@huawei.com>
 
 [Severity: Low]
-This fixes a freeze/thaw deadlock introduced when f2fs_statfs_project()
-was added.  Should this include:
+Does the Fixes tag point to the right commit?  907f4554e252 ("dquot: move
+dquot initialization responsibility into the filesystem") is from 2010,
+before f2fs existed in the kernel.
 
-  Fixes: ddc34e328d06 ("f2fs: introduce f2fs_statfs_project")
+Quota support and the dquot_file_open() call in f2fs were added in
+0abd675e97e6 ("f2fs: support plain user/group quota"), and
+f2fs_dquot_acquire() itself was added in af033b2aa8a8 ("f2fs: guarantee
+journalled quota data by checkpoint").  The Fixes tag should cite one of
+those instead.
 
 > diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
-> index 79214d4a54713..f7f278354e352 100644
+> index f7f278354e352..7afc0f0238103 100644
 > --- a/fs/f2fs/super.c
 > +++ b/fs/f2fs/super.c
-> @@ -2230,7 +2230,12 @@ static int f2fs_statfs_project(struct super_block =
-*sb,
->  	u64 curblock;
+> @@ -3730,11 +3730,20 @@ static int f2fs_dquot_acquire(struct dquot *dquot=
+, bool readonly)
+>  	struct f2fs_sb_info *sbi =3D F2FS_SB(dquot->dq_sb);
+>  	int ret;
 > =20
->  	qid =3D make_kqid_projid(projid);
-> -	dquot =3D dqget(sb, qid);
 > +	/*
-> +	 * statfs() can run with s_umount held for reading (ustat(2)) and on a
-> +	 * frozen filesystem, so it must not instantiate (and thus write to) the
-> +	 * quota file.  Use a read-only dquot lookup instead.
+> +	 * Writable open can reach quota acquisition without freeze
+> +	 * protection.  Take it before quota_sem and dq_lock so writing the
+> +	 * quota file cannot race with freezing.
 > +	 */
-> +	dquot =3D dqget_readonly(sb, qid);
->  	if (IS_ERR(dquot))
->  		return PTR_ERR(dquot);
->  	spin_lock(&dquot->dq_dqb_lock);
+> +	if (!readonly)
+> +		sb_start_intwrite(dquot->dq_sb);
 
 [Severity: High]
-Can repeated statfs() calls on an inactive project dquot now contend on
-sbi->quota_sem and cause checkpoints to set CP_QUOTA_NEED_FSCK_FLAG?
+Can calling sb_start_intwrite() unconditionally here reintroduce the
+shrinker vs thaw_super() deadlock during inode eviction?
 
-Previously, dqget() set DQ_ACTIVE_B on the first lookup so later statfs()
-calls bypassed acquire_dquot().  With dqget_readonly(), dquot_acquire()
-sets only DQ_READ_B while __dqget() still checks !dquot_active(dquot), so
-every call re-enters f2fs_dquot_acquire() and takes sbi->quota_sem.
+Commit ba900534f807 ("f2fs: don't get FREEZE lock in f2fs_evict_inode in
+frozen fs") guarded sb_start_intwrite() in f2fs_delete_inode() with
+SBI_IS_FREEZING, but f2fs_delete_inode() calls f2fs_dquot_initialize()
+before that check:
 
-CPU0                                CPU1
-statfs()                            f2fs_write_checkpoint()
-  f2fs_statfs_project()               block_operations()
-    dqget_readonly()                    f2fs_lock_all(sbi)
-      f2fs_dquot_acquire(..., true)     __need_flush_quota(sbi)
-        f2fs_down_read(&quota_sem)        f2fs_down_write_trylock(&quota_se=
-m)
-                                            <-- fails, retries quota flush
+fs/f2fs/inode.c:f2fs_delete_inode() {
+    ...
+	if (f2fs_dquot_initialize(inode))
+		set_sbi_flag(sbi, SBI_QUOTA_NEED_REPAIR);
+    ...
+	if (!is_sbi_flag_set(sbi, SBI_IS_FREEZING)) {
+		sb_start_intwrite(inode->i_sb);
+		freeze_protected =3D true;
+	}
+    ...
+}
 
-Because statfs() takes neither cp_rwsem nor sb_start_write(), an
-unprivileged user looping statfs() on an FI_PROJ_INHERIT directory can
-repeatedly fail the trylock in __need_flush_quota() and
-__quota_flush_pending().
+When memory reclaim evicts an unlinked inode that needs dquot
+initialization on a frozen filesystem, super_cache_scan() holds
+sb->s_umount for read while f2fs_dquot_acquire() blocks on SB_FREEZE_FS:
 
-After DEFAULT_RETRY_QUOTA_FLUSH_COUNT (8) retries, block_operations() sets
-SBI_QUOTA_SKIP_FLUSH, skips flushing dirty quota data, and do_checkpoint()
-persists CP_QUOTA_NEED_FSCK_FLAG on disk, causing subsequent mounts to
-refuse loading quotas until fsck.f2fs runs.
+CPU0                              CPU1
+----                              ----
+lock(&sb->s_writers[SB_FREEZE_FS])
+                                  lock(&sb->s_umount)
+lock(&sb->s_umount)
+                                  lock(&sb->s_writers[SB_FREEZE_FS])
 
-Every call on an inactive cached dquot also hits a slow path that
-re-acquires dquot->dq_lock right after wait_on_dquot() and unconditionally
-executes smp_mb__before_atomic() and set_bit(DQ_READ_B, &dquot->dq_flags).
+ *** DEADLOCK ***
 
-Skipping sbi->quota_sem in f2fs_dquot_acquire() when readonly is true (as
-ext4_acquire_dquot() does) and skipping acquire_dquot() in __dqget() when
-readonly && test_bit(DQ_READ_B, &dquot->dq_flags) would avoid both issues.
+CPU0: freeze_super() ... thaw_super() -> super_lock(sb, SUPER_LOCK_EXCL)
+CPU1: super_cache_scan() -> ... -> f2fs_delete_inode() ->
+      f2fs_dquot_initialize() -> f2fs_dquot_acquire()
+
+This permanently wedges the frozen filesystem and hangs reclaim and thaw.
+
+[Severity: High]
+Can this recurse on SB_FREEZE_FS and self-deadlock when called from
+f2fs_drop_inode() or f2fs_delete_inode()?
+
+f2fs_drop_inode() acquires sb_start_intwrite() and then calls
+f2fs_truncate(), which calls f2fs_dquot_initialize() ->
+f2fs_dquot_acquire() -> sb_start_intwrite().  f2fs_delete_inode() hits the
+same nesting via f2fs_truncate() if its earlier f2fs_dquot_initialize()
+fails.
+
+Because SB_FREEZE_FS is a non-recursive percpu_rw_semaphore, lockdep flags
+this immediately and a concurrent freeze_super() turns it into a permanent
+self-deadlock:
+
+CPU0                              CPU1
+f2fs_drop_inode()
+  sb_start_intwrite()
+                                  freeze_super()
+                                    sb_wait_write(..., SB_FREEZE_FS)
+  f2fs_truncate()
+    f2fs_dquot_initialize()
+      f2fs_dquot_acquire()
+        sb_start_intwrite()  <-- deadlocks waiting for CPU1
+
+[Severity: High]
+Should freeze protection be taken at the unprotected open entry point
+(dquot_file_open() or f2fs_file_open() with SB_FREEZE_WRITE) instead of
+inside the low-level f2fs_dquot_acquire() callback?
+
+Aside from the eviction, recursion, and lock-ordering regressions above,
+using SB_FREEZE_FS here races with freeze_super() because freeze_super()
+runs sync_filesystem() before waiting on SB_FREEZE_FS:
+
+CPU0                              CPU1
+freeze_super()
+  sync_filesystem(sb)
+                                  dquot_file_open()
+                                    f2fs_dquot_acquire()
+                                      sb_start_intwrite()
+                                      f2fs_quota_write()
+                                        set SBI_IS_DIRTY
+                                      sb_end_intwrite()
+  sb_wait_write(..., SB_FREEZE_FS)
+  f2fs_freeze()
+    is_sbi_flag_set(SBI_IS_DIRTY)  <-- returns -EINVAL
+
+Taking SB_FREEZE_WRITE in the open path drains writable opens before
+sync_filesystem() and avoids both this -EINVAL freeze failure and the
+f2fs_dquot_acquire() locking regressions.
+
+[Severity: Medium]
+Does taking sb_start_intwrite() here introduce an unprivileged ABBA
+deadlock with thaw_super() via Q_XGETQUOTA at this point in the series?
+
+quotactl_cmd_write() returns 0 for Q_XGETQUOTA and Q_XGETNEXTQUOTA, so
+quotactl_fd() takes down_read_killable(&sb->s_umount) without
+mnt_want_write().  At this commit, dquot_get_dqblk() still calls dqget()
+with readonly=3Dfalse, so an unprivileged user querying their own quota on a
+frozen filesystem blocks uninterruptibly on SB_FREEZE_FS while holding
+sb->s_umount:
+
+CPU0                              CPU1
+----                              ----
+lock(&sb->s_writers[SB_FREEZE_FS])
+                                  lock(&sb->s_umount)
+lock(&sb->s_umount)
+                                  lock(&sb->s_writers[SB_FREEZE_FS])
+
+ *** DEADLOCK ***
+
+CPU0: freeze_super() ... thaw_super() -> super_lock(sb, SUPER_LOCK_EXCL)
+CPU1: quotactl_fd() -> do_quotactl() -> dquot_get_dqblk() -> dqget() ->
+      f2fs_dquot_acquire()
+
+This is resolved later in the series by commit "quota: use read-only dquot
+lookup for quota queries", so ordering this patch after that commit would
+preserve bisectability.
+
+[Severity: Medium]
+Does this invert the lock order between sbi->cp_rwsem and SB_FREEZE_FS in
+f2fs_setattr() and f2fs_ioc_setproject()?
+
+Both f2fs_setattr() (via dquot_transfer()) and f2fs_ioc_setproject() (via
+f2fs_transfer_project_quota()) hold f2fs_lock_op() (sbi->cp_rwsem read)
+across dqget() -> f2fs_dquot_acquire() -> sb_start_intwrite(), while
+f2fs_freeze() and f2fs_delete_inode() take SB_FREEZE_FS before cp_rwsem:
+
+CPU0                              CPU1
+----                              ----
+lock(&sbi->cp_rwsem)
+                                  lock(&sb->s_writers[SB_FREEZE_FS])
+lock(&sb->s_writers[SB_FREEZE_FS])
+                                  lock(&sbi->cp_rwsem)
+
+ *** DEADLOCK ***
+
+CPU0: f2fs_setattr() -> f2fs_lock_op() -> dquot_transfer() ->
+      f2fs_dquot_acquire() -> sb_start_intwrite()
+CPU1: freeze_super() -> f2fs_freeze() -> f2fs_flush_ckpt_thread() ->
+      f2fs_write_checkpoint() -> f2fs_lock_all()
+
+Even though VFS callers of setattr hold SB_FREEZE_WRITE, this triggers a
+deterministic lockdep circular locking dependency splat when transferring
+an inode to an uncached quota ID.
+
+>  	f2fs_down_read(&sbi->quota_sem);
+>  	ret =3D dquot_acquire(dquot, readonly);
+> -	if (ret < 0)
+> +	if (ret < 0 && !readonly)
+>  		set_sbi_flag(sbi, SBI_QUOTA_NEED_REPAIR);
+
+[Severity: Low]
+Is checking !readonly here sufficient to avoid setting
+SBI_QUOTA_NEED_REPAIR on failed read-only quota lookups?
+
+dquot_acquire(dquot, true) reads the quota file through f2fs_quota_read(),
+which still unconditionally sets SBI_QUOTA_NEED_REPAIR on any non-ENOMEM
+folio read error:
+
+fs/f2fs/super.c:f2fs_quota_read() {
+    ...
+		if (IS_ERR(folio)) {
+			if (PTR_ERR(folio) =3D=3D -ENOMEM) {
+				memalloc_retry_wait(GFP_NOFS);
+				goto repeat;
+			}
+			set_sbi_flag(F2FS_SB(sb), SBI_QUOTA_NEED_REPAIR);
+			return PTR_ERR(folio);
+		}
+    ...
+}
+
+A read-only lookup that hits an I/O error will therefore still mark the
+quota file as needing repair and cause later checkpoints to skip quota
+flushing and set CP_QUOTA_NEED_FSCK_FLAG.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223115636.2753=
-96-1-yebin@huaweicloud.com?part=3D4
+96-1-yebin@huaweicloud.com?part=3D5
 
