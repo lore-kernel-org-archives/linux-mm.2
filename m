@@ -1,105 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 31FA8606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 05:16:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6D295606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 05:40:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DV+xsnDG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RpJ1L52Q
 Received: by kanga.kvack.org (Postfix)
-	id 34CB16B00EF; Thu, 24 Dec 2026 00:16:38 -0500 (EST)
+	id 5CA426B00EF; Thu, 24 Dec 2026 00:40:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2FDB66B05B0; Thu, 24 Dec 2026 00:16:38 -0500 (EST)
+	id 57D2B6B05B0; Thu, 24 Dec 2026 00:40:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 214A76B05B2; Thu, 24 Dec 2026 00:16:38 -0500 (EST)
+	id 4914D6B05B2; Thu, 24 Dec 2026 00:40:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id AF4786B00EF
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 00:16:37 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 1AA9A1C44C5
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 05:16:37 +0000 (UTC)
-X-FDA: 85577716434.18.EB7649E
-Received: from out-184.mta1.migadu.com (out-184.mta1.migadu.com [95.215.58.184])
-	by imf12.hostedemail.com (Postfix) with ESMTP id E55E24000F
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 05:16:34 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=DV+xsnDG;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf12.hostedemail.com: domain of jp.kobryn@linux.dev designates 95.215.58.184 as permitted sender) smtp.mailfrom=jp.kobryn@linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id 2295E6B00EF
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 00:40:18 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 9EB081C4368
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 05:40:17 +0000 (UTC)
+X-FDA: 85577776074.16.AED0C8A
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 0040280004
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 05:40:15 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RpJ1L52Q;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798089395;
-	b=jZSEfAHjaaIowTJnfGVBiC/n+cqe4q8eU4naElouJXThKPQVHPLDr7U0zJ+xmewnpaIfLN
-	L91LqY0VUZhZTAYMd4xBKEHKjFeLEjSr48SaOd3hQrBCwj93PDOmS4a/SgBuRj7a5dZkW5
-	UXpF3S4LZI+dvfPEsDsfzC84cAznXBA=
+	t=1798090816;
+	b=YSBDXT0P8j9HIBn2J8sz95N7RV2wt/OClQ9FBgO5+SYihhU2HEt+ibq8s12AwiKN+CwnwI
+	ZEGdT+3f6L3ZROYpQoNZ445ddjeUSDM81ntfw24wvyamZOCAEDeCOnQ+APzhoVN6bUBq3y
+	IH7/OdUyY0A0kdGuLgU+feqkb0V4Oyc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798089395;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798090816;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=O5FvnjpR0K4lb6SNrokjSyxZJfOqhHXyywncURygI5Q=;
-	b=ugHRrb8MXSrXdLp1WPzfaLVQ87IZub0uboNPtSE3P1f8dOeSbgwivSBla3aOl3ZuCbysoy
-	ujAs9uK7uLeWKBTT/IGBmuNRfjSK5bTPzIDFKZeibMOqAOa8GTg2YolcZZ81+9kxnncDsz
-	EwNqdmX+VebZBtw+mb1z2DvUSOgXLhc=
+	bh=FeTec0OJNpKbTPPi/IhmQqP5Fn/H0FN1p4XBEYY0POQ=;
+	b=IqhEU8QrIVxrpeZ+S4xLSO3RJRCKzrzgwtlcdwAVNJGc4qHT4C6vg7mu1z1nnEJusdkxJe
+	ROX4Wt7/mC1ZofW3bOpUSnddnMrFPr7BwTllaJhuIuAOc9P8zqzYXMB+dsBhJq00SvoPVz
+	JdLEG8WDWrEAATQuO/IxicDgVlKTv6I=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=DV+xsnDG;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf12.hostedemail.com: domain of jp.kobryn@linux.dev designates 95.215.58.184 as permitted sender) smtp.mailfrom=jp.kobryn@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=71b8X6hE+f7cUpyUs/kbWEgeUMbrT3vTqqagzeqDtfs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798089391; v=1; x=1798694191;
- b=DV+xsnDG8CggYe+Du0fG14wb/jJpLmfaw4W4TxCICBkeRivs6Yi6y/GU22HhFXCA8R9dnxHN
- JuCCrkYjbAvWgMnswjwApvh2OzbVZGxLxs00vcpthQp0KmcCcXjnhQLa925vULsmW29w+cr3W79
- 1DlxzIN7iHxMsED0YoPlLeG0=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id cd4dac563a2aba2e;
-	Thu, 24 Dec 2026 05:16:30 +0000
-X-Mizu-Trace-ID: cd4dac563a2aba2e
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <a4f7b85e-8170-4c43-9a97-ac0d360f5f92@linux.dev>
-Date: Wed, 23 Dec 2026 21:16:24 -0800
+	imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RpJ1L52Q;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 44E18601F7;
+	Thu, 24 Dec 2026 05:40:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B07151F000D9;
+	Thu, 24 Dec 2026 05:40:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798090815;
+	bh=FeTec0OJNpKbTPPi/IhmQqP5Fn/H0FN1p4XBEYY0POQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=RpJ1L52Qzc3qdSzWiWAqtjxw9R588j1MebJGH2rz0GUkAFRSnrSq+uQx9ItCKl+Pd
+	 /zv/nro45b1EcH8lCtMEyxb9utcx3o3MOi0UdOx7N6XxpWn1O7Oz0/8Pv9iPRjc6U1
+	 CYdPdCH6pzIQOkz/SwGV8mjh2b9gCuVvWmoLsBao2Ut3kKIc67EHgCDldAJceHuKPt
+	 XMS3eHBfCWWg/QYi4sBzYOJRNbQaq+s7IW1G+u1kF40IcyIIG+4Z2AigFH/z9eAUVo
+	 c+K0MwbfJ5+6+cVGrfXhYqRO10yiR1GQJ2sYB7yLzjYBNcBf7MeiFUJB8RWo4CX2fd
+	 edWEYr7CTfyRA==
+Message-ID: <sashiko-outbox-286900@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mm/hugetlb: mark boot-time gigantic folios as not
+ tagged
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Zhenwen Liang" <zhenwenliang@google.com>, "Andrew Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org
+Cc: "Muchun Song" <muchun.song@linux.dev>, "Oscar Salvador" <osalvador@suse.de>, "David
+ Hildenbrand" <david@kernel.org>
+In-Reply-To: <20261223053956.168184-1-zhenwenliang@google.com>
+References: <20261223053956.168184-1-zhenwenliang@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 0/4] uprobes: Don't stall fork() when
- mmap_lock is busy
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com,
- peterz@infradead.org, jannh@google.com, eddyz87@gmail.com, memxor@gmail.com,
- mhiramat@kernel.org, jolsa@kernel.org, akpm@linux-foundation.org,
- liam@infradead.org, surenb@google.com, david@kernel.org, vbabka@kernel.org,
- hughd@google.com, kees@kernel.org, mingo@redhat.com, tglx@kernel.org,
- x86@kernel.org, gourry@gourry.net, martin.kelly@crowdstrike.com,
- andrey.grodzovsky@crowdstrike.com, linux-open-source@crowdstrike.com,
- linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261216034126.786115-1-jp.kobryn@linux.dev>
- <DNMI008AK7YW.1EILB8ME2WB5D@gmail.com>
- <af0c8f42-5a02-4c19-9e78-ff5acd6b10af@linux.dev> <ayVQdeotgdsx7ZI9@gremlin>
- <1e514b3b-1661-4913-9cb9-d8d32ff5b534@linux.dev> <ayV0ZGOfSrMpPRdE@gremlin>
- <ayV13vZnYfP-M4NO@gremlin> <8a28bfcb-8404-459b-8ccb-c145b13b754c@linux.dev>
- <ayvpoqhS0PES-hDM@gremlin>
-Content-Language: en-US
-From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
-In-Reply-To: <ayvpoqhS0PES-hDM@gremlin>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam02
+Date: Thu, 24 Dec 2026 05:40:14 +0000
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: 33xenjbm99h1hw5qhwtmhuah1yszjnff
-X-Rspamd-Queue-Id: E55E24000F
-X-HE-Tag: 1798089394-868049
-X-HE-Meta: U2FsdGVkX1/y47nNBCpBLJPH7hzFGjn2IFJwC1gVdjuaiXt4p6oI+n2TG4NrlBUW3NQc60AMia9srLdNhDmohKv20HrPFnf4y7BwkA+rbtEK42yXUNllKp8BWS6/DQ947c3DrSeW+krQ02QWe1eJ8nmRpg0QlV7ofLfG/NthfM5xsWqAqrWi21aQi+MDT5qxYwGderbRjRN9v8jDWe7Mf/YklRN9K43BB3crG11+OAxC1RwdhBM2hyvKiasC8Fiv1N0qCSnvlxfCRZ10oitnQw9W2mM8Q65gnOBmrqWj1eykkiDFtDA29trl9RNuXhdQxNXkxhAE/qYkpwxUdv1NDirICVf4l+v4TXUDvS9zcLu0Mmf1BRR+k+RoswZPJOJyXs86RbBpdXySnSqoDwTvmpQtJtydL1DHWnRAKS5Wi1I8dBRW7uBx2KGLExXs04XEAqErFrb5H7PZ3fgVm7uebO1qZyQvT8H3qAgSZRqI8ktPBWbcPvThoibIdjpVncSTxtgLT9rpIoXzOB3Of5RJ90oG63zNStJ24F1RvfqNPUCOs6P2s6EcqqSiTf/oJQnLLrOHKsvVGMZm/amEHTOqBygnBphh2OGoqnPyQ4VtzZdsT9rPgt+GpwuCpb9JZWahvIO08ukR+F79wKuJNkBJ3hkbCqJhW+xmD1w+R6m+zV9gTfESxxhF8JayCq5Jhe8/yLuBXPaxxQx7F19dnjH3EK25BXLW/ykZ0Y4K4k9jXfe7Vu8aPLKY38xEsGEkeVA3MJCmPJ0hA6PVuYDNmCDy1fCKIjN9Qh9S/rLk7HCWDhtikim2qEtoRCn6K1M0aENBHEZZs/mMNac2h7Wi8A1APLCpcbIQxz3o/T8GWPEDS+Gws8LWP4dyHhCIy1frEuyArpTHuE+j672oRsu+qDAZNJZF0XC/C/vqIBwVmNAv/GijdiSUj/lANbenG3x4Dd0iVw9056dVWQeQ5T9Nv5O
- zQdcVH6i
- 6N7FBd05B0KyHNYlM5r54EVShM6/e7IYFz3VFSqc4wCijNW3Ro3CRbMgs4jOBrpmT/Yk90/epyJIH0Bt6bjKO3g9dFRf3wfprbQcbb0fPRPLx8+M+7G9mYHMu68FQ1Tbnu2hQ8LOe4NZn+g7N7tnzgCMCmqwBhLfssJKNzhQATAb5ULVpxKxEAEY9364L86S3pqYi5ifNNbcL7uMgBTrjDvfzm/DmWTJmP8saim7hC4vcYSepQeEk+Rpy1rSmsjoEJvTZWwf7EZA667CdzrJHmnAESZJHH6hs6Sh0mQ4CxB+IjVf5/+9XXJ3Kl9voSsJzipTGurYRl+ijBDG7UXQnBQS36fMBJgxWcok33SMj/vyY/x+5lHYtSwbB6b+CDLuLH6kIhapFSIUgoUjKNx+yOHjEuoxWPIYO18nGnkmlD/06rMolgdI4W7DBkY15TY15uiryaiaOBFMgiK7ym/FY/KbTEMMg6+ifTtasTi8+zs5SmgAc6yB5UqQnhk8jeDmxUZaxQ9XwcWm2GwB66TviUU3DMe+a489iL/0TU2zTNAlG5U8=
+X-Rspamd-Queue-Id: 0040280004
+X-Stat-Signature: e7a84ur1zrqatozpwouembdsg5ceze7w
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798090815-939359
+X-HE-Meta: U2FsdGVkX19rJxazWLBzQNlRP8NxTO1+ZfFETFHC71EUeE4h+DRcSr/x6JUWR08yH+JyNYgRCzZCmT/e8CvzJM4LzIzOBZxnEe1uHpJvpwLQQAIUNTz53AnpHc4QemmeZ5uSPgR0SIolRe0AuRaMtBYDY6vA6oWJ+XGRoZNK2BdPmX2m2fVgeD8J5j82N1hQm5lUXIUXlWgWhDK+/mASV78ZUDWjorreVXZpkMUdgaQGuqWMyTb7hZiCB1BM8NIzKwYLEWQRFJfgngPdNwJapgpWwM6pu0fAZWHrKYjICL6d1x2bnPMXPSQbHGPI0Ncp/jYPOQcYj08t1Yrdsk+rEzXk2LmI5NtDRrkamfgIGu4XpwIQIPvXwdXjgGvgfYHYelL78fPfHZlJottFv2g1uJ0Pqxe7u9oBZH0S8EAAo0lt5bflOH0QkJqebxJ8KtnZ2GMaVeGnAnc2u5EUqKrt8wPTiVV2CRx3f952FcKdKpJz2Wd7RZ5tqrPdCabc8asNtqBpdHclBtuuetGYINAaDIZrPkOt0m320yVXB7HUsIQ2cdOj3wZaLY2wAxOFNwhrf206I7bvhvhQ6wXHcOGTwPBZaYYa6LlMSu8hu6HNyjJXOcLr+zNqpbE9VxOCVpx+KG0kRflIoXUjrd9MFlIquAmQWz+HTomvyLAR3LO1VLWtIcXu+D6SklvRt16bGZp3Sds/dcjKXl4JjdyKvogZOcDr5Mj4vAR6fQ3iJ5lPoKP9tQo+HDKOY7sy3yIFDXfOH4mdi++d2b0AG7zebx76eqa0zFTuUJeqpQMXTOi21XM0JJyJ5nVxaKuzEDj4yMvZkUTlAcdk/XKY5JFe8uLQ5O3lrrj46CtTvUBCrhcG0n1+/2RNTGcVLw0DYYXm/2ZHu1wur+Y5W50SMt1kUAiSQtyvt/DQUO8kuiz7rbozw6Lz29vyXT8qpxStGgr2GOHJ5vp29k5fhN9Uqcrm38r
+ KbDz1U+a
+ jUF6U33YOMz4b904xBEtGZNCsCYsatUvX4Y6j0l5pALU29a/wila1hXW2KaCwlCqmaResLiEgWLHYILUkDIq8ne9nNhfaoj4u2J+5iz5f4oId6AY0XzyTg8NV9vtc6hN0QXxOeT2Tf6Mi3PDsWakB4R8oPstr/SPxZMMjo1k1j89F5E32q6qGoaGoyH+Ab7dV7d9oMI7d4Rzh+PhsHK3vceJYtAKudUVLwVFNBLILpHWPQ+tZn950Xh2HqTceA14jdtD+TkXNI23YLdORnZfz1yka1Qd0/Mmh2eHxFtVvc06wnwOHGZ6lyV1tStyhOSGCrUHOXn0uFFZ+SKb/GsPic8pec7oxpSMqILmuhyivhpfOWzTAxJQ1J3R0QfmabsIA88VWGDuwPH6xsB9VCHpr9OuRoJ+4fRGTJCAeKgk4lVx7QCcaDP89Iglp894Zc8PG2P7PDSb8Sbzk9hoB58SBFA8ieH76myg67vJLr6mM9GxQgPv651TqH0MOH1YpxI3GTji5BTludFC1n2I6Zi3AwN/fxjRAkFmJTrGARt4Ox9Znvdsud/IlGybAoMEIykqnXBJeNRKn4EQ5Vmt3ok1QTAwTet5lXrpowQyotJya8ODCZLxCjUVx22oAJcy3XoN7TxJne2akB40BJEnYSbvq1V47hUMyys+CPYkGfUT6m+dx6SOParyNikfyjLkElFGFpwZYPcuYcVd1UQ0cPJ4G69977mr91iDEmnOgLChHiIlXFRJdi/GrJD0fZGgZszEf0VMcTO27PbS6lVo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -108,39 +96,115 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/23/26 7:33 AM, Lorenzo Stoakes (ARM) wrote:
-> On Fri, Dec 18, 2026 at 10:51:21AM -0800, JP Kobryn (CrowdStrike) wrote:
->> On 12/18/26 10:05 AM, Lorenzo Stoakes (ARM) wrote:
->>> On Fri, Dec 18, 2026 at 06:01:09PM +0000, Lorenzo Stoakes (ARM) wrote:
->>>> Hmm but we're talking about quite a big redesign in v3? It's last working day of
->>>> -rc7 and you're talking about a respin right?
->>>>
->>>> You're also putting a bunch of work in the fork path too potentially here in
->>>> dup_mmap().
->>>>
->>>> I don't want any of that merged until VMA maintainers have had a chance to
->>>> review it, and Linus said to send early and not later.
->>>>
->>>> So can this wait until 7.6?
->>>>
->>
->> v3 might not be the final revision anyway so I think that would be ok.
->>
->>>> I am also on holiday from, well now at least in theory :)
->>
->> Enjoy. I'm going to explore the SRCU approach in parallel and I'll just respond
->> to this thread letting you and others know how it goes. I'll wait though for
->> your input before a v3.
->>
->>>
->>> I have no issue with you sending patches 1 + 2 separately for 7.5 obviously.
->>>
->>
->> Let me go ahead and split those off.
-> 
-> Thanks for all and happy holidays :)
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm/hugetlb: demote_free_hugetlb_folios() races with
+  vm.mem_profiling toggle
+- [Low] mm/hugetlb: handle untagged splits in pgalloc_tag_split(), not
+  hugetlb demote
+--
 
-Happy holidays! Just a note that I have made progress using SRCU to keep
-uprobes alive instead of allocating fixups. Initial perf numbers look good.
-Looking forward to discussing in the new year.
+commit 46637125c8e2ba68a9fa04d33c5f528eaf290266
+Author: Zhenwen Liang <zhenwenliang@google.com>
+
+mm/hugetlb: mark boot-time gigantic folios as not tagged
+
+This commit clears the page allocation tag reference on boot-time gigantic
+folios in gather_bootmem_prealloc_node() and propagates the untagged state
+to split folios in demote_free_hugetlb_folios().
+
+> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+> index 1247da08a90fb..639a0dfda900a 100644
+> --- a/mm/hugetlb.c
+> +++ b/mm/hugetlb.c
+
+[ ... ]
+
+> @@ -4105,7 +4107,7 @@ static long demote_free_hugetlb_folios(struct hstat=
+e *src, struct hstate *dst,
+> =20
+>  	list_for_each_entry_safe(folio, next, src_list, lru) {
+>  		int i;
+> -		bool cma;
+> +		bool cma, untagged;
+> =20
+>  		if (folio_test_vmemmap_optimized(folio))
+>  			continue;
+> @@ -4114,6 +4116,7 @@ static long demote_free_hugetlb_folios(struct hstat=
+e *src, struct hstate *dst,
+> =20
+>  		list_del(&folio->lru);
+> =20
+> +		untagged =3D !pgalloc_tag_get(&folio->page);
+>  		split_page_owner(&folio->page, huge_page_order(src), huge_page_order(d=
+st));
+>  		pgalloc_tag_split(folio, huge_page_order(src), huge_page_order(dst));
+> =20
+> @@ -4124,6 +4127,9 @@ static long demote_free_hugetlb_folios(struct hstat=
+e *src, struct hstate *dst,
+> =20
+>  			clear_compound_head(page);
+>  			prep_compound_page(page, dst->order);
+> +			/* untagged folio: mark the new folios as untagged too */
+> +			if (untagged)
+> +				clear_page_tag_ref(page);
+> =20
+>  			new_folio->mapping =3D NULL;
+>  			init_new_hugetlb_folio(new_folio);
+
+[Severity: Medium]
+Can this leak alloc_tag byte and call accounting if vm.mem_profiling is
+toggled concurrently?
+
+When CONFIG_MEM_ALLOC_PROFILING_DEBUG is disabled, root can toggle
+mem_alloc_profiling_key at runtime via /proc/sys/vm/mem_profiling.  Because
+pgalloc_tag_get(), pgalloc_tag_split(), and clear_page_tag_ref() each check
+mem_alloc_profiling_enabled() independently, a folio holding a live alloc_t=
+ag
+T can be latched as untagged while profiling is off and then have its tag
+references wiped after profiling is re-enabled:
+
+CPU0                                CPU1
+demote_free_hugetlb_folios()
+  pgalloc_tag_get(&folio->page)
+    -> NULL (profiling off)
+  untagged =3D true
+                                    proc_mem_profiling_handler()
+                                      vm.mem_profiling =3D 1
+  pgalloc_tag_split()
+    alloc_tag_ref_set(..., T)
+  for (i =3D 0; ...)
+    clear_page_tag_ref(page)        <-- wipes T without alloc_tag_sub()
+
+Even if profiling is re-enabled after pgalloc_tag_split(), the i =3D=3D 0
+iteration still wipes T from the head page.  Because __clear_page_tag_ref()
+clears the tag reference without calling alloc_tag_sub(), later frees never
+decrement T->counters->bytes or T->counters->calls, leaving /proc/allocinfo
+permanently inflated.
+
+Handling untagged propagation inside pgalloc_tag_split() under a single
+mem_alloc_profiling_enabled() check and head-page lookup avoids this race.
+
+[Severity: Low]
+Should untagged split propagation live in pgalloc_tag_split() instead of
+demote_free_hugetlb_folios()?
+
+Working around pgalloc_tag_split() here duplicates the head-page tag lookup,
+redundantly clears i =3D=3D 0, and writes every sub-folio's tag reference e=
+ven
+when CONFIG_MEM_ALLOC_PROFILING_DEBUG is disabled (where tail tag references
+are already NULL).
+
+It also leaves pgalloc_tag_split() returning early on CODETAG_EMPTY for oth=
+er
+splitters such as __folio_split(), which can split untagged high-order foli=
+os
+from kho_init_folio() and leave tail sub-folios warning on free under
+CONFIG_MEM_ALLOC_PROFILING_DEBUG.  Checking is_codetag_empty() on the head
+page inside pgalloc_tag_split() and propagating CODETAG_EMPTY to tail
+sub-folios covers all callers with no overhead when debugging is disabled.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223053956.1681=
+84-1-zhenwenliang@google.com?part=3D1
 
