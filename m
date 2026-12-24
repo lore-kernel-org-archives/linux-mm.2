@@ -1,142 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8050C606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 13:54:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 501B7606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 14:37:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcgK0Yae
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apY4eEwd
 Received: by kanga.kvack.org (Postfix)
-	id 731536B05B5; Thu, 24 Dec 2026 08:54:26 -0500 (EST)
+	id BB41F6B05B0; Thu, 24 Dec 2026 09:37:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 708C76B05B6; Thu, 24 Dec 2026 08:54:26 -0500 (EST)
+	id B924D6B05B2; Thu, 24 Dec 2026 09:37:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 61F326B05B7; Thu, 24 Dec 2026 08:54:26 -0500 (EST)
+	id AC8AE6B05B2; Thu, 24 Dec 2026 09:37:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 324616B05B5
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 08:54:25 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 44983120BC0
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 13:54:25 +0000 (UTC)
-X-FDA: 85579021290.26.71A2A50
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 699A440009
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 13:54:23 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DcgK0Yae;
-	spf=pass (imf01.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 84E786B00EF
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 09:37:09 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id B23301A0B81
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 14:37:07 +0000 (UTC)
+X-FDA: 85579128894.15.8F8EEFA
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 145C9100010
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 14:37:05 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=apY4eEwd;
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798120463;
-	b=aBxsrZtE4QXj3cnjLBlLIl3v8aZrgTSKtfa++izFFQaj3cBEAsokdEBeFhlw5PFIpuG/3T
-	deA8E8r10fB3YRF/yDEa5PrgVpVPLwYyTSmd4d53zE/MuMy0Mml+zazHYzhH1CIoQw+KUT
-	HK/rSPEdvnk9399rE5OGkRR75oXbIZY=
+	t=1798123026;
+	b=cEQpLwPMy7u5gChwCwR+VOgfCTFpvEAsRhWwZfMlFVn73NS9HvjvFmg2A8vDRFIUzANKaj
+	RZbTGvsSZZz5SuaCgYchGweWA1sx+bOPayowu9lTUGLrXwegB0xgvPe6wG5ZDanyTz2xAr
+	5HvFGz+O3nkIruodzosmsnP+n0PZzBE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798120463;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798123026;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=A7HGRQhxg7e/bYCdjwKbUa9q9Y24QPPjaKic1dHNeUc=;
-	b=Iyrw/+jFl7vpw/iRtd/LcoC3FFCXeysB0po9gGqZwaM7pafE1cwVQxBwO92mUO0Jvy7nc1
-	DX570ScW1/sVlCcCdB6bzhJ8QC2XXVU/uN+xC307T93nyc+Ue1H37ovJzs/MK6I/z35Yf8
-	yK9OWRBJbaI6GMHI4Pk62mHpd1QpLNY=
+	bh=0OS1YlR5M+QN6VvCanzybGHsTbn4WB7XQ9BPU3p31N0=;
+	b=zf99tRbFMt/21zT0KcF/G+068DvbZTHCGva2lY11tlLiFu3IHG/opGyNMbs47uryiO4NB4
+	1AH4HzNP+jUylssmEzcBZb7Of4FscAqYgE5mZGwqdi61QNX8eBEIzfL4u+Dr/a4u5XqPaJ
+	C0z85MtKvFRDnJEYcgfapxu9achjg4o=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DcgK0Yae;
-	spf=pass (imf01.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=apY4eEwd;
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B64FC40702;
-	Thu, 24 Dec 2026 13:54:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C53641F000D9;
-	Thu, 24 Dec 2026 13:54:19 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id BF4D06021D;
+	Thu, 24 Dec 2026 14:37:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C286D1F000D9;
+	Thu, 24 Dec 2026 14:37:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798120462;
-	bh=A7HGRQhxg7e/bYCdjwKbUa9q9Y24QPPjaKic1dHNeUc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=DcgK0YaeqDEkE8W4uksVZsSU53JJcFkgI/1LrzHGnqG4O5CriS7Z5PcD0vw0mConr
-	 RR7Va5PZmA25SsqDFwnTBoaXDrw1FyE9bmI2aCeP60I7EXd9PpnrYBdZDarlR5asSt
-	 ZAAB8OqNHb9uDYi/00LhObhxeBT+wsfPCjLqpKLSgJSlCYk/BLLDi76O4ElrmhM3L/
-	 BjW69EKb4pcCAUFgn6D+J1FVcvLYUieQjfRNlkXRMPkxXMDsZ++lqBvmHmr7vzPKtK
-	 3ow1JMiaPF5tQnuqFeRjU2x63Ho6e69xMOh5DxURzez9gRWgvB5kDyYMhfxjiX9lwz
-	 B65N+SmU8zj8w==
-Message-ID: <34eca7ac-c965-4287-9e3f-eda03b9b45d8@kernel.org>
-Date: Thu, 24 Dec 2026 14:54:16 +0100
+	s=k20260515; t=1798123024;
+	bh=0OS1YlR5M+QN6VvCanzybGHsTbn4WB7XQ9BPU3p31N0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=apY4eEwdHIlv2cWCVvxI0vcI29VSm7q/XRVnsknl10EOyMt+y5NLN8mzZGqEv+zdq
+	 AfryFv8F3WYad0ZK5hodl1Bs839F+4H2YaNDLSZo5DDulh35vDB+LEUCqEnuq2kOTa
+	 U1As7Ma4F7DCRQym38dyhFeulUcav+h6bpiyb1b0CEDgbxYTCy6Ec6slcJjQAnKVzG
+	 a+U/rmtAM/FWBsRj3imn5aboH5LMjr1bvFT3xQYMfHK5fRzkgzkOcc/QdFTze0JYIE
+	 g6rLMci40hXybpxSTiQXmcgQ/QpTLHOncUhZxCujhpb2f1JyZQUOKEzzmX1SVQlk2p
+	 DvaMIXs0ahftA==
+Message-ID: <sashiko-outbox-287431@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] mm: zswap: check memory.zswap.max again after
+ writeback
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Daejun Park" <daejun7.park@samsung.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Yosry
+ Ahmed" <yosry@kernel.org>, "Nhat Pham" <nphamcs@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Tejun
+ Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Shuah
+ Khan" <shuah@kernel.org>
+Cc: linux-mm@kvack.org, "Shakeel Butt" <shakeel.butt@linux.dev>, "Joanne
+ Koong" <joannelkoong@gmail.com>, =?utf-8?b?VG9tw6FzIFNlbmFydA==?= <ts@perfloop.ai>, "Hao
+ Jia" <jiahao.kernel@gmail.com>, "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, pdaejun@gmail.com
+In-Reply-To: <20261223-zswap-max-recheck-v1-1-4303ee403756@samsung.com>
+References: <20261223-zswap-max-recheck-v1-0-4303ee403756@samsung.com>
+ <20261223-zswap-max-recheck-v1-1-4303ee403756@samsung.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] selftests/mm: cow: check malloc() return values and fix
- memory leaks
-To: SJ Park <sj@kernel.org>
-Cc: Lorenz Barta <lorenz.b.barta@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>, Shuah Khan <shuah@kernel.org>,
- "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka
- <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org
-References: <20261223072347.65676-1-sj@kernel.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261223072347.65676-1-sj@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Thu, 24 Dec 2026 14:37:03 +0000
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 145C9100010
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 699A440009
-X-Stat-Signature: 3ems148bgy6p3mkufh4pf3j1sgksa4sb
-X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: niqsr5wb7jeo9nfbyfuozf1rxedc5ryw
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798120463-132569
-X-HE-Meta: U2FsdGVkX19Y6Jltejp1VCW+reZoJjbNi8RU3n5l3mcgpWAJqsYXlqUlOkfUrd1d+FqD7mYYlbFBBxqLh6qKRM42fviUH5UgexGORgQ1Qqk39ybh9JqgNeKED4aqllZ80spdsAdKa/SfPbRoMImECiApBV6NXwiGzWrA38x8lh6zx3LwS25CglHoqmUe0xYZM7GWO5tmlQWE7HUftqSMkvY+hE6h5aZkSt6UmLdn3507rzRkPLjLz3a5DE7GiCTaDI6SVG3tBJC4++WQF8DnMgvxALnEQRrufQFrIekqO2Q8lfqj3k50S6RnljMF9BkSFnuPCeyMQJgoouV1+uP0G//Uy2pYRd74wGQ04fJ2O7Q6Z35PtYQ/t4R7U2bJe38de6Uhst/InQkUpc5E4FEoCmc483XVLU9mEriq+oR/PQ1M2660Z7t/dHOPI8sHDtbW2Fszf949J2BPbO0rN4XQFsww0dAG0uDWuuGFamzE3fvPBCi9me+dgSXEZrPsA1PsjcuPeFw18tsXZNEQcJCoS9wcPZVEvIUHSrSS33hE61a+hn2sCr4vWhPU3AubCNzNwwlAIo4Xp62UFQAp0uHSo5FiVMJKXkZpMKyBm4O8oFL7a0AKLufPy+o2dIyvqUCyB1vrLDsGB/yagz5hRydK1ZxNk/x6mMQW91x//nyM5Nl0lQwhPyTMczHQkO5fMmRr1MLf3AHPNZkex3ZYri1+9CtgTPMHAtmUVjI7JMn9KNRltODo7GMgKbkHtUuXxbL3m3ySLkk1N5xWWr2vXM2pg2lAhEdHkjekGo2IiyLDa+iyaqzbwkm3CdC+ypvOQ4O/gm9dwbxczdySCKY1oJQYgIS8tvalkEs1r1WWmbml9xVCNMSocgtJ4nxd4ezAy+HVU2IH8f3FXCgq3XSWocVjmDJ82yFkv2rEUybgbkABwgXFlkyPCfGhqVBjbsRh/0ae3qth/QDxvVE/N8ivU1V
- tjLzRGpM
- Uf7t47EwRRP3itf2fS1k9nSViS3MnDVF3HRgLaXM0gQFAxkLbtvgmDdd7DIcyAUl59Vayrg8xclm7y5LrHF8clhfcHvV2rtca1D3bRiARs4FIyURYMpOF5wcaWJJUzAQ5SAp2FDS5b1kZsx5cVl0hHwWwd1mMQHeaeJxkKNIRQUb8DLr4cTYAvYmjBsnD1OTL7zKCf5E9xKSJsNtGRPSYra9iX1TVnibV1T//gBL0YFLKbhMFpNegZStP3dbN/tkHh8JBu/nusJ3BBgiwE7gr/p8mhbzUqn8HVmGtrNfLpsPwbeHA9OvFKBBvJ9bygMLIZCrTel/pVfOQhKhOkw89IUnJsnJuO7Q9+D3IUjTVP+E+MtMyzxzR4eTdGYwIqG8Csm7K7MhEgLEe6CxJVv/IfKMz29Hu1RlJ+m16/oXCNdoMPJMIkhotwfDHJUG2fUbKeny8g6biudJeT5aNAXKeNmc1uXGFb/GZrszcYssezEg3J1tW0JXRf9jdcq1GNwfM9H0uVI7tuF/0zloD/1wLkhlhS38S1qbUje8T9zDQCVC9/qQmR/rn0TMfysNJRZoFZOcjW0s3X4u+sLM=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798123025-412116
+X-HE-Meta: U2FsdGVkX18YZFquwrlQi9afVKCpaMWL2BC11nmzDDs2fPQD1MPE5z+BLEzBBxgoScyD1m/qnqfi7/USyoGhebfR+oAFXIXUt39say96jc+Y0qXXoA3faMlreQuTe+LCsm5wsgIwBn9h4TAxYJUtJbeqLJkH5zG8xbWrmFOgLtX8Qyajb6wGDre2d03kXiZq1T60BShPWEyIARo549gsAdcil+OeQQ0/LhEwJy2ZuvMz2/97ueJbYt5nxIK0tPIECaUQsXBYLn8WD8egHSnLwBSp6QZBDhzbgVkcZd6f4eHvpvBhNTN3woE73N8R/CWaLr1cvypug61iKIG4ye9DclBGL3N4RJdtLRTr8mOCvefKl0lkSkmv77YL7VbI9MyKtzikFalmdxrgwS07QB+0KfGhr5B9wxhKq3ydcGjmi78TUSuwHkr1syrJC+GdO8pdMVEu2f9dnRC1/cBf8TE2FKBLOBmHOA1MqDsj6c1Q3O4ZdpTyG530njZKjIEeXt950Imy3DMdbkII262/NzmY9jWzihY2b9+XG1pCAeQ1x4aXANPb+5zBFvlMcRkP+VsvqbSCQmsIeFZ6ySuFxMRcapaEGn8LBXV91OgIfmxcUmBfI793ohIdNqwf08MOSat5UD5ZI0kWp8Z5BGF+8CPI04jIrw8anmcgMBE0YdfYxmMKKsB5n79kYTyfmdaV4J16qTNWyF3pnohkLNwQ0RBe9zP0Kv5jOpMajHNNXOy3DtVfxJTDfvKE59yHwFXvvi7yy/F7i+xHdSrQ56sl4zHRUMJ/nrZ5zruQhQOAnLBh/upxFFZrI9aLho9AQ/qJnfQjtTUKjDZPAXSV31Bz5v7gIDHYffq3LRr0apy3xxHfEEXCIAtPwT7m0j4GTn9ZgI3gP4bmm+wB+4pQH9O2P/a0WQ2cqjPZfNA089RN6h5jeljUzfImvb85gEzI5h8ATuiDRPyfJpZMEm79IpnoivG
+ nnCFiqWD
+ LpfEhs7G9ffb24SeSkzvqkK7HwJVrhUL0XP7awjDI3/2ChxLctaFHndTrXqF3EnCmMhYQShaufacGKwva4GWXi7kGy2ZyXYFu0l7I258wxAwl/t/vt34MZLpFZD3gdBRnEU14uOFjvwLSpe/PiNr9qIsz5auUjAf7KEpt0GezJoiabvmVA7V7FUvDe8XyuVGsjSRKRsyQmhsb6WSSGswgpCF3Hw0LVqhzFb0sP0UQF6ggITI41f1M5HRUOLY0ufjOytYY9aT8tO99i3ay0VbVsAmtvftPIbiiD5jbqEQ55EL3jwzLVNd1lYM5uyYlbqH4KO7hXO9Zn3AOKcfc9fzTnehkDPqiYxycJEmbCBAkmId/NOzAWjYf5epMP6fcxJVlt7Dt4xrwkYORIj7b9HNGzr5FPXuaGmOWdiSQyw260czK/CUvJeKQPJLzJpqwHwNi5IpCGDPZu/7krZGwcp9jHbK/nBaCqXO3Zw+7a4mHTihllYkgTEPgqafOywD7BjXrLQchpN0DXqUudV0GOPZdnGr6Jsifx9GQDLx+6mkV6pX+q2vmD1okN+TZndey2I9MPs4wYj5ezTxyDiRSZF9iwMmBzuruzv4GUY6xQCWLtuP2+2/hTcOeVHXFTkccwYrTGxXe0XYA4QYUeaObD2CKLt2AuMvUEZ87zbzvsn7p55AjCsYCCtxV1MSIP0LMRrjLs19acH0TJ/awi2nRYCKwowOzcxBQ4tI5tVF4txnXfves0CrQFnetCP3imAZyhJdIo0fEOz1NugaAbg8iYELNjqNTSS3pd/J7bLmvrsyNSqiKyeLdmUbc73nelHGLA0eDnGk8MjWXLe1Ca/7RRIOqDkhLgw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -145,32 +101,55 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/23/26 08:23, SJ Park wrote:
-> On Wed, 23 Dec 2026 07:18:19 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
-> 
->> On 12/23/26 03:04, SJ Park wrote:
-> [...]
->>> Reviewed-by: SJ Park <sj@kernel.org>
->>
->> Yet it will be ignored during the holiday season:
->>
->> https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
->>
->> And so should you, because we don't want to encourage flooding us now with
->> non-urgent stuff (and this one here has priority < 0 ) :)
-> 
-> Ack.  I will pause reviewing non-urgent patches until the end of the holiday
-> season.  Thank you for encouraging calm holidays for everyone, David.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm: zswap_store() adds second forced rstat flush under global
+  lock
+--
 
-Yes, we all deserve it :)
+commit 11ad6bd77f04757321fd4eaf3bcba17fc481aa33
+Author: Daejun Park <daejun7.park@samsung.com>
 
-> 
-> Happy holidays!
+mm: zswap: check memory.zswap.max again after writeback
 
-To you, too, SJ!
+This commit re-checks obj_cgroup_may_zswap() in zswap_store() after
+shrink_memcg() succeeds, rejecting the store if the cgroup is still at
+or above memory.zswap.max.
 
--- 
-Cheers,
+> diff --git a/mm/zswap.c b/mm/zswap.c
+> index cbaf928f869af..033f72840879c 100644
+> --- a/mm/zswap.c
+> +++ b/mm/zswap.c
+> @@ -1636,7 +1636,7 @@ bool zswap_store(struct folio *folio)
+>  	objcg =3D get_obj_cgroup_from_folio(folio);
+>  	if (objcg && !obj_cgroup_may_zswap(objcg)) {
+>  		memcg =3D get_mem_cgroup_from_objcg(objcg);
+> -		if (shrink_memcg(memcg)) {
+> +		if (shrink_memcg(memcg) || !obj_cgroup_may_zswap(objcg)) {
+>  			mem_cgroup_put(memcg);
+>  			goto put_objcg;
+>  		}
 
-David
+[Severity: Medium]
+Does this second obj_cgroup_may_zswap() call amplify contention on
+memory_cgrp_subsys.rstat_ss_lock on multi-CPU systems?
+
+When a cgroup is at a finite non-zero memory.zswap.max and shrink_memcg()
+writes back at least one entry, swap_writeout() -> zswap_store() now calls
+obj_cgroup_may_zswap() twice per folio.  Each call walks non-root ancestors
+and forces __mem_cgroup_flush_stats(memcg, true) -> css_rstat_flush().
+
+css_rstat_flush() bypasses the threshold check and loops over all possible
+CPUs, taking the global rstat_ss_lock with IRQs disabled.  Under multi-CPU
+reclaim with large folios at the limit, this runs on roughly half of stores
+and serializes against all memcg rstat flushers host-wide.
+
+Since the first obj_cgroup_may_zswap() already flushed rstat right before
+shrink_memcg(), could shrink_memcg() track the bytes it uncharged and
+check them against the excess to avoid an unconditional second cross-CPU
+flush?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-zswap-max-=
+recheck-v1-0-4303ee403756@samsung.com?part=3D1
 
