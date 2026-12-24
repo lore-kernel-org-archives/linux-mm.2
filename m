@@ -1,109 +1,198 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 84320606A31F
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 04:23:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2BA2606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 04:35:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=MzbOEa/r
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=du8b/IvT
 Received: by kanga.kvack.org (Postfix)
-	id 792056B00EF; Wed, 23 Dec 2026 23:23:32 -0500 (EST)
+	id 8962B6B00EF; Wed, 23 Dec 2026 23:35:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 743BA6B05B0; Wed, 23 Dec 2026 23:23:32 -0500 (EST)
+	id 81F786B05B0; Wed, 23 Dec 2026 23:35:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 65B4F6B05B2; Wed, 23 Dec 2026 23:23:32 -0500 (EST)
+	id 6C04F6B05B2; Wed, 23 Dec 2026 23:35:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id DCFBA6B00EF
-	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 23:23:31 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 451E2A0AB5
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 04:23:31 +0000 (UTC)
-X-FDA: 85577582622.10.26BA964
-Received: from mail2-smtp-roc.national.inria.fr (mail2-smtp-roc.national.inria.fr [192.134.164.81])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 2241C100009
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 04:23:25 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=inria.fr header.s=dc header.b="MzbOEa/r";
-	dmarc=pass (policy=none) header.from=inria.fr;
-	spf=pass (imf05.hostedemail.com: domain of keisuke.nishimura@inria.fr designates 192.134.164.81 as permitted sender) smtp.mailfrom=keisuke.nishimura@inria.fr
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798086208;
-	b=rgOQFJYlwXHbQeyDJuAHQy5MnYCD4geDHbZcFsZyFOxpcsA4QfWLUijwjDAi84mcB9j9BY
-	zFtE/36i1jQGuIPXpEnPkvKswFLpqnbFFVmzh5hxkYYPoFFXLqzMQjtjtcnDEgrIPfhSfY
-	UG5TFcDdYM+zQHqjLLMX7SFpvMWJ1zM=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798086208;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D86766B00EF
+	for <linux-mm@kvack.org>; Wed, 23 Dec 2026 23:35:04 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 94EC7A8996
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 04:35:03 +0000 (UTC)
+X-FDA: 85577611686.07.952C3D0
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012005.outbound.protection.outlook.com [52.101.48.5])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 7BF82A0004
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 04:35:00 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=amd.com header.s=selector1 header.b="du8b/IvT";
+	spf=pass (imf25.hostedemail.com: domain of Alexey.Kardashevskiy@amd.com designates 52.101.48.5 as permitted sender) smtp.mailfrom=Alexey.Kardashevskiy@amd.com;
+	dmarc=pass (policy=quarantine) header.from=amd.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1798086900;
+	b=Qr9CYi8IwL/tpvR/rdWCcfiA458vojoZlWp+6gWICsf6eTLMVS3LieGLWXBJK+HUHRGYge
+	RSsVCbg0dEa1L/EjBuNJEXnb4hvDJRvk1inbZhae6QRqUWS8C/qcVrsDkqNTjV2JKHektG
+	w/mLMf1NMkhtJyRdR4Cq+D1xaag/uCc=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1798086900;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ZxM2n6Pwic96YZxYtotD8HJy8TiCfThVG6I3751Aing=;
-	b=413v/2lc8HIOAoFVM+BYJUTbYxTATrK6/leUzabStw8gKKZaUvBSg7M3lu06loW/qDA/Op
-	fPcT0CVZHn09etFYHevvJ1TD20lyO2ACKl60ckiazWalUkfkXWPyxnYKXMqciygzud3UgU
-	7fZ4uuev/ijJC/IwXJzUbFyHhTWEEcc=
-ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=inria.fr header.s=dc header.b="MzbOEa/r";
-	dmarc=pass (policy=none) header.from=inria.fr;
-	spf=pass (imf05.hostedemail.com: domain of keisuke.nishimura@inria.fr designates 192.134.164.81 as permitted sender) smtp.mailfrom=keisuke.nishimura@inria.fr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=ZxM2n6Pwic96YZxYtotD8HJy8TiCfThVG6I3751Aing=;
-  b=MzbOEa/ryCm9iJ12JZxx5wb7Wl1t2k/u3+xgLG5TZHsiWtNdbkMKAvAQ
-   Hx6i+fmnodiR5fzwseF1in1MfyrJPpaaWxi6r0kyoYNhrVhtsz4wV4Fz+
-   uj3L2B7qS0NCv7n3ueY28E48cf6CV5aVEq3Xuv8XuiQYlykk2pAY42zPf
-   4=;
-X-CSE-ConnectionGUID: UeORU7gpQi6C6lzgg/38Pg==
-X-CSE-MsgGUID: isOXBUR4TmSn9chZ96khFQ==
-X-IronPort-AV: E=Sophos;i="6.29,123,1794870000"; 
-   d="scan'208";a="311810566"
-Received: from unknown (HELO [10.20.176.145]) ([193.52.24.23])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 05:23:22 +0100
-Message-ID: <ceefbddb-50b1-4b62-b6f7-b7182b3bd539@inria.fr>
-Date: Thu, 24 Dec 2026 05:23:21 +0100
+	bh=3IzFoUz6GdQ/JOxltLTgDS/QyZajeIJsSlvlyLzNwgI=;
+	b=K7XrhcEt0E241ah5cO8CfVYUdC7IjfZ5d69zIFiVeDy6Qkpzz7JIKrqnQyIE/mH3ds+bNq
+	5iq/n2Iqfp5h6BvMs9GMYjJIitJyoVXglrk9AAKB4A++toxcjfGaSlMnz8j/VQ0cpmv7ny
+	mexoGc5rNui4UAT3uRNuI/ahXjwW0dE=
+ARC-Authentication-Results: i=2;
+	imf25.hostedemail.com;
+	dkim=pass header.d=amd.com header.s=selector1 header.b="du8b/IvT";
+	spf=pass (imf25.hostedemail.com: domain of Alexey.Kardashevskiy@amd.com designates 52.101.48.5 as permitted sender) smtp.mailfrom=Alexey.Kardashevskiy@amd.com;
+	dmarc=pass (policy=quarantine) header.from=amd.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=IQEpOivuwBee1o8Ryb16Qs2KGIonUDXIs0bIz83iy7rLmFeDNEFSlAuHFoI3hWBf0vjlbq2YGz1OmzW6TwOMPBkGkmL8/Kpem8jqvsdeXTJpjv5rDRBVfXoSN1LMPSqH4xDK1wbzINynvifuWb6btZCxEfVKPtUPXeTcGxSyoZ0++7pjfA37NQtQ9+3Ah9HyVHPYrtfw76LPi6/Fc0CoJdOvN/dP62v19+htguee1n/hCp61LuKE+uATBhZXNjsBnas7N5mt36XSuEAe5g4+8WpnGtAOvbq14W+GxJOmNkWiTzVMHUHiX1arZ9c/SblXcwp7+qI2a4aKXgqAHE9+6w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=3IzFoUz6GdQ/JOxltLTgDS/QyZajeIJsSlvlyLzNwgI=;
+ b=g9ealVNfEErov3v01WIN3f3k8Y0DGfW4QuBq16q+v+1PThKhE4ooijMVpAFbRaO1RDLdigGvui8z+bs5khvaw/Nde5eEmdH7rxpjjLX+VESBiWZrpwPHZzO6ZluOw+F93xGYYV1tuayOwm6ccU41fe8PpahfIAr/boj8lBI+cC2lfx0/y7807bgG9VmhXU+M9/5MYcVOOT+YfTLwbKSZx5bvgzrjusRankepwKu92NLRb4yrzJzdH5HgnH39ziD1vg/GvcmPRCzRydJuHzaez354jRJOBQEds5cQcZUhATxLtCYNo9Z/DW1FrLZgRUq034P0QITRk894N9O2lIg0NA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3IzFoUz6GdQ/JOxltLTgDS/QyZajeIJsSlvlyLzNwgI=;
+ b=du8b/IvTN9Vnk5IuIHqJkhLkli61R654xfBB4qXGkaNnFXcOffkmkpBbeNBLqX1TF40IgEpJXAfgrcfoJzj3xGTzyAG4xMA+q5mLuumJGKWfj/TaiXl/3N1uPIJkd0mvTzO0Hr9Oh+JRHM2vKJZQD1ya7aHcftr7igvrXTqujy4=
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by DS7PR12MB6240.namprd12.prod.outlook.com
+ (2603:10b6:8:94::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
+ 2026 04:34:53 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
+ 04:34:53 +0000
+Message-ID: <2929e574-d04b-4cc4-b618-40f5f0aee83d@amd.com>
+Date: Thu, 24 Dec 2026 15:34:41 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the CoCo
+ sharing granule
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-17-aneesh.kumar@kernel.org>
+ <244c7754-f82a-4e9e-97b2-b00bfac28afe@amd.com> <yq5ao6alkazv.fsf@kernel.org>
+ <yq5ald5pk82x.fsf@kernel.org> <95fc9bb4-bafc-4ef8-934e-5239eb5c0912@amd.com>
+ <yq5a1p7gjsga.fsf@kernel.org>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <yq5a1p7gjsga.fsf@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY6PR01CA0108.ausprd01.prod.outlook.com
+ (2603:10c6:10:111::23) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/4] sched/cputime: Flush pending user and guest vtime
- at exit
-To: Frederic Weisbecker <frederic@kernel.org>
-Cc: Kees Cook <kees@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- David Hildenbrand <david@kernel.org>, Rik van Riel <riel@redhat.com>,
- Thomas Gleixner <tglx@kernel.org>, Frederic Weisbecker <fweisbec@gmail.com>,
- Wanpeng Li <wanpeng.li@hotmail.com>,
- Dietmar Eggemann <dietmar.eggemann@arm.com>,
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
- K Prateek Nayak <kprateek.nayak@amd.com>, Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>, Ingo Molnar <mingo@kernel.org>,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org
-References: <20261223131830.478701-1-keisuke.nishimura@inria.fr>
- <20261223131830.478701-3-keisuke.nishimura@inria.fr>
- <ayv_8S2TCUD67xbA@localhost.localdomain>
-Content-Language: en-US
-From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-In-Reply-To: <ayv_8S2TCUD67xbA@localhost.localdomain>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam04
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|DS7PR12MB6240:EE_
+X-MS-Office365-Filtering-Correlation-Id: 401fc7e6-9c3d-4ca3-e2c7-08df6177415e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|23010399003|366016|1800799024|4143699003|56012099006|11063799006|22082099003|18002099003|261102123227099003|261021121427099003|261026140227099003|261028144727099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	mUFm+/0tzKyoNSqWsGXyfWVFCRL7WB/pxUgGr6NKtVeBP07slHxIaEOrLgoKPU4OyiI0HG3KBN/BwvBJv8BJid9Y63vc4yyPjc5b1DJQfJxjKrqhWcWTj+EDyknenlrwLVMrGuZ12aZLkCXfI+BHa2gYgQmk3Wqgz6dZxbGcL7ut5qe5eQVObkk09+IM0Oo/R7hBAMRKeBwb8BJGKx9cCkRUjHJjTks9NfIQp2oofjnDPMI4DyX595sisUEd2kmjRoGFdlqJygmJkWkfx9aT5RWScAN9lYHiu5diyLJtnpBgaGkGs1tpEcuz5zb5oA+Zf/jj0P6o0rgfBa9heTC9vT7CIgeS+lC8pBY+mKiHWFTCjnyLOtiz52t0WNlrFwTjaaTqF7nMsF0SGG9q62GpJsiveLnRAQRoGu5fjJl3oXS8SwWnfxgAWyrCYd+18b4EjCsXsSIiyK4lgdhAEdjnoq8aaKkDW14BH2jVQZfvNzomK6D3B8b9lWe3kxaEyneKxS1O+1tkpBhuDPXMZoNjERXLnnQ4/gnCimZsD89MtjkLNOjcmFN1eZgQqCAUrh4vnXe1fI1sJsNpPBI9XG0iXcGHSTMkRDPuEeT13ePkeiZ6RRlL9c1lwX7jJqGOhwH24BBT+l4MyHt3Y8qYuwbJw77kRQRa0efVyqZNSQV5UDs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(366016)(1800799024)(4143699003)(56012099006)(11063799006)(22082099003)(18002099003)(261102123227099003)(261021121427099003)(261026140227099003)(261028144727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TEY5YlpDY0k5RzZlQ0xIQlpPakpaMHArR0JiYktvczlHc2dsdDd2ZU5TSVJP?=
+ =?utf-8?B?OFkrSkdsdVVjVUx6Wi9NTXZtcWtzc3dHa2xGdmFDMDlCV2xXTUhhdkZISWh3?=
+ =?utf-8?B?SjRHRVVSaTVCd1VrRFZiNVlpZVhVQ3BWSTYwN3doUVRublBsY3RTNlcyak1m?=
+ =?utf-8?B?U3RsbWlNSERpblJqZFcvWUt5bE42dzRSNDBxT2U5TWdyRUozbnhOL1JyVkVZ?=
+ =?utf-8?B?b0k2cll4cjhkRG1BUkoveGJMSWRQaWFIeGRjNEd3L0N0VVRzbUIydHlYeWc3?=
+ =?utf-8?B?SzBGdVphODNjR1MxSE5wRGxBYzZYUVNBVUVLbGhxYlNROWNod1lreC9ZdUs1?=
+ =?utf-8?B?eXNGTm1GYklsRVlwRVAvUFBaTDcwUy9ZMnJaQ0lTKzVzUVMwNUwwcHlzdU5v?=
+ =?utf-8?B?dzRhSmkzUGtwa2lxQW83bSt4WWV2V1ZwMlFyamMwR3FNTThtb0tndzFMRk5n?=
+ =?utf-8?B?dGdVSUtxNHV1MzRremFLaE5yd2h0b0R6Y2xXdlByZjIzYnI3STUyOG5FcHY2?=
+ =?utf-8?B?M3BEOEdiTmVNTlpBNlVmWE5nNVVRZGR3WkZCQVBudXltaGtOTy9XckxnbHgz?=
+ =?utf-8?B?VnNzb0lrR2tCcnlqVDh2anpNby9JOXlZUnVvb2FrS1VvZXlCUk9SM1RyWEQx?=
+ =?utf-8?B?RXZjaWprTmF0TGNlUFhHNDVrSDdTNDdVcndlOTZWQ2RYZWl2TVRKVUN4WlUx?=
+ =?utf-8?B?WjNlQzA2STYrbkVNSVdYT1VldFdpU0JLSG1HNjNJemgyRmtoR21yWHpuSFJO?=
+ =?utf-8?B?UC9Yb3dIMUowOTA0SHhockRiQU5KZWdFYlVvbHYwY0pkZUdXM29HQUlaNnJ6?=
+ =?utf-8?B?a1BkTHRlQlg1MU1FNWxLOFhpZG9wdm1ONXJPSWFONVROTmxDVU5zVGZ6dk1Y?=
+ =?utf-8?B?eSt3TUlJYU5sRlNWeXh5WWNmSzFhcDIwWEJuejBEZHFqYU5tUnI3NlBhbjVr?=
+ =?utf-8?B?QW9INFdtZkZuWC9MbTNNSUx4bkpJc3RtUHU4d1FQeDFGZHpjdVhaTGRhNXll?=
+ =?utf-8?B?VHBTRmM2SEhTUlg3Ykt1citQdXhFY0hncFJtdGFyUkNsRmNLcXBQYjNZenNt?=
+ =?utf-8?B?UTd5N1orSTRaL1A0Z2lERThxb3YyL0xEdGlubE91TDFlbGE0ckJldHlWeU43?=
+ =?utf-8?B?aFBtaUM1amZ3eTNZZWMvRVFSZlpGckpxRFlId1RIejZJZzFWcW1ORHdhdC9E?=
+ =?utf-8?B?Lyt1MmUwQ3Mvc2YyMFN0ZzZVNld1NHBGdU4xS3M5WUtnZGljRSt5UEY0aFhC?=
+ =?utf-8?B?YjB4cy9IRDJXYkxKOFY0VHJTSDBGQitUUWZKcXF4NHB1ci9LbDdhcmd6MnZi?=
+ =?utf-8?B?ZjZiUTdsN0tFTnQwcFJhWVhQOURjT1p6cFJYUXkxRjBGTDF1YUZTcUYxZC9C?=
+ =?utf-8?B?ZzMzakUvaEU3dE8ra2MyVy9uaU1ZeXE1QmNXSE1xWnBEamVIMzdrelVjcDlH?=
+ =?utf-8?B?Y3FzVk5qUkQ0V0ZIRng4Yk1PdHZyZVhsOWRYdmQvblVNTW5PTnEwZGhoNURO?=
+ =?utf-8?B?OHRtVXg3WGp1Sk9ZSmJBUm9pK3JuTFpWcDZtRDVtKzhrODVycUl3dUVpeFND?=
+ =?utf-8?B?VGtKdldkRTNzMWVrRERXOFVzVVRYOXNIQnVGYTI4U0podkpIT2RhTzdtUThP?=
+ =?utf-8?B?ZVhXaXFGK1laNDFPdzJZdUdpRTJMRStaazdpRjN6ZkNFYjJXNkJ4aG5HUUQz?=
+ =?utf-8?B?UEpaTFpiN1NrNUlVN296TG1ZZ1RIYzhPR0ZGNXhuN1ZiY2pEVTdPU2R5ZzQ5?=
+ =?utf-8?B?QS94TjloekgxV2luQ1d6NTcxN2dQUm80RlJmbm1xTUdlU2NlNE5zQ1lqMmgw?=
+ =?utf-8?B?MjZhNVJPVEw5dnlXODFoalh5YnpjTVB0VHlPOEszeDB1aTM4dnBpakQ3Y2JH?=
+ =?utf-8?B?VERncHQrRjFwYkdieWNpVXNEY2k4dEhYNEQxeDgwc25vb3oyZ28xQzZobzMx?=
+ =?utf-8?B?RmxKMXJQaUw1dG43WlhraXVILzBFc3kwdW92V0JqWUg2OWtwT0F0dkVhdFBR?=
+ =?utf-8?B?bUYxQWhOTUQ3cEpkNDErbU1IeldleFJiaGFidEVWcnl3azA5eUNuNHBlZDRj?=
+ =?utf-8?B?WExINEowKzdEeUFFakpSYmp5OGp2dU9UQVJIMXo5d09raThZVW5tNGZVZ2Vy?=
+ =?utf-8?B?MGxLSTZ3S0RJQnFPVGdVTFBWODN6VGFlTXVnV0c1SStOQWdNQTB6U29Qa1NR?=
+ =?utf-8?B?WjB4MHpzeTB4bCtVMlgyVEd5TlAvSlVCM3pxTFRuMUVuVzlTdkF0dEszeUts?=
+ =?utf-8?B?Q0NEM2h2TDE2alhINkdLM0RkUDBFeFo0cFJjOG1hWDNDSlRvbGp3cmxCdTNY?=
+ =?utf-8?Q?24wmY/S5qA+TA4sbH3?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 401fc7e6-9c3d-4ca3-e2c7-08df6177415e
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 04:34:53.8160
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: KE5sGCZYJwoWSvD/MjwjTMDtwp92vweAG1Bl0e4U8EW1hLzk/TfKZuRwKNDBDhaTHtK8lhQ+lH4HG6Of9/A57Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6240
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 7BF82A0004
 X-Rspam-User:
-X-Rspamd-Queue-Id: 2241C100009
-X-Stat-Signature: u74cedjf98g4c7jes6pmmxhty4gsjyxp
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1798086205-183641
-X-HE-Meta: U2FsdGVkX18vpl5FIJG9hKWFhROSquCLO2EueJpkzp7G6/l94VlHatOKWLNAuQ4qdw8fM/PHJEoileG/85g0HB/BItIXSw4KVGV3N6DNiGSDQaCkiBZcuzUmcuASW/0b+3Ly61apjotbeE3pvp/FDvrFuvQZtDIO8PBQHuCjuJmF6s8hM8nWDZcXK3xv0K0pW6hGgMD5m8YnOeFHaJ8TPQfSRyQyEAw1pAcuKQ8ypeCwj8XKNL1c4gH0IMdByrd018b8i6jcMnWLRKM8VS7EM9XIO3PKWgRTReNr4tYYqxsqZyd2PzrBpSMTEhm1qypUsi0+keoz154j9Sw3KEbTUYEE9C0mK8MYvEXiBE8peu3Sy/i2mJ3S32PDIpzJ2lV8/JEl9HtQWHbJzRJdAAnhCaSYrxYAMntLSwpIdden705BNHJub0OnsXlCVqL+V5bzh2W54hHYY5VR2rs9qWo9ZHQDw8mDzpzLlhnwhIXLU+6PAp3152gNs9/mThdbe06C74KRzIakqg/Z2n9F0OajKiAGz8G3qkQVRLlKrXV1/ASRiNVl7UrtNOq3yopxp/Eno49Fvc8tM3a0PJe+IV4HKC6aVwpAh5fmJD4JUDm0QL/SePWX4hip1HlXgJYcCzbNikw6fpHgYlUvwiNlMbD8yvOMMSNnFqByrpv+vKaZqoNMedZfxRhP2/MeDNVWxLPv0aCbUt9IxqeEKHv/Gs/VY1qCMBeV8A9V2HcdvIPuOFmF2d6FAxMh6u4HDBGtuZPRSU0w99a/OlhmSHyOs8WifdrRZqE8hE/okskFcF1C60bqrZEh2kLTR8GLErjjBxaHizq9PvJNMeAeSjxjpTLd63UmPeCKQrOr5IFvoutNO6kIKA4qprvLGaNQGfFhPMpKT9kotsk3rUPdDbCnWsbBiT7vA7XDsRoB9zc+MS8EDMIbujGOxqG9xj3BeTuDUNC0NPH7TS2XtdOva5YYZdh
- lnqZXFv8
- OlC2bcOUGlMdcTmGnaEFljBzrStz02wsmdFH9Eh2FQPOSFoooIhMH7Q/VGzI3WSaKhsyLH2GHQTAVf9LWRB2dk2//3yalB7OSo6Q7oDlT+VnipL1LDToswmOShC9vVScd0wbWbXQzGYKWHBOPF+NJ7kjaCXPjDlhjXBpL/A9FVHZKjd18H+NjiPQbnJsmNDEiFbGUgrc6o9xn25P75Hoa/5bTXZt/+kv69cBZNU9zad6HhtTg+KN4UFjCd5dzeNFawbewdmAYyBcJyyq+rxNM7rWeUBAiYQblg2lko9sZ8d4Qn47rsbkDsNbBq9oqBlHl4KTS91vsMHmfhEYA75RFHIDAc9Jkr4gCjyMGoKK8YAb6BZVmZeeO5tJgk0f/PnnuWvGTjr/2xj08v2d84L34dNMR7yCTv/Kh15XL0NEov9sE+Rw=
+X-Stat-Signature: 8uywbyyz8ufjrnqbhf3ez36nsdc9i8kn
+X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798086900-512428
+X-HE-Meta: U2FsdGVkX1+IE2IBr64f7MHj4fPDZoretszTVMQoRFAqlb6AowL+gbZN7UPFYMkFVYMky7plnXPhdMkQgd4NL/RbgT23H32wT8Hv5p2e1gkoh7F2fOsaF3SXJbMbVPFpxAv44EQ82556lZnuupcDYXRjCP7s+HPQaPTBb4Cvpfeg7NV+jvi77scH8OJgZlPN7MNlRNO2P71qtclJ1ndtw/b906xbOxi2JZWLKz5o2tTYkKN2qJMGJpW4bnEhhiyflpO2lpTTRiaLfSIbRk9KLZ66YE41uU3ovvNsAudFHBi2+1YyjbLtnlsG+Q6/7RHbwtw1UyA8yD5kLvYDAui8lLFTM/dSz73ly6dR7w73oVNEM6/wAKPFVAIJPcdOHBkRMfDwoDM3LPfK6soYqZ4/S3bCYzLeksdRt5H9xQ7fcflbILmAXkAIziJoUBf5+SoRKfEv1PjpevIJxfmSlf7CRWPyK+KCARBFKI+skOLQ8n7DNkzKzg7WblLM1YvRmQp4ZT7vvPsnTkh4Qr95dcqZuiLsFk9ai2NWzOf1UkYcpf+tHeT2z46D7PTNWC5oSK3ht6aeoZQ8k9WQuRZxafe858jPPak+P04QR4AzkZxC4ZlXZnRIhoT8kjN4bP7FglQvACrHz2NC9uNeh2wUHNOP6Qrl+4txWRzKYuBKRlzIiMhzpcl8GavbD+1SqAJ1voKvZ3STennE5stHgKHHfb4VQy+EahM3xg5jjEy32aLLtFF447tM8bW/xO6lYVXw5ndNeVbbB0X5Tm4RUqzVfJTJho+JKHqRZ4fCOyLi/uxd2kopzdoIoGlAWYaUoNKszek6rXsEVxi2UgLOLcR8O5YdIWn2P/iEhmbHYQJG1FGnVBsT0Wsa7tJSGKHGrb/1vxSlHz57gSNZE3dUXs//SusoARH2jQSkSTVLBAOApfyRgpNB4N8dbr6HvzewJcptogFKvLKDYMQ3XN0/0c6HF8Z
+ u3tNsxSS
+ OZgQ5ommnOqmEq+WlFxFbk5Hopxu5GRfyHi5bGZkVanDStjW/VyVmyJDocQRbGEE7Vk5vmceTOn4v0w9+kYxM4GVNjPjZih84cXng+GslwiV79Wr3mBe1TZg/IN7bzIv0FOlBUZ8zo7hV4IUpV/aWGpxzgoFIEeqfGAEVhWNTvEtWbb2wm5F2k4a/Ou0mmI5dvQdAFsK3Lb6F/AkZ47L589tF3HoAE4cfUXCENVCnwRTG37G7MxUQgFl7dkiOTHMMkhvSoL9c6uVXb1kriOwWcNYEwdE7myraPXIj833hpSvIST2ylusBINy9E1AHpBTZEOhCQy9NEcQYufV/WVPl3yHChpIE78TXxjha9uNrbKkxPJTLHGCIbD1GkeJSZ6dlQ1wg8wmI8fgt7tExAHOZe47FcskL579nNO48uUNaJjWXIkTsaZ3KAtl5fjLIxZlsdNTaYQYVbndla9KW2XE42R4b4F+3+v+OUJoxwEBcwa0LRBw9PsBpB0MuP16dMokOBLUtnPmdXbPqjW6utA/+fVGi5IEc5iGLJUmr+lkynNut3B9PydtRDl5EIv8AjWLgtb6gzZ9EdkGsa3doo2ARxfXcia1FgCL8ulFrD5j+Auf97yxrn2DKLzrsCPzGnD8+ATW1gWmgmMHbpoFEYH9cUOLMHRaQ7s+oPx8bdR42pC1tV+MNrtg9q5gTRJ7vvqdtyBgmZvWf0jtV7NDroqusgg3J4wn81iyRY+E50fw2vhjV1e0HxraRZRJz05Eeg3IjiP6wfSdgh/My4IVl5UaQq1GyTB7RBdxODm2Gqlq/goBBC5T/CVb5DGGyHIcfTwM2WlYoyq7UZb1DOJA9IMGiNwhDhtr+4dBzJQw5kEwTwryeB7bzpOHtveYB9Xi5vRGreUg5YjkdAOFwnPLmQlcHhT83PdB9ktmJiWmA
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,167 +201,35 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Frederic,
-
-
-
-On 2026/12/23 18:08, Frederic Weisbecker wrote:
-> Le Wed, Dec 23, 2026 at 02:18:32PM +0100, Keisuke Nishimura a écrit :
->> With generic vtime, an exiting task calls __exit_signal() in VTIME_SYS.
->> task_cputime() then only adds the pending system time, so the pending
->> user time of an exiting thread is lost from the thread group's utime.
->>
->> Flush pending user and guest vtime in do_exit(). The task does not return
->> to userspace, so only system time can become pending after this.
->>
->> This bug was found with the help of verification and testing. I used
->> coding agents to help write this patch.
->>
->> Fixes: 2a42eb9594a1 ("sched/cputime: Accumulate vtime on top of nsec clocksource")
->> Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
->> ---
->> v2:
->> - New patch.
->> ---
->>   include/linux/vtime.h  |  2 ++
->>   kernel/exit.c          |  2 ++
->>   kernel/sched/cputime.c | 23 +++++++++++++++++++++++
->>   3 files changed, 27 insertions(+)
->>
->> diff --git a/include/linux/vtime.h b/include/linux/vtime.h
->> index 82825e775499..82a27f9d951a 100644
->> --- a/include/linux/vtime.h
->> +++ b/include/linux/vtime.h
->> @@ -18,12 +18,14 @@ extern void vtime_user_exit(struct task_struct *tsk);
->>   extern void vtime_guest_enter(struct task_struct *tsk);
->>   extern void vtime_guest_exit(struct task_struct *tsk);
->>   extern void vtime_init_idle(struct task_struct *tsk, int cpu);
->> +extern void vtime_exit_task(struct task_struct *tsk);
->>   #else /* !CONFIG_VIRT_CPU_ACCOUNTING_GEN  */
->>   static inline void vtime_user_enter(struct task_struct *tsk) { }
->>   static inline void vtime_user_exit(struct task_struct *tsk) { }
->>   static inline void vtime_guest_enter(struct task_struct *tsk) { }
->>   static inline void vtime_guest_exit(struct task_struct *tsk) { }
->>   static inline void vtime_init_idle(struct task_struct *tsk, int cpu) { }
->> +static inline void vtime_exit_task(struct task_struct *tsk) { }
->>   #endif
->>   
->>   static inline bool vtime_generic_enabled_cpu(int cpu)
->> diff --git a/kernel/exit.c b/kernel/exit.c
->> index d5e7bc2af804..125b1923a074 100644
->> --- a/kernel/exit.c
->> +++ b/kernel/exit.c
->> @@ -71,6 +71,7 @@
->>   #include <linux/unwind_deferred.h>
->>   #include <linux/uaccess.h>
->>   #include <linux/pidfs.h>
->> +#include <linux/vtime.h>
->>   
->>   #include <uapi/linux/wait.h>
->>   
->> @@ -923,6 +924,7 @@ void __noreturn do_exit(long code)
->>   
->>   	seccomp_filter_release(tsk);
->>   
->> +	vtime_exit_task(tsk);
->>   	acct_update_integrals(tsk);
->>   	group_dead = atomic_dec_and_test(&tsk->signal->live);
->>   	if (group_dead) {
->> diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
->> index 822c55a5e4a0..8241fb37df0d 100644
->> --- a/kernel/sched/cputime.c
->> +++ b/kernel/sched/cputime.c
->> @@ -1036,6 +1036,29 @@ void vtime_task_switch_generic(struct task_struct *prev)
->>   	write_seqcount_end(&vtime->seqcount);
->>   }
->>   
->> +/*
->> + * Flush the pending user and guest time of the exiting current task. It does
->> + * not return to userspace, so only system time can become pending after this.
->> + */
->> +void vtime_exit_task(struct task_struct *tsk)
->> +{
->> +	struct vtime *vtime = &tsk->vtime;
->> +	unsigned long flags;
->> +
->> +	local_irq_save(flags);
->> +	write_seqcount_begin(&vtime->seqcount);
->> +	if (vtime->utime) {
->> +		account_user_time(tsk, vtime->utime);
->> +		vtime->utime = 0;
->> +	}
->> +	if (vtime->gtime) {
->> +		account_guest_time(tsk, vtime->gtime);
->> +		vtime->gtime = 0;
->> +	}
->> +	write_seqcount_end(&vtime->seqcount);
->> +	local_irq_restore(flags);
->> +}
+On 17/12/26 18:07, Aneesh Kumar K.V wrote:
+> Alexey Kardashevskiy <aik@amd.com> writes:
 > 
-> How about this instead?
+>> On 16/12/26 18:17, Aneesh Kumar K.V wrote:
+>>> Aneesh Kumar K.V <aneesh.kumar@kernel.org> writes:
+>>>
+>>>> Alexey Kardashevskiy <aik@amd.com> writes:
+>>>>
+>>>>> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
+> 
+>   [ ... 141 lines skipped ... ]
+> 
+>>
+>> Back to my patch, I thought since we say "SWIOTLB is always shared",
+>> enforcing it right away would be easier to follow.
+>>
+> 
+> We currently use shared SWIOTLB memory in CoCo guests, but we track that
+> explicitly through io_tlb_mem::cc_shared. I think DMA addressing should
+> follow that field rather than assume that every SWIOTLB allocation is
+> shared.
 
-
-Thanks, I like this approach.
-
-My concern is that it could extend an existing double-accounting bug: 
-when a process-wide POSIX CPU timer starts, cputime_atomic is 
-synchronized with thread_group_cputime(), which includes pending vtime. 
-When the accumulated vtime reaches TICK_NSEC, the flush adds the already 
-counted time to cputime_atomic again. Currently, this only affects 
-pending time included for the current vtime state of running tasks. With 
-this change, it would also affect VTIME_INACTIVE tasks and pending time 
-from other states.
-
-I plan to send a fix for the root cause (probably early next year). I 
-will include your change in that version.
-
-Also,  maybe utime should include vtime->gtime?
-
-     *utime = t->utime + vtime->utime + vtime->gtime;
-
-Best,
-Keisuke
+sure but returning modified attrs from an allocator is just weird imho - the caller asked one thing and got something else. thanks,
 
 > 
-> diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
-> index 17f3cbd5d403..20d84ad2cf17 100644
-> --- a/kernel/sched/cputime.c
-> +++ b/kernel/sched/cputime.c
-> @@ -1045,9 +1045,9 @@ u64 task_gtime(struct task_struct *t)
->   	do {
->   		seq = read_seqcount_begin(&vtime->seqcount);
->   
-> -		gtime = t->gtime;
-> +		gtime = t->gtime + vtime->gtime;
->   		if (vtime->state == VTIME_GUEST)
-> -			gtime += vtime->gtime + vtime_delta(vtime);
-> +			gtime += vtime_delta(vtime);
->   
->   	} while (read_seqcount_retry(&vtime->seqcount, seq));
->   
-> @@ -1076,8 +1076,8 @@ bool task_cputime(struct task_struct *t, u64 *utime, u64 *stime)
->   		ret = false;
->   		seq = read_seqcount_begin(&vtime->seqcount);
->   
-> -		*utime = t->utime;
-> -		*stime = t->stime;
-> +		*utime = t->utime + vtime->utime;
-> +		*stime = t->stime + vtime->stime;
->   
->   		/* Task is sleeping or idle, nothing to add */
->   		if (vtime->state < VTIME_SYS)
-> @@ -1091,9 +1091,9 @@ bool task_cputime(struct task_struct *t, u64 *utime, u64 *stime)
->   		 * add pending nohz time to the right place.
->   		 */
->   		if (vtime->state == VTIME_SYS)
-> -			*stime += vtime->stime + delta;
-> +			*stime += delta;
->   		else
-> -			*utime += vtime->utime + delta;
-> +			*utime += delta;
->   	} while (read_seqcount_retry(&vtime->seqcount, seq));
->   
->   	return ret;
 > 
+> -aneesh
+
+-- 
+Alexey
 
 
