@@ -1,104 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CACD6606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 06:29:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1331B606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 06:31:58 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rjEFXpBv
 Received: by kanga.kvack.org (Postfix)
-	id D62486B05B2; Thu, 24 Dec 2026 01:29:03 -0500 (EST)
+	id 0E5926B05B3; Thu, 24 Dec 2026 01:31:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D13746B05B3; Thu, 24 Dec 2026 01:29:03 -0500 (EST)
+	id 096716B05B4; Thu, 24 Dec 2026 01:31:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C288E6B05B4; Thu, 24 Dec 2026 01:29:03 -0500 (EST)
+	id EF14E6B05B5; Thu, 24 Dec 2026 01:31:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 5895F6B05B2
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 01:29:03 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id C0FFE1406A6
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 06:29:02 +0000 (UTC)
-X-FDA: 85577898924.26.AB2D921
-Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
-	by imf09.hostedemail.com (Postfix) with ESMTP id E2861140013
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 06:28:58 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=none;
-	spf=pass (imf09.hostedemail.com: domain of luogengkun@huaweicloud.com designates 124.71.93.99 as permitted sender) smtp.mailfrom=luogengkun@huaweicloud.com;
-	dmarc=none
+	by kanga.kvack.org (Postfix) with ESMTP id D07B26B05B3
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 01:31:56 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 44B0F1405CE
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 06:31:56 +0000 (UTC)
+X-FDA: 85577906232.12.379D4EA
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 87D3640010
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 06:31:54 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=rjEFXpBv;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf11.hostedemail.com: domain of vernon2gm@gmail.com designates 209.85.214.170 as permitted sender) smtp.mailfrom=vernon2gm@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798093741;
-	b=efXGGH8plBgdDk99hUcOp6TApRas1AYZ9FeHzKs5MbAxdVPF0oPT0kaKip+BkhCRreRcJw
-	/zky98muxPFJswr8tlinJyAIW8NY8Gl0UWx4zzZty+wjf8/MHicYaJaN/rGOi1jeMNuhY3
-	O3yGxKdI4Qu0BvqL6dMWXD9w5GMlql8=
+	t=1798093914;
+	b=ImVCWV13znTawtWo5P5rPD1WanejKBlM8yI7aayV1QaW7BnR5h739sLvPeQ5Mdyhw9lga1
+	DxjkKDp4YxJBjwPe+QHS2s5n6hdjq5H/J+pDZo8dhKFR/EwfQTX4hf6oi25bre/h5OJCLt
+	azw63C3DcgVDagMpYzBYcuWvFX9tv1Q=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798093741;
+	s=arc-20220608; t=1798093914;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references; bh=QYsFzSPZtaqnUGPHTDZWmX3u/emVEB+SCOHliGvqQnQ=;
-	b=AnguFdA0tjpMGQfGojXrTFmlXwbixmWo1I7cNtpKIrvyeZlNyNqq1ubs4X4LETw3rFa0FY
-	Gx7njQQ7oktBSvF3OU5i2uPnDGarcrfDF/7tx8aKuHUgpZSmK4A3po3xICsLbgwIVigTtd
-	6wS8qE0qOzUZwJYpSmTE+xkHyxNLz1s=
+	 in-reply-to:references:dkim-signature;
+	bh=EVM22JPEEJZ9pJWswy0AUZMQOaROhY6LC2rsQ0hNd/4=;
+	b=YnaRkmrL+VnJ6GCd5hxcOmTych4sWjpBLrmzuwTSiT+5+MS+APGD2tQOK2g/Em3at4QFHV
+	p1NrS8cSsmMOYRXSFF0/o5Bn911IDUmO53MDcLiFjVtAM0ZI+evVdGrNxMdzcXMwr/QqNE
+	vsDsYJRt0u/AHZaLLX5nYzopmUlZN4Y=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=none;
-	spf=pass (imf09.hostedemail.com: domain of luogengkun@huaweicloud.com designates 124.71.93.99 as permitted sender) smtp.mailfrom=luogengkun@huaweicloud.com;
-	dmarc=none
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jvzSW6kSMz1c0TM
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 14:27:55 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id E622B40561
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 14:28:52 +0800 (CST)
-Received: from huawei.com (unknown [10.67.174.193])
-	by APP1 (Coremail) with UTF8SMTPA id cCh0CgCnj5afuyxr_uU5CQ--.45053S2;
-	Thu, 24 Dec 2026 14:28:52 +0800 (CST)
-From: Luo Gengkun <luogengkun@huaweicloud.com>
-To: Matthew Wilcox <willy@infradead.org>,
-	Jan Kara <jack@suse.cz>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Jens Axboe <axboe@kernel.dk>,
-	Steve French <stfrench@microsoft.com>,
-	David Howells <dhowells@redhat.com>,
-	linux-fsdevel@vger.kernel.org,
+	imf11.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=rjEFXpBv;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf11.hostedemail.com: domain of vernon2gm@gmail.com designates 209.85.214.170 as permitted sender) smtp.mailfrom=vernon2gm@gmail.com
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f7763c26e0so10641875ad.0
+        for <linux-mm@kvack.org>; Wed, 23 Dec 2026 22:31:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798093913; x=1798698713; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EVM22JPEEJZ9pJWswy0AUZMQOaROhY6LC2rsQ0hNd/4=;
+        b=rjEFXpBvISSxdvNlINjenkWYB7C1nZq4U5tfZl1XPqSudNUddiP2UdcokLPPgggH0G
+         COociICViTC8fXKte5ApRUW1M2dSbXQF3OW3w9clDPNUs1fFhs5W0fW12IgT0A0+Ko50
+         ZXW2fm0rrMLJ43zZVORSzGec6SrkBf81u3CjvJQfuH42c54fQOu0cdsCj7cj3I2pMt9R
+         gbWfLx2e5qyfAdyVktj9tEFAC0es3O4kpcPO1RHxouranE44iFZaMXTG/QVxgimCYTcL
+         WOhqkaa0swHkG1wdn5pwlJAgXE7hYIrrfPwwuLnh+orjT6mchRas/NmXduE8n8xjBRan
+         w6fw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798093913; x=1798698713;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EVM22JPEEJZ9pJWswy0AUZMQOaROhY6LC2rsQ0hNd/4=;
+        b=H+SKhWmLG4tsC/paFczJ6ttp6TKUjGFT8yAybXNpJOcJMVspYkm8cPKqeJXEBSGpsc
+         6jDOFRydnLus8zMkc98gBfPpEvVP492+GmFixjEtOAxsNNel0aARTj8b6bLjIoIpdp6S
+         BwNTOIwMrBzpJIS8jIsb2LpHES3+A1aUlk6a/Yl7PH5Q+YslIoorAFAUPUYCyZsztKdx
+         mt9W5df7YQ5RSRUnG2Ix1a8cFdLNUnZ1j6jCegtdvzCwo+NEIVGpme4Mm4GC29t7ri4c
+         OWBiwKWLhiemX7L1zEEyRrWCzk1eU87MYgxn/bm97ImHD6lwf1DOdvc1lqVXGVCQPOV7
+         BEtQ==
+X-Forwarded-Encrypted: i=1; AL+hErEGpL6698CZZIOsgSNwjnE8zNnCf/Kg2JB8aHrv0VTF2XjIyg3F0PwKKKfDQqg8Go7I+s+6NjDebA==@kvack.org
+X-Gm-Message-State: AB4q+uF2j+ZhBjwoBt3IZSG3/voya7xvobd57kVY9DDUgTEfM/jPad17
+	sPcjRbwxDhx2kOkIs3hQTVpAXNXxr36krk43lj7yYWyDTPN29k7jI9se
+X-Gm-Gg: AZFdTZf1dzv6dzBBSw5m5Z4dK/RIt5p+35q6Qvjzz2U6YsbEDvjQmQOs/ll2RckwTiS
+	n68dyfhlygp6IZojLpMkD7HMoxnsl4mkPZikb1wRPvgggcyX8bZPru9nva3o8gN2qV0zpNlsxyb
+	CUWTXQremQ40C4dejadLn6lI/fm8LCva6n6aBV5LrZPHTOWfMYd4cBS8w986+5G2y3KXdwYzkYA
+	4fTDog5LPAjXnfQBpBIIvdoLQAjRyt2LEv6e5CbpfPLFx8dqVkcy3dQpAQY/4NjjRhfHf2DGbdr
+	9EUtVfCTsuvdaOhorAufySIH01Q6MUJYFGWQ/fvdh6PTre7fRDdKmDZLS9yd4wdmKWjFpCdo+0U
+	1svAsX5ZgUIJVbaRU7RZSC54L39nWO56tsH/sE+/nKWFuoUqLXRhpZ1Reb37ojrf+2Ol2lU0wTQ
+	5Mtmxp9HSlzGuPGc32zNpz0LUsVYPedND2GwAHH0vXq59zsWR3jIZMVkMk6pUdXM7n0t8186X19
+	kl//vGGN24OiRJ3CPaSdEwVupcwKQz/Xk7k0fZ0Cg4GqAga0PviCo2pjlTTR2X1SCFUWs6fcN1t
+	yCdaVJcgepYraXn+cp32IKikBz+xcGpFLam4OBTm+ASSQYMv+uL2MfV2ubqJ+W3zIw==
+X-Received: by 2002:a17:903:41c3:b0:2f5:9ff9:5c53 with SMTP id d9443c01a7336-2f7722fed95mr67446295ad.31.1798093912880;
+        Wed, 23 Dec 2026 22:31:52 -0800 (PST)
+Received: from localhost.localdomain ([240e:b8f:1df9:a600:c693:b19f:ada0:748])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f722b71a38sm91821625ad.48.2026.12.23.22.31.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 22:31:52 -0800 (PST)
+From: Vernon Yang <vernon2gm@gmail.com>
+To: akpm@linux-foundation.org,
+	kasong@tencent.com,
+	baohua@kernel.org
+Cc: hannes@cmpxchg.org,
+	mhocko@kernel.org,
+	qi.zheng@linux.dev,
+	shakeel.butt@linux.dev,
+	axelrasmussen@google.com,
+	baoquan.he@linux.dev,
+	yuzhao@google.com,
+	heftig@archlinux.org,
+	steven@liquorix.net,
+	suleiman@google.com,
+	oleksandr@natalenko.name,
 	linux-mm@kvack.org,
-	Guo Shaohong <guoshaohong2@huawei.com>,
-	Luo Gengkun <luogengkun@huaweicloud.com>
-Subject: [PATCH] mm/filemap: Fix repeated folio access marking in filemap_splice_read
-Date: Thu, 24 Dec 2026 07:00:38 +0000
-Message-Id: <20261224070038.3514229-1-luogengkun@huaweicloud.com>
-X-Mailer: git-send-email 2.34.1
+	Vernon Yang <yanglincheng@kylinos.cn>
+Subject: [PATCH] mm/mglru: update vma->vm_mm's memcg Bloom filter in lru_gen_look_around
+Date: Thu, 24 Dec 2026 14:31:33 +0800
+Message-ID: <20261224063133.2723749-1-vernon2gm@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgCnj5afuyxr_uU5CQ--.45053S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Aw48WrWDuFykXr1rJFWkZwb_yoW5Jr47pF
-	W3Grn0kFn7XF1q9w4fZ3WxuF13C395JF15ZF1xXanxu3WDCwnY934F9a45Wa48tr1fAr1S
-	vw4ftFyfW3W5Z3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9014x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
-	6r4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oV
-	Cq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0
-	I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r
-	4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIFxwACI402YVCY1x02628v
-	n2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7x
-	kEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E
-	67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCw
-	CI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1x
-	MIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIda
-	VFxhVjvjDU0xZFpf9x0JUd-B_UUUUU=
-X-CM-SenderInfo: 5oxrwvpqjn3046kxt4xhlfz01xgou0bp/
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: E2861140013
+X-Rspamd-Queue-Id: 87D3640010
+X-Stat-Signature: k1dougyo5pwd469okokpjzo3px9ebpu4
 X-Rspam-User:
-X-Stat-Signature: 7ib1t5hcyaf3wa6nu7kz3iwp7w5zyaz8
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798093738-11238
-X-HE-Meta: U2FsdGVkX19a4lTWyAwak9blFtdPa3a3vMTLlnGDKLyY9EUWxh2Soi6zctSwgaRi9m9FXIsAKvgO+YCCQQatE4Wr8ZVwn1Xh82gcyQq1zjxyHDa+PDg+9V/9mJ2FAJ8Fxlppjp8c+KEzj22bTp6SbRjHKWu37sv+zh9Pi5mgrtFnvjO7xCbD9DeG8vVlv9qCvE1WbgIX+x6PAT3IrMXsAsKIBwJZqTi/CzctyE0WV5dPIAGoT5Y2QfH48rnQr7+k002E4hysuzHQ1l3gMf4XiSdERLsLs584B6lFgrFFwAgHJ8Q8Exi2NI/LvKSAY58NwJnaJLAfVVZK6X5w0ZcAbyIKdbUr7LWIcwJL+Q/lgAPIcxZLw2XBhB+Ai7Av8u6Bbxqk+boIqywvVpYIMDFydKxIqrDURAJBT+E/qCSAwLxuSiWD9DB9Eyg9gRuFLw+0uObvA0ewZq8oeqYrAeoLXBVDuJrrpLWtDRA5w0mMwY+h8/wXXdK1rMueBi40/bhiUKOBJbXWMvq3eYMo0JUybdKSLY2+ESP+VX7BT1IjF6sblCaz+e7o6cS7J4LZ7VYX70oOUcR5n+vPO/bzjka9QYfy8/CnNDzU3n6F/vaIpUWclO75ftWS/JkrI9YENjKa0FEbkFes1Vlt4T9rw8vxBnv8bpoB77l07VMM/OQGyskdYdWf8S2XCmEvT13Pmwp15YJeuioTQ61uoWI4mDuoJYGhviqOq3TeiSpAkZl4u/j2SHUNTElmGhDtPFYAtenL/udYs4OE+TjNMV6d3MXOwAoOAfrc+rJTnBDlSWS7z8gnw1DULzVDqQShojbB7d8AIj9fZyJX4UeQV9vuCxSYhxVFZ5eyDyIIlR7GbRwqGvz2fyPlnNczyZJdYoUJT14xVmHaMsZLoH+du/N+dm8o/qo3i+GLOkfur9/UcbEgTLvdKU/rURYz5r+GmBy+aYE6+k8Q6mG3FhW35Pd3BIe
- /LYW6GgE
- 5ONWfNaEHhofETGnaFLRzaI7/TToKRq7if1F0fNFIX19UHmlGdvMVik8CJc8cs2VhalS9W9E3CwxWJ3lUfAD9zDWrVQw/OQhmkMfkaKZ+FDJzMEtf9hFj5r/lonUlncWLXBQA9v237rWhDvCeIHbTemG2f8gIgZIoqC8SOdrdKC5DPGjai9H9/8PjG7ZeMW2eyPfRNROZcW8CRht0gUTTVs9pLZDpZrR/aV1UDWLeOIvSia0=
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1798093914-923676
+X-HE-Meta: U2FsdGVkX1+j/9Oj+taqjauXr2DunvVqJzpiLFs2ux4kchTlXza4sehAd0FEwKmEodmlVFQsEVeTpsXJP00LGACKfQOgeIG2homV19WhGk7nc/9tZLY8gd5a5HGjlEXRFYg1PWCmw8jjk1fbZrkBo/ptma+53a4oo9iWSIvKLuIL2t8p4YfsqjC4ceKqIIOhxKHOmMh7pQ911SSzVMVliHf/S2ozam8mhNjx58EP1S0osqmG++FgxIzvLQI+5EDsmL+Yq5+O+NzVkkkbSJdeg71Levv90BEL84wxoiDUSO4O9QduDHnyYerRiwVv7DT38pXcYUFhD8rOM5eFzo+gKq08i8i4s9nxkK7mYTyspNfl66x4EMDrBXmQeannBsl7TsICFJ4d1gEwkfoJ2Z18u3cwWHaKxjtCV09RYWFw6cfq42Ul6OfHSJ2NbeC58Rue+qSfU7daAJI+ZMfKNfB6p8baXr8kYpTHk9cG6ycTQomaEEPgSfXI649Vknng3zXoRoLsKznK962JeOXEMRQlehE8s2kNJBZH74xhwqxZ3YOdIHqCOglQ0/wRAwwjjilwBCd8KoMHndjtNA76xPqV8EAaZOiMUOPUIzaEPz7jwfz1RkofZq4aeJtrqactP8dh/Kn9GcvoeaN/P0i393l807LSCTTrKVaVsqBkGqoVg8kZDFhzSVqykM9FSHSL8rQILiKT4kTGeTMEGrlwF8imUaCdSj8pceJaXbFkna7Bxh51Eu3u4tq2YajT+osXcS2NZbGMGvcPDDyMBdMjI1GUhsCJ7xlK9Shcgr05E8pjni294RTF55LtCLg+LTm5uUC/R1LwfIlTAIVTCiXNDMtGqa9PP3WzKyJ4xJHXmo+yQ2B0sKAjbxQgitySNT5f7uI76zARDJRZA/YW8DZTkF4fVTGRTpfDf8yynIr5BG3zz22MporFoJWFz5h2UMJK+KcNUwOsmBTw+pNYRYuSad2
+ Cpq/bFLU
+ 6rxZJpERhRvXvBkmftThYLmR0LY3Kj08GIHxLPH9XfqmvKqVP+p2J0o/9PRK4zPUju3+iImThFwN3lBH9scbmi77v9HJUjD4566ZUPeCvtvjXCtL99LkS87P3fGX0J0mCMw2GKH6bq9/pacUPDMx/YQ72F7sNoI2PsGk9v2hFvqcps5Cu9oT8bUsyXPAgG67zRehN4Hq0itb/iBaqhnQsNiLbT90mOH0bzzZ841ZTunKr0H8ouZaeEiH4C/KsEOwNRQfLw+QchsAnj5BHaNwUSHiHch+7G4gmmW87Hm/IFAWAmF6MSJlRkKFYsRu6dEQ6XS6OUK2yBfTyQ5ACACrJ/FQmJldmNooHlJxw/E92IHSen/tO+sOcPHDrV8NgRI42b7aBLdYOGrv94VobnRgs2HV5rMn3LjQvuhRE3c/shy0y0Hp5CzOZBedz/0hzN+sWNkswnnuDsKF0kaJbHxlZzs0RS/kwJkB+OMSfyQ4ZXgxMpKXoKY1sMWKRGn42Uedpi5I5q1HF/nqW4vfVXJhjMJrtZd+BWz9ZQeGC4PI1MIqWsLRFWwzB8Hya1YkaNPHojbNNvrwMwArOe4Xxjoo9NnI5gGn1EQ+PWGBKkKH2JoufHCxsilZ0aFvpnP1iuGmwCwNTunuWRxDqK9EdshnxU0JARthm414blRve34zuqhbM/SpCOxHMscD3g16lvFiMOIR+EeSYpSI1u5ELXbtfuU3s2AfpWdE8mKKK
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,70 +133,114 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A single sendfile() can promote cold file data to the active list on
-the first pass.  Unlike filemap_read(), filemap_splice_read() calls
-folio_mark_accessed() each time it encounters a folio, even when it
-is just continuing where the previous splice read left off.
+From: Vernon Yang <yanglincheng@kylinos.cn>
 
-With 4 KiB pages, the default 16-slot pipe used by sendfile() holds
-64 KiB.  Reading a 128 KiB folio therefore takes two trips through
-filemap_splice_read().  On the classic LRU the first sets Referenced
-and the second activates the folio, even though no byte was read
-twice.
+lru_gen_look_around() currently updates the Bloom filter of the
+triggering folio's memcg. However, during global reclaim or hierarchical
+memcg reclaim, invalid_folio_referenced_vma() allows rmap walks to reach
+VMAs belonging to a different memcg than the triggering folio (e.g.
+shared file mappings across memcgs or folios left behind after task
+migration).
 
-In commit 5ccc944dce3d ("filemap: Correct the conditions for marking
-a folio as accessed"), Matthew Wilcox fixed the same problem in
-filemap_read().
+Because pvmw->pmd belongs to vma->vm_mm, only page table walkers of
+vma->vm_mm's owning memcg will walk that mm and query its Bloom filter.
+For cross-memcg mappings, recording pvmw->pmd in the triggering folio's
+memcg only pollutes its Bloom filter with an unreachable PMD entry while
+failing to provide feedback to vma->vm_mm's owning memcg.
 
-Follow filemap_read() and use pos_same_folio() to check whether the
-first folio in the batch contains the last byte of the previous read.
-If so, skip the access mark, even for a seek within that folio.
-Keep marking subsequent folios and leave readahead updates unchanged.
+So add update_mm_bloom_filter() to record pvmw->pmd in the Bloom filter
+of vma->vm_mm's owning memcg under RCU via mm->owner, skipping the
+update when mm->owner has been cleared for an exiting mm to avoid
+polluting root_mem_cgroup.
 
-In a test with a cold 8 MiB file, the fix kept all pages inactive
-on the first sendfile() pass and preserved activation on the second.
-The table shows changes in nr_active_file and nr_inactive_file from
-the cold baseline, in base pages.
-
-                              Before             After
-                         active inactive    active inactive
-  sendfile, first pass     1952       96         0     2048
-  sendfile, second pass    2048        0      2048        0
-  read, 64 KiB, first pass    0     2048         0     2048
-
-Fixes: 07073eb01c5f ("splice: Add a func to do a splice from a buffered file without ITER_PIPE")
-Reported-by: Guo Shaohong <guoshaohong2@huawei.com>
-Co-developed-by: Guo Shaohong <guoshaohong2@huawei.com>
-Signed-off-by: Guo Shaohong <guoshaohong2@huawei.com>
-Signed-off-by: Luo Gengkun <luogengkun@huaweicloud.com>
+Fixes: bd74fdaea146 ("mm: multi-gen LRU: support page table walks")
+Signed-off-by: Vernon Yang <yanglincheng@kylinos.cn>
 ---
- mm/filemap.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+As discussed [1], this is a pre-existing bug, and it also serves as a
+prerequisite dependency patch for the patchset "allow cross-memcg aging
+and look-around."
 
-diff --git a/mm/filemap.c b/mm/filemap.c
-index fb2895bcb75d..5066d008aea8 100644
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -3163,7 +3163,17 @@ ssize_t filemap_splice_read(struct file *in, loff_t *ppos,
- 
- 			if (folio_pos(folio) >= end_offset)
- 				goto out;
--			folio_mark_accessed(folio);
+Here in advance, Merry Christmas.
+
+[1] https://lore.kernel.org/linux-mm/ayqir7OxbYQfKgR1@KASONG-MC4/T/#m46edf052efa53798358a9294189b0c687ba617d6
+
+ mm/vmscan.c | 41 ++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 36 insertions(+), 5 deletions(-)
+
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index ca2b39ccb1f3..d8e2930420fc 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -4585,6 +4585,40 @@ static void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc)
+  *                          rmap/PT walk feedback
+  ******************************************************************************/
+
++/*
++ * Record the PMD entry in the Bloom filter of the memcg owning @mm, since only
++ * page table walkers of @mm's memcg will walk @mm and query that filter.
++ */
++static void update_mm_bloom_filter(struct mm_struct *mm,
++				   struct pglist_data *pgdat, pmd_t *pmd)
++{
++	struct mem_cgroup *memcg = NULL;
++	struct lru_gen_mm_state *mm_state;
++	struct lruvec *lruvec;
 +
-+			/*
-+			 * As in filemap_read(), avoid marking the first folio
-+			 * again if the previous read ended in the same folio.
-+			 */
-+			if (i > 0 ||
-+			    !pos_same_folio(*ppos,
-+					    /* prev_pos is a lockless hint. */
-+					    data_race(in->f_ra.prev_pos) - 1,
-+					    folio))
-+				folio_mark_accessed(folio);
- 
- 			/*
- 			 * If users can be writing to this folio using arbitrary
--- 
-2.34.1
++	if (!IS_ENABLED(CONFIG_LRU_GEN_WALKS_MMU))
++		return;
++
++	rcu_read_lock();
++#ifdef CONFIG_MEMCG
++	if (!mem_cgroup_disabled()) {
++		memcg = mem_cgroup_from_task(rcu_dereference(mm->owner));
++		/*
++		 * mm_update_next_owner() clears mm->owner when the mm is
++		 * exiting, skip updating to avoid polluting root_mem_cgroup.
++		 */
++		if (unlikely(!memcg)) {
++			rcu_read_unlock();
++			return;
++		}
++	}
++#endif
++	lruvec = mem_cgroup_lruvec(memcg, pgdat);
++	mm_state = get_mm_state(lruvec);
++	update_bloom_filter(mm_state, READ_ONCE(lruvec->lrugen.max_seq), pmd);
++	rcu_read_unlock();
++}
++
+ /*
+  * This function exploits spatial locality when shrink_folio_list() walks the
+  * rmap. It scans the adjacent PTEs of a young PTE and promotes hot pages. If
+@@ -4608,7 +4642,6 @@ bool lru_gen_look_around(struct page_vma_mapped_walk *pvmw, unsigned int nr)
+ 	struct mem_cgroup *memcg;
+ 	struct pglist_data *pgdat = folio_pgdat(folio);
+ 	struct lruvec *lruvec;
+-	struct lru_gen_mm_state *mm_state;
+
+ 	lockdep_assert_held(pvmw->ptl);
+ 	VM_WARN_ON_ONCE_FOLIO(folio_test_lru(folio), folio);
+@@ -4645,7 +4678,6 @@ bool lru_gen_look_around(struct page_vma_mapped_walk *pvmw, unsigned int nr)
+
+ 	memcg = get_mem_cgroup_from_folio(folio);
+ 	lruvec = mem_cgroup_lruvec(memcg, pgdat);
+-	mm_state = get_mm_state(lruvec);
+
+ 	lazy_mmu_mode_enable();
+
+@@ -4693,9 +4725,8 @@ bool lru_gen_look_around(struct page_vma_mapped_walk *pvmw, unsigned int nr)
+ 	lazy_mmu_mode_disable();
+
+ 	/* feedback from rmap walkers to page table walkers */
+-	if (mm_state && suitable_to_scan(i, young))
+-		update_bloom_filter(mm_state, READ_ONCE(lruvec->lrugen.max_seq),
+-				    pvmw->pmd);
++	if (suitable_to_scan(i, young))
++		update_mm_bloom_filter(vma->vm_mm, pgdat, pvmw->pmd);
+
+ 	mem_cgroup_put(memcg);
+
+--
+2.56.0
 
 
