@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7D853606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 22:29:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4C0A4606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 22:30:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LR+dR3o/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ORrcvFuz
 Received: by kanga.kvack.org (Postfix)
-	id ACFEE6B05B2; Thu, 24 Dec 2026 17:29:46 -0500 (EST)
+	id C2FAE6B05B3; Thu, 24 Dec 2026 17:29:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A80806B05B3; Thu, 24 Dec 2026 17:29:46 -0500 (EST)
+	id BE0726B05B4; Thu, 24 Dec 2026 17:29:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9BCE36B05B4; Thu, 24 Dec 2026 17:29:46 -0500 (EST)
+	id AA9C76B05B5; Thu, 24 Dec 2026 17:29:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 65F426B05B2
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 17:29:46 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id CF5A41A0C9F
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 22:29:45 +0000 (UTC)
-X-FDA: 85580319930.06.ECF2752
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 815516B05B3
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 17:29:47 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id BFD9B120AD3
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 22:29:46 +0000 (UTC)
+X-FDA: 85580319972.16.F7C770A
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 226F8C0007
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 22:29:43 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="LR+dR3o/";
+	by imf14.hostedemail.com (Postfix) with ESMTP id 3284E100018
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 22:29:45 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ORrcvFuz;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org
+	spf=pass (imf14.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798151384;
-	b=MHH8CMgWXwQBJFmTUvhCnB3GxxFqm2LfKHwvB5kxXSCHthPKITWRjDZrDLVVV8Pn6U90p6
-	E7w0rq/89AlLzhcQnGK3M+9GS5Q6nFWEfyM+ACNRx0ChJDgBbsfWBbUiZlrxjX5f8lghcX
-	gU8E6X75iYnkAsmjbS+HdwWo5Uxyn24=
+	t=1798151385;
+	b=IrcqXezrg9Wv8B4NZEBOHcAIe9iC9+WmIlB8nucSPKpUojP+W/D7HtPHpRYIa/zt4mxox3
+	iqe9X8Ma8RigBtD0sxoDoK7ac6Cw/Ealx4AWrBsQatxoZ64DBaZTjlDB8g1kML0ju016O7
+	iLII5esnZVoAygN0eSNC0DkH25drGqI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798151384;
+	s=arc-20220608; t=1798151385;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=vXN6VCSmBHjbZIOSXlPjP33CYzU4SBXAQ1wAdRzjXCo=;
-	b=0zrWeQWle+C/JiJJ8Z/U7Z/vB3Lin4CC8SqtyF0O/xDTNC6Iple8E6lZh3eCoUvfvAvO1j
-	zZNB/C+0hkfMhIuTeY0s4T3MvfN4meSSTXEH4CLJCsFOx4UKr7Yop4uBY6Ff1egQRWQNPG
-	WLfJ/94lFNmtBiwc6MULeOYJHdM/i0s=
+	bh=BaW2DwC9Xq3stqHDcGZyjTbvko6MVErpw4gsLkCvlso=;
+	b=TjYRjoqRfNwYqqo2Rb0RseaNghXDA2z9YyiPzUnsciplUepBEg8Rm09DfIBnW7IRk2P5Qd
+	Ln7LYhKnhcVSgrqg4m9A/86fe3wQDE+t9Iixp3xodN76sgMRxcG8V4bc4gUqi8UWDNNvRL
+	3OHyXyF64ssOeXlWFXeyvdFUysgURog=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="LR+dR3o/";
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ORrcvFuz;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org
+	spf=pass (imf14.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 76887446A1;
+	by sea.source.kernel.org (Postfix) with ESMTP id 7AA0B44757;
+	Thu, 24 Dec 2026 22:29:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AF7B1F000D9;
 	Thu, 24 Dec 2026 22:29:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8883A1F000DB;
-	Thu, 24 Dec 2026 22:29:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798151383;
-	bh=vXN6VCSmBHjbZIOSXlPjP33CYzU4SBXAQ1wAdRzjXCo=;
+	s=k20260515; t=1798151384;
+	bh=BaW2DwC9Xq3stqHDcGZyjTbvko6MVErpw4gsLkCvlso=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LR+dR3o/b04qqo2cHsROC8j0XVBGWMi8lXlxEl4ui8t0U0Dm8+sBZeX4Q5TkTdqub
-	 YK/Ofjl6jKUm+j1uWm28J+kAgU51e9yGa/0LN4SC5RmXm/lKdiI2d8uRtslBgFdIcF
-	 xOeMy/g0fGc1O7H6RtrH3rf15oOEArRGa+YNAdH7CPJ/DQR1CXN8fkYq6KYCs/qoMP
-	 SeXqUfPYQYXfpe0j6hvZeG4IQ51vHeFvAqyqNaa12Jnh2PeIQbToRg4gZ5kaacBOS8
-	 dtnX2CkPvWawiJHcN2fyRXpjiUlLWWb9OBT1s9hTRLAPboZNk8mM+7nfnPDawcWp8Z
-	 SbGLdmvuvtn7A==
+	b=ORrcvFuzF/xK+F3oKSGnEAdSB1fTZJWY51kuPnKwZLDHqM+DWWV4XnmYJlQ6Jcb1c
+	 UHAKTUDC1sTkZGpU2tVxGvUGiD2/RBTa87VzUoRWJqk/0MNxprguiuIHrqUepXObZn
+	 3bQ5svz3tt9k0BaqAxlOQe7jCbHphWG9DFJdP+dXToIgsWkGmwCxlc9IWRNuR81WLa
+	 OYKowEJBmewOMwLghjkl5iDlU9kxsGMyGSmesYzwuoleH+aysmwX4Y0z98bt/znSJp
+	 dCHi44noIf5MsQ3A6QFAbjPN2GOigcQAT4zYqTwBHSBH2eTsDkMMprT2RM0vppmx1x
+	 T9sxSjqcCbmHA==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: akpm@linux-foundation.org,
 	baoquan.he@linux.dev,
@@ -74,28 +74,28 @@ Cc: devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-mm@kvack.org,
 	liveupdate@lists.linux.dev
-Subject: [PATCH v1 2/3] mm/memblock: use get_unaligned() for kho memory reservations
-Date: Thu, 24 Dec 2026 17:29:37 -0500
-Message-ID: <20261224222938.811248-3-tatashin@kernel.org>
+Subject: [PATCH v1 3/3] of: kexec: remove stale kho properties even without kho support
+Date: Thu, 24 Dec 2026 17:29:38 -0500
+Message-ID: <20261224222938.811248-4-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261224222938.811248-1-tatashin@kernel.org>
 References: <20261224222938.811248-1-tatashin@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: ngm3srmxc8fphmksq515bepwyfwcyh3c
+X-Rspamd-Server: rspam04
+X-Rspam-User:
+X-Rspamd-Queue-Id: 3284E100018
+X-Stat-Signature: 9zd3xo5h79aaonpdtywy4hsksx8h4hux
 X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: 226F8C0007
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1798151383-160918
-X-HE-Meta: U2FsdGVkX1/2s+GiTDvY0sSpSbGg40cBvVf1ikEEvq5sSTTK7QMye2Qw62MlHUZJccejxM6Rb6ZD44o6gertLioZqryGEkmE4o9OPUQKTv3DLu8LO0DAhJxbtkZQQjAMqkTUHjc10bAqTrSgyveylZeQDAVYYunrX3r8cBsEl4FZKXhRUgJR2OQXp2HfLfTgtIi9o1B2gKey/JCB4J628T9+MmjZUlKJtbuwH8qJpHHE1xQEf7cais6nMjkYgE6BF2tw/t/R0FBzT3StOPzztjHM4/CUXi+JtbU1vznXrxoyOgjVT4L6JDsS5LXcZ2HpvMBymgeoDfIxGUn4D4rB/9abQuWlxv7bleBtAa9puP/sio0EmuEzYM7UQ/1Yh/H6RKrHZjI+aj596TEx6RJOBleZgek/Se4KIafXZDrkDZ1oKS65kFvaMQZeFGIXqd9+eap6kdeorVe+/mIA2Eh3JJJNOtcg+zvPCX9sdIw13r3Xktk9nYyHqW/71Sk2WVx0Yi8UJVejzjJ5puxFelJri3nmJ9Ret6nEGjHKuoX+4BrQM2mpALOu0qojx03dK2PyXUWbwL/QqjGp353p+/cyV0dy735oyt9o3MreFzdt7oQbhDOZJmqUrg/0MlvXo8DvOXnD6B/5SzvXr84uq6uNoSWfahk8KMni6iBVudV73AvUpKqHjUP61mij35xQ+wQJiNKk1X6MbWMfh6uK3O2i42CS58AxyMKkX8uKDDIghPVb8+BLYVnxLw4M58drotsiLGRYlOei9urfrP1FB1byWrgeh4mfrMXf75fSrhBpfcS95o389X1bWlHRICFGfAkUFEKgIqCd5ZzLa56EjFj+JB6YGkB3H+oNy+A9iYfzldSgF0kyZ9q6dQi5VkKv38NuAb4EZCuT6hmxJtMP1uzsDQgDi2icbOq4TjiwPegyme/GOQNvUTd+iW5bhJ4YtSLJyekoiHyIt8KdLr47Oe0
- 1AxiekUw
- +0pIluemv+bYMfWH44Xa75tvYrkm0nDNkAhb7nn2ToeiTmVpCt6XXvNxKXMY9wO3okohwXBy0+kYpeQG6IOLoXhaFQ1vu1qgMnv2eO587jIZE2d7murSKMgHG+28exUMOt5Rnb0kf/TbqVxTQkeGUAgK2zUEBPzFQMvbCEIlpahoDL9nFeIqwiZZz//oTQH8xwwi2wTtX2WYiGE0d1Atl+aP/4ohuD9ZMPUgL8cIwp7sVL3jYfp+FAS8jmcCJgDK+prD1gBNe+3i5swaZJkCwXr2QCs0s8R0Wf/vaUFU++U/NT8Wnb1Xhe1NWrKfblMzDyY89uhELcW6ZtqJ5Hz9u26xh+krTWC2db2RGkT+EHjD52aW2wpfigeKJOnSRIlyjoSFQsU2P2nq9+jD/wNdPzOLGSiADMygxvRyoEAyBeI6zXmnj1wvSC4hFQzowu4frS2yiam3qRy/nNke5/DNH7w8HlM1Q1T6GrRvfZsif0A6ZdfLLHl4T3v9PShTAdf724DEhkSih/ys2DAnHoOTy/cezKryapjUarv60VoeVvKeHWk4=
+X-HE-Tag: 1798151385-812544
+X-HE-Meta: U2FsdGVkX1/wewSL1VgtHSM3ZYrEJzSrPtDtw2WREqgiv0qYoJe5P1KvfSykHu5SJNt+go2hDtkXOYqDw7a/Kanuf3F6MjyMsIcNFBgEaJATtlxLu+2vZaDyUnrc9WA0DEtRrzCBQIy+3c9i0Qq7G2m0pucEB3xCzmqj+yChY7JE4Bpa1na/uIa1i2TXlyUAhurh6uBcMEvMalGPm8NiVY9giW+SvLFygBt02sHBB8zImoMU2+WBr/NjPxR9Vjf+sNs0ESgb5cmIG+c6gzzbejPL4UnBxrblaGwu31wU5hefPcvpqw7+HKPFvUJn7m9TJTgwWMwBC3eNujmGrj9fHqTphvsLnfQf/1+Db0B5c56fRzZBiYdFcz/zdlv/kjKIsuDTVHCfyoJfTmxppDgr31L/gAdwitQGvOkpcJRQARzz0Cy/mx4NrtUaxCAeeLtMn18c49WEAqOLZGOaml9Ehcc7NV1eeoS73U7T97UgwuUEnnxrUmxTBWSMF33qiUl3Vpjge6VaO+n6tCQdcGz0NSY6n5/5QOX8AGpCG02oHVUk60fbZHMTcXLRnqSEWdaYS9pZrNDotKvQYHKuY4+ppGKoML4kfpfx4a8KoAUkudLLrYRG9ONXgJk+N2heePI70SBdTCRZ90lvfmJ9muEaK+lulKxsABKOrYcuNtMWQhx8ynqex6PRj+iG3HDzDbeW238LIr/XRUIGUKWVV4c0gdcFT/rZEFg7VqvfLmgE4oClzwuLbKnVWj2sesaX+9RMtSbLyKalmC46VFljqEDAAp/Eb6Qt2xE1yTddaVK1IAtz2ui+jm3sn9zDiiq8V43YkbomBdPbSgB0wuF1p/0utG5dvJw49cqq9ukBgHv81QbO16qmqUUyeMMH09jyCq36iANGJTc9ZR94HVSOASi1uO8ptdO6ZePfS6xZRv82Ae5KRyhbII55e1pTFTvt0vebiuKide9moPSfuVqMH/n
+ e4FxxmyI
+ f5SobSnZ3uSf/pMtvNUh4i3+Z1Sz/w1xiQcYmIxTvMBI9+mpuHiDltEx/TU6JCH+lGBnSzoysG4cq5Hzy3OYbkEia6HjcbmaZPQORNz8458R2M6bL92EXurVqLSX1qD2+PM9jAFzdabWYYgIjkzFGK1Qq/5VZ9CRfWlVMVviK4eJ7zWY6SvKWXnaMx5G3nwv8OnON9tvn4D5zSvHDpjk3XIugGtAxqt4IeeDMM3uRNBsnQ5/VFw08x29wun6V+98dgrdJyJv34rAWssvtDeWC8AU4vZnxGQ+1CGyzdrFWZOd3Coo97X/+QVK/0/LiZWrOaJNFIAnTSTvqM+D9ZAVrVhVplBxDCZ+YSwmfSpdfWdMjFrZAs/XPKRs1VfT/VQSZz2qqeMXqhREzEZKgcWso4VVdas/HIuphfUsMxEt4qTIXundwFFc0W2ctojkIa88Y70UeZhTXaJdF7el2WBfNTqBR3A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,81 +104,47 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-reserve_mem_kho_revive() reads the start and size of a reservation
-through phys_addr_t pointers. The two FDT properties are only
-four-byte aligned, even when the reserved memory is page aligned.
+A kernel built without CONFIG_KEXEC_HANDOVER ignores the kho
+properties in /chosen and can reuse the memory they describe. On the
+next kexec it copies its boot FDT, but the code that removes those
+properties is compiled out. A third kernel with kho enabled can then
+try to revive state at addresses that no longer belong to the handover.
 
-With CONFIG_UBSAN_ALIGNMENT=y, a kexec with reserve_mem=12M:4096:oops
-reports a misaligned load of start. With reserve_mem=4M:4096:log the
-shorter node name changes the layout and the load of size is
-misaligned instead.
-
-Read both values with get_unaligned() after checking the property
-lengths. Use the local copies for validation, diagnostics and
-reservation.
+Always remove linux,kho-fdt and linux,kho-bootmem from the copy. Add
+new properties only when the current kernel supplies a handover.
 
 Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 ---
- mm/memblock.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ drivers/of/kexec.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/mm/memblock.c b/mm/memblock.c
-index 3e356299167c..7728cd5ad2da 100644
---- a/mm/memblock.c
-+++ b/mm/memblock.c
-@@ -18,6 +18,7 @@
- #include <linux/memblock.h>
- #include <linux/mutex.h>
- #include <linux/string_helpers.h>
-+#include <linux/unaligned.h>
- 
- #include <linux/libfdt.h>
- #include <linux/kexec_handover.h>
-@@ -2708,6 +2709,7 @@ static bool __init reserve_mem_kho_revive(const char *name, phys_addr_t size,
+diff --git a/drivers/of/kexec.c b/drivers/of/kexec.c
+index bb4e0d9bfd38..2c5e1edc1ed1 100644
+--- a/drivers/of/kexec.c
++++ b/drivers/of/kexec.c
+@@ -258,7 +258,6 @@ static inline int setup_ima_buffer(const struct kimage *image, void *fdt,
+ static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node)
  {
- 	int err, len_start, len_size, offset;
- 	const phys_addr_t *p_start, *p_size;
-+	phys_addr_t start, saved_size;
- 	const void *fdt;
+ 	int ret = 0;
+-#ifdef CONFIG_KEXEC_HANDOVER
+ 	phys_addr_t fdt_mem = 0;
+ 	phys_addr_t fdt_len = 0;
+ 	phys_addr_t bootmem_arr = 0;
+@@ -271,7 +270,7 @@ static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node
+ 	if (ret && ret != -FDT_ERR_NOTFOUND)
+ 		return ret;
  
- 	fdt = reserve_mem_kho_retrieve_fdt();
-@@ -2734,15 +2736,17 @@ static bool __init reserve_mem_kho_revive(const char *name, phys_addr_t size,
- 		return false;
- 	}
+-	if (!image->kho.fdt || !image->kho.bootmem)
++	if (!IS_ENABLED(CONFIG_KEXEC_HANDOVER) || !image->kho.fdt || !image->kho.bootmem)
+ 		return 0;
  
--	if (*p_start & (align - 1)) {
-+	start = get_unaligned(p_start);
-+	saved_size = get_unaligned(p_size);
-+	if (start & (align - 1)) {
- 		pr_warn("KHO reserve-mem '%s' has wrong alignment (0x%lx, 0x%lx)\n",
--			name, (long)align, (long)*p_start);
-+			name, (long)align, (long)start);
- 		return false;
- 	}
+ 	fdt_mem = image->kho.fdt;
+@@ -288,7 +287,6 @@ static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node
+ 	ret = fdt_appendprop_addrrange(fdt, 0, chosen_node, "linux,kho-bootmem",
+ 				       bootmem_arr, bootmem_len);
  
--	if (*p_size != size) {
-+	if (saved_size != size) {
- 		pr_warn("KHO reserve-mem '%s' has wrong size (0x%lx != 0x%lx)\n",
--			name, (long)*p_size, (long)size);
-+			name, (long)saved_size, (long)size);
- 		return false;
- 	}
+-#endif /* CONFIG_KEXEC_HANDOVER */
+ 	return ret;
+ }
  
-@@ -2750,14 +2754,14 @@ static bool __init reserve_mem_kho_revive(const char *name, phys_addr_t size,
- 	 * KHO reserves the preserved memory, but that happens later. Handover
- 	 * failures can leave it unreserved.
- 	 */
--	err = memblock_reserve(*p_start, size);
-+	err = memblock_reserve(start, size);
- 	if (err) {
- 		pr_warn("KHO reserve-mem '%s' could not be reserved: %pe\n",
- 			name, ERR_PTR(err));
- 		return false;
- 	}
- 
--	reserved_mem_add(*p_start, size, name);
-+	reserved_mem_add(start, size, name);
- 	pr_info("Revived memory reservation '%s' from KHO\n", name);
- 
- 	return true;
 
