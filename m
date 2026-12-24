@@ -1,99 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2C95D606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 16:35:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6A01606A6A2
+	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 16:46:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlJADRMM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQrjnEi3
 Received: by kanga.kvack.org (Postfix)
-	id 210786B00EF; Thu, 24 Dec 2026 11:35:35 -0500 (EST)
+	id F21486B00EF; Thu, 24 Dec 2026 11:46:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1C1216B05B3; Thu, 24 Dec 2026 11:35:35 -0500 (EST)
+	id ED2096B05B0; Thu, 24 Dec 2026 11:46:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0D8486B05B4; Thu, 24 Dec 2026 11:35:35 -0500 (EST)
+	id DE8856B05B2; Thu, 24 Dec 2026 11:46:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id D85DB6B00EF
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 11:35:34 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 3FAE21A0ABA
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 16:35:34 +0000 (UTC)
-X-FDA: 85579427388.10.7434F04
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 7931418000A
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 16:35:32 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nlJADRMM;
-	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id B02E66B00EF
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 11:46:19 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id C35EF1A038D
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 16:46:17 +0000 (UTC)
+X-FDA: 85579454394.19.EC0C31E
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 28732C0017
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 16:46:15 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hQrjnEi3;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf10.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798130132;
-	b=Rd5J5tHSAXQjcPX5e/7cMXTo1uR6qsjw83WYupaNS1/lsgY2LjEY37klFv7YSNh3+WNX+j
-	LWPhioiRmY3STtyxO/7giCS7rTD/sSkpxOF9HmDVjp+2aBiGIP/stXDZ35dqU1HZtK2lZu
-	PURbfBT57l8Xm3b9yWWjRSREvXlx03E=
+	t=1798130776;
+	b=X+Qwtv2JZP4P6j+vwymj9eridVM2g05bW0qkDfmQqBDNN3SRNZkQRP/AaBNoT6BhiGvdzZ
+	6pOTDAk40REg7/gQHaMsb3J30cnWQywHE21uiT6PVJbC7D0v+35d+LyJlbp0fIge4biMuc
+	6nRhnRJRqiC9CXZuhq6VzNqxsHPeiXU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798130132;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798130776;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9xVR4Y/sEhggtZKH5jj31YJt2Jv0+dgua3NKwv71syA=;
-	b=KeFJTWTDLRNSgH5XJzOQebG9gK7FHtp22ZSLDcDYd+1CscvEoNKQzTmFrRybmDEFnFn5NN
-	er61jsbb4n9luHKLwXobuDQPQFV3Ykz+Gt/7DwMeeXVSoEbvAHPOkEGfT4oytbmMGXlS38
-	lpOXoJw+52/eQI7VyjR0WPTm8pKt1fs=
+	bh=7fABZkZ6gxpc/3ATQD0P+ENBgJ2AwOl9UsrhU1pKVzc=;
+	b=Be4hGqi/KXilM/E4Sk05ZTsHdKe4O6ddP957mw/BlUBvah+TT2PLjWcexz/zMHCjOnTR6/
+	yp8rMcyK2d/eHQxHMUhnTTU6ZyBMzDQjkSiGyFP6RmjHNK9hJGQ/8gMCMWpqrgOQE/oX+R
+	we0oBy5fnbSQt8VcOsP9MPV3Dbt8Ml0=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nlJADRMM;
-	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hQrjnEi3;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf10.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8CA5542DF2;
-	Thu, 24 Dec 2026 16:35:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 127E01F000D9;
-	Thu, 24 Dec 2026 16:35:22 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E893860D50;
+	Thu, 24 Dec 2026 16:46:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3340F1F0181F;
+	Thu, 24 Dec 2026 16:46:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798130131;
-	bh=9xVR4Y/sEhggtZKH5jj31YJt2Jv0+dgua3NKwv71syA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nlJADRMMUHo+WLYSHVTjjB8YjirfGmAXqY0bPRw6BFYN002r3qnU9FJ9xsACF/Lwj
-	 dWN2BYBN48vi/H1Heze9CmBeAtLWbVCdXwiA1EA3KsnpvqLQKUMusRRArfDz4AyYT3
-	 U5rp2Sg9tEXfr++LsIqYYs1EPl9/+8VyYAtT8mfCjyZYT9dp/Mg058ihwOE94u9dII
-	 ZEhUQN51MuYs8tqUK9ZHycV1mgFHGg98eKEAnL8iEmPReDhkbCubhkH9tfHv2nBq/l
-	 R85DN+QKCVge6v9ZuTbYjYqAqoPt5rUU27wF+DZP2xXszOEbgclXmy6jJNw5XgM6cl
-	 IiiOzHsCG0udQ==
-Message-ID: <sashiko-outbox-287510@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] dma-buf: heaps: system: zero pages after
- set_memory_decrypted()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ying Xiao" <eagleshaw@google.com>, "Sumit Semwal" <sumit.semwal@linaro.org>,
- =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, "Philipp
- Stanner" <phasta@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, linux-mm@kvack.org, "T . J . Mercier" <tjmercier@google.com>, "John
- Stultz" <jstultz@google.com>, "Benjamin Gaignard" <benjamin.gaignard@collabora.com>, "Brian
- Starkey" <Brian.Starkey@arm.com>, "Marek Szyprowski" <m.szyprowski@samsung.com>, "Jiri
- Pirko" <jiri@nvidia.com>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jacob Moroni" <jmoroni@google.com>, "Xuehao
- Hu" <xuehaohu@google.com>, media-ci@linuxtv.org
-In-Reply-To: <20261223163412.2131173-1-eagleshaw@google.com>
-References: <20261117155431.1654298-1-eagleshaw@google.com>
- <20261223163412.2131173-1-eagleshaw@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798130774;
+	bh=7fABZkZ6gxpc/3ATQD0P+ENBgJ2AwOl9UsrhU1pKVzc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hQrjnEi3OQWMdayJkf73b6arDOrYvRYz3KublFG4eNKleYo0COeKdvz+TWQjILmqr
+	 sNDepAiZ6EjrexwW3hYdbCQgGBJEHvINOdB8SRX8kbcFyfSaFXQzKLxjJtVxe5+BZ7
+	 uDdYm2iLiZ9wLkG/YXFRFBwD7LIOh9UmHy5S4LGCZxUs09/xDG2llBsujPkIKeWPle
+	 Y9BbFq1E1HEMQLSVRNwm7R5XLq/1PboxJi6D+A+vQ3RVXvZYdMFap+ivFRaCKUPCG5
+	 bxwDTFbUOKTDuuq9RAtvb5REfc9lEQ7nRDL9Pn+7GTicv64VsSt6wZmX3biueGAd3V
+	 gntlz+Fs4pugw==
+Date: Thu, 24 Dec 2026 16:46:09 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Colin =?utf-8?Q?Sch=C3=A4fer?= <colinwsnm@gmail.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, "Liam R . Howlett" <liam@infradead.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Pedro Falcato <pfalcato@suse.de>, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/3] fs/proc/task_mmu: reduce per-PTE and THP overhead in
+ smaps
+Message-ID: <ay1LhpFhttuKYmTg@gremlin>
+References: <20261222231710.319374-1-colinwsnm@gmail.com>
+ <c6f24a01-f3ea-44be-99a6-093f771e6527@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 16:35:20 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c6f24a01-f3ea-44be-99a6-093f771e6527@kernel.org>
+X-Rspamd-Queue-Id: 28732C0017
+X-Stat-Signature: pny9cwe9568fdttikprnryyooh13xbxb
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 7931418000A
-X-Stat-Signature: prtwpd7yb9uacd9o76543hq6ed8q4uwd
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798130132-431796
-X-HE-Meta: U2FsdGVkX19lhRTIScu1ehT/GSmKqx3hLc8jlOIfugzfjCIPwMUN3co2y5poKTwhjEpGGMtgZL3su54zXTjbIkfMtgnVuwXKQUO0HrMUe1Auw4xzJJ4PM4y6svuCvUbjoUBfo+XjnAuBugtTyvHAZpuY2y434AU8QbmQF/h0uVuxwyjcGNei1QRSQIDcQ0scS0DqOgQDjxAHgraFQfE4l2pnAL5SSLDEnxtQNEfmeKeOq8BLUmAXz8pIq+z4NigDC+Z4GnUEm88GSoSXkIBC4Qd9rQm+O+visY4q6BH42QgKZRtpD6NVJ+jGyaS31NKKD+Uo4wkDszPeOGkHJ2vkf/MLD7uWETnRxGGEPaE4mCv78DJP+IkJodVetH4PsB4DuCtsYgmjR6bfUhYqIa7Klb7qJ7k8DMLvDVZz6gij2TKe1wrp7+Ql9MB6OFOOSfdX7pMVMtIwsxrPEo7BMqIE/pzxcgtU3Vqre6k916uQFTd98/5UUFjj+1y54YkKpWnVTpSB2MgbXkaoTwOeBN6ydAs2QR3IbGty8q+UOGguC+FuvxRvhWcj73IgtiIo6EVv1tCGKROFAdEPQv9W1oJAJT/X7Ku/xiOEzgnLkkJBYn2jVY9JIJ1yQH06eq/1Xd2BzLn7ET2Ka3hHGai1A/eV6mzyGs3SA/VF3PCZo8ypxWQyZobVcAWZHoXK4E1kIaxbzlJhXNNaJVnuucp7oTXupmcaSzXP6899DewvWlby4Vwf5VVYnnpNAKfEcrDkhhu0TxbmbwvKZB7p/WmHWY5KQXTR/4NSDqOnntABTObRFXt3gC4s9HT8VCXWkr/TC7aMfURbpg1lK51GyHizet9KVJaRNpcXrGxJnmUsPO/SxMj8j2Y/0pQfSGLDRZoE7+eKvCBZMkn/ryxb+F5sK+g2+qbkaQVludx7I+c/qlGGXcm1Ua+bokU6QIl6nsOO1F6w6QNGHtl0MIEbMI3VyRT
- xME3i+HD
- I2oxuqITPJcw+7gqi8aEZIHXEzjW5H4VYbBqtvIJiZs3sI2B4uTBGBOuqlQwH3xRHWQnfdbwJZJN/2Anw2aWd5a2AHB+wX7mJc1aUKgMKgXnKc6fHRjK1+DNolxAJMj9j04Kmfn1KNo8BL684L9ReS6lWsb0OwCF+TY5bRXXjf8arrdVZc6gbnvu4hDe9MTzOQkIbuS9x1fsXyy05aAyICpEKvNlPwDeqCFspkCxSdarPULZ8axJTCEvaiEwbsY7hazyHL916wiXG7zWWoCzVWbgleHMjCjAtt+xlmY1M5GJJO2UogI0epq+GvNzMzhYLbDH+zhpiHMD+EDDnZqHKBCb2DIOWdBeOKacYv0vJLg6Lnlctk4GUVtnrx1fbuF+BX5X7YuaFhw1u/MeWD5efzdhAtIaY+oe7ozMtqPGlcbIufcK4R/qO3ngEF1FZBSswCeusaGg02+hKyOxTBtRJ7gnSs9N0htBRIFMh0qPvz/FOGoCbDsGDq19RSBbnARcrXLCwTXHz3CKF3iZyyDHCB0/goYi4W/gSyLgrlQQVt19yVEgeNNRtMlzrja62onC/r+b441KqYo4WgT/CK5TL9TpR9wcPyJV6MPTFYIePjEuovm/JYz/w6a9UNzmuZ5oGDY+irYSSog5xcRgBLkukoQZG/1J5ZoDO+z/QTiGXZP17ziECo4uf+/ltZ0ZsaEssdwdAA6onloyhm4cQ6HRwTOo+rL5keobnvSZtty5zLQFGr0IWS/t2RWxq0f7OVUHp7Mvt3NWFk967dGH0Fy5r9y+11VEtMEwJkhqlnapfGN4Sis8VVDW//ZaDR/Wn/fIvKehC
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1798130775-877887
+X-HE-Meta: U2FsdGVkX1+xwG4dtaGYm2qt1HMI/T3NzFySsXHrgPQvj23w21mDaUGFPujrOy0ESB1wptFx6MLMxfqbNoFpEXVTHMGxom9HqpCP1SigyAYXO29F8qm0cd7gkOq5WJN8OPmC2Ec9ke6Nf+H1Ipr8kVHI59wgEm9rHVaGjHGRg6BhBpzw0btGmNhU8Lpe/IX041ePmvj4CKuTUPpk9TVNBxIfWtr+zw5d4ABhV01lQG5fW5OVXu9NkbQeexWFCTUq8mL8qnFwDyAhagW6H7b7PzvP5Sybnexa5gM/TH5f/Nej4NPTxVG2+SNX98viyyC4VIEu4h3p+0+6SbFCWd6mmM3+6+3baRoqyRvyiCYmhad5mQoJ52NCVdbdDtq7orqckCaUZeMSWOfnZK1WMRaYNr7TT17b8x/bOLmIqVxYd+XVUzAio1skKd6jCen4P4+OW4vElCQBMynFT1h3ISRqkpjXtUSsFnE87zD8MkedDGis4zNyqI2n/nvAI21huSHN73JiwwHjFW2BrGOb7PKW7zzEnXi1G5TxJ978mSQrZRwc9ehV0kk/wHkPmCHTCkUAbUs0k1ARfxzuLHAFJwJT0w4bfcg2layjPfRSCdmuUBMUolu9f3eonM2CCF2iQQihimJVbWelmFIz5JLcGUMt8GlEOQI5wY7+pFAKJWPo91lC91TuwWNQA7e5G1tsJqO7JscVKSegOxfXp5ritWvj+y8n5wAYevQeDBuY2H7BqMuQMmKtvt6ws+egCm2fCVAF7mMvGpfd40Ols8PL9mdfvHISO3SUFn1iVk9QZL+SUlkFtHFLie65QwmqtUhMSlGIaF6qokrdAM+ULpcrVwqWcbZO3gRGvEIqCPD1JDCGhhwgvBmPnt37k4LNEQ5fqs9rtjCZh46tXkgvKxPPa0aYrPE4ly0FjznAjun0uo09As90c2WtrTwrIJaUXIlICOGy9v94sE7aBeoxoZ6Oyw+
+ 8xFlAn2z
+ CLNg7Le4757P6Twast1Opiik8XrF4fqFUmXAMAYdYeeIL8WFRAO8T7wMRB/BYWFx2we3LiU63k3bfw/cDLRyZl0blOL+DjipodYEy4PbTd7YAbpaBuEi3mmfg7JqHGs4WMqnKBMb2KZuwGO71TwwSRstVN0CfmpR32flO2XA2VT+IZN40Y+PJehz4XDHoQwcVD+uXYu+PJi9/msZSx5/kVU4P15f4dBgzl8BSpUYxFvhbAqueBimXACNg20g0ppKyN2G1qsI0XFJUkygVRCalsFXmovaXds95JTHXECJDDyfySmuFZN/vbq8Uu7hAZGfqYRf0V8ql9cQfRGVGUm4lh9bOAY8JvYLk1QDTb0LdI/07DaSdQ3wKeZelzRCtMUqmwGSxn3SPcnW19ULDHOyxaracmkpkuPKwppFnO3GpV0LxdrD8ORtAefdwiIh8mVNl7JCaLKZgb7zsO1MPWfRkbIs01iCAcYHSM9yucnAPDRAgVpI2HcTzdTKQv34geYhpifd1HrNkWuONmoDJmsUiDpxL9NDW3Pl5xaZR4x2J+RL8faU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,63 +98,16 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dma-buf: missing cond_resched() in system_heap_allocate()
-  zeroing loop
+On Wed, Dec 23, 2026 at 07:19:54AM +0100, David Hildenbrand (Arm) wrote:
+>
+> Thanks, ignored:
+>
+> https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
+
+This'd go through the VMA tree now, so let me say... also ignored :P
+
+Happy holidays, relax, enjoy, and resend when the next cycle opens please!
+
 --
-
-commit 7ffbb3b4d8d1516ef224f8a3b9bb68ccca6e9bfe
-Author: Ying Xiao <eagleshaw@google.com>
-
-dma-buf: heaps: system: zero pages after set_memory_decrypted()
-
-This commit zeros each page in system_heap_set_page_decrypted() after
-set_memory_decrypted() succeeds so confidential computing guests do not
-leave ciphertext in newly shared buffers.
-
-> diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/=
-system_heap.c
-> index c8959eadc71d1..08881bf76e748 100644
-> --- a/drivers/dma-buf/heaps/system_heap.c
-> +++ b/drivers/dma-buf/heaps/system_heap.c
-> @@ -72,11 +72,19 @@ static int system_heap_set_page_decrypted(struct page=
- *page)
->  	int ret;
-> =20
->  	ret =3D set_memory_decrypted(addr, nr_pages);
-> -	if (ret)
-> +	if (ret) {
->  		pr_warn_ratelimited("dma-buf system heap: failed to decrypt page at %p=
-\n",
->  				    page_address(page));
-> +		return ret;
-> +	}
-> =20
-> -	return ret;
-> +	/*
-> +	 * Clearing the encryption bit does not clear DRAM, leaving ciphertext
-> +	 * from when the page was encrypted. Zero it now that it is decrypted.
-> +	 */
-> +	memset((void *)addr, 0, (size_t)nr_pages << PAGE_SHIFT);
-
-[Severity: Medium]
-Can this memset() cause scheduling latency spikes or soft lockups during
-large system_cc_shared allocations?
-
-dma_heap_ioctl_allocate() passes userspace-requested sizes directly to
-system_heap_allocate() without an upper limit, and system_heap_allocate()
-calls system_heap_set_page_decrypted() for every scatterlist entry in a
-for_each_sgtable_sg() loop without calling cond_resched().
-
-Under cooperative preemption (CONFIG_PREEMPT_NONE, or
-CONFIG_PREEMPT_VOLUNTARY on arm64 pKVM and s390 where set_memory_decrypted()
-never yields), decrypting and zeroing a multi-gigabyte buffer can trigger
-RCU stalls or soft lockups.
-
-Calling cond_resched() in the loop would avoid monopolizing the CPU.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223163412.2131=
-173-1-eagleshaw@google.com?part=3D1
+Cheers, Lorenzo
 
