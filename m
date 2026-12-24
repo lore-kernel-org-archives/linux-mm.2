@@ -1,84 +1,89 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B79E5606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 13:50:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0D87C606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 13:52:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyQYciy9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ecCPOhVf
 Received: by kanga.kvack.org (Postfix)
-	id BBB8C6B05B2; Thu, 24 Dec 2026 08:50:33 -0500 (EST)
+	id B4C856B05B3; Thu, 24 Dec 2026 08:52:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B6CF86B05B3; Thu, 24 Dec 2026 08:50:33 -0500 (EST)
+	id AFD636B05B4; Thu, 24 Dec 2026 08:52:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A5BB56B05B4; Thu, 24 Dec 2026 08:50:33 -0500 (EST)
+	id 9EAEA6B05B5; Thu, 24 Dec 2026 08:52:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 79EC36B05B2
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 08:50:33 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 0E0661C23B3
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 13:50:33 +0000 (UTC)
-X-FDA: 85579011546.21.C079F96
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 3756020006
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 13:50:31 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OyQYciy9;
-	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 6B5CF6B05B3
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 08:52:44 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id E8E56A8931
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 13:52:43 +0000 (UTC)
+X-FDA: 85579017006.17.43DBC61
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 353A51C000F
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 13:52:42 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ecCPOhVf;
+	spf=pass (imf20.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798120231;
-	b=QcflaPD6oqNLlhprGTk/X9PQLI/8VAXaAmKwGSyL6Ma4hEXLq+LPfaQ66iOb7RJENJzbM+
-	ZH9/yw437AIjrCsUhVjillLBZa9yg39SnMXe9REnfBxiAhOgYKeS6aJQIiBuCE8g4ssPbj
-	fpRSmA0o4UDTPD6ZrPEUcjrQPEWZNMI=
+	t=1798120362;
+	b=GdSDM7EudLjcGT/RBGRwlm4xcnH7juMqr1qYuIcvVm8UnM2E8m6YDBZr7cN40gzuHOQtHQ
+	EzUkGBl4tKuXfJClOxDBERFiqV1aIIdx/9LXeDXKR7S64mVgPsXuSnn+NE5yGeKlLuAvKT
+	pCBswkAAmZaFmcC+z4vAmEf15pIxopQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798120231;
+	s=arc-20220608; t=1798120362;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+XdCjpZgzQoHiE8eIt0pPMaYA+U+HLMHZfVTjmkpeNw=;
-	b=wgj5Qo3js9sUnpDDUGSwFMoGVroytKna+GKXqqd5Q+ZBqmQhWuTRiCJtQP/2m49PPVWAvx
-	aWvWs5hjelEJgwimJPauZzV327envO/ZFHUlfJajeKWTGHg/Pab4sLh9eZqWjjyaBPpAPw
-	8pK4CGlbLHP4f8aPMmcg4xZge7qouTo=
+	bh=5nfO5t2ApkSfyVF5pmK1opSlqMozpMoJ1VvA39OEuiY=;
+	b=d8p4f6lvNHw/DfAspAWTyq1qJtFfn/bHlud8Z4Uk1MUHJ3RtPUQiwZZaFz2nM1eKxN6CdL
+	JrHa3do9GKlmoWZKmG+mA+l/DVfNjbK9P9dDA4EyuQK4t6ntU3dYIRW8Vw9Oul6CQ/avQd
+	HcQJ3NgIgFMuzzh6jbu/UUN/inpmekk=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OyQYciy9;
-	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ecCPOhVf;
+	spf=pass (imf20.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5D38940A99;
-	Thu, 24 Dec 2026 13:50:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFB1B1F000D9;
-	Thu, 24 Dec 2026 13:50:26 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3D75160D13;
+	Thu, 24 Dec 2026 13:52:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51B3C1F000D9;
+	Thu, 24 Dec 2026 13:52:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798120230;
-	bh=+XdCjpZgzQoHiE8eIt0pPMaYA+U+HLMHZfVTjmkpeNw=;
+	s=k20260515; t=1798120360;
+	bh=5nfO5t2ApkSfyVF5pmK1opSlqMozpMoJ1VvA39OEuiY=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=OyQYciy9m4T0OnkE+NFvXnLcVVBFyPmYfK6Wmu4db9CHzbCha4BE25sbgxGvPFHeE
-	 b63zd/5KDaoyP1/IMbzM7Lf5Db1teaPClBXHeO8h2EFSrOIsSqALIWH/pfeutIWnXA
-	 n+HOQHoMx8hqQT9pmrdlzeYBHGwEWjv6YDppnH5C6MXhMulY0Tpj5M8CFkfm9jPNlq
-	 29cBqKIACU0D0ewsldRPeQ0ba/ogHPdZ0ax1Y4Buf7vJx4DleeQjukvu3VENlkoP0P
-	 /ZYhGhj5yQXtZpZa5iyxavJPkvL8cr31bAsPYzmRSotD8/ER/L3Mbdv+Vp1mmGskOJ
-	 9UGftxsgTwNpA==
-Message-ID: <5f078a53-9bb3-4695-a30f-be92ec03fe11@kernel.org>
-Date: Thu, 24 Dec 2026 14:50:23 +0100
+	b=ecCPOhVf0KVRfnnKYJGCg9VTr8kl1IwEDYMfzJ2J+3U3EyE1cqgWy3eHsZzcwMHlZ
+	 Gz3Dje6H0+miYkaTttKQbdtf1IcDSvhfk1THgap7RUP9Ja0gl8vF3HbdVGv+amWDBF
+	 Xc2HhzqjIUM2zIRT2/Dot9VCIBCunidiUFxyRiRVtoHvZfVcX5DGwvIkw/DKBV2Idt
+	 6HTob4dpejwXEI8I0Grlnbl8iVyHFILHUFIuW+EzA9whb4ygqK3lrtnF3qMAblhEHK
+	 RvoPbwxPioztpD2nTBJw6438YldCPSfTxrZdOpSG1i12Hxuo1J/Uk5+FR7SMNRe93L
+	 gRhBWdFKbBNpQ==
+Message-ID: <bd22ad5c-b49c-4673-949c-d1ed1d40146f@kernel.org>
+Date: Thu, 24 Dec 2026 14:52:30 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/migrate_device: skip migration when dst is compound
- and src is not
-To: Pavee <pavee.zheng@gmail.com>, Alexandru Elisei <alexandru.elisei@arm.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Alistair Popple <apopple@nvidia.com>, Balbir Singh <balbirs@nvidia.com>,
- Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>,
- Joshua Hahn <joshua.hahnjy@gmail.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
-References: <20261217-patch-fix-mm-migrate-device-compound-mismatch-v1-1-c1782910e1e7@gmail.com>
- <aykPgdxMDR4lCsHL@raptor>
- <CA+razEP3c3WyBoLzBSEWtCaX1WAkWmQ7YCnHkLVbSRhWZ4FOEw@mail.gmail.com>
+Subject: Re: [PATCH v4] mm/gup: check write access in memfd_pin_folios()
+To: Ding Feng <dingf3ng@gmail.com>, Andrew Morton
+ <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@nvidia.com>
+Cc: Yiming Qian <yimingqian591@gmail.com>,
+ Keenan Dong <keenanat2000@gmail.com>, John Hubbard <jhubbard@nvidia.com>,
+ Peter Xu <peterx@redhat.com>, "Liam R . Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, Kevin Tian <kevin.tian@intel.com>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, linux-mm@kvack.org,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ linux-kernel@vger.kernel.org
+References: <20261223153916.31285-1-dingf3ng@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -125,22 +130,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <CA+razEP3c3WyBoLzBSEWtCaX1WAkWmQ7YCnHkLVbSRhWZ4FOEw@mail.gmail.com>
+In-Reply-To: <20261223153916.31285-1-dingf3ng@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 3756020006
+X-Stat-Signature: duicbktbuorrk7bimqn9ddygnwhxpsau
 X-Rspam-User:
-X-Stat-Signature: wtuo66nd8ickm16efcoxuedxzhxrqiab
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 353A51C000F
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1798120231-301680
-X-HE-Meta: U2FsdGVkX19lKlm/+3FRn6TXIvDlZG/EFYDdrtt5DyEd8tl8/MM1XJtuWLDPUGDm6EDXLWw3D2bX1ypbTkJhLjHDKd2HcCodVakXidSig9b9V/oWx+qcbgR0aB1wD30UihlbDrMp0RHLZMyuYn9oTiuNnaP7NNDLqyLLgpIWXSVGjZ9h5hdbGu8PZwDqEgvY9k70FouNLOpkE+/gFzHdb+kXrtOft9R+t2jBZtN5Jbsv8LZj/vNEyaAt8gGVyh3/Whlee4v54Fx68OdFp5VvGZ4CvVdTl8qofA50/I9PbTLbjdgVbPtWppCThftcdCbzQw2gjKQB99FmuOegIstIMOep/2qUStcgheB8ioTlY8ucbGYnldiygeVAdWpGo525cKsUQmMxd4nkJaqGdemn6lJMXcnJDMJs0DP+ZIuBuYhQOIq0Gf6JlR0YJZ6NXItXgoi3n6XgMhWX3fZhjYn3QOKkuyNwPTik+bH6g161W3T+iOZEzGJlTiqQw9BbCA3vNkB6p5i3Ll51LoFwwPh6UhPyHXds9m8WZjkEKMe/6IAAGeAAahTwbzvmaxrzabNWFRfCc1Wnr951olO1OfIJv6yt+zCcJzFeZ9ZroFn7SO4Gf78KMuQzTMl7PqkzQDrgeDSjBvpzn8R2L4PT7505B5tgRngntOr1UEhXVNbbcoQtcVJZSM6cWSIvTWQIMjrgwS0ZEe81MPc7qR3tTVrok075F/sthrCMN06SG+Wc11xz6LkGIgKWwHKM4FOgHhqXMHQ85gVFsNkOigQoMZpJq03RiGvBLCDbtsObAYfBgu2d3ZrQeo4PlWXHlbS4VKuw0qLKwbEZSywCaG8NEyi3ll348yxlOwCbUs7zMX42uZywFlmMWXDI9D3o1v/5WBg0Tw/KQRJ1t99j9MgVYgV+USSxkeM2h8izSZ0W3bEST4kO0mD/+OroLqO0tGDvGX3r3XcW1QUmveUhiuGGZ+L
- 8mk6Kxcv
- PTm1imr7/uLipNzqbT6wef6ee7ckRi27XlWd6uKhgsHun9jHCV/npCsDnQmw4d5flDsgMMPZacSHWt6N1y4QFwHGf4bHuOKn6ySWGFDvLN6t07pitrGmXgR+X1uZXLE+JFJZYq77pXpBuxdkStysl9O6CsV9nNpEPFKtmbi9WTe3fZXq63k1wWdVedP48Bg50ImMCxOc3HO0PhShixF7Dm1VzD+Zk/RmLalR2Tl3jOfslGFdhgEYsxxXGwb/V6ZgXHr7W4mscdaSYZ/r5VeF1HP0EaRQkE17Yj3+29uloEoLgjq8NCambGWcQ8tll35Xwa7glhHPP/D0ZXUvenH9QfhVJgTmsJlOYi13lUXDixbELZ1ENQPm2q15OPIDw81DgboQ3I1bkwAToLdb0A23Q9olv7l/4vWuACh9BrwFoFdHIKKk4YkJ4/0mMAeKxnZg/xpus6eYZcMp5CNSXZeBQrsXE6U1+AH+/V14tQHYw3Mo0fXuePOlLBZ2Cc7x/Filxy5IXRQnr2EdiX6ZS08EjyCHIGAkEX1sI0NwGbUvEG1r1XGY9QHWxWydO2IEnvZo0OkjEIFSK9lqrOY/7elGZzb79Ahj9IKSBhCbV8VJPyAXk/v7kqVpBxExWligpDmkylBCgxkVj4nxuNYPtbJHYJPps4YneRdLTjldksZ8e9qhSz4dpYT7um413NytZ9K74ODkJyaPGgtdZZSO2ZjjbeUE7bXEtWpUfl3n+M9Roh4iGSqI=
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798120362-632248
+X-HE-Meta: U2FsdGVkX199JwMsMtt/txU4p0+qsiVnTuvyuLx5xQpwEGRA9PEr+1X897RulM4HOlQ+OmDaifZfvSJlKfusbJRlEAw6wCabXFxKUOW4OKjWS+REobGQzGowiMP0lJ9IYk/uufaaKIOd5IV28ZBSIBgkc6TcQIJ0wrEg2yPII59dXhEcGN1mfNFHfraAEmuGiHTPXb+p3/8gyPKnRHr7FAviEtS9WKhwCbcwy+zWepF7zyc3gV71+YR2LCt0vNEUNGdVPyEdZZC7CYkbcvS/HvMPWni17SSnpvzvzG8FJyc/aU48awioHrf7RZET822rUk44wiCgOeKIRUzRB09R+pJtXBvLvwLzNkalioiUGRW7RMLjtMrHdv6pjWv/gTM+hQLMW608WEqQKLdJHnsF/OzVhRgh9Z8xIEjAvYqv6GBfAWtM3Nk8ukXKTIsm9VT6BvuHKbZebjPS/0oUZSYkmGDLiLzMWUU3ejpt8eAVze/cPxsudsy4W/J1Su0uVbLlfbZiy0WaCYNUHgfypEXc2WwtryAVRBt87bqqOGDFy64QN3yfg05hxjhi6BjkXkPf3dfKydLYSlwhcTdyXEgN/2gaYyiA5OV+Xd1E9PqvNkRmzJQR4iUQu8g/cDI96+6zEZOkAwI5Jowx3+EJbs7sdzZ3WUyBvozDg1ScWQDI5yJvLk9xZULyy0iMdwIuvH1Swi4Jc+2rV0YTTyRQiuxHoPvUghdlIV4hD9n3oIIITWChf1+Cf4gNWsd4LZhOrXH7mMhYFwiVIeGff0Ft0w7G2vJLljHwy8InXJeF7fmAZEAKTPPw2s6e6Wv89FbnSfjMzjETibAHOsevzuya626hlYkGHH28gcB1fbaVFzXRYqhkGd1zrqIOLTsoFAb90H8LS657hbuTHgtARvQrT4qRYR17scgZYxveCGaF9wNKHUBehN0GuhvLynyqhrqH2TLvTxLAKDQxYb+8Iwq3qvj
+ 5xIPZ5BZ
+ N8375xdKPYnLy7mI6a5Oqa+KQwb+//Rl+7VJy4lvI5uwmXZFnvDG2V+UAvQlJutzgyBikQ3LwmTY9CJhxc2cX72Wok8kPrzGqzoj/ISui6Jy9lohGPiwH3QXJxxEgd0WUqPfodYr1VPuNlZB6RQ1phOa0J2ZqKiaTLUn8d2GzmTBizNWSF/Ew7rRkqpCOpzmFlazmKKFRatXPSSmtKMm/ri3SqXId2mxCHSEjvEdimDgwXrHfFfFHFp33GreUtqYI9y5Hjmbeq6yJzWTBt1RDiD7qIm4o+8URdlXzdRfQte4gOmsUHXXHzU6aaJJpKXBlXLWJ6ALiztL1ULu8IqiFKn/U7+u5mfb9t1dYaAZaOn1sWhgaN7/llryYeGkHZ/+wr5X/ijRqq8FU+D2PQ6ogA5JSUpw+r743gcx3vfcgV3aU3iwwdsqg1v7NLQyLKIXzz3ex+2r0Bq5UpuNcE5PMHVU4BCly3pn4ackrGdKlCAeC82+P75P+r4TtwE7D5c2tjoA54qFjhOvc2Z02Z25xsAl4Kor814ObWW6bt2R/FbypCwzqs99Ay4rpJ5P/T5ho9SS+Bkkcq8JVXpp23WmANm/+YQtLD49qB93l9023UsdOs2yBCS+oFM5VVRf86tbpeRdf93Pfa+b43/jXBlzK4FWZNhIbAxDeb5W3LTYoT3ldR1efuptrgq65arCKexje2JOIldp1Lkpxroyv5AQH2KfKBdqPtUHGZS1I
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,119 +153,58 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/24/26 03:29, Pavee wrote:
-> Hi Alex,
+On 12/23/26 16:39, Ding Feng wrote:
+> memfd_pin_folios() pins the folios of a shmem or hugetlbfs file without
+> checking that its caller may write to them. udmabuf and a writable
+> IOMMU_IOAS_MAP_FILE both let the pinned folios be written, yet neither
+> checks that the file is open for writing, and iommufd ignores the write
+> seals.
 > 
-> Thanks for taking a look!
+> Pin for writing unless the caller passes MEMFD_PIN_READONLY, and apply
+> the checks of a new shared mapping: EACCES if the file is not open for
+> reading, and for a writable pin also EACCES if it is not open for
+> writing or is append-only, and EPERM if it is sealed against writing.
+> For a writable pin, i_mmap_writable stays raised for the duration of
+> the call, so F_SEAL_WRITE cannot be added before the folios are pinned.
+> After that, memfd_add_seals() sees the pins.
 > 
-> On Mon, Dec 21, 2026 at 11:37:37AM +0000, Alexandru Elisei wrote:
->> I think we should skip nr = folio_nr_pages(newfolio) instead though, and
->> mark all the source pfns up to i+nr as not migrated. Can't put my finger on
->> exactly what will blow up, but it feels wrong to migrate __to__ the tail
->> pages of a compound page, but skip the head page.
+> A caller that leaves the flag out gets the write checks, so forgetting
+> it cannot skip them. udmabuf exports a dma-buf that its importers may
+> write, and passes no flag. iommufd passes MEMFD_PIN_READONLY for a
+> mapping without IOMMU_IOAS_MAP_WRITEABLE, so QEMU can still map a
+> read-only memory backend, which it does with IOMMU_IOAS_MAP_FILE for
+> every shared, fd-backed RAM block.
 > 
-> Good point, but I think we're fine here: for a compound dst only the
-> head entry is populated, so the tail entries are 0. They hit the
-> !newpage check at the top of the loop, which clears MIGRATE_PFN_MIGRATE,
-> and nothing gets migrated to the tail pages.
+> memfd_luo_preserve_folios() does not use memfd_pin_folios(). It takes
+> its own references to hand the contents to the next kernel and never
+> writes through them.
 > 
-> If a driver did fill in the tails, __migrate_device_finalize() would
-> blow up anyway, since it would unlock and put the same folio for each
-> entry.
+> Yiming Qian and Keenan Dong reported the iommufd case and sent a fix
+> there, where Jason Gunthorpe asked for the check to live in
+> memfd_pin_folios(). David Hildenbrand and Christian König asked for
+> every pin to count as a write.
 > 
-> So I'd lean towards keeping the one-liner, but happy to send a v2 if
-> you'd still prefer clearing the whole range explicitly :)
+> The udmabuf case was found with the AI coding assistant Claude, which
+> was also used to write the patch and this text.
 > 
-> Thanks,
-> Pavee
-> 
-> On Mon, Dec 21, 2026 at 7:37 PM Alexandru Elisei
-> <alexandru.elisei@arm.com> wrote:
->>
->> Hi,
->>
->> On Thu, Dec 17, 2026 at 10:32:28PM +0800, Pavee Zheng via B4 Relay wrote:
->>> From: Pavee Zheng <pavee.zheng@gmail.com>
->>>
->>> When __migrate_device_pages() sees a destination entry with
->>> MIGRATE_PFN_COMPOUND set and a source entry without it, it clears
->>> MIGRATE_PFN_MIGRATE to abort migration of that entry, but does not
->>> jump to the next label.
->>>
->>> Execution therefore falls through to folio_migrate_mapping() and
->>> folio_migrate_flags() with an order-0 source folio and a compound
->>> destination folio. With CONFIG_MEMCG and CONFIG_DEBUG_VM enabled,
->>> mem_cgroup_migrate() triggers
->>> VM_BUG_ON_FOLIO(folio_nr_pages(old) != folio_nr_pages(new), new).
->>
->> That looks to be the case to me.
->>
->>> Otherwise, folio_migrate_mapping() copies the anonymous mapping to the
->>> compound destination without accounting MTHP_STAT_NR_ANON and
->>> mem_cgroup_migrate() moves the single-page charge onto the compound
->>> destination while clearing the source folio's memcg_data. Because
->>> MIGRATE_PFN_MIGRATE was cleared, __migrate_device_finalize() then frees
->>> the destination folio (uncharging a full compound folio and decrementing
->>> MTHP_STAT_NR_ANON) and restores the source folio with its memcg_data
->>> cleared.
->>>
->>> This mismatch can be reached in nouveau_dmem_migrate_to_ram(), which
->>> caches order = folio_order(sfolio) before calling migrate_vma_setup().
->>> If a concurrent partial madvise(MADV_DONTNEED) splits the device-private
->>> PMD after do_huge_pmd_device_private() drops the PMD lock,
->>> migrate_vma_setup() splits the source folio and populates an order-0
->>> src entry without MIGRATE_PFN_COMPOUND, while
->>> nouveau_dmem_migrate_to_ram() still allocates a compound destination
->>> folio and sets MIGRATE_PFN_COMPOUND on dst[0].
->>>
->>> Jump to next after clearing MIGRATE_PFN_MIGRATE so the mismatched entry
->>> is skipped (with nr already 1) and __migrate_device_finalize() cleanly
->>> unlocks and puts the untouched destination folio while restoring the
->>> source folio.
->>>
->>> Fixes: a30b48bf1b24 ("mm/migrate_device: implement THP migration of zone device pages")
->>> Cc: stable@vger.kernel.org
->>> Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
->>> ---
->>> This analysis and patch draft were prepared with the assistance of an AI
->>> coding assistant.
->>>
->>> Compile-tested on arm64 (Debian GCC 12.2.0, defconfig with
->>> CONFIG_ZONE_DEVICE=y, CONFIG_DEVICE_PRIVATE=y,
->>> CONFIG_TRANSPARENT_HUGEPAGE=y, CONFIG_MEMCG=y, and CONFIG_DEBUG_VM=y)
->>> via "make W=1 mm/migrate_device.o" (0 errors, 0 warnings), and checked
->>> with scripts/checkpatch.pl --strict. A full kernel build and
->>> runtime/GPU/HMM testing were not performed.
->>> ---
->>>  mm/migrate_device.c | 1 +
->>>  1 file changed, 1 insertion(+)
->>>
->>> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
->>> index b4660eeb975a..8b6396b666ec 100644
->>> --- a/mm/migrate_device.c
->>> +++ b/mm/migrate_device.c
->>> @@ -1223,6 +1223,7 @@ static void __migrate_device_pages(unsigned long *src_pfns,
->>>                               (dst_pfns[i] & MIGRATE_PFN_COMPOUND) &&
->>>                               !(src_pfns[i] & MIGRATE_PFN_COMPOUND)) {
->>>                               src_pfns[i] &= ~MIGRATE_PFN_MIGRATE;
->>> +                             goto next;
->>
->> This is definitely a logic error, because a source pfn without
->> MIGRATE_PFN_MIGRATE communicates to the caller that the pfn wasn't
->> migrated, yet the code migrates the mapping and the folio flags to the
->> destination.
->>
->> I think we should skip nr = folio_nr_pages(newfolio) instead though, and
->> mark all the source pfns up to i+nr as not migrated. Can't put my finger on
->> exactly what will blow up, but it feels wrong to migrate __to__ the tail
->> pages of a compound page, but skip the head page.
->>
->> Any thoughts here?
+> Fixes: fbb0de795078 ("Add udmabuf misc device")
+> Fixes: f4986a72d6e4 ("iommufd: Add IOMMU_IOAS_MAP_FILE")
+> Reported-by: Yiming Qian <yimingqian591@gmail.com>
+> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
+> Reported-by: Keenan Dong <keenanat2000@gmail.com>
+> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
+> Suggested-by: Jason Gunthorpe <jgg@nvidia.com>
+> Suggested-by: David Hildenbrand <david@kernel.org>
+> Suggested-by: Christian König <christian.koenig@amd.com>
+> Acked-by: Christian König <christian.koenig@amd.com>
+> Cc: stable@vger.kernel.org # 6.11.x
+> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+> ---
+> Resent with the lists on Cc; the first copy reached only the To:
+> recipients.
 
-Note that we are in the holiday season, and non-urgent patches will be ignored
-[1]. Please follow up in the new year.
-
-[1] https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
+I'll look at this after the holidays season, as I am sure it can wait a bit
+longer and is not super urgent :)
 
 -- 
 Cheers,
