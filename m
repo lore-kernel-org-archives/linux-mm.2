@@ -1,89 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EEE85606A68E
-	for <linux-mm@archiver.kernel.org>; Fri, 25 Dec 2026 02:27:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E927E606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 25 Dec 2026 02:45:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Jn5Xcfav
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NaQ5UydV
 Received: by kanga.kvack.org (Postfix)
-	id 03B096B05B0; Thu, 24 Dec 2026 21:27:00 -0500 (EST)
+	id C9A536B00EF; Thu, 24 Dec 2026 21:45:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F2CE46B05B2; Thu, 24 Dec 2026 21:26:59 -0500 (EST)
+	id C74066B05B0; Thu, 24 Dec 2026 21:45:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E43356B05B3; Thu, 24 Dec 2026 21:26:59 -0500 (EST)
+	id B88656B05B2; Thu, 24 Dec 2026 21:45:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C4D566B05B0
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 21:26:59 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 8FD636B00EF
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 21:45:53 -0500 (EST)
 Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 2233540C6D
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 02:26:59 +0000 (UTC)
-X-FDA: 85580917758.27.DEC1EDE
-Received: from out-30.mta0.migadu.com (out-30.mta0.migadu.com [91.218.175.30])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 0C2AB180006
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 02:26:56 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=Jn5Xcfav;
-	spf=pass (imf24.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.30 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id D87471606E2
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 02:45:52 +0000 (UTC)
+X-FDA: 85580965344.27.C6F4565
+Received: from out-117.mta0.migadu.com (out-117.mta0.migadu.com [91.218.175.117])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 9274B1C0006
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 02:45:50 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=NaQ5UydV;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf18.hostedemail.com: domain of hui.zhu@linux.dev designates 91.218.175.117 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798165617;
-	b=IKi2b/MTylSjnDJGDH0CL98uTRrzYDS2652LKOkK3KhRcHOMlu3bjUq2LypR/Be/e9zUcN
-	OU47ZHlyhlT7tYMJtYw/Z1UGcXve4N6Nn1k9QmOMLPRuqwC94EJHLc2Bn6h6gBYxzjb9DF
-	H34eCK1M0rYEq8NCpq8M9AceB6qtfZI=
+	t=1798166751;
+	b=Ja9uIsEo3cR4lMKGIey4T/vOaPZ7bTRSMg2h5WxkSfX311rj0g4GwhYBNJD8GtvmTQCpOR
+	JTid3Z3gqokDk0Xw8Vm9C3e6hHAsv2K9QdgqOQfFByS9istm/3m1lsL3/oMrAoyfF+UtLf
+	2lNDCu74E/Zih59xiLR3u5i5xTT+jVQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798165617;
+	s=arc-20220608; t=1798166751;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xn0n4BZbehI+YERr43kp1REN0PsICt5RnkxnjdiB8r0=;
-	b=HOqwtjzmoui8sTNa4/eX9cHjLxPRP0dn0nXgCjGfPaivvsgSI0vjx0mYuJ4HnwG95vBQRJ
-	qxOW62Q8ibz2GKTSZ3HS8U5qlDP2W+FreKnuFHdJYV0nsSY1T9pnuWLmXE6KKaxizlDSor
-	HkEzAB6QLltHCjH8GVa6JjvyZV6As/E=
+	bh=WSzSYStktIO9Q6DVzNON6nGRV2jZ6Y+OvJjomukSsTE=;
+	b=14p+i4ba/s6SCWhfG9cem9/e1Of+sCw5a4W37j9xivL/ieEbVsoRka+3z16uDPFskW2SHf
+	euED8eztr95rZapqm/7+x1EXSjpITik7wVDolnexvaHqe1BPk6/hNtGwmCudGu3nWSDvut
+	g57lU7ETn3Aw1Qz22jRjFam/NYAvTwg=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=Jn5Xcfav;
-	spf=pass (imf24.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.30 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	imf18.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=NaQ5UydV;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf18.hostedemail.com: domain of hui.zhu@linux.dev designates 91.218.175.117 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=E0LsBnmKwPH5Jy3PGKPlAabNhWEom4eS/2sPs8vvLq0=;
+DKIM-Signature: a=rsa-sha256; bh=+M+MAZqjOPGfBokzlcqUbd3/zUbsYqneCVEBWtYBy5U=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798165615; v=1; x=1798770415;
- b=Jn5XcfavdXGOSDBjsGeMjg9/Og0Y7/czE9W8n2MFNe15wOSdUjpNgLIA9hMNJ9M59PhmRxXK
- lBamHwPpfK1ZePX2Pzicw7jyXBpIp34iGZ/sDdZA5zc0FmfOgwSfsl2E0cjh89kUrhWVs3vl4cO
- 4VYQ2g5yr06fo1Jog1nIChbg=
+ t=1798166749; v=1; x=1798771549;
+ b=NaQ5UydV2Bcmjiv09Qmao/EcIDtkfsXfLQ44sJeazMVv9T0uhAJ1QfXfUfatDbIxQHKz64le
+ fn7ENPnAaiJMLmlzctK/0ZN5k3OFYYdljZEf5gKi/UWNyTzJrQsTbFY53yq5jKwKsL2ak/bHGOP
+ h3LpGs18xsYw3OMnc5xtKMWc=
 X-Envelope-To: linux-mm@kvack.org
-Received: by mta11.migadu.com with ESMTPS id 6de97f0624a1d8cd;
-	Fri, 25 Dec 2026 02:26:55 +0000
-X-Mizu-Trace-ID: 6de97f0624a1d8cd
+Received: by smtp.migadu.com with ESMTPS id 7253cce4cd82f54d;
+	Fri, 25 Dec 2026 02:45:48 +0000
+X-Mizu-Trace-ID: 7253cce4cd82f54d
 X-Migadu-Flow: FLOW_OUT
-Date: Fri, 25 Dec 2026 10:26:46 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org
-Cc: rppt@kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	kexec@lists.infradead.org, pratyush@kernel.org
-Subject: Re: [PATCH] MAINTAINERS: remove Andrew Morton from KDUMP and KEXEC
-Message-ID: <ay3UZn6kCuMpu5o8@fedora>
-References: <20261222195745.1699770-1-tatashin@kernel.org>
+Message-ID: <792eae1f-5b67-457b-83a0-21f1a8a6ae80@linux.dev>
+Date: Fri, 25 Dec 2026 10:45:42 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222195745.1699770-1-tatashin@kernel.org>
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 0C2AB180006
-X-Rspam-User:
-X-Stat-Signature: o7spjwi1jh8gdyp634y74n58oftbpft3
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+User-Agent: Betterbird (macOS/Intel)
+Subject: Re: [PATCH] mm: vmscan: hardcode MIN_LRU_BATCH in evict_folio_lists()
+To: Barry Song <baohua@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>, Baoquan He
+ <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Koichiro Den <koichiro.den@canonical.com>, Yuanchu Xie <yuanchu@google.com>,
+ linux-mm@kvack.org, Hui Zhu <zhuhui@kylinos.cn>
+References: <20261224082902.65005-1-hui.zhu@linux.dev>
+ <CAGsJ_4yfg2pZUPOgrjdfJ2euJAd=5wqFvJZ=vXcY2b92CvvSfQ@mail.gmail.com>
+ <CAGsJ_4xCiMg52nw46GabVrjxBsTUP4T92VqEveKWnfvR=YH_EA@mail.gmail.com>
+Content-Language: en-US
+From: Hui Zhu <hui.zhu@linux.dev>
+In-Reply-To: <CAGsJ_4xCiMg52nw46GabVrjxBsTUP4T92VqEveKWnfvR=YH_EA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: q3ss7zd9okp3x4no7uy8us6ukq7b4qf1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798165616-135533
-X-HE-Meta: U2FsdGVkX184GkjpM4MpTS4zvbHKaBVJavuQiXaCqlB9QYpEvmw4T2Kjryy5wTeOhiuTqVMLoLNOck6eW8ZUyEl9hGY3fN34/Ot7yvOAYXGwxkgMCf5x4jIg9n5FF/Wt7YDsfRinaKNhwiO0lwN0s5xe0YRimK3GWg2w2Bz92zadvAT3RlFZ0TkplPW0GkT0X1sJZv+PZVYf1X/S2V9tY9KT6mZWGT2xvsyq2mhZwGRoGdKRRP98gq2mBERG66cNvGYt7v6nuFxVQ1/L4z0HlQodRMZFy1W7z+9ZRoIDKG3xiwkJem2+wKWzU23qpz+xeUMNfrc3AfZc4CTfy7n3KETn1pjHd6eNR3rMrT3qzBuVugyUFcht/YwlbFEe8p/pwAGFeNoi90Q1CAs1kyZ33BujfiNhZJKZLm4CpdJmqtXtFS0jJ/3QjtKs80NEsIfHXtO1IbL28IOBqz+eBSCOPg97R1kDYNoOssTKfgbZMEHMxznjpXCqHPaemG0KaHHZAop3MpW/0VVl0E6FRT5LF2YmlqyWeWEpdWDLC49qPju0gjCiG34OyH4bqeEJ5yyn0P8T2QnQw91cb4fi/lVEtvzjvoZYzmgJNJJi5j74hYXRSu0XdRs/bEodBiyIt8czQ/Vrs2TPT0TKpn6ZtNCEnL8ychOGo83nE64eViDWWT59KEcceSqP7NXVt0njTu6yRyTodvpDMq4wz83VAOra3GIXy93HySxXAV/EtTn8U312+pZ1T2I8j/ot3d3lI5DMMFtMSog8+fKrrTXQ6EC/E/EtTC6vdzi2GEAMISHHv41f+D9TpZDJpz6f9SohOZh/v1Xw7+LXbrwqyJY3TJz+g/ajM6GVK/KJWGoOQejVV62sgUDF9kkplNkOpP2YXHeBDTYL6MK3hQstCkLwWgxOX4kul4lYDaijdd//7jjbfUmXrBJILHDn0rai2uOw0d/fQVU+2mNLu7mcHRYO3cq
- PNSEljsd
- jCXibFL1DnLgTjUOOBmGO6x/jby0LQZxXL1MWyP68RqnoNLq5I5B6fVC9xz9z+DBLc4Fom5wYtTERhS+EnGUyjjM66dgE96AoOMazVIF96z37GjvNTG214katugpxcvciotpoHZs2+lakviTk5EdF7bwWFMV42D4p6fKvf/ADuK8NGLi3JT0fJxESSKyiCyDiXs3DJXH1d6RH/t69QCC2Q7K1eDMV80QFrY/rwemNethfSM2Be5p157rIiXK9K5JpObhwC4OwLZqUJohoxZO1BNVqGZdok0V/vps1yNRFAKpSfMknT5RQRl1npjSYW64EAMfx94TPoqlpOmYSO+CSOntTh7nGkuurQSXRKanzbAWhlUgklbX8h1stBmZLBAwIyvs3ah1IeogDVoxXX0gI2o/AKMLxiftc09uZH7t9DqZpptVD1FLhh17vXxHC7CafIJx1ERjwcutTNfG9PqOm3RwN7Gr9zA6/IxKN6Jh4PWctmVsefA5m2zyaMszTaiUay9k6
+X-Rspam-User:
+X-Rspamd-Queue-Id: 9274B1C0006
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1798166750-490205
+X-HE-Meta: U2FsdGVkX19yWnDO6aZkrQ6L9433Gd+mHAtTGnunJPHL0Qc3aNJ5KbhqBW3Fks3nPPiIFViV0JlWZVPFgMioMHheLLxdBhtRtv76vefWuB91TgrYaLLi9K/bGF/ly3k+SY275x0lXJVTtS8soSuv91umSG8T+Jf0E1d0Xk7cl1EJiptPVfrBJ6ZLVdmLzIsDS70zF/w0dpSvh6nI5DQgdFhL2arzuxUnChQ38erUIhYyjxmmb2olwKaDCT1W6Drh+I6QcMRNYMEEuMZXp79GpoNFD+uIvOArxVNd6ksUYwFN5meXncfp1++eED1oQb7bVJK+GJpn/YHXquIShkYwhUS+PipxWa4jmnTv/lvBrkHO63iROToy0W6BSFIktwHrTl/Slg21SeFlwNFC1r7Q90Yk0XBfTu2QVzCah6xK8ssm5ptvPW62rSPbSByC6YK2hbi/y33eAtqVmCk4OVlJ9+2ceAUdwpYcwid4fKfI7S35tEyCevkLEaf2pLQC2rd63uzSfmCoqANrhnvZinx1UsuHRF1Ax4PXDg7nx4cWRwozakd1s87Ib1rGtNgaLL/xGsNC2O17V5Oy5QXrIMyXR5rsv35lwQP2/AM1VR7JXWCxY4NMIHdWMScAoUuinquSGG/zBLKz5GiS5wyUBNAji7HghNi8pJo4CegW4yT/yyOt5bs9AbH3SJdgvm6hLWqTAy0ptZo+whyA6MEvCTO6u+OsfEO6nkitP+KrtvXamUe9xwcl/FNL+6LwSd93gqS1zg23CjcmYyHvAhA7poI/ytZyBmdNcRTTNB+krvWDPckqoWp/4NISa2EreMzDPWY9FL1l3BgYdoJP/tTETCfu/HKBe797J98sgAcWO6AyQy8O0wqgl3xLeSAdlBP7HacJsRkim9+jz+7JpU0lHdaorGRTdwmkRqzvE5O44aPBbWb78NILgGBeDikQr4F5cQ0QAByp7cagDTG99aDE43J
+ gsstPItc
+ M2dhEEZd4pw7vY9mvtYvfW/a4s09QTHr1xEuE7CksDPGxLoJlZoJ5H9AR86s2/3MiS6E6tIcS0lFIRk0w4e0y6Z9hD5iweObNn/SNACzuCfqFJ4OgWl0+mu8l7ahZttmQ+vDA9plGTmjSfcTr13zcp4ms49gJfKSVdz8JzGYIZcGmbw6QPprOeAzevj/K3pioOKfeEqFd/HQ44a7PWFRBE4QSVpbq5e0Tx93LeXpG+QZSfbQXmmYCec9aZPj4s2bwatZ6Zimjig5jgvLN7W3Szs4uozxeIrbajnpTDmzntBDg3Ur1iJL0VOnXFiwLKT2b4e+FH09Kvyo96N2ZEoHXHRF7EXY8U8Iwj09VJFxict8GrnpKuxB0fMahJzamHsMYXdT0r/UD8R1epzjswz/CCmCD1fm8KO8bw4+5wixZ5dIBrnl4aQ3V5OWJl2c1IZCurPpd0VXUi+DHyHZuNJ7wDqGPxfoW+nceKeNlDE9M4NFREYpWoCDvvtkg//LU218uieS3na+HrbGLSr5FmviLtJlj4g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -92,48 +102,75 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/22/26 at 02:57pm, Pasha Tatashin wrote:
-> Kexec and kdump changes have been going through the dedicated liveupdate
-> tree (git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git)
-> for several cycles now.
-> 
-> Remove Andrew Morton from the KDUMP and KEXEC MAINTAINERS entries to
-> conclude the handover. Thanks to Andrew for maintaining kexec and kdump
-> and helping with the transition.
+Hi Barry,
 
-Thanks a lot for helping maintain kexec/kdump all these years, Andrew.
-I have learned a lot from you, thanks again.
+2026/12/24 18:38, Barry Song:
+> On Thu, Dec 24, 2026 at 4:52 PM Barry Song <baohua@kernel.org> wrote:
+> [...]
+>> So I'm fine with the current implementation, but can we change
+>> the title to something like:
+>>
+>> mm/mglru: fix over-reclaim in the debugfs eviction path
+>>
+>> Also, over-reclaim mainly occurs with large folios. It would be
+>> worth highlighting this in the changelog, as you did in v1.
+> Sorry, looking at scan_folios() again, I'm not sure reducing the
+> scan batch size actually addresses over-reclaim.
+>
+> Regardless of whether we pass MAX_LRU_BATCH or MIN_LRU_BATCH,
+> the number of isolated pages in scan_folios() is already limited
+> by:
+>
+> if (!--remaining || max(isolated, skipped_zone) >= MIN_LRU_BATCH)
+>        break;
+>
+>
+> We can still exceed the isolation budget by isolating a large
+> folio in either case, but I think that's acceptable. We can't
+> strictly limit the number of isolated pages based on nr_to_reclaim,
+> as shrink_folio_list() doesn't guarantee that all isolated folios
+> will be reclaimed.
+>
+> What we can do is isolate pages in small batches, such as
+> MIN_LRU_BATCH, attempt to reclaim them, and check our progress
+> against nr_to_reclaim after shrink_folio_list(). There is no
+> guarantee that we will reclaim exactly nr_to_reclaim pages.
+>
+> Reducing the scan batch size mainly limits the amount of scanning
+> under the LRU lock, rather than changing the upper bound on the
+> number of pages isolated by scan_folios().
+>
+> So perhaps a more accurate title would be:
+>
+> mm/mglru: reduce the scan batch size in the debugfs eviction path
+>
+> or
+>
+> mm/mglru: unify scan batch sizes across eviction paths
+>
+> I think we should also remove the discussion of over-reclaim from
+> the changelog. The Fixes tag doesn't seem necessary either.
+>
+> Thanks,
+> Barry
 
-Acked-by: Baoquan He <baoquan.he@linux.dev>
+Thanks for the careful re-examination. You're right — scan_folios()
+already caps isolation at MIN_LRU_BATCH internally, so reducing the
+batch size doesn't change the over-reclaim upper bound. The actual
+benefit is limiting the scanning phase under lruvec_lock_irq() when
+most folios end up in sort_folio(), which with MAX_LRU_BATCH could
+keep interrupts disabled for up to 4096 iterations instead of 64.
 
-> 
-> Acked-by: Andrew Morton <akpm@linux-foundation.org>
-> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-> ---
->  MAINTAINERS | 2 --
->  1 file changed, 2 deletions(-)
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index bbd8d7748bd7..bec10df2bb02 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -14423,7 +14423,6 @@ F:	lib/Kconfig.kcsan
->  F:	scripts/Makefile.kcsan
->  
->  KDUMP
-> -M:	Andrew Morton <akpm@linux-foundation.org>
->  M:	Baoquan He <baoquan.he@linux.dev>
->  M:	Mike Rapoport <rppt@kernel.org>
->  M:	Pasha Tatashin <tatashin@kernel.org>
-> @@ -14772,7 +14771,6 @@ F:	include/linux/kernfs.h
->  F:	tools/testing/selftests/filesystems/kernfs_test.c
->  
->  KEXEC
-> -M:	Andrew Morton <akpm@linux-foundation.org>
->  M:	Baoquan He <baoquan.he@linux.dev>
->  M:	Mike Rapoport <rppt@kernel.org>
->  M:	Pasha Tatashin <tatashin@kernel.org>
-> -- 
-> 2.98.0.rc2.307.g244b56dba8-goog
-> 
+That said, this is a minor latency improvement for a rarely-used
+debugfs interface, not a critical fix. Removing the now-redundant
+max_batch parameter from evict_folio_lists() is a small cleanup
+benefit on top.
+
+I'll send a v4 with the title changed to "mm/mglru: unify scan batch
+sizes across eviction paths", drop the over-reclaim discussion and
+the Fixes tag as you suggested.
+
+Best,
+Hui
+
 
