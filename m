@@ -1,128 +1,120 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 64130606A326
-	for <linux-mm@archiver.kernel.org>; Fri, 25 Dec 2026 19:08:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CF192606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 25 Dec 2026 19:58:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=gXx9+pZ4
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YALKicZc
 Received: by kanga.kvack.org (Postfix)
-	id AC5386B05B3; Fri, 25 Dec 2026 14:08:23 -0500 (EST)
+	id C682B6B00EF; Fri, 25 Dec 2026 14:58:10 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A9CE36B05B4; Fri, 25 Dec 2026 14:08:23 -0500 (EST)
+	id C18A16B05B0; Fri, 25 Dec 2026 14:58:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 98B6B6B05B5; Fri, 25 Dec 2026 14:08:23 -0500 (EST)
+	id AE0966B05B2; Fri, 25 Dec 2026 14:58:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 0F70E6B05B3
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 14:08:22 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id A8FCAA01B6
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 19:08:21 +0000 (UTC)
-X-FDA: 85583441202.09.B36C9C8
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	by imf28.hostedemail.com (Postfix) with ESMTP id BDFD9C001C
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 19:08:19 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=gXx9+pZ4;
-	spf=pass (imf28.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.50 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 882F56B00EF
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 14:58:10 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 96F9E140192
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 19:58:07 +0000 (UTC)
+X-FDA: 85583566614.24.21C09EA
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	by imf05.hostedemail.com (Postfix) with ESMTP id DF7DC10000D
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 19:58:05 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=YALKicZc;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf05.hostedemail.com: domain of vikingtc4@gmail.com designates 209.85.216.42 as permitted sender) smtp.mailfrom=vikingtc4@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798225699;
-	b=6CjH9DQy3zLeq75gOyiUvz3lBsZVarGCPPd1+XHqvswQhNcoChg24m/0D17/tN/AHBcPJ3
-	jb5PL90GMPYIFfJBG83CjXXP2WrgJMarrlW8S9c/QpYklj7bvLu45VFYxnxbhZGZaWIm0D
-	UIZgLX1YYRNdzqRq35xisGC7VSpnZlM=
+	t=1798228686;
+	b=YreP5iTfztwtzo3wNisahIZu1A9h6DyqKnLSdhRclrIkUI6M//47NaBwKXhZjN13KhaECa
+	0mBFuiNyLoeo7TJ+bhXRVIG5OKrW93Ta70dnaAx+C/FYELN1Xc7Q//Xg5K8KcK9RpyWRU2
+	CIvUH+jq0b6gix/+t4zAhibX5FLbp44=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798225699;
+	s=arc-20220608; t=1798228686;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=OifBIpSnI18b6xHCVc92+CZeDK7sQbsxS6mVQWjVxxk=;
-	b=CepzIQw06OdVlx4kRQr1sfMCpSI4Ff5+nOVoN5ap3ZARfGjBIk297cSw0r8gEuQ7LfMx9F
-	6kudAQIvWJLZTwdWveGP0PGLGldu1HR27vGLq+w7Lp2H62M1T9utenvXojmEqimIuQrZXJ
-	LmbOl5/WZLRr1NLOOyAb8/AtJoTMKxQ=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=1RHmXfeseM1kwDEXySmv/+NcE/YZ0kPergw2RXcstMc=;
+	b=TAIrUqno1RY1qMEuYA0+NTNsr54eTXPLhCJTNGId54OOhhQndm8veJRjoA31Xs++FAWktK
+	oCmDLGaJMPFy/mg13VTpvh6k0zbO3FT3YR5QjARas45GPLTB2SZg7WW4jPNAhM6KpPVuPG
+	D0sPGCrkuN0cKIXbw5znYrvhplK2s4M=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=gXx9+pZ4;
-	spf=pass (imf28.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.50 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdd1aca78bso22992455e9.3
-        for <linux-mm@kvack.org>; Fri, 25 Dec 2026 11:08:19 -0800 (PST)
+	imf05.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=YALKicZc;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf05.hostedemail.com: domain of vikingtc4@gmail.com designates 209.85.216.42 as permitted sender) smtp.mailfrom=vikingtc4@gmail.com
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3bb815fec7bso1630193a91.2
+        for <linux-mm@kvack.org>; Fri, 25 Dec 2026 11:58:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1798225698; x=1798830498; darn=kvack.org;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=OifBIpSnI18b6xHCVc92+CZeDK7sQbsxS6mVQWjVxxk=;
-        b=gXx9+pZ41tekcGEiKx2kg7suQHGshhpe/qvvvWmvWc4r+KaB9bETdP0/H7knruYgE8
-         hzAgzJ4ZUMZGlYk2LBmml90W0iz2n0wDkGkL/mvTmbsUT167hI2EWv33g3FAykt7ASaC
-         V2D64YVbkqhi85P3D/Q/F5Z30TjqAiqTpVVrY=
+        d=gmail.com; s=20260707; t=1798228685; x=1798833485; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1RHmXfeseM1kwDEXySmv/+NcE/YZ0kPergw2RXcstMc=;
+        b=YALKicZc9XiWriMWMX9ikCnsSZ1Iq6nROwO5wlm2JAbiaM1pX4fuNOcu1bZf0yMasv
+         BR5JYZQXyvavLaiy5MtaokkKLCMVDm5ypZGyKJZ94Tda0rhM+0t969fNJg8FgiMgAjcP
+         rDDd8+KroC5Pu8FScusMP3Oq0eVOymqnBXInmRpNDxNwbUPzjc7Oo16U2EvbsTokaj5X
+         URu3yPasEZ3I1qvcERmWCmO06ret8vrgF0oaA0636Bt3WPLwZSEYF0I0FcMrhXDALaNT
+         BgicvjBXiGiFp2lGO/16l3A3Ge1qngdGaxCQFxPz88R9X3fwkzIGBkSVaqs5HWchL04E
+         vclA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798225698; x=1798830498;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OifBIpSnI18b6xHCVc92+CZeDK7sQbsxS6mVQWjVxxk=;
-        b=bfSKEqJDobv5F6x64ZB+StBAoTykjQ01XKZQ/nP4pIz5n5G8Cvi/rksie1OjEXQH9Z
-         zY8tGLaoeSzX/2DoEp2Hxyh/xV6B4ezVtTQBvuugr/upN4FYwySgDSPqru7eTn4WFbjv
-         WRQH3RZBXiJ58Rfv6R1bryeTSAOcBzVJAeZCh4TBbKeBkxC/TWH35J57LoNwL6MeXqW4
-         Wj0G1bywP4SffKvKfSiEH0Sfo+1tr9sqFrT9ZCEpOxZ/SF+f1W3llgue/wEIUFHT+qbJ
-         Wm6e6wE5VbZW5wf8STKwmqfH9FSRW3hFCKWeKA9vRuM6iqO4fiRxqv1G4bJ15A7Ynx0y
-         blQQ==
-X-Forwarded-Encrypted: i=1; AL+hErF/sl5v56c0yfbS18T5pw6RoogkqYfQR0rSAFbNQ7g+BJ1om45AQgWX7S63AwM6abTaw8LBfZn6gA==@kvack.org
-X-Gm-Message-State: AB4q+uHvzaTpCl6dwshW35bChs3SDzvuE1y+H8m6LtzYDbVTT9+yXwGF
-	nHzTJ+g7P1d5Vp6rcNncdCo60OCiMzd7D1lcucc4SRX0ag+cJcGOajkiHh+fNcYTRWo=
-X-Gm-Gg: AZFdTZc4t+s+Q/4zf30QX6jFbLsxu+3VUk00Kzr/B8fCEZNsb884I7jxPQrSqRB0URk
-	gb/WNd67tliC71FWTauX7AOYD2FB5lo42eMi0tJUNLsjTp+IkYRV2qiMEpuuwmsGJjeOq4qtVQ1
-	DnE3s9XrJE1F50d2wcGnK/q1KXCq+2vxJoYG6bt3YsYsRetgW1X0zSPFkC0xwq62Vlu07UrojiU
-	PNnN8SXbZJUN5TC+wWD8c+L5QZqKnHV6YQq949GtAKrlArTXDNrKofoIPNr9BsbUDlGvg3PZGNp
-	OItKyKsaH/GeDDtCcnlop/mXJMuD+S9Kw+09rkHeWeyBiZNMvPuqOfBVKqi2A+Tf/yYgq0c64sZ
-	FUzVi8Rjr6CQyKZDMy0U1XPkZAmWUL7fIQyCWMh9yYt7NALVMiVIJT2iiS3VVHZi5HZGGkfIT8a
-	pRnCOiyJmiZHGQXYcCKVbKqrc0hBQP6uaFmSX3nMFBYaqNzpa3Y/B7FKp4TmwE7QGqG8+vNaGOA
-	ja6KZ47TBfcBym3bZ4LfqqAiysGz9LIYO4Z0qoburfWu4fLSe2Xdbv0fGwZytRYhYwT0KMTDBRX
-	+p4Jj9XI0OEQqVPTZ1Yr9GrMCu2N7I9wsxd+f6Zbps4WNKfaTEio0vsW/2XTbVeWFMUUn1/z8oR
-	eFWbS+dcGIOvgozqpbvNLrGo9Ip7x+gb7U8YviKHxkmRqWDOuR4s5V40rHGb7dkypnPvutHrR9+
-	G8d9Iy+UlC1CV+f4zFN1QfeFkq5GKezTy7CEAk1S2vxXwmpaymZBhPzolNpTt967fNH93vdfz7f
-	nniDUMS
-X-Received: by 2002:a05:600c:3e0b:b0:4bd:ca55:7194 with SMTP id 5b1f17b1804b1-4bdcf8e81ecmr209899195e9.33.1798225698619;
-        Fri, 25 Dec 2026 11:08:18 -0800 (PST)
-Received: from chrisdown.name ([2600:1900:0:4a00::])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a372csm19653121f8f.16.2026.12.25.11.08.16
+        d=1e100.net; s=20260707; t=1798228685; x=1798833485;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1RHmXfeseM1kwDEXySmv/+NcE/YZ0kPergw2RXcstMc=;
+        b=sjMp9TPGx4H5XIOTFX61yT08gMFWWmJidSBXGqKreIRdNSG2yRQgW2UHMYNDYrLbYC
+         XS6hzukE1PuyGgOvuVD4N80NnKIjeI8UNjKND0g8xyjgBVuXs8kCW23NcXxF7/Y6Gpy1
+         ecvu+HFszkbev4xExA1qZ3INQKQzsBho+KbShnzSSQH6NcwerOsLBFJkN5N2yd6U/RH6
+         KncaInZdihLEAnJcQ2LucmULEQ4X3epDoMXGrlsU/rAGuO7UGCXjbx9CpvMeFxuxLFbk
+         P4Ec39xpGycfnitWs047ToXofL1sDxsZeHKAu9PqcV5LLSEn3y00OFo2IOo2NfUb7xsq
+         EJkw==
+X-Gm-Message-State: AB4q+uGBSCqKqNCMTPt2y02RON1QbrBaP7c/wVS6ODkKddTW0bbmu9V1
+	OU9uO4HbhX5j3jSN9SrHa5IYzEWnFqPFDmA791I7xx7C4DtolD2xnlAO
+X-Gm-Gg: AZFdTZe64G1wVDDQ9hwmgG6JoUFrPT6Tjdf5G2cMURT5LxS6hunmiZP/QF57SatOloA
+	VcOWrETKLsrTbMOH0kFzzEgyn5LcggfitrqgHpVTYuITsb4ersSF8vLrmj1Ipkz21/lSHbqgwwV
+	S4oISBHOnuYs9xB369vyCgBBCUwdvivOiq96xf75XELio0OlhKsVztyJYs+gnskgwaGuGvNufl5
+	VRjTFOgLHEW3haEZcrY1PY5T1yo6Rc1OJkDOYMuwjKfPQn/EQskAaPzgseXd5ksDSY1B1UqkpZa
+	wX1iMJ4NTutahLxhQ1Ecrdk94goJl4OArX0zYQSflY+zFRUn4ATyRCFkZQSeXkBFHnv65TLxrr+
+	PFoWRKC3xUnZcuxpSQJW6qBxkWxyST1HSlo1CCqv7yc3Qd+KKpv3EWPi8GYiWEj2vaGlcCBU4De
+	7VaYe4KKaOYrRzXLOKve+qMpA9a54C3l5bi4uRPnZmQPAYz7w3RiuarT5Kszo9UkROfmxMcMgnp
+	k8MrHZLc6Do/HbFGnclO1WFUaX2dYz7bvqqPmMWBDItK+x/sgTHauWeZzhvdp9LQgprD8uZ6ekl
+	4xiEO5r+Rv7SUQ7bP8MlB/coxRXOfdkH4pUTS8wuXpyP1XHLpO6nOLvYMgyeskHgo1Y=
+X-Received: by 2002:a17:90a:da90:b0:3bc:5228:73cd with SMTP id 98e67ed59e1d1-3bc52287454mr375305a91.41.1798228684542;
+        Fri, 25 Dec 2026 11:58:04 -0800 (PST)
+Received: from MSI.localdomain ([123.19.162.56])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c4ed87bsm21305087a91.2.2026.12.25.11.58.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 11:08:17 -0800 (PST)
-Date: Fri, 25 Dec 2026 19:08:15 +0000
-From: Chris Down <chris@chrisdown.name>
-To: Pasha Tatashin <tatashin@kernel.org>
-Cc: akpm@linux-foundation.org, arnd@arndb.de, bp@alien8.de,
-	dave.hansen@linux.intel.com, david@kernel.org, mingo@redhat.com,
-	pratyush@kernel.org, rppt@kernel.org, tglx@kernel.org,
-	x86@kernel.org, baoquan.he@linux.dev, catalin.marinas@arm.com,
-	graf@amazon.com, hpa@zytor.com, liam@infradead.org,
-	linux-arch@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org, liveupdate@lists.linux.dev, mhocko@suse.com,
-	msalter@redhat.com, nivedita@alum.mit.edu, vbabka@kernel.org
-Subject: Re: [PATCH v1 3/7] x86/boot: skip huge page arguments without a value
-Message-ID: <ay6_H5DMDhe04pJ5@chrisdown.name>
-References: <20261224202839.438231-1-tatashin@kernel.org>
- <20261224202839.438231-4-tatashin@kernel.org>
+        Fri, 25 Dec 2026 11:58:04 -0800 (PST)
+From: Nhat-Trieu Huynh-Pham <vikingtc4@gmail.com>
+To: Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Nick Terrell <terrelln@fb.com>,
+	David Sterba <dsterba@suse.com>
+Cc: linux-mm@kvack.org,
+	linux-block@vger.kernel.org
+Subject: [PATCH] zram: update max used pages during recompression
+Date: Sat, 26 Dec 2026 02:57:21 +0700
+Message-ID: <20261225195722.458980-1-vikingtc4@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261224202839.438231-4-tatashin@kernel.org>
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: BDFD9C001C
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: DF7DC10000D
+X-Stat-Signature: mpah8xzy4c7mt13zg1x5sshq4gqdnxzu
 X-Rspam-User:
-X-Stat-Signature: jfnpfag1k4i3p819ry38nxyfhea8zmak
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798225699-748056
-X-HE-Meta: U2FsdGVkX1+9NYZAdQmz3BYtzrr+StnRql6rZjNWlvLvpKRWGu/R98EP6DwCzZAm7SX19Ng1fU9FwRe+EEg0IG61SmTHNUmX/LXyWZduNJ55KlxAEg4i9xeSvu6F3lBN3BSpkZQNrjzy2xyiaUwp9UVyim/weECy4Fy947gW45+W4Qc8wH+o70XdkZMVGmYFJjNl134FlnE8YuOyO6Q794OflWrGuOhmLojYJFawE2uSnDH8VbAsL/MKEQuh89nGZs4WkLxjHwsb85rAZEMV6sEKaGM0Qs2KNQw9C6FOB5sVkfKgwyz1+XVtSAfK6Yq6Pr+zwfi1K8pmVcIG4G5Vk6PRDqvqSWga4wFBLsCMg8gjkc/s/ienT8h7MSyNNyLs0ea+NMp+dbAQF6UYhJVtNoFlH3mhmD6gFWfdyMT9DGt7XoSJcv1dGvzBNeQxMYbeMoLl3+0eoCKbf8wZE5qANklOsHz17xgvzsgpsye6sE4YUSpaz88sG6fDJrGvoXpghxVyzuBPHSEC7Nxwh+GsZ4a8Ruu7aijuEtQplZIWVBLs4nYzIXdZrLbjjXyTBmCyRCQ63VkNilxsQfr73TB0ZXTti3TZ500/q60/pOQz8HAfZNNRt2k+iUMrKhzP+7NXFH/9WhezpzBsvXJbIt6M7+JseDarPGRvkK081pAF8UnCR/9g0wYpyR1WS+bjyX0Fir45diMIYxpuiB9S/CWY7+gb4WNa81ep2jENTySj6AreYEeQkKkd0Kn4k2PX5y7cqTavPoJE7vUIZp3AkHCmcrBQPh9nRIlpbpZdL9Jnzl49s1+dsLdvZ0LwR9UGPol/kNB9Yta2PDk0BbjVEF+curyyCzuf4ZBlo1g/4mG7LYHDvReTFetG7OpQ0723unlszy13wpRvkbvbQodKJgSfLp+n2zJ9KX8j47keNgy2JsAWmKsMiPrPEGLqHkx487fFeGWN9Nv4BNgetzgd4Ap
- q36E/+hn
- nsZ/y9DdLT5BKn0p25PhKhArCSwKtrccD5dS8R0/frETqqm4+VFQYIqtrSInbgE5AYR4UT+4JzRbHsjebVoYJH7kAbBLa7fP4NCbv9R2EdHn/OYAh56RsrG5n44XJDjfqeBVYpoL6R41SwFZHtpWVl1v72Ki15Cp+A61GE7RRqhqtix8FWB8HXX0haAzr9NbgOalk0XSFPsWJrPKqijVRkzPa9RnNeoeckoV39xafvJHGxeqkh7cWK5wzHoZSDxizvl/bhvmci/8DU7VEJ1ncW3X2xE48dK6y8+i2HX2Bpvh7S8TIxTZD2jJV1wigi1mYF1eLy+SRRjKrzHNMNq8h6xXjgY8rOLentSBCBA8rMGoAxYfaHpVTcWXxzafTIstyi9vWWS9XwaKaeDB8RttkRkeDVUmJFluwerKYL+kx2KMqQyS0yYFUSYb7los5Y3/BA0iNexyp3yBYiTeavJO9Gygx8L/MbWD+zWiIAWjK3Xzs76msXZwXC4z+IpFAPbj3yNT9Hpfdi/firZ2EDEE7jFcwquSvmJRswTBie6aafEcDSZNmZbZ8qOlr15ps9m3TAgXYQy5CaqigzZ78itp23CJTN1Hs0sLkw8XASsKbvfM+HRLoVHC/leMVVTFGrKD6wQi5iDShsBHIBxi1ykENQ6pUOUnLQ5sDN/qNfr4fCb0sFAAPxg5prBp8ltOX0xanCgGa
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1798228685-6949
+X-HE-Meta: U2FsdGVkX1/Y2sBbuM9fkqRVx1pNUeSm6roMFWJK40OVU5xfMz7f/+tW2INfByCWcTWd4mgpNCxzq1ApY9U8yRdMAxJvSXvklggkAPUmN0+kfiS9edCYD99WafLKtcqLR9294cVYTL2VwZg+rVCxLz6FKykBv41JQjOoH0ACSAZcHrHiefNtqrIdHHmVZNzoFHkgrMa8Gm6nGL2rdlCuyylKdQdWR1dyn3UqUFZlb89taeGWOICmkWFZK8zPM9xR5eA+6pF/vi2+MenTQRQILVOeF5tHAPB8D2JSHXI2UbPrcwFtFj+1DqnoXwaQaPhfL7M20ggQil20ifKgsUpa4Qpt5wMpT2l2P7VKZU668j29ZwJKbTqMLaE0pvWXC6imd/S29lPSC6/0i8PFD8jCw8IKIMzpSBppzBYnoyDtyt6fVmG2eNB/AjkGHfi41kVhpskfb3VJTA9K/wg+zE9ZcUUxLZqz3/onb3/sxDQtrjxeSU/XncUSmv+gbmRPezQJ2P2Y6j8CJpGGtzrugbbqsDAgH+W7p0sJHarKY262sKdovBruyTB35X3C+almtwRPU/hHu6xfp01ZTWJsZDsUUVdZBfmpuYB0OKZSmwEbKIcKJ9u63pX+xZ3AU4Xr+m0pEPLJz4J+5j/dHn3DsEXXDNwtjlxdfhgMqlztKnYrHEPQFURsVugzrYoaU8SVNx3350sFYYcGA3Dz49P6LDuwf+Uorz9eFCQVrVxgc/WvwQ7EeEMR2yXg7cyFjSxPlUixQA8R/t3YZOTShmKLHVEJTp2aPVn9wN+p5tsLu6wxcrU6u+v0ic/MI5UM7OdOq3gi8Xd/TI2ga/83rGWJZrWc64oRaH6gS2q2sHbJjpVmdgmIubAuEJ8V4x4ZVDr/fRlaQzZfccR2Db8vZ/uhTn9A/Bx0T0ZI7dCawn9zQOccPJ1Yyn9O1k6szw6Y5rJS0jMRIvrZSMsN0ZauOMpyKOk
+ 953JUdjt
+ T4xCmx5coFvxBsSrLObC1BgGYUxAjT2EWtiuig31DOgQG5TMwtBS140KE4ssZfwNY1hI3m9QCM0oZHa2TSUv+LJDUoejJ2DDmttRtrJ1/qiI6GiNUIqJtZ69XAHmuiscKdDNrBaM/dYrXjlOc9kwWYmtxGFaEaGMCunCDSGH2soCCA2i1Gf6AxYUy/YGDvsu3kWRzfpBBvAgjQ2Ypo/y97IVgG3Tv6Yn38XvauGveoR3jBpCwysDt2uBmpar9LgSzuxE26mSryQRD4Na0I+Vfe+SNP4hlORo6/JEPvMGbJDVSmS5bDrJNiz/uZwLxXGqUmkmIohKXh9RrW6WvIJEtyuV+o9H2c6kdhIH707YQpPsklXb7Vd9MvdI78KlF5Q91UkXj2raonBKQGYpNdpfSw5pZgmSVD1sj2KudskQ6aFMSt843+oaAcpNztdO/UBFpq12AKke5T283UW78s3pFXkdpp7ApFD7h3AGRcUq+tZwc0+tOX3Uz4UqLXvlAQJFyn9hZaAIvMMrCM6+8q7BN2DLMyB2VX0a0sFMIvOkFMaIDPPFK4W2JdlIVk4GizEwkPua25lHU3o9DC7BnZlYJ9ABzKfnxq2ZccXdS/WoPy8pbQ78l3/S6RYybQ2u2cHPAZs4R
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -131,23 +123,65 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Pasha,
+recompress_slot() allocates and stores a new zsmalloc object before
+slot_free() releases the old one, so the zsmalloc pool can temporarily
+hold more pages than before.  Unlike the write paths, recompression
+does not call update_used_max(), leaving mm_stat's mem_used_max below
+the actual peak and, when old and new objects are packed in different
+size-class zspages, below the post-recompression mem_used_total.
 
-Pasha Tatashin writes:
->-		} else if (IS_ENABLED(CONFIG_X86_64) && strstr(param, "hugepages")) {
->+		} else if (IS_ENABLED(CONFIG_X86_64) && val && strstr(param, "hugepages")) {
-> 			parse_gb_huge_pages(param, val);
-> 		} else if (!strcmp(param, "mem")) {
-> 			char *p = val;
+Call update_used_max() after zs_store() succeeds and before slot_free()
+releases the old object.
 
-"mem" has the same problem just below since we then call strcmp(p,
-"nopentium") with p as NULL.
+Steps to reproduce
+==================
 
-Please could you skip that one too?
+On virtme-ng with a 4-vCPU, 4-GB VM:
 
-With that fixed:
+(*) Configure zram0 and write 20 compressible pages:
+    # cd /sys/block/zram0
+    # echo 1 > reset
+    # echo lz4 > comp_algorithm
+    # echo "algo=zstd priority=1" > recomp_algorithm
+    # echo 16M > disksize
+    # head -c 81920 /dev/urandom | base64 -w0 | head -c 81920 > /tmp/in
+    # dd if=/tmp/in of=/dev/zram0 bs=4096 count=20 conv=fsync status=none
 
-Reviewed-by: Chris Down <chris@chrisdown.name>
+(*) Reset mem_used_max and trigger recompression:
+    # echo 0 > mem_used_max
+    # echo "priority=1 max_pages=1" > recompress
+    # awk '{print "mem_used_total="$3, "mem_used_max="$5}' mm_stat
 
-Chris
+Result
+======
+
+Expected: mem_used_max >= mem_used_total (110592 >= 106496).
+Baseline: mem_used_max <  mem_used_total (81920 < 106496).
+
+| Metric         | Baseline | Patched |
+|----------------|---------:|--------:|
+| mem_used_total |   106496 |  106496 |
+| mem_used_max   |    81920 |  110592 |
+
+Fixes: 84b33bf78889 ("zram: introduce recompress sysfs knob")
+Signed-off-by: Nhat-Trieu Huynh-Pham <vikingtc4@gmail.com>
+---
+ drivers/block/zram/zram_drv.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
+index 0d585f01e7c2..69a143e8ff6a 100644
+--- a/drivers/block/zram/zram_drv.c
++++ b/drivers/block/zram/zram_drv.c
+@@ -2582,6 +2582,7 @@ static int recompress_slot(struct zram *zram, unsigned long index,
+ 	if (ret)
+ 		return ret;
+ 
++	update_used_max(zram);
+ 	slot_free(zram, index);
+ 	zs_rebind_handle(zram->mem_pool, &zram->table[index].handle,
+ 			 &zram->recomp_handle);
+-- 
+2.53.0
+
 
