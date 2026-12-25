@@ -1,99 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E927E606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 25 Dec 2026 02:45:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 22E92606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 25 Dec 2026 06:32:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NaQ5UydV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzF7deNg
 Received: by kanga.kvack.org (Postfix)
-	id C9A536B00EF; Thu, 24 Dec 2026 21:45:53 -0500 (EST)
+	id 094346B00EF; Fri, 25 Dec 2026 01:32:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C74066B05B0; Thu, 24 Dec 2026 21:45:53 -0500 (EST)
+	id 045346B05B0; Fri, 25 Dec 2026 01:32:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B88656B05B2; Thu, 24 Dec 2026 21:45:53 -0500 (EST)
+	id E75FF6B05B2; Fri, 25 Dec 2026 01:32:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 8FD636B00EF
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 21:45:53 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id D87471606E2
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 02:45:52 +0000 (UTC)
-X-FDA: 85580965344.27.C6F4565
-Received: from out-117.mta0.migadu.com (out-117.mta0.migadu.com [91.218.175.117])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 9274B1C0006
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 02:45:50 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=NaQ5UydV;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf18.hostedemail.com: domain of hui.zhu@linux.dev designates 91.218.175.117 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id C11D76B00EF
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 01:32:12 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 335C11605FD
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 06:32:12 +0000 (UTC)
+X-FDA: 85581535704.08.DFE98D0
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 7BA0C40003
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 06:32:10 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MzF7deNg;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798166751;
-	b=Ja9uIsEo3cR4lMKGIey4T/vOaPZ7bTRSMg2h5WxkSfX311rj0g4GwhYBNJD8GtvmTQCpOR
-	JTid3Z3gqokDk0Xw8Vm9C3e6hHAsv2K9QdgqOQfFByS9istm/3m1lsL3/oMrAoyfF+UtLf
-	2lNDCu74E/Zih59xiLR3u5i5xTT+jVQ=
+	t=1798180330;
+	b=jP1vFP2wBKsT9ukFmXIk7zQqJvCsYKb2Cr2dJiwSzSum9X2w/coq/BFwtIgmvSfff/nV+c
+	xcUuLnV0gtEdNxM2bkeDz60pa//ges6AWis843Hy+GCYJGvpaC21uUw/eazq6XEZUCxY1r
+	lvckDHgG1Y6ucJ5bXFMl3A3fV9UapAs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798166751;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798180330;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=WSzSYStktIO9Q6DVzNON6nGRV2jZ6Y+OvJjomukSsTE=;
-	b=14p+i4ba/s6SCWhfG9cem9/e1Of+sCw5a4W37j9xivL/ieEbVsoRka+3z16uDPFskW2SHf
-	euED8eztr95rZapqm/7+x1EXSjpITik7wVDolnexvaHqe1BPk6/hNtGwmCudGu3nWSDvut
-	g57lU7ETn3Aw1Qz22jRjFam/NYAvTwg=
+	bh=++WLc/CaSHI9vbiVedp3GB9hKGGkXnZ9DirFAJ7cLZg=;
+	b=3PvCUhQO4wWSmfXOVBDDPpM9ndcOKTFQdjXoPDnMWOc/yBdFNBUwm2hBpTZ0OI0ByLPhNX
+	kGLhvF+5SyzbyWJEVspKvpRSi6k+6mOSUy2QhOvAk6yc9AmmqQcz38zokOXUT5jJUrpHru
+	vtVyet/gutgbEFBFSLjQqG1ZoaxD22I=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=NaQ5UydV;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf18.hostedemail.com: domain of hui.zhu@linux.dev designates 91.218.175.117 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=+M+MAZqjOPGfBokzlcqUbd3/zUbsYqneCVEBWtYBy5U=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798166749; v=1; x=1798771549;
- b=NaQ5UydV2Bcmjiv09Qmao/EcIDtkfsXfLQ44sJeazMVv9T0uhAJ1QfXfUfatDbIxQHKz64le
- fn7ENPnAaiJMLmlzctK/0ZN5k3OFYYdljZEf5gKi/UWNyTzJrQsTbFY53yq5jKwKsL2ak/bHGOP
- h3LpGs18xsYw3OMnc5xtKMWc=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 7253cce4cd82f54d;
-	Fri, 25 Dec 2026 02:45:48 +0000
-X-Mizu-Trace-ID: 7253cce4cd82f54d
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <792eae1f-5b67-457b-83a0-21f1a8a6ae80@linux.dev>
-Date: Fri, 25 Dec 2026 10:45:42 +0800
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MzF7deNg;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id CFC40600F0;
+	Fri, 25 Dec 2026 06:32:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D8571F000D9;
+	Fri, 25 Dec 2026 06:32:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798180329;
+	bh=++WLc/CaSHI9vbiVedp3GB9hKGGkXnZ9DirFAJ7cLZg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MzF7deNgYIDGlIQXSjqXmeK+0ZCwaJdYYc1xvA+ovSdLBZgKRA4zVqm+eHTY1KQ+O
+	 vbHNkzyo3SkzjcDb23fDUt4k80USz2NfyKm44Pc1aZKpq4re4qFKVlbfmqbnZBxbvI
+	 Pnsp31sYADiV7vTp+/jft574F31XIy36bv9R0seF3cUPWiaNwX3/jteaqmYJj/ZRLy
+	 WqKHFQhpvMe+bdmXU+AhkK2+1siti0M4woHehQVggKGRKuEmNkJIn66udqkwa5tzfX
+	 xrDdUXwB1AJpTlZkyrh/G6q0ifANBKoeWqPJ5+ip1Jw+8PcFTHmDJ39bLxh9BLuAS4
+	 yREcSn32Ii5yw==
+Message-ID: <sashiko-outbox-287951@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mm/mglru: update vma->vm_mm's memcg Bloom filter in
+ lru_gen_look_around
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Vernon Yang" <vernon2gm@gmail.com>, akpm@linux-foundation.org, kasong@tencent.com, baohua@kernel.org
+Cc: hannes@cmpxchg.org, mhocko@kernel.org, qi.zheng@linux.dev, shakeel.butt@linux.dev, axelrasmussen@google.com, baoquan.he@linux.dev, yuzhao@google.com, heftig@archlinux.org, steven@liquorix.net, suleiman@google.com, oleksandr@natalenko.name, linux-mm@kvack.org, "Vernon
+ Yang" <yanglincheng@kylinos.cn>
+In-Reply-To: <20261224063133.2723749-1-vernon2gm@gmail.com>
+References: <20261224063133.2723749-1-vernon2gm@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Betterbird (macOS/Intel)
-Subject: Re: [PATCH] mm: vmscan: hardcode MIN_LRU_BATCH in evict_folio_lists()
-To: Barry Song <baohua@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>, Baoquan He
- <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- Koichiro Den <koichiro.den@canonical.com>, Yuanchu Xie <yuanchu@google.com>,
- linux-mm@kvack.org, Hui Zhu <zhuhui@kylinos.cn>
-References: <20261224082902.65005-1-hui.zhu@linux.dev>
- <CAGsJ_4yfg2pZUPOgrjdfJ2euJAd=5wqFvJZ=vXcY2b92CvvSfQ@mail.gmail.com>
- <CAGsJ_4xCiMg52nw46GabVrjxBsTUP4T92VqEveKWnfvR=YH_EA@mail.gmail.com>
-Content-Language: en-US
-From: Hui Zhu <hui.zhu@linux.dev>
-In-Reply-To: <CAGsJ_4xCiMg52nw46GabVrjxBsTUP4T92VqEveKWnfvR=YH_EA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: q3ss7zd9okp3x4no7uy8us6ukq7b4qf1
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+Date: Fri, 25 Dec 2026 06:32:07 +0000
+X-Stat-Signature: o91ktmts1xhkafswtcxf7y4o7zqm9sr1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9274B1C0006
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1798166750-490205
-X-HE-Meta: U2FsdGVkX19yWnDO6aZkrQ6L9433Gd+mHAtTGnunJPHL0Qc3aNJ5KbhqBW3Fks3nPPiIFViV0JlWZVPFgMioMHheLLxdBhtRtv76vefWuB91TgrYaLLi9K/bGF/ly3k+SY275x0lXJVTtS8soSuv91umSG8T+Jf0E1d0Xk7cl1EJiptPVfrBJ6ZLVdmLzIsDS70zF/w0dpSvh6nI5DQgdFhL2arzuxUnChQ38erUIhYyjxmmb2olwKaDCT1W6Drh+I6QcMRNYMEEuMZXp79GpoNFD+uIvOArxVNd6ksUYwFN5meXncfp1++eED1oQb7bVJK+GJpn/YHXquIShkYwhUS+PipxWa4jmnTv/lvBrkHO63iROToy0W6BSFIktwHrTl/Slg21SeFlwNFC1r7Q90Yk0XBfTu2QVzCah6xK8ssm5ptvPW62rSPbSByC6YK2hbi/y33eAtqVmCk4OVlJ9+2ceAUdwpYcwid4fKfI7S35tEyCevkLEaf2pLQC2rd63uzSfmCoqANrhnvZinx1UsuHRF1Ax4PXDg7nx4cWRwozakd1s87Ib1rGtNgaLL/xGsNC2O17V5Oy5QXrIMyXR5rsv35lwQP2/AM1VR7JXWCxY4NMIHdWMScAoUuinquSGG/zBLKz5GiS5wyUBNAji7HghNi8pJo4CegW4yT/yyOt5bs9AbH3SJdgvm6hLWqTAy0ptZo+whyA6MEvCTO6u+OsfEO6nkitP+KrtvXamUe9xwcl/FNL+6LwSd93gqS1zg23CjcmYyHvAhA7poI/ytZyBmdNcRTTNB+krvWDPckqoWp/4NISa2EreMzDPWY9FL1l3BgYdoJP/tTETCfu/HKBe797J98sgAcWO6AyQy8O0wqgl3xLeSAdlBP7HacJsRkim9+jz+7JpU0lHdaorGRTdwmkRqzvE5O44aPBbWb78NILgGBeDikQr4F5cQ0QAByp7cagDTG99aDE43J
- gsstPItc
- M2dhEEZd4pw7vY9mvtYvfW/a4s09QTHr1xEuE7CksDPGxLoJlZoJ5H9AR86s2/3MiS6E6tIcS0lFIRk0w4e0y6Z9hD5iweObNn/SNACzuCfqFJ4OgWl0+mu8l7ahZttmQ+vDA9plGTmjSfcTr13zcp4ms49gJfKSVdz8JzGYIZcGmbw6QPprOeAzevj/K3pioOKfeEqFd/HQ44a7PWFRBE4QSVpbq5e0Tx93LeXpG+QZSfbQXmmYCec9aZPj4s2bwatZ6Zimjig5jgvLN7W3Szs4uozxeIrbajnpTDmzntBDg3Ur1iJL0VOnXFiwLKT2b4e+FH09Kvyo96N2ZEoHXHRF7EXY8U8Iwj09VJFxict8GrnpKuxB0fMahJzamHsMYXdT0r/UD8R1epzjswz/CCmCD1fm8KO8bw4+5wixZ5dIBrnl4aQ3V5OWJl2c1IZCurPpd0VXUi+DHyHZuNJ7wDqGPxfoW+nceKeNlDE9M4NFREYpWoCDvvtkg//LU218uieS3na+HrbGLSr5FmviLtJlj4g==
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 7BA0C40003
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1798180330-400653
+X-HE-Meta: U2FsdGVkX1+swf7yKidZJLdl9rTbgbjAXc4ATYxFcLBIehz+dbPmPmQGbm8nHy9ocfqOaA1gbSE/U1kPoOeY/cIdmL+Mi426jf4gLfUFv65zU65rfsCTJ8Hx4Z/Xxrh6y7aW3SoNy+hf6FrMkj/PzefbR4Wh1pdiu0L+vw05XaLUotr55hFojZtdoPcocuoa5LzMldXVUZKS4F2cE+1BwwFWLEj1vFnTocvrPhyc17mIoMuBObgy3YDAaXAR8h48RkzU9qL5uHo3vpoeVtbCrDVLSs6fc9KjjD4h4odXzdEklxdgnjSWedYgNd9KetvhMU/ewZ3/Sdl7wIbmFHMCe1MIs/kjtfb+FH5UmFKpj7TnkTmWaN8d5nkUrzS00LyKomUXGdJvPj+ljiGY1j44VKF6dkAc/KD6sOuIy2LXQjSHfxRM2P2BPjlyBI3HNk7/RjL8vBxy98PpgKp157gN9M+hKZqivjqTiOW07Ag04JT/WBD1fs0EPo9p1x0JBCkdrYWY6D6rJayMJrPmqtSmj8zf1xKRglQJJ8+3a9AZi9nM3+nWyM+3QJCV8J2vHlkp3eMHk2ftOGxgEhJb4590RHD0HHyFHM6BzSIhIn1mntL9pobSx1n3iuE+HASU0KazTw2bZ1ut+p3NrUiBdQXSBBSkLqYzc5c1Vu3fZMUPppRhEFQzcWPmdvA8sTzz9nyAm5xBXUyNqppYjEFaDeXU0SZKe2A7bSJ5oY2+H1WXTxMmDl+sSWqqmBy9j+9gs/KNHgnxuWvDjFQtiWgUhBXIwSP5Rx50/6fDC21pbsTdD35aO7knUckHvrrKmODNLH2fCgd4Hv8zrck7NN0BwatV5oDCgxRSPZTg+PbZHhSkythkIrn7pOXBdsiLTjE9pZKMedLWSM7X7rCwGoCfAMnnQ6HWkY1t7UO4di3YtTkLIMvITTRaHhEiP5rfINxwVWojVCC7o3GEx8CK6gFyB5H
+ aQuNhkqG
+ 0uNuA8vDhEp1nHVu6Fjk8vjd3P49evC/cB/oAU+KMiV+pFftu+ZmwSqiMfb7RI2aebT2Hmojn3/gaUuY+gjFhSJPSgj+V08ye9tgApZiNhLZNMqqND64sORXPplvCPvdedX3TB8iokxO3M4te32sti0OAq8KzA96aiOturg8ODdvrW1iyK9NdRHaGBp19QYCckB9RtqzwV560YJDTlOFMShOcAfGDMiFRXnAkSEYTOutu0QGQ3Sd/jCHfPmMlEHL9vE8uU9h2oVHuw1RP+JXqg2B07auG5UaR94Bm8F/y0UkhRXyNnsLeqmmZIbiLLdpMdGyT+aPI0bSmpMh8Eu91nnPNL5qrfLCyn8GqUokAAgADPDODu6M0pGerkhdZpgy0Cns89GK7nJDLe1XWFw+p6C/YJQz1ESgIDi0gvHqUkiTOEr1EtNv6qp1c+ffqpKMVVarLKEHjzAig9Vk1SJ2C81+yYR/M20uVuroraux4jc9hoP/Uo7ykc5UivO/lsODxnmuXUwXpM0MA328J/f4/KgG5smStbg9+KvYCeI0m7CpYjTnp0X6TgQjQLW3Vpmc0nphdRvpm9p8QesZ0LXcy0QO7Wtux2znVPLfWwqYv/3s6pL13OrrS0n06uH4aLI3g5UIp3NnCeF1XDGXiXK3SYuMqXls+NX6UgTHi92KIBJoA35tllE1GAZ0cGGdpw1ntP1NAVg9vCIy5ApLrclnAqzQgTo52xCQAVWS1eeDmG0zfCv+JZPsQjla4r7GtxPjhuDcTgSEeMR5DwC/NKuXT3jYNDVA7XIxScV/xwem25npeQF8fWf025El+8XMnTmNZi77c
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,75 +96,58 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Barry,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm/mglru: update_mm_bloom_filter() feeds folio memcg density
+  to mm memcg
+--
 
-2026/12/24 18:38, Barry Song:
-> On Thu, Dec 24, 2026 at 4:52 PM Barry Song <baohua@kernel.org> wrote:
-> [...]
->> So I'm fine with the current implementation, but can we change
->> the title to something like:
->>
->> mm/mglru: fix over-reclaim in the debugfs eviction path
->>
->> Also, over-reclaim mainly occurs with large folios. It would be
->> worth highlighting this in the changelog, as you did in v1.
-> Sorry, looking at scan_folios() again, I'm not sure reducing the
-> scan batch size actually addresses over-reclaim.
->
-> Regardless of whether we pass MAX_LRU_BATCH or MIN_LRU_BATCH,
-> the number of isolated pages in scan_folios() is already limited
-> by:
->
-> if (!--remaining || max(isolated, skipped_zone) >= MIN_LRU_BATCH)
->        break;
->
->
-> We can still exceed the isolation budget by isolating a large
-> folio in either case, but I think that's acceptable. We can't
-> strictly limit the number of isolated pages based on nr_to_reclaim,
-> as shrink_folio_list() doesn't guarantee that all isolated folios
-> will be reclaimed.
->
-> What we can do is isolate pages in small batches, such as
-> MIN_LRU_BATCH, attempt to reclaim them, and check our progress
-> against nr_to_reclaim after shrink_folio_list(). There is no
-> guarantee that we will reclaim exactly nr_to_reclaim pages.
->
-> Reducing the scan batch size mainly limits the amount of scanning
-> under the LRU lock, rather than changing the upper bound on the
-> number of pages isolated by scan_folios().
->
-> So perhaps a more accurate title would be:
->
-> mm/mglru: reduce the scan batch size in the debugfs eviction path
->
-> or
->
-> mm/mglru: unify scan batch sizes across eviction paths
->
-> I think we should also remove the discussion of over-reclaim from
-> the changelog. The Fixes tag doesn't seem necessary either.
->
-> Thanks,
-> Barry
+commit 0d7c66530014084b85b66c64bddf78fa0f9735a8
+Author: Vernon Yang <yanglincheng@kylinos.cn>
 
-Thanks for the careful re-examination. You're right — scan_folios()
-already caps isolation at MIN_LRU_BATCH internally, so reducing the
-batch size doesn't change the over-reclaim upper bound. The actual
-benefit is limiting the scanning phase under lruvec_lock_irq() when
-most folios end up in sort_folio(), which with MAX_LRU_BATCH could
-keep interrupts disabled for up to 4096 iterations instead of 64.
+mm/mglru: update vma->vm_mm's memcg Bloom filter in lru_gen_look_around
 
-That said, this is a minor latency improvement for a rarely-used
-debugfs interface, not a critical fix. Removing the now-redundant
-max_batch parameter from evict_folio_lists() is a small cleanup
-benefit on top.
+This commit adds update_mm_bloom_filter() so lru_gen_look_around() records
+pvmw->pmd in the Bloom filter of vma->vm_mm's owning memcg instead of the
+triggering folio's memcg.
 
-I'll send a v4 with the title changed to "mm/mglru: unify scan batch
-sizes across eviction paths", drop the over-reclaim discussion and
-the Fixes tag as you suggested.
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index ca2b39ccb1f35..d8e2930420fce 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
 
-Best,
-Hui
+[ ... ]
 
+> @@ -4693,9 +4725,8 @@ bool lru_gen_look_around(struct page_vma_mapped_wal=
+k *pvmw, unsigned int nr)
+>  	lazy_mmu_mode_disable();
+> =20
+>  	/* feedback from rmap walkers to page table walkers */
+> -	if (mm_state && suitable_to_scan(i, young))
+> -		update_bloom_filter(mm_state, READ_ONCE(lruvec->lrugen.max_seq),
+> -				    pvmw->pmd);
+> +	if (suitable_to_scan(i, young))
+> +		update_mm_bloom_filter(vma->vm_mm, pgdat, pvmw->pmd);
+
+[Severity: Medium]
+Can this pollute vma->vm_mm's Bloom filter with PMDs that its page table
+walker cannot promote?
+
+In lru_gen_look_around(), get_pfn_folio() filters adjacent PTEs against
+the folio's memcg, so suitable_to_scan(i, young) only reflects that
+memcg's density.  On a cross-memcg VMA such as a shared file mapping,
+update_mm_bloom_filter() still inserts pvmw->pmd into mm->owner's filter.
+
+When mm->owner's memcg later runs walk_pmd_range(), test_bloom_filter()
+hits on that PMD and enters walk_pte_range().  There, get_pfn_folio()
+filters against mm->owner's memcg and discards every folio that triggered
+suitable_to_scan(), wasting PTE scans and page table lock contention.
+
+Until walk_pte_range() and lru_gen_look_around() support cross-memcg
+aging, skipping the Bloom filter update when mm->owner's memcg differs
+from the folio's memcg would avoid polluting either filter.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224063133.2723=
+749-1-vernon2gm@gmail.com?part=3D1
 
