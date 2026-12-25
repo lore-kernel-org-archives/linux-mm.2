@@ -1,95 +1,112 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 87498606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 25 Dec 2026 11:04:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A10B5606A321
+	for <linux-mm@archiver.kernel.org>; Fri, 25 Dec 2026 15:37:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M6nMd/oW
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nVh5JyiA
 Received: by kanga.kvack.org (Postfix)
-	id 93F566B05B4; Fri, 25 Dec 2026 06:04:57 -0500 (EST)
+	id 89A2D6B00EF; Fri, 25 Dec 2026 10:37:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8F0076B05B5; Fri, 25 Dec 2026 06:04:57 -0500 (EST)
+	id 84B1F6B05B0; Fri, 25 Dec 2026 10:37:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 806066B05B6; Fri, 25 Dec 2026 06:04:57 -0500 (EST)
+	id 7685D6B05B2; Fri, 25 Dec 2026 10:37:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 581896B05B4
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 06:04:57 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id C6F031A0D38
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 11:04:56 +0000 (UTC)
-X-FDA: 85582222992.13.AABF6BA
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 168221A000E
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 11:04:54 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="M6nMd/oW";
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 465AD6B00EF
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 10:37:28 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id E2A3614014B
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 15:37:25 +0000 (UTC)
+X-FDA: 85582909650.18.A63F584
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 3D09A140002
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 15:37:24 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=nVh5JyiA;
+	spf=pass (imf26.hostedemail.com: domain of 3so0uawkKCOcNJPUNbQJfPXXPUN.LXVURWdg-VVTeJLT.XaP@flex--eagleshaw.bounces.google.com designates 209.85.222.199 as permitted sender) smtp.mailfrom=3so0uawkKCOcNJPUNbQJfPXXPUN.LXVURWdg-VVTeJLT.XaP@flex--eagleshaw.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798196695;
-	b=lLEqLgWAE5hz+L2Vg7suhnGZ+OYyWTGTXqeEx+LkQ3h2ISuU/ltdBwim/EKL8mENrU1KqF
-	Tlo51HKSrADBK4pW/k37zxLPvYlWUTPdYhZK3NSC7xHTpsa+Dgkj6n8snnHjR6oAzU759K
-	yUAFCAafdwTPpoQeAS2a5APfURIdPXU=
+	t=1798213044;
+	b=Hp7YFQv5oTBZLIoH6LAHOft+rRTMRLqQXfvA8mYozExMApwKzfyWIY6yM/nWLHjAeQx/oe
+	UzmXMwhhZwyjVA4sdI4qszzBoCRhBo5pCQ2Ivl/M1nAZSdiNwyIKEB+bFGYuaLVkYjlqQa
+	GLJ1YfUvLlaqiYHDWumDyaHG+h6RcdE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798196695;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798213044;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=SwwzTjKLQuy8CV0vfQ9hqchKx2A6cAbfMbdvKf11DUU=;
-	b=hCqmI10FV94mj/U1V0IDhYgXVMM1hzVKDZvo9g51cZs/M2eE1M47rmsa/NeZlt6rLLAtbI
-	6Dl/IsDWe++H9jwKyAwErn0Y3zVyHyslAgF+Tofk4qIMNNZg3DPcKodJ3SGd2w9ohoxLiJ
-	72P+OZXLLgcnvIaEkL8b9ewRHQxtQ00=
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=fwdAkLejEqTT0fycxYECHVJlseqdIkRBh2tgo3tJEV0=;
+	b=YQk/X/hUozXZr7QH5sEChcY0jVgi3iUrISLbnyUwZ6XaJiGF2MOqa5F5RYwvQiRuZ4Mgot
+	6VS+uJL3R9ucGjtaMFdh+TlWjXIUEIRrFb5scNl3KagZvs71mGpX5r3NNdhc9SXQkUDxaV
+	kSZPMSVu1PoUhIQSGeSTwYpCeGwGjLA=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="M6nMd/oW";
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4D8A743C8D;
-	Fri, 25 Dec 2026 11:04:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6E5C1F000D9;
-	Fri, 25 Dec 2026 11:04:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798196694;
-	bh=SwwzTjKLQuy8CV0vfQ9hqchKx2A6cAbfMbdvKf11DUU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=M6nMd/oWreNFS64EmDJyQoyzDqqxS6nZtJfoXJJk4pUVtf6i1Eg8oh0PW5A92g7a/
-	 0SNQhxDz6qTp8fiT5avfQ6KJlDylBT/GH1VyKeG2CH02t/t4816PAD5gdOcCXcJyOu
-	 Xi0kbS6ihKlBMSHxyWwl6mZ11p9f8QX2YgOpMUVba/yF5suTpVz3y4Jl/+16ZMrVBQ
-	 aXGBDggU916ooPDEeWL2L8jP1A7/nDFykt7nM48zwdhdHHZk0PJFAfcO3Ux+nfffsS
-	 K7KTZUx2KWN2qwpZHiudBw/JqhSYfATLd3oD5dd00vsv/wflPpiMOYjznUi1a7ofGM
-	 k2MIrEQ+19dYg==
-Message-ID: <sashiko-outbox-288176@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm/memory_hotplug: handle hwpoisoned large folios in
- do_migrate_range()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ziheng Zhang" <zyhengzhang@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>, "David
- Hildenbrand" <david@kernel.org>, "Oscar Salvador" <osalvador@suse.de>
-Cc: "Zi Yan" <ziy@nvidia.com>, "Jinjiang Tu" <tujinjiang@huawei.com>, "Miaohe
- Lin" <linmiaohe@huawei.com>, linux-mm@kvack.org, linux-cxl@vger.kernel.org, "Ziheng
- Zhang" <zyhengzhang@tencent.com>
-In-Reply-To: <20261224110420.1256975-1-zyhengzhang@gmail.com>
-References: <20261224110420.1256975-1-zyhengzhang@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf26.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=nVh5JyiA;
+	spf=pass (imf26.hostedemail.com: domain of 3so0uawkKCOcNJPUNbQJfPXXPUN.LXVURWdg-VVTeJLT.XaP@flex--eagleshaw.bounces.google.com designates 209.85.222.199 as permitted sender) smtp.mailfrom=3so0uawkKCOcNJPUNbQJfPXXPUN.LXVURWdg-VVTeJLT.XaP@flex--eagleshaw.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-95452706a02so338475685a.2
+        for <linux-mm@kvack.org>; Fri, 25 Dec 2026 07:37:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798213043; x=1798817843; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fwdAkLejEqTT0fycxYECHVJlseqdIkRBh2tgo3tJEV0=;
+        b=nVh5JyiAPQpVIl4Qts3bl/2Llw2dPDLOohS/i6/kTmIPLghRHJ/oznHXj/INq/5Wye
+         Jx0LtpZ4w/MSMhrGbZvUvrNqK4E97KoZvwhHlDV6IRLIxVlDD1mF2tc8oqmFKmGK3rWs
+         mId44ZCy7mzxjHDDPErnJlMsPgY/PQJeJyqv3mXL4ek3i2XrDKt8JNWti7Mub2IdX0iH
+         pFE6qW3r6cHTkarV9FVIDOeF6/rB8BW+ghAW1YYKKuNi+JRU9BEc4wbHFs9GR9Jk3myf
+         gLoD65e1pfcd3U8Vm5qg7ozcm+rfRZKSWmqMddYd3C/Tt77IMkcSGyGOuyuYWGgi9UVb
+         7j+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798213043; x=1798817843;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fwdAkLejEqTT0fycxYECHVJlseqdIkRBh2tgo3tJEV0=;
+        b=xu+Lb8Er1e4+Yah909cImDfsISjaUMU1su6NWxbZstfpONgcTRFYab+jlCCowDn6C9
+         q/XaanuX4fEhncXFbb4WD7Kw0GV43VfXTbMci7YVEA053/3gSKBuUq71/UtDnvU9Grox
+         raqdDezZVu2izzwDUG3HL4KsJA5w2xotSzlcDh14Ox0Ssg/NTTOAN1AsdLTf0a55rgAg
+         pZExG/d3qlm34dr16jYPa8c64xT60cLxr7FcWBfn2rWoVnISahG6kwAxTmSLbArNu3GX
+         BI+LSqYEMMDK+JIvH3SQ8jBM5SLd1ppIXcpDgKkjDXF0gfr3jH/49+senyH4NExEQVc1
+         anHQ==
+X-Forwarded-Encrypted: i=1; AL+hErHeq1r96EZ/Xn2RJcVREM3qvMDY4pUWQ8s+S8KjPFPWbkEoOguuYqW+nPujHboc3dr04R+tcGrrwg==@kvack.org
+X-Gm-Message-State: AB4q+uHjKM1mW8Vea6Zi2jWGBcei+JciNR8QjH6dmxD9iNeiUTOAAaQY
+	krOmw3k4fwqS0ynbRSckW6RuoZAIeTJ7CV6zW/K693JD054wpiieHAvyBPtVFZAXSg7Tfo9iK2U
+	xlAs5V53tysmQWcj6gw==
+X-Received: from qkkd28.prod.google.com ([2002:a05:620a:159c:b0:94c:9602:f48b])
+ (user=eagleshaw job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:620a:258f:b0:94c:9f1b:829e with SMTP id af79cd13be357-9562983dfbemr2072197685a.4.1798213042965;
+ Fri, 25 Dec 2026 07:37:22 -0800 (PST)
+Date: Fri, 25 Dec 2026 15:37:21 +0000
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 11:04:53 +0000
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 168221A000E
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261225153721.3142512-1-eagleshaw@google.com>
+Subject: [PATCH v3] dma-buf: heaps: system: zero pages after set_memory_decrypted()
+From: Ying Xiao <eagleshaw@google.com>
+To: Sumit Semwal <sumit.semwal@linaro.org>, 
+	"=?UTF-8?q?Christian=20K=C3=B6nig?=" <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, linux-mm@kvack.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+	linux-kernel@vger.kernel.org, "T . J . Mercier" <tjmercier@google.com>, 
+	John Stultz <jstultz@google.com>, Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+	Brian Starkey <Brian.Starkey@arm.com>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	Jiri Pirko <jiri@nvidia.com>, Jason Gunthorpe <jgg@nvidia.com>, Jacob Moroni <jmoroni@google.com>, 
+	Xuehao Hu <xuehaohu@google.com>, Ying Xiao <eagleshaw@google.com>
+Content-Type: text/plain; charset="UTF-8"
 X-Rspam-User:
-X-Stat-Signature: xozchgz9nxqw4ihtjnudxwsj8cfqxdpm
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 3D09A140002
+X-Rspamd-Server: rspam03
+X-Stat-Signature: efbr8dh9ejzq7cerm85cfk63sp37heq8
+X-Spam-Status: No, score=-27.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798196694-280003
-X-HE-Meta: U2FsdGVkX191piiwkxsHcHIbkqUIsjcAbuWW7qJOdFFcvf9UG5tXehzf+AN/8O8OrnNY6oX/EKlPoXrWHee9KC7LPPiEgR95YSXCaZqL94uyTnz8J3ojVePhrIt1a3Z0jUut9CjBnpfZmQ6heQvGCvGnAuHmZG5uQMvhZEoCZ7NFsnTvdlj9l7/jYJk5UFuKfD0bCeK2h48qfMdRYveyMDWZJRNsO/BFmUvbZTo4bTWeYcZK7nPmUaMOzHoZaSiO4F+/VnManEpYW2sr8+43kTAcE46mWv2EBjW4HjH6WguM+sbgYAHJ6anqLsox4yeiBqezmnEURmi4HbTIcri6ROXIgd0dP2t1RIg71+jt0Dt4xhy0w5EkeFB3cFQ2X1VhCCvJ2/UjDYPvSl0Tc/PkbNe9r4htFXkzsBkY+eK1d48pJsqwwHCnAj+zfEYNyzSCRP80ESbSZ9xQPzCNZb87SDCohpG8HeQAZfGTTKunlvwMzbbUpn+TP6+GC3QH5yC2M3SqbAStm4BDb/enaGbP9+P61mMbp5v2ClhSDP0VK4hO1nkrgy+NZxaWxXYzQ3Npm6SuqRXQQykUJrvS2sdQZj3aN4TYWl4cq+kOw6jXQedHko2nzFG6Io3NCgXNw6aDUB4ZElbSvTXaxEai9lXQ11PxsEvqEu3Z4zVeS1Kc96f7csrQWggbTGWfdmIRnenhQMTMnK/29QggiQ4EWCTxuqjgLXQJwPMYoPq1k92vmKCOz1raXlSj8f+t9bGixa/yJqlSolqEFENhGRv8pUAZoKos42GWpPR/yue7Z0Dw7S4HAxOOIvr8ruNaVUM62volwTIZpRmlHdu5gbVt/8lMvGROAoLGVz/9+/Nxh3eLeooqT0e5p/hVhA1wjndTSaDnJbLKocVyTOUWyN2U9MisquQ3cCDCSXsSNjer9J9E4R7pbPsneY3dhjNKfuek+m3yqR7NFBfRUGYyg4LyUyo
- WOqU3HRB
- 8rnqWlmzSIFWq2QVzBuMUt1eEC+LUj2ktW/JX1iPj+yEXpX++R47NNiSPVoM00+J1Fq+66AHQHvQ3L0s55VI8uighWqebBfHUB6aCflWnf1orqzjRediseKkeLeTXVcwux3eOi2ggDxNAv16S3nML9e6rTpsVZkIt6Y0ReBP1r4lxPzOwGPw/IP9J/w/gvdBKipCBi6QHcdPG+QknVR7M8vDSHQuuneuf/TzFEOD9p+GYLsk7juwDQpdDliJOUFbFPa4injqUnj32St98J47Jx7+lq8yayea6gBlKOeWr5JgwTd0NCbsOheFqo10dYGTyIg8pIutYOayVm8yGgcnJJU3ijorF901X0Wmf4lB3RXt+M22QuHTE1l0oOj1lTciZguqagQUj7e5HJcvsL6IUcwCg0zBxGTin/httHOl2LPxo+YE+REAyA9EFFBsAGc/Lfk5hz8uP58Q49yb5HzYYdL7g+a6TgDJcQGDKeS9fCOJj5IakDTXlKQgoC3Wcx2301e7Kk5fYCasrW3p7YB/tbBZP2k1HznSknsoV2FJcEqp/nBNxcZ9dTRcmAmtGb6SdXR7kyDullCJm5UbsZaegTFrPwx6feSkUtwtOLbv1472T+UDYREKuIQ3MT9E05SkVMVbum6miZ4PZgluChEz6bja5E9QyFoo4W9FnZ9jAnI53ovdpkAesxzijgGcCIoq4k2i6gf/p6HnQs24E/GJuuTsi4yVkiKlZB7L5pfiPbIFxkRRQ3d2pLAxXUzbg2Ej3SNIcB+rqxEK7hy16OfxsoOR2NVRzq/KUuZ8tETTpGMt95BJFh5Gwd9fkxSgApraataYsV84DOtbl86i+SBrPMDSnXugu9ZmGEon4kGdk7hH5vqw71Tev/d5NVn980R6tzqABu2YLVPBLgd8=
+X-HE-Tag: 1798213044-489936
+X-HE-Meta: U2FsdGVkX191R+fyAGZSEUGROm4T9toH671847eZWFM0QLrrrPGuG3sAmBep5oVYVDHEbPoKyygyJw9tpUCd/klG252QTSYghVdRs/0QmxWeJApz4W8Vw19fLqKdjfjsOB8j4S/eqDc358ieFbb45Vx3pRKR1QQ5TLZAtIeuZWoj7uWr3rrTmGdaa3vVmMdZ/3boLzfA7GApFx3gEepTBKkixpSUwROrGVFzg4d9vMqsVVfgQRUGJnWeIFwycKjeTHFuwhQ1BiLCiB8YBSPoi+NPe0KBoTAxAuUPwuVqGxwcq7doZvOT1jcjCxLd1SVRRxYrPbffOnDDKRborALL7mNIARKQ+NIfODXDIMIkg15Vj+5jb7hjeB3+tFyeHzCqjtlxTA/MCN90hdxUP3+IzVWGQPPKN0hDMCXEMMJ4AyCmldYMGmIhoeAvgfD53Cy+KUG2FLo299uovebnNXW1Nwzf2cvq7XrSv2I84V4gy0XB9A+JaLbOPT5ZfVq49X5fsrHpGbhzo7PR+lbXqEPoqAckLnwm0RIazBUIa6iOoeNOX2ZVIFsO9Mtsjjwir8OcCH7yefGs5vV8y+FMpQD6jrFJcYgsXY5rap5zolnNj/B92V9JPRqHkCne7BOoqflPO+fI2nevj0Yb6xqoa1v4eKFwpa61O3+O3YuNX9A32pzwWZt3DIv74d3be2/DMyGsgoGmPl5J7+CEXTENWyMRB1yaOCMuQ1feI+hyRCfC4O5HcMAtyvdFQ6MaUmbhk+kWh22Lmw1B+zN75zidjvOI6kHW/sz9dgoNq1MQLMU51aiRbzI4M0U52bNxBnkzGM0bASP62xxPAlPC8/dsR9wIzKENOF4k7zaUNO5iAIYuK9coHyZGEAzResoXqiEEmXbAaT3vhtZlZxsOQ5orGgpq9ccbcsdKksUOlaTop0HJeO228TOY/2u3C9Ltek4lUKQ8ATuGnDEvH5t4kdwVfaJ
+ zQeb1q5X
+ 5XmZDQTam+tnUrPgHGam08mGwf9f6IheQcGrifhRx3xqLt5c8bOn5PVNEK/ns8NLTD9nR/RPY8DkppPohVfDk40EkWK1SW6rrRPUvFkFkyHVwQKL0aX4Y9K/3jkFp35XoqNT8Drk6CjZVsblUDmqdIuprjqD4GcJyIG1m/fVoxSbeEsSzcm+F3H5ewopyAP2CMzkjINIZhIUQFGtNmBjyV9iYbfMOksQx7uZsnXkNnuFkgO95TddVNljCYcYGOi06yWhf10S8TOtdJsndjjueMeA5tT6T25ttSo5TI9zAkp+JAVUVRTQJk5jysFkJH88kR1/H1h/B+jHJcn8OCvbdxWU5waI15q6FDTDz+j9MOS2HJpyQ3JZyWZCplk6hQu6VYecrQMgTbbuE+g/jjONFaqWjukj3VtVLlDFQGyA/5eOoMGOYYEHXDRGQy5O9cOaPypAbm7X7dXXHwCnEOROkdqlcAXWFMhVa7caVqeCkvR7yfGNmJhZD89Be5DluvsEdI0dc4gFzt4FRK0vMGszYpgm8XoDqLFMM4HsMTAw2yzZN5N6ubQqQ5uMKGTkWer/VIw+QpfQ3XSPugQyZt5Jp3ZxSz+KhoLh9MSwJ6YKE78Dm0JQ7Vy64jVEtnfatJh/wiqoBemvt8iinBvjC/c3TnqQNQZB0eDVa9Sjg0fF7CK5ybijCbQnDrMSjUXGGpCINTHyy7x0LA5bTTLiajGBXsYi7GwVBbyJXbgX4jRRji+2Sgs8va4SrtpEGByzc2Y5gH4e4W6LZsxIRwxLWSDy6NWnc/mfA2KyXAJSolgMlYvM8Qro3WZv6RXfLtHrR3tSbOueKOGcla8dhqd6K+738j1vP5c9xuu7AzdiMrZH7tEJwtfo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,112 +115,86 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] mm/memory_hotplug: commit message misstates split_folio()
-  refcount pre-check
-- [Low] mm/memory_hotplug: missing hwpoison recheck under lock in
-  do_migrate_range()
---
+system_heap_allocate() allocates pages via order_flags[] with __GFP_ZERO
+while the direct map still has the memory encryption bit set. For the
+system_cc_shared heap, set_memory_decrypted() subsequently clears the
+encryption bit without re-zeroing, leaving ciphertext in DRAM on
+confidential computing (CoCo) guests instead of plaintext zeros.
 
-commit 3c0ec6cc1dddef48af4f35cb0054d85f6f8f1e8a
-Author: Ziheng Zhang <zyhengzhang@tencent.com>
+Keep __GFP_ZERO during alloc_pages() so private guest memory is zeroed
+before becoming visible to the host on platforms whose
+set_memory_decrypted() preserves page contents (e.g. arm64 pKVM and
+s390), and zero the pages in system_heap_set_page_decrypted() after
+set_memory_decrypted() succeeds. Call cond_resched() in the decryption
+and zeroing loop to avoid soft lockups or RCU stalls on large
+allocations.
 
-mm/memory_hotplug: handle hwpoisoned large folios in do_migrate_range()
+Fixes: 78b30c50a7ac ("dma-buf: heaps: system: add system_cc_shared heap for explicitly shared memory")
+Signed-off-by: Ying Xiao <eagleshaw@google.com>
+---
+Changes in v3:
+- Call cond_resched() in the system_heap_allocate() decryption/zeroing loop
+  to avoid soft lockups or RCU stalls on large allocations under cooperative
+  preemption (reported by Sashiko AI review on v2).
+- Link to v2: https://lore.kernel.org/all/20261223163412.2131173-1-eagleshaw@google.com/
 
-This commit handles hwpoisoned large non-hugetlb folios in do_migrate_range=
-()
-by splitting pure anonymous LRU folios to order-0 and returning -EBUSY for
-file-backed or swapcache folios, preventing offline_pages() from looping
-indefinitely.
+Changes in v2:
+- Drop the `flags &= ~__GFP_ZERO` optimization in alloc_largest_available()
+  that skipped encrypted-side zeroing for cc_shared pages; on platforms
+  whose set_memory_decrypted() preserves page contents without pre-zeroing
+  (arm64 pKVM and s390), skipping __GFP_ZERO exposes unzeroed private guest
+  pages to the host between set_memory_decrypted() and memset().
+- Drop v1 Reviewed-by/Acked-by tags due to the allocation change.
+- Link to v1: https://lore.kernel.org/all/20261117155431.1654298-1-eagleshaw@google.com/
 
-Link: https://lore.kernel.org/linux-mm/8c9719f0-c072-40bb-b7f6-6f2cc41a31dc=
-@redhat.com/ [1]
+ drivers/dma-buf/heaps/system_heap.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-> For pure anonymous large folios, try-lock and split to order-0 with
-> split_folio() as suggested in [1]. On the next pass, healthy subpages
-> migrate and the poisoned subpage goes through the existing order-0
-> hwpoison path, leaving no page-table mappings or cache references. Check
-> folio_expected_ref_count() + 1 first so a transient pin retries without
-> repeatedly unmapping and remapping the folio in
-> __folio_freeze_split_anon().
+diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
+index c8959eadc71d..611d00ae5361 100644
+--- a/drivers/dma-buf/heaps/system_heap.c
++++ b/drivers/dma-buf/heaps/system_heap.c
+@@ -22,6 +22,7 @@
+ #include <linux/module.h>
+ #include <linux/pgtable.h>
+ #include <linux/scatterlist.h>
++#include <linux/sched.h>
+ #include <linux/slab.h>
+ #include <linux/vmalloc.h>
+ 
+@@ -72,11 +73,19 @@ static int system_heap_set_page_decrypted(struct page *page)
+ 	int ret;
+ 
+ 	ret = set_memory_decrypted(addr, nr_pages);
+-	if (ret)
++	if (ret) {
+ 		pr_warn_ratelimited("dma-buf system heap: failed to decrypt page at %p\n",
+ 				    page_address(page));
++		return ret;
++	}
+ 
+-	return ret;
++	/*
++	 * Clearing the encryption bit does not clear DRAM, leaving ciphertext
++	 * from when the page was encrypted. Zero it now that it is decrypted.
++	 */
++	memset((void *)addr, 0, (size_t)nr_pages << PAGE_SHIFT);
++
++	return 0;
+ }
+ 
+ static int system_heap_set_page_encrypted(struct page *page)
+@@ -464,6 +473,7 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+ 			ret = system_heap_set_page_decrypted(sg_page(sg));
+ 			if (ret)
+ 				goto free_pages;
++			cond_resched();
+ 		}
+ 	}
+ 
 
-[Severity: Low]
-Is the commit message accurate about what the refcount pre-check avoids?
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
-unmap_folio() already checks the refcount and returns -EAGAIN before
-unmapping, and __folio_freeze_split_anon() skips remap_anon_folio() on
-error.  The pre-check instead avoids anon_vma_lock_write(), split-failure
-stat increments, and warning logs on each retry pass.
-
-> diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-> index e5024f9349329..2934724a194f4 100644
-> --- a/mm/memory_hotplug.c
-> +++ b/mm/memory_hotplug.c
-
-[ ... ]
-
-> @@ -1898,12 +1899,46 @@ static void do_migrate_range(unsigned long start_=
-pfn, unsigned long end_pfn)
->  			pfn =3D folio_pfn(folio) + folio_nr_pages(folio) - 1;
-> =20
->  		if (folio_contain_hwpoisoned_page(folio)) {
-> -			/*
-> -			 * unmap_poisoned_folio() cannot handle large folios
-> -			 * in all cases yet.
-> -			 */
-> -			if (folio_test_large(folio) && !folio_test_hugetlb(folio))
-> +			if (folio_test_large(folio) && !folio_test_hugetlb(folio)) {
-> +				int split_ret =3D 0;
-> +
-> +				/*
-> +				 * unmap_poisoned_folio() cannot handle large
-> +				 * non-hugetlb folios. Split pure anonymous LRU
-> +				 * folios to order-0 so the next pass can
-> +				 * migrate healthy subpages and unmap the
-> +				 * poisoned one; abort with -EBUSY for
-> +				 * file-backed or swapcache folios to avoid
-> +				 * leaving poisoned pages cached across offline.
-> +				 */
-> +				if (!folio_test_lru(folio) ||
-> +				    !folio_trylock(folio))
-> +					goto put_folio;
-> +
-> +				if (folio_test_large(folio) &&
-> +				    folio_test_lru(folio)) {
-> +					if (!folio_test_anon(folio) ||
-> +					    folio_test_swapcache(folio))
-> +						ret =3D -EBUSY;
-> +					else if (folio_ref_count(folio) =3D=3D
-> +						 folio_expected_ref_count(folio) + 1)
-> +						split_ret =3D split_folio(folio);
-> +				}
-> +				folio_unlock(folio);
-
-[Severity: Low]
-Should folio_contain_hwpoisoned_page(folio) be rechecked after acquiring
-folio_trylock(folio)?
-
-CPU0                              CPU1
-memory_failure()                  do_migrate_range()
-  TestSetPageHWPoison(p)
-                                    folio_contain_hwpoisoned_page() =3D=3D =
-true
-  folio_lock(folio)
-  hwpoison_filter(p) =3D=3D true
-  ClearPageHWPoison(p)
-  folio_unlock(folio)
-                                    folio_trylock(folio)
-                                    /* hwpoison not rechecked */
-                                    ret =3D -EBUSY  <-- healthy folio rejec=
-ted
-
-A healthy file-backed or swapcache large folio can then fail offline_pages()
-with -EBUSY and log a misleading hwpoison warning, or a healthy anonymous
-THP can be split needlessly.  Rechecking folio_contain_hwpoisoned_page()
-under the folio lock avoids acting on the stale check.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224110420.1256=
-975-1-zyhengzhang@gmail.com?part=3D1
 
