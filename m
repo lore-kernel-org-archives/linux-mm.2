@@ -1,92 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6078E606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 25 Dec 2026 08:03:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 83A1F606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 25 Dec 2026 08:29:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XnrS9nVT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezcC9y4Y
 Received: by kanga.kvack.org (Postfix)
-	id DE28E6B00EF; Fri, 25 Dec 2026 03:03:40 -0500 (EST)
+	id 804DB6B00EF; Fri, 25 Dec 2026 03:29:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D94256B05B3; Fri, 25 Dec 2026 03:03:40 -0500 (EST)
+	id 7B5A36B05B0; Fri, 25 Dec 2026 03:29:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CAC6E6B05B4; Fri, 25 Dec 2026 03:03:40 -0500 (EST)
+	id 6A3F46B05B2; Fri, 25 Dec 2026 03:29:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id A6E276B00EF
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 03:03:40 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 16C33A8BD1
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 08:03:40 +0000 (UTC)
-X-FDA: 85581766200.29.662A5AB
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 7FB0A40006
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 08:03:38 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XnrS9nVT;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 443846B00EF
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 03:29:45 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id A66A0120B64
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 08:29:44 +0000 (UTC)
+X-FDA: 85581831888.17.BC8EF3F
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf28.hostedemail.com (Postfix) with ESMTP id EE175C0008
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 08:29:42 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ezcC9y4Y;
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798185818;
-	b=DnqEQ7GGRzL+RL1XERIBZbCTMDcLGusC/4elspai1WDqmuXgZbjYw6YiQimg5ycmtF7ErD
-	SHSxF6oHyKCY3WhCOAZv8H8ILp+LC253Nua+Bqs9MdgsKBk4m9bz0EjBFNh4J2wlKpvJLL
-	Qxk91ho0qBkklCRZerDnKupZGs54Or8=
+	t=1798187383;
+	b=ZuwTKTRbNFJiiKOE6ohCEBBOLgFvgVi5O/4HGztJ+fVtrDsUIIwqBvVojuX7eym/yjBVFs
+	gYtZJrP2y/51rKbGzmBS8G6I8QzSmr+LCija/en2TpnbJCLS8lrLzr2DPpp4hXu/zRRXLd
+	Emt3Zb3o5uqnLatIPqQhFdGdU6RhpoA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798185818;
+	s=arc-20220608; t=1798187383;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jczihHw023/oPaQQ53ossg6YpwO4qMgm1Hj4VxVFj2U=;
-	b=1CZp4Jre96MhhihC2QYtbage6nXRv8OwN0QaHvbOAoA+XK9KkFMFfMtwRIsbhZVRPUxUDi
-	C84AsbC+7jdcD/aLjQRsyAjuWRBmaTtr6nIk44XzwlM7UGZ9SfV8i6PwHe1Roqche9AznD
-	ZdWPRf1ihwWuhNaCiKqgTgZiKtA9irc=
+	bh=mLEaxQGPjRVK3rcMTJeGORRWc7g9lB+zgoPKgAkCUVo=;
+	b=bBsobf3cVovBrplskqqBUqtnfPiCkY/r7TWukjaPsNTCobFbi+ZiJ/4yfipxajM0uyPE3f
+	Z29hScU79k4HfbvyYxDYFRJu1dvPyUH2hyJ/RCTbAAitO6oJxkxkBcM56Zh5xeSSd4NsyY
+	p8T9HZzm7xYThE0+Xu4ZmVbnC9vHcWk=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XnrS9nVT;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ezcC9y4Y;
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id F396860CEC;
-	Fri, 25 Dec 2026 08:03:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A3C81F000D9;
-	Fri, 25 Dec 2026 08:03:37 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2ECBB43360;
+	Fri, 25 Dec 2026 08:29:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 711CB1F000D9;
+	Fri, 25 Dec 2026 08:29:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798185817;
-	bh=jczihHw023/oPaQQ53ossg6YpwO4qMgm1Hj4VxVFj2U=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=XnrS9nVT2q8XzAJyVlpdYmfkteJ0yr/teblBo+wxUJDZ4YRove51jkuIPlFtIgL8q
-	 X60J3g6n77emfsxKeinTbsojuPU+9zFUL1QjMNFnKwi+JhZ6Lhc/Tems3MzDLolzgW
-	 ouof71yfsxvC/dhq74Q37P8O9tazuJwXxKlIgPnw1YqO/Kvx8UL3UdmIqlPJeP2Evn
-	 ai7/Q0+TtmrJH5aHaCYfc8XiJH61dkBB9qWKM9YkG8pnr6FG+6Tr0q+h3bJmrUA+9E
-	 iVddEe0EhwAq5ENRWWxZK6yhB5TegWdomS19w0YgB1OoAMEvlefonc8NS45CxQQ5i7
-	 dswe5B1rz/jHQ==
-Message-ID: <sashiko-outbox-288039@kernel.org>
+	s=k20260515; t=1798187382;
+	bh=mLEaxQGPjRVK3rcMTJeGORRWc7g9lB+zgoPKgAkCUVo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ezcC9y4YDCYWWeuPVkWq7AYQp9+KLfur3bLZoWeF5astlDQ91Pf9bEMnbAit99GE5
+	 bdG4ck44X3WF+PU7jztvtCaCYvmnkFgSiv3h1SR9AvhxfxjnKX42M3eOgFLaXLo1Cz
+	 +4Qb2iuXWcHqA9EqJV5nxnMbiA5CqeqspPX/FizTFCro+Hp4QRIRDbOmkr8cU8q5nI
+	 BpOR5iu3xUtq/BbDBWPSGeeIPerPKScTHqXscTg7qXUkWXwms7FeGvkjlWCjpZJGM7
+	 j+zwoavaVbozffvNiwuZwHI1mqow6ktUkjVpLvB654UlFXEGqsTM4qwQDqaJeGnNsu
+	 /GWrOeQCNNNYA==
+Message-ID: <sashiko-outbox-288065@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH -next v2 2/3] mm: move multi-gen LRU implementation to
- mm/lru_gen.c
+Subject: Re: [PATCH] mm: vmscan: hardcode MIN_LRU_BATCH in
+ evict_folio_lists()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jinjie Ruan" <ruanjinjie@huawei.com>, akpm@linux-foundation.org, kasong@tencent.com, baohua@kernel.org, qi.zheng@linux.dev, shakeel.butt@linux.dev, axelrasmussen@google.com, baoquan.he@linux.dev, baolin.wang@linux.alibaba.com, hannes@cmpxchg.org, mhocko@kernel.org, linux-mm@kvack.org
-In-Reply-To: <20261224080308.2694585-3-ruanjinjie@huawei.com>
-References: <20261224080308.2694585-1-ruanjinjie@huawei.com>
- <20261224080308.2694585-3-ruanjinjie@huawei.com>
+To: "Hui Zhu" <hui.zhu@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>, "Kairui
+ Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
+ Butt" <shakeel.butt@linux.dev>, "Axel Rasmussen" <axelrasmussen@google.com>, "Baoquan
+ He" <baoquan.he@linux.dev>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Johannes
+ Weiner" <hannes@cmpxchg.org>, "Michal Hocko" <mhocko@kernel.org>, "Koichiro
+ Den" <koichiro.den@canonical.com>, "Yuanchu Xie" <yuanchu@google.com>, linux-mm@kvack.org
+Cc: "Hui Zhu" <zhuhui@kylinos.cn>
+In-Reply-To: <20261224082902.65005-1-hui.zhu@linux.dev>
+References: <20261224082902.65005-1-hui.zhu@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 08:03:36 +0000
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 7FB0A40006
+Date: Fri, 25 Dec 2026 08:29:41 +0000
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: EE175C0008
 X-Rspam-User:
-X-Stat-Signature: r3q55ih7n38qx9hnw5zrxh7ruw8jpmrp
+X-Stat-Signature: sq7bdpimubf4kw5sc43ttp1gkdfm6wrf
 X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798185818-535488
-X-HE-Meta: U2FsdGVkX182cwCTXPxNRNTuA+AMTj/2AWunTFnRDeZxc3Ij+wkQLNDc+SJ6uTcJM6fzCsvbRIu+Ouf3OJBXo+de79FN1l+f3kgSzsO/crkeg5VqEVa2Hz8TaQOXtfDjKWMt6eBcs//m0QjGtX1Y2oZh3btr64u3QIIGR8uAlrQ7rapifsbR0AXuzDTmFKvA3yH8gC0+hHx/6fVkKtXGyDzba3uq1M4ccvITHEbhO9Kh8eBSZle0mGbryQStG/kxHFY5q3U9XnXXKbvlN8w5HxUp8T9s2KyjoWJVda6qpkarD/9zgOOzBXQLamoAAfGnbWBt4aVzZjmV+rJfj1aMkMeEYPv4SbNK79WWz6/UH8LAvc5CFAxtxw9Bp2GQWK6C58ZEh8jYfO9TXt1kE0OP9YnsUgGMurOU3oFJRMzItYMMI4EwduAtOG+9l8mbUfq7RWjk7H4lpKD6pk3Pi+b5FVBi3mVjrvUVsEXZaK9l30gqKKFXCfyutimh4u+4/vTJGwT4W9WmPADc9LvG3q0yr75Wubu10pXMCydNy3nsh95k2RSCvuC/D3Y+7ioiR/9t+2W5ouP5uZH82u7QMGUm3Ouf6e8zhsHp0ALwCM319e30ysqq9utGq1ILm2CVrHawhnsnnT2GkzH79o6PPKSkoS9LD5h/ykpIR9xcP8el/axF2qZrC9PxTRBkyfmsbx6WO3H6bFhBixP06IjMX27ixQ+y8z4unu+O+RAMUhKGGlldkr9+YIph665of/w0WQ5xcLNr5q93TGBRZd4aZb9J2Jg5J03bmIme9Dc2k74KdZQj7AtyEKsuh94pDtn6H9s87t4w6SCdU0rmHj8eu/TFsdmcHXiWbiHokDTDx4vXqkmxekxFeWvob41ARZRdL2OrzbfC/DggfX12NLlvzmvBPPy9eIUCpUKxdVeQyP0sDDfZyaRD3y8GqayBX5lSX5JWJjSNe7XXNGGOuNVavIw
- Jx2D95Vz
- SP9r1RYyr6vUHedODehftOWP3Jx2HwTN4mh5NvT1rgfEefKDvwPhfMb6M8U4r1vs15WvroESNPoPbfPwI07gI5+ro5pXFCemIf0dmQhidTCHdrPecFYElnRWspaVZp+T5fZb096+QBXpRDeKFKKgV+Sn2WlcpGRWj2QlCz4ZpcKAamZc6aYs2wZUYBDCdq9q6zw5HRnuVMVErGIu/0M3NN0SfrZSNeIjvwj5CaDF2VZC3rl7l3YiDCLt38AluLP29v1aWpSFGnuEkuMxnIFmyANA752H3g0NbcBejLyyx+lTym/EG9lJMXQXbPdAlyEukCWFvNqzvznyTWCzvJUSDym41ihgRE0eVSwE0CbHu+MhPQe4sVxMRTI0NQ4Pkg35g09lTfIk3OcgL7VWDJsUlZYPQGn6JYTtd27DqGn+xaPaioJqcWiCHIjCoHR9Gqbx+WuM7FVyNBo5jtqEKtZortnZ0JClOleouSYkIDS2+dUoiNFqqD9aus40D03xwpNnCuG+Nn2z5h1iVtLqCkokY/u45tPvOArvg054xNn6vqvDsovY4Yw/0wCpU9InJ+X8fc/ogxi2NrLn0TAmP54oCMqhhyoCeA9S34xC7jHQXa/GDTZuLg+DqkwK5SHlmK7V0kskuHzvoIoh8bLoeZpieISl+oz8toUOTP1mrtnxWz/PZpRlWNnMzifrQMd3q5vMHuUV7VnYjf6FETRrkbo30XQ0Xuta7a/A8nIW9/wYorMlDdzOcWAVc3is9INoJGxA0G1DgrDuCxKOE26IUDDBw3ql+qtJKGIN8+c0RwCbIHK57RWrofpJB0L8xpFQcrkVXJNmL
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798187382-707383
+X-HE-Meta: U2FsdGVkX19K796FoENsGc1oZMCqtfortpyav7kLuHO3BESNqVug9d12b2QYmrQxfXjkMEgbCITnALyBx1Ha5TIHA/XeJ0lQldJU/gmzHc3GZg8EJaFCDkUW1nImgro9BvS4Uq+Nlu7x6KruK7iHkzJUgUsSWpNXhOmh+FbKRQaLo5GG3+vOJaYCZJlm1LCts64s1eoeED95eE46405YioqFuDSmn2/9BC3aL+Ri6wskRbmLajKCYeJXMu9UAGES1znSkCE/5oPC9MTovm8dNRtMZNaY/xqyNwKAFZ2q7Kg2gaql7Q7or7Nmv16IlG35+7Tk9UqmoGv0Leh8HH91K63WKEuZ2R8GLHeYRXYSj8CtfaBwwSaUb5h+8anLDKxkubmeA59XFuWRNJu5eboyQuoemblNfa/cjrw2lzSMDRTDY1IRxE3xD04+YEn99OQJPTugJugtc+Ny2DvCDKj3F8EUE7BVs2Ol8sv/j4aNZBtS6frribgsSKrwyxggn0rYcsTU9QPlT4c/qYdBMcFasNmfbTM8zUKx3y4lU88jtbpbY0uF8j15AVcxhyo9tZ7Heo1s92vYnoz+h1LjBpEDAWUF0x24J1/Qt4KpHV5rxIi6gUgRyc0m9hffjW0qClCWUtgOluYgtaMC/3brmp+fIeIczUj7U8sQsOYSTWldu9i7MrY4pRYuQmHf0RJGc0NDxcdnpzygZmKDqElXahPImod68IVvfhd1es4DJisGS9YlJ6RCQWmAHUWgFenRDR47dEGhP1TwxsmvR8Xs9YLbIuJrC9o5xRw8/k6WKQ+SH9cDi4jkGNLkSBo89CdbFCXYsSMrZ15eb4EB6HlEHsKVBEceONzIv0x8tLHg7ePNmsieU+EYTkLKWYqvj39pxU+H/xz/GgaXJDr2NeZI7TDnjeqnoLh7oBqmZW6QS5SFJIz8L8dzFNQzFjhk+871SCl9wneNIVii+YL6TM97msG
+ 4FlybLVT
+ CpnEqK0BFrzGVlqoCBeDOWF3ss7e/dxvVLNOXnAxJgPrqZpYOEei8Ls/v+NaCathinw6Mnej6NqMCLk+ysUdrthhcULngtqVbAtjdwn3frXN6iziClF9LQlgOhxjked/5JXrWVWD3+CnesRZ6PQqIWSAs4FT6c/U7QfOnMSsKr0BMySsNrajQZxqHcDqVEzEEtjZELwqpOpOO1EuFSZbWFsXYrdSKJVi7Iv/udEc7kEOROsFiJg15FhBkpPfxepUWdILTJgSRwlD5bOlw0W461YfyF8RP3r3x49wDkOmudyIhzgz8jFxQ+vA37K/Ivqn7oOblWCaUKsH5zClkaU/M4HFG9V+acTcXBdYPfIOiKktDxdsnKA062jURgV8hYPGFhD8Fuqblf4yHUQpbvaEr6rxzjtOxWe+OoN6AeCJisG02WYi3GeeBDkipVZvKYnfIw2xFGCsgKSsCucabruDd16O90Xg5x2pKho3tIrfV/4s3bWBphDvbwN7GRBdsoJ8Zn2uz1FdZMaxyAuvjFqPHtTMZAHkRp6B5d/GP/lrd6rBoqAXm7jJ7aaQsluMx4MI0TZQ1RE0bxqQRnaNmlgKURpeSVgbPQlJM0l8DQmnQE6MCEo6wvjbqhc1qvrqCh2KwOchi2Y86LWhf3OTRv7GuGZhUFdTEp1IQTJzivEST6iThFFvD0ujW9lptYzouZqwwMfg9HChxXiZhwmMNGu4XqFB4H3Pv32VNfc+fpE1WU2b4dMLku6Bw09XEVXQUHW6Rb0XBurqjHR4rkQJad6nNAQDafKlYsaBQML7/4EMsvPMl33CkrKz0MseVGpM/qJhvLhb8
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,56 +100,67 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm: missing mm/lru_gen.c kernel-doc directive in mm-api.rst
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] mm: inaccurate Fixes trailer citing af827e090489
+- [Low] mm: commit message falsely claims MAX_LRU_BATCH overshot
+  nr_to_reclaim
 --
 
-commit dfde5d97d6f1d1cc4128a383e30124549d1909e9
-Author: Jinjie Ruan <ruanjinjie@huawei.com>
+commit 0f7e9b9e98597a1340a2059ad9e48d07faff2fd5
+Author: Hui Zhu <zhuhui@kylinos.cn>
 
-mm: move multi-gen LRU implementation to mm/lru_gen.c
-
-This commit moves the multi-gen LRU implementation and its
-referenced-count feedback helpers out of mm/vmscan.c into a new
-mm/lru_gen.c file built under CONFIG_LRU_GEN.
-
-> diff --git a/mm/lru_gen.c b/mm/lru_gen.c
-> new file mode 100644
-> index 0000000000000..4d90ef2b5784f
-> --- /dev/null
-> +++ b/mm/lru_gen.c
-> @@ -0,0 +1,3767 @@
-
-[ ... ]
-
-> +/**
-> + * folio_inc_lru_refs - Update the folio's LRU refs and lazily promote i=
-t.
-> + * @folio: The folio being accessed.
-> + * @flags: The type of ref: FD access, or mapped access optionally with
-> + * executable access.
-> + *
-> + * Used by both cache access (flags =3D=3D 0) and page table access (fla=
-gs =3D=3D
-> + * LRU_REF_MAPPED, optionally with LRU_REF_EXEC).
-> + * Context: The caller must keep the folio alive by a reference or the p=
-age
-> + * table lock of a mapped folio.
-> + */
-> +void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
+> mm: vmscan: hardcode MIN_LRU_BATCH in evict_folio_lists()
+>
+> run_eviction() passed MAX_LRU_BATCH (4096 pages) while
+> try_to_shrink_lruvec() passed MIN_LRU_BATCH (64 pages), allowing the
+> debugfs lru_gen interface to hold the LRU lock for up to 64x longer
+> per scan pass and overshoot nr_to_reclaim before the outer loop checks
+> progress.
 
 [Severity: Low]
-Should Documentation/core-api/mm-api.rst also add a
-".. kernel-doc:: mm/lru_gen.c" directive?
+Is the commit message accurate about MAX_LRU_BATCH overshooting
+nr_to_reclaim?
 
-Documentation/core-api/mm-api.rst currently includes
-".. kernel-doc:: mm/vmscan.c", so moving the four kernel-doc blocks
-(folio_inc_lru_refs(), folio_reset_lru_refs(), folio_inc_lru_refs_walk(),
-and folio_inc_lru_refs_isolated()) into mm/lru_gen.c drops them from the
-generated htmldocs and kernel-doc validation.
+In scan_folios(), both loops already break once isolated reaches
+MIN_LRU_BATCH pages regardless of nr_to_scan, and lru_gen_balance_scan()
+already bounds the combined budget by nr_to_reclaim - sc->nr_reclaimed.
+
+Passing MAX_LRU_BATCH only let run_eviction() hold lruvec->lru_lock
+longer while sorting folios without isolating any, not isolate or
+reclaim more pages per pass.
+
+Also, MIN_LRU_BATCH is BITS_PER_LONG (32 on 32-bit, 64 on 64-bit) and
+MAX_LRU_BATCH is MIN_LRU_BATCH * 64, and the remaining counter in
+scan_folios() counts folios rather than pages.
+
+> Both callers now use the same batch limit, so drop the max_batch
+> parameter and hardcode MIN_LRU_BATCH inside evict_folio_lists().  The
+> outer while loop in run_eviction() iterates until nr_to_reclaim is
+> satisfied, so total reclaim throughput is unchanged.
+>
+> Fixes: af827e090489 ("mm: vmscan: apply proportional reclaim pressure for=
+ memcg when MGLRU is enabled")
+> Suggested-by: Barry Song <baohua@kernel.org>
+> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+
+[Severity: Low]
+Should the Fixes tag cite a different commit, or be dropped?
+
+Commit af827e090489 ("mm: vmscan: apply proportional reclaim pressure for
+memcg when MGLRU is enabled") did not introduce MAX_LRU_BATCH in
+run_eviction() or the batch-size split between the two callers.
+
+The divergence came from 6e9be217a3ce ("mm/mglru: use a smaller batch for
+reclaim"), which lowered only try_to_shrink_lruvec() to MIN_LRU_BATCH,
+and e133f4ece29c ("mm/mglru: balance anon and file scan budget by refault
+rate") later added the max_batch parameter to evict_folio_lists().
+
+An inaccurate Fixes tag can mislead stable backport tooling; consider
+citing one of those commits if this is meant as a fix, or omitting the
+tag if it is a cleanup.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224080308.2694=
-585-1-ruanjinjie@huawei.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224082902.6500=
+5-1-hui.zhu@linux.dev?part=3D1
 
