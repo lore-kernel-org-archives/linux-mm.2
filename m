@@ -1,93 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE82C606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 24 Dec 2026 22:53:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 83C33606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 25 Dec 2026 00:45:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JfA3ThWg
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UctnAGEg
 Received: by kanga.kvack.org (Postfix)
-	id C18176B05B2; Thu, 24 Dec 2026 17:53:01 -0500 (EST)
+	id 529F86B00EF; Thu, 24 Dec 2026 19:45:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BC83D6B05B3; Thu, 24 Dec 2026 17:53:01 -0500 (EST)
+	id 4DAB96B05B0; Thu, 24 Dec 2026 19:45:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B05716B05B4; Thu, 24 Dec 2026 17:53:01 -0500 (EST)
+	id 3F05F6B05B2; Thu, 24 Dec 2026 19:45:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 7AF9E6B05B2
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 17:53:01 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id BEC21C0CD0
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 22:53:00 +0000 (UTC)
-X-FDA: 85580378520.27.6E833C8
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 1ABA66B00EF
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 19:45:13 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 604251A0B8C
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 00:45:12 +0000 (UTC)
+X-FDA: 85580661264.02.39F6C14
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 26DAB1C0005
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 22:52:58 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JfA3ThWg;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf30.hostedemail.com (Postfix) with ESMTP id 919988000D
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 00:45:10 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=UctnAGEg;
+	spf=pass (imf30.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798152779;
-	b=PLW/82BaJT/xbrgyur1Q+MY8146zMUjGpWBwcI+/883TsLgX+4dNMecvdChpaGRlPNMhLP
-	ZQw17sbxhhKDTAxmZugNyplAjm7bYucBYYKbCJ6k0TBqWNuZYQjfTHYsLISeqsPa+c2cQk
-	0t/cyrqvYLawdU6xD1NOcqrNaRmWfzI=
+	t=1798159510;
+	b=IXeX3kuwOUZGKXX9MFzqsBU8BWURNw0Tdh+/W5b5AWWpI3Jii8NxwxlBNffy/JzTcRVx7w
+	7/D7KN1UvV9MLnwSzSkW9tQHrFnkEa7X3s5EPRVVn6h6sC/84XyvfMDTpSVP5+sPMC0QrC
+	mc4SnNP6l0swutAlSarlErAqU9CjdEg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798152779;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798159510;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=GrZSNKgIxsCgsSHblViPONgUAiCXYQUs6YPj/tsyIIo=;
-	b=vF33kUGuO3YcLCLze7AbF8t1j4QF/7GhUDEdOaO15NrSN8yTvt7GNyZdHdWI//redUp5SA
-	2AK2s7ydQiLCr9Kc7sRJh6JHUCg+5kGixwHivL2Cy2JFwO3ORHx5qHZBJKsTLaG9aeCTtW
-	NovXu2v9bQTsFDIWnr1uTCxRDNjFqZs=
+	bh=UL0ODExB0N99o8NtBT4yGhhpQyo72+IkgYJqsqc9EvY=;
+	b=s3qgFdsH8dW/FmW9dnFGxzpWBWThZTQpNeoQbVy9xdToKwbsDAMMla5jHObyuEijITj/Vo
+	UCfGAYWoVrBpcy6Q6s1jhNBuDr0UIgXb9B5qxogGD/8EGwE/qhydeuVW2CmKFTG1ZQRZtW
+	gThNQpj4ZZgwwJEsqPt3KygzF9gEaFE=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JfA3ThWg;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf30.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=UctnAGEg;
+	spf=pass (imf30.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A555660A66;
-	Thu, 24 Dec 2026 22:52:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F387B1F000DA;
-	Thu, 24 Dec 2026 22:52:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798152778;
-	bh=GrZSNKgIxsCgsSHblViPONgUAiCXYQUs6YPj/tsyIIo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JfA3ThWgIcz1+rjyPuHIluvcGgurC9UpL2iqsHn3vGrmXfhpBrN1pA9FV2fRsbwvO
-	 mq/w7HE5Fwimddfqle+QEfS1kiBpMsR4lccmtQKoMURGLhekZMgA7Flq56J/xUAXpz
-	 32rLKunjTkCf5yGq9+ckM6UKTGIm7Fclw6WGQOVsQEOYEjGdJ0O4Tkfrvx9pe4S02g
-	 nqMpm79rTfUqbcogy9opx3six5tQn1UKjwEnY9cRgjtukpTvDx/FGDa/IukUrB2i9w
-	 eeunJPq2pCFdU/J2VjrV8luLqC/Chq5kIkym0ENs3UQk8JtKwsuJsz/P/4EMAvNJSG
-	 MQnUG76T7VJgQ==
-Message-ID: <sashiko-outbox-287731@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 04/10] nilfs2: reject directory growth beyond max
- file size
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nikolai Dokutovich" <ndokutovich@gmail.com>, jack@suse.cz, konishi.ryusuke@gmail.com, brauner@kernel.org, viro@zeniv.linux.org.uk, willy@infradead.org
-Cc: linux-ext4@vger.kernel.org, linux-mm@kvack.org, tytso@mit.edu
-In-Reply-To: <20261223225121.304-5-ndokutovich@gmail.com>
-References: <20261223225121.304-1-ndokutovich@gmail.com>
- <20261223225121.304-5-ndokutovich@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by tor.source.kernel.org (Postfix) with ESMTP id 0C2B36004E;
+	Fri, 25 Dec 2026 00:45:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22A791F000D9;
+	Fri, 25 Dec 2026 00:45:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1798159508;
+	bh=UL0ODExB0N99o8NtBT4yGhhpQyo72+IkgYJqsqc9EvY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=UctnAGEgyFlXKvuE5AlN9ufc7ALmi8xi6SHNthi77jvuAY7JgF3/d+69QhxqWLJOE
+	 mKDuwzwgewY7znzLqpBiiKJGkcd0CLKrYfrtmgh7txdOhzSkDfOZ6FiYqbeXjJR+Yx
+	 EHGQuggXmoMpihPfLQOsYd+6u87zlH1Oza6o7h2Q=
+Date: Thu, 24 Dec 2026 16:45:07 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: "Hui Zhu" <hui.zhu@linux.dev>
+Cc: Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi
+ Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Axel
+ Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei
+ Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Chris Down <chris@chrisdown.name>,
+ "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>, Steven Barrett
+ <steven@liquorix.net>, Oleksandr Natalenko <oleksandr@natalenko.name>,
+ Brian Geffon <bgeffon@google.com>, linux-mm@kvack.org, Hui Zhu
+ <zhuhui@kylinos.cn>
+Subject: Re: [PATCH] mm: vmscan: fix overflow in proportional reclaim
+ protection
+Message-Id: <20261224164507.efcfb46663e46483626988e5@linux-foundation.org>
+In-Reply-To: <20261224070423.55586-1-hui.zhu@linux.dev>
+References: <20261224070423.55586-1-hui.zhu@linux.dev>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 22:52:57 +0000
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 26DAB1C0005
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: 1rr3squesyqur7rqu8h6e966nie3ysgx
 X-Rspam-User:
-X-Stat-Signature: srnb3qo5x8xuodigxyqh6k8ehsroddti
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798152778-290413
-X-HE-Meta: U2FsdGVkX19Q4omxKiv2cTmejlcvAw3BmOPMJq8lLHXH4+ivnGdmHNgPx+XRSUL0EgV619dIHlxsM5teoUl23LTpb2cCC07h5lombYGHq09zRm7iDrNtot5NsWyiXnKwZ3oCcz+imhhsQFOgCDrarkbz3NgJeKv9i/SmXfZ5nuSoiderCs+t3pLcRG8O3HW85EOhHvzRImjo4jzpH3fT1Z7GohERjST/l6NdvCAJXTQkbAqx3Omj2l4BIzbTk4FdbVRnBYXcrYOvh1gHAyEFZRn8tllsvbsbL8CJ5dGTE/Cs3+v/Myy2L7+t4t25r7z/5IHuFBGCfHYWFjcQDwSGx+PSP1AbQhJPmSdrmDt7wRMXTwiE6ZRPVOCYz1wEtL7lJmTVjzFs8MM2hvY74XWsmbag9OvHnj9zE908FZkl/sSYNsuQ0hh640ZGjmh98C2M2eJ/Pc0FrZ60IUDXyBJINv5uc357tWso3OH3BHcsydCWMnE39BrA68b3NGh6B95I8dUIpoTHtstlKGofFhpXnBum0jY6LpU0VrS7EaSLgQntgSjPv/lkm2bO/RIX971oS+0LvVPKaYj+mlCepRQGeENxs1g3AE4+CsiYeU6aR7dZPc8iXbKieaSMi8b4Ph/VbeX4qPDxujnEjyPN0BRtkpeXnV7z/kIPXNNffa5QKsY4tDYk5MCXHdfbP6IuRGvS9MM99WpmCiXKS5gYZYReG9nyVYALvn1EkcRWjRg4he0viCdCBa80QjSFaRAviUJ4HTZTX/efq9T+nyz7gHj+1ft05AKrd6PZqZ3PATE+Q45sz8BwJDHIIJjbl1a0F0NjGyFau0MNg0gIEN5DMke5pVvGqaLzf8HHg+96Z76OEpHd7xvu4ts0OaONLhvsmRGna1Hrd4EronY3orL2c3cCRtOda0Eb1cdzwYni/SZxXcO4guPwxx7LMKbb/FUk1Lj5FbZp2B+rjzMRa0sT2FS
- taogoMjR
- HYByTPJvp/f0b3/NkKiEutUbVyb7dxb5JIoVGPjXvZI1gFenlwKpOxDhtf3tcjbqar6rpUFyRTu49/gey9EbOo2+Th3yz+H1+zZHfIFYdj1W7VDcAZNSxgTt9e/MUKN1RFIPETQ/ZyllRWLLRcTos3IJY6CxkgQHTVobfbrE5k8bb3AM3ulP5nK/+gpRBl4dUEZUT1XJA51rRKEIbifhpwlxegiNC948dw8TRUEry1LtFISSJwnxJN20sewsCcA6F5//2ArSSwsAJUIuCsDOorpUR7Nvtw/fteS1KjOhQoErt/UwtoBAzlrdt0qfxtRb0h+pp1cEgQsvxcJYjEaOBqG+aItttZpNd0p8o/6UUsF3C3HPsH38Ouetke+mL6FFcLMCkKupPSbaG3M/l3xgRIjtJ1A7Hq9avVBEe66xVOF9g/hIGKimR2TinP2ShfJqf83o8GaJVJm58HXMd2akpz34u7NETNFqpgugi6pct/Gfymw3Q8kdPH2F5ts8PiuuEmYKn+Taz6Nat0MyUi1Qvz2zGSJFIu5dyP3ZnViQ67AGbqlWvrkTTjh5C1W7sPknYNZCZjss8QXuhkOS2SNBj1Cdd6cSgCnd0spC9YuZ02AoCcskxBux70TnwNfTKg3rwfzgeELXVYOWqNloLCI/N00BGeUkTNgkJjXj3Z1bN6wxnDyoio+5jYH6vwy/aE7kn7Ry+h9IC6ZXODbnGgaqsCA+nuhYET1+kDaViiVgepdgn7XZy76h61snbje+tecVPiIWyD3tcNoljFYTLofg7Br/cTRzN+fES+PxuQBAwjyPj1UV8rjDLTi3wgTRRE0TTh88+bTtClR71WBNVDoRaz8ihKg==
+X-Rspamd-Queue-Id: 919988000D
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1798159510-122707
+X-HE-Meta: U2FsdGVkX1+dEhTAIfvE5/f8pSq95hi0b+BY1qXwbJK2ghR8uIhDzeeinGcFWUzoc0/cCgu2J/5uEAq7Mq/TJI9MzNzDcMiaveYaU1NovTjyYwr8GDu5pu+UEqb/6JNbtlN+yHK71KBMqtymx79dniFLSDYHVmcjXaitjPJ5Mc4WVwYzEz+S7y+4/k13R/NcEhQmxdjkCzj/NYLGUdaUWyQXMThcv231fHWiQYrFiQWSCHfoRNp24mYkQwXsTfCCSLXn9fmM74DJ1wdxHYapSdX75fQUmWHGLFeB2H6dS9bp5Iw8fG5DJdAeJq196rmMVw+Sk7Sy2xnqVasq3Urw8mngoOMehLL5EZT0Qh3WQROHF3Q9Egth0Te9vufussNZ8sXV4awB7hJNimdwjwr8gXfet5IeoVZxcvk8PZgA3rE/d2C478PWkjyZt3PQ0xEW6HfI39iyW9sIZFDoNtr7cAbhgaEu49Nl/ygfPYMmDw0NufyVUDcIhPNs6w5sVci7MODGJb0Ecxnkz1KvFFL0N8KeOd0W1dTwAKiSPYZrUKdreARwjbqL/NI1QQltbFal1WkjjEy8+xPs1s5HIbfdINi8q1n9FQOwttr9/LvTmp0JnT5A22C3nhs2u/rD82bDHuKH5J5sv3ljYSoKFTAG9s6Qz9HKovhxpq6Mk1jvR7xyx3hp59VtY6hwrH008oiLmp+8r9fN0MGf8d/Ey5WBqajXZOtRmHq4yJolvZ0v1qHiaMEDHBsuPQQX22mIL5O/nV4x5AuJ3FUNI6e+/uxjQ5MBuBhR+Hh8Xn4sjRec9TzMDRm2EPLjocE+R3C21JnfvFX1zP7nIQUsJ8s4E04NGcDiirqv4y2rwJXTKO5VrU/n66xQEXrNqCCi5wtGdahbRFa0rCYZHU0/mPSrGJhknqaN7chVqJMRmYT5+/6gr0gzNYneScKyMrAZapo9XxrcsD6SZVDCSheXx1J4QF1
+ 6mynU7sC
+ RD5Lcks3tBTm0030WoLstlzjJHFZydPX2t/m9ufJAVkEtIiXmZpOLCh5oOJmBKJ+SBz+rMjjhgPV4qJwXLLgk9j3RdPObHRDlh7I5KIurcNEP0S4bDqHH0DI38GYXy+aBzPN8U4nLDAn6/HIly3fi4o37i3PjI6sT4N0Do3xdu7kyuxCi5yNuLq4qp8qenG3UqCgE96K6mu0vP272WbiIOwej6vF4ucAq/nghTCHZjZahTMYdnE0HSJMXwUXYjjUHvwtm5AwBqKyNHtfDX/XQPZmRGFDV4vkjMBXlPJp9ep1h2qcfTc7TewPMC7x5R3V1eKBC4Sdv20aqAjmwA2Q9asM/KoKOFIJ83uHQxhi/KrO3oo/wMOUXhlcfkxdiIPENbRYB+ZyCSHq/M9py00pEHx3UPIGviitomWA/pUJqt5r+crUELauQHIzZ8g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,62 +102,31 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] nilfs2: nilfs_add_link() caches folio at ULONG_MAX before
-  s_maxbytes check
---
+On Thu, 24 Dec 2026 15:04:23 +0800 "Hui Zhu" <hui.zhu@linux.dev> wrote:
 
-commit 23e3551ccc013236238c4dc90f2473ce96914e0f
-Author: Nikolai Dokutovich <ndokutovich@gmail.com>
+> From: Hui Zhu <zhuhui@kylinos.cn>
+> 
+> apply_proportional_protection() computes the scan deduction as
+> scan * protection / (usage + 1) in unsigned long.  On 32-bit kernels the
+> product wraps once it reaches 2^32, so raising protection can increase
+> the scan budget instead of lowering it: with scan and usage both 131072
+> pages, going from 32767 to 32768 pages of protection jumps the pre-shift
+> budget from 98306 to 131072, while the correct value is 98305.
+> 
+> Use mul_u64_u64_div_u64() to keep the product wide.  Since protection <=
+> usage, the deduction never exceeds scan and the result still fits in
+> unsigned long.
 
-nilfs2: reject directory growth beyond max file size
+Thanks.  When fixing a bug please always include a description of the
+worst-case userspace-visible runtime effects of that bug.
 
-This commit adds an s_maxbytes check in nilfs_add_link() before appending
-a new directory chunk at dir_end, returning -ENOSPC when growth would
-exceed the maximum file size.
+$LLM tells me
 
-> diff --git a/fs/nilfs2/dir.c b/fs/nilfs2/dir.c
-> index 30e2ffc13a33c..cfb51aeed3e47 100644
-> --- a/fs/nilfs2/dir.c
-> +++ b/fs/nilfs2/dir.c
-> @@ -509,6 +509,10 @@ int nilfs_add_link(struct dentry *dentry, struct ino=
-de *inode)
->  		kaddr +=3D folio_size(folio) - reclen;
->  		while ((char *)de <=3D kaddr) {
->  			if ((char *)de =3D=3D dir_end) {
-> +				if (dir->i_size > dir->i_sb->s_maxbytes - chunk_size) {
-> +					err =3D -ENOSPC;
-> +					goto out_unlock;
-> +				}
->  				/* We hit i_size */
->  				name_len =3D 0;
->  				rec_len =3D chunk_size;
+: The effect is that on 32-bit kernels a cgroup which is above its
+: memory.low or memory.min can be reclaimed harder than its protection
+: calls for, up to the pressure an unprotected cgroup gets.
 
-[Severity: Medium]
-Can nilfs_add_link() still cache a folio at index ULONG_MAX before
-reaching this s_maxbytes check?
+So I'll add that to the changelog.
 
-On 32-bit kernels at MAX_LFS_FILESIZE (npages =3D=3D ULONG_MAX), once all
-existing pages are full, the loop calls nilfs_get_folio(dir, ULONG_MAX,
-&folio) before checking s_maxbytes.  The out_unlock path returns -ENOSPC
-but leaves that folio installed in dir->i_mapping at index ULONG_MAX.
 
-During nilfs_evict_inode() -> truncate_inode_pages_final(),
-truncate_inode_pages_range(mapping, 0, -1) finds the folio at ULONG_MAX
-and calls truncate_inode_partial_folio(), which wraps
-folio_next_index(folio) to 0 and sets end to 0.
-
-truncate_inode_pages_range() then returns early on "if (start >=3D end)"
-without running pass 2, so any locked or writeback folio skipped in pass 1
-remains in inode->i_data and triggers BUG_ON(inode->i_data.nrpages) in
-clear_inode().
-
-Checking s_maxbytes before calling nilfs_get_folio() when n =3D=3D npages
-(while keeping the dir_end check for sub-page chunks in the last page)
-would avoid caching an out-of-range folio.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223225121.304-=
-1-ndokutovich@gmail.com?part=3D4
 
