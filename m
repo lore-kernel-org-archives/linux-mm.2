@@ -1,99 +1,89 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D7F5B606A321
-	for <linux-mm@archiver.kernel.org>; Fri, 25 Dec 2026 02:16:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EEE85606A68E
+	for <linux-mm@archiver.kernel.org>; Fri, 25 Dec 2026 02:27:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hc+Xt3bQ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Jn5Xcfav
 Received: by kanga.kvack.org (Postfix)
-	id 8612D6B05B4; Thu, 24 Dec 2026 21:16:22 -0500 (EST)
+	id 03B096B05B0; Thu, 24 Dec 2026 21:27:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8128D6B05B6; Thu, 24 Dec 2026 21:16:22 -0500 (EST)
+	id F2CE46B05B2; Thu, 24 Dec 2026 21:26:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 701636B05B7; Thu, 24 Dec 2026 21:16:22 -0500 (EST)
+	id E43356B05B3; Thu, 24 Dec 2026 21:26:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id C5FD96B05B4
-	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 21:16:21 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 16FA9A0A97
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 02:16:21 +0000 (UTC)
-X-FDA: 85580890962.03.11E71EF
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 61363180009
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 02:16:19 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id C4D566B05B0
+	for <linux-mm@kvack.org>; Thu, 24 Dec 2026 21:26:59 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 2233540C6D
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 02:26:59 +0000 (UTC)
+X-FDA: 85580917758.27.DEC1EDE
+Received: from out-30.mta0.migadu.com (out-30.mta0.migadu.com [91.218.175.30])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 0C2AB180006
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 02:26:56 +0000 (UTC)
 Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hc+Xt3bQ;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf24.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Jn5Xcfav;
+	spf=pass (imf24.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.30 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798164979;
-	b=vd/vraAqAFpBZC1cFq6O1yAfDGBd4P5X/1hAjinUpq/2GMLx5+QiA7/8ymNybXrT9eXtIu
-	w9xtxDFLIaWIYiaLV4v1xefivY7wIc3g4rLiG+lJnvJLJKLvT9I8B3mLeofRCJwV4WhDYw
-	ELP4YuiK94fZwHy7Z0H9S5sjCLUkNHQ=
+	t=1798165617;
+	b=IKi2b/MTylSjnDJGDH0CL98uTRrzYDS2652LKOkK3KhRcHOMlu3bjUq2LypR/Be/e9zUcN
+	OU47ZHlyhlT7tYMJtYw/Z1UGcXve4N6Nn1k9QmOMLPRuqwC94EJHLc2Bn6h6gBYxzjb9DF
+	H34eCK1M0rYEq8NCpq8M9AceB6qtfZI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798164979;
+	s=arc-20220608; t=1798165617;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=zOE6b2XmpErlL0x5OqlaCFk449v5mn4xKrZcX87Gybc=;
-	b=jSYWOyi9iX9ShoXdMJIzt5YuZcXQr9pzFWBLINJ6iP10sWYcjg4Ex3mG/4ow3fGSeZLemc
-	UldHmB/HPltkldTVg5SsjB0xuE9RaxSh3oxtH8oqfsNt2LXJQvYOd9wiy700T1ij6edVcx
-	+6SqDNexj0ivMMxIJ95IaoZEpcAfeQo=
+	bh=xn0n4BZbehI+YERr43kp1REN0PsICt5RnkxnjdiB8r0=;
+	b=HOqwtjzmoui8sTNa4/eX9cHjLxPRP0dn0nXgCjGfPaivvsgSI0vjx0mYuJ4HnwG95vBQRJ
+	qxOW62Q8ibz2GKTSZ3HS8U5qlDP2W+FreKnuFHdJYV0nsSY1T9pnuWLmXE6KKaxizlDSor
+	HkEzAB6QLltHCjH8GVa6JjvyZV6As/E=
 ARC-Authentication-Results: i=1;
 	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hc+Xt3bQ;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf24.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9B7DE40DD4;
-	Fri, 25 Dec 2026 02:16:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFE3C1F000D9;
-	Fri, 25 Dec 2026 02:16:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798164978;
-	bh=zOE6b2XmpErlL0x5OqlaCFk449v5mn4xKrZcX87Gybc=;
-	h=Date:To:Cc:Subject:From:References:In-Reply-To;
-	b=hc+Xt3bQO/N4+k6W18ATQvUJkLsIVxn3UF7DTpjWNKYiJzuiHkE3b83xRQ96sFBly
-	 enDwDvfm+LgYz5tPB+MEckR6JFUYIMUzc2NUpiKCp5pdXMUfou8j5gnGPq/OJNtIo2
-	 EIEW13LUQhSS4/nRTLaQCefQya8+WSkotG/d4hL+xJec7ShbqhhyZLcL6ULBvCC9Mm
-	 PU6Gdd57zpeGyKkgblkWNVI8ZX2mY9GQYuUrLkRh7RagjdcwUG4QVL2pGO2ZDHTa0T
-	 es3QZav+jY2KGPa1szgpTQIBT9AFggN7KxYKbcS8jS1od/P0Vs2fQQdZ+Pjq314liH
-	 jeA2WUJUw3JTg==
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Jn5Xcfav;
+	spf=pass (imf24.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.30 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=E0LsBnmKwPH5Jy3PGKPlAabNhWEom4eS/2sPs8vvLq0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798165615; v=1; x=1798770415;
+ b=Jn5XcfavdXGOSDBjsGeMjg9/Og0Y7/czE9W8n2MFNe15wOSdUjpNgLIA9hMNJ9M59PhmRxXK
+ lBamHwPpfK1ZePX2Pzicw7jyXBpIp34iGZ/sDdZA5zc0FmfOgwSfsl2E0cjh89kUrhWVs3vl4cO
+ 4VYQ2g5yr06fo1Jog1nIChbg=
+X-Envelope-To: linux-mm@kvack.org
+Received: by mta11.migadu.com with ESMTPS id 6de97f0624a1d8cd;
+	Fri, 25 Dec 2026 02:26:55 +0000
+X-Mizu-Trace-ID: 6de97f0624a1d8cd
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 25 Dec 2026 10:26:46 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org
+Cc: rppt@kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	kexec@lists.infradead.org, pratyush@kernel.org
+Subject: Re: [PATCH] MAINTAINERS: remove Andrew Morton from KDUMP and KEXEC
+Message-ID: <ay3UZn6kCuMpu5o8@fedora>
+References: <20261222195745.1699770-1-tatashin@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 24 Dec 2026 21:16:17 -0500
-Message-Id: <DNTGAAJI7MQU.11ARCHDDD9E8E@kernel.org>
-To: "Piotr Kubaj" <pkubaj@anongoth.pl>, <linuxppc-dev@lists.ozlabs.org>
-Cc: "Madhavan Srinivasan" <maddy@linux.ibm.com>, "Michael Ellerman"
- <mpe@ellerman.id.au>, "Nicholas Piggin" <npiggin@gmail.com>, "Christophe
- Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)"
- <ritesh.list@gmail.com>, "Shrikanth Hegde" <sshegde@linux.ibm.com>, "Andrew
- Donnellan" <ajd@linux.ibm.com>, "Rohan McLure" <rmclure@linux.ibm.com>,
- "Pasha Tatashin" <pasha.tatashin@soleen.com>, "Andrew Morton"
- <akpm@linux-foundation.org>, <linux-mm@kvack.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [BUG] powerpc/64s: page_table_check false positive on
- PMD-mapped THP
-From: "Pasha Tatashin" <tatashin@kernel.org>
-X-Mailer: aerc 0.22.1-11-g2477b438ad1f-dirty
-References: <20261224225739.20226@anongoth.pl>
-In-Reply-To: <20261224225739.20226@anongoth.pl>
-X-Stat-Signature: bkjfh6co98eg59anxrycyek6xs84max6
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222195745.1699770-1-tatashin@kernel.org>
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 0C2AB180006
 X-Rspam-User:
-X-Rspamd-Queue-Id: 61363180009
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1798164979-512777
-X-HE-Meta: U2FsdGVkX18NUrnHrBWaAx2ID1UazXswXsJym80NnQAek0/COUmqReifdw6bGenxahj6ZxREC9B4Fqdh8SGTTbxTJaRQ880L/ivPR2WX2TU3fHJvfyfV33ErnCRels5dELkqBI21tvqXUgRZ+Azooajd+VFSQkilIK5ugVoPRLUU4x1rap1frqZVPZRmdvv0d/whREg2sfqwbKTySkk9KyYuGQso77pH0n+twkgH6rQQg4S4wJFANNB6/BAuWqwekTGRc60ZBPeJqxgxRX8CrjME+q+DbmBVd+z14FAxhYyw1YinIwXpEWK3CPKdTru9rQKv1VgpXRFa6Jq6/KJvL82+UCtJs/KZ+IAOyAMHi1tVNLdX8FGhzMZppLEZTNoeE8fkTKOqJpdDUVACAK5WLfPJMcHOnN/udlt4vGEeKWdoskqZXczbuOOTTBaMfMTmVD3Sjuow2Lsky6lFhqJv9LJEvkDDyumWB+FnegFv7egSKRoBgYYVsq+NcP0VIiKpqLNwhCS/BVavyKVhIYqrKOxYQvveGgPtYTAjL6DVWJu2zUVbk6or79faeBp75mXMYkO75YIpfSvH5Plg4l11JNWLZi4PoBGlL0XCI+xmS8odm3RjdusnTzrHDa3SnCoEZzpYOYy6G/be1I9g8Q9SSKzIF244OUW0MUyw3INTXbNGLxnsloXzCn2q7LqSm+qzkGrTzT+rcgenNN2bPcyvdejXgBBxkW5thGrbYpeunbCuJ+LogAzhNWG5gkSgQS9pKz9UL/wVTW+xUyewBgBwOk+v/go8/mMqEZNDAmCtUq7jW8hIiqicI+TEc65Kwm7au2u0ZnC5oWIhtwCspjhWnmU1Awdc88NvfUW/tEKI6dqLVqJ58ailJ8Aft9Yf6XZhK2IjUKs2HuhRDB/U7s6jXvXMddiyf5VpQxxZEMXqv4mSkCCZDfiB3QflsYYThhaEvaCpP8zFu/DQFcIO7Vr
- nZnWCM7A
- g3zoD/SV7PT7xxIR0YDKPEQc/AdZUMWp4rAh7bRTywwMBfVoPAgGDTn4FNnKe8uNnfMxqT8izWnjRy3yAbkQXxK3trkgpKrxGiR1uxeyPzUPRpLjipDeyBTzx23B+CVfSSjy79JmR9riOFDyojYd7FDbfV3YON/SiALNdY1L1Wn0QOZs/qLNW5iao0x2Qb7KG/o9hF3eklhTXaDrBXZtBEH5I/cBTXJxTv51hjCH8DRTo7xfGABpm9SD3xn5tQ8bH4HdQeuascJAinEHhBuZfp/ENwTyT9nQlaMsPxEP7jPcbnTMtwZTusfVGJlKhHP3w8OjDoyeYKrMP8wyKIbXm35JHcgjWxVEM4c/1Nlf5Iw2Bw1zdyxTVj3+tUDi75rhrO+ASnI1LIfuDT9jiAeDNl9CflUCB/gToggXUhSpuV9Zdt2YN/gg4iZX8FgUzkEJ1Ejjf6xPcBXJL7Zel+VYC199BAZpcvWm2kplytwU4+hF0K39P5700xkNorY8sJv37t0F380LrVerIqCHoinNuTFnYrWx1SddVHR9Bu9QZUH1iJAt/cxAiTGs5L+pY1COLIbNlw4mGqakd6czycOWAzuWKQrCHIzSMnGtpRb4KlqQ8VMFGVjlaCn0M4Q==
+X-Stat-Signature: o7spjwi1jh8gdyp634y74n58oftbpft3
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798165616-135533
+X-HE-Meta: U2FsdGVkX184GkjpM4MpTS4zvbHKaBVJavuQiXaCqlB9QYpEvmw4T2Kjryy5wTeOhiuTqVMLoLNOck6eW8ZUyEl9hGY3fN34/Ot7yvOAYXGwxkgMCf5x4jIg9n5FF/Wt7YDsfRinaKNhwiO0lwN0s5xe0YRimK3GWg2w2Bz92zadvAT3RlFZ0TkplPW0GkT0X1sJZv+PZVYf1X/S2V9tY9KT6mZWGT2xvsyq2mhZwGRoGdKRRP98gq2mBERG66cNvGYt7v6nuFxVQ1/L4z0HlQodRMZFy1W7z+9ZRoIDKG3xiwkJem2+wKWzU23qpz+xeUMNfrc3AfZc4CTfy7n3KETn1pjHd6eNR3rMrT3qzBuVugyUFcht/YwlbFEe8p/pwAGFeNoi90Q1CAs1kyZ33BujfiNhZJKZLm4CpdJmqtXtFS0jJ/3QjtKs80NEsIfHXtO1IbL28IOBqz+eBSCOPg97R1kDYNoOssTKfgbZMEHMxznjpXCqHPaemG0KaHHZAop3MpW/0VVl0E6FRT5LF2YmlqyWeWEpdWDLC49qPju0gjCiG34OyH4bqeEJ5yyn0P8T2QnQw91cb4fi/lVEtvzjvoZYzmgJNJJi5j74hYXRSu0XdRs/bEodBiyIt8czQ/Vrs2TPT0TKpn6ZtNCEnL8ychOGo83nE64eViDWWT59KEcceSqP7NXVt0njTu6yRyTodvpDMq4wz83VAOra3GIXy93HySxXAV/EtTn8U312+pZ1T2I8j/ot3d3lI5DMMFtMSog8+fKrrTXQ6EC/E/EtTC6vdzi2GEAMISHHv41f+D9TpZDJpz6f9SohOZh/v1Xw7+LXbrwqyJY3TJz+g/ajM6GVK/KJWGoOQejVV62sgUDF9kkplNkOpP2YXHeBDTYL6MK3hQstCkLwWgxOX4kul4lYDaijdd//7jjbfUmXrBJILHDn0rai2uOw0d/fQVU+2mNLu7mcHRYO3cq
+ PNSEljsd
+ jCXibFL1DnLgTjUOOBmGO6x/jby0LQZxXL1MWyP68RqnoNLq5I5B6fVC9xz9z+DBLc4Fom5wYtTERhS+EnGUyjjM66dgE96AoOMazVIF96z37GjvNTG214katugpxcvciotpoHZs2+lakviTk5EdF7bwWFMV42D4p6fKvf/ADuK8NGLi3JT0fJxESSKyiCyDiXs3DJXH1d6RH/t69QCC2Q7K1eDMV80QFrY/rwemNethfSM2Be5p157rIiXK9K5JpObhwC4OwLZqUJohoxZO1BNVqGZdok0V/vps1yNRFAKpSfMknT5RQRl1npjSYW64EAMfx94TPoqlpOmYSO+CSOntTh7nGkuurQSXRKanzbAWhlUgklbX8h1stBmZLBAwIyvs3ah1IeogDVoxXX0gI2o/AKMLxiftc09uZH7t9DqZpptVD1FLhh17vXxHC7CafIJx1ERjwcutTNfG9PqOm3RwN7Gr9zA6/IxKN6Jh4PWctmVsefA5m2zyaMszTaiUay9k6
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,313 +92,48 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu Dec 24, 2026 at 4:57 PM EST, Piotr Kubaj wrote:
-> Hi,
->
-> with CONFIG_PAGE_TABLE_CHECK enabled on Book3S 64, every path that does
-> pmdp_invalidate() followed by set_pmd_at() on a PMD-mapped anonymous THP
-> ends in
->
->   kernel BUG at mm/page_table_check.c:83!
->
-> which is BUG_ON(atomic_dec_return(&ptc->anon_map_count) < 0) in
-> page_table_check_clear(). Nothing is wrong with the page tables: the
-> powerpc hooks drop the count for the same mapping twice. One mprotect()
-> over a THP by an unprivileged process is enough, and with NUMA balancing
-> it happens without anybody asking for it.
->
-> Where I saw it
-> --------------
->
-> Talos II (2x POWER9, PowerNV, radix, 4K pages) running Gentoo's 7.4.0
-> kernel, built with GCC 16.2.1, with
->
->   CONFIG_PAGE_TABLE_CHECK=3Dy
->   CONFIG_PAGE_TABLE_CHECK_ENFORCED=3Dy
->   CONFIG_TRANSPARENT_HUGEPAGE_ALWAYS=3Dy
->   CONFIG_NUMA_BALANCING=3Dy
->   CONFIG_NUMA_BALANCING_DEFAULT_ENABLED=3Dy
->   # CONFIG_HUGETLB_PAGE is not set
->
-> There it fired from NUMA balancing in an ordinary process (vim). Note
-> the [#3]: it was not the first oops of that boot.
->
->   kernel BUG at mm/page_table_check.c:83!
->   Oops: Exception in kernel mode, sig: 5 [#3]
->   LE PAGE_SIZE=3D4K MMU=3DRadix  SMP NR_CPUS=3D176 NUMA PowerNV
->   CPU: 161 UID: 1000 PID: 19009 Comm: vim Tainted: G      D         T   7=
-.4.0-gentoo #2 PREEMPTLAZY
->   Tainted: [D]=3DDIE, [T]=3DRANDSTRUCT
->   Hardware name: T2P9D01 REV 1.01 POWER9 (raw) 0x4e1202 opal:skiboot-ecb1=
-dc7 PowerNV
->   NIP:  c0000000004ecf68 LR: c0000000004ecefc CTR: 0000000000000000
->   REGS: c00000008e60b4e0 TRAP: 0700   Tainted: G      D         T    (7.4=
-.0-gentoo)
->   MSR:  9000000000029033 <SF,HV,EE,ME,IR,DR,RI,LE>  CR: 24424802  XER: 00=
-000000
->   CFAR: c0000000004ec99c IRQMASK: 0
->   GPR00: c0000000004ede84 c00000008e60b780 c000000002664a00 c00000000465d=
-000
->   GPR04: 000000000009fc00 c000000003c255b0 c000000050d00080 c00000000392f=
-728
->   GPR08: ffffffffffffffff 0000000000000001 000000000009fa01 0000000000002=
-000
->   GPR12: 00003610421bc000 c000005ffffd2100 0000361042400000 c00c0000026ef=
-ec0
->   GPR16: bfffffffffff1fee 0000361042200000 8000000000000100 c00000008e60b=
-b30
->   GPR20: c000000072577d80 c0000000ae62c208 c000000002626ca0 8603a09f00000=
-0c0
->   GPR24: 0000000000000009 8003a09f000000c0 0000361042200000 c000000003c25=
-648
->   GPR28: 0000000000000001 c0000000779e1a00 c000000060701090 0000000000000=
-001
->   NIP [c0000000004ecf68] page_table_check_clear+0x1f8/0x3e0
->   LR [c0000000004ecefc] page_table_check_clear+0x18c/0x3e0
->   Call Trace:
->   [c00000008e60b780] [c00000008e60b7c0] 0xc00000008e60b7c0 (unreliable)
->   [c00000008e60b7c0] [c0000000004ede84] __page_table_check_pmds_set+0xb4/=
-0x300
->   [c00000008e60b830] [c000000000054728] set_pmd_at+0x68/0xb0
->   [c00000008e60b870] [c0000000004c5d80] change_huge_pmd+0x310/0x5c0
->   [c00000008e60b8f0] [c00000000043f4fc] change_protection+0x16cc/0x1fa0
->   [c00000008e60bb00] [c0000000004a4214] change_prot_numa+0x74/0x180
->   [c00000008e60bbd0] [c000000000183c8c] task_numa_work+0x4dc/0x7a0
->   [c00000008e60bd10] [c000000000157ce4] task_work_run+0xa4/0x120
->   [c00000008e60bd50] [c000000001d743f4] irqentry_exit+0x504/0x9e0
->   [c00000008e60bdf0] [c00000000001e61c] timer_interrupt+0x19c/0x2b0
->   [c00000008e60be50] [c00000000000a03c] decrementer_common_virt+0x28c/0x2=
-90
->   ---- interrupt: 900 at 0x1090ca6016e0
->   [user-mode registers trimmed]
->   Code: 39090004 41920194 81090004 7d0807b4 0b080000 7c0004ac 7d004828 31=
-08ffff 7d00492d 40c2fff4 7c0004ac 79090fe2 <0b090000> 7faa2040 71490fff 419=
-e002c
->
-> GPR08 is anon_map_count after the decrement (-1).
->
-> Reproducing it
-> --------------
->
-> It reproduces on unmodified v7.4 (kernel.org tarball, cross-built with
-> GCC 16.2.0) under QEMU 10.2.3: -M pseries -cpu power9, TCG, 2 CPUs on 2
-> NUMA nodes, radix, 4K pages, and the same six options as above. The
-> program at the end of this mail does it with one mprotect():
->
->   kernel BUG at mm/page_table_check.c:83!
->   Oops: Exception in kernel mode, sig: 5 [#1]
->   LE PAGE_SIZE=3D4K MMU=3DRadix  SMP NR_CPUS=3D2048 NUMA pSeries
->   CPU: 0 UID: 0 PID: 47 Comm: repro Not tainted 7.4.0 #2 PREEMPT(lazy)
->   Hardware name: IBM pSeries (emulated by qemu) POWER9 (architected) 0x4e=
-1202 0xf000005 of:SLOF,HEAD pSeries
->   NIP [c000000000319568] page_table_check_clear+0x1d8/0x370
->   LR [c0000000003194fc] page_table_check_clear+0x16c/0x370
->   Call Trace:
->   [c00000000367f850] [c00000000367f8a0] 0xc00000000367f8a0 (unreliable)
->   [c00000000367f8a0] [c00000000031a1b4] __page_table_check_pmds_set+0xa4/=
-0x2c0
->   [c00000000367f900] [c000000000068c48] set_pmd_at+0x48/0x80
->   [c00000000367f940] [c0000000002f7f10] change_huge_pmd+0x2f0/0x590
->   [c00000000367f9c0] [c000000000290bec] change_protection+0x174c/0x1f40
->   [c00000000367fbc0] [c000000000291550] mprotect_fixup+0x170/0x4b0
->   [c00000000367fc70] [c000000000291c5c] do_mprotect_pkey+0x3cc/0x570
->   [c00000000367fde0] [c000000000291e28] sys_mprotect+0x28/0x40
->   [c00000000367fe00] [c000000000028d50] system_call_exception+0x250/0x430
->   [c00000000367fe50] [c00000000000d2a0] system_call_common+0x160/0x2c4
->
-> The same BUG, with the same three innermost frames, comes from three
-> callers in mm/huge_memory.c. I triggered each of them under QEMU:
->
->   change_huge_pmd()          mprotect() covering the whole THP
->   change_huge_pmd()          NUMA balancing (task_numa_work ->
->                              change_prot_numa), same trace as on the
->                              Talos
->   madvise_free_huge_pmd()    madvise(MADV_FREE) on the THP
->   set_pmd_migration_entry()  mbind(MPOL_MF_MOVE) of the THP
->
-> PMD splits (partial mprotect() and munmap()), fork() with COW and
-> mremap() of a THP do not trigger it.
->
-> The BUG fires with the PMD lock held, and in the mprotect() case with
-> mmap_lock held for write, so the killed task does not go away. Under
-> QEMU it blocked for good in do_exit() -> acct_collect() -> down_read(),
-> and RCU stall warnings for it started 21 seconds later.
->
-> Cause
-> -----
->
-> 641d47d4c963 ("powerpc/mm: support page table check") added a clear hook
-> to pmdp_invalidate() in arch/powerpc/mm/book3s64/pgtable.c:
->
-> 	old_pmd =3D __pmd(pmd_hugepage_update(vma->vm_mm, address, pmdp, _PAGE_P=
-RESENT, _PAGE_INVALID));
-> 	flush_pmd_tlb_range(vma, address, address + HPAGE_PMD_SIZE);
-> 	page_table_check_pmd_clear(vma->vm_mm, address, old_pmd);
->
-> That is the first decrement (1 -> 0 for a THP mapped once). The callers
-> listed above then install the new entry with set_pmd_at(), and
-> __page_table_check_pmds_set() starts by clearing whatever is in the PMD
-> at that moment:
->
-> 	for (i =3D 0; i < nr; i++)
-> 		__page_table_check_pmd_clear(mm, addr + PMD_SIZE * i, *(pmdp + i));
->
-> What is in the PMD is the entry pmdp_invalidate() left there:
-> _PAGE_PRESENT clear, _PAGE_INVALID set, _PAGE_PTE still set. Since
-> 2f5e576598c9 ("powerpc/mm: implement *_user_accessible_page() for ptes")
-> the Book3S 64 helpers are
->
-> 	static inline bool pte_user_accessible_page(struct mm_struct *mm, unsign=
-ed long addr, pte_t pte)
-> 	{
-> 		return pte_present(pte) && pte_user(pte);
-> 	}
->
-> 	static inline bool pmd_user_accessible_page(struct mm_struct *mm, unsign=
-ed long addr, pmd_t pmd)
-> 	{
-> 		return pmd_leaf(pmd) && pte_user_accessible_page(mm, addr, pmd_pte(pmd)=
-);
-> 	}
->
-> and pte_present() is true for _PAGE_INVALID | _PAGE_PTE on purpose. So
-> the invalidated PMD still counts as a user mapping, the count is
-> dropped a second time (0 -> -1), and the BUG_ON fires.
->
-> x86 and arm64 have the same shape: their pmdp_invalidate() goes through
-> pmdp_establish(), which calls page_table_check_pmd_set(). But their
-> pmd_user_accessible_page() tests the hardware valid bit (_PAGE_PRESENT
-> on x86, pmd_valid() on arm64), which the invalidation clears, so the
-> clear in set_pmd_at() sees nothing to drop.
->
-> Both commits are in v7.0, so I expect 7.0 to 7.3 to behave the same,
-> but I only tested v7.4. Mainline as of 2026-12-24 has the same code in
-> these functions.
->
-> Not tested: the hash MMU, 64K pages, and PUD-sized mappings.
-> pudp_invalidate() got the same hook, and change_huge_pud() does
-> pudp_invalidate() + set_pud_at(), so I would expect the same there.
->
-> This probably went unnoticed because ARCH_SUPPORTS_PAGE_TABLE_CHECK is
-> only selected if !HUGETLB_PAGE, which rules out most distribution
-> configs.
->
-> Possible fix
-> ------------
->
-> Making the Book3S 64 helper test the hardware valid bit, as x86 and
-> arm64 do, fixes it for me:
->
-> --- a/arch/powerpc/include/asm/book3s/64/pgtable.h
-> +++ b/arch/powerpc/include/asm/book3s/64/pgtable.h
-> @@ -551,7 +551,12 @@
->
->  static inline bool pte_user_accessible_page(struct mm_struct *mm, unsign=
-ed long addr, pte_t pte)
->  {
-> -	return pte_present(pte) && pte_user(pte);
-> +	/*
-> +	 * An entry that pmdp_invalidate() and friends have marked
-> +	 * _PAGE_INVALID is still pte_present(), but it is no longer a
-> +	 * translation the MMU can use.
-> +	 */
-> +	return pte_hw_valid(pte) && pte_user(pte);
+On 12/22/26 at 02:57pm, Pasha Tatashin wrote:
+> Kexec and kdump changes have been going through the dedicated liveupdate
+> tree (git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git)
+> for several cycles now.
+> 
+> Remove Andrew Morton from the KDUMP and KEXEC MAINTAINERS entries to
+> conclude the handover. Thanks to Andrew for maintaining kexec and kdump
+> and helping with the transition.
 
-Thanks for the report. I submitted this patch; at least my AI agent
-tells me it is good, so let's have the PowerPC experts chime in.
+Thanks a lot for helping maintain kexec/kdump all these years, Andrew.
+I have learned a lot from you, thanks again.
 
-https://lore.kernel.org/all/20261225021325.1431808-1-tatashin@kernel.org
+Acked-by: Baoquan He <baoquan.he@linux.dev>
 
->  }
->
->  /*
->
-> With this on top of v7.4, in the same QEMU setup, the reproducer passes
-> in both modes, and so do:
->
->   - mprotect() of a whole THP to PROT_READ, PROT_NONE and back, three
->     rounds, then MADV_FREE and munmap()
->   - partial mprotect() and partial munmap() (thp_split_pmd 2)
->   - fork() with COW in the child and in the parent
->   - mremap() of the THP
->   - mbind(MPOL_MF_MOVE) to the other node and back
->     (thp_migration_success 2)
->   - 25 seconds of NUMA balancing on a THP (numa_huge_pte_updates 11)
->
-> There was no BUG or WARNING, and all THPs were freed at exit without
-> __page_table_check_zero() complaining about a leftover count.
->
-> That is all the testing it has had: QEMU TCG, pseries, radix, 4K pages.
-> It has not been run on real hardware, on hash, with 64K pages or with
-> PUD mappings. I do not expect a change at the PTE level, because
-> ptep_modify_prot_start() is not hooked and ptep_modify_prot_commit()
-> uses set_pte_at_unchecked(), but I may be missing a path. Please treat
-> it as a suggestion rather than a patch.
->
-> Tooling note
-> ------------
->
-> Per Documentation/process/generated-content.rst: I used an AI assistant
-> (Claude Fable 5.2, in Claude Code) to analyse the oops, to write the
-> reproducer and the change above, and to run the QEMU tests. This text
-> was drafted with it as well. The Talos II oops is from my own machine.
->
-> Reproducer
-> ----------
->
-> gcc -O2 -o thp-ptc-repro thp-ptc-repro.c; run it without arguments for
-> the mprotect() path, or with "madvfree" for the MADV_FREE path.
->
-> // SPDX-License-Identifier: GPL-2.0
-> /*
->  * powerpc Book3S 64 (radix): page_table_check BUG on a PMD-mapped
->  * anonymous THP.
->  *
->  *   ./thp-ptc-repro            mprotect() the whole THP   -> change_huge=
-_pmd()
->  *   ./thp-ptc-repro madvfree   madvise(MADV_FREE) the THP -> madvise_fre=
-e_huge_pmd()
->  *
->  * Needs CONFIG_PAGE_TABLE_CHECK=3Dy (and page_table_check=3Don unless
->  * CONFIG_PAGE_TABLE_CHECK_ENFORCED=3Dy) and transparent hugepages enable=
-d.
->  */
-> #include <stdio.h>
-> #include <string.h>
-> #include <sys/mman.h>
->
-> #define THP_SIZE	(2UL << 20)
->
-> int main(int argc, char **argv)
-> {
-> 	char *map, *thp;
->
-> 	map =3D mmap(NULL, 2 * THP_SIZE, PROT_READ | PROT_WRITE,
-> 		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-> 	if (map =3D=3D MAP_FAILED) {
-> 		perror("mmap");
-> 		return 1;
-> 	}
-> 	thp =3D (char *)(((unsigned long)map + THP_SIZE - 1) & ~(THP_SIZE - 1));
->
-> 	if (madvise(thp, THP_SIZE, MADV_HUGEPAGE))
-> 		perror("madvise(MADV_HUGEPAGE)");
-> 	memset(thp, 0x5a, THP_SIZE);	/* fault in one PMD-mapped THP */
->
-> 	if (argc > 1 && !strcmp(argv[1], "madvfree")) {
-> 		if (madvise(thp, THP_SIZE, MADV_FREE))
-> 			perror("madvise(MADV_FREE)");
-> 	} else {
-> 		if (mprotect(thp, THP_SIZE, PROT_READ))
-> 			perror("mprotect");
-> 	}
->
-> 	puts("no BUG");
-> 	return 0;
-> }
->
-> Piotr Kubaj
-
---=20
-Pasha
+> 
+> Acked-by: Andrew Morton <akpm@linux-foundation.org>
+> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+> ---
+>  MAINTAINERS | 2 --
+>  1 file changed, 2 deletions(-)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index bbd8d7748bd7..bec10df2bb02 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -14423,7 +14423,6 @@ F:	lib/Kconfig.kcsan
+>  F:	scripts/Makefile.kcsan
+>  
+>  KDUMP
+> -M:	Andrew Morton <akpm@linux-foundation.org>
+>  M:	Baoquan He <baoquan.he@linux.dev>
+>  M:	Mike Rapoport <rppt@kernel.org>
+>  M:	Pasha Tatashin <tatashin@kernel.org>
+> @@ -14772,7 +14771,6 @@ F:	include/linux/kernfs.h
+>  F:	tools/testing/selftests/filesystems/kernfs_test.c
+>  
+>  KEXEC
+> -M:	Andrew Morton <akpm@linux-foundation.org>
+>  M:	Baoquan He <baoquan.he@linux.dev>
+>  M:	Mike Rapoport <rppt@kernel.org>
+>  M:	Pasha Tatashin <tatashin@kernel.org>
+> -- 
+> 2.98.0.rc2.307.g244b56dba8-goog
+> 
 
