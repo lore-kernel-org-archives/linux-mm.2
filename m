@@ -1,146 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 83D28606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 25 Dec 2026 21:37:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9CAC1606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 25 Dec 2026 22:01:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tailscale.com header.i=@tailscale.com header.a=rsa-sha256 header.s=google header.b=gkSRKN9N
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tb+ta3U9
 Received: by kanga.kvack.org (Postfix)
-	id 7C4266B00EF; Fri, 25 Dec 2026 16:37:29 -0500 (EST)
+	id 6E9846B00EF; Fri, 25 Dec 2026 17:01:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 79C166B05B0; Fri, 25 Dec 2026 16:37:29 -0500 (EST)
+	id 699006B05B0; Fri, 25 Dec 2026 17:01:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 663A36B05B2; Fri, 25 Dec 2026 16:37:29 -0500 (EST)
+	id 561FD6B05B2; Fri, 25 Dec 2026 17:01:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 3B36E6B00EF
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 16:37:29 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 616A11201C6
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 21:37:27 +0000 (UTC)
-X-FDA: 85583816934.18.2FE7619
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 5628240003
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 21:37:25 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=tailscale.com header.s=google header.b=gkSRKN9N;
-	dmarc=pass (policy=reject) header.from=tailscale.com;
-	spf=pass (imf07.hostedemail.com: domain of bradfitz@tailscale.com designates 209.85.215.171 as permitted sender) smtp.mailfrom=bradfitz@tailscale.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 207046B00EF
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 17:01:37 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 7F1A3401C2
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 22:01:36 +0000 (UTC)
+X-FDA: 85583877792.02.D742E48
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf20.hostedemail.com (Postfix) with ESMTP id AFBB91C000C
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 22:01:34 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Tb+ta3U9;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798234645;
-	b=yohM/FebPjFjlCOOAUYbV2jMzx8YnofxdYMJQT7dcLLq+mBH+W68HUh4JyOTo3+CyNd1FA
-	ga/AZ5iubmqj4K9HhuXwQOoOHbV72abzTgXmCxQFxM5MXNWrcamLP0ng69sruhXtAT9Tpi
-	dhrllmjXeUliH4JNFrUfMnPGQ/mG+GU=
+	t=1798236094;
+	b=pTdrzK770rQXpOrfOf03MHHC5z42aSvgmJX/jka4mz56a/IVJidTZl0GIlLrvSiw9oOFlh
+	0CY9+ScPUoeltqOvzBNj5zAz2gboPsBQXv7etB5KtaT+jh1hUh4YrD7i3JG4k22RcRmI+8
+	8TPGpm9SLGYnJ7BcxvkTbNXPdWkss24=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798234645;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798236094;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=B+DOWlvOIMPWI3qRWNAi+PYEz2LEO7teQnuHAjtFT80=;
-	b=0YP1Vt/wza51Gd/Blh3ygKB5P8NIdzH06eiTy+e/xvoM5z+aP3ET3mIWwhF39yeK7wWuwS
-	kdZV39FmSnYFJScuHQWSG+3ej7YPvo/J+VcrB+vszJljqApCQAEp8970kLi2Yzwd2fVF16
-	mpZGDWnJOkkT5w+AbNlctzTrKwXX9L0=
+	bh=L9woPP9xTMfBMAbOqrLcav5NorAhGYDs4EIZ6PFMNHo=;
+	b=QPeiniwtdywxozPpKv28yknt4zjSvHniOyUSlDzpISURy4TBYC1Gmbg/w7HdztMDr7D+S0
+	oPKQmweRvnL5nUNus2cYgB/7eQbpguyieNrks3uBtD+yCbrD70cttxiKbTMYamMCBI6Vmr
+	r2c0igi13RUywOG+ZNS65xcACSf/vTc=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=tailscale.com header.s=google header.b=gkSRKN9N;
-	dmarc=pass (policy=reject) header.from=tailscale.com;
-	spf=pass (imf07.hostedemail.com: domain of bradfitz@tailscale.com designates 209.85.215.171 as permitted sender) smtp.mailfrom=bradfitz@tailscale.com
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce15b24ec2fso1457474a12.3
-        for <linux-mm@kvack.org>; Fri, 25 Dec 2026 13:37:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tailscale.com; s=google; t=1798234644; x=1798839444; darn=kvack.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=B+DOWlvOIMPWI3qRWNAi+PYEz2LEO7teQnuHAjtFT80=;
-        b=gkSRKN9Nv7gNX46QAEU5L9ZcAz7mu6tubQIk24GCjkDCQQgJtG8txt9pBvKa2EDPP3
-         N0KlBr8X/OVYI+aA2JgshHT5VL3mw6z6qCXrAGeCwtaEelw+/z/4PnaOMQ6x/gJK3ekc
-         5NDXZCzM8T03RT9sCC9bRjWoQkFGgkzKyyAGHfXbOu3B6SV1opyZ3AplJpzbW14M2se/
-         M/Mujp2JXCYnEAl+1CUGuWXW/0aPuKcjJf4IlBG1Kxn6Mg/po31SVlmir/tL4OjFiOwf
-         KulK9kUH5z9aess4fT2ZsqU86TnYo78V4zgionVqQCX3lDMRuYr2lzsSnIcA/PiTgxD2
-         GkQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798234644; x=1798839444;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=B+DOWlvOIMPWI3qRWNAi+PYEz2LEO7teQnuHAjtFT80=;
-        b=tdv4ljSyauwepfFy0ljlZJMZhoj7ZVa8LBGyUH17iYOABncG9sfM00rDT6E7vDZgI2
-         K6+/87LidFaPhUmIJov+0rvzg7DRfOMV3/bPE+mmoVKT6RckVWjuUuQP9zMS6kHd/6xf
-         CZgrPbBuTm+uZM+8okY1E/C9QWMO1Ez1ul+FhGtyy5Dt1TssFI2Vm21oIwzGzG9Nsq7C
-         DAi9XyuTxP6ye9StXjvpqgXHfkb1E59lsBYYsrtFBbI3i9U95KbEei2CJOSi8vZkkEqQ
-         y/rJgQLo3XYOZj5M/3roBkbvlz4n8LsuvvIsZMhDgxz9UYaEx6Gh8hDiyzS0zgobvY7q
-         uq3Q==
-X-Forwarded-Encrypted: i=1; AL+hErEfc8XShECF/bEsYDy3LUV87eQlUNa7Q9cpCkrFN3t0/iM917qh7fO/XhNVbitUEwDvDG3hGl6XSw==@kvack.org
-X-Gm-Message-State: AB4q+uF2QdY5xF49UAd/aKDtIouU178s270jc2ADAEFrZe1EtdEqXyvH
-	Ph/yiqn7FZKcEKQ21KQK6IuoQ7Q8MASUmsunKb83EfZBlQFpzAY0RsUOYQW8ZrHTUsM=
-X-Gm-Gg: AZFdTZfwlB2TrBgkYbx2th/bbcwVV0vnj8XOrO9E1WfyVkn0LX/fSs638TQfJ2FoKuD
-	vIiqWgiYKRx2hytzgGtVJZF8uh4YSTEdllsSx62T3PncxUoDPH6cSYCNWIO3s92xtue7e9i3BgK
-	sZeZuBueFAWzjyHROUbmWDND62drs9sldfyxPIM5Gm3yMDDgFtiUX7bmhFQ3mc81G91wRHOjIen
-	eU0Rk5BvGgqzIx1gFWIbDus6RjYVBQ5on86wWSjVhRHne2/9RenPL2mXHaFbJT7JUeClHLvuwMa
-	mnyAqlknh8tc25sH5EI7cGmJ/+j3ZLHUB4rpQIAQJCngFY4w250fk72inQZJiQN0SGAPSCqAx7y
-	tJmbLqCDt401KTK75xrU2pyyveSrtyHaYEoUHPaf1TOCwD4mr6ppHKYuddGsVmoTOLTuE19L+YG
-	67/RVbOrTXrx+JaSCOwJY9eKJgpHmFiMDi9/xAx4HFZZZqYkCQDU07TMmDnr9VVCXvSS/06MDP0
-	ijmiAL7URqoEax+nhWXj7RMttdamegF15SHF8qLneoMTYX5bR5azAqTHDpw8QJe3sA96/qfy0f4
-	G82t10Q1lcP/SgPt4Q4C6G7fQt4vWpvFnVSQ3QIo8I854pT9C5ps1UR1rqzpbxS8Tz/EaeI/L+9
-	qAONRcZ9rgHX2Ot7K7worV8Bn5NTer4noXYdkMME=
-X-Received: by 2002:a17:90b:35d1:b0:3bb:ca6b:1d74 with SMTP id 98e67ed59e1d1-3bbca6b2668mr9032427a91.35.1798234643702;
-        Fri, 25 Dec 2026 13:37:23 -0800 (PST)
-Received: from smtpclient.apple ([2602:d1:b4cf:c100:e520:4061:4381:a774])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba839b713sm13716719a91.4.2026.12.25.13.37.22
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Fri, 25 Dec 2026 13:37:23 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.4\))
-Subject: Re: [PATCH v2 00/40] nitro_enclaves: Add support for Nitro Sandboxes
-From: Brad Fitzpatrick <bradfitz@tailscale.com>
-In-Reply-To: <cover.1797062402.git.graf@amazon.com>
-Date: Fri, 25 Dec 2026 13:37:12 -0800
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Arnd Bergmann <arnd@arndb.de>,
- The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
- Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>,
- linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org,
- iommu@lists.linux.dev,
- Paolo Bonzini <pbonzini@redhat.com>,
- Stefano Garzarella <sgarzare@redhat.com>,
- Stefan Hajnoczi <stefanha@redhat.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- diapop@amazon.com,
- mancio@amazon.com,
- mknaust@amazon.com,
- nh-open-source@amazon.com,
- kvm@vger.kernel.org,
- virtualization@lists.linux.dev,
- linux-mm@kvack.org
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Tb+ta3U9;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id B077742EED;
+	Fri, 25 Dec 2026 22:01:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15B861F000DA;
+	Fri, 25 Dec 2026 22:01:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798236093;
+	bh=L9woPP9xTMfBMAbOqrLcav5NorAhGYDs4EIZ6PFMNHo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Tb+ta3U9Whj0P0yvGOj0AMigkrkbUURMMAZ8VbbNu26hfOyhPS8aM6q0CfPqdGGaP
+	 dS22dsrmMyPasnYGCKvQnZ26fQc2ucpJLUUWkYryE35a3BiUu4yaQF0+4rbSmvD12w
+	 Vx2JDk69zQUdni9dwpgsDhpSvsX6uIDsmrYbGcmjcai4W88AO1taTc6NCuMu5fYKXZ
+	 7tIizSNtVPodWSyszZQzFlDTq09DUtsxYZsJ4SN5cAJhBq61JQXHQkZ1ClXi5Go/hz
+	 w9bnzoMWlbt/hr7E0ZxNJTaCQx2VJp9j5k9+SNq2ghKl1XwE7psgdtF+ZHnme4VFzT
+	 Ko0W5ErC+fcaw==
+Message-ID: <sashiko-outbox-288475@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [BUG] powerpc/64s: page_table_check false positive on
+ PMD-mapped THP
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Piotr Kubaj" <pkubaj@anongoth.pl>
+Cc: "Madhavan Srinivasan" <maddy@linux.ibm.com>, "Michael Ellerman" <mpe@ellerman.id.au>, "Nicholas
+ Piggin" <npiggin@gmail.com>, =?utf-8?b?Q2hyaXN0b3BoZSBMZXJveSAoQ1MgR1JP?=
+ =?utf-8?b?VVAp?= <chleroy@kernel.org>, =?utf-8?b?Uml0ZXNoIEhhcmphbmkg?=
+ =?utf-8?b?KElCTSk=?= <ritesh.list@gmail.com>, "Shrikanth Hegde" <sshegde@linux.ibm.com>, "Andrew
+ Donnellan" <ajd@linux.ibm.com>, "Rohan McLure" <rmclure@linux.ibm.com>, "Pasha
+ Tatashin" <pasha.tatashin@soleen.com>, "Andrew Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org
+In-Reply-To: <20261224225739.20226@anongoth.pl>
+References: <20261224225739.20226@anongoth.pl>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <4B8DDBBF-D36F-4489-B5B3-D46AF2D6C7AD@tailscale.com>
-References: <cover.1797062402.git.graf@amazon.com>
-To: Alexander Graf <graf@amazon.com>
-X-Mailer: Apple Mail (2.3864.700.51.1.4)
-X-Stat-Signature: 1xcqp8zq68hrmngjjdyw3ibj1mmhyoc6
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Date: Fri, 25 Dec 2026 22:01:32 +0000
+X-Rspamd-Queue-Id: AFBB91C000C
+X-Stat-Signature: do8gkkgfcchyf3ijkuxu8hcf5j9kmp1p
 X-Rspam-User:
-X-Rspamd-Queue-Id: 5628240003
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1798234645-873100
-X-HE-Meta: U2FsdGVkX19v1gxS/lK888l31oGAvgDw1uiBZd0HAROP+8WI0tVkHbQvKvDYRHHq39pzz4iXvR3PqlyImxqVYO0ywm8XGaf1F5/mO9X5mwAGsNofGb/eiAGxEzLRIGImf2n6qGuiuKaw9efPoZJf2OvUUr5s9+nEtTFc4vo3POj1343KZ8Kx5AIZdb7cJj0iZoajuysDhwPVFY9mHCPLk7SuvL3tY9mQvRVdSv8zfvY1l0wqJW6q0WR9/u7ZHlz/2LcHfZMyVnz7IiPu8lokBwbtQ/ukIGyY9pwK21igIlwEaNJckxIQ+OKeS/euYZA3v2GKq6KU56zMUjdHaIjthAw09Kmk8RNwnNdcRztH+RtmhzjZ/zA2xq/IVAYd8RdxXb1x3cydee55MJN9RsBwH51//UuK2TgIT0ahVLiix4zaQeULh/0UTajL776Ddmuk6viipptMh9QRAsydmveAXqql1FyBk7lIni0lE0ZhEyVsPD98C5QA4zrCgPjGRaO7awf0rHmCPIusFqpP+oGWjhPgz0svnyuEFIq9mW5QEwVVX+hDlflezIhYqrC+xruBRoHvIhi7wY2GL2B2A6Ws3YXty1CGxp3US+BxliC8mFu4cZmDJkcI604PFzyxwmTKJBNV8M2+5HaaN/CuBpp9AWlDOeKAYNTarY1Oeyt75dVJOgJBlGUu0m+YMpzRzCMiIDHB+G3Yt8LkgFjUXXtLGufk0C2gSnMETmzJdPuIZj2HxUl1Og+q9pryTa2/HttsRMcofrbFWAybjb5iZaXI5+yUrtXG/EcQTk+94rW5VSeFbuFyzFe+hJmrCl1rPLq0yaI+hLYSCo8DRkbJ/DNNnvHG+IDGV27Nf/IjjuD97ts5tnBSBr+jz+uviUjSMVlhgigCs5ECyn4bf5s41rtUuqicYeWeXB6EjqASsyG3qQwDiMOf967BoGZPJOVF6LV4R5TEeeuLQOOlzNTu57D
- aEK8jDDD
- XmmVDFcn3X45R9naKhExSKJAu3v7lSpsTHPyQ04VLXBgdemxa4yZUanHSDvl4MgkVBPjGp1UIEnhBftFzUzXCT4TJRKBud3aoQre1pbqW7s8wm5kD2nnSXndfzHfvHWE0DHRv+gTpCFiskFoMFbKZinYPpjh3XNXKLTGdfTZptnYgW/EW3QaRjSm47wVAhDg+5VAorbJGvsOjlufq1KkPmu/2xLVlxVrMACqHxo7P/Glxu7uwJZlTceJ0Uur9oB181ZBlTkW66nMjSmxCU8SU8X5zQJ5JOt6obuiqLrFPa/NM1aD0JXfVml/VRf9HUpXbnrhaLLR1zR5yHyrh5Pu25PtP8JZlgaKwsceVjEfxB2f7r302VYTliX2uGnNx97ihTEcitBQGLuF2Sx9NQIpGDfQHWzufvrBzqV5k0wiIJiTH1SeCA8nR5xSPd92VDvb6oYAGsy/xvSjMkRcMFZUnqNKioXGW/nYx/xztPwzRVfH4kcPJr/dIfYojSB/OIBU/Kc2HMQLMxxH3E23kZPVlqT/eFaJyilO/zQ8JgHQolvrMM73V6phVjQJQfUZ4zyB1Hj4lXdxB8J096FGpnw6iuzjc6gRh1f3gFwfNQ+FNPbM7GAR4L10yqxQYDYke6Lth1kBazfZMdusxcQsSyEJHnKt8+rhixB0CUybmlc4aIHREb9LcQmImvuX12HIPuiEl069DXMYCJufGds+PdoFYIuGard+yWzIPrkvbjy3Hw28uorJGTjHeWouJhlKq4umUwLdbJh6qgn0RypVWPPF28RyM3xTqZlyMZqZ7HINDXXH24WUabO+KvgTj3fQtJACyiQvl
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1798236094-754903
+X-HE-Meta: U2FsdGVkX1/kVrRuhPaoe6WH54PYlrSfxXzQH1wQzrJ1G+Bg8pH4c69kT+jx1CnzLBOOW5zewPNPU5OUEmjkLOEgjhC8ooL7x9/l0KaTjVqBBNn6rfeFNdoi6Lr1u4QjEpxF2go7FUmCIodW96ORWMgj3Y8tUzGmNyMEZnIWCFTSgBCLtUFUCvn8ZzHgHTM/Qm5VgMqqHca9WOGldxruZ51XbiiQ3EBlU3h3thj8N0dwi4t4xIwmps3upSi/A+u5kGpRXebXcFIYNtwwpvj4qJu1v1VwgJ/AY8w60NW4Cv5QN9hqkNICNaaVIzuNTGYlzCGOWmYK25HVoJojTk5uUCCdKBfivnfdPZR/DJSz8R8RvY1CLf/+a/BDzcvJv8Cc4HITY0dVzChIb/eiHW4zA75q7qmyidUQrZlzAQcNhWELuTR0wprTz7mMFVuibHLRHqAFX6gXFhIr3eFL5+v627A4DLftHMFXar+BA/Csv1R6CHsSIIAgjgXQB965GkAmQrbxBrFNylcsXmc2cGwgSNSOW/+Of8sBk/M5QqCUOxyQh+52VxMeNOfouWBjsSqjKhSyd/53OsMtzQWZQSxzz9Igy2fYqKGIi/pnc2EuCWNYo6+McC2XHILb0xQil7LAwhGSPoKpXu5gftM1aQszepfv54RMez/6oIzV8DHuPKMmf1YtlnbOKsgj9DG9Ym2xLPV+x8XBLmrLLZMjpAiobRJqxOONIt8aLhTMuk4yBY6/l0JBx9evABSXyhAVuDLeUNdu5Z1YhhziDZ68YsuZlTDkeqgP85gBOUWS6s5auSmveC/mfaDHKUgH00VEeccPSmCeI9ozYGCdntw5U+ZGPN1lcQ6Al9Kl+JkU2GrfMryGD8TAX2GjW9Y4ILus5MIXSEqKzuuXa+J12udanOajGNvBzzZT4EeAbuIlIEYsQR+FTWjVatUE2QkiF5tUMjH6NTKGmHcnypyfhxu8W4n
+ kGv4/RE2
+ kS6+siI8/T8V+9xpvBNDSxE/mK2t1YluyQ2T2njWwIq7DmLPCdYymO9NFolmaf4Txy3A3TXDCNTbVd9LXFcgtozYllF0kMuwveVkA9h+qmUZrM362oLvwumwV14CUOqsXu2XibH8/IcbVpw2CDdd8MWqOgefhSWuFxRLId9aXVpdQSmNz9v1b/vb2k5GDX1LhyZXe7LbXdjdnkzcptVsApNVOemG2F1+VQBLiJaHFa0nzWghCHlrVA+1tq5frHY2PNY2124jqax8ydn3BZkwzOfIwDoUxn9k5ZPK8cUvJB6mcoKKBXppyrfMtHgujB7U1YU0p7XrTsZq1PRWiSfJ1uHRGnYe5U2w6xHlg9wWrD6MAX1CgwG5T8MJckSF3ti9+8+YDVOpHArGlIIl5FKnRhqRiXPRKwwi5SUkuBhdWCgKD6WCUaZJPxIZbUOpt7c/S/jBoGlAuCfwHzVkCeI33N9NLR93Ke1Jh0oFud7bgVKAzcBGyyRVk2Hu5aV5pytg25T0OKlfwMerAonLazSDwkuQwvkwnWPVp4oBhEQhQARvahcWM3eLK1WO3u8GXub5ASOL00XX3sKO4qkjXanqW5lFetynx93+b1dxmuOo/TsUXH36M0DxlbcED5a9PPTMNDf82/aam4QziThvlUu6V/vg4ex85NbYDh4F9cYhI7oLNuLq/I7udI488K0zMj2jicLI1bd4X9PzP/wsWfi4/J98R5GS8B61DpLa88VAwmUnsNeFiUdsjsyI2lsIo4jSte2AeYsdUXdRaNJzY1A1jVm2gZg9H2299wWgLmYpw6kwsqz+Vd7o328N1bjDFLbo2EzPD7yUj4QwkdixWD22mbURsLgCpV35IwB6hOTxbTNt/zCuloQA4tdPAhIQLibk1CDsAnls78eIK3gu/q33+DHc+10pNVSu1iJS0JaD1EZ+O0lVaVJulD/+Qsw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,326 +100,228 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Alex,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] powerpc/64s: missing Signed-off-by trailer in commit message
+- [Low] powerpc/64s: missing Fixes trailer for commit 2f5e576598c9
+--
 
-Exciting stuff! We hacked up our internal VMM used for CI jobs to use
-this (instead of nested virt on m8i instances) for a dozen different
-OSes and we're loving the speed-up by avoiding nested virt.
+commit 88c6ec5da6e6bbf51e7603a9dafa04f905cbe410
+Author: Piotr Kubaj <pkubaj@anongoth.pl>
 
-Some feedback: (much of it was found by an AI agent, and I tried to
-remove 90% of its useless and awkward wording, but some likely
-survived, sorry)
+> powerpc/64s: page_table_check false positive on PMD-mapped THP
+>
+> Hi,
+>
+> with CONFIG_PAGE_TABLE_CHECK enabled on Book3S 64, every path that does
+> pmdp_invalidate() followed by set_pmd_at() on a PMD-mapped anonymous THP
+> ends in
+>
+>   kernel BUG at mm/page_table_check.c:83!
+>
+> which is BUG_ON(atomic_dec_return(&ptc->anon_map_count) < 0) in
+> page_table_check_clear(). Nothing is wrong with the page tables: the
+> powerpc hooks drop the count for the same mapping twice. One mprotect()
+> over a THP by an unprivileged process is enough, and with NUMA balancing
+> it happens without anybody asking for it.
+>
+> Where I saw it
+> --------------
+>
+> Talos II (2x POWER9, PowerNV, radix, 4K pages) running Gentoo's 7.4.0
+> kernel, built with GCC 16.2.1, with
+>
+>   CONFIG_PAGE_TABLE_CHECK=3Dy
+>   CONFIG_PAGE_TABLE_CHECK_ENFORCED=3Dy
+>   CONFIG_TRANSPARENT_HUGEPAGE_ALWAYS=3Dy
+>   CONFIG_NUMA_BALANCING=3Dy
+>   CONFIG_NUMA_BALANCING_DEFAULT_ENABLED=3Dy
+>   # CONFIG_HUGETLB_PAGE is not set
+>
+> There it fired from NUMA balancing in an ordinary process (vim). Note
+> the [#3]: it was not the first oops of that boot.
+>
+>   kernel BUG at mm/page_table_check.c:83!
+>   Oops: Exception in kernel mode, sig: 5 [#3]
+>   LE PAGE_SIZE=3D4K MMU=3DRadix  SMP NR_CPUS=3D176 NUMA PowerNV
+>   CPU: 161 UID: 1000 PID: 19009 Comm: vim Tainted: G      D         T   7=
+.4.0-gentoo #2 PREEMPTLAZY
+>   Tainted: [D]=3DDIE, [T]=3DRANDSTRUCT
+>   Hardware name: T2P9D01 REV 1.01 POWER9 (raw) 0x4e1202 opal:skiboot-ecb1=
+dc7 PowerNV
+>   NIP:  c0000000004ecf68 LR: c0000000004ecefc CTR: 0000000000000000
+>   REGS: c00000008e60b4e0 TRAP: 0700   Tainted: G      D         T    (7.4=
+.0-gentoo)
+>   MSR:  9000000000029033 <SF,HV,EE,ME,IR,DR,RI,LE>  CR: 24424802  XER: 00=
+000000
+>   CFAR: c0000000004ec99c IRQMASK: 0
+>   GPR00: c0000000004ede84 c00000008e60b780 c000000002664a00 c00000000465d=
+000
+>   GPR04: 000000000009fc00 c000000003c255b0 c000000050d00080 c00000000392f=
+728
+>   GPR08: ffffffffffffffff 0000000000000001 000000000009fa01 0000000000002=
+000
+>   GPR12: 00003610421bc000 c000005ffffd2100 0000361042400000 c00c0000026ef=
+ec0
+>   GPR16: bfffffffffff1fee 0000361042200000 8000000000000100 c00000008e60b=
+b30
+>   GPR20: c000000072577d80 c0000000ae62c208 c000000002626ca0 8603a09f00000=
+0c0
+>   GPR24: 0000000000000009 8003a09f000000c0 0000361042200000 c000000003c25=
+648
+>   GPR28: 0000000000000001 c0000000779e1a00 c000000060701090 0000000000000=
+001
+>   NIP [c0000000004ecf68] page_table_check_clear+0x1f8/0x3e0
+>   LR [c0000000004ecefc] page_table_check_clear+0x18c/0x3e0
+>   Call Trace:
+>   [c00000008e60b780] [c00000008e60b7c0] 0xc00000008e60b7c0 (unreliable)
+>   [c00000008e60b7c0] [c0000000004ede84] __page_table_check_pmds_set+0xb4/=
+0x300
+>   [c00000008e60b830] [c000000000054728] set_pmd_at+0x68/0xb0
+>   [c00000008e60b870] [c0000000004c5d80] change_huge_pmd+0x310/0x5c0
+>   [c00000008e60b8f0] [c00000000043f4fc] change_protection+0x16cc/0x1fa0
+>   [c00000008e60bb00] [c0000000004a4214] change_prot_numa+0x74/0x180
+>   [c00000008e60bbd0] [c000000000183c8c] task_numa_work+0x4dc/0x7a0
+>   [c00000008e60bd10] [c000000000157ce4] task_work_run+0xa4/0x120
+>   [c00000008e60bd50] [c000000001d743f4] irqentry_exit+0x504/0x9e0
+>   [c00000008e60bdf0] [c00000000001e61c] timer_interrupt+0x19c/0x2b0
+>   [c00000008e60be50] [c00000000000a03c] decrementer_common_virt+0x28c/0x2=
+90
+>   ---- interrupt: 900 at 0x1090ca6016e0
+>   [user-mode registers trimmed]
+>   Code: 39090004 41920194 81090004 7d0807b4 0b080000 7c0004ac 7d004828 31=
+08ffff 7d00492d 40c2fff4 7c0004ac 79090fe2 <0b090000> 7faa2040 71490fff 419=
+e002c
+>
+> GPR08 is anon_map_count after the decrement (-1).
+>
+> Reproducing it
+> --------------
+>
+> It reproduces on unmodified v7.4 (kernel.org tarball, cross-built with
+> GCC 16.2.0) under QEMU 10.2.3: -M pseries -cpu power9, TCG, 2 CPUs on 2
+> NUMA nodes, radix, 4K pages, and the same six options as above. The
+> program at the end of this mail does it with one mprotect():
+>
+>   kernel BUG at mm/page_table_check.c:83!
+>   Oops: Exception in kernel mode, sig: 5 [#1]
+>   LE PAGE_SIZE=3D4K MMU=3DRadix  SMP NR_CPUS=3D2048 NUMA pSeries
+>   CPU: 0 UID: 0 PID: 47 Comm: repro Not tainted 7.4.0 #2 PREEMPT(lazy)
+>   Hardware name: IBM pSeries (emulated by qemu) POWER9 (architected) 0x4e=
+1202 0xf000005 of:SLOF,HEAD pSeries
+>   NIP [c000000000319568] page_table_check_clear+0x1d8/0x370
+>   LR [c0000000003194fc] page_table_check_clear+0x16c/0x370
+>   Call Trace:
+>   [c00000000367f850] [c00000000367f8a0] 0xc00000000367f8a0 (unreliable)
+>   [c00000000367f8a0] [c00000000031a1b4] __page_table_check_pmds_set+0xa4/=
+0x2c0
+>   [c00000000367f900] [c000000000068c48] set_pmd_at+0x48/0x80
+>   [c00000000367f940] [c0000000002f7f10] change_huge_pmd+0x2f0/0x590
+>   [c00000000367f9c0] [c000000000290bec] change_protection+0x174c/0x1f40
+>   [c00000000367fbc0] [c000000000291550] mprotect_fixup+0x170/0x4b0
+>   [c00000000367fc70] [c000000000291c5c] do_mprotect_pkey+0x3cc/0x570
+>   [c00000000367fde0] [c000000000291e28] sys_mprotect+0x28/0x40
+>   [c00000000367fe00] [c000000000028d50] system_call_exception+0x250/0x430
+>   [c00000000367fe50] [c00000000000d2a0] system_call_common+0x160/0x2c4
+>
+> The same BUG, with the same three innermost frames, comes from three
+> callers in mm/huge_memory.c. I triggered each of them under QEMU:
+>
+>   change_huge_pmd()          mprotect() covering the whole THP
+>   change_huge_pmd()          NUMA balancing (task_numa_work ->
+>                              change_prot_numa), same trace as on the
+>                              Talos
+>   madvise_free_huge_pmd()    madvise(MADV_FREE) on the THP
+>   set_pmd_migration_entry()  mbind(MPOL_MF_MOVE) of the THP
+>
+> PMD splits (partial mprotect() and munmap()), fork() with COW and
+> mremap() of a THP do not trigger it.
+>
+> The BUG fires with the PMD lock held, and in the mprotect() case with
+> mmap_lock held for write, so the killed task does not go away. Under
+> QEMU it blocked for good in do_exit() -> acct_collect() -> down_read(),
+> and RCU stall warnings for it started 21 seconds later.
+>
+> Cause
+> -----
+>
+> 641d47d4c963 ("powerpc/mm: support page table check") added a clear hook
+> to pmdp_invalidate() in arch/powerpc/mm/book3s64/pgtable.c:
+>
+>         old_pmd =3D __pmd(pmd_hugepage_update(vma->vm_mm, address, pmdp, =
+_PAGE_PRESENT, _PAGE_INVALID));
+>         flush_pmd_tlb_range(vma, address, address + HPAGE_PMD_SIZE);
+>         page_table_check_pmd_clear(vma->vm_mm, address, old_pmd);
+>
+> That is the first decrement (1 -> 0 for a THP mapped once). The callers
+> listed above then install the new entry with set_pmd_at(), and
+> __page_table_check_pmds_set() starts by clearing whatever is in the PMD
+> at that moment:
+>
+>         for (i =3D 0; i < nr; i++)
+>                 __page_table_check_pmd_clear(mm, addr + PMD_SIZE * i, *(p=
+mdp + i));
+>
+> What is in the PMD is the entry pmdp_invalidate() left there:
+> _PAGE_PRESENT clear, _PAGE_INVALID set, _PAGE_PTE still set. Since
+> 2f5e576598c9 ("powerpc/mm: implement *_user_accessible_page() for ptes")
+> the Book3S 64 helpers are
+>
+>         static inline bool pte_user_accessible_page(struct mm_struct *mm,=
+ unsigned long addr, pte_t pte)
+>         {
+>                 return pte_present(pte) && pte_user(pte);
+>         }
+>
+>         static inline bool pmd_user_accessible_page(struct mm_struct *mm,=
+ unsigned long addr, pmd_t pmd)
+>         {
+>                 return pmd_leaf(pmd) && pte_user_accessible_page(mm, addr=
+, pmd_pte(pmd));
+>         }
+>
+> and pte_present() is true for _PAGE_INVALID | _PAGE_PTE on purpose. So
+> the invalidated PMD still counts as a user mapping, the count is
+> dropped a second time (0 -> -1), and the BUG_ON fires.
+>
+> x86 and arm64 have the same shape: their pmdp_invalidate() goes through
+> pmdp_establish(), which calls page_table_check_pmd_set(). But their
+> pmd_user_accessible_page() tests the hardware valid bit (_PAGE_PRESENT
+> on x86, pmd_valid() on arm64), which the invalidation clears, so the
+> clear in set_pmd_at() sees nothing to drop.
+>
+> Both commits are in v7.0, so I expect 7.0 to 7.3 to behave the same,
+> but I only tested v7.4. Mainline as of 2026-12-24 has the same code in
+> these functions.
+>
+> Not tested: the hash MMU, 64K pages, and PUD-sized mappings.
+> pudp_invalidate() got the same hook, and change_huge_pud() does
+> pudp_invalidate() + set_pud_at(), so I would expect the same there.
+>
+> This probably went unnoticed because ARCH_SUPPORTS_PAGE_TABLE_CHECK is
+> only selected if !HUGETLB_PAGE, which rules out most distribution
+> configs.
+>
+> Possible fix
+> ------------
+>
+> Making the Book3S 64 helper test the hardware valid bit, as x86 and
+> arm64 do, fixes it for me:
 
-1) NE_ALLOC_MEMORY zeroes everything twice, and serially (6/40)
+[Severity: High]
+This patch is missing a Signed-off-by trailer.  A Signed-off-by line from
+the author is required by the Developer's Certificate of Origin before a
+patch can be applied.
 
-On a kernel with CONFIG_INIT_ON_ALLOC_DEFAULT_ON=3Dy (the Ubuntu config =
-we
-used), cma_alloc() -> alloc_contig_frozen_range() ->
-split_free_frozen_pages() -> post_alloc_hook() has already cleared the
-pages. ne_alloc_memory_ioctl() then clears them again with
-ne_walk_run(ne_zero_span). The comment about residual data from earlier
-movable use is only true when init_on_alloc is off.
+[Severity: Low]
+This fixes a kernel crash in page_table_check_clear() when
+pte_user_accessible_page() treats invalidated entries as accessible.
+Should this include:
 
-The first clear also serializes. It runs inside cma_alloc() under
-cma->alloc_mutex (and under ne_contig_search_mutex). With cma=3D or
-numa_cma=3D there is one area per node, so every enclave allocation on =
-the
-host queues behind whichever one is currently being cleared.
+  Fixes: 2f5e576598c9 ("powerpc/mm: implement *_user_accessible_page() for =
+ptes")
 
-On a 24 GiB CI runner VM on an m8i.4xlarge (nokaslr cma=3D32G),
-NE_ALLOC_MEMORY(SHARED, nid 0) takes:
-
-                                       1 ioctl  16 threads
-  init_on_alloc=3D1, v2 as posted         4.44 s     2.48 s  (0.185 =
-s/GiB)
-  init_on_alloc=3D0, v2 as posted         2.25 s     0.45 s  (0.019 =
-s/GiB)
-
-We also measured the split directly on an m5.2xlarge (6 GiB, cma=3D8G) =
-by
-rebuilding the series with two runtime knobs on top:
- - zero_skip_inited skips the driver's clear when post_alloc_hook() did
-   it: want_init_on_alloc(GFP_KERNEL) && !want_init_on_free().
- - zero_workers clears an allocation's runs with N system_unbound_wq
-   workers.
-
-                                        1 ioctl  6 threads
-  init_on_alloc=3D1, v2 as posted       1.83-1.99s    1.09s  (0.32 =
-s/GiB)
-  init_on_alloc=3D1, skip 2nd clear         0.93s    0.93s  (0.16 s/GiB)
-  init_on_alloc=3D1, 2nd clear 8 wkrs       1.18s    1.09s
-  init_on_alloc=3D0, v2 as posted           0.92s    0.27s
-  init_on_alloc=3D0, clear on 4 wkrs    0.26-0.33s    0.25s  (0.05 =
-s/GiB)
-  init_on_alloc=3D0, clear on 8 wkrs        0.28s    0.24s
-
-Some takeaways (both self-contained in ne_misc_dev.c, no mm/ changes):
- - Skipping the driver's redundant second clear when
-   want_init_on_alloc(GFP_KERNEL) && !want_init_on_free() is a one-line
-   predicate and halves the cost on init_on_alloc=3D1 kernels (the
-   remaining clear is post_alloc_hook()'s under cma->alloc_mutex).
- - When init_on_alloc is off (upstream defconfig, or sandbox hosts
-   booted with init_on_alloc=3D0), cma_alloc() itself is essentially =
-free
-   and all of the cost is the driver's clear outside the locks. Clearing
-   across system_unbound_wq workers lets a single NE_ALLOC_MEMORY ioctl
-   hit memory bandwidth (~53 GB/s on m8i DDR5, 0.45 s for 24 GiB) and
-   return one fd without VMMs having to split allocations across threads
-   and stitch mappings with MAP_FIXED.
-
-It shows up directly in VM startup time: on m8i.4xlarge, a 14-vCPU /
-24 GiB Linux guest goes from about 5 seconds to 1 second until the
-guest is up and running.
-
-2) Device config: 64 bytes, and no driver writes
-
-max_config_size is 64 (NE_GET_CAPS, and the device_config[64] array in
-ne_add_device_args, 24/40). virtio-input's config is 136 bytes and
-depends on the driver writing select/subsel and then reading back the
-union. The hypervisor serves a static config and doesn't forward config
-writes, so neither Linux nor Windows virtio-input drivers can
-initialize. NE_UPDATE_DEVICE_CONFIG (39/40) covers device -> driver
-updates only. Could the UAPI leave room for a config-write
-notification: an eventfd bound like the info notify index, plus a way
-to read the written bytes and answer? That way the parent can emulate
-devices whose config is request/response, and a larger max_config_size
-would fit virtio-input and other devices with bigger config spaces.
-We'd like keyboard/tablet input for interactive desktop guests
-(virtio-gpu already works), which is what's driving this.
-
-3) Hypervisor behavior that shows up as guest bugs
-
-These aren't driver issues, but a VMM author hits them through this
-interface, and documenting them in ne_overview.rst (or relaxing them on
-the hypervisor side where easy) would help:
-
- - 8-byte MMIO writes to virtio_pci_common_cfg (queue_desc, queue_avail,
-   queue_used) terminate the sandbox. Virtio 1.0 section 4.1.3.1 permits
-   64-bit accesses to 64-bit le64 fields; some of our guest OSes issue
-   64-bit MOVQ stores there and die until patched to use two 32-bit
-   writes.
- - Every NE_ADD_DEVICE function reports PCI class 07:80:00
-   (Communication controller) regardless of its Virtio device ID. Guests
-   whose boot-disk or network scan filters by PCI base class (0x01 /
-   0x02) before driver attach skip virtio-blk/scsi/net.
- - Each queue raises a fixed MSI-X entry (the ne_vq_info msix_entry),
-   whatever the guest writes to queue_msix_vector. Guests that share one
-   vector across queues (such as OpenBSD) lose interrupts. On Windows,
-   virtio-win caps virtio-serial at 2 MSI-X messages, and host->guest
-   data never arrives; we suspect the same cause.
- - Writing queue_select >=3D num_queues doesn't yield queue_size 0; the
-   previous queue stays selected. Drivers that probe for the number of
-   queues end up overwriting a real queue's ring addresses.
- - The legacy 8259 doesn't deliver interrupts. That's fine for UEFI
-   guests, but an OS that uses it before switching to the IOAPIC gets no
-   clock.
- - hypervisor_matched_flags reports 0x3fc0 here, i.e. bits 10 and 12 as
-   well, which the UAPI doesn't name.
-
-4) Smaller things
-
- - Guest RAM hot-add: NE_ADD_MEMORY_REGION is init-state only. For
-   hibernated guests, resume requires the original RAM size, so being
-   able to add RAM later would let one image serve several VM shapes.
-   We understand this is likely a hypervisor feature first.
- - Mapping a SHARED allocation 2 MiB-aligned is left to the VMM (we
-   reserve and trim). A sentence in the docs on whether alignment =
-matters
-   for the mapping, as opposed to the allocation, would save the next =
-VMM
-   author a round trip.
-
-In any case, we're loving this new AWS feature. Thanks!
-
-Tested-by: Brad Fitzpatrick <bradfitz@tailscale.com>
-
-Brad
-
-
-> On Dec 16, 2026, at 1:54=E2=80=AFAM, Alexander Graf <graf@amazon.com> =
-wrote:
->=20
-> Nitro Sandboxes [1] are a new EC2 feature that build on top of the
-> technical foundations of Nitro Enclaves - an EC2 feature that allows
-> you to spawn a virtio-vsock-only VM sibling constructed out of =
-resources
-> donated by the VM you execute in.
->=20
-> Nitro Sandboxes build on that concept and the same hypervisor =
-interface,
-> but add the ability to implement virtio devices in the parent, run =
-vCPUs
-> oversubscribed, add device hotplug support and allow to spawn a =
-sandbox
-> without attestation, but shared memory. They also boot a full EC2-like =
-VM
-> that runs with a UEFI stack and executes the EIF-wrapped kernel as =
-UEFI
-> executable.
->=20
-> In combination, Nitro Sandboxes provide a way to create a confidential
-> compute VM for almost all workloads, but without the biggest gaps that
-> other confidential compute offerings have: The parent has no timing
-> control and the parent also has no control over the base device model,
-> such as timers, PCIe, UART, etc. All base devices are implemented in
-> Nitro.
->=20
-> This series adds parent-side support for Nitro Sandboxes to the
-> nitro_enclaves driver.
->=20
-> This supports adds a few non-obvious technical foundations:
->=20
-> guest_memfd like CMA allocator - With Nitro Enclaves, memory came from
-> hugetlbfs and user space maintained visibility into it. That led to a
-> few problems. With this new enablement, we add a guest_memfd like
-> allocator that seeds from CMA, allows the parent to seed the EIF =
-before
-> hand-over and then loses any mechanism to access donated memory. =
-Thanks
-> to CMA, it also provides much larger contiguous chunks than 2M huge =
-pages.
->=20
-> Virtio notifications - To implement virtio in the parent, we need to
-> handle notifications in both directions. Parent to sandbox goes =
-through
-> a BAR write; sandbox to parent through multiplexed IRQs. We provide
-> eventfd support in both directions, which also enables vhost support.
->=20
-> NUMA - With Nitro Sandboxes, NUMA became a first class citizen and all
-> APIs now support NUMA targeting.
->=20
-> Memory Donations - Every sandbox requires hypervisor memory. To allow
-> for a larger scale of sandboxes you can run, we add a way to donate
-> memory from the parent to the hypervisor. The user visible effect of
-> that is that there is a slot limit sysfs file which you can increase.
-> On write, we allocate physically contiguous CMA memory and donate it.
->=20
-> This series depends on v3 of "nitro_enclaves: Fix enclave release, =
-command
-> retries and the CPU pool", which I posted earlier at
-> https://lore.kernel.org/r/cover.1797062400.git.graf@amazon.com
->=20
-> I used Kiro, an AI coding assistant running Claude Opus and GPT =
-models,
-> to draft the initial code and patch descritptions.
->=20
-> I validated all new functionality on x86_64 and arm64 as well as =
-ensured
-> that Nitro Enclaves are still fully functional after this patch =
-series.
->=20
-> [1] =
-https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandb=
-oxes.html
->=20
-> Alex
->=20
-> Changes in v2:
->=20
->  - Rebase onto v7.4-rc6
->  - Allow NE_ALLOC_MEMORY on a running enclave
->  - Say "flags" instead of "flag word" in the uapi header
->  - Rebase onto the reworked CPU pool fixes (Sashiko)
->  - Say the slot pool granule size in the donation patch
->  - Charge NE_ALLOC_MEMORY to the user instead of to the mm
->  - Copy from user space before taking a lock the event worker waits =
-for
->  - Show slot_pool only on a device with a slot pool, and make limit =
-root
->    only
->  - Refuse NE_SET_INFO_PAGE, NE_ADD_DEVICE and NE_UPDATE_DEVICE_CONFIG =
-on a
->    slot without NE_ENCLAVE_PCIE_MODE
->=20
-> v1: https://lore.kernel.org/r/cover.1794300002.git.graf@amazon.com
->=20
-> Alexander Graf (40):
->  nitro_enclaves: Allow the CPU pool to span NUMA nodes
->  nitro_enclaves: Add NE_ADD_ANY_VCPU
->  nitro_enclaves: Expose CPU pool state under sysfs
->  nitro_enclaves: Document multi-NUMA CPU pools
->  dma-contiguous: add dma_get_numa_cma_area() accessor
->  nitro_enclaves: Add NE_ALLOC_MEMORY ioctl
->  nitro_enclaves: Add NE_MEMORY_SHARED
->  nitro_enclaves: Add NE_ADD_MEMORY_REGION
->  nitro_enclaves: Document the memory pool
->  nitro_enclaves: Add NE_CREATE_VM2 with a launch flag word
->  nitro_enclaves: Add NE_ENCLAVE_PCIE_MODE launch flag
->  nitro_enclaves: Name the device's error codes in the UAPI header
->  nitro_enclaves: Log a reached device limit at info level
->  nitro_enclaves: Add NE_SET_INFO_PAGE
->  nitro_enclaves: Document the info page in the memory pool
->  nitro_enclaves: Turn the command reply into a per-command union
->  nitro_enclaves: Add the slot pool donation commands
->  nitro_enclaves: Donate memory for the slot pool
->  nitro_enclaves: Add the slot pool growth commands
->  nitro_enclaves: Add a helper to grow the slot pool
->  nitro_enclaves: Document the slot pool
->  nitro_enclaves: Expose slot pool state under sysfs
->  nitro_enclaves: Add the device add command
->  nitro_enclaves: Add NE_ADD_DEVICE
->  nitro_enclaves: Read the interrupt multiplexer geometry at probe
->  nitro_enclaves: Donate a bitmap page per multiplexed vector
->  nitro_enclaves: Dispatch multiplexed interrupts to per-queue bindings
->  nitro_enclaves: Add NE_SET_NOTIFY_EVENTFD
->  nitro_enclaves: Report the device's info notification
->  nitro_enclaves: Count multiplexed interrupts under debugfs
->  nitro_enclaves: Map the doorbell window at probe
->  nitro_enclaves: Add NE_SET_VRING_CALL
->  nitro_enclaves: Assert the layout of the ioctl argument structs
->  nitro_enclaves: Pass on the Nitro Sandbox launch flags
->  nitro_enclaves: Add NE_ENCLAVE_DIRECT_MODE
->  nitro_enclaves: Add NE_ENCLAVE_PCIE_HOTPLUG_MODE
->  nitro_enclaves: Add NE_ENCLAVE_CPU_OVERCOMMIT_MODE
->  nitro_enclaves: Add NE_GET_CAPS
->  nitro_enclaves: Add NE_UPDATE_DEVICE_CONFIG
->  nitro_enclaves: Document the driver side of Nitro Sandboxes
->=20
-> .../sysfs-devices-virtual-misc-nitro_enclaves |  235 +
-> Documentation/virt/ne_overview.rst            |  256 +-
-> MAINTAINERS                                   |    1 +
-> drivers/virt/nitro_enclaves/Kconfig           |    3 +
-> drivers/virt/nitro_enclaves/ne_misc_dev.c     | 5071 +++++++++++++++--
-> drivers/virt/nitro_enclaves/ne_misc_dev.h     |  206 +-
-> .../virt/nitro_enclaves/ne_misc_dev_test.c    |   22 +
-> drivers/virt/nitro_enclaves/ne_pci_dev.c      | 1600 +++++-
-> drivers/virt/nitro_enclaves/ne_pci_dev.h      |  599 +-
-> include/linux/dma-map-ops.h                   |    7 +
-> include/linux/sched/user.h                    |    2 +-
-> include/uapi/linux/nitro_enclaves.h           | 1184 +++-
-> kernel/dma/contiguous.c                       |   36 +
-> samples/nitro_enclaves/ne_ioctl_sample.c      |   10 +-
-> 14 files changed, 8546 insertions(+), 686 deletions(-)
-> create mode 100644 =
-Documentation/ABI/testing/sysfs-devices-virtual-misc-nitro_enclaves
->=20
->=20
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> prerequisite-patch-id: 258b8c18168db49aacbda5156e33978b539666ab
-> prerequisite-patch-id: 542b3d78fda912095b75a49becd1b93109befdbc
-> prerequisite-patch-id: d7dba80cf6cdbf80d26679dffff1d65cfb3792ac
-> prerequisite-patch-id: 318368e966c1925652b7976948f435d42b87c72f
-> prerequisite-patch-id: eb35b5d713e7f50f6d1d02310c9afe10b1628fc6
-> prerequisite-patch-id: 39a95bffd55d3e0bd5a182da5693a56feb3458de
-> prerequisite-patch-id: 3e5dd7616829c0abbb67e96bb0a85e70d2ffa595
-> prerequisite-patch-id: 759b5920f842d70e675770608d9088639c10559e
-> prerequisite-patch-id: 99c6606e7b7703701a4eb6f3143d5594e148ec62
-> prerequisite-patch-id: 9ddb5b971ed5bc15b8d3299b2d8a1be6a02e8263
-> prerequisite-patch-id: e9cc48b0a3df828a115fbca1614cb9e0db1739ea
-> prerequisite-patch-id: cd88e7e7f3fc9f53d05c980425b3a4495bf2a4be
-> prerequisite-patch-id: a0c3a56907acac2297c800209faa2849a8df0e48
-> prerequisite-patch-id: 5b5b5f137ac6385c24e6fe7e4a3a0aafe2194e19
-> prerequisite-patch-id: ddda591788e29d6e811920b733ff00e7064bb806
-> prerequisite-patch-id: b94dfc8bb1039740d88a30535445bb7b3dd1fe74
-> prerequisite-patch-id: 35f5f0582930d62f9976cfc2dbb093e98d99b632
-> prerequisite-patch-id: 883f545a287b207705785ae2b7043dc17c6b83ab
-> prerequisite-patch-id: 9085d4b799e82556e746b9804f2cb6330edc6953
-> prerequisite-patch-id: ea86014bb784ac8a8e69a1ccc60cbbcbdb412f13
-> prerequisite-patch-id: 63dff43da52934a6e6f5e65c3e235a7114b6b4dc
-> prerequisite-patch-id: 6474ee2f62b79962a32f166348518d172cfcb938
-> prerequisite-patch-id: f53ee22764b5f13708cacd3e48a59a82d71a270c
-> --=20
-> 2.47.1
->=20
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224225739.2022=
+6@anongoth.pl?part=3D1
 
