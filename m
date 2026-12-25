@@ -1,90 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9BF87606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 25 Dec 2026 10:39:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 65F50606A31F
+	for <linux-mm@archiver.kernel.org>; Fri, 25 Dec 2026 10:40:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Osx+BNQr
+	dkim=pass (2048-bit key) header.d=sony.com header.i=@sony.com header.a=rsa-sha256 header.s=s1jp header.b=MlcSweuO
 Received: by kanga.kvack.org (Postfix)
-	id 4E7986B05B2; Fri, 25 Dec 2026 05:39:42 -0500 (EST)
+	id 49B136B05B4; Fri, 25 Dec 2026 05:40:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4BF0C6B05B3; Fri, 25 Dec 2026 05:39:42 -0500 (EST)
+	id 471846B05B5; Fri, 25 Dec 2026 05:40:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3D7F76B05B4; Fri, 25 Dec 2026 05:39:42 -0500 (EST)
+	id 3AF676B05B6; Fri, 25 Dec 2026 05:40:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 142B66B05B2
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 05:39:41 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 73DC91C1E14
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 10:39:41 +0000 (UTC)
-X-FDA: 85582159362.18.D27922C
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 7D7B340005
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 10:39:38 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=163.com header.s=s110527 header.b=Osx+BNQr;
-	dmarc=pass (policy=none) header.from=163.com;
-	spf=pass (imf12.hostedemail.com: domain of shawnq1@163.com designates 117.135.210.5 as permitted sender) smtp.mailfrom=shawnq1@163.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 13D946B05B4
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 05:40:13 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 6118040CCE
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 10:40:12 +0000 (UTC)
+X-FDA: 85582160664.26.5F353CF
+Received: from jpms-ob02-os7.noc.sony.co.jp (jpms-ob02-os7.noc.sony.co.jp [211.125.139.72])
+	by imf09.hostedemail.com (Postfix) with ESMTP id A493014000C
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 10:40:09 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=sony.com header.s=s1jp header.b=MlcSweuO;
+	dmarc=pass (policy=none) header.from=sony.com;
+	spf=pass (imf09.hostedemail.com: domain of friendy.su@sony.com designates 211.125.139.72 as permitted sender) smtp.mailfrom=friendy.su@sony.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798195179;
-	b=GdYPF9gUtacr3puwGz2lK0zb8Kf4syus4+soNQlVDq2Qr6lqedUMgrKLlWuUnriiaaQ5pd
-	pBooI6WsNV1MbNNmdLQGgi/TVZWSSvWg0cjBuOsObBJisdAUHH01y3bgapYHpYclPnddni
-	bW9v0rZvqeqRRtUtlD/EH3y4JI66svs=
+	t=1798195210;
+	b=SIMjTeZebrztDax9BNwU/DAN6EAJuwewgKSNlVNPMmieVUptBJNkdrXkzYnenrri8hAdBi
+	1X0beZOYW5hU0Y1jzK+Khgv8PWdGAW8cRN1rzrOBh0VxNMdpdn3iwz/HQBHFkJKOhLJjm2
+	mzp/umIWP+sZ/m9ZSbioJjL7Zzj3sTs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798195179;
+	s=arc-20220608; t=1798195210;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=7qA3oaY4KNeW2Uhss1iYza6GFunfVTrwjVlwURT6wEo=;
-	b=8pqYiTD2AQedjTqV5fm3ScBg8iQQr480i/7qAjsWF+AQaM0RCrglfulZcmsAECm1CA8XZL
-	KOqKyAbbaTJlokMbwxeuqCVSxAb3oHrSmqUX+PWpB1boa9ElQBHby70tPcUgXEijhLawkq
-	32m0eg39tR6qHNbQ2JJhkWRiLbEiJl0=
+	 in-reply-to:references:dkim-signature;
+	bh=HJWj5Q/xw9cKWKrjV38C5cprtYC8s4qnRW/maBft/Hk=;
+	b=YrG2m0F3mio1EmKr6B2+pTXbTwIpQFYJcGJVYWu57ENQKsjk8e6w1ufsWAEmSQ7HkLTig6
+	Y2TaQvmorqYk4inewVizgpdBrzceu5wdW2f7DIMEFYs5hW3aiMnW6q/lmz7HwahG2EpiK3
+	1DAzwE8U8X6GecgbCUDRpclsXy3v5PQ=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=163.com header.s=s110527 header.b=Osx+BNQr;
-	dmarc=pass (policy=none) header.from=163.com;
-	spf=pass (imf12.hostedemail.com: domain of shawnq1@163.com designates 117.135.210.5 as permitted sender) smtp.mailfrom=shawnq1@163.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=7q
-	A3oaY4KNeW2Uhss1iYza6GFunfVTrwjVlwURT6wEo=; b=Osx+BNQrFtaqIb4dn/
-	xsqThCOX4fb9QDoe8xU6QPJQ2lKwe5L44Gdj6zvgM1tuj1BNqbix86EAcioSnpke
-	vdJ4B2iqXtt1ZkF8N8E5BRCd33TqLUVJYAYRhqy/mDwaL11ve3hNnM2iwqaD4g73
-	MBODBjTDAp0pKU0bfBxu4KsmY=
-Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3H5vhRy5ro6NhRg--.32958S2;
-	Fri, 25 Dec 2026 18:39:30 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: peterx@redhat.com
-Cc: akpm@linux-foundation.org,
-	rppt@kernel.org,
-	linux-mm@kvack.org
-Subject: Re: [PATCH] mm/userfaultfd: wake copied pages after result copyout faults
-Date: Fri, 25 Dec 2026 10:39:29 +0000
-Message-Id: <20261225103929.2552835-1-shawnq1@163.com>
+	imf09.hostedemail.com;
+	dkim=pass header.d=sony.com header.s=s1jp header.b=MlcSweuO;
+	dmarc=pass (policy=none) header.from=sony.com;
+	spf=pass (imf09.hostedemail.com: domain of friendy.su@sony.com designates 211.125.139.72 as permitted sender) smtp.mailfrom=friendy.su@sony.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=sony.com; s=s1jp; t=1798195210; x=1829731210;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=HJWj5Q/xw9cKWKrjV38C5cprtYC8s4qnRW/maBft/Hk=;
+  b=MlcSweuOWJKUZhY6lAgIMj1V9R/McFP1PHHKIwfmXDJSmsmOOety3PPn
+   RvBw/lhBIHEnGzbmiZcHxjWp1zFAmLn0g8rUqXU4P/QRwRTcuRzF8B5um
+   WkoUBBO2jmo5H7WnIZCXufeZQQXr2FK8u71IssdVds0p4P+8idwNpbk13
+   7PZagcSmSVZZznPF4JXDvP1hQJdO1QX/n2wACzPbNzoWHximOXRedhM7j
+   5qoKSpbk8HVDMwx1QC9c4n+lihFN2wV7kJx/9eFhXWxb2cAmprtNtEKtN
+   zRd2RY8p3oxbra682hfbSaIdJxt1XiBLgsVyGn6MYOPAQsg+DvFcswAf4
+   Q==;
+X-CSE-ConnectionGUID: 7tWg9VhVTr+RNgMupR5d+w==
+X-CSE-MsgGUID: Ur9HLDFfRlGaywR3vgv/AA==
+Received: from unknown (HELO jpmta-ob02-os7.noc.sony.co.jp) ([IPv6:2001:cf8:acf:1104::7])
+  by jpms-ob02-os7.noc.sony.co.jp with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 25 Dec 2026 19:40:08 +0900
+X-CSE-ConnectionGUID: eOjKKXIhQUSPC/ot8bgukg==
+X-CSE-MsgGUID: O5TWCETWTvmlGEl+WYlwUw==
+X-IronPort-AV: E=Sophos;i="6.27,166,1786978800"; 
+   d="scan'208";a="82289230"
+Received: from unknown (HELO cscsh-5109200313..) ([43.82.111.223])
+  by jpmta-ob02-os7.noc.sony.co.jp with ESMTP; 25 Dec 2026 19:40:06 +0900
+From: Friendy Su <friendy.su@sony.com>
+To: Alistair Popple <apopple@nvidia.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-fsdevel@vger.kernel.org,
+	nvdimm@lists.linux.dev,
+	linux-mm@kvack.org,
+	Daniel.Palmer@sony.com,
+	Yuezhang.Mo@sony.com,
+	Friendy Su <friendy.su@sony.com>
+Subject: [PATCH v1] mm/truncate: drop inodes cache for dax inodes
+Date: Fri, 25 Dec 2026 18:37:21 +0800
+Message-Id: <20261225103721.917743-1-friendy.su@sony.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <ayvrBXi4lOGTE7s7@zhexu-thinkpadt14gen5.rmtcaon.csb>
-References: <20261207144353.4092886-1-shawnq1@163.com> <ayvrBXi4lOGTE7s7@zhexu-thinkpadt14gen5.rmtcaon.csb>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H5vhRy5ro6NhRg--.32958S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUeL05UUUUU
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8QJwfmsuR+JTQQAA3P
-X-Rspamd-Queue-Id: 7D7B340005
-X-Stat-Signature: 3x1areszur6ka1stu7nzso4yf1uuas9o
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1798195178-794084
-X-HE-Meta: U2FsdGVkX189Zl4tVgBPbId+LtfOctW++E/Z+UkJztKpkCstAss6c+/GzVrrWwKDLcR3QL/zcjHaFypejcbuiT40e0S93Vbaz1G996FGOOyV+BYiTpmkHCtx++oZf5utAFEIQNMuaqSvo4UV3Hv112TWi++1glYHe5ssbzq7mh5Dh9ZsOmQVIc/99GtFRUygbjFwtK4lLWLgMrYCQi1xpYi31xmEM3aUOW8EGMV1QbuwJXxfIPV+I04p3AeeOKuJJgfXNgX8el56a9S+SivD0NddUztjaziyGJ3BVOx5+EV2+gG1jAgYIpCI8/ghyvDdwtuX33qA5h90BfZpym5DfJkN9o2gq2PBiVDru8Yl+Mb4tvDrvVnp64/bHzXmw582rLpgN4Y7xKqmgEB3xfuaPpNh+YrarJRmrG8fZXWhy+YXwNYT+Q5Q1Yw3FfSrfj5lNAAc7ccPelDOxXw5BBAQiECHKBDySyU4F6u6qrydjdNybLwp6ASGZp4og0/8pT1OwwuyH68vH6z+qa3JF55SmBbl0D4uhp1j/oVevr+Jf0H1Mn5Tx8G7a30yEEdk/IRHpQyiwMOPB6IfTIBsBMCxsEJBO6GxEG0MKrAqzngdTpyqucsK1+n5Ebkf6XaUV9diU3pt/QNTJIA1ZqTFdwy08wssSvc2heI6gc/VVgreT+JGW0XNNgeh3lNraY420XrL/0W4p49mTTo4gJXuacDXXLpDI1sPf9tuct4kkvTX4vd0jQQZaE7/CxQnDVUOV7QzgFe3bK5Uew5QKEZvKGf4diRqwTCCM69ndOtmxjCSudZdEJ46VU+6S+WuRwOjxk8zikKcgnWPBUdW9dFbw0smxAaZjHPmbuVtL25XgzQKAdHA1J6TMG1iJnTUGftyACLAZ387oGFRvzlc+EbR8GP8cpe3+bjijwVJf7JlLfNnWAEMS08Guw/S6kRpTqXO8WD1wEKT2iMLSqM1y5FN+uk
- ZHODModi
- nteOcB3W0kxqSL7DAhbzjqs7gNZ2QvausKCmJPBBE9UFzIXn9N7utiXDFMPAy0ANvFdx1nEfn/7TvOHj9+eJCGoxWJCRX0ajzcjvy0iEjpVMqxd2zVL5tJEmbr7RgzP7O9c8gTp/IhY6ynSzkkFSNWL/HNWtEpTgE/3ZdhQnYlg+kgwuXdeEyzqlEg62DsLak8tSCfmzkTVmipXDrJ/bqg2BaKzafWi7N6H97ClfJbZwrIDaZgBToENrHZtYN7k/BGePHH12G6NBiTRTr5B32D5Ma6TDumMjYLl4wplwvYU4X8xKzvFFOdHP5qmwlADJRJddi6R8XTI5N0OZxRdym5K5OYByoXqNWjAjwznLE/3UaMSNzPgpi2wT1P28hfldogp2SYPaaHU/g+FQtoyqqKWtnaAEP1SrAzmJguxtgCr7ocf8vMZVsvzsuAyGgHu/tbszxaNynvLZr6u0LfNf0rFvhHfVr0W+RUOv800OOnT0Lcvc=
+X-Rspamd-Queue-Id: A493014000C
+X-Stat-Signature: cwigibgttx1htwiq9di9mqimdawr1e65
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798195209-237948
+X-HE-Meta: U2FsdGVkX19l3e5rPo4fSG07Sbjwla2B/BJ3cZ5y9vIPoKLDDri0ryWfAzOwsAZS1EbnpIr+VPrhGn05e/gBg8sSrKpP1JqrK+vjCB2AcpUtmtBa8/R/T+rtgHoi7W/CC727LmpUXHHCgIYg/mWjqjeiWH7vo89Ti79SvI6qAyBulNxoYXrSSRvu9QLByEG3jcNdqWBAAW/bUp5nZKTdhpfdN8XDObl1sMw9h5RZ2/X3CHT6ppCYWhvKts5HeIoKXee5PRq0J0b1OePrawJLAhz2I6tWu3YZ4+B03mrhgsvOkc7z37s9dUqZFx+lVNgrg7VkC4EuTHX5oFc43CEwF+vwnCCC9/x17wlQfnun51ElvxPKYw4KpPdiAxaFt1tnlkagqPt7Faugr8Z1Cmo5ZfS16AzoT+bI9Eqy5/4KNgNV02pOJmZOd9bEHqBE/B9f9fYnKEzEspyYmtcxq6rMsOBiHo2DIDIlbCxT9qXB4cbvwfIpZsIGkEZwmacHAPGJfwJSSXCav0N+/MtuyYW1/LjlRhotB5NI0+Pxev2SgTsXHh97cZhGig8Vy2yanke5rL3muTTOHayIG4Q1TGKpxrRTv0wuqV3pF/hdP5Xsy+pQH11H0Z67ej9gpCda2UlGEU+VSYdBTWNXfl9dE1lb+66j9svK2dR7NHvDBp4gx6Psxv1zbRl0KRvP7jEYhUbLNnCXJ4GKtM4otpWhS7rUEyfLTi+Ha0RjAH1X3rbErZBH2XlBmT+V16dGtpYUhDGt7eS3eLgepN4EEnqaDZdtLtTaiWoEIJdzbdUoyJcoahMmw36NYQs24+FvqUOUsM7CU0skJSIe/LbeeEV102xBdntP1CZoNRKGv8GBMf/BHBIe9soAi6gdxA8qU5HGiECi3WRXEJXYWuuRFG0GKe66Vn6F+IlwxaH1TB+LvRhyx887+PqAF02SMHyikf2tSk3pqKpw23JlkxuUaE0Jn3w
+ qbk7UPtC
+ hIhMyR5oWGOt831FdcTXBNFULHP2GJKWLk+WpgBN/u8yWk4eYwXO18HjJaHCLm1KsFQnsuaTaO41yjRZY3fMaOgV+hyXsvMaeTAPAwfXwC9KkPlS/84UyCB1DSD18SOqiLRSG14mbMhuTZTOeJ5ABXIlDg3JE4u0gYavtCcLtdbeUCBkrLCNJwg/c+Erv6Gc5JauWM3ENK6xHxIe8es+hXPKHr749wOz7Pp0gqOa9Pj8Xh3Ak2rzHNgHNUE2G6kOh2Y4cXKCMz1tFO9JpMdqeSlUHWL2xSfQMkUnRLMNJ3i7ZLdfjozKRlIZXnrM5ycw40GM4ezDGpROyoM6g2twgEfgdpB/EzIiDNsl7LmWPthFa/GBPe3jD1ZJrkL3eA/zs9BDqzzOODGdYLlM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -93,13 +107,99 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thanks. The reproducer intentionally passes an inaccessible result field to
-UFFDIO_COPY. I have not identified a reasonable workload that does this or
-evidence that the resulting failed copyout violates the userfaultfd contract
-or harms another process. The destination page is installed, and the waiting
-thread remains blocked until userspace explicitly wakes it.
+Though dax has no page cache to drop, dax inodes are still in slab
+memory. Current mapping_try_invalidate() does not invalidate mapping
+entries in address space, which results in dax inodes will never be
+dropped. In the test below, erofs_inode count is still 3 even positively
+drop cache.
 
-Given that evidence, I agree the current report does not establish a kernel
-defect worth fixing. Please consider the report and patch withdrawn.
+mount -o dax,device=/dev/pmem0 /dev/pmem2 /mnt/test
+
+ # ./slabinfo -DA | grep erofs
+ erofs_inode                  2       1297       1295   0   0     0 1    0    0
+ # xfs_io -r -c "mmap -r 0 4096" /mnt/test/file
+ # ./slabinfo -DA | grep erofs
+ erofs_inode                  3       1298       1295   0   0     0 1    0    0
+ # echo 3 > /proc/sys/vm/drop_caches
+ # ./slabinfo -DA | grep erofs
+ erofs_inode                  3       1298       1295   0   0     0 1    0    0
+
+with huge amount inodes are remain in slab, observed OOM was triggered.
+
+This patch invalidates dax mapping entries in address space, then dax
+inodes can be evicted from slab.
+
+Signed-off-by: Friendy Su <friendy.su@sony.com>
+---
+ fs/dax.c            | 11 +++++++++++
+ include/linux/dax.h |  1 +
+ mm/truncate.c       | 21 +++++++++++++++++++++
+ 3 files changed, 33 insertions(+)
+
+diff --git a/fs/dax.c b/fs/dax.c
+index 9d161d7ef3ef..b1748f6c3576 100644
+--- a/fs/dax.c
++++ b/fs/dax.c
+@@ -2273,3 +2273,14 @@ int dax_remap_file_range_prep(struct file *file_in, loff_t pos_in,
+ 					       next);
+ }
+ EXPORT_SYMBOL_GPL(dax_remap_file_range_prep);
++
++bool dax_check_entry_invalidatable(void *entry)
++{
++	struct folio *folio = dax_to_folio(entry);
++
++	if (folio_ref_count(folio) > 0)
++		return false;
++
++	return true;
++}
++EXPORT_SYMBOL_GPL(dax_check_entry_invalidatable);
+diff --git a/include/linux/dax.h b/include/linux/dax.h
+index 2e0797e4d408..4907397d8b24 100644
+--- a/include/linux/dax.h
++++ b/include/linux/dax.h
+@@ -260,6 +260,7 @@ vm_fault_t dax_finish_sync_fault(struct vm_fault *vmf,
+ int dax_delete_mapping_entry(struct address_space *mapping, pgoff_t index);
+ void dax_delete_mapping_range(struct address_space *mapping,
+ 				loff_t start, loff_t end);
++bool dax_check_entry_invalidatable(void *entry);
+ int dax_invalidate_mapping_entry_sync(struct address_space *mapping,
+ 				      pgoff_t index);
+ int __must_check dax_break_layout(struct inode *inode, loff_t start,
+diff --git a/mm/truncate.c b/mm/truncate.c
+index d79ab40dfcd0..e0a6f3032192 100644
+--- a/mm/truncate.c
++++ b/mm/truncate.c
+@@ -599,6 +599,27 @@ unsigned long mapping_try_invalidate(struct address_space *mapping,
+ 			if (xa_is_value(folio)) {
+ 				xa_has_values = true;
+ 				count++;
++
++				if (dax_mapping(mapping)) {
++
++					if (!dax_check_entry_invalidatable(folio))
++						continue;
++					/*
++					 * dax_invalidate_mapping_entry_sync() invalidates
++					 * entry if entry is 'clean'.
++					 * 'clean' means neithor PAGECACHE_TAG_DIRTY nor
++					 * PAGECACHE_TAG_TOWRITE is set.
++					 * Do not call dax_delete_mapping_entry() since it
++					 * invalidates entry unconditionally.
++					 */
++					if (dax_invalidate_mapping_entry_sync(mapping, indices[i])) {
++						spin_lock(&mapping->host->i_lock);
++						if (mapping_shrinkable(mapping))
++							inode_lru_list_add(mapping->host);
++						spin_unlock(&mapping->host->i_lock);
++					}
++				}
++
+ 				continue;
+ 			}
+ 
+-- 
+2.34.1
 
 
