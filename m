@@ -1,96 +1,105 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 39ABF606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 25 Dec 2026 07:56:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 40A10606A323
+	for <linux-mm@archiver.kernel.org>; Fri, 25 Dec 2026 08:00:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcryKtqE
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaUEIbHA
 Received: by kanga.kvack.org (Postfix)
-	id C25156B00EF; Fri, 25 Dec 2026 02:56:41 -0500 (EST)
+	id 3C93A6B05B0; Fri, 25 Dec 2026 03:00:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BD6296B05B0; Fri, 25 Dec 2026 02:56:41 -0500 (EST)
+	id 37ADB6B05B2; Fri, 25 Dec 2026 03:00:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AEBF86B05B2; Fri, 25 Dec 2026 02:56:41 -0500 (EST)
+	id 269CE6B05B3; Fri, 25 Dec 2026 03:00:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 491BA6B00EF
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 02:56:41 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id A1F351C4721
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 07:56:40 +0000 (UTC)
-X-FDA: 85581748560.26.ADFA86E
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf17.hostedemail.com (Postfix) with ESMTP id E9C9C4000B
-	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 07:56:38 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DcryKtqE;
-	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 005126B05B0
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 03:00:27 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 5BFBF140D37
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 08:00:27 +0000 (UTC)
+X-FDA: 85581758094.02.7DED2AB
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 711734000F
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 08:00:25 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oaUEIbHA;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf01.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798185399;
-	b=GuIIatkpXwnRECsdcijO41rkbSqbxSbL2ltyjQe3ooKjzXNEOS8aU/6AVjJO6QZ6BxZ/vF
-	sLi5t7vJ66TyAfoimptXboJ+QiUNWLEVmVChQ5f0Qhpag3CfrPvvR/APeyFrYHu4RH8vmr
-	alq+/FJsyjwAqX1JXBIMVVBw+Z5TUUA=
+	t=1798185625;
+	b=YE3kEV3TjNEzFENdT6tsxM7bFD2Xt0S5YC3v1q5McFcjAuzf4t4j6lVKRoRyWV+eEZIXVX
+	M9QSplsaUtaKq2vsYwnRdBftToEm5688wA9q/Hdy0nQSedWJA5u4JaoDI9CeNV3+P6UCBG
+	ibBrTHRMYF4VDawN8KOzyyI4TOi8SOs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798185399;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798185625;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Ey0BzqtyjSEEaJUprNZfG8EBtcqJ8SkmF+yNGXPm4Ig=;
-	b=3de9Og69LWCXxkKjoRvhrGfw9qlQCSUDsvK90UVKd0JK3h4jwJapOF7ALmTrHhMnSDk0PK
-	tdCk6w0QXJ/0AjPCHe4MrlKfNCm1RuCNrj4qQZJWv3v4mQ93pK4rmFRjjLRG2aPP1ixMaZ
-	Tl3i56xVtAjTHZ84WgyRLxhbT4ZbpMo=
+	bh=LtI0SduO00m61x3Mfdy26UXXvsqBoB9BIabPUsnFBD0=;
+	b=z7RBU/hC9V5FuuLEkQyp2VTQ1bMsJjJQXDzY42RFJM9BEa/0ttfz8IN/5+h0HFiYMd511d
+	8gZR8+ropCEeZLjEKcx8pKXcKGYV3c9EJjAUtW5S/Aniyte9leR80RPRHSAZdTBpYKb5ma
+	PAczd4QHvw+JWwqSK/PHPA4W2T8iS5I=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DcryKtqE;
-	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oaUEIbHA;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf01.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0350541129;
-	Fri, 25 Dec 2026 07:56:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59F271F000DA;
-	Fri, 25 Dec 2026 07:56:37 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9E8B560E44
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 08:00:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 552521F000DD
+	for <linux-mm@kvack.org>; Fri, 25 Dec 2026 08:00:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798185397;
-	bh=Ey0BzqtyjSEEaJUprNZfG8EBtcqJ8SkmF+yNGXPm4Ig=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DcryKtqEbhIBuwb9dzOfy9wPtM5bugKY25vNDQnUfBAB2Kh38B++RNKPmgmdHHO/J
-	 qXJtPsYzlx4UO9oKdvCJYlF1a65ikfQWqHubsIUPOKvrBQlOMWavvf0iCifHSrqcvT
-	 N8mxhnFIb5gAdrkWxZVHFAUkTVM1bAQck9N8Pk3oYtyPpBLic8AO5FmeiH/Hpi9q0+
-	 c2VyZTPMvUkvX0/QbYMDGdDSuB5hNENMV2JhysG3v6/UN4Ka4CZv1olmTjZW0ALhFk
-	 fjPYtr9jz3ntmFEpOOcAtBXKhu314q5S+tpbvKhgh+2dZileCwYvfvF1SXLhzo9xon
-	 /4EPkPvf3TGRw==
-Message-ID: <sashiko-outbox-288025@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] mm/mglru: unify scan batch sizes across eviction
- paths
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hui Zhu" <hui.zhu@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>, "Kairui
- Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Axel Rasmussen" <axelrasmussen@google.com>, "Baoquan
- He" <baoquan.he@linux.dev>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Johannes
- Weiner" <hannes@cmpxchg.org>, "Michal Hocko" <mhocko@kernel.org>, linux-mm@kvack.org
-Cc: "Hui Zhu" <zhuhui@kylinos.cn>
-In-Reply-To: <20261225070727.135310-1-hui.zhu@linux.dev>
-References: <20261225070727.135310-1-hui.zhu@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798185623;
+	bh=LtI0SduO00m61x3Mfdy26UXXvsqBoB9BIabPUsnFBD0=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=oaUEIbHAANSA6Ovd6oP5txsJuhjbacncAxnBK7vBsKfKrOBAw8ObDpOUcf/7SHFwn
+	 Sb5L+UHPtyEVx4Gz4AA2wIMCD8tfaDtnYrCOXFo5JYAF110NzRjR1R1/gA74smy61M
+	 OEjKymc+8skvAKLf8U3pkG/98wqfrTrSRp13ETmxNTMWbqs08uXhKjANi3gKNXgHpg
+	 nwS7wO9tfwWxTAjlv9DZa3u0PVOb3KziIrWbDFyrXfddxaoqHx1dRF9diOdnVds+E0
+	 gfBix2K7mLqzZmrXBiUb/rPrEt6xQlly3g6tllZ5ox60bENrWWW+D4M8j+3HzXCIh0
+	 grnpYKrcSjgNA==
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94b0803169eso325017185a.3
+        for <linux-mm@kvack.org>; Fri, 25 Dec 2026 00:00:23 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGELJ8UwArqjKTdtFbH8V1nGhCt0yXXxjAuwAnRCbicqNq+Thj06vizxPnokX3iBS+WbZzjkiOffw==@kvack.org
+X-Gm-Message-State: AB4q+uHA82S9eexLXV5zteqmMktT29hRkWFj9UYWi1Pne5KCHNUl2Swn
+	KQbpCTwHgs1C2hS94itqVAFSiiVU/+xHFTmZ4T49cCmB3r+sVHjKIBzGtUrkPlbnptTpsZHX3az
+	JDph3H4U4A3OYR/gO7rYcBAOQfwodO+w=
+X-Received: by 2002:a05:620a:430f:b0:947:7f5e:2b63 with SMTP id
+ af79cd13be357-9562b83dcccmr1608056485a.34.1798185622713; Fri, 25 Dec 2026
+ 00:00:22 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 07:56:36 +0000
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: E9C9C4000B
+References: <20261225070727.135310-1-hui.zhu@linux.dev>
+In-Reply-To: <20261225070727.135310-1-hui.zhu@linux.dev>
+From: Barry Song <baohua@kernel.org>
+Date: Fri, 25 Dec 2026 16:00:11 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4xuMS+CdY-2eem-FabfnWjzUk8MW2pQmu3onoMGywmPaA@mail.gmail.com>
+X-Gm-Features: Aa3M54pmd6ShUc7JmfL5sUvOuCXuWwKD5U6te5GyyDZ8J9dqIrhtbb8Ullvb_5o
+Message-ID: <CAGsJ_4xuMS+CdY-2eem-FabfnWjzUk8MW2pQmu3onoMGywmPaA@mail.gmail.com>
+Subject: Re: [PATCH v2] mm/mglru: unify scan batch sizes across eviction paths
+To: Hui Zhu <hui.zhu@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Kairui Song <kasong@tencent.com>, 
+	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal Hocko <mhocko@kernel.org>, linux-mm@kvack.org, Hui Zhu <zhuhui@kylinos.cn>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: 65f7rjif95tyyrokj7iuekh933gjqzo6
+X-Rspamd-Queue-Id: 711734000F
+X-Stat-Signature: ymxq9pwpjxz1obhehsdxfdqeukuhm964
 X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798185398-798292
-X-HE-Meta: U2FsdGVkX19TkxVB5BqrNRzLUoNiMXYUph/oM+jexITw2qcuv4Z2uJN2ufW7t/d/tZBjbDF2537vg6HlEHW4EuRB7H9z4+hn2che62zg608PaK+AOQzoQs+RUbcv4be7KgzB/v1HrT/N/sS09yXu5RUbsQJhpGJQdgUnIGAAgsN0jfYnF+KlMWth2mF6DnyJ5Wr+C1bVA2nTUmRwxJN84TEXzBsa9FOP1lLU+7hbCzCZRnCCjLiLhrfgElXh+Ju3h5iqm9/EpW4KEHCfmo8HeV9iwaqIrDAmGwBZ1hFqGKy+xOicqZ6H4I9+tKyf29Z7a+JHkAo+teYuqe8pYDVqj4Vng7RxfYmCkVG+IBAd/IGJd/cOLlhNtPrfuNba6ELtPSkWuf5zNd4zizg6l/YeGDcnWrOG7QSqiwmTY3Ru5JmzgGxl17P7lwSrKXX03WYiRKpplDjmIKKZMb5v7HdiCwtnBKfkaP1l5KjxNZZDe7ATLvVWVbXWIs+P6mijNldqRI1+3Cm5TVnKUqYPMsigWja1jiPG0fEwwbTNbW7oK5tRZCrN79cooYWqZqBKXonwVjGAKB6X2LI86iR7jwkVT17gIkD1riRxQVpN13JrsqJn+D25w60smBuzBfKMjIuvqVm0fgR6qgD9n9jfpXxL3hxhUKoWaSU+5zruEOw9+aXnmuh6TO9ZQuhR1uth+P9CjtaTKYXONNqOYBE55wOXDERRoQkhxOPu28wBRojlYxY82bPNE8ivHlCi16sQWqewYoYbGUUqhDOGEefu1seDo6xJCST/UKzeAB+xoFZVMWYhcFagQ5uj+t/5LbmRA1Q8yMnbOOFFEbscGwG/PaWAI0ZQWecsuWxMvVmPw580P/li5plHEJscRSiuR8ILQvca12+JmjBDdAq39VTeZ3yfLupDQmkXpF+2eYy1sCxquPZpemH/zPfyGZwZXqK9wjqgPcfT4eUoiqWE5QEZrWr
- 0jhOdIpD
- Zm3Ui708yXhZpHIKNhJa8D0+1KztUfVZvQBMWcBYT0r6giND6MgUttyTZ0HFIbLfbidA9mYzLQuIv1loj8PhhIg9kR+6xFM44M7+Mc+PYFp1GeRavEd2irlgg+pupwSH9UWT33lb1s3ONacQo7XafcU1g09NXwiRG55NrgsbFyQAC2O75apVvf3GVw/fcUgaAUB+gS8CRU2ZPj8r3pKCyNjJuJ07gzAan/zGbYl9jPKu8s/B8CFoZPliCgJ4X3AtPFqE/Na/pX2IO3jE4jhwdwZ+vbi6yfL/G6/Su+mmm6cRMHP/osSXnnRpXy2CpZz1du9GBvkhinuxZnUzWBpseHKsI7SbKaXNBZiNGP/55xP1TJJ1ROMR7zzuMTLqfFnVgIQe3iSmN3tO2hUilNch2R8qS+AO7a2/TWvSqs8CwrPUfVjWNezU4pCSKTgDrK/iFKfWKNaVdrhfEzdaE9gHIoFcuKM2znAiRI4L1cKhyAQ5v/ArL6thzUJvC9rN5IplvZWzH7oiji78K06iVJgL5EDKj4/RWt9HbzzRW1+/e/l4MO3bd1cCN6roxda1b8XbPKnHX5dRdaNg5/yRoa8pIaispx05viXr6RfNtucUpQP0qifanaH6zJKM7JxrOTSxJgNq9gZJMR/TC4DbeCbOWl4w/4KGcT4Z0gFw748+rmawcxwUxfMLqPRx39KN6oTrnk4E7yySMj+Kt89FGj5TMv7fwP8VhO8T0aEQsLSV7xibtnmGB+4fwOS+cRQ==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798185625-931163
+X-HE-Meta: U2FsdGVkX18ps3+dXWr8KYn1/JC/rmZU0RMIFSO1P8BQZwpINIFhKidRHPBxiqIf3ew5YLMFIn1RVNiCoN7giSYNKByOgHL+s/K18j/jtrhQOOafCCSV2GsxyUJJd43QePvUCD8eBfZ7MRbG3CmyGxKLydXJq+V1jpTk25El+I1eM/VWyoLir7W1A4TWx+09DQmlM8j5a+y69xWLBCD65r0A9vzCFmROVnre6vYqu0QJIqAJbI+WQM/4bcxmWtwYmfFMSQpWN9mrwNN77E0ShiHfd12/zLlyDjFeHcEy80whSKSj3L9b+HcpPJBw4E/19iKToCtJRNuGZsocQ+K8Bl4qtZr2XkWif3UuDxFmp3cJrBcqXbCdPphJASmOAXdCL19P7fsolmI81rKpJjvgdG90SNb6utTSS6WVGs6O41Tx7kuJ2myAd5RP3BBmsVx6jdxAi9TdW082bZ727MJneJg7Fm/KDQpURS2WgMHmHC5snc2rie+Wbfq0BowhR7nu+VHYHFzO5wjy+J9Edkc2InXmeWSwMKJTCK644Mx3bke2U1Bw2uKpYRDUzcIYC+aFQ5s5fr/9637nyGRPVWF4dr9Dyy0nMkP2CgUWE7nzcRVX6i7xLrUe2iwu6ZLAaFPif/TGd4a3RhHvBF66FldL/sz31KRUdXk5xtHawVx4WHt7TTAeGmDWNk8WtkbKYFqiLPuQ+yn3PELuk3aVsRihbjaeLavRSUNSlPNtZmM1CqfA2Gh/0ruHii9dnol/44IBr62LEhHM9QZ5kKhy+kXoYJTV+l/HCS7ajfl1MriNaZ2WHhQYOmydE7dbixN3esWAWZwHzPIBAdEAk7iUGilO3DAXoilyktTR0dg+jww+sSn6/CffOIEurqtkZ43OKhjWmzhII40ZW/0XXAHjdMZ1BjbUevc3DxbVsnLFQSGc6S+QRefN395DNHpxKy+MT7+YN4zG61R5mwgkiFP0ENC
+ 3ZNtwsVu
+ hPzmnzWvLxcDtcSTqk+Z3dmajq3RDvXR/7BDD1qdtMnc9c1SVUv8HOTveWJlAa8CECs23mpEHLN/F8q5zqTZbNbqOQXgAh5V1nbs/OrKEXKPA3d3INH574lS6NoPR5k+1dRiJx60AFrJ43IP3vtTp2UsDRr87g32uXvkVFI+o+KXBltdr+ZUSNok5zkSPibl+yC9YN7P1jqBGV5LQ55O0siu69wzhaUL8Qwj7iyn5m/4HfJr/Oh9gW9OfueuAhBBvngcqO43AvqHbm5+JTl3bJqOxr/2THmk8nPiNSf0z3V2P2AwnxsWpqsCant4rI5Td/qC8SAF8wW4nbzKu9boThoWpDutLWFNxRkI1glxntRYtEZq/c4Y69afIySfDj2nDuYWbD9ZyweYyZCP5vbozpJRuR1TzeOVDrFJRC+8GkYAbJrb66SEojwjOhJwYb1Te73ufmLr7VOpEM4Sp9r9ikuRBeyPouB7AxBSGZw77kObXXybXxE+tVna4z0fJZpP2RtsE9WyhP8UCqjPA4zudLFA0TxELjPtMzC7QYHyADYpNWb/2mTQ5Senst645n1r9HeCp
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,72 +108,37 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm/mglru: MIN_LRU_BATCH cap shrinks isolated batches in
-  run_eviction()
---
+On Fri, Dec 25, 2026 at 3:07=E2=80=AFPM Hui Zhu <hui.zhu@linux.dev> wrote:
+>
+> From: Hui Zhu <zhuhui@kylinos.cn>
+>
+> run_eviction() passed MAX_LRU_BATCH (4096 pages) to evict_folio_lists()
+> while try_to_shrink_lruvec() passed MIN_LRU_BATCH (64 pages).  Since
+> scan_folios() already caps isolation at MIN_LRU_BATCH internally, the
+> larger value does not isolate more pages - it only extends the scanning
+> phase under lruvec_lock_irq() when most folios are sorted rather than
+> isolated, keeping interrupts disabled for up to 4096 iterations instead
+> of 64.
+>
+> Drop the max_batch parameter and hardcode MIN_LRU_BATCH inside
+> evict_folio_lists() so both paths share the same batch limit.  The outer
+> while loop in run_eviction() iterates until nr_to_reclaim is satisfied,
+> so total reclaim throughput is unchanged.
+>
+> Suggested-by: Barry Song <baohua@kernel.org>
+> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+> ---
 
-commit 478bb2ec7a9f3d71b2edf0538c9db38deab1e25e
-Author: Hui Zhu <zhuhui@kylinos.cn>
+Sashiko raised a concern about calling lruvec_evictable_size() and
+lru_gen_balance_scan() for each small batch. It also suggests that
+the batch size might be too small, but we already use the same batch
+size in the normal reclaim path.
 
-mm/mglru: unify scan batch sizes across eviction paths
+On the other hand, reducing the batch size also helps shorten the
+LRU lock hold time and potentially reduce lock contention.
 
-This commit drops the max_batch parameter from evict_folio_lists() and
-hardcodes MIN_LRU_BATCH, reducing the per-call scan budget in
-run_eviction() from MAX_LRU_BATCH to MIN_LRU_BATCH.
+Given that this is a debugfs interface, I don't think we need to
+over-engineer it.
 
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index 1d4c8219814ce..0076a9f4b7a77 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-
-[ ... ]
-
-> @@ -5627,7 +5627,7 @@ static long evict_folio_lists(unsigned long nr_to_s=
-can[], struct lruvec *lruvec,
->  		if (!nr_to_scan[type])
->  			continue;
-> =20
-> -		batch =3D min(nr_to_scan[type], max_batch);
-> +		batch =3D min(nr_to_scan[type], MIN_LRU_BATCH);
->  		scanned =3D evict_folios(batch, lruvec, sc, type, swappiness);
-> =20
->  		if (drained && !scanned)
-
-[ ... ]
-
-> @@ -6366,7 +6366,7 @@ static int run_eviction(struct lruvec *lruvec, unsi=
-gned long seq, struct scan_co
->  		lru_gen_balance_scan(lruvec, sc, swappiness,
->  				     nr_to_reclaim - sc->nr_reclaimed, nr_to_scan);
-> =20
-> -		if (!evict_folio_lists(nr_to_scan, lruvec, sc, swappiness, MAX_LRU_BAT=
-CH, NULL))
-> +		if (!evict_folio_lists(nr_to_scan, lruvec, sc, swappiness, NULL))
->  			return 0;
-> =20
->  		cond_resched();
-
-[Severity: Medium]
-Does capping nr_to_scan at MIN_LRU_BATCH shrink the isolated folio batches
-in run_eviction() when the oldest generation mixes sorted and cold folios?
-
-In scan_folios(), remaining starts at nr_to_scan and is decremented for
-every visited folio, including those handled by sort_folio().  With
-remaining capped at MIN_LRU_BATCH instead of MAX_LRU_BATCH, scan_folios()
-breaks after 64 folios even when only a few cold folios were isolated.
-
-evict_folios() then runs shrink_folio_list() on that under-filled batch,
-multiplying try_to_unmap_flush() TLB shootdowns, swap submissions, and
-demotion or free passes instead of coalescing them across MIN_LRU_BATCH
-pages.
-
-Each outer iteration in run_eviction() also repeats
-lruvec_evictable_size(), lru_gen_balance_scan(), and lruvec_lock_irq()
-round-trips on those smaller passes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225070727.1353=
-10-1-hui.zhu@linux.dev?part=3D1
+Reviewed-by: Barry Song <baohua@kernel.org>
 
