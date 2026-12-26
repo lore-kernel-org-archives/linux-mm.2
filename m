@@ -1,128 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0BB6A606A31F
-	for <linux-mm@archiver.kernel.org>; Sat, 26 Dec 2026 11:27:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 52CAD606A31A
+	for <linux-mm@archiver.kernel.org>; Sat, 26 Dec 2026 11:29:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SStLtYAb
+	dkim=pass (1024-bit key, unprotected) header.d=cloud-native-everything.com header.i=@cloud-native-everything.com header.a=rsa-sha256 header.s=resend header.b=kPZF2ftJ;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=ifutJ+rQ
 Received: by kanga.kvack.org (Postfix)
-	id F13476B00EF; Sat, 26 Dec 2026 06:27:30 -0500 (EST)
+	id 48FAB6B05B2; Sat, 26 Dec 2026 06:29:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EC3806B05B0; Sat, 26 Dec 2026 06:27:30 -0500 (EST)
+	id 440C76B05B3; Sat, 26 Dec 2026 06:29:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DB4BE6B05B2; Sat, 26 Dec 2026 06:27:30 -0500 (EST)
+	id 32FD56B05B4; Sat, 26 Dec 2026 06:29:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id AADD56B00EF
-	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 06:27:30 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 2FED5A0285
-	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 11:27:30 +0000 (UTC)
-X-FDA: 85585908660.19.71D93B0
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 4CEF114000B
-	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 11:27:28 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=SStLtYAb;
-	spf=pass (imf23.hostedemail.com: domain of vernon2gm@gmail.com designates 209.85.216.44 as permitted sender) smtp.mailfrom=vernon2gm@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 0A3B76B05B2
+	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 06:29:30 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id D054080287
+	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 11:29:28 +0000 (UTC)
+X-FDA: 85585913616.06.8E13ED2
+Received: from a3-24.smtp-out.eu-west-1.amazonses.com (a3-24.smtp-out.eu-west-1.amazonses.com [54.240.3.24])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 223F640005
+	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 11:29:27 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=cloud-native-everything.com header.s=resend header.b=kPZF2ftJ;
+	dkim=pass header.d=amazonses.com header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=ifutJ+rQ;
+	dmarc=pass (policy=none) header.from=cloud-native-everything.com;
+	spf=pass (imf12.hostedemail.com: domain of 010201a2b21cdbc3-311bb76f-c716-4170-85e7-b0e2d84c17bc-000000@send.cloud-native-everything.com designates 54.240.3.24 as permitted sender) smtp.mailfrom=010201a2b21cdbc3-311bb76f-c716-4170-85e7-b0e2d84c17bc-000000@send.cloud-native-everything.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798284448;
-	b=z42pvb7ioUzg/jWEjjG7UKQZgFALoiW6rTGuPkhgCCmN6Vownor8YC3GfBtJUH7zyDTEWH
-	niQHPPhGASWfct35QMbshwrZJF+Q8D1LZuWc3XiqCRZ8JTM6xt/6WDR9kDGSaluJuPZmXw
-	6IKLn8wwwcNFfeOk1CEbgFaPRPTv4dQ=
+	t=1798284567;
+	b=qywvtAJBe/pxy8ZPmvrPfHTNlJelYR5aq9sG7y/b8bA70k2fdRq8dtrmnBR4a1e/+JSqi/
+	xhNm72cEMXQ7Lym/ZZ/Zqeeo3aXQ2inEzdbXPr6ck6SOOMDA1cCxzAyZ9pjxuxKpCjt8z2
+	ktb+cEO7OtWzMeVEQQ5qaEoiFWNNQR8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798284448;
+	s=arc-20220608; t=1798284567;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=OPwn2Y9aByef5PFUp2gkp1+MtUrnq3jnz82isudeXSo=;
-	b=W6upg1j14fDKLanWQ8rM3PKln/XvTPrIrWqE4ZEDYTBlr8s9qbvey/GZBXAo+ITQWByKgy
-	oqZ12yo0tqffeeSGujA8jER9PyVvJmYTHSXg9zcrVt790JNdLe1fmxi8d7SjO+SWS8N7D9
-	ZBN81FIAphsjjMZmTTcBI2tRcXvjsaM=
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=ReBe2WIaO/tp0i9i3hU230uatvRbe7ybGdc+6IK7/Iw=;
+	b=NXNoLq2L67bGoIGxEfq0kZcODHK6qv/ANx7CktRJGICn3oiZVLoseabF+PcOncl0wu4M1I
+	AsTE8AZZgLP1pifWfvT9mWaupv6v+DYuDofQNACtUhr2GEW0K1XqAL1bkDI6GLFasPEn61
+	hi1bxv4Yz2H9Q4/vf2Y3zOkDAXK+qTM=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=SStLtYAb;
-	spf=pass (imf23.hostedemail.com: domain of vernon2gm@gmail.com designates 209.85.216.44 as permitted sender) smtp.mailfrom=vernon2gm@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3bbd5501dd9so1511599a91.0
-        for <linux-mm@kvack.org>; Sat, 26 Dec 2026 03:27:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798284447; x=1798889247; darn=kvack.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OPwn2Y9aByef5PFUp2gkp1+MtUrnq3jnz82isudeXSo=;
-        b=SStLtYAb8RdoAzlQu2Uur4Vh4H0MaUIbAQdpbL89cwxN3plkfy92QlB6MOQUA/JgOi
-         ObvwNfWhT8jkXV1c8K1MnEdKuPMl3tUDc2hRnFOX3PaQxyPVj5bZsip68KwGVVxg5N2Z
-         rb79LKoBMXIBfO5bXcNJLX5mCBoGATMmKQez5QE6WWsLP0f0zcoGx7li+6PpsTb//dUK
-         bsFatYSpXYvXhbXhvL0PcxSIQS5wgZfbNAnAXdjLtZp4gAm2PVX4f/wOd6qcRmS+ucI9
-         Ogu0S1EsG+mb/LQeUaNDCWciGcz3VDwtfLZ733xedpJbFvTqybhPOPoaq+ExafkdrgGR
-         jhng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798284447; x=1798889247;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=OPwn2Y9aByef5PFUp2gkp1+MtUrnq3jnz82isudeXSo=;
-        b=yflhz/I6OUFO837RMxYJfG5W1bs1xypwTSaBVJEFjCzO2UlSKnmTq3bMG1AXKeifJZ
-         68n4GdM0GZUsUBpIUOdVTx9PmS9SMQd0k6d1omc1fNVAJizKiFNaAGK0qpq8Fg/LkXOK
-         ppTmF1ypmgTHow6b5FdBCAc11A5a+B3uHcngxj6rhQOlxxk33+9mlG+mnRyVfZ+e1r6O
-         P+Ju6wwl4OxtvSXC5KBovlyp8u69TjdXIM25fb/xZJzd63QfORsIhZQx4AdFLjr02iBp
-         T2Xp7J4KXBp4hHuPsM7JuWbXrvzzikjP2ArF2L0gjAjYD9T+E8LNxcHc4r32F2NypX/N
-         iPNg==
-X-Forwarded-Encrypted: i=1; AL+hErEJgdfCzqx6Shj9n4OaX7Y7LGir6+DEXWA2xFPAVX4Zdbxn7bxAqlwbgbNwH5VW3cAuCx9UxJTVtA==@kvack.org
-X-Gm-Message-State: AB4q+uHGFg3jU0HxviHW1z0e2H+jlSuYIIKv0qQM5LAzfG/iUPmvw3LP
-	WILHOWwc9JQ34Yk+8Op60ySLE3GC62hIAet3sQuHmAkKqj1Ii8UkZ7is
-X-Gm-Gg: AZFdTZffmc/vvqEiSKeNyyJM/fmC3pzkOU0y6Palyas0bBPemPh/p9ZuCQJ/S0c5tK5
-	FHkZ0To6IQTnI32z0g7kqhWpSMYmB63yBlBM/IXz5aOOgbaHtlM8dEcfYabqaO4sRUOcRs/vlEI
-	Qn+M8cWAO9C/MD0OoBhTvc9HGin9ruS9LRco+T7daMeHsV3PBF2HJTIMnN5Mz6EdOq9MHOrC4sM
-	SoNrUolvZpX04VS0Z9n1rnm+ANpGwxGUVSFUPT5bYvPM8OoVgOLz5G7JWAOLFG8MP2Ci1cTaVj1
-	UzpIEIK1ywKXCkYUAz0ByL2pW7Zn+fpxc0i/HLf7xthOO1NwzQb4E6xoLuEj2JvKNJv4bga1gzM
-	2mPoQDYRguYJPNCvE2wr0SpeTDlFNvZHISdnqqAA1q83VS7MCnZZehIjuHTe5VkYwDKCn22IJzA
-	OL62xBQJmSKkbhSUBZ7MwkUyR0bI2bwDXga5bKn4/I5nfA9rVIAWPEGwhHmqO4SirzJNc3IF+og
-	Q1HGwcQg0GifNZiHIh1oYolbNZN+FNMs5rOTy0lGspg1sR7mpz9mPuV2sA8bjYdAMW55K9UOqi6
-	GHtZeLvLLAiyzCWnY5McymgFLaH0yapTWLOlvmUSun9H2QNczOyE39mKhuUCwzS9MA==
-X-Received: by 2002:a17:90b:2f45:b0:3b0:e2a9:3466 with SMTP id 98e67ed59e1d1-3bbbb486bd3mr11117723a91.16.1798284446971;
-        Sat, 26 Dec 2026 03:27:26 -0800 (PST)
-Received: from localhost.localdomain ([240e:b8f:1df9:a600:c693:b19f:ada0:748])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbe7c50692sm18042457a91.7.2026.12.26.03.27.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 03:27:26 -0800 (PST)
-Date: Sat, 26 Dec 2026 19:27:18 +0800
-From: Vernon Yang <vernon2gm@gmail.com>
-To: Barry Song <baohua@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, akpm@linux-foundation.org, 
-	kasong@tencent.com, hannes@cmpxchg.org, mhocko@kernel.org, qi.zheng@linux.dev, 
-	shakeel.butt@linux.dev, axelrasmussen@google.com, baoquan.he@linux.dev, 
-	yuzhao@google.com, heftig@archlinux.org, steven@liquorix.net, suleiman@google.com, 
-	oleksandr@natalenko.name, linux-mm@kvack.org, Vernon Yang <yanglincheng@kylinos.cn>
-Subject: Re: [PATCH] mm/mglru: update vma->vm_mm's memcg Bloom filter in
- lru_gen_look_around
-Message-ID: <46ee7152-38b1-450d-a727-d248d3c71135@gmail.com>
-References: <20261224063133.2723749-1-vernon2gm@gmail.com>
- <sashiko-outbox-287951@kernel.org>
- <CAGsJ_4zuzOLzhm4tW8NVOAWX5A8i9+54PfVtWZKuTFSS-mRUmg@mail.gmail.com>
+	imf12.hostedemail.com;
+	dkim=pass header.d=cloud-native-everything.com header.s=resend header.b=kPZF2ftJ;
+	dkim=pass header.d=amazonses.com header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=ifutJ+rQ;
+	dmarc=pass (policy=none) header.from=cloud-native-everything.com;
+	spf=pass (imf12.hostedemail.com: domain of 010201a2b21cdbc3-311bb76f-c716-4170-85e7-b0e2d84c17bc-000000@send.cloud-native-everything.com designates 54.240.3.24 as permitted sender) smtp.mailfrom=010201a2b21cdbc3-311bb76f-c716-4170-85e7-b0e2d84c17bc-000000@send.cloud-native-everything.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=cloud-native-everything.com; t=1798284565;
+	h=From:To:Subject:Message-ID:Date:MIME-Version:Content-Type;
+	bh=igE3GYrMYSnU8Jg0J2ZGSfiaRAAdkD65lDkJwsCeGLg=;
+	b=kPZF2ftJDDojH+DTM+E2gn4D4EnSoxtAXdJRILe3koqyinxwAeeifKSaw8ZKxdvu
+	kQU4vzttL9ccRhfEXJ5xprxb1KJkAdCd0LQl8zyAKJYI+LZeRXS4TM6kgD9wbrUaaeS
+	gKZVCF2GlbjSKXo7LF7V1w1IVgyI3nqOjefzH+oY=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=shh3fegwg5fppqsuzphvschd53n6ihuv; d=amazonses.com; t=1798284565;
+	h=From:To:Subject:Message-ID:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=igE3GYrMYSnU8Jg0J2ZGSfiaRAAdkD65lDkJwsCeGLg=;
+	b=ifutJ+rQoiSS4f2P+4+3KNUasEaY6zNzF5RAxPh/Qqa2luqHwj9x2+IVW1m62IjX
+	pdX+WS4Pe28k0paTDU3ZhhcWImXbD6QHyZYLUwjvTm1S6gQCNRqQCjIhUvX7YlMz/ik
+	+yCk1AWaq2i1I18epxVeRzrnyV1sc+diPLStaxwk=
+From: Sophie Schmitt <contact@cloud-native-everything.com>
+To: linux-mm@kvack.org
+Subject: =?UTF-8?Q?Rollin_Jean_Pierre_a_=C3=A9t=C3=A9_s?=
+ =?UTF-8?Q?=C3=A9lectionn=C3=A9e_pour_d=C3=A9velopp?=
+ =?UTF-8?Q?er_ses_avis_Google?=
+Message-ID: <010201a2b21cdbc3-311bb76f-c716-4170-85e7-b0e2d84c17bc-000000@eu-west-1.amazonses.com>
+Date: Sat, 26 Dec 2026 11:29:25 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAGsJ_4zuzOLzhm4tW8NVOAWX5A8i9+54PfVtWZKuTFSS-mRUmg@mail.gmail.com>
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 4CEF114000B
+Content-Type: multipart/alternative;
+ boundary="--_NmP-cd7aaa6445a484de-Part_1"
+Feedback-ID: :1.eu-west-1.AEOGYN60ckkNygvjgG22pMglg8dFTJGiutgrDPTldh7UqZeZuSg5qe02Dor0coT9RxIA2PlPmnRr0dn+CMnmSZQw30ck5OlqQKFRnv5Q1S73XhyQyVTXyD/IqBeJmlGNyqAfzL5N4XR9u/3KM1i6YFu1jv+7K2tYC1Kc58Z/TFU=:1.eu-west-1.KEYBhYy5skZtLAf2ooWkoQwfhj0g1VAvm2T4fzvEpSk=:AmazonSES
+X-SES-Outgoing: 2026.12.26-54.240.3.24
+X-Rspamd-Queue-Id: 223F640005
+X-Stat-Signature: y659tu6a5je6huu8fy74t5jksbifden1
 X-Rspam-User:
-X-Stat-Signature: m7qdpq95o4qh8k7fu4oxaixwq5n94eda
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1798284448-123068
-X-HE-Meta: U2FsdGVkX19HZ933SGaBgo3SiRKGZIEqiHuHII7o8VgFM+b/okSO9uAAgsDrhgZd+ZU+KC1i1hFHJ3/kNpwksz+s6pw3QI99wpVU+Im014EtT07ifyma87IlPe8GjVHFfF/iEigQKZ+ibLaTxMBkfQahYoPtF42AZ7HzJ/bxiavb7AYHuvIMRg0BihYzmG263HHeROmxt+rema2tXBI6bV2zT2X0wIRVHaoLiPHAxDk5W4J59HNBC+wAcK0fSwk/Fa14ciwtdflAZ4i4jvKQQEnu60TcfkMsnXHJ0XFwsoGKyeLZ2fuWiULIDlC46Je4IO6cMRKltBtYGjJJuko6KkSIhIDiR+zHu2XLN9UZgipgcfmFGIPbLA9NhdN12Lqcf3oEVWw82ALU1+jPFhO9gnEbdZF0NN7VyC1u/M7AwoKMXsuQhLfCoqx3ll3BIcEEBrDPD1I69VFwfuOrfMH0OGLIHeSyWqb95kl27sMxyvb6opycZkKBjLjiX5ARSiGD16SHtC16LLPPnc+y979ADxLlSEzQRrPBX9JoBCGdbDl5D/5kUTdSIg9nN52fSgiBNzUJGdjfZRo8dmD4wjvzgTgv8I8b4UedAm5Hcgpgx4VMQGrcgyiksEy2YxTCZeRYGuZ9HLnPy3CzH3VqG0voz2AWl1JmGNq4etQYNN6zpB8s07oPky8RQ0uDrh8IKqUtwjMQ9HBM0qxDSrpcAOBjWuqxVrOvr2D3EsBvbjIZw7QOix70KIWBhIqMKAGZ+yghqymqcWVvFdqVkg2nRzw60Ybjluv3YIaE/qS55o+C3KFzWaM3WlrWdP/oNSbzbK1n6QhStKu+L2bSw+a7ErRBmaN/b939WCr6kBrZJb9zTS4+nPMCaYaySDcR0pOk1akHLaZKAk3vizPw9I0WJp1ebsz0vMKP16x+IDN7SLDHG3Yl8suPJl103xNEqYC9sna7+MbnXc10Ej7wELzERZ/
- jYI7yhmy
- 6bufnbHnaT1kkA3HDlbrjEbRYaESqwzmH0aFE4ty7FOZzIIC6SmIiTJ1iAU4RNd4ELL2n2Ykfz0L1i0rdi3FPUv8yD2HUQo0Vc4Z9k6eRzs2IzO2KhfKwDLvvtoQKeYqvnZsMxkxvG5q+NBEURzdBwbfDJGjG/bLoSaQFJHDpuUYyBGJ163d+CpLnioNptOE7N2MOZOWE31MaZLtVQoVy5Q04fkcIl3vgoEzBJf6C5jWpwFnucb84dSx8mFX26n7/pmX6AgJW8o1omczVexp01G+M0ke1z7ltVQII0e1hALbN4ht7VlwcHcbG2rcg9qhviIVkN7TWWGZjhXSt5kxxS7GPpypbGH0IgtSJvU+hVdiqUldnRRNdKi7AX1SijXxlzS+cV7iZKToDCd2ShnQL0X2kbeT8GstUiVEoqoA3fJhnL0R6fu9+2RLA0EzECzHhZM7GgpcR4QgrmESLP1Nr/3Cla/ND7sX9p/WUCdcFxyX73VascyhDoSECwoYsgxW/4y0fVeiy2CzL+mzN7rEIvNSqXX7oMXcdBf0Yve1u0Gijptll333iaL8iLQF+2QVvYJxkMFX5E29dSlrHU4y3EyeOm4BYTqxVmP00c/O+cjX5f0qdF9Ot55UPnafVse6V9oiKU55WKDJK/Jcv7mSMd/vTzUUYISK2b1y2YTWv/N/3ra/ru6NrSzW+4YbDvi6crB/AW+HjN35jAWqV2IivONLkG1Zxdb3JCeUoHT+WglCL0BcEiEci3HHsQ7hAfXYiSK5ulf6E4ke6bKFdsJG9/8Etk7h2/mQuACyQltX8oQO/EzA=
+X-Spam-Status: No, score=1.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNWANTED_LANGUAGE_BODY
+	autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1798284567-790335
+X-HE-Meta: U2FsdGVkX18pomRftTDnxX3qnrgnYef1vRN+A+KYOmeN5FeLeEmS93QibOwJo6RnTlsDLqdz5PouwjC3O0GIJ2yilWLGmzfl8I3OgPX/5Xs9RnTYH/yvzI24ZzH66wnkqFS0mnhgRqECZy9xCB3YocUxRrTEL94MK9k7Vzv6OTSx+7HyYH+pUYo4WDpi1H0Jl7qTpW95zefowRFC6+MPSfaASslZ9nFc55o+VpqRVCuRsRYa5xpI0gNelQURCDhYmQkKv7QAA+78rsp1hED33NS8VCfHpaOVXhRxkdW6PFiltnt9QL+lp7kJofzRe8mAb1+3SqwwIY4HS3cKcq3S1YEN4sRpKDfeaD01UcRVYUywy9XbyOZcsp8Oq9qn3UJmGAeYzcn58VsyuAilCDAkKwiZ5maea1lqxHTp7qo7AKyxYAv1cfrdE96vAwgY9JuztVDccQmHZpNyMNvGpzb+RHm8y0vzu0Mu8Ovdu5+4C0Ww0jBn+eCB62VkNEVPgiwboLug4aNE+Y7S1V6Gdxd3tjtwaHGcmMWnVW/T2JhrdDpUV+fA1KJXLl6aDe09i6OdzYkEeBSTSQE0ywSHVp3hHk/zfj6hG1Dn+iohWifConqlP0TpiXI0vOTcNoz2+7t6DtVtXPbSabEllycGWKTXsTwXSW/qPx4eF9AuuHHqrnd//rFcs3mkr9sXE/0KDyU9x0Da/ouRMpwhdBNLbIkFczMG1E+prOBgox7YVGiHxYgpvKorzVwKPGA1TJxdy7RaiVUKT7TkRLvIFnDKHn96EIBsThWWJTTF8hZa64Rz8Zq3UteXpvDZ6I/CZ1zhvmqexJJUvFqRfFvqrmDZziMXyj/n1QHmAqrqj5dRDiPUXfbijRH4wasg8u7jQLt3WalAL3A4sufMkT89B7wBAmgDqtT3EmHDJo7oFuH4ToKBPMXW1t8cmwbTjhTR1YpSWNywylznLTlAC9N7N2zO7Fz
+ Bo0ZJouC
+ tN13W73j70ew/xELsQqNid4IjI0Hq3n9/O5vJHgKY+TMZQ6kcGfSWYad78hjjef9qTpYkSffGSOfh/Ynps3YqPTzXDA69ZTEOhfukoAWFmtmE5ySI1KTwEp7NSWrMwRH9KAz+H+5qEu/uaIZ/hcnauRdfb6B5tOSe/uqwkPpUTtivHvW3qI7WvjqwnR772Y7g2Ai04wjraz4wQ6ePIpn+vxcNd7/FiqkKh5eCXP2IEhulgMop+5/wXj9XwAVhdmk0uUvnKlZ+bOtP5lgDD/Ym5MVJL4RkNCXgeUOKyUf+QdyTAN5OXnBKFXtvE3GwkKNz9VYXZ1UlgFHfZ1cSJ2WymJvtAEEKsAqQ0dgKPB2wU61kh63FDj/1vxa581gHIJ6JWjreVrqssBcSaz+xLQf0BYMMxuXHCIqLec/9occ8XLdCwnqsusj7LS6HrtAphLlrAkxBBkmjjLnzpJ1ojpl1HV9DwXYavbgKuiIkmzN/YI5iU1iflgjF9By/Zx1YxPi8c/zh8rsJPtEfv5zKWx6kuyRBQO5/ZwjFZWG0UUEwOEmsQwXcqOcDvVIwXnW7wNqRaTX+mYEPcGOGS2FM6zZIWfpo1CDAga1TCShGWPIVUYbSZcRIW1tvnsiBKfbE+eRlw4mGH80DQJHWClXYqGdCiKu+21U5atLiVCiZjbyHU4UxZxxyN9U9/0Ub+2VR6VSkwk40xX/80ldkNbWfidgVdssalUgXElo7JdUldS698ptdz5OHfHwAAQ1EKekbECb6X6Nk+UJYBkAK125hfLlNJpKtc4gSr/mjHby/l69zznVzfxpbVTWOCD575LBSLnjBoitkNDtXogLAOPOYDPHZ51IMc0b9lKU/wEsWuP48K2W6bWPuMalvb2ldYhdqpZgueKkpCdC4i9XAD9fntFTFyVyZtRb3g5NUDfkl4WLR8FN6OyhfodbOhAf23tnbJNIqwPRp77Df0wvtai6oZP5FzzZ6ms46
+ b26PXRdm
+ W/fl+u9a99Tj7tOPsxU0UDZqCSWX6vva5i0769QxhP3N+NP/uLdCXYi5Zs/Ii6a/YQeS5rClEt3cTthrl604lmgw5pToD7hxUJEgnW5l/0jdIfF2dCfYjRGXjWYEbThv02NSkDIIe54f6Y3qC4b1X5Dwr7Ujruib6Z0mSHpQzCFJ6hS1wG6M0LGn0e9qfdLTQIHlYSW9KVzBw4WEWF8zN8a/em4hlwy8p3MrG+LoG+5YtZr0OF993YjXMVK82pfg2tawERBpOLEdlVZXvSNt5AS1Tw1kSoMnP4KDlU8Taliu78J1PfIUa5jUhoukuxBFgyRFV7AMZVZVE1fyatHnFLwzaqpOZRSg
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -131,100 +96,133 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 25, 2026 at 07:00:30PM +0800, Barry Song wrote:
-> On Fri, Dec 25, 2026 at 2:32 PM <sashiko-bot@kernel.org> wrote:
-> >
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [Medium] mm/mglru: update_mm_bloom_filter() feeds folio memcg density
-> >   to mm memcg
-> > --
-> >
-> > commit 0d7c66530014084b85b66c64bddf78fa0f9735a8
-> > Author: Vernon Yang <yanglincheng@kylinos.cn>
-> >
-> > mm/mglru: update vma->vm_mm's memcg Bloom filter in lru_gen_look_around
-> >
-> > This commit adds update_mm_bloom_filter() so lru_gen_look_around() records
-> > pvmw->pmd in the Bloom filter of vma->vm_mm's owning memcg instead of the
-> > triggering folio's memcg.
-> >
-> > > diff --git a/mm/vmscan.c b/mm/vmscan.c
-> > > index ca2b39ccb1f35..d8e2930420fce 100644
-> > > --- a/mm/vmscan.c
-> > > +++ b/mm/vmscan.c
-> >
-> > [ ... ]
-> >
-> > > @@ -4693,9 +4725,8 @@ bool lru_gen_look_around(struct page_vma_mapped_walk *pvmw, unsigned int nr)
-> > >       lazy_mmu_mode_disable();
-> > >
-> > >       /* feedback from rmap walkers to page table walkers */
-> > > -     if (mm_state && suitable_to_scan(i, young))
-> > > -             update_bloom_filter(mm_state, READ_ONCE(lruvec->lrugen.max_seq),
-> > > -                                 pvmw->pmd);
-> > > +     if (suitable_to_scan(i, young))
-> > > +             update_mm_bloom_filter(vma->vm_mm, pgdat, pvmw->pmd);
-> >
-> > [Severity: Medium]
-> > Can this pollute vma->vm_mm's Bloom filter with PMDs that its page table
-> > walker cannot promote?
-> >
-> > In lru_gen_look_around(), get_pfn_folio() filters adjacent PTEs against
-> > the folio's memcg, so suitable_to_scan(i, young) only reflects that
-> > memcg's density.  On a cross-memcg VMA such as a shared file mapping,
-> > update_mm_bloom_filter() still inserts pvmw->pmd into mm->owner's filter.
-> >
-> > When mm->owner's memcg later runs walk_pmd_range(), test_bloom_filter()
-> > hits on that PMD and enters walk_pte_range().  There, get_pfn_folio()
-> > filters against mm->owner's memcg and discards every folio that triggered
-> > suitable_to_scan(), wasting PTE scans and page table lock contention.
-> >
-> > Until walk_pte_range() and lru_gen_look_around() support cross-memcg
-> > aging, skipping the Bloom filter update when mm->owner's memcg differs
-> > from the folio's memcg would avoid polluting either filter.
->
-> This seems like a valid concern to me. I think we could either add a
+----_NmP-cd7aaa6445a484de-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Yes, this is a valid concern to me too.
+Bonjour,
 
-> check to ensure that the folio's memcg matches the VMA's mm memcg:
->
->      if (mm_state && folio_memcg == vma_memcg && suitable_to_scan(i, young))
->             update_bloom_filter(mm_state, READ_ONCE(lruvec->lrugen.max_seq),
->
-> or incorporate this patch into the cross-memcg aging series, where
-> both the page table walker and lru_gen_look_around() will be able to
-> handle folios belonging to other memcgs.
->
+Rollin Jean Pierre a =C3=A9t=C3=A9 choisie pour int=C3=A9grer le =
+r=C3=A9seau local AvisVersa de Hareville.
 
-Yes, I suggest integrating the this patch into the cross-memcg aging
-series.
+Ce sont d=C3=A9j=C3=A0 plus de =
+138 entreprises de Hareville qui s'entraident pour d=C3=A9velopper leur =
+nombre d'avis 5 =C3=A9toiles sur Google.
 
-If we also want to fix the pre-existing pollution the folio's memcg (on
-a cross-memcg VMA such as a shared file mapping) in v6.1~v7.5, we can
-simply send the following fix, so that it will also be easy to backport
-this fix patch to v6.1~v7.5, and then just remove it in the cross-memcg
-aging series. Do we want this?
+Et si vous en faisiez partie ?
 
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index ca2b39ccb1f3..6a89fa7975ea 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -4693,9 +4693,11 @@ bool lru_gen_look_around(struct page_vma_mapped_walk *pvmw, unsigned int nr)
- 	lazy_mmu_mode_disable();
+Pour d=C3=A9couvrir le r=C3=A9seau, votre premier avis Google 5 =
+=C3=A9toiles est offert.
 
- 	/* feedback from rmap walkers to page table walkers */
--	if (mm_state && suitable_to_scan(i, young))
-+	if (mm_state && mm_match_cgroup(vma->vm_mm, memcg) &&
-+	    suitable_to_scan(i, young)) {
- 		update_bloom_filter(mm_state, READ_ONCE(lruvec->lrugen.max_seq),
- 				    pvmw->pmd);
-+	}
+Recevoir mon avis 5 =C3=A9toiles : =
+https://beylikduzubilgisyar.com/?utm_source=3Demail&utm_medium=3Dprospectio=
+n&utm_campaign=3Davisversa_v3&utm_content=3DRecevoir mon avis 5 =
+=C3=A9toiles&email=3Dlinux-mm%40kvack.org&nom=3DRollin%20Jean%20Pierre&acti=
+vite=3Dentreprises%20de%20nettoyage&ville=3DHareville&telephone=3D03%2029%2=
+008%2040%2030
 
- 	mem_cgroup_put(memcg);
+=C3=80 bient=C3=B4t parmi nous !
 
---
-Cheers,
-Vernon
+Cordialement,
+
+Sophie Schmitt
+Fondateur de AvisVersa
+
+---
+
+Cet e-mail est destin=C3=A9 =
+=C3=A0 linux-mm@kvack.org dans le cadre d'une prospection B2B =C3=A0 =
+destination des entreprises. En application du R=C3=A8glement =
+G=C3=A9n=C3=A9ral sur la Protection des Donn=C3=A9es (RGPD - R=C3=A8glement=
+ UE 2016/679) et de la loi Informatique et Libert=C3=A9s du 6 janvier 1978 =
+modifi=C3=A9e, vous b=C3=A9n=C3=A9ficiez d'un droit d'acc=C3=A8s, de =
+rectification, d'effacement, d'opposition et de portabilit=C3=A9 de vos =
+donn=C3=A9es personnelles. Les informations contenues dans ce message sont =
+confidentielles et exclusivement r=C3=A9serv=C3=A9es =C3=A0 leur =
+destinataire. Si vous l'avez re=C3=A7u par erreur, merci d'en informer =
+l'exp=C3=A9diteur et de supprimer ce message. Pour vous d=C3=A9sinscrire, =
+cliquez ici.
+----_NmP-cd7aaa6445a484de-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html lang=3D"fr">
+<head>
+  <meta name=3D"viewport" =
+content=3D"width=3Ddevice-width, initial-scale=3D1.0">
+  <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8">
+  <title>Rollin Jean Pierre a =C3=A9t=C3=A9 s=C3=A9lectionn=C3=A9e pour =
+d=C3=A9velopper ses avis Google</title>
+</head>
+<body =
+style=3D"font-family:Arial, Helvetica, sans-serif;font-size:14px;color:#222=
+;line-height:1.5;">
+
+  <p>Bonjour,</p>
+
+  <p><strong>Rollin Jean Pierre a =
+=C3=A9t=C3=A9 choisie pour int=C3=A9grer le r=C3=A9seau local AvisVersa de =
+Hareville.</strong></p>
+
+  <p>Ce sont d=C3=A9j=C3=A0 plus de 138 =
+entreprises de Hareville qui s'entraident pour d=C3=A9velopper leur nombre =
+d'avis 5 =C3=A9toiles sur Google.</p>
+
+  <p>Et si vous en faisiez partie ?=
+</p>
+
+  <p>Pour d=C3=A9couvrir le r=C3=A9seau, votre premier avis Google 5 =
+=C3=A9toiles est offert.</p>
+
+  <table role=3D"presentation" =
+cellspacing=3D"0" cellpadding=3D"0" border=3D"0" style=3D"margin:20px 0;">
+    <tr>
+      <td>
+        <a href=3D"https://beylikduzubilgisyar.com/?=
+utm_source=3Demail&amp;utm_medium=3Dprospection&amp;utm_campaign=3Davisvers=
+a_v3&amp;utm_content=3DRecevoir mon avis 5 =C3=A9toiles&email=3Dlinux-mm%40=
+kvack.org&nom=3DRollin%20Jean%20Pierre&activite=3Dentreprises%20de%20nettoy=
+age&ville=3DHareville&telephone=3D03%2029%2008%2040%2030"
+           style=3D"display:inline-block;padding:12px =
+32px;background:#1565c0;color:#ffffff;text-decoration:none;border-radius:6p=
+x;font-weight:bold;font-size:14px;">
+          Recevoir mon avis 5 =
+=C3=A9toiles
+        </a>
+      </td>
+    </tr>
+  </table>
+
+  <p>=C3=80 bient=C3=B4t parmi nous !</p>
+
+  <p>Cordialement,</p>
+
+  <p>
+    Sophie Schmitt<br>
+    Fondateur de AvisVersa
+  </p>
+
+  <footer>
+    <p style=3D"font-size:12px;color:#888;text-align:left;line-height:1.=
+5;">
+      Cet e-mail est destin=C3=A9 =C3=A0 linux-mm@kvack.org dans le =
+cadre d'une prospection B2B =C3=A0 destination des entreprises. En =
+application du R=C3=A8glement G=C3=A9n=C3=A9ral sur la Protection des =
+Donn=C3=A9es (RGPD - R=C3=A8glement UE 2016/679) et de la loi Informatique =
+et Libert=C3=A9s du 6 janvier 1978 modifi=C3=A9e, vous b=C3=A9n=C3=A9ficiez=
+ d'un droit d'acc=C3=A8s, de rectification, d'effacement, d'opposition et =
+de portabilit=C3=A9 de vos donn=C3=A9es personnelles. Les informations =
+contenues dans ce message sont confidentielles et exclusivement =
+r=C3=A9serv=C3=A9es =C3=A0 leur destinataire. Si vous l'avez re=C3=A7u par =
+erreur, merci d'en informer l'exp=C3=A9diteur et de supprimer ce message. =
+Pour vous d=C3=A9sinscrire, <a href=3D"https://beylikduzubilgisyar.=
+com/desinscription?email=3Dlinux-mm@kvack.org" style=3D"color:#1565c0;">cli=
+quez ici</a>.
+    </p>
+  </footer>
+
+</body>
+</html>
+----_NmP-cd7aaa6445a484de-Part_1--
 
