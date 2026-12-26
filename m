@@ -1,99 +1,136 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 189AE606A31A
-	for <linux-mm@archiver.kernel.org>; Sat, 26 Dec 2026 21:26:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 672B3606A31A
+	for <linux-mm@archiver.kernel.org>; Sat, 26 Dec 2026 22:57:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=gSq+f3vq;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=VV4tALfr
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UPqqNx7T
 Received: by kanga.kvack.org (Postfix)
-	id 78D486B00EF; Sat, 26 Dec 2026 16:26:17 -0500 (EST)
+	id 5E55B6B00EF; Sat, 26 Dec 2026 17:57:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 73E646B05B0; Sat, 26 Dec 2026 16:26:17 -0500 (EST)
+	id 5953B6B05B0; Sat, 26 Dec 2026 17:57:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 653BA6B05B2; Sat, 26 Dec 2026 16:26:17 -0500 (EST)
+	id 484686B05B2; Sat, 26 Dec 2026 17:57:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 2CD386B00EF
-	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 16:26:17 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 9751A16037F
-	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 21:26:11 +0000 (UTC)
-X-FDA: 85587417342.06.0ED0B3C
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	by imf22.hostedemail.com (Postfix) with ESMTP id B8E1FC0004
-	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 21:26:09 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=atomlin.com header.s=purelymail1 header.b=gSq+f3vq;
-	dkim=pass header.d=purelymail.com header.s=purelymail1 header.b=VV4tALfr;
-	spf=pass (imf22.hostedemail.com: domain of atomlin@atomlin.com designates 34.202.193.197 as permitted sender) smtp.mailfrom=atomlin@atomlin.com;
-	dmarc=pass (policy=none) header.from=atomlin.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 219A26B00EF
+	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 17:57:07 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 4AA3AC03A9
+	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 22:57:05 +0000 (UTC)
+X-FDA: 85587646410.01.C9E5565
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 62D0B40009
+	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 22:57:03 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=UPqqNx7T;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf01.hostedemail.com: domain of olsajiri@gmail.com designates 209.85.128.47 as permitted sender) smtp.mailfrom=olsajiri@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798320370;
-	b=QSJ+1J9kYa5izJZaq1MCCTdKyOUUdfUoMmLd82oDzPB0LhgdWTdOei+3q75Ujkzn0nvG+A
-	92hgr3Nwtm0GV9qraYGPGFbHFgWhi59g6JlJ0JGFt5tH10UcMMzbwgSadH1qkmsi+V+AeK
-	kqKsEQYz8LIRK5cnh5uxAIkoUvUpzWA=
+	t=1798325823;
+	b=beaInurP5S4sJPGH9d8ZGPvqwjNIaliZJ8LZX/BDW6UhUSSbtXH/PpK5XQQCjt33qUVj8Q
+	6M8+PMDwuB9MZl/b/DHqiZsEy7rgrBuJ0THm7mENwGxgezqESgA5P/6oU+r2vfItJM7AXM
+	wjY20iURmjXQnb6ZfdlqWCqY/A9z0No=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798320370;
+	s=arc-20220608; t=1798325823;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1WlKufrmiZoQRqGbcbkkBL0Cc4YPr2kRmAmerFnk1jI=;
-	b=J80yLzoiaEwe39YnaRLmu0qCJ3QAlOola02y3f9ELQgYg0k91t/39Ur8VMlNi+9ecBfb6A
-	IZmMPZhDqbj0WTdU0W1MkkxDplXXbcOISF6qQvDEQXzN0kaL8WpcHzENKdiXrjZvanqaV2
-	KTkMzHO46hxDxKGOY5xusKD+zZVFcgw=
+	bh=4Xgf/GvkDjdROWYyoos30b+3vKc0mwR1/4fosxTihj4=;
+	b=rahmeEClJ3vE6VSDy9kINdv3wrzIyUI4TLmpv2mSdinv8ndbOvl5HzwUuS6gFvISHI8wfN
+	JjnBR3wbNs3JsLYh8YD9oiAG9OOA/Zl0r8AmF0Z5JBgd4pDOoa/oyatMWKOqKr5a/9Top7
+	OyzX7lCdjn4FrjbQ22gPheHQVkENOrI=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=atomlin.com header.s=purelymail1 header.b=gSq+f3vq;
-	dkim=pass header.d=purelymail.com header.s=purelymail1 header.b=VV4tALfr;
-	spf=pass (imf22.hostedemail.com: domain of atomlin@atomlin.com designates 34.202.193.197 as permitted sender) smtp.mailfrom=atomlin@atomlin.com;
-	dmarc=pass (policy=none) header.from=atomlin.com
-DKIM-Signature: a=rsa-sha256; b=gSq+f3vqZdg8OiTd8U0M2DkFDdylZqM5CONCZ7hfLzdJXfSNBhOqLNmwNijPJ3j0Rnd8MW0ne+YVuqcQBoH94/zbYc4OSfyI+nQGphOY2AUZAmRvRE7ES+p37OR1diNKnnQV5SVqzs5S6GV3ozU/J9KjoDxZh34R8sLSsM33XCSoFlFYDeadzM+zA6ucDJo47fBH0kbtRxkSIMoPtuA1B+Txh/q6kR0aMIsx7fNNCPeOLSsXPAaJfQDNnLvmHJMT+1JbBusU7odSzmiMA9laF6UsnNDdoMcMywnuWEJ+b0d7ERVHYkoZEghwHMVEh30q274Kq1qktOTGdN2DAWnEWw==; s=purelymail1; d=atomlin.com; v=1; bh=KLne1+cq7ddI+PKYVethQrRJE9HLhFXjc+uSt20YyVw=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=VV4tALfrX3LARRYkKybjYjlgNirgEq2OnQfiwVy5FtQxr4j53Ru7V4CIR3D3XuC1xR3ch5LV2WNOyI7mAREqla5s30AkoNGJeAJUxgdg1IRyO03/pPTZ5xlRJQpOUJ+YfTCmJhDUfVfrgdKbMH2s8lMGn9uYKZpanB0gxRg9L6h/EiZHsGeZdC71KhTCZuCH7u8llujg+U8bO8T3pacED8o4LAjECuxkAJxi6mEwX2EEUsSz3lSzyAuvazcqEVEpIwpIRrKrudgwiG9RQVEWDbH8Hj3+TQdXphC9Q/VCGpI6YkZB2yFzeHJ3OnCt8JH2ztYsFcm0mF2dSC+9KOhWoQ==; s=purelymail1; d=purelymail.com; v=1; bh=KLne1+cq7ddI+PKYVethQrRJE9HLhFXjc+uSt20YyVw=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: linux-mm@kvack.org
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1536336880;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sat, 26 Dec 2026 21:24:56 +0000 (UTC)
-Date: Sat, 26 Dec 2026 16:24:55 -0500
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: Petr Mladek <pmladek@suse.com>
-Cc: john.ogness@linutronix.de, rostedt@goodmis.org, 
-	senozhatsky@chromium.org, mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
-	vincent.guittot@linaro.org, dietmar.eggemann@arm.com, bsegall@google.com, mgorman@suse.de, 
-	vschneid@redhat.com, kprateek.nayak@amd.com, akpm@linux-foundation.org, 
-	baoquan.he@linux.dev, rppt@kernel.org, pasha.tatashin@soleen.com, pratyush@kernel.org, 
-	ruirui.yang@linux.dev, david@kernel.org, ljs@kernel.org, liam@infradead.org, 
-	vbabka@kernel.org, surenb@google.com, mhocko@suse.com, kees@kernel.org, 
-	anna-maria@linutronix.de, frederic@kernel.org, tglx@kernel.org, mhiramat@kernel.org, 
-	mathieu.desnoyers@efficios.com, brendan.jackman@linux.dev, hannes@cmpxchg.org, ziy@nvidia.com, 
-	bigeasy@linutronix.de, clrkwllms@kernel.org, linux-kernel@vger.kernel.org, 
-	kexec@lists.infradead.org, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev
-Subject: Re: [RFC PATCH v2 4/5] printk, tracing: Support console flush
- suppression and tail pinning
-Message-ID: <svarx5jwxnca52sekdv3ostsocdavilamj24frhpjsgwuije7y@gcavjc6bt6nl>
-References: <20261103024453.922373-1-atomlin@atomlin.com>
- <20261103024453.922373-5-atomlin@atomlin.com>
- <avs4igB_mEc9U-Yw@pathway.suse.cz>
- <avtgx3WkeDvn7zoK@pathway.suse.cz>
+	imf01.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=UPqqNx7T;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf01.hostedemail.com: domain of olsajiri@gmail.com designates 209.85.128.47 as permitted sender) smtp.mailfrom=olsajiri@gmail.com
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso26826825e9.2
+        for <linux-mm@kvack.org>; Sat, 26 Dec 2026 14:57:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798325822; x=1798930622; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4Xgf/GvkDjdROWYyoos30b+3vKc0mwR1/4fosxTihj4=;
+        b=UPqqNx7TIzbILPwrsr0f11RhNpgOaB+L2J8J49hfKtopYKEboUwJOySsjknQrBqHux
+         VjvfC+LjEzb58SbE+SRF6I8bA8dEVFUaoPNjpYgrQJyTinhc9jLQ45f3X1EtBLgSxz2H
+         uqjjKpbfFc/3tVX2B8Q6RSgR7cQy6DSrjrsIIjhoYMwnKpY8BGzsoRWo0oowr1P/cKQ5
+         ntbDR9cnK6GjFB40rhQwTGrxrcFqJcDgbabl9NWUU424nyoTqR5feQPX/l+O1btT4ONJ
+         jlOQf66CGJmWrsOSe3aADYva6/ETpOHbA9vqas3Ass5n0ErZrhPObByj4XEtpTVREFYJ
+         qO6g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798325822; x=1798930622;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4Xgf/GvkDjdROWYyoos30b+3vKc0mwR1/4fosxTihj4=;
+        b=unfjmKctatk2zzbdC8sPPVMhMKj1ShG/uhoTNApeA52O9LJ9YtHCdFAaxhsAotCLXL
+         jOdiUhjgWa99pVaKi/bxZmqnosLxV64mTfKTIDxtjHZLPEhiQCDfOR3XCStQGyqX1JEP
+         paL8kpHMEI5MElUQ+BVf72fH+kBNJrP7V9MpdN+rWjDvh53Ma5X6+rlIIQv0z7hl/Xnc
+         XUDyUjT+oGwVfVW5v6glXFVcK9Dh//ulMLRlnjN9GwXOTjgtFidNkGfjkMM0PWyNwyIr
+         bXvaEtmYPJv5v/fwfJ/f9K+s4+dU+CLhfyMos8md6A2ltfM9PdwyuQfn9ax8Gwcf+anl
+         u2tg==
+X-Forwarded-Encrypted: i=1; AL+hErGvmkFiFui0GDgfF2t3Se73G3R6nbBPGXPBmmtC7Kx7FxWbnMWc0r/yuiMsxm+BENRaDM6oJr+9ag==@kvack.org
+X-Gm-Message-State: AB4q+uH52MBKcROS7ShEtUL9Fply0Jy+osy3LS8RBvu5WpU78LbB/V/y
+	/oSTZekICKyyCDg5wRfds7QfosqItQNpCqU2rf8VdLn6T3Mxazyn/2KW
+X-Gm-Gg: AZFdTZd77cmiw0AwmqQkzTZl+hm8c2l+UbwWLn6xZFUGWwgRMH91OFLUoaDkd9pRLbb
+	k9zLZ9QNC+taxKWd16a1GqURFqB8v55AuCypZMfqI60L1LaqZl7wtnW6goYnFpc+LGRg5bG3Xjm
+	Ja8w5wdoVTbsWJVhp+UpD0IsMVIQrT1G7ls7iQ5EBB6YGEisnoTXQZAszIHX+FXh3xJ7XO8IC2h
+	JUyOkywlH9dmh+DrUZzcO2/s9CjDw2+75f9JSmenKYJ8GvKpoCGxToItfuZlPA7p7+TnxS7bGO8
+	yZCF0qg4NULkOA64xNZNPuLZdBfWS+Jb2I71xk365NSjpw9xNja5VOx6x4vKOzO7uELLGjsQVza
+	a5ZvxaiZfyribLwjA4LiudsFOUpbm7o3ie5ECUJiweVserJdWFUDO0XoMbNoG6+PMfDEuDCIMaa
+	vvSLkF4F2h6KJF+YjFRC6KKOne/co+P9a4pwIE5bSqYzV193yLk9EchQIKfiJIKBw4Uwo7o2Wr3
+	ujSX25CGkHUPn9blaH7++6w9RLJbnvkC7Q/TdnijE0+LiHyd3M3TfUKwzl+0WOa3/5DTRop5YMZ
+	QxGPNH/SMj8mEAOejkzjooz1eNVATXB6vhNRQg==
+X-Received: by 2002:a05:600c:c107:b0:4bd:828c:2304 with SMTP id 5b1f17b1804b1-4bdcf85bd45mr201464075e9.1.1798325821644;
+        Sat, 26 Dec 2026 14:57:01 -0800 (PST)
+Received: from krava ([176.74.159.170])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm418420945e9.4.2026.12.26.14.57.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 14:57:01 -0800 (PST)
+From: Jiri Olsa <olsajiri@gmail.com>
+X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
+Date: Sat, 26 Dec 2026 23:56:58 +0100
+To: Chris Down <chris@chrisdown.name>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>, bpf@vger.kernel.org,
+	linux-mm@kvack.org, Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Federico Di Pierro <nierro92@gmail.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	"kees@kernel.org" <kees@kernel.org>, Jann Horn <jannh@google.com>,
+	adrian.ratiu@collabora.com
+Subject: Re: [PATCHv3 bpf-next 2/8] bpf: Add user memory kfuncs
+Message-ID: <azBGOkzK6Ekvuheh@krava>
+References: <20261105102343.311331-1-jolsa@kernel.org>
+ <20261105102343.311331-3-jolsa@kernel.org>
+ <af5933f4-4306-41d6-a5de-c78d1aedbf75@kernel.org>
+ <ay_cEM8Cbzp4j1ZA@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <avtgx3WkeDvn7zoK@pathway.suse.cz>
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: B8E1FC0004
+In-Reply-To: <ay_cEM8Cbzp4j1ZA@chrisdown.name>
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: dsqnzx3mdymmugjn1b1cykmimhh45p9p
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798320369-290271
-X-HE-Meta: U2FsdGVkX1+qweZXqg+iFp+3fAcm8nx9tLbc2+eLjlm1knhvXhiNHYvcp4lNy2DNY9i8JookMoSDdnPNYAmgZIA8LGAkq+8iMvjsBQw9RhyDE062hUL8lPLFPpRefkRmAb/bFtwHkywmwGT7UIV3gJryJ4fK2+ts3bfpe5kvfOczLrgcnKcn3paSMprlJlLU/etsyUkj4+Bq8u9y4JoBg2/mn/svIkpKiwXOwjuvSc9/sJzGtGNMAcQLHorDNcxD8t3ifFBEJRoKuoYXotYC9a4VcjYNC0HMTRXwT6QVTFTjS32BTXsFRyifQ3ODofRhe5PHISqdQmkBsgkv1tVxIO4ocspLND+0W9O2XdOF8POKhhWC/ZByFI4uKbUZv9XJHzWfXOacMv/fwHsanfxd3gc3AIjw8dlvI9Cf+5t99Croa+rmR74SMT6J0G8WO6NOUau6shybS+D0D2ksW+EekRMIYsDiujR/u7ytYnZqVQGYNB4+jU/ZyGdrlUs0HyZ5N/JZUA3V2te2BH1O6HyPdKRKz5mMz/vYW3LZ0SJpC3JHLqD1GWiBzIUSbRg8l5LVet2HA/uQ1seHeH82/tXU45BM3hAzV9pUUNMFGpoLbJDo0QFLQTuKNaETJZVcCmg+elTTFR0/6+8/YC/UbbcYWXU9qIIRCQqYV2rr4WxX9udz+1ZH/cOOu1sDlUbnq+hfh17/I8BE6enE5kiz7OTx4B1nIzifwU+UDCnnJV+kBVdPSEL8kBJ9MBY76bxvDXfvIRNajWMR82E6A5h7btikhzNFpPoY7fOcPyar1dbiDWSwJIy5HKTly56V/hJYw1WgJZwSYpltC6gTQXAqfsNpkkxWHkrI9QIKkPHKUYOtRg/xiXC4DIaHKQgenvHyHSAmEqqZ8Hdh8hwqdjGdGnac/u3UilyXPxAIvPjyOcNZUs4XUR0JY31ocCUAKD5lzdLFW8KVe79JZIBQUjYOQmc
- bbfdompe
- 4JOdfHSQ3kujCgKBy850h8DdfazYkJ/DxoMLzayxs8vIsAtBcCzQsdcpGwAV6LlojzZxcMJmjHO0ChAk4LqI+Z7ac+csYFFc3TGvxVsdCUgSr364wOS57ISIMth7fMBaJgQaDm3mwOWm/2J4JI+bbu8DZeqzdHOJI13ZBOLMWsXQY/WqxCYSzClQxdQ/mvaeSG0fmJh1mCH+MJgffDqlXWocvgJ/0PAnxOvjdX8mlbdnrBcZW4DLajjZMFRcgCgkbpmtnO2VLw+vgu3jsDDl/IDA8JgkaYgHKXKOaEh93FRCNzfoqaCVA2LEIlqmj+PjnGIW6tclpYv2FvEGcHfVwvmlxIyPlamXBoSykNv4qMpcXUwlnf70wmkqyhTbUGBz3btatWiQpv8URQdg17+KdQrO6QlUP6OqjReyIU4KmXjbuch7rBJDx9loZHU4CqNHYodE+zDlq/5GHOi7TLP62/unu472aMkZFUJnYcc9r4lXTR5QYq5/ZalEx8DsygGkqygPMbV2vyti4tBsqDX9KMT+9A9FO+2UVLiBPnpAyiQdwJUoOvBfQet9Vp8ODtZ4XPr9VYftKqrnLn0Whp9K8TCmoyBV3HlSoN96r+DyqzC3IolCGN1hS70o95K69kbUESRPW5s0ySffICHFB9L5nbPfWxpgru5qa3UXqd4H69sd4XVE=
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Stat-Signature: j9b4awtsjnaywno7x9obdgwtj1ysaag1
+X-Rspamd-Queue-Id: 62D0B40009
+X-HE-Tag: 1798325823-953148
+X-HE-Meta: U2FsdGVkX1+WF2B3LfYiCf/285eV8lsD9IEAAhtK2wBoD7jk9/8fi3s9iewIMc5WRq+HkOyutPVEY0ULTF+bL5UrxShTY3OeJc3XbFVEjF/00qTl6hwqaPq1SlnPU6dzMkWH6eIkjEt/1H6phBk/Qnig/WVPuUSUtvFg6krUi5RVh2yS5RuQC1j28FwsI7jgRFURpoY8E52NgUfvoWcLQqoDth8mP42YwbjjAUTZYjt9+vBnSoUTEWK6Kt6D6FoaWtCm0ytegF9oIlD+bZdzM233FCv8kQCGJrNE//kRGlHlXaoZP42PkJ5b8gctO+3BwPZjSD1X65D4Cp7+0QDaDffyZ7XL0+95n8izv6/n8jAnVm+QyYH3EX81b0Ss2H+u3RWubvuwvekDtx0lpih7/Y9uf6mT7sc0sDhx4d3KBkH0zRauK+c6Qbz4sPnJaxEbNUqHyVKmfMhVUlHkHEMuKt2bYNHmZaaaQAukOAq3OWuf/7pda/VDuexWDgdWW9RK0ebuRDNW2EWaMyrCUUdICB1+Pys45mkt+Cu38fgZ9q9KdnmiBZXzuTnbV2o/na0o7wWml3no+VTsdYIsag93C+h3S4p8nYLF6KDR7QohqlfR0QJ1hVljUi+cfZnxYZ5F2VPmncExQg45U3Q+/1AKtS64bJirVW+ZHq8pH486T5JUyO6yGaM7JQh2q+wnSRWdSLhzyeMZaZS3KH8q1AQ2uD5RCdw3LqBsiwaWb0IOjYJ4eT/Y8+vkw1o7ObKXJAtORz3ai+aZCncm7d4+/aA+Ire+edn2TrmiOOoE9OCztbKMxDndHcIohO5NjwokDSadhBdqOevHRKzaTZrYUWp8rzxfsJAyyBQTDrvlrL3dsb7zgV8LHZTMm0i8ojdFtOImKnhrX+1vDMhN/zEiMh6j66Q/AN3j7bsUHSbcyQLwOqdYZV977NsMYPDeZLEy9cSfK3wSf5CYyMLIgkcWzeo
+ 7T3d3BwW
+ HzCvjEGDkWvOEoPBFQqVawQB0VgmeCdqBOAdqD1azyvWH4ILXWUunWyYlo+taWTS2Gj71yZwqAn01XHLYVHtdK43I0scfw77lB7aZ3yI53v58xDY9T2U+ipJp763CD/AAH6DLl2MSamECkAVjW1wRdR1JATXZuVfxu0RDt130FC9sgu3T69037pxqKN++HPcVamTXUIuLTx2eViaXlWBKjcPcX767+Oct0Gv0cxtqJgVZmZ3HoaS3YLZtggrGxrOV7l2XOllOFdk0eexzi1dW0IIzQ7fNGdYatL9g7iVMbjGglGJ6QJxP8PgAOY7qJxs9XS2BH4dcL4K3X2uA9+UkQh+Pu6eerJkP/Sdqh+azDL9pBMZJuyBM4Q8xwRCtnHPYSBWacYuLZ2yjIvwVXhvFRE4x94eOPy2x/pdHiZALEs17rxekHGo5AwyBPusVzL4yIfvF9Y8zp5J8+glZxxPn48rX5zQ9NZdBAwO58YXqt8PojWIRmoQrrDRrcPeP1s1xe5otogWbIbuXPKslZqLwkIcDDYqSHyZChEDBrjGbrpLj9OjAiDXONWPm8Mp5CGmPlyNHmC7aWbYomFlHEixpaqp/eU9JGPwrSf55GZRwVwe/0T2ApNlbegZoUFUfYwcJWVN0Bgk/4Dga1RHit3mEx/PNBZLfmMtxIBZQMymIlDr6tJhMWKAkj8s0XIyE99KzHqvyaMOUF6o/iX4P8CRPKvquJygUD2PIJuTNfPQoc6WvEETC+/ro7YbGS9Z/XA8vC7Lfr/zL6Na52VkfqCxnRmHud/GlIssEG5Uj
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,143 +139,73 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 16, 2026 at 09:00:07PM +0100, Petr Mladek wrote:
-> On Mon 2026-11-16 18:08:31, Petr Mladek wrote:
-> > On Mon 2026-11-02 21:44:52, Aaron Tomlin wrote:
-> > >     2.  Ring buffer tail pinning
-> > > 
-> > >         Provide printk_mark_panic_start(), printk_clear_panic_start(),
-> > >         printk_freeze_tail(bool), and printk_is_tail_full(). Recording
-> > >         the next reserved sequence number at the start of a crash (or
-> > >         clamping to prb_first_valid_seq(prb) if the crash output itself
-> > >         already wrapped the buffer) allows data_make_reusable() and
-> > >         desc_push_tail() to continue recycling older pre-crash records
-> > >         while refusing to advance the tail past the pinned crash
-> > >         sequence number. Once the watermark is reached, prb_reserve(),
-> > >         prb_reserve_in_last(), and ftrace_dump_one() finalize the last
-> > >         record and stop reserving descriptors or consuming trace entries
-> > >         so the primary crash context and remaining trace buffer remain
-> > >         intact.
-> > > 
-> > > --- a/kernel/printk/printk_ringbuffer.c
-> > > +++ b/kernel/printk/printk_ringbuffer.c
-> > > @@ -377,6 +377,90 @@ static struct prb_data_block *to_block(struct prb_data_ring *data_ring,
-> > >  	return (void *)&data_ring->data[DATA_INDEX(data_ring, begin_lpos)];
-> > >  }
-> > >  
-> > > +static atomic64_t printk_panic_seq = ATOMIC64_INIT(U64_MAX);
-> > > +static bool printk_tail_frozen;
-> > > +static bool printk_tail_full;
-> > > +
-> > > +/**
-> > > + * printk_mark_panic_start - record the ring buffer sequence at crash start
-> > > + *
-> > > + * Pin the next reserved sequence number at the beginning of a top-level Oops,
-> > > + * fatal warning, or panic so subsequent tail freezing can recycle older
-> > > + * pre-crash records without overwriting the primary crash output.
-> > >
-> > > + * Context: Any context.
-> > > + * Return: true if this call newly pinned the crash start sequence from
-> > > + *         U64_MAX, false if a crash start sequence was already active.
-> > > + */
-> > > +bool printk_mark_panic_start(void)
-> > > +{
-> > > +	s64 panic_seq = atomic64_read(&printk_panic_seq);
-> > > +	u64 first_seq, next_seq;
-> > > +	bool pinned;
-> > > +
-> > > +	do {
-> > > +		first_seq = prb_first_valid_seq(prb);
-> > > +		if ((u64)panic_seq == U64_MAX) {
-> > > +			next_seq = prb_next_reserve_seq(prb);
-> > > +			pinned = true;
-> > > +		} else if ((u64)panic_seq < first_seq) {
-> > > +			next_seq = first_seq;
-> > > +			pinned = false;
-> > 
-> > What scenario does this handle, please?
-> > Why do we need to move the "pin" when there are concurrent callers?
-> > What happens when the original caller clears the pin and
-> > the other racy caller continues with panic()?
-> > 
-> > > +		} else {
-> > > +			return false;
-> > > +		}
-> > 
-> > 
-> > 
-> > 
-> > > +	} while (!atomic64_try_cmpxchg(&printk_panic_seq, &panic_seq, next_seq));
-> > 
-> > Are the atomic64 operations safe in NMI? I would expect that they use
-> > some locking.
+On Sat, Dec 26, 2026 at 03:24:00PM +0000, Chris Down wrote:
+> Hi David,
 > 
-> To make it clear. I think that it is not safe on 32-bit system.
-> This is why we used 32-bit lpos values internally in the ring buffer.
-> Also we use struct latched_seq for "clear_seq" in the printk code.
+> Thanks for copying me in.
 > 
-> > I am afraid that we might need another approach.
-> > 
-> > IMHO, it would be much easier when the caller knows whether it will
-> > panic() or not. And the panicing caller would just freeze buffer so
-> > that the next_seq will always stay there.
+> David Hildenbrand (Arm) writes:
+> >NAK to the usage here, please send a patch to remove FOLL_FORCE usage for 7.5.
 > 
-> I know that your proposed design make the new API easier for use.
-> You just remember next_seq at the beginning of a potential panic()
-> message. And you freeze the buffer when you realized that it really
-> ended in panic(), ...
+> Yes, agreed. With this a program can overwrite the .text of the process it
+> runs in even with proc_mem.force_override=never :-(
+
+hi,
+I'll send the fix for 7.5, sorry for not cc-ing you guys directly
+
 > 
-> But the proposed changes in the printk_ringbuffer code look complicated.
-> They are not easy to review, definitely.
+> For context, FOLL_FORCE is evil because it ignores the protections that
+> userspace chose for its own memory. Or that is, things made read-only on
+> purpose, like .text and RELRO, can change underneath the process (think
+> Dirty COW and so on).
 > 
-> I feel that there must be an easier solution. For example,
-> desc_push_tail() reads the state of the tail_id descriptor
-> including the @seq number. It should be enough to compare it
-> with the pinned sequence number and return failure when
-> it is greater or equal.
+> More recently, just this merge window d0c30c99c3a9 ("selinux: require
+> PROCESS__PTRACE for FOLL_FORCE introspection") closed a hole that was used
+> in a remote Android exploit chain. As such a few of us have been on a bit
+> of a bent to remove it as widely as possible.
 > 
-> One more variable might be set when the pinned sequence is reached.
-> And prb_reserve() might then always fail at the very beginning
-> when we could not make any more space reusable.
+> Jiri, I'd provisionally suggest the following:
 > 
-> I am not sure why you touched so many other locations. I guess that
-> you wanted to allow saving short strings when they would fit
-> into the remaining free space. But I think that it is not worth
-> the complexity. This feature should be used with a big log buffer
-> so using few more bytes is negligible. And it might even be misleading
-> when we store some random short string later.
+> - Make bpf_copy_to_user() a plain copy_to_user() after a bpf_user_mm_ok()
+>   check. If we only drop FOLL_FORCE then it's still a remote access, which
+>   ignores pkeys.
 
-Hi Petr,
+ok, we use current now anyway
 
-Apologies for the late response.
+> - Reject PROT_EXEC in bpf_user_anon_mmap() for now. Programs will not be
+>   able to fill an r-x mapping any more, so otherwise people will just ask
+>   for rwx.
 
-Yes, I agree. This approach is racy, and the ring buffer changes are more
-complex than needed.
+we have a use case for executable page [1], uprobe redirects
+replaced function to a small trampoline in that page, which loads
+the new function and jumps to it
 
-To simplify both sides:
+could we add mprotect kfunc instead? both mmap and mprotect kfuncs
+would reject PROT_WRITE and PROT_EXEC used together, bpf program
+would map the page rw-, fill it and then change it to r-x
 
-    - Drop printk_mark_panic_start(), printk_clear_panic_start(), and all
-      per-task Oops/WARN tracking. Instead, have printk_freeze_tail(true)
-      walk back from head_id to pin a trailing window of the existing ring
-      buffer (e.g. up to 1/4 of DATA_SIZE and DESCS_COUNT). Because this
-      only runs once on the panicking CPU, there are no concurrent writers,
-      and storing the pinned sequence in an atomic_long_t via
-      __u64seq_to_ulseq() keeps it NMI-safe on 32-bit. Freezing at next_seq
-      would still let sys_info() overwrite an Oops or watchdog report
-      printed just before panic/crash_kexec, whereas a trailing window
-      preserves both the primary crash context and recent pre-crash logs
-      while leaving 3/4 of the buffer for sys_info()
+> 
+> For replacing functions, I think we need to have the code ready before it's
+> mapped. For example, userspace could put it in a sealed memfd, and
+> something like the bpf_user_mmap(struct file *, ...) that Andrii mentioned
+> on v1 could map it rx. How the program should get hold of the file needs a
+> bit of thought, but.
 
-    - Drop the partial tail_lpos advance in data_push_tail() and the
-      pre-check in prb_reserve(), and fail fast at the top of prb_reserve()
-      and prb_reserve_in_last() once the full flag is set. One detail:
-      because text_data_ring usually wraps before desc_ring (whenever
-      average messages exceed 32 bytes), we still need the same seq >=
-      pinned_seq check in both desc_push_tail() and data_make_reusable()
+is the reason for the file that we don't want the program to write
+the page before it's executable?
 
-Does the above seem reasonable?
+in both cases it's the same privileged user who decides what gets
+executed, it either puts the bytes in the sealed file or loads the
+program that writes them, I'm not sure what the file gives us on
+top of that
 
-Kind regards,
--- 
-Aaron Tomlin
+would the mprotect way above be acceptable instead?
+
+happy holidays ;-)
+
+thanks,
+jirka
+
+
+[1] https://github.com/olsajiri/shirudo/tree/pr/jolsa/replace_trampoline
 
