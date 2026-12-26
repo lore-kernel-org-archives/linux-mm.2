@@ -1,122 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 76379606A31A
-	for <linux-mm@archiver.kernel.org>; Sat, 26 Dec 2026 18:47:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E3C2D606A31A
+	for <linux-mm@archiver.kernel.org>; Sat, 26 Dec 2026 19:35:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fZbNWC+Z
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=EvaggwOY;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=Q8KV68Rb
 Received: by kanga.kvack.org (Postfix)
-	id 516E16B00EF; Sat, 26 Dec 2026 13:47:53 -0500 (EST)
+	id 99FC16B00EF; Sat, 26 Dec 2026 14:35:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4CDE46B05B0; Sat, 26 Dec 2026 13:47:53 -0500 (EST)
+	id 929546B05B0; Sat, 26 Dec 2026 14:35:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3B69F6B05B2; Sat, 26 Dec 2026 13:47:53 -0500 (EST)
+	id 7F17C6B05B2; Sat, 26 Dec 2026 14:35:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id A954E6B00EF
-	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 13:47:52 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 1524E14033E
-	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 18:47:52 +0000 (UTC)
-X-FDA: 85587018384.12.3585F3C
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 3C39D1C0005
-	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 18:47:50 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=fZbNWC+Z;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf20.hostedemail.com: domain of nenkov2004@gmail.com designates 209.85.128.44 as permitted sender) smtp.mailfrom=nenkov2004@gmail.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 523236B00EF
+	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 14:35:29 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 3BAFE40368
+	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 19:35:27 +0000 (UTC)
+X-FDA: 85587138294.24.2505E42
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 5DCD240008
+	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 19:35:25 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=atomlin.com header.s=purelymail1 header.b=EvaggwOY;
+	dkim=pass header.d=purelymail.com header.s=purelymail1 header.b=Q8KV68Rb;
+	dmarc=pass (policy=none) header.from=atomlin.com;
+	spf=pass (imf01.hostedemail.com: domain of atomlin@atomlin.com designates 34.202.193.197 as permitted sender) smtp.mailfrom=atomlin@atomlin.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798310870;
-	b=AsfU9GMcYWgDIBBHEdKy8RhoB1IHNeImDi2QE7OzSptV18yJiWzeyWSlqGG5Kech6w8rUI
-	VgtNnqsMkbUjKGd0SyVY1HA4POxvC3i8ahywPF0F9w023D3h97WfPBKNbEnYE89re3GNJX
-	DpDeZ6EpmpOLfVjgsqvr3xTGHOHRyA4=
+	t=1798313725;
+	b=NG/+4ftapYKPr7aUWozZhW6t7MekvnFn601uR+GcSY9pGOfpsr/wRfYRWQ/iFYH7V2PmCo
+	NUq3viah+n5qrejXt05Zo22xcqpOCDrvrwEb9Zur7S8F0hYMZzH0mhLuAd7cCz01PtOKmP
+	kgqVH67IguDdl6dflxdmQHiEBHYouqI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798310870;
+	s=arc-20220608; t=1798313725;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=ZrTeP8yHA6AZl5QVQgguURN5OM8dFDydkYWsjFhZgQs=;
-	b=GpiJYOb63LdOCD3kMo9bib1d1ZoT88MgS6adZTvqVdd6n8y/1HWbdQDPORvoUhuU5LF3OE
-	Pg5T6uMtQMakAjjD3WKUfkYdPCqyrplGH0XDatGHYb6136+U43szq15e/FRrV3OLg0bav3
-	eAru7uvxwBVuWoXHkbYlfCTYwUZC0rg=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=puXqy3X3PAKtlqiz1zn/kUXz5zJ8tqupkTHv3S1DMf8=;
+	b=MzvyXkuulnscUB/v6va0wni7sP9/xq7h5MJq85Q24NZTiCsDNrYmZ3C+/IetotzKqDNl3r
+	lks3eWt4k9cO+aJXrFRCTHmWGXyZNiVZB1dAxpAmA7c2SU/XNQKRQSC237TJQMSiKtVfNJ
+	l+yWgD9t2wxssZJKD5KmeIysWDq8/TU=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=fZbNWC+Z;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf20.hostedemail.com: domain of nenkov2004@gmail.com designates 209.85.128.44 as permitted sender) smtp.mailfrom=nenkov2004@gmail.com
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so38991105e9.1
-        for <linux-mm@kvack.org>; Sat, 26 Dec 2026 10:47:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798310869; x=1798915669; darn=kvack.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZrTeP8yHA6AZl5QVQgguURN5OM8dFDydkYWsjFhZgQs=;
-        b=fZbNWC+ZMQoFWwITVWtCSzg89Xl7mjmKWtiY+rPs6sSBpbR88F9BDMbrP3jpwpguyt
-         D86H+v3IXZN/6UO0wFXAk6CJaEDN1ZZy+4wZhKxs9fpOIW0NxvCnmQ4jm+6W3Qb3IgIJ
-         ghpUbwFAymwsD3WVifeVxb2wSNrL/Vxb8h/Adpm40LaZSKV+pDxURD/eTPn9cN5zQNYN
-         KxC/TpxJ4pPIutwli0x4nrflhglsKeJPvrbUdQKC3wrrM8R5/zvGWNIVsS4laAIgAG5D
-         8KpLsU0+mFOoECks9axUg3/Sg0h0wOzlHgwTXGeQL8vppCJAZi2go9FTclyIaovN+GnN
-         7/0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798310869; x=1798915669;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZrTeP8yHA6AZl5QVQgguURN5OM8dFDydkYWsjFhZgQs=;
-        b=RLLDmX7JT0PJcrMSm1Qz3gX0jAFT1+dvdOOdfipLavtqs9JEroi0Rl1PiDpnvfde3P
-         NAZQypv738EyYbWXCSY0KdKXiVU1KFuLqbAOql2yPg9xUDWaD/iSIB6nJQsIdDiXNZfe
-         PdpUntu8LsAraMGZGb1UmQOhh8evc2Q/8mYXNrTEGIdS3nniTs8RmSZSspaG0yzuGVfK
-         zf030lg9nso5F82bXdHbRgP5XHTSPrbiGfF1JxMzpVBjduAdQioxjbQSp6b3TWXq1sGA
-         S7yHjLwyVZQtafGKq6D7IsKv7ju3hNZeWhCL1LnVFmbVhjTAgfWk6fhdOPMtz0H147V+
-         CLDA==
-X-Forwarded-Encrypted: i=1; AL+hErH9TxUyKtHmrQ7zJUuAr4rmGZfH5Sz7ANMNjjGWLCbulzIv/ZYIXcsTyulq6Y0J9U7zPcZJX4ynuw==@kvack.org
-X-Gm-Message-State: AB4q+uHuadnXoDvZKiyvNP4l/Kcp3NBmwe1YCvRlsNgXjnnVXaa9L+J9
-	Qm80BNcc6ulqFd26ITWxm9naCycbKM8oTh89YSBGa07kJgqwUCYf/q5r
-X-Gm-Gg: AZFdTZdL/MShnndUAb7ignLC0SUEkt9y0xSpjTBab4s8HyDJUmyDDVJZXV/Z5ySBBEC
-	Q8yheo5RW3Yz4v7w/3vqMyKQuErtkb/TAVySKnMO3mcQR/MF7XzM/ENXCjQUYFKkXIY3DQB4eGS
-	Xj3oMXXeJ6TXaHRKlR21mO6reCch9/7ciQosewqxq3kioigaJGVI+FB6r99uKlWleyDeNpeUmfS
-	Z5Iuv2YGHjwf4+ZFfcZTUdK6dFSniZS34OIhw3Y87kakG48/jy9J7lGt0MfA94R3n6AMRWrdoAu
-	z9XA/j02hif8GRORKTVLqw3Ic4+lRudRPlrg1Vx7mvGto33fUxsxHOFFRLpZzLRjXMGDUNpwQFc
-	5ndDLQIBmTiExukraytaIuwcQ650PE42U2ulUuR9o9dDSt2z1gzVhk421CX3pQPJciWvjgseqR7
-	o4KIaoXlQ2oIKbCiKKVDjSbLVcVwLash/tPgWNGXl93j0E8sLeGpORCxEJ6KtXQ8sk2cRKlNzYX
-	vv2GZs3NTCACPvphbAmd80eF3vfkyKA0AtHzUSN/xtHMWjV6pMxe+83nH8wmrVjNcPQulEgO/xF
-	ZDVCP0DkOgq+qy6aZSbYll1vlwEm0ow+6OTdQO/Auj7PZvw0LaB5zbofZ9Pkg/0U5F4aKiA5
-X-Received: by 2002:a05:600c:4fd6:b0:4bb:7581:2bb9 with SMTP id 5b1f17b1804b1-4bdcf8b1971mr243326185e9.22.1798310868479;
-        Sat, 26 Dec 2026 10:47:48 -0800 (PST)
-Received: from DESKTOP-OL07BOP.localdomain ([87.116.177.70])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdd83888d2sm254291795e9.4.2026.12.26.10.47.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 10:47:48 -0800 (PST)
-From: Hristos Nenkov <nenkov2004@gmail.com>
-To: kees@kernel.org
-Cc: viro@zeniv.linux.org.uk,
-	brauner@kernel.org,
-	jack@suse.cz,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: [PATCH] binfmt_elf: Batch argv accesses on native x86-64
-Date: Sat, 26 Dec 2026 19:46:13 +0100
-Message-ID: <20261226184613.441731-1-nenkov2004@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	imf01.hostedemail.com;
+	dkim=pass header.d=atomlin.com header.s=purelymail1 header.b=EvaggwOY;
+	dkim=pass header.d=purelymail.com header.s=purelymail1 header.b=Q8KV68Rb;
+	dmarc=pass (policy=none) header.from=atomlin.com;
+	spf=pass (imf01.hostedemail.com: domain of atomlin@atomlin.com designates 34.202.193.197 as permitted sender) smtp.mailfrom=atomlin@atomlin.com
+DKIM-Signature: a=rsa-sha256; b=EvaggwOYSLiiTe6azZZQjFHlwoxqTG2bWVemoVz72EG8m/JVPR4Cq97OfJShHw94egUb/5gaywTDxrkyzps6AJSixTqUtY6p7nI8LtaxttvRHDLU2aYE2lIEH9CcU4l1kfxKrMAGxFWG2lD4ZyynrEa4c6OSZAVgy9hi8L40cOanTEr0QSYWkkJ3Ny5K07+HUtkT0l13PCyDCFrItJQ44EAwKDtT4JY5OpQ74jOg2JY0grrQhGbQy4wHL/DnDwxMe4H293d7cQ8ublFaakZbYg3J/bECvDkrqIJiWQsX0i6LX/wicLMuF7gnItKi93OoUyQwp9CWOCRgXaG4dtX9Vw==; s=purelymail1; d=atomlin.com; v=1; bh=8uD2LQEp9zzuFnkSsFc4LqDD8lHpqlTt+rMGvFus65s=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=Q8KV68RbmCDYBSC1ovAZPI0OmBKihVOh0jpx4eA2mTnNWgmDrqSE8Z3W/OAfStpAQmwPAEmyoTQAowmZj1XID2gmZ9tboxtQETjUG/1dvvR48QWEM01UeIL86ZI+Nkz6Mx0o3ZvjmQui3BIZ1JAs94Lw6/nFkwXrplgm6WVpDhxKtk1Jx+Uogq3PZE0W8d5TIdiy/0BBQ35GDe2vsQzjJcmAql4lHTYAuRCoBd6dreD5yId5IZRGS98MzjvijuIv+O8lat2l28KOiHdlxSy2tbwjw80fJBU3GTVipdTBTcILChAFpbCJzJLATO+cqVBO7BO6n7GSGM3pPlhRdF947g==; s=purelymail1; d=purelymail.com; v=1; bh=8uD2LQEp9zzuFnkSsFc4LqDD8lHpqlTt+rMGvFus65s=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: linux-mm@kvack.org
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 907140482;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Sat, 26 Dec 2026 19:33:52 +0000 (UTC)
+Date: Sat, 26 Dec 2026 14:33:51 -0500
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: Petr Mladek <pmladek@suse.com>
+Cc: john.ogness@linutronix.de, rostedt@goodmis.org, 
+	senozhatsky@chromium.org, mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
+	vincent.guittot@linaro.org, dietmar.eggemann@arm.com, bsegall@google.com, mgorman@suse.de, 
+	vschneid@redhat.com, kprateek.nayak@amd.com, akpm@linux-foundation.org, 
+	baoquan.he@linux.dev, rppt@kernel.org, pasha.tatashin@soleen.com, pratyush@kernel.org, 
+	ruirui.yang@linux.dev, david@kernel.org, ljs@kernel.org, liam@infradead.org, 
+	vbabka@kernel.org, surenb@google.com, mhocko@suse.com, kees@kernel.org, 
+	anna-maria@linutronix.de, frederic@kernel.org, tglx@kernel.org, mhiramat@kernel.org, 
+	mathieu.desnoyers@efficios.com, brendan.jackman@linux.dev, hannes@cmpxchg.org, ziy@nvidia.com, 
+	bigeasy@linutronix.de, clrkwllms@kernel.org, linux-kernel@vger.kernel.org, 
+	kexec@lists.infradead.org, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [RFC PATCH v2 1/5] panic, sys_info: Fix duplicate and dropped
+ all-CPU backtraces in panic
+Message-ID: <tbc7bk2ic2tnwhlfd6zflinsgbz7zwldbzc62nwdggmxlk7lpj@75mov456rm2b>
+References: <20261103024453.922373-1-atomlin@atomlin.com>
+ <20261103024453.922373-2-atomlin@atomlin.com>
+ <avshouTNBIeM5qtP@pathway.suse.cz>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 3C39D1C0005
-X-Stat-Signature: 7748ws8pxyh8y1nfo9a5dae3btqbcndt
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <avshouTNBIeM5qtP@pathway.suse.cz>
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1798310870-243663
-X-HE-Meta: U2FsdGVkX1+NZpVrtUw0gpDQFBITkAwR37LboABwiue3iSuodegOFMljpHAxpdCBzh0KKYgO/9k9Jo3o0nj+eiVOKPDpDZWODSzpoomr/KT38sxTWXSoMnNWgjIybDbTt8+TYYyiA0Ky5gEaLNOrNdXbWSxmPWlkX0mil3XSsYEkM15POI5mixx54Os9sDmrCO8ybuy3XWjs7tiJZQA+eSDXag1+cV0vUneHjwdwb8zYPKIH3hFhxUiySSTEqb9VvgMaev4erVWR20y6Pt++yO4PyruxjCvzqsZzdlbQuYXz02szMxoTU/+IpL4RM8o9thSVkKYrXD/WYavaCULJ29i5ogn6h1R/m6ghjkyum4HEcarEXHjdc7FqzygLMTEXMg/2l8FDILNzbxnPYh22e6ZAgoQ86iBzfK8IcnGEn3cLLrGwc2yRloRCKgqxenDEhtap09F9OtSqXGUPfB/tYtV8ob2Zf27jN0to03hCbN1vAnH5Zq1DdkfvVgJ7++p7Q5+5Q81e6R3IGSxKClJsxvYyc1gtVeH68iQyoJP2p8mjc9K8Nau7LXQwq6trSlodccUv6rXvMtFl7W2IVDaU5mFME4cMa/wYE3ck53mmLJREhUPk9wDxrCJQSs9oyCLwqYOLAIbadmmSRlzMQ3VJAxrw7lxqfLsrQiuz9JBauCztUse/rQNkubCpxGlrH9IfkJVte37NeilQVBGilkuh3pqalAu7dYKN6CM4NZUV1a7AZX/wUMJ34BQmcfT4Q53yk5WS3/cFndwIAEOCUWrn8EisL/F5yqtFFXb4T9wMNREIS20/nbv1WypRozLSDYcXIb+2FKn+Sf+6df2RHAjSUrPcBcmFxdKXIz8UIAMKSHaelWGWCbnETR5d56W7Rvz+TMul1rS68sAC/XacafN5a+MAUyTDVXnRWISjnZltf3vy9s0AjroU/qupHeJeYNGrlFn55ota33Oyqk8wkka
- OEumohyJ
- T0p5Gc6LFV2E2LlFqne/0i6r6MsOJMdfan0Q6dD0pOXhUOiYe7U6fkeRbSGaS69u9ZcvLKMfTvuBxrsAolZf8wPJgF9f5ucPPapjvLXPVoj1C0gFd2Nh27fmoNsaada8FKvWnqQTwq3im7cPil9nrtGbDcjl3p0bQEXy7Jc7Wg6SOn3Scm7pM+D98BUpXeRkZyCLGtj7Fhl0dq9xl9rg58WqGJg4OvQZjJqPIVe7tgEdN65ECfK/697qRlV3kw5/aiOeHnytDMMzjNxnRVeZCoz6b5dW53KtKE/r8cC5Opa3/2rs2+eyoicNtcu6EgqA1OL5TLIpsBocnrXJIk0r0EeOxg/HbauwY2V+2bgKk1NjMgy7lQ8yDm4ZPrLCzGKEgPeD1AmHN40Uv5SjZaJ8+t9sIsrNXXMyGD9kJSuOkdXLoGlxdZ7QrHd06n7OL2BYOg6guILWNiPKQnCbaSXIIALxB8IU4ADLtfMJfrajNrk3Xt4kX1qANyZGoNa+02IpjJO9RZ6epivmR8UzywZQrT/MvU+ZA5UDtvU3uxZcfVw2JtPJUeQcnEj+BHM1uzJHm1LEqpoNZq5iaZm4E8/v6OPwrHKVPi3X0SADq7b8Ua8e1kMZ0JxLKd0B7vj+K0y7wlgMHfXHAEDlwVmUIwLcZeUIDSgWYHyFhVtyxSkkVTY7Nr2XtfU5ecNZ58Q==
+X-Stat-Signature: b7rg65xuboiiwy61cqjuotpnpg5utwnu
+X-Rspamd-Queue-Id: 5DCD240008
+X-HE-Tag: 1798313725-703907
+X-HE-Meta: U2FsdGVkX1++Kdha5Gz0f2miKQj0uzSc287MOXtqERdlZw3UooJ9nt2zvV1P4yAhpB8Yasoe57M7fmYXRaN/2OcSEbP5nu21cOikYV55GkwyuONQLaXKH+7PT/3HetYFzsdeUwgzVTixsJmXZgImnHQiICEa6EyJGRQM/cwzBSrpF68JMyFfcqs17LQQ8GFu5lClxQVLjY5J9hbFDzf+skpO0ITOalckbhIj87R3RP5+2sYIJuqXIsAe9eA9IYSM/wydPz22/los5PkpWFOiUpGzorfA5BieIaAQ+4Wmihnvysv6uDiGT/Q3hse0Szb5h9n4E0XO3mjlaT6y077EGAfRzFhaalNq8odGI8Crs46VCNt1kVfIH/dXsCnx2lEsn3R1AsfH8+SkfZcWPaqTW/cWlISrHPb7MJKBeHXJwGDnBXkRO8NVPjI8Ez5pttF2vQEY9yQ/Aap0Etw+pPRQ8LJ/7qUTeL4nn5s/oM32UfstibPb7DkUXbcwKVDWIVJywOCLZyXQ6oeJyGq3/2hNOOLvt1B0cbbJZtiFtcr2ykMOCkbCPP3lD01CTzsk3629yP4h43mztklIPm88JjMH5dO2zKAWX51haM2B+0h3ZpWP7uWTUfGGKxQgWuK5cz/DmkxqKRRpgcbU70c91aj9wAcBXOiaCTn5i4AI7k3Jn4o1kJEyPqxcR+yB5ku6+6W3YsJ0mL806QeAj9siVwUVDNtUacPADPVRMIVkIdV41iDSew/kUrpdJ6yrGuT3RaSiUyufkZLb+OSRLA8rYBfgxCO/TG/uhIcEAawUEv1ondRfoJ3yrlq5VHhx1GjaHDHMv03ss19xR6K0hs9sX+es12QfyYxGKSGIIGO6FmmYHW6iIddWxYcBc7DYD78UDKGEMNXUwkxDDrrhCPtMPcu2MDqbltlOCZpMxC5745WYUYCKhqp3d+t3itohrZPVxo4SAdS8M+xjp/qQBGDuP45
+ E12ZfXTq
+ Vn+ZBMdcySd5FUW6PzxgA1CkgV6UKeq6r2kw+fejaAWTE6H/aJWkraOsba50/WUm/YpR0ths6I9X/T0O00au0bNx7C1ubFOU/lT+uEO+z3C0FBwlMNp/nMyY7m7ymgvyxxNSxcWuuUWkuiywCbQI89pOST6jB8CHf8PcmPj1SikB49Jd3xk/vyopCPlJawzlD1/WOVB2+PjJbr9+cCNF3RKX9rExuF4U7AY15hCPTrcaP25/Hi3LXviUpaJpVhsdGGkT244z8gEsom+578uhOfqnVFCPwOUElThyc+ASJr3C33T9Z/FXNF/lmVsVNQMi+rrlFvYAZrGMI7qFexm7Hf2/3cfgNzDIPjDm5N56fgmi4hki0ai2RBqL/d5mEXvoR+uLfpjChYpvfS/X9GeYbIaYnoZA2AqxpTHXL15p6FMoB9kIawNc1He92HEZ64m9XOBnlPb2ov7tsRYurdHEovcybbAzlUd6zf+JxZ1q/tsy3Mo9NZhUQBMHkOa/OahWo8rPT2waPO/iUyLDDaUxxcfxPZ1WmLwO3T9dDUJBgCQmASVpSeC3DwJqF0XGfDETx/YJrMI1UoYVx15DgrkSK3sRneKbA6XGxpD9TnvTc0xR1enxQD6wQuGNdrhaXtlAUyT3/Jw5glHOxVUxXzFUJWVtPBeSAmvPaKioKT9L8OAJq4phVsDYstB6rXB16j3+PVPB1OXXvXXR416Dkacz1wuB+Fc2tfffnLJGtD/Qa/T8vAY1MmQ90QWWC9PTFqAPCAH/IWhpMAWuvZdt5u1E1CkYNEkJigvFemqrOfFq1GieFwkOKoBpUalw7wA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -125,205 +101,105 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On exec, create_elf_tables() stores each argv pointer and walks the
-corresponding string on the new stack. For long lists of short
-arguments this repeatedly opens and closes user access.
+On Mon, Nov 16, 2026 at 04:30:42PM +0100, Petr Mladek wrote:
+> On Mon 2026-11-02 21:44:49, Aaron Tomlin wrote:
+> > When sys_info() was factored out of kernel/panic.c by
+> > commit b76e89e50fc3 ("panic: generalize panic_print's function to show
+> > sys info"), __sys_info() gained an unconditional call to
+> > trigger_all_cpu_backtrace() when SYS_INFO_ALL_BT is set, while
+> > panic_other_cpus_shutdown() retained its own call to
+> > panic_trigger_all_cpu_backtrace().
+> > 
+> > This causes two problems during a kernel panic:
+> > 
+> >     1.  vpanic() invokes panic_trigger_all_cpu_backtrace() inside
+> >         panic_other_cpus_shutdown() before stopping secondary CPUs, and
+> >         then invokes trigger_all_cpu_backtrace() a second time inside
+> >         sys_info(panic_print) after secondary CPUs have already been
+> >         shut down, stalling for up to 10 seconds waiting for offline
+> >         CPUs to respond to NMIs. Furthermore, if SYS_INFO_ALL_BT is
+> >         configured via the kernel.kernel_sys_info sysctl rather than
+> >         panic_print, panic_other_cpus_shutdown() misses it prior to CPU
+> >         shutdown.
+> > 
+> >     2.  If sys_info(SYS_INFO_ALL_BT) is invoked on the panicking CPU
+> >         prior to panic_other_cpus_shutdown(), calling
+> >         trigger_all_cpu_backtrace() directly bypasses
+> >         panic_trigger_all_cpu_backtrace() and leaves
+> >         panic_triggering_all_cpu_backtrace unset. Because panic_cpu is
+> >         already active, vprintk_emit() silently drops all NMI backtrace
+> >         messages originating from non-panic CPUs.
+> > 
+> > Export panic_trigger_all_cpu_backtrace() with a panic_on_this_cpu() and
+> > one-shot guard so all-CPU backtraces are only emitted once before
+> > secondary CPUs are stopped, consult sys_info_get_mask(panic_print) in
+> > panic_other_cpus_shutdown(), record prior Oops stack dumps in
+> > panic_try_start(), and route SYS_INFO_ALL_BT in __sys_info()
+> > through panic_trigger_all_cpu_backtrace() on the panicking CPU.
+> > 
+> > --- a/kernel/panic.c
+> > +++ b/kernel/panic.c
+> > @@ -451,13 +452,21 @@ bool panic_try_start(void)
+> >  	old_cpu = PANIC_CPU_INVALID;
+> >  	this_cpu = raw_smp_processor_id();
+> >  
+> > -	return atomic_try_cmpxchg(&panic_cpu, &old_cpu, this_cpu);
+> > +	if (!atomic_try_cmpxchg(&panic_cpu, &old_cpu, this_cpu))
+> > +		return false;
+> > +
+> > +	if (atomic_read(&panic_redirect_cpu) == PANIC_CPU_INVALID &&
+> > +	    (test_taint(TAINT_DIE) || oops_in_progress))
+> > +		panic_this_cpu_backtrace_printed = true;
+> 
+> This would be pretty hard to maintain. The complexity of the check
+> shows how many code paths affect the decision. I can't imagine how
+> to synchonize all the pieces this way.
+> 
+> We need another approach. I remember that I have already proposed
+> something some time ago.
+> 
+> The idea was to enhance sys_info() API to remember what has already
+> been printed. trigger_all_cpu_backtrace() and frieds should
+> not longer be called directly. They should be called only via
+> sys_info() API.
+> 
+> See https://lore.kernel.org/all/aj5tFiwhRqPkAkqU@pathway.suse.cz/
+> for more details.
+> 
+> I think that this would be a better way to go.
+> What do you think, please?
+> 
+Hi Petr,
 
-On native x86-64 with at least 256 arguments, validate a range
-covering up to 32 pointer slots and the string data through the end
-of the current page. Write each pointer before scanning the string.
-Reload the aligned first word of each string and mask the bytes
-before its start. Close user access before calling strnlen_user()
-for a string crossing a page, with the remaining MAX_ARG_STRLEN
-budget.
+Apologies for the late response.
 
-If the range check fails, resume the existing loop at the first
-unprocessed argument. Keep the store and scan error paths distinct.
-Leave copy_strings(), envp and compat handling alone.
+I agree. The state-tracking approach is much cleaner and replaces
+panic_this_cpu_backtrace_printed, panic_all_cpu_backtrace_printed, the
+panic_try_start() check, and panic_sys_info_dumped in patch 5/5 [1].
 
-With 2048 short arguments in a one-vCPU KVM guest, median time
-savings from exec to the entry marker were 22.7% for a raw ELF
-binary and 22.4% for a static PIE. The median saving for a whole
-basename invocation with 2048 paths was 4.6%.
+I would add the following:
 
-I used OpenAI Codex to develop and review the bounded argv scan,
-generate test cases, analyze the paired timings and draft this
-message.
+    - Track already-dumped CPUs in a cpumask alongside sys_info_done_mask
+      and handle SYS_INFO_ALL_BT inside lib/sys_info.c (excluding dumped
+      CPUs and toggling panic_triggering_all_cpu_backtrace on the panicking
+      CPU), removing direct all-CPU backtrace calls from panic,
+      oops_enter(), and the watchdogs
 
-Signed-off-by: Hristos Nenkov <nenkov2004@gmail.com>
----
-Tested this change alone against linux-next 1c7085b7b1c1 on a Ryzen
-7 4800H under WSL2 with nested KVM. Both arms used the same config
-and initramfs with SMAP exposed. QEMU ran on one WSL logical CPU.
-The guest used jiffies/PIT and tsc_early_khz from KVM_GET_TSC_KHZ.
-Host timestamps bracketed the guest TSC before and after each run.
-All 144 boots passed the clock, 86 exec and 160 output checks.
+    - In panic_other_cpus_shutdown(), consult the effective mask (including
+      kernel_si_mask) before calling sys_info(SYS_INFO_ALL_BT), then
+      unconditionally call sys_info_done(SYS_INFO_ALL_BT) before stopping
+      secondary CPUs
 
-There were 64 comparison pairs, 32 per order, and eight interleaved
-baseline pairs. Positive percentages mean shorter elapsed time.
-The columns give median savings, individual intervals and intervals
-adjusted across 80 exec and six separate virtio-fs I/O endpoints.
-The ranks are 24/41 and 18/47 of 64 pairs, using the timing bounds.
-Wins count comparison pairs.
+    - Use atomic bitops for sys_info_done_mask, ignore sys_info_reset() once
+      panic_in_progress(), and only reset in oops_exit() for non-fatal
+      Oopses
 
-Workload               Saved %    Individual      Simultaneous  Wins
-raw 64 KiB to marker   22.685  20.480  25.283  17.529  27.471  63
-PIE 64 KiB to marker   22.369  19.900  24.869  19.511  26.324  63
-dyn 64 KiB to marker   11.478   8.757  14.792   5.239  17.706  54
-basename 2048 whole     4.570   1.861   6.627   0.672   9.918  47
-ld.bfd whole            0.975  -1.056   6.471  -4.887  10.567  37
-PIE argc 33            -1.426  -3.364  -0.474  -5.031   1.138  22
-raw argc 255           -1.023  -2.434  -0.011  -3.245   2.493  23
-raw argc 256           11.971   9.867  13.529   8.801  15.451  61
-sha256sum 16 whole     -2.121  -6.496   4.332 -13.322  12.700  31
+Does that match what you had in mind? Would you prefer this rework as a
+standalone prerequisite series, or at the front of v3?
 
-The 64 KiB cases add 2048 strings of 32 bytes including NUL. The
-argc cases measure to the entry marker. The primary whole-command
-test times fork through waitpid for GNU basename -a on 2048 paths
-under include/. It takes the median of seven measured invocations
-per boot after one warmup, with output checks outside the timer.
+[1]: https://lore.kernel.org/all/20261103024453.922373-6-atomlin@atomlin.com/
 
-Two individual intervals indicated slower startup. Both tests were
-below the helper threshold and had negative medians in both boot
-orders. The cause remains open. Both adjusted intervals include
-zero. The adjusted lower bounds leave a 2% loss possible for 59
-of 80 endpoints. In baseline-only comparisons, 30 endpoints had
-signed medians at least 2% from zero. All pairs are included.
-
-In an earlier 16-pair KVM run the ld.bfd median was -2.71% and
-raw argc 255 was -3.35%. Those samples are separate.
-
-A QEMU TCG debug guest passed 418 native/i386 stack cases and
-96 alignment checks with KASAN, UBSAN and lockdep. Compat
-disassembly matched the baseline.
-
-A separate focused KVM run used 32 pairs, balanced for order,
-plus eight baseline pairs. Each boot used the median of 15
-round medians of 31 launches per case after five warmups.
-The two prespecified endpoints use order statistics 10/23
-with clock bounds and a two-endpoint Bonferroni adjustment.
-These observations are separate from the 64-pair study.
-
-Case                 Saved %    Low %   High %   |A/A| %
-pie2.argc33            1.459   -0.327    2.291    1.571
-raw2.argc255           0.319   -0.360    0.895    0.840
-
-The last column is the median absolute difference between
-two baseline boots, as a percentage of the first boot.
-Both intervals include zero and exclude a 2% slowdown for these
-two cases under the focused protocol. This does not resolve the
-remaining uncertainty in the broader study.
-
- fs/binfmt_elf.c | 84 +++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 84 insertions(+)
-
-diff --git a/fs/binfmt_elf.c b/fs/binfmt_elf.c
-index 600c72decd36a1dc5064ebfc7ad8524ef3926bf2..75a76bd8b31b3d07049286fb6afd191578f1986a 100644
---- a/fs/binfmt_elf.c
-+++ b/fs/binfmt_elf.c
-@@ -50,6 +50,9 @@
- #include <linux/rseq.h>
- #include <asm/param.h>
- #include <asm/page.h>
-+#ifdef CONFIG_X86_64
-+#include <asm/word-at-a-time.h>
-+#endif
- 
- #ifndef ELF_COMPAT
- #define ELF_COMPAT 0
-@@ -161,6 +164,77 @@ static int padzero(unsigned long address)
- #define ELF_BASE_PLATFORM NULL
- #endif
- 
-+#if defined(CONFIG_X86_64) && !ELF_COMPAT
-+/*
-+ * Write at most 32 pointers per access window. Keep the usual store
-+ * before each scan and fetch the words again for every new string.
-+ * Return the number of entries consumed, or an error.
-+ */
-+static noinline int put_elf_argv(elf_addr_t __user *sp, int argc,
-+				 unsigned long *pos)
-+{
-+	const struct word_at_a_time constants = WORD_AT_A_TIME_CONSTANTS;
-+	unsigned long p = *pos;
-+	int i = 0;
-+
-+	while (i < argc) {
-+		unsigned long addr = (unsigned long)&sp[i];
-+		unsigned long end = (p & PAGE_MASK) + PAGE_SIZE;
-+		unsigned long tail = 0;
-+		int nr = min(argc - i, 32);
-+
-+		/* Check both the pointer slots and the aligned string loads. */
-+		if (end <= p || addr > p || nr * sizeof(*sp) > p - addr)
-+			break;
-+		if (!user_access_begin(&sp[i], end - addr))
-+			break;
-+
-+		while (nr-- && p < end) {
-+			unsigned long word, data, start = p;
-+			unsigned long offset = p % sizeof(word);
-+
-+			unsafe_put_user(p, &sp[i], fault);
-+			i++;
-+			p -= offset;
-+			/* Only the first word can contain bytes before this string. */
-+			unsafe_get_user(word, (unsigned long __user *)p, invalid);
-+			word |= aligned_byte_mask(offset);
-+			while (!has_zero(word, &data, &constants)) {
-+				p += sizeof(word);
-+				if (p == end) {
-+					tail = MAX_ARG_STRLEN - (p - start);
-+					break;
-+				}
-+				unsafe_get_user(word, (unsigned long __user *)p, invalid);
-+			}
-+			if (tail)
-+				break;
-+			data = prep_zero_mask(word, data, &constants);
-+			p += find_zero(create_zero_mask(data)) + 1;
-+		}
-+		user_access_end();
-+
-+		/* A string spanning pages still has just one length budget. */
-+		if (tail) {
-+			size_t len = strnlen_user((void __user *)p, tail);
-+
-+			if (!len || len > tail)
-+				return -EINVAL;
-+			p += len;
-+		}
-+	}
-+	*pos = p;
-+	return i;
-+
-+invalid:
-+	user_access_end();
-+	return -EINVAL;
-+fault:
-+	user_access_end();
-+	return -EFAULT;
-+}
-+#endif
-+
- static int
- create_elf_tables(struct linux_binprm *bprm, const struct elfhdr *exec,
- 		unsigned long interp_load_addr,
-@@ -326,6 +400,16 @@ create_elf_tables(struct linux_binprm *bprm, const struct elfhdr *exec,
- 
- 	/* Populate list of argv pointers back to argv strings. */
- 	p = mm->arg_end = mm->arg_start;
-+#if defined(CONFIG_X86_64) && !ELF_COMPAT
-+	if (unlikely(argc >= 256)) {
-+		int done = put_elf_argv(sp, argc, &p);
-+
-+		if (done < 0)
-+			return done;
-+		sp += done;
-+		argc -= done;
-+	}
-+#endif
- 	while (argc-- > 0) {
- 		size_t len;
- 		if (put_user((elf_addr_t)p, sp++))
+Kind regards,
+-- 
+Aaron Tomlin
 
