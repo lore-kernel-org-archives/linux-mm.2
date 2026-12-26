@@ -1,93 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7573C606A31A
-	for <linux-mm@archiver.kernel.org>; Sat, 26 Dec 2026 10:36:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E70DF606A31A
+	for <linux-mm@archiver.kernel.org>; Sat, 26 Dec 2026 10:40:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3nWPcoE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oKDdMTvY
 Received: by kanga.kvack.org (Postfix)
-	id 6644A6B00EF; Sat, 26 Dec 2026 05:36:11 -0500 (EST)
+	id 0C8806B05B2; Sat, 26 Dec 2026 05:40:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 614856B05B0; Sat, 26 Dec 2026 05:36:11 -0500 (EST)
+	id 079426B05B3; Sat, 26 Dec 2026 05:40:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 52A956B05B2; Sat, 26 Dec 2026 05:36:11 -0500 (EST)
+	id ED0FC6B05B4; Sat, 26 Dec 2026 05:40:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 2DDA66B00EF
-	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 05:36:11 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 26F4AA0277
-	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 10:36:09 +0000 (UTC)
-X-FDA: 85585779258.06.A4A911E
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 6E23B140002
-	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 10:36:07 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=U3nWPcoE;
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id CA7576B05B2
+	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 05:40:29 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id AFED7120255
+	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 10:40:27 +0000 (UTC)
+X-FDA: 85585790094.22.6DD7310
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf18.hostedemail.com (Postfix) with ESMTP id E40081C0009
+	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 10:40:25 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oKDdMTvY;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798281367;
-	b=ajh7+i0o8E2FZ5bnmX8ICg7CrlNwYy/MEc6O4hoC/jEC6uuhx30RtYFCkIf8Xr8roPSw9F
-	wnF/uyteWEcqOLy/GF5WVAxUGipuR/AopF+aQdPySG3A1gA2DrhoIYhnjhqb5GItX9e6v9
-	sVUBNcerLfpSwdn1ioCD/0ZXmW1rtOE=
+	t=1798281626;
+	b=ZdQWAvx/AiU1Nj+R6CeM/e0YUvU9AOzE7UHlCi8iStY7qUvlGTx01C21Et0uATqMm9feIf
+	P3iNmKfGZ+nydBYXSpUuh2ZiET6yj7ZJcoITVWQvAEKc7zzUxoKXX/aEqEm6AhOkr/8TnN
+	S+YkTlXvyFodU+Toe34i+t1vJxx9CVU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798281367;
+	s=arc-20220608; t=1798281626;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=u9ORZ9eHYREXu146HAFSaPZ79opE1623P3eG+5RxTBk=;
-	b=gUbGab4YlnY56Ez6qZ92mBEdsT/QRGcgFpFs8RgEX4Uf/WsB8kDUovyXiJ1/27g4sRBb3V
-	EuTVAt7Vxgu7D/gd/yDCSHhCP+qzuHVf9Xih0DvLEtBJIyv+MJRFtoS8ApBjg6RF69fI7F
-	QXAd3bdj4y21Jtd6/Yf1yDLzhKHbfkc=
+	bh=KuNOZG3WXBnRvrhR2/cOdno2kE/osnue96Fypn6bd+k=;
+	b=iO5OvxTwEj7erqCjEfx7us0m4Fa3/X0gUSb06815SkIcehPvHvQkHerND78Y3ALSBIIIWm
+	rKBhvpr2bognlUQ3xl2OavAI+B1BVwXt6wYmpZHSqfxvgrTOqWqlORfEApi81k/D1EOmMl
+	va2hG14BzXtovhP0EykIkj9ecvuaGcI=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=U3nWPcoE;
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oKDdMTvY;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id F20F860613;
-	Sat, 26 Dec 2026 10:36:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BEDE1F000D9;
-	Sat, 26 Dec 2026 10:36:06 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id CB2F44096E;
+	Sat, 26 Dec 2026 10:40:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45DB41F000DA;
+	Sat, 26 Dec 2026 10:40:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798281366;
-	bh=u9ORZ9eHYREXu146HAFSaPZ79opE1623P3eG+5RxTBk=;
+	s=k20260515; t=1798281624;
+	bh=KuNOZG3WXBnRvrhR2/cOdno2kE/osnue96Fypn6bd+k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=U3nWPcoEyrBUfXCPa9T0M74s+N9RSGL4DoeCyIyfWSXvyXur20aO66sV/Q0hJ3xeJ
-	 w8VzqYZkIpIbjX2INAhT6A569y0sr3Pr6Q8z19oJvLRd+9nNpa5qwqeATO+4vRpC2o
-	 UpAYuaNjQfTpnV4oIwjCJUANpuAi4T/lw/AJCnpFmhje/9cwu7IzZxKEP44kJh4v2W
-	 M6RxLocfgPjUuXD/0amNbjvlfxyhKZuAssHF6Akx1RS6gOkGaFdN3zk3fzEuszv4UR
-	 E01/HvcP1JJVaNq1Ft0jqKqMQw4ZL/yPTrnsu6ZvT8gmUfMZ+Dki3iWq9ds1iaddzv
-	 x8rs+qiOHrw1A==
-Message-ID: <sashiko-outbox-288819@kernel.org>
+	b=oKDdMTvYFlHhS3/z4fH3gAvIDRpbKc4mb2JFGaCj4UFz1XXulNdGvxCYIqFAkwtty
+	 ak2yx9otGC3Vig+JETAz+578D5cHKpdabWDRtiE2H31D4qa2wvIiFbttEPOdb+31sX
+	 YF2FDsQICiDgBEDg02mGk1RSF57IfPigW3v+OFirb3HjEInGEPFomti2hPi2lwF65+
+	 gn637T6umX4f3ZkJwZWzBmJtLrW1Hx0naMCfKl4buViL975uYQGjYtlhyQ31nIjGVz
+	 hwud3UMqX2xkzk+JIKLJkcKROEjN2lOQjDkZnXLnIWscCuGs8VdRR6BpBY30J51ZGD
+	 Sgbj1QuCobU4w==
+Message-ID: <sashiko-outbox-288821@kernel.org>
 From: sashiko-bot@kernel.org
 Subject: Re: [PATCH v1] mm/truncate: drop inodes cache for dax inodes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Friendy Su" <friendy.su@sony.com>, "Alistair Popple" <apopple@nvidia.com>, "Matthew
  Wilcox" <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Christian
  Brauner" <brauner@kernel.org>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: nvdimm@lists.linux.dev, linux-mm@kvack.org
-In-Reply-To: <20261225103247.917402-1-friendy.su@sony.com>
-References: <20261225103247.917402-1-friendy.su@sony.com>
+Cc: nvdimm@lists.linux.dev, linux-mm@kvack.org, Daniel.Palmer@sony.com, Yuezhang.Mo@sony.com
+In-Reply-To: <20261225103721.917743-1-friendy.su@sony.com>
+References: <20261225103721.917743-1-friendy.su@sony.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 10:36:05 +0000
-X-Stat-Signature: dwepsdu4ioxt9sa94tbk13nbjw6b3af9
+Date: Sat, 26 Dec 2026 10:40:23 +0000
+X-Rspamd-Queue-Id: E40081C0009
+X-Stat-Signature: 4kgwcr6jjwx3pc86hg8i5ujwre4ecy7k
 X-Rspam-User:
-X-Rspamd-Queue-Id: 6E23B140002
-X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798281367-712789
-X-HE-Meta: U2FsdGVkX19Qal8V8Rcma4ADEWpXbcXmnVDNqesQZElP3fHziYQyVoQFiVbt++1hOGOw3KsqcqV4jzVdM5SZiqmmfKc6rz3OlLoDSXQlzXZdtTv1a89nnujpRt8RksR4Z1myCLWHNZgazNbTzJiYIMyErBa8bmGnnzCd6iQAEoO+1P5pak4ykup+Da+x3eWoOeMc04NrmXfpHi9XJFj8zHEsWc4nYbJDlCAbRN3KouyBztXVy1/n0WAKZtVp+gXZtb6fddYETd7HkM1K9wUomoBSocfLUik2m9iXMPMqoKc+DLG6IqFnwIOkVAe7zqUVzek6dHW1CMxsmaFrxaP7hXjgepwTqtl1M4EJaoxYE3++XcWi7Iw8XchJgsd0sV++zFd+aiYvtScmPQG2hKFE4dHajyPkI6NDdeWovevC2OICQQiqdnMKZnmD7OKJufCFq3rF/NG16xaonGBxUSyDeUN92nzCGy3X4U7AODMjrZmosWhuvNOYo0RWUdscU5vG9UouMW/bjciNv1z6FUJj4NhyAP8iHzY9zz69b484A9XCoxmqT97cJr7j018AkOhqG+nwpExL/02d0+NC+bxri8nv3hgwdLjGLtUjuZASgRcWLnAMEE19IIotKBqaL3jEIq58S8hHf9lu1Z6XQHHOLsvLg2arjmbk6XeoynZVpcMxnoO5U7opTbQLliu0smaEka9FiEY8OugdA2K/nAtbBkgTWxPNrXqFQmnzRtpgT2N0gj7qpucOmHjRwoUI8L5U3TmShdw7iTclwJPWYNo3xkvyl1BUCiiMx8zAPA/cCKvxX5a8Kvw9Hc3aYmlmEk6H9yOob9wItfrj3+EtgqK5XumdqY4Ci34UH2f/DbWyfCWPbAcaBORBgkCpVySSKjoUfdMGwa15WmPJdM08NnvAFx6dVx75V4+2xRUACZodSWkjp4RMpoElMJ7+VM54XtFgeTXDEknEaEB+4IvYIDl
- Ky1SqJUs
- cK3hQwpGq53WMo9AIC35YWmqBlM8pBIQ5IRA1X47Qxp+mgwK/ZS/P0rSzDlQSDJCaYj3+cxdi84J4ex9pzpIg/lmN+5LLXGDqvPtzNtt7e1OE82JKTWoFyqVIbhjc1KMmWDV6LJAv5+QLiDoZ9rDdbZ2AsHP35+uiXicKRcNu/kG09NR4CiBuSAem2booJy5LjayWqWh+edWf+w2RGQ7bVjet7eWpq1n8hx4BxfWEDN41fbkqXjyQOmrls2WBcnyc6sue68F3Ey5EztrnUvPSx7kR8Gr3hIqhg3GiET1xNWxJbxEhGbYKGFusyePACqp3RXHotQBhwtn3Pm1mlevYnZN5R+/N0sp+A1Deq0SOcrBtM/JwuwE8TqcstpCuvEki+6QR1Vi+ja8Y9QFqVfUtJatG8Xg1GGF/E/K9yxDhZld02OrQnR4QKsOmSyr95XVCqzlhmNsIMWA9iIwVt7W4s+Qj/WWD1F1jNP3Kb0yBBb4U+RD7JP9e6HYrjSC4DBfcqT7jpjDW33sNwaMN7ZCfYnUiDCx3RiDHN7lTDo69VO32170vH022vDlRi4Ggl9AmxrsXFvDfOHfdYTe068moaCheQ09KxVdxafM1r8Zwxm1FTwwxVDN3M6/rA1B19z8cbN1pbUgMa98xiaETXNXrE1mWK9Aj2Jf5MiQM5wEpojxl774mZVqtdpDrK1yqupYEp94M86ybrYOHs+5KQFSiOYWjoRL6KxSRnkM2pDtoV5uV2L+B2B2wVzPVsg6czui6tyKpVD1Ah3Ettws=
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1798281625-193709
+X-HE-Meta: U2FsdGVkX1+xypwQ1dMgUrTe6cLC6aAEOjPdsDOZeMw7BLbpN+wAWBfZVBOg5b7EFWNrqElk9ScO8t8U7m+y0Fw5z/Bj+kTKRLytiOCcAgfLi07AUYW5Cb98IYnywWQI0rc/a/2o7VIv5Zs35yMsOAtQpH/15B4bRUa1hTlAEjhYFXQXx/loTjJzFKToj25IRyoQfXRSiovbXdtSPyhZGoUgAdvehr8cSWhvdW7so8YG1ANplx98YKtxUCWbll4rCnk88wJwfKdDAO1I8NSme6bbLeWr5HP2c2HmRcnl3NbpohcYcLfaaNoO0weog6uJktT5Qwi8wj3l16Ep1hON5Fw4WqLqjkDOyOjsWDFv12UXOcJJJ7+3RoKdleXL6kFaPtj25pOkcPknvQ2W2N4zw7KD82QquszsvUyZdW8juzCahi13GiFPN4mC+SLG+7z1hwNXclOTteVWiMEMSj57/Akbs5PRXkTRo9To6aeHOWX5t2N1olVMpmaFtCBrBHFqqR6r96QxXLEtK9ceD46P4PtVHToqKKq9dXxbzE/Cluy38WKBLRyl9QZDEPARxfoBT6I6VX2s/lQU8EHOa5ZKdq/NfVwIxTVm1H58xmwA6ojlj6noym3ilySItO506LY58ovdLJWP5+hlb1+7lWupa0+9sv1i2JByOXVEujoS/fD5Sodo/NhubL2mKkFKxg3rQpy2HBu5d/YXeETMVhewb2PEYNE9T4rqlpeHStEN7/cxPbw6HZegyMcj02+6He6AE0AG0fr29/5C1UUxx+xRJTJmrEH7YJhVVp/yfgxhHkQYNgEP96PGJO6hWGm8/P7MmxLbS0Ia6pvu7V8lS7PWgSACcRCV6IFJgyGJ9QbSClY9+2qa+NxoIGP5MDkK51iV/XiinlhUo3FsQKE8oJlX9hhl+mXZ75hcVDKrX5yH3af+jgWUfpIUSCXDpPKRsZxFDeltKJ+ATSsTfGpSy7r
+ VYXuOFlc
+ w3dtMfBzF2CN8MWXpAfbMnCp6Y/e6BS6/b0AnBsvvIkK4erGcIitGkMg+k0Vj/eU8LDMhmaIMjxzYdma0Lk1rZheokCwdaKj31nXD2DbSHpmKY5RI6JPb3YD/Wwz0vZkgi7aCBLm/m7lY3P808c3nOZ9hTROM+9e4R+JIUGGYX2K4vwjdXDvejKwtrwGmZb/6dLKc5eauYkD0h5Bx4jkKzVMb/nPf9Wt9WBikfImrBjxXqLu8ov6QIoOKCHo8x9sMzNZrN/vqP+Q+GsWVHcWMdif4qpuFQdRHhwgQCh9GqLewLrDVvTXV3IlOjziRrltbziVWs4ycZJ2g24GeQIOSRMOdrnKWt3kdlLOfwRkjlIz4L+R3/8W92qpn8gMvgKNj4QBbk7LG7wpkaymQ/Cl3jD2l1u6UxzkKswNm+ZGJPkTOwKyrt40L9GMsge29GMGG/taz1ecbw4WAb1a8IiN8oYgkqITTgds4Lme7Pm1alUWNjb6Cq97e+IXLRbKOLoRlDLCw8fOiMb9+FsvzS1a0h0O7WboyxPgsDj/pKFDPMs5eouzy1Pthq/LekQDPN0HlVH4+SVvv9U19DihUW8Jx67Bwm4Ee/TWL9orE9uHr8BeWxNUnRa1yOYdtD3j6JX91jr07qzK1VbWSQ8Vkckc28ZZuxmF43t7snW4s9mkJqSTyxQ9pstLKHPS/us25S7PKaz2mNntiep5H1qY9DS0asAGg37b4OKTxtPTC7p+ipYMJaMvhiSCZgKVdts2IVtFLbghaOiL9TVlzy1M=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,30 +98,30 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Critical] fs/dax: missing empty and zero entry guards in
+- [Critical] fs/dax: invalid dax_to_folio() on DAX_EMPTY and
+  DAX_ZERO_PAGE entries
+- [Critical] mm/dax: TOCTOU race in mapping_try_invalidate() corrupts
+  live DAX folios
+- [Medium] mm/dax: mapping_try_invalidate() blocks on DAX_LOCKED entries
+- [Medium] mm/dax: multi-entry DAX inodes remain unreclaimable under
+  memory reclaim
+- [Medium] mm/dax: per-entry XArray and i_lock cycling in
+  mapping_try_invalidate()
+- [Low] fs/dax: unnecessary EXPORT_SYMBOL_GPL and split lockless API on
   dax_check_entry_invalidatable()
-- [Critical] mm/dax: TOCTOU race in mapping_try_invalidate() evicts live
-  DAX folios
-- [High] mm/dax: blocking DAX invalidation in mapping_try_invalidate()
-  and reclaim
-- [Medium] fs/dax: unnecessarily exported and racy split
-  dax_check_entry_invalidatable()
-- [Medium] mm/dax: mapping_try_invalidate() misses multi-page and hole
-  DAX reclaim
-- [Medium] mm/truncate: mapping_try_invalidate() miscounts skipped and
-  PMD DAX entries
-- [Medium] mm/truncate: per-entry XArray and i_lock churn in
+- [Low] mm/dax: inaccurate invalidated count for DAX in
   mapping_try_invalidate()
 --
 
-commit 4608028659aabd7d355ceb27dff49528f039c34b
+commit 3e82955307d757639fc8a80fb16046cee11afab6
 Author: Friendy Su <friendy.su@sony.com>
 
 mm/truncate: drop inodes cache for dax inodes
 
-This commit adds dax_check_entry_invalidatable() in fs/dax.c and updates
-mapping_try_invalidate() to invalidate clean DAX XArray entries and add
-shrinkable DAX inodes to the inode LRU list.
+This commit adds dax_check_entry_invalidatable() and calls it alongside
+dax_invalidate_mapping_entry_sync() in mapping_try_invalidate() so that
+clean DAX mapping entries can be removed and their inodes added to the
+inode LRU for eviction.
 
 > diff --git a/fs/dax.c b/fs/dax.c
 > index 9d161d7ef3ef7..b1748f6c3576e 100644
@@ -144,39 +144,27 @@ shrinkable DAX inodes to the inode LRU list.
 > +}
 
 [Severity: Critical]
-Can dax_to_folio() here dereference an invalid struct page for DAX_EMPTY
-or DAX_ZERO_PAGE entries?
+Can dax_to_folio() crash here on DAX_EMPTY or DAX_ZERO_PAGE entries?
 
-Unlike the other dax_to_folio() callers in fs/dax.c (dax_associate_entry(),
-dax_disassociate_entry(), and dax_busy_page()), this function does not
-guard against dax_is_empty_entry() or dax_is_zero_entry().  A MAP_PRIVATE
-write fault on a DAX file leaves an unlocked DAX_EMPTY entry with PFN 0
-in mapping->i_pages via grab_mapping_entry() -> dax_fault_cow_page(), and
-a later posix_fadvise(POSIX_FADV_DONTNEED) or drop_caches passes it here.
-On systems where PFN 0 has no valid struct page in vmemmap (such as arm64
-or RISC-V layouts with ARCH_PFN_OFFSET > 0), pfn_to_page(0) causes an
-out-of-bounds vmemmap read and a kernel Oops; where PFN 0 is backed, it
-inspects the refcount of unrelated physical page 0.
+A MAP_PRIVATE CoW write fault inserts a DAX_EMPTY entry with PFN 0 via
+grab_mapping_entry() and leaves it unlocked after dax_fault_cow_page().
+When reclaim or drop_caches reaches this check, pfn_to_page(0) panics on
+systems with no struct page at PFN 0, or reads page 0's refcount.
 
-Similarly, DAX_PMD | DAX_ZERO_PAGE entries store huge_zero_folio's PFN
-without pinning it, so after shrink_huge_zero_folio_scan() frees
-huge_zero_folio, dax_to_folio() dereferences a stale PFN.  For 4K
-DAX_ZERO_PAGE entries, empty_zero_page always has folio_ref_count() > 0
-because special zero-page PTEs do not track per-mapping references, so
-those entries can never be invalidated through this check.
+DAX_ZERO_PAGE entries are also unhandled: dax_load_hole() stores
+empty_zero_page (whose refcount stays non-zero, blocking reclaim), while
+dax_pmd_load_hole() stores huge_zero_folio without a reference, allowing
+shrink_huge_zero_folio_scan() to free it and leave a stale PFN.
 
 > +EXPORT_SYMBOL_GPL(dax_check_entry_invalidatable);
 
-[Severity: Medium]
-Does dax_check_entry_invalidatable() need to be exported?
+[Severity: Low]
+Does dax_check_entry_invalidatable() need EXPORT_SYMBOL_GPL()?
 
-Its only caller is built-in mm/truncate.c, and the sibling MM helpers
-dax_delete_mapping_entry() and dax_invalidate_mapping_entry_sync() are
-not exported.  Splitting the refcount check on a raw private DAX XArray
-entry from the locked invalidation also exposes an undocumented internal
-encoding and bakes a check-then-invalidate race into the interface; a
-single non-exported helper in fs/dax.c performing the checks and removal
-under xas_lock_irq() would avoid both.
+CONFIG_FS_DAX is a bool and the only caller is built-in mm/truncate.c,
+just like dax_invalidate_mapping_entry_sync() which is not exported.
+Performing the check and removal together in one locked fs/dax.c helper
+would also avoid exposing raw XArray entries in include/linux/dax.h.
 
 [ ... ]
 
@@ -189,37 +177,8 @@ space *mapping,
 >  			if (xa_is_value(folio)) {
 >  				xa_has_values =3D true;
 >  				count++;
-
-[Severity: Medium]
-Should count only be incremented when a DAX entry is actually invalidated,
-and scaled by the entry order?
-
-Because count++ runs unconditionally before the dax_mapping() check,
-mapped, pinned, or dirty DAX entries that are skipped still increment
-count, while evicted DAX_PMD entries only increment count by 1 instead of
-1UL << PMD_ORDER.  inode_lru_isolate() feeds the return value of
-invalidate_mapping_pages() into KSWAPD_INODESTEAL / PGINODESTEAL and
-mm_account_reclaimed_pages(), so counting skipped entries inflates steal
-statistics and falsely reports reclaim progress.
-
 > +
 > +				if (dax_mapping(mapping)) {
-
-[Severity: Medium]
-Will normal memory reclaim ever reach mapping_try_invalidate() for
-multi-page or non-zero-offset DAX inodes?
-
-On non-HIGHMEM systems, __inode_lru_list_add() only queues an inode on
-s_inode_lru when mapping_shrinkable() returns true, which only holds when
-xa_head is NULL or a single value entry at index 0.  Any DAX inode with
-more than one page, an entry at index >=3D 1, or a PMD entry allocates an
-xa_node, and because fs/dax.c does not track xa_nodes with the shadow
-shrinker, prune_icache_sb() -> inode_lru_isolate() never visits those
-inodes under normal memory pressure, leaving them in slab until OOM.
-Sparse DAX files with read-faulted holes (DAX_ZERO_PAGE) also remain
-pinned even under drop_caches because the zero page always has a non-zero
-refcount.
-
 > +
 > +					if (!dax_check_entry_invalidatable(folio))
 > +						continue;
@@ -234,96 +193,89 @@ refcount.
 > +					if (dax_invalidate_mapping_entry_sync(mapping, indices[i])) {
 
 [Severity: Critical]
-Can this split check-then-invalidate sequence evict a live mapped or
-GUP-pinned DAX folio?
+Is there a TOCTOU race between dax_check_entry_invalidatable() and
+dax_invalidate_mapping_entry_sync() that can corrupt a live DAX folio?
 
-find_lock_entries() returns XArray value snapshots without holding
-i_pages.xa_lock or DAX_LOCKED, and __dax_invalidate_entry() only checks
-PAGECACHE_TAG_DIRTY and PAGECACHE_TAG_TOWRITE without rechecking
-folio_ref_count() or entry identity.  During a concurrent read fault, a
-clean locked entry is inserted while folio_ref_count() is still 0:
+find_lock_entries() copies DAX value entries without locking them or
+taking a reference, and __dax_invalidate_entry() only checks
+PAGECACHE_TAG_DIRTY and PAGECACHE_TAG_TOWRITE before disassociating and
+removing whatever entry is at indices[i]:
 
-CPU0                              CPU1
-mapping_try_invalidate()          dax_iomap_pte_fault()
-  find_lock_entries()               grab_mapping_entry() (DAX_LOCKED)
-                                    dax_insert_entry() (clean, ref =3D=3D 0)
+CPU0 (reclaim / drop_caches)      CPU1 (read fault / GUP)
+mapping_try_invalidate()
+  find_lock_entries()
   dax_check_entry_invalidatable()
     folio_ref_count() =3D=3D 0
+                                  dax_iomap_fault() -> dax_fault_iter()
+                                    vmf_insert_page_mkwrite()
+                                    get_user_pages() (pins folio)
   dax_invalidate_mapping_entry_sync()
-    get_next_unlocked_entry()
-      (sleeps on DAX_LOCKED)
-                                    vmf_insert_page_mkwrite() (ref -> 1)
-                                    dax_unlock_entry()
-    dax_disassociate_entry()  <-- evicts live mapped folio
-    xas_store(&xas, NULL)
+    __dax_invalidate_entry()
+      dax_disassociate_entry()    <-- resets live folio metadata
+      xas_store(&xas, NULL)       <-- drops entry while mapped/pinned
 
-Because a single offset-0 DAX file satisfies mapping_shrinkable(),
-inode_lru_isolate() reaches mapping_try_invalidate() without blocking
-concurrent faults or GUP on the hashed inode.  dax_disassociate_entry()
--> dax_folio_put() -> dax_folio_reset_order() then clears folio->mapping,
-PG_head, and compound_head on the live folio (hitting WARN_ON_ONCE in
-dax_folio_put() or VM_BUG_ON_PAGE in copy_huge_pmd()), and removing the
-XArray entry causes dax_layout_busy_page_range() to miss GUP-pinned pages
-so a later truncate or hole-punch can free PMEM blocks still under DMA.
+dax_disassociate_entry() -> dax_folio_put() then resets folio->mapping,
+folio->share, and compound metadata on a mapped or pinned folio.
+Removing the entry also hides GUP-pinned pages from
+dax_layout_busy_page_range(), letting truncate free blocks under DMA.
 
-Validating the entry type, lock state, dirty marks, range bounds, and
-folio_ref_count() atomically under xas_lock_irq() would close this race.
+The refcount and unmapped checks need to happen under xas_lock_irq()
+inside the same invalidation helper that removes the entry.
 
-[Severity: High]
-Can calling dax_invalidate_mapping_entry_sync() here deadlock memory
-reclaim against DAX_LOCKED?
+[Severity: Medium]
+Does calling dax_invalidate_mapping_entry_sync() violate the
+non-blocking contract of mapping_try_invalidate()?
 
-invalidate_mapping_pages() is documented as non-blocking on locked
-entries, whereas dax_invalidate_mapping_entry_sync() calls
-get_next_unlocked_entry(), which sleeps in TASK_UNINTERRUPTIBLE until
-DAX_LOCKED clears.  dax_iomap_pte_fault() holds DAX_LOCKED across
-filesystem extent allocation and GFP_PGTABLE_USER page-table allocations
-that can enter fs_reclaim, while reclaim invokes
-invalidate_mapping_pages() via inode_lru_isolate():
-
-CPU0                              CPU1
-----                              ----
-lock(fs_reclaim)
-                                  lock(DAX_LOCKED)
-lock(DAX_LOCKED)
-                                  lock(fs_reclaim)
-
- *** DEADLOCK ***
-
-CPU0: prune_icache_sb() -> inode_lru_isolate() -> invalidate_mapping_pages()
-      -> dax_invalidate_mapping_entry_sync() -> get_next_unlocked_entry()
-CPU1: dax_iomap_pte_fault() -> grab_mapping_entry() -> iomap_iter() /
-      vmf_insert_page_mkwrite()
-
-This can also stall drop_pagecache_sb() uninterruptibly behind any active
-DAX fault or writeback.  A non-blocking helper that skips entries with
-DAX_LOCKED set under xas_lock_irq() would preserve trylock semantics.
+__dax_invalidate_entry() calls get_next_unlocked_entry(), which sleeps
+in TASK_UNINTERRUPTIBLE while DAX_LOCKED is held by a fault or
+dax_writeback_one().  This stalls reclaim in inode_lru_isolate() instead
+of skipping locked entries as invalidate_mapping_pages() documents.
 
 > +						spin_lock(&mapping->host->i_lock);
 > +						if (mapping_shrinkable(mapping))
 > +							inode_lru_list_add(mapping->host);
 > +						spin_unlock(&mapping->host->i_lock);
 > +					}
-> +				}
 
 [Severity: Medium]
-Is it necessary to re-walk the XArray and take mapping->host->i_lock for
-every invalidated DAX entry?
+Should DAX invalidation and the mapping_shrinkable() check be batched
+instead of repeating per entry?
 
-Inside the inner loop, each call to dax_invalidate_mapping_entry_sync()
-re-walks mapping->i_pages from the root under xas_lock_irq() and probes
-the waitqueue hash table, then acquires mapping->host->i_lock.  On 64-bit
-systems, mapping_shrinkable() returns false for the first N - 1 entries
-until the XArray becomes empty, and drop_pagecache_sb() holds __iget()
-across invalidate_mapping_pages() so inode_lru_list_add() returns early
-anyway.  Leaving xa_has_values set also calls clear_shadow_entries() on
-every batch only for it to return immediately on dax_mapping().
+Each iteration re-walks mapping->i_pages under xas_lock_irq() in
+__dax_invalidate_entry() and cycles mapping->host->i_lock.  On large DAX
+files, all earlier i_lock trips see mapping_shrinkable() return false,
+and drop_pagecache_sb() holds __iget() so inode_lru_list_add() no-ops.
 
-Batching DAX invalidation over the folio_batch or range under one XArray
-cursor and checking mapping_shrinkable() once afterward would avoid this
-per-entry lock churn.
+Batching the XArray walk and checking mapping_shrinkable() once per
+batch, like clear_shadow_entries(), would avoid O(N) lock cycling.
+
+> +				}
+> +
+>  				continue;
+>  			}
+
+[Severity: Medium]
+Does this actually prevent OOM under normal memory reclaim for DAX files
+with more than one entry or any non-zero offset?
+
+On 64-bit systems, mapping_shrinkable() returns false whenever
+mapping->i_pages.xa_head is an xa_node.  Any DAX inode faulted at a
+non-zero offset or across multiple pages is skipped by
+__inode_lru_list_add() on iput_final() and never enters sb->s_inode_lru.
+
+Because prune_icache_sb() only walks sb->s_inode_lru, automatic reclaim
+never reaches mapping_try_invalidate() for those inodes, so they still
+accumulate in slab until OOM unless drop_caches is run manually.
+
+[Severity: Low]
+Is count updated accurately for DAX entries?
+
+count++ runs before the dax_mapping() checks, so skipped or dirty DAX
+entries still increment the return value.  Conversely, invalidating a
+DAX_PMD entry only adds 1 instead of 1UL << dax_entry_order(entry),
+skewing reclaim stats in inode_lru_isolate().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225103247.9174=
-02-1-friendy.su@sony.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225103721.9177=
+43-1-friendy.su@sony.com?part=3D1
 
