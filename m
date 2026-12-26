@@ -1,119 +1,133 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0DC90606A31F
-	for <linux-mm@archiver.kernel.org>; Sat, 26 Dec 2026 17:14:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1A3D7606A31A
+	for <linux-mm@archiver.kernel.org>; Sat, 26 Dec 2026 17:25:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=vbtcZL6G
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=anb9X2IE
 Received: by kanga.kvack.org (Postfix)
-	id 0538C6B00EF; Sat, 26 Dec 2026 12:14:19 -0500 (EST)
+	id B19DF6B00EF; Sat, 26 Dec 2026 12:25:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 003546B05B0; Sat, 26 Dec 2026 12:14:18 -0500 (EST)
+	id AA3826B05B0; Sat, 26 Dec 2026 12:25:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E5D856B05B2; Sat, 26 Dec 2026 12:14:18 -0500 (EST)
+	id 946716B05B2; Sat, 26 Dec 2026 12:25:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 7E7B76B00EF
-	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 12:14:18 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id F09854033D
-	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 17:14:17 +0000 (UTC)
-X-FDA: 85586782554.03.E8B0DD1
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 14AE420002
-	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 17:14:15 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=vbtcZL6G;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf03.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.52 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 5F14D6B00EF
+	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 12:25:38 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id AC659140321
+	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 17:25:36 +0000 (UTC)
+X-FDA: 85586811072.10.2C5C495
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	by imf11.hostedemail.com (Postfix) with ESMTP id DD24F40002
+	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 17:25:33 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=anb9X2IE;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf11.hostedemail.com: domain of lkp@intel.com designates 198.175.65.14 as permitted sender) smtp.mailfrom=lkp@intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798305256;
-	b=v+GYvkAEZSoJ4uZDNvZlshf/4P/HnIk8SlhykX+n+eftCeRnhTB3qSrVuNjtVTyL99qcCA
-	hfmrHt1+69DXfFGYm4bVnk8JJHUCiU+0Pv32NVNvHxoqZxcTC73JWs05bbuCiIc5NaqBkc
-	qyntoFUUEFHF4c45sgWZdpNGcy2aqqk=
+	t=1798305934;
+	b=B09dUm4ia2KXa1OekYY1f9CquzGzb9kxK94gmZ14vuWi9Xmeyh/rLrD/4OZyML56DNoWCJ
+	MNFCHm5iwUDUtCcGkZ4u3z6LXQKBeUUgqkRh50oIgnFYUzbGz+/INmDxmZhM5MpnrMZxby
+	EibCp8Z9A2L/auUQXFVrt2LoIWs9pTo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798305256;
+	s=arc-20220608; t=1798305934;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=EPISRN0mCg2Uyju3UYymFOuyqow9uhIsPuPwxk079k8=;
-	b=M+aEics7CfDXOmJwfWMkgmO1lJ018EEpfgrIT6IXGNqh6R0/f+n42YIegk5KLblaXaiKDF
-	PTLPVI1WQjC2pY6CQAQ3IG8pS6Pr1Uagtdu7pzfWJS7FgXuLVYqlSbT7l54pdLNBzN5oLO
-	vd9PyMYJhLiVYWkKtyqgJaZs5+So9UY=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=mc1RaXRBJDfsZzpHH42e2oaB7wLx/vvNj+foVanBPt4=;
+	b=2jcMULZmUj3tvz47MPPJTolBfmWU8D6frP/HkSL9OWI+vS0Xtv2UTwze7acwsOr39h3wlK
+	c1TL7c4EbmjcgaRBOy8MLDTqRJ0ja8sPnW7z1ehxL8aszxfImzmlsS57TS4khMoYEUVEaL
+	xqEsb0FbPsivZvE1xoMU18mvakPA4Ak=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=vbtcZL6G;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf03.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.52 as permitted sender) smtp.mailfrom=chris@chrisdown.name
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso35780185e9.0
-        for <linux-mm@kvack.org>; Sat, 26 Dec 2026 09:14:15 -0800 (PST)
+	imf11.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=anb9X2IE;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf11.hostedemail.com: domain of lkp@intel.com designates 198.175.65.14 as permitted sender) smtp.mailfrom=lkp@intel.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1798305254; x=1798910054; darn=kvack.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EPISRN0mCg2Uyju3UYymFOuyqow9uhIsPuPwxk079k8=;
-        b=vbtcZL6GqXGa3aw9xP5B69gEoAjFmsJwJ65+upEOrMYXaGd9gPJ2h51mty4lEs490W
-         1/YjrFY8IS24/BTf+4vS+xHqLrBbpzL5iHEb+ib7a/PponwzEa6Cbw1TGr2/nfFQHP48
-         BINluUxucF1fvlYUU6VxhL9uJ8EyQg9ZS33HU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798305254; x=1798910054;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=EPISRN0mCg2Uyju3UYymFOuyqow9uhIsPuPwxk079k8=;
-        b=0oVoqbjXWHu2CkkMY2k8UV9rLXMhrSSMRG0bB6PvvAKis6laNG5d6Wk/mygNAAbkG8
-         ygQwDb+W/UNETWJbypfsOMvCqhoNLGT9za+dqAWPtK/2YwQUqePZ89WYRa1kd9RYTf19
-         siVuGVO+istK9kkFxmiDZDXcFmGRLdiSYx2fs4VFVOE2r0VHltT6qVzGfDK5pTO7MvyM
-         nLliv8E3/TLrIqAXJNU0Ye3q9eDlW5UExaeU1OYEy7DAQLihE3H/JVwb9NXASfCW0qaH
-         3A89CoRTedDHFB648kBDZFeLFuIkcImTGUVMKOHG2HmoqjbKSBL7wFl6qlvASe3qGmT8
-         mLYA==
-X-Forwarded-Encrypted: i=1; AL+hErFi/3NvADa8OviNWMi/uqzqKBnDFmtl8PXA2YT0izOAk7mDHarLt1nHt2oj7tnAYp4/tbJCJG5TDg==@kvack.org
-X-Gm-Message-State: AB4q+uEizM7c2/57ExJQElRu5W0ai0t1zDWoxS3R2IHG3XYg6fofz6Dy
-	uxEHNUSC33RnrDN7a28+fAaLzuFIvbsScNUqUIRdGZH2w6pXd2sANPZ+e1BjCikx0n0=
-X-Gm-Gg: AZFdTZcxA+6JuOrx/zuxNeaqtK8o9Z2wGFKeUHHQzwdUIqLQI/qbTZTC/+MWjkhfxE3
-	zqxOO/Iyz+fTHFHnlLLCywlVw4nEWFHc3kJjnT570TNemB2AhSVV4yof6mpvUuiRNxzrxKc4ok8
-	XWKAR3JzGuzTmB/i0naMXPdKLo2RWUQs24nLmBvJD+tR9P3IopEMk17Og0Quq2sIlypwjL+sby4
-	V3HqvvVMd4OoMGrscz3tf4pkoG1fPBr0ustIaXVO4V5pRbod+L2EGOC3pO7dm163Q1Y9kaeT3iV
-	lihz28oM8mRBuzr9NGUuMzayWDnJMe3Xc0k/wwq7eTKn6mN7a9QrrIJSziJMCJxQNyhrBSBlqQD
-	WNTYKdnMcRmypHFtYXlAni7b/d/QgW1Qx4B1eORwlgsAbvXdC+Jk3TtPrz46y20XkRz5uOl6DWP
-	t0rE+DN1dzXo56Gc9FdozJTvY1fBFdCmaeyh9AA1QsUMRdW2oF2Vi+FNbuMRljWH5EZeCIS8qzB
-	zo5uf5CRffihFyRmeI0uUO4EaSUwqQNydOZXU4R4TKXXhPItz1syn04uP8pe0e2w1PUS9QnTIvT
-	wQDRH7ooS2yCqKAyqtpPTEh5JI11uLNz0rWWKMdy/irzyK1ag6f1Lt4lxbxzxX4jinzY6XB8ztr
-	upnnhrY07efdfrZT5Y9BUi/5Hhvoby8IUs5G0P9KpQ/+VqLh3caxcfne4mpAyV7NWTmfp4B1jjP
-	HgQTsZaASSIAzrwjTCsqKKvANAVKyTOecVot/3tl0J1uLxn45jfQXir9MUqn6klV1ULuhqPf7I0
-	MWCkqU7
-X-Received: by 2002:a05:600c:4690:b0:4bd:bae4:b9cc with SMTP id 5b1f17b1804b1-4bdcf8ab6c0mr261411125e9.13.1798305254050;
-        Sat, 26 Dec 2026 09:14:14 -0800 (PST)
-Received: from chrisdown.name ([2600:1900:0:4a03::])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm179567095e9.0.2026.12.26.09.14.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 09:14:13 -0800 (PST)
-Date: Sat, 26 Dec 2026 17:14:09 +0000
-From: Chris Down <chris@chrisdown.name>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: linux-kernel@vger.kernel.org, John Hubbard <jhubbard@nvidia.com>,
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
-	bpf@vger.kernel.org, kernel-team@meta.com
-Subject: [PATCH] MAINTAINERS: add FOLL_FORCE keyword to GUP entry
-Message-ID: <def34702207068bcd57ae7471aabf135a128ac2a.1798304455.git.chris@chrisdown.name>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798305934; x=1829841934;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=mc1RaXRBJDfsZzpHH42e2oaB7wLx/vvNj+foVanBPt4=;
+  b=anb9X2IE/wdac4pdI2cFUNIeLJH0KRrX4LGyrEF+RR/LMTj05LqbGvhS
+   czP8wXc8WKPeWxbd0WqCPfLbyM1pmb6fFxIQ3ilZ9pd8w9lJkOEHrvqbO
+   AUFNsGIfYlcC5XR6SA5B5XkVRMFOnAFGmnNSOOFB8lSrVG8jZL57//V65
+   KsFgFUQ0DtTSZttTnRUfikuDFoNydPDBvjiEPRcXO+rCKmcEwTHaaWSGu
+   66ZDalkUjq7oLvYcNWnume2OZ5fLT9U2dF29ik4owOQqI/6jmWwTSQJjB
+   ynRiaUKkvJnhJ/RavhLAcIJv+H43UvoLd3kPYoTDkXrkof9ELt3E0ZPtC
+   A==;
+X-CSE-ConnectionGUID: Iat1C7rBQf+jNDDyUShIZw==
+X-CSE-MsgGUID: G6D55EbRTLacRvOKApxplw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12007"; a="7256515"
+X-IronPort-AV: E=Sophos;i="6.29,128,1794902400"; 
+   d="scan'208";a="7256515"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 26 Dec 2026 09:25:33 -0800
+X-CSE-ConnectionGUID: LBGzif8jQz2Jedk7qXtoHA==
+X-CSE-MsgGUID: FBJzrhZMTSiYc0fT8DzU7g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,128,1794902400"; 
+   d="scan'208";a="20250614"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa007.fm.intel.com with ESMTP; 26 Dec 2026 09:25:26 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xhVWG-0000000031n-0j2e;
+	Sat, 26 Dec 2026 17:25:24 +0000
+Date: Sat, 26 Dec 2026 18:24:52 +0100
+From: kernel test robot <lkp@intel.com>
+To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>,
+	linux-pci@vger.kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Sourabh Jain <sourabhjain@linux.ibm.com>,
+	Oliver O'Halloran <oohall@gmail.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	Bjorn Helgaas <helgaas@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Niklas Schnelle <schnelle@linux.ibm.com>,
+	Gerd Bayer <gbayer@linux.ibm.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Suraj Kandpal <suraj.kandpal@intel.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
+	Kevin Tian <kevin.tian@intel.com>, Simon Song <xinmengs@nvidia.com>,
+	Manish Honap <mhonap@nvidia.com>
+Subject: Re: [PATCH v3 9/9] PCI: KUnit: Test IOMMU-aware slot and bus resets
+Message-ID: <20261226181942.atkZvxCs-lkp@intel.com>
+References: <20261223074336.1022834-10-jiangtianfeng@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
-X-Stat-Signature: kn43jogem8ohuuyhptkpyrefpnhshhfs
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+In-Reply-To: <20261223074336.1022834-10-jiangtianfeng@linux.alibaba.com>
+X-Stat-Signature: 56st94zdwuot1qc41b937smzqn9at67m
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 14AE420002
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1798305255-69499
-X-HE-Meta: U2FsdGVkX1+ypg973cJZFzwikQ7TcLCTPMuvq+NKQz4ukOkM3M2FkyOu70uX+52rEq9a74BRWJqSPL9+hzlWjQd/dCFeY3DotIJdzhbh/+bajOXI/ZomhEWyeL6KkVfDiMbmZldLjIQYwtefyYNLefEGoHUJiKGCrkjrBUPhCE/n6jXpFWT04a+UQRoec3YlM32HRORXb023yfaufyfYk1se2xttlVktu32RKyX4wkqArSgdiRW9zIIQOIj/2eXQLDzvuQjIEHGwWT+OPYvQzOtWLHC/M9pEqhMgeBAPWRhcvEFMe8Z885SdGZf8WV461xaGOdAkYFuljlQ13X+hQj8fvdgjzruii5E2v/zKu9doJzBCCvHi9f3tx/azQC57VW5miQKUc9Z0eWF3ar5Fis0GXUpgjBwlRSPPka3ASAsTwHcGZPCjCAtGytO/MKFyxW0/JX+25afdrVGgYRnoJdnAqFbv7V2ONuk41NRfAZ5cBx8IOeNQTFAJ68ylBfETMWArA5cZ0o9HvrTgeOubzGQ7TMX4kDIA3VEh16nZ0Jm/N/hbf4p/SJQaCusyof7iyBLoo8s4RJVYaxlKGAUO2AG9qx1OaE7s4oPjrArjSVeui/0/PihdYtZCYQ2sQH6TQOaakQIZ/UxEdlfGhKcIaohNFs/hfesSFbSx1mHscAHR+6pFzBGzTj+rt/R4clBgvihKq++ojn7QrI4nxRwDEjzBz3nilicGGkjGJ4gnr2IQiJCNRk0tOyroeEsZONd1KSTfKKK35BMm4jDx1K9yxpEHNix9aW9e1x1csAwLGGsVBtRl760OUSWzITAw0LIfXt260ZHgv1gNu3VPQnIx+i12zlsS0Gr/4lSFgyc744FLASoq+d33PBNpKEH6PbKI6K/vmzRlHG7EIsZ6SNpJ02+lGDF0vpa8f3OdmHJYSXa9ieczgbtAOd6O2ZwUexoXID/5z4aceYva50NNrkh
- NygaTdIv
- uJpM/XS+3df5VCcs3wc4Kt6IS5gyEJho/fvQf37CJLDoElBMeN3pgX0B9KCDaOLrWmT2oXnwK2RaKCpuDsO6TtxoWlW15t96OqT6f4SQWMpkW4NWuWZIh3bejQ9G/cEsI4CpkkVxd57VkcnECgPpqy709OHQNIATpGsCPWXkmQ/rlPOonQMLmHDevAOTjF4C1qTVhGCQfYRkm1aNW6A17y6Y+ncIheYgRWHZpmu/PDGFchQ5Ai/k5CUd6/414z/AsdB5C83H0eBrwH+rhrgrFXd8uzfsLGnvl3vfmrxTfZg62vzattTP16/tNiCnub6WeOodB69DXh8/Hs80k9M0xqdmA459/CBvWktAuTm+f5H4e+6GmvIMFWg4bg5XE+rIbWXniWEwQGsuARbq72NoOgIJZujD62EH2BwWbdDBeQqbpb3GhGU4wbp1zTUdQH7jyDSe+/ZNXgC9nEJQRtc76/dZwEF/Wg3ZVINuRk1RbHcStSLyecaWAc8BS+T0H4HDOvfVjauFidZ3QZHsVXnFGrxkFtcTiEohkx4NCgbTR8TcvcFT5N/L64z4M7K4Im4pSJEHhxlP5tkLRaznMrQhwc/CyaBxg5E7gWO6+GDxyLyKg6+H/I3K4ra2wjLHOwkiFqvaudVoZIjc7qKfYHqPCHG/wiHIMPwx8R169HyQ2GQq7DbmZaHKW0T4kKYbOYQZkGEXZg2Vyl2/qwFOv4h8clQOOxA7BlbiGqPEBkjs6k9YnQaHPyAiSLZwn7vZ/tOYCY9PA
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: DD24F40002
+X-HE-Tag: 1798305933-208448
+X-HE-Meta: U2FsdGVkX19+TXui1L3RDS3KUHyrVYJ5uBJqWnSqKzpYkzzXWk44iVxMFQrDSee4CObls3NFJZvdGAMbibRWq1UJU3sNBDB9O00ouV1yH4AxuffZc9mU/4sRegmk+p/xrY3q+Jfv5uv7gHh0dZv2/iSyddgaiN0qIbUBYWRiHCtnCTpieDrlwChydOWeFwFkg+923CW8fTghqGuGioJPdQR1bbPB/0Hzv24DX3i10ggfwsr6DGxKGGumylpb9CzU59/VOCi6alWt0WJsu6tLabHlRC5TgD2I/q8NMkd6bclSnK/2qLE7VEpCLy9bTp2gxjKTJSlauIe87g5BKp7n/9xtARKz9S8oCwmef30bqmwC6YZf5v5bIPT5LuxCKYQQfPsw0RDD5lay3VRr2WKP9iJ3C0UE8D0xLDN+n2P+VynsA0HWzwwhHv0HKlo6kqmRlJVzdNwYHsV2A2NDIkbUdybrMnzJBP7gom7EIPF7qR/PWFJKYECPHv0z9lB0q+R129PRnpNw4EPWia5Os28cJVne52ReggHp1Wmu1Me1dZQKVGlER3FHxahTZQCFq/0WIyjbedIYASUAezHMaPtwdaPKMDsTShjSsQST7azdXKuB0yLeTeWb+5eF6g8QuJBdvnyv9Q0zp2bgQjtIq7mLOrl8z+mFuurllWQ/JwyU9CE2NB0SfclGowQ66/F+5qKO2zVZPcLzHqOVCQfCSkD773iu8Un3hUJwCgbtpq1xe7mTu7GckdpMrIk6ak32eI6vKjkaguPRjdKj9z+RdF3GS8sKXMxjyzguvXBQ4QnFQDWe1jkXnC5Pmzzso+kTOxPJxxVW0wmTaQG/3WZe4WJAb1tRksyd6HtlR5LQHHGZc+InwXDQ8hWamwRKUGPztMmkfvVIviCYOQiLUY/5u8ON5Lj0mC4hGqwFY5t228NrBPG1Y4Fz0l4luFN1EO8Cco3Ikw3eljTK3q9smkLDq4z
+ 5LOQixuk
+ yZ5r4q0WABXipc/hSDfzIoUbpAoXUyncOPO+jkfwL7pWXSkaaUjh19XnelAOqIobMgARIlBOluDpgqIjpEDd+kH+Qo+Y+IyQSIRT/ru7gqDWJPQcnqvHJlV1Tw5xhqNGM83+qf3u+f0AURcsNDV5YaCjC8AzmH8tAlbe8k/PA4l2CMKIlf7GBpfoIyCAn4YRsI37gfyogOEm7hz2cwnVzoMhTiHn6soewZkFCGgWMPwr8doLfGjh1f3ghKS/A6pgWbjb17iwZDxywkzDbNS8JHPxDPFMpmBD3AATtJoLMJ9yPpRQf93EU6Qx6/JCR3OfP1HvPWWEnNIij8lWUL2g6EUesrqVwvwX6DHaQg/MBK8NCEv1uDYwGebAFYnFMHCX6D9f/Uf87KGRlQEBRNp/N2v5rfU1rtYbaveYNvLcfZgnL74zAkEg2U6A4i9psGJvcjFK6rr3GSdTYUE3GA/qTfcdl+HIF3IzJnOxH4gpcaZszWSL84iFA4J/QeCR2XS7OrkYNVVLLGHrSIsAHwqSEQB71SAxfD3lmyF24ewqeVrLRz2TutzhHC9goBJdAmaCWLmZQJDezWLoF0pT2QasLyK3YNdVr1GlCD9efH7KaVq0VFEu56gRasNP/A+ix907FxzMHR/hCVf10bD0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -122,33 +136,94 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 0efac50f3e2e ("bpf: Add user memory kfuncs") recently added a new
-user of FOLL_FORCE without GUP folks copied.
+Hi Jiangtian,
 
-FOLL_FORCE is only meant for ptrace and a few similar core mechanisms,
-so new users really want GUP review. Let's add it as a keyword so that
-the GUP entry is picked up when a patch touches it.
+kernel test robot noticed the following build errors:
 
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
- MAINTAINERS | 1 +
- 1 file changed, 1 insertion(+)
+[auto build test ERROR on c912c0c963de8cfd561de2f7711a06eb3a623f6c]
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 84cb98ef4c49..e107b11f07e9 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17575,6 +17575,7 @@ F:	mm/gup_test.h
- F:	tools/mm/gup_bench.c
- F:	tools/testing/selftests/mm/gup.c
- F:	tools/testing/selftests/mm/gup_longterm.c
-+K:	\bFOLL_FORCE\b
- 
- MEMORY MANAGEMENT - KSM (Kernel Samepage Merging)
- M:	David Hildenbrand <david@kernel.org>
+url:    https://github.com/intel-lab-lkp/linux/commits/Jiangtian-Feng/IOMMU-Add-safe-group-handling-for-PCI-resets/20261223-154327
+base:   c912c0c963de8cfd561de2f7711a06eb3a623f6c
+patch link:    https://lore.kernel.org/r/20261223074336.1022834-10-jiangtianfeng%40linux.alibaba.com
+patch subject: [PATCH v3 9/9] PCI: KUnit: Test IOMMU-aware slot and bus resets
+config: arm-randconfig-2005-20261226 (https://download.01.org/0day-ci/archive/20261226/20261226181942.atkZvxCs-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261226/20261226181942.atkZvxCs-lkp@intel.com/reproduce)
 
-base-commit: c5432ea017cfbbed6509b8a666d6c91c0edd0477
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261226181942.atkZvxCs-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   In file included from drivers/pci/pci.c:7590:
+>> drivers/pci/pci_kunit_test.c:415:70: error: use of undeclared identifier 'LOCK_STATE_HELD'
+     415 |         KUNIT_EXPECT_TRUE(test, lockdep_is_held(&pci_rescan_remove_lock) == LOCK_STATE_HELD);
+         |                                                                             ^~~~~~~~~~~~~~~
+   drivers/pci/pci_kunit_test.c:422:70: error: use of undeclared identifier 'LOCK_STATE_HELD'
+     422 |         KUNIT_EXPECT_TRUE(test, lockdep_is_held(&pci_rescan_remove_lock) == LOCK_STATE_HELD);
+         |                                                                             ^~~~~~~~~~~~~~~
+   drivers/pci/pci_kunit_test.c:443:60: error: use of undeclared identifier 'LOCK_STATE_HELD'
+     443 |         KUNIT_EXPECT_FALSE(test, lockdep_is_held(&pci_bus_sem) == LOCK_STATE_HELD);
+         |                                                                   ^~~~~~~~~~~~~~~
+   drivers/pci/pci_kunit_test.c:461:60: error: use of undeclared identifier 'LOCK_STATE_HELD'
+     461 |         KUNIT_EXPECT_FALSE(test, lockdep_is_held(&pci_bus_sem) == LOCK_STATE_HELD);
+         |                                                                   ^~~~~~~~~~~~~~~
+   drivers/pci/pci_kunit_test.c:497:60: error: use of undeclared identifier 'LOCK_STATE_HELD'
+     497 |         KUNIT_EXPECT_FALSE(test, lockdep_is_held(&pci_bus_sem) == LOCK_STATE_HELD);
+         |                                                                   ^~~~~~~~~~~~~~~
+   drivers/pci/pci_kunit_test.c:509:60: error: use of undeclared identifier 'LOCK_STATE_HELD'
+     509 |         KUNIT_EXPECT_FALSE(test, lockdep_is_held(&pci_bus_sem) == LOCK_STATE_HELD);
+         |                                                                   ^~~~~~~~~~~~~~~
+   drivers/pci/pci_kunit_test.c:522:60: error: use of undeclared identifier 'LOCK_STATE_HELD'
+     522 |         KUNIT_EXPECT_FALSE(test, lockdep_is_held(&pci_bus_sem) == LOCK_STATE_HELD);
+         |                                                                   ^~~~~~~~~~~~~~~
+   7 errors generated.
+
+
+vim +/LOCK_STATE_HELD +415 drivers/pci/pci_kunit_test.c
+
+   390	
+   391	static void reset_test_reentrant_lock(struct kunit *test)
+   392	{
+   393		static const u16 expected[] = {
+   394			RESET_EVENT('S', 0), RESET_EVENT('S', 2),
+   395			RESET_EVENT('S', 4), RESET_EVENT('S', 5),
+   396			RESET_EVENT('S', 3),
+   397			RESET_EVENT('P', 0), RESET_EVENT('P', 2),
+   398			RESET_EVENT('P', 4), RESET_EVENT('P', 5),
+   399			RESET_EVENT('P', 3), RESET_EVENT('H', 0),
+   400			RESET_EVENT('I', 0), RESET_EVENT('R', 0),
+   401			RESET_EVENT('I', 2), RESET_EVENT('R', 2),
+   402			RESET_EVENT('I', 4), RESET_EVENT('R', 4),
+   403			RESET_EVENT('I', 5), RESET_EVENT('R', 5),
+   404			RESET_EVENT('I', 3), RESET_EVENT('R', 3),
+   405			RESET_EVENT('C', 0), RESET_EVENT('C', 2),
+   406			RESET_EVENT('C', 4), RESET_EVENT('C', 5),
+   407			RESET_EVENT('C', 3),
+   408		};
+   409		struct reset_test_fixture *fx = test->priv;
+   410		int rc;
+   411	
+   412		reset_test_activate_stubs(test);
+   413		fx->recovery_remaining = 5;
+   414		pci_lock_rescan_remove();
+ > 415		KUNIT_EXPECT_TRUE(test, lockdep_is_held(&pci_rescan_remove_lock) == LOCK_STATE_HELD);
+   416		rc = pci_reset_bus(&fx->dev[0]);
+   417		KUNIT_EXPECT_EQ(test, rc, 0);
+   418		KUNIT_EXPECT_EQ(test, fx->hotplug_probes, 2);
+   419		KUNIT_EXPECT_EQ(test, fx->physical_resets, 1);
+   420		KUNIT_EXPECT_EQ(test, fx->recovery_remaining, 0);
+   421		KUNIT_EXPECT_EQ(test, fx->callback_failures, 0);
+   422		KUNIT_EXPECT_TRUE(test, lockdep_is_held(&pci_rescan_remove_lock) == LOCK_STATE_HELD);
+   423		reset_test_expect_events(test, expected, ARRAY_SIZE(expected));
+   424		pci_unlock_rescan_remove();
+   425		reset_test_deactivate_stubs(test);
+   426	}
+   427	
+
 -- 
-2.98.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
