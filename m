@@ -1,134 +1,132 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B3FC5606A31F
-	for <linux-mm@archiver.kernel.org>; Sat, 26 Dec 2026 15:24:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 48F1C606A321
+	for <linux-mm@archiver.kernel.org>; Sat, 26 Dec 2026 16:43:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=EkSpuhKh
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Krua8ofb
 Received: by kanga.kvack.org (Postfix)
-	id 574EE6B00EF; Sat, 26 Dec 2026 10:24:12 -0500 (EST)
+	id 259326B00EF; Sat, 26 Dec 2026 11:43:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4FE316B05B0; Sat, 26 Dec 2026 10:24:12 -0500 (EST)
+	id 209E76B05B0; Sat, 26 Dec 2026 11:43:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3ECB76B05B2; Sat, 26 Dec 2026 10:24:12 -0500 (EST)
+	id 0FA016B05B2; Sat, 26 Dec 2026 11:43:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 12BD46B00EF
-	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 10:24:12 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id E08E71C2712
-	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 15:24:09 +0000 (UTC)
-X-FDA: 85586505018.02.13B2DB2
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	by imf03.hostedemail.com (Postfix) with ESMTP id E663A20017
-	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 15:24:07 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=EkSpuhKh;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf03.hostedemail.com: domain of chris@chrisdown.name designates 209.85.221.48 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+	by kanga.kvack.org (Postfix) with ESMTP id 8D9C16B00EF
+	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 11:43:37 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 1073B1C3807
+	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 16:43:37 +0000 (UTC)
+X-FDA: 85586705274.12.074F172
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 1EE1940012
+	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 16:43:33 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=Krua8ofb;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf01.hostedemail.com: domain of lkp@intel.com designates 198.175.65.21 as permitted sender) smtp.mailfrom=lkp@intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798298648;
-	b=q3mB7YfpSdprfWVBI2VYHTTlMRzj50cMQgKzZufSEQJS81COBB5Auo59igad8qx1O8fJ0d
-	wo7RBcQR0CSsG+IiOalHfXZanjMdRVwaDAhWx+L5sg74b44JLKRcoOVwvOZ4QqGEx6Sv86
-	JJCtLyXhR4m8tvWIO0tGtX+IZQKZAE0=
+	t=1798303415;
+	b=Q6dxNBEyS3r6WIxsFpBLb1ZMfe+Xah/UNVCCyXpdNwJLhcQcb3VSLfCgGR0fEhvPNcdw/v
+	0Oh0YUXKH5Mq0WxKa/3MDLOtMDLkEHjFfJ2Yt3uEK83Zzc6VOxqDwpKs7m2+zmp8bbbxwV
+	PoLpG/tIB2coUN/dIsSINEtY8dSbldA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798298648;
+	s=arc-20220608; t=1798303415;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jaeS36fZ7jr6oRIrFMevaICq30rdSXS+/iJ3Z26GEbk=;
-	b=blXKFck8HB8De58LL6roH2MjxKejusk/iaks8iYH/KYlVlHI5tIP65PnXk/l5NSPQG1a0y
-	yHRKsQYU5n82o+D6DbFoCZIPX7ibYakqnfT23M6egWXUodUfYCOPhLrzTa+Qk/TMPsZI+2
-	sDpohSLZemtqOSCOP3GDeb0Mhpzuh/Y=
+	bh=7SmcdwQHmTSd3HbxukBXS4tb77d4pHxSYg/Et2FgToE=;
+	b=O8YHkGNSrd1BdeemWpy8U0RMPUtM7r7TyneFKBEdcv5bv5oT3fwlaT/bJ70pGuF1rXmHf2
+	ttPy6Uq0YITl0qzXozB/yfZ98leZCZGFBMdiEYzB/vLZitHvviuv4eeUYaGnQBguv5z3X7
+	dbzqjBisy960sdT5/TNYK2p5yg5kvqg=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=EkSpuhKh;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf03.hostedemail.com: domain of chris@chrisdown.name designates 209.85.221.48 as permitted sender) smtp.mailfrom=chris@chrisdown.name
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so2588854f8f.1
-        for <linux-mm@kvack.org>; Sat, 26 Dec 2026 07:24:07 -0800 (PST)
+	imf01.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=Krua8ofb;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf01.hostedemail.com: domain of lkp@intel.com designates 198.175.65.21 as permitted sender) smtp.mailfrom=lkp@intel.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1798298646; x=1798903446; darn=kvack.org;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=jaeS36fZ7jr6oRIrFMevaICq30rdSXS+/iJ3Z26GEbk=;
-        b=EkSpuhKhEk039vjSyyPS3h7xgxbG2dyNZNZnLtSvm5yQ+S2gQbRUOKMcd8CQ8qnbqF
-         /facU5UH5HADXNy2xMTHGRKux5JMUtDlSuyq60dx5eh1hmiLc0UTSmekw1e3w2sOK2mz
-         N2mpPIxh5DjQ9NCa68lq2yQQ6tM8AoclewzF4=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798298646; x=1798903446;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jaeS36fZ7jr6oRIrFMevaICq30rdSXS+/iJ3Z26GEbk=;
-        b=1rnL1DqlyQXhcgsgpujAP9ZrQUkuXbF0S2yFlz22NQRejnwaBHQqvLsqPIScuZVb9s
-         WOkkBOez4D4ypTc3X6HqaGn5JlNULPrWhA8PoOtWdK72uyK3GYFK+n8vgK06wkGf+7fZ
-         Mj4dr9L5yyV3dSHbWeiRFoJSf/4NMEBU4sWfwR8egodbWwzVt3eEuu+ceP23eJrMWE3/
-         Q+Sr46BwBIaByDQJo+OosJaFwuwL+KK+LLrsLscScXInl6WlN3yIpoXUIxe9zBgZPr+y
-         y5IimmtcuSB/HRV89X5S9EtkV6e5UsTidnwJ5k5XLY/srv3sNuh4cK6QvSDoMmgpDKmV
-         9yYQ==
-X-Forwarded-Encrypted: i=1; AL+hErECkcBc4fcOH0VCMk8Fr22RjuikGKMh5wmsGD01JNqVLInE5GFpCYl8glSTkYh1sF3AuDYXtNJ02A==@kvack.org
-X-Gm-Message-State: AB4q+uGxftTlY0u2y84is68ELLI6yBe97StimWU0It0hyNeD+jszmkkA
-	u8OvAA6vvusC87oCLiElnqI7pM9nKd2RGJpTxAaPplvx7njRsa3GRq8AFTmrqfOBQpI=
-X-Gm-Gg: AZFdTZfBrva/IchhTogaMV5efim1cR2dlka+Tn/6qRscsFGh32tCdxxLqSfmp5UDKpH
-	uPvAVJdUjDjuuGjZsKy2AW//niEDaR3ko5b/D0DQcFvgkjG1jdl0JGCOWobPM9FDQEHGtXKFvhj
-	yro4TwE2/Bb+VHl/vXB88M+TE3PlwkM+2xe2Ti5RhtlOd5YyiQB4Unbgwt3/KM0CAlVyeuUZFXC
-	MNUAiJW+vBI81rys6SdBalisAgLXP0oRNZvt843z9ft72t+nBngu9uhhYT+UGY2hO3ZB3GOPQND
-	esTt5wmE5ypgQtWKgZ3cAgcpXv2p5mqp6hj3tbLNZTethKSKy3GSg6tAOONXTozhw7pHuW5gODA
-	eehNa7ily/mZnBHHeqrnPOkpbkPtXYTMPVErQnVonf5VBa3sGJG664G3iTuLqhFO5YyAZvPyxob
-	tjx1hmHVr4YQ7hRmIjSaQ7Gb2SoF3sGUuxkZFJ9sNkfs3CqnIHaaLMz0enTHYTWJ5MW59Idfjc1
-	UO4RcNle7POdE+JrpcuiHAFI/goLl+s0pSPcDupfX1Pmz71uX5mnijMPIdEXldA/A42hpplKFtf
-	t7xrNaZPDTRSvwDrwvk5Hj+knhfE0XwLw5Le7+RCC2CIASDnDdlgmRJxcvcr/o9uO334CKVVmy3
-	pg8C+udcoV22n6BvkVnFowYc0wgBg2hLI5CrN9eIJwtF4noTyfd9OXfx1GbdPygk5fl09M5DJCF
-	jSzddrEpxnGSzYCF+/QN/gEEbv/VsXF5AaJZG+79SSiy3xpFDIbdnFFAO1zaWbh2ymXvgSVe/iV
-	qYoAkwiSA==
-X-Received: by 2002:a05:6000:2489:b0:4ee:48b6:c0b6 with SMTP id ffacd0b85a97d-4effe7bca8fmr24210463f8f.36.1798298645987;
-        Sat, 26 Dec 2026 07:24:05 -0800 (PST)
-Received: from chrisdown.name ([2600:1900:0:4a01::1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efef94c775sm36768725f8f.31.2026.12.26.07.24.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 07:24:05 -0800 (PST)
-Date: Sat, 26 Dec 2026 15:24:00 +0000
-From: Chris Down <chris@chrisdown.name>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Jiri Olsa <jolsa@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>, bpf@vger.kernel.org,
-	linux-mm@kvack.org, Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Federico Di Pierro <nierro92@gmail.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	"kees@kernel.org" <kees@kernel.org>, Jann Horn <jannh@google.com>,
-	adrian.ratiu@collabora.com
-Subject: Re: [PATCHv3 bpf-next 2/8] bpf: Add user memory kfuncs
-Message-ID: <ay_cEM8Cbzp4j1ZA@chrisdown.name>
-References: <20261105102343.311331-1-jolsa@kernel.org>
- <20261105102343.311331-3-jolsa@kernel.org>
- <af5933f4-4306-41d6-a5de-c78d1aedbf75@kernel.org>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798303415; x=1829839415;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=7SmcdwQHmTSd3HbxukBXS4tb77d4pHxSYg/Et2FgToE=;
+  b=Krua8ofbINid399oOdwJVyL/6j9/sYahQj4+gw7XaEJqMXqptOjB8v7r
+   U4zPkwqgA74O2YS9nmdaVlkrS+aD3wDhBxNrx96fFKwRC10vGGHuA5bEa
+   1vozIKp0D06RnS/fYkmhriaBlHTImIt8HsmbgDa66cbucYFDP87VKkPHM
+   WhIuPr2Gi44zWw1pDrFzm2dOK4HHGU56EuLBmeJGRP04vJqwyx8CbLfl7
+   ed92u4qJvPzMIrFtoCs215R2am01lOwJdaszGGTuKf9twF/pGUjaf4x7G
+   DI0FQZnaCzcNEev7NpLikM3ZzAp2+3uZSpT7KqDVaAH9zhwZchXX89uJW
+   Q==;
+X-CSE-ConnectionGUID: bukYsUqfSD+zs/4eAccCJQ==
+X-CSE-MsgGUID: zbH2n8eRTd+mZXW8+yW2Jg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12007"; a="7450721"
+X-IronPort-AV: E=Sophos;i="6.29,128,1794902400"; 
+   d="scan'208";a="7450721"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 26 Dec 2026 08:43:33 -0800
+X-CSE-ConnectionGUID: NgUNWc0GSyK/WAvddYMpwA==
+X-CSE-MsgGUID: hKForjElQfy4/6IophmH0A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,128,1794902400"; 
+   d="scan'208";a="19987522"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa002.jf.intel.com with ESMTP; 26 Dec 2026 08:43:26 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xhUrb-0000000030x-1lYK;
+	Sat, 26 Dec 2026 16:43:23 +0000
+Date: Sat, 26 Dec 2026 17:42:59 +0100
+From: kernel test robot <lkp@intel.com>
+To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>,
+	linux-pci@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, Sourabh Jain <sourabhjain@linux.ibm.com>,
+	Oliver O'Halloran <oohall@gmail.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	Bjorn Helgaas <helgaas@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Niklas Schnelle <schnelle@linux.ibm.com>,
+	Gerd Bayer <gbayer@linux.ibm.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Suraj Kandpal <suraj.kandpal@intel.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
+	Kevin Tian <kevin.tian@intel.com>, Simon Song <xinmengs@nvidia.com>,
+	Manish Honap <mhonap@nvidia.com>
+Subject: Re: [PATCH v3 9/9] PCI: KUnit: Test IOMMU-aware slot and bus resets
+Message-ID: <20261226173733.K9FjSZby-lkp@intel.com>
+References: <20261223074336.1022834-10-jiangtianfeng@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <af5933f4-4306-41d6-a5de-c78d1aedbf75@kernel.org>
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
-X-Rspamd-Server: rspam04
+In-Reply-To: <20261223074336.1022834-10-jiangtianfeng@linux.alibaba.com>
+X-Stat-Signature: 84pa1p7mpcno9wafporqtnwxyexdw8so
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: E663A20017
-X-Stat-Signature: dejgkyrid8snmqh7ckrbqgdxeg1xsxaf
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1798298647-122247
-X-HE-Meta: U2FsdGVkX19XSCkTSsZ0lxofHXw21TnwyYgXuZY64hxstnhDFE4GGm/zHzGf5crYpEAw7PmrtvOkBVxFY4j9fzKO+opAhalubvdXLXYOXSQMcp73+TLU0wNkYH/R1mio9pA4kWXUTiTbR9RS83rg76XmReUW2+Fjj0HBay8URySVz7DeTH8pWb8MyLUDDoqOsKnfLkvxLP5qnPUU+I05bodN8Nxg1bP01JnE9dwMz+pxdn/muthSd/2Z+ZdnBF7BnCoiA2pY1lqb5JZY+qXcodmS+kOG4Thy/wB3fovZBtX8Ep8S3yxYDmMk5KfLbK98L6uLcIqIy7GpknX+1V46pr3b52t1HfffWEDV6QJKsR7uoNZYri93r3CUoeP0KhzN8bCWqen6vo9Zr9L/pXx7m6J8yQQI0Ok1FjSjouFRqUfjrV/yc5JWJ80x/ogxeyp0YkARXbA41iRNU2QiVg50c3K2r5rer31kSYiJ4LoTn8FY3+CyQVDN45OP5GNjjGatdgGuqvJj5lY4uiarIVRnvfVxEpyrf0XzM3gxVhBiYuBjYhP8KF6wuDx8TMVxonN57WB5zKIrh2uQ5X7d+H+YXoT67yImulFut9V6QMuf1NLDL6949zCxSr6Iv6QF7RHMIAP6AQuS9jdknCEEXdGHHd2u5zdf9qzuMOOsVxZjDDmzMdgl0ECug81yW4uM+pK/U7jQOEzQ1NbJSu2PGXEn5yvqRnp6Xttv+jQJf6dJhQTJnR0GpS1iJhPv91y95B7f+AmkPrqHd1x7eyCnbgnxwFmlAbwU6tKkPzW7EUCqU2TFnxHmb4KsssMuyRq93YSy7oJhDsFEEF6SM1/uqelgVpTe77U+wszDK4jO5UqQKnsiXmAe9eYliFkZ4im/Uab5z/TwfNQPFeRhfStCw877j5bALoUzT82ntAIUiLBSJ4Kxgiv4x+1A8/SvvCOFGWJTjyxsrvil9ELq2KRoFfv
- 6qlOkon3
- oZry54TeBLvCodvtP6Qyv9JWIe7BYMCSPLCimjl+iraXwUfOZcm4dKQqQisc1q+T/bTGMesgQ+x28hrcLQPTPe9/pAgu59MDZ0/x/4+pt60BbnIQWiKXopK1VM+19RWcegOkKUY8hS8rIZLQzshrr7q3LhSqZV5tcMJuroPpwW8aj7vApvLm0ak4Y+Jx226HfpxFk9rQzzkvsWv3rAIu/jbcmKVlytYqhZxUruQk7Sh6rZZkp8/JZcQAouhNutiV+1YQd33HS4elhk2hQFU8ZnbjeLbub343TGtUd3+/pHlGuyfaYekFn2Ie5IQbPGec9JAXQ0Aa4eq6tFtt8uthYEtGQfYVlkf7S7KpvJ+rB3T5TWNjDcKrgtv8vXDA3Uyl15BfA9vKWw7LOrFK75PiT9vmH5CkN49SmM1kxOBtdWWJAHR5BIueALk4oweyv0IgNXTtD14Abye6aBx8fzT33CnGHi8isvYPVtamL2/PfUs5qQEIx9o4yaCHEPW36Z2Z7FJlv8PFTGlyqWRLtBFmK06sYv6E5XrAWu0XP1dDp1/Hby4y6bDns1YnH/1DB2WHwoR4kab8ic4XyhQzotPMZSu2lKOZAihUic+I3vN10LrB8Be74FK7mQjhq/bVgVeRS2kUUdqV0YNSxJ2qFEthTQO6uygY6bDwOdbd4CMPW7kC5REDYVCsixFMJnQ01Ltiz7/jGiCaUqeLJHwIYYRgoa6M/z3zEyXkNlqP04EsjCRwjqClh4FdMXFXSd85vOCvBWnFX5GeiF3cL/v7axjiCxuhL1S88Lw1By9/+K8kkNj5BmRlXiK1ORfU17efngyBmrREgrfLx7BuZgkbZN7isIV0pSAkEL+vlRn+k
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 1EE1940012
+X-HE-Tag: 1798303413-173202
+X-HE-Meta: U2FsdGVkX1+MzuXudcqDdDpPCCeWbOtSKM7DYbYp+XPMwyTKpyWZ7ofkQcIUSvhkAGw5+2lgIoMaHe/fC/dPPKvzZ/T1/1A0EVpVl9QmGksJuDQ61VqTBogfUyNKDndgbYXJvcWwaLhWWkHG/fwrdmufQQ/yOfQGDKtppovlykp6VGTbXXRWJFdJ6tdrTlJTJXI7K6xHwYmBQ7Gv0t54WHjTqO+r9gVyYLxz80L5aD3lgkxD1lG4hpIXtsxT0IYNS8es+GYq7wjkOqV7SUeeX2cPODvu3FUpBxFdExL3O0/0LifF7g3rtz4qB+H7SRCShVJ14++iSLmr0xcx2X7dYx+w300hcBZYsLIY/Lllm/tLjHdbjA0bI2T+su+5/UFuTzUY0Z6VnMp7LN4i2llLVBYLFY8pSaRJxV0RS0fMiC2kPZxGM/oz28Pb6IqXfCZsp7QryOvnm0YnAqsWMOhlFyRzAyXhzDJ/1+sPr2T/tkB87m8PNVisIU70JJUIRTjVq0u2RJR7JdleewcLZje8aFVRLGvuZWK8HQALslPGVt7HoMzXPQ+kyLoAY9BHsi8tBjvMxRsRzlqQa9U86VUFBIH35c/2pB/Zgr+KF6a5lmKRmdSD/I//9b9p/PXF/TIppQisOjbk/BoYq1xoL1bKj2kWC0JT/7v74YnpQ9wHZUlCXzl9670jBENQtsikkX9rzzYHcNHPgYBF7RgZz+p9MKIbYeY9boR5ktp4+0C+YSJBocCursyHO5z9WHFamvjDyJ572QujixzdJqPe2FRlgOs760XWbRH6d+eCixfEexGl4VNi1vVD1UOrlq6gvNfFn8vJMXRctvYe8F7tDvG0VF0pnKUUPPtdEQ6UPdPsxcDpnP/MpEW3RqYwJN3puFrMHrMOPEH5rz/6OiZShrGgobZyIvvIzkwH/6D03AjhYcTf30boBLaQouZINby+e9ksGQH63x46y7NHyMNP6g9
+ 5LeQXVTm
+ 8R1Dz41iXbYkPEIoeHVnFbdcTAzW8QXctEUH3Mwz3B8jKkIO9Iufi9vY0phZkhiF2rynKimvccfOQ/hSMCDeAd7dLkZ+VIgnvjxdbNnsc6Zupzz2LHX+NisQA2G/zLSPXoX3UU6DB0pvsmlYaLObk8WKw21YaNjPZ5BoZwb58zCjFUCaS1Yo3pqHvP8dwJWNsGFOZsW1msOGq0kzGIipAloVKofnFpB3jnNLG9h1BwxbO8/YGiYf+PDoeD3BqPpJYu5dbyW+zylPsFVvUUb+r9bXZWDjUKuxfFv761aUkFo7hdl7xTTUZkR3joz/G9oCO/PLu/zCcYXg4aCIoggTj2kRea+7A9Yh2zQMsTShNgqosUAcYiXH+tYwjidD2PPkWAP2eWXCEctkWvWiDi/JRMfc1gHzrYX1cUttS4VNJmEQ9eYbrzjx+At5BnrBO44628xq5DX4NZKC8lTLE/ralIlRZgbw8+74qPy0DJF2hCxUasm8rwh9uQFfxe0LtvjK8QzyA0fCMQvJNeeRLIJ6b0JsRbkgeeAVIg8ZmS95SBSoksS8Liu65WI6zWkn6gtcx3DrG0vMIDEfnYe1cp2H/DkHiUyPKTZBSW4y5uWLuvq+ttVX71YrG983nb/8g/Kttg3vjKkxHexRmxw8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -137,69 +135,176 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi David,
+Hi Jiangtian,
 
-Thanks for copying me in.
+kernel test robot noticed the following build errors:
 
-David Hildenbrand (Arm) writes:
->NAK to the usage here, please send a patch to remove FOLL_FORCE usage for 7.5.
+[auto build test ERROR on c912c0c963de8cfd561de2f7711a06eb3a623f6c]
 
-Yes, agreed. With this a program can overwrite the .text of the process it
-runs in even with proc_mem.force_override=never :-(
+url:    https://github.com/intel-lab-lkp/linux/commits/Jiangtian-Feng/IOMMU-Add-safe-group-handling-for-PCI-resets/20261223-154327
+base:   c912c0c963de8cfd561de2f7711a06eb3a623f6c
+patch link:    https://lore.kernel.org/r/20261223074336.1022834-10-jiangtianfeng%40linux.alibaba.com
+patch subject: [PATCH v3 9/9] PCI: KUnit: Test IOMMU-aware slot and bus resets
+config: parisc-randconfig-r2109-20261226 (https://download.01.org/0day-ci/archive/20261226/20261226173733.K9FjSZby-lkp@intel.com/config)
+compiler: hppa-linux-gcc (GCC) 8.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261226/20261226173733.K9FjSZby-lkp@intel.com/reproduce)
 
-For context, FOLL_FORCE is evil because it ignores the protections that
-userspace chose for its own memory. Or that is, things made read-only on
-purpose, like .text and RELRO, can change underneath the process (think
-Dirty COW and so on).
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261226173733.K9FjSZby-lkp@intel.com/
 
-More recently, just this merge window d0c30c99c3a9 ("selinux: require
-PROCESS__PTRACE for FOLL_FORCE introspection") closed a hole that was used
-in a remote Android exploit chain. As such a few of us have been on a bit
-of a bent to remove it as widely as possible.
+All errors (new ones prefixed by >>):
 
-Jiri, I'd provisionally suggest the following:
+   In file included from include/linux/cleanup.h:5,
+                    from include/linux/acpi.h:11,
+                    from drivers/pci/pci.c:11:
+   drivers/pci/pci_kunit_test.c: In function 'reset_test_reentrant_lock':
+>> drivers/pci/pci_kunit_test.c:415:70: error: 'LOCK_STATE_HELD' undeclared (first use in this function); did you mean 'CT_STATE_END'?
+     KUNIT_EXPECT_TRUE(test, lockdep_is_held(&pci_rescan_remove_lock) == LOCK_STATE_HELD);
+                                                                         ^~~~~~~~~~~~~~~
+   include/linux/compiler.h:57:52: note: in definition of macro '__trace_if_var'
+    #define __trace_if_var(cond) (__builtin_constant_p(cond) ? (cond) : __trace_if_value(cond))
+                                                       ^~~~
+   include/kunit/test.h:787:2: note: in expansion of macro 'if'
+     if (likely(!!(condition_) == !!expected_true_))          \
+     ^~
+   include/linux/compiler.h:44:22: note: in expansion of macro '__branch_check__'
+    #  define likely(x) (__branch_check__(x, 1, __builtin_constant_p(x)))
+                         ^~~~~~~~~~~~~~~~
+   include/kunit/test.h:787:6: note: in expansion of macro 'likely'
+     if (likely(!!(condition_) == !!expected_true_))          \
+         ^~~~~~
+   include/kunit/test.h:801:2: note: in expansion of macro 'KUNIT_UNARY_ASSERTION'
+     KUNIT_UNARY_ASSERTION(test,            \
+     ^~~~~~~~~~~~~~~~~~~~~
+   include/kunit/test.h:997:2: note: in expansion of macro 'KUNIT_TRUE_MSG_ASSERTION'
+     KUNIT_TRUE_MSG_ASSERTION(test,            \
+     ^~~~~~~~~~~~~~~~~~~~~~~~
+   include/kunit/test.h:994:2: note: in expansion of macro 'KUNIT_EXPECT_TRUE_MSG'
+     KUNIT_EXPECT_TRUE_MSG(test, condition, NULL)
+     ^~~~~~~~~~~~~~~~~~~~~
+   drivers/pci/pci_kunit_test.c:415:2: note: in expansion of macro 'KUNIT_EXPECT_TRUE'
+     KUNIT_EXPECT_TRUE(test, lockdep_is_held(&pci_rescan_remove_lock) == LOCK_STATE_HELD);
+     ^~~~~~~~~~~~~~~~~
+   drivers/pci/pci_kunit_test.c:415:70: note: each undeclared identifier is reported only once for each function it appears in
+     KUNIT_EXPECT_TRUE(test, lockdep_is_held(&pci_rescan_remove_lock) == LOCK_STATE_HELD);
+                                                                         ^~~~~~~~~~~~~~~
+   include/linux/compiler.h:57:52: note: in definition of macro '__trace_if_var'
+    #define __trace_if_var(cond) (__builtin_constant_p(cond) ? (cond) : __trace_if_value(cond))
+                                                       ^~~~
+   include/kunit/test.h:787:2: note: in expansion of macro 'if'
+     if (likely(!!(condition_) == !!expected_true_))          \
+     ^~
+   include/linux/compiler.h:44:22: note: in expansion of macro '__branch_check__'
+    #  define likely(x) (__branch_check__(x, 1, __builtin_constant_p(x)))
+                         ^~~~~~~~~~~~~~~~
+   include/kunit/test.h:787:6: note: in expansion of macro 'likely'
+     if (likely(!!(condition_) == !!expected_true_))          \
+         ^~~~~~
+   include/kunit/test.h:801:2: note: in expansion of macro 'KUNIT_UNARY_ASSERTION'
+     KUNIT_UNARY_ASSERTION(test,            \
+     ^~~~~~~~~~~~~~~~~~~~~
+   include/kunit/test.h:997:2: note: in expansion of macro 'KUNIT_TRUE_MSG_ASSERTION'
+     KUNIT_TRUE_MSG_ASSERTION(test,            \
+     ^~~~~~~~~~~~~~~~~~~~~~~~
+   include/kunit/test.h:994:2: note: in expansion of macro 'KUNIT_EXPECT_TRUE_MSG'
+     KUNIT_EXPECT_TRUE_MSG(test, condition, NULL)
+     ^~~~~~~~~~~~~~~~~~~~~
+   drivers/pci/pci_kunit_test.c:415:2: note: in expansion of macro 'KUNIT_EXPECT_TRUE'
+     KUNIT_EXPECT_TRUE(test, lockdep_is_held(&pci_rescan_remove_lock) == LOCK_STATE_HELD);
+     ^~~~~~~~~~~~~~~~~
+   drivers/pci/pci_kunit_test.c: In function 'reset_test_public_slot_prepare_failure':
+   drivers/pci/pci_kunit_test.c:443:60: error: 'LOCK_STATE_HELD' undeclared (first use in this function); did you mean 'CT_STATE_END'?
+     KUNIT_EXPECT_FALSE(test, lockdep_is_held(&pci_bus_sem) == LOCK_STATE_HELD);
+                                                               ^~~~~~~~~~~~~~~
+   include/linux/compiler.h:57:52: note: in definition of macro '__trace_if_var'
+    #define __trace_if_var(cond) (__builtin_constant_p(cond) ? (cond) : __trace_if_value(cond))
+                                                       ^~~~
+   include/kunit/test.h:787:2: note: in expansion of macro 'if'
+     if (likely(!!(condition_) == !!expected_true_))          \
+     ^~
+   include/linux/compiler.h:44:22: note: in expansion of macro '__branch_check__'
+    #  define likely(x) (__branch_check__(x, 1, __builtin_constant_p(x)))
+                         ^~~~~~~~~~~~~~~~
+   include/kunit/test.h:787:6: note: in expansion of macro 'likely'
+     if (likely(!!(condition_) == !!expected_true_))          \
+         ^~~~~~
+   include/kunit/test.h:809:2: note: in expansion of macro 'KUNIT_UNARY_ASSERTION'
+     KUNIT_UNARY_ASSERTION(test,            \
+     ^~~~~~~~~~~~~~~~~~~~~
+   include/kunit/test.h:1016:2: note: in expansion of macro 'KUNIT_FALSE_MSG_ASSERTION'
+     KUNIT_FALSE_MSG_ASSERTION(test,            \
+     ^~~~~~~~~~~~~~~~~~~~~~~~~
+   include/kunit/test.h:1013:2: note: in expansion of macro 'KUNIT_EXPECT_FALSE_MSG'
+     KUNIT_EXPECT_FALSE_MSG(test, condition, NULL)
+     ^~~~~~~~~~~~~~~~~~~~~~
+   drivers/pci/pci_kunit_test.c:443:2: note: in expansion of macro 'KUNIT_EXPECT_FALSE'
+     KUNIT_EXPECT_FALSE(test, lockdep_is_held(&pci_bus_sem) == LOCK_STATE_HELD);
+     ^~~~~~~~~~~~~~~~~~
+   drivers/pci/pci_kunit_test.c: In function 'reset_test_public_bus_entry':
+   drivers/pci/pci_kunit_test.c:497:60: error: 'LOCK_STATE_HELD' undeclared (first use in this function); did you mean 'CT_STATE_END'?
+     KUNIT_EXPECT_FALSE(test, lockdep_is_held(&pci_bus_sem) == LOCK_STATE_HELD);
+                                                               ^~~~~~~~~~~~~~~
+   include/linux/compiler.h:57:52: note: in definition of macro '__trace_if_var'
+    #define __trace_if_var(cond) (__builtin_constant_p(cond) ? (cond) : __trace_if_value(cond))
+                                                       ^~~~
+   include/kunit/test.h:787:2: note: in expansion of macro 'if'
+     if (likely(!!(condition_) == !!expected_true_))          \
+     ^~
+   include/linux/compiler.h:44:22: note: in expansion of macro '__branch_check__'
+    #  define likely(x) (__branch_check__(x, 1, __builtin_constant_p(x)))
+                         ^~~~~~~~~~~~~~~~
+   include/kunit/test.h:787:6: note: in expansion of macro 'likely'
+     if (likely(!!(condition_) == !!expected_true_))          \
+         ^~~~~~
+   include/kunit/test.h:809:2: note: in expansion of macro 'KUNIT_UNARY_ASSERTION'
+     KUNIT_UNARY_ASSERTION(test,            \
+     ^~~~~~~~~~~~~~~~~~~~~
 
-- Make bpf_copy_to_user() a plain copy_to_user() after a bpf_user_mm_ok()
-  check. If we only drop FOLL_FORCE then it's still a remote access, which
-  ignores pkeys.
-- Reject PROT_EXEC in bpf_user_anon_mmap() for now. Programs will not be
-  able to fill an r-x mapping any more, so otherwise people will just ask
-  for rwx.
 
-For replacing functions, I think we need to have the code ready before it's
-mapped. For example, userspace could put it in a sealed memfd, and
-something like the bpf_user_mmap(struct file *, ...) that Andrii mentioned
-on v1 could map it rx. How the program should get hold of the file needs a
-bit of thought, but.
+vim +415 drivers/pci/pci_kunit_test.c
 
->Chris has a patch to remove the latter pending. I don't quite care about MIPS.
+   390	
+   391	static void reset_test_reentrant_lock(struct kunit *test)
+   392	{
+   393		static const u16 expected[] = {
+   394			RESET_EVENT('S', 0), RESET_EVENT('S', 2),
+   395			RESET_EVENT('S', 4), RESET_EVENT('S', 5),
+   396			RESET_EVENT('S', 3),
+   397			RESET_EVENT('P', 0), RESET_EVENT('P', 2),
+   398			RESET_EVENT('P', 4), RESET_EVENT('P', 5),
+   399			RESET_EVENT('P', 3), RESET_EVENT('H', 0),
+   400			RESET_EVENT('I', 0), RESET_EVENT('R', 0),
+   401			RESET_EVENT('I', 2), RESET_EVENT('R', 2),
+   402			RESET_EVENT('I', 4), RESET_EVENT('R', 4),
+   403			RESET_EVENT('I', 5), RESET_EVENT('R', 5),
+   404			RESET_EVENT('I', 3), RESET_EVENT('R', 3),
+   405			RESET_EVENT('C', 0), RESET_EVENT('C', 2),
+   406			RESET_EVENT('C', 4), RESET_EVENT('C', 5),
+   407			RESET_EVENT('C', 3),
+   408		};
+   409		struct reset_test_fixture *fx = test->priv;
+   410		int rc;
+   411	
+   412		reset_test_activate_stubs(test);
+   413		fx->recovery_remaining = 5;
+   414		pci_lock_rescan_remove();
+ > 415		KUNIT_EXPECT_TRUE(test, lockdep_is_held(&pci_rescan_remove_lock) == LOCK_STATE_HELD);
+   416		rc = pci_reset_bus(&fx->dev[0]);
+   417		KUNIT_EXPECT_EQ(test, rc, 0);
+   418		KUNIT_EXPECT_EQ(test, fx->hotplug_probes, 2);
+   419		KUNIT_EXPECT_EQ(test, fx->physical_resets, 1);
+   420		KUNIT_EXPECT_EQ(test, fx->recovery_remaining, 0);
+   421		KUNIT_EXPECT_EQ(test, fx->callback_failures, 0);
+   422		KUNIT_EXPECT_TRUE(test, lockdep_is_held(&pci_rescan_remove_lock) == LOCK_STATE_HELD);
+   423		reset_test_expect_events(test, expected, ARRAY_SIZE(expected));
+   424		pci_unlock_rescan_remove();
+   425		reset_test_deactivate_stubs(test);
+   426	}
+   427	
 
-Tetsuo has now sent the tomoyo one out for 7.5 [1]. MIPS could write to its
-own page behind an _install_special_mapping(), like uprobes does for its
-XOL area (and Andy kindly suggested that back in 2018 [2]). Then all that's
-left outside mm is ptrace, uprobes and /proc/pid/mem, and presumably then
-the FOLL_PTRACE rename can go ahead.
-
-Longer term, I also liked your idea from that patch of separate flags for
-the access_vm interface. That is, we could move the flag to mm/internal.h
-and give the remaining users their own helpers so any new one has to come
-through mm.
-
->Unfortunately Vlasta just flagged this patch to me. Next time when you mess with
->GUP stuff, CC the GUP maintainer directly please. I don't have time to scan
->linux-mm nowadays.
-
-I think probably a good idea to add this for now for mm in MAINTAINERS:
-
-    K:	\bFOLL_FORCE\b
-
-Let me send that now.
-
-Merry Christmas all!
-
-Chris
-
-[0]: https://lore.kernel.org/r/CAEf4BzaAbWxWfjn4u8vieaWzhjE+Af+KV8sLFH9kfgGT5PtAGw@mail.gmail.com
-[1]: https://lore.kernel.org/r/52f17d5d-7422-4597-9653-497370255294@I-love.SAKURA.ne.jp
-[2]: https://lore.kernel.org/r/CALCETrWaWTupSp6V=XXhvExtFdS6ewx_0A7hiGfStqpeuqZn8g@mail.gmail.com
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
