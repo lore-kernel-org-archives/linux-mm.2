@@ -1,96 +1,144 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 82BB2606A31A
-	for <linux-mm@archiver.kernel.org>; Sun, 27 Dec 2026 11:27:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2D8EA606A323
+	for <linux-mm@archiver.kernel.org>; Sun, 27 Dec 2026 11:30:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okbFtYfW
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rcabOTjK
 Received: by kanga.kvack.org (Postfix)
-	id 6B21A6B05B8; Sun, 27 Dec 2026 06:27:47 -0500 (EST)
+	id 4201D6B05D8; Sun, 27 Dec 2026 06:30:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 63B5C6B05D6; Sun, 27 Dec 2026 06:27:47 -0500 (EST)
+	id 3D0896B05D9; Sun, 27 Dec 2026 06:30:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 503916B05D7; Sun, 27 Dec 2026 06:27:47 -0500 (EST)
+	id 299A36B05DA; Sun, 27 Dec 2026 06:30:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D9FE66B05B8
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 06:27:46 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 4F000140381
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 11:27:46 +0000 (UTC)
-X-FDA: 85589538132.26.555B5D8
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 9490080003
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 11:27:44 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=okbFtYfW;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798370864;
-	b=xszB/fppFaTKmQJr3TgRFECrnmZFEnfAyt70pVwA0N5GEPr09G/j4NvpnWsgQaWoMjoidE
-	/gOc+VJmIrO/nJAVci87y2eDtYNUCECJQTpyvFjFhN4hV88C/fm2bkyZ+2QLy7CnhgpggT
-	j6Z/lMMpU+epCFivsgfBewhfvMta72U=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798370864;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	by kanga.kvack.org (Postfix) with ESMTP id 028226B05D8
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 06:30:21 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 4B33EA7F9B
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 11:30:21 +0000 (UTC)
+X-FDA: 85589544642.18.B2DA0D3
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 49F3A1A000E
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 11:30:19 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=rcabOTjK;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf19.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.128.173 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1798371019;
+	b=PfreFNtOwkHCduikrGb0XTbHrjazcZhVqM8XSjWq9c4ApPYnFHVNPhnw+9cQlBgc5GM3h+
+	9o8atEdxuEv5fG8I6/TyeXqnxkQrv8ojM0PXzIXnYxiccYMU/Vd3a9j5zwj4AtR3U4q7CH
+	GMcgN7AYu3qmWI9VCkngK2CMTF8KN0E=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1798371019;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=gAP42T45oflhq6Adwf3sNFHC777ZKRecMTA4sGjdlLk=;
-	b=q3765BLRL5dG03YtcjPpZd12MDKpoibt8h54neRDo5pJKbEJtDW4doj2b6iHd1nq8K/AuG
-	a22Ls+X/TY82VV9ePRAd3ZrD0HbHkebsyqx+odebAYhWeJith8O2qtKqu4W6FsEfgTwmUr
-	GZjY/VzmveT4mgk/LM3ZPEzMqFiqsDM=
-ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=okbFtYfW;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7DBCE4110F;
-	Sun, 27 Dec 2026 11:27:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D40DF1F000D9;
-	Sun, 27 Dec 2026 11:27:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798370863;
-	bh=gAP42T45oflhq6Adwf3sNFHC777ZKRecMTA4sGjdlLk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=okbFtYfWHXPYvIeGqN+kFP+iWGj9oGq4FhItqi09hnqmyrhdGm5sYnBcR9IYOHLfw
-	 dTj8YbFaqmb2XuL1s6kaxUsBAEV4iwAR8ot6VYuSujY6+xDNmMIW7XXmolaVJYie86
-	 5T8boXKgIflQp5szAegeRDXJ7FyQTM6Zl6pYscD8vuOl7gORwd8A1d/HQTVT6cSByt
-	 y5+05y6h9nZocdUv79tX5yprfmeOiGQggA9VcqM/rH57zfoXyGXzJJz5wDTerkT0fL
-	 8jDcAnBlZpYG9odxgjgZ5BomabyV3BvRojW60vRLy25FSyeDngSgFFkWaNSnj1Ch9/
-	 f2ANZdQmsCBwQ==
-Message-ID: <sashiko-outbox-289551@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm/mglru: update vma->vm_mm's memcg Bloom filter in
- lru_gen_look_around
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vernon Yang" <vernon2gm@gmail.com>, "Barry Song" <baohua@kernel.org>
-Cc: akpm@linux-foundation.org, kasong@tencent.com, hannes@cmpxchg.org, mhocko@kernel.org, qi.zheng@linux.dev, shakeel.butt@linux.dev, axelrasmussen@google.com, baoquan.he@linux.dev, yuzhao@google.com, heftig@archlinux.org, steven@liquorix.net, suleiman@google.com, oleksandr@natalenko.name, linux-mm@kvack.org, "Vernon
- Yang" <yanglincheng@kylinos.cn>
-In-Reply-To: <46ee7152-38b1-450d-a727-d248d3c71135@gmail.com>
-References: <20261224063133.2723749-1-vernon2gm@gmail.com>
- <sashiko-outbox-287951@kernel.org>
- <CAGsJ_4zuzOLzhm4tW8NVOAWX5A8i9+54PfVtWZKuTFSS-mRUmg@mail.gmail.com>
- <46ee7152-38b1-450d-a727-d248d3c71135@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	bh=ZvK+wOBlvII6euFKbBo4PehY3u2F2FMWwbomWshNRWI=;
+	b=bbOSWWkOF5Gi2j4kPjbhDQ4KazQA4i8pcQW8F5qX42RvPacX9eFjFL5ag2/V7wkVx2tVb+
+	PxO7tD6Qjd+ANbcPkOhWyUbZTo+axSW5SSj5t0hMBxIAqlGyA4VK6zg1tjBaAJSDnXCvPt
+	bwPw8+djg7lzgGNGbyj5qFNmDAy9cos=
+ARC-Authentication-Results: i=2;
+	imf19.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=rcabOTjK;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf19.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.128.173 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b8f7e93005so37312947b3.1
+        for <linux-mm@kvack.org>; Sun, 27 Dec 2026 03:30:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798371018; cv=none;
+        d=google.com; s=arc-20260327;
+        b=J+RLhjbSMUXkgBGPG6PE3Xmz/rjXxK33MLGG2Gg4DCu6Byg7LPge7PQT5R7FlWaNcR
+         O98QLlOtrgQK3pNO3lM0zE5ga8nOGs2v1SmQDHGXlGR6QFBwJT4sescEqZ0KTP8ClfrG
+         xntmmWNfKRG/BbzhRvoJHyj+Oz9L4dhwpegpxH1dw/p6NCpbvJJZz8jNylbEwZdg/Xde
+         mX16AX5siwMYMsF7bOHWt/1vsN/XpoWdfPsfs3KZP4wFSHOcdWeuKOGWXoi7Sv+B4cRt
+         hgd0Siu6LOcxzVSEzxSu1RueVTVvKeCTfVJZfRwyRUr/izn/iUw0A1ACtlwor/WH8RtG
+         st0Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ZvK+wOBlvII6euFKbBo4PehY3u2F2FMWwbomWshNRWI=;
+        fh=2IpeQ4lfWykUp2Tbqv4Zloe9CfDB8OyEl1f1/H/H+UA=;
+        b=GhxYempbvOkAXj1l202WY+I5oPPxo7ix4oaIyfUJleqLOs1jmKeAza3QRo7Cyuu1sF
+         dVy4o2QvMyrRe5WY8dWy7cCKoNWAR+v/0QoWI9NN8L9ETrEDz2MtCjmKWW9BKXHaRLFv
+         fQjI6cXs5pYgo7giBU+PVD9MAEtTllYHAxQ7GyvkRD57OBzsz6Ke8bKoWE6klyE2Bpeh
+         RrhJJF7KwKdF/e/FqnK3kArScUOgCwEl6km4d6B0CJgqECp5oBkMEEQCWxehObsUI4Av
+         z6K5+WzA/wCQKbe2780d+hKe6VXin1GNFgNumqHwX0xj6VCkvoexBh7CusJSmolIky8r
+         y+xA==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798371018; x=1798975818; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZvK+wOBlvII6euFKbBo4PehY3u2F2FMWwbomWshNRWI=;
+        b=rcabOTjKofz1Y/BtKTN8epT3MExHw5Wp0EzYC/+HpAog9qHb9IF8vP1cdrKo+eHu+w
+         ajWZUeeMPYUnhvKC3sWHpf6nmg89SnSy0VuYa3P1Yd0b5SFGpYz+O4HpQnGZirBNlQmf
+         aDs01HTpPbAmrA0A9q6iXfOaz149gcDyGrSLHGFcBKX2cQPu1fCxvY920e2npZmdjme9
+         BfWPEa2Z7myqkTM7wU16+iypnftiPzM+TVcrXr6H2gp9KUQCCdRcHkKuDk94lsYIDcxf
+         ZkEVHMTrZGjgYLrh8QYljUiQrnwxa+HKXql36UqTauFrLFR7BfeM+zpfIvB4Rt/9zUP8
+         b67Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798371018; x=1798975818;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZvK+wOBlvII6euFKbBo4PehY3u2F2FMWwbomWshNRWI=;
+        b=xCApssrPoc83XAk2ZZw7sxPUk0H7L+tDxnJ0WDmtOyEMRtg1Eluy3mama8NHTPXCIf
+         pLrMyHDf/A00DnfR1zKSYaxuZDCZX/y1214BPDaRyW9oEpdPWD0kKO3rYmaEXmeu2aTh
+         2kwDmvzpxFz2ANeKQNN0n/L0TtFCLo/N/OGuKY42qnPck53eN8xs1m771hsIhDGmCT0m
+         dGfZSOCnFRNFlcBLA4LTZ7LCnfsfaz8hEFRnYG0mrHRgY98sIXLklavVQUMUtwREOXP1
+         3klR/u3EViCppyKLlbQkfbk6OOBEMQzz7/74liOTYE1+zrVWWe3pEbKYg4ZocJqAD3LE
+         tEEA==
+X-Forwarded-Encrypted: i=1; AL+hErG+kaC0FHDGhXyl+0O/kfgxlhsYKRnjDG03geEtoVtr7pExX3mTAx2/GHWv51BiKbC8FGfOJCY84w==@kvack.org
+X-Gm-Message-State: AB4q+uGpUV6qNe+62IultV8znez+xncyASwTjtkCToJ2iKRITe8JSSsT
+	tpAHHVBKAu7fMQyZcwNnEnWQiX/f/7BiLssmw0Hug9Xsou2i4G/dSuBNVZCsYnKqhlG/1TutVMB
+	Vc2r0hhWL6K48omnRyHsjkylEUgI30b4=
+X-Gm-Gg: AZFdTZfUaHWU4T09JW8EfG4MXsqSzyDquIKaFvJW9i0XUaAbIAMrC/Cma1zPwnba709
+	6fN5bgmquAhAnDMnpZFHflMpTs8KOxae1HwkacuG2jeSqwRAxm0vJWFrK7bESa5HGXeitzkh53z
+	1x/NuZGZ9wgLnSeJT7jWeUI7TD08ykUUal6yVVxnVbvrqis9mu+MQcwAaVD3ItMjFdxVwGnT0nP
+	jwS02XGmSD+B4j5SdzNFmbwM0D2kWRjidJ1ADhOARddfMaaCghG5dXmHgomhkMKf/u9XaLLo3sU
+	LK0GzgFhItbRl5/nJdBRl+SW9vz/bBh1okbEa8GLibl2Ovc6++Z23PHbtCNRlAZf+/AM2JAqVN0
+	ZdJChdKmK8WfCqDEV7zEYixPyx0hLgEX515wNdcVtTOSjWzkpQYZf5eHjdg==
+X-Received: by 2002:a05:690c:a1d8:b0:8b7:d7e3:b1ff with SMTP id
+ 00721157ae682-8b91937f116mr33186037b3.68.1798371018208; Sun, 27 Dec 2026
+ 03:30:18 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 11:27:41 +0000
-X-Stat-Signature: zo6k95s4unguq5jnx8drz5nqiedaccz6
+References: <20261227112225.32140-1-kanchanapsridhar2026@gmail.com>
+In-Reply-To: <20261227112225.32140-1-kanchanapsridhar2026@gmail.com>
+From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Date: Sun, 27 Dec 2026 03:30:05 -0800
+X-Gm-Features: Aa3M54qIR2oAUwtZWxpGELzE7Zk6IqN4WslkGuQtiRX5cMkurNNghqqGohDpLqE
+Message-ID: <CACpmpod_hMFFi5inZ+d3XLuGPM2ErwXVXedyiBqUYw0NUOAGPQ@mail.gmail.com>
+Subject: Re: [PATCH v9 00/10] Batched zswap_store() framework with compression batching
+To: hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, 
+	chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, 
+	herbert@gondor.apana.org.au, davem@davemloft.net, 
+	linux-crypto@vger.kernel.org, kanchanapsridhar2026@gmail.com, 
+	linux-kernel@vger.kernel.org
+Cc: rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org, 
+	baohua@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9490080003
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798370864-41317
-X-HE-Meta: U2FsdGVkX1+8P7qHuoZx5L85rN2qG2SxxoBW6NXmMCBjKw8M6VWGr5R3rpt2FxN8RK2flHEqQIwPa4BV6rIgq8Va5/hdNed2WVg56SYDWMrsDOnu+FtVjTZA7o2307ybDTDoAvXgpQn60HUIWwKhBy3SGAZCZknndnM11rZe4jVaZd6TeptSyo62Jcr3MZr3KkGUmiLsikcD3jd3L4WVkpN+TSZSynmD/FB3qfiBvV7zbVDtOpnKRUJJ614WrGsWAgR4nJjHc0i+9JCIN+65laAmM9zQh1I4khWXEa+ciezNOZGRTiJRmZWYUpMFnPhECk74LD9aFlBkMRmuivFFEJS47dRShu6QHCXqia4rfkIuCBspkggJi1MMx0RXsNrYgXK8IWAkoVR9mQe2R1MWIkdg+ndsmDgvwoFc6aT9cPc2WjRrQzdnG6R7QH3mO/7N6KBhDMui74PNVQ4FXCEFiiaVmYls9wNi6cZxGViIU9SFTzMGoNzosE1nVMgA5m+9RqWKrtQbrMfZU/GPFY5HuxrBKR9vWQhj/f1zD8Oo1tjivLUqeO/D3kubBEW7o6AuUnAh0AkNvtFW+HJLM5NwmIS5spx8QUI4sxjJ0azlU4i/HJbXnmIooG4ZIlHxeZ5KCBN1zwmzmqm+NfiMyxF0YV8TFWCUPbNQ9KrOgr6yZ2E5n3+rWy5lBXsWG3KMg9pNHo3hEhcL6faKI8CaASvgPvDa+BHszUvQbICwFXH45nKBXO3A1htlDFuv+LKDfBj1/cWsUt8un3YHo+mYwwQ82VEbx45tJmktyXYmHe8Mj6MSDmBr3QCBNjC1yS57oLKk+3jWcYdiSzFsHUFbLN4lu+rCm8Mdi8gXgLR+DXyen9i4a2FPJOQ9BTzjuPgxd31YQeLr1rmZbgj64OTfhQ/cvSyuPeLNZB6BzonqlYJLWMwu94DiJ2mNGJuUREuuU7JHhPmqmwY7N4go+p0pnSr
- ROuX0pE6
- ylD0TtgP0fRQd6sKALZxSZBVDAVwM8/RzYeeCZfRzYYbo/KLz+CgcR4HkMyFKeh8pIzSqOw7lxqMFAzKCKorgYy5g1wetyM+Idy0aeeMWuR5J87j4phjlY4TSWCrMbmANQxBbTer8HI7EbUfcNaJz5dF1oGlyjS0XXGMc4phajIAR54/OaLwR/A+0rTv3+26fpqL4ASonD+JEIQ57nA9P/4biZmD0vjWJYR0gq46sYuJlS/IeYRYDFKBZLveFwo03GJwcrP5oLWHYa7sBgtudqWlg9VLC5LYQpv9rDHOr+0DLM5xALewO1AxJ5OfKhx5q21yFsaa+YqrXDVVsvgYdcqEWpvIpgbUmf+GlGKNAoGkiRBX2XFHuB7vHkXSxKHPCePUnoP4iI1QAfPGZ25o5h33F6/B3vFFpSnyskeMjD6bAxCuAr6n9exTA3fpeYZxcf6VfAcks2CwWK9vhTDqNLK7SapHCasR+FGSZ2F60zgfjfnlmTL9IyEQDoXpkD2EoO0cxveosLrmGtLk6sOhfDKE3M43kozLx/u9oemv4BEdwBotWhjql2rjsJUJAiHFBWYduyObD9N0n8kppj6um4BVh2uft1mYJuB0uyTaXxLifyoqDLOC+swzzgB62/50jt7CcTKOfDaQE4J5Rtuds0QX5H/Xfk5lWy3gZxl135v+xIqiKPbU+TaWPn6CVDlkDsBc0ypCYmwVN/wrDQSCEU/4KsV8i0rHNROULp9whTCgoSm4AMkjhhLYPSvTa1i+Cn0qSydl7own7l80YpREBd/a6rZi6jvdHkyzy8rvOyUDyg/ubLTnksY9wyNUZ4yEXxegr
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Stat-Signature: ox1rci1ei86ooyhbunj5z6ixdxx8xnd7
+X-Rspamd-Queue-Id: 49F3A1A000E
+X-HE-Tag: 1798371019-808339
+X-HE-Meta: U2FsdGVkX1/BmgT22agCKD7FNVl5K0mwG1NLY1x4oJhnop6WGddpnmGd1QcXriAH1EmMUpYTUDb2WoU3gt+g2k4Sr+4s8e5EFvvbEONWJwk2otpCwTQBDtfArXd+EPeje4D4HmRJytahcHuE6hoWwrDOINTnfUBvcWRpfGewPk4mKNDbQ+dUEEctX6iF9wk9nLioOuzdMHkfnG/IpWwBns5YcGuiSnbC3EzXa5KL093aENWsdt0YaBbKQhzTyp4idmegdLudWKT7TqOWtvoKe3x0HD2tiC6de4yU431c+3btLczizqnGZcxIPWwnq3NLSfOuJbnxSZ/rixkYlMWmJUiOTigGmQBe8qrc4Hjcw6tDQo4ZxWIn6lOERSfSP2Z2ke03bPv78AN19l5gjwE3hng9yO5aQyCv51I2UGSGcfnD+6Xa+CRZlTqgCNFC5zyzVycT4QPKiuxp1b3kjHvc147GKUbBvwY2346peasDcq4i54OyHEWu1RmA/Bqo5mtd4eR+KNW+xgWLNKrbksopSSrew06afSuC/6XGy/fbIH70qVoTOyb0MC9XTHO6QaPE9c6wGkApXaTlS2RSiOYY+hL8a5+E04wpTEdq19h5HF2/MJhC+n75acWBo54BadVZXRbPD0XeoQE0GVMWakGnNawrHCJ4Y/+5ZNhekxQukhXaxBDev7E/IzAOZ4b4eKYQCWpLK8pTCYG9tVz7C3Jiv+sg3ers90WDUUcf55YDlrcsYqHtZRD+CJqQttJr37B4DXRmk6KrJAHtO66y3XNiT7+C4p7Bj+oT9qfIMOJ5Gzrjap/V3vnTU0o2Znl0ayG2SvS8wlEfeBbO7D2qv71X9CQTbcusi7BmidRd+Ny+J74tiHvivKduPyy5rjL/Rq9zX//HKuoQELGJM1wNCHieRHezzVTNt99UTOealOPgHhudVOQDNlOcX57SKV6W3aP/HPj9WirmNV2UvNdd2Vd
+ 4Rf4t2/r
+ d7cXpHO/bpQYWuXbgIfS53OFSYQ5kjx2E1KSTaLkXyiiGvi4D3zE4BSX8aDLjH/snnbfgNzEpI1ylx+/i+N9byJ2jW4ai6/9I5qManY7QoIfjvS0akmtY9TTmoqyjPJu2gSWkcZkpQ0F0PgRCfOX1EEvabxIzmDh0H3pHoX/bfQcEbK611ejK3/RlTgvT28f2a8av+T3wRqHGyx6z6bTwCXAgQEfjJeDcfx34KDJtGC1G8sLHhzZo+qCMze4AtN0C7SmzX+L0p+d+M5O3/jg3sNDgYNpBoFwSYcQmqqFdQJuDFDI2VVRx5FBPJITDgyHsO6U9gui93RSPjYecRS6IROQhbOkTpQMw3IWWSDgMr75h/WPA97D1+c2rjXmzl5D17IKh82ilNOTQt4SaXWZF5tCN1lBiNn1hMTwTv9qO2TKRQBP9XYAJHVoSXDho5GkQSaq9ykN5czoTycLYkp2Sfn38qkl5lkwT80PJRMLc7Lwy+sDeBdv7vIdiy2HZGUpWcnlzdoPyKZBH4+0RvvrYoC8bP4bJk/3j5anmlHCklCwCnNqHEc4++K+/6DzTZSEVPCogIcsvLItI/ZXofe6249qsC1bvcNyHO9wx+cOwF8uAU+trGchcCM2IBkciUfF3mbkodNeXaDRR/N2QsyplJd4uhUh2g5R432YBJN5qRmHlBX62gRAEmx9PJQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,114 +147,56 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] mm/mglru: NULL deref in mem_cgroup_is_descendant() under
-  cgroup_disable=3Dmemory
-- [High] mm/mglru: missing Signed-off-by trailer in commit message
-- [Medium] mm/mglru: mm_match_cgroup() lets child VMAs pollute ancestor
-  Bloom filters
-- [Low] mm/mglru: check suitable_to_scan() before mm_match_cgroup()
-  under pvmw->ptl
-- [Low] mm/mglru: commit subject contradicts diff and body is an
-  unedited email reply
-- [Low] mm/mglru: missing Fixes trailer for commit bd74fdaea146
---
-
-commit 74c0e93ae95ae27e1a47df7c5071e7602f9ca4f6
-Author: Vernon Yang <vernon2gm@gmail.com>
-
-> mm/mglru: update vma->vm_mm's memcg Bloom filter in lru_gen_look_around
+On Sun, Dec 27, 2026 at 3:22=E2=80=AFAM Kanchana P. Sridhar
+<kanchanapsridhar2026@gmail.com> wrote:
 >
-> On Fri, Dec 25, 2026 at 07:00:30PM +0800, Barry Song wrote:
+> v9: Batched zswap_store() framework with compression batching
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+[...]
 
-[ ... ]
+Hi Herbert,
 
-> If we also want to fix the pre-existing pollution the folio's memcg (on
-> a cross-memcg VMA such as a shared file mapping) in v6.1~v7.5, we can
-> simply send the following fix, so that it will also be easy to backport
-> this fix patch to v6.1~v7.5, and then just remove it in the cross-memcg
-> aging series. Do we want this?
+I just posted v9 that should address most of Sashiko's comments on the
+crypto_acomp patches. Can you please add Reviewed-by/Acked-by, based
+on your code review of v9. Thanks!
 
-[Severity: High]
-The commit message is missing a Signed-off-by trailer, which is required
-for kernel patches.
+Hi Nhat, Johannes, Yosry,
 
-[Severity: Low]
-Does the commit subject match what the patch actually does?
+I was able to further improve batch compression latency in v9. Can you
+please add Reviewed-by/Acked-by, based on your code review of v9.
+Thanks!
 
-The subject says it updates vma->vm_mm's memcg Bloom filter, but the diff
-still updates mm_state for the folio's memcg and only skips the update on
-a mismatch.  The commit body is also an unedited mailing list reply ending
-with an RFC question rather than a standalone description of the fix.
+Best regards,
+Kanchana
 
-[Severity: Low]
-This fixes a bug intended for stable backports.  Should this include:
-
-  Fixes: bd74fdaea146 ("mm: multi-gen LRU: support page table walks")
-
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index 1d4c8219814ce..e3283b4cc9acb 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-> @@ -4849,9 +4849,11 @@ bool lru_gen_look_around(struct page_vma_mapped_wa=
-lk *pvmw, unsigned int nr)
->  	lazy_mmu_mode_disable();
-> =20
->  	/* feedback from rmap walkers to page table walkers */
-> -	if (mm_state && suitable_to_scan(i, young))
-> +	if (mm_state && mm_match_cgroup(vma->vm_mm, memcg) &&
-> +	    suitable_to_scan(i, young)) {
->  		update_bloom_filter(mm_state, READ_ONCE(lruvec->lrugen.max_seq),
->  				    pvmw->pmd);
-> +	}
-> =20
->  	mem_cgroup_put(memcg);
-
-[Severity: High]
-Can mm_match_cgroup(vma->vm_mm, memcg) cause a NULL pointer dereference
-when booted with cgroup_disable=3Dmemory?
-
-With CONFIG_MEMCG=3Dy and cgroup_disable=3Dmemory, get_mem_cgroup_from_foli=
-o()
-returns NULL, while mem_cgroup_lruvec() still returns &pgdat->__lruvec and
-mm_state is non-NULL.
-
-Because cgroup_init() still installs root_mem_cgroup on init_css_set,
-mm_match_cgroup() calls mem_cgroup_is_descendant(root_mem_cgroup, NULL),
-which dereferences root->css.cgroup and crashes under pvmw->ptl.
-
-When memcg is NULL, MGLRU uses the single global mm_state, so Bloom filter
-updates should proceed without calling mm_match_cgroup().
-
-[Severity: Medium]
-Does mm_match_cgroup() still allow descendant cgroups to pollute ancestor
-and root Bloom filters?
-
-mm_match_cgroup() checks mem_cgroup_is_descendant(), which returns true
-for any descendant of memcg.  MGLRU's mm_list and Bloom filters are
-strictly per-memcg, since lru_gen_add_mm() and iterate_mm_list() only
-associate each mm with its exact owning memcg.
-
-For shared files charged to root_mem_cgroup or a parent memcg and mapped
-by child cgroups, child PMDs still pollute the ancestor's Bloom filter,
-inflating false positives in walk_pmd_range() and causing wasted
-walk_pte_range() scans.
-
-Comparing READ_ONCE(vma->vm_mm->lru_gen.memcg) =3D=3D memcg under CONFIG_ME=
-MCG
-matches mm_list membership directly and also avoids the NULL dereference
-above.
-
-[Severity: Low]
-Should suitable_to_scan(i, young) be checked before the memcg match?
-
-lru_gen_look_around() runs under pvmw->ptl.  suitable_to_scan() is pure
-register arithmetic, whereas mm_match_cgroup() enters RCU and chases
-pointers across mm->owner and cgroup structures, adding unnecessary lock
-hold time when the scanned window is sparse.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/46ee7152-38b1-450d-=
-a727-d248d3c71135@gmail.com?part=3D1
+> Kanchana P. Sridhar (10):
+>   mm: zswap: Iterate over all NUMA nodes in shrink_memcg()
+>   mm: zswap: Store the folio's node id in the zswap_entry
+>   mm: zswap: Store large folios in batches
+>   mm: zswap: Batched objcg charging/referencing and pool referencing
+>   mm: zswap: Batched entry initialization and xarray stores
+>   crypto: acomp - Define a unit_size in struct acomp_req to enable
+>     batching mm: zswap: Set the unit size for zswap's compression
+>     request to PAGE_SIZE
+>   crypto: acomp - Add bit to indicate segmentation support
+>   crypto: acomp - Add trivial segmentation wrapper
+>   crypto: acomp - Add API to get a compression algorithm's batch-size
+>   mm: zswap: Batched zswap_compress() for storing large folios in
+>     batches
+>
+>  crypto/acompress.c                  |  81 ++-
+>  include/crypto/acompress.h          |  79 ++-
+>  include/crypto/algapi.h             |   5 +
+>  include/crypto/internal/acompress.h |  11 +-
+>  include/linux/crypto.h              |   5 +-
+>  include/linux/memcontrol.h          |  15 +-
+>  mm/memcontrol.c                     |  29 +-
+>  mm/zswap.c                          | 734 +++++++++++++++++++++-------
+>  8 files changed, 772 insertions(+), 187 deletions(-)
+>
+> --
+> 2.39.5
+>
 
