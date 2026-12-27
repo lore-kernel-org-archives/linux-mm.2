@@ -1,146 +1,147 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 73A6D606A31F
-	for <linux-mm@archiver.kernel.org>; Sun, 27 Dec 2026 11:20:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A6263606A323
+	for <linux-mm@archiver.kernel.org>; Sun, 27 Dec 2026 11:20:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AUsylOx7
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BQix5f62
 Received: by kanga.kvack.org (Postfix)
-	id 8C4426B05B7; Sun, 27 Dec 2026 06:20:14 -0500 (EST)
+	id A23A16B05B5; Sun, 27 Dec 2026 06:20:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 89C386B05B8; Sun, 27 Dec 2026 06:20:14 -0500 (EST)
+	id 9FBF96B05B8; Sun, 27 Dec 2026 06:20:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 791CD6B05B9; Sun, 27 Dec 2026 06:20:14 -0500 (EST)
+	id 911366B05B9; Sun, 27 Dec 2026 06:20:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 575966B05B7
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 06:20:14 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 3D60A80467
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 11:20:12 +0000 (UTC)
-X-FDA: 85589519064.22.8A17629
-Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 4588F80004
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 11:20:10 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=AUsylOx7;
+	by kanga.kvack.org (Postfix) with ESMTP id 1BE916B05B5
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 06:20:18 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 7A7D4140381
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 11:20:17 +0000 (UTC)
+X-FDA: 85589519274.03.88C3478
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 8478B2000E
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 11:20:15 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=BQix5f62;
 	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf30.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.167.51 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
+	spf=pass (imf13.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.208.170 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1798370410;
-	b=XaUaJMF9yfZ3ehjWLeo4d3ti9rIeAUpVqewc9VyeVf9Q64aIPrrC2+WBgARyaLT5meTno1
-	tyJ4AfkAinv7LVImFXDZiPRYDA6rQu0siVDsmH80n2RATCjjWG0tTZsQLalZAZbYPE+qLn
-	9+ujEfYI9es+Ab0emKepOqjJYcoOXoU=
+	t=1798370415;
+	b=g4rSmvL5n3CQZZKfxeHwVDHQTYrhicBbhY3Vcn5TI1dfK7qHT1whLEyYGjcQd1Jd0MsJBh
+	NQwy4x0zXoktDpqIA/Fws6qTqC3KQDOVm6O2+1muM6mLCv9ei+Nn9QhtB8GZ4BIzfsET9J
+	0hX8l+yKhyFwde8vzJ2IhB7QETN1C9Q=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798370410;
+	s=arc-20220608; t=1798370415;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xT/skGIr/WPlxC3MzUcErMusdn4ovLzqF0g01xES6mY=;
-	b=AC5O6Gj4dJmqlTllNHytR8kBCzkFfIwgoQGdbtZ00hiB4xTlGDmEpzdWluCezeWRH65pM2
-	18GqAKYVLNSZThEBFJWfcqUN8b7lk9nZOVh43KPgWZhUnSNlVYZp/x/q5PXRkzrhNu/zAQ
-	pMac+ry09WbLwoZmSzZ4huGm8ckiz5U=
+	bh=Otsp1X+UZf7sOQSMsSIVl1ghi/+cqebhYami9ZvP/lk=;
+	b=IClPZx5f7VVy8Gmf45WaAEIJkwF6EXD8dr4HpwNMi/L1JyBIO9MlonHl88ksGEXVqrLcBL
+	WBlveYYEnsyQvb+TjorPPapBoST5ifaPl6rbdbkC+DPnpGEcmKjlV7Ar9K+HzYV4v6JISZ
+	YPgHCw3B9O7KnN/zYu8qFIf4PwIqxVQ=
 ARC-Authentication-Results: i=2;
-	imf30.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=AUsylOx7;
+	imf13.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=BQix5f62;
 	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf30.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.167.51 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
+	spf=pass (imf13.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.208.170 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
 	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c5a4012fd2so3422632e87.1
-        for <linux-mm@kvack.org>; Sun, 27 Dec 2026 03:20:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798370409; cv=none;
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3bec6810a57so41272661fa.0
+        for <linux-mm@kvack.org>; Sun, 27 Dec 2026 03:20:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798370414; cv=none;
         d=google.com; s=arc-20260327;
-        b=JcA3Gg+nWHXZhuJ4oa7DWbhB5Ql3EVlJFBmIDBR2K47ANWsAXs9A0Agf/Gu/OI3zO5
-         vDOrugr46zXw24IHOPreP15kQVzpQ8ebJCTLKnE91Pu2yxy2/cSJrY/ikMR6NFuHMqyY
-         0XRrcwzyfPqUlU2leRj7KHvCuqHazFaCSaSB0BIybYe3T1lrBniMHZ4p6/WNOZKKPpeL
-         sBT7mhWKzWS07W8zOy5o6NVGLHbj6OxfQA26O1yxVDRApN4rqYH+oRmBMslKnxOGKvSK
-         uvsOwvAApjbgyjLbS9CeR9jgEoK/lGF/K0fFLysTeW2y0D/0a9UlzPi8kbykl9h3GWLq
-         Dbdg==
+        b=SF/aKpVu+xhBzHuSlzjF+M/ddhFDhyPOD6JlwcBw7vW3Oy4EPtny2IK/qE6WKpbExE
+         L3inI6jvRzudRkh/nhGTx3InuW5ryg/RhyAQ6fT/GW6IkvTW2ish4HjPqLcLtfHQ6dSq
+         Ieyfa/DgYaxRy3g6XfwQMdVFD0CzDpCgvqKSLsUjNzwelHmSg4bfmAVSTS0QWWtltu4M
+         xl1/AlUAGd3iX0EAZ8YjWuJLNcH1y1bvuSeR9siBnDIBUng43OiD+2iBRuPpWR1G8YkV
+         +vgsjmp7jp+EAYxvMtgiJ5LJ4M1AKtEnK7WfYB7DdmgVCTW6gY/WysF1U+PIYilzXJKg
+         QiuQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=xT/skGIr/WPlxC3MzUcErMusdn4ovLzqF0g01xES6mY=;
-        fh=fQqM5ncsLgWxJ8yc7wcinqk8ip2DGm9ARDqGIxJZAhI=;
-        b=Je9043VGqYb0gtdgFW4NwM7a84i+txgrLyvVRu2s0JQzuyRm7NVi2en8T2LAWjBgZa
-         3NZN8Rp9B78UPK376NbXHJjAQVdQ6JeChVSq2z+NoO2LOh24AArgGNkxRlnhoJ79tchd
-         eWK01mIcCWoW0/L6+Y26msEpfQ75V9yLGN2ITlk6cUQpq+fUyjL35h5sOyXovHfnfJDm
-         U3ZCYzALhldZZpVss13lwgYPazHViwKWpOJw2C0kjrMwBScMg2dqnG8is1A2u+iQHVrt
-         NQj28f5Tu2HyadW7kY2TDvYzitT5VSrPl5jqtZ98gDAFWZ4zg3c5tPbqwjuQY6Fv8/H9
-         q9Tw==;
+        bh=Otsp1X+UZf7sOQSMsSIVl1ghi/+cqebhYami9ZvP/lk=;
+        fh=gUoItd9vJ6C/ndnsdjM4yBvKvKcWfrh2GkD7ev6dvfg=;
+        b=DW7o6KGcCWEOPs5HvU5wg3fIFZF0mfRKcfDbgjpIOJB/sZrSAJ403F+5jyuqfO4+E+
+         P8D4D0aruvoGN6AxmllvSGFZop3mg2UwCa15q5aU7wAfxG1Byo7JFMp1VBs6r0cxZHrD
+         LPK7xAID0kEWAo+cbAjMuvqH2/BlAwbtdAm7is8rYNh4gpTCAaG+CzyHqxujMGBuOm/Q
+         0ZLl86DT7RUbYGmiHx/bOTGNa0FKri53YkRz9GRqTG8+arF2GAFk+2iaLj/SMJdd+kMd
+         cOttIWsdXv2pby4MYzRxQJSFWwyvmKbm0ofhm+yx+VfYh1J8GNx2z0zu+5OWeABID6EC
+         eeIQ==;
         darn=kvack.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798370409; x=1798975209; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1798370414; x=1798975214; darn=kvack.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=xT/skGIr/WPlxC3MzUcErMusdn4ovLzqF0g01xES6mY=;
-        b=AUsylOx72TCozcmcu6k0ddeydwUDzvKnksVv+stYjgfzP570W1D1aDVTzIvpUxXh13
-         tpOqpHY46nu82zToXwZ5coFqTGb3ilaCGJrvIL4//p6lnpymE++cK6CBFUsxLSzPXH3E
-         WS+/x1+flVUJqWIfwSDHsORoFlwC5Xe0SGiuE2LUz7CwDXK2kMr+VHc5SUYvT5Dtyl9h
-         OGfaxmwjMWFmBduqvOxZa2S/CLFxSbCvj1o/6KixpYBHKrOL31OOXltjH5p/wSgZ/wkB
-         GFb6wtEfPB8ez8N2D940TVgNcoWGGruF2hiqazilbrXmH989wk1xMrVmlYeEhYCtXm1y
-         mesQ==
+        bh=Otsp1X+UZf7sOQSMsSIVl1ghi/+cqebhYami9ZvP/lk=;
+        b=BQix5f6295SWiAnPprV8wsVtOv4NRyEDwZg4znKKud5D22uwg3CtjQFVxk1HyRyZys
+         qYrS+g+IHV1gIjfdaoQ1UuViJNFAV/SqFHG7SCa3ZOpEDsQNXsYVa/piKjuW6VGlHY+P
+         RO5RcoykbU+YiJVMIsAE7mGenML0SIRnvK5Lc/8jmWqEdTIEpiLUJ6nBQyZuYnpFwk2/
+         JGNluJG/MUblaE08oSh2Bvn7Zagc4YvErcVYgM201yT6A9TnsVpjCP09CPdgpaTAPQGR
+         1sEvTvjHWaG0J0vkMZdZwTc2SODHMyFRgQLggz5+RDxSoLKLjTQQBfW3Xc+EzgqLKNm9
+         nTLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798370409; x=1798975209;
+        d=1e100.net; s=20260707; t=1798370414; x=1798975214;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xT/skGIr/WPlxC3MzUcErMusdn4ovLzqF0g01xES6mY=;
-        b=S4JmZr49XbvJagU6ccD8l8dNUuZoaVBPOEudWnDioW2wThVUG/dd/7Ko5KdM55nOEX
-         EkvxR4z4LMGEmkoeWsgrAWpoZ+8PzBmt/mAAihIDxAdQ0XJOcmFKN00Zn2PbvfQQKyDA
-         JPVvE1d6XVXZpt/9ICXb5wvmMStI1W3Wd2yLMvNODuOerrxugrhBtL5pO9KlLU1aARam
-         JfyakmYRIjUM5WYG8ZeX8i3KXwpB8TthsI4gCJKt9ayaa+FNMetje00XP4NBSK+WNHpd
-         DYbUI8wT8O+WIr23vNLSZU6NVspWJpHiQ/1pbVbpk04HFH8j5ON7YOpZ2KB4CyuXlabr
-         E+zw==
-X-Forwarded-Encrypted: i=1; AL+hErHZHUXb+87qiyAzII8NpUJMWXTYsSblU2jHxShk2CvMpAgi1XZBjgA7wLjh20KND/DcfTxnP0P+Jg==@kvack.org
-X-Gm-Message-State: AB4q+uF6r3PMFv+hKiWikeyGQkwaTOfw+5H5Z96hTOO4KA/VyHxxcEvf
-	5AKSB+JcLznc7ZbCI0hvAdLAyT9yTfGQTAJLwkjoXMStgvsWxL9oRTEIR6X108C3LpLAqEi4u8Z
-	LhLwuvYsCOzEFqC62hF26eRx1WDRJp4o=
-X-Gm-Gg: AZFdTZfj9D0nP5GsaM4f8VdouG0dnJnMpcTX5Aj7O/7pH4zXLfNa3e41hMmJ6U2a3A7
-	84tbFOB4DZ+CawXvC5NFC1TBpoqsvD8DB68TCx0mFpZE5KwcAkGdIVAaRxyqicQLBivoMEs0XsV
-	7ktuwDLcMgjNRhZ5kddAOCo9Y4ljtEOPmdZDdLXCYYZDpA+FU8ajkBNaLbDUEgdZ1R7l4ZbQlaN
-	LbmEWUv6DBvIrWujefTfM+pMAWIq/SBLD0kA0sWfDt7T+3Jsz5tBf9ElekldrZlU5dUXYJJtmes
-	KD7i/aaLotod779j1ztbq69I23di5kr9KfHtCuiBeqFpMMXGAMo99AF9q5hdGfpHzIdU6JCltjq
-	wikDey9BmFkw/JJ/CpO4S2m3NUtZz6Vdl84Q1M38+3DPbPf2vwNytBciddw==
-X-Received: by 2002:a05:6512:3b2b:b0:5c5:14ec:cd96 with SMTP id
- 2adb3069b0e04-5c5a3ae49f3mr2941863e87.9.1798370408315; Sun, 27 Dec 2026
- 03:20:08 -0800 (PST)
+        bh=Otsp1X+UZf7sOQSMsSIVl1ghi/+cqebhYami9ZvP/lk=;
+        b=Y2mhzDUMRy3ZParQBIkMciFc+kDrRAV2bS8Y0769ZcN8Cl7XfA0D0/+6FibOYQr/L3
+         522dmjF/qnFlUaUXjHa3jL671lK5kyHM0C6mWOFBjZeP7v8IYJed0M9TFKkOGZvegaPe
+         AXlohnkVFLQuIHJL5cr7eFaxjqX8x3temrJWc2BLwhoSb4Jy/qpJGj/w13z+qj1OEM89
+         bhoEky+h3nyOt/yiVIGzDgoyXAigqY1pOf/qqyt2mg1yltOHpf48iAfYkczf5aokTmdA
+         SdqpOsxLGmF2WanSOieBGwuwc8tmmUoYRd5GCOyUOA9O6FYdkMURnIhmoFFzIGjctnan
+         8cuA==
+X-Forwarded-Encrypted: i=1; AL+hErGZKUQzGEKK9jZwjf/Ns9aww1Bu3mCeI1SatbYO9sedLEC/6C/t4Fj2a5Rx+JVwmTLyaNBv5Xv38Q==@kvack.org
+X-Gm-Message-State: AB4q+uH4dX6z3LxWi7cPFRF3mCMrMxVL+vAyelOMXkv4fSADqGBHcUMt
+	ubtX1M2xClSf567V5B7apXwKCTN89dQQbzDc+KKM3ghQT4kuv6c48hJuP2+yqPpT6G1wZKR7k+4
+	h6cY9LhQmfpdLIBWvPbWmFSEQ8jjeVQU=
+X-Gm-Gg: AZFdTZca3p4VXPkPT7d2GZWlP3A3VY45M5dd8sJlDwPDEEPrAQQint4AG+vfWbB2Kfj
+	AlfYrNVhAfehcQErJlJreDdNH5ya2yA215xn6nb+8XXTYVWl5+jSxSCdcZ1wJUDUBUrFOBHauTG
+	qe7Ija2BNaU6sjfYCDL/pE98vWXanah7TwcM6eeAa9ZYZKnYDaLQeHrs1OBGhq8sKRNffK7kSQb
+	1fI7fLBPp4oeMSCmCgtt/fAngkkfIp28UyotWBz6zo1OuP0ir2j0wJnVqKJR3jS/I/NrMRL8+WA
+	x9kRI2caohd4ZUFdOO3dyjNo/+jbWODlWDeH+U8yUJh3JPLXhgf/hJdDWGB8VfNnjgVzAXAPzdd
+	wiNki2JHt2ly+KS1MnClSWnbz7msM2uklXus4WtghLD8Fhgj6RwCBbTSzBhxyQmXMkFTQtuFNoV
+	dATOY=
+X-Received: by 2002:a05:6512:10ca:b0:5c5:8575:6e45 with SMTP id
+ 2adb3069b0e04-5c5a3cfed20mr3618378e87.33.1798370413831; Sun, 27 Dec 2026
+ 03:20:13 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261221064238.7333-1-kanchanapsridhar2026@gmail.com>
- <20261221064238.7333-5-kanchanapsridhar2026@gmail.com> <CAO9r8zMYN3JKwxx2CgiBQ7w+ctUsN-kXUXDkPU7Peab6AiaAtg@mail.gmail.com>
-In-Reply-To: <CAO9r8zMYN3JKwxx2CgiBQ7w+ctUsN-kXUXDkPU7Peab6AiaAtg@mail.gmail.com>
+ <20261221064238.7333-5-kanchanapsridhar2026@gmail.com> <sashiko-outbox-283876@kernel.org>
+In-Reply-To: <sashiko-outbox-283876@kernel.org>
 From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Date: Sun, 27 Dec 2026 03:19:55 -0800
-X-Gm-Features: Aa3M54oRcsWB8lVUS7UMMT5twWJxZj0pjD4r2uyXIF_jbrZ4yfAhNAxrrNJ90S0
-Message-ID: <CACpmpocp6axNPRazbLgF7fDzfG66sS5HGVjCA7Dua1zgR2ENjQ@mail.gmail.com>
+Date: Sun, 27 Dec 2026 03:20:01 -0800
+X-Gm-Features: Aa3M54pE67CKlbsOLuxFp4ZU1r-lb2rliokqJHU7szUrdH7SVgxn_Z_foH7eNSg
+Message-ID: <CACpmpoeq=sSPxGYeig11cxRkYwXKh2ZAdmdw8F4LLgBcvQk4wQ@mail.gmail.com>
 Subject: Re: [PATCH v8 04/10] mm: zswap: Batched objcg charging/referencing
  and pool referencing
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
-	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
-	davem@davemloft.net, linux-crypto@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, rientjes@google.com, willy@infradead.org, 
+To: sashiko-reviews@lists.linux.dev
+Cc: hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, 
+	chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, 
+	herbert@gondor.apana.org.au, davem@davemloft.net, 
+	linux-crypto@vger.kernel.org, rientjes@google.com, willy@infradead.org, 
 	senozhatsky@chromium.org, baohua@kernel.org, 
 	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
-X-Rspamd-Queue-Id: 4588F80004
+X-Rspamd-Queue-Id: 8478B2000E
 X-Rspamd-Server: rspam03
-X-Stat-Signature: t6ppd8qjpiz35o75kd7m9nkrh8zz9hgh
+X-Stat-Signature: 7w8i4m67k7r9fepx5ns9mjwwu1t4qc36
 X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
 	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1798370410-604226
-X-HE-Meta: U2FsdGVkX1/X7zxY3WAKzxYYKGuufJIZmv8op/3Dn0KDkr73o/OBEin2g2uen3bOjp/ZzYBgSSNXjdWpaglR7ooj0iVcFR+iJPOv5sxV05iTuER/E8xBFEQFI16P44mW5q4KF8CKdtfiv46ZieX72DxRG2IOcLUNC5yvidXxVfiTcRxZoyHZSR6rcn2/tRHFuxQBC1tNzQ8uRtxe91vYxg7e5WL7DB97effmu5UuBZ4MuClHhN5xVX0Yevqi8MthExXImTLHEmqLxQbnTbH78mChFbirWFkuQ4212tIIcTw6PU1WKZtkQLeUg5Vr/CTz+BB2E5wENkYc59u2pk1c9+JGa1mnm4OE3K92rNkSU/yQktq6xM5GXgIADrK7dgCjmBwOQeN9ChwFr/6YMSM7r0q9bClNgbcGiJlJGB35MEuWneuazmrVxfovorbbpnhIhuvLZuFrjL8xA36DlxUXt0xisvhbtDG+vVypuxvE+0EGueN9Ye9gBAcSe+zhNiKV7y06NfJKGVYuLcseqjGnVq11y1cr2Rx0VKbCp3+GE3Y8mBc8HDCKm+C+d/q3i9kxqHPnGdjxGnca9krViuV5hKaws7X8Fgm5/G+zn9SYYAcBFlpthqrS72YjviiDgKZboAEQ+jUP5LahCGnmr9G8AeLpgPcJFrbcxj3PGwvguynoaKxAR8QCnEpPkXqiE87MsF/UFKipi+xpCTA7wbt1y7NBH5tZLT4XnfGN7YlHZBwtEro4GuOh9jh6rSDzrhnCountAQh3QL4PKSdAAb3RLmxquX9/pRIIAYfrobemDUIMXwTvy0LbZCaUREvhF6x2a+DYWIw5uu7ww4pbfmBoticxNKUdsdKlcCJW11X0u/Fa4zmwPFHbB9HiOm9tNJu+tvfWJNHUsaC0Mls8rDkiv+0YpXLqOhNIPk5KOkglkR2xHu+oV+oPDia0Z+zKAWqffHbSCZ6SNiev5wg0s3i
- morvJlQ8
- uuwo7Qqvdm/PSmkjQjwndBpb2proUc5xLCiwBMz1R4raZazFRwDxBTl9IRpNjCaTm3UqNTjztRDIvExAfPxhXRvp57TaU5ee+Gz1CSbip4LfAzzhtjVqR6r/CEF3YaVhIsk+kdinIKmaJoeomWL1g9H0gi8xwPyOWGQV8XDoVuFoGx9TwKNXHKylKDVxxW2TWraj8ots9rfBIfNUo6L3cCeyJySjBo1dAlIJC1FjFVSVcaQBJiqixicGuP1ADb5+XvxKWoV3Buu7qrtIvipG21rwNxvgrZ7qp6obDb/jeYxPspHNEIkFBUzYO6QCbyf9P06Az9tgTixEx/yqtnV9VHxgwNFp3NjGcDxIag4g92z7Wy4o2U9zp/YiY5quRR4EUvZzloF60DwHMIL+e7ijw0QSnjLGCZKOGIWspePuBCNXNmLR/AFTIdS/Wl6YEXqOGt2mWKjzzdM1C0hHVQvUTCQT6/XGLe6PvcHk7wqPi3PzPUkyLE82dST7jM+Cu9/bux1oS5SZPR65R7fJ3ejILg81h+e+e86yRNA1nfxbd0j8gRPy91Pg7RykIndApHgk8WXpmhE/2FcqxTXZ6vQv5gnb0AjVyFoH1JSn1D055v4LRev5fVbWkvb3K/dJfP4aLa3kfvjzEHYJ3DrI=
+X-HE-Tag: 1798370415-322066
+X-HE-Meta: U2FsdGVkX18hRuDOs5phA9TQu3sAGQvmfqrtBMSTYB2qDdBC/TOYMif5aJq1NPP8GaXQLuHQeLWcnpsivpbKtik4pASO6rlN3g9C3cHFYSozv3/moK8PM4Zgd/7wliO2Ej51EiUPAOGvQ5QiO8dsDYpDob99AQXmE9SjCzme3OpB6ogUtPMuAF8tXLrKqKiPx3pv72gM8sk6HrHcQEMaYqk7vY/Px4Lzne7lUbQpsMgdM8pYQmawgtJnTtljfJ6QiOuVSmkKhGR6Vjy0odKoQCAuyRPVzuQXRfmy7HcgK51D6Rk8eBxrgKplnWYrnfA/UBZVpre2Fs1gcqq0ACx4UtG79wcEwuFi8ot7XQmMNfwkASm2ytrI4TvJpe+mM8cH9WwJ1mWt4elxzfkgbq4Cm6ldFAPPI3beZmBLH9sKeNrZpRBUuWqgv+h31fdEEBPCsoPaHs1GxBiit1DxExCAMht2cfpLmx6tOUYZl15+SKCpFYSN+ehXDtgZZ5AXzN4H5CuWJbPuStkkJthy+NIfpq3ixPdQGyW9VUiDMZYE4nJueXJY+34pmd1kLGI3ndV6mQWRaY/6HG1RfLAajI2V2UlgP94WKWoN63tE8zUC+BUiwD4Y7GVWlZlAiNDkkfKTmN3cefNzc9FMTa+J+qXwEjSv0EIR6VoTEoThfN2eqSqZ0gyIMlA/ZA9Ty1oYHmekKdNQ7Sv0Akjf0hy7FFU8aAup57LzCrFuTBknaThylekq4BFfKoEfvhMJxKax8tc2NNdimsTGp/wB/5++bw8T1MQ5cl7XAOMy1EgOjHnWWtToTr//iXiPaiNaHbvdtW1UM2c1pW/3CXnC1zrYUiKJBE8wA0R288o/DcT/AGSzUiZXnJuYcAonFUBEMJ/roMyTenokmwK4cUlhvHfaoqapgtzL0dREATkjUS9+khzl8gesAJe2Z6I2X1kRhfA6g2PCnGGeLy/eDPndnJdVSHl
+ PuvV6lE1
+ R45TlqjoASXhBTeV7bzu9q9h/pApgYOn17yX5nqx6Nss+h8drEMlhfSjc0R5JlaNkcIf1VXqvtxC8VdWj+5hgiz/j4aoqfRQh4GBlvJFiNl7EbTAppT4D2CqRnHr5zmQY/HrKjEQfc0gnNfIcf7AsussDRmrC7QaNiW652U9Cf3EPlVnFsfuTB3g8VtrnwpdSqiddfrthNY4gNpw97zO58mQEtKLbZ+gTev9hMlqEDhDZpFGSqWb7omPLa3NhUyWwV0RJSEdVAZ9A9KpShg1DO3yc7Gftjx82aRFbArt8ZjLJXGQwTc1fo/K0fq2MGRUBRe2Rf3t+IBWY42UGpB4GspHIZlR+R0TcRqyhjiNWbAXtUdVYdwc/x2I3vH768f1NtRp3juLx9VGyxztR3+YkwzMykwEfMe/jLhjBbwgUp++oVkrCBpP/VFGBigXHErtHkltbeWuh3kJDg3+2lBLBshy+lEL9PWTgl6NeSgH27emlzu9ZX6Cqkuv1eCC5CfdWcziDvAKGaWhvaNmjBlKrTGLufuj9rT1t++cbw/HEitJhaXifT6A3l/ruyBvy9aBrEkQIfGBmf18K4OfTM9bhDDisSdvSrfosHpAdT7NbEeecLNea/x1IdUn/DQXS2kSHYw5d8+L8eXqITkdHldPY2HxNh72Gelyv1OnIS7DlzbEVK56YXv+iVAhJ/ZKTwi/49o9DIi1cMFGm7cDyn9KVuCf3hwr2jHiWAR6L
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,69 +150,115 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 21, 2026 at 12:02=E2=80=AFPM Yosry Ahmed <yosry@kernel.org> wro=
-te:
+On Mon, Dec 21, 2026 at 10:43=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm: memcg: obj_cgroup_charge_zswap_many() splits batch into
+>   two page charges
+> --
+>
+> commit 3fc2617b940ffc283bc5ad70bf59401fb6ec9be0
+> Author: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
+>
+> mm: zswap: Batched objcg charging/referencing and pool referencing
+>
+> This commit batches pool referencing, objcg referencing, zswap atomic
+> counters, and objcg zswap charging in zswap_store_pages() by introducing
+> obj_cgroup_charge_zswap_many().
 >
 > > diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> > index f077e59a339f..13bbbaf5b75f 100644
+> > index f077e59a339fb..13bbbaf5b75f9 100644
 > > --- a/mm/memcontrol.c
 > > +++ b/mm/memcontrol.c
-> > @@ -6348,16 +6348,22 @@ bool obj_cgroup_may_zswap(struct obj_cgroup *ob=
-jcg)
-> >  }
-> >
-> >  /**
-> > - * obj_cgroup_charge_zswap - charge compression backend memory
-> > + * obj_cgroup_charge_zswap_many - bulk charge compression backend memo=
-ry
-> > + *                                from compressing a batch of pages.
-> >   * @objcg: the object cgroup
-> > - * @size: size of compressed object
-> > + * @size: total compressed length of a batch of compressed objects
-> > + * @nr_pages: # of pages that were compressed to store in zswap
-> > + * @nr_incomp_pages: # of incompressible pages to store in zswap
-> >   *
-> >   * This forces the charge after obj_cgroup_may_zswap() allowed
-> >   * compression and storage in zswap for this cgroup to go ahead.
-> >   */
-> > -void obj_cgroup_charge_zswap(struct obj_cgroup *objcg, size_t size)
-> > +void obj_cgroup_charge_zswap_many(struct obj_cgroup *objcg, size_t siz=
-e,
-> > +                                 u8 nr_pages, u8 nr_incomp_pages)
-> >  {
-> > +       unsigned int nr_whole_pages;
-> >         struct mem_cgroup *memcg;
-> > +       size_t rem;
-> >
-> >         if (!cgroup_subsys_on_dfl(memory_cgrp_subsys))
-> >                 return;
+>
+> [ ... ]
+>
 > > @@ -6367,16 +6373,26 @@ void obj_cgroup_charge_zswap(struct obj_cgroup =
 *objcg, size_t size)
 > >
-> >         VM_WARN_ON_ONCE(!(current->flags & PF_MEMALLOC));
+> >       VM_WARN_ON_ONCE(!(current->flags & PF_MEMALLOC));
 > >
-> > -       /* PF_MEMALLOC context, charging must succeed */
-> > -       if (obj_cgroup_charge(objcg, GFP_KERNEL, size))
-> > +       /*
-> > +        * PF_MEMALLOC context, charging must succeed. Charge whole pag=
-es
-> > +        * directly and pass only the sub-page remainder to obj_cgroup_=
-charge()
-> > +        * to preserve the per-CPU obj_stock byte cache (which is u16-b=
-ounded
-> > +        * on 64KiB base-page kernels).
-> > +        */
-> > +       nr_whole_pages =3D size >> PAGE_SHIFT;
-> > +       rem =3D size & (PAGE_SIZE - 1);
-> > +       if (nr_whole_pages &&
-> > +           obj_cgroup_charge_pages(objcg, GFP_KERNEL, nr_whole_pages))
-> > +               VM_WARN_ON_ONCE(1);
-> > +       if (rem && obj_cgroup_charge(objcg, GFP_KERNEL, rem))
-> >                 VM_WARN_ON_ONCE(1);
+> > -     /* PF_MEMALLOC context, charging must succeed */
+> > -     if (obj_cgroup_charge(objcg, GFP_KERNEL, size))
+> > +     /*
+> > +      * PF_MEMALLOC context, charging must succeed. Charge whole pages
+> > +      * directly and pass only the sub-page remainder to obj_cgroup_ch=
+arge()
+> > +      * to preserve the per-CPU obj_stock byte cache (which is u16-bou=
+nded
+> > +      * on 64KiB base-page kernels).
+> > +      */
+> > +     nr_whole_pages =3D size >> PAGE_SHIFT;
+> > +     rem =3D size & (PAGE_SIZE - 1);
+> > +     if (nr_whole_pages &&
+> > +         obj_cgroup_charge_pages(objcg, GFP_KERNEL, nr_whole_pages))
+> > +             VM_WARN_ON_ONCE(1);
+> > +     if (rem && obj_cgroup_charge(objcg, GFP_KERNEL, rem))
+> >               VM_WARN_ON_ONCE(1);
 >
-> This is something that should probably be handled within
-> obj_cgroup_charge(), and perhaps have it depend on the u16-bound
-> directly.
+> [Severity: Medium]
+> Does splitting the batch into separate obj_cgroup_charge_pages() and
+> obj_cgroup_charge() calls defeat the charging batching here?
+>
+> When nr_whole_pages >=3D 1 and rem > 0, obj_cgroup_charge() misses
+> consume_obj_stock() with probability rem / PAGE_SIZE and issues a second
+> obj_cgroup_charge_pages() call.  Under PF_MEMALLOC reclaim,
+> try_charge_memcg() skips restocking memcg_stock.
+>
+> For 4-page batches in the 2:1 to 4:1 compression range
+> (nr_whole_pages =3D=3D 1), that averages 1 + rem / PAGE_SIZE hierarchical
+> page_counter_charge() calls per batch, matching the unbatched baseline
+> and leaving atomic contention on memcg->memory.usage unchanged.
+>
+> In addition, on 4KiB base-page kernels, incompressible order-0 pages
+> (size =3D=3D PAGE_SIZE, rem =3D=3D 0) now bypass consume_obj_stock() comp=
+letely
+> instead of consuming cached bytes on-CPU when obj_stock holds at least
+> PAGE_SIZE bytes.
+>
+> Checking consume_obj_stock(objcg, rem) first and, on a miss, charging
+> nr_whole_pages + 1 pages in one obj_cgroup_charge_pages() call followed b=
+y
+> refill_obj_stock(objcg, PAGE_SIZE - rem, false) would cap each batch to a=
+t
+> most one page charge while keeping obj_stock within u16 on 64KiB kernels.
+>
 
-Done.
+Good catch - thank you for the detailed analysis!
+
+You're right on both counts: splitting the batch into separate
+obj_cgroup_charge_pages() and obj_cgroup_charge() calls could still
+trigger two hierarchical page_counter_charge() calls when rem misses
+obj_stock, and it caused order-0 incompressible pages (size =3D=3D PAGE_SIZ=
+E)
+to bypass consume_obj_stock() on 4KiB kernels.
+
+In the next version, I'll drop the split in obj_cgroup_charge_zswap_many()
+and call obj_cgroup_charge(objcg, GFP_KERNEL, size) directly, while
+guarding the consume_obj_stock() fast path inside obj_cgroup_charge()
+against the stock->nr_bytes[] bound (OBJ_STOCK_MAX_BYTES: U16_MAX for
+PAGE_SHIFT <=3D 16, UINT_MAX otherwise), which is more along the lines
+of what Yosry suggested (I think):
+
+  - On 4KiB kernels, batches up to U16_MAX (including order-0
+    incompressible pages and typical multi-page batches) hit
+    consume_obj_stock() first, and on a miss __obj_cgroup_charge()
+    issues a single PAGE_ALIGN(size) page charge and refills the
+    sub-page remainder into obj_stock.
+  - When size > OBJ_STOCK_MAX_BYTES (e.g. multi-page batches on 64KiB
+    kernels), obj_cgroup_charge() skips the guaranteed-miss stock
+    lookup, issues a single obj_cgroup_charge_pages() call via
+    __obj_cgroup_charge(), and refills remainder <=3D PAGE_SIZE - 1
+    (within u16) into obj_stock.
+
+This caps every batch to at most one obj_cgroup_charge_pages() call
+while keeping obj_cgroup_charge() simple for generic callers (avoiding a
+rem-consumption rollback path on -ENOMEM) and keeping the handling
+centralized in obj_cgroup_charge() as also suggested.
+
+
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221064238.73=
+33-1-kanchanapsridhar2026@gmail.com?part=3D4
 
