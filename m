@@ -1,94 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D5767606A31A
-	for <linux-mm@archiver.kernel.org>; Sun, 27 Dec 2026 11:23:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE0BD606A31F
+	for <linux-mm@archiver.kernel.org>; Sun, 27 Dec 2026 11:23:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eq8ZJq8k
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a4GD1qSA
 Received: by kanga.kvack.org (Postfix)
-	id A03526B05CE; Sun, 27 Dec 2026 06:22:56 -0500 (EST)
+	id D0F8A6B05D0; Sun, 27 Dec 2026 06:22:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9B3346B05D0; Sun, 27 Dec 2026 06:22:56 -0500 (EST)
+	id CC19D6B05D2; Sun, 27 Dec 2026 06:22:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 87B9D6B05D1; Sun, 27 Dec 2026 06:22:56 -0500 (EST)
+	id B61AF6B05D3; Sun, 27 Dec 2026 06:22:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 6989C6B05CE
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 06:22:56 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id CCF9040447
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 11:22:55 +0000 (UTC)
-X-FDA: 85589525910.06.15A9537
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 0FA61A0004
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 11:22:53 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=eq8ZJq8k;
-	spf=pass (imf25.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 74.125.82.171 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 4617C6B05D0
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 06:22:58 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id B7CBAA7F9A
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 11:22:52 +0000 (UTC)
+X-FDA: 85589525784.25.F027546
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	by imf05.hostedemail.com (Postfix) with ESMTP id DD5FB100005
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 11:22:50 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=a4GD1qSA;
+	spf=pass (imf05.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 74.125.82.181 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798370574;
-	b=MVYpaUQYNsmz11cmAknzRLapECBJIxiPI/HWcQpMPuEphv58AlmyGGGLVDEcxocLU6l+f0
-	pcfFO3iUdrOF2D34N1kYFrXQ5Q1mb6E7g4POqh5L8QdMZ6+09XTzeZHm0aun0mdVbHfMqP
-	g9yEWTuYCDEAGmXYtM92GBfsr1jpRsE=
+	t=1798370571;
+	b=cr0qC8aB/Om8+x/Drxgb3Mf6ZE0sT6KwX//SZwYtxVmaMtLZgl0qDD/n4jYr6h9BvkE3xG
+	gNcrB9ruEUhnrabrSAQksGQxmyKWEtj1G/fRnfzehxzOBN1e3GM13uv/2aLU+T5dpjehGp
+	Lv6p9v2wdEnUfPQEijifEv2cn/u0RQs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798370574;
+	s=arc-20220608; t=1798370571;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=hXZL9q87JBeEBWzxpYsR0EQsG1s5Y6YU4HNjLRPE+fE=;
-	b=gL/7A1f+IoYvmxWQrGHhKjjjw/K8g6QQyMu94RQoNhlhIjQucw5Fb8wIMqgJ9e04JI0e5F
-	kzyaCJ7oH8N8ZHt2XWFcjrV0PcvxQNP9Sh5xhFw2V8hxoBMXaWRBAFNYa9SJJOUs1fGDQh
-	Ofvji/hPjytghHdJMDRjTbCzswEWBmY=
+	bh=4lJUqrwd7pNpV/q+ZMr2+rIN+oapA4TcgyBEEIVMAb4=;
+	b=Nmmv29qegokuV6Mhh5UkUUeaUluKq6VfqjwaB/VXB3lNx6Ng87Y6VtlcG4xkhhESsOFtyy
+	q3ouYBBuYLm8x9SfvRRfuWvhI598WjBbd8IHM4les/CAprJIynucd0mUt7NPOhIfH9dzjI
+	c/0ODa0JwWJIH6To/g6bwUTIGhJ1nHc=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=eq8ZJq8k;
-	spf=pass (imf25.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 74.125.82.171 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
+	imf05.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=a4GD1qSA;
+	spf=pass (imf05.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 74.125.82.181 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
 	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a456f1491so189525eec.1
-        for <linux-mm@kvack.org>; Sun, 27 Dec 2026 03:22:53 -0800 (PST)
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38adaf3b69aso4744931eec.0
+        for <linux-mm@kvack.org>; Sun, 27 Dec 2026 03:22:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798370573; x=1798975373; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1798370570; x=1798975370; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hXZL9q87JBeEBWzxpYsR0EQsG1s5Y6YU4HNjLRPE+fE=;
-        b=eq8ZJq8kriHj6fDp6hMW2WjHLSrA6pQJKdUp+QlpYJ+ktZvw+Fo/h0QRhzBpFFhXFU
-         NzwNu2VEf7V5jsZf2n77b69WyPw111h0YpnurQZ9uudmgrCvX1aDhTdsPTWomEqigAH+
-         7DchiMPvGCF904dJosGUuNDGyyPQIqcB4Mb2dMcA682Qscj6Shm2QvPTZX9SJGBXrQfw
-         9qzvDaN5XSz7Qe75Zz1IMc8pM/SMp9A5V6QjrY150gW7fhuonvqDJA0RZ6DCuJLZjjEI
-         924fkwc1GrhojePKoGz/ZEs2s2yc37QMpXjDz4Zg4sd8CVltOAYMQ0Qf484bK4zJkQb5
-         s9gg==
+        bh=4lJUqrwd7pNpV/q+ZMr2+rIN+oapA4TcgyBEEIVMAb4=;
+        b=a4GD1qSAqHWtzmkN7iJXpxdcNsTwxGSrtsWYC3WYvfkaIVvlVWZ329gPieIgsst504
+         Mgcd4QCszJJ8FBCChR6WxGE/F2L4olYh9TtS4nVjQCqp7nnx83qzikGkkvnTEmVijih3
+         1RLhfH6g+3LCh9frkcx2rQu/Kw3gPpPPciARvZQvVKhlC7oyK9tSVi8ot6VGQEiufie5
+         sc76noT9E5fnlKvIEUpqSz9n4DuU2uSYzY8RmMJ7cubDOrBUNy4vPStIWuQ8WoDHoc9V
+         yziYKMQrH+Tfhq9FtPLA1AUZfnhQKiDwMZ4TtDPs2uoQDBuGv3Qk64NEEn29oVLLm8Ap
+         zKQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798370573; x=1798975373;
+        d=1e100.net; s=20260707; t=1798370570; x=1798975370;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hXZL9q87JBeEBWzxpYsR0EQsG1s5Y6YU4HNjLRPE+fE=;
-        b=J8z7MmaGCQCHq4HWinJDHkLEs9b1I/9z9w4vHg9vZSrmbj7qCPWfYvlboELwMZzYpg
-         92yG/9o3GUxwAgrL/7Gg7gv4Y3zJ6XAiNM46MOp3QLTK0tK6QQrwhCLy14V+lGSH2TRX
-         yA2GYlbL8yhqDeTzPxy3r25Y9bkTHuzJ0L5ovzToRuo4aNGSjz1ZNbxIqa4H4YNWB+1w
-         8Z2TsQ7MQY08ibHzrPUJ/uz5bypdirTD8oM0PmgwfkmzYW8K/AsCt3vBhiVAOMIvsqRf
-         eZwrCqp4FmmCf2Rxjwr+aW+GIYcQEC+dvuiASMxtF1OYqX2eqv0viMnBqfjq4EBrWCAA
-         RNqQ==
-X-Forwarded-Encrypted: i=1; AL+hErH9htzYWEnENe5+56gmfgJabgWGgHIxPKZUKgiDXkauBK+XRF9tcNpwCLmjf5G3U0jh8z0u3bAJCQ==@kvack.org
-X-Gm-Message-State: AB4q+uHuhbPtXx7z7BqD/nXEPfwzKRTm+KRLboLgRf5QIQSdqpedbgPO
-	WPO+w4eweZ5DaH5cgbolaLPz96jaaJ4NBhImbE5DSAo17gCTpB6SXLZ/
-X-Gm-Gg: AZFdTZf9xF2kQBOWZx84wPTcSWrTt1f9PbiDf93EbX1AtuBVb4TWnkHj32YtZwr0Aiu
-	wLRXmTC4ESNEBH4eQzSY8v6r8kVcHDqtRm80boAkcU9IuTA4JakQ3ypmrxdaxArCkU5pZ1wsaWf
-	vIZhwax9D0PHmiYgTJtWBi6xwX4H2pSRYvg1y55AFFBjy6lJMNZKUf64BbIxqdigTuEpJhpsT0X
-	TxbMBpg+2b0dKku59kld1Mff0pMDKOJ6ciyDCSI4FWgFJUsxwykjsyW0Uo2qYqZHwTyDPrt466D
-	KsdpBWkPI7h40QiHBZdx8RTzeEQxQGpam0PyxZO/HtVAjZMC3NSJxbnO9jy4sgRx8nTDbIo42Ve
-	/A5bPrG8uZykbbO1kS94vjDTRY5ahSzkviQqukt4jdTGgEhmqHj8lyPRexbyYoyE8bCpjR4BwyM
-	iv1yPyTgNTi8SXu4/0uz+CrDg9436EAnmbqnPBIrvOBcvDm6kjNtC7twIdd0gYDDv2jnRU1KhGD
-	6AjlTq4OGWZ51dPGItVWLdyOJngrY3uP0vBfORXaDs4+GevpssH1Ff0znjLm+MnknnuADDYfW2C
-	ihzSzQgtuCcVCgEqRgb92ta+epqfb7CKq0fn8G29u9Y9T53wQOsxoI5l8L6s8bU=
-X-Received: by 2002:a05:7300:dc05:b0:38a:37a4:c403 with SMTP id 5a478bee46e88-38b18206227mr25358988eec.8.1798370572822;
-        Sun, 27 Dec 2026 03:22:52 -0800 (PST)
+        bh=4lJUqrwd7pNpV/q+ZMr2+rIN+oapA4TcgyBEEIVMAb4=;
+        b=Mx9kSRzCXDi7iqkvR7T1dn4qvx0mffkelo4VJsbbKn6TMKtxv2Cla1DT2CYuWX4iIc
+         V/2mtkVOnR6x8QyLxV3zOTwtmWZ38PF/pn6fxBKoGDq5OhzJdotIblb0p0K4RurOrouP
+         CXbOkeFMQBIc4c+HoJw5xk//T0u+e7Pi7rZgP8C6wo96vGzsnddnueHzUq/u1qNS1WHM
+         QouXCbOCR6QR5/XIYrnCU6GRwqeOaLfhOHE1Jtg/Jp883lHfi1GetbjcHP6LTd2w9ot3
+         ptHUSzJcxva+Tn2E3NhOw67jT6pMY1MCUp6TKZL924h/RZtCIN96VYVfQUaV+oovt/ly
+         +D3Q==
+X-Forwarded-Encrypted: i=1; AL+hErGhUrwn1L5tQS3qjGjv+ZNen51hRuGFrLD+3WBB8+d++tjQIlz56XUG69zS4YXmmKhglgkkA0t33A==@kvack.org
+X-Gm-Message-State: AB4q+uEluIWCmM49G/a1R89HRYfav/IlSP/Du9Oz8fPQ/6L8ENRP2Kuy
+	fm5WtbwFdNAHV/D+7nWYZhYYgF1VFgIgWdKkBcruilpJMDeJagljQW5O
+X-Gm-Gg: AZFdTZdqhf0S5Lu1A0Jwm41qSxJ+MH236bxD4aWBuEEQZSMQneXChk66o85USq7KWAq
+	fNa8BunXxU+W+kXAwTlm7v7HMv6fh1h1BYxuuSA+cDJ1ZCzG6uF7NDKIG/kdtd3ufsB5lMijcML
+	dpkorTHQO/rEdrQRRGZNOwYCtfjcGspDG/ZN6iLcBymLep5yqb6sv7EeBEYAaU+q2SoemRykm88
+	1JKmDFrBLZm2odbKgsUJ+vCMk4x8A6GyseEia03ow1tYHK2NLGqTLCLO33EUFpAQhckv4JkjkEL
+	I+G9GZWQ7aQoTcGIQ4yyKKoecmHo9+PsoUa0O4YQP0l3ST/q4QrI6D2K8NigggiqrDUviBL5uul
+	zPA5vnHjDqN3iwXTCcgu9vbPbXm7k3yEfE6LYQ32iEDUe2LFB/lh2oJn+WasnWycatGhqp23LzQ
+	7FsjXGRx6OlRxhmOSMgQ9CLmbeActRsKBux0JeA8r+QcL0r5v1RXGflKjbOmFXE2coTSc/Lzad4
+	ZQ3SYSCDncTBQpwP2aRO02cdJeC+z6XU/MHxDB7RoBrZmF5+dF5Z59beonkg7w6sSq3olMcfofA
+	N6UOwR3p5TIhJuIWNsCso73MllMPMxoKTRnoe2dbL6qkUGFAvb+Pts7MC7EQxfZ1KAn2E1cAIR4
+	podUUfVn1
+X-Received: by 2002:a05:7300:5b88:b0:387:4c40:b7a0 with SMTP id 5a478bee46e88-38b182a9d4amr23274094eec.14.1798370569590;
+        Sun, 27 Dec 2026 03:22:49 -0800 (PST)
 Received: from penguin.lxd ([12.187.136.98])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm74371157c88.1.2026.12.27.03.22.51
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm74371157c88.1.2026.12.27.03.22.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 03:22:52 -0800 (PST)
+        Sun, 27 Dec 2026 03:22:48 -0800 (PST)
 From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
 To: hannes@cmpxchg.org,
 	yosry@kernel.org,
@@ -105,9 +106,9 @@ Cc: rientjes@google.com,
 	willy@infradead.org,
 	senozhatsky@chromium.org,
 	baohua@kernel.org
-Subject: [PATCH v9 09/10] crypto: acomp - Add API to get a compression algorithm's batch-size
-Date: Sun, 27 Dec 2026 03:22:24 -0800
-Message-Id: <20261227112225.32140-10-kanchanapsridhar2026@gmail.com>
+Subject: [PATCH v9 07/10] crypto: acomp - Add bit to indicate segmentation support
+Date: Sun, 27 Dec 2026 03:22:22 -0800
+Message-Id: <20261227112225.32140-8-kanchanapsridhar2026@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261227112225.32140-1-kanchanapsridhar2026@gmail.com>
 References: <20261227112225.32140-1-kanchanapsridhar2026@gmail.com>
@@ -115,18 +116,18 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Rspamd-Queue-Id: 0FA61A0004
+X-Rspamd-Queue-Id: DD5FB100005
 X-Rspamd-Server: rspam03
-X-Stat-Signature: rjzcw6wi46jjiuk7hjyfg4fpb9qfjn9x
+X-Stat-Signature: me4qz8wbpmsnfcyr9iky93guib7sttwd
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798370573-677224
-X-HE-Meta: U2FsdGVkX18p3LNuu3kp4NagJ5nu+6TJOA49f4ERdTma7OpaXpUH5m2/lK8+oQs6heGPQ+ZgoN0kvPtk+yZ3xtE7IYsal/C/nn5xNW6rGsu2lHkrpWM5Dl0M1B+XHlz4vDXHN+bPKnOMg+MaG4uzoPAF5OSPWG4E3bkw5rWP7Jaq6tjZdI4umIT+f2xpRcgZ67ovRVRecoeS33GkrlVVt74SmBrkZaOtHSvqMoG+r3Cmo4pjHhl9bzZm3MJg14yoUaHRqPCW4mM9/6mf0R9b8cVu/CGnJae9yGaZfyjizdVtzrViU4I5J6Ovgz+58qK7rARMk6zg2z7wD8/KJ0BWDZOS5U8bh5ZtD0WDwbOl2EpJFqLOV4l//tapG6kA6yiVn5l9e09pq7VkKx+8wW0q7FoF3XDvBH7NqD2OyutakSUDjTIkOjj1uDF9a7DWSQJlUYrz/iFhNkSyplHVD+NmrBGikyreaV5AIvu8mYqqqPi+OVFQrAZrQhAxhU0YXYhOaLfsGsMeh1fj2R7uAx3H+Smg/dKqK5OeV+jhe6vnwQF0Vl/2nLGIP5n4b9rFpkmMftXtYPOrJd+AZnkLdKInqEWsMYfS0oHOq+VsbL7NG6dW6qHShF9c95nxFmMe80Uco0KTyFhujNXKjcAZ/lwd+sfzHuGxM6O9ceMP1O3DJtjqoYuUAtH97YyPEzi8D5HgG/3L2no52eh1cs39wH1sbDhqH9nvhk8FvGPmTn1C/Ry6eK7EeDwz8Wjr3eV0lmweLyzyQ7Yr/XF20lrrg7Ilq60RZk6Tv7hkrkaW6NycRdwgQn8uAtuHpHMz+XFJSPCF53WLtfG7QOMVmoANPDRx0KvWD8IcCq6td8dl4OI3lptBwcImsergfjcrC5Bi3kau/mYZTI9/R3RrtGiXw1bKNgglkKqTJJORShT5cHLnwEusRw1BhgoMQnEek/8d45TvOXe/niqjzLccVIb631o
- 0zrNNtbs
- B11iTiR0SehGcW7YSM8FjLF5G3dj4BlsgDRasYh3lTtbehlcuGmfgZ62DJndQk6pJmJ0d8SmbsfzaMJ4E6+zyeuFyItidGOB3D7gpe2C+gOdBQr+6wCjexfpF+RxhKKoMMadqXMRH8g58wvoDZIg1LeWwfE+6tSVk3HnEfSlstYMMU0PmJUAFEQvPjc9fsv0aHOIpIVNyh/wsoeKBmlXuvJ2InezfpKeE/tz6m3eQ/S1EzV7SP7bm5IhkfWlQ3clo+d9moxn1LM0/bra58fQIY+k7Yv5414wirXommeASLkVYSqlMibVeyeBZLPeIIXi8PXSzWPz+u8EvmuITWyNOUoIapjNXwHdUXkcGcLs9+nsZMo0VkiQ7RCeiY8zs1gZnUBrjk5feyCL0OYfdXgA9K9/4EXrMeJAvzzTaTDS/PGPyaAL3elEWroNLw5VUB57xRnV0ITDvlIQzqepI0qaXV6dWIrgsevGebTFRKPcZNLVyo18yoCcNWumTamiKXzKWU7YK8QY9AI9SF26T/fRwA6C9VWejrqRf2DM8GajEz0cMjc5hBILZVJqVxJtcJhQXfLEsDXr0t6cBAcgx6ZCjV1jERWQnwyIuB0t9zyk7SQiIsvms/6yvj+MrPTW+rEmbRLxPXKjLQdlXVlcDvaQadE8Wdw==
+X-HE-Tag: 1798370570-606239
+X-HE-Meta: U2FsdGVkX1+Uq8yN4xKNxD3fmlL4qazMpF/jqd+FX7ewL8AIJ1xOhWtoSvgUoW+5TSM8EgLLCd42DJZDNQmM67BjFI6JGp5M9obRZM9lr0OONQOhr92Maep6eLEpkrRpjM96K0bpho6oLbwVAKugc3HIh/0YrAh2heyZaH99oB6QP6rdxhz57f9EIXb8B0tsVYdnMPM3LmbfKChvO+4KmkfU6dU4VREW504eVbKHTTCaxNW3dLhM0YUPyrtcZIrGEVC8BLJ6XR0YZC24WOulWsoUmQLUtKTv5dkIV93/bqYA4DFMe+BIOp6PeWOq1yvyZ2ujyAnMEeax7bjnAA1qcnc4ZTEL2XgDQpAROfwn0rg0JY3kSzUOsAkPRNILqSHK7tyzz/sCKU6IIkUS4aO6c6LtqMv3pZLVdrb1sT4ZhmhBvsdwQbdnqA/2LTVQCbM/csfdKnn/npxvrY353zDMznrvsCRubCXlhnZSl92khlvBRZG08wQ568v15nkra6GzzHJpDO2JZYnypNXH+FWE7AxOpkqj+lDOfamRQ3TX20E5zunsS8YECdU7svdMXop8pWnoQX60yxGzUvN1nXBjMu8S/7b1gHSSh27eqmmWKWOIXf42oS+pWcFcUIz4xWpOdJYIPJff3iqJm9XOMGZyO7dKapgAHup98UAIeaatVyc1pxwh9WXmBW5O4qY1x5lqr91HgGHEhUjyM5TDdBPhie7j3hI9f/VGt2IWgnRO/QVb93+lpwKLkgAiTK8ZzCMX3Fb1DZDF6WDgitKpvh6rFvMG8c98MnBa1zMAZI8+KdNKNkLkHTzolAiBevyjxJwNVo8wRwlvH9cOJWjnZxX/njtu8sFI32cm0h47tOJSKxOFnIvlaMxZSWbYf3eqVAJfzAevGttMvE4995CUDWAJ6RG5/sAIXo08g3aMzRZJTdeFOiD2nv8fE15KVnxTB+WBuO0wHjFr9YkxAJxFz+H
+ oyfAgMAQ
+ BaL+82T5Rfcr4eroguO8NtlO7Rs6+5422IcQkWMP5ak7e74sZ+W36LArCErue8XoK/cUy6F+R1hVPdzYqN0VE39g7NLb34aIuATEgP9JSFjLoLzEuHGtnNwdECQv4ACs9e8atO4nVGKCXoBU+J8g1GqlEneRObk/4aK7jdFWX+4o8zPKIFAZiCbEshW0+E8NY6OOREx0PBCNKwEwzGiga9unKJHC+BJm3KrqfB6Fmu7pwb4UE5qvPgkrnF5jMODTvPP3gf5wlUbmlCcvJQrJBKpd4qFR8rcZxhQyswfJFvAAfL3DvAQ1/Eyl4ZUq3qy4yxhhSbHMXQmKVm2GPJqQlEyqiss1kNxAQqPOqbqcGDAsFGyMys+6uh3+9fv05VCOjEETK3UbByNzAtrmIJ/yWnornXJh/+OwrbIo4f62XQP0S/qS4U9+x0lM1Qkeua6a3BbMv02KOuKicNwQZ+2cBPaw0D/r/mNB0YP4sXoV4wKqIWRektYl2Xtq76zVFaKbCETr+Zj9GRMoIxGxm1HfIxfggVpx4xcvf9jINyCZy5yrXS1VczJv8FYN5U26nsrx8lcCvdKLLIJKDZYXVRwmGsk34pzMKFP4Qe4zH2GQXGSIDnSO+lk2IdRXhbHfFAgpOy0/OZrwLnphMi0x/YbSCwlZsOGvHXdNrO3AmdnzyAFaXSQ7m47kXnZWWnV8bjmy19fUPG3k1MurjFNAdQaTmTWYFuA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -135,105 +136,68 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This commit adds a @batch_size data member to struct acomp_alg.
+This patch adds segmentation support for compression.
 
-An acomp_alg compression algorithm that supports batching of
-compressions must register segmentation support and provide a
-@batch_size greater than 1, representing the maximum batch-size that the
-compressor supports, so that kernel users of crypto_acomp, such as
-zswap, can allocate resources for submitting multiple compress jobs that
-can be batched, and invoke batching of compressions.
+Add a bit to the crypto_alg flags to indicate support for segmentation.
+Also add a helper for acomp to test whether a given tfm supports
+segmentation.
 
-The new crypto_acomp_batch_size() API queries the crypto_acomp's
-acomp_alg for the batch-size. If the acomp_alg has registered a
-@batch_size greater than 1, this is returned. If not, a default of "1"
-is returned.
-
-zswap can invoke crypto_acomp_batch_size() to query the maximum number
-of requests that can be batch compressed. Based on this, zswap
-can use the minimum of any zswap-specific upper limits for batch-size
-and the compressor's max @batch_size, to allocate batching resources.
-
-This enables zswap to compress multiple pages as a batch to improve
-swapout performance and memory savings.
-
+Co-developed-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Kanchana P Sridhar <kanchana.p.sridhar@intel.com>
 Signed-off-by: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 ---
- crypto/acompress.c                  | 14 ++++++++++++++
- include/crypto/acompress.h          | 12 ++++++++++++
- include/crypto/internal/acompress.h |  3 +++
- 3 files changed, 29 insertions(+)
+ include/crypto/algapi.h             | 5 +++++
+ include/crypto/internal/acompress.h | 5 +++++
+ include/linux/crypto.h              | 3 +++
+ 3 files changed, 13 insertions(+)
 
-diff --git a/crypto/acompress.c b/crypto/acompress.c
-index 738e7fcdc955..a471ef782507 100644
---- a/crypto/acompress.c
-+++ b/crypto/acompress.c
-@@ -360,6 +360,20 @@ int crypto_acomp_decompress(struct acomp_req *req)
+diff --git a/include/crypto/algapi.h b/include/crypto/algapi.h
+index 05deea9dac5e..7d406cfe5751 100644
+--- a/include/crypto/algapi.h
++++ b/include/crypto/algapi.h
+@@ -280,6 +280,11 @@ static inline bool crypto_tfm_req_virt(struct crypto_tfm *tfm)
+ 	return tfm->__crt_alg->cra_flags & CRYPTO_ALG_REQ_VIRT;
  }
- EXPORT_SYMBOL_GPL(crypto_acomp_decompress);
  
-+unsigned int crypto_acomp_batch_size(struct crypto_acomp *tfm)
++static inline bool crypto_tfm_req_seg(struct crypto_tfm *tfm)
 +{
-+	if (crypto_acomp_req_seg(tfm) &&
-+	    crypto_comp_alg_common(tfm)->base.cra_type == &crypto_acomp_type) {
-+		struct acomp_alg *alg = crypto_acomp_alg(tfm);
-+
-+		if (alg->batch_size > 1)
-+			return alg->batch_size;
-+	}
-+
-+	return 1;
++	return tfm->__crt_alg->cra_flags & CRYPTO_ALG_REQ_SEG;
 +}
-+EXPORT_SYMBOL_GPL(crypto_acomp_batch_size);
 +
- void comp_prepare_alg(struct comp_alg_common *alg)
+ static inline u32 crypto_request_flags(struct crypto_async_request *req)
  {
- 	struct crypto_alg *base = &alg->base;
-diff --git a/include/crypto/acompress.h b/include/crypto/acompress.h
-index 0eaffe6dd066..bfbc38de0ce5 100644
---- a/include/crypto/acompress.h
-+++ b/include/crypto/acompress.h
-@@ -606,6 +606,18 @@ int crypto_acomp_compress(struct acomp_req *req);
-  */
- int crypto_acomp_decompress(struct acomp_req *req);
- 
-+/**
-+ * crypto_acomp_batch_size() -- Get the algorithm's batch size
-+ *
-+ * Function returns the algorithm's batch size for batching operations
-+ *
-+ * @tfm:	ACOMPRESS tfm handle allocated with crypto_alloc_acomp()
-+ *
-+ * Return:	@tfm's acomp_alg's @batch_size, if it has defined a
-+ *		@batch_size greater than 1; else return 1.
-+ */
-+unsigned int crypto_acomp_batch_size(struct crypto_acomp *tfm);
-+
- static inline struct acomp_req *acomp_request_on_stack_init(
- 	char *buf, struct crypto_acomp *tfm)
- {
+ 	return req->flags & ~CRYPTO_TFM_REQ_ON_STACK;
 diff --git a/include/crypto/internal/acompress.h b/include/crypto/internal/acompress.h
-index cb1da5e8dc6a..b75060ab09df 100644
+index c50697b7052f..3020b670ce00 100644
 --- a/include/crypto/internal/acompress.h
 +++ b/include/crypto/internal/acompress.h
-@@ -28,6 +28,8 @@
-  *
-  * @compress:	Function performs a compress operation
-  * @decompress:	Function performs a de-compress operation
-+ * @batch_size:	Maximum batch-size for batching compress/decompress
-+ *		operations.
-  * @init:	Initialize the cryptographic transformation object.
-  *		This function is used to initialize the cryptographic
-  *		transformation object. This function is called only once at
-@@ -47,6 +49,7 @@
- struct acomp_alg {
- 	int (*compress)(struct acomp_req *req);
- 	int (*decompress)(struct acomp_req *req);
-+	unsigned int batch_size;
- 	int (*init)(struct crypto_acomp *tfm);
- 	void (*exit)(struct crypto_acomp *tfm);
+@@ -189,6 +189,11 @@ static inline bool crypto_acomp_req_virt(struct crypto_acomp *tfm)
+ 	return crypto_tfm_req_virt(&tfm->base);
+ }
  
++static inline bool crypto_acomp_req_seg(struct crypto_acomp *tfm)
++{
++	return crypto_tfm_req_seg(&tfm->base);
++}
++
+ void crypto_acomp_free_streams(struct crypto_acomp_streams *s);
+ int crypto_acomp_alloc_streams(struct crypto_acomp_streams *s);
+ 
+diff --git a/include/linux/crypto.h b/include/linux/crypto.h
+index bfad00a1339c..f06441c8310d 100644
+--- a/include/linux/crypto.h
++++ b/include/linux/crypto.h
+@@ -138,6 +138,9 @@
+ /* Set if the algorithm cannot have a fallback (e.g., phmac). */
+ #define CRYPTO_ALG_NO_FALLBACK		0x00080000
+ 
++/* Set if the algorithm supports segmentation. */
++#define CRYPTO_ALG_REQ_SEG		0x00100000
++
+ /* The high bits 0xff000000 are reserved for type-specific flags. */
+ 
+ /*
 -- 
 2.39.5
 
