@@ -1,144 +1,142 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2D8EA606A323
-	for <linux-mm@archiver.kernel.org>; Sun, 27 Dec 2026 11:30:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9CDFF606A31A
+	for <linux-mm@archiver.kernel.org>; Sun, 27 Dec 2026 12:21:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rcabOTjK
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VP9Cco8N
 Received: by kanga.kvack.org (Postfix)
-	id 4201D6B05D8; Sun, 27 Dec 2026 06:30:22 -0500 (EST)
+	id 72B3E6B05DA; Sun, 27 Dec 2026 07:21:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3D0896B05D9; Sun, 27 Dec 2026 06:30:22 -0500 (EST)
+	id 6B5156B05DB; Sun, 27 Dec 2026 07:21:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 299A36B05DA; Sun, 27 Dec 2026 06:30:22 -0500 (EST)
+	id 555286B05DC; Sun, 27 Dec 2026 07:21:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 028226B05D8
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 06:30:21 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 4B33EA7F9B
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 11:30:21 +0000 (UTC)
-X-FDA: 85589544642.18.B2DA0D3
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 49F3A1A000E
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 11:30:19 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=rcabOTjK;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf19.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.128.173 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1798371019;
-	b=PfreFNtOwkHCduikrGb0XTbHrjazcZhVqM8XSjWq9c4ApPYnFHVNPhnw+9cQlBgc5GM3h+
-	9o8atEdxuEv5fG8I6/TyeXqnxkQrv8ojM0PXzIXnYxiccYMU/Vd3a9j5zwj4AtR3U4q7CH
-	GMcgN7AYu3qmWI9VCkngK2CMTF8KN0E=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798371019;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 1B1596B05DA
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 07:21:19 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 7097BA042C
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 12:21:18 +0000 (UTC)
+X-FDA: 85589673036.11.5EBF9AA
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	by imf12.hostedemail.com (Postfix) with ESMTP id A7F2F40011
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 12:21:16 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=VP9Cco8N;
+	spf=pass (imf12.hostedemail.com: domain of matthias.goergens@gmail.com designates 74.125.82.179 as permitted sender) smtp.mailfrom=matthias.goergens@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1798374076;
+	b=dRkFxm7br+nC9NsYzVEg8LER3KYgFS0CGfqrkQwthwj6qigOdhXTzaCRFJ7iiKX8lXZtZ/
+	FxZT1MFnzlfkyefXnwBm2pngc0iuW3XD42QNfXasVaN4NPGbo2x7IUYi/7cVwtG34HavdT
+	5ZgyZnZStt1yBwOSDTfFZTldaHC4y4A=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1798374076;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ZvK+wOBlvII6euFKbBo4PehY3u2F2FMWwbomWshNRWI=;
-	b=bbOSWWkOF5Gi2j4kPjbhDQ4KazQA4i8pcQW8F5qX42RvPacX9eFjFL5ag2/V7wkVx2tVb+
-	PxO7tD6Qjd+ANbcPkOhWyUbZTo+axSW5SSj5t0hMBxIAqlGyA4VK6zg1tjBaAJSDnXCvPt
-	bwPw8+djg7lzgGNGbyj5qFNmDAy9cos=
-ARC-Authentication-Results: i=2;
-	imf19.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=rcabOTjK;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf19.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.128.173 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b8f7e93005so37312947b3.1
-        for <linux-mm@kvack.org>; Sun, 27 Dec 2026 03:30:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798371018; cv=none;
-        d=google.com; s=arc-20260327;
-        b=J+RLhjbSMUXkgBGPG6PE3Xmz/rjXxK33MLGG2Gg4DCu6Byg7LPge7PQT5R7FlWaNcR
-         O98QLlOtrgQK3pNO3lM0zE5ga8nOGs2v1SmQDHGXlGR6QFBwJT4sescEqZ0KTP8ClfrG
-         xntmmWNfKRG/BbzhRvoJHyj+Oz9L4dhwpegpxH1dw/p6NCpbvJJZz8jNylbEwZdg/Xde
-         mX16AX5siwMYMsF7bOHWt/1vsN/XpoWdfPsfs3KZP4wFSHOcdWeuKOGWXoi7Sv+B4cRt
-         hgd0Siu6LOcxzVSEzxSu1RueVTVvKeCTfVJZfRwyRUr/izn/iUw0A1ACtlwor/WH8RtG
-         st0Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ZvK+wOBlvII6euFKbBo4PehY3u2F2FMWwbomWshNRWI=;
-        fh=2IpeQ4lfWykUp2Tbqv4Zloe9CfDB8OyEl1f1/H/H+UA=;
-        b=GhxYempbvOkAXj1l202WY+I5oPPxo7ix4oaIyfUJleqLOs1jmKeAza3QRo7Cyuu1sF
-         dVy4o2QvMyrRe5WY8dWy7cCKoNWAR+v/0QoWI9NN8L9ETrEDz2MtCjmKWW9BKXHaRLFv
-         fQjI6cXs5pYgo7giBU+PVD9MAEtTllYHAxQ7GyvkRD57OBzsz6Ke8bKoWE6klyE2Bpeh
-         RrhJJF7KwKdF/e/FqnK3kArScUOgCwEl6km4d6B0CJgqECp5oBkMEEQCWxehObsUI4Av
-         z6K5+WzA/wCQKbe2780d+hKe6VXin1GNFgNumqHwX0xj6VCkvoexBh7CusJSmolIky8r
-         y+xA==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=zmgHqxwmBSMQFtXcXKNRnN4h8+psdolVZ2qTQ1ApCyk=;
+	b=NmsiFfJfl7umtufPfAb4mW3z5c9J68ushpwaQKW264f8IZ3UnagWXFNvjPXPAiraH6tRcd
+	xN5fEEacHT3bj7Mhm8voQRF01euIgu6bkgJ3L+CdBladqk1/9c4Wogpyaq30gwozLr8ZDJ
+	N+MfyM15C8tFyCCS/ji5fwkcdRRXIRg=
+ARC-Authentication-Results: i=1;
+	imf12.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=VP9Cco8N;
+	spf=pass (imf12.hostedemail.com: domain of matthias.goergens@gmail.com designates 74.125.82.179 as permitted sender) smtp.mailfrom=matthias.goergens@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38ab8092b33so7077795eec.1
+        for <linux-mm@kvack.org>; Sun, 27 Dec 2026 04:21:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798371018; x=1798975818; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZvK+wOBlvII6euFKbBo4PehY3u2F2FMWwbomWshNRWI=;
-        b=rcabOTjKofz1Y/BtKTN8epT3MExHw5Wp0EzYC/+HpAog9qHb9IF8vP1cdrKo+eHu+w
-         ajWZUeeMPYUnhvKC3sWHpf6nmg89SnSy0VuYa3P1Yd0b5SFGpYz+O4HpQnGZirBNlQmf
-         aDs01HTpPbAmrA0A9q6iXfOaz149gcDyGrSLHGFcBKX2cQPu1fCxvY920e2npZmdjme9
-         BfWPEa2Z7myqkTM7wU16+iypnftiPzM+TVcrXr6H2gp9KUQCCdRcHkKuDk94lsYIDcxf
-         ZkEVHMTrZGjgYLrh8QYljUiQrnwxa+HKXql36UqTauFrLFR7BfeM+zpfIvB4Rt/9zUP8
-         b67Q==
+        d=gmail.com; s=20260707; t=1798374075; x=1798978875; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zmgHqxwmBSMQFtXcXKNRnN4h8+psdolVZ2qTQ1ApCyk=;
+        b=VP9Cco8NxqSf8TIpJ9RLuU6NR6dPRHWNXlBO5T9o12KyOVQ5HWFxYM9DrK9+Cc3vc4
+         R3ib3mZ8mIX8axcBhf4zKlMFCueROBwGeZGiNIUXO+ev5uDlctnDZr9yDljBQeJmtyGm
+         iQh/+PZRxPo6jR1ROwM1EyRfSO9bBzcBMqNOcPPeW+oxVb9h9X3vT9OA/45QApjvNhDR
+         D2C/uX+Iw0XHC/SHxsAjeyQuAVEiN4taWYmzlz8lhrixUOJYM4zYfICLJrhW/x8I8obF
+         J9tad7hrbKVFfvGlNDq8dtL9K1whl6bcGi6G3GijFVpmKVH/7UcIRLiicUdImFU+5bW0
+         k/Kw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798371018; x=1798975818;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZvK+wOBlvII6euFKbBo4PehY3u2F2FMWwbomWshNRWI=;
-        b=xCApssrPoc83XAk2ZZw7sxPUk0H7L+tDxnJ0WDmtOyEMRtg1Eluy3mama8NHTPXCIf
-         pLrMyHDf/A00DnfR1zKSYaxuZDCZX/y1214BPDaRyW9oEpdPWD0kKO3rYmaEXmeu2aTh
-         2kwDmvzpxFz2ANeKQNN0n/L0TtFCLo/N/OGuKY42qnPck53eN8xs1m771hsIhDGmCT0m
-         dGfZSOCnFRNFlcBLA4LTZ7LCnfsfaz8hEFRnYG0mrHRgY98sIXLklavVQUMUtwREOXP1
-         3klR/u3EViCppyKLlbQkfbk6OOBEMQzz7/74liOTYE1+zrVWWe3pEbKYg4ZocJqAD3LE
-         tEEA==
-X-Forwarded-Encrypted: i=1; AL+hErG+kaC0FHDGhXyl+0O/kfgxlhsYKRnjDG03geEtoVtr7pExX3mTAx2/GHWv51BiKbC8FGfOJCY84w==@kvack.org
-X-Gm-Message-State: AB4q+uGpUV6qNe+62IultV8znez+xncyASwTjtkCToJ2iKRITe8JSSsT
-	tpAHHVBKAu7fMQyZcwNnEnWQiX/f/7BiLssmw0Hug9Xsou2i4G/dSuBNVZCsYnKqhlG/1TutVMB
-	Vc2r0hhWL6K48omnRyHsjkylEUgI30b4=
-X-Gm-Gg: AZFdTZfUaHWU4T09JW8EfG4MXsqSzyDquIKaFvJW9i0XUaAbIAMrC/Cma1zPwnba709
-	6fN5bgmquAhAnDMnpZFHflMpTs8KOxae1HwkacuG2jeSqwRAxm0vJWFrK7bESa5HGXeitzkh53z
-	1x/NuZGZ9wgLnSeJT7jWeUI7TD08ykUUal6yVVxnVbvrqis9mu+MQcwAaVD3ItMjFdxVwGnT0nP
-	jwS02XGmSD+B4j5SdzNFmbwM0D2kWRjidJ1ADhOARddfMaaCghG5dXmHgomhkMKf/u9XaLLo3sU
-	LK0GzgFhItbRl5/nJdBRl+SW9vz/bBh1okbEa8GLibl2Ovc6++Z23PHbtCNRlAZf+/AM2JAqVN0
-	ZdJChdKmK8WfCqDEV7zEYixPyx0hLgEX515wNdcVtTOSjWzkpQYZf5eHjdg==
-X-Received: by 2002:a05:690c:a1d8:b0:8b7:d7e3:b1ff with SMTP id
- 00721157ae682-8b91937f116mr33186037b3.68.1798371018208; Sun, 27 Dec 2026
- 03:30:18 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798374075; x=1798978875;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zmgHqxwmBSMQFtXcXKNRnN4h8+psdolVZ2qTQ1ApCyk=;
+        b=wZuUYBWsDEwkNM5EWxQHUKR4sypOqR+ybq5THNncmMswBthKnrpTLChXF/g+q0yjkD
+         THcCLUYw8zH9Bw8mUVKDuWu0yjGwYe5KwkU5K/Oh0NuGVjWoqwkxkzmbuiyzqWkvQFbV
+         y7OmaBB6UCEhYv8tU0AJ1HT6oFfDlNKLlxEePN6/LiUdrEFZjPSILahvcTPG4YRridbm
+         APjM1KpmrszQMB/fQ5g40AANTabQ85lf6VSLJqPdixziTJl0Qc7bqHwYoc+eJ9lz18E8
+         3z/rYNklsmkAnsyh5qEN4mrinWxDSrS/NGMp59WqV/t9ZKPYqxhtC9OE90ir31ydWniz
+         dHOQ==
+X-Forwarded-Encrypted: i=1; AL+hErF+HpeKB/ixDcF2cOIshrRYIt69HplWm2jW5OoLuNPde5ZwfJ9D0q3+ZiWGHjaiCmkuC3Yx8zD5BQ==@kvack.org
+X-Gm-Message-State: AB4q+uGrGqYdK/esCsErDzyFlCWNBSJWX0GtdnPEhXw+5yrLQ6k+joik
+	TxiZntCBWvEHcbZwjgO6CUATgs7d8/UlO/bCNVDzq65dIDUtPJ5dBIR0
+X-Gm-Gg: AZFdTZc7yPLBXPy6yEobilHb1zUYXZxi5EbqIaAalHiaZS5gYtrD4W+0IjVSuB2x9tD
+	37rm6H45YKq7Ud44KTPPD7f8DCLut5gD4KAZCkG6nl4ENDeG76u/TNejRjpb7VTBELIjmOTKxZV
+	gs7q2uDzeG9hwreyy2PAqszSDri5h66AxbXguKC1T0W5O+61F4LBJNcA54BNv380K/RUygbTc34
+	PaFKqHlYRgAY2N7BYMDQTgKqiV0zJwUfqMhemT5nTrhLy00AEAUyysjL9zt5YKjCLv8iMVtTIV3
+	Aj/ycbN2LCLKvDGK5pY81FR5j29kW9R5tBo9N6WgR6gsenNOtV+NKKUOr1z4PhvesLmD4RGYQLQ
+	Z36skxzGt+OX17iMtzYhlAYu2v0nFI3YnN4kORXrDyk2Ka7M+DD6+GWTQ0dZC7mCIar6RV/dtRt
+	lmtTM0oMOjBMDlzoVF6uoLyEu9Yx4qqvx4rdmazYXY7NcbpwiTCKAaBzfjq49qpLJip/pP2kWGu
+	u1C9bmQtSPBWNnlRWYsPwqp6TAl+U1zEdm+Ys+JW8dY8/Y/qrj5rsLca7m2iA6CR6JkhC0/6LyV
+	7ukmyT2J+LqbDQ+VX21aw/zhma93uGxQFr9eUC3r4VCU1o62Xb8tAVTXGbbp7FIbbNv2sNG20vU
+	JpUNefR6aF+TI/HWDF79KQS+GEXjvIDL7xaVQrZLwQTKU/3ij7poN92wJBZ9ZXXeImKFBfGAU6Q
+	Cy9viRbthvg837oCYn7ABh+FscjjIfD2F1YT4=
+X-Received: by 2002:a05:7300:f692:b0:38a:808c:bc57 with SMTP id 5a478bee46e88-38b278e403cmr23825204eec.22.1798374075011;
+        Sun, 27 Dec 2026 04:21:15 -0800 (PST)
+Received: from spider.bream-herring.ts.net ([103.6.151.236])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm13367224eec.17.2026.12.27.04.21.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 04:21:14 -0800 (PST)
+From: Matthias Goergens <matthias.goergens@gmail.com>
+To: akpm@linux-foundation.org,
+	linux-mm@kvack.org
+Cc: linux-kernel@vger.kernel.org,
+	Matthias Goergens <matthias.goergens@gmail.com>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Rik van Riel <riel@surriel.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Harry Yoo <harry@kernel.org>,
+	Lance Yang <lance.yang@linux.dev>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Kairui Song <kasong@tencent.com>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Minchan Kim <minchan@kernel.org>,
+	Oleksandr Natalenko <oleksandr@natalenko.name>,
+	Brian Geffon <bgeffon@google.com>,
+	Steven Barrett <steven@liquorix.net>,
+	Suleiman Souhlal <suleiman@google.com>,
+	Yu Zhao <yuzhao@google.com>
+Subject: [PATCH 0/3] mm: fix OOM with plenty of free swap
+Date: Sun, 27 Dec 2026 20:21:04 +0800
+Message-ID: <20261227122107.169580-1-matthias.goergens@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261227112225.32140-1-kanchanapsridhar2026@gmail.com>
-In-Reply-To: <20261227112225.32140-1-kanchanapsridhar2026@gmail.com>
-From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Date: Sun, 27 Dec 2026 03:30:05 -0800
-X-Gm-Features: Aa3M54qIR2oAUwtZWxpGELzE7Zk6IqN4WslkGuQtiRX5cMkurNNghqqGohDpLqE
-Message-ID: <CACpmpod_hMFFi5inZ+d3XLuGPM2ErwXVXedyiBqUYw0NUOAGPQ@mail.gmail.com>
-Subject: Re: [PATCH v9 00/10] Batched zswap_store() framework with compression batching
-To: hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, 
-	chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, 
-	herbert@gondor.apana.org.au, davem@davemloft.net, 
-	linux-crypto@vger.kernel.org, kanchanapsridhar2026@gmail.com, 
-	linux-kernel@vger.kernel.org
-Cc: rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org, 
-	baohua@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam02
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: A7F2F40011
+X-Stat-Signature: 4j5k1zo3g9w6yttq3h8y1mre73kxu8mp
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: ox1rci1ei86ooyhbunj5z6ixdxx8xnd7
-X-Rspamd-Queue-Id: 49F3A1A000E
-X-HE-Tag: 1798371019-808339
-X-HE-Meta: U2FsdGVkX1/BmgT22agCKD7FNVl5K0mwG1NLY1x4oJhnop6WGddpnmGd1QcXriAH1EmMUpYTUDb2WoU3gt+g2k4Sr+4s8e5EFvvbEONWJwk2otpCwTQBDtfArXd+EPeje4D4HmRJytahcHuE6hoWwrDOINTnfUBvcWRpfGewPk4mKNDbQ+dUEEctX6iF9wk9nLioOuzdMHkfnG/IpWwBns5YcGuiSnbC3EzXa5KL093aENWsdt0YaBbKQhzTyp4idmegdLudWKT7TqOWtvoKe3x0HD2tiC6de4yU431c+3btLczizqnGZcxIPWwnq3NLSfOuJbnxSZ/rixkYlMWmJUiOTigGmQBe8qrc4Hjcw6tDQo4ZxWIn6lOERSfSP2Z2ke03bPv78AN19l5gjwE3hng9yO5aQyCv51I2UGSGcfnD+6Xa+CRZlTqgCNFC5zyzVycT4QPKiuxp1b3kjHvc147GKUbBvwY2346peasDcq4i54OyHEWu1RmA/Bqo5mtd4eR+KNW+xgWLNKrbksopSSrew06afSuC/6XGy/fbIH70qVoTOyb0MC9XTHO6QaPE9c6wGkApXaTlS2RSiOYY+hL8a5+E04wpTEdq19h5HF2/MJhC+n75acWBo54BadVZXRbPD0XeoQE0GVMWakGnNawrHCJ4Y/+5ZNhekxQukhXaxBDev7E/IzAOZ4b4eKYQCWpLK8pTCYG9tVz7C3Jiv+sg3ers90WDUUcf55YDlrcsYqHtZRD+CJqQttJr37B4DXRmk6KrJAHtO66y3XNiT7+C4p7Bj+oT9qfIMOJ5Gzrjap/V3vnTU0o2Znl0ayG2SvS8wlEfeBbO7D2qv71X9CQTbcusi7BmidRd+Ny+J74tiHvivKduPyy5rjL/Rq9zX//HKuoQELGJM1wNCHieRHezzVTNt99UTOealOPgHhudVOQDNlOcX57SKV6W3aP/HPj9WirmNV2UvNdd2Vd
- 4Rf4t2/r
- d7cXpHO/bpQYWuXbgIfS53OFSYQ5kjx2E1KSTaLkXyiiGvi4D3zE4BSX8aDLjH/snnbfgNzEpI1ylx+/i+N9byJ2jW4ai6/9I5qManY7QoIfjvS0akmtY9TTmoqyjPJu2gSWkcZkpQ0F0PgRCfOX1EEvabxIzmDh0H3pHoX/bfQcEbK611ejK3/RlTgvT28f2a8av+T3wRqHGyx6z6bTwCXAgQEfjJeDcfx34KDJtGC1G8sLHhzZo+qCMze4AtN0C7SmzX+L0p+d+M5O3/jg3sNDgYNpBoFwSYcQmqqFdQJuDFDI2VVRx5FBPJITDgyHsO6U9gui93RSPjYecRS6IROQhbOkTpQMw3IWWSDgMr75h/WPA97D1+c2rjXmzl5D17IKh82ilNOTQt4SaXWZF5tCN1lBiNn1hMTwTv9qO2TKRQBP9XYAJHVoSXDho5GkQSaq9ykN5czoTycLYkp2Sfn38qkl5lkwT80PJRMLc7Lwy+sDeBdv7vIdiy2HZGUpWcnlzdoPyKZBH4+0RvvrYoC8bP4bJk/3j5anmlHCklCwCnNqHEc4++K+/6DzTZSEVPCogIcsvLItI/ZXofe6249qsC1bvcNyHO9wx+cOwF8uAU+trGchcCM2IBkciUfF3mbkodNeXaDRR/N2QsyplJd4uhUh2g5R432YBJN5qRmHlBX62gRAEmx9PJQ==
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798374076-691237
+X-HE-Meta: U2FsdGVkX18f+DCuu8Snb4qwi4swJYGA+1eA2MPrSbqghtaIeLD94a/Oap3stuJyIvFNssld+0KPdZ9ubLz4ZSqfr6MvqNHEMmmQoqjLkjFWs2KKPGqyFFxRY9qN6siJ6TZ/FzGdek4l5wp6YsAs7YASX3IUP0xxDmWyLAxY615KaZmlVV5tJNDZPL5cUrK5BCxNUvV4qY/Q8RUn4GNDwnWN08tSMmbsM8K2IKhJixEv52CXpqcvwCoZ2GHQtIMa89WfJ2Xpj5TPAsg+00txNK1Hhwdp5bwWoCmcfjWDDwmxo9M5pBKzqD/gcGUQg4R53zGriJeUCf53KiYM32sQTtHwGCH0ZL0cqrcW5XMoZg2z2ydUNmRxiw6vT0ezXbxOz9V0Jq2/1Jbe19rIgBeMiu3SoW7J8IbUHAdsvkuhct4mO9N9ivn+uZloY1aoxyUGf/bNC4eqeX8T6P69jHmLCbQBZrABdqm4jwIq7uacs6c1CqQpnd+Mqb6XRBF4jAXbyGDpl7a9P8RMyXNXGPJL4HW3ewi9HCnLkjm+RArPMJQfYq55hssa0EdwT3D+BUp2cJxUi0FgaOX2vbytcFcU5kXUq7E0fpKW3eOuBERnBKLuuY3DdclSR0aHAfOdy4vsOWl90K1QxABNbMuXJpD6X7zA34pYhm9wylPm9oH/uaRKwYjR8wUYjBNY1UkYyHWDTsnEiqIBWxhbWiWQk6ehUC6KitUf+/pzwWUwb1+XCztmbZsqJEKQ1EBL7kl+cObRblzh2MAo6Sunc2IsJ11CWHHU9I+THUVEPCbqJRqJcamxCgfM5xUENZ52bXzeXE8/eBVovbDdHo5PzLBu1VqsE+OUYczIfNhWL838xLOdaKHPxyECXfChDhaKjiHJ2TRRhT/wJenaYfVXHNNBbobPbp/Ci0MVOxhKjO1gM43utoyRTNM3TUxzV2EymFow5bRSq/vo+lEGdq8P8sQzfU5
+ Hq/91/ws
+ WBKwy5FTLRyqMNzUwjCmDCjheH51WlJH/thf6RSMs2oFWinVokrAR7IDN0J5iy0v8CyJ5252xjv4ZjvyxUkxXRqUaEBuCrG4TjJMdTaG7Fe5ONLz7y/OYHfY9yN4z6HJUC+AKOjuOlh3iNQCT0Jt8WSiTaAkBqInWkXPW9CmmNZxhF/NPbUimGoODjFL0UbmCrqsXrATT3kTeH25VjjtH7+NZDs3KOQQGgMn3j5jBqMLWwMkOileGlXZ86rqVc0kfvGIo/iCNdAaKVV7ULCTX3/5nFTZJay94WUvg3tnOTOBsYImc3lCEbRLuymIClTmcyYqVuGVCmBQGPtiqA9YRiLnLpxyCmtBBZEtVZmq8N3aHdYm0CdUOaXy8KEaUOPzSQjCy4bU3T8X8JA5Wa/czHoHgCVxdiPaklT+LZeXsZdnLomUdleRVsq+KkY0C5DVO8YZpppRo1KLlX3R1MKl09q4FcA0E16pLwZkn6eArolmGIpmqViaxaeeGsB7BAXhYTgdJHih+zPHe/betMMUOSvPgIg70UTAUYBUnwDEM1YE7VhSByqYgjzKo2Co/e3+Bp7q+UnKnWe7Ynu5C9wQukl2R4UQZnoe1zcJU4pQ3j0pTTOfaVIyQAHq0tQ6QKkVOijllYlLaRgvSB3cjbPN+SiqaQ9wUXTfj0Vo87wRTXHDLRWwoga/AslzRYofdchSfCZOEkXZyTVsvg34=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -147,56 +145,190 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 27, 2026 at 3:22=E2=80=AFAM Kanchana P. Sridhar
-<kanchanapsridhar2026@gmail.com> wrote:
->
-> v9: Batched zswap_store() framework with compression batching
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-[...]
+Under memory pressure, a VM using MGLRU can OOM with most of its swap free.
+It happens when the host preempts a vCPU that holds something the others
+need for reclaim. The others can't make progress, use up their 16 retries
+before it runs again and declare OOM. My test guests have nothing left to
+kill, so there it's a panic.
 
-Hi Herbert,
+I found three ways to get there:
 
-I just posted v9 that should address most of Sashiko's comments on the
-crypto_acomp patches. Can you please add Reviewed-by/Acked-by, based
-on your code review of v9. Thanks!
+1. A vCPU is splitting a huge page for a swap file and holds the anon_vma
+   lock. The others only trylock it and put back every folio they look at.
+2. A vCPU has cleared PG_lru on the last folio of a generation and is
+   waiting for the lru_lock. The others keep retrying that one folio.
+3. A vCPU is moving the only memcg to the next generation. The others see
+   no memcg to scan.
 
-Hi Nhat, Johannes, Yosry,
+I tested with KVM guests with 4 vCPUs on one host CPU, 768 MB of RAM, THP
+enabled and a swap file on ext4, running a program that uses more memory
+than the guest has. For the table below, the swap file was 2.5 GB, the
+patches were behind a run-time switch, and the kernel logged its last
+reclaim steps on panic, so that I could tell the causes apart.
 
-I was able to further improve batch compression latency in v9. Can you
-please add Reviewed-by/Acked-by, based on your code review of v9.
-Thanks!
+Panics on mainline from 23 December (19ccdec18fd3). The time slice is how
+long the host runs a vCPU before switching; the default is about 3 ms.
 
-Best regards,
-Kanchana
+  memcg  slice     no patches   patch 2 only   patches 1+2   all three
+  off    3 ms      3 of 45      -              0 of 44       -
+  off    20 ms     13 of 30     -              -             0 of 30
+  off    100 ms    29 of 30     28 of 30       0 of 30       0 of 30
+  on     20 ms     7 of 15      -              0 of 15       0 of 15
+  on     100 ms    14 of 15     -              0 of 15       0 of 15
 
-> Kanchana P. Sridhar (10):
->   mm: zswap: Iterate over all NUMA nodes in shrink_memcg()
->   mm: zswap: Store the folio's node id in the zswap_entry
->   mm: zswap: Store large folios in batches
->   mm: zswap: Batched objcg charging/referencing and pool referencing
->   mm: zswap: Batched entry initialization and xarray stores
->   crypto: acomp - Define a unit_size in struct acomp_req to enable
->     batching mm: zswap: Set the unit size for zswap's compression
->     request to PAGE_SIZE
->   crypto: acomp - Add bit to indicate segmentation support
->   crypto: acomp - Add trivial segmentation wrapper
->   crypto: acomp - Add API to get a compression algorithm's batch-size
->   mm: zswap: Batched zswap_compress() for storing large folios in
->     batches
->
->  crypto/acompress.c                  |  81 ++-
->  include/crypto/acompress.h          |  79 ++-
->  include/crypto/algapi.h             |   5 +
->  include/crypto/internal/acompress.h |  11 +-
->  include/linux/crypto.h              |   5 +-
->  include/linux/memcontrol.h          |  15 +-
->  mm/memcontrol.c                     |  29 +-
->  mm/zswap.c                          | 734 +++++++++++++++++++++-------
->  8 files changed, 772 insertions(+), 187 deletions(-)
->
-> --
-> 2.39.5
->
+Almost all of these are cause 1. Cause 2 is what hits v6.18.71 with 3 ms
+slices: 14 of 15 runs panicked unpatched. With patch 2 alone, 14 runs
+passed and one was still going, very slowly, when I stopped it after 420 s.
+Since v7.2 reclaim scans for longer before giving up, which mostly hides
+cause 2.
+
+To reproduce this, run the following program as the only process in a guest
+that shares one host CPU between 4 vCPUs. It exempts itself from the OOM
+killer, so an OOM is a panic.
+
+  /* gcc -O2 -static -pthread -o fill fill.c */
+  #include <pthread.h>
+  #include <stdio.h>
+  #include <stdlib.h>
+  #include <sys/mman.h>
+
+  static char *mem;
+  static long part;
+
+  static void *fill(void *arg)
+  {
+  	for (long i = 0; i < part; i += 4096)
+  		mem[(long)arg * part + i] = 1;
+  	return NULL;
+  }
+
+  int main(int argc, char **argv)
+  {
+  	FILE *f = fopen("/proc/self/oom_score_adj", "w");
+  	pthread_t t[8];
+
+  	fputs("-1000", f);
+  	fclose(f);
+  	part = atol(argv[1]) << 17;
+  	for (int round = 0; round < 6; round++) {
+  		mem = mmap(NULL, 8 * part, PROT_READ | PROT_WRITE,
+  			   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+  		for (long i = 0; i < 8; i++)
+  			pthread_create(&t[i], NULL, fill, (void *)i);
+  		for (int i = 0; i < 8; i++)
+  			pthread_join(t[i], NULL);
+  		munmap(mem, 8 * part);
+  	}
+  	puts("PASS");
+  }
+
+On the host, with a root filesystem that has a shell and fill in /:
+
+  taskset -c 0 qemu-system-x86_64 -accel kvm -cpu host -smp 4 -m 768 \
+    -kernel bzImage -no-reboot -nographic \
+    -drive file=root.img,if=virtio,format=raw \
+    -append "console=ttyS0 panic=-1 root=/dev/vda rw init=/bin/sh"
+
+In the guest:
+
+  mount -t proc proc /proc; mount -t sysfs sysfs /sys
+  echo 1 > /sys/kernel/mm/lru_gen/enabled
+  echo always > /sys/kernel/mm/transparent_hugepage/enabled
+  echo 100 > /proc/sys/vm/swappiness
+  dd if=/dev/zero of=/swapfile bs=1M count=768
+  mkswap /swapfile; swapon /swapfile
+  /fill 1000
+
+That's enough for v6.18.71, which panicked in 3 of 3 runs. For mainline,
+give the QEMU threads a time slice of 100 ms, or it will rarely fail. With
+that, plain 19ccdec18fd3 panicked in 6 of 6 runs and the patched kernel in
+0 of 6. I set the time slice with sched_setattr(), where sched_runtime is
+the time slice for SCHED_OTHER since v6.12. A small wrapper for that,
+scripts that build the guest and compare kernels, and the delays for causes
+2 and 3 are at:
+
+  https://github.com/matthiasgoergens/swapfile-oom-reproducers
+
+With those scripts, plain mainline panicked in 15 of 15 runs with 20 ms
+slices and in 15 of 15 with 100 ms, and the patched kernel in 0 of 15 each.
+They use a smaller swap file and a different config from the runs in the
+table. I haven't checked which difference makes the panic more common with
+20 ms. In most of the panics I got with them, at least 82% of the swap was
+free. The lowest was 70%, on v6.18.71.
+
+I could only trigger cause 3 under KVM by adding a delay. 80 runs without
+patch 3 and without a delay didn't panic (swap partition, no THP, memcg
+on). With 10 or 200 ms added in the middle of every fourth memcg move, 60
+of 60 runs on mainline and v7.4 panicked without patch 3, and 0 of 60 with
+all patches. I saw it once without a delay at that spot, in an emulated
+v6.18.71 guest with delays elsewhere. I don't know of anyone who has hit it
+in practice.
+
+I also ran the patches exactly as posted, without the switch and the
+logging, with memcg on and 100 ms slices: 0 of 30 runs panicked, compared
+to 30 of 30 on plain 19ccdec18fd3. Two runs in an emulated guest with
+PROVE_LOCKING, DEBUG_VM and DEBUG_ATOMIC_SLEEP were clean. Under KVM,
+backports of all three to v6.18.71, plus the fix mentioned below, panicked
+in 0 of 20 runs, and the unpatched kernel in 10 of 10.
+
+For performance, I ran 80 pairs of patched and plain 19ccdec18fd3, in
+random order within each pair, in the same kind of guest with 3 ms slices.
+Patched relative to plain, with 95% confidence intervals:
+
+                                run time               CPU time
+  same test, THP disabled       1.009 (0.946-1.078)    1.007 (0.963-1.066)
+  same test, THP enabled        0.629 (0.592-0.692)    0.633 (0.588-0.672)
+
+Without THP I don't see a difference, but run times within a pair varied by
+19%, so I'd have missed a slowdown of a few percent. That load also never
+splits a huge page, so it hardly exercises the wait in patch 1. With THP, 2
+of the 80 plain runs panicked and none of the patched ones did; those two
+pairs are left out.
+
+The gain with THP comes from patch 1. In 12 shuffled blocks of runs, patch 1
+alone took 0.67 (0.57-0.79) of the unpatched CPU time, patch 2 alone 0.98
+(0.92-1.16) and patch 3 alone 1.03 (0.87-1.28). On the unpatched kernel,
+96% of the pages that reclaim checked were put back because a huge page
+split held the rmap lock, only to be scanned again. With the 4 vCPUs on 4
+host CPUs, patch 1 made no measurable difference (1.01, 0.97-1.10).
+
+I haven't tested large machines, many memcgs, other workloads or latency.
+Patch 1 makes reclaim sleep on the rmap lock at the last three priorities,
+so I'd look for latency problems there first. That includes kswapd and node
+reclaim, which don't OOM themselves when they give up.
+
+Older kernels need one more fix: from 6.4 on, only one CPU can finish
+aging, and the others may give up in the meantime. e348ddb55e8 and
+8b730614e59 fixed that in mainline. I have a small patch for v6.18 and
+v7.4.
+
+Zhaoyang Huang posted "mm/mglru: force aging the lruvec when min_seq
+pinned" in July, for a folio that pinned a generation for another reason.
+That was considered too heavy, and Barry Song asked why not simply promote
+the folio. Patch 2 does that.
+
+David Stevens posted "mm/mglru: fix cases where the memcg LRU stalls" this
+month. Its first patch helps while a memcg waits for another CPU to finish
+aging, but it doesn't close the gap that patch 3 is about. The two series
+apply together. I haven't tested the combination.
+
+I used AI assistants for most of this work. They traced the three
+causes, wrote the patches and the reproducers, ran the tests described
+above and drafted this text. I asked them to find the cause of the panics,
+to investigate the runs that still failed with the first fix, and to
+measure the speed.  I read and edited the fixes and commit descriptions,
+and ran the reproducers and tests.
+
+Matthias Goergens (3):
+  mm/vmscan: wait for a contended rmap lock before giving up on reclaim
+  mm/mglru: don't let a page held by another CPU pin its generation
+  mm/mglru: wait for a memcg that is changing its generation
+
+ include/linux/rmap.h |  4 ++--
+ mm/rmap.c            |  5 +++--
+ mm/vmscan.c          | 40 +++++++++++++++++++++++++++++++++++++---
+ 3 files changed, 42 insertions(+), 7 deletions(-)
+
+
+base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
 
