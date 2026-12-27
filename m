@@ -1,95 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9CDFF606A31A
-	for <linux-mm@archiver.kernel.org>; Sun, 27 Dec 2026 12:21:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8C301606A31F
+	for <linux-mm@archiver.kernel.org>; Sun, 27 Dec 2026 12:21:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VP9Cco8N
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ITq430N+
 Received: by kanga.kvack.org (Postfix)
-	id 72B3E6B05DA; Sun, 27 Dec 2026 07:21:19 -0500 (EST)
+	id A382F6B05DB; Sun, 27 Dec 2026 07:21:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6B5156B05DB; Sun, 27 Dec 2026 07:21:19 -0500 (EST)
+	id 9E8CD6B05DD; Sun, 27 Dec 2026 07:21:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 555286B05DC; Sun, 27 Dec 2026 07:21:19 -0500 (EST)
+	id 8892A6B05DE; Sun, 27 Dec 2026 07:21:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 1B1596B05DA
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 07:21:19 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 7097BA042C
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 12:21:18 +0000 (UTC)
-X-FDA: 85589673036.11.5EBF9AA
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	by imf12.hostedemail.com (Postfix) with ESMTP id A7F2F40011
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 12:21:16 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=VP9Cco8N;
-	spf=pass (imf12.hostedemail.com: domain of matthias.goergens@gmail.com designates 74.125.82.179 as permitted sender) smtp.mailfrom=matthias.goergens@gmail.com;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 9E4D16B05DB
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 07:21:26 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 7C4B5C040D
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 12:21:25 +0000 (UTC)
+X-FDA: 85589673330.09.1307030
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	by imf01.hostedemail.com (Postfix) with ESMTP id A4E3240009
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 12:21:22 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=ITq430N+;
+	spf=pass (imf01.hostedemail.com: domain of matthias.goergens@gmail.com designates 74.125.82.169 as permitted sender) smtp.mailfrom=matthias.goergens@gmail.com;
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798374076;
-	b=dRkFxm7br+nC9NsYzVEg8LER3KYgFS0CGfqrkQwthwj6qigOdhXTzaCRFJ7iiKX8lXZtZ/
-	FxZT1MFnzlfkyefXnwBm2pngc0iuW3XD42QNfXasVaN4NPGbo2x7IUYi/7cVwtG34HavdT
-	5ZgyZnZStt1yBwOSDTfFZTldaHC4y4A=
+	t=1798374082;
+	b=Z5r6tzbWhoK8M4guVrWS9x1J4tFRoBUFKX683YhcdIS3Uq+toaZxg8B9iwiT1t2MPhWoB0
+	V6roYRw8rE5jowyRsS+rj5y405XEB8BtReaLm7ghbsfmIg0H8yMruGgNhYpHU0FS8Fucnu
+	KdrQ/H9U3gWthf0zGI4hG+CmjafFda4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798374076;
+	s=arc-20220608; t=1798374082;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=zmgHqxwmBSMQFtXcXKNRnN4h8+psdolVZ2qTQ1ApCyk=;
-	b=NmsiFfJfl7umtufPfAb4mW3z5c9J68ushpwaQKW264f8IZ3UnagWXFNvjPXPAiraH6tRcd
-	xN5fEEacHT3bj7Mhm8voQRF01euIgu6bkgJ3L+CdBladqk1/9c4Wogpyaq30gwozLr8ZDJ
-	N+MfyM15C8tFyCCS/ji5fwkcdRRXIRg=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=CTL2mMMEykVb9jSYOIfE6HPrxBRNOCf1GdL3UWiBVuo=;
+	b=zwjd8H1z/Z8tyhg0i370v1r1Tyi0F3/7xKT1il/J3HaMQDAdkEbN4zieUm30o36Fj8AQY4
+	rJdKPPyCL7ufDOPH9LM9kJa6MqRMSHJF/XZ5KAbwxs0fiPvUFVNQ123R3Y0qLtbrGxIyhV
+	ZdbZTd7/+zCGf5CY2MFZAgxeyqKYycI=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=VP9Cco8N;
-	spf=pass (imf12.hostedemail.com: domain of matthias.goergens@gmail.com designates 74.125.82.179 as permitted sender) smtp.mailfrom=matthias.goergens@gmail.com;
+	imf01.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=ITq430N+;
+	spf=pass (imf01.hostedemail.com: domain of matthias.goergens@gmail.com designates 74.125.82.169 as permitted sender) smtp.mailfrom=matthias.goergens@gmail.com;
 	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38ab8092b33so7077795eec.1
-        for <linux-mm@kvack.org>; Sun, 27 Dec 2026 04:21:16 -0800 (PST)
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso7741993eec.0
+        for <linux-mm@kvack.org>; Sun, 27 Dec 2026 04:21:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798374075; x=1798978875; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zmgHqxwmBSMQFtXcXKNRnN4h8+psdolVZ2qTQ1ApCyk=;
-        b=VP9Cco8NxqSf8TIpJ9RLuU6NR6dPRHWNXlBO5T9o12KyOVQ5HWFxYM9DrK9+Cc3vc4
-         R3ib3mZ8mIX8axcBhf4zKlMFCueROBwGeZGiNIUXO+ev5uDlctnDZr9yDljBQeJmtyGm
-         iQh/+PZRxPo6jR1ROwM1EyRfSO9bBzcBMqNOcPPeW+oxVb9h9X3vT9OA/45QApjvNhDR
-         D2C/uX+Iw0XHC/SHxsAjeyQuAVEiN4taWYmzlz8lhrixUOJYM4zYfICLJrhW/x8I8obF
-         J9tad7hrbKVFfvGlNDq8dtL9K1whl6bcGi6G3GijFVpmKVH/7UcIRLiicUdImFU+5bW0
-         k/Kw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798374075; x=1798978875;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798374081; x=1798978881; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zmgHqxwmBSMQFtXcXKNRnN4h8+psdolVZ2qTQ1ApCyk=;
-        b=wZuUYBWsDEwkNM5EWxQHUKR4sypOqR+ybq5THNncmMswBthKnrpTLChXF/g+q0yjkD
-         THcCLUYw8zH9Bw8mUVKDuWu0yjGwYe5KwkU5K/Oh0NuGVjWoqwkxkzmbuiyzqWkvQFbV
-         y7OmaBB6UCEhYv8tU0AJ1HT6oFfDlNKLlxEePN6/LiUdrEFZjPSILahvcTPG4YRridbm
-         APjM1KpmrszQMB/fQ5g40AANTabQ85lf6VSLJqPdixziTJl0Qc7bqHwYoc+eJ9lz18E8
-         3z/rYNklsmkAnsyh5qEN4mrinWxDSrS/NGMp59WqV/t9ZKPYqxhtC9OE90ir31ydWniz
-         dHOQ==
-X-Forwarded-Encrypted: i=1; AL+hErF+HpeKB/ixDcF2cOIshrRYIt69HplWm2jW5OoLuNPde5ZwfJ9D0q3+ZiWGHjaiCmkuC3Yx8zD5BQ==@kvack.org
-X-Gm-Message-State: AB4q+uGrGqYdK/esCsErDzyFlCWNBSJWX0GtdnPEhXw+5yrLQ6k+joik
-	TxiZntCBWvEHcbZwjgO6CUATgs7d8/UlO/bCNVDzq65dIDUtPJ5dBIR0
-X-Gm-Gg: AZFdTZc7yPLBXPy6yEobilHb1zUYXZxi5EbqIaAalHiaZS5gYtrD4W+0IjVSuB2x9tD
-	37rm6H45YKq7Ud44KTPPD7f8DCLut5gD4KAZCkG6nl4ENDeG76u/TNejRjpb7VTBELIjmOTKxZV
-	gs7q2uDzeG9hwreyy2PAqszSDri5h66AxbXguKC1T0W5O+61F4LBJNcA54BNv380K/RUygbTc34
-	PaFKqHlYRgAY2N7BYMDQTgKqiV0zJwUfqMhemT5nTrhLy00AEAUyysjL9zt5YKjCLv8iMVtTIV3
-	Aj/ycbN2LCLKvDGK5pY81FR5j29kW9R5tBo9N6WgR6gsenNOtV+NKKUOr1z4PhvesLmD4RGYQLQ
-	Z36skxzGt+OX17iMtzYhlAYu2v0nFI3YnN4kORXrDyk2Ka7M+DD6+GWTQ0dZC7mCIar6RV/dtRt
-	lmtTM0oMOjBMDlzoVF6uoLyEu9Yx4qqvx4rdmazYXY7NcbpwiTCKAaBzfjq49qpLJip/pP2kWGu
-	u1C9bmQtSPBWNnlRWYsPwqp6TAl+U1zEdm+Ys+JW8dY8/Y/qrj5rsLca7m2iA6CR6JkhC0/6LyV
-	7ukmyT2J+LqbDQ+VX21aw/zhma93uGxQFr9eUC3r4VCU1o62Xb8tAVTXGbbp7FIbbNv2sNG20vU
-	JpUNefR6aF+TI/HWDF79KQS+GEXjvIDL7xaVQrZLwQTKU/3ij7poN92wJBZ9ZXXeImKFBfGAU6Q
-	Cy9viRbthvg837oCYn7ABh+FscjjIfD2F1YT4=
-X-Received: by 2002:a05:7300:f692:b0:38a:808c:bc57 with SMTP id 5a478bee46e88-38b278e403cmr23825204eec.22.1798374075011;
-        Sun, 27 Dec 2026 04:21:15 -0800 (PST)
+        bh=CTL2mMMEykVb9jSYOIfE6HPrxBRNOCf1GdL3UWiBVuo=;
+        b=ITq430N+K7MMQthEP1qdLRyGNoWN6E6b0XLsFsbr6QK+X/aDiGsB9onrpF1DOlyW7c
+         y+CYId9FLTwH5TfqLA+MhakeQ2tO2bD3InPLvzQdK3uEGhG2oJV9rTgHms88bFrw9+w7
+         FwJfdEVUiHo6FDKTHZQwRYHtVurtJxdH/D7iW87+ufFoa3SF4j6xc4syHaV4xAA1kZik
+         bQVkT3TNqki3AUAv3tOGCZJPjCXID00jwQYA47XoYCNxUivbNEULSPSn06ITVU7qjeul
+         zPNINOQxxYWZFD9wBqM0qIFvvdD5UEIKWLggFuFiHC61eVzEsbDDHf+0mPILQtrNIVrk
+         5mSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798374081; x=1798978881;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CTL2mMMEykVb9jSYOIfE6HPrxBRNOCf1GdL3UWiBVuo=;
+        b=GxEPN5iCdu6oCcZvixJjY0NEOSqj/4NnBLjkQSdnmbIhE/huqvg5V7aRyLsR5/6+BF
+         dHdbgDEW610sie6CBV7fazqB/QGYpFMBv4zjAA2scxNM19eOFpK9XAObCfwbyV5Fp/VZ
+         rpy8k1xDOz/+Lat1W+V2gQIG3bB8sG6uC7EJ4YFURBylhJ86S4KGm5v6OM5815wLvvsM
+         ScFu9v+HTBWoBWDaFVU22ty28nQQj+279UE5Vm4o35PiINCqUp/mzL1hbN4L/ecIAAIW
+         pD6bsX+GrhaSUPSdAeDXOV3Wzl3kGTWp7NTdezQYYaAGz6MO92CrgVEeeH9R99h4pl7n
+         4Jhw==
+X-Forwarded-Encrypted: i=1; AL+hErHXmwwcwi0P7s+g0OAdToq/0i/EUbX1SHpXOiayHH4g+A3otiIfp8TiqCqHouy6tSqgEF7JiXXiew==@kvack.org
+X-Gm-Message-State: AB4q+uGRkEbixUX8EumPW2Q2B4Z6+qOFYoMRvK2Ki7jzjfJvNUNtdwNQ
+	9eI5/rg10zVz/ZQLp/H4+SeLGrWZJvvHahWt7Yd0xio5T1PQ3d3ZUIYw
+X-Gm-Gg: AZFdTZf4y3nZ+YowD5YWzeawcwzBtrXhOvAmvSp9aZIrVu+L0F9oNJi4xdbmGuSNrbm
+	KF8thRgdoLGX5TjTYW0GIo4Xr6nPYyxtWJK6iQi5UoICqc1nd9Jevelzi7aInUz1ALsBpBAUB7c
+	YIztX+2StHYHcvYG7S3Gl4bJ+07iATDlLrt561cBIKNqXFEpTva1lgrsyEkpmEpUrTJHWeKhtby
+	02wg8vG5jIEllULjMEeq1enGh1kUapqfupAhTrBWTl6hSKRPRSqErNL6OoS5ks2pMPR22u0zC2G
+	AgJvyrouqAUjW3rvcyveG17JgD49onDhYgsnUfdmkvC3shrWLgyNxNoCwq+ZgSnXYy5q3zmIPGT
+	QC03+Yk9CGEZcPv0jgGJgM0vM7G415XBVg+LJi8EyH7/BBX5hyqXdbt86VieFOWTKfDNGr22I8i
+	Z/758+Q840ln68GifSob/jvRwMsZcD9WMfn4WWfRYnT/7fAlPxALi5JcGAhNab7J8uh8mL0lqk9
+	Ezl02sctOVL0W8BnAAhRh+pIDlfcWLZw0+AX5KAXUPQzY36SWsr3VAoQy12cc9GEwtN1VI+t5Wj
+	zq2RXa9QhBNunwxf91OnOGWcnNoLoGMDVCbWrlguFk6gQfBwXTiVCCNTWdwipYxeRpIGoLcU4Mb
+	9buvXAMlXP7TfkjE5Dh8+AtnAOJU7dmIAOoImZh9UiTOsrIDXrZuQLBTd1OBIybH2tc21gArP0f
+	BeW3Tfzv3zQTAnZz9pDILQTujf0QfqQUFOD8k=
+X-Received: by 2002:a05:7300:d709:b0:386:abe8:32b0 with SMTP id 5a478bee46e88-38b2785a2f5mr25512929eec.8.1798374081255;
+        Sun, 27 Dec 2026 04:21:21 -0800 (PST)
 Received: from spider.bream-herring.ts.net ([103.6.151.236])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm13367224eec.17.2026.12.27.04.21.09
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm13367224eec.17.2026.12.27.04.21.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 04:21:14 -0800 (PST)
+        Sun, 27 Dec 2026 04:21:20 -0800 (PST)
 From: Matthias Goergens <matthias.goergens@gmail.com>
 To: akpm@linux-foundation.org,
 	linux-mm@kvack.org
@@ -117,26 +118,28 @@ Cc: linux-kernel@vger.kernel.org,
 	Steven Barrett <steven@liquorix.net>,
 	Suleiman Souhlal <suleiman@google.com>,
 	Yu Zhao <yuzhao@google.com>
-Subject: [PATCH 0/3] mm: fix OOM with plenty of free swap
-Date: Sun, 27 Dec 2026 20:21:04 +0800
-Message-ID: <20261227122107.169580-1-matthias.goergens@gmail.com>
+Subject: [PATCH 1/3] mm/vmscan: wait for a contended rmap lock before giving up on reclaim
+Date: Sun, 27 Dec 2026 20:21:05 +0800
+Message-ID: <20261227122107.169580-2-matthias.goergens@gmail.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261227122107.169580-1-matthias.goergens@gmail.com>
+References: <20261227122107.169580-1-matthias.goergens@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: A4E3240009
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: A7F2F40011
-X-Stat-Signature: 4j5k1zo3g9w6yttq3h8y1mre73kxu8mp
+X-Stat-Signature: oan63t9q99ec3aw8twnn49st7jcyy4cf
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798374076-691237
-X-HE-Meta: U2FsdGVkX18f+DCuu8Snb4qwi4swJYGA+1eA2MPrSbqghtaIeLD94a/Oap3stuJyIvFNssld+0KPdZ9ubLz4ZSqfr6MvqNHEMmmQoqjLkjFWs2KKPGqyFFxRY9qN6siJ6TZ/FzGdek4l5wp6YsAs7YASX3IUP0xxDmWyLAxY615KaZmlVV5tJNDZPL5cUrK5BCxNUvV4qY/Q8RUn4GNDwnWN08tSMmbsM8K2IKhJixEv52CXpqcvwCoZ2GHQtIMa89WfJ2Xpj5TPAsg+00txNK1Hhwdp5bwWoCmcfjWDDwmxo9M5pBKzqD/gcGUQg4R53zGriJeUCf53KiYM32sQTtHwGCH0ZL0cqrcW5XMoZg2z2ydUNmRxiw6vT0ezXbxOz9V0Jq2/1Jbe19rIgBeMiu3SoW7J8IbUHAdsvkuhct4mO9N9ivn+uZloY1aoxyUGf/bNC4eqeX8T6P69jHmLCbQBZrABdqm4jwIq7uacs6c1CqQpnd+Mqb6XRBF4jAXbyGDpl7a9P8RMyXNXGPJL4HW3ewi9HCnLkjm+RArPMJQfYq55hssa0EdwT3D+BUp2cJxUi0FgaOX2vbytcFcU5kXUq7E0fpKW3eOuBERnBKLuuY3DdclSR0aHAfOdy4vsOWl90K1QxABNbMuXJpD6X7zA34pYhm9wylPm9oH/uaRKwYjR8wUYjBNY1UkYyHWDTsnEiqIBWxhbWiWQk6ehUC6KitUf+/pzwWUwb1+XCztmbZsqJEKQ1EBL7kl+cObRblzh2MAo6Sunc2IsJ11CWHHU9I+THUVEPCbqJRqJcamxCgfM5xUENZ52bXzeXE8/eBVovbDdHo5PzLBu1VqsE+OUYczIfNhWL838xLOdaKHPxyECXfChDhaKjiHJ2TRRhT/wJenaYfVXHNNBbobPbp/Ci0MVOxhKjO1gM43utoyRTNM3TUxzV2EymFow5bRSq/vo+lEGdq8P8sQzfU5
- Hq/91/ws
- WBKwy5FTLRyqMNzUwjCmDCjheH51WlJH/thf6RSMs2oFWinVokrAR7IDN0J5iy0v8CyJ5252xjv4ZjvyxUkxXRqUaEBuCrG4TjJMdTaG7Fe5ONLz7y/OYHfY9yN4z6HJUC+AKOjuOlh3iNQCT0Jt8WSiTaAkBqInWkXPW9CmmNZxhF/NPbUimGoODjFL0UbmCrqsXrATT3kTeH25VjjtH7+NZDs3KOQQGgMn3j5jBqMLWwMkOileGlXZ86rqVc0kfvGIo/iCNdAaKVV7ULCTX3/5nFTZJay94WUvg3tnOTOBsYImc3lCEbRLuymIClTmcyYqVuGVCmBQGPtiqA9YRiLnLpxyCmtBBZEtVZmq8N3aHdYm0CdUOaXy8KEaUOPzSQjCy4bU3T8X8JA5Wa/czHoHgCVxdiPaklT+LZeXsZdnLomUdleRVsq+KkY0C5DVO8YZpppRo1KLlX3R1MKl09q4FcA0E16pLwZkn6eArolmGIpmqViaxaeeGsB7BAXhYTgdJHih+zPHe/betMMUOSvPgIg70UTAUYBUnwDEM1YE7VhSByqYgjzKo2Co/e3+Bp7q+UnKnWe7Ynu5C9wQukl2R4UQZnoe1zcJU4pQ3j0pTTOfaVIyQAHq0tQ6QKkVOijllYlLaRgvSB3cjbPN+SiqaQ9wUXTfj0Vo87wRTXHDLRWwoga/AslzRYofdchSfCZOEkXZyTVsvg34=
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798374082-978039
+X-HE-Meta: U2FsdGVkX19T8VUEl2QlT790OK1BhnIhDAdSmU/MzVjMqyeaehU7wpgjHYMWT99IDq9+unYlgS7g5q2BFY4HH+SkthlYhG/l5HrLJkEOPXCVLbB7xCoVdDql+S8qKEYe8v/OSAKRCJDnnsViah0ISud8x/JgKI/Qdlkv5EBwNuonqppIDsqeumWIts/8LIyh7sTF9HBuQAn01LVA58CbtQSPg69jU4CURvRBKIoVxsz3wWqIopcDpbYx09N+8xnSGrUIyYedIaRoLQGCdCbfdQB2aE7E7fzkGd8+49dpEcWIvWeVMtW2+X8FyyXSX0hupDJsBpkNn9PNgwcWsp1lK9axBtAZSXgTQsKcI+6OLYiOfap1sTbwhaG6ghgUVzIeSUQDxLCeOGWTlZvG2eBWXgrdjUFX+yhRiAyXvM171rb7s2rGDFk254tQTeeXh3KXinw6grk5K9aPLt4PTqi/TovLmURUiJ3brvRc76Uccy2Y3J/EzVXEniC9ZOiBHvIzztrG/P6qF/C5gZ2ncLzwqB2S8pwCWyUD/8lEhi+PQ0q1612jnmm2tMUbBfu+2rPzX3kTLouXwrOkGk9gQto0Fbz39k+YQ9qB0V2e/VmcxXl20yRIeWhIitIpjO+eXqM5/yfiyYjn5CJR+epyFT47o0m/nlcoNnvneq87h+C/361lVLaP5V9iBTy7hWxaAVRd417k91Xfzj9dc/2gXF/IqV/Tx9OwONPHampz2DHnF398/CyYdA+o4Ij1pVPZYSPzFpbxljVmtMekQdFK4gMWTd98UyODLxE7lE7l/MV2mvSBW2s3dNTo+aCDEd9spX1bfcCPXa6ukIU9nHCLf7FeSNo/l2e8pEef9EoMpaFe/+iLlSgblpcQNyqcVlK3LGkQze2+2Te5evY/ges8D/PiGGvYug0AZSNQiZPb3m6i/pOSvrLfRo9VNXU9hnBZcZWcO6NkktNnSLrK2s76lEg
+ cauKvnR4
+ 7OKhYgZoi3+ab3/DfJyUimAuIZz7dHusB1kNjXU1t2BNoinxYkGBRDaihDBsU3v0k055NqJB8nDKswDzzt/nqVtpJpHOPs7nrmTK0vg1Z/+ZLBKoV9L1rDlJnf0rOxioX5vEKa9ncE+NL2Y9EbKq+O7qLpNMDNGy0+y/a0uymYxrVN5RiQuOxZ/GKpwH6Fk5Mh7R5ninmM6IZemiK2hb/vaCiLTUqGySaCV7FO6ummLOv5/JMww43VBNrHFlUvSPK5w+OzmjRQCx7dzubF2x0+isvqLOuYFjlRLPakDUmFZHWejbyf4zRTpaPYrUQzLdheDvZTDdcEa0FXNXYyyYEkfHazL1W4OdYwJ+CMKGfoNX+hqbznG3F5VLURjirIB3Y0sEYk9oYUGqTNtaC+Jvck4Sn1GIaak/2F0z0WgQ/cECOB9N8mn2PmTwBZ9Ryo0Kmz18jiyKpczBY13NE4yUKwfSgG6aVW/xWocb9ez8Wtz8g4Bdwb7KanWxH6E6N89HNDFiO4KLhiEoQ4fIijTh+k7R9ShbCXSU9SRb0DlH4aFDI+dGarwySXt4PRkWWayEHFei9EzGZmA5cqRlGzfL6mL1c4IrlYc4Na79hkaIbIqG9ht7RWN0Uy+QlSY/Br8D96GersH/RhvWnXFF0WhsOOjmvOlWgVi0LbBBkCycfsFkbSA2dwRtxyHf198++rvGo/HgZqzZfopBH1jU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -145,190 +148,128 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Under memory pressure, a VM using MGLRU can OOM with most of its swap free.
-It happens when the host preempts a vCPU that holds something the others
-need for reclaim. The others can't make progress, use up their 16 retries
-before it runs again and declare OOM. My test guests have nothing left to
-kill, so there it's a panic.
+folio_check_references() keeps a folio if its rmap lock is contended. All
+anonymous memory of a process can share one anon_vma, and split_folio()
+holds its lock for writing. So while one CPU splits a huge page, the other
+CPUs in reclaim may find the lock contended for every folio they look at.
+They put them all back and declare OOM after 16 rounds without progress.
 
-I found three ways to get there:
+This happens with a swap file, which can't take a huge page in one piece
+like a swap partition can. It also needs the splitting CPU to be delayed,
+for example because it's a vCPU that got preempted by the host, or because
+it's waiting for such a vCPU to flush its TLB.
 
-1. A vCPU is splitting a huge page for a swap file and holds the anon_vma
-   lock. The others only trylock it and put back every folio they look at.
-2. A vCPU has cleared PG_lru on the last folio of a generation and is
-   waiting for the lru_lock. The others keep retrying that one folio.
-3. A vCPU is moving the only memcg to the next generation. The others see
-   no memcg to scan.
+KVM guests with 4 vCPUs on one host CPU, 768 MB of RAM and a 2.5 GB swap
+file on ext4 panicked with "System is deadlocked on memory" and most swap
+free in 42 of 60 runs with host time slices of 20 or 100 ms, and in 3 of
+45 with the default of about 3 ms. In most of these panics, the lock was
+contended for the folios that the failing task had put back. With 100 ms
+slices, 28 of 30 runs still panicked with only the next patch, which fixes
+another cause, and 0 of 30 with this one as well.
 
-I tested with KVM guests with 4 vCPUs on one host CPU, 768 MB of RAM, THP
-enabled and a swap file on ext4, running a program that uses more memory
-than the guest has. For the table below, the swap file was 2.5 GB, the
-patches were behind a run-time switch, and the kernel logged its last
-reclaim steps on panic, so that I could tell the causes apart.
+Keep using trylock at first, to keep latency down, but wait for the lock at
+the last three priorities, where the alternative is to give up. This
+doesn't add a new deadlock: try_to_unmap() already waits for the same lock
+later in shrink_folio_list(), with the same folios locked.
 
-Panics on mainline from 23 December (19ccdec18fd3). The time slice is how
-long the host runs a vCPU before switching; the default is about 3 ms.
+In the test above, this also cuts CPU time by about a third (0.67 of the
+unpatched kernel, 95% confidence interval 0.57-0.79), because reclaim no
+longer keeps rescanning folios whose rmap lock is held by a huge page
+split. With the 4 vCPUs on 4 host CPUs, there was no measurable difference
+(1.01, 0.97-1.10).
 
-  memcg  slice     no patches   patch 2 only   patches 1+2   all three
-  off    3 ms      3 of 45      -              0 of 44       -
-  off    20 ms     13 of 30     -              -             0 of 30
-  off    100 ms    29 of 30     28 of 30       0 of 30       0 of 30
-  on     20 ms     7 of 15      -              0 of 15       0 of 15
-  on     100 ms    14 of 15     -              0 of 15       0 of 15
-
-Almost all of these are cause 1. Cause 2 is what hits v6.18.71 with 3 ms
-slices: 14 of 15 runs panicked unpatched. With patch 2 alone, 14 runs
-passed and one was still going, very slowly, when I stopped it after 420 s.
-Since v7.2 reclaim scans for longer before giving up, which mostly hides
-cause 2.
-
-To reproduce this, run the following program as the only process in a guest
-that shares one host CPU between 4 vCPUs. It exempts itself from the OOM
-killer, so an OOM is a panic.
-
-  /* gcc -O2 -static -pthread -o fill fill.c */
-  #include <pthread.h>
-  #include <stdio.h>
-  #include <stdlib.h>
-  #include <sys/mman.h>
-
-  static char *mem;
-  static long part;
-
-  static void *fill(void *arg)
-  {
-  	for (long i = 0; i < part; i += 4096)
-  		mem[(long)arg * part + i] = 1;
-  	return NULL;
-  }
-
-  int main(int argc, char **argv)
-  {
-  	FILE *f = fopen("/proc/self/oom_score_adj", "w");
-  	pthread_t t[8];
-
-  	fputs("-1000", f);
-  	fclose(f);
-  	part = atol(argv[1]) << 17;
-  	for (int round = 0; round < 6; round++) {
-  		mem = mmap(NULL, 8 * part, PROT_READ | PROT_WRITE,
-  			   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-  		for (long i = 0; i < 8; i++)
-  			pthread_create(&t[i], NULL, fill, (void *)i);
-  		for (int i = 0; i < 8; i++)
-  			pthread_join(t[i], NULL);
-  		munmap(mem, 8 * part);
-  	}
-  	puts("PASS");
-  }
-
-On the host, with a root filesystem that has a shell and fill in /:
-
-  taskset -c 0 qemu-system-x86_64 -accel kvm -cpu host -smp 4 -m 768 \
-    -kernel bzImage -no-reboot -nographic \
-    -drive file=root.img,if=virtio,format=raw \
-    -append "console=ttyS0 panic=-1 root=/dev/vda rw init=/bin/sh"
-
-In the guest:
-
-  mount -t proc proc /proc; mount -t sysfs sysfs /sys
-  echo 1 > /sys/kernel/mm/lru_gen/enabled
-  echo always > /sys/kernel/mm/transparent_hugepage/enabled
-  echo 100 > /proc/sys/vm/swappiness
-  dd if=/dev/zero of=/swapfile bs=1M count=768
-  mkswap /swapfile; swapon /swapfile
-  /fill 1000
-
-That's enough for v6.18.71, which panicked in 3 of 3 runs. For mainline,
-give the QEMU threads a time slice of 100 ms, or it will rarely fail. With
-that, plain 19ccdec18fd3 panicked in 6 of 6 runs and the patched kernel in
-0 of 6. I set the time slice with sched_setattr(), where sched_runtime is
-the time slice for SCHED_OTHER since v6.12. A small wrapper for that,
-scripts that build the guest and compare kernels, and the delays for causes
-2 and 3 are at:
-
-  https://github.com/matthiasgoergens/swapfile-oom-reproducers
-
-With those scripts, plain mainline panicked in 15 of 15 runs with 20 ms
-slices and in 15 of 15 with 100 ms, and the patched kernel in 0 of 15 each.
-They use a smaller swap file and a different config from the runs in the
-table. I haven't checked which difference makes the panic more common with
-20 ms. In most of the panics I got with them, at least 82% of the swap was
-free. The lowest was 70%, on v6.18.71.
-
-I could only trigger cause 3 under KVM by adding a delay. 80 runs without
-patch 3 and without a delay didn't panic (swap partition, no THP, memcg
-on). With 10 or 200 ms added in the middle of every fourth memcg move, 60
-of 60 runs on mainline and v7.4 panicked without patch 3, and 0 of 60 with
-all patches. I saw it once without a delay at that spot, in an emulated
-v6.18.71 guest with delays elsewhere. I don't know of anyone who has hit it
-in practice.
-
-I also ran the patches exactly as posted, without the switch and the
-logging, with memcg on and 100 ms slices: 0 of 30 runs panicked, compared
-to 30 of 30 on plain 19ccdec18fd3. Two runs in an emulated guest with
-PROVE_LOCKING, DEBUG_VM and DEBUG_ATOMIC_SLEEP were clean. Under KVM,
-backports of all three to v6.18.71, plus the fix mentioned below, panicked
-in 0 of 20 runs, and the unpatched kernel in 10 of 10.
-
-For performance, I ran 80 pairs of patched and plain 19ccdec18fd3, in
-random order within each pair, in the same kind of guest with 3 ms slices.
-Patched relative to plain, with 95% confidence intervals:
-
-                                run time               CPU time
-  same test, THP disabled       1.009 (0.946-1.078)    1.007 (0.963-1.066)
-  same test, THP enabled        0.629 (0.592-0.692)    0.633 (0.588-0.672)
-
-Without THP I don't see a difference, but run times within a pair varied by
-19%, so I'd have missed a slowdown of a few percent. That load also never
-splits a huge page, so it hardly exercises the wait in patch 1. With THP, 2
-of the 80 plain runs panicked and none of the patched ones did; those two
-pairs are left out.
-
-The gain with THP comes from patch 1. In 12 shuffled blocks of runs, patch 1
-alone took 0.67 (0.57-0.79) of the unpatched CPU time, patch 2 alone 0.98
-(0.92-1.16) and patch 3 alone 1.03 (0.87-1.28). On the unpatched kernel,
-96% of the pages that reclaim checked were put back because a huge page
-split held the rmap lock, only to be scanned again. With the 4 vCPUs on 4
-host CPUs, patch 1 made no measurable difference (1.01, 0.97-1.10).
-
-I haven't tested large machines, many memcgs, other workloads or latency.
-Patch 1 makes reclaim sleep on the rmap lock at the last three priorities,
-so I'd look for latency problems there first. That includes kswapd and node
-reclaim, which don't OOM themselves when they give up.
-
-Older kernels need one more fix: from 6.4 on, only one CPU can finish
-aging, and the others may give up in the meantime. e348ddb55e8 and
-8b730614e59 fixed that in mainline. I have a small patch for v6.18 and
-v7.4.
-
-Zhaoyang Huang posted "mm/mglru: force aging the lruvec when min_seq
-pinned" in July, for a folio that pinned a generation for another reason.
-That was considered too heavy, and Barry Song asked why not simply promote
-the folio. Patch 2 does that.
-
-David Stevens posted "mm/mglru: fix cases where the memcg LRU stalls" this
-month. Its first patch helps while a memcg waits for another CPU to finish
-aging, but it doesn't close the gap that patch 3 is about. The two series
-apply together. I haven't tested the combination.
-
-I used AI assistants for most of this work. They traced the three
-causes, wrote the patches and the reproducers, ran the tests described
-above and drafted this text. I asked them to find the cause of the panics,
-to investigate the runs that still failed with the first fix, and to
-measure the speed.  I read and edited the fixes and commit descriptions,
-and ran the reproducers and tests.
-
-Matthias Goergens (3):
-  mm/vmscan: wait for a contended rmap lock before giving up on reclaim
-  mm/mglru: don't let a page held by another CPU pin its generation
-  mm/mglru: wait for a memcg that is changing its generation
-
+Fixes: 6d4675e60135 ("mm: don't be stuck to rmap lock on reclaim path")
+Signed-off-by: Matthias Goergens <matthias.goergens@gmail.com>
+---
  include/linux/rmap.h |  4 ++--
  mm/rmap.c            |  5 +++--
- mm/vmscan.c          | 40 +++++++++++++++++++++++++++++++++++++---
- 3 files changed, 42 insertions(+), 7 deletions(-)
+ mm/vmscan.c          | 11 ++++++++---
+ 3 files changed, 13 insertions(+), 7 deletions(-)
 
+diff --git a/include/linux/rmap.h b/include/linux/rmap.h
+index 9f5bfa317a5c..1cf19e015fea 100644
+--- a/include/linux/rmap.h
++++ b/include/linux/rmap.h
+@@ -864,7 +864,7 @@ static inline int folio_try_share_anon_rmap_pmd(struct folio *folio,
+ /*
+  * Called from mm/vmscan.c to handle paging out
+  */
+-int folio_referenced(struct folio *, int is_locked,
++int folio_referenced(struct folio *folio, int is_locked, bool try_lock,
+ 		struct mem_cgroup *memcg, vma_flags_t *vma_flags);
+ 
+ void try_to_migrate(struct folio *folio, enum ttu_flags flags);
+@@ -998,7 +998,7 @@ struct anon_vma *folio_lock_anon_vma_read(const struct folio *folio,
+ #define anon_vma_init()		do {} while (0)
+ #define anon_vma_prepare(vma)	(0)
+ 
+-static inline int folio_referenced(struct folio *folio, int is_locked,
++static inline int folio_referenced(struct folio *folio, int is_locked, bool try_lock,
+ 		struct mem_cgroup *memcg, vma_flags_t *vma_flags)
+ {
+ 	vma_flags_clear_all(vma_flags);
+diff --git a/mm/rmap.c b/mm/rmap.c
+index 93355f076854..8c84d8749543 100644
+--- a/mm/rmap.c
++++ b/mm/rmap.c
+@@ -1072,6 +1072,7 @@ static bool invalid_folio_referenced_vma(struct vm_area_struct *vma, void *arg)
+  * folio_referenced() - Test if the folio was referenced.
+  * @folio: The folio to test.
+  * @is_locked: Caller holds lock on the folio.
++ * @try_lock: Give up if the rmap lock is contended
+  * @memcg: target memory cgroup
+  * @vma_flags: A combination of all the vma->flags which referenced the folio.
+  *
+@@ -1080,7 +1081,7 @@ static bool invalid_folio_referenced_vma(struct vm_area_struct *vma, void *arg)
+  * Return: The number of mappings which referenced the folio. Return -1 if
+  * the function bailed out due to rmap lock contention.
+  */
+-int folio_referenced(struct folio *folio, int is_locked,
++int folio_referenced(struct folio *folio, int is_locked, bool try_lock,
+ 		struct mem_cgroup *memcg, vma_flags_t *vma_flags)
+ {
+ 	bool we_locked = false;
+@@ -1092,7 +1093,7 @@ int folio_referenced(struct folio *folio, int is_locked,
+ 		.rmap_one = folio_referenced_one,
+ 		.arg = (void *)&pra,
+ 		.anon_lock = folio_lock_anon_vma_read,
+-		.try_lock = true,
++		.try_lock = try_lock,
+ 		.invalid_vma = invalid_folio_referenced_vma,
+ 	};
+ 
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index bd966d911f04..d5f9732af11e 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -1118,8 +1118,13 @@ static enum folio_references folio_check_references(struct folio *folio,
+ 	int referenced_ptes, referenced_folio;
+ 	vma_flags_t vma_flags;
+ 
+-	referenced_ptes = folio_referenced(folio, 1, sc->target_mem_cgroup,
+-					   &vma_flags);
++	/*
++	 * Don't wait for a contended rmap lock, to keep the latency down. But
++	 * a CPU that splits a huge page may hold the lock of most of the memory
++	 * there is to reclaim. When about to give up, wait for it.
++	 */
++	referenced_ptes = folio_referenced(folio, 1, sc->priority > 2,
++					   sc->target_mem_cgroup, &vma_flags);
+ 
+ 	/*
+ 	 * The supposedly reclaimable folio was found to be in a VM_LOCKED vma.
+@@ -2587,7 +2592,7 @@ static void shrink_active_list(unsigned long nr_to_scan,
+ 		}
+ 
+ 		/* Referenced or rmap lock contention: rotate */
+-		if (folio_referenced(folio, 0, sc->target_mem_cgroup,
++		if (folio_referenced(folio, 0, true, sc->target_mem_cgroup,
+ 				     &vma_flags) != 0) {
+ 			/*
+ 			 * Identify referenced, file-backed active folios and
 
 base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
+-- 
+2.98.0
+
 
