@@ -1,111 +1,113 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94345606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 28A58606A31F
 	for <linux-mm@archiver.kernel.org>; Sun, 27 Dec 2026 19:24:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ve76E4KP
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YH39O0BM
 Received: by kanga.kvack.org (Postfix)
-	id 261FF6B05B6; Sun, 27 Dec 2026 14:24:24 -0500 (EST)
+	id DACE36B05B4; Sun, 27 Dec 2026 14:24:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 19DCD6B05B7; Sun, 27 Dec 2026 14:24:24 -0500 (EST)
+	id D5D876B05B5; Sun, 27 Dec 2026 14:24:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F32216B05B8; Sun, 27 Dec 2026 14:24:23 -0500 (EST)
+	id BFDC86B05B6; Sun, 27 Dec 2026 14:24:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B8BBE6B05B6
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 14:24:23 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id E9A5D80531
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 19:24:22 +0000 (UTC)
-X-FDA: 85590739164.10.F3200CF
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 1AD48180012
+	by kanga.kvack.org (Postfix) with ESMTP id 526966B05B4
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 14:24:21 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id A91D41404A7
 	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 19:24:20 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=Ve76E4KP;
+X-FDA: 85590739080.27.B49B46A
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by imf21.hostedemail.com (Postfix) with ESMTP id EA4EB1C000D
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 19:24:18 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=YH39O0BM;
 	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf24.hostedemail.com: domain of 342UxawYKCNQIKH4D16EE6B4.2ECB8DKN-CCAL02A.EH6@flex--surenb.bounces.google.com designates 74.125.82.70 as permitted sender) smtp.mailfrom=342UxawYKCNQIKH4D16EE6B4.2ECB8DKN-CCAL02A.EH6@flex--surenb.bounces.google.com
+	spf=pass (imf21.hostedemail.com: domain of 34WUxawYKCNIGIF2Bz4CC492.0CA96BIL-AA8Jy08.CF4@flex--surenb.bounces.google.com designates 74.125.82.197 as permitted sender) smtp.mailfrom=34WUxawYKCNIGIF2Bz4CC492.0CA96BIL-AA8Jy08.CF4@flex--surenb.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798399461;
-	b=1oX1l6SKh7HLHwnICpEvpYVrEJVp/6gyKzTzybOPiPZdq4GpCg2am9jsiJXVWoKChKq4zi
-	oXxIhROf3IUdrAfFTT4hPi9i3qSbqsIy21j+8JGfcvgN7QRujOv6DQEO/6XdzbmGk14DN7
-	ENzm4kGTBVJX+uQIlfeHi02Kj4xARVA=
+	t=1798399459;
+	b=KIpY0jit6CDqu0KdBhFdNEXNxDLdYhAf4R6nicwB98i2tLh7VbwD/WdRrMIaUtaA/WvM9R
+	2WQqXj3zx/23GY2Ftf4wBTj4wqsxayaEq/acdtL/4GIQiIFSw16giT2C6fUcBs9zUCjRFD
+	2SSRi5oXwJzbwYvMLTFEnoHBVhcZb50=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798399461;
+	s=arc-20220608; t=1798399459;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=wM7b+XScYRwj5WqMLt0auh0K/u4EdutNjaMdry25ffw=;
-	b=3WqOKPzybmKo+TKQ0K0DUlT09CmJUrP9GVjBG8rHHV6eQ2tK7Bnhc2oL3+u7ixrcYv5OtV
-	NQ+Zo2WP61X113fSWaOUYGz1BOqli3lj4HJSWw3BJ8VN3QHOTHAwM6S0GQGpuxjL9/qy9i
-	CxnlAZQi1gaN2bkFmfNB/6T4UwT//ow=
+	bh=P2WcA8iue0+g6MH1gMtgRCUjps13pErWo1FxEnkyslE=;
+	b=ABvseEexzc3CCoJ9NLaLAdlSXZ8XZrJNi2GjhlfR99NRCOe+S5jVOYle6ahKqQBUrNgABP
+	UlC1MbkT8iP0FiSs4ih+hZHlflsDBdqsN1gdrZXkbotfaol873ey4gmSpqW5OEhallaiWT
+	binq/wC4iC0ilIYQtSn0qotQWvkgvSY=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=Ve76E4KP;
+	imf21.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=YH39O0BM;
 	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf24.hostedemail.com: domain of 342UxawYKCNQIKH4D16EE6B4.2ECB8DKN-CCAL02A.EH6@flex--surenb.bounces.google.com designates 74.125.82.70 as permitted sender) smtp.mailfrom=342UxawYKCNQIKH4D16EE6B4.2ECB8DKN-CCAL02A.EH6@flex--surenb.bounces.google.com
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b620482f57so5263739c88.1
-        for <linux-mm@kvack.org>; Sun, 27 Dec 2026 11:24:20 -0800 (PST)
+	spf=pass (imf21.hostedemail.com: domain of 34WUxawYKCNIGIF2Bz4CC492.0CA96BIL-AA8Jy08.CF4@flex--surenb.bounces.google.com designates 74.125.82.197 as permitted sender) smtp.mailfrom=34WUxawYKCNIGIF2Bz4CC492.0CA96BIL-AA8Jy08.CF4@flex--surenb.bounces.google.com
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso6613460eec.1
+        for <linux-mm@kvack.org>; Sun, 27 Dec 2026 11:24:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798399460; x=1799004260; darn=kvack.org;
+        d=google.com; s=20260707; t=1798399458; x=1799004258; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wM7b+XScYRwj5WqMLt0auh0K/u4EdutNjaMdry25ffw=;
-        b=Ve76E4KP9WsNg5W7xTlL9+EUlAD3Mbm5th4iIGjNTJMxmUY2jgyRNkV6yWQvGJmB4f
-         r34uxip1DrEM8hS5TiHiYWATg9zhppxb7Me/z4MFlvXdQP5lKVpHzTZ7HCHLiocS6NCc
-         ztSY60W0NrqbOgiyNmh2g4dwuXjGMDwU8L4HlfHUYa3YRHfC9NLTFHi8jZLCbWn/ERGS
-         YO8/V1/hqK2U5AW7fI4PG3QUysPT93ZF0huK9pDhSuIAZcWNj9SDuji+zEVFs4PaRyBK
-         JLQqW43QWGeGJ35IJxUY2R/tLbCifc8nArNpWyn0N4B4qBa5tx4qbOR4Ez7pK83acv2f
-         JN/g==
+        bh=P2WcA8iue0+g6MH1gMtgRCUjps13pErWo1FxEnkyslE=;
+        b=YH39O0BMlDUjoAKGYP9e8f2E312Pc0/eBJM52zoc1Atp36Msr67sAsvHdFh/aAmipF
+         HrI5Wsmr8FUPAi2JOJisbzu1L6/t+RtajO1wwisOC8GP36cAR4zUPbQTeFeQrKSkFALc
+         OuLeYCi8DhBZnEwvo8/O7iXGS4/mO4GATj6fkuSUjaUd88rTdk2HNmwPoKV9vH3OXrYG
+         mzdd76S9sANulyk9aP5zidF1cbcYweGhQoylbN/P8uwI2K4EOHGZiKeRM3ezXXEIOnJQ
+         VEhdc4wAwVr2n8XAKlkXa7P13JSbtUHee5CZ036Ss/UGhdfKpWGYVYG8zb0xXIzZFkS0
+         YZNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798399460; x=1799004260;
+        d=1e100.net; s=20260707; t=1798399458; x=1799004258;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wM7b+XScYRwj5WqMLt0auh0K/u4EdutNjaMdry25ffw=;
-        b=SGz2f4rPGx2AqJY0Nsiwlzx1D1Ta8UZXJGRRe2y7jWgOZ751xI3uKXnmMcCXhgXzHj
-         XcSxbOboteDNSdH9VK4eKhrb0ujYxPcS8Pni97U5Ltqp56pop6M/UziOLHtQy8+lYWji
-         GUw7Z2WL1/59xYcJl3zMSakR6sDrdZ5NWlP4HP5J9UTwifRDQO/zTbcDH81Vmm8nHgyd
-         kToqfItk9Uor4KQTsohjesyK4s+gOeVpLt/e4uCTLA1KXiSkuxCtDaBRUVffeAhbqoPs
-         lP2GY0Nvj4zLQgMaPeA0FKMQWWhRx/8IUyS8VI+/61bh0kApZyhEpCsvFXvsaNcR4j5P
-         21yg==
-X-Forwarded-Encrypted: i=1; AL+hErHZ1Dieo6uX8PgkiAgE2CwQ+h2AG/VjCxZVUkTtdM+mX0vovgeZvKoAHPcoeJlqyKjdqX1mT3IDZg==@kvack.org
-X-Gm-Message-State: AB4q+uHjHcYjlhU7ofQ2w9NhDF+qIGZWlT4LuwT5urfasooCZgyyFkk2
-	XMNqqIIl0s53CC/jDq3U2WlmYdv2sZjyjjaTP+DgjrCk5cmNZKmC3KtrPayZk+8wHeg0zoAW5bI
-	/a8E8pg==
-X-Received: from dlaf25.prod.google.com ([2002:a05:701b:2419:b0:1be:3ceb:c9ad])
- (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cbce:20b0:1c3:7255:fa4
- with SMTP id a92af1059eb24-1c9b8372191mr15105741c88.28.1798399459604; Sun, 27
- Dec 2026 11:24:19 -0800 (PST)
-Date: Sun, 27 Dec 2026 11:24:09 -0800
+        bh=P2WcA8iue0+g6MH1gMtgRCUjps13pErWo1FxEnkyslE=;
+        b=oX6E/PksbVf5KbCD0fy+lCody0Mdr5NRdZHDBwWWEp+aqKDfykikzPTI3SzEy23S5k
+         M/x6w1UEDGRV1HMIlELlE0bhdUpLsmWa5WTUtKw5w53Dr1Fxsz1JPTiZgJPIi3qiIc8i
+         BYtjyhlq3smKtpUTLI2JRmRI5Nz6UNsA17XYBeP8LMta9HlnwME12n0+NYx/gcCQm/4K
+         YtpyJeIj1XQAhgteF3k8yjqzkCTyJ8orDCq6ZjE72mP7GBcAeKbRazEvHMv37toZHfQ3
+         vYG10/xDOOqVfNX7ukaxSlDJ9dIGNJJi/0+WMkmgG21Ozy4wdJCl5OHf+k3MtBDMaYB0
+         Y29Q==
+X-Forwarded-Encrypted: i=1; AL+hErGac8/2yqwj88t+W0QX7M9hUA7gwsBEmv0m7SJnXsE5usCqWTPnOVWOdvLxNlS3tk6o7nAfG041xA==@kvack.org
+X-Gm-Message-State: AB4q+uFFjqH0Nm57ykGO5/zdraBQBzR7GKPsbisuhD7Kg9DzWjGqO1MP
+	Uco8yGdd4I6mLw64vmqPrGNSEGQGfCkEpMFXqGgplUZNz6PsK5u5Co2Soa7WAM+NOPm3wKV4bSY
+	sImw6UA==
+X-Received: from dybpk22.prod.google.com ([2002:a05:7301:4296:b0:385:6092:b1e0])
+ (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:30c7:b0:387:2fe5:907b
+ with SMTP id 5a478bee46e88-38b2783196amr26137300eec.21.1798399457370; Sun, 27
+ Dec 2026 11:24:17 -0800 (PST)
+Date: Sun, 27 Dec 2026 11:24:08 -0800
 In-Reply-To: <20261227192409.3379080-1-surenb@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261227192409.3379080-1-surenb@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261227192409.3379080-4-surenb@google.com>
-Subject: [PATCH v2 3/3] mm/percpu: shrink obj_exts when profiling or kmemcg is disabled
+Message-ID: <20261227192409.3379080-3-surenb@google.com>
+Subject: [PATCH v2 2/3] mm/percpu: allocate obj_exts only if memory profiling
+ is supported
 From: Suren Baghdasaryan <surenb@google.com>
 To: akpm@linux-foundation.org
 Cc: david@kernel.org, hao.ge@linux.dev, vbabka@kernel.org, dennis@kernel.org, 
 	abhishekbapat@google.com, souravpanda@google.com, tatashin@google.com, 
-	surenb@google.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+	surenb@google.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	SJ Park <sj@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: jmhmhqrobjoa8p3e1k4eyoifeebkmctk
+X-Rspamd-Server: rspam04
+X-Rspam-User:
+X-Rspamd-Queue-Id: EA4EB1C000D
+X-Stat-Signature: ox44ttftdoks5k5imyi8zw7j3ykdnybc
 X-Spam-Status: No, score=-27.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 1AD48180012
-X-HE-Tag: 1798399460-613148
-X-HE-Meta: U2FsdGVkX1/v2No6acNYFmfWp6gjYTS7etio9p+Xc/pjD1o0pEMi9frxuomDHMfrCeLyaxrn15KjwfwElHaJw2Y2yZ6vCOvzotrmtOxDOJ52cdpWmE8KJW8YW2vyDH0Hbz9R4d0CIUR6ULo1NuOZTS8EmFDIF+Offw13LKe5R2yMGfD118iO9SN9F8rm71vN7NUGUbs/10ay93Fmpek+dCiHmlz6PKxH+KlMqp8yYNjPdOlY8rmAzqeK/uVKYQzbJtKmI1AmvUrMo5sV/3+ioWH5Gn/JPf5/exRN3yUGGHYKb1wPAUKPhm2CRMzsnufS+33ATcJKYKgkjYK9yjSTTnnj6n7vjMU10HAIYC3mltmQgHCGKjwYoCgLnn/6NEZcnAk+nkqVF+JIBWMkd+lPPpOLQQQIILyW8ctOMmG+T8fdNtBjGkWs0i9E5PSuA64h8R+W2MUZFPjn4maCX+Uk9wRvQ76B+cUx+CD4CZnwKS7aGzVoEuSJNkDk3F2/VFKvAZfG0S2IUmCI/1gz9XGSGKcAFo348D/ROo6WLgYBLeaGOKvWWQnT3AS/KQj+9fIoFHzld/M3L5zTcxTl9yCWRAj6QzCLeVN4KBPYUFkUnDAPSDY9pPImYqhlUAXh8DMo6QcnZZ3XxCzf5XxZJhA4unF95UUcJMmBeYcvJBnBIs5wXb8NtElZosqi8VulZiveZwAOhv/GPizn/9MlWADe+QNoE8mWUs/wdSrglrDYBakcLAAGaWzLLB08FPKGfs+Yi73iqEa/uYxEia3f9YVd5q/iplCaPPNJAux3QZaAufdKSKJo9LvbrSq1Qjq7EUvm9n4NxDLSR3WaY/1wgdL/UraZdbIbV428+roC6r0eDP0A5+NBpNpyFCK4qLaSmmFq42SALG49Xm1UbX3f+SQk+Lg7XIOxRWPPB3gReFK+SWZoVUvvZydiHXOXWjRZCWnIJkOUw/cVImqSvFNZ1Xe
- 66Q8PdEh
- VdiKaAELEpUdRf75StAioHGQWbj/K6qhhrSLtL5h9WiZnshkDY939z/WUgVrMjvq6ySQ1IApiGlO1rA7uGUKFtiKf3laV0f6pkzKjAfzcK+8VeT+DtNXDF93RuUomUt4/jUrnI4I/+vrYVPQKLJvQcXukD/SPG2GVCVtTkS035LvmrKPXKtsvXLdesKrRoA4+k4ciVPqMrSPlQDvppilmuSYDriwGbUExDxyTeqGR7e3okzH2+B6BbH6xfBPseUitvydO/qo6aLtdaJ61WWtyVX4yp3bZoA4MdlP299TbFtKTwfRSej+2rsMYjSNhZrlUHMfv+Yo4rwlRp9jdiupwgDJaR/7GNe/GvJ0o0vylax3x89owlsHYfWV1FN1I+iAQgF61Aurfyt/YkdYP4QkKFy4kvA6XkczknOzk/bTrMzgyhUv/WtSL1bhZOxLLcQtCNXE+TI/kZYAiklFs47LjZsahBUMlraKpdUo+urbB6MfWpiKD5aN36Rsw72kjckmNqQqPRtJmvIaLuGmrHwX0hpeEnbMHuiWdZyXg+2ABTmq3nIthdQ6a1ONT8mk/xv/qEyN7C6lFIU0ZL9KwS7DTEl5EEl0BYs16MMRFuQ+WYjrAOHvxjUq3pjEd+G+V9QCauvAbbHKORnK4UkEe8iFG9D2NP83AEe8YMmPfwky5ttGo9dFpOSikLG9mFSbHmN14Zu1S/mF8oO4tG+mO/FTki+HBK1wAjcJUQiWipTLYznMXj9ppIn0qWWtWzouSigUMW3py9XSBs1gXcEJ0dDU8wnPG0fVNWA/ByecoHgg8Ny3QpK505zjxpoPFNA==
+X-HE-Tag: 1798399458-512382
+X-HE-Meta: U2FsdGVkX194A+/wa8JgzdPgH4XrzPRbs9XbTf5M8yN6NFkWqkRIYMidOYEQ9+XC4ayaBRTW91D2pEsJCuy2c451+HWkZ5r8oYUH/yx6DkIbf1gw2mCLBZdm+Uc5c9nedtaX5FHSDBMp7KmdCxNm7ol+zYp/MEcnw0T8mxM53HTAOs8OWnpTR+JHhSkRocJtRKYYvVZ4+wZ046vBGgnCdSkuNDjNGvVTIijX1z5bTQ1loHRL1HygAV03vn3QFcr2EUqxxsNl++w5qsbqfggnRsJBCrdZYI3K6rEoiS64h19SmFnceQSne1DMWL771gw5z0qwrs39tBI0rz3Ku8xM69zkfsQ04jVuMsEiG+0fzd2EnDefnxBSUwRcMGWCzuS4v4worcqp/4mIZWYEWkZoqlFzOwJSApIP6XCh6/7QFXY1UJk60SDGEwjUjmBqp9NbuGv5EWNgUfAYpPOfBtqEcjwYRq9kDDi3e5teryzM0M95hWuGGVM0Tw4/R5WTO/DwoyYq/oqBa8Vpk9uVweBr35lxJK1OKf2wdXnfMhuvF1r2TJQJBxgjWssBA7k6tfUbLL9GWZr3arHU+O2UbW4I8mDZLpDe+JE53kU/tjwnYB7OhXj8ZQEWUjYQO5P7KpkEt0prC+zKvBhfrzR9KfRBFp4bdwhqyOT9AQ35KoNyfhnpPGUBZI7YEO+abqAjZIgJyPOBoHznoMzjL1NKcP0r0gGVI/W1Qv6wCUOVUtpAyrRHFLc3ZcNi6GdFNfFFjUS2LurGt+z6G++6LyAGpSUFE42jonvD5wlwxcmRTvI9bBrkw5VfPQcfYNwV6m9OrwbobdXpvLc4+wYaiKlNMrqhyqqoIl6tdNBDgMeqChtt/309T/wxcKDGG6LVGqS+bLf7+v0pusEirn6fZLZcNW5Ju9uxk8D52tABoLd91sPKeF1QbTywA/x6o9dLj3nTy+wSX6Ebkt2qE7cuKHPnPPR
+ Wo7BYi9K
+ B+ICzTfvDY3rHmrD/jZTTZN165viDg0TOogw/Tw9npSOon+T3XGkcB1UagfhA33cUvCArZpBN6d5sfz3P8Qy6jLrpyMKw52jsO/qQNqq4OGtuF6Im+dXmGZHKHw2FOHjFfrTGnJDY5ni3Cpy3BmhOFMjzw51rlev6wqyg10KU174qdHC2N+/Av6JwI9dKhc/DYlS9rmXd488wZfQLiN8eZ0o9HaqIPdjkKkB6nU/geXn7zOO9QlXyNFt/3gT7CLcRFkskjjbRRJW3Eq9SEpr+Is9H4XBkpAwjUFLFZib5Z23PwNiUB/4+h//9plvd3ASjgzmWZ0JGxlKExjXSyN36PwELz1Blh1xj3kPSDPaZWDYrRRIzjAmYrjsOQeVn8a6JGSq8YQaZcp8FYUZPgiXIasIVCbHrtRItofgOeTBVoBGsAWi6WpEOVJI71yEBbq56gm4qX5INDjS3/QDOIvuY7xwS90uLKYGzz2WEWX2j48BLxDvf9TfpkNfyacBPO6cJQS1OWY9dHtcBn/bG5A8kdPdVnpcjXbKtCoo9W24zwE8Ero2Dk4lCR+qJleek/SHBnFiuFF/PrV5G2IdFwlvrHfFe7+xbXQamT/wKlrZ6Zo7IlxFU3fJPClrwYs7bpeh63zGp8ACFs+WmqkaN303DeBYCpjYrs9C1b/7RBE0VXoiAh+5sfl5rMPR7INbH+KEbnY+k5iT9HefIAv9vdBCmdoXvnEJuIQTBQtVny38HALGcjjXbycpA2lbiYmkaVIGcPsjzaiU8O2CsYf8sISWnjj25Btao+6zanas0Lo1b4Z6cOHETXocKvsEX486ws1kVGWddEvTcDQUw27s=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -114,307 +116,85 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When both CONFIG_MEMCG and CONFIG_MEM_ALLOC_PROFILING are enabled,
-struct pcpuobj_ext contains both a struct obj_cgroup pointer and a
-union codetag_ref. If memory allocation profiling is permanently
-disabled (at boot or after a runtime shutdown) while kmem accounting
-remains enabled, or if cgroup.memory=nokmem is set while profiling is
-supported, every dynamic chunk still allocates the full struct, wasting
-half of its obj_exts vector.
+need_pcpuobj_ext() returns true whenever CONFIG_MEM_ALLOC_PROFILING is
+enabled, so every percpu chunk gets an obj_exts vector even when memory
+allocation profiling cannot be used at runtime. This includes:
+- when it was disabled with sysctl.vm.mem_profiling=never;
+- when it is not enabled by default and was not requested on the kernel
+  command line;
+- when it was shut down due to an initialization failure.
 
-Mirror struct slabobj_ext by turning struct pcpuobj_ext into a union of
-the two pointer-sized fields and allocating one or two entries per map
-bit depending on which features are active. Wrap the definition in
-NEED_PCPUOBJ_EXT so builds with both configs disabled do not declare an
-empty union.
+If kmem accounting is disabled as well, this vector is never used and
+its memory is wasted.
 
-When both configs are enabled, record the active entries per chunk in a
-u8 obj_exts_flags bitmask in the existing 2-byte padding hole between
-isolated and start_offset (so struct pcpu_chunk does not grow on
-architectures with 4-byte-aligned int, leaving 1 byte of padding).
-Storing the layout on each chunk avoids changing the stride for chunks
-allocated before a runtime profiling shutdown, while allowing chunks
-allocated afterwards to omit the tag slots as well. The bitmask is set
-once before the chunk is published under pcpu_lock. In builds with
-only one of the configs enabled, the helpers fold to compile-time
-constants with no extra fields or runtime checks.
-
-Fold the availability check into alloc_pcpuobj_ext() (removing
-need_pcpuobj_ext()) and return true when neither field is needed, so
-a concurrent shutdown cannot produce a spurious allocation failure.
+Use !mem_alloc_profiling_permanently_disabled() in need_pcpuobj_ext()
+instead of the compile-time check. The early parameter is parsed before
+the first chunk is allocated with pcpu_alloc_chunk(), and support can't
+be turned back on after boot, so profiling can never get enabled for a
+chunk that was allocated without obj_exts. If support is shut down later,
+chunks allocated afterwards have no obj_exts, which percpu allocation
+and free hooks already handle by checking chunk->obj_exts.
 
 Signed-off-by: Suren Baghdasaryan <surenb@google.com>
-Suggested-by: Hao Ge <hao.ge@linux.dev>
+Reviewed-by: SJ Park <sj@kernel.org>
+Reviewed-by: Hao Ge <hao.ge@linux.dev>
 ---
- mm/percpu-internal.h |  27 +++++++---
- mm/percpu.c          | 120 ++++++++++++++++++++++++++++++++++---------
- 2 files changed, 117 insertions(+), 30 deletions(-)
+ mm/alloc_tag.c | 6 +++---
+ mm/percpu.c    | 3 ++-
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/mm/percpu-internal.h b/mm/percpu-internal.h
-index c9cb948f13f5..d55d7bb530f5 100644
---- a/mm/percpu-internal.h
-+++ b/mm/percpu-internal.h
-@@ -32,17 +32,29 @@ struct pcpu_block_md {
- 	int			nr_bits;	/* total bits responsible for */
- };
+diff --git a/mm/alloc_tag.c b/mm/alloc_tag.c
+index 2aa860c2fa6b..730ffdfab79c 100644
+--- a/mm/alloc_tag.c
++++ b/mm/alloc_tag.c
+@@ -43,7 +43,7 @@ static bool mem_profiling_support;
+  */
+ bool mem_alloc_profiling_permanently_disabled(void)
+ {
+-	return !mem_profiling_support;
++	return !READ_ONCE(mem_profiling_support);
+ }
  
-+#if defined(CONFIG_MEMCG) || defined(CONFIG_MEM_ALLOC_PROFILING)
-+
-+#define NEED_PCPUOBJ_EXT
-+
-+/* Flags are needed only if both configs are enabled */
-+#if defined(CONFIG_MEMCG) && defined(CONFIG_MEM_ALLOC_PROFILING)
-+#define NEED_PCPUOBJ_EXT_FLAGS
-+#endif
-+
- struct pcpuobj_ext {
-+	/*
-+	 * All elements of the union should be pointer-sized to avoid memory
-+	 * waste.
-+	 */
-+	union {
- #ifdef CONFIG_MEMCG
--	struct obj_cgroup	*cgroup;
-+		struct obj_cgroup	*cgroup;
- #endif
- #ifdef CONFIG_MEM_ALLOC_PROFILING
--	union codetag_ref	tag;
-+		union codetag_ref	tag;
- #endif
-+	};
- };
--
--#if defined(CONFIG_MEMCG) || defined(CONFIG_MEM_ALLOC_PROFILING)
--#define NEED_PCPUOBJ_EXT
- #endif
+ static struct codetag_type *alloc_tag_cttype;
+@@ -784,7 +784,7 @@ static void shutdown_mem_profiling(bool remove_file)
  
- struct pcpu_chunk {
-@@ -71,6 +83,9 @@ struct pcpu_chunk {
- 	bool			immutable;	/* no [de]population allowed */
- 	bool			isolated;	/* isolated from active chunk
- 						   slots */
-+#ifdef NEED_PCPUOBJ_EXT_FLAGS
-+	u8			obj_exts_flags;	/* PCPUOBJ_EXT_* flags */
-+#endif
- 	int			start_offset;	/* the overlap with the previous
- 						   region to have a page aligned
- 						   base_addr */
-@@ -81,7 +96,7 @@ struct pcpu_chunk {
- 	int			nr_populated;	/* # of populated pages */
- 	int                     nr_empty_pop_pages; /* # of empty populated pages */
- #ifdef NEED_PCPUOBJ_EXT
--	struct pcpuobj_ext	*obj_exts;	/* vector of object cgroups */
-+	struct pcpuobj_ext	*obj_exts;	/* vector of object extensions */
- #endif
+ 	if (remove_file)
+ 		remove_proc_entry(ALLOCINFO_FILE_NAME, NULL);
+-	mem_profiling_support = false;
++	WRITE_ONCE(mem_profiling_support, false);
+ }
  
- 	unsigned long		populated[];	/* populated bitmap */
+ void __init alloc_tag_sec_init(void)
+@@ -1500,7 +1500,7 @@ static int proc_mem_profiling_handler(const struct ctl_table *table, int write,
+ 		/* User can't toggle profiling while debugging */
+ 		return -EACCES;
+ #endif
+-		if (!mem_profiling_support)
++		if (!READ_ONCE(mem_profiling_support))
+ 			return -EINVAL;
+ 	}
+ 
 diff --git a/mm/percpu.c b/mm/percpu.c
-index 60439d34040a..fe5a277aa802 100644
+index 3a42265a79bf..60439d34040a 100644
 --- a/mm/percpu.c
 +++ b/mm/percpu.c
-@@ -1303,27 +1303,82 @@ static void pcpu_init_md_blocks(struct pcpu_chunk *chunk)
- }
+@@ -68,6 +68,7 @@
  
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ 
++#include <linux/alloc_tag.h>
+ #include <linux/bitmap.h>
+ #include <linux/cpumask.h>
+ #include <linux/memblock.h>
+@@ -1304,7 +1305,7 @@ static void pcpu_init_md_blocks(struct pcpu_chunk *chunk)
  #ifdef NEED_PCPUOBJ_EXT
--static inline bool need_pcpuobj_ext(void)
-+#define PCPUOBJ_EXT_CGROUP	BIT(0)
-+#define PCPUOBJ_EXT_TAG		BIT(1)
-+
-+#ifdef NEED_PCPUOBJ_EXT_FLAGS
-+static inline u8 pcpu_obj_ext_flags(struct pcpu_chunk *chunk)
+ static inline bool need_pcpuobj_ext(void)
  {
--	if (!mem_alloc_profiling_permanently_disabled())
--		return true;
--	if (!mem_cgroup_kmem_disabled())
--		return true;
--	return false;
-+	return chunk->obj_exts_flags;
-+}
-+
-+static inline void pcpu_obj_ext_set_flags(struct pcpu_chunk *chunk, u8 flags)
-+{
-+	chunk->obj_exts_flags = flags;
-+}
-+#else /* NEED_PCPUOBJ_EXT_FLAGS */
-+static inline u8 pcpu_obj_ext_flags(struct pcpu_chunk *chunk)
-+{
-+	return IS_ENABLED(CONFIG_MEMCG) ? PCPUOBJ_EXT_CGROUP : PCPUOBJ_EXT_TAG;
-+}
-+
-+static inline void pcpu_obj_ext_set_flags(struct pcpu_chunk *chunk, u8 flags)
-+{
-+}
-+#endif /* NEED_PCPUOBJ_EXT_FLAGS */
-+
-+static inline bool pcpu_obj_ext_has_cgroup(struct pcpu_chunk *chunk)
-+{
-+	return pcpu_obj_ext_flags(chunk) & PCPUOBJ_EXT_CGROUP;
-+}
-+
-+static inline bool pcpu_obj_ext_has_tag(struct pcpu_chunk *chunk)
-+{
-+	return pcpu_obj_ext_flags(chunk) & PCPUOBJ_EXT_TAG;
-+}
-+
-+static inline size_t pcpu_obj_ext_stride(u8 flags)
-+{
-+	return !!(flags & PCPUOBJ_EXT_CGROUP) + !!(flags & PCPUOBJ_EXT_TAG);
-+}
-+
-+static inline struct pcpuobj_ext *pcpu_obj_ext(struct pcpu_chunk *chunk,
-+					       int off)
-+{
-+	size_t stride = pcpu_obj_ext_stride(pcpu_obj_ext_flags(chunk));
-+	size_t idx = off >> PCPU_MIN_ALLOC_SHIFT;
-+
-+	return &chunk->obj_exts[idx * stride];
- }
- 
- static inline void init_pcpuobj_ext(struct pcpu_chunk *chunk)
- {
- 	chunk->obj_exts = NULL;
-+	pcpu_obj_ext_set_flags(chunk, 0);
- }
- 
-+/* Returns false only on allocation failure. */
- static inline bool alloc_pcpuobj_ext(struct pcpu_chunk *chunk, gfp_t gfp)
- {
-+	u8 flags = 0;
-+
-+	if (!mem_cgroup_kmem_disabled())
-+		flags |= PCPUOBJ_EXT_CGROUP;
+-	if (IS_ENABLED(CONFIG_MEM_ALLOC_PROFILING))
 +	if (!mem_alloc_profiling_permanently_disabled())
-+		flags |= PCPUOBJ_EXT_TAG;
-+	if (!flags)
-+		return true;
-+
- 	chunk->obj_exts =
- 		pcpu_mem_zalloc(pcpu_chunk_map_bits(chunk) *
-+				pcpu_obj_ext_stride(flags) *
- 				sizeof(struct pcpuobj_ext), gfp);
-+	if (!chunk->obj_exts)
-+		return false;
-+
-+	pcpu_obj_ext_set_flags(chunk, flags);
- 
--	return chunk->obj_exts;
-+	return true;
- }
- 
- static inline void free_pcpuobj_ext(struct pcpu_chunk *chunk)
-@@ -1333,16 +1388,11 @@ static inline void free_pcpuobj_ext(struct pcpu_chunk *chunk)
- 
- #else /* NEED_PCPUOBJ_EXT */
- 
--static inline bool need_pcpuobj_ext(void)
--{
--	return false;
--}
--
- static inline void init_pcpuobj_ext(struct pcpu_chunk *chunk) {}
- 
- static inline bool alloc_pcpuobj_ext(struct pcpu_chunk *chunk, gfp_t gfp)
- {
--	return false;
-+	return true;
- }
- 
- static inline void free_pcpuobj_ext(struct pcpu_chunk *chunk) {}
-@@ -1468,7 +1518,7 @@ static struct pcpu_chunk *pcpu_alloc_chunk(gfp_t gfp)
- 	if (!chunk->md_blocks)
- 		goto md_blocks_fail;
- 
--	if (need_pcpuobj_ext() && !alloc_pcpuobj_ext(chunk, gfp))
-+	if (!alloc_pcpuobj_ext(chunk, gfp))
- 		goto objcg_fail;
- 
- 	pcpu_init_md_blocks(chunk);
-@@ -1614,6 +1664,13 @@ static struct pcpu_chunk *pcpu_chunk_addr_search(void *addr)
- }
- 
- #ifdef CONFIG_MEMCG
-+static inline struct obj_cgroup **pcpu_obj_ext_cgroup(struct pcpu_chunk *chunk,
-+						      int off)
-+{
-+	/* If cgroup is present, it comes first. */
-+	return &pcpu_obj_ext(chunk, off)->cgroup;
-+}
-+
- static bool pcpu_memcg_pre_alloc_hook(size_t full_size, gfp_t gfp,
- 				      struct obj_cgroup **objcgp)
- {
-@@ -1640,9 +1697,10 @@ static void pcpu_memcg_post_alloc_hook(struct obj_cgroup *objcg,
- 	if (!objcg)
- 		return;
- 
--	if (likely(chunk && chunk->obj_exts)) {
-+	if (likely(chunk && chunk->obj_exts &&
-+		   pcpu_obj_ext_has_cgroup(chunk))) {
- 		obj_cgroup_get(objcg);
--		chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].cgroup = objcg;
-+		*pcpu_obj_ext_cgroup(chunk, off) = objcg;
- 
- 		rcu_read_lock();
- 		mod_memcg_state(obj_cgroup_memcg(objcg), MEMCG_PERCPU_B,
-@@ -1656,15 +1714,16 @@ static void pcpu_memcg_post_alloc_hook(struct obj_cgroup *objcg,
- static void pcpu_memcg_free_hook(struct pcpu_chunk *chunk, int off,
- 				 size_t full_size)
- {
--	struct obj_cgroup *objcg;
-+	struct obj_cgroup **objcgp, *objcg;
- 
--	if (unlikely(!chunk->obj_exts))
-+	if (unlikely(!chunk->obj_exts || !pcpu_obj_ext_has_cgroup(chunk)))
- 		return;
- 
--	objcg = chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].cgroup;
-+	objcgp = pcpu_obj_ext_cgroup(chunk, off);
-+	objcg = *objcgp;
- 	if (!objcg)
- 		return;
--	chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].cgroup = NULL;
-+	*objcgp = NULL;
- 
- 	obj_cgroup_uncharge(objcg, full_size);
- 
-@@ -1695,11 +1754,23 @@ static void pcpu_memcg_free_hook(struct pcpu_chunk *chunk, int off,
- #endif /* CONFIG_MEMCG */
- 
- #ifdef CONFIG_MEM_ALLOC_PROFILING
-+static inline union codetag_ref *pcpu_obj_ext_tag(struct pcpu_chunk *chunk,
-+						  int off)
-+{
-+	struct pcpuobj_ext *ext = pcpu_obj_ext(chunk, off);
-+
-+	if (pcpu_obj_ext_has_cgroup(chunk))
-+		ext++;
-+
-+	return &ext->tag;
-+}
-+
- static void pcpu_alloc_tag_alloc_hook(struct pcpu_chunk *chunk, int off,
- 				      size_t full_size)
- {
--	if (mem_alloc_profiling_enabled() && likely(chunk->obj_exts)) {
--		union codetag_ref *ref = &chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].tag;
-+	if (mem_alloc_profiling_enabled() &&
-+	    likely(chunk->obj_exts && pcpu_obj_ext_has_tag(chunk))) {
-+		union codetag_ref *ref = pcpu_obj_ext_tag(chunk, off);
- 
- 		alloc_tag_add(ref, current->alloc_tag, full_size, ref);
- 	}
-@@ -1708,8 +1779,9 @@ static void pcpu_alloc_tag_alloc_hook(struct pcpu_chunk *chunk, int off,
- static void pcpu_alloc_tag_free_hook(struct pcpu_chunk *chunk, int off,
- 				     size_t full_size)
- {
--	if (mem_alloc_profiling_enabled() && likely(chunk->obj_exts)) {
--		union codetag_ref *ref = &chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].tag;
-+	if (mem_alloc_profiling_enabled() &&
-+	    likely(chunk->obj_exts && pcpu_obj_ext_has_tag(chunk))) {
-+		union codetag_ref *ref = pcpu_obj_ext_tag(chunk, off);
- 
- 		alloc_tag_sub(ref, full_size, ref);
- 	}
+ 		return true;
+ 	if (!mem_cgroup_kmem_disabled())
+ 		return true;
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
