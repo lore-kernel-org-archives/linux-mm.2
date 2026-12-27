@@ -1,107 +1,113 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2564A606A31A
-	for <linux-mm@archiver.kernel.org>; Sun, 27 Dec 2026 19:24:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D78DE606A31A
+	for <linux-mm@archiver.kernel.org>; Sun, 27 Dec 2026 19:24:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=o62r76rQ
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=o7a7L0eN
 Received: by kanga.kvack.org (Postfix)
-	id 288C66B05B2; Sun, 27 Dec 2026 14:24:17 -0500 (EST)
+	id 98E426B05B3; Sun, 27 Dec 2026 14:24:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2135D6B05B3; Sun, 27 Dec 2026 14:24:17 -0500 (EST)
+	id 93DF36B05B5; Sun, 27 Dec 2026 14:24:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1010C6B05B4; Sun, 27 Dec 2026 14:24:17 -0500 (EST)
+	id 7DE9B6B05B6; Sun, 27 Dec 2026 14:24:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id CA2C26B05B2
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 14:24:16 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 3E93580529
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id E68766B05B3
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 14:24:20 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 714891604BC
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 19:24:18 +0000 (UTC)
+X-FDA: 85590738996.23.7FA6014
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by imf08.hostedemail.com (Postfix) with ESMTP id B2251160002
 	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 19:24:16 +0000 (UTC)
-X-FDA: 85590738912.01.0E86F15
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 9ECDA160002
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 19:24:14 +0000 (UTC)
 Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=o62r76rQ;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf08.hostedemail.com: domain of 33GUxawYKCM0BDAx6uz77z4x.v75416DG-553Etv3.7Az@flex--surenb.bounces.google.com designates 74.125.82.200 as permitted sender) smtp.mailfrom=33GUxawYKCM0BDAx6uz77z4x.v75416DG-553Etv3.7Az@flex--surenb.bounces.google.com
+	dkim=pass header.d=google.com header.s=20260707 header.b=o7a7L0eN;
+	spf=pass (imf08.hostedemail.com: domain of 332UxawYKCNAEGD09x2AA270.yA8749GJ-886Hwy6.AD2@flex--surenb.bounces.google.com designates 74.125.82.199 as permitted sender) smtp.mailfrom=332UxawYKCNAEGD09x2AA270.yA8749GJ-886Hwy6.AD2@flex--surenb.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798399454;
-	b=FGD9EaTKto7SQKD+eq+R/lspQsGXgOKsdVlmabPOFvXoaB8jdcCMyAC57UtAubZGOAcbLb
-	kfrM7ZuM1E+TqC7+6kq0LT2S1d7DpnL+3jeuRfdSc7/TBMti/IoHVCLi+SKWbXHExTXUX4
-	kZGD+WcGe0TGhUxURGp56efF2QIcboM=
+	t=1798399456;
+	b=JRgBY47YxjgXMY4OIjIYZuu9Csy2WXzz7fcu3tT4CW+eChM51J2NkQv1Axbzl60aYOWai5
+	ho0QRR+zQDTl+SMokGSINg3bLL9B4sz9l/yo0xUYKXfDZ/llNnTHS9z8QPai5YTh1i4zzO
+	RGptMG9B2DAGn7QVNgsDOhcwsmY+H8k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798399454;
+	s=arc-20220608; t=1798399456;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=O80jkdrd2bQ61IQz31cETSVUsjF7MSrZiCk5XvBN8LY=;
-	b=tyNHvVAWr4Ecwxn5l2ix6MiM80Pgk5IgsGRoqwUsEwbgzGLfmbVfrKk+oxPwavc9/IQnOV
-	87fw1iT6C3x9kwuugDYEDs91jazXzb32d+Y6sxVlPJwWrrtO7JOCPyMZGXtZrZC5xyr1Dd
-	pHdecqKuFpuCraYEfilUgqNCFbQyJuM=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=tMKrlX4UHwFei+z0saUx8sDpDJxce4FqvU7A06Ohe+0=;
+	b=sGjXVYRESIu7VP73CJArC/iThBLpktlDNwamzHVDuYF9fG/Jm7KtUUNtr/AFUdzNAXXYs8
+	ORqFzazQ+QWrwecvA/0GRSbdCTSswp8Ua0WRhAGh2zU0gMwGglodxUrNzFuoTSmqSiMPYe
+	HqavvTPoOImUgjWGcH12f8u7U3HAC+s=
 ARC-Authentication-Results: i=1;
 	imf08.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=o62r76rQ;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf08.hostedemail.com: domain of 33GUxawYKCM0BDAx6uz77z4x.v75416DG-553Etv3.7Az@flex--surenb.bounces.google.com designates 74.125.82.200 as permitted sender) smtp.mailfrom=33GUxawYKCM0BDAx6uz77z4x.v75416DG-553Etv3.7Az@flex--surenb.bounces.google.com
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38ab6e9c69bso3601398eec.0
-        for <linux-mm@kvack.org>; Sun, 27 Dec 2026 11:24:14 -0800 (PST)
+	dkim=pass header.d=google.com header.s=20260707 header.b=o7a7L0eN;
+	spf=pass (imf08.hostedemail.com: domain of 332UxawYKCNAEGD09x2AA270.yA8749GJ-886Hwy6.AD2@flex--surenb.bounces.google.com designates 74.125.82.199 as permitted sender) smtp.mailfrom=332UxawYKCNAEGD09x2AA270.yA8749GJ-886Hwy6.AD2@flex--surenb.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-341eff9e381so4635844eec.1
+        for <linux-mm@kvack.org>; Sun, 27 Dec 2026 11:24:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798399453; x=1799004253; darn=kvack.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O80jkdrd2bQ61IQz31cETSVUsjF7MSrZiCk5XvBN8LY=;
-        b=o62r76rQYJi+MPxHvPL5K8WNWXI/ZE9rvRNKnFVFkAHQCz079e4lmzGAevIHCbjPY4
-         +R7Uivbk5lP+SU+0y0KWKpCViYB3LW49Zkyjq7Ww+tBq+Oh2/2XjwazbhaBchSDrhOm6
-         VxVqtZ36Q65ChZ7lEJB6m4t3ysmtAKrs/F8UJ5pbZE/PdSgLhnUidGgKuiRPuZgQI6i4
-         lHF98ygTop403vc45JEyi7uENLblT2XOmQMqn4MH7Qq9YHTMoHcfIBAquN3fIosoo7DG
-         IIdSx4g4kqbX51Mvc8P1JUIUaFGGSJAoS+jIaeAuJGfzRNIDb02HRcqwBeqOXQ9qwoa8
-         B07g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798399453; x=1799004253;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1798399455; x=1799004255; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=O80jkdrd2bQ61IQz31cETSVUsjF7MSrZiCk5XvBN8LY=;
-        b=US46xrgI7mwm3yQpKTI87yZNwTLwyygR1AlnZ5mfpmAn7xAMEirRwWa9U8xhDA9xTs
-         1+4eEWq070b1eY+pgA+Sb2Mix2DF57Nxevn4U+GbyW6qZMb4sUZqKh8mlmt6SeLgzxax
-         r45MxuHKgtbtVIqN4Y3shYxvqXRpRvMNc2wxK8R4YW9gjOLr1dIzA8zsOpXKntl4EBGU
-         RviljASYk5uIo29uixjrlOEtRrgBT6AJoHXONqkTfs5KhLD04cuB9pHQnrB21n4kZMji
-         dLstl3aCzPDNjDyiAklsTNwn9nja4neO30TFuhz5Cx2J+XTT5hszOXBApAQx6X+0BHlY
-         NUjw==
-X-Forwarded-Encrypted: i=1; AL+hErHTnBXLszxb9iL2boZDyyIoBDR42BHWofkNKHfo256xU+pCcL41lz6Z+Dy5WRbSEGoJvF8B8ciaeA==@kvack.org
-X-Gm-Message-State: AB4q+uHNfRBIkagbGFbLUlVnG6dc/xm7z7Tiv9qHAM/XD+nAmnMywZLc
-	FPESPsi+i1HD2QF1Si/7xuWKLOBUsnZ1xZVa4N7kvYSBDVMrNsc8Oy72ZRGv/AQe2zAVyiyWzw8
-	n9kKO0g==
-X-Received: from dlgy6-n2.prod.google.com ([2002:a05:7023:c9c6:20b0:197:f679:f62d])
- (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cc92:20b0:1c2:f8ad:68b7
- with SMTP id a92af1059eb24-1c9adca534fmr16174314c88.0.1798399452845; Sun, 27
- Dec 2026 11:24:12 -0800 (PST)
-Date: Sun, 27 Dec 2026 11:24:06 -0800
+        bh=tMKrlX4UHwFei+z0saUx8sDpDJxce4FqvU7A06Ohe+0=;
+        b=o7a7L0eNKorz0yp97ebM7YdhCfylEUwhBwGbOHfdLAX9KdMILZQ/ozjUUvFNDkmuv0
+         hLJYJZxffe6FfOE/sWERKTgL/r0JcnIVrP6AMO4htj11ahoZhwBlJIZTL/Ijvk+e4kkr
+         gaMQYVvMEAadTQwPxgfq1/+w+NSAJ9eh1R7n8CPmaCOrhf0CO/J/NtW1Z7LC/y3NW7Hc
+         YupnGinfOfZAyGVOC4lR7/VzW2jm6JXxkElAMYFDmwOYQM2ABkuLwL633GRD1PYfeYML
+         t8IZRsk+BE6GCVw88l9UT8/pNEVwCKTedfEJ1cfGfxrsb3YoZ6QfprxxVCsjpN1wxRXy
+         kOLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798399455; x=1799004255;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tMKrlX4UHwFei+z0saUx8sDpDJxce4FqvU7A06Ohe+0=;
+        b=NNSvu3fycMbP0ZOXEI6TjKdg27O8x6VpoJEcGozeKxWONBJvfWtWV583VImm2diWeu
+         Acu4OPe8WxVg0JNpgtnoDEXUPGM9ti9/HCLFrset/McbV1yLVk7L3xgI8Z80tsJwHHf+
+         bZdYgI6m/tjDWxCL/LXymmv8KDKDIaN90YQG/p1XSKaFveQ3xqqsCzQn/Kmv/JKtMSBi
+         LCYT4PrisTX42P75UyEmBZGMx+ifISd5Vm/eR6yiqEivco78HgIHaD+rkdGINo6T9lt7
+         KODhQmbLGPlHYbVGSqb6qaXOE0g31/1TBJNofZke+0BpTOSUJgy4QDFi71T5deaq1cku
+         ARug==
+X-Forwarded-Encrypted: i=1; AL+hErHLdX52CBNzieTYkVKH8bpPbfguVK2THQ8e1A1XKOM/sc9/QCRQwYQeGv7FUDL2gAfdKFL6bvBi/g==@kvack.org
+X-Gm-Message-State: AB4q+uGTM3qfrNBr+IaSOZRSKULcoDUa/Of5h/K4Pue/B3FBs55DLH8w
+	FVllI4IOiKf7XXyONIXMh7mmB/mkML23LQJN2ofT4rEDI2wyO8/Lz0UNysrwK0EPbJctOKHdU2B
+	BYl6imw==
+X-Received: from dybrt1.prod.google.com ([2002:a05:7301:4701:b0:38a:4753:749d])
+ (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:d709:b0:389:cc82:330b
+ with SMTP id 5a478bee46e88-38b2782e54emr23290437eec.24.1798399455156; Sun, 27
+ Dec 2026 11:24:15 -0800 (PST)
+Date: Sun, 27 Dec 2026 11:24:07 -0800
+In-Reply-To: <20261227192409.3379080-1-surenb@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
+References: <20261227192409.3379080-1-surenb@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261227192409.3379080-1-surenb@google.com>
-Subject: [PATCH v2 0/3] mm/percpu: avoid unnecessary obj_exts allocations
+Message-ID: <20261227192409.3379080-2-surenb@google.com>
+Subject: [PATCH v2 1/3] mm/percpu: move need_pcpuobj_ext() and clean up
+ obj_exts ifdefs
 From: Suren Baghdasaryan <surenb@google.com>
 To: akpm@linux-foundation.org
 Cc: david@kernel.org, hao.ge@linux.dev, vbabka@kernel.org, dennis@kernel.org, 
 	abhishekbapat@google.com, souravpanda@google.com, tatashin@google.com, 
-	surenb@google.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+	surenb@google.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	SJ Park <sj@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9ECDA160002
-X-Stat-Signature: 6zwwatr9b9gkmbw9uy673a87m5d6et5t
-X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: B2251160002
+X-Stat-Signature: bj8964g3jk1pxaf368etd3ubkp89tprz
+X-Spam-Status: No, score=-27.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1798399454-17492
-X-HE-Meta: U2FsdGVkX1+SjQiXGFexRfj7sLUZ9xH3rYmPEofmN2FYPxgoe97aEoa4D1qqoE9r/r+6yh6otF8jKFwPcSxF3YYSBZujLKzPPdIxWbpofgiBL/zD3sQ/3jyK135sFp7cqc1ovNTFOjhIz0kvkyG3xH52pvEavgOxAz0sC3D2YrGroip4niQ7u9BbVutE1YWYd+W58lDpybs99vHZrgfx2gvW0XmTm8TzkpDqFTecd8IBzH+RkyS+RfINM7UvyxgcclekPpwwfzAy8HFgQmQaTHCVqPl3f9jR5jxYO0QBrzxJHh11sEGN+9BoVg0zTqaZzLkgt5YVQ/oul+jjGNTONXdq5IUCa9whKKVs47m2vFso/sEMEUYIzrS7reOAmSMcAVhIqVGJd/myKlCmy1vhlBQomC+O95KMK5bQzd+Fob3FDPIOtXQYPFVXiP3Nkf5da5RcrKQNqagZz6/z/2X/6ntgxEdoNrhMbmHO+uTEdhCYjwJaJhMukDz5t70CUSQ2g9f1s6IwkDkT6K2NXbItkXsXR9jYDsiP5K7haku2izVEOhsBrO9R7YSeLDpqThRe/3gPqRdVCIcuF1Gzh7cuATMW7QKLzzeL8RCponEOvrLUxnon30xPnNvTpnjNzTX61ZcAtrXmYNVk4202w+PQgkcXOaI3lLA6oDOwEI1CPTsc3cYf+AzRqVXtXyBBax0hfcBN4T/4gB0SDQhS8JCBKXm8/akKxhRtyKvV5KrnCxr9b150NWqUkTqd4umgEGdWPrVO80qAsY7Z3M0T+jcgtJ3p5EeCG7QrIIsh2ZiOLnNCIHRs8rqF+KCY5spjYb2lKF1277Ja6DmkL+LnIwH1UhHZ6BrQkt6cZvA0QTJ7OFEMCv6Sc9hQ1hObbw48T81UvyfudE2mVKuBe8OiHH8trJbQOjR5mEFurTnSMXENHV2OQ/9B8SVTyhU39L0ZMgDnIcrIQgJMfyx2DiVnaUx
- KfwcB3WX
- yAd4FoVuXVDNMJ+A6DHfsi3IV6INyk5/UBEnqNkKZcJ3JnIksOTOEhhn/09RNY2yU8Ctuu+O57SST1jk7nqvUL83d9l4E9axQ+JCc6Txw8qJ9ALqeF7BL8DYtPynlZTGvCJuP6ymxlp5G7cRVJ+vXpAgiUIz+4xj+i8Pc8V+8eU5wTu8bLYC48zZRtzGjFaFNCeoS8s/m9FNdYwTVDD+Lbxlr01F8MrPStvhe7KAA8Zic9DINiEnaG36AUiApryZ1F5TEdrpymB6iuMbDyiob0dzQYcrtA6Qg2pftDPRk5vo1FNInRCkVKtr9tTsRLhITYnIBqOv61F5EnFXpM30SsaNfkdtHcW3RqxJpQpl5lvl09w3jrZMcfq/aEwSS84BfFJaxREqYQXCKOpYbPFouK6k9+rjiJ+g06nZ1+7OdX2R8dck9fFiwMKKKr3L7AZcw3/97Trw6b3c/oKaHCkTe8d2xM7JgLMBNZ+NpPYPC7yA7+e+3wo+Q1PgZcH7Ze1rCFtC9yKonEjmNjiB961XCqM5XRkeKpehw6mijodE7aMV2o9Yn1w5B3Q0q+Z4PGJm3nK3AKtgD2j0adZKS/643jjQUIT1/VuxmMaV9lf0R6LyJKtB0OlErK60w817iAJxX1etRemM6skkqn6ggsv3CFoBWUDGre0Ac99WS4f1H5RjZvLqBs13CMkMSAimaOJ+ormNChtu6y9eIkKgdW4vPrRfQBNAfovP/ooapR6TjkZwg8sK0MWsDbOG2FfmVhaf7Z+nb6Gpnf/fDr0t9I6LPhKUxHFQoqqOOrkHWJ98ElDvsbSZBUWFNnXOnpdw2W9LXvTaXBqGMLWB7OjU=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798399456-389629
+X-HE-Meta: U2FsdGVkX19D/0F3tZETmvJ9vXNxR/zKQlnLWD5rkAnB7E8lpYr4sDuXuI4z+I8+pNPTYUu11eSYS8dTO4wON/dmV/gHIwLY4HpqAzcvYCo9GpQQWjxUfqJ+ALP82/EuPhDOv6QlKPoEHFbQbvVSvuoMBT++B9li/jKwXru+vZ3dXz7gb9R2NpP/TTPC8T54aTVNlm6lPdkgYtofg8gS/sc1AqWJEDL6zDrnbeC07dO/O30COC7Hx0RCHMDxL4C0K1KHiBqHi29cEoU643DmM/ZiCn/rVyydrxdfl+LHBRlzwNvRdwO3cIeNHaLkAZzuVN1wJ65jlexIlWzmqLJcb6r+rTOAQwdljyjd2TnsvYKrtuR/fbNsyDYG1ZY/jLu0VWdU7Hd/tkSsayfGcyUkZIoiNEej7KvkW3DSTS5HUrHF8V9KopbShbJdtZX/+G+XXB2P+4zr6pOwb398wIKpf15OpdKkm9YFBHCNFMFe5u5PqPnqmblsw+qLxeEXpYqt3FdyGQyhNDtzxLkeYejsDtXYZhVAhwiAK0BoyGQD8Yx5Bsp4gImb9M0es5KsVlgR7QxA9QpVJtAl/VGTLo8g1ggv2y/Rkitf978gm0m3KGrqph+zYXuds7RVZEtUlRV5gQH8dVLcth+eh1MQvwi9XIG8LDxmYGBb55pRCRf6ZxrUYKW7U6uswv4iQ7oyY6+ZOdRgku4eSur0GzDJUhafhsV5BISC7BM7ccF/Ptib1rMl2RET4Zxupv7+bwtcFalNA59nV3IQvhCd7Xx1mXbzIUcyfnxdNebox4xTDd71/bZnwHi/Bunywg7KYfBhVUDiXcl0charIItdfOQBC4Uub5IXb+y34roAmW/q0OQqr6wUvhQDt0Og3Zhq337bUiYg7SZEhiQTiNtXjjMrfNzgo5m6rK7B1Q2koCJjCPzTA4ziAvU+nEsH7TniwL6Mj6deEP4eYCxylAcFqzXW9tv
+ R7oaHUF6
+ +jlI6LTY0HCGDvdP1oE/7h4CqBdwLb9aDM/4i3YAKGuX9uiouCFBGybH/lvjSCqTZ1C2CSBXfGxoQZt/uNR9wbY4fJatHU2SwJ3gKVBbF80caAyuPEiZqHfQekih9qUOCWyL3oJG3/1ElKyDPI1GUuRiXNiFatVdmcBDh6fPwFwsyUKErPYcfI6rFjXG9mHKt9N4ZxZbNMqKE5WqMMi1DIrwT+3U1DTS0LTm47zFhG0dk07Vig7P9lkmauEcDbhaPk37mvOb7DyjD4YPJaHhL8WEiPD2549E8Ciw/6aMfyPPEsvyOVNpFViRTKNdyJjCFMLxNOcFnA29tbGXhlUOfCNqVGO4PEeVbrbaNgp9kOlKnabHWHzOph+Fyz73yBCqpw56HORcOQ3jYDmaGk27idE/2s/3NooricJKaPFubZ/UGO1Vmj1QM6jHRLzc5DRYFeXTCj1r/4fM0P2pOk5aqDgZ+oH3KCgD4UfNhKdRSQCGpJ9zS3AaAnSPpc1ozok85rjcWPv5oCSeGo/xBPFPeL6g/yZRqIIfoZHYt6x4S8nd9rH50J5lYo/eCsrbZMy66yVguZbQsOZp+OhUC1sa4w80JnIITWtmdWcp15PFiZvOKgvjlEZubIIQcCcDNLVxUGsWe6K+wRebKrqrt+my6slLzjhDtaQ1nt7sp2D6D4V6vxX1Z2wjHjT1Rmm6xfSBw6s9IxPux+HgyZApAd01VGdDqLcjmmLPg6PQEpt9bu6RNP9GmSfwnhzCf0IGW9w/goo7LR6y9qBOvZxDgCHERU3IpwpNQxVs6Nn8jKIp3zkcYKNi35ddkUcEUz2tKQGvz1wTu6Urx/Znh8GI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,57 +116,154 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When CONFIG_MEM_ALLOC_PROFILING is enabled but memory allocation profiling
-can't be used (it was disabled via sysctl.vm.mem_profiling=never, not
-enabled by default and not requested on the kernel command line, or shut
-down due to an initialization failure), every percpu chunk still allocates
-an obj_exts vector. If kmem accounting is disabled as well, this vector is
-never used and its memory is wasted.
+need_pcpuobj_ext() has no users outside of mm/percpu.c, so move it
+there from mm/percpu-internal.h.
 
-Even when profiling is disabled while kmem accounting remains enabled or
-when cgroup.memory=nokmem is set while profiling is supported, every
-dynamic chunk still allocates the full struct pcpuobj_ext including the
-unused field, wasting half of its obj_exts vector.
+While at it, wrap obj_exts initialization, allocation and freeing into
+helpers with stubs for !NEED_PCPUOBJ_EXT, to remove the ifdefs from
+pcpu_alloc_first_chunk(), pcpu_alloc_chunk() and pcpu_free_chunk().
 
-First, move need_pcpuobj_ext() to mm/percpu.c where it is used and refactor
-NEED_PCPUOBJ_EXT-dependent percpu code into helper functions to remove
-scattered #ifdef NEED_PCPUOBJ_EXT blocks. This cleanup does not introduce
-any functional changes.
+No functional change intended.
 
-Next, skip obj_exts allocation completely when neither memory allocation
-profiling nor kmem accounting can be used by checking whether profiling is
-permanently disabled instead of relying on CONFIG_MEM_ALLOC_PROFILING.
+Signed-off-by: Suren Baghdasaryan <surenb@google.com>
+Reviewed-by: SJ Park <sj@kernel.org>
+Reviewed-by: Hao Ge <hao.ge@linux.dev>
+Reviewed-by: Abhishek Bapat <abhishekbapat@google.com>
+---
+ mm/percpu-internal.h |  9 ------
+ mm/percpu.c          | 68 +++++++++++++++++++++++++++++++++-----------
+ 2 files changed, 51 insertions(+), 26 deletions(-)
 
-Finally, shrink obj_exts when both CONFIG_MEMCG and
-CONFIG_MEM_ALLOC_PROFILING are enabled but only one of the two is active at
-runtime, by turning struct pcpuobj_ext into a union of the cgroup pointer
-and codetag_ref (mirroring struct slabobj_ext) and tracking the present
-entries per chunk in a u8 obj_exts_flags bitmask stored in an existing
-2-byte padding hole in struct pcpu_chunk.
-
-Changes since v1 [1]:
-- Added Reviewed-by tags, per SJ Park, Hao Ge and Abhishek Bapat.
-- Used READ_ONCE()/WRITE_ONCE() for mem_profiling_support accesses in
-  mm/alloc_tag.c, per Sashiko and Abhishek Bapat.
-- Added patch 3 to convert struct pcpuobj_ext into a union and allocate
-  only the active field when either memory allocation profiling is
-  permanently disabled or cgroup.memory=nokmem is set, per Hao Ge.
-- Rebased onto mm-unstable.
-
-[1] https://lore.kernel.org/all/20261217164853.3671152-1-surenb@google.com/
-
-Suren Baghdasaryan (3):
-  mm/percpu: move need_pcpuobj_ext() and clean up obj_exts ifdefs
-  mm/percpu: allocate obj_exts only if memory profiling is supported
-  mm/percpu: shrink obj_exts when profiling or kmemcg is disabled
-
- mm/alloc_tag.c       |   6 +-
- mm/percpu-internal.h |  36 ++++++----
- mm/percpu.c          | 161 +++++++++++++++++++++++++++++++++++--------
- 3 files changed, 158 insertions(+), 45 deletions(-)
-
-
-base-commit: dc513b992f7a7370eb61ff27f0a2986313dc3b80
+diff --git a/mm/percpu-internal.h b/mm/percpu-internal.h
+index 8cbe039bf847..c9cb948f13f5 100644
+--- a/mm/percpu-internal.h
++++ b/mm/percpu-internal.h
+@@ -87,15 +87,6 @@ struct pcpu_chunk {
+ 	unsigned long		populated[];	/* populated bitmap */
+ };
+ 
+-static inline bool need_pcpuobj_ext(void)
+-{
+-	if (IS_ENABLED(CONFIG_MEM_ALLOC_PROFILING))
+-		return true;
+-	if (!mem_cgroup_kmem_disabled())
+-		return true;
+-	return false;
+-}
+-
+ extern spinlock_t pcpu_lock;
+ 
+ extern struct list_head *pcpu_chunk_lists;
+diff --git a/mm/percpu.c b/mm/percpu.c
+index 9cae47e985b6..3a42265a79bf 100644
+--- a/mm/percpu.c
++++ b/mm/percpu.c
+@@ -1301,6 +1301,53 @@ static void pcpu_init_md_blocks(struct pcpu_chunk *chunk)
+ 		pcpu_init_md_block(md_block, PCPU_BITMAP_BLOCK_BITS);
+ }
+ 
++#ifdef NEED_PCPUOBJ_EXT
++static inline bool need_pcpuobj_ext(void)
++{
++	if (IS_ENABLED(CONFIG_MEM_ALLOC_PROFILING))
++		return true;
++	if (!mem_cgroup_kmem_disabled())
++		return true;
++	return false;
++}
++
++static inline void init_pcpuobj_ext(struct pcpu_chunk *chunk)
++{
++	chunk->obj_exts = NULL;
++}
++
++static inline bool alloc_pcpuobj_ext(struct pcpu_chunk *chunk, gfp_t gfp)
++{
++	chunk->obj_exts =
++		pcpu_mem_zalloc(pcpu_chunk_map_bits(chunk) *
++				sizeof(struct pcpuobj_ext), gfp);
++
++	return chunk->obj_exts;
++}
++
++static inline void free_pcpuobj_ext(struct pcpu_chunk *chunk)
++{
++	pcpu_mem_free(chunk->obj_exts);
++}
++
++#else /* NEED_PCPUOBJ_EXT */
++
++static inline bool need_pcpuobj_ext(void)
++{
++	return false;
++}
++
++static inline void init_pcpuobj_ext(struct pcpu_chunk *chunk) {}
++
++static inline bool alloc_pcpuobj_ext(struct pcpu_chunk *chunk, gfp_t gfp)
++{
++	return false;
++}
++
++static inline void free_pcpuobj_ext(struct pcpu_chunk *chunk) {}
++
++#endif /* NEED_PCPUOBJ_EXT */
++
+ /**
+  * pcpu_alloc_first_chunk - creates chunks that serve the first chunk
+  * @tmp_addr: the start of the region served
+@@ -1351,10 +1398,8 @@ static struct pcpu_chunk * __init pcpu_alloc_first_chunk(unsigned long tmp_addr,
+ 
+ 	alloc_size = pcpu_chunk_nr_blocks(chunk) * sizeof(chunk->md_blocks[0]);
+ 	chunk->md_blocks = memblock_alloc_or_panic(alloc_size, SMP_CACHE_BYTES);
+-#ifdef NEED_PCPUOBJ_EXT
+ 	/* first chunk is free to use */
+-	chunk->obj_exts = NULL;
+-#endif
++	init_pcpuobj_ext(chunk);
+ 	pcpu_init_md_blocks(chunk);
+ 
+ 	/* manage populated page bitmap */
+@@ -1422,15 +1467,8 @@ static struct pcpu_chunk *pcpu_alloc_chunk(gfp_t gfp)
+ 	if (!chunk->md_blocks)
+ 		goto md_blocks_fail;
+ 
+-#ifdef NEED_PCPUOBJ_EXT
+-	if (need_pcpuobj_ext()) {
+-		chunk->obj_exts =
+-			pcpu_mem_zalloc(pcpu_chunk_map_bits(chunk) *
+-					sizeof(struct pcpuobj_ext), gfp);
+-		if (!chunk->obj_exts)
+-			goto objcg_fail;
+-	}
+-#endif
++	if (need_pcpuobj_ext() && !alloc_pcpuobj_ext(chunk, gfp))
++		goto objcg_fail;
+ 
+ 	pcpu_init_md_blocks(chunk);
+ 
+@@ -1439,10 +1477,8 @@ static struct pcpu_chunk *pcpu_alloc_chunk(gfp_t gfp)
+ 
+ 	return chunk;
+ 
+-#ifdef NEED_PCPUOBJ_EXT
+ objcg_fail:
+ 	pcpu_mem_free(chunk->md_blocks);
+-#endif
+ md_blocks_fail:
+ 	pcpu_mem_free(chunk->bound_map);
+ bound_map_fail:
+@@ -1457,9 +1493,7 @@ static void pcpu_free_chunk(struct pcpu_chunk *chunk)
+ {
+ 	if (!chunk)
+ 		return;
+-#ifdef NEED_PCPUOBJ_EXT
+-	pcpu_mem_free(chunk->obj_exts);
+-#endif
++	free_pcpuobj_ext(chunk);
+ 	pcpu_mem_free(chunk->md_blocks);
+ 	pcpu_mem_free(chunk->bound_map);
+ 	pcpu_mem_free(chunk->alloc_map);
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
