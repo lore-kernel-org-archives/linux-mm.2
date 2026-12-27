@@ -1,92 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 37851606A321
-	for <linux-mm@archiver.kernel.org>; Sun, 27 Dec 2026 01:45:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 256FC606A33C
+	for <linux-mm@archiver.kernel.org>; Sun, 27 Dec 2026 01:45:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QogIMplm
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZRN/PJRd
 Received: by kanga.kvack.org (Postfix)
-	id 208A66B05B4; Sat, 26 Dec 2026 20:45:45 -0500 (EST)
+	id DEFFE6B05B5; Sat, 26 Dec 2026 20:45:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1B8B26B05B5; Sat, 26 Dec 2026 20:45:45 -0500 (EST)
+	id D9F676B05B6; Sat, 26 Dec 2026 20:45:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0A7956B05B6; Sat, 26 Dec 2026 20:45:45 -0500 (EST)
+	id C40396B05B7; Sat, 26 Dec 2026 20:45:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 969B56B05B4
-	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 20:45:43 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id EFE041A041A
+	by kanga.kvack.org (Postfix) with ESMTP id 77A896B05B5
+	for <linux-mm@kvack.org>; Sat, 26 Dec 2026 20:45:45 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 8146B403E1
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 01:45:44 +0000 (UTC)
+X-FDA: 85588071408.23.C926462
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	by imf26.hostedemail.com (Postfix) with ESMTP id B7020140002
 	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 01:45:42 +0000 (UTC)
-X-FDA: 85588071324.29.1935291
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 40E731A0008
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 01:45:41 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=QogIMplm;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf19.hostedemail.com: domain of 3w20wawYKCMAy0xkthmuumrk.iusrot03-ssq1giq.uxm@flex--surenb.bounces.google.com designates 74.125.82.198 as permitted sender) smtp.mailfrom=3w20wawYKCMAy0xkthmuumrk.iusrot03-ssq1giq.uxm@flex--surenb.bounces.google.com
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b="ZRN/PJRd";
+	spf=pass (imf26.hostedemail.com: domain of 3xW0wawYKCMI02zmvjowwotm.kwutqv25-uus3iks.wzo@flex--surenb.bounces.google.com designates 74.125.82.70 as permitted sender) smtp.mailfrom=3xW0wawYKCMI02zmvjowwotm.kwutqv25-uus3iks.wzo@flex--surenb.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798335941;
-	b=Zc/Q7BBzxnofX7lI7tQDgilcAkYI+JCXHdGbArBm6aHGayueUt7O+Bd6tTtVvJHFycUdTg
-	S8mlCNb5wAirGmfVMJuhZZBYBuuPkIui0Pl6dfLfGzTp9p61jvRXhCSEHZDRNhVpLNWxMc
-	2BvCV/MmwiukdD/vJ0QxfjShhYbIsS4=
+	t=1798335942;
+	b=Nu+YVC2SU/ftu8asD5jDgMHbhfV7j8EFw2kW2JkvdhxE87ixRvrQ/REUQcE3fGo3vUHBRg
+	1xtCLSB/mqKRP4Wib3pc422kZJSZ5Dzm1zf9RK/+xlKM1d8g5rFGRnrVuib8nDOuRusQ9Z
+	2ZNKPnkQSdQpc/jM3VeN//CPdyU+JTs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798335941;
+	s=arc-20220608; t=1798335942;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=IMl0DurFilZPRoj3TcFeBciSEd7Db2OIwZkoaHg76Wg=;
-	b=HKTpuD3UORUr1JH8r8JpWObjKIdchBHdGTf35aZqt7JucLbi+rvTGae3PAdV/HMBmRWvDc
-	L0VdAjm5fk47w4gF3bM1tqzoqoRKXKqt14TviKVxHFoFro87/5FbbaQWW3dK8MT2Du0P4V
-	v1gIlZ/jIooT4vtj2V6s37evrwvqIUg=
+	bh=P95g2dqqRrt6NUKR0sJveG1UCFN1iyVVLtTIBT8iTWE=;
+	b=dL6/Z7LqmLpWCh4dpUs2z4NHWq7uxVq06dzyugKi9yjFbmKa4vvnAb6Deek3psMjiBrOBn
+	JkMaX9ZsRpQ86CgAK+iPKSKVOscIu1nmF4kMUcYrZL6D0UpktjwI3/Upe8XYkNc4leyqpj
+	PUQYcvprHCclAgvvUbx2rMka2Rt6DZU=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=QogIMplm;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf19.hostedemail.com: domain of 3w20wawYKCMAy0xkthmuumrk.iusrot03-ssq1giq.uxm@flex--surenb.bounces.google.com designates 74.125.82.198 as permitted sender) smtp.mailfrom=3w20wawYKCMAy0xkthmuumrk.iusrot03-ssq1giq.uxm@flex--surenb.bounces.google.com
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38d06971444so4100935eec.0
-        for <linux-mm@kvack.org>; Sat, 26 Dec 2026 17:45:40 -0800 (PST)
+	imf26.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b="ZRN/PJRd";
+	spf=pass (imf26.hostedemail.com: domain of 3xW0wawYKCMI02zmvjowwotm.kwutqv25-uus3iks.wzo@flex--surenb.bounces.google.com designates 74.125.82.70 as permitted sender) smtp.mailfrom=3xW0wawYKCMI02zmvjowwotm.kwutqv25-uus3iks.wzo@flex--surenb.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b620482f57so4711647c88.1
+        for <linux-mm@kvack.org>; Sat, 26 Dec 2026 17:45:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798335940; x=1798940740; darn=kvack.org;
+        d=google.com; s=20260707; t=1798335941; x=1798940741; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=IMl0DurFilZPRoj3TcFeBciSEd7Db2OIwZkoaHg76Wg=;
-        b=QogIMplmnQk2uok7r1yGFFp2ocYzXyO60Xy3gWkuTqJb5VCdUT1qp0PxvkuXbyIHlS
-         16ZYKitBd2aNZldr0K8OisJ6PFL4dg4m+mZ9xqJzGAMDbN+9q88S7aJM1moLAR3PDwdd
-         fEY7a3EbrkPcXIjTP9S0hDwcqdHqnZhl3MDC7BsWU0euvU2HtsyJ+rQMazL2X0Rn9FIV
-         SGsLUPDVjq203KcrofHHIApd+Wvq/AHpRlxeyXe9oRoBdkQkv1FBD2/qDdODF6Jm1571
-         GGqIbg/h12jlYRYoC1XLqLHa4wtsKROYponCyDrj67Y0/oH1VXsmCVFKkQCOecRT+nNg
-         IsrA==
+        bh=P95g2dqqRrt6NUKR0sJveG1UCFN1iyVVLtTIBT8iTWE=;
+        b=ZRN/PJRdxJlyot7PXlwJJNrGiJVtrv++y9BJ1YbvZzJtC9uFvqs51TNJyUOZ49KsoI
+         Y5VV9oCJPT8Ff6Xu4mfRV6ojEbppDdV2AMmfTut/p0hprh0As/hBNQ+8TeLWZliGGRkQ
+         YvmIruJo6Wxh9zkbTRHz5bRzPDbbrVXaJvcJtU9k3hj3kQstiq5erqGhIi9g6kX0Oub6
+         ZHYAdlfKq9YQm09n7fz7zkLH5pJCWJ54FzKc0bI47DAQLWD0KBNzUK/03AqxKq7c/SLA
+         PTAkG81eevnrDu79JjAB9aJhZ1GIGHalyYhq8FkxdmSAcWqFZBsugGzFzh8TTQtacQl2
+         gCDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798335940; x=1798940740;
+        d=1e100.net; s=20260707; t=1798335941; x=1798940741;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IMl0DurFilZPRoj3TcFeBciSEd7Db2OIwZkoaHg76Wg=;
-        b=v+ZNvOvxd8E83gdkU4e2vRsW5LdEGqsKZYhMkKK7o8slobDCMSDPM5zXcfH2tfrfD7
-         7vFjvDXQnbViCh16Dxk/Zbo9vzkhrximAP4hwyNmcSDH1qLmdi0lSKayJ6NreWxwNVS+
-         E0DEukoRvDeaoS4xaXLqS0VtouZedlZT0HB5oK3CiYj0vMXqM8O1puBctgWgqJMwylCX
-         RLfy0lh8PqWxPdOMEX0XqHCaF8JIlFAc07uOm/XX3tw7gcbb27LK7A5+YobMM+DuEvTE
-         sJNzZjdQksmMBdzKG3nHkhAW+PXtqAlVCzx/ZNSu8ZWtSu+0MPFHswNoA1qwg7YlUw9o
-         1TLQ==
-X-Forwarded-Encrypted: i=1; AL+hErH48PMomHoZvKZo0Cf0Ql5g6NEk38p6d0HDljTQM3hQwv3rOjJ6SWJeZHcB2Vq11jov68rDpEjAjA==@kvack.org
-X-Gm-Message-State: AB4q+uHYBxFehxuBPV45P9+zJpDSveCbaZAVIz0KFk4Y26PbaNjgvgmL
-	eAcDY7Gx2RZpCmLvCP2A/dgw0wOrf6ovL1tVZUjV23Q+NXcc0v5kOzkuOUBh1y3HSeHdMdF0jyg
-	AfSnoGA==
-X-Received: from dyba9.prod.google.com ([2002:a05:693c:63c9:b0:38a:c007:d9ed])
- (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:5808:b0:38d:356c:ca6
- with SMTP id 5a478bee46e88-38d356c1dfcmr6933921eec.32.1798335939370; Sat, 26
- Dec 2026 17:45:39 -0800 (PST)
-Date: Sat, 26 Dec 2026 17:45:28 -0800
+        bh=P95g2dqqRrt6NUKR0sJveG1UCFN1iyVVLtTIBT8iTWE=;
+        b=IZpIjI+AZRryZToOj6pcMFeAd7zxKO0mlIatUx8aiWQhC6Ea9RCetdWpTt5fuIkKgq
+         SR315klJhWDp1EarF2XjwWskDlOzI4ggtVqk6zVLqBOMNRT3NkobcL+ji73hFsyS5Moa
+         no5sH0oRBMagJvAwqTf4UkQvqBkmmPOM1RKzQqkzhC8Qq7pfMuLyE1ZGcuDLwizYSCsm
+         wCMAcUWvepCWUr/G/usvBCnOdDLykVfoIFbaULf6jJE74b1syX6cwi1/qRhVWMitml4E
+         46vi/oXgK6gSOPzkl8awJcM+9cFjC1NEYqMSe0gZc6RAcYM9QHRQBknbSRPIVQN1LKRQ
+         8P4Q==
+X-Forwarded-Encrypted: i=1; AL+hErEDRlwypH56O0M2Tnxc8Z+PP70g/eAjbW2fuX4l2rtLrkzGHmNVIj/hlg3TBYiPJv/NbVa/PkCGiQ==@kvack.org
+X-Gm-Message-State: AB4q+uEAcQCFtFYRnJIaK0NRKoFvW/gg5CnAUGb31P/dUrC+nrT2W9gI
+	nYM941UpTme1dUsVBNIOOZwpoGCTTQ7GJIHzgKQDMIZxXA79eaY8pq95dsjDnMBMp1qtwPgUoO1
+	tGuMjsw==
+X-Received: from dldyr27-n1.prod.google.com ([2002:a05:701b:451b:10b0:1c6:431:4d81])
+ (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:4651:20b0:1c5:ee0e:cf12
+ with SMTP id a92af1059eb24-1c9b78e390emr15204283c88.24.1798335941304; Sat, 26
+ Dec 2026 17:45:41 -0800 (PST)
+Date: Sat, 26 Dec 2026 17:45:29 -0800
 In-Reply-To: <20261227014533.2705394-1-surenb@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261227014533.2705394-1-surenb@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261227014533.2705394-2-surenb@google.com>
-Subject: [PATCH v3 1/6] mm/vma: do not drop the RCU read lock in vma_start_read()
+Message-ID: <20261227014533.2705394-3-surenb@google.com>
+Subject: [PATCH v3 2/6] mm/vma: return distinct error codes from vma_start_read()
 From: Suren Baghdasaryan <surenb@google.com>
 To: akpm@linux-foundation.org
 Cc: david@kernel.org, ljs@kernel.org, liam@infradead.org, vbabka@kernel.org, 
@@ -99,22 +99,21 @@ Cc: david@kernel.org, ljs@kernel.org, liam@infradead.org, vbabka@kernel.org,
 	jack@suse.cz, adobriyan@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org, 
 	rdunlap@infradead.org, surenb@google.com, linux-mm@kvack.org, 
 	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org, 
-	Chuanhua Han <hanchuanhua@xiaomi.com>
+	linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam02
+X-Stat-Signature: fs6h6bqyq16fpcqigft46gkththupcn9
 X-Rspam-User:
+X-Rspamd-Queue-Id: B7020140002
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-27.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: 69bhd1xnbgakojfuwe63fienuif7fnuc
-X-Rspamd-Queue-Id: 40E731A0008
-X-HE-Tag: 1798335941-648228
-X-HE-Meta: U2FsdGVkX1+4r2O7VMttNRfdM1bcz5w4jnql+ayYPTjdV5zKXMgNUari9PaALm9Zdv8S3s1Ng/UgAN2h5N6HXxOn9hL10Q+Z1Fx23OZ1BOC9/U+fzPORdLbMsmAmBY/c8wuA+yJuymqZIYwyhfCf07ZGpp/IYkBdau7mMjNo8ig65eVRamk10hlSaS90CWfRBJNBNjPDrgNmgDa/IZZsoGa88JkR8FDXSH4T13S2GZlPgzn1ziKId66Ai28+ens3W7R7qEMhTah5Yxv4Qcz+OG8LHa7ZHz5LUtqLV5Z8mdeXC3UO8Or++vDXhpkN9LBWTOj9BeWnVFnir5pf647N/u5lckncV5By/cfbFY1bpj9i8QK6s/gOf2vjsJFPJHNkhv9RtJcawAq1IO7UVHJ1NCqda45xggRoZoO08a9Hn47FWApOuHf8SQ46ROFIzJYpFU/cmOSUrcIMk8ZoW8YY3xuA5fnUcElG7tAXaawVzyJ2J0EskYMmqMiqON21tFkDCtrWcxIO749kmD9m/xhoPLXlJwlKfLYg1TBW/QhIu47DqlhkFcKPTeBp5P6RnVakLlvNsNolYTUMVUWbEKQGD2WZsmYtCCGIcRJipKvqlgibvRfE+VrJjG+eoyobZiM3TDS5YRf4npiFNcHSL5Rw+QKJcRZQEY8oKwFmv8o9ppuVoW5d6wXDhyU1MHF7FdcNP5nA26ncIC4icvTWq49uTAJyO9ciBLPAr4HjwlYtqJfFFirKBcIiPh5SumaQv0X8VemUNmTLqnLUBcqmznkjgyKUDiCMznnvMEPAHLA57QrZrT0Q0OxctJEqUHn2ki4OxpOn5aDp4dRFeRhB8rgosyghpiMraO9OR8Stx3+8+zl0giMSb98vSIIbZWMQ3d1fayiRnsVng+uLLbzVeOjbw4eviKDU39QnKfZ7LjTFZaJ63t3br1mWaTrsuC2Ja54YS3gdH50zvDls89OIQ+F
- sJVAbEXv
- ylOAa+1XTzeK1ByProCtmZsdHqRQm9uUKrjzD5LQm+ntkY2kU1bPeSAjfxSeORuKFJ3kwOivMPgnSObmHc3jgVmbWjiaIMowtj8PwZywitZGRwkxbHYNmru5hN3kEJp++gB4ZMT2zaE3CK2EUPpiDKQ4ySbbVF8atCz53/znU0XrOkcbS0lSgOLsTI0PxDFS9ejPJgVg1XwpTFrXpzBJeiXHgIDsjKafHqYcfZkEM2vv/eSnl0HmDclGjwAuGrHYKVi4MFzkfVGm1Sw+tr1SNM8ik8u4ai2pGca6BdhFIyrEMBHlXSgSZ9AhGRkB7cEjJxweBFp2vH/G5PBcdSk9njCbU1J8d4+roAYNXegpQ7UREQmMVaJ5YSDi+6+bi4X2rZ9gBw8UJBCawuLTKK4ryPS1RQlu4acrhlUeGg6lWNVqF2VMZEpD/pybVAjpiImzm5Z/fYEr/lU6WRkKKsVO5eOuGJtZFwh5suMhdBEXMzo9LBwFNB01syTuFqWWUF9ArcpEzEQv3Of5dTgH+KfL2BwqvRRcH2J7dXoRhrENo4hsV8qEfrfJzt2pEaGSHV1ME8uTIVbRhI3FFdpN+ntCeae21cCARQghe+NRQX4FnixAp4eQTaREAN6PARZF0alqTKTlp0DCdGAdcWquXFutksb2ZRkQLSQ/gXAtpVG5V+cgCk99pf0qzsG9moH0X07gymbtEsRZRfykl4c3bVvfiGKP0Fmx7+p+n8xJ59KKVvBN7ijWPkVMx1xj1Uetry1iGothaq+GBz1XQXDoFN2f4hScdq9N3uQzsBoxbwymv9YpcH3pHXYFMrJVup81ppOaxyUXmMrM4Ma7z6mzcDKtwBN/8JO7nbz/j7DLZLmUq2ly4uWQGmfvJ/XIiH/ZyO8siUbju
+X-HE-Tag: 1798335942-230386
+X-HE-Meta: U2FsdGVkX19hLabJiuTOyxut9SZVsXmv0Q/PYo2Dd5GqgSQZ+s8xmNiwjWouGAgSneit5oucI0LquATqueFp5s4vovyV27rLF2oTJ8BoLvht0Gteq0AhLH+IPb37tRLCP311Tltme48mTuL7rALxbO1vMk+3UlNjs3luBidn3njbA1Q3mXAyUGMZS/V5qjxXOeH5y6DMXXtb+cUHR3Y5Dn+mtexYJMkOKCXWm5Yv9+xATZg/ANBPnahMo3ueweit3GVO0teUczmLYem1fccMVFGy/950tfq7e1CWeNxVIJay+qS+FYM5TB45yoSApYIPSK2stSMgtrk764TvD0zQajRF3ugFJw+ev431vwAz3e0BhPbtou1xNiOlaWwi0eoan0J7D+KHynDMGXhTWRmR5RMoHVX5eqEjOK6tph32p0fbUz0u6DTjR993tz5USb7oEfp7WfFgzZ9nlEMHpCNvqkdG2H6ZfjIrSxXSIBB7uUE8qsBoaSjIN6xOX9dsqsta39ht8tXFaH6+7oXsy+yzzMPUI7ah0ELln+bWC+pb03CBUzlZ/otJfdQg4h3U0q3kBuOoa4SMe7as9fi4NZQKWYikYetmDEq8e3EdoAZh6JBNl6SV6nc9Yx06/r7FT1LE+3t1kzEiRa8wrwfQHkmvzc+lsi67jH9XBEtX2wfwS6wDR2jf6mgOJKWLtdC2hUCrgbWCeH9pvdi9L/P9cv5iryZgHQ6xTJG0KJ0ynA1v99nB0gK8bgUCYPR8h5XqIwWiJQGl16t/Lx1a6WnJPJNebfCGzJB+3gMNVyLyISS12n6bwoM+rorBlpaasDeW6zhCzw9IB/K1YK4TcC/FvBHIJYWJ2K3FhQoyV7Gubjfpdj0OMUtHZWUT9VTy6yLzF46Ww7iYTegCB2TZ/FfHxC0TEaYXxdmoRsqmYwfgXxF9ETQoFdUXhLp1maKOvLpcxwtEUsZw+C6nn6UxHQLXs86
+ 1twafz+A
+ nrUaAxQnzJ3NDRf/LH7XIMgw5S+d36Eog2sPdk63Gt4Tjlur+ug/EH+B1gBGbIts5ZhcfSn9uGInL4a6tH8F9BRnWLfpfWF3ubXNWv4id2+E5kHBaOiILC53P7rZTfYfbcvgElLxMqL3ZgSJR/MXgsEiZ4OHxdiaT25NUpNjgGKo9z962aXFhnyQSgIVQkwBgZVKx3Yj7j7w947J97JkLwpQnZA6KAkXNIiD+dTsdU2bjf4N9jcA0H9Xz8kuQIJ3Dniex3mTGa3RwZDDg39EGBJnE1NAjesbhBv+sb19perftu0uIDhnLLOFPRG8bLSn3gvLXku6VO1s9/qf/L5/LHpqIGBQOzmwWAanxkx41YgjFo39T7NjQ1z9lfm0lJJN3OCYN5RlKwegQoUdvuI78we8atJnplQokaBY5N2z2gSAtgWhttjrIlogCELTCvG0T4z+fP391vgyUyLjuXSmhsfKn0p5w/dnzuIRdo0/b4gbFuODSDsfS+dC/4YBXuvEXJJq3VLeh1txpBhmIehxYjCoIss2PWS5uD3OSFMc7X8tSkq/zO+s5GyqafTgCqvs5LDf9yPWLXwFM0RzzsjSrXPXWe59ue9OSA7H+MbKfNm8f5yLFzgJgImJDHqbDY9sd1TIng3UUlgnu9NW4ZF4H8oj2ahCF0egIFwhH2ZXwgSoR+Ee0EPtm3FeGbwWdLP7ZcS9LDSQH7rWYaDaoc7W5n80NZ+1VFLWAlYjTJembCe1RE4VUhDh3ujP6cBsYU5wwNj2NA4qWq7rJF/4kuTXJB4n+hvHSVvS6QHKsHHjrUs+f0bQtEaoFDFh7osl0KqkVCcL6uc+s12o83a0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -123,179 +122,278 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vma_start_read() must be called with the RCU read lock held, but it
-releases that lock if it fails to lock the VMA. Callers therefore
-have to track whether they are still inside an RCU read-side critical
-section depending on the return value, and the two callers compensate
-in different ways: lock_vma_under_rcu() drops the RCU lock only on
-success, while lock_next_vma() has to re-acquire it before retrying a
-detached VMA.
+vma_start_read() takes a VMA pointer and returns that same pointer on
+success, while reporting failure in two ways: ERR_PTR(-EAGAIN) if the VMA
+got detached, in which case the lookup should be repeated, and NULL for
+everything else. The latter lumps together a write-locked VMA, which is
+worth waiting for by taking the mmap lock, and a vm_refcnt overflow,
+which is not going to go away by retrying.
 
-The RCU lock was dropped on failure by commit 0b16f8bed19c ("mm: change
-vma_start_read() to drop RCU lock on failure") because mmdrop() had to be
-called outside of the RCU read-side critical section. In the current
-code, the mm is dropped via mmdrop_async(), so this is no longer needed.
+Change vma_start_read() to return an int instead of a VMA pointer: 0 on
+success and a distinct negative error code for each failure:
 
-Make vma_start_read() always keep the RCU read lock locked. This makes
-the locking simpler. Simplify its users.
+  -EAGAIN     the VMA got detached, repeat the lookup;
+  -EBUSY      the VMA is, or appears to be, write-locked;
+  -EOVERFLOW  the VMA has too many readers.
 
-No functional change intended.
+Use -EOVERFLOW for the vm_refcnt overflow reported by lock_next_vma() too
+and update its users in fs/proc/task_mmu.c accordingly.
 
 Signed-off-by: Suren Baghdasaryan <surenb@google.com>
 Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Chuanhua Han <hanchuanhua@xiaomi.com>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/mmap_lock.c | 49 ++++++++++++++++++-------------------------------
- 1 file changed, 18 insertions(+), 31 deletions(-)
+ Documentation/mm/process_addrs.rst |  8 +++--
+ fs/proc/task_mmu.c                 |  4 +--
+ include/linux/mmap_lock.h          | 19 ++++------
+ mm/mmap_lock.c                     | 56 ++++++++++++++++++++----------
+ 4 files changed, 50 insertions(+), 37 deletions(-)
 
+diff --git a/Documentation/mm/process_addrs.rst b/Documentation/mm/process_addrs.rst
+index 761c48bc85db..1210265cd517 100644
+--- a/Documentation/mm/process_addrs.rst
++++ b/Documentation/mm/process_addrs.rst
+@@ -801,9 +801,11 @@ reference counter and sequence numbers belonging to the containing
+ :c:struct:`!struct mm_struct` and the VMA.
+ 
+ Read locks are acquired via :c:func:`!vma_start_read`, which is an optimistic
+-operation, i.e. it tries to acquire a read lock but returns false if it is
+-unable to do so. At the end of the read operation, :c:func:`!vma_end_read` is
+-called to release the VMA read lock.
++operation, i.e. it tries to acquire a read lock, returning 0 on success or a
++negative error code if it is unable to do so: ``-EAGAIN`` if the VMA got
++detached and the lookup should be repeated, ``-EBUSY`` if the VMA is
++write-locked, or ``-EOVERFLOW`` if there are too many readers. At the end of the
++read operation, :c:func:`!vma_end_read` is called to release the VMA read lock.
+ 
+ Invoking :c:func:`!vma_start_read` requires that :c:func:`!rcu_read_lock` has
+ been called first, establishing that we are in an RCU critical section upon VMA
+diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
+index cfd677c078b9..87b9d3ee5210 100644
+--- a/fs/proc/task_mmu.c
++++ b/fs/proc/task_mmu.c
+@@ -219,7 +219,7 @@ static struct vm_area_struct *proc_get_vma(struct seq_file *m, loff_t *ppos)
+ 	/* Store previous position to be able to restart if needed */
+ 	priv->last_pos = *ppos;
+ 	if (IS_ERR(vma)) {
+-		if (PTR_ERR(vma) == -EAGAIN && fallback_to_mmap_lock(priv, *ppos))
++		if (PTR_ERR(vma) == -EOVERFLOW && fallback_to_mmap_lock(priv, *ppos))
+ 			goto retry;
+ 
+ 		/* Advance to avoid spurious buggy seq warning in dmesg */
+@@ -541,7 +541,7 @@ static struct vm_area_struct *query_vma_find_by_addr(struct proc_maps_locking_ct
+ 		return vma;
+ 	}
+ 
+-	if (PTR_ERR(vma) == -EAGAIN) {
++	if (PTR_ERR(vma) == -EOVERFLOW) {
+ 		/* Fallback to mmap_lock on vma->vm_refcnt overflow */
+ 		mmap_read_lock(mm);
+ 		vma = find_vma(mm, addr);
+diff --git a/include/linux/mmap_lock.h b/include/linux/mmap_lock.h
+index bada7a03ddf4..e42f391a8ab7 100644
+--- a/include/linux/mmap_lock.h
++++ b/include/linux/mmap_lock.h
+@@ -246,6 +246,8 @@ static inline void vma_refcount_put(struct vm_area_struct *vma)
+  * VMA can't be detached while we are holding mmap lock, therefore in practice this
+  * function can fail only when there are so many readers that vm_refcnt overflows.
+  * The failure case is very unlikely and is already annotated as such internally.
++ *
++ * Returns true if the vma is now read-locked, false on vm_refcnt overflow.
+  */
+ static inline bool vma_start_read_locked_nested(struct vm_area_struct *vma, int subclass)
+ {
+@@ -260,17 +262,7 @@ static inline bool vma_start_read_locked_nested(struct vm_area_struct *vma, int
+ 	return true;
+ }
+ 
+-/*
+- * Use only while holding mmap read lock which guarantees that vma lock is not
+- * contended (nobody can concurrently write-lock the vma). vma_start_read() need
+- * not be used in such cases, as the mmap lock already excludes VMA writers so
+- * its sequence number checks are redundant.
+- * This functionality is used to obtain vma read lock and drop the mmap read lock.
+- *
+- * VMA can't be detached while we are holding mmap lock, therefore in practice this
+- * function can fail only when there are so many readers that vm_refcnt overflows.
+- * The failure case is very unlikely and is already annotated as such internally.
+- */
++/* See vma_start_read_locked_nested(). */
+ static inline bool vma_start_read_locked(struct vm_area_struct *vma)
+ {
+ 	return vma_start_read_locked_nested(vma, 0);
+@@ -551,8 +543,9 @@ static inline void vma_rcu_iter_init(struct vma_rcu_iter *rvmi,
+  * Locks next vma pointed by the iterator. Confirms the locked vma has not
+  * been modified and will retry under mmap_lock protection if modification
+  * was detected. Should be called from read RCU section.
+- * Returns either a valid locked VMA, NULL if no more VMAs or -EINTR if the
+- * process was interrupted.
++ * Returns either a valid locked VMA, NULL if no more VMAs, -EINTR if the
++ * process was interrupted or -EOVERFLOW if the VMA has too many readers, in
++ * which case the caller may fall back to using the mmap lock.
+  */
+ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+ 				     unsigned long from_addr);
 diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
-index cadd85b304ea..e2651ebfd689 100644
+index e2651ebfd689..785ebd909c18 100644
 --- a/mm/mmap_lock.c
 +++ b/mm/mmap_lock.c
-@@ -220,8 +220,7 @@ static bool vma_seqcount_is_write_locked(unsigned int vma_seq, unsigned int mm_s
-  * Returns the vma on success, NULL on failure to lock and EAGAIN if vma got
-  * detached.
+@@ -217,13 +217,19 @@ static bool vma_seqcount_is_write_locked(unsigned int vma_seq, unsigned int mm_s
+  * using mmap_lock. The function should never yield false unlocked result.
+  * False locked result is possible if vma gets reused and attached to a
+  * different mm before we lock it.
+- * Returns the vma on success, NULL on failure to lock and EAGAIN if vma got
+- * detached.
++ *
++ * Returns 0 on success (the vma is now read-locked), otherwise one of:
++ *
++ * -EAGAIN    - The vma got detached from under us. The caller should repeat
++ *              the lookup, it will find a different vma or none at all.
++ * -EBUSY     - The vma is write-locked. The caller may wait for the writer
++ *              by taking the mmap lock.
++ * -EOVERFLOW - There are too many readers. The caller may use the mmap lock
++ *              instead.
   *
-- * IMPORTANT: RCU lock must be held upon entering the function, but upon error
-- *            IT IS RELEASED. The caller must handle this correctly.
-+ * The RCU read lock must be held by the caller.
+  * The RCU read lock must be held by the caller.
   */
- static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
- 					     struct vm_area_struct *vma)
-@@ -241,10 +240,8 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
- 	 */
+-static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+-					     struct vm_area_struct *vma)
++static int vma_start_read(struct mm_struct *mm, struct vm_area_struct *vma)
+ {
+ 	unsigned int vma_seq;
+ 	unsigned int mm_seq;
+@@ -241,7 +247,7 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
  	vma_seq = READ_ONCE(vma->vm_lock_seq);
  	mm_seq = READ_ONCE(mm->mm_lock_seq.sequence);
--	if (vma_seqcount_is_write_locked(vma_seq, mm_seq)) {
--		vma = NULL;
--		goto err;
--	}
-+	if (vma_seqcount_is_write_locked(vma_seq, mm_seq))
-+		return NULL;
+ 	if (vma_seqcount_is_write_locked(vma_seq, mm_seq))
+-		return NULL;
++		return -EBUSY;
  
  	/*
  	 * If VM_REFCNT_EXCLUDE_READERS_FLAG is set,
-@@ -257,8 +254,7 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+@@ -253,8 +259,14 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+ 	 */
  	if (unlikely(!__refcount_inc_not_zero_limited_acquire(&vma->vm_refcnt, &oldcnt,
  							      VM_REFCNT_LIMIT))) {
- 		/* return EAGAIN if vma got detached from under us */
--		vma = oldcnt ? NULL : ERR_PTR(-EAGAIN);
--		goto err;
-+		return oldcnt ? NULL : ERR_PTR(-EAGAIN);
+-		/* return EAGAIN if vma got detached from under us */
+-		return oldcnt ? NULL : ERR_PTR(-EAGAIN);
++		/* The vma got detached from under us. */
++		if (!oldcnt)
++			return -EAGAIN;
++		/* A writer is excluding readers. */
++		if (oldcnt & VM_REFCNT_EXCLUDE_READERS_FLAG)
++			return -EBUSY;
++		/* Too many readers. */
++		return -EOVERFLOW;
  	}
  
  	__vma_lockdep_acquire_read(vma);
-@@ -288,14 +284,9 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+@@ -284,10 +296,10 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
  	mm_seq = raw_read_seqcount(&mm->mm_lock_seq);
  	if (unlikely(vma_seqcount_is_write_locked(vma_seq, mm_seq))) {
  		vma_refcount_put(vma);
--		vma = NULL;
--		goto err;
-+		return NULL;
+-		return NULL;
++		return -EBUSY;
  	}
  
 -	return vma;
--err:
--	rcu_read_unlock();
--
- 	return vma;
++	return 0;
  err_unstable:
  	/*
-@@ -309,7 +300,6 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
- 	mmgrab(other_mm);
+ 	 * If vma got attached to another mm from under us, that mm is not
+@@ -301,7 +313,7 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
  	vma_refcount_put(vma);
  	mmdrop_async(other_mm);
--	rcu_read_unlock();
  
- 	return NULL;
+-	return NULL;
++	return -EBUSY;
  }
-@@ -328,14 +318,13 @@ struct vm_area_struct *lock_vma_under_rcu(struct mm_struct *mm,
+ 
+ /*
+@@ -314,6 +326,7 @@ struct vm_area_struct *lock_vma_under_rcu(struct mm_struct *mm,
+ {
+ 	MA_STATE(mas, &mm->mm_mt, address, address);
+ 	struct vm_area_struct *vma;
++	int err;
+ 
  	if (!IS_ENABLED(CONFIG_MMU))
  		return NULL;
- retry:
-+	/* RCU is only required for the lookup and the lock attempt. */
+@@ -322,19 +335,22 @@ struct vm_area_struct *lock_vma_under_rcu(struct mm_struct *mm,
  	rcu_read_lock();
  	vma = mas_walk(&mas);
--	if (!vma) {
--		rcu_read_unlock();
--		goto inval;
--	}
-+	if (vma)
-+		vma = vma_start_read(mm, vma);
-+	rcu_read_unlock();
+ 	if (vma)
+-		vma = vma_start_read(mm, vma);
++		err = vma_start_read(mm, vma);
+ 	rcu_read_unlock();
  
--	vma = vma_start_read(mm, vma);
- 	if (IS_ERR_OR_NULL(vma)) {
+-	if (IS_ERR_OR_NULL(vma)) {
++	if (!vma)
++		goto inval;
++
++	if (err) {
  		/* Check if the VMA got isolated after we found it */
- 		if (PTR_ERR(vma) == -EAGAIN) {
-@@ -345,18 +334,18 @@ struct vm_area_struct *lock_vma_under_rcu(struct mm_struct *mm,
+-		if (PTR_ERR(vma) == -EAGAIN) {
++		if (err == -EAGAIN) {
+ 			count_vm_vma_lock_event(VMA_LOCK_MISS);
+ 			/* The area was replaced with another one */
+ 			mas_set(&mas, address);
  			goto retry;
  		}
  
--		/* Failed to lock the VMA */
-+		/* No VMA at this address, or we failed to lock it */
+-		/* No VMA at this address, or we failed to lock it */
++		/* Failed to lock the VMA */
  		goto inval;
  	}
-+
- 	/*
- 	 * At this point, we have a stable reference to a VMA: The VMA is
- 	 * locked and we know it hasn't already been isolated.
- 	 * From here on, we can access the VMA without worrying about which
- 	 * fields are accessible for RCU readers.
-+	 *
-+	 * Check if the vma we locked is the right one.
- 	 */
--	rcu_read_unlock();
--
--	/* Check if the vma we locked is the right one. */
- 	if (unlikely(address < vma->vm_start || address >= vma->vm_end)) {
- 		vma_end_read(vma);
- 		goto inval;
-@@ -473,7 +462,6 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
- 		if (!vma_rcu_iter_may_have_skipped(rvmi, from_addr, ULONG_MAX))
- 			return NULL;
  
--		rcu_read_unlock();
+@@ -410,7 +426,7 @@ static struct vm_area_struct *lock_next_vma_under_mmap_lock(struct mm_struct *mm
+ 	if (vma) {
+ 		/* Very unlikely vma->vm_refcnt overflow case */
+ 		if (unlikely(!vma_start_read_locked(vma)))
+-			vma = ERR_PTR(-EAGAIN);
++			vma = ERR_PTR(-EOVERFLOW);
+ 	}
+ 
+ 	mmap_read_unlock(mm);
+@@ -448,6 +464,7 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+ 	struct mm_struct *mm = rvmi->mm;
+ 	struct vma_iterator *vmi = rvmi->vmi;
+ 	struct vm_area_struct *vma;
++	int err;
+ 
+ 	RCU_LOCKDEP_WARN(!rcu_read_lock_held(), "no rcu read lock held");
+ retry:
+@@ -465,19 +482,20 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
  		goto fallback;
  	}
  
-@@ -486,7 +474,6 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+-	vma = vma_start_read(mm, vma);
+-	if (IS_ERR_OR_NULL(vma)) {
++	err = vma_start_read(mm, vma);
++	if (err) {
+ 		/*
+ 		 * Retry immediately if the vma gets detached from under us.
+ 		 * Infinite loop should not happen because the vma we find will
+ 		 * have to be constantly knocked out from under us.
  		 */
- 		if (PTR_ERR(vma) == -EAGAIN) {
+-		if (PTR_ERR(vma) == -EAGAIN) {
++		if (err == -EAGAIN) {
  			/* reset to search from the last address */
--			rcu_read_lock();
  			vma_iter_set(vmi, from_addr);
  			goto retry;
  		}
-@@ -496,7 +483,7 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
  
- 	/* Verify the vma is not behind the last search position. */
- 	if (unlikely(from_addr >= vma->vm_end))
--		goto fallback_unlock;
-+		goto fallback;
++		vma = NULL;
+ 		goto fallback;
+ 	}
  
- 	/*
- 	 * vma can be ahead of the last search position but we need to verify
-@@ -506,14 +493,14 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
- 	 */
- 	if (from_addr < vma->vm_start &&
- 	    vma_rcu_iter_may_have_skipped(rvmi, from_addr, vma->vm_start - 1))
--		goto fallback_unlock;
-+		goto fallback;
+@@ -499,7 +517,7 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
  
- 	return vma;
- 
--fallback_unlock:
--	rcu_read_unlock();
--	vma_end_read(vma);
  fallback:
-+	rcu_read_unlock();
-+	if (!IS_ERR_OR_NULL(vma))
-+		vma_end_read(vma);
+ 	rcu_read_unlock();
+-	if (!IS_ERR_OR_NULL(vma))
++	if (vma)
+ 		vma_end_read(vma);
  	vma = lock_next_vma_under_mmap_lock(mm, vmi, from_addr);
  	rcu_read_lock();
- 	/* Reinitialize the iterator after re-entering rcu read section */
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
