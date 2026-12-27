@@ -1,93 +1,150 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 470E5606A31A
-	for <linux-mm@archiver.kernel.org>; Sun, 27 Dec 2026 18:59:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 65D7C606A31A
+	for <linux-mm@archiver.kernel.org>; Sun, 27 Dec 2026 19:05:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FCkLemxs
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=lMvk+Wq8
 Received: by kanga.kvack.org (Postfix)
-	id EAD546B00EF; Sun, 27 Dec 2026 13:59:24 -0500 (EST)
+	id 4F71E6B05B2; Sun, 27 Dec 2026 14:05:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E364A6B05B0; Sun, 27 Dec 2026 13:59:24 -0500 (EST)
+	id 4A8766B05B3; Sun, 27 Dec 2026 14:05:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D24E16B05B2; Sun, 27 Dec 2026 13:59:24 -0500 (EST)
+	id 3971B6B05B4; Sun, 27 Dec 2026 14:05:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id A73F56B00EF
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 13:59:24 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 346BC80525
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 18:59:23 +0000 (UTC)
-X-FDA: 85590676206.18.16C2727
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf07.hostedemail.com (Postfix) with ESMTP id B0F9540003
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 18:59:21 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FCkLemxs;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of roman@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=roman@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id B38146B05B2
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 14:05:46 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id A9F0C40510
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 19:05:44 +0000 (UTC)
+X-FDA: 85590692208.21.ADAEAC6
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+	by imf13.hostedemail.com (Postfix) with ESMTP id BB7352000E
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 19:05:42 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=lMvk+Wq8;
+	spf=pass (imf13.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.173 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798397961;
-	b=23xndz7Tr18/Jln07tSHLIMlzSVkm55exTxaHF6FdrIAOKrPy8o/LtcCcDqKfmD8Zep4Ag
-	r2ODlgKXQ6XsyUNizgV365f35nuU4AtRiNi+j9WYSX94niozMI7LH4sDvNUaUOVtChQ5mH
-	Tw94yh4jw0FaMkcV/MB0EEdp9vESBn0=
+	t=1798398342;
+	b=qfvbHeaGxZQmJZRWo5Rp6obPZGlSPG2SxUhiXsZN3yCuj8FzvyHPvCp3YHAypuV7296TFl
+	9suwrfVfuQVEizBH85tU8lUiZzYbv4u3iqZ1tEqA39fO3IjEyfP+/AttVGnc5XNvNvBgaa
+	IUD4bgzrHxL/VkYSBUdIU2TZyV9DZhM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798397961;
+	s=arc-20220608; t=1798398342;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=jjWJlpZMJlMhXhFj8Gf0n80ipOLzLe+VH+5oFalQrXY=;
-	b=jA+rnsG4JRjiHsP+g0gvVu9OLj+HGB7ihAj+9AFKudoKF9HW+JLEcx7Uti2JslwiCcjS9k
-	neCKOuKfYHRcwZ0sTTQH3PVKFI3/eUzUtRblzcwpwJ4S1ArAQwW3znAZX6/BFUn5zTvhb9
-	LNLYdzfgKinSBGTwc6SYmO90/ItstcE=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=fCiq5z2nrj7nt4M9It/aT6eOSBGaabCZzBx4g31jmmc=;
+	b=3L00byi1jx8oVo83tVsnpr2VLsolutFl0NmXuJkSHliOni236W002uDCD8a/M6QVU7d3mw
+	QezmKc4hI0bTIC3x79otts2TQk1XLix+Qv+Q7Q/2Lr51Jfgca67eA6XLz98h7wKw7yUM+V
+	3zhxQYr5yb7z0ZzXa5wNldHlyzYbI+A=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FCkLemxs;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of roman@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=roman@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 25B2A417C4;
-	Sun, 27 Dec 2026 18:59:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC60F1F000DA;
-	Sun, 27 Dec 2026 18:59:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798397960;
-	bh=jjWJlpZMJlMhXhFj8Gf0n80ipOLzLe+VH+5oFalQrXY=;
-	h=From:To:Cc:Subject:Date;
-	b=FCkLemxsj96hRQoVx/J/pcutYSWq42MWQtaci4U/526WKzSNs/IxUueWPdYYaYCO0
-	 8v8JGcm1aZqig+IS427Gue8YjiaLfqHis2fAB9WgzzZ1wcyFj/j3sT+aWG1kdr9qnf
-	 yAb3nI4sVQJmxp0wqpK+LHq/xPemR09ACaGcO5CqxiEPg4q2MypTXpmOyjjXHgTfuY
-	 AUmSyEPuV31V7Uim9uVVAPhwGVst0YNxFuIWFBfMDm2aecf6UOvLIioJR9H2gpdExx
-	 hBr+XUYtADhRVMSUa3N2p34FWB7rk1ThYuAwPhio2Lpy7H41NXFIZz3bL6h933FHHR
-	 7bKwfmP0GabcA==
-From: Roman Gushchin <roman@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Michal Hocko <mhocko@suse.com>
-Cc: David Hildenbrand <david@kernel.org>,
-	David Rientjes <rientjes@google.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Roman Gushchin <roman@kernel.org>
-Subject: [PATCH] mm/oom_kill: avoid truncating oom_score_adj to zero in small memcgs
-Date: Sun, 27 Dec 2026 10:59:17 -0800
-Message-ID: <20261227185917.2872668-1-roman@kernel.org>
-X-Mailer: git-send-email 2.98.0
+	imf13.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=lMvk+Wq8;
+	spf=pass (imf13.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.173 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+	dmarc=none
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-952643d2dffso653309885a.3
+        for <linux-mm@kvack.org>; Sun, 27 Dec 2026 11:05:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1798398342; x=1799003142; darn=kvack.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=fCiq5z2nrj7nt4M9It/aT6eOSBGaabCZzBx4g31jmmc=;
+        b=lMvk+Wq8FYwK5e9BICsau7LK4w0bH4Zv5ITe2rX4/YWYewnyDsoB3kGQZi9RX+HoDs
+         CMS8NL70J/9N3t4QGXgVNtjo2u/dlFOjqgoSwvQ6liCkeBnBhrE3ZkwvOnjBqEcxtvLP
+         NLm/k1m9HmpqHwsh6aaFYZ88wirPUd0175iTfZZu3pd230WpnQbcCE3PUaXHstC5chX6
+         Ft4tCSuseAdwyhabran/gJdARYC5jMi0O22D7GDydJBRrwgCLX0RF7iOjVEJfJitI4Gd
+         V77q3KNsLpCMfSpZPC4RLKCXaC3PzXWbUcvJ9B6AiyXZg8iqm4kuJThu/m25hcmvT9+Z
+         5vGA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798398342; x=1799003142;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fCiq5z2nrj7nt4M9It/aT6eOSBGaabCZzBx4g31jmmc=;
+        b=L0GSP77tGvCa+HzuCx2LpR2fuXpK7R9mWwalM6bYdLm3YVF5Xgf9XqBfIevV4/JqBG
+         GMaVg1m40dLNQvd2bZz65rzTFfwRFrUtvFS2KSaafLTP/Bl0bMlobWxdSnPGuRlVwhtv
+         tPlFxSfjm96kiSDF8aS2Tn1YyHt37luVkYc632pBfBm7KFXNYXk3mJxiT9zqq6FZlexC
+         7UWY8MWDb1/VJ+j+DOs3lILSmH4fMtUGtdwm2PmF1u76u4p5dRGL6z9l24wwruL/d0W+
+         DuAtjFuguBeZtf4sLVVWgkksREqllMKbYfCwpHFhvkPR3jxDh0r1+5qkjZwG1oojA+ZA
+         M0ow==
+X-Forwarded-Encrypted: i=1; AL+hErEJNEziwFSb1UOQc576iZxEWDt9bex7oAeS0KK7i/occUJeiRzj7O61IvKastoUFbxq1inRIqcVZQ==@kvack.org
+X-Gm-Message-State: AB4q+uEtFzbfqMTUhOA09eCwxaIJkPqOwjJZKGNbLysvG1LVM67S3OKl
+	IQQuGHOvrWFpORMrxAuCRRNwVnZqU+IYxgxpUdD7yHtI6FS3LgQz6zhvNN9bLnW5k3E=
+X-Gm-Gg: AZFdTZfaPeOEkg8s2uXZmeYFnktcKudjyuzdWbK4kMUKZJ7nAqhaGgkA53at7tyCasp
+	u6GnjMTz4+YfZNXam+nAn/FMEJgzcgiqsO9A0I4ywv7YDy9fbYt1Kv5zYcZrIAcWw2UFf5LYbTx
+	P/7HRsoaTytlVaG7Uo201Mr5xxksB5EIiDfAKLf3YZm1kkBPPnlqsjqlG8LtB1UUSio+MjruX1x
+	v4NDRnUXZWnjioXZeD0fPNTQkpsEV2gD7U1gIHA/DYM6NECsj5fIZGU7O1De7nmi2XF4SyQFxjv
+	ADiwCQ4H7usPaQH3D4Hv4C7n1o36JPCZGezI2fWWRldnzYn054bFoaiRiYIGbJmru4UNtl/kJb4
+	W23+EDMsHRLewprXMkDrrDg1kLisdHjL0OtHqQmjWRbd8hIdWou1Vp0yVwNue+cstjJdwrymudL
+	dhYdYhnxauZAyb4EueV+kuNrWy0TXVjinc3yk/EEHiKaaVi1mNIwdH5zILXD1srh342K0RBcDkI
+	igsaiTouMQHd1fEiWsZFRiCwk2zeqeeXvdrVMVlQ+rogzgxJKhcV0u+Z28CjRjcwrakSitpDFE2
+	eRQQ/+TwlVJ64TXL20UJ6E+IIt65sZxgV5aD8vb710gv7X8m2GigKwdwLLvYPGEvvIWb6cIHplW
+	Sw1/WTBbwWx4cRCFjEEnLgGCr3Cs=
+X-Received: by 2002:a05:620a:2986:b0:953:de73:456e with SMTP id af79cd13be357-9562b554942mr3497340685a.13.1798398341751;
+        Sun, 27 Dec 2026 11:05:41 -0800 (PST)
+Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-953725c0feasm1778779585a.38.2026.12.27.11.05.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 11:05:41 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam11
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v7 7/9] sched/numa: scan PID-inactive VMAs for
+ promotion in combined mode
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: sashiko-reviews@lists.linux.dev
+Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
+ K Prateek Nayak <kprateek.nayak@amd.com>, Zi Yan <ziy@nvidia.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Kiryl Shutsemau <kas@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Johannes Weiner <hannes@cmpxchg.org>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, Yujie Liu <yujie.liu@intel.com>, 
+ Chen Yu <yu.c.chen@intel.com>, Raghavendra K T <raghavendra.kt@amd.com>, 
+ Oscar Salvador <osalvador@suse.de>, linux-mm@kvack.org
+In-Reply-To: <sashiko-outbox-278739@kernel.org>
+References: <20261217-sched-numa-stop-vma-scan-filters-from-ga-v7-0-73f0f321026d@gourry.net>
+ <20261217-sched-numa-stop-vma-scan-filters-from-ga-v7-7-73f0f321026d@gourry.net>
+ <sashiko-outbox-278739@kernel.org>
+Date: Sun, 27 Dec 2026 14:05:40 -0500
+Message-Id: <179839834013.3888756.16957802833195234277.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: BB7352000E
 X-Rspam-User:
-X-Stat-Signature: ceib3d77hkqxakgdrja85yjhnjoyy4nx
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: B0F9540003
-X-HE-Tag: 1798397961-693434
-X-HE-Meta: U2FsdGVkX1/TzVF4x2o30z+USgNyFEtHWRC9SXSrOBSVQeojTQo79oBBsxunZm3RuEK/4bIl3Ya38aKlNJBiI75ciM5Us/JNudLy1RaoezTOyLANSdpAJDQzFaLd1somGV/mENGzGWmu3uqSejUZfxNTRtBw9ljwMzvv5uQvjy3Md4AGxoxGdiBywcTMHe3EHak+fj2OO6IL7QL/Tt40tlHjALnbCLGHCrHgu6fwMYRkKAmXGPZ8vynQoIyDhUMaFUdVd0KJs9TdSBzLOKFm9LA6LAFKlyu96yPS8MyYp2WBsDsoHdAvFcRK1orgya1ZOwFO9cYTIkHD6OJPUmpNKjyGCIFcBbJn906QC28bC97GKovvmaFFBvWTZrNcHYhEH486YstifSJc6bD5kVY8xvFetu0Gftb3cOguri5dEyuV8hAZoTrerXib5dCZkvo2pc9DWdkIJ/1FFni1upsF/cr3hiJBsnExxYHa+La7jHNOawbVk2+VizOFCTVz8CmrUZJexFxBZhkb7hedZFlY3/W8BB9xS4+JA4+Lqs1nevpl83laUk2ld6otJR+74HJveQhesh+HZesaCYVHs0hXkxHIEkkGKXLnXnLv2H+oz3QQGiuzqSdaN7wS3yKuX9GjlEQCFNbDKXbDLjahpq/ohq6Fvp/fJYD8t8X2VVi9F7/YeyczXdxp/tKk/XJofI7GMxuM2aYBCUuJaXl5HPjZpi2K86he09GOF+gk/ftiKwuYG1BO19UfY/h4l4Kc7dejjTwEg12eZVwH+kO6zqy2y3DobId1YuRByus26TDXqB3H1D73rxgdKfpgkDr47kaIXtmOtvhfJOwHK8sWovOkBtm30/sSeXSSK3H7Bu0CPJujdR8r086+rfRytVJbGyoU8anHDe0GFWP3GMVA3LA+GGqKl4VW9/UZHEqXE3R+ljQ0vq5mrgW+sqcm3hYV9zo75hh7nkTll9YEBEAw7QB
- 6uEkkUYA
- p0H3E11c7jwnSeKWTTDM+TN3DKN2JkBlqj8lNO9jno7iIqsnvmICxenWaUIouUw5o9MjkfPrZ05Xmp2CdjIpzSzEYNJTTwT9z60vM/tkcycc54hvVzm2ANbRWghEzGPStW7IxzASW3DIWT5yxW7r0G3Ddno46XmwC+CakCwaoC83kcFKinFjddFhcIbJ8DFswnwhqgqFzCuMShwTWE5AyoFETzZ7JsqXTNO7tMdPgI3WNL4z8vPsd7rn5Z/fpBK3lqpo8NWBSAwkG0dGPjwce6B7DNMrlpjRem7CGvyURV/sPuebfgSuuHK9bCrwfYj7YxoUs+/LPg0S3IuyiqxIe7Jm77CirounoXrxeqaEFuJjKqgznxcvLSVFpyRW7wrcXwZtIQpwLSmHe7vfei6UaMmfcxX9+BMmJAn8rMxZj49EnieECiidF+C/j1f+oU+V0eNR1FqZkoZd3jrhsV1n1cbKGzOG6+GvUGboiuGDOVBT8q18gtmk+nslhfJxGhBBchs94
+X-Stat-Signature: xa66t9o4mw8r6dcaicf43qizkiq5hdsg
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798398342-493848
+X-HE-Meta: U2FsdGVkX1+BN3f0T2CzzhH5ZIpNWCdm3mkshGTnd58RDIj/TMP/1T/FjSeHC6exq87xuhZeMPdpcCuR35cG5Q/BI+yDDxsMBvrNGlQGg3cfIWwdEVwJFC0dw6YQi2HnyGrKoA4sueJc0o4qAH3rEmiUkYQFFkdvnJ01WJKBq0jBvPIkPYkYUjP4KBVtrPq4geGwpEl4D6LIdhvrcpONCtjK9p8jwVFFo+gHccV9hqSjUbkweir2+dUlrCWX0dZDRLMQqkmDUbj9E3KpY9kCLbgT7ToUstNuD6HilwBH0+O+SuePhVQ4VDkxNBR64+FFn69j4mLZl2nFuEe6lfV6teowwqxchb6Id/WLVFgrGuGou4cCicr6qa++SkP7MWROmyvyMeKbsRp5j7KLlqpescOfKGhYw/YQtP5+WL2DpoktuolwtJ8lu9wvE1UBfCZvnS2mD1YPY4BwQYcSWcXAHQ4A5+mUd6VKCjf1lH2fMysksqJKOJpiZjj0lpzzgaAbg3XkS8NwKZhTluCI+68/BxUuS79IbvVMaV1RDbAViWL/eH0hdpiLc2Ah3cksNXnR0N1T6I1SEGQiZHS8F8Z9yQ+oxjVbFNCyg3135H3bfW/8lERVgXijkUS2s2Qs2eDs7R93Qrt0b3oKIYlbsfvOGojtm0tY/8x2VEueLnk/0K/CzY3vdCoJgvRO86cnhGeADVP2koPAXKvnK/ETkPUWSXCrGQzKjkcW+VJMZ9ZfDUJegKcWTHA5BbNPTn9s+fPxvK8jbjRAiyQrbOu4VzoYB3z5IsZsr3ZHU31hgXTAdPoDLgd5rmaLIm73lWQb+lBPpPtfvwmUEymO7LiRB3fg64F/QMJ5Ujppb5XGYnAsXQUFbBr0Yy1RX2u+YQJHuUcCuSf/FvmNfLrY2N4jjK6bDBODx5sHMMWm8lv6ABF3cHvXbjOlk0b008k/js3n+HQ5yDCh4ZYTby4wdaQ3Kc/
+ bCavTIYH
+ SA6qxbkPAA4LChOpZx+nwOrRq2oRA4OPNtbfaULzD89tXNbnz2Vsz81m3zql3Mat1nYULl2vxEuUYpoIekZhsRTpTrnX95hTZuJPN7LxComErkacyl7hC1vflBSPNtNeTkfNjVMBzsa/21LvtUcuURXK9ufL7kcBJvSWocSGIWpPohQXgdQEZTj3ZS+D7ujUPxu6mDah11l67j77EyB9QEuXLrV+3iyVWAMLMGecUnR2SxRHTKT+SYAXx5RYscbW/MtQtN107ebMpsdHeYy2WrbGn/0uJLT2gDLFHzSpwHbDQQKeYxgRcZxn73GVDciPpm0WdMkGpkIBbDpUyO+dDbR/vfxV5oMydJEpeHxSvozo7C5UdiybanPARZ8OjMr12LDZTBVNDOpVkyNpWjP9+Cfp9xtFjRT/NBzFzaw2keDR0v2M7a9nIQZ02FjWaldFV+4N5pzcHeb4J20uOSy8ZNia/+BtxkWbXHC4g4u4GQDY0hdOD+Mqe6nZi15PfGvvpkBJ5e1AJ42kyGMU1ngjMRU58zQxd+RggCTdB36YYEbcJjIoxyR4Y8Y9TP6/2gZ13TJB7is64lE3T8ksrkd+Tq13Jcw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,39 +153,32 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 61eafb00d55d ("mm, oom: fix and cleanup oom score calculations")
-changed oom_badness() to divide totalpages by OOM_SCORE_ADJ_MAX (1000)
-before multiplying by adj to avoid signed long overflow:
+On 2026-12-18 22:31 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 6 potential
+> issues to consider:
+> - [Medium] sched/numa: deferred promo scans advance scan offset past
+>   retry_pids
+> - [Medium] sched/numa: resumed deferred scan skips retry_pids or scans
+>   only tail
+> - [Medium] sched/numa: read-only file VMAs spuriously set
+>   vma_pids_skipped
+> - [Medium] sched/numa: combined-mode promo scans walk and zap inactive
+>   top-tier VMAs
+> - [Low] sched/numa: overlapping scan race on promo_only in
+>   task_numa_work()
+> - [Low] sched/numa: unmarked prev_promo_scan_seq and numa_scan_seq
+>   accesses
 
-  adj *= totalpages / OOM_SCORE_ADJ_MAX;
+After some extensive review and testing, I am going to break the
+combined mode fix into a separate series because it's going to
+require some general refactoring to make the code reviewable.
 
-When totalpages < 1000 (for example, in small memcgs with swap disabled),
-this division truncates to 0 and silently drops oom_score_adj completely.
-Even just above 1000 pages, dividing first loses a large fraction of the
-adjustment.
+I also now have really solid reproducers for almost all of these
+issues, which i'll post as a separate series of selftests after
+some massaging.   In the meantime, patches 1-6 should be solid.
 
-Use mult_frac((long)totalpages, adj, OOM_SCORE_ADJ_MAX) instead, which
-keeps full precision for small memcgs without risking signed overflow.
+(posting in the new year, happy holidays)
 
-Fixes: 61eafb00d55d ("mm, oom: fix and cleanup oom score calculations")
-Signed-off-by: Roman Gushchin <roman@kernel.org>
----
- mm/oom_kill.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-index 5d48bd862c27..aeae8f1ba1a0 100644
---- a/mm/oom_kill.c
-+++ b/mm/oom_kill.c
-@@ -230,7 +230,7 @@ long oom_badness(struct task_struct *p, unsigned long totalpages)
- 	task_unlock(p);
- 
- 	/* Normalize to oom_score_adj units */
--	adj *= totalpages / OOM_SCORE_ADJ_MAX;
-+	adj = mult_frac((long)totalpages, adj, OOM_SCORE_ADJ_MAX);
- 	points += adj;
- 
- 	return points;
 -- 
-2.98.0
+Gregory Price (Meta) <gourry@gourry.net>
 
