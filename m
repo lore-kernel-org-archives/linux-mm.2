@@ -1,121 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B903F606A31F
-	for <linux-mm@archiver.kernel.org>; Sun, 27 Dec 2026 10:11:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BC76B606A31A
+	for <linux-mm@archiver.kernel.org>; Sun, 27 Dec 2026 10:14:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LnujJwgB
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=DswdWNaU
 Received: by kanga.kvack.org (Postfix)
-	id A1FBA6B05B2; Sun, 27 Dec 2026 05:11:00 -0500 (EST)
+	id C4C716B05B4; Sun, 27 Dec 2026 05:14:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9D06D6B05B3; Sun, 27 Dec 2026 05:11:00 -0500 (EST)
+	id C24396B05B5; Sun, 27 Dec 2026 05:14:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8BF586B05B4; Sun, 27 Dec 2026 05:11:00 -0500 (EST)
+	id B3C556B05B6; Sun, 27 Dec 2026 05:14:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 618096B05B2
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 05:11:00 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id C07591A044E
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 10:10:59 +0000 (UTC)
-X-FDA: 85589344638.18.B5ED0D7
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 0E96920007
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 10:10:57 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=LnujJwgB;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf03.hostedemail.com: domain of r772577952@gmail.com designates 209.85.210.177 as permitted sender) smtp.mailfrom=r772577952@gmail.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 8418E6B05B4
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 05:14:36 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id F1F801203F0
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 10:14:35 +0000 (UTC)
+X-FDA: 85589353710.20.6C7D230
+Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 7EACA40008
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 10:14:33 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=DswdWNaU;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf07.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.112 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798366258;
-	b=jGP8SsfNAmfLjYCX/UKQ0vv2cNJ6D288UzrGs0o7USLgtiidAEfBlpltnoWpTRxbRPpYXJ
-	BXviEzJ4q779UzewCQN71ZCvnzaCJCWgAZf8qsCVBPJwCN8YukPV70As7213z/6vJ8MWR/
-	3AQR66EwttGcVAKZdXbK/bOTZOUxIao=
+	t=1798366474;
+	b=H3oWxZW3SDAeaNfxSsYmSJMHv3/TThrkdm8nu0FhAlkSRoJcxcODcYdgot+uFO+70dkVqR
+	yKTGi/vcKnFUOoM05TjlRpwdLgzukctdy/5QksIbI8s6B6q2GMmAyx8S2OxwehVlYtSysP
+	lJK/mJo7eJMbCQNgXy6f1gzdafI41L0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798366258;
+	s=arc-20220608; t=1798366474;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=H3IMUVZsOK0j5QjLEw1e4d5N565hldGO6/8wG5QsEvk=;
-	b=WGNZkuSPxQX6DRnfH1j367HVmlY9FlCiAz/ZZ/HRCoHmSQFURY9B6qS85fHD3RQJ/x2El+
-	oKdIlBDvhSOLoSkhoQyl3ssKbbXK6GmkY5MMq1LdWyqi+abhuMTInj9wk4z10woLubcXJH
-	Rx/Fz8WwmyIh15dAeTIVw8eq8f59AGs=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=Z5AK10ukoG3Eo51/DV1M19NBmGFrmdF06Pw4z/RvsFk=;
+	b=du/cHl+dcyK3k3b3rqSJN8auXZirjZ5OBb1VLHmSpWmzTx6ulCG9FN0a25QoF7bX9AXptU
+	y6p/yFUm137NYqH4NQmM7vfBK4f+KbymKv3aosJOoeZCoi2/KDwkqnEkMpWJtH6UcXP7SP
+	4exGGlO8CrD8E1xF5gOmXrTiB+sl/vw=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=LnujJwgB;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf03.hostedemail.com: domain of r772577952@gmail.com designates 209.85.210.177 as permitted sender) smtp.mailfrom=r772577952@gmail.com
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso2956994b3a.0
-        for <linux-mm@kvack.org>; Sun, 27 Dec 2026 02:10:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798366257; x=1798971057; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H3IMUVZsOK0j5QjLEw1e4d5N565hldGO6/8wG5QsEvk=;
-        b=LnujJwgBbxZ8dLTasRUFlXf3i8ceNEjxkBabXkGaZZAQpin8WhVJweBpcvUOYResx2
-         7DHgMhEIdbgr0bzCv0w9Uj11Mohtoh/7RDoVKsZNvPUxZFQMUW73aqDtstgPyG9fgAku
-         MfeRj9Mqr+OEIIKXKxCOcwZPoDx20xKdAiHcvQsl8CUZ3STmVawDRQPUhb+8E8Jpvts+
-         5542Hwb31SAltkFtNasC9ZkmXTcAnz5JKV+vxxMOuwcj5puXbeHPvMk+MgOpGc86NUoQ
-         Ib8v1eI3qToCUrqRVE6hDsDGU9vYT/muezC6M8MfspZTUroP907m4DG/iJ1a04dIjzrF
-         kg5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798366257; x=1798971057;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=H3IMUVZsOK0j5QjLEw1e4d5N565hldGO6/8wG5QsEvk=;
-        b=tl6RzDMDIAEluQomHnL0HzXx0dS38+ROQ2qTyJJvmoLBiUywL8E/6y2qNQ7FZhzgSU
-         HP1K3L3QkAKhq3nnKaKVS+HH+uK0QSfwvu5sK6WdJHuoCIjCv0Wc997/eOC3jZB+LtUu
-         sh16gJIobxRKZFdTHxsNXY9lMQe2fET8+qcXOM14L4BuQ3eCdlEr2WLoYx/Yi8ejge7s
-         4DNnFJLUDnMZMWtNnQmHIUEN1mdDCJiiqE7ER7tgcznblMIuOdxYZ9a0rkps/RXRRJJ8
-         dA2hoYnu8sLMmBgQ71e+2M0NumTIOmh/agLn9DOjReM3OwFcNNxCVsQu9mPKIvJgJyoZ
-         wGow==
-X-Forwarded-Encrypted: i=1; AL+hErF6mpr+rOdLgeasj7rKlEfZUA3x2LW1kvU7D6jY/L9QFffvkXNY5jNkUakRR8TRtRp44YaLlcdMqg==@kvack.org
-X-Gm-Message-State: AB4q+uEjNfn8LC0kpSnqclFtNuC4P207bliCqU3Z6FBldccRsaiAxcCD
-	OSJIyyZ21oZYaSyF5VRyfqt3yw1PWMMwHHk1VaEoLV9/o5b/gOjxLR35
-X-Gm-Gg: AZFdTZfIvlvw+Dv+7AGF3XDSVIqR64oXBvlqRxxxc5WIz3BlvZkK/Q1KC0ZUa0NxM4q
-	ckqu0LYGdbWQJBubFwkhT5MziAGsHUpSbzWZPpNvkOtsc/VmQcJV6xDtmyflX9FunSeAUx60r1P
-	x4eiLBZnLRoLjzwwYBOHS8Mqlhs3TSaIxo+MkWZffN2rHo+mX5CBwyScY4JVoloDCldXbbpeArD
-	ZLx/izE5cion9fCzeSW7Yi23Z52o6+a/Az3K2MexX2P55QwOd+x+mhD5mmpsMxOzWvLLMVLAXZN
-	T123lq/C55FUy/fLrsBieVkN+qbbvGItr0RXTl6K4lAnyfUA6hupfG29I6T7IF9GHbWIr7c1c5M
-	+/d5RdfZ0HV11myrKylQNkEDc/vcomUizLfk4LwsfUEar/k0CccoSD17uaQSv9C+OoKbE6FhpBQ
-	I5sfjoYshs376O6iANAvxVGxUPn138IRTjONp5dzTvtOXOj9EinFS6kKUQ9zEpPVSM43cG615ZR
-	Udp19WrwmQ6zbr5YIRIkbwglGg92R4665paLL6lfYUqfMYFoZVvrd3nZmeGPnaf4I2GO3dsW7vV
-	FrZ9OFzqxhGkw38hSqR90gTIV1AzD1H+C6udarHxKl8HgZP9W3FwaGiIuSRiDv3h
-X-Received: by 2002:a17:90a:510:b0:3bb:ea0f:656e with SMTP id 98e67ed59e1d1-3bbea0f73a3mr7971050a91.39.1798366256569;
-        Sun, 27 Dec 2026 02:10:56 -0800 (PST)
-Received: from ustb520lab-MS-7E07.. ([123.124.147.27])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc659bf16fsm2773923a91.4.2026.12.27.02.10.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 02:10:56 -0800 (PST)
-From: Jiaming Zhang <r772577952@gmail.com>
-To: David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org
-Cc: "Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	linux-kernel@vger.kernel.org,
-	Jiaming Zhang <r772577952@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] mm: annotate data race on compound_info in folio_flags helpers
-Date: Sun, 27 Dec 2026 18:10:45 +0800
-Message-ID: <20261227101045.1829312-1-r772577952@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	imf07.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=DswdWNaU;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf07.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.112 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1798366466; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=Z5AK10ukoG3Eo51/DV1M19NBmGFrmdF06Pw4z/RvsFk=;
+ b=DswdWNaU3Txcx4Zma3GBWafvqFAUC3WUCD81E5tY5MIFx5xGc/84+VZFDYusdNNvRVewbz
+ kEe8tkJDvnTEhieO/hylKdRLEqWUeIlveP7PGSw/qb55BF3I2Dvm+AONX2CeDE3ApMCuzx
+ wXySu455ANt4EbzRRzv/sIBpu3hHSbSos/sny+YXpleOWyPP22FZKxKmJdWnqYvpeuyAH0
+ EA+j1tDqqFMDVoGkKnB4ez6UDRuUJTsJdw6jWLioNFffOe7Xd9pZIUP6gk+p42X1c7A7oU
+ wluWwETb5NHtJxsq99V3Us/5MqIFQBuW0pVU2CIdcr7rf0wnBVzrmkZO1HL7EA==
+To: "Andrew Morton" <akpm@linux-foundation.org>
+Message-Id: <20261227101357.990838-1-liuxiang.277@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 0E96920007
-X-Stat-Signature: 6iffugukmkd85mx874xqoe8osmocrfsw
+Mime-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Date: Sun, 27 Dec 2026 18:13:57 +0800
+X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
+From: "Xiang Liu" <liuxiang.277@bytedance.com>
+Subject: [PATCH] mm: vmscan: do not rotate locked folios to the LRU tail
+Content-Type: text/plain; charset=UTF-8
+Cc: "Ridong Chen" <ridong.chen@linux.dev>, 
+	"Johannes Weiner" <hannes@cmpxchg.org>, 
+	"Michal Hocko" <mhocko@kernel.org>, "Barry Song" <baohua@kernel.org>, 
+	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
+	"Qi Zheng" <qi.zheng@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, 
+	"David Hildenbrand" <david@kernel.org>, 
+	"Lorenzo Stoakes" <ljs@kernel.org>, "Kairui Song" <kasong@tencent.com>, 
+	"Axel Rasmussen" <axelrasmussen@google.com>, 
+	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
+	"Baoquan He" <baoquan.he@linux.dev>, <linux-mm@kvack.org>, 
+	<linux-kernel@vger.kernel.org>, "Xiang Liu" <liuxiang.277@bytedance.com>
+X-Lms-Return-Path: <lba+26b30e500+a7352d+kvack.org+liuxiang.277@bytedance.com>
+X-Mailer: git-send-email 2.20.1
+X-Stat-Signature: 1rnm6a3gxe75cato8i8m8wu4y19319tt
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1798366257-81726
-X-HE-Meta: U2FsdGVkX18Yh/xXrKQwJmlVrwsc9fWo0TVAiZUupO0GFkTus+ajxFvPt8jIdy1XBfLiPj4blpX7f5CCvGIkx02PJ1jASgP8gA/RY9gWrIUiJKu2ANB9tEOFsI6lcRVMlrEZ5Yxng7zK45Em/fGuVKNTHujaBGKJh+7iR7HcaYqqI4AnRlhKaHCAmcE2Z05XOdDqRyWwCO08rVF0GdjfX1PLpRReZJdK218tx+njCruG+7qe+6JOdzMojPQMCWWVOLZooIOudUCdG+0Sbmv6szS2phTIGuuT30zwgVBV1Hd/ha+y5i2iA4Z8r3p5cou4LeC92en0Fy3g2ONRRzsoVPPFqs8eGcsyJy9lYX8DHLQpCOKSHyfYxK2S96poXnppgP0wMgIYHA36klHABjbCDfJD8faUlgyAqUupEL2CmTQeK4yzPK0RLuR7dxlVJWMrFKEzBVs02Y50bCO2RROvUYYEO2foLePp2ECzX4dvWZuuv7ArwQT69Dl4oqi5Zrlo1PLsZohTDtDDL/T89AYkGmCj6/ZrhTLTpSaZiT5ZfVGEx9fCNYZpN9NjPDJ2FiORGkddV7tY+Eg0KcdI/d73smzUjOLXEtBe9LBPvB7l2AVKMTC4OS5GrhZ7C2RId90sQ8WoIgSNqsbFoA3nbxK4xsey6EqQzOgbnxIAgNPkOvAdM8JFFaseOtIifNz+Ltg9tSUjU0R6wGmDTHkFBwTaFzlvNNZ9734RSTiqcXuGB1V4fpzf4t05XkcGEBsVLIiIlVm4ko9KWQdDFrYKrUuIDIuK5oy7uNXzGxIh9fGT6TIM2A6L7IT0+fD/0eaFxnHdElMdPfpBs8srxDqXfDmB7+6JxcXTYcNuAN53+z0+XezkfYL2y1tErY5L/aCyGAtL3Av+a9OV4FXLsmDgh0rbnCeUAwgUy1pzplcczWHroadVqkVaLPe829lfU2LdetEL0SRsXC7RNAwlbds9e7C
- 66JG+IvE
- TGNI8mf+akc50eMZcIYREL9GRWeN69cUtlmCZvlMES/+GARNUBXqiT97bWeaouCRKS3K4hbfR6ZRRGZoN4y1orYbpIQ4bd9gpSEHXsio0U/LuW1sJ8X/QnfiZr5XXfDKtjneP//OPP1RFgk+EeCOY2+Zwfhb3EulCzWl3vK43cguN/e+xoA20xSYSgButImEJjfge8Q8F9xcbKo3hyee572yjZuypVxz3vPumGMabJhXQljhmhIbqv3eUU2rkMI9ab9R6aqs2KUxui8jNrTSr5+OnB1gX4fdO0etd3dv1BQgLEILUJV6PWdbTTVHOSV2sK9CLKkbvCi3l4rMXwGZBOtrDGPcMw/eWoTKQRr4PYykt9HdauAcPhCrFH5ZSDYdHZUyZMPQzhoe24rZ29WgEGBSuJ8S56ZdOfCuoVZFldvHhskgoFRlui/siVVCgnD7KNY7r2UrEiDl77wIaJopwBF406YFdFRUpW4G25+z9DiVrirt1DoEy4Gepi9GuVx62Qr1QvuMY9+wSwtNnijogzRYPZUe2dkDjshl0Am1o71efsyMeDeE3m7sY87wqfjFYtCTh3dmgo7+a0UkblDb8F+85NrnKyBHoPTYXQDxSaH5Ncqc12No/aBlbH55qLFJEfRYPAq6qI57YpRxYxHyKdntgFG38UU6O4i+UgLZuEtHxgDtxIplg4lTkILEisdeH1QXwkfZ2HY8+wMl34Ih9Oc+TCUvh4HCP8XIH
+X-Rspamd-Queue-Id: 7EACA40008
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1798366473-257813
+X-HE-Meta: U2FsdGVkX1+iUisK85A8d1LbzyUE4H/6D7TtBy56L7vJgXpz7qrOZokY2vypUOV38fbbZQqsTAaxxWozW4/Nc8VHsYeOhOQ7BnyCuTYDWOPprvZaqZ3Sbh4iECA8rWekim1FWMj7N1qQba8HSKW3SmYVT808kD+jWniSK8IKQwAK4CZLxnwqWwV7jTVsiuPa3bh/1ZWOpD3nh3V48mGsoWvcKy7cRPwuyPbHofJNAHdWsIBiep1hOjFVavmt0B4UJtXJwZNahoKIKyaJIzpCWQYrjyZbpJAsj+scRu2ZG1UyzmiMCC9nh/RvXDExHFT2Ix5C8xVJM4lyq3sPryoYIufAYYZFSWuf44eikJ/6IsQ+v9Zwsou6aBS7MWOQg+yGOnvvCWlY5oqcleDKhUe27qx6px8UAnJfQhPhVkoSVRIVItqTJywQ/o5RnnHVUYbr/C/LgFhuJbNgxc6qqzOLu48wq016MGJgXrznAB461vADccQ0oWgtBCwPHbm4mth7Zrfp4tdUyyEyINI9VXZ053DiAPuXQkIA11JIeFX6gMvxILi0qY6MVmEOSuwXTIWflgZ1mKYOKABXY/OJZ5rh1Lryn5GKYiYTy4Ek9CJuaWBVVmy6179zf/ndaICqy3DPB9PoUQXM8Ow7+Wbcjy6vog11ALjO4M3rbo6z+iJ+Tj5x2xdFuKTlq532kWGDhQxqolxkeOVzwTl77Xug/79vwH563/Q0QZNKJ4/k5sKKujMyGnZhgf4VHospUJx8mm212SUL2fIo0IgWMsGAo/ZWNXWhGdf6IkgwLuMHDbIq59FsFrlqDrwqcUTxIRcc2dl8CU++xYzxFzTaHJDWzWGnyqNUhZr9g784A7T3EIm/BWoZ52ON2v8sBf3eUQj7grwHHvH5gp6eQeT9rLovyqpjRmlJ21ZajKmVz/zSnVfavz8fA2KsfD17c7NXKA8F3t+R/yun+08kW0sOf6yC2Wx
+ JW3OJr0s
+ zOgNT/UobFINwctMXsxf7r1aoupBH+/aRJyWXjV350KwDSpYLxlk83lJn/gKcC7qNFz9EOHq6BhxGXqNLc19nzBCd8NQdXRZZOoWnRrE4o4KiXwdO67o8MU15KAALe9XkTCWPrqK44fNTee/MBvdWVQp3SkWWY2r1vIU5JTxXFNqTA1VNMPVZIl3yQ/KMFcQKE0e0PO3kMwN2ZGXTtbf4TZ0xXmK0T1ubP5MGiYRp3Z6xmd75ZwOZjyEh0q4Z//MPTdHHWroxbzMfNOkKH53x3SsYPqVIC0JDhru0Df7iQrn4277Mto63CgU6Q1hmvYhFXRYyKWdGqWCCuEMbIYR68cOjSgQ6csQYpd/aLhrrHXOou+Vl0d8cuKnLjuxwg2y5t6GufJr1xKmIHeOPhS0eL3edvlh5Fwh60I5C
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,72 +98,98 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When CONFIG_DEBUG_VM_PGFLAGS is enabled, const_folio_flags() and
-folio_flags() verify that callers did not pass a tail page by reading
-the low bit of page->compound_info:
+Commit 664208a30604 ("mm: vmscan: put rotation-missed folios at the LRU
+tail") restores tail placement for folios that may have missed
+folio_rotate_reclaimable() while isolated: when do_rotate is set,
+move_folios_to_lru() adds a folio to the LRU tail if it is inactive,
+unmapped, clean, not under writeback, unreferenced, and has no
+unexpected extra references.
 
-	VM_BUG_ON_PGFLAGS(page->compound_info & 1, page);
+However, move_folios_to_lru() does not check folio_test_locked(folio),
+unlike folio_rotate_reclaimable() which explicitly skips locked folios.
+This was noticed while testing that commit under asynchronous I/O
+workloads (concurrent async swap and file reads), where
+move_folios_to_lru() placed orders of magnitude more folios at the LRU
+tail than had actually missed folio_rotate_reclaimable().
 
-In struct page, compound_info shares the same union word with
-folio->lru.next.  Memory reclaim and LRU helpers such as
-lru_gen_del_folio(), shrink_folio_list(), and move_folios_to_lru()
-update folio->lru.next via list_del() and list_add().
+Specifically, both file readahead (readahead_folio()) and swap-in
+readahead (swap_cluster_readahead() and swap_vma_readahead()) drop
+their temporary folio reference after queuing asynchronous read I/O
+while keeping the folio locked until I/O completes.  Such an in-flight
+folio is inactive, unmapped, clean, not under writeback, unreferenced,
+and satisfies folio_ref_count(folio) == folio_expected_ref_count(folio).
 
-Other threads holding a folio reference or lock may access folio flags
-without holding lruvec->lru_lock.  They call const_folio_flags() or
-folio_flags() and read page->compound_info without synchronization
-against concurrent LRU list updates.
+When shrink_folio_list() encounters such a folio, folio_trylock() fails
+and leaves it on the put-back list.  move_folios_to_lru() then puts the
+still-locked folio back at the tail of the inactive LRU list instead of
+the head, so subsequent reclaim scans immediately re-isolate the same
+locked folio and repeatedly fail folio_trylock() until the read I/O
+completes.  Just like a folio with an unexpected reference, a locked
+folio cannot be reclaimed yet anyway.
 
-For every valid non-tail folio, bit 0 of that word stays clear.  This
-race cannot trigger a false assertion or corrupt memory, but the
-unmarked read causes many KCSAN data-race reports.
+Skip tail rotation when folio_test_locked(folio) is true in
+move_folios_to_lru(), matching folio_rotate_reclaimable().
 
-Annotate the page->compound_info reads in const_folio_flags() and
-folio_flags() with data_race() to silence KCSAN reports caused by
-list_del() or list_add().
+Verified in an 8-vCPU / 12 GiB KVM guest (traditional LRU, MGLRU
+disabled) under cgroup v2 memory pressure:
 
-Fixes: 4de22b2a6a74 ("mm: open-code PageTail in folio_flags() and const_folio_flags()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
+1. Root-cause instrumentation (sampling PG_locked and PG_uptodate right
+   before lruvec_add_folio_tail() in move_folios_to_lru()):
+
+   - Mixed anonymous swap + concurrent ext4 file reads (128 MiB memcg,
+     NVMe via virtio-blk): locked tail placements dropped from
+     7,162,589 to 0 (100% were !uptodate file cache folios).
+   - Mixed anonymous swap + concurrent ext4 file reads (256 MiB memcg,
+     null_blk 20us): locked tail placements dropped from 548,649 to 0
+     (100% were !uptodate file cache folios).
+   - Pure swap-in readahead (256 MiB memcg, null_blk 200us, no file
+     reads): locked tail placements dropped from 108 to 0 (100% were
+     !uptodate swapcache folios).
+
+2. Uninstrumented 5-round alternating runs (before vs after):
+
+   - Mixed anonymous swap + concurrent ext4 file reads (256 MiB memcg,
+     NVMe): median pgrotate_file dropped by 21.7% (5,407,206 ->
+     4,233,755).
+   - Pure anonymous streaming swap-out (512 MiB memcg, NVMe, regression
+     check for the original fix): median pgscan_anon (-0.002%),
+     pswpout (+0.002%), and steady-state SwapUsed (-0.004%) were
+     unchanged, with SwapCached staying low (~500 KiB), confirming
+     that the original writeback tail rotation is preserved.
+
+Compiled with W=1 for both CONFIG_LRU_GEN=y and CONFIG_LRU_GEN=n, and
+tested under CONFIG_DEBUG_VM with zero warnings.
+
+Fixes: 664208a30604 ("mm: vmscan: put rotation-missed folios at the LRU tail")
+Signed-off-by: Xiang Liu <liuxiang.277@bytedance.com>
 ---
-This patch fixes the issue
-"KCSAN: data-race in lru_gen_del_folio / mapping_seek_hole_data",
-which was found by our modified syzkaller.  The reproducer and kernel
-console output are available at:
-https://drive.google.com/drive/folders/15BJVHinsNifRrgti88DQRbzxOBBRlaXW?usp=sharing
+ mm/vmscan.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
- include/linux/page-flags.h | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
-index 0da1f1ec2e23..5a3e2bf256f2 100644
---- a/include/linux/page-flags.h
-+++ b/include/linux/page-flags.h
-@@ -342,7 +342,11 @@ static const unsigned long *const_folio_flags(const struct folio *folio,
- {
- 	const struct page *page = &folio->page;
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 3db55735b862..63f5506d575b 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -2223,13 +2223,13 @@ static unsigned int move_folios_to_lru(struct list_head *list, unsigned long seq
+ 		}
  
--	VM_BUG_ON_PGFLAGS(page->compound_info & 1, page);
-+	/*
-+	 * compound_info shares storage with folio->lru.next, which LRU paths
-+	 * update concurrently. Bit 0 stays clear for all non-tail pages.
-+	 */
-+	VM_BUG_ON_PGFLAGS(data_race(page->compound_info) & 1, page);
- 	VM_BUG_ON_PGFLAGS(n > 0 && !test_bit(PG_head, &page->flags.f), page);
- 	return &page[n].flags.f;
- }
-@@ -351,7 +355,8 @@ static unsigned long *folio_flags(struct folio *folio, unsigned n)
- {
- 	struct page *page = &folio->page;
- 
--	VM_BUG_ON_PGFLAGS(page->compound_info & 1, page);
-+	/* See const_folio_flags() for why data_race() is safe here. */
-+	VM_BUG_ON_PGFLAGS(data_race(page->compound_info) & 1, page);
- 	VM_BUG_ON_PGFLAGS(n > 0 && !test_bit(PG_head, &page->flags.f), page);
- 	return &page[n].flags.f;
- }
+ 		/*
+-		 * Put clean, unreferenced and unpinned folios that may have
+-		 * missed folio_rotate_reclaimable() at the tail to avoid
+-		 * cold/hot inversion.
++		 * Put clean, unlocked, unreferenced and unpinned folios that
++		 * may have missed folio_rotate_reclaimable() at the tail to
++		 * avoid cold/hot inversion.
+ 		 */
+ 		if (do_rotate && !folio_test_active(folio) && !folio_mapped(folio) &&
+ 		    !folio_test_dirty(folio) && !folio_test_writeback(folio) &&
+-		    !folio_test_referenced(folio) &&
++		    !folio_test_locked(folio) && !folio_test_referenced(folio) &&
+ 		    folio_ref_count(folio) == folio_expected_ref_count(folio))
+ 			lruvec_add_folio_tail(lruvec, folio);
+ 		else if (seq == -1UL ||
 
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+base-commit: edb1ba61d5cb8543fbb3f23d745a5a87c0530ba3
 -- 
-2.43.0
+2.20.1
 
