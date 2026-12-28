@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 93C8C606A31F
-	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 12:22:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 34ABB606A31F
+	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 12:22:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=meDGoy3a
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cfs9GloY
 Received: by kanga.kvack.org (Postfix)
-	id A11506B00EF; Mon, 28 Dec 2026 07:22:00 -0500 (EST)
+	id E7D236B05B0; Mon, 28 Dec 2026 07:22:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9C1586B05B0; Mon, 28 Dec 2026 07:22:00 -0500 (EST)
+	id E54E46B05B3; Mon, 28 Dec 2026 07:22:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8D9146B05B2; Mon, 28 Dec 2026 07:22:00 -0500 (EST)
+	id D6B686B05B0; Mon, 28 Dec 2026 07:22:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 64FD56B00EF
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id B4FD96B05B0
 	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 07:22:00 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id D283512041A
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 12:21:59 +0000 (UTC)
-X-FDA: 85593303558.23.B408CD0
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 38FDA1A0634
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 12:22:00 +0000 (UTC)
+X-FDA: 85593303600.24.C2BBDF1
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 3A34F80006
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 12:21:57 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=meDGoy3a;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf28.hostedemail.com (Postfix) with ESMTP id 92463C000A
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 12:21:58 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Cfs9GloY;
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798460517;
-	b=2KfbumjIpFv2EjuM3U1ZKBnRKJJgWZRaXQIfOGw6k++w6sO0kb6ULjOhSMZDdjb3mvfLgJ
-	lXm5YWxX0aK9BulpHgYG5GD/pOy9JsNPFiJ/D5mJ9BxO82CLncyxAdQhDxFFm/4jnifuXh
-	nR9MfRezwLaL1HLdofIwQjALI9ZiNfc=
+	t=1798460518;
+	b=70fYzWWF5Tou7lMviuW3KnUPtRlf9Jd2qn+wQp5EW70uD8qzIC3Je8dVgQfFKXhmmU1htF
+	n+kMkqeNMQa+s9E4ION29jcMzFLMRljupyVDTyQ3PZuR8/fLmT95JYsFD+SvEok0OJW+8c
+	kLsGVXDYsKKe0kJQ/RleRIQJztps4mI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798460517;
+	s=arc-20220608; t=1798460518;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=uG25A31ejG0XR/wJ4j7zAesJw1J9ZUE2UPGud8irJUI=;
-	b=EsbayN8uc95D+s+NWDL/gFcbjjfF6QRqVogGbJ0q3et7IST+i0fzpZvRdkdyzqkQp5jefB
-	Bz4Cg1hdjxbFlL8NQJjzIjXyIAD1AWL64fUs2JiWGHueti/HPSxTp3puXPwObKQhxXC0zm
-	pd9Hai9R7MJe3Kt6kmAtXtyBbCwRimk=
+	bh=ZZcd/512g+/F7yrS3QM+Sx4v0+Af26Wk9/MrySxN4Kc=;
+	b=xwoppdtfUHS3whhQgYq03k7VU7/wQ5N8Y0iZ5DPgzb26zCmTAeJ7yRoFzPgGZ2dp4AHk8a
+	DMs3DqcqFBIDcShMmI7lMJQHPHfZzoWX+cAUBPWUF/fKL1Y+GEA4MJm7OISLi9xkAJKcjT
+	pab5oCQHOfOl71ZXxh4dg9DjfGjMFf8=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=meDGoy3a;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Cfs9GloY;
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9062F601C8;
+	by tor.source.kernel.org (Postfix) with ESMTP id 2A628605E4;
+	Mon, 28 Dec 2026 12:21:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFEE71F000D9;
 	Mon, 28 Dec 2026 12:21:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 395A11F000DA;
-	Mon, 28 Dec 2026 12:21:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798460516;
-	bh=uG25A31ejG0XR/wJ4j7zAesJw1J9ZUE2UPGud8irJUI=;
+	s=k20260515; t=1798460517;
+	bh=ZZcd/512g+/F7yrS3QM+Sx4v0+Af26Wk9/MrySxN4Kc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=meDGoy3apHF5Aa18ZqXykY+pl4e0F3DMHPDn3Hb/61Xak29uClQLusjyZQY25+0eI
-	 JANMCoKy5pATLcTDgmO1UdRAkRh/+awtHPgqOKyjgHTgT9aGDzrb2/UyWdRcNQVLBj
-	 kudmYGtM0gBkCHNEvO3NAkBvKexpJPPOU/lErMfw5VwzDPeymCjEnAYgJ8WseETTiR
-	 fEMqVcv5lIYI2RgqfXO3dHSoTWbY1YfnoaUhSYFGOGfVMscdzCYLgUcSj9yaDmhUI/
-	 ErPHHXmNBwTOmDiWrMh6cd4fIFz34IetE1xi8tACPH1e6wtG90wpKOwJ0EZY02hQgi
-	 eB+ReL4EmbHrg==
-Message-ID: <sashiko-outbox-290365@kernel.org>
+	b=Cfs9GloY0QSsXtxW3ZroVR/9kKDgT0ICOeLumX2tfTYrOoUHd0sAQhDdK/5OoZWEQ
+	 fPHdEUxCX8ZRXqIhzwDTCGg/tgoDUhtU8fJBq7mNJKz8hsHvitlRxTXmKklH5U1j6t
+	 UZTj4JtF1CIvf7bpWTEI3dpPMov+KIWgi+AQjZLN94gF2rP0VebL7W9OHxobLEGi2p
+	 cRiBFaeU3AEC5X2fq/ANXl0PtIzRcN6Z9Fd++CzFpJFDCd5lCl9UJGKlUdKcEUdyiz
+	 3lpgsrCNrZJD5Fm/BqEdxefa0KzDNjr50yXgxjWv8MVsD27sgBAiIsKU65R6u+E1mc
+	 XyegmlNwPzLkQ==
+Message-ID: <sashiko-outbox-290366@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] mm/vmscan: wait for a contended rmap lock before
- giving up on reclaim
+Subject: Re: [PATCH 2/3] mm/mglru: don't let a page held by another CPU pin
+ its generation
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Matthias Goergens" <matthias.goergens@gmail.com>, akpm@linux-foundation.org, linux-mm@kvack.org
 Cc: "David Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Rik
@@ -77,26 +77,26 @@ Cc: "David Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, 
  Kim" <minchan@kernel.org>, "Oleksandr Natalenko" <oleksandr@natalenko.name>, "Brian
  Geffon" <bgeffon@google.com>, "Steven Barrett" <steven@liquorix.net>, "Suleiman
  Souhlal" <suleiman@google.com>, "Yu Zhao" <yuzhao@google.com>
-In-Reply-To: <20261227122107.169580-2-matthias.goergens@gmail.com>
+In-Reply-To: <20261227122107.169580-3-matthias.goergens@gmail.com>
 References: <20261227122107.169580-1-matthias.goergens@gmail.com>
- <20261227122107.169580-2-matthias.goergens@gmail.com>
+ <20261227122107.169580-3-matthias.goergens@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 12:21:54 +0000
-X-Rspamd-Queue-Id: 3A34F80006
-X-Stat-Signature: db98izau8jg6kj33oiyhyrzc3mrwt9rt
+Date: Mon, 28 Dec 2026 12:21:56 +0000
+X-Stat-Signature: z7w5xh7i4sedmi1dca6wztgmaw8saqa9
 X-Rspam-User:
 X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1798460517-768895
-X-HE-Meta: U2FsdGVkX1/kAxwGRBO+X2q33hsUhPxmH3cfTfUhams/ZDOltH0GeHQEK43xlMyM3S+fyTbM+EFD3qt2TpHaVQn4M8SVIu/H7sBy5ilN8ncAoZXw+RNCDS59otJBmBNU/IAMOIzbWYqoPdD/EOSEvKWTNV/IDR5JBAhdB/ERQEqidFxl5icG3YZq5bUiogl4FXd6W6K68CMJrSdf3t4KsqIYCN4B21DcYX3fPzKpvCftR8yM67TpAr4OMUQcPSfJBV1aZsX1s/X/IX2rYGvTcCz6c3q+atrldtRVdwqPJD2vZUZ++e23WTL2x0woykhlMqvwPpY8Iy/TWerncRO+BpEnV3IplXytDGKCE8AVhPeFx5kzaBQZlJF8tEIBpvlLQgpQZ7tpg9BTPZ8xK1koIDEomKM9FcXgwQIRGX19z11uilHyJ2GVUIvtwD79AukO0bGGl1ZTVQRFLyQ5WrvW+YYgmkKak3JAxbANiHrCF6CienM352h1tN61oNRcAY5TBBFJ+onzvPYxCymoQTtm//u25hy8ODNEfxXNCiAA1KoLFBJcIo9jS2wYxgEkjDWYA1qi/YVurpvZ3BPY+S1Wiw1lrNmd8PVocp3eBPjxsIOAn8Vv1G+FoN0kLddJtc9VfBq2jgv2JpAq8yIxmaVcVTHHx0dIWtnfJ+cN9ON7HlblpBh5OAdY59S19M1d8lRKeMDtD6xPNMeBnSTRVZFMOpQK46LgNXSJpfS3dH77BsKGY2ii/d99gHg2IQEiARQOBVlAcXPwTzfnfMY7G5HtgEwrdW0LbxyANpF0SIjlD1p0qZ3l8s7b+reUAvDhNZ2Fl5h0H7WpwGf68pkuizf8VPi265nmSwikQnJKT6WGVdxMgPtC7XajLUYmDsJFAJ0OuzVWu93gtmhBdVtiqJE6G7OF/x2vCXHJ3fHAC/FNfsf6kgVa1iJ5+7F6uPhYEjQGqPAz28EkyN79urLbmYH
- zMTa7Hic
- H6483Nrx4B+iyoZXslpIblXF8XRNdOzY1b2WzGQ/J29cCdKDto/HqIEEjxZwjCSapDqrT2Z38CJhDxSaef9NZCuTiIVu17M76Qz43dYk5r5ksEenv2WqHssXcVGs2BK7YDI2cPArCKolvIWwRgODydtmptXB6TafnkhmGIxlA4+89/+2AJ8z4k/4SabNZBQ9JLZGCtrgHDh8so3RM33wsVrM79iVVhHWNVF73CMdrDdhrrgmkZQBh9YpXAyryZr2M+4DSUfwUoqUkYJKkX7MPVjR0eq0K7hYnG962TkZF21JM5RD5Y3+buGYgBWXjGWyb0rJiYtVK4br8JGd3RXFYKzTk+68JxLrugaHH8j1wMbf/4eJA/U/52vtCwSP9lYD1DSX3wAcLkaakI7Aqvr6l89/BoQ8A2i4n45GPXWC7QApAA8zu0Q+CugnyGFilsF3W/9LTm8JWNiwBpOdpzPg8n/54C9Z/m78vuh7VS2iwNCRj2tXvryYeFkhA5OaINDMr0RvUUi3GYLcmKsq4hfFR4bXE7QqG9gZBH+gbxxycEijLxPTfHfNWDO0JtF0PKo1LP19FIVo8ype0+41KgKK2OtmvoQrbJEz7bnthfh4977F+nrC9GQHLSYmB9MlsnBuOelZMnGHbQt9O2O4IHFN/b4/YrvOgDnWMRGKOUeBw7TrgIWVP0OV+/ZZXv2FaALgy2RdJIVvxceECKdxTJ9+DxSfISi2W+QWe+Jx3szKEYmuJDmx05+iJr1qaGYQ0MQs3ORpSGuDR6JGHCvigQA0bj5IDZ4TPbxB92gJAO/rMwiNW/DMQdFNpK3VStEKO7Xso0eV4BUl9CSVNuQkHBqlFodErTg==
+X-Rspamd-Queue-Id: 92463C000A
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1798460518-931452
+X-HE-Meta: U2FsdGVkX1+qavv+zO7WPYmJwpe4Ns4Svlebwp2Nt7sBOAHiojFu6BRsBsqtIdeNMuvPasMjzrCzB1Wj4okxldTl1j9QeI+ycpRUDK5zYcOErFoWk3iMATaNQdal1yWmeTF2a/UBrxqTnzjStETIgl78k18NX7RKQjZyg1X0ky5ufJdujtOcIbCz0tOQBxZcq6+8M8QkPQgotZi/Uv8iqwUNt0rSHhW0W0DcDDyehF0krgZ2O9nizUg6fbNq0vMsYoLNcN55M5pq5nkvUyznkzTBMLcY8NahE1QxzHLz8wEuExjNP5Q3Q+8z/gMV4u2f3gQCQiuJ8ddjsySZdP7shOdAEXaTy155DianYdlVXvn8K8Np2LqutDkYsWkh9vHrIwx3oyLx8HKnFNowz5oc3fA7HdU45+60MhT3C8TRU3kXTbYKVIGEh1mSM5XnBxq9R9WbyHRv0c+qezLkT7EX7GqcWuXMu2Cnva6102vrMyJ4qUrdPxMH6pVdPql6US6vQVRmbRR+HkmHaN+bspBVC1E1sIESuiQwac1uCGFgkzKn6qzdh9YIValYLcyexc9VPJpH5H2HGo9JsOJSizZgOz6m9GbfFl+leXEZjbiflHHmiKjcEfR4ErmKCYzb2im41UXFhM83Nb+k8zNssoLwDEq5P0q7ScMroxUBqkZOw5Z0iREzEwmL9yt8f69bAMS0QvixEHQX1QHgHBUBi2YI1VfgfY1Yy+PId7pFL5Hyr+QqxVXXH+K6RUI3HjIDPChd0iT6kpu00BhxF73VaSJM6PCrIPGI2/s+vqMiQi5yZkD3HXfkZ+rRdWJbIdqiESV7yD5Q9FuWAQox5hCPzoIHKWT+NcxXUdM50H7PwOiuTotgKkJ8Nm1Hzjswbsn5vpjbSIfdRUBexzMXPIp1zLG7nhPAUI5Ca7xALvJUi9pUEZxESoz37znyvh595fqrjyFKd+8c2Frlqi8YsPyw1k0
+ dON5pgBu
+ ole/Ylbenh5FMUIUdTGfTQejjMT/vECE/DrqQVqOqNYKNDQyXB/xbwvGdZI/4RATFS8JU0BjBakvAhabqHzE83sHDwUcw86xMXkB399cmqVpDmwtq07l9aXxOZ7NX55ERsKsiXYzYsvQEeXtZWyieQ9SZ5JVPFUI1nwVFFEA3lcvOmmVmU7KYE11GTAL4y4vQGdD3J/jc7wr9WVdk5V05dHzYTAgDyQ/b+KG4H/nII0VYTGpkCeQEnxk1tUAbDVe0VaW96uzNDSoCIKm7PBxhjX5X/EFpIeOSJzswdCGh6iT4hLqcjo8emrVUsHHFe+63nwgHDgMs6X14igbngafCr2a8+8tdEfkHgLta/F5DAeUVkYdU6gP+m9oYb8/aboLVejxrBBB8n2zWn2UOuYo7fmGTFSA07ZtFg9zMvQxjpKq6xDa6bHfa05kioAEtaVcDlmAkwfFWeWk51NhyU2qH4YLw3SR/3M/VqqBhwu9t4IyxJdzm59nEXRWa9v+xkZ5SRNasEyxmyX2uAXBbGya+5TGJquO2F9VIJwr2c1g+h/0gx9cTiP7AEMLu71EC5G1YejvZ09VQ040eQ8IYnXspnj6Sfm/VVnUrwMe+XyukoB+OZpvV4Jtj2k4KFMWCB+sdHih1S7h+PXQfZYuxCWOfcO/ztjdM+PJcNsay32GvD9wisXUupX4E8tpHoCuE5Bc0zL7POix7sUGfXk3DU+xiIC7zpeR3a3jw/7wJStF/pxGN6EYLIBz9g+MjDcmHxS7WeAjdaP7YxN1swmLhC9msleFgVWqgk6boltfdN/fuoB1MMHYVDhBHx76rWFJgkl8dXb6Dq+72UqHG5qWHropmRroELQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,71 +105,59 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mm: blocking rmap lock at priority <=3D 2 stalls non-OOM
-  reclaimers
-- [Low] mm: blocking folio_check_references() holds staged.unflushed
-  folios locked
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm: scan_folios() omits PGSCAN_SKIP accounting when gen !=3D
+  max_gen
 --
 
-commit 2d5c8a17da0dba4f8811a647f507cc220ea6b01e
+commit 3bd61172cd8d7cab4163ec030f15d1f0429f098c
 Author: Matthias Goergens <matthias.goergens@gmail.com>
 
-mm/vmscan: wait for a contended rmap lock before giving up on reclaim
+mm/mglru: don't let a page held by another CPU pin its generation
 
-This commit adds a try_lock parameter to folio_referenced() and has
-folio_check_references() wait for a contended rmap lock once sc->priority
-drops to 2 or below.
+When isolate_folio() fails in scan_folios() and the current generation is
+not max_gen, this commit promotes the folio to the next generation instead
+of keeping it on the same list so it cannot pin the oldest generation.
 
 > diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index bd966d911f04b..d5f9732af11e7 100644
+> index d5f9732af11e7..d1b1e71dee486 100644
 > --- a/mm/vmscan.c
 > +++ b/mm/vmscan.c
-> @@ -1118,8 +1118,13 @@ static enum folio_references folio_check_reference=
-s(struct folio *folio,
->  	int referenced_ptes, referenced_folio;
->  	vma_flags_t vma_flags;
-> =20
-> -	referenced_ptes =3D folio_referenced(folio, 1, sc->target_mem_cgroup,
-> -					   &vma_flags);
-> +	/*
-> +	 * Don't wait for a contended rmap lock, to keep the latency down. But
-> +	 * a CPU that splits a huge page may hold the lock of most of the memory
-> +	 * there is to reclaim. When about to give up, wait for it.
-> +	 */
-> +	referenced_ptes =3D folio_referenced(folio, 1, sc->priority > 2,
-> +					   sc->target_mem_cgroup, &vma_flags);
+> @@ -5252,6 +5252,18 @@ static int scan_folios(unsigned long nr_to_scan, s=
+truct lruvec *lruvec,
+>  			else if (isolate_folio(lruvec, folio)) {
+>  				list_add(&folio->lru, list);
+>  				isolated +=3D delta;
+> +			} else if (gen !=3D max_gen) {
+> +				/*
+> +				 * Raced with another CPU, which needs the
+> +				 * lru_lock to take this folio off the list.
+> +				 * Until it gets the lock, don't let the folio
+> +				 * pin this generation and hide all the younger
+> +				 * ones from reclaim.
+> +				 */
+> +				int new_gen =3D folio_inc_gen(lruvec, folio, gen);
+> +
+> +				list_move(&folio->lru, &lrugen->folios[new_gen][type][zone_idx]);
+> +				skipped +=3D delta;
+>  			} else {
+>  				list_move(&folio->lru, &moved);
+>  				skipped_zone +=3D delta;
 
 [Severity: Medium]
-Should this keep using trylock for reclaimers that do not trigger OOM, such
-as kswapd and node_reclaim()?
+Does the new gen !=3D max_gen branch omit PGSCAN_SKIP accounting?
 
-Gating only on sc->priority > 2 lets balance_pgdat() block at priorities 2
-and 1 on a single process's contended rmap lock, re-introducing the kswapd
-stalls avoided by 6d4675e60135 ("mm: don't be stuck to rmap lock on reclaim
-path") and pushing unrelated tasks into direct reclaim.
+After the per-zone loop, scan_folios() only calls
+__count_zid_vm_events(PGSCAN_SKIP, zone_idx, skipped_zone) when
+skipped_zone is non-zero.  Because this branch only increments skipped,
+these folios appear in the tracepoints but not in /proc/vmstat pgskip_*.
 
-node_reclaim() also starts at NODE_RECLAIM_PRIORITY (4) and loops down to
-0, so it would block for three of its five passes even though giving up
-just falls back to another NUMA zone.
-
-[Severity: Low]
-Can blocking here hold unrelated folios in staged.unflushed locked across a
-long rmap lock wait?
-
-In shrink_folio_list(), staged_folios_add() keeps up to MAX_STAGED_FOLIOS
-unmapped folios locked until staged_folios_flush() runs.  If a later folio
-in the batch sleeps on a contended rmap lock here, tasks faulting or
-truncating those staged folios will stall behind it.
-
-shrink_folio_list() already flushes staged before sleeping on writeback.
-Trying non-blocking folio_referenced() first and flushing staged only on
-contention before retrying with try_lock =3D false would release them witho=
-ut
-adding TLB flushes in the uncontended case.
+Calling __count_zid_vm_events(PGSCAN_SKIP, zone_idx, delta) here would
+keep the vmstat counters consistent with the tracepoints and the
+gen =3D=3D max_gen path without affecting the moved list or loop exit.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227122107.1695=
-80-1-matthias.goergens@gmail.com?part=3D1
+80-1-matthias.goergens@gmail.com?part=3D2
 
