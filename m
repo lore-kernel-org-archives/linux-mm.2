@@ -1,110 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 56DCD606A31F
-	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 17:20:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7EB18606A31F
+	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 17:56:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ife7IDpK
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hTWUhiRg
 Received: by kanga.kvack.org (Postfix)
-	id 206676B00EF; Mon, 28 Dec 2026 12:20:38 -0500 (EST)
+	id 8E4066B00EF; Mon, 28 Dec 2026 12:56:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1B78C6B05B0; Mon, 28 Dec 2026 12:20:38 -0500 (EST)
+	id 894926B05B0; Mon, 28 Dec 2026 12:56:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0A5FA6B05B2; Mon, 28 Dec 2026 12:20:38 -0500 (EST)
+	id 7848F6B05B2; Mon, 28 Dec 2026 12:56:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id D3D8D6B00EF
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 12:20:37 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 446271C3DE6
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 17:20:37 +0000 (UTC)
-X-FDA: 85594056114.20.9226293
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 50E56C0017
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 17:20:35 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 447E96B00EF
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 12:56:05 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 80098A8315
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 17:56:04 +0000 (UTC)
+X-FDA: 85594145448.04.8525CA5
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	by imf10.hostedemail.com (Postfix) with ESMTP id D8351C0009
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 17:56:02 +0000 (UTC)
 Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ife7IDpK;
-	spf=pass (imf10.hostedemail.com: domain of yosry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=yosry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	dkim=pass header.d=google.com header.s=20260707 header.b=hTWUhiRg;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf10.hostedemail.com: domain of 3saIyawsKCCIPIMJAFKCWCPEMMEJC.AMKJGLSV-KKIT8AI.MPE@flex--rkolchmeyer.bounces.google.com designates 74.125.82.69 as permitted sender) smtp.mailfrom=3saIyawsKCCIPIMJAFKCWCPEMMEJC.AMKJGLSV-KKIT8AI.MPE@flex--rkolchmeyer.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798478435;
-	b=ZR/YI24Maf4DDbwhSbqn3YBsZ/TBDEYI6pCvmAAMCIUh6kS+Lr+93EUHTWz5Ic55pLyBD1
-	rT8lyBdN1je5KEVOWOWiaB4AmjUy+27eMdvmq1JUhkxpWEflZwAjiKi2ojcOcB6fB9Whab
-	PtHpidb04rczqu6ZmI9fJ4X1kCo6yrc=
+	t=1798480563;
+	b=b5M1wazE9OlpBAgYT4NXF8f9FiExQ2dcGZhJhzaiZKFuqu9OUnshjtl4JMYSqfhd2nxubj
+	z7krkoMb2uGGZDHyA62jEmmyqi2GL2mfzlVOf/S0IW+RL9GJzoBSdZ4d8mHS5Fwz/YCFnP
+	jtrdhDzhOEJ7js6AMhya0hsmgV2QPJQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798478435;
+	s=arc-20220608; t=1798480563;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jkW/d1ITWPCr+lyhWGggvah7HmUfjOrjGW9/mwMByAY=;
-	b=Fha8gvFaKoo3n+C6sC+x8N92JyuNYjv7Xq6S0tenmGv8uxpHUG3LCALMGA2zPVqXtwuWIS
-	2x+9cIxJWo3kksgism2GsRSBCu7ZtauycV9uSFldBJAq/Vh/zkEE8eKo0csGzXoG3kAJV4
-	lrzEE2C4fRmNRpwafzJ6C2UsDkLC9xs=
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=V4roHs3tpdcEQM10WLsDNjuTnvM23Bbw8hhUPEIs3o8=;
+	b=3ACS+8jsJkKaOlud7atMZwg9RuflSOCeIRa5MiusVH+SOjzymfR7MYHahgVjEqM+53ny44
+	21LTWqlTMAAnf6gwwohszb3R7iE345+5XDzEhlg8HS7E/3Yu2vWQ7rhqFm8oduT3Rh0uiA
+	onPr8gJsu3TtCpxO2FyM+ajWKEx0ClM=
 ARC-Authentication-Results: i=1;
 	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ife7IDpK;
-	spf=pass (imf10.hostedemail.com: domain of yosry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=yosry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DA79D61339
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 17:20:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90F121F000E4
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 17:20:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798478433;
-	bh=jkW/d1ITWPCr+lyhWGggvah7HmUfjOrjGW9/mwMByAY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ife7IDpKZLxUjYAzFZEDKxmbvfxAg2ju8HOFBEKIvarjBLgfKXeKm2WWIeHYjPuN3
-	 nkMg8vzAQ6fMwaaq7rbnn2Dz6nr6UTNo6FLTkR9Hb+GG0KCGH5Oyo3Tam9tYOE1wV3
-	 KXRgLUdrj04MQKeeL9S/LwcaxKrK89tZiutjOLC1UD78GL56DOIrico0kAfXeD0dQM
-	 W7JqwOvTfO60m5MF0kdplgZg4vCuhZ6qL9yGzuarCx72dCS9hqkW+HfaRI8E+Ul0W2
-	 ZDTF4/bCLY93XBe5htQBNzluOPJdp3xMdWzX3O2tlhMRL+soVVZhJekdnLFLOVcomY
-	 FbaY+6TBMZZYA==
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b8a2518f7cso5383320a12.2
-        for <linux-mm@kvack.org>; Mon, 28 Dec 2026 09:20:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF9KiNx80ki/Vcrx70BTL254ajzvHwMNn5Ar3dSPkhllsiw624nTrhZlZkYrWuEJ/zzCiRqrYHCwQ==@kvack.org
-X-Gm-Message-State: AB4q+uGrgyvOlIPjE6UmLJaUb5a8K2PMVOC3pku1lugBwaFSMjkDTuqU
-	GiW5eKZZ/Gutsz2hrwAc1yj22h4bGu9TAecK5xSCcYQS43NOjC4nCxeSNyl19ZrEyO+jYt9fTkb
-	rUfoA59dVgGKPUscVfxbxA7qYuc3DBEU=
-X-Received: by 2002:a17:907:2d2a:b0:c55:8652:d134 with SMTP id
- a640c23a62f3a-c59ea7ffca3mr1214555366b.13.1798478432461; Mon, 28 Dec 2026
- 09:20:32 -0800 (PST)
+	dkim=pass header.d=google.com header.s=20260707 header.b=hTWUhiRg;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf10.hostedemail.com: domain of 3saIyawsKCCIPIMJAFKCWCPEMMEJC.AMKJGLSV-KKIT8AI.MPE@flex--rkolchmeyer.bounces.google.com designates 74.125.82.69 as permitted sender) smtp.mailfrom=3saIyawsKCCIPIMJAFKCWCPEMMEJC.AMKJGLSV-KKIT8AI.MPE@flex--rkolchmeyer.bounces.google.com
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1c68ac7feddso16241538c88.0
+        for <linux-mm@kvack.org>; Mon, 28 Dec 2026 09:56:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798480562; x=1799085362; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=V4roHs3tpdcEQM10WLsDNjuTnvM23Bbw8hhUPEIs3o8=;
+        b=hTWUhiRgh949ZD/x2nkaRBm+xcSm8RcUtxns4Pp6I8fGg1jJAwvn8pzvKxbLIxDqYN
+         fB2O0294UwFdGMP7AHZbDl84QSyXVqMyGbMtI9l+fUVKbsRiOYKr3FiPnaIrxPDY7Gvm
+         PcM1UZujbtRyW8jUN5VjYALxf48fS07ej5VKNK32xIkuCcWGgrq+h1Wy5nz64eMxLTxf
+         bmDRc4VJEoLlDkKlik2BexMV5SDnW4kukQGz0ItqzAjoEtPwfgJfx7cFAgellBt15s9G
+         /d3CaPDi4+iRdBO6Ulj3SFZ0wuGntF9BrJMCZ+gOuToBnUo9ghMKTg0p6YMwgmOujXvV
+         beog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798480562; x=1799085362;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=V4roHs3tpdcEQM10WLsDNjuTnvM23Bbw8hhUPEIs3o8=;
+        b=b8y2rQVY700+1+rcs6nUiJnz797EQIuQBR1Ky/+10lj5eGGGAihS+1smwHPa/04OX0
+         AyY9DlAUiVtPrWQbPbgyh8FOUkY59kMTTGtYTmldZLBENiLz6NV12e4MPJkCkxb5P76D
+         J94C6A0N6AYFF6EzoRTGS7RIGsxMY1furZpmxWYa28pKqUxE0TayYqhCuE8OdJVIPfLt
+         q97kwIYoCNujYF2P9NoiBFdy0nWFM2VJ+1b4dmqtpQCcwbh44IhfSq/aPnjlv+T1W1i0
+         Ve/fqKz1EjS8aEE4HxYHPE98ExSaxBD6MjuBDWm9Ag1UnnW1HA46NroNveWk5A/qbU7v
+         itFw==
+X-Gm-Message-State: AB4q+uE4PagIgtbXu8X8QqJZ4lzyvPZaBkd80i1imsOGjHkdIJCeqiLg
+	fWidZl/p84zNbA5icAX3bsg11S5zj6ohna7Z36ecgt1s+Hqwo7vbDnlaUANjRvmjurLcYNDvr46
+	ovJY5kuNkHIUKnfPeLlehXPEzXNwZQRFjHvf1hnI4Pkoz7HrtWCe02stpjNhp8xZyZkfw+q7ORY
+	j/Y6DnYUb14IcLrNbx7iTK14gWUmnBxx4bbldDATNGX4BEnZim2oeYlLKg
+X-Received: from dlbqw4-n1.prod.google.com ([2002:a05:701a:8144:10b0:1b6:208d:e939])
+ (user=rkolchmeyer job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7022:29c:10b0:1b7:8073:c168 with SMTP id a92af1059eb24-1c9b6883c87mr19429317c88.6.1798480561107;
+ Mon, 28 Dec 2026 09:56:01 -0800 (PST)
+Date: Mon, 28 Dec 2026 09:54:40 -0800
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261211163954.2782889-1-yosry@kernel.org> <20261211163954.2782889-10-yosry@kernel.org>
- <CAO9r8zMOJBNzSiPiitebqAFU0_DqNpciGFdszmBA+7jPGcZO3g@mail.gmail.com> <20261227013729.3076264-1-chenhongfeng0212@gmail.com>
-In-Reply-To: <20261227013729.3076264-1-chenhongfeng0212@gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Mon, 28 Dec 2026 09:20:20 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zNtXnVJoXU_42NxOX2RRu30z5AiRwDCvWB77Os-h0_aqQ@mail.gmail.com>
-X-Gm-Features: Aa3M54oxZE9rPpNMRvBrzGPGkMyUj5rdGrM0e6tKI1Z0g7vkTB1yEe0TPCO7_r0
-Message-ID: <CAO9r8zNtXnVJoXU_42NxOX2RRu30z5AiRwDCvWB77Os-h0_aqQ@mail.gmail.com>
-Subject: Re: [RFC PATCH 09/10] mm: zsmalloc: batch size class locking when freeing
-To: Hongfeng Chen <chenhongfeng0212@gmail.com>
-Cc: Barry Song <baohua@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Jens Axboe <axboe@kernel.dk>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Minchan Kim <minchan@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Sergey Senozhatsky <senozhatsky@chromium.org>, Chris Li <chrisl@google.com>, 
-	Kairui Song <kasong@tencent.com>, Lian Wang <lianux.mm@gmail.com>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Youngjun Park <youngjun.park@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-block@vger.kernel.org, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261228175443.1531068-1-rkolchmeyer@google.com>
+Subject: [REGRESSION] memcg: inflated memory.current and OOM kills on 64K
+ kernels after f735eebe55f8
+From: Robert Kolchmeyer <rkolchmeyer@google.com>
+To: linux-mm@kvack.org, cgroups@vger.kernel.org
+Cc: Shakeel Butt <shakeel.butt@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
+	regressions@lists.linux.dev, Robert Kolchmeyer <rkolchmeyer@google.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: f4hcrtg9kty4i11bh3ykk3dt5q85e164
-X-Rspam-User:
-X-Spam-Status: No, score=-6.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: 9kzm3npoti4z76jp94f7rwr78hc8fm5s
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 50E56C0017
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1798478435-642960
-X-HE-Meta: U2FsdGVkX1/IKTdztEGXaEKauMkoXeZMy8vx2kykQLM1JEZGhj3B4RhG2YssFuP2PWZknqsZQfnDM+XMCB3EbDQQlVdKouteUKAG4pY8eB5inZF0sPBMUyv8pmoLbXFtM5fnmkO8cOzaeeevrVyoo6miF8khR9ExyCSNbrQXyFLkvvlCWFLxmyIcZKo4xW+pJR1eiwHV/8ZEinz2OD5M+4+dstZsbZ1ToKAf+d0wRQIkBCwnziNo3bVOg0n8yiF6yGw+MCBDc6UltpyeqrW2z9Scu3Z/EVct19PNYZ1S5PcJDFB/s8mJAnvO7QrGDGJ8rKZhLAzuMEmt21SmCFDOh78zXgML9Kb82le+ij/iJliNvNz9HVPm7Gz6T+bb7DjH71Kb/s2qk3tmcgPQRSADlLdxZbaimhVKbboiImjP4/3MVVIgPdqYx4qOOslqz5tsvrIoqa5BFuPvowYyIWJyFvJRDV6+DRiox21hjR6df+VPI1qJhlB2RlmhwIhdIQTLO+wLwv9AP/TT7sGpNpNLUFx4uoJ4KQrQFjd9af8F9sGvQMENbQw+iFwcUm4IQ16Ik1Cbl8t2JlQ73YstsRZB/rndPJamxhIAJWaMfPcPYbj3b4XpcSYcyUeQh8U5IZAn5tp6zqgAz0xnWlOMFDXPgermWZvuZhSoaPfeVK2CF72lQonq99gsEJF1OWQl65pjz2b0d9iAcDiDCOgm1x6CXfkC7m2Eb/ma1gOgqBd/gLpLpgJNvnYLJYWurGBAkIpDMy9oMAU4XVSQnyp5RaVt2DiRg5A0JRzepZakrdG5uoH5YeWQyoJa0ZfC46MTiav655eZ2/7Z5UuDHDRfBQTE2mT7yOfRUYOfH+WwUhWNw9LwyzcEYT/bZu+cbzk6BbFW+CAr7brBwC5BaAQ9K5XEv5jtZlMW5AZpG5yODzvGbFpeVxTodddUk67zhG3tK6Hwq0vixm6VgpzJwfNj0Hc
- ssSbJy4+
- seqWwgXWQ+3O2lyr0TxYwX/WQGfAc02TQS6BkKfZAGAo38uM2HKcCvoCwYSVdVAvOOiSLUGPLSfcWOVfMoW9779hHy7A7kHHEDkDTIEIhxUuMC7RVujCoW/Hy3+mLBE4lD0lP0TDB4LATHnbzIbJEuuNLmu081Pkv5W6kJZeR0Xu3jBjTQCSWKqhTtMKNH3hRI2pZ0UaMe/kQUIawzx9wpq86b1PFGShgPZhH1KxOyzWabkac7PBnQhtI2Woe3R18Fe200ktjpVl4+Ag5HIcau2+SW7cMr8S0XL0wlGCGxl3fw968yv0p3/T5zI7voWyEb8O2NbqhjA5Y0wyFh/1Xnuz/rOdd6lsx3PEtQ6v5cFlDu5T2v6hib//slVW23ZV3GNYWZh60TKlwXV5usY5mtVhQoZ8KpzFAv4BI+Rv+tpeTSjh+WBrl553M83SeJ3pSGOi+9rmDkzBR9qBfRtEKFgpV/Ol5uKh4zLhWdS1a/MR3sW0Ur2mGVKIkqkNMDpePT1Mu8HMNMBoWdUs/CoScJLbpkTTx9C2sesxgzXECVkPmegR9eXZ/7LpwYYp9KBTAAJT9RsLmsJI2ISLbBraQc1VlpD3lRJnKvfcxzsZkzvRukyNIdXpDOsR4Qsf+SCww8Sgu
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: D8351C0009
+X-HE-Tag: 1798480562-292865
+X-HE-Meta: U2FsdGVkX1+ysuKMlxL/8+hgU6TtRjFkOoBJ5iZ1Ly7F1Ko7F+KMwT/TO4fg32KTseNisTNP9p2lGD6VIjmXbcxnYWRLGWxUf//WMQ0KnYYqQGNcmgIT3/d5sWCjASzFb1H1Jq45YzMR4p28VkeapYbUWsLCJdtky0qqevQBafRae6GqNoylLQ+vwToqiuxnAlYQLy770QXom1W6Y6OGeoiA5jLLXl1rv5XNXFWg8T1KAyIrMKhBTCvpEeh0aiWJJTZtWUD7AFcTGoieNSyHOn1f2cuWRgvmjBq8Az49lqLja7lEO4qbFhc+muDVPF1nRebjbB+uWScE1782LtNIoomW11pRdBqb/pbyIrsdlwK35+ycGZD8PwG/dSY9pZubygH8m0XYDRTDGgBk7VAIAAqZMCRgG9kXcoLBb3QskE5LVbLBSiZdcHoqt4AJVkW/LcdVIefXUVQ18lBLNjnd+9nuU+xaqegj3eE/4OqsjAPdckgHza5qt+KVFOFp2lWse/pMGMHIeUB57CKW9/tay924TkHkHxbEWc8Z+bwRScbjEpWDgja41yvWJJg3oOcXCLrwgvYXwF4BAkx0aKMqlMmwwB/KPAku+CFbjdBxrpmI64q9+o4mOpRDnJ1DY8B3eVc0y7AsiTu1fDfUxU48+9OX5+Pxwp4T9Udq+KH91K8gufVYEPPirV8Vglin3gerP/Nr3gnRAjDf45lGEYYR6GCkbVsMB2HIf6TWglCerAdk3VZ6c0rDGoROPMeLd1I+462aexlfpQx+pUS3AXt6+zP2TxdMY0hxxWjU2Sf2JwZ7CKI//HxJMxNH13LjlrBEefUTE3C9tnOPaFyFmbIuomqhoLxuG9IZNpiyUk89+5NO3vlTYENRNcPlgpbXNn9aAULR4XDScqOjDV7rRdf/ctpbHsn1HGhM1rW9jDFGWFIZr+kitsGh90+rFdhgzBpOK2RpyEYet6sM0k13daz
+ SvnJMYCV
+ +yKYwqEQhaHXJcPdcCAGPXOGbZq8U2W7tSsBp/j15GE4QFJiDSY9w7DPqFCg9kfxY0MNSp2VQvhhaEEV6Ar+4GXQom3GqLhY/DpG50kdn5z3D437MZhPIPoXG5Mzw2+PKDpNT8ey743aSlaIbPtq3Ab2wAkrvKuPUnCB2BlwGoouMlEDO1qEob2TiY6ZQ/S9SszDLQhHHMFOegvqdI3l5BgQmLxss65BHgjtM8i011UoxLHUjku9JzCrcXNpAbRtI7JqttJcydSEo2HkcjmoOSkSm3pT30BGb7vTtM7sCCHB6HzNIOy8bDxC5uEmPy18YdDupic+rhgwTNQ+75w+d2IjuhY7hdTW8VU+DJr6Q5mYWPkf/ZUAkPUsDQ8lUabYMLaMtHfDOWiFiSy570iwfYyyUIIkTbN1ui0ja6rgM6yUkVs6nyPQx350mcXSiI2wXqoa2l+l9m7+WNB+qaGGIiaXnsTh5Fijtm5ZkMp5xwDPgYeHz6ShuadIqHXX2Ixekx+4NUtzS8oqsfj+7vHxnXeSRhXZ+BSlHEUQdDTLtLuucehbai/0HAM38kaJXebEeOZJfNNB7P9QtAjRHSS0lwfwpvNX7nlNLmTQBLD6jZgMHkdskbbpYxExvOYoLkEVAWpw/BQP0yo6jd8lSbhe/2U03iV/iW81HxjFj7tXWY/xopjNlZh/KM7BtVb5ZHsiV3Pwt3wJFDu5BMSnzJpyim/sK3Q1JZznFQcnwjwqpAKJeJAey1ciZdI2PEZRczUiYBcgYuMLgSpFv/eEQFy5f9Ag9VjDPmJSqFxt7XQYJAvQEC5JEkjsxGkZuJQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -113,129 +111,49 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 26, 2026 at 5:37=E2=80=AFPM Hongfeng Chen
-<chenhongfeng0212@gmail.com> wrote:
->
-> Hi Yosry, Barry, Sergey, Lian,
->
-> Sorry for the late reply.
->
-> The test uses 662.35 MiB of anonymous pages captured from Douyin (the
-> Chinese version of TikTok, a real-world workload). It copies them into a
-> fresh anonymous mapping, calls MADV_PAGEOUT, and measures munmap(). The t=
-est
-> program is:
-[..]
+Hi all,
 
-> The kernel patch combines these two series:
->
->   [RFC PATCH 0/4] mm/zsmalloc, zram: free swapped-out slots in batches
->   https://lore.kernel.org/linux-mm/20261211072047.1868714-1-chenhongfeng0=
-212@gmail.com/
->
->   [RFC PATCH 00/10] mm: zswap: batch entry freeing
->   https://lore.kernel.org/linux-mm/20261211163954.2782889-1-yosry@kernel.=
-org/
->
-> Only after combining the two series can zram call zs_free() with multiple
-> handles.
->
-> The baseline reverts Yosry patch 9. The comparison retains patch 9. Tests
-> run on RK3588 with 16 KiB, 64 KiB, or 2 MiB mTHP.
->
-> Test results:
->
->   16 KiB mTHP, A55
->
->   process     base      with-patch9  speed-up
->      1     132.563 ms   144.425 ms    0.918x
->      2     166.806 ms   178.430 ms    0.935x
->      3     201.675 ms   210.344 ms    0.959x
->      4     230.460 ms   244.270 ms    0.943x
->
->   16 KiB mTHP, A76
->
->   process     base      with-patch9  speed-up
->      1      51.749 ms    56.273 ms    0.920x
->      2      67.671 ms    71.372 ms    0.948x
->      3      76.370 ms    77.853 ms    0.981x
->      4      86.570 ms    89.550 ms    0.967x
->
->   64 KiB mTHP, A55
->
->   process     base      with-patch9  speed-up
->      1      93.516 ms   108.696 ms    0.860x
->      2     128.179 ms   143.041 ms    0.896x
->      3     162.247 ms   177.160 ms    0.916x
->      4     193.361 ms   204.946 ms    0.943x
->
->   64 KiB mTHP, A76
->
->   process     base      with-patch9  speed-up
->      1      39.240 ms    45.066 ms    0.871x
->      2      52.877 ms    58.139 ms    0.909x
->      3      61.929 ms    66.584 ms    0.930x
->      4      75.471 ms    81.044 ms    0.931x
->
->   2 MiB mTHP, A55
->
->   process     base      with-patch9  speed-up
->      1      79.622 ms    97.110 ms    0.820x
->      2     108.788 ms   124.620 ms    0.873x
->      3     142.355 ms   158.969 ms    0.895x
->      4     169.331 ms   186.760 ms    0.907x
->
->   2 MiB mTHP, A76
->
->   process     base      with-patch9  speed-up
->      1      34.751 ms    41.953 ms    0.828x
->      2      46.205 ms    51.839 ms    0.891x
->      3      55.735 ms    62.377 ms    0.894x
->      4      66.787 ms    73.708 ms    0.906x
->
->
-> Class group distribution before and after sorting:
->
->   16 KiB mTHP
->
->   objects/class  before sort  after sort
->         1          88.66%       83.62%
->         2           7.33%       10.91%
->        3-4          4.00%        5.46%
->        5-8          0.00%        0.00%
->       9-16          0.00%        0.00%
->       17-32         0.00%        0.00%
->
->   64 KiB mTHP
->
->   objects/class  before sort  after sort
->         1          88.51%       70.43%
->         2           8.05%       16.63%
->        3-4          2.13%        8.48%
->        5-8          0.76%        2.98%
->       9-16          0.56%        1.48%
->       17-32         0.00%        0.00%
->
->   2 MiB mTHP
->
->   objects/class  before sort  after sort
->         1          88.50%       63.14%
->         2           8.14%       18.48%
->        3-4          2.14%       11.01%
->        5-8          0.70%        4.88%
->       9-16          0.35%        1.70%
->       17-32         0.17%        0.79%
->
-> After sorting, over 81% of class groups contain only one or two objects.
-> The results above show that the sorting cost exceeds the class lock reduc=
-tion
-> for this workload.
->
-> Leaving patch 9 out of the combined series for now may therefore be
-> preferable.
+We hit a regression after upgrading high-CPU 64K page systems from 6.12 to
+6.18 (also observed on 7.0), pointing to commit f735eebe55f8 ("memcg:
+multi-memcg percpu charge cache").
 
-That makes sense to me. We can always revisit later as needed. Just a
-note, if you drop patch 9 I believe we can also drop 4-7 as they are
-just prep for patch 9. So basically you'll be just taking patch 8 (and
-possibly 10, depends on the ordering) out of my series, right?
+Environment & workload
+----------------------
+- High-CPU ARM64 nodes (72 to 352 CPUs) running 64K page kernels
+- Standard Kubernetes containers under cgroup v2 with small memory limits
+
+Before / after observations (6.12 vs. 6.18)
+-------------------------------------------
+1. Higher memory.current without a matching change in memory.stat:
+   On identical hardware and workloads, system containers reported a mean
+   memory.current of ~78 MiB on 6.12 versus ~282 MiB on 6.18, while
+   memory.stat remained unchanged.
+
+2. OOM kills on small-limit containers:
+   - In production, a container with memory.max=50M was OOM-killed on ~96% of
+     nodes over 24 hours on 6.18, compared to 0 OOM kills on 6.12.
+   - In a local repro on a 72-CPU ARM64 64K page machine running 6.18, a
+     container with memory.max=50M was OOM-killed while actual memory usage
+     was ~29 MiB.
+
+Reproducer
+----------
+On a 72+ CPU 64K page host, run a long-lived process in a cgroup v2 with
+memory.max=50M using ~25-30 MiB of memory while scheduled across CPUs on a
+lightly loaded system. memory.current climbs to 50 MiB and triggers OOM while
+memory.stat stays near actual usage.
+
+Workaround
+----------
+Setting NR_MEMCG_STOCK back to 1 on 64K page kernels (restoring pre-6.16
+behavior) eliminated the production OOM kills and brought memory.current
+reporting back in line with 6.12. We're currently carrying this change in our
+kernels to avoid this regression.
+
+Happy to provide any additional details if helpful.
+
+Thanks,
+Robert
+
+#regzbot introduced: f735eebe55f8
 
