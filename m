@@ -1,97 +1,129 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 96F30606A692
-	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 14:56:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F0739606A683
+	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 15:25:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWEP/xkA
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A9ZvadDY
 Received: by kanga.kvack.org (Postfix)
-	id 88AD96B00EF; Mon, 28 Dec 2026 09:56:51 -0500 (EST)
+	id 0DB516B00EF; Mon, 28 Dec 2026 10:25:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 83B9E6B05B0; Mon, 28 Dec 2026 09:56:51 -0500 (EST)
+	id 08BAA6B05B0; Mon, 28 Dec 2026 10:25:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7517F6B05B2; Mon, 28 Dec 2026 09:56:51 -0500 (EST)
+	id EBBFF6B05B2; Mon, 28 Dec 2026 10:25:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 3F3D16B00EF
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 09:56:51 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id B4C0F120666
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 14:56:50 +0000 (UTC)
-X-FDA: 85593693780.28.EED645C
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf19.hostedemail.com (Postfix) with ESMTP id F34531A000E
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 14:56:48 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="UWEP/xkA";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id BC3FC6B00EF
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 10:25:35 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 3C5C5A0689
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 15:25:35 +0000 (UTC)
+X-FDA: 85593766230.10.B599EF5
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 1315B1C0013
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 15:25:31 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=A9ZvadDY;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf21.hostedemail.com: domain of lkp@intel.com designates 198.175.65.21 as permitted sender) smtp.mailfrom=lkp@intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798469809;
-	b=KDbAEjL6dNUtcPo39o8MqMgfcQtQay4GCm3Nr4UqtBfoESGIu4u47IF5nEAw2xUV4ZhAtu
-	4vSSVBno/hsAJffRKkYBRhoZpHrUN7Nhfl5835KZ0mX5ixxhmu3U+E++J7WImHW9GQMlTh
-	O+E0jz2Yq3OcLAH2+h2tyUmQn2eIh74=
+	t=1798471533;
+	b=xOx9Zut/Q+iWExjcchQhkvoIlgslkxzVyIZTrWEYO4DdjYIHTJ4S42rYEBpvBFwRCbLKxh
+	NjD9We15/s6dQxJ3FvaSisoOk2yiHx2CtVOJdV7eMnSTITGMxkYEXIoX2Po9TPTlZp/Otv
+	/3Ylq9V8j65L5PtCezXs/ctgtq/Y0dE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798469809;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798471533;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ny89HI7i9AstmWpyDpdZM0DBxalmGm1y9NNzhnlgYR0=;
-	b=s/CUGE4bn5eJVYgB53q3LzR7TIzuYjKhy6s6NAvK+gDsvtMXtOERoXB0nvkGv8xcPS7ORo
-	5U2b5PDotNm+BQ3ERlSMLiouEYOQz14ia4gyTSDC9RUKKLy6o7qG6vwa03NwSL9Fc4quI0
-	kQWkAPbVOjCAkGSaY2UESj1tLWELFnw=
+	bh=cx3DAKyUTxST5iOeIXsUk7es7yDzx8Yo4bNJwDZIqe8=;
+	b=ZhAjuS95VegnR6Y6dqahbd3rTu0hwTex43NlYQt+uOwdPBGT89rKIL4ntNo5uO7lN/cZvz
+	696Udo4YP7SurjZDMzFF3HctAMQ18O2AnKK6vskRITBJabjEeI3ihfNsinqsKm8G8u2nQe
+	4pG9CnpcU2+ZZp7n5AXWXIwSogfdoD0=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="UWEP/xkA";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CFAFA415DA;
-	Mon, 28 Dec 2026 14:56:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261CA1F000DA;
-	Mon, 28 Dec 2026 14:56:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798469807;
-	bh=ny89HI7i9AstmWpyDpdZM0DBxalmGm1y9NNzhnlgYR0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UWEP/xkAghjk8lBkbdJz+MG3v7eaLENGkxhm09g6CtHdxbmUUke3w0lNkVA4yt8SN
-	 NA77BUNrBxZv8r/5jW3DgwSz8LZ+6xkY22tvSvVWOpUL0h77e5t7pbdc2oHdF7Gbhg
-	 stCxSD8gXiGrIlr1zEGEKt4K7rhIsgDGZka5tqj3HWTqZzI/uxtEA1NLSDIqWvXXoO
-	 BWkpeUJsNLybCujhjxFyYg6NgRuYwNEi3ohq+rnc8N2M8Z0rnWSoYvrTM8rIGy7SVu
-	 XpLO7LWK90snXe7ClJdDa2iWDTZJDuMBj5UVBo1YlLMcK5O59oPVpUMA1BljdUKpj5
-	 bCwMlUm+Foj9w==
-Message-ID: <sashiko-outbox-290556@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] arm64: hibernate: clean and invalidate pages to PoC
- across snapshot and restore
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Peter Favrholdt" <linux@how.dk>, "Catalin Marinas" <catalin.marinas@arm.com>, "Will
- Deacon" <will@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, "David
- Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
- Hocko" <mhocko@suse.com>, "Rafael J. Wysocki" <rafael@kernel.org>, "Pavel
- Machek" <pavel@kernel.org>, "Len Brown" <lenb@kernel.org>
-Cc: linux-mm@kvack.org, "James Morse" <james.morse@arm.com>
-In-Reply-To: <20261227-arm64-hibernate-poc-v1-1-244055d0b6b0@how.dk>
-References: <20261227-arm64-hibernate-poc-v1-1-244055d0b6b0@how.dk>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf21.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=A9ZvadDY;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf21.hostedemail.com: domain of lkp@intel.com designates 198.175.65.21 as permitted sender) smtp.mailfrom=lkp@intel.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798471532; x=1830007532;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=cx3DAKyUTxST5iOeIXsUk7es7yDzx8Yo4bNJwDZIqe8=;
+  b=A9ZvadDY3Td8ALbl1rVRXqhV6eg/ab9ymEapjipNqkar82KvC1aKOISk
+   1EEfSYkHWby3VUP/a84g8gRUzNLA+UyF93mBI+6PM8tD6d+kQmq/7nvgY
+   2fgjxTPevR25HeKOyHsUwXGeRPkVfrgV6u3UaW5OYzC2gGue9tNACFxYK
+   5bNNITp9dSBmCfwd3fJ0hFWmXiGOHL9A3N5upDe2MiYqfbvKaLlIoWWLl
+   +q7Lph8Ii2OR41XS4PnrJ0s1SzhkbzcVQ3OvUQX5zM7ZLjiMzC3X6dPu+
+   f9RlbekN19FzkrK638z7arZNBm7Wl9HWDThxX8v45G0dYxJbIh/J1AqxZ
+   w==;
+X-CSE-ConnectionGUID: I08BWBgoS/mlJzzbPfNRUA==
+X-CSE-MsgGUID: 7ayVjXwSTCKeJUlRyrh6+g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7546608"
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="7546608"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 07:25:31 -0800
+X-CSE-ConnectionGUID: uRpkOcHqT1yovAbVOquLfg==
+X-CSE-MsgGUID: AYHUdhCQR02HoJBoUcoVuA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="22206351"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa013.fm.intel.com with ESMTP; 28 Dec 2026 07:25:25 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xiCbC-000000003l5-2yFD;
+	Mon, 28 Dec 2026 15:25:22 +0000
+Date: Mon, 28 Dec 2026 16:25:04 +0100
+From: kernel test robot <lkp@intel.com>
+To: Hongyu Xie <xiehongyu1@kylinos.cn>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>, Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>, Juergen Gross <jgross@suse.com>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev,
+	virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH 6/7] watchdog: add cross-CPU idle diagnostics and
+ nohz_full heartbeat monitor
+Message-ID: <20261228162355.WOG1AQKF-lkp@intel.com>
+References: <20261228055646.13626-7-xiehongyu1@kylinos.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 14:56:46 +0000
-X-Rspamd-Server: rspam11
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228055646.13626-7-xiehongyu1@kylinos.cn>
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: xe7dkdzckn6sim5rpf86rc1bs16kp7dx
-X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: F34531A000E
-X-HE-Tag: 1798469808-832655
-X-HE-Meta: U2FsdGVkX1/C8ljNZEkPp0tNMVL5puXDjBmBn7bsULjOqpAn5+M8kNgeY6HAFuTw8p82QBnSeaTnPI4YsE+n632QhF7nBJiiRKjy7EsZqiilq1CvWaPiE4tQrwwI4qeL+i3zThgq7ke/4S+7uzjQ9jVlkX0AXJVlKajDwyrPXl91WMyMf1Xm82FVLbn6TosWTaXRHgEJXHezA4DOOe2VdGO36DTYzHP8O7nkE62vY9g6mU2daqaFBmZX4EpSmiUPuOSnObCFRmIrJs+V46+ok0na2UZjEpCoyC4gxf516OJCSZ8v1z//tvD3BgaohWjGFzXM88m4xLfvxkYgxuDTlpSVsXZAHYxroK0NqENr+JpDIxIZcbeMDCSqc/LiEJut+HOpArqMOH5W/itAzX972UqCjE7t9e9DI3uZaoJzc7Soun5qcsxykznDQOBxxczwLptlY3o1LrALIS48xtoWiZ1b1d9WYCguPwPqYgRU+7klRM8eM/a9ub0ebPTwl4jyIT6aM9w7mpxjSCxx+7HjmrtqdYxIDKfBJBfbxIfmNJMX5YPIOKQR76Zs17oTn7BKDDfShK7JVhxy5F75nP0dfPGYUO2eCtu8VKHtwiankWp4Ql+IxdByVbxEdsaHXbK+McL1KdS1oHP+2x9B6wnKRcK9FwnbfX2xXGqqvYG1NCQBjTfJZVHXW+YhwBXl9zVgRRJnAofNHKtBcW2StTwXpstODlB1yUrv1Rm8b8CYNvFWp8zyiWudhpyt0PsWXh4tpgmHGvhn49YnDPzB/ERtyJuMwERdy6tJfdmP76Hh14IsGlf0hcGY9dLz2usoRvcImKJX4a1XuFSVn2+mpo36u23wbonYIskfD8zmyRwaXUIeblPozRMZkUHqdUHaHSVtIVcngsAw39RcuY43E8U8UFn9iW/AMKJPEXATzCb2WKsvJ7fk4EtDm7vqQjrC3RA669q7aEhsUWDMgDkclOS
- lwzCKDJ3
- 8fxGpviDKMjw1WUVwqL2u80qY6OPxOmocz3QXy6aR380SCqm0hU31EVZUwo51Q53lDr7+uQLTcSZP1NxSh1DBj+w3Fy5x8GcGDZ5qmYJ1I3oFBVI4auA5j40VLvYpFy03IqZ083KjH3lC/NhaO/vQiGWQTTsWeNrakYQp+jMYEmCZzrUn+E3tijUHjidNb2Y6755lbe7GLPZfc5tyWJIfhQokVbFdVjCgdqY+2Z975UJorAxkx/Kskp5aw7x2YklI3/IU9vhr7wWl/KLeIx8qIwAVsihPozapiLtosOZquOr4qfjo9MLqZ8T4w4a0XzPTpoYuPyVG0iW0pTTmawJ0vTv4NUSc7wpMD5mbvvwZCAWTjtZHtHoGkPbL/9NzVC9CeQCBu9643X0wZe4rDeP0dO/1njCMX3rKdrb+82dDG42PHBy7WiQYOYZDwXYFbOXkPQr731mI+xJ7X7+jzdlR0rFS2HBkIlNZd1cnjU5PDeSMzrsgO20GPZV4m2sHfm6AHpAzl/sMKOS6rgXETuwfayv+dp4wCtiXl5/Rz4qkfKri3H/DsdjCQtUFcM3hIXHoiB4R+ehRx9p9HfMUMJzNT2HaoPif9yfMgTOnALf6tBVmLFnJNuHLHHMubea9uaGZJcusf4kViQf8d2eJpaOFaiqIx1Z9UwaKN/T3Ff9xYNvSxqk6N7aHnuF0GX3KRl4SwKm4lInjKNHxIXsSK08wjRIcMtYfXwDKDqprE21/V2Bn45mo/sYqaLLI4rGR7HKdFV4y6yVRcNLZG+qHCGVhiIwusQ==
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: 99ouo6zfncdxgx5juyyd84km9fzkgxg5
+X-Rspamd-Queue-Id: 1315B1C0013
+X-HE-Tag: 1798471531-707362
+X-HE-Meta: U2FsdGVkX19G/jOqJznIkdDNZeazuyW67AyuRpvOcmOgWnvAyb06ehoRsyoGnDzjxCwMQvwdWX5nqw7hlS1ybFIGyQyGcJSwHJRQuKWzuEGZL7VQ58EcuTRA3xyv2bkUGxmG6GZkAR9dMTB2ctJw+2eamJAkh/wmqdDnUWSONPxKyvnqeJnyqI9mEzIWZXkPkoIXKGDYfB84BvFb8NUtIEYZhyUMh9xsiqSs146dD5c5HFz3vSg9q3f9OdwQXuOqg20B5V+Ozzx/iXXVaGRjdXXGvWQrLSLg51A2sfCVmPC33WJcyG/LgVkrwh83E0dnyZ+XO1N+TAusCgxaV/u4LznlY1BCk2M10nKj5R/fMkZZBqeVAXjO34F3b9zcB3ykz+yExsaOSjctPBZUUkEOIJqVnb3LPPvgz4yfvGKeXU7Hux2yfb5kAxmXA7T06iK40g/+vEXy8RUHGszG2GirdxA9OP1FCCCkUlcRFYUwmpzfd7bO9fVfS4u7c+BMginxmAG2ZsUrGSA5eB3oVl4igDswc8XN2v+k+wrTB/LyEnzTPZ8mGckdod3ZxvlyKHknW9N2+3kDrNtXNmGEPiRixLfn67/olbu+NAnYMeRygESMUKp+6NvApgTZI3d4lDbMPtLvRbuYCBhybOfpCa/KtfGwg8yOFkhg6xtOFVK5nPpbX4NcphYZmUWkl+xJc3LTrbsn0T4vJJk6Crokne4abe2sjJFZ3C86upP9WZhkVc5E7oYvlXrcBBZQ7X0MCgUdwfsgtkxzikXmNnHbRP7An6YWz3TRfzgJdlT7/V1uG3oqpyjBG99cn4NjLmSTcC6hxChECPtxVDgadN2KxSr8Fdl5DyZFqqFUw1pMm5Sak5tU3etkf+nFwYzNqHvoVpYNjWQ6bI/owoOlhZQ1woN5ShLSWiYJR1uFKElpV+5fMTLlSxYBKSL+VWJOFua6ynS5GfNY2oxaduo1U0GHZ4x
+ KZdbkt0X
+ fkTKsC9vp6ftub5np1TwDBOYeLWuwSzmKrCBrZMAM2dFdGixVyTP0OEL4CKkWAy+6Mp6lBrPAmu7ZE7oQQxA4DTiFbq4LGaDuDZLMbyk2wg0G+34rItfB2SaBaNJ2TqqEv+Dx9siao3fe685TWkyqJQsc/MwMbVPONZQDoYKiCML9tU/nPd+UkqK9Y7kSYewTKwsQKivMGqmL14lKwdLBVGrDEJ3LRKTqPCOLpkIqGP975ZORJbBBw+alIbpOYwooR7RGvT2tZer32hMZOXrA7eIRRA/WacIjYm5csOdhmPhKo+LQ9u8ZXKaMqvFUAI5z09g+ldvP9XxZtWrt+d3fgKGOp3kV/5BLOxKPPOIFCdIX74LpJlBc9CNQYKpHXxmbmuz9B2tg8Gu/vJj9Z4jGHbHUnDBqhORF0B8dPbP2rTjUBpEVK7i2o84ds9YSW0B8jV+Us4ZA1gL7Atu4VLmuQVdu1uMpRJ+RB9iMx87lVRuOaxsV3PiMaZCQPK7ehuryVMJi++GzMX0tcxtlqInFcqoEUuurnxdRZK3uwJa0+xvHTDldGH+jFe3GSak+SRApkmA3KRl0q2kf8FKvkaeAHfA21omtZ2jWN5F0T4USxwT8DzY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,149 +132,61 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] arm64: hibernate: direct-restored and zero pages skip PoC cache
-  flush
-- [Medium] arm64: hibernate: open-coded dc civac loop omits
-  ARM64_WORKAROUND_4311569
-- [Medium] arm64: hibernate: per-page dsb sy and PoC flush in
-  safe_copy_page()
-- [Low] arm64: hibernate: missing Fixes tag for arm64 hibernate
-  introduction
---
+Hi Hongyu,
 
-commit b5264898484f65c675311f6196f7ad515d5998d1
-Author: Peter Favrholdt <linux@how.dk>
+kernel test robot noticed the following build warnings:
 
-> arm64: hibernate: clean and invalidate pages to PoC across snapshot and r=
-estore
->
-> On arm64, pages allocated by drivers and mapped as Normal Non-Cacheable
-> (MT_NORMAL_NC / pgprot_writecombine) or accessed by non-coherent DMA
-> remain mapped as Normal Cacheable (MT_NORMAL) in the kernel linear map.
->
-> This causes two cache-aliasing hazards across hibernation:
->
-> 1. During snapshot creation, safe_copy_page() reads pages through the
->    MT_NORMAL linear map, which can hit stale speculative cache lines
->    instead of recent non-cacheable or device writes in DRAM.
-> 2. During image restore, swsusp_arch_suspend_exit() copies pages through
->    the linear map and only cleans them to the Point of Unification (dc
->    cvau), leaving restored data above the Point of Coherence (PoC) and
->    leaving valid cacheable lines allocated in D-cache over MT_NORMAL_NC
->    buffers.
->
-> Add a flush_dcache_hibernate_page() hook implemented on arm64 via
-> dcache_clean_inval_poc() before safe_copy_page() reads each page, and
-> use dc civac + dsb sy in swsusp_arch_suspend_exit() so every restored
-> page is cleaned and invalidated to PoC.
->
-> Signed-off-by: Peter Favrholdt <linux@how.dk>
+[auto build test WARNING on linus/master]
+[also build test WARNING on next-20261221]
+[cannot apply to groeck-staging/hwmon groeck-staging/hwmon-next groeck-staging/watchdog groeck-staging/watchdog-next arm64/for-next/core v7.4]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-[Severity: Low]
-This is a bug fix for arm64 hibernation cache maintenance.  Should this
-include:
+url:    https://github.com/intel-lab-lkp/linux/commits/Hongyu-Xie/watchdog-add-touch-budget-limit-to-detect-touch_nmi_watchdog-livelocks/20261228-135640
+base:   linus/master
+patch link:    https://lore.kernel.org/r/20261228055646.13626-7-xiehongyu1%40kylinos.cn
+patch subject: [PATCH 6/7] watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat monitor
+config: i386-randconfig-2002-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228162355.WOG1AQKF-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261228/20261228162355.WOG1AQKF-lkp@intel.com/reproduce)
 
-  Fixes: 82869ac57b5d ("arm64: kernel: Add support for hibernate/suspend-to=
--disk")
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261228162355.WOG1AQKF-lkp@intel.com/
 
-[ ... ]
+All warnings (new ones prefixed by >>):
 
-> diff --git a/arch/arm64/kernel/hibernate-asm.S b/arch/arm64/kernel/hibern=
-ate-asm.S
-> index ef8c0b926dcb5..00e13bf18e7b8 100644
-> --- a/arch/arm64/kernel/hibernate-asm.S
-> +++ b/arch/arm64/kernel/hibernate-asm.S
+>> kernel/watchdog.c:509:22: warning: 'watchdog_nohz_heartbeat_read_beats' defined but not used [-Wunused-function]
+     509 | VISIBLE_IF_KUNIT u64 watchdog_nohz_heartbeat_read_beats(unsigned int cpu)
+         |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+>> kernel/watchdog.c:501:23: warning: 'watchdog_nohz_heartbeat_is_registered' defined but not used [-Wunused-function]
+     501 | VISIBLE_IF_KUNIT bool watchdog_nohz_heartbeat_is_registered(unsigned int cpu)
+         |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-[ ... ]
 
-> @@ -70,19 +71,23 @@ SYM_TYPED_FUNC_START(swsusp_arch_suspend_exit)
->  	copy_page	x0, x1, x2, x3, x4, x5, x6, x7, x8, x9
->
->  	add	x1, x10, #PAGE_SIZE
-> -	/* Clean the copied page to PoU - based on caches_clean_inval_pou() */
-> +	/*
-> +	 * Clean and invalidate the copied page to PoC so non-cacheable DMA and
-> +	 * driver mappings (MT_NORMAL_NC) see restored data in DRAM without
-> +	 * stale or dirty linear-map cache aliases.
-> +	 */
->  	raw_dcache_line_size x2, x3
->  	sub	x3, x2, #1
->  	bic	x4, x10, x3
-> -2:	/* clean D line / unified line */
-> -alternative_insn "dc cvau, x4",  "dc civac, x4",  ARM64_WORKAROUND_CLEAN=
-_CACHE
-> +2:	/* clean & invalidate D line / unified line to PoC */
-> +	dc	civac, x4
->  	add	x4, x4, x2
->  	cmp	x4, x1
->  	b.lo	2b
+vim +/watchdog_nohz_heartbeat_read_beats +509 kernel/watchdog.c
 
-[Severity: Medium]
-Does this open-coded dc civac loop miss ARM64_WORKAROUND_4311569?
+   500	
+ > 501	VISIBLE_IF_KUNIT bool watchdog_nohz_heartbeat_is_registered(unsigned int cpu)
+   502	{
+   503		if (cpu >= nr_cpu_ids)
+   504			return false;
+   505		return READ_ONCE(per_cpu_ptr(&watchdog_nohz_hb_mons, cpu)->registered);
+   506	}
+   507	EXPORT_SYMBOL_IF_KUNIT(watchdog_nohz_heartbeat_is_registered);
+   508	
+ > 509	VISIBLE_IF_KUNIT u64 watchdog_nohz_heartbeat_read_beats(unsigned int cpu)
+   510	{
+   511		if (cpu >= nr_cpu_ids)
+   512			return 0;
+   513		return atomic64_read(&per_cpu_ptr(&watchdog_nohz_hb_cnts, cpu)->beats);
+   514	}
+   515	EXPORT_SYMBOL_IF_KUNIT(watchdog_nohz_heartbeat_read_beats);
+   516	
 
-Under CONFIG_ARM64_ERRATUM_4311569, a write followed by dc civac needs a
-second cache maintenance pass so non-I/O-coherent DMA agents do not read
-stale data from DRAM.  Using dcache_by_myline_op_nosync civac (as
-arm64_relocate_new_kernel() does in arch/arm64/kernel/relocate_kernel.S)
-would pick up the workaround and avoid duplicating the loop.
-
->  	ldr	x19, [x19, #HIBERN_PBE_NEXT]
->  	cbnz	x19, 1b
-> -	dsb	ish		/* wait for PoU cleaning to finish */
-> +	dsb	sy		/* wait for PoC cleaning to finish */
-
-[Severity: High]
-Does swsusp_arch_suspend_exit() miss pages restored directly into their
-original frames?
-
-In kernel/power/snapshot.c, get_buffer() returns page_address(page)
-directly when a boot-kernel page already matches an original image PFN,
-without adding it to restore_pblist.  Since a freshly booted resume
-kernel occupies little RAM, most restored pages take this direct path.
-
-Restore paths such as load_compressed_image() and the zero-page memset()
-in snapshot_write_next() write those frames through the cacheable linear
-map with no PoC clean-and-invalidate, and swsusp_arch_suspend() only
-cleans startup and hyp sections on resume.
-
-After resume, non-coherent DMA and MT_NORMAL_NC mappings (including
-userspace writecombine buffers) can read stale boot-kernel DRAM or be
-overwritten by later dirty cache-line evictions.
-
-[ ... ]
-
-> diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
-> index 69e526319f288..66bd534e6d4ae 100644
-> --- a/kernel/power/snapshot.c
-> +++ b/kernel/power/snapshot.c
-> @@ -1445,6 +1445,7 @@ static int safe_copy_page(void *dst, struct page *s=
-_page, bool *zeros_only)
->  	err =3D hibernate_map_page(s_page);
->  	if (err)
->  		return err;
-> +	flush_dcache_hibernate_page(page_address(s_page));
->  	*zeros_only =3D do_copy_page(dst, page_address(s_page));
->  	return hibernate_unmap_page(s_page);
->  }
-
-[Severity: Medium]
-Does calling flush_dcache_hibernate_page() here add a full-system dsb sy
-stall and cold DRAM read for every saveable page during snapshot?
-
-copy_data_pages() invokes safe_copy_page() on every saveable page with
-DAIF masked, and on arm64 flush_dcache_hibernate_page() calls
-dcache_clean_inval_poc(), which runs dc civac across the page followed
-by dsb sy.
-
-On multi-gigabyte systems, this serializes every page copy on PoC
-completion and invalidates ordinary cacheable pages right before
-do_copy_page() reads them, regressing snapshot time.  Batching a nosync
-clean-and-invalidate with a hoisted dsb sy (or limiting PoC flushes to
-pages that need them) would avoid stalling every page.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-arm64-hibe=
-rnate-poc-v1-1-244055d0b6b0@how.dk?part=3D1
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
