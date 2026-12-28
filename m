@@ -1,97 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D3C87606A686
-	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 02:48:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0AC9B606A31F
+	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 02:55:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RmPj96NH
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZcGrnINo
 Received: by kanga.kvack.org (Postfix)
-	id 8B7C66B00EF; Sun, 27 Dec 2026 21:48:40 -0500 (EST)
+	id F09EA6B00EF; Sun, 27 Dec 2026 21:55:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 868496B05B0; Sun, 27 Dec 2026 21:48:40 -0500 (EST)
+	id EB9D66B05B0; Sun, 27 Dec 2026 21:55:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 77D946B05B2; Sun, 27 Dec 2026 21:48:40 -0500 (EST)
+	id D85866B05B2; Sun, 27 Dec 2026 21:55:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 577126B00EF
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 21:48:40 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id AA59780491
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 02:48:39 +0000 (UTC)
-X-FDA: 85591858758.13.054169F
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf30.hostedemail.com (Postfix) with ESMTP id E33CA80003
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 02:48:37 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=RmPj96NH;
-	spf=pass (imf30.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
+	by kanga.kvack.org (Postfix) with ESMTP id A0D4D6B00EF
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 21:55:49 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 0B6EFA7C83
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 02:55:49 +0000 (UTC)
+X-FDA: 85591876818.27.8315EC2
+Received: from out-138.mta1.migadu.com (out-138.mta1.migadu.com [95.215.58.138])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 6278DC0008
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 02:55:45 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=ZcGrnINo;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf22.hostedemail.com: domain of hao.ge@linux.dev designates 95.215.58.138 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798426118;
-	b=HZgleda83zG/qP7mw8dddOzMey77o0cy1BYOMQLEk+baMEnC7eCTlXjuoTPQZf44PtOhRb
-	WNKzvxKgsqip91l3lC8linCeDtrhTn2wBxzl2wsWlnzeeY1EYFrr/EnqT+LLbeNQwhB72e
-	/CiWe7wHP6+aQrdol8wZim+IjmNulY0=
+	t=1798426547;
+	b=xOfr2DgPUmrIh7it+NGhV9XBLcwd50ZaOOh9omO3fdN97jMu8qfA1ljtpxjHN8qPgU0cP0
+	fxlthKs7jxkr0e61/8UIeXhpmO0kXLaPFXEpI4HG/b2AgURuZx2Y+OOrivV4tbJ3NVf+94
+	pHN/NZ5yOXoJ1Ylk11fjUjx4zqX/fgw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798426118;
+	s=arc-20220608; t=1798426547;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=2vCTw/YLPFKRGEzMB71cXV792XxT/MNHhFE7TDE6NgY=;
-	b=id0e/L/kQMeTJTUHb3mgKzfdAqwCt1GZHZNWlxpBkDOyYagEEelGQNHLKG4vYu51lzHuu2
-	AjvvoHCFqV291anpPF7PQJ1KMRXyl7nWDLk7vLy2qqtTC/xGTAazkgdWHrgQc+UalVQxSb
-	s097lOUiutWuV9W9VtRHktcPYHxTWDU=
+	bh=5ix1rYswSUKEgEupVx/I1n3Wynr0IMJKAjDGTC5v6lY=;
+	b=q691CHKIOnA0x+fgiiRrBLZ4bcCLmsOvIi7XRgH32XMwszsccvW3Xb8UQfwrICgSBGLMuJ
+	wivsDgOL1DsKiQdA4RQzqIN4JU0C3D0RKOLBxRXVJGDfOk0DHBw8sb+0R8Et+QHKy3uYKW
+	Baryg8mdqtAGe7BfRqfVLYuHZIaA5pc=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=RmPj96NH;
-	spf=pass (imf30.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 52C1B60E7D;
-	Mon, 28 Dec 2026 02:48:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 848E61F000D9;
-	Mon, 28 Dec 2026 02:48:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798426117;
-	bh=2vCTw/YLPFKRGEzMB71cXV792XxT/MNHhFE7TDE6NgY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=RmPj96NHdidXORAze+OCZW/5Wa2HKWx71YFdPPSDLOSCQi/Kf5fDk3TqG0+GDY06P
-	 N0uMww47AMJrj1WZd/Z3derdWhlKmgkEwjTQPEyXtSE7oRbnkwcyidQq3aFzMFYUYh
-	 Jjzb1xTK5rJf43rRB90q5zOugvFIBe0avYCaPzo4=
-Date: Sun, 27 Dec 2026 18:48:36 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: sashiko-reviews@lists.linux.dev, "David Hildenbrand (Arm)"
- <david@kernel.org>, "Liam R. Howlett (Google)" <liam@infradead.org>,
- "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, Mike Rapoport
- <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org, Paul
- Moore <paul@paul-moore.com>, audit@vger.kernel.org, Kees Cook
- <kees@kernel.org>, Chris Mason <mason@kernel.org>, Willy Tarreau
- <w@1wt.eu>, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Suren Baghdasaryan
- <surenb@google.com>, kernel-team@meta.com
-Subject: Re: [PATCH RESEND] mm: unify get_cmdline() and /proc/pid/cmdline
-Message-Id: <20261227184836.e804fc7981be007bb8cecd78@linux-foundation.org>
-In-Reply-To: <aymEXRYTH6ON-ZuA@chrisdown.name>
-References: <e9037120674765c4b54c6bea454fb100b88442d7.1797724915.git.chris@chrisdown.name>
-	<sashiko-outbox-282070@kernel.org>
-	<aymEXRYTH6ON-ZuA@chrisdown.name>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	imf22.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=ZcGrnINo;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf22.hostedemail.com: domain of hao.ge@linux.dev designates 95.215.58.138 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=7mWL7r7dcXLQnJtJv5Un5xyjtpIMeVT104EEaJe6KlE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798426542; v=1; x=1799031342;
+ b=ZcGrnINoe1tncd/iizL1HPZomNumVOpvvjxdZ/Np/3VKj2tDL2dRQHJJzXG8GanJ9O2RS0TK
+ lZ4mSzA7w0G8apYK9BTtptkuTzED11MG1gzQMnkr3CQDJYA+X9AATa7BR3jvP18SCtOFyS1Of9V
+ NGeE8LMCpHQTcwH0/c3lszSw=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id efeff3d95529ebe8;
+	Mon, 28 Dec 2026 02:55:37 +0000
+X-Mizu-Trace-ID: efeff3d95529ebe8
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <a96ea3cd-1d73-4da0-8fb3-d3c34059638f@linux.dev>
+Date: Mon, 28 Dec 2026 10:55:33 +0800
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] module: load codetags before parsing parameters
+To: desmitry@gmail.com
+Cc: Kent Overstreet <kent.overstreet@linux.dev>, linux-mm@kvack.org,
+ linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Luis Chamberlain <mcgrof@kernel.org>,
+ Petr Pavlu <petr.pavlu@suse.com>, Sami Tolvanen <samitolvanen@google.com>,
+ Daniel Gomez <da.gomez@kernel.org>, Aaron Tomlin <atomlin@atomlin.com>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+References: <20261227-module-codetag-params-v1-1-f1d036a153fc@gmail.com>
+Content-Language: en-US
+From: Hao Ge <hao.ge@linux.dev>
+In-Reply-To: <20261227-module-codetag-params-v1-1-f1d036a153fc@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: a4gnh1hkf1j1o7mi8ie95a39enwrnhkn
+X-Stat-Signature: rcofh8akkxedwe5xr5x8sa7iza5tkifk
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-11.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: E33CA80003
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1798426117-655810
-X-HE-Meta: U2FsdGVkX18a27jLEVFcgaT42ZrOqOcvVglMxsiAD+Sk1PviRZp7PusPr1Psp+G+TZOn4uhC/N9Rfow2t6fCV2Hm2QYLt4ZyLyJenwu72py8/nLMLstgqmnUMdom8NrsPOhR6x59xzKL41SVKkefS5O1Kia83E0dx+a9nznRiav/pMDT9Mozmq0qVl/cSzHUeEPe4pZcXk6YI1vKTUgo8ZSNXHW+Y8rRDYkKdkI1UYGZND/kg0oPbVgfibFqLdbbkGAhwhcx6a7P5EJyovjsoHW1BQmduYyJcGbB6myKCjpXJ+Kyx8qCbnMwWxzgdXv+di7y28VArCWXB0w7nrvD6NRCQyqQErgM/Yq20eTNHRUl3zZoEMo/XgmCE2nNi8jdQL7v2YhYJZTyGRO+Qv+DaXjHS/hW2REOiXseSpdPv7JKcydcpZcMl8nSRYWEgfFf7BLWV8dK32h4QSTkcJo3Op63RnczUkX6DHBuCZeylNm6NQ87YvSezlValq2DEERf23rnfnLzy5mB4H02YgaPr+CsGLEvpWTbzKatXOYPbnFQ9ut/TUva/Zw/Ihe5HRA9/7FEQo0mnGVvpmYlpC7tTuckXpY2x7jPjE6SgV3poGEaiIiK3Ip+Z7EBI002piK8vl11nMQtzj5RIGGPmxwd4flXJI9/e5liLzaTmvuEUjiPI+eVBHp8e5RP7dFnlSxQz8wY9wOjrCSRkYTasDTfXeGofnx5d7dUVuJZxt8o4Hrod2wvQMwjU66GaV/gEgPc1ONecZsMfs5TTtQzSKrbMj64N7wZygnkGHnJscsz/6SpNP96P1bQn27PLXaHr7/xy5k/VTvl3JcsvG9eSeLOeUaIIKKRlotlQuw7MNClAjoPKu3c3JL0BU2qpnnFNkkSTcoIysWC0SovQGeax67qfi6hnqwD4F1+5UpjE6CzjB/DhvQis8c0+KCQVTwMBGJ+fkk/31Lm9nw5mVitKLX
- qbssMd2b
- jBcYlDFn7U8KeEWIj7XAKcLXWgGPOoHnpB6MNn6eliJKO6HpcjGLX9Pxed7yigEWv23UdGMBAiCXQqypzNR2a/goL8xDCOWsWnJyIsImIS6A8wRtPQs4+scmHTgZQkiy5Yi8+wT0TBxf/EgPBL+WsrxlgRDGoOmsiLG6E1vXzRHez7u6yd8GYYJMlV/vpysHnx7cUZ2reTrouyXVQ0ZzHcolhao5ExnlSiFvtIUBXADWigYwmyeQujXyzBz1ETI0YLQwEs5sJN4ZUURMuqQZ8ttFj3MuXT6CElElI7BNs0OG4UU8Bmn/aegc4NfJV+5+HtUyR+g0+/ox0HCkau28IT7pVwpvxEjOxShHa/c4+xKQnDeyUciZpOFHZE2R0FgOb3oBb9gR11roSvxlUjfqROXNhLgxgYxlVgbYC5NuWDQJWD68+86TIe7Ocx54CwLPKCKgN6nd+KSMP0yct5d7Cob2WwCul0iDsvLyxRmgJdWbRKq1NhFErOcR7QBfjD5qTjz+L
+X-Rspamd-Queue-Id: 6278DC0008
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1798426545-125008
+X-HE-Meta: U2FsdGVkX18ESlj7bqyzbqdlYfy9w/rklHSVv/aT671HNVYEkMC9uzbP8uZMY1JRV4jE7nJfIH3HERt86sDHnb1+ssvTkSDh4RDcDgEV2nLk/jPT8LgbLueoLoJlRTVbHwXYX9coQXIMYjBZK33w5spRUIG2O83/xSPo929NTO0+UE9Onr6ZpfqmDIJWqOF7VzsrlyeFn+lyfLUk3gcZNIaK6I+AAtapAtnBg9SxuCQl8z2FK7zELWLcL76TUDOJgPFtLGRy6MCt4emIRmABMgWZZm2K30yfhPY3pbUw15S9Kz919rpyxU9UBBkCCz97fZcsYXr7mZe28PCqgoAi8kflcnhm4PIh6By+2WrfPh5HGIP5z/mkllGw1qXClSJ3PGVXKlHUcDRFXM/OQrDckqeRPelS60lgFz4lSPGk9Nh/SsUeK4+x1umPoTRaBcEnemPYd6ptkZd8EoQwfpOHXJ3n7tITqvDeFUFi1XCZMA/vfrydPgwpVZy5otOlUtAZT3FXcP1KXEmQxwQZkYANGn0vf2kVsWOcfyC5UaThaCBmAWHv/etZxH+Tt14STpOkqhNr9wfLQ1GxSE/Xatvrw/pmhWEo7LosIGquIM6Kzx4g5PpTltDM0UsW4zh6otj99Y1Rps5WXgRvrcwA4iR2uuAMqCFaVQF82DGUwL6gOIeKv3ngRvKIHoZdyshTHx63cZmmEYuUozq/FNUDwX2kmsUOeI88I3P9DsnedX4rxr8gQDgEUQQ/HFYoVylo6t8iioRH4ydy5C9DaNT5hKZDeHCUYGf2XVLYEtQ1GONolXb7G18z6j0oQnt4PWId5BIDSrmrNNJGPQcjtrlh1sXfHL2aEHIIVQdMYCXmRS4J8FbLkv/HfxTXbGlI3CrFHYVe29Fd2fft1BMZfB5ulHvKFnty2gJKgHn2ciR8eDctfwN2WlnXSG91gfTJ+VUM6NawaHhnhFY0RJhNhW4SC28
+ pTDxPdD5
+ lZqw6RNfEo7GRtK3DJBtmzH1hnGzj+3rjyourZ/K5zTAfRmXOzD1IFI+Zz7RbhlB+76obyKA7Tmqy4BAtwW7CuurQiPDVMIY/zLQo2wLn6xnkER4EeV+m6weZEyXq4dZco7wZfDym/BL3mVJpnpFPp40xXKkuHL8ETq2zlY+mryIyK+Cn15vgHqNd6pQ9sD26F3FwwZE/XFEXgte6K0fT2a2tEKzE/A7zZ52wz5LuhCiSaRxylaT6G7Lb4FZDA2zGIhdxcq9BAPADwtj5Y7UBMmqWEe6f1o88IQdq6pkXz77O9dqDE26ARG6XSbSwEJizvWem8vLFlKF437lhQSyoY7h3+IOZLFSjFdRqMFJFqEf6SpOnoS3HyPlAhHzqpMAi4QaSywgGN/pOAn8CZ1ru9GGr+JrHvUtuxoeihfhhxCLhAdPK2gH4FDuHyZKQIYbks8s6EyAbWf+ZcfQ+GeEIasvI5gQd/egbXy/Y
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,48 +100,106 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 21 Dec 2026 19:56:13 +0000 Chris Down <chris@chrisdown.name> wrote:
 
-> sashiko-bot@kernel.org writes:
-> >Does routing get_cmdline() through get_mm_cmdline() add avoidable overhead
-> >for kernel-buffer callers?
+
+On 2026/12/27 13:59, Dmitry Bakhmatov via B4 Relay wrote:
+> From: Dmitry Bakhmatov <desmitry@gmail.com>
 > 
-> It does add a one byte read and a page allocation per call, but I don't
-> think it's worth a separate path for.
+> The callback of a module parameter may allocate memory. With memory
+> allocation profiling enabled, the allocation is accounted to a tag of the
+> module, but load_module() calls parse_args() before codetag_load_module()
+> allocates the per-CPU counters of the tags. The kernel then writes through
+> a NULL per-CPU pointer:
 > 
-> audit_log_proctitle() caches the title in the audit context until the
-> next exec, and kstrdup_quotable_cmdline() is only used for Yama and
-> LoadPin's log messages and GPU hang reports. Neither is a path where an
-> extra small read and allocation would show up.
+>   BUG: unable to handle page fault for address: ffff88809db24008
+>   RIP: 0010:__alloc_tagging_slab_alloc_hook+0xf7/0x130
+>   Call Trace:
+>    __kmalloc_noprof+0x17c/0x190
+>    quirks_param_set+0xd7/0x340 [nvme]
+>    parse_args+0x12c/0x260
+>    load_module+0x168a/0x1890
 > 
-> The read at arg_end - 1 is also how /proc decides whether the task has set
-> a title, which is the behaviour get_cmdline() is meant to pick up here.
-> Copying straight into kvec destinations would bring back a second copy loop
-> to keep in sync with /proc, which kind of defeats the point of this entire
-> patchset ;-)
+> This one is nvme.quirks= with nvme built as a module. When it happens in
+> the initramfs, the machine doesn't find its root disk.
+> 
+> Load the codetags right before parse_args(). Unload them when one of the
+> steps that follow fails; that wasn't needed as long as
+> codetag_load_module() came last.
+> 
+> Fixes: 12ca42c23775 ("alloc_tag: allocate percpu counters for module tags dynamically")
+> Cc: stable@vger.kernel.org
+> Assisted-by: Claude:claude-opus-5-6
+> Signed-off-by: Dmitry Bakhmatov <desmitry@gmail.com>
 
-Sashiko said another thing:
+Reviewed-by: Hao Ge <hao.ge@linux.dev>
 
-> When setproctitle() is detected, get_mm_proctitle() also reads a full
-> PAGE_SIZE from the remote mm regardless of count.  This hits
-> audit_log_proctitle() on every audited execve() even though it only requests
-> 128 bytes, and doubles the PAGE_SIZE allocation in kstrdup_quotable_cmdline().
-
-Minor, but easily avoidable?
-
-diff --git a/mm/util.c b/mm/util.c
---- a/mm/util.c
-+++ b/mm/util.c
-@@ -1027,8 +1027,9 @@ static ssize_t get_mm_proctitle(struct mm_struct *mm,
- 	if (!page)
- 		return -ENOMEM;
-
- 	ret = 0;
--	got = access_remote_vm(mm, arg_start, page, PAGE_SIZE, FOLL_ANON);
-+	got = access_remote_vm(mm, arg_start, page,
-+			pos + min_t(size_t, count, PAGE_SIZE - pos), FOLL_ANON);
- 	if (got > 0) {
- 		int len = strnlen(page, got);
-
-
+> ---
+> Tested with 7.4.0 in QEMU, before and after: nvme.quirks=, and a small
+> module with a parameter that allocates. Loading, a bad second parameter,
+> a failing init function, loading again and unloading all work now.
+> 
+> A callback that frees its memory in .free is still reported as "has N
+> allocated at module unload", because free_module() unloads the codetags
+> before it calls module_destroy_params(). The same happens today when such a
+> parameter is written through sysfs, so I left that alone.
+> 
+> Found when a laptop didn't boot with nvme.quirks=. Investigated and written
+> with the help of Claude Code (Opus 5.6 Max).
+> ---
+>  kernel/module/main.c | 13 ++++++-------
+>  1 file changed, 6 insertions(+), 7 deletions(-)
+> 
+> diff --git a/kernel/module/main.c b/kernel/module/main.c
+> index 3fda27a55a..367f4a75fd 100644
+> --- a/kernel/module/main.c
+> +++ b/kernel/module/main.c
+> @@ -3616,6 +3616,11 @@ static int load_module(struct load_info *info, const char __user *uargs,
+>  	if (err)
+>  		goto bug_cleanup;
+>  
+> +	/* Parsing args may allocate memory in the module, so do this first. */
+> +	err = codetag_load_module(mod);
+> +	if (err)
+> +		goto coming_cleanup;
+> +
+>  	mod->async_probe_requested = async_probe;
+>  
+>  	/* Module is ready to execute: parsing args may do that. */
+> @@ -3643,10 +3648,6 @@ static int load_module(struct load_info *info, const char __user *uargs,
+>  			goto sysfs_cleanup;
+>  	}
+>  
+> -	err = codetag_load_module(mod);
+> -	if (err)
+> -		goto livepatch_cleanup;
+> -
+>  	/* Get rid of temporary copy. */
+>  	free_copy(info, flags);
+>  
+> @@ -3655,14 +3656,12 @@ static int load_module(struct load_info *info, const char __user *uargs,
+>  
+>  	return do_init_module(mod);
+>  
+> - livepatch_cleanup:
+> -	if (is_livepatch_module(mod))
+> -		free_module_elf(mod);
+>   sysfs_cleanup:
+>  	mod_sysfs_teardown(mod);
+>   coming_cleanup:
+>  	mod->state = MODULE_STATE_GOING;
+>  	module_destroy_params(mod->kp, mod->num_kp);
+> +	codetag_unload_module(mod);
+>  	blocking_notifier_call_chain(&module_notify_list,
+>  				     MODULE_STATE_GOING, mod);
+>  	klp_module_going(mod);
+> 
+> ---
+> base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+> change-id: 20261227-module-codetag-params-4a629572dccb
+> 
+> Best regards,
+> --  
+> Dmitry Bakhmatov <desmitry@gmail.com>
+> 
+> 
 
