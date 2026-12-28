@@ -1,96 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0D714606A31F
-	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 02:32:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0118E606A31F
+	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 02:37:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SnQoXkpQ
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BbW8N+Jh
 Received: by kanga.kvack.org (Postfix)
-	id F24A76B05B0; Sun, 27 Dec 2026 21:32:45 -0500 (EST)
+	id 0D6CD6B00EF; Sun, 27 Dec 2026 21:37:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id ED4856B05B2; Sun, 27 Dec 2026 21:32:45 -0500 (EST)
+	id 0876A6B05B3; Sun, 27 Dec 2026 21:37:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DEA656B05B3; Sun, 27 Dec 2026 21:32:45 -0500 (EST)
+	id EE1FD6B05B4; Sun, 27 Dec 2026 21:37:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id B68576B05B0
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 21:32:45 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 91B1112037F
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 02:32:43 +0000 (UTC)
-X-FDA: 85591818606.17.C302608
-Received: from out-150.mta0.migadu.com (out-150.mta0.migadu.com [91.218.175.150])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 9B268A000E
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 02:32:41 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=SnQoXkpQ;
-	spf=pass (imf15.hostedemail.com: domain of qi.zheng@linux.dev designates 91.218.175.150 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id CB7326B00EF
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 21:37:18 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 45AE880525
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 02:37:18 +0000 (UTC)
+X-FDA: 85591830156.15.C5A4460
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 7FB681C0005
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 02:37:16 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=BbW8N+Jh;
+	spf=pass (imf21.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798425161;
-	b=etwtmwbimX+Eho/OD29LjnvxTNS/xTWlDx4RKK7S1nw1eiulQNc+jCq9dI+9V5Otpf5t/Y
-	ExhMvwFtvWeQiapP9tfo4Y1cDh9OYzroFz1m46Docogg23X27FBlohsSl2v0y3JOvxla0g
-	p5Mkk8xG6cL35/lQBHsG/xI/jyMGT5Q=
+	t=1798425436;
+	b=odO8WM8FP5gQW5tLYYLiW0iNau+0D2WAAcPlzqVgcEI/rvGggr04VsBb+ht2FCkI/UTom6
+	GGunLy0vM05tRgrfeFvzVPyTIrdcn5FHom1eOKjagviaP3WpqneldZ8SCpzdaIRuncfH1r
+	/G7QgzbK9rt6v4nbY8TjQpGCR+L2DsI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798425161;
+	s=arc-20220608; t=1798425436;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=fLiG4zXMQB3uuWLhES7dEqpx9oL2S7YzPgZBIvfOWtQ=;
-	b=z9uGGeg4Pqyrpxc9VagHyD6Y0KFnESPKs1D/Kfd5T1QdzvqoHr67ZATrqwj7XFGUI3sA9j
-	gSCHaxxuCA8VYr2VxbHiiJRBRCsTBlwPtN9CosEqZ/RjAUeiP3O/tC0wBuHoA8dkMinfj4
-	ntJTcp7jZjI1L3fMBd0WAk5c45JFTpE=
+	bh=pdsAdOT4Ri/E1Fn+DcRRppeaSUgdm6XbUm9v6xR0T4E=;
+	b=Y1tyOvNwfsRdgZOhOnLB34euBNzfMSaHWtssQ+OqdI/sFeo0WD2Ft7fjQvInYUD30m5++q
+	Zn1QBDCmcEMhLbDroFAJZ9nIl/YW3+GuVzMTix1du+o8UiRWciHc8rH/QaHTZcW39rtPII
+	AuiXoRkDvzZ0K/QRqnXQNaTeIBotyYE=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=SnQoXkpQ;
-	spf=pass (imf15.hostedemail.com: domain of qi.zheng@linux.dev designates 91.218.175.150 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=C1IehlvNSmGMvQFpbg1Nkg+A6tnUBPU01rloPmIdC64=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798425160; v=1; x=1799029960;
- b=SnQoXkpQLgM764W5RQL7fA2Q+RJQ/dxgUSGbNigVh+XlkiDWkII5oGxcw2DQwYW7Px2Npcb0
- kato5/H0gVGxsGHl0LrWIFFTTcw5a/jvcgFl5D9sGQD4gtc/egKEkO++lTWxpeXB6HxJvalRBK0
- tA747v7nwU1pozQ2yVMZWuIk=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 69c0c9ced52c96d1;
-	Mon, 28 Dec 2026 02:32:40 +0000
-X-Mizu-Trace-ID: 69c0c9ced52c96d1
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <56ed9ba2-b994-42c3-847e-22007f190c30@linux.dev>
-Date: Mon, 28 Dec 2026 10:32:31 +0800
+	imf21.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=BbW8N+Jh;
+	spf=pass (imf21.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 8915560D21;
+	Mon, 28 Dec 2026 02:37:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0964C1F000D9;
+	Mon, 28 Dec 2026 02:37:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1798425435;
+	bh=pdsAdOT4Ri/E1Fn+DcRRppeaSUgdm6XbUm9v6xR0T4E=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=BbW8N+JhYrptmwHIwqsmnHTiG7KeIxegm3vV+1BUEpV05fLMyFxNym6rCkxzEvGF7
+	 Qg3Jybb06tD/SzG9EGTs069yMqFkA7wWsabG+HRSlZ2E4Wi6wTXpgQ/w0520XUJFEL
+	 cBqAKySEFozDaBL2b/K3zOFkA2poTQaZ9fN7P+/Q=
+Date: Sun, 27 Dec 2026 18:37:14 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: peder.bergan@gmail.com
+Cc: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [PATCH] mm/readahead: skip read_pages() on cache hits with no
+ pending I/O
+Message-Id: <20261227183714.6ff680df0f82a6f494bfcfb5@linux-foundation.org>
+In-Reply-To: <20261221-perf-readahead-empty-batch-v1-1-70940599ad55@gmail.com>
+References: <20261221-perf-readahead-empty-batch-v1-1-70940599ad55@gmail.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mm/mglru: unify scan batch sizes across eviction paths
-To: Hui Zhu <hui.zhu@linux.dev>, Andrew Morton <akpm@linux-foundation.org>,
- Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>, Baoquan He
- <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- linux-mm@kvack.org
-Cc: Hui Zhu <zhuhui@kylinos.cn>
-References: <20261225070727.135310-1-hui.zhu@linux.dev>
-From: Qi Zheng <qi.zheng@linux.dev>
-In-Reply-To: <20261225070727.135310-1-hui.zhu@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9B268A000E
+X-Rspamd-Queue-Id: 7FB681C0005
 X-Rspamd-Server: rspam03
-X-Stat-Signature: jjmx1htotx9dcztc8jyfrxd6gus1bdze
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1798425161-919358
-X-HE-Meta: U2FsdGVkX18d5BS7xqet0O7RH9knUobGsYFBDN5/Tfrc6cGiuGyhLDowDhP+zTg/xwvNudtYdMWgkO1rRVarhZSDQSJFJeF4yn8jGIAj6lMrY2IETWDbh1P4S1zAEpdLAeHoK57C9Xa/VS4gjGo7PR8qkXFCtMvpVb6aJDEuvftsHng9Y8s3HluNAWclsDsHPUcbfIVBFAU44Mv4hnqTAZo40XUtfRWpqxRJcKsfRxmmPfj+WHh1g0f2v6bHCr6XQvZJGxrfDMpJkE7eTMClxcLd8T7rjOKyc1JIooaHryiZI/KZxiAMPUHFuZQ6+qLkQeiP+HvSFQwx7eRn/Rl/6kA8GI1+RGAN7+9Ld+3r8bQnD6ooxaE0o0TxzAAgz2J3OIdHxMcXjj1xYxOT261m+3lI1yXLVfW8ufmtBg2kK/h5cZkoJh/bRy81CTOx+YlhR3htn33FIVPUw4t5QUQo1a+lUZ9ZEPtrsnO6snwQaZ+Gl7eo4gshXwLJIaafGsfXcps5G/WF55oz0J4cQbCTqAkftsY7gvb4ySoHy3MlIKdpqufmPkEHkh9SFfRpWBnorCdwCZIZH4UyDgUtkmEt7k5nzet5xR8/sqCQEB9hJZFDLUTFZ6DUohUPHhLTWVjGbZqPxRY4FmO+if2oh9YHhWLIdkVH00NsjwMFEJl+rmFW2GFjwlUE71R6Hj7kbgK236VzWWh2QIYf0jyQkFClpxDSFmWJ2s+/5ie8QQ3ToTtQNvaNrr1pKNfkROpR95s7nGQi/aftOHP23U3CmHA7nuUVX/E3fO4pZnCfLXydkxj7sfh0Rl55IYJQRk8C3IXPgm1sxrK7B6CFTAbHAKiGC9Gh3Qs5u5QN6+7e4xu2IUjJakhlsS7Xl1h5FcWQqqoxAo5RZXTqnCCvy/bLjfeUgBauyJFPv0yxP4MaYO+6BkDmw5ozkQHKSo+G5+NrQtQymaaJgkaEA4x2xzv/uAX
- 9F7CYRCU
- ouqotHS9cWUJpc18+LD+Xu7Vj8XKIV59+ZI6QP1PsDNiXND/n7lQvssWFohihSBbooCOHaTSTkuIclP9jiP2NO//NHON4TX8KlVdjZPvp75eZqA4gwqntMM2QtAg1D3ICWt+gbnod1BCeSkkVn/BmZn522fffTvrK4oMcOWF3N3p1bcsQPe4YBLtN2oGQvG2/B1/MuY+pcp/EByVVTM8bI1ncM3ss5dTkufd0INrplm1WuCvbNjE3/r3s8h+zRRh8yYT6Q6vWzi5c21O+FGPQVL6Jlh1V50dn1jiSR7batSd4B3xw2Qp15ErNYlrnhqC7TNXn9Uy8XTnswbZM7XtwpZv/Hrx7w/mrWoEsA3ihO3v/pfudPbxe0velfMeqFGPf2jOz2UWro8Zd94d7ss1grSF08iBU9CsKwbPhLKjGT1iYhXLZmJU9xAReuibjzofZFgNOz4rbqRDhf9t4eKFeWbNvnqYD2bAH5IG14tWsd1KPbFgo03zOWjyshA==
+X-Stat-Signature: mmnz6zcknjnsy73tu9bk7nzpfntxdbtk
+X-Spam-Status: No, score=-11.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798425436-60113
+X-HE-Meta: U2FsdGVkX1+0YXbVjODN9AQwFVnE5asVMozmdQ2FntWOzXhtMORuhCB43BVbuJlE8fc6pOJJWsHhK5zSjOq4ubbhPTR9NMeB90cJFVRn/+EWObE8E7szRfGVzFJsPfZLuHALdDpVl7IJR4ILUpmpZOZ/VAOpzRX3sOqcg1H77GhnY6gBKT7H7r3ero6OCf+1VrVfhLlVEp6OjxfGK0ULxIGj8a354It/GVVlk7U3OCwqlcdpMh7EZckVGOCPOakTyXMpx3YteSPgpp0VIp5DrwBgMzleY7p0xsBUgNN3MTUKxkA/1MGZ5zY+i/RYiedFiUfaRZBRSt0LbcXzlyoFDBDD5UncW7WWm35nywOsM5hc/+S/WVCv0hLWqT+tiefP6MLhki4ll2XeSoDNOn1yWyNejVZGwKsigP7qGvDpn5tPyDM59+pTjmRAuFgf7pqx9/lTrreT3lYJ+/v6gnvT+wfhNOir4neYcPOMBlB22wKJ/umGxKuW4ig6Hds0Z+PHyohP5ZT47lPKHEW32L2KdT+ucnUzyVHurjAIjxKUkp0jwz2p4QG0gXDsCfrl4DpuOonJDqwfmU9k8VAH7V9QSk2ZfpLLjQc6U9NHMAgyZJPWLiNlQ/mlHsRq8VrIqQ9n982xY1E8JwEQ0Qb6SU+WK0sHd64CtU7S0oHtMqZQAScFbHoNO34mjZ8p2KviDujNIfp53fqPRsHVfT37B1WGePwUcmKJk3UOms2Yi1Ub70HT4ETA2XnLQw+7TQwDus7sDl38ppNGtYIkht7UmJr1t/9QvUqwPnc/3Crme9Lw6PSAfdw6lZg0qVSndVmGEBiax8VsUC0u3O9AZR+4ZbjjnqSkYn2Yt3ZvANgNmeumvmxbw6EIKBnAjJUKXwljzu61k8b3h5qVqNjuQ6xBKd8joH4TqHk6vyOszZXrfFlDpAoLf8b1n4gC/4D9GNTVfvfWyconSxJu0VeVDxMMdx2
+ xXNnabnt
+ 8+CIM+RCBuSi1py3tC7nOLy7vfSrin2oVsEH9XQX7+0GA+QLX3/VkjwKCs0Z1LWJrt6G+JuR5QvdRot9LLWEn5W2D6y1Hil9ivK75bTtZy8b8Qzieb8WLjySVcqmqXCZoHY+YASOxZhiag97SCgdVNTVt83Ss9AWhmPFHpWaPw7zzmds2cudGpB80CnpwfcY8QXbNT7nmLv9cR+XOGCYECtlpOl/qixFFc/yKrLkxDOsfzxXT6rVDEQyShPRWYEWHXlOGWaBo9oplBEs9f8O9xC5Dx3JM9GLaOBkiFmYPrXKPgV3RX8a5mmKObjd6nsn78qVv+rUBXzdYxka4YGX0k/e2Rwhw/WgdzU/oKp7ngmI/unPDInjPhqCLiAWCSXrY4lzp8u35DB22nagLF9s0Xha5MEC+LAtrvm1Nz6JdnUjs8ufcD4NhBr1ieI7hkhAIzIDvI6oGGcOPwdOWtbSNjZfz4cNIqKGxONqhrp+BB4+X8+2pvemeZ7qcd1a2PEESZ9m7Yg9kP+p6Agv7V+wLwdTB7oFdaOeZyqdh09F+CyXgCYYi3CkemUKp0ucAkawvv73b3tZGbNib3pegQYs6spspD0V79FhSOdyE8niUCGT0lNIKq5urnICevQBNf8zjbuDH/Z5CNVCyBEVWK3IG/DMf2w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,32 +94,97 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Mon, 21 Dec 2026 19:07:33 +0100 Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org> wrote:
 
-
-On 12/25/26 3:07 PM, Hui Zhu wrote:
-> From: Hui Zhu <zhuhui@kylinos.cn>
+> From: Peder Bergan <peder.bergan@gmail.com>
 > 
-> run_eviction() passed MAX_LRU_BATCH (4096 pages) to evict_folio_lists()
-> while try_to_shrink_lruvec() passed MIN_LRU_BATCH (64 pages).  Since
-> scan_folios() already caps isolation at MIN_LRU_BATCH internally, the
-> larger value does not isolate more pages - it only extends the scanning
-> phase under lruvec_lock_irq() when most folios are sorted rather than
-> isolated, keeping interrupts disabled for up to 4096 iterations instead
-> of 64.
+> On a cache hit, page_cache_ra_unbounded() calls read_pages() to
+> submit any folios accumulated before the hit. For a run of cached
+> pages, only the first hit can have anything to submit.
 > 
-> Drop the max_batch parameter and hardcode MIN_LRU_BATCH inside
-> evict_folio_lists() so both paths share the same batch limit.  The outer
-> while loop in run_eviction() iterates until nr_to_reclaim is satisfied,
-> so total reclaim throughput is unchanged.
+> read_pages() already returns early for an empty batch, but both GCC
+> and Clang kept it out of line and set up its stack frame before
+> checking the count. Check readahead_count() at the cache hit too.
+> This avoids 32 empty calls in the loop for a fully cached 128 KiB
+> request with 4 KiB folios.
 > 
-> Suggested-by: Barry Song <baohua@kernel.org>
-> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
-> ---
->   mm/vmscan.c | 8 ++++----
->   1 file changed, 4 insertions(+), 4 deletions(-)
+> I timed repeated POSIX_FADV_WILLNEED calls on a fully cached ext4
+> file in x86-64 KVM guests on a Ryzen 7 9800X3D. Median reductions in
+> elapsed time per call across paired boots were
+> 
+>                          128 KiB     2 MiB
+>   GCC 16.2                 16.6%     18.0%
+>   Clang 23.1               11.2%     16.8%
+>   Clang 23.1 ThinLTO        4.7%     11.5%
+> 
+> With GCC the median time per 128 KiB call fell from 203 to 170 ns.
+> A hit that does flush a batch now tests the count twice. In a
+> follow-up test with 64-page requests, alternating cached and missing
+> pages took 0.4% longer on ext4 with Clang. A cached second half took
+> 0.7% longer on ext2 with Clang ThinLTO.
 
-Acked-by: Qi Zheng <qi.zheng@linux.dev>
+Fair enough.
 
-Thanks,
-Qi
+> --- a/mm/readahead.c
+> +++ b/mm/readahead.c
+> @@ -279,7 +279,8 @@ void page_cache_ra_unbounded(struct readahead_control *ractl,
+>  			 * have a stable reference to this page, and it's
+>  			 * not worth getting one just for that.
+>  			 */
+> -			read_pages(ractl);
+> +			if (readahead_count(ractl))
+> +				read_pages(ractl);
+>  			ractl->_index += min_nrpages;
+>  			i = ractl->_index - index;
+>  			continue;
+
+Problem is, helpful people will now say "hey, that's unneeded" and will
+send us cleanup patches.
+
+An explanatory comment
+
+> +			if (readahead_count(ractl))	/* here */
+
+would help.
+
+But perhaps this would be a better approach?
+
+--- a/mm/readahead.c~a
++++ a/mm/readahead.c
+@@ -157,15 +157,12 @@ EXPORT_SYMBOL_GPL(file_ra_state_init);
+  * to the end of the originally requested range because, for example, the
+  * filesystem may expand the range upwards.
+  */
+-static void read_pages(struct readahead_control *rac)
++static void __read_pages(struct readahead_control *rac)
+ {
+ 	const struct address_space_operations *aops = rac->mapping->a_ops;
+ 	struct folio *folio;
+ 	struct blk_plug plug;
+ 
+-	if (!readahead_count(rac))
+-		return;
+-
+ 	if (unlikely(rac->_workingset))
+ 		psi_memstall_enter(&rac->_pflags);
+ 	blk_start_plug(&plug);
+@@ -192,6 +189,12 @@ static void read_pages(struct readahead_
+ 	BUG_ON(readahead_count(rac));
+ }
+ 
++static inline void read_pages(struct readahead_control *rac)
++{
++	if (readahead_count(rac))
++		__read_pages(rac);
++}
++
+ static struct folio *ractl_alloc_folio(struct readahead_control *ractl,
+ 				       gfp_t gfp_mask, unsigned int order)
+ {
+_
+
+
+(I guess the read_pages() kerneldoc will need to be moved to suit)
+
+
 
