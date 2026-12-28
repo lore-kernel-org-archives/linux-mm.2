@@ -1,122 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C9185606A335
-	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 19:41:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 436C1606A683
+	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 19:45:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ilFELx27
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOexyg7g
 Received: by kanga.kvack.org (Postfix)
-	id 5D54F6B00EF; Mon, 28 Dec 2026 14:41:50 -0500 (EST)
+	id EDEB46B05B0; Mon, 28 Dec 2026 14:45:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 560D86B05B0; Mon, 28 Dec 2026 14:41:50 -0500 (EST)
+	id EB6376B05B2; Mon, 28 Dec 2026 14:45:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 44F346B05B2; Mon, 28 Dec 2026 14:41:50 -0500 (EST)
+	id DA6A16B05B3; Mon, 28 Dec 2026 14:45:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id ADA0D6B00EF
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 14:41:49 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 0014F140709
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 19:41:48 +0000 (UTC)
-X-FDA: 85594411896.27.3233719
-Received: from mail-oi1-f182.google.com (mail-oi1-f182.google.com [209.85.167.182])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 36B9114000D
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 19:41:47 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=ilFELx27;
-	spf=pass (imf26.hostedemail.com: domain of deepshah146@gmail.com designates 209.85.167.182 as permitted sender) smtp.mailfrom=deepshah146@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+	by kanga.kvack.org (Postfix) with ESMTP id 9A5706B05B0
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 14:45:35 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 6FE6314016C
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 19:45:33 +0000 (UTC)
+X-FDA: 85594421346.26.3F8CFA9
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf22.hostedemail.com (Postfix) with ESMTP id A7679C0009
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 19:45:31 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iOexyg7g;
+	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798486907;
-	b=ZgmMeA2y8vuEogEm6epMQWuzfeXkx+4TR9XJChKzQxQotdPqt8520wY1M8YWyPoaK8FEsu
-	W6RgGhntZLkI+Q9AVC/6xJnXfq7CPY95of0vAKXa2TEIpPHEb1GCd0RQW/I/g+bYAclNvJ
-	Xy2fixq4ElF2Bxf6HNl287acGpHDsrY=
+	t=1798487131;
+	b=ISNvX3oOLnob73vKt3ROEcGkZdh+dmZy3zSm5mJ3g5CXbNEtbqCbSWSo3q7gK8b8z4D47C
+	jE3vskijz202fF2PUfW5gVDI5n5C++kk6DYkxUOm2K0IhhCbm1QeDG3GYzOccxevk+mE7C
+	S3PWgebQHLP2DfjU9/NOidLXj8BtT+0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798486907;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798487131;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=KOhqZzhC5fXUO7s/akFEc5z/C4oInC+XYGqrHZ6ZSZQ=;
-	b=cjvumG3HULPFfdGcqTb52/+a3BQ3QLvCEylRNjyzOBml6A4oCMikAQdwbMN/GXt8FKtm8W
-	Fe/xveODuUIUuH/V8n1Pr7ZiAmeW8hqe4qRqYZ9oIXtP7UF7hYgDNAjX6nfqUeXepGVhor
-	WTVoklc8y+bnWsmcxB829mWVHguBLeA=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=y2nwGP/qPHzKjaLNoW2AsRMcIS4R1OHZp7cfhrBjqwI=;
+	b=XeQZrgT9Kyy3I1nIyJHbPzKjCZuuCdYm324TomMPiQcm77ynqwFJel8PNW8DywtEVDCrm0
+	LC3xN7vX44eal5b4JDQw0Jfh2nEOWz2nYGo9kpnhQxodRAkLcfcroRrV7aPFRhFDf+lYJE
+	1Y2gTufJ80k8TRTNEzqaWOuCaBy98AA=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=ilFELx27;
-	spf=pass (imf26.hostedemail.com: domain of deepshah146@gmail.com designates 209.85.167.182 as permitted sender) smtp.mailfrom=deepshah146@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-oi1-f182.google.com with SMTP id 5614622812f47-5883d42c34bso3013043b6e.3
-        for <linux-mm@kvack.org>; Mon, 28 Dec 2026 11:41:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798486906; x=1799091706; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KOhqZzhC5fXUO7s/akFEc5z/C4oInC+XYGqrHZ6ZSZQ=;
-        b=ilFELx27OZF2F2p7YuKzR6+P9KKnIzL153gCGxxaU4GNjgumtfUqh/qSu1L+ESDSln
-         dHZebn5/1RaenklmXUyvmm92gQtGCXuUZJp5K/balPt82BdPP7iPrAkq5FX24B+0JSMx
-         n7CINh1ztM3xiM52PecdbeHn2rpukoidTnWOG53hw1ghhtq86en9cIFIOOtNcGsQJsXf
-         b/buwYEyvkuSUzMyyvc0EmJFRvOnr8YG+9u9RzuazhRpVpl4PkGsP7G4GLuRxyPBtlzb
-         ulYxIURnBr/zvQWcyaTEHZsaS954mTv6kFITKiGf8rWe91FGu9W2B44N4yYYA+Uj0CQ8
-         SJwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798486906; x=1799091706;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KOhqZzhC5fXUO7s/akFEc5z/C4oInC+XYGqrHZ6ZSZQ=;
-        b=EKkqWPYs/Se8K/4RTN0QqzOmlstKCpObI9xmikTg5i6Ge9HSVpfVYC01j9ShEBuZcw
-         T5ko9aZbA56cHpFCnVbtq3YArQ8E0CNy4GpI09d1oM0qelKxs6Cm/8YqiS5QYXfpg9tY
-         vpWWb+hsTGqKeBqj88JW5RQWPgZbIwrMagOFeMmTPRg9LcWY+R8Yb4A3RHn2uLN5caAd
-         VBZUL6eWMjEKDqEco+Q8E90qJu0+pIQgqpgSN7XFHDZKcAIbmUk8/QVRaUfHrsbuCKSJ
-         hzCJ3CukHtNk8dmICmtBVsOg0Ph35wo8o+fY56Jx0KGAQ8uF1PcmpIOoN4/tGDGUnk/p
-         Cwzg==
-X-Forwarded-Encrypted: i=1; AL+hErGiS6t9X733OIl20TFpAsty3TihwXwJM+ZYdffGsq/v2tVfcRrj8eVzipikhQk8NhAtldTVXOJbfQ==@kvack.org
-X-Gm-Message-State: AB4q+uG+tFU6PImo31emkV5rh82O0o2/I6kmp9xxp3fROe5wDgh7U21S
-	CpZiIYqrhacl9+iAUz1OwTL4xjZmDU8Pm6DTActzVLG+EBY92ijjYa7EBT7yVLhSAws=
-X-Gm-Gg: AZFdTZdIcjP5yHbkkirb9PHhDH3LWWp5Y3YdZyNJboKDK9SD801hqQSjTUx7xXtEh+g
-	LzCWMXqIk0v43HSRuSbAyZuHxY+dyx19xonlei0bhZWD9Z9/Aq/DOspe9M9BHyd2CpTqNkBGh9Q
-	9aauWGeu7C9oP5dmLIxiPMxGi0zxErkDL4WNtWuFxZEZjfLzB1u92PLnOiw3I3Okczvhb45p+Ih
-	g0RcbtonqYLlAXVH5SDbJb9bxr1ETmHQfGgtewBwj9kWDlar+7aQ7W71nKJQTekQtHAxtVPw7/0
-	UEqXtP031Qp9ZPwzhTUz7LTX8ii31yb0YLa5+U0LolhsstcBWEBth/8HOGZZXU1TSaEvHLrCIvm
-	RLyVVR03ICJ1T0MIQj+Pg5SAE9z/iEOfGxiAwxow+9OvRYWWNBhxmtZtMfR67BQmgjpg8gjxys0
-	rFV/KPxyAF4j/JXZW8VWMjJLNLz65XrdWOgWH/Q+BQkZEOIibQGb7tVGZ6IR6AK40rULYopp9UN
-	5IzoWAZF58saZEV76ca1fOmL0CuR3jP4FKHGuasKo1FT8T4tUcKYZ/7sJuuOhi422OAzBUyUX5V
-	lOZffJ+ZU/UzB55QzF8ytAAOjZcFp4swOcqeuDp7Iwt/xBfWaaHQ0D1awzSCiCQwKQMsZBvLB1m
-	RhEgqs5lon8FkYn+vwP08lfU08Bn9sNMB2LN6y7f6H8roj4ZzFFXN0UtZIrbfE+GUtfaWlQUz
-X-Received: by 2002:a05:6808:1305:b0:582:e503:915b with SMTP id 5614622812f47-589a3ea2974mr18955460b6e.55.1798486906180;
-        Mon, 28 Dec 2026 11:41:46 -0800 (PST)
-Received: from localhost.localdomain (c-76-155-138-2.hsd1.co.comcast.net. [76.155.138.2])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-587ffecfdc8sm16646754b6e.16.2026.12.28.11.41.44
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 28 Dec 2026 11:41:45 -0800 (PST)
-From: Deep Shah <deepshah146@gmail.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	linux-rdma@vger.kernel.org,
-	linux-mm@kvack.org,
-	Deep Shah <deepshah146@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH rdma-rc] RDMA/core: Fix page lookup in huge page ODP MRs
-Date: Mon, 28 Dec 2026 12:41:32 -0700
-Message-ID: <20261228194132.44867-1-deepshah146@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iOexyg7g;
+	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 3E71643435;
+	Mon, 28 Dec 2026 19:45:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BF6B1F000DA;
+	Mon, 28 Dec 2026 19:45:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798487130;
+	bh=y2nwGP/qPHzKjaLNoW2AsRMcIS4R1OHZp7cfhrBjqwI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=iOexyg7gn354ZBWYzjcloIWOdTCi+YNtKNbhYem3db4hvdBMPfKF+QS8FLMEe8joN
+	 sQDunwMPTxAwCkqCxYDUMfkZXUsLo9RsW0eDxw3fkPSbKEMw8JH7SYbIv2s7RlCj7V
+	 IwztUItv+3vPqCHpOjV7RTKEPUKl+j7DvzjXVyEdlvdyS/Mi56OyxwnDTyk+NbQx84
+	 T+hIwByAduDhfd/d8yC3WN/NQ7B+1Z/Jldk9KXeBD9m0R55NTVyYmiGHrrFvGM82wC
+	 92sYGMchZVmVgASt+fW1bxmOHK8buDmpa4XgVNn8G/Y+QZ6pZIt5SAMUwauMQtd74G
+	 XX1CD7I8JIs8A==
+Message-ID: <sashiko-outbox-290795@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] selftests/mm: add a C version of
+ charge_reserved_hugetlb.sh
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kurt Lin" <lylin1023@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>
+Cc: "David Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
+ Hocko" <mhocko@suse.com>, "Shuah Khan" <shuah@kernel.org>, "Muchun Song" <muchun.song@linux.dev>, "Oscar
+ Salvador" <osalvador@suse.de>, "Mina Almasry" <almasrymina@google.com>, linux-mm@kvack.org
+In-Reply-To: <20261228162704.1405561-1-lylin1023@gmail.com>
+References: <20261228162704.1405561-1-lylin1023@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: r88uku73imofgnbyzfkx18e9c41wpptj
+Date: Mon, 28 Dec 2026 19:45:29 +0000
+X-Stat-Signature: qwtxi9o4zwempfosny6os9kgsatj3yxa
 X-Rspam-User:
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Rspamd-Queue-Id: A7679C0009
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 36B9114000D
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1798486907-333869
-X-HE-Meta: U2FsdGVkX18ee9FwF/RSGUaZ8ccHhDE8ClfiULJ2DOQauYTCmTy7G80OJ4uK7c6WI9AZ+XEzNTcFLJ88lTNQp6UOeW0sbITrQ8bpllURQ/urXHjWyzXGuex0s4DsduA8v/4+w1pMRa6kAbTqSjT3IrPGXD+D8/oZGY7B7w97SsNfGKrcn3wbbw4pxhLn4WOnprM9PtiBuM7zd5wEYTDo9b/Zk2oH7sfTmA6JZc3sJoJc1ItsyL0tDEIp6f7ZiFuGOrH4st6q9XVWou+OsZCwoyV6aGOgiY4MFe3KQ0qYMDUXWecjupnhsQk4SZv+jWN2vlndmG6MallW+/WFMlgRo0w5S3cukvDXxBo5MXlUmwrEbshC9ZWm/lEmyb+a6R0n/sM7n1SWTaCiCdqVbMG/XBybWY6lVaHv85tlQ7k8TcRh/dcvFDmyrd6fbwRddmJgVkys5/6y35+7w6Pk+VMb5sZzLX524oyUx4Kt+hBg6tjJEH3OyLnkSbk6FC5Gq9VATVTA8vpd2M878/4y5mUKNor50aQuHRW5SEV9xqiDnVtHikLLKihCUHClzZNSnNbj2L8gUizMbZM0ghfoCaFh0u4V8b6QtXRPBsTsKcFgriqWmBioJsdYlWWll7DWU5UN4g/6MHCEFjZf3d9bxSuneFT8i/AXTATQrfpWW3sADbI9NXbxeCtJEWYFBCc8zO9emp8t8SeTFQ6VyPH9dAnCL5PkJYvEJYUmrKylacybaBl+uPteuLif5bRTwybos9DzNJaEw0H99b/FYrvvdGaVat7/X/TmENYrCty1W6AceZJcvkwC+shJtUQP4BCg4/chI8vt7+0YEak/pKzQ6rQ2OSPPCklY1oOL0H3pb98/nPVfatyD2XXjxHPku87VJ6wRk00NkgeYepjuxXK72M0qSVKwZic57eflzg0+KK1mPEEp+QKnDTMiGfzkJB5amTIPvITgWK664ti1j/mWr4w
- rSc1IAOM
- fQkoPPc+yLhfRd4t9u8aarLrPNuBWnDqMLMo5UjrKgNIPPNbhF5VOK/SujTlQqe2J6FkUiCApZjTtDLmcae6LD3FeCsOngmE2R3SacrytuMIBOgr6KQnxXKj2/1iuCkBkM0d5INWhp1aMHnn+JZhKJfq4f0BqJK2/iUSGKO2a3i7paz6mIBz1eLgxThqLAVYtw6iGB39uFlRNWKVBsbXHni1wdgJDt5cBdd+89fnNLABrybhr9a1C1aiqYzImCjzshmdFnoqR1e8EPcA+IC1gYHcvj7ycCVx590uZE/l9rVr0wsISqulc+NC/8E6/3W0ZYK0sMx+pHvZMGQd4qy9m8Hat+gFz6rqmRUS2azFSgbIkBLh56fTyrnXLrrg2k//dPFOwA1vfMimnqmRtfaZkrNB2IgYkCDHTcrma4HXu6WQIu1aSKQurmRsmQCYfWKmjq7Bm6reRRR4p9Gp52KdKjpTx6j4NeTYHBEcDI41NXUpAK1Y2F0dFhkWsb/i4/LL9nwU6zxWBO89faS/6EWVKSqoekBHk0EJ/acgaH7nF3qrDBClCPly9jeUFcOgonwX3ut6ODz36bczs1ycJPujTeY/rnS+raGbneWwhINqZ/NaU+4MTAM5NWQ6QPTlNIl14nE6sYdhFvRgJOgt6QoMaZDCLReXQBhtJX8M/oQEHhuBTtiw=
+X-HE-Tag: 1798487131-873088
+X-HE-Meta: U2FsdGVkX1/f9w5vh5knLdBH0yAW+v+bSt4tTEeJD6WW598tnEtNb/9fBmJTmpPwg7ZELW+FB+DDJwEXNvUvwMtaoweSt4Fqi7Rbv5lQQ70ZdHQ9WjNUFKllYskRJkOohYQEuP6PhKQkdh1lZm12OjRDiYu/x5zxY7W5fZnHx/rke+jw+fb5hxPXSKXyfRStz9+2s+/cU0RSgB173obykHrjfy6bWNah+Fj5sLbGxoSCocNs5aNzgwmOYdK/tf1v5jekR70lO0QI4xqzLfu0QGfpJdeKgH8jPYwsat5u/JKd+pd34/vXk04N+GC8AyRd/wgOyeB8ITXGXvOgpKPcBU31m1xY8Dp3RpQYRpmFZZiWT14gMxjcebsQGomu4tleeM+H1XjKiN2hHxjnTpH9gmFMw+aKvxMz83lK9forAaKhb9gn/rvD+P+NwkJsJ1s9YkZuH8M59wnjESxHgACS5hn4iIxqEX6q802wKOV6IWWcTX/mw9ISwRLuF5j4pekabb6KI2o4mdTHWkxysH+z5Qxkd6XOO706kOHlEr2oqwRkm0nqk1JG6r0KytMGgn9lMpZlZIb3dPq4S+YD87ISCIfPc638yr/61tJft1X83NPKw/2iiIIM3xNf8C+ZC+P7iRob1eX6t7rl3axSog0/untRya4L8bCGCBtSyDb+FKTdbnXrjVCawz1Wx2M6EqbpngvkyeP/15QPOvHJotUSiHDVsxUDM2eN49gMBaIbuY2PJUjDzwNHK/GncgwVLIgSd2QpP2HYKtQzkUTMHI3MbVnth+Cl6w8TIO+wzz57DYNCAPqNltfFElQkypq5g9SVdG0mJHdn8NPhuYVhP5A4/9nmwMDpzUnd2qjQYTPHZ5qh6/RgsvFCynGt0Hhq+QW8R4XISNQUlMVdbFfENNYFGoP7Q7SpcW2Ix8tTfWY8eykCk6JNdfoEsXloqTzRu0hDM3Lh5JHL2yVupWwzxXJ
+ MticoVJM
+ E4XbEwqjnyybP4ktaEEyo3mhA6whEKfuYqqD7vPzRS92uJmEy1DthnYdTv5tPy5CdLdSiKLvlZWTnMdiUKLhMC7Kj1GoiiCsv0wYryNgeGiPDBukhpPHbut/Y6IzPRL2jnJP6EALIjcHpul080psAh7F3+ijqI4ijnAqacDaVxy2sA+JhI6SLdp/SMqifPIjtkHlhiSQJipH1IQPx10pfKnTa5APKg4xPTc1x6Qgea7qgr9g4f7PObzbL8iUR8geYwaYfheBmb4C26NTtRKI7nBHlchW0+/tgjam8NsTh5C+BygZudhXvJlD05Xb9DZXuuLSKx1nVQBrWrTPj4SDOrFTlN02hulzd6eWH3c7ihkHdUsuLJuG7mc2siavShbDHYhq7Wykf/gnEnJP2dt36p2q21foDSqeEcUxRFko2UhEEE3+ZMonuD3rS5sVPxkDlny62GsPq7NAenPWijBY/U1Rtn9BdiGltiFn1sBa9Tli7iEJZTv7uOJN8U27+wsw0J2b0lj5VnOmjpU1CI9kObp44KWGaAfT0UwK08Z/ZpMgZVBdaXisuJoGjI6yihbIdO7Db9Up1QwToMTlDy3iQ2VWcZaHD3cYt9M4yFyGcQfgbMwc04yaVHinfHnMjAZCzGpr24Bilfc1gk0y7nOpfNuzIC6Y1MnkV4qU4HGekjBEGOw7tc2SvCYnQrG9nrcdT9cK1xdHW/QMvObCV1CEw+Zr13e4hEE1TRmZB+8CnqChaWFBajkz0MrfgPoyK55mEkxfbdIiZ+M+B7SWA7vz92rPL4TrwQX4z6ZlYz4maL0V4edw7B4UkfYeZR7kJuQaTHmjiPvaThrfqmifepBt6K+/ptVyakEryh2C5UHshNvqAPYr1CTxIg1g+xNZl6YCsYq3jYLSkSajtr1MyzXItBPcpMQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -125,142 +98,310 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-HMM populates map.pfn_list with one entry per base page. For ODP MRs
-registered with IB_ACCESS_HUGETLB, each ODP page spans multiple base
-pages. However, mlx5 and ib_umem_odp_unmap_dma_pages() use the ODP page
-index directly as an index into map.pfn_list. This advances the PFN
-lookup by one base page per ODP page, resulting in an incorrect PFN
-lookup for every huge page after the first.
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [Medium] selftests/mm: unconditional shm_limits_prepare() fails when
+  CONFIG_SYSVIPC=3Dn
+- [Medium] selftests/mm: async-signal-unsafe exit() risks deadlock in
+  cleanup_all()
+- [Low] selftests/mm: setup failures use ksft_test_result_fail() instead
+  of error
+- [Low] selftests/mm: 256-byte buffer truncates cpuset files in
+  cg_copy_cpuset_file()
+- [Low] selftests/mm: parse_size_arg() accepts negative sizes via
+  strtoul()
+- [Low] selftests/mm: cg_remove_sub() masks signals across unbounded
+  cg_destroy()
+- [Low] selftests/mm: cg_find_unified_root() may leave ROOT_MAX buffer
+  unterminated
+- [Low] selftests/mm: world-traversable mounts in mount_hugetlbfs() and
+  cg_setup()
+--
 
-If the incorrectly indexed PFN entry is valid, mlx5 can map the
-wrong physical memory. RDMA reads and writes can then complete
-successfully while accessing pages outside the MR, including pages
-belonging to another process.
+commit 852e9c2be74774cf116d2fe6dcfa28b743f3764d
+Author: Kurt Lin <lylin1023@gmail.com>
 
-If the PFN entry is invalid, mlx5 skips the corresponding MTT entry
-and the device can fault repeatedly on the same address.
+selftests/mm: add a C version of charge_reserved_hugetlb.sh
 
-Convert the ODP page index to the index of its first base page before
-accessing pfn_list, and pass that index to hmm_dma_map_pfn() and
-hmm_dma_unmap_pfn(). hmm_dma_map_alloc() sizes pfn_list, dma_list and
-the IOVA range by base page, so compute the IOVA byte offset as
-idx * PAGE_SIZE and keep dma_entry_size as the mapping length.
+This commit adds hugetlb_cgroup.c as a C replacement for
+charge_reserved_hugetlb.sh and wires it into the mm selftest Makefile and
+run_vmtests.sh.
 
-Cc: stable@vger.kernel.org
-Fixes: 8cad47130566 ("mm/hmm: provide generic DMA managing logic")
-Fixes: eedd5b1276e7 ("RDMA/umem: Store ODP access mask information in PFN")
-Fixes: 1efe8c0670d6 ("RDMA/core: Convert UMEM ODP DMA mapping to caching IOVA and page linkage")
-Signed-off-by: Deep Shah <deepshah146@gmail.com>
----
-Reproduced on a ConnectX VF on rdma/for-next at commit 3e89eb91d933
-("RDMA/iwcm: Prevent re-entry in iw_cm_accept and iw_cm_reject").
+Link: https://lore.kernel.org/all/20261205003359.261a676af447f5e8d90ef790@l=
+inux-foundation.org/ [1]
+Link: https://lore.kernel.org/all/20261218125532.d90b9d06120efbfc33937988@l=
+inux-foundation.org/ [2]
 
-Without the patch, RDMA operations on an ODP MR with IB_ACCESS_HUGETLB
-and more than one huge page read and wrote memory outside the MR. In
-one case the device read and wrote a page belonging to another
-process. In another, a write never completed. Page faults on the same
-address kept repeating (measured with a kprobe), and the port retry
-counter (rnr_nak_retry_err) climbed with them.
+> diff --git a/tools/testing/selftests/mm/hugetlb_cgroup.c b/tools/testing/=
+selftests/mm/hugetlb_cgroup.c
+> new file mode 100644
+> index 0000000000000..9b8eb9ea6b151
+> --- /dev/null
+> +++ b/tools/testing/selftests/mm/hugetlb_cgroup.c
 
-With this patch on the same ConnectX VF, both out-of-bounds read and
-write cases completed and stayed within the MR, leaving the unregistered
-neighbour and the other process untouched. ODP MRs without
-IB_ACCESS_HUGETLB, single-huge-page MRs, and rxe (which rejects
-IB_ACCESS_HUGETLB) are not affected.
+[ ... ]
 
-A reproducer is available on request. Claude was used for coding and
-test development.
+> +static bool v2_hugetlb_in_subtree(void)
+> +{
+> +	char v2_root[ROOT_MAX];
+> +
+> +	if (cg_find_unified_root(v2_root, sizeof(v2_root), NULL))
+> +		return false;
+> +	return cg_read_strstr(v2_root, "cgroup.subtree_control",
+> +			      "hugetlb") =3D=3D 0;
+> +}
 
- drivers/infiniband/core/umem_odp.c |  3 ++-
- drivers/infiniband/hw/mlx5/odp.c   | 11 ++++++-----
- mm/hmm.c                           |  4 ++--
- 3 files changed, 10 insertions(+), 8 deletions(-)
+[Severity: Low]
+Can cg_find_unified_root() leave v2_root (and ctx->root in cg_setup())
+without a NUL terminator?
 
-diff --git a/drivers/infiniband/core/umem_odp.c b/drivers/infiniband/core/umem_odp.c
-index 327ee0958c900..f3ac54715c3fc 100644
---- a/drivers/infiniband/core/umem_odp.c
-+++ b/drivers/infiniband/core/umem_odp.c
-@@ -433,7 +433,8 @@ void ib_umem_odp_unmap_dma_pages(struct ib_umem_odp *umem_odp, u64 virt,
- 	bound = min_t(u64, bound, ib_umem_end(umem_odp));
- 	for (addr = virt; addr < bound; addr += BIT(umem_odp->page_shift)) {
- 		u64 offset = addr - ib_umem_start(umem_odp);
--		size_t idx = offset >> umem_odp->page_shift;
-+		size_t idx = ALIGN_DOWN(offset, BIT(umem_odp->page_shift)) >>
-+			     PAGE_SHIFT;
- 		unsigned long pfn = umem_odp->map.pfn_list[idx];
- 
- 		if (!hmm_dma_unmap_pfn(dev->dma_device, &umem_odp->map, idx))
-diff --git a/drivers/infiniband/hw/mlx5/odp.c b/drivers/infiniband/hw/mlx5/odp.c
-index 9c91e76029d4a..9d183077130a9 100644
---- a/drivers/infiniband/hw/mlx5/odp.c
-+++ b/drivers/infiniband/hw/mlx5/odp.c
-@@ -169,16 +169,16 @@ static int populate_mtt(__be64 *pas, size_t start, size_t nentries,
- 		return 0;
- 
- 	for (i = 0; i < nentries; i++) {
--		unsigned long pfn = odp->map.pfn_list[start + i];
-+		size_t pfn_idx = (start + i) << (odp->page_shift - PAGE_SHIFT);
-+		unsigned long pfn = odp->map.pfn_list[pfn_idx];
- 		dma_addr_t dma_addr;
- 
--		pfn = odp->map.pfn_list[start + i];
- 		if (!(pfn & HMM_PFN_VALID))
- 			/* ODP initialization */
- 			continue;
- 
- 		dma_addr = hmm_dma_map_pfn(dev->dma_device, &odp->map,
--					   start + i, &p2pdma_state);
-+					   pfn_idx, &p2pdma_state);
- 		if (ib_dma_mapping_error(dev, dma_addr))
- 			return -EFAULT;
- 
-@@ -272,7 +272,7 @@ static bool mlx5_ib_invalidate_range(struct mmu_interval_notifier *mni,
- 		container_of(mni, struct ib_umem_odp, notifier);
- 	struct mlx5_ib_mr *mr;
- 	const u64 umr_block_mask = MLX5_UMR_MTT_NUM_ENTRIES_ALIGNMENT - 1;
--	u64 idx = 0, blk_start_idx = 0;
-+	u64 idx = 0, blk_start_idx = 0, pfn_idx;
- 	u64 invalidations = 0;
- 	unsigned long start;
- 	unsigned long end;
-@@ -305,13 +305,14 @@ static bool mlx5_ib_invalidate_range(struct mmu_interval_notifier *mni,
- 	 */
- 	for (addr = start; addr < end; addr += BIT(umem_odp->page_shift)) {
- 		idx = (addr - ib_umem_start(umem_odp)) >> umem_odp->page_shift;
-+		pfn_idx = idx << (umem_odp->page_shift - PAGE_SHIFT);
- 		/*
- 		 * Strive to write the MTTs in chunks, but avoid overwriting
- 		 * non-existing MTTs. The huristic here can be improved to
- 		 * estimate the cost of another UMR vs. the cost of bigger
- 		 * UMR.
- 		 */
--		if (umem_odp->map.pfn_list[idx] & HMM_PFN_VALID) {
-+		if (umem_odp->map.pfn_list[pfn_idx] & HMM_PFN_VALID) {
- 			if (!in_block) {
- 				blk_start_idx = idx;
- 				in_block = 1;
-diff --git a/mm/hmm.c b/mm/hmm.c
-index 2b307992f86c8..e28809115daf0 100644
---- a/mm/hmm.c
-+++ b/mm/hmm.c
-@@ -923,7 +923,7 @@ dma_addr_t hmm_dma_map_pfn(struct device *dev, struct hmm_dma_map *map,
- 	unsigned long *pfns = map->pfn_list;
- 	struct page *page = hmm_pfn_to_page(pfns[idx]);
- 	phys_addr_t paddr = hmm_pfn_to_phys(pfns[idx]);
--	size_t offset = idx * map->dma_entry_size;
-+	size_t offset = idx * PAGE_SIZE;
- 	unsigned long attrs = DMA_ATTR_REQUIRE_COHERENT;
- 	dma_addr_t dma_addr;
- 	int ret;
-@@ -1028,7 +1028,7 @@ bool hmm_dma_unmap_pfn(struct device *dev, struct hmm_dma_map *map, size_t idx)
- 	if (pfns[idx] & HMM_PFN_P2PDMA_BUS)
- 		; /* no need to unmap bus address P2P mappings */
- 	else if (dma_use_iova(state))
--		dma_iova_unlink(dev, state, idx * map->dma_entry_size,
-+		dma_iova_unlink(dev, state, idx * PAGE_SIZE,
- 				map->dma_entry_size, DMA_BIDIRECTIONAL, attrs);
- 	else if (dma_need_unmap(dev))
- 		dma_unmap_phys(dev, dma_addrs[idx], map->dma_entry_size,
+cg_find_root() in tools/testing/selftests/cgroup/lib/cgroup_util.c copies
+the mount path with strncpy(root, mount, len) and returns 0 without
+checking for truncation.  Because ROOT_MAX is PATH_MAX - 256, a cgroup2
+mountpoint of 3840 bytes or more in /proc/self/mounts fills the buffer
+with non-NUL bytes and causes cg_read_strstr() or cg_create_limited() to
+read past the end of the buffer.
 
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+Checking for truncation or rejecting paths >=3D ROOT_MAX (as
+find_v1_hugetlb_mount() does) would avoid the out-of-bounds read.
+
+[ ... ]
+
+> +static int cg_copy_cpuset_file(const char *parent_dir, const char *child=
+_dir,
+> +			       const char *fname)
+> +{
+> +	char buf[256];
+> +	int ret;
+> +
+> +	ret =3D cg_read(child_dir, fname, buf, sizeof(buf));
+> +	if (ret =3D=3D -ENOENT)
+> +		return 0;
+> +	if (ret)
+> +		return ret;
+> +	if (buf[0] !=3D '\0' && buf[0] !=3D '\n')
+> +		return 0;
+> +
+> +	/*
+> +	 * On pre-existing cgroup v1 hierarchies co-mounted with cpuset, copy
+> +	 * parent cpus/mems instead of hardcoding node 0 so multi-node huge
+> +	 * page pools remain accessible.
+> +	 */
+> +	ret =3D cg_read(parent_dir, fname, buf, sizeof(buf));
+> +	if (ret)
+> +		return ret;
+> +	return cg_write(child_dir, fname, buf);
+> +}
+
+[Severity: Low]
+Will a 256-byte buffer truncate cpuset.cpus on high-CPU-count systems with
+non-contiguous online CPUs?
+
+cg_read() stops at sizeof(buf) - 1 bytes and returns 0 without signaling
+truncation.  On a large machine with nosmt or isolated CPUs (for example,
+0,2,4,...,254), the truncated string can split a CPU number or end on a
+comma or hyphen, causing cg_write() to fail with -EINVAL and breaking
+every cgroup v1 case.  Sizing buf to BUF_SIZE (from cgroup_util.h) avoids
+this.
+
+> +
+> +static int cg_remove_sub(char *path)
+> +{
+> +	sigset_t old;
+> +	int ret =3D 0;
+> +
+> +	block_term_signals(&old);
+> +	if (path[0] !=3D '\0') {
+> +		if (cg_destroy(path))
+> +			ret =3D -errno;
+> +		path[0] =3D '\0';
+> +	}
+> +	sigprocmask(SIG_SETMASK, &old, NULL);
+> +	return ret;
+> +}
+> +
+> +static int cg_create_limited(const struct cg_ctx *ctx, int idx,
+> +			     const char *size_label, unsigned long usage_lim,
+> +			     unsigned long rsvd_lim, char *out, size_t outlen)
+> +{
+> +	char path[SUB_MAX];
+> +	sigset_t old;
+> +	int ret;
+> +
+> +	ret =3D snprintf(path, sizeof(path), "%s/hugetlb_cg_%d_%d",
+> +		       ctx->root, parent_pid, idx);
+> +	if (ret < 0 || (size_t)ret >=3D sizeof(path) || (size_t)ret >=3D outlen)
+> +		return -ENAMETOOLONG;
+> +
+> +	block_term_signals(&old);
+> +	if (cg_create(path) && errno !=3D EEXIST) {
+
+[Severity: Low]
+Does masking termination signals across cg_destroy() make cg_remove_sub()
+uninterruptible if rmdir() keeps returning EBUSY?
+
+cg_destroy() in cgroup_util.c retries rmdir() on EBUSY forever with no
+timeout.  Because cg_create_limited() ignores EEXIST and reuses an
+existing directory, a leftover sub-cgroup inside it (or a task stuck in
+uninterruptible sleep) leaves cg_destroy() spinning indefinitely with
+SIGINT and SIGTERM blocked, forcing SIGKILL and bypassing cleanup_all(),
+hugetlb_restore_settings(), and shm_limits_restore().
+
+[ ... ]
+
+> +static void unmount_hugetlbfs(void)
+> +{
+> +	sigset_t old;
+> +
+> +	block_term_signals(&old);
+> +	if (active_mnt_mounted) {
+> +		umount(active_mnt);
+> +		active_mnt_mounted =3D false;
+> +	}
+> +	if (active_mnt[0] !=3D '\0') {
+> +		rmdir(active_mnt);
+> +		active_mnt[0] =3D '\0';
+> +	}
+> +	sigprocmask(SIG_SETMASK, &old, NULL);
+> +}
+> +
+> +static int mount_hugetlbfs(unsigned long hsize)
+> +{
+> +	char opts[64];
+> +	sigset_t old;
+> +
+> +	unmount_hugetlbfs();
+> +	snprintf(opts, sizeof(opts), "pagesize=3D%lu", hsize);
+> +
+> +	block_term_signals(&old);
+> +	snprintf(active_mnt, sizeof(active_mnt), "/tmp/hugetlb-mnt-XXXXXX");
+> +	if (!mkdtemp(active_mnt)) {
+> +		int err =3D -errno;
+> +
+> +		active_mnt[0] =3D '\0';
+> +		sigprocmask(SIG_SETMASK, &old, NULL);
+> +		return err;
+> +	}
+> +	if (mount("none", active_mnt, "hugetlbfs", 0, opts)) {
+
+[Severity: Low]
+Are these temporary mounts exposed to unprivileged users once mounted
+directly under /tmp?
+
+Mounting replaces mkdtemp()'s 0700 directory with the mounted root:
+hugetlbfs defaults to 0755 when mode=3D is omitted, and cgroupfs/kernfs in
+cg_setup() creates a 0555 root.  On a multi-user host, an unprivileged
+user can open or chdir into the mountpoint and pin it, causing
+unmount_hugetlbfs() to ignore EBUSY and leak the mount, and forcing
+cg_teardown() onto MNT_DETACH where the v1 hugetlb superblock stays
+pinned and blocks rebinding to cgroup v2.
+
+Creating a private 0700 parent directory via mkdtemp() and mounting
+beneath it (plus passing mode=3D0700 to hugetlbfs) would keep the mounts
+isolated.
+
+[ ... ]
+
+> +	if (cg_create_limited(ctx, 1, si->label, usage_lim, rsvd_lim,
+> +			      active_sub1, sizeof(active_sub1))) {
+> +		ksft_test_result_fail("%s (setup_cgroup failed)\n", desc);
+> +		return;
+> +	}
+
+[Severity: Low]
+Should setup and environment failures here use ksft_test_result_error()
+instead of ksft_test_result_fail()?
+
+Keeping infrastructure errors distinct from failures of the behavior under
+test is standard kselftest convention.  The same applies to worker_spawn()
+and child setup failures in run_single_case() and run_multi_case(),
+cg_create_limited() in run_multi_case(), and mount_hugetlbfs() in
+run_all_sizes().  ksft_test_result_error() keeps the TAP plan balanced
+while still exiting KSFT_FAIL via ksft_finished().
+
+[ ... ]
+
+> +static unsigned long parse_size_arg(const char *arg)
+> +{
+> +	unsigned long val;
+> +	char *end;
+> +
+> +	errno =3D 0;
+> +	val =3D strtoul(arg, &end, 10);
+> +	if (errno || end =3D=3D arg || val =3D=3D 0)
+> +		return 0;
+> +
+> +	if (*end =3D=3D '\0')
+> +		return val;
+
+[Severity: Low]
+Does parse_size_arg() accept negative values when no unit suffix is given?
+
+strtoul() accepts a leading '-', so "-s -1" wraps to ULONG_MAX instead of
+returning 0.  main() then treats it as a valid size and exits KSFT_SKIP
+instead of printing "Invalid size" and returning EXIT_FAILURE.  Rejecting
+non-digit leading characters before strtoul() (as read_num() in
+tools/lib/mm/file_utils.c does) fixes this.
+
+[ ... ]
+
+> +	/*
+> +	 * Register hugetlb_save_settings() before cleanup_all() so LIFO
+> +	 * atexit() tears down mounts and cgroups before restoring pools.
+> +	 */
+> +	hugetlb_save_settings();
+> +	atexit(cleanup_all);
+
+[Severity: Medium]
+Can relying on hugetlb_save_settings()'s signal handler to call exit()
+deadlock cleanup_all()?
+
+hugepage_restore_settings_sighandler() in tools/lib/mm/hugepage_settings.c
+is installed via signal() for SIGTERM, SIGINT, SIGHUP, and SIGQUIT and
+calls exit(EXIT_FAILURE) directly from signal context.  Because
+hugetlb_cgroup.c leaves termination signals unblocked during stdio calls
+such as ksft_test_result_*() and read_hugetlb_cgroup_info(), a signal can
+nest while stdout or a malloc lock is held:
+
+ksft_test_result_pass()
+  lock(stdout)
+  <SIGTERM>
+    hugepage_restore_settings_sighandler()
+      exit(EXIT_FAILURE)
+        cleanup_all() -> cg_teardown() -> wait_v1_cgrps_drained()
+          ksft_print_msg() -> lock(stdout)  <-- deadlocks
+
+Similarly, cleanup_all() does not mask sibling termination signals while
+blocking in waitpid() or polling for up to 2 s in wait_v1_cgrps_drained()
+and wait_v1_rebound_to_v2(), so a second signal during normal or
+signal-driven exit re-enters exit() while glibc holds its exit-handler
+lock.  Hanging until SIGKILL leaks active workers, temporary mounts,
+cgroup changes, and modified hugepage/shm settings.
+
+Installing a sigaction() handler that sets a volatile sig_atomic_t flag
+and running teardown from normal context would avoid both deadlocks.
+
+[ ... ]
+
+> +	shm_limits_prepare(POOL_PAGES * max_hsize);
+
+[Severity: Medium]
+Will this abort the entire test with KSFT_FAIL on kernels built with
+CONFIG_SYSVIPC=3Dn?
+
+shm_limits_prepare() in vm_util.c calls ksft_exit_fail_msg() if reading
+/proc/sys/kernel/shmmax fails, which happens whenever CONFIG_SYSVIPC or
+CONFIG_SYSVIPC_SYSCTL is disabled.  That fails the binary before any
+hugetlbfs or MAP_HUGETLB test runs, and even without shm_limits_prepare(),
+run_or_count_matrix() schedules METHOD_SHM unconditionally while
+run_worker_child() reports ENOSYS from shmget() as STAGE_MAP_FAIL instead
+of skipping with a reason string.
+
+Probing SysV IPC availability up front and skipping only the METHOD_SHM
+cases with a reason string would let the rest of the matrix run on
+CONFIG_SYSVIPC=3Dn kernels.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228162704.1405=
+561-1-lylin1023@gmail.com?part=3D1
 
