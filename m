@@ -1,129 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F0739606A683
-	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 15:25:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B551F606A31F
+	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 15:30:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A9ZvadDY
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=I8H714R7
 Received: by kanga.kvack.org (Postfix)
-	id 0DB516B00EF; Mon, 28 Dec 2026 10:25:36 -0500 (EST)
+	id 15AD16B05B2; Mon, 28 Dec 2026 10:30:40 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 08BAA6B05B0; Mon, 28 Dec 2026 10:25:36 -0500 (EST)
+	id 10C036B05B3; Mon, 28 Dec 2026 10:30:40 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EBBFF6B05B2; Mon, 28 Dec 2026 10:25:35 -0500 (EST)
+	id F3D056B05B4; Mon, 28 Dec 2026 10:30:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id BC3FC6B00EF
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 10:25:35 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 3C5C5A0689
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 15:25:35 +0000 (UTC)
-X-FDA: 85593766230.10.B599EF5
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 1315B1C0013
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 15:25:31 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b=A9ZvadDY;
-	dmarc=pass (policy=none) header.from=intel.com;
-	spf=pass (imf21.hostedemail.com: domain of lkp@intel.com designates 198.175.65.21 as permitted sender) smtp.mailfrom=lkp@intel.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id CC4E86B05B2
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 10:30:39 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 4C9B6120695
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 15:30:39 +0000 (UTC)
+X-FDA: 85593778998.06.335B459
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	by imf19.hostedemail.com (Postfix) with ESMTP id B51691A0022
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 15:30:36 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=I8H714R7;
+	dmarc=pass (policy=none) header.from=samsung.com;
+	spf=pass (imf19.hostedemail.com: domain of m.wilczynski@samsung.com designates 210.118.77.12 as permitted sender) smtp.mailfrom=m.wilczynski@samsung.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798471533;
-	b=xOx9Zut/Q+iWExjcchQhkvoIlgslkxzVyIZTrWEYO4DdjYIHTJ4S42rYEBpvBFwRCbLKxh
-	NjD9We15/s6dQxJ3FvaSisoOk2yiHx2CtVOJdV7eMnSTITGMxkYEXIoX2Po9TPTlZp/Otv
-	/3Ylq9V8j65L5PtCezXs/ctgtq/Y0dE=
+	t=1798471837;
+	b=nhZsMC5e98jPHh91KrRK2APacndm/C9Tif2kpgBy69Q7uNQ+10MnP9LD4I0/LbQccDTm9N
+	QdQSupBRrJ4MR4FmU6CvXLan36UPLcUmk1yjjKEr9rYYNOotQyfLMz+R9+wiIuHPFn5Y6G
+	85SK4XMWU0zQSgtGq0/otGXTyJ13l5E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798471533;
+	s=arc-20220608; t=1798471837;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=cx3DAKyUTxST5iOeIXsUk7es7yDzx8Yo4bNJwDZIqe8=;
-	b=ZhAjuS95VegnR6Y6dqahbd3rTu0hwTex43NlYQt+uOwdPBGT89rKIL4ntNo5uO7lN/cZvz
-	696Udo4YP7SurjZDMzFF3HctAMQ18O2AnKK6vskRITBJabjEeI3ihfNsinqsKm8G8u2nQe
-	4pG9CnpcU2+ZZp7n5AXWXIwSogfdoD0=
+	bh=pIiVDxZ0Ky9sTiFvTNJOqvNiNsgTuOfTMy0lRKkizwM=;
+	b=DMkomvE3qmhRb+3rbbmj3sRtQQZZgjLnsm2Tzas802fRE3z1qj0e4+rk1UtSPDmg1l+x1F
+	48xb08vW5Nu1WydL3Ju0Royp4IJzTcHT4jy8tsoydDbTq9BSeZFvBsmHgzywium77kdhZy
+	BHRNGGnjJYvRLXBzuGgaqi2hs8Sac0Y=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b=A9ZvadDY;
-	dmarc=pass (policy=none) header.from=intel.com;
-	spf=pass (imf21.hostedemail.com: domain of lkp@intel.com designates 198.175.65.21 as permitted sender) smtp.mailfrom=lkp@intel.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798471532; x=1830007532;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=cx3DAKyUTxST5iOeIXsUk7es7yDzx8Yo4bNJwDZIqe8=;
-  b=A9ZvadDY3Td8ALbl1rVRXqhV6eg/ab9ymEapjipNqkar82KvC1aKOISk
-   1EEfSYkHWby3VUP/a84g8gRUzNLA+UyF93mBI+6PM8tD6d+kQmq/7nvgY
-   2fgjxTPevR25HeKOyHsUwXGeRPkVfrgV6u3UaW5OYzC2gGue9tNACFxYK
-   5bNNITp9dSBmCfwd3fJ0hFWmXiGOHL9A3N5upDe2MiYqfbvKaLlIoWWLl
-   +q7Lph8Ii2OR41XS4PnrJ0s1SzhkbzcVQ3OvUQX5zM7ZLjiMzC3X6dPu+
-   f9RlbekN19FzkrK638z7arZNBm7Wl9HWDThxX8v45G0dYxJbIh/J1AqxZ
-   w==;
-X-CSE-ConnectionGUID: I08BWBgoS/mlJzzbPfNRUA==
-X-CSE-MsgGUID: 7ayVjXwSTCKeJUlRyrh6+g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7546608"
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="7546608"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 07:25:31 -0800
-X-CSE-ConnectionGUID: uRpkOcHqT1yovAbVOquLfg==
-X-CSE-MsgGUID: AYHUdhCQR02HoJBoUcoVuA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="22206351"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 28 Dec 2026 07:25:25 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xiCbC-000000003l5-2yFD;
-	Mon, 28 Dec 2026 15:25:22 +0000
-Date: Mon, 28 Dec 2026 16:25:04 +0100
-From: kernel test robot <lkp@intel.com>
-To: Hongyu Xie <xiehongyu1@kylinos.cn>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>, Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>, Juergen Gross <jgross@suse.com>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev,
-	virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH 6/7] watchdog: add cross-CPU idle diagnostics and
- nohz_full heartbeat monitor
-Message-ID: <20261228162355.WOG1AQKF-lkp@intel.com>
-References: <20261228055646.13626-7-xiehongyu1@kylinos.cn>
+	imf19.hostedemail.com;
+	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=I8H714R7;
+	dmarc=pass (policy=none) header.from=samsung.com;
+	spf=pass (imf19.hostedemail.com: domain of m.wilczynski@samsung.com designates 210.118.77.12 as permitted sender) smtp.mailfrom=m.wilczynski@samsung.com
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261228153034euoutp020017fea392b04f297d89405bc6e6de79~1dJrNB4G61428814288euoutp02w;
+	Mon, 28 Dec 2026 15:30:34 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261228153034euoutp020017fea392b04f297d89405bc6e6de79~1dJrNB4G61428814288euoutp02w
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1798471834;
+	bh=pIiVDxZ0Ky9sTiFvTNJOqvNiNsgTuOfTMy0lRKkizwM=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=I8H714R76Rd0NjLkjQ4nyrXZKiNy/ihDkEgQM/7lEijWA4+fKzMeb3DPYQev3W2vH
+	 Ba0JL/cv4MsRmYwppJRdRS5KTtRvx3UHd2slB6NBNtglLWGUlkQwsJBkMG9rRDooqV
+	 4U4XVsEIvn4jnvPL2/CB+xeEDYhozFVVfzTN6JFo=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261228153033eucas1p1fb359db808c51480ad3a5ed07c8bc113~1dJqdFXBA2124921249eucas1p1Y;
+	Mon, 28 Dec 2026 15:30:33 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261228153031eusmtip17721d89d6f7ffe33bef8b6e5adacc00c~1dJogy9bl2546225462eusmtip1x;
+	Mon, 28 Dec 2026 15:30:31 +0000 (GMT)
+Message-ID: <6cb8cee1-ab47-4b11-ab32-40cbfaa8756b@samsung.com>
+Date: Mon, 28 Dec 2026 16:30:31 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228055646.13626-7-xiehongyu1@kylinos.cn>
-X-Rspamd-Server: rspam02
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 00/18] lib/lz4: stop forking upstream LZ4, vendor it
+ instead
+To: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
+	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
+	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
+	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
+	<James.Bottomley@HansenPartnership.com>, Helge Deller <deller@gmx.de>, Heiko
+	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
+	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
+	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
+	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Sergey
+	Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, Andrew
+	Morton <akpm@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
+	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
+	<xiang@kernel.org>, Juhyung Park <qkrwngud825@gmail.com>, Chao Yu
+	<chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>, Eric Biggers
+	<ebiggers@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, David
+	Laight <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>,
+	Jaehoon Chung <jh80.chung@samsung.com>, Marek Szyprowski
+	<m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
+	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
+	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
+	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
+Content-Transfer-Encoding: 7bit
+X-CMS-MailID: 20261228153033eucas1p1fb359db808c51480ad3a5ed07c8bc113
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3
+X-EPHeader: CA
+X-CMS-RootMailID: 20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3
+References: <CGME20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3@eucas1p1.samsung.com>
+	<20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: B51691A0022
+X-Stat-Signature: sn57y8g771c9z9pmg3ifrtp16cuccic3
+X-Spam-Status: No, score=-13.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 99ouo6zfncdxgx5juyyd84km9fzkgxg5
-X-Rspamd-Queue-Id: 1315B1C0013
-X-HE-Tag: 1798471531-707362
-X-HE-Meta: U2FsdGVkX19G/jOqJznIkdDNZeazuyW67AyuRpvOcmOgWnvAyb06ehoRsyoGnDzjxCwMQvwdWX5nqw7hlS1ybFIGyQyGcJSwHJRQuKWzuEGZL7VQ58EcuTRA3xyv2bkUGxmG6GZkAR9dMTB2ctJw+2eamJAkh/wmqdDnUWSONPxKyvnqeJnyqI9mEzIWZXkPkoIXKGDYfB84BvFb8NUtIEYZhyUMh9xsiqSs146dD5c5HFz3vSg9q3f9OdwQXuOqg20B5V+Ozzx/iXXVaGRjdXXGvWQrLSLg51A2sfCVmPC33WJcyG/LgVkrwh83E0dnyZ+XO1N+TAusCgxaV/u4LznlY1BCk2M10nKj5R/fMkZZBqeVAXjO34F3b9zcB3ykz+yExsaOSjctPBZUUkEOIJqVnb3LPPvgz4yfvGKeXU7Hux2yfb5kAxmXA7T06iK40g/+vEXy8RUHGszG2GirdxA9OP1FCCCkUlcRFYUwmpzfd7bO9fVfS4u7c+BMginxmAG2ZsUrGSA5eB3oVl4igDswc8XN2v+k+wrTB/LyEnzTPZ8mGckdod3ZxvlyKHknW9N2+3kDrNtXNmGEPiRixLfn67/olbu+NAnYMeRygESMUKp+6NvApgTZI3d4lDbMPtLvRbuYCBhybOfpCa/KtfGwg8yOFkhg6xtOFVK5nPpbX4NcphYZmUWkl+xJc3LTrbsn0T4vJJk6Crokne4abe2sjJFZ3C86upP9WZhkVc5E7oYvlXrcBBZQ7X0MCgUdwfsgtkxzikXmNnHbRP7An6YWz3TRfzgJdlT7/V1uG3oqpyjBG99cn4NjLmSTcC6hxChECPtxVDgadN2KxSr8Fdl5DyZFqqFUw1pMm5Sak5tU3etkf+nFwYzNqHvoVpYNjWQ6bI/owoOlhZQ1woN5ShLSWiYJR1uFKElpV+5fMTLlSxYBKSL+VWJOFua6ynS5GfNY2oxaduo1U0GHZ4x
- KZdbkt0X
- fkTKsC9vp6ftub5np1TwDBOYeLWuwSzmKrCBrZMAM2dFdGixVyTP0OEL4CKkWAy+6Mp6lBrPAmu7ZE7oQQxA4DTiFbq4LGaDuDZLMbyk2wg0G+34rItfB2SaBaNJ2TqqEv+Dx9siao3fe685TWkyqJQsc/MwMbVPONZQDoYKiCML9tU/nPd+UkqK9Y7kSYewTKwsQKivMGqmL14lKwdLBVGrDEJ3LRKTqPCOLpkIqGP975ZORJbBBw+alIbpOYwooR7RGvT2tZer32hMZOXrA7eIRRA/WacIjYm5csOdhmPhKo+LQ9u8ZXKaMqvFUAI5z09g+ldvP9XxZtWrt+d3fgKGOp3kV/5BLOxKPPOIFCdIX74LpJlBc9CNQYKpHXxmbmuz9B2tg8Gu/vJj9Z4jGHbHUnDBqhORF0B8dPbP2rTjUBpEVK7i2o84ds9YSW0B8jV+Us4ZA1gL7Atu4VLmuQVdu1uMpRJ+RB9iMx87lVRuOaxsV3PiMaZCQPK7ehuryVMJi++GzMX0tcxtlqInFcqoEUuurnxdRZK3uwJa0+xvHTDldGH+jFe3GSak+SRApkmA3KRl0q2kf8FKvkaeAHfA21omtZ2jWN5F0T4USxwT8DzY=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798471836-628393
+X-HE-Meta: U2FsdGVkX1+iy4p4oYMBqmKVP6jJint3L6PAofV977gFGRGSvRir6rKZPZZkKFn3JLQwQ7omZRryeJjfiL33waJwIc9OxYSp8WwJ/4bLFnxzO1G9wKZdviLox2f/CDPCXL4vhOGNxhndNyepOPIKMDlVqYYa6wAmLq43g2IKTC07wwNN+sZ9TfzfqQ8iWeXbSC06a3yTT0M56xN0P7nVZIHqhJXSwOKBYFYCCh1GJ5I2xxvANAudnBQUs8oUoUPRGeMkDOl20/PS7oPgz8bVM+ZHbZjkZ+2JGw8POj0Lo+6jCBBWzhhs7jlguKjuZ5z4nkfHXJOlNzciBM+3DIr/4hKihZGRm2HXpBXK4/oFz2uq4pWb8qXfRzd4MarPPpyxdELmhDQZaBCd5bHKOuTn7e5ZUKdxzz/cvVN4hsWutTHre5c/ZpZ59H4fxI5Z/GgvTXzHQpY/0I1QNvY2KphdmHdoj45UGlAIdJqOfrFbVNKGRD60ee+yMpYqysjEkJ3oP0DGQCWL8fse1NJBBQ4yNu9yuiBEAdtQcthxlPG81XeOdKXHHLNIzVK497rAfjFcknI2RlR12iVPcDZncPpMwkA5oDy740P7tCsXrXZ3PW4A/rBDInetOKsA+4PSL0BsZ83DaVlpEb69g0/ppnL21xU77PQ4Q8Ehj/hTEltk+B2QI9u8ZZymsYAJ/4vFH50m9oXIGAVACuPV604oKmS2B5VYAtC7BICxjMqViCe12N4c86hfuhWkzL3rmI96HubVrXri0kcDwv/gfNZc+FsY8xYaNmbZJPpuJBSZjZUWX3VMZa1XHGrzB6rc/LK2RKV1Gaw4xc5pwHEkr/4q5il6pSLRCp3OluMAxHkwkUq+CXw/8OBAepkrYh0Iu4/DdVcE2vnuBS7emnCcSyq14yJEHxLuXKjgbN+Hg8C9xmCjx3A6KXeoALAyxr7hYKcOzZtyGRpGH0rgQX6lThvypVa
+ V9lFOC0X
+ tvgthsHXJTqi3cH957PMmLdtdELP6jFhE33+EebIXhp4wv1mKIbek3hk+dyHxxFVbk8T9XouXVf5/CeEwy5WnsTNeginTNiE4f6VAYOREZlKrEXwUvNVTLDs+zSZyLrIwNY9xTuIklIGTASOzg+Z88Ex6NfbIVsTVF4iK39FqZe3GgNjpGxbnAsTKiyObw/qaOJ01rTrytd3Q5MlPJaYFfF2jGxp4s35ObAobI6PIcjfUF4uXIIJrJDkwA3FQPaUk+TkrYPlcUGea1OHX8rEdBTnfcUCyhh/v7PtEbH/noVrhp22xpsh+o0g1o/DnnmxiUP8rOZ9xcxBriLYZ9umn4riOp119LZdvHLopUzJ5G1WqNzo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,61 +133,101 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Hongyu,
-
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on linus/master]
-[also build test WARNING on next-20261221]
-[cannot apply to groeck-staging/hwmon groeck-staging/hwmon-next groeck-staging/watchdog groeck-staging/watchdog-next arm64/for-next/core v7.4]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Hongyu-Xie/watchdog-add-touch-budget-limit-to-detect-touch_nmi_watchdog-livelocks/20261228-135640
-base:   linus/master
-patch link:    https://lore.kernel.org/r/20261228055646.13626-7-xiehongyu1%40kylinos.cn
-patch subject: [PATCH 6/7] watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat monitor
-config: i386-randconfig-2002-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228162355.WOG1AQKF-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261228/20261228162355.WOG1AQKF-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261228162355.WOG1AQKF-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
->> kernel/watchdog.c:509:22: warning: 'watchdog_nohz_heartbeat_read_beats' defined but not used [-Wunused-function]
-     509 | VISIBLE_IF_KUNIT u64 watchdog_nohz_heartbeat_read_beats(unsigned int cpu)
-         |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
->> kernel/watchdog.c:501:23: warning: 'watchdog_nohz_heartbeat_is_registered' defined but not used [-Wunused-function]
-     501 | VISIBLE_IF_KUNIT bool watchdog_nohz_heartbeat_is_registered(unsigned int cpu)
-         |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-vim +/watchdog_nohz_heartbeat_read_beats +509 kernel/watchdog.c
+On 12/10/26 22:04, Michal Wilczynski wrote:
+> The in-kernel LZ4 is a fork. The decompressor was last synced with
+> upstream v1.8.3 in 2018 and the compressor with v1.7.3 in 2017, both by
+> hand. Upstream has made over 600 commits against lib/ since, and the gap
+> is maintained one cherry-pick at a time.
+> 
+> That has left real bugs in place: for example, the forked
+> LZ4_decompress_fast() has no bounds checks on its input, so corrupted
+> input reads past its end and before the output buffer.
+> 
+> This series vendors the upstream sources unmodified and adapts them at
+> build time, so a re-sync becomes a directory copy:
+> 
+>   upstream/lz4.c, upstream/lz4.h    verbatim upstream sources
+>   upstream/lz4hc.c, upstream/lz4hc.h
+>   lz4_deps.h                        the build environment
+>   lz4_kernel_api.h                  hands the LZ4 names back
+>   freestanding/                     ISO C headers -nostdinc drops
+>   lz4_compress.c                    the kernel's entry points
+>   lz4_decompress.c
+>   lz4hc_compress.c
+> 
+> 
+> ---
+> Michal Wilczynski (17):
+>       lib/decompress_unlz4: use LZ4_decompress_safe() before boot
+>       lib/lz4: remove LZ4_decompress_fast() and its variants
+>       lib/lz4: add lz4hc_mem_compress()
+>       zram: lz4/lz4hc: size the streams by the library's constants
+>       f2fs: size the lz4hc context by the compression level
+>       lib/lz4: import upstream LZ4 sources verbatim
+>       lib/lz4: take upstream's larger in-place decompression margin
+>       lib/lz4: take upstream's rename of the local variable current
+>       lib/lz4: take upstream's lz4hc pattern analysis rework
+>       lib/lz4: take upstream's lz4hc hash chain search without a dictionary
+>       lib/lz4: add the build environment for the vendored sources
+>       arch: boot: put the LZ4 freestanding headers on the decompressor path
+>       lib/lz4: switch the compressor to the vendored sources
+>       lib/lz4: switch the HC compressor to the vendored sources
+>       lib/lz4: switch the decompressor to the vendored sources
+>       lib/lz4: replace lz4_kernel_api.h's prototypes with <linux/lz4.h>
+>       MAINTAINERS: add an entry for the LZ4 compression library
+> 
+> S. Biplab Raut (1):
+>       lib/lz4: add KUnit tests for compression and decompression
+> 
+>  Documentation/filesystems/f2fs.rst   |    2 +
+>  MAINTAINERS                          |   10 +
+>  arch/alpha/boot/compressed/Makefile  |    3 +
+>  arch/arm/boot/compressed/Makefile    |    3 +
+>  arch/mips/boot/compressed/Makefile   |    4 +
+>  arch/parisc/boot/compressed/Makefile |    3 +
+>  arch/s390/boot/Makefile              |    3 +
+>  arch/x86/boot/compressed/Makefile    |    3 +
+>  drivers/block/zram/backend_lz4.c     |    6 +-
+>  drivers/block/zram/backend_lz4hc.c   |   13 +-
+>  fs/f2fs/compress.c                   |    2 +-
+>  include/linux/lz4.h                  |  261 +--
+>  lib/Kconfig                          |   15 +
+>  lib/decompress_unlz4.c               |   22 +-
+>  lib/lz4/.kunitconfig                 |    5 +
+>  lib/lz4/Makefile                     |   17 +-
+>  lib/lz4/freestanding/limits.h        |   14 +
+>  lib/lz4/freestanding/stddef.h        |   15 +
+>  lib/lz4/freestanding/stdint.h        |   14 +
+>  lib/lz4/freestanding/string.h        |   14 +
+>  lib/lz4/lz4_compress.c               |  946 +----------
+>  lib/lz4/lz4_decompress.c             |  724 +--------
+>  lib/lz4/lz4_deps.h                   |  119 ++
+>  lib/lz4/lz4_kernel_api.h             |   34 +
+>  lib/lz4/lz4defs.h                    |  247 ---
+>  lib/lz4/lz4hc_compress.c             |  799 +--------
+>  lib/lz4/tests/Makefile               |    2 +
+>  lib/lz4/tests/lz4_kunit.c            |  912 +++++++++++
+>  lib/lz4/upstream/lz4.c               | 2955 ++++++++++++++++++++++++++++++++++
+>  lib/lz4/upstream/lz4.h               |  873 ++++++++++
+>  lib/lz4/upstream/lz4hc.c             | 2348 +++++++++++++++++++++++++++
+>  lib/lz4/upstream/lz4hc.h             |  402 +++++
+>  32 files changed, 8038 insertions(+), 2752 deletions(-)
+> ---
+> base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+> change-id: 20260904-lz4-vendor-upstream-4bc2202d0ffc
+> 
+> Best regards,
 
-   500	
- > 501	VISIBLE_IF_KUNIT bool watchdog_nohz_heartbeat_is_registered(unsigned int cpu)
-   502	{
-   503		if (cpu >= nr_cpu_ids)
-   504			return false;
-   505		return READ_ONCE(per_cpu_ptr(&watchdog_nohz_hb_mons, cpu)->registered);
-   506	}
-   507	EXPORT_SYMBOL_IF_KUNIT(watchdog_nohz_heartbeat_is_registered);
-   508	
- > 509	VISIBLE_IF_KUNIT u64 watchdog_nohz_heartbeat_read_beats(unsigned int cpu)
-   510	{
-   511		if (cpu >= nr_cpu_ids)
-   512			return 0;
-   513		return atomic64_read(&per_cpu_ptr(&watchdog_nohz_hb_cnts, cpu)->beats);
-   514	}
-   515	EXPORT_SYMBOL_IF_KUNIT(watchdog_nohz_heartbeat_read_beats);
-   516	
+Hi,
 
+Upstream LZ4 has released v1.12.0, which contains the four upstream
+commits patches 7-10 carry. When I'm back on 7 January I'll send v5,
+rebased on v7.5-rc1 and importing v1.12.0 directly, so those four
+patches go away.
+
+Best regards,
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Michal Wilczynski <m.wilczynski@samsung.com>
 
