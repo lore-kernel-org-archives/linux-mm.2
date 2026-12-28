@@ -1,102 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AB08F606A31F
-	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 18:20:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AC565606A31F
+	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 18:40:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BaHTmI/E
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sMFHVMyf
 Received: by kanga.kvack.org (Postfix)
-	id 5BD786B00EF; Mon, 28 Dec 2026 13:20:08 -0500 (EST)
+	id C05146B00EF; Mon, 28 Dec 2026 13:40:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 547BC6B05B0; Mon, 28 Dec 2026 13:20:08 -0500 (EST)
+	id BDC5B6B05B0; Mon, 28 Dec 2026 13:40:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 40F756B05B2; Mon, 28 Dec 2026 13:20:08 -0500 (EST)
+	id B1AD06B05B2; Mon, 28 Dec 2026 13:40:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id C83816B00EF
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 13:20:07 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 3C58A160696
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 18:20:05 +0000 (UTC)
-X-FDA: 85594205970.26.5F75B53
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 3A08080012
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 18:20:03 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="BaHTmI/E";
-	spf=pass (imf02.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 968396B00EF
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 13:40:25 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 7E6BFA06D6
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 18:40:23 +0000 (UTC)
+X-FDA: 85594257126.10.A2B1DD1
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf25.hostedemail.com (Postfix) with ESMTP id AB5B2A0008
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 18:40:21 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=sMFHVMyf;
+	spf=pass (imf25.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798482003;
-	b=AE6U2DNU2gLVDr9pxxHeOS7KcH47ZiS8ekvVzz+YoyL7HZdTATj1U1VX6B1KBQMmObsLCz
-	b0hGdFdB3K5vAnIUBr2Wt1enKSEgmjPCgneoMU9Sb995c3HrgMB0RkZrKoZaxGpv3PzcZ/
-	iQyxQV6O+zOrxs0+xjj6kglbvjgebIw=
+	t=1798483222;
+	b=C4CWZAq853z3eeEJca0i2HQzsWiE4+XQzRKS1t46eYj3lSLK9dRWI8hcN1joogCBrXGrzH
+	eiy+AyTpGTdnICStM3uVCVyjdyADxmGIr4E5qCuvVhgIttLtXCFL22SRJ3zMIU/cFfKSEJ
+	effMMtPkQcgNJfLDij1s/l6h6U6G/1w=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798482003;
+	s=arc-20220608; t=1798483222;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Ay5pQs2gFmGVwLV86lph7PB0Q/SBS3G0ieqvuf2J6+c=;
-	b=6SBMhmTNL1v9B9fOF4IgXcqIr27JwPXcNHP8vgYAHTXL8mvreUd6Q8HitF3QaOMTt8JLvQ
-	VQexeSQgsrRVAAwODzNyhBnCQel37nQzqQ30LrtcspW3tbF2rKUa5O+u+TASYIm89RTicT
-	GIQbc0Npk6F48Pn3cJrWhA8lSmnSoT0=
+	bh=5oRepCJKn6A/OVmW4FGEBbF0HSOKrUhfwynkLSdAUeo=;
+	b=mcNex6Aud7RVN31ffPUQmZ8OoVgSoq3egFmymZ9DZU12akIHHkVgxmVXWomyk6xYMwcUf2
+	L/FfeY6dqfxMHgpZMhJ7v4gapWlxnrcv70H2nmHt96XSI1CM2xmFVVpkZ9o5rMlD+7REYr
+	W1Cm+qdYfT0Dm5SGuC6E6d+wE2DGkzM=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="BaHTmI/E";
-	spf=pass (imf02.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf25.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=sMFHVMyf;
+	spf=pass (imf25.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2275840B38
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 18:20:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05F621F000DA
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 18:20:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798482002;
-	bh=Ay5pQs2gFmGVwLV86lph7PB0Q/SBS3G0ieqvuf2J6+c=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=BaHTmI/ElMLGnCkd4S4kRaApG/0lxW0nVaG1x+ChYE95fG3ezfAJYaODTvKhrp7np
-	 jeAbcDRM6H+ukAaJHGN620x3839tombpH2J2GznBBSVbQRAq7BzlL7jL1KQ1+8l/+g
-	 9Go55hpvMUtNmmH1r6e4iiILYKJTrQgbiWdMuepEO1ULLBacfq1FUuuBryklLO1C3C
-	 qZNBd55fAIgAiCzxQpchuzgsYNouBA+qsx+ax60/eCRElnL14n84sKqZxfLmJ7YIkN
-	 FiQvSydmJjHmfxVtd5kHyvwd6qcYI/28GIS4ix356AFsjxAensOlsaxWtPWzqTrAgT
-	 VbGla8iu2zOyw==
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c55ca0025c1so865017666b.0
-        for <linux-mm@kvack.org>; Mon, 28 Dec 2026 10:20:01 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEHK2yJBbsyCgk1D96DkV9mqeOj18aKpQSUm/p+7VSahPRH0EbCBRSMcw2pD/t7/i3VP5Ns8Urzsw==@kvack.org
-X-Gm-Message-State: AB4q+uF+zWnhbpEXflKS6E0vkNOaqB+rzmoDDikc7g+fNiQOyBncnEYj
-	uzXEZH63PELtOre12Ecoe8FIunimvo1CyL6PjNuY97x5uYfk1bEVUbBtqV5/LUMLIjcZsxYs9us
-	3CpyQrmUtH0p0TiNNJtZqcaLqhHIIqDc=
-X-Received: by 2002:a17:906:c142:b0:c55:854a:55a7 with SMTP id
- a640c23a62f3a-c59ea7d3ba5mr1310924266b.10.1798482000940; Mon, 28 Dec 2026
- 10:20:00 -0800 (PST)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9EB8960FA1;
+	Mon, 28 Dec 2026 18:40:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAC451F000DA;
+	Mon, 28 Dec 2026 18:40:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1798483220;
+	bh=5oRepCJKn6A/OVmW4FGEBbF0HSOKrUhfwynkLSdAUeo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=sMFHVMyfZoyz0xDiVblVkEe3biXCbxagqhPE1+DY/jjnc5Wjack0TJX+Wg2MIntwC
+	 yTzWzeHuowCqOSdJOmS3nbZZv8Qg9VxVmkfeRKbZe7v0Qux5EFQRwQl2lAjUVGgMWD
+	 mzZI/bLX+9LUsaiyybTCLnrU9rKj1FE+7lGJDvC8=
+Date: Mon, 28 Dec 2026 10:40:19 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Michal Hocko <mhocko@suse.com>
+Cc: Hui Zhu <hui.zhu@linux.dev>, Kairui Song <kasong@tencent.com>, Barry
+ Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He
+ <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Chris Down <chris@chrisdown.name>,
+ "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>, Steven Barrett
+ <steven@liquorix.net>, Oleksandr Natalenko <oleksandr@natalenko.name>,
+ Brian Geffon <bgeffon@google.com>, linux-mm@kvack.org, Hui Zhu
+ <zhuhui@kylinos.cn>
+Subject: Re: [PATCH] mm: vmscan: fix overflow in proportional reclaim
+ protection
+Message-Id: <20261228104019.38383603ba640a05414604bc@linux-foundation.org>
+In-Reply-To: <azI5_NXmgDI7EYzj@tiehlicka>
+References: <20261224070423.55586-1-hui.zhu@linux.dev>
+	<20261224164507.efcfb46663e46483626988e5@linux-foundation.org>
+	<azI5_NXmgDI7EYzj@tiehlicka>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261226021001.3034727-1-caixinchen1@huawei.com>
-In-Reply-To: <20261226021001.3034727-1-caixinchen1@huawei.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Mon, 28 Dec 2026 10:19:48 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zPn+0FQHPi=judQ-gLWhfn3=mr8VLb+gr5VVn3P0FDdnw@mail.gmail.com>
-X-Gm-Features: Aa3M54p8JvXEilOGJEtYM94hxWB9bVre81TDy-Gt8j4WMZ8lyEQ-d8QVng1vFgg
-Message-ID: <CAO9r8zPn+0FQHPi=judQ-gLWhfn3=mr8VLb+gr5VVn3P0FDdnw@mail.gmail.com>
-Subject: Re: [PATCH v1 -next] mm: zswap: stop shrinking other nodes on LRU_STOP
-To: Cai Xinchen <caixinchen1@huawei.com>
-Cc: hannes@cmpxchg.org, nphamcs@gmail.com, akpm@linux-foundation.org, 
-	linux-mm@kvack.org, lujialin4@huawei.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: ftspythkyhjsf75mw85hhky9b8iindyo
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: ukqfujs6itr9jkup47bsahtt7aze1zag
 X-Rspam-User:
-X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 3A08080012
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1798482003-766925
-X-HE-Meta: U2FsdGVkX19l8P8UcbF3I3WEa5julXx/Bghca9ONVjNY45bPbfq4MNAr4jQrqRMx4jAzeEOyxQWIwM0TZ9QrfkD2EvRdmcTzuiThHxzCifG6AnWajwNvHT3AnZjh07IPj53/nUE8Iz/YvvEbmhs5AZRjdh/2X/iEDZodg8M95BsYnrpAVcwbNmApz06euI2awvcLyPnt4IvbscNzkQnIkn9LadWE4YDqozKE6AeVR8y1H+RvbqdKY+5SYGH5PHa2iYp7WZr7dUKgH7/M76TjqFxeRKetcLy4j5XsicPw90raslgoCO5i3581FwIuVnA5k3i4QxcNhQjK5GXNRpHcACLBK4Sr3WULQ0vm3E/9YEB8ZheNt+Pn7IzLNaHjh401mi2/+mnL/WLkUsYB9JVaJLb/Dpg7ugKi7myToQ2yVKxF3GHSd1/epUisygX14CFD1n2Ce1NlARjjUaXvl8GFZmcpUMTR1f40amaHJ1GGDCbuWV42ouTTVDY4laf15TDER4I36goEfwM2sK4MiBVj5ZT6F4yock4RmqyHd8yhL1eSG+Qx+T/HQ4aJFBYPG5kzPMtJuBY23xcz/H7U390xud/C5CLT22GwLX4O8eKPEhJCuNqc7TWiskOgjPDmx6daChrU4sqMDQcN0o1a/gB/PUujCReZeEk4bAV3HQZg804x8Xwczw331IVYsvWYDCxk+GhLXVsIYbqQMMrrcqMcL0d5Vjg5cV0qoqHCllr46oPH68Zc35jLgVFOF1wFNdQSMS2T36bwqLm791h5o87VxxOS70AV/Cw0+hthOXbob881KXyi8UYrE79VMLKraISS2Tu+iD7GvPfQfP4v1OHVTI0F6estHXPd2+9yhV0TWoHJXTw3O83FfRjO7s01pcnI249lA6v2MgGbtqB2QidMTy33FqrOoULfQ0BQLMkfA4udakTGaHWn5su57egozk7yQjYTdARLf/QUa38k7D9
- OGpTZHtL
- qTTGmZ0Sc/zoJhszJtXJTpHHDbYilt4Au5+Rmr2MTG2LRukXCaGTFxcECTsAC75Zh017lRkHuPrtnAblxgn3EpSe6wTiw/C6sZd7EnjZgifx9C8/s6J/5FHGFGiKGuyhWei7zSJggDV6PHePCftMGAF2dvKakDJOVJgd5q8k7nr7qK+e/rYd7YYA7797YuQHAxjn2iNw20K4y39xf4sTTsZaHb7yC63oH8uZwQCgqQ8oiC07wlmxI3vK/GQf9MqAP0E2t1fNRKdwWpBerhJxVtW9kgx4gcMLxzhVW7ajA62jCHpOWsl3NTPMwJIXAGegXUcxgNu2jhD09owGkc0RdfwF34DZayRU+zJd8ynBVp25wYexB3eQ+bI2L27YsGVn0sPCICaSdx14MQmTzvPcReETEHpDHkWlcpwETfU6J86RyYlkJxC3ICcHl8QeQBszDE1dgsXxS9ydIoaGKDn0ud8BcK+YspyHoY5VZO8XYH7dVlLjGTjUErexX0dBZJP+LZNS2Vu8fbPt5lZMHm2NeCjuEpVWmAgeYdqbIRdtNSVFtrT0Urks8Jl5FUHabfV6Ij6lQje80mJYnnYc=
+X-Rspamd-Queue-Id: AB5B2A0008
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-6.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798483221-286013
+X-HE-Meta: U2FsdGVkX19JNyQCVt6m4wyLuY6ahFtsMu9NnNd+D1s2EgZAPaz647ZVSRgfBDftAcJG3dnY7gIospGbXbjBHumt4RjCtr8vU1RGhLvYrCHHJ1R4Wdk/QXbNBekKeaBvMTywrvmfZmwsF4/t63/MYoLlRCKxpeRWrmkZPCRJlEOGA6M2EKii1PJavyGzQKGwGCpDDRHT6dp4CWvgvWkH54VuuE/ZbN2//6+Ct+vxZD+vx0/aP38qm+F8yPfD2Y6GV4/kTXgyNeyEK17RnEyQFFwlQqiY77HL77PfMZTqGqt9VUFiF1drpwgA7ax5wNwSY2n3MGc38tsIG8pco3LHV96G2QkZfrfjCy2wuYerKwXp5tBnGo6hOe6JAR4if9DjrR9SclaNj7lntQ3hnjTjQRS7U3sJJ5Lm25cM5LUVjftli4tWiso5tsEAQd/32IjZ6u3Fkk9AfEWqOPPhzGWLHqBd6bwL+AsvyOweeJ7ofFPaYLYZL0bT8YEZPszG6KBZqIU5HwVURkP4Jg9fkjvhdgNry7svGncHmM/yRYnmtjZs8ntE4zR8EV7fjEJf5yThuppWGmZP1zgGWE+ELnOqMzj6q5vSYagb+o5MWp+0NRxSzG3/j/dldGPwKIG/M0TYGxN+qSj/kKjN4Sfkwo4ULnOl8WGOjWKXhMTLzWRcEEyGv3+fR7VS2BBkP9rRjf3hWV3vDn8f4apXWODjzqKWfYB5IuFL9i4x7uz3UJNtvxTC9mxnBPrXk4Qp8/h2xMSBr++e9xaaX1+3aygAOYN2+HDT3yhkcsagTHH2mbU03hVJcNjG6/CcKULMgyqtlhDH4EJRkZEtMAePQiK4vGfFLKkH1VJ/AEeiuArq9aEi1NvhoMeI/iMqLrOHuH3ylK98Ug1HqlbXXdwX7vgYXB8r6YhZfEJDsVJBboguUk6crmPznnqTyd+1MXklEkVOiJBMntf2wiknMZAzjU2DFrI
+ Za7IViD6
+ lnlNaVEEtzhn9ZbdRv9es3K95WjKus1DvzFh37pYtop6eG6k5oOqGQ4pnrDgg+OYemVuKQLITmtgfKiBsXIu+7ieihUpIa68GIC3zjchokKBObR0gq9hsZjEILyi4DL/HQiH9ztiN9lWeDYdbIFf1/PeTlWcYH7OqWrkNOob7oxXyodETcrBTAvTy3f93+n3cfYOEGz+zVCJedC+OJCrkMvXIkFvCUzvHyINtxbS85KSfT8dfktEWPlGSsx5V2Dtp6wtsEqxZsTJte0o5HYFjd8EV8PfpNBIpDi9FL6a79gmQJavax766V0lGEyapqiwS4KVlVOR2zj/ThwHOLa3bqFVqdHS3YQSl7dgMhEDpFPzz/5a2TBJ7ePmAmHvFGEVjtDvngCC0P/Oc3aLROx0CATCXllfevDBlRbzkR86NZgJpyPhM7QO7BAd40iCIiIfqR4V3AN5VOgrBSHH/a9khTjhkS56y+FErT4Q4j7PcXb0obYg=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,132 +104,53 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 25, 2026 at 5:40=E2=80=AFPM Cai Xinchen <caixinchen1@huawei.com=
-> wrote:
->
-> shrink_memcg() walks every N_NORMAL_MEMORY node with
-> list_lru_walk_one().  When zswap_writeback_entry() fails with -ENOMEM,
-> for example because the memcg is at its memory.max limit,
-> shrink_memcg_cb() returns LRU_STOP, but this only ends the walk of the
-> current node.  The outer loop still proceeds to the remaining nodes and
-> starts a fresh walk for the same memcg.
->
-> Record the stop in zswap_shrink_ctl and break out of the node loop once
-> the current walk stops.
->
-> Signed-off-by: Cai Xinchen <caixinchen1@huawei.com>
-> ---
->  mm/zswap.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
->
-> diff --git a/mm/zswap.c b/mm/zswap.c
-> index cbaf928f869a..76476601a3d6 100644
-> --- a/mm/zswap.c
-> +++ b/mm/zswap.c
-> @@ -1057,6 +1057,11 @@ struct zswap_shrink_ctl {
->          * the swap cache, and set it to true.
->          */
->         bool *encountered_page_in_swapcache;
-> +       /*
-> +        * Set when shrink_memcg_cb() returns LRU_STOP due to -ENOMEM so
-> +        * callers walking multiple nodes can stop as well.
-> +        */
-> +       bool stopped;
+On Mon, 28 Dec 2026 11:29:16 +0100 Michal Hocko <mhocko@suse.com> wrote:
 
-Given that we don't set this to true every time we return LRU_STOP, I
-would rather name this something like stop_walk? I also wonder if we
-should also check this in zswap_shrinker_scan() and return SHRINK_STOP
-(similar to encountered_page_in_swapcache).
+> On Thu 24-12-26 16:45:07, Andrew Morton wrote:
+> > On Thu, 24 Dec 2026 15:04:23 +0800 "Hui Zhu" <hui.zhu@linux.dev> wrote:
+> > 
+> > > From: Hui Zhu <zhuhui@kylinos.cn>
+> > > 
+> > > apply_proportional_protection() computes the scan deduction as
+> > > scan * protection / (usage + 1) in unsigned long.  On 32-bit kernels the
+> > > product wraps once it reaches 2^32, so raising protection can increase
+> > > the scan budget instead of lowering it: with scan and usage both 131072
+> > > pages, going from 32767 to 32768 pages of protection jumps the pre-shift
+> > > budget from 98306 to 131072, while the correct value is 98305.
+> > > 
+> > > Use mul_u64_u64_div_u64() to keep the product wide.  Since protection <=
+> > > usage, the deduction never exceeds scan and the result still fits in
+> > > unsigned long.
+> > 
+> > Thanks.  When fixing a bug please always include a description of the
+> > worst-case userspace-visible runtime effects of that bug.
+> > 
+> > $LLM tells me
+> > 
+> > : The effect is that on 32-bit kernels a cgroup which is above its
+> > : memory.low or memory.min can be reclaimed harder than its protection
+> > : calls for, up to the pressure an unprotected cgroup gets.
+> > 
+> > So I'll add that to the changelog.
+> 
+> Does this have any impact on 64b kernel builds?
 
-An alternative would be to keep track of the error here directly
-instead of 'stopped', and always set it when returning LRU_STOP, then
-have the callers check that. So zswap_shrinker_scan() just checks for
-any error code, while shrink_memcg() checks for -ENOMEM. The advantage
-here is that we can replace ctl.encountered_page_in_swapcache with an
-input-only flag (e.g. ctl.stop_on_swapcache), since the output part
-would be covered by the errno.
+It's a 32-bit-only bug, but yes, the change impacts 64-bit builds.
 
-Basically something like this, we can even split it to a
-refactoring-only patch converting encountered_page_in_swapcache to
-input/output fields, then the added change to shrink_memcg on top,
-WDYT?
+It would be sufficient to do
 
-diff --git a/mm/zswap.c b/mm/zswap.c
-index 556953a63daab..06cd651d867d9 100644
---- a/mm/zswap.c
-+++ b/mm/zswap.c
-@@ -1034,11 +1034,12 @@ struct zswap_shrink_ctl {
-         * once it is done.
-         */
-        struct swap_io_ctx io_ctx;
--       /*
--        * If not NULL, stop the walk when writeback finds a folio already =
-in
--        * the swap cache, and set it to true.
--        */
--       bool *encountered_page_in_swapcache;
-+
-+       /* Stop the walk when writeback finds a folio already in the
-swap cache */
-+       bool stop_on_swapcache;
-+
-+       /* The writeback error code leading to LRU walk stop (or 0 otherwis=
-e) */
-+       int stop_writeback_err;
- };
+	scan -= div64_ul((u64)scan * protection, usage + 1);
 
- /*
-@@ -1251,11 +1252,10 @@ static enum lru_status shrink_memcg_cb(struct
-list_head *item, struct list_lru_o
-                 * Also stop hammering if the allocation is failing (e.g. h=
-it
-                 * memcg limit).
-                 */
--               if (writeback_result =3D=3D -EEXIST &&
-ctl->encountered_page_in_swapcache) {
--                       ret =3D LRU_STOP;
--                       *ctl->encountered_page_in_swapcache =3D true;
--               } else if (writeback_result =3D=3D -ENOMEM) {
-+               if (writeback_result =3D=3D -ENOMEM ||
-+                   (writeback_result =3D=3D -EEXIST && ctl->stop_on_swapca=
-che)) {
-                        ret =3D LRU_STOP;
-+                       ctl->stop_writeback_err =3D writeback_result;
-                }
-        } else {
-                zswap_written_back_pages++;
-@@ -1267,9 +1267,8 @@ static enum lru_status shrink_memcg_cb(struct
-list_head *item, struct list_lru_o
- static unsigned long zswap_shrinker_scan(struct shrinker *shrinker,
-                struct shrink_control *sc)
- {
--       bool encountered_page_in_swapcache =3D false;
-        struct zswap_shrink_ctl ctl =3D {
--               .encountered_page_in_swapcache =3D &encountered_page_in_swa=
-pcache,
-+               .stop_on_swapcache =3D true,
-        };
-        unsigned long shrink_ret;
-        struct blk_plug plug;
-@@ -1287,7 +1286,7 @@ static unsigned long zswap_shrinker_scan(struct
-shrinker *shrinker,
-        swap_write_submit(&ctl.io_ctx);
-        blk_finish_plug(&plug);
+which then doesn't affect 64-bit code generation.
 
--       if (encountered_page_in_swapcache)
-+       if (ctl.stop_writeback_err)
-                return SHRINK_STOP;
+> Is this even worth fixing? Please tell us more why.
 
-        return shrink_ret ? shrink_ret : SHRINK_STOP;
-@@ -1412,6 +1411,9 @@ static int shrink_memcg(struct mem_cgroup *memcg)
-                shrunk +=3D list_lru_walk_one(&zswap_list_lru, nid, memcg,
-                                            &shrink_memcg_cb, &ctl,
-&nr_to_walk);
-                scanned +=3D SWAP_CLUSTER_MAX - nr_to_walk;
-+
-+               if (ctl.stop_writeback_err =3D=3D -ENOMEM)
-+                       break;
-        }
+scan * protection wraps at 2^32 - say a 256MB LRU list in a cgroup
+which has 256MB of memory.low.  So any 32-bit system which uses
+memory.low or memory.min on cgroups of that size will hit it.  The
+deduction comes out too small and the cgroup is reclaimed as if it had
+less protection, or none.
 
-        swap_write_submit(&ctl.io_ctx);
+I doesn't appear that Hui has reproduced this issue at runtime.  I
+haven't can do so?
 
