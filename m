@@ -1,130 +1,124 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B551F606A31F
-	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 15:30:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE41A606A31F
+	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 15:57:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=I8H714R7
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y9emstcG
 Received: by kanga.kvack.org (Postfix)
-	id 15AD16B05B2; Mon, 28 Dec 2026 10:30:40 -0500 (EST)
+	id E1B946B00EF; Mon, 28 Dec 2026 10:57:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 10C036B05B3; Mon, 28 Dec 2026 10:30:40 -0500 (EST)
+	id DF2E06B05B0; Mon, 28 Dec 2026 10:57:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F3D056B05B4; Mon, 28 Dec 2026 10:30:39 -0500 (EST)
+	id CE1656B05B2; Mon, 28 Dec 2026 10:57:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id CC4E86B05B2
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 10:30:39 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 4C9B6120695
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 15:30:39 +0000 (UTC)
-X-FDA: 85593778998.06.335B459
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	by imf19.hostedemail.com (Postfix) with ESMTP id B51691A0022
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 15:30:36 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=I8H714R7;
-	dmarc=pass (policy=none) header.from=samsung.com;
-	spf=pass (imf19.hostedemail.com: domain of m.wilczynski@samsung.com designates 210.118.77.12 as permitted sender) smtp.mailfrom=m.wilczynski@samsung.com
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id A47E56B00EF
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 10:57:07 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 37034A055D
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 15:57:07 +0000 (UTC)
+X-FDA: 85593845694.07.FE580C2
+Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 5EE281C0013
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 15:57:05 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Y9emstcG;
+	spf=pass (imf21.hostedemail.com: domain of b.suvonov2022@gmail.com designates 74.125.227.135 as permitted sender) smtp.mailfrom=b.suvonov2022@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798471837;
-	b=nhZsMC5e98jPHh91KrRK2APacndm/C9Tif2kpgBy69Q7uNQ+10MnP9LD4I0/LbQccDTm9N
-	QdQSupBRrJ4MR4FmU6CvXLan36UPLcUmk1yjjKEr9rYYNOotQyfLMz+R9+wiIuHPFn5Y6G
-	85SK4XMWU0zQSgtGq0/otGXTyJ13l5E=
+	t=1798473425;
+	b=duSGdSxgRjvEUPYvomw4p1Fbc8dwuwYRA2WFTHAZiTqvnjvvIfI0YJR0lgONHx0pIqHK8e
+	M5J4sLR5xS2SVJZLIV1MbWaQa2Int1z4cJvCUn05i5IxkmoeEpb5tN6qMwtISqe8VA5BsT
+	j4LQzzNRQAVbvKlqN1CJE/DOeRCdtZg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798471837;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798473425;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=pIiVDxZ0Ky9sTiFvTNJOqvNiNsgTuOfTMy0lRKkizwM=;
-	b=DMkomvE3qmhRb+3rbbmj3sRtQQZZgjLnsm2Tzas802fRE3z1qj0e4+rk1UtSPDmg1l+x1F
-	48xb08vW5Nu1WydL3Ju0Royp4IJzTcHT4jy8tsoydDbTq9BSeZFvBsmHgzywium77kdhZy
-	BHRNGGnjJYvRLXBzuGgaqi2hs8Sac0Y=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=M5TWx0bMWk/7+7Y3YOO/Ijucq2UMsrgKnEE56xGtL24=;
+	b=GdcjBoGKPpUqki1HsNzsXfyYHMwD2Zhgal27dPGJ5VANTJ21LzfkvKajm3xsztxUiq5p7t
+	0adCbv4TqEYaQxZgchiDGbO7qqv9M9j0DgeRSFHKSodDBJO+0+Ppr2UypdL6AfDS7C5yTg
+	1u414uWbeZRbp5HxrisOWRmJnAHOkVc=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=I8H714R7;
-	dmarc=pass (policy=none) header.from=samsung.com;
-	spf=pass (imf19.hostedemail.com: domain of m.wilczynski@samsung.com designates 210.118.77.12 as permitted sender) smtp.mailfrom=m.wilczynski@samsung.com
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261228153034euoutp020017fea392b04f297d89405bc6e6de79~1dJrNB4G61428814288euoutp02w;
-	Mon, 28 Dec 2026 15:30:34 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261228153034euoutp020017fea392b04f297d89405bc6e6de79~1dJrNB4G61428814288euoutp02w
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1798471834;
-	bh=pIiVDxZ0Ky9sTiFvTNJOqvNiNsgTuOfTMy0lRKkizwM=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=I8H714R76Rd0NjLkjQ4nyrXZKiNy/ihDkEgQM/7lEijWA4+fKzMeb3DPYQev3W2vH
-	 Ba0JL/cv4MsRmYwppJRdRS5KTtRvx3UHd2slB6NBNtglLWGUlkQwsJBkMG9rRDooqV
-	 4U4XVsEIvn4jnvPL2/CB+xeEDYhozFVVfzTN6JFo=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261228153033eucas1p1fb359db808c51480ad3a5ed07c8bc113~1dJqdFXBA2124921249eucas1p1Y;
-	Mon, 28 Dec 2026 15:30:33 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261228153031eusmtip17721d89d6f7ffe33bef8b6e5adacc00c~1dJogy9bl2546225462eusmtip1x;
-	Mon, 28 Dec 2026 15:30:31 +0000 (GMT)
-Message-ID: <6cb8cee1-ab47-4b11-ab32-40cbfaa8756b@samsung.com>
-Date: Mon, 28 Dec 2026 16:30:31 +0100
+	imf21.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Y9emstcG;
+	spf=pass (imf21.hostedemail.com: domain of b.suvonov2022@gmail.com designates 74.125.227.135 as permitted sender) smtp.mailfrom=b.suvonov2022@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3bc1dd7bf43so591827a91.0
+        for <linux-mm@kvack.org>; Mon, 28 Dec 2026 07:57:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798473424; x=1799078224; darn=kvack.org;
+        h=content-transfer-encoding:content-type:mime-version:reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=M5TWx0bMWk/7+7Y3YOO/Ijucq2UMsrgKnEE56xGtL24=;
+        b=Y9emstcGNmApSyufaTvao01PYM3mqJffFarb0uu/J9d6AkaAffGxpf/8OwxV6PGG49
+         gWHGeS30Fc5uAvcw51+VkcAE7pKH48O4R3RJ43HMI3T5ZR7FJ3TopL6gO4fNxElbOUkF
+         AwGaxgKaIse1mgzIzNt3Sc1qzzuXwE4C6EP+WtGupg55AlYQtcekXHNVgy0dqSd8a4gs
+         5N/ovGcWmG7OcDJ8nfJGkvWicWQLzA7bAUD4VkhPwqsi5cASV53jQa4FV44as52k5gN7
+         hzPWCfp6AsKlfrK2TH5tMprmM9J4ymldD5tQI4bWe7pLr1o7VuEunLrbCnE2ZfpP4VpA
+         j6zg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798473424; x=1799078224;
+        h=content-transfer-encoding:content-type:mime-version:reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=M5TWx0bMWk/7+7Y3YOO/Ijucq2UMsrgKnEE56xGtL24=;
+        b=utJXO/39lp+kX18uf5Mj5mmRxcwznh5Ol5vBsWok4U9MUkVAHVtzbB58McW2j+jAcB
+         WcHP8N/6JPIhYA4Mk/W/PKYdhLsdL38S18Qc6WpEXJZjQG7mmeyzCBkwZKYM1BTQ+c7Y
+         u8PaiRI2CSq7z2gA0ngXmSByNK3mXzCP1xlNCsga+wIiLMwMNYwhUn1jP9OQE5g733E4
+         HVeDdLeBszXPahieYk5qxcmdwzwsQ7TVfE19gsBNE66ASUVRADlNeUZepE9WLl0LvZvB
+         UnP0iJEw4+1+z0KDcszj+CCokPmuVvcXVgVNQlvq9PIjB5F6qqz34Yx02+kBztO3OpCr
+         4BpA==
+X-Gm-Message-State: AB4q+uHARnHNlUCPOOswcbk7h0QB18PuHPxe6p8wFHMLVTMyLC+Rr9EF
+	2DqUih12Lp863MHrWZLUF5U1qpMbE73DTX70rEQr+nHZpz5Uom0Lq864
+X-Gm-Gg: AZFdTZd1tZsfeNsgwdCE99I/XYwPj2QZooYPup0GLUvO/YpYmOc3dEoA8OkqogPrTye
+	vsE4tF2kXko1kvtsxC0VQPz+vOsfpj2TiTE4MZYBcbBg7U4SESVCdFVCXs0/EGuidBXvW1XGxCK
+	QU4rRm/y+WCX6z98h6SZX5m1AHOn2ytcTm4nv2fwFf16zt4CB27/kAQ+xv0koMnFVWQ/h6YVrJY
+	xZkhY3ZaaKv+pIXCmA5LRz3oI6U/PB+CeWlCBO2wj6pfGygVsx+DKdmLD1KP8xjhpp60rKGxEzi
+	2Qr6logLwFVt9WgVWRzrlplVEXClyWEfVS5BAq+fYMw0GgClLkpHo0XqtHVZ4ewmqdvwcbInWqN
+	hl5q+pSTOF2+eCqFeXhW4XFr0wzZ1jvTgue2ve+uBoVHWxYGz/cB6Aol2sjNK+JzSa8BkLV7p4Q
+	pqhBU+5xRrOgpRObGHpLYO4gpBRpFQ4lourMejQusKvd9xRjuc+vsxRFhdjYVJGujEkK40WGgh1
+	o1RZAIWPmeloD4opl3AFZDozoB8GAaREABSENr1kdbpUkcDy34NgLmiLKnz9VJwlyqmUZPeK9kc
+	X4FapyYhpyDMwWTJM5s4ZD6cG1ASHWilOy+SN67HmsM6d+JWsgR1IDjgwYGHryxDHH1WqSuFMjx
+	iCQ00g+PK0A==
+X-Received: by 2002:a17:90b:35cc:b0:3b9:7d93:16b9 with SMTP id 98e67ed59e1d1-3bbbb49a178mr15902852a91.45.1798473423755;
+        Mon, 28 Dec 2026 07:57:03 -0800 (PST)
+Received: from epyc-7t83.ipads-lab.se.sjtu.edu.cn ([202.120.40.82])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb75416c47sm44048776a91.13.2026.12.28.07.57.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 07:57:03 -0800 (PST)
+From: Bunyod Suvonov <b.suvonov2022@gmail.com>
+To: willy@infradead.org,
+	jack@suse.cz,
+	akpm@linux-foundation.org
+Cc: linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH] mm/filemap: skip already mapped pages during fault-around
+Date: Mon, 28 Dec 2026 23:55:13 +0800
+Message-Id: <20261228155513.2711622-1-b.suvonov2022@gmail.com>
+X-Mailer: git-send-email 2.25.1
+Reply-To: b.suvonov@sjtu.edu.cn
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/18] lib/lz4: stop forking upstream LZ4, vendor it
- instead
-To: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
-	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
-	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
-	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
-	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
-	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
-	<James.Bottomley@HansenPartnership.com>, Helge Deller <deller@gmx.de>, Heiko
-	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
-	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
-	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
-	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
-	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Sergey
-	Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, Andrew
-	Morton <akpm@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
-	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
-	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
-	<xiang@kernel.org>, Juhyung Park <qkrwngud825@gmail.com>, Chao Yu
-	<chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>, Eric Biggers
-	<ebiggers@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, David
-	Laight <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>,
-	Jaehoon Chung <jh80.chung@samsung.com>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
-	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
-	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
-	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
-Content-Language: en-US
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-In-Reply-To: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261228153033eucas1p1fb359db808c51480ad3a5ed07c8bc113
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3
-X-EPHeader: CA
-X-CMS-RootMailID: 20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3
-References: <CGME20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3@eucas1p1.samsung.com>
-	<20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
-X-Rspamd-Server: rspam04
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Rspamd-Queue-Id: B51691A0022
-X-Stat-Signature: sn57y8g771c9z9pmg3ifrtp16cuccic3
-X-Spam-Status: No, score=-13.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798471836-628393
-X-HE-Meta: U2FsdGVkX1+iy4p4oYMBqmKVP6jJint3L6PAofV977gFGRGSvRir6rKZPZZkKFn3JLQwQ7omZRryeJjfiL33waJwIc9OxYSp8WwJ/4bLFnxzO1G9wKZdviLox2f/CDPCXL4vhOGNxhndNyepOPIKMDlVqYYa6wAmLq43g2IKTC07wwNN+sZ9TfzfqQ8iWeXbSC06a3yTT0M56xN0P7nVZIHqhJXSwOKBYFYCCh1GJ5I2xxvANAudnBQUs8oUoUPRGeMkDOl20/PS7oPgz8bVM+ZHbZjkZ+2JGw8POj0Lo+6jCBBWzhhs7jlguKjuZ5z4nkfHXJOlNzciBM+3DIr/4hKihZGRm2HXpBXK4/oFz2uq4pWb8qXfRzd4MarPPpyxdELmhDQZaBCd5bHKOuTn7e5ZUKdxzz/cvVN4hsWutTHre5c/ZpZ59H4fxI5Z/GgvTXzHQpY/0I1QNvY2KphdmHdoj45UGlAIdJqOfrFbVNKGRD60ee+yMpYqysjEkJ3oP0DGQCWL8fse1NJBBQ4yNu9yuiBEAdtQcthxlPG81XeOdKXHHLNIzVK497rAfjFcknI2RlR12iVPcDZncPpMwkA5oDy740P7tCsXrXZ3PW4A/rBDInetOKsA+4PSL0BsZ83DaVlpEb69g0/ppnL21xU77PQ4Q8Ehj/hTEltk+B2QI9u8ZZymsYAJ/4vFH50m9oXIGAVACuPV604oKmS2B5VYAtC7BICxjMqViCe12N4c86hfuhWkzL3rmI96HubVrXri0kcDwv/gfNZc+FsY8xYaNmbZJPpuJBSZjZUWX3VMZa1XHGrzB6rc/LK2RKV1Gaw4xc5pwHEkr/4q5il6pSLRCp3OluMAxHkwkUq+CXw/8OBAepkrYh0Iu4/DdVcE2vnuBS7emnCcSyq14yJEHxLuXKjgbN+Hg8C9xmCjx3A6KXeoALAyxr7hYKcOzZtyGRpGH0rgQX6lThvypVa
- V9lFOC0X
- tvgthsHXJTqi3cH957PMmLdtdELP6jFhE33+EebIXhp4wv1mKIbek3hk+dyHxxFVbk8T9XouXVf5/CeEwy5WnsTNeginTNiE4f6VAYOREZlKrEXwUvNVTLDs+zSZyLrIwNY9xTuIklIGTASOzg+Z88Ex6NfbIVsTVF4iK39FqZe3GgNjpGxbnAsTKiyObw/qaOJ01rTrytd3Q5MlPJaYFfF2jGxp4s35ObAobI6PIcjfUF4uXIIJrJDkwA3FQPaUk+TkrYPlcUGea1OHX8rEdBTnfcUCyhh/v7PtEbH/noVrhp22xpsh+o0g1o/DnnmxiUP8rOZ9xcxBriLYZ9umn4riOp119LZdvHLopUzJ5G1WqNzo=
+X-Rspamd-Queue-Id: 5EE281C0013
+X-Rspamd-Server: rspam03
+X-Stat-Signature: en79ek4ttg6nwju3m9a63kyocmid3eea
+X-Spam-Status: No, score=-20.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798473425-615098
+X-HE-Meta: U2FsdGVkX1/tx52Hr2nGrk5VxmRBVkbZTxzcni6GQDT/fjL3MZ6m0lUVL1p/lqCXHq9uKCrh9Hj4czdXcMZIkL7xt+qIThcYRhlO78T94t+nARZPtZiJ7Zesw9F1isMtvi0YnqXOfRrPwnhn8NGZjeZwSZhARESGejXAgzfOXPDMjN0cl1isfegbzGTbYqTuNkHO7+qfLNj2zBLdXZFp4Ewb8niGz3EyGy+Pj7/qIPei1foFejsUR/y107pVI+Druwl0aHXi8PgPTx9yx9JWXxuYlnAuKX7reGkS+dOxW7U2KiUyaHM3BHUdDCb3YBrmpOTlgMg9IJ9TtkoiJ+jgG83UUWHJZaxc8OaABLD32rwZc+CZ82dOFDaNI/ANI+tm/DHW1TGMwiam+vZQ9KFPpq+ataKt/VXqWXHeJ0WnnjBZUJtX5wPUKR31Kgqzsvv9YnQbhZZieiKVLHyFWRmnzgICSpfk9h+qirLrV9zpRbkiyzkMJoZjUE6DRt8p/jIml9hqQjozMSak1E3MyjmB64H12VanKy+H1M/dWsUxBlnG/M4PhXdrdi+UxXza1dXfRUwcW1DX1HLXoFGFGwKrKVeG5N6APMGVRvxRY3UFSQ3P36sjAFJQxHc9SLLgX8rtKDTOkMc13rSRP9/khTOa8pgn0H4CPbDMdv9BkIojDiSZp5Cb9wYZ2AWc+yjnYZXGaDj6/ccuYNt31fK8W7QPO63NeNdSrbvjxyR8c5JP1XDYDUR7ybWihdC5DPCnf5wI4ONrM884U3Bo1MgG/sO5rBn05N9zrv+6zAOfHJv7xTu5lF3tiHNo+zccaxghuW14Un2zfQTs84oZyADURTKtwcA/ZyRWLVHmYda/KYG5rduZeJX6o9FjRbf7La6NyL5XVbwk1D9M0aMWnAOrvjkDsW2TFT++Z9iSVbyekYsgd6527jcmbHBybPRB8vKb27EjqjSuWXRRt0AAQM26PFL
+ zg6fA/pu
+ pqyddA2xROf4XwWgAMQMTAWFihoFtZHIsrMuPxRZEWJa7na0ViobFvNp8aPwKDEZaNg5hetMST87KazWgBxMRsm+29szDGxnz6Zs0HYgN6+rNjhhGdNscjSZdMGAfFSm7QxjVgXzkvT/eORtlyHSXAMerVIeANFgK3tXfn6B+WL/PvN7k0yc1+FXiU7sDLOfSQZYmNExWiQrhSEL+l3k0Fqbpwt3CslUqs+58ey/xw/VFnbfPNd752mpLRaTV/9eqKPE7ehqPcvWjjpvHmSK7oNmpKtR/5+zkTfHu3IPBI1md+CF9DkGX1g8volmcKX0gZH/nZHpe5/0zFD0fwIqRAK9KZQB45GHJMu5QUgeS3RXCxRvV+1Fl7GEj7mQIJeQgZlAgT3jWqRru687Wi2npLRnmHunVhMb9W+AqTZKcXwhJ0rIyyege7Ozea2c1RDm3/m9fZVJZiVh08MTSm8SRTVtTW+WkN6h4li2o5YpSZY9wRDzBvIJDjcokFFIzLebBSdeW/Qs2xv5XoUbPzqmJbIxqjWyMJH9Fp9wqvr1Rt/ezBIHXzaILJe/VMy7RUE4uxggyEPZfvoGv2QPBdij+zFkmCbkFSR8NiCY+4ii9jLIvJa7APSdbTgcO46BUeWeaUGxsOvGCRJOpWsiPmxVBnSS3eJVTB5igrDkL50zAPcEJWxkq6NkaN0HhfXfNhPlhegXTvCfdPHS7cxeUgHjuobeyxRHesrfHYKzPOaVYfjwgI47Xw93MleGEqSC+v09IOtpvI0/U6F85nbFEaAhFF3P7DDZdoS+sGjDHn1bR4qdJ5pOYxYBUok3FywaMU9f5b2tIAwxJ1DMmy60aPY967WzR3nj3aUrssV5DrAeyoDM1gaKCPWD+goCGSymmfUp7iEIBbHQEB0/GSFL4sDtePGrGsIu4oitYi/SAuxMlsrK/fzKWQEBJfrta/NcJ3zE+UNI1jO1uFlgOsPh32YC6tIlOOQyD
+ 9UClbXg5
+ m1T3tfwiQVEGNn7bo1duWA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,101 +127,304 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Bunyod Suvonov <b.suvonov@sjtu.edu.cn>
 
+When a process faults on a file-backed page, neighboring pages in the
+fault-around window may already have present PTEs. filemap_map_pages()
+can take a reference on each neighboring folio and lock it before
+checking the PTE. For a run of present PTEs this repeats the same
+work without installing a mapping.
 
-On 12/10/26 22:04, Michal Wilczynski wrote:
-> The in-kernel LZ4 is a fork. The decompressor was last synced with
-> upstream v1.8.3 in 2018 and the compressor with v1.7.3 in 2017, both by
-> hand. Upstream has made over 600 commits against lib/ since, and the gap
-> is maintained one cherry-pick at a time.
-> 
-> That has left real bugs in place: for example, the forked
-> LZ4_decompress_fast() has no bounds checks on its input, so corrupted
-> input reads past its end and before the output buffer.
-> 
-> This series vendors the upstream sources unmodified and adapts them at
-> build time, so a re-sync becomes a directory copy:
-> 
->   upstream/lz4.c, upstream/lz4.h    verbatim upstream sources
->   upstream/lz4hc.c, upstream/lz4hc.h
->   lz4_deps.h                        the build environment
->   lz4_kernel_api.h                  hands the LZ4 names back
->   freestanding/                     ISO C headers -nostdinc drops
->   lz4_compress.c                    the kernel's entry points
->   lz4_decompress.c
->   lz4hc_compress.c
-> 
-> 
-> ---
-> Michal Wilczynski (17):
->       lib/decompress_unlz4: use LZ4_decompress_safe() before boot
->       lib/lz4: remove LZ4_decompress_fast() and its variants
->       lib/lz4: add lz4hc_mem_compress()
->       zram: lz4/lz4hc: size the streams by the library's constants
->       f2fs: size the lz4hc context by the compression level
->       lib/lz4: import upstream LZ4 sources verbatim
->       lib/lz4: take upstream's larger in-place decompression margin
->       lib/lz4: take upstream's rename of the local variable current
->       lib/lz4: take upstream's lz4hc pattern analysis rework
->       lib/lz4: take upstream's lz4hc hash chain search without a dictionary
->       lib/lz4: add the build environment for the vendored sources
->       arch: boot: put the LZ4 freestanding headers on the decompressor path
->       lib/lz4: switch the compressor to the vendored sources
->       lib/lz4: switch the HC compressor to the vendored sources
->       lib/lz4: switch the decompressor to the vendored sources
->       lib/lz4: replace lz4_kernel_api.h's prototypes with <linux/lz4.h>
->       MAINTAINERS: add an entry for the LZ4 compression library
-> 
-> S. Biplab Raut (1):
->       lib/lz4: add KUnit tests for compression and decompression
-> 
->  Documentation/filesystems/f2fs.rst   |    2 +
->  MAINTAINERS                          |   10 +
->  arch/alpha/boot/compressed/Makefile  |    3 +
->  arch/arm/boot/compressed/Makefile    |    3 +
->  arch/mips/boot/compressed/Makefile   |    4 +
->  arch/parisc/boot/compressed/Makefile |    3 +
->  arch/s390/boot/Makefile              |    3 +
->  arch/x86/boot/compressed/Makefile    |    3 +
->  drivers/block/zram/backend_lz4.c     |    6 +-
->  drivers/block/zram/backend_lz4hc.c   |   13 +-
->  fs/f2fs/compress.c                   |    2 +-
->  include/linux/lz4.h                  |  261 +--
->  lib/Kconfig                          |   15 +
->  lib/decompress_unlz4.c               |   22 +-
->  lib/lz4/.kunitconfig                 |    5 +
->  lib/lz4/Makefile                     |   17 +-
->  lib/lz4/freestanding/limits.h        |   14 +
->  lib/lz4/freestanding/stddef.h        |   15 +
->  lib/lz4/freestanding/stdint.h        |   14 +
->  lib/lz4/freestanding/string.h        |   14 +
->  lib/lz4/lz4_compress.c               |  946 +----------
->  lib/lz4/lz4_decompress.c             |  724 +--------
->  lib/lz4/lz4_deps.h                   |  119 ++
->  lib/lz4/lz4_kernel_api.h             |   34 +
->  lib/lz4/lz4defs.h                    |  247 ---
->  lib/lz4/lz4hc_compress.c             |  799 +--------
->  lib/lz4/tests/Makefile               |    2 +
->  lib/lz4/tests/lz4_kunit.c            |  912 +++++++++++
->  lib/lz4/upstream/lz4.c               | 2955 ++++++++++++++++++++++++++++++++++
->  lib/lz4/upstream/lz4.h               |  873 ++++++++++
->  lib/lz4/upstream/lz4hc.c             | 2348 +++++++++++++++++++++++++++
->  lib/lz4/upstream/lz4hc.h             |  402 +++++
->  32 files changed, 8038 insertions(+), 2752 deletions(-)
-> ---
-> base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
-> change-id: 20260904-lz4-vendor-upstream-4bc2202d0ffc
-> 
-> Best regards,
+When a folio installs no PTEs, unlock it and scan the following PTEs
+under the existing page table lock. Advance the XArray cursor past the
+run of present entries. Stop at the first non-present entry, the
+faulting index or the last index in the fault-around window, whichever
+comes first. Leave the last index to the regular walk because a large
+folio there may cover pages beyond the window.
 
-Hi,
+The skip check takes no folio references and only moves the cursor
+forward. Given the same eligible folios and PTEs, it can only reduce
+the number of folio acquisitions in a walk or leave it unchanged.
 
-Upstream LZ4 has released v1.12.0, which contains the four upstream
-commits patches 7-10 carry. When I'm back on 7 January I'll send v5,
-rebased on v7.5-rc1 and importing v1.12.0 directly, so those four
-patches go away.
+Move the order-0 mapping code into filemap_map_pages() so the rejection
+path can go straight to the skip check. A zero fault result alone is
+ambiguous since successfully mapping a neighbor also returns zero.
+For large folios, use the change in RSS to tell whether the mapper
+installed any PTEs. Keep the window size and fault accounting intact.
 
-Best regards,
--- 
-Michal Wilczynski <m.wilczynski@samsung.com>
+=========================================================================
+
+I tested on an Intel Core Ultra 5 245K with 4 KiB pages and a 16-page
+fault-around window. THP and turbo were disabled. The timings exclude
+tracing. For each boot, I took the median run time, then took the
+median across boots. Savings are the median of the percentage changes
+across boot pairs. Positive values indicate a reduction relative to
+the baseline.
+
+Cached file scan
+
+A reader scanned cached files of 2, 16 and 128 MiB. A helper kept
+each file mapped. Before each scan, the reader populated its page
+table, then used MADV_DONTNEED to clear PTE 8 or PTEs 8-11 in each
+16-page group, counting from zero. It read one byte per page in
+ascending order.
+
+All three sizes ran on the same eight boot pairs. Each boot ran 12
+repetitions of four scans per size, layout and folio order. In a
+separate scan, we counted each non-NULL return from
+next_uptodate_folio() during filemap_map_pages() as one folio
+acquisition.
+
+Holes are missing PTEs per group. Faults and acquisitions are counts
+per scan. Both kernels installed the same number of PTEs and incurred
+the same number of minor faults in each case. CV measures variation in
+CPU time per page across the eight boot medians for each kernel.
+
+Small (2 MiB)
+
+Order Holes Faults Acquisitions  CPU ns/page   CV (%)     Saved Faster
+                     Base  Patch  Base Patch  Base Patch    (%)  pairs
+    0     1     32    512    128 61.16 39.31  1.03  1.18 +35.46    8/8
+    0     4     32    512    224 62.35 47.06  1.18  1.66 +24.96    8/8
+    2     1     32    128     96 40.83 39.98  1.75  1.29  +1.96    7/8
+    2     4     32    128     96 43.40 42.07  0.68  1.23  +3.06    8/8
+    4     1     32     32     32 36.32 36.49  0.35  1.00  -0.10    4/8
+    4     4     32     32     32 38.28 38.65  1.71  2.14  -0.55    4/8
+    6     1     11     11     11 16.73 16.73  1.61  1.52  -0.02    4/8
+    6     4     11     11     11 18.05 18.04  2.03  1.97  -0.73    2/8
+
+Medium (16 MiB)
+
+Order Holes Faults Acquisitions  CPU ns/page   CV (%)     Saved Faster
+                     Base  Patch  Base Patch  Base Patch    (%)  pairs
+    0     1    256  4,096  1,024 59.15 39.36  0.36  0.43 +33.33    8/8
+    0     4    256  4,096  1,792 61.44 46.94  0.35  0.39 +23.64    8/8
+    2     1    256  1,024    768 38.98 39.03  0.43  0.64  -0.04    2/8
+    2     4    256  1,024    768 41.49 41.64  0.62  0.34  -0.61    1/8
+    4     1    256    256    256 34.33 34.40  0.86  0.68  +0.09    5/8
+    4     4    256    256    256 37.01 36.82  0.60  0.56  +0.19    4/8
+    6     1     67     67     67 14.40 14.33  1.01  0.38  +0.50    5/8
+    6     4     67     67     67 15.55 15.71  0.60  0.40  -0.91    1/8
+
+Large (128 MiB)
+
+Order Holes Faults Acquisitions  CPU ns/page   CV (%)     Saved Faster
+                     Base  Patch  Base Patch  Base Patch    (%)  pairs
+    0     1  2,048 32,768  8,192 65.68 46.36  0.74  0.87 +29.90    8/8
+    0     4  2,048 32,768 14,336 68.33 53.72  0.41  0.46 +21.16    8/8
+    2     1  2,048  8,192  6,144 46.34 46.29  0.53  0.76  +0.42    6/8
+    2     4  2,048  8,192  6,144 48.97 48.54  0.49  0.39  +0.59    8/8
+    4     1  2,048  2,048  2,048 40.93 40.78  0.33  0.47  +0.13    6/8
+    4     4  2,048  2,048  2,048 43.64 43.67  0.57  0.40  -0.23    2/8
+    6     1    515    515    515 19.25 19.18  0.60  0.35  +0.25    7/8
+    6     4    515    515    515 20.25 20.49  0.71  0.33  -1.14    1/8
+
+At order 0, the patch saved CPU time in all eight pairs at every
+size. It avoided 75% of folio acquisitions with one hole per group
+and 56.25% with four.
+
+At order 2, CPU savings were 1.96–3.06% for the 2 MiB file and below 1%
+for larger files, despite the same reduction in folio acquisitions.
+
+At orders 4 and 6, every acquisition supplied at least one mapping.
+The acquisition counts stayed the same. With four holes at order 6,
+CPU time rose in seven of eight pairs at both 16 and 128 MiB. The
+median increases were 0.91% and 1.14%, respectively.
+
+Checksumming BusyBox images
+
+b3sum 1.2.0 hashed rootfs.img, a 256 MiB sparse ext4 image containing
+a minimal BusyBox filesystem. The image was built on tmpfs or copied
+there with cp. The second read reused the same tmpfs copy. For
+"Warm on ext4", the prebuilt image was brought into memory before
+timing. Each b3sum process mapped the image in a new process.
+
+Each case used eight boot pairs with seven timed checksums per boot.
+For each kernel, CV measures variation in elapsed time across its
+eight boot medians. Separate traces counted folio acquisitions per
+checksum.
+
+b3sum          Elapsed (ms)     CV (%)     Acquisitions    Saved (%) Faster
+                 Base   Patch  Base Patch    Base  Patch Elapsed  CPU pairs
+First, built   30.180  26.920  0.59  0.95  487482  61651  +10.64 +12.43 8/8
+First, copied  30.281  27.101  2.65  2.06  487484  61693  +10.94 +12.36 8/8
+Second read    13.515  13.505  1.43  3.55   65847  65596   +0.22  +0.34 4/8
+Warm on ext4   11.649  11.724  1.14  2.72   27309  27136   -0.88  +0.07 3/8
+
+As b3sum read the tmpfs image through mmap(), faults filled holes
+with zeroed pages. Later faults revisited pages already mapped in
+the same window. On the copied image, both kernels made 64,997 walks
+on the first read and about 4,100 on the second. The patch avoided
+87.34% of folio acquisitions on the first read and 0.39% on the second.
+
+Checksumming Ubuntu Server preinstalled image
+
+Each trial used plain cp to copy the 3.5 GiB Ubuntu Server 24.04.5
+amd64 preinstalled disk image to tmpfs. Two successive b3sum 1.2.0
+processes hashed the same copy. Only the checksum commands were
+timed.
+
+b3sum          Elapsed (ms)     CV (%)     Acquisitions    Saved (%) Faster
+                 Base   Patch  Base Patch    Base  Patch Elapsed  CPU pairs
+First read    208.103 200.539  0.68  0.48 2545270 903202   +3.77  +4.43 8/8
+Second read   157.826 157.569  0.64  0.32  918292 917658   +0.35  -0.07 5/8
+
+The first read filled the holes in the image, which initially had
+27.20% of its space unallocated. Both kernels made about 291,400
+fault-around walks on the first read and 57,400 on the second.
+The patch avoided 64.52% of folio acquisitions on the first read
+and 0.07% on the second.
+
+OpenAI Codex helped develop the skip logic, run the benchmarks and
+draft this message. The task was to avoid redundant folio acquisitions
+while preserving the fault-around window and checking for regressions.
+
+Signed-off-by: Bunyod Suvonov <b.suvonov@sjtu.edu.cn>
+---
+For reviewers
+
+This is my first performance optimization patch for the Linux kernel.
+I'd appreciate any feedback, especially on the approach and the
+benchmarks. I'm happy to run additional experiments if that would help.
+
+To reproduce the cached file scans, run these KHBench cases as root.
+Each command covers all three file sizes and all four folio orders.
+
+https://github.com/bsuvonov/KHBench/tree/8b06ae7a2d47010903150dd5e60352d6747cd2ad
+
+  sudo taskset -c 3 ./khbench do_fault_around redundant_scanning \
+      single_hole --workload-mode quick --repeat 12
+  sudo taskset -c 3 ./khbench do_fault_around redundant_scanning \
+      contiguous_holes --workload-mode quick --repeat 12
+
+Git and Linux builds
+
+Both workloads used eight boot pairs, four in each kernel order.
+Git test outcomes and Linux build artifacts matched across boots.
+The Git binaries differed across fresh builds.
+
+                                                      CV (%)       (%)
+Workload  Metric                 Base         Patch  Base Patch  Saved Wins
+Git tests Elapsed (s)          41.697        41.676 0.184 0.119 -0.011  3/8
+          Total CPU (s)       431.131       430.216 0.150 0.057 +0.213  8/8
+          System CPU (s)      254.537       253.684 0.214 0.080 +0.357  8/8
+          Minor faults    105,137,638 105,140,201.5 0.009 0.010 -0.002  4/8
+Rebuild   Elapsed (ms)      1,138.042     1,139.614 1.204 1.007 +0.218  6/8
+          Total CPU (ms)    6,534.857     6,538.523 0.099 0.069 -0.061  3/8
+          System CPU (ms)   1,348.321     1,337.661 0.729 0.587 +0.606  6/8
+          Minor faults     362,773.25     362,772.5 0.004 0.004 -0.004  2/8
+
+Unless we point out that Git used less total CPU in every pair,
+performance is essentially unchanged for both workloads overall.
+
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+
+ mm/filemap.c | 71 +++++++++++++++++++++++++++++++---------------------
+ 1 file changed, 43 insertions(+), 28 deletions(-)
+
+diff --git a/mm/filemap.c b/mm/filemap.c
+index 5895c9a7b..6b854639a 100644
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -3891,35 +3891,26 @@ static vm_fault_t filemap_map_folio_range(struct vm_fault *vmf,
+ 	return ret;
+ }
+ 
+-static vm_fault_t filemap_map_order0_folio(struct vm_fault *vmf,
+-		struct folio *folio, unsigned long addr,
+-		unsigned long *rss)
++/*
++ * The caller holds the existing PTE lock and has finished processing
++ * the current folio. Never skip the faulting entry, or the last entry
++ * in the window: a large folio there might map pages beyond the window.
++ * Keep all the ordinary folio and PTE checks at the next candidate.
++ */
++static noinline void filemap_skip_mapped(struct vm_fault *vmf,
++					 struct xa_state *xas, pgoff_t last, pgoff_t limit)
+ {
+-	vm_fault_t ret = 0;
+-	struct page *page = &folio->page;
++	pgoff_t index = xas->xa_index;
++	pgoff_t pos;
+ 
+-	if (PageHWPoison(page))
+-		goto out;
++	if (vmf->pgoff > last)
++		limit = min(limit, vmf->pgoff);
+ 
+-	/*
+-	 * NOTE: If there're PTE markers, we'll leave them to be
+-	 * handled in the specific fault path, and it'll prohibit
+-	 * the fault-around logic.
+-	 */
+-	if (!pte_none(ptep_get(vmf->pte)))
+-		goto out;
+-
+-	if (vmf->address == addr)
+-		ret = VM_FAULT_NOPAGE;
+-
+-	set_pte_range(vmf, folio, page, 1, addr);
+-	(*rss)++;
+-	return ret;
+-
+-out:
+-	/* Locked folios cannot get truncated. */
+-	folio_ref_dec(folio);
+-	return ret;
++	pos = last + 1;
++	while (pos < limit && pte_present(ptep_get(vmf->pte + (pos - index))))
++		pos++;
++	if (pos != last + 1)
++		xas_set(xas, pos);
+ }
+ 
+ vm_fault_t filemap_map_pages(struct vm_fault *vmf,
+@@ -3990,14 +3981,32 @@ vm_fault_t filemap_map_pages(struct vm_fault *vmf,
+ 		nr_pages = min(end, end_pgoff) - xas.xa_index + 1;
+ 
+ 		if (!folio_test_large(folio)) {
+-			map_ret = filemap_map_order0_folio(vmf, folio, addr,
+-							   &rss);
++			/*
++			 * Leave poisoned pages and nonempty PTEs for the fault
++			 * path. We can skip subsequent present PTEs under the
++			 * existing page-table lock.
++			 */
++			if (PageHWPoison(&folio->page) ||
++			    !pte_none(ptep_get(vmf->pte))) {
++				/* Locked folios cannot get truncated. */
++				folio_ref_dec(folio);
++				goto skip_mapped;
++			}
++
++			map_ret = 0;
++			if (vmf->address == addr)
++				map_ret = VM_FAULT_NOPAGE;
++			set_pte_range(vmf, folio, &folio->page, 1, addr);
++			rss++;
+ 		} else {
+ 			unsigned long start = xas.xa_index - folio->index;
++			unsigned long old_rss = rss;
+ 
+ 			map_ret = filemap_map_folio_range(vmf, folio, start,
+ 							  addr, nr_pages, &rss,
+ 							  file_end);
++			if (rss == old_rss)
++				goto skip_mapped;
+ 		}
+ 		ret |= map_ret;
+ 
+@@ -4025,6 +4034,12 @@ vm_fault_t filemap_map_pages(struct vm_fault *vmf,
+ 		}
+ 
+ 		folio_unlock(folio);
++		continue;
++
++skip_mapped:
++		folio_unlock(folio);
++		if (end < end_pgoff)
++			filemap_skip_mapped(vmf, &xas, end, end_pgoff);
+ 	} while ((folio = next_uptodate_folio(&xas, mapping, end_pgoff)) != NULL);
+ 	add_mm_counter(vma->vm_mm, folio_type, rss);
+ 	pte_unmap_unlock(vmf->pte, vmf->ptl);
 
