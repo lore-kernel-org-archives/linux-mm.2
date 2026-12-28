@@ -1,98 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6FC56606A31F
-	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 01:51:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2EAC3606A31F
+	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 01:59:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=V8PFfl3D
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YF/a+35J
 Received: by kanga.kvack.org (Postfix)
-	id E07436B00EF; Sun, 27 Dec 2026 20:51:53 -0500 (EST)
+	id 00E136B05B2; Sun, 27 Dec 2026 20:59:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DB7946B05B0; Sun, 27 Dec 2026 20:51:53 -0500 (EST)
+	id EDA3D6B05B3; Sun, 27 Dec 2026 20:59:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CA6576B05B2; Sun, 27 Dec 2026 20:51:53 -0500 (EST)
+	id D7D2B6B05B4; Sun, 27 Dec 2026 20:59:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 996466B00EF
-	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 20:51:53 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 0478F1A051E
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 01:51:52 +0000 (UTC)
-X-FDA: 85591715706.24.54B766A
-Received: from out-44.mta1.migadu.com (out-44.mta1.migadu.com [95.215.58.44])
-	by imf22.hostedemail.com (Postfix) with ESMTP id E0C86C0004
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 01:51:49 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=V8PFfl3D;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id A7BD96B05B2
+	for <linux-mm@kvack.org>; Sun, 27 Dec 2026 20:59:29 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 6489B8053A
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 01:59:27 +0000 (UTC)
+X-FDA: 85591734774.09.32CFC1B
+Received: from out-250.mta0.migadu.com (out-250.mta0.migadu.com [91.218.175.250])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 2F64940002
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 01:59:24 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="YF/a+35J";
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf22.hostedemail.com: domain of ridong.chen@linux.dev designates 95.215.58.44 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
+	spf=pass (imf17.hostedemail.com: domain of hao.ge@linux.dev designates 91.218.175.250 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798422710;
-	b=1eTLig2L2T8VAOd10wzw0F9pn2XBYX6LoNIyawPJbaAqWnOu5/M/6whB91W5OIsx7+TOZ8
-	w7e3rYR9ycQ+MU/5RA2vo9EjOI1Pn2YQeMObFZjPq5t9xXhfvdwkX/uYm1CWX/Rxa/IcEU
-	q+2DSph5opRRijChA8H7nDXbxeAVlMM=
+	t=1798423165;
+	b=EY9UVHM8lx+rG12FQHJrDRAbcNXjJd544Cb/SNYW3e1V45uSMOJ8yoXOdny/PsmrqbGqSz
+	jmKKmJO933k/mIVWoSJUhFW8Ld/Fub4OpVlAa5njVQBCeW2rCZt85BwAD7zuRVxLbd6H7N
+	hM9OJ35dVQsm3S/ssoWs43x7dy6BvYw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798422710;
+	s=arc-20220608; t=1798423165;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=lWu1thxVAQe+xqdyS/C92z/AYXIZRKMM0bS7nZlaRxk=;
-	b=73e33NLlnmS4MzTFF2F0jfUIM/TocpUDMrf/IZ50pyvcrozBuFZF09/JNo3d07D603cY/g
-	hPH4+g2S7btaB96M5uJEdG2Upfr87v5SFhzEJP3jdl2+/KWP8R4g8SJ0ZZkg08kQeGj3BD
-	NKODtepkj2NXR4FbB4H0dvvlny5vp2Q=
+	bh=JQUZpJd2vkCej+gKW0owC//Xg1y8Jo+vywofrL54TKI=;
+	b=zT6g2vLZbjJrt5d01UgD/lzF3vY26U/QbzOqN3f+grVaeEN7HR91n5mVbr3ejNyExMQxAF
+	axW591q2M1QyMQh17GkxkuaF1eJVKCWL4xRg6/gu6iLVlf8BZk0qHiIhKSmJ/kAydPUONn
+	pst+tFhTuOYx4Gt8v2n+dpEaEMotgXs=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=V8PFfl3D;
+	imf17.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="YF/a+35J";
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf22.hostedemail.com: domain of ridong.chen@linux.dev designates 95.215.58.44 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
+	spf=pass (imf17.hostedemail.com: domain of hao.ge@linux.dev designates 91.218.175.250 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=EPa0utWkfHNVY+zMAHHY2sSMR9MS9O+TzzOKPOGgRQA=;
+DKIM-Signature: a=rsa-sha256; bh=P3or11Pvjq2bkC+LxHjOU/OPabcCoCOg/amrZ4RXhAk=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798422708; v=1; x=1799027508;
- b=V8PFfl3DfTQGPWJX+efcGz8dQ007ENujN48uivjG/zBSThJ69vkU579C4kHK/v55GtMolf9Q
- f0zWbttSbeKl3u1q/bOOHR+7sTsjeGYu1UuODbloLuAgVqmKWtOKjuPcDL7fQG+NrogvLYoOCLT
- r9Obi58D3HMGuKWELMXRxlOs=
+ t=1798423161; v=1; x=1799027961;
+ b=YF/a+35J4e7/exs+IOWYe1D1fvN1fItV+y3NuNIEd3DTIN94g3W4Kj5ELXBaOMAWQVQfDKNk
+ re3h9Rvto8RaRjCLmGZifVkh3LRJuqz67B8sSKepHUpVaNtFjOntO9YX2QZ11qLoZGm95p22lBk
+ Wvl79qiFreZhc5Tjz9RUGruw=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id a93467964fa0b12e;
-	Mon, 28 Dec 2026 01:51:47 +0000
-X-Mizu-Trace-ID: a93467964fa0b12e
+Received: by smtp.migadu.com with ESMTPS id fca3972fbe8e8509;
+	Mon, 28 Dec 2026 01:59:21 +0000
+X-Mizu-Trace-ID: fca3972fbe8e8509
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <9d5e55ea-2595-42b9-922d-a2450e84067a@linux.dev>
-Date: Mon, 28 Dec 2026 09:51:42 +0800
+Message-ID: <1cf2c421-5d8b-4287-be18-32657330428e@linux.dev>
+Date: Mon, 28 Dec 2026 09:59:07 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: vmscan: do not rotate locked folios to the LRU tail
-To: Xiang Liu <liuxiang.277@bytedance.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- Barry Song <baohua@kernel.org>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
- David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Kairui Song <kasong@tencent.com>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-References: <20261227101357.990838-1-liuxiang.277@bytedance.com>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <20261227101357.990838-1-liuxiang.277@bytedance.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [PATCH v2 3/3] mm/percpu: shrink obj_exts when profiling or
+ kmemcg is disabled
+To: Suren Baghdasaryan <surenb@google.com>
+Cc: david@kernel.org, vbabka@kernel.org, dennis@kernel.org,
+ abhishekbapat@google.com, souravpanda@google.com, tatashin@google.com,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, akpm@linux-foundation.org
+References: <20261227192409.3379080-1-surenb@google.com>
+ <20261227192409.3379080-4-surenb@google.com>
+Content-Language: en-US
+From: Hao Ge <hao.ge@linux.dev>
+In-Reply-To: <20261227192409.3379080-4-surenb@google.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: E0C86C0004
-X-Stat-Signature: 96rs9rs7mytxo3c64wd7tu1i9yzto644
-X-Rspam-User:
+X-Stat-Signature: 5ekpncz9w69p4sn4bbhfegjgthd3fe4z
 X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1798422709-830731
-X-HE-Meta: U2FsdGVkX1+UMqiEmQvQ/sNGIG//Sd0JxtFWmzDZh2+Yx6hjPlFZbpgQLpxgNdlVUGiwXNdpQFFjSfBc19xBXrjQSUuERzlUaA9bYor5fJOdFlWjBUpFNTiDx13uS99je4I52x5X2whaxSoHf/FTfkECYY+SNShA6/qPa0HMenrn/7GL+DUrsbNoUC7VM4oRADjA8O7niUhjvOVV5zcYhMtFbS/5XtJRJuHkA9+3cTTYHjxr7HCD/LcXx4bb7DjP/02ue5MApRKte3fb8Gre+yy5xhCUYQJPDp6SRwnUz7bJAyxS1OwlEc4IxMDnAAGRx/YKD7OPgo9T4LR7Nk53+udLV0YbZqyIreflvoyioYFPM4sCzY/yzkhh8tGR77RgKr/0Y/ncV8Qk6QnlxwP7zA7VQpzNUYPr6KAPkU+v+bo/bGIJxToLWoW6eGaLWkCkY8RC2/9ASzrYm72Awl/q6/tb5xlfg+tzxPW6T3Bndp0jhAgsOstxAtdUh4534CS1fbljyIYeIVTv3wjsXF4/bd2TG9GN+lSquh9qOIwxqIaaGD/AU//o5GlfqG172pmpE7i75rwVhzR/Qhx6CiMfFjG7och1ZXUNA7W1g+Y0NUyHCEgbjp755Tu8y067haL4W3pTvtc3mqD1uf8viAHuY4vr7hueQccGRrw95+tLqCQ09kp17yaa9Pdlo0dojw2udD5CiuDH4mKBtoLTk4ynYBhxzhjntTdzQwUQniQEegtu5IMW+hUnuLGmDqkgVg2rNNyi7W4HvV/Jv6lz4mUHOi86dgtzu9wGLHVJqF2NMhynmBMKjGlWuvrnpt9hOBa/C0t9mcChAONArHfUsVMFqcbqQ/yU85QNJ0oOnr7XPNE9XR7KP7q7k0KvZ6byQqzru6X79FihTaVxiwXo+dS+WPyR4WksGFNFH/z3OfMTWOekdNH+qFAY+Td2TNFBDXLNovSCNwdVNKq+iK++jow
- 9HhvzFQi
- rZ19P0kQht8y9Sk3Xg1PTL56wCYoXoDjmPl44sTWHNU331vZGIcEKAhNIcieIbD8ftN61rnSQYx+Z0Ng6rQ1e7FkF0TGRQ/XeONoSAgzye5RfvjlW273XLJvB5rnAruCyBDIaUtnof+gQAWkRu7bBoScZCpQl9httuhnEOq5W1itbory9A5VuKAfAQlBdsUiLz1odrKPggYBXZdkN03xg5QcMYlRQi6eqDTK6NtB/1iQZLjqCHa6uUUJNSkfmjYvmyKEO7OtKiEw9wQDDvQx7Fis8TUooOApZAo9grfoZX30kzGrq0giclT/MEhWEOQcCY6yxp18uidaON5P78x7A2BxXyJE9Xn9INPrxCZmxQNvr3nkNEsEsZvIaVtRccPBy4JgAPpF5GAskeaYMNsU6KdT7pAYaAA7lTRdoGrIzWQZoVJ+WP8lOF0i++wPA5BQjwxjj/YJTRJ9WMgY=
+X-Rspam-User:
+X-Rspamd-Queue-Id: 2F64940002
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1798423164-70353
+X-HE-Meta: U2FsdGVkX1/z23onpKkJGtJS8W4uYIlai+6KfpbSLAwVP2yhF542FdVHvUjCZlY3DL+T831pQYFXNTQgWlnwWRI1VS+goT4sUHKYKsbgAy3MfY7ynGVmy66EZ9IMlUfj8SL5hZ8/iWyFN9vboXkfjPttplJDawnN8c2CCMYuzOt6BruXDJoA1llSDitqsRMiX6EzAdcfs7iZxsvks2sp+g4p1ZlHwaDcDXgTUEkm8EZBR8V1OqYqCCVOuznVkGZO/mrtLSXM92Mr0Nq8swfIoBbT+l57cmPp3GdUN9GQOAdpSddA2C+A9qGbnMYR7defiNZ/JD8N4UM4AnFKNtb44bPTPn2rmBXKxg6s3aizW6u1ukvyWSGi1aHex/HBxxGPc+nuHsR3+Vmzp/uXevthd8/CTgvmwkiy1pIYZc4fUt5Q4Yqwm6HhkG+HQGepflr9LxjvUmyPJgD30r6fRvwkxAr3ZfBQ+m5ZvVyz6C7nMTz2QDwRtqGoQN+GvttfFHFr9Q/8UI1zeeBSzUOjY73tHQmTGQJVfbhEqYCt0hKTM2Dxx8Z6z1aTFOn+VbNtt2AM27qQr7aicNJ4eZSOu5fAxmUHiyfBZttJea3Ryt79AVq6FnQwAkaTqDyJhLD3rFPIg56MV0P6duvseeNV3x/LgLjVOAs1M7sXODJobKXuYyIFjsyX06r9WciXpScYsT6KY2t06fxc/LqCobHH2KyjcnvEP+Yzb9MUhcyhsRWItPskrds/rivQpnCAz+DfgRdTMDU3sAcsM/0lwgClGttz0LtHZaagq3uVp+bSFRLMbq8n+ia/AnawJAETK9LVt8zt9COYtn+AWXHpKzv04JFGJ0A458A99heyz0VbWD0YxBDaXCqlgKczV4lN2px6cqqL4vZG8iTvhXKJTFfbheQh3OBI8wPwsrDc0x88whrZM6lArEHs0KRaaXjaMr4EO+8wR7eE4064j90pGcpRtre
+ ShTV+6Wv
+ 0Dl2LaFlI0ajUubFD1eN9y9bpDNTk+Z1jCQpF78qyTvO0ThJ08YSaIssmtvyHcezuJoXukVskyH4CSo0ZyS8NkOS0PyAqN6VV41eRp0MZXiWiQV58cqkzZpXN9pRR6WB6bLZkUcm5QLNWYKPzPrAHw6X8ltAKxEVagTxcCj40ENzvOkduazk5/jX9hUB75f2MRS1FNmIyjgXaBxzAIoG5smp1IITu7HiCsPXwyU47p02wpkpXGsaert6qPYCOzsESL94gQJGsTxPDfqQX6vGumV6b3bQJpqVlh4iGLsZnmwN/q9k9oBQShM16yLoNPVFl2Dm9Gf9NvtSF+WOFKPV61EVtzCX8inNB1Xi1pyKkCfPviRtkk2JxOPKbcJZN675rJxiGFvUI8uyBiThc7iMOgdW0SpQ//SNKPkrxWI7mLx+bAVKyFsdXvvQZVkyYVsO52zJv+whrUPwsSsjNOoBjc1MxEuX7gn86uu9KEl8zP/ZyC59gNKLFjhlzoA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,110 +98,348 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Suren
 
-
-On 12/27/2026 6:13 PM, Xiang Liu wrote:
-> Commit 664208a30604 ("mm: vmscan: put rotation-missed folios at the LRU
-> tail") restores tail placement for folios that may have missed
-> folio_rotate_reclaimable() while isolated: when do_rotate is set,
-> move_folios_to_lru() adds a folio to the LRU tail if it is inactive,
-> unmapped, clean, not under writeback, unreferenced, and has no
-> unexpected extra references.
+On 2026/12/28 03:24, Suren Baghdasaryan wrote:
+> When both CONFIG_MEMCG and CONFIG_MEM_ALLOC_PROFILING are enabled,
+> struct pcpuobj_ext contains both a struct obj_cgroup pointer and a
+> union codetag_ref. If memory allocation profiling is permanently
+> disabled (at boot or after a runtime shutdown) while kmem accounting
+> remains enabled, or if cgroup.memory=nokmem is set while profiling is
+> supported, every dynamic chunk still allocates the full struct, wasting
+> half of its obj_exts vector.
 > 
-> However, move_folios_to_lru() does not check folio_test_locked(folio),
-> unlike folio_rotate_reclaimable() which explicitly skips locked folios.
-> This was noticed while testing that commit under asynchronous I/O
-> workloads (concurrent async swap and file reads), where
-> move_folios_to_lru() placed orders of magnitude more folios at the LRU
-> tail than had actually missed folio_rotate_reclaimable().
+> Mirror struct slabobj_ext by turning struct pcpuobj_ext into a union of
+> the two pointer-sized fields and allocating one or two entries per map
+> bit depending on which features are active. Wrap the definition in
+> NEED_PCPUOBJ_EXT so builds with both configs disabled do not declare an
+> empty union.
 > 
-> Specifically, both file readahead (readahead_folio()) and swap-in
-> readahead (swap_cluster_readahead() and swap_vma_readahead()) drop
-> their temporary folio reference after queuing asynchronous read I/O
-> while keeping the folio locked until I/O completes.  Such an in-flight
-> folio is inactive, unmapped, clean, not under writeback, unreferenced,
-> and satisfies folio_ref_count(folio) == folio_expected_ref_count(folio).
+> When both configs are enabled, record the active entries per chunk in a
+> u8 obj_exts_flags bitmask in the existing 2-byte padding hole between
+> isolated and start_offset (so struct pcpu_chunk does not grow on
+> architectures with 4-byte-aligned int, leaving 1 byte of padding).
+> Storing the layout on each chunk avoids changing the stride for chunks
+> allocated before a runtime profiling shutdown, while allowing chunks
+> allocated afterwards to omit the tag slots as well. The bitmask is set
+> once before the chunk is published under pcpu_lock. In builds with
+> only one of the configs enabled, the helpers fold to compile-time
+> constants with no extra fields or runtime checks.
 > 
-> When shrink_folio_list() encounters such a folio, folio_trylock() fails
-> and leaves it on the put-back list.  move_folios_to_lru() then puts the
-> still-locked folio back at the tail of the inactive LRU list instead of
-> the head, so subsequent reclaim scans immediately re-isolate the same
-> locked folio and repeatedly fail folio_trylock() until the read I/O
-> completes.  Just like a folio with an unexpected reference, a locked
-> folio cannot be reclaimed yet anyway.
+> Fold the availability check into alloc_pcpuobj_ext() (removing
+> need_pcpuobj_ext()) and return true when neither field is needed, so
+> a concurrent shutdown cannot produce a spurious allocation failure.
 > 
-> Skip tail rotation when folio_test_locked(folio) is true in
-> move_folios_to_lru(), matching folio_rotate_reclaimable().
-> 
-> Verified in an 8-vCPU / 12 GiB KVM guest (traditional LRU, MGLRU
-> disabled) under cgroup v2 memory pressure:
-> 
-> 1. Root-cause instrumentation (sampling PG_locked and PG_uptodate right
->     before lruvec_add_folio_tail() in move_folios_to_lru()):
-> 
->     - Mixed anonymous swap + concurrent ext4 file reads (128 MiB memcg,
->       NVMe via virtio-blk): locked tail placements dropped from
->       7,162,589 to 0 (100% were !uptodate file cache folios).
->     - Mixed anonymous swap + concurrent ext4 file reads (256 MiB memcg,
->       null_blk 20us): locked tail placements dropped from 548,649 to 0
->       (100% were !uptodate file cache folios).
->     - Pure swap-in readahead (256 MiB memcg, null_blk 200us, no file
->       reads): locked tail placements dropped from 108 to 0 (100% were
->       !uptodate swapcache folios).
-> 
-> 2. Uninstrumented 5-round alternating runs (before vs after):
-> 
->     - Mixed anonymous swap + concurrent ext4 file reads (256 MiB memcg,
->       NVMe): median pgrotate_file dropped by 21.7% (5,407,206 ->
->       4,233,755).
->     - Pure anonymous streaming swap-out (512 MiB memcg, NVMe, regression
->       check for the original fix): median pgscan_anon (-0.002%),
->       pswpout (+0.002%), and steady-state SwapUsed (-0.004%) were
->       unchanged, with SwapCached staying low (~500 KiB), confirming
->       that the original writeback tail rotation is preserved.
-> 
-> Compiled with W=1 for both CONFIG_LRU_GEN=y and CONFIG_LRU_GEN=n, and
-> tested under CONFIG_DEBUG_VM with zero warnings.
-> 
-> Fixes: 664208a30604 ("mm: vmscan: put rotation-missed folios at the LRU tail")
-> Signed-off-by: Xiang Liu <liuxiang.277@bytedance.com>
+> Signed-off-by: Suren Baghdasaryan <surenb@google.com>
+> Suggested-by: Hao Ge <hao.ge@linux.dev>
 > ---
->   mm/vmscan.c | 8 ++++----
->   1 file changed, 4 insertions(+), 4 deletions(-)
+>  mm/percpu-internal.h |  27 +++++++---
+>  mm/percpu.c          | 120 ++++++++++++++++++++++++++++++++++---------
+>  2 files changed, 117 insertions(+), 30 deletions(-)
 > 
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index 3db55735b862..63f5506d575b 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-> @@ -2223,13 +2223,13 @@ static unsigned int move_folios_to_lru(struct list_head *list, unsigned long seq
->   		}
->   
->   		/*
-> -		 * Put clean, unreferenced and unpinned folios that may have
-> -		 * missed folio_rotate_reclaimable() at the tail to avoid
-> -		 * cold/hot inversion.
-> +		 * Put clean, unlocked, unreferenced and unpinned folios that
-> +		 * may have missed folio_rotate_reclaimable() at the tail to
-> +		 * avoid cold/hot inversion.
->   		 */
->   		if (do_rotate && !folio_test_active(folio) && !folio_mapped(folio) &&
->   		    !folio_test_dirty(folio) && !folio_test_writeback(folio) &&
-> -		    !folio_test_referenced(folio) &&
-> +		    !folio_test_locked(folio) && !folio_test_referenced(folio) &&
->   		    folio_ref_count(folio) == folio_expected_ref_count(folio))
->   			lruvec_add_folio_tail(lruvec, folio);
->   		else if (seq == -1UL ||
-> 
-> base-commit: edb1ba61d5cb8543fbb3f23d745a5a87c0530ba3
+> diff --git a/mm/percpu-internal.h b/mm/percpu-internal.h
+> index c9cb948f13f5..d55d7bb530f5 100644
+> --- a/mm/percpu-internal.h
+> +++ b/mm/percpu-internal.h
+> @@ -32,17 +32,29 @@ struct pcpu_block_md {
+>  	int			nr_bits;	/* total bits responsible for */
+>  };
+>  
+> +#if defined(CONFIG_MEMCG) || defined(CONFIG_MEM_ALLOC_PROFILING)
+> +
+> +#define NEED_PCPUOBJ_EXT
+> +
+> +/* Flags are needed only if both configs are enabled */
+> +#if defined(CONFIG_MEMCG) && defined(CONFIG_MEM_ALLOC_PROFILING)
+> +#define NEED_PCPUOBJ_EXT_FLAGS
+> +#endif
+> +
+>  struct pcpuobj_ext {
+> +	/*
+> +	 * All elements of the union should be pointer-sized to avoid memory
+> +	 * waste.
+> +	 */
+> +	union {
+>  #ifdef CONFIG_MEMCG
+> -	struct obj_cgroup	*cgroup;
+> +		struct obj_cgroup	*cgroup;
+>  #endif
+>  #ifdef CONFIG_MEM_ALLOC_PROFILING
+> -	union codetag_ref	tag;
+> +		union codetag_ref	tag;
+>  #endif
+> +	};
+>  };
+> -
+> -#if defined(CONFIG_MEMCG) || defined(CONFIG_MEM_ALLOC_PROFILING)
+> -#define NEED_PCPUOBJ_EXT
+>  #endif
+>  
+>  struct pcpu_chunk {
+> @@ -71,6 +83,9 @@ struct pcpu_chunk {
+>  	bool			immutable;	/* no [de]population allowed */
+>  	bool			isolated;	/* isolated from active chunk
+>  						   slots */
+> +#ifdef NEED_PCPUOBJ_EXT_FLAGS
+> +	u8			obj_exts_flags;	/* PCPUOBJ_EXT_* flags */
 
-Thank you for fix.
+Thanks for your work. Perhaps we can simplify this a bit.
+Rather than the u8 obj_exts_flags, we could record the layout
+in the low bits of the obj_exts pointer itself, the way folio->mapping
+does with FOLIO_MAPPING_*:
 
-Looks good to me.
+#define PCPUOBJ_EXT_CGROUP   BIT(0)
+#define PCPUOBJ_EXT_TAG      BIT(1)
+#define PCPUOBJ_EXT_FLAGS    (PCPUOBJ_EXT_CGROUP | PCPUOBJ_EXT_TAG)
 
-Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+static inline u8 pcpu_obj_ext_flags(struct pcpu_chunk *chunk)
+{
+	return (unsigned long)chunk->obj_exts & PCPUOBJ_EXT_FLAGS;
+}
 
--- 
-Best regards
-Ridong
+static inline struct pcpuobj_ext *pcpu_obj_exts(struct pcpu_chunk *chunk)
+{
+	return (struct pcpuobj_ext *)((unsigned long)chunk->obj_exts &
+				      ~PCPUOBJ_EXT_FLAGS);
+}
 
+static inline void free_pcpuobj_ext(struct pcpu_chunk *chunk)
+{
+	pcpu_mem_free(pcpu_obj_exts(chunk));
+}
+
+and in alloc_pcpuobj_ext(), after a successful zalloc:
+
+	chunk->obj_exts =
+		(struct pcpuobj_ext *)((unsigned long)obj_exts | flags);
+
+The vector comes from pcpu_mem_zalloc() (kzalloc/ __vmalloc), so it is
+at least pointer-aligned and the two low bits are free.
+
+This way, we may be able to drop the NEED_PCPUOBJ_EXT_FLAGS branch entirely.
+
+Thanks
+Best Regards
+Hao
+
+> +#endif
+>  	int			start_offset;	/* the overlap with the previous
+>  						   region to have a page aligned
+>  						   base_addr */
+> @@ -81,7 +96,7 @@ struct pcpu_chunk {
+>  	int			nr_populated;	/* # of populated pages */
+>  	int                     nr_empty_pop_pages; /* # of empty populated pages */
+>  #ifdef NEED_PCPUOBJ_EXT
+> -	struct pcpuobj_ext	*obj_exts;	/* vector of object cgroups */
+> +	struct pcpuobj_ext	*obj_exts;	/* vector of object extensions */
+>  #endif
+>  
+>  	unsigned long		populated[];	/* populated bitmap */
+> diff --git a/mm/percpu.c b/mm/percpu.c
+> index 60439d34040a..fe5a277aa802 100644
+> --- a/mm/percpu.c
+> +++ b/mm/percpu.c
+> @@ -1303,27 +1303,82 @@ static void pcpu_init_md_blocks(struct pcpu_chunk *chunk)
+>  }
+>  
+>  #ifdef NEED_PCPUOBJ_EXT
+> -static inline bool need_pcpuobj_ext(void)
+> +#define PCPUOBJ_EXT_CGROUP	BIT(0)
+> +#define PCPUOBJ_EXT_TAG		BIT(1)
+> +
+> +#ifdef NEED_PCPUOBJ_EXT_FLAGS
+> +static inline u8 pcpu_obj_ext_flags(struct pcpu_chunk *chunk)
+>  {
+> -	if (!mem_alloc_profiling_permanently_disabled())
+> -		return true;
+> -	if (!mem_cgroup_kmem_disabled())
+> -		return true;
+> -	return false;
+> +	return chunk->obj_exts_flags;
+> +}
+> +
+> +static inline void pcpu_obj_ext_set_flags(struct pcpu_chunk *chunk, u8 flags)
+> +{
+> +	chunk->obj_exts_flags = flags;
+> +}
+> +#else /* NEED_PCPUOBJ_EXT_FLAGS */
+> +static inline u8 pcpu_obj_ext_flags(struct pcpu_chunk *chunk)
+> +{
+> +	return IS_ENABLED(CONFIG_MEMCG) ? PCPUOBJ_EXT_CGROUP : PCPUOBJ_EXT_TAG;
+> +}
+> +
+> +static inline void pcpu_obj_ext_set_flags(struct pcpu_chunk *chunk, u8 flags)
+> +{
+> +}
+> +#endif /* NEED_PCPUOBJ_EXT_FLAGS */
+> +
+> +static inline bool pcpu_obj_ext_has_cgroup(struct pcpu_chunk *chunk)
+> +{
+> +	return pcpu_obj_ext_flags(chunk) & PCPUOBJ_EXT_CGROUP;
+> +}
+> +
+> +static inline bool pcpu_obj_ext_has_tag(struct pcpu_chunk *chunk)
+> +{
+> +	return pcpu_obj_ext_flags(chunk) & PCPUOBJ_EXT_TAG;
+> +}
+> +
+> +static inline size_t pcpu_obj_ext_stride(u8 flags)
+> +{
+> +	return !!(flags & PCPUOBJ_EXT_CGROUP) + !!(flags & PCPUOBJ_EXT_TAG);
+> +}
+> +
+> +static inline struct pcpuobj_ext *pcpu_obj_ext(struct pcpu_chunk *chunk,
+> +					       int off)
+> +{
+> +	size_t stride = pcpu_obj_ext_stride(pcpu_obj_ext_flags(chunk));
+> +	size_t idx = off >> PCPU_MIN_ALLOC_SHIFT;
+> +
+> +	return &chunk->obj_exts[idx * stride];
+>  }
+>  
+>  static inline void init_pcpuobj_ext(struct pcpu_chunk *chunk)
+>  {
+>  	chunk->obj_exts = NULL;
+> +	pcpu_obj_ext_set_flags(chunk, 0);
+>  }
+>  
+> +/* Returns false only on allocation failure. */
+>  static inline bool alloc_pcpuobj_ext(struct pcpu_chunk *chunk, gfp_t gfp)
+>  {
+> +	u8 flags = 0;
+> +
+> +	if (!mem_cgroup_kmem_disabled())
+> +		flags |= PCPUOBJ_EXT_CGROUP;
+> +	if (!mem_alloc_profiling_permanently_disabled())
+> +		flags |= PCPUOBJ_EXT_TAG;
+> +	if (!flags)
+> +		return true;
+> +
+>  	chunk->obj_exts =
+>  		pcpu_mem_zalloc(pcpu_chunk_map_bits(chunk) *
+> +				pcpu_obj_ext_stride(flags) *
+>  				sizeof(struct pcpuobj_ext), gfp);
+> +	if (!chunk->obj_exts)
+> +		return false;
+> +
+> +	pcpu_obj_ext_set_flags(chunk, flags);
+>  
+> -	return chunk->obj_exts;
+> +	return true;
+>  }
+>  
+>  static inline void free_pcpuobj_ext(struct pcpu_chunk *chunk)
+> @@ -1333,16 +1388,11 @@ static inline void free_pcpuobj_ext(struct pcpu_chunk *chunk)
+>  
+>  #else /* NEED_PCPUOBJ_EXT */
+>  
+> -static inline bool need_pcpuobj_ext(void)
+> -{
+> -	return false;
+> -}
+> -
+>  static inline void init_pcpuobj_ext(struct pcpu_chunk *chunk) {}
+>  
+>  static inline bool alloc_pcpuobj_ext(struct pcpu_chunk *chunk, gfp_t gfp)
+>  {
+> -	return false;
+> +	return true;
+>  }
+>  
+>  static inline void free_pcpuobj_ext(struct pcpu_chunk *chunk) {}
+> @@ -1468,7 +1518,7 @@ static struct pcpu_chunk *pcpu_alloc_chunk(gfp_t gfp)
+>  	if (!chunk->md_blocks)
+>  		goto md_blocks_fail;
+>  
+> -	if (need_pcpuobj_ext() && !alloc_pcpuobj_ext(chunk, gfp))
+> +	if (!alloc_pcpuobj_ext(chunk, gfp))
+>  		goto objcg_fail;
+>  
+>  	pcpu_init_md_blocks(chunk);
+> @@ -1614,6 +1664,13 @@ static struct pcpu_chunk *pcpu_chunk_addr_search(void *addr)
+>  }
+>  
+>  #ifdef CONFIG_MEMCG
+> +static inline struct obj_cgroup **pcpu_obj_ext_cgroup(struct pcpu_chunk *chunk,
+> +						      int off)
+> +{
+> +	/* If cgroup is present, it comes first. */
+> +	return &pcpu_obj_ext(chunk, off)->cgroup;
+> +}
+> +
+>  static bool pcpu_memcg_pre_alloc_hook(size_t full_size, gfp_t gfp,
+>  				      struct obj_cgroup **objcgp)
+>  {
+> @@ -1640,9 +1697,10 @@ static void pcpu_memcg_post_alloc_hook(struct obj_cgroup *objcg,
+>  	if (!objcg)
+>  		return;
+>  
+> -	if (likely(chunk && chunk->obj_exts)) {
+> +	if (likely(chunk && chunk->obj_exts &&
+> +		   pcpu_obj_ext_has_cgroup(chunk))) {
+>  		obj_cgroup_get(objcg);
+> -		chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].cgroup = objcg;
+> +		*pcpu_obj_ext_cgroup(chunk, off) = objcg;
+>  
+>  		rcu_read_lock();
+>  		mod_memcg_state(obj_cgroup_memcg(objcg), MEMCG_PERCPU_B,
+> @@ -1656,15 +1714,16 @@ static void pcpu_memcg_post_alloc_hook(struct obj_cgroup *objcg,
+>  static void pcpu_memcg_free_hook(struct pcpu_chunk *chunk, int off,
+>  				 size_t full_size)
+>  {
+> -	struct obj_cgroup *objcg;
+> +	struct obj_cgroup **objcgp, *objcg;
+>  
+> -	if (unlikely(!chunk->obj_exts))
+> +	if (unlikely(!chunk->obj_exts || !pcpu_obj_ext_has_cgroup(chunk)))
+>  		return;
+>  
+> -	objcg = chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].cgroup;
+> +	objcgp = pcpu_obj_ext_cgroup(chunk, off);
+> +	objcg = *objcgp;
+>  	if (!objcg)
+>  		return;
+> -	chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].cgroup = NULL;
+> +	*objcgp = NULL;
+>  
+>  	obj_cgroup_uncharge(objcg, full_size);
+>  
+> @@ -1695,11 +1754,23 @@ static void pcpu_memcg_free_hook(struct pcpu_chunk *chunk, int off,
+>  #endif /* CONFIG_MEMCG */
+>  
+>  #ifdef CONFIG_MEM_ALLOC_PROFILING
+> +static inline union codetag_ref *pcpu_obj_ext_tag(struct pcpu_chunk *chunk,
+> +						  int off)
+> +{
+> +	struct pcpuobj_ext *ext = pcpu_obj_ext(chunk, off);
+> +
+> +	if (pcpu_obj_ext_has_cgroup(chunk))
+> +		ext++;
+> +
+> +	return &ext->tag;
+> +}
+> +
+>  static void pcpu_alloc_tag_alloc_hook(struct pcpu_chunk *chunk, int off,
+>  				      size_t full_size)
+>  {
+> -	if (mem_alloc_profiling_enabled() && likely(chunk->obj_exts)) {
+> -		union codetag_ref *ref = &chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].tag;
+> +	if (mem_alloc_profiling_enabled() &&
+> +	    likely(chunk->obj_exts && pcpu_obj_ext_has_tag(chunk))) {
+> +		union codetag_ref *ref = pcpu_obj_ext_tag(chunk, off);
+>  
+>  		alloc_tag_add(ref, current->alloc_tag, full_size, ref);
+>  	}
+> @@ -1708,8 +1779,9 @@ static void pcpu_alloc_tag_alloc_hook(struct pcpu_chunk *chunk, int off,
+>  static void pcpu_alloc_tag_free_hook(struct pcpu_chunk *chunk, int off,
+>  				     size_t full_size)
+>  {
+> -	if (mem_alloc_profiling_enabled() && likely(chunk->obj_exts)) {
+> -		union codetag_ref *ref = &chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].tag;
+> +	if (mem_alloc_profiling_enabled() &&
+> +	    likely(chunk->obj_exts && pcpu_obj_ext_has_tag(chunk))) {
+> +		union codetag_ref *ref = pcpu_obj_ext_tag(chunk, off);
+>  
+>  		alloc_tag_sub(ref, full_size, ref);
+>  	}
 
