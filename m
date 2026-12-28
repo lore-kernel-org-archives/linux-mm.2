@@ -1,146 +1,139 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 91C6E606A686
-	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 21:05:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EA63A606A31F
+	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 21:06:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0YpDaQWH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt9dfypD
 Received: by kanga.kvack.org (Postfix)
-	id 2F26A6B00EF; Mon, 28 Dec 2026 16:05:49 -0500 (EST)
+	id E15A76B05B2; Mon, 28 Dec 2026 16:06:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2C9BE6B05B0; Mon, 28 Dec 2026 16:05:49 -0500 (EST)
+	id DC5B56B05B3; Mon, 28 Dec 2026 16:06:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1DDFC6B05B2; Mon, 28 Dec 2026 16:05:49 -0500 (EST)
+	id CDC456B05B4; Mon, 28 Dec 2026 16:06:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id E8E876B00EF
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 16:05:48 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 720FEA070B
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 21:05:48 +0000 (UTC)
-X-FDA: 85594623576.09.C9350A9
-Received: from mail-vk1-f171.google.com (mail-vk1-f171.google.com [209.85.221.171])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 63001180007
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 21:05:46 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=0YpDaQWH;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf06.hostedemail.com: domain of peder.bergan@gmail.com designates 209.85.221.171 as permitted sender) smtp.mailfrom=peder.bergan@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 9A2476B05B2
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 16:06:25 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 8205D1606F6
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 21:06:24 +0000 (UTC)
+X-FDA: 85594625088.13.F290B66
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 5D64A40014
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 21:06:22 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nt9dfypD;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf04.hostedemail.com: domain of devnull+peder.bergan.gmail.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+peder.bergan.gmail.com@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1798491946;
-	b=ZWNrD1L+a9AQCYO60zsZpA+7WCbmql1tU8S63lCqgAkvQLEdmqa0gNCWoJNQ3wFQQ108SJ
-	O6Tx+2ZAJ276WZg3ETiBPlBl3tuLFv7lg6wmKUgHv9vYoF6pNOO67Sz3gEmLbgI2WVOD+i
-	O25Rft0zvrtKwQQ+n6/GJdidCV9H/Bs=
+	t=1798491982;
+	b=X3NG7RLHGeI8VRPW1JWYLY6Z8J2k6rcSczXGxsoDOV2tAupYA7HJaZbtkp/Z4QE38lWfrc
+	Hw6mvUUyRFficSGh6/YY7fXEQoR9kvM3qutlbAP+a8q76+EW9FAJllxCS4CS7lW7D68r9r
+	KrVVXibP5Ei5X247xhloEVxXaE1NnfU=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798491946;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798491982;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=MVqx07XjIVITjTfuplQMDfUM/HPLu+WsdE9KEV8bFok=;
-	b=JeMJAvNYmRfeCngd47Q7X00UNVqPxVKQcC/j2ajcVj7o5cREQ5/96QvmhMOjIvkB2Yineb
-	MahKqYmpbMLcnDgHJIoG+xAa87+7amw1fFYwcEKUmhWXw4Oq5Ov/dLofmt+E3I1zWhSoRu
-	ZfvhhjlLdSPn5R4GR+aC//5jYekPIZY=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=64BexmDRk3r3O1gq+ScPRKIEAa48Vdx4ODN2j0IEZiA=;
+	b=RJYbx5gYtF1P0TN0LmqTMfriO4e+XKfjcOwY3PD39xzVn4SOzDF+5y8pffOlJTOCIwg6/9
+	ezZGMCaJqr4gi1tXbCglQJ+5TZL/C23yIZw8omjaUJwiLGkEM17WLxPt/urMDJKRh5+viG
+	Fu1gEHqf2hjeuO1B0/NnP2mK9pdLk9A=
 ARC-Authentication-Results: i=2;
-	imf06.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=0YpDaQWH;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf06.hostedemail.com: domain of peder.bergan@gmail.com designates 209.85.221.171 as permitted sender) smtp.mailfrom=peder.bergan@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-vk1-f171.google.com with SMTP id 71dfb90a1353d-5f1c795bc47so2684945e0c.2
-        for <linux-mm@kvack.org>; Mon, 28 Dec 2026 13:05:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798491945; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MUfZT7jMYWjAZPe6xq7M5qiwGzdvUdkL3Na2a5iSIX1SDcFsyYwsnBcGR7XB9oSfHp
-         WETpqMoObDdy2Y01X8ekQvygPpBAvbL08qkLEFb7zVkDGg8IxNKlWhIyJ9vdHXgDoVMX
-         /QTUkVPDzYP7nHxfnDK2QgU9Bq2hzu6P4mtEsGiYFh9tq6kgH9cdJ+xB0RoxovS1kpbk
-         uqjSnT+RGYSgXqU0/lk2OTV9ZriraDhbXJMCXTNInYgqxlngReL9c/jRmYD/OI/C2LHe
-         UHdyXEDcT9bLsM7Mm10C2j3aqDi4CWEYWWtf3dhbutjrpVPAI5L4EakUD7pFTQqRrMuP
-         x3Ww==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=MVqx07XjIVITjTfuplQMDfUM/HPLu+WsdE9KEV8bFok=;
-        fh=K00i70gOQH58uiO5iH5WjRzgmHfuNuhRt5pEGseKH+Q=;
-        b=IaLuztb7IRs68pifRZZWd1rQ45bC2KcVN9J6M6l8lt01jMDh/z4RvGHLlYrgi4Vvl5
-         gcx7d18YCTt0CLLQLcfiWnIp/Fy6+o4DfjcZVYcax88JVRjBYbU5Jz8SbkcDutG7MBu0
-         m6gq5bWTix+XjUzVJLmeXnfBVUuPzwyJa8j6OOyslJoGpki4mC0CFobPgoFbZHQ0/LrM
-         gYHzBZZbcH5FJx2pkYNlgnMH5ZUcI8Azq1VBZmXXe1/922XEz/mkmZASqWzmguj+7Zq5
-         yiYSuf2GgFloIy5VJTh4zUktei+h9mEp14FuiMJiyoFTc9UIj/INladb6ZXs6Bho1dBV
-         X39A==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798491945; x=1799096745; darn=kvack.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=MVqx07XjIVITjTfuplQMDfUM/HPLu+WsdE9KEV8bFok=;
-        b=0YpDaQWHShcUzctSNKH4H1Zb46ZUDDJqEnOYL6gPcL0LPZN0lv+uq6YIE5N3wUk/Sp
-         C8yP4ClCxcQXK51Qls48jQpy7rL4BgOUU7cyjWcWun75NAr6SN9YVGEXY9I3q0N7C6Wv
-         A3/AZqYbaYlwIbPvtCgFGhrSealHBcAiJIIuZL58x0R3OB+k7FQFcxK+EV2vQ4s3bHDq
-         YVJuYLwX/gpPUr8AF4DINhf9ggN2lCeXLd6/0mVbXYbNuAz2pnO0A/A/zWG7NfxnZAq8
-         Svv/sUe1za7H++cPbANlJsYKtIOz+Jd6s7Z71B1wpITPk/DzZOdQHoC1XJBpThzCFcKM
-         E73Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798491945; x=1799096745;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=MVqx07XjIVITjTfuplQMDfUM/HPLu+WsdE9KEV8bFok=;
-        b=ZnRB08WywQxSX1BwCjsPuqNy72Q6g4E/SsfS/jQuWZ/RcWG4+T4WvGUF0hUkF/qiWy
-         moPdvbm0URUSBQ+NVMgR4koEBSWNOOaG1rRNkKmprvFBzrvjJ4DtbU/RQYaDtybICHhl
-         3f/S3Zzp29o59Lj4/Y69F9ggFBi0/r8Q+76vqR43Ypr3+z7vi5vHrkMOzyTiba/adUiB
-         XsEjozamlXC0ffnGICrmrxVbF88PRCNHsXeg6vco+evwviR8fZ/j3cB5R2bH0fBS/GXN
-         jK7t1SjG2EJUMAn4KKFoUkYLetd9NJuNbrZVLaiICHXnpZ5fLlVdxV6LH5FLEkpue4AN
-         105Q==
-X-Forwarded-Encrypted: i=1; AL+hErExzkgcpiSuNR5oI6YDEXBL3lKFQxQJ6kdHvatDLQSKKblkKyB/K3EoZyvReLs+Pyf5ZtrA23gQaQ==@kvack.org
-X-Gm-Message-State: AB4q+uEVNx8utFHKEof3n8u+VQpDN1FDS+B/CTFxwphLADtPnwvrQDVX
-	Bn+a7futvVS8UbMpFjls7mI8gqTiUeKBQoZXPFroiBzLfiYbbepgQfsTGiOfA0gRat6bJScG4vM
-	EH79r/IF20bfCMgQjhbppgEkSRIjiUUE=
-X-Gm-Gg: AZFdTZfACSjqzn1Wvj1ZvZ4zaTQ7P+6zdtgOEnHFRxFUxUngduaPL4ktJExECgEVY6B
-	h040Bmuj1v2/bmSPqDscOu4rhlAPhgAbw6asrmbSSPtBAc0nHXYzsbdyw+LQhhsA1ds3uG67Q3L
-	SxgVGfLXRHlWge4CnyiN1LTpZbMMWq0hhI5/GfpoUb2eHR7CJXqN6R9wnhUoF/xiYxrQ/1CU68q
-	/aOGC48uWAw5gKCxmg3D7hdj7wsv0IKjRbcLMCIcF13PRt2vbVNwJeccUMqC9XvDU2edDO2pDJs
-	hTjFiQgH0BiI6cMAyENmAiidf0KDmA+jrGAaOpSk/IoDiv2wnnmv/Z/AZhayDpb8eiMFNsHNxIC
-	UwR0SOhn8BSwDlAFmkTtJVHEdNf0N/6uKHaanH7Y4erN+1ybIfjZt6Bf4d0D3HYUbARH/n6vqMJ
-	IPiTKQA/icAiB15zaxtbEN5HFS1d9Z0aRXXXCjhd1tSxu87P7Vz246C5UiJRQPk5jPwP4L0I1+Z
-	C0QQS47XpfESdpHXi0n1qWX0A==
-X-Received: by 2002:a05:6122:d95:b0:5f0:4e69:57ef with SMTP id
- 71dfb90a1353d-5f1f4bc434cmr6570625e0c.8.1798491945406; Mon, 28 Dec 2026
- 13:05:45 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 28 Dec 2026 22:05:45 +0100
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 28 Dec 2026 16:05:37 -0500
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nt9dfypD;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf04.hostedemail.com: domain of devnull+peder.bergan.gmail.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+peder.bergan.gmail.com@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1")
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id AA32F61139;
+	Mon, 28 Dec 2026 21:06:21 +0000 (UTC)
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798491981;
+	b=F94Ly/r9QLmlR9rwt04LrcBa3U+vHZU2agusmfJrSOJfCsjKxZzW/q2hqt1u87ZZuU6x
+	 m+z1ck9rvg9h3YSYq/Xv4H6pLu7U9wHQAsfmqVSad5t+VlILNZx5W6QU2yvW/QzDa4oSX
+	 pXkBIibzou5yL9xuyKfiaqGuXncyyTtq1SupS6Uckg8j2cJDw7uHtqUGMZq9XgHo5Zizn
+	 mrT3mXKGb4beq6KqFNMZa5YOv2pwKMqTkapdFYntRvJuFdPcos0D+K4dxAjaivbfPlbQ4
+	 fCAkb15bkpLkvR0I/UnPDqw3Ka+fNTv0SK9PxQ3tfBuqYtgjfAY2Xkw92ykUhh0SqNQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798491981;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=64BexmDRk3r3O1gq+ScPRKIEAa48Vdx4ODN2j0IEZiA=;
+	b=V0B3kJxYPCNaeMxw9sC3fHBUFfQHi3Eg1cqtsLg9hP6pLmbWi6IwnUyOeRdIqzlVtJfx
+	 /LjkQidR1ViFQ6wgwvoaMCedW7tL6guX8cRp9AHAAbpscYjxIIqNWDPsUEAFda1NOC1R/
+	 OxeO9fCuSUIwacg7c0o4NkwtC59NT4k/d7BzHdFDLZ/6gzlufoauzan0ZBuFDY3NWbCef
+	 VoAH0aM8Pm81vbdoGtNprM73xUe9DPQB6pIwxVCl8bcp/UMKvPiz+twbSGOel/dnKwfcd
+	 CFn3a15H/2UG3/LTOpUpju1WU3QeGhWhBBwoEto2koMlAY/gdvDziQ5aC3gIDkNLQiw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D0FB81F000DA;
+	Mon, 28 Dec 2026 21:06:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798491981;
+	bh=64BexmDRk3r3O1gq+ScPRKIEAa48Vdx4ODN2j0IEZiA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=nt9dfypD/TcLKmLWO0Tn19416P5eN8nY7TsaGza6HNbRIGOrEAR1g2rBnf+3lgvOK
+	 ellhUSTELlnYz7/PlnRV/kEnk1DnU2EohKrL733HcAqDMWO0wHPdpbIPfxNvGyqGKZ
+	 m1K01BH1AxN/jb1tiGX19inrwWsXInjjJwKk7CKqQQw8aRdvmTF3p7lvw7/uTj+oze
+	 i5Y8jK0wQtG3cJA7+7nT0bsBbGTLwvrRTfvIX34bYJrKWb0JJ6ipAUBZ6/9sQK0+QF
+	 /HQIG+6NLQpmArWQ2K9X1yj0wLjet5I9gTFq0tS+uhchxdAHIB0pAHLsP3q2VCjO+L
+	 WqEXo5R/mfAvg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5C8BB58485;
+	Mon, 28 Dec 2026 21:06:20 +0000 (UTC)
+From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
+Date: Mon, 28 Dec 2026 22:06:13 +0100
+Subject: [PATCH v2] mm/readahead: inline the empty batch check in
+ read_pages()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 22:05:21 +0100
-In-Reply-To: <20261227183714.6ff680df0f82a6f494bfcfb5@linux-foundation.org>
-References: <20261221-perf-readahead-empty-batch-v1-1-70940599ad55@gmail.com> <20261227183714.6ff680df0f82a6f494bfcfb5@linux-foundation.org>
-From: Peder Bergan <peder.bergan@gmail.com>
-Date: Mon, 28 Dec 2026 22:05:45 +0100
-X-Gm-Features: Aa3M54qu1OFNF_jhxyBUe6AtTyl72XO3rjspffuZeJUaeUpf_OgMZ3fPPo1Hg4w
-Message-ID: <CAKHwh-FrcrW2BAj6vhemz4BizjeXbjmMVP_gXKn+yBJe3Nxkfg@mail.gmail.com>
-Subject: Re: [PATCH] mm/readahead: skip read_pages() on cache hits with no
- pending I/O
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
-	linux-mm@kvack.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261228-perf-readahead-empty-batch-v2-1-4b5a499f3cf1@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAETPMmsC/42OQQ6DIBBFr2JYd1rAqrGr3qNxATgKTVEDlNQY7
+ 16wF+hmkjf5ef9vxKMz6Mmt2IjDaLyZpwT8VBClxTQimD4x4ZTXjHMGC7oBHIpe6HQA7RJWkCI
+ oDSVHSetKNqWiJAkWh4P5HPJH92P/lk9UIRtzQgqPIJ2YlM6vjJc4eLD26MkRbXyY3XoMjCyr/
+ toSGTBoaHulVduKvqruoxXmdVazJd2+719w2fQ8+QAAAA==
+X-Change-ID: 20261221-perf-readahead-empty-batch-32eb065b73c0
+To: "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
+ Jan Kara <jack@suse.cz>, Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798491980; l=3731;
+ i=peder.bergan@gmail.com; s=kernel-contributions;
+ h=from:subject:message-id;
+ bh=3OTzGBVIZ8ORDzdAR2evGh9u50RlQENEChX8Gm9LDGQ=;
+ b=Z26tBwth0OhKWdNTT60zHQUs/56GJv5o26lj8tm46XtvruSvkXu3239VjMygxRr6DYADT7Djh
+ A4ZMbuA4MRzC0GVs1C6WSPtJXxPQdxNomdnSl0cmz3p/ZJz1QqiVz94
+X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
+ pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
+X-Endpoint-Received: by B4 Relay for
+ peder.bergan@gmail.com/kernel-contributions with auth_id=1395
+X-Original-From: Peder Bergan <peder.bergan@gmail.com>
+Reply-To: peder.bergan@gmail.com
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: 5yyqy5g4bxyb56gaznenzybpsrddriee
+X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 63001180007
-X-Rspamd-Server: rspam03
-X-Stat-Signature: waz5pjwkdc1b8sfsby7c6zsofnmtoqsq
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1798491946-75758
-X-HE-Meta: U2FsdGVkX19UF4RXiG5fPVOymjJltv6VII/yWYFnUEwLCgcx2vseDnuwX2z+AUXK6d3jexqGiJ1Pp/Nfy7mxsexPcz5ahFzHQ/muHED7jH3/x61yMdXK0LIxFFhCUGz2sIGLzU9AJXXvm6hUEc6KZfW4hbi0xm9kJ+zB6lBfo+xa2+qMNfYRYcQ/o/9GOmAtOdqCcIJyi49EBdcnxhQKwqxOtWYoIuE5r4KZUWr8tq4QHKyODPG0ZI/6BDFfSkmNjhqjBGxVuFyjSgxpQSr9a1L0yVJIA5yo/ycF8rJdVzBvzYCEoq2tqJpb1+UJ+isQRHkXY8NaD/jBW9tde4/KIAUp01K8/TL47YRSQZzjuml3mOFWRnr4Ino/mKMmu2qFTBJoJCjERf4P/6OfJIXuSujS4HxO2Tv6h8Z2U8O/+p6C+XTqUyf2SJcRZNvEwxUmkYBdC0J70Av7c21SQfEvaAmfaTDVdb+ZW5T88bo3Zyx6dDEkAYDtRgVmUVvCpBh4Y577NeiXiroUdUE0TPHZN4kTEDTQvcWuRjaPBQzAnf4jfL7SeUeUYMXu/QDXS72lHoSmh3VCOw6bQIfPGmOyqk06hMf9m2O2LNiGZzq+B/BnkhYYmtvwx77qWfP/dJqZQM1/k1SMFwoHDFZ4Lm4tNu9oC62JmKxD6eOjHQIf9Zamrq0pTHkjhTXxBfkSZSgTSfRckTkQ3z63Dy+YgVjIKHeL/8zG0s1IpPW9eeleSFMTvBDqD2aBSu07puzt+o01JHeA6O7n3M6YSDmvAgq8ExtwdZ+gzLtb+ImrVvN668/UUNSbgr/lH5pOM+ZQpYyu+On63QYsI5Hj0WlEZaXZ0a9URC4MsnmQi6SG038JaOOwFxooQSfRnjS1OB67lpaKVhSkDa3rSbP7NIsp87ZejXbyF/40aHINgiRiN4Z2ZralZDuQItV/MuB4E1UmWZX4YmUS/wQVtHZzRRTU15J
- 0x4JIvgy
- LRbB3/2Sc3A9s8znsjANJy5+x+zEnMkc2Lznq1FOHjGHv2cyLZDZFFruyWMD6GRzU30ZQ1rga7r5IviTQ2UYDYblyzJhjZji9WjVD33AOHv4yE5MNgxWuknU8dfD/GNsB+WssEhi374p/IoTr7dXRQvYeGfN6bryBeqHJOOLVCSMTqRuWIxoD088bClT+/AX/qfBdNk/nZv31ycincExpCuV3uSEL+xiRfsIwmjs4ft5EeDTrUbYGXns3Yvh3j6qF+RImVR2221r2XUhLWSacspjFaxCfZIDpdIhzJry8Ik891pP0WmV1A0RnYkRVM4C+YLxT1rf4bla4HUV6/rTUaRYvNP/zFcUC9AnzTjbrz9irJxostCz8eXwJb+szTySIURiVQTTlbjFtwd3MJqje6f0C7miNOP+kximsj8sIlxX3V9SSFQdxB3gE9SrnXVT9Mzqwk81BoW876w9U8ZI/lV/u8eqxAqEyRIswMqos8na7A3xpxwOsqZYCX59Y7H+QcQyVki0Lnrczcy0o98cxfSg0m1t6xDTY4nRTPmRS6Fnj+UFLyPGEgeJ2GHkkOb2VoH8F3cGGqkMXbrme/3wyUe8rPrfQhJmpvIGFMVYRGuNGIaZE2N+52ti9Jm6Ki/3R8Z/JfRB/Jeo0JRx7L/JZOMa7HXLZPQFqcrGESUvIV/SyOjRPUwgVGtKNv0M8dIQb5MuxzMseYp0jW0lWBbzvr8mruL0g8kC4vdD9BEpXa2LeUp2mw2pIDGNMI9T+0MmJW7JNR50ZsYyR89Y=
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 5D64A40014
+X-HE-Tag: 1798491982-834945
+X-HE-Meta: U2FsdGVkX1/MYiZrIP73Gk0+a8sKgKd7Cgmwo2jRnFAg08Kk7B77w4LD5muP+Ao1indteIsThTMqoOLfQx2xv6l82ro+XY9MxAdf49drngFj52Y0Q7j6e8HUD9ZAk0hIcBDqlNSIlBzZRc2OdMqd92YrntSMxhvn8WZfOy2TTrDo4gQyGutoXMvXJ4j2si4/HqO5zTTeMQQWsYWM8C7yIxJz0h/4t6AxRmRQNMcZGQQ4DitAvthQ8sP0eu+Ni/beG/bKgspAmIMUZgG/XkQy4H5hK8AgGqQQNFEd8DETenAylHTyClEymJ4ZdSN5tu8M6tLDVX9kgJD4LjCGMiimNExHSAuwUTLbGvJqoukP46xTeXR1ayvxiIKkgB3TJxSs2AynRT7hmoHLy5Ig11ke0JM9SIdW9yhxJObyJgF4b8ng8kL819RScT4m+978IjoTNx58ofW9F6UbbOzwkBhcn6z7f46xsr4cuE2pduQfWt2gX1Ahs6+kdPjboo2ZNapIi9NJnJLuEBb7LvFv8cNa1uXpgmnXMpIF6cJ24EYom512nZdCt1nhjgqYUijl/LdUP0j+WpkjoOQ6VUE1rCbCcxUSOSyc0Etwc1c2+u1JLIv7oRfA7YzYSwfdEfwuUAq85QhSU3mWxYvUHoZwBu9LH79i8CmLwN6xs0aeFk332shmSPiOVmXsy3NBHeXr51L4MA8/3Kx9ccdZtmTlJRbS2D2MTn5ehje4orpmniVy/8HIClguFSak8lC86scnfyi7QU7q9QAbtRlVI/qKM6Y1NoV4SpgO3qpnNlrNBK1jrZdk6mDKeKQdxzXgvPCj3isi2lSYwCZ4hZvOwPNC79wZPuDloregqj7rnXbyrtQXie9AkMhLjNi+OFVugCpIU2TVufY1EUBr1uI4l9pxJGjmpES67J7RxVuXlf7OZvND3+S+27kKKPAzAHf45E+RZ76nfJ8DaQ71g9ZL49ACvfn
+ COtZl1i0
+ 0ax2EiGEVywrG/rBdeOgjnsQ/dflLbtbJIxuAh6rKXlZyKQOST0BDICYzVne7QAu4F6cQ5PsHPb8kJuggocVLxMn2gZJMDo9krm0k3o9SnIDSUvUQLLkOy3yWNSrlfxaCJrdyyqoKDMzk+ykUK4qPNAT3YDhnBZQOgCsCezlV6gNRVT9OOajj8C61eDBRQ+A9qt34DiFZahYYvo2QFci1asQBqmOVzvsypilkAdx+w27FBFghz9YHhV8A7lAaX6ihrcTIhsCfDdCeL5ZM0xupD2R08yFzFGne/NlTrGMesyQmju6/7Vj4bYc98WdYAh7bM0+ZaT4SnvMBs2gKogfBcjLXqYFHDvWQk+oYrXEjumVgPS9KOxHMJfytHHvjaNDvuDNgThBU+eBl3mfatzdt7WajkAA1s0iV5V4tMa8cjMkifp73/T2GKWPtm0lvO7oD85MCxpTA5LZKbYGtTSRDTJ8bcCWjCFDK2Gxiv+rJumh4epJnQQMLyJCo4oqR5bPDYstrXAGfQFXu2JC7SmJ7DgCff6G5O+eBH7US5+2IZ5/JNvijRf+U1SC7sYd/nT+WDGULIQoKiBPN/une3CoMVeTGfoVg2UBLUbDA2bicqtdsUUj7kUjbkQB1FwJdQD69o7az7rFgUEbcfjkw9nb7gtzIgO8eujvmWk+QiiqP8Fe+pPikQ7aRWS0SMuUqPL9vIq2l7H1iIzc6OFXkjhElmM4WOtpEoMsG/Lmp3cjbQAnqSCbYJewebvxRW0v3W6X564BrYrw7ZWe7ra4A17sSTzqNW2e3qrMT8dx79pi1ej1k3SSQwiZedtrduDK7OtuecftLI9bvR0dMEr5myn9Uy3WGd0uRBeanSyCDP8TFTB7TctKMNm6htxDZEnBpqtPuORykkVW1da6pAQMWQRDU1doHwBdRF0P5l9nXiuErl0u8lRxAzwVHbnrYZyOJNfHm0UqXd3OSx9T5ZJr8Omp9AwmklEjj
+ k/BWMQIq
+ FhQp+0KnhP39jttVKeE03ucfViJUS8Iy6lYuH6g4pTtcibN7VVvYkRXtZhhHYdY2BJuE9zvQmPBjgPAkKjxVHU+c+FPW52lmLgcJ6LuPl7LJKdbSe7u2VmJ46RKLKyUXaU8uiJw4zfeMADZvw1nXn84ft3hQ6nMrZh+7EUFEz6hwddnkXwrHWA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,20 +142,105 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> But perhaps this would be a better approach?
+From: Peder Bergan <peder.bergan@gmail.com>
 
-Thanks, I tried the wrapper. GCC inlined the check, but Clang 23.1
-folded __read_pages() into read_pages() and kept the call in the
-loop, both with and without ThinLTO.
+page_cache_ra_unbounded() calls read_pages() on every cache hit,
+but only the first hit in a run can have folios to submit. GCC and
+Clang set up a stack frame even when the batch is empty.
 
-With __always_inline on the wrapper, 128 KiB POSIX_FADV_WILLNEED
-calls on a cached ext4 file took 164 ns with GCC, down from 205 ns
-on the unmodified kernel and 171 ns with v1. Both Clang builds
-kept the warm-cache gains from v1.
+Move the count check into a small wrapper. Use __always_inline
+because Clang 23.1 otherwise folds __read_pages() into the wrapper
+and leaves the call in the loop.
 
-I'll use that version for v2. The check is in one place and the
-kernel-doc stays with read_pages().
+On x86-64, I timed repeated POSIX_FADV_WILLNEED calls on a fully
+cached ext4 file. Median time savings over 12 paired runs were
 
-Thanks,
-Peder
+                         128 KiB     2 MiB
+  GCC 16.2                 19.5%     22.7%
+  Clang 23.1               11.0%     16.2%
+  Clang 23.1 ThinLTO        4.8%     11.5%
+
+With GCC the median time per 128 KiB call fell from 205 to 164 ns.
+
+Suggested-by: Andrew Morton <akpm@linux-foundation.org>
+Link: https://lore.kernel.org/r/20261227183714.6ff680df0f82a6f494bfcfb5@linux-foundation.org
+Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
+---
+With GCC on ext4, a 64-page hint with only the second page missing
+took 4.0% longer than v1 and 3.2% less time than the unmodified
+kernel. I saw no consistent speedup in ordinary sequential reads.
+---
+Changes in v2:
+- Move the check and kernel-doc to a wrapper as Andrew suggested.
+- Link to v1: https://patch.msgid.link/20261221-perf-readahead-empty-batch-v1-1-70940599ad55@gmail.com
+---
+ mm/readahead.c | 33 ++++++++++++++++++---------------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
+
+diff --git a/mm/readahead.c b/mm/readahead.c
+index 6e5563290287ed..fbb33c0426ddb0 100644
+--- a/mm/readahead.c
++++ b/mm/readahead.c
+@@ -146,26 +146,12 @@ file_ra_state_init(struct file_ra_state *ra, struct address_space *mapping)
+ }
+ EXPORT_SYMBOL_GPL(file_ra_state_init);
+ 
+-/**
+- * read_pages() - Start IO for a contiguous range of allocated folios in the
+- *                page cache.
+- * @rac: Readahead control.
+- *
+- * When read_pages() returns, it is guaranteed that all of the folios will have
+- * been processed or removed so that ``readahead_count(rac) == 0``. However,
+- * that does not imply that ``readahead_index(rac)`` will be updated to point
+- * to the end of the originally requested range because, for example, the
+- * filesystem may expand the range upwards.
+- */
+-static void read_pages(struct readahead_control *rac)
++static void __read_pages(struct readahead_control *rac)
+ {
+ 	const struct address_space_operations *aops = rac->mapping->a_ops;
+ 	struct folio *folio;
+ 	struct blk_plug plug;
+ 
+-	if (!readahead_count(rac))
+-		return;
+-
+ 	if (unlikely(rac->_workingset))
+ 		psi_memstall_enter(&rac->_pflags);
+ 	blk_start_plug(&plug);
+@@ -192,6 +178,23 @@ static void read_pages(struct readahead_control *rac)
+ 	BUG_ON(readahead_count(rac));
+ }
+ 
++/**
++ * read_pages() - Start IO for a contiguous range of allocated folios in the
++ *                page cache.
++ * @rac: Readahead control.
++ *
++ * When read_pages() returns, it is guaranteed that all of the folios will have
++ * been processed or removed so that ``readahead_count(rac) == 0``. However,
++ * that does not imply that ``readahead_index(rac)`` will be updated to point
++ * to the end of the originally requested range because, for example, the
++ * filesystem may expand the range upwards.
++ */
++static __always_inline void read_pages(struct readahead_control *rac)
++{
++	if (readahead_count(rac))
++		__read_pages(rac);
++}
++
+ static struct folio *ractl_alloc_folio(struct readahead_control *ractl,
+ 				       gfp_t gfp_mask, unsigned int order)
+ {
+
+---
+base-commit: a7074f67f842e58e67310f62c9c6cf7f575798ec
+change-id: 20261221-perf-readahead-empty-batch-32eb065b73c0
+
+Best regards,
+--  
+Peder Bergan <peder.bergan@gmail.com>
+
+
 
