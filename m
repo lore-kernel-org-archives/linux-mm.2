@@ -1,93 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A5113606A31F
-	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 06:47:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3B857606A68A
+	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 07:02:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=V6zAiJ5I
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=btuuKNfh
 Received: by kanga.kvack.org (Postfix)
-	id 720CF6B00EF; Mon, 28 Dec 2026 01:46:59 -0500 (EST)
+	id C24446B00EF; Mon, 28 Dec 2026 02:02:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6D1C36B05B0; Mon, 28 Dec 2026 01:46:59 -0500 (EST)
+	id BD51E6B05B0; Mon, 28 Dec 2026 02:02:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5E9076B05B2; Mon, 28 Dec 2026 01:46:59 -0500 (EST)
+	id B12EF6B05B2; Mon, 28 Dec 2026 02:02:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C91DE6B00EF
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 01:46:58 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id DFA0C1A03B5
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 06:46:56 +0000 (UTC)
-X-FDA: 85592459232.15.93AA10A
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 12140140002
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 06:46:54 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=V6zAiJ5I;
-	spf=pass (imf26.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 93EBB6B00EF
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 02:02:09 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 6D9DAC05C7
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 07:02:07 +0000 (UTC)
+X-FDA: 85592497494.14.67E36C9
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 9E996180006
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 07:02:05 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=btuuKNfh;
+	spf=pass (imf06.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
 	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798440415;
-	b=j8onB5xw1hoi/Pr4avwlB8JC2B0q1GtKd5neZodq0wkD3M9Qe/ID+//occlRpOsTG9AXGM
-	XjrW+grYDRrH0BpetfmnYBqDOuoeNBBws/xV/vYkiNPugqSh167auOftfStEuOaj1ZzR4f
-	derhFOccPIQVVflp944sF88K107+W20=
+	t=1798441325;
+	b=AEf0L/NWCDoyPi+sSp0xHkAhPqavSttqnfMtN/+m/qqbUmncWmqualdOdTu4ddvsByerHd
+	aqvdI7eKgAcpfzQKsZeImtqsSBek7qqIsrHaiYJyNilQMooRJCxGGUJZ3PbEql23ZjN2yy
+	Dbci18h7rAAFvkcdfhPuY7KNSezgzxw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798440415;
+	s=arc-20220608; t=1798441325;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1XqcjOw7yj5CQ70nMrJhjimSwHXAfnyz7YU4/jz/YLc=;
-	b=3kHgbWxOoTuqr9EhC+fVgMxFfbaVSFr8BTpbL0+mUN8oVmVJBJyT3CLYWlyQf13yG19+/e
-	2nfLNq9+fgoX4ikuP3AivBTuY4uLcQ2EoPjxt7CEWNzG7nQVOyuNcEDN7UKoQEhyh0PKee
-	6LnLC5lAqIhUJHYgEe0cnduO5zDUhbE=
+	bh=U0TNDRm7n7wE1meoxTjE3CaIWffwgeT6HlHRy91Z2eA=;
+	b=UQTdVDteyLfKT12SwQhpgQ2Bru0btfhjxowlUPTFeUTR7s5d+tlr6GhPHUVfWUW2iucWAK
+	hBwogDTKH/oXJW6MhHLApuFpgf1dskyp7zeG8u350EfqA/NNJOM7AmgfQGae9xVGsmLl0G
+	qkS5HnhsIpvROW7Y/0oPp+E4mBmwdXU=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=V6zAiJ5I;
-	spf=pass (imf26.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	imf06.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=btuuKNfh;
+	spf=pass (imf06.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
 	dmarc=none
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 741D260F0A;
-	Mon, 28 Dec 2026 06:46:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2CD51F000DA;
-	Mon, 28 Dec 2026 06:46:53 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B63B7406AB;
+	Mon, 28 Dec 2026 07:02:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 696A91F000D9;
+	Mon, 28 Dec 2026 07:02:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798440414;
-	bh=1XqcjOw7yj5CQ70nMrJhjimSwHXAfnyz7YU4/jz/YLc=;
+	d=linux-foundation.org; s=korg; t=1798441324;
+	bh=U0TNDRm7n7wE1meoxTjE3CaIWffwgeT6HlHRy91Z2eA=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=V6zAiJ5Ij+5YksR3lQT8DGcUqVYv49B/WF5L8IS/6daU351rY48yYoUonTQcSae2f
-	 UGpVwRS/TfHfXoEyuE36owqjiG+WuQYBXgiK6HegGQUv9NQoquQx2cxNk30lLMer14
-	 8GdUYrk/bdCxv/WdLLxiboDsDGE+uH1JkDx9tBsE=
-Date: Sun, 27 Dec 2026 22:46:53 -0800
+	b=btuuKNfhdi5OF99K+hf/GGwbtRrLDGgZBhwCnusBNUVTj2G8fPiYNztwfoPJb9o5t
+	 IoxE4jsxDKxKScs9P/kZLHPy8QTfgydvKS/XuE7bRBu65xeEq22iNUJP/zblYNeDnH
+	 nvIDM0arEVZI41qvYRy4+OpYP/w4UVZzxGcmqddc=
+Date: Sun, 27 Dec 2026 23:02:03 -0800
 From: Andrew Morton <akpm@linux-foundation.org>
-To: Qiliang Yuan <qiliang.yuan@linux.dev>
-Cc: "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara
- <jack@suse.cz>, Vishal Moola <vishal.moola@gmail.com>, fujunjie
- <fujunjie1@qq.com>, Roman Gushchin <roman.gushchin@linux.dev>, Usama Arif
- <usama.arif@linux.dev>, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] mm/filemap: read ahead for mmap readers that
- move backwards
-Message-Id: <20261227224653.0c5013ef4c3e02f3748ab255@linux-foundation.org>
-In-Reply-To: <20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev>
-References: <20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev>
+To: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
+Cc: willy@infradead.org, nickolai@csail.mit.edu,
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] xarray: clear the parent slot before freeing the node
+Message-Id: <20261227230203.c305e09df7eeb349dfe45552@linux-foundation.org>
+In-Reply-To: <20261228063013.1878730-1-malhyuk97@gmail.com>
+References: <20261228060024.1838944-1-malhyuk97@gmail.com>
+	<20261228063013.1878730-1-malhyuk97@gmail.com>
 X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 12140140002
 X-Rspam-User:
-X-Stat-Signature: uhzre7mk7nw6nnk8rc7azg7z3urje3oe
-X-Spam-Status: No, score=-6.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Queue-Id: 9E996180006
+X-Rspamd-Server: rspam03
+X-Stat-Signature: 61jdq5yr1swpck6hy4fpmqmcb6ibw9sc
+X-Spam-Status: No, score=-11.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798440414-310397
-X-HE-Meta: U2FsdGVkX181GRtzqyVGLbjSqISwxJvMvgvCfKacYWlhX2NlGzhnblvYIo4NVTgvAFOxUtz9AJq5GJLhCDBX6edR2Z5fIKSelfq7WjaYwjdDiPiCfTdSaUldDmnPXhnEgEZ0tSxtIyxUWDAceBvx1QbfAheXEju6U/O/DdIGF8o4dOPyfKOWRW45MOo/TZZamCW0U3+mJpsxCRI5WtjPr9vsznCcEngdG4uRD9lHq75r9xEkmALNEBGYRp9Zg9tD1K7Xw0Ghtd6bnSqexfMUIgTKPX/8U1nKJwgb8ALuABolbfE8hNTQmixZX9NeQG1a59P9e3TRNPpmtuOg98tkl688FUefmsCeJlkFsREikQ7DcllVlPPaiynKm5nu0I3TrD3gic+6kIC2548O+XSVq18wtpWXaPS9fXYmFkHxygpYIHYZyMhYY3ySM6PpuW0S7svlQETNmAo6Wu6wWAzjR+m7B1kovInZL4C5b5EiOUTLtlccW6NcG8xOKbUhI2PUmQWd3MFNBDnnXd9uaDEf1x5MvpmMdw2QVyhccz8dT9vooG9nVjC9NtV3WoGl1fDXmC1m3mlcQP5joj+d2msPix+UIMQ+YenR0o4shCIp9tEu0CAI3V2OBiH9Fb5/bxRMGYdvmosVuhFeZcUrAyhqVVwsF/DmLFvVJ45Hq3MKpd7MeJY1b+ogIt148xt2ACsx7nZfVPrGGTqUUyDb1M7PJgS/52k0LybULM3WY6SYYE1uKoIDxwodyNwKRm7Tvk2gkwXLilLeY7sYkCoAGsD9CK5RnAdiLaxKFuL+PUruIjlQ/cphRFiQcJCptpn2cn7Tacm0lc/U957MXm9ZqVRNgzMRfy62Z+YWwnlobAumKPSs8He2B3hyfnlM/lbyEqaKp7nPhNfFId+Wt3K/nhwGxwd6ueCG5wBiraQXcsECzmub7suHv1qZcWrF9sGKeHcpgYktQoOdhxqRmtcGo5B
- cdaXyHyu
- GJ6K2Dz8KRWxb0ZbRm4UjkDiQhm1XPQdCVclVcKvMWjfbwlY7KqLuyu3APSbPp5oltMN/Ap07YysKU4rka4JtljWTsRc2MHbzIchE3IEV79tLqn87SwNfLk69QZ+kaV4NI7f61fhbCQJOliW0C3hzgcyYLQvkQ3d0j/niH5/dqhXVGzvzlN2mivn6mPoYBeyyARXiGYAUGFwjtKj8HnS19l98X6/HtlWJvbFNwJ8/HWnfyGHyXqFy1d/x3Vers5qcVrD0PZYUubCE1L4D0u2MT9K37lzYhG1mq+vHklv22iI+cwThRaVVC+se1K+1X/bvs+l3Mrh037FTG8D/blnlWciMgY1hCN5YWWtec6mpAt2bKMUyYaIoD+ZObqn5yHkEfVuiA8MeQdUrGb8IqhoArwWUgR/oDU3AQuPtXpPU19lMGx4DxOKDW3+FldQoklEBWmLM4/LeM3RGLH6szvBFt4nRvTQ7TlzVe8gbd+yK0R+eeoW6v2EHvbMaQsznhz78EUEhWWv9JuGFgASC4oAcmhUXKw==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798441325-164768
+X-HE-Meta: U2FsdGVkX1+cfXow/Qoh/njJ/OOV2fMzTShhZwYVJKiZ4/3FLMg9es+yA0VGQMMZ02YmgQm0Bc+Radj6vbf0or2Vkd02do+FggkPe+GhUMFSUX+U1WIk9oYVA/WgZw70EkfLy6S+f9B4oyfnY6wVr4V6sIoqqhnPMrlK0Rxt/X5zFraO5Mi9I98i2fUwyCcHK4eMSqYpGCvH1ikrHE/gzcS8Av7YhwkBP6HWnPcNenIVGvaSArGJTKQRsJh1gE9vidkRVRI91comiQiPvbh38vL5c6RTgcQm/GhfYc2RVHbODvI2E+fvnT1LcGdBSL9uHV2ascBRUner7/fBJ+Ra2Peg4XjRcaPhJ16cTM5+L9ghV7E2oURLM1GHktwrgEU5x0dEWk+vqgu0OusAyrK7rrAE6PIywOD1mmzBS8yT0TSSI9Xqf2YUTL6yDAWDMH5RBPEBir6nT85eepktH5KRIvbD2U8vpVVdg4jjxiCf3ZlDzik4StiHUdEbAo6mX0QjIjPSfgehk7bNId/+O4uuAqfTWYzmtGt96NFGM6jvHz0Ixwe+jdB0RJEilSpDdQRkNHowEwoKivx/lcfa2COv/MAkS+DPeT5Wo9fVJrJYQJ0X/CHLsbByOhOxIted640GsNL1ZwaGqydSTE8vNmvVdhTSQJVLLnrKgtIl0ydo5WywHR67oqvnsTfghEZKYAtzNMcKnMHlBnlMHRwQFpFEe87pSFlDyccBwHRJz5OQLa7M5S+ToiNExHqWPR7ljQe6fE3nwkHjAOUt/k9F1JMz4mUNVikJL8ZQZy0Wz0XXk3YrctabX9joYBQhJiLQyTzIjekCl0wbxzMQQAktjvBCimeqtVsLwes7MnKQCnmA6pfRrHYKEIT3qOQDF51da+6SeJSzasqJ7CAaMaAKlD7hyHJC2pPQRjKzPe/pmzu671iIlAt85Izh8y/Q4xYIwiuWyJozy2jh/u1o0DSIz4W
+ G9mzt6Hz
+ 5W6OACRcn71t1eCzHLHOSIgfMhaaW/8X8kfhYrHo77OvD8AVNYdNnuGXbphndHc8bluWC17EuH/4beod05URkwRotHICJd988HRrmtoqfnAkePZGt9emezxJaM5MMlZ2PU+2wA6F3ByVD+kn0aQY4Ezb/lV4UBBXytSiXDLXPZucqWu5iA+mfhj/861ruiwQjhqLv92N8uzSc8/YNVC3sx+NmTpMmhjpDHmV8HbHW4HGNllPnfFjHGw2OdgGPkO7vWE9cH5I/deCKYuYiefsVo/dbGApITaPDugacySMZ+DobzFidx0p1Os6tU9mXociUqHvDyEHsgldm167IP/9TsAVt9BA8YC3Ps7kpGR3XS/pmDRJmOQVxlKT+DT0Y831WX+DD6eku/A/Do7hDtKEgXWOAicOEya30rl9oWJ1ejrOYm4Ia3ha4lg+7+Nn403RNrbNKpD4JkYFm9OY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,148 +94,41 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 09 Nov 2026 05:34:10 -0500 Qiliang Yuan <qiliang.yuan@linux.dev> wrote:
+On Mon, 28 Dec 2026 15:30:13 +0900 "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com> wrote:
 
-> A reader that walks a file mapping towards lower offsets gets almost no
-> readahead from mmap faults when the mapping asks for it. glibc's
-> memmove() and memcpy() copy backwards when the destination lies above
-> the source, so this happens to loaders that copy large files out of a
-> mapping, such as LLM inference engines copying model weights out of a
-> safetensors mapping. Both MADV_HUGEPAGE and MADV_SEQUENTIAL read ahead
-> only towards higher offsets, so each fault of such a reader reads just
-> the part it is missing.
-
-Yes.  It's a minority access pattern but we should support it well.
-
-> MADV_SEQUENTIAL was slow for this before 7.2 as well. MADV_HUGEPAGE
-> became much slower in 7.2: since commit 0b9c0aeba938 ("mm/filemap:
-> count only the faulting address as a mmap hit"), the PTEs mapped around
-> a fault no longer count as hits and PMD mappings never did, so a
-> backward reader's mmap_miss passes MMAP_LOTSAMISS after about a hundred
-> folios and readahead stops. Each page after that is read on its own.
+> Hi Andrew,
 > 
-> Patch 1 moves the mmap hit check of filemap_map_pages() into helpers.
-> Patch 2 fixes the regression: on a descending VM_HUGEPAGE fault it also
-> reads the folio below, and it counts a PMD mapping of the faulting
-> address as a hit, as a PTE mapping is. Patch 3 reads the window that
-> ends at the fault on a descending VM_SEQ_READ fault.
+> Thank you for writing the test and for the detailed testing on 2/2.
 > 
-> Reading one byte from each page of a 2 GiB file, last page first, with
-> a cold page cache, read_ahead_kb 8192, in a 32 vCPU VM:
+> I read the test in 1/2 and ran it on a79543c10b20 (gcc, with the ASAN
+> and UBSAN flags of the suite). I added one printf for the counter:
 > 
->                        v7.4-rc2      patched
->   MADV_HUGEPAGE          42.23 s      0.58 s
->   MADV_SEQUENTIAL        52.42 s      0.96 s
+>   without the fix:     2 linked frees, check_free_unlinked() fails
+>   leaf half only:      1, fails
+>   root half only:      1, fails
+>   with the fix:        0, all tests pass (SHIFT=3 and SHIFT=6)
 > 
-> The same walk took 0.53 s with MADV_HUGEPAGE just before
-> 0b9c0aeba938.
-
-Compelling numbers.
-
-> Forward walks take the same time, and a fault on an uncached 2 MiB hole
-> between two cached ranges of a MADV_HUGEPAGE mapping is still mapped
-> with a PMD, 300 out of 300 times with and without the series. Megabytes
-> read and major faults for other access patterns over a 16 GiB file:
+> For 1/2 and 2/2:
 > 
->                                     v7.4-rc2           patched
->   1% random, MADV_NORMAL         1002 MB, 39617      1013 MB, 39617
->   1% random, MADV_HUGEPAGE       1584 MB, 38760      1587 MB, 38756
->   1% stride 64 pages            10503 MB, 2          10496 MB, 2
->   5% random in 2 GiB memcg,
->     MADV_HUGEPAGE                2205 MB, 187416     2225 MB, 187402
-> 
-> The walk above, run as "revwalk FILE" for MADV_HUGEPAGE and "revwalk FILE
-> seq" for MADV_SEQUENTIAL, is below. I can turn it into a selftest if that
-> is wanted.
+> Tested-by: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
 
-We should be very careful with changes to readahead.  It's total
-whack-a-mole - improve one thing and another thing worsens.  afaik
-there is no comprehensive performance test suite for readahead.  It
-would be great to have one but it's a more complex undertaking than one
-might initially expect.
+Thanks.  Me too ;)
 
-I asked fable-5.2 and 6.3-astra to find potential problems which might
-be caused by this series, Please do this yourself when considering
-readahead alterations!
+Where I ran out of gas was in figuring out the worst-case
+userspace-visible runtime effects, which I always want to know when
+recommending a cc:stable.
 
-: [2/3]
-: 
-: The addition of PMD hit accounting changes behaviour for all sorts of
-: access patterns, including ones which have nothing to do with backwards
-: traversal.
-: 
-: In particular, there's a risk of undoing the benefits of Roman's
-: "mm: readahead: make thp readahead conditional to mmap_miss logic".
-: 
-: https://lore.kernel.org/20251006175106.377411-1-roman.gushchin@linux.dev
-: 
-: Consider several processes which inherited a MADV_HUGEPAGE mapping
-: across fork() and are accessing it randomly, in a memcg somewhat
-: smaller than the file.
-: 
-: They share file->f_ra, but each process can independently take a PMD
-: fault on the same cached folio.  These hits could outnumber the misses,
-: preventing mmap_miss from reaching MMAP_LOTSAMISS.  So we could keep
-: doing up to 4MB of IO per random miss, potentially evicting a lot of
-: useful memory.
-: 
-: The folio_test_workingset() check will mitigate this to some extent.
-: 
-: Some modelling of this scenario suggests that the increase in IO could
-: be very large indeed, although the results are sensitive to assumptions
-: about reclaim and workingset detection.  This hasn't been demonstrated
-: on a running kernel.
-: 
-: The reported memcg test has a file eight times the size of the memcg,
-: so cache hits will be relatively infrequent.  The more concerning case
-: is where most of the file fits in memory.
-: 
-: Another concern is that the speculative folio is now allocated before
-: the faulting folio.  If we can only allocate or charge one more 2MB
-: folio, the speculative read gets it and the faulting range can end up
-: populated with small folios.
-: 
-: There's also a race here.  Two threads fault in the same uncached 2MB
-: range and both decide to read the folio below.  One adds that lower
-: folio and the other gets -EEXIST from ra_alloc_folio().  The latter
-: then falls back to do_page_cache_ra(), which can populate the actual
-: faulting range with small folios before the first thread gets to it.
-: 
-: So the check added in v2 for an already populated lower range doesn't
-: entirely close this off.  The result is loss of PMD mappings.
-: 
-: [3/3]
-: 
-: page_cache_sync_ra() limits the request to a single page when
-: blk_cgroup_congested() is true.  The new path calls
-: page_cache_ra_order() directly and can issue a full window of
-: speculative IO under these circumstances, potentially aggravating
-: congestion and increasing latency for competing workloads.
-: 
-: Also, setting ra->order to zero on every descending window means we
-: never get the benefit of increasing folio sizes as the read proceeds,
-: subject to the mapping's minimum folio order.
-: 
-: The faulting page is the last page in the window.  So the fault can
-: be delayed by IO against all the preceding pages, potentially nearly
-: 8MB in the reported test configuration.  With no readahead marker we
-: also lose the opportunity to overlap the next window's IO with
-: processing of the current one.
-: 
-: Both patches
-: 
-: The page cache tells us what all readers of the file have been doing,
-: rather than what this particular reader has been doing.  A cached
-: page above the fault and an uncached page below it can also result
-: from concurrent readers, partial eviction or sparse accesses.
-: 
-: A misprediction can cost an unnecessary 2MB read in [2/3] or almost
-: an entire readahead window in [3/3].  Presumably this will usually
-: correct itself quickly for a sequential reader, although repeated
-: mispredictions are possible with other access patterns.
-: 
-: There's also the additional CPU cost of the XArray lookups on
-: synchronous mmap readahead faults, and the potential for increased
-: page cache pollution and reclaim activity from unused readahead.
+Trusty Sidekick tells me
 
+: This can cause a kernel crash or cause an XArray lookup to return an
+: entry belonging to an unrelated XArray, which the caller may then
+: interpret as an object of the wrong type.
+: 
+: A kernel oops has been demonstrated while reading /proc/net/dev
+: concurrently with network device removal, using artificial delays and
+: controlled reuse of the freed node.  The frequency of occurrence
+: under normal workloads is unknown.
+
+Which is rather a no-brainer, even though it's super-hard to hit. 
+I'll paste in the above and add the cc:stable.
 
