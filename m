@@ -1,148 +1,113 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94254606A31F
-	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 23:51:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 590D2606A31F
+	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 23:54:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=crLwp0Bh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqdIs1Fa
 Received: by kanga.kvack.org (Postfix)
-	id 7E2B16B00EF; Mon, 28 Dec 2026 18:51:28 -0500 (EST)
+	id 1AA006B05B0; Mon, 28 Dec 2026 18:54:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7BBAB6B05B0; Mon, 28 Dec 2026 18:51:28 -0500 (EST)
+	id 15B446B05B2; Mon, 28 Dec 2026 18:54:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6A80C6B05B2; Mon, 28 Dec 2026 18:51:28 -0500 (EST)
+	id 047DC6B05B3; Mon, 28 Dec 2026 18:54:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 43C7B6B00EF
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 18:51:28 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 9DE9C12076F
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 23:51:27 +0000 (UTC)
-X-FDA: 85595041014.12.5FCA96B
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	by imf13.hostedemail.com (Postfix) with ESMTP id A4EEA20008
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 23:51:25 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=crLwp0Bh;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf13.hostedemail.com: domain of tjmercier@google.com designates 209.85.128.45 as permitted sender) smtp.mailfrom=tjmercier@google.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1798501885;
-	b=8n6ktFd9I16oioqhWC7KG6XX4Mq9H+bXBqK9AXceTCgyP7JjyQ3ZSi9gLOaN7f/Bme09nD
-	VlICeKSGKOZe73PjlEmmYkgG6u2wxDaGRzVA71y45S6/VWhDydIrvnWEacb9P4qRKBjDQ1
-	fP3Af30z+ds9TLdJ9Mg3xdizZD2VQMY=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798501885;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id CEBEE6B05B0
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 18:54:48 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 3F547A0752
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 23:54:48 +0000 (UTC)
+X-FDA: 85595049456.13.4AE3EB5
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 4B00420013
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 23:54:45 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fqdIs1Fa;
+	spf=pass (imf31.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1798502085;
+	b=Z6eNOJkntaSVc1g5q58v5OTznGRcLrtwS0uHXCuAoJYtmSTkvaGU8IgWQVeq/DlUb53O6F
+	8/AImDS/76vHaIA3qFeKPxqdtHkCPCMNYBZ/cCwF9zhHoyKpRXRKDFkMajvx0yIpFfoCDN
+	Frwq6aqxOCIzwjwqpGMyp9FkTOXRGzo=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1798502085;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=yKN2+A6wtDjkpmr1dCrgHiddGzJCe3lCbuo0M/aasaY=;
-	b=bnVlcGThk3n/cQVEWICFwUPxpOd9KZkMVkB1Qe+xpeW+Xe2RprB9i9vnY3Y1KHztjaimEJ
-	bMUwoMIGMdpM4hS/QZNHIdcF4mKSap9YspIdxnR8tnFSHtq/SzRyBro1cYLPTQa7vBHUOh
-	Rd+cvXPs/bE9abTZReqLlrjCeATQm1w=
-ARC-Authentication-Results: i=2;
-	imf13.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=crLwp0Bh;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf13.hostedemail.com: domain of tjmercier@google.com designates 209.85.128.45 as permitted sender) smtp.mailfrom=tjmercier@google.com
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a018493d57so342175e9.0
-        for <linux-mm@kvack.org>; Mon, 28 Dec 2026 15:51:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798501884; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QNjgwsB0pw8tSg12jH6FTEz9LgGpppszlaPNd21GlYU2FSwn5Iq/O81sChXGDJkxPq
-         BUqwkjMwTvkP16wEQlYfuIr3MPuOudEhV9szmKlQKIHGgM85LLLEpfAGdwjUpabV/+Ye
-         EZ9+Nsp0LltQeOArGKiUKGgVuBE7FICVEU+J/dk2tzDS654l4SK64o9aNUMVBLe8mw1Q
-         XWOv+EZcEkg0jfC7TdMRtDfr8ITU5D6LA9a5JwJX/o6dHEj57HYkPmXEtfChY1eLAPDQ
-         GT3eAWFRfj/P5JiW7tCZS1CvwB/8cvnDSpU/q00pGskvu7N0ZcOX+laWsNJijzQ9HrQu
-         UOFA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=yKN2+A6wtDjkpmr1dCrgHiddGzJCe3lCbuo0M/aasaY=;
-        fh=2kGYEBlUnoeDC289i36cQQqqcll6velzuYp9IyEaijE=;
-        b=MwLc4/DlbIraq+zsvqzSmxXtVsvY22TSt1mcB8mbmE8VpBy7wujT24HpTI5xMNavPR
-         NxnKcCxm0QNZTRlPTEdTSSXTmxSYjgsdBpIcI/sr97bOiEyOlFzXPn4wT1JMKAoN3Lvz
-         PuKnDAA5o4AruSXdJEQdXM+yfc1v7CCC1/8A/S90HXG0d3hZKt0Lr5dGyHbLoIw1/TWa
-         xVTh8cT3kHmaRJjiWlL2oo6eH98JOLfuPhSKtdnow5xb15UHyK/vD0G/dYRqtFIbP1Oi
-         pEsksszycaegce/jbkB1jLnxu35IyDqQOtbjTK7w9A6ck8oj/h01ZDN6bk54A9xzZ5bX
-         b53Q==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798501884; x=1799106684; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yKN2+A6wtDjkpmr1dCrgHiddGzJCe3lCbuo0M/aasaY=;
-        b=crLwp0BhtMDEDdMZ/Q5JT21jJ/cYDq/BFrL0mbtbsZ7FEfquPBs7clDhyuZhda8zZa
-         D60JpGEE//wYKr1m5petRzDbtIy856rTCUnERn6z+xsBPCbRvIDY9E/IfuJdSf7hFFIY
-         FBNzkzokDO9Mfkg9Mpk9/avVgzURalsLaP4uKJIbzx+teDz65GDy0AUZ7BRvGLL7nlis
-         LU6qWdNfDepypQdYpZUVJUm4N0jU2qotNUPhI2tMeehHr5EyhAbuLmbAS7GyqLSEx2DW
-         V2AmvudEq7829pZwaEfKwEH2+QCa8eqqdAZO12zO+ZJoYkExJAwPZedy1GnPooAZ0PfF
-         JesQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798501884; x=1799106684;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yKN2+A6wtDjkpmr1dCrgHiddGzJCe3lCbuo0M/aasaY=;
-        b=SKnllGSlB3HRa91hMwZ44uSo4VfYyiLwp/okhTFzt4Mscdz6QyFre83O2NT+x5pfIT
-         6UBATNn6J1djLccUmlUTHjfkvKcUAJIVCbKjD0sVmFndEP3Y8yRDwoUkVVUISjxM7R+S
-         06zXBGJwIKmVHwDYnDAMaNBrA/JD5Q6phIvtEpOobS0zQbs6bMYff0EpGhjz6INNgZeb
-         8jKAeiY5DvQi+0vRbri8/f3s25q/7k/89WpdF2LcEewPW/WSK/a6Z7QMLZoSUFpjMrNg
-         FE6MND97k4wuOCySICBzEBYIVyrLMGq5QPVGBH6GfmbZ6W2Y3KdLK6cNcc1n1r75Ajde
-         FWiQ==
-X-Forwarded-Encrypted: i=1; AL+hErGLwxFWii12/zmnNa8fxsszqfM8lx+gRvnTamw4eJ8iGTEgjthFwKECvlsT2gi8WXR3eXVClvyFxw==@kvack.org
-X-Gm-Message-State: AB4q+uE51AR3J8td0LZf6ylezrZFSAhfASfGZ6X6lidDg6uU2khqArc8
-	zVi3w2y5sldk7hn0qAFHw1258oinshPO4pJ8VFMgMCoCW4/oBgT8sb2NVgeVCLgvqZLxHLV4pDN
-	anrYAAawTeuasQCQLILXRbUpLQLNexcSnaRAx8h1n
-X-Gm-Gg: AZFdTZeBRrRPbpIZympAu6HiaP62ih2gys+UOJ8oLisnq5tE/ek6D4ir1sc7d4VNm7O
-	WpHFS/krrR6QE0FGUF/WcM3P5anijWapeEMA7BcE0FtkcDJeCld5t3gM5C4jrtOkJqJuxsj7ZMk
-	TcHTCXYHMmegoyKB44Mn51zmi7WlzrdJGd8Hrq/kTYOSUrq/0d7z59FzLfrWvPoOUI72O1mKtNy
-	opUtEKgB+Ksrbk2pRYycXa7GW6X2t5Y8wa6oMr/CWZos5XYaQRkFL0n+tVC9qXmeQazVOY6b6Xj
-	W+LAqKMc8rcGHQqSYOEk187C/BVjlTEPyiDnNtOzbkX/ecF+a32+qpoNBLy536icsOhUdixPEZs
-	YPlNUQj4fxo9BU73P/6i0SOYWJ7FBh3uevwkFVLie+yISo2WRZpLLusPf+iwm9J+m+cO45+YlM9
-	vUX8z6N5y7GzsmRGs=
-X-Received: by 2002:a05:600c:c116:b0:4bd:8de7:210d with SMTP id
- 5b1f17b1804b1-4bdcdf5a5d2mr2601815e9.9.1798501883749; Mon, 28 Dec 2026
- 15:51:23 -0800 (PST)
+	bh=L9vAWcUO9OMqw8twyGFn0AkUZ4vmL8eVNKvi4rBFunY=;
+	b=DJMyAMtN9gHFAwh3+ZGT63XODbX787B/iAJmtB+UiJRs8X0d9K4vZn5EtX+8DKPzsVEBCz
+	iXDKjqiByPaV5KJL7DU2ObPpBJIvzJod2wvNykdbe9Eiyrp4LiRV3sdapHxl+jMuD6R7Gq
+	n0TfX0jUukE37aLre4FkrtlaIC3Kx5U=
+ARC-Authentication-Results: i=1;
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fqdIs1Fa;
+	spf=pass (imf31.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 27C86444DF
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 23:54:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E1E51F00AE9
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 23:54:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798502084;
+	bh=L9vAWcUO9OMqw8twyGFn0AkUZ4vmL8eVNKvi4rBFunY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=fqdIs1FaU28DwWgE3OVHZ/hsmNyReIA4evQql36di8DCQT/J0eb1Q2v/MrJY+ZIW6
+	 t7h3snsXl+XD5LKfD9daYKDTma+QkgiwxvUhPBoitNhO9haVJAPoEpm6cVFLrHB4/b
+	 Vz4UzTbN2NUD+0X4zYYa6tKud/Fwim4yDAkEl0S7uBk5cP+GZC4K2m6nWIfumMtAAR
+	 5VwSbY2mTQfnempbPkIK3beXURTVmW6TUf+3ZPo0AGDvwf+EGISg6H1vmhfMIuHtXn
+	 0KoM8xtrDj7ZBo+Mf1pabw0THoXCUtUMo/kb6VJcATfqNk4lzCfw0akO6OPGbASCEa
+	 jDE00uphQupDQ==
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-95270c9b52eso640621085a.0
+        for <linux-mm@kvack.org>; Mon, 28 Dec 2026 15:54:43 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGn6LIsBuIQ27gbP7RrbznkgSDXN7V8DMwI11YakNB1vr8bp9QG9KGIlNyipOKY6jHdo51GzJB3jw==@kvack.org
+X-Gm-Message-State: AB4q+uGK4w5iH5xe5YBijLBMbvJkQQdssuoIiuYj8uxadawm+7aSZ+Ow
+	xqD5tjt37wpgZ34FzybmLH0abyl/C7tUEOZOHcwu2L6ALhJ5N5rbIYd7cI27kGhLx0TmukKlmdC
+	I/thQ74LpSEdsKQb/3gqvys9jSuDTOzw=
+X-Received: by 2002:a05:620a:f03:b0:93e:c12c:f147 with SMTP id
+ af79cd13be357-9562c0043f2mr4030335585a.81.1798502083354; Mon, 28 Dec 2026
+ 15:54:43 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261220020240.1706607-1-shakeel.butt@linux.dev>
- <50e92efa2fbec41802a865ceec2c0a61@kernel.org> <ayrrKHpU4Ujs0zcN@linux.dev>
-In-Reply-To: <ayrrKHpU4Ujs0zcN@linux.dev>
-From: "T.J. Mercier" <tjmercier@google.com>
-Date: Mon, 28 Dec 2026 15:51:11 -0800
-X-Gm-Features: Aa3M54rMFDWm7Vk3qpHrBsLHarfvUYqYwaZtHjcOs9-c9qRHjAuj6VT-e-JUacg
-Message-ID: <CABdmKX3jJ95bnEN3Bj-Wy-1P32rPow71bZGWBoGntXgfzA60NQ@mail.gmail.com>
-Subject: Re: [PATCH v5 0/8] cgroup: don't hold cgroup_mutex for cgroup.kill
- and cgroup.freeze
-To: Shakeel Butt <shakeel.butt@linux.dev>, Tejun Heo <tj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Christian Brauner <brauner@kernel.org>, 
-	Oleg Nesterov <oleg@redhat.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Suren Baghdasaryan <surenb@google.com>, Usama Arif <usama.arif@linux.dev>, 
-	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, sashiko-bot@kernel.org
+References: <20261227122107.169580-1-matthias.goergens@gmail.com>
+ <20261227122107.169580-2-matthias.goergens@gmail.com> <CAGsJ_4x4C3fZjPFKfecu+MRwJkJ2S4X3k8TLu3Qqgdq7Dj2f8Q@mail.gmail.com>
+In-Reply-To: <CAGsJ_4x4C3fZjPFKfecu+MRwJkJ2S4X3k8TLu3Qqgdq7Dj2f8Q@mail.gmail.com>
+From: Barry Song <baohua@kernel.org>
+Date: Tue, 29 Dec 2026 07:54:32 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4zezi+HyztTteNKD=AarNYVTPe+wdUwmy+1Gohzu=GNPg@mail.gmail.com>
+X-Gm-Features: Aa3M54p18rLdFV3qgTgPTx_PKr8ywIOh2aPrGWR-nn_bkizHiziLwvxwpX9qk68
+Message-ID: <CAGsJ_4zezi+HyztTteNKD=AarNYVTPe+wdUwmy+1Gohzu=GNPg@mail.gmail.com>
+Subject: Re: [PATCH 1/3] mm/vmscan: wait for a contended rmap lock before
+ giving up on reclaim
+To: Matthias Goergens <matthias.goergens@gmail.com>
+Cc: akpm@linux-foundation.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+	Lance Yang <lance.yang@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Kairui Song <kasong@tencent.com>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Minchan Kim <minchan@kernel.org>, 
+	Oleksandr Natalenko <oleksandr@natalenko.name>, Brian Geffon <bgeffon@google.com>, 
+	Steven Barrett <steven@liquorix.net>, Suleiman Souhlal <suleiman@google.com>, Yu Zhao <yuzhao@google.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: k9e899xghmzxhcwa3ccp7hkxjqfgnb18
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Rspam-User:
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 4B00420013
+X-Stat-Signature: jzkecmrkoje4ctphg941dw3aodtuko13
+X-Spam-Status: No, score=-6.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: A4EEA20008
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1798501885-504085
-X-HE-Meta: U2FsdGVkX1/dtoBratn6zDn41MaykoanWfAuEvwQ38EU2AbZuP8F0VfA5uBP3FtHLdqcDzCWMKpxeiHwZfqYKcj3AtDv1AKO8o6Twx87F18OiFBujY3Zw+Oe9swfnEDfCVMWiiRut5LBfyEjxXlosFmffGnpcLRj5j2GnuD/8H1IEUb9HRlIPcsOBfi6SAHfzYcjndi2a/VvD1xTtwTdLrmT6GtmUzTDIA9qZ3FUZpMkfEv1YzdalIorJSA5qQRHxwb1u9Hkqi2NerozFrmkWITuu3tuhbewoZgjCSWcFIwtM0t2mXYI1J2tq5b9M33KmU4GPLFVKh6ux8ufdvRNBoTlmw2MVzPbee9J/PSZY0ZWIgWOOwFX8zLhVwC32PZ/MA6URpvrZJ7uSZUvSZz7wDhxRwiUNLvmBjquXURaaIS6uXMe9qqKn/YaZ40XhHCn46IF0KJdbYca0e1z02HB854eidUlKhHWlY+ZcPWiM+OakELi4VnUNbNiKjtE0EYYuL1/YoVjhr2cFa7wX7/bM8IPF3w6sUB/E1KKKkqztUjkOKUuCw6jpxgtxSWuHXZE7KLtoiKZltfXionEonjEnEPpgK6+Uz6xyUu2VgWC4ySE5brBzd818cNBG/aoPD4haBU44QBprun63KQhA9XELas4YhWncrQiqf5GUzDDxEHWzkt9L12tbHlxynz+xf8KH86fGDY+Gx8rYszF8vah+F0FrMP/uG8l0WLHNda3+xizl4IKvcAnlrVjly83f+p00Pk2RkF0qFmme/HJjdko7Zpw3611EaXEjIURfqmSG2xIxUElEz9ftcOdpd4hz32S8DKlkCRZ7gXO2b6laAWm16XQn/nXZeElTpdhKcT/fzbKJBRENJVD4FHObPU/yjChXo7gDbFXIQZ380SkvHfCR8B/TV65iqy/8KJYFpFsM+80neo8lAZeGLohKk6ONJ8hR2fLriFr9nGtzC49vn7
- XWK+6v0f
- 7hh7h4OlQHZUWKJsRdbyZuRX39KHT0gHhcHNF/GLGNF4s6V5mQG8t1ASbOREDpm25OdRp0UgwGqocJRvo86nosdZ57FJImKgKmsMwCA3L3IYtT0Ko3kWpFPS6ahlMGVGVl4EDfmJdpekqfG7/X1mWe7EUbogfd8cI9VCfgOeipiM+isDUonuIYVZoys9rLe/Wm3dZpB9x4ZhbJGlexQgGFDzhzfGlNqwfT6Cyh1nyMld3y1WuuMarSPZAc+UCMwXmxoQRNVuS0p+sXqcE9aTtyb/JiCVonqe1OVV7mn1rv7Y2ZFLkfIkHJB52ctvlB65kKKaiXtlVw6krXZ8+5/3pJMS//LB3i8aWlz3+uwII5j7EtfSpi5kBTzz/fitPY6b59MlbdoolvhG3sJwuwSqb+YFxuw2RZcRFbTmjyp35Wz9EtigQRa+ACJTAbdnne/2ELv/HOkPgG6aybknd5o++p0QidErzJs9b3enxUPNx+jb2ipkEHENRq5qquxH00etCraWW
+X-HE-Tag: 1798502085-443877
+X-HE-Meta: U2FsdGVkX1+/AGbLjNMzqMchLkQAJfFvzfLlmJtAdLeeYY6+NXqNxHr9Qowvl5L1SIQW5pa/tjsSjwu+fk5KX54MLlrZpCd6u2JElaYbk8ZItyoQJ20wbB+Pz2DC61Ux0VOv64+cL4e7ftmkkTZgJlec2KVXDpRY9j6kNTe876HGPUJ5DOvg9xm1dEiPl5mtPBf/giO7NMpXrJg45yhw6lSSQATICvJwv2MnyAOOqZaZo7wKEwLyOMVSvoHrwQ964zlerR/rhJ6HmN2ezthRx1fi6ReZXKQFu7XVEqbXkmU6CRnUIyjoreHTVH85mBbJ0cHUWGNdPnYlE+KQ5Eq6wef92yYyM/bpT6zFC8cabbItlrDoGJREqZT/87NTBuE47I/D5FTqnyA7KdnpmTYF5MeaUA643wV6xkO4vKbVmEtg/fWCDpQrvse5I4k21KZehnKMaHOBkZOSM2+B6zrFch9SK1V6Cnp/fVLKLeVYZqO78VFYFz1Z78lDI9KVMCNfuCmoi8FQMLZ5nBhWWtSHArcz/0SKhTJ+fpmRgILJWhXQYKdT9CL1TOuRSfwzMXe2TTIL6eTgpTdARtTFSKrn3mfeNyrhP7E8zOjmuSJu2NMvj6OlRJD4fY6VnqtFGIV5+0u4yEa00KDLtjBx0opIK+9AWMlL5kqZgmpZ49h/MbcLCwYOIOkRYLQY9z8Oh+cl6V8G/yHLTxdiOLNKirHqbSpdglXlxh1pIEQ8k1YQfLoVv2C37+5AnFfShnfWAiCu5EGUVu1bYfOUXfhfTBl4q8P4K9gOcColTk+6OTKF2WM5NHwzZmrSpIJPYRMugZD+rw8SICHpIzF1DRb9SYjQYcxp6V7NbQ2T18JQ5uCxZe8fJBJmXWKnEGKgQ830BsRXMi2RaIwzrA0yIEn7L/HN9EQiFR9SgPWVOCTVXoJxOD4RjaJKC63ImsdT6RAE8JzkamPwiVMK6jd05ZxSzzs
+ 4Qm461q8
+ QyNpMIFYnatpYGTn/Hd+O9FU9gHfnEu2vpYNiQpsRJ868AuR0jrnjahBHPSfoWkclknd5a2SaIqGR7mJMY5LZQV5Yrawobl1mg9EJEaKc7Qzn6UkoRHYiCQ2QhPusT6R/r1v3gVj33FOhUS/Sc0i4O096gM49rVm6kTkHq6YTLwqoGBy3s8nar4b+WHe1IzN5axW4CsOyIp0vCIT17j0PX93ZI8xBBsfCUlHQtezF0rlmIC5pEqp9tOcP1tlEYvIh36KVyycxOxTjLooavwyUHUYq8yJjPSzq6553E+mmlKU96XZFwRbu4nf3s2bqxp95thWvFy0gz24iHju/ERmQ8lwva4eCPR7n2He4poOomyZAm7LDP3ujAvfpirWMsIoj4Slm2xDvAyZtl9aR8FkvASg0t1/J8Np3Stx+XlEr4wvMd70mp7Ts/Iz5pIb7dFD4pLxyC09f618Z/S11t0ZWltWQRucyPTMurvPqVB8C5Ot/W10/WEksET6IA2sMwLm8+eaudEbh9yjoDZgK37DgTd4qgb++IopoyC3UT4KkkUQ4/aSv/b0NIFCpeu1A8hAbzm2sRP89nH3EgnIDKkWeLb0guehzLYfCuoTXNmq1CbhNCuM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -151,126 +116,34 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 22, 2026 at 1:29=E2=80=AFPM Shakeel Butt <shakeel.butt@linux.de=
-v> wrote:
+On Tue, Dec 29, 2026 at 6:23=E2=80=AFAM Barry Song <baohua@kernel.org> wrot=
+e:
+[...]
 >
-> On Tue, Dec 22, 2026 at 08:48:31AM -1000, Tejun Heo wrote:
-> > Hello, Shakeel.
-> >
-> > On Sat, Dec 19, 2026 at 06:02:32PM -0800, Shakeel Butt wrote:
-> > > cgroup.freeze (patch 7) doesn't serialize its writers. New cgroups
-> > > inherit the freeze state under css_set_lock. For each cgroup, the wal=
-k
-> > > sets the freeze state from the cgroup's own cgroup.freeze and its
-> > > parent's current state, and updates the frozen state, in one css_set_=
-lock
-> > > section, then sets each of its tasks to the state of the cgroup the t=
-ask
-> > > is in at that moment, and wakes the task up after dropping css_set_lo=
-ck.
-> >
-> > Two problems show up without cgroup_freeze_mutex. Both reproduce with a
-> > sleep added before the walk:
-> >
-> > - 7/8: A second write of the same value returns while the first writer =
-is
-> >   still walking. A second "echo 0 > A/cgroup.freeze" comes back right a=
-way
-> >   with A/B still frozen and its tasks stopped.
-> >
-> > - 8/8: P has no tasks of its own and its child C has cgroup.freeze set
-> >   with a frozen task. On "echo 1 > P/cgroup.freeze", P reports frozen 1=
- at
-> >   once. If "echo 0 > C/cgroup.freeze" comes in before P's walk reaches =
-C,
-> >   C's CGRP_FREEZING_PARENT isn't set yet, so C thaws, P goes back to
-> >   frozen 0 and the task runs until P's walk gets to C. This doesn't hap=
-pen
-> >   at 7/8, which reads the parent's state under css_set_lock.
->
-> Yeah, I missed these. I will fix in next version.
->
-> >
-> > So, the mutex is needed after all. Can you bring it back with a comment
-> > which explains why it's needed? The above should make that more obvious=
-.
-> >
-> > >  - Moves inside the tree: a migration, or a CLONE_INTO_CGROUP fork, b=
-umps
-> > >    a counter in every cgroup whose subtree holds both its source and =
-its
-> > >    destination. The kill walks again if its cgroup's counter changed
-> > >    during a walk, until the writer has a fatal signal pending.
-> >
-> > A writer inside the tree gets SIGKILL from its own first walk and doesn=
-'t
-> > walk again, so a task which moves inside the tree during that walk
-> > survives. With a sleep added after each cgroup's task walk, a task move=
-d
-> > from a cgroup which hasn't been walked yet to one which has is killed w=
-hen
-> > the writer is outside the tree and survives when the writer is inside.
-> >
-> > Patching this up in the loop becomes nasty. Kill and freeze are doing t=
-he
-> > same thing here: push a state down the subtree, apply it to the tasks a=
-nd
-> > catch the tasks which get in while it's in effect. How about unifying t=
-he
-> > two instead of having kill piggyback on the freezer? ie. the cgroups ge=
-t
-> > marked as being killed the same way they get marked as freezing, a task
-> > which gets into a cgroup which is being killed is killed on the spot, a=
-nd
-> > both go through the same walk under the same mutex. Then,
-> > subtree_migrate_seq, the re-walk and the fatal signal test can go away.
-> >
->
-> Makes sense. Will follow this in next version.
+> Could you provide more details about the kernel version you tested,
+> whether you used CLRU or MGLRU, and whether almost all reclaimable
+> folios were subject to rmap lock contention?
 
-Hi Tejun and Shakeel,
+Sorry, I missed your cover letter. This is exactly the extreme case
+I was referring to, which seems very unlikely in real-world workloads.
 
-I like the idea of killing migrators on the spot and dropping
-subtree_migrate_seq, the re-walk, and the fatal_signal_pending()
-check.
+Nevertheless, it is indeed a problem from a correctness perspective,
+and I suspect it would be even more problematic with CLRU?
 
-But putting cgroup.kill under the same cgroup_freeze_mutex brings back
-cross cgroup serialization and priority inversion for OOM killers.
-Getting rid of that is the main motivation in the cover letter. This
-is similar to a problem we already see where LMKD (cgroup.kill) and
-CachedAppOptimizer (cgroup.freeze) stall for seconds on cgroup_mutex
-under memory pressure and / or CPU contention. Moving them to
-cgroup_freeze_mutex avoids stalls from mkdir / migrations, but still
-leaves them exposed to priority inversion / preemption.
+However, the fix might introduce a regression in workloads where rmap
+lock contention is rare and we would rather skip contended folios
+and quickly reclaim other folios. On the other hand, adding a counter
+to detect whether reclaim is stalled due to rmap lock contention
+seems like overengineering.
 
-The freeze and kill walks are preemptible and explicitly call
-cond_resched(), so a low priority background freezer thread holding
-the mutex can easily get preempted and stall a high priority
-cgroup.kill. Both of the races identified here are freeze vs freeze
-races, so cgroup_freeze_mutex is really only needed for cgroup.freeze.
-Could we keep cgroup_freeze_mutex for freeze only, and have
-cgroup.kill track active kills on the target cgroup rather than
-pushing a bit down the subtree under a global mutex?
+Could we wait for the rmap lock only at sc->priority =3D=3D 0?
+This would address two concerns, at least to some extent:
 
-For example, we can keep a per cgroup active_kills list on the target
-cgroup and a global cgroup_active_kills counter for a fast path when
-no kill is running, both protected by css_set_lock. Each cgroup_kill()
-adds a stack-allocated entry holding task_pid(current) onto
-cgrp->active_kills before its walk and removes it afterwards. In
-cgroup_migrate_execute() and CLONE_INTO_CGROUP forks in
-cgroup_post_fork(), when cgroup_active_kills > 0 we check the
-destination and its ancestors under css_set_lock for
-!list_empty(&anc->active_kills) to decide on immediate kills (using
-each entry's struct pid to check the writer's pid namespace for
-SIGNAL_UNKILLABLE pid-ns inits). In cgroup_migrate_execute(), we can
-send SIGKILL inside the same css_set_lock section so it is already
-pending by the time cgroup.kill returns. kill_seq and the per-cgroup
-kill_mutex stay as in v5 to cover a full kill starting and finishing
-between fatal_signal_pending() and cgroup_post_fork().
+1. Unnecessarily blocking on the rmap lock at priorities 2 and 1.
+2. The potential impact on kswapd, as pointed out by Sashiko.
 
-That keeps cgroup.kill off any global mutex while still dropping the
-re-walk and subtree_migrate_seq. What do you think?
+Would priority 0 alone be sufficient to fix the issue you reproduced?
 
 Thanks,
-T.J.
+Barry
 
