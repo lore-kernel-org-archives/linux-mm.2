@@ -1,97 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1A4B7606A330
-	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 23:32:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9D538606A31F
+	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 23:32:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WPrMCFNh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEncaUbd
 Received: by kanga.kvack.org (Postfix)
-	id 2FCB76B05B2; Mon, 28 Dec 2026 18:32:03 -0500 (EST)
+	id 6F6C76B00EF; Mon, 28 Dec 2026 18:32:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2ACF36B05B3; Mon, 28 Dec 2026 18:32:03 -0500 (EST)
+	id 6A7406B05B0; Mon, 28 Dec 2026 18:32:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 19C8C6B05B4; Mon, 28 Dec 2026 18:32:03 -0500 (EST)
+	id 5E5036B05B3; Mon, 28 Dec 2026 18:32:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 001266B05B2
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 18:32:02 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id F0A4C1C4113
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 23:32:00 +0000 (UTC)
-X-FDA: 85594992000.21.D31BDE6
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 3DC856B00EF
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 18:32:58 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 92ADB1A0778
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 23:32:57 +0000 (UTC)
+X-FDA: 85594994394.24.4BFDE77
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 6ADD218000D
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 23:31:59 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WPrMCFNh;
+	by imf18.hostedemail.com (Postfix) with ESMTP id E35731C000C
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 23:32:55 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UEncaUbd;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of roman@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=roman@kernel.org
+	spf=pass (imf18.hostedemail.com: domain of roman@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=roman@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798500719;
-	b=kTyk6RBlYkeELDh+XLsv/+S3VPR++5CXEZntNZRu6/HOM/I5M0OrImEQlZlmpmkeLa60uY
-	DT8Qu/7ozapDglbeymC32Vqc5MnFBQQrupXtWjkRXDatqfSE5u7FTS+lzEpwZ/RxTdYnCI
-	nryQIfSIFEp9MfndhEEd/iiCUgt4Mhk=
+	t=1798500776;
+	b=jEtQP+GI+rjiZL+fVCHhgdzKD7n9qTO7ic8FHXLVsvOmtbszmiVqN4SmmKbaJEMOxIctHV
+	DbEwJnTHUkC2ZId1HY5P/lQNmfWaCwwuMpwdG/NpgJFrBE1E0meRUu3sFJz90jVM0Tu2BB
+	oDiCQJfb/V31oEQO8JnLZSiUC90ODuo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798500719;
+	s=arc-20220608; t=1798500776;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=CxNRfKUgosYfbqV+Zhj9vskTDYh0T34H0vIQh/h+tds=;
-	b=yqciJ9UrM5KUQXBykPJrageZi3MQisOS0Z8Alv/IeYvUXUQTTQ3t1fQP/0HvhYh9hY4aHA
-	AnzmoP7o6s7dNGGGksdUjTNvCuQsSwjQoKULBt7mOgrzF/Ys1I4geG4COIowxMmzwA0gxI
-	s1fknYeu2ErBZVGnRpdipYtrWYEbuEY=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=Ti9VQdxr/BfOSQiWcwBzsDVvlHmng1co0/tYFnAcv3A=;
+	b=4qoX4fZwMW8XMs9d9+HthY+MDWYiCzLRO2x+jYtA3qOCk0A6BG8JfWXxSjjg1IIxJqmvQ8
+	KacpUtMoTmh+WNqQ+SFlXuQ3Bv1DR9eZ+V8tDQr45TNXv5Snsdb4bP9b3lXlVzKP9kcnDb
+	uIpGQZeufNyev5ZkxTd8covVqsyTKAM=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WPrMCFNh;
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UEncaUbd;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of roman@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=roman@kernel.org
+	spf=pass (imf18.hostedemail.com: domain of roman@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=roman@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D5FDE6135E;
-	Mon, 28 Dec 2026 23:31:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F04C1F000DB;
-	Mon, 28 Dec 2026 23:31:58 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 774BC60E88;
+	Mon, 28 Dec 2026 23:32:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 134931F000D9;
+	Mon, 28 Dec 2026 23:32:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798500718;
-	bh=CxNRfKUgosYfbqV+Zhj9vskTDYh0T34H0vIQh/h+tds=;
-	h=From:To:Cc:Subject:Date;
-	b=WPrMCFNhr575zmMKhUzwC+bCKI89WmWSGluc08IB1kfzuYKMxgReqNhdgqIGTIndZ
-	 VhcUDhY0AvcZ9e6m4jEJME9YakmWtdBV5QkXGcRZZHaty9X2qrRmVutfSQ6s+o+DzN
-	 /hUKR9i/MDx8wnd3KfryHEH3mUf02UoQLwAf+AqPhZS2lSROHgAaSx/ZhQqo+1FVSK
-	 Ieu0gfR6FcugXQ75AcBf+N1WN/7+YUhfMdeinmRQBMyAyYItw/DQaS8zxn84Wi3p6V
-	 TRvyOMzTP8AFSMeN7NVWlYKdNQ+LevTt3HpRhCrrr8qKALBskYVsJPWTlTamw8tKp8
-	 K4NdTrWYP2qIA==
+	s=k20260515; t=1798500775;
+	bh=Ti9VQdxr/BfOSQiWcwBzsDVvlHmng1co0/tYFnAcv3A=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=UEncaUbd+LyVU39+xJ0CiMc5DOeL3ibwbw8ynmPAlrbky+wgvfbvST8rACPHcfeoc
+	 59MC1Vi0XOPxFrc9PrZ0ebmKqUTihJI0x8/ebfJSmRDnGAgWie8ofmzr2TMaOuNZUQ
+	 QgMhY2iZky1B4+CknZmG2sws4xlZq5aKXn+5HZtu93vz6P/s87Dy5x8e1+vixYSpTv
+	 bfCAB8ZdIxP9yHG5Pkyiw0sF44fSmY5iLDvWu1UHT2HN+K3kjTN36LGsbZWtFLhMpa
+	 kMSsYwmw64bxoa/xaLm5Wd9EtqRXkwSgBRqZqG3/R6E2MzyFQs4aUCAqTVbfo8nEcq
+	 xCJmYTZs7YHFg==
 From: Roman Gushchin <roman@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Muchun Song <muchun.song@linux.dev>,
-	David Hildenbrand <david@kernel.org>,
-	David Rientjes <rientjes@google.com>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Roman Gushchin <roman@kernel.org>,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH] mm/memcontrol: cap mem_cgroup_get_max() and fix v1 underflow
-Date: Mon, 28 Dec 2026 23:31:49 +0000
-Message-ID: <20261228233155.4193992-1-roman@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+To: sashiko-bot@kernel.org
+Cc: "Andrew Morton" <akpm@linux-foundation.org>,  "Michal Hocko"
+ <mhocko@suse.com>,  sashiko-reviews@lists.linux.dev,  "David Hildenbrand"
+ <david@kernel.org>,  "David Rientjes" <rientjes@google.com>,  "Shakeel
+ Butt" <shakeel.butt@linux.dev>,  linux-mm@kvack.org
+Subject: Re: [PATCH] mm/oom_kill: avoid truncating oom_score_adj to zero in
+ small memcgs
+In-Reply-To: <sashiko-outbox-290723@kernel.org> (sashiko-bot@kernel.org's
+	message of "Mon, 28 Dec 2026 18:59:40 +0000")
+References: <20261227185917.2872668-1-roman@kernel.org>
+	<sashiko-outbox-290723@kernel.org>
+User-Agent: mu4e 1.14.2; emacs 30.2
+Date: Mon, 28 Dec 2026 23:32:54 +0000
+Message-ID: <7ia45wwd3rrt.fsf@castle.c.googlers.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 6ADD218000D
-X-Stat-Signature: mgjcizwfb7taxywbwjg4dr8h7o1j5pxi
+Content-Type: text/plain
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: E35731C000C
+X-Stat-Signature: 6t77m9j7ot4iq4bcphhz9ko98669g5i5
+X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1798500719-378412
-X-HE-Meta: U2FsdGVkX1+Eqa8OCZcGV2f3vbREIzcgwlAQI300DleoSuC/9J9pK4ci6qnq9tKcLAZs8Orx6nIDXAiBe/IjjWr8CyX4pFsydHvewCdmdRrGCBR2O7/ZOOTB/ajSuFSuMkS+CnrqZIn18+JeyI82h1X8rYuKLNwRXWBLvWC8EpUiSvaAaDU9SLJULQQpV7e0OEBMYRa5I6Ax83iAZhEVvmohr+K6kV1T07pZXZMM9Bi8Dgv1IKdH8/5tPWL1SEe/iA0EyC5sPOqHsppmPQfXbEE5i/8+W0WN//qaAMScT8X+17sa2h3cMm9RPE7cKFjkTERCp7GENlvTXx2LYeMX6+mCgyzMPzP9F/vkANAcmnz9SGpMR1s9jmPD6ECaYUw2AbPB+fmhEY8j2mAgGG+JzMPC/JL/JY07vJzIFrXtpv8ubGdBrGAX/L488Tp1MIX7w2wYAdvdS/SbZu9PrmLl17TAkXcAaVmvqC/sIONRnT6SFrdBW7ctzETLqvkl4Qu8NVvpH6yrK1JTuKvmDHCV4c+O0u7calGbefo75VVsI1GP5kA+MkZiYaCF51CwkqULJ1S/liSekSCKoYnnjCgAWZgIz2NxixSDX/xhipJZQ0j4UxzCBcYLVN7Sgd0dL8P46YUO0xKLiLRwXhs053ERGJNCJx6GB2IDq070CH6QxZxtihBNsVVfZOdmdWpC5zai3nzA0AE/V9n5Ocbivv9AXQ98Lgz0zy8B1tafwgwuKxuyd209wGouJ913bglRyiprXq8AfH5t4tCXEgxE1St/978yFlrvrUrz6PrN4c2tEf5czoPXZSmnwZGK0GBok5qvnmzwvf+go/LeIpJPYdc9KtnZczOi4lyd2nte8udlTZ8Ga6WWsHT61mzrv/ynb/uIdwzOASEkV8KKQ2JU0KLH22+DpjmBuLWUJNK9scDLYnN7FOzTKZkmaatUjq+aPFRe8F02omOdj2OSD3fDwIB
- xOjp/jn3
- E+1Y1SKDNitnYsi5mrFkyo8VIXIc1el8FVKj+fsKmPsGJJ3GT+6Riz0dxJ9DBz7M4cb+lKJf795LeuhVZC9B97RotnO6MCBjPqdwZ8TOcUCB5cl3RMbjH1Y/8QEdCrZZOQQ6QdU8JUfjqIEaiT+lXl58q+l/rxKx4erhCAnpzCkb9D0whJAuGzNLWlKbwEhZZVNLehM4BQFKdIGhA+11wnOI9vwHcuxtJd4EF15ehP3Hl2Ch2PMdrF7vW0zjYV2cH//bqIDzL7tAGOGyYU+ZnVThQSxWYMTelvh00+SiZx2Ur9Z2XZ+wml8gNbU/m1yBTxiJShwzV0qtXnHz0QX8XenlEr1tf+gICccSRvbbnAUHPQ4+D6/Yt9C8MyTPytFY2Ch5dyV7sYaYva6UMlT2ESYPz/wF/g1G6T5eiKuodwoBkvDzKOmCy9kTM0HnGy0cVubLBWzyHyJQ3iAkW3oPRHQbBeXHITq1y17BHFEfqptxgZK490iMbVdLaqsFXqxnWH57g
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798500775-409159
+X-HE-Meta: U2FsdGVkX19acDl70pWeUq+B1gaWOu4KghVX17qaEELt74SrG84bY/+AtSUq4KAvxJEQwcPAsOlOeKiPJ4tWA1wVoZ5bpW7Ts9Na03nQlcd10d60SgpMhLQsVQrOkSw+bQYw0d4pfQcSFOKT2ZpQ3TGYvmHg7GVezHwPnH4VGirjJt916osdOfByH/FMI32ettchx8C4Itcicwlq7IA4K0jtdqMKvYDIQJ9Kj3B8mbrA7VIdK3cgqMS9pDZlJyYzsdYIlbzhBn7SxOcxzGeUStvtTvM25oi11w6tC7acOR0F/Z9C3wG0gVvMpmLCmpXd5n62RXWI/2sgtnio6GkS3lw9x0i1c2QFDrL+yPdM8twefLb7mHdalR4jdRTG/NhnwwU9vf377IroLrhYthZXMyp9nVpJlSJrI3Vdtpi4o8I3JLHwzjuRg2gop3QJQ3XNrVGWdxECXzwyofd1AFSxJ9SUj/rtAhr5jeWTthi/ulUmg4LArL5bpyymVOq56gkDdM9TaZ2s2EaCGAPewCssgSsAMEtmo59Y/4m7zw+IF/C+mHOvD8ziVl93LaEoZ1738xi5auDOV4NBzJSU/EeIqtowK82LFpSonQVcCzPE5/gr6UbrBNIBMBA2M9UdAsDEy/PX2fEqaC2aK8+dPIoJzJdOAbsRSb4MTCJEE4KO4qiDlQzzcAWjcS230yEdUPhQGniefXv3a15sUMoJC/ikI44QxVESF1EjjQJFV3rWhDRfjF52qePepcu8GOlJkhHezVYRrVD7vAvyfvldJOX1FXYi1Go9gWZOkazMR90Wtftu1McFCyPQJ0aVHTl8Ko84VqqjnskLvGpFIIokSfg/xta11wOXYz9+3cYtLIfMOYbIOFxm1WudqpRhuqIXuR34cJFAaWUaOpjKvbEgS1MzSn2gByvtrhi1puzBHnVcwzMSbffS2fagowfGVGHLc52sSzyyRpYc6mmA482JrKH
+ OA3ya8J3
+ J9aUovYWYl8qZBtRM2kpcnpPkuW0C/BYh//EH32A3Miwna6y6Ce3aB4uh83DXGq/SfeD6MvdHGW8R1sOHK0A/uuch6BzGDyr8PADbU9yzAWiFCXR4OabKvQ3wOVthBRdTFn0Zu10SpiOt8wRdocvCqua6tSC7GM5PA3OYUAFlPZ7moux1O5WsmjD7Z7XHvQg8BUbTW8Ro1BSHbd6gW06FglERFBUXpnkPf6HLgKn0tG7caeUAMrVtvjWcEoF/B4iMaLmRY1JlB+eemuTouTBzGIfE5MNUYDOn0qJNAlLtXOGbfBRK0zlD7Y0lUId16l8gye8XH6hrQkv7kB7nQiQSzoQJDd9r096ea6r4Yqme9tce++a/EQIwMlESyXGL6sGHhDB06N7sLMVTI+Ez8CB4x+6tSbc5rch+/WgDF1c8CtBdA91Cy4VmbtJPy+d7Pp2+oTDKBhRVxEJL8t8TM4hxmXNBlQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,56 +98,69 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A concurrent memory_max_write() setting memory.max to "max" without
-oom_lock lets mem_cgroup_get_max() return PAGE_COUNTER_MAX plus swap.
-On 32-bit, PAGE_COUNTER_MAX is LONG_MAX, so totalpages exceeds
-LONG_MAX and oom_badness() can overflow signed long or wrap negative.
-On cgroup v1, READ_ONCE(memcg->memsw.max) - max can also underflow if
-memory.max and memsw.max are concurrently lowered.
+sashiko-bot@kernel.org writes:
 
-Clamp memory.max to totalram_pages() upfront and use
-min(memsw.max, max + total_swap_pages) for memsw accounting, matching
-constrained_alloc() without counting unusable host swap.
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm: signed wrap and overflow for large totalpages in
+>   oom_badness()
+> --
+>
+> commit 607cda0760ddbbdfd49bc5a6cfcdad6bccd6d7a6
+> Author: Roman Gushchin <roman@kernel.org>
+>
+> mm/oom_kill: avoid truncating oom_score_adj to zero in small memcgs
+>
+> This commit switches oom_badness() from dividing totalpages by
+> OOM_SCORE_ADJ_MAX before multiplying by adj to using mult_frac(),
+> preserving oom_score_adj precision when totalpages is small.
+>
+>> diff --git a/mm/oom_kill.c b/mm/oom_kill.c
+>> index e025efb35e5f8..0f17153a5b1f2 100644
+>> --- a/mm/oom_kill.c
+>> +++ b/mm/oom_kill.c
+>> @@ -246,7 +246,7 @@ long oom_badness(struct task_struct *p, unsigned long totalpages)
+>>  	task_unlock(p);
+>>  
+>>  	/* Normalize to oom_score_adj units */
+>> -	adj *= totalpages / OOM_SCORE_ADJ_MAX;
+>> +	adj = mult_frac((long)totalpages, adj, OOM_SCORE_ADJ_MAX);
+>>  	points += adj;
+>>  
+>>  	return points;
+>
+> [Severity: Medium]
+> Can casting totalpages to signed long wrap negative here and invert
+> oom_score_adj?
+>
+> On 32-bit kernels, PAGE_COUNTER_MAX is LONG_MAX, and mem_cgroup_get_max()
+> adds swap capacity to memcg->memory.max without clamping to LONG_MAX.
+> Because memory_max_write() updates memory.max without oom_lock, a
+> concurrent write during a memcg OOM can pass totalpages > LONG_MAX:
+>
+> CPU0                                CPU1
+> mem_cgroup_out_of_memory()
+>   mem_cgroup_margin()
+>                                     memory_max_write()
+>                                       xchg(&memcg->memory.max,
+>                                            PAGE_COUNTER_MAX)
+>   constrained_alloc()
+>     oc->totalpages =
+>       mem_cgroup_get_max(oc->memcg)
+>   oom_badness(..., oc->totalpages)  <-- (long)totalpages < 0
+>
+> When (long)totalpages wraps negative, mult_frac() flips the sign of adj
+> for every non-zero oom_score_adj.  Protected tasks with negative
+> oom_score_adj get large positive scores and are killed first, while
+> preferred victims with positive oom_score_adj are protected.
+>
+> Even when totalpages equals LONG_MAX with no swap, mult_frac() with
+> adj == OOM_SCORE_ADJ_MAX returns LONG_MAX, so points += adj overflows
+> signed long for any task with points >= 1.  When points is 1, wrapping
+> to LONG_MIN makes oom_evaluate_task() skip the task as unkillable.
 
-Fixes: 8d387a5f172f ("mm/memcg: simplify mem_cgroup_get_max()")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/sashiko-outbox-290723@kernel.org
-Signed-off-by: Roman Gushchin <roman@kernel.org>
----
- mm/memcontrol.c | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+Sashiko is right, but it's a tiny race on 32 bit systems. Anyway, I just
+sent a standalone patch closing this race.
 
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index d2f747b0c561..def1a3e93376 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -1930,17 +1930,13 @@ void mem_cgroup_print_oom_meminfo(struct mem_cgroup *memcg)
-  */
- unsigned long mem_cgroup_get_max(const struct mem_cgroup *memcg)
- {
--	unsigned long max = READ_ONCE(memcg->memory.max);
-+	unsigned long max = min(READ_ONCE(memcg->memory.max), totalram_pages());
- 
--	if (do_memsw_account()) {
--		if (mem_cgroup_swappiness(memcg)) {
--			/* Calculate swap excess capacity from memsw limit */
--			unsigned long swap = READ_ONCE(memcg->memsw.max) - max;
--
--			max += min(swap, (unsigned long)total_swap_pages);
--		}
--	} else {
--		if (mem_cgroup_swappiness(memcg))
-+	if (mem_cgroup_swappiness(memcg)) {
-+		if (do_memsw_account())
-+			max = min(READ_ONCE(memcg->memsw.max),
-+				  max + (unsigned long)total_swap_pages);
-+		else
- 			max += min(READ_ONCE(memcg->swap.max),
- 				   (unsigned long)total_swap_pages);
- 	}
-
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+Thanks
 
