@@ -1,128 +1,148 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0732C606A335
-	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 16:27:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4F09E606A335
+	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 17:01:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=unx/cYk4
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L26uVGhV
 Received: by kanga.kvack.org (Postfix)
-	id E398A6B00EF; Mon, 28 Dec 2026 11:27:21 -0500 (EST)
+	id 64A676B00EF; Mon, 28 Dec 2026 12:01:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DEA8E6B05B0; Mon, 28 Dec 2026 11:27:21 -0500 (EST)
+	id 5D4F26B05B0; Mon, 28 Dec 2026 12:01:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C64406B05B2; Mon, 28 Dec 2026 11:27:21 -0500 (EST)
+	id 49C226B05B2; Mon, 28 Dec 2026 12:01:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 821C66B00EF
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 11:27:21 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id E061240538
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 16:27:20 +0000 (UTC)
-X-FDA: 85593921840.27.DB0D417
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 241E1A0012
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 16:27:18 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="unx/cYk4";
+	by kanga.kvack.org (Postfix) with ESMTP id DBFDA6B00EF
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 12:01:45 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 4D3F31A01AC
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 17:01:45 +0000 (UTC)
+X-FDA: 85594008570.18.29EBF8F
+Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 0DEA4180012
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 17:01:42 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=L26uVGhV;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf15.hostedemail.com: domain of lylin1023@gmail.com designates 209.85.216.52 as permitted sender) smtp.mailfrom=lylin1023@gmail.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798475239;
-	b=fZDVyjkZyrfAXk1dkCXdJVf2WxGjoF1BsElesELS8hs9F/leiOrJALtoOE3lx1NvGvktFs
-	sTHSaOL9qxcoaZkeVXMV3VKlVApBql4vbBEqN1ZW5dpSbQYd/zIWA2BQwGfykD/h0IlGU8
-	x1jLxuI5cV6wq3X04Mx1wknAvpzsdU0=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798475239;
+	spf=pass (imf16.hostedemail.com: domain of liu1298662399@gmail.com designates 209.85.222.175 as permitted sender) smtp.mailfrom=liu1298662399@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1798477303;
+	b=PLlw2VBKDlwqQoKPDucTUoSc3+aJNGvNiaT7aLWbTtwOKqXQaN61Igua6Zf1MYuR3OnfOF
+	eZ6TmKuycRXhGEyQE/IdGE3HrbRNXexOD9KPbo+J8IMWw00Bi/Bq3TMS7tbB/EGdR9zD3p
+	JugjXEtqlhOwyP06em0l8ldZml966LQ=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1798477303;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=0EiBVE9kFBphgUGsGG8Kklyor5eAHwh3WDy4sAjGYkY=;
-	b=HJPoFeY2KPv4km6BwIMl6ijJ6AvWf9GaPeX49tF+p3btqmBc19usQ79LqN/boliRZUF0Mo
-	wk3WLI5zZHljpaJ2xLJ0r/ogp9BVhRnVTYtE10qPxrnlOJlvO4j2v2BFQmgsiRTpKTJzSl
-	UgbtP0G28NEA2oL2anEZnvfNlfJ8COo=
-ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="unx/cYk4";
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=rGyKIcQC5SXRisFU1EoK5jOqYaGYel0VBwLL6xhpEhk=;
+	b=Nb2LerLN+6e48g7DwGQ7mQFTl9NTfsxMi7p7svkkpWXOrtZxBLC3AqUz8ivDyZMJ2NPEcj
+	iW8PiD7eFVJufROFKtK6744pKi7gVJVlaUFZGtJZSA6xLFfY+H/t9b2jyV5NsYLXTQpURp
+	wA66PBMKZ6ggth1L1hky2dA/SSTZS3c=
+ARC-Authentication-Results: i=2;
+	imf16.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=L26uVGhV;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf15.hostedemail.com: domain of lylin1023@gmail.com designates 209.85.216.52 as permitted sender) smtp.mailfrom=lylin1023@gmail.com
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3bbf590f4fdso1823512a91.1
-        for <linux-mm@kvack.org>; Mon, 28 Dec 2026 08:27:18 -0800 (PST)
+	spf=pass (imf16.hostedemail.com: domain of liu1298662399@gmail.com designates 209.85.222.175 as permitted sender) smtp.mailfrom=liu1298662399@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-94b098d8ce5so433983885a.3
+        for <linux-mm@kvack.org>; Mon, 28 Dec 2026 09:01:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798477302; cv=none;
+        d=google.com; s=arc-20260327;
+        b=i7SW0uAFzSZzy00ICuY/B552izlhDH1THpxBa8gSd1UAYfUR+XjBrfyToKUrXClGhq
+         Qk1mdM+imo2Rw9PPb1x86m0paVTi+tAegOX56eEqDNcI4u+jGqc01lBxRGH83SuIpsfs
+         Tmp4u5Gpj4nJbCXpgTWbh/QPrTtrv5DAWM/Pebg4irznvn8r+CwGIYMwk6TLjEH4oy5t
+         79dXhFF1S8aMKpM0GsnEFLlPbl+mSRtBf/hI1R3AJCdtIYbGm2Ibk9rY4P3u0f/EZgfL
+         kaB6q/GkNy21ob9ZT5nqeer0hPGuIimrScXu7f74XKHX6gdNc3Sx9knndQ/DEPXVIvkH
+         KzYg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=rGyKIcQC5SXRisFU1EoK5jOqYaGYel0VBwLL6xhpEhk=;
+        fh=5e1Y59vePGE+RTowvB9iRQ8fMGePdqNiuNINvGBtQPk=;
+        b=r8oIa6q4aUdCZ3gQfQVHfu/HFLJO9quO6LA69aAj5xG5UN/2cQ0eMmvaBj1kZw2EyL
+         8QVW63f8A748pleF/HItpe/+pdLi5LFw2K0qwgTOqXuObB0DlOR+Bun85w0S83qoWCal
+         JX4BRx/TS7Onf5MnyaRDmTQoMaND/DlF9qTeC6/WCppIg5LW2Mb4Hspb1nj06N1bB1oV
+         lXUJMOfV1F2hKdrDO7VLEQCrdMYXN3mB8lGdfqxZdlEh64QaosiaUejsUpA0Slasebyx
+         w5xPBRcJDod+p+/sxtm367d2LYtCC4CCiAFMXsa44cJqCxlW0C20XeWKd3EG7uC8ZmEG
+         37Ug==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798475238; x=1799080038; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0EiBVE9kFBphgUGsGG8Kklyor5eAHwh3WDy4sAjGYkY=;
-        b=unx/cYk4yGvs1HeUpU/40e5WFyyHVhECdtATLp4ZMvunEYxkwmTCaCDytn+LjB61X/
-         qTBzJVN0rZhev+vyR2uBQyfMXMPjkptgSwnY0m9/leCPqudlvlopsz71JWHFWq2F+kym
-         MWSChXW6LCAisZ/ZEWgGdOd6GDMaUPS5hu53WKnSt2NvEl8+g9oIkdoFDGZiA/viiZyi
-         fgyOL5rkL/jocYh+fOKHLUpjNrispU4ZVWGcDR4p+0VVRqia5CDxRsZJWutFABXvLd/9
-         Fa46fnMMOVbW5+nriUPjjJlipRX09hLsNxx4ofTeQdDD5T1NeYxcQhhwV4S1vPDfw4/w
-         53pA==
+        d=gmail.com; s=20260707; t=1798477302; x=1799082102; darn=kvack.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rGyKIcQC5SXRisFU1EoK5jOqYaGYel0VBwLL6xhpEhk=;
+        b=L26uVGhV8ZTvjuMjPOJpylsNqyL9SPa0CFbVFG2Y/8R6ZHiDXMVEKiAlq/sNUSkAJM
+         lmBPKNqQwtPmMJfDo8/LhKQTu516BXtzrgsXButb65BT5T8HD+FUg8/trWJ7eeuIGhwv
+         QeboSbtUm8fxmPfmSIYUdxnnZ5q1+i9m5sRCglUovX+4zIXMofX1OeBiDUE38K8gzzvv
+         DgCKx5W1ROHcvmxsgKQxM5RF8BLkxlqO3N7LL9BsM6U1Fiksusi7IqWUZTJlfZsFox8W
+         mEgO3bFxo7Bfw3xXxG0reOPxUf3btdHjamQETKLE44iakXyC5wWELZDbFo31XxnoliX5
+         ZROw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798475238; x=1799080038;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0EiBVE9kFBphgUGsGG8Kklyor5eAHwh3WDy4sAjGYkY=;
-        b=yQkTYDvvRmPjoUoV5+R2bemSi4krg7YH+VVpfAefgm86J95ggXr86qyU8RaHx8MJms
-         xJMO/pf+vQAj1BoXJ48evvOBzIlXESCUKb2GaGrsazHeUlmFkbkGLvD6TTONxLCp2PDe
-         duLckoPUSiHcjf4oiWoGBtLWqiMbpU/1AW+rmmzQPjFC8S24nNIYZZMgCSw5hTlHJ6/O
-         p9OYG+cw916FKuKn3B41b9JN9AygKjSs3Rl2DraHgVu4ufIAKj3FzV51/uxZk4uM7JyM
-         2b72TJrS3TvulOaHKlvdvyY2a4BM5luZ+n2QpjL9KwBxPDWjDzzx5J7H15yHTPhZcv4U
-         XnNA==
-X-Forwarded-Encrypted: i=1; AL+hErGbguMl3t6Xl0o/t9T4sreNLSxM/NKt9u29fgVi80owKJudApNi0SHsrZyccVbNj31JI/S2t28u1w==@kvack.org
-X-Gm-Message-State: AB4q+uHaA1bNukCom7MNKsUKcrysE+PFbezsakRX5y3B53qbO7M9mShM
-	YTU9uxWjHhBpbT3yEpHjlD1W+mcOS1J+we8YPqxeJvNVugHXf78DUqd10r4j2A==
-X-Gm-Gg: AZFdTZdu9mSbpa/iGWVXitMPH7jUtMdqBEb+gCm5bcUkRUULopHmeuVJ42WlibN67fu
-	CDhS5vw+8p3bhYv3eqQn88RoyLp+OY56UO6QgvzyTC3aOXI+OQMHgP6tb4HMEjYHlny3DO6vDzJ
-	iLL+HAleU5p2NcPNgPGJchwO3u6hYitBn/sfnvsG/SrgVTMvcmL77N+ZskcQfC9CQmpGTDpnPzP
-	u8hueyCWCpOILzu7CN0QokTGp18lcpumiGqdRyKXsx6HkeKq55Nojnkn5FwFOxRKieF8L17dqwb
-	hU9/a/FgIJajb+CFUVADkSJZQIXJ87DM8uEJOwKVDsJGnMI9vujOc+W4N7W2Edp/DmVbKqo/KKs
-	O6QI5E2p4QMM64I4vPcvyiriBj/ui7UxBPAKGc7hafxBH8lTpyCDyFzj8EwwYy4L48P6jIObaXY
-	iDr+ly8rsTFLUCjCgtUZTkc+WNVLHWhs0c6dwRhoerPlxXXs86Gk2WPZb72Uk8mmlrir5Yvzxpu
-	tRyRhL/qqh6uRsPOJfP3GqKiLfVWphodkXoAHF4y0zTiHH5upJyFoHwkqc4SLhrs9e40oImSmw9
-	jiBhn6n3Bk6Z2T5uepeJwZ8o0ZUqIqQPn+kJvGScYGJnbHvOBt0=
-X-Received: by 2002:a17:90b:3c83:b0:3b4:184c:c216 with SMTP id 98e67ed59e1d1-3bbbb8df971mr14630700a91.53.1798475237568;
-        Mon, 28 Dec 2026 08:27:17 -0800 (PST)
-Received: from localhost ([118.150.29.205])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9ae221f3esm49227599a91.0.2026.12.28.08.27.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 08:27:16 -0800 (PST)
-From: Kurt Lin <lylin1023@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Muchun Song <muchun.song@linux.dev>,
-	Oscar Salvador <osalvador@suse.de>,
-	Mina Almasry <almasrymina@google.com>,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Kurt Lin <lylin1023@gmail.com>
-Subject: [PATCH v2] selftests/mm: add a C version of charge_reserved_hugetlb.sh
-Date: Tue, 29 Dec 2026 00:27:03 +0800
-Message-ID: <20261228162704.1405561-1-lylin1023@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1798477302; x=1799082102;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=rGyKIcQC5SXRisFU1EoK5jOqYaGYel0VBwLL6xhpEhk=;
+        b=izgpXxfSv1mErNKACH186UC3pGcdzh6R9z/+rBDbhy5UuXCAxs+ivc2NwWDajjLmWJ
+         THDMLRR3QZ2Zp9HbOz+czD/kf6vHkvWS3wI7gMlTplhk682Cff8GnDmTylC3idpqQ+Bp
+         A16aZv2B7kHNN9M7HVP11Nrm/mqhGasyRoAVOt6EqkpuQHq64Rpx5ViguOkijlAAVIkw
+         GTjGbMqkwEM6VxPxFQRl1zVwa48jTfrWh/+q7GQiOXaHrG1Y71nmIl5zoK+xdiVZJwJc
+         MEuSuX7M489DExekNSVyUhh736FKSjhBYs7XFRJ45ab1daefFcdRyw+jJlO5owwFg3G3
+         8mkw==
+X-Forwarded-Encrypted: i=1; AL+hErGpN87kdgJSqI9q8ySrWDWLHBELG9WFheX10fSbHbLhESriYDNBN6fa+wCe25xMFiU9jPc/TDJLFQ==@kvack.org
+X-Gm-Message-State: AB4q+uGWAK2PS2T8Ar41xuOc/yNmMhlOYagkVaESSyWwQiyaJ/GyCwzz
+	EIrhbp8ZGY/lDCMQhUs9HuGNgfQ6VFNlf9VdceRK7WkMA6ApYRoFLZYZjmr9lM6+eD5mbaYtPR2
+	CoTE4Oj9tXCaBvpBJFFq/iF56SwbYyKQ=
+X-Gm-Gg: AZFdTZeqhydKN+H9tzXtAEOOLVQWQ4zMVXMFBlKVP+b9baIi53JlMpsgp+/jOv0bbhT
+	JRv+LRhgO6rhWnHxrNkx4vNzc5QY5ufbaQ4wR/d0jadMsIVPvfuJxoyqgja+Ax7MqFVqjolm6TQ
+	eBpCj+pXeSEZLK6ob9egj+KvXcW8wb/Mi3a+FM/XOre4K5NpKVAPbEkyMrmHtYBS66J2KnXw6ao
+	klJ1rDanxD5jO3+2dlWpDFxu9WhIT6gXDg78/EMV+rdgnd/xSJJ73QlZUJiIEpta7AukuQnREGI
+	ymkKRS+rdksvJHgJ2/MhFMIPx4KU+sIsxHKxs69NWup7KTo7Kjp0/uKaqEb0Jf72oRpXDHJHLOt
+	8G8bfo7tVg/CH0fvfSdO9X2Byyrw8O+31ywXjh17tyNWY8I4knkR31WaipQ==
+X-Received: by 2002:a05:620a:4721:b0:95d:462a:5d0d with SMTP id
+ af79cd13be357-95d462a6066mr1737821985a.78.1798477302016; Mon, 28 Dec 2026
+ 09:01:42 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 28 Dec 2026 12:01:40 -0500
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 28 Dec 2026 11:57:14 -0500
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: ppw6hxngiyprem6k3nsq3ef8axj9dstj
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 28 Dec 2026 11:38:57 -0500
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 28 Dec 2026 11:13:30 -0500
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 28 Dec 2026 09:06:15 -0500
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 28 Dec 2026 08:53:38 -0500
+From: liu1298662399@gmail.com
+X-Google-Nh-Sender: AW_J_Upay3XjaD8sA0YdoJrD1GnN3391hRQbCfEFKzF3dRdWLVE71LyckTQPQXQJu_xC5jD3xrX5CVhvZmgWp_tsJgPIzXC8bhCk-rwx90EWxV0B3ItwDayTIBVPcZlRG_ahtFm4LpYda8bB7FKj0sbxcmS0MzSDjFj1zQUrX5_cO5zc8KbZAvUaaaExxd1NTcSKvcWiW3nLCy1pyL_30vC3YE78mqkwx9ithxt6erWxKyZT2YdJt7qzj8exaGGUvIiBeA
+Date: Mon, 28 Dec 2026 12:01:40 -0500
+X-Gm-Features: Aa3M54rXOJg9Z4ag65xQxbqLBIW6XXWMZ7ArnRNw7JCh_edgsmYZ4lJcVRipaj8
+Message-ID: <nh-6a77adac-269f-497b-8200-1169bfa299f0@google.com>
+Subject: [PATCH 6.12.y] fs/proc: fix KPF_KSM reported for all anonymous pages
+To: stable@vger.kernel.org
+Cc: linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
+	akpm@linux-foundation.org, david@kernel.org, tujinjiang@huawei.com
+Content-Type: text/plain; charset="UTF-8"
+X-Rspamd-Server: rspam04
+X-Rspam-User:
+X-Rspamd-Queue-Id: 0DEA4180012
+X-Stat-Signature: hzss4ogrgwd5o17i3rzdyx7pdk484qgp
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 241E1A0012
-X-HE-Tag: 1798475238-443751
-X-HE-Meta: U2FsdGVkX19uQPTpbdTfv5IQ4zkoaKz0pD6rTfFQ3XxB1hUw97JHMT/2smYOaJa/ulOaHqkVgHSl/QHT/+FRttXncxuh8b2a9h+tX3PgR+F/vbjJTS2bP/bR8gl/mybIRDE5ruvTPp4rKOJwHXewI/FDSwZzaYnN1Bpola5P8sjbMs5f2ZUIoYsCIvqFDSKobDZLCOgwwvDna8g+elJBwbWLrccoi5shOqz5Up763+5aNoQ21XdJ7xDmlLWvQTkSZ4xH26/+uxN5Sfu4UorsAhVLo1xMuuAis8O8aCQvJV54g2ZNNECruZ+tAuW/dXzi4lnMpMmsc+ewrZfPjPgivpGhaaUZKo7809aU3HZak3bgMTWYicA3FuBOa2fzO6MOU0B/axHdt7oelic1WbrKQ4mTuhNIxqXDGxPt7jaoOWH8w52qEgX5MMEJ+n6epZF97LjYVlUuAWd105yGUSf5kyFIOEJaXSAtONYzn0LHfWIqPruRlrQlH223dwaqF9ed9swmAfOwnnv60fsxFCc+KTKiV2lF7k5IsUbPOsI+2p9aIU3jgXPKeCbuvuo+dOux+qpWzg4Why/RrqsJS46AxtLj17yXLzevkndhAYCE7ZEcZCWV2hr/bY3qqje43KZXesSxuIN1fblLtegOxhi8eZSFchGMEFAPSCVIgf0ik60Okwvn4nDMSSaUb+icYu/MJ0mXYQa8Y+cSlDqOI2EtEDioccS3LcslEwhl4IwsQTbXbLsXwkeTLOpq8/kpGe1uRWFXYiUVvG8v1gXwx7elmAQ18pCg4euBem1ZCts2j0XiV/fJoWLNJfcNuMV7QSaqjbRtMwE48whyxnSZzAs/xpMBrQ6aIkPmhBXRjofTx6a4DrkEw0mJAPUs36MQ0/Qmh+ZaqSVHS+iyR9m/RpcwMrMLXInq2NUdUgKGeo4ZSqQncVuIBZ3oT9EfEJTr1frEjj4K6xoeBGVR3gN074f
- +wJ88V2w
- 6QVpxDbhLN1EQaL1AFbTyLcotcfeIT6v36YtlE69XoCVFNBK5w5yXLfqylfsqVzpOGpZADnSxCNX5sPfwjn5qnCCWwJ8+YqxKk+bEN3pR/iblyJ9EU/8o/mC0rNoodyYkGwllxPwNRcxrZzQ2ck/snvFs++mhUiSqBXIwLBNdxHPoCBCXeGCBX/zKS5I1UewSddqsQVBBF69RNAGMu8keNvcHwajPu4Fs4wpk3RYyDgjJwukznA3vV/Ify70Fuqxx/HDX9OrQ/EnbU5DLpr6EdfyTjlqD3o4Ui/loXm347aVAhY2be1/NHFV9JpPz9/2sAHdgev7FU+v3FdPamH+JkFxo701sdMLDtxwnzFrVLztTvgYqZsRW4UZWLVT5iNNQUw+Wm29jrUmPbgazBLqreTGn5/CI1h0bR/lbJy7ErV+qyBB+3npcU5r1qD7H4eDCvexuE6LLKoUVRjMFbnDYTMKGsHYmlBuhswokv4wT/G9hWTIT2JFfi2XMKgZvZ1LhuTMR69WwYdW4QPDtk6O72iyBH9TJPbCgxjmshgKeBoUN+psxjx/I2RS7Eb8tqcZAY6j5gbDGZGr7mR/sIySuF2egHfBDMDxHVtHU45BhyvuhQav3qpzM/q6l1QDi2OjHkGpLwAP1SiMi0F1wxhg9umxh21MDmR26Fvhew26X/fiBD2eHe7xpyZxfMaK7gnqRa8gEiuRvmQb/gy/g99Iex0za41BNw985znbqKb82EUbO6Ze/lrMQOBlKNd63lGBE+upbgexN+ElN/ros8AMB3Zw8oHdASxk22GkimFMOUhp0t6p4Vsn9lS5fxn4MOqDbw0bz4qyGcOaxE5E=
+X-HE-Tag: 1798477302-81784
+X-HE-Meta: U2FsdGVkX1+QjgzKJ7a9i7YKKslyrdkzsgIfauUc9ZPIv2GolH9ycMscHtRaH8EHxeOdVD9diodRx6xSjItEYCstS6z184n94szW5h6oyi6RDmQ9olG03fzKYnVrgx86IvudpiMY5aZVINVqxwKmVqGuMxaB5iyKPZwkkSn5Vemd9QrC5QRa0FxxT9zilLNKPgIxmXUdDMa3adtiVlUG/3h9NBMEL/5d42finNycNEsXU356AQwy2dpEMnE0+n8WT8mf9xa13ER6FJfFnC3ftK78H1DaVozxUvqbkQ7IElnjmEr7c40qW4lsCuMtEmScScMcQwf58EmfWoLWseYKN6f/b/Q+ErimPYDf1rxaBU8aOCfk1vwLFc8OIFlCd4qbneJ827eBFD/pRAGhXnHcm5UAQRI+gvo1Ow7p9Bzvk2TeAUYNguZS1S/rZXQxjNB+3yyLa5H9TH6PJfBfcZmOOrKOu5y8a+qwMtYsUNK3VKbuPaimkB7xSxt6tkfMVYnKTM6gFfBYyZCQtTXgL/W1Igr8zppS5Yozx+UK4nm6yAyYL/3Mr6MrkUV/UmwKB8c8YAmMLBoTwo9d67ku/cspW/A+7PDauR+2MMgHgr6PU6f+xEhLQuY6bdppFALpRIaDDLWkbL9HJUApEX206qrtXSbZsIoUnJJOyWIzHa6MMeoBBVisMfcmCyTCBZP+KyLTQexGAXReQj8V9n53/FGbQ9yqHFBLckpB3SZ5nu7M86kXV6YM8YRKFVPwTsZqKGyi+fcLPqQrYobUpiC25MxXrGQZNFJFGC0S0wg+vj4+flVeeeCkZ1Lx47Wu4sYfwtvp/q885q0z+Gigp/r0UXAWT6PbwBR6WTi5hVz/wy+wpJYYs1DHhlf4h9LN+kRhnMrlh0osokTL0JpsBLL/E2kyYFdlAQhPR6KXKeGi0GSrZV6X+FaBGAGlPdDSn7cbRQralw6zlXxuKvpHWI5EROz
+ 7WRduv3D
+ esM1DLo0i+O36BA2+TWN/yRZ3KZKvgH7KV5mQ0HkyeQD+hpw/Y3yx2U2RTTZUtHl8EuPiJngjVSaNo0X2j5BQ105ZXf9qRv8cwkdr1CqpThL2/E1bvLWz09nN+7DjNbfP7C/mmDUlrd+U1Q05Q4ZdxcC7YV71IcxwOYjVVslgiwJhs7t1CMJ/sIYO2t+QFDo5AmN0hO89tipSLtjkUKEmaYxkqtInI8dnl3HD7tPUU/+8Lbr15WVGi14qEA8/MAE9LKiMHc4D1dwMQszNiJdVY7P/x50JuLSCG1ppvQ2gA9GdtNkYZAoVbu5hVroG2w5lF2l858opPIQJ51guf3pR0waTwRFiM1Hx+VknE3Kgx1Twn/3FvDiZd+mJzOo3kw/9+AQHvf2I4f38S/P2sFESjOCBWOJCHAxxzf5VqO5zwGX4dXGVNNtPE30Rr8YWxwcE4o6oJL5Hc59HGgxvs40QIVpd7Z93Yxxa9qsDYseZL9+/ptFiISmiyGt7mE6PQ4fC0SW+0cs45vLp1EuclvbZtC5i1hwYhW9Q4zzM4egLwliTU3t6wchBkSEVplxrNNOdau+pv5Kp8Bgn+4iv5/e2OKTXwJXoOD1GM2ZpON9mSvcj+Z9TU6UR9X85Rq/tbwS+GnsO7OHdIli0aaucTgyBjOadkEYRsP4tbJZkCYL2PiTJvBsZ3802DOyV7LTMkRatwVaw6NjEUUh47EBfOlI8Q0f9AuC4qMky4iEt6ft4gwxlmGp3l5ZHwM/S8s8j0yf2bftGHy8DElCzsgAc31jBkS3TyDtzzx+1bsVFV+7uskZWosAL2bZRIeDHoBSzpqFNogFq1XV/bxnJeHWttnVFcT600pq4QJm6cQm1gzfHhK1zzgERJEbU9tNZuitxA3sCoSCTYu9K+x8NBosZd++WWI/csdA7Qo4sTeLbRVfeD3mTIhOYH9jJJN+4LwA///IItqAwiIvbjJE2/eLScx/gcyf1q0PG
+ be0dIX3x
+ iUvtULgiGWKiwWL1jp10cg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -131,1626 +151,59 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-charge_reserved_hugetlb.sh takes about a minute to run, which is too
-slow for a selftest [1].  In the same virtme-ng guest,
-"charge_reserved_hugetlb.sh -cgroup-v2" takes about 65 s, while
-"hugetlb_cgroup -cgroup-v2" takes about 0.6 s.
+From: Jinjiang Tu <tujinjiang@huawei.com>
 
-Add hugetlb_cgroup.c as a fast C version of charge_reserved_hugetlb.sh
-under tools/testing/selftests/mm/, wired into Makefile (reusing
-tools/testing/selftests/cgroup/lib/ via libcgroup.mk and
-tools/lib/mm/hugepage_settings.h) and run_vmtests.sh.
+[ Upstream commit 81401cebfc1598306b0a981b5f9ee5b58c1aac52 ]
 
-This patch covers the existing script's scenarios without fixed sleeps
-or polling of the charge counters, verifying the documented interface
-in Documentation/admin-guide/cgroup-v1/hugetlb.rst and cgroup-v2.rst:
-- reservation (rsvd) accounting at mmap()/shmget() time and fault
-  accounting at page-fault / MAP_POPULATE time across hugetlbfs,
-  MAP_HUGETLB, and SysV shm;
-- reservation limit enforcement (ENOMEM, no SIGBUS) and fault limit
-  enforcement (SIGBUS observed via waitpid());
-- uncharge back to zero on unmap/unlink/exit;
-- accounting isolation between multiple cgroups;
-- cgroup v1 and v2, and every supported huge page size with enough pool
-  pages.
+Reading /proc/kpageflags for any anonymous page returns KPF_KSM set, even
+when KSM is not in use.  As a result, tools misclassify all anonymous
+pages as KSM merged.
 
-As requested [2], charge_reserved_hugetlb.sh and write_hugetlb_memory.sh
-are kept intact for now and will be removed in a follow-up patch once
-this test settles.  write_to_hugetlbfs.c also remains for
-hugetlb_reparenting_test.sh.  Additional documented scenarios not
-checked by the shell script are left for follow-up patches.
+In stable_page_flags(), if the page is anonymous, then use (mapping &
+FOLIO_MAPPING_KSM) check to identify if the anonymous page is KSM page.
+However, FOLIO_MAPPING_KSM is FOLIO_MAPPING_ANON | FOLIO_MAPPING_ANON_KSM,
+(mapping & FOLIO_MAPPING_KSM) check returns true for all anonymous pages.
 
-For cgroup v1, the test uses an existing v1 hugetlb mount, or creates a
-temporary one if hugetlb is not enabled in the cgroup v2 root's
-cgroup.subtree_control; otherwise v1 is skipped.  On teardown it waits
-for hugetlb to return to cgroup v2 before exiting.
+To fix it, use FOLIO_MAPPING_ANON_KSM instead.
 
-1 GB pages are only tested when at least three free 1 GB pages are
-already pre-allocated.  Zeroing them adds 12-20 s per cgroup version.
-
-Tested in virtme-ng QEMU guests, on mm-new with KASAN and on the tree
-used by mm-ci-bot without it.  Also tested on multiple NUMA nodes, with
-a pre-existing v1 hierarchy co-mounted with cpuset, without any cgroup
-mounted, and under SIGINT/SIGTERM stress.
-
-The test code, build wiring, and this changelog were drafted with
-Gemini, and reviewed and VM-tested with Claude across multiple rounds;
-I directed the design, reviewed the code and changelog, and verified
-the final patch.
-
-Link: https://lore.kernel.org/all/20261205003359.261a676af447f5e8d90ef790@linux-foundation.org/ [1]
-Link: https://lore.kernel.org/all/20261218125532.d90b9d06120efbfc33937988@linux-foundation.org/ [2]
-Signed-off-by: Kurt Lin <lylin1023@gmail.com>
+Link: https://lore.kernel.org/20260629033122.774318-1-tujinjiang@huawei.com
+Link: https://lore.kernel.org/20260626013252.2846774-1-tujinjiang@huawei.com
+Fixes: dee3d0bef2b0 ("proc: rewrite stable_page_flags()")
+Signed-off-by: Jinjiang Tu <tujinjiang@huawei.com>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Acked-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: Xu Xin <xu.xin16@zte.com.cn>
+Cc: Chengming Zhou <chengming.zhou@linux.dev>
+Cc: Kefeng Wang <wangkefeng.wang@huawei.com>
+Cc: Luiz Capitulino <luizcap@redhat.com>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Miaohe Lin <linmiaohe@huawei.com>
+Cc: Nanyong Sun <sunnanyong@huawei.com>
+Cc: Svetly Todorov <svetly.todorov@memverge.com>
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+[ jiawen: 6.12 lacks FOLIO_MAPPING_ANON_KSM. Compare the complete
+  PAGE_MAPPING_FLAGS with PAGE_MAPPING_KSM, as folio_test_ksm() does
+  in this branch. ]
+Assisted-by: Codex:GPT-6
+Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
-Changes in v2:
-- Use cg_read_s64() instead of the removed cg_read_long(), and pass s64
-  to cg_write_numeric() (mm-ci-bot).
-- Publish the child cgroup path with signals blocked.  A badly timed
-  signal could otherwise make the cleanup path kill every process in
-  the root cgroup (sashiko).
-- Don't unlink() uninitialized paths, don't skip removing the first
-  cgroup if removing the second one fails, and keep shmat()'s errno
-  (sashiko).
-- Test usage exactly at the limit, and check that shared hugetlbfs
-  charges persist after the task exits, as the shell script does
-  (sashiko).
-- Print the TAP header before early skips, and raise the SysV shm
-  limits if needed (sashiko).
-- Simplify the timing numbers in the changelog (Andrew).
+Backport validation: In a 6.12.123 QEMU test, an ordinary anonymous
+page changed from anon=1 ksm=1 to anon=1 ksm=0 in /proc/kpageflags.
 
-v1: https://lore.kernel.org/all/20261219172300.1922581-1-lylin1023@gmail.com/
+ fs/proc/page.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- tools/testing/selftests/mm/Makefile         |    4 +
- tools/testing/selftests/mm/hugetlb_cgroup.c | 1496 +++++++++++++++++++
- tools/testing/selftests/mm/run_vmtests.sh   |    1 +
- 3 files changed, 1501 insertions(+)
- create mode 100644 tools/testing/selftests/mm/hugetlb_cgroup.c
-
-diff --git a/tools/testing/selftests/mm/Makefile b/tools/testing/selftests/mm/Makefile
-index 675ec57d47de..75572c7ce34f 100644
---- a/tools/testing/selftests/mm/Makefile
-+++ b/tools/testing/selftests/mm/Makefile
-@@ -101,6 +101,7 @@ TEST_GEN_FILES += mdwe_test
- TEST_GEN_FILES += hugetlb_fault_after_madv
- TEST_GEN_FILES += hugetlb_madv_vs_map
- TEST_GEN_FILES += hugetlb_dio
-+TEST_GEN_FILES += hugetlb_cgroup
- TEST_GEN_FILES += droppable
- TEST_GEN_FILES += guard-regions
- TEST_GEN_FILES += merge
-@@ -189,12 +190,15 @@ TEST_FILES += run_vmtests.sh
- TEST_FILES += write_hugetlb_memory.sh
- 
- include ../lib.mk
-+include ../cgroup/lib/libcgroup.mk
- 
- $(TEST_GEN_PROGS): vm_util.c $(top_srcdir)/tools/lib/mm/hugepage_settings.c \
- 		   $(top_srcdir)/tools/lib/mm/file_utils.c
- $(TEST_GEN_FILES): vm_util.c $(top_srcdir)/tools/lib/mm/hugepage_settings.c \
- 		   $(top_srcdir)/tools/lib/mm/file_utils.c
- 
-+$(OUTPUT)/hugetlb_cgroup: $(LIBCGROUP_O)
-+
- $(OUTPUT)/uffd-stress: uffd-common.c
- $(OUTPUT)/uffd-unit-tests: uffd-common.c
- $(OUTPUT)/uffd-wp-mremap: uffd-common.c
-diff --git a/tools/testing/selftests/mm/hugetlb_cgroup.c b/tools/testing/selftests/mm/hugetlb_cgroup.c
-new file mode 100644
-index 000000000000..9b8eb9ea6b15
---- /dev/null
-+++ b/tools/testing/selftests/mm/hugetlb_cgroup.c
-@@ -0,0 +1,1496 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * HugeTLB cgroup reservation and fault accounting selftest.
-+ *
-+ * Tests the userspace-facing HugeTLB cgroup interface documented in
-+ * Documentation/admin-guide/cgroup-v1/hugetlb.rst and
-+ * Documentation/admin-guide/cgroup-v2.rst across cgroup v1 and v2 and
-+ * across huge page sizes with enough pool pages.
-+ */
-+
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <limits.h>
-+#include <linux/mman.h>
-+#include <mntent.h>
-+#include <signal.h>
-+#include <stdbool.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/ipc.h>
-+#include <sys/mman.h>
-+#include <sys/mount.h>
-+#include <sys/shm.h>
-+#include <sys/stat.h>
-+#include <sys/types.h>
-+#include <sys/wait.h>
-+#include <unistd.h>
-+
-+#include "cgroup_util.h"
-+#include "kselftest.h"
-+#include "vm_util.h"
-+
-+#define MAX_HUGEPAGE_SIZES 16
-+#define POOL_PAGES 3
-+#define GIGANTIC_SIZE (1UL << 30)
-+#define ROOT_MAX (PATH_MAX - 256)
-+#define SUB_MAX (PATH_MAX - 128)
-+#define CGROUP_WAIT_MS 1000
-+
-+enum alloc_method {
-+	METHOD_HUGETLBFS,
-+	METHOD_MMAP_HUGETLB,
-+	METHOD_SHM,
-+};
-+
-+enum single_kind {
-+	CASE_RESERVE,
-+	CASE_WRITE,
-+	CASE_EXCEED_RSVD,
-+	CASE_EXCEED_FAULT,
-+};
-+
-+enum child_stage {
-+	STAGE_OK = 0,
-+	STAGE_ENTER_FAIL,
-+	STAGE_OPEN_FAIL,
-+	STAGE_MAP_FAIL,
-+	STAGE_SHMAT_FAIL,
-+};
-+
-+struct child_status {
-+	enum child_stage stage;
-+	int err;
-+};
-+
-+struct cg_files {
-+	const char *usage;
-+	const char *limit;
-+	const char *rsvd_usage;
-+	const char *rsvd_limit;
-+};
-+
-+static const struct cg_files v1_files = {
-+	.usage = "usage_in_bytes",
-+	.limit = "limit_in_bytes",
-+	.rsvd_usage = "rsvd.usage_in_bytes",
-+	.rsvd_limit = "rsvd.limit_in_bytes",
-+};
-+
-+static const struct cg_files v2_files = {
-+	.usage = "current",
-+	.limit = "max",
-+	.rsvd_usage = "rsvd.current",
-+	.rsvd_limit = "rsvd.max",
-+};
-+
-+struct cg_ctx {
-+	bool is_v2;
-+	const struct cg_files *files;
-+	char root[ROOT_MAX];
-+	bool created_dir;
-+	bool mounted;
-+	bool added_subtree_ctrl;
-+	bool active;
-+};
-+
-+struct worker_spec {
-+	const char *cg_dir;
-+	const char *file_path;
-+	unsigned long hsize;
-+	unsigned long nr_pages;
-+	enum alloc_method method;
-+	bool priv;
-+	bool populate;
-+	bool noreserve;
-+	bool do_write;
-+};
-+
-+struct worker_proc {
-+	pid_t pid;
-+	int p2c_w;
-+	bool exited;
-+	int wait_status;
-+};
-+
-+struct size_info {
-+	unsigned long hsize;
-+	char label[32];
-+	bool runnable;
-+	char skip_reason[128];
-+};
-+
-+/* Global state for atexit() cleanup (parent process only). */
-+static pid_t parent_pid;
-+static pid_t active_pid1;
-+static pid_t active_pid2;
-+static int active_fd1 = -1;
-+static int active_fd2 = -1;
-+static struct cg_ctx active_cg;
-+static char active_sub1[SUB_MAX];
-+static char active_sub2[SUB_MAX];
-+static char active_mnt[ROOT_MAX];
-+static bool active_mnt_mounted;
-+
-+static const char *method_name(enum alloc_method m)
-+{
-+	static const char * const names[] = { "hugetlbfs", "mmap", "shm" };
-+
-+	return names[m];
-+}
-+
-+/* Match kernel mem_fmt() in mm/hugetlb_cgroup.c */
-+static void format_hsize_label(char *buf, size_t len, unsigned long hsize)
-+{
-+	if (hsize >= (1UL << 30))
-+		snprintf(buf, len, "%luGB", hsize >> 30);
-+	else if (hsize >= (1UL << 20))
-+		snprintf(buf, len, "%luMB", hsize >> 20);
-+	else
-+		snprintf(buf, len, "%luKB", hsize >> 10);
-+}
-+
-+/*
-+ * Block termination signals across any syscall that mutates system state
-+ * cleaned up by cleanup_all() (fork, mount, +hugetlb write, umount/rmdir,
-+ * child cgroup create/destroy) until the corresponding global tracking state
-+ * is updated.
-+ */
-+static void block_term_signals(sigset_t *old)
-+{
-+	sigset_t blk;
-+
-+	sigemptyset(&blk);
-+	sigaddset(&blk, SIGINT);
-+	sigaddset(&blk, SIGTERM);
-+	sigaddset(&blk, SIGHUP);
-+	sigaddset(&blk, SIGQUIT);
-+	sigprocmask(SIG_BLOCK, &blk, old);
-+}
-+
-+static int read_hugetlb_cgroup_info(int *hier_id, int *nr_cgrps)
-+{
-+	char line[256], name[64];
-+	int hier, num, enabled;
-+	FILE *fp;
-+
-+	fp = fopen("/proc/cgroups", "r");
-+	if (!fp)
-+		return -1;
-+
-+	while (fgets(line, sizeof(line), fp)) {
-+		if (sscanf(line, "%63s %d %d %d",
-+			   name, &hier, &num, &enabled) == 4 &&
-+		    strcmp(name, "hugetlb") == 0) {
-+			fclose(fp);
-+			*hier_id = hier;
-+			*nr_cgrps = num;
-+			return 0;
-+		}
-+	}
-+
-+	fclose(fp);
-+	return -1;
-+}
-+
-+/*
-+ * Wait for async css teardown before unmounting a temporary v1 hierarchy.
-+ * cgroup_kill_sb() only destroys the v1 root (and rebinds hugetlb back to
-+ * cgroup v2) if root->cgrp.self.children is empty at umount time. Waiting for
-+ * /proc/cgroups num_cgroups (root->nr_cgrps, decremented in css_free_rwork_fn)
-+ * to drop to 1 guarantees all child cgroups are gone before umount().
-+ */
-+static void wait_v1_cgrps_drained(void)
-+{
-+	int hier = -1, nr = -1;
-+
-+	for (int i = 0; i < CGROUP_WAIT_MS; i++) {
-+		if (read_hugetlb_cgroup_info(&hier, &nr) != 0 || nr <= 1)
-+			return;
-+		usleep(1000);
-+	}
-+
-+	ksft_print_msg("timed out waiting for v1 cgroups to drain (num_cgroups=%d); "
-+		       "hugetlb v1 hierarchy may outlive the test\n", nr);
-+}
-+
-+/*
-+ * Wait for async cgroup_destroy_root() -> rebind_subsystems(&cgrp_dfl_root)
-+ * after unmounting a temporary v1 hierarchy so an immediate subsequent v2 run
-+ * sees hugetlb back on hierarchy 0 (the default v2 hierarchy).
-+ */
-+static void wait_v1_rebound_to_v2(void)
-+{
-+	int hier = -1, nr = -1;
-+
-+	for (int i = 0; i < CGROUP_WAIT_MS; i++) {
-+		if (read_hugetlb_cgroup_info(&hier, &nr) != 0 || hier == 0)
-+			return;
-+		usleep(1000);
-+	}
-+
-+	ksft_print_msg("timed out waiting for hugetlb to rebind to cgroup v2 (hierarchy=%d)\n",
-+		       hier);
-+}
-+
-+static int find_v1_hugetlb_mount(char *out, size_t outlen)
-+{
-+	struct mntent *ent;
-+	FILE *fp;
-+
-+	fp = setmntent("/proc/self/mounts", "r");
-+	if (!fp)
-+		return -errno;
-+
-+	while ((ent = getmntent(fp)) != NULL) {
-+		if (strcmp(ent->mnt_type, "cgroup") != 0 ||
-+		    !hasmntopt(ent, "hugetlb"))
-+			continue;
-+		if (strlen(ent->mnt_dir) >= outlen) {
-+			endmntent(fp);
-+			return -ENAMETOOLONG;
-+		}
-+		snprintf(out, outlen, "%s", ent->mnt_dir);
-+		endmntent(fp);
-+		return 0;
-+	}
-+
-+	endmntent(fp);
-+	return -ENOENT;
-+}
-+
-+static bool v2_hugetlb_in_subtree(void)
-+{
-+	char v2_root[ROOT_MAX];
-+
-+	if (cg_find_unified_root(v2_root, sizeof(v2_root), NULL))
-+		return false;
-+	return cg_read_strstr(v2_root, "cgroup.subtree_control",
-+			      "hugetlb") == 0;
-+}
-+
-+static int cg_read_hugetlb(const char *cg_dir, const char *size_label,
-+			   const char *field, unsigned long *val)
-+{
-+	char ctrl[96];
-+	s64 v;
-+
-+	snprintf(ctrl, sizeof(ctrl), "hugetlb.%s.%s", size_label, field);
-+	v = cg_read_s64(cg_dir, ctrl);
-+	if (v < 0)
-+		return -1;
-+	*val = (unsigned long)v;
-+	return 0;
-+}
-+
-+static int cg_write_hugetlb(const char *cg_dir, const char *size_label,
-+			    const char *field, unsigned long val)
-+{
-+	char ctrl[96];
-+
-+	snprintf(ctrl, sizeof(ctrl), "hugetlb.%s.%s", size_label, field);
-+	return cg_write_numeric(cg_dir, ctrl, (s64)val);
-+}
-+
-+static int cg_copy_cpuset_file(const char *parent_dir, const char *child_dir,
-+			       const char *fname)
-+{
-+	char buf[256];
-+	int ret;
-+
-+	ret = cg_read(child_dir, fname, buf, sizeof(buf));
-+	if (ret == -ENOENT)
-+		return 0;
-+	if (ret)
-+		return ret;
-+	if (buf[0] != '\0' && buf[0] != '\n')
-+		return 0;
-+
-+	/*
-+	 * On pre-existing cgroup v1 hierarchies co-mounted with cpuset, copy
-+	 * parent cpus/mems instead of hardcoding node 0 so multi-node huge
-+	 * page pools remain accessible.
-+	 */
-+	ret = cg_read(parent_dir, fname, buf, sizeof(buf));
-+	if (ret)
-+		return ret;
-+	return cg_write(child_dir, fname, buf);
-+}
-+
-+static int cg_remove_sub(char *path)
-+{
-+	sigset_t old;
-+	int ret = 0;
-+
-+	block_term_signals(&old);
-+	if (path[0] != '\0') {
-+		if (cg_destroy(path))
-+			ret = -errno;
-+		path[0] = '\0';
-+	}
-+	sigprocmask(SIG_SETMASK, &old, NULL);
-+	return ret;
-+}
-+
-+static int cg_create_limited(const struct cg_ctx *ctx, int idx,
-+			     const char *size_label, unsigned long usage_lim,
-+			     unsigned long rsvd_lim, char *out, size_t outlen)
-+{
-+	char path[SUB_MAX];
-+	sigset_t old;
-+	int ret;
-+
-+	ret = snprintf(path, sizeof(path), "%s/hugetlb_cg_%d_%d",
-+		       ctx->root, parent_pid, idx);
-+	if (ret < 0 || (size_t)ret >= sizeof(path) || (size_t)ret >= outlen)
-+		return -ENAMETOOLONG;
-+
-+	block_term_signals(&old);
-+	if (cg_create(path) && errno != EEXIST) {
-+		ret = -errno;
-+		sigprocmask(SIG_SETMASK, &old, NULL);
-+		return ret;
-+	}
-+	memcpy(out, path, (size_t)ret + 1);
-+	sigprocmask(SIG_SETMASK, &old, NULL);
-+
-+	if (!ctx->is_v2) {
-+		ret = cg_copy_cpuset_file(ctx->root, out, "cpuset.cpus");
-+		if (ret)
-+			goto err;
-+		ret = cg_copy_cpuset_file(ctx->root, out, "cpuset.mems");
-+		if (ret)
-+			goto err;
-+	}
-+
-+	ret = cg_write_hugetlb(out, size_label, ctx->files->limit, usage_lim);
-+	if (ret)
-+		goto err;
-+	ret = cg_write_hugetlb(out, size_label, ctx->files->rsvd_limit,
-+			       rsvd_lim);
-+	if (ret)
-+		goto err;
-+
-+	return 0;
-+
-+err:
-+	cg_remove_sub(out);
-+	return ret;
-+}
-+
-+static void cg_teardown(struct cg_ctx *ctx)
-+{
-+	bool wait_rebind = false;
-+	sigset_t old;
-+
-+	if (!ctx->active && !ctx->created_dir)
-+		return;
-+
-+	cg_remove_sub(active_sub2);
-+	cg_remove_sub(active_sub1);
-+
-+	if (ctx->added_subtree_ctrl) {
-+		block_term_signals(&old);
-+		cg_write(ctx->root, "cgroup.subtree_control", "-hugetlb");
-+		ctx->added_subtree_ctrl = false;
-+		sigprocmask(SIG_SETMASK, &old, NULL);
-+	}
-+
-+	if (ctx->mounted) {
-+		bool detached = false;
-+
-+		if (!ctx->is_v2)
-+			wait_v1_cgrps_drained();
-+
-+		/*
-+		 * Prefer plain umount() so the superblock is released right
-+		 * away and, for v1, we can wait for cgroup_destroy_root() to
-+		 * rebind hugetlb back to cgroup v2 before returning.
-+		 *
-+		 * Fall back to MNT_DETACH only if plain umount() fails (e.g.
-+		 * EBUSY during signal cleanup because hugepage_settings.c's
-+		 * signal handler called exit() while cg_read()/cg_write()
-+		 * still held an open control-file fd). On the detach path,
-+		 * cgroup_kill_sb() will not run until this process exits and
-+		 * closes that fd, so do not wait for rebind here.
-+		 */
-+		block_term_signals(&old);
-+		if (umount(ctx->root) != 0) {
-+			umount2(ctx->root, MNT_DETACH);
-+			detached = true;
-+		}
-+		ctx->mounted = false;
-+		if (ctx->created_dir) {
-+			rmdir(ctx->root);
-+			ctx->created_dir = false;
-+		}
-+		ctx->active = false;
-+		ctx->root[0] = '\0';
-+		sigprocmask(SIG_SETMASK, &old, NULL);
-+
-+		wait_rebind = (!ctx->is_v2 && !detached);
-+	} else {
-+		block_term_signals(&old);
-+		if (ctx->created_dir) {
-+			rmdir(ctx->root);
-+			ctx->created_dir = false;
-+		}
-+		ctx->active = false;
-+		ctx->root[0] = '\0';
-+		sigprocmask(SIG_SETMASK, &old, NULL);
-+	}
-+
-+	if (wait_rebind)
-+		wait_v1_rebound_to_v2();
-+}
-+
-+/*
-+ * Set up cgroup v2 or v1 for the hugetlb controller.
-+ * Returns 0 on success, or negative errno when unavailable (caller skips).
-+ */
-+static int cg_setup(struct cg_ctx *ctx, bool use_v2, char *reason, size_t rlen)
-+{
-+	sigset_t old;
-+	int ret = 0;
-+
-+	memset(ctx, 0, sizeof(*ctx));
-+	ctx->is_v2 = use_v2;
-+	ctx->files = use_v2 ? &v2_files : &v1_files;
-+
-+	if (use_v2) {
-+		if (cg_find_unified_root(ctx->root, sizeof(ctx->root), NULL)) {
-+			block_term_signals(&old);
-+			snprintf(ctx->root, sizeof(ctx->root),
-+				 "/tmp/hugetlb-cg2-XXXXXX");
-+			if (!mkdtemp(ctx->root)) {
-+				ret = -errno;
-+				ctx->root[0] = '\0';
-+				sigprocmask(SIG_SETMASK, &old, NULL);
-+				snprintf(reason, rlen, "mkdtemp failed: %s",
-+					 strerror(-ret));
-+				return ret;
-+			}
-+			if (mount("none", ctx->root, "cgroup2", 0, NULL)) {
-+				ret = -errno;
-+				rmdir(ctx->root);
-+				ctx->root[0] = '\0';
-+				sigprocmask(SIG_SETMASK, &old, NULL);
-+				snprintf(reason, rlen,
-+					 "mount cgroup2 failed: %s",
-+					 strerror(-ret));
-+				return ret;
-+			}
-+			ctx->created_dir = true;
-+			ctx->mounted = true;
-+			ctx->active = true;
-+			sigprocmask(SIG_SETMASK, &old, NULL);
-+		} else {
-+			ctx->active = true;
-+		}
-+
-+		if (cg_read_strstr(ctx->root, "cgroup.controllers",
-+				   "hugetlb")) {
-+			snprintf(reason, rlen,
-+				 "hugetlb controller not available in cgroup v2");
-+			cg_teardown(ctx);
-+			return -ENOENT;
-+		}
-+		if (cg_read_strstr(ctx->root, "cgroup.subtree_control",
-+				   "hugetlb")) {
-+			block_term_signals(&old);
-+			ret = cg_write(ctx->root, "cgroup.subtree_control",
-+				       "+hugetlb");
-+			if (!ret)
-+				ctx->added_subtree_ctrl = true;
-+			sigprocmask(SIG_SETMASK, &old, NULL);
-+			if (ret) {
-+				snprintf(reason, rlen,
-+					 "enabling +hugetlb failed: %s",
-+					 strerror(-ret));
-+				cg_teardown(ctx);
-+				return ret;
-+			}
-+		}
-+		return 0;
-+	}
-+
-+	/* cgroup v1: reuse an existing mount, else mount if unused on v2. */
-+	if (find_v1_hugetlb_mount(ctx->root, sizeof(ctx->root)) == 0) {
-+		ctx->active = true;
-+		return 0;
-+	}
-+	if (v2_hugetlb_in_subtree()) {
-+		snprintf(reason, rlen,
-+			 "hugetlb controller is in use on cgroup v2");
-+		return -EBUSY;
-+	}
-+
-+	block_term_signals(&old);
-+	snprintf(ctx->root, sizeof(ctx->root), "/tmp/hugetlb-cg1-XXXXXX");
-+	if (!mkdtemp(ctx->root)) {
-+		ret = -errno;
-+		ctx->root[0] = '\0';
-+		sigprocmask(SIG_SETMASK, &old, NULL);
-+		snprintf(reason, rlen, "mkdtemp failed: %s", strerror(-ret));
-+		return ret;
-+	}
-+	ctx->created_dir = true;
-+	sigprocmask(SIG_SETMASK, &old, NULL);
-+
-+	/*
-+	 * Retry EBUSY briefly: after v2 disables -hugetlb, rebind_subsystems()
-+	 * returns EBUSY until async css teardown finishes (~10-15 ms).
-+	 */
-+	for (int i = 0; i < CGROUP_WAIT_MS; i++) {
-+		block_term_signals(&old);
-+		if (mount("none", ctx->root, "cgroup", 0, "hugetlb") == 0) {
-+			ctx->mounted = true;
-+			ctx->active = true;
-+			sigprocmask(SIG_SETMASK, &old, NULL);
-+			return 0;
-+		}
-+		ret = -errno;
-+		sigprocmask(SIG_SETMASK, &old, NULL);
-+		if (ret != -EBUSY)
-+			break;
-+		usleep(1000);
-+	}
-+
-+	block_term_signals(&old);
-+	rmdir(ctx->root);
-+	ctx->created_dir = false;
-+	ctx->root[0] = '\0';
-+	sigprocmask(SIG_SETMASK, &old, NULL);
-+	snprintf(reason, rlen, "mount cgroup v1 hugetlb failed: %s",
-+		 strerror(-ret));
-+	return ret;
-+}
-+
-+static void unmount_hugetlbfs(void)
-+{
-+	sigset_t old;
-+
-+	block_term_signals(&old);
-+	if (active_mnt_mounted) {
-+		umount(active_mnt);
-+		active_mnt_mounted = false;
-+	}
-+	if (active_mnt[0] != '\0') {
-+		rmdir(active_mnt);
-+		active_mnt[0] = '\0';
-+	}
-+	sigprocmask(SIG_SETMASK, &old, NULL);
-+}
-+
-+static int mount_hugetlbfs(unsigned long hsize)
-+{
-+	char opts[64];
-+	sigset_t old;
-+
-+	unmount_hugetlbfs();
-+	snprintf(opts, sizeof(opts), "pagesize=%lu", hsize);
-+
-+	block_term_signals(&old);
-+	snprintf(active_mnt, sizeof(active_mnt), "/tmp/hugetlb-mnt-XXXXXX");
-+	if (!mkdtemp(active_mnt)) {
-+		int err = -errno;
-+
-+		active_mnt[0] = '\0';
-+		sigprocmask(SIG_SETMASK, &old, NULL);
-+		return err;
-+	}
-+	if (mount("none", active_mnt, "hugetlbfs", 0, opts)) {
-+		int err = -errno;
-+
-+		rmdir(active_mnt);
-+		active_mnt[0] = '\0';
-+		sigprocmask(SIG_SETMASK, &old, NULL);
-+		return err;
-+	}
-+	active_mnt_mounted = true;
-+	sigprocmask(SIG_SETMASK, &old, NULL);
-+	return 0;
-+}
-+
-+static void reap_active_child(pid_t *pidp, int *fdp)
-+{
-+	if (*fdp >= 0) {
-+		close(*fdp);
-+		*fdp = -1;
-+	}
-+	if (*pidp > 0) {
-+		while (waitpid(*pidp, NULL, 0) < 0 && errno == EINTR)
-+			;
-+		*pidp = 0;
-+	}
-+}
-+
-+/*
-+ * Registered AFTER hugetlb_save_settings() so LIFO atexit() order tears down
-+ * workers, hugetlbfs mounts, and cgroups before restoring nr_hugepages.
-+ */
-+static void cleanup_all(void)
-+{
-+	if (getpid() != parent_pid)
-+		return;
-+	/* Reap child2 before child1 in reverse spawn order. */
-+	reap_active_child(&active_pid2, &active_fd2);
-+	reap_active_child(&active_pid1, &active_fd1);
-+	unmount_hugetlbfs();
-+	cg_teardown(&active_cg);
-+}
-+
-+static unsigned long hugetlb_avail_pages(unsigned long hsize)
-+{
-+	unsigned long free_pg = hugetlb_free_pages(hsize);
-+	unsigned long resv_pg = hugetlb_nr_resv_pages(hsize);
-+
-+	return free_pg > resv_pg ? free_pg - resv_pg : 0;
-+}
-+
-+static bool ensure_pool(unsigned long hsize, char *reason, size_t rlen)
-+{
-+	unsigned long orig_total, avail;
-+
-+	if (hsize == 0 || hsize > (unsigned long)LONG_MAX / POOL_PAGES) {
-+		snprintf(reason, rlen, "unsupported huge page size %lu", hsize);
-+		return false;
-+	}
-+
-+	avail = hugetlb_avail_pages(hsize);
-+	if (avail >= POOL_PAGES)
-+		return true;
-+
-+	/*
-+	 * Do not dynamically grow gigantic (>= 1GB) pools at runtime:
-+	 * allocating contiguous gigantic pages is slow and pins GBs of RAM.
-+	 * Use gigantic pages only when already pre-allocated.
-+	 */
-+	if (hsize >= GIGANTIC_SIZE) {
-+		snprintf(reason, rlen,
-+			 "need %d pre-allocated free pages, only %lu available",
-+			 POOL_PAGES, avail);
-+		return false;
-+	}
-+
-+	orig_total = hugetlb_nr_pages(hsize);
-+	hugetlb_set_nr_pages(hsize, orig_total + (POOL_PAGES - avail));
-+
-+	avail = hugetlb_avail_pages(hsize);
-+	if (avail < POOL_PAGES) {
-+		hugetlb_set_nr_pages(hsize, orig_total);
-+		snprintf(reason, rlen,
-+			 "need %d free pages, only %lu available",
-+			 POOL_PAGES, avail);
-+		return false;
-+	}
-+	return true;
-+}
-+
-+static void write_status(int fd, enum child_stage stage, int err)
-+{
-+	struct child_status st = { .stage = stage, .err = err };
-+
-+	while (write(fd, &st, sizeof(st)) < 0 && errno == EINTR)
-+		;
-+}
-+
-+static void touch_page(char *p)
-+{
-+	*p = 1;
-+	asm volatile("" : : "r"(p) : "memory");
-+}
-+
-+static void run_worker_child(const struct worker_spec *spec,
-+			     int c2p_w, int p2c_r)
-+{
-+	unsigned long size = spec->nr_pages * spec->hsize;
-+	unsigned int shift = (unsigned int)__builtin_ctzl(spec->hsize);
-+	void *addr = MAP_FAILED;
-+	int fd = -1, shmid = -1;
-+	sigset_t none;
-+	char dummy;
-+	int ret;
-+
-+	/* Close any inherited sibling pipe write-ends from parent. */
-+	if (active_fd1 >= 0)
-+		close(active_fd1);
-+	if (active_fd2 >= 0)
-+		close(active_fd2);
-+
-+	/*
-+	 * Ignore termination signals in child so Ctrl-C or parent teardown
-+	 * cannot kill the child between shmget() and shmctl(IPC_RMID); parent
-+	 * closes p2c_w to drive clean exit.
-+	 */
-+	signal(SIGINT, SIG_IGN);
-+	signal(SIGTERM, SIG_IGN);
-+	signal(SIGHUP, SIG_IGN);
-+	signal(SIGQUIT, SIG_IGN);
-+	signal(SIGBUS, SIG_DFL);
-+	sigemptyset(&none);
-+	sigprocmask(SIG_SETMASK, &none, NULL);
-+
-+	ret = cg_enter_current(spec->cg_dir);
-+	if (ret) {
-+		write_status(c2p_w, STAGE_ENTER_FAIL, -ret);
-+		_exit(0);
-+	}
-+
-+	switch (spec->method) {
-+	case METHOD_HUGETLBFS: {
-+		int flags = (spec->priv ? MAP_PRIVATE : MAP_SHARED) |
-+			    (spec->populate ? MAP_POPULATE : 0) |
-+			    (spec->noreserve ? MAP_NORESERVE : 0);
-+
-+		fd = open(spec->file_path, O_CREAT | O_RDWR, 0600);
-+		if (fd < 0) {
-+			write_status(c2p_w, STAGE_OPEN_FAIL, errno);
-+			_exit(0);
-+		}
-+		addr = mmap(NULL, size, PROT_READ | PROT_WRITE, flags, fd, 0);
-+		if (addr == MAP_FAILED) {
-+			write_status(c2p_w, STAGE_MAP_FAIL, errno);
-+			_exit(0);
-+		}
-+		break;
-+	}
-+	case METHOD_MMAP_HUGETLB: {
-+		int flags = (spec->priv ? MAP_PRIVATE : MAP_SHARED) |
-+			    MAP_ANONYMOUS | MAP_HUGETLB |
-+			    (int)(shift << HUGETLB_FLAG_ENCODE_SHIFT) |
-+			    (spec->populate ? MAP_POPULATE : 0) |
-+			    (spec->noreserve ? MAP_NORESERVE : 0);
-+
-+		addr = mmap(NULL, size, PROT_READ | PROT_WRITE, flags, -1, 0);
-+		if (addr == MAP_FAILED) {
-+			write_status(c2p_w, STAGE_MAP_FAIL, errno);
-+			_exit(0);
-+		}
-+		break;
-+	}
-+	case METHOD_SHM: {
-+		int flags = SHM_HUGETLB |
-+			    (int)(shift << HUGETLB_FLAG_ENCODE_SHIFT) |
-+			    IPC_CREAT | 0600;
-+		int shmat_err;
-+
-+		shmid = shmget(IPC_PRIVATE, size, flags);
-+		if (shmid < 0) {
-+			write_status(c2p_w, STAGE_MAP_FAIL, errno);
-+			_exit(0);
-+		}
-+		addr = shmat(shmid, NULL, 0);
-+		shmat_err = errno;
-+		/* Destroy automatically once detached or killed by SIGBUS. */
-+		shmctl(shmid, IPC_RMID, NULL);
-+		if (addr == (void *)-1) {
-+			write_status(c2p_w, STAGE_SHMAT_FAIL, shmat_err);
-+			_exit(0);
-+		}
-+		break;
-+	}
-+	}
-+
-+	if (spec->do_write) {
-+		for (unsigned long i = 0; i < spec->nr_pages; i++)
-+			touch_page((char *)addr + i * spec->hsize);
-+	}
-+
-+	write_status(c2p_w, STAGE_OK, 0);
-+
-+	/* Hold mapping until parent closes p2c_w (EOF). */
-+	while (read(p2c_r, &dummy, 1) < 0 && errno == EINTR)
-+		;
-+
-+	if (spec->method == METHOD_SHM)
-+		shmdt(addr);
-+	else
-+		munmap(addr, size);
-+	if (fd >= 0)
-+		close(fd);
-+	_exit(0);
-+}
-+
-+static void clear_active_slot(pid_t pid, int fd)
-+{
-+	if (active_pid1 == pid) {
-+		active_pid1 = 0;
-+		if (active_fd1 == fd)
-+			active_fd1 = -1;
-+	} else if (active_pid2 == pid) {
-+		active_pid2 = 0;
-+		if (active_fd2 == fd)
-+			active_fd2 = -1;
-+	}
-+}
-+
-+static int worker_spawn(struct worker_proc *wp, const struct worker_spec *spec,
-+			struct child_status *st, bool *got_status)
-+{
-+	int c2p[2], p2c[2];
-+	sigset_t old;
-+	ssize_t n;
-+
-+	memset(wp, 0, sizeof(*wp));
-+	wp->p2c_w = -1;
-+	*got_status = false;
-+
-+	if (pipe(c2p) < 0)
-+		return -errno;
-+	if (pipe(p2c) < 0) {
-+		int err = -errno;
-+
-+		close(c2p[0]);
-+		close(c2p[1]);
-+		return err;
-+	}
-+
-+	fflush(stdout);
-+	fflush(stderr);
-+
-+	/* Block termination signals across fork + active slot registration. */
-+	block_term_signals(&old);
-+	wp->pid = fork();
-+	if (wp->pid < 0) {
-+		int err = -errno;
-+
-+		sigprocmask(SIG_SETMASK, &old, NULL);
-+		close(c2p[0]);
-+		close(c2p[1]);
-+		close(p2c[0]);
-+		close(p2c[1]);
-+		return err;
-+	}
-+	if (wp->pid == 0) {
-+		close(c2p[0]);
-+		close(p2c[1]);
-+		run_worker_child(spec, c2p[1], p2c[0]);
-+	}
-+
-+	close(c2p[1]);
-+	close(p2c[0]);
-+	wp->p2c_w = p2c[1];
-+	if (active_pid1 == 0) {
-+		active_pid1 = wp->pid;
-+		active_fd1 = wp->p2c_w;
-+	} else {
-+		active_pid2 = wp->pid;
-+		active_fd2 = wp->p2c_w;
-+	}
-+	sigprocmask(SIG_SETMASK, &old, NULL);
-+
-+	/* struct child_status is tiny (< PIPE_BUF), so read() is atomic. */
-+	do {
-+		n = read(c2p[0], st, sizeof(*st));
-+	} while (n < 0 && errno == EINTR);
-+	close(c2p[0]);
-+	if (n == (ssize_t)sizeof(*st)) {
-+		*got_status = true;
-+		return 0;
-+	}
-+
-+	/* EOF before status: child died (e.g. SIGBUS). Reap immediately. */
-+	block_term_signals(&old);
-+	clear_active_slot(wp->pid, wp->p2c_w);
-+	close(wp->p2c_w);
-+	wp->p2c_w = -1;
-+	while (waitpid(wp->pid, &wp->wait_status, 0) < 0 && errno == EINTR)
-+		;
-+	wp->exited = true;
-+	sigprocmask(SIG_SETMASK, &old, NULL);
-+	return 0;
-+}
-+
-+static void worker_finish(struct worker_proc *wp)
-+{
-+	sigset_t old;
-+
-+	block_term_signals(&old);
-+	clear_active_slot(wp->pid, wp->p2c_w);
-+	if (wp->p2c_w >= 0) {
-+		close(wp->p2c_w);
-+		wp->p2c_w = -1;
-+	}
-+	if (!wp->exited && wp->pid > 0) {
-+		while (waitpid(wp->pid, &wp->wait_status, 0) < 0 &&
-+		       errno == EINTR)
-+			;
-+		wp->exited = true;
-+	}
-+	sigprocmask(SIG_SETMASK, &old, NULL);
-+}
-+
-+/*
-+ * Contract (hugetlb.rst): fault usage charges on fault or MAP_POPULATE;
-+ * rsvd charges on reservation (unless MAP_NORESERVE) and on no-reserve faults.
-+ */
-+static void expected_charges(unsigned long size, bool populate, bool noreserve,
-+			     bool do_write, unsigned long *exp_u,
-+			     unsigned long *exp_r)
-+{
-+	*exp_u = (populate || do_write) ? size : 0;
-+	*exp_r = (!noreserve || populate || do_write) ? size : 0;
-+}
-+
-+static bool verify_zero(const struct cg_ctx *ctx, const char *cg_dir,
-+			const char *size_label, const char *desc)
-+{
-+	unsigned long usage = ULONG_MAX, rsvd = ULONG_MAX;
-+
-+	if (cg_read_hugetlb(cg_dir, size_label, ctx->files->usage, &usage) ||
-+	    cg_read_hugetlb(cg_dir, size_label, ctx->files->rsvd_usage,
-+			    &rsvd)) {
-+		ksft_print_msg("%s: failed to read final counters\n", desc);
-+		return false;
-+	}
-+	/* Contract (hugetlb.rst): unreserving/freeing uncharges to 0. */
-+	if (usage != 0 || rsvd != 0) {
-+		ksft_print_msg("%s: non-zero after cleanup (usage=%lu rsvd=%lu)\n",
-+			       desc, usage, rsvd);
-+		return false;
-+	}
-+	return true;
-+}
-+
-+static void format_desc(char *buf, size_t len, const struct cg_ctx *ctx,
-+			const struct size_info *si, const char *scenario,
-+			enum alloc_method method, bool priv, bool populate,
-+			bool noreserve)
-+{
-+	snprintf(buf, len, "%s %s %s %s %s %s %s",
-+		 ctx->is_v2 ? "v2" : "v1", si->label, scenario,
-+		 method_name(method), priv ? "priv" : "shared",
-+		 populate ? "pop" : "nopop", noreserve ? "noresv" : "resv");
-+}
-+
-+static void run_single_case(const struct cg_ctx *ctx,
-+			    const struct size_info *si, enum single_kind kind,
-+			    enum alloc_method method, bool priv, bool populate,
-+			    bool noreserve)
-+{
-+	static const char * const kname[] = {
-+		"reserve", "write", "exceed_rsvd", "exceed_fault"
-+	};
-+	const unsigned long nr = 2, size = nr * si->hsize;
-+	unsigned long usage_lim = POOL_PAGES * si->hsize;
-+	unsigned long rsvd_lim = POOL_PAGES * si->hsize;
-+	unsigned long exp_u = 0, exp_r = 0;
-+	char desc[128], fpath[PATH_MAX];
-+	struct worker_spec spec = {
-+		.file_path = fpath,
-+		.hsize = si->hsize,
-+		.nr_pages = nr,
-+		.method = method,
-+		.priv = priv,
-+		.populate = populate,
-+		.noreserve = noreserve,
-+		.do_write = (kind == CASE_WRITE || kind == CASE_EXCEED_FAULT),
-+	};
-+	struct worker_proc wp = { .p2c_w = -1 };
-+	struct child_status st = { 0 };
-+	bool got_status = false, pass = false;
-+
-+	if (kind == CASE_WRITE) {
-+		usage_lim = size;
-+		rsvd_lim = size;
-+	} else if (kind == CASE_EXCEED_FAULT) {
-+		usage_lim = si->hsize;
-+	} else if (kind == CASE_EXCEED_RSVD) {
-+		rsvd_lim = si->hsize;
-+	}
-+
-+	format_desc(desc, sizeof(desc), ctx, si, kname[kind],
-+		    method, priv, populate, noreserve);
-+
-+	if (cg_create_limited(ctx, 1, si->label, usage_lim, rsvd_lim,
-+			      active_sub1, sizeof(active_sub1))) {
-+		ksft_test_result_fail("%s (setup_cgroup failed)\n", desc);
-+		return;
-+	}
-+
-+	snprintf(fpath, sizeof(fpath), "%s/single", active_mnt);
-+	unlink(fpath);
-+	spec.cg_dir = active_sub1;
-+
-+	if (worker_spawn(&wp, &spec, &st, &got_status)) {
-+		ksft_print_msg("%s: worker_spawn failed\n", desc);
-+		goto cleanup;
-+	}
-+
-+	if (kind == CASE_EXCEED_RSVD) {
-+		/* Contract (hugetlb.rst): rsvd limit returns ENOMEM, no SIGBUS. */
-+		if (!got_status || st.stage != STAGE_MAP_FAIL ||
-+		    st.err != ENOMEM) {
-+			ksft_print_msg("%s: expected ENOMEM, got=%d stage=%d err=%d st=0x%x\n",
-+				       desc, got_status, st.stage, st.err,
-+				       wp.wait_status);
-+			goto cleanup;
-+		}
-+	} else if (kind == CASE_EXCEED_FAULT) {
-+		/* Contract (hugetlb.rst): fault limit delivers SIGBUS. */
-+		if (got_status || !WIFSIGNALED(wp.wait_status) ||
-+		    WTERMSIG(wp.wait_status) != SIGBUS) {
-+			ksft_print_msg("%s: expected SIGBUS, got=%d stage=%d err=%d st=0x%x\n",
-+				       desc, got_status, st.stage, st.err,
-+				       wp.wait_status);
-+			goto cleanup;
-+		}
-+	} else {
-+		unsigned long usage = 0, rsvd = 0;
-+
-+		expected_charges(size, populate, noreserve, spec.do_write,
-+				 &exp_u, &exp_r);
-+		if (!got_status || st.stage != STAGE_OK) {
-+			ksft_print_msg("%s: worker failed got=%d stage=%d err=%d st=0x%x\n",
-+				       desc, got_status, st.stage, st.err,
-+				       wp.wait_status);
-+			goto cleanup;
-+		}
-+		if (cg_read_hugetlb(active_sub1, si->label, ctx->files->usage,
-+				    &usage) ||
-+		    cg_read_hugetlb(active_sub1, si->label,
-+				    ctx->files->rsvd_usage, &rsvd)) {
-+			ksft_print_msg("%s: failed to read counters\n", desc);
-+			goto cleanup;
-+		}
-+		if (usage != exp_u || rsvd != exp_r) {
-+			ksft_print_msg("%s: usage=%lu (exp %lu) rsvd=%lu (exp %lu)\n",
-+				       desc, usage, exp_u, rsvd, exp_r);
-+			goto cleanup;
-+		}
-+	}
-+	pass = true;
-+
-+cleanup:
-+	worker_finish(&wp);
-+	if (pass && method == METHOD_HUGETLBFS && !priv &&
-+	    (kind == CASE_RESERVE || kind == CASE_WRITE)) {
-+		unsigned long usage = 0, rsvd = 0;
-+
-+		/*
-+		 * Contract (hugetlb.rst): shared hugetlbfs charges persist
-+		 * after the allocating task exits until the file is unlinked.
-+		 */
-+		if (cg_read_hugetlb(active_sub1, si->label, ctx->files->usage,
-+				    &usage) ||
-+		    cg_read_hugetlb(active_sub1, si->label,
-+				    ctx->files->rsvd_usage, &rsvd)) {
-+			ksft_print_msg("%s: failed to read post-exit counters\n",
-+				       desc);
-+			pass = false;
-+		} else if (usage != exp_u || rsvd != exp_r) {
-+			ksft_print_msg("%s: post-exit usage=%lu (exp %lu) rsvd=%lu (exp %lu)\n",
-+				       desc, usage, exp_u, rsvd, exp_r);
-+			pass = false;
-+		}
-+	}
-+	if (method == METHOD_HUGETLBFS)
-+		unlink(fpath);
-+	if (pass)
-+		pass = verify_zero(ctx, active_sub1, si->label, desc);
-+	if (cg_remove_sub(active_sub1) && pass) {
-+		ksft_print_msg("%s: rmdir cgroup failed\n", desc);
-+		pass = false;
-+	}
-+	if (pass)
-+		ksft_test_result_pass("%s\n", desc);
-+	else
-+		ksft_test_result_fail("%s\n", desc);
-+}
-+
-+static void run_multi_case(const struct cg_ctx *ctx, const struct size_info *si,
-+			   enum alloc_method method, bool priv, bool populate,
-+			   bool noreserve, bool do_write)
-+{
-+	const unsigned long lim = POOL_PAGES * si->hsize;
-+	unsigned long exp_u1, exp_r1, exp_u2, exp_r2;
-+	unsigned long u1 = 0, r1 = 0, u1_after = 0, r1_after = 0;
-+	unsigned long u2 = 0, r2 = 0;
-+	char desc[128], fpath1[PATH_MAX], fpath2[PATH_MAX];
-+	struct worker_spec spec1 = {
-+		.file_path = fpath1,
-+		.hsize = si->hsize,
-+		.nr_pages = 1,
-+		.method = method,
-+		.priv = priv,
-+		.populate = populate,
-+		.noreserve = noreserve,
-+		.do_write = do_write,
-+	}, spec2;
-+	struct worker_proc wp1 = { .p2c_w = -1 }, wp2 = { .p2c_w = -1 };
-+	struct child_status st1 = { 0 }, st2 = { 0 };
-+	bool got1 = false, got2 = false, pass = false;
-+	int rm1, rm2;
-+
-+	fpath1[0] = '\0';
-+	fpath2[0] = '\0';
-+
-+	expected_charges(1 * si->hsize, populate, noreserve, do_write,
-+			 &exp_u1, &exp_r1);
-+	expected_charges(2 * si->hsize, populate, noreserve, do_write,
-+			 &exp_u2, &exp_r2);
-+	format_desc(desc, sizeof(desc), ctx, si,
-+		    do_write ? "multi_write" : "multi_reserve",
-+		    method, priv, populate, noreserve);
-+
-+	if (cg_create_limited(ctx, 1, si->label, lim, lim,
-+			      active_sub1, sizeof(active_sub1)) ||
-+	    cg_create_limited(ctx, 2, si->label, lim, lim,
-+			      active_sub2, sizeof(active_sub2))) {
-+		ksft_print_msg("%s: setup_cgroup failed\n", desc);
-+		goto cleanup;
-+	}
-+
-+	snprintf(fpath1, sizeof(fpath1), "%s/cg1", active_mnt);
-+	snprintf(fpath2, sizeof(fpath2), "%s/cg2", active_mnt);
-+	unlink(fpath1);
-+	unlink(fpath2);
-+
-+	spec1.cg_dir = active_sub1;
-+	spec2 = spec1;
-+	spec2.cg_dir = active_sub2;
-+	spec2.file_path = fpath2;
-+	spec2.nr_pages = 2;
-+
-+	if (worker_spawn(&wp1, &spec1, &st1, &got1) ||
-+	    !got1 || st1.stage != STAGE_OK ||
-+	    cg_read_hugetlb(active_sub1, si->label, ctx->files->usage, &u1) ||
-+	    cg_read_hugetlb(active_sub1, si->label, ctx->files->rsvd_usage,
-+			    &r1)) {
-+		ksft_print_msg("%s: worker1 failed (got=%d stage=%d err=%d)\n",
-+			       desc, got1, st1.stage, st1.err);
-+		goto cleanup;
-+	}
-+
-+	if (worker_spawn(&wp2, &spec2, &st2, &got2) ||
-+	    !got2 || st2.stage != STAGE_OK ||
-+	    cg_read_hugetlb(active_sub1, si->label, ctx->files->usage,
-+			    &u1_after) ||
-+	    cg_read_hugetlb(active_sub1, si->label, ctx->files->rsvd_usage,
-+			    &r1_after) ||
-+	    cg_read_hugetlb(active_sub2, si->label, ctx->files->usage, &u2) ||
-+	    cg_read_hugetlb(active_sub2, si->label, ctx->files->rsvd_usage,
-+			    &r2)) {
-+		ksft_print_msg("%s: worker2 failed (got=%d stage=%d err=%d)\n",
-+			       desc, got2, st2.stage, st2.err);
-+		goto cleanup;
-+	}
-+
-+	/* Contract: independent cgroups are charged separately. */
-+	if (u1 != exp_u1 || r1 != exp_r1 || u1_after != u1 || r1_after != r1 ||
-+	    u2 != exp_u2 || r2 != exp_r2) {
-+		ksft_print_msg("%s: cg1=(%lu->%lu rsvd %lu->%lu exp %lu/%lu)\n",
-+			       desc, u1, u1_after, r1, r1_after,
-+			       exp_u1, exp_r1);
-+		ksft_print_msg("%s: cg2=(%lu rsvd %lu exp %lu/%lu)\n",
-+			       desc, u2, r2, exp_u2, exp_r2);
-+		goto cleanup;
-+	}
-+	pass = true;
-+
-+cleanup:
-+	worker_finish(&wp2);
-+	worker_finish(&wp1);
-+	if (method == METHOD_HUGETLBFS) {
-+		if (fpath2[0] != '\0')
-+			unlink(fpath2);
-+		if (fpath1[0] != '\0')
-+			unlink(fpath1);
-+	}
-+	if (pass)
-+		pass = verify_zero(ctx, active_sub1, si->label, desc) &&
-+		       verify_zero(ctx, active_sub2, si->label, desc);
-+	rm2 = cg_remove_sub(active_sub2);
-+	rm1 = cg_remove_sub(active_sub1);
-+	if ((rm2 || rm1) && pass) {
-+		ksft_print_msg("%s: rmdir cgroup failed\n", desc);
-+		pass = false;
-+	}
-+	if (pass)
-+		ksft_test_result_pass("%s\n", desc);
-+	else
-+		ksft_test_result_fail("%s\n", desc);
-+}
-+
-+/*
-+ * Iterate the test matrix. When @ctx is NULL, only count tests so the TAP plan
-+ * always stays in sync with the loop.
-+ */
-+static unsigned int run_or_count_matrix(const struct cg_ctx *ctx,
-+					const struct size_info *si)
-+{
-+	unsigned int count = 0;
-+
-+	for (int m = 0; m <= METHOD_SHM; m++) {
-+		enum alloc_method method = (enum alloc_method)m;
-+
-+		for (int priv = 0; priv <= 1; priv++) {
-+			if (method == METHOD_MMAP_HUGETLB && !priv)
-+				continue;
-+			if (method == METHOD_SHM && priv)
-+				continue;
-+
-+			for (int pop = 0; pop <= 1; pop++) {
-+				if (method == METHOD_SHM && pop)
-+					continue;
-+
-+				for (int noresv = 0; noresv <= 1; noresv++) {
-+					if (method == METHOD_SHM && noresv)
-+						continue;
-+
-+					count += 4 + (!noresv) +
-+						 (method != METHOD_SHM);
-+					if (!ctx)
-+						continue;
-+
-+					run_single_case(ctx, si, CASE_RESERVE,
-+							method, priv, pop,
-+							noresv);
-+					run_single_case(ctx, si, CASE_WRITE,
-+							method, priv, pop,
-+							noresv);
-+					if (!noresv)
-+						run_single_case(ctx, si,
-+								CASE_EXCEED_RSVD,
-+								method, priv,
-+								pop, false);
-+					if (method != METHOD_SHM)
-+						run_single_case(ctx, si,
-+								CASE_EXCEED_FAULT,
-+								method, priv,
-+								pop, noresv);
-+					run_multi_case(ctx, si, method, priv,
-+						       pop, noresv, false);
-+					run_multi_case(ctx, si, method, priv,
-+						       pop, noresv, true);
-+				}
-+			}
-+		}
-+	}
-+	return count;
-+}
-+
-+static void run_all_sizes(const struct cg_ctx *ctx,
-+			  const struct size_info *sizes, int nr_sizes,
-+			  unsigned int per_matrix)
-+{
-+	const char *vname = ctx->is_v2 ? "v2" : "v1";
-+
-+	for (int i = 0; i < nr_sizes; i++) {
-+		int ret;
-+
-+		if (!sizes[i].runnable) {
-+			ksft_test_result_skip("%s %s: %s\n", vname,
-+					      sizes[i].label,
-+					      sizes[i].skip_reason);
-+			continue;
-+		}
-+		ret = mount_hugetlbfs(sizes[i].hsize);
-+		if (ret) {
-+			for (unsigned int t = 0; t < per_matrix; t++)
-+				ksft_test_result_fail("%s %s mount hugetlbfs: %s\n",
-+						      vname, sizes[i].label,
-+						      strerror(-ret));
-+			continue;
-+		}
-+		run_or_count_matrix(ctx, &sizes[i]);
-+		unmount_hugetlbfs();
-+	}
-+}
-+
-+static unsigned long parse_size_arg(const char *arg)
-+{
-+	unsigned long val;
-+	char *end;
-+
-+	errno = 0;
-+	val = strtoul(arg, &end, 10);
-+	if (errno || end == arg || val == 0)
-+		return 0;
-+
-+	if (*end == '\0')
-+		return val;
-+	if (!strcasecmp(end, "k") || !strcasecmp(end, "kb"))
-+		return val <= (ULONG_MAX >> 10) ? val << 10 : 0;
-+	if (!strcasecmp(end, "m") || !strcasecmp(end, "mb"))
-+		return val <= (ULONG_MAX >> 20) ? val << 20 : 0;
-+	if (!strcasecmp(end, "g") || !strcasecmp(end, "gb"))
-+		return val <= (ULONG_MAX >> 30) ? val << 30 : 0;
-+	return 0;
-+}
-+
-+static void usage(const char *prog)
-+{
-+	fprintf(stderr,
-+		"Usage: %s [-cgroup-v1] [-cgroup-v2] [-s <size>]\n"
-+		"  -cgroup-v1  Run cgroup v1 tests only\n"
-+		"  -cgroup-v2  Run cgroup v2 tests only\n"
-+		"  -s <size>   Test only the given huge page size (e.g. 2M, 1G)\n",
-+		prog);
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	bool req_v1 = false, req_v2 = false;
-+	bool v2_ready = false, v1_ready = false, v1_after_v2 = false;
-+	char v1_skip[128] = "", v2_skip[128] = "";
-+	unsigned long req_hsize = 0, max_hsize = 0;
-+	unsigned long detected[MAX_HUGEPAGE_SIZES];
-+	struct size_info sizes[MAX_HUGEPAGE_SIZES];
-+	int nr_sizes, nr_runnable = 0;
-+	unsigned int per_matrix, per_ver, plan = 0;
-+
-+	for (int i = 1; i < argc; i++) {
-+		if (strcmp(argv[i], "-cgroup-v1") == 0) {
-+			req_v1 = true;
-+			continue;
-+		}
-+		if (strcmp(argv[i], "-cgroup-v2") == 0) {
-+			req_v2 = true;
-+			continue;
-+		}
-+		if (strcmp(argv[i], "-s") == 0 && i + 1 < argc) {
-+			req_hsize = parse_size_arg(argv[++i]);
-+			if (!req_hsize) {
-+				fprintf(stderr, "Invalid size: %s\n", argv[i]);
-+				return EXIT_FAILURE;
-+			}
-+			continue;
-+		}
-+		if (strcmp(argv[i], "-h") == 0 ||
-+		    strcmp(argv[i], "--help") == 0) {
-+			usage(argv[0]);
-+			return EXIT_SUCCESS;
-+		}
-+		usage(argv[0]);
-+		return EXIT_FAILURE;
-+	}
-+
-+	if (!req_v1 && !req_v2) {
-+		req_v2 = true;
-+		req_v1 = true;
-+	}
-+
-+	ksft_print_header();
-+
-+	if (geteuid() != 0)
-+		ksft_exit_skip("This test must be run as root\n");
-+
-+	parent_pid = getpid();
-+	signal(SIGPIPE, SIG_IGN);
-+
-+	/*
-+	 * Register hugetlb_save_settings() before cleanup_all() so LIFO
-+	 * atexit() tears down mounts and cgroups before restoring pools.
-+	 */
-+	hugetlb_save_settings();
-+	atexit(cleanup_all);
-+
-+	nr_sizes = detect_hugetlb_page_sizes(detected, ARRAY_SIZE(detected));
-+	if (nr_sizes <= 0)
-+		ksft_exit_skip("No HugeTLB page sizes supported\n");
-+
-+	if (req_hsize) {
-+		bool found = false;
-+
-+		for (int i = 0; i < nr_sizes; i++) {
-+			if (detected[i] == req_hsize) {
-+				found = true;
-+				break;
-+			}
-+		}
-+		if (!found)
-+			ksft_exit_skip("Requested huge page size %lu not supported\n",
-+				       req_hsize);
-+		detected[0] = req_hsize;
-+		nr_sizes = 1;
-+	}
-+
-+	for (int i = 0; i < nr_sizes; i++) {
-+		memset(&sizes[i], 0, sizeof(sizes[i]));
-+		sizes[i].hsize = detected[i];
-+		format_hsize_label(sizes[i].label, sizeof(sizes[i].label),
-+				   sizes[i].hsize);
-+		sizes[i].runnable = ensure_pool(sizes[i].hsize,
-+						sizes[i].skip_reason,
-+						sizeof(sizes[i].skip_reason));
-+		if (sizes[i].runnable) {
-+			nr_runnable++;
-+			if (sizes[i].hsize > max_hsize)
-+				max_hsize = sizes[i].hsize;
-+		}
-+	}
-+
-+	if (nr_runnable == 0) {
-+		if (nr_sizes == 1)
-+			ksft_exit_skip("%s: %s\n", sizes[0].label,
-+				       sizes[0].skip_reason);
-+		for (int i = 0; i < nr_sizes; i++)
-+			ksft_print_msg("%s: %s\n", sizes[i].label,
-+				       sizes[i].skip_reason);
-+		ksft_exit_skip("No huge page size has %d free pages\n",
-+			       POOL_PAGES);
-+	}
-+
-+	per_matrix = run_or_count_matrix(NULL, NULL);
-+	per_ver = nr_runnable * per_matrix + (nr_sizes - nr_runnable);
-+
-+	if (req_v2)
-+		v2_ready = (cg_setup(&active_cg, true, v2_skip,
-+				     sizeof(v2_skip)) == 0);
-+	if (req_v1) {
-+		if (!v2_ready) {
-+			v1_ready = (cg_setup(&active_cg, false, v1_skip,
-+					     sizeof(v1_skip)) == 0);
-+		} else if (!active_cg.added_subtree_ctrl) {
-+			snprintf(v1_skip, sizeof(v1_skip),
-+				 "hugetlb controller is in use on cgroup v2");
-+		} else {
-+			v1_after_v2 = true;
-+		}
-+	}
-+
-+	if (!v2_ready && !v1_ready && !v1_after_v2)
-+		ksft_exit_skip("hugetlb cgroup controller unavailable (v2: %s; v1: %s)\n",
-+			       v2_skip[0] ? v2_skip : "not requested",
-+			       v1_skip[0] ? v1_skip : "not requested");
-+
-+	shm_limits_prepare(POOL_PAGES * max_hsize);
-+
-+	if (req_v2)
-+		plan += v2_ready ? per_ver : 1;
-+	if (req_v1)
-+		plan += (v1_ready || v1_after_v2) ? per_ver : 1;
-+
-+	ksft_set_plan(plan);
-+
-+	if (req_v2) {
-+		if (!v2_ready) {
-+			ksft_test_result_skip("v2: %s\n", v2_skip);
-+		} else {
-+			run_all_sizes(&active_cg, sizes, nr_sizes, per_matrix);
-+			cg_teardown(&active_cg);
-+		}
-+	}
-+
-+	if (req_v1) {
-+		if (v1_after_v2)
-+			v1_ready = (cg_setup(&active_cg, false, v1_skip,
-+					     sizeof(v1_skip)) == 0);
-+		if (!v1_ready) {
-+			for (unsigned int t = 0; t < (v1_after_v2 ? per_ver : 1);
-+			     t++)
-+				ksft_test_result_skip("v1: %s\n", v1_skip);
-+		} else {
-+			run_all_sizes(&active_cg, sizes, nr_sizes, per_matrix);
-+			cg_teardown(&active_cg);
-+		}
-+	}
-+
-+	ksft_finished();
-+}
-+
-+SHM_LIMITS_RESTORE()
-diff --git a/tools/testing/selftests/mm/run_vmtests.sh b/tools/testing/selftests/mm/run_vmtests.sh
-index 973cb715b326..bbe7094b9b0a 100755
---- a/tools/testing/selftests/mm/run_vmtests.sh
-+++ b/tools/testing/selftests/mm/run_vmtests.sh
-@@ -318,6 +318,7 @@ CATEGORY="mremap" run_test ./mremap_test
- 
- CATEGORY="hugetlb" run_test ./thuge-gen
- CATEGORY="hugetlb" run_test ./charge_reserved_hugetlb.sh -cgroup-v2
-+CATEGORY="hugetlb" run_test ./hugetlb_cgroup -cgroup-v2
- CATEGORY="hugetlb" run_test ./hugetlb_reparenting_test.sh -cgroup-v2
- 
- if $RUN_DESTRUCTIVE; then
-
-base-commit: 553967ab54b9c47ba797983f020188f5bb03e753
--- 
-2.56.1
-
+diff --git a/fs/proc/page.c b/fs/proc/page.c
+index a55f5acefa97..49c91b643366 100644
+--- a/fs/proc/page.c
++++ b/fs/proc/page.c
+@@ -133,7 +133,7 @@ u64 stable_page_flags(const struct page *page)
+ 		u |= 1 << KPF_MMAP;
+ 	if (is_anon) {
+ 		u |= 1 << KPF_ANON;
+-		if (mapping & PAGE_MAPPING_KSM)
++		if ((mapping & PAGE_MAPPING_FLAGS) == PAGE_MAPPING_KSM)
+ 			u |= 1 << KPF_KSM;
+ 	}
 
