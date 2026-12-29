@@ -1,108 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 40AAF606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 00:51:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C98FC606A6A2
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 01:30:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MjereSFh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhNPk9Se
 Received: by kanga.kvack.org (Postfix)
-	id 1899A6B05B0; Mon, 28 Dec 2026 19:51:49 -0500 (EST)
+	id CDDDE6B00EF; Mon, 28 Dec 2026 20:30:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 13AF06B05B2; Mon, 28 Dec 2026 19:51:49 -0500 (EST)
+	id CB4456B05B0; Mon, 28 Dec 2026 20:30:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 029606B05B4; Mon, 28 Dec 2026 19:51:48 -0500 (EST)
+	id BCA796B05B2; Mon, 28 Dec 2026 20:30:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id BA4046B05B0
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 19:51:48 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 139BF402B9
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 00:51:48 +0000 (UTC)
-X-FDA: 85595193096.05.D35E47B
+	by kanga.kvack.org (Postfix) with ESMTP id 868C56B00EF
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 20:30:28 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id CB5BD1A0729
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 01:30:27 +0000 (UTC)
+X-FDA: 85595290494.02.37E7801
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 31733C000A
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 00:51:46 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MjereSFh;
+	by imf11.hostedemail.com (Postfix) with ESMTP id 3331F4000D
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 01:30:26 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OhNPk9Se;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
+	spf=pass (imf11.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798505506;
-	b=J8QxJKGZqXb/qWm7KecH2RxWg9f5QJ8XPsCL4HEXBu3JG9FP7zyWorx0snnAttexIsfOQh
-	csD+K7vBkC9gM2NDSTv8wv/kctPxI2lM14hFXVrIqXGJNZ7e7wSKUqf0WkQT1KP+e8PPu7
-	Hyd3eO9t1H3z/Cu1dlzWWxISvMh5gFQ=
+	t=1798507826;
+	b=cSzwanSMseKGjgLyWwoqAqwkv8VhUulUUE+prGsbpaFSDaOoeP+O56mDs8LMSBpJ7aztXZ
+	EsbRSSQt99Y531B6QqunKB9cQvk6EmBQlQGrRow90qOp2gSc3jyssm84S1dt4+oTodumuJ
+	mrq9EwV5tUTDPpjZhWu39FHrc4aA+CU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798505506;
+	s=arc-20220608; t=1798507826;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=NKOiLcI3ZCVGrlHwNWjaoAuUKzGEO8BQ7rsKmtq/FZI=;
-	b=KRgbCKN9Am0f9kz4vCSyC2WZ8dm7FAgoNg9lcUOxzY6SItXURQ5aDiklFr2In9GauxBpd3
-	+GOMJ68be7eKtFQnvX/7b4LL32Ir2DF+DzY4RF6unMBfMMVh7FFTFGa08s3E0s7mfBZ0lL
-	NlDXYuJSGM2rRtuCuLcJKntIYy9GYMw=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=HffH8Z5A8+dUIpg3V7zfsYCFpwcgdQDeA3AqiMLRBBY=;
+	b=GYCwPc2+U+FFcMgwhP+EP54X5M5jqMypQIf9fKKK3/M3NAWUXxxxRnSNqL+FLRDh+V6YKD
+	ak/PaVdsORCXf0nufDrIgE5wNbkt3C3c/U25X5L+uRh6tr4etkunFlBtwOHDv9f/K62GWg
+	VWKn+eQ6feKd4duvaEe+jtqw1n17PJk=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MjereSFh;
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OhNPk9Se;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
+	spf=pass (imf11.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 623FB4426D
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 00:51:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43F7C1F008B0
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 00:51:45 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3304042B6D;
+	Tue, 29 Dec 2026 01:30:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09EC81F000DA;
+	Tue, 29 Dec 2026 01:30:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798505505;
-	bh=NKOiLcI3ZCVGrlHwNWjaoAuUKzGEO8BQ7rsKmtq/FZI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=MjereSFhe9itmrWeug0SfwZkTveeJM278PKNqLevPpRvFiqQSSxV2d3/OAh80ZjCX
-	 FlOSI05gVFpgZtwoyjxDnZHTG9M9yyy+201l0os2iQXHDrvDWdBmJOSexPnJRbdAqm
-	 tT1YBYrxCk5gChUJENSk0a+1XQ+O1V0yP1ASkMDNl//YH2Rs34g22UB2Ij1gVRISCK
-	 96UoIjk7g0nspCQcPoACNcM2X3h8zfgEEOTdm8G33rLSjMxb9na5xyhedt9iKd9aGz
-	 3D9fekp3M1SXtLr6RJ7UxqKronq7N4b8srJQSLHbQTosySv9BC50GnUTg8eP57+upj
-	 oKs13swheiW0Q==
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-94bc68130cfso593821285a.2
-        for <linux-mm@kvack.org>; Mon, 28 Dec 2026 16:51:45 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG5jjxEg914sKSHsIIE4zNrDYWgRlcGWDv3WKK+W2Btvcbjugj0+zoKsMCY8TcIvMP6kfSqv206cA==@kvack.org
-X-Gm-Message-State: AB4q+uGvOtgdmTnqLFUcquwMKoUqv69SmRTWlH4Y9O+jcodcDArt/IBB
-	vROfHSVqAWJYlqrdAp85mFpC+cISswSKTmg4fNDyjNfQ248EsorAqnEb37ss/ReileQVIuco4BH
-	EMEe0H3n7Xrnx8/5vZTqXj3xQ87GZta4=
-X-Received: by 2002:a05:620a:31a9:b0:953:72f6:2be0 with SMTP id
- af79cd13be357-9562c004425mr3776859085a.15.1798505504534; Mon, 28 Dec 2026
- 16:51:44 -0800 (PST)
+	s=k20260515; t=1798507825;
+	bh=HffH8Z5A8+dUIpg3V7zfsYCFpwcgdQDeA3AqiMLRBBY=;
+	h=From:To:Cc:Subject:Date;
+	b=OhNPk9Sey15NrOwdHyvUpeWSRbyqVIU8UGdZVW5+4a0xMRLc0Rf3PDXyFTvB9yx4O
+	 bGr7OpKRoYE0ZK69B+B6yH540HyiiRBpO4qDfI9WXFTbiySqEYw5ziLGag3SnvU+V8
+	 EX2zwx8LfuDuoMRwAcP6gHrFRaKeJ2tePiFLUiVsVrqoyVDEuBTcDFJxKhet/aHyGQ
+	 eENtmX1+c26cK25Ua1kAPCdnwgcfcBrorDsNV7jIutFk3y3P/fvhYjYyLRLR/vcmVw
+	 yqCEctyPEXmqVgjRukdhZheHTs+4Yn4McfsIby0WIb8go5mgGulxdywSfIHQBlMwzp
+	 MFWaDtFrCgczA==
+From: Pasha Tatashin <tatashin@kernel.org>
+To: akpm@linux-foundation.org,
+	artem.bityutskiy@linux.intel.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	david@kernel.org,
+	dmatlack@google.com,
+	graf@amazon.com,
+	juri.lelli@redhat.com,
+	kexec@lists.infradead.org,
+	liveupdate@lists.linux.dev,
+	luto@kernel.org,
+	mingo@redhat.com,
+	pbonzini@redhat.com,
+	peterz@infradead.org,
+	pratyush@kernel.org,
+	rafael@kernel.org,
+	seanjc@google.com,
+	ssengar@linux.microsoft.com,
+	tglx@kernel.org,
+	tim.c.chen@linux.intel.com,
+	tony.luck@intel.com,
+	vincent.guittot@linaro.org,
+	vinicius.gomes@intel.com,
+	x86@kernel.org
+Cc: bsegall@google.com,
+	dietmar.eggemann@arm.com,
+	eddie.dong@intel.com,
+	hpa@zytor.com,
+	kprateek.nayak@amd.com,
+	kvm@vger.kernel.org,
+	lenb@kernel.org,
+	liam@infradead.org,
+	linux-acpi@vger.kernel.org,
+	linux-edac@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-pm@vger.kernel.org,
+	mgorman@suse.de,
+	mhocko@suse.com,
+	mtosatti@redhat.com,
+	riel@surriel.com,
+	rostedt@goodmis.org,
+	rppt@kernel.org,
+	sheng@linux.intel.com,
+	vbabka@kernel.org,
+	vschneid@redhat.com
+Subject: [PATCH v3 00/19] x86, sched, mm: Speed up CPU hotplug on large systems
+Date: Mon, 28 Dec 2026 20:30:00 -0500
+Message-ID: <20261229013019.4014719-1-tatashin@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261227101357.990838-1-liuxiang.277@bytedance.com> <20261227192558.949354bdecb16afe88423eed@linux-foundation.org>
-In-Reply-To: <20261227192558.949354bdecb16afe88423eed@linux-foundation.org>
-From: Barry Song <baohua@kernel.org>
-Date: Tue, 29 Dec 2026 08:51:33 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4w=iT1Ndzvk0VtLJMcVqhH9ga2oHzWCOPju-Uj4FD=VdA@mail.gmail.com>
-X-Gm-Features: Aa3M54oWwIH7FOgosy5CqMvcDRe-iI2ezZ1w2YyaEjz-AAe0Gxnx4cBF66DH5J0
-Message-ID: <CAGsJ_4w=iT1Ndzvk0VtLJMcVqhH9ga2oHzWCOPju-Uj4FD=VdA@mail.gmail.com>
-Subject: Re: [PATCH] mm: vmscan: do not rotate locked folios to the LRU tail
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Xiang Liu <liuxiang.277@bytedance.com>, Ridong Chen <ridong.chen@linux.dev>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Queue-Id: 31733C000A
-X-Stat-Signature: zmpqstuzsg3e3fz18w1y9un3s9nredrh
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 3331F4000D
+X-Stat-Signature: 3z8zwbe1zstzcoxyoexc7thg5ty1djf5
+X-Spam-Status: No, score=-14.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1798505506-44328
-X-HE-Meta: U2FsdGVkX19nGTCS2PVH0Nk1KEvcKJ1VTUzIHB2emBFuiJSSoblFuWYpeecA5Q7EKPni0n+nCZFnEYhPV5D+g7VVqY4m8JqWu/kzH/iA6jtnhDdL2WpU5+AC+NOaYyJw4GEnwiRXBtSRYuS901UhE4oLyVSNrnwefqra4dkjkr3WzXU56ucmvhB1C8OKabvW6j02OMhk8TrDvFELA5t8/DgrkAlsVAJM7h2RB8KHfRDYF1AcFrCp9FtQ/iA/Dqj7b2iBXPV22KBYgZ/QoV4b8PvLw4hdJdRUh0IbDG2rW7QxDYuqLtUeFXJZctHvvXcH6n6mr2DwgzjKnE4PZcUxICDhLtA5MQXcrYzSuBRum4MPZsKUm4ppu3j5P1Tsy46iJGxU4sh30uvrQyvGy0p3AAx7ytjUrulDQXy996XHszHbNxvD699y8nORB7uO17MBm8tLEATdPHp8bdJsMh2ZSdQaLQVKfAuxgK7sdni/vd+NMm/4A/HOpycQXiEB9DmgTP7mXRhNNuJgdVtm6HyB6V3EVqkOOKn9quPy97KVC5IX5giH5i/m3TtmC7jZqnSnFOcfn4YLaC678zjVyxUhsPFjjWArfIxJwTI/Kj+Lmg5sM3huIrysPpoSl04MZPpH341AKaR+bYDBYdZNjV1ZXoWdp6vD3Nux/ksq/tDFfyldJNiQyY3aybBz9ZbZVGZ+oCbXcegTDCP8Q0mVO23HigTWIcSr0TxPGKh3pi6S0UCkXxjBuOS3EiEXy1iP+PWpwpSpDzDUJUj3A1WXneSBQnysB2L180lyus4r61MbuvTRcOD1lVctz1hreyLc50GTg3HZjvUguGEbMOswYoBPQgrZnqjvBUEwBUq+VOb9CYAajFWNpetDQyDchtPWbc+aRyHwe3h+r6BM93pAHkNSRXOIwWBpbmucqNhZykVzJRt1RID3AlFgKEtdHnCirkwUttuKsLumSTEw0iiovHe
- gWR1iCVL
- dol81m4omSgUfwj5GOsvF23y4FMx6W15kIiui1Xa+oUT6czamsC9qu1NiJ4psFHS4bb7xG5CjuN08RjTWZkwknwUjdgJzEuhNI6IKL2UqQuOkZRUSeUfG1d5RXVGybGRdsQasrHWndKqnmUf5SjfddA0Pv8Zw/NHng3cuJfSjmOBgB5YyeyHLCC/D6eF7lUdlp//MNuq8x0t00c0ANqArx0uiR2CMuZkdDkk/Q/85kaZI5lyD/67skz0vSMBJ4h2BRN0bNBwfdZ5Rnge7V6cTMtLfaaYLu7iRKrcfnL0wb/v1lWFIACkRKFsfkOsVbZ/0Z2NGyPsMCj9nrpZ8ohrv38tE+RuLi9ZUB6v8IFcgPa7sIMYXq+ITCL0TCVFtjHA29slnMBLzB9czK9QUAVra935J5cffKhMcziCSDddSWKAeTorwzy+t+jw74cwJSrfqH2KYAf2KHk2w406EJpBznHO/HgE6ijv2esPcek+07yKYuHWMPuVXSfV1NC3ncvYVG/G7NO8Asdzvy0PJydF/CzKRTLK33lGoMQxuvrmI3NCME+ulOMQnPZd0WjpJFFObZ/rnNGuRGakG5csvgo64DCcSxw==
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-HE-Tag: 1798507826-732128
+X-HE-Meta: U2FsdGVkX1/tvvIb18QBtIqG3EmM1r2EvMbHsehS97A3t0tMhKJH5GFy1LVucfId5K6BevROKrOV6q3k8OZsDHVoOta7Q967OjqUmH0555aZLBq+ycV2VtlFFh+nC0xJZSS+5wsG3p8ZkQd5//EwBfHybzfSnFZBIGk3ELLh8BE4R7EgS4jMnWm8WZh0TvWNUTRYwhCUyn8zWfdVRHz22CgMduCjmxpLHJ4w4a+KqR485t4ExgTdXeMuc637XLN5JwDKd/SeXJSBDYKAY+KpjHw36Ku03e+h1WE1slmSMNVYUMsE8wQCRHppoffDfHTBbowXKZ0vQC0/rZPX1RyvHoxcHKfFDGredrKYkJrPrPO6rgTgvxCCrX9l/6j/+KhGK5cg2FT/98pELV+PNW5XIW3CE+XFbZ2hwuA8P8S3G9nPrAwk4dsr85zNQ5iorey0OouCHV75YiMh1jczDAndgarPsYbIIwFoLtqQVxHBdQlTe+6oLe6GpOgBSLuJlTXLrPYMvJa8sLow5GpFhzZiDk9xTcDsvmZD2KMI1W/GYwISLtPTFKcyBLvXSk8RV5jlFgFzhedHEelsJRvUu5iM7kyewLdL37ihBN0q8PdQzFYv1dt0LzfJYyqNGMhXh0siHay9IiN91ZEt2VyJI5qmRkG6HblBRvd8TWo1AGxoMt4K6LQz1XCTrkVOfgoK0pczdQP0vQrsEHpPgnCpC7CTj85blvSfN/RCjRfIfhzsnwMY/5ATzlDubHnKIIECyk//P0E0teEAlblOT9RmZGRATNJXfZnJWrsSDHptSGBpZXOKPNRb7aizzqs63iBIDRL/TPjhYoTgsV3EYhHNd0I/2vasnuCmWfp1wuF8Ee+jhOgEGTeKuLdXcRN1+K15/jiSECj5IEkg95BlHn2i0+dOvtb4RrATqp0MCkagTVbQq33gzGLJbc/5Snvt43vuU9J4C2pK20QhVMszkjvZGRO
+ l2j8VT+Y
+ sSJrXzjAIWB+9nnvhH9GpbBdLmyuRE87oiU/obyHotdMRAD+gw5PEVgXzytfJ10nYJrzNQabZZKWfJwjZQKNhR+bffa2/FYadprGq94bMqxMnTGBotmnUyrwsgcyaUB0Q1znwZwEBbPEfiq0RGBlZI1eGzNAi7m8imt/wnGB8vKBMS3uNQ/PpmYP1y8PK6Y70sb1tEJP8VI5MFp8J9QFfrklDnUz6Zcml9LQBTubgbshvVtRacZiOeHPZIUdnYqAVq+cjixkrSWlv98/2BtisoRl8crkcfxQpTaWVtVJP2wF5qzlb6BgU9jU6slsTqGMV1adcynRrfBl3RwEYWjO/08cFGyhVinZhDBb1SjuWXxlPsyfIy8VKVrof4pji2sVL1b8BNfjM2+1PMu4d/5zenU4xcSRxnwzbEMDaKn7Xb4VmWNHKkIeIqYYrivTuFIn33sRD9xlko3axbyixsWT4t7bBqrT4XfEcSiqfbSii//TtxTNiIR+2gH/Zu3QKP++86x60q+z0FNExwoc7DaTtBtIyBabMEYxIArcoUhI7bFefJjxEzppONfQUe+rirSpr/PdK
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,128 +134,258 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 28, 2026 at 11:26=E2=80=AFAM Andrew Morton
-<akpm@linux-foundation.org> wrote:
->
-> On Sun, 27 Dec 2026 18:13:57 +0800 "Xiang Liu" <liuxiang.277@bytedance.co=
-m> wrote:
->
-> > Commit 664208a30604 ("mm: vmscan: put rotation-missed folios at the LRU
-> > tail") restores tail placement for folios that may have missed
-> > folio_rotate_reclaimable() while isolated: when do_rotate is set,
-> > move_folios_to_lru() adds a folio to the LRU tail if it is inactive,
-> > unmapped, clean, not under writeback, unreferenced, and has no
-> > unexpected extra references.
-> >
-> > However, move_folios_to_lru() does not check folio_test_locked(folio),
-> > unlike folio_rotate_reclaimable() which explicitly skips locked folios.
-> > This was noticed while testing that commit under asynchronous I/O
-> > workloads (concurrent async swap and file reads), where
-> > move_folios_to_lru() placed orders of magnitude more folios at the LRU
-> > tail than had actually missed folio_rotate_reclaimable().
-> >
-> > Specifically, both file readahead (readahead_folio()) and swap-in
-> > readahead (swap_cluster_readahead() and swap_vma_readahead()) drop
-> > their temporary folio reference after queuing asynchronous read I/O
-> > while keeping the folio locked until I/O completes.  Such an in-flight
-> > folio is inactive, unmapped, clean, not under writeback, unreferenced,
-> > and satisfies folio_ref_count(folio) =3D=3D folio_expected_ref_count(fo=
-lio).
-> >
-> > When shrink_folio_list() encounters such a folio, folio_trylock() fails
-> > and leaves it on the put-back list.  move_folios_to_lru() then puts the
-> > still-locked folio back at the tail of the inactive LRU list instead of
-> > the head, so subsequent reclaim scans immediately re-isolate the same
-> > locked folio and repeatedly fail folio_trylock() until the read I/O
-> > completes.  Just like a folio with an unexpected reference, a locked
-> > folio cannot be reclaimed yet anyway.
-> >
-> > Skip tail rotation when folio_test_locked(folio) is true in
-> > move_folios_to_lru(), matching folio_rotate_reclaimable().
->
-> Thanks.  I discussed this with LLM for a while:
->
-> : The potential downside here is that a cold folio which is locked for
-> : only a few more microseconds gets another trip through the inactive
-> : list.  So we risk reintroducing some of the cold/hot inversion which
-> : "mm: vmscan: put rotation-missed folios at the LRU tail" addressed.
-> :
-> : In particular, speculative file and swap readahead which is never
-> : actually used could displace useful memory.  And the new test covers
-> : folios which are locked for reasons other than read I/O.
-> :
-> : It would be interesting to test a frequently accessed file working
-> : set competing with a streaming reader of a much larger file, both
-> : within the same constrained memcg.  How are the working set's
-> : throughput and refault rate affected?  Also reclaim CPU consumption
-> : and the streaming reader's throughput.
-> :
-> : The reduction in pgrotate_file is encouraging, but what are the
-> : effects on overall application performance?
->
-> The promotion of currently-under-IO pages is most concerning.  I expect
-> that the kernel will often perform readahead on pages which never
-> actually get used.  Oh well, shucks, we tried.  But giving these pages
-> another trip through the LRU makes the cost of incorrect readahead
-> higher.
+For live update we require a fast CPU online and offline capability.
+However, sequentially offlining and onlining all application processors
+on modern high-core-count x86 servers exposes a series of hardware and
+algorithmic bottlenecks across arch/x86, the scheduler topology builder,
+deadline bandwidth accounting, and vmstat.
+
+This series addresses these bottlenecks, reducing the time to offline and
+online all AP CPUs by 95.5% (22.0x faster) on a 2-socket, 480-CPU Intel
+Xeon 6985P-C and by 55.2% (2.2x faster) on a 2-socket, 512-CPU AMD EPYC
+9B45.
+
+Benchmark workload (mean of 10 runs per step):
+
+  # echo 1 > /sys/kernel/rcu_expedited
+  # for i in {1..N}; do echo 0 > /sys/devices/system/cpu/cpu$i/online; done
+  # for i in {1..N}; do echo 1 > /sys/devices/system/cpu/cpu$i/online; done
+  # echo 0 > /sys/kernel/rcu_expedited
+
+  2-socket, 480-CPU Intel Xeon 6985P-C (N=479):
+    Offline:  39.73 s ->  2.96 s  (-92.6%, 13.4x faster)
+    Online:   66.06 s ->  1.84 s  (-97.2%, 35.9x faster)
+    Total:   105.78 s ->  4.80 s  (-95.5%, 22.0x faster)
+
+  2-socket, 512-CPU AMD EPYC 9B45 (N=511):
+    Offline:   4.46 s ->  2.48 s  (-44.4%,  1.8x faster)
+    Online:    3.82 s ->  1.23 s  (-67.8%,  3.1x faster)
+    Total:     8.29 s ->  3.71 s  (-55.2%,  2.2x faster)
+
+The series is broken down into three parts:
+
+1. Deferred WBINVD preparation (Patches 1-11):
+
+   This is the biggest difference compared to v2. In v2, we skipped
+   WBINVD based on the MWAIT C-state hint, assuming a deep state would
+   flush the core's private caches into the shared LLC. That cannot be
+   relied on: MWAIT only takes a model-specific hint and does not
+   guarantee that the CPU enters that state or flushes its caches -- for
+   example, hardware can auto-demote the request to C1 (observed on Xeon
+   6985P-C with default C1 auto-demotion enabled). Even when a core does
+   enter C6, its lines only drain to the local LLC, so targeted
+   cross-socket flushes can still miss them.
+
+   Instead of guessing, v3 defers WBINVD and runs it on demand whenever
+   a cache flush, suspend, or physical unplug needs it, reusing the
+   MWAIT mailbox pattern kexec already uses to wake parked CPUs into
+   HLT (kept off behind a static key until Patch 12). The rest keeps the
+   play-dead paths uninstrumented so they cannot dirty caches after
+   WBINVD, fixes pre-existing KVM wbinvd_dirty_mask tracking gaps
+   uncovered via Sashiko (Patch 9), and updates KVM so every flush
+   either wakes parked CPUs or inhibits deferral.
+
+2. Performance improvements: x86 WBINVD, CMCI, and MTRR (Patches 12-15):
+
+   On processors with large shared last-level caches (such as the 504 MB
+   L3 per socket on Xeon 6985P-C), CPU hotplug is initially dominated by
+   full coherence-domain cache flushes (WBINVD), each taking tens to
+   over 100 ms per CPU while stalling active cores:
+
+   - Patch 12 enables deferred WBINVD in mwait_play_dead() once
+     intel_idle finishes registering on 64-bit Sandy Bridge / Silvermont
+     and newer Intel platforms (skipping the generic MWAIT fallback and
+     older idle tables so legacy AGP and intel-gtt chipsets stay off),
+     flushing offline caches on demand instead of up front without
+     relying on MWAIT C-state hints. This cuts 479-CPU offline time on
+     Intel from 39.73 s to 10.62 s (-73.3%) and total time from 105.78 s
+     to 76.78 s (-27.4%).
+
+   - Patch 13 removes the obsolete WBINVD from the 64-bit kernel's 16-bit
+     startup trampoline (added in the 1990s for Sequent NUMA-Q, removed
+     in commit b5660ba76b41 ("x86, platforms: Remove NUMAQ")), while
+     keeping WBINVD for ACPI S3 resume, kdump capture kernels, and
+     non-coherent AMD SME via a trampoline header flag (leaving
+     trampoline_32.S untouched). This cuts 479-CPU online time on Intel
+     from 66.16 s to 10.12 s (-84.7%) and total time from 76.78 s to
+     20.64 s (-73.1%).
+
+   - Patch 14 avoids broadcast IPIs in cmci_rediscover() on CPU
+     teardown by tracking disabled banks, skipping banks already owned
+     by the surviving SMT sibling or every remaining online core in the
+     package, and probing the innermost eligible topology peer (falling
+     back to broadcast whenever completeness cannot be guaranteed). This
+     reduces 479-CPU offline time on Intel from 10.52 s to 8.75 s
+     (-16.8%) and total time from 20.64 s to 18.85 s (-8.7%).
+
+   - Patch 15 skips the stop_machine_from_inactive_cpu() rendezvous in
+     cache_ap_online() when the AP's hardware MTRRs already match
+     mtrr_state (skipping disabled variable slots and checking the AMD
+     SYSCFG DRAM modification bit). This cuts online time on Intel from
+     10.10 s to 7.64 s (-24.4%; total 18.85 s -> 16.51 s, -12.4%) and on
+     AMD from 3.82 s to 3.15 s (-17.5%; total 8.37 s -> 7.78 s, -7.1%).
+
+3. Performance improvements: sched and vmstat (Patches 16-19):
+
+   Once the x86 hardware bottlenecks are removed, CPU hotplug on both
+   Intel and AMD is dominated by O(N^2) and O(N^3) work inside
+   partition_sched_domains_locked(), build_sched_domains(), and
+   refresh_zone_stat_thresholds():
+
+   - Patch 16 skips redundant O(N^3) group capacity walks, reuses shared
+     sched_group_capacity instances, caches group weights and core
+     counts in a temporary kvcalloc() array on overlapping NUMA levels,
+     and lazily allocates group, capacity, and shared-domain structures
+     (aligning capacity and shared allocations to SMP_CACHE_BYTES). This
+     cuts total hotplug time on Intel from 16.51 s to 8.73 s (-47.1%)
+     and on AMD from 7.78 s to 5.62 s (-27.8%).
+
+   - Patch 17 eliminates three O(N^2) dl_server bandwidth walks per
+     hotplug step: under CONFIG_CPUSETS, accumulate only total bandwidth
+     in O(1) while attaching CPUs and defer per-CPU extra-bandwidth
+     updates to the single rebuild pass (leaving !CONFIG_CPUSETS
+     unchanged), and convert dl_clear_root_domain() to two linear O(N)
+     passes. This cuts dl_clear_root_domain() at ~500 CPUs from
+     1.8-4.9 ms to 13-70 us, reducing total hotplug time by 31.1% on
+     Intel (8.73 s -> 6.02 s) and 18.1% on AMD (5.62 s -> 4.60 s).
+
+   - Patch 18 skips already-covered group spans in build_sched_groups(),
+     reuses temporary per-CPU domain pointer arrays across rebuilds,
+     reuses precomputed domain/child span weights, and reuses the first
+     verified sibling's cached LLC size. This cuts total hotplug time by
+     11.4% on Intel (6.02 s -> 5.33 s) and 17.2% on AMD (4.60 s ->
+     3.81 s).
+
+   - Patch 19 avoids unconditionally zeroing and rewriting every online
+     CPU's stat_threshold in refresh_zone_stat_thresholds() on every
+     hotplug step, reducing refresh_zone_stat_thresholds() by ~94% on
+     Intel and ~27-54% on AMD, and bringing total hotplug time down to
+     4.80 s on Intel (-10.0%) and 3.71 s on AMD (-2.6%).
+
+Changelog:
+v3:
+- Rebased onto mainline (a79543c10b20) and refreshed all benchmark
+  numbers.
+- Expanded from 8 to 19 patches as a number of issues pointed out by
+  Sashiko were addressed, and reordered as deferred-WBINVD preparation
+  (Patches 1-11) and performance improvements (Patches 12-19).
+- Replaced the MWAIT C-state hint heuristic (formerly Patch 2) with
+  on-demand WBINVD in mwait_cpu_dead under mwait_dead_rwsem (Patches
+  1-12), limited to 64-bit x86 Sandy Bridge / Silvermont and newer
+  CPUs in intel_idle_ids[] (avoiding legacy AGP and intel-gtt chipsets),
+  covering noinstr/GCOV hygiene for mwait_play_dead() and
+  hlt_play_dead(), ACPI/APIC hot-unplug, suspend, kexec, and KVM
+  non-coherent DMA, plus a pre-existing fix for KVM wbinvd_dirty_mask
+  tracking (Patch 9), and a per-vCPU wbinvd_flush_mask for preemptible
+  KVM flushes (Patch 10).
+- Updated the trampoline WBINVD removal (Patch 13) to leave
+  trampoline_32.S untouched and keep flushes for S3 resume, kdump, and
+  non-coherent AMD SME.
+- Hardened CMCI rediscovery (Patch 14) with per-CPU cleared-bank
+  tracking and broadcast fallback, and skipped disabled variable MTRR
+  slots plus checked AMD SYSCFG in cache_ap_online() (Patch 15).
+- Adapted to upstream rdmsrq() and init_sched_domain_shared() changes,
+  moved sched/topology group-weight caching to a temporary kvcalloc()
+  array with SMP_CACHE_BYTES-aligned allocations (Patch 16), and kept
+  O(1) total-bandwidth updates on attach under CONFIG_CPUSETS (Patch
+  17).
+- Collected Tested-by from Saurabh Sengar on Patches 16-18.
+v2:
+- Rebased onto tip/master.
+- Patch 2:
+  - In addition to cpuhp_tasks_frozen, also flush in mwait_play_dead()
+    when the target MWAIT state is C1/C1E/C2, when no online CPU remains
+    in the same package and LLC, or when cache_state_incoherent is set, so
+    shallow C-states and packages offlined at runtime do not retain dirty
+    cache lines across wbinvd_on_all_cpus(), subsequent S3/S4 sleep, or
+    kexec.
+- Patch 5 (Suggested by K Prateek Nayak):
+  - Key sdd->sgc lookup in init_overlap_sched_group() by group_balance_cpu
+    via a new find_group_balance_cpu() helper instead of
+    cpumask_first(sg_span) with a child-span equality check, allowing
+    overlap groups to reuse sched_group_capacity even when the group span
+    differs from the child domain span.
+  - Pass group_balance_cpu into build_balance_mask() and iterate via
+    for_each_cpu_from().
+  - Use atomic_set(&sgc->ref, 1) directly on the init_overlap_sched_group()
+    allocation slow path.
+- Patch 6:
+  - Wire !CONFIG_CPUSETS cpuset_lock(), cpuset_unlock(), and
+    lockdep_assert_cpuset_lock_held() to sched_domains_mutex so concurrent
+    SCHED_DEADLINE sched_setattr() calls are serialized against
+    dl_rebuild_rd_accounting().
+  - Skip TASK_DEAD tasks on inactive CPUs in dl_add_task_root_domain() so
+    their pending 0-lag bandwidth is not leaked on the active root domain
+    when inactive_task_timer() fires on def_root_domain.
+  - Combine the two writes to rq->dl.extra_bw in dl_clear_root_domain()
+    into a single WRITE_ONCE() assignment.
+- Patch 7 (Suggested by Tim Chen):
+  - Add lockdep_assert_cpus_held() to __sdt_free_percpu() and clarify in
+    the commit log that sched_init_numa() / sched_reset_numa() are
+    serialized against domain rebuilds by the CPU hotplug lock.
+  - Add a comment and WARN_ON_ONCE() checks in __sdt_alloc() and
+    __sds_alloc() verifying that reused per-CPU pointer slots in cpu_map
+    are NULL at the start of a domain build.
+Link: https://lore.kernel.org/all/20261019011446.834487-1-pasha.tatashin@soleen.com/ # v2
+Link: https://lore.kernel.org/all/20261015153331.1872641-1-pasha.tatashin@soleen.com/ # v1
+
+Pasha Tatashin (19):
+  x86/smp: Keep mwait_play_dead() and hlt_play_dead() uninstrumented
+  x86/smp: Support on-demand WBINVD in mwait_cpu_dead
+  cpu/hotplug: Add arch hooks around offline and online transitions
+  x86/smp: Serialize deferred WBINVD against CPU hotplug
+  x86/smp: Add helpers to inhibit deferred mwait_play_dead() WBINVD
+  x86/smp: Flush deferred WBINVD before system suspend
+  x86/smp: Handle deferred WBINVD during kexec wakeup
+  x86/smp, acpi: Flush or clear deferred WBINVD on CPU hot-unplug
+  KVM: x86: Keep wbinvd_dirty_mask accurate across loads and flushes
+  KVM: x86: Flush wbinvd_dirty_mask with preemption enabled
+  KVM: x86: Inhibit deferred mwait_play_dead() WBINVD without WBINVD
+    exit
+  intel_idle, x86/smp: Defer WBINVD in mwait_play_dead() until requested
+  x86/realmode: Remove unnecessary WBINVD from AP startup trampoline
+  x86/mce/intel: Avoid broadcast IPIs in cmci_rediscover()
+  x86/cacheinfo, mtrr: Skip stop_machine rendezvous in cache_ap_online()
+    when MTRRs match
+  sched/topology: Avoid redundant O(N^3) group capacity walks and unused
+    allocations in build_sched_domains()
+  sched/deadline: Avoid O(N^2) dl_server bandwidth walks during
+    root_domain rebuilds
+  sched/topology: Avoid redundant percpu allocations and bitmap walks in
+    build_sched_domains()
+  mm/vmstat: Avoid redundant per-CPU stat_threshold writes in
+    refresh_zone_stat_thresholds()
+
+ arch/x86/include/asm/kvm_host.h      |   2 +
+ arch/x86/include/asm/mtrr.h          |   2 +
+ arch/x86/include/asm/realmode.h      |   2 +
+ arch/x86/include/asm/smp.h           |  20 ++
+ arch/x86/kernel/Makefile             |   2 +
+ arch/x86/kernel/cpu/cacheinfo.c      |   7 +
+ arch/x86/kernel/cpu/mce/intel.c      | 173 ++++++++-
+ arch/x86/kernel/cpu/mtrr/generic.c   |  52 +++
+ arch/x86/kernel/cpu/topology.c       |   1 +
+ arch/x86/kernel/smp.c                |  13 +-
+ arch/x86/kernel/smpboot.c            | 506 +++++++++++++++++++++++++--
+ arch/x86/kvm/x86.c                   |  37 +-
+ arch/x86/lib/cache-smp.c             |  12 +-
+ arch/x86/mm/pat/set_memory.c         |   5 +-
+ arch/x86/realmode/init.c             |  13 +
+ arch/x86/realmode/rm/trampoline_64.S |  11 +-
+ arch/x86/realmode/rm/wakeup_asm.S    |   7 +
+ drivers/acpi/acpi_processor.c        |  52 ++-
+ drivers/idle/intel_idle.c            |  10 +
+ include/linux/cpuhotplug.h           |  39 +++
+ include/linux/sched/deadline.h       |   1 -
+ kernel/cpu.c                         |  60 +++-
+ kernel/sched/deadline.c              |  66 ++--
+ kernel/sched/topology.c              | 444 ++++++++++++++++-------
+ mm/vmstat.c                          |  62 ++--
+ 25 files changed, 1362 insertions(+), 237 deletions(-)
 
 
-I guess there are two aspects to this issue.
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
-1. Correctness: the intention of commit 664208a30604 ("mm: vmscan:
-put rotation-missed folios at the LRU tail") is to rotate folios
-that may have missed rotation because they were still isolated
-when writeback completed. Rotating folios undergoing readahead
-I/O is an unintended side effect of that commit.
-
-2. Reclaim efficiency: putting locked folios back at the tail of the
-inactive list can lead to repeated scanning.
-
-I guess we could construct a scenario where the tail of the
-inactive list is packed with folios undergoing readahead I/O,
-and I/O completion is delayed because the task responsible for
-completing the I/O is preempted for a long time. Reclaim would
-then keep scanning the same folios over and over again, as they
-are put back at the tail after each failed reclaim attempt.
-
-From both perspectives, I think Xiang's patch is the right fix.
-
-As for hot/cold identification, if preferentially reclaiming folios
-that have undergone readahead I/O is beneficial, I think that
-should be a separate topic, provided we can demonstrate a workload
-that actually benefits from it. We would also need a better
-approach, as repeatedly putting these folios back at the tail of
-the inactive list while they are still locked doesn't seem like
-the right solution.
-
-I once had a patch Android hook that attempted to rotate a folio
-in folio_unlock() if reclaim had previously failed to acquire its
-lock. In ACK (Android Common Kernel), we have spare folio flags,
-one of which I abused to track such contention.
-
-The idea was to defer rotation until the folio was unlocked and
-became potentially reclaimable. The implementation was quite ugly
-and potentially buggy, though, and I never properly tested it:
-
-+static void folio_rotate_contended(struct folio *folio)
-+{
-+       if (folio_test_clear_contended(folio))
-+               folio_rotate_reclaimable(folio);
-+}
-+
- /**
-  * folio_unlock - Unlock a locked folio.
-  * @folio: The folio.
-@@ -1584,6 +1590,7 @@ void folio_unlock(struct folio *folio)
-        BUILD_BUG_ON(PG_waiters !=3D 7);
-        BUILD_BUG_ON(PG_locked > 7);
-        VM_BUG_ON_FOLIO(!folio_test_locked(folio), folio);
-        if (clear_bit_unlock_is_negative_byte(PG_locked, folio_flags(folio,=
- 0)))
-                folio_wake_bit(folio, PG_locked);
-+       folio_rotate_contended(folio);
- }
-
-Thanks,
-Barry
 
