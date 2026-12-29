@@ -1,93 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 386FB606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 20:35:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 92168606A682
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 20:43:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Za0FYblu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLAQxT7/
 Received: by kanga.kvack.org (Postfix)
-	id 871936B05B0; Tue, 29 Dec 2026 15:35:39 -0500 (EST)
+	id EC6266B05B0; Tue, 29 Dec 2026 15:43:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 849156B05B2; Tue, 29 Dec 2026 15:35:39 -0500 (EST)
+	id E76FC6B05B2; Tue, 29 Dec 2026 15:43:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 75EA46B05B3; Tue, 29 Dec 2026 15:35:39 -0500 (EST)
+	id D65A46B05B3; Tue, 29 Dec 2026 15:43:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 4595B6B05B0
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 15:35:39 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 259F7A06DF
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 20:35:37 +0000 (UTC)
-X-FDA: 85598176314.28.AA7DFD4
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id ABF8A6B05B0
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 15:43:45 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 021AB80A5B
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 20:43:44 +0000 (UTC)
+X-FDA: 85598196810.23.999A20E
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 3F094C0007
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 20:35:35 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=Za0FYblu;
-	spf=pass (imf22.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
+	by imf12.hostedemail.com (Postfix) with ESMTP id 3421540011
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 20:43:43 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="nLAQxT7/";
+	spf=pass (imf12.hostedemail.com: domain of roman@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=roman@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798576535;
-	b=zDsd2MFAgVbcZRBXdagpqrPwoiTHaGBGmPTF/zydWX89qifBQe+pK5sZrm4wWbe4IKqo5R
-	XZFr3VkQP8uhSyNCe8Mz/uTY/jP5X1OLml4cOE5/jh2UupSx/+/od9Jwc7YG4jH2PClUvg
-	f3uY3lIP1eu5gOUd0gbOyxh+DfHOZuA=
+	t=1798577023;
+	b=tzDCM7s+qzyIR0Buh3E2r1Mo9BhPxkyhhUk5/cIthZulnLMJaNkchrwT2eXpNJjlGIbaXL
+	/231JeHGw/dYX+St0T/bIhquCmxO1cCtFc/slBBW4EPFlKdoErk1yzBYL+xJQeHGLz3E0f
+	O0f0wCMU9KKyHdXwYKJWiIwcrHez/Ws=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798576535;
+	s=arc-20220608; t=1798577023;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=gH1/peVXnwBp8ooMHcE00HJoFVguNHh5PfHBqn6LZsY=;
-	b=VgM8EXIxr6gPqui/dyxMfezzgYEyE2wPTZkbfdplE9iP6X/E4Ex6HHrU/V7P5BLAaCwCyQ
-	Pgg/v/2FIvTqtv9pT/zjMzgWlCFrWITP9OG4y9T5jlmRkMWPPB0PmeZjorsTkjLae8yl0P
-	/YagompifhCwehTKsGbYS6Ibjs/VEok=
+	bh=Nj9wk7DtCYqXaeYGe6ZB0ghrqjjHJe2We0HywaafVmc=;
+	b=zG1PykD+pa3fq+Dt7exCugIXmMRu9UcUOaYSx7Q3zPUxrffFZZTVNd++0d6+N3g3FKSIOw
+	hCOW9uR/wDRFLODrWJz+xj6pPH86nfIgoKldERjzo+aIZjpXwFthcAt08HatT++x9a7rKp
+	YtcN6iJc3NjcnDgGT9Wf5cSm5MYnJv0=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=Za0FYblu;
-	spf=pass (imf22.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="nLAQxT7/";
+	spf=pass (imf12.hostedemail.com: domain of roman@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=roman@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8C0E54082C;
-	Tue, 29 Dec 2026 20:35:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ED041F000D9;
-	Tue, 29 Dec 2026 20:35:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798576533;
-	bh=gH1/peVXnwBp8ooMHcE00HJoFVguNHh5PfHBqn6LZsY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Za0FYblujgKkKAbMIqB6Tn+rIjwmSdaYIO37Y5fowqoRcd+G1JL/zzkB4HhlbWW5M
-	 9s7TY/4yKRueE/TkFD97t/hKG5hpOenGTZngOBTDjfHnnegl8oRIyTL9/Mn/TkVPDd
-	 X4klCQeXhZlT/mOvEM6n9rZI1K6qzgGZ0Gvf/QmI=
-Date: Tue, 29 Dec 2026 12:35:32 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Michal Hocko <mhocko@suse.com>
-Cc: Robert Kolchmeyer <rkolchmeyer@google.com>, linux-mm@kvack.org,
- cgroups@vger.kernel.org, Shakeel Butt <shakeel.butt@linux.dev>, Johannes
- Weiner <hannes@cmpxchg.org>, Roman Gushchin <roman.gushchin@linux.dev>,
- Muchun Song <muchun.song@linux.dev>, regressions@lists.linux.dev
-Subject: Re: [REGRESSION] memcg: inflated memory.current and OOM kills on
- 64K kernels after f735eebe55f8
-Message-Id: <20261229123532.bd718769c9f2c443fb01e0f7@linux-foundation.org>
-In-Reply-To: <azOARAprF9M7BUnp@tiehlicka>
-References: <20261228175443.1531068-1-rkolchmeyer@google.com>
-	<azOARAprF9M7BUnp@tiehlicka>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by sea.source.kernel.org (Postfix) with ESMTP id 643D244129;
+	Tue, 29 Dec 2026 20:43:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10DE21F000DA;
+	Tue, 29 Dec 2026 20:43:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798577022;
+	bh=Nj9wk7DtCYqXaeYGe6ZB0ghrqjjHJe2We0HywaafVmc=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=nLAQxT7/VAUBKkJJrsdGqwNqM+x2mvYbQ2b0etbjEBBQ8N2B7koQcNrU9BTksTtI5
+	 4cs2ratqlwor3JptaEXxbza5J2VNIisOFw32LKHqwU7BtcBFBNm9Dm5EkDHxbFtlur
+	 gdFyxbjYffE2yJIAgPw2HotsvnVuLIr5XovOThezgUsodNE4jUnHQycGqQ5fV48zPL
+	 CuVuklteqQhmTsXIjKCwyJv4NNT8gmDL/PbAH5lM5A7S9CigwRBI5NFj0ZJx3kPBx+
+	 CCrjG0AznHutHTyOiGbq7XNUms6w7v4fz9sFYLmVLdBovlMQ8bSMfCU8TCABUXcU7Q
+	 tCQJBX2bu4iPg==
+From: Roman Gushchin <roman@kernel.org>
+To: Mohamed Bekheira <moha.bekh.pro@gmail.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,  Michal Hocko <mhocko@kernel.org>,
+  Roman Gushchin <roman.gushchin@linux.dev>,  Shakeel Butt
+ <shakeel.butt@linux.dev>,  Andrew Morton <akpm@linux-foundation.org>,
+  Muchun Song <muchun.song@linux.dev>,  Vlastimil Babka
+ <vbabka@kernel.org>,  Harry Yoo <harry@kernel.org>,  Hao Li
+ <hao.li@linux.dev>,  Alexei Starovoitov <ast@kernel.org>,  Tejun Heo
+ <tj@kernel.org>,  cgroups@vger.kernel.org,  linux-mm@kvack.org,
+  bpf@vger.kernel.org,  sched-ext@lists.linux.dev,
+  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/1] mm: memcg: do not drop stock references from
+ kmalloc_nolock()
+In-Reply-To: <20261229154955.141199-2-moha.bekh.pro@gmail.com> (Mohamed
+	Bekheira's message of "Tue, 29 Dec 2026 16:49:55 +0100")
+References: <20261229154955.141199-1-moha.bekh.pro@gmail.com>
+	<20261229154955.141199-2-moha.bekh.pro@gmail.com>
+User-Agent: mu4e 1.14.2; emacs 30.2
+Date: Tue, 29 Dec 2026 20:43:41 +0000
+Message-ID: <7ia48q17stqa.fsf@castle.c.googlers.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 3F094C0007
+MIME-Version: 1.0
+Content-Type: text/plain
+X-Stat-Signature: gn3mzypamgsudhwby4itgnbzf8j39njy
 X-Rspam-User:
-X-Stat-Signature: 7mr1c6oth6ugn4mewjbwrq6xfw6hfod9
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,NICE_REPLY_A,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798576535-119024
-X-HE-Meta: U2FsdGVkX1/2Ay9MJ+vQEtpaRbyHCBQouvZHv9ImX4bH87/2VADufSczlcOdvKXbl8jyc4jINeefGS49f+5UUvORNNS3unZ1DFpImTXED2VEqUcL3913MseUYW84PKB9y2oePdqz0ReZJqsZh/MOgYEW/1IXKms+2cBiauKwtNWXdZgVkB/bFlEUK+kHe/gTg/oDg8sKr34m7vvRfHnzjGzTSSd/ILUouES/YgSBatqw8ql22v4JbwjrckB+vFgjWYr2CZyuiP95rZ9OwsWKv5f+syKg1WD+Fip0/QlZHYH+WKaw9PoPkx1Atrj+HjdRbSs+WAAA1aj8B6BCEXBXbeLXJxNmgY0z7rVX0tTn8XtmHuEoc2uhnnx3S5jrM3+YMzVk6FrKmhm5sX4TsuoXtt7TiMPXwF5D497vMDINoz2iLs0Fp+9fSvisIA7qdTh5wJF2tsymM9HhbX88hF1fupWa/8rQgMDSXL9YgNt3rGworQLMTMePkDmAHjCjUb1WVHLGm/B5G0mmagBvEUAGZAMCSrYitO1vrb7iPLA70gi4fLWDSwshuy6yrf1fkCpOio8MUXxiOCpa7t0PN3uD5FnBiLvCA6rDC/mcidHMcWv3w6nB/ELGS6eYiQ83DlmdZpsOJ7ytuta4R+ago/2dvIoB5Kq+7TuWmhshf0XiK2fkCnZxCoFjMoM/qqTsfzIJ4WcJA94RuDFEDK75phSuxqQZS6fvwyRW/8IWukujpksYHHbcVafFi2eLP4+WqEEg/zkVC89tMCN0uiGCWE4nVH/nuLJ06oVWHHugo/CVSqT5usbDpLLnGIHutmPDUGftky0MicifYEdJwzrZ7iyPpGqeWXbOlYeIcShSEgt4ecN+SFpdhvoBSWaC6Z4IRDM72wmGZq6PhZ6utZj1nn+TqrTssoOG7zRivdFyfNjqYgcXAg42hB4o47fwwK5diqaK/Ool8ZtIj0yhr94eULk
- rjfX9sUL
- OxG5pfgBxgOES99/FyAcWyEM5WPfUaIf0CbSOcSuJQQ0UX81zEl1bOnIjNYUBAMpVZ/yi9+xK45kTw3MY19OyygWZOhRfbf32IN0wbALa1MYjYtFBVBSGWPxXl383NWdnN7lkvfVpgSyXTqp1Xh55XvYL3xvyBrjeavPoMA0F1OrDpV36897dBLhHU8w+OXiA/PxOBJoZCP5FPeNQB+kCbEhovNTsrMLe2z9TvTNevAQNrcPRdYcyOtUCfWHiaFyYB6lzJRiyuN5cuINi2FqQUhY2BfGkAnK24cXZMXUUBujIJtfM//Rx8bTIirZB8O/P1RpmiQ7k5uac6meQ3nenF0ApCuV4UR8x9ljS7LiAW1ntte+ucSyMNJnX8hJ5pCrROGusXIFI2N4gkDjRBWw2gnN+aMxN17lO0nCFYsZ4PwWHzGwJH6jwETmfpBqZt4GsPMzh01n74dnELe35kuZV55f43FtH6KbR/AokU+H64CUWdsi448kXn9lE+uG2aFEikAuwQSJkqp5I6C8X0S8iW25gQwZ/bLojvpCukd6BqUpp2yAef9HlkKDswsszBbAQqzNOp9BCmzf4+tRfrabOaR+9P7lti2/m4QcPWtc8es9Z7p33g95tMbVPg2qnNV1ZWr+ouMjJWOc6yThW5YUYBS1KW37mQO7wCmgrxl8qOTLorTYQeG7qDwZug74AdgtbPcaK14tT3K9/t1SzK1vDSyDb78xSvP6FX2SxlAJ8abvNQIF12PSHQX+8SKHWiFqlY7g7
+X-Rspamd-Queue-Id: 3421540011
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798577023-556177
+X-HE-Meta: U2FsdGVkX1+bUCVKAHZ5J6+F43drLSGb5MgPy9TpKVZq5jIQ+yVqDBmce00J4QYPh025TGcMToi/3CvMq/E2RQs1ZkYt6d47T++HCS4viBl2a/i2i1kTc/NAiD11bcKJjZtPny0pcvKio0jIlnvgOa65Uf9MLrzNSqRu2dbAmBSwfZLYrKsNCLyt/IITuZIAyUrjl1I9gqYfWVeApJGzHiZg/IxwNpwEI+aG6BF+3FbKJ4ivfNISkwsZ22f6YS/fnao2AJTrXkrn7CTPYNAWvHnE92vxri9A8TutDZqj1rXiFRE0SqyKtC3mG/Vk4Jp9RrSY71P5H9w+rMWnptPEAnMIfEZZjvwbteGoH8Ni9KikugDItjbKyuLHCRcgH+oRvtSxHB6o76ymN/1hJ++1vjlJLJzzsH2E87xpg7fBszsJMfd6spUs839tI9a/cJdxdo1ZHpLHB2AkJ0+/9mGtrnq/iv+eLyD1XGxUxg50qwylwBBgUyK70KdyTY/8X7eO43/cbV+ql/BYMgFwraWnnuINcPnaxocpNs0RkzhJo8/R+vGY6Lpv35izT4rd7HlTVfhG3L1P4NxHAKZ1chLYUJLDOxC2TMSN6G+e/Yb/suQNW6mf6cMPUdit3HblRPBV/gAX/SCWApliJUhWufU25dZhVkVCMN6piyYoPHEsPRWDZC93vdYcTiIXb1jxZRG6HZVFS5xrnrSWtGA91nz0GBAxsuchCr7Dsm1foIclawkWHjH8G1zTZHCaOmX5lF1c74XvH1BO6hVxEy8pR5Iva6u5AnzgWolyb0ct4S5rIsAclyLMl7H2yGHUeuOR659AHJEquqRsLJkvguK23hskAhzeTJG8RdOdx6c0Etf8xKsUOxQU8gsNXSsqr6/8i14xeKwoFVsV45RTPitC/Xsv8rGEOc3OnlZriiwJ5rLGKkLdCq+34U8vhgNffJ91ymMWa7JbZUchiKNsQrfL6wN
+ CWarAPxB
+ 3I3oVr/zws9B+xUCc4PMqijXR+rb2j30t2H0oesbjWU6YC8k51C5PmL+zs5fIAX01DiXF9Fxezd5mjJJKmUCzuWJ5EMnBUVphzQXuT3LVxWB5NLVEpX0GWWIcOGfhNo0zFU1+9+k/DLnYFzEZLYlq3I8pEDsokOkrXVdzvhfjanl4Iu0lspGoYPfoOTX+3lW4159+ptY0S2z6S5iHIbp9I94aryWTM1KAqGRMbsGSXCsp+6II8NcKeTQ8lI7B7WcFkKhOXeMVfokjToCtmX9/ECro0espq8QIQZvwlrZb9ybfDScoLfygc6VrL/kkbPUq2tTWPVXcWRSpNee2TF/6z2iL//Foo+iLpnyxVIPBEA76+JGv81zNq8ANhCSQUvlSfhR1hqaRzGxx1OTUN2YG9g1o5s2sxki0atliBxD8nBOnwgCoI5gQhOuZhHoDfvjtS3LkhU1LQTle79m1/Alf7kSUyuvrGBn/qLsKvnNvjhfRfqfHYftPZx5BuYiQ7mvPNTFV5LAzYv3XWpbAYWfCw7nZYyj6YcTrospFqxM+WcW94QA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,228 +103,113 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 29 Dec 2026 10:41:24 +0100 Michal Hocko <mhocko@suse.com> wrote:
+Mohamed Bekheira <moha.bekh.pro@gmail.com> writes:
 
-> This is an interesting side effect of the change. Pcp charges live
-> longer because multiple cgroups can cache at the same time which is
-> obviously good for performance but more caching also means more
-> consumption. As Roman said in his reply we do call async drain_all_stock
-> when we see a memcg over the limit. I believe the right thing to do here
-> is to wait for those flushes to finish before we are getting too close
-> to OOM.
-> 
-> Something like the following should help. We need to think deeper when
-> exactly to wait for those syncs. I have chosen to do that before retry
-> logic. But we can certainly conclude making it sooner. Or maybe even do
-> that synchronously for the try_charge path. Waiting for all cpus might
-> take quite some time so I would prefer to do this in a real slow path.
+> kmalloc_nolock() is meant to be callable from any context, including
+> with a raw spinlock held. BPF uses it for local storage, so it runs from
+> sched_ext callbacks and from tracepoints with a runqueue lock held, and
+> charges the map's memory cgroup through __memcg_slab_post_alloc_hook().
+>
+> That charge can end up dropping a css reference that is the last one of
+> an offline memcg. When the per-CPU objcg stock gets a new slot,
+> __refill_obj_stock() may uncharge whole pages, and
+> obj_cgroup_uncharge_pages() hands them to refill_stock(). If the memcg
+> is not cached in the per-CPU memcg stock and there is no free slot,
+> refill_stock() evicts another memcg from its slot and drops the stock's
+> css reference to it. A memcg that went offline while it still had live
+> sockets (a container that exits) can be pinned only by that stock slot,
+> since its socket memory is charged and uncharged through the stock after
+> rmdir. The css_put() then releases it, and css_release() queues
+> css->destroy_work, which wakes up a worker: try_to_wake_up() takes the
+> runqueue lock of another CPU while this CPU holds its own.
+>
+> This deadlocked a 24-CPU host (v7.3.7, where the eviction goes through
+> drain_stock()) running a sched_ext scheduler whose ops.running() creates
+> task local storage, with Docker containers being started and stopped.
+> CPU 16 holds its rq lock:
+>
+>   raw_spin_rq_lock_nested+0x27/0xb0
+>   try_to_wake_up+0x261/0x860
+>   __queue_work+0x191/0x5c0
+>   queue_work_on+0x91/0xb0
+>   drain_stock+0xaa/0xb0
+>   refill_stock+0xb3/0x1d0
+>   obj_cgroup_uncharge_pages+0x47/0xe0
+>   __memcg_slab_post_alloc_hook+0x405/0x540
+>   __kmalloc_nolock_noprof+0x473/0x4c0
+>   _kmalloc_nolock_noprof+0x4b/0x70
+>   bpf_map_kmalloc_nolock+0x46/0x80
+>   bpf_selem_alloc+0x6e/0x250
+>   bpf_local_storage_update+0x3d0/0x6a0
+>   bpf_task_storage_get+0xb8/0xd0
+>   bpf_prog_a8bff38abf6f14c2_aegis_running+0x1e9/0x13a8
+>   bpf__sched_ext_ops_running+0x4c/0xac
+>   scx_start_task_running+0x10a/0x130
+>   set_next_task_scx+0x189/0x230
+>   __pick_next_task+0x1b1/0x230
+>   __schedule+0x155/0x17c0
+>
+> while CPU 15, holding its own rq lock, waits for CPU 16's in
+> ops.dispatch() -> scx_bpf_dsq_move_to_local() -> switch_rq_lock(), and
+> other CPUs pile up behind both.
+>
+> The same path can be hit without sched_ext: a tp_btf/sched_switch
+> program that creates task storage, with offline memcgs pinned by
+> sockets in the memcg stock of its CPU. In a 4-CPU lockdep VM running
+> mainline, this gives on the first trigger:
+>
+>   WARNING: possible circular locking dependency detected
+>   memcg_nolock/119 is trying to acquire lock:
+>    (&pool->lock){-.-.}-{2:2}, at: __queue_work+0x10e/0x800
+>   but task is already holding lock:
+>    (&rq->__lock){-.-.}-{2:2}, at: raw_spin_rq_lock_nested+0x28/0xc0
+>   [...]
+>    __queue_work+0x10e/0x800
+>    queue_work_on+0x61/0xc0
+>    css_put+0x11d/0x130
+>    __refill_obj_stock+0xec/0x3e0
+>    __memcg_slab_post_alloc_hook+0x4a8/0x6f0
+>    __kmalloc_nolock_noprof+0x5bc/0x660
+>    [...]
+>    bpf_task_storage_get+0xaf/0xc0
+>    bpf_prog_2d1adad092bd89be_mnl_switch+0x81/0xa8
+>    bpf_trace_run4+0x205/0x4d0
+>    __schedule+0x921/0x1d60
+>
+> (refill_stock() is inlined into __refill_obj_stock() and tail-calls
+> css_put() on the evicted memcg), and the CPU then hangs in
+> try_to_wake_up() (RCU stall).
+>
+> try_charge_memcg() already avoids refilling the memcg stock when
+> spinning is not allowed. Do the same on the uncharge side:
+>
+> - obj_cgroup_uncharge_pages() gets an allow_spinning argument. When
+>   spinning is not allowed, it does not touch the memcg stock and
+>   uncharges the page counters directly, and it looks up the memcg under
+>   RCU instead of taking and dropping a css reference.
+>
+> - __refill_obj_stock() does not evict another objcg from the objcg stock
+>   when spinning is not allowed, because drain_obj_stock_slot() drops an
+>   objcg reference and a css reference of its own. It falls back to
+>   objcg->nr_charged_bytes, as when the stock lock cannot be taken.
+>
+> - The flag comes from the slab allocation flags in
+>   __memcg_slab_post_alloc_hook() and from kfree_nolock() through
+>   memcg_slab_free_hook().
+>
+> The deadlock was found while developing a sched_ext scheduler, and the
+> analysis, the reproducer and this patch were prepared with the help of
+> Claude (Anthropic's AI coding assistant). I reviewed the change and the
+> test results myself.
+>
+> Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
+> Signed-off-by: Mohamed Bekheira <moha.bekh.pro@gmail.com>
 
-$LLM got upset at this change:
+Thank you for the report and reproducer!
 
-: I'm concerned that drain_all_stock() can simply return if its
-: mutex_trylock(&percpu_charge_mutex) fails because some unrelated
-: memcg is being drained.  The caller sets drained=true anyway, so
-: wait_for_stock_drain() can end up waiting for work which was never
-: queued.  Particularly relevant with lots of small memcgs running
-: into their limits simultaneously.
-: 
-: Similarly, schedule_drain_work() skips isolated CPUs.
-: 
-: Also, wait_for_stock_drain() can perform 17 additional scans of all
-: online CPUs and both sets of stocks per unsuccessful charge, even
-: when there's no outstanding drain work.  And a successful flush_work()
-: doesn't necessarily mean that any useful progress was made, yet we
-: retry without consuming a retry.
-: 
-: memcg_wq doesn't have WQ_MEM_RECLAIM.  Are we OK introducing a
-: synchronous dependency on that workqueue from the charging path,
-: particularly when charging from a WQ_MEM_RECLAIM worker?
-: 
-: More generally, this leaves us with inflated memory.current, potentially
-: premature memory.high throttling and unnecessary reclaim, as well as
-: the separate OOM path in memory_max_write().
-: 
-: I wonder whether we should be looking at the amount of caching itself.
-: With 64k pages we're permitting up to 4MB of unused charges per CPU
-: for a container with a 50MB limit.  That's rather a lot.
+Good catch! But I believe a better fix would be something like
+what ac6615d926a5 ("mm/memcontrol: defer obj_cgroup_release() to
+irq_work") does applied to css_release().
 
-One problem is that try_charge_memcg doesn't handle 64k pages well,
-mainly because MEMCG_CHARGE_BATCH assumes 4k pages.  A batch is 256 KiB
-with 4K pages but 4 MiB with 64K pages.  This affects charge caching,
-memory accounting accuracy and premature reclaim and OOM kills.
-
-I reproduced Robert's oom-killage and when looking for a minimal
-backportable fix I came up with the below patch.
-
-Problem is, it has "reduce oom-killings", not "fix".
-
-There are two interacting problems:
-
-1. Excessive charge caching.  Unused per-CPU charges consume too much
-   of the memcg's memory allowance.  The below patch reduces the
-   maximum cached charge sixteenfold on 64K-page kernels.
-
-2. Asynchronous stock draining.  The charging task can exhaust its
-   reclaim retries and invoke the OOM killer before the remote CPUs
-   return their unused charges.  Your patch seeks to address this.
-
-
-And that's as far as I've got.  I'll have a poke at 2: today.
-
-
-There's also this:
-
-: Potential performance degradation on large machines.
-: 
-: On 64K-page kernels, the frequency of page counter updates during
-: sustained charging could increase sixteenfold.
-: 
-: The concern is cacheline contention on the shared page counters,
-: particularly with many CPUs charging into the same memcg or its
-: descendants.  Emulated guest testing cannot adequately establish the
-: magnitude of this cost.
-
-Which I've yet to get my head around.
-
-
-
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: mm/memcontrol: reduce premature OOM kills on 64K-page kernels with many CPUs
-Date: Mon, 28 Dec 2026 13:25:00 -0800
-
-Small containers on 64K-page machines with many CPUs are OOM-killed while
-using little more than half of their memory.max.  Robert Kolchmeyer
-reports that after moving 72 to 352 CPU arm64 nodes from 6.12 to 6.18, a
-container with memory.max=50M was killed on 96% of the nodes within 24
-hours while using about 29MB.  memory.current averaged 282MB where 6.12
-showed 78MB, with memory.stat unchanged.  Anton Kuchin reports the same
-for small Kubernetes containers [1].
-
-try_charge_memcg() charges MEMCG_CHARGE_BATCH (64) pages and
-refill_stock() leaves the unused ones in that CPU's struct
-memcg_stock_pcp.  They are counted in memory.current but nothing uses
-them.  With 64K pages that is up to 4MB per CPU for one memcg, or 288MB
-on 72 CPUs.  Before f735eebe55f8 a CPU cached charge for one memcg, and
-the next memcg to charge on that CPU took it over.  Now each CPU has seven
-slots, so the charge left behind by a task which moved to another CPU
-stays much longer.
-
-Size a slot in bytes.  MEMCG_STOCK_HIGH becomes 256KB, which is what
-4K-page kernels have always had: 16 pages with 16K pages, 4 pages with 64K
-pages.  try_charge_memcg() charges that many pages and refill_stock()
-caches no more than that.  72 CPUs can then hold 18MB for one memcg.
-Nothing changes with 4K pages.
-
-A 64K-page kernel now updates the page counters once for each 256KB
-charged instead of once for each 4MB, the same as a 4K-page kernel.  Page
-fault, file and TCP tests showed no measurable slowdown, but they ran in an
-emulated guest, which would only show a large one.
-
-In a 32-CPU powerpc64 guest with 64K pages, the unused charge for one memcg
-dropped from 126MB to 6MB.
-
-The test also hit a different problem, with and without this patch: since
-1aa43598c03b ("mm: remove unnecessary calls to lru_add_drain"), pages freed
-by MADV_DONTNEED can stay charged in the per-CPU lru_add batches, which led
-to OOM kills.  With MADV_COLD added to drain those, OOM kills only
-reproduced when the drain_all_stock() work was delayed.  This is the number
-of runs with an OOM kill, out of six, with memory.max=50M, 40MB in use and
-32 threads faulting in and freeing one page each:
-
-	delay		before	after
-	none		0	0
-	1ms		1	0
-	10ms		4	1
-	30ms		6	3
-	100ms		6	3
-
-MEMCG_CHARGE_BATCH is left alone, unlike in Waiman Long's patch [2].  It
-also sets how often memcg_rstat_updated() and memcg_vmstats_needs_flush()
-flush the stats and how calculate_high_delay() scales the memory.high
-penalty, and those should not change here.
-
-Not fixed: try_charge_memcg() calls drain_all_stock() once, which only
-queues work on the other CPUs, and it can reach mem_cgroup_oom() before
-that work has run.  The kills in the "after" column are from this.  352
-CPUs can still hold 88MB for one memcg.
-
-Link: https://lore.kernel.org/427fc2b7-34d0-487e-b72c-d5182c6ac6c8@nebius.com [1]
-Link: https://lore.kernel.org/20260320204241.1613861-3-longman@redhat.com [2]
-Fixes: f735eebe55f8 ("memcg: multi-memcg percpu charge cache")
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Robert Kolchmeyer <rkolchmeyer@google.com>
-Closes: https://lore.kernel.org/20261228175443.1531068-1-rkolchmeyer@google.com
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Harry Yoo <harry@kernel.org>
-Cc: Waiman Long <longman@redhat.com>
-Cc: Anton Kuchin <antonkuchin@nebius.com>
-Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
----
-Testing details
-The tests used an emulated 32-CPU powerpc64 guest with 64KB base pages.
-The unused charge for one memcg was 126MB before the patch and 6MB
-afterwards (a reduction of about 95%).  The theoretical per-memcg
-maximum on this guest is 128MB before and 8MB after.
-The OOM test used memory.max=50M, with 40MB in use and 32 threads
-repeatedly faulting in and freeing one page each.  MADV_COLD was added
-to drain the LRU addition batches, to separate the charge stock problem
-from the delayed freeing of pages after MADV_DONTNEED.
-Six runs were made for each drain delay on each kernel.  The number
-of runs with at least one OOM kill was:
-        Drain delay     Unpatched       Patched
-        none            0/6             0/6
-        1ms             1/6             0/6
-        10ms            4/6             1/6
-        30ms            6/6             3/6
-        100ms           6/6             3/6
-Page fault, file and TCP performance tests showed no measurable
-slowdown in the emulated guest.  These results do not establish the
-cost of increased page counter updates on large physical machines.
-
- mm/memcontrol.c |   13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
-
---- a/mm/memcontrol.c~mm-memcontrol-reduce-premature-oom-kills-on-64k-page-kernels-with-many-cpus
-+++ a/mm/memcontrol.c
-@@ -2104,9 +2104,14 @@ void mem_cgroup_print_oom_group(struct m
-  * Watermarks for a charge stock slot, in the spirit of pcp->high and
-  * pcp->batch: MEMCG_STOCK_HIGH is the high watermark at which a slot is
-  * trimmed, and it is trimmed down to MEMCG_STOCK_LOW rather than emptied.
-+ *
-+ * A slot's charge is in memory.current but is not in use, and every CPU can
-+ * hold one for the same memcg. So size the slot in bytes: 256KB, which is
-+ * MEMCG_CHARGE_BATCH pages when pages are 4K. MEMCG_STOCK_LOW must not be
-+ * zero.
-  */
--#define MEMCG_STOCK_LOW		(MEMCG_CHARGE_BATCH / 2)
--#define MEMCG_STOCK_HIGH	(MEMCG_CHARGE_BATCH)
-+#define MEMCG_STOCK_HIGH	MAX(SZ_256K >> PAGE_SHIFT, 2U)
-+#define MEMCG_STOCK_LOW		(MEMCG_STOCK_HIGH / 2)
- 
- #define FLUSHING_CACHED_CHARGE	0
- struct memcg_stock_pcp {
-@@ -2304,7 +2309,7 @@ static void refill_stock(struct mem_cgro
- 
- 	VM_WARN_ON_ONCE(mem_cgroup_is_root(memcg));
- 
--	if (unlikely(nr_pages > MEMCG_CHARGE_BATCH ||
-+	if (unlikely(nr_pages > MEMCG_STOCK_HIGH ||
- 		     !local_trylock(&memcg_stock.lock))) {
- 		/*
- 		 * In case of larger than batch refill or unlikely failure to
-@@ -2822,7 +2827,7 @@ static void memcg_enforce_high(struct me
- static int try_charge_memcg(struct mem_cgroup *memcg, gfp_t gfp_mask,
- 			    unsigned int nr_pages)
- {
--	unsigned int batch = max(MEMCG_CHARGE_BATCH, nr_pages);
-+	unsigned int batch = max(MEMCG_STOCK_HIGH, nr_pages);
- 	int nr_retries = MAX_RECLAIM_RETRIES;
- 	struct mem_cgroup *mem_over_limit;
- 	struct page_counter *counter;
-_
-
+Thanks!
 
