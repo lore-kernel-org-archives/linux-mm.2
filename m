@@ -1,122 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 48295606A330
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 00:38:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 40AAF606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 00:51:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mro7GgCw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MjereSFh
 Received: by kanga.kvack.org (Postfix)
-	id 454026B05B3; Mon, 28 Dec 2026 19:38:54 -0500 (EST)
+	id 1899A6B05B0; Mon, 28 Dec 2026 19:51:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 42C106B05B4; Mon, 28 Dec 2026 19:38:54 -0500 (EST)
+	id 13AF06B05B2; Mon, 28 Dec 2026 19:51:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 31A496B05B5; Mon, 28 Dec 2026 19:38:54 -0500 (EST)
+	id 029606B05B4; Mon, 28 Dec 2026 19:51:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 0CC7A6B05B3
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 19:38:54 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 397A2C0451
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 00:38:53 +0000 (UTC)
-X-FDA: 85595160546.21.D7E8852
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 3B806120004
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 00:38:51 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mro7GgCw;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id BA4046B05B0
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 19:51:48 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 139BF402B9
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 00:51:48 +0000 (UTC)
+X-FDA: 85595193096.05.D35E47B
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 31733C000A
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 00:51:46 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MjereSFh;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of kas@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kas@kernel.org
+	spf=pass (imf22.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798504731;
-	b=Av6b7DqcQScJ4J/hia+11lBqb2t/Ggsnm3gBm1NtqNDMzyqjYsqnfli4XLo+tmpn4E7y8p
-	UXOiIwuEgBac7XfYjl/pTpwHcYVoz0fBfIrW/HS4Zlb47ncrRJp9sMnXB3ZSso9QMar+WF
-	qLHW3b3UeRzrchjjCELM/12z7ouPkBE=
+	t=1798505506;
+	b=J8QxJKGZqXb/qWm7KecH2RxWg9f5QJ8XPsCL4HEXBu3JG9FP7zyWorx0snnAttexIsfOQh
+	csD+K7vBkC9gM2NDSTv8wv/kctPxI2lM14hFXVrIqXGJNZ7e7wSKUqf0WkQT1KP+e8PPu7
+	Hyd3eO9t1H3z/Cu1dlzWWxISvMh5gFQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798504731;
+	s=arc-20220608; t=1798505506;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=7lA/mFgkZwd6vEeJ+8d4QPsCinxMbcEEyi5MzOLy8u0=;
-	b=i8aHozJiRU7xzVWrDiolxD0mjdKg5VoYUvZwEbkvcaAHfXHvSbBmOwZ1bVKS05KH0GCUdp
-	gvd33JEn7m/mQOi4aDVgkfx0NDQMeab+6KH9D5MmgxBZ5mQpJ89boo6HgrFyvfKdc7MM91
-	JbISmbMlb6QTe1OAhH5dAH167Kc49fU=
+	bh=NKOiLcI3ZCVGrlHwNWjaoAuUKzGEO8BQ7rsKmtq/FZI=;
+	b=KRgbCKN9Am0f9kz4vCSyC2WZ8dm7FAgoNg9lcUOxzY6SItXURQ5aDiklFr2In9GauxBpd3
+	+GOMJ68be7eKtFQnvX/7b4LL32Ir2DF+DzY4RF6unMBfMMVh7FFTFGa08s3E0s7mfBZ0lL
+	NlDXYuJSGM2rRtuCuLcJKntIYy9GYMw=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mro7GgCw;
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MjereSFh;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of kas@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kas@kernel.org
+	spf=pass (imf22.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D7ED361173;
-	Tue, 29 Dec 2026 00:38:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91EBF1F000DB;
-	Tue, 29 Dec 2026 00:38:48 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 623FB4426D
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 00:51:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43F7C1F008B0
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 00:51:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798504729;
-	bh=7lA/mFgkZwd6vEeJ+8d4QPsCinxMbcEEyi5MzOLy8u0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Mro7GgCwav161vYrE7plJR04eVsQRY0hN2sraPDwP1RLPWO4/JasB8mX6qciFfOeg
-	 KmndgfLiX6JnW5b20FjenBiuKElkS/P58j/T0UCJEZsIAmBZZ4Yn5e4V7xJDgOg/od
-	 Scnwqe9HGPhlEJgR6iUvlC2fKaprzvf5QVX/DDMOhn1T89IcA54x2Yz0eaBACQdYuo
-	 frTFMXu3LWgTZ5N2JxMI7fIn41sW4przt6drTV+DYx3x50AVCSMfcX7LT0hgkfDfP2
-	 5kpRn4g3sLJGanA08CbC5UywcaDQdTCChxhY28SMte4WCfylHZtP67QekoJmEpYbec
-	 7gVzUJ/db5g4Q==
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfauth.ams.internal (Postfix) with ESMTP id E30EA198004A;
-	Mon, 28 Dec 2026 19:38:44 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Mon, 28 Dec 2026 19:38:47 -0500
-X-ME-Sender: <xms:FAEza3dCiISWVZj_7QwfwuI3h8a78dYtAhB08En2fRj9uojJmyRjFg>
-    <xme:FAEza-7Ry-TZElymbLwn_0VypkZlUN5ruNTaWH2-27iuItIkHho0CZlNNmu9DK5xj
-    9s2fwwLwhbtcMHVteD314G5YGgyS3k-xQQ15v3MyNL8OAKcwKYvEOE>
-X-ME-Received: <xmr:FAEzaz_nynFvg0v1X03JjbLJAvh8-CqTMpZuX0SvJRckUEEcO_XZF25RTw>
-X-ME-Proxy-Cause: dmFkZTEy7egWdqLv6datj9IpRHXgZ4BZ8sl0URkHB2Sh50xUD2UcS7W5sqOhdWGqV8TgOI
-    wT0/m1nRYtFN81dEBAhyWqREBemiBg+7Rrr25jila5hj8wwtzTf9uBh8Q2nGi0+oYn2aPj
-    GYHlr4Yn0BbX0OcF+OKBqfDcxIUl7YMlHf/Eiz742+BauTEaD3t8TbWpfIDqm3P+RQHyTo
-    g4vwYvA2a6Nltop7uYbPzbPkDkdzPT8iVKiVciPMaDoEY8IDTIR4QuMf33CNbGU4Fv6f75
-    jaHXZZHvxBPpiXaTU6bKCuBLW9JN2kWgtCYZrarTkPQ1vig/MU0R8eD6kKOsaPvCMCy5eA
-    NLUGNfdGkyI+UTKn/JJwBwkv1TmYllax7KbOS/OXMFqqCa3wdLhBcGz9ozboZ0dqDTgyn9
-    GU7LdKW7BVJK4XfKEu6TKaWhOt5FivarfyeoGXIicSZNJZESXm4MsgLfBRezgrWfJ4HlwG
-    VZRzsVnsqjHYcCPYa8CURFeDe3Cuon9MkGkEEKZt7wRQ5q2IH4oXgxoNR28VfQ4WyAmOru
-    8C9kxICy0TrYoejWL/YL5josum7nrj8IZpJyor9RQWkosD7J39PUGTtjFlQwn796IUNgD0
-    cYYIBcRx9XzqTzEkGqdNh2UPQDP2I2UorcTA6EGUb5/QMqBAkAMGqY6XT+dg
-X-ME-Proxy: <xmx:FAEza4wFquh0tfK-IviF9x1JPIAI_AVUc0sRTKxqwG_ozNq6FIrQDg>
-    <xmx:FAEza6GB3Fq1dMTensFD3wOuxTKT9bWJ5eX9w06MBXrsLeNMbNz9PQ>
-    <xmx:FAEza7NWqAuWSzZY5spwAPBZVKzv1GZvBMtnJGpXTCYSWHWKVyavtQ>
-    <xmx:FAEzaxfDbbJ-zyLuJe4t9F4YVt_A2hAPm2i6_ZT2ojmIEa0UJd5B4A>
-    <xmx:FAEzawRy50jPlezCfsJcPK2GysVZxU8ckfvK6E2E6N0X4PSt5R3m6Z4b>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 28 Dec 2026 19:38:43 -0500 (EST)
-Date: Mon, 28 Dec 2026 16:38:42 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: Pankaj Gupta <pankaj.gupta@amd.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, Tom Lendacky <thomas.lendacky@amd.com>, 
-	Farrah Chen <farrah.chen@intel.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	pankaj.gupta.linux@gmail.com
-Subject: Re: [PATCH v2 0/2] mm/page_alloc: fix lazy memory acceptance before
- watermarks are set
-Message-ID: <azMA0aGB3txCpPiH@shutemov.name>
-References: <20261211131648.280549-1-pankaj.gupta@amd.com>
+	s=k20260515; t=1798505505;
+	bh=NKOiLcI3ZCVGrlHwNWjaoAuUKzGEO8BQ7rsKmtq/FZI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=MjereSFhe9itmrWeug0SfwZkTveeJM278PKNqLevPpRvFiqQSSxV2d3/OAh80ZjCX
+	 FlOSI05gVFpgZtwoyjxDnZHTG9M9yyy+201l0os2iQXHDrvDWdBmJOSexPnJRbdAqm
+	 tT1YBYrxCk5gChUJENSk0a+1XQ+O1V0yP1ASkMDNl//YH2Rs34g22UB2Ij1gVRISCK
+	 96UoIjk7g0nspCQcPoACNcM2X3h8zfgEEOTdm8G33rLSjMxb9na5xyhedt9iKd9aGz
+	 3D9fekp3M1SXtLr6RJ7UxqKronq7N4b8srJQSLHbQTosySv9BC50GnUTg8eP57+upj
+	 oKs13swheiW0Q==
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-94bc68130cfso593821285a.2
+        for <linux-mm@kvack.org>; Mon, 28 Dec 2026 16:51:45 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG5jjxEg914sKSHsIIE4zNrDYWgRlcGWDv3WKK+W2Btvcbjugj0+zoKsMCY8TcIvMP6kfSqv206cA==@kvack.org
+X-Gm-Message-State: AB4q+uGvOtgdmTnqLFUcquwMKoUqv69SmRTWlH4Y9O+jcodcDArt/IBB
+	vROfHSVqAWJYlqrdAp85mFpC+cISswSKTmg4fNDyjNfQ248EsorAqnEb37ss/ReileQVIuco4BH
+	EMEe0H3n7Xrnx8/5vZTqXj3xQ87GZta4=
+X-Received: by 2002:a05:620a:31a9:b0:953:72f6:2be0 with SMTP id
+ af79cd13be357-9562c004425mr3776859085a.15.1798505504534; Mon, 28 Dec 2026
+ 16:51:44 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211131648.280549-1-pankaj.gupta@amd.com>
-X-Stat-Signature: fy7yg3mtbnq5ubpx34twn59wmu6e9sso
+References: <20261227101357.990838-1-liuxiang.277@bytedance.com> <20261227192558.949354bdecb16afe88423eed@linux-foundation.org>
+In-Reply-To: <20261227192558.949354bdecb16afe88423eed@linux-foundation.org>
+From: Barry Song <baohua@kernel.org>
+Date: Tue, 29 Dec 2026 08:51:33 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4w=iT1Ndzvk0VtLJMcVqhH9ga2oHzWCOPju-Uj4FD=VdA@mail.gmail.com>
+X-Gm-Features: Aa3M54oWwIH7FOgosy5CqMvcDRe-iI2ezZ1w2YyaEjz-AAe0Gxnx4cBF66DH5J0
+Message-ID: <CAGsJ_4w=iT1Ndzvk0VtLJMcVqhH9ga2oHzWCOPju-Uj4FD=VdA@mail.gmail.com>
+Subject: Re: [PATCH] mm: vmscan: do not rotate locked folios to the LRU tail
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Xiang Liu <liuxiang.277@bytedance.com>, Ridong Chen <ridong.chen@linux.dev>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+	Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Queue-Id: 31733C000A
+X-Stat-Signature: zmpqstuzsg3e3fz18w1y9un3s9nredrh
+X-Rspam-User:
 X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 3B806120004
-X-HE-Tag: 1798504731-727889
-X-HE-Meta: U2FsdGVkX1/fjxDY1te02AZVvOHbeNivNpW75oaMabaC+TRVd3MeF492FsM1n5in5bGT0XeW9n2YUeOls0ud3Hejqc+zkN5d1wpFq82QW2r+sdMRBT0ctuBzXJ+Jh0intw4/h0vI6X5o7esmiABIbVu97deM3kCAq89nkeqt1JBmrHR/QWgW08sy3UQqzi9Zj85Fcg/2Stodb2cAGvgxW9PqzA6otRICe2Uhckb1A+2xlL5e91lDEZy6LAgMlv32m53SPbLGeBQrZrzTW0ISOa0pmyvt7iC18y5wfl8p571WLwdwA73KWtdPkk9m1cJu2dK1IHTIOf63mzObf5ECCdus7v+4YCVAFC3I6L9TXl1WjG6rgiTBAdkcsMUrKmzQ6fjyBqq5d6jBqM3e+NBYmHTqgNjzOwECBHLWHfAiHd9giIlLk4dwHBRxmExSSjD1u1aGmBihFZEIisxYwgRYlu76RwjzcJmuMFDAKTlGNsl8Uef1kx9cPiPVfT2yPbrabbN4pLGLeQLjHNduR/xosrrbkRhr8mLqqrxciOteQ39kRxI2LRyvBMhIfCXQuiz2q6JzkLIR4uv0dfK+s4k+kbSYcHHBI2FgeZ1BQBLuTsAsAtpAzTRpLXdQdxby/I5zm79U7bZ2GWr4Lu0Eie8NBzc/W8A9YyIu+B87ptI37dgfvlH2WaqcKhXwdtw4g8WngAQcFXDxmgomSi/Ku7XJvTrtIV0dc1/9+N3btn0mLN3tE2ETh1omZ+jK8qbBYCJPtYXESSD5+wo2MQ5SWsR/2sj+JnlytzoKmoOIoJFkA+XWnWYLs3iUW+iPTfizKTu7yfU0tO4TamY+Cgrny4m+E3rCJ+LxyudeoncsuFBPJRx3Ru6eWfQsxNnx6AbyNj9ici810i6EGAGFKyKsicAH8FdnfFHeg4+CxXmxTe31dHemaN+t0HKfz56rx2xmT+/VH9yJFv11egQa68VXovh
- kTQLKQzB
- Y2PI2ENA4uoSlaI5s4lSnQRZSTByJ1Qx7GzJxOORyUaobzrSfWKgagF0ZE4C20iLdBKk5gN58Ra3kTr3LflOuJF+I+ixeBSgXwBOins6lPK8s5EXkCOV+OYKQgNiwlOm0cai1qIWnQGNbeV6EunGDoQefjOJgX/7bYtcBzyQK4nRWMfG8bITNlN4xOQMjv6i6HsErJPYCUhSu/E23Xpa/WcMHVgYU0lbQ0ZpAON8i44NhUdpTt+yekspGenDeGavXs2pxXzUG2DKMcAJzy5iWBZCNv8UCuUDHMkreDBhWMy30XM0xu7/SJu3zdUJ5lgkNMUwylIsb6FWANsPa60n/CSR+OlfgpTEB3QusElngW2hNb/ZRhVZcdD0zHuGpvg9tpLfH+5gx57HJCaolRO/elLf6iZ4vHAZrM1kPaZ/LIskKHJsvq3xff+CSxdDbev7klmBDvlE+qG5Tns9UMCB+8e/v6wx+94f19LTBx90BfNk5BYUgAkD3oPtrPHFm2qjLr1olaslR3GtGuTvy1Ww/8q/azLVp/zPp5NJAmGA1A8i3u0ZQhNNajUuxnZxJuZt4frjTz3pPh2/TEWu81J4J5QxJi507WFRQ/0Rkt9LMgaRLRD5atnXapZ/fKWh2GG/yXdEf
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1798505506-44328
+X-HE-Meta: U2FsdGVkX19nGTCS2PVH0Nk1KEvcKJ1VTUzIHB2emBFuiJSSoblFuWYpeecA5Q7EKPni0n+nCZFnEYhPV5D+g7VVqY4m8JqWu/kzH/iA6jtnhDdL2WpU5+AC+NOaYyJw4GEnwiRXBtSRYuS901UhE4oLyVSNrnwefqra4dkjkr3WzXU56ucmvhB1C8OKabvW6j02OMhk8TrDvFELA5t8/DgrkAlsVAJM7h2RB8KHfRDYF1AcFrCp9FtQ/iA/Dqj7b2iBXPV22KBYgZ/QoV4b8PvLw4hdJdRUh0IbDG2rW7QxDYuqLtUeFXJZctHvvXcH6n6mr2DwgzjKnE4PZcUxICDhLtA5MQXcrYzSuBRum4MPZsKUm4ppu3j5P1Tsy46iJGxU4sh30uvrQyvGy0p3AAx7ytjUrulDQXy996XHszHbNxvD699y8nORB7uO17MBm8tLEATdPHp8bdJsMh2ZSdQaLQVKfAuxgK7sdni/vd+NMm/4A/HOpycQXiEB9DmgTP7mXRhNNuJgdVtm6HyB6V3EVqkOOKn9quPy97KVC5IX5giH5i/m3TtmC7jZqnSnFOcfn4YLaC678zjVyxUhsPFjjWArfIxJwTI/Kj+Lmg5sM3huIrysPpoSl04MZPpH341AKaR+bYDBYdZNjV1ZXoWdp6vD3Nux/ksq/tDFfyldJNiQyY3aybBz9ZbZVGZ+oCbXcegTDCP8Q0mVO23HigTWIcSr0TxPGKh3pi6S0UCkXxjBuOS3EiEXy1iP+PWpwpSpDzDUJUj3A1WXneSBQnysB2L180lyus4r61MbuvTRcOD1lVctz1hreyLc50GTg3HZjvUguGEbMOswYoBPQgrZnqjvBUEwBUq+VOb9CYAajFWNpetDQyDchtPWbc+aRyHwe3h+r6BM93pAHkNSRXOIwWBpbmucqNhZykVzJRt1RID3AlFgKEtdHnCirkwUttuKsLumSTEw0iiovHe
+ gWR1iCVL
+ dol81m4omSgUfwj5GOsvF23y4FMx6W15kIiui1Xa+oUT6czamsC9qu1NiJ4psFHS4bb7xG5CjuN08RjTWZkwknwUjdgJzEuhNI6IKL2UqQuOkZRUSeUfG1d5RXVGybGRdsQasrHWndKqnmUf5SjfddA0Pv8Zw/NHng3cuJfSjmOBgB5YyeyHLCC/D6eF7lUdlp//MNuq8x0t00c0ANqArx0uiR2CMuZkdDkk/Q/85kaZI5lyD/67skz0vSMBJ4h2BRN0bNBwfdZ5Rnge7V6cTMtLfaaYLu7iRKrcfnL0wb/v1lWFIACkRKFsfkOsVbZ/0Z2NGyPsMCj9nrpZ8ohrv38tE+RuLi9ZUB6v8IFcgPa7sIMYXq+ITCL0TCVFtjHA29slnMBLzB9czK9QUAVra935J5cffKhMcziCSDddSWKAeTorwzy+t+jw74cwJSrfqH2KYAf2KHk2w406EJpBznHO/HgE6ijv2esPcek+07yKYuHWMPuVXSfV1NC3ncvYVG/G7NO8Asdzvy0PJydF/CzKRTLK33lGoMQxuvrmI3NCME+ulOMQnPZd0WjpJFFObZ/rnNGuRGakG5csvgo64DCcSxw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -125,54 +111,128 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 07:16:46AM -0600, Pankaj Gupta wrote:
-> Lazy memory acceptance should accept memory only when it is needed.
-> Since commit 800f1059c99e ("mm/page_alloc: fix memory accept before
-> watermarks gets initialized"), a page allocation accepts one
-> MAX_PAGE_ORDER page (4 MiB) whenever the zone has unaccepted memory,
-> until the zone watermarks are set in init_per_zone_wmark_min().
-> 
-> Patch 1 renames cond_accept_memory() to accept_memory_to_wmark().
-> 
-> Patch 2 accepts memory before the watermarks are set only when an
-> allocation cannot be satisfied.
-> 
-> Testing
-> =======
-> 
-> SEV-SNP guest, 19 GiB of memory, 4 online CPUs, 4 and 255 possible CPUs
-> (QEMU -smp 4,maxcpus=4 and -smp 4,maxcpus=255) before and after this series:
-> 
->                                 4 possible CPUs      255 possible CPUs
->                                 before    after      before    after
-> CONFIG_DEFERRED_STRUCT_PAGE_INIT not set:
->   accepted before watermarks    3.0 GiB   20 MiB     13.6 GiB  48 MiB
->   unaccepted after boot         13.6 GiB  15.0 GiB   3.0 GiB   14.8 GiB
->   boot time, total              5.4 s     4.4 s      11.0 s    4.6 s
-> CONFIG_DEFERRED_STRUCT_PAGE_INIT=y:
->   accepted before watermarks    1.0 GiB   16 MiB     2.3 GiB   44 MiB
->   unaccepted after boot         15.0 GiB  14.9 GiB   14.2 GiB  14.8 GiB
->   boot time, total              4.7 s     4.3 s      5.8 s     4.7 s
-> 
-> CONFIG_DEFERRED_STRUCT_PAGE_INIT reduces the impact, as most of
-> ZONE_NORMAL reaches the unaccepted list only in page_alloc_init_late()
-> (Kiryl). It does not remove it: page allocations between
-> page_alloc_init_late() and init_per_zone_wmark_min() still accept one
-> MAX_PAGE_ORDER page each. With the series the result is about the same
-> with and without the option.
-> 
-> The alloc_pages_bulk() changes in patch 2 were not exercised in early
-> boot in any of these tests.
+On Mon, Dec 28, 2026 at 11:26=E2=80=AFAM Andrew Morton
+<akpm@linux-foundation.org> wrote:
+>
+> On Sun, 27 Dec 2026 18:13:57 +0800 "Xiang Liu" <liuxiang.277@bytedance.co=
+m> wrote:
+>
+> > Commit 664208a30604 ("mm: vmscan: put rotation-missed folios at the LRU
+> > tail") restores tail placement for folios that may have missed
+> > folio_rotate_reclaimable() while isolated: when do_rotate is set,
+> > move_folios_to_lru() adds a folio to the LRU tail if it is inactive,
+> > unmapped, clean, not under writeback, unreferenced, and has no
+> > unexpected extra references.
+> >
+> > However, move_folios_to_lru() does not check folio_test_locked(folio),
+> > unlike folio_rotate_reclaimable() which explicitly skips locked folios.
+> > This was noticed while testing that commit under asynchronous I/O
+> > workloads (concurrent async swap and file reads), where
+> > move_folios_to_lru() placed orders of magnitude more folios at the LRU
+> > tail than had actually missed folio_rotate_reclaimable().
+> >
+> > Specifically, both file readahead (readahead_folio()) and swap-in
+> > readahead (swap_cluster_readahead() and swap_vma_readahead()) drop
+> > their temporary folio reference after queuing asynchronous read I/O
+> > while keeping the folio locked until I/O completes.  Such an in-flight
+> > folio is inactive, unmapped, clean, not under writeback, unreferenced,
+> > and satisfies folio_ref_count(folio) =3D=3D folio_expected_ref_count(fo=
+lio).
+> >
+> > When shrink_folio_list() encounters such a folio, folio_trylock() fails
+> > and leaves it on the put-back list.  move_folios_to_lru() then puts the
+> > still-locked folio back at the tail of the inactive LRU list instead of
+> > the head, so subsequent reclaim scans immediately re-isolate the same
+> > locked folio and repeatedly fail folio_trylock() until the read I/O
+> > completes.  Just like a folio with an unexpected reference, a locked
+> > folio cannot be reclaimed yet anyway.
+> >
+> > Skip tail rotation when folio_test_locked(folio) is true in
+> > move_folios_to_lru(), matching folio_rotate_reclaimable().
+>
+> Thanks.  I discussed this with LLM for a while:
+>
+> : The potential downside here is that a cold folio which is locked for
+> : only a few more microseconds gets another trip through the inactive
+> : list.  So we risk reintroducing some of the cold/hot inversion which
+> : "mm: vmscan: put rotation-missed folios at the LRU tail" addressed.
+> :
+> : In particular, speculative file and swap readahead which is never
+> : actually used could displace useful memory.  And the new test covers
+> : folios which are locked for reasons other than read I/O.
+> :
+> : It would be interesting to test a frequently accessed file working
+> : set competing with a streaming reader of a much larger file, both
+> : within the same constrained memcg.  How are the working set's
+> : throughput and refault rate affected?  Also reclaim CPU consumption
+> : and the streaming reader's throughput.
+> :
+> : The reduction in pgrotate_file is encouraging, but what are the
+> : effects on overall application performance?
+>
+> The promotion of currently-under-IO pages is most concerning.  I expect
+> that the kernel will often perform readahead on pages which never
+> actually get used.  Oh well, shucks, we tried.  But giving these pages
+> another trip through the LRU makes the cost of incorrect readahead
+> higher.
 
-Thanks for the numbers, they make sense now.
 
-Do you want this in stable? 800f1059c99e was tagged for 6.5+. If yes, put
-the fix first and the rename on top, so it is easier to backport.
+I guess there are two aspects to this issue.
 
-Either way, for the series:
+1. Correctness: the intention of commit 664208a30604 ("mm: vmscan:
+put rotation-missed folios at the LRU tail") is to rotate folios
+that may have missed rotation because they were still isolated
+when writeback completed. Rotating folios undergoing readahead
+I/O is an unintended side effect of that commit.
 
-Acked-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+2. Reclaim efficiency: putting locked folios back at the tail of the
+inactive list can lead to repeated scanning.
 
--- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+I guess we could construct a scenario where the tail of the
+inactive list is packed with folios undergoing readahead I/O,
+and I/O completion is delayed because the task responsible for
+completing the I/O is preempted for a long time. Reclaim would
+then keep scanning the same folios over and over again, as they
+are put back at the tail after each failed reclaim attempt.
+
+From both perspectives, I think Xiang's patch is the right fix.
+
+As for hot/cold identification, if preferentially reclaiming folios
+that have undergone readahead I/O is beneficial, I think that
+should be a separate topic, provided we can demonstrate a workload
+that actually benefits from it. We would also need a better
+approach, as repeatedly putting these folios back at the tail of
+the inactive list while they are still locked doesn't seem like
+the right solution.
+
+I once had a patch Android hook that attempted to rotate a folio
+in folio_unlock() if reclaim had previously failed to acquire its
+lock. In ACK (Android Common Kernel), we have spare folio flags,
+one of which I abused to track such contention.
+
+The idea was to defer rotation until the folio was unlocked and
+became potentially reclaimable. The implementation was quite ugly
+and potentially buggy, though, and I never properly tested it:
+
++static void folio_rotate_contended(struct folio *folio)
++{
++       if (folio_test_clear_contended(folio))
++               folio_rotate_reclaimable(folio);
++}
++
+ /**
+  * folio_unlock - Unlock a locked folio.
+  * @folio: The folio.
+@@ -1584,6 +1590,7 @@ void folio_unlock(struct folio *folio)
+        BUILD_BUG_ON(PG_waiters !=3D 7);
+        BUILD_BUG_ON(PG_locked > 7);
+        VM_BUG_ON_FOLIO(!folio_test_locked(folio), folio);
+        if (clear_bit_unlock_is_negative_byte(PG_locked, folio_flags(folio,=
+ 0)))
+                folio_wake_bit(folio, PG_locked);
++       folio_rotate_contended(folio);
+ }
+
+Thanks,
+Barry
 
