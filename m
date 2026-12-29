@@ -1,143 +1,136 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 31066606A690
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 17:27:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 023D5606A68B
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 18:01:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=d5eGA6p0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CQdx0klB
 Received: by kanga.kvack.org (Postfix)
-	id A227F6B05B4; Tue, 29 Dec 2026 12:27:42 -0500 (EST)
+	id F2A766B00EF; Tue, 29 Dec 2026 13:01:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9D2E26B05B5; Tue, 29 Dec 2026 12:27:42 -0500 (EST)
+	id F01FE6B05B0; Tue, 29 Dec 2026 13:01:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8C2016B05B6; Tue, 29 Dec 2026 12:27:42 -0500 (EST)
+	id E18876B05B2; Tue, 29 Dec 2026 13:01:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 4D2266B05B4
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 12:27:42 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id B28171C431C
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 17:27:35 +0000 (UTC)
-X-FDA: 85597702470.12.0120395
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	by imf04.hostedemail.com (Postfix) with ESMTP id A81ED40018
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 17:27:33 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=d5eGA6p0;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf04.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.46 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id A9A226B00EF
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 13:01:16 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 226F41409F9
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 18:01:14 +0000 (UTC)
+X-FDA: 85597787268.25.6008099
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 32CE7100003
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 18:01:12 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=CQdx0klB;
+	spf=pass (imf14.hostedemail.com: domain of skinsburskii@gmail.com designates 209.85.214.170 as permitted sender) smtp.mailfrom=skinsburskii@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798565253;
-	b=2dotjZ6bfvdBpD2s3zU0xySV/aPPKEtbIbgmr/6Uo4T1zzDb/Lp/FurAuDndZAO7vO+RNI
-	nar3CuFIA0bkzJpDmfTXVFTOQqkNaGXgDPqn3ogaY2wp50bvWfX1Ljkjx4N11x67RhPURm
-	fomDBwduXscR/Be3hAihczKyx2pJt0U=
+	t=1798567272;
+	b=xOaBqszE0/8IxYadyiscUQOORehfGQwrHdNucUXDWYL39o06DlIvs91GCbYeUxw8Hsqc8F
+	umNj2cot4jAtpf5O8f9PyMY34i/uujhJzNCxhwd5ti0wljJLQnFjvBFwT6XEmzm/tDADKc
+	FsNcuf3SBezOKW4CbIqrTKntLmSfvDI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798565253;
+	s=arc-20220608; t=1798567272;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=BrTj8aAqBEz8z6V7bm2s3PuAUsOoycqqB+pjJSATPys=;
-	b=EB1Eyhnsud6LOp28nFqEnG0jZQwijqt9UCDgSa2listhR8bVrIaaP3MGV4atgo4D9b99K8
-	dKg5Ey4FfPLtctvixaPhR1tajJbARn8XYsRS7bz9DxNncEteiVKgxpaXop1ZKg9BD84rII
-	AJgU4yq/5eoXmGXom9Ii7dK2TsebN7k=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=n/rYejdlsN1HuuU0PYKsI+hNQutHQWfjm1lddRBKeKs=;
+	b=6BdCcwk5xphj7w7Nt8+kc8wSOrQPU8BMRpKZRkCvcsNUxAUTfhuKUgqJEobBboHMLq4YW/
+	whcqaJJTmmgSWsb19vOkvls8hfccutyeUjyYpAIjjnaAIhiuE45iNa7+F6N/NnN+KhxYPP
+	a+IuZgOpyJ7FWoHgxJL9pQzI10Ulkj0=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=d5eGA6p0;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf04.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.46 as permitted sender) smtp.mailfrom=chris@chrisdown.name
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so44834735e9.2
-        for <linux-mm@kvack.org>; Tue, 29 Dec 2026 09:27:33 -0800 (PST)
+	imf14.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=CQdx0klB;
+	spf=pass (imf14.hostedemail.com: domain of skinsburskii@gmail.com designates 209.85.214.170 as permitted sender) smtp.mailfrom=skinsburskii@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f721f49a7eso35793265ad.1
+        for <linux-mm@kvack.org>; Tue, 29 Dec 2026 10:01:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1798565252; x=1799170052; darn=kvack.org;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=BrTj8aAqBEz8z6V7bm2s3PuAUsOoycqqB+pjJSATPys=;
-        b=d5eGA6p0w4wwnJFAErk/sRGl9zZunGgGMKyOGu2woQms4dvL7JFtww8fXIYEajS8gq
-         yCCfPn8oRoXjavhm09ZWDOsj+Bk6tji76VhjLkwpjENr5uN39/DSV9mfmiXshXc5lfRS
-         cjQ1RHzv4lqJmdQFK7RUXa0pSg/j3NNHUtaF8=
+        d=gmail.com; s=20260707; t=1798567271; x=1799172071; darn=kvack.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=n/rYejdlsN1HuuU0PYKsI+hNQutHQWfjm1lddRBKeKs=;
+        b=CQdx0klBxJQEfsaXCiWaz4A20dzkauCiW2yTi5FbHsxurAohUxHyzMTVNl4jWYy9XK
+         3DxkeexLWCbx3WA0LO+CAfuBtC3+eNyTMd6qbA2cDnxmqBkqjIjIs0DxkSRPH6Ew/HiW
+         ugs/Aq6X/5ZEIx32wBXhY2CDRI35z+ScrIgwyJLpp5mvYZP6QEK+w77WlDCLvMT86B44
+         F8KK4JwlSLe8X3/Cmp58Vb+2wTrXg+8frYNevQMz9TK0LtG6XXQ72ixs9TQujWr+0w2R
+         SV6ZLdzMfzUDfwDLzcJUcEX7/EXT+0gYWPrjxSBMPJ/2fud4H6cV0Kl9F/HDWBxRCEZI
+         02Yg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798565252; x=1799170052;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BrTj8aAqBEz8z6V7bm2s3PuAUsOoycqqB+pjJSATPys=;
-        b=QCvWLrSHU+9YRhVjV2AE69LQ1iU6XLhS8/0VBOUZjyRwNOS7GLDbXMUy3dCeqDKzQG
-         haKoUON7+Wg9XjL49HymSthtXrjF8p0u/KvQ5ScbGDyrhfW/IZLBFdWmmfSeLisVmVNA
-         EybZ+ehd8VnqZEDd0jYY2eIUE/9kRPhct0CB4C92U8tNs0dY91HmDMa0o2RcwLkQcMhK
-         cER2ZcWLTh6+o3IPOgU08FZujlWeYCLBw86whmp0cyaYngzPiukyfmCsxUB8SmE509xu
-         ugCzcD1w84AVthHZTo0w0C/1KLGoHH4fK7MkGIHvreHExnktw+Tuq+XIzKeMD3ToYN0C
-         PHtA==
-X-Forwarded-Encrypted: i=1; AL+hErGNFTfsjbHdsNN78fE82Y8aakGy07tGb1ZXjcy0bKXr3Whsiou2JcfTL6Do+a+btHRJWnYo97Vs8Q==@kvack.org
-X-Gm-Message-State: AB4q+uHBdHcZ4F1tGcfjWvQM9Mb6S1OdcxPbZrzvpZPFHhAfl7rQv3F0
-	kL/VaxDhYR2828f/QUCimA4ioF8eIEBLNHdRhOdeTJ2jtBi4ordlzOe70brObIYgzzA=
-X-Gm-Gg: AZFdTZdTwM8MQPKr3eb4nz/Tl8j1bkV8dk40awgzcl8pMXWI67YOcyD4IQuMNHnQmAG
-	Q5MtEQvndKSQ8eJaGwJdzYOHLd5dvpc0gCZ5JLn+MEOufr3QwrFFvywONifrEqRGyDuobs3j2VL
-	pI2WTYRZa0evbn79hQFiSPuYjIhnfSHbB70bTBtTNVP6z2ZyAf6yZDNdxa+ozIbnWHnLWTmi/6A
-	x3l/1cCddL6Vv2l613OfNp+WxKAa+0HjiVNZst6r0lF8KRGg4CMxPb2+PF6jseR5mc8YDsgaAfE
-	I9siDduGP/3wfOyXedXTODm2UoDSBntfR/L6AMb9aio9YLfLj4tZZGiNldIn6fpjxy3m+xVre2u
-	BS1eS+mYbZMBZawYxXE4FWFBfQHAk5/w0mpxX66/gZNjutxpyTleeiVmXprM3mWEQc1Hz1sMnW8
-	VDPbPfOQ9VqXO/3XhkXI26zDWbRHUQubBOrgLOv4q4/nnmVgBlzu6KBT37adbkBD+pRmiSJb2JS
-	KSiX6ct18rBuEyewruz6H0eZ/alY1/vPbjgCbAJCuPza+qS8x5vF68afOfdH9Whpvufn4Lln3iR
-	8L5XWKiPacEzo72ypkJ0HT/DeCv+gu1OX8IBkKLz1b/ZvdvkMTVovBZ4JZ7LlB33GvvKRIi88eY
-	wsWrJCkbICokKs+oc3/7+KZ0PaLIgDwOQ5pojy8n26yFUok/5HByNfiMowj3R3VV/w4SSzkB9DV
-	G6nob93puGun8UchxLbHohWUXojyr5Ovi5TOcStT1BCvLMINzv6vf66dHmS3Ks+OzXglPv3F+Zz
-	p0vq/i54evQBF1hWxUQo3lTouMCEw==
-X-Received: by 2002:a05:600c:1390:b0:4bd:d632:42bc with SMTP id 5b1f17b1804b1-4bdd63245cemr341593585e9.17.1798565252139;
-        Tue, 29 Dec 2026 09:27:32 -0800 (PST)
-Received: from chrisdown.name ([2600:1900:0:4a02::])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm415852275e9.0.2026.12.29.09.27.30
+        d=1e100.net; s=20260707; t=1798567271; x=1799172071;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=n/rYejdlsN1HuuU0PYKsI+hNQutHQWfjm1lddRBKeKs=;
+        b=cnHpV6yiLf4/SPFJOdmh0601acxvtPVZo24k6bRF3T4Z0AC/8s3nhoAqFi5n82cks/
+         G2w2QLFlYGfRLwPmsoaoB0rqFUv24oWyPczR+Wtmnsv5X76MZYbqfUGVmGbMCsiUHyq3
+         Ym+aYpidyYbPSETRdfDo2rtIoor3kiOKOqdlL8uB0lgfhrtWZC8SIKxbIA+Ci5G5sxBH
+         AWoEuD6axSxdAoSYc3XdDDxCvq+lYHdJIZGaTtE9mbZV/gfChEFjHGwfEQ7q8u2+wkTS
+         AWYUV/MUkY3/Ydtc23ya1ovEZ3kYHLXB8K6kWj5l0/CZvvz+qH+Nn9VN87ajXhV4wBfg
+         3jWw==
+X-Gm-Message-State: AB4q+uEV1/mGEqHx8G3bzrd5Qd8ykj43hxZgCAXn/XDWz9hVv4PNFB6J
+	twx7pYySDgI4PVTDC4PZ5OO5kVyxZoWkFEHIjN2EY80LqfkJxX3pLGom
+X-Gm-Gg: AZFdTZet9GAQ1EQK4BDUUrqaWEBD20bWZw3BcD2sJ4Gr2Df2DSYhTxuqRld6VxU0wV0
+	GOIPr68O0Z6Tne2dW0RIo0dDsqjxNVP9DExhx/ArWuiNHOaUgZvPsY2aQ7CKCdgwk1Wygutce05
+	9mPYkbT4RJrOY4FTeg1IHpwjdSLKawCG8fxrCC2Sd8zovQ63J/XRVRVCaz77u+RxEvg2mCOWzt5
+	kdRDrKzL/s/AyQSUIvdrxFhhXvN65QEfs9iRhjvkF3tEY6W67LofBICKjIQvuQLN9fNcbXZrLza
+	dS3C6QyShP/UIdJv+svQQEKqZTnLXrhB7B7XRiq89QYMHTNVnL9GaGKosDPBcdflg0UdBJvvf6v
+	+ylhV/JBfXxW1F6UheXRHg7xjz6/XCIGd1PtGEbapr7VgUpo/bDfEqBQwOnTCpKavHtCPb8RL2q
+	8fAPqXW2oN/doV20H+dxGumgDoiIikum6abZKNFv8saOLb3NSMRmNNglj/zBopXDxuNqqKVPC0Y
+	R2sqOft5cleF27l5O8sxau2Qv47y9dpFCPOACBN5IBD5DKztbb0+0qnlgVQlIwaBR9pJsqPVYxD
+	oAsiQpR23uVZGZNMzc9lt+bRRQKCbDlC9a8d7iV4vb4XhyOpjXHPZzXYDA==
+X-Received: by 2002:a17:902:f790:b0:2f7:6f9a:34fc with SMTP id d9443c01a7336-2f7723f22b1mr173195915ad.69.1798567270791;
+        Tue, 29 Dec 2026 10:01:10 -0800 (PST)
+Received: from [192.168.0.160] ([76.135.114.51])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628fc32sm22965400b3a.49.2026.12.29.10.01.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 09:27:31 -0800 (PST)
-Date: Tue, 29 Dec 2026 17:27:25 +0000
-From: Chris Down <chris@chrisdown.name>
-To: Chris Down <chris@chrisdown.name>
-Cc: Barry Song <baohua@kernel.org>,
-	Matthias Goergens <matthias.goergens@gmail.com>,
-	akpm@linux-foundation.org, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org, David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
-	Lance Yang <lance.yang@linux.dev>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Kairui Song <kasong@tencent.com>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Minchan Kim <minchan@kernel.org>,
-	Oleksandr Natalenko <oleksandr@natalenko.name>,
-	Brian Geffon <bgeffon@google.com>,
-	Steven Barrett <steven@liquorix.net>,
-	Suleiman Souhlal <suleiman@google.com>, Yu Zhao <yuzhao@google.com>
-Subject: Re: [PATCH 3/3] mm/mglru: wait for a memcg that is changing its
- generation
-Message-ID: <azPtfWob3Yx-uy2K@chrisdown.name>
-References: <20261227122107.169580-1-matthias.goergens@gmail.com>
- <20261227122107.169580-4-matthias.goergens@gmail.com>
- <CAGsJ_4wh-n6Yx=wYu5zHZWp3YwiYV1sQsSOoNpd64-fHOz0Mhw@mail.gmail.com>
- <azPiyPY3JBbt9Kwk@chrisdown.name>
+        Tue, 29 Dec 2026 10:01:10 -0800 (PST)
+From: Stanislav Kinsburskii <skinsburskii@gmail.com>
+Date: Tue, 29 Dec 2026 10:00:41 -0800
+Subject: [PATCH] mm/hmm: preserve range walk progress across mmap lock
+ drops
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <azPiyPY3JBbt9Kwk@chrisdown.name>
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
-X-Rspamd-Server: rspam04
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261229-hmm-resume-walk-v1-1-affdf780d8cf@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAEj1M2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyNL3YzcXN2i1OLS3FTd8sScbN3UlLQ0Q2PLJFNjI2MloK6CotS0zAq
+ widGxtbUAGVcXw2EAAAA=
+To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+ David Melikidze <mezigore@gmail.com>, stable@vger.kernel.org, 
+ Stanislav Kinsburskii <skinsburskii@gmail.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798567269; l=7677;
+ i=skinsburskii@gmail.com; s=20260722; h=from:subject:message-id;
+ bh=mJnFcCqNUr/kWbjvUi0uivkMemmMLYo5MTLiX33sMTg=;
+ b=rSDPJ4tvfHPAo1Ns4k6cierQXZrFvz7EYwOBHH0eNNURwBswYEfrchq2QjKi5EpKpGlEjwA/Q
+ sCmvfGafOLZAfQySDqqWi/kkykwrub7jrzoEEs1iJbBiCFSDZn76fa0
+X-Developer-Key: i=skinsburskii@gmail.com; a=ed25519;
+ pk=bDpriHBYgeTdkIDweZDCemxsU93neJBOCn3YLIuJpnE=
+X-Stat-Signature: 8ieuibqnmah7fmyqok6t978yxbfa7yjs
 X-Rspam-User:
-X-Rspamd-Queue-Id: A81ED40018
-X-Stat-Signature: oudm4xnpur9nzhg4imxsmuyonqpc3fe6
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1798565253-784079
-X-HE-Meta: U2FsdGVkX19wr++fmy9BNZY2SVUtF2Vws0c1hQpWA68GYNll+KNynHJzn0M1KV4ftET8tcZ4QzKZAp6hGjOSJ6g7OTPUXJ3dwY+OmJ6dq847zf0E+PDG/LNWFo1ljKA3MAYOg+iV7DHT2GQJefqQ0E3+2HS90xpFsqPSFJb6ktc9u8MK4g3FKowssFgry7fuGgnS8zFGG9O9lljL9ISMzXTOrG40U8kBsIFidoSvusHIAv0QJ1gzRhdG+6bUuBwOUYdFm7ockUh/YYc+qBzRw9CUMJH1b4wQFNRZ4EVAerjvxv3cuBAFXk5G+vSkGpqXJRjefSy2yg8tOglgWq1Q7MgtT03FmskYemik2iNCYfy6KN1Cc3C0HAmsfRa4/MnGmoL3dPATOaV9dxASWr3oI3l6nGzaBPFzlqQYtXMPVhN8wmWKZvhDgHvYmsWL2jOSe1Oqiaip+ld262Kt6kKb6bIQebkkTYbmhCk+Hw2VETg2w9uO1uKwDkgpxCPGFNaKFTjLRxbdpJelOvp2JSrTrpAw2/QcpUTVpvZ8QYgUq+o3sZDGMDA3gci80K+xIzp3Ok1bFTYSwNr58bZIkTzZpxRawvX3tyApqipT9NO6rIz4PGa7AGByRh/EmVflsgIiHcG0g0i/NGV72SlFz3m7ruT3GhhsWu1zE3S11i6kxnI/bEybuE0n9mNsxAyCOhWcM4efi37nBSMxIZgVBF4Z3CJNzwhBWFCBXaFk9ElWCdzfwJJrn8aqC4R47FmI98oGOCea6CB7ek5J7h2XTbgRqVV/SZuRvOBGY0qJ+CrXnp3D3uzux5uH+TRaOjvKeM0YwVbkspevAEVEVHdJWrW96Og8IPSJhYMpoCnwGKasmqyePBSqLlCHXaj56OevGGnzKPjMpW+Vnp7ua7Q+n2f8oj7ctVdmeb1eqqSNSjyrCv9v+6nZMI12N6CahpXyvzjOUaz5XA2BrQA71OdZFKO
- 2b0miyWM
- 9vRxTsKtaD/uy+eGRxRaI7DtPPGqJVhGRxbbq9kheRGKKYcBz7e0J0TERF8haY/xEA3805aAiKWR1hv3JZy30F5bRrVOUl8p4oCSUAMehVJO4Q5zJQhqthaTh3Pr7rTsiTIyl774gQOvS4w/eR/38+6UIVDXL0whjSR/9fPCq4R/TffLTYTiQfkJEjD7WNJWP9GW68xQ3dKkm3GtKd35QppL8ZfCzbpQqYQjE5YiArBRJ2KqW4c2U39EE8EDuUzi+c0feutt8t5s3hjxIKwCrnqWUN82vF631khkaWG4EGy+m7FppaSod4cb2dMayTEtMRgp7hlIBTVhTMiSAZNOtyGuCZZhRw68/EIYymHDAYCdOL5p5MbNWaKtfLARFpKcIwEApB+Ce01hxl82DqvXVRrnPzsVjescSxS/rTNO/B3UBTt6HMOX3ipdnzdHiM2KryaFJbo8xU+CcAboP19vbRcW4qLYkVEYpjUr0wCmvbub2Gn9KfUAToumfYm3uitgm6WTxFRP2NVLz5qYpkVZDATsm8LzdhGS4ynRF6j8Te3vflLQzWLwVeUv012Dkhe0Sjcn5XyDXaqhxbYrZaw3i3R7rmIskC8FDkfF8ra5oqg7My6mklAP4lpWTn1JrWSCucAHnBLHSNJYYSDxqj/seVSfZBoRTlu4DHALj0BSxyst5up5rD/DoRuQpnbS+Me/p4o+NDOmJLUs4/IaDvxsGy1cD8CncRxt/8Vw8ezBB2iPrGjaylJXNDvfU2X4P1V0d0j5jFD+Ij1gh4IGJAwCA7AodC5iQwdF7ldooevMuJ2bDSOyWTmQviotp3+JGw3VdnSEs043QkVZMlEL5C+RwG8KumA==
+X-Rspamd-Queue-Id: 32CE7100003
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798567272-822113
+X-HE-Meta: U2FsdGVkX1/K44Hh05oM98R5U7gnVugca6meay8r40sPiOCL7ZXUJxJj6qakuddtBEdBZf+7J3Vz741DcidEmp6WoXHpJRN2J29wHlCd6GfAr9WtmSwOjMmKD7L3ApPkcc6koKQbWtDz14WwAiVB/W3CMk9vGsfSepHXs2auRWjURFym3I0lDknJ2GTvR9YxsNjNbTmyuq01hX0eLKKeDX427Bd4Q8xh7hJSi3nkgNXOyPN4UkxKt2hAH4ujfkKWch2qhAcrwWnT54uwueQN2iCDolznHMqK/ShJAlJS6etWPLuw5EDOI7lz0n5zMC9dlpDyPYD7EPp5gyvLsBOdeg8L25h4vlu+EULdSu33/tDYYa6qHvS5ZLmylk+ByHekYDFa5GWg1RREJZwPrDDQ94tbp3obi8p5S7A9HxCDPjVWCSnLVpcnboaI45QVEvRZLEGqet1oSsrnrwGOTrRtvk5v06z5F/nvXWtLdDVsvk5O0fKjOJD2mRwv+pegMBIRJ9mHzR4tUXYIF9+l/AkBDZ+unmEmcKWaX+636JsdlPcS+BKrZOFquNjY5FpL59S/jCwvHKD+ecm0Bu1P+wsU01BBjnYA6Y0h9kg0qqwffEcQySXJO8hJMt6mknrWjupXpj39RYp/S89B1DxZF8feCD9WkJ7rAXBz6qypNhpEbSTtYVjE4RL6K11oNsrMWKDehqa+uddvKYVAotoHs4cQp91L4wxK4rAU0IbcMQ7sHveY6BXqwbtzRazNgV+6GCYXKEZUfbk0gypPG4rScTNld/lWBJaKnerl7x9axw055W9MIOtD2wbcbsB95zxdaiYjz4co/4AqMMtFG9l2sOJwibqny+MLKTSIQgtWVit1VA++UmNYcfMtlkNLlSCXLOZulJo+/sD6ZDkTj8AoAK2E4thn8H4DiwrZt5NGCHDMaL1z3bzFgKkd6ZXD9ORBn22g5q44bemRIpNwZpu/wqG
+ 7g4zl5yp
+ GdFUhNnPzdfQXv390LZUYIQwRSfEDqsQazVPYzWI8EEJt7mfRcF6S2O7YTF86z+PWNVgfE3oCH0KhUtCvjEBJzWTGac5sSNttXP4z4AksvUz5RI2FrEP0I8WW5KK0takk9ePNiCZm0KkhRAZgB1Uc0uX1hKgWiHbBbE/ksYfKlnVmXcFBlsk7VQsfQs6A1ZpyWTQWBiHpEz4f28nBq1gzjNWfYFEj+H0VgszB2emQsVLQQWMepfthXMXqUqn20R4XxpTy43KqvoqGkTBpacqVzfGYTazRPLwHpfIhg2UghBJD92UYdndV4KObPj5B0dYhN3M3tT5HRX4awMR7i5nqvtuovMyMBeveKJUkDiAKl8eoAufX132ZIos+bLjzeYlwEko5FvASqM85FGKjXxLpIhTiKKYEF/uVWsgv5JpQjsio5au5ePlGijYIXWBCdQx1/hDZG0gjKSrBrxFmAR9Yw/hJLAEBx/Q9DMBxEHwmxB2kVFENqL+XWGsO3XTSI5j1ZR9Ra1jHTgJszUxXsvNaja0WyZVhGJAoh5ikcFb15pmXJ+SmHLsvJ2s92rtI5muyKqH5PnZCeO3nfXwJ5zSsjQtPFV2DDFenHv2qYmb358JnhJ9BASiUBpNUo5AS9nS5Fk+dFEiKdO6fup2D7NklodC8nZy8TiVdkSiPfvBOgGm+vnQHbcdEaSI63Mfs4jyllI4p
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -146,23 +139,190 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Chris Down writes:
->In v2 any memcg sets and if the one we want is then taken off its list, we
->can miss it on both walks. Maybe just take the lock if the first walk
->reclaimed nothing?
+Faulting a large, previously untouched shared shmem mapping through Xe
+userptr causes quadratic page table walking. A reported 172 MiB mapping
+takes about five seconds to import, whereas prefaulting the same range
+reduces the import time to about two milliseconds.
 
-Sorry, that was incomprehensible. What I meant was, in the proposed v2
-here [0], found is set as soon as the first walk sees any memcg, even if we
-reclaim nothing from it. If the memcg we could reclaim from is being moved
-at that point, we don't wait for the lock, and the walk of the young
-generation can miss it as well.
+A shared write fault can drop mmap_lock in fault_dirty_shared_page()
+after installing the PTE. hmm_range_fault_unlocked_timeout() then retries
+hmm_range_fault_locked(), which initializes its walk cursor to the start
+of the range on every call. Each such fault causes HMM to walk all the
+previously collected PFNs again.
 
-Maybe just drop the found check, and always take the lock before the second
-walk?
+Keep the walk state across retries. Resume at the first uncollected PFN
+as long as the notifier sequence is unchanged. If the sequence changes,
+restart from the beginning so that previously collected PFNs are never
+reused under a new sequence. The caller still validates the sequence
+under its update lock before consuming the PFNs.
 
-Thanks,
+A modified test_hmm ioctl requests write access to an entire shared
+memfd mapping in one call to hmm_range_fault_unlocked_timeout().
+The first call faults in the pages (fresh). The second walks the same
+mapping with the pages present (warm). Times in milliseconds:
 
-Chris
+             Fresh              Warm
+  MiB     Before     After    Before    After
+   16     39.971     3.477     0.024    0.023
+   32    145.195     5.863     0.034    0.044
+   64    410.411    12.071     0.058    0.087
+  128   1648.053    23.640     0.110    0.161
 
-[0]: https://lore.kernel.org/all/20261229131357.540658-1-matthias.goergens@gmail.com/
+Doubling the fresh mapping from 64 to 128 MiB now doubles the fault
+time instead of quadrupling it.
+
+Codex assisted in preparing the fix and commit message from the report.
+
+Fixes: 121170831228 ("mm/hmm: add hmm_range_fault_unlocked_timeout() for mmap lock-drop support")
+Reported-by: David Melikidze <mezigore@gmail.com>
+Closes: https://lore.kernel.org/r/20261229142605.32508-1-mezigore@gmail.com
+Closes: https://github.com/droogie/bbhost/issues/242
+Cc: stable@vger.kernel.org # 7.3+
+Signed-off-by: Stanislav Kinsburskii <skinsburskii@gmail.com>
+---
+ Documentation/mm/hmm.rst |  7 ++++---
+ mm/hmm.c                 | 43 ++++++++++++++++++++++++++++---------------
+ 2 files changed, 32 insertions(+), 18 deletions(-)
+
+diff --git a/Documentation/mm/hmm.rst b/Documentation/mm/hmm.rst
+index fc1b8dc19825..089859825a03 100644
+--- a/Documentation/mm/hmm.rst
++++ b/Documentation/mm/hmm.rst
+@@ -173,9 +173,10 @@ for VMAs whose fault handlers may release the mmap lock, for example regions
+ managed by ``userfaultfd``.
+ 
+ If the mmap lock is dropped or the range is invalidated, the function refreshes
+-``range->notifier_seq`` and restarts the walk internally. ``-EINTR`` is returned
+-if mmap lock acquisition is interrupted or a fatal signal is pending during
+-retry handling.
++``range->notifier_seq`` and resumes the walk internally, restarting from the
++beginning of the range if the notifier sequence has changed. ``-EINTR`` is
++returned if mmap lock acquisition is interrupted or a fatal signal is pending
++during retry handling.
+ 
+ The timeout is specified in jiffies; passing ``0`` means retry indefinitely. The
+ timeout exists to preserve caller policy for repeated mmu-notifier invalidation
+diff --git a/mm/hmm.c b/mm/hmm.c
+index 4d4d176253d7..d0ab315e634f 100644
+--- a/mm/hmm.c
++++ b/mm/hmm.c
+@@ -698,13 +698,9 @@ static int hmm_do_fault(struct mm_struct *mm,
+ 	return -EBUSY;
+ }
+ 
+-static int hmm_range_fault_locked(struct hmm_range *range, bool *locked)
++static int hmm_range_fault_locked(struct hmm_vma_walk *hmm_vma_walk)
+ {
+-	struct hmm_vma_walk hmm_vma_walk = {
+-		.range = range,
+-		.locked = locked,
+-		.last = range->start,
+-	};
++	struct hmm_range *range = hmm_vma_walk->range;
+ 	struct mm_struct *mm = range->notifier->mm;
+ 	int ret;
+ 
+@@ -715,8 +711,8 @@ static int hmm_range_fault_locked(struct hmm_range *range, bool *locked)
+ 		if (mmu_interval_check_retry(range->notifier,
+ 					     range->notifier_seq))
+ 			return -EBUSY;
+-		ret = walk_page_range(mm, hmm_vma_walk.last, range->end,
+-				      &hmm_walk_ops, &hmm_vma_walk);
++		ret = walk_page_range(mm, hmm_vma_walk->last, range->end,
++				      &hmm_walk_ops, hmm_vma_walk);
+ 		/*
+ 		 * When HMM_FAULT_PENDING is returned a walk callback
+ 		 * recorded a range that needs handle_mm_fault();
+@@ -726,7 +722,7 @@ static int hmm_range_fault_locked(struct hmm_range *range, bool *locked)
+ 		 * now-present entries.
+ 		 */
+ 		if (ret == HMM_FAULT_PENDING) {
+-			ret = hmm_do_fault(mm, &hmm_vma_walk);
++			ret = hmm_do_fault(mm, hmm_vma_walk);
+ 			if (ret == HMM_FAULT_UNLOCKED) {
+ 				if (fatal_signal_pending(current))
+ 					return -EINTR;
+@@ -735,7 +731,7 @@ static int hmm_range_fault_locked(struct hmm_range *range, bool *locked)
+ 		}
+ 		/*
+ 		 * When -EBUSY is returned the loop restarts with
+-		 * hmm_vma_walk.last set to an address that has not been stored
++		 * hmm_vma_walk->last set to an address that has not been stored
+ 		 * in pfns. All entries < last in the pfn array are set to their
+ 		 * output, and all >= are still at their input values.
+ 		 */
+@@ -769,7 +765,12 @@ static int hmm_range_fault_locked(struct hmm_range *range, bool *locked)
+  */
+ int hmm_range_fault(struct hmm_range *range)
+ {
+-	return hmm_range_fault_locked(range, NULL);
++	struct hmm_vma_walk hmm_vma_walk = {
++		.range = range,
++		.last = range->start,
++	};
++
++	return hmm_range_fault_locked(&hmm_vma_walk);
+ }
+ EXPORT_SYMBOL(hmm_range_fault);
+ 
+@@ -782,7 +783,8 @@ EXPORT_SYMBOL(hmm_range_fault);
+  * The caller must not hold the mmap lock. The function takes the mmap read
+  * lock internally and allows handle_mm_fault() to drop it during faults. If
+  * the mmap lock is dropped or the range is invalidated, the function refreshes
+- * range->notifier_seq and restarts the walk internally.
++ * range->notifier_seq and resumes the walk internally, restarting from the
++ * beginning of the range if the notifier sequence has changed.
+  *
+  * Passing 0 for @timeout retries indefinitely. A non-zero @timeout is a caller
+  * policy limit for repeated mmu-notifier invalidation retries. HMM does not
+@@ -799,9 +801,17 @@ int hmm_range_fault_unlocked_timeout(struct hmm_range *range,
+ 	struct mm_struct *mm = range->notifier->mm;
+ 	unsigned long deadline = 0;
+ 	bool locked = false;
++	struct hmm_vma_walk hmm_vma_walk = {
++		.range = range,
++		.locked = &locked,
++		.last = range->start,
++	};
+ 	int ret;
+ 
++	range->notifier_seq = 0;
+ 	do {
++		unsigned long seq;
++
+ 		/*
+ 		 * If the previous fault dropped mmap_lock, then the fault
+ 		 * handler made progress. Restart the retry timeout in that
+@@ -811,8 +821,11 @@ int hmm_range_fault_unlocked_timeout(struct hmm_range *range,
+ 		if (timeout && !locked)
+ 			deadline = jiffies + timeout;
+ 
+-		range->notifier_seq =
+-			mmu_interval_read_begin(range->notifier);
++		seq = mmu_interval_read_begin(range->notifier);
++		/* Retain collected PFNs only within the same notifier sequence. */
++		if (seq != range->notifier_seq)
++			hmm_vma_walk.last = range->start;
++		range->notifier_seq = seq;
+ 
+ 		ret = mmap_read_lock_killable(mm);
+ 		if (ret)
+@@ -824,7 +837,7 @@ int hmm_range_fault_unlocked_timeout(struct hmm_range *range,
+ 		}
+ 
+ 		locked = true;
+-		ret = hmm_range_fault_locked(range, &locked);
++		ret = hmm_range_fault_locked(&hmm_vma_walk);
+ 		if (locked) {
+ 			mmap_read_unlock(mm);
+ 			/* Only act on an expired deadline after an invalidation collision */
+
+---
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+change-id: 20261229-hmm-resume-walk-edff139b5323
+
+Best regards,
+-- 
+Stanislav Kinsburskii <skinsburskii@gmail.com>
+
 
