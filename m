@@ -1,133 +1,121 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3ADA1606A689
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 01:34:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4965E606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 01:49:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=EX4FBIjK
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FeaDzDOQ
 Received: by kanga.kvack.org (Postfix)
-	id 08A7D6B05D2; Mon, 28 Dec 2026 20:34:33 -0500 (EST)
+	id 126F66B05B3; Mon, 28 Dec 2026 20:49:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 03B536B05D3; Mon, 28 Dec 2026 20:34:32 -0500 (EST)
+	id 0A9866B05B5; Mon, 28 Dec 2026 20:49:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E464B6B05D4; Mon, 28 Dec 2026 20:34:32 -0500 (EST)
+	id EB2DC6B05B7; Mon, 28 Dec 2026 20:49:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id BB0396B05D2
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 20:34:32 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 0CE8BA83FA
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 01:34:32 +0000 (UTC)
-X-FDA: 85595300784.04.9D6F13F
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 5D6A220007
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 01:34:30 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=surriel.com header.s=mail header.b="EX4FBI j";
-	spf=pass (imf03.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com;
-	dmarc=pass (policy=quarantine) header.from=surriel.com
+	by kanga.kvack.org (Postfix) with ESMTP id 6B9306B05B3
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 20:49:32 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id C5F451407A5
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 01:49:31 +0000 (UTC)
+X-FDA: 85595338542.22.0B91023
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 1E53C1A0004
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 01:49:29 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=FeaDzDOQ;
+	spf=pass (imf19.hostedemail.com: domain of liu.airalert@gmail.com designates 209.85.210.173 as permitted sender) smtp.mailfrom=liu.airalert@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798508070;
-	b=FGxBAd+mSAy6vPO1/b2stvS3s6mK6Rl2YSDWR2+KAT4DL9q0fgq73zUy9vjWxy8XvSWPxT
-	gdo0KxyDDB9h/PXz52Z+BzNClvd17mHQeGWSTSvLdZAtqaiKhF8nVA7xceipAUbfcU+r8Q
-	fypDtnw9XvTTgrWloGVQF3Acl4faVMk=
+	t=1798508970;
+	b=5YgqUUskJs7O7NRe8V6B+5iZjDh7dB/jM5x71x/8hYWcLc1qPUrbj9dAj+PjYVPHqF82C5
+	HkCOTdCz9oMTfyEdBWtGOlxL4g6Li+zMi2ikgc33dBYblBoOgOOEf1BTVFlL9Y3lCEc2YH
+	WeV/iRcx1oaaobp9zURxnZuKAj9nl2k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798508070;
+	s=arc-20220608; t=1798508970;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=W2Ngngz2JPXy0yxDpqZ6Y3+nlp3IgKBKQ85xMd/yDxI=;
-	b=Z+w2UGcIDsLb9kLtPdOSNAIzuJrumjgWYjBuDkHbIsnQovYS9QNMJR/F2wH/QQjzZjzGLb
-	Zy8czjPxDd6jzzGWHPo1pCygJwCGxscC0zw3lWcUx8InKgEhf0hGY+LnwHJcj3T/6ecL7m
-	G8LcWCQOQWMWz6TXLkiDkGJWzw82VcI=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=GgSoshMpykiW4Ew97fSXNTDUXazsXmDVL6yiZ/MNYzM=;
+	b=UiZT8X0WrK9u/cFkq8SxcrwLfmlTY9JPiZek++ugALxGobV4Ghz2rKOwvO7mdM3ih6alkM
+	YnX0gTxJpDWr7jMcoYQMusgc5M2uDoLvBIvAm7N9TrwNUh2W2OefLi0hqPEHK87Zs6MhNM
+	DJc17Va3eErPx2yFwnm+Z2Tu9jFpGOo=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=surriel.com header.s=mail header.b="EX4FBI j";
-	spf=pass (imf03.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com;
-	dmarc=pass (policy=quarantine) header.from=surriel.com
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=W2Ngngz2JPXy0yxDpqZ6Y3+nlp3IgKBKQ85xMd/yDxI=; b=EX4FBI
-	jKX+jO+VkyGsjbcJWMYbbrjYK5QXdDqplpQFjwfwvFRWWy9fXUg0jWJgIfz1VOFML7iji1ujZbca4
-	j/N37kX2yZnQexT0xdINKuRM97CvM3gQ86lt1ZcFCCsQigPq0YXkt9uhVeYVL75aK1wbtPEKtlfrb
-	ycp+uJGQAOHlK3unF9VO+Cv5tQtz9bOnogy6g98B4Y2tx2HIQtMHBJDvYTDBAuUOB3PVfn7tBd1OW
-	Zu1Knj2E0KEfQzU5c51t34b9IrkobfAsExDxTcH+HHbE3kMEOhgmva+1to6s9TPUrQzAgpQW2NQnh
-	7ylyN7OJkQ9DAY0Khdh2lVG4+Bmw==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.1)
-	(envelope-from <riel@surriel.com>)
-	id 1xiM6A-00000009sdW-3TTK;
-	Tue, 29 Dec 2026 01:33:58 +0000
-Message-ID: <2b677de36830a90ad41bd9b105f9c38c0703d939.camel@surriel.com>
-Subject: Re: [PATCH 1/3] mm/vmscan: wait for a contended rmap lock before
- giving up on reclaim
-From: Rik van Riel <riel@surriel.com>
-To: Barry Song <baohua@kernel.org>
-Cc: Matthias Goergens <matthias.goergens@gmail.com>, 
-	akpm@linux-foundation.org, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org,  David Hildenbrand	 <david@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett"	 <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo	 <harry@kernel.org>, Lance
- Yang <lance.yang@linux.dev>, Johannes Weiner	 <hannes@cmpxchg.org>, Michal
- Hocko <mhocko@kernel.org>, Qi Zheng	 <qi.zheng@linux.dev>, Shakeel Butt
- <shakeel.butt@linux.dev>, Kairui Song	 <kasong@tencent.com>, Axel Rasmussen
- <axelrasmussen@google.com>, Baoquan He	 <baoquan.he@linux.dev>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Minchan Kim <minchan@kernel.org>,
- Oleksandr Natalenko <oleksandr@natalenko.name>, Brian Geffon	
- <bgeffon@google.com>, Steven Barrett <steven@liquorix.net>, Suleiman
- Souhlal	 <suleiman@google.com>, Yu Zhao <yuzhao@google.com>
-Date: Mon, 28 Dec 2026 20:33:58 -0500
-In-Reply-To: <CAGsJ_4yRBfKiiRc=pXswLukDi2yqteCks6cB+yMije=ANFtk_g@mail.gmail.com>
-References: <20261227122107.169580-1-matthias.goergens@gmail.com>
-	 <20261227122107.169580-2-matthias.goergens@gmail.com>
-	 <CAGsJ_4x4C3fZjPFKfecu+MRwJkJ2S4X3k8TLu3Qqgdq7Dj2f8Q@mail.gmail.com>
-	 <CAGsJ_4zezi+HyztTteNKD=AarNYVTPe+wdUwmy+1Gohzu=GNPg@mail.gmail.com>
-	 <cd126f77379fc97ee1c340c1cc40181202505e89.camel@surriel.com>
-	 <CAGsJ_4yRBfKiiRc=pXswLukDi2yqteCks6cB+yMije=ANFtk_g@mail.gmail.com>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	imf19.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=FeaDzDOQ;
+	spf=pass (imf19.hostedemail.com: domain of liu.airalert@gmail.com designates 209.85.210.173 as permitted sender) smtp.mailfrom=liu.airalert@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so2755042b3a.2
+        for <linux-mm@kvack.org>; Mon, 28 Dec 2026 17:49:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798508969; x=1799113769; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GgSoshMpykiW4Ew97fSXNTDUXazsXmDVL6yiZ/MNYzM=;
+        b=FeaDzDOQeHnkAEyJjuwOm71p7dbZqTrdJpbCJxeM1xn5cdPkI/1Wq8GX7LM+HQQTCO
+         7cHL/qycdxiXwL/TURO9TbNTwMD4LZNJ4CggL9EVW1LgyjNcKa8LaHCZtbiQNZm/oFyV
+         bl9AaMv566Usqj8aPGet0EHK6nEP7+AuBSioo4lskPkzU+y4iwfBfjcu5c8WqJDnR1HA
+         GN6toRqSqA4ZmXwML2hk9hgPfNgZqlZx2O85UzQMdXr4eRbtRO8QesrbC+IzrtaznzQj
+         EkI+P+RGRIok9JtwjSI1OOJiqvpNpwk7xhMuQCR9NjjZeHpDevayxggO8efA4EhyKir5
+         qU9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798508969; x=1799113769;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GgSoshMpykiW4Ew97fSXNTDUXazsXmDVL6yiZ/MNYzM=;
+        b=dflSr0yBDv2Z0wgeaivh+o19YB1UpqE9R7U30JZ9hFjLGMGKB9m0b/c+I6V2Pa0bU6
+         Wvwnc99pu9uQzAwk04ETOEPTbi2pc39Hs92B6Bh4W0K5rt8Nxs+pu6Ys0TpIYS+O1/Cu
+         QLPyp9UcFJue8z8I0NFAjGym9+EfRwFMLfN65jZTd3bdEu4xdBcqPiJGVb4EdOLBP8qf
+         smnEZxCPKlGW/OPGpbTCFkfxYcr9Y+hj+LD2oFicgKdFMF1LD0gbHFOVWS+JGEO+g+ZY
+         B/p8M1zqCSa+x6U55W4ZAYHmJHd+0pODe5dKM+suGJmBvU6CDGM1dgGCGTIT2k/EhacX
+         PIXA==
+X-Forwarded-Encrypted: i=1; AL+hErEi27KVToa8mOHaJGBPbunyV0hI+BsbqrLbbKLGPSUETKHAaYdzTGhqR4DW4Zjg44p57O2XHGLwcQ==@kvack.org
+X-Gm-Message-State: AB4q+uE+u0ZcdT9wQwPNLWKazWY/bKeQQqIfX5ip93iE3BaCFluD7Rz4
+	733W3CBvBTxnXezuBz6hS0fgkC4h17Wl43+/bQA+97rvCQ/nA6tWNO3a
+X-Gm-Gg: AZFdTZcu57NLjKojoKZT8N87JKUAVKxBQOTqVGqiriBiCaWgdWjzYwKdHcea6t2HzBl
+	587k2Yw054vRziXC2OwjIh6MKrJnDnxDylDiLe9iBHYZOc8BQBHKQeF3HquY4jqoBeOHc/u+EzT
+	QIczDNfP37nExT68AevFO1hvwPxQ8HZQkz1F3gMp2xV3WzVFymdqn/WA7RoC+4cJLB9IkO73Kye
+	DtDba1e+dR5pIX1L8Y4Q+9oXIavdkswPZFUqZ7GM3DB6UmXwdbaBcM+DwsjZ7G9CKTFV/jdy8SZ
+	ipxjWR3aqF3XFdrDewNLJZOfUNz1RrLyCzqKIC2L0ZRomO+DUJKqhVYsz20Vr4xyA903MnMsRy+
+	HsKVgRDjsn1ipWGZn4jlWqYIcsRspsV7PhoD1TKlEV0I/mpuTSJcJVPaEyQLXLD6uFZe1A2SNNo
+	c9F+yKZ034/19nx/5d60vt3lbT4U9jgi9SBMhjWe0jAWPuzuqlX9GzB7A56vnj74z5L7BnBqj+a
+	NLu8gDZszCKGAAvzp0XD3sMCqqUYxq3/o2EsjHfqfVI46F6pWaiRy0gcUzLl5hHbYzbkHLXVnru
+	PBjmilp6S9aTYeFAMPGaS2uSUhAYtwFtkRyHMxYtV1Lx0otmpA==
+X-Received: by 2002:a17:902:f650:b0:2f0:3123:8990 with SMTP id d9443c01a7336-2f7723a532bmr159406765ad.50.1798508968730;
+        Mon, 28 Dec 2026 17:49:28 -0800 (PST)
+Received: from xa-004773.. ([187.54.48.131])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f83ecbd24fsm15276715ad.26.2026.12.28.17.49.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 17:49:28 -0800 (PST)
+From: Xingbang Liu <liu.airalert@gmail.com>
+To: david@fromorbit.com,
+	akpm@linux-foundation.org
+Cc: qi.zheng@linux.dev,
+	roman.gushchin@linux.dev,
+	muchun.song@linux.dev,
+	linux-mm@kvack.org,
+	Xingbang Liu <liu.airalert@gmail.com>
+Subject: [PATCH] mm: shrinker: fix typo in shrink_slab() comment
+Date: Tue, 29 Dec 2026 09:49:18 +0800
+Message-Id: <20261229014918.2637623-1-liu.airalert@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Stat-Signature: azeo69s38et9mcztsmhcy7ms33gbm5xg
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 5D6A220007
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1798508070-292469
-X-HE-Meta: U2FsdGVkX18WsZFS6aGLgMLVn//H5Zxg7TKx8Vmet5hcIn61ZdloYPpFLVhu/z1OuVxbW8tRJwxeuI5cOpGyEwxrNnDpznTeFxbhrUMQjp0lKjcWBgtm0kXXW9CkxVHucNqBC1svarN74wunphDDWHBFMvesL7H0YTmnnohvYId0HYH8kZeWqkT2QOXPBLDmqFo+wWLfMkMGIYrxwLQ6t3wrVBOCXWJ9/BvB4869VzYRsKysox5Vk/edHAy6cAWv702foN5P0djeUCsPnVKz/zwA0cvLCP8rlgQMuWO+NzG7QNXQ87oXC6ZNxEIkM81qus/q5BeZRXnn6scXhEdPrN+O883KBT8X6t6dzLPJSK8CT2mYJooA30EQ1TTbd4IzorzoFewttsOidUQqs34wqE1GZOP/fhHKRexyQWKpwiOWvozOSW+FLr/C7PCSptApiGjJespWhoALKwSEGGUthKp4+EG59pKcrTtk1BDtxj1nImOKGCFtKhQD8/AXG/d9k0R96KjcUvo/uYVLX5mPxWL5aElT3biqtkGkKh+b6TY7nEPD+BdArd8EdF6/xPaHJsyvaFhSjYz1k4Ge3z/OnhdegZdnnIucQqpodmcD6WtQSsY5cGrIVGDlbC7Lg24oXXYRjiwhnGJy4JTiNu7zJPuVQuz85QGhDjK3sDJ9z5hzzm36IIgTZmmSzoSSGj6rr238oweCfOuuqcxo/UXvXXFxWTLPRMO5990nDFG0GN4THl+MAiRuFoL0CC+DzAiT1U2Ztho1W6SqmN5f+z0YUqYEdQ/QoLsNxSIwWzJK2g4N/+QJDYJsa3DD4Gx4nJS0fXTsbPQccZG2dwAU7kUtI6jaDNSvlCEogjEM+R8d9McGQAM6gxFyPZkd54C56hoC8E4RKRh/T6QpCmPjgxlVoxngOZJ11J8RG/4Ru1ZbA3U/36Y9iA7krsElf7NBkdOoXLgn0+BSKL8n1TbqsJ6
- l5lVznE2
- rQQ0grAkg10lO66fbbcrFsR++vFJhrwcivBwg/F8iNs/efzdx6bFFf/gIROexGocVer67hFWl+XAOrr5aqkKU5VmYgU5Y9lGZSpX8+MOWIOYUxD4HaoB6vk5NFh/4wBNsfKEbsj22D4tTUF/8sxFSF012Vbpmjkjv9wnz/n8ruF2bign2f99hNhyoXFAfoE4zZJ9ic6uUQYJ+RUR6AAb3zGHZZQX+3ta2RY2v63i2JuXpKbv8B702UFrVkiUUhuIT+/sP2jm3ENsE7PPXmQy1vvm4ACCL5JyNnhQO6x9XPSofgeYY/CpnDZGKCUhQnwtq2R37DZgCv6jrds4E2KTR3PXeiLV5MmcV2XVJglwagljMyqDAULMRGN/RTXz/TOz3Tdem0VWHzgfYSbhP7+xD5FGuciNSiRGeyoJaTKlvIH72SQ2UKpxKOSJaWjxN7CUnXo0QA+FG0qpqkvOP/0VI8ALbIeEr1jjuRFpKqSyTQCuoVZvXZ3vrZaEjQBzGwjBpuWwd5kHcj4mEXDvaJw2t5aDpIQ==
+X-Rspamd-Queue-Id: 1E53C1A0004
+X-Rspamd-Server: rspam03
+X-Stat-Signature: z9jphwxpmwwcfcrbux1t1i3sjoymqjn1
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798508969-835867
+X-HE-Meta: U2FsdGVkX18BFOHejGgEMXjV4Tf/aA/jBlaHpx4AbWBLBPECLRNsYIbQzrEjwSKEAFa2MUiAiXMcUsu2/62ckDbrgHCqIKOmA3SEjjYYT7z//RQ75AinrbvIJLDV77XJ8TPZy7npb9RkTaYeGq3lwdhRhMioFtqv7lLy5YN0cdoYHqc907oElfatEn9u3fdXiRvMG1AdHsXV/xYnwXnmSZeTjqWx2ROyITg6qFXe+hpaSMt41oI0BticuZeifV1/Ue9HQMl19oa/W7K7cWlZdZb1eX2uwMYC2K1wOXLs67zoHeSh6qAC9NDi+DoImJlcrw4rgHh7oRUT0qk0+pZMKXhanVxgm8g5WaTw1RlXX5tWCp20TuYwBSXNDbtsiatfLktgUUnMv3kilonO19htPuU+SvtHeoiRBM4jHryFdSZJIOgowrq2Dn3/w+W5YukuDxc0Yix5UYJgG9RokeSlq0ShsqEluvXebIYtJb9mxhJM6kGKe8e7H3sE2z+0MCgjhRJi/eo1F2BMUrwRyE7fn538zs4MG43MEnS3hIJN+QTQlbT+2i4sMhEpF30I4skx8igMBJQslZhsxS8RrxbOHGz+P/49KZOwpoVR6Ia6oHc/Qzhk1kOOSt2VHzV3cT7HP040JZbzo5Zpdo4K+F/N6fcCT0OdtZYCdWpttAN+TQSREX0be1XlHfT68C9t7V0cMzs5+XQDu+w7XawAmpGevsDxaEB9k9vq1l3x7TZVDO1sd0T6DP2zVWypdcogCUDvYptw4/Kqro8vC4OloY9/3n/JPEnWsyX/De+cBHx531zDMDuibaKP4vck7LZXn0Pq+NB0hy3c9NNRGOTNadWF3w/clDrmiDcDozY5X19vjC00c1oglC8wMhzDzjzbcAl2ZQV5/cNXhD/gy4pBD6iwQ8GAQZgSu0n1JFRUFFoPeh4jWI40cV6cEUOViR2Mj4oHoYWl7ehMcoMALwCiclR
+ IRAMnu5U
+ QB1ayNvQa+32WRwVfcrZDYAXXGL9QU5qEnOf5mOLiy+oSyb6FiIiiF6HLbue8FbIrOCaoVtlZzAfy600KQZm2KeoirbpdqwI7BctEIrLAmY7gLQsSp2xNMSbnkefdJfJ7QTC/0fsFiZuEv+34NNa5HGSRGt2zBw7mXcLNAceuDk43S2ZiXwdxIKBcDsUKm0LlikmEL9JVv/Umt3Z/KMmKkY01CTP5Ap3X0+NqsYm8qVqdgQtNkmNHRAUEDHK7tovarPJTYe7Jd+cidZCePmwBd4fxMJa3o/GTqUfX9gChYKM+c1DyMXHArSSGhD8OCyUMC3hbDmojFGX4VB5z3Xl/iUUi/BX/P5ZhVWJ3WnYmf/8AbqQSvnHeh1B8R8NyqVYBkwudsr+uBkL9yiaN1GJVbcFXVIw9S/5RMSSffml3rpFJOPaPZy/ZJ5oQSj6uoEO+8FHqImsob9A6JrH1nu9qhpjuisq6BXCRCILHBKF9SLfSXujFYujpSf0esbf+23wD7undv4rvTKvy10gDMUhb4f7PEWcUggRNdaIQUtiSiaBHWfVFP+OjJ8eAyqLxRb/aQo9Xi68ZL4NehZbz8DwMaS2SBZd0wBJlgDgS6z4MEdZpli8mvHnDAeRaVi0YHnhNQXIHsFfHG/KsNL+0qXSAXhvN5xuv0e9yU7cSXzxwRXmS8cGLHAMHoVogzgWYL6ffrI2ASHt34hBE9GF/NOl76UyLSIYtsj0lizy+GCcBXQ5CAI+CZVAQY+FcvVdBI8O12mNm
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -136,19 +124,32 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 2026-12-29 at 08:35 +0800, Barry Song wrote:
->=20
-> That said, I think we might want to avoid adding a
-> current_is_kswapd() check as well. It may not be worth the extra
-> complexity for such an extreme case,=20
+Correct "setp" to "step" in the comment describing shrinker
+unregistration in shrink_slab().
 
-I suspect we might actually need that one.
+No functional change.
 
-The rwc->try_lock field also controls whether page
-reclaim waits on the mapping->i_mmap_rwsem(), which
-could conceivably be held by some task waiting on
-kswapd?
+Signed-off-by: Xingbang Liu <liu.airalert@gmail.com>
+---
+ mm/shrinker.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---=20
-All Rights Reversed.
+diff --git a/mm/shrinker.c b/mm/shrinker.c
+index 4fbdade6d2f6..ab10aacad010 100644
+--- a/mm/shrinker.c
++++ b/mm/shrinker.c
+@@ -649,7 +649,7 @@ unsigned long shrink_slab(gfp_t gfp_mask, int nid, struct mem_cgroup *memcg,
+ 	/*
+ 	 * lockless algorithm of global shrink.
+ 	 *
+-	 * In the unregistration setp, the shrinker will be freed asynchronously
++	 * In the unregistration step, the shrinker will be freed asynchronously
+ 	 * via RCU after its refcount reaches 0. So both rcu_read_lock() and
+ 	 * shrinker_try_get() can be used to ensure the existence of the shrinker.
+ 	 *
+
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+-- 
+2.34.1
+
 
