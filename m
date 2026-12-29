@@ -1,109 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5051B606A335
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 21:52:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BBED8606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 21:52:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZiU9e7Jd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kqqbl0EL
 Received: by kanga.kvack.org (Postfix)
-	id 3511C6B00EF; Tue, 29 Dec 2026 16:52:42 -0500 (EST)
+	id AF1676B05B0; Tue, 29 Dec 2026 16:52:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3015F6B05B0; Tue, 29 Dec 2026 16:52:42 -0500 (EST)
+	id AC9376B05B1; Tue, 29 Dec 2026 16:52:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 216FE6B05B1; Tue, 29 Dec 2026 16:52:42 -0500 (EST)
+	id 9E0C36B05B2; Tue, 29 Dec 2026 16:52:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id E58D16B00EF
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 16:52:41 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id BAD4740504
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 21:52:39 +0000 (UTC)
-X-FDA: 85598370438.24.ED110DD
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 5C1176B05B0
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 16:52:45 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 0AD8C1C44AF
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 21:52:43 +0000 (UTC)
+X-FDA: 85598370606.11.6B83C31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf29.hostedemail.com (Postfix) with ESMTP id D8C5F120014
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 21:52:37 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZiU9e7Jd;
-	spf=pass (imf29.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf25.hostedemail.com (Postfix) with ESMTP id 5827DA0008
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 21:52:41 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Kqqbl0EL;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798581158;
-	b=MhnDnhXDJflnWLmXFOq+Kn6rIqeKmNySeXw3csroTJipUJ3zMXkHTLYo1hS4c1qA47U7lV
-	UUJuimkmzMuPC1aRGF9vkQeQA2rG8NZBbq+bPcIu2b2nJZZRnBWXnnTiqa0j2qOeRZJVOG
-	7Q03Qf7eU52f8z1TZHaN4t4iGkgTNkw=
+	t=1798581161;
+	b=7/tGx2m0/IS6UI0y28+n1lULDFhEZzVv7lXoZ4MyUkjpak8kNvFefSmn9N1LZmUk8oEUQI
+	h2uJVa/uvn7ERVk/PDlBBMiZvNeup8qid08ChsRk9rrFzIzZ2+x5SyYLfJ6rLlHYIQVJkR
+	KWruY/bRjm60XLZ4Kuv5qHJFevuRu8M=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798581158;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798581161;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=WVBGHY9b0lLQUAv/RJspFdgBgoD/2CJGTVf622VjetA=;
-	b=UrxAvv241VhUCb99avfWG5BivjrHJGypEfU7YNHPKl1yY3yNH8u2mZFFaSq6iUP0gVvGIX
-	nOT3CH2AIHC9JWfhwVmbohOMEg0EeX6i+0uH8fOQKxzL2lW3GTWgc9n+T5r6CWRO9DKcJc
-	HkBk4h37NyNJThTd5GYZYU0eTIIJIoA=
+	bh=R6KH09dQ2FsGWU2fDqLNYBw+GyB3RWd0hnX7J+GgSRo=;
+	b=RVxkcgLkxTWye3v+htg69pCfu6Cm3ASjPBTrBFMgo5dZRqxAIelosqtoPJF8xv6xKSyAnc
+	WsQrKrKqAh8FjXJPpfir+LMx07T5eDyUareyqnGztxUdlOHQVszdGA+T7N/k0+UTSeBqrT
+	SaHcoMNGIyFWSK5VQqgEYAj+q8RPL7o=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZiU9e7Jd;
-	spf=pass (imf29.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Kqqbl0EL;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5EAB5445DF
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 21:52:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 425821F000DD
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 21:52:36 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id ADCAE407BB;
+	Tue, 29 Dec 2026 21:52:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA7931F000D9;
+	Tue, 29 Dec 2026 21:52:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798581156;
-	bh=WVBGHY9b0lLQUAv/RJspFdgBgoD/2CJGTVf622VjetA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ZiU9e7Jdcj645XZyKeJWvuH0fODEg/syfdo/HDv4+ju9FoOwPUN/itnpWCI5sP4Lz
-	 LyK9kfjG25WmCXTUMwNRGJUPGlnBYfGwqHtrolAehHXxd+vYFMQTM1BjkxUVMGZAx7
-	 6hhbjWWi0AOvEQu+AP+PSMU335YGQqHPH9595XGjOmXFByrcrp/NfSQxM4RYcm22Fi
-	 ztcqck5HD8x4Rf0vGcVwFVitBER6omj5RIAFXe+iclnN6IRTuXogCdsp83c+9Ous4S
-	 xSYP7cDNmly8Xcy8L2ruZNTF/C2RtAGxUZaHj0UfKhAGSMYwQS7T5h81Kxs87ZvFCI
-	 2NHU0My0on6XA==
-Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-952a565e2b2so453050685a.1
-        for <linux-mm@kvack.org>; Tue, 29 Dec 2026 13:52:36 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHg0xNg8xBJL6OKMA7MYc5aWzivrf+8AGolynekWynOG1t1ydpCIeVyzruRiAqFG714BHkvTGixww==@kvack.org
-X-Gm-Message-State: AB4q+uF7eI06457S/NEkn8ajkv8hPG8kZdDxMzgWO6t0NAF9zWIx+5XP
-	lEd+tusbg7t18QETxXYsB5UMIlMC8j20jxaNckn0UKGH1wZyeX1kjyZR6kxX2rWA/GQYJCDlE5I
-	YC7u4MDqOf9yGgySBQbWyhffpl6c34AA=
-X-Received: by 2002:a05:620a:489a:b0:953:6409:3e0d with SMTP id
- af79cd13be357-9562d93af6bmr4419510085a.36.1798581155617; Tue, 29 Dec 2026
- 13:52:35 -0800 (PST)
+	s=k20260515; t=1798581160;
+	bh=R6KH09dQ2FsGWU2fDqLNYBw+GyB3RWd0hnX7J+GgSRo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Kqqbl0ELLA7/dHuLRix0GVbkhQd7K4JBlOVsGjyf+OcTwygCgKqh1gLrZkC+N5dAB
+	 TmbFPBFlJLjC0COkwpFO0/N/p+ez8S11dqaMJIXbZsd0tXSFBqNu41aOlDMWt7bsh3
+	 u5nntOaVY06NmgW+AHwDEt+Z/7sVp2mg3BzSu2FHvnuOpPdzj9EnaK5sceUlQW2ovK
+	 2l12MCio+MMiS4Ej5fUy6r6Kdqv1rmzYYLQooFaU1LjuSKP79QnRMkXXPGDYgoHAbw
+	 jHVnEel6OYyvNgWcaJIq8wcI3pBKuPHd/PH71c2XDt2Hs01pXuqAPGDUaPhyPU4tb5
+	 /AxRGZjF5sPdw==
+Message-ID: <sashiko-outbox-292116@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] cgroup: queue css release work from irq_work
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mohamed Bekheira" <moha.bekh.pro@gmail.com>, "Tejun Heo" <tj@kernel.org>, "Johannes
+ Weiner" <hannes@cmpxchg.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Roman
+ Gushchin" <roman.gushchin@linux.dev>
+Cc: "Michal Hocko" <mhocko@kernel.org>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Muchun Song" <muchun.song@linux.dev>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Harry Yoo" <harry@kernel.org>, "Hao Li" <hao.li@linux.dev>, "Alexei
+ Starovoitov" <ast@kernel.org>, linux-mm@kvack.org, bpf@vger.kernel.org, sched-ext@lists.linux.dev
+In-Reply-To: <20261229214205.389094-1-moha.bekh.pro@gmail.com>
+References: <20261229154955.141199-1-moha.bekh.pro@gmail.com>
+ <20261229214205.389094-1-moha.bekh.pro@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261227101357.990838-1-liuxiang.277@bytedance.com>
- <CAGsJ_4yyy+8fhnujfsHJffwSJKqTKL66Gxe1KfwgSDxzpS28OA@mail.gmail.com> <20261229165735.1336595-1-liuxiang.277@bytedance.com>
-In-Reply-To: <20261229165735.1336595-1-liuxiang.277@bytedance.com>
-From: Barry Song <baohua@kernel.org>
-Date: Wed, 30 Dec 2026 05:52:24 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4zTM_c4y8y0GwFLtMbo1-gGu7DBJM5QuMLp_1DtGSeRjA@mail.gmail.com>
-X-Gm-Features: Aa3M54oEEMXnsIovAt2XPa32yubJDK-BuIt9quwP8HrY_xThCgOvB8StpSwhh4g
-Message-ID: <CAGsJ_4zTM_c4y8y0GwFLtMbo1-gGu7DBJM5QuMLp_1DtGSeRjA@mail.gmail.com>
-Subject: Re: [PATCH] mm: vmscan: do not rotate locked folios to the LRU tail
-To: Xiang Liu <liuxiang.277@bytedance.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Ridong Chen <ridong.chen@linux.dev>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: D8C5F120014
-X-Rspam-User:
-X-Stat-Signature: nab6hxz75oreehq3rap9uieqeb3e8bgp
-X-Spam-Status: No, score=-7.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Date: Tue, 29 Dec 2026 21:52:39 +0000
+X-Stat-Signature: iggt4rgsdaqen1kwydbcikzjt6eqezgy
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798581157-970365
-X-HE-Meta: U2FsdGVkX1+36r7Fja1fzdqOoKl9tsEPzbE/2+yBdXI0SEr3nOZdN5fTFvFaoUYK4BtnQNdMd52vpBELsTC9W96GURHHfCFbpl/Aaw/6dJ1J/28XOI/M0U/rpoxe66uHSDfxH2k2iiwe94VWk+f8DDYyLvkwRAK87qySOARtI9PJvhR220q22++ROI7HWWRgRuhIpLtYINhdco/sWH9A7uwISRe8Jp5ieNH6JyetlomSEzH8LbhZ1yt5fpzLLtl6CCa/cUHcjen5zhZjfrgLrRvNTWLr9JFrTCsWIe7uG8oD0ytNvrZPjiuns7X5JTpCBVSJ+2lU/O9EhiXuEAaBLZuxLV2TQkMaS+OrBkGx8Xur6Ed5nuQwyW3/bOg5od1NM6zToJs8JrDIzgvxFoOYmu4Mp01c5+VrnKBgOYRA0eWZC8VxccHF/f8eut2iqMHSSnnpRX5a6FGJXanRDU4IqdHuOIrK5xkk3HFtXd9uEgy2TdKjFwxIn9OsCk1pdTOCLUgZokZpPtooAY8KqkNhYUyqywWkRMhJmvBXksaVGg9LC5/Nv3AiEHZ7gjwJEZiq3lf8TEDrwoI4R0R/p5KtZaQjeztWmuVo2zaor3DwZX5ZTyukJlvgrrl9wHU977gLl7IHoIAdP1FTtb+nMmSoGXOy68eUBDVLeV+jaYFn26gJtuiPXMs7RjYuo+RvUb6n+/CY41b+RYrD434ScPNoIUxm/g1pm/weYFENR5CZQ85y3IqojwSS5YIZq2ivmj2dC6yOuNE6sk2dEM5Cg82MBf5pzMT5MxEF5GiriLZlADOqWgWO0CipRaA5vD0z6U+ktvLlrJPng/5zgY+GFlMPLj1TDs+s4y/rnnH79k5s4k7BJep4ypLZhZq3HVooIiQKmtX1mG2Je9rUZ95IqjAkicnPTJn9owc93tffJtRfPMcVb2aFiFYsoNajogFMHOVLO0mDQFOJoe51edTf5Ip
- /0Ed77EP
- oD0ufR0C3BWL9RFA4UezGmCl16aArtgub9wto0YK8Nibaslg/BXkYzVeIaYikRwi39nT0snosJl+WSCzgTAynAoIeJyIljXfJG8cg9N5wkuGsH8avWiuN9N+D5M7j3I3SklU1nv84wxWUZCoY/67SGmOx/7zRK+RlMyz/EPgbH6LpFkAyTEEoSm7YfOUYniLnrb8PwOilu0TA26Vo1H3xS+dXA40cJudCHwdIK2ipIIFeV/3i6ZgkXXzZsp0hzTUsqQXW+32WEZqGdqV8Y6Ion1KDYxmXJUwzd5vplK+iZjam6XouuQCJoi4cAy37dU8Nc4KStXdQqsdWi7sZhRJcMsJxG21BYZUAV4EPVq9RY62SEvcZYBo+BQnN8xvlJLNHvpoHbktjdBELyJ9mpvAktCfWvz5kQzB/XXhLfd4p5XSYvawECTLjy5AFC0fhWGJoJY5bUqwuWF5ULc6ZpQzBZgxKbLX0sNnhZ+LPDzSWSFhvoQAbgQUzDOSe2ikQiFzz4DWPk6eYC7eexuA4ssWQvvy29/RJtYjxF/9yDWW7NBnFI74rb1eFMLqop61lokqWVcq8o1r6qGmz1tY=
+X-Rspam-User:
+X-Rspamd-Queue-Id: 5827DA0008
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1798581161-7153
+X-HE-Meta: U2FsdGVkX191Jhi9tYBxv0MySX4mu1/ZBwwv9XQegAIH9CHrXFy6f9UcEtd9T+GoOW18Gzx1b61v/Zgzlc1kNv/gpWr6yOHFaikbyPan9I0y3VYBFB0CZJIHefFq22GGKDeHU4Bc/sy0FjrZdlZtEwXsMceaVPkj1KU5O1XO1i+5wI6hXyl75nY71NzHk7/VmfJujNJ2zXvBuIU09a2Q8o3k4RrOCL+QIvumkCQnVEAgB+CpWAX7YIno9wc+ntWHCvziv5iFJrAQCgucd+HYFMGEiLbrP88mdF4e1C8oSMfAiNXcc/VfMjN/NLNdlIVXXoHlHW8a3g3L5Y2hRHBDm74pSiitCk/BjWNUWNozFkjRJ35QNSbZD/My+5MM/D/Jg5N67h3fTe/YqwrysiIe2W7Vykvvqs5NICgI9MGjlSWJHiWRDKAneP3VkUg0mnagLbHcG3eMlKUMEN6tlvwBTq40d5XIPYeeRtnDU4bSuDTu8g3xXUod+ByBwa1Mqj/mjGSoKO2fDW5ggchSv03wN+vb8TgqCo/aSBSRlnchnC+A1tjvcFvggysxGXzsGL1lrPSJ0A+/QqEoQZmo7smuJvSwkRel/sMRCRHVfZQ7ZsTPmhd3bvtqhipSSZmb7AjPqp077smpSO8txtKkrTs0FnyZBkp2IxAUjfSqDlYUA2UJ/8zzH+AABWnb4rHpiynVqxq6n9vNbQs3w3keC3+tp+GaUkRKKf6VKZR4GtavYr71GTtQI8d6PwAvMHbIXg2Esh+Xf+XVAMoG3AD8AYy4E3EpD22xFnmP6nowoNY1afBfXhK0WpBC9Zj8IwydeiNzaW2MJhKMQQa+kbhs+uVE7TG4RaJcb7PZKh9Drcka1kjz833vOSAbz4XZgpVulZEfrr+o/uGyDToPkyRHHvGmS+FsMvfPlxHwxU2ezvEiLy+sr8jAhu0LgQAcZTsPAOsj33KfdRi7DBoYsufiVYi
+ /icHiNF/
+ AsyIGUkJDg2bhwTwqtilyCZ1K3vpE7QqSA9/eHLGT0HnNgvIAUoOZGikL+0H1IalRxRhhAmNJGCxnbAKbJGW4kz97Mi2L/+yjDtvAR+VQvMOXBZUqSy0k4AX5WPZHJMTksWQZGS1Gfhw4y5dLzhqVmIdsCy49M35pEd3CZCTyn7FcJ4HNelS9zU8XiAewfMHuZnwwQHOLKdRaOyGKI9QMEiCIG+hwINuQwGdC87wEv/QgyKGBqnjv+s7yBsVLO8zB8BcXIEuUAY/txIlzmETzaPzK6wp500JpTkM1SBdzZRdOYu6PepxwUmEvnIpn3q5jidqaiPcPEwMEqbnxs1iWzZUCpPKoAMYcR9EqKtaL0Mx646Jh88n3oOMfI7UpuqL10tNB1p6bRE5KPnl5peUvpIx6e1AR8I9z5fJxQZapnrNbRG8wyZdZCTdDZ+MJHbfMEUbqAjlsWXDPKqepSXPEU32FIc1NO9aQTLb2jl+5Wce2tcw25+05dX1dOnKqLDJST5syu4uVuehHfpLLfi7sGl9Hv0cx8HJO61M5TYXEzm8BH8+3zAmZ3m757GH3qo/8px4XhQUcQW7ytj5K4CaJe8wi8kEKl7AarCvxa9FpHu6CdDIuzKoP6xlppE0G5sO/RgTMeCZ8DX6IDKIuqviATmPhDAibbJSEavxx5/HKx5m23hOnRDbVfnWLZx7Uu5CJmr72vLVh+b8Oz55ENIHXAGx8tralXJuGCM6aTqyTgtZL3L4yF0rSEHBU63OUau9L/ZkifR/9Wex6dX8xjcHjPsv1GQaTcMn6gcwnJrPQUPD8M7Ne0UC4oc7LnDCDXiNOfh/SCsmE54dOxXc665J2r6P7ltfTXrApo65eC2LvP+UlNrOZUKHtt5GnMmYv/Uh/dPOQUcfa/PPKJgA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,33 +100,57 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 30, 2026 at 12:59=E2=80=AFAM Xiang Liu <liuxiang.277@bytedance.=
-com> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] cgroup: standalone release_node shifts css->parent and
+  doubles slab size
+--
 
-[...]
+commit 05c47c2c8ac80d416a4d11b11994b71077671336
+Author: Mohamed Bekheira <moha.bekh.pro@gmail.com>
 
->
-> For now, I'll focus on verifying the locked-folio case on MGLRU and
-> follow up with a separate patch to restore !folio_test_locked(folio)
-> first (while keeping in mind not to copy classic LRU's
-> !folio_test_referenced() check, since MGLRU uses PG_referenced as bit 0
-> of folio_lru_refs()).  I can look into the extra-reference cases
-> separately once I've studied them further.
+cgroup: queue css release work from irq_work
 
-Thanks very much for the detailed investigation! That makes a lot
-of sense to me.
+This commit defers queueing css->destroy_work from css_release() to an
+irq_work handler using a lockless list, avoiding workqueue pool lock
+acquisition and task wakeups from contexts that cannot wake a worker.
 
-I agree that it would be good to address the locked-folio case
-first and look into the extra-reference cases separately.
+> diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
+> index 01b7b6ae1a07e..a26aa89d88bfa 100644
+> --- a/include/linux/cgroup-defs.h
+> +++ b/include/linux/cgroup-defs.h
+> @@ -239,6 +239,7 @@ struct cgroup_subsys_state {
+>  	/* percpu_ref killing and RCU release */
+>  	struct work_struct destroy_work;
+>  	struct rcu_work destroy_rwork;
+> +	struct llist_node release_node;
+> =20
+>  	/*
+>  	 * PI: the parent css.	Placed here for cache proximity to following
 
-There might be another related case as well. I posted an RFC
-patch a while ago:
+[Severity: Medium]
+Can release_node share an anonymous union with destroy_work?
 
-https://lore.kernel.org/linux-mm/20261003054216.9155-1-baohua@kernel.org/
+Adding release_node as a standalone field grows struct cgroup_subsys_state
+from 248 to 256 bytes on 64-bit !CONFIG_LOCKDEP builds and pushes
+read-mostly css->parent from cacheline 2 (offset 184) to cacheline 3
+(offset 192).
 
-I ran out of time and didn't get a chance to follow up on it.
-Perhaps we could revive it together if you're interested.
+On cacheline 3, css->parent shares a cacheline with rstat_flush_next
+(written in css_rstat_push_children() during css_rstat_flush()) and
+nr_populated_csets/nr_populated_children (written in
+css_update_populated()), causing false sharing on hierarchy traversals.
 
-Thanks,
-Barry
+Growing struct cgroup_subsys_state to 256 bytes also pushes outer structs
+such as struct perf_cgroup from 256 to 264 bytes, doubling their slab
+allocations from kmalloc-256 to kmalloc-512.
+
+Since css->destroy_work is only initialized and queued in
+css_release_irq_workfn() after llist_for_each_entry_safe() has loaded
+release_node.next, the two fields have disjoint lifetimes and can share a
+union to keep the struct at 248 bytes and css->parent on cacheline 2.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229214205.3890=
+94-1-moha.bekh.pro@gmail.com?part=3D1
 
