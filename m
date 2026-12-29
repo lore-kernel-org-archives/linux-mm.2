@@ -1,135 +1,109 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 36E1C606A335
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 21:42:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5051B606A335
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 21:52:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fpRDQhcy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZiU9e7Jd
 Received: by kanga.kvack.org (Postfix)
-	id 92C186B00EF; Tue, 29 Dec 2026 16:42:19 -0500 (EST)
+	id 3511C6B00EF; Tue, 29 Dec 2026 16:52:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8BC9B6B05B0; Tue, 29 Dec 2026 16:42:19 -0500 (EST)
+	id 3015F6B05B0; Tue, 29 Dec 2026 16:52:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 77DD66B05B1; Tue, 29 Dec 2026 16:42:19 -0500 (EST)
+	id 216FE6B05B1; Tue, 29 Dec 2026 16:52:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id DE60D6B00EF
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 16:42:18 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 45B0DA0910
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 21:42:18 +0000 (UTC)
-X-FDA: 85598344356.10.FC92FE2
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 6CF1B40007
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 21:42:16 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=fpRDQhcy;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf07.hostedemail.com: domain of moha.bekh.pro@gmail.com designates 209.85.218.43 as permitted sender) smtp.mailfrom=moha.bekh.pro@gmail.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id E58D16B00EF
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 16:52:41 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id BAD4740504
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 21:52:39 +0000 (UTC)
+X-FDA: 85598370438.24.ED110DD
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf29.hostedemail.com (Postfix) with ESMTP id D8C5F120014
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 21:52:37 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZiU9e7Jd;
+	spf=pass (imf29.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798580536;
-	b=sa4wvOTHt0oyVohdeRhD0dXky7wLjjquikj/1czC+NFsn8NrpcJGOUAsjnrDyDW+R9Ln5C
-	FMV2mKUZ0+SohEPPN+UwWOtnAvaK0IRPwSpduSkaC9B2q2izrUOepFZIKN530C7hq5ZbDA
-	7tfBMec8cKatwZp/8wPfQJm3q6mMP+M=
+	t=1798581158;
+	b=MhnDnhXDJflnWLmXFOq+Kn6rIqeKmNySeXw3csroTJipUJ3zMXkHTLYo1hS4c1qA47U7lV
+	UUJuimkmzMuPC1aRGF9vkQeQA2rG8NZBbq+bPcIu2b2nJZZRnBWXnnTiqa0j2qOeRZJVOG
+	7Q03Qf7eU52f8z1TZHaN4t4iGkgTNkw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798580536;
+	s=arc-20220608; t=1798581158;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ncHN1BacGlETfV8/3ZtyQCrptzzThFPAE51hgOGu+I8=;
-	b=BnuMEOR9bsm0Hopzt3PLQAVMhS042KQD3GHPH8PdOjw/aRXxZeFIiprTrt6SPdYhZQC49z
-	EHNIWFIy5pfOCZNVg/ws1I7M1S19DR5MaKlbT3YSJOKJuwKL0WpWu22zshINBsYfXhBBLg
-	o0tmsb4aCoW5uJdq91gJByeZbaKPpMQ=
+	bh=WVBGHY9b0lLQUAv/RJspFdgBgoD/2CJGTVf622VjetA=;
+	b=UrxAvv241VhUCb99avfWG5BivjrHJGypEfU7YNHPKl1yY3yNH8u2mZFFaSq6iUP0gVvGIX
+	nOT3CH2AIHC9JWfhwVmbohOMEg0EeX6i+0uH8fOQKxzL2lW3GTWgc9n+T5r6CWRO9DKcJc
+	HkBk4h37NyNJThTd5GYZYU0eTIIJIoA=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=fpRDQhcy;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf07.hostedemail.com: domain of moha.bekh.pro@gmail.com designates 209.85.218.43 as permitted sender) smtp.mailfrom=moha.bekh.pro@gmail.com
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c56ac34384bso944100666b.0
-        for <linux-mm@kvack.org>; Tue, 29 Dec 2026 13:42:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798580535; x=1799185335; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ncHN1BacGlETfV8/3ZtyQCrptzzThFPAE51hgOGu+I8=;
-        b=fpRDQhcyLaHOD5dlCc9gN79RQwZjSqMOIwmz30mRLw6RdvdwZ67C2ItLDj9maq/4KN
-         2rj5ISSPUcTmEYlkjwtV05cCs3emxu9bFyNRhJSjARj/BvbhKyA28f29sv1xJOpTj9YH
-         hck0amzUzNQoWt3/uM1DZJi653Zuf2f3KVcZGfc7gyQbtoMYqhl1JVH3BiLeYJp09G46
-         H87w8iALI6zHwwirhid01J0gDH2S+Mnd4nL2wi4g+925jUzG41A6AdbsRfy3z2mFoAXQ
-         UFk7OqiPdpq9QILNK6sXtk/Fkm2qKX2Yue/fSEKnzTd/B4YGkhRcuBcLBXVohidxCkJ3
-         +vxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798580535; x=1799185335;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ncHN1BacGlETfV8/3ZtyQCrptzzThFPAE51hgOGu+I8=;
-        b=bpvGyxCVozWXVPYnUvxr5PJQ9YDdsbXS9VWT8TjF4HOpl1sFm2lc4LjDRX/ObWLZwS
-         Va/xsvvNFiiJfU/S1orQjImmolhHzr+e03eZ129BMYPGeJe1e2RekMCvRAoqFxZWqyjc
-         /Awv3Wi/h9ZB65N4Hd0Rv1tCl4tIF0wb4FWDRBu8g8kWCyKBWl7B4B8D0Y5nyFBCpLpo
-         RXozR+J+8a/d6EjOsJCqjuDksyHtux35vitYcToZ+uzIund+qQDuNPPpDcGfszW4IoYj
-         82OQ210d85q36DuRCdppGDg8fb8ZLqPec1aGuqM8K1qwRYGLbdtaO4KVlaZCNSZ4YDYy
-         RVfA==
-X-Forwarded-Encrypted: i=1; AL+hErEN6wxHS9FRcIXzv6e3Y4OsBk6eBJ2e4F3bEjmf17MYtE3THKaZRLL9pOlcVbpBCxn3f6gJHRuhjg==@kvack.org
-X-Gm-Message-State: AB4q+uG+fAVt5Zqx2mKBGMDGtzQwtqLgwkBQU1YOi4bzLwyoD7zT2Obl
-	c+mL1GxmkVjId3C14FuFQNt/Qw/4nn0AIWudUX1J4MESko5OxhqtG8/H
-X-Gm-Gg: AZFdTZcmxqQaaJo4ZdbKluz90iLze8OwKloJxmJwCWfTWOYfjWNWqaoFOcZKoqBaU+j
-	r94sPmzfI1wrKgY2juuGaysQDz8455Br4itudW6YRkgsPoAQ+HIVelXikxDQtHYqrzbRCHUa6qC
-	NvGAwOYihH55FBUdRPnTaAgZ4FkHtZDdo2NEzLfPeALt6rT2m8djd4H3uKJZPxdyXWYWb4xazf7
-	BWvYcE+0IETCnyMl26WpaRle+rGuOPrOpdOZjAdxOC8rWnmT2pSS9sNyLIb/8rpS2N+j7hEaGCu
-	13N621vzpPZrK5SEAxEo0jg3HFCClSo0JaAqRx+pkiYIeJ8ao1x74JtRQpphfH5xcHAuzlGDyPN
-	Op1CI7SjpPnsBngBcIx3gpxCEmHmLVHxJQIqhNQYrOYIeF+fEJgcw3br+YeVXL52isL9S7a75R+
-	Txut7iD+GFiW71MXihpEYRJJtjGVleonE93tJJpbhYDTxLbX9WsSVGqsgpdlQuMPWgCJwybf/lN
-	gGzlZHzXLTjwYb33Sixh8yXLG/it3WHn4BjafFOW+Age2EnGgB5207XnIp1+j5bv3G+R8WS/gNt
-	0G07FLVsS9C3EX3DyE3dmE52c7NvsndewZWyR8hrqDml4XnOYNnTE8qbwYt2OGNI27g/CmHx2te
-	QLjULgdQYGjqfnLqe8iMH782krdvzj/NnyA==
-X-Received: by 2002:a17:907:d643:b0:c50:52b4:eb04 with SMTP id a640c23a62f3a-c59ea7f87bfmr1565404266b.16.1798580534641;
-        Tue, 29 Dec 2026 13:42:14 -0800 (PST)
-Received: from arch-btw.tailf950c7.ts.net ([2001:861:6694:f720:d072:fc40:ecbf:7b2d])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5ca754sm921534366b.20.2026.12.29.13.42.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 13:42:13 -0800 (PST)
-From: Mohamed Bekheira <moha.bekh.pro@gmail.com>
-To: Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Michal Hocko <mhocko@kernel.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Muchun Song <muchun.song@linux.dev>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Harry Yoo <harry@kernel.org>,
-	Hao Li <hao.li@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] cgroup: queue css release work from irq_work
-Date: Tue, 29 Dec 2026 22:42:05 +0100
-Message-ID: <20261229214205.389094-1-moha.bekh.pro@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261229154955.141199-1-moha.bekh.pro@gmail.com>
-References: <20261229154955.141199-1-moha.bekh.pro@gmail.com>
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZiU9e7Jd;
+	spf=pass (imf29.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 5EAB5445DF
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 21:52:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 425821F000DD
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 21:52:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798581156;
+	bh=WVBGHY9b0lLQUAv/RJspFdgBgoD/2CJGTVf622VjetA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ZiU9e7Jdcj645XZyKeJWvuH0fODEg/syfdo/HDv4+ju9FoOwPUN/itnpWCI5sP4Lz
+	 LyK9kfjG25WmCXTUMwNRGJUPGlnBYfGwqHtrolAehHXxd+vYFMQTM1BjkxUVMGZAx7
+	 6hhbjWWi0AOvEQu+AP+PSMU335YGQqHPH9595XGjOmXFByrcrp/NfSQxM4RYcm22Fi
+	 ztcqck5HD8x4Rf0vGcVwFVitBER6omj5RIAFXe+iclnN6IRTuXogCdsp83c+9Ous4S
+	 xSYP7cDNmly8Xcy8L2ruZNTF/C2RtAGxUZaHj0UfKhAGSMYwQS7T5h81Kxs87ZvFCI
+	 2NHU0My0on6XA==
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-952a565e2b2so453050685a.1
+        for <linux-mm@kvack.org>; Tue, 29 Dec 2026 13:52:36 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHg0xNg8xBJL6OKMA7MYc5aWzivrf+8AGolynekWynOG1t1ydpCIeVyzruRiAqFG714BHkvTGixww==@kvack.org
+X-Gm-Message-State: AB4q+uF7eI06457S/NEkn8ajkv8hPG8kZdDxMzgWO6t0NAF9zWIx+5XP
+	lEd+tusbg7t18QETxXYsB5UMIlMC8j20jxaNckn0UKGH1wZyeX1kjyZR6kxX2rWA/GQYJCDlE5I
+	YC7u4MDqOf9yGgySBQbWyhffpl6c34AA=
+X-Received: by 2002:a05:620a:489a:b0:953:6409:3e0d with SMTP id
+ af79cd13be357-9562d93af6bmr4419510085a.36.1798581155617; Tue, 29 Dec 2026
+ 13:52:35 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam11
+References: <20261227101357.990838-1-liuxiang.277@bytedance.com>
+ <CAGsJ_4yyy+8fhnujfsHJffwSJKqTKL66Gxe1KfwgSDxzpS28OA@mail.gmail.com> <20261229165735.1336595-1-liuxiang.277@bytedance.com>
+In-Reply-To: <20261229165735.1336595-1-liuxiang.277@bytedance.com>
+From: Barry Song <baohua@kernel.org>
+Date: Wed, 30 Dec 2026 05:52:24 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4zTM_c4y8y0GwFLtMbo1-gGu7DBJM5QuMLp_1DtGSeRjA@mail.gmail.com>
+X-Gm-Features: Aa3M54oEEMXnsIovAt2XPa32yubJDK-BuIt9quwP8HrY_xThCgOvB8StpSwhh4g
+Message-ID: <CAGsJ_4zTM_c4y8y0GwFLtMbo1-gGu7DBJM5QuMLp_1DtGSeRjA@mail.gmail.com>
+Subject: Re: [PATCH] mm: vmscan: do not rotate locked folios to the LRU tail
+To: Xiang Liu <liuxiang.277@bytedance.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Ridong Chen <ridong.chen@linux.dev>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+	Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: D8C5F120014
 X-Rspam-User:
-X-Stat-Signature: wgkm4j9x19mrbx5ure8ush8q4km6ywym
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Stat-Signature: nab6hxz75oreehq3rap9uieqeb3e8bgp
+X-Spam-Status: No, score=-7.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 6CF1B40007
-X-HE-Tag: 1798580536-320524
-X-HE-Meta: U2FsdGVkX19Vw4kALvF8CRKLXQVkHJsDjxYVBaJwHA2861s6J1hzM7/AuQKimEXRQ2cQXkuQzj9Ru93C2Tpaf7Uc9kubqOJKPYzAd4ZNMiZo/jXrEaacbAOVXwRVu8zARVypacAs3WFvbN+D0GDatdYKz6np2u+TzJ/1mkVqLqpDdCnqrUQhua8lWvlU69x1nXgW1G0y6f8HtT3aqvUECwt1/NB6w1FbX1OMGz/zUNUbUOeg4GIyq+PFeDs6gzyVa7FNf9HMwS1qaazu6irLwMkiNYfLz5FTYy2RgaSjtE/juxsnHda/C43I7cMnz5EgA+WFY3cd+CXRY6JR4nknFZ+EBulIS923OXysKWigEq24fMVJE3yeEgjBa0I9JAu6OqWTdD/7ezNc2E5unDweWYbZyKsqTHrNgIGJ8M7Zdo7zKWk9ZYObG8U9Oq1O1ADWzSI1g2U7ilWPhDmgrb3E62o/+JzFCg0pdmehMbHxuSDkEQYEMQFkzaUX2Ai3d0sQ0qmqG48sknJbJjPRFTUfesLd9iJELOVQzgro/re/4It2Wvq2k//1Bx+f5tJvLVe3KO2YJ7oNenKflJP1Pvhlm7UvrT8AqnSSpzjLsCu1ZEfc8/UGrtf7Z1FczEIwMJ7FLhGfduBxh2F65WgYQSncvrPbQSHOMElOx1Df5w5JLNIy1htuKgbUGzHnmp4Va5DeFle4PQuECfpOxBV/T4ulcabolXrXDUwyisPEmLoaNGrTzbDEofd9Q8ky9oCFtGE5ydvSxmrgeSknetOsVN005mbKcBN8nbzWDqldyw0crzg4j8Rk89BYwHUdNh1kBMuT63IBcqdBIqDhTnVKNKv91lRlJAuBrGul4CXoqhfqyQ47AcnmS2kMyUZniI0nyuH4Mu78uM4h0dyMYCieOOYjLMO+qDl6M/FOTVTaRSezR3IzK4fpFHElS3iLAu10jgDLOprAKG5SKu0FaByln8E
- Cs/ZLoO5
- sNrGQEGLMaO6/CTeN8vmgRYAS9wizvm1PV3TuGdxJDc5z/l/zVDe7gQsTJyakguu9jNMj73Iwsn2yyIAhnGeMovYG47RM4WYaULI6U1XYNXmukrVGQwJ1ys3jCGOeyHh77KXjGsazCjwQRv4QpmAmQTicFOoFNPUsyrP/4xVsD/6CGyGZpQx+euQDZvFlxRsMCYJK8QGWqy3Xq7ylzPrpHhOcdQMpf6z/I3l16PE6QWHeElN7QegnxFJxkI8ON+VMC+s2LA51XBU6bJhVYCgjdzo41gZAr2Zii70ouzeyW4eDdnG9VNgCm36JYcwHJlz8P07ibWP490Xe940SWd9ZF1gey1Qg/sqpGAE84OYHmXt7LzYT8k9sJXgNvNi4JAIaK7Rb0EbyzOmlRhltPCpW7woop4jSyzv62uqqnVvfUZ8noqrCjAEUDDtoSoSL4x4KITurkaM5W2rXvU4otxwATIYBqhJwkBfg+iuX98QOzt8paTRtIv74KnietTJKUmKX1uj3QJsiOozj2alPuyPUXBcjO0djUyI/7GRcwgiMEU8iJmLBXZR4fRggKVyeinmJ9nZJa3nCqoMtTmgekHYIpYdsDnZ8+parAHTchAvT5QItPAhMw6JAOGsI71tGedfs+fMpP3TPIWU2jrBOUIZE+gYutPn5oxZ5EwnJOzYlr2LK9zNdZvn4qpD1aHP6+qaQEDPhXCAyvl43iLzBdjIn58IYvHQAE3vj1/chXD0nXLIPcZgQmDRfE2xbOg==
+X-HE-Tag: 1798581157-970365
+X-HE-Meta: U2FsdGVkX1+36r7Fja1fzdqOoKl9tsEPzbE/2+yBdXI0SEr3nOZdN5fTFvFaoUYK4BtnQNdMd52vpBELsTC9W96GURHHfCFbpl/Aaw/6dJ1J/28XOI/M0U/rpoxe66uHSDfxH2k2iiwe94VWk+f8DDYyLvkwRAK87qySOARtI9PJvhR220q22++ROI7HWWRgRuhIpLtYINhdco/sWH9A7uwISRe8Jp5ieNH6JyetlomSEzH8LbhZ1yt5fpzLLtl6CCa/cUHcjen5zhZjfrgLrRvNTWLr9JFrTCsWIe7uG8oD0ytNvrZPjiuns7X5JTpCBVSJ+2lU/O9EhiXuEAaBLZuxLV2TQkMaS+OrBkGx8Xur6Ed5nuQwyW3/bOg5od1NM6zToJs8JrDIzgvxFoOYmu4Mp01c5+VrnKBgOYRA0eWZC8VxccHF/f8eut2iqMHSSnnpRX5a6FGJXanRDU4IqdHuOIrK5xkk3HFtXd9uEgy2TdKjFwxIn9OsCk1pdTOCLUgZokZpPtooAY8KqkNhYUyqywWkRMhJmvBXksaVGg9LC5/Nv3AiEHZ7gjwJEZiq3lf8TEDrwoI4R0R/p5KtZaQjeztWmuVo2zaor3DwZX5ZTyukJlvgrrl9wHU977gLl7IHoIAdP1FTtb+nMmSoGXOy68eUBDVLeV+jaYFn26gJtuiPXMs7RjYuo+RvUb6n+/CY41b+RYrD434ScPNoIUxm/g1pm/weYFENR5CZQ85y3IqojwSS5YIZq2ivmj2dC6yOuNE6sk2dEM5Cg82MBf5pzMT5MxEF5GiriLZlADOqWgWO0CipRaA5vD0z6U+ktvLlrJPng/5zgY+GFlMPLj1TDs+s4y/rnnH79k5s4k7BJep4ypLZhZq3HVooIiQKmtX1mG2Je9rUZ95IqjAkicnPTJn9owc93tffJtRfPMcVb2aFiFYsoNajogFMHOVLO0mDQFOJoe51edTf5Ip
+ /0Ed77EP
+ oD0ufR0C3BWL9RFA4UezGmCl16aArtgub9wto0YK8Nibaslg/BXkYzVeIaYikRwi39nT0snosJl+WSCzgTAynAoIeJyIljXfJG8cg9N5wkuGsH8avWiuN9N+D5M7j3I3SklU1nv84wxWUZCoY/67SGmOx/7zRK+RlMyz/EPgbH6LpFkAyTEEoSm7YfOUYniLnrb8PwOilu0TA26Vo1H3xS+dXA40cJudCHwdIK2ipIIFeV/3i6ZgkXXzZsp0hzTUsqQXW+32WEZqGdqV8Y6Ion1KDYxmXJUwzd5vplK+iZjam6XouuQCJoi4cAy37dU8Nc4KStXdQqsdWi7sZhRJcMsJxG21BYZUAV4EPVq9RY62SEvcZYBo+BQnN8xvlJLNHvpoHbktjdBELyJ9mpvAktCfWvz5kQzB/XXhLfd4p5XSYvawECTLjy5AFC0fhWGJoJY5bUqwuWF5ULc6ZpQzBZgxKbLX0sNnhZ+LPDzSWSFhvoQAbgQUzDOSe2ikQiFzz4DWPk6eYC7eexuA4ssWQvvy29/RJtYjxF/9yDWW7NBnFI74rb1eFMLqop61lokqWVcq8o1r6qGmz1tY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -138,165 +112,33 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-kmalloc_nolock() is meant to be callable from any context, including
-with a raw spinlock held. BPF uses it for local storage, so it runs from
-sched_ext callbacks and from tracepoints with a runqueue lock held, and
-charges the map's memory cgroup through __memcg_slab_post_alloc_hook().
+On Wed, Dec 30, 2026 at 12:59=E2=80=AFAM Xiang Liu <liuxiang.277@bytedance.=
+com> wrote:
 
-That charge can drop the last css reference of an offline memcg: when
-the per-CPU memcg stock has no free slot, refill_stock() evicts another
-memcg with drain_stock(), which does css_put(). A memcg that went
-offline while it still had live sockets (a container that exits) can be
-pinned only by that stock slot. css_release() then queues
-css->destroy_work, which takes the workqueue pool lock and wakes up a
-worker: try_to_wake_up() takes the runqueue lock of another CPU while
-this CPU holds its own.
+[...]
 
-This deadlocked a 24-CPU host running a sched_ext scheduler whose
-ops.running() creates task local storage, with Docker containers being
-started and stopped. CPU 16 holds its rq lock:
+>
+> For now, I'll focus on verifying the locked-folio case on MGLRU and
+> follow up with a separate patch to restore !folio_test_locked(folio)
+> first (while keeping in mind not to copy classic LRU's
+> !folio_test_referenced() check, since MGLRU uses PG_referenced as bit 0
+> of folio_lru_refs()).  I can look into the extra-reference cases
+> separately once I've studied them further.
 
-  raw_spin_rq_lock_nested+0x27/0xb0
-  try_to_wake_up+0x261/0x860
-  __queue_work+0x191/0x5c0
-  queue_work_on+0x91/0xb0
-  drain_stock+0xaa/0xb0
-  refill_stock+0xb3/0x1d0
-  obj_cgroup_uncharge_pages+0x47/0xe0
-  __memcg_slab_post_alloc_hook+0x405/0x540
-  __kmalloc_nolock_noprof+0x473/0x4c0
-  _kmalloc_nolock_noprof+0x4b/0x70
-  bpf_map_kmalloc_nolock+0x46/0x80
-  bpf_selem_alloc+0x6e/0x250
-  bpf_local_storage_update+0x3d0/0x6a0
-  bpf_task_storage_get+0xb8/0xd0
-  bpf_prog_a8bff38abf6f14c2_aegis_running+0x1e9/0x13a8
-  bpf__sched_ext_ops_running+0x4c/0xac
-  scx_start_task_running+0x10a/0x130
-  set_next_task_scx+0x189/0x230
-  __pick_next_task+0x1b1/0x230
-  __schedule+0x155/0x17c0
+Thanks very much for the detailed investigation! That makes a lot
+of sense to me.
 
-while CPU 15, holding its own rq lock, waits for CPU 16's in
-ops.dispatch() -> scx_bpf_dsq_move_to_local() -> switch_rq_lock(), and
-other CPUs pile up behind both.
+I agree that it would be good to address the locked-folio case
+first and look into the extra-reference cases separately.
 
-The same path can be hit without sched_ext: a tp_btf/sched_switch
-program that creates task storage, with offline memcgs pinned by
-sockets in the memcg stock of its CPU. In a 4-CPU lockdep VM, this gives
-on the first trigger:
+There might be another related case as well. I posted an RFC
+patch a while ago:
 
-  WARNING: possible circular locking dependency detected
-  memcg_nolock/114 is trying to acquire lock:
-   (&pool->lock){-.-.}-{2:2}, at: __queue_work+0x110/0x780
-  but task is already holding lock:
-   (&rq->__lock){-.-.}-{2:2}, at: raw_spin_rq_lock_nested+0x28/0xc0
-  [...]
-   __queue_work+0x110/0x780
-   queue_work_on+0x61/0xc0
-   drain_stock+0x179/0x180
-   refill_stock+0x1f0/0x360
-   __refill_obj_stock+0xcf/0x340
-   __memcg_slab_post_alloc_hook+0x4bc/0x720
-   __kmalloc_nolock_noprof+0x5bc/0x650
-   [...]
-   bpf_task_storage_get+0xaf/0xc0
-   bpf_prog_2d1adad092bd89be_mnl_switch+0x8f/0xb7
-   bpf_trace_run4+0x1ce/0x480
-   __schedule+0x952/0x1d10
+https://lore.kernel.org/linux-mm/20261003054216.9155-1-baohua@kernel.org/
 
-and the CPU then hangs in try_to_wake_up() (RCU stall).
+I ran out of time and didn't get a chance to follow up on it.
+Perhaps we could revive it together if you're interested.
 
-Any css_put() from such a context can hit this, not only the memcg
-stocks. Do what obj_cgroup_release() already does for objcgs: have
-css_release() add the css to a lockless list and queue an irq_work,
-which queues css->destroy_work on cgroup_release_wq as before.
-llist_add() and irq_work_queue() are safe in any context, including NMI.
-The release work runs one interrupt later; nothing else changes.
-
-The deadlock was found while developing a sched_ext scheduler, and the
-analysis, the reproducer and this patch were prepared with the help of
-Claude (Anthropic's AI coding assistant). I reviewed the change and the
-test results myself.
-
-Suggested-by: Roman Gushchin <roman.gushchin@linux.dev>
-Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
-Signed-off-by: Mohamed Bekheira <moha.bekh.pro@gmail.com>
----
-v2: a different fix, as suggested by Roman Gushchin: instead of keeping
-the memcg stocks from dropping css references under kmalloc_nolock(),
-make the last css_put() safe from any context by queueing the release
-work from irq_work, like obj_cgroup_release(). Nothing in mm/ changes.
-v1: https://lore.kernel.org/all/20261229154955.141199-1-moha.bekh.pro@gmail.com/
-
-Tested on a79543c10b20 with lockdep (PROVE_LOCKING, 4-CPU QEMU guest),
-the reproducer from v1 (a tp_btf/sched_switch program creating task
-storage while offline memcgs are pinned by sockets in the memcg stock):
-- unpatched: "possible circular locking dependency" on the first
-  trigger, then an RCU stall, 3 of 3 boots;
-- patched: 5 boots x 200 rounds, 83-125 offline memcgs released right
-  after the trigger per boot, no lockdep report, no WARN, no hang,
-  debug_locks=1;
-- tools/testing/selftests/cgroup: test_memcontrol 13 ok / 6 not ok, the
-  same as unpatched; test_kmem 6/6 ok.
-Not tested: PREEMPT_RT, the sched_ext host workload of the original
-report on this kernel.
-
- include/linux/cgroup-defs.h |  1 +
- kernel/cgroup/cgroup.c      | 20 ++++++++++++++++++--
- 2 files changed, 19 insertions(+), 2 deletions(-)
-
-diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
-index 01b7b6ae1a..a26aa89d88 100644
---- a/include/linux/cgroup-defs.h
-+++ b/include/linux/cgroup-defs.h
-@@ -239,6 +239,7 @@ struct cgroup_subsys_state {
- 	/* percpu_ref killing and RCU release */
- 	struct work_struct destroy_work;
- 	struct rcu_work destroy_rwork;
-+	struct llist_node release_node;
- 
- 	/*
- 	 * PI: the parent css.	Placed here for cache proximity to following
-diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index d10e455d35..c448714d77 100644
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -6052,13 +6052,29 @@ static void css_release_work_fn(struct work_struct *work)
- 	queue_rcu_work(cgroup_free_wq, &css->destroy_rwork);
- }
- 
-+static LLIST_HEAD(css_release_llist);
-+
-+static void css_release_irq_workfn(struct irq_work *work)
-+{
-+	struct llist_node *head = llist_del_all(&css_release_llist);
-+	struct cgroup_subsys_state *css, *tmp;
-+
-+	llist_for_each_entry_safe(css, tmp, head, release_node) {
-+		INIT_WORK(&css->destroy_work, css_release_work_fn);
-+		queue_work(cgroup_release_wq, &css->destroy_work);
-+	}
-+}
-+
-+static DEFINE_IRQ_WORK(css_release_irq_work, css_release_irq_workfn);
-+
- static void css_release(struct percpu_ref *ref)
- {
- 	struct cgroup_subsys_state *css =
- 		container_of(ref, struct cgroup_subsys_state, refcnt);
- 
--	INIT_WORK(&css->destroy_work, css_release_work_fn);
--	queue_work(cgroup_release_wq, &css->destroy_work);
-+	/* The last put may come from a context that cannot wake up a worker */
-+	if (llist_add(&css->release_node, &css_release_llist))
-+		irq_work_queue(&css_release_irq_work);
- }
- 
- /*
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.56.1
-
+Thanks,
+Barry
 
