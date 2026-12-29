@@ -1,111 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1E83E606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 16:45:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 946C4606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 16:59:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ini1vH0B
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=IukCu/Mk
 Received: by kanga.kvack.org (Postfix)
-	id 113886B05B4; Tue, 29 Dec 2026 11:45:50 -0500 (EST)
+	id 8ABA86B05B6; Tue, 29 Dec 2026 11:59:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0EAF56B05B5; Tue, 29 Dec 2026 11:45:50 -0500 (EST)
+	id 85B896B05B7; Tue, 29 Dec 2026 11:59:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 000506B05B6; Tue, 29 Dec 2026 11:45:49 -0500 (EST)
+	id 771B96B05B8; Tue, 29 Dec 2026 11:59:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id BD1AC6B05B4
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 11:45:49 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id C37FF140915
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 16:45:48 +0000 (UTC)
-X-FDA: 85597597176.13.A1A3430
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf01.hostedemail.com (Postfix) with ESMTP id BCF8040002
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 16:45:46 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ini1vH0B;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 0E88C6B05B6
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 11:59:11 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id EC634A8757
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 16:59:08 +0000 (UTC)
+X-FDA: 85597630776.23.7AA6599
+Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 342CA160007
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 16:59:06 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=2212171451 header.b="IukCu/Mk";
+	spf=pass (imf08.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.112 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798562747;
-	b=IYo41vbYgnuVt/22vC6D8cImHqG2LdqLgBDMkwiSht9PjB3ocx/1NLhLrTSSYkmTH6rNAW
-	m1e34h3K4QCOhmgwxLmoVCtVpY3UIf7fA3dW259xpktCFHt8xfGk2869gCHCjy+xzSrCR9
-	FXWuGiI/hImY2A7KSfjgO2p36lIWcUk=
+	t=1798563547;
+	b=ttPoo32PU5wZNuR7FQz1qLLy7+U9RmDsJLO2RLsOi9AxC8n84T+vRdz4/ZXkYsNvQYluAY
+	pWDsarmmyMMt5TKKLoLWMIARHiPPmN11aB3v1jMGcrsc82o12H++DUB4tkpZrRbMqZ69oU
+	lwtrE+fUM7tI8lu8snlwBajgvU3vfFI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798562747;
+	s=arc-20220608; t=1798563547;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=LVg4eJa8757YCCGcegCzHAge0LY2joPZZclzu3JBryo=;
-	b=8Vg6fTVhFYrcaTIvNQcI2o7M8RWODe+lNF6HObTBqGzpRM42mk7QKjt/sBPH8XsnbKV4B5
-	k49gjY0Mo5aLMAdMg6UVbkaosNgD9CSlnwCoK9Thj8OLeCmb1KwEzyuhBhY1TxyKaOszuy
-	LLNtttol21WpA7MkxIQkADb6hwNfWqU=
+	bh=kGBJxrnLxfok1XRJ/c3SIH2VygH6aLsXcobIBFzp0SM=;
+	b=AncbG++1Tb3hi/SBF82hxjNCCLmck5f6meye37ocRHgcislyHOCKa/upL4hee7VCp17pbp
+	PaJ/I1Wsa9LyifPFdQ3xRn2UwqxUcXcr9wdO78xXXJBJ7lhcGs5G0/8HrZfQgBtXEldVto
+	KTf4nvKqa8hAfmzRd0xEbhTCto2av3k=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ini1vH0B;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E27DC4455D
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 16:45:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D6171F008B0
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 16:45:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798562745;
-	bh=LVg4eJa8757YCCGcegCzHAge0LY2joPZZclzu3JBryo=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Ini1vH0B7ThZperK3rYWmM6QpxoSFLEMv3YImj6sU3ELi/Y9Jxfc28V+7LF/T6+VY
-	 S7IaFAhn8/zLjgksUYPHdNRd4B0iJ6devv4VHAoJe+vNmbfmrQ6swOwVnIcs6OKHGc
-	 wUK42yaxV/JK8SQSVL3nRdIVBaKHjc70OjSHNq0oHAqe3wHwgAz3pB9sTbgbQRtpJe
-	 /S6E6iFelbEe7vPSKW+TnOCMBHNUKM9eFKr1cxHYDrzc0ApkgHcA27Obp01u1yhAAA
-	 JMfNKBPEyTewjdPZVZDrBbcD+WkpphgZukwtJuiwcxIkRwoSdbtXG5F9YDXoG2/3qM
-	 qYSzY6IM3+gKg==
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5552e47aa3so850790866b.3
-        for <linux-mm@kvack.org>; Tue, 29 Dec 2026 08:45:45 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFlm/J1rzrwvBROYdMB5Rd8baMYI6TIrYqgxX3sS8gGjzu+IMsr+wlc1RjAXTtXAo58qH/fLj2dRQ==@kvack.org
-X-Gm-Message-State: AB4q+uECsk1NHDvFpYH2gR1taO0ls5zBwrka/qHT0UGzV9GjtbyDfNVR
-	L3fhCxsL4wIHYKBEh/CFN8AH/bJcRb6RopfbtcfNXfSM4KHYQTy5qWz2WR1+J2NOe1aP+5Csk7c
-	Y3plXAjWNtzb/OX3hxu/PA/2Py0PlFNg=
-X-Received: by 2002:a17:907:60ce:b0:c56:4e60:6165 with SMTP id
- a640c23a62f3a-c59ea5fd53bmr1161534366b.1.1798562744351; Tue, 29 Dec 2026
- 08:45:44 -0800 (PST)
+	imf08.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=2212171451 header.b="IukCu/Mk";
+	spf=pass (imf08.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.112 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1798563541; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=kGBJxrnLxfok1XRJ/c3SIH2VygH6aLsXcobIBFzp0SM=;
+ b=IukCu/MknSd782TqyJjPsewKWUF2FfVVtTWh1sNEITJfkZsHb2kKXJB/a5b7OTW6iZ+omU
+ CbU8vgc1armurjmPBrLLpqNxHomfC7U5J+Hf8Tj4/0zoiHg3aIPSVIqN1mqn0Dor3vR3Ml
+ pmdUA64u67YxXYxmU1UW/CRhnE6j5Z5SA5ZxVGbX1VOBInlDrIX5x2HTOTYaQhMpVnmdSm
+ 2Dhc64A2uKDqpfNDcWEDXrdZdu+Os2XmBo7G6at+yi5gsMRVe9Ev5CgW8nWypDmVe9SulT
+ /M5NGlytlYc3MgaXPZejjCf0uBtiYLq35RLnFqI0pdTHMd2sRDdy0GO3mYewbw==
+Date: Wed, 30 Dec 2026 00:57:35 +0800
+References: <20261227101357.990838-1-liuxiang.277@bytedance.com> <CAGsJ_4yyy+8fhnujfsHJffwSJKqTKL66Gxe1KfwgSDxzpS28OA@mail.gmail.com>
+In-Reply-To: <CAGsJ_4yyy+8fhnujfsHJffwSJKqTKL66Gxe1KfwgSDxzpS28OA@mail.gmail.com>
+Content-Transfer-Encoding: 7bit
+Cc: "Xiang Liu" <liuxiang.277@bytedance.com>, 
+	"Andrew Morton" <akpm@linux-foundation.org>, 
+	"Ridong Chen" <ridong.chen@linux.dev>, 
+	"Johannes Weiner" <hannes@cmpxchg.org>, 
+	"Michal Hocko" <mhocko@kernel.org>, 
+	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
+	"Qi Zheng" <qi.zheng@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, 
+	"David Hildenbrand" <david@kernel.org>, 
+	"Lorenzo Stoakes" <ljs@kernel.org>, "Kairui Song" <kasong@tencent.com>, 
+	"Axel Rasmussen" <axelrasmussen@google.com>, 
+	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
+	"Baoquan He" <baoquan.he@linux.dev>, <linux-mm@kvack.org>, 
+	<linux-kernel@vger.kernel.org>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261223-zswap-max-recheck-v1-0-4303ee403756@samsung.com>
- <20261223-zswap-max-recheck-v1-1-4303ee403756@samsung.com>
- <CAO9r8zNX9XKBkMfLoL3o-wnCt_F1hdcEutauzyLXsNg88JV-kA@mail.gmail.com> <20261229033633.1515190-1-pdaejun@gmail.com>
-In-Reply-To: <20261229033633.1515190-1-pdaejun@gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Tue, 29 Dec 2026 08:45:30 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zOu+uOfPXjuERjL-TAQ=LUUYHLwi9=Zhc0C065NpgpfwA@mail.gmail.com>
-X-Gm-Features: Aa3M54r788XhRIDcr88ZOXADmvwizIbcVmWQt6T0I-Gcy_zcf4lCSzjO4D0sU90
-Message-ID: <CAO9r8zOu+uOfPXjuERjL-TAQ=LUUYHLwi9=Zhc0C065NpgpfwA@mail.gmail.com>
-Subject: Re: [PATCH 1/2] mm: zswap: check memory.zswap.max again after writeback
-To: Daejun Park <pdaejun@gmail.com>
-Cc: daejun7.park@samsung.com, Johannes Weiner <hannes@cmpxchg.org>, 
-	Nhat Pham <nphamcs@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, Tejun Heo <tj@kernel.org>, 
-	=?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
-	Shuah Khan <shuah@kernel.org>, linux-mm@kvack.org, cgroups@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Joanne Koong <joannelkoong@gmail.com>, 
-	=?UTF-8?Q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>, 
-	Hao Jia <jiahao.kernel@gmail.com>, 
-	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam02
+Mime-Version: 1.0
+Subject: Re: [PATCH] mm: vmscan: do not rotate locked folios to the LRU tail
+Message-Id: <20261229165735.1336595-1-liuxiang.277@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
+To: "Barry Song" <baohua@kernel.org>
+From: "Xiang Liu" <liuxiang.277@bytedance.com>
+X-Lms-Return-Path: <lba+26b33e6d3+6712e2+kvack.org+liuxiang.277@bytedance.com>
+X-Mailer: git-send-email 2.20.1
+X-Stat-Signature: qac1kr64fincjqp6m93cuzs4xwbnk98a
 X-Rspam-User:
-X-Spam-Status: No, score=-7.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: 9kqiuwp3cbo8wkmy511xoi15wrut139a
-X-Rspamd-Queue-Id: BCF8040002
-X-HE-Tag: 1798562746-739152
-X-HE-Meta: U2FsdGVkX18CpMmqu4qOhKBFVO/Uvib3rG2IMAZr7QOW7f9lpISTlCNt5sbI32LpgYT3hyPmLyl6Rk3YYhp0/nct1/cCJt5DNo+H84KrgDRbDBNRFM6gVWvNj2iK/ma5KhXnw8dGfvybaPuZO+2hxHu/TsgoGF5DaN47cgu6YRQ6G4uT8D2AlK3A1RCUHkQGHsl+cEoa282cvmNN8ARwjcMpKP5oAlEYOXsZa65zTsEiYxm1ZheNovKEUKKKrJ7/BEV2jysuen9CNkBBaw4MVu1jAU6VPcgzbjXOx5Dv7VIYpSi7pVnbdKP+xK6fUzQqp47TLXT+j+6lEmhDlbXth3mDYOURfmMz5Z5YwCsBbNBdRaIkXQBnxOsvvDvmDVbo33vHAvKB6beGAz7UV1J/A5TtCGCkp7gxFmdakYkb9YjHO7fzJGmKzmjaU+GUp6iBfXxMmOd5DsQZTUGDkhcuLRP9wMNFbCm+jIC0GqV9ZysGr0XbP5Lv8ZkQVHuk1hgzFhuIYGft+Sgyp3CGGlJPvRWzs4W15kb4vNe8rxt6japXfXPCwj1c4T1QKD+c247j9ApwbVaHnPYKCggUjW9AEpgjPn2UTC9eOnPby4mRxLY7XPlmw7xAvRMdnhHRpOoW4jZOQcB2HpzDknUGVNYYFhtb86C34v8bInpJyY5YTd2m1lbFDQyLY9HTI1ZAJQjrcJGYMTAspmA7UB1Vd6VgW/3+6WuQwd6l0/7Ed6GNHYVzfNcWhi4mlfNULdsK34CnV9zZTeTNtP6CBteS+0hgJn2Ufh6poMCnyFD2mb5cqAFz1X5tCXwOpC8tT3WJww5xMur1u0oJhAXSFIbu7JBxPPxZ4PuU3VrhpTGYRdO5b4Kyn834t3vqk6FAvnS8+0dJ934B1aAj8EJtCMLXm4gmWzz7yp8DkPOC2LK3CZZYVgKNS+D5pyc73lHdPXK0yoZFXCl1W+Hd9D1PPaX5mop
- vmbzd98o
- sw5vxBoxYFn3HnxIiJOaDsYXX40nwGcj5KTlgYPsaOa+oJu+h2vSXUJR4tDZCcQq4oOtI0J3U0Or3GNKbwnOCkKEOF5brhCu2Hmt+x0rJsqyq8V00gsZ5uEdRdM6SaoN9cJvnAr/GYgo3WXdX0KYTdgeVHqv91ndBpLVyy312F1cGl1QMixHuQG4SNMjIJj5wK8ruZvNoZW2gfmnqVDs9WNCF3s2zy64TovTgCM9OO6p9PQo6wn+KW2jH8GBrDYR2MWFl/kAlq+8hXkWKIWZZ/oaUicQUux8BwG8aORGfBQzGAxRTuAuCGh9YE7mcn4WmOKp9n526EGA2qoVFfGwYu9pRxCcC39TFyf1V9niZA5cON2Zb1LbMsQBeNWYkXxRq4LqzHBLI2/pXHxcTRzGKOgKfDTKSqdAXrlw7+oCfXjt1tnNUTouGvzuFPuuIfVHW4f9RZ3bM/N73UQrI/QzVx+AhuKXlXP/s80X639NQvPJ6cAUqtKWbOqe2IcRT3dcbfrd3OYf5CrxuONrBATzpgB9tyQkhwJ/C1EaW4dGLefDLahf3cSlT+WkTgIdPiI+SIWQLjNfSLttAIiN3RjbSOm7GlZZXOgzWADIji7sIngWPE6k=
+X-Rspamd-Queue-Id: 342CA160007
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798563546-272065
+X-HE-Meta: U2FsdGVkX1+9fDibmkgHVwSjUSzSVurCeXmo/ie8HLH/KAPVWO2xKX5/7gppWMok7dfBozxl6+zIQouiyuNX5VNAJ7/1aXGNq+HcBR1samF+/J0YAwBNAMmQ4KUul+2z4hXe84Snt2P6o4RP6vyEntVx6BtnVj38rZKPkF5NvhzXasVt6PPOzOTTGpEYVC97Yvc1Gq5N2nYrxmTfOnV9hG3nzZ4K2uRJIZJd7nSide3LK1etBvH9hWnwLQs2NpkEFFarHsmCgxxUGrut/i7voJc7ONrcNA3obKOjJmCnST8TDIB7/NwKCuc3gFKrXwQp3Wrc+lV/0tE0516i3U7Dn6DXxSCwDGTzagu9naK72yi202qLUK+bzpokMQaI0f1WFmHaVctXBvnlx66Ym2/LVtHH3hEXRXARptDAoB7OnEcfvtTdqQtUPGzaFNcjnUxVMoHmguZ/TEFQn3NVaZ6aqLjCk4fxxrqHy2aG8owtRqPUq+ooEKrRNL/Aujot/iBJDOZOeSGqJQQjAW9OVaa03GTD+j/CqEN8ZcpXidh3W9ldSby6kb3Pd3m4pV78fESC8bJRZCAfXDVV1cnYoPmsRWwrF76Ol7LW9Oyi3T6XAA/RXDN00pm9pUfEf1y+xMCK84iUiqhICygm+3vX5+wm4vjyyQgRBQY53rVKnSurzP7bWiYaF7dw0I6SObIVncLzbUKpGOek/sAhlF6/1wqDvuicx2Z8d/LTrxuwpWDPjISRGGUDx4tA7fR/JAzbQbZ3yPcstbR+IbtACeezPqR0gPH5BebEhkYoMZxMBeAEB99kB0PHlUG4YfV6gs6JPGaUF0av3p8DaZqZ0NDuNrDJrXh0ZiijhXHuoN/ieSekKaOkHPW6WBWcBuffuhbn30GemDPTG51gmGF5q4YmReWzBzl8J+bknWAq0Sb3utwC0frERZvrpaepgyROPLHmXRb9qE8yeW8dwr7BmS0QQxX
+ eqL2JH90
+ ugJyGh6eEWOm9zx08hY/7zFo3Mv07oy14DHTILG3EqcrV13LToZHug/jJNtNp55oUcznPvEXtRXr+3KH78bpwwNAaYuDh85G8SiKWMpC9SupDwT8QTDxDegs05mHIU75d8dX40SQzbYwmMOTn5M2pQRr/bm+UBsXqjAwmYBtWOZMbwmPxKhYjrgPPZl/i26kmdipLRYb9NT83c1mSAaUxW+v3v+KEQmvuV2Rw81U4Q0XOo0cGmTGINa7rCdbN/4xQw+8Er3+o2h5lY6gs/MXQRW3YQ/J5HgmsfHeSqjQQ7ET3QwbLds/VtxX7fcMY6wowlvagptj36hfLhsoiRZD1Wfi2DxwiSAyqrFm0k7JwdhQmzEoDvd7/Myz65dQvK+Uz1PqPz+VMTxu8zwcnnViDPxNBcG6jkU5Y/4Eh
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -114,72 +103,102 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 28, 2026 at 7:36=E2=80=AFPM Daejun Park <pdaejun@gmail.com> wro=
-te:
->
-> On Wed, Dec 23, 2026 at 09:34:11AM -0800, Yosry Ahmed wrote:
-> > What if shrink_memcg() just returned the number of freed entries? We
-> > can compare that to the number of pages in the folio to that, and only
-> > proceed if shrink_memcg() >=3D nr_pages. This should be much cheaper
-> > than checking the limit again. WDYT?
->
-> Thanks, that is simpler. v2 will do that. It avoids the second flush,
-> and single pages behave as they do today.
->
-> I had measured the same rule on this base before v1. With a limit of 16M
-> and pages that all compress about the same, the peaks match v1: 17.1M
-> for 2M folios and 16.1M for 128K folios.
->
-> > It is possible that the written back pages were more compressible than
-> > the incoming folio, but that was also the case with order-0 folios
-> > before. We can revisit if large folios exacerbate that problem. We can
-> > also try to shrink more than what shrink_memcg() does by default, but
-> > that would add synchronous work to this path which I am also skeptical
-> > about. So let's just do the simple thing for now.
->
-> Large folios do make that worse, mainly at 128K. With one node, one call
-> writes back at most 32 entries, which is what a 128K folio adds. So
-> storing one never lowers the number of entries, and usage grows when the
-> new pages compress worse.
->
-> I swapped out 2G with a limit of 16M. The first 1G has 128 random bytes
-> per page, the second 1G is all random. Peak usage, where "entry count"
-> is your suggestion:
->
->                  base   entry count      v1
->   128K folios    379M          379M   16.1M
->   64K folios     190M          189M   16.1M
->   4K pages      16.0M         16.0M   16.0M
->
-> The 64K case comes back to the limit. The 128K case is still at 379M at
-> the end. Usage also stays high after the limit is lowered from 256M to
-> 64M, even when all pages compress about the same. After another 1G of
-> reclaim with 128K folios it is still 256M, as on base, while v1 brings
-> it down to 64M.
->
-> These are single runs of synthetic tests. I will do the simple thing in
-> v2 as you suggest and mention both cases there.
+On Mon, 28 Dec 2026 03:23:44 +0800 Barry Song <baohua@kernel.org> wrote:
 
-Yeah I hope/assume we can get away with the simple thing because
-realistic workloads shouldn't run into these scenarios, at least not
-consistently.
+> Reviewed-by: Barry Song <baohua@kernel.org>
+>
+> Does MGLRU have a similar issue, although less severe since it only
+> retries once? Could you investigate this further?
+>
+> evict_folios():
+>
+>                 /* retry folios that may have missed
+> folio_rotate_reclaimable() */
+>                 if (!skip_retry && !folio_test_active(folio) &&
+> !folio_mapped(folio) &&
+>                     !folio_test_dirty(folio) && !folio_test_writeback(folio)) {
+>                         list_move(&folio->lru, &clean);
+>                         continue;
+>                 }
+>
+> If MGLRU has the similar issue, namely an unnecessary retry for folios
+> undergoing readahead, could you send a separate patch to fix MGLRU?
 
-One thing we can do, that should still be simple(ish), is to have the
-synchronous shrinking reclaim the full uncompressed size, or until the
-memcg usage reaches the acceptance threshold (similar to the global
-limit handling). We'd need to keep track of the total compressed size
-of written back pages and keep it going until we reclaim enough. This
-will reclaim more than needed, but that's probably fine as we'll
-likely hit the limit again. I am hesitant to introduce the complexity
-and extra work though unless it's needed in practice.
+Hi Barry,
 
-This still won't close the race completely. Even with reclaiming the
-full uncompressed size, it is possible for multiple threads to then
-concurrently observe obj_cgroup_may_zswap() =3D=3D true and store beyond
-the limit. The same race is possible with your flushing change. So we
-can tighten the race window/conditions, but we can't fully close it
-unless we introduce heavy locking/synchronization which will probably
-make things even worse.
+Thanks for the Reviewed-by!
 
-So let's keep it simple (and hope for the best).
+Yes, MGLRU's evict_folios() does have a similar issue.
+
+Looking at the git history, commit 359a5e1416ca ("mm: multi-gen LRU:
+retry folios written back while isolated") introduced this retry path
+with the intention:
+
+  "After evict_folios() has finished an entire batch and before it puts
+   back folios it cannot free immediately, it retries those that may
+   have missed the rotation."
+
+That commit explicitly excluded folio_test_locked(folio) from the retry
+condition (and sort_folio() also skipped locked folios at the time).
+Later, commit 4d5d14a01e2c ("mm/mglru: rework workingset protection")
+inverted the retry check in evict_folios() and simplified sort_folio();
+its changelog only discusses reworking PG_workingset and
+PG_referenced/LRU_REFS_FLAGS and does not mention locked folios, so
+dropping folio_test_locked(folio) looks unintended.
+
+Today, cold file readahead folios and cold swap-in readahead folios land
+directly in the oldest generation (min_seq) via lru_gen_folio_seq(), so
+scan_folios() can isolate them while read I/O is still in flight.  In
+pass 1 of shrink_folio_list(), folio_trylock() fails and leaves them on
+the put-back list with !active, !mapped, !dirty, and !writeback.
+Without !folio_test_locked(folio), evict_folios() moves them to the
+clean list and runs a retry pass:
+
+  1. If the read I/O is still in flight (the common case, since the
+     window before goto retry is typically short, mainly
+     move_folios_to_lru() on the remaining rejected folios), pass 2
+     fails folio_trylock() again and wastes an extra
+     shrink_folio_list() and move_folios_to_lru() round-trip (including
+     another lruvec->lru_lock acquisition) while still putting the
+     folio back to the LRU anyway -- even on a file batch that had no
+     rotation-missed writeback folios.
+
+  2. Even if the read I/O happens to complete between the two passes,
+     when no reader or faulter has grabbed a reference yet (since
+     readahead_folio() and swap readahead drop their temporary
+     reference on submission), pass 2 may lock and immediately evict
+     the freshly read-in folio before it is consumed, whereas skipping
+     retry would simply put it back (e.g., into scanned_seq + 1 when
+     scanned_seq < max_seq) instead of retrying it immediately.
+
+Separately, while checking debug runs on unmodified MGLRU under NVMe
+workloads, I also noticed another group of folios entering the clean
+list and failing pass 2 -- unlocked, clean, unmapped folios holding an
+extra reference (for example, concurrent filemap_read() copying out of
+the page cache without PG_locked, or do_swap_page() after
+swap_cache_get_folio() before mapping the PTE), which fail
+__remove_mapping() (goto keep_locked) in pass 1 and again in pass 2:
+
+  - Mixed async swap + concurrent ext4 file reads: 15,886 file pages
+    were moved to the clean list, including 10,852 still-locked cold
+    pages put back after retry and 5,037 pages with an extra reference
+    (all 5,037 failed pass 2 as well).
+  - Anonymous swap workload (no file reads): 4,213 swapcache pages with
+    an extra reference were moved to the clean list and failed pass 2.
+
+That said, I have not yet investigated all the extra-reference paths
+thoroughly enough to evaluate the tradeoffs or potential regressions
+(such as the cost of checking folio_expected_ref_count() or any corner
+cases), so I cannot draw a firm conclusion on whether the
+extra-reference part is worth changing yet.
+
+For now, I'll focus on verifying the locked-folio case on MGLRU and
+follow up with a separate patch to restore !folio_test_locked(folio)
+first (while keeping in mind not to copy classic LRU's
+!folio_test_referenced() check, since MGLRU uses PG_referenced as bit 0
+of folio_lru_refs()).  I can look into the extra-reference cases
+separately once I've studied them further.
+
+Thanks,
+Xiang
 
