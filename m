@@ -1,99 +1,150 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ACB49606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 19:06:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 593F8606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 19:25:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdhhpW1k
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=vGFdMIRP
 Received: by kanga.kvack.org (Postfix)
-	id 7A58A6B00EF; Tue, 29 Dec 2026 14:06:13 -0500 (EST)
+	id 4309E6B00EF; Tue, 29 Dec 2026 14:25:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 756EC6B05B0; Tue, 29 Dec 2026 14:06:13 -0500 (EST)
+	id 38AC46B05B0; Tue, 29 Dec 2026 14:25:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 66CF76B05B1; Tue, 29 Dec 2026 14:06:13 -0500 (EST)
+	id 2053E6B05B1; Tue, 29 Dec 2026 14:25:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 414CD6B00EF
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 14:06:13 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id A83511A0A29
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 19:06:12 +0000 (UTC)
-X-FDA: 85597950984.22.AF7F34E
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 0FA9CC0018
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 19:06:10 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hdhhpW1k;
-	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 9ED066B00EF
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 14:25:51 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id F1E6FC0A7B
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 19:25:50 +0000 (UTC)
+X-FDA: 85598000460.06.CF093B7
+Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 0798640002
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 19:25:48 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=vGFdMIRP;
+	spf=pass (imf01.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.170 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798571171;
-	b=VonOGBthr9sl0eMQ7W1uqxxCJ0REOh2TTV0xG0yASSjFnMhDYUnh/9FK+4O3ccTERnKHA4
-	vHtomtSszpxmPgzuIqS7Y0ctFo7R+k3H97eDwC5Qsj+D2kP1N/GcuvCX18HUhUo+lAnT45
-	BLMudzJtUMwl02m1FMA/rtenOhn9UAY=
+	t=1798572349;
+	b=0sFClS1X1DsDrdHVjUmy5SDwdLC06VCj8iDpvTH67XtugjyLZPZsVNvYghcCFW1XM9C7Qo
+	XqsW5diAgrvNVuk/J7LRryozTd/L7hDCazji4lF8KlC+KfLVJGJAnAmD+ReKwW7y5YGng+
+	zneuMrJ3n/RdIw5AAH99HqtYQBCp3KI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798571171;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798572349;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=utGukAEFtDCenmj4GrI061jsRJ8r6Gr20mTgR8BNRgw=;
-	b=XmDFapEVCIz/wkOB5PJ6azriAsJqkr7UDX5opYZT8NQvBoq0AnantmGT/FbUIXA4QkhJR8
-	nR75+Y2gMKPqqW+zk1QDTlJm0s0alMKc3qd1TXOS0TQGIy2kkuYuipaQOlxMpZg13znTrS
-	smGQd3m5YxGQkaKKdVmg2PMCheRASfw=
+	bh=375Oe6zl+u9U3F01ufngmteR8Ledpg3qEtY2RX1nfT0=;
+	b=pSvDkzd71DQFAslVp2oYvMxYoXeZuFvg64FUfzwzcrCJ8kct1Hd4fRAJFyhPaFA6rE70a6
+	426A3+l3SStmPWozB+5S/VRP8I2ni7B1kzpj9oECqAo/AzfVKeJFwS1WT5zrMoDsPx7+YE
+	2cnA+waoNd2skQFxlwmvG0Ng/GftmMQ=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hdhhpW1k;
-	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9427261132;
-	Tue, 29 Dec 2026 19:06:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B94A1F000DA;
-	Tue, 29 Dec 2026 19:06:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798571170;
-	bh=utGukAEFtDCenmj4GrI061jsRJ8r6Gr20mTgR8BNRgw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hdhhpW1kiuloFz7PZaXftgia2FOisY6Htn1ypfhX2HQ3ueu6zP3r1VCvtVd7xO+R4
-	 S1zoP4ht7ieqd+ajOE+um34s21tep2PhiO3w8Ml2YqhXXfci6JLL4co0FsS++FPNZX
-	 8pqqYCahWb85qq1iIHvid+eXHLDTvmbp1dSzRToMprOHEl+4mp+VjDpRgEaZmON/1O
-	 6z2J5yGgvBhoEjdOSLpC/YRCZsTYc1/j7zBnr0712XX6TOK64vZ6TPLLUpzVmM6dx/
-	 MlNapO1OkSZ9tnMArPWGhwdnf+BRRUg9sOfah7+ln8BiW7QAGLID9AhPMVz72a0awW
-	 0e3ytLgM8Vf2w==
-Message-ID: <sashiko-outbox-291967@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 5/8] kho: expose handover status in sysfs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Down" <chris@chrisdown.name>, "Pasha Tatashin" <tatashin@kernel.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Pratyush Yadav" <pratyush@kernel.org>
-Cc: "Alexander Graf" <graf@amazon.com>, "Baoquan He" <baoquan.he@linux.dev>, "Rob
- Herring" <robh@kernel.org>, "Saravana Kannan" <saravanak@kernel.org>, "Thomas
- Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, "Borislav
- Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, "H.
- Peter Anvin" <hpa@zytor.com>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, x86@kernel.org, liveupdate@lists.linux.dev, linux-mm@kvack.org, devicetree@vger.kernel.org, kernel-team@meta.com, "Breno
- Leitao" <leitao@debian.org>, conor+dt@kernel.org
-In-Reply-To: <b8f31add18c9bab438f4f74f848b2fdcfb007fda.1798561164.git.chris@chrisdown.name>
-References: <cover.1798561164.git.chris@chrisdown.name>
- <b8f31add18c9bab438f4f74f848b2fdcfb007fda.1798561164.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf01.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=vGFdMIRP;
+	spf=pass (imf01.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.170 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+	dmarc=none
+Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-56070770cafso51832041cf.2
+        for <linux-mm@kvack.org>; Tue, 29 Dec 2026 11:25:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1798572348; x=1799177148; darn=kvack.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=375Oe6zl+u9U3F01ufngmteR8Ledpg3qEtY2RX1nfT0=;
+        b=vGFdMIRPM4NRtoxrMaTUr4IjPSxXGNqiEr/frLvycjP7jLSUglm2+rOVHTz30Ovu+W
+         zbVyCydpKEpagm6wSS8Jh6lEwzEUsgbrcdyu9D/87p6vGwtmr/ctwzLdNXE5ZKjmq0uU
+         OFIMqKPaovi0N2rPwKcwmdADZb3pZgWe0I07uyZsPDX/UxnNlUQ0serwzJDWH6nmnUdh
+         QCJaj1XbFsJtL9RgwheM/doqSjCNaTiCWJLCAB6v3aTlECulIQTN3GUcY3HUy+TUUeZE
+         GtlO6LiXKNRx6l1C9as+4nCtBYCERb6A7KnFCFmuy3WgOaY36DHZWgk9x4BzlBOYJwb/
+         Zjpw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798572348; x=1799177148;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=375Oe6zl+u9U3F01ufngmteR8Ledpg3qEtY2RX1nfT0=;
+        b=fRS9QhBEY8WQCdS4XQRtj+ZxJGJcNn2F8rS1535slJuLruCFmeuaz45toH6b08At5+
+         jXo2KiOF45z1hU/rrO3ZJeLzpUdaoczdlqtdOtCPuFEJ010AstcHegosr5ujgojCsrQA
+         Upx5Nw/7Gi3S+vUZUiDglYBAQhFaLw+FXKfDtFi6GXGMOX1+SYAvC21soYI/ALMHFnXq
+         xmMmvpcqLzMwLpb/AdxViK6MmYP6Gnhm4v2sejTHHyGGKMZVN/Mnt95BbnQOIVW65jaH
+         4synYyFykwMlDTN3RVrOVi5JCbETt4idKU5Fu/7q5r5nQpAwHNEgxaL3Rk8o+Ok/WsAf
+         D1qg==
+X-Forwarded-Encrypted: i=1; AL+hErHrNCr0V8wrUjIprx6cA0pDsrNef5yTM/vr4RtTTc6XdNxbK7LVuItQRA0QnH4CV7bvaCJITBsuDw==@kvack.org
+X-Gm-Message-State: AB4q+uF4VvVtQnjiH71wrSk8qQaQ9m16wz0pun4ZmWR22rQqUfUok03f
+	WPRXbN//EngV2myK2GOjVf7sEjX0ToGoe3EZI0LHstD04BJFrEC5wnVjqZpEAvL4L3k=
+X-Gm-Gg: AZFdTZew3DGuGYiZoOKTqgViScUTNkw+PmhcQ4GKaQli7YCuSilGRbvKWULTPLckc7G
+	7/Sv597ZaKiUIY3Pw6WjqpnGbQW20BsTMS9iTqNMl1bpQmb6dHvJxak/WPAVSUQbT8RKr5JhbTr
+	9bYVwlz5wxqEioSkULk0YAYn3+yk1Szpm7NrfuwY30vsSX46VrEhq8CK6VebKiKFLzQ8zD3ShLf
+	tPxKJ+hZ3VCazpMHE4X5zb+qcHtHQYFylzdhCKHLEhfpJnMlVYElv+cSSNbhoqmJrr1J1nSJRCm
+	b5DDtt3itnd76Gm7kHRfaPz1UXbP0sByjhMzQTRyp3uI1gocldOPW4peltis7Kt48X7Hyl8W6+k
+	nXc2v8nqm+r0+Y86gej9sOjwTriEtWeZ8Z/z9s6608x9exqobbHtDcWdELwEeBuuyH4RI0WvM5+
+	1vfeB9SynpBd3FKAhztNg+dFQn7KPjH4GoZNFVW2wVW/9U/SZyrImdd1c+7Llc73N6NQpl+oNaR
+	t+hxMb98NMH+3QT3MjYF2GQMkulptmZmBt3vEFVZ+HFi7S4EXkd3BrehoPICbjXvU+ICyL2vrsU
+	AVgqNf7d2ICscs4xc2dVq545+Brz8igpJYfrBZ9RKDO8vkIzWaXfRhlD7gpRLi6iAaFa32r68AP
+	Zh0zWcUTK+j8jkPnASIQWZmFODAs=
+X-Received: by 2002:a05:622a:8d0e:b0:536:6383:577f with SMTP id d75a77b69052e-5608f4a0716mr318166381cf.64.1798572347995;
+        Tue, 29 Dec 2026 11:25:47 -0800 (PST)
+Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef2f49fsm264774526d6.25.2026.12.29.11.25.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 11:25:47 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 19:06:09 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 0FA9CC0018
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v7 3/9] sched/numa: scan read-only file mappings in
+ tiering mode
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: sashiko-reviews@lists.linux.dev
+Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
+ K Prateek Nayak <kprateek.nayak@amd.com>, Zi Yan <ziy@nvidia.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Kiryl Shutsemau <kas@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Johannes Weiner <hannes@cmpxchg.org>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, Yujie Liu <yujie.liu@intel.com>, 
+ Chen Yu <yu.c.chen@intel.com>, Raghavendra K T <raghavendra.kt@amd.com>, 
+ Oscar Salvador <osalvador@suse.de>, linux-mm@kvack.org
+In-Reply-To: <sashiko-outbox-278735@kernel.org>
+References: <20261217-sched-numa-stop-vma-scan-filters-from-ga-v7-0-73f0f321026d@gourry.net>
+ <20261217-sched-numa-stop-vma-scan-filters-from-ga-v7-3-73f0f321026d@gourry.net>
+ <sashiko-outbox-278735@kernel.org>
+Date: Tue, 29 Dec 2026 14:25:46 -0500
+Message-Id: <179857234623.3888756.10749601936262708732.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 X-Rspam-User:
-X-Stat-Signature: 3798abazab11bwmbet5obeoi8us4ynbf
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798571170-962971
-X-HE-Meta: U2FsdGVkX1/hVVLgWE7RkxyrkIPNNbES9Vco6AmPzD6k8Hum6/VYaj5YAfrRGtx+U3wYMi3inM5vkJbHT3BoCq7rtZWYdLXSxfXePxPyeqiHn7u190Sk6Ke8ZrvORPujQKOYdH6M+J+ttq2X3IPex62aCROm3UqrVRFK68iqu4J0UEbzJIl+yyeC6UvblbtJLLJCPRO7vPcZ9ifN9pLgCsfSpmIlGMb03H0j3VaJ63AVnLLQ/tIOMD4RpyMaUeJJMhRkuZ3sSk3cQEbb3VC3oEWK9cqXwQ2xZY9zRDwS0Tl3COoL26RQBEPKHtp60fPjGjsMo8E132vUVm3k0S5F3W30fjBuyoq4TJlLKhKXOayZ9/hgMsKJ5RaeILOc0oNcnNyKB8EoMzyCQ6WmH4Iavl4/b89/ThRy3rqYLn9aJ8jTCwid+Tv/ATr1uEsliTChChDgUGVvz+iklHY4e38KdNcJEpqG7AG2C2myt+vRJFM4ZAni6dh4Um1Ds9UjV50kri2V0FcD97jfeSVOoG6eSQFgvxPBNYzzQXpK1JusukL4gw0QJXe3xOPhV65MhXYRiFUYxVDP8g0qBAkD9pFsrxS3TDdXsBoFMDhUOTJikoWW3CC8mVactS/3G/nfk+nKR35gYy/8NKqb54oxP1OAxrN99Xt9l0/2v45gf6PzG3m8IIsx8q6pj3bo5jWBLB8wvdGsSAd2F0ysZVUDwm9yG0joaUp9PtVyxvdJJaZt2dEa9lDV55DAnqUzJewkw018rOi+PHvfV5Oiq0JS567hIFBdrpOQJ6LDDGSLZg+upVx4OwrzJ22nkYC2b6LrFNY9p+h74PRuAte5p7QtV/7xFmPZAqK5dqC6LLPowsPur+PRrMVtRq1kte0MaxPnfQJG/q65Jk/xYMfmfYLoPMJyyjq7z7vxrmBX4u7qEdZwgFGyHMu58Xe+Sl7WfOojDnFHcd/CeSlVaOuO6A+/kok
- VevleP6E
- 4Jz5gRNBYd3UDYiiJ7w7Ieg79iboQeBXuVrMS9pWdsazDcK7+J+uXTc3oJUfTOnBBorz/DCbPc0IVfP7UzoO1fhIkbkmAZeTZQgdrlLkAZ67CFxGTrvXUvah7S1jQvW+vevGDMyFYQogasmacRcoudgBXgvrcPY6X16jXLOWzpcmMp38VD2UZ6ORxzhTRGHbYILrozFu9SUBEiSnK0ckpH5hLbOt4GIU371ECEKh4Yy2HVUtIIH352UNXxJXrdpPdJNH3rFagONSME3162tN5LHwSHt88C/D/T1w8p7lk/bGh4oH/JFC/tHUqjX9d9+sFfYifs1gqvMyvVrBt8ZHfRJSxYViPvIOf+LziAfcsmv7fXh8N1rStrHlKgEMMD9vjviOwchHck5ChKN3rVNWRqTeMOUt978kmtwglYWQzuFhyef5W2/GJrJqh9OcGAWIb7tVI/FRmMeHSMGppoC1BZ3eoqdw6+FY/u+2Kk+tA3NqVB28aG3BnRNfwV/wLuUspcGNhwHMDTbVtDc+c0rl5rxOIzKh2RszVRlJ9PVZfUqep5C+5aMGSiaz/259POoJIlnjRuh7CsuvKow3cR42dxBU7S9utwOjrJ9R6M7rsgUZYCvGugoVqQOzaJ9oWa16uACUP9+CLObZAEEG/DvcVC0cXP51xJp6pUhjs0u/xm2FAld6XOgB51I/ZMAxbR+/TA9IZ04XumvM/cMHgy7A08wxq84uyOdRkDLYhDhR1gJFklLKWrw/CHCNEMcHamFM2Vw98zJc2ZJS7VeGV19lBb6uErbxXdISwkE0YObXxiMEzhXhBNCD8r1dxsU4AamMsDIaffnrsA87CtPhwdClhO8YUztjwQjs7zXLe
+X-Rspamd-Queue-Id: 0798640002
+X-Rspamd-Server: rspam03
+X-Stat-Signature: kdr1fknrafpb6o3yifzj5n9dh37yjiui
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798572348-903823
+X-HE-Meta: U2FsdGVkX1/5TtQYig84OSoBPUuMHc7src9v0RJEp5V10dKUsYbnuaXNNUgVrfWoLSOSHN3X23qL6fWhdz9CZ2Rt141WrkfXdudfXCMVAJ6xq3UA/bSLF2e1llZMUepGw/s88xBNWfGSoFqnu15svZsXkQlptLBF27KHAg5rNql1QWNPjwC79B1YADyEoXUE5PKfPpeQdUPQQYihcgDvMwRssNHxaGvZtef5NKtFtpWahsJJsJt1GYU5IABkIlGU9obwEaA3TVqttBEZ4ECMpplwm8lu6KQP8CyMlVTiNpE+0k4FwwESTg57Qfo0M5SNx2U1sLz4ARMLHPTXSsClU8yoKawXjqXomUaFavSxC7aq3twmT15Kn1kDGCMF6p4nXMgRx7ous1nMi8lZXQUATIY009lgD5HbW162q2GCer9GrUABapG1V1HV8q4crf99FuYF9J+xYNO1oO4LfbV1EwG1KxQDakIBeG0Kj3P4q70lQAcaFyOhrldjxVwWzHRlHkECQaRQc53NsH617+mz1GxrT5/d0DX+gAV/GP5i8F5ffcL1jjNYaJVnzmLQ6I5CRtW0PvdVIx0nOXacbPbBDndgq18toJ5Vz4eQa+63tArb9PG6717p9zdOdbe5dr8rcGY28mq9NASOD72vaHZ8RCyjvCeHLgDee8jZ0QqMUzCW205P76UovY1MgeQ5Gi/0EpReJDf6lIfocGf5jpFuVt+77MBLVU7VhMGVW9vj+ti2IYfp87sMxuOE6YfGgIBusCvqSc5blGV8jaUISRhCWToUZk6YXd4wKGtOpz7+mIxwK8hwnzQKypkBCy+2VTMDSPEgWczVfF7/F9U+CWyT7FmJonPFmCD2AUozUNIxtG1GEb9UtIxc28ZvhRKdJOplXHNBBnEmtZZfZ8qvI8IHSZa3OIul4RRoCTBgzgYqfZnHQLuzsL8jBHmRF+q9vhRPz5UofBbzl5U5GP761kq
+ vneGVtR1
+ cUknPYbqCooJmfo4OKp81HmvOrOS/+7t7j9Kt8gvaj9O9VnIbCZmm8nt/QtyMhY1XrkamnJQQYxCBpb1qphlt7knJLsy2hTo/vo0nFCD7NcVfxRx1hRTG0dax8bJ74QSvAQiROxL5LIcXMp2p9GFKC68GCN580CKa2VNfS1sQna5Wu5CXLqUf+0LMugnH2l53f2nvLVfXavcxHy3J7WhyzxYH8xqrmiSx8XXXakfpJuhtpvJympKRt32yOt1bI68O70aWm4ClXLB5s7A6t1dhgwwx5aaT9HH4AReqLOD994SecwvHw1dMDbIXtL8Flo7dNxCP2xv0v/m4+LxzqPg3q86drLSFO2Y6UG/+/rfzB7CmDy0nOgvyT+dPkPj1Ut2QDHb8u8aiBZ5fP9mEE+ZySLgCPYV2bx/EOqQZZJP7UiN3+tmJXC1pDLt30jBk+9ZlaiqUlT/yWiwgqYD4plZcflSIw6Ax+DrYVKyL4kA57lZ34Tme28KiPyKXNd0R0GiBObdd+EZ0paOaqFepeigdtJZx+lvYeqYUnRlw4tLmy2wnO149B8lsZL2psO9jNfsNt7fzw9Fpk+PLdK5Ca3XDevsidA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,53 +153,61 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] of/fdt: missed kho_set_incoming_failed() in
-  early_init_dt_check_kho()
---
+On 2026-12-18 22:31 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] sched/numa: commit message omits numa_scan_offset behavior
+>   change
+> --
+> 
+> commit 0c2ec0814a2ced0e5ea895e01ac7b22a7d9b7660
+> Author: Gregory Price (Meta) <gourry@gourry.net>
+> 
+> > sched/numa: scan read-only file mappings in tiering mode
+> >
+> > Commit 4591ce4f2d22 ("sched/numa: Do not trap hinting faults for
+> > shared libraries") excludes file-backed read-only VMAs from NUMA
+> > hint faulting to prevent east-west placement bouncing.
+> >
+> > This filter hides hot file folios on slow memory from promotion.
+> >
+> > Scan those VMAs when tiering is enabled, but make their scans promotion
+> > only to retain the existing restriction. Keep the historical VMA
+> > predicate unchanged for backport-ability.
+> >
+> > Decide the walk type for each VMA from the balancing-mode snapshot
+> > taken in task_numa_work(). A VMA gets a placement scan only when normal
+> > balancing is enabled and it is not a read-only file mapping. Otherwise
+> > the walk is promotion-only, and without tiering the VMA is skipped as
+> > before.
+> >
+> > With neither mode bit set, which happens when balancing is disabled
+> > after task_numa_work() was queued, every VMA would take that skip and
+> > report a misleading NUMAB_SKIP_SHARED_RO trace event. Return before
+> > walking the VMAs instead.
+> >
+> > On a host with 768 GB of DRAM and 256 GB of CXL memory running two
+> > database services using ~430GB each, 169 MB of their shared 185 MB
+> > main binary accumulated on CXL and was permanently stuck there.
+> >
+> > With the change, the binary tier residency tracks its runtime hotness.
+> >
+> > Fixes: c574bbe91703 ("NUMA balancing: optimize page placement for memory tiering system")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+> 
+> [Severity: Low]
+> Should the commit message mention the mm->numa_scan_offset change in
+> task_numa_work()?
+> 
+> In the prev_scan_seq == mm->numa_scan_seq branch, the patch guards
+> mm->numa_scan_offset = vma->vm_end with if (!tiering || !vma_pids_skipped).
+> That changes scan-offset progression for all VMAs under tiering mode, not
+> only read-only file mappings, which is worth noting in a stable patch.
+> 
 
-commit 432a9fe9103be54dc3320c5819beb5408b1df9b2
-Author: Chris Down <chris@chrisdown.name>
+I will add a comment in the commit message
 
-kho: expose handover status in sysfs
-
-This commit adds /sys/kernel/kho/incoming/state to report whether an
-incoming KHO handover was absent, revived, or failed, and marks early
-handover parsing failures in add_kho() and early_init_dt_check_kho().
-
-> diff --git a/drivers/of/fdt.c b/drivers/of/fdt.c
-> index ecc9231026224..7dadaf44833f1 100644
-> --- a/drivers/of/fdt.c
-> +++ b/drivers/of/fdt.c
-> @@ -939,8 +939,10 @@ static void __init early_init_dt_check_kho(void)
->  		return;
-> =20
->  	if (!of_flat_dt_get_addr_size(node, "linux,kho-bootmem",
-> -				      &bootmem_start, &bootmem_size))
-> +				      &bootmem_start, &bootmem_size)) {
-> +		kho_set_incoming_failed();
->  		return;
-> +	}
-> =20
->  	kho_populate(fdt_start, fdt_size, bootmem_start, bootmem_size);
->  }
-
-[Severity: Low]
-Can early_init_dt_check_kho() leave /sys/kernel/kho/incoming/state as "none"
-instead of "failed" when a DT handover is malformed or incomplete?
-
-Right above this hunk, early_init_dt_check_kho() returns without calling
-kho_set_incoming_failed() if of_flat_dt_get_addr_size() fails for
-"linux,kho-fdt".  Since of_flat_dt_get_addr_size() returns false for both an
-absent property and a malformed one, a corrupted "linux,kho-fdt" is hidden.
-
-The same happens when "linux,kho-bootmem" is present without "linux,kho-fdt=
-".
-Checking property presence with of_get_flat_dt_prop() for both properties
-would distinguish a cold boot from a rejected handover.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798561164.gi=
-t.chris@chrisdown.name?part=3D5
+-- 
+Gregory Price (Meta) <gourry@gourry.net>
 
