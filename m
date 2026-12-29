@@ -1,100 +1,135 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EC08F606A684
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 06:25:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9DA46606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 06:26:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Hr8MPBV1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ml/AlSOa
 Received: by kanga.kvack.org (Postfix)
-	id 0EC4F6B00EF; Tue, 29 Dec 2026 01:25:13 -0500 (EST)
+	id B376A6B05B0; Tue, 29 Dec 2026 01:26:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 085316B05B2; Tue, 29 Dec 2026 01:25:13 -0500 (EST)
+	id B0EDC6B05B3; Tue, 29 Dec 2026 01:26:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EDD176B05B3; Tue, 29 Dec 2026 01:25:12 -0500 (EST)
+	id 9FE3E6B05B4; Tue, 29 Dec 2026 01:26:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id C544F6B00EF
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 01:25:12 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 46DD616086A
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 06:25:12 +0000 (UTC)
-X-FDA: 85596033264.23.595E1F2
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 69C6D1C0005
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 06:25:08 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=Hr8MPBV1;
-	spf=pass (imf18.hostedemail.com: domain of caixinchen1@huawei.com designates 113.46.200.217 as permitted sender) smtp.mailfrom=caixinchen1@huawei.com;
-	dmarc=pass (policy=quarantine) header.from=huawei.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798525509;
-	b=qasJSoKgKTDScX4Gd7gg7u7/kK14XX4VLk12DH8ENZM1MtMT1ilFflB8yLeRDmbL8wooh2
-	lPxLWOmglu6xUSS98XniUzWD1VPbgA5xpX/0HyqqMbkvWud/oDecXduQYeM0bFQrWL5iLe
-	CB9P1v4q6O24iVeBu6kLrlyjMeR0ykk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798525509;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id AAFAA6B05B0
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 01:26:25 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 78C4E1408B7
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 06:26:24 +0000 (UTC)
+X-FDA: 85596036288.02.98963BB
+Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
+	by imf28.hostedemail.com (Postfix) with ESMTP id AC4ECC0004
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 06:26:22 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="ml/AlSOa";
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf28.hostedemail.com: domain of shauneccles@gmail.com designates 209.85.219.45 as permitted sender) smtp.mailfrom=shauneccles@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1798525582;
+	b=tEqisPUluWwAjm1fteMZuJIib1cJ8Hp/ngEJqm6kThikSATS0L/kcTaxDW/QQwkcKFjxFF
+	ckqaXWUEDcqOm5aLN+5jLMnd9Ejyxib/sFE9K+SepJ7Jmyf87oCLD+9wA7NvqNp3dDXmki
+	GO6UC4lEWLnLRhhFbsSwGRcSOn1BCto=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1798525582;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=UUI9qTxXyw6s3RChh9saZVyjZcNjiv9tyA46b9hmvCs=;
-	b=0mLIu4YlPtGhdmYycAu2LLY93CLuzUNC/zqpJKme5vXWkD/f5jYtwIUryjNpiXGnzSq7Rv
-	Ezfs+HrZlSE73zswPqNsEkzAUcN2S18O+/vRaHmjwMQO0PUKhKeAKBZ6gsHdl9tloWBM7b
-	GIfH1O/nSTC9xBX+XwaCPaBdVy1IszU=
-ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=Hr8MPBV1;
-	spf=pass (imf18.hostedemail.com: domain of caixinchen1@huawei.com designates 113.46.200.217 as permitted sender) smtp.mailfrom=caixinchen1@huawei.com;
-	dmarc=pass (policy=quarantine) header.from=huawei.com
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=UUI9qTxXyw6s3RChh9saZVyjZcNjiv9tyA46b9hmvCs=;
-	b=Hr8MPBV1h06/Ss9+bvmgQp89cbCYykdl47ZQmm9ulaCnqhXHS63/0eOJwZKmdBJkyiiab9/0B
-	B+4RmTsT8rj/KvdVILinNo5eTq3j+dYZUwhBN26MSWrkroj+UWrfzsreUi728JYUZJHTY7+V2W6
-	jy36blCwUtYR/X9Vxqr9DfM=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jz36L0tBNzcZyH;
-	Tue, 29 Dec 2026 14:22:50 +0800 (CST)
-Received: from whupemk100010.china.huawei.com (unknown [7.152.184.41])
-	by mail.maildlp.com (Postfix) with ESMTPS id 32EA040561;
-	Tue, 29 Dec 2026 14:24:58 +0800 (CST)
-Received: from [10.67.110.140] (10.67.110.140) by
- whupemk100010.china.huawei.com (7.152.184.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 29 Dec 2026 14:24:57 +0800
-Message-ID: <ccb0f634-2a29-42ff-b5c3-5a892c3e86ec@huawei.com>
-Date: Tue, 29 Dec 2026 14:24:55 +0800
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=qg9vdu033ODi+c2L9pn6ycotLLHCAlyjPsGvdzyWhmY=;
+	b=kgdDTShhg8i1CrqGr+fE7H0QlGKXxXT8oGnqjNlXtdUx+A05Q9HWKrkUM+2LPr2g2qUjRn
+	j8p8HcT4C451RyxK4o2JshihNbY6Cb53XneTRiJ29rbVca6gvbLMrooySHR5v0WtbhwPIk
+	SNeOlxcRFY2Lgaf2UCbKf9ecDHVyrCs=
+ARC-Authentication-Results: i=2;
+	imf28.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="ml/AlSOa";
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf28.hostedemail.com: domain of shauneccles@gmail.com designates 209.85.219.45 as permitted sender) smtp.mailfrom=shauneccles@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-92661384fa1so40304406d6.0
+        for <linux-mm@kvack.org>; Mon, 28 Dec 2026 22:26:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798525582; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XT1xoTMIuLzR2hgVzi3IrMkLPhJyTMXHhQFkOFSccGEm5uwnbna63iTwBihJWvBMcI
+         dMVgUlqgKuUhrNDe1uAmCw+1zBViqT4YKGeX50dmi1nv7wThJGCqwOF4JugDXmaB5w/s
+         V2KEEJ2V+n1QGUU+sSpBSHVOX2x/GA28zfAaoCowWmZdf+lIDQjW/VE+seQ39FB97xRW
+         9sjx8OR4allEF2PfMXas7AJ9n2kvMWhov6auUYDdB/0ajrgjoYJ2QREk3sHZ3lhLQItt
+         LaiEhZR3Ox6KhN10JMU9ROrfltJpxUdYZ6zn3kNKzYRe+LgM+w5y0HfD5tQBavjP/CEN
+         MFnQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=qg9vdu033ODi+c2L9pn6ycotLLHCAlyjPsGvdzyWhmY=;
+        fh=cUR5QQCkb+O8huxRAJWVgP6MuqczTbuTqm7t0NTFUhc=;
+        b=SbDf6kwJAKRj7wnOnptbQaJTCTA2ZXdPpIndXTiFg9Hkh0hHBBehtYioMLLCCSF+eY
+         P5B9hRgsbS5eX9Yt0B8jnY5xHXfyqsOvcjn1NgvzM52LLNF4asdoglV5EfGmJ8Emb3om
+         jRe+/sRppuJlKbPVQQ7hUWHujCq/82B+lurmNXcWAo8nsJKhUYHfoSYULy5z0DgWJxyn
+         P4Min6ti2F0vsXLZJWkFKfFdnj1MLF8XEpxg9BpUOYGBPHiOTaA7kZaKUw31IHc59nzU
+         iE5Tv6IbwcjR8oWuo4Ael7y0J+P+rda9+VG2+wo8ZWf/pLHXlwj8xiUMxnFASUbsQdcQ
+         GGYg==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798525582; x=1799130382; darn=kvack.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qg9vdu033ODi+c2L9pn6ycotLLHCAlyjPsGvdzyWhmY=;
+        b=ml/AlSOaVZpb0TsgEUf6PbeDdLqJp/gPbznSOgaMfE5FU+2JlsAy9YQtK+IWdhFOkD
+         vuHhKnujXGyWFa0B3FZPvB70zt8G5TLJrB8/KeqO/8TEGi2OGmJJkAsn1+xM7L3X/Bdp
+         F3Oz5Ap71OTJpD6PJs7DvfuCHi2PRSybEdE3nUHKgxK4TemudtiiIZDi8rKY2qodMe5T
+         O8DcNK8FpWpDlscAUhW7dfw63hzwbFGBMQCXpFr6jJcSFx45ygkWFxuetJz1/3SiBqzE
+         kJN7xezSi3RucbHhPjriaz7t6ZShvpaNEtHZXyChQIR39TFTH7IzVWic56CTQAyt9Sqy
+         qGxw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798525582; x=1799130382;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=qg9vdu033ODi+c2L9pn6ycotLLHCAlyjPsGvdzyWhmY=;
+        b=nj28fbb36np9XjQ4S5oeptpK0zb9TP5+RHhpr/MHhgCwKSj9emCnYMzGR+kOqdOVzl
+         Xb4aL22xKpRbRfGB/uQCdrit2aCLHoObMq3pjhrvXSrtBKPnowgTF3s+99Hvl2OTYxvj
+         x3lejv1ar0WuZ1B/CQDR60dpklWGqhTsvD1ImkjZYgcxy81/MwnOXn14NYxaLWPaI2t0
+         iajJiBnXSWWKck9a9fbFDiqg8NhWOco4sYvRIL25/9oQJwKpYkiRrlcaTGFRKbuvR6Rp
+         zvGPPci8JimTTJDWa/eKb975Jv9IENOqiaMS23+IxyLgFbyJkibDC5V4+1V2l2/L3EYR
+         Qkig==
+X-Gm-Message-State: AB4q+uFhPaIMKIBJVx9NecTrJayc5C4hsr8jdtlujeCIVXU+M1ZDX5O6
+	UYfDEUBOEq53X5pmmMxDTYJD3gY3U5sXnutpQ3G+x+kIsbHStPEXhUA3BfKzViOBCprEJ69DEfr
+	Ts/PIW2z9rP2XOHmP+84J/cOE+JlSruw=
+X-Gm-Gg: AZFdTZcJrr0ziwxGZs4U2v4eABGtu2Q0UXvkW+aXDItLuaNFOaEY3+snYOCm3HcxPn4
+	lrEKhqlO/VRuqlogkkBe2Y9piY6yintF868l+JytYPSbs4W3SfgRag3Bii7FSw6Nd3TeEhapo/L
+	Ouv8fNYou2mhPeappKkc2GHlgPjXa8LX9Xa/qKE46jjjIKb0AzfBi6ppGs5WBdCMm/OKfRk+VDX
+	mb32EtlTaZCuKQ+dRb+wHn+vgEMN2+Y3LkovhaWLJ0frFBusqlkK9uMEiauX2klH8AhH5mNZC9w
+	/jTCBFYHcqF3jyPJRA6ClTmPl7dgy/+bsqzZ4OEpoKwkSvXsgWcWNEp5y0umD86x7Sn8dpb6dGC
+	JEb/DRe6Ng0D7k6xwFmuGjyRVhhDSyxOhVF9eTbL3Yyn2kMyzAv9OiMndkYIbg33GNu6CRkHfDW
+	/91Cx0xItOqq+WpJGcBOiKgto4B6zYELYOifgypvrsmtffOvj+na5pCD8QDEBTeg/IQPSV24PpA
+	pciZzO0IC5AijHNa/z1VGhFq2o=
+X-Received: by 2002:a05:6214:c83:b0:926:8a43:42a6 with SMTP id
+ 6a1803df08f44-9268a434313mr66382216d6.12.1798525581463; Mon, 28 Dec 2026
+ 22:26:21 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 -next] mm: zswap: stop shrinking other nodes on
- LRU_STOP
-To: Yosry Ahmed <yosry@kernel.org>
-CC: <hannes@cmpxchg.org>, <nphamcs@gmail.com>, <akpm@linux-foundation.org>,
-	<linux-mm@kvack.org>, <lujialin4@huawei.com>
-References: <20261226021001.3034727-1-caixinchen1@huawei.com>
- <CAO9r8zPn+0FQHPi=judQ-gLWhfn3=mr8VLb+gr5VVn3P0FDdnw@mail.gmail.com>
-Content-Language: en-US
-From: Cai Xinchen <caixinchen1@huawei.com>
-In-Reply-To: <CAO9r8zPn+0FQHPi=judQ-gLWhfn3=mr8VLb+gr5VVn3P0FDdnw@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- whupemk100010.china.huawei.com (7.152.184.41)
+From: Shaun Eccles-Smith <shauneccles@gmail.com>
+Date: Tue, 29 Dec 2026 17:25:45 +1100
+X-Gm-Features: Aa3M54rnGKyYZsltEDkfGf7-djfYgoGRKq6XYg530-c7rtfyriAeAnOXWDOWeBc
+Message-ID: <CAF86v68R1FsBTuwPWCgLgREWmyC-9x_NKx6-W_AadZRBLnOEzw@mail.gmail.com>
+Subject: Re: [PATCH] mm: compaction: skip DMA-pinned folios during isolation
+To: wjl.linux@gmail.com
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	akpm@linux-foundation.org, vbabka@kernel.org, hannes@cmpxchg.org, 
+	david@kernel.org, surenb@google.com, mhocko@suse.com, 
+	brendan.jackman@linux.dev, ziy@nvidia.com, khalid@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: AC4ECC0004
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 69C6D1C0005
-X-Stat-Signature: ybngprasy11f8pojjkibpobpdwibqgh4
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1798525508-219941
-X-HE-Meta: U2FsdGVkX1+gi6G/un30WQNGV0j5X7OTT6BbEu8Qw+Fh4KWImeODVIDlFchbND+MnUYYwSBesUs8kJf3uIK/P3WNWQOmT1t4ahBM5UNDEq20R+j4Q1ESgtNg2s5vFsk41MljJRYGAuR/UZX83LUrc7ij1uCs5nLtKQSGJwSiIIJl3ikATRdWj5KOsJf4k5Dt1M2gu47Ka0bsG2qn6+zAtx0hG98ibAc33rmkfkXZhUw57PCKhGtIIzsuwKf49Q+1OOzerAQrEU3kQt8oviEN+c3xrbORkSwmkXog2UVpZa0oRY7t+8o1FTP6/niDgdOabVtaHJwkurG7b9ReM3g8lOHNTUOWNRfJS+K/WBuWc+Sanfcj3BEQmkrzh0p0BGPo/jdW1ym+gNlKisFH49vzmTMTM/WRGjNzASSCwm+SVEPuUSLuMp/TrKnTPAJ6inZgsrY+pEkQ8cgt7FqgjBjT3eR5XjbhFUAKF9kgYfz6LNdWB4y+tTu8A8vV5StuDzuoJeBX4gFp3SBQCyWEtn8mTYHWenSOVr2gx6hzRAv8oq8SrkwexjmioHruWuStQGPdwrrkNOHao9CmdQLDqDOsMM/uJJq7kOj9FtAw2SADQqIGHv7VZlJ6P+BJKcENJ5/rToGYMfaaU9vZfn7qy8TRSSYVr7VXdKaDkqenXJ9mVYsBvsyjHbMwFch9R18v1S+qNxzEPM8/RmrrTzJ1DSwfaZb1LsBDH0mEbDc4pS/Ce6K6AgbUo8RfoTSuE/sll9l0jGN8NcAJPdmiVx5Y2PfzRcP7VSyW93TMkasaAnPlp+KKnGnA6fv0m6PQnK5jQLNpBW9aE7xWMq/bw+psbfeVhSAZ9aPQAQfME+KCMymhe6JAXlECarZBP7DGnciC50+Q9Iz8aV4n+Wk5QeFz++wITHdz7pd5AToe5SkSwAs9vObMxXnAaCHTJBHCilb7pjuB1y3rugmFZwMMFNieuQy
- 9dCxQlp7
- bDfO6lgK+NkwgG7b4CVwgzX6octpOiEJsOaxDrz1o57CojN7xcQFiLNgvNt2JvWFmqseSZQBntSFYcigFz9OrM7FKtAkWFzbE6pSKYEPgV9hJ697G79Ruv8U2xKGRwWHPr4Fh8ZAy0l/NaidoXZGicOgRvpeeWlCi+/u3EKAiSYR7ZVA6SPdOr9vycU2QaqcW4+GRTOxMLkOAuhkhpn+94AoQcU6bpT4a2rJiPdRqi7OJWOgkQydPyGUu82vebrHqpXMKm1VlRoQakCI+eLzgGow5ajR4Z9UcfFV+StQEE5dICCezPlGZl5j3Ptg+zNAkQGbbwLFlx4XmwfF+d0EGD6ClAJQfAtfAL5DPzkb4NjAyoKDoBAqUq8qn/yM4wVVNmVPRpV/LBKA1MYxb6wzZa95o2nGkRkbvLlQNl6x/Xriw11IT9s8O8FwdPaPKrjA8/2FNTK8vCIkqcmxVspRQsmW+XxJZlAWs9hDC87jG4Rj4h2QCqDtUvmhNRZDNBUkBVBnmVVh6GVhrPNaB84dny00GhT76Cs/4TPy2wlEPsD0cZrrznA1H39keig==
+X-Stat-Signature: jkh96kj1wwku4rbp95hok7p8m658sii4
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1798525582-28344
+X-HE-Meta: U2FsdGVkX1/AoFbj2bbC174vOnZWO//natrHENURjPDdb6kG6BbUxuMWwkeXI9dLXa3WmSZFb2/iSYpCjO3cSQZ3R+SjHZ+dSZGNh+MYsiGb444GaeV0F6yHEuQZsSwbLOoHIQDhEMnktlBdd4Pzwll/YeahCQeV53QbE5fcgUvfU3P/L6PW9/qkJH/EA09JkUC9iquRcn49VuLSRskeLP5/n7vXx4LCpzw5Jqv893pN0FuGGmMkeAEcPLPDlHCFqMSfqr2vwHBkuTeWUyW10bjsXleVnmsaDSZ5edKA6OG4SBnh1e75rdO3CWGtOBA94OwtclIgsg+Y0dXJElZPUED38xevvQcQMLercltswQSRoJKSmjkXF1A9FxQhssYmxiNJb7M2ovfW8dI8WI2VdLfNbBP/FifW7zLJwAwqUC+BBRLBhr5j8jtlyYSpfgSA/y14AeCyAAe9+6js1BqhcV9LQXvx7Fe640wp5QrDZM+9fcmaTIfwjJhkGk36v8WF/wXhZ063GGCRyBcaFMkvJGBxxuB5Qos5cBcHe0MILwxAZ+7s5NSLBp4W/0yUd/YIp1+XvLV8D1knkT6zTAwhqfcuVx8fAE3AX+n2RsylOqcFm27+wlo11DxXD3pefv/roZ09pBz3SPuoU+6cVfkMcLBoNEaaO5PCkBEfZlslPO/2+fjSPU2dAvuYExV4of+IP+QsN2jlKdSOaayoVMdq7YRNo6+xqkd06DS1rle1QBYaFFpdanMl5DGhIOtX3pcLtKG6g8eeFqW+VHixn0RlSfyYrwz0F2IbXie4N4T5350tv0CoGZW1VAHp6/LjVsVfp60HYVsG226P76oWVCcT+CPSwHSg5jDFVocUSnLO7TlDGoAzs9Ydj/j0i145yq9c7RRYF/7nJXqsp+pcMzdDsLlMk8i+Dm7XnQkebdcblwbPM15nEvluXfem1yy0kjLpEQmXjmXq+Yf69WTIi5f
+ yvUQRwA4
+ 9WpNa17F8vaOx+tsZhRwuigirCpIC3cOYhDmsm1yMWn720jnUEHMxbfCwZh05obfBxqZov8/HaF0ySM5m3ylH8piXha4XmKV6MZ8n2L9bFnpOCVexBxh8TWoOyIV8uk5sMuyTUztsczvZ8z26fYKd9+JRzBFqldRnm+WonD4/dHKAA06ErTJAHzJ/uLbKvaxQQv0Bc2UnHEzhjlEY4DaOa11UyiGHVfErVPASr4bXzlq6rdKxbG9QT0NmTgyNCdzLFcHhPsRcZCZd5B/RPxGwz8B5PNNXENP0dDuQMIE68dBOEM7fsoYPksaWslLpGHUzIF6wBvkP942tvtUrT8WdyZGGdPnkHpa8yhkOGCKs5JZP1eJ5tRQzoukXvSJcQ8jNthySXLZllHQv7l8pw41Wf74tJRVFy//xznk61PXO67Cx3qtCDj1d0KmT6rI1r0XlOHEcG94v7TQNVNV/Bk1j1x2JddA0fu8S/PrIhfrCwjs2l2E1wJ416GUrWb04oEfGUKv9iDMlFL9JesAtmSj6MVuJRBZGsWxhY5Uqo3Zo+UKli1V1UqvZDBtGYyE918Mp1xFr5JwBTIsWCkT4FL3Y4njeU5xfgd6uEwNps77Fjc7U53LdfeTa9SscJUUCxmVMM0JQYTxcHF33dxAj7215Al1Ui2t4VfcV+8YLcEfc2vC/vCNPA5VXmuPYrz8j9MiBJvfjG99jXY+fPxjC6WctcEI7jUEVLU7uAF3Y
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,134 +138,68 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Yosry,
+On Tue, Dec 01, 2026, Jialin Wang wrote:
+> - shmem/memfd folios pinned by VFIO with FOLL_PIN | FOLL_LONGTERM [1];
 
-Thanks for the review and the detailed suggestion. I will split into two 
-patches
-one for refactoring-only patch and another add break out in shrink_memcg.
+Hi Jialin,
 
-Thanks,
-Cai Xinchne
+I think I hit a real-world case of this problem, in case it helps. I
+have a Proxmox home server (32 GB RAM, 7.3.7-1-pve, THP enabled and
+defrag both at "madvise"). I was having vCPU stalls during
+timing-sensitive work. I got Claude Code (Opus 5.6) to investigate,
+take the measurements and help write this up, and here I am. I have
+reviewed the findings and believe the analysis makes sense. I have not
+tested the patch.
 
-On 12/29/2026 2:19 AM, Yosry Ahmed wrote:
-> On Fri, Dec 25, 2026 at 5:40 PM Cai Xinchen <caixinchen1@huawei.com> wrote:
->> shrink_memcg() walks every N_NORMAL_MEMORY node with
->> list_lru_walk_one().  When zswap_writeback_entry() fails with -ENOMEM,
->> for example because the memcg is at its memory.max limit,
->> shrink_memcg_cb() returns LRU_STOP, but this only ends the walk of the
->> current node.  The outer loop still proceeds to the remaining nodes and
->> starts a fresh walk for the same memcg.
->>
->> Record the stop in zswap_shrink_ctl and break out of the node loop once
->> the current walk stops.
->>
->> Signed-off-by: Cai Xinchen <caixinchen1@huawei.com>
->> ---
->>   mm/zswap.c | 8 ++++++++
->>   1 file changed, 8 insertions(+)
->>
->> diff --git a/mm/zswap.c b/mm/zswap.c
->> index cbaf928f869a..76476601a3d6 100644
->> --- a/mm/zswap.c
->> +++ b/mm/zswap.c
->> @@ -1057,6 +1057,11 @@ struct zswap_shrink_ctl {
->>           * the swap cache, and set it to true.
->>           */
->>          bool *encountered_page_in_swapcache;
->> +       /*
->> +        * Set when shrink_memcg_cb() returns LRU_STOP due to -ENOMEM so
->> +        * callers walking multiple nodes can stop as well.
->> +        */
->> +       bool stopped;
-> Given that we don't set this to true every time we return LRU_STOP, I
-> would rather name this something like stop_walk? I also wonder if we
-> should also check this in zswap_shrinker_scan() and return SHRINK_STOP
-> (similar to encountered_page_in_swapcache).
->
-> An alternative would be to keep track of the error here directly
-> instead of 'stopped', and always set it when returning LRU_STOP, then
-> have the callers check that. So zswap_shrinker_scan() just checks for
-> any error code, while shrink_memcg() checks for -ENOMEM. The advantage
-> here is that we can replace ctl.encountered_page_in_swapcache with an
-> input-only flag (e.g. ctl.stop_on_swapcache), since the output part
-> would be covered by the errno.
->
-> Basically something like this, we can even split it to a
-> refactoring-only patch converting encountered_page_in_swapcache to
-> input/output fields, then the added change to shrink_memcg on top,
-> WDYT?
->
-> diff --git a/mm/zswap.c b/mm/zswap.c
-> index 556953a63daab..06cd651d867d9 100644
-> --- a/mm/zswap.c
-> +++ b/mm/zswap.c
-> @@ -1034,11 +1034,12 @@ struct zswap_shrink_ctl {
->           * once it is done.
->           */
->          struct swap_io_ctx io_ctx;
-> -       /*
-> -        * If not NULL, stop the walk when writeback finds a folio already in
-> -        * the swap cache, and set it to true.
-> -        */
-> -       bool *encountered_page_in_swapcache;
-> +
-> +       /* Stop the walk when writeback finds a folio already in the
-> swap cache */
-> +       bool stop_on_swapcache;
-> +
-> +       /* The writeback error code leading to LRU walk stop (or 0 otherwise) */
-> +       int stop_writeback_err;
->   };
->
->   /*
-> @@ -1251,11 +1252,10 @@ static enum lru_status shrink_memcg_cb(struct
-> list_head *item, struct list_lru_o
->                   * Also stop hammering if the allocation is failing (e.g. hit
->                   * memcg limit).
->                   */
-> -               if (writeback_result == -EEXIST &&
-> ctl->encountered_page_in_swapcache) {
-> -                       ret = LRU_STOP;
-> -                       *ctl->encountered_page_in_swapcache = true;
-> -               } else if (writeback_result == -ENOMEM) {
-> +               if (writeback_result == -ENOMEM ||
-> +                   (writeback_result == -EEXIST && ctl->stop_on_swapcache)) {
->                          ret = LRU_STOP;
-> +                       ctl->stop_writeback_err = writeback_result;
->                  }
->          } else {
->                  zswap_written_back_pages++;
-> @@ -1267,9 +1267,8 @@ static enum lru_status shrink_memcg_cb(struct
-> list_head *item, struct list_lru_o
->   static unsigned long zswap_shrinker_scan(struct shrinker *shrinker,
->                  struct shrink_control *sc)
->   {
-> -       bool encountered_page_in_swapcache = false;
->          struct zswap_shrink_ctl ctl = {
-> -               .encountered_page_in_swapcache = &encountered_page_in_swapcache,
-> +               .stop_on_swapcache = true,
->          };
->          unsigned long shrink_ret;
->          struct blk_plug plug;
-> @@ -1287,7 +1286,7 @@ static unsigned long zswap_shrinker_scan(struct
-> shrinker *shrinker,
->          swap_write_submit(&ctl.io_ctx);
->          blk_finish_plug(&plug);
->
-> -       if (encountered_page_in_swapcache)
-> +       if (ctl.stop_writeback_err)
->                  return SHRINK_STOP;
->
->          return shrink_ret ? shrink_ret : SHRINK_STOP;
-> @@ -1412,6 +1411,9 @@ static int shrink_memcg(struct mem_cgroup *memcg)
->                  shrunk += list_lru_walk_one(&zswap_list_lru, nid, memcg,
->                                              &shrink_memcg_cb, &ctl,
-> &nr_to_walk);
->                  scanned += SWAP_CLUSTER_MAX - nr_to_walk;
-> +
-> +               if (ctl.stop_writeback_err == -ENOMEM)
-> +                       break;
->          }
->
->          swap_write_submit(&ctl.io_ctx);
+- VM A has a GPU passed through with VFIO and 9984 MB of guest memory
+in a shared memfd (it also uses virtiofs), so all of it is pinned
+shmem.
+- VM B is 2 GB with no passthrough. Its balloon device has
+free-page-reporting=on, which Proxmox enables by default, so it keeps
+handing memory back and faulting it in again.
+
+VM B is the one that suffers. Its vCPUs froze for up to 10 s at a
+time, while the guest itself had over 1 GB of free memory.
+
+I recorded the mm_compaction_isolate_migratepages and
+mm_compaction_migratepages tracepoints on the host for 12 s, and
+matched the PFN ranges to each VM through /proc/<pid>/pagemap. Every
+isolation recorded was done by one vCPU thread of VM B:
+
+  isolated           530,992
+  migrated             4,414
+  failed             526,578
+
+About 84% of the isolated pages were in VM A's memory. During those 12
+s, that same vCPU was frozen for 3.05 s as seen from inside VM B. None
+of VM B's other 11 vCPUs froze in that time.
+
+Host counters after 19 days of uptime:
+
+  compact_isolated   43,451,829,742
+  pgmigrate_fail     43,206,536,129
+  pgmigrate_success      85,274,062
+  compact_stall              26,846
+  compact_fail               24,941
+  kcompactd0         58 hours of CPU time
+
+I also ran a test in VM B twice: start and stop the same program 24
+times, over about 12 minutes. From inside the guest I counted every
+time a vCPU froze for 0.4 s or more. The trace above was taken during
+the first test.
+
+- First test, balloon driver loaded: 33 freezes, the longest 10.1 s.
+At least one vCPU was frozen for 71.5 s of the 12 minutes.
+- Second test, balloon driver unloaded and all free guest memory
+touched once before the start, so that the host had already allocated
+it: no freezes.
+
+I did not test unloading the driver and touching the memory
+separately, and I ran each test only once.
+
+So the pinned memory of one VM can freeze another VM that has no
+pinned memory of its own.
+
+Thanks for working on this,
+Shaun
 
