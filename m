@@ -1,95 +1,113 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2F260606A684
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 12:49:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 56C2C606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 13:03:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mk59Aq6K
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MSUsRs/o
 Received: by kanga.kvack.org (Postfix)
-	id E1F946B05B0; Tue, 29 Dec 2026 07:49:44 -0500 (EST)
+	id 64DB16B00EF; Tue, 29 Dec 2026 08:03:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DA9966B05B2; Tue, 29 Dec 2026 07:49:44 -0500 (EST)
+	id 5FEB26B05B0; Tue, 29 Dec 2026 08:03:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C71C36B05B3; Tue, 29 Dec 2026 07:49:44 -0500 (EST)
+	id 515496B05B2; Tue, 29 Dec 2026 08:03:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 4BD356B05B0
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 07:49:44 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id BA4BAA02F9
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 12:49:43 +0000 (UTC)
-X-FDA: 85597002246.06.F0CE6AC
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 317EB6B00EF
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 08:03:34 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id B403A1C436E
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 13:03:28 +0000 (UTC)
+X-FDA: 85597036896.26.7470A48
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 214AC20003
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 12:49:41 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mk59Aq6K;
-	spf=pass (imf13.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf17.hostedemail.com (Postfix) with ESMTP id 1278F40014
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 13:03:26 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="MSUsRs/o";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of frederic@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=frederic@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798548582;
-	b=Yeod4GbMIcyNQmP4JtbF7EmAKt7BePXGvyfQJ8bccs4lZKZnXApXjk30fEXiaAuTIvEB/z
-	Uz/6JS3wSJLSv8kYBKyIxN1NUO14DZlDK68rYYfDOySnixZGTOxJapPAUw2/swEmZjy+Cb
-	+APArNvzir1RqbZCrqA6qIaoZm5MKfI=
+	t=1798549407;
+	b=Xn2HgjqSENmU1ziJFwqjPcK6GIGxI7hwZlwcMIi0hjnANUMHBZaBJoCFdtoAGt+mqzQxf+
+	eopN+eQeAzWjvMUayWhm3HfU1Z5/UqCk57V6QtOa0fCuMSEEaZ1KOQnXMTkybmMHbbG2uq
+	rgEUh+a5PvVzD44CUyBFMG6IlEyHuKU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798548582;
+	s=arc-20220608; t=1798549407;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=DnWKOrrL7N2oL0B5JqLy0LfN+RnjsCAiMxOWmL+WG/g=;
-	b=lX+JVNvWqbshY7+q+3M3Oem/qc2eWW+BtgtXX/2PuK7p7mLlHO5MlzLIMrKBx+O7aLz2jN
-	Z/PyBy6aUhPj8Kiq72oPnhwCC2d06oUFHuhsquBsHMvwANJsWULgGfzlFixRFEsUY9gqdc
-	FicUEEMzyHBokep9W9RXYtKHXs7bn3c=
+	bh=aOxHwcFB9zhDzGPhN6RobRvXKJ4fCEIwEorlqMNVX6w=;
+	b=IvgU+fOny0Pa5ayexZyjKlGhnlpq5Z8JqhVcoWQSzoQgWK9EIVydFEoMSwNUsdBtt/D0yK
+	NgYMbYqPVzzqPCoEnWlG+9yiDHbjQxuDgZSlfVGax0M8SED5olUZqWj682U+/iiOfAHyOs
+	inhrcrLPmYhTpQvptpn4BZZmtgFYZGQ=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mk59Aq6K;
-	spf=pass (imf13.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="MSUsRs/o";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of frederic@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=frederic@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id F33D06154D;
-	Tue, 29 Dec 2026 12:49:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B4B51F000D9;
-	Tue, 29 Dec 2026 12:49:40 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 89DBD60606;
+	Tue, 29 Dec 2026 13:03:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB43A1F000DA;
+	Tue, 29 Dec 2026 13:03:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548580;
-	bh=DnWKOrrL7N2oL0B5JqLy0LfN+RnjsCAiMxOWmL+WG/g=;
+	s=k20260515; t=1798549406;
+	bh=aOxHwcFB9zhDzGPhN6RobRvXKJ4fCEIwEorlqMNVX6w=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Mk59Aq6Kt56ql/GiJVwpShIwyjL2LazC6a1mgj50TWqQ+D75gkirPd5eFVH0VqqNn
-	 Ixtvbfd++MocMGMWPyK+Xbm4urOBEQzg7FuQBa8mpUrgnSmDa4l43Y26DM6PIekyHC
-	 egKxuveVUWH/hpfk9UfplFpRa4a9Bf53e7V7h06yRk80+xzxKT7rTtKJdWH1UB/VQy
-	 1mTknFQY6lEGVJxMk056gFaRn6DVqlf7Zg71s+qJLYFpf9ImueqQtKIPAePHwqBo+0
-	 0rqZuZwNegQPUWsJygOY5JB3B0TTHAcwe3/cQOFauX1CqyqNavuzCG4UTMbEdUmPIB
-	 mfKPHDc1b2eTQ==
-Date: Tue, 29 Dec 2026 12:49:38 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Xionggui Chen <evers_chen@163.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Suren Baghdasaryan <surenb@google.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Xionggui Chen <chenxionggui@lanxincomputing.com>
-Subject: Re: [PATCH] mm/slub: Clear stale sheaf pointers to avoid kmemleak
- false negatives
-Message-ID: <azOp_tY0WrvMs6sy@kernel.org>
-References: <20261224082007.8829-1-evers_chen@163.com>
+	b=MSUsRs/oqvMxGeWFms4NM7ALJiKg+i0Ug8cjbCWa1JI2ZBuLlTXnUMrBL+LWfz6pH
+	 jZarmmVIxwwBHGmMA1VYXgT8+GVffCsQO0GptQoAoPppYoo0Hfyqkzc6BDy0dn1ild
+	 IuAVV4ekdDPx/n5ORnCuM/b1GZHJzfS66LotZNqV+HBIt29y5cnxKAzlItQGAHsYtG
+	 okRF05009ClVBk3AJyxo/ESOYBdDrQJysS020nM7PdrNj0zjikntmar9r+VSuuzQbg
+	 R8KRQqpm5ifVosjB4kNM3OyqvfNLGJiPLzfD6q+TXwpfVEJhLIYp8BPHAEMorNqYp0
+	 PULbEJoSiYgFw==
+Date: Tue, 29 Dec 2026 14:03:23 +0100
+From: Frederic Weisbecker <frederic@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>,
+	Kees Cook <kees@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	David Hildenbrand <david@kernel.org>,
+	Rik van Riel <riel@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+	Frederic Weisbecker <fweisbec@gmail.com>,
+	Wanpeng Li <wanpeng.li@hotmail.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Ingo Molnar <mingo@kernel.org>,
+	linux-mm@kvack.org
+Subject: Re: [PATCH v2 2/4] sched/cputime: Flush pending vtime when TASK_DEAD
+Message-ID: <azOvm3aeD5bNJ3sq@localhost.localdomain>
+References: <20261223131830.478701-1-keisuke.nishimura@inria.fr>
+ <20261223131830.478701-2-keisuke.nishimura@inria.fr>
+ <sashiko-outbox-287366@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20261224082007.8829-1-evers_chen@163.com>
-X-Stat-Signature: yywg7u8kgq9fodecjpryz1txrakc4i9h
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-287366@kernel.org>
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 1278F40014
+X-Stat-Signature: cpfkhpe1su9ssy7isapz55cbbb4xiceo
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 214AC20003
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1798548581-83646
-X-HE-Meta: U2FsdGVkX1/jzCo9OZUxoG2dWj2R/kMOVtlChwfLqRkfEno6VnVaH90w6SRt900+9BfEwMqZdro/QkgnoBqxo82AiUEBw+kDEFe30TGjF3mypL5G8s3mtm1Lnw2eWcAHXfdQors3IjfdDeKwgOwhwV4xXWZB9VSeMinHzjjlVBAygHuTYnabx30Mq24ciCvAAQNLwaG810/WSCBF7wdC3jPsnyapYgT2e9DCjlL2xrm9VCRR7f1W3Ggyd/pJ8xbfjuqRXcIczfaesRsh0VR09qm7kXRH7mv8RTJAcE3SOVup0ylR1N499/e8gBkHOda55dBMskn1DoO0e4mQgyKUHM9Vaninc0KCPFYoJwduzEwfW5VicmlSiILCCTK57/Py6WBjc4gwo0alVc/fFyx2JWzZG8khEM5V2H3R0a890DaWmRBWgTYq5P944Ud68z7Sp2UeTrB8VbaXGiJGcIuE4f3nYTUYStsANGiG+m2l7bOg1hD1gLN+FoIE2tUOxNlaJwooSzDC0pOVnGvPG1izuhTSTrOecP+lfAzgLAw7/LHcA9XYUgZ0zQBAt2m4PbTDpn/DZeuWHSmrxs1f3ErcCfBnmR7QID/9/va8EeSVeyAR7hVktEFBZEu731ssFNOeYiSl0XuUmf/MQJzX4t8ze7uY1cI55hzttwppp3y+WxHQftZ7SPkv0iQkdlwoYf7zQ09mZVpduol7Qd++DMWe2X9dQYUSpGlbiXcRBgv0ZdSL/uLESX9AifIuPEsaoFpqZBZGKHIKysvEUPoHiLsIE5EgaAdutXglluft1dMT2Qhi1BbFW9CRg0N4OaXIpHGJP5eWRux4LGg+6+OTzUvjgflwLo63kZEp2khf4WG93RdR6VxFmdOsd2h+FIkG/J6PPWnr7p5tMnzwJ+i95q6Rb8SnEETTEbeWqbDYNbWsbrnIYQ9+OBxAB0u+B37rAvtzeOK7fuYnmOc2IfJmaYK
- VR98obgv
- 1GzS8u1Y0ZbbroZD7zJsyquZSk6LcXaxLfykl4oZXHiO+g402Aj/MmVIh4WwxWkIcznWCAf6gLODRJhAm9QF7l4OfZPFP0R4pdEUBf23852fTvZtmRV9Df23oVFoWO/1MgYOOKTnbof2WLYxuIycs2zLusVqZU3vv4FJ1AiwQAF1JFw75CNQ4ZkOdog/J83d+Giiy9mYxvAUfqsyHtba/SPoFrkHkXKsBTZGBoSKInV3RDhCbeZUfgDnRVKLIeMz4+K82K1FHw2GpJfAgJ/ktAcAWlV9C1vM2sJa9auqExuZsVuYBfd0JseYHDwoDslBgXj+ZQMvNsUaJHyhJQqwW+n7guMbkLG1lTnQ6uYlg2eOJowLXabdtDPIB4MdYYSjGgsNhh8HK0XwnW4ePzSqGdFtieu967FutRuRhSh4R57/VRQWmYW4EkDV+JvXmw+dYoxVWT2ZX0qn9kA1eCWEWgv2i7iK7iLFGUrg9bv3reQ7I/UjPOl5q0dU6+VkeS4VuYdGt+2/yrdLh6gIVvVdJkZLRLYgBESBmx5IB
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798549406-810689
+X-HE-Meta: U2FsdGVkX1+rhBRpb2ePhhbEWrI1Qs7qIO/yqM3/1F2lVpzX5uTtRV9QXt7LSNm0LF5hi8HXupoZR0RePriqY5sJ64pakQt1gWitjPZqeeqKTf4Y6a9z3fAij3rKCsBqP90W6qRGTg8L55dN4Ek+gncYEht1orbdrPnFjgvHEnTMqr+sgub95vGoi5Cd2s8HWXZI1r/hkVyzx8nuB9+92QqUIndsxwwz/L1oV2j6Nz+2DE3mMjVN3HJVkzRoHTIq7xqIngBdY7Zkeu1lgjYBvXMSTSTkEABN0zGxEPxg6q9TueaLS8YU5Ga6uOjYOY2F90z2JAIUYhndWTjVwUSMnSLbPcgHppGNvQWg2M8Epy0ByyOrAKNph7q5Sj+JYK/246LmQvvc6wIVReJynPTUFLvrwmY+d5o/SA+dZLwo0bC7D+hTfJPBNL3kVqfMHmXdnx739JQ8P0rx7dR7ja3Wei/nCjz5XVYyy/quizwVVFXMf+Axk33HYxneFUWuCxlT/NIeemZJCXR3Sebhcf9twNhocWAWWFAulYNOscpbHFOfiU8OqXYk5O7Zca4ysbcxisG7bRoEb05hHCEmmDgM9lx1ZjMkVLVd9DPCz0tgQolvutMtcVINkYsHUZs2MIAPtfe7PQTqyFHH6ygMiXWAmj4qEhExV3CwzVVYpG1DOG0faCuXRvzd23HvmIK2aahNXKINjGJCpIVbfE+zzrI61uRtbVzeEw3BGAh504LCoFCUV68JonyNWKu7JAKoNiyRRQvl/dBRCKOqHQWhHX9UMWqHu8szW1NTzVzrNRu73ezSpVUYJglhib23Fc0aLv6M88gvdpRnkAq9EUKXWEzIDJNn2kuVHowRlSmqJoP2XM1tqGq77r9P8Rfl9P19IPvR7+2Q4tGwlbFlrEOFivG1BjK6Vfrj4Fbz0XQ0MuzgVshbUGZdSES/azpbKTEFr2ElMbsBipoNhiLBfV4IDp4
+ qTkKDETZ
+ gVhEJ5ZDvQ+9FQXMVH7sqlx+RApAOJTHWDLn6PTilidQ0eA00cRUK+7Wyi26VKjKqp1pLocAvKHFYml7OmVORNG5cXJxn1iO6t4c4E4nh97mIOkY9Mct/c4wUZ8ighiOYiFEESY0sJqF+45BZ2eFYs6QsREoeazZob971q0vesoXBWx3GW36ewXsNUZKi1/acmFUi5lPcP3nZiPhifOJpSSNFyw+vfqeG7opu630PYdiIy1KVG0CSFuddDgX19zB4ULMlgRgi2aMSIEUn5sw5PclJyShaGQcwei0kGG8m+8wCDOSZNvGtuX5nNPYjhWTMEDcKdvfYZMPzhKkgkJaeZQ3b1hhws8cML7fIZPUa/U7Nq/+VqlAPzE8tekUgD5+4PxdCeHcq9FmS9xp37J9u5YkQrBVxFUYxRj7F7jKCzobun/ySN63YF2f/EpvY1soJShP4sBZmoDcgdwUFwCEoIe6YiohJyby1UI96nw1hTi/DmwKyA4uO+dZXad2qih1WjHMoSmHesSpDlwYRLNQijxyisw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,143 +116,62 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 24, 2026 at 04:20:07PM +0000, Xionggui Chen wrote:
-> From: Xionggui Chen <chenxionggui@lanxincomputing.com>
+Le Thu, Dec 24, 2026 at 01:20:04PM +0000, sashiko-bot@kernel.org a écrit :
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] sched/cputime: vtime_task_switch() skips TASK_DEAD flush on
+>   non-vtime CPUs
+> --
 > 
-> SLUB sheaves store cached object pointers in an array allocated
-> according to the sheaf capacity. When objects are removed from a
-> sheaf, its size is reduced without clearing the unused entries.
+> commit fb0df21b7c6d47ba637f0c494865e8fd52c0808d
+> Author: Keisuke Nishimura <keisuke.nishimura@inria.fr>
 > 
-> Kmemleak scans the allocated memory rather than the logical size
-> of the sheaf. Stale pointers in unused entries can therefore
-> keep otherwise unreachable objects marked as reachable, causing
-> false negatives.
-
-True, but the number of false negatives is bounded by the number of
-sheaves and the sheaf capacity.
-
-Memory leaks will be reported once the slot is overwrriten or once
-it cummulates over time.
-
-> Clear unused entries when objects are allocated, flushed or
-> transferred between sheaves. Also clear stale entries left by
-> RCU sheaf preparation and failed bulk allocations.
+> sched/cputime: Flush pending vtime when TASK_DEAD
 > 
-> Use kmemleak_erase() for individual pointers and condition bulk
-> clearing on CONFIG_DEBUG_KMEMLEAK so that kernels built without
-> kmemleak support incur no additional pointer clearing overhead.
-
-Given this observation is purely from code inspection and we do not
-have any real world data that shows this greatly reduces coverage of
-kmemleak in the real world...
-
-It is not worth the complexity.
-
-> On a 32-CPU RISC-V system running Linux 7.4-rc1 with sheaves
-> enabled and SLUB sanity checks disabled, all 50 SLAB objects
-> from the kmemleak test module were reported after module unload.
-> The 42 objects retained by the module were not reported before
-> unload and were all reported after their references were removed.
+> This commit flushes pending user, system, and guest vtime in
+> vtime_task_switch_generic() when switching out a TASK_DEAD task.
 > 
-> Fixes: 2d517aa09bbc ("slab: add opt-in caching layer of percpu sheaves")
-> Signed-off-by: Xionggui Chen <chenxionggui@lanxincomputing.com>
-> ---
->
->  mm/slub.c | 25 +++++++++++++++++++++++--
->  1 file changed, 23 insertions(+), 2 deletions(-)
+> > diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
+> > index 17f3cbd5d403a..822c55a5e4a06 100644
+> > --- a/kernel/sched/cputime.c
+> > +++ b/kernel/sched/cputime.c
+> > @@ -1001,6 +1001,23 @@ void vtime_task_switch_generic(struct task_struct *prev)
+> >  		__vtime_account_idle(vtime);
+> >  	else
+> >  		__vtime_account_kernel(prev, vtime);
+> > +
+> > +	if (unlikely(READ_ONCE(prev->__state) == TASK_DEAD)) {
+> > +		if (vtime->utime) {
+> > +			account_user_time(prev, vtime->utime);
+> > +			vtime->utime = 0;
+> > +		}
+> > +		if (vtime->stime) {
+> > +			account_system_index_time(prev, vtime->stime,
+> > +						  CPUTIME_SYSTEM);
+> > +			vtime->stime = 0;
+> > +		}
+> > +		if (vtime->gtime) {
+> > +			account_guest_time(prev, vtime->gtime);
+> > +			vtime->gtime = 0;
+> > +		}
+> > +	}
 > 
-> diff --git a/mm/slub.c b/mm/slub.c
-> index 45e077c7526c..89bbda1126d6 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -2962,6 +2962,9 @@ static unsigned int __sheaf_flush_main_batch(struct kmem_cache *s)
->  
->  	sheaf->size -= batch;
->  	memcpy(objects, sheaf->objects + sheaf->size, batch * sizeof(void *));
-> +	if (IS_ENABLED(CONFIG_DEBUG_KMEMLEAK))
-> +		memset(sheaf->objects + sheaf->size, 0,
-> +		       batch * sizeof(void *));
->  
->  	remaining = sheaf->size;
->  
-> @@ -3021,6 +3024,9 @@ static void sheaf_flush_unused(struct kmem_cache *s, struct slab_sheaf *sheaf)
->  
->  	__kmem_cache_free_bulk(s, sheaf->size, &sheaf->objects[0]);
->  
-> +	if (IS_ENABLED(CONFIG_DEBUG_KMEMLEAK))
-> +		memset(sheaf->objects, 0, sheaf->size * sizeof(void *));
-> +
->  	sheaf->size = 0;
->  }
->  
-> @@ -3040,6 +3046,7 @@ static bool __rcu_free_sheaf_prepare(struct kmem_cache *s,
->  
->  		if (unlikely(!slab_free_hook(s, p[i], init, true))) {
->  			p[i] = p[--sheaf->size];
-> +			kmemleak_erase(&p[sheaf->size]);
->  			continue;
->  		}
->  
-> @@ -4905,6 +4912,7 @@ void *alloc_from_pcs(struct kmem_cache *s, gfp_t gfp, unsigned int alloc_flags,
->  	}
->  
->  	pcs->main->size--;
-> +	kmemleak_erase(&pcs->main->objects[pcs->main->size]);
->  
->  	local_unlock(&s->cpu_sheaves->lock);
->  
-> @@ -4976,6 +4984,9 @@ unsigned int alloc_from_pcs_bulk(struct kmem_cache *s, size_t size, void **p)
->  
->  	main->size -= batch;
->  	memcpy(p, main->objects + main->size, batch * sizeof(void *));
-> +	if (IS_ENABLED(CONFIG_DEBUG_KMEMLEAK))
-> +		memset(main->objects + main->size, 0,
-> +		       batch * sizeof(void *));
->  
->  	local_unlock(&s->cpu_sheaves->lock);
->  
-> @@ -5158,6 +5169,9 @@ static bool refill_sheaf_from_barn(struct kmem_cache *s,
->  		memcpy(&sheaf->objects[sheaf->size], &src->objects[src->size],
->  		       to_move * sizeof(void *));
->  		sheaf->size += to_move;
-> +		if (IS_ENABLED(CONFIG_DEBUG_KMEMLEAK))
-> +			memset(&src->objects[src->size], 0,
-> +			       to_move * sizeof(void *));
->  
->  		if (src->size) {
->  			barn->sheaf_partial = src;
-> @@ -5382,8 +5396,13 @@ int kmem_cache_refill_sheaf(struct kmem_cache *s, gfp_t gfp,
->  			return __prefill_sheaf_pfmemalloc(s, sheaf, gfp);
->  
->  		if (!__kmem_cache_alloc_bulk(s, gfp, sheaf->capacity - sheaf->size,
-> -					     &sheaf->objects[sheaf->size]))
-> +					     &sheaf->objects[sheaf->size])) {
-> +			if (IS_ENABLED(CONFIG_DEBUG_KMEMLEAK))
-> +				memset(&sheaf->objects[sheaf->size], 0,
-> +				       (sheaf->capacity - sheaf->size) *
-> +				       sizeof(void *));
->  			return -ENOMEM;
-> +		}
->  		sheaf->size = sheaf->capacity;
->  
->  		return 0;
-> @@ -5430,8 +5449,10 @@ kmem_cache_alloc_from_sheaf_noprof(struct kmem_cache *s, gfp_t gfp,
->  
->  	ret = kfence_alloc(s, s->object_size, gfp);
->  
-> -	if (likely(!ret))
-> +	if (likely(!ret)) {
->  		ret = sheaf->objects[--sheaf->size];
-> +		kmemleak_erase(&sheaf->objects[sheaf->size]);
-> +	}
->  
->  	/* add __GFP_NOFAIL to force successful memcg charging */
->  	slab_post_alloc_hook(s, gfp | __GFP_NOFAIL, 1, &ret, &ac);
-> -- 
-> 2.53.0
+> [Severity: Medium]
+> Does this miss flushing pending vtime when a task migrates from a nohz_full
+> CPU to a housekeeping CPU before exiting?
 > 
+> vtime_task_switch() only calls vtime_task_switch_generic() when
+> vtime_accounting_enabled_this_cpu() is true.  On housekeeping CPUs,
+> tick_nohz_init() does not enable context tracking, so that check returns
+> false.
+> 
+> If a task accumulates sub-tick vtime on a nohz_full CPU and later exits on a
+> housekeeping CPU, finish_task_switch() -> vtime_task_switch() bypasses this
+> flush and up to TICK_NSEC of pending vtime is lost.
+
+Right.
 
 -- 
-Cheers,
-Harry / Hyeonggon
+Frederic Weisbecker
+SUSE Labs
 
