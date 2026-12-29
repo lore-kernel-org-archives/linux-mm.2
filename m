@@ -1,100 +1,112 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 946C4606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 16:59:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2C586606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 17:17:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=IukCu/Mk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+0r+toq
 Received: by kanga.kvack.org (Postfix)
-	id 8ABA86B05B6; Tue, 29 Dec 2026 11:59:11 -0500 (EST)
+	id 10C646B00EF; Tue, 29 Dec 2026 12:17:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 85B896B05B7; Tue, 29 Dec 2026 11:59:11 -0500 (EST)
+	id 096576B05B0; Tue, 29 Dec 2026 12:17:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 771B96B05B8; Tue, 29 Dec 2026 11:59:11 -0500 (EST)
+	id E9F316B05B2; Tue, 29 Dec 2026 12:17:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 0E88C6B05B6
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 11:59:11 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id EC634A8757
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 16:59:08 +0000 (UTC)
-X-FDA: 85597630776.23.7AA6599
-Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 342CA160007
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 16:59:06 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b="IukCu/Mk";
-	spf=pass (imf08.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.112 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com
+	by kanga.kvack.org (Postfix) with ESMTP id B33C66B00EF
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 12:17:35 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 24364809B3
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 17:17:35 +0000 (UTC)
+X-FDA: 85597677270.17.D1FC768
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 5367920006
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 17:17:33 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=T+0r+toq;
+	spf=pass (imf31.hostedemail.com: domain of frederic@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=frederic@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798563547;
-	b=ttPoo32PU5wZNuR7FQz1qLLy7+U9RmDsJLO2RLsOi9AxC8n84T+vRdz4/ZXkYsNvQYluAY
-	pWDsarmmyMMt5TKKLoLWMIARHiPPmN11aB3v1jMGcrsc82o12H++DUB4tkpZrRbMqZ69oU
-	lwtrE+fUM7tI8lu8snlwBajgvU3vfFI=
+	t=1798564653;
+	b=Z/kYJ7jSDB90v7mj5n/iuE37AQqcaEPDCsXsO3rEfh364EHMlP7px0WxAS44Y18qMNhnm5
+	kn9CG2MVZADBSQ1ToB/stBl1Hjq8/APb/cfgbnzss3MNpeNszgcfL4Nww5HeWKewyjtXpU
+	nHAyTCCjpA2d27eGzwd09qKW9ZpV7wg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798563547;
+	s=arc-20220608; t=1798564653;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=kGBJxrnLxfok1XRJ/c3SIH2VygH6aLsXcobIBFzp0SM=;
-	b=AncbG++1Tb3hi/SBF82hxjNCCLmck5f6meye37ocRHgcislyHOCKa/upL4hee7VCp17pbp
-	PaJ/I1Wsa9LyifPFdQ3xRn2UwqxUcXcr9wdO78xXXJBJ7lhcGs5G0/8HrZfQgBtXEldVto
-	KTf4nvKqa8hAfmzRd0xEbhTCto2av3k=
+	bh=6BlRQD+6ul36cJG3iXMPA04n+snJTSM4RbDD8y7jIvk=;
+	b=JL+6GlVOyrz+ISk3YNn/8pswmagNB83Ycjr+/FUakbfWK+J/GpR4Ot6xlcchy9xQ3nzt4Y
+	YuzlD1xhW58uDlcc2Fbb6IoInKZvL32t7l4aBtF0mvBz2zbHCquHlWecLPGdaVWQx7SIXw
+	wbAJ7v1iSfp3yKDrdqg8aXzvlGxwDQ0=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b="IukCu/Mk";
-	spf=pass (imf08.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.112 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1798563541; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=kGBJxrnLxfok1XRJ/c3SIH2VygH6aLsXcobIBFzp0SM=;
- b=IukCu/MknSd782TqyJjPsewKWUF2FfVVtTWh1sNEITJfkZsHb2kKXJB/a5b7OTW6iZ+omU
- CbU8vgc1armurjmPBrLLpqNxHomfC7U5J+Hf8Tj4/0zoiHg3aIPSVIqN1mqn0Dor3vR3Ml
- pmdUA64u67YxXYxmU1UW/CRhnE6j5Z5SA5ZxVGbX1VOBInlDrIX5x2HTOTYaQhMpVnmdSm
- 2Dhc64A2uKDqpfNDcWEDXrdZdu+Os2XmBo7G6at+yi5gsMRVe9Ev5CgW8nWypDmVe9SulT
- /M5NGlytlYc3MgaXPZejjCf0uBtiYLq35RLnFqI0pdTHMd2sRDdy0GO3mYewbw==
-Date: Wed, 30 Dec 2026 00:57:35 +0800
-References: <20261227101357.990838-1-liuxiang.277@bytedance.com> <CAGsJ_4yyy+8fhnujfsHJffwSJKqTKL66Gxe1KfwgSDxzpS28OA@mail.gmail.com>
-In-Reply-To: <CAGsJ_4yyy+8fhnujfsHJffwSJKqTKL66Gxe1KfwgSDxzpS28OA@mail.gmail.com>
-Content-Transfer-Encoding: 7bit
-Cc: "Xiang Liu" <liuxiang.277@bytedance.com>, 
-	"Andrew Morton" <akpm@linux-foundation.org>, 
-	"Ridong Chen" <ridong.chen@linux.dev>, 
-	"Johannes Weiner" <hannes@cmpxchg.org>, 
-	"Michal Hocko" <mhocko@kernel.org>, 
-	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
-	"Qi Zheng" <qi.zheng@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, 
-	"David Hildenbrand" <david@kernel.org>, 
-	"Lorenzo Stoakes" <ljs@kernel.org>, "Kairui Song" <kasong@tencent.com>, 
-	"Axel Rasmussen" <axelrasmussen@google.com>, 
-	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
-	"Baoquan He" <baoquan.he@linux.dev>, <linux-mm@kvack.org>, 
-	<linux-kernel@vger.kernel.org>
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=T+0r+toq;
+	spf=pass (imf31.hostedemail.com: domain of frederic@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=frederic@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 213F14358C;
+	Tue, 29 Dec 2026 17:17:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84CC71F000DB;
+	Tue, 29 Dec 2026 17:17:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798564652;
+	bh=6BlRQD+6ul36cJG3iXMPA04n+snJTSM4RbDD8y7jIvk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=T+0r+toqKFPuexJgkiNBrt8iROa3XInC7hY5mbc6Nz+MC/Sriu8FqS9rqfJzeqUkq
+	 JocQ9P7C/+8jAjwv9SiAfkkWWAtSJCywHvUqGJXzV6adf8cVDZ6XdE8BvdxarqAtN+
+	 Uw1Yn7q7dTws4GqjfNh0m3bmft7i6ns/a6g4MnZFcJFRdlAAELIFBpYMJsSKfkBeJ8
+	 xbjD65R+tDbwhqGa9avKyqK3UpIfDKuerMeAbv9XO4IOog4jKbgqe3YdIWhzwOEUr9
+	 7MGb5pTeJGnxVdbHPvd78J08LqIwY43Rmvx/QOmovbcGewLhoIfn05I7oYa6Nq8x7A
+	 Gu6EoHGnj0X5A==
+Date: Tue, 29 Dec 2026 18:17:28 +0100
+From: Frederic Weisbecker <frederic@kernel.org>
+To: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+Cc: Kees Cook <kees@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	David Hildenbrand <david@kernel.org>,
+	Rik van Riel <riel@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+	Frederic Weisbecker <fweisbec@gmail.com>,
+	Wanpeng Li <wanpeng.li@hotmail.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Ingo Molnar <mingo@kernel.org>,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [PATCH v2 4/4] sched/cputime: Include all pending vtime in the
+ kcpustat readers
+Message-ID: <azPrKOZ7IUWcyHfK@localhost.localdomain>
+References: <20261223131830.478701-1-keisuke.nishimura@inria.fr>
+ <20261223131830.478701-4-keisuke.nishimura@inria.fr>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Subject: Re: [PATCH] mm: vmscan: do not rotate locked folios to the LRU tail
-Message-Id: <20261229165735.1336595-1-liuxiang.277@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
-To: "Barry Song" <baohua@kernel.org>
-From: "Xiang Liu" <liuxiang.277@bytedance.com>
-X-Lms-Return-Path: <lba+26b33e6d3+6712e2+kvack.org+liuxiang.277@bytedance.com>
-X-Mailer: git-send-email 2.20.1
-X-Stat-Signature: qac1kr64fincjqp6m93cuzs4xwbnk98a
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261223131830.478701-4-keisuke.nishimura@inria.fr>
 X-Rspam-User:
-X-Rspamd-Queue-Id: 342CA160007
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798563546-272065
-X-HE-Meta: U2FsdGVkX1+9fDibmkgHVwSjUSzSVurCeXmo/ie8HLH/KAPVWO2xKX5/7gppWMok7dfBozxl6+zIQouiyuNX5VNAJ7/1aXGNq+HcBR1samF+/J0YAwBNAMmQ4KUul+2z4hXe84Snt2P6o4RP6vyEntVx6BtnVj38rZKPkF5NvhzXasVt6PPOzOTTGpEYVC97Yvc1Gq5N2nYrxmTfOnV9hG3nzZ4K2uRJIZJd7nSide3LK1etBvH9hWnwLQs2NpkEFFarHsmCgxxUGrut/i7voJc7ONrcNA3obKOjJmCnST8TDIB7/NwKCuc3gFKrXwQp3Wrc+lV/0tE0516i3U7Dn6DXxSCwDGTzagu9naK72yi202qLUK+bzpokMQaI0f1WFmHaVctXBvnlx66Ym2/LVtHH3hEXRXARptDAoB7OnEcfvtTdqQtUPGzaFNcjnUxVMoHmguZ/TEFQn3NVaZ6aqLjCk4fxxrqHy2aG8owtRqPUq+ooEKrRNL/Aujot/iBJDOZOeSGqJQQjAW9OVaa03GTD+j/CqEN8ZcpXidh3W9ldSby6kb3Pd3m4pV78fESC8bJRZCAfXDVV1cnYoPmsRWwrF76Ol7LW9Oyi3T6XAA/RXDN00pm9pUfEf1y+xMCK84iUiqhICygm+3vX5+wm4vjyyQgRBQY53rVKnSurzP7bWiYaF7dw0I6SObIVncLzbUKpGOek/sAhlF6/1wqDvuicx2Z8d/LTrxuwpWDPjISRGGUDx4tA7fR/JAzbQbZ3yPcstbR+IbtACeezPqR0gPH5BebEhkYoMZxMBeAEB99kB0PHlUG4YfV6gs6JPGaUF0av3p8DaZqZ0NDuNrDJrXh0ZiijhXHuoN/ieSekKaOkHPW6WBWcBuffuhbn30GemDPTG51gmGF5q4YmReWzBzl8J+bknWAq0Sb3utwC0frERZvrpaepgyROPLHmXRb9qE8yeW8dwr7BmS0QQxX
- eqL2JH90
- ugJyGh6eEWOm9zx08hY/7zFo3Mv07oy14DHTILG3EqcrV13LToZHug/jJNtNp55oUcznPvEXtRXr+3KH78bpwwNAaYuDh85G8SiKWMpC9SupDwT8QTDxDegs05mHIU75d8dX40SQzbYwmMOTn5M2pQRr/bm+UBsXqjAwmYBtWOZMbwmPxKhYjrgPPZl/i26kmdipLRYb9NT83c1mSAaUxW+v3v+KEQmvuV2Rw81U4Q0XOo0cGmTGINa7rCdbN/4xQw+8Er3+o2h5lY6gs/MXQRW3YQ/J5HgmsfHeSqjQQ7ET3QwbLds/VtxX7fcMY6wowlvagptj36hfLhsoiRZD1Wfi2DxwiSAyqrFm0k7JwdhQmzEoDvd7/Myz65dQvK+Uz1PqPz+VMTxu8zwcnnViDPxNBcG6jkU5Y/4Eh
+X-Rspamd-Queue-Id: 5367920006
+X-Rspamd-Server: rspam03
+X-Stat-Signature: 5a8ed7zz4itajj3hawfqmzzd7m9zf3qo
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798564653-195218
+X-HE-Meta: U2FsdGVkX1+UOe2uZ1RJi5z2P+ugQRGMeeSCqVawweOCCOP8jMGrPvsXFQ0/LLIRaml7GiQSntKx9nhcWqEZHZpVs9XP8OqCX7snd6C4wVNDeE93xaNBFzJ0BNLdWFDfFwouaZmVT9bDC5n9utmEquIi1Xtyu/AAUw+9nvKPpUf5ug5TBiot90Dx/LfQbwGV3d4fNdl6Rj8+mu3W14oqL33eaboqtYNGxxa+y7J9+RAUgI35IS0m3QLjnLoubliOpl60A8GeEUHSydSWSD1Es8ocFooHtXDELdaCTJO6dmKmHYgx0804AuSrGD+HOKI79sM1dYagHyHtwjbBSAcn67Yik43Dd4Bu9pXdAMz3qaL9L+nGUsLyMlIiqqvIyP7EsFt7kYCWSD0c04p3n9iTUEOp0i84iiUtPhjjvUh/avTpGU6NggrCycZQcfpZYtbjX8FLD587NCO+0AZYvfXgnSVbIbB1cmv/X2dnua6a3jB6AwJIWeYGAxRxxF/Rd/Ye/uz0mW3u1aEFdTjTBj3cvI3cwZTmhGV1qhgfmQ7TK2DyKTCAOUSPO5UZi+yNwTiV3bvI1M5gte1wClPxvjsUuJlhLoKQ64cpLQINP7k6hsNjvjzS3gMQE/qyJaiTkj7QFZf4QDECT06cnpTaUFSDFvw6PkerwYs8T9zxNIf1GEmB3cK970StEAIVCwu7+nbTUyIUS/Lj3o9zHYx4Ex5UBaCzrh1fHVcjsAue0M832Zxn18wUNDmnZArytSseyJjLxK131PYWcDNQUYD7yzmar4K7yxTlKhSuZqcYomWbuVsW7Kt0FbH0fMCKaiDP23BHUzxsEzXr+C/GsO0FNI570C6PuzzrsmF7aqFHt3/7/5qhdqgH9eHBj6rR8dfysDgtJ+e3HhQVxZ8gGW6FXYrpX2d0c2eAR2t5NCi9DRobHb3d077dtMRCiwDYvMzL2cAavjAx+rd15s4lDTs5kaS
+ r0gdXgMM
+ pYjLUYDfXuziGSYDhigBL2f69JMfNddPHfOyoVpmG1RE9RHfaHeOjoze+1UQjCHZ7lSKfK0hs5ujJNEX+p/+eqO9zQaEifx0p8IvJD7wWur+3Pv+aAciGoDfjHyoOmhracYHs7LvB1rsVi125T8nJSJz6/0bZltKsJE6QAk7i6TsLfXC/tfL4y4FQMdCxGwXsgg8ji2U5511S3nEQYDuZXtisBbk7YgP/v1cITDbQRnsZ6CnLtO0AoKVAKPJZeSnTgkINb9qKa/sfBWZMwZw1Sp4FHoDWAmIgGfa4w5nZkgHUM+Jr4XoyfWQJNK4iaob/0Bgx+TiIntsTFfa30QI0p+wv+4aqh8yCTgG4qCQCo51mGQwv9W3At0WGKHgQLnS0JNuUOuXOEbnfg9s33/dOB0aNWYfOVwb5oINPaw+LdD4wWWRDwCkwd/L/FgbL8EzYbziCbbgbHA2sFHwPSMF3aHm32w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,102 +115,137 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 28 Dec 2026 03:23:44 +0800 Barry Song <baohua@kernel.org> wrote:
+Le Wed, Dec 23, 2026 at 02:18:34PM +0100, Keisuke Nishimura a écrit :
+> The kcpustat readers only include pending time for the current vtime
+> state. For example, pending user time disappears from kcpustat when the
+> task enters the kernel, so the reported values can go backwards.
+> 
+> Add all pending user, system, and guest time of the task running on the
+> CPU.
+> 
+> This does not address the pending time of tasks that have been switched
+> out, which is not visible in kcpustat until they run again.
+> 
+> This is based on the kcpustat part of Frederic's earlier proposal [1].
+> 
+> This bug was found with the help of verification and testing. I used
+> coding agents to help write this patch.
 
-> Reviewed-by: Barry Song <baohua@kernel.org>
->
-> Does MGLRU have a similar issue, although less severe since it only
-> retries once? Could you investigate this further?
->
-> evict_folios():
->
->                 /* retry folios that may have missed
-> folio_rotate_reclaimable() */
->                 if (!skip_retry && !folio_test_active(folio) &&
-> !folio_mapped(folio) &&
->                     !folio_test_dirty(folio) && !folio_test_writeback(folio)) {
->                         list_move(&folio->lru, &clean);
->                         continue;
->                 }
->
-> If MGLRU has the similar issue, namely an unnecessary retry for folios
-> undergoing readahead, could you send a separate patch to fix MGLRU?
+So the problems are:
 
-Hi Barry,
+1) kcpustat can go backward because, depending on the context, subtick
+   accumulation is included or not.
 
-Thanks for the Reviewed-by!
+2) subtick deltas from tasks that are no longer on the CPU may have been
+   included before but are not anymore.
 
-Yes, MGLRU's evict_folios() does have a similar issue.
+The thing is, subtick deltas should always be ignored by kcpustat readers
+because we never know on which CPUs they will eventually be accounted.
 
-Looking at the git history, commit 359a5e1416ca ("mm: multi-gen LRU:
-retry folios written back while isolated") introduced this retry path
-with the intention:
+Would something like the below work?
 
-  "After evict_folios() has finished an entire batch and before it puts
-   back folios it cannot free immediately, it retries those that may
-   have missed the rotation."
+Thanks!
 
-That commit explicitly excluded folio_test_locked(folio) from the retry
-condition (and sort_folio() also skipped locked folios at the time).
-Later, commit 4d5d14a01e2c ("mm/mglru: rework workingset protection")
-inverted the retry check in evict_folios() and simplified sort_folio();
-its changelog only discusses reworking PG_workingset and
-PG_referenced/LRU_REFS_FLAGS and does not mention locked folios, so
-dropping folio_test_locked(folio) looks unintended.
+diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
+index 17f3cbd5d403..f24cc319c2d7 100644
+--- a/kernel/sched/cputime.c
++++ b/kernel/sched/cputime.c
+@@ -861,6 +861,10 @@ void thread_group_cputime_adjusted(struct task_struct *p, u64 *ut, u64 *st)
+ #endif /* !CONFIG_VIRT_CPU_ACCOUNTING_NATIVE */
+ 
+ #ifdef CONFIG_VIRT_CPU_ACCOUNTING_GEN
++
++/* Roughly 1 msecs */
++#define VTIME_FLUSH_THRESH BIT(20)
++
+ static u64 vtime_delta(struct vtime *vtime)
+ {
+ 	unsigned long long clock;
+@@ -895,7 +899,7 @@ static void vtime_account_system(struct task_struct *tsk,
+ 				 struct vtime *vtime)
+ {
+ 	vtime->stime += get_vtime_delta(vtime);
+-	if (vtime->stime >= TICK_NSEC) {
++	if (vtime->stime >= VTIME_FLUSH_THRESH) {
+ 		account_system_time(tsk, irq_count(), vtime->stime);
+ 		vtime->stime = 0;
+ 	}
+@@ -905,7 +909,7 @@ static void vtime_account_guest(struct task_struct *tsk,
+ 				struct vtime *vtime)
+ {
+ 	vtime->gtime += get_vtime_delta(vtime);
+-	if (vtime->gtime >= TICK_NSEC) {
++	if (vtime->gtime >= VTIME_FLUSH_THRESH) {
+ 		account_guest_time(tsk, vtime->gtime);
+ 		vtime->gtime = 0;
+ 	}
+@@ -949,7 +953,7 @@ void vtime_user_exit(struct task_struct *tsk)
+ 
+ 	write_seqcount_begin(&vtime->seqcount);
+ 	vtime->utime += get_vtime_delta(vtime);
+-	if (vtime->utime >= TICK_NSEC) {
++	if (vtime->utime >= VTIME_FLUSH_THRESH) {
+ 		account_user_time(tsk, vtime->utime);
+ 		vtime->utime = 0;
+ 	}
+@@ -1141,6 +1145,7 @@ static int kcpustat_field_vtime(u64 *cpustat,
+ {
+ 	struct vtime *vtime = &tsk->vtime;
+ 	unsigned int seq;
++	u64 delta = 0;
+ 
+ 	do {
+ 		int state;
+@@ -1163,37 +1168,39 @@ static int kcpustat_field_vtime(u64 *cpustat,
+ 		switch (usage) {
+ 		case CPUTIME_SYSTEM:
+ 			if (state == VTIME_SYS)
+-				*val += vtime->stime + vtime_delta(vtime);
++				delta = vtime->stime + vtime_delta(vtime);
+ 			break;
+ 		case CPUTIME_USER:
+ 			if (task_nice(tsk) <= 0)
+-				*val += kcpustat_user_vtime(vtime);
++				delta = kcpustat_user_vtime(vtime);
+ 			break;
+ 		case CPUTIME_NICE:
+ 			if (task_nice(tsk) > 0)
+-				*val += kcpustat_user_vtime(vtime);
++				delta = kcpustat_user_vtime(vtime);
+ 			break;
+ 		case CPUTIME_GUEST:
+ 			if (state == VTIME_GUEST && task_nice(tsk) <= 0)
+-				*val += vtime->gtime + vtime_delta(vtime);
++				delta = vtime->gtime + vtime_delta(vtime);
+ 			break;
+ 		case CPUTIME_GUEST_NICE:
+ 			if (state == VTIME_GUEST && task_nice(tsk) > 0)
+-				*val += vtime->gtime + vtime_delta(vtime);
++				delta = vtime->gtime + vtime_delta(vtime);
+ 			break;
+ 		case CPUTIME_IDLE:
+ 			if (state == VTIME_IDLE && !cpu_has_iowait(cpu))
+-				*val += vtime_delta(vtime);
++				delta = vtime_delta(vtime);
+ 			break;
+ 		case CPUTIME_IOWAIT:
+ 			if (state == VTIME_IDLE && cpu_has_iowait(cpu))
+-				*val += vtime_delta(vtime);
++				delta = vtime_delta(vtime);
+ 			break;
+ 		default:
+ 			break;
+ 		}
+ 	} while (read_seqcount_retry(&vtime->seqcount, seq));
+ 
++	*val += delta & ~(VTIME_FLUSH_THRESH - 1);
++
+ 	return 0;
+ }
+ 
 
-Today, cold file readahead folios and cold swap-in readahead folios land
-directly in the oldest generation (min_seq) via lru_gen_folio_seq(), so
-scan_folios() can isolate them while read I/O is still in flight.  In
-pass 1 of shrink_folio_list(), folio_trylock() fails and leaves them on
-the put-back list with !active, !mapped, !dirty, and !writeback.
-Without !folio_test_locked(folio), evict_folios() moves them to the
-clean list and runs a retry pass:
 
-  1. If the read I/O is still in flight (the common case, since the
-     window before goto retry is typically short, mainly
-     move_folios_to_lru() on the remaining rejected folios), pass 2
-     fails folio_trylock() again and wastes an extra
-     shrink_folio_list() and move_folios_to_lru() round-trip (including
-     another lruvec->lru_lock acquisition) while still putting the
-     folio back to the LRU anyway -- even on a file batch that had no
-     rotation-missed writeback folios.
-
-  2. Even if the read I/O happens to complete between the two passes,
-     when no reader or faulter has grabbed a reference yet (since
-     readahead_folio() and swap readahead drop their temporary
-     reference on submission), pass 2 may lock and immediately evict
-     the freshly read-in folio before it is consumed, whereas skipping
-     retry would simply put it back (e.g., into scanned_seq + 1 when
-     scanned_seq < max_seq) instead of retrying it immediately.
-
-Separately, while checking debug runs on unmodified MGLRU under NVMe
-workloads, I also noticed another group of folios entering the clean
-list and failing pass 2 -- unlocked, clean, unmapped folios holding an
-extra reference (for example, concurrent filemap_read() copying out of
-the page cache without PG_locked, or do_swap_page() after
-swap_cache_get_folio() before mapping the PTE), which fail
-__remove_mapping() (goto keep_locked) in pass 1 and again in pass 2:
-
-  - Mixed async swap + concurrent ext4 file reads: 15,886 file pages
-    were moved to the clean list, including 10,852 still-locked cold
-    pages put back after retry and 5,037 pages with an extra reference
-    (all 5,037 failed pass 2 as well).
-  - Anonymous swap workload (no file reads): 4,213 swapcache pages with
-    an extra reference were moved to the clean list and failed pass 2.
-
-That said, I have not yet investigated all the extra-reference paths
-thoroughly enough to evaluate the tradeoffs or potential regressions
-(such as the cost of checking folio_expected_ref_count() or any corner
-cases), so I cannot draw a firm conclusion on whether the
-extra-reference part is worth changing yet.
-
-For now, I'll focus on verifying the locked-folio case on MGLRU and
-follow up with a separate patch to restore !folio_test_locked(folio)
-first (while keeping in mind not to copy classic LRU's
-!folio_test_referenced() check, since MGLRU uses PG_referenced as bit 0
-of folio_lru_refs()).  I can look into the extra-reference cases
-separately once I've studied them further.
-
-Thanks,
-Xiang
+-- 
+Frederic Weisbecker
+SUSE Labs
 
