@@ -1,134 +1,133 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6F308606A330
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 01:32:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3ADA1606A689
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 01:34:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F2xyqDiH
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=EX4FBIjK
 Received: by kanga.kvack.org (Postfix)
-	id 95D456B05CB; Mon, 28 Dec 2026 20:31:35 -0500 (EST)
+	id 08A7D6B05D2; Mon, 28 Dec 2026 20:34:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 933CE6B05CC; Mon, 28 Dec 2026 20:31:35 -0500 (EST)
+	id 03B536B05D3; Mon, 28 Dec 2026 20:34:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7FBD06B05CD; Mon, 28 Dec 2026 20:31:35 -0500 (EST)
+	id E464B6B05D4; Mon, 28 Dec 2026 20:34:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 4E6156B05CB
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 20:31:35 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id BD4B3140730
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 01:31:29 +0000 (UTC)
-X-FDA: 85595293098.14.C44C9A2
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 0294880003
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 01:31:27 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=F2xyqDiH;
-	spf=pass (imf02.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id BB0396B05D2
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 20:34:32 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 0CE8BA83FA
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 01:34:32 +0000 (UTC)
+X-FDA: 85595300784.04.9D6F13F
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 5D6A220007
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 01:34:30 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=surriel.com header.s=mail header.b="EX4FBI j";
+	spf=pass (imf03.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com;
+	dmarc=pass (policy=quarantine) header.from=surriel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798507888;
-	b=hGqihflko5k04XKVP3pPVBuuUVA1T8wgX9oj6Z3emhLpCi1YVFwAgJd6dfFZIRQo8sQ74q
-	yBGDigEDT+EB0/sFLnhOanlFBMhfZ9R8Oi+AKnmNPDA+Rk0Q9zkztPpK1GRDWKuTD66lVz
-	LFrh/dc7JqFKW0rX9NZ+1LC9g1xQSIc=
+	t=1798508070;
+	b=FGxBAd+mSAy6vPO1/b2stvS3s6mK6Rl2YSDWR2+KAT4DL9q0fgq73zUy9vjWxy8XvSWPxT
+	gdo0KxyDDB9h/PXz52Z+BzNClvd17mHQeGWSTSvLdZAtqaiKhF8nVA7xceipAUbfcU+r8Q
+	fypDtnw9XvTTgrWloGVQF3Acl4faVMk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798507888;
+	s=arc-20220608; t=1798508070;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=i8M6o02COTH233czR5mipcJljMeWryqkM6OgPafqNCc=;
-	b=4u4TY8wC/djDj7SfJTnvNLG/W+6OKJm0OKkG7CZfLRMHAKLxOdqGaTIs0dJkdH9F2bI21m
-	AJYZqiaKyA0zxlIkDhVe3iA7W3uk0qksmluTT8A3k6yQ7fnWT7r1zzyr/fAhpwJ33dzTZ+
-	1ShGltOaII5oI0t5ulYLHrGOtBih9d8=
+	bh=W2Ngngz2JPXy0yxDpqZ6Y3+nlp3IgKBKQ85xMd/yDxI=;
+	b=Z+w2UGcIDsLb9kLtPdOSNAIzuJrumjgWYjBuDkHbIsnQovYS9QNMJR/F2wH/QQjzZjzGLb
+	Zy8czjPxDd6jzzGWHPo1pCygJwCGxscC0zw3lWcUx8InKgEhf0hGY+LnwHJcj3T/6ecL7m
+	G8LcWCQOQWMWz6TXLkiDkGJWzw82VcI=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=F2xyqDiH;
-	spf=pass (imf02.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 56AE640B55;
-	Tue, 29 Dec 2026 01:31:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3257E1F008B5;
-	Tue, 29 Dec 2026 01:31:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798507887;
-	bh=i8M6o02COTH233czR5mipcJljMeWryqkM6OgPafqNCc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F2xyqDiHVbQAUp2FMugeUfjdQeHQeG27GLrhzQMZeE3UojWgWhHCeVeUYXdEvS1Ed
-	 FlustK9f5fMXUCnA5KrW+7G7KHePrB9hTQiaNz0wRSoHJQgkMWR00Cf/AeF39UYDB9
-	 8+ugmzxYfwCuJ6tOLJcyoWk5gFgizlmKVmOhAbgaMeuUQr/9go8LX7le7MhPgZrFhY
-	 F2dX6DANTjwZAMQgaPQdtOyowOrbv/szJvV6dXiT6MXrgD1zPxatJVcoV8HVVJruXk
-	 xdBFMgw+hZ0d9kxL00b6YUVgLzXRxgbuoaNVJeTxwMYX0rP41iUdIOx+HBizNUVHC1
-	 M+Is1gLhnBcBg==
-From: Pasha Tatashin <tatashin@kernel.org>
-To: akpm@linux-foundation.org,
-	artem.bityutskiy@linux.intel.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	david@kernel.org,
-	dmatlack@google.com,
-	graf@amazon.com,
-	juri.lelli@redhat.com,
-	kexec@lists.infradead.org,
-	liveupdate@lists.linux.dev,
-	luto@kernel.org,
-	mingo@redhat.com,
-	pbonzini@redhat.com,
-	peterz@infradead.org,
-	pratyush@kernel.org,
-	rafael@kernel.org,
-	seanjc@google.com,
-	ssengar@linux.microsoft.com,
-	tglx@kernel.org,
-	tim.c.chen@linux.intel.com,
-	tony.luck@intel.com,
-	vincent.guittot@linaro.org,
-	vinicius.gomes@intel.com,
-	x86@kernel.org
-Cc: bsegall@google.com,
-	dietmar.eggemann@arm.com,
-	eddie.dong@intel.com,
-	hpa@zytor.com,
-	kprateek.nayak@amd.com,
-	kvm@vger.kernel.org,
-	lenb@kernel.org,
-	liam@infradead.org,
-	linux-acpi@vger.kernel.org,
-	linux-edac@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-pm@vger.kernel.org,
-	mgorman@suse.de,
-	mhocko@suse.com,
-	mtosatti@redhat.com,
-	riel@surriel.com,
-	rostedt@goodmis.org,
-	rppt@kernel.org,
-	sheng@linux.intel.com,
-	vbabka@kernel.org,
-	vschneid@redhat.com
-Subject: [PATCH v3 19/19] mm/vmstat: Avoid redundant per-CPU stat_threshold writes in refresh_zone_stat_thresholds()
-Date: Mon, 28 Dec 2026 20:30:19 -0500
-Message-ID: <20261229013019.4014719-20-tatashin@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-In-Reply-To: <20261229013019.4014719-1-tatashin@kernel.org>
-References: <20261229013019.4014719-1-tatashin@kernel.org>
+	imf03.hostedemail.com;
+	dkim=pass header.d=surriel.com header.s=mail header.b="EX4FBI j";
+	spf=pass (imf03.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com;
+	dmarc=pass (policy=quarantine) header.from=surriel.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=W2Ngngz2JPXy0yxDpqZ6Y3+nlp3IgKBKQ85xMd/yDxI=; b=EX4FBI
+	jKX+jO+VkyGsjbcJWMYbbrjYK5QXdDqplpQFjwfwvFRWWy9fXUg0jWJgIfz1VOFML7iji1ujZbca4
+	j/N37kX2yZnQexT0xdINKuRM97CvM3gQ86lt1ZcFCCsQigPq0YXkt9uhVeYVL75aK1wbtPEKtlfrb
+	ycp+uJGQAOHlK3unF9VO+Cv5tQtz9bOnogy6g98B4Y2tx2HIQtMHBJDvYTDBAuUOB3PVfn7tBd1OW
+	Zu1Knj2E0KEfQzU5c51t34b9IrkobfAsExDxTcH+HHbE3kMEOhgmva+1to6s9TPUrQzAgpQW2NQnh
+	7ylyN7OJkQ9DAY0Khdh2lVG4+Bmw==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.1)
+	(envelope-from <riel@surriel.com>)
+	id 1xiM6A-00000009sdW-3TTK;
+	Tue, 29 Dec 2026 01:33:58 +0000
+Message-ID: <2b677de36830a90ad41bd9b105f9c38c0703d939.camel@surriel.com>
+Subject: Re: [PATCH 1/3] mm/vmscan: wait for a contended rmap lock before
+ giving up on reclaim
+From: Rik van Riel <riel@surriel.com>
+To: Barry Song <baohua@kernel.org>
+Cc: Matthias Goergens <matthias.goergens@gmail.com>, 
+	akpm@linux-foundation.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org,  David Hildenbrand	 <david@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett"	 <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo	 <harry@kernel.org>, Lance
+ Yang <lance.yang@linux.dev>, Johannes Weiner	 <hannes@cmpxchg.org>, Michal
+ Hocko <mhocko@kernel.org>, Qi Zheng	 <qi.zheng@linux.dev>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Kairui Song	 <kasong@tencent.com>, Axel Rasmussen
+ <axelrasmussen@google.com>, Baoquan He	 <baoquan.he@linux.dev>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Minchan Kim <minchan@kernel.org>,
+ Oleksandr Natalenko <oleksandr@natalenko.name>, Brian Geffon	
+ <bgeffon@google.com>, Steven Barrett <steven@liquorix.net>, Suleiman
+ Souhlal	 <suleiman@google.com>, Yu Zhao <yuzhao@google.com>
+Date: Mon, 28 Dec 2026 20:33:58 -0500
+In-Reply-To: <CAGsJ_4yRBfKiiRc=pXswLukDi2yqteCks6cB+yMije=ANFtk_g@mail.gmail.com>
+References: <20261227122107.169580-1-matthias.goergens@gmail.com>
+	 <20261227122107.169580-2-matthias.goergens@gmail.com>
+	 <CAGsJ_4x4C3fZjPFKfecu+MRwJkJ2S4X3k8TLu3Qqgdq7Dj2f8Q@mail.gmail.com>
+	 <CAGsJ_4zezi+HyztTteNKD=AarNYVTPe+wdUwmy+1Gohzu=GNPg@mail.gmail.com>
+	 <cd126f77379fc97ee1c340c1cc40181202505e89.camel@surriel.com>
+	 <CAGsJ_4yRBfKiiRc=pXswLukDi2yqteCks6cB+yMije=ANFtk_g@mail.gmail.com>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 0294880003
+X-Stat-Signature: azeo69s38et9mcztsmhcy7ms33gbm5xg
 X-Rspam-User:
-X-Stat-Signature: kzcsgk96pu8iepgt87bdjqy3atwf8yd3
-X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1798507887-784746
-X-HE-Meta: U2FsdGVkX1+JSH/mkoFs1AbzKsx+o9UBOZoCgB4bQELq82NosUb2Wbyj5xK4UR35AIU0uR0OrsDw0BGLQLbp5pddngZXdFPgki2QRlEo6a/mC+Sv+G1Gbhc8KsXE7dtRNb6XvEkFjfgNwy1siS6pqcVskCYU4a2NefllOt757SAb0bAvMYvcHTAvX4bu0+xxIQir5EwKlJ/qWeO3V3/S/+U2tiiyRvpTOKq4SoGWBUsrNMnDrafrRID2bh6LdYT6OD11Qdjoye3t8Y6Ol+D5ZnZtfxAmYhxol2IXAAIAZ97TeEWUQeV7jQcyTYH4s7yP89IKhnOtPLwmI+YHb44nRzYiygS7mD7HkCHduggJ37EHrGq8BFSdHkbYfIous/HVzN8f5pB04p8E+jPAwr4co5Mga5JBFuZoTG4IUEQdNtR3OggjzwAjx29gfPqD5ERZHcB/2fR76Vrvkm+wwU8tKfe4TBFERZzWsnlLvTDjIbKG55oyUjYJi9XDgCw2No4cDvAa5t44nSnaiiZRRDRhO1WUP7b7BQuTfX9GLx1FpyKcc2pO4GHMdzdCxngS6Apk1VF2xEXyDbDysT3lsqbPmljDv0FL/VKRA+xoofQKTErLGUJ/WrfS2xza0UvIOEJhnaocGkB/rUTrdARIAUlQppCjWz7WrmMraPVZjip4bEpWGI4C1ONsBT0BzDzuXdq2MDi3J7QczQfTDbRjJqavDGTV/X6cDK1gFxfvD5V5ZMua6ZeoBya1ke3gk5Af40PRBihYj+mJ2p/63biDnziOZwrLISDlDuOlDhF+oHTcwxLhdKlNz8u8e2cUmY1+pAPL1ELFi8dOOkFQacFhsVbl+MesFjbjuqe4tgW+/5eKEugC8qe84E9ns3EilTHggrVuaWYVJOViAPCwGNC8m/ftP3cJCwQpjpNFJRFWnuxvr6IyTmaPAGuTbLy0v+Z/ii6ONd/VkSH8S/BuI0xBT9M
- PHqijtVp
- lHlnNVQiK25J7I27bhVnt6rFd3uyhv3+Tee3N6+lOi7qxp6BEBktr5HdFBwDMN1nNTXu0/1iyUUoAtkL/uaLLekQOrIwzDMRJk+OQTgH8KIko5NL6olk7eYAMoM6TzjEBPAsfryDRg+MBucWGz6jixkMDI5X3gPh9dHZxFspv4zROFfSuQW653apAGIbyHSG4jyDKzpAiTplWmdqZpBSklDjavHDlNFCBHt+UKPU6p8K72hToDcSDMRQYn5CquDFjmFd04tL3VbnM3CW+J3nx0vgLr5QeW91rfPhrT4jPeTDuFEK0MimofoIf3Tpq4ZMS8yWzEkg3tCTXo8jZ1o1BB50Bmfac9bBSqNbMV3CQSZG72gkua7mVv5ELjkDX0PBN4RXL0w9k+MZ34XTX/BWrHZbZLju53T+1ls5crRkA+AIZEF2b9tvyVr1Xmn10Ky1CPiezlxKrCB0hRQTdlog5eBam6194o9/ZicZ3P++gKyVfExEet5g5K8XJMpsBN/3Ui4zwxX8oymyWXLeqbiGPA7TSJlzUXHkqXHlzMtkKq1bXCPA=
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 5D6A220007
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1798508070-292469
+X-HE-Meta: U2FsdGVkX18WsZFS6aGLgMLVn//H5Zxg7TKx8Vmet5hcIn61ZdloYPpFLVhu/z1OuVxbW8tRJwxeuI5cOpGyEwxrNnDpznTeFxbhrUMQjp0lKjcWBgtm0kXXW9CkxVHucNqBC1svarN74wunphDDWHBFMvesL7H0YTmnnohvYId0HYH8kZeWqkT2QOXPBLDmqFo+wWLfMkMGIYrxwLQ6t3wrVBOCXWJ9/BvB4869VzYRsKysox5Vk/edHAy6cAWv702foN5P0djeUCsPnVKz/zwA0cvLCP8rlgQMuWO+NzG7QNXQ87oXC6ZNxEIkM81qus/q5BeZRXnn6scXhEdPrN+O883KBT8X6t6dzLPJSK8CT2mYJooA30EQ1TTbd4IzorzoFewttsOidUQqs34wqE1GZOP/fhHKRexyQWKpwiOWvozOSW+FLr/C7PCSptApiGjJespWhoALKwSEGGUthKp4+EG59pKcrTtk1BDtxj1nImOKGCFtKhQD8/AXG/d9k0R96KjcUvo/uYVLX5mPxWL5aElT3biqtkGkKh+b6TY7nEPD+BdArd8EdF6/xPaHJsyvaFhSjYz1k4Ge3z/OnhdegZdnnIucQqpodmcD6WtQSsY5cGrIVGDlbC7Lg24oXXYRjiwhnGJy4JTiNu7zJPuVQuz85QGhDjK3sDJ9z5hzzm36IIgTZmmSzoSSGj6rr238oweCfOuuqcxo/UXvXXFxWTLPRMO5990nDFG0GN4THl+MAiRuFoL0CC+DzAiT1U2Ztho1W6SqmN5f+z0YUqYEdQ/QoLsNxSIwWzJK2g4N/+QJDYJsa3DD4Gx4nJS0fXTsbPQccZG2dwAU7kUtI6jaDNSvlCEogjEM+R8d9McGQAM6gxFyPZkd54C56hoC8E4RKRh/T6QpCmPjgxlVoxngOZJ11J8RG/4Ru1ZbA3U/36Y9iA7krsElf7NBkdOoXLgn0+BSKL8n1TbqsJ6
+ l5lVznE2
+ rQQ0grAkg10lO66fbbcrFsR++vFJhrwcivBwg/F8iNs/efzdx6bFFf/gIROexGocVer67hFWl+XAOrr5aqkKU5VmYgU5Y9lGZSpX8+MOWIOYUxD4HaoB6vk5NFh/4wBNsfKEbsj22D4tTUF/8sxFSF012Vbpmjkjv9wnz/n8ruF2bign2f99hNhyoXFAfoE4zZJ9ic6uUQYJ+RUR6AAb3zGHZZQX+3ta2RY2v63i2JuXpKbv8B702UFrVkiUUhuIT+/sP2jm3ENsE7PPXmQy1vvm4ACCL5JyNnhQO6x9XPSofgeYY/CpnDZGKCUhQnwtq2R37DZgCv6jrds4E2KTR3PXeiLV5MmcV2XVJglwagljMyqDAULMRGN/RTXz/TOz3Tdem0VWHzgfYSbhP7+xD5FGuciNSiRGeyoJaTKlvIH72SQ2UKpxKOSJaWjxN7CUnXo0QA+FG0qpqkvOP/0VI8ALbIeEr1jjuRFpKqSyTQCuoVZvXZ3vrZaEjQBzGwjBpuWwd5kHcj4mEXDvaJw2t5aDpIQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -137,130 +136,19 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Every CPU online and offline step refreshes vmstat thresholds by first
-zeroing every online CPU's per-node threshold across all nodes and then
-unconditionally rewriting every zone and node threshold inside the zone
-loop.
+On Tue, 2026-12-29 at 08:35 +0800, Barry Song wrote:
+>=20
+> That said, I think we might want to avoid adding a
+> current_is_kswapd() check as well. It may not be worth the extra
+> complexity for such an extreme case,=20
 
-In practice, the threshold only changes when the online CPU count
-crosses a power of two, and on large normal zones (>= 16 GB) it stays
-clamped at 125 once 64 or more CPUs are online. Rewriting it every time
-needlessly dirties remote per-CPU cachelines with the same value and
-briefly exposes a zero threshold on live CPUs.
+I suspect we might actually need that one.
 
-Compute each node's threshold across its populated zones first, update
-per-node thresholds once outside the zone loop, and write a CPU's
-threshold only when it actually changes (using READ_ONCE/WRITE_ONCE
-against concurrent kswapd updates).
+The rwc->try_lock field also controls whether page
+reclaim waits on the mapping->i_mmap_rwsem(), which
+could conceivably be held by some task waiting on
+kswapd?
 
-2-socket, 480-CPU Intel Xeon 6985P-C (N=479, mean of 10 runs):
-  Offline:   3.36 s ->  2.96 s (-12.0%)
-  Online:    1.97 s ->  1.84 s (-6.7%)
-  Total:     5.33 s ->  4.80 s (-10.0%)
-  refresh_zone_stat_thresholds() (cpu479 offline / online):
-    1,312.7 us -> 80.2 us (-93.9%) / 1,456.2 us -> 87.5 us (-94.0%)
-
-2-socket, 512-CPU AMD EPYC 9B45 (N=511, mean of 10 runs):
-  Offline:   2.57 s ->  2.48 s (-3.7%)
-  Online:    1.24 s ->  1.23 s (-0.5%)
-  Total:     3.81 s ->  3.71 s (-2.6%)
-  refresh_zone_stat_thresholds() (cpu511 offline / online):
-    56.9 us -> 26.1 us (-54.1%) / 38.9 us -> 28.6 us (-26.5%)
-
-Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
----
- mm/vmstat.c | 62 ++++++++++++++++++++++++++++-------------------------
- 1 file changed, 33 insertions(+), 29 deletions(-)
-
-diff --git a/mm/vmstat.c b/mm/vmstat.c
-index c6beac6be2bc..668c6f6a6937 100644
---- a/mm/vmstat.c
-+++ b/mm/vmstat.c
-@@ -280,41 +280,45 @@ void refresh_zone_stat_thresholds(void)
- 	int cpu;
- 	int threshold;
- 
--	/* Zero current pgdat thresholds */
- 	for_each_online_pgdat(pgdat) {
--		for_each_online_cpu(cpu) {
--			per_cpu_ptr(pgdat->per_cpu_nodestats, cpu)->stat_threshold = 0;
--		}
--	}
-+		int pgdat_threshold = 0;
- 
--	for_each_populated_zone(zone) {
--		struct pglist_data *pgdat = zone->zone_pgdat;
--		unsigned long max_drift, tolerate_drift;
-+		for (int z = 0; z < MAX_NR_ZONES; z++) {
-+			unsigned long max_drift, tolerate_drift;
- 
--		threshold = calculate_normal_threshold(zone);
-+			zone = &pgdat->node_zones[z];
-+			if (!populated_zone(zone))
-+				continue;
- 
--		for_each_online_cpu(cpu) {
--			int pgdat_threshold;
-+			threshold = calculate_normal_threshold(zone);
-+			/* Base nodestat threshold on the largest populated zone. */
-+			pgdat_threshold = max(threshold, pgdat_threshold);
- 
--			per_cpu_ptr(zone->per_cpu_zonestats, cpu)->stat_threshold
--							= threshold;
-+			for_each_online_cpu(cpu) {
-+				s8 *pz = &per_cpu_ptr(zone->per_cpu_zonestats, cpu)->stat_threshold;
- 
--			/* Base nodestat threshold on the largest populated zone. */
--			pgdat_threshold = per_cpu_ptr(pgdat->per_cpu_nodestats, cpu)->stat_threshold;
--			per_cpu_ptr(pgdat->per_cpu_nodestats, cpu)->stat_threshold
--				= max(threshold, pgdat_threshold);
-+				if (READ_ONCE(*pz) != threshold)
-+					WRITE_ONCE(*pz, threshold);
-+			}
-+
-+			/*
-+			 * Only set percpu_drift_mark if there is a danger that
-+			 * NR_FREE_PAGES reports the low watermark is ok when in fact
-+			 * the min watermark could be breached by an allocation
-+			 */
-+			tolerate_drift = low_wmark_pages(zone) - min_wmark_pages(zone);
-+			max_drift = num_online_cpus() * threshold;
-+			if (max_drift > tolerate_drift)
-+				zone->percpu_drift_mark = high_wmark_pages(zone) +
-+						max_drift;
- 		}
- 
--		/*
--		 * Only set percpu_drift_mark if there is a danger that
--		 * NR_FREE_PAGES reports the low watermark is ok when in fact
--		 * the min watermark could be breached by an allocation
--		 */
--		tolerate_drift = low_wmark_pages(zone) - min_wmark_pages(zone);
--		max_drift = num_online_cpus() * threshold;
--		if (max_drift > tolerate_drift)
--			zone->percpu_drift_mark = high_wmark_pages(zone) +
--					max_drift;
-+		for_each_online_cpu(cpu) {
-+			s8 *pn = &per_cpu_ptr(pgdat->per_cpu_nodestats, cpu)->stat_threshold;
-+
-+			if (READ_ONCE(*pn) != pgdat_threshold)
-+				WRITE_ONCE(*pn, pgdat_threshold);
-+		}
- 	}
- }
- 
-@@ -333,8 +337,8 @@ void set_pgdat_percpu_threshold(pg_data_t *pgdat,
- 
- 		threshold = (*calculate_pressure)(zone);
- 		for_each_online_cpu(cpu)
--			per_cpu_ptr(zone->per_cpu_zonestats, cpu)->stat_threshold
--							= threshold;
-+			WRITE_ONCE(per_cpu_ptr(zone->per_cpu_zonestats, cpu)->stat_threshold,
-+				   threshold);
- 	}
- }
- 
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+--=20
+All Rights Reversed.
 
