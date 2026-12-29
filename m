@@ -1,95 +1,88 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7017A606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 22:51:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C951A606A335
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 23:20:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9A8ynmr
 Received: by kanga.kvack.org (Postfix)
-	id 24EB56B00EF; Tue, 29 Dec 2026 17:51:21 -0500 (EST)
+	id AB3886B00EF; Tue, 29 Dec 2026 18:20:24 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1F7026B05B0; Tue, 29 Dec 2026 17:51:21 -0500 (EST)
+	id A4C816B05B0; Tue, 29 Dec 2026 18:20:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 10D416B05B1; Tue, 29 Dec 2026 17:51:21 -0500 (EST)
+	id 93B666B05B1; Tue, 29 Dec 2026 18:20:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id E090F6B00EF
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 17:51:20 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 557191606CA
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 22:51:20 +0000 (UTC)
-X-FDA: 85598518320.02.D719BFF
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 9E59580008
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 22:51:18 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=none;
-	spf=pass (imf30.hostedemail.com: domain of 3ZTk0awkbAAo289ukvvo1kzzsn.qyyqvo42o1myx3ox3.myw@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com designates 209.85.167.197 as permitted sender) smtp.mailfrom=3ZTk0awkbAAo289ukvvo1kzzsn.qyyqvo42o1myx3ox3.myw@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	dmarc=fail reason="SPF not aligned (relaxed)" header.from=appspotmail.com (policy=none)
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 69B8E6B00EF
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 18:20:24 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id C9B9440ACA
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 23:20:23 +0000 (UTC)
+X-FDA: 85598591526.23.D7CCF7B
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 2CF98180005
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 23:20:22 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=k9A8ynmr;
+	spf=pass (imf06.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798584678;
-	b=BNc4bz6MR9YDcjx2PVd7UGiP4srL5DIEEiqxaDlar7EsmXlxnGJWzWOYt7jqfmRudRHQdl
-	KgBJc64+8trvj/MJHiszz28viZEmYfX6UaNY1maAWLsMJ1QRRsDlowr30YZGMcnw7a0YsJ
-	R+M9r51CLwoMbp9rmrOw/GDhPn2+l9w=
+	t=1798586422;
+	b=Q3WyZQt1HarSQC2SpZYXZvO6wLWdoW/42HkUIcGCzY5b24v5JHI/DSA6M47na4RY+OOddw
+	5Znu0QEcpzYS/gB9HIHEyaMKS8uL0t7YQjP4uPlWsBNqewaZtANXvr9ucWLQ9DfKXabKuJ
+	G0YsLWAzp3Zuwp2OKVe2y2MjH4wrg6k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798584678;
+	s=arc-20220608; t=1798586422;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references;
-	bh=fHKEKHdPjoZhYVJRZoCAKKckDq3mCm+7VXF61UEPMbE=;
-	b=2/r0FF98lKxBdAJ9v7uKS1sTMSWmrjHx73aTK4hNPKfUlrB7AKf69wo8zoNjaPPybN0hM0
-	nUB4itTI9jal5ZFJr19kIhgwMVzkevXlrhNLPEpj52lzBWhZvCsBPgI6WdCz0FQdPeGOzE
-	m6wO+DAVfcQS8AHhxycwUjiuVJyIF18=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=EEbVY1Nc+4weQhEpL9C0fxgH+IOo+uYYRbAU3DKmrwA=;
+	b=fl4ipcYPjBwKMfEBbsqTH1RwXcDrf7udMX5qMoZ4sQogzWB9VJ6gG5A+DNnifnzhCkmlYp
+	AiximTGCLylaqEIxMtOaRtQUi+/FBtzHXpQ0aoRsuNW8V5f9H9Ky1G2AVqk/w/xBvz2q86
+	eaOAA1U8kcTs2Uav5AYcMAbZxxZnmRI=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=none;
-	spf=pass (imf30.hostedemail.com: domain of 3ZTk0awkbAAo289ukvvo1kzzsn.qyyqvo42o1myx3ox3.myw@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com designates 209.85.167.197 as permitted sender) smtp.mailfrom=3ZTk0awkbAAo289ukvvo1kzzsn.qyyqvo42o1myx3ox3.myw@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	dmarc=fail reason="SPF not aligned (relaxed)" header.from=appspotmail.com (policy=none)
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4e778acdbc6so6899499b6e.3
-        for <linux-mm@kvack.org>; Tue, 29 Dec 2026 14:51:18 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798584678; x=1799189478;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=fHKEKHdPjoZhYVJRZoCAKKckDq3mCm+7VXF61UEPMbE=;
-        b=PSUvblRjSnR6ZxoefT9HmNT1hlCWT3BAjNZhht5LtmG80J8J4saQts9A174DP3a6r8
-         qTfjlg7Ji3HXgRlacJ1ozXQKUaypcdhBp6/8otgQPbOIx1mFG0VMQYrrj5WnCBqJ92Oo
-         9C17zjGMD2mOz3N0ZpC+TCLp5uHdajzkm66xrkZUzGPHyTjQRFSAqlL6w6rbQpZqvNja
-         1GKVBQmFXZypj/PQp82qD2eKY6MsMA4HjJCPH+3H7NXukDuvN2LsTJPHQLNFZbYF8rJO
-         V9eojiiAyCO2C7Cbf0ChOE0wg0SkRUo/FE1hx4yaq7boTvcGNoCdSf8rC6hA5/dv4V4P
-         8rKg==
-X-Forwarded-Encrypted: i=1; AL+hErF9a1aL2wci53NFvIWMGtoZYCIky6HVZUJKWraUdlkLJWvGhL1k1ynsREYpVmlh3LIRhgMYt2ArbA==@kvack.org
-X-Gm-Message-State: AB4q+uE7N5NjvNhcCR2L0Y40QZzpHmsuXPqfAbVtB5ssd4fEGrqv9ED6
-	2V7ayuxYeB2q9twD8g1LiJXQt/nTc9JAalsGWLO2jvkWgV3cxwWAWQoZzHCrus7jYBjWob/2F5d
-	hUnCwIHagLeqMFCwS9llKl6SWxpf+vQ9qjwm56jEV+9qQ7eZwBiHlHXP3Wt8=
+	imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=k9A8ynmr;
+	spf=pass (imf06.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 2E34B4188E;
+	Tue, 29 Dec 2026 23:20:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E718A1F000DA;
+	Tue, 29 Dec 2026 23:20:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798586421;
+	bh=EEbVY1Nc+4weQhEpL9C0fxgH+IOo+uYYRbAU3DKmrwA=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=k9A8ynmrt9x5Tm4DbTRVwonYwIkWmEVQiPt67TvP+Vvz6cB8HaQiizoB6mVnB5JNB
+	 1OP/lA642V+H4SEChGEOVgXjAn3F9GIaHoBQvF9/Ewjk4wixesKr+EA4x0Cuo67AlA
+	 0gn/SVwZdYMBquzKpmRayJlBtw8czEwvua6k5Hjr3qA7gbJQ8Q5XTIQST/lI4UISj3
+	 ls/A5GLCwkm9sMu3ZYHFz5a6CH4kF7jMnX3Zrp7ocTW0VeN6zcwJDgNJs25d41se2p
+	 1+X/6XXSgH1KohqGWMURnyaUVWSKT+Mf6pUGpNhwocnKvLccR8Yc7GYTSKpAbKiY2I
+	 G217VfkQRWhxA==
+Content-Type: multipart/mixed; boundary="===============3688968884939686265=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:4f24:b0:539:4d53:170e with SMTP id
- 5614622812f47-589a4a68f04mr20864348b6e.43.1798584677840; Tue, 29 Dec 2026
- 14:51:17 -0800 (PST)
-Date: Tue, 29 Dec 2026 14:51:17 -0800
-In-Reply-To: <6aea6d67.1a5b5d80.143fc4.0003.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b343965.be6d0952.1f44bd.0021.GAE@google.com>
-Subject: Re: [moderation] KCSAN: data-race in kcompactd / try_to_compact_pages
-From: syzbot <syzbot+212c2d1f47994035cf7f@syzkaller.appspotmail.com>
-To: akpm@linux-foundation.org, hannes@cmpxchg.org, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-trace-kernel@vger.kernel.org, mhiramat@kernel.org, rostedt@goodmis.org, 
-	sashiko-bot@kernel.org, syzkaller-upstream-moderation@googlegroups.com, 
-	vbabka@kernel.org, zhujun2@cmss.chinamobile.com, ziy@nvidia.com
-Content-Type: text/plain; charset="UTF-8"
+Message-Id: <5a1a937245dd036e9d9fc51242fef9349b2be1dd9c8602f36faa9593bb1c5d28@mail.kernel.org>
+In-Reply-To: <20261229154955.141199-2-moha.bekh.pro@gmail.com>
+References: <20261229154955.141199-2-moha.bekh.pro@gmail.com>
+Subject: Re: [PATCH 1/1] mm: memcg: do not drop stock references from kmalloc_nolock()
+From: bot+bpf-ci@kernel.org
+To: moha.bekh.pro@gmail.com,hannes@cmpxchg.org,mhocko@kernel.org,roman.gushchin@linux.dev,shakeel.butt@linux.dev,akpm@linux-foundation.org
+Cc: muchun.song@linux.dev,vbabka@kernel.org,harry@kernel.org,hao.li@linux.dev,ast@kernel.org,tj@kernel.org,cgroups@vger.kernel.org,linux-mm@kvack.org,bpf@vger.kernel.org,sched-ext@lists.linux.dev,linux-kernel@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Tue, 29 Dec 2026 23:20:18 +0000 (UTC)
+X-Stat-Signature: c5ra51onzeuy8se4s39138y97mntarzx
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9E59580008
-X-Rspamd-Server: rspam03
-X-Stat-Signature: j3ff96fj5rwn6bywf8e9s6md97s8n8ps
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,FROM_LOCAL_HEX,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1798584678-781022
-X-HE-Meta: U2FsdGVkX19aB3jv37YOp1ZvZq0eUH1RT8lu5EJcBv6MqT7C6n9aSdJ+kQqusKInDDT3ZSds9cKILoNfDOlhprg88WVwChN/I45V8jhaOmkOe4i3rdL5FxDURkvnmclX63UADXOKveZvEw9x5lnTSqp7L7crg9u+v6KGa9K5vDbkXEE7r+wjuIQDC9twFh+istpQwDPTb7Ls8l76cbnm8WGcy6jLZZGREwedO/cIaSTQtIZGsBDJqn+8WKImI61ZJtPvO5j62uweNDZuku5ZZlO7IXQWuU4elmikIxWnK0efUm4BZ45dzyVcWc8tuAlSv4sHbs9A+SMpafr8xlZXPAhSMbCQChADXuqRelQawoEmAub58IWcch4cmsojhW+yf3db6LwbO+nLi0QFhw+Nexq9+XgHYrWYhQh+eY1B+DpWwqowbVLB5Op/1Q0xKB7yTLQGIzT5mSY1aQ41M9ODVuRKwt/HXrxnigiK9oTczl66hjyEdbdRisN8LeRUwr0K2TRCm93rod0y/BgJ1x3Q9UtMU/QnCEwQrf3+beT+Ox8eYk8Trv6TvzFLeq6KfE97T0gRV5+JwAxrEsaSQPoSFRACLnHNDllPh2YmT0U89/sBJUQflb7Qbq0P7EHr8E/Aq+cdeBqCLKO5CXYTzMVMlnLAx6/noprjuUhsAEHNCt5r+HSkYZgUNiKYbJ/Ze+0p/tetXKrOVe9sRL2bUVJACrmzja3dSx92/7r4PzXwe7ebqO5fHPl0QnbD8VhpI9YaR3VKyOYX0ulEU7Heka1ZG8LeQd7LO/glQHApTsHfVG8xCcwVL15ksX7bK+to2mvnpoDjK3MUyPmwa4yvcktWETt4Uto/vFV4tNGrY0zIPXCfZiFagSMzpWk//l6WImY3FMcER2+aJ4BSux+cjHdbLR8NvuOFJqA0TDq+jeHtMtDpkelXjon+2jgyTLf4OTZQ5A7h69Jl8gMQ4GvqWXN
- A/Mm7DmP
- 4FyjnrLkLrHQrgUI29zZmwodsxMKzSOTDRnj9IDVbx4XWondDAuGfGJ2TKtakxE0iyJ1u/qUUZaNr7VaZLbql/UL3kWk6vgn18dVJtcymiOGza/1gup2okvROJXwvH0S2fC4RrYbxqTgwEOXiWOv6wcD/Y3NPSesMHsSUOIvp4sOTSVx2gGZJJWQ3UZvlA4wKJue/MevuvDqL/3RnoRAkLKnl1yiKZrotAmpXBYSEF/3Aq11v+GwLvONGdwu/veN5xc5ROOD22tuz1/nZAC7mIaqx53UlSBIU9eeQ0UfpqEL3GoWRBgCjFLWUJd55tb2fP3QwpkCJ52RwcrqktvFd/YHvJVOW8ComorVJgn9GYrZThqdyJ3FLxJz2hEYIhxYdK7WLfqDCa/njlYVjG5VoOCt1ZvJJE40G665wyktA+ZLCkUo1CjVj99PHaRfSkDyZdAgbS9wMBVNlZIVErXXEWZZyjScMyD4VaaoS6KWwJk/B28kU2Q9+bIs1awrne4cQbrFQbKxaljj1O28D7/Vm08Af+9gyJ/KbTJI+6K4A1Mj1JnHZcqa0ZCJvsJT/nTFAHqg7FQeMpttoZA5t84iqWRaj9JUvv0sasDLRC9EMAG0YWIHYVzvlc9YjhfwGfeRPdf/awT/awp/Z0DNwsoJn9hRNtG2+0Mk1c1o1OHRDe6AIlGpbmtbzrpau3QVyB+hCbFTktK6O9PyFExh0EbzF5txZsovYGrXH1PAafwNDeNjj7jyL3283gpBpo2hibMUOJpd4+zUkgT6ssQuHDt4PHXc5U9SO0WzMwqmbCkFCJI7QJC+OiirS2IyZuadC/IlIm2e0kLknNDGS27lXpCOB2qIoR6Y9vqQwNhkFDcgwTdJUaDffpPfL2ovvf+w+HBYdC4V9C8lMPEv2435V2uj9cGWLjA==
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 2CF98180005
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1798586422-514677
+X-HE-Meta: U2FsdGVkX1+TUtT4WSxnZme46W/U2d7J+wTlAtOXgAz6bTRPh38GULNmLpgUf0QQLOcZdwW9YvjMQWb0weHp2EdYamxmm6CFOXWaoZ1V4i4kPULPx34hx9v8svD3Z29QIF8XUYymzfDZ9/Zcv1hT3B7jEra59sqcYWdERpzZ+7totG72qihjyj38Svdep4T5DBEPRGwORSgSkYvczlGRqqXO8yPXYBlc6wi86bH0T+yB/sOfHjHbq598nY92lMt88LGmycj2pZgIu7aY4LpQ9p0v9ZGhe018eYbfLOCt/Vx4W+KQ5prdiEHaNlVvaxPFMEfXgvA23gQ8sezR3r9cO0IqwHjBGxxhFY/lL3gddOThfqaFrIG4gxj5RMJbbi/ktahUjL7+lg54aGE7iGNNwuL594gNnQPjeTeKfAbKdHPSz/MEwzG4paEZ5byj/LYusH4nI9JCx517UNPNYv4K+f6RzttTBOAxM9TkYfT0CjXoorUdETuDt70m+D0c18qIKM2S7DSpst93IdrM2ZIfr12H/iQGlduFGOwBkT1aP+4Oef07i5sEiWiQL8ggDrdSh5bmUqF5E7BCh5VH/n2jInovAiBnAnKVY0SALg9BwImhrv+8lOwqYHal/l+kdJEPefNbzYXn9N9glESvbfIugGow8Tb3vzQVZWWQDdpuFnuEnw8iBIK7Y3otUZRG7meEe+1+jLjLTdpITPt8QAt8TJJbozsvn4uvMaOmIaOWhjIlH1pbUdDgHJW8rq7zvt7KvXX28Qt1oYxbqMRbb2oyi65g1QEqlr9z8NYvbaPnS/jgaXaVzhT/M0lMiQBrkSUcrOOp9Gai3gXyg+Dy95fVKBPJz10IrcptMnDpvLsMgD0v0SaRG6J9ndKCNfgbUZ6MEoajwZd0IWUmdnlMLIXS/UPXCzXbZfOCG2o9byZyMud9PriJPgwo+6wSGfqCGWUrsIyZyq4SPv4znaXkdsI
+ Ntt4Jldw
+ S/rHh3iu73lTlsS9dIK+aQgUi5NSYCAZpTD9NtqeaM6Q60w+/zmIGTMxDVe43JU5z9Nqe9J+819TwYtzOtK4nmqv4vUXUySizUQL31oC7IoGWaHeN+Eneb43t5eSIGVvyGPQHOHh3wgKBw/+bafPZYSaSHBt36M3vmi4Im6NdC6OneqLA6ZTZL1IuJa7eZLza3PI0f+ZdHij7yRbL+31Kukcn6qyKwIQfa3/jkPhMyZ71Mdwb9ACeL4RoL18WTeIIES0Kps7VlxcGEWlVrlN+ZwT61xsLLw5e0o81kOZN4M6mnJBRUwsLFOOMq0Iv9IfnMBJSD0lYJ4ba6GFnclwlnJvyK1xDREgM9wkaOxj8fPbMupa5BTroAm8KKOQJuEZxnVvMCsDSXOjGVZpQt5zrIzGsGFL3SlgUO8JS0FXX00lt4cwJCxzXyZ7OXebjOnpo7qpb9J5Qkjnn530U0tTor3rAmLZeUezorpQyPyUwmkBxi8V6W+ninBPYeXDklHfUZcGgd2Gv4LGl+vLWrrY3aq9qd9aW+SSiAG7aKF+iIeD0h2zcw7t1ephd5rpJDw+ilzpulrdXTRgSxulzKeKAkmayceMbslqR/0hyfJEPSAgasB14ApVKbmei3MtZY+tecRRXWnY/x8r0Mg/WMIRfORNyyBW6M7YqZ9T0YcdjKZs0XUS81LM9yQVoWEHFd+8lNNa1Q0UaXxEACrw21eyB+2B6wzTpS2xfhZlymKBHlHDIqzW56x8vXFHBMtnSDgMDvXz4AGJCQ7DKFxc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,6 +91,77 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Auto-closing this bug as obsolete.
-Crashes did not happen for a while, no reproducer and no activity.
+--===============3688968884939686265==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+> mm: memcg: do not drop stock references from kmalloc_nolock()
+
+TL;DR:
+- Possible remaining css_put()/wakeup under runqueue lock via
+  free_pages_nolock(), since page uncharge hardcodes true
+- Design question: defer css_release() to irq_work instead, as Roman
+  suggested; unanswered
+
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+
+[ ... ]
+
+> @@ -3366,7 +3388,7 @@ void __memcg_kmem_uncharge_page(struct page *page, int order)
+>  	if (!objcg)
+>  		return;
+>  
+> -	obj_cgroup_uncharge_pages(objcg, nr_pages);
+> +	obj_cgroup_uncharge_pages(objcg, nr_pages, true);
+>  	page->memcg_data = 0;
+>  	obj_cgroup_put(objcg);
+>  }
+
+This isn't a regression introduced here, but is the hardcoded true correct
+for every caller?
+
+__memcg_kmem_uncharge_page() is also reached from the any-context page free,
+free_pages_nolock():
+
+free_pages_nolock()
+  ___free_pages(..., FPI_NOLOCK)
+    __free_frozen_pages()
+      __free_pages_prepare()
+        if (memcg_kmem_online() && PageMemcgKmem(page))
+            __memcg_kmem_uncharge_page(page, order);
+          obj_cgroup_uncharge_pages(objcg, nr_pages, true)
+            refill_stock(memcg, nr_pages)
+              css_put(&cached->css);
+
+A non-sleepable BPF arena allocation that fails after
+alloc_pages_nolock(__GFP_ACCOUNT) goes through bpf_free_pages() and
+free_pages_nolock(), so it looks like it can still hit the same
+refill_stock() -> css_put() -> css_release() -> queue_work() ->
+try_to_wake_up() sequence with a runqueue lock held.
+
+__free_pages_prepare() has fpi_flags available, but they are not used for
+this call.  Should the FPI_NOLOCK case also pass false, for example by
+handing !(fpi_flags & FPI_NOLOCK) down to the uncharge?  Or should the
+changelog state that the page-level nolock free is out of scope?
+
+Separately, Roman Gushchin replied to this patch with a design concern:
+
+> Good catch! But I believe a better fix would be something like what
+> ac6615d926a5 ("mm/memcontrol: defer obj_cgroup_release() to irq_work")
+> does applied to css_release().
+
+Would deferring the css_release() work to irq_work, as obj_cgroup_release()
+does, be preferable to plumbing allow_spinning through the uncharge and
+stock paths?  I didn't see a reply to that in the thread.
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52629158748
+--===============3688968884939686265==--
 
