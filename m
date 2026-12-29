@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B553A606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 01:31:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 79DAA606A330
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 01:31:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kbq4dZDm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXLKwyjH
 Received: by kanga.kvack.org (Postfix)
-	id 82B546B05C1; Mon, 28 Dec 2026 20:31:07 -0500 (EST)
+	id 738B86B05C2; Mon, 28 Dec 2026 20:31:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7D3BB6B05C2; Mon, 28 Dec 2026 20:31:07 -0500 (EST)
+	id 6C3466B05C3; Mon, 28 Dec 2026 20:31:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6C23A6B05C3; Mon, 28 Dec 2026 20:31:07 -0500 (EST)
+	id 5B2006B05C4; Mon, 28 Dec 2026 20:31:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 3E9E46B05C1
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 20:31:07 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id AD3F1160771
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 01:31:06 +0000 (UTC)
-X-FDA: 85595292132.05.18B098E
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 145B9A0008
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 01:31:04 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Kbq4dZDm;
-	spf=pass (imf15.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 1B6626B05C2
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 20:31:10 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 40F62A83E4
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 01:31:10 +0000 (UTC)
+X-FDA: 85595292300.17.66CC0AB
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 8AEB6180004
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 01:31:08 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YXLKwyjH;
+	spf=pass (imf06.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798507865;
-	b=JD7N7Yw5gnlGv1zI+WcTdsDOFyJcfyy4xyJkZ7Bv6RqhMUtt723rmr4ULs4Cwp5qX/X11A
-	S773+bCNtw3qqsIabQUEViyTG5osKGh1kY0oGP/FYqnTNjs54GFKgfxz6f48NZTHOTM+Fz
-	uyTFVmH8BNSHM+X1NlgT12X6OEPNj6M=
+	t=1798507868;
+	b=og/2j3jupH3H1d9TqHyzY6dUGNB50xbb0X0+94ZAwi5rprbxqsrXDwIARzNmQ6GWuHyVVl
+	ccTDUzC+IyKJlbsZxKoQBJHGpHGtQDGYjjCVhs1qVGN9YZVZY1d/HUR2GDPhjs0FsA3cjw
+	msJXmzXVt4mrK8d3n8XMvTClSU8H9PY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798507865;
+	s=arc-20220608; t=1798507868;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=q2rrj9ZGWqOnfUTKmHgcuCQ0wtdKOwVRb5P4m4qxVUo=;
-	b=iACnx5idqqMpggC0xzkjrtFwIlryTYoYR0EuRL/j/8vztPfifT0v4u2ySfktdIqA4tajvj
-	HC0QJ8/l8+5b+ZHc2yipPgLba89/HF9dqNgksqKp5TbCGWJhl9drkGMgCxgKwyNBKf6fu5
-	yJiWPDWjit5YqR4I6OBFICILudLHvqI=
+	bh=FJet1n1DrF2orYUO0q2kZPliiThYzO+L+N1jxymeec8=;
+	b=LfpoYAyV8sTxhTrptHW+lUB/4zB0YvmlbUhqZKuq8WmmH6B2f1WdZpP2oIMoAjcDdT3If7
+	NJ6c1j+j6nFvfhbD29/++w4cw8YyTLepdzkZV+KoIb0A/pXVQOmM1EnK4D1kyyFNaVmvcm
+	2zPHJLvrjGJwdMx5jyq7Rd+5O/7QI1g=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Kbq4dZDm;
-	spf=pass (imf15.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
+	imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YXLKwyjH;
+	spf=pass (imf06.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A02A461472;
+	by sea.source.kernel.org (Postfix) with ESMTP id BA0C042455;
+	Tue, 29 Dec 2026 01:31:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D6F81F000DA;
 	Tue, 29 Dec 2026 01:31:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39D421F000DD;
-	Tue, 29 Dec 2026 01:31:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798507864;
-	bh=q2rrj9ZGWqOnfUTKmHgcuCQ0wtdKOwVRb5P4m4qxVUo=;
+	s=k20260515; t=1798507867;
+	bh=FJet1n1DrF2orYUO0q2kZPliiThYzO+L+N1jxymeec8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Kbq4dZDmbSyo2fcBLPClzPC+HEIqNqISibOcYmcYtYL58QsnI/ujbk3wMhpJKPls2
-	 a+OUmIRoVf29Dh2L04stTxOYTXI0qXbXk19OGDaWZFBAXXHPDlW2nFdt7sInfuQ2MS
-	 GtqTR6I3/tdRW4MCk8U7oGAbyOz/ow3mCf1WTp21jlheX3WmyIuKnKESQjY6bKZFGV
-	 nxattk6QZT5LHEb2r45GqGs6uIgKZZp4m5r4P/2qzMLrc5aSwK+8fBf/K1NCH5F144
-	 v3k6HdJNn7YRfth4tR9A1lHuANn7HM2B8MTVNJ32KRqeIC2ejvsWEg5SqankbzLSxU
-	 WDIX1GK2iq/1w==
+	b=YXLKwyjHFeFLlhRKx1NKesb01WnxG5OQi9GeXPXlnCptSq9UaJ6tZFph/vcdlPpo0
+	 eEJ1S4ojlM+GTRBuYQmEi9yJ4Ovifx1w88CVcxYsSX3jVSG9t4Vx98fNgPPX+fUDFx
+	 2YU3+zfHJnNMv/ItMNnIXxkFl1ImMv78Qkm7NCIVh+0cZwr9v/IAvPrxzMPG8HZ9bR
+	 9vk0T4g0O646Tyb8JNl91ybYTZYF3GwrlHe3XnBzxhJjtMUH81mubJN44Nr264g1NT
+	 axeV7dXMnikSRLozBi0BGu6veifnnyDuWQDlZGgpD5auxBrp4Gry3KmnG8LQVmDU+y
+	 0RqBFH48rx5Hg==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: akpm@linux-foundation.org,
 	artem.bityutskiy@linux.intel.com,
@@ -107,28 +107,28 @@ Cc: bsegall@google.com,
 	sheng@linux.intel.com,
 	vbabka@kernel.org,
 	vschneid@redhat.com
-Subject: [PATCH v3 12/19] intel_idle, x86/smp: Defer WBINVD in mwait_play_dead() until requested
-Date: Mon, 28 Dec 2026 20:30:12 -0500
-Message-ID: <20261229013019.4014719-13-tatashin@kernel.org>
+Subject: [PATCH v3 13/19] x86/realmode: Remove unnecessary WBINVD from AP startup trampoline
+Date: Mon, 28 Dec 2026 20:30:13 -0500
+Message-ID: <20261229013019.4014719-14-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261229013019.4014719-1-tatashin@kernel.org>
 References: <20261229013019.4014719-1-tatashin@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 145B9A0008
 X-Rspam-User:
-X-Stat-Signature: 5joms7seijntofr6bieapy4kn5dro8px
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 8AEB6180004
+X-Stat-Signature: dip4w5id6qipjcpdz46oys3hp9p9z1u9
 X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
-X-HE-Tag: 1798507864-21826
-X-HE-Meta: U2FsdGVkX19/0kvG9oag/r9YLDSw4auQxVv15eGCi6H1cui4wIc9jtjBDEAXFnA860lkCu6THGAhKns99tVTTemjm7D3j3Op8JfuoPayQIOISmsoL4973SGazHKsp73NvNznfSi4hVnWkXkx8hEuWseRe/bHvNmpJ/ZU7E3x7sv0Ym5v7lVBi9vlC2jyshHOin6Ac+f5doES2hm2h1zrMMptD3Bs7JDfjecHpX9Y1kl6csxlZWQwd7G2FghdE2+BgbSWwOl6tz0sx4TZg42v9k8qNNSQ7LMwoSmNSM8KRZ05G6GzX2jTtxrxCZj2NRVHcNQ9KYsF4uRstvN9EMj0/q8tlNGbdnsl5+nWSCzrg6J0BeVptF3logsu8fLfgMcIp1ldTtop/q8VTUly7AbrxOxGlLdWQKvpTwkAyigO9Aq7XIZ3qwYs0RFTgLP96/b2eqNaJwiWbpPzVHrdHNZgR7tGWW68F2oju4CXi0PNeOtB1LE4TTQ7iNsBCcAMyMraiquhObbUfQ/x6pE2Z/lBacHmv4xrJZ+5Q1CuSoYAEaHqYud3CeFIKaBpTeRC07N+TNlnWWJLuP0LHVFyzD6EuQT+nuB8VjD+pcusW3EGgbB9/R+ECc99rr2qqdk76XWs8I05aH9QanSBhjkQWE1Kk01YLz8SzZ0a56dYaEeH1WP9DHvbjq1MMVa29BRJg8mQerycCzNkF2KQ144Mk/fkZVyVAr5p9geBBlP/GMwUtTiY9XUEV/AoD2FrvXj0hLG3RADEPDVni+lRSodmufODE8RRJ+MzRmpefOQu5skMePqB16CisXugHN8fBWzToB8QiFYOhxqAykkh7rwRsx7VjcAWONHVhyqemRr+pff7uYC0U4FmUk2RGff4ToOKgO0N1jfSe5uHbfSLlrwHff5zOp8l7lMA9opsMO9tN1Uol9TU0/F1rrK/U+Yea+ejjNvoCOgEXCwv67FsXP+axfu
- SBwGkPOk
- 8dcPphlR610If4oHxuzQfH+TtVZe9+hy1ZnbdwAz64SVu+x8KgoIOi8Vx2vWePrTcwlGM6Wu7GwV60fz2/ZKaKBDJ+kVywD4F3yumgZ+9I4qbi1f4zQ+dwDReggYE9Gm3+uy7mj1lgYieSZrhLzT5R+7tQnhnxrMcEFjWT/SK+UydNpQK+Z1WHx5zW9p3AVL5Dda2bBw5t8OKBTF4XDy0HI/Qt1mFm7m6oShCmgl+Ypbc3ua9ewat+SiKekn4e0P0a/q0pMFvXLkPd1YiMMFDP/0I9gBJ72M6MEJ5iKAUQfCIzT3YR70duz0X12/g5YX6MVX+3QOXldQDDTGfyreTdMA1EthTHeQJXeoGOZIlZGLUF3AZF9WwGV0VCr10zJsh9JptiocAQhnm0cfIr681O5cLH7+ee443QZWblKa/29BFOFH+QsKns3Mk3pnY2UHVXfl4IIxNfH5sNqmCwm1/fP2xqIjJFTisdlDpVox42wZDpuAy8T+Cn4j0wpfQQGe7hgro
+X-HE-Tag: 1798507868-484154
+X-HE-Meta: U2FsdGVkX1/nKr5thit4VrsesEOlCRLV07DeVG+MMvNciFyXGUKDgocnwRQ6tHlZNfn/rH2CP/CiWgGoqElRKouqw64eGn16QYngqAgbqUx2lJSIMJ9kSL72f51VEDxiHaanSDkBfaS5cYvdRi38EtgwMc7m0KWc5lvNcEqyLpw9891f32eX+zkyvZ+wgbjdyU2hxyc8Ic4YMiyIY6WccLaaChwfv2fiRbyjyE/j/uMoW0q3lqBX4H6X/f6sHJSk1dCAI9qTmKDOiZn2DsnKBxuwNiq4VT2i090oKlJeOuF3wVkk1XFA0o4mjYFRkDJLrDFC5S7knkidWxRq3pRbfX4g4bitX5o62sZmvcRiPF2k7TkYU554M8MYQOAHXqJ8tgtnf7+UTD35STTMK9OONrEyuIrnIfpGBvDPxh8klkGxVXc1YdryMMYw2qIeBtDo9WHG0VHOidfdl3SrvFCLEnCl00ngJsWyIpKoZ/YHzF4E5IXkFD8bSE5zoqp8MZWhT6ipFH6chSNYkKWjNjFygvuF5bGY0jihfTS2HQi6lF87Dj5+PrSjdPcBGIzOjuiDCvshpEhCpFsWaO7inDirptsFtqBDGYBM267KxcJRlXQFjUGfacV+wffRXX1vzfBEiQKSnWvvSj1P+P0aHFBbw1pUyWQr0Xvj5u7rp1E2ypCz36X+ImQLC4KE/U7TKeo9DeDpGet0iMbjhaVYxIDqDTBfPnMoz41yZtSkBmrOJ4OfA8j1Jt4RRsJkzSl3ZtTM/mFJS555Fa7mJdbZ45hdGg/EEMQ2zp+O/GwhytcVUAB1oVrBbc9Upmynr2TOqA1Q5ln/+LLK3iMSCFIa9S+k3jYYIL6H8eoXrtOAiQ9+3txdirE/edeYskE+7c7bQoLNoG+4tlRTRMXmpEXXNKxzOiqjvpId0E9VSuwEph4h0Arq6qXuY/WjrJcosf2yVLfhUEpo0jMMnIMLZwCwnTl
+ PUEudWnk
+ 89hGz7WxqpyfmK3Jo34aWg8wBSBWY8uOzCfz+pfT23J6einAPydazkWrfx1Hi1M4iv+SibFE4yG/dnfq3QXRI/Mcnksu2yXmoibnc3PzS+1tRjWAOg1QHSZNS8sqDyuYfxCd9JdNgJK4xk8Mwuiw4/bKKKvmAQsbG7PKMA35f56UvB6Tm1va2IHs1DC+ajs2SBiJlvxWyjCXrnXYNbe5G2N/tfidW31kzyEIXpmY0YGbk+/qL8G6CbqZDQiQ+vTTrhkyo7T3U+AmKLRjrgeJJZ0qCsraZCIHAxEN4rZG6OtqgnDDXRej6pXK7IBabrc1PFKpPOyKexW38QG+5R5uph/IPT+LqtL4q2/ARyqtChUqLTiXMQiU3Au+LRP7A1XNrH68BwL3KWd8xf8T2JZztz1rLA0/MX7v+zsojd3XvF/tDJBzMPY3R9J/62TrFmsyWJyA9epMvhDH9KwYJ7wQlViJU5g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -137,120 +137,154 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a logical CPU goes offline via mwait_play_dead(), it executes
-WBINVD before entering the MWAIT loop. On processors with large shared
-last-level caches (such as Intel Xeon 6985P-C with 504 MB L3 per
-socket), each WBINVD flushes and invalidates the entire socket's shared
-caches and stalls the physical core (including any online SMT sibling
-on that core) for tens of milliseconds.
+trampoline_start executes WBINVD in 16-bit real mode before switching to
+protected mode. This WBINVD was originally added in the 1990s for
+Sequent NUMA-Q hardware (as noted by the comment in trampoline_32.S:
+"Needed for NUMA-Q should be harmless for others"), whose cross-quad
+caches came up non-coherent prior to OS initialization. Sequent NUMA-Q
+support (CONFIG_X86_NUMAQ) was removed in commit b5660ba76b41
+("x86, platforms: Remove NUMAQ").
 
-Simply skipping WBINVD based on the MWAIT C-state hint does not
-guarantee that an offline core flushed its private caches. MWAIT only
-takes a model-specific hint, not a required target state: hardware can
-auto-demote the request to C1 (observed on Xeon 6985P-C with default C1
-auto-demotion enabled), and the offline path can also pick states
-disabled by ACPI or module-scoped states that are not entered alone.
+Per the Intel SDM (Vol. 3A, Table 10-1, note 2) and AMD APM, the INIT
+IPI used to wake secondary CPUs preserves cache contents and leaves
+CR0.CD and CR0.NW unchanged (0, as already enabled by firmware or the
+kernel). Neither the SEV-ES nor the direct 64-bit startup trampoline
+executes WBINVD.
 
-While a C1-parked core remains coherent for normal CPU accesses, any
-unflushed dirty lines can break callers that rely on WBINVD to reach
-DRAM or drop aliases (such as non-coherent DMA, KeyID transitions, or
-memory-type changes). On CPUs where CPUID.04H:EDX[0] is set, a WBINVD on
-another core sharing the LLC is not guaranteed to flush another core's
-private caches. Even when a core does reach C6 or shares an LLC that
-propagates WBINVD, its dirty lines only drain to the local LLC, so a
-targeted cross-socket flush (such as KVM's WBINVD emulation) can still
-miss them, as can physical unplug or suspend.
+On modern multi-core processors with large shared last-level caches
+(such as 504 MB shared L3 per socket on Intel Xeon 6985P-C), WBINVD is
+not harmless: each execution flushes and invalidates the entire
+socket's shared caches and takes over 100 ms per CPU while disturbing
+active workloads on online CPUs.
 
-Now that the MWAIT mailbox can flush offline CPUs on demand and KVM's
-non-coherent DMA paths are handled, enable deferral once intel_idle
-finishes registering on known Sandy Bridge / Silvermont and newer CPUs
-in intel_idle_ids[] (skipping the generic intel_mwait_ids[] fallback and
-opting out the four pre-Sandy-Bridge idle_cpu tables: nehalem, nhx,
-atom, and lincroft). Combined with the CONFIG_X86_64 check in
-smp_mwait_wbinvd_init(), this keeps deferral off legacy AGP and
-intel-gtt chipsets (which end at Ironlake and Pineview) as well as VMs,
-AMD, acpi_idle, and 32-bit x86, without touching drivers/char/agp/ or
-string-matching driver names in SMP code. Do this right before
-rescanning dead SMT siblings so nosmt boots also avoid flushing every
-re-offlined sibling.
+Remove the unconditional WBINVD from the 64-bit kernel's 16-bit startup
+trampoline, keeping it only when an incoming CPU can still hold stale or
+non-coherent cache lines: ACPI S3 resume (where firmware may leave
+caches disabled or interrupts enabled), kdump capture kernels (where the
+crashing kernel halts APs without flushing, and flushing inside the
+crash NMI handler would risk its timeout), and AMD SME systems without
+hardware cache coherency across encryption bits (including kexec
+transitions between encrypted and unencrypted kernels). Leave
+trampoline_32.S untouched, since 32-bit x86 does not carry the
+trampoline header flags field and still needs the flush for kdump.
+
+kdump and non-coherent SME request the flush through a flag in the
+trampoline header checked before taking the trampoline lock, so parallel
+AP bringups do not serialize on it. The S3 resume stub skips its own
+flush when that flag is already set.
 
 2-socket, 480-CPU Intel Xeon 6985P-C (N=479, mean of 10 runs):
-  Offline:  39.73 s -> 10.62 s (-73.3%)
-  Online:   66.06 s -> 66.16 s
-  Total:   105.78 s -> 76.78 s (-27.4%)
+  Offline:  10.62 s -> 10.52 s (-1.0%)
+  Online:   66.16 s -> 10.12 s (-84.7%)
+  Total:    76.78 s -> 20.64 s (-73.1%)
 
 Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 ---
- drivers/idle/intel_idle.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ arch/x86/include/asm/realmode.h      |  2 ++
+ arch/x86/realmode/init.c             | 13 +++++++++++++
+ arch/x86/realmode/rm/trampoline_64.S | 11 ++++++++++-
+ arch/x86/realmode/rm/wakeup_asm.S    |  7 +++++++
+ 4 files changed, 32 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/idle/intel_idle.c b/drivers/idle/intel_idle.c
-index c23706f0a02e..e72bfe69583c 100644
---- a/drivers/idle/intel_idle.c
-+++ b/drivers/idle/intel_idle.c
-@@ -110,6 +110,8 @@ struct idle_cpu {
- 	bool disable_promotion_to_c1e;
- 	bool c1_demotion_supported;
- 	bool use_acpi;
-+	/* Keep pre-SNB/SLM flushing eagerly for legacy AGP/intel-gtt. */
-+	bool no_defer_mwait_wbinvd;
- };
+diff --git a/arch/x86/include/asm/realmode.h b/arch/x86/include/asm/realmode.h
+index e406a1e92c63..e4210f1143e8 100644
+--- a/arch/x86/include/asm/realmode.h
++++ b/arch/x86/include/asm/realmode.h
+@@ -8,6 +8,8 @@
+  */
+ #define TH_FLAGS_SME_ACTIVE_BIT		0
+ #define TH_FLAGS_SME_ACTIVE		BIT(TH_FLAGS_SME_ACTIVE_BIT)
++#define TH_FLAGS_WBINVD_BIT		1
++#define TH_FLAGS_WBINVD			BIT(TH_FLAGS_WBINVD_BIT)
  
- static bool c1_demotion_supported;
-@@ -1499,6 +1501,7 @@ static const struct idle_cpu idle_cpu_nehalem __initconst = {
- 	.state_table = nehalem_cstates,
- 	.auto_demotion_disable_flags = NHM_C1_AUTO_DEMOTE | NHM_C3_AUTO_DEMOTE,
- 	.disable_promotion_to_c1e = true,
-+	.no_defer_mwait_wbinvd = true,
- };
+ #ifndef __ASSEMBLER__
  
- static const struct idle_cpu idle_cpu_nhx __initconst = {
-@@ -1506,10 +1509,12 @@ static const struct idle_cpu idle_cpu_nhx __initconst = {
- 	.auto_demotion_disable_flags = NHM_C1_AUTO_DEMOTE | NHM_C3_AUTO_DEMOTE,
- 	.disable_promotion_to_c1e = true,
- 	.use_acpi = true,
-+	.no_defer_mwait_wbinvd = true,
- };
+diff --git a/arch/x86/realmode/init.c b/arch/x86/realmode/init.c
+index d97ec1b0bf91..8f9d70eb1afc 100644
+--- a/arch/x86/realmode/init.c
++++ b/arch/x86/realmode/init.c
+@@ -3,7 +3,9 @@
+ #include <linux/slab.h>
+ #include <linux/memblock.h>
+ #include <linux/cc_platform.h>
++#include <linux/crash_dump.h>
+ #include <linux/pgtable.h>
++#include <linux/processor.h>
  
- static const struct idle_cpu idle_cpu_atom __initconst = {
- 	.state_table = atom_cstates,
-+	.no_defer_mwait_wbinvd = true,
- };
+ #include <asm/set_memory.h>
+ #include <asm/realmode.h>
+@@ -171,6 +173,17 @@ static void __init setup_real_mode(void)
+ 	 */
+ 	for (i = pgd_index(__PAGE_OFFSET); i < PTRS_PER_PGD; i++)
+ 		trampoline_pgd[i] = init_top_pgt[i].pgd;
++
++	/*
++	 * Flush AP caches on entry when kdump halted them without flushing, or
++	 * on non-coherent SME (cache_state_incoherent also covers kexec from
++	 * SME-on into mem_encrypt=off, set from CPUID during early AMD init).
++	 */
++	if (is_kdump_kernel() ||
++	    ((cc_platform_has(CC_ATTR_HOST_MEM_ENCRYPT) ||
++	      raw_cpu_read(cache_state_incoherent)) &&
++	     !cpu_feature_enabled(X86_FEATURE_SME_COHERENT)))
++		trampoline_header->flags |= TH_FLAGS_WBINVD;
+ #endif
  
- static const struct idle_cpu idle_cpu_tangier __initconst = {
-@@ -1519,6 +1524,7 @@ static const struct idle_cpu idle_cpu_tangier __initconst = {
- static const struct idle_cpu idle_cpu_lincroft __initconst = {
- 	.state_table = atom_cstates,
- 	.auto_demotion_disable_flags = ATM_LNC_C6_AUTO_DEMOTE,
-+	.no_defer_mwait_wbinvd = true,
- };
+ 	sme_sev_setup_real_mode(trampoline_header);
+diff --git a/arch/x86/realmode/rm/trampoline_64.S b/arch/x86/realmode/rm/trampoline_64.S
+index 14d9c7daf90f..3f96d7bbdbea 100644
+--- a/arch/x86/realmode/rm/trampoline_64.S
++++ b/arch/x86/realmode/rm/trampoline_64.S
+@@ -60,7 +60,6 @@
+ 	.balign	PAGE_SIZE
+ SYM_CODE_START(trampoline_start)
+ 	cli			# We should be safe anyway
+-	wbinvd
  
- static const struct idle_cpu idle_cpu_snb __initconst = {
-@@ -2837,6 +2843,7 @@ static int __init intel_idle_init(void)
- {
- 	const struct x86_cpu_id *id;
- 	unsigned int eax, ebx, ecx;
-+	bool defer_wbinvd;
- 	int retval;
+ 	LJMPW_RM(1f)
+ 1:
+@@ -69,6 +68,16 @@ SYM_CODE_START(trampoline_start)
+ 	mov	%ax, %es
+ 	mov	%ax, %ss
  
- 	/* Do not load intel_idle at all for now if idle= is passed */
-@@ -2870,6 +2877,7 @@ static int __init intel_idle_init(void)
- 	pr_debug("MWAIT substates: 0x%x\n", mwait_substates);
++	/*
++	 * Flush stale incoherent cache lines when requested (kdump capture or
++	 * non-coherent AMD SME), prior to acquiring tr_lock so parallel APs do
++	 * not serialize.
++	 */
++	btl	$TH_FLAGS_WBINVD_BIT, tr_flags
++	jnc	.Lno_wbinvd
++	wbinvd
++.Lno_wbinvd:
++
+ 	LOCK_AND_LOAD_REALMODE_ESP
  
- 	icpu = (const struct idle_cpu *)id->driver_data;
-+	defer_wbinvd = icpu && !icpu->no_defer_mwait_wbinvd;
- 	if (icpu && ignore_native()) {
- 		pr_debug("ignoring native CPU idle states\n");
- 		icpu = NULL;
-@@ -2925,6 +2933,8 @@ static int __init intel_idle_init(void)
- 	pr_debug("Local APIC timer is reliable in %s\n",
- 		 boot_cpu_has(X86_FEATURE_ARAT) ? "all C-states" : "C1");
+ 	call	verify_cpu		# Verify the cpu supports long mode
+diff --git a/arch/x86/realmode/rm/wakeup_asm.S b/arch/x86/realmode/rm/wakeup_asm.S
+index 02d0ba16ae33..3bc908af7c5b 100644
+--- a/arch/x86/realmode/rm/wakeup_asm.S
++++ b/arch/x86/realmode/rm/wakeup_asm.S
+@@ -8,6 +8,7 @@
+ #include <asm/page_types.h>
+ #include <asm/pgtable_types.h>
+ #include <asm/processor-flags.h>
++#include <asm/realmode.h>
+ #include "realmode.h"
+ #include "wakeup.h"
  
-+	if (defer_wbinvd)
-+		smp_mwait_wbinvd_init();
- 	arch_cpu_rescan_dead_smt_siblings();
- 
- 	return 0;
+@@ -133,6 +134,12 @@ SYM_CODE_START(wakeup_start)
+ 	ljmpl	$__KERNEL_CS, $pa_startup_32
+ 	/* -> jmp *%eax in trampoline_32.S */
+ #else
++	/* Preserve S3 resume cache flush unless trampoline_start runs it. */
++	cli
++	btl	$TH_FLAGS_WBINVD_BIT, tr_flags
++	jc	2f
++	wbinvd
++2:
+ 	jmp	trampoline_start
+ #endif
+ SYM_CODE_END(wakeup_start)
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
