@@ -1,144 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 53ABD606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 11:57:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94BBB606A682
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 12:15:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zkCag1jR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcQl0ct0
 Received: by kanga.kvack.org (Postfix)
-	id 6F3D76B05B3; Tue, 29 Dec 2026 06:57:15 -0500 (EST)
+	id 89FFE6B05B0; Tue, 29 Dec 2026 07:15:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 67DD06B05B4; Tue, 29 Dec 2026 06:57:15 -0500 (EST)
+	id 8507D6B05B2; Tue, 29 Dec 2026 07:15:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 544996B05B5; Tue, 29 Dec 2026 06:57:15 -0500 (EST)
+	id 73EFF6B05B4; Tue, 29 Dec 2026 07:15:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id DCDDF6B05B3
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 06:57:14 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 42CF71408EA
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 11:57:14 +0000 (UTC)
-X-FDA: 85596869988.28.5EC353E
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 6C56CC001B
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 11:57:12 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=zkCag1jR;
-	spf=pass (imf10.hostedemail.com: domain of matthias.goergens@gmail.com designates 209.85.215.169 as permitted sender) smtp.mailfrom=matthias.goergens@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 508486B05B0
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 07:15:16 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id C6C2512091E
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 12:15:15 +0000 (UTC)
+X-FDA: 85596915390.11.89A896F
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 24E474001C
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 12:15:13 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TcQl0ct0;
+	spf=pass (imf07.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798545432;
-	b=ewQdTyaJe+AgLCFNKt7fru+714cMTp3kWVKLZrXAjrUiNFIKWAEea1OQipbQnQGEAaeFcq
-	1iCBZIvtmVkk2NaTrKqAmDXl3BsGRiuTXKj/yfp90xnVQfdPaiz66oentaYAAjgFjfceBK
-	A0j2V+zsI4f83efNtYrzKgq0F6PUkao=
+	t=1798546514;
+	b=PNV/D0/QNKc8exz7qV3FgLsJuj81YwugWrt10yndpUDZDccGbRlatIuyN81ip/K5dEoIqI
+	E3UmoCcZvk/+Q1urSAvZRux/W0zfRv50EApkQyl+aXfQm+FKqqxEQx0MddjySshlkWpP+G
+	jKnPdVxpcS2yw3c5mLHVe6X/ZT4PmoY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798545432;
+	s=arc-20220608; t=1798546514;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=sam7d+k8rpJY2Qm1AhsXSj3kme/a4fRJzQG3GVuKeTs=;
-	b=yPXAUrIZBdr5xzRogzmq7UDJsid3ldPsHbdM8MsJCzyTVjK/oRWlErKceXc1QaGEjyDzlC
-	y5Y3pfpbxdbaSDj664bRHyUEUk7JCOxpYsQDdyFvUqWGJEXwY8ZIWKiSVDNFVIfca2FV0Y
-	IR7q5AIwPOj8KA5nM1DeQrAwPasZnf4=
+	bh=/WTdIzwIwiHG0F3RBPrCrs+D5ta9euFKGpm2rL4B8Yk=;
+	b=Rao9FauuPRurS6ZC7B/ogI6KSuUCTNMMiKX8S9H4OCOVZ/cXLbUBCXc4nuAFBW+YuRcvyn
+	wRC8jyxUQyxnwjvf1hODcaU/R7LTWJAfdVRdew//S/mKt1Amd+s8CceX6VsZRolpa7s6BQ
+	d+8SbXoQDTKPEpcpM9wURerod3kTroU=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=zkCag1jR;
-	spf=pass (imf10.hostedemail.com: domain of matthias.goergens@gmail.com designates 209.85.215.169 as permitted sender) smtp.mailfrom=matthias.goergens@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1b586179dso3425489a12.1
-        for <linux-mm@kvack.org>; Tue, 29 Dec 2026 03:57:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798545431; x=1799150231; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sam7d+k8rpJY2Qm1AhsXSj3kme/a4fRJzQG3GVuKeTs=;
-        b=zkCag1jRU7E1oMrcpPMIscMR8bRU4+EYq3nKU3OIuWUz2beLneKEScPINLPOoiUqsm
-         4eJ9jKuHd6+f5tDVNdI59i2MnDLmDFueD14oAxVnv6Ghv3D4G2jLDzkXbbIQ2jazsGbZ
-         Cz0f9jSnkKsQdNWkjzk11Fq2074iBbERqVbXwqxcI2TtAgVLNZ1TXdxTzCOzLMiC30Vx
-         qzBkpWRUL78RxeO+Ko+KJQCfHDxQn3oopvwB2tgKUHXZ3sy8lZTgzl0i75mwHqX2qk7x
-         HjY62VjOoqLvBpF9I/oHty0KHlSkvyxwJQyBMQEsLgIqwP9HzZSdc7R5lgJ+ndXmM+4m
-         URCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798545431; x=1799150231;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sam7d+k8rpJY2Qm1AhsXSj3kme/a4fRJzQG3GVuKeTs=;
-        b=udF2hFIvGkaVncBMZ51fvCZeDCEkrwjCyuCxfVFCQI+l830yRW/ZFJxnnrSeRPIcsP
-         50eE+nOCla2+8cfFyiloKmbAU4cHGTcNupxdzUadn2jpVWxap0h1fH/b3Y9qoQ3Z8EYz
-         VGIxwkFUElSMfjair9pA999/aSPmc8xZy2HpcDZ/+ocW1td7FlrSIgqvaoelPLpk26p/
-         n7Nrd5lYt1tn6GFRGWRDJvRboQunMMx2IUpOMVQLZXUvWZiv+Tkz9VXOHwwJZMGCjxAF
-         ie42EOQ0Hmdu5pYHs7fi82ucS2mMdVcEyPXmdBQcewjCwB4XwmxmZunVKA1leK0pb4vQ
-         aVNQ==
-X-Forwarded-Encrypted: i=1; AL+hErEHuBuLbosA4gc/nsLDM3oRpuebHQDykV+/5qjEmbX4OdhiQ0NEtDpQBrRCA3vmfZi1vZpW6ogbNA==@kvack.org
-X-Gm-Message-State: AB4q+uF6n5yWi+zLBcs8RjFAUBySSZiGG02mdMOYmCQnvkSAhvdTVFgH
-	uF69CDYIRXKCN6QPpjMg+Ay99MvhzXz+3cQdXQoG/FrHVsOKQ1mjieoZ
-X-Gm-Gg: AZFdTZcz2HkP0fMtYLg4O06vIiUbLtUJ/M1B6yfJOfETPfVrp1Kf/iaZ989Atc0URUG
-	RvJRzh8ZaS+g147LICyY0S1tfKmu0AJvHKIktM/ovV6KLRg9n+0KGrg3gAF/+Re5Nk8aoS7PWJX
-	cVfUOXfx44GRnWmIoDAy9B8QqyxMXXQVcBAe4aXFI+Rqu2eW11N+Kx9SsnMIPjmW0bVK32jTQEv
-	Qde8bmZhisyO131Z8TPfObnPUJcDArk7a0n6DdDBRmTsbtNtGiIv+1R45DXQXOFx4BFeuzSuyKt
-	Cj4SrO8J4tiVKy0J0LYoibaR9E2X58n6IEjQwSr3R2UiQT031JZ42P/WeNGmEnp06nE2GXZclFL
-	Llp3TXWnaDrj9etOZW8XAIuy9Vn2nA6LUpJfx1Qg2LheDpRgYoFGgIE8RWbV6c1pjVesO9zFcTr
-	OfRB9FJ5vcRzWnM3TYnOwImbmKJ+qsS2GHNRrJQCcaJZEOc/z5L0vrRXFgdJL4NSpmHMcQurE+F
-	PmjU6V6byLxB3J3bdOHfr61kbjHBKixuLj7Bw/f9SmEwJ4vWITC1Ha6PzqJRi1NFvF1AXd71sQd
-	jg24NaXLsSwKb2scaMH3NHJu8SUAsiad5+3NCpQQso++ozIkjpbz2aYCcXfGjbfG2c625bZx5xX
-	+5/aSqCsFC/ZtVJj+0P7JO2Ec7Pu2y+7B002iMJzJOgYfac0LYBTftV9rgg+LjE2krwVvj6FLzJ
-	EkGdETcblCIprMzAyYYkUYtwCp0kPpVbVXADA=
-X-Received: by 2002:a17:90b:3b8f:b0:3bb:709e:dced with SMTP id 98e67ed59e1d1-3bbada48f52mr14044947a91.38.1798545430896;
-        Tue, 29 Dec 2026 03:57:10 -0800 (PST)
-Received: from spider.bream-herring.ts.net ([103.6.151.236])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d361551sm21887092a12.30.2026.12.29.03.57.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 03:57:10 -0800 (PST)
-From: Matthias Goergens <matthias.goergens@gmail.com>
-To: baohua@kernel.org,
-	chris@chrisdown.name
-Cc: akpm@linux-foundation.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	david@kernel.org,
-	ljs@kernel.org,
-	riel@surriel.com,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	harry@kernel.org,
-	lance.yang@linux.dev,
-	hannes@cmpxchg.org,
-	mhocko@kernel.org,
-	qi.zheng@linux.dev,
-	shakeel.butt@linux.dev,
-	kasong@tencent.com,
-	axelrasmussen@google.com,
-	baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,
-	minchan@kernel.org,
-	oleksandr@natalenko.name,
-	bgeffon@google.com,
-	steven@liquorix.net,
-	suleiman@google.com,
-	yuzhao@google.com
-Subject: Re: [PATCH 3/3] mm/mglru: wait for a memcg that is changing its generation
-Date: Tue, 29 Dec 2026 19:57:02 +0800
-Message-ID: <20261229115703.295309-1-matthias.goergens@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <CAGsJ_4wh-n6Yx=wYu5zHZWp3YwiYV1sQsSOoNpd64-fHOz0Mhw@mail.gmail.com>
-References: <20261227122107.169580-1-matthias.goergens@gmail.com> <20261227122107.169580-4-matthias.goergens@gmail.com> <CAGsJ_4wh-n6Yx=wYu5zHZWp3YwiYV1sQsSOoNpd64-fHOz0Mhw@mail.gmail.com>
+	imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TcQl0ct0;
+	spf=pass (imf07.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 8D32C601D5;
+	Tue, 29 Dec 2026 12:15:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D937E1F000D9;
+	Tue, 29 Dec 2026 12:15:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798546513;
+	bh=/WTdIzwIwiHG0F3RBPrCrs+D5ta9euFKGpm2rL4B8Yk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TcQl0ct0oc3ur7o1h8YB9xQtKqKDwQzfxoORxvc6M+9EP8f/tE+shXHcJ4CyBYZUp
+	 s9QBREquhq7OX61033nhyETBYzkboCEyZ27e/Kuxa7Uus7JQiilMc/rVrV9y7TId81
+	 5ytwJxV0/WXVqCclnGqCNFQbRHCjODdD9S7XpKWqv9jqFE73XRULknfcaCsvxZPoMC
+	 K9eg+ZeEE4N+DUEhBp+Kq4CVqh5rBV8PRKObulIwomGE6yXPLlByPtl1fQELjTEMCe
+	 RarHG5SnAyp0iTLxjpWeOfmvukiOrmv661kGbIfWzthBXHt7aAAIzNuMO/vZUrgCVL
+	 ZwjEIFABT+S+Q==
+Date: Tue, 29 Dec 2026 12:15:11 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Astolfo <git@astolfo.dev>
+Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
+	vbabka@kernel.org, hannes@cmpxchg.org, nat@pixelcluster.dev, 
+	arunpravin.paneerselvam@amd.com, corbet@lwn.net, dri-devel@lists.freedesktop.org, 
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Subject: Re: [RFC PATCH] mm: include shrinkable GPU pool pages in MemAvailable
+Message-ID: <azOcmZFU3T1QxeIC@kernel.org>
+References: <110961a5-bc9e-4be2-bed2-10c3d8895a23@app.fastmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 6C56CC001B
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <110961a5-bc9e-4be2-bed2-10c3d8895a23@app.fastmail.com>
+X-Stat-Signature: ywepbnsgmicws5ryrjjoh6nahc4mke7i
 X-Rspam-User:
-X-Stat-Signature: cizadgkwykz86dj61g4ng7cojm57rjm6
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1798545432-708886
-X-HE-Meta: U2FsdGVkX1/C1wkuXm+SvWWuAA1izI68WHFiYIyzXlIEX6YqYSZQpDvBVOMUKJHeiIhDdYdyuT5FFCYrq+UJe8kp/z2JeMfcIg6+YpY+H2QkpOamVS9FotAE3zDszRoB1JhWrdclAFqYymPuAPFnQ9AxRBKsxq/N1c2/Q+WzYQZNJDQW5xX1COSj3a3VgHlt8/kjrR5hoPH/F93MESLnNU6tDBTLrMDmlOLF7G3M4MTvkVbDEuzFjHGNEqmTRRL123PFBfnYp5XC8gcElpcu1Pbk1spd5tYISId4G0GAYSWY7ntT5PSaFDzgKqUnlJ+uArWkiI22/ykhs0drwo7Hpvyw0vMkF1/cijbBgCQ8RjLRueyVBRqPIXc2w1A1MCcuExyLhRcA+F7tlV3pp/s29xszDAc3+VDBPzBv+MT5bUidRyh+Cmg6rRGeu/AfhjtAd/5cmAr5bSo3AvFuXTUzOlrxVmrvrwwLVamzq18ERtGolFDBUbo+IaCqLeMLBOk7qZA2ysL+G8RSeCSKYG88klmqJO+MpvG16/rJg0dk31dgvFNGciSp6PYscPXvg/MC26Q0rNoyp+B2NjopfWO4kZVdRwQO9O0s6KgYlXiKJCVzAlk90fNdNsejDGDvhTgxRQZ95itVNH3Fsc4cQcIPUlhxnMG2lpfMzo/xIvCJd2xvKI4M5K/0gaIPQdQ0BL4F7tvfuBZjur7MUExyvfkOmdTEtqRPkpbMFKst9urLl6Ndm1HVhgTUX7rvYZ3B5nfkzUxYe7cn39X3yKPVBNwPy2icq+uRat4vBh4VAwC96nWtHDZAO8nOMLf71mzRs8n2wZUEATBCoMdY8I5sM2tD76Ph9kbVlX9uHvXyo8Bb80gu3v/21t6MrT1qY/L41uZAvrC56up+UMK4JoN1LMfjSDv6qrTztZ52rR0avdGU1OKSSR1RHdhFNAo5An+yyOkhTin8UaISnAJl/mIoe+z
- 6RsTCngZ
- WS6WtA5WujPdwDgFbrGh/jPoeJSyuBA+hdzXsa5Q+Iu7OaS+EsFPOjFlk1YBkOd9ZeHYD/pg9wxhF6cahrYAqlnzEGHwK49U4YSzsWpZxCo74y9YfSFDNgu8Pw7h2slrWo4+8zsdMi/0ZdP1jdY44eS3w9Jsyn+WQGAhgxRkHo2SjRzEH2GXC4VKzinGrCoVMqSaQET2QTV/LlZrHo2c3iq3PbNaBmzceUn1Ra3JQUeBEG6+/KwuMD8rvgwk/P22FBQHxLrdxatuVMizRwLS6EKh+yqpknTawRB3YUurMh6uot6Da3wQjlcKkpCursspnzSa15RFKlJK92gIcEizBE/1hPeXIQkRWKNurUpbHbsmH+fNWtDFk5RrysVruoqKeLPtE4dIicvi2JP8msl8/N+nh+MnfuL/bjQa/2LnhZjWDHetCT/CiHDrHVMRaXbwsbjsY48FjJNaOWg2He5QctfI1ZCCX3dhylBIIBygqU4X4k/hz0gEQxgbG22fGNszB41smhmrd3RucF2GwvkZCtXzHyhdR85XvBcZ7GypvPCr4RhBn4oNipFbE1nyVyEo9Rm4ijULUDeAGBDBcSY4ra0xQ77/621EG1MJf43OYWFYmxCByk92tVcp8h4MX72W+XgCYnMDIxQjSTuCz4ASV62dj0YwBafMebckPD9NdJkM7c1g=
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 24E474001C
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1798546513-303649
+X-HE-Meta: U2FsdGVkX19M+P2/RkN0DAYpnQ9boiWGa4w+JfIS7eaICzkgWfhYilNsowisfLrOpcoKOMqLoy/ugqAuvwqtQbtoVn18N/SOqeV94vM+7sARL5VcTmjQKpaL7jtXIGl8K936AQZoHjFiKqBTljWm2fW4ARmrH71bSO46BdcrPHbk7EETjgqFv7vRS7kgpqqk3/6SeQUSdugSJE2IL25FVrAEf1s+mH2eW5CVro26Ewusm0o4WBg1pP5/MPmSGVe/Zl96IA3jHVbagV7Uzq0+yFdWI3f/hjhFnNMsQAQWHA+f58mLjNv9DxLJT5TdQ8wRCeT0XWHxGgpVz1dmdczgmRAi2A2Ev7QNSqEVj2h1mcyX0SiI/RwPw/364N59jIvvdiot6k4nx2LVuroO54sSVk4Agm5aOJZoOx+hcB9/OLrQatghj6hCRidBEeuBqzuMhKoU3wP38t0g0c7WLQQhUwENXl7Zc9IxHjMZ9RwTfoe0NdkebnEc0KzzXDGW1kQUTiWpORooxihKQL6+DgZgImLnB8Xiikb5P+81/XD/IOXuvOwEWEy1HCJtLVbzo5/+F2LcuKIhMCsCkSfW3kr91atS9hIis/RBGFEU2HpmsyMn6Z3gA0vpa+VzR54Gp8t4XeHzpNwaiZ6SGRyM+BFcGgdjdysKjXuhZtl2HIrUPH2YTaKc2GqbWvo8lofTHu8P7EStmzKmYR6GF6zU6E5JVFD9uuncRZahXrckJVkLEWlP4h9ZMpd9lfBwSvhy5r7sZOcpJ814ibXL9KKMPJhbwF9/dmv8k5ozUiqhloVO7M85zOwU7K1PBhw8K2QEiVC7eGOKxbHAjxInsYDjgzqAN6jaKJ3ivQvgZM23weWCO2mw6rvpQyTQgApP8VHs8KSiylXxQvHfVNqx0K5e0C21xSQhVgUShkRppSFv671dnKC9RTGr6Xxlng6KndoE10EnaI9Rb62DpJg0dQixIvq
+ G99PFVyh
+ /ETECAWquxb4c1hIMOVldx6Qxrw06mFVmjdky7iIhkYoGOCyn+4GV0pu2sa+oJPk42a0HeooMlsY6gPMl6mN7SUEpJJW1Ku5SNmwUbHA1iXUgLzgmmy/unUXLRWLXCmqYG2+YhNHdEhmTJ58KgQJRj2pUplVVh5/e+I7ieFryyar7cKmbOC9OUkeydavgDs8DEQBn6h0/scpPy1PZMNNeQ1ssDAn3ZnFwCCoKwWLzhI9LujlfTev+Q4WUSe3snQnsjfqLvaMXlxll1CBxMzfpoZg82Y2mQD8B55zO1/rG6i5hQKSAeSaRr93Yb7Tp3/1NrQ/crGaXVXLbDYTA54sC9lO4djd4rAl6DrfUN9Kzdl+r61UGeh218kHlGLKJ69uPyv552ouDIGD5gKlf721SmoFud+u3auoY7sY81m/ISmfkU64D+bcFozz6JK1l2QtwGUj9rAFObvfx1oZG+rBgRwkBwWDKKlb3PL1iomWkcOsylNl++QmAbLdJf4CcNuGF0q4rYyr0PHRMlr8KHODuSNWLnQEXBk1iWeGl
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -147,37 +95,111 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Barry, hi Chris,
+On Fri, Dec 25, 2026 at 11:33:05PM +0000, Astolfo wrote:
+> When a GPU workload releases its buffers, TTM can keep the backing
+> pages in a pool for reuse. The pool shrinker can return these pages
+> to the page allocator under memory pressure.
+> 
+> The kernel reports these pages as GPUReclaim in /proc/meminfo. They
+> are outside both the file LRUs and KReclaimable, so si_mem_available()
+> misses them. On systems with integrated graphics, the pool can hold a
+> substantial fraction of system RAM.
+> 
+> Include NR_GPU_RECLAIM in the reclaimable kernel memory estimate
+> before applying the existing low-watermark discount. This leaves
+> GPUActive out of the estimate and keeps the reclaim policy unchanged.
+> Update the description of MemAvailable in the proc documentation.
+> 
+> This change depends on fixing TTM's DMA pool accounting first. Stale
+> GPUReclaim charges could otherwise inflate the estimate.
+> 
+> Codex helped investigate the discrepancy, wrote the reproducer and
+> drafted the patch, changelog and validation harness.
+> 
+> Link: https://lore.kernel.org/r/20261008-ttm-gpu-stats-dma-v1-1-8660b659fe52@proton.me
+> Signed-off-by: Astolfo <git@astolfo.dev>
 
-On Mon, 28 Dec 2026, Barry Song wrote:
-> Chris also pointed out this race. I wonder if this addresses the
-> remaining issue he reported in [1]. Adding Chris to the discussion.
+You cannot contribute to the Linux kernel as an anime character.
+Please provide your real identity (as mentioned in the process
+documentation).
 
-It stops the OOM he saw, but it leaves a small gap, and Barry's idea from
-the other thread does better.
+> ---
+> I observed that reported memory usage remained high after a local
+> LLM inference process exited. On inspecting /proc/meminfo, I found
+> that GPUReclaim accounted for much of the apparent usage.
+> 
+> To test whether applications could use those pages, I filled and
+> released Vulkan buffers on an Intel Arc B390 running Fedora's
+> unmodified 7.3.11-300.fc45.x86_64 kernel. After three seconds, I
+> began allocating anonymous memory in increments, touching each page
+> and retaining all allocations until the end of the test. I did not
+> invoke drop_caches.
+> 
+> The following measurements are in MiB, rounded down.
+> 
+>   Stage                      MemAvailable  GPUActive  GPUReclaim
+>   Before GPU allocation             26347        947          50
+>   GPU buffers filled                13020      14273          21
+>   GPU buffers released              13069        933       13347
+>   21504 MiB of CPU memory held       4897        696           0
+>   CPU memory released               26441        483          23
+> 
+> The process touched more memory than MemAvailable reported just
+> after the GPU buffers were freed. Sampled swap usage stayed below
+> 1 MiB. A safety stop ended the run before the planned allocation
+> target, by which point GPUReclaim had fallen below 1 MiB.
+> 
+> Is there a particular reason why NR_GPU_RECLAIM is currently
+> excluded from si_mem_available()? Are there any concerns with
+> including it alongside other reclaimable kernel memory?
+> 
+> Please keep me on Cc, as I am not subscribed to the lists.
+> 
+> Thank you for your consideration.
+> 
+> Best regards,
+> Astolfo
+> 
+>  Documentation/filesystems/proc.rst | 4 ++--
+>  mm/show_mem.c                      | 3 ++-
+>  2 files changed, 4 insertions(+), 3 deletions(-)
+> 
+> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
+> index 7d5d3763d..06182ef28 100644
+> --- a/Documentation/filesystems/proc.rst
+> +++ b/Documentation/filesystems/proc.rst
+> @@ -1130,8 +1130,8 @@ MemFree
+>  MemAvailable
+>                An estimate of how much memory is available for starting new
+>                applications, without swapping. Calculated from MemFree,
+> -              SReclaimable, the size of the file LRU lists, and the low
+> -              watermarks in each zone.
+> +              KReclaimable, GPUReclaim, the size of the file LRU lists,
+> +              and the low watermarks in each zone.
+>                The estimate takes into account that the system needs some
+>                page cache to function well, and that not all reclaimable
+>                slab will be reclaimable, due to items being in use. The
+> diff --git a/mm/show_mem.c b/mm/show_mem.c
+> index ae85ff955..98239387a 100644
+> --- a/mm/show_mem.c
+> +++ b/mm/show_mem.c
+> @@ -64,7 +64,8 @@ long si_mem_available(void)
+>  	 * low watermark.
+>  	 */
+>  	reclaimable = global_node_page_state_pages(NR_SLAB_RECLAIMABLE_B) +
+> -		global_node_page_state(NR_KERNEL_MISC_RECLAIMABLE);
+> +		global_node_page_state(NR_KERNEL_MISC_RECLAIMABLE) +
+> +		global_node_page_state(NR_GPU_RECLAIM);
+>  	reclaimable -= min(reclaimable / 2, wmark_low);
+>  	available += reclaimable;
+>  
+> 
+> base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+> prerequisite-patch-id: 57400b0d37cb4c4e455b89a9631d79f5b0e9a9da
+> -- 
+> 2.98.0
 
-I rebuilt Chris's test: a KVM guest with 8 GB and 4 vCPUs, one reader per
-vCPU in a cgroup with memory.low=max, and only his patch 2 applied. 21 boots
-of about a minute for each of these:
-
-                                  boots with OOM   reclaims with no progress
-  nothing else                      16 of 21       9001 of 5.2 million
-  my patch 3                         0 of 21        406 of 5.6 million
-  also walk the young generation     0 of 21          0 of 5.2 million
-  my patch 3 and the young one       0 of 21          1 of 5.2 million
-  Chris's patch 1 (shrink_all())     0 of 21          7 of 6.0 million
-
-"Also walk the young generation" is Barry's suggestion as I understood it:
-if walking the old memcg generation reclaims nothing, shrink_many() walks the
-young one as well, without taking memcg_lru.lock. Chris, you wrote that you
-still saw reclaims that returned 0 with that. I didn't here, so maybe I did
-it differently, or my test is too easy.
-
-My patch only waits if the walk found no memcg at all. If it finds some empty
-ones and misses the one that is being moved, it doesn't help. I'd rather
-change patch 3 to what Barry suggested than keep it as it is. Would that be
-OK with both of you? As far as I can tell, shrink_all() isn't needed for this
-failure then, but I only looked at the OOM and not at memory.low itself.
-
-Matthias
+-- 
+Cheers,
+Harry / Hyeonggon
 
