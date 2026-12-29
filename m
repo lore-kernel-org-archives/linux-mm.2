@@ -1,113 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 590D2606A31F
-	for <linux-mm@archiver.kernel.org>; Mon, 28 Dec 2026 23:54:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 22A2C606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 00:01:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqdIs1Fa
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=W3B3p9Sf
 Received: by kanga.kvack.org (Postfix)
-	id 1AA006B05B0; Mon, 28 Dec 2026 18:54:49 -0500 (EST)
+	id A68D86B00EF; Mon, 28 Dec 2026 19:01:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 15B446B05B2; Mon, 28 Dec 2026 18:54:49 -0500 (EST)
+	id A19A26B05B3; Mon, 28 Dec 2026 19:01:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 047DC6B05B3; Mon, 28 Dec 2026 18:54:48 -0500 (EST)
+	id 9306C6B05B4; Mon, 28 Dec 2026 19:01:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id CEBEE6B05B0
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 18:54:48 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 3F547A0752
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 23:54:48 +0000 (UTC)
-X-FDA: 85595049456.13.4AE3EB5
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 4B00420013
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 23:54:45 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fqdIs1Fa;
-	spf=pass (imf31.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 58AB06B00EF
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 19:01:09 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id AA1F614077F
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 00:01:07 +0000 (UTC)
+X-FDA: 85595065374.02.1ABFA5D
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 029831C001A
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 00:01:04 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=surriel.com header.s=mail header.b="W3B3p9 S";
+	dmarc=pass (policy=quarantine) header.from=surriel.com;
+	spf=pass (imf20.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798502085;
-	b=Z6eNOJkntaSVc1g5q58v5OTznGRcLrtwS0uHXCuAoJYtmSTkvaGU8IgWQVeq/DlUb53O6F
-	8/AImDS/76vHaIA3qFeKPxqdtHkCPCMNYBZ/cCwF9zhHoyKpRXRKDFkMajvx0yIpFfoCDN
-	Frwq6aqxOCIzwjwqpGMyp9FkTOXRGzo=
+	t=1798502466;
+	b=IfoJRwbcqIFfUAQL6Udykcoc1Xl8HSP/1EFgnga42jt5sik3ud5VH751o8+jBtWvGrvq1B
+	yrw5OGxUe70J1ggxtae/Sw2qAmV8Szj6w3kV4+fCeonDgUjDqoobvedocSgtPvOdpbhzVG
+	uOrYG2cWquAovUAbfvB53th33B+/JmM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798502085;
+	s=arc-20220608; t=1798502466;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=L9vAWcUO9OMqw8twyGFn0AkUZ4vmL8eVNKvi4rBFunY=;
-	b=DJMyAMtN9gHFAwh3+ZGT63XODbX787B/iAJmtB+UiJRs8X0d9K4vZn5EtX+8DKPzsVEBCz
-	iXDKjqiByPaV5KJL7DU2ObPpBJIvzJod2wvNykdbe9Eiyrp4LiRV3sdapHxl+jMuD6R7Gq
-	n0TfX0jUukE37aLre4FkrtlaIC3Kx5U=
+	bh=V6lULpJPZ46HFypglcgmA9DJD1G+b3zEZogeenWXZgU=;
+	b=vCo7LRitZINNZlcxnxOTBqnL/7VciyMWD0hw92yELvaiYcc18cch2BoQBaYxeayC8AvDLp
+	AKhjhKob9VhNC6e1MVkWHDXJWjKAYGTjsT4/5ix5Tz1fmg2DLUNBWuWYMCLhz3UJxbrE09
+	n9vtHGscYG84WaylJALUHMx04H+bOjs=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fqdIs1Fa;
-	spf=pass (imf31.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 27C86444DF
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 23:54:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E1E51F00AE9
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 23:54:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798502084;
-	bh=L9vAWcUO9OMqw8twyGFn0AkUZ4vmL8eVNKvi4rBFunY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=fqdIs1FaU28DwWgE3OVHZ/hsmNyReIA4evQql36di8DCQT/J0eb1Q2v/MrJY+ZIW6
-	 t7h3snsXl+XD5LKfD9daYKDTma+QkgiwxvUhPBoitNhO9haVJAPoEpm6cVFLrHB4/b
-	 Vz4UzTbN2NUD+0X4zYYa6tKud/Fwim4yDAkEl0S7uBk5cP+GZC4K2m6nWIfumMtAAR
-	 5VwSbY2mTQfnempbPkIK3beXURTVmW6TUf+3ZPo0AGDvwf+EGISg6H1vmhfMIuHtXn
-	 0KoM8xtrDj7ZBo+Mf1pabw0THoXCUtUMo/kb6VJcATfqNk4lzCfw0akO6OPGbASCEa
-	 jDE00uphQupDQ==
-Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-95270c9b52eso640621085a.0
-        for <linux-mm@kvack.org>; Mon, 28 Dec 2026 15:54:43 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGn6LIsBuIQ27gbP7RrbznkgSDXN7V8DMwI11YakNB1vr8bp9QG9KGIlNyipOKY6jHdo51GzJB3jw==@kvack.org
-X-Gm-Message-State: AB4q+uGK4w5iH5xe5YBijLBMbvJkQQdssuoIiuYj8uxadawm+7aSZ+Ow
-	xqD5tjt37wpgZ34FzybmLH0abyl/C7tUEOZOHcwu2L6ALhJ5N5rbIYd7cI27kGhLx0TmukKlmdC
-	I/thQ74LpSEdsKQb/3gqvys9jSuDTOzw=
-X-Received: by 2002:a05:620a:f03:b0:93e:c12c:f147 with SMTP id
- af79cd13be357-9562c0043f2mr4030335585a.81.1798502083354; Mon, 28 Dec 2026
- 15:54:43 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261227122107.169580-1-matthias.goergens@gmail.com>
- <20261227122107.169580-2-matthias.goergens@gmail.com> <CAGsJ_4x4C3fZjPFKfecu+MRwJkJ2S4X3k8TLu3Qqgdq7Dj2f8Q@mail.gmail.com>
-In-Reply-To: <CAGsJ_4x4C3fZjPFKfecu+MRwJkJ2S4X3k8TLu3Qqgdq7Dj2f8Q@mail.gmail.com>
-From: Barry Song <baohua@kernel.org>
-Date: Tue, 29 Dec 2026 07:54:32 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4zezi+HyztTteNKD=AarNYVTPe+wdUwmy+1Gohzu=GNPg@mail.gmail.com>
-X-Gm-Features: Aa3M54p18rLdFV3qgTgPTx_PKr8ywIOh2aPrGWR-nn_bkizHiziLwvxwpX9qk68
-Message-ID: <CAGsJ_4zezi+HyztTteNKD=AarNYVTPe+wdUwmy+1Gohzu=GNPg@mail.gmail.com>
+	imf20.hostedemail.com;
+	dkim=pass header.d=surriel.com header.s=mail header.b="W3B3p9 S";
+	dmarc=pass (policy=quarantine) header.from=surriel.com;
+	spf=pass (imf20.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=V6lULpJPZ46HFypglcgmA9DJD1G+b3zEZogeenWXZgU=; b=W3B3p9
+	SfMmLu27kHQuud0rN1kvvwA8IjXFt6tVbibqKRZj4czvlUGL0iZ3mSdr0BEzWklVEoAft/zJSrOaI
+	RkmigNGy1yUexU2QUUra32RhPBrDrYq1ofGeA7fMxLGLzAp/sCZLykxBSuAenD8LhkjTd6ezcGL8d
+	qkESAmTKgQIeU3n79S25aaCom/SxoLp9wFKxX4FNcQ6t7HqmWgN//Nhjb4e6Rchggk2Kp+CpvuZEw
+	rlH6WTdFZJfxC7ZKEv/lG4gRI9kJmTms32dpF65P0gkkH9BkK5cMEW3YpW5sPoeEzjI1B5xMtzACp
+	UcrvDXnbL0UqZVZkjj1Oxf+1bJ8A==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.1)
+	(envelope-from <riel@surriel.com>)
+	id 1xiKdf-00000009s6J-2XFK;
+	Tue, 29 Dec 2026 00:00:27 +0000
+Message-ID: <cd126f77379fc97ee1c340c1cc40181202505e89.camel@surriel.com>
 Subject: Re: [PATCH 1/3] mm/vmscan: wait for a contended rmap lock before
  giving up on reclaim
-To: Matthias Goergens <matthias.goergens@gmail.com>
-Cc: akpm@linux-foundation.org, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Kairui Song <kasong@tencent.com>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Minchan Kim <minchan@kernel.org>, 
-	Oleksandr Natalenko <oleksandr@natalenko.name>, Brian Geffon <bgeffon@google.com>, 
-	Steven Barrett <steven@liquorix.net>, Suleiman Souhlal <suleiman@google.com>, Yu Zhao <yuzhao@google.com>
+From: Rik van Riel <riel@surriel.com>
+To: Barry Song <baohua@kernel.org>, Matthias Goergens
+	 <matthias.goergens@gmail.com>
+Cc: akpm@linux-foundation.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org,  David Hildenbrand	 <david@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett"	 <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo	 <harry@kernel.org>, Lance
+ Yang <lance.yang@linux.dev>, Johannes Weiner	 <hannes@cmpxchg.org>, Michal
+ Hocko <mhocko@kernel.org>, Qi Zheng	 <qi.zheng@linux.dev>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Kairui Song	 <kasong@tencent.com>, Axel Rasmussen
+ <axelrasmussen@google.com>, Baoquan He	 <baoquan.he@linux.dev>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Minchan Kim <minchan@kernel.org>,
+ Oleksandr Natalenko <oleksandr@natalenko.name>, Brian Geffon	
+ <bgeffon@google.com>, Steven Barrett <steven@liquorix.net>, Suleiman
+ Souhlal	 <suleiman@google.com>, Yu Zhao <yuzhao@google.com>
+Date: Mon, 28 Dec 2026 19:00:27 -0500
+In-Reply-To: <CAGsJ_4zezi+HyztTteNKD=AarNYVTPe+wdUwmy+1Gohzu=GNPg@mail.gmail.com>
+References: <20261227122107.169580-1-matthias.goergens@gmail.com>
+	 <20261227122107.169580-2-matthias.goergens@gmail.com>
+	 <CAGsJ_4x4C3fZjPFKfecu+MRwJkJ2S4X3k8TLu3Qqgdq7Dj2f8Q@mail.gmail.com>
+	 <CAGsJ_4zezi+HyztTteNKD=AarNYVTPe+wdUwmy+1Gohzu=GNPg@mail.gmail.com>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 4B00420013
-X-Stat-Signature: jzkecmrkoje4ctphg941dw3aodtuko13
-X-Spam-Status: No, score=-6.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798502085-443877
-X-HE-Meta: U2FsdGVkX1+/AGbLjNMzqMchLkQAJfFvzfLlmJtAdLeeYY6+NXqNxHr9Qowvl5L1SIQW5pa/tjsSjwu+fk5KX54MLlrZpCd6u2JElaYbk8ZItyoQJ20wbB+Pz2DC61Ux0VOv64+cL4e7ftmkkTZgJlec2KVXDpRY9j6kNTe876HGPUJ5DOvg9xm1dEiPl5mtPBf/giO7NMpXrJg45yhw6lSSQATICvJwv2MnyAOOqZaZo7wKEwLyOMVSvoHrwQ964zlerR/rhJ6HmN2ezthRx1fi6ReZXKQFu7XVEqbXkmU6CRnUIyjoreHTVH85mBbJ0cHUWGNdPnYlE+KQ5Eq6wef92yYyM/bpT6zFC8cabbItlrDoGJREqZT/87NTBuE47I/D5FTqnyA7KdnpmTYF5MeaUA643wV6xkO4vKbVmEtg/fWCDpQrvse5I4k21KZehnKMaHOBkZOSM2+B6zrFch9SK1V6Cnp/fVLKLeVYZqO78VFYFz1Z78lDI9KVMCNfuCmoi8FQMLZ5nBhWWtSHArcz/0SKhTJ+fpmRgILJWhXQYKdT9CL1TOuRSfwzMXe2TTIL6eTgpTdARtTFSKrn3mfeNyrhP7E8zOjmuSJu2NMvj6OlRJD4fY6VnqtFGIV5+0u4yEa00KDLtjBx0opIK+9AWMlL5kqZgmpZ49h/MbcLCwYOIOkRYLQY9z8Oh+cl6V8G/yHLTxdiOLNKirHqbSpdglXlxh1pIEQ8k1YQfLoVv2C37+5AnFfShnfWAiCu5EGUVu1bYfOUXfhfTBl4q8P4K9gOcColTk+6OTKF2WM5NHwzZmrSpIJPYRMugZD+rw8SICHpIzF1DRb9SYjQYcxp6V7NbQ2T18JQ5uCxZe8fJBJmXWKnEGKgQ830BsRXMi2RaIwzrA0yIEn7L/HN9EQiFR9SgPWVOCTVXoJxOD4RjaJKC63ImsdT6RAE8JzkamPwiVMK6jd05ZxSzzs
- 4Qm461q8
- QyNpMIFYnatpYGTn/Hd+O9FU9gHfnEu2vpYNiQpsRJ868AuR0jrnjahBHPSfoWkclknd5a2SaIqGR7mJMY5LZQV5Yrawobl1mg9EJEaKc7Qzn6UkoRHYiCQ2QhPusT6R/r1v3gVj33FOhUS/Sc0i4O096gM49rVm6kTkHq6YTLwqoGBy3s8nar4b+WHe1IzN5axW4CsOyIp0vCIT17j0PX93ZI8xBBsfCUlHQtezF0rlmIC5pEqp9tOcP1tlEYvIh36KVyycxOxTjLooavwyUHUYq8yJjPSzq6553E+mmlKU96XZFwRbu4nf3s2bqxp95thWvFy0gz24iHju/ERmQ8lwva4eCPR7n2He4poOomyZAm7LDP3ujAvfpirWMsIoj4Slm2xDvAyZtl9aR8FkvASg0t1/J8Np3Stx+XlEr4wvMd70mp7Ts/Iz5pIb7dFD4pLxyC09f618Z/S11t0ZWltWQRucyPTMurvPqVB8C5Ot/W10/WEksET6IA2sMwLm8+eaudEbh9yjoDZgK37DgTd4qgb++IopoyC3UT4KkkUQ4/aSv/b0NIFCpeu1A8hAbzm2sRP89nH3EgnIDKkWeLb0guehzLYfCuoTXNmq1CbhNCuM=
+X-Rspamd-Queue-Id: 029831C001A
+X-Stat-Signature: gdcfwtcerfeayurxkgh8swshkc7wbom9
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1798502464-198350
+X-HE-Meta: U2FsdGVkX18ri+TfulIz97/icEuRlgKl9N0vm8WtTp2ZyyTbzA2ApmD5nYqJFteg/7kZ3x/ff9ps5MsDB0ru32GPjN8vKoiUcFIqKQ6s27F1qh3J0HeSpTo3htgdoz6awHykVb9I0PPhegFMtoe2hMt9zpkrVoP7jYYTZPDwKEgmoplTQzOM+26qlY8NaUgbgisgdKu/CZNj/3g9q9IP/Ky/md/gQMEs02vMTLkfQGwk5hyfu61nQ4YWO1fqJyK4LJ4yxFLSwYS3nSgoUPSB7NULXNXfGzyGbcg44YSr3gq8/LgdoyrWHJawmy7ssSzSfc6kRm9Qp60/yX+mxUYEi5l7RM/hSF8KutEwZfbMHKzjz96caTLiIq9FEDGgE7lq1mugwAKD2buxHgztK5qaO0cBDi9l6qkP2hvXTAjI+3XQxZhh2HWsAg8T5yD4arrQp3wGouK5+C7oe0cndrSi736Q7xSO+Cxk+wzGSXPItKE1dhSvfAPx/oa7X+xSjSbG1z4jyKpjQ0cG3EoyhNFfKbrLT2D9rQLZ1rgAtKUFlKOn+uFNGuxoHuJmVM+3f7iLCoXX+mw2HydcrJXqfcnjQqPNk/LghIZMe6yA7vmV8GS3gTMQLmEwKlSholrd8gEpbVBra5AOHMh+pb/zTTg7/gmYY97Swp30jpXpuVoHGnyrZHtbvAuLj7WRGNf+qiI7pXeIVN0qH+qSg1ldECBMvFhRnI+6K9Cnyz5B3tSiiLlPAF8lz/5Cfe/nbilkATmIgoVz+CJYp878f9eZdd2VF6q4nOshjA6F44+9Roin1Qq2mIMd0iJvXEfrseBgSx6umfR4EGiayKMUVDDiQH0YD+5/PWFjJyWCqFC8wkbCJVuPJYS80wp/32bo9ZtKpEWuz6WiydHeoqVQMUC8Ml+FZAxPldXFhdkWmbbk011pV5MvQGabFH+rVsNGqEO/wX805McE61gJjEV7pFYROaa
+ RITObYCH
+ F2QiBOqJwRRYkBlvPOz3N1KdFvRwX2JPtdqo6iff/cpBl9NY0jSpZfYwy+uwUhHkfImjTABSEp0jopnCAvufZ69aJ7px0SPhaw/JZ3h8rXwlX13eMpME6K5EC17VBphGoL5C2AsNF/K+cht75Iux+olz+88uBjgr0o9jHdPLEKXMfGVo71TH5T/xzbwzqeUhHxzafS6JQ2AmF20MytTXtndLj8N5bGTNuMZ4+Va4W5Xu8imJs0rGxJXqa+IuaMDAwMRzIYemIDyKQqfU5LZSZDa+YKMIp40PEiKDFqKOLAW9NHKHRljZNIW5fhYnwkB+NmV6Has3nTF+FgSXtf3xOQ4NrpTC6L/uCIGl+xXSrF66eZze9Jdjzzy6MnW2WLCTcwiAU4TZFaZ1HgJE9AKtYFKfMy4QOJqSElgQUHSLdmNG2SrDlQxTHyj5zRNZVxWNIvUk5K4JjeTT3NIsjq9fgh/9rjwJQuuBIjHiVY51Z24PfnbaAsqsldKTEBXZfMAlAVapY
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -116,34 +134,28 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 29, 2026 at 6:23=E2=80=AFAM Barry Song <baohua@kernel.org> wrot=
-e:
-[...]
->
-> Could you provide more details about the kernel version you tested,
-> whether you used CLRU or MGLRU, and whether almost all reclaimable
-> folios were subject to rmap lock contention?
+On Tue, 2026-12-29 at 07:54 +0800, Barry Song wrote:
+>=20
+> However, the fix might introduce a regression in workloads where rmap
+> lock contention is rare and we would rather skip contended folios
+> and quickly reclaim other folios. On the other hand, adding a counter
+> to detect whether reclaim is stalled due to rmap lock contention
+> seems like overengineering.
+>=20
+> Could we wait for the rmap lock only at sc->priority =3D=3D 0?
+> This would address two concerns, at least to some extent:
+>=20
+> 1. Unnecessarily blocking on the rmap lock at priorities 2 and 1.
+> 2. The potential impact on kswapd, as pointed out by Sashiko.
+>=20
+> Would priority 0 alone be sufficient to fix the issue you reproduced?
+>=20
+Speaking of rare, how often do we reach priority 2, anyway?
 
-Sorry, I missed your cover letter. This is exactly the extreme case
-I was referring to, which seems very unlikely in real-world workloads.
+The kswapd thing needs fixing, but priority 2 might be a sane
+threshold for switching direct reclaim to waiting on locks?
 
-Nevertheless, it is indeed a problem from a correctness perspective,
-and I suspect it would be even more problematic with CLRU?
 
-However, the fix might introduce a regression in workloads where rmap
-lock contention is rare and we would rather skip contended folios
-and quickly reclaim other folios. On the other hand, adding a counter
-to detect whether reclaim is stalled due to rmap lock contention
-seems like overengineering.
-
-Could we wait for the rmap lock only at sc->priority =3D=3D 0?
-This would address two concerns, at least to some extent:
-
-1. Unnecessarily blocking on the rmap lock at priorities 2 and 1.
-2. The potential impact on kswapd, as pointed out by Sashiko.
-
-Would priority 0 alone be sufficient to fix the issue you reproduced?
-
-Thanks,
-Barry
+--=20
+All Rights Reversed.
 
