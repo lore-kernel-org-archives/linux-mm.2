@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7CF9A606A6A0
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 01:30:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 63D24606A69D
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 01:30:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qb1NZO1E
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FCnsBlJz
 Received: by kanga.kvack.org (Postfix)
-	id 7FB536B05B6; Mon, 28 Dec 2026 20:30:41 -0500 (EST)
+	id E3DE66B05B7; Mon, 28 Dec 2026 20:30:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7AC646B05B7; Mon, 28 Dec 2026 20:30:41 -0500 (EST)
+	id E14676B05B8; Mon, 28 Dec 2026 20:30:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 679FC6B05B8; Mon, 28 Dec 2026 20:30:41 -0500 (EST)
+	id CDC326B05B9; Mon, 28 Dec 2026 20:30:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 3645E6B05B6
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 20:30:41 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 8C33912078F
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 01:30:40 +0000 (UTC)
-X-FDA: 85595291040.01.7F1818C
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf17.hostedemail.com (Postfix) with ESMTP id D041340009
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 01:30:38 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Qb1NZO1E;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 9C6376B05B7
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 20:30:44 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 09BAC1C411D
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 01:30:44 +0000 (UTC)
+X-FDA: 85595291208.17.C5FF635
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 3CB6010000B
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 01:30:42 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FCnsBlJz;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org
+	spf=pass (imf14.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798507838;
-	b=ExODl89HUlNdnBDsH+A3hBp/wH3tIrJSVzJEo0kf1QVHDy/5mi7zwIQgCd0TYrUWl5KL6C
-	DNBX0SzOExTWW7NbEeoa2fcwnaTyQfz+zafWpT1tF6HDQ+fxkqDSGuIikA4kaXx3dhx1b4
-	1eunFIuURtswrpdAevHPnOXB1BSepe0=
+	t=1798507842;
+	b=kTWR4ZeY727J7AUJW434Uyf83VtxzOhGTIXgq5c4KUpaOntKTchdvUvo2yIxzoGX1wn8T2
+	KqE2ky3j8nHV2W5u3xMp+t5UIzAubdppV7iNacFyDtbtYZFR7DWMFLHstmaEtCnmFI4cC+
+	7qHhaWHvQjfy3bewoNkUOojUNmdfxT0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798507838;
+	s=arc-20220608; t=1798507842;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=kMhwz0AxcG4FRby4Y85y08bOnHZrRHhV2X5Z+suIjbE=;
-	b=udNFZHW2iiIvenGkUbaZ8G/k77lvi1C6ND8ZHHyczQ1Cz8+rYESpnBx3kDFzl/FOqI+VFZ
-	w3iVc/lhLFWPCeCBKjV3xnyPdjmEaGqEYpTyl1O3KIkAEu1mND5tpDItd0A56ZAnjTqdXG
-	xh0AxWW2d7ic79/9tcpI4Bmqifn1DwY=
+	bh=4fh7bIWlyfUo/KK6Iq7yApQSkaAEJAvleIRSnEoiaVc=;
+	b=BmrF6MEvykC1oFFaVr9BJMmLEOacofW8vcPkvEQIN6kgJ8Nwg71/ZumjcsAui+XG9Qcl/A
+	YIS8w3yj3heki4IET+IayPgPEwgfirceG7tozuBno1+recHNrqPyH5jBH99pZGw+b2wxmX
+	gneLs51UOHEGjdZkyhw7E3qC9BSUNCI=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Qb1NZO1E;
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FCnsBlJz;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org
+	spf=pass (imf14.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 686806142F;
+	by sea.source.kernel.org (Postfix) with ESMTP id 76DF1404E4;
+	Tue, 29 Dec 2026 01:30:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55D461F000E4;
 	Tue, 29 Dec 2026 01:30:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E2741F008B5;
-	Tue, 29 Dec 2026 01:30:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798507838;
-	bh=kMhwz0AxcG4FRby4Y85y08bOnHZrRHhV2X5Z+suIjbE=;
+	s=k20260515; t=1798507841;
+	bh=4fh7bIWlyfUo/KK6Iq7yApQSkaAEJAvleIRSnEoiaVc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Qb1NZO1EDMG0iskw4r6opMs41bfVSqOLaYYikvOQBMKvJsBz9P/CsjLobVU6hr3S6
-	 rmxkDWG8j1wv+8m2XOmEZFh+1d0uWfrWDA+5JMA7lm2q2zGeQBr0YVt7/qN6fRmfYn
-	 JUAtGUoSt0Dx+JmEs9oNqwh/KUG/I3CGK78yOvA30zDabs114L8GsOOCErOtrRnV9x
-	 ortxd34j5bglg/7KVkoeTzEeCA4dwMMqwnGDZqwVkJS3BcyoqcDCANH68iVzZZjwLb
-	 GlVb+WQmuaEdQwpnFqUpcgzefwfTUrpko4rQHVKmZ9KiGaCSjq8T+cudWny5tN/O82
-	 Als+DYnm3F2Iw==
+	b=FCnsBlJz9aknFmPuMNJfTP4nuw69/6mIbZD9scUl/MwPJ8hYA7npQTakBGQk+WARO
+	 nUyKfYBTq5x8yu1c1GwN4DKRV8DAIk0lhFh82K7iTgZvbmbfHbf4kH8WNZAyGLe4R+
+	 SxwSpZdDCA7S0BPjydDrLfWGqIgoMSo/yMGhz2T3Zz+/qWrq+97UGc2ra0SetsmPos
+	 9VtBIJpfVyWU4oxrAP6VhADOgHUbk566CWd9yua509GWdRB5YxDPrssbJu/RLhmDzG
+	 5aSd204uiQSU0YQ2ArWY9IJKBRdoLO5oc5iaiSUK5XyYHsnMSHETB7eT9MaafQfNtk
+	 bZQjj+f6aQDrg==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: akpm@linux-foundation.org,
 	artem.bityutskiy@linux.intel.com,
@@ -107,28 +107,28 @@ Cc: bsegall@google.com,
 	sheng@linux.intel.com,
 	vbabka@kernel.org,
 	vschneid@redhat.com
-Subject: [PATCH v3 04/19] x86/smp: Serialize deferred WBINVD against CPU hotplug
-Date: Mon, 28 Dec 2026 20:30:04 -0500
-Message-ID: <20261229013019.4014719-5-tatashin@kernel.org>
+Subject: [PATCH v3 05/19] x86/smp: Add helpers to inhibit deferred mwait_play_dead() WBINVD
+Date: Mon, 28 Dec 2026 20:30:05 -0500
+Message-ID: <20261229013019.4014719-6-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261229013019.4014719-1-tatashin@kernel.org>
 References: <20261229013019.4014719-1-tatashin@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam11
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: 65urrea3187fam3shyo8phjr7fm7p335
+X-Rspamd-Queue-Id: 3CB6010000B
+X-Stat-Signature: houf6q31cg4414xjmzoygjhqz8zwdicx
 X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
-X-Rspamd-Queue-Id: D041340009
-X-HE-Tag: 1798507838-52548
-X-HE-Meta: U2FsdGVkX1/Lvu8gFF+eLqHlAV2tLKGnWBOixohrhJYl4q128garAcyesEOB5PcnNzfiQv62qTh7DqMpMXEuHgkBuajbrm0DBQrdeEb8Tk1btxQwQbm6cOZdrQFkIvypwH26q3A5KY0mTkcEgT4UE7UUaN042RLCcyGAR/BzH9L9oWRICjptOdi3zO0LrMFqU0A1LFtfnsfzlw7HaDVZkMbXsbMobBcR6Y7UIK5CtMc6Wju/LJFrs/ZVgPrBpWb0oVD8yeh8x6iWSe0VmuhmS0DTcV+eky3e56+99JAO8e0BHjCcYZi6bbkm75gsS0tNIC2Zo9Nj5RBSS0Bya7ekYewpZh1aVIZms33mmJT2+E2NNO8MWhoWK5kLBAd0DTlYO8WMscz/0Sk854HlP97xKfnbmpoYEcvS3CoKHLAW1Qwq3z9ZokIzwfIWVcd3lsGfFXeI5TK/bsL1uwxC2MYEWV+s6gQg46OYjsNrmMomNC21JXdWNDBHDOAAI0xsd3MwW787swIv6jhdzxcY6w2S4LuD0nWrqMTQ2WCkb0bWAn57faOFCTRgi6xt/s8hfTWzqK56M9OnxPh3QsIMZiRRdv2pje5AzWiGu/dwakLroYIlAZIZ2ivb04EKBVNOeKfkor9OEzhRaxAdSJS+tMPnHadTeIZIDsOZ0e+lSq5fJQ5INbbGVENaVTtWMpGvp72g+LjQIO81p5n/A59Dw2DtUlS2cfyQ/ptv81encaZd90vQYDcqYqQJZsBxOXUqOstWmfM3JSB8eBPRsnADoE18JH3v6muAqFIY9HqQXoiixVORpnV2gGVyAnL8VNwdovNjx6ZaZ3KK0Gnw/vXF8aGzjJLCqwsajn/pVgl4ji70Rz6Z6Mil8OVa30mYrJfwsM0yZE3rMr0rQKd9Zx9TBfaMGA2POo4BBrqgpmAyaxe9ipx+znT6OPpMaQa3pEIqh41pAIFQl1Fpe8WhMDAbgac
- Ahbbs+p2
- AWfAbJjf0rEjVysY/1YWjUo5vjAEfoXQMtLz/8Tricnb+a/VfM5yh4Jwlj/ceRnHEfQZkb05Wln2Oaflw8ltGIP895+ptAe/1u4QDJl6xk8uXjAsnEAt5OEcYwl3aOV5S73kY6g99HFOA9fG0t3ipcIgEDweRYcViZcyXeb/8tvETpkOqRaaZmZSorvjnLpdvksdgFbtiXODIds08xb7SMxDFZB5u/xvzL8aSZAdO5ddP7VRaMNHnBr3vMeuBnQpBTPDI2fT1mn+OSQ7VsB5Esd/ICMsRwKaRV4lMf6dfb+zkzFbcpjbIz1ts1zjC5Ktl3RkjGhtVpQ56Z7gZkBQ8PJsW5/eh/GElEgYj51JlbiV95+zErb5NEBx/6OtbGeTTMOztWZFyJXuom1jZmq9p9ufBbGyYVpxzNQMXmDFxjdiwg0w2n8qSI+/RuMX9J7/IQcBOCpw0ZqcW3VQ=
+X-HE-Tag: 1798507842-723294
+X-HE-Meta: U2FsdGVkX19A8+tU7o488T4gcUmOdHwRfdrA6vVW5SVQJEQkNdjCYTzrWlWuA2ebuHmNDr73lAk1Vxs4aDpfYeWWkCOrN5aPy+I4HOqy4vBdw75Jl8VD6nhfxIZzNIdd8/uFN/USILO2kQ/afxxRj3gk1UEecEgqYTcm+tjMW5nCwztG5EgVpE63DT7lQZ6lFVxgJUybMVIR7AacWtdPfTR9AaKidPXJQkt9EuQdxAsgb17V6QsMhOYjt/4NHaMGcRHNPWbtCC1qR3fhUJLscUzJiddv7W5VnLAVbTeNq9VOtqC98GrN6syHQBD7hhI7Y/55816eJWeye32+GH+I4NyOfSzxOoIrnkhLpEhMk3b67UltW07kHxcE9r6Vs0EEWYB0W6YeF4mU3CHN70bEBy/gmzJ0Tb7K6o41U1D4nVBuFdnm0NM4+JZHx+XDA602t5N3i+eRmX2Y/C3caW7gZUWheKzfzqhPU6H9HVsecoP5W8QOPiYXJcTZVrutnHxyje43lrHuvrK//3w5lpMsiD7U6YIE8uFY3/Su/XuFY9ZxsZz3Ye/MPUvz0pXDNaLHo3WZUIz7W9MJqH90RaUwYmgwSV76qYZAhmOVkM+Y+WVz2KaXX33xV6OcFYi0ex6tkTFKq5I1afqGqEf6XyJU7gd4phKhQQ4g/XNGB8zA8t+ZK4BIPRrByI/K950S62Zu57vExSBI32QYwhbbXLZxqBhd1ABLZguoTtEgiDZX55VqQqKuPIW7K/c8f8s1cTELNKBbYrmZZ92ChcSK0zq5L85tqEnaftNIpYuoUEy78glRcspKwWFi7aV95VJo+h2zR8D8ax84ze6H51F5waoU07xdTgjNtzTWOICn4sGTmyIx7Pw9aYDBTyK/Z8iIqv83srXagLhwWJSvePUMWClCK3qrratVzJ564P0Qy+8H03tLOrBLtYu2Ag97FyhaBZMBi7HiCT+ywmUS/U4XqgP
+ hmxDtl7b
+ JZuqOon+VPsxiLD6DGldMeoBbYK19CxePa+G0oUMNXvqb5CjMCIMxzx7X+x8DWXpJ+RmHRc/pw+lxFDt0gy9u0wLyENg2NSEnu2ongo3DkLdRBY0Vvm8diSAXidNfDkF6qKFYqB7nrckLo3syUK3fGK3b0wcmU/34JnNXBxmO5bVDrGCcBC5FsbP7/nJTOXrHQMJxL8D3hM+PtuFMBiU8WCy6sWpiOyAjF96hZjroLzXei/eMv8gyz7niEi6UVHU3mtkF+uTQFXQ8Rp4W34W1+xDVTTKpAvnIwrbazGOqbi47mVeNsl2mMO2oznZMeU3x23yGhuvVaunnkVlPz8n4SmY6k9yDEQxhyuOVdRHMah3G4oPg1KGNXiUVJA6yArY4qK/81DMkpUMHR9ZHwKDW4i/V3U0xJIoo50lOY+ES3cOGoBnXyNnimZMLjKDF/bQAVrWxvgAz2BaJd+TXKfZ/Dt4rV/echTT2oEAysqJJWicJZc8CFlQtz7aI2CZGwBTewOScrkAVloXHhra1CIf9+rhRwqPUe7ZfoZ6m
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -137,134 +137,143 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With on-demand WBINVD in the MWAIT mailbox, a global cache flush can
-race with a CPU leaving or joining the online mask before it parks in
-MWAIT or after it wakes for bringup. Rather than building a lockless
-state machine across INIT/SIPI startup, serialize those narrow windows
-with the same mwait_dead_rwsem that global flushers take for read.
+Global cache flushers serialize against deferred WBINVD by taking
+mwait_dead_rwsem for read, which requires sleeping context. Atomic and
+reclaim callers, such as KVM on CPUs without WBINVD exiting, must send
+direct IPIs instead and therefore need a guarantee that no offline CPU
+is sitting in MWAIT with unflushed dirty caches.
 
-Implement the hotplug lock and unlock hooks on x86 using the write side
-of mwait_dead_rwsem. During offline, arm deferral when allowed and wait
-for the dying CPU to report its mailbox state before dropping the lock,
-clearing the request if teardown fails or revoking it safely on timeout.
-On bringup, skip the lock entirely when the CPU is not dirty, and leave
-DEFER and mwait_dead_stuck untouched on a failed boot so an AP still
-parked in MWAIT completes the next flush before it returns, while a hung
-AP is marked stuck once a flush times out instead of stalling subsequent
-flushes. Because only the MWAIT dead loop reports dirty, other halt
-paths leave no stale state behind.
+Add helpers to check whether deferral is active, inhibit it by flushing
+all dirty offline CPUs under mwait_dead_rwsem before incrementing a
+reference count, and re-enable it afterward. Re-enabling drops the count
+locklessly so teardown paths cannot invert against mwait_dead_rwsem,
+and offline transitions fall back to an immediate WBINVD whenever the
+inhibit count is non-zero.
 
 Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 ---
- arch/x86/kernel/smpboot.c | 88 ++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 87 insertions(+), 1 deletion(-)
+ arch/x86/include/asm/smp.h |  6 +++++
+ arch/x86/kernel/smpboot.c  | 55 +++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 60 insertions(+), 1 deletion(-)
 
+diff --git a/arch/x86/include/asm/smp.h b/arch/x86/include/asm/smp.h
+index 316224db2348..c25c4560ed13 100644
+--- a/arch/x86/include/asm/smp.h
++++ b/arch/x86/include/asm/smp.h
+@@ -182,6 +182,9 @@ static inline void __noreturn mwait_play_dead(unsigned int eax_hint) { BUG(); }
+ void smp_mwait_wbinvd_init(void);
+ void smp_call_with_mwait_wbinvd(const struct cpumask *mask,
+ 				void (*func)(void *), void *info);
++bool smp_mwait_wbinvd_active(void);
++void smp_mwait_wbinvd_disable(void);
++void smp_mwait_wbinvd_enable(void);
+ #else
+ static inline void smp_mwait_wbinvd_init(void) { }
+ #define smp_call_with_mwait_wbinvd(mask, func, info) do {	\
+@@ -190,6 +193,9 @@ static inline void smp_mwait_wbinvd_init(void) { }
+ 	on_each_cpu_mask(__m ? __m : cpu_online_mask,		\
+ 			 (func), (info), 1);			\
+ } while (0)
++static inline bool smp_mwait_wbinvd_active(void) { return false; }
++static inline void smp_mwait_wbinvd_disable(void) { }
++static inline void smp_mwait_wbinvd_enable(void) { }
+ #endif
+ 
+ #ifdef CONFIG_DEBUG_NMI_SELFTEST
 diff --git a/arch/x86/kernel/smpboot.c b/arch/x86/kernel/smpboot.c
-index e07d2e31a970..41f8b79ad150 100644
+index 41f8b79ad150..aff74511d019 100644
 --- a/arch/x86/kernel/smpboot.c
 +++ b/arch/x86/kernel/smpboot.c
-@@ -134,7 +134,9 @@ static DEFINE_PER_CPU_ALIGNED(struct mwait_cpu_dead, mwait_cpu_dead);
-  * serializing WBINVD on a big shared LLC plus SMI latency, without hanging
-  * forever if a CPU is stuck or gone.
+@@ -62,6 +62,7 @@
+ #include <linux/atomic.h>
+ #include <linux/delay.h>
+ #include <linux/ktime.h>
++#include <linux/kvm_types.h>
+ #include <linux/jump_label.h>
+ #include <linux/mc146818rtc.h>
+ #include <linux/acpi.h>
+@@ -145,6 +146,7 @@ static DEFINE_STATIC_KEY_FALSE(mwait_wbinvd_supported);
   */
--#define MWAIT_DEAD_TIMEOUT_US	(30 * USEC_PER_SEC)
-+#define MWAIT_DEAD_TIMEOUT_US		(30 * USEC_PER_SEC)
-+/* Coarse post-timeout poll; avoids hrtimer churn if an AP stays wedged. */
-+#define MWAIT_DEAD_STUCK_POLL_MS	20
+ static DEFINE_PER_CPU(bool, mwait_dead_stuck);
+ static DECLARE_RWSEM(mwait_dead_rwsem);
++static atomic_t mwait_wbinvd_inhibit;
+ #endif
  
- static DEFINE_STATIC_KEY_FALSE(mwait_wbinvd_supported);
- /*
-@@ -1546,6 +1548,90 @@ void smp_call_with_mwait_wbinvd(const struct cpumask *mask,
+ /* Maximum number of SMT threads on any online core */
+@@ -1521,6 +1523,15 @@ static int mwait_dead_wait_wbinvd(const struct cpumask *mask)
+ 	return ret;
+ }
+ 
++static int __smp_wbinvd_mwait_play_dead(const struct cpumask *mask)
++{
++	if (!mask)
++		mask = cpu_present_mask;
++	if (!mwait_dead_kick_wbinvd(mask))
++		return 0;
++	return mwait_dead_wait_wbinvd(mask);
++}
++
+ void smp_call_with_mwait_wbinvd(const struct cpumask *mask,
+ 				void (*func)(void *), void *info)
+ {
+@@ -1548,6 +1559,48 @@ void smp_call_with_mwait_wbinvd(const struct cpumask *mask,
  		up_read(&mwait_dead_rwsem);
  }
  
-+bool arch_cpuhp_offline_lock(unsigned int cpu)
++/* True if deferred WBINVD was enabled at boot, even while inhibited. */
++bool smp_mwait_wbinvd_active(void)
 +{
-+	struct mwait_cpu_dead *md = per_cpu_ptr(&mwait_cpu_dead, cpu);
-+
-+	if (!static_branch_unlikely(&mwait_wbinvd_supported))
-+		return false;
-+	down_write(&mwait_dead_rwsem);
-+	if (cpuhp_tasks_frozen ||
-+	    READ_ONCE(per_cpu(cache_state_incoherent, cpu))) {
-+		up_write(&mwait_dead_rwsem);
-+		return false;
-+	}
-+	WRITE_ONCE(md->status, 0);
-+	WRITE_ONCE(per_cpu(mwait_dead_stuck, cpu), false);
-+	/* Clear status/stuck before DEFER so it cannot wipe the AP's reply. */
-+	smp_store_release(&md->control, CPUDEAD_MWAIT_DEFER);
-+	return true;
++	return static_branch_unlikely(&mwait_wbinvd_supported);
 +}
++EXPORT_SYMBOL_FOR_KVM(smp_mwait_wbinvd_active);
 +
-+void arch_cpuhp_offline_unlock(unsigned int cpu, bool dead)
++/*
++ * May sleep (takes mwait_dead_rwsem inside cpu_hotplug_lock and outside
++ * sparse_irq_lock). Pair 1:1 with smp_mwait_wbinvd_enable().
++ */
++void smp_mwait_wbinvd_disable(void)
 +{
-+	struct mwait_cpu_dead *md = per_cpu_ptr(&mwait_cpu_dead, cpu);
-+	unsigned int waited_us = 0;
-+	ktime_t start = 0;
-+
-+	if (!dead) {
-+		WRITE_ONCE(md->control, 0);
-+		up_write(&mwait_dead_rwsem);
++	might_sleep();
++	if (atomic_inc_not_zero(&mwait_wbinvd_inhibit))
 +		return;
-+	}
-+	/* Pairs with mwait_play_dead_enter() / hlt_play_dead() status store. */
-+	while (!smp_load_acquire(&md->status)) {
-+		if (waited_us >= MWAIT_DEAD_TIMEOUT_US) {
-+			unsigned int ctrl = CPUDEAD_MWAIT_DEFER;
-+
-+			pr_err_once("CPU%u failed to reach play_dead()\n", cpu);
-+			if (try_cmpxchg(&md->control, &ctrl, 0))
-+				break;
-+			/*
-+			 * AP already updated control with IRQs off and is one
-+			 * store away from writing status; keep waiting because
-+			 * dropping the rwsem early could let a flusher miss a
-+			 * DEFER reply if the AP is only delayed by an SMI.
-+			 */
-+			while (!smp_load_acquire(&md->status))
-+				msleep(MWAIT_DEAD_STUCK_POLL_MS);
-+			break;
-+		}
-+		if (waited_us < USEC_PER_MSEC) {
-+			/* AP is already in play_dead_common(); avoid sleep. */
-+			udelay(1);
-+			waited_us++;
-+		} else {
-+			mwait_dead_wait_step(&start, &waited_us);
-+		}
-+	}
-+	up_write(&mwait_dead_rwsem);
-+}
-+
-+bool arch_cpuhp_online_lock(unsigned int cpu)
-+{
-+	struct mwait_cpu_dead *md = per_cpu_ptr(&mwait_cpu_dead, cpu);
-+
-+	if (!static_branch_unlikely(&mwait_wbinvd_supported) ||
-+	    READ_ONCE(md->status) != CPUDEAD_MWAIT_DEFER)
-+		return false;
 +	down_write(&mwait_dead_rwsem);
-+	if (READ_ONCE(md->status) != CPUDEAD_MWAIT_DEFER) {
-+		up_write(&mwait_dead_rwsem);
-+		return false;
-+	}
-+	return true;
-+}
-+
-+void arch_cpuhp_online_unlock(unsigned int cpu)
-+{
 +	/*
-+	 * On a failed boot before ap_starting(), leave DEFER and
-+	 * mwait_dead_stuck intact so an AP still parked in MWAIT completes the
-+	 * next flush, while a hung AP is marked stuck once a flush times out.
++	 * Ignore -ETIMEDOUT (already logged) and still increment below:
++	 * callers are infallible and future offlines must flush immediately.
++	 * Pairs with smp_mb__before_atomic() in smp_mwait_wbinvd_enable().
 +	 */
++	if (!atomic_read_acquire(&mwait_wbinvd_inhibit) &&
++	    static_branch_unlikely(&mwait_wbinvd_supported))
++		__smp_wbinvd_mwait_play_dead(NULL);
++	/*
++	 * Publish after flushing so concurrent disable() callers cannot take
++	 * the atomic_inc_not_zero() fast path before DEFER CPUs finish.
++	 */
++	atomic_inc_return_release(&mwait_wbinvd_inhibit);
 +	up_write(&mwait_dead_rwsem);
 +}
++EXPORT_SYMBOL_FOR_KVM(smp_mwait_wbinvd_disable);
 +
- /* Called only once intel_idle registers (Intel-only, always mwait_play_dead). */
- void __init smp_mwait_wbinvd_init(void)
++void smp_mwait_wbinvd_enable(void)
++{
++	/* Lockless so teardown paths cannot invert against mwait_dead_rwsem. */
++	smp_mb__before_atomic();
++	atomic_dec(&mwait_wbinvd_inhibit);
++}
++EXPORT_SYMBOL_FOR_KVM(smp_mwait_wbinvd_enable);
++
+ bool arch_cpuhp_offline_lock(unsigned int cpu)
  {
+ 	struct mwait_cpu_dead *md = per_cpu_ptr(&mwait_cpu_dead, cpu);
+@@ -1555,7 +1608,7 @@ bool arch_cpuhp_offline_lock(unsigned int cpu)
+ 	if (!static_branch_unlikely(&mwait_wbinvd_supported))
+ 		return false;
+ 	down_write(&mwait_dead_rwsem);
+-	if (cpuhp_tasks_frozen ||
++	if (cpuhp_tasks_frozen || atomic_read_acquire(&mwait_wbinvd_inhibit) ||
+ 	    READ_ONCE(per_cpu(cache_state_incoherent, cpu))) {
+ 		up_write(&mwait_dead_rwsem);
+ 		return false;
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
