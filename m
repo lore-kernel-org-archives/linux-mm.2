@@ -1,99 +1,117 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5F5F3606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 20:54:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 65F36606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 20:59:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JulvOeR2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKDMQ2i7
 Received: by kanga.kvack.org (Postfix)
-	id E90ED6B05B6; Tue, 29 Dec 2026 15:54:27 -0500 (EST)
+	id 59AD36B00EF; Tue, 29 Dec 2026 15:59:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E68D76B05B7; Tue, 29 Dec 2026 15:54:27 -0500 (EST)
+	id 562A26B05B0; Tue, 29 Dec 2026 15:59:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D7E6C6B05B8; Tue, 29 Dec 2026 15:54:27 -0500 (EST)
+	id 488756B05B1; Tue, 29 Dec 2026 15:59:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 9ADA76B05B6
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 15:54:27 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 431DD40A70
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 20:54:26 +0000 (UTC)
-X-FDA: 85598223732.25.1D2D2E0
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 20B4F6B00EF
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 15:59:47 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 85AE6C0AA6
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 20:59:46 +0000 (UTC)
+X-FDA: 85598237172.23.E44FC30
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 992CEC0005
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 20:54:24 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JulvOeR2;
+	by imf11.hostedemail.com (Postfix) with ESMTP id C440340002
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 20:59:44 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IKDMQ2i7;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of roman@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=roman@kernel.org
+	spf=pass (imf11.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798577664;
-	b=m2JgIzB0IFVNOTtlxWCuxYA+zSrg92ETUFp59eivroKFO2BCvCU8pYx/AvX7NluhkItiwq
-	zw9PE1e1PoDWFHqSUMvUINbERhtW+ITtjv5eUAD5atehNjQ4rKeqPAsuvpJW3UBhk4hXft
-	xoHDq0apfKGAGj8zGc5HE86GtT7Q9ck=
+	t=1798577984;
+	b=5DJn5GWKb/13HqmtaboJfdtUnRu5Ens5tCD9ZOgVkFqTqTx+CfZvMb7Sx11a9grcEhNEXH
+	AZ4XTAayTB83xq+oXeMMui79tLcM95je78eNZzSpKirhZCiD7iojKau+EiMUbPMQ4sJTP3
+	VivAQQJjvrVnU030AHU+hjTs4zN3kCU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798577664;
+	s=arc-20220608; t=1798577984;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=SHS2HAjBOvMjn245xtqe/2ElqDd8DEWG3jz7+TWPLKA=;
-	b=sL0cp19DO7KqTXCwA+4wk7/e2nEnTJRMfiXrM+VjVn1qKP5JJE6rueM0jbsdol6vN9FsR3
-	5qzBypsF4r5i85YIsKCmh2Gex8zn18bb1L+7JA0okc6F2Cv/MCuHWfbD7zYmMXc2CqcOYL
-	Re48UcDCJESWJMPELSjyo7Y/iNYlops=
+	bh=XQdZtqL97D1FrrjKXEnQb/ThVm5jJ5qfCyKsmFToFCk=;
+	b=q5cQMNBTBupKV8GmM/+sFQAZixjW09OZ6hlkx1UFWWIZAZtx+8vCajlvjStZOFZgWm24cg
+	3ZtTPvAzetDad1Va7HnLTYhnRwpZ7HuhTHAMatwQYD2526uOhrA9eZDMdkgnWBe4zicMYu
+	TRFTTqMuVeUEdk5Q3TMLgJxX3IeucF8=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JulvOeR2;
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IKDMQ2i7;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of roman@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=roman@kernel.org
+	spf=pass (imf11.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B998460245;
-	Tue, 29 Dec 2026 20:54:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 534CF1F000DA;
-	Tue, 29 Dec 2026 20:54:23 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5CA8E60245;
+	Tue, 29 Dec 2026 20:59:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CC2D1F000D9;
+	Tue, 29 Dec 2026 20:59:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798577663;
-	bh=SHS2HAjBOvMjn245xtqe/2ElqDd8DEWG3jz7+TWPLKA=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=JulvOeR23u6KyDfKtT6MUpFSQr5Ko7qerKtcSbWXGlqG8QAFQqSBmi+AmCX8lbSam
-	 dLVXnl32JB970gx9cfUERfCYdE8kNZa8ySE3S5ePq8K23EdaA8qWtJsL1XnVoeLXRi
-	 rFu4h7M38cR/4bpZkNTqNO2HIX9slmzCm7g5qVb0gdCxHbhjUH3FdQ3IslPIcrlBmv
-	 /u3mHwzYBCejqqbCHHkqCX8vr3IHKVZFeWKVhY0yz13GSvHmoNCcLm26r2Dnnh1lX8
-	 pHAzj1iNrnTCmPfPpRESW0IeI59/lAGcHR6XKHBK7mYf02PkdxqPBp8PJILgXsY8JP
-	 UFRVdjqVdfd1w==
-From: Roman Gushchin <roman@kernel.org>
-To: Robert Kolchmeyer <rkolchmeyer@google.com>
-Cc: Michal Hocko <mhocko@suse.com>,  linux-mm@kvack.org,
-  cgroups@vger.kernel.org,  Shakeel Butt <shakeel.butt@linux.dev>,  Andrew
- Morton <akpm@linux-foundation.org>,  Johannes Weiner <hannes@cmpxchg.org>,
-  Roman Gushchin <roman.gushchin@linux.dev>,  Muchun Song
- <muchun.song@linux.dev>,  regressions@lists.linux.dev
-Subject: Re: [REGRESSION] memcg: inflated memory.current and OOM kills on
- 64K kernels after f735eebe55f8
-In-Reply-To: <CAJc0_fxvOBRFtiLqKoe-+6-OVnE9_Fd6TuTaDSAfCFHjoF2pWQ@mail.gmail.com>
-	(Robert Kolchmeyer's message of "Tue, 29 Dec 2026 15:10:42 -0500")
-References: <20261228175443.1531068-1-rkolchmeyer@google.com>
-	<azOARAprF9M7BUnp@tiehlicka>
-	<CAJc0_fxvOBRFtiLqKoe-+6-OVnE9_Fd6TuTaDSAfCFHjoF2pWQ@mail.gmail.com>
-User-Agent: mu4e 1.14.2; emacs 30.2
-Date: Tue, 29 Dec 2026 20:54:23 +0000
-Message-ID: <7ia4qzezreo0.fsf@castle.c.googlers.com>
+	s=k20260515; t=1798577983;
+	bh=XQdZtqL97D1FrrjKXEnQb/ThVm5jJ5qfCyKsmFToFCk=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=IKDMQ2i7XBxnrR+T2KSu1eQZxxizj2EYhs1zh3jQsuMkdvUzQ0yDVFQQhISlv2AoV
+	 Y4zjApJl1Vd4Uys31M1NxLYbc/xY5abWZKBj87Y03kEMGDgdJCg5aeayQ4KggMYyYs
+	 VaK22dvTQGsVVK3Db5l/hxG4gTrh6S90ZPjo3+BtLtLhh/DIGTlx2FZ/fDb2KBT4wX
+	 ONJhMQmoNP8cq9WADUpFIKsGKvuNEaLmGeZE3Y6l4tQHtmrjLu50EwCrBRDQpv0O29
+	 deXvM1/0TSaqM0l9wRqGBjcbd7uSJsJWCR78l0PwnyuFW0xs974//H1s2TaV9tG18J
+	 oYr/ORn1p0Zyg==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: dm1buuuozh7g7bh75oafoj8hj9yknoya
-X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v1 3/7] x86/boot: skip huge page arguments without a
+ value
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org, 
+ arnd@arndb.de, bp@alien8.de, dave.hansen@linux.intel.com, david@kernel.org, 
+ mingo@redhat.com, pratyush@kernel.org, rppt@kernel.org, tglx@kernel.org, 
+ x86@kernel.org, baoquan.he@linux.dev, catalin.marinas@arm.com, 
+ graf@amazon.com, hpa@zytor.com, liam@infradead.org, 
+ linux-arch@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-mm@kvack.org, liveupdate@lists.linux.dev, mhocko@suse.com, 
+ msalter@redhat.com, nivedita@alum.mit.edu, vbabka@kernel.org
+In-Reply-To: <ay6_H5DMDhe04pJ5@chrisdown.name>
+References: <20261224202839.438231-1-tatashin@kernel.org>
+ <20261224202839.438231-4-tatashin@kernel.org>
+ <ay6_H5DMDhe04pJ5@chrisdown.name>
+Date: Tue, 29 Dec 2026 15:59:40 -0500
+Message-Id: <179857798018.942462.980846065312020988.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=582; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=Y82LPiotOFbC00S9lhmiOP3xFYoES26Jwx0nlf4FvqI=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrNB88ERtT94tLPt+/Q9HMQL2bnwygAHqvhlkuy
+ I9aaY6rlAKJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazQfPAAKCRC7dyhM23N6
+ 3g8eD/wI6bhVM84jrLDtwRrz5UetN19fh4uPRVrevU0b6iLd9DF+HB2AqBYfWXSA0a6T8Rx/6B6
+ jTGGZMs0tsG+uHIeZ5hl72mJ1bdTFDk4IBHr5uOScpCKWdF61d6Cz5LSm7ol8YhVyVLYlNR/R2w
+ aykCbvFSfQIA6fs1ln0D13gN9nJUTCfZT30UM7h0oXzAawIU7wEar7nJKnYHpJAq+lmlP+LA3Nu
+ a0YLZg4iS0MMELWpSN/bExcZ5kZeyKFNxwHzvmK6qtTx0yBsM/9U5lTWwfZQ7tTKf4/0Vd1sXiZ
+ J7xWmbZZjULeY7aUSG9zImBEoUzEYgUTT8YYS3CtYMqbJ7XfqUDqeKYVtZpJM3/lOOKjl3mOIGD
+ 45kYyeZLmtjHRsGVRYMYD/ts3IHlT6dGC0F3b6Yi9JQnnOskiNP0JxE/C5nw+ITJG2nMpJGI/yi
+ IpG6hV3KaWZwcX1VHX5MZ3iUo+/XFAoEdlouRKq4EzkGPlAgqEwur+cTI9oauqBlmajWhkwAwRo
+ 2fsRpLCzemjY/mV7WLq0bWsWNPX4bK9gSxsVYr8IUlwSUMkmQqlrbWCIv+oph5/yvXwNKksZ0o8
+ HG0J14K5/wNl5h2jRwfEhdMraj2SYRCaFEL5pP47MGd4Y584dA0o5eBH3dEfH50MniPgTIv1RxI
+ w1sCD332ouTPODw==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 992CEC0005
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1798577664-965176
-X-HE-Meta: U2FsdGVkX1/iUVHQ2mHvZXYwjHlm54j+2/p/yR2PAdrWc25NODiKeHbvatPKNftAQrpt0RriKslAn3JEyP7NGho4O4TAaxh6wCMP6qYrb3s5/XuxSFeyK1ykOep7RBYjST/+VW4tvO2iq/YVYLBxGQg0Hx0MZ82ur5vwkSkyQSrrA3q5+6Y+YQ6MsFQDrgkUjNKHgmcrg7hlo9TQdNuASLa4Fax4T59W/X6kodTrD7GfAWdK7Qh1eK5jJnSLIlYiA3w7LYs1aMBfwh0UwAReIqRZCa6pL233trquyAFMC1NMqig1IqWbwA3jE9jKpXd0hvw8r+Li1qoFjFIE1Pbn60P7UDomkk022s/8EVbIWv1wMK3qW6YmjWi7AbILZ/agbubD2GUfdwCV4mdcmImHtfLI1FCFP9OBS3xtg1lrFs7Np9Yeg/E9BLYaAg152uxTKC+Q1ACSJHWmYw4doMK87/AOzx4ubpKM3IRB7RxxXY9w/RFkOdPVqTXp6SAnDUuSquOxmCQsHl7udSTRZzXlMJF+Ix21MdvLtJ3j8o6vitx9d3JeD7p26//VBKgCYEvlySc5/XmJBkvtgUwxDRw2cxZzFURvKW5EH7ndX3xKEPADIkvolBHVeF73KZaKgibwG6pnMMk0pE+wqHtNYUmaI4VpGQLwCddlrHaXERjFNVFs40be1wp190WDCHnoXPtxKNzqndhvtmNKBv/o3QNjtPUUbwzE5f6WgZMQ7b3IteZCboH3Yi/9BEHLfdrxqWFZtN/hNI0okAKIPels/Cp31UtGyHhDSl8Ucm5zp7r/Y4KIICGJh8nZd8AotUks7lpwiGVMC4YMxU55ujAxH7wZO5eds3yyNELDbKqZc8m/RMjcEA/PQyt7q963hVhnsjeA8eLmeczbMNCDZT60YfphRv6a9HYd7olxt28sPaIPTc1VBncJvy7pqcUdTT0BFRcQoDeDG17jzHhMBCif3Kt
- BuG7i67l
- hPFi3UhHtf1VHtBdfG1Kex+5S0ObAyaC+Yx0Fw5oUqC/6SgdIdh+b4LdDluEbfE8W/mbTLvFPRlTXS4wjEK7fyxXx/Fq8GQP3VEgSNbOqZp24Hm5YHAN9AMwbSH+nsCN/G0V0ZLQHZEi2UxwzdpOvbWf3KnI0Qqbodxjx+wz8nhkV3T+3wE6msGwHcIAm9L3OjhPGdatcmO6XPCXtRnIYexgulO2riEHjuu9ELHbSqQf53AHIOhssVvuGIuVtvUzoBOTuuBMvxTbCh3GT0KNpqhqQpE2gGwCdfFOXab2O9Z7laLGTBJBXQc1RJW8tQePKt9rJO2zwid1rGrP1SxGjQAK1e0K4+6c0PVH3eubQsKfhUHwZYfc6/3xN9S3KglOlP8riRSaTNMjuMbg0NezDnj5DSt/cGyHPkUASSbecknJst+oPiUIvWmfmi9ZwxMPAyJD3Yfat3QHiEiIrqkPX6pnb8ifxEy/RKEeF7KDi9exHdkY=
+X-Stat-Signature: 4zot9x38gray9xbrh78nbnwkhjqg1gaw
+X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: C440340002
+X-HE-Tag: 1798577984-269606
+X-HE-Meta: U2FsdGVkX1/GCHgOYpT002ZHKeHlx1yfOlJMIs5+nc7HJLdUVPEfVZOHYQXabVOtjPjDg/gSYEprx7Torob4DMdclHO6i/8EcmTgVBN6txoEooaNDyDEapYSZ1xGwi62LDfu/KR/PZ4fzYqmWn4o7C0O2AlhanJX8+ljfBM7VDUWY+sAqnRVlu83aq9X5lT4/eEpq++/pWQg+bhpgbNkE4RCuU95LD2ulGirt/oefa5+5SgkXMt4hYzjJfvkNc5784BITvJ3DqcH15LM9IEo7uBe6drIriRfOS3tPm7jFoFBIAcbphX/usyzIBi6HoUtYW3Nn4FhWt6OyXIofuudz6+jo+Xb67UKWA0mJrLxMZHEg7CDprTOubKZl4jgbODs5M/9KbmUNU7+ea8eHdpbGrr1pBQ4PnrGeFzHWLBeVQK9WgznTxTQKxPc6nXiV/IcEQXZjW8ffeKsQymC4hCq6ZjdJzgALE3RRNMZCXTWfWaNUV0L1aM6cRdpqQfR8HyGDUfRcjaRgJXj+fU+03G2H3B/daMeGleiFdQVXL3iXV5gY9bErPEQPeCl/YQ0U82idAlCaLo4bPYdy+aDXwCHUDTpNuPPevh2F2ZpR0FQjaxtCyQ9XYZmlmYmYguhc8nh9ywgXbgfVxRPhXq6HlL9eQUzFBBXzx8hZiJxCHYDJj9EQ9iiZlkheto5myugSKziMGOiCkb0Wsu0INVjk2PHPsaTHyt5/5hccY0y0yDar49YVfzajh7xauRw5lCaS0kTlQsJvzoTrmXtgE9OWgn1ImRmmbYUyjSRgqJ4Z3wA45cGzS/83z2t0pX0OC18bdemcrjVGLrOdN1Yqf7DxQab4oOD9WSKuUGPyh4/+g6dWYV0DKOeGaTwTXGZ1dCIeHKuid35r0KeHqzw86d3M82Ua1sSmBkBAY6innukdoPaa/o97SXBDVzyBVT/6l0eC0f2rDpoo/8Fj1cisLcivxt
+ jNoWknPO
+ 7f1PE84jxWTpzXP54TSEz1nu6t+wbsTovgEkFDUnpdw5zJ9UkB2B3aHCKJyksf5PoHH98ImZObuLdBJ1fHMD8zqkF+ClMYuRHWwHVhmUl9r2Wfg/qg8Ab7S1PjS2WhnY8XMkvRprw8A8O2dmghIhOvKvWFD84Bp4iGz6zYT/P+6XN9f9dyWEPA2j+zlcqxdPIvu75DeE3My6JFFlx5A24VFsAJtfiDnCx8Yr6d9LbrsHlA2bH9fpWIn7gxeKRON0eLyO7IjbxgKyws+lFgPcpSVsO2u++4HJp7Aj/I4yZCiLQlJL+mMPnl30iazm5j+q8kI1XXnTaXxQfJk2EsvrkGbipX7J9sQLEezqLY9SPJzxtE0dupbtuWrl4l1VodhH8rOjS14AEw27vMAU7rjNhJIxLrY/AQ1nbG1mEs1793/9Keu3IfmOrCtY6KgrdNqjf7Oc+
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,209 +120,28 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Robert Kolchmeyer <rkolchmeyer@google.com> writes:
+On 2026-12-25 19:08:15+00:00, Chris Down wrote:
+> Hi Pasha,
+> 
+> Pasha Tatashin writes:
+> 
+> >-		} else if (IS_ENABLED(CONFIG_X86_64) && strstr(param, "hugepages")) {
+> >+		} else if (IS_ENABLED(CONFIG_X86_64) && val && strstr(param, "hugepages")) {
+> > 			parse_gb_huge_pages(param, val);
+> > 		} else if (!strcmp(param, "mem")) {
+> > 			char *p = val;
+> 
+> "mem" has the same problem just below since we then call strcmp(p,
+> "nopentium") with p as NULL.
+> 
+> Please could you skip that one too?
 
-> On Tue, Dec 29, 2026 at 4:41=E2=80=AFAM Michal Hocko <mhocko@suse.com> wr=
-ote:
->>
->> On Mon 28-12-26 09:54:40, Robert Kolchmeyer wrote:
->> > Hi all,
->> >
->> > We hit a regression after upgrading high-CPU 64K page systems from 6.1=
-2 to
->> > 6.18 (also observed on 7.0), pointing to commit f735eebe55f8 ("memcg:
->> > multi-memcg percpu charge cache").
->> >
->> > Environment & workload
->> > ----------------------
->> > - High-CPU ARM64 nodes (72 to 352 CPUs) running 64K page kernels
->> > - Standard Kubernetes containers under cgroup v2 with small memory lim=
-its
->> >
->> > Before / after observations (6.12 vs. 6.18)
->> > -------------------------------------------
->> > 1. Higher memory.current without a matching change in memory.stat:
->> >    On identical hardware and workloads, system containers reported a m=
-ean
->> >    memory.current of ~78 MiB on 6.12 versus ~282 MiB on 6.18, while
->> >    memory.stat remained unchanged.
->> >
->> > 2. OOM kills on small-limit containers:
->> >    - In production, a container with memory.max=3D50M was OOM-killed o=
-n ~96% of
->> >      nodes over 24 hours on 6.18, compared to 0 OOM kills on 6.12.
->> >    - In a local repro on a 72-CPU ARM64 64K page machine running 6.18,=
- a
->> >      container with memory.max=3D50M was OOM-killed while actual memor=
-y usage
->> >      was ~29 MiB.
->> >
->> > Reproducer
->> > ----------
->> > On a 72+ CPU 64K page host, run a long-lived process in a cgroup v2 wi=
-th
->> > memory.max=3D50M using ~25-30 MiB of memory while scheduled across CPU=
-s on a
->> > lightly loaded system. memory.current climbs to 50 MiB and triggers OO=
-M while
->> > memory.stat stays near actual usage.
->> >
->> > Workaround
->> > ----------
->> > Setting NR_MEMCG_STOCK back to 1 on 64K page kernels (restoring pre-6.=
-16
->> > behavior) eliminated the production OOM kills and brought memory.curre=
-nt
->> > reporting back in line with 6.12. We're currently carrying this change=
- in our
->> > kernels to avoid this regression.
->>
->> This is an interesting side effect of the change. Pcp charges live
->> longer because multiple cgroups can cache at the same time which is
->> obviously good for performance but more caching also means more
->> consumption. As Roman said in his reply we do call async drain_all_stock
->> when we see a memcg over the limit. I believe the right thing to do here
->> is to wait for those flushes to finish before we are getting too close
->> to OOM.
->>
->> Something like the following should help. We need to think deeper when
->> exactly to wait for those syncs. I have chosen to do that before retry
->> logic. But we can certainly conclude making it sooner. Or maybe even do
->> that synchronously for the try_charge path. Waiting for all cpus might
->> take quite some time so I would prefer to do this in a real slow path.
->> ---
->>
->> From 1dcdd000ae8867c59ce90f80117f3baccf9caca7 Mon Sep 17 00:00:00 2001
->> From: Michal Hocko <mhocko@suse.com>
->> Date: Tue, 29 Dec 2026 10:16:53 +0100
->> Subject: [PATCH] memcg: wait for stock draining before retrying the recl=
-aim
->>  loop
->>
->> Robert has noticed that their workload with many small memcgs (~50MB
->> limit) on a large CPU machines and 64kB pages has regressed after
->> f735eebe55f8 ("memcg: multi-memcg percpu charge cache") and resulted in
->> way more memcg OOMs.
->> : Environment & workload
->> : ----------------------
->> : - High-CPU ARM64 nodes (72 to 352 CPUs) running 64K page kernels
->> : - Standard Kubernetes containers under cgroup v2 with small memory lim=
-its
->> :
->> : Before / after observations (6.12 vs. 6.18)
->> : -------------------------------------------
->> : 1. Higher memory.current without a matching change in memory.stat:
->> :    On identical hardware and workloads, system containers reported a m=
-ean
->> :    memory.current of ~78 MiB on 6.12 versus ~282 MiB on 6.18, while
->> :    memory.stat remained unchanged.
->> :
->> : 2. OOM kills on small-limit containers:
->> :    - In production, a container with memory.max=3D50M was OOM-killed o=
-n ~96% of
->> :      nodes over 24 hours on 6.18, compared to 0 OOM kills on 6.12.
->> :    - In a local repro on a 72-CPU ARM64 64K page machine running 6.18,=
- a
->> :      container with memory.max=3D50M was OOM-killed while actual memor=
-y usage
->> :      was ~29 MiB.
->> :
->> : Reproducer
->> : ----------
->> : On a 72+ CPU 64K page host, run a long-lived process in a cgroup v2 wi=
-th
->> : memory.max=3D50M using ~25-30 MiB of memory while scheduled across CPU=
-s on a
->> : lightly loaded system. memory.current climbs to 50 MiB and triggers OO=
-M while
->> : memory.stat stays near actual usage.
->>
->> Setting NR_MEMCG_STOCK back to 1 eliminates the problem. The underlying
->> reason is that we cache more as more independent memcgs are allowed to
->> cache at the same time. Even though we drain pcp charges, this is an
->> async operation and it might take some time and the oom might hit much
->> faster. Together with the page size and the cpu count this is clearly
->> visible with the above setup.
->>
->> Fix this by waiting for draining if the reclaim path hasn't made a
->> sufficient progress.
->>
->> Fixes: f735eebe55f8 ("memcg: multi-memcg percpu charge cache")
->> Reported-by: Robert Kolchmeyer <rkolchmeyer@google.com>
->> Signed-off-by: Michal Hocko <mhocko@suse.com>
->> ---
->>  mm/memcontrol.c | 26 ++++++++++++++++++++++++++
->>  1 file changed, 26 insertions(+)
->>
->> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
->> index 7e6406805f3b..2ae0c2508d5e 100644
->> --- a/mm/memcontrol.c
->> +++ b/mm/memcontrol.c
->> @@ -2454,6 +2454,24 @@ void drain_all_stock(struct mem_cgroup *root_memc=
-g)
->>         mutex_unlock(&percpu_charge_mutex);
->>  }
->>
->> +static bool wait_for_stock_drain(struct mem_cgroup *root_memcg)
->> +{
->> +       bool ret =3D false;
->> +       int cpu;
->> +
->> +       for_each_online_cpu(cpu) {
->> +               struct memcg_stock_pcp *memcg_st =3D &per_cpu(memcg_stoc=
-k, cpu);
->> +               struct obj_stock_pcp *obj_st =3D &per_cpu(obj_stock, cpu=
-);
->> +
->> +               if (is_memcg_drain_needed(memcg_st, root_memcg) && flush=
-_work(&memcg_st->work))
->> +                       ret =3D true;
->> +               if (obj_stock_flush_required(obj_st, root_memcg) && flus=
-h_work(&obj_st->work))
->> +                       ret =3D true;
->> +       }
->> +
->> +       return ret;
->> +}
->> +
->>  static int memcg_hotplug_cpu_dead(unsigned int cpu)
->>  {
->>         struct memcg_stock_pcp *memcg_st =3D &per_cpu(memcg_stock, cpu);
->> @@ -2926,6 +2944,14 @@ static int try_charge_memcg(struct mem_cgroup *me=
-mcg, gfp_t gfp_mask,
->>         if (nr_reclaimed && nr_pages <=3D (1 << PAGE_ALLOC_COSTLY_ORDER))
->>                 goto retry;
->>
->> +       /*
->> +        * pcp stock draining is async. We are failing to make a suffici=
-ent
->> +        * progress through memory reclaim so wait for those workers to
->> +        * flush their cached charges and retry.
->> +        */
->> +       if (wait_for_stock_drain(mem_over_limit))
->> +               goto retry;
->> +
->>         if (nr_retries--)
->>                 goto retry;
->>
->> --
->> 2.98.0
->>
->> --
->> Michal Hocko
->> SUSE Labs
->
-> Thank you for looking into it! This patch helps a lot (reduced
-> OOM-kills by ~80% in my local testing), but the significant disparity
-> between memory.current and memory.stat remains (this can have impact
-> on Kubernetes pod eviction).
->
-> Setting MEMCG_CHARGE_BATCH to ((256U * 1024U) >> PAGE_SHIFT) fully
-> resolved the OOM-kills in my local testing and also pretty much
-> resolved the disparity between memory.current and memory.stat.
+Good catch! I will do that in v2.
 
-Thanks for the confirmation!
+Thanks,
+Pasha
 
-Michal, wdyt about redefining MEMCG_CHARGE_BATCH in bytes rather than
-pages?
+-- 
+Pasha
+
 
