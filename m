@@ -1,73 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 89732606A693
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 06:36:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DC25A606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 06:38:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=sAbqCARK
+	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=f/xTBVvy
 Received: by kanga.kvack.org (Postfix)
-	id 8DF016B05B8; Tue, 29 Dec 2026 01:36:58 -0500 (EST)
+	id DEC096B05B0; Tue, 29 Dec 2026 01:38:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8B64C6B05B9; Tue, 29 Dec 2026 01:36:58 -0500 (EST)
+	id D75646B05B3; Tue, 29 Dec 2026 01:38:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7CC5E6B05BA; Tue, 29 Dec 2026 01:36:58 -0500 (EST)
+	id C3DF16B05BA; Tue, 29 Dec 2026 01:38:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 509F36B05B8
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 01:36:58 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id AC0CC1605D1
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 06:36:57 +0000 (UTC)
-X-FDA: 85596062874.27.DAAAF32
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 54A476B05B0
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 01:38:38 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id C0B64C090D
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 06:38:37 +0000 (UTC)
+X-FDA: 85596067074.14.0A352F6
 Received: from mx0a-00069f02.pphosted.com (mx0a-00069f02.pphosted.com [205.220.165.32])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 805134000E
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 06:36:55 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=oracle.com header.s=corp-2026-11-19 header.b=sAbqCARK;
-	dmarc=pass (policy=reject) header.from=oracle.com;
-	spf=pass (imf01.hostedemail.com: domain of partha.satapathy@oracle.com designates 205.220.165.32 as permitted sender) smtp.mailfrom=partha.satapathy@oracle.com
+	by imf26.hostedemail.com (Postfix) with ESMTP id 93067140002
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 06:38:35 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=oracle.com header.s=corp-2026-11-19 header.b="f/xTBVvy";
+	spf=pass (imf26.hostedemail.com: domain of partha.satapathy@oracle.com designates 205.220.165.32 as permitted sender) smtp.mailfrom=partha.satapathy@oracle.com;
+	dmarc=pass (policy=reject) header.from=oracle.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798526215;
-	b=gSc8w+Cjf6NMkmVvWhaJFVPAHqMwLje7Nxt40Xa3DrVWRLFkbImPjNGNMYJv09AOoiNBdZ
-	CwNXPgt4E8NmBJaHgA/2E6g9Uc2uiTE1bkpEncpZyPi4cXf6F8OhYZB0FOq/1J8xxpSfzW
-	fjUO5vWYebwL2+ZVikQVGW59MTcWexQ=
+	t=1798526315;
+	b=aKyOJ3pvRZ7Gm6kGDkhrmCg6O31m3GDoipiV16L94TYXSprcI+3rIzENLH/saHPTmQ3Ni3
+	frDrQWZg1CqJ5cZTyVhXHUgv2pQQ3SsF6gW2b1wTz99jIJ4wcCV/EwZAoAJls3a24dLAQD
+	NNqHtRMZFnTm/ntV0dvVTIF1V4HI57I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798526215;
+	s=arc-20220608; t=1798526315;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=aT4pQcN3ti7Ips4YWGYMCithRgTMM2dnVQfb7h9n58k=;
-	b=P/2KUM4DbdNnh7xBD27/HPaA/y2x5LzMl9875AMmCd0m+RHK+DcYS6d4c65UdvI8ihHIGI
-	AbIIw8xFLmPHvLiv3EOHmdtx/Wiki0vn8QXCBKDp23RahllouhZZbDzIr1acEvrW8a/3H5
-	3DXmr4prtWIvTrJnlAIwAAlAn5DKycU=
+	bh=w3k5kvNzxrkCI0jhvUqetmdgGE8iTVdJnXVSfvNqjyU=;
+	b=qsIUv4rgJYTbdCmPfnEJu/3lQPv4FzeKCVAr2yis7HPlzNjL6MaypguFnjDFzyzFl3YuGQ
+	hkaHsAZb/STSZGHt7HxbzzaExqa9pVCUPqEgb4YwuiuBj3P9OmOQqkI2BuxXpCVB+Lp2u5
+	mgRNMjYfz3ZomILuvXcAH+UsMzdgKwI=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=oracle.com header.s=corp-2026-11-19 header.b=sAbqCARK;
-	dmarc=pass (policy=reject) header.from=oracle.com;
-	spf=pass (imf01.hostedemail.com: domain of partha.satapathy@oracle.com designates 205.220.165.32 as permitted sender) smtp.mailfrom=partha.satapathy@oracle.com
-Received: from pps.filterd (m0246629.ppops.net [127.0.0.1])
-	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT2DW0T1462954;
-	Tue, 29 Dec 2026 06:36:08 GMT
+	imf26.hostedemail.com;
+	dkim=pass header.d=oracle.com header.s=corp-2026-11-19 header.b="f/xTBVvy";
+	spf=pass (imf26.hostedemail.com: domain of partha.satapathy@oracle.com designates 205.220.165.32 as permitted sender) smtp.mailfrom=partha.satapathy@oracle.com;
+	dmarc=pass (policy=reject) header.from=oracle.com
+Received: from pps.filterd (m0333521.ppops.net [127.0.0.1])
+	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT12pUp2131272;
+	Tue, 29 Dec 2026 06:36:10 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=corp-2026-11-19; bh=aT4pQ
-	cN3ti7Ips4YWGYMCithRgTMM2dnVQfb7h9n58k=; b=sAbqCARK2Tmr3p6rEh1WB
-	9aqbaW1yvYlOZJQJpRDQGPD45EdCIVPfg9HGwnOmQmMyQoiG0qjdxzvl21g8Y5d/
-	Jl8Kqa3CaFPaVdnHAeyk4vspJpoWaKltL0UPDV2QduIWTRS0BGL0YMwk+n3KKURJ
-	2LMyMYUAvKAHdhv6VjyRGr2jtOvAojX6HLaO+/yY+Q0+VPmCgVvQFvYoLLMp0aA1
-	QOsPEGP1MmVRzOaO9gAnW5yE81oSl+BOuLXefTo4OqfoV8VJa3hbvc90HFDDB0pg
-	q85JhsRMjwekQJBn8t7ENocAq14MXhVBOMkh2ZS/50XJw9AHu2GbkysnPXvBp0pU
+	:mime-version:references:subject:to; s=corp-2026-11-19; bh=w3k5k
+	vNzxrkCI0jhvUqetmdgGE8iTVdJnXVSfvNqjyU=; b=f/xTBVvyVGpZXR+NkwalO
+	ahvJhX6JkdJh+1LaUbUHAGoBOtQI1I1yohghGIVGTd1ZUDWH0UuU1NLpPq5Zv54b
+	klvwiPMgp2RaSLUkCmqRQAQh3KNl3EDTTqIjcXbKtrDn/tjudnLWHumu4xtMpN7E
+	SzEKOgWEuS519E4jTcL1wTlMvgAABwAhZJkw5TmA7A1qfypRRWMydiQeKX8aeuKz
+	+unbSOJ6i51GtZY54X6XgUKauyvz5K+KouOwSwLA7Ui+WQ32evlUGQR0/iATeDau
+	NkA1dUeEbjPYeM9500Ky+l7SqbQiDqvlj2EZHLJpIQmQPA+nu4aOv51UDlH6UBgB
 	g==
 Received: from iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (iadpaimrmta01.appoci.oracle.com [130.35.100.223])
-	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jt5f7aa5n-1
+	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jt4g9abp6-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Tue, 29 Dec 2026 06:36:08 +0000 (GMT)
+	Tue, 29 Dec 2026 06:36:09 +0000 (GMT)
 Received: from pps.filterd (iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
-	by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT3nJZM4114641;
-	Tue, 29 Dec 2026 06:36:07 GMT
+	by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT3nJnS4114627;
+	Tue, 29 Dec 2026 06:36:08 GMT
 Received: from pssatapa-ol8-test.osdevelopmeniad.oraclevcn.com (pssatapa-ol8-test.allregionaliads.osdevelopmeniad.oraclevcn.com [100.100.253.175])
-	by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTP id 4jv382csus-3;
-	Tue, 29 Dec 2026 06:36:06 +0000 (GMT)
+	by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTP id 4jv382csus-5;
+	Tue, 29 Dec 2026 06:36:08 +0000 (GMT)
 From: Partha Satapathy <partha.satapathy@oracle.com>
 To: Partha Sarathi Satapathy <partha.satapathy@oracle.com>,
         "Rafael J . Wysocki" <rafael@kernel.org>,
@@ -81,9 +81,9 @@ Cc: Len Brown <lenb@kernel.org>, Oscar Salvador <osalvador@suse.de>,
         Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
         linux-acpi@vger.kernel.org, linux-mm@kvack.org,
         linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 2/4] ACPI: memhotplug: Prepare blocks for dock removal
-Date: Tue, 29 Dec 2026 06:36:03 +0000
-Message-ID: <20261229063605.3697802-3-partha.satapathy@oracle.com>
+Subject: [PATCH 4/4] selftests: memory-hotplug: Add ACPI dock undock test
+Date: Tue, 29 Dec 2026 06:36:05 +0000
+Message-ID: <20261229063605.3697802-5-partha.satapathy@oracle.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261229063605.3697802-1-partha.satapathy@oracle.com>
 References: <20261229063605.3697802-1-partha.satapathy@oracle.com>
@@ -98,36 +98,36 @@ X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxscore=0
  bulkscore=0 phishscore=0 mlxlogscore=999 lowpriorityscore=0 suspectscore=0
  malwarescore=0 adultscore=0 spamscore=0 classifier=spam adjust=0 reason=mlx
  scancount=1 engine=8.22.0-2612040000 definitions=main-2612290025
-X-Proofpoint-ORIG-GUID: 0uP_k3fYUQOAIQkNm6CTpazQozd5ibfS
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDAyNiBTYWx0ZWRfX2KgkO/TJT2tH
- aBUiuGdRdyukzuU8SpNgnW/c/PJLAfhB9A6rkS3L9RexuuPEdTsSUk3ky1G9pZy7D2aktmYK2pC
- O+8jtMAD+PEZ96ehzUFRiwustOTS+uRbrJoW5r6SVTnNOz6BLP0CjqXD3NSxHby5eRPh7TbzvlR
- FFv5XgvctePavexB+j78RQjaakDQ32EuB7kP1EHbSAetSwbrby4KCPbqNNzMHJAtBs97+TpFCCc
- 7sWse0ivEYq4FFrDRx7xqZt2DAVC7WijJbDST7/nz1KyZjB5Acc58x6EC2oQWekyJNI2f80zWNG
- dNwIHMvS7T7gDPj0LJB3sGhcWrcQ14c+nbUZW6X1M7LD/NABVxFVcgaUrzu22ftv+DLpxvJib6C
- Qm0cn5f/EGgBbsXojgUwl5fKJgO//KWm1ybSamI9H0rXwHOJdHQ+mLAoYdIIWJQM1ycJOCAvBVH
- h7M2oy31qsrUrWo4IULUXxq7oPVX75ZL4BwyO5K4=
-X-Proofpoint-GUID: 0uP_k3fYUQOAIQkNm6CTpazQozd5ibfS
-X-Authority-Analysis: v=2.4 cv=MKH1C8Zl c=1 sm=1 tr=0 ts=6b3354d8 b=1 cx=c_pps
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDAyNiBTYWx0ZWRfX/9IaGq3+C6P1
+ wd4vehuG9YByIx3QM8T+QS0/wE62YXtFisOW0qx3K9oPJpbZJcf0ULqcIoFlQBFWymNi8q/TSyt
+ wPju4SbbO96CJTHvkfCJu1r51kXpC3DTsVHPkIiku20pMcDSh200
+X-Proofpoint-GUID: BMUF_KJpBBWKnN8wC1jRRuBuIC9DSfOU
+X-Proofpoint-ORIG-GUID: BMUF_KJpBBWKnN8wC1jRRuBuIC9DSfOU
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDAyNiBTYWx0ZWRfX14XeCZ9tDFC4
+ 6+9DCy5Wsy8QkIQdsCC1QKoOLLrFExLba0fTp9cisbpr07SL8JvF0fH5RuY+rkWryQU0CCxSvWu
+ eX4YEU5nN9zqT0LfYTjCPV3kGGlOzrDs7H7igDxL4LtqscLlJmEDLB5AmrSDvB5bXG7EY7mz77z
+ MTbvg39V2yFhn3QKstxpFLvvp8SbZ96DNLTIAL+JQzqt2g5xEBBNxNuDRDgeWRhjEbLM+ax7rAV
+ emol2CCLHjXkMek/ufu2YoQc304Ku9kjh5jKGk5xw647r/vycSg5X0A+mwgS8Kav38Dejq77eux
+ tYhbeQDzNqvSjYtGPvHW+hz/u25b6TiNXK6BbDAm0VTGcd11QYClb65erGGMiJStsgoPs1k/AZk
+ /uLoE0+oyAV+EVzGYwrXo/VbyPfFHlYyxTsEMMqSSbMLDbYz+dOgRKUjGOMvmq1NjoSM4Tx2vHT
+ kiMa2Vjel6VZBSv8wYdDy1SXJApfEr+/B5WWmU+4=
+X-Authority-Analysis: v=2.4 cv=Dd2COftW c=1 sm=1 tr=0 ts=6b3354d9 b=1 cx=c_pps
  a=zPCbziy225d3KhSqZt3L1A==:117 a=zPCbziy225d3KhSqZt3L1A==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
- a=EIcjfB9IiI4px24ztqRk:22 a=yPCof4ZbAAAA:8 a=1fdGjD3a7E3---wOf5AA:9
+ a=x0eKOSpe3m1H3M0S9YoZ:22 a=yPCof4ZbAAAA:8 a=Qnk-YahOlKp2U22I_vkA:9
  a=5yU3S35YU4bGjq-dph-N:22 a=Bho9c0fBagfJEIQBS7DQ:22 cc=ntf awl=host:12035
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDAyNiBTYWx0ZWRfX2C9XRaxXA/9J
- 7wHQ1NFItTq40SBIQB0oCNh4Y/DNA5ayIRnifi34AEsTb5FW1ZSkbWRlK+Vk454PKyJk9OEAYhD
- 6IoQeWGyrVf8zPslwURmn6O5/F3Xz5atk19QvnOSKnbt3HntjP1N
-X-Rspamd-Queue-Id: 805134000E
-X-Stat-Signature: etet6t8yiuykg9qttrwjdm6jjhh9zuxm
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 93067140002
 X-Rspam-User:
+X-Stat-Signature: azazbxaehb89178k3k5d47m6pi9n1ffd
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1798526215-821981
-X-HE-Meta: U2FsdGVkX18ErhwLNk7niCvAx2SXPK3M/K2wSx9R4Av0pfg93ebJpSj8h0+7BczUXAKSb12AXOxybiXEqkvgigCCyj3Bpc4A0eKAi/61Mrs++zKLjEToqqHobQdibRAGfwRh8siZBpwRL/1z1ZYN+GSsGVBc3T0GuC9+5bYUuz0ilu9iktK/d3Tjj0EHeFJYPFTEH29nPlIDOjNimdQqR6MuiLeA+yjIk9o4Y/QvIH5Kf5ZzNk4G1EdSh0RhvVaTZRYhL80Rf3ldEuIsn00ANtpWKyQQGSP2wGjc1Z5zIJL2pbW5Oj+nuNADEJDOP2f8Vhw5JZecJz5s0xUjDErDoPcSYZ0v5eZtYaOTLNOWuOMvkZ+uWubLZP/DKR24b4pgRBYVpl+umxr1u0Qy4eWiYKwghQWfIVXC6U/xmxM6A6Z7t+jiNiX2WLC147LmfuCnOj1VYSsbs6asYu6ZcbOFWAEYgrPe485D2i+GQzcaOmBNpTVjUDXoWhXiMrFStvbyKBGeTKQeRmaRNO49A+FUKRCDcRTkRDpIgCf75BiJysRfx+dZcpeqedYckuW65I31UwBafkCnC+x+ezxezbocpVeNFlGwfm1qUEIPKq0mZIwEuLf7EoTQg8+w55NskGxRUbO8NPgUwI287Yh17MHx2zkI3fUncXHntUjYl4Uaarx2ZEORifV+plTCRwjjM57lPHRWaxBcWAxlAwmcMXSzPmyIMMHdEFRqRVllhCEo2kjxO2j9tf1kgtYN7i4jrl9MRbNRgi3MJ4DdWibuXHcPyEm4jVKthMd0wjrA2w8LFgBuunQcHLYS8AAwgqE/o36m0+q48ND5I6PgY2EhxuKWbQuaP7PE37PlWIJlsvlK5CFFeFL3UWx6Tm9JSWJ8/UdsekyCLORNyXBWz0sn4X5iuV4JJVbagFHN6Ptb+BVfhi4fiQScxK1YjbN6ihv5Q0DvybzBov7l8r88XmMFZpT
- UcOE1ZT6
- 5J3AEJvCyoBDr512QdngRFLSoGo4tj/1elypYcDRyrBLhSY3+t+NaxIOlfkCYDDqtfgX7s1l9PTLBYHLbUPl7R2KUd9JGr1zsCRYq/7kHGjtG2EeSYAKQ31LoTrJ1/XnAH8EfJYTjBPHxbtG9SJE+w61BijeJLt+ARgwExKYFeDu5I1DsgY0usIzVNOT2XEmpG5WywnaF4D0prKIciVUAOmbe9KpJfpcMPQFsE0iOaSfG2IwTVmH9HmXUz3ONJD+9ksVNf337tctrJHjGHl1jxozGIQ37Ch7D+oiU6CRShvf30iZ01ULhmhk7UHfxzmgj6968Y52bgb/RvtfqfWroViOWAASAJKfvBdJrcbzyJdTXeNX17zkJPNXDLeAr7QUqd6dkTNng7tZgm05gJezQc8g92lXLp1QGGawpUhwDDuwMGZw=
+X-HE-Tag: 1798526315-361935
+X-HE-Meta: U2FsdGVkX19Fo5b4GP34ze0HaQToM93VhU2ce5v8lCKPQBDdRjPdSDeL/nJn63/BkJ327+sv5Qb0XLBLvVkZDAZyi4Mqm5dNcmsGBoFVjf/4kXQavX85fhTrysmGHj51brr21h4KZKnFHtl0piPfi/5+WuvV3bEk0UXCB8Np54qPQf1+EByBNR+2yFmwLwy2Ur/YvXOjrpE37vXak32rgu1w1oBo+I0V10iw8IvcEJY7SEkfcoiVwX1dEw0D0GOpy1p72FqwX1bmq1CDX22HJQKdvkU8D96jinxuP+O1INkbck9qsKXOlDUfyzEBfeMKKg3ygso/GQalo9t72OaYq6OVKHgjj5bBtXCZVNQoFByWTR3GJgqXmYhs2+4z2M8xORuXKydy4LKJFjKI9ZulwC1NrbaDGr/wZurn1pa380O9Yt3CNcnWUXA8CjQQeVCpiyXbbMilf8tqGiaXZTl7hI4t17WXbbSmxId+bsPQGDiTaJEbfCghnVm59CuHAA2knkltgaAIcnDJWnmjej7NiLfKnQS7SIm6IjCbSWviUA7EMurmJAH1DibhzhUooHwprElNCge6IcgYJ4VorvB7lCr1RCXf17jGzqIz/vuw5rOdLHK97Vsk/zdgMs2ysZewyeHfRah2Z/jJjkYdCMah8L8rM7eCUr6hq0KAmcNQ/jGkLHuo4Egiz3uZY4NWQzO92DseOGrhnoSi5V2S/ycsfLVOS4jzhRZlVnCyz6aqIDF5MWCzZEY1BsNlpvFDWkne+oicmYIlXjMKA9+ejKhWli0wChlYHsI9dofQTQTj/ecwciSNpU/MJ4b2mJlC7OSLD2cj4HSB6BKA/S4RrgfUZphZ7bArZ8BqTZ6ABz0Vml6Ju3JAU1qKvbA9JlCkuVju5+5CoEuDv7/B4bAMecshjygF72i0Q+8sizxIT1lF99Ob6ZDrKqxMVIb9PJ3sy5CBL/m3Za2U7YjVugUOhC3
+ 9m8ZdaCj
+ 2IM5ndomd160IDjW3JwHTMhT51MvRCgS8GxC6dnOmd96NC0mX5BqSWIYdhRL+1vm8VkhUi9KPY6WMJNxjPozwW+5NL7xUE2nT30UPXlCkfZPf2RW7uqfQk8DRIGoRwYfjCFrE0nzrwtuc3U0URsoATSk0vBtJVAA4K9SVUaLPyMP4aIUnorafIUkgvI0AlrTG4SIrtZk+gmOYCdYTwpBOsb36IPgv2J3+co9DW+iwG/g4SPVKsDReFQLOQIpK9tLAsD8bRhbQL4fxOZ+UohYaQIL4cvVJzkC2rXqvYxhZaW7C/ee+//nOkeuCNG+KSLfV74GtekmnA+ipYTcwyZeTcWs2mevnwc9eShNf7O1SHuu09bZuG+5Yqr7skdJN2bq59lp5RfRaUByc2B2SMb91k/Tuln2ieBh9SfHyfhpuxArqsB4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -138,200 +138,371 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Partha Sarathi Satapathy <partha.satapathy@oracle.com>
 
-Dock removal can detach an ACPI memory device and call
-__remove_memory().  Prepare each offline memory block covered by an
-enabled ACPI memory resource in the dock subtree before removal callbacks
-run, so that a concurrent state change cannot online it.
+Add an opt-in test for the ACPI dock-memory fixture.  It verifies that
+undock rejects an online dependent memory block and restores any state it
+changed.
 
-Use the device physical-node list only to find the bound memory blocks.
-Skip non-memory companions and blocks outside the currently enabled
-resource records.  Roll back partial preparation on failure.  Only use
-this preparation for a subtree that dock removal will trim completely;
-ordinary ACPI memory eject continues to use its existing automatic
-offlining path.
+Skip a block observed in a transient memory-hotplug state, because that
+state cannot be restored through the state sysfs attribute.
 
 Signed-off-by: Partha Sarathi Satapathy <partha.satapathy@oracle.com>
 ---
- drivers/acpi/acpi_memhotplug.c | 140 +++++++++++++++++++++++++++++++++
- drivers/acpi/internal.h        |   2 +
- 2 files changed, 142 insertions(+)
+ .../testing/selftests/memory-hotplug/Makefile |  16 +-
+ .../acpi-dock-memory-hotplug.md               | 107 +++++++++
+ .../acpi-dock-memory-hotplug.sh               | 203 ++++++++++++++++++
+ 3 files changed, 325 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/memory-hotplug/acpi-dock-memory-hotplug.md
+ create mode 100755 tools/testing/selftests/memory-hotplug/acpi-dock-memory-hotplug.sh
 
-diff --git a/drivers/acpi/acpi_memhotplug.c b/drivers/acpi/acpi_memhotplug.c
-index d0c1a71007d0..aad0da76a7de 100644
---- a/drivers/acpi/acpi_memhotplug.c
-+++ b/drivers/acpi/acpi_memhotplug.c
-@@ -55,6 +55,7 @@ struct acpi_memory_device {
- 	struct acpi_device *device;
- 	struct list_head res_list;
- 	int mgid;
-+	bool removing;
- };
+diff --git a/tools/testing/selftests/memory-hotplug/Makefile b/tools/testing/selftests/memory-hotplug/Makefile
+index e0a625e34f40..f567863d3f70 100644
+--- a/tools/testing/selftests/memory-hotplug/Makefile
++++ b/tools/testing/selftests/memory-hotplug/Makefile
+@@ -3,7 +3,21 @@ all:
  
- static acpi_status
-@@ -167,6 +168,136 @@ static void acpi_unbind_memory_blocks(struct acpi_memory_info *info)
- 			   acpi_unbind_memblk);
- }
+ include ../lib.mk
  
-+static bool acpi_memory_block_is_enabled(struct acpi_memory_device *mem_device,
-+					 struct memory_block *mem)
-+{
-+	struct acpi_memory_info *info;
-+	u64 start, end;
+-TEST_PROGS := mem-on-off-test.sh
++TEST_PROGS := mem-on-off-test.sh acpi-dock-memory-hotplug.sh
++TEST_FILES := acpi-dock-memory-hotplug.md
++TEST_INCLUDES := ../kselftest/ktap_helpers.sh
 +
-+	start = PFN_PHYS(section_nr_to_pfn(mem->start_section_nr));
-+	end = start + memory_block_size_bytes();
-+	list_for_each_entry(info, &mem_device->res_list, list)
-+		if (info->enabled && start < info->start_addr + info->length &&
-+		    end > info->start_addr)
-+			return true;
-+
-+	return false;
-+}
-+
-+static int acpi_memory_prepare_remove_blocks(struct acpi_memory_device *mem_device)
-+{
-+	struct acpi_device *device = mem_device->device;
-+	struct acpi_device_physical_node *pn, *prepared;
-+	struct memory_block *mem;
-+	int ret = 0;
-+
-+	mutex_lock(&device->physical_node_lock);
-+	list_for_each_entry(pn, &device->physical_node_list, node) {
-+		if (!memory_block_is_device(pn->dev))
-+			continue;
-+
-+		mem = to_memory_block(pn->dev);
-+		if (!acpi_memory_block_is_enabled(mem_device, mem))
-+			continue;
-+
-+		ret = memory_block_prepare_remove(pn->dev);
-+		if (ret)
-+			goto err_cancel;
-+	}
-+	mem_device->removing = true;
-+	mutex_unlock(&device->physical_node_lock);
-+
-+	return 0;
-+
-+err_cancel:
-+	list_for_each_entry(prepared, &device->physical_node_list, node) {
-+		if (prepared == pn)
-+			break;
-+		if (!memory_block_is_device(prepared->dev))
-+			continue;
-+
-+		mem = to_memory_block(prepared->dev);
-+		if (!acpi_memory_block_is_enabled(mem_device, mem))
-+			continue;
-+
-+		memory_block_cancel_remove(prepared->dev);
-+	}
-+	mutex_unlock(&device->physical_node_lock);
-+	return ret;
-+}
-+
-+static int acpi_memory_prepare_remove_child(struct acpi_device *device, void *not_used)
-+{
-+	return acpi_memory_prepare_remove(device);
-+}
-+
-+/*
-+ * Reserve ACPI memory in a subtree that will be removed in full.
-+ * Must be called under acpi_scan_lock.
-+ */
-+int acpi_memory_prepare_remove(struct acpi_device *device)
-+{
-+	struct acpi_memory_device *mem_device = acpi_driver_data(device);
-+	int ret;
-+
-+	ret = acpi_dev_for_each_child_reverse(device, acpi_memory_prepare_remove_child, NULL);
-+	if (ret) {
-+		acpi_memory_cancel_remove(device);
-+		return ret;
-+	}
-+
-+	if (device->handler != &memory_device_handler)
-+		return 0;
-+
-+	if (!IS_ENABLED(CONFIG_MEMORY_HOTREMOVE))
-+		return -EOPNOTSUPP;
-+
-+	if (!mem_device || mem_device->removing)
-+		return 0;
-+
-+	ret = acpi_memory_prepare_remove_blocks(mem_device);
-+	if (ret)
-+		acpi_memory_cancel_remove(device);
-+	return ret;
-+}
-+
-+static int acpi_memory_cancel_remove_child(struct acpi_device *device, void *not_used)
-+{
-+	acpi_memory_cancel_remove(device);
-+	return 0;
-+}
-+
-+/* Must be called under acpi_scan_lock after acpi_memory_prepare_remove(). */
-+void acpi_memory_cancel_remove(struct acpi_device *device)
-+{
-+	struct acpi_memory_device *mem_device = acpi_driver_data(device);
-+	struct acpi_device_physical_node *pn;
-+	struct memory_block *mem;
-+
-+	acpi_dev_for_each_child_reverse(device, acpi_memory_cancel_remove_child, NULL);
-+
-+	if (device->handler != &memory_device_handler)
-+		return;
-+
-+	if (!mem_device || !mem_device->removing)
-+		return;
-+
-+	mutex_lock(&device->physical_node_lock);
-+	list_for_each_entry(pn, &device->physical_node_list, node) {
-+		if (!memory_block_is_device(pn->dev))
-+			continue;
-+
-+		mem = to_memory_block(pn->dev);
-+		if (!acpi_memory_block_is_enabled(mem_device, mem))
-+			continue;
-+
-+		memory_block_cancel_remove(pn->dev);
-+	}
-+	mutex_unlock(&device->physical_node_lock);
-+
-+	mem_device->removing = false;
-+}
-+
- static int acpi_memory_enable_device(struct acpi_memory_device *mem_device)
- {
- 	acpi_handle handle = mem_device->device->handle;
-@@ -368,4 +499,13 @@ void __init acpi_memory_hotplug_init(void)
- 	acpi_scan_add_handler(&memory_device_handler);
- }
++# The top-level selftest Makefile supplies these paths.  Provide equivalent
++# defaults for a standalone "make install" in this directory.
++ifneq ($(INSTALL_PATH),)
++ifeq ($(strip $(SRC_PATH)),)
++SRC_PATH := $(realpath ..)
++endif
++ifeq ($(strip $(OBJ_PATH)),)
++OBJ_PATH := $(abspath $(INSTALL_PATH))
++endif
++export SRC_PATH OBJ_PATH
++endif
  
-+int acpi_memory_prepare_remove(struct acpi_device *device)
+ run_full_test:
+ 	@/bin/bash ./mem-on-off-test.sh -r 10 && echo "memory-hotplug selftests: [PASS]" || echo "memory-hotplug selftests: [FAIL]"
+diff --git a/tools/testing/selftests/memory-hotplug/acpi-dock-memory-hotplug.md b/tools/testing/selftests/memory-hotplug/acpi-dock-memory-hotplug.md
+new file mode 100644
+index 000000000000..432efcc45ed3
+--- /dev/null
++++ b/tools/testing/selftests/memory-hotplug/acpi-dock-memory-hotplug.md
+@@ -0,0 +1,107 @@
++# ACPI dock memory-hotplug fixture
++
++`acpi-dock-memory-hotplug.sh` verifies that dock eject is rejected while a
++dock-dependent ACPI memory device has an online memory block.  It requires a
++disposable QEMU guest and does not run on physical hardware.
++
++## Build the supplemental ACPI table
++
++Save the following as `dock.dsl` and compile it with `iasl -tc dock.dsl`.
++The resulting `dock.aml` defines dock `DCK0` and makes QEMU's `MP00` memory
++device a dependent of that dock via `_EJD`.
++
++```
++DefinitionBlock ("", "SSDT", 2, "TEST", "MEMDOCK", 0x00000001)
 +{
-+	return 0;
++    External (_SB_.MHPC.MP00, DeviceObj)
++
++    Scope (\_SB)
++    {
++        Device (DCK0)
++        {
++            Name (_HID, EisaId ("PNP0C15"))
++            Name (_UID, Zero)
++            Name (PRES, One)
++
++            Method (_STA, 0, Serialized)
++            {
++                If (PRES) { Return (0x0F) }
++                Return (Zero)
++            }
++
++            Method (_DCK, 1, Serialized)
++            {
++                PRES = Arg0
++                Return (One)
++            }
++
++            Method (_EJ0, 1, Serialized)
++            {
++                PRES = Zero
++            }
++        }
++    }
++
++    Scope (\_SB.MHPC.MP00)
++    {
++        Name (_EJD, "\\_SB.DCK0")
++    }
++}
++```
++
++Inject the compiled table through the libvirt QEMU command line:
++
++```
++<qemu:commandline>
++  <qemu:arg value='-acpitable'/>
++  <qemu:arg value='file=/var/lib/libvirt/images/dock.aml'/>
++</qemu:commandline>
++```
++
++## Provide backing memory
++
++Start the guest with 4 GiB base memory and sufficient maxMemory for a 128 GiB
++DIMM:
++
++```
++<maxMemory slots='1' unit='KiB'>138412032</maxMemory>
++<memory unit='KiB'>4194304</memory>
++<currentMemory unit='KiB'>4194304</currentMemory>
++```
++
++Attach this DIMM while the guest is running:
++
++```
++<memory model='dimm'>
++  <target>
++    <size unit='KiB'>134217728</size>
++    <node>0</node>
++  </target>
++  <alias name='dimm0'/>
++  <address type='dimm' slot='0' base='0x180000000'/>
++</memory>
++```
++
++```
++virsh attach-device <guest> dimm.xml --live
++```
++
++Boot with `memhp_default_state=offline`.  The DIMM appears as
++`/sys/bus/acpi/devices/PNP0C80:00` and provides `physical_node*` links to
++`/sys/devices/system/memory/memoryN` blocks.  The dock is exposed at
++`/sys/devices/platform/dock.0/undock`.
++
++## Run the test
++
++```
++KSELFTEST_DOCK_MEMHOTPLUG=1 \
++KSELFTEST_DOCK_PATH=/sys/devices/platform/dock.0 \
++KSELFTEST_ACPI_MEMORY_PATH=/sys/bus/acpi/devices/PNP0C80:00 \
++./acpi-dock-memory-hotplug.sh
++```
++
++The test onlines one initially offline bound memory block with
++`online_movable`, waits for the dock cooldown to complete, requests undock,
++and expects `-EBUSY`.  It restores the memory block's original state before
++reporting the result.  For an initially offline block, it skips unless the
++block's `removable` attribute reports that memory hotremove is supported.
+diff --git a/tools/testing/selftests/memory-hotplug/acpi-dock-memory-hotplug.sh b/tools/testing/selftests/memory-hotplug/acpi-dock-memory-hotplug.sh
+new file mode 100755
+index 000000000000..c8cf027bcf0a
+--- /dev/null
++++ b/tools/testing/selftests/memory-hotplug/acpi-dock-memory-hotplug.sh
+@@ -0,0 +1,203 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++
++# Verify that an ACPI dock does not trim a dependent memory device that has
++# an online memory block.  The required disposable QEMU/AML fixture is
++# documented in acpi-dock-memory-hotplug.md.
++
++DIR="$(dirname "$(readlink -f "$0")")"
++
++# shellcheck source=../kselftest/ktap_helpers.sh
++for helper in "$DIR/../kselftest/ktap_helpers.sh" \
++	      "$DIR/kselftest/ktap_helpers.sh"; do
++	[ -r "$helper" ] || continue
++	. "$helper"
++	break
++done
++
++if ! command -v ktap_print_header >/dev/null; then
++	echo "Bail out! cannot find ktap_helpers.sh" >&2
++	exit 1
++fi
++
++# The expected errno diagnostic below is emitted by the shell, so keep it
++# stable across test environments.
++export LC_ALL=C
++
++skip_all()
++{
++	ktap_skip_all "$*"
++	exit "$KSFT_SKIP"
 +}
 +
-+void acpi_memory_cancel_remove(struct acpi_device *device)
++memory_block=
++physical_node=
++original_state=
++state_changed=0
++
++cleanup()
 +{
++	local current_state
++	local ret=0
++
++	if [ "$state_changed" -eq 1 ]; then
++		if [ ! -e "$memory_block/state" ]; then
++			ktap_print_msg "cleanup: $memory_block disappeared"
++			ret=1
++		elif ! current_state=$(cat "$memory_block/state"); then
++			ktap_print_msg "cleanup: cannot read $memory_block state"
++			ret=1
++		elif [ "$current_state" != "$original_state" ] &&
++		   ! printf '%s\n' "$original_state" > "$memory_block/state"; then
++			ktap_print_msg "cleanup: cannot restore $memory_block to $original_state"
++			ret=1
++		fi
++	fi
++
++	return "$ret"
 +}
 +
- #endif /* CONFIG_ACPI_HOTPLUG_MEMORY */
-diff --git a/drivers/acpi/internal.h b/drivers/acpi/internal.h
-index 40f875b265a9..6eb2411b3d25 100644
---- a/drivers/acpi/internal.h
-+++ b/drivers/acpi/internal.h
-@@ -81,6 +81,8 @@ acpi_status acpi_hotplug_schedule(struct acpi_device *adev, u32 src);
- bool acpi_queue_hotplug_work(struct work_struct *work);
- void acpi_device_hotplug(struct acpi_device *adev, u32 src);
- bool acpi_scan_is_offline(struct acpi_device *adev, bool uevent);
-+int acpi_memory_prepare_remove(struct acpi_device *adev);
-+void acpi_memory_cancel_remove(struct acpi_device *adev);
- 
- acpi_status acpi_sysfs_table_handler(u32 event, void *table, void *context);
- void acpi_scan_table_notify(void);
++setup_error()
++{
++	if ! cleanup; then
++		trap - EXIT HUP INT TERM
++		ktap_exit_fail_msg "setup: $*; cleanup failed"
++	fi
++	trap - EXIT HUP INT TERM
++	ktap_exit_fail_msg "setup: $*"
++}
++
++setup_skip()
++{
++	if ! cleanup; then
++		trap - EXIT HUP INT TERM
++		ktap_exit_fail_msg "setup: cleanup failed"
++	fi
++	trap - EXIT HUP INT TERM
++	ktap_test_skip "setup: $*"
++	ktap_print_totals
++	exit "$KSFT_SKIP"
++}
++
++finish()
++{
++	local status=$1
++	local description=$2
++
++	if ! cleanup; then
++		status=1
++		description="cleanup: cannot restore original memory state"
++	fi
++	trap - EXIT HUP INT TERM
++
++	if [ "$status" -eq 0 ]; then
++		ktap_test_pass "$description"
++	else
++		ktap_test_fail "$description"
++	fi
++	ktap_finished
++}
++
++ktap_print_header
++
++if [ "$(id -u)" -ne 0 ]; then
++	skip_all "must be run as root"
++fi
++
++if [ "${KSELFTEST_DOCK_MEMHOTPLUG:-0}" != 1 ]; then
++	skip_all "set KSELFTEST_DOCK_MEMHOTPLUG=1 for the QEMU ACPI dock fixture"
++fi
++
++dock=${KSELFTEST_DOCK_PATH:-}
++memory_device=${KSELFTEST_ACPI_MEMORY_PATH:-}
++
++[ -n "$dock" ] || skip_all "KSELFTEST_DOCK_PATH is not set"
++[ -n "$memory_device" ] || skip_all "KSELFTEST_ACPI_MEMORY_PATH is not set"
++[ -w "$dock/undock" ] || skip_all "$dock does not provide a writable undock attribute"
++[ -r "$dock/docked" ] || skip_all "$dock does not provide a docked attribute"
++[ -d "$memory_device" ] || skip_all "$memory_device does not exist"
++
++for node in "$memory_device"/physical_node*; do
++	[ -L "$node" ] || continue
++	candidate=$(readlink -f -- "$node") || continue
++	[ -r "$candidate/state" ] && [ -w "$candidate/state" ] || continue
++	memory_block=$candidate
++	physical_node=$node
++	break
++done
++
++[ -n "$memory_block" ] || skip_all "no writable memory blocks bound to $memory_device"
++
++ktap_set_plan 1
++
++trap 'cleanup; trap - EXIT; exit 1' HUP INT TERM
++trap cleanup EXIT
++
++if ! original_state=$(cat "$memory_block/state"); then
++	setup_skip "fixture disappeared"
++fi
++
++case "$original_state" in
++online|offline)
++	;;
++*)
++	setup_skip "$memory_block is transitioning ($original_state)"
++	;;
++esac
++
++# dock_in_progress() rejects ejects for one second after docking.  Do not let
++# that unrelated -EBUSY satisfy this test.
++if ! docked=$(cat "$dock/docked"); then
++	setup_skip "dock disappeared"
++fi
++if [ "$docked" != 1 ]; then
++	setup_skip "dock is not active"
++fi
++sleep 2
++if ! docked=$(cat "$dock/docked"); then
++	setup_skip "dock disappeared during cooldown wait"
++fi
++if [ "$docked" != 1 ]; then
++	setup_skip "dock changed state during cooldown wait"
++fi
++
++if [ "$original_state" != online ]; then
++	if ! removable=$(cat "$memory_block/removable"); then
++		setup_skip "cannot determine whether $memory_block is removable"
++	fi
++	if [ "$removable" != 1 ]; then
++		setup_skip "memory hotremove is unsupported"
++	fi
++
++	# Keep test allocations out of this block so that cleanup can offline it.
++	state_changed=1
++	if ! printf 'online_movable\n' > "$memory_block/state"; then
++		setup_error "cannot online $memory_block as movable"
++	fi
++fi
++
++if [ "$(cat "$memory_block/state")" != online ]; then
++	setup_error "$memory_block is not online"
++fi
++
++if diagnostic=$({ printf '1\n' > "$dock/undock"; } 2>&1); then
++	finish 1 "undock succeeded while $memory_block was online"
++fi
++
++# The fixed path rejects an online dependent device with -EBUSY.  Together
++# with the completed cooldown wait above, this excludes dock_in_progress().
++case "$diagnostic" in
++*"Device or resource busy")
++	;;
++*)
++	finish 1 "undock failed unexpectedly: ${diagnostic:-no diagnostic}"
++	;;
++esac
++
++[ -e "$memory_block/state" ] || finish 1 "$memory_block disappeared after failed undock"
++[ "$(cat "$memory_block/state")" = online ] ||
++	finish 1 "$memory_block changed state after failed undock"
++[ -L "$physical_node" ] ||
++	finish 1 "$memory_block was detached from $memory_device"
++
++finish 0 "undock rejects an online dependent memory block"
 -- 
 2.43.7
 
