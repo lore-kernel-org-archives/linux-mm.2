@@ -1,114 +1,122 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 41931606A68E
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 00:35:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 48295606A330
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 00:38:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nezRgyXg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mro7GgCw
 Received: by kanga.kvack.org (Postfix)
-	id 4CA296B05B2; Mon, 28 Dec 2026 19:35:34 -0500 (EST)
+	id 454026B05B3; Mon, 28 Dec 2026 19:38:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 499A26B05B3; Mon, 28 Dec 2026 19:35:34 -0500 (EST)
+	id 42C106B05B4; Mon, 28 Dec 2026 19:38:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3AF326B05B4; Mon, 28 Dec 2026 19:35:34 -0500 (EST)
+	id 31A496B05B5; Mon, 28 Dec 2026 19:38:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 07F486B05B2
-	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 19:35:34 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 7309DC0451
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 00:35:33 +0000 (UTC)
-X-FDA: 85595152146.23.5012F07
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 8D383C0012
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 00:35:31 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nezRgyXg;
-	spf=pass (imf22.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 0CC7A6B05B3
+	for <linux-mm@kvack.org>; Mon, 28 Dec 2026 19:38:54 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 397A2C0451
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 00:38:53 +0000 (UTC)
+X-FDA: 85595160546.21.D7E8852
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 3B806120004
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 00:38:51 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mro7GgCw;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of kas@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kas@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798504531;
-	b=zvJMMvvdA2FxUmIgmJjExX0ET5z1/JuVzydMtKN5O4HeI/jqZN3jrp9EtAg3WZhzhOd4g9
-	BgMSLkCUDOjUT94ezaVAukId9xnmPX8L6re7LUSZOVKcHYFjWUR3PtTg5qhf1Hqj1dCodB
-	HpvNMkixUWKQDmhYPHBo5oCq4DYTMoQ=
+	t=1798504731;
+	b=Av6b7DqcQScJ4J/hia+11lBqb2t/Ggsnm3gBm1NtqNDMzyqjYsqnfli4XLo+tmpn4E7y8p
+	UXOiIwuEgBac7XfYjl/pTpwHcYVoz0fBfIrW/HS4Zlb47ncrRJp9sMnXB3ZSso9QMar+WF
+	qLHW3b3UeRzrchjjCELM/12z7ouPkBE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798504531;
+	s=arc-20220608; t=1798504731;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Lj9it6y5XDyLvPZmMhn3P+TWDbshgNYhy0VrDd+zzXk=;
-	b=WLHJthOJhwT6/2NOI6BtBgb39N6zRJOL2zd/igZMAZaXh88ueFgBYNA5AMSjfM/iNR3ubT
-	6hjA63JNeJs3b1JZfyTzWS6KvD7fY38ZFQQ+nYz6bPWjGW/CjVYoyOi3CqZuWSiADteElI
-	D7MtIiNPhZPD9PQwbsPPfHN1tU/okz0=
+	bh=7lA/mFgkZwd6vEeJ+8d4QPsCinxMbcEEyi5MzOLy8u0=;
+	b=i8aHozJiRU7xzVWrDiolxD0mjdKg5VoYUvZwEbkvcaAHfXHvSbBmOwZ1bVKS05KH0GCUdp
+	gvd33JEn7m/mQOi4aDVgkfx0NDQMeab+6KH9D5MmgxBZ5mQpJ89boo6HgrFyvfKdc7MM91
+	JbISmbMlb6QTe1OAhH5dAH167Kc49fU=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nezRgyXg;
-	spf=pass (imf22.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mro7GgCw;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of kas@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kas@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B1D9944398
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 00:35:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97EA21F000E7
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 00:35:30 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D7ED361173;
+	Tue, 29 Dec 2026 00:38:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91EBF1F000DB;
+	Tue, 29 Dec 2026 00:38:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798504530;
-	bh=Lj9it6y5XDyLvPZmMhn3P+TWDbshgNYhy0VrDd+zzXk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=nezRgyXgL6SGhhRVdatZ3WSiE4hOs9D15JnrwRRn8uEnC0egxOKWdbs06UJ/nhkxA
-	 hKK7a7MzFzReHspikfHoL5xT4u1iHo35UvXixQLjlOsTYMgHXlZSnS+QnPI8DBUbBX
-	 dVs27gB2XDsRoUmAMOtqugsmRTJ7gdUf1Q50vRUgxhQt2RYU/nIN1e7e107G61IzQN
-	 bLemPUIdrOwQua22vM4iSBxM2kpeioiT0BtaOpWedz+CoyU8JBe9JN6yFBuL6wVCfe
-	 qJBZ7kgd8ULjfbMPqIbQNCCqg9nr7SeTgKDEpA++NKi9+qCvFd1AZgn9Z9opN3aHrW
-	 JaQvGd8uHfhjg==
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-94f7bb4890dso947407285a.1
-        for <linux-mm@kvack.org>; Mon, 28 Dec 2026 16:35:30 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE20UgP76/9DyqYqGK+Sc+60QJutiG/RM5wGXvseR6DvSPonnWQkLK9CLa6YER5nb8tl8ra6vrKow==@kvack.org
-X-Gm-Message-State: AB4q+uG6RbebSTr5CSahVer7dVUqB95x0gdC2spz5L3lyObSok0S213E
-	J2Bd1wtUe2L3kGMNi3fZbYQDrQhkgHZYFGvJoNXUP6rYCLNd53JticteSqdV0kSvYGAV+DVRGi0
-	pJ/hIxsLckelSNaWzesRlIs5DTbt+Ijg=
-X-Received: by 2002:a05:620a:1a1c:b0:955:7112:6f8 with SMTP id
- af79cd13be357-9562ba34656mr4282582585a.71.1798504529974; Mon, 28 Dec 2026
- 16:35:29 -0800 (PST)
+	s=k20260515; t=1798504729;
+	bh=7lA/mFgkZwd6vEeJ+8d4QPsCinxMbcEEyi5MzOLy8u0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Mro7GgCwav161vYrE7plJR04eVsQRY0hN2sraPDwP1RLPWO4/JasB8mX6qciFfOeg
+	 KmndgfLiX6JnW5b20FjenBiuKElkS/P58j/T0UCJEZsIAmBZZ4Yn5e4V7xJDgOg/od
+	 Scnwqe9HGPhlEJgR6iUvlC2fKaprzvf5QVX/DDMOhn1T89IcA54x2Yz0eaBACQdYuo
+	 frTFMXu3LWgTZ5N2JxMI7fIn41sW4przt6drTV+DYx3x50AVCSMfcX7LT0hgkfDfP2
+	 5kpRn4g3sLJGanA08CbC5UywcaDQdTCChxhY28SMte4WCfylHZtP67QekoJmEpYbec
+	 7gVzUJ/db5g4Q==
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfauth.ams.internal (Postfix) with ESMTP id E30EA198004A;
+	Mon, 28 Dec 2026 19:38:44 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Mon, 28 Dec 2026 19:38:47 -0500
+X-ME-Sender: <xms:FAEza3dCiISWVZj_7QwfwuI3h8a78dYtAhB08En2fRj9uojJmyRjFg>
+    <xme:FAEza-7Ry-TZElymbLwn_0VypkZlUN5ruNTaWH2-27iuItIkHho0CZlNNmu9DK5xj
+    9s2fwwLwhbtcMHVteD314G5YGgyS3k-xQQ15v3MyNL8OAKcwKYvEOE>
+X-ME-Received: <xmr:FAEzaz_nynFvg0v1X03JjbLJAvh8-CqTMpZuX0SvJRckUEEcO_XZF25RTw>
+X-ME-Proxy-Cause: dmFkZTEy7egWdqLv6datj9IpRHXgZ4BZ8sl0URkHB2Sh50xUD2UcS7W5sqOhdWGqV8TgOI
+    wT0/m1nRYtFN81dEBAhyWqREBemiBg+7Rrr25jila5hj8wwtzTf9uBh8Q2nGi0+oYn2aPj
+    GYHlr4Yn0BbX0OcF+OKBqfDcxIUl7YMlHf/Eiz742+BauTEaD3t8TbWpfIDqm3P+RQHyTo
+    g4vwYvA2a6Nltop7uYbPzbPkDkdzPT8iVKiVciPMaDoEY8IDTIR4QuMf33CNbGU4Fv6f75
+    jaHXZZHvxBPpiXaTU6bKCuBLW9JN2kWgtCYZrarTkPQ1vig/MU0R8eD6kKOsaPvCMCy5eA
+    NLUGNfdGkyI+UTKn/JJwBwkv1TmYllax7KbOS/OXMFqqCa3wdLhBcGz9ozboZ0dqDTgyn9
+    GU7LdKW7BVJK4XfKEu6TKaWhOt5FivarfyeoGXIicSZNJZESXm4MsgLfBRezgrWfJ4HlwG
+    VZRzsVnsqjHYcCPYa8CURFeDe3Cuon9MkGkEEKZt7wRQ5q2IH4oXgxoNR28VfQ4WyAmOru
+    8C9kxICy0TrYoejWL/YL5josum7nrj8IZpJyor9RQWkosD7J39PUGTtjFlQwn796IUNgD0
+    cYYIBcRx9XzqTzEkGqdNh2UPQDP2I2UorcTA6EGUb5/QMqBAkAMGqY6XT+dg
+X-ME-Proxy: <xmx:FAEza4wFquh0tfK-IviF9x1JPIAI_AVUc0sRTKxqwG_ozNq6FIrQDg>
+    <xmx:FAEza6GB3Fq1dMTensFD3wOuxTKT9bWJ5eX9w06MBXrsLeNMbNz9PQ>
+    <xmx:FAEza7NWqAuWSzZY5spwAPBZVKzv1GZvBMtnJGpXTCYSWHWKVyavtQ>
+    <xmx:FAEzaxfDbbJ-zyLuJe4t9F4YVt_A2hAPm2i6_ZT2ojmIEa0UJd5B4A>
+    <xmx:FAEzawRy50jPlezCfsJcPK2GysVZxU8ckfvK6E2E6N0X4PSt5R3m6Z4b>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 28 Dec 2026 19:38:43 -0500 (EST)
+Date: Mon, 28 Dec 2026 16:38:42 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: Pankaj Gupta <pankaj.gupta@amd.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, Tom Lendacky <thomas.lendacky@amd.com>, 
+	Farrah Chen <farrah.chen@intel.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	pankaj.gupta.linux@gmail.com
+Subject: Re: [PATCH v2 0/2] mm/page_alloc: fix lazy memory acceptance before
+ watermarks are set
+Message-ID: <azMA0aGB3txCpPiH@shutemov.name>
+References: <20261211131648.280549-1-pankaj.gupta@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261227122107.169580-1-matthias.goergens@gmail.com>
- <20261227122107.169580-2-matthias.goergens@gmail.com> <CAGsJ_4x4C3fZjPFKfecu+MRwJkJ2S4X3k8TLu3Qqgdq7Dj2f8Q@mail.gmail.com>
- <CAGsJ_4zezi+HyztTteNKD=AarNYVTPe+wdUwmy+1Gohzu=GNPg@mail.gmail.com> <cd126f77379fc97ee1c340c1cc40181202505e89.camel@surriel.com>
-In-Reply-To: <cd126f77379fc97ee1c340c1cc40181202505e89.camel@surriel.com>
-From: Barry Song <baohua@kernel.org>
-Date: Tue, 29 Dec 2026 08:35:19 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4yRBfKiiRc=pXswLukDi2yqteCks6cB+yMije=ANFtk_g@mail.gmail.com>
-X-Gm-Features: Aa3M54r1NKTUFIw5TSsahSqZthNykKe-de5yZyuSiaoVqidyhH35lvwtrIkFW1w
-Message-ID: <CAGsJ_4yRBfKiiRc=pXswLukDi2yqteCks6cB+yMije=ANFtk_g@mail.gmail.com>
-Subject: Re: [PATCH 1/3] mm/vmscan: wait for a contended rmap lock before
- giving up on reclaim
-To: Rik van Riel <riel@surriel.com>
-Cc: Matthias Goergens <matthias.goergens@gmail.com>, akpm@linux-foundation.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Kairui Song <kasong@tencent.com>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Minchan Kim <minchan@kernel.org>, 
-	Oleksandr Natalenko <oleksandr@natalenko.name>, Brian Geffon <bgeffon@google.com>, 
-	Steven Barrett <steven@liquorix.net>, Suleiman Souhlal <suleiman@google.com>, Yu Zhao <yuzhao@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: d9gb3tnskcocj8xujin36576dictsck1
-X-Rspam-User:
-X-Spam-Status: No, score=-6.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211131648.280549-1-pankaj.gupta@amd.com>
+X-Stat-Signature: fy7yg3mtbnq5ubpx34twn59wmu6e9sso
+X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 8D383C0012
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1798504531-448995
-X-HE-Meta: U2FsdGVkX18beZf7sufhrCLPQxsdbQGt8uFF0fX2OZA6Sc/qThFI0cVFCCynbyXpnj3Q64Qn961phPX/sIDnZ5U9T4VAbqSiD0hgirQ1mmJOMiTF8LBBQsWpp3tkxNgIQqDmJdijU50fx4c80cFC8NEsDPnfUPzID87t/Xa0LoOC2S5ibpkdl6Gq6m8xLGncXudPZiE0+Y1VgHDGeeWEzJBhBsaSuG/w0GeHYiSAi60naIa63+LoCzL5XpuZUqWGCWfBqjpHkvkESjq1ALO0kuDguKIhjUfNH+V/PRFId6+bujVwLy9xxQIQ1Lsinv+l0XPGCDpVHkoWmKYcH7jLv4ZEcKGJ+q6jePtQFf2yxBLkRRZJUjtMLB9DaSsGSUR8Nwn3TXoDjFP0HrOrQ2DGll9XoapO/kdGWfX3Ap+DRcXkhM3UKwQm7aPlOdfu/wzOjUZzue05pJsSDdeP0gEPuWxQcTP8JB3akqIkVL+HqhGkvJg5FRtnfXUTqdNXRqYYWAEC3CrnDGD8k4chW991CTW2ZTUdzl1zh7YqD3H6Nd4F8OkWk+vAtCnsv4KwG/NV4jodCKHMPHp8epI7G/I1KKL78eMyQZCHVOuvQqcdQfVHEhuK0ZsSwUwD9QMqu3QQMdHLfS0Xzrmr1IhKNE/5cCnGfUIgCnnt+YCl6WTHYxtkRHNQ9V00MPZPgAlZVj+YPwjBVlRWBVgwYJGV5lZ7lJ5v0Yy8esPMPZPRja0z+TeeFQdwnyuFsz3v1xRJl7dYeSfI6ZZYuYBBUtJYy3ZpYviZ7DpP1FFNFfXEXg+bKyVIxvNGZAUK+sFqIGJOOOa8NXcQ9tQBxFj074hvKqj2Vz8C7/AyNxEtQt4PSDGt7i//cPeNtuFDjGKN5sdh8U3QBFkPEhEuKAgZySlYrF4ZtueK7O9xVpTEC0UICTmXo0/tv+ntsyke4y4ZXypEFTXAdGRtErUvM2Qmzn85KRz
- TEYDfe1o
- zb1VzRBiMGm1mQQJ+Xx5qRpehl/rNDV0uwzjCDKAjCcBPGm0fj9FstRyAxnZOciBDhsBeIEU14aQwDB/qeJ6hHXEhNtAXdBFSCCS9NgdjJYbqBVmVh8FgSWPzsHmkqaKw7UZIDgqsPfRLu8e3BZzykN9jeoqe8tkXnW3QSlvLv9kwIzaq4c7dWySLV9jRYRHEoSh1n9YGWpgWVikvvwmsgzzN118jvL0bAonRXwkIzMDV7kn7+kLDiqcUOECqH7Aq0WnNvNE43WDM69XirWIhSS6nvVroeJPhMoE/PAKMq9P9263mzQstYMvr2t8hNB9smQ/o4XblR9aq1sTLb5bGJVz/PUyrx01j0UOu6u8sdKPZmxhvq8Pexax9ZeMurW5fO9MPvHrNq78FzmUDgsR7zrjIbNRrpn8G/KHl6eEOg9MVNaNno5Y1Alcd5CZZa8D/Lp79scKoTG2JVZmv7a8A4abst20leyGLd1Q9Kqwxy3XgVWALOgN0uwdapAx7wzIUNOh7mKSrJjlaMQ2cQj7o8dFqr761z3RZyXKwH3xj3v1+nBcPJjkIrQLpJ1Aq1YUaNC0uaTl1RsZBItVYqkFVIvW9H0mDiXPM2d7axJnT2I21GPfSdTuCF5dn3dOSNiRF2SmWPJMz/udKPmA=
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 3B806120004
+X-HE-Tag: 1798504731-727889
+X-HE-Meta: U2FsdGVkX1/fjxDY1te02AZVvOHbeNivNpW75oaMabaC+TRVd3MeF492FsM1n5in5bGT0XeW9n2YUeOls0ud3Hejqc+zkN5d1wpFq82QW2r+sdMRBT0ctuBzXJ+Jh0intw4/h0vI6X5o7esmiABIbVu97deM3kCAq89nkeqt1JBmrHR/QWgW08sy3UQqzi9Zj85Fcg/2Stodb2cAGvgxW9PqzA6otRICe2Uhckb1A+2xlL5e91lDEZy6LAgMlv32m53SPbLGeBQrZrzTW0ISOa0pmyvt7iC18y5wfl8p571WLwdwA73KWtdPkk9m1cJu2dK1IHTIOf63mzObf5ECCdus7v+4YCVAFC3I6L9TXl1WjG6rgiTBAdkcsMUrKmzQ6fjyBqq5d6jBqM3e+NBYmHTqgNjzOwECBHLWHfAiHd9giIlLk4dwHBRxmExSSjD1u1aGmBihFZEIisxYwgRYlu76RwjzcJmuMFDAKTlGNsl8Uef1kx9cPiPVfT2yPbrabbN4pLGLeQLjHNduR/xosrrbkRhr8mLqqrxciOteQ39kRxI2LRyvBMhIfCXQuiz2q6JzkLIR4uv0dfK+s4k+kbSYcHHBI2FgeZ1BQBLuTsAsAtpAzTRpLXdQdxby/I5zm79U7bZ2GWr4Lu0Eie8NBzc/W8A9YyIu+B87ptI37dgfvlH2WaqcKhXwdtw4g8WngAQcFXDxmgomSi/Ku7XJvTrtIV0dc1/9+N3btn0mLN3tE2ETh1omZ+jK8qbBYCJPtYXESSD5+wo2MQ5SWsR/2sj+JnlytzoKmoOIoJFkA+XWnWYLs3iUW+iPTfizKTu7yfU0tO4TamY+Cgrny4m+E3rCJ+LxyudeoncsuFBPJRx3Ru6eWfQsxNnx6AbyNj9ici810i6EGAGFKyKsicAH8FdnfFHeg4+CxXmxTe31dHemaN+t0HKfz56rx2xmT+/VH9yJFv11egQa68VXovh
+ kTQLKQzB
+ Y2PI2ENA4uoSlaI5s4lSnQRZSTByJ1Qx7GzJxOORyUaobzrSfWKgagF0ZE4C20iLdBKk5gN58Ra3kTr3LflOuJF+I+ixeBSgXwBOins6lPK8s5EXkCOV+OYKQgNiwlOm0cai1qIWnQGNbeV6EunGDoQefjOJgX/7bYtcBzyQK4nRWMfG8bITNlN4xOQMjv6i6HsErJPYCUhSu/E23Xpa/WcMHVgYU0lbQ0ZpAON8i44NhUdpTt+yekspGenDeGavXs2pxXzUG2DKMcAJzy5iWBZCNv8UCuUDHMkreDBhWMy30XM0xu7/SJu3zdUJ5lgkNMUwylIsb6FWANsPa60n/CSR+OlfgpTEB3QusElngW2hNb/ZRhVZcdD0zHuGpvg9tpLfH+5gx57HJCaolRO/elLf6iZ4vHAZrM1kPaZ/LIskKHJsvq3xff+CSxdDbev7klmBDvlE+qG5Tns9UMCB+8e/v6wx+94f19LTBx90BfNk5BYUgAkD3oPtrPHFm2qjLr1olaslR3GtGuTvy1Ww/8q/azLVp/zPp5NJAmGA1A8i3u0ZQhNNajUuxnZxJuZt4frjTz3pPh2/TEWu81J4J5QxJi507WFRQ/0Rkt9LMgaRLRD5atnXapZ/fKWh2GG/yXdEf
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -117,54 +125,54 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 29, 2026 at 8:01=E2=80=AFAM Rik van Riel <riel@surriel.com> wro=
-te:
->
-> On Tue, 2026-12-29 at 07:54 +0800, Barry Song wrote:
-> >
-> > However, the fix might introduce a regression in workloads where rmap
-> > lock contention is rare and we would rather skip contended folios
-> > and quickly reclaim other folios. On the other hand, adding a counter
-> > to detect whether reclaim is stalled due to rmap lock contention
-> > seems like overengineering.
-> >
-> > Could we wait for the rmap lock only at sc->priority =3D=3D 0?
-> > This would address two concerns, at least to some extent:
-> >
-> > 1. Unnecessarily blocking on the rmap lock at priorities 2 and 1.
-> > 2. The potential impact on kswapd, as pointed out by Sashiko.
-> >
-> > Would priority 0 alone be sufficient to fix the issue you reproduced?
-> >
-> Speaking of rare, how often do we reach priority 2, anyway?
+On Fri, Dec 11, 2026 at 07:16:46AM -0600, Pankaj Gupta wrote:
+> Lazy memory acceptance should accept memory only when it is needed.
+> Since commit 800f1059c99e ("mm/page_alloc: fix memory accept before
+> watermarks gets initialized"), a page allocation accepts one
+> MAX_PAGE_ORDER page (4 MiB) whenever the zone has unaccepted memory,
+> until the zone watermarks are set in init_per_zone_wmark_min().
+> 
+> Patch 1 renames cond_accept_memory() to accept_memory_to_wmark().
+> 
+> Patch 2 accepts memory before the watermarks are set only when an
+> allocation cannot be satisfied.
+> 
+> Testing
+> =======
+> 
+> SEV-SNP guest, 19 GiB of memory, 4 online CPUs, 4 and 255 possible CPUs
+> (QEMU -smp 4,maxcpus=4 and -smp 4,maxcpus=255) before and after this series:
+> 
+>                                 4 possible CPUs      255 possible CPUs
+>                                 before    after      before    after
+> CONFIG_DEFERRED_STRUCT_PAGE_INIT not set:
+>   accepted before watermarks    3.0 GiB   20 MiB     13.6 GiB  48 MiB
+>   unaccepted after boot         13.6 GiB  15.0 GiB   3.0 GiB   14.8 GiB
+>   boot time, total              5.4 s     4.4 s      11.0 s    4.6 s
+> CONFIG_DEFERRED_STRUCT_PAGE_INIT=y:
+>   accepted before watermarks    1.0 GiB   16 MiB     2.3 GiB   44 MiB
+>   unaccepted after boot         15.0 GiB  14.9 GiB   14.2 GiB  14.8 GiB
+>   boot time, total              4.7 s     4.3 s      5.8 s     4.7 s
+> 
+> CONFIG_DEFERRED_STRUCT_PAGE_INIT reduces the impact, as most of
+> ZONE_NORMAL reaches the unaccepted list only in page_alloc_init_late()
+> (Kiryl). It does not remove it: page allocations between
+> page_alloc_init_late() and init_per_zone_wmark_min() still accept one
+> MAX_PAGE_ORDER page each. With the series the result is about the same
+> with and without the option.
+> 
+> The alloc_pages_bulk() changes in patch 2 were not exercised in early
+> boot in any of these tests.
 
-On Android, we see this quite often with CLRU, partly because of
-mem_cgroup_flush_stats_ratelimited(). The delayed stats updates
-may prevent us from recognizing that the inactive list is running
-low. As a result, even when the inactive list is very short, we
-may fail to replenish it from the active list.
+Thanks for the numbers, they make sense now.
 
-Consequently, we may miss the opportunity to make sufficient
-reclaim progress through partial memcg scanning and end up
-falling back to the more expensive full memcg scanning.
+Do you want this in stable? 800f1059c99e was tagged for 6.5+. If yes, put
+the fix first and the rename on top, so it is easier to backport.
 
-However, reverting the rate limiting would introduce its own
-problems.
+Either way, for the series:
 
->
-> The kswapd thing needs fixing, but priority 2 might be a sane
-> threshold for switching direct reclaim to waiting on locks?
+Acked-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 
-With MGLRU, we don't have this active-to-inactive replenishment
-issue, so I guess we are less likely to reach sc->priority =3D=3D 2.
-
-That said, I think we might want to avoid adding a
-current_is_kswapd() check as well. It may not be worth the extra
-complexity for such an extreme case, where almost all reclaimable
-folios belong to a single anonymous VMA, the scheduling time
-slice is artificially extended, and all vCPUs are pinned to a
-single host CPU.
-
-Thanks,
-Barry
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
 
