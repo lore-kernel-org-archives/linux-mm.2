@@ -1,188 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 60F95606A69F
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 20:19:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 386FB606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 20:35:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=A7NbTfI4
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Za0FYblu
 Received: by kanga.kvack.org (Postfix)
-	id F02196B05B1; Tue, 29 Dec 2026 15:19:52 -0500 (EST)
+	id 871936B05B0; Tue, 29 Dec 2026 15:35:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EB2716B05B2; Tue, 29 Dec 2026 15:19:52 -0500 (EST)
+	id 849156B05B2; Tue, 29 Dec 2026 15:35:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D533B6B05B3; Tue, 29 Dec 2026 15:19:52 -0500 (EST)
+	id 75EA46B05B3; Tue, 29 Dec 2026 15:35:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 706DC6B05B1
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 15:19:52 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 20AD5140A2E
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 20:19:50 +0000 (UTC)
-X-FDA: 85598136540.19.20BE02A
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012047.outbound.protection.outlook.com [52.101.53.47])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 1B8931C000C
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 20:19:46 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=nvidia.com header.s=selector2 header.b=A7NbTfI4;
-	spf=pass (imf20.hostedemail.com: domain of ziy@nvidia.com designates 52.101.53.47 as permitted sender) smtp.mailfrom=ziy@nvidia.com;
-	dmarc=pass (policy=reject) header.from=nvidia.com;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1798575587;
-	b=KsRobsD++1t2CfWe7Mtrlq1XzPfy/YmcylaOMp8GSdmWI0ClhZ1G9QUS/SIagyKdS0HyRM
-	btwAyLpn8rSP8hMeQWOwBpDEGwAuSFWl93GUGIH731zEsAz4gVujZGCY5hSnnX4dX/IGAp
-	gOenfLjdoccII1p+1mm3oRj8u64jcXQ=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798575587;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 4595B6B05B0
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 15:35:39 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 259F7A06DF
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 20:35:37 +0000 (UTC)
+X-FDA: 85598176314.28.AA7DFD4
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 3F094C0007
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 20:35:35 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=Za0FYblu;
+	spf=pass (imf22.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1798576535;
+	b=zDsd2MFAgVbcZRBXdagpqrPwoiTHaGBGmPTF/zydWX89qifBQe+pK5sZrm4wWbe4IKqo5R
+	XZFr3VkQP8uhSyNCe8Mz/uTY/jP5X1OLml4cOE5/jh2UupSx/+/od9Jwc7YG4jH2PClUvg
+	f3uY3lIP1eu5gOUd0gbOyxh+DfHOZuA=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1798576535;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4MIuTd80/jTvta0Xuk8C1R1QTVbExweooTM881o+ktM=;
-	b=cM17VFcyb9pL5Q6/Ld6kdAWaqJ6W5YB4wi74vBKEM3TnNxN9QnUlkCB+TXsBxMAOwHmfvI
-	jLh5S2iydypGU285o1of+wdur3WU/5lTAAI44hcBhXIN8vCYEc1avy+BV2xcJlsJ+88iD9
-	aXbh9DQLN5P1s0D2U3h63MPFDUN2wUI=
-ARC-Authentication-Results: i=2;
-	imf20.hostedemail.com;
-	dkim=pass header.d=nvidia.com header.s=selector2 header.b=A7NbTfI4;
-	spf=pass (imf20.hostedemail.com: domain of ziy@nvidia.com designates 52.101.53.47 as permitted sender) smtp.mailfrom=ziy@nvidia.com;
-	dmarc=pass (policy=reject) header.from=nvidia.com;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1")
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=miR7gQqMiB8AtM4aXP8NWycxUwIiFPPuIpDtbcWtNKH2P9npzS5njb0r8j8BLwdAORRm3BAqqS2gByrOdeRt82sg8Q0Whj6QHKHcqAJgtOE11KG3QbfoG174wbMCb6eGQtXB1fWCqZZ/c3ifxOzedUsoceKBprChEM73aUAG71BgbLLT/F9b/LuP3GP1cbx94VzsVbnp3EeAVpq+0KSgoW6mR/trUotwFgYqaryp8ARhsY7OiqUDv/tlwkrbJba/wCBD1bjI/pGlzin7ggE/QcACVfU+zUn2O4AY4ONfcfPBx74Bs5+nL/x8h8GpP8sAHQlov2rIBmbrUWR8iwW3pw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4MIuTd80/jTvta0Xuk8C1R1QTVbExweooTM881o+ktM=;
- b=VhZioXKCYcMI+1cd4dcbNeHMxjYCNUJU4Nu+THesypo7/WLQ5O/6WfKJuS6I/VxyriVMNwng1ZWAQcyy/GDDaa5OkWIIysISGWUqbOLmjV3IbyF1Dm0ZQpkBrH1UdHxY1r+bkQIat/iy6Q8wMSaMfzV6WWJRfzTkJ+qvvTXxWPAqIUL5ylf9QCveI/xw4tfl86tafBavBWaiYOOgDWEcTZ7kompUzdCI6ICp9XpHc021sjuK1yqxE5UGbUqy5tpbw/0WUiMERx/2hNu5Ym6xNuDhG1V+p9SZ10wvLLrdsWUNlH+XF+ehsg9WhFLxLm+g8AQAp4I0xvfVa11wCznPSg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4MIuTd80/jTvta0Xuk8C1R1QTVbExweooTM881o+ktM=;
- b=A7NbTfI4HKA5SY7fe2448JGXHOqzSXu5YjFn7QLM/M7ThlTsoOMoql6sXXvb0Fj5JwmjmaxAi6zdUCP1BmTnA/Zwp/CeT/sJFQzJL+kweosbi7AkT58A1njb+MPse7SjwZZZ89Jfj2KJX8w+39pWEH7ELW34bJmdraKVRcX0f7yH3QNgd6OqXP4lMjhrOLvHTt2LDC7qkneZ/5I7VWazoSclAs1ObwXknkpubdL7TK36yW0h512oz67c6fOc3rIzIhwmV4bbWXOLrRwNz3dJMqvy97wmxW0L84ZPVS5L8JFNB8q3f2uc3Sqqh1XrHnYDEufqx0I24E3lIgezQu/y7Q==
-Received: from DS7PR12MB8371.namprd12.prod.outlook.com (2603:10b6:8:e9::18) by
- SN7PR12MB8060.namprd12.prod.outlook.com (2603:10b6:806:343::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 29 Dec
- 2026 20:19:40 +0000
-Received: from DS7PR12MB8371.namprd12.prod.outlook.com
- ([fe80::23d7:9e07:1de8:d80a]) by DS7PR12MB8371.namprd12.prod.outlook.com
- ([fe80::23d7:9e07:1de8:d80a%3]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 20:19:39 +0000
-From: Zi Yan <ziy@nvidia.com>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>,
- Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>,
- Balbir Singh <balbirs@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
- Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
- Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
- Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
- linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, linux-sh@vger.kernel.org,
- linux-doc@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH for 7.6 23/26] docs/mm: document procfs and pagemap
- behavior for non-rmappable pages
-Date: Tue, 29 Dec 2026 15:19:35 -0500
-X-Mailer: MailMate (3.0r7038)
-Message-ID: <ABA1C00D-405B-4225-BC12-8470001A219A@nvidia.com>
-In-Reply-To: <20261229183546.2500940-1-usama.arif@linux.dev>
-References: <20261229183546.2500940-1-usama.arif@linux.dev>
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
-X-MS-Reactions: disallow
-X-ClientProxiedBy: BL8PEPF00000085.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:20f:fc04::6cb) To DS7PR12MB8371.namprd12.prod.outlook.com
- (2603:10b6:8:e9::18)
+	bh=gH1/peVXnwBp8ooMHcE00HJoFVguNHh5PfHBqn6LZsY=;
+	b=VgM8EXIxr6gPqui/dyxMfezzgYEyE2wPTZkbfdplE9iP6X/E4Ex6HHrU/V7P5BLAaCwCyQ
+	Pgg/v/2FIvTqtv9pT/zjMzgWlCFrWITP9OG4y9T5jlmRkMWPPB0PmeZjorsTkjLae8yl0P
+	/YagompifhCwehTKsGbYS6Ibjs/VEok=
+ARC-Authentication-Results: i=1;
+	imf22.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=Za0FYblu;
+	spf=pass (imf22.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 8C0E54082C;
+	Tue, 29 Dec 2026 20:35:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ED041F000D9;
+	Tue, 29 Dec 2026 20:35:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1798576533;
+	bh=gH1/peVXnwBp8ooMHcE00HJoFVguNHh5PfHBqn6LZsY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Za0FYblujgKkKAbMIqB6Tn+rIjwmSdaYIO37Y5fowqoRcd+G1JL/zzkB4HhlbWW5M
+	 9s7TY/4yKRueE/TkFD97t/hKG5hpOenGTZngOBTDjfHnnegl8oRIyTL9/Mn/TkVPDd
+	 X4klCQeXhZlT/mOvEM6n9rZI1K6qzgGZ0Gvf/QmI=
+Date: Tue, 29 Dec 2026 12:35:32 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Michal Hocko <mhocko@suse.com>
+Cc: Robert Kolchmeyer <rkolchmeyer@google.com>, linux-mm@kvack.org,
+ cgroups@vger.kernel.org, Shakeel Butt <shakeel.butt@linux.dev>, Johannes
+ Weiner <hannes@cmpxchg.org>, Roman Gushchin <roman.gushchin@linux.dev>,
+ Muchun Song <muchun.song@linux.dev>, regressions@lists.linux.dev
+Subject: Re: [REGRESSION] memcg: inflated memory.current and OOM kills on
+ 64K kernels after f735eebe55f8
+Message-Id: <20261229123532.bd718769c9f2c443fb01e0f7@linux-foundation.org>
+In-Reply-To: <azOARAprF9M7BUnp@tiehlicka>
+References: <20261228175443.1531068-1-rkolchmeyer@google.com>
+	<azOARAprF9M7BUnp@tiehlicka>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR12MB8371:EE_|SN7PR12MB8060:EE_
-X-MS-Office365-Filtering-Correlation-Id: 06934a70-37ca-452d-2d65-08df65e910cd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|23010399003|1800799024|7416014|376014|366016|261028144727099003|261026121527099003|261022075727099003|261022105027099003|261021123027099003|261026140227099003|261021121427099003|261102123227099003|11063799006|56012099006|10067099003|22082099003|6133799003|18002099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	1kb/sVr9fIAIx3PzZJHoexxz+Ed/jVfxZffRSawFc5IKAPEx5XDCG4yglm1CQ9J4xQJz69e6ewZsn703+N5FCPYLqSvbPx0hIg37QpgAnmWG2sLsbF2wuDmgppjXGu7tHxhzPIWXbMhiWLIqXjzViithjmykWM19/dO5GWMSpQrYR1GT4l05L+3HJCxwvQfhfbExAmZYfyIbIPRppTVQyFiJ5JiT/SFY2ghT0AH8c0ifaGZuaLU2ERi5cFJbCi9+TB9ZnNuslhg3nIKGHzsCAjUcaM+ZGz4503NPfYbdXfe2zyHDOkhhzoEpbva0iocAQyRDiYeWveFIomHa4EJ0qVQWDMeDWOIW8U7Cl8fpJXlK7D9HTtK3t0H/9HjKmDXqZPVC4hvx95xhA2DCORzbtf3A1MEZok9Mpz+u5IGP64mPlFEdmSDeNkZyVXIfuaqjO5//YyCSwjGTIVed8COU40TOBwSoMBp2L8uz9CGxn26E2VX1A5Ebx3sf+4+mBHW3x4YKi/4IquRoA3p2nd5r8MGA4TocOLmGosHoX25MXiYD3+no1la4tkd4JqFNP9KsZK/dGYXd/ArcRDdVgTx9ebzfojPBJjTOl5XlfhzGad1/Mu6vNBtvFXUebrG8v3d5ATdqpnrFWfRxU2B/OzRpbmWCFGFvt0gePiHRjZJvVoY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS7PR12MB8371.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(23010399003)(1800799024)(7416014)(376014)(366016)(261028144727099003)(261026121527099003)(261022075727099003)(261022105027099003)(261021123027099003)(261026140227099003)(261021121427099003)(261102123227099003)(11063799006)(56012099006)(10067099003)(22082099003)(6133799003)(18002099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?537dG9elOjjRRoD4AWjF/U+AZrn9km7VSuOzfQZUNTlqEeOaeDU8bzXabbJ7?=
- =?us-ascii?Q?tfseyatEKKOw0Mq3FBNMWfd5wfWpMgW9CMvJ6pssJzp7K6TPCvPVwz7aYC0W?=
- =?us-ascii?Q?xRl+OMU3+yPu24W0J446XzVkq0Rhxp8bJS0HTHEV7VJiZI8ttCOBhL6U8vO1?=
- =?us-ascii?Q?DDB3TiPEgIv20GSDQ+9sR3kL7Kl6mcTE7qiZIghvYwPFYZ+lMxJu3QVC1HaQ?=
- =?us-ascii?Q?1IsbO67qW8H/2MhF4Qx+Tj3IJxriMK4GrXWSLDAcUcXgjBjsPWsB0QbOHrot?=
- =?us-ascii?Q?cYE3xTf88RB/f553fOlORYfX4FjwJfXRDsB6m1qHakHJ/LnPKtFGJSmnQaQW?=
- =?us-ascii?Q?MGXaKU31hH3jS+Q2VIo+jt3gPlcIUEhU6QVQEqnIbEkOeWlX3n7iF8CKiieO?=
- =?us-ascii?Q?f8pG30Cciux9FdOps+NxYf4I+zRcQuukaU8Knty+t6Gisn1FAEUeyZ+aG8xn?=
- =?us-ascii?Q?Zy7qCsmq8G/O5VN5pRfRAgiKs/9k26x6/Oud1/TjjYPuKI3Vkbyyd6yYl7j1?=
- =?us-ascii?Q?sg1MXZxlZtFV1eOJhl6oPo8dsSJhI0c/tE6g79pN3/j5KbDpBKsAe3Nhm5cP?=
- =?us-ascii?Q?kbHeHiQNnG0CohTVBFgcY0wDepHn/Pq/Xco1tat/v//5oM7i1N85EUp9zx4w?=
- =?us-ascii?Q?+qez5iEKpwgxu/x6W9kLy1khbXIHLkX97jmvndciR2lUJRKG0osisYHT26j+?=
- =?us-ascii?Q?gfTmmF+H1BgQ/hOSzCOH/qkOlyqTYbeoSLUc/KNAakqi9VehSdgVCceEpD0T?=
- =?us-ascii?Q?QP21HCuTbY+AJB363h6d720hN6qzl3I7oQ6s37z+pYuZkK9n1G/v1vKdajbK?=
- =?us-ascii?Q?sC8d/mJHxs+i58ZsXhhciabUtJeHFTZsYFTvGvQIE88XOuCHiJvW7FTVDlFa?=
- =?us-ascii?Q?ubok3fbhYU8PAP/3UcLaqjBkUpz8IvWlyrlbvqhB/eRMk9eChcetIfJLgNMJ?=
- =?us-ascii?Q?gvXOb0IjbliPYL20730Mg8nzJx7+Msp0keVE0r21Xst2ymyehFyYba1O20kF?=
- =?us-ascii?Q?yqscwrcVyqRgDF5xj1QqfadGec0jG8AUQ+H/vE+VL6aoZw6S9/aFoypLuz1K?=
- =?us-ascii?Q?InP8u/7KTb8Jllbi2ngzCmMdTUMod0NQqTVDP0X4ZntmNqZ1DQF/37cyubkb?=
- =?us-ascii?Q?oiR1d/nqaV52kigGtPmo6xts/mz4itH8S1ZIgHqs57u2HK8AXXuJHVTZk9MO?=
- =?us-ascii?Q?AccQNcUPzfQNqIQQCMeIAQ0JomdwP7dgGnOX96qfGgsPMSLv2CKkYS85oyff?=
- =?us-ascii?Q?8Jf/DAenVtN1t+45EPj8fkSPAlv9hkIi7PPyCon2/kzru4RTVkvTZh+vafH3?=
- =?us-ascii?Q?X9tnMr8PCGTzO7MapmDGPNECuJ/bc1Qn++5Szq54SWW2rBINeBgi0+4N9U7Z?=
- =?us-ascii?Q?BD9wxYoa3/GGF/42YCNErZabJimk5OVulg5WUyqvusSnJuQzmJdNZOYbRZZT?=
- =?us-ascii?Q?0jsJiwCYUhZrqoGDHwm8V1K+XaSxTWSYLdMFe8PuhmJXKhmn8KLzLyIHO6Yk?=
- =?us-ascii?Q?v4o8/VNr4TXlqPZP5gfkLJ2icXdx9G+N35XIJ8+c02nJDOIbTgb8hknNQ2/1?=
- =?us-ascii?Q?bH+f/1FWVP+AvPL3+5ZA3THbkaIGCOYwPzC+GEG0+O3WKq6BVINM0XcyV269?=
- =?us-ascii?Q?qYhd0nHiFGU2pXCTRoSkrNr3kXcJUCGLJfLqLkk3KN1zwJJWsQngJ3yGTNd2?=
- =?us-ascii?Q?m1snxWdL8dEp/mXfaGo7lgdBpgO1a6wFgJycm5faB2BSQu1J?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 06934a70-37ca-452d-2d65-08df65e910cd
-X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB8371.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 20:19:39.8902
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6liHLxjx78DlzMpzG4c5YrBmKL1WtoptYR2V4X3Ky4VJLSuW62khGL/K5VBWUNSA
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB8060
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 1B8931C000C
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 3F094C0007
 X-Rspam-User:
-X-Stat-Signature: 33g1jx5mbpakackpbqoxisd1ngmmr4s6
-X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
-X-HE-Tag: 1798575586-535907
-X-HE-Meta: U2FsdGVkX18lmwpikgPnngIL9aqjuW3ijXOxUYjPs1E14PB9wqmZRRM2frqlEGiUoXT6rehkMS1iF46c3cY5+hu3t5wcefHrmCFsPbct/JKaHOXDF9HhyWgUZRDuaI5GfNaMjUTPwlltR2LbKELn6fIxnU7abUR1K+cOApp60B3Mkgni6dnCehHinltBhuv0k0NNUkdfA4ycG7q6j+qXN0UULMpSYNGN5FCITHS0oeErd6rdAjMIvQcehcpvMuNp4ZSTGMnld5S1yJtsscS9YAOUKiaKa1BUuPXrgRPK7n7x/L3H2sSxwt0hFAzb+g3LIKOTNzRGdyTg9Ny67xuxRzzxuzU1iNmj4c/l7S9XMsIKPxWuvkVEe3PUKWxTN2onbNKkQE9kxUa8Ue1ozfL5OSLdUv+oMWDZ2uUwK3FPAsmGtAVlyVU8VMw+ugnyO9f/Wbw0E45IPY4Iv9NvN+avKOFUvjqsSScpNsgsUms/2S6kb7ZOjhhDw43FtH+wnGULl1FYr5aa9VhA+yjGbOz8TObo8davDnBSOa22xq7NAAqnFJq6MxHIlfHjuw6dO6RWQQkry/k6JSXDD7M/KInnRn3jkOM5xpQ11RZs1wQAXP57BeVOdur0Xu9Z7oaX4iNZtOYNx1gnmau22mL6f9D/j61GeftKQ5m1NVFKY98Y6RUYip4ZNO/qMu9JBySZkDe1e6u6CHpC2/SGUa0fTbexe+kC3nR9NV0qsUezbrD5XRYwYdMA0zqOzUb+p4D9bLj8Sf7v3oI7UYzNv0SH/PvVB+tCha4VOJNOsXg+6ecsk4INEzPw4WHQQ0YvcrRdpqDpH0IUeagpqLgQ5flN88t8E0m5cJ9EahYzBFZHK52nP5j7aTioD/58HS4ykz4yTVD60TcgU4W5+/rxlz7I+KeIghxuaCR5u8osEPeE/0pxM57EzdG80wFNgwQZEYqGJT/kM3iViBqrhzO0D1IWzko
- KGkdvQP9
- fPPtIpm82JJpMJ+sJTBwo31efeNblDoxVQg3lBGidsqrEChzIR89qHUc/uoZiBAasbzIDyXeRSgOydo1x92tT6OZI6gMU2FYLaA+az3lvwVz1ks0FWT0sebenBKsPVWqaPLMGp6Q6UviaspEKVWC4vNfvYSn7vOkltYQo85/xv+C/BbPJHN8xIGkFk0RPA/8itt/c5zSIYdQvu1Xwkk01ZfaznaWfcIM8nVpkaNWTs4ijsaw8gjTfn2Gre66T25CJKPhyHQX0g77ZVylka8bAfT/X5OWnEsPH/VJBNxi2ibU30fr3QQORMK4whuQTtFBm05a+aV5zwbvgR4EUQluSXeKlsgA/0mI0pVeTdw+g6AZkyWkiFCsohUsiCGehjNSirqeMnTQi2kjwCAd7ECrI85nSXTR8/QbK03CNbz2K4znqH5WzWaLh4zxrz1Ux/iMinmcy96w1Oo1gTX9r8to2njkZ4pckUKRJl6907TECxmYFQ43fPLlyXdrgjD5OyfYbWkR/TAUFnMQ5VK/yvNcvdMjNo5LyuuKXRB9MrdgTq5F79XIEG5Ct7W1/UOsfVDni+k44EiODQKAS6+7hmHzWsAmXr55gSFwRrCAcRFuXeV+mOArYTcVeYAiTWj8FGpK2Uv0CnGrDss3jakXcSHvmz753sWI7Ch/fRJd0hiYBDn54iM5su1HQfpd0U1FzOs3kjVBfQZ59zohW98zY6QYvkIcHnLuTY9+lcgFbIj4POZJf2TqdydhctIx/L/6Mvh4XfwOiLuMo8WFzyuWBukmvn0LrpgTmqSRr7vlx/8zI0+cSwzFBTEFs5yOlcjR/D3l4cXuLK1h3waO53XvNx3r1ViuXxyEXDVvkLY4JjAU6YDypfMAUuKwPkBMSnT7fSeucj3kIGj60ddwBZ5vZTQN7wU7jyJYX7tYCQpga2Tg48YIV7wlZ4i6BKDDEJiCybE3MORsS7RJHzaWyNGU58sqkhJRKsPST
- gNfI0Xi7
- PzUtbEJt104XWvDZ5kYwHrGgOs3ovtiqGECvzcKSa2bOc2/cU9MVN8rpnDAa8QbrxC36t4SoROA4WnTRUs1fcvGu+EsWRYtj1zE8jD91iuJykE4fAbmzgbEYSj3t9tTGRw2sp6KIvTw=
+X-Stat-Signature: 7mr1c6oth6ugn4mewjbwrq6xfw6hfod9
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,NICE_REPLY_A,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798576535-119024
+X-HE-Meta: U2FsdGVkX1/2Ay9MJ+vQEtpaRbyHCBQouvZHv9ImX4bH87/2VADufSczlcOdvKXbl8jyc4jINeefGS49f+5UUvORNNS3unZ1DFpImTXED2VEqUcL3913MseUYW84PKB9y2oePdqz0ReZJqsZh/MOgYEW/1IXKms+2cBiauKwtNWXdZgVkB/bFlEUK+kHe/gTg/oDg8sKr34m7vvRfHnzjGzTSSd/ILUouES/YgSBatqw8ql22v4JbwjrckB+vFgjWYr2CZyuiP95rZ9OwsWKv5f+syKg1WD+Fip0/QlZHYH+WKaw9PoPkx1Atrj+HjdRbSs+WAAA1aj8B6BCEXBXbeLXJxNmgY0z7rVX0tTn8XtmHuEoc2uhnnx3S5jrM3+YMzVk6FrKmhm5sX4TsuoXtt7TiMPXwF5D497vMDINoz2iLs0Fp+9fSvisIA7qdTh5wJF2tsymM9HhbX88hF1fupWa/8rQgMDSXL9YgNt3rGworQLMTMePkDmAHjCjUb1WVHLGm/B5G0mmagBvEUAGZAMCSrYitO1vrb7iPLA70gi4fLWDSwshuy6yrf1fkCpOio8MUXxiOCpa7t0PN3uD5FnBiLvCA6rDC/mcidHMcWv3w6nB/ELGS6eYiQ83DlmdZpsOJ7ytuta4R+ago/2dvIoB5Kq+7TuWmhshf0XiK2fkCnZxCoFjMoM/qqTsfzIJ4WcJA94RuDFEDK75phSuxqQZS6fvwyRW/8IWukujpksYHHbcVafFi2eLP4+WqEEg/zkVC89tMCN0uiGCWE4nVH/nuLJ06oVWHHugo/CVSqT5usbDpLLnGIHutmPDUGftky0MicifYEdJwzrZ7iyPpGqeWXbOlYeIcShSEgt4ecN+SFpdhvoBSWaC6Z4IRDM72wmGZq6PhZ6utZj1nn+TqrTssoOG7zRivdFyfNjqYgcXAg42hB4o47fwwK5diqaK/Ool8ZtIj0yhr94eULk
+ rjfX9sUL
+ OxG5pfgBxgOES99/FyAcWyEM5WPfUaIf0CbSOcSuJQQ0UX81zEl1bOnIjNYUBAMpVZ/yi9+xK45kTw3MY19OyygWZOhRfbf32IN0wbALa1MYjYtFBVBSGWPxXl383NWdnN7lkvfVpgSyXTqp1Xh55XvYL3xvyBrjeavPoMA0F1OrDpV36897dBLhHU8w+OXiA/PxOBJoZCP5FPeNQB+kCbEhovNTsrMLe2z9TvTNevAQNrcPRdYcyOtUCfWHiaFyYB6lzJRiyuN5cuINi2FqQUhY2BfGkAnK24cXZMXUUBujIJtfM//Rx8bTIirZB8O/P1RpmiQ7k5uac6meQ3nenF0ApCuV4UR8x9ljS7LiAW1ntte+ucSyMNJnX8hJ5pCrROGusXIFI2N4gkDjRBWw2gnN+aMxN17lO0nCFYsZ4PwWHzGwJH6jwETmfpBqZt4GsPMzh01n74dnELe35kuZV55f43FtH6KbR/AokU+H64CUWdsi448kXn9lE+uG2aFEikAuwQSJkqp5I6C8X0S8iW25gQwZ/bLojvpCukd6BqUpp2yAef9HlkKDswsszBbAQqzNOp9BCmzf4+tRfrabOaR+9P7lti2/m4QcPWtc8es9Z7p33g95tMbVPg2qnNV1ZWr+ouMjJWOc6yThW5YUYBS1KW37mQO7wCmgrxl8qOTLorTYQeG7qDwZug74AdgtbPcaK14tT3K9/t1SzK1vDSyDb78xSvP6FX2SxlAJ8abvNQIF12PSHQX+8SKHWiFqlY7g7
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -191,188 +96,228 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 29 Dec 2026, at 13:35, Usama Arif wrote:
+On Tue, 29 Dec 2026 10:41:24 +0100 Michal Hocko <mhocko@suse.com> wrote:
 
-> On Wed, 16 Dec 2026 15:03:14 -0500 Zi Yan <ziy@nvidia.com> wrote:
->
->> Pages that are not tracked by reverse mapping (PG_folio clear, e.g., v=
-DSO
->> or driver-allocated pages mapped into userspace) no longer maintain a
->> mapcount or contribute to NR_FILE_MAPPED.
->>
->> Signed-off-by: Zi Yan <ziy@nvidia.com>
->> To: Andrew Morton <akpm@linux-foundation.org>
->> To: David Hildenbrand <david@kernel.org>
->> To: Jonathan Corbet <corbet@lwn.net>
->> Cc: "Liam R. Howlett" <liam@infradead.org>
->> Cc: Vlastimil Babka <vbabka@kernel.org>
->> Cc: Mike Rapoport <rppt@kernel.org>
->> Cc: Suren Baghdasaryan <surenb@google.com>
->> Cc: Michal Hocko <mhocko@suse.com>
->> Cc: Shuah Khan <skhan@linuxfoundation.org>
->> Cc: Randy Dunlap <rdunlap@infradead.org>
->> Cc: linux-mm@kvack.org
->> Cc: linux-doc@vger.kernel.org
->> Cc: linux-kernel@vger.kernel.org
->> Cc: linux-fsdevel@vger.kernel.org
->> ---
->>  Documentation/admin-guide/mm/pagemap.rst | 12 +++++++++---
->>  Documentation/filesystems/proc.rst       | 13 +++++++++++--
->>  2 files changed, 20 insertions(+), 5 deletions(-)
->>
->> diff --git a/Documentation/admin-guide/mm/pagemap.rst b/Documentation/=
-admin-guide/mm/pagemap.rst
->> index f000296e5ab37..b48960de5d272 100644
->> --- a/Documentation/admin-guide/mm/pagemap.rst
->> +++ b/Documentation/admin-guide/mm/pagemap.rst
->> @@ -50,7 +50,9 @@ There are four components to pagemap:
->>     process. Bit 56 is clear when any page page of the larger allocati=
-on
->>     is *maybe* mapped in a different process. In some cases, a large a=
-llocation
->>     might be treated as "maybe mapped by multiple processes" even thou=
-gh this
->> -   is no longer the case.
->> +   is no longer the case. For pages that are not tracked by reverse m=
-apping
->> +   (e.g., vDSO or certain driver-allocated pages mapped into userspac=
-e), bit 56
->> +   is always clear.
->>
->>     Efficient users of this interface will use ``/proc/pid/maps`` to
->>     determine which areas of memory are actually mapped and llseek to
->> @@ -62,7 +64,9 @@ There are four components to pagemap:
->>     (e.g., THP) is mapped. In these configurations, the average number=
- of
->>     mappings per page in this larger allocation is returned instead. H=
-owever,
->>     if any page of the large allocation is mapped, the returned value =
-will
->> -   be at least 1.
->> +   be at least 1. Pages that are not tracked by reverse mapping (e.g.=
-, vDSO or
->> +   certain driver-allocated pages mapped into userspace) report 0 eve=
-n when
->> +   mapped.
->>
->>  The page-types tool in the tools/mm directory can be used to query th=
-e
->>  number of times a page is mapped.
->> @@ -183,7 +187,9 @@ LRU related page flags
->>  9 - RECLAIM
->>     The page will be reclaimed soon after its pageout IO completed.
->>  11 - MMAP
->> -   A memory mapped page.
->> +   A memory mapped page. Not set for pages that are not tracked by re=
-verse
->> +   mapping (e.g., vDSO or certain driver-allocated pages mapped into
->> +   userspace).
->>  12 - ANON
->>     A memory mapped page that is not part of a file.
->>  13 - SWAPCACHE
->> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesy=
-stems/proc.rst
->> index 8696359b06498..5c7c4c3337fd0 100644
->> --- a/Documentation/filesystems/proc.rst
->> +++ b/Documentation/filesystems/proc.rst
->> @@ -525,6 +525,11 @@ average number of mappings per page in this large=
-r allocation might be used
->>  as an approximation for the number of mappings of a page. The PSS cal=
-culation
->>  will be imprecise in this case.
->>
->> +Pages that are not tracked by reverse mapping (e.g., vDSO or certain
->> +driver-allocated pages mapped into userspace) do not maintain a mapco=
-unt.
->> +Such pages are accounted as "private" and contribute their full size =
-to PSS
->> +even when mapped multiple times.
->> +
->
-> This makes the vDSO show up as Private_Clean in every process, so it lo=
-oks
-> like memory that only that process uses. Could we account these pages a=
-s
-> shared instead, like smaps_account() already does for non-present entri=
-es
-> ("maybe shared, but not sure how often")? That would also match pagemap=
-,
-> which never reports them as exclusively mapped.
+> This is an interesting side effect of the change. Pcp charges live
+> longer because multiple cgroups can cache at the same time which is
+> obviously good for performance but more caching also means more
+> consumption. As Roman said in his reply we do call async drain_all_stock
+> when we see a memcg over the limit. I believe the right thing to do here
+> is to wait for those flushes to finish before we are getting too close
+> to OOM.
+> 
+> Something like the following should help. We need to think deeper when
+> exactly to wait for those syncs. I have chosen to do that before retry
+> logic. But we can certainly conclude making it sooner. Or maybe even do
+> that synchronously for the try_charge path. Waiting for all cpus might
+> take quite some time so I would prefer to do this in a real slow path.
 
-OK.
+$LLM got upset at this change:
 
-The code after the change is:
+: I'm concerned that drain_all_stock() can simply return if its
+: mutex_trylock(&percpu_charge_mutex) fails because some unrelated
+: memcg is being drained.  The caller sets drained=true anyway, so
+: wait_for_stock_drain() can end up waiting for work which was never
+: queued.  Particularly relevant with lots of small memcgs running
+: into their limits simultaneously.
+: 
+: Similarly, schedule_drain_work() skips isolated CPUs.
+: 
+: Also, wait_for_stock_drain() can perform 17 additional scans of all
+: online CPUs and both sets of stocks per unsuccessful charge, even
+: when there's no outstanding drain work.  And a successful flush_work()
+: doesn't necessarily mean that any useful progress was made, yet we
+: retry without consuming a retry.
+: 
+: memcg_wq doesn't have WQ_MEM_RECLAIM.  Are we OK introducing a
+: synchronous dependency on that workqueue from the charging path,
+: particularly when charging from a WQ_MEM_RECLAIM worker?
+: 
+: More generally, this leaves us with inflated memory.current, potentially
+: premature memory.high throttling and unnecessary reclaim, as well as
+: the separate OOM path in memory_max_write().
+: 
+: I wonder whether we should be looking at the amount of caching itself.
+: With 64k pages we're permitting up to 4MB of unused charges per CPU
+: for a container with a 50MB limit.  That's rather a lot.
 
-        if (!present || !folio_test_rmappable(folio)) {
-                smaps_page_accumulate(mss, folio, size, size << PSS_SHIFT=
-,
-                                      dirty, locked, /*private=3D*/ false=
-);
-                return;
-        }
-        if (folio_ref_count(folio) =3D=3D 1) {
-                smaps_page_accumulate(mss, folio, size, size << PSS_SHIFT=
-,
-                                      dirty, locked, /*private=3D*/ true)=
-;
-                return;
-        }
+One problem is that try_charge_memcg doesn't handle 64k pages well,
+mainly because MEMCG_CHARGE_BATCH assumes 4k pages.  A batch is 256 KiB
+with 4K pages but 4 MiB with 64K pages.  This affects charge caching,
+memory accounting accuracy and premature reclaim and OOM kills.
 
-It should match pagemap.
+I reproduced Robert's oom-killage and when looking for a minimal
+backportable fix I came up with the below patch.
 
->
->>  "Referenced" indicates the amount of memory currently marked as refer=
-enced or
->>  accessed.
->>
->> @@ -722,7 +727,9 @@ size, in KB, that is backing the mapping up.
->>  Note that some kernel configurations do not track the precise number =
-of times
->>  a page part of a larger allocation (e.g., THP) is mapped. In these
->>  configurations, "mapmax" might correspond to the average number of ma=
-ppings
->> -per page in such a larger allocation instead.
->> +per page in such a larger allocation instead. Pages that are not trac=
-ked by
->> +reverse mapping (e.g., vDSO or certain driver-allocated pages mapped =
-into
->> +userspace) do not maintain a mapcount and are not reflected in "mapma=
-x".
->>
->>  1.2 Kernel data
->>  ---------------
->> @@ -1191,7 +1198,9 @@ Mapped
->>                files which have been mmapped, such as libraries. Note =
-that some
->>                kernel configurations might consider all pages part of =
-a larger
->>                allocation (e.g., THP) as "mapped", as soon as a single=
- page is
->> -              mapped.
->> +              mapped. Pages that are not tracked by reverse mapping (=
-e.g.,
->> +              vDSO or certain driver-allocated pages mapped into user=
-space)
->> +              are not included.
->
-> Does Mlocked need the same note? mlock_pte_range() now skips these page=
-s,
-> so an mlocked KVM vCPU mapping, for example, still counts in VmLck but =
-no
-> longer in Mlocked.
->
+Problem is, it has "reduce oom-killings", not "fix".
 
-Yes. Will add the text below:
+There are two interacting problems:
 
-    Mlocked
-                  Memory locked with mlock(). Pages that are not tracked =
-by
-                  reverse mapping (e.g., certain driver-allocated pages m=
-apped
-                  into userspace) are not included.
+1. Excessive charge caching.  Unused per-CPU charges consume too much
+   of the memcg's memory allowance.  The below patch reduces the
+   maximum cached charge sixteenfold on 64K-page kernels.
 
-Thank you for the review.
+2. Asynchronous stock draining.  The charging task can exhaust its
+   reclaim retries and invoke the OOM killer before the remote CPUs
+   return their unused charges.  Your patch seeks to address this.
 
-Best Regards,
-Yan, Zi
+
+And that's as far as I've got.  I'll have a poke at 2: today.
+
+
+There's also this:
+
+: Potential performance degradation on large machines.
+: 
+: On 64K-page kernels, the frequency of page counter updates during
+: sustained charging could increase sixteenfold.
+: 
+: The concern is cacheline contention on the shared page counters,
+: particularly with many CPUs charging into the same memcg or its
+: descendants.  Emulated guest testing cannot adequately establish the
+: magnitude of this cost.
+
+Which I've yet to get my head around.
+
+
+
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: mm/memcontrol: reduce premature OOM kills on 64K-page kernels with many CPUs
+Date: Mon, 28 Dec 2026 13:25:00 -0800
+
+Small containers on 64K-page machines with many CPUs are OOM-killed while
+using little more than half of their memory.max.  Robert Kolchmeyer
+reports that after moving 72 to 352 CPU arm64 nodes from 6.12 to 6.18, a
+container with memory.max=50M was killed on 96% of the nodes within 24
+hours while using about 29MB.  memory.current averaged 282MB where 6.12
+showed 78MB, with memory.stat unchanged.  Anton Kuchin reports the same
+for small Kubernetes containers [1].
+
+try_charge_memcg() charges MEMCG_CHARGE_BATCH (64) pages and
+refill_stock() leaves the unused ones in that CPU's struct
+memcg_stock_pcp.  They are counted in memory.current but nothing uses
+them.  With 64K pages that is up to 4MB per CPU for one memcg, or 288MB
+on 72 CPUs.  Before f735eebe55f8 a CPU cached charge for one memcg, and
+the next memcg to charge on that CPU took it over.  Now each CPU has seven
+slots, so the charge left behind by a task which moved to another CPU
+stays much longer.
+
+Size a slot in bytes.  MEMCG_STOCK_HIGH becomes 256KB, which is what
+4K-page kernels have always had: 16 pages with 16K pages, 4 pages with 64K
+pages.  try_charge_memcg() charges that many pages and refill_stock()
+caches no more than that.  72 CPUs can then hold 18MB for one memcg.
+Nothing changes with 4K pages.
+
+A 64K-page kernel now updates the page counters once for each 256KB
+charged instead of once for each 4MB, the same as a 4K-page kernel.  Page
+fault, file and TCP tests showed no measurable slowdown, but they ran in an
+emulated guest, which would only show a large one.
+
+In a 32-CPU powerpc64 guest with 64K pages, the unused charge for one memcg
+dropped from 126MB to 6MB.
+
+The test also hit a different problem, with and without this patch: since
+1aa43598c03b ("mm: remove unnecessary calls to lru_add_drain"), pages freed
+by MADV_DONTNEED can stay charged in the per-CPU lru_add batches, which led
+to OOM kills.  With MADV_COLD added to drain those, OOM kills only
+reproduced when the drain_all_stock() work was delayed.  This is the number
+of runs with an OOM kill, out of six, with memory.max=50M, 40MB in use and
+32 threads faulting in and freeing one page each:
+
+	delay		before	after
+	none		0	0
+	1ms		1	0
+	10ms		4	1
+	30ms		6	3
+	100ms		6	3
+
+MEMCG_CHARGE_BATCH is left alone, unlike in Waiman Long's patch [2].  It
+also sets how often memcg_rstat_updated() and memcg_vmstats_needs_flush()
+flush the stats and how calculate_high_delay() scales the memory.high
+penalty, and those should not change here.
+
+Not fixed: try_charge_memcg() calls drain_all_stock() once, which only
+queues work on the other CPUs, and it can reach mem_cgroup_oom() before
+that work has run.  The kills in the "after" column are from this.  352
+CPUs can still hold 88MB for one memcg.
+
+Link: https://lore.kernel.org/427fc2b7-34d0-487e-b72c-d5182c6ac6c8@nebius.com [1]
+Link: https://lore.kernel.org/20260320204241.1613861-3-longman@redhat.com [2]
+Fixes: f735eebe55f8 ("memcg: multi-memcg percpu charge cache")
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Robert Kolchmeyer <rkolchmeyer@google.com>
+Closes: https://lore.kernel.org/20261228175443.1531068-1-rkolchmeyer@google.com
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Harry Yoo <harry@kernel.org>
+Cc: Waiman Long <longman@redhat.com>
+Cc: Anton Kuchin <antonkuchin@nebius.com>
+Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
+---
+Testing details
+The tests used an emulated 32-CPU powerpc64 guest with 64KB base pages.
+The unused charge for one memcg was 126MB before the patch and 6MB
+afterwards (a reduction of about 95%).  The theoretical per-memcg
+maximum on this guest is 128MB before and 8MB after.
+The OOM test used memory.max=50M, with 40MB in use and 32 threads
+repeatedly faulting in and freeing one page each.  MADV_COLD was added
+to drain the LRU addition batches, to separate the charge stock problem
+from the delayed freeing of pages after MADV_DONTNEED.
+Six runs were made for each drain delay on each kernel.  The number
+of runs with at least one OOM kill was:
+        Drain delay     Unpatched       Patched
+        none            0/6             0/6
+        1ms             1/6             0/6
+        10ms            4/6             1/6
+        30ms            6/6             3/6
+        100ms           6/6             3/6
+Page fault, file and TCP performance tests showed no measurable
+slowdown in the emulated guest.  These results do not establish the
+cost of increased page counter updates on large physical machines.
+
+ mm/memcontrol.c |   13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+--- a/mm/memcontrol.c~mm-memcontrol-reduce-premature-oom-kills-on-64k-page-kernels-with-many-cpus
++++ a/mm/memcontrol.c
+@@ -2104,9 +2104,14 @@ void mem_cgroup_print_oom_group(struct m
+  * Watermarks for a charge stock slot, in the spirit of pcp->high and
+  * pcp->batch: MEMCG_STOCK_HIGH is the high watermark at which a slot is
+  * trimmed, and it is trimmed down to MEMCG_STOCK_LOW rather than emptied.
++ *
++ * A slot's charge is in memory.current but is not in use, and every CPU can
++ * hold one for the same memcg. So size the slot in bytes: 256KB, which is
++ * MEMCG_CHARGE_BATCH pages when pages are 4K. MEMCG_STOCK_LOW must not be
++ * zero.
+  */
+-#define MEMCG_STOCK_LOW		(MEMCG_CHARGE_BATCH / 2)
+-#define MEMCG_STOCK_HIGH	(MEMCG_CHARGE_BATCH)
++#define MEMCG_STOCK_HIGH	MAX(SZ_256K >> PAGE_SHIFT, 2U)
++#define MEMCG_STOCK_LOW		(MEMCG_STOCK_HIGH / 2)
+ 
+ #define FLUSHING_CACHED_CHARGE	0
+ struct memcg_stock_pcp {
+@@ -2304,7 +2309,7 @@ static void refill_stock(struct mem_cgro
+ 
+ 	VM_WARN_ON_ONCE(mem_cgroup_is_root(memcg));
+ 
+-	if (unlikely(nr_pages > MEMCG_CHARGE_BATCH ||
++	if (unlikely(nr_pages > MEMCG_STOCK_HIGH ||
+ 		     !local_trylock(&memcg_stock.lock))) {
+ 		/*
+ 		 * In case of larger than batch refill or unlikely failure to
+@@ -2822,7 +2827,7 @@ static void memcg_enforce_high(struct me
+ static int try_charge_memcg(struct mem_cgroup *memcg, gfp_t gfp_mask,
+ 			    unsigned int nr_pages)
+ {
+-	unsigned int batch = max(MEMCG_CHARGE_BATCH, nr_pages);
++	unsigned int batch = max(MEMCG_STOCK_HIGH, nr_pages);
+ 	int nr_retries = MAX_RECLAIM_RETRIES;
+ 	struct mem_cgroup *mem_over_limit;
+ 	struct page_counter *counter;
+_
+
 
