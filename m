@@ -1,97 +1,144 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 57C3E606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 16:03:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3F043606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 16:15:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWm2qNZs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J/OPbVOl
 Received: by kanga.kvack.org (Postfix)
-	id AC6006B05B7; Tue, 29 Dec 2026 11:03:53 -0500 (EST)
+	id A1D7B6B05B0; Tue, 29 Dec 2026 11:15:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A9E0C6B05B8; Tue, 29 Dec 2026 11:03:53 -0500 (EST)
+	id 9CE0E6B05B2; Tue, 29 Dec 2026 11:15:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9B3BA6B05B9; Tue, 29 Dec 2026 11:03:53 -0500 (EST)
+	id 8964F6B05B3; Tue, 29 Dec 2026 11:15:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 4548E6B05B7
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 11:03:53 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 56CB816095A
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 16:03:52 +0000 (UTC)
-X-FDA: 85597491504.16.DCA20AA
+	by kanga.kvack.org (Postfix) with ESMTP id 659B76B05B0
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 11:15:55 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id E587D1C4104
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 16:15:53 +0000 (UTC)
+X-FDA: 85597521786.01.FDE0A16
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 92026C000F
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 16:03:50 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WWm2qNZs;
-	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by imf19.hostedemail.com (Postfix) with ESMTP id 138301A0016
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 16:15:51 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="J/OPbVOl";
+	spf=pass (imf19.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798560230;
-	b=utzxW9QO8MIVoDv6VODDRDoz4HKiUTzl0k/zHn0J/HTtELAxkG5aqeSFBSxl6HbNstlt21
-	Rzrkj5c6l2w8LgBHyz75K8jexLlMbNmJrwhADS7dKJCNc5sAzVZ/PCUWOIyMZu27ip1Ckt
-	QkiPO5qlhNfW7jvBA66LglTrvLneGDI=
+	t=1798560952;
+	b=8ZyK3E1P8TbOjEu94Pi/aAk91I2IuKXHMYPLRLp1pLVA+wE1X21ueAvJ03b7coVexzvFgv
+	LUfhhGtAq0eCFT7O9zAsqeraBlM6PKXk3vyqyXGaeAg3ppnYkh2OV8YbAfY8xax1Lnevh6
+	cBjv54r4HiEdjrNLM5SzbT4YBYnisBg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798560230;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798560952;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=VSE6c8/3WWBkCJQdl9MR5uZsqWyYO0B2xTE95K0GS1s=;
-	b=rrIBo2Q8+bFDTpp+R6v7/CH9VbK0hzSarN27biAevuHSq3/Uw92+F/1bsBGhwqQd5kkTgW
-	4oIqHKzyWKh2zQUwH44EC9YO4/ZiJslw+Ulm1J3U27shQDsx4iYz33uEwBYAp82pU5JZEP
-	TRrZvYUYv5hVMLnMaAHL95po1Pxe+Co=
+	bh=8NL+ZcWqWuSS8kUaVhCJDXEGW8IF4VA9lqdQ99iHy8Q=;
+	b=DjwmRWFqzhOWkLVq4v8xTK55X8PNA5uy8Ldm7sONwv3o4+BQh/hdu55X0wqtT4yizJBQXY
+	5dg0hxtxmani/4lLlXAfW0PeFwluqo6rLSQlRBHDJ9WQJ4wq0APsgdJ27OWEvh0KDOU6XG
+	1m82IQHO8Xu/HlpPxaDmpPcvsm2IepI=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WWm2qNZs;
-	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="J/OPbVOl";
+	spf=pass (imf19.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BA340416D0;
-	Tue, 29 Dec 2026 16:03:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E73E21F000DA;
-	Tue, 29 Dec 2026 16:03:48 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id F32A9418C6;
+	Tue, 29 Dec 2026 16:15:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58E0A1F000D9;
+	Tue, 29 Dec 2026 16:15:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798560229;
-	bh=VSE6c8/3WWBkCJQdl9MR5uZsqWyYO0B2xTE95K0GS1s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WWm2qNZsvqlkHEZeIDbNai32RG082ejPd5YtfJX04TT4nmndHIMZV87O2sicVTV8i
-	 GlKCflytkhgBgcNaH7nhm4S6gQDBain4ixbuLKxZ3+xnn2QyMK8z7Iq310rTazzsqR
-	 2PAShCRNLI2myCcIXALo7ZI4S+6g8UPuGsNT4YRfUH704udAOKQFzh1k7mypM9Hq/J
-	 78igpNchuLoZ+1uDQDkawPP+XScjAEamndKTk2NOVqQuufUew5M+tr3hnmIfp4vh16
-	 IQoobAyX5/XRy2IHFSu/2cknALFY7KTivtWmIg3Pk7OR+lyMqGxANdLEtJB0gh3W3H
-	 ZI1ahxA65nsqw==
-Message-ID: <sashiko-outbox-291756@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/1] mm: memcg: do not drop stock references from
- kmalloc_nolock()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mohamed Bekheira" <moha.bekh.pro@gmail.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
- Hocko" <mhocko@kernel.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: "Muchun Song" <muchun.song@linux.dev>, "Vlastimil Babka" <vbabka@kernel.org>, "Harry
- Yoo" <harry@kernel.org>, "Hao Li" <hao.li@linux.dev>, "Alexei Starovoitov" <ast@kernel.org>, "Tejun
- Heo" <tj@kernel.org>, linux-mm@kvack.org, bpf@vger.kernel.org, sched-ext@lists.linux.dev, mkoutny@suse.com
-In-Reply-To: <20261229154955.141199-2-moha.bekh.pro@gmail.com>
-References: <20261229154955.141199-1-moha.bekh.pro@gmail.com>
- <20261229154955.141199-2-moha.bekh.pro@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798560950;
+	bh=8NL+ZcWqWuSS8kUaVhCJDXEGW8IF4VA9lqdQ99iHy8Q=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=J/OPbVOlmY0Rohlq6y42KsvcYjYffiDYV0ItyBLvFtF5xzYttTSm4kfSd/WiHJ7nR
+	 No9jju7EUPyZouhGPsw4ppG8nfcZnFsW4NJFXQSLo2Cawkm61LvAvccZnHP3d4kyyz
+	 kIUkPwf0SlyE/K4kZHJ9PCF4La0srvjgU/V4Hi+NIUnNXy64hifClEOe8CHPQWPD18
+	 jLsSp1KxvUZjQqR6qLn/76cxR0Bd/96ExzMCQp3934sb0KTBuX+/4/7qmep/THtimE
+	 Cr0tV/WrE9DbuDc9q0t2UgN14YFy6MxLbmr7b4GrPIrlpqqxusT2g5XFwT5V1uv0WG
+	 TltTi3Q6eie4Q==
+Message-ID: <8efaa3e2-e73a-44a9-a27f-d08128aba088@kernel.org>
+Date: Tue, 29 Dec 2026 17:15:43 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 16:03:48 +0000
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 92026C000F
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/4] ACPI: prevent memory onlining during dock undock
+To: Partha Satapathy <partha.satapathy@oracle.com>,
+ "Rafael J . Wysocki" <rafael@kernel.org>, Shuah Khan <shuah@kernel.org>
+Cc: Len Brown <lenb@kernel.org>, Oscar Salvador <osalvador@suse.de>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@suse.cz>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, linux-acpi@vger.kernel.org,
+ linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261229063605.3697802-1-partha.satapathy@oracle.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261229063605.3697802-1-partha.satapathy@oracle.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Stat-Signature: 9y38jonzm7hhj8ztqabc6cpk4atb1f8b
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 138301A0016
+X-Stat-Signature: ij6wxscpes9ohb6q5u8uxto64bh7gkjt
+X-Spam-Status: No, score=-8.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798560230-976762
-X-HE-Meta: U2FsdGVkX191uVEJB1zZOup2NUpW3s4lvgAVoqBAXBqHjgECHxxNBx9b30mldVNj2tIJiiy2yDkPktuvPhCint4j0Zziu7UqPlNV3E6hran2zj9yESvH6/q3iyKBrEJUGW4GlN+H30/XYcSLVCeNR3tgV7mB0JtvJFJJpBMVHPnZkEOG6uSwS4OJJSWwQik4RA9bjspIVt95mRESLPVTrrC01UoEF4szDYien6JJcrjufv1mZqPxXeEtiRr5Xm5yY9VW1ThwFMlE51lYopMzMaO7prXQC+ld9fvjjegpliN/p6Ov797DpnF4lXK4OwAn+pWyGAsy6mqjOsV/qRX0FElFmu3BQ14/4cqMGO2HW9cAeTvInsv7/fz+2qaj7cODdb1x9vDUfmR8sLDkoPeAseVPM51OCaQTtqrk9Pp5MxWA1pvogJ1XN02Q5w+x66nibZdXER9PePL0d4TWq+JT1LVLhDOcfKDD93e1QrLt7jW0MWkcEEpT1KoDEANmZsduHqOKBzseZ1VPvd7oB07mt3OQ+9pt6B016MWgnJJsS831Gwyzm+qpzVVTojyllPLaUa3SsOyscu+1mbOOCp+hBeuoIxMt4RIhWW08jylS5XgcTPOt5XLjxiFkrQX/10qjlpKOiTuVHGeQkxWUE6widLQ4i0YbAbcyUvzv8Dkidpi9F2+2nZodJZEkAF+gsa9N9Hwnrrzy0WU4sJLcpldaE6FwSjqTH33vpGbzmOtxsWvxhD12ggbZsqunYXGTAR4a6NpoBW/Mojp6QOYJCjhokBQVki42blQZo5zX3DGv/Mv/lhO7uR4qFj63pyLI3OQXoDuRDdSdHoe0ZTJ8x12UWMd8dPJINQ9m1gk6Pg1a57uZO0BzaPBg1HpEPYMkByjZ2t5KhnHja9zGaSMRMGgKbR6Zz4ol1xbyYKTYE5v2FfRtwtPvuoC0h6iuEDiCJ+wklaKii/S/q9wa/CJtkKo
- CU4WUy3X
- jBH9+IKuaOQ1OenStxwhFHiE5G0JaZx60/2wekWbnLuTXwFmizyvIjilyTuqU68dD0KA1CccVcjsigensqlAHNnxbVubwb9SbX31rYc1h4Hz0xlYYMwgR1Qk0575mxsUwQYkOkZgxsp4eyHbtrbiCh+Byg1aLd1IBeM6VLfOvYob+nwJaVD/6VEP3ylm+Zr6xTG3NrPdHi6YqoUkLyo90mJIJ3GDTqgSSRPK6UQmiNOt0dbH6PuUid+2D8T5VFMNB9fBGoVXcAz6t91OFXKAlCQamaUV0f10MbpFDwM4WcKhD5F/TcIhoMNG7DJt+IzL4iQTX1zvD9OzcpB9Qg2I1ln03CRVqjp+G16NvYVG6I1RpWm+99D/ekhfh2DPdrDon5hUaPBDNxlGMtSfdWmo6BlNooxZ8ddx5vzcucHCOXGd+Zv1juaK+L1dECNZ2BNoijDLcaITFeHSGU6gX6cUOgQfy68aezucZ5380t+OlOGuCJsoA0axJGhRbMY0a3FAjVpP8nHZOoKg/mBxDzudiLuMrt5UzdI0XZ51BS3FMLDmbz8wlOhXq4n/Cmzb30JmHN2ytb0ZLV+Hq3XIKBe2ctxkc9i8wK5UXFZjX1/Mkv7VMjsVeONZX6SKKVo1zpIvJCICRRrxAljOA9RVRijbJf98ClKbzuymgTAb2wWDN7Oll1zSD5LVxHUbButuqpUfJ3kSfcGHIUZohiWxt6zU+rTCx4DMyfzEqt72USa6t6Gn+bqx1beY1NNjRl17wmYEHW3BNMqvjPkd3sjY9ubFixfP5W1GTqVsIBJj2psE+OWEIZ45EMzVbIOE8B1KUUkWXNvJ2Nj4reqUTUWEyBw2Bra5IIfDtSr4edYbMinnQ+JqP1uu2Ay095Th019t/s3pSsB8E9miKEcVHgMM=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798560951-60595
+X-HE-Meta: U2FsdGVkX1+gfonYAPbs/kDz+YCVar9+hft82hjd/Tbkz/qkqjBXGNPMQscbbav8V+3iu8IGV6XvSLa8sk7TY6j95K4a1hihZf1pw5ClD9uNIFt1tflZ5/sQzw6TIAoQgLh0kgXSGbT+ivgc1+24HHdF+TvgI9EXlJZIdFF68MdJ8SQPhKCe8xYK1GsfEW77baY3d20yNRu4bAW7IPPK1a5sZPXVNlWBWJ48wYB8SSOyeplOrImKtkw+gVY5NicYp0ruN4ooGDAD9Cva1h1ywbWDa6bZwnlFd27NbMgDoCUjxpwrLzcchD8TqmHaIT1gi0Y5KyKdo9PKcpd61Mk30pr+3ws2bxXZRngS6iYjOm3rWW0Ppbvesb4aMI0MkAKVFpm0MNz6gp05FlaSLYzjOFYZmYn035oTqMFMv6hLTdd4jesTteZQyRlvHbWH4oxmjcZa9Vh4S+4SkkjQSPj+VN2AQG7riAmmaVQZvZYych+vdyt06exhnbhKd9pvIaJBdCrImS2sXiz6RTWkgk0wDfqj96L5TuuL8sAo3/AAxX6g5jXEta6JJuGl7alUILrpFZWlnxaHOGsTT7Y0kB+2UQ6Vdwqb+gLBC65C4oshZQjPjv8fynJWNn5IndBIgeVWLxWpYd3zgZoOOs+yIf9uvDLo7OByIBSxvF3IJN3YkwCTlzri8iQw7OUrB58OjtipyOwBOwWGg+CkRM6pmswutQ+X4E+7XYFMyebYMEHhfh3+z6x2DxBTfCHQpyp18sSwoEZq2ju/cSOOubv6C0sc0XbBEO5buY+C0nX6OqYDpMr15R22HPpcLj6bmmO7Y6C+xGB0f5u9ZkzquJzYAtBOI/tWPRCTdfueewxGmIlwR83iB1hAD4NNXHsOMjdO0ONVq+p7Br6mr+Yj0TvmqG9C4Y/vNGqKuvDScQEngtdjhpnIFOSjab7/fJNS776Xgx0LG9Dw6UuvKAPr26tMmlY
+ vF2UfBm2
+ k62EnqJfdtE+/j7snap/htJQwSd63I8MuXIsvSeasidjv8nJwuTkR0Wzol7ZiqGnMfi7caORx0qHOLBqcVac+j1jKeDNw7Yro6nkXBjYQdI++eXl80dwZU2Ug3M0Rd3GWJImGiJvi/Boizq6piLQC+nXIYnSD6y28/m1pd6w2Dxi5Jk28qZoF44ehFKhX5ue8L5noNNw+LrItWjWV2biDmkJGgGafe8DOENCqlwiRyRwh30xemK2M8sXHLlgP3hFI3CrKv3XDqAxN37slzXAI1oITdLohxuXE95gnVgjiXO2+Qmv/wBbsURTpXa1xhwErqy0Sf8nvuEEQXGKw8JR8sCuHnSiFwjIajfG9lLSn/m7ut/Nvzz9r8RizLkhy85BnY8bw0qp0D1/1DAVHFdusShptfp9njdsyuMBA5HB34RMWXnS9plVxgT9nransJRaVtjYri01aTj6F2rfgcjogL7T+BNzcRPcXzfMcghVrL47ABFxlXXS76JBbCPIDdms6fxQu
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,147 +147,22 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] mm: memcg: skipping obj_stock eviction demotes kmalloc_nolock()
-  to slow path
-- [Medium] mm: memcg: obj_cgroup_uncharge_pages() bypasses memcg_stock
-  unconditionally
-- [Low] mm: memcg: obj_cgroup_uncharge_pages() duplicates
-  memcg_uncharge_kmem()
---
+On 12/29/26 07:36, Partha Satapathy wrote:
+> From: Partha Sarathi Satapathy <partha.satapathy@oracle.com>
+> 
+> Hi,
+> 
+> This series fixes an ACPI dock-eject versus memory-onlining race.  A dock
+> may have an ACPI memory device as a dependent device through _EJD. 
 
-commit c1e9b140bf6bd5b96bc93328d861eb1d7c3e5b54
-Author: Mohamed Bekheira <moha.bekh.pro@gmail.com>
+What kind of hardware are we talking about? What kind of dock are we talking
+about? A notebook like dock with a DIMM in it?
 
-mm: memcg: do not drop stock references from kmalloc_nolock()
+Please provide more details, so I know whether that is real or even something we
+care about.
 
-This commit adds an allow_spinning parameter to obj_cgroup_uncharge_pages(),
-__refill_obj_stock(), and the slab free hooks so kmalloc_nolock() and
-kfree_nolock() avoid dropping stock css references from contexts holding raw
-spinlocks.
+-- 
+Cheers,
 
-> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> index d2f747b0c5614..8497675b9f02c 100644
-> --- a/mm/memcontrol.c
-> +++ b/mm/memcontrol.c
-> @@ -3267,12 +3267,34 @@ static inline void account_kmem_nmi_safe(struct m=
-em_cgroup *memcg, int val)
->   * obj_cgroup_uncharge_pages: uncharge a number of kernel pages from a o=
-bjcg
->   * @objcg: object cgroup to uncharge
->   * @nr_pages: number of pages to uncharge
-> + * @allow_spinning: false when called from kmalloc_nolock() or kfree_nol=
-ock()
->   */
->  static void obj_cgroup_uncharge_pages(struct obj_cgroup *objcg,
-> -				      unsigned int nr_pages)
-> +				      unsigned int nr_pages,
-> +				      bool allow_spinning)
->  {
->  	struct mem_cgroup *memcg;
-> =20
-> +	if (!allow_spinning) {
-> +		/*
-> +		 * The caller may hold a raw spinlock such as a runqueue lock
-> +		 * (e.g. a BPF program in a scheduler callback). Refilling the
-> +		 * memcg stock can evict another cached memcg and drop what may
-> +		 * be the last reference of an offline memcg, and css_release()
-> +		 * then queues a work item, which may wake up a worker. Neither
-> +		 * the css reference nor the stock are needed here: uncharge the
-> +		 * page counters directly, under RCU.
-> +		 */
-> +		rcu_read_lock();
-> +		memcg =3D obj_cgroup_memcg(objcg);
-> +		account_kmem_nmi_safe(memcg, -nr_pages);
-> +		memcg1_account_kmem(memcg, -nr_pages);
-> +		if (!mem_cgroup_is_root(memcg))
-> +			memcg_uncharge(memcg, nr_pages);
-> +		rcu_read_unlock();
-> +		return;
-> +	}
-> +
->  	memcg =3D get_mem_cgroup_from_objcg(objcg);
-
-[Severity: Medium]
-Does bypassing refill_stock() unconditionally here give up per-CPU
-memcg_stock batching even when memcg is already cached?
-
-On high-rate kmalloc_nolock() or kfree_nolock() workloads across nested
-cgroups, every uncharged page will walk the hierarchy with
-page_counter_uncharge() instead of buffering up to MEMCG_STOCK_HIGH
-pages for local reuse.
-
-In refill_stock(), the hit path only takes local_trylock() and updates
-stock->nr_pages[i] without calling css_put() or evicting a slot.
-Passing allow_spinning into refill_stock() and falling back to direct
-memcg_uncharge() only when eviction would be needed avoids the deadlock
-while keeping batching on hits.
-
-[Severity: Low]
-Can the four lines under rcu_read_lock() reuse memcg_uncharge_kmem()?
-That helper already exists in mm/memcontrol.c with the exact same body.
-
-[ ... ]
-
-> @@ -3628,6 +3645,13 @@ static void __refill_obj_stock(struct obj_cgroup *=
-objcg,
->  	if (slot =3D=3D -1) {
->  		slot =3D empty_slot;
->  		if (slot =3D=3D -1) {
-> +			/*
-> +			 * Draining a slot may drop the last reference of the
-> +			 * cached objcg or memcg, which cannot be done from a
-> +			 * context that cannot spin.
-> +			 */
-> +			if (!allow_spinning)
-> +				goto direct;
->  			slot =3D stock->drain_idx++;
->  			if (stock->drain_idx =3D=3D NR_OBJ_STOCK)
->  				stock->drain_idx =3D 0;
-
-[ ... ]
-
-> @@ -3657,10 +3681,17 @@ static void __refill_obj_stock(struct obj_cgroup =
-*objcg,
->  		stock_nr_bytes &=3D (PAGE_SIZE - 1);
->  	}
->  	stock->nr_bytes[slot] =3D stock_nr_bytes;
-> +	goto out;
-> =20
-> +direct:
-> +	nr_bytes +=3D atomic_read(&objcg->nr_charged_bytes)
-> +		? atomic_xchg(&objcg->nr_charged_bytes, 0) : 0;
-> +	nr_pages =3D nr_bytes >> PAGE_SHIFT;
-> +	nr_bytes =3D nr_bytes & (PAGE_SIZE - 1);
-> +	atomic_add(nr_bytes, &objcg->nr_charged_bytes);
->  out:
->  	if (nr_pages)
-> -		obj_cgroup_uncharge_pages(objcg, nr_pages);
-> +		obj_cgroup_uncharge_pages(objcg, nr_pages, allow_spinning);
->  }
-
-[Severity: High]
-Will skipping obj_stock eviction when !allow_spinning permanently demote
-kmalloc_nolock() and kfree_nolock() to the slow path once all
-NR_OBJ_STOCK slots on a CPU are full?
-
-When normal allocations occupy all five slots, a BPF map's objcg can
-never be installed into stock->cached[].  Every sub-page
-kmalloc_nolock() then misses __consume_obj_stock(), charges a single
-page via try_charge_memcg(), and misses __account_obj_stock() batching.
-
-The direct: path also contends on shared objcg->nr_charged_bytes (in the
-same cacheline as refcnt and memcg) and ignores allow_uncharge =3D false.
-Small allocations with a near-PAGE_SIZE remainder then trigger a second
-hierarchical page_counter_uncharge() walk on almost every call.
-
-The comment assumes draining a slot cannot drop the last objcg reference
-without spinning, but obj_cgroup_put() already defers release locklessly
-via irq_work in obj_cgroup_release().  Using an RCU obj_cgroup_memcg()
-lookup in drain_obj_stock_slot() would make slot eviction safe here.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229154955.1411=
-99-1-moha.bekh.pro@gmail.com?part=3D1
+David
 
