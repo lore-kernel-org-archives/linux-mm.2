@@ -1,150 +1,143 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 593F8606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 19:25:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EF498606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 29 Dec 2026 20:11:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=vGFdMIRP
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CvZlc4j/
 Received: by kanga.kvack.org (Postfix)
-	id 4309E6B00EF; Tue, 29 Dec 2026 14:25:52 -0500 (EST)
+	id BB8AA6B00EF; Tue, 29 Dec 2026 15:11:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 38AC46B05B0; Tue, 29 Dec 2026 14:25:52 -0500 (EST)
+	id B69956B05B0; Tue, 29 Dec 2026 15:11:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2053E6B05B1; Tue, 29 Dec 2026 14:25:52 -0500 (EST)
+	id A58F06B05B1; Tue, 29 Dec 2026 15:11:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 9ED066B00EF
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 14:25:51 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id F1E6FC0A7B
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 19:25:50 +0000 (UTC)
-X-FDA: 85598000460.06.CF093B7
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 0798640002
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 19:25:48 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=vGFdMIRP;
-	spf=pass (imf01.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.170 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798572349;
-	b=0sFClS1X1DsDrdHVjUmy5SDwdLC06VCj8iDpvTH67XtugjyLZPZsVNvYghcCFW1XM9C7Qo
-	XqsW5diAgrvNVuk/J7LRryozTd/L7hDCazji4lF8KlC+KfLVJGJAnAmD+ReKwW7y5YGng+
-	zneuMrJ3n/RdIw5AAH99HqtYQBCp3KI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798572349;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 663A76B00EF
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 15:11:00 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id B9A21140A1C
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 20:10:59 +0000 (UTC)
+X-FDA: 85598114238.04.7AC2644
+Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
+	by imf28.hostedemail.com (Postfix) with ESMTP id C833CC0004
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 20:10:57 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b="CvZlc4j/";
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf28.hostedemail.com: domain of rkolchmeyer@google.com designates 209.85.208.180 as permitted sender) smtp.mailfrom=rkolchmeyer@google.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1798575057;
+	b=kVD8e3lUv0CV1+HntBIFK8NF8utw7bkBebeYqQ2AfvAtl1/sk8gkcYejO7+9Xjq9lwacp/
+	Z7l6ZuSItqSGP9kjGJdJKQYJBwv1jLxO9U4f59pL6VjNiDoNODwgu2JQJrZ7RfODEUoKm2
+	BBoCzDlGu0+8biRFiHCon/VO7G29fsM=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1798575057;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=375Oe6zl+u9U3F01ufngmteR8Ledpg3qEtY2RX1nfT0=;
-	b=pSvDkzd71DQFAslVp2oYvMxYoXeZuFvg64FUfzwzcrCJ8kct1Hd4fRAJFyhPaFA6rE70a6
-	426A3+l3SStmPWozB+5S/VRP8I2ni7B1kzpj9oECqAo/AzfVKeJFwS1WT5zrMoDsPx7+YE
-	2cnA+waoNd2skQFxlwmvG0Ng/GftmMQ=
-ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=vGFdMIRP;
-	spf=pass (imf01.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.170 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-56070770cafso51832041cf.2
-        for <linux-mm@kvack.org>; Tue, 29 Dec 2026 11:25:48 -0800 (PST)
+	bh=AiCB3YssiPKGBPVJWhrTUze/FTQqW/OjyUrutynD3Pc=;
+	b=TgD+rf6rQIkNVgqmKkjTcfDqE01c9HcK3WTwZzHLybw3K3C4e5LoGeuUk7Mk+/kbc6GCpv
+	6XN+ckSM9iGaqshxONwJZS9fOUdGpchIKL2vUPmMkLe6rEtB4MgluWrqF4A/o2eLLIVVte
+	+lWagVwBb18htzdvXef9UbvdCnaia+E=
+ARC-Authentication-Results: i=2;
+	imf28.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b="CvZlc4j/";
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf28.hostedemail.com: domain of rkolchmeyer@google.com designates 209.85.208.180 as permitted sender) smtp.mailfrom=rkolchmeyer@google.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3c3a4fd24eeso46150951fa.0
+        for <linux-mm@kvack.org>; Tue, 29 Dec 2026 12:10:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798575055; cv=none;
+        d=google.com; s=arc-20260327;
+        b=IN6K0EAIsDgmEC72BLrke5tAXxbRZ4QbpAvSe0k5cGA9jkRWzbr/DSAqmKSrXpRF/D
+         umcbD9ppt1yEyKpFUy1kHFw4jt7txIaVaU7YMhBSqUvCW6uS3ZcX/C6ETnRNlgDiB628
+         1AKlEfHDapLBB6FOl9ZjfBSpsBofyY5L7RoBiG62to1EZggDEXd8siGtlhbvy4ZiiDS0
+         napbDTHErj22cQg9bXq1aeKHPXS312QTl9Bk5Oj/nPgU+pqCkFP/bHmGfWtyaedoS3Gr
+         R4R14QGIJx1Ywdvy0I5P0TeIwDK9iJMp6PJuLu0w4JmKGsoUQgXbGVZm6Lwt8HKcnLjN
+         6AhQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=AiCB3YssiPKGBPVJWhrTUze/FTQqW/OjyUrutynD3Pc=;
+        fh=1mnNY3ZpKHMMIgr3orwuYKMUg9gpkix6CRLCV2Yk/i4=;
+        b=qZT1DOEEA9xtNB0hSA8Kh3F78mHEmyYNKBd0dc34H/vvse5MSqvoKLmrgm13yttKnb
+         1+WQRwO3QRWaBP0esISTRUPehoScEpMJDgToRjVuLkAebxe36kfoHNGbBvnKE5kmkDri
+         QcgP3sNf8JigtBgRAoDMHnwrblr/o7Fta6850ren/fsR7EjM8DmLo2jDOrdoPTuBL4MQ
+         18A1O5ZOx1sCvYSX5BqCQPH6yGJZGIOAazCUkijQvgHfzIxl6Gg3Twbx4uvGzYkdi8ZT
+         8fDT6zOqyZghsFnGhUTF/cK0dugjixiO/0pzDM/aG+XyAB3t6RkkzE62gWZ5gl7trYM3
+         PBXQ==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1798572348; x=1799177148; darn=kvack.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=375Oe6zl+u9U3F01ufngmteR8Ledpg3qEtY2RX1nfT0=;
-        b=vGFdMIRPM4NRtoxrMaTUr4IjPSxXGNqiEr/frLvycjP7jLSUglm2+rOVHTz30Ovu+W
-         zbVyCydpKEpagm6wSS8Jh6lEwzEUsgbrcdyu9D/87p6vGwtmr/ctwzLdNXE5ZKjmq0uU
-         OFIMqKPaovi0N2rPwKcwmdADZb3pZgWe0I07uyZsPDX/UxnNlUQ0serwzJDWH6nmnUdh
-         QCJaj1XbFsJtL9RgwheM/doqSjCNaTiCWJLCAB6v3aTlECulIQTN3GUcY3HUy+TUUeZE
-         GtlO6LiXKNRx6l1C9as+4nCtBYCERb6A7KnFCFmuy3WgOaY36DHZWgk9x4BzlBOYJwb/
-         Zjpw==
+        d=google.com; s=20260707; t=1798575055; x=1799179855; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=AiCB3YssiPKGBPVJWhrTUze/FTQqW/OjyUrutynD3Pc=;
+        b=CvZlc4j/spztBvM8yJ60mI+RCenOYzsOyixunu4njRn+5QIZmONi692tBu/Rql+odt
+         jEJj8mrIzBXdB6JsVPPht+hRHVTIjyg8cRoKDco/wxVKCBJ1zme16MH14eBkKzwAuYZ2
+         mFNh4qxog8caK9ipNaqkYFiKEjSlMgVvEcNNk/x+jdwVfgqqzshpLuxB2byH9k/XWtNz
+         f5lSZlxONOP+cBcygzoJp+HTVuapu5ylJd9fY5irIgBatNdQHKyswq4zNmBJHK9CYCsI
+         IfvJ8FQ0NYw5EcznBReejwwn3F9ZTF0YYBofM+2kOfDHtOfTbdMxtmLqmaveXWm1GuNu
+         uULA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798572348; x=1799177148;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1798575055; x=1799179855;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=375Oe6zl+u9U3F01ufngmteR8Ledpg3qEtY2RX1nfT0=;
-        b=fRS9QhBEY8WQCdS4XQRtj+ZxJGJcNn2F8rS1535slJuLruCFmeuaz45toH6b08At5+
-         jXo2KiOF45z1hU/rrO3ZJeLzpUdaoczdlqtdOtCPuFEJ010AstcHegosr5ujgojCsrQA
-         Upx5Nw/7Gi3S+vUZUiDglYBAQhFaLw+FXKfDtFi6GXGMOX1+SYAvC21soYI/ALMHFnXq
-         xmMmvpcqLzMwLpb/AdxViK6MmYP6Gnhm4v2sejTHHyGGKMZVN/Mnt95BbnQOIVW65jaH
-         4synYyFykwMlDTN3RVrOVi5JCbETt4idKU5Fu/7q5r5nQpAwHNEgxaL3Rk8o+Ok/WsAf
-         D1qg==
-X-Forwarded-Encrypted: i=1; AL+hErHrNCr0V8wrUjIprx6cA0pDsrNef5yTM/vr4RtTTc6XdNxbK7LVuItQRA0QnH4CV7bvaCJITBsuDw==@kvack.org
-X-Gm-Message-State: AB4q+uF4VvVtQnjiH71wrSk8qQaQ9m16wz0pun4ZmWR22rQqUfUok03f
-	WPRXbN//EngV2myK2GOjVf7sEjX0ToGoe3EZI0LHstD04BJFrEC5wnVjqZpEAvL4L3k=
-X-Gm-Gg: AZFdTZew3DGuGYiZoOKTqgViScUTNkw+PmhcQ4GKaQli7YCuSilGRbvKWULTPLckc7G
-	7/Sv597ZaKiUIY3Pw6WjqpnGbQW20BsTMS9iTqNMl1bpQmb6dHvJxak/WPAVSUQbT8RKr5JhbTr
-	9bYVwlz5wxqEioSkULk0YAYn3+yk1Szpm7NrfuwY30vsSX46VrEhq8CK6VebKiKFLzQ8zD3ShLf
-	tPxKJ+hZ3VCazpMHE4X5zb+qcHtHQYFylzdhCKHLEhfpJnMlVYElv+cSSNbhoqmJrr1J1nSJRCm
-	b5DDtt3itnd76Gm7kHRfaPz1UXbP0sByjhMzQTRyp3uI1gocldOPW4peltis7Kt48X7Hyl8W6+k
-	nXc2v8nqm+r0+Y86gej9sOjwTriEtWeZ8Z/z9s6608x9exqobbHtDcWdELwEeBuuyH4RI0WvM5+
-	1vfeB9SynpBd3FKAhztNg+dFQn7KPjH4GoZNFVW2wVW/9U/SZyrImdd1c+7Llc73N6NQpl+oNaR
-	t+hxMb98NMH+3QT3MjYF2GQMkulptmZmBt3vEFVZ+HFi7S4EXkd3BrehoPICbjXvU+ICyL2vrsU
-	AVgqNf7d2ICscs4xc2dVq545+Brz8igpJYfrBZ9RKDO8vkIzWaXfRhlD7gpRLi6iAaFa32r68AP
-	Zh0zWcUTK+j8jkPnASIQWZmFODAs=
-X-Received: by 2002:a05:622a:8d0e:b0:536:6383:577f with SMTP id d75a77b69052e-5608f4a0716mr318166381cf.64.1798572347995;
-        Tue, 29 Dec 2026 11:25:47 -0800 (PST)
-Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef2f49fsm264774526d6.25.2026.12.29.11.25.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 11:25:47 -0800 (PST)
+        bh=AiCB3YssiPKGBPVJWhrTUze/FTQqW/OjyUrutynD3Pc=;
+        b=X1SvLkms0EbK62Cp0zbxqt4zW1WGdZDyJ4NHuXb/3DZYKcEL7ix7VShgaLIbo4QGqN
+         IwCcFhD48FuN6Oabh6GHUBBjpFahShg5kHqNCnx3BUxjxkPevyczGha8aPiLjxYZ7YEv
+         G3Q+V4gLwKSwY9WsG34FN1iJnH0AtNZq5qGaROWttYp26UOxljRyqtVfnFdDRPB/4She
+         O33FhDXJlZ746sx3l1Bapobb4jsDzexYi5CO3STNa8DnvU0oWqpqKANcoJsLwAC9wN/v
+         pkMxQgbRAyuS1wkC8kJq0TIuMdGaDmYDuQPOW94smkqRb1RaowGe0Wc55pQqp+UNyVmb
+         YmWw==
+X-Gm-Message-State: AB4q+uF7WthsTbXRtPBpolCmP+LPSh2nBhmY7UwL6lsBO+YMc3spJvwO
+	9sVMX91bzDGTFlCkPb8L41UUy1uwK4YmyrHCH8MSkIyoV4tlGn95y3MGnf2LMTWtK4s5C5id0d3
+	Rrg2gm1KrVfApJxiaxt1jFmP0ciJl1ii5CLu5HpQ=
+X-Gm-Gg: AZFdTZdw2+3W1KT+c7lFN2QEAzgCFVUlM8p8j09LOtHk8QdR9eQpzNjAFpK1Woraf13
+	WBLo6Q5k7CITM2Wy5eL0i4Zv/VCYmdSsBqMygHIxByRCKe/eNUkT+RjRigoUuS2KxmwRds/z0/f
+	0ngUf8sqcCNWM9OSSX6yGeEoplCnVexu65m5VbMCf7HP1EqDoOZIOVfA1wWJ4GAiBgEb7d4SWKy
+	X0uyCTppf6nlS1KlZzVIKNuE0MaOath+K0z1ES9sxgiU02HHhQeTiXUxAt75DrT5W99dZlK11zt
+	2vDkdcvWMGTqn2SqaBwZNijilaCI6USeTVSYXfdfR7zktYtFTalrYn7QcZjdyW7ig1hNlQSoGcU
+	CGbHqaHqBs9PaDJBTV+Tu+VCTF6BOL/Qe8Ton5Im1+G45TupnU+E0pB+rWZBr3LjLJ3XmalwaiK
+	nu7/wD6SfCqfnG0T06gM8no8/a5N7J/Sc5cw==
+X-Received: by 2002:a05:651c:e101:10b0:3b6:491e:8b4b with SMTP id
+ 38308e7fff4ca-3c2550f35c8mr30777741fa.26.1798575054951; Tue, 29 Dec 2026
+ 12:10:54 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v7 3/9] sched/numa: scan read-only file mappings in
- tiering mode
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: sashiko-reviews@lists.linux.dev
-Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
- David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
- Juri Lelli <juri.lelli@redhat.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, 
- Dietmar Eggemann <dietmar.eggemann@arm.com>, 
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
- K Prateek Nayak <kprateek.nayak@amd.com>, Zi Yan <ziy@nvidia.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Kiryl Shutsemau <kas@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
- Ying Huang <ying.huang@linux.alibaba.com>, Lorenzo Stoakes <ljs@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Johannes Weiner <hannes@cmpxchg.org>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, Yujie Liu <yujie.liu@intel.com>, 
- Chen Yu <yu.c.chen@intel.com>, Raghavendra K T <raghavendra.kt@amd.com>, 
- Oscar Salvador <osalvador@suse.de>, linux-mm@kvack.org
-In-Reply-To: <sashiko-outbox-278735@kernel.org>
-References: <20261217-sched-numa-stop-vma-scan-filters-from-ga-v7-0-73f0f321026d@gourry.net>
- <20261217-sched-numa-stop-vma-scan-filters-from-ga-v7-3-73f0f321026d@gourry.net>
- <sashiko-outbox-278735@kernel.org>
-Date: Tue, 29 Dec 2026 14:25:46 -0500
-Message-Id: <179857234623.3888756.10749601936262708732.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+References: <20261228175443.1531068-1-rkolchmeyer@google.com> <azOARAprF9M7BUnp@tiehlicka>
+In-Reply-To: <azOARAprF9M7BUnp@tiehlicka>
+From: Robert Kolchmeyer <rkolchmeyer@google.com>
+Date: Tue, 29 Dec 2026 15:10:42 -0500
+X-Gm-Features: Aa3M54o0EWC-IWaXhho5LetYQYxeQALLVS6o1hGpi_tuKl5jvPjDokb8WEV0KGA
+Message-ID: <CAJc0_fxvOBRFtiLqKoe-+6-OVnE9_Fd6TuTaDSAfCFHjoF2pWQ@mail.gmail.com>
+Subject: Re: [REGRESSION] memcg: inflated memory.current and OOM kills on 64K
+ kernels after f735eebe55f8
+To: Michal Hocko <mhocko@suse.com>
+Cc: linux-mm@kvack.org, cgroups@vger.kernel.org, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, regressions@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: 0798640002
-X-Rspamd-Server: rspam03
-X-Stat-Signature: kdr1fknrafpb6o3yifzj5n9dh37yjiui
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798572348-903823
-X-HE-Meta: U2FsdGVkX1/5TtQYig84OSoBPUuMHc7src9v0RJEp5V10dKUsYbnuaXNNUgVrfWoLSOSHN3X23qL6fWhdz9CZ2Rt141WrkfXdudfXCMVAJ6xq3UA/bSLF2e1llZMUepGw/s88xBNWfGSoFqnu15svZsXkQlptLBF27KHAg5rNql1QWNPjwC79B1YADyEoXUE5PKfPpeQdUPQQYihcgDvMwRssNHxaGvZtef5NKtFtpWahsJJsJt1GYU5IABkIlGU9obwEaA3TVqttBEZ4ECMpplwm8lu6KQP8CyMlVTiNpE+0k4FwwESTg57Qfo0M5SNx2U1sLz4ARMLHPTXSsClU8yoKawXjqXomUaFavSxC7aq3twmT15Kn1kDGCMF6p4nXMgRx7ous1nMi8lZXQUATIY009lgD5HbW162q2GCer9GrUABapG1V1HV8q4crf99FuYF9J+xYNO1oO4LfbV1EwG1KxQDakIBeG0Kj3P4q70lQAcaFyOhrldjxVwWzHRlHkECQaRQc53NsH617+mz1GxrT5/d0DX+gAV/GP5i8F5ffcL1jjNYaJVnzmLQ6I5CRtW0PvdVIx0nOXacbPbBDndgq18toJ5Vz4eQa+63tArb9PG6717p9zdOdbe5dr8rcGY28mq9NASOD72vaHZ8RCyjvCeHLgDee8jZ0QqMUzCW205P76UovY1MgeQ5Gi/0EpReJDf6lIfocGf5jpFuVt+77MBLVU7VhMGVW9vj+ti2IYfp87sMxuOE6YfGgIBusCvqSc5blGV8jaUISRhCWToUZk6YXd4wKGtOpz7+mIxwK8hwnzQKypkBCy+2VTMDSPEgWczVfF7/F9U+CWyT7FmJonPFmCD2AUozUNIxtG1GEb9UtIxc28ZvhRKdJOplXHNBBnEmtZZfZ8qvI8IHSZa3OIul4RRoCTBgzgYqfZnHQLuzsL8jBHmRF+q9vhRPz5UofBbzl5U5GP761kq
- vneGVtR1
- cUknPYbqCooJmfo4OKp81HmvOrOS/+7t7j9Kt8gvaj9O9VnIbCZmm8nt/QtyMhY1XrkamnJQQYxCBpb1qphlt7knJLsy2hTo/vo0nFCD7NcVfxRx1hRTG0dax8bJ74QSvAQiROxL5LIcXMp2p9GFKC68GCN580CKa2VNfS1sQna5Wu5CXLqUf+0LMugnH2l53f2nvLVfXavcxHy3J7WhyzxYH8xqrmiSx8XXXakfpJuhtpvJympKRt32yOt1bI68O70aWm4ClXLB5s7A6t1dhgwwx5aaT9HH4AReqLOD994SecwvHw1dMDbIXtL8Flo7dNxCP2xv0v/m4+LxzqPg3q86drLSFO2Y6UG/+/rfzB7CmDy0nOgvyT+dPkPj1Ut2QDHb8u8aiBZ5fP9mEE+ZySLgCPYV2bx/EOqQZZJP7UiN3+tmJXC1pDLt30jBk+9ZlaiqUlT/yWiwgqYD4plZcflSIw6Ax+DrYVKyL4kA57lZ34Tme28KiPyKXNd0R0GiBObdd+EZ0paOaqFepeigdtJZx+lvYeqYUnRlw4tLmy2wnO149B8lsZL2psO9jNfsNt7fzw9Fpk+PLdK5Ca3XDevsidA==
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: 8otjouj8q74abu3ywn6gwcuo3exae49d
+X-Rspamd-Queue-Id: C833CC0004
+X-HE-Tag: 1798575057-735878
+X-HE-Meta: U2FsdGVkX19gMIa8dfWhr2pAa6q/pkGUoYLPiO0oeJ7NlzE0DG72ojtBeoObpOW7SQiQTRafT+iTWBqF/ug9/vR7jJmPFIH2zJhBTA1G8QqAK1CizKqAthEos+LFuFTPceyFx9jnUjrMTwMvg5LESYyoJxTYDUfdwaowke8eahlHedRB2HBeQS3xrgpkRd+CrfcHLLalpSQR2gDt0RfIcwwQsQksSrrLULN4+ZkK3gRlLfXO9w5KpRUzgK7Eb2rTBdlv09QnvgMlYOvlsnOpx2vIicafGZcv34/e+/f7xjSBb908RHXwNXPT2y+TQdrGoRk2lWtJqf+GMSiAqexao5hl/wsWTVVLvW+oEQCybao+ly5lRR/9X7KGqNGt5fwh4fmSiDxOEGF1Uev60cz4DY96OMsODA8r5cqsBE1GlkbeGdDoG6Ucz+Lp9X9zOvyBUUYCijx58vajIK4FlLBKYebaFKlIBjiRtg+fSRbA16Yb2at1ReQvowT5TSR+kYV2JkddvUYclORjSV51c8JTeLpFyhM4rVpsDJF6DPB6jogqGv2wrUB8hsUMTNyoXSmi3/wwZQE0vFxvahOnnYokqNR1YwI8NAGUVMrzpb5+ZHD0Bo67+h+7U/NaSofWcLyNNwH0R076b+v1gFu9neyuVx7sctVKpq5h41gQd7fyLWMhUiwXEmGKuslW03yy8HZ4Y9ZF2SkMlcFK9EXA+BobF0uEv1zvLBU/2EP3F+qqiX9eAhy1zIigebXmj6te3IIJ+B3ESyixfNOBuwvUsEYot6JHY84uEBRxY7Mip2Yj2zet6ZByFsXoV1dvvhrg9mU8v3uW1Ujxtetmi/QrU5hhlCzY7iLF4TqPk25UApTQ/B+0mvJdIBqsNfOKUjTIbvWxD7Pa3L0Ba/oczcPaLiNl7xpF44uD0MWXpZhUjPWPAgHn6Mo48SrlzuqCuGEN7yBhuVu0Uq78exeqlNzgiqG
+ Woqbf0eP
+ o63SlLeZksnuKCK8S9DIWZ+lR1HbpQW7sm4/p50Mqy3cBCds/hUdvaYt3djDSCNDuxlJSTeltTTfeCe267j28Bex4daU0wkO50NzuXgvXMnJxHY7OuGDN9+8NoeRvMwAbuiLv9tn7owYb8JaAop600EaiA3gI+g3KMrafdHsGBEMkiI0NQCJh51oNLvYfn0IuKdWwZVeUapGhCyYJPtW4JRzUVN84WG6/B9HMm4KNRPUFu52ObW9iidRduuH0W3r4p7GbT2Zznc1Uvunn0VPv0XJC3dQDYRajfrzk2dxhaNDv5wNB6tIBUCu47sbn9ANJDK5OcuRLMPFPiA7FjgerN6QqS1VdWTi50m5+XjDTR/4i125KDqFQA+b0HC0CeX/4T7SW82hCJN3kTWvaUbqQDqgXSttsILszHWAvU6IOwCXbDKEjIPpv2jNtbFDA0rp6XazLXlYQbXKTlzStxMhk5rBCHL2IxI5dhHA3zvCxr1yMMi/VAmzDnPA2tZj+t7pW7mVUfheHoJSY6irn6V/PulowSxYRNGxt+OJN
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -153,61 +146,205 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-18 22:31 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] sched/numa: commit message omits numa_scan_offset behavior
->   change
+On Tue, Dec 29, 2026 at 4:41=E2=80=AFAM Michal Hocko <mhocko@suse.com> wrot=
+e:
+>
+> On Mon 28-12-26 09:54:40, Robert Kolchmeyer wrote:
+> > Hi all,
+> >
+> > We hit a regression after upgrading high-CPU 64K page systems from 6.12=
+ to
+> > 6.18 (also observed on 7.0), pointing to commit f735eebe55f8 ("memcg:
+> > multi-memcg percpu charge cache").
+> >
+> > Environment & workload
+> > ----------------------
+> > - High-CPU ARM64 nodes (72 to 352 CPUs) running 64K page kernels
+> > - Standard Kubernetes containers under cgroup v2 with small memory limi=
+ts
+> >
+> > Before / after observations (6.12 vs. 6.18)
+> > -------------------------------------------
+> > 1. Higher memory.current without a matching change in memory.stat:
+> >    On identical hardware and workloads, system containers reported a me=
+an
+> >    memory.current of ~78 MiB on 6.12 versus ~282 MiB on 6.18, while
+> >    memory.stat remained unchanged.
+> >
+> > 2. OOM kills on small-limit containers:
+> >    - In production, a container with memory.max=3D50M was OOM-killed on=
+ ~96% of
+> >      nodes over 24 hours on 6.18, compared to 0 OOM kills on 6.12.
+> >    - In a local repro on a 72-CPU ARM64 64K page machine running 6.18, =
+a
+> >      container with memory.max=3D50M was OOM-killed while actual memory=
+ usage
+> >      was ~29 MiB.
+> >
+> > Reproducer
+> > ----------
+> > On a 72+ CPU 64K page host, run a long-lived process in a cgroup v2 wit=
+h
+> > memory.max=3D50M using ~25-30 MiB of memory while scheduled across CPUs=
+ on a
+> > lightly loaded system. memory.current climbs to 50 MiB and triggers OOM=
+ while
+> > memory.stat stays near actual usage.
+> >
+> > Workaround
+> > ----------
+> > Setting NR_MEMCG_STOCK back to 1 on 64K page kernels (restoring pre-6.1=
+6
+> > behavior) eliminated the production OOM kills and brought memory.curren=
+t
+> > reporting back in line with 6.12. We're currently carrying this change =
+in our
+> > kernels to avoid this regression.
+>
+> This is an interesting side effect of the change. Pcp charges live
+> longer because multiple cgroups can cache at the same time which is
+> obviously good for performance but more caching also means more
+> consumption. As Roman said in his reply we do call async drain_all_stock
+> when we see a memcg over the limit. I believe the right thing to do here
+> is to wait for those flushes to finish before we are getting too close
+> to OOM.
+>
+> Something like the following should help. We need to think deeper when
+> exactly to wait for those syncs. I have chosen to do that before retry
+> logic. But we can certainly conclude making it sooner. Or maybe even do
+> that synchronously for the try_charge path. Waiting for all cpus might
+> take quite some time so I would prefer to do this in a real slow path.
+> ---
+>
+> From 1dcdd000ae8867c59ce90f80117f3baccf9caca7 Mon Sep 17 00:00:00 2001
+> From: Michal Hocko <mhocko@suse.com>
+> Date: Tue, 29 Dec 2026 10:16:53 +0100
+> Subject: [PATCH] memcg: wait for stock draining before retrying the recla=
+im
+>  loop
+>
+> Robert has noticed that their workload with many small memcgs (~50MB
+> limit) on a large CPU machines and 64kB pages has regressed after
+> f735eebe55f8 ("memcg: multi-memcg percpu charge cache") and resulted in
+> way more memcg OOMs.
+> : Environment & workload
+> : ----------------------
+> : - High-CPU ARM64 nodes (72 to 352 CPUs) running 64K page kernels
+> : - Standard Kubernetes containers under cgroup v2 with small memory limi=
+ts
+> :
+> : Before / after observations (6.12 vs. 6.18)
+> : -------------------------------------------
+> : 1. Higher memory.current without a matching change in memory.stat:
+> :    On identical hardware and workloads, system containers reported a me=
+an
+> :    memory.current of ~78 MiB on 6.12 versus ~282 MiB on 6.18, while
+> :    memory.stat remained unchanged.
+> :
+> : 2. OOM kills on small-limit containers:
+> :    - In production, a container with memory.max=3D50M was OOM-killed on=
+ ~96% of
+> :      nodes over 24 hours on 6.18, compared to 0 OOM kills on 6.12.
+> :    - In a local repro on a 72-CPU ARM64 64K page machine running 6.18, =
+a
+> :      container with memory.max=3D50M was OOM-killed while actual memory=
+ usage
+> :      was ~29 MiB.
+> :
+> : Reproducer
+> : ----------
+> : On a 72+ CPU 64K page host, run a long-lived process in a cgroup v2 wit=
+h
+> : memory.max=3D50M using ~25-30 MiB of memory while scheduled across CPUs=
+ on a
+> : lightly loaded system. memory.current climbs to 50 MiB and triggers OOM=
+ while
+> : memory.stat stays near actual usage.
+>
+> Setting NR_MEMCG_STOCK back to 1 eliminates the problem. The underlying
+> reason is that we cache more as more independent memcgs are allowed to
+> cache at the same time. Even though we drain pcp charges, this is an
+> async operation and it might take some time and the oom might hit much
+> faster. Together with the page size and the cpu count this is clearly
+> visible with the above setup.
+>
+> Fix this by waiting for draining if the reclaim path hasn't made a
+> sufficient progress.
+>
+> Fixes: f735eebe55f8 ("memcg: multi-memcg percpu charge cache")
+> Reported-by: Robert Kolchmeyer <rkolchmeyer@google.com>
+> Signed-off-by: Michal Hocko <mhocko@suse.com>
+> ---
+>  mm/memcontrol.c | 26 ++++++++++++++++++++++++++
+>  1 file changed, 26 insertions(+)
+>
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index 7e6406805f3b..2ae0c2508d5e 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+> @@ -2454,6 +2454,24 @@ void drain_all_stock(struct mem_cgroup *root_memcg=
+)
+>         mutex_unlock(&percpu_charge_mutex);
+>  }
+>
+> +static bool wait_for_stock_drain(struct mem_cgroup *root_memcg)
+> +{
+> +       bool ret =3D false;
+> +       int cpu;
+> +
+> +       for_each_online_cpu(cpu) {
+> +               struct memcg_stock_pcp *memcg_st =3D &per_cpu(memcg_stock=
+, cpu);
+> +               struct obj_stock_pcp *obj_st =3D &per_cpu(obj_stock, cpu)=
+;
+> +
+> +               if (is_memcg_drain_needed(memcg_st, root_memcg) && flush_=
+work(&memcg_st->work))
+> +                       ret =3D true;
+> +               if (obj_stock_flush_required(obj_st, root_memcg) && flush=
+_work(&obj_st->work))
+> +                       ret =3D true;
+> +       }
+> +
+> +       return ret;
+> +}
+> +
+>  static int memcg_hotplug_cpu_dead(unsigned int cpu)
+>  {
+>         struct memcg_stock_pcp *memcg_st =3D &per_cpu(memcg_stock, cpu);
+> @@ -2926,6 +2944,14 @@ static int try_charge_memcg(struct mem_cgroup *mem=
+cg, gfp_t gfp_mask,
+>         if (nr_reclaimed && nr_pages <=3D (1 << PAGE_ALLOC_COSTLY_ORDER))
+>                 goto retry;
+>
+> +       /*
+> +        * pcp stock draining is async. We are failing to make a sufficie=
+nt
+> +        * progress through memory reclaim so wait for those workers to
+> +        * flush their cached charges and retry.
+> +        */
+> +       if (wait_for_stock_drain(mem_over_limit))
+> +               goto retry;
+> +
+>         if (nr_retries--)
+>                 goto retry;
+>
 > --
-> 
-> commit 0c2ec0814a2ced0e5ea895e01ac7b22a7d9b7660
-> Author: Gregory Price (Meta) <gourry@gourry.net>
-> 
-> > sched/numa: scan read-only file mappings in tiering mode
-> >
-> > Commit 4591ce4f2d22 ("sched/numa: Do not trap hinting faults for
-> > shared libraries") excludes file-backed read-only VMAs from NUMA
-> > hint faulting to prevent east-west placement bouncing.
-> >
-> > This filter hides hot file folios on slow memory from promotion.
-> >
-> > Scan those VMAs when tiering is enabled, but make their scans promotion
-> > only to retain the existing restriction. Keep the historical VMA
-> > predicate unchanged for backport-ability.
-> >
-> > Decide the walk type for each VMA from the balancing-mode snapshot
-> > taken in task_numa_work(). A VMA gets a placement scan only when normal
-> > balancing is enabled and it is not a read-only file mapping. Otherwise
-> > the walk is promotion-only, and without tiering the VMA is skipped as
-> > before.
-> >
-> > With neither mode bit set, which happens when balancing is disabled
-> > after task_numa_work() was queued, every VMA would take that skip and
-> > report a misleading NUMAB_SKIP_SHARED_RO trace event. Return before
-> > walking the VMAs instead.
-> >
-> > On a host with 768 GB of DRAM and 256 GB of CXL memory running two
-> > database services using ~430GB each, 169 MB of their shared 185 MB
-> > main binary accumulated on CXL and was permanently stuck there.
-> >
-> > With the change, the binary tier residency tracks its runtime hotness.
-> >
-> > Fixes: c574bbe91703 ("NUMA balancing: optimize page placement for memory tiering system")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
-> 
-> [Severity: Low]
-> Should the commit message mention the mm->numa_scan_offset change in
-> task_numa_work()?
-> 
-> In the prev_scan_seq == mm->numa_scan_seq branch, the patch guards
-> mm->numa_scan_offset = vma->vm_end with if (!tiering || !vma_pids_skipped).
-> That changes scan-offset progression for all VMAs under tiering mode, not
-> only read-only file mappings, which is worth noting in a stable patch.
-> 
+> 2.98.0
+>
+> --
+> Michal Hocko
+> SUSE Labs
 
-I will add a comment in the commit message
+Thank you for looking into it! This patch helps a lot (reduced
+OOM-kills by ~80% in my local testing), but the significant disparity
+between memory.current and memory.stat remains (this can have impact
+on Kubernetes pod eviction).
 
--- 
-Gregory Price (Meta) <gourry@gourry.net>
+Setting MEMCG_CHARGE_BATCH to ((256U * 1024U) >> PAGE_SHIFT) fully
+resolved the OOM-kills in my local testing and also pretty much
+resolved the disparity between memory.current and memory.stat.
+
+Thanks,
+-Robert
 
