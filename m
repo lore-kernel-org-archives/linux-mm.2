@@ -1,107 +1,116 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6951E606A335
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 14:19:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0FD4E606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 14:51:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ym5Ca4kt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJkMxDSg
 Received: by kanga.kvack.org (Postfix)
-	id EB6BF6B05B1; Wed, 30 Dec 2026 09:19:16 -0500 (EST)
+	id 255BA6B05B0; Wed, 30 Dec 2026 09:51:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E8ED36B05B2; Wed, 30 Dec 2026 09:19:16 -0500 (EST)
+	id 1E0F96B05B1; Wed, 30 Dec 2026 09:51:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DCB186B05B3; Wed, 30 Dec 2026 09:19:16 -0500 (EST)
+	id 0CF226B05B2; Wed, 30 Dec 2026 09:51:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C1CD16B05B1
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 09:19:16 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 2D12C40536
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 14:19:16 +0000 (UTC)
-X-FDA: 85600856712.05.CFE6E10
-Received: from out-198.mta1.migadu.com (out-198.mta1.migadu.com [95.215.58.198])
-	by imf14.hostedemail.com (Postfix) with ESMTP id EBB8E100003
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 14:19:13 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=Ym5Ca4kt;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf14.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.198 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id D89616B05B0
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 09:51:43 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id C977E40BBB
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 14:51:36 +0000 (UTC)
+X-FDA: 85600938192.09.90A18A6
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 121B720015
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 14:51:34 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZJkMxDSg;
+	spf=pass (imf03.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798640354;
-	b=KDuSc3FlBSt1xU9SQSGknnBpPfKnWuU7L2Xn+F5kgnzeNC5MvHtUh1uJ+9HOSBAJa1vcrh
-	HEbmvaoQ+FS2DLbJKtGVjdRs4eFoJ11i0swYeCYuUvntzyfmsvaH4JcJiRp1LL2ofFR9h3
-	9VtHt54BSjSH8s3ktwPw5xOfi8kmGQo=
+	t=1798642295;
+	b=MlqrNTTbQsBbbPFQMZeRb8DgoJZbnUFWh5Z8m46qIy5vpmy1f4EDcCGeQO8wh7jh05CCN/
+	caroplDnSuIftQvu/1Gp7d1tLUQfyj41xnICX9tk5Wuf64IrBQW1V49qXivLyWCI82yvQV
+	INtb4esb7XLGmIexr3tSlD9Z+Pia3X0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798640354;
+	s=arc-20220608; t=1798642295;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=doclMJBFqVrTydMARbsGy2SJwBy81dSgL3zxay3YH9o=;
-	b=L715PB7OYCQi5Ce86MdCegrd0mcbg/h/bRSeJ4t7FLoP5bg+mzchX1qwx0ST3JBZyhar5z
-	EDU+RG+7jSNMRSFdprjH0riZHu3fCCjYDoRHD4vRmxzybLOsJzecD/JgocO7sFgBb3kEP4
-	n9CzIkrcbp4OkpbujIbNal5P76gZQN0=
+	bh=aKgmp/LsOsLgnXkDx9WoxNNd2zmwCrjpDXEzgQDRnQk=;
+	b=SqXr34jcOwtWyz/P5GgtZU7rUL6K7d97isSKPamcKZxv5ZuTqJDf7q5wZuA2LV+Eyo7EWI
+	SFlf4X7TKZvDlwLMhuBqDxGJLCnbrQW04FebLH5Bd5SJLH/NAx/MxrB1+MdegYTJtsAYz3
+	5geTt38Vxu8+eGKolvY6NRYR1YDP2IA=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=Ym5Ca4kt;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf14.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.198 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=qevbkrujmuYM33c8zNVReH/+rf69GFS4PfCsKP77IP8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798640352; v=1; x=1799245152;
- b=Ym5Ca4ktOYsZ5GPJonKcQRodKJpKP+PXoGiHVEz1QWmk9V2ELwbeNkLBAsA0QluMKn51DFaV
- u9pQIuYUb+OMpt2YCObNdhuLPeN1oFJJGaLfX28b81plnyRX3UZGH43VDzXpCGKmH5X/9yjZ/Er
- trGKtjvb6zEzSm5BAoTmNP5c=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id c7bd9333615fdc46;
-	Wed, 30 Dec 2026 14:19:12 +0000
-X-Mizu-Trace-ID: c7bd9333615fdc46
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=utf-8
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZJkMxDSg;
+	spf=pass (imf03.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 1D0B261143;
+	Wed, 30 Dec 2026 14:51:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46D1A1F000DB;
+	Wed, 30 Dec 2026 14:51:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798642293;
+	bh=aKgmp/LsOsLgnXkDx9WoxNNd2zmwCrjpDXEzgQDRnQk=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=ZJkMxDSgD6LR4XftNDaJ7wNK/Fwjhzf1zC9YZYGF9cJmTh2Y75fhqhIC1DPnqVjpE
+	 tL3sXQ00xM6oqq7+BFSGvsvsCZphRTpD1ToQp7NQxWbgm+seTMBu6vP+ENqyIBdrk4
+	 eznIiMTJ6Vuzth8oHL428curK4MQCvN5zPuqytfi5Yw7XQK28TmPxGZwwkXq6ZVs3g
+	 L2a2LI2T6jwKVbt/duZ/LpLvs40HHRY5SVQfujzkMsX7p2YcfR+MXpfd2npGHHtZkk
+	 KGU0+pHxs4UVWGVqkCO0jcHEx08SR1TMDgjFinA8zHNFezZGDWkt6Uyc1IE+llpz2w
+	 IzPeIsKxB1Mfg==
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.300.60.1.1\))
-Subject: Re: [RFC PATCH 1/3] riscv: mm: Add an option for global non-leaf
- kernel PTEs
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261230133416.75923-1-fangyu.yu@linux.alibaba.com>
-Date: Wed, 30 Dec 2026 22:18:54 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- alex@ghiti.fr,
- anup@brainfault.org,
- aou@eecs.berkeley.edu,
- cuiyunhui@bytedance.com,
- David Hildenbrand <david@kernel.org>,
- guoren@kernel.org,
- jszhang@kernel.org,
- kvm-riscv@lists.infradead.org,
- linux-kernel@vger.kernel.org,
- linux-mm@kvack.org,
- linux-riscv@lists.infradead.org,
- palmer@dabbelt.com,
- pjw@kernel.org,
- Mike Rapoport <rppt@kernel.org>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <39FDC55D-E63C-4FF0-B212-591C283C835A@linux.dev>
-References: <01765099-C8BB-4191-BA1B-4616D2A95410@linux.dev>
- <20261230133416.75923-1-fangyu.yu@linux.alibaba.com>
-To: "Fangyu Yu (XuanTie)" <fangyu.yu@linux.alibaba.com>
-X-Mailer: Apple Mail (2.3901.300.60.1.1)
-X-Rspamd-Server: rspam04
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v1 1/7] kho: free restored vmalloc pages on failure
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org, 
+ arnd@arndb.de, bp@alien8.de, dave.hansen@linux.intel.com, david@kernel.org, 
+ mingo@redhat.com, pratyush@kernel.org, tglx@kernel.org, x86@kernel.org, 
+ baoquan.he@linux.dev, catalin.marinas@arm.com, graf@amazon.com, 
+ hpa@zytor.com, liam@infradead.org, linux-arch@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ liveupdate@lists.linux.dev, mhocko@suse.com, msalter@redhat.com, 
+ nivedita@alum.mit.edu, vbabka@kernel.org
+In-Reply-To: <179861776034.2345675.9804063641727108753.b4-review@b4>
+References: <20261224202839.438231-1-tatashin@kernel.org>
+ <20261224202839.438231-2-tatashin@kernel.org>
+ <179861776034.2345675.9804063641727108753.b4-review@b4>
+Date: Wed, 30 Dec 2026 09:51:30 -0500
+Message-Id: <179864229088.942462.2040799177993497621.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3543; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=wYfYhIY4soTJVQCNHrHkjSWMvo3sPkF/BztApjNKCQA=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrNRpzs231Gj3ME8/h7KjPxW3DdmFBIGrU69QJp
+ mpWyt5kv86JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazUacwAKCRC7dyhM23N6
+ 3kaQD/wLOfX2kIKptPt5dpdOK1+LwBUGU4oN4IGjQ/aZjS0O7hd63bNyydu3bTc2n/LStyBsdvf
+ C0LLfTIAFUSquAtzbrnQMxZF1IKva+5QIAvsMEbCD0k421qoQ2Pod2BIFJSExin4RtfQUXoYLzs
+ Qt4eOW8V4zA6eU0vbw+9F0916cuiKqey3HSglvx0ot4Am1X6rGHiOa/GFp0J2mXUaDWnKTIPt7T
+ 5o7EzrmQiiKduLp3lIVnklLtpENegITJ0xwlU8ddOQjmrf8T70M4/Iv6gDwrmwZaCO/NgJ+2cXV
+ NMtGmO/zbXuwy0iiPzLoxrwoF+QNR5r88S5/GvJhPfI1Wbu+bSWSEu3qdhG2q2D6vYX6nUeaYKU
+ FIvLti6T2P13qgeAuQkXIjbCg5d+Dvyj6HBErHe+xHzG7J9z3FcayzxU8mS8j4NtUmaAM6V+zm9
+ 0qMtQ5YCMMkAJfktS0vq62WhKImVs6VQhPpOIoWATY0saLRwGxqk7qP/dhmA5WSfb1W8QgTcD90
+ mR26V06MzlKt4+53M6eBAkAOW+KDBRfIcZ6J1aRytcYQryPEWYVRLnaYkM5ntZAch+CRodgx1BD
+ MihMg+oZKgv3zk/uSvxdcKREwduMhorK0FN93+0z/usr8EeoxOCvdIBhA91M4xLCCBMvBy7txF5
+ WOH0DnWgRm+Hpgw==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 X-Rspam-User:
-X-Rspamd-Queue-Id: EBB8E100003
-X-Stat-Signature: bnd4wa7xo81iwx6mt7d4yawdo4zqkcq9
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798640353-949581
-X-HE-Meta: U2FsdGVkX1/mCsEGP29mQfOT1m4MKLgV6WWcqmJxlU0KdozDVRE4TsqRn6HaWOBq9vN7YjZHwH/om6yk9M3Y7sFTPpP5iHLfvwHJw9iKhTsoPrKA6kL20gx/aY4TOc5YCdirAq1ta6L7PbhrI4eJdAx7/6ej2c+Bz0Uv+tTn2iFf6NSJ2vu3BalUS7YMiehCzFjS2u7zfpfxg+iGlmMabc36cwWzhibmKX+Cpw+Hdi+MJQh4xVwCBXRZCAwXbu4gBOt7+0ojfFP+FC4iE0T+PyYI1qqYMYaxHLZwOyAJp5jDJD46/WMYYSq6n3W93NndZONIWsAa9DZzrrWh5sQBm5IwrEQf5nFTkGchD8LWO8eYWpsovV3D9A/zfveUcAgVgi9h4U0NowhU2x2JJPIMbgos+3aVcs9a1tPHX+drruTsup0VsduNQX2AejFQAb0CMBeDK7QTcwd8SBEaEjkhGyvFXpOnbLe9A6MhOHqV1CaZOQ0D0LKYbP2V3AWGGtMBtEUqc8kV+ytlEOQe+O4vb2CSuRiXLWBavHdkDRLw4B1aBX28ZxVXwSwZAyhSUdmvVeUb4HPEQ47DbV1QEc+176ts9fB1gg/Mv/Vi+R/3mULYQI4x9YHlHJCyW7C3mK52yRQ8ecnC+ne+G1dfOoYUCxv1YSiCfOMsyyVNX5dj3HyU4TNj1Y2b0r2exa9XFFgr+BErODiI1CyHuQYaerEIsiiM11M9frizMwlQvD8Lieeyeh7xss/sllIip5++xrQvwss8GKgAQDXZCSwqdTvr3kbQj8CuCcfWfoichCf7uvEKUgakcDk3j2lQ4zUHJnICfiEw78OqsiN72YVey3br55W3XRFf/47MeckcntCi+0dS/tGqVEM2EeQqnVv+oNUzdqX1HJW81gD3urW3vWTk670l5lkLKP91T9JY3TduQhDOppmRxSZ1FFRP0+FRTgUvdeOKlj5ex2HZrTJiHvI
- //MiDO63
- HRzBQ5y//jAhGt1dPtxdOoj2sRsOGe19vRH4elURKfAw1yLDw6gXH4MhVdUyFEfHalP5u3OlevFVpXoHK3aqP1fw3ozdfUBP+VtwiXEj7xmV7ukJeFwPFCjv3sWps04WeHgDzzdjCKtQyTgBq0ZYEY9uBMtKBNZ5oeoMxsVMedrNVeJM3jir0enqU3BmO7kZWc/Vnl70cclCYjo4ZpNNu214lUWEFprN0/RB9mY0Meksmw26p7OSPWoGTEBRoCRVDAZkfBazoCLS3m69hL4d12MJOnTnyuNoqaG+a+HQ99VQYOc/SiJFO7NIoTGjE1sJpEpFJPPZK3W3k9dubR5ogzO5d3UyUjmM+6mNwjmiYMiWwZcDVwE/5qpMYaYAh8KCFMwQZtd6CfVjw5jPmosnC676inIT8OyJwAvFjetJmQ6wPbrxYF7VbvuWqDa5sfWWbjMfm9L4VUorHOFUoyGFI/Apa4s9ZgEBHjNEb94IKoQky2NCmDHlXsPG8vqBZLTpZcHJWW47hzC9pJX4=
+X-Rspamd-Queue-Id: 121B720015
+X-Rspamd-Server: rspam03
+X-Stat-Signature: r7e856hmcjn5g376f9ehwtdi8ddds5hn
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798642294-659980
+X-HE-Meta: U2FsdGVkX1+nA7TUBoWbRitb2uKTbEvzeVuzBpfMYLzTsoLv7KizwiDnMO2DM6hYHMSvcutToXlqL9GZi52Iok//vTOjqlQwMsu80gyPFmj/coWMKHYtyKqL6iw6ne5aJrUejAKL+H0xjMABHlul2UCx2YEP0ehbPe45D+OZv0ZfuSZQEdDGGnA6V0Ji0376xGy2AXp69+aYAXFGFcgQu5NrSaWSu8gT+Ly46HhllDjWC8/KodZzRoREL7HMd5h7KrutTEPiLuRUI/8fEiY3kAN0qVQcnWAJWWV0qDP7HurpFPVOqIieJSEtrrA1iAcQ+S3MpSCJ+T3K1ni3Imo5mkBIWL/OhsyTddzfumPwAyztAs1mxgwdDf1YXv9RrG1apWIV+MMS5tK5wAKRISi6HuobKkq6P4n4g8Ly7eCVVHSVwV/n7tMwagofiLP3Gmv4Q0TxTcixZYpv+F9KetJGxxbJzslaNKGpttt3BN5eT4Omx3O/jKPqqsjPxZ3N7QZARzr+YSZvTFqAVmw2K9SwYfUpD7YfDsDQApc8A7qkKodjysWia20uE6EFuieG0LdzrsNEv53eM0ufuGI0xprMuYfyzupr3ZNHyL5c8Z2qRleC+fLmQw3JqVJMnvCaxqg16U30WKqTL4BruXXFSPIL5yl8XL/K+Drypxs2eM5HRABEk0MjVIPEWGMe6MKxWDDO4TdkBh958M2wF9tFsFmAMyN8tpFsSHwqgNnaKMTJfRKz/F47+EvbT+W7RsCXK9BH4xvFmYFFO05IaEv1RAjjlqE+13qQP7kve41PG8vfryjzgLdJcqgCaTFtEYHtwszv/lD4C39JASK3GbY7FIs1AWYkNo08+fQAmGt3eBB8ocGoZVbSI8XGfqfmC2aEGjVeUy8fmFALHxirG4KxiB2L+xPoOVM89mzH1FRlKg6N57xaGoPm+xT72XmpnvcM7mx3oDDfWUgjdJYdVgu4etP
+ iGihQmiX
+ OYcCLbCLL4B+FCIAs8lT0VRDq6X50q7fIO/GUsvwuGEy07HrHlPsYyf9EDMMI/UchAzh/ENosY18iqs45BIk1PTdFVqnOdlAMbe7LH/wp8/r+d3pIHSKBmmqjTBVx4l8KX3ERRO+1ewXahYZeIHgENlzWvi02etwE/zZGl/SwIzGMY/9/uc4jtgySJCgQDSUrbeXq7l2zrQfnSQKxJ2kbuzCUI9+gl2d+TH9eU8BM4LKqDWWnr4oQhXtGb+3+tb24IXO5cea8y3jadDHRfwOQQlPNcwFyQbONqX+cDo5y8nl7jyDRr9QriaofAMkvMak0pAMPz7KW45EuDV6vbfaubMSSgFRkXvST4DnlE9oyK0yV9iI5JUvMpLU+nQ3tl0k2hrCTKNQ8wJJw1a+s22L4aleBImjiaDgsd9oovLEFpPXfIdd7LKdt+KZtdDlvMhy7aGbPBsoz3WXtl6z+fwToQh4X3fj/jXkS49JlG/i7F1EC+U4ljSzkIqJQ1A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,76 +119,95 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 2026-12-30 10:02:40+02:00, Mike Rapoport wrote:
+> Hi Pasha,
+> 
+> > kho_restore_vmalloc() can permanently leak the physical pages backing
+> > an entire vmalloc allocation even when the handover metadata is valid.
+> 
+> How metadata validity is relevant here? ;-)
 
+I wanted to emphasize that this is not about malformed-metadata failure
+paths.
 
-> On Dec 30, 2026, at 21:34, Fangyu Yu (XuanTie) =
-<fangyu.yu@linux.alibaba.com> wrote:
->=20
-> Thanks for your feedback.
->=20
->> Do you have any performance data to support this? As a distribution
->> vendor, it's hard to decide whether to enable a build-time config
->> tied to specific hardware behavior, since it breaks the generic =
-nature
->> of a distro kernel.
->>=20
->=20
-> I don't have performance data from real hardware yet. I hope to get
-> access to suitable hardware in the future to evaluate the potential
-> performance gains from this optimization.
+I'll drop this clause in v2 and just say kho_restore_vmalloc() leaks
+restored pages when a later step fails.
 
-As a performance optimization that applies by default, we really need
-actual benchmark data to justify moving this forward=E2=80=94both to =
-prove
-the expected gains on page table walks and to ensure there are no
-regressions. Happy to revisit this once you're able to test it on real
-hardware.
+> 
+> > It restores all the pages before reserving the virtual address range
+> > with __get_vm_area_node() and populating the page tables with
+> > vmap_pages_range(). Either step can fail under memory pressure.
+> 
+> If we have memory pressure at restore time we are fscked anyway, so I
+> doubt the importance of backporting this.
 
->=20
->> If the worst case on unsupported hardware is simply no benefit (no
->> regression or functional issues), why not just enable it by default?
->> Otherwise, if it can hurt certain implementations, handling it =
-dynamically
->> at runtime (e.g., via an extension or errata) would be much better
->> than adding a default-off Kconfig.
->>=20
->=20
-> Regarding the Kconfig option, the RISC-V Privileged Architecture,
-> Section 11.1.3.1, Addressing and Memory Protection [1], states that:
->=20
->  "For non-leaf PTEs, the global setting implies that all mappings
->  in the subsequent levels of the page table are global. Note that
->  failing to mark a global mapping as global merely reduces =
-performance"
->=20
-> Setting the G bit in a non-leaf PTE is already defined by the
-> architecture and does not require an additional ISA extension.
->=20
-> For implementations that do not take advantage of the G bit in
-> non-leaf PTEs to reuse cached page table entries across ASIDs, I
-> would expect this change to have no functional impact or performance
-> penalty.
+Agreed, I'll drop the Fixes: tag in v2.
 
-Theoretically, there should be a performance improvement. We'd better
-have data support.
+> 
+> > Restoring a run clears its kho marker and sets each page's reference
+> 
+> A run where? ;-)
 
-Thanks.
+I'll reword this to say "Each kho_restore_pages() call clears..."
 
->=20
-> Given that, I'm inclined to drop CONFIG_RISCV_NONLEAF_G and enable
-> this optimization unconditionally for the selected shared kernel
-> mappings on RV64 with an MMU.
->=20
-> I'd also like to hear what others think about this approach.
->=20
-> [1] =
-https://docs.riscv.org/reference/isa/v20260120/priv/supervisor.html#transl=
-ation
->=20
-> Thanks,
-> Fangyu
->=20
->> Thanks,
->> Muchun
+> 
+> > count to one. The error path frees the array of page pointers but
+> > never drops those references. The caller gets NULL and has no mapping
+> > to pass to vfree(). Retrying the restore cannot recover the pages
+> > because the kho marker is gone.
+> > 
+> > Call free_pages_bulk() before freeing the array. Release only the idx
+> > pages recorded so far, since a later chunk can fail before the array
+> > is full.
+> > 
+> > Fixes: a667300bd53f ("kho: add support for preserving vmalloc allocations")
+> > Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+> > ---
+> >  kernel/liveupdate/kho_core.c | 2 ++
+> >  1 file changed, 2 insertions(+)
+> >
+> > diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
+> > index 055e0fa3e6048..f185cf24f7d98 100644
+> > --- a/kernel/liveupdate/kho_core.c
+> > +++ b/kernel/liveupdate/kho_core.c
+> > @@ -15,6 +15,7 @@
+> >  #include <linux/crash_dump.h>
+> >  #include <linux/kmemleak.h>
+> >  #include <linux/count_zeros.h>
+> > +#include <linux/gfp.h>
+> >  #include <linux/kasan.h>
+> >  #include <linux/kexec.h>
+> >  #include <linux/kexec_handover.h>
+> > @@ -1575,6 +1576,7 @@ void *kho_restore_vmalloc(const struct kho_vmalloc *preservation)
+> >  err_free_vm_area:
+> >  	free_vm_area(area);
+> >  err_free_pages_array:
+> > +	free_pages_bulk(pages, idx);
+> 
+> Does it work if we jump to err_free_pages_array from the middle of the
+> loop that restores pages?
+> Even if it does, it feels fragile to me as we rely on free_pages_bulk()
+> being able to actually free KHO pages.
+
+Yes, it is safe. idx is initialized to 0 before the loop, incremented
+only after kho_restore_pages() succeeds, and already relied on after the
+loop (the idx != total_pages check). So whenever we jump to
+err_free_pages_array, pages[0..idx - 1] contains only restored pages,
+and free_pages_bulk() only touches those idx entries (and is a no-op
+when idx is 0).
+
+Once kho_restore_pages() returns, these are regular order-0 pages rather
+than kho pages, and vfree() -> vm_area_free_pages() already frees them
+with free_pages_bulk(). So I think the current approach is the cleanest,
+since it reuses both the existing idx tracking and vfree()'s freeing
+path in one line.
+
+I considered alternatives and do not like them: the pages array is
+uninitialized at allocation and I want to keep it that way, so we can't
+rely on NULL checking during freeing, and adding extra variables to
+track the error case would just make the code worse.
+
+-- 
+Pasha
 
 
