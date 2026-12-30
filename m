@@ -1,88 +1,199 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9E7B6606A686
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 15:18:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F2C48606A697
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 15:22:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LyEgzraX
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=KQ448wdx
 Received: by kanga.kvack.org (Postfix)
-	id 613876B05B0; Wed, 30 Dec 2026 10:18:00 -0500 (EST)
+	id C88526B05B2; Wed, 30 Dec 2026 10:22:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5C41B6B05B1; Wed, 30 Dec 2026 10:18:00 -0500 (EST)
+	id C122A6B05B3; Wed, 30 Dec 2026 10:22:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4B3326B05B6; Wed, 30 Dec 2026 10:18:00 -0500 (EST)
+	id A8CEB6B05B6; Wed, 30 Dec 2026 10:22:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 286896B05B0
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 10:18:00 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 967384012B
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 15:17:59 +0000 (UTC)
-X-FDA: 85601004678.06.A49F949
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 0AC42A0006
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 15:17:57 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LyEgzraX;
-	spf=pass (imf25.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798643878;
-	b=LOYdSEOCPRxJhtUYuc4xgK/joM+JvvWDB7gnfB4NDU/nkNoc1HEhEkTUM1+MbRM29XLgjD
-	mcc89Pzvx/VEpq4v0g8WNMpOyCnGUVR3mnCt698qXQJDkC4Bnj33U+YEmiQER8H9npqrVh
-	LpFmJM1Cwm15ewxnkhzFh72IG2/wO9E=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798643878;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 917BC6B05B2
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 10:22:53 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 51F991C469B
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 15:22:51 +0000 (UTC)
+X-FDA: 85601016942.07.B8A6E1F
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012054.outbound.protection.outlook.com [52.101.53.54])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 62BA612000D
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 15:22:48 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=KQ448wdx;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	spf=pass (imf29.hostedemail.com: domain of ziy@nvidia.com designates 52.101.53.54 as permitted sender) smtp.mailfrom=ziy@nvidia.com;
+	dmarc=pass (policy=reject) header.from=nvidia.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1798644168;
+	b=ix5zH/OjoPtm64taRaBbqnu4gGCIFFEEOhjA6t7GJ/ljVRaP3pilQQoUhMxXK4gPQ9vbt+
+	eHgx8yuBn0HOTST2z1bkS14W5JE5OwBXiGJDulGPQEO6Bcb+hHP51IObJEsyrp2t0Un2Ch
+	j2Y7aIXMcvQmoR7VXupedk8Xhr+fkR4=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1798644168;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+7w6u6f3vuEYVPACLtT55tQ1Ba2IEwTfl+xkH+SOdI8=;
-	b=IX/9+J0jjacPhC4NFCfwgY+ucFt7E/VUbVbPOqQ8Oc5yzBbes0YOb/1uQXetz0hip2V17f
-	CQk0ABNG+nZMBgaXWIDxXQVVlwfYM4qaN1NMpRwB9Vu46LfkrhyArrbhnBAczE9Q7TMvtl
-	ZZkaEJqa8VArMf7dQor5dwbCL7visEI=
-ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LyEgzraX;
-	spf=pass (imf25.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7F1246011E;
-	Wed, 30 Dec 2026 15:17:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 117671F000D9;
-	Wed, 30 Dec 2026 15:17:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798643877;
-	bh=+7w6u6f3vuEYVPACLtT55tQ1Ba2IEwTfl+xkH+SOdI8=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=LyEgzraXNXQTRFXyGU/y4CLIPkcF7/ZXEf0dRjGapaLcnzcknPSAmvPCb+tHxPm1Z
-	 by4MkwNUQ+b5w5Ceyo8vnLHuJY6cbjSe3tf4YY4NvUoKlHulYMlESHrfTYqvwDy1yR
-	 2k9AfDcuTFxvUuiIyunJ648PLDBrIImwjVKl4LCG0cmJeh0U3t1U4WIbQ0EocYtxNV
-	 bmXcIAcJC1Mqc8uqNzn0wBpXU3DRhz7FMAJY3VPz98JmFDrGl1wK1rSf1v3V4qtVtJ
-	 IS6Y5myKpZ91BPEdUZPO9XZR7CEReHamnXf7LiMI6elGML1ab6dQ3pIF3lPPpqq95T
-	 UQw/iSOSjSthQ==
-Content-Type: multipart/mixed; boundary="===============2359549363948275790=="
+	bh=guEdgnbLbA6cNVdyBa1XA+HB3GP4YFshkEuX29HxTQY=;
+	b=iDUi/PqIxBRgR1pnYTm0DI7uZ9E9E/VjkG7s5FJc9KfNDwSxBkzWjgwOgldC5+GDvBSAmq
+	Nz2QUPUdRpblKz7ZITLqto75IAU2FQVa6yiNex+kUFn7nZ7ne5kVkI3vJYMjgSV6MWUcX0
+	qUAv6BSTM0nBn4JGhge5WKjaM6k7LVU=
+ARC-Authentication-Results: i=2;
+	imf29.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=KQ448wdx;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	spf=pass (imf29.hostedemail.com: domain of ziy@nvidia.com designates 52.101.53.54 as permitted sender) smtp.mailfrom=ziy@nvidia.com;
+	dmarc=pass (policy=reject) header.from=nvidia.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=uHL7ShlpM8uRZiEpcRiJGyesTu/7olm6bg3CdjKYw+HJm9ZUGzGtmdVf/SxCMnKCzOtzbNmgQzDlyY38Bvz87eh3OywoWQ/7u3jXZeXpQiTYVUxoulThGHDLGI6AU31TrgcKplBIGrOkbf3vzHZw2s7HYJgTFM4B6aXvusPSFQs0hT/cnmmhRMidyB/PyXZdqcc1hoDWWhZqu14S78G1k8Qy+F/eyxLeiP66eOZ49mVO8KRtAgVnuXhyW3RmkJfZk/n/hwBQdkjnjX59qB5tFeDxit8yc8XS5tJBkPdvGsaAoztFY8S+bbQmCQno1SqHDrkhsskUxX6o0LjE+ndhvg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=guEdgnbLbA6cNVdyBa1XA+HB3GP4YFshkEuX29HxTQY=;
+ b=zLASSKjk9a8MBeN46opRyx6hhLxl2qjFBnWZSWZspTX6PifauyDh48Z140TJ09V58M54yxoNduHZMIme1XSD2USnx+esyxvsNqNxUTImj+COFgGF6dBodi3tC0NJInxCTGPAfXmc7jUc5aalqgNR2GYKFqlwkTl974PP4HNO1nfDKW8AZpFjGQx4z7wCC8p5G8Rw8CbQgLpZ/g3Kyhi5td2awgQkSFhjQen0w8o6uodaaEljZZalIlTZwiX4cW4jsE5caOTo3f722ezsWyi0dUaUNuFj8X0viqPmc+LhHH75INORrT3kFpwbFckh3UxijidbTAVhWXBTy7z3sC/kcg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=guEdgnbLbA6cNVdyBa1XA+HB3GP4YFshkEuX29HxTQY=;
+ b=KQ448wdxKbMKKj/EBXhfUfz1dAm1Qxy64V7m2NxRn82XhNEibz0YhfbCMMN0XNtxLJSMHd1IXEfFUSjq8mawPMw5jvUBdGDhsvsnsA9BG3tuUxhCGjFcz2rgtH2b0SNesrSv8SgPUg0XfcoxU5Msm6esWWigzFBeE8LOyW+AT0vv2fKiHqkoDBtZQ9Uvx/mwD5YG8zqmtgWYsLCZBOyLxMkHQ29uf/hK5oauIGPRceD4A4L8zEk1x21KFnQ18nGMRD/pvygJCBmRm1rBBgbxRpfC0xDl72B0dPoQef/x1i6Ao6rFkkMZDSDyckdNTEUTTWDm1dS18RVVzb91bgD3TA==
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by DS4PR12MB9633.namprd12.prod.outlook.com (2603:10b6:8:27f::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Wed, 30 Dec
+ 2026 15:20:34 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%4]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
+ 15:20:34 +0000
+From: Zi Yan <ziy@nvidia.com>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+ Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>,
+ Balbir Singh <balbirs@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
+ Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
+ Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
+ linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, linux-sh@vger.kernel.org,
+ linux-doc@vger.kernel.org
+Subject: Re: [PATCH for 7.6 13/26] mm: add PG_folio for rmappable folios
+ except hugetlb
+Date: Wed, 30 Dec 2026 10:20:31 -0500
+X-Mailer: MailMate (3.0r7038)
+Message-ID: <88605889-85A1-4F66-B13B-5FBB54CD22F9@nvidia.com>
+In-Reply-To: <a2739dcb-4d32-4f48-b7f1-69d807807f8e@linux.dev>
+References: <20261229180107.906818-1-usama.arif@linux.dev>
+ <EE247620-6B5E-4419-A219-1EEB0A80AD0A@nvidia.com>
+ <a2739dcb-4d32-4f48-b7f1-69d807807f8e@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-MS-Reactions: disallow
+X-ClientProxiedBy: BL1PR13CA0089.namprd13.prod.outlook.com
+ (2603:10b6:208:2b8::34) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <7b5e2131c34913eaa8916f0179a38dd6018831b2270a8531b009aa0aceac0fa3@mail.kernel.org>
-In-Reply-To: <20261230135934.77825-1-moha.bekh.pro@gmail.com>
-References: <20261230135934.77825-1-moha.bekh.pro@gmail.com>
-Subject: Re: [PATCH v3] cgroup: queue css release work from irq_work
-From: bot+bpf-ci@kernel.org
-To: moha.bekh.pro@gmail.com,tj@kernel.org,hannes@cmpxchg.org,mkoutny@suse.com,roman.gushchin@linux.dev
-Cc: mhocko@kernel.org,shakeel.butt@linux.dev,akpm@linux-foundation.org,muchun.song@linux.dev,vbabka@kernel.org,harry@kernel.org,hao.li@linux.dev,ast@kernel.org,cgroups@vger.kernel.org,linux-mm@kvack.org,bpf@vger.kernel.org,sched-ext@lists.linux.dev,linux-kernel@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed, 30 Dec 2026 15:17:54 +0000 (UTC)
-X-Stat-Signature: rq1nty9988m6eg83ckyp8on4dz8uik6x
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|DS4PR12MB9633:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1bdd15be-d91a-4fbf-f5a4-08df668872cc
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|376014|7416014|23010399003|1800799024|261223233116899003|11063799006|56012099006|4143699003|6133799003|22082099003|18002099003|261021121427099003|261021123027099003|261021135927099003|261026140227099003|261028144727099003|261009223027099003|261026121527099003|261102123227099003|261022075727099003|261022105027099003|261022113327099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	33LegvDI1tnOgOvaI8K6lrEea+eThvDY9pCRGD5hjcNCgcA2PVCGWXQH13j8M4xfthEk2j6U+TjBgSnejxUojJYtnHe9V/+j3lnogQGVz1mnKU3bk9sco8fJ/4Aor4eNjd7HgMWWUPx5qxSKdbDt6qfgp0rkwVoPDskVkaSqCnzKwxWRDzohxFU99/ZthwE342q0VygWmVPMnxZo7XpDUbREqba4kh/QooI+3laO8DYtpS5dRARw2d0SMiKXzbEuocaUwplgYI2M0tdbmQUZL32mAm1oYEDPMf9RDiHHZoli4OvjaUfVpoZ+8/4UdUx/kwZO0J01vQ6vkK60SnoUtZRtrx/DrCe6xqaCWgT8aDSXpTfvekeUHHxBAFrMtd267fNPHE5+squ5QIqcUEgpFin+dUsAfGUMDyc61UeYA4e8QrM/Dw/AGJwgvUMwx2oIPNbP2/HHG0pYAmc00Vcm/yaZ9GyBW194A+NZe1NT9V0/emw5dby/iObq6TNqrCbm9aAxh8zj8U2STSBa/zP4PRc1H4JBtEsgtYnEjlsuSkPdNE7AAQ4M0h39E4vCwB7B1pv8h24CcOxVYwgmKFW44Thb3V+PniPrd/sAyVP6FJY30xU9103NEzvxNXZurMyFUSMg1hOy8Qt4G2HueC7/WA==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(23010399003)(1800799024)(261223233116899003)(11063799006)(56012099006)(4143699003)(6133799003)(22082099003)(18002099003)(261021121427099003)(261021123027099003)(261021135927099003)(261026140227099003)(261028144727099003)(261009223027099003)(261026121527099003)(261102123227099003)(261022075727099003)(261022105027099003)(261022113327099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?YXFiOHp1OXNndzZhdFNNR012V0hhNmJZUkxYR1JxcEh6Y0RSZFBkL3J5dzhK?=
+ =?utf-8?B?Sm9QRW5OaTJ3V0FRUElMVWdHdXV2Y2gyZVl6Tks0TGVuR0dCM0hHcFk0Qm53?=
+ =?utf-8?B?NTlnbFQvYSt5QW5PWnNadlRMa1ZvaHNPaWJaRTgyaENWekFRdGZSZGp4dmVQ?=
+ =?utf-8?B?KzF2UE1UU1A3ZC80VSttMHBJSE82VUJQbnhMZ1FwS1g5TkU5b0I2YUpEbGJa?=
+ =?utf-8?B?ZktEUEd3MU9ub2hleExaY254KzU4dzZ3bDZBL0dYSElBSDdKcUVmMzNmVnMx?=
+ =?utf-8?B?L2dQTDR5cE1HdFZqSjU5TmV6Nk5LdjU4MXEzU09kQWp2VFhGYmM2VThBY1BZ?=
+ =?utf-8?B?bHpFRTduSFRNTCtTWERhUi9qSDJkWkN3NGRFVWRDSW9JWU1qMWdwcDR6dHo2?=
+ =?utf-8?B?VVczTVA2ek1tbjB0UktzWWxsT2N2UjkwYmxIU1JTNnBrTm9tbEhOSkR0eTho?=
+ =?utf-8?B?UG42OHQrMm15enl5VjhZL05DTXc1YlVVbk1PSllUMHZjTmZmKzBOSk1UWERj?=
+ =?utf-8?B?NjVkcThJUmpBNHFQci9COWlrRVJ4TDVBckFmbHRLVUNkSElMUndCcWRXVERt?=
+ =?utf-8?B?U3U0Ymp2cFp4QTR6OGlpY3ZWaWNhSzBjQWpxMnZTeXFUUjg3MTEzaDdqWmlF?=
+ =?utf-8?B?UVdrVkFJeVpHSFRTYnVvZFBmQ1c2MFVrZi90ZzU0eGkxTDUwZDBmSWZ4VzdT?=
+ =?utf-8?B?VzBxSy9xbTBzQ3dXVjdoV2dIajV5TEVnK1FNU2luUVh5OTlnVUtvT0o3SzZy?=
+ =?utf-8?B?VkVjRU9CUVdOSVFIdjdJWEk3K2JPZE5Fai9UQnYzbVNtWlFYSDgyZEF1NWJa?=
+ =?utf-8?B?dkYzeVBZeXAwRnlmOWdUQko0UnIxQ3ZBSWttbFJyNnBFUGJCYm1NSlRoZzI0?=
+ =?utf-8?B?bzcyakxIeFZ6MUFNdjVwTjZhMUtwZkZmbHZta1VqL085OUgvR1BNbklBQUNy?=
+ =?utf-8?B?Q2FTUCtHaEZtM2dWSWxjMGJycGh4T1NkaEtHUEZvNHJQd3pQUFFhRWFmMUR6?=
+ =?utf-8?B?QlhMdDhtUVdBNVYvZnllbUpzcHZkNHZaNkRzSnUxMGtUTENTVlh4TThQOGIz?=
+ =?utf-8?B?ZGxZeDdxTGZRNC9ySHZ4QWdoamdZSWFzcEVZU0hTbWpmNnowektBdElpMVhV?=
+ =?utf-8?B?Qm9yaTFDVG50ZW1YaGRBY0s1V2JTVTZ3SlVkV29wQ3NJZFNteVNobnBnckcy?=
+ =?utf-8?B?K01XL2xoMUljNElkcktvMk1zenhjbmdJL1ZwVTRKbUI0d3laNm5yMnNDZTVl?=
+ =?utf-8?B?bFhTdHpKMENpek1oK2xMa1l4NTI3enlvZHhBK09NcHFZalFhUW9mV2Rsa0xm?=
+ =?utf-8?B?dWJzZ21DKzdXc0RzTGNHOTNXb3FiZkpSeDhCRnFwT0FNVjlQTlJKYnZiRnE3?=
+ =?utf-8?B?WGJkVXArSVpZUUViNXB2TU1FQThnaGpKNXJOeG5sZ3Bta0F5SDFoa1ZGNU9V?=
+ =?utf-8?B?bmk5bkVGZjB0TGxaRXNHaU81RWI5NEpSMmNpZGJSZld1QnU4QkJBenZRUHpp?=
+ =?utf-8?B?Z3RJbmZKbmdudjFaOUtIZlBhdEtsSjkyU3N0YVA3emJUQU9kcEVxaS9JRlA0?=
+ =?utf-8?B?ZXJZU0VYQkRLTkp4MnB4ZVE4TGFsZDdoelNMZWVSRGlHUHNRd0hjL3RSNDky?=
+ =?utf-8?B?MGNxOVdPUFdSSlc1c3pHNTJVb004V1lBdlFVb24yRXVrckFXeGZTNG1VOWwz?=
+ =?utf-8?B?ZjYvK0R5S25SSUx4RWRMaWFKRnJ0b2FaaGdzQlVEbEZ5ZWhMRk9BbG1pY0pR?=
+ =?utf-8?B?c0xaSDZoYTdqSHB6T0hTUWZmWDJxSlpmU2xQQXlMcityVGEwbHVvekRSZFZV?=
+ =?utf-8?B?RlhiYlF4aWlNZUdCUVpmV044citia3J3RmRreS9YLzRUbUVLUE5ZU1lHWFB4?=
+ =?utf-8?B?T2RPQVhOU3ppRlpCTmQyVEh3OE1HalJORnZJWUVxUUR2YnpzMENscUZMNzBk?=
+ =?utf-8?B?VlRsekdNdWovY0RlWmt1amFJcHBjT0dVc0R2RkkrVnhFZEF5cE01eS9rKzZI?=
+ =?utf-8?B?QWE2Wlh6amN2Z0lyMlhLb2JVTUtVYnpoelRlWVZ4dEZZSDAzbWRjemdkQk5N?=
+ =?utf-8?B?bUJqRzRkWlVwR1F5WWZydjFCUlBnNXJXVWtYaHFCVllVaDJWK0svMVJCTWdK?=
+ =?utf-8?B?ZXZnQjBqVndZM3JpS3dkWnZDSzZobmR0bHZSb0VEUDJQRmF0bXdSODBnUXNV?=
+ =?utf-8?B?QjBKVlB3RUtOUlpHRE1uTzRTZ21IL3luWHJKeHk5NWdZWTZueEx5NDkrbThX?=
+ =?utf-8?B?SkxwM1NBUjZwRGY5QWtta2V5aHJPR1FLSDlLYUJCVXJObjU0blJNSWE4aUVF?=
+ =?utf-8?Q?8xnkhgjQhHnWh2o37J?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1bdd15be-d91a-4fbf-f5a4-08df668872cc
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 15:20:34.1107
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: aQfqG3uh5hcVnSxjaEV0u3V/JGiTD2JFuWX/K9fqbtwfDRvfya37u/3y2lEg4sfw
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR12MB9633
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 62BA612000D
 X-Rspam-User:
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: ohrff47jsjp7hq47owy3hs7e8s3gpo9n
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 0AC42A0006
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1798643877-725070
-X-HE-Meta: U2FsdGVkX1/EHcCYeuUT70BPSNtNl3StSQr4YDcQJ0YdAxWfLBHDwB78uMsvuZu8FTX0cXMRsy1ZtEnjnM4019QTGZTwbmiWAW+JNhB3jhuO5iShGiR2VBsoJEn+AryDdPCUtWh5AN0Y7Nu1lkK+hjWyMqdajas0e/ylnUsrnKxMtQ5oPbny46ZRpFrxpGnyfWsB1/mn0nEcDFtaC29+f+lpSeicx/TcbeS0Q8XD065tyPDgg9Cft9mq+qgjVWzIYpp9wuAb3NagT4WJV6KOfvKd0D0TjOfLJe8hgwZjA+SqGUTGTDrUdZXsHGkR30GWOKFkfqF2QdbjqlZXpCfryOSAQSXAbsui9iWNadgXEyVxFR7gc9uu8Ehyvx4KlFtwozXhhiMVifcqj3wudHGELypTXDQnwd6FHQWrToGth8tYRo9m9Wc00G6t4Q7MuvbyTVuXuGgvJotPAcR2Y8UnYjmjM4MhZp9+SsGNCtvYPn42kH6Ye16Qq+OW0U9CvwRYrEvyQvw5hQBHvlUPpYAtApwTCa951w8n50HOlS4jg13jNY5HWa88tvo46wP2UvQehmvKrxEACPJeRAsQEdWTzKGMVuOhdlWwgtwGW5ShzN46th6BHsdSO3WPb24NHmXCQasZ15ZU1dSxNkzcZfOfQI6l+eIDohNZn3BxFs6vIap1aStbSlfLSvJeMXiEt+0zpDShDm/5Zi0TKFYvSq4DayUZqPtYpmXEvuPB7fMd7+jPwVTRIbHTLnyH+aA56TjL8UJPsPsf5g6ErFW28RycL3GTDH2dEak4diD+EQjbc8Oot7iNdOxGC5S4IocThW87kG14a9Pwe0I8N32vNPmudFL2gk3y3M/tpXdlzYU7kPzF4CHtl5v5/fxjuIA8RIhimuXGo9KW9pHOfHxyZ9j7IvgMQeq2T63Vw3SmgNrBQOIdNjr+219HefkoqYvxAyBwa3RgiriSezSdYLAIDya
- SdtZ3tNK
- bMQhXp/Gx+X5TH7O+hTv+m/29r19FUaTBZ1xSyNQFuPbyWoFXvsiJZjlDrDUV06m9LrsEWp304uwEtZdzdlssiydCK4ifYBE7n2k4lW8mGPabw1JGUiGTws+gu595gb/gZ+sRFjewoCBTaZQAoSsowgtFy/yXp/aefBayvwYKjY6Xfctb7oc0Z5pLFJD3ge/mqKfHsAu7DjQVlBPEYjbOfUH0yLyVFM+1VCfTwupcX7tAdrsv+9DGwVbXf/EZQYaUjUORNFTQq6yrD0nNhughqxhUjkyPyyESB2dgYqDzj4ltqqihUcEbHeL4MwA+PUoHYvV+t+B5Z2C3MIK9HdeZwIsALLRsW1i07LxOmyC4S9QsEAL9NGybPfpnShHPnq0mkzzIMDRMMbpK8H79gY+OwNTb1/4wAA+4xX+K2oqg/XWVYQ5607Ik2WZfOBL26dpopNmZ+6txbTtvaDa0uCbt3ZdKEK8EtU5GIbMhPXMjLsqhYjaacVhkXF8GE6yS1GJ9/A207pjDLSfcNE0tyjCMTP4x4MGGDaC+/tK+TxDy6/VPNfRV3U0uf6oq/iNRgMjHX0y8K2tklNUJ+N3zEJPEbiYQyyxNhJ3KocebKSAikjX8bgNmWimheSIhjWoxtELpETXq3aVAO8JFdV5J5PABLyhQxu2kMfY6zariQ7mUdaPuzPAHrsqi6EM3/fzDDCZBy/zJHcyI8S5mmg8CbmSwlJDBTuAAAyy1zklAJHPZWft6OSTp6scCvmkStapireE1q1F3hEbzvL/1+ps=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-HE-Tag: 1798644168-316089
+X-HE-Meta: U2FsdGVkX1+5MOwTRzKFYM2kEbMMKgfQAoLAVKWm5tH1YvXMMvF7ABGMMRzsWueTgmwRRVUHIz8xf/SIsFMWaAq6h1FPw7LoQC8iDRUq+qNBQII3MJTNDZLoVtBb6WFmsb/75P++nsZVIXh4byHiW1uiubDpiscNRhnvPsSqqqOH7EuvfKJOpnL4hxWs+LegM6Liuu76gLyspDaosYuoStpMUu3nxAw5h+ZPOG683zmcZkuv15J4rLxvwgGcUN6NRoTqBD6bWbXdqQphH5pVoqJgMWqmVcNuvkKjUHeVYjV7cDydntj6STRq6/ktROGIEdCJzAMfBlQAy2nDkfwtF2dCW4R0cWqVdx8v7GWUe1PxgRkTyqdB7sxvE1GGGBMfCBS5T3mVYVTq5apwgx1+CRVpdz6fAvAdNFjKlSSpEO65r3i6iZKioqsFqA5GxtcH0m+BT9agdbnNt1DaoLa6HgOruGK5apcp4vC1g+Mj85+o4OKq7wGIuuNXi0oQV8787OyDa02kN5umP895obJQqaEdCBzAVAmN0HOtCMGD3MpdSbQFxsWgPNDRgv0sle4etfPHZpgjue8UdlcppCdgEHsnq1AoX168uyHJKhHKSb8SimaYsLPpg774ynUrtIOP8LVWzg+6z7V2ZzJPupTriTEEC2txaZ9B1dVENFENQR+y17CVAagphzKuoYUuf1R2oQ1YUdjIP0R4zyBSVlIlcU78G73kwV1gdNbLyieOwly6QdyKegFhfSmtnbHxjDLfBp45ZL9bQXDsNOehioEnZPoFZeidX+UisQeermGWL86pA8D3eX4tEpl0fISJkolYOQe7VvjNfkWRkwrQdo4azXmUmB49wOlaGYZ7Up/9BFrv7edDYmth6I57dpx8eMyK9TTgwiffuovYYClmNcxq3tNMc5WsvQiQnHockGnS5pi/3+Ysp2GGRrK2KpwzGJpnq/dDojeAS+EOV8MRQ7G
+ VH+mOlWq
+ QV7TiRSUBl/n9dBejV8DmgaYqIAqKawWZwy7J/etSen/+KEtR9BEmUpWH1RW9ZdmsnzSM9SiQmoJHSF02z4PjYJ269yvDnvhasRJUZ9koGjcRhl0OTxjZ56Xk+tgeczfu15UpawbkT1H5uqUI69dTLYIh0mFTSxiGPmEdFnIt6W9BHc8jnYPCQ8I8S5nNC+ekUhVBMvyX2sPCefRVHW5Tgwnk4pxV97SUib2EXqv3ns5a7yOajVSnQ1+t3DasTyzbmcAyF6bQ3DM3AoEiRYIblEJWkamwwOwjM5Xj6GM0iYccLn+6PrVTaCOuLUPGLTMg9SQzkw5rcjLFH4/RWoWg+3csuDkjJHNkAyEwj+uF95mFhmGfEJnAQ3YsD5QebyVcMc8ahCTUqK8K5x11FYZyDQRxCJFtb8HPMp+Sp9TrOPg1TVxzBQgYE6fnq4JJG4jLs07lrea/I3LeZwthKkF3dJ+srCVaY4IKaRGD0PSZwkjzri2o2LZxE/F9qlq5Wh7J9CKBftwSwN5Vljf035mD6tkjjjXmcr16qKZWNUt3gZOq4NVNcaTLNN3FT2Z9jiF0Rq4EhjBb/4pirmg2dd+Yvv6Mf8gXT5fSqlV6RbfsJnQeS8c+7lnQXjp28Qf5Melv5sdoN5oLRkxzHtxfEQddh4QlLkvprmoZ1IluHBLpfUuMLjFWEynqR0n4YIvp6hHlSiqPyjI2sYuPp2F90Jfji4LqIisb57CMl8ZHuzSUG6bPt0gqPae4XpUfTQdJiPcI0whz8EF0qI9QimgW/BuoweKVdmXlFEZbBijpGH+uyjRv1dnWJxZOOpAb/Gb44h5q+zXv7s67ErjLjqF51bC0rrzWd95h4vpGCpaeQr/4bGyzfxpsfjWiaMjXKSEHmMtjHN4gKQlOdR8phlLmyFDWFM4yb1hTAhNj45phh2lwTyWR8kFmX/q7/ob+KdmxKxW3b4MITsOM6pzZzQ0P7dr2QIcvgHX3
+ +mFo2Qtx
+ 6949e+av1T4Xt9pu0vQJYerLtAeC/8pOi7yhRfhfcYvyeZApnrMwE/BGqTazKqCKAZeSIsDvJBsafobdTX/HU9S44oqlQIGa3Rn6xYuL9U/IY5Gqj5Lb8om7UzZ2sy/m3t+g00PSRmfa2hn4kZF2cNC72RZZmjoL
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -91,63 +202,327 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============2359549363948275790==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On 30 Dec 2026, at 8:46, Usama Arif wrote:
 
-> cgroup: queue css release work from irq_work
-
-TL;DR: Commit message only: it describes refill_stock() evicting via
-drain_stock(), which may not match the current tree (ce857f202923 changed
-this). The code change itself looks unaffected.
-
->     cgroup: queue css release work from irq_work
+> On 29/12/2026 10:19, Zi Yan wrote:
+>> On 29 Dec 2026, at 13:01, Usama Arif wrote:
+>>
+>>> On Wed, 16 Dec 2026 15:03:04 -0500 Zi Yan <ziy@nvidia.com> wrote:
+>>>
+>>>> PG_folio is used to mark every page of a rmappable folio, except huget=
+lb
+>>>> folios. hugetlb folios have their own rmap handling code, so PG_folio =
+is
+>>>> not set to keep the code separate from normal rmap code.
+>>>>
+>>>> For PG_folio accessors, only PageFolio() and __SetPageFolio() are adde=
+d,
+>>>> since PG_folio is only set at folio allocation/initialization time and
+>>>> cleared via ->flags.f directly when the folio is freed to buddy. For f=
+olio,
+>>>> folio_test_rmappable() is added instead of folio_test_folio() to avoid
+>>>> confusion.
+>>>>
+>>>> Signed-off-by: Zi Yan <ziy@nvidia.com>
+>>>> To: David Hildenbrand <david@kernel.org>
+>>>> To: Zi Yan <ziy@nvidia.com>
+>>>> To: Andrew Morton <akpm@linux-foundation.org>
+>>>> Cc: "Liam R. Howlett" <liam@infradead.org>
+>>>> Cc: Vlastimil Babka <vbabka@kernel.org>
+>>>> Cc: Mike Rapoport <rppt@kernel.org>
+>>>> Cc: Suren Baghdasaryan <surenb@google.com>
+>>>> Cc: Michal Hocko <mhocko@suse.com>
+>>>> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+>>>> Cc: Nico Pache <nico.pache@linux.dev>
+>>>> Cc: Ryan Roberts <ryan.roberts@arm.com>
+>>>> Cc: Dev Jain <dev.jain@arm.com>
+>>>> Cc: Barry Song <baohua@kernel.org>
+>>>> Cc: Lance Yang <lance.yang@linux.dev>
+>>>> Cc: Usama Arif <usama.arif@linux.dev>
+>>>> Cc: Kiryl Shutsemau <kas@kernel.org>
+>>>> Cc: linux-mm@kvack.org
+>>>> Cc: linux-kernel@vger.kernel.org
+>>>> ---
+>>>>  include/linux/page-flags.h | 22 +++++++++++++++++++++-
+>>>>  mm/huge_memory.c           |  1 +
+>>>>  mm/internal.h              | 11 +++++++++--
+>>>>  3 files changed, 31 insertions(+), 3 deletions(-)
+>>>>
+>>>> diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
+>>>> index 0da1f1ec2e230..0abc933fdb45b 100644
+>>>> --- a/include/linux/page-flags.h
+>>>> +++ b/include/linux/page-flags.h
+>>>> @@ -101,7 +101,7 @@ enum pageflags {
+>>>>  	PG_owner_2,		/* Owner use. If pagecache, fs may use */
+>>>>  	PG_arch_1,
+>>>>  	PG_reserved,
+>>>> -	PG_folio,		/* Do not use: reserved for folio identification */
+>>>> +	PG_folio,		/* Page belongs to an rmappable folio */
+>>>>  	PG_private_2,		/* If pagecache, has fs aux data */
+>>>>  	PG_reclaim,		/* To be reclaimed asap */
+>>>>  	PG_swapbacked,		/* Page is backed by RAM/swap */
+>>>> @@ -571,6 +571,26 @@ FOLIO_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>>>>  	__FOLIO_CLEAR_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>>>>  	__FOLIO_SET_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>>>>
+>>>> +/*
+>>>> + * PG_folio is set on every page of a non-hugetlb rmappable folio at =
+folio
+>>>> + * allocation/initialization and cleared when freed to buddy allocato=
+r.
+>>>> + * hugetlb folios and zero folios (order-0 or huge) do not have it.
+>>>> + */
+>>>> +static __always_inline bool PageFolio(const struct page *page)
+>>>> +{
+>>>> +	return test_bit(PG_folio, &PF_ANY(page, 0)->flags.f);
+>>>> +}
+>>>> +
+>>>> +static __always_inline void __SetPageFolio(struct page *page)
+>>>> +{
+>>>> +	__set_bit(PG_folio, &PF_ANY(page, 1)->flags.f);
+>>>> +}
+>>>> +
+>>>> +static __always_inline bool folio_test_rmappable(const struct folio *=
+folio)
+>>>> +{
+>>>> +	return test_bit(PG_folio, const_folio_flags(folio, FOLIO_HEAD_PAGE))=
+;
+>>>> +}
+>>>> +
+>>>>  /*
+>>>>   * Private page markings that may be used by the filesystem that owns=
+ the page
+>>>>   * for its own purposes.
+>>>> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+>>>> index 9bb4b7bb37ef8..dfa0ad8f524be 100644
+>>>> --- a/mm/huge_memory.c
+>>>> +++ b/mm/huge_memory.c
+>>>> @@ -3861,6 +3861,7 @@ static void __split_folio_to_order(struct folio =
+*folio, int old_order,
+>>>>  		 */
+>>>>  		new_flags.f |=3D data_race(folio->flags.f) &
+>>>>  				((1L << PG_referenced) |
+>>>> +				 (1L << PG_folio) |
+>>>>  				 (1L << PG_swapbacked) |
+>>>>  				 (1L << PG_swapcache) |
+>>>>  				 (1L << PG_mlocked) |
+>>>> diff --git a/mm/internal.h b/mm/internal.h
+>>>> index 23c6b6d19b6af..eba5cff203763 100644
+>>>> --- a/mm/internal.h
+>>>> +++ b/mm/internal.h
+>>>> @@ -822,8 +822,15 @@ static inline struct folio *page_rmappable_folio(=
+struct page *page)
+>>>>  {
+>>>>  	struct folio *folio =3D (struct folio *)page;
+>>>>
+>>>> -	if (folio && folio_test_large(folio))
+>>>> -		folio_set_large_rmappable(folio);
+>>>> +	if (folio) {
+>>>> +		int i;
+>>>> +
+>>>> +		for (i =3D 0; i < folio_nr_pages(folio); i++)
+>>>> +			__SetPageFolio(folio_page(folio, i));
+>>>
+>>> Hello Zi!
+>>>
+>>> Do we need this on tail pages already? As far as I can see, the functio=
+nal
+>>
+>> Yes. This paves the road to memdesc where each page=E2=80=99s memdesc wi=
+ll have
+>> the page=E2=80=99s type. For folios, pages within a folio will have a fo=
+lio page
+>> type (to be precise, willy=E2=80=99s memdesc has file folio and anon fol=
+io and
+>> hugetlb might be hugetlb folio).
+>>
+>> After this patchset, the plan is to make page_folio() to return NULL
+>> for non-rmappable pages, so a per-page flag is needed.
+>>
+>>> checks all use folio_test_rmappable(), which only looks at the head pag=
+e.
+>>> Only the DEBUG_VM checks in patch 24 and dax_folio_init() itself test t=
+ail
+>>> pages. Could marking just the head avoid the +47% on unzeroed order-9
+>>> alloc+put, and the second set of vmemmap templates in patch 16?
+>>
+>> This is the performance cost of the folio page identification,
+>> but in reality, I am not sure when a folio will be allocated without zer=
+oing.
+>> So the cost might not be visible.
+>>
 >
->     kmalloc_nolock() can be called with a raw spinlock held. BPF local
->     storage uses it, so it runs from sched_ext callbacks and tracepoints
->     with a runqueue lock held, and charges the map's memcg there.
->     That charge can drop the last reference of an offline memcg: when the
->     per-CPU memcg stock is full, refill_stock() evicts another memcg with
->     drain_stock(), which calls css_put(). An offline memcg can be pinned
->     only by that stock, for example after a container exits with live
->     sockets. css_release() then queues css->destroy_work, and waking the
->     worker takes another CPU's runqueue lock while this CPU holds its own.
->     [ ... ]
->       drain_stock+0xaa/0xb0
->       refill_stock+0xb3/0x1d0
->       obj_cgroup_uncharge_pages+0x47/0xe0
->     [ ... ]
+> Page cache readahead, khugepaged and THP migration all do, although the I=
+/O
+> or the copy probably hides most of it (I havent measured).
 
-The changelog says refill_stock() evicts another memcg with drain_stock(),
-and the quoted stack shows a drain_stock frame under refill_stock().  Does
-that match the tree this patch applies to?
+Got it.
 
-Since ce857f202923 ("memcg: uncharge pages outside memcg_stock.lock in
-refill_stock()"), refill_stock() evicts inline and drops the reference
-itself after releasing memcg_stock.lock:
+>
+>> If you have a better idea on how to reduce the overhead and keep the per=
+-page
+>> identification, I would love to incorporate it into the patchset.
+>
+>
+> The prep_compound_tail() idea from your cover letter works well. I tried =
+it
+> with a new ALLOC_ flag passed from the folio allocators to prep_new_page(=
+),
+> diff below. Allocating an order-9 folio without zeroing (batches of 128, =
+in a
+> VM) takes 578 ns before PG_folio, 1128 ns with this series, and 683 ns wi=
+th
+> the diff. Order-0 and order-4 don't change. Maybe this could be folded in=
+to
+> this series instead of doing it later? (I have added the diff I used at t=
+he
+> end to test, generated by claude)
 
-    local_unlock(&memcg_stock.lock);
+Great! I will try to incorporate your idea. Instead of adding
+prep_rmappable_page(), I might change page_rmappable_folio() to call
+prep_compound_head() and prep_compound_tail() and move page_rmappable_folio=
+()
+inside prep_new_page(). I can also drop page_rmappable_folio_unfreeze()
+since folio_ref_unfreeze() will be sufficient.
 
-    if (unlikely(cached)) {
-        if (stock_pages)
-            memcg_uncharge(cached, stock_pages);
+Thank you for your review and code. :)
 
-        css_put(&cached->css);
-    }
+>
+>>
+>>> The DEBUG_VM checks would then have to test only the head instead of th=
+e
+>>> first and last mapped page, and fsdax could mark all pages at memmap in=
+it,
+>>> as you already plan.
+>>
+>>
+>>
+>>>> +
+>>>> +		if (folio_test_large(folio))
+>>>> +			folio_set_large_rmappable(folio);
+>>>> +	}
+>>>>  	return folio;
+>>>>  }
+>>>>
+>>>>
+>>>> --=20
+>>>> 2.53.0
+>>>>
+>>>>
+>>
+>>
+>> Best Regards,
+>> Yan, Zi
+>
+>
+> diff --git a/mm/compaction.c b/mm/compaction.c
+> index 571ab64177ba..b413dcac5559 100644
+> --- a/mm/compaction.c
+> +++ b/mm/compaction.c
+> @@ -1888,16 +1888,17 @@ static struct folio *compaction_alloc_noprof(stru=
+ct folio *src, unsigned long da
+>  	dst =3D (struct folio *)freepage;
+>
+>  	post_alloc_hook(&dst->page, order, __GFP_MOVABLE, ALLOC_DEFAULT);
+> -	if (order)
+> -		prep_compound_page(&dst->page, order);
+>  	cc->nr_freepages -=3D 1 << order;
+>  	cc->nr_migratepages -=3D 1 << order;
+>
+>  	if (page_has_movable_ops(&src->page)) {
+> +		if (order)
+> +			prep_compound_page(&dst->page, order);
 
-drain_stock() is now called only from drain_stock_fully().
+movable_ops has no high order pages, so this can be dropped.
 
-The problem being fixed still exists, since refill_stock() still calls
-css_put() in the kmalloc_nolock() context, so the code change is not
-affected.  Could the changelog describe the current path, or say which
-kernel the trace came from?
+>  		set_page_refcounted(&dst->page);
+>  		return page_folio(&dst->page);
+>  	}
+>
+> +	prep_rmappable_page(&dst->page, order);
+>  	return page_rmappable_folio_unfreeze(&dst->page);
+>  }
+>
+> diff --git a/mm/internal.h b/mm/internal.h
+> index ea70b01a1d1b..68874dd4fda0 100644
+> --- a/mm/internal.h
+> +++ b/mm/internal.h
+> @@ -840,17 +840,19 @@ static inline struct folio *page_rmappable_folio(st=
+ruct page *page)
+>  }
+>
+>  /*
+> - * Turn a freshly allocated, fully prepared page that is still frozen
+> - * (refcount 0) into a rmappable folio with a refcount of 1. The folio i=
+s
+> - * set up before it is unfrozen: speculative references (e.g., GUP-fast)
+> + * Turn a freshly allocated page that is still frozen (refcount 0) and a=
+lready
+> + * has PG_folio set into a rmappable folio with a refcount of 1. PG_foli=
+o must
+> + * be set before the folio is unfrozen: speculative references (e.g., GU=
+P-fast)
+>   * can succeed as soon as the refcount is 1.
+>   */
+>  static inline struct folio *page_rmappable_folio_unfreeze(struct page *p=
+age)
+>  {
+> -	struct folio *folio =3D page_rmappable_folio(page);
+> +	struct folio *folio =3D (struct folio *)page;
+>
+> -	if (folio)
+> +	if (folio) {
+> +		VM_WARN_ON_FOLIO(!folio_test_rmappable(folio), folio);
+>  		folio_ref_unfreeze(folio, 1);
+> +	}
+>  	return folio;
+>  }
+
+this is almost the same as folio_ref_unfreeze(), so can be dropped.
+
+>
+> @@ -884,6 +886,15 @@ static inline void prep_compound_tail(struct page *t=
+ail,
+>  }
+>
+>  void __prep_compound_page(struct page *page, unsigned int order);
+> +void __prep_rmappable_page(struct page *page, unsigned int order);
+> +
+> +/* Prepare a page of any order as a rmappable folio, with PG_folio set. =
+*/
+> +static inline void prep_rmappable_page(struct page *page, unsigned int o=
+rder)
+> +{
+> +	__SetPageFolio(page);
+> +	if (order)
+> +		__prep_rmappable_page(page, order);
+> +}
+
+Basically, we clearly separate compound page preparation and rmappable foli=
+o
+preparation. I think it is an improvement.
+
+<snip>
+
+> diff --git a/mm/page_alloc.h b/mm/page_alloc.h
+> index 5a5a90907ec1..d4632e715074 100644
+> --- a/mm/page_alloc.h
+> +++ b/mm/page_alloc.h
+> @@ -57,6 +57,7 @@
+>   * alloc_tag_sub_check().
+>   */
+>  #define ALLOC_NO_CODETAG       0x1000
+> +#define ALLOC_RMAPPABLE	       0x2000 /* set PG_folio, needs __GFP_COMP =
+*/
+
+I think this new ALLOC_ flag clarifies the allocation intention and is a go=
+od addition.
+
+>
+>  /* Flags that allow allocations below the min watermark. */
+>  #define ALLOC_RESERVES (ALLOC_MIN_RESERVE|ALLOC_HIGHATOMIC|ALLOC_OOM)
 
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52776096601
---===============2359549363948275790==--
+Best Regards,
+Yan, Zi
 
