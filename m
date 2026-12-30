@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 152B3606A69E
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 17:38:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8ACD8606A684
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 17:38:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mGoLRPlg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FC1UYSeo
 Received: by kanga.kvack.org (Postfix)
-	id CB2526B05B1; Wed, 30 Dec 2026 12:38:04 -0500 (EST)
+	id 7A49B6B05B3; Wed, 30 Dec 2026 12:38:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C84A26B05B5; Wed, 30 Dec 2026 12:38:04 -0500 (EST)
+	id 755416B05B4; Wed, 30 Dec 2026 12:38:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B9B666B05B1; Wed, 30 Dec 2026 12:38:04 -0500 (EST)
+	id 643AB6B05B5; Wed, 30 Dec 2026 12:38:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 7FAC76B05B2
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 12:38:04 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 667E0A0C10
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 17:38:02 +0000 (UTC)
-X-FDA: 85601357604.19.DE25686
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf17.hostedemail.com (Postfix) with ESMTP id C5CAC40003
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 17:38:00 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mGoLRPlg;
-	spf=pass (imf17.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 30D656B05B3
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 12:38:06 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 8C084A8B35
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 17:38:05 +0000 (UTC)
+X-FDA: 85601357730.13.1B1B7F5
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf05.hostedemail.com (Postfix) with ESMTP id DA095100010
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 17:38:03 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FC1UYSeo;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798652280;
-	b=Zwr4VFiX2GF8On2EnI4sZDYyDD993vn7aAnkIl1nNGllce6PkLMtcpEUBtNT2e25uTcG1J
-	cp/bWa9hg85cwv10q93E/Gg4jKN+BjQc3wz0oTnA/QNN9h6LUMvhbDuI8B2hKaOLjk9gq4
-	DSoG7MfO1wXben40b0LWJxr0LPfryv4=
+	t=1798652284;
+	b=PXfAM9MXqrzDH9ODFZD0HZbbIc7JrTNvrVLXhgvfyUcHf+oJKoOz06SVpXiVGhAmWqeWyv
+	nRYgDLOVeYmbA0LbtkhuvLt7qB0vIbx/dUDpoAgweEJvNekDmPVTlj+wKLs9inUfOwCMzP
+	ucYSmWL0nsIAOHWn6PrqYrmt7aSh+00=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798652280;
+	s=arc-20220608; t=1798652284;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=lbTD7rZLimzy8qHEYnmtWXvieKA0jpY66x0KvlsFiPk=;
-	b=UkPXS4lBOIitivMq+ny+HNQe9Qf+3xnGZKYjzNhdHchiNMBc2LINX2p9yfI5GqUM2d93yS
-	VcceBhjl0BQarnrlgCuo8Wqe/vycURyfY9Ximp7u0Z4vMK6dBQpRbDEfb+IR3QKGNyKO8R
-	L9+chqkil8G2K/JRLyvsYhsETFPP8cU=
+	bh=sPvf+WMEEsDp93Z4qYTLW7vfnbZbdXSCYwFoXZvf0xw=;
+	b=5UbKYQMmERR4KL6UW9On9SYiEALUbOG7FjjvDrtFMdTmCtVL6KaEv7qagxmwf8Ne2+IO17
+	sH4WuhLPBCbxtVcpuplORzBD5RwtqSDDq3VegYGnAtqAeNLFxQwoTO6K2DdnO8zBmCEQYQ
+	yAUeND/bRq1l5YvxDFJoqcz1Q80EBCs=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mGoLRPlg;
-	spf=pass (imf17.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FC1UYSeo;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6509E61179;
-	Wed, 30 Dec 2026 17:38:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E8621F00934;
-	Wed, 30 Dec 2026 17:37:58 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id CDA33446A8;
+	Wed, 30 Dec 2026 17:38:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C7B31F00934;
+	Wed, 30 Dec 2026 17:38:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798652280;
-	bh=lbTD7rZLimzy8qHEYnmtWXvieKA0jpY66x0KvlsFiPk=;
+	s=k20260515; t=1798652282;
+	bh=sPvf+WMEEsDp93Z4qYTLW7vfnbZbdXSCYwFoXZvf0xw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mGoLRPlg+U9nn+hcBIR4dAcJWrX81Mc6Z4k4vAxx9+kYVq3q6Fmd/aes+2sq9kHlx
-	 osu5cFG/DgBR9NgP5mLr6dQuvzYk07X43clfr5XEcaqXwlVxvHEtCnYMQHap7g4STk
-	 Gp9/fNdzl0gzuWvqFUwJxmbPXIA7noQf4+qxj2TJM+ExBVwr8JUkXJdik6gE/s0wzm
-	 vCzYPiFo435Bscc8aVgx2eHkS5AyRKA/+mmNGRSofMEDy8RLpEPSqLLT65aSFkaM8Y
-	 Xry7/UzYtEYRNW4+4LaRHaiYdsSJQkmhSXdoK158NJD391Hy1q9/U3SrypArsvLbQQ
-	 AyXiU5mF6E/3g==
+	b=FC1UYSeoWNLaktfaZziTXxxyB68m0jAonY6E0L4AnkYfD89ZksHlgH2abowJcG8K+
+	 eB1eUIxSe5HO7rI2Anh6z5t5fIB61KkbsEmMjgCC/aqKFq0kPIx+tA/g4ejNa3kYVF
+	 9n4BMDc7iVVqemnLlxxUUsdxNfQAkS5KVwkMvwynKWPfG7Ug4mdstTZqDcghBpgPwO
+	 +itESVrSMEbfYDoRlEdT+hqUPS9fKoN/Y2paalvjeqNSxPZQvJN6YCgmvuoW8Bmv8c
+	 nS6hYnz90tYYvcYCEJevi3+xYd80zHPIoufjzAxNJ7IsyE5c2wDB7nhcutUc3zTdF6
+	 ZePTzdLMj1KTg==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: arnd@arndb.de,
 	bp@alien8.de,
@@ -77,27 +77,27 @@ Cc: akpm@linux-foundation.org,
 	linux-kernel@vger.kernel.org,
 	linux-mm@kvack.org,
 	liveupdate@lists.linux.dev
-Subject: [PATCH v2 1/4] kho: free restored vmalloc pages on failure
-Date: Wed, 30 Dec 2026 12:37:53 -0500
-Message-ID: <20261230173756.3150552-2-tatashin@kernel.org>
+Subject: [PATCH v2 3/4] kho: validate the bootmem array address and length
+Date: Wed, 30 Dec 2026 12:37:55 -0500
+Message-ID: <20261230173756.3150552-4-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261230173756.3150552-1-tatashin@kernel.org>
 References: <20261230173756.3150552-1-tatashin@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 4e5x4xein5rcujfjqnqqcrhtpsqt8jis
-X-Rspam-User:
+X-Stat-Signature: g9wbr7j8y73ny4fhx5ou8z45m6jbo5qx
 X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: C5CAC40003
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1798652280-809332
-X-HE-Meta: U2FsdGVkX19qnOmdvLFDaQWzscx89Dd2Co1Xm/hWzUUY7sFveUv0sH9A68izfY041QpOmPD8FmVUgHV0B3L32+Ef+ScCJczHwqWtyO+4JWeZm/Q9A+x1w59Q5GTJxxor0cyXrPI9y/Rdh3bz87dmiTlRkukugQT90OV9RZ0DdrQXBqu9rbJR8/mHL/f9xA5iDg8WLPsd6TBn2bP0b1afWpYxi5cTGCK4iR2Q3+AjDUCJviJDLIWIfZOcv7Z9NK2Cv4ulbFh1cqk2g5NAiMY+iltuO9BT4gp4Dmc9ZvNkywcgbYzdqr8YlUekR/zUn4sDvO5i7qiPcvtzX4ENqg8An19MkZrsEyGOiQ1X5zuDcNjFrPppIhvuFepvnuJ9EYVc3HvG4HWjo0DJGAYHdaaBW4eIqOf3SD+syIwSYRXAccQcSiYMn2/mo19OuMIGvDtLuLRdGHD5HbH1bUN/61yEen6LetiNYecVKtTPma+qb2IFmd/nDOQKc0RANBaPytadTipujDVvaAnUOvbjPTFojMhRAH8QFotfaEfjgSkC2nmUAmenOYt2ftKV5rvyxP9gGq/N78g+mo6ztzA60WuqgVqj9EbxW45SUftrDeOGG50JsLOvoxwv+x4xt+HazFMIT+UoKqlf04wlJd1nzal2zvBX6MmPuf9mHft41nxD6sO5IL31wASJrGqeqF0NxC8DvEQKos1Cm+5f93cRQOF4Xp0IZZJHbWhiYEZi46KMBNxHLgJVzuJZDjVYIG4DllxCT+RDHxinmZ8T49FG7OKQw4dEPgwnQLa7K5E4j+ZDgBfIuRXxiW6qt5FCbH1QZT70ALVb9GkGr4JHna+vpBEt0s8xcMUQjIQbr6enRh5xf50NffK4yybkoj2+Am0CgnicmObMMJYyvQ9USkXlHJzm+a1LcQRMCyzegOey9KqXFiGF93sDymmF6fZ3Kl6MpyM7/IHyp+PJw1DMI16Dqq4
- V21iggG+
- ENrD961q37GTrGnow92O3b1FH5UATTNtkJnmjQEJKXpwZyL1CWEjZ6J8fKUAOD/9+7EdZs+D2fZdyNPrya13lIjhaWDBXwHqIRU3XZJYljj9exzM1KUgbny6J7hsLSVbQ9BhWLzIJVWwmcjeUNsmfNBW8Mfl66qo3ydxxe9h+5yTJelpUrszImEOP0u2nKZ3+Gj/7MF+xGMWcxHDDUXLws8/YrAq/RDVguy+XFxJrdmLrmHJvCgPJ0L32l7tRQNLemHTT2mWM2yZhxwhRNZOA3uCKntSFpoqjX4GZto4+FaRoQXPmT+iIt+K1Q0ysQ47li9Miuu619lPWxjB/5AAvCd9HKG1ju045tjbmZqn215amIWln5IVEpg0//nxFQQW7YO1BIQUOsUcjAqg3Rj/FovWIBdEXEeKbCk4Yj8dbQvipb2NDbk9JGsrXaSmutPpfZt7U3gY3rzhJxrkH02uDHEkZVdDiZlnp83NzTLWLdpNjVt+uAlCvKcV9lw==
+X-Rspam-User:
+X-Rspamd-Queue-Id: DA095100010
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1798652283-836924
+X-HE-Meta: U2FsdGVkX1/Id09zQm7pxq5XRq4PpTWtsfN8J59t6zC9NhDASFCdVTK3IRpDDqE0kNanqSPYoLkim6M2kTOYUS5c1dxH/WUgNGJlmeCSYlP6CTVwM6o6U/iOAWTAhGGKyYyMeYLqY57vwtbCB3weyDALyEROoeblU6XycXnHJ9LuYXTgDULaN8WY8tORKUTUclvRaFGffcnLsbWMNkxCJMo8JSdtxG2bIisZh/ogCmlFDieuCN7GFOZqIMF3f6nTeWmagRPOZjUnWEkWR5ZS17flKOtCCd3QHM3E5mc1h4dwsUm3E+ih3+Z0goaM4Lo1F31uaBteptiToRYhyBGnIsR+gdITa7sIte1V0rwrrAB6jigVFfOyiuidshRBIiIHFoBgkp07DRxqcs49L4C6jrmvq5osrCEmp1iLEDdsZv/tPhPQZtNIo2JZuXRnusZC+LX0uG5qQxn/ag6xwXhORVqaik6oD/bpmdd9bQHywgCDmcOgFP88buxGO8vw8UQ7lVBBjmAN0/vA0I6yBjxiCgDpBJTdWmMAU85Zcvhi8xhTPOCuY1fsLraAlIv+z1YniUzFaaG5JwFAdfYJT1UOjx45q1walNeLAjjksFI1MtKzApgBWb+SROdU+wBgdXauhmzjfztobAoI3qtNQ0535jde/lol4O8KSzAv8aZJZqhiGOPPtddJ1npsSSjgaKf9rOjeKzAISeuSd9oITkyYW9ydYJ6dMFi6Mgee9AwmzfEQaUHMxOV2VFrriBhxoGPnNTkJ9UIpyronZegxIqaevjpfztXX44mnhoB62bN5Y/Evm+p3J1W/u+EzQJmpW8Rl8OUcTWvwxUWXCdxP/s8c0Lwh0xxg31f43owAgc+3tVV4v2SMRnx/Fk4HCU/enlZQ5MibKD3UV30Ic58GY5BkQ+3/GE3wwQZjSFm+jgC5ChKYnexzPAKszIhmR2kzScWGnn6Mq2D7PDpEmk1D200
+ aJnlPNYq
+ /W5ddMY5eTl/v3uMSIY5ITWriVSQbnmyIMdmPyNixr6WOf3UN5ItVlxqvkRHPKAg2ybCsp/P95L1BA7tpB5So2Pp1C8yKoIBDYb4WBWIwKJlzyNlIc7f4JYZBEZVGyFLFBBdFXDhuhhfsBSUSP7Qx6wfJ9U8Goz6xi/kl0w1T8PdxUeD4Ga4AuLGNaOLoTx0QImUl1QcY8lBYrYzze+tKOfQ+nuOhJnAGbpm25Qn0LWT59luil+ybo5LdyzwYgQ0RLHIIH9TcPOWdNAe3z08MUbszrQsNPyOtyDv20JCKXP3VbuqZSHZwMRr3owTeOerM6JDUSmXOXDNJi36mUp25BGrLpl++Rx9yxrhGeDLDWJf/2EKhvcubqEQ+ML8ENpCLjOpqOpheFKxCXbuNOKeeJSxwPyBQOZQHhA6wddQODyW1F9gbxLO3fEd5r01nZK7qyIaRmpoSxG7lZicWWhwVutEbiQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,47 +106,107 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-kho_restore_vmalloc() can permanently leak the physical pages backing
-an entire vmalloc allocation when a later step fails. It restores all
-the pages before reserving the virtual address range with
-__get_vm_area_node() and populating the page tables with
-vmap_pages_range(). Either step can fail under memory pressure.
+early_memremap() checks whether a range fits in a mapping slot, but it
+cannot tell whether the address is aligned for struct kho_bootmem or
+whether the length describes a whole number of entries. A partial last
+entry would be silently ignored when computing the entry count.
 
-Each kho_restore_pages() call clears the kho marker and sets each
-page's reference count to one. The error path frees the array of page
-pointers but never drops those references. The caller gets NULL and has
-no mapping to pass to vfree(). Retrying the restore cannot recover the
-pages because the kho marker is gone.
+Reject a zero or misaligned address, an empty or partial array, and a
+range that wraps or exceeds one early mapping slot. Account for the
+offset into the first page when applying the 256 KiB limit. This lets
+kho report invalid handover data and skip revival without triggering a
+WARN_ON() in __early_ioremap().
 
-Call free_pages_bulk() before freeing the array. Release only the idx
-pages recorded so far, since a later chunk can fail before the array
-is full.
+Put the checks in a shared helper so the x86 decompressor can use them
+before choosing a physical KASLR slot. It reads the array directly,
+before the receiving kernel calls early_memremap().
 
 Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 Reviewed-by: Chris Down <chris@chrisdown.name>
 Tested-by: Chris Down <chris@chrisdown.name>
 ---
- kernel/liveupdate/kho_core.c | 2 ++
- 1 file changed, 2 insertions(+)
+ include/asm-generic/kexec_handover.h | 14 ++++++++++++++
+ kernel/liveupdate/kho_core.c         | 12 +++++++++++-
+ 2 files changed, 25 insertions(+), 1 deletion(-)
 
+diff --git a/include/asm-generic/kexec_handover.h b/include/asm-generic/kexec_handover.h
+index cf73d9b34c3c..06b0052452e8 100644
+--- a/include/asm-generic/kexec_handover.h
++++ b/include/asm-generic/kexec_handover.h
+@@ -2,11 +2,25 @@
+ #ifndef __ASM_GENERIC_KEXEC_HANDOVER_H
+ #define __ASM_GENERIC_KEXEC_HANDOVER_H
+ 
++#include <linux/sizes.h>
+ #include <linux/types.h>
+ 
++#include <asm/page.h>
++
+ struct kho_bootmem {
+ 	phys_addr_t addr;
+ 	phys_addr_t size;
+ };
+ 
++/* The bootmem array must fit in one early_memremap() slot. */
++#define KHO_BOOTMEM_MAX_BYTES SZ_256K
++
++static inline bool kho_bootmem_valid(u64 addr, u64 len)
++{
++	return addr && len && addr + len - 1 >= addr &&
++	       !(addr % __alignof__(struct kho_bootmem)) &&
++	       !(len % sizeof(struct kho_bootmem)) &&
++	       len <= KHO_BOOTMEM_MAX_BYTES - (addr & (PAGE_SIZE - 1));
++}
++
+ #endif /* __ASM_GENERIC_KEXEC_HANDOVER_H */
 diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
-index 055e0fa3e604..f185cf24f7d9 100644
+index c19700b0b485..d18273a202a9 100644
 --- a/kernel/liveupdate/kho_core.c
 +++ b/kernel/liveupdate/kho_core.c
-@@ -15,6 +15,7 @@
+@@ -10,6 +10,7 @@
+ 
+ #define pr_fmt(fmt) "KHO: " fmt
+ 
++#include <linux/build_bug.h>
+ #include <linux/cleanup.h>
+ #include <linux/cma.h>
  #include <linux/crash_dump.h>
- #include <linux/kmemleak.h>
- #include <linux/count_zeros.h>
-+#include <linux/gfp.h>
- #include <linux/kasan.h>
- #include <linux/kexec.h>
- #include <linux/kexec_handover.h>
-@@ -1575,6 +1576,7 @@ void *kho_restore_vmalloc(const struct kho_vmalloc *preservation)
- err_free_vm_area:
- 	free_vm_area(area);
- err_free_pages_array:
-+	free_pages_bulk(pages, idx);
- 	kvfree(pages);
- 	return NULL;
- }
+@@ -33,6 +34,7 @@
+ #include <linux/vmstat.h>
+ 
+ #include <asm/early_ioremap.h>
++#include <asm/fixmap.h>
+ 
+ /*
+  * KHO is tightly coupled with mm init and needs access to some of mm
+@@ -52,6 +54,7 @@
+  */
+ #define BOOTMEM_ALIGNMENT_BYTES (PAGE_SIZE * MAX_ORDER_NR_PAGES)
+ static_assert(BOOTMEM_ALIGNMENT_BYTES >= CMA_MIN_ALIGNMENT_BYTES);
++static_assert(NR_FIX_BTMAPS * PAGE_SIZE >= KHO_BOOTMEM_MAX_BYTES);
+ 
+ /* The magic token for preserved pages */
+ #define KHO_PAGE_MAGIC 0x4b484f50U /* ASCII for 'KHOP' */
+@@ -2056,13 +2059,20 @@ void __init kho_memory_init(void)
+ void __init kho_populate(phys_addr_t fdt_phys, u64 fdt_len,
+ 			 phys_addr_t bootmem_phys, u64 bootmem_len)
+ {
+-	unsigned int bootmem_cnt = bootmem_len / sizeof(*kho_bootmem);
++	unsigned int bootmem_cnt;
+ 	struct kho_bootmem *bootmem = NULL;
+ 	phys_addr_t mem_map_phys;
+ 	void *fdt = NULL;
+ 	bool populated = false;
+ 	int err;
+ 
++	if (!kho_bootmem_valid(bootmem_phys, bootmem_len)) {
++		pr_warn("invalid bootmem array at %pa (size %llu)\n",
++			&bootmem_phys, bootmem_len);
++		goto report;
++	}
++	bootmem_cnt = bootmem_len / sizeof(*kho_bootmem);
++
+ 	/* Validate the input FDT */
+ 	fdt = early_memremap(fdt_phys, fdt_len);
+ 	if (!fdt) {
 
