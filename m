@@ -1,138 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 63582606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 12:19:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 336B7606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 12:39:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MYFtEBe+
+	dkim=pass (2048-bit key, unprotected) header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=KxrAeN/w
 Received: by kanga.kvack.org (Postfix)
-	id 8F1CE6B05BE; Wed, 30 Dec 2026 07:19:10 -0500 (EST)
+	id 48B006B05C0; Wed, 30 Dec 2026 07:39:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8A1F36B05BF; Wed, 30 Dec 2026 07:19:10 -0500 (EST)
+	id 414566B05C1; Wed, 30 Dec 2026 07:39:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 790B96B05C0; Wed, 30 Dec 2026 07:19:10 -0500 (EST)
+	id 303F26B05C2; Wed, 30 Dec 2026 07:39:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 16E066B05BE
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 07:19:10 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 8C58180B8F
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 12:19:09 +0000 (UTC)
-X-FDA: 85600554018.16.10F8BBE
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	by imf22.hostedemail.com (Postfix) with ESMTP id B4A70C0008
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 12:19:07 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=MYFtEBe+;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf22.hostedemail.com: domain of matthias.goergens@gmail.com designates 209.85.216.51 as permitted sender) smtp.mailfrom=matthias.goergens@gmail.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 0B69A6B05C0
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 07:39:31 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 85E611C45EF
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 12:39:30 +0000 (UTC)
+X-FDA: 85600605300.20.B0E3ADC
+Received: from out28-226.mail.aliyun.com (out28-226.mail.aliyun.com [115.124.28.226])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 7378914000A
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 12:39:28 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=hitmux.com header.s=default header.b="KxrAeN/w";
+	spf=pass (imf26.hostedemail.com: domain of ck@hitmux.com designates 115.124.28.226 as permitted sender) smtp.mailfrom=ck@hitmux.com;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798633147;
-	b=TdJwDlvATQ34MQTQjGkcB8zGE3CG3BZ2gNzGUWiNRspldHbmuunDM3+0WhJ0SyL2Iomsjh
-	fO4Xnkivvb0LNY94ibmBnwQncSwQRHz9ElbGyTvcPTMdl6AcsoDBKqfEF2I5KaiAf19OZ1
-	KFY6GEfjaFqkaouaBBQkLcPte1PGNV8=
+	t=1798634369;
+	b=If/3t3lAR+ccK3i3uLJKwJk7iVPp5Ukgpp9kL6l29ejAvUG88fNXGYufKADyWsqUA/s0ZV
+	EQ3Jfsr75VhUS3naQFiGUkc6+KeJWXP2Fm0Z18xBtjg22GXHKTQ0uoLZktZY0VCbI7T6vn
+	AeXnZid05/x2p5/mudCjxvaj2zeVkIs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798633147;
+	s=arc-20220608; t=1798634369;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=pxVfOviDuuJwkBi6Vb9VMTnhOc3/KSszsFd3CpHhHew=;
-	b=pJl9xhKLHkxvrzFEStu5inFBa1qadFpoUfFp64f2o92DRlgIEzRDUkwDJbA9Q/TnZewbhW
-	+B8Y/WTJyLS359WonuaPTki13CuGr5B0pP09T5UncCW3yCEebEk0jc50oZp0c/hfUoF3m/
-	bhOKhxmFhCzIDSOPqIg9BtSBZkJoNb8=
+	 in-reply-to:references:dkim-signature;
+	bh=cG/TtyhlHF50j9hMg5rrFinroNj2KmgJoJBoTA/91pw=;
+	b=D8Am9XYjvFTl84pmLFhp9hiNt+CxuLeNeYU1DMMWTp0z1/m8ciZHJupY9npSVpo/9ACSC9
+	VeeSsNkuFaU/uWwjKj8Ckhuznuy2LplCm2xQrlooWEX3WOj3sWdfjMWfLhiiRHBT/X2HNC
+	fdtSos52zlgBVEnpMMFw87Zz/J7/kNE=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=MYFtEBe+;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf22.hostedemail.com: domain of matthias.goergens@gmail.com designates 209.85.216.51 as permitted sender) smtp.mailfrom=matthias.goergens@gmail.com
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bcb3cd4095so1384927a91.0
-        for <linux-mm@kvack.org>; Wed, 30 Dec 2026 04:19:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798633127; x=1799237927; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pxVfOviDuuJwkBi6Vb9VMTnhOc3/KSszsFd3CpHhHew=;
-        b=MYFtEBe+H3ip4/h6zSQiEl9q1xHHZl0Nhl5bCOvWuL56tQbV7/fc4zTpHM4jxWph8E
-         RONygwWOJthUnyJvRx8nkaWsuHHX3geho4Ag2HOYyKDffEp7Y3QOcAsIKFuVTCkxNq68
-         1dF9KX4ql2CePDS6bJiZYmXBWLbWqRLHbYl0FrONxh0OI1D4VXnBEvat52TU/uDdYbI6
-         mR5tm9UOSD0oWtaYUAdT8XGY8P48goxW+eBH3NPYNphW+7f3BoE2ZzS/l9+/dpykqiHs
-         eUr47pQ6q+hDOgbUl77ApW6qZ8623EoIPlnbl/4CAhqmAYA43G9I4h6aoKuiM6D3Fy2A
-         sFAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798633127; x=1799237927;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pxVfOviDuuJwkBi6Vb9VMTnhOc3/KSszsFd3CpHhHew=;
-        b=ZDnyAnPAF/3HZhU/tORPrpuLr9prv2hk0Xpna5tYcdVbS5ooNqXv8zfMo3lZvQoGel
-         8Ny0o9vDooHX9rVjl5gupY5lDj+fmoUIz/1QxRbT3iJ78/OKYI9C8iX1qCvPlVo2N51U
-         ZZKYE1WgDannj/CHe6o4j7xz4w+xP45BtVAkVxRx8RQ2yz3OqMuhAs/oSwFV600MiUek
-         ZEMhpRlnMCej2BZQ9uZC+2teuVAQy2x3mBkJg+fU0pX7pAnhYb5x+VCWcvdZYbRfCqdQ
-         RWa/kSppLe09VoW8RrNyRadpNNne2pqeLq9gUR7McKQjlS7PPkLSypArEEYLqYhZLf8w
-         QL0A==
-X-Forwarded-Encrypted: i=1; AL+hErHvZEo17VogDyk6+hEVizNuH9j5Nv5lwafmJfByYgJtjd7LWsTcs0KA0njgkrkYfRc/wLBMjxxHXw==@kvack.org
-X-Gm-Message-State: AB4q+uG9Nxj6+lYgVO2GxkpBeYb1EhBfiGepnRyS8PVgu7CTWFIZsaeM
-	eE8jY5XhIk8xe2Kvrwd/1FULrtEi9gAfzyfo5ovFF0hVyi0YvsLd0YSv
-X-Gm-Gg: AZFdTZd5tANpng8yNTXWwklov4FkmYDJYtSuzNobazCksi0I1B24B4YzaHFPz3Rg72Z
-	8r5Wy43RrOb2AotuvmhxeHGgmzVhDbXHZ1cyHAGsOVET22D/fqKB6ES4uVDN6xMtDWFux02ntxU
-	KA2a/ArdYnFdn8zc21dkJJqe2aYSX2XMtLHhu+byLd0ABqVJK6kaOD1s3jTkhLyyznk6hfaF16t
-	pXjPJ+Ou+kgqUD0Bu2bu+uRLraa4mcvf5ueZt2ufdzjNUZxnnQzIOYCJAKM5mCy89q10XT7+BSK
-	shXNIhZ/m7LfKkVwbXNgiNrSbZywM4/yXmnRIqrwjTliwajocbbaLvwRVKrb8AFRYnGV0TPicYF
-	qJ6d0mkm15rjKQlgHX5nlTdy7ci8gZcSoTYFerzn4uMJv55Vv1to0l3Bd9nok7G6Eaca+ooFwPM
-	5kUgyht65LEjG63k0jjlsfGUINd7/ghCbws1vpnNVlrwja98NuGRC/mlr1QywqCYz28stqAWnke
-	Y5kZZgsxedVMQeNCgCeti4oCsE8TJAEDN/WSaub3caQmWzv9z+931x9MPu35WcCxTqm82M6akI+
-	/Qobx/CJWMb2jw4m8yiXc1WUZAwSSW1s3P8IlOukqomfyvqbcTYRZJn+lnJqSYGCfiQPRKhgIae
-	DCKZj4cn2fDyGt3UWMPvT78XpYJAcNOk1zWSX8j6cbSbWYlauga0WVSt7jULsEo1eN5BE0f2/8S
-	+sB91qSY0MjWXdQajaRfGassMBsvZDSGeevsunBY1tdzaWhvz1SjO+kbkl
-X-Received: by 2002:a17:90b:2f4b:b0:3b5:a3:4424 with SMTP id 98e67ed59e1d1-3bbbb7c652fmr22117008a91.38.1798633126540;
-        Wed, 30 Dec 2026 04:18:46 -0800 (PST)
-Received: from spider.bream-herring.ts.net ([103.6.151.236])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcdd41d7d7sm5640040a91.16.2026.12.30.04.18.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 04:18:46 -0800 (PST)
-From: Matthias Goergens <matthias.goergens@gmail.com>
-To: akpm@linux-foundation.org
-Cc: liuxiang.277@bytedance.com,
-	ridong.chen@linux.dev,
-	hannes@cmpxchg.org,
-	mhocko@kernel.org,
-	baohua@kernel.org,
-	baolin.wang@linux.alibaba.com,
-	qi.zheng@linux.dev,
-	shakeel.butt@linux.dev,
-	david@kernel.org,
-	ljs@kernel.org,
-	kasong@tencent.com,
-	axelrasmussen@google.com,
-	yuanchu@google.com,
-	weixugc@google.com,
-	baoquan.he@linux.dev,
-	lianux.mm@gmail.com,
+	imf26.hostedemail.com;
+	dkim=pass header.d=hitmux.com header.s=default header.b="KxrAeN/w";
+	spf=pass (imf26.hostedemail.com: domain of ck@hitmux.com designates 115.124.28.226 as permitted sender) smtp.mailfrom=ck@hitmux.com;
+	dmarc=none
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=hitmux.com; s=default;
+	t=1798634363; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=cG/TtyhlHF50j9hMg5rrFinroNj2KmgJoJBoTA/91pw=;
+	b=KxrAeN/wJtjVfb667TyScid0FficOG+iC/3hmNVR+f2wrkcVgdGVbIfzyfZESZEYH2UcvzxgOG7kz6Os84m04iZNgDx0mO+K2LK9m4/TMIZWnXwUviSMPGtxWVdFyGqzTdayZUWIrR1R7Ood3vjJ9C7PysUKYo6T1doH2hhDHl3hnwhusW+N6gVFT9OVKbuTXYVPmOYmEyfMnNmcjxkelHcmyoNv3hQe97HnNVn80tAOb9WCjDGlTZhi3YRhdY1+QS2A/S7WsvQpIqD1g9TSdNdOAGvSEygL6AKlQZSdt32YTPN6Hw2nkrrh+jDMnsOGPGuqcMbwb5rNSMxPFE5BLw==
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.3255983|-1;BR=01201311R101S16rulernew998_84748_2000303;CH=blue;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0452415-0.0320059-0.922753;FP=11374322636024974819|1|1|1|0|-1|-1|-1;HT=maildocker-contentspam033071069091;MF=ck@hitmux.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kZgDomQ_1798634358;
+Received: from hitmux.org(mailfrom:ck@hitmux.com fp:SMTPD_---.kZgDomQ_1798634358 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Wed, 30 Dec 2026 20:39:22 +0800
+From: Cao Kai <ck@hitmux.com>
+To: Vlastimil Babka <vbabka@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Zi Yan <ziy@nvidia.com>,
+	Harry Yoo <harry@kernel.org>,
+	Hui Zhu <zhuhui@kylinos.cn>,
 	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm: vmscan: do not rotate locked folios to the LRU tail
-Date: Wed, 30 Dec 2026 20:18:39 +0800
-Message-ID: <20261230121839.856497-1-matthias.goergens@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261229234723.39064743b9881aa292e14176@linux-foundation.org>
-References: <20261229234723.39064743b9881aa292e14176@linux-foundation.org>
+	linux-kernel@vger.kernel.org,
+	Cao Kai <ck@hitmux.com>
+Subject: [PATCH 0/2] mm/compaction: optimize fast search freelist handling
+Date: Wed, 30 Dec 2026 20:38:23 +0800
+Message-ID: <20261230123826.288731-1-ck@hitmux.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam02
+X-Stat-Signature: 7yffknwedbimprhp6qc31xyqesbmt5is
 X-Rspam-User:
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Stat-Signature: a6b9qg3tthqmsn5fq754e4byip39wook
-X-Rspamd-Queue-Id: B4A70C0008
-X-HE-Tag: 1798633147-197622
-X-HE-Meta: U2FsdGVkX19mgntrZemw5Hxe0xhCDOS68CIhxpcReriLQ1hRqBjNVbjZj7Z6d1v0EdgLfWbZzN5pcc/HoC7eaAsDzNb3fSLccGNIb02ArauQDVl586cH7Ei0e0TiMx0bNR7e0clcnESpA/5JjMOciGQ3GNYgesIssn4pVB27RC51f/uq5dqDCvvqawtkRn6z4RpaPtQQDEVCmxVUfR4+GxISAHm3Sgd56nn7aAXuNRyJAAhtuLONqCQtXr3o3FB3TC96c4thpXXMHnEcA5fXp608KT30aBxut61JlfFbWWuhSYNdcIt7AgDyLqaHZ3Gg6AEPftL99f7yO9aXZxklhT48RTpd1Qda2Rg948dnpOHSp4CIY2/ihUsWRt4iynNxf+S7HKaNW3wHYq4MX5x75fSzJW7SvTdjtb85hcNz3gVzX2zx1QrjcfJlsoyZVqmmVaQfRynnpu7/fEjAP12N3aB3HvP7CISz30pPdWUj1ZYJSipMZJMwxzDqmiyLdxinB9vdaATdDx1HhTe9TpoKPtPVK71r0ITDmhRaiiQlD0ObX9el8sVg7Uk0G49Cq0v04/SHWGQZotFWZVnTOxlDwpXLajRrS0qVydxR4GpNCoyVTst8ttj3I5djgQX4V6Jo+T8IGY7WnpnXdr820IpOyF/ztdkU+OIyV9lle7I+N57dPKi5Zf1LNfUvXGttglTsWoQrZe5t0LibqkeTZZy9vVgahfBuvt5dPjR4dvSZU3QpgJHS1Qgn+lDash811r1CHTj2M6sFT5CxqvDPE5k94iYcVUbmHkz/+6HjCDxfF95QAA73dxrwztOxBeiGOw4duXJkVW8vK+vaKbv8GSrwX/TZU5qBHObKoyTVU37l5YEUVOTgHS6kD9vp14srqPJHvI5w3G2HzLbKMj6NEsFSST86u83uCqIQR/2y9akzEXkARyZXxvj7Kndul+chDOcbo77GPdzvnS66z84PC2L
- wEjhGziT
- dFlwXZBxalsMwg3Z1WP7Q/TTpjY7RbqKpedsiyYNb+0PilZVK+EJ5w9gcFLHYc2/7XpH4MxUra4IlQ1V7uVOUAYP5Zo74gIUFtZZKWkTTO2R7Uy+qaaoDkbcZ8A2eBkP3XPGuOHdloRGJfVFRKrqAC1efBCvmBbUYBPMuGWTm8fYf3Yb4CgRDa/kGHiptgV1jlq0ayjrCCroBSzpTNEay1xaaoSdWgqtXhCe5kCAJz2dsPEhdRWKYICWZ1EaKduFK8QybPRo4eiYUoTNzE4X9vfId7EFhHa8+Z9RBRon2HPB1EKeItJMQHCnlUy1fSRBWzSHU/10qhmBNYzYDiCet+LXcRTO6U5DwCAuwC7pl3V/vi+I5y9nRO+ocxWoK6NedntCCty7Tu44XcxIi3edvdBEezY/lWU0iYQ/gKzGOwaXQMGnOVUcDB5T50XmoOzzDztsrzXbI3AmXo47JIgmrK2Anu3lxTso5ReRstVsGd3NcVqLd89+qQBliek+TXiE2taMm3WE/mZgmazW7grV9Lh8bSLWPDqs06c4Y7oa0wzo3sm0ODFlTF37LmpePFaxIDg8jtST3MiwLKbI2BPG3kZx+gu76E+awzOJzOs7evP8/OAWuc0gKt/NIa6Wu+9p4p1FkkWr98sOUjBxI5sx0mcKiN0fKYEv2K8D6GG4ydtH/mopEDD9D5J1z/Uo91rDBoJsuuWdb2wN/ledU0RNlGBR0507a/pP5j9eUwzxi6ETlAFuGBPDIQkbQIleYrj2YK6RKp4bziBP95qD1GKzoMBI5K+BqmVAcWrxzXf6OaO5F+Qc=
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 7378914000A
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1798634368-405214
+X-HE-Meta: U2FsdGVkX1+8QmI7YNfisOcQ3v2l28NcnVwK+M+nzzLctTZM4cuF66qKPwASnt3OX28m2NHeAA7kp7Y+w5GzKF5sqTXtJA83BQ0v5KKXtp+DAOxkagD5wukHfnTlWakiqu02IQ/N9/HCpnAyCfLmxl5pST5KYLd+5ahAaLT0hd6MD+FjbgSo7W2156IH9wa+XltvAsiFMDiyYyQNt0uduBzy9LaAOWLZt+1R9bixMRybqOFBUPYQR+C83N49ZT2FqVSdpVf+VpV4ruc8aeRwTcDuZMybPEx7p3ibPNwsshvKDR8UIQh7X1UlNh3/2VRfTc2pl3V0EftZt+MuuySSJVtqiN2XMCH4TunHzTPIZp7XvMCP8/ND773VWVAQt7zNYdV/rasiCaE7Ou+8C3l7WH+3PK1IYjrSeft8z2vVmRswW7BfA2ym80rulfA0XPU3DvHfe2bWsFAwRr7x8w7NJXKFOYTz5AgolP355pPZxnXGmkdj8CARo7PQzciGj8+Drxcq/GDy22cklKfbBWZuKu5yAE9xlxFzM7PvV2p4YbrUbEpE9NVVFPAJfFXh9u9W+TY8hcDS9KzCkLVT1FBEX9ojGf8MwnVMLvRlUSOsb85dAvKuxIddz5uP2e9EiNcN0shr/kC3BKdBaESwJ3zr5UAnjAJqc8uztmv5TBYoLI4pSBA6xDW0Q9/prK2rPpMWZTz6NwtZEbFzDppc3gJR4DDm6JcgakJD1q4cYWBchCciwEUOEmfnSHLftXHwaXrWjNcFqGgXnhYuNsd0Yct7xqFSnm0ClZiURp1B0ZL8zObVZ1FZGo38BrfoXfmHJdT/4EnQtd1dy3YUG5JrNUDLbF4BFPM4IRWXz1XFgimmDCxxRYOrH4BQ6wtpA4TFQoaC+XqWamlH9Lt8B4ne+qLTRxkv5Dpah4R4Lmtb7bqTST8rA5H73pG3J4FnUV6KVVWTeJcdqL/gbnr2sh8wryI
+ ogvJvOBC
+ /cP3HxGi3yJEo2BrgdiPZJN1W/f3m9sIUezvqJ4isKgCIDWWO1h+O25EVvP8FVwYrnIftFQLg2RNV1zw/aEkKD329qRha5uxdnrLJA195OsPWyNDVxSa0yMJR5zi9OG1miUHIlGsG1MX10m2jU3+A8AOwfs44McVx8cqOK1TnclrYwl66xxDwP/Ijv2c5rjZyocOWZRb+0omW/wy6Q2c7HZY90Pht65sZncY9L6UkmO4Ezz4G0Rs7txBuluetJ64qm+6ktRhjJXFnyLzIWskDL+Ag4kzvJ9JLAiaBdjLrAgqenGPT1LM9Ug4fDHr4E6tmmujbpmFDf/p8/SCedhq7JipiL1gR/+oCqtRWvPfNmZDjk6t7SJJJKQxS93g1DYiifExUQGdp2n99b6dn2SIIZ6CAzA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -141,73 +94,40 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Andrew,
+This two-patch series improves the list-reordering and lockless freelist
+pre-check paths in fast_isolate_freepages() and fast_find_migrateblock():
 
-Sorry for the duplicate. The first copy went out as HTML, which linux-kernel
-rejected, and it squashed the tables.
+  1. Guard move_freelist_head() in fast_isolate_freepages() against
+     being called with the list head sentinel after a reverse scan
+     exhausts a non-empty freelist without finding a candidate. This
+     eliminates redundant list_cut_before() + list_splice_tail() writes
+     under zone->lock and closes the transient false-empty window on
+     the freelist head visible to lockless free_area_empty() readers.
 
-On Wed, 30 Dec 2026, Andrew Morton wrote:
-> It's ambitious but I'm thinking that what we could do here is to not
-> put readahead pages onto the LRU at all - don't add them until the
-> read-IO completion interrupt.
+  2. Replace the lockless !data_race(area->nr_free) pre-check in both
+     fast_isolate_freepages() and fast_find_migrateblock() with
+     data_race(free_area_empty(area, MIGRATE_MOVABLE)), preserving the
+     KCSAN annotation while skipping orders whose MIGRATE_MOVABLE
+     freelist is empty even when other migrate types hold free pages.
 
-I had a crack at this. Adding them late works, but putting them at the tail
-makes things worse, so I don't think it's worth a patch for speed.
+Verified on linux-next (next-20261221) with W=1 builds (including
+CONFIG_KCSAN=y), pahole layout inspection, and 1 GB 4-vCPU KVM
+fragmented order-9 THP direct compaction tests: 30-run interleaved
+non-debug SMP regression checks (baseline vs patch 1 vs patch 1+2,
+0 kernel splats in dmesg, no THP success-rate or latency regression),
+plus custom instrumentation showing 28.0-56.7% lock avoidance in
+fast_find_migrateblock(), 1.9-4.5% in fast_isolate_freepages(), and
+redundant move_freelist_head() reorders eliminated on 1.8-7.6% of
+locked order scans by patch 1.
 
-Disk reads compared to mainline with Xiang's patch, in emulated guests (QEMU
-without KVM), with a small memcg, 8 shuffled blocks each (95% confidence
-intervals):
+Cao Kai (2):
+  mm/compaction: skip no-op move_freelist_head() in fast_isolate_freepages()
+  mm/compaction: check MIGRATE_MOVABLE freelist before taking zone->lock
 
-                               late, head         late, tail unless
-                                                  someone waits
-  16 sequential readers        1.00 (1.00-1.01)   3.00 (2.93-3.08)
-  1 MB files, all of it        1.00 (0.98-1.02)   1.17 (1.14-1.21)
-  1 MB files, first 16 kB      1.00 (1.00-1.00)   0.67 (0.67-0.67)
+ mm/compaction.c | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-That's the classic LRU, and MGLRU looks much the same.
-
-Your rationale holds when the speculation is wrong, but I only see the gain
-when the rest just about fits. With 4 MB more memory there's no difference.
-With the 16 readers, nobody was waiting for 99% of the pages when their read
-ended. At the tail they get reclaimed before the reader gets there, and that
-happened at every memcg size I tried (48 to 160 MB).
-
-I also tried the tail only for the part of a file's first readahead window that
-nobody asked for. That fixes the sequential readers and keeps the gain for the
-first 16 kB (0.66), but reading whole 64 kB files took 2 to 6% more disk reads.
-
-Others have run into the same problem. Lei Liu's RFC with a separate readahead
-LRU [1] about doubled the file refaults. Ehab Ababneh reported that moving mmap
-readahead to an older MGLRU generation (6cbdd9726fb5) cost a Cassandra benchmark
-about 20% of its throughput [2].
-
-The filesystems turned out not to be a problem. They all end a read with
-folio_end_read() or folio_unlock(), so I mark the folio when it's added, and the
-first unlock puts it on the LRU. It's about 110 lines, all in mm/.
-
-What late adding does change is running out of memory. Reclaim can't see the
-folios any more, so I had to make the allocator wait for reads before it calls
-the OOM killer. With 56 MB of a 64 MB memcg being read from a disk that takes 2
-seconds, OOM kills were:
-
-                                classic LRU   MGLRU
-  mainline with Xiang's patch   16 of 20       1 of 20
-  late, without waiting         20 of 20      20 of 20
-  late, with waiting             0 of 20       0 of 20
-
-That MGLRU figure depends on timing. In an earlier run it was 5 of 6.
-
-That's a contrived test, though. Have you seen this happen for real? If so, I
-can clean it up and test it on KVM. Otherwise I'd leave it at Xiang's patch.
-That one is needed either way. Without it, late adding does fix my slow disk
-reproducer (0 of 16 guests ran out of memory, instead of 16 of 16), but it
-doesn't cover khugepaged, because that isn't a read.
-
-The test patch, the loads and the raw results are in [3].
-
-Matthias
-
-[1] https://lore.kernel.org/linux-mm/20250916072226.220426-1-liulei.rjpt@vivo.com/
-[2] https://ratatoskr.run/linux-mm/2026/09/17493463/t
-[3] https://github.com/matthiasgoergens/readahead-lru-experiments/tree/v1
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.47.3
 
