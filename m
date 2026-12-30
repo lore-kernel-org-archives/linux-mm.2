@@ -1,96 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1384E606A682
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 03:58:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 69BFE606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 04:23:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r6PXNznU
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cSAvYgGX
 Received: by kanga.kvack.org (Postfix)
-	id 1A6336B05B0; Tue, 29 Dec 2026 22:58:05 -0500 (EST)
+	id 05AD66B05B0; Tue, 29 Dec 2026 23:23:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 156F66B05B1; Tue, 29 Dec 2026 22:58:05 -0500 (EST)
+	id 031546B05B1; Tue, 29 Dec 2026 23:23:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 06C646B05B2; Tue, 29 Dec 2026 22:58:04 -0500 (EST)
+	id EB02E6B05B2; Tue, 29 Dec 2026 23:23:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id D635D6B05B0
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 22:58:04 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 5D8C71C456E
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 03:58:04 +0000 (UTC)
-X-FDA: 85599291288.16.D3EC7DE
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 8B29340011
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 03:58:02 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=r6PXNznU;
-	dmarc=none;
-	spf=pass (imf27.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+	by kanga.kvack.org (Postfix) with ESMTP id 708516B05B0
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 23:23:46 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id C4ECE160A5D
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 04:23:45 +0000 (UTC)
+X-FDA: 85599356010.29.D9BBB57
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 00EBD140002
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 04:23:43 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cSAvYgGX;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798603082;
-	b=O1MNy0IFam5KdpoEUxB3cXTG94E/AYVW6hrdfJ2gUvd4Hqx1HqoJ+hGYKxw/gsjV4gzykb
-	g25wKe681dUWTxFbSertwZs9lwF7THghQ6wp0od0t3qqhuuR5cwdBhrLIJCRNLwEyn5OLP
-	uzBeWB9O4evAZ9dGm6vIKli77iNT+gQ=
+	t=1798604624;
+	b=pxBP7nKamCwYcr7isUtbDEY8UxDmrR67p+RddwPucBpgnrvCebrs8gCdWvp24HXqGd/1Lk
+	UKE8sMRvIg7yNwSxUTC8AM6s4MvQ261QvHEao3LtJm4nfzjviOL5tq5LQ4QcudEtBK9ZBO
+	EV6QsKzVybN2M1/bcalAvDeSDYnuOgY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798603082;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798604624;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=iI/3ifE1h07ev0+/BWzrHdhlqzYUZ9GUaWOU6HfYJZg=;
-	b=hnOA3FJcTy6Srks/Rw6U6VLdhAgM4loTsm93+kWbwA70L3mWtN9CLE3+oUSKDqT0K5F/hu
-	4KVqXCpVwBpQ1Z6J39vQMrpustLI0TMQLEX7z7ikFzlDxYV5y7rPLH0ziWZEb2Hntvx65R
-	ezks90f5KdxwiqrHX/dIZzae5IWUcwc=
+	bh=UhmtzT0fUPXPwICoIZ52OXLN0Y9wq78a2QxGjfY6/Wk=;
+	b=YKlwF/va+/qI+sqxnfXP9zo2dN59Aj9LiA4SCIWHUm6QWRqG0OEtnP8GAnnaWxiJaVX7Tp
+	BeptxJV0U0+cONgetNBt17T9CbCr+fdZpdHfTkUUgUhL/JFxFWRcUAw+mOqN25kCIYH0zN
+	abvbkUPSz+AFuIbSRgWI9CBt6VUxlcA=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=r6PXNznU;
-	dmarc=none;
-	spf=pass (imf27.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cSAvYgGX;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AE592601C0;
-	Wed, 30 Dec 2026 03:58:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9B61F000DA;
-	Wed, 30 Dec 2026 03:58:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798603081;
-	bh=iI/3ifE1h07ev0+/BWzrHdhlqzYUZ9GUaWOU6HfYJZg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=r6PXNznULxx+0yKBAGbJKrK5M8+xUk4NgzGi4SK89Jq8f5kYIYAvOLcY4yh89IRtO
-	 XDdQ6zWBTQ+Z1VaHvwSRkge75fuWdEark1tDol5X+h8JTGC/EpcsRovVduPGSorl0D
-	 XwmQhXm5BPIVa122S4inO5SehQedkBYY85cKmCIk=
-Date: Tue, 29 Dec 2026 19:58:00 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Qiliang Yuan <qiliang.yuan@linux.dev>
-Cc: Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>, Vishal
- Moola <vishal.moola@gmail.com>, fujunjie <fujunjie1@qq.com>, Roman Gushchin
- <roman.gushchin@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] mm/filemap: read ahead for mmap readers that
- move backwards
-Message-Id: <20261229195800.4346e02d6ae8285f37fe9737@linux-foundation.org>
-In-Reply-To: <20261230011901.1318728-1-qiliang.yuan@linux.dev>
-References: <20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev>
-	<20261227224653.0c5013ef4c3e02f3748ab255@linux-foundation.org>
-	<20261229153410.abb34894482769f02d9bcef5@linux-foundation.org>
-	<20261230011901.1318728-1-qiliang.yuan@linux.dev>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by sea.source.kernel.org (Postfix) with ESMTP id CDF8040507;
+	Wed, 30 Dec 2026 04:23:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D6181F000D9;
+	Wed, 30 Dec 2026 04:23:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798604622;
+	bh=UhmtzT0fUPXPwICoIZ52OXLN0Y9wq78a2QxGjfY6/Wk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cSAvYgGXnew4Q/tskzSKim70P5U2mT/m66nLIOxeHm9tK9FpnxTk4g1oMRTXl9KdX
+	 xDOMhzLbyHJGLdiHdeVnX0VD1hMDCJS7/w/0BF4GUIQhhddnf2T41WpenLrI9KahcK
+	 R63XI2APMue3B2cXjR4+x+HmySBBrfvWYfFwPr0eBokeunvv/RaYxQtY0VPYfSDeg2
+	 gi3/5EzQey8veaqtJbQSV9XuwF/uhri0wIpBYh2b7i5PiMiDQSZJjbxenlWiZDi5Dv
+	 KW8lszml5VdbcK/XKPTw9OrsEcTscdGgvXPgMoDMekRppbPAJppK4KdQc1ug12MqU4
+	 EnPMlWiaAm6yQ==
+Message-ID: <sashiko-outbox-292290@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] selftests/memfd: fail run_hugetlbfs_test.sh when a test
+ fails
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Eva Kurchatova" <eva.kurchatova@virtuozzo.com>, "Hugh Dickins" <hughd@google.com>, "David
+ Hildenbrand" <david@kernel.org>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Shuah
+ Khan" <shuah@kernel.org>, "Mike Kravetz" <mike.kravetz@oracle.com>
+Cc: linux-mm@kvack.org
+In-Reply-To: <20261229042234.4184020-2-eva.kurchatova@virtuozzo.com>
+References: <20261229042234.4184020-2-eva.kurchatova@virtuozzo.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 8B29340011
-X-Stat-Signature: xwtw1yexogqgqen5offnuihhyifmgje9
+MIME-Version: 1.0
+Date: Wed, 30 Dec 2026 04:23:42 +0000
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-6.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1798603082-450319
-X-HE-Meta: U2FsdGVkX1+mBIhp5NeBWcCA95x0J1b3Y+RfWMgUOgj/gITXbjc6aH4Ubut7V1nJQVyREHiPrIbQUaT1drJOv/SCYYaWu/Oq3qTG+pdSFCgpTiN16qqh5pVSfqWBCYvd5R+WOG4IBcwU/kY6bDGQ/Eihg8FY0vInjI9QwlzcqZjW8W0BgR2tu0sTs/RcRs3a4+JkE5L/tEsg8PWg4WTbhrK7iIC1t+tX6mlhfFOXBJBRNvLCgD0nwYzkgcZpaSkfxedDbIslq1GpxaSwhrcyQf5V95nuGQkq3h/zkpsDbf3SNQ07e6FZTx8IuJdXbagzNLx7iBcvG8S9kfK4m4bUi6Wf9yOky5wLfpcqrkMNMBiZ1i+tIXdGts4uxH5qPiPdQlhcOsUN92lz8A5YtDIqGHKPzO6XYLn4DNJW7NTKz2qNqFYXL5DKvMxnjaKlvE8AnHkvkFaUokRN8mzxaEdb7SxvOf3sExFzyTBDZNqfikS9oCy8PdgPQ8vSpAfjvfwfl8Bn0QI/ATt/l6s9p02f8ZbfvWmNck2DPi/3dXHQ2IrKn/VXGWoxEH6UjV/Xvu5i24eVC2rkKAOQg+QjU0Az0vDVlOErwOvFs8Nr0pJD6e8kgoV/WpzVXoC9QyciIoiYg9yigcjKepN53ziDRleYOJ9fsioQRrQpUetpmR4W9EZTvd4Mx35Rg59/OcmlwzJVobTOhO5+htNCkeWmymFO1vk+7vbpfgXgoHHtWnQxOJtogWACv48cbfPambIS//d4vUh3Q8cV0szQZothk9wTPqjDRMFjxIe37eX0F/DdWIA5V8C+oxAa4+DzNzxQD0mf7MW/zH1vYol5nQZtLFMwho2OzD7XbDaqir3wY6Dy8qpLeAlRDB1hwc9/jpHfzoG7STuYwcxUif1jR5QVgay9U9rnYl1XVESrCBjHaKjXifaVd2yZZpQaHK1GHFlXjIpfgZk1uWivlAR9YdfBIzm
- 3noYqQg2
- O9f/i8wzpUfdrd8IdnAVCUgtnIhoO3JvaQ2nFxwX01fMW6vm4t7rJJNK9A4N3P6tC5crIphja0LZeSWg3oqfpuSzvw/EEN7UaFtS54le8UinUr7zFPXYW1pL91FIyx13ixk1eOjSREOgzQKmEEu4jb1OpYAzR9c2oxrFenwkNyxR/OP9+kWXdYPVRXknlkTs7ykDOavFrFiRJG6fivgymG0zyEDXuk7Js/uiYDEcmAxYVWaDKns8iq0FLTBdZiRyxsBsJ9CXaQsGWiGxjnAxROyVv2//AnrUeJTrsC7WlF6issuXT+BbG4uUULKTELceHI5mAqMT5f//0jdAQ5oMuJ7eT4tS+oz1TUNqcg2N+MUPi2+S/Cq9xr18gYV2zgU/7atizCXZ2aYACfNL1H0N0pOWl6tGwOUbWR9pJ3NVRjAScpoZFxzbnGDGVz7+V0VY8vJXc1sjbXrWMhtSzcNZhMAW/zaXJ4TuOW9AAcZNgt3mbHRbJPgi0y08c4UzNswJRlrLuuH+lvd8dlxeDT2NDm4DugMNOgEyHoDDBBgI8examYIy826EX+AbAFPGKn4ZYCPS/ASd6jc+N+A6G1EU/o9LPW3HgQ1c+cQRp
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: g1bci9axozp87aqwam8dqzqaszywgpmn
+X-Rspamd-Queue-Id: 00EBD140002
+X-HE-Tag: 1798604623-251074
+X-HE-Meta: U2FsdGVkX18KY9ZZN8V17u99Y4mZbS4GF1pR/bmqEAXo1DdE3xI/N7VA0COzZP3wFNRitv2cqphRIgatd+KGzxW1ERVK4fDVXYSGS85XM+oBK1VotUAf+TmJGgwI93qch3U3BFU6ZtDHM5jg4Kbk/zY7V6izd4WTXIceQvAkTHFYDxY60vClRDpTT47hXFLa5oVuqNUGDIvtc3SEhQTnVYofbBhfM6Q9Gar7eOS+TmWo8UBKGbg6wvaVfAD72n/T8yvqxlm2n99eBxlUMp5zHvBrh3/794b3VneR2IY3TSnArjMoxDhih4sRSXRMt4aPi3TBdka3pWv2WtK8rfiIcMZuma+F4J4YP1RxRpfHncw8GbkKs9/N5tx9fojr6iRmVsA8AtCeiK+4921Vv3LcsFZUjf8IMBkUoQch182ENoD3oUmIIGUUarxvQhY2LLT3wilczFkQY9ySD+WyPaKz+mvnfc6DLOvSYWQzpC8b17zPoqr1JHk83OQAerzzxVevGG3yam/VzUlLgUOBaih1Yr6Y2mph4wsAlxR1FuEHd01hRNPjf61xxrxcSHJf3xdEz3BsJji5OD0Fw1cbOLMgUv6EGjJhQi1DcjTl58lO6g1GYyB9kqwcufgBHuDQ6A8DeObvMO9qtLJzfp1fw+ob7lxl9K16SZjnGv+L03sc1OMGiZ/eQAXNVnyNhkVPG4VJMYZOn2DW5JlcaXrgJRHtQd3IptA8PMzMYWu0jPqKp9HuhiUe/6zDyWCWd4eCeImP/Iy8rcO5KqnDE8u/5pMu2hhXnqsut39dpk58PfY6aFzS/CQs6uRn1l3VhTPsO8L8r6tC6TBr+YKJZ/EmKsK4j3SCub3P4kG4w8lJ0/fkktigAhColmYNwPB2aQTxo/a8fUgPSfVS8tunb1Dzim4+6o6ty1t0v4PswUG/QZ3ePtaC5qVdkhq+vvkAdTHbC8j2Bi1QbQihYdrcnomeoCx
+ W/qgpW4n
+ 6dydPZwKSI8D4ghXCaNYxDndTbw9ikiBoRzt7e2qQV2JfGbNRqSlSfMLihiQR/fqTEthg3hf097bmUHeVYRdaH2HFJmNMfYyuI7sxMb5ciPBEdxhrWYXk/hjg4aATRyxczoOdhAWUUn6uz1Srrxi7R3KMkoZ0zAaWwr77PfRnhRXnrjRI06RWuorv3by2zMr7z+0BFd7a6y1jTgRS0nKG1UURrUcg11erE5je2pkhVXLpi81zRbLAJgrYeFvfL+yGnsIus6qYPjAqP8uQ1n/5Y8Ih1ywjHk+7H8NOwKlCaER/ph6QYgLDEfbY1Cc7n2E7WX6RfZ48+oOme0oCqUJrNUaihUJpEG99uzdX5t1mLH8sO3+4FcgGOPFSG72ZWXZ84DU2XrE8nXlPQHaY+anZjzcBBvLVp1uE3wQ3c3i/wCW7oXL99Nv3xHmyH5vOZBvZ9YPqF30IxGNz1JGyGNthMMGYFuGkxJyoESsEmE2DPzCTZVjUlPYctn6gsqbmVd8bGxE+IyMX8J7O+L1aCIM7a3Fwu88w0bJ6R0WcYu9/zsoE+MPwgX03Q81tksIj60Zw2BJgf2KbNQRxqZ8yDDWJoCI4mDWRxG8uHnwzW2+mfSeMb2U6pPTBtiSi+7VMbwOKeN90o/0EXpAswXU0PevCOxFKgbwe5OI2RAvjdp5xEomF5dFktN+bose3lUsnl4mRLnplpQXL4NEj1R1SVYU8NmstXMl0hOh5jETZJFsbRBj5zHfIqTc5UppGWU+pDLlz/oS3qqAYTP3LxfUOi8S77Hnf+GjOb2J8nzdr4L7GQqrsopvBIm5GltEfN8IQbesCK/sOeM1n4jYPDQhozM2LpTvDz0NndMcjVrby
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,74 +97,77 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 30 Dec 2026 09:19:01 +0800 Qiliang Yuan <qiliang.yuan@linux.dev> wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] selftests/memfd: empty freepgs bypasses ksft_skip and fails
+  without hugetlb
+- [Low] selftests/memfd: Fixes tag cites rename commit 8eecdd4d0402
+--
 
-> On Tue, 29 Dec 2026 15:34:10 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
-> 
-> > And boy I agree with myself now!  I've done ~7 rounds on this and every
-> > damn thing I tried ended up regressing some other case during testing.
-> 
-> Thanks for spending that much time on it. I ran into the same thing.
-> 
-> > Qiliang, am I correct in believing that we've never adequately handled
-> > this access pattern?  That there's no known previous kernel which did
-> > this well?
-> 
-> For MADV_SEQUENTIAL, yes, as far as I have tested: it was already slow
-> on 6.17.
-> 
-> For MADV_HUGEPAGE, no, it worked until 7.2. The 2 GiB walk took 1.42 s
-> on a 6.17 distro kernel and 0.53 s on the parent of 0b9c0aeba938, with
-> read_ahead_kb 8192. That part is a regression.
-> 
-> Without madvise(), current mainline does fine: 0.6 to 0.9 s and 514 major
-> faults, because read-around also covers the pages below the fault.
+commit 9e7187f302d2081515f1d463777c84bd7f3675ab
+Author: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
 
-Have you done much testing with MADV_NORMAL/MADV_RANDOM?
+> selftests/memfd: fail run_hugetlbfs_test.sh when a test fails
+>
+> The script runs memfd_test and the fuse test on hugetlbfs, puts the
+> huge page count back and exits with the status of whatever ran last,
+> so a test that failed or aborted was reported as passed. Exit with a
+> failure when either test did.
+>
+> Fixes: 8eecdd4d0402 ("selftests: memfd: split regular and hugetlbfs tests=
+")
+> Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
 
-> [...]
-> 
-> > I'm presently trying to find an adequate solution which avoids adding a
-> > field to the vma to track corner-case readahead mmap access patterns
-> > and which avoids newly introducing page-table-peeking into readahead.
-> 
-> I tried something after your first mail that needs neither. When the 2 MiB
-> range above a MADV_HUGEPAGE miss is cached and the one below is not, read
-> the faulting folio, then the one below it in a separate call, and set
-> PG_readahead on the lower one. The fault that reaches the marker reads the
-> next folio down. Misses still count in mmap_miss as they do today, but a
-> backward walk hardly has any.
-> 
-> The walk then takes 0.38 s with 4 major faults. A mainline run earlier on
-> the same day and VM took 16.85 s.
-> 
-> It is not free either. With 8 forked processes reading a cached 2 GiB
-> file at random in a smaller memcg, it reads more than mainline (medians
-> of 10 runs, 20000 reads per process, measured on an earlier prototype of
-> the same idea):
-> 
->   memcg   mainline (MB)   marker (MB)   change
->   1536M             928           981    +5.7%
->   1792M             729           840   +15.2%
->   1920M             547           622   +13.6%
-> 
-> This comes from random misses that happen to have a cached range above
-> and an uncached one below, until mmap_miss stops them. I can send the
-> code if it is useful to you.
+[Severity: Low]
+Commit 8eecdd4d0402 ("selftests: memfd: split regular and hugetlbfs tests")
+only renamed run_tests.sh to run_hugetlbfs_test.sh and dropped the
+non-hugetlbfs invocations.  Should the Fixes tag point to the commits that
+introduced the unchecked hugetlbfs test runs instead?
 
-Please do.
+  Fixes: 1f522a485660 ("selftests/memfd: add memfd_create hugetlbfs selftes=
+t")
+  Fixes: c5c63835e571 ("memfd-test: run fuse test on hugetlb backend memory=
+")
 
-> I have not run your patch yet.
+> diff --git a/tools/testing/selftests/memfd/run_hugetlbfs_test.sh b/tools/=
+testing/selftests/memfd/run_hugetlbfs_test.sh
+> index fb633eeb02901..083bd72d9d414 100755
+> --- a/tools/testing/selftests/memfd/run_hugetlbfs_test.sh
+> +++ b/tools/testing/selftests/memfd/run_hugetlbfs_test.sh
+> @@ -57,8 +57,9 @@ fi
+>  #
+>  # Run the hugetlbfs test
+>  #
+> -./memfd_test hugetlbfs
+> -./run_fuse_test.sh hugetlbfs
+> +ret=3D0
+> +./memfd_test hugetlbfs || ret=3D1
+> +./run_fuse_test.sh hugetlbfs || ret=3D1
+> =20
+>  #
+>  # Give back any huge pages allocated for the test
+> @@ -66,3 +67,5 @@ fi
+>  if [ -n "$nr_hugepgs" ]; then
+>  	echo $nr_hugepgs > /proc/sys/vm/nr_hugepages
+>  fi
+> +
+> +exit $ret
 
-Not worth bothering, really.  Let's find a fix which uses the existing
-readahead machinery without introducing that pte-peeking.
+[Severity: Medium]
+Can this turn a missing-hugetlb environment into a hard failure instead of
+ksft_skip?
 
-> I also have to correct my cover letter. I said that loaders copying large
-> files out of a mapping hit this. I have since tested memcpy() of a 2 GiB
-> file in chunks of 1 to 32 MiB, with 1 and 8 threads: mainline takes 0.3 to
-> 0.4 s, because the copy only runs backwards within a chunk while the chunks
-> themselves move forwards. So far I have seen the slowdown only when a
-> whole file is walked backwards.
+When CONFIG_HUGETLB_PAGE is disabled or hugepages_supported() is false,
+/proc/meminfo omits HugePages_Free: and leaves freepgs empty.  The
+earlier "if [ $freepgs -lt $hpages_test ]; then" omits the empty check,
+so bash evaluates "[ -lt 8 ]" as false and bypasses "exit $ksft_skip".
 
-Well that's the access patterm we're trying to fix, yes?
+Execution then falls through to memfd_test and run_fuse_test.sh, which
+both abort when default_huge_page_size() returns 0, setting ret=3D1.  With
+"exit $ret", the script now reports a failure instead of ksft_skip.
+Adding a -z "$freepgs" check before -lt would keep it skipping.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229042234.4184=
+020-2-eva.kurchatova@virtuozzo.com?part=3D1
 
