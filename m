@@ -1,93 +1,144 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B8356606A68E
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 08:33:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D7C8C606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 08:37:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fj8YRkHx
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wWF3UrMM
 Received: by kanga.kvack.org (Postfix)
-	id BA3FD6B05B2; Wed, 30 Dec 2026 03:33:38 -0500 (EST)
+	id E066E6B05B0; Wed, 30 Dec 2026 03:37:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B64136B05B3; Wed, 30 Dec 2026 03:33:38 -0500 (EST)
+	id DB7B36B05B1; Wed, 30 Dec 2026 03:37:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A79D16B05B4; Wed, 30 Dec 2026 03:33:38 -0500 (EST)
+	id C7EB86B05B4; Wed, 30 Dec 2026 03:37:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 7E71D6B05B2
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 03:33:38 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id A44776B05B0
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 03:37:52 -0500 (EST)
 Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id D675F120B4C
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 08:33:37 +0000 (UTC)
-X-FDA: 85599985674.21.DDFCA7E
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 0E5F410000D
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 08:33:35 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=fj8YRkHx;
-	dmarc=none;
-	spf=pass (imf14.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 1A16B160AAB
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 08:37:52 +0000 (UTC)
+X-FDA: 85599996384.21.C404553
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 3F26CC0005
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 08:37:50 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=wWF3UrMM;
+	spf=pass (imf10.hostedemail.com: domain of matthias.goergens@gmail.com designates 209.85.215.172 as permitted sender) smtp.mailfrom=matthias.goergens@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798619616;
-	b=UCGAT86SYQe/GFmdpIf3r4QTCUPCeY/QiYxeQrojy1WCHgAOVTPRCsXSCeNVbnTeCLo/EW
-	jK/vkkGFFxJrybjCNp/13fBwPj1QI3XTMj6ewWJYLjcqVlDiWvQuWEoty0AIHMaNxoUJlN
-	z8H0XcEhiCIp4F5+6crdjD/Nul98yZs=
+	t=1798619870;
+	b=k0vtcc/nUkovW6DkancJItZ1zY9CN4x2bb7zC9emNCQchyzM4Qpe3kMxrW+WGRFCKFW8BU
+	Zqcnygx111S9NDFpCrbj/GHmhDShX8zlc4jpiPxoRlAot2KEqZL6Imryq8jEOtli8nN9iM
+	wjo95LmG804tV4cq9Mo/9Jv/ejS5aLc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798619616;
+	s=arc-20220608; t=1798619870;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=UaFAymmJajZdajPWrbtmDvqeG5mS1x6XJtbl1dGDfGU=;
-	b=X5sCbUkdfG2g5fyerkWdJzmBg7ixwjugz635RZylmgWicLBknGM/QdTShb/aY9dIKRO/oA
-	ePtoZyT4HgbFYMNLUOh498m60cVeGpvszzaglZ8YAsmaauePZ0DFD15cmR4G0nP/IwUZEn
-	tVbzVYh05xtVoLL5jZbMrbfXf4iuLcU=
+	bh=lbQvKwiwXfd8pVMsr8zkq8yjWVphW052x1/5Hgqxc6Y=;
+	b=mC9vY9zGQmqwWgQeUMFcjP+UnZln88P2tDe7lHwr2waYTWuSCrGzG/Wuj5GHrsROL1eZz9
+	2621mOZRWFrSokuOMAnPkiH6bIdNf8KQKJ9wDe7e8Ue7/OTKiS+lwyBtWhRsPFlp1CIbwI
+	yGF6N5zKfSW+fPWn6iQ30NsGSoVEbzg=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=fj8YRkHx;
-	dmarc=none;
-	spf=pass (imf14.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5D5C3618BC;
-	Wed, 30 Dec 2026 08:33:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD6B31F000DA;
-	Wed, 30 Dec 2026 08:33:34 +0000 (UTC)
+	imf10.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=wWF3UrMM;
+	spf=pass (imf10.hostedemail.com: domain of matthias.goergens@gmail.com designates 209.85.215.172 as permitted sender) smtp.mailfrom=matthias.goergens@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce1a6b24b52so3725243a12.3
+        for <linux-mm@kvack.org>; Wed, 30 Dec 2026 00:37:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798619615;
-	bh=UaFAymmJajZdajPWrbtmDvqeG5mS1x6XJtbl1dGDfGU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=fj8YRkHx5bpl8sKl6O+0YVAkiE2I3I2gUP9d6a5GGBZV1a7ShekW7Yy9w+1EFXMiK
-	 xdfyPQCBtRtiA0aHqh9QbY7Au6Og2JnSpRRcuWmOrL6dBznpU4BEtTzTjqNf7wMM10
-	 PSmo6uVnuHDORH3vhSsq8e17xycqHrBaZ5il7jTI=
-Date: Wed, 30 Dec 2026 00:33:34 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Qiliang Yuan <qiliang.yuan@linux.dev>
-Cc: "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara
- <jack@suse.cz>, Vishal Moola <vishal.moola@gmail.com>, fujunjie
- <fujunjie1@qq.com>, Roman Gushchin <roman.gushchin@linux.dev>, Usama Arif
- <usama.arif@linux.dev>, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] mm/filemap: read ahead for mmap readers that
- move backwards
-Message-Id: <20261230003334.4d30b870379931145e9e3b7c@linux-foundation.org>
-In-Reply-To: <20261022-bug-mm-mmap-readahead-descending-v3-0-30401a597474@linux.dev>
-References: <20261022-bug-mm-mmap-readahead-descending-v3-0-30401a597474@linux.dev>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=gmail.com; s=20260707; t=1798619869; x=1799224669; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lbQvKwiwXfd8pVMsr8zkq8yjWVphW052x1/5Hgqxc6Y=;
+        b=wWF3UrMMaqLm46XQXU+ecHw3TQI3AX7nVU75J6uKZSnkBr5MkSczZ4xxXjTmlx9wkw
+         hB/ryT1ugfBQec5a647uRk1vQ2VD8gizM6CH71BQbZCZqLR9j8/hUkmVtoBnuwhei4xR
+         UjFJseINRLzONObSoLbBnyiCZGd7JQgwPJ5LbWg6rCqOjGc1CAUDX8W68fqNSI0ZHeky
+         aCPjDUD3sXnRUwJqG59Ju+YS8G8v4wRaWiIX1lOYzty7iDW4NFFwSdhWFGdeJB3NOErH
+         buUG+FKllaQ0LlYxko09g0i7JC/5u7Dp+ZJqlcRlpbtBeKpE3ewUfe6YzEmRqUGlNJ4U
+         V4jg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798619869; x=1799224669;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lbQvKwiwXfd8pVMsr8zkq8yjWVphW052x1/5Hgqxc6Y=;
+        b=vIq0zESglR5cxL3MgXQj+JKDOdqwGccAIdUooaFkJJOibLpQqU9JhwHmXEu4ykAOdc
+         AyTPLKUY2/aTEf5ppciggzdX7ETDTv48X+Vq01fYHC8kq/mrO5YE+uBfTq6OPydMQfme
+         TRYB8CH3xApGkVSr2kN1HDjrxK1XFP3HOgXyt1sDuOc/ctBnM1oB/Yofe3LlNdQAj3cC
+         XA07dYn/1MdLdkV10ko8Lw2INigy148jRsK2icfUHhSxKVsYZiJJ84VnE10IdtxOkX7C
+         08ok42NSz5ttQCXMFplSzLE2JcdUfzwTb6MkV3AU7hDl3kUOnrwGDmxnM1v/4Y0KlOw0
+         FrQQ==
+X-Forwarded-Encrypted: i=1; AL+hErFzGXvxcWOUp2tym7QOP8XTb65B2mIrbMBInCoadcefwMDthcZzKLqhxLApW4uBvjEBHl2US7M7Pw==@kvack.org
+X-Gm-Message-State: AB4q+uExmiaLd/CJrNscZ/lQ6lb1YiNRceqin0Vo7xc7iEi/H1jsC3eN
+	JfJs9V/HVXlaOD+PvItaJ5VMzfQCUBVS/fyA7dGCGs9uAtGkU6wljKKe
+X-Gm-Gg: AZFdTZdPsUNyvt7f/KNrLkVtd2TpIXLCqWQODH6q6/hfxIgmm9dpN8SG2sy6KBFUyFh
+	S+um7mW+uqj1A9/Tg91QykqaBYPYMKgJHyDooS2CUdKyZwl2FVgK8SuYoD3jHnwvozrBOohCGq/
+	1SWIzi9h/SyaahnmZfvxq0P+sjDvhPVipWuMSXON5p+xRFe7giXTkK/cMOsDQDdNgWnYWIk5lpd
+	/Rv4lNORPMo9znoi4CH844J52xLnIBtPSJWnNu+tHOM5P+wY5hZ2HJyTaYQCy/PUFcigHu9sOcv
+	R6t1I3losfK13jugx7ioDeqxrtVtfRY8YMz5m2HbXvOGguot3KtHNBEOQs8KaSrgpDp8B//q3I4
+	1sJO5H0qb9GcHbmFRmro7IPJk2nnzmGGsIuFNAJbw2IS9FRu7FBNS2KsqcaOIXAaqqnH0jtP3ii
+	KO6IM12oCPkVHC3Uh9XUJz17PTyV5JqdyZvAws5ogFa/MpX2fxv35TR/j5ATIBOO7709t80/Q8Q
+	zu1uT4aaFOhkdyPf+6YIU9vOuXw+qAA1oSaKktoEx0qoL+kMsN8i/XyBcFIaE8ll1ap9HjA/fQV
+	v53eTM6ZlM605uvd1MqhaIfHWErcOUdqpYBmyg+8t1ovoKy7bJF4YBuamOvowX78xUVPhM5ddMz
+	9EKMXBuMx0s/khaChQd3PNEYnq7PdqNmE5NUxfIKqMvKb6bjFiXpizEB5JYbr1fAqF/CH5NsxgY
+	RlnRjJ40hWflGnceLGvJQUqTCrJVSkULvrK7k=
+X-Received: by 2002:a17:90b:4407:b0:3bb:73bb:766b with SMTP id 98e67ed59e1d1-3bbbb7ca330mr19605263a91.65.1798619867558;
+        Wed, 30 Dec 2026 00:37:47 -0800 (PST)
+Received: from spider.bream-herring.ts.net ([103.6.151.236])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbbae813c7sm44463894a91.8.2026.12.30.00.37.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 00:37:47 -0800 (PST)
+From: Matthias Goergens <matthias.goergens@gmail.com>
+To: chris@chrisdown.name,
+	baohua@kernel.org
+Cc: akpm@linux-foundation.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	david@kernel.org,
+	ljs@kernel.org,
+	riel@surriel.com,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	harry@kernel.org,
+	lance.yang@linux.dev,
+	hannes@cmpxchg.org,
+	mhocko@kernel.org,
+	qi.zheng@linux.dev,
+	shakeel.butt@linux.dev,
+	kasong@tencent.com,
+	axelrasmussen@google.com,
+	baoquan.he@linux.dev,
+	baolin.wang@linux.alibaba.com,
+	minchan@kernel.org,
+	oleksandr@natalenko.name,
+	bgeffon@google.com,
+	steven@liquorix.net,
+	suleiman@google.com,
+	yuzhao@google.com
+Subject: Re: [PATCH 3/3] mm/mglru: wait for a memcg that is changing its generation
+Date: Wed, 30 Dec 2026 16:37:37 +0800
+Message-ID: <20261230083737.1124155-1-matthias.goergens@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <azPtfWob3Yx-uy2K@chrisdown.name>
+References: <20261227122107.169580-1-matthias.goergens@gmail.com> <20261227122107.169580-4-matthias.goergens@gmail.com> <CAGsJ_4wh-n6Yx=wYu5zHZWp3YwiYV1sQsSOoNpd64-fHOz0Mhw@mail.gmail.com> <azPiyPY3JBbt9Kwk@chrisdown.name> <azPtfWob3Yx-uy2K@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam04
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 3F26CC0005
 X-Rspam-User:
-X-Rspamd-Queue-Id: 0E5F410000D
-X-Stat-Signature: ertogrnf5oxojqy1i1exu3d5rxwzgib4
-X-Spam-Status: No, score=-6.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798619615-311063
-X-HE-Meta: U2FsdGVkX1+Wlfc1AvxG83yLGAXVi8XZ8cX5QX6cL1RzGZrDQFVWXwB2NH9UWptyErt/fHoBpBEjkn35H9u2eWyjfHoOuILnJr0qeII85ncvdOxZV4nKN88TpzjJsqj408jd2yUDmI/PhUAbDwpsLPRJhfSEpJ5c/49ncJeB3Ar1bPGCg/YXXBFQvfVN6F9xyofidA0CTcRut8lVcKRbqHANOGmDJAI2tyxRu89sTtgdPvuC4MtpiRSV481VABlM5bNL2ZTUVdtD+8v8xcJX/JIhU+6bLmlYnFN2xLdMl6Cx+uIlfN2cxdOPW9/A9d/rbMrjmAZ/GAIa/yUIqeRpVLtIkAbv1hISrb1ErVvtRGoksG57zsyPS5Cw4SCBh2OTXhb2Vt2atKNRoNJ7tE0eL9bfyu21zNwiKOmIg8OR/l+h8IEMLSRQoVmpZx7pPRbqZv7HLCpFyl4jkOpGatRn5axG1dS+MCQmvAZkF3dtsUjN/V91XreymLwxLhHSDudICauoKZaiy32R/PTQmKCFdEUwVzBwZq1PPEXCPCNE75zDaCFgUc4U36k5SyzjY3euV6zz+kI9nJRvVIitj0AVnATD0Bm1zMkYnNzbNgrCNWfZsZTfSLObJoJ0aPvZYurdE9Jqv3UlfSIaPrGabSoTj5JpZvECrYj5waOVZrlL03KoQUX+JW8qfDvMv/CuO1oKCdPAfj5wYOsoETjq5Nu++QeeKeQAEQtChfk7eevwaWbo4rwBTSgk2kR4cAUNt/wWRV7ViSi1/fIxtStA3OxYY2ef4Km1af6fdKNcd+zpYnOVzbUY8Q4FrZq+Wo6H/IqbNw0DqWuppRfLnjnKi3XJPJgizw08+BKBwzXZhjuf2sPhLGP2FwSc12LvTqnV3AdGwGmZTjFMsQU4yVq6NMZX7EiSZILX+OdsVZFuxHh4NvRJffz5QwDo5BiGtnLkfOPYpysLChkcaiD6BMij1Ly
- EzSV7Jbi
- isM+MqSAYLdRo8ZjKpSHSPg5cMujaMNNWs96Chj6C2zSEBxHg4cLTdtgzaZd4YR2J2438n/xFyLG4J3R55NYRGtWlSwfbbORE2Le4wLJUamlsJ5L1NPgpGDSey2lqHvUgXpJB3bE6I6xGtqn/mL76L0SEguQuNN7c8bJoMfEXmUZ6ysc/lKOpLk8axSxZe035ombib5YTKfOSmY8zTun7X9TwAb9/z+3CWG1mdSU/r266l/w9L4i7qX+Dv+b6nvTHxz7UCRyHmr0DhIQKoD44r/Y2bSyO2bOsCr7Ao8OeG5vKCyOOJA8CGHxlqk/sO688u+fIS2xHzUqGuXL7Kvnmx9NHQVtlO9BTLr1HiR69ipW3ilXB/ih/LJE5jpKeaQxviEztbEM2HgCjfmisdY6MW+ZsIQ0isI6MkVuVzVKETmRRbqO1nojrQNGT6c1Sd3J335+mWWRcSE405+CdhLN3DBowLFEkxNDH138L4e7pFXZWgwNmg6w6YpEL7qQEl03mVZQd
+X-Stat-Signature: tpbre8wx3giwuf1uestcf3zwdoxa14wq
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1798619870-115840
+X-HE-Meta: U2FsdGVkX1/AhIkygx/w0mYN3gbzUTgReFibAJ/BhbUBsMDwYgTW9bct4WIsI+ntFqItmdNf9qgHWIPE5BrnagWl0BVaGstaDXDkTKidKHjTIiH81BM+2cZiFlL1BaP7ZHJG3pGdyn17ISS3Fr8TJUPFiXnRRfm9Q3AuaSdEsBenRDX3QCjb+03vc9cPOj+DAignSorvHsISFeaeLb6PJ1gwP9pM/3Xvsni42sPjwito8KebPHjgHRN9NqFKkhODwt6JRttO4NEXbPr3woDDY3P6tgnUUbEMk56YnkwrKMoLpdcir26aZkb3YHXJzr5nw9WngG7Y7vL5A2GdFaNkvyw6ptD2xB2Kb24/oZuB93t3TgDhSuvKA+iVOh0hsfqSRxGL3/Jp2OCO2332EdsTIGWuMTsyk/rwXt2Y6bFhwuc+4LVeNlf4Xtx9EnHvCy6OVsE37wyZOVa/bBaAHfmqQ0SrmkpiSkODP9wYJs5cT3KCVoJcNDZIKxqisJbnyHMD4i+S8jay4ckBoMB6fh9chE6wuxwSas7Y14PJOFSEvvvvlXX+8dGOtjIy7lPKrZrjiV/u8vZE7NP0KR+U9RcmfvQMCB2kcyEvkBnjpqJQWGpJJjUS5SeizB2E5dA6P6OB3d7cj3CJalrojebqHPAhwTVu3kxMhdbIv+NXvtR1c4hfXYCLc76o8VQkywiaNGXgl7PtcHuHUFuQjwgSW6WO/Mc8I/YTQ+F/3Q0Hyu5pVVyIej5TWUaj6hHdpDeG/pvGAMDQJnl8FKHMBTt8xtx69RqfCurkWOmfaOmnmaCk0iZfMRKBAhpfl1NoTda98cYJXi4Cmj83D0FV6+lhgfLGqdextsdbveT343E9Dzau4Jd0i2SgqtiyagQhU7PodxLKzx4iatTp4XARIuPQYbuC0glB+d1jOHJ+h05W1uLxXInGqWwIqdR4P/MUg6oR8kJQHNnKgJ3f939ty8CoBOe
+ dEGMNQVc
+ 8RdmDq3mUbjXSVnNTnmdbvxlF5f8GPzKhgsPWb/goxGHHGmpXjfTtZKvIPvicPwS/ghoYf8V5+vhgnWVOdXOiNGUX97xqZTP+a9wWef+of5sxjk2L33pwEzYT92tZMzrO0Hq+k8cYDrsRmV5NLSKbNnsW/BKRR014rX+Ffl6hyvLhb1l5XiYdfdzIbe9hEmhtng7lAEX797yLSVglrDlVyJmCrqBP/ytemBXZuCr1OR7H/1m1USNmECc/urspcZiHV2VnJOmoPkTIeFLdfU6BiH+xn1Oa9xfP+rt/UV6yTvBb8niVECREcRnVi3bEymADxThXCj3g2tH4OmMfTtVT/63Hyix23aoSjnVMWJN9LkELHvppB8tny/JP7DF6K/Mtnk3SC9qYKDHJn8D+cOmI4ddRU0JvIN87FL+GKjylnT++U3JFAkC6eGjTLvf0DpTRD58XsGmwAeGb57sbhiDcBC+BOeW9i2OnYzow/oSEk+Ob7xuInCFiwF28A+FfhKwnE7W85g4N8mLKlKoO+Q9AIBAQ6nO/k5FzI9PaL29OYV4Z5MfZ46TEoB/h04OEOqlfGziVWLc0zCj/N8ODDPlCEv1dVNI+k+9AiYIq3neTFWE0Y3kLHMgp6RrFNhFOxjJSmH9lNVICdfcYZyH5yccIVvHYw4co4zXNPcr+sss8frnioks=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,232 +147,52 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 30 Dec 2026 10:53:08 +0800 Qiliang Yuan <qiliang.yuan@linux.dev> wrote:
+Hi Chris, hi Barry,
 
-> A reader that walks a file mapping towards lower offsets gets almost no
-> readahead from mmap faults when the mapping asks for it. Both
-> MADV_HUGEPAGE and MADV_SEQUENTIAL read ahead only towards higher offsets,
-> so each fault of such a reader reads just the part it is missing.
-> 
-> MADV_SEQUENTIAL was slow for this before 7.2 as well. MADV_HUGEPAGE
-> became much slower in 7.2: since commit 0b9c0aeba938 ("mm/filemap:
-> count only the faulting address as a mmap hit"), the PTEs mapped around
-> a fault no longer count as hits and PMD mappings never did, so a
-> backward reader's mmap_miss passes MMAP_LOTSAMISS after about a hundred
-> folios and readahead stops. Each page after that is read on its own.
-> 
-> Patch 1 fixes the regression: a descending VM_HUGEPAGE fault also reads
-> the folio below and marks it, so that reaching it reads the next one.
-> Patch 2 reads the window that ends at the fault on a descending
-> VM_SEQ_READ fault. Both take a fault as descending only when it hits the
-> last page of an aligned block, with the page cache filled above and empty
-> below. A backward walk enters each block there, random reads seldom do.
-> This needs no new field and does not look at the page tables.
+On Tue, 29 Dec 2026, Chris Down wrote:
+> Maybe just drop the found check, and always take the lock before the second
+> walk?
 
-This tests well.  A few very contrived access patterns worked poorly. 
-I mainly probed for regressions for the more expected access patterns
-and all looked good,
+You're right about the gap, and I'd like to do that in v2, but only at
+priority 0, right before reclaim gives up. At higher priorities, reclaim
+tries again anyway, so there it would only wait if the walk found no memcg at
+all, as in patch 3 as posted. Doing the second walk at every priority took
+1.06 times the CPU time without patch 3 in one of my tests.
 
-: I tested the v3 series as A (unpatched), B (HUGEPAGE change), and C
-: (both patches), with fresh ext4 and XFS runs.
-: 
-: Dense backwards walks improve sharply.  I found no repeatable extra
-: disk reads in the forward, unhinted mmap, MADV_RANDOM, buffered read(),
-: or mixed mmap/read() controls tested.
-: 
-: There is a reproducible exception.  On a constructed direction change,
-: B reads an unused extra 2 MiB with MADV_HUGEPAGE.  C reads an extra 124
-: KiB at 128 KiB readahead, or almost 8 MiB at 8 MiB readahead, with
-: MADV_SEQUENTIAL.  The latter also takes longer.  No data errors,
-: oopses, or filesystem errors were found.  The tests do not tell us how
-: often real programs change direction this way.
+I tried two versions of the last step under KVM. Both always take the lock:
 
-But sorry, I don't think we should do this.  It's a corner-case and all
-these changes will harm core readahead's readability,
-understandability, maintainability and testability.
+  A: then walk the next generation, as you suggest
+  B: then read memcg_lru.seq again, and walk that generation and the next one
 
-How about we tell people "if you're going to do that then use
-MADV_REVERSE/POSIX_FADV_REVERSE"?  That way we should be able to have a
-clean separation between the current readahead and the new readreverse.
+B also finds a memcg that was only moved to another bin of its generation.
 
-Or we just do nothing and tell people "go read the
-pthread_create&POSIX_FADV_WILLNEED manpages".  Because a lot of
-readahead's functionality can be implemented in userspace and it
-could/should be done better there - userspace should know its own
-future access patterns while the kernel can only try to infer it from
-prior access patterns and a handful of crude hints.
+My test has a big memcg with memory.low=max next to four small ones, and
+Chris's patch 2. All guests also have patches 1 and 2, and 4 vCPUs on one
+host CPU. These are the direct reclaims without any progress, per million
+(95% confidence intervals in brackets):
 
+                       10 ms delay in every    no delay
+                       4th move of the big one
+  patch 3 as posted    2208 (1977-2441)        849 (794-907)
+  A                     301 (208-400)           32 (22-42)
+  B                      73 (36-117)            11 (6-17)
 
+I don't know yet what causes the rest with B.
 
+B isn't free, though. In Chris's case with 8 GB, it reclaimed 0.88 times as
+many pages (0.83-0.93) as patch 3 as posted in the same time, and A 0.95
+times (0.91-1.00). OOM kills there: 39 of 40 guests without patch 3, and 0 of
+120 with each of the three versions. In ordinary loads, I saw no difference
+in CPU time for either, to within about 3%.
 
-LLM blahblah:
+In loads that can panic, without a delay, 37 of 1080 guests panicked without
+patch 3, one with patch 3 as posted, and none with A or B. That one had
+plenty of swap free, and I don't know why it happened. In tests where swap
+ran out, guests still panicked at times with any of them, as I'd expect.
 
-: A was unpatched, B had the HUGEPAGE patch, and C had both.
-: Both patches applied without fuzz or offsets. The three kernels
-: had identical effective configurations.
-: 
-: The main regression comparison used a 256 MiB file on fresh ext4
-: and XFS mounts, private disks with cache=none, cold page-cache
-: runs, and read_ahead_kb of 128 or 8192. The comparable cold tests
-: ran three times per kernel and filesystem. I measured block reads
-: from /sys/block/vda/stat, major faults, elapsed time, and which
-: pages remained cached. For the I/O comparisons below I read the
-: block counters 200 ms after the access, since sampling immediately
-: after a fault can miss asynchronous reads. The figures are medians.
-: 
-: Dense backwards walks
-: ---------------------
-: 
-: For a cold 256 MiB backwards walk at 128 KiB readahead:
-: 
-:                          A          B          C
-:   HUGEPAGE, ext4:
-:     major faults       14,436          2          2
-:     elapsed ms          1,064         41         42
-:   HUGEPAGE, XFS:
-:     major faults       14,436          2          2
-:     elapsed ms          1,128         40         40
-:   SEQUENTIAL, ext4:
-:     major faults       65,536     65,536      2,079
-:     elapsed ms          4,234      4,310        333
-:   SEQUENTIAL, XFS:
-:     major faults       65,536     65,536      2,079
-:     elapsed ms          4,446      4,580        290
-: 
-: All four complete walks read 256 MiB on all three kernels, so the
-: prefetched bytes were used. At 8192 KiB readahead, C's SEQUENTIAL
-: walk had 64 major faults and took 58 ms on ext4, 57 ms on XFS.
-: Filtered probes confirmed the descending path: on XFS, C had
-: 2,048 descending returns during the SEQUENTIAL backwards walk;
-: the synchronous readahead calls fell from about 65,546 to 34.
-: 
-: Direction changes and sparse touches
-: ------------------------------------
-: 
-: These are disk-read MiB for short, cold accesses. Each cell is the
-: median of three runs; each difference repeated on both filesystems.
-: 
-:   Advice/pattern       RA KiB       A        B        C
-:   HUGEPAGE, turn          128    6.000    8.000    8.000
-:   HUGEPAGE, turn         8192    6.000    8.000    8.000
-:   SEQUENTIAL, turn        128    0.129    0.129    0.250
-:   SEQUENTIAL, turn       8192    8.004    8.004   16.000
-: 
-: Each turn had two major faults on all three kernels. For the
-: SEQUENTIAL turn at 8192 KiB, median access time rose from 2.58
-: to 4.90 ms on ext4 and from 2.85 to 5.18 ms on XFS (B to C).
-: The extra lower window was not accessed in this two-touch test.
-: 
-: At 128 KiB, another HUGEPAGE alternating pattern read 12 MiB
-: on A and 14 MiB on B/C. A reversal read 64 versus 66 MiB,
-: while major faults fell from 24 to 9. Those extra 2 MiB were
-: repeatable on ext4 and XFS. SEQUENTIAL alternation instead read
-: 8.125 MiB on B and 8.000 MiB on C, with major faults falling from
-: 1,025 to 93. A SEQUENTIAL reversal read 64 MiB on both, with
-: major faults falling from 8,448 to 512.
-: 
-: With 64 isolated SEQUENTIAL touches spaced 4 MiB apart and an
-: upper neighbor already cached, at 128 KiB readahead B read
-: 7.879 MiB and C read 8.125 MiB: 0.246 MiB extra in all, or
-: about 4 KiB per touch. Both had 64 major faults. Median elapsed
-: time rose from 15.05 to 22.21 ms on ext4 and from 14.74 to
-: 22.30 ms on XFS. At 8192 KiB, both read about 252 MiB, and C
-: reduced major faults from 64 to 33; this nearly fills the file
-: and cannot reveal much additional speculative I/O.
-: 
-: For one isolated touch in the later test, after allowing I/O to
-: finish, HUGEPAGE read 4.000 MiB on A and 4.004 MiB on B/C.
-: SEQUENTIAL read 0.125 MiB on B and 0.129 MiB on C at 128 KiB;
-: at 8192 KiB the figures were 8.000 and 8.004 MiB. The earlier
-: one-touch measurements sampled counters while I/O could still be
-: in flight. I would not use their larger differences as final disk
-: read totals. The direction-change differences above remained
-: after the later counter sample.
-: 
-: Other access patterns
-: ---------------------
-: 
-: Forward dense HUGEPAGE and SEQUENTIAL walks read 256 MiB and
-: took one major fault on A, B, and C at both readahead settings.
-: At 128 KiB, unhinted forward sparse access read 21.98 MiB
-: with 4,095 major faults on all three kernels. Explicit
-: MADV_RANDOM forward and backwards sparse access read 16 MiB
-: with 4,096 major faults on all three. The MADV_RANDOM test
-: registered no descending-branch hits.
-: 
-: At 128 KiB, ordinary random mmap access without advice read
-: 15.89 MiB with 965 major faults on each kernel. Random
-: MADV_SEQUENTIAL read 91.426 MiB with 815 major faults on ext4,
-: unchanged A/B/C; XFS C read 92.414 MiB versus 91.426 MiB on
-: B and had 810 rather than 815 faults. This approximately 1 MiB
-: XFS-only difference deserves recording; it did not recur on
-: ext4 as a general random-access effect.
-: 
-: Buffered read() alone, including POSIX_FADV_NORMAL, RANDOM,
-: and SEQUENTIAL, read the same file bytes on A/B/C. Alternating
-: mmap and read() through one open file also read the same bytes
-: and returned the same data; filtered B/C probes saw no
-: descending-branch hits there. Unaligned strides and the tested
-: shared-reader cases showed no repeatable cross-filesystem extra
-: disk reads. Selected warm-cache runs read no disk blocks.
-: 
-: The first matrix had some ext4-only elapsed-time increases for C
-: in controls whose disk-read totals and major faults did not
-: change. They did not recur as a consistent ext4/XFS effect in
-: the later controls, so I cannot attribute them to either patch.
-: With a 192 MiB memory-cgroup limit, random SEQUENTIAL runs at
-: 8192 KiB varied with eviction and filesystem order: C read
-: about 79 MiB less than B on ext4, but about 74 MiB more on XFS.
-: I cannot call that a consistent improvement or regression.
-: 
-: VMA and file boundaries
-: -----------------------
-: 
-: I also faulted within a 2 MiB mapping of a larger file, near
-: the beginning and end of the file, and with unaligned VMAs.
-: There were no bad bytes or reads past EOF. For an interior
-: SEQUENTIAL touch at 8192 KiB, B read 8.000 MiB and C 8.004 MiB.
-: C cached about 6 MiB outside the VMA versus about 8 MiB on B,
-: moving more of the read into the mapping. That single fault
-: took about 2.3-2.4 ms on C versus 0.8-0.9 ms on B on both
-: filesystems, with one major fault in either case. Near the
-: beginning of the file, C read 2.004 MiB versus 8.000 MiB on B.
-: HUGEPAGE interior and unaligned touches added 4 KiB on B/C,
-: while a touch at the file tail did not add bytes.
-: 
-: Correctness and limits
-: ----------------------
-: 
-: All final guest workloads completed. There were 12 successful
-: ext4 and 15 successful XFS mount/test phases, no final mount
-: failures or skips, and no BUG, WARNING, oops, panic, checksum
-: error, or filesystem inconsistency in the retained results.
-: 
-: A separate fresh run of the same patch bytes also exercised
-: simultaneous faults by eight workers over 400 PMD blocks.
-: Every patched worker mapped all 819,200 KiB with correct bytes.
-: Filtered probes saw filemap_add_folio() return -EEXIST on the
-: contended insertion path, and the readers recovered. One-shot
-: order-9 allocation failures at the faulting folio and at the
-: lower speculative folio left the requested data readable; a
-: lower-folio failure did not lose the faulting PMD. Congested
-: cgroup runs reached the actual fallback branches, and file/VMA
-: boundary checks found no byte mismatches. Its 512 MiB cold
-: backwards walks and forward controls agreed with the smaller
-: run's direction of change.
-: 
-: These tests cover ext4 and XFS in an x86-64 guest, not every
-: filesystem, architecture, mapping type, or application. A
-: 200 ms wait after access is a useful check on the block counts,
-: not a guarantee that every background read has finished.
-: A full-file cold walk also cannot expose extra reads beyond
-: the file without eviction. We did not measure how frequently
-: real workloads make the direction changes used here or the
-: longer-term cache cost of those extra reads.
-: 
-: My assessment is that the ordinary patterns tested are
-: reassuring, but the direction-change I/O is a real regression
-: in those patterns, especially with large readahead. Can the
-: backwards window avoid firing on the first apparent turn
-: without losing the dense backwards benefit?
+I'd go with B for v2, because it fails least. But if the 12% matter more to
+you, I'm fine with A. What do you think?
+
+Cheers,
+Matthias
 
