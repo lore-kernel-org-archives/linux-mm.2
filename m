@@ -1,89 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 07BD2606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 07:40:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D68E0606A335
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 07:47:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lEEiV02T
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kXHNb2Da
 Received: by kanga.kvack.org (Postfix)
-	id 1E8E76B05B1; Wed, 30 Dec 2026 02:40:28 -0500 (EST)
+	id D5AE86B05B0; Wed, 30 Dec 2026 02:47:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1A1BB6B05B2; Wed, 30 Dec 2026 02:40:28 -0500 (EST)
+	id CCD0D6B05B3; Wed, 30 Dec 2026 02:47:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0B0326B05B3; Wed, 30 Dec 2026 02:40:28 -0500 (EST)
+	id B95216B05B4; Wed, 30 Dec 2026 02:47:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id E51C56B05B1
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 02:40:27 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 6F4A21A0AE7
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 07:40:27 +0000 (UTC)
-X-FDA: 85599851694.04.5337C95
-Received: from out-191.mta1.migadu.com (out-191.mta1.migadu.com [95.215.58.191])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 2BB442000F
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 07:40:23 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=lEEiV02T;
-	spf=pass (imf13.hostedemail.com: domain of hui.zhu@linux.dev designates 95.215.58.191 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 94E846B05B0
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 02:47:29 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 021C9120B49
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 07:47:28 +0000 (UTC)
+X-FDA: 85599869418.18.8D4C214
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 26680A0003
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 07:47:27 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=kXHNb2Da;
+	dmarc=none;
+	spf=pass (imf15.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798616425;
-	b=uTO0ciRG6TMRWGEiX2hgJ10zcwFapYl21jOgcs2E6U+sr0ZP4FwwEovltUUA5CgLimr81T
-	VaSoM5qR+NHqLDnjIH5Ngq0EnQPs3WWthI1I0Q9IIyDDxIDAUCmVRddAZ1iSl8R4SJy5oA
-	WNO+bHffLAeW/zcBThniEpyW8wk3fPQ=
+	t=1798616847;
+	b=W/z+icWkoaclX9YPGi/qriqkBMGwvhGB0W7J4knHCk+nVMXYaoATpxM3Ivza/RbsAEwleF
+	1l43Kyc+fuPU51i2mmRAebDEXrPMV/3UHRlATMO3LzYusKvXZTimE7GbCUhjdKOC4h+ECR
+	463aZ3XHXPsx/2i1ttxpPHM5PGPaEXc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798616425;
+	s=arc-20220608; t=1798616847;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=zyL6xXEomc1LpdGLZ4c6ohbfQo1gbvNceDiAreSGyJA=;
-	b=BL/qx5DpnxXszp24zOTd28ELJkRCK0lcDDCTbrM6+Hvqsy+zf/l4UkHRepVNsCwxTqwzSV
-	tTHgWWzU3Z4I/vf+F4f8QFsD8kKzxOuvIXmYShCh2Wmhr5vn7Dn7cRjGmnUVIez1/NwiYs
-	9NzzHWGhh3EeLMoJMdscHCGvBgGkynM=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=D6a8n29MIH55z1+N/vXuFVY81Nu7nDFcVIKX54IbBUo=;
+	b=ugpT5yFHlYqR5BcNbx5zhOwRTauC3DO/NBB4SEay0KC5s3AOojccOXGpnZwsP7Cb4P368O
+	Y5RHLc//Z4dS7knmIvqfUxZ7XeaE3JODMBaPsqa7m8yDD33iQKrRRZJKkEEmh5dzrhfwPH
+	hjqyLbMXQkZZv8MkUEmttP33XqMpBHw=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=lEEiV02T;
-	spf=pass (imf13.hostedemail.com: domain of hui.zhu@linux.dev designates 95.215.58.191 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=/37IHKL/TvSMtu1agVDbY4e9Ukq0D/P8hhTQqcjDcgk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798616422; v=1; x=1799221222;
- b=lEEiV02TPTCQH3Evt5ue+QSik46vIVKrT5qQWb9S3kdMhAYlL4R5gAJZB239bc5IX0+o6ty0
- TEjaCVTNLc45CTsIUBlhGhnxNlCHEebWWQcDs73VDSbgjwh7hQPPsTG8Ycp253hlsblE1LWGMmZ
- tERKr601vhcTMZq8/Jl2ACUQ=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 257954a73da9230e;
-	Wed, 30 Dec 2026 07:40:21 +0000
-X-Mizu-Trace-ID: 257954a73da9230e
-X-Migadu-Flow: FLOW_OUT
-From: "Hui Zhu" <hui.zhu@linux.dev>
-To: David Hildenbrand <david@kernel.org>,
-	Xu Xin <xu.xin@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Stefan Roesch <shr@devkernel.io>,
-	linux-mm@kvack.org
-Cc: Hui Zhu <zhuhui@kylinos.cn>
-Subject: [PATCH] mm/ksm: initialize cpu_time baseline on first scan-time advisor run
-Date: Wed, 30 Dec 2026 15:40:10 +0800
-Message-ID: <20261230074010.93307-1-hui.zhu@linux.dev>
-X-Mailer: git-send-email 2.53.0
+	imf15.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=kXHNb2Da;
+	dmarc=none;
+	spf=pass (imf15.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 4392261145;
+	Wed, 30 Dec 2026 07:47:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B76C1F000DE;
+	Wed, 30 Dec 2026 07:47:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1798616845;
+	bh=D6a8n29MIH55z1+N/vXuFVY81Nu7nDFcVIKX54IbBUo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=kXHNb2DaMOvBLVRPUDTHQLUj13S7b740ffPqUBVBzXv5rVFFfCN6DlfQLiu9l0lzp
+	 AC7bUHYsFo8Cy9QuIKPc4cirzSlimtHi9XiutTxjL7JsWkBSyvghQaYzxrOi8bRGZa
+	 TcWuGfCGI2f3eDwZEKyvD/D5LrGqXDlUXdezfjiM=
+Date: Tue, 29 Dec 2026 23:47:23 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: "Xiang Liu" <liuxiang.277@bytedance.com>
+Cc: "Matthias Goergens" <matthias.goergens@gmail.com>, "Ridong Chen"
+ <ridong.chen@linux.dev>, "Johannes Weiner" <hannes@cmpxchg.org>,
+ "Michal Hocko" <mhocko@kernel.org>, "Barry Song" <baohua@kernel.org>,
+ "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Qi Zheng"
+ <qi.zheng@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>,
+ "David Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>,
+ "Kairui Song" <kasong@tencent.com>, "Axel Rasmussen"
+ <axelrasmussen@google.com>, "Yuanchu Xie" <yuanchu@google.com>, "Wei Xu"
+ <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Lian Wang"
+ <lianux.mm@gmail.com>, <linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] mm: vmscan: do not rotate locked folios to the LRU tail
+Message-Id: <20261229234723.39064743b9881aa292e14176@linux-foundation.org>
+In-Reply-To: <20261230072251.1797227-1-liuxiang.277@bytedance.com>
+References: <20261227101357.990838-1-liuxiang.277@bytedance.com>
+	<20261227192558.949354bdecb16afe88423eed@linux-foundation.org>
+	<20261229070153.2580621-1-liuxiang.277@bytedance.com>
+	<20261229131615.559130-1-matthias.goergens@gmail.com>
+	<20261230031607.3230862-1-matthias.goergens@gmail.com>
+	<20261230072251.1797227-1-liuxiang.277@bytedance.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 2BB442000F
-X-Stat-Signature: icqupgc7iuuw8i5qq8xd4gz1ir9i7rqq
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Stat-Signature: 5nq43km8arhfxf4pdtqmye8fdeharftx
+X-Spam-Status: No, score=-11.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798616423-596758
-X-HE-Meta: U2FsdGVkX1/SfOAJnLLOuk465zuBPqcjyTnSAWXzwHIgjPVCUbXhMrHv51/RKhFvK1b1N2EJCPp85avOiOYLcrgF39EiqJEKSvNWYpUskMXdJLCn2lOwc0/HkNqhI7j8dOHIqZ86YCzpe1EGswckH6GlWAJkOaFo7xZypD5RD/cUORpfdDzF3yRsHe3s17kHXDVB5JHLCbvI7v/irZhXfd1+vBFMwjmJtK+9KhkBT7+lmusEm5ospWJQfVF8cOsOlRLmKQYdoDakjxlTPaIG/VSaPFNGTyhAH0fWtUEEP5CNBJew9YFNI3hdterF9KdpduhrlUv/7zRrG5vZNl4Py19fSGuqCuJrlz8j9BhaplsyOQXqwqskVQGaVPyx6Rarug5zLrqTPHS0K8FC8OVi2zfh5HTtgYniMiDuH+bBnfVej9ttIsGwAH6FohQbbtbex2n+pPag1VEUfc4dGn/vQrIT4O5voXdCToBUewjsOZCQt6ERUVBrAnlgmLFJlPcjNwHAuhTFFU3gSqcA0fDTf09+/Q+ytfLCDPIaNIlzRLFD3OzZ79FqAGaJpeZYJScdXBpWixNhfUC9X5zRpCIZyKX2f6TAaVzVJREpR2uoNA365kwwwdiY3wBLYIvkVAAvrqsEPpgnVxDMdySNtmtRA2ypHZWfmgFVuHh+QirMr9dkW4GG4yR9F4oHp1dTOeH62ovD6sH/kIWP5bcqtx3MQdTNOacCjh82EobS2yV51QKkvBkh8b3Igcnbh1ymQNlNuNk/cmiRrnkvAqdBa8JDjGsW90JTMqy93hjaycknzFKkwmA3KaQia+jEWkWlGR5n1m5uBGosURmrm9yJlmRzXWOMHI/BIhw0JaYC9t59beWtX1eqncP77t97r7xa01m7hvyo0qAdQk2AxuRs8UOGwMhRjqPP0Obt9S9uz4aNG9EVrgV9NVFIFgFNVWAqirFlU3FFs6LH6vpOMeWWw/C
- li1jsjdR
- tRPl43Bye+rgov4dRCOca3KR7C1e81ZSGwagamIW0C4En1x7Qnh3kSKbboyNAge0sKR2lJgoasvd7Av76/sgCHuv7UOFmISP+IZq7bf236BnPp64EnM2IgxnjKOW0iPeRSUEyQviogtmLz2fY7HVAIiF5Sk36iTHmJJ9sMd65CCEcpe2kHGPX33ahX0X80Yz/HJrggloDx8yrH+LW05j1TtdAFeuvozwuOpM/0UNs4GOaCkFn8H04cR5wosdRhf8em2J4QGT6MvrPitV6ptDBBBShOj4UVVmsmH5sesrfEr59v/AjWQRGJGwHakHm7MGp0rzlidMtOWaZ3AFpT40mxR0nRHXjbTNRwnf8+QIJoL7Ar0tsUyA+l1+Gx89slnzNQrZT5wvzQRY598GZv+xiYiywo4vhKojFICRcK/DHEzNrlXU=
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 26680A0003
+X-HE-Tag: 1798616847-808812
+X-HE-Meta: U2FsdGVkX1/YrYQ2GMxiDjNFacsLgHzW01u5uL01NSFQ2nYyiLJBthwpq12EYy56rXbLrmBi53ykSMBUG0XfhJ7qcKfZW5z6ny53heS7mKIeKT4pImrSy7NW3AacTCgwVHNEkT2FKS5rZxcvFrCyeO9xherTCs/gyv1QHd0fGLuNtNpLftFQ2m2bzE7oPagYLSXtr2C6uYsVysJnCpSM/IGMJ0bfro/5egL8KY9sE/kaAZq9PM+Tlo4PAHXanCigAxyO/UXGN8iDkaEs4ME7/HeAtaCTwvuHcpFEJ+lHO/6fLSV/jUJ/H14su3zEWYqpVAHIT+REdAhb9qHLcRIolia2rzaaoZI/vpTRdcZI3akr9G4Jb3ZGfbDPNcCYRqUq+x017Mct8G//8kySLAw2q4zjnbtumdCrw/Xv1emeWI8lT72YRFKSyEa7s8nUbk1bdsa/Shj/IQOgXa0W38LTKl63uwNpnYbdA/JwnAnP5Ny3hhBXaWVTNlZS/ncXAtKJXpbkW77PZgvxT3Lav2O6Mcib2wIXBoWFS8NGUB9dmkvY109kEBJgpmpzG/UFuwSXlLkz1INNeQg5+HbXGUuJ71C5arJUkGoryAGrXHNre6CT+MIBIbCeu790PwWK8pBCaPfRYBpoB4jgaNL7XXmdIsqpWm35PH0W4kgJrMDteHOiEoNRFkiv/6TsJbDrRGIIquhJauKlmI6+zNjswPX6lfEM2ewug9BXaMUEyh9x3f13fjmy43lBpuwdmM0Eb7alKXT1NPQCHLDSk9s3oLGcQlOnDcuCSp3LUdSVpVSf7mNRdoX07/I1Wg8jTn0cm0YsNXe3smGIezfXl+WN+x31NF+SBTtDDnW4ddLC2mNB5ZVNfCAUi0ofggBniPJj6E/Dmlw+bUsh5IgrCQFvm0CtbuN6s+OC9CioeBdOdD1p8+/XHVqHrKXKUGTHKJ3v2/LFDK0TysAUGl78RQUOkxc
+ 7oq+bWJf
+ MjPpTEAg5pj6HnKggcMUXreD6CPNzr8XbgHwjrSg2Amx8yFsK82F4fnE5WkexkozGTuua3/WSsrfDjOlvsILeP6otyLtkuyfXOJx51XNXSl5G47CRjmej6NoIoNO8m1dNKnQ8T5zDc1Vr5NT5B2n6h68nVdqdZNDWMIbdTji+Ji9MHOi5hyBLz2R6r6yt3886Bmmg/q1V0YkZJ35YFOZT/w9lmhlXh08GxbLzUeYRU+oeuU4hozf6kt/Jx/qit2Y5nPHwXnIrQBwZN9y0peTcww+0749HHj6sluZ7cD/BOzRRYVk9ObXSwlXuqjMyFrk/Uw8YUQssTNw5ASy9d1tjWxPszavNBZ2aj/poqeY/KF/Wugu5+jH+JmKA2LOZyAqR7Wljxu057SpV0ojuSEmBcSBECoYjVFD7nSwY9Jv/YNeOu4hep4BMRKfbA7V41loJjIxGh+jwO1TcAKP/3AB5yHPrXRk3CHsfJ085w8AnL/Ngi87p314qPDV9rptRZtyKN5DRYX9arQU7iFe4t4b4BIfa11VMrE4C7H5v2cylkzF2hGOfQ/5F4MQI4wrDJIuN07Q6cWc7pbLQOFE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -92,51 +105,43 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Hui Zhu <zhuhui@kylinos.cn>
+On Wed, 30 Dec 2026 15:22:51 +0800 "Xiang Liu" <liuxiang.277@bytedance.com> wrote:
 
-The scan-time advisor computes ksmd's per-scan CPU cost as the delta
-between two task_sched_runtime(current) samples. set_advisor_defaults()
-zeroes advisor_ctx when the advisor is (re)enabled, but
-advisor_start_scan() only sets start_scan, leaving cpu_time at 0.
+> > Tested-by: Matthias Goergens <matthias.goergens@gmail.com>
+> > Reviewed-by: Matthias Goergens <matthias.goergens@gmail.com>
+> 
+> Sure, I will add Cc: stable@vger.kernel.org # 7.4, fold a brief summary
+> of your OOM and khugepaged results into the changelog, and include your
+> Reviewed-by and Tested-by tags in v2 once Andrew is happy with the
+> direction.
 
-Since the advisor defaults to NONE and is usually enabled at runtime, if
-ksmd has already run for some time the first scan_time_advisor() call
-computes cpu_time_diff = total_runtime - 0, not the per-cycle increment.
-The inflated delta drives cpu_percent far above 100, collapsing
-per_page_cost to 1 and squeezing ksm_thread_pages_to_scan down to
-KSM_ADVISOR_MIN_CPU (10) from its initial 500. The second iteration
-recovers a correct delta, but the tiny batch size combined with the
-EWMA smoothing of 'change' makes the scan rate oscillate for several
-cycles before converging.
+Yes, please proceed that way.
 
-Initialize advisor_ctx.cpu_time to the current runtime on the first scan
-after (re)enabling, guarded by !advisor_ctx.cpu_time to match the
-zeroing semantics of set_advisor_defaults().
+Funny, I wrote this stuff back in, umm, 2002.  Since then a few people
+made a few alterations, not all of them beneficial, but really nothing
+much has changed.  And I could swear on a stack of bibles that at one
+point I had fresh readahead pages starting at the tail of the inactive
+list.  Rationale:
 
-Fixes: 4e5fa4f5eff66 ("mm/ksm: add ksm advisor")
-Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
----
- mm/ksm.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+- if the speculation was wrong, the page gets reclaimed promptly
 
-diff --git a/mm/ksm.c b/mm/ksm.c
-index cfa700425418b..9e2950b835b9a 100644
---- a/mm/ksm.c
-+++ b/mm/ksm.c
-@@ -365,8 +365,11 @@ static void set_advisor_defaults(void)
- 
- static inline void advisor_start_scan(void)
- {
--	if (ksm_advisor == KSM_ADVISOR_SCAN_TIME)
-+	if (ksm_advisor == KSM_ADVISOR_SCAN_TIME) {
- 		advisor_ctx.start_scan = ktime_get();
-+		if (!advisor_ctx.cpu_time)
-+			advisor_ctx.cpu_time = task_sched_runtime(current);
-+	}
- }
- 
- /*
--- 
-2.53.0
+- if the speculation was right, a read's mark_page_accessed moves the
+  page to the head.
+
+But it seems I never upstreamed this.  I forget why, Perhaps I had a
+local version and tossed it due to the reasons which people have
+described in this thread (thanks).
+
+
+It's ambitious but I'm thinking that what we could do here is to not
+put readahead pages onto the LRU at all - don't add them until the
+read-IO completion interrupt.  In there, prior to unlocking and after
+inspecting the page state (is someone sitting in lock_page?) place the
+page onto the appropriate end of the appropriate LRU.
+
+Unfortunately reads don't really have an analog of
+folio_end_writeback() (and some reads complete synchronously!) and
+doing this would involve poking around in the internals of many
+filesystems.
 
 
