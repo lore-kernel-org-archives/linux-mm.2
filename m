@@ -1,109 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 52622606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 11:58:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D95FC606A6A5
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 12:10:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=N1ItshnI
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JmW1dMIA
 Received: by kanga.kvack.org (Postfix)
-	id 234596B05BA; Wed, 30 Dec 2026 06:58:15 -0500 (EST)
+	id DE7426B05BC; Wed, 30 Dec 2026 07:10:40 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1E5196B05BB; Wed, 30 Dec 2026 06:58:15 -0500 (EST)
+	id D97E46B05BD; Wed, 30 Dec 2026 07:10:40 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0FB536B05BC; Wed, 30 Dec 2026 06:58:15 -0500 (EST)
+	id CAF486B05BE; Wed, 30 Dec 2026 07:10:40 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id DA86C6B05BA
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 06:58:14 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id E6A63C0BAC
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 11:58:13 +0000 (UTC)
-X-FDA: 85600501266.30.F9939FD
-Received: from out203-205-221-235.mail.qq.com (out203-205-221-235.mail.qq.com [203.205.221.235])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 60BF1180010
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 11:58:10 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=qq.com header.s=s201512 header.b=N1ItshnI;
-	dmarc=pass (policy=quarantine) header.from=qq.com;
-	spf=pass (imf24.hostedemail.com: domain of 770722922@qq.com designates 203.205.221.235 as permitted sender) smtp.mailfrom=770722922@qq.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 9C1836B05BC
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 07:10:40 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 208211A0B4B
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 12:10:40 +0000 (UTC)
+X-FDA: 85600532640.24.6FAB547
+Received: from out-217.mta0.migadu.com (out-217.mta0.migadu.com [91.218.175.217])
+	by imf02.hostedemail.com (Postfix) with ESMTP id E413780011
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 12:10:37 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=JmW1dMIA;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf02.hostedemail.com: domain of hao.li@linux.dev designates 91.218.175.217 as permitted sender) smtp.mailfrom=hao.li@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798631891;
-	b=P3tsHx2kYyWjcoOBTJhInwCy5Zy/J7KEuk4EtFCsXqJGz/ITlg5w+WJ6AMHKD9V+9vT9Zk
-	WpvumuqT/Ny5uqw4ulCtwGW43wl4xdQAsGRJs1oYubDq3NiXNgYWyMrG5yeyeHAkRmYewr
-	MW2SwbuHUhBKvQshqSUUG4jHR1XFCTw=
+	t=1798632638;
+	b=nz7cy/BvG+gkHUPBtcmJvhVWWAbAzwx2fkpEV/Yrx25HufxBRnczkCpretg25YslJElMmZ
+	2CdAwJNEcDcMKAlOjXTd82xjxRiN1kq1HlXv0DkoteBBz0mpjGIvy3W6KGfHwxYnhL8oqp
+	02EKbHfeSazdFypvQPKRsteU3Pz+jXw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798631891;
+	s=arc-20220608; t=1798632638;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=ZaXujyLXItTbpxE3TsuYueV9gHfzhoUoX3XEM4ET4jI=;
-	b=ZbGY/LmTJNTivowq20wrvlsii8XcobBFkGs4bXoK3YjQnbLs0L2BtqdD3soU0UXUCk0d80
-	VSt7iE805F41topHPpEr0g7yqWR45Ir/xAZ7VF8R5xX6lRq8Yw7B/f+fnEa47XE3spQnEj
-	HiNXvDph+Tq32LbNMUhhx8E4MGFLnIA=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=wB7ui2HUQnQlCKBCAUHsbwUYFzPDKWvrOBEwST0RSn0=;
+	b=NyTvA9dWAvyav+A2XoYnzGvl/evMEdtJh7K7507l5R7PYdkXtPhLHVYQE17cyroA34kEvv
+	jwklbyDJdRkcdgZg54g2vJ6KopW7OtEPZIzvc27wgDBGrIVHlpbodgqOwyUnwIJAkPG9CR
+	bCQt8RDDfImC7EHkHCYKH29pdSsnM5I=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=qq.com header.s=s201512 header.b=N1ItshnI;
-	dmarc=pass (policy=quarantine) header.from=qq.com;
-	spf=pass (imf24.hostedemail.com: domain of 770722922@qq.com designates 203.205.221.235 as permitted sender) smtp.mailfrom=770722922@qq.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798631886; bh=ZaXujyLXItTbpxE3TsuYueV9gHfzhoUoX3XEM4ET4jI=;
-	h=From:To:Cc:Subject:Date;
-	b=N1ItshnIVxPRJ3Aiz4QHq9mNmGv+gyYp+N11VIZHLywWcEos4x587luVEQK4ciOrk
-	 H+NPXmC46UB3EHl5qFfXv0ugrZ00ztlAukMlozM0repe0B+Ql0GGEtOdoAFF/a39C5
-	 NpDo/GxWA7y8FwVhWXaeNijBnoOzX38h5ZLhdsKY=
-Received: from localhost.localdomain ([220.194.24.212])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id E831EA34; Wed, 30 Dec 2026 19:58:03 +0800
-X-QQ-mid: xmsmtpt1798631883tdx3k3yy2
-Message-ID: <tencent_0E5C8D3DEE00A472AF0AF51DEEAEBB3C8208@qq.com>
-X-QQ-XMAILINFO: NGZp1yYNf7Y+LSeyD0LOs8eI8mTNDjvfds4TBXH4abu2qFXxTZvpjHNdL+DxA4
-	 ruVDNd7pkH1d+WNUcnUR6r/szoW0/VuwImqrjakQq0kVf40Uh/5x1ECtLHb1pPbb3QPNPvH6zvrg
-	 j8NoiQT45RLewVkAVStHi5PuGHGlSFuqQ8plCKDgNoMwVDI1Kp3YNEOLmZXHQAf/hnxuhhw21N8a
-	 dpB3Er1ZlgAOjYBl/CmOrscKcYGC+xuyc7TPZzUYwAw+BsNPBYy2EvijipQtiW4L4yokji7tcCVA
-	 Ogv6UyZgIw8sfR2v60MWBQyM9lXycELuUZU4O6o/Od7D8fO8EjOA7InCnqkVbrCD+L5SPU8gplQc
-	 DNUlmnvLoBuSPwYIWos/n1BVFzJR8dSM9+1K9owAJRE8+Ad2t2RZR32U5OZE7aHb3r9TtEMIhXLR
-	 Beug6j2GyFKDjWLu3qgUGa8/N7nWnUy59qZqRHlrGH7iUEJ8zjM44xTnhcYCl1wBa2/JhYgByqvz
-	 /0okeRAb46d173GCYgZm8nRqZy+8KpYh8VtP369u1m9qzC5EoT2tqFvitoht0WdA0ZUvRJchpkBj
-	 z2n1iTXHr1bh7MHtoKjHwPkd23NaJ9FG5R1HVoEo5rbXy+OyvR2tYauvyqYVdNwiafoVziVqw/3X
-	 m9UzxsDo0pi1a6/h76j/8f9l0E//WhzbD2ZCQOM9scc/+OdUYlc10F3fPdB+g/baL91Z1VhL81g/
-	 IYkPIN9eULGAVNfWLG0beGv4PVYSr9uSTdGurxW9sZufVj9gyZKCn0//vlWjpamRODmczhySjNrQ
-	 932asgUnnucqwjDXsnxHqTIF0lcGHZxapNTVfogE5dxH5lKO7tKKs8ZSrMY/ToGazxNfDbeKqTBX
-	 gadtbreYp1cDjlbgkX/PPXfOqrl3UavFxirryfrGYQneMlnxEkV81SqP7SLwZGr7rAUHvHS9FJ03
-	 kqsIkxWefVtEg8qL/A/nx3LIEWhJ3s2NbL6ohYXB9fyvqR8zVuaIqrp1pfZrlCicNfkgFCJfPU5/
-	 xvmL1glMtroIoR2/m8lklI93hYzVWnx4yqP9X1LpEBTEVlAfkR3tz0hUj+sS05jEYuY6cDlBPIyT
-	 lkjVLQKPs5eiPuLyYAhaGcTeNPjVsjKDRKJ4VwrcRnz9TNH+VfjzzQPxxdUAN0Q6J16aZCXJ/l6X
-	 ZKD48=
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-From: Shuai Liu <770722922@qq.com>
-To: Vlastimil Babka <vbabka@kernel.org>,
-	Harry Yoo <harry@kernel.org>
-Cc: Hao Li <hao.li@linux.dev>,
+	imf02.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=JmW1dMIA;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf02.hostedemail.com: domain of hao.li@linux.dev designates 91.218.175.217 as permitted sender) smtp.mailfrom=hao.li@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=n+/PoAk7FVCCXyzCxWxEfItTHDMdx9lzCU1O7RjD3TY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798632636; v=1; x=1799237436;
+ b=JmW1dMIA6Tp9jHb3Hcp85/VGKyaHtrVX9K1PiGH9E7HoCQguzd7u0SlUk0o2kPFvd4JBrQ2c
+ 1ZQgDo02TSycUjgJpoiKzXZnB2e2QwxCckyAhPcn0cmyWWjFERI+wIWQJd+K6GpzZK9c1ZKf3LC
+ OA4AIZzEIRuCk8195kqQvk/E=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 20acdec68f91c2b6;
+	Wed, 30 Dec 2026 12:10:34 +0000
+X-Mizu-Trace-ID: 20acdec68f91c2b6
+X-Migadu-Flow: FLOW_OUT
+From: Hao Li <hao.li@linux.dev>
+To: Junseo Lim <zirajs7@gmail.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>,
+	Harry Yoo <harry@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Christoph Lameter <cl@gentwo.org>,
-	David Rientjes <rientjes@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
 	linux-mm@kvack.org,
-	Shuai Liu <770722922@qq.com>
-Subject: [PATCH v2] tools/mm: slabinfo: use qsort for alias reports
-Date: Wed, 30 Dec 2026 19:57:29 +0800
-X-OQ-MSGID: <20261230115729.42920-1-770722922@qq.com>
-X-Mailer: git-send-email 2.43.0
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] mm/slub: cap the number of sheaves in each barn
+Date: Wed, 30 Dec 2026 04:10:23 -0800
+Message-ID: <2e8cd90a-1990-4148-adbb-953b881bf9c0@linux.dev>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221112846.17064-1-zirajs7@gmail.com>
+References: <20261221112846.17064-1-zirajs7@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: ec8mwooh1zhgxkddaqzwgbj1mf7tbfmj
-X-Rspamd-Queue-Id: 60BF1180010
-X-HE-Tag: 1798631890-699837
-X-HE-Meta: U2FsdGVkX19p30NFTItS7v1oTaL4Agv+kyP15+rr9gSYjKLy5mMJEAIOz2ttoBbYfZxZn+MmFHiv2rDXIkhiiWaURg1lIcdjFmSXi+7fW27qJlo+GvGR4QpOBImSJJ7ssvYzdfFp949cCnk/poWmJjMQLMtPapFZyl/NofCM1u3C7C0tPOIZhtbJwOx4nGDK5IvUc79DoI5uqj0MAAxcj5nFvI/AOFtW+x38eUD26gTcOT9TMRekqzjIvdi6SLwScXYsh64X1jwvNH3zUxdKDqGEuGtREuTCR37oo5iQPsP7Gxn0qxfavPUt9QKAK6j71m7ko3M5iMlW4WJoA/ArezH95kt6ZeLvR2n632WmNKMBx73djUs6LF0OcEyD+bZKALhUgXM7cZ2195YHTMnHB97bADJNcU1EQVtzyJMrDa0+rG8348whLD+J6hE+MwX3XteIo1Wo09QyKb2CeuyeQdDzs8fgdJ/rIZ02tewUD2OPrQR3DTn6oCM/dChNroZNr7o/rjralXBAFSQeiG2B/fNhQKBcRmfWBdK4WYwvctRKtI3bgCnPskFZZmz1EqEC1LcjycJxjKOj1G4DA2MKijuV4nG2hPVy58CsKvT9I6HPiWaBOMcFRM6/KaHr9+2IMkrWEfPdaGCoOEFuFZ12cJktStPcXmXxyeSTW/EyQHFeU8bpKMqLuIYIJXinaIcqADp2GkDHqsS/7+ht4dz1m6MyiRNJpP2OgO4rkBZtdCObU4rpIj5WDZzWkcOMivyGI4v2HMWQJlYUyn+1H3N6ui4dBlrTQU48yZI2m8Aq2GgTIdiNUsMcrV6xxDDWsMAE/v9OtEXZhAfLVHNmMeRBK0DpkrC4VXrjDjsefwBqY46RjcJaDlfh0QpIhjJpMCyquR2bFVtat5nq9UcnJPoTH+yJ8k/ee88DdCdv+GnXIRKg3rWqbC77FtKVbuqViiBKQacAf+15PhlS+ZWssnE
- GYo17S+4
- wCVSmcCOmKufwC+20d3Bxr9TJIfF3ADxpSBI+mkUxr0Lyc1pDlflDVUP1oXdbsn1kPZo8CLlQqRy33B2juOtOcHD3A8o2GxiXJ9ZgCApbmww2nVlqFlGUjmd3XWI70A6GQ87T2CgCVk6nCwPyQsM7q2gT9aM3nffQpXYgtsScjHJONvuNzbLhupefd6aAOnnF7WhQdHfTJMfxqHzMy0SR71akWxFsqzm9lkY+ROIK79tsHqrqsJYgfNoQ0QNRks/epOkEFJZ38GajjV4hZY0oPGkGINwzTuxqRMfB0KZKxFraxknxpCEeNyaEouNcEjMJIvQDCfYtQ3M+k66qsfse2NH1hxlcUSigRLeTjnB/NI5No3fGmHU9Envl1OMdbmENrStRflrP/+cmwYi6p091C2A+JHT8b+D/jj8eAoL3edk8KiMwTaBFp6c8TQ==
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: 9eamw8ap61is43a65pwg3cwbtzarfg6x
+X-Rspamd-Queue-Id: E413780011
+X-HE-Tag: 1798632637-471023
+X-HE-Meta: U2FsdGVkX1+bLR9WMMRQtEjTaji94paAPON6cHBZHYO1QeiT3kS6qipfowVsvuKPLP4CbpXuKbsCFrNqQeuYQ63cDbqXOwRraQYuJHetEfIAzZCPnVQNHf4kGh6OSHOTW669bd/3LzsPzlhw8ZZKhmGdBvBf4ESJsH7G1V7RtZM++qQHNoQAsTeuqULylScbu5hw7Y2izOVVzB0IXPTtIXgOttI8/hX0GH1AxtthgYyqHob4oDBfV/h3AGcZOuQZVA6bo0dbG9ERV3erthhIcrK/twJZDEzBkuRjxPGoe3xfMPv9hFXKwJOxF1ZaDe5sCSqsCdobnQ+giCT/P/QAKuv7ehsqrA4psUkpE/lnbUzmhKVSQNK8JolKZwcnibHQ3xwiPn+Q0lsbhyj7bLXqXZjxRnx7Ai4BaU7ZReMCl1QMpc4IFE3qjbfEZOXwj/xx86Fu0cG5UB4NJbu9GzHHDvSQNbI1i193G5Vpxxg3byEvAFByN8Z1/NBqMHWy0/VNCZptCwh6eHLMlqEaS/jvJtU2o3Sbfjup+DwHMP6sH42pdFMsC3eS1Z2ndlT1xkEulza2AgeLAjBZon1MMORqxBsJmz1dajxBOcwNO2u3bpuO+/cawz/XSRiEdFESq5Caf3g9KelJ/AIOjYgljBDP6wsfdFYyYF2ZfXpOffWMcgyW26GCltOdUxoBeEuVbH/1RT7w4Mb6rH54gEYuKnLd/ZX9anf51unqhxl8/Q5/QJp83VETSQdRpODBfE5VIdsXvyjUNzZVn8uMMYn4iuUOydF+FiiOS7ZqkgVLNLGsD/VOEPVtJQJ931JMg6SlliNsPz9MnVlBQMhsXF7gajsZ1P6/MbX98JBaYZIDMRx9SVkKctENGlEslVcBJE/iXWIcKSBZ5ACEMJic38VIuyoh7igKvqKJq6XU8jzKghB20rFCBBdTkOzRj8Jl5rEvlTW9Idqxd9cvtduz77JHRXg
+ gfzM/kpL
+ rllc22VSU9IxRxHYgZ2lnKH2Qiu2+phG4GavMyn8LyEjjCEy+pjY+3I314q8Lirj20YgeTwFF1Um1rLHuFY0bwa7QpWRNcE/3SAi1o/Q9bA9+LvhY4iJMx0SkBJKWkgPeRB92Oya/4pbrQVZjZOcoNgX1XbLrnTiwX+WFPP+wXW1fkZHDZHP7GdAv0oQc0Gd6+DUigcLR0rWjXYtyN6O31fLjpHqfNosnA7BqVRdpqsuZRpbiftgcLVSR5ovL9vfeyhULr9M8OddeZW7UAFZDb8mUAgiOEPLdJp5axWArNTEMhA9/N+NaF2QGjP074II2XCyluGq2sQqSb936g6YSHHx+nxjRM2c85BLphMVdFTbYISv65JY4yYwzygXrl3Bk/GeMuNYu4hQhNXZWiAh1UsC965KBxa2GnriBmeH9CKsrXRNbUQ6+VCUpfq8/XaWAEHi6
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,109 +95,235 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The nested loops in sort_aliases() compare every pair of aliases,
-including when the input is already sorted. Replace sort_aliases()
-with qsort() on the alias array before linking the entries to their
-slabs.
+On Mon, Dec 21, 2026 at 08:28:46PM +0900, Junseo Lim wrote:
+> During __pcs_replace_empty_main(), the per-CPU sheaf lock is released
+> while an empty sheaf is refilled. Other tasks can enter the same path
+> and obtain or allocate more sheaves before the first task returns.
+> The recovery paths then put those sheaves into the barn without
+> enforcing an overall limit. Although this recovery path is uncommon,
+> a userspace workload can trigger it repeatedly, causing the barn
+> to grow well beyond its intended limits.
+> 
+> Enforce a hard limit of 20 sheaves per barn, counting its full, empty,
+> and partial sheaves. Once the limit is reached, free the returned sheaf
+> instead, flushing its objects first if it is full.
+> 
+> Fixes: 2d517aa09bbc ("slab: add opt-in caching layer of percpu sheaves")
+> Signed-off-by: Junseo Lim <zirajs7@gmail.com>
+> ---
+> changelog
+> v1 -> v2:
+> - Drop the eviction of an empty sheaf in barn_put_full_sheaf() (Harry Yoo)
+> 
+> v1: https://lore.kernel.org/linux-mm/20261208140254.6380-1-zirajs7@gmail.com/
+> 
+> I tried limiting each list to 2*MAX_{FULL,EMPTY}_SHEAVES in
+> barn_put_{full,empty}_sheaf() respectively, but this still allowed some
+> overshooting in the adversarial workload. In 20 runs, all of them got up
+> to a total of 40, and two even exceeded that bound, by 7 and 20. So
+> while this limits the overshooting to some extent, there are still
+> interleavings like the one Hao pointed out, where
+> barn_replace_empty_sheaf() turns a full sheaf into an empty one without
+> checking the limit.
+> 
+> To ensure the hard limit, checking the total of full, empty and partial
+> sheaves under barn->lock is reliable, and it has little overhead from
+> what I've tested. In the regular alloc/free paths, the total stays
+> within 10 unless there is a race, since a new sheaf is only added when
+> the barn has no empty sheaf and nr_full is below its limit. So a cap of
+> 20 still leaves some room for rare races. It is also the most that
+> rcu_free_sheaf() would normally leave in the barn (10 full and 10
+> empty).
+> 
+> With this patch, the total stayed at or below 20 in 20 runs of the same
+> workload.
+> 
+> hackbench -T -g 16 -l 30000, 15 runs after one warm-up run:
+> 
+>                          mean (s)   stddev (s)
+>   unpatched                6.2067       0.0242
+>   patched                  6.1984       0.0363
+> 
+> One thing I left as is: at the cap, a sheaf can be flushed and freed with
+> cpu_sheaves->lock held, as Sashiko pointed out. It only happens at the
+> cap and keeps the callers simple, but I can defer it if you prefer.
+> 
+> If there is a better benchmark for this, please let me know.
 
-Keep the case-insensitive primary sort, and break ties between target
-names with strcmp() so alias() groups each distinct target onto a
-single line. Note that this introduces a minor output behavior change
-when target names differ only by case (e.g., ":A-..." and ":a-..."):
-whereas the previous strcasecmp()-only sort could leave them
-interleaved and spread a single target across multiple output lines,
-the strcmp() tie-breaker keeps identical target names contiguous and
-can therefore reduce the number of output lines. Within each target,
-aliases are ordered by name. Inverted reports continue to sort by
-alias name alone.
+Maybe you can try the https://github.com/antonblanchard/will-it-scale
+Its mmap testcase could be more sensitive to slab performance.
 
-Also drop the redundant show_alias check from the comparator, since
-alias() is only invoked from main() when show_alias is set.
+For a change to the alloc/free behavior like this, I'm not quite sure if it
+might introduce any unexpected regressions. CONFIG_SLUB_STATS can provide
+detailed data on slab behavior.
 
-Compared alias mappings and single-reference filtering with the
-original for 0 through 500 entries at selected sizes, including
-targets that differ only by case. A synthetic benchmark sorting
-500 shuffled aliases 150 times used 9 ms of CPU time versus 49 ms
-in the normal view, excluding sysfs reads and output.
-
-OpenAI Codex assisted with identifying the issue, preparing the patch
-and testing it.
-
-Signed-off-by: Shuai Liu <770722922@qq.com>
-Reviewed-by: Hao Li <hao.li@linux.dev>
----
-Changes in v2:
-- Mention the output behavior change when target names differ only by case
-  (which can reduce output lines) in the commit message.
-- Mention dropping the redundant show_alias check in the commit message.
-- Use full name in Signed-off-by.
-- Add Reviewed-by from Hao Li.
-- Rebase onto latest mainline (no code changes).
-
-v1: https://lore.kernel.org/r/tencent_E874F7A75D5041984657770DD2E8D7B27A07@qq.com
-
- tools/mm/slabinfo.c | 38 ++++++++++++++++----------------------
- 1 file changed, 16 insertions(+), 22 deletions(-)
-
-diff --git a/tools/mm/slabinfo.c b/tools/mm/slabinfo.c
-index 116625bd111..07fa284826f 100644
---- a/tools/mm/slabinfo.c
-+++ b/tools/mm/slabinfo.c
-@@ -1107,29 +1107,23 @@ static void sort_slabs(void)
- 	}
- }
- 
--static void sort_aliases(void)
-+static int compare_aliases(const void *left, const void *right)
- {
--	struct aliasinfo *a1,*a2;
--
--	for (a1 = aliasinfo; a1 < aliasinfo + aliases; a1++) {
--		for (a2 = a1 + 1; a2 < aliasinfo + aliases; a2++) {
--			char *n1, *n2;
--
--			n1 = a1->name;
--			n2 = a2->name;
--			if (show_alias && !show_inverted) {
--				n1 = a1->ref;
--				n2 = a2->ref;
--			}
--			if (strcasecmp(n1, n2) > 0) {
--				struct aliasinfo t;
--
--				memcpy(&t, a1, sizeof(struct aliasinfo));
--				memcpy(a1, a2, sizeof(struct aliasinfo));
--				memcpy(a2, &t, sizeof(struct aliasinfo));
--			}
--		}
-+	const struct aliasinfo *a = left, *b = right;
-+	int cmp;
-+
-+	if (!show_inverted) {
-+		cmp = strcasecmp(a->ref, b->ref);
-+		if (cmp)
-+			return cmp;
-+
-+		/* alias() groups targets by exact name. */
-+		cmp = strcmp(a->ref, b->ref);
-+		if (cmp)
-+			return cmp;
- 	}
-+
-+	return strcasecmp(a->name, b->name);
- }
- 
- static void link_slabs(void)
-@@ -1155,7 +1149,7 @@ static void alias(void)
- 	struct aliasinfo *a;
- 	char *active = NULL;
- 
--	sort_aliases();
-+	qsort(aliasinfo, aliases, sizeof(*aliasinfo), compare_aliases);
- 	link_slabs();
- 
- 	for(a = aliasinfo; a < aliasinfo + aliases; a++) {
--- 
-2.43.0
-
+> 
+>  mm/slub.c | 78 ++++++++++++++++++++++++++++++++++++-------------------
+>  1 file changed, 51 insertions(+), 27 deletions(-)
+> 
+> diff --git a/mm/slub.c b/mm/slub.c
+> index 45e077c7526c..3e9561906c21 100644
+> --- a/mm/slub.c
+> +++ b/mm/slub.c
+> @@ -448,6 +448,7 @@ void stat_add(const struct kmem_cache *s, enum stat_item si, int v)
+>  
+>  #define MAX_FULL_SHEAVES	10
+>  #define MAX_EMPTY_SHEAVES	10
+> +#define MAX_BARN_SHEAVES	(MAX_FULL_SHEAVES + MAX_EMPTY_SHEAVES)
+>  
+>  struct node_barn {
+>  	spinlock_t lock;
+> @@ -3198,8 +3199,8 @@ static struct slab_sheaf *barn_get_empty_sheaf(struct node_barn *barn,
+>  
+>  /*
+>   * The following two functions are used mainly in cases where we have to undo an
+> - * intended action due to a race or cpu migration. Thus they do not check the
+> - * empty or full sheaf limits for simplicity.
+> + * intended action due to a race or cpu migration. The put helpers limit
+> + * the total number of sheaves in the barn.
+>   */
+>  
+>  static void barn_put_empty_sheaf(struct node_barn *barn, struct slab_sheaf *sheaf)
+> @@ -3208,22 +3209,38 @@ static void barn_put_empty_sheaf(struct node_barn *barn, struct slab_sheaf *shea
+>  
+>  	spin_lock_irqsave(&barn->lock, flags);
+>  
+> -	list_add(&sheaf->barn_list, &barn->sheaves_empty);
+> -	barn->nr_empty++;
+> +	if (barn->nr_empty + barn->nr_full +
+> +	    !!barn->sheaf_partial < MAX_BARN_SHEAVES) {
+> +		list_add(&sheaf->barn_list, &barn->sheaves_empty);
+> +		barn->nr_empty++;
+> +		spin_unlock_irqrestore(&barn->lock, flags);
+> +		return;
+> +	}
+>  
+>  	spin_unlock_irqrestore(&barn->lock, flags);
+> +	free_empty_sheaf(sheaf->cache, sheaf);
+>  }
+>  
+> -static void barn_put_full_sheaf(struct node_barn *barn, struct slab_sheaf *sheaf)
+> +static bool barn_put_full_sheaf(struct node_barn *barn, struct slab_sheaf *sheaf)
+>  {
+>  	unsigned long flags;
+>  
+>  	spin_lock_irqsave(&barn->lock, flags);
+>  
+> -	list_add(&sheaf->barn_list, &barn->sheaves_full);
+> -	barn->nr_full++;
+> +	if (barn->nr_empty + barn->nr_full +
+> +	    !!barn->sheaf_partial < MAX_BARN_SHEAVES) {
+> +		list_add(&sheaf->barn_list, &barn->sheaves_full);
+> +		barn->nr_full++;
+> +		spin_unlock_irqrestore(&barn->lock, flags);
+> +		return true;
+> +	}
+>  
+>  	spin_unlock_irqrestore(&barn->lock, flags);
+> +
+> +	sheaf_flush_unused(sheaf->cache, sheaf);
+> +	free_empty_sheaf(sheaf->cache, sheaf);
+> +
+> +	return false;
+>  }
+>  
+>  static struct slab_sheaf *barn_get_full_or_empty_sheaf(struct node_barn *barn)
+> @@ -4828,9 +4845,8 @@ __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_sheaves *pcs,
+>  
+>  	/*
+>  	 * If we put any empty or full sheaf to the barn below, it's due to
+> -	 * racing or being migrated to a different cpu. Breaching the barn's
+> -	 * sheaf limits should be thus rare enough so just ignore them to
+> -	 * simplify the recovery.
+> +	 * racing or being migrated to a different cpu. The put helpers
+> +	 * discard excess sheaves to keep the barn within its total limit.
+>  	 */
+>  
+>  	if (pcs->main->size == 0) {
+> @@ -4854,8 +4870,10 @@ __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_sheaves *pcs,
+>  	}
+>  
+>  barn_put:
+> -	barn_put_full_sheaf(barn, full);
+> -	stat(s, BARN_PUT);
+> +	if (barn_put_full_sheaf(barn, full))
+> +		stat(s, BARN_PUT);
+> +	else
+> +		stat(s, BARN_PUT_FAIL);
+>  
+>  	return pcs;
+>  }
+> @@ -5344,8 +5362,10 @@ void kmem_cache_return_sheaf(struct kmem_cache *s, gfp_t gfp,
+>  		return;
+>  	}
+>  
+> -	barn_put_full_sheaf(barn, sheaf);
+> -	stat(s, BARN_PUT);
+> +	if (barn_put_full_sheaf(barn, sheaf))
+> +		stat(s, BARN_PUT);
+> +	else
+> +		stat(s, BARN_PUT_FAIL);
+>  }
+>  
+>  /*
+> @@ -5953,14 +5973,14 @@ static void __slab_free(struct kmem_cache *s, struct slab *slab,
+>   * the empty sheaf, we need to handle some unlikely but possible cases.
+>   *
+>   * If we put any sheaf to barn here, it's because we were interrupted or have
+> - * been migrated to a different cpu, which should be rare enough so just ignore
+> - * the barn's limits to simplify the handling.
+> + * been migrated to a different cpu. The put helpers discard excess sheaves
+> + * to keep the barn within its total limit.
+>   *
+>   * An alternative scenario that gets us here is when we fail
+>   * barn_replace_full_sheaf(), because there's no empty sheaf available in the
+> - * barn, so we had to allocate it by alloc_empty_sheaf(). But because we saw the
+> - * limit on full sheaves was not exceeded, we assume it didn't change and just
+> - * put the full sheaf there.
+> + * barn, so we had to allocate it by alloc_empty_sheaf(). If the barn is full
+> + * when we return the displaced full sheaf, barn_put_full_sheaf() flushes and
+> + * frees it.
+>   */
+>  static void __pcs_install_empty_sheaf(struct kmem_cache *s,
+>  		struct slub_percpu_sheaves *pcs, struct slab_sheaf *empty,
+> @@ -5995,9 +6015,11 @@ static void __pcs_install_empty_sheaf(struct kmem_cache *s,
+>  	 * We probably failed barn_replace_full_sheaf() due to no empty sheaf
+>  	 * available there, but we allocated one, so finish the job.
+>  	 */
+> -	barn_put_full_sheaf(barn, pcs->main);
+> -	stat(s, BARN_PUT);
+> -	pcs->main = empty;
+> +	swap(pcs->main, empty);
+> +	if (barn_put_full_sheaf(barn, empty))
+> +		stat(s, BARN_PUT);
+> +	else
+> +		stat(s, BARN_PUT_FAIL);
+>  }
+>  
+>  /*
+> @@ -6191,14 +6213,16 @@ static void rcu_free_sheaf(struct rcu_head *head)
+>  		goto empty;
+>  
+>  	/*
+> -	 * Checking nr_full/nr_empty outside lock avoids contention in case the
+> -	 * barn is at the respective limit. Due to the race we might go over the
+> -	 * limit but that should be rare and harmless.
+> +	 * Checking nr_full outside the lock avoids contention when the full
+> +	 * list is at its limit. The put helper enforces the total limit
+> +	 * under the lock.
+>  	 */
+>  
+>  	if (data_race(barn->nr_full) < MAX_FULL_SHEAVES) {
+> -		stat(s, BARN_PUT);
+> -		barn_put_full_sheaf(barn, sheaf);
+> +		if (barn_put_full_sheaf(barn, sheaf))
+> +			stat(s, BARN_PUT);
+> +		else
+> +			stat(s, BARN_PUT_FAIL);
+>  		return;
+>  	}
+>  
+> -- 
+> 2.56.1
+> 
 
