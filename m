@@ -1,97 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AF92D606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 19:02:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 26C55606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 19:06:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rws0QyNI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ieF8Wh4H
 Received: by kanga.kvack.org (Postfix)
-	id AACBF6B05B1; Wed, 30 Dec 2026 14:02:42 -0500 (EST)
+	id 361926B05B5; Wed, 30 Dec 2026 14:06:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A5D016B05B2; Wed, 30 Dec 2026 14:02:42 -0500 (EST)
+	id 339F36B05B6; Wed, 30 Dec 2026 14:06:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 971EA6B05B6; Wed, 30 Dec 2026 14:02:42 -0500 (EST)
+	id 24F036B05B7; Wed, 30 Dec 2026 14:06:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 359E96B05B1
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 14:02:42 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 9507A80192
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:02:41 +0000 (UTC)
-X-FDA: 85601570922.07.C0289C7
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf03.hostedemail.com (Postfix) with ESMTP id EBD462001E
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:02:39 +0000 (UTC)
+	by kanga.kvack.org (Postfix) with ESMTP id 084D46B05B5
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 14:06:46 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 7DE86A849C
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:06:45 +0000 (UTC)
+X-FDA: 85601581170.14.8FDBA18
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf03.hostedemail.com (Postfix) with ESMTP id BDDD52001B
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:06:43 +0000 (UTC)
 Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Rws0QyNI;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of roman@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=roman@kernel.org
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ieF8Wh4H;
+	spf=pass (imf03.hostedemail.com: domain of roman@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=roman@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798657360;
-	b=n2IylmWfPJub8xm0XUopJnLHypfp7i9iFtgRh4d0K8swzLC1Tt35YS3X+kHmaExN27hLdt
-	u+vxme738PkVYijcvEtDRxEOjtz2QBy+gNSwlHvpTI1HJR0aXPjJs67sLY5NYdekWTqEus
-	UHLaoLQGtC8mFQwtNVxVXSrXs4oogm4=
+	t=1798657603;
+	b=yL+mNF5HnZfuuVOciTyyyhqnhIgYPxnL/e+/9N8foTDKWomDYuk+WaOP+Ri4ceyEYp6/G5
+	zW+x801qxb5ZSOMwjF31hdQaTRoF7hhS488/04/H0fFMbALGi35p514ltwqT0so3PDiAj2
+	V2iKVYHIeuc+nPcyI4+wHiadYBQwBlQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798657360;
+	s=arc-20220608; t=1798657603;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=kiLAOmELYG+B1AoT87iNsEFx4GCz9Uma8Rc1ZmS6D4Y=;
-	b=VV7JIRw1VCZkuFG9iT+ifkwe0iBs3pmWv4Ajl2jHYWXmqAngniitbnUvBXLwPu4SAKJpjY
-	W0XyqqlQX0W7i7XxSq2Tt2MOlukU0WdR0KinncXruKdi6lJK798ACSxYKAM3b37+0Yi+hb
-	/NrIA4VNc9jlwVYoRA+hIfykIRL+xb0=
+	bh=pdPNMlHDVC0sUgPVG9Foxt9j9kxuzm4G2F4XD964FXk=;
+	b=Hlglowc3ofopItdY33xscd2VQULh2+mo/ICCLjlQ951Y6QHIWP60YT5ZoqhdXBDqyAtXbX
+	6MRLetmekaVvzhHmLbQsUelIVxZfh0NfqEp/oeOXNIFPuoHhdHNue3W/vAUz0/c8xnkyqw
+	opgI8I7/+oO60TDD6yGTaewhwrDMS6Q=
 ARC-Authentication-Results: i=1;
 	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Rws0QyNI;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of roman@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=roman@kernel.org
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ieF8Wh4H;
+	spf=pass (imf03.hostedemail.com: domain of roman@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=roman@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4D6D66023B;
-	Wed, 30 Dec 2026 19:02:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D83281F000DB;
-	Wed, 30 Dec 2026 19:02:38 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id DAA524472C;
+	Wed, 30 Dec 2026 19:06:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 891A01F000DE;
+	Wed, 30 Dec 2026 19:06:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798657359;
-	bh=kiLAOmELYG+B1AoT87iNsEFx4GCz9Uma8Rc1ZmS6D4Y=;
+	s=k20260515; t=1798657602;
+	bh=pdPNMlHDVC0sUgPVG9Foxt9j9kxuzm4G2F4XD964FXk=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Rws0QyNIx6A2Qh+j4cjj6mYd6t5TUqVA9UM82fYbD0rO9BCgVNJKNqjspRMPEaVau
-	 mjAPphI+tcCKJRnC5fnC5548dM6AZKn3IrbfIuJEOjKve29khpBreIQe2GCa5TsumA
-	 FHzJng9Iex9+fANXtOI4026f3PlMgjBri1wl+o8gKa84HnAZSHBKxwTw+K8BCrqtc7
-	 JT5kXr4bSy/SxLHNHr+tVRf8wo4iYKylvBjbbN4Klf+5qIyOj3NYTyhWI0baU5SZ/5
-	 PFikI+9v9EplGnrvMdhETnSTdUJkjyvJAbIa3w3qL9TaQyvnXUAHeprmkD6eyymmqo
-	 PzAGgzh3ZvZHA==
+	b=ieF8Wh4HDvskaTkroyctZXNVY3EEtcU1PWJgfdegisVXOUyaIG6TPNMZ3gh19e9Zb
+	 z5aLAJ3k8vYBHByABAPhh8EM6amA6f8fto8Ay/cHmQqsfD0yg6hlObHIMchcxfASy7
+	 6wSJgGIv/qFa9WteURCEsO9eL9GOsHvA4AvM87c8XiUYNBNZJsE/J1i+KgeIpoF0oH
+	 aNj3pYtqEYL8q/aIcZcX915YIK6NpkCGBAz0PYbz+zRImEy/v58Fh3cXvViMsXa7Id
+	 xOTd3DoN1QGktzsHgMH60ArB0Cc/jyweEnNLc7OMWGajeGZc5YpLvsmHeNvq8Iaafp
+	 tawCVLeThuHRA==
 From: Roman Gushchin <roman@kernel.org>
-To: Michal Hocko <mhocko@suse.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,  linux-mm@kvack.org,  Robert
- Kolchmeyer <rkolchmeyer@google.com>,  Johannes Weiner
- <hannes@cmpxchg.org>,  Shakeel Butt <shakeel.butt@linux.dev>,  Roman
- Gushchin <guroan@gmail.com>,  Muchun Song <muchun.song@linux.dev>,
-  regressions@lists.linux.dev,  LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 1/3] memcg: make MEMCG_CHARGE_BATCH page size aware
-In-Reply-To: <azUDW5FXYgqZIZiS@tiehlicka> (Michal Hocko's message of "Wed, 30
-	Dec 2026 14:12:59 +0100")
-References: <20261228175443.1531068-1-rkolchmeyer@google.com>
-	<20261230095927.237372-1-mhocko@kernel.org>
-	<20261230023057.7c87a621dae0c664ae272de7@linux-foundation.org>
-	<azUDW5FXYgqZIZiS@tiehlicka>
+To: Mohamed Bekheira <moha.bekh.pro@gmail.com>
+Cc: Tejun Heo <tj@kernel.org>,  Johannes Weiner <hannes@cmpxchg.org>,
+  Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,  Roman Gushchin
+ <roman.gushchin@linux.dev>,  Michal Hocko <mhocko@kernel.org>,  Shakeel
+ Butt <shakeel.butt@linux.dev>,  Andrew Morton <akpm@linux-foundation.org>,
+  Muchun Song <muchun.song@linux.dev>,  Vlastimil Babka
+ <vbabka@kernel.org>,  Harry Yoo <harry@kernel.org>,  Hao Li
+ <hao.li@linux.dev>,  Alexei Starovoitov <ast@kernel.org>,
+  cgroups@vger.kernel.org,  linux-mm@kvack.org,  bpf@vger.kernel.org,
+  sched-ext@lists.linux.dev,  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] cgroup: queue css release work from irq_work
+In-Reply-To: <20261230135934.77825-1-moha.bekh.pro@gmail.com> (Mohamed
+	Bekheira's message of "Wed, 30 Dec 2026 14:59:34 +0100")
+References: <20261229214205.389094-1-moha.bekh.pro@gmail.com>
+	<20261230135934.77825-1-moha.bekh.pro@gmail.com>
 User-Agent: mu4e 1.14.2; emacs 30.2
-Date: Wed, 30 Dec 2026 19:02:38 +0000
-Message-ID: <7ia4h5fu3835.fsf@castle.c.googlers.com>
+Date: Wed, 30 Dec 2026 19:06:42 +0000
+Message-ID: <7ia48q1637wd.fsf@castle.c.googlers.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain
-X-Stat-Signature: penfccdwbtu5t7gx11naruedbhxno4me
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: BDDD52001B
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: EBD462001E
-X-HE-Tag: 1798657359-129078
-X-HE-Meta: U2FsdGVkX18oqdfQZG278cFq3WOvkVad/gJM2T36LqMvycIyYuHgHjgam0OH79hUL4eM5Voq5f0XbXu6kP/GYriQiklbnlUOLZpwhiait6oy9l1TIk+T7A0BhmD56Xn8f9Mt0RpiF7PzuOL028mpAerPepHaAIR47IODiGtLsRBuiQqEhfDdY5z/ww58bkuLpzUuoroYk1kP4mi+HZW/MVWmEJiXCg7QXbkkXdwjb4FNOL5eVW2mf0v+DQCYa0W4hwJZe990akwpDFI47wsxsgxAdTqLW2w9om/wjDQKrJIs3p3p5dReuAhr72tlXYhzNzp/6bpWjfyYHvwj7EWBnMaKrUaSAeqXgYS0ViOiIvc7iKEkPdyO/gyhMTnRKdiAKsx5QEitLAhwIQ0LKlyfWG7MgV1aPHGWNmOU+36oOXFvNgJltthxDhgWMa23xO24Qh2ZUA2OCsTfyzraQpyh2fQ4qHdWealFnjmo/wgAe6bDZSoGgT08cqLb/Yx4mdeBouXstoyfBJZsIRqR4zrSfeIJ+iqTfIsxr4fm0WclBsLEZm4U7aW6Wi4OrOpXoXfBSDLvY22Rq64w1iAU6PH2QJ+TqGijRqq2exPrzGlFT2AsHqEj++2qGuZHgDCjy7/C0zjcZIekTFrz3L/z2Xgi/wPg1onk2CK9d8agwVpqdnwHJh2y1m8bR9oA0gDrf5ujQdAUN0IT8vK+dJq9fDhdoiX4y9KC03fr/chUZB4yWrIaxRTwvrFEuO85Zk3hpmicmpnnevb552NzGMAz41sR/lNzo8wmvFKrmi+PnGwWGEmNasEYP7P6zRM31CFp4VzFcg88OjIqwV/1HwZpdMCju+PHfnb2ZYOg+8kLbzAIh5q/PClxg4D1GjhGolG8BC/3+chmNLhFMWMvHVhBEraPFhabtlcBWPfUDjWuf77tB5vf6F2qlVM1Np7HoWVcJ7WiI/ctupY1m8paxWf45q9
- LUBBILGw
- hnY4Km1zNT+XAvyoa9//bK3qHF//RV9VToomjLw1leiAbdbgKypceBhC3Tjt13o2znI3m78tt8JyI3fMawK4X14gj9K1yD82hsEoCEr6OqcgYsnR/WMggZ+PpHp3fenDC35PuzM0JE+xYOkr5LGKFOQQ7E4R6WOU+z/stjpSIN4+Qc7rLLlwMprckyUyFh1Jg0nvNsvUI1uXQX1U1ppeyOApyHNft6MiNEfloQ+gGs4j9JuF2VoYJGA0/IVeHSltL86iJdc1G+T2hX5ee9PX5mIi+yHiraK/dCDMGdAFJcrxzp7AmD2Wd7/gSUPmwIfBtSnntUzwnx3dk4YUdQH1oz1F0De8mU/dmLQ1nlClsXONFX85dvsw5IwqljkKDXBol4qmecu4OoCNd13+odacsFDxQ3j8A8ohPoIJlrE+mxw7h4ibtud3As5t7QsYak5/qt6LrAMnweTiPCOD3n27wFVxFDPa6xB0Zam0BRSZYgSLhYvZM4VW2cC9v1v9kTnxn1z+VPi/01Ju7ufQ=
+X-Stat-Signature: b7pt3kdud1qjwih37ccdnfx63kh6s9gx
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798657603-992993
+X-HE-Meta: U2FsdGVkX18GSa1dbiNkEN/PpPZ+BDECZzTWS/TyKfDOEE/sHD3UWqYn24dchW8fengxnQrodg6cf/I6weAFT3AKQn77NynIeA+1QPXh496WwRzUtVnYjhliXxKFCIjC+2tje+fUIsqjVPNPh2xVoU1g5E2C1N2799hZqJINWQeUPIDG3qQ7kL7w1H9RdTTY4kQTbD1tBBimpkJnTI54Y4LDTXSwpq4akloPwU5VYJH7EhC8jMfR+4uRKmRlmcM+HC3ZelI/PItzBq4Q5cAjrHJgjhinnn4xrGYgjmLBpDx5y3VdIjOQwrjjh475JC5V58+4ZY7S0tB0oA69PmFtQeoN1GSMrfOCJP/b1S4aNQ5eKZLjPAA7AvT9o6YZthg7N4V9KJk+pzFhqXi5W7Rw64cx6pfZ+C8EajK1hiDormTvqRo+3zWjismFvdqnENt+a9agUsWl5HBHUWpM28pMWeqMUq0HJugV2M08n75hrp5m0OFRD98QLY2AmOAU/cNC3ywnLrUvjOlF9qoYaFOGtP2jZoUSwqZumXWyYrt73p4qBC6x4nZ7tKQJ7e1o6gH/SGayk86MOWcCDw1SbM9LZvbiuSzaZCdEQ8Wv4eCkPnDyGfy/6h/IjG/xeQyuW6tOl7h5EIGLR/47zGzKPUsxTu0LA3DMFTls9QF0+80WqvBmLN6QzS7GhfyeXC1MejvRsic2hDEFwGu8jB+0bzs1YqsIOF8biPNbAPx7sRk6sGjV67GSmUBLWxbBX64GE1KbYlQaT+Fdzs1IHGv2ZTyAMCGJO7h2ajpH0HYJqCf6j62UMt1sXhQXGJrQgxEQfoopQ2GaVN7HHpswnc0CA2CGlhjMLP4CO73FDmHaUAXk2kSH2jjL9QK/2qbOjRzxl6SH+OX1ikEJawx/kO8Dc2tLoTarAoqslJMKW57xI2PLNaxEvr5qdCSDlKJwFK0ZhQ3kGwTzAqhOvIh8V0rGWJ+
+ lBEHVXx/
+ Zior6RTf+gR/PQhpiE/Rl5fxrhsW0CGjPBb9ejpAU2GP9sZ7o0IkW6gImuVioIWF2PXVnbKLxZl25e8eHbk4CC+HVWXn4Etp3CwdiBAC9VJKM+6/B+TFaZWVP34nX0VR0HaYutUTmPGpCDWPUWoaTCnpqNZijNs1RW5hzeubDiB0kU2RO17cLhlaM64OCa8N5ZT6hYXGDcEnSDNiWMz2WGHRlZ8pSHTavkv81LcoVhajkOLxSxVKbeWl0xbUNFQG+JQF9tNChhPnDOshUGMDS9roq4TKlxtJI5gmbTirmA8JDQYBZvp/aZYdsaOGr7EaKhSV5fN/XNQs4ZSw+aHhL4Iu3SuWpeIzg/XkXHWaDkQPecB+p8OyxKZLrCFq6H0PaxBt8NXoUIGDhFavMwhFghmi+N+r8rmiGqKhd+zz2B2f/8HUe9fijAfugQSX7unqCsqkf72Vp9wSyUq/cKTMo1ihVM2MUzhAm4DzAyleaV7fBYs6KmFGLr0/sz7/S6QGoE3Gq5hiaK2MEmK5cMcrivpbjJ5tvZKm4izT92plAQzvtnOUEjXHGz4BF3VXkYJLGQyE9
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,48 +102,65 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Michal Hocko <mhocko@suse.com> writes:
+Mohamed Bekheira <moha.bekh.pro@gmail.com> writes:
 
-> On Wed 30-12-26 02:30:57, Andrew Morton wrote:
->> On Wed, 30 Dec 2026 10:59:25 +0100 Michal Hocko <mhocko@kernel.org> wrote:
->> 
->> > From: Michal Hocko <mhocko@suse.com>
->> > 
->> > Robert has noticed that their arm64 systems with many cpus cache
->> > excessively and this is especially noticeable with smaller memcgs. This
->> > causes a bigger discrepancies between memory.current and memory.stat as
->> > well as cause early OOMs.
->> > 
->> > There is no specific reason to cache 64 pages. This turned out to work
->> > quite well on typical 4kB page size systems. With 64kB pages this is 4MB
->> > which is a lot even for systems with moderate number of CPUs.
->> > 
->> > Fix this by making MEMCG_CHARGE_BATCH page size aware and keep the
->> > current 256kB size so there is no difference on 4kB page size systems.
->> > Long term we likely want to make this more dynamic.
->> 
->> Converging!
->> 
->> 1/3: I'd still prefer to restrict the 256kB change to charge
->>      caching, for the reasons mentioned earlier.  I also see that
->>      changing MEMCG_CHARGE_BATCH will alter the behaviour of
->>      bpf_proactive_reclaim().
+> kmalloc_nolock() can be called with a raw spinlock held. BPF local
+> storage uses it, so it runs from sched_ext callbacks and tracepoints
+> with a runqueue lock held, and charges the map's memcg there.
 >
-> Dunno, it feels we are adding more arbitrary scaling for different
-> usecases which will be harder to reason about in the future. Especially
-> when this is not backed by any real life data. My general take is that
-> whoever uses MEMCG_CHARGE_BATCH is basing their heuristics to scale with
-> batching. So they should stay in sync.
+> That charge can drop the last reference of an offline memcg: when the
+> per-CPU memcg stock is full, refill_stock() evicts another memcg with
+> drain_stock(), which calls css_put(). An offline memcg can be pinned
+> only by that stock, for example after a container exits with live
+> sockets. css_release() then queues css->destroy_work, and waking the
+> worker takes another CPU's runqueue lock while this CPU holds its own.
 >
-> What do you think Johannes, Shakeel, Roman?
+> This deadlocked a 24-CPU host running a sched_ext scheduler that creates
+> task local storage in ops.running(), while Docker containers were
+> started and stopped. CPU 16 holds its rq lock:
+>
+>   raw_spin_rq_lock_nested+0x27/0xb0
+>   try_to_wake_up+0x261/0x860
+>   __queue_work+0x191/0x5c0
+>   queue_work_on+0x91/0xb0
+>   drain_stock+0xaa/0xb0
+>   refill_stock+0xb3/0x1d0
+>   obj_cgroup_uncharge_pages+0x47/0xe0
+>   __memcg_slab_post_alloc_hook+0x405/0x540
+>   __kmalloc_nolock_noprof+0x473/0x4c0
+>   [...]
+>   bpf_task_storage_get+0xb8/0xd0
+>   bpf_prog_a8bff38abf6f14c2_aegis_running+0x1e9/0x13a8
+>   [...]
+>   __schedule+0x155/0x17c0
+>
+> and CPU 15, holding its own rq lock, waits for CPU 16's in
+> ops.dispatch().
+>
+> sched_ext is not needed: a tp_btf/sched_switch program that creates
+> task storage gives, in a 4-CPU lockdep VM, on the first trigger:
+>
+>   WARNING: possible circular locking dependency detected
+>   memcg_nolock/114 is trying to acquire lock:
+>    (&pool->lock){-.-.}-{2:2}, at: __queue_work+0x110/0x780
+>   but task is already holding lock:
+>    (&rq->__lock){-.-.}-{2:2}, at: raw_spin_rq_lock_nested+0x28/0xc0
+>
+> followed by an RCU stall in try_to_wake_up().
+>
+> Any css_put() from such a context can hit this, not only the memcg
+> stocks. Do what obj_cgroup_release() does: css_release() adds the css to
+> a lockless list and queues an irq_work, which queues css->destroy_work
+> on cgroup_release_wq as before. llist_add() and irq_work_queue() are
+> safe in any context. release_node shares storage with destroy_work,
+> which is only set up after the css has been taken off the list.
+>
+> Suggested-by: Roman Gushchin <roman.gushchin@linux.dev>
+> Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
+> Acked-by: Harry Yoo (Meta) <harry@kernel.org>
+> Signed-off-by: Mohamed Bekheira <moha.bekh.pro@gmail.com>
 
-I'd redefine MEMCG_CHARGE_BATCH to be the same size on arm64 as x86_64,
-as I initially suggested. Andrew's approach is fine too, but having
-different granularity for charge and stats IMO makes things more
-complicated.
-
-MEMCG_CHARGE_BATCH being the same size in bytes on all platforms just
-makes sense IMO.
+Acked-by: Roman Gushchin <roman@kernel.org>
 
 Thanks!
 
