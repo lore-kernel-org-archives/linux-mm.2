@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6E314606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 19:48:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5AF7E606A688
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 19:48:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOmVqcVN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmFBzwGK
 Received: by kanga.kvack.org (Postfix)
-	id 8C27B6B05ED; Wed, 30 Dec 2026 14:48:15 -0500 (EST)
+	id 6A0426B05EF; Wed, 30 Dec 2026 14:48:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 874096B05EE; Wed, 30 Dec 2026 14:48:15 -0500 (EST)
+	id 6503B6B05F0; Wed, 30 Dec 2026 14:48:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 73A606B05EF; Wed, 30 Dec 2026 14:48:15 -0500 (EST)
+	id 53EF76B05F1; Wed, 30 Dec 2026 14:48:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id D3BE16B05ED
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 14:48:14 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 28DB66B05EF
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 14:48:21 -0500 (EST)
 Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 580554019A
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:48:04 +0000 (UTC)
-X-FDA: 85601685288.24.A33A46D
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 8507016093A
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:48:20 +0000 (UTC)
+X-FDA: 85601685960.24.0BF6F03
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 8BC15A000B
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:48:02 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GOmVqcVN;
-	spf=pass (imf25.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	by imf05.hostedemail.com (Postfix) with ESMTP id D573F10000A
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:48:18 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FmFBzwGK;
+	spf=pass (imf05.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798660082;
-	b=Ad6A2LGCXdB4CHCLVniOboCu4BOTOUpOXeBaa2Bb2nWyOHOWPvJuH2MDKZS+OVnNuJwRQi
-	wG5Bea9iAKBdBfTbiAXeTTveCNZLFFvSMwQ7H6M2DZUTrODOIffNPAXBELGdD+a+gu/wg1
-	9C/nv3vq/NkpKGu/XtB8tSCrnUeaUk0=
+	t=1798660099;
+	b=uTRtkubuC/5WQjJtMCOCs0aH+BvDTsK+jeMCrhkVfJRcpd3xp9Ttoly4fQAou8al828wZn
+	HjOiiaMqV1TZdVeoL2Y9ZxnsrCW9p25/73o9ECeXsbK9MGSO+iwYhmvBX+4X2FKm9iS5EA
+	aFf2Bwypn5GxHPV8p5ig7+V+vasza+8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798660082;
+	s=arc-20220608; t=1798660098;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=WPHGwiNlRCX85c3222J0eVAIwiuKATDF/wgLDUN0eNA=;
-	b=L1AhqFFM/RKMk4isdbbJPr0FKodefAw9/wNyTpdu5O6zDhMz7eb9eWNeS8h1sY5x4wwCdB
-	3PHDH70mLb+rGKAljXb2Ajw2yhakawHnHuw8lDenUQnt8AkYvxTgD6z66wAhNbbTTka8cM
-	9HxXc1L3aROhSeHi4X22EutOYILrqms=
+	bh=Nmd1b1YoKjgxDMPMtAyLQjb2cM81EtiLMqoiUTxqmVs=;
+	b=oHdQZmlW4IpkWDZ1Sl4WufXDIXSQtPcw3oO07NSHg31jxlyugi8ngAVchVxLWawVYy4R/8
+	R6lGXDxd/8aANqowMeY0GUHgUu3w+yq1pjySbMHQjVHqz8VLoMhjvFUMzb3Z8Eq+kLjM9+
+	O1EkngGwSDvk5eGzcZSNUuu7NSwQO3w=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GOmVqcVN;
-	spf=pass (imf25.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FmFBzwGK;
+	spf=pass (imf05.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BFE704174D;
-	Wed, 30 Dec 2026 19:48:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBC731F000DA;
-	Wed, 30 Dec 2026 19:47:53 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3D60D43544;
+	Wed, 30 Dec 2026 19:48:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F0881F000DE;
+	Wed, 30 Dec 2026 19:48:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660081;
-	bh=WPHGwiNlRCX85c3222J0eVAIwiuKATDF/wgLDUN0eNA=;
+	s=k20260515; t=1798660098;
+	bh=Nmd1b1YoKjgxDMPMtAyLQjb2cM81EtiLMqoiUTxqmVs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=GOmVqcVNaJ5ZuDSKDx4SUEkyxoQZ93i7Wv7JXJpohTx4i/6yxAZ2VWLtXuGfen/Yc
-	 yLmSzgqJ1No1tKn+JwEIaRi1JNZESC/yIsF1FqGDBbjI8iRJR+1ZLZMDD/+yXqm5n3
-	 0aGUDhB/cxnQhiCPnd53Or7TTmLy0nWSFn+w1mER7qA8dgEPWpOiIlr5xU0YBXjZhz
-	 8gVRNAhn0efEtU44P5TlwxhZEOJpB225HRtpZYoFEyZpHiZh6J7x9R3QzFYc1U9uMj
-	 y+atyOiorg/uqVX4YRvR/T3oAOQe4E2QXnZQ+8d39e6+x6KeTjJ4/hId7AduZNbON5
-	 YnHfmKblyqc5g==
+	b=FmFBzwGKDENzI+2Ka0fN+00yVKySUD2JuYQhVRLQObwm/QDjLFI0PObMnzNb9awbV
+	 O1clHfCOHwfSLHaCng2Ea1GRySaQDAS6//eZAM5+ZXQUWtYKcXGMOL3xOYtH5mGVpw
+	 /0yN5eGyH+Pq9/HC3dU1wreW8pKT5pg6eWkzHIT0iM2ptgJyBosCkQW7aHpWcPTCIZ
+	 g8zvtWih7wYfy1UmJwF+liG3NKTFP+g+PJfzMRQWGcn4J5al71Q4426WB8Yxvp1xZo
+	 453hVzeQnTlPBeqNtA4I6vTwmtctgQO4xoodsnb4MCZIn23Y1dsoNAomHwPR7ssZVH
+	 Td1vjjPOu3WVg==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:47 +0200
-Subject: [PATCH 33/39] mm/migrate: don't export folio_migrate_mapping() to
+Date: Wed, 30 Dec 2026 21:43:49 +0200
+Subject: [PATCH 35/39] mm/util: don't export copy_remote_vm_str() to
  modules
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-33-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-35-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -96,18 +96,18 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  kasan-dev@googlegroups.com, linux-cxl@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
-X-Stat-Signature: hnyuhz9d3ezd5dh9jp95fu3et8f9xmhf
+X-Stat-Signature: 6byb3xk7wn8xscht1j7n9gnr8p5msmen
 X-Rspam-User:
 X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 8BC15A000B
+X-Rspamd-Queue-Id: D573F10000A
 X-Rspamd-Server: rspam01
-X-HE-Tag: 1798660082-266243
-X-HE-Meta: U2FsdGVkX1/TRqIweoO5jewIDdZ98+Tn8hjf8gAtJph80vMf8+35vVKuKi6wkdUCbnxpSgRn6WXl+DHpyPAsarS3zUfqPWKM+dcO5qA8Qll/k3hKX2McySIuLLD//U1HSApvuDAtV1PZ7eJL94JhbTsAPmq7N5dABkpZxl2GjpccFgfdbBvx6fJNjeRu+EzWtDUCp4eVURSm10eBY2CB1DdcjAW2zXK7J9S9KHgp/3B1BU+9YXDKF41oVbRBNoGqFAe+UcwjPf2y5RToBepUzImGHvLLEwvLrmaKcLMy6mjuxTcczXVO9xZhAjhf9FVnCpUgEgBDvkCwySbEo9XgrrsxROrU0VgS3nKk8pj1P0MozqNEfSFVt/NRCiLAzpBpER/IFXld59dAY5S5hAXIJpIfGkkP5hfv54fyOmP/FamY0Zzo2SHpLO54f+bBkAwJphYtGccK1PQHVMCM3e9inVkRZ8VQiF1ppbzgk4x/lJLRIxWFx2A3LWucM7Jj0GcznfmbU4m/1N+cQy5TYgM8f0In9hL2WzezjYjZ9+TZtRM3WmnspiyviunUNpSJGUpcVO1vNgxb0wQGHXXREovgHYqsxlR/LnIO9Rkm2pNyHEIIWpd4qKClNki6PR+SoB0yB99LMUjAH/T5bmiNV5vk6PfSb5FtMzrqY+ta4lbJNeOXU5n0Dv73u1KNphzWK+8GOf2ZZwLMWbtyDzwhvu8X0J82iJk0maXbKCG3gbmzkZoFCL5n+/Y5RL6PwLgQwfrl15sZ9mNMWl4kJvtL9pT7Tsv2N5Q6JseK2rIHYss0vrndQkZVDlfYzRzzLqo+VPBSn4t32IjX2QacTtMRYeVfC6OwwUgDicd89gRbvx/0aWp9XEM9h8btMgkkhFW4f//1zj7JQLjmxgrgtkAwwoHbcvAeeN6ilgEno7TO54TdpCxesWny+XvfPHnZvcq3224dy59UtjKMDG8175cpbMO
- cd6ffpdu
- b3tMVb7SBPezkziyWDh0UzBLUISFkGL4f84iMZf2SF/yEqUNPRGzPSAlI8eg3E/62jTMsPOW1xgACwak6UIcTCzQDKozC35L6FTWC4D5BO2k+qF3DgfMoX6Aos5EReYXXMvfXq2cTXAq3wObmHSadsXTBH/t4M50lVpi+0vLl3Z36HMyIXV17E2HJaFXryUo0t3m6JZklsXpIpNOzeV1UNwEeqmZVaw7hZtajhRwbaSg9GiHJ0Zb5aJ+zlGRT8151MOGXt7jHO49RmtVAuzwgOyPz4O8uXKsOEsXR2YfBfeFQZqakqg+Ru/IC+1nZfSDqH+9tw5nkR+eCKJdcFjzcG7wQ0Ks+dsi8ImuEVsYEOP42mpEDiDAPRiBkUBr/mcK3PQAAYKwU3PxkfWh1aIN7PtLS6HBq/hKDVzmedHNlCC4voKZY2WqAHVxZv/2K87Eayv5g3wR+RxVabU+pMc3RRWiiRPVepCh0pxKt4uuin48JeSstHMwJofGoNzwqp5y5w49X3r9d/lctlNLnKCtLkgxHK4pnjkXiIm4W40lPji1F+JJwdFrG3ShJW7clY589V1MU7ixRaV2f+bePV8q8l97avg==
+X-HE-Tag: 1798660098-624341
+X-HE-Meta: U2FsdGVkX184t1/rqbqMjsRofczQMerr0tcr81XUFfFyBBfOBa2SXQNnjFyQVkGhat0dTWJaVOaXF4+j+bYo3z9Ra5ml3rNlOdzo3bk+oNH1cVDgMj74n99SSdkndBaEn9mUoY1jr6nUTxOgGoBTCQoJ9u4fe7HzY57MO7zBRDS0cLRSEJ47vVYCJQ21cTK4W/mREoZc0hp+syDNJIwS4XkW75742wTSkhb4O/H7LzQN8nOxjfjisnA8oPcTPcF2Id45Fu0NpCrGsAZLyO+qb7VwKQH+HRmpjVYJe/HBnOt7PZQc0pplruOrj8hStfK+rKclTqufyre2KvB/hYXkRIBURa7eErNTa+BEnlx69ctljcP9IEsxk6gLwZnXzxLONYo3ikNcfKSbq3EycwutOm4Lsri9Tf4DlnWcrRIcg6d8BQoHuEsEiaQeHlA2K7In/en23Gyc+j4WUpbWDF3w6UdscZMcl2gJ57U5kjkzlBbWI66DMtUBstgSGIvELOWtDJUgDqLDOdi8Cae4EjaUotKcXPK3riVLiSMRtz9ACSlHU2E576UUa3RbUMxXlq6EUUzXw/UxZoLOWNKP7dvrzwBhPRe8Nplnw4QMm3SpjfUZ6W6i7lM5SBlK1GG2jBRJCXjkxna1BrMjFJe2negmaSM/uecXm7y5j9MbQMk85Rwm3sA1PrxHXdZn+t4DC1lIZ0rRQcA5luQ0PWsc0PrGBVdhv2dv4EMA3aWACjg9Ebs0FMnf5o+ofDMGylnnHg4rwtFyLqR+hSlryvULsKu2eoY+9zQFhddn27L8R5j/l6ElzceGMZqASlUZPiNruiHyiFYM060ItO4BT5BbcfzLqBYf1oJ5LRioMXsB9ZgBqbGx/0wG1T7OiO8ZgI2NueM6dAHzPevsgqFTPycoOmEF749WgZd5PIc+Bijwu/mGkN4a7/u0m1krFvUUQ1fq+aY0PnuzxHsFGjRTSiMiQkj
+ iEUx/f5z
+ 5Q9JxC2snuOyiUP+xP8BWfEjDQn6vm9pGZBYykFmaCQFdT0+XxYpn2BvNZ+ljsAeAlWQEfKUT5NILQegj24tI1+BsoTFdZn4bO4M0iPR2MC/2Oibv5uIso0CR8ejbX7GTCIMJ+brNmnArj0O5ljjBze0U2W70Ajc9+UYj8LFrIJSv2lEX0vExOThqJmzQeQzr7ZhPAXtZ1O5MoVOeXle6iTiD95L3kq0F6kyA+nfKNvFXjeq7vJJCNyC4/LVKQ9L/q7Lu0cKDQblnnmAbszX50K/yI6d3NR3OxZjTBr4WVrySHXE1U586m9Sbme/8T+PtDNmXP8UTbyKn8yVgKpQxl8hBPGb8H0GNbvuAxH9JqZVAp3Pj4gfWk0vIlr/ReB5EeYELS9X/QL0Pzp3XeTUbKRntsTqgOIiqU69CHA1kJc+2d/xJTLrCzy2G0X+6uXWDbR6W7mNeRYmklpsQX+3vp7IJ2cAPJrF3y+4dcATV08yZh0X6PVH73TxNX1OEC62x4eX/hOrDsdkMMwoQujOtcKn2FkT59FXyGJ4HtvXh9ek45ddY+hdRK8WuiGnxHZTVm3Xbfk1XoLkx8zJMZXgbckzZ8g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -116,27 +116,27 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-No in-tree module has ever used folio_migrate_mapping().
+No in-tree module has ever used copy_remote_vm_str().
 
-Remove EXPORT_SYMBOL(folio_migrate_mapping).
+Remove EXPORT_SYMBOL_GPL(copy_remote_vm_str).
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/migrate.c | 1 -
+ mm/util.c | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/mm/migrate.c b/mm/migrate.c
-index f4d0742a721f3..398ac52f4eef9 100644
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -785,7 +785,6 @@ int folio_migrate_mapping(struct address_space *mapping,
+diff --git a/mm/util.c b/mm/util.c
+index 5e40f83966c69..009d8ff85b1b7 100644
+--- a/mm/util.c
++++ b/mm/util.c
+@@ -1130,7 +1130,6 @@ int copy_remote_vm_str(struct task_struct *tsk, unsigned long addr,
  
- 	return __folio_migrate_mapping(mapping, newfolio, folio, expected_count);
+ 	return ret;
  }
--EXPORT_SYMBOL(folio_migrate_mapping);
+-EXPORT_SYMBOL_GPL(copy_remote_vm_str);
  
- /*
-  * The expected number of remaining references is the same as that
+ int __weak memcmp_pages(struct page *page1, struct page *page2)
+ {
 
 -- 
 2.53.0
