@@ -1,79 +1,83 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B7597606A684
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 19:55:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2AB2C606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 19:56:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iqYvlFJe
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVwYK3T+
 Received: by kanga.kvack.org (Postfix)
-	id CC9C66B05B5; Wed, 30 Dec 2026 14:55:24 -0500 (EST)
+	id 097236B05C4; Wed, 30 Dec 2026 14:56:32 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C82E76B05BA; Wed, 30 Dec 2026 14:55:24 -0500 (EST)
+	id 06E636B05CD; Wed, 30 Dec 2026 14:56:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B68886B05C4; Wed, 30 Dec 2026 14:55:24 -0500 (EST)
+	id EC6906B05CF; Wed, 30 Dec 2026 14:56:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 8F1FF6B05B5
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 14:55:24 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 02D55120B9A
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:55:23 +0000 (UTC)
-X-FDA: 85601703768.23.04A2E91
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 8ABB56B05C4
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 14:56:31 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 0CEAA80115
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:56:31 +0000 (UTC)
+X-FDA: 85601706582.20.A36616A
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 2357410000F
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:55:21 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iqYvlFJe;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	by imf03.hostedemail.com (Postfix) with ESMTP id 3BF9220007
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:56:29 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YVwYK3T+;
+	spf=pass (imf03.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798660522;
-	b=qHr6C4lFhaHvlvjQObRuPugZB3JRmY+XFf4EmNAL5tofUfITPyYYf7bt2GHK6BDFWpk1Q+
-	5uYLbzUwIux7zD5gDMnqb35+4KED8h8RNiv9Q504SAwWS0QsdkQC7lsD3yvapdErr2QjGA
-	SeiJlLnz2t0oFfxDGQoa+ADJbfXb3F0=
+	t=1798660589;
+	b=5tWW2272YEYV/Ubz2LLJXcT9ocoJ/mJEJzrZkQex//EAXm/mgP5QUoefsq2IlHS3KZz7vI
+	+T5VGGX8UcfyeVkUZS6DMxCn03FaQ9ebsjhNqHzLCKXpv+LeQElbPGlFKnXaKVCXYtPO2s
+	geLCbrnsPpluaRez1o8etAoDpvP3rpw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798660522;
+	s=arc-20220608; t=1798660589;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=OAPHqd2nBAiAbKyipTWn3sm70yOuGG51rcdHPygv+nk=;
-	b=RHwETGea38jYzOPe+zIhoT1CDAzt0DGetQ0hqVm2/fASqpn+nlU3wL/98k035p8ezxez6Y
-	buiKgzKWKnpj97/gKOL/FoszoNg0dtRYsPhWqgWlj6bylNq5QwfW+7ZpY1HZfzTzLpeuKm
-	HgVY1PE6hL9VJLVSOzGkU/XoF9thkeM=
+	bh=QyKgvf0iVMXGkO4PbbzzpF/E6j6JfXPG1cuDewr3niA=;
+	b=ioFsbCnckojLe7nyLF1PfWvvRe13w5MxRcdllOcBGo/EpGwaBWqjcSQlFzz/lLLm6EDw+3
+	UhP1Fje4N1fIfH/xY12xVTbmmnhPSJADLyaH5txUJgIPKCNMPcELGOtWnJEvq58NCNsH8u
+	fQ6Up2v6yLkg69gVNfBP9AzAEON96MI=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iqYvlFJe;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YVwYK3T+;
+	spf=pass (imf03.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4D217441FC;
-	Wed, 30 Dec 2026 19:55:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F5BD1F000DA;
-	Wed, 30 Dec 2026 19:55:17 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 72F3143B7A;
+	Wed, 30 Dec 2026 19:56:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0EBC1F000DC;
+	Wed, 30 Dec 2026 19:56:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660521;
-	bh=OAPHqd2nBAiAbKyipTWn3sm70yOuGG51rcdHPygv+nk=;
+	s=k20260515; t=1798660588;
+	bh=QyKgvf0iVMXGkO4PbbzzpF/E6j6JfXPG1cuDewr3niA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=iqYvlFJeZE5du/YOfajrV3kFOWWAbndo+emofK21W3is3IFhdGdDQQP+eenk60Jfd
-	 zy744kpT8sGPvYzclKuU8kxvUFylnyM6Us8wvbEmbrVo5Wai0HnbP4NubK2EybSHTq
-	 lEunRTeuR4SwJl+6PGNkclwG/MCrQ+FtVWQAxIGzrRWwnkaVrjfoF5ha2AJjGiLjP9
-	 dYIrWrW/ZFA60spa0a1rjoOEN3RAnZxmr9yz40bbo99yZ9B6ZQ1VNJoPBTqT0NvNAO
-	 5zx5FvMHS+xBY6Mmok7/YNF30bnY2DWtwZ7ByX+c+E+q2/IDo5fO1coqO5oKBMGTyi
-	 pQ4Kr4pOeJ2ug==
-Message-ID: <bbbb5a30-d3a5-4c79-9187-4a04facf1c7b@kernel.org>
-Date: Wed, 30 Dec 2026 20:55:14 +0100
+	b=YVwYK3T+6J1ROLk22tS1BjpQNj0Or/n4YBGe7M6Gq/qjUSb/SK26vT8yACddjFqgg
+	 2zPjG97SheoDuFdKVjrZyn8qP8FSee8hwRG8ujk2fKFjx6gAEAEZyHQ9FKcckEkZDT
+	 q4jl2yOpwPCuG0hEroQwgm/C/t4ZKpvrAQk/RT8hXliNz+kdCngXU2entxewBsWpz8
+	 t5as5Na+mAlqPSt21TeavmwiN1WWFGxTKAi1m1F9cJzJ4xXs9j9iRhDex6PKP8PVFC
+	 jtlZQvdr7BHMK1YCOZr4enAtGoGsgZF/bRf+NF+sPMgPxlfuPdMDUhMSgRwwiDuYPu
+	 Esd7/zb3IioSA==
+Message-ID: <1778fd8f-cab7-4554-b15f-00a2f6b41daf@kernel.org>
+Date: Wed, 30 Dec 2026 20:56:21 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/1] mm: zswap: allow large swap-in for ranges not present
- in zswap
-To: mohamedalibouhaouala@gmail.com, vbabka@kernel.org, liam@infradead.org,
- rppt@kernel.org, mhocko@suse.com, baolin.wang@linux.alibaba.com
-Cc: hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com,
- akpm@linux-foundation.org, hughd@google.com, linux-mm@kvack.org
-References: <20261230172014.17106-1-mohamedalibouhaouala@gmail.com>
- <20261230172014.17106-2-mohamedalibouhaouala@gmail.com>
+Subject: Re: [PATCH] mm/khugepaged: fix bufferless folio left behind on
+ collapse rollback
+To: Jelasin <captainai@foxmail.com>, Zi Yan <ziy@nvidia.com>,
+ linux-mm@kvack.org
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Nico Pache <nico.pache@linux.dev>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ Jan Kara <jack@suse.cz>, linux-ext4@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Pedro Falcato <pfalcato@suse.de>
+References: <tencent_E69EE4DA422DCF54D489253ACCCEB3EE880A@qq.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -120,22 +124,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261230172014.17106-2-mohamedalibouhaouala@gmail.com>
+In-Reply-To: <tencent_E69EE4DA422DCF54D489253ACCCEB3EE880A@qq.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 2357410000F
-X-Stat-Signature: d7orix8mybgyjfsnj6c4iez5nomkzsyz
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 3BF9220007
 X-Rspam-User:
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: cc9mr9h663xxcgzehd95eg3ot4ebnn5r
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1798660521-912178
-X-HE-Meta: U2FsdGVkX1+IsLWsVJMP1IKxYrajYMV5uWXRgUdOXB+JMmwJTzLLKyMwNscheYuPY0nBLZLJnChbplGrYwC4C3aydTGKUfhiEkjChvIYm6/jkJCx/xqWWBNPE4r0NkXDqIpluwFeI5WLhUw2VjPkywCtClPnC76h5sfcW7AhhOHek1GU3FPmj5uwkNvEJQEKOCssCYIaQQUWMLAdW715hgG6QXnECPH9d/utC58agyam7HUg9dfY5Kx3H8C3wwVMMRgAcQmk0UGSJ9I8QyV254bi9t0g2wDXYTInnQDlzSfeOvrzHNARHEfrDFRiNxkSNfkiQvfONoqfHNa3nFybrWUXJ4QprEwRbxko+xlaSJPQEsBaQrNnUut1vL7ikber1aSHB7T74kPj8J8GuofdaI605SRwdR7Zhs62ATcPNSnETKf+Z3DkMmd1KKG1FoOMOhPMfABAxYH8TR2uY/xjwxsDIpy2yyhTZElYDoLaMCzXiBuEW7x8fe4t6OSc0KjCJ/KbOgksfD8sMs6qMg3JaYrSCcO1KyJzcHM1U8h0SgbuuTvzbJRUn20/5jjZ1jDPjDpySAcmeGlSgrGMem8a5qjvOVDyMaCn5nVWz/dVc88H+XfVE+ZimULdyOgNK9aaTjyZqC5LXgZj46Vl484fk6vQdYB/PFo8+c0uflTMNxs1JME1iSxWsRFRU4LyATJYv/129c/88C7yDfxQ1FpocK/S1tqSKbeOmBSFWuMKczq1UMUIsDE2lRscgow2MApA+jw2NmoGgWYQgKPob4uwBI8Xw2pKBrqrGQI+4Y53PCOk6HqUQIW7pjDUNbKFDIOjNHWRbj55au9f3wF/ulb3pMhDXajWG2TKIFVa3aR/EPv6DjjMCO4wUvxvbeOp8FTC7e7E4mXI0I5qxCahJau0JBbMOGdEKGTfXJIE/SkHFMn9G7DEe3lidGHng938Ire+I/Pg6G4/qbisNmRAehH
- L1grQPSy
- 5KmfnS7B9VyVWoK2TttzNq3PGRNOFT5H7hy0k02quClsHib6cQtmIPGY86lcu3KcO22RnkN731B7ecfsMPyw13SEB3tTuTNk1nJcttBZrkO4m17+Ewxq0OWYJ6ha15uP1qUGTz+Doaqpg7WIYx8+MVgLkMq3/uwa15Lp23umgqyNoEZCM3CzMGROtGTCIOXyOlRx4CmDs+GPeSO0ESOqHZs4UH9iTdAeBQLDrPG7Qsk55E8eZN68TDVQEsUYRgYd2EUZImBSd7dyBRb4q0+anRj2GGg8tlKEn4MBvq6qQLcbKrM2eL7m2SWf9WgUPCwIiG1B5+1umEmOfvgk0e+Uzmi3x/VlWgLvr2+SZlxPlixQYRSYBdqYFwxyD+yJAFPmXUgZJ9auq0CU20BEpYUKb3HLOe3JeS5jciK2jOcIiEL+0pNQTO1fwEpvgcugnOo8tBG1cV55n3OxPJRMcu4lVQmI4KHHcjngmCriSoYP5LbWJMLnOB/ZMGPg0X+kO4fNEw31+
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798660589-800052
+X-HE-Meta: U2FsdGVkX18zY1lFpFASZCtqULt2utSoP4aU32FQioMBJssv1E/LgeAnOxfpo/cWASPAEJZnBHPCXh0PDbikUynj1EnXVeht9iXsbW4O4NvUomvGIOId+qSiAyJbNP0wosATEgIUlosVhrbAT8Drm1Hsl2h1VLyRogqsGYOKZMniMZRjepuIpMphFqKxxxbOgC7yI8hj+bUFWzrUCvmoBgFgFtYFKwFP2nT0XpWjihAM/X6a9KPNZH2B9ig3bZOiKLwRLmdJmj6D7TwvS2r1ur9FOfyoTJAeEQC2IDID0mUpvDIAjxumXwU2ae+MKcpzZGk5hM/WMI++H1jU68oGNq8eZM7eaWhh6GFGjm54WQ9aVbXaJwoQGgPm5e+IqDQJYbFuB2cG/59mDuvx8lpLey3ZzkSHijCtvwgPjIdV4DnbHpbaQN1UmDO46bCdCs7O/mmk3+IdRBDscW3973NlQ4jIYRLqjJVNsTyJ3KLJbosuP5GTsreBg6T/heBVbZ7IlU9QwnlQwykql7Mi/px7loH/4Nh880+yQNV1lwep234aXKjF5o8p+MpijBqPU4Lzs3Bd+1KRG5VQIH/XB6/zZ9llGmkkY8CuWaCK/r2eLEi+rRYSVYtgihS1TIf0nTOiZdfRqKPsBvgzSH8yvHaK9STS4cMOSGd8UjxuDQUhMzeZN/heP/Ol/rt9pdbgY4X3gBjr9Ju4fCpG5lPw5DxuUGe/0pSUqszEYBNCB2/czlfkF3e3I1qr6jlJ+LoLK5XRkPr/SlL+6cSmMXMUdiH9cEQHOaaiNZ4T1ZRA+HZZJajT3/h7BT0lNDTdSQXMR5TT5wA52fuvKIwLczvf/+KW+lJiEqExInCE36NeBzdJAY3hzBnhT0lpmmzIRiac3aISzbkY1lZv85UMn1aM31PFtQv3E5Ve2di1btuaQXv8MTi6bK4IAJEmeQGLW4f9MK6flcJNdPbWoLBRjOj2wUm
+ 0rSMg590
+ KEHXf1La3jRNAJmrI7osA/Khmep7irXvCckLjGk/HAA38GW/kq5Wjcb6wcguP5E7vG3KdLU2LOdnpPIoCpx5x4hO+mZzQasbp2qz22NvJeYToR7CNYgDo1Aq+IZGXfTknMFDx4KF4rvviNwvvpHn2r0rjTRuhVJRBj6rc0HNYuLqFwERkns9CWL2cDv97H+n+mIKKvKfUcVRbq2d7/qNOmTr0Ginwi4xOWCXYtt11rtkxIDc8K4l2lLCUtyZ6NhrhEOHlhpDRzs3pouqhzKUwVpPK+/ungpdeT28zejkFxU/BmAaYtw1etO0TAfCWXVW13SrkCmhLN9TJxLQDKd5F3dCzITlx2WEGXkkHlI30XfuKKlz7qI5XChNUyV34gg2o1XVOaDcvGs1zokd938dFXu7wj5+KhvnyiSN7490wPtTo+GJ8Filo9laqsXMLIF6XcKOjyLRprswkw4O9F4lvZtlQB21YdOeWt++trbBJNJCiRDU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -144,98 +147,31 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/30/26 18:20, mohamedalibouhaouala@gmail.com wrote:
-> From: Mohamed Ali Bouhaouala <mohamedalibouhaouala@gmail.com>
+On 12/30/26 11:53, Jelasin wrote:
+> collapse_file() calls filemap_release_folio() on each folio before
+> try_to_unmap() and before checking folio_ref_count().  For buffer-head
+> filesystems such as ext4, filemap_release_folio() detaches the
+> buffer_heads via try_to_free_buffers() and clears the folio dirty bit.
 > 
-> Both thp_swapin_suitable_orders() and shmem_swap_alloc_folio() use
-> zswap_never_enabled() to determine whether large swap-in is possible.
-> Since this condition remains false after zswap has been enabled, even
-> briefly, large swap-in is conservatively disabled for the remainder
-> of the boot.
+> If a folio has an unexpected reference, for example a GUP pin acquired
+> by process_vm_writev() racing with MADV_COLLAPSE, the refcount check
+> fails with SCAN_PAGE_COUNT and collapse_file() rolls back.  The folio
+> is put back into the page cache, but its buffer_heads are already gone.
+> When the GUP pin is released, unpin_user_pages_dirty_lock() calls
+> folio_mark_dirty(), which reaches ext4_dirty_folio() and triggers
+> WARN_ON_ONCE(!folio_buffers(folio)).  With panic_on_warn disabled,
+> ext4 writeback later drops the dirty folio with a "page ... does not
+> have buffers attached" warning, losing the data written through the
+> GUP pin.
 > 
-> Large swap-in remains disabled even for ranges entirely
-> backed by the underlying swap device.
+> Fix this by unmapping the folio and verifying that it has no unexpected
+> references while its private data is still attached, then releasing the
+> private data.  The expected reference count includes the private data
+> reference.
 > 
-> Introduce zswap_large_swapin_ok() to check the relevant swap-entry
-> range and allow large swap-in when no zswap entries are present.
-> Retain the order-0 fallback when any entry in the range is backed by
-> zswap, since zswap cannot currently load a large folio.
-> 
-> Note: making the large-folio zswap_load() failure path recoverable
-> instead of returning -EIO will be addressed in a separate follow-up
-> patch.
-> 
-> Signed-off-by: Mohamed Ali Bouhaouala <mohamedalibouhaouala@gmail.com>
-> ---
->  include/linux/zswap.h |  6 ++++++
->  mm/memory.c           | 16 ++++++----------
->  mm/shmem.c            |  2 +-
->  mm/zswap.c            | 23 +++++++++++++++++++++++
->  4 files changed, 36 insertions(+), 11 deletions(-)
-> 
-> diff --git a/include/linux/zswap.h b/include/linux/zswap.h
-> index 94746fb71bb6..0d8d33e4b601 100644
-> --- a/include/linux/zswap.h
-> +++ b/include/linux/zswap.h
-> @@ -35,11 +35,17 @@ void zswap_lruvec_state_init(struct lruvec *lruvec);
->  void zswap_folio_swapin(struct folio *folio);
->  bool zswap_is_enabled(void);
->  bool zswap_never_enabled(void);
-> +bool zswap_large_swapin_ok(swp_entry_t entry, unsigned int order);
->  bool zswap_is_present(swp_entry_t entry, unsigned int nr);
->  #else
->  
->  struct zswap_lruvec_state {};
->  
-> +static inline bool zswap_large_swapin_ok(swp_entry_t entry, unsigned int order)
-> +{
-> +	return true;
-> +}
-> +
->  static inline bool zswap_store(struct folio *folio)
->  {
->  	return false;
-> diff --git a/mm/memory.c b/mm/memory.c
-> index 124b816b066c..5494c1e322a3 100644
-> --- a/mm/memory.c
-> +++ b/mm/memory.c
-> @@ -4910,14 +4910,6 @@ static unsigned long thp_swapin_suitable_orders(struct swap_info_struct *si,
->  	if (unlikely(userfaultfd_armed(vma)))
->  		return 0;
->  
-> -	/*
-> -	 * A large swapped out folio could be partially or fully in zswap. We
-> -	 * lack handling for such cases, so fallback to swapping in order-0
-> -	 * folio.
-> -	 */
-> -	if (!zswap_never_enabled())
-> -		return 0;
-> -
->  	/*
->  	 * Neighbouring slots of a swap file can lie in two extents, and a folio
->  	 * is read with one bio. The flag is set in swapon() and stays, so the
-> @@ -4947,12 +4939,16 @@ static unsigned long thp_swapin_suitable_orders(struct swap_info_struct *si,
->  
->  	/*
->  	 * For do_swap_page, find the highest order where the aligned range is
-> -	 * completely swap entries with contiguous swap offsets.
-> +	 * completely swap entries with contiguous swap offsets. zswap cannot
-> +	 * serve a large folio, so skip orders whose range has a zswap slot.
->  	 */
->  	order = highest_order(orders);
->  	while (orders) {
->  		addr = ALIGN_DOWN(vmf->address, PAGE_SIZE << order);
-> -		if (can_swapin_thp(vmf, pte + pte_index(addr), 1 << order))
-> +		if (can_swapin_thp(vmf, pte + pte_index(addr), 1 << order) &&
-> +		    zswap_large_swapin_ok(
-> +			    softleaf_from_pte(ptep_get(pte + pte_index(addr))),
-> +			    order))
->
+> Fixes: 1b6444331beb ("mm/khugepaged: enable clean pagecache folio collapse for writable files")
 
-Yuck, that looks rather nasty.
-
-But also, I really don't enjoy throwing around zswap specific checks. Is there
-no way we can abstract and hide that properly?
+IIRC, Pedro is already looking into this and related issues.
 
 -- 
 Cheers,
