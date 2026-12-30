@@ -1,96 +1,82 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D217E606A683
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 20:17:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1EF57606A68C
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 20:27:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHDMg8hh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrSbaZtB
 Received: by kanga.kvack.org (Postfix)
-	id C35CE6B05B4; Wed, 30 Dec 2026 15:17:29 -0500 (EST)
+	id D64E46B05B2; Wed, 30 Dec 2026 15:27:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C0DCB6B05B5; Wed, 30 Dec 2026 15:17:29 -0500 (EST)
+	id D0D1D6B05B3; Wed, 30 Dec 2026 15:27:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AFC4B6B05B6; Wed, 30 Dec 2026 15:17:29 -0500 (EST)
+	id BD60C6B05B4; Wed, 30 Dec 2026 15:27:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 7B7BF6B05B4
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 15:17:29 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id E9D441A01AE
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 20:17:28 +0000 (UTC)
-X-FDA: 85601759376.12.FD38BD1
+	by kanga.kvack.org (Postfix) with ESMTP id 887C16B05B2
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 15:27:27 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id E23E84019B
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 20:27:26 +0000 (UTC)
+X-FDA: 85601784492.22.2977C07
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 26D92120015
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 20:17:27 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CHDMg8hh;
-	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	by imf23.hostedemail.com (Postfix) with ESMTP id 198FA140005
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 20:27:24 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PrSbaZtB;
+	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798661847;
-	b=KAfQCncGYWigziebDfjVihnke2e1LwvoisUq/4v7hIgQy0iro/bGY2ttTLPNctWZbYP1mU
-	z/wJqscTWxyWfeHeQe8ju0/viZ4fDwM6MmvmQTyHfQ4qQ+UPY9gGPAzCbeiZKRgCZQpB2h
-	TciGF2xbRN/JEIKfakcNiUoxkbFcpuA=
+	t=1798662445;
+	b=kxduD1ftVVndoJ+4hEliK1Nv56Dm4zIR8Ompc3JwygEHJBAy/MV8y7dZnsdNpWxDAJBSGs
+	ueY98zYrGROeenar5wQDdUhID1rNQ7rL03/8m5HxlXzHhIjKiQdv4zI0156NrWgmUyNZhn
+	gTgBw3BoCN1fyXzMBBeA5oVijpU+Ndg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798661847;
+	s=arc-20220608; t=1798662445;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=gt01l0GIXEfE3OdtHjVR/LCksQ4eQlBqpvmj3i0A4JU=;
-	b=jqGDdGTGOem2utOM2GBOnU+mZfGaHRHneNH34LPgLDyNCCxv2aCpQaH+V3SysFE52LK636
-	lMs7FaVOEUe3BjbG3m3z5KAfdV3e81G77YZMRd8jolMxpiORcdQrSGRZAhVGnBfjYAYV/p
-	hCc0N2AB+dwxOkq5nKysFJaPKJAyFTw=
+	bh=elTjBQqgy+edjv8Gyrm2yI22uRRYfa3EUlPnUV90dLM=;
+	b=I5Fpby1PcKV94tkkLDFK0v+P7VbvCMDN4olBZyyDlW/rOlkEaKkUQ3jPYxfEGZ7eyFBy0P
+	riPz/QvIKmCIKsIHoqy6EhajJHyNSwUoU5tL3Y+MEub/J1fMnhuYca2t+p/e8yowSdG+r7
+	sZkcT32R9h/J3aaxjjJYVDBoQMnE22E=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CHDMg8hh;
-	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PrSbaZtB;
+	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 68AB540C10;
-	Wed, 30 Dec 2026 20:17:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 512421F000DA;
-	Wed, 30 Dec 2026 20:17:17 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 46B2B41339;
+	Wed, 30 Dec 2026 20:27:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 534821F000DA;
+	Wed, 30 Dec 2026 20:27:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798661846;
-	bh=gt01l0GIXEfE3OdtHjVR/LCksQ4eQlBqpvmj3i0A4JU=;
+	s=k20260515; t=1798662444;
+	bh=elTjBQqgy+edjv8Gyrm2yI22uRRYfa3EUlPnUV90dLM=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=CHDMg8hhto3UskV6YdMbaBy/GnT2wmZ8CbiIMGQ/0E74028AbnKEHL6qOwvvEzKg3
-	 49e8RR0WOXjIYNIdBLxqqjXCFfZbVSnG6UxlVvr/6Jb0iXO1TXQRhzRCzfn/bXbzrW
-	 wHVe8c60iGZhl0PceAKLiTfBsPqTHiYmvI094wS84rfdi+I4BLYOfy9bxvL8BE7Nez
-	 6MhxJ4pUY9yi16v0jm/fMhJdcY42cf/eF19+qTlCKsPOHqEpJasCw6J3hSH9MotAXI
-	 rxfjIKgnZZwDWL+b/YKVeDmLkraRAAN0MPqTrMJJTlXuh79OrQbTweDdrboYJYr2po
-	 3hgYsySs3rLMw==
-Message-ID: <8a1d70a1-d4c5-4f38-b1ae-a2d2500c7333@kernel.org>
-Date: Wed, 30 Dec 2026 21:17:13 +0100
+	b=PrSbaZtB2jjZfHwduv0fcPsHYPW1OIX2uzaLR0hpn6Bzu+TRhQ0Z/C+CKuZE51ESe
+	 VMgNqYoDJQ1PwI7WKPcBSPpK9SLHPqUTB7wWD2oM0XiorSo/QxWS+BoVad3fl132OJ
+	 dl/pQd/RsFfVsW5gOZovgPnCZV1d9IYxQCpqNI291iOs33SnHmUWY1GZkMk8zZQ4Dw
+	 Xdr+gyB4vi6MhtjE0shzi8GHkWlt/I4VQawgsuTq4GWM1lflhM8akZRENgNEHyN8z4
+	 wN04ntvTPi10TSU6bibgM3FJRMNSSnrmRY7rdSinBOrBMfZ62S3osA/ZZZhPs+sr46
+	 Tg1oLSm2vZs6Q==
+Message-ID: <9662104e-5147-43ac-8b64-e9a6b3ae6144@kernel.org>
+Date: Wed, 30 Dec 2026 21:27:17 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/39] mm: end-of-year tidy: drop unused exports
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
- Alexander Potapenko <glider@google.com>,
- Andrew Morton <akpm@linux-foundation.org>, Gregory Price
- <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
- Hugh Dickins <hughd@google.com>, Jan Kara <jack@suse.cz>,
- Johannes Weiner <hannes@cmpxchg.org>, Lorenzo Stoakes <ljs@kernel.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>,
- Michal Hocko <mhocko@kernel.org>, Oscar Salvador <osalvador@suse.de>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Vlastimil Babka <vbabka@kernel.org>
-Cc: Alistair Popple <apopple@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Dmitry Vyukov <dvyukov@google.com>, Hao Li <hao.li@linux.dev>,
- John Hubbard <jhubbard@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Marco Elver <elver@google.com>,
- Matthew Brost <matthew.brost@intel.com>, Muchun Song
- <muchun.song@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Rakie Kim <rakie.kim@sk.com>, Suren Baghdasaryan <surenb@google.com>,
- Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
- Christoph Hellwig <hch@lst.de>, cgroups@vger.kernel.org,
- kasan-dev@googlegroups.com, linux-cxl@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
+Subject: Re: [PATCH 3/3] fs/proc/task_mmu: avoid subpage loop for uniform PMD
+ THPs
+To: =?UTF-8?Q?Colin_Sch=C3=A4fer?= <colinwsnm@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R . Howlett"
+ <liam@infradead.org>, Suren Baghdasaryan <surenb@google.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Pedro Falcato <pfalcato@suse.de>,
+ linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261222231710.319374-1-colinwsnm@gmail.com>
+ <20261222231710.319374-4-colinwsnm@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -137,21 +123,22 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
+In-Reply-To: <20261222231710.319374-4-colinwsnm@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: eio5u93ge777hdkqzze6zoruxhizpqo4
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: hhu8nzkayqnyn8kfey1gqnk8mxz4mpew
 X-Rspam-User:
-X-Rspamd-Queue-Id: 26D92120015
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798661847-649869
-X-HE-Meta: U2FsdGVkX1+Mg8OReiWdhSzf5/6/3gN3cq5X6HZRMJmKFXLOCRsLxkwiCT0BjYTE/d5vzm788p86JQrOHAbsopO9gs76rhmH21GmOPpX75uZH4sPP5nJQkbvJUxK75RD4aQOCcl+BF0rmuM2nMctIk1eCChfAG2AyI3fu07sGplUDV+RPrxriOpZ1XQOJZY7HgnBWRlMcQpn7UO9U6yzUzhsqQ9AjR15UuuhSRoTWJMWqqWJdt/vLEI9QG9PpeuPDIWq7CGblVaL/ntCrzlJLiMKL5fp+1TaLbAZsXUhTlMQ4OMV1qaG2qvkDD1Q+LVdMoqwhxaZRPPSS6fw8BOpnyTljQpAsFqiFAwxohwXcpTPaJ2g1pPSfq73+rd0ipp58e3GVDoUVJ8hYmYbY5GCuE/JVpH1yh1UtM/YUJW6qTEhpp/KgjLVvRX1vo1aMTGgJ2zEDSaoYhPno4MHAZ+RkXa4GDJTaXwMf4dtXGHiO5jJkMurbAM3Weo+Fo4k4OsRZyEbra86JJTNFc6e+VF0i6ruI0bcCDZH4IiO9qhhb9Azhve3neaIz622QKjktc0HylOd+s9oBbIYOPNSWgfsMAjO7d0aM2yn+sPjTWPOND6eAU8OZQ3bJso7Z28ju0hEApYSorOMZHtK6mTtDeLym886VVgWP8TV6jNPv1z5mB+uj1mxbIHRnFHT84u3HVFGR9jkTQh721K3/juFkOYMCdkZBbgGYAp8W8WNmca2cyG8VpfFMF4VCyzfIRQrVA41eApG/q0BF6pQ5qbMhLFDzxTss6ul0UQy8q2EjEgeLjmgvItYnr8NgCt31+orBVP0P3i6NQY+KLLEL0X9SiErvo7NObp8EI3JBzu1GPba6elZq1c2o8yYIVnQO5mDrjs6Zkv/xNmwD1+E1NKRDz+oxf1sK6cH96k5RHYK0kSxQqCcd/y+3Syl57Szkbo9Mn4tWJVJqCWcpsE0sVJHk8x
- 2MP5QUYq
- Y06iRCv/MLTex3fQPecEY01qdPK1PFSkdMxnKrMWb4w6sdUL0pMjunCo2TPm67yB1mv3utlbY0bbBCNESw4iKCFnVXh5+uHKprqrJ5PMn+haCQOOgC58oCUDECD4Uh4tpRlv47ZBR8A5FKfB+FMtyd/LrJ4Vvt9zDNk6tavq/chLGx2NX0//loD+xj2z2+uRJKxEYEih2od+bKRfsgDEgw7yc5i3Fr+AZVeYJRA/BXXvItYjN+NlFMWUU9jhR6ow3wFi2sxE6IoZMo2ZE6XDNKqBGvIc+L8hkCxkcn9sCqeQrjJe9m3E9BJCJxTHXXn4WDMRKKNmjHxq4/B+s02mIDHn79kEZLZQALxxKEt4G4eQ6LCuNDkTTarMu0OlKKBzTCI0EUHJMU/o/VIq8UiHiawM78s8DF2W2yjIMonXmTS/coNdalAgjCSKwDuyRhAqBqh/8ylCVgyqpGTbWicc1H9kF6Sx76zVEh/hvLoGTO9WchCP0BLslJdYzvQfCCHt11Tj4qJQ0jDlIs0Bk9bCWUiWAHtJksTep+KM614PvxZhg+013+mQj3vK4wA==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: 198FA140005
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1798662444-786031
+X-HE-Meta: U2FsdGVkX1/2flMIBCBJaPZYWrVAxCNtZGjPWZu9Y0v2KcZJz6cuzE90fHkwB1AHhu2oLBALvbnyOhXCXI3fxmacIkN41G6xTTLIHCNJAHLJbKpYlNEqZJaE3ZlP2Q5u48HN0s3z0Yr3+5sixMnUppTwNxML08V6uZKGXn7Jg2XnSmK55YSzT7K/3e+m/4SH8i7bE499ngtkaCoIM8kJ+heiAcBUk4Ik0VcQvL3bUctC897gdSIxXc2a0OdVqiB2DBbsyGzqGxW6M9cO9ovRWmq9LFRPc6rwYKwwr2KTm7MxVnqa5sxMw0IyCKWqA9Ne5lkFcmpe7L4ixAi5BCgPZ24rqW891SM15HWLpAYkfLXes7HSWIYRceoHxIh/4xtm4EZP/ybkv9G8RJIehXpZDyrhLq+WnnB/OcgmMz5t2EUQTk4l9iNpAswnG24HOOOdhv0k5nBd69oROg5PPaKr8Xf2mrOV8CuHhhFaMQEgKpPkHuZSd7fmo/6erYBG1RJ9I71o6OtMB/OkNzFyuv/Pjj6XWi5MZVB1ovaQyg+ZLbnNWznRTjP2OGhyjWhXjiizno+eYwMrGCSxslebcVl3prf76+vTsZAe1cRfW7Kru7HeR8DYS4nHpDFEWgtpA8FWWe7xlaZRE3Syudz91vu7VHx1rBXed+sHZjNBZlnPx6ZLSqmPodG412aicTjMEDbJobvLnkg5kGgQWs/6fFrvx4iW0EEymDVvv7Z9zliUDOYrm8iONQwgg18LYaXUp/4LSL8u3M4nwO5GrSeq2Ol2xuwF22zIufr179vCCNbJeMHvInzluUOdrT/KdWtdDNxCDzFA2iVVnB0J725G06MorGPxmcDawiVxv5n8/L5BVGMVjQOpIle+432OlXAl2G0J+ifKomyfk5s7hb71ohUihk5fKvAgvOn2h+10gmxF3LOc3LaMSXyUqTjnpOYy7d18xFGIvLgpXAzFNZvRfaK
+ 5L3ypehS
+ ATzzvDC+IuZobXDErmVOzQX93n4T4p53EJvE/F5xRQ9LhMtEyy4jEsdXgi5VzDNClDLsr80062sk7uhnYXBioB9AjUkr1LUhPL8LNZ1VjNncgOnSBMkSQ3EpKH9CL3vWpSgnRpvBfnYSbGT7lJpYg0+n4gHS/LSxpwROfZyikxMF6dDismP22/0RCDLuBva+1WhaMT/CLGU1STxt3ltQfHC1fRPYwSaVDT2wGmYFwELz2NF9CyNes6sWv1yS9kR/Xn6/Ls8MZNCWbKx7uP8ZpuEcD+d+JDhYhBZm7EF8a53X8Hs1PSUfw67/2xOe44/eeZhVwEVZem+WOm9pf2WCrJJVmMCPGADiFBlWzqW37v8rDEeFGge0qlNdpkAuLWR9eFg+esc1in3s0nYqXS1oGZ/6hH+LYwkfZWkZ+rVJljoMK3xaSHyL47LfKCuYYKkCfFRprFlws3Nko10yhFo2RYpNROC1CVdI21FqBZbSNkI+FVVU9Gmf+U+4ihfDL//wiV+Fxf7coPZ/0NxPQauTRcc6BThG/1v3eW5bdw7JuntbFlWPOAIvBM9ttZ4uDITCyfucGsDP5/Uhr4Zc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -160,14 +147,135 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/30/26 20:43, Mike Rapoport (Microsoft) wrote:
-> After looking at Paul's patch [1] that restored CONFIG_BPF_SYSCALL guards
-> for copy_remote_vm_str() I asked an LLM to check for exported symbols that
-> are not used by in-tree module.
+On 12/23/26 00:17, Colin Schäfer wrote:
+> In smaps_account_pmd(), when a PMD THP has folio_ref_count(folio) > 1
+> (e.g. shared across processes after fork or via shmem), the accounting
+> path loops over all nr sub-pages (512 on 4K x86_64, up to 8192 on 64K
+> ARM64):
 > 
-> It found some :)
+> - Under CONFIG_NO_PAGE_MAPCOUNT, mapcount and exclusive are already
+>   computed once outside the loop, yet the loop still executes nr
+>   identical iterations calling smaps_page_accumulate() for each
+>   PAGE_SIZE chunk.
+> - Under CONFIG_PAGE_MAPCOUNT, when the large folio has no sub-page PTE
+>   mappings anywhere (folio_large_mapcount(folio) <=
+>   folio_entire_mapcount(folio)), every sub-page has the exact same
+>   mapcount equal to folio_entire_mapcount(folio), yet the loop still
+>   reads page->_mapcount across nr struct page entries.
+> 
+> Introduce smaps_account_uniform() to compute the per-base-page PSS once
+> (preserving exact integer-division rounding without 64-bit division) and
+> accumulate the full nr * PAGE_SIZE range in a single
+> smaps_page_accumulate() call. Use it for CONFIG_NO_PAGE_MAPCOUNT and for
+> uniformly mapped large folios under CONFIG_PAGE_MAPCOUNT, mirroring
+> folio_average_page_mapcount()'s unlocked <= comparison so transient
+> unlocked mapcount races remain safe. Partially PTE-mapped folios
+> (large > entire) still fall back to the exact per-subpage loop.
+> 
+> Also widen smaps_page_accumulate()'s pss parameter to u64 and cast
+> (u64)size << PSS_SHIFT on the refcount == 1 / !present fast path, fixing
+> a pre-existing 32-bit unsigned long overflow for >= 2 MiB THPs
+> (2 MiB << 12 == 2^33) while accommodating (u64)pss * nr safely
+> (fs/proc/task_mmu.o .text: 28195 -> 28371 bytes, +176 bytes).
+> 
+> Benchmarking /proc/<pid>/smaps_rollup on a 256 MiB anonymous PMD-THP
+> mapping shared across 2 processes (128 PMD THPs, CONFIG_XEN_PV=y,
+> GCC 16.2.1) in QEMU/KVM (-cpu host, 2 vCPUs, AMD Ryzen 5 7600, median of
+> 40 runs, on top of the preceding patch):
+> 
+>   workload             before      after    delta   (mitigations=off)
+>   pmd_thp_sh2_256M    0.123 ms   0.017 ms  -86.2%   0.110 -> 0.008 ms
+> 
+> Google Antigravity (Gemini) assisted with profiling analysis, code
+> drafting, changelog writing, and the QEMU/KVM test harness.
+> 
+> Signed-off-by: Colin Schäfer <colinwsnm@gmail.com>
+> ---
+>  fs/proc/task_mmu.c | 74 ++++++++++++++++++++++++++++++++--------------
+>  1 file changed, 51 insertions(+), 23 deletions(-)
+> 
+> diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
+> index 1c58b6864228..d25ddbc6f902 100644
+> --- a/fs/proc/task_mmu.c
+> +++ b/fs/proc/task_mmu.c
+> @@ -836,7 +836,7 @@ struct mem_size_stats {
+>  
+>  static inline void
+>  smaps_page_accumulate(struct mem_size_stats *mss, struct folio *folio,
+> -		      unsigned long size, unsigned long pss, bool dirty,
+> +		      unsigned long size, u64 pss, bool dirty,
+>  		      bool locked, bool private)
+>  {
+>  	mss->pss += pss;
+> @@ -1011,45 +1011,73 @@ static void smaps_pte_entry(pte_t *pte, unsigned long addr,
+>  }
+>  
+>  #ifdef CONFIG_TRANSPARENT_HUGEPAGE
+> +static inline void smaps_account_uniform(struct mem_size_stats *mss,
+> +					 struct folio *folio, unsigned long nr,
+> +					 int mapcount, bool dirty, bool locked,
+> +					 bool exclusive)
+> +{
+> +	unsigned long pss = PAGE_SIZE << PSS_SHIFT;
+> +
+> +	if (mapcount >= 2)
+> +		pss /= mapcount;
+> +	smaps_page_accumulate(mss, folio, nr * PAGE_SIZE, (u64)pss * nr,
+> +			      dirty, locked, exclusive);
+> +}
+> +
+>  static void smaps_account_pmd(struct mem_size_stats *mss, struct page *page,
+>  			      bool young, bool dirty, bool locked, bool present)
+>  {
+>  	struct folio *folio = page_folio(page);
+> -	int i, nr = compound_nr(page);
+> +	unsigned long i, nr = compound_nr(page);
+>  	unsigned long size = nr * PAGE_SIZE;
+> -	bool exclusive;
+> -	int mapcount;
+>  
+>  	smaps_account_common(mss, folio, size, young, dirty);
+>  
+>  	if (folio_ref_count(folio) == 1 || !present) {
+> -		smaps_page_accumulate(mss, folio, size, size << PSS_SHIFT,
+> +		smaps_page_accumulate(mss, folio, size, (u64)size << PSS_SHIFT,
+>  				      dirty, locked, present);
+>  		return;
+>  	}
+>  
+>  	if (IS_ENABLED(CONFIG_NO_PAGE_MAPCOUNT)) {
+> -		mapcount = folio_average_page_mapcount(folio);
+> -		exclusive = !folio_maybe_mapped_shared(folio);
+> -	}
+> +		smaps_account_uniform(mss, folio, nr,
+> +				      folio_average_page_mapcount(folio),
+> +				      dirty, locked,
+> +				      !folio_maybe_mapped_shared(folio));
+> +	} else {
+> +		/*
+> +		 * If a large folio has no sub-page PTE mappings anywhere
+> +		 * (large <= entire), every sub-page has the same mapcount
+> +		 * equal to folio_entire_mapcount(). Account the whole folio in
+> +		 * O(1) without walking every tail struct page.
+> +		 *
+> +		 * Because mapcounts are read without holding the folio lock,
+> +		 * use <= (mirroring folio_average_page_mapcount()) to handle
+> +		 * transient unlocked races safely.
+> +		 */
+> +		if (nr > 1 && folio_test_large(folio)) {
+> +			int large = folio_large_mapcount(folio);
+> +			int entire = folio_entire_mapcount(folio);
+> +
+> +			if (large <= entire) {
+> +				smaps_account_uniform(mss, folio, nr, entire,
+> +						      dirty, locked,
+> +						      entire < 2);
+> +				return;
+> +			}
+> +		}
 
-I'll take a look once I'm back in the new year ;)
+Just stumbled over this, there is way too much going on here just to tweak some
+performance numbers. NAK from my side to the patch as is.
 
 -- 
 Cheers,
