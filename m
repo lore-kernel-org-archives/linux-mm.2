@@ -1,78 +1,78 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 05439606A685
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 19:57:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 81361606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 19:57:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ISiOMMgI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HSFwocpf
 Received: by kanga.kvack.org (Postfix)
-	id 68BD26B05D0; Wed, 30 Dec 2026 14:57:06 -0500 (EST)
+	id 666656B05B1; Wed, 30 Dec 2026 14:57:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 662216B05D2; Wed, 30 Dec 2026 14:57:06 -0500 (EST)
+	id 63C5C6B05D5; Wed, 30 Dec 2026 14:57:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 579AC6B05D7; Wed, 30 Dec 2026 14:57:06 -0500 (EST)
+	id 5538A6B05D8; Wed, 30 Dec 2026 14:57:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 7EF486B05D0
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 14:57:05 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id E9E07A0002
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:57:03 +0000 (UTC)
-X-FDA: 85601707926.23.2CF8257
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 336AA1C0013
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:57:02 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ISiOMMgI;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 238E96B05B1
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 14:57:39 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id B6E804019C
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:57:37 +0000 (UTC)
+X-FDA: 85601709354.11.CB43B2D
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf30.hostedemail.com (Postfix) with ESMTP id F169280004
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:57:35 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HSFwocpf;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf30.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798660622;
-	b=z+PpSvmQqn9AYrFldwNukwRoB/SQud4bm+PxHJXjSLbkmHU9upgO2KKvPzq7TstUlIBatK
-	AaY/in3pg1IlnB4ZXG4kqQxGr8cI+BOowFMqS9UvpAmwJxUXUKTjXgk1JDjAuG7cp3jaPc
-	s0hg9G1SAC3iXG0B2ondyb7xWYCivBk=
+	t=1798660656;
+	b=AH3Ek8mw7BADSAE27Q/eBVPzSoSyYTQ5yoVrKr+N4W37FuuPAmQTP7yztpBPdqBFVxBbwY
+	L3JdHc6BPA3x+XCw/QVm6sN/AYyZBcf9X6M7m5ytFJa714w2hny9ee+qljKKqyaCfhRMPA
+	rAU0SIg+0pA1LGgotG5FfdCTg7wRS3g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798660622;
+	s=arc-20220608; t=1798660656;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ppft7lYvQ6pd8zSclWdEjhlyvIqwoi72copIdXLxNZc=;
-	b=mC2esnbg7g8LybP39MI2WbiZROldkcWHnhi8bILxFjde1SY5xJON/vUyp4ekY4CnBHRUDY
-	jabuAWl+Ad0ChmuZY4ocqnYjgA7zVXoRr+kWR+CE3wKyvSdDQ+nA1fgd/4mPPNJVHovqZr
-	V7OXBMXRQBewxd4ZSi9fxnWKC06mdvg=
+	bh=tHbz8+FUqIxIve03uFCHkwFRFE8TY7GTdGjWhqSML/o=;
+	b=AWAHMJtRUtCIepi5Hlupr1FNCStO9DhG9FUMTVIGDegcWWmRAsQyemDUA9XNW7BGuVDo04
+	CJ1M1skY4PGPFSL1n4owKClQ9Hts0AVpyqlmGxQKt45MxNxbXJODyl4T6CjO7h8FXoKLrI
+	WheALKZEMoJX6Los0bUI7SXeR3ivwVA=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ISiOMMgI;
+	imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HSFwocpf;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf30.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6607F60546;
-	Wed, 30 Dec 2026 19:57:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D5D91F000DA;
-	Wed, 30 Dec 2026 19:56:59 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3C2F243C63;
+	Wed, 30 Dec 2026 19:57:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 993121F000DB;
+	Wed, 30 Dec 2026 19:57:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660621;
-	bh=ppft7lYvQ6pd8zSclWdEjhlyvIqwoi72copIdXLxNZc=;
+	s=k20260515; t=1798660655;
+	bh=tHbz8+FUqIxIve03uFCHkwFRFE8TY7GTdGjWhqSML/o=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ISiOMMgIAclXPetzyECUZIT3axKZHNn74S7O7abUERrbUvGTOQaCdIuCTRJROdC6G
-	 C+13c1EUVthRg7gJnMd5Kq4kgCccC0U5/uYk71zc+0LcnIXDrBGw1csRlplLGwX8ug
-	 F9W04wXjhF2KHjFRhqcaKgUevIrp7xK/WO6hSgz3gyCVPUXFLZh1JYTjhZkhlAel9D
-	 kBTl49nOrSiPD+esYqZ2bYj73IdMSIvYtghWPl26nZJxP+6nujAArKlo6pcZ/x9P/j
-	 ooRlkPJzU/bBjTiM12pHHkYAaIZSxLHR0NqGtDpkJQA8cAxDZXZp5qYz6jWO0s2uF+
-	 P2MEQs7v6uicQ==
-Message-ID: <4967f99f-4fb6-4881-ad51-ce24b0a691a8@kernel.org>
-Date: Wed, 30 Dec 2026 20:56:56 +0100
+	b=HSFwocpfZi7fUWiujBXCYXSr2xILzBA/Pd+zCRJzPxaPkCzVtHaWi1c+xz3a+xRsr
+	 zwlCRXkGK5HZPZDqH3dVdEEtPklZCN4y/5vTWDoq1ohSKqIyOlTpwkIfswWgaFabQ2
+	 rZCMDYLLuFfglweaklg5HVasFMG2fRN/hnvHYu+0pdNv5uke2INbmkZC6FJKaTnKob
+	 oktptS6lZaShtK3FoykeZ4wxKMCOgSSpvrVo0h0e4J9KnZuhsfbnx2c/8xiZPfvsPG
+	 5Xl9anickic6uWJutsw5OC196fvnpbfDDoN/Algn2VcyOVDUk5S2GVyRkzUHUvKjJq
+	 WXJR40EkSLYwg==
+Message-ID: <47097c0e-b0d6-4e35-9215-4574bc9c521c@kernel.org>
+Date: Wed, 30 Dec 2026 20:57:31 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/ksm: use u64 for CPU time accounting in
- scan_time_advisor()
+Subject: Re: [PATCH] mm/ksm: initialize cpu_time baseline on first scan-time
+ advisor run
 To: Hui Zhu <hui.zhu@linux.dev>, Xu Xin <xu.xin@linux.dev>,
  Andrew Morton <akpm@linux-foundation.org>, Stefan Roesch <shr@devkernel.io>,
  linux-mm@kvack.org
 Cc: Hui Zhu <zhuhui@kylinos.cn>
-References: <20261230085430.101682-1-hui.zhu@linux.dev>
+References: <20261230074010.93307-1-hui.zhu@linux.dev>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -119,21 +119,22 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261230085430.101682-1-hui.zhu@linux.dev>
+In-Reply-To: <20261230074010.93307-1-hui.zhu@linux.dev>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam11
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: dhbwyksotonuci3idbk3b1u8wyosy7nd
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 336AA1C0013
-X-HE-Tag: 1798660622-401317
-X-HE-Meta: U2FsdGVkX1/BIzfRsbTPT2FNyNdF6wskwTcaImod8PGDlESYeyy3kSNHIxs81ECIqy4aUEUpJUzmDY79XdKZ2W4Y68fxjntnGOzHU94jAfiObyCRx/JuklSvW5rkeMPoBFfUORzTKvpgWR/BBFaeqzG6aZeMha2UuITM37yz3UjG6gqY2gI+I5KIPGKmwN0fGyJq95RMFKgpwPWAdrud4cXbxJ937N5KzHhtSv3Io/d3F1sX5ryDDV9Q2fugPLf7eNuzm4kOLr4J23D0BIIZxW0C+J9MhDJtqk/2eGd8kYyLjuViQA5Nc1iYJoVHDUaqXq33x1LlKAKnoDc8lTGc7ZYGC12+7omW5lflAXPyixjUjB5qHcAq4uj77Lk2HBpFg7ruBYgueWmqG/9oO7EAz2PBh2HnNLr0AylHxXnvPjsB8Z/GNWxFSFmjylxiPNJ1tKXU0931OBQbcOi6NVg8QZV3+zVP7MdFxpefmvOp6DilvlLB0Vclt0zVfY5ycu4N8Q9cjjsyCx5ORsO9bz41mgRtJRsJUSTNmVgavvglidkJ59ikhvNH4Mb54MKEP9VPG0XdvzbLOnxgWghELDRjwL1gN3RhUNvs2qow0y0DK1kN9PlWwBli9KVbh+epJQ3zt8URTEzEeJYHz1IKCIIMtPXSQ/zOsAWbApFJxNIrDI9+v4ZYsLlSVX8ee8Y3fAqFPhpzEKb/aYz0mXSb472Z2i+1KTY2934gDsVTCKuaMfd35hbWQ5ZRfnBitnSHuLouiZk8yaSlkLMEDUtawrNrtZNR/W0KEiTXwi1HDZ+15L7Yv/5+d8fijghy4v4/p7H4G/sDXaVHt8ovo85QoXPi002h0nD6nu7P96D0TGOGE2JLCJotTxxrgsYcWaB9adDdNgb7/3btjpz+7sz+0tDRk1iTllty9ID9EaeF3ex23SyvmQOKnMy4WzjenQdGAbeXti1kVrclh1RObpFhcv5
- QH8f4Nkk
- ZoAId29wnetqZxTX4CfjEjdCUVgLV0+UVDMOaDTyU/fsMVWSOTKj1KenyLVbZTdW7sfaLxh4hyJE0nNBjnnE0R9QgwSBZdcfLRjuyOj5JnCeYE7G4uu/kPC05iiQ6b7sIwgVQislVAE+hN0pseDxlaSJbprFbn6VBT8LD9W7szkDfHkNz90QS3etBygox7rym5l4ywGPBMq6U5MPNG23Qc6F5z+PSZs/vxxZbfw9qxFmWftEQEEjv8n3r68nEJzhHB6k7GV9t+jHlgfiKUlLVgqW9qb4A9whYyDYCRIGmaKn7RFsX3clXWrQIvcMPDHCt+y3WAo3XoFvZKmJw0lBOU5Ik3TWhfcjfgfFTjxkrIy9rCul9mrcVp2P98TSR8HICF9UO/L8aY9gCHXTe9g2Sqd7p/Iox3AyCK1bVzHeMxdAMW47qJLs13Rn65gcAFopp6xpJnbEjvfKhkNiPpaJ+KNg67YgS+AiklK6FJLRiCZpkD1pLB/tvjgNJgbmOHLTNPNGCPoDELbbTr8jn5KpAlmnWAGNdfVvfXchdyFEgaJQUff4=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Stat-Signature: 7eeohpdnf5kp7m4x6i4w9y37hyo4trhk
+X-Rspamd-Queue-Id: F169280004
+X-HE-Tag: 1798660655-235439
+X-HE-Meta: U2FsdGVkX18m3kCRiX4M7gNVQOCydbOrmAVivRO2l34KgicUHqZL8o0OfKBvLm6ZElUyZTD8Z5hnOcNSjsO0rE4eq64zDExVf+Sb0qWVNxFpUq9VbPdlrAfb9Nb2JCKYLiTtU1IHTeNawOatzpzEIloyMs/nKy0qsDIwtS40xjujiEel/tsZfI91TPkc/XAQ/I/eYkWMbExDifrrSkKVoAiFfFLeM9OZO6JpgXW5CsnEScDZmPbk3OPT3wAOQDOZ8Ugn4mDgBgKZm11BQR27+lnPgj/VFOH6d+kv4zxu5qbSh0TsQGj0Y/xWfSvQFDk+TCYCej1TXYsM0biJBkVimMOsTIjlKC7y5/l6QwgT0gYSPcPCw8zchZCv5s6r+8MgIqOItwTc9hZKaa94KtfYz7Da9OWrbDPOnphZIHIU25/IXz9Hqcx+Dnxhfvak9NA0sZx8WVZ7YDSRwt32RomJU8Z1eZ5jcrGtVPQ+aB6Zk0YTcRBLwIiCG5qVohI03L58x0LCmk4FoMJ9swrdtP3c00zdW5IY797Mdajy0TOb2wHzRP90faUJtXDRNs4AW8nhoRimuxY6QHXs6rO1SfYJGcdwOysWyJ2ERSw6rujkHzf7q7zmVB4NDr9ETw9ic/OKQQPsjRayU4MrSEVxbs+5U7bF7kPNgfDP1wWHXQgs0GwWSzSjDmxq99psa4efpZQkhPTS9TBBYoycUFc6lSHAOWMY2m0LXx8mn7unKYhKMmi59AoW7CK5MG/rKDp5iIYHdAtgMaYXDaF/ZiVeCRk8otHEzOsmV7qXUPWZnYGeeAecs9oh9/56NnTzT7su6XsZvj874OnElBdQZzSTsWcYhKpGnen5QXBrqJ3CHGiAfHubAHigoJ9ODIkiRNiwAdK7c8MvBLZKfG13rBFIejaVUZQMVywalW83+uj/PLQhq6nreFBeapCCZ4y3r0tIYENGvP4CDiXIu++bTohEkCF
+ ec5/PRpA
+ Mdp80ZZevzchIWmKY0RncLjJK+QlrLzeamFfGgU42MnhlF9S3wCtkIQUMXIqqjY6AyarCvgRiHsXUo3aAtSnVH5+Nr1EgkpJKQaHoaDX8yCxAF8j1VXqf0ePHEDipXno/qCQGBfDJ/WGohThs27qtrNvuGrF1jKbz0XNXwmmux0jjPbZeW1ccOsnPsOeL+cVtND8JrOZL1QYz3PyD6pXIza2C2BitHNU6BW50RAl9RMZP1dUM7lxSZPuezbcglheST4KleXLglgRDlGuPeKSeRUnINvi4FWchuK31gvYxbUNJHKJi5ZU56TdTnQN2JauneINVUMQHjOQ12o4C3HrQ3I0GdzNsFouZwdAhmu4LNYvI2jgaVbA4NZvshdkBA9DCur7swcFmrq8KSEbJ+Kxm0NAnj+lXP2DVTauV5mXwbYUhcJlP7bZ0pnqI5JeU4NcBcorvR1O4z9ufv8AGieB312ccaEirxwcMghYIuT9ZrVdBpC3MWjJqK4ItHMYfqZnG4uvPYe3X94grFRO1dwJyQVeK0DvpY+vBE4on5anw6ZfPxyE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -142,31 +143,51 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/30/26 09:54, Hui Zhu wrote:
+On 12/30/26 08:40, Hui Zhu wrote:
 > From: Hui Zhu <zhuhui@kylinos.cn>
 > 
-> task_sched_runtime() returns u64 and advisor_ctx.cpu_time is stored as
-> u64, but the cpu_time, cpu_time_diff and cpu_time_diff_ms locals are
-> unsigned long. On 32-bit platforms this truncates the runtime to 32
-> bits, so it wraps every ~4.3s of accumulated ksmd CPU. The diff is
-> usually correct (both ends are consistently truncated), but it corrupts
-> whenever a wrap boundary falls inside a scan cycle: cpu_time_diff
-> balloons, collapsing per_page_cost to 1 and ksm_thread_pages_to_scan to
-> KSM_ADVISOR_MIN_CPU (10).
+> The scan-time advisor computes ksmd's per-scan CPU cost as the delta
+> between two task_sched_runtime(current) samples. set_advisor_defaults()
+> zeroes advisor_ctx when the advisor is (re)enabled, but
+> advisor_start_scan() only sets start_scan, leaving cpu_time at 0.
 > 
-> Worst case, on a 32-bit system with the scan-time advisor enabled, the
-> scan rate intermittently collapses to its minimum each time accumulated
-> ksmd CPU crosses a ~4.3s boundary, starving KSM deduplication (higher
-> resident memory) for that cycle and oscillating for several cycles
-> before recovering.
+> Since the advisor defaults to NONE and is usually enabled at runtime, if
+> ksmd has already run for some time the first scan_time_advisor() call
+> computes cpu_time_diff = total_runtime - 0, not the per-cycle increment.
+> The inflated delta drives cpu_percent far above 100, collapsing
+> per_page_cost to 1 and squeezing ksm_thread_pages_to_scan down to
+> KSM_ADVISOR_MIN_CPU (10) from its initial 500. The second iteration
+> recovers a correct delta, but the tiny batch size combined with the
+> EWMA smoothing of 'change' makes the scan rate oscillate for several
+> cycles before converging.
 > 
-> Declare these locals as u64 to match. On 64-bit platforms, where
-> unsigned long and u64 are the same width, this is a no-op: the .text
-> disassembly is byte-for-byte identical before and after the change.
+> Initialize advisor_ctx.cpu_time to the current runtime on the first scan
+> after (re)enabling, guarded by !advisor_ctx.cpu_time to match the
+> zeroing semantics of set_advisor_defaults().
 > 
 > Fixes: 4e5fa4f5eff66 ("mm/ksm: add ksm advisor")
 > Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
 > ---
+>  mm/ksm.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+> diff --git a/mm/ksm.c b/mm/ksm.c
+> index cfa700425418b..9e2950b835b9a 100644
+> --- a/mm/ksm.c
+> +++ b/mm/ksm.c
+> @@ -365,8 +365,11 @@ static void set_advisor_defaults(void)
+>  
+>  static inline void advisor_start_scan(void)
+>  {
+> -	if (ksm_advisor == KSM_ADVISOR_SCAN_TIME)
+> +	if (ksm_advisor == KSM_ADVISOR_SCAN_TIME) {
+>  		advisor_ctx.start_scan = ktime_get();
+> +		if (!advisor_ctx.cpu_time)
+> +			advisor_ctx.cpu_time = task_sched_runtime(current);
+> +	}
+>  }
+>  
+>  /*
 
 https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
 
