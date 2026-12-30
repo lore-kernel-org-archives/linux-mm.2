@@ -1,78 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 26DE2606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 20:16:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D217E606A683
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 20:17:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7RlGI2l
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHDMg8hh
 Received: by kanga.kvack.org (Postfix)
-	id E2F6D6B05B1; Wed, 30 Dec 2026 15:16:11 -0500 (EST)
+	id C35CE6B05B4; Wed, 30 Dec 2026 15:17:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DDEEA6B05B3; Wed, 30 Dec 2026 15:16:11 -0500 (EST)
+	id C0DCB6B05B5; Wed, 30 Dec 2026 15:17:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CCEAB6B05B4; Wed, 30 Dec 2026 15:16:11 -0500 (EST)
+	id AFC4B6B05B6; Wed, 30 Dec 2026 15:17:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 966B36B05B1
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 15:16:11 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id EAB41A8ADB
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 20:16:10 +0000 (UTC)
-X-FDA: 85601756100.30.7E7E21C
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 38E7A20015
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 20:16:09 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j7RlGI2l;
-	spf=pass (imf03.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 7B7BF6B05B4
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 15:17:29 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id E9D441A01AE
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 20:17:28 +0000 (UTC)
+X-FDA: 85601759376.12.FD38BD1
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 26D92120015
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 20:17:27 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CHDMg8hh;
+	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798661769;
-	b=PcVYP74//DjfW1xWn7WwdCiwHk3aMUgwoXm+re/QUNvCCauQ4AodA/JTmZedvV9MrFGsgH
-	OPXQDonPB5ecRWpYWBDExnwaTrQ/7TCUlMCJ9cWkRhPBT3NRyiwttOAYTRp8AtToN4s/RC
-	pcQmwXuTDfd9T6upgl+TIVI+nzkOmUw=
+	t=1798661847;
+	b=KAfQCncGYWigziebDfjVihnke2e1LwvoisUq/4v7hIgQy0iro/bGY2ttTLPNctWZbYP1mU
+	z/wJqscTWxyWfeHeQe8ju0/viZ4fDwM6MmvmQTyHfQ4qQ+UPY9gGPAzCbeiZKRgCZQpB2h
+	TciGF2xbRN/JEIKfakcNiUoxkbFcpuA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798661769;
+	s=arc-20220608; t=1798661847;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Nu/0BQ4+goQAk9rfP+xgzGM/HUop8qhc4rsu5Kmtwhc=;
-	b=52z4ZVzmzICwVZJ2vdcW7ePF7DAtjGolFMcDB27Ne8PPCh53eOiSoqGBM6TMplBRZaO1Ip
-	IKP5mHgYUOeeWDkQOTa+I9oGpWySf6wRndx3hUixmN4UmVWuYnDrsVdrBfBcSKSoEsqpod
-	p2UKmU/d5iAOiwacZWKaiLavYFdGXdE=
+	bh=gt01l0GIXEfE3OdtHjVR/LCksQ4eQlBqpvmj3i0A4JU=;
+	b=jqGDdGTGOem2utOM2GBOnU+mZfGaHRHneNH34LPgLDyNCCxv2aCpQaH+V3SysFE52LK636
+	lMs7FaVOEUe3BjbG3m3z5KAfdV3e81G77YZMRd8jolMxpiORcdQrSGRZAhVGnBfjYAYV/p
+	hCc0N2AB+dwxOkq5nKysFJaPKJAyFTw=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j7RlGI2l;
-	spf=pass (imf03.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CHDMg8hh;
+	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B21A760CB6;
-	Wed, 30 Dec 2026 20:16:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 776E81F000DA;
-	Wed, 30 Dec 2026 20:16:05 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 68AB540C10;
+	Wed, 30 Dec 2026 20:17:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 512421F000DA;
+	Wed, 30 Dec 2026 20:17:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798661768;
-	bh=Nu/0BQ4+goQAk9rfP+xgzGM/HUop8qhc4rsu5Kmtwhc=;
+	s=k20260515; t=1798661846;
+	bh=gt01l0GIXEfE3OdtHjVR/LCksQ4eQlBqpvmj3i0A4JU=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=j7RlGI2ljQpGZRhHlouTUt5y8f45kRruXyo2PyJkcZh8kiK8UzUVSpkChXWzzivuC
-	 CAwRZdrQOin+/4Hanf4tQX3TaA6z+40J4KE+1vMzZpH1UQ103cYWWJs7LzYoW+lHOy
-	 4HxJy774LDo8CJF7eHRfJi3eOo2QcYPoSi6ABvoVv8EfXuHRfmkbsCbwc4es5jI/+A
-	 kDGg3fri+CMenoxIa9nt2t/UuVs/B1Fh/GzwqO0ag1GpyFSLVGjBEY6xce+XJuDi4g
-	 67KkFhOmCFP/BkXPorzxVWcs8ToIZiwL4H8AFM60cma/JY9RncvPuFz6zIzdU+xn4E
-	 YIzk+OMqgI2dg==
-Message-ID: <60f984cd-cac7-4b67-9dae-633099f0161c@kernel.org>
-Date: Wed, 30 Dec 2026 21:16:02 +0100
+	b=CHDMg8hhto3UskV6YdMbaBy/GnT2wmZ8CbiIMGQ/0E74028AbnKEHL6qOwvvEzKg3
+	 49e8RR0WOXjIYNIdBLxqqjXCFfZbVSnG6UxlVvr/6Jb0iXO1TXQRhzRCzfn/bXbzrW
+	 wHVe8c60iGZhl0PceAKLiTfBsPqTHiYmvI094wS84rfdi+I4BLYOfy9bxvL8BE7Nez
+	 6MhxJ4pUY9yi16v0jm/fMhJdcY42cf/eF19+qTlCKsPOHqEpJasCw6J3hSH9MotAXI
+	 rxfjIKgnZZwDWL+b/YKVeDmLkraRAAN0MPqTrMJJTlXuh79OrQbTweDdrboYJYr2po
+	 3hgYsySs3rLMw==
+Message-ID: <8a1d70a1-d4c5-4f38-b1ae-a2d2500c7333@kernel.org>
+Date: Wed, 30 Dec 2026 21:17:13 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: compaction: skip DMA-pinned folios during isolation
-To: Shaun Eccles-Smith <shauneccles@gmail.com>, wjl.linux@gmail.com
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- akpm@linux-foundation.org, vbabka@kernel.org, hannes@cmpxchg.org,
- surenb@google.com, mhocko@suse.com, brendan.jackman@linux.dev,
- ziy@nvidia.com, khalid@kernel.org
-References: <CAF86v68R1FsBTuwPWCgLgREWmyC-9x_NKx6-W_AadZRBLnOEzw@mail.gmail.com>
+Subject: Re: [PATCH 00/39] mm: end-of-year tidy: drop unused exports
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+ Alexander Potapenko <glider@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Gregory Price
+ <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Jan Kara <jack@suse.cz>,
+ Johannes Weiner <hannes@cmpxchg.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+ Michal Hocko <mhocko@kernel.org>, Oscar Salvador <osalvador@suse.de>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Vlastimil Babka <vbabka@kernel.org>
+Cc: Alistair Popple <apopple@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Dmitry Vyukov <dvyukov@google.com>, Hao Li <hao.li@linux.dev>,
+ John Hubbard <jhubbard@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Marco Elver <elver@google.com>,
+ Matthew Brost <matthew.brost@intel.com>, Muchun Song
+ <muchun.song@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Rakie Kim <rakie.kim@sk.com>, Suren Baghdasaryan <surenb@google.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
+ Christoph Hellwig <hch@lst.de>, cgroups@vger.kernel.org,
+ kasan-dev@googlegroups.com, linux-cxl@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -119,21 +137,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <CAF86v68R1FsBTuwPWCgLgREWmyC-9x_NKx6-W_AadZRBLnOEzw@mail.gmail.com>
+In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 38E7A20015
+X-Stat-Signature: eio5u93ge777hdkqzze6zoruxhizpqo4
 X-Rspam-User:
-X-Stat-Signature: xchzwutf8p5z5akodoreewwwi3pa4mnj
+X-Rspamd-Queue-Id: 26D92120015
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798661769-899125
-X-HE-Meta: U2FsdGVkX18OXBu+TJS0nM8ygpreLytspEWL5cNmYnIyd5eWUg3DZBhpQekh3t4RFUewlZ9c8r5eFYcYKv43HZGaLFcqbqN6XnL3EN71b0biQtjJKLvpdVXI2g7BbCDKlqfA/Ew4jV+eYjRcsih6v7atuM49DabQSirpQuX0MtBGLHrm61wUqaOToq3VjpI8LxRjGM+vhRCR/RekmMSVm3Tmcp53FmOJaC7QZk/Cf1LP/fUkj7emw8crZDXOAOSHTPVNl3rYI1IvW+LJ8h69jZh6V5YrYfV5qIrqOyNVkdyKYLhmz1B5zC2OhPMdbhKxHdyzVa7oPbvdPh7tYSoWPCrKR3vhf5wVuqA3NW/uYn/sSmPX1Kd1wBZuB9GMmuvLuH3L83bA3jpiYtA005z0+rljumbspQvPWvq9xOTuLq/qKULMpW53sFf6rEcBrNA+044xN6UlaRq0Rhlp0+ygAyCK+lmCS8B28XscEOjEN8ewAL8vnsdb/2/BOH+Td/NGl2Y7gfWHbYrs37F6lkH1VDIu5Z0z9viFB2sU274URvIwXvsDHfkPoIencBqR5uCOpKNLmySop0V3LNes3HLdHTEllTdY8fUoJnGDucuUQpT5Vc0F3MqFsbvdRDF4RquqXIdFNYIhKR7Ee7ydV5+sHjkLck5nnTIKa36ruLnEiS/r2t5K0WgeIBXwVpnMFEBk3FhQ5M8Xz7pT4217RfAd6LyBiTY9yIfTO+cC2ghQBULr0urW0iLZlHwwzfGxBX05UdwBCyA6ZqF96M0e5SNUQWrX2TaEzppGVMzweU3dL/HzBVBee4eD/yPOK+zvQMNWF8h8eKThBnQkZLBw61bw/XFqJYN/C5e7JuDBZVcimPJHiFgCLSL8tajEbKJKrQFjbpaz9WzwmdOTzltQNP5DSwllu9z4XMVh0y9+y5kO9vKOf06zTwX7YH0KLs4zZ6Nhyxf7I8AvmkXEedXxKNY
- voPTNC4X
- alwGm/wZruJnHbTl+nPiVjafJ6uwGq2sJLs+klj/9IcStugHGGqWmu+h4BQru8IqRmrKWgtPpSVi0BoWn06N854PTviNk/FC23k0B5m8z5uLdPa5FSca/x1hLITY5qYusGZ0SQux0iondm61hxizbnFXSFboaL5nkx7cYiB6o1DM5kNvPQk6ixm6hHD+HJttknnOR7jQ0CIlq3oz5AHKIg2suFXe6A2LXV/pBRyR3lI/DVYThkoBGeJ6rewALNZctf8NlLFuX95ZAs8G/T5Jv3YjHUJ8hZf2zQMb28x43abolwshSZ0QbbKQ3rGOUtH/audVN5X1B2vkR0gpPxOW1kYXtQd0k7Znq6q5sH2VQHQbCBt0BPDe5EzUzv//AedmcyKpnKMUqP/kxv5zeJZOb2Qf3ouQvSj2B0VQzosJJDywbjARyDHVpqp9jUu55B80rn98EdKCN3+l9dlcaf58sAx/I7llcjyvw+hIU0lUKrIW73cS7ckrn1RdTXisp1pB6aY6RcZ6ZsJ3LQnoD9X8MW4Znml1ksPNHj+fNVKu8TJr4Kie2zH0P76usIw==
+X-HE-Tag: 1798661847-649869
+X-HE-Meta: U2FsdGVkX1+Mg8OReiWdhSzf5/6/3gN3cq5X6HZRMJmKFXLOCRsLxkwiCT0BjYTE/d5vzm788p86JQrOHAbsopO9gs76rhmH21GmOPpX75uZH4sPP5nJQkbvJUxK75RD4aQOCcl+BF0rmuM2nMctIk1eCChfAG2AyI3fu07sGplUDV+RPrxriOpZ1XQOJZY7HgnBWRlMcQpn7UO9U6yzUzhsqQ9AjR15UuuhSRoTWJMWqqWJdt/vLEI9QG9PpeuPDIWq7CGblVaL/ntCrzlJLiMKL5fp+1TaLbAZsXUhTlMQ4OMV1qaG2qvkDD1Q+LVdMoqwhxaZRPPSS6fw8BOpnyTljQpAsFqiFAwxohwXcpTPaJ2g1pPSfq73+rd0ipp58e3GVDoUVJ8hYmYbY5GCuE/JVpH1yh1UtM/YUJW6qTEhpp/KgjLVvRX1vo1aMTGgJ2zEDSaoYhPno4MHAZ+RkXa4GDJTaXwMf4dtXGHiO5jJkMurbAM3Weo+Fo4k4OsRZyEbra86JJTNFc6e+VF0i6ruI0bcCDZH4IiO9qhhb9Azhve3neaIz622QKjktc0HylOd+s9oBbIYOPNSWgfsMAjO7d0aM2yn+sPjTWPOND6eAU8OZQ3bJso7Z28ju0hEApYSorOMZHtK6mTtDeLym886VVgWP8TV6jNPv1z5mB+uj1mxbIHRnFHT84u3HVFGR9jkTQh721K3/juFkOYMCdkZBbgGYAp8W8WNmca2cyG8VpfFMF4VCyzfIRQrVA41eApG/q0BF6pQ5qbMhLFDzxTss6ul0UQy8q2EjEgeLjmgvItYnr8NgCt31+orBVP0P3i6NQY+KLLEL0X9SiErvo7NObp8EI3JBzu1GPba6elZq1c2o8yYIVnQO5mDrjs6Zkv/xNmwD1+E1NKRDz+oxf1sK6cH96k5RHYK0kSxQqCcd/y+3Syl57Szkbo9Mn4tWJVJqCWcpsE0sVJHk8x
+ 2MP5QUYq
+ Y06iRCv/MLTex3fQPecEY01qdPK1PFSkdMxnKrMWb4w6sdUL0pMjunCo2TPm67yB1mv3utlbY0bbBCNESw4iKCFnVXh5+uHKprqrJ5PMn+haCQOOgC58oCUDECD4Uh4tpRlv47ZBR8A5FKfB+FMtyd/LrJ4Vvt9zDNk6tavq/chLGx2NX0//loD+xj2z2+uRJKxEYEih2od+bKRfsgDEgw7yc5i3Fr+AZVeYJRA/BXXvItYjN+NlFMWUU9jhR6ow3wFi2sxE6IoZMo2ZE6XDNKqBGvIc+L8hkCxkcn9sCqeQrjJe9m3E9BJCJxTHXXn4WDMRKKNmjHxq4/B+s02mIDHn79kEZLZQALxxKEt4G4eQ6LCuNDkTTarMu0OlKKBzTCI0EUHJMU/o/VIq8UiHiawM78s8DF2W2yjIMonXmTS/coNdalAgjCSKwDuyRhAqBqh/8ylCVgyqpGTbWicc1H9kF6Sx76zVEh/hvLoGTO9WchCP0BLslJdYzvQfCCHt11Tj4qJQ0jDlIs0Bk9bCWUiWAHtJksTep+KM614PvxZhg+013+mQj3vK4wA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -142,75 +160,14 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/29/26 07:25, Shaun Eccles-Smith wrote:
-> On Tue, Dec 01, 2026, Jialin Wang wrote:
->> - shmem/memfd folios pinned by VFIO with FOLL_PIN | FOLL_LONGTERM [1];
+On 12/30/26 20:43, Mike Rapoport (Microsoft) wrote:
+> After looking at Paul's patch [1] that restored CONFIG_BPF_SYSCALL guards
+> for copy_remote_vm_str() I asked an LLM to check for exported symbols that
+> are not used by in-tree module.
 > 
-> Hi Jialin,
-> 
-> I think I hit a real-world case of this problem, in case it helps. I
-> have a Proxmox home server (32 GB RAM, 7.3.7-1-pve, THP enabled and
-> defrag both at "madvise"). I was having vCPU stalls during
-> timing-sensitive work. I got Claude Code (Opus 5.6) to investigate,
-> take the measurements and help write this up, and here I am. I have
-> reviewed the findings and believe the analysis makes sense. I have not
-> tested the patch.
-> 
-> - VM A has a GPU passed through with VFIO and 9984 MB of guest memory
-> in a shared memfd (it also uses virtiofs), so all of it is pinned
-> shmem.
-> - VM B is 2 GB with no passthrough. Its balloon device has
-> free-page-reporting=on, which Proxmox enables by default, so it keeps
-> handing memory back and faulting it in again.
-> 
-> VM B is the one that suffers. Its vCPUs froze for up to 10 s at a
-> time, while the guest itself had over 1 GB of free memory.
-> 
-> I recorded the mm_compaction_isolate_migratepages and
-> mm_compaction_migratepages tracepoints on the host for 12 s, and
-> matched the PFN ranges to each VM through /proc/<pid>/pagemap. Every
-> isolation recorded was done by one vCPU thread of VM B:
-> 
->   isolated           530,992
->   migrated             4,414
->   failed             526,578
-> 
-> About 84% of the isolated pages were in VM A's memory. During those 12
-> s, that same vCPU was frozen for 3.05 s as seen from inside VM B. None
-> of VM B's other 11 vCPUs froze in that time.
-> 
-> Host counters after 19 days of uptime:
-> 
->   compact_isolated   43,451,829,742
->   pgmigrate_fail     43,206,536,129
->   pgmigrate_success      85,274,062
->   compact_stall              26,846
->   compact_fail               24,941
->   kcompactd0         58 hours of CPU time
-> 
-> I also ran a test in VM B twice: start and stop the same program 24
-> times, over about 12 minutes. From inside the guest I counted every
-> time a vCPU froze for 0.4 s or more. The trace above was taken during
-> the first test.
-> 
-> - First test, balloon driver loaded: 33 freezes, the longest 10.1 s.
-> At least one vCPU was frozen for 71.5 s of the 12 minutes.
-> - Second test, balloon driver unloaded and all free guest memory
-> touched once before the start, so that the host had already allocated
-> it: no freezes.
-> 
-> I did not test unloading the driver and touching the memory
-> separately, and I ran each test only once.
-> 
-> So the pinned memory of one VM can freeze another VM that has no
-> pinned memory of its own.
+> It found some :)
 
-Free page reporting really isn't the problem. The problem is a later fault by
-the VM on previously-reported memory that the hypervisor discarded through
-MADV_DONTNEED. When trying to allocate a THP, it runs into compaction.
-
-Changing your /sys/kernel/mm/transparent_hugepage/defrag setting would likely
-avoid the freezes for your use case.
+I'll take a look once I'm back in the new year ;)
 
 -- 
 Cheers,
