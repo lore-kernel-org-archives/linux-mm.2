@@ -1,83 +1,86 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DEE74606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 20:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0C207606A684
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 20:09:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8R4B0Mm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBp2tF+U
 Received: by kanga.kvack.org (Postfix)
-	id D38F06B05B8; Wed, 30 Dec 2026 15:07:59 -0500 (EST)
+	id DD2936B05B0; Wed, 30 Dec 2026 15:09:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CBC786B05BA; Wed, 30 Dec 2026 15:07:59 -0500 (EST)
+	id D83596B05B2; Wed, 30 Dec 2026 15:09:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B85AD6B05BB; Wed, 30 Dec 2026 15:07:59 -0500 (EST)
+	id C8C226B05B3; Wed, 30 Dec 2026 15:09:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 2AB3B6B05B8
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 15:07:59 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 9A0D41A0BC4
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 20:07:58 +0000 (UTC)
-X-FDA: 85601735436.28.E558CD5
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id A08296B05B0
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 15:09:38 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 3A3A0A0BEA
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 20:09:38 +0000 (UTC)
+X-FDA: 85601739636.29.F503B9C
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf19.hostedemail.com (Postfix) with ESMTP id C370E1A0011
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 20:07:56 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Z8R4B0Mm;
-	spf=pass (imf19.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf21.hostedemail.com (Postfix) with ESMTP id 7D10E1C000E
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 20:09:36 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YBp2tF+U;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf21.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798661276;
-	b=MMKLSOvO0xudUzdwv7SRgtBf5eoUpFxmP5UY7mFLCz8HMr8P17Ndh8Jr9u0VOWCvKoE2/k
-	fEo1wd7XUERF50Q+C9qTwGrp03i1/93F3/bwnPS5iIUom1E2iNpTcAvjsMnQvVlx2BI4J0
-	r5ykIGfnc+j2EfH8Ro1RN4culEG4oRA=
+	t=1798661376;
+	b=lZDoQYR5v1mEaa4MIBrCF15tDBVtxSdPuJ/ojV1B79A6JfNHj1xKwavAEou4IFP1PQgw5S
+	8HkLeX7N5fm/sjESkSghElSHR/IC1LgkWflRl66pSN+bel8onJPq5Yu76newVE1ZSAKha+
+	AeK0XRPPXW4qf/bgl4sQc1GZGktXr10=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798661276;
+	s=arc-20220608; t=1798661376;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=UhYrvKDudX5XXfeDFOH/IINNEX7EWs8N94fciLL0o3A=;
-	b=DKPlEvzSJZTcCU9oANclwUr+Ca+rJGrKVLqDdTinxUOtTjRuLKzeinFBdsYRadaOty4Wea
-	SzecHGs+pmzCQ5GJkLb/HdHOS9buvLPhJl4IDdnxwxAvmjm6WowYEr4i8QmIOSbUmzsa9B
-	hfAdnHSaQgLWDwArUbBwC5rnMbgRHNk=
+	bh=lsSb5eqoDojKTBQomMCwSaoXqWZtg2t1a6WCGYLtNHQ=;
+	b=t9jEzyEMILdDJ9rM6wosyaL8aKPoSi3kr3ppE+3RLDIleluTsYjCbRE1oB2I8frmUpaxsy
+	7AUQfvjKUzYa8HbQNk7plnGe1Ns02y5vBEBPMAvRCttzD4b2O2py1gVrKcPo8+ZzO1qNKe
+	oDwaDuDoOo8ZlFYY2ez8TjmptsHq6yM=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Z8R4B0Mm;
-	spf=pass (imf19.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YBp2tF+U;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf21.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 03BED417E2;
-	Wed, 30 Dec 2026 20:07:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 335FA1F000DA;
-	Wed, 30 Dec 2026 20:07:52 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B359440278;
+	Wed, 30 Dec 2026 20:09:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 220A91F000DA;
+	Wed, 30 Dec 2026 20:09:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798661275;
-	bh=UhYrvKDudX5XXfeDFOH/IINNEX7EWs8N94fciLL0o3A=;
+	s=k20260515; t=1798661375;
+	bh=lsSb5eqoDojKTBQomMCwSaoXqWZtg2t1a6WCGYLtNHQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Z8R4B0Mm2KbkA0lnT0fCokWNLzBXVhhkKppjyXvNlcR/HBD5zjnzrqsezu6A7kOVw
-	 9nRZ5HfxDjtS697Ilqdk24nKJDf84MJNKZNWAl78FvBVkdNULwfiIcTlVDNeI47m+W
-	 HykmaVov1ymbz2ad7iTyr1JsKXO/G886ARaqy4veWAVTcc/X1rDfM9JFefEOgeExlk
-	 8lQnxgwdZMOl7AfarkaI8+BlIDlDB8a8kpn3Unui0tZQ/0kWvnW64NfNzPJ+1vuNSM
-	 3KM5gbEaUD46fi9ZXjW9N3HleTX6X/Qk7Xl0kzuzaAEQxtt8EVhgjIMeFiE+jCXPsq
-	 +n6fXUtdfx9tw==
-Message-ID: <c2f76b40-6247-47e7-93a6-f0d264a6da5c@kernel.org>
-Date: Wed, 30 Dec 2026 21:07:49 +0100
+	b=YBp2tF+UIBIJLHnCSOAqiL3sgc8L0i4SKBVxIIEBJA8e+alTJjfk18ej+jaeOh3BK
+	 4jGH4AjBJqdt16dRLZYAuPChQu35LbmvttSNBmXEMCDt9gc5cFZ94ybQeoQ+Z2IPAg
+	 Jus3dDvF0EGlbgPGAWtE8D9nNwvCEJRgiz9LE5AeRjorB+jLDpyKLpZ7Xwp/VBnF8a
+	 6HX061pzyvDDCUqpzST5pmQ54n/rH4f+h8sFnLCeuNTpm3wTKlNivsKPVcKKf6+crG
+	 MCSOHvARvdyY1vY+WuAFsBf1qQ27UV/lPQdkPgMfwtW1Dh8UdmPzq7D8K3+xjULTQt
+	 ACE++cXAWXnqg==
+Message-ID: <441daa13-9df8-49fe-bff8-f1be9dac7a18@kernel.org>
+Date: Wed, 30 Dec 2026 21:09:27 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/khugepaged: Allocate deposit table after checking for
- exiting mm
-To: Paul Menzel <pmenzel@molgen.mpg.de>, Zi Yan <ziy@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+Subject: Re: [PATCH] mm: Build remote string copy only with BPF_SYSCALL
+To: Paul Menzel <pmenzel@molgen.mpg.de>,
  Andrew Morton <akpm@linux-foundation.org>,
- "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: stable@vger.kernel.org, linux-mm@kvack.org
-References: <20261230195600.30336-2-pmenzel@molgen.mpg.de>
+ Anastasios Papagiannis <tasos.papagiannnis@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Alexei Starovoitov <ast@kernel.org>
+Cc: linux-mm@kvack.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+ llvm@lists.linux.dev
+References: <20261230113900.536865-1-pmenzel@molgen.mpg.de>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -124,22 +127,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261230195600.30336-2-pmenzel@molgen.mpg.de>
+In-Reply-To: <20261230113900.536865-1-pmenzel@molgen.mpg.de>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: C370E1A0011
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: fk1nasxykc48bnuf5sigdf7xirkmr7qt
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1798661276-10771
-X-HE-Meta: U2FsdGVkX1+4ABekZ9dlXSV24MkJqa7H/5aw/YvhCZFrbAdTAo3j6NjZ22v1bsBmoZIPBz65QtLjzJmR9gqDM6VtQmuxQoLBF7OnhA5alExLhYGHDkkD3TnRfz28bCtA8nBwq8Km4utUoAt5x6MJexoNrrep8Jf+7P/mwP8RIIpc3A780UFcMJL8ZzqZqBiRrFvffaM4GH4qK/1GdQgbzoH/rHliYLQnkGjeOoxgz8r0OOnSuD3pbxJMdsKWvVPtr/eT6iST/uYoDIquJ5o66sRkQhT7CgO10vd0nfLGLFLWfI8TB9V9x/zfcWvVHUH7r51kYzZQl4DJuKq8dZ0kHs5d1vN+MEWa2fvGjQ6DH0ZsbLskWfAr4+wmGO4Hx17qXjjVWTNI/aMsykC2iZOrWJuPF6vg2C7JG9PuanebZsLhJzLZiE5ci1+at64slR8q3FTbltZWczLGQPwAkuYDlZVeKrhItO7e0FYqpc5q3rHzAajIYjRSl5WLKah6Bzk8cpdnYx6FIRvLOmdQsq+Owwk4+HdzBJE7LBSMVcNoUazMx0mT6QaOGzOg7pf3LFpkHad2g6rGGQLfJPhL4+FAQyHb9om9ZEvL+ykQbDi/fqm6ahHP4Bi7smrGdsLdYrQGj0zVhqwALcBdk2BnhNCssdD4hLhY5TcmW1Ieye9WitUpG35aKx6lkDJcHpiUblK6Sg8wuK9Yz17jOKqRA17V3BKPeqIba1Ef1Mvgky4n/yv9wxYb8eJN6P3Xg7ewwmVpmotjv8OgcRmeRX/cwRg5l1XUNo8ysc7RJalxxnKG7PS78TmigeUC17txQf/d4vjw84WND4vJwj211aw3DUgObQXef4StuKFq13X4nsesbGU9T6ssiO94PKa5po3/jyqs3W6Dry0jlcyKymUhkKoUIVFr/TR/5tWfeAIerU4BJmnLzcoa7dTZ491muSZSEaddFX18tKg7uBZFjvFyzIV
- EjYMJd/d
- HCHHhRygG7kAy/qwNUxIsU3bEViEX57sfq8RousJLPA2LF1VZ6QF5O/PFrfA4+mChbLkSCDhVcsnEGMiWbpsKOVJH6Ncn0kCTanu6tNYUkCIBW/9EVk1UE+lNaVGqIuxwHyaAwv207JHZ9Nk91zo4cE2DLJK6v3+AWR0imUdWfKFmavgfqpZfxMwjTHekxH/hu/V499Ua1jW00WJqF4G5qM7IHbfx3R9BUUWHLrZ4ouPzO7VlDVEOmP8joxPHTf4g36XBTeMA7ZHbyUrAu/2/foneano+Y0EKeFiMVym8sEFucjgRRo1vHnKK/rAm6+8PdRg3G4LxzBaE017ylsehEqjT3rLAqDG633hB6+5Z8NVizMmAmaB1m9TY4zHcbQ1h7+AGLSAZXJY1SrzOVKRpH1O7CeIkCVKEgZuGge4ZfOz8dwaV2S2tSMhJ3f5OHw55GBgkDpYN9LkL7uTH+D48RyjtCDD1FFjFFyiew9k0P1lrOmXYHngIAW+MvNa+8eRIbjsxsOVnu4J9k2LLsSzM2AtVaw==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: 3wstbop8f3we5cnr4zpf7kf8xkpp45hw
+X-Rspamd-Queue-Id: 7D10E1C000E
+X-HE-Tag: 1798661376-404987
+X-HE-Meta: U2FsdGVkX19fj7UcD4ORy+G/1ohTyPAlKgWGIuVV9Enfjmqzs61IhUgSYrvZZK+WOoPeFsiDoFigBd4qFRwWyn8AFEJFfS691N19+hbfFczkSVmR51IEip8of0tB7d71khk9E1w18Ank4sLfYS7f5IFlGZmSgIbW/fE8MDkCBmQs0CH7+K/KvEkoXl2MGTjv/whnLuuqBRv5ABAhknXeQe/YGWrw/8eb9NnVqS5R0m8BEDYlLJR6BES/6ZHabbAdIoDtopxZX6xSNzERTwy30jaLKaKy4ccXvRceK8BJKJPzKAKX6kp+b3c8w6RYSoBynbbFxhNuy9pqU5pnn0Q7oPjfFrrTAPtvPIqU5jMHeQ6vslZp48WMh9CRoHNx4j7MafwmbzUUaZePEymaHNgGsVxjJDMHXehdQNTLUKQ7Nlr++0tKpmawxtrPWQzOdhw6/Dafjlftzv1c/qYdVLnAvQJE9hUZOT5Kv2yUw5KySOxt5cC55AhquqItgo4zaTw7I1ldI4WbxPINYHo5PnbM+IxjcJpw42o8I0fjfjFVtvCEpc/tKvaKFU4WT2MeAO3KhE96tay10QTMxhWEHLgfPCQCk/3tSfKToTyeWrjEbNQEo6hs42JtKiYJBPy3KiYG765l8iLPE6AZfaQA4EKmoCR6voEiC5NMtCbWUD1K4NW4R2Zv/i8cdri4LRF5ePP0u5m+ojuyMATfn0oSSK5TnDqjBfATt1ibMiONnP0wYTtRUW9NU2mp5q0ke8bGhORgSYGB4Hjkir4Gs/oePcXsaIHRdae36EBQ5bgPi3OBpj3LcVncHHoSYuB8fJzkBRhyb7DxrtyoZGCz5hy5Rp27Xg2seYRCQWNj1PipulNAx2ZameAv8UGkobOG35EAGL1EhEQztHa6p2UPd7nSgoJUU1RVqgrsxmJqdNFLgGFs278hAZgBDYPv5PSQL8I/HiGlGC0oq9hzSP6CmXFxUk1
+ I0B1ZLsD
+ La62Xr3nhnttix6HpKKSet9854Och5kok8mpPfpP8inqAC47FX8jLsa6dJo3mGmuYuE4AflprndUJl/BMCNHTF9U6BBacjH+ngJKl1vtBhTmVLGa/pcWF/+AQSKagmLcuPfbPJ2SlXOgys4CB3998Z+AuTDB/gEUdbWgGp9RSICVnU26JsdpQvkDCFGhUw9dDkn61bkpwBqCAjdOba1jEEFWiwcQgbDzY2ssEWWszAizYoWr1+2hiQJexR8DeYw7RIcVORPIcvB6OcFlf9cGlmu3hk746U0F03QB5YgD4JyC6xtGz8W5X2z3DyH3DE49RMTFwyt+z+zsAexVvZ3Pnqpa3xrzQ9kVOcFosutQGvFSzEpwfeYX5qWvMoVUOcS9qqrGm9imLQ4DIe74lx0OMFhQSai51pV8BZuyM2bcHRzGHrhsXi1iw5O67w+j3mOO4W0hBpWhxhrkLlID100JyycM41YROyYwgURnUI6W3B+WH+jLf3H5stvxNdgqWNSZ4Ui2Xyqh/7SRmBdEbpdfE3oxlNsocJXbeBbIWmjl/tX8/mWGOmgUnv6+8iT9BeYs+2arcEOMoxOFxG0kiRUAqGhHs2IVIqQ/PhK6V9ckhTn2a+SUMcgUwFBLYSat0Khe/iraY
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,109 +150,25 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/30/26 20:56, Paul Menzel wrote:
-> On an IBM S822LC (8335-GCA, POWER8, hash MMU, 64 KB pages) an exiting
-> process hit the reference count check for page table fragments:
+On 12/30/26 12:38, Paul Menzel wrote:
+> copy_remote_mm_str() and copy_remote_vm_str() are only used by BPF
+> helpers, and copy_remote_vm_str() used to be built only with
+> CONFIG_BPF_SYSCALL. The commit adding copy_remote_mm_str() moved the
+> code and dropped the guard, so kernels without BPF got unused code.
+> There is no other effect.
 > 
->     [309062.005052] kernel BUG at arch/powerpc/mm/pgtable-frag.c:122!
->     [309062.005237] Oops: Exception in kernel mode, sig: 5 [#1]
->     [309062.005255] LE PAGE_SIZE=64K MMU=Hash  SMP NR_CPUS=2048 NUMA PowerNV
->     […]
->     [309062.005876] NIP [c00000000009643c] pte_fragment_free+0x50/0x108
->     [309062.005899] LR [c00000000073ee60] zap_huge_pmd+0x35c/0x3c0
->     [309062.005915] Call Trace:
->     […]
->     [309062.005966] [c0000092defe3980] [c000000000668af4] __zap_vma_range+0x540/0x7a8
->     [309062.006052] [c0000092defe3a50] [c0000000006692f0] unmap_vmas+0x98/0x1b0
->     [309062.006138] [c0000092defe3ae0] [c00000000067d8ac] exit_mmap+0x104/0x568
->     [309062.006156] [c0000092defe3c60] [c000000000181634] __mmput+0x5c/0x170
+> Restore the guard, and cover the new function and the declarations with
+> it.
 > 
-> Since commit eb823057e092 ("mm/khugepaged: deposit a newly allocated
-> page table on collapse"), collapse_huge_page() allocates the page table
-> to deposit before it takes the mmap_lock and calls
-> hugepage_vma_revalidate(). khugepaged only holds a reference on
-> mm_count, so the mm can already be exiting at that point.
-> 
-> powerpc splits a page into several PTE tables, and caches the unused
-> fragments in mm->context.pte_frag. arch_exit_mmap() drops the
-> references of these fragments, but leaves the pointer in place, as
-> nothing is supposed to allocate page tables for the mm any more. If
-> khugepaged does, it gets a fragment without a reference. Freeing it,
-> once the revalidation has failed, drops one reference too many. So the
-> page is freed while its other fragments are still in use, or a later
-> free finds a count of zero as above.
-> 
-> Allocate the page table under the mmap_lock after the revalidation. If
-> mm_users is not zero there, __khugepaged_exit() waits for the mmap_lock
-> before exit_mmap() is called, so the fragment cache is still valid.
-> MADV_COLLAPSE is not affected, as the caller holds a reference on
-> mm_users.
-> 
-> Tested with a pseries guest (hash MMU, 64 KB pages, DEBUG_VM) emulated
-> by QEMU under a THP stress test. Without the change, four out of four
-> guests hit the BUG within 90 seconds, with it, four out of four guests
-> ran for ten minutes without a problem.
-> 
-> Fixes: eb823057e092 ("mm/khugepaged: deposit a newly allocated page table on collapse")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
-> ---
-> 
-> Notes:
->     The analysis, the change, the test program and the commit message were
->     created with an LLM (Claude Opus 5.6 in Claude Code). It was given the BUG
->     line from the server, and asked to reproduce the problem and to write the
->     patch.
+> With GCC 12.5.0, this shrinks the text of tinyconfig by 400 bytes on
+> i386 and by 512 bytes on x86_64. For use cases like putting Linux in the
+> flash ROM chip, that is a win.
 
-So you triggered this on a real PPC server ("given the BUG line from the
-server") but were not able to reproduce on that server but used TCG instead?
+Sure sure. Who cares in real life?
 
-Confusing. Or is this made up by an LLM that didn't actually ttigger this on a
-real server?
+Also, before you send anything else, I'll point you at:
 
->     
->     The change was only tested in emulated (TCG) guests with the hash MMU, not
->     on real hardware. From reading the code, the radix MMU with 64 KB pages
->     uses the same fragment cache, so should be affected too, but that was not
->     tested.
->     
->     The reproducer can be sent to maintainers privately.
-> 
->  mm/khugepaged.c | 24 ++++++++++++++++--------
->  1 file changed, 16 insertions(+), 8 deletions(-)
-> 
-> diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-> index d0a07f83b0065..955f10819ae2b 100644
-> --- a/mm/khugepaged.c
-> +++ b/mm/khugepaged.c
-> @@ -1311,14 +1311,6 @@ static enum scan_result collapse_huge_page(struct mm_struct *mm,
->  		goto out_nolock;
->  	}
->  
-> -	if (is_pmd_order(order)) {
-> -		pgtable = alloc_deposit_pte_table(mm);
-> -		if (!pgtable) {
-> -			result = SCAN_ALLOC_HUGE_PAGE_FAIL;
-> -			goto out_nolock;
-> -		}
-> -	}
-> -
->  	mmap_read_lock(mm);
->  	result = hugepage_vma_revalidate(mm, pmd_addr, /*expect_anon=*/ true,
->  					 &vma, cc, order);
-> @@ -1333,6 +1325,22 @@ static enum scan_result collapse_huge_page(struct mm_struct *mm,
->  		goto out_nolock;
->  	}
->  
-> +	/*
-> +	 * khugepaged only holds a reference on mm_count, so the page table must
-> +	 * not be allocated before hugepage_vma_revalidate() has checked that the
-> +	 * mm is not exiting. From then on, the mmap_lock keeps exit_mmap() away,
-> +	 * and with it arch_exit_mmap(), which on powerpc releases the page table
-> +	 * fragments cached in the mm.
-> +	 */
-
-Please de-schlop this. Nobody wants to read any of that I am sure.
+https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
 
 -- 
 Cheers,
