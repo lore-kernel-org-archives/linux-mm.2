@@ -1,74 +1,74 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 176A7606A68D
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 19:48:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 53496606A683
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 19:48:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2IqnnBn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMu8x15H
 Received: by kanga.kvack.org (Postfix)
-	id 650A86B05E8; Wed, 30 Dec 2026 14:47:58 -0500 (EST)
+	id 62AD56B05EC; Wed, 30 Dec 2026 14:48:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 627B86B05E9; Wed, 30 Dec 2026 14:47:58 -0500 (EST)
+	id 601316B05ED; Wed, 30 Dec 2026 14:48:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 53EC06B05EB; Wed, 30 Dec 2026 14:47:58 -0500 (EST)
+	id 4C8AF6B05EE; Wed, 30 Dec 2026 14:48:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 207196B05E8
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 14:47:58 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id B1F0740710
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:46:41 +0000 (UTC)
-X-FDA: 85601681802.21.D125034
+	by kanga.kvack.org (Postfix) with ESMTP id 25FFD6B05EC
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 14:48:13 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 5F1F540A8B
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:48:12 +0000 (UTC)
+X-FDA: 85601685624.12.217CEAC
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 1EB1E80016
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:46:39 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=W2IqnnBn;
-	spf=pass (imf02.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	by imf30.hostedemail.com (Postfix) with ESMTP id A7B3C80006
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:48:10 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IMu8x15H;
+	spf=pass (imf30.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798660000;
-	b=Vt0XTXSfEv5JkL04+nkEyUb7J2H9ehqMUXBKhBzm8lM03RD3uSnTYf0toX90K8dTHs+D4o
-	VNoNrMypmzbJX8mVQE/sVqj4oQ2s0QY8iCXSNWrehz8M8WQeKK90kIzeq7GPzh1rM4M/WZ
-	qm1MnZ43rVmu55Gzg1cKVXeqDrOcc6U=
+	t=1798660090;
+	b=39KVZp7jLErHz8vV+Uw2FeJ/WjoUezUft51H0VzTSw4MCa/gEk0N0olvcumV04Q8ZNgl57
+	XEZ/j415GLJuQz9lw3Mw9v9k4Ktb32FWt+buCjjsoNcKE97epUtGD5eTMh/vo+s1Lb+F0K
+	39x72nYRpS2PB+ifHJVOGKQcXf2g06g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798660000;
+	s=arc-20220608; t=1798660090;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Zo1Q1cB6ivG+IpISKogpF39cZX8+neW4ZcgEnM2Ar/I=;
-	b=aB5JyA4u8uiwrLq4qM7OuxxUIzFxoJH4uEsT2L6arEiVNA/x6aLqrChEpYuXWt224h0fMo
-	qaoi+M5Ch6ETo8CHVpWoH8oFJWiJJkZCFctZfAvgY3HqbEfXIi3BtOhF93EiwbSR4CUYA0
-	fA4pY/9efirZ8Rh3Dplly8hPY3E5B+s=
+	bh=rGg/fpaGKZ/5RnlEsUXpq9/YJhWl67ptv012nw2/4Pc=;
+	b=ywUH6ImvpqvEjUyQRMI0vyGGmxrgsN7eEcNAEdREg2XVxBxlT+O6NzIqB8h54yxjbylKY6
+	0UKXjBBeFbfOkVi0MvXOpkb6gluXABNeDkxRN0qE1FrhAcYC1NSM4Nw97dyX6Kx65f7fXZ
+	wnyGsKYG+y6OUsnsgLBKY3WO+xirU9c=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=W2IqnnBn;
-	spf=pass (imf02.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IMu8x15H;
+	spf=pass (imf30.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 69DA343DF4;
-	Wed, 30 Dec 2026 19:46:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B3F61F000E4;
-	Wed, 30 Dec 2026 19:46:31 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 019DB42AE2;
+	Wed, 30 Dec 2026 19:48:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 259641F000DB;
+	Wed, 30 Dec 2026 19:48:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659999;
-	bh=Zo1Q1cB6ivG+IpISKogpF39cZX8+neW4ZcgEnM2Ar/I=;
+	s=k20260515; t=1798660089;
+	bh=rGg/fpaGKZ/5RnlEsUXpq9/YJhWl67ptv012nw2/4Pc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=W2IqnnBnnhfYOvYG+nF55oOzCcar23WQwYGjf/M62LOkpiXZ+bMIsyBeEel69EX+S
-	 7NVcmSefpsXopcQHiN4kEkSweZgABDoq/7C5nRXV3RHG+w14+JvEJ93QLyf/hF/iuc
-	 87F4dN8BvoxEEqqHJfEas4sQhdKANdklqcUsgt5g1uCfkTElJLHVgIF9RVCmrhN4Z9
-	 sEBS751IBuFv0PCxYNHsIWds/yhhIdQjN1LobpeXIYBfe6UW+KswShR9tjzYkgodVE
-	 B1uywrVc1EQjjS2DofYfodkDCF7GCmvJ66Nu+Uidan326bFWiFX6l2uIZzhboMbTJA
-	 EkFLDncaTrNhw==
+	b=IMu8x15HxvCfhJmzrP31cE96mD9zQqYcv5BLPLvOOkJ/1O/fsLBrNcHp/l10Ww5Ad
+	 k82Vj2FmBSpCCZCjUC9jVm2Om4+ofNfT+s4LURAtL6Rf9qQPNhAF4i6EIAF3yUD5LL
+	 pLQdeaZ3Gr6RVE9+O0gx+QuwF/ak8j36zUE0rQMrlV3NVr3FPQz8uyMVYKcYJ46S4X
+	 /WUdizXj1oOPKrL77LfbcQBOPajK8VdGLbnqr7Vr0vLGxg2rDrhnHs/R8tScoZqLrJ
+	 JpqysdxtJ1iIqyLu8Dm4Pjs1iV/gC+0kz0oBXujOojjKeOWsj7C/pPIH6+nhlcWa33
+	 S1s2P2ZzYajow==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:37 +0200
-Subject: [PATCH 23/39] mm/memory: don't export vm_insert_pages() to modules
+Date: Wed, 30 Dec 2026 21:43:48 +0200
+Subject: [PATCH 34/39] mm/shmem: don't export shmem_mapping() to modules
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-23-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-34-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -95,18 +95,18 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  kasan-dev@googlegroups.com, linux-cxl@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
-X-Stat-Signature: 6dpbo3asff41mzqd5776oeu49i7fqqo1
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: A7B3C80006
 X-Rspam-User:
-X-Rspamd-Queue-Id: 1EB1E80016
-X-Rspamd-Server: rspam09
+X-Stat-Signature: c3oodft18smocrto5ebtwfu4mnydy6hb
 X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798659999-563236
-X-HE-Meta: U2FsdGVkX1+yUU167XZ8tEr1MpLa9A2zZP3bTYiTaXgMDGBWyfBQBeJaGsopkJnu8fTdrikBTwJMX3kjFsIEfLKMiN3kmxU00e5V44NQ3nhUNMvp1HYTR54e8PDF9X1R2upyiC2gSb1Kc2s3F525EBGyiNygx0r5nabVd1IU2DAGNepkbJ7TNthLxizFJyaI6s+YmaalQ/L6qbfi9jmQKFBepVc7gTu4Y41GHRcn6gocQlh2Mlgco0ftgecj4aW0KYAXV5JVd8VcA/S5OO4kgworrbh0RUWF5zlHexPaCKSZPsRdyfFDXgledK6fF3wxvnxr36siNv6AESldI97dHSiq3DNiVM9vjGq9DcdEKbju63HF+5QtFZ05AONirsdmb+Yu1b03b6IA18FpBIkL1rFy8UIfkVLVfFgoADIZ6Kz4j0KbNjvQPMUyl1ECXSzX7pzTVG9B3W9nxyO8ecB3vGKGCYa5EzMVtRFjgW9JtULxbUYYPnBThPyoeDesaKDx01XHGEe0xsCu2Lk9Wad7mVcZyzlf5+L8Mmt/c21b1nLbBqsJ/AOznplLej0UVqa0t+62XPaUgct50e5I0Bn5KvxL7/W6zizXl/rI3u6yS4NcEN5k1TW6l3jb5JGvdWRB4WgNeD/zc5u5dS1it5PfYIU/TRj+ijYsKddbLPB3zbi443HTyufoAfBABKTcBCGPFmgC3xjLR0b5sSeJzKZ9YJ8g3Ie5xrvSQBCp9FneXTlsfnDxyHmsfBPwlH5RG88Zftmbs+4AYOb/u426GPbKBPxu1uObHr3Esf1GUwL0pzyddm3uYTVK3pHlDUJpsB2GmvWgQUra8lqUgvKmak20wExt3goarvyQSmjrCaeuaFcNPyHs+qFPLbLqXhSMmpKUxgsi65hJp4OhK0sF3yARzQfUVopG95IebSesKoQkLRggn5C8Rl29cvBLIX77ApQpvfftwSpG3Uv3tS16yWM
- R1lETQ4W
- vc+IckvUH+D41qCb5uPBXcd4c9lN9trNedcbaKZwDiMgMAcuofOHDNXq95e3/a162pzqnCL/Pa1YP9is6q6dYbvrCOvpXOpwfci7af59Jq1ElH7AXtCoyqfENXcHSigWwZwqIGQByKaLhlUn7Hi9cVNGqjOaCSWA0MytYxksFkgVrbdAEymvHQPApJxpVxvwiZER6ZPrSrv1UItrfXdw5ZF1Biu+X3FN1UhSgJPHSgl1IG7dfjTPgS8u3bqP4IcWvrPROLaM7mVueVC/xUXIIaYpCGXuBzUPtp3dBApI6IBfxt5jXUajVm2PROym7UWtzs6KbF1DuPz26ou1TePUE4QFzszyeNU0Wlsf3MA8ODN1kDYtdzSA11lnknWarkrRM5V7W1GfrZ7DspsTe/ExRbu3uKTMTzhR7jd980S8ar5xmBykV4arrntZ9HAUB+qPcERzM9Qx5GhYDWTmYtaFX0YclqhpYG3Z3BtvDYnZpEexm80X5jOipEI5SyefMqoo2/Pnh9QssygIhKDOBE9ZJwGIFnbca1XRr2b3c3j9Gw6Oh8cSCUwmYpoABcs1ksZeiKsCcF5LNgREBF06iaK+443CtFg==
+X-HE-Tag: 1798660090-657198
+X-HE-Meta: U2FsdGVkX1/xfMEd4h2gFy+jWnYyKQOEmb9xBvbZEQ6TpXpEYy027essKorU52J3xtJ+bVpW9U9dCaTeRxg7HfPZ5BwCDOrBbCJIbmJ9lMieXjMTdQK7gA+5C57l6WkIj4LxRlfEq+0CW/vYB0V21bAdNOiwYSkIEGJKl2Yb0XmRBCm7/GSuI9leMBrGGPrjgBoZQke076v6mzKU2Vj2c8lLoUdnJHqqdroXMa2OaCe1t7Nw/RKM09IUnKaknhh84CQwUgIU7A8ggR+DQDnSdLGdjSkdQNUX8kDeWsnirMb51V584+H9Q3T7xRjxjAqZQjzCVyRHFl1cRbF4L80Uewlf0lrKfvHfWWw1clm06RwzJ0ACw2gc+QdCsi81kPGYM+P5ZxZj8g2A7dWqrdny7pJCWiOo3wl3i4ywkSZsdMFCPb3lC0EAQ48e7y8oK4dp1FGKC/Co9b9HpneeYpkgKh1XTnPAowj6v5nBdu8ClaqDeNbiaXHSTTq1FWN8sdoKHkfxOAZT8vOjIF3dOGN7Oh/drFXCAaOpfhBH14YJI+cEX5wxsZAxEf2DFa9nIahl69e93lib1VcBN2OiSDJqrjVl1Ni52+lkeyMCOL5OtmaZr7qpj+tAz0d7K42yIbaY1lg5iDe64Ksy4CpULloVEuSG83sCHo/6C1HP9DN72yZVXdsAwu+KaZMYyYyDhhUvfHJAS5DtTgujnIv1uCOUzjnmjVk+TaTw0s2OiN0xI9XnqFuKttGwFv9GPbVZYS//74gk+QHulT4fN63+58VPxB6/jQY/buKb7Vg0JaJfRY5cZ3O7oeWoLXN2+dobbznZf35YqIrEqnyolAjnluAqK66eG/Q0xjzBGOZTYMumrkyPn8Je82ltVqwmTcfXTkKyC4S/DJaGYIuYKHMEc+eLKZRJ0yHIf4kpwHkpKPeOmbWgzMQvySSCfRWQ7Dzq5VUVi20sY93YfjVve0urGVu
+ 0M4OOE/e
+ 0eu6I3ppmvZbcZHEDlws1JkbG+0ZlLqjW0IBsIn32ifqmWGTgCSlphAnH93ni/xQNL2sd/SAyXJoynVVSVdOZ3+4qV4p/M7snOPesKLIYCp0TnT4AzTKqrMmOQJxXmBU45u2yJjYURPbtq0pGXuR4va7pK2kdC5xqbvWa9BeYQ3HOiA61k2VlQZ/TEbKKBJVFF83b+Zsi5D9rdbFAs1t69GFJ8zoJrMS6WaViD6V08X+ovBg+QpNvz/l2HfwWb8kHskSTL3D4JxMeOLcrAy9H5YAcs/g5Kp0snz+3C0zGZ4ZpnTmjelowlGV/6SH2KiNh/ApLTEKV907AXa0fZzYvZE6E45qfpUdW3y6JdxqeT6mMKRQBcYEQEJ/J33RnlMKj+DlEb6N7Ol0oVXTL+WmpJnRiAtGlNibdv+esFbKEjVVZAF8+5N54fURqxmlO2hCQJfRVx3uNpKwNs1Cy07X7gHaT90KXmq6XnXQn1D3yhoLgzI2Gjfk8y8NwaRX/arHUtwyPxEosA73+LnIokVoqTy0iPwBPkvMSEFXudQuku2wShUq2gMXVIWkgnJkHXBHwVqqCeP3mdGhsbYBuhxkbJTyuFA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -115,44 +115,28 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The AMD XDNA driver was the last modular user of vm_insert_pages(). It
-switched to remapping buffer-object pages in commit e32e83a6c5ec0
-("accel/amdxdna: Remap BO pages instead of using vm_insert_pages").
+shmem_mapping() was exported for udmabuf via shmem_file(), but
+CONFIG_UDMABUF was already bool. There have been no in-tree modular users.
 
-Drop the export from both the MMU and NOMMU implementations.
-
-Remove EXPORT_SYMBOL(vm_insert_pages).
+Remove EXPORT_SYMBOL_GPL(shmem_mapping).
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/memory.c | 1 -
- mm/nommu.c  | 1 -
- 2 files changed, 2 deletions(-)
+ mm/shmem.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/mm/memory.c b/mm/memory.c
-index 642cc61cc496d..6ed03dc7428c3 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -2673,7 +2673,6 @@ int vm_insert_pages(struct vm_area_struct *vma, unsigned long addr,
- 	/* Defer page refcount checking till we're about to map that page. */
- 	return insert_pages(vma, addr, pages, num, vma->vm_page_prot);
- }
--EXPORT_SYMBOL(vm_insert_pages);
- 
- static void __map_kernel_pages_prepare(struct vm_area_desc *desc)
+diff --git a/mm/shmem.c b/mm/shmem.c
+index 7eca9d89e8c3f..2248485515fd6 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -286,7 +286,6 @@ bool shmem_mapping(const struct address_space *mapping)
  {
-diff --git a/mm/nommu.c b/mm/nommu.c
-index a971c12f27321..0b4de2c93a529 100644
---- a/mm/nommu.c
-+++ b/mm/nommu.c
-@@ -353,7 +353,6 @@ int vm_insert_pages(struct vm_area_struct *vma, unsigned long addr,
- {
- 	return -EINVAL;
+ 	return mapping->a_ops == &shmem_aops;
  }
--EXPORT_SYMBOL(vm_insert_pages);
+-EXPORT_SYMBOL_GPL(shmem_mapping);
  
- int vm_map_pages(struct vm_area_struct *vma, struct page **pages,
- 			unsigned long num)
+ bool vma_is_anon_shmem(const struct vm_area_struct *vma)
+ {
 
 -- 
 2.53.0
