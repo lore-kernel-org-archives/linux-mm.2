@@ -1,128 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2B4EC606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 08:56:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3F68A606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 09:05:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DNj2JkEE
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nJdKdr1f
 Received: by kanga.kvack.org (Postfix)
-	id ECE866B05B1; Wed, 30 Dec 2026 03:56:46 -0500 (EST)
+	id 399206B05B1; Wed, 30 Dec 2026 04:05:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E7F526B05B8; Wed, 30 Dec 2026 03:56:46 -0500 (EST)
+	id 3704D6B05B2; Wed, 30 Dec 2026 04:05:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D6E2D6B05B9; Wed, 30 Dec 2026 03:56:46 -0500 (EST)
+	id 25FA26B05B3; Wed, 30 Dec 2026 04:05:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B1A8D6B05B1
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 03:56:46 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 33A171409EE
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 08:56:46 +0000 (UTC)
-X-FDA: 85600044012.04.B1C0F49
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 00080C0004
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 08:56:43 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=DNj2JkEE;
-	spf=pass (imf28.hostedemail.com: domain of mhocko@suse.com designates 209.85.221.42 as permitted sender) smtp.mailfrom=mhocko@suse.com;
-	dmarc=pass (policy=quarantine) header.from=suse.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 012246B05B1
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 04:05:45 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id D7B421A0AFE
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 09:05:43 +0000 (UTC)
+X-FDA: 85600066566.27.EDDBE31
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 81BB940002
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 09:05:38 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=nJdKdr1f;
+	spf=pass (imf17.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798621004;
-	b=dGJ2zIqJNyE9mrVkaNRgeGDOOnTs2/qbfR+xdvEeAO0dTODKn2TOaHhq4aDF21xZG1dwyM
-	RM9Ih7/Y5TabALpt5LocR36iSjHDt1BjXyUfP/UveHLHIsOZnUcFBfGjgN+ylnWhv/zcPn
-	7+mor5avrR4z3PbX8DVXMDftKmntQ2Q=
+	t=1798621542;
+	b=fEQvgqHMo15boz/6A0mNnZvydTCnnnPMhBxyrAsz/skR+B8p+L8y8EwFMtLS5IQHyTWkKD
+	H0p+kUaBYcnfDZQwCp8D86hxZMr0xMsPLLVz0xGkTmmbXAqVTz3ETixraJndM25ym/NcQ5
+	+k+6q1Wc9Wie6OjlwbWkiubtQ+b642M=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798621004;
+	s=arc-20220608; t=1798621542;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=AJAgQwZFQqD5g6xuBIjwVttKiGRoE1/5Lk0HFev8FxQ=;
-	b=Bh2A41B12mL6oEa4i8VdPYdiGN6ujm1vmZsVmP3FzKuusAuMV8aGZHmGnP5Npj7ciq5Jx3
-	nPRpZUtBt7PzsEG4lugrzUW2s6NzcQ9byHxbZDI59wEwhx6Gy3ie5vsII/+ORwdBH588KM
-	emkV8NoP+o5uYlwpxXzneqQenOSJmHY=
+	bh=CvVdIKuy5QsAJWnDmg+cktU//69XPk/oxOnShnZUfVM=;
+	b=V2EVe6UOlWCu1y5jQ85np78eyWdwtkCRlWnj+4vBOxycWtippD88/VHTgQBUWZR0u+jQN4
+	gv7xo9+mgP5XLr4umWB41a37Pu9KNkzPA1WC1ROWgKxPKX5jz4Fdeg68QHMbP7Sxc/LeH9
+	4cRyeH6nysm7RxSPUeKhGk0zBm2W5HU=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=DNj2JkEE;
-	spf=pass (imf28.hostedemail.com: domain of mhocko@suse.com designates 209.85.221.42 as permitted sender) smtp.mailfrom=mhocko@suse.com;
-	dmarc=pass (policy=quarantine) header.from=suse.com
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4f156d4b91cso2608552f8f.3
-        for <linux-mm@kvack.org>; Wed, 30 Dec 2026 00:56:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798621002; x=1799225802; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AJAgQwZFQqD5g6xuBIjwVttKiGRoE1/5Lk0HFev8FxQ=;
-        b=DNj2JkEELuYpL4GpH3PMEqhdYSdPtO7BkHD9JwOaqZSCJ4yDHnnjruA7i6PVnNwRC4
-         J8b2iH9Lf2DiN5nKHvn/zk4H5jzR51igrCqj2wljJzuI3wDazgWbR5d9wBGmltCDEOW8
-         pOmOVSe/gKz8RaCaK0mpm+vFSHUnCVvvVSk1WKCc0z46o2XsXfT6Q8pPV5F1WXhH3bB8
-         o5xFEjW2m6txv6pOU9MKvktezGykCS7Mb4Ph2j4tnQmiTpOVwfy0kChJFvrf2RMCz67s
-         6nEYyE97LffTlQh/298A8LRFwCUEc7HoP3S2ZTgOIYXD3TuTRJVHCjdi4fZjX4CucHcN
-         vesg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798621002; x=1799225802;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AJAgQwZFQqD5g6xuBIjwVttKiGRoE1/5Lk0HFev8FxQ=;
-        b=APna2SK49oSHNarWAVHiIScTdxM4RAHRpjVXIZg1G1fEJN4mujbsPE7RHSeuOxv+V2
-         ycGREbz0pH0sBSUrolHqXvIYHOz78C2RxFQM2UdSTwLX/gtHpei1DpIVhNp01lPXSQfm
-         OZjnN4CnAmLPOOnLi8hIRqInBNsJQdrXbmXwhrh8ELRQepirg3D9prfnXfyJOTacvPsH
-         HyXHz9w1svjPMSuv00gRYNvlTIIpk530D10TgELxWEvHNkPw416LEF+9z6Lj1uWdGa/3
-         KEanXvvi27k9Qcv29zh/wn4XPPbzyWf4ZfGte9iK84GcDEzIsLvfr928Yn9O0ze2aidD
-         WBKw==
-X-Forwarded-Encrypted: i=1; AL+hErHPzECenbOti43XgJuS67oDHbT2poo/gcZNl8inQS0K29GU2EiVrAh5kTiZuv8Tl4fdaej6gnVDkQ==@kvack.org
-X-Gm-Message-State: AB4q+uHpBsy44gBshxWbe4B4YUKPZXMYRTFagm0FoW+jVq9PM//8nHXa
-	j/7b2ETg5Ec6y5BeejtwSB8t0+eNjo3VbMACyG1TL6WxnUMpLGRT2DrTLvkQRWRyRT4=
-X-Gm-Gg: AZFdTZcGuSPziGNIYmJGW5lFWK1JgG0mk3OP9frPP4HkJnEFmQEAPrcUTeWf8DSV8nx
-	ZWRZEHbr5WAaThiBlXdeJineCvnKk5HlcbE+3etUcvWacyWh4qBB0hgaEhgzXbgsHaUSQdbbjf/
-	JaXIKA0iU28rhQxBa9PdZQ1W0xP+mpFj5sp2PK5yPI0wZ2mHwV0eKiQaySo5Zm2ZE7qmVdFlai7
-	fu8GLnjBReGsY783tdCFfgImyBtY99JKo9EWR0zfeU79zskS7ECxH+ovMe1Jglk8Ld5/GgVxRAM
-	W4/qE9EVr4BxT0+adjga1g0DPd21+h4gmWk4lpPhnb5JS3rhI4a3zU0HzoV6Mw9Qx6PhnuVm7eI
-	KeA1EJ544sxg/cl3ChrOMks+x+66fN/t0LWXAnmdLTGi5SofPKbs/D+yK3lbfY+E+74xjng61w6
-	m1VCZXP5vbtqus3c4i0fYWZR9sjjORoWKL2UHMO6aIHdgWII178+N2phoKEYpcgcUAzj+2ak/M7
-	oRzSWwXs6uohQWzO827NaCdQc6A7ZvGhch1OzyiWuVp40ZDK9tC/hgTU8hcPXgDT8fB7YXeUSnY
-	aN+l2OSTKE6xXbXW+M5tpj9i3gJGbmKxp9z8p60J9mBJYVUnFFGXgwfFK4Lghg==
-X-Received: by 2002:a05:6000:41d1:b0:492:9630:6a7f with SMTP id ffacd0b85a97d-4f00e1d850fmr38974371f8f.55.1798621002542;
-        Wed, 30 Dec 2026 00:56:42 -0800 (PST)
-Received: from localhost (109-81-35-19.rct.o2.cz. [109.81.35.19])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f17bf8cbf0sm3625816f8f.57.2026.12.30.00.56.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 00:56:42 -0800 (PST)
-Date: Wed, 30 Dec 2026 09:56:41 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: Roman Gushchin <roman@kernel.org>
-Cc: Robert Kolchmeyer <rkolchmeyer@google.com>, linux-mm@kvack.org,
-	cgroups@vger.kernel.org, Shakeel Butt <shakeel.butt@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>, regressions@lists.linux.dev
-Subject: Re: [REGRESSION] memcg: inflated memory.current and OOM kills on 64K
- kernels after f735eebe55f8
-Message-ID: <azTHSZzrhf1JJouI@tiehlicka>
-References: <20261228175443.1531068-1-rkolchmeyer@google.com>
- <azOARAprF9M7BUnp@tiehlicka>
- <CAJc0_fxvOBRFtiLqKoe-+6-OVnE9_Fd6TuTaDSAfCFHjoF2pWQ@mail.gmail.com>
- <7ia4qzezreo0.fsf@castle.c.googlers.com>
+	imf17.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=nJdKdr1f;
+	spf=pass (imf17.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AEFA1143D;
+	Wed, 30 Dec 2026 01:05:34 -0800 (PST)
+Received: from [10.164.19.63] (unknown [10.164.19.63])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id AB0B13F673;
+	Wed, 30 Dec 2026 01:05:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798621537; bh=rIdetX+RO1BreyoNqDVl6yyoSepp5sYNmKuCo2e21Ok=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=nJdKdr1ffQ4tLMTC0TVdYAglYwjhs/gcJcELIpraAS9Iu9ddGlyDYi8cNYAqTp6Wb
+	 9IgYcRhpD2aHkxH10l3vLll0+GrpQC6HiewQfjzTxVhc3brkIejxksc9URW/9JErRX
+	 4i0hNQR89YxHBLuCSbbdvJ3DUdgQKX6S7PqLrdzE=
+Message-ID: <d4bded4e-75ee-4a15-8714-9e6f382ad3c6@arm.com>
+Date: Wed, 30 Dec 2026 14:35:30 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <7ia4qzezreo0.fsf@castle.c.googlers.com>
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 00080C0004
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] mm/page_alloc: rename cond_accept_memory() to
+ accept_memory_to_wmark()
+To: Pankaj Gupta <pankaj.gupta@amd.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>
+Cc: Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Tom Lendacky <thomas.lendacky@amd.com>,
+ Farrah Chen <farrah.chen@intel.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, pankaj.gupta.linux@gmail.com
+References: <20261211131648.280549-1-pankaj.gupta@amd.com>
+ <20261211131648.280549-2-pankaj.gupta@amd.com>
+Content-Language: en-US
+From: Dev Jain <dev.jain@arm.com>
+In-Reply-To: <20261211131648.280549-2-pankaj.gupta@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 81BB940002
 X-Rspam-User:
-X-Stat-Signature: arqz3ujgw3m5gfsxg8fgb83mcwsa9er7
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Stat-Signature: kk47mun41oby1hs4wnd1pirqebream5p
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798621003-583054
-X-HE-Meta: U2FsdGVkX18ObCDR6SEq6LKtQ3KqxNJbc/EL7qQaITspIvBbKi9d+xPJMeXqlXyJrVew/8JZv5x5vxCi6Dgm47mGLA+FfxiXmbLtDHlX9m55Tu66FZ92MuO3QgqhO00o99uzuOpPophwndbpjTvztNSwcO7Ejr/tSYKUv7TeJBoq7ZGp9tDnr70Iz5y9PUuhQzleq8Ps12xIfmenyTUUIYxDt1ncDjGLCNi8hkjyO6JHtbonGvYrOBNTIeFeSWQzUvpXqV7WaJEYhE2ZMnJy+//+IXvV0cQILgQvtIadpg7IIdF+ft/ZLGlc6nh2ci6NBUbN5WtABNMIFn0EVLwAMWGYCiwD8oiwB9m461G8chRt1YgXrdj7Xn0McPkHk9gNoR6ie0UUl1u0ht8JS09MqPstcua4fX+XvwxcWi05YXUJT1bHtEY1M4inPuH7ZEJYPRXTrygTYGPyeewO58d00409rDcnFHBqXUAOIn/AJpLiHT9/dpf7fzLDOJIGbOvqq/jDKLgk67v+nXvyXPd9+g85Oe0k03qu9EdtXHLWAp+AbyWn6+RCTIFZXgOQ7MmOUPTFfsXrXimmXorzLOFo7+V9hgfdgO+NBQrp1dtQRBsN9YWkZin/CdKuBxTEpWX5CEjZjZPAhJ3O7NGnbaKe5/lZ8ArjggfatxIj7uhh08eBtCavJJMuWLjbGxoqJm9wMDGkSRJxlJsJDN0bkcu7GTeLWSxwFKu3l3f7KcPVnHuE45yi/NMavUaS8yHZGBDvF3phU+oYJE7v8YIt2S355uOQrE5V22q2v/iaisRsctpDgUZKo8vdd724Uiy3sBDXIyrjfJHsBlsg3jDEYNqzU8ABmbyLsimHvjq2H11b/WljqesGLnd2mrfsLsGrXtsjXsZurClsPGwgG7W9329YI2rp2N5kzDzQzvDAOwjZeIrj0nwS/91XWwTlfKwT49SbbRyq36unMs0LhlxfRNq
- q53By1gb
- xE8e0BzSahVfuIkID1o+e2NnjoroIpJRKdc23MjPA/ZCKwcFvdOMWstib2hU5VASrRcL0WG3vXMmloKX7MyJgMzw8g3d9wD8NWz46kr24qAuo7uoX3si7NP8BdgSAh5ycrp0g6QcUvHNgMciqyQ58Vr4/sxKskpIw69dOX5V3QkFzhZj/dse7sGE4nqz121+t/FpHcZW6oWYeU2Hu8/809a+6k0WDXPhQ/7Bq8dK1uscKuOd9Ic5nJQ1bQ+CwlaXtIou8N5fkyoGgJ0JPirHsM/igBrEwIxyiutD/x7kE/ydn7lUhLjRmQokvTIZOLcAusybQKPanqEu/8I0cxe+Q+Es2neN+ZMwaPuCDgo0BNcR84Vmpq9enDIJ65e8pKgVZWCRC3TkX5CWu8ZFwagJtsMmaFXYU7XKCfAX+KWxeGhQmnr1NaJwmbQhZcL1AyM8v+HyOtakGsAbgkcwUNgeVMr2YczojiEK9bsV1T0H0tHmJqK9aX9bE7YNPlf26QmlSuZuzL4S8MPgM3ZwYMH+wA/5L51G0mm4tiXBE5gBbSYEMCewHtPIZbhAd+VO4VtsL9VYx6kOuzvT5SEo=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1798621538-532217
+X-HE-Meta: U2FsdGVkX1/cMAWkvzg/ylb9SRDpM2nDGEqhye+3mJ49GKnOnbuog45icweUepW1qPoz2ccO1lTPSvtKs+eDig4TQZfjNUbMRDIv0+P9G+fdXbSMFGdJxYh7VstxoFhgoduS2RX+DBXvUANSOmEkCoLXVbYHbwVTWcWiktNvLIJ4FLnXjaWIi+zG1N2PoI+jfN9Ar8hcRvUc6sTlKGJs22zoT5Us7RR2QUGT1RF/HAlqyI//8bmdZmdLF7rtb+BN9H2mrSEXKH0CnS2Td+Qme9E9PciL3U7Is+sX+DO3lw3tgjFW8ONqFKIhg6VQUwTjs+yeWsOWOgqUDm/opwB3vLaKifGhthIvKNk+MZEPt7JmcWE0Chy8GAVYefs5S+iO/I0pTOG3yF1Wlt3QNfvTJXQqJiHUUrYEevP2hMlMzebv6RQS7kHcdfSkrm4w20sSp83T6V6cpbnywx9cJi17NQ25m1vGIcX2G7zCIM+/iVbw+tw0f5ZUSAVOlR8I42Z3Pf/IQxrivt/vDllIbAfIa/KReevTBBUpJU/vswsgfbRcheu2yPi6Q8VkHOcmAvq9PPAhOJt63N+XHWkoewDXIg6j4YVOSrgJwnchC1dLASIY0KBrwmnz2odEd2EwWCIy9IureBIISo+MyUl4r87sJlmZirRJmMum5KSbx60N/d7Z6yCwRb5Wp7rEtqoKyQwOQXahF5G7bI7otmFektgzN+FLmu0li+tsTSFEyz+RUjBRCGNvkIIgKXbxr4rAF5dd0Kz56GtQRQ1AWiBWOSujjtZm9M2xpfSrIPpq4ebjIpC8tlclNlE33LRBSyid+dNDZf3nq1BdQrHF1vbr8APMsuSg+wJPwxpha9PK3ye5oyF4+Q9xPzGGSYDOCNwEHkyRiQg3pXN6QMW1rewsUujeaoagAblSoXWnjpY7n4w9FPiKZVdMWd78sldQNlPzW+ozH8nk710cW1zn8WsRzbq
+ PgRVK+4F
+ piTEq7pilY9by0lFgKOdfMQqmLKhfr/4mNh3nhowy70dSqL5y7Xv+143QpiySnP9754wNG95TJSCI1VNhBCdnye07vXbj3v32uJiQpdTYru0pdmGw4vn/82AU6dtY11ptt/Oz7LAQFELJndHVoNYWvnnJ89dwySRC2fHAwZAkI9IjVkMx5uY38b8rf73/cy0no353ofWyUX7npTAGvG6gc3PjknTm3x7Pl+N46ilYMrG85IG3unwedSGSKyx37tJmzziX5+Ie+3+NC+LD2qDYPIm3RN7VBsJyvcRo45XsWGol+fyAVAYy73XRUyZnKh/qQ71ADUkU5BWI5NB4hDgo9jl4dzhjf2FZPSy5frS7ag50v8XxTx0YBVJJhnv4DIl5HygRx9N5hHYav7Z4iplPNw6cFOdLxYvXEFrmo6zMN5hBUXiCCmZMKn1hBJMiiuiBsyFG8qeB9n9+L4jAWrvhRqZ9sQfVsM91mL6klFvw7Rpc/YpJY+w1Lw1aYPbQ/bVejEJcxuYKBmMm4z3yW3+WXB4aaw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -131,16 +101,106 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue 29-12-26 20:54:23, Roman Gushchin wrote:
-[...]
-> Michal, wdyt about redefining MEMCG_CHARGE_BATCH in bytes rather than
-> pages?
 
-most of our charges are in page units AFAIK. Slab charges shouldn't be a
-majority of userspace consumption in most cases. So I am not sure this
-is going to help all that much. Or do we have any evidence that internal
-charge "fragmentation" is a real thing?
--- 
-Michal Hocko
-SUSE Labs
+
+On 11/12/26 6:46 pm, Pankaj Gupta wrote:
+> cond_accept_memory() accepts memory until the zone is back at its promo
+> watermark. Rename it to accept_memory_to_wmark() to say what it does.
+> 
+
+You could rename this to accept_memory_to_promo_wmark() to say
+*exactly* what it does :)
+
+
+
+> No functional change.
+> 
+> Signed-off-by: Pankaj Gupta <pankaj.gupta@amd.com>
+> ---
+>  mm/page_alloc.c | 22 +++++++++++-----------
+>  1 file changed, 11 insertions(+), 11 deletions(-)
+> 
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index 2fef4092c913..adba323ba894 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+> @@ -299,8 +299,8 @@ EXPORT_SYMBOL(nr_online_nodes);
+>  static unsigned long alloc_stall_warn_jiffies = INITIAL_JIFFIES;
+>  
+>  static bool page_contains_unaccepted(struct page *page, unsigned int order);
+> -static bool cond_accept_memory(struct zone *zone, unsigned int order,
+> -			       int alloc_flags);
+> +static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
+> +				   int alloc_flags);
+>  static bool __free_unaccepted(struct page *page);
+>  
+>  int page_group_by_mobility_disabled __read_mostly;
+> @@ -3902,7 +3902,7 @@ retry:
+>  			continue;
+>  		}
+>  
+> -		cond_accept_memory(zone, order, alloc_flags);
+> +		accept_memory_to_wmark(zone, order, alloc_flags);
+>  
+>  		/*
+>  		 * Detect whether the number of free pages is below high
+> @@ -3927,7 +3927,7 @@ check_alloc_wmark:
+>  		if (!zone_watermark_fast(zone, order, mark,
+>  				       ac->highest_zoneidx, alloc_flags,
+>  				       gfp_mask)) {
+> -			if (cond_accept_memory(zone, order, alloc_flags))
+> +			if (accept_memory_to_wmark(zone, order, alloc_flags))
+>  				goto try_this_zone;
+>  
+>  			/*
+> @@ -3964,7 +3964,7 @@ try_this_zone:
+>  
+>  			return page;
+>  		} else {
+> -			if (cond_accept_memory(zone, order, alloc_flags))
+> +			if (accept_memory_to_wmark(zone, order, alloc_flags))
+>  				goto try_this_zone;
+>  
+>  			/* Try again if zone has deferred pages */
+> @@ -5286,7 +5286,7 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
+>  			goto failed;
+>  		}
+>  
+> -		cond_accept_memory(zone, 0, alloc_flags);
+> +		accept_memory_to_wmark(zone, 0, alloc_flags);
+>  retry_this_zone:
+>  		mark = wmark_pages(zone, alloc_flags & ALLOC_WMARK_MASK) + nr_pages - nr_populated;
+>  		if (zone_watermark_fast(zone, 0,  mark,
+> @@ -5295,7 +5295,7 @@ retry_this_zone:
+>  			break;
+>  		}
+>  
+> -		if (cond_accept_memory(zone, 0, alloc_flags))
+> +		if (accept_memory_to_wmark(zone, 0, alloc_flags))
+>  			goto retry_this_zone;
+>  
+>  		/* Try again if zone has deferred pages */
+> @@ -8037,8 +8037,8 @@ static bool try_to_accept_memory_one(struct zone *zone)
+>  	return true;
+>  }
+>  
+> -static bool cond_accept_memory(struct zone *zone, unsigned int order,
+> -			       int alloc_flags)
+> +static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
+> +				   int alloc_flags)
+>  {
+>  	long to_accept, wmark;
+>  	bool ret = false;
+> @@ -8101,8 +8101,8 @@ static bool page_contains_unaccepted(struct page *page, unsigned int order)
+>  	return false;
+>  }
+>  
+> -static bool cond_accept_memory(struct zone *zone, unsigned int order,
+> -			       int alloc_flags)
+> +static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
+> +				   int alloc_flags)
+>  {
+>  	return false;
+>  }
+
 
