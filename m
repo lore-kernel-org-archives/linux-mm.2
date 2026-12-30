@@ -1,99 +1,151 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 48330606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 01:19:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B6F7606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 02:20:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ti/HOC5U
+	dkim=pass (2048-bit key, unprotected) header.d=astolfo.dev header.i=@astolfo.dev header.a=rsa-sha256 header.s=fm1 header.b=Lrs4BVFy;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YoNjW2+A
 Received: by kanga.kvack.org (Postfix)
-	id 98A6D6B05B0; Tue, 29 Dec 2026 20:19:23 -0500 (EST)
+	id 5F4A66B05B0; Tue, 29 Dec 2026 21:20:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 93B906B05B1; Tue, 29 Dec 2026 20:19:23 -0500 (EST)
+	id 5A5EF6B05B1; Tue, 29 Dec 2026 21:20:03 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 852166B05B2; Tue, 29 Dec 2026 20:19:23 -0500 (EST)
+	id 494126B05B2; Tue, 29 Dec 2026 21:20:03 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 20AD36B05B0
-	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 20:19:23 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 7306F120AF1
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 01:19:20 +0000 (UTC)
-X-FDA: 85598891280.30.A0A3445
-Received: from out-63.mta1.migadu.com (out-63.mta1.migadu.com [95.215.58.63])
-	by imf24.hostedemail.com (Postfix) with ESMTP id CB1AC180006
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 01:19:16 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="Ti/HOC5U";
-	spf=pass (imf24.hostedemail.com: domain of qiliang.yuan@linux.dev designates 95.215.58.63 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 1EBAF6B05B0
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 21:20:03 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 7B87B1A0A94
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 02:20:02 +0000 (UTC)
+X-FDA: 85599044244.20.77BE555
+Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 0747F20005
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 02:19:59 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=astolfo.dev header.s=fm1 header.b=Lrs4BVFy;
+	dkim=pass header.d=messagingengine.com header.s=fm1 header.b="Y oNjW2+";
+	spf=pass (imf03.hostedemail.com: domain of git@astolfo.dev designates 202.12.124.156 as permitted sender) smtp.mailfrom=git@astolfo.dev;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798593558;
-	b=t/+8rpVSkqE9X3RnZkPrgf9Mg9CfuK8ZVWqN+4tTmM9kH0Apl8Qk0bFhO6PyJDl9LHGt1n
-	8nBlF+HIHxh3gCG+vytYKWRngdQJREFUh5q8oWkd0YFasOWYs+mAG++r7++VOMM+u8jcJo
-	ZDd910KkkTg+I113sKf2eCCefoje+zU=
+	t=1798597200;
+	b=UDCtjDYPRpZw2ojEQjtg07pzJnFcD9bUU1qpVE5f0znIQ8ENOL8EAKRUeZ4W+mZTVMiU2n
+	8WgZmRMZ9Pur9JL9S2SgDf3OsI/KbhXw1vI218slygO0urrJhSFIdpEf6WnkMn7A7/i0uE
+	h7RlpRov/TvA02jCueYHYBFul+vDxtY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798593558;
+	s=arc-20220608; t=1798597200;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=smm1UqxCTUgzYGVXTh8giHIrA5NqyxY+WsTXPUZhgi0=;
-	b=NtYznC15CG9VgI5B/25JbC0hoxlSj8PVDIqWF01aTJUTwqlNZ7yH7uvhJviKDn8sKMiuzD
-	elS4Vv3tt+l63RcqFShP1mkXmPJK9wpEHrAs7Jc5T2ovg5w/Qshb+4AbquHFm7SPlU0UUG
-	Q2zGt/MxXGOso8Rum2MbcikW7n0n6Mk=
+	bh=zYk5+gI/CH3n7GUNbvYwU0nLV7UbgISJzMd7ENffZ9Y=;
+	b=b6dWwncOkhUk9ByLHccvVRajyfWUvuJ8AuEHZD8hZohGznoBMJzB+byyd4xet4v/Edgn4v
+	rm3aCvJkywMXx7rW8oJGbhYPXFWYc8rltEjOLOM4tGwKPNuMT5Pp+sx6AjYTO1dm1/HEF2
+	FHx43FgIviTs1S/llKmABJVzk62Fwfg=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="Ti/HOC5U";
-	spf=pass (imf24.hostedemail.com: domain of qiliang.yuan@linux.dev designates 95.215.58.63 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=VT6dgop8dG/xm/QEw9RJz9be+IYmvGoMqU/0+hdrfj0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798593554; v=1; x=1799198354;
- b=Ti/HOC5USUHpg+KD6XQohEp6QR0KlibSzBxQIbz2trksG8lEsXhFMS76DDX/TExB6IPsyVek
- kOGmtIxyUdBlR5T5HVW3GDWcNAYmKQh9OeXoJkRsd5XijHaubPk7CPUw6fAZNWIzrHZrxjXzbAm
- GGLXoGho6LJZiIeD3sorIvSM=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 57a05989dae9b3e6;
-	Wed, 30 Dec 2026 01:19:10 +0000
-X-Mizu-Trace-ID: 57a05989dae9b3e6
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Qiliang Yuan <qiliang.yuan@linux.dev>,
-	Matthew Wilcox <willy@infradead.org>,
-	Jan Kara <jack@suse.cz>,
-	Vishal Moola <vishal.moola@gmail.com>,
-	fujunjie <fujunjie1@qq.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] mm/filemap: read ahead for mmap readers that move backwards
-Date: Wed, 30 Dec 2026 09:19:01 +0800
-Message-Id: <20261230011901.1318728-1-qiliang.yuan@linux.dev>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261229153410.abb34894482769f02d9bcef5@linux-foundation.org>
-References: <20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev> <20261227224653.0c5013ef4c3e02f3748ab255@linux-foundation.org> <20261229153410.abb34894482769f02d9bcef5@linux-foundation.org>
+	imf03.hostedemail.com;
+	dkim=pass header.d=astolfo.dev header.s=fm1 header.b=Lrs4BVFy;
+	dkim=pass header.d=messagingengine.com header.s=fm1 header.b="Y oNjW2+";
+	spf=pass (imf03.hostedemail.com: domain of git@astolfo.dev designates 202.12.124.156 as permitted sender) smtp.mailfrom=git@astolfo.dev;
+	dmarc=none
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 737977A0157
+	for <linux-mm@kvack.org>; Tue, 29 Dec 2026 21:19:58 -0500 (EST)
+Received: from phl-imap-17 ([10.202.2.105])
+  by phl-compute-04.internal (MEProxy); Tue, 29 Dec 2026 21:19:58 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=astolfo.dev; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1798597197;
+	 x=1798683597; bh=zYk5+gI/CH3n7GUNbvYwU0nLV7UbgISJzMd7ENffZ9Y=; b=
+	Lrs4BVFywXFWNIMqXtzU35cfhxPCc+WtZdrEf1dB25sAsBERefVXuofRqgElNPNM
+	eDrcCpRC9BddzhI1iT/v/5mPKL1ePaukHnn//EVZKKusW0jzMqO/UrAeiVhyBOdc
+	evwMYkXmd4wl6VoilMrs7oa3i3a6ZGEn1W+SW80Qf5RAj4AePBZPCi5U/bIZEo35
+	Lvpz/CkRXdMLW9dXANO2+XV+HeHEHG+xsKqoC2Q03ZKC9aZHuqADlSBOxbcMUOO8
+	KJNcRvzFIgpMoubneyaXS445dbvCliHFhyWuv9nct1XDKFtN8cg2a07Lw6XiF7FX
+	wruthBV1F+M7sYImkaoiMQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798597197; x=
+	1798683597; bh=zYk5+gI/CH3n7GUNbvYwU0nLV7UbgISJzMd7ENffZ9Y=; b=Y
+	oNjW2+AYRyYf31w5vyH9mNKvQOABQLbip7prSkghQ8Do25KHlrY78McIscCAmexT
+	WsJ9tc+c9vfRhNC5u2bftPPDXp9ewvoobEH85F6Avy6D7kyHqCNgOmCkpra+JL6D
+	2TCE7irV+BOlddyxTMDKfyJys7Bm8YgWI5wgIMpFUcGC7yMzXBrVRv1PB7yNLLIZ
+	gaeh3Z8v7lgYLsoKxbjgRNMFgu+xPzUqI4LCcyzg15NVstiioWolkgrBtQt+Smrt
+	yAW3gaBUY/Im+s0QUJXMVfEVTDkkd9c/afdCn0Vg8ubGwRiL+EVpzBEr4tdcAb/5
+	qvMDnGs+N2b4JQTT0ac3g==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=astolfo.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798597197; d=astolfo.dev;
+	mf=PGdpdEBhc3RvbGZvLmRldj4=; rt=PGxpbnV4LW1tQGt2YWNrLm9yZz4=;
+	s=fm1:rsa-sha256:BPyR3KsfLVpXIkG5VRB88DCXWusBHOJatJOzZ5Lw4b/WQPG
+	3OV2ePBjTNX1MMEImInaX41p6J8B1N0gVF3hw6WmbFgan+KNLwCrAqkIrB0wZANL
+	fY9bkHz7lx9csutv0XH8eh2pJA46eIyiQYUFpTAS+ld2N+pz1iIcbsRvYZKfdz48
+	8mVU+PTxEH4sWdzbRCFXkbRNr/Kt1ghvo2ckYNDEbmT2Y6JI6qd9MwBK6T56CX7o
+	PHg6AYBwEFwhpTmkQ8S99MyZWDGt/nygUksxyR28T00cISt8hoUfbheirHq5jmfC
+	ZSkcJP3Jisjd3vmcdZJ/Yew4diRW38FmIlrXIUA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:SWEvHsF9uUV5MVVI471vnyj8ykzm//WO96PHD9+YGKs=:zYk5+gI/CH3n7GUNbvYwU0nLV7UbgISJzMd7ENffZ9Y=;
+X-ME-Sender: <xms:TGo0a92J0O7kYUO6aAMaQIpoRbavJDuy8Qk7qhDlFNs9lAJLZYfz9w>
+    <xme:TGo0a-4U8qMm3pAivlCdNXMqhr-Eb5ENHIjdHIj4E60KTBUxpES9SNNdJLP609sBT
+    yc9mvOZCk5474twzcoESZR7lWDozD6xVdXb0RV_rV2Os8LQg7fJ5xnO>
+X-ME-Proxy-Cause: dmFkZTFS5CWRz2Y0ZROTSOjaaInQ1hyVnGYo8QFUmM3yUX5KsC8bmL/iGh4hk5CLkgZ2Qk
+    DlvKJ1XEmJX8NiJwPHv6dbOKNeX4MUPjw9AW7FrxfyO2DU1L3yyZoQQ8/5jwOOrsoUiJLD
+    a2GNPI9RXbM7mqrj5SZ+ybwSte/qFWjUBLHD/aFtBLL5vYu3jUw0faEB2sbdWJ1y2xXVt3
+    QkHofyEW/V/S5JiV1kG62x/OZthXzOiUNHYodtA3l2UY7R2f8/Lg1cq4StnN3aY3/lLe4y
+    lAZBovXS0u9fd8KngmIsGXkBJZVmkZOQi0H3+ciKwpEOU+qcP8FXLT9APwSCC6Sm4y2+df
+    tN0xB1M++I17RJyLUNs9z2hb3PSLVrMfB0WhnBY5zhohkTx4czR+ogFilKObVoOUcQrAWb
+    JbyYxL9lUJf2HXxVbc6b5ICZFSbiRwdYgzw77h+34eVoAngNt5KXQCGRwVqkEqvbw9RStv
+    THgQ+vtyIBNlN8vYXMSGIc8hvmu6Utz15MJk9UdXZ8eTxUIImyteBwYvIkum6QCPTpfgd9
+    bpjgmf5t3FJ4q1UZOXiXl4GBMtZIr2s9dP5ovmYEBi2a3HFS2zfLwjgQ8Ww3GtYcTtZ12j
+    YQGqdz9IMNTYrmU4O8UR8pwKxVuTLCO+ZnCgl9WkYuJ+INwr1KHm2IBL3VeQ
+X-ME-Proxy: <xmx:TGo0a08kAYWLeCHEEJIN9dTw5yzg6Q1MmEcpRPjkog5PlWVyQdHraw>
+    <xmx:TGo0a4jaIGAzWMEwOX2hlb2FjNpkHxK_wTra-08rBPBbxYOE05YA1A>
+    <xmx:TGo0a1Z1BKAh02A-8xU-4GawBaYAoI9-UX1KD8ve3WcY3Y_I5AwV3A>
+    <xmx:TGo0a992RxVROOzNw-WhGn5zEdS5XfdNL-M2poGZ32LGM6QInt6d_g>
+    <xmx:TWo0a5hDkwIA7kvX3qxDBScICs-5uzN38baqEZsXOELHbx7gy-h9rDuh>
+Feedback-ID: i353e4863:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id B4454C40071; Tue, 29 Dec 2026 21:19:56 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Tue, 29 Dec 2026 21:19:36 -0500
+From: Astolfo <git@astolfo.dev>
+To: "Harry Yoo" <harry@kernel.org>
+Cc: linux-mm@kvack.org, "Andrew Morton" <akpm@linux-foundation.org>,
+ vbabka@kernel.org, hannes@cmpxchg.org, nat@pixelcluster.dev,
+ arunpravin.paneerselvam@amd.com, corbet@lwn.net,
+ dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org
+Message-Id: <0417d141-c815-4265-be90-ccb4cc541c9f@app.fastmail.com>
+In-Reply-To: <azOcmZFU3T1QxeIC@kernel.org>
+References: <110961a5-bc9e-4be2-bed2-10c3d8895a23@app.fastmail.com>
+ <azOcmZFU3T1QxeIC@kernel.org>
+Subject: Re: [RFC PATCH] mm: include shrinkable GPU pool pages in MemAvailable
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: cquqrg98gbujghcrobwf9d36ir6xsiwx
 X-Rspam-User:
-X-Rspamd-Queue-Id: CB1AC180006
-X-Rspamd-Server: rspam03
-X-Stat-Signature: wnbj7xwrwcoce6w84ig7h7oaoif9onjb
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Queue-Id: 0747F20005
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798593556-701126
-X-HE-Meta: U2FsdGVkX183nvlTVWb4x8WO3dhoue7qv1G9JXBoghzBvrgxT27HWN7ObQSeyLbLpnFNqeK0WIizq67GNuX49SMWhSg0DNwbnMaYslFgTGfvn9YWBOGERs1S2B5U8ch7mC/z7j6nr/mWTsgj6qE7yCtcsLQq3wbL7vGTUSFnlTHpOSN5EBiEVfNyaZuZSmsHL19/Ns8RTAxIq2oB7ucK5lPylgEtgcidbs8vxdTmexOrrOj8slxGAXdLK3/lvUP38wPzvHOrjz+slYK2See0V8PXOcBzmrE/h84wTqrrIQUaSuxZWuhjRNva+C2KTqUiK3Cb2Ui5QoBrb879MVrFKwn+0aTdwgUxjztNGbyQTyune2YEhKCl5w9K9+VPa8KgUtXLA4QrMYh36X6xRm0TBlbXoPbLMZXLu2UdYRVNcTUk7Yy0s8hguL0EWpt/kyyoLX9P2vlZi/DUfBqoqJgboFm4QhGVXxrVUC+zR2Xla6miCt+VkGSED0NjuQEghlvt6GCNva/RbTbEPhJPR8Ona2jrZxXzQhU1UEPSsPtIpqGlHQm2KJl/Oy9/QWi+HMoejwcezM/vUtFHFXxnBR1t/yN1fotbxo9YxGC2IaQzLL74k3rtR2BtxfIbW1H2fbVDhj4YOsm3wQOTWX5L/P62QGOZ0Av0zu7Jkq1NOXrfEq4asjAz6pwLcRSs1L6t8RnB7Ci9sN0vnUD6c85zSE1ZTW1pr5CjGYQ5bBWCix8nFWmouIgt4eE0j1pnrMmzn9rGsP88c9EKKFNZi/gAClYDuyCy/ghDdxNo7gwufptvz7TZnt5p6EiuqrznQMdfVYeRocDixcAX6P84/CFOvr3AVvIkVgbRmwYgVtY6Gew6BE3mAbbQy+MLg336Z5NAc4l5/qfc6mrT6EC50pYP9FBRJ4DGDtyA/jC7JW4CxmNnZ9c50WkXLi99Vr1rW8vJ5afDdrFnRIN/JhqWgZWUYc/
- Aloojqrk
- WyuA2oyJMuzbweietSSqJhIdMEMKclySLlQPXq7TKARCq9ZyNtGP5n2wFGF++A5Se5J/g4z0iDlL8Ywck8aCWqc3NVyJG2cbugG/KPdHsRFnEus5AjFnZl/FS/Ji1GTeR+ZbNNxm15kP8Ojh1RHvszrVfpiPDQ32U/+gG3Uom4E0ha3+ODahHrMVQDLAdLSacKCLv3qYZXZp+vK3TBPs87+058D+pPA7h8VBifKQK66z4WjFNwEgiQ3POiHj122FFKidOwcf8KtInXn6bA7Z/wjoTNX9g+jan5jcIvUfhtz6xncm4NxvVWmCom3HxRXDxHHn4+CwEa67prZCqaC67Sp7gwTNjtakTwrpRVZo49Qsw8aqyTfYXpEl/KTuEoCLLvKFLNQq6rc07VvxAVfmevp0DG0TF5ZOE1iSISByhbQxVNcLmxJDxD5NgcsmvMkhEDTUYzN0EXtWZmHmAvAbmGA5NH5KMCMGlliKZKOprZk3a77YtBaKjwyctuLMyKSMZMCFOaXlZgvGgbgNjcWhNPb0v7Cio/jmEfJug1XmnrhweZaED2NhFPPPylw==
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798597199-374949
+X-HE-Meta: U2FsdGVkX1+z+aoBhjMQeOq6TJ202D9RoVDzHZGwY6IH9QroRvzfuJFJqoP8GVz5tbLngmXGeikjsmjhnyzKcQMl3LMtjVGu8CD1xLX/udpmaPFFAGv6xX/1336KkazryhZ8gSvyc9aiSJyBFW+BrpFnAkDqidGJKS8x44P95t8JQt+6tiRwiu3nbJs4ThnyZjpIIfbHGqo7YivjsDza1txWkjw1d+Mp3/iYY7BbIZYCm7LadZtwCp+P5ZPBAlivSlWsMwBs2EAQ+CJdMsvkxsCIeiJ3l9TB99MVOAGg+PeLDUeVGlzWxDdSz5xeBK+dMj3Pkx3+0FL0RbtVhxiXKHJ9LvUv3QvSoLAJjN1LW0daZkNz7au0mDx/kW8rj8IhMPFFGQNLdRZNmUXnWe/dRNYHWzOBpVA3eOuddOB39EFf0lX1f4a9hiv3ucDbYtWom0AeVTwR70KYBKw2z3XkKn0n23ddpLbee9y9AVh3TSIcLf5E16egRJ9KGm86kEvimlxK4D4znTs2oRllIAr6CWma1uN+Dz5po8MOS6oXZw7nktl7kcbg8u1le5jLs0Pc6D4Z5B7HkBeiAmE8oLMU7PH6gN8wQYCRI4ocf+zMZx0i7n5DX0goauhwCRpJgnGgJyOWceJ9IEE8EMmQouM+yH9tZffhGlg8HxWDMbTz+1by3s5l3PHMRjZAtZ9voqt2V5akh7X3hfaM8St4hduPbIKYp61MGsLVgEMOmXM+A9qLt1LYZvoCv1ucsEn483hHe8tjHH44nS5Og5+s4Xd7a1aCvFWcooPtT9UkEhUPTMrZOY1lzfrSQoz5xoJ3sGaZen2O1Bycy5OkeEsdosR/fxN7hMJ5G28oQQZV1lt0BQKbZbIhx9q3XkzMF6YuyRRkwElDg/OlO0zH3v8v+oywRUPbBZ3t4+ABxrsv1MIj5V83F8M4CIVxNkv3JI2OCpfVGhKI/NqrofwhJYumyf+
+ jJ3IEUHU
+ 1dVyR0PJr/5s9a100tPOvdGPfvQAaRmJhZXGJVgm861WqrGm1DLU7nzV+P0s1j3Qa4UWEbe66VVGxGRXBHL7fm/b3Nwy2O+wi+BmUsdEVZ7kpuEx4dIAiZXD90x+eDjcVi0H2DrkaCR4zQi9A9GczKlm4Q5uFWY9Ab/iop1aG57kbVgkFuvNx+DQljOzPRi3J3j1IVQ3rGsfJi7uERIk5UGcFIli4e0Q36tOBO14TkvYmn3Jpld5uzy/W+l2CRjTu+ju/Ds5KVokEDg0B34NMu/e+Z11OKrC5e23u9kc9ACocKU2tftW5DVq0RrvHzdhxgr59bUSjPQuSOhCfPZFHWOAz/r1GS3TZkgQ0xk06AISfao+9HmU92FrFqHUkYbicdO6S6lHD1xpp7OLwRqyE7TqPgceQBOIzoKct
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,73 +154,40 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 29 Dec 2026 15:34:10 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
+On Tue, Dec 29, 2026 at 12:15:11PM +0000, Harry Yoo wrote:
+> You cannot contribute to the Linux kernel as an anime character.
+> Please provide your real identity (as mentioned in the process
+> documentation).
 
-> And boy I agree with myself now!  I've done ~7 rounds on this and every
-> damn thing I tried ended up regressing some other case during testing.
+Thank you for your response. I believe you may be referring to an
+earlier version of the submission guidelines.
 
-Thanks for spending that much time on it. I ran into the same thing.
+The explicit requirement to use real names was removed by Linus
+Torvalds in February 2023, in commit d4563201f33a [1].
 
-> Qiliang, am I correct in believing that we've never adequately handled
-> this access pattern?  That there's no known previous kernel which did
-> this well?
+In particular, Linus explains that "we've
+always accepted nicknames".
 
-For MADV_SEQUENTIAL, yes, as far as I have tested: it was already slow
-on 6.17.
+The current documentation only requires "a known identity".
 
-For MADV_HUGEPAGE, no, it worked until 7.2. The 2 GiB walk took 1.42 s
-on a 6.17 distro kernel and 0.53 s on the parent of 0b9c0aeba938, with
-read_ahead_kb 8192. That part is a regression.
+Astolfo is my persistent online identity, which I use for my
+development work. The domain associated with my email address,
+astolfo.dev, has been registered since August 26, 2020, as can
+be verified through WHOIS. You can also find me under this
+identity on GitHub and GitLab.
 
-Without madvise(), current mainline does fine: 0.6 to 0.9 s and 514 major
-faults, because read-around also covers the pages below the fault.
+Accepting contributions under established pseudonyms is an
+existing practice in the Linux kernel community, with examples
+including Asahi Lina [2] and lollipopkit [3].
 
-[...]
+Is there an additional requirement that I have overlooked?
 
-> I'm presently trying to find an adequate solution which avoids adding a
-> field to the vma to track corner-case readahead mmap access patterns
-> and which avoids newly introducing page-table-peeking into readahead.
+Thank you, and happy holidays!
 
-I tried something after your first mail that needs neither. When the 2 MiB
-range above a MADV_HUGEPAGE miss is cached and the one below is not, read
-the faulting folio, then the one below it in a separate call, and set
-PG_readahead on the lower one. The fault that reaches the marker reads the
-next folio down. Misses still count in mmap_miss as they do today, but a
-backward walk hardly has any.
+Best regards,
+Astolfo
 
-The walk then takes 0.38 s with 4 major faults. A mainline run earlier on
-the same day and VM took 16.85 s.
-
-It is not free either. With 8 forked processes reading a cached 2 GiB
-file at random in a smaller memcg, it reads more than mainline (medians
-of 10 runs, 20000 reads per process, measured on an earlier prototype of
-the same idea):
-
-  memcg   mainline (MB)   marker (MB)   change
-  1536M             928           981    +5.7%
-  1792M             729           840   +15.2%
-  1920M             547           622   +13.6%
-
-This comes from random misses that happen to have a cached range above
-and an uncached one below, until mmap_miss stops them. I can send the
-code if it is useful to you.
-
-I have not run your patch yet.
-
-On your first mail: two of the problems on that list are real in v2, so
-please don't take it. In the forked random read case with a cold cache
-and a 1792M memcg, mainline read 1430 MB on average and 1492 MB at most
-over 100 runs, v2 2914 MB and 18604 MB. And with 8 threads walking
-backwards, only 211 to 323 of 400 ranges were mapped with a PMD, against
-361 to 400 on mainline.
-
-I also have to correct my cover letter. I said that loaders copying large
-files out of a mapping hit this. I have since tested memcpy() of a 2 GiB
-file in chunks of 1 to 32 MiB, with 1 and 8 threads: mainline takes 0.3 to
-0.4 s, because the copy only runs backwards within a chunk while the chunks
-themselves move forwards. So far I have seen the slowdown only when a
-whole file is walked backwards.
-
-Thanks,
-Qiliang
+[1] https://github.com/torvalds/linux/commit/d4563201f33a022fc0353033d9dfeb1606a88330
+[2] https://github.com/torvalds/linux/commit/80df573af9ef3aa63e1bacb6e17d57a7cd69afe2
+[3] https://github.com/torvalds/linux/commit/3a3d93070c5ec8b8049d57025987ba313420bda9
 
