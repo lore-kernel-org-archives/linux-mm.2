@@ -1,59 +1,59 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 336B7606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 12:39:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A8D9E606A68E
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 12:39:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=KxrAeN/w
+	dkim=pass (2048-bit key) header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=HpPg0+4O
 Received: by kanga.kvack.org (Postfix)
-	id 48B006B05C0; Wed, 30 Dec 2026 07:39:31 -0500 (EST)
+	id 770F66B05C1; Wed, 30 Dec 2026 07:39:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 414566B05C1; Wed, 30 Dec 2026 07:39:31 -0500 (EST)
+	id 6D4136B05C3; Wed, 30 Dec 2026 07:39:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 303F26B05C2; Wed, 30 Dec 2026 07:39:31 -0500 (EST)
+	id 5EA186B05C4; Wed, 30 Dec 2026 07:39:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 0B69A6B05C0
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 07:39:31 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 85E611C45EF
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 3AFB36B05C1
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 07:39:35 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 18F7D120BC6
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 12:39:33 +0000 (UTC)
+X-FDA: 85600605426.06.AA13587
+Received: from out28-207.mail.aliyun.com (out28-207.mail.aliyun.com [115.124.28.207])
+	by imf03.hostedemail.com (Postfix) with ESMTP id EBB8B20010
 	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 12:39:30 +0000 (UTC)
-X-FDA: 85600605300.20.B0E3ADC
-Received: from out28-226.mail.aliyun.com (out28-226.mail.aliyun.com [115.124.28.226])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 7378914000A
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 12:39:28 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=hitmux.com header.s=default header.b="KxrAeN/w";
-	spf=pass (imf26.hostedemail.com: domain of ck@hitmux.com designates 115.124.28.226 as permitted sender) smtp.mailfrom=ck@hitmux.com;
-	dmarc=none
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=hitmux.com header.s=default header.b=HpPg0+4O;
+	dmarc=none;
+	spf=pass (imf03.hostedemail.com: domain of ck@hitmux.com designates 115.124.28.207 as permitted sender) smtp.mailfrom=ck@hitmux.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798634369;
-	b=If/3t3lAR+ccK3i3uLJKwJk7iVPp5Ukgpp9kL6l29ejAvUG88fNXGYufKADyWsqUA/s0ZV
-	EQ3Jfsr75VhUS3naQFiGUkc6+KeJWXP2Fm0Z18xBtjg22GXHKTQ0uoLZktZY0VCbI7T6vn
-	AeXnZid05/x2p5/mudCjxvaj2zeVkIs=
+	t=1798634371;
+	b=KpKaJcglTMoI+i/me+M69VHD8s2PtjWhwcHgpOFI6ebPqHFWYVsRVsICVqLpr35QQgoHXk
+	aOTtMdYheDDFRwiD2ezedhWvNAscNpzILUOQjcOEiZBSO7vRigABDLN8L3r2EwW4SvvFPP
+	914PLOosCcDtx+NBmVj2e0gfaiV+eNo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798634369;
+	s=arc-20220608; t=1798634371;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=cG/TtyhlHF50j9hMg5rrFinroNj2KmgJoJBoTA/91pw=;
-	b=D8Am9XYjvFTl84pmLFhp9hiNt+CxuLeNeYU1DMMWTp0z1/m8ciZHJupY9npSVpo/9ACSC9
-	VeeSsNkuFaU/uWwjKj8Ckhuznuy2LplCm2xQrlooWEX3WOj3sWdfjMWfLhiiRHBT/X2HNC
-	fdtSos52zlgBVEnpMMFw87Zz/J7/kNE=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=PFbttPbrLeg2VMLbJmfmuqL3HkidwMJ9T5SiydKCC0A=;
+	b=7w06/NXu4P0UqgiZKNHvfZXg3kPyadkBfIxEUEyjpx5KkW/74G7BYdkcAct6L6X5qW1iR+
+	hZb5YC/QjfdnMYsJLNsSCl3E34EKFHJ3nIBrN49F5Fsyc4lLsGR0eM01DhMxjefP5fipkM
+	DJGtTXd/LpSnDYTlx09giW4+O5sIw7E=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=hitmux.com header.s=default header.b="KxrAeN/w";
-	spf=pass (imf26.hostedemail.com: domain of ck@hitmux.com designates 115.124.28.226 as permitted sender) smtp.mailfrom=ck@hitmux.com;
-	dmarc=none
+	imf03.hostedemail.com;
+	dkim=pass header.d=hitmux.com header.s=default header.b=HpPg0+4O;
+	dmarc=none;
+	spf=pass (imf03.hostedemail.com: domain of ck@hitmux.com designates 115.124.28.207 as permitted sender) smtp.mailfrom=ck@hitmux.com
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=hitmux.com; s=default;
-	t=1798634363; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=cG/TtyhlHF50j9hMg5rrFinroNj2KmgJoJBoTA/91pw=;
-	b=KxrAeN/wJtjVfb667TyScid0FficOG+iC/3hmNVR+f2wrkcVgdGVbIfzyfZESZEYH2UcvzxgOG7kz6Os84m04iZNgDx0mO+K2LK9m4/TMIZWnXwUviSMPGtxWVdFyGqzTdayZUWIrR1R7Ood3vjJ9C7PysUKYo6T1doH2hhDHl3hnwhusW+N6gVFT9OVKbuTXYVPmOYmEyfMnNmcjxkelHcmyoNv3hQe97HnNVn80tAOb9WCjDGlTZhi3YRhdY1+QS2A/S7WsvQpIqD1g9TSdNdOAGvSEygL6AKlQZSdt32YTPN6Hw2nkrrh+jDMnsOGPGuqcMbwb5rNSMxPFE5BLw==
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.3255983|-1;BR=01201311R101S16rulernew998_84748_2000303;CH=blue;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0452415-0.0320059-0.922753;FP=11374322636024974819|1|1|1|0|-1|-1|-1;HT=maildocker-contentspam033071069091;MF=ck@hitmux.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kZgDomQ_1798634358;
-Received: from hitmux.org(mailfrom:ck@hitmux.com fp:SMTPD_---.kZgDomQ_1798634358 cluster:ay29)
+	t=1798634367; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=PFbttPbrLeg2VMLbJmfmuqL3HkidwMJ9T5SiydKCC0A=;
+	b=HpPg0+4O50lqX57YauxyVEnBVAZGavjWhGjLwNE26yJz7hGGa15Jq3GHoCImvxrkOi0b9RI5YPw1ob9sW6dx0U24U7W8UBwZk3rLJIBO7t+ftLabvIazEmaz0t5DKtK18k8VWk4KRhId4IN400HdmT5ng0M58eDHloKjM9YfB2WqSb8qTkCfv7J18qFz2cxvq5FBhZwLLmqdxpxfT9p3iRhpftk2ijsFMjk9NhVg6LucAb9pBnpmWjKGxIV542s6TZ5rsuUOS0FyM4ZHkqkrAhYsu7NU1TVnKLZUQgQ/4sPWk1otKKKwAI7lLTONeZOSEYBvB70oS/GWEdhiQthEsA==
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1626525|-1;BR=01201311R101S46rulernew998_84748_2000303;CH=blue;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.207247-0.0683171-0.724436;FP=13680763783316834531|2|1|1|0|-1|-1|-1;HT=maildocker-contentspam033045139068;MF=ck@hitmux.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kZgDoqt_1798634363;
+Received: from hitmux.org(mailfrom:ck@hitmux.com fp:SMTPD_---.kZgDoqt_1798634363 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Wed, 30 Dec 2026 20:39:22 +0800
+          Wed, 30 Dec 2026 20:39:26 +0800
 From: Cao Kai <ck@hitmux.com>
 To: Vlastimil Babka <vbabka@kernel.org>,
 	Johannes Weiner <hannes@cmpxchg.org>,
@@ -67,25 +67,28 @@ Cc: Suren Baghdasaryan <surenb@google.com>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	Cao Kai <ck@hitmux.com>
-Subject: [PATCH 0/2] mm/compaction: optimize fast search freelist handling
-Date: Wed, 30 Dec 2026 20:38:23 +0800
-Message-ID: <20261230123826.288731-1-ck@hitmux.com>
+Subject: [PATCH 1/2] mm/compaction: skip no-op move_freelist_head() in fast_isolate_freepages()
+Date: Wed, 30 Dec 2026 20:38:24 +0800
+Message-ID: <20261230123826.288731-2-ck@hitmux.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261230123826.288731-1-ck@hitmux.com>
+References: <20261230123826.288731-1-ck@hitmux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 7yffknwedbimprhp6qc31xyqesbmt5is
+X-Stat-Signature: mh8cn7h73q8e4dj6s6d7xisgqbmbswgt
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 7378914000A
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1798634368-405214
-X-HE-Meta: U2FsdGVkX1+8QmI7YNfisOcQ3v2l28NcnVwK+M+nzzLctTZM4cuF66qKPwASnt3OX28m2NHeAA7kp7Y+w5GzKF5sqTXtJA83BQ0v5KKXtp+DAOxkagD5wukHfnTlWakiqu02IQ/N9/HCpnAyCfLmxl5pST5KYLd+5ahAaLT0hd6MD+FjbgSo7W2156IH9wa+XltvAsiFMDiyYyQNt0uduBzy9LaAOWLZt+1R9bixMRybqOFBUPYQR+C83N49ZT2FqVSdpVf+VpV4ruc8aeRwTcDuZMybPEx7p3ibPNwsshvKDR8UIQh7X1UlNh3/2VRfTc2pl3V0EftZt+MuuySSJVtqiN2XMCH4TunHzTPIZp7XvMCP8/ND773VWVAQt7zNYdV/rasiCaE7Ou+8C3l7WH+3PK1IYjrSeft8z2vVmRswW7BfA2ym80rulfA0XPU3DvHfe2bWsFAwRr7x8w7NJXKFOYTz5AgolP355pPZxnXGmkdj8CARo7PQzciGj8+Drxcq/GDy22cklKfbBWZuKu5yAE9xlxFzM7PvV2p4YbrUbEpE9NVVFPAJfFXh9u9W+TY8hcDS9KzCkLVT1FBEX9ojGf8MwnVMLvRlUSOsb85dAvKuxIddz5uP2e9EiNcN0shr/kC3BKdBaESwJ3zr5UAnjAJqc8uztmv5TBYoLI4pSBA6xDW0Q9/prK2rPpMWZTz6NwtZEbFzDppc3gJR4DDm6JcgakJD1q4cYWBchCciwEUOEmfnSHLftXHwaXrWjNcFqGgXnhYuNsd0Yct7xqFSnm0ClZiURp1B0ZL8zObVZ1FZGo38BrfoXfmHJdT/4EnQtd1dy3YUG5JrNUDLbF4BFPM4IRWXz1XFgimmDCxxRYOrH4BQ6wtpA4TFQoaC+XqWamlH9Lt8B4ne+qLTRxkv5Dpah4R4Lmtb7bqTST8rA5H73pG3J4FnUV6KVVWTeJcdqL/gbnr2sh8wryI
- ogvJvOBC
- /cP3HxGi3yJEo2BrgdiPZJN1W/f3m9sIUezvqJ4isKgCIDWWO1h+O25EVvP8FVwYrnIftFQLg2RNV1zw/aEkKD329qRha5uxdnrLJA195OsPWyNDVxSa0yMJR5zi9OG1miUHIlGsG1MX10m2jU3+A8AOwfs44McVx8cqOK1TnclrYwl66xxDwP/Ijv2c5rjZyocOWZRb+0omW/wy6Q2c7HZY90Pht65sZncY9L6UkmO4Ezz4G0Rs7txBuluetJ64qm+6ktRhjJXFnyLzIWskDL+Ag4kzvJ9JLAiaBdjLrAgqenGPT1LM9Ug4fDHr4E6tmmujbpmFDf/p8/SCedhq7JipiL1gR/+oCqtRWvPfNmZDjk6t7SJJJKQxS93g1DYiifExUQGdp2n99b6dn2SIIZ6CAzA==
+X-Rspamd-Queue-Id: EBB8B20010
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1798634370-184873
+X-HE-Meta: U2FsdGVkX18XSll7MuQ3sk2MR8TNCxgfbCPftwzqR4RujSyqsjVf94XbHt8IBCXfIkN+FYKMLr5fLxlquWZHq21oqOstAozotXODiKh0ONG54e409Vlx54JnSzmT4QvxhrVcuNSVekjm0uuEYi8jyOs7fjPAYLPxuCTgyMWpdn9t4NwKZbUlJL4JKBjTSTU+RuLv2eQUUoHGMQZ+2Lclw9PPHsclz5s4oMUL1hbbjMKz2x9EJs8iY4p5nVqBSDu2giJIvj40HgK/+jXt5OufYh0p1NpdHkvYewmXT99hlvOFLFPNEK8XXFqAbBkskdHjVVZKPZpZBPGsByxQbJcdzPuVv5+cpVgZASyVJFke/N9NdjVnh3zF0EYGcwOtpHjZIAYja27Z8kLkgB0maLOsNzz4sTbYUhlsgljkPvcYSoEhIqOSEMyFPp4Wybg1dpVKUx4WNo8BLmq/HtIbbRozY0f4BbIlardrH6koIodIMIzNJIVfK2HaZrQbJWjRIuuEuj/ot3WVtKN5i9A5rVuSRRMo6/7BXIl0oNTXyZSRh4drMil6TMC/va7FROi0QR5OdBwrWlLBr3p+675mRSscnR/MQ05Z5sJFeTMntCUH9vigxcioRIWlmD6R7r6+lqFEMPGo6PgVXgOf09FodSxmRl/IMRMsjbkMyCSf0xzFC003r4fwcchz0J/076JPpajjfxc1MhxUTvgcMdWpzK8JOUfpsyyS0I7cfMP+QatJYMl4FsNhjwveEFhYYj9nR1M2FBzAi6bub23IB6+lQGLMrTjRl8EAgTZcGTrLWjae7+kpccTmEDhMWa9Elx9pE9tMD2Gs2YTLqiz6Qg0LNqGRIrpeariW/l85mpaNgMV2I+E4YPeWi/Y9nS6J7JbSJFcdBBwNmjHzv4wsPnrY23CcbVqNYUQ0LbRQ8aOEb5ooP400ZqZN+Pfxve7Ka2mLgdF1p1lxQPzBAUf7e8MSJV/
+ vdRaWpzB
+ F8+P+Uomm73v/41ZiEvpcyaQMt16aQUGr0VN2Bjof1bJpDQfAoTMIxBMOmQw0K7i43/WQgzOi1XGg0jB3bpXmiBgHMI10sW9hlIXrTfCF6Hjhql5ccEVFZQJO8ZiNgBbJJ7d+Up9C10W6/e4S4INDfSbGmRz7YBbqIHd1nrlze4mLfvlMury5WXH/XE1blNHXnA11TGCgfELhDYGRdlW+PjAI1l1YHmCCM141KZLtZOa40OTWUslamG/aRe5jN5vvIxXHa2qdnz9MTvFKq/Cnt66L9gKMpoyUU+qAAbZgTTOhhyP2MQo/deigBqxiTjRvcg5LMNNlK3H39DBdv+SR08jJP+Bocwi1hiiRXUyKWMCtMRyWROiYOykwWk5qF/mxjI7RkLtYQWRosTRsmwEihkEwbMXufyx0lFjznJ31HgfbmzymFTph6YawqLT7Aw1MyR7zBKb26UNAkqIMt3r9ibKOgIo61wVon0Gj
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,40 +97,53 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This two-patch series improves the list-reordering and lockless freelist
-pre-check paths in fast_isolate_freepages() and fast_find_migrateblock():
+In fast_isolate_freepages(), when the reverse scan over the
+MIGRATE_MOVABLE freelist exhausts the list without breaking and no
+fallback high_pfn candidate was found, freepage points to the list head
+sentinel. Passing that sentinel to move_freelist_head() on a non-empty
+freelist fails the list_is_first() check, so list_cut_before() cuts the
+entire freelist into a local sublist (transiently leaving
+freelist->next == freelist) and list_splice_tail() immediately restores
+the exact same order.
 
-  1. Guard move_freelist_head() in fast_isolate_freepages() against
-     being called with the list head sentinel after a reverse scan
-     exhausts a non-empty freelist without finding a candidate. This
-     eliminates redundant list_cut_before() + list_splice_tail() writes
-     under zone->lock and closes the transient false-empty window on
-     the freelist head visible to lockless free_area_empty() readers.
+Guard move_freelist_head() with !list_entry_is_head(freepage, freelist,
+buddy_list) to avoid these redundant pointer writes under zone->lock
+and to prevent the transient false-empty window on the freelist head
+visible to lockless free_area_empty() readers such as
+__compact_finished() and __zone_watermark_ok_mt().
 
-  2. Replace the lockless !data_race(area->nr_free) pre-check in both
-     fast_isolate_freepages() and fast_find_migrateblock() with
-     data_race(free_area_empty(area, MIGRATE_MOVABLE)), preserving the
-     KCSAN annotation while skipping orders whose MIGRATE_MOVABLE
-     freelist is empty even when other migrate types hold free pages.
+Under fragmented order-9 THP direct compaction in a 1 GB 4-vCPU KVM VM
+on linux-next (next-20261221), instrumentation confirmed this non-empty
+head-sentinel path triggers across all tested workloads (hits / locked
+order scans, with total fast_isolate_freepages() calls):
 
-Verified on linux-next (next-20261221) with W=1 builds (including
-CONFIG_KCSAN=y), pahole layout inspection, and 1 GB 4-vCPU KVM
-fragmented order-9 THP direct compaction tests: 30-run interleaved
-non-debug SMP regression checks (baseline vs patch 1 vs patch 1+2,
-0 kernel splats in dmesg, no THP success-rate or latency regression),
-plus custom instrumentation showing 28.0-56.7% lock avoidance in
-fast_find_migrateblock(), 1.9-4.5% in fast_isolate_freepages(), and
-redundant move_freelist_head() reorders eliminated on 1.8-7.6% of
-locked order scans by patch 1.
+  Deterministic direct compaction (720 MB frag, 5x 1T + 5x 4T):
+    176 /  9,993 locked scans (1.8%, across  9,778 calls)
+  Deterministic direct compaction (760 MB frag, 5x 1T + 5x 4T):
+    1,883 / 45,347 locked scans (4.2%, across 43,199 calls)
+  Concurrent THP + slab churn (5 runs):
+    614 /  8,084 locked scans (7.6%, across  7,408 calls)
 
-Cao Kai (2):
-  mm/compaction: skip no-op move_freelist_head() in fast_isolate_freepages()
-  mm/compaction: check MIGRATE_MOVABLE freelist before taking zone->lock
+Signed-off-by: Cao Kai <ck@hitmux.com>
+---
+ mm/compaction.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
- mm/compaction.c | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
-
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+diff --git a/mm/compaction.c b/mm/compaction.c
+index b4031348a..42e490d36 100644
+--- a/mm/compaction.c
++++ b/mm/compaction.c
+@@ -1651,7 +1651,8 @@ static void fast_isolate_freepages(struct compact_control *cc)
+ 		}
+ 
+ 		/* Reorder to so a future search skips recent pages */
+-		move_freelist_head(freelist, freepage);
++		if (!list_entry_is_head(freepage, freelist, buddy_list))
++			move_freelist_head(freelist, freepage);
+ 
+ 		/* Isolate the page if available */
+ 		if (page) {
 -- 
 2.47.3
+
 
