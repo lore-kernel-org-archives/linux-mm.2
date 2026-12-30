@@ -1,98 +1,144 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 819BC606A684
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 09:23:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3E788606A335
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 09:24:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t6/KQquJ
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SdiQJcSO
 Received: by kanga.kvack.org (Postfix)
-	id 966916B05BA; Wed, 30 Dec 2026 04:23:20 -0500 (EST)
+	id 54B766B05BB; Wed, 30 Dec 2026 04:24:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 93E326B05BB; Wed, 30 Dec 2026 04:23:20 -0500 (EST)
+	id 4D4DF6B05BC; Wed, 30 Dec 2026 04:24:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 87AFF6B05BC; Wed, 30 Dec 2026 04:23:20 -0500 (EST)
+	id 3C4A26B05BD; Wed, 30 Dec 2026 04:24:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6523E6B05BA
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 04:23:20 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id D499680B2E
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 09:23:19 +0000 (UTC)
-X-FDA: 85600110918.05.3DE272F
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf20.hostedemail.com (Postfix) with ESMTP id A1BFB1C0004
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 09:23:17 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b="t6/KQquJ";
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf20.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id BF0426B05BB
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 04:24:46 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 37E25160AAA
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 09:24:46 +0000 (UTC)
+X-FDA: 85600114572.23.1665CF8
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 6BCB6C0008
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 09:24:43 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=SdiQJcSO;
+	dmarc=pass (policy=quarantine) header.from=redhat.com;
+	spf=pass (imf22.hostedemail.com: domain of mpilaniy@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=mpilaniy@redhat.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798622598;
-	b=WqXEtZTqk2s5NLqb4YupsAaeR+HDgT8OB1HbOEGeX1IDLSznx/ljRlmJAtnwnivhbNws7n
-	HKkkhDWMW9wKwWszdTfam7hu7Ecrz0opT9qqtRbPvU9Bsk23VQoAoIzpkamchJz/oPUF6u
-	HOvqmz348LmWij8mM1a7yobaZN6AMWw=
+	t=1798622684;
+	b=XCQkD4Tg+UCHyXgVOH4UCv8DoaBkFeEJjAftKC7rVd12wyLEWvZrm7mTy2X0YJ6TGtNuhz
+	KCXIK4SWSHRnRmu3Y0pJ/omqJPD0mP5iS+Dy+HuHOV4TnvukezIBMxmfBU9lBk3VjOtQpY
+	QF7bppi8eqHXJAaPRxBDbdFIphg9aoQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798622598;
+	s=arc-20220608; t=1798622684;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=LTPlEN16b2dJbqpp9w/JJUeR5X3uWYVON0cBxpKcA3A=;
-	b=4Abh6jjohkuDRlD0leJYdHvKzeqRSxJwWF5s4YWbnPPQxFu8vFshzUJdOt7f7EOXVlmX0Q
-	+/YgzCyyNnYU9yktA9vdyI/TgQqX38bhsjLlLped9E9O2yM9njhEPUzWsOM4mzC/ufAXaB
-	Ib/Wb/6tH+g/vOHBuaa70F08fI5utqQ=
+	bh=N8SIpegJ5+Hr73cIxXYG2dqAkBBe+ffcIRxweAc9BIY=;
+	b=RkQ3Lyjp+pouzC+/xtDdleDmdrudsVz9KFqDfXEJTbebyRN+tjRxPbBqmjZQtzk6OleV6B
+	+o/x/4AYZKTOFkx5XLH/QVL5byy0F9Hz5133b6oP58pWcyrp2+HCri4+kuSDxf1vPuxx+/
+	tcqJwZ8TpLpnnfcXDwDDxk0nmzQAC2I=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b="t6/KQquJ";
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf20.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1B44E143D;
-	Wed, 30 Dec 2026 01:23:14 -0800 (PST)
-Received: from [10.164.19.63] (unknown [10.164.19.63])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1A6C53F673;
-	Wed, 30 Dec 2026 01:23:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798622596; bh=BE+rFXY7g8iGsGiNsOnBrG8KbKqG7BzoWOen8Zmoo3w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=t6/KQquJQApdGDUR2+2MfEOI3Kkrk8mHHzOZqXiBEncprF3ul4a/uYvn/Br1bEVOq
-	 63Na3++hzp8Nztlibl4PP3jdpFniLxD0gs/XrhpzWUhTHSWgrDJa3JUN810nzy0eEP
-	 MI+9mSC09mgS8CT/gZV+QLYq+M2jcfV1clfPR0Ng=
-Message-ID: <28e97554-e0d3-4603-be79-9dffbddf1426@arm.com>
-Date: Wed, 30 Dec 2026 14:53:10 +0530
+	imf22.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=SdiQJcSO;
+	dmarc=pass (policy=quarantine) header.from=redhat.com;
+	spf=pass (imf22.hostedemail.com: domain of mpilaniy@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=mpilaniy@redhat.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798622682;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=N8SIpegJ5+Hr73cIxXYG2dqAkBBe+ffcIRxweAc9BIY=;
+	b=SdiQJcSObSWrsptZMthVF/+5bu+Rc1gDDEtxHVFQ7JvqUgS4fQw6O59HoLXf4AewJRxw4Q
+	vG8EYGHALGOSCbLjqQbRQlgtoP6rRhYgHVHjb12pM7SPeb0Oou3jI1Q5oY32REq5NE7Hev
+	CUsjjRKOiHNbkkH0ESX5NjD+D1PiSnk=
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com
+ [209.85.210.200]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-163-nU_dkthBNtODGdjtgY5V1w-1; Wed, 30 Dec 2026 09:24:40 +0000
+X-MC-Unique: nU_dkthBNtODGdjtgY5V1w-1
+X-Mimecast-MFC-AGG-ID: nU_dkthBNtODGdjtgY5V1w_1798622679
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8f2276936b2so3605730b3a.0
+        for <linux-mm@kvack.org>; Wed, 30 Dec 2026 01:24:40 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798622679; x=1799227479;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=N8SIpegJ5+Hr73cIxXYG2dqAkBBe+ffcIRxweAc9BIY=;
+        b=fBbRDHh+VyXMiTkZkSiXAJJe0vlym4Kl4ILw5E4gd8Sdt/1m4b+lAGibFvmUiwx0Gh
+         SkYpTVgg+O6tph0PufJ1DAiV1kLMqXkaxjnwMqw+Ormc2x2pbTmVquZT+oXXb+QH/r1r
+         WyVL6mxwa9vd4aOKDHp5hC7T8gwKGHJhl7YkmFQIPvE5U0zqmPbS/8Vv80ttKE5mJPgD
+         9ij+CgdfEY0N4lAcHnfEHS5RzfxVu67JK6hTQp5sLF/LWNXWGyvgHi5xQ2RSfTyJRMna
+         IpENg/zuj88WV4GCAIlizy2lOItqN6JewbP3fPoUDDkVedu4xj5to01Ra27kzA2yaPUl
+         6lhg==
+X-Forwarded-Encrypted: i=1; AL+hErEJjkZnmfdkvc61ZK2mGrICe5xC+KUeBXBzm/8hpmJ/31J0njYheqlGmuuql34BYnzq8ER6IkidAA==@kvack.org
+X-Gm-Message-State: AB4q+uEI0/OcEqdJfV9agY/RXiWfxurJCIvGp/vlhuqBSos27ydgO//t
+	iKJncXr01ISZXlp6LaB7l6f+9EdclTERTw63ln2IUgG5KxDPx2Zhsc9r9t8oJaIaWonHyD9Tzf8
+	/slndvzlSCh1lH8N12hAl1KyBaIVhMi/MNDXytwNqsVo+wubDHkVo
+X-Gm-Gg: AZFdTZcIupOjaY2A2mq8gLObKfxdyCmDTtJBeUkeQvBAGM9/UrElE6OVjtdRfACV9iP
+	OsLvF7oJpjTELX/FPWKKdm2Tlc5omyzgVrctt7JApx93HjDeqF0cRGJVEfeuhIxpNaeTQN3Y25D
+	b+S9xmUzqJ2LAEmNcYnmbdxfpHRx8LLEnnU8TSRxXw/KpmhnsPyDbYQGWkdtDQPKi/gj/9ZCrGV
+	+NIpsEYLRvMVAcEBr+2UQLeFWokvx+S3Ty5RMzeFk8qylqQoj6HzZrChJU1zJBFvrshZMs99g/4
+	A2ZSTW2SAgXDeoDbfTzFmk6zOrq9+FnGAxp9mX0VJqKb6hs/G7rKxpJf3xGahM9tdsH6TSe2NsV
+	IzO4fRaJGsT2ctWZ35mislE/xfysyQ5W7MLcl7vc78Y2M7KRfvPyxvyqZ+ycgtGBqQOpZjnB2Dd
+	fGfYCYb7A1uOrBQr6rvObl/KB2aZlCcE2AAZvG7PS6rUL9uHQByJ5AnIk=
+X-Received: by 2002:a05:6a00:4145:b0:8f2:37fa:dfa8 with SMTP id d2e1a72fcca58-8f274d70fd8mr20304937b3a.28.1798622679057;
+        Wed, 30 Dec 2026 01:24:39 -0800 (PST)
+X-Received: by 2002:a05:6a00:4145:b0:8f2:37fa:dfa8 with SMTP id d2e1a72fcca58-8f274d70fd8mr20304923b3a.28.1798622678574;
+        Wed, 30 Dec 2026 01:24:38 -0800 (PST)
+Received: from ?IPV6:2401:4900:1cc5:c01a:49d5:9548:e34f:8f57? ([2401:4900:1cc5:c01a:49d5:9548:e34f:8f57])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623a8b5sm24420348b3a.9.2026.12.30.01.24.30
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 30 Dec 2026 01:24:37 -0800 (PST)
+Message-ID: <93342f1f-40df-4753-9142-1a7cec41f52a@redhat.com>
+Date: Wed, 30 Dec 2026 14:54:28 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] mm/page_alloc: do not accept memory proactively
- before watermarks are set
-To: Pankaj Gupta <pankaj.gupta@amd.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>
-Cc: Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
- Kiryl Shutsemau <kas@kernel.org>, Tom Lendacky <thomas.lendacky@amd.com>,
- Farrah Chen <farrah.chen@intel.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, pankaj.gupta.linux@gmail.com
-References: <20261211131648.280549-1-pankaj.gupta@amd.com>
- <20261211131648.280549-3-pankaj.gupta@amd.com>
+Subject: Re: [PATCH v4 6/8] kho: report how much handover memory is preserved
+ and restored
+To: Chris Down <chris@chrisdown.name>, Pasha Tatashin <tatashin@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>
+Cc: Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
+ Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ "H. Peter Anvin" <hpa@zytor.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, x86@kernel.org,
+ liveupdate@lists.linux.dev, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
+ sashiko-bot@kernel.org
+References: <cover.1798561164.git.chris@chrisdown.name>
+ <b13d64e9d2c55417555c52a0a08a6ff9c390b785.1798561164.git.chris@chrisdown.name>
+From: Mukesh Pilaniya <mpilaniy@redhat.com>
+In-Reply-To: <b13d64e9d2c55417555c52a0a08a6ff9c390b785.1798561164.git.chris@chrisdown.name>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: XBFB1Paq_2pNSwxQKGJ_Yvl2aJ4OAhBYuomwJ5U_ZW0_1798622679
+X-Mimecast-Originator: redhat.com
 Content-Language: en-US
-From: Dev Jain <dev.jain@arm.com>
-In-Reply-To: <20261211131648.280549-3-pankaj.gupta@amd.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam02
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Stat-Signature: atg8euf4ki8sb7kdmbggbfebjr4q4k44
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
-X-Stat-Signature: m3b4jt7d363dstws8we5noqipb41dtkn
-X-Rspamd-Queue-Id: A1BFB1C0004
-X-HE-Tag: 1798622597-162249
-X-HE-Meta: U2FsdGVkX19pH+M55nPd18F47DXTkmsPcYWD5a/9g6E/Dkh+e2alVl9Vlf4a2XNLFffB7olByw6hwJ9lDzaBwDKgtbLt8EfPTeuCpIUivqjI6TdDG8MPEsmStL61jR/RdiPz49fSYB8BWwIQXCLe6j3/XxQxK5My1T0xaQH7El7bkPreSIvVISxrz7ohoHT13X2C8F2+IUc5Dz6KVmUwSOLabNCoaa/G61cbpYCRjm9fvoYPcbS64nyPGjVsmAbSjslknaBTdiL7hUV29CC7fNV/nve/1ObbdsD8ikR003dyuYX+kIp3elj7E12yMH5wCJmko7sepwD+0cbL6GQmIhF5ErcHQlUgw5/STxEdCWx9a9h/L+FnBzTGgLvuVNTLm3sjYBHsArAXMIq1EwjN9VMFYJ15zkXch2zAb3jsd+CaaZNgFugIkxyDUgtqJPL7JHj+xybjVAnNlb6I/wSy5mtkLFJ6ue3aWbxqKAn0NewDY+3Ie/5Rm7R62cwIohhdqOK7DX+t2xLXka5ER/CPorz3mjOYUHur/yTzytNf0/dCJUklpSghZz3nkPujgQPqAddXTgui1lIvhW01eShGvVzNqTAIqFSl/25INe+TQdAeZzOBiMivxdLK33V0mM1drssn0SLPels7lvYNdienoTiYp6UopKBtjfvfAMuva6kL5+1OBUwr5nRMLfAlbmrivmaKIrtxh4l9zILPwrss19PIV8AAbyEsJTvG6Lk9T/919QapPvtvKL/oA/S7tI1NQ4N6JeDiDVEVOZp+fx9edQG1E4Mh2GMUM63FwN2BzV2tmGcLnwFKNUTcywngvAxThifv0hOrUOF5w/2IUdKMjS9SnexaZ9jY6AIYuvTvagPFBu0zrgHrr8IHGJ0/HaOn2OVm1EUGRYstCudjbgcYJWDXIQYP8IX277fT+xlQKu14UfpOEFCyMKQAMfZP2xh9i/3SeyjFmH2aIC1upUo
- k/UXskKn
- kPejjTEW2MpobOm+HogxEzZiEiWavWrXNoZRTE7G1TWMVyGMkx5Jk5MQwVRkIc+PZSZNUWe8uTQo0GvBxbH3bN99CpwixQikQtzAu77ktuwT3rcB87InX5lIVJVIEbajIvpdaEyxKLYSKqQDeHldOrQUULmsC4tlRdM6pO6r3vJluCzvFKcptS1bi1qjnGootRY2w3ZBHc+5I1Y8hkERMnQQsUCzRWtQgNTFQ0DHQs4uk5+ehpMMGJpBix5VCso55UfDTM2BY9EfjyOcWzj3IUvP8wyENzuG/VEcTgTDVmjRHKeehSvrF10MP3xcpCCPYQpEkk9VkIY3rTuPuqJN8YUizxZz2FvdPGMEXtya88WhXrnpXQOzMj/NXxzwj6NtF+JmGM+KQktwA7FIccLcObWJ9pivJlbqD6Ew0EUn6M11UftcLYsQFXetCMCrml4E/1biIviWq1YywXbUkGNrDas9yT5DnpwH0aK3yxFBt/pDIufDObWycBB8coP9XxmFa1ClscfbzM/Jzm54Hi0Q5s5OCtg==
+X-Rspamd-Queue-Id: 6BCB6C0008
+X-HE-Tag: 1798622683-665087
+X-HE-Meta: U2FsdGVkX19Ktmdlc8/V1aHWrz3jO8BqwnMF42IID2zLKCAZQJT0OJlNen1o8vIYXvcAMzo8O32Ymjg93yyjte4oSzZlZimzm5y4UXOEpDvGR0hk4xcczRGlagTl4uGtuo7DGourCf2b1vDit7QwfyH+ps5/tJUC0heA6a1CoFgBtDy5+G8JCyfXeAopsGHzExDjls/1sjporLdzWzi6VIa4McSEgF2/EG+bNeHvfkBw8qtwkcetIztrt7CES3fJ+XCXt1ni7lS1pwFDBF1ujBDpNdLMhvt/X1Yhuqpjo1FkTOQXl8nqY3P7KOe2vWLDah3gr6eNxaBpGXq3Jta/3dkwwmpe64C8XjFQJrhkTbniLg+6wPJvXV/5s3bsPDUrURE6yDf9bCb5ugp0DzqrSUavkVSxYKrA4XygOqtRCnIVPmdHu7M1RBeljnMAv8kod9jZyFTZrDC26mFXLzi4I4Z+Mrk6faE2RAk+d8g7fc2+lWSKjAb3nBCBrcz6/n9siLsE+UpzdaugPSv7wC3TDpVLa3zvF/+BKy4W4mtsyavIj1XlYtSINOF+7fXJYroP8pTmcC0KmED+7/oSBWSLc24FFT5i6TZhhI1VRW/x4PsVxhCeFDBnxKVaSe5SvgQY3xmFT+/6HmyaeLqGmaeFxut2XcDBgttd4XWRcgAu6RNOJmL0d5tsCy4ANFMLArAzxFd3veAfImQ8iRsd5tks1Gbe9L2CV5AdxedYC4PIKdLoNB2P0kxhH5LtLisMw2b1CkblUlzlWodhfwTC8l271Q01f+5XFUlN53K9oQ22nQFYjeVRVYJ08r52s9qlzKY+O3QCihLZeclfUTyAYEcZ9g74wQTLa6Cj8j+/OllUJyzIJzpTfTPPehgxlIPitIKWmSi7clSaqQUY5gO4roryYRbFyXgLE7cw+vvSb/HrybDd8zz5AXR6jYsbsRKOx8VI0PehdlPvaYmXRPqRCRO
+ V8ImhxpX
+ qVRn+LER/POOJ0ooqUkeIkUTOIaZkDxzXkjADQU00QfS2oRL8eD1P/pfxAKwtQ0nL4zFamVcJZnwzhjFpeDXpcg2COi9815Enz1wY18ozBvK4Mkv3YLtPw8djmgJwHyuSUp+SwTTm7RfsvUJlG8Rk0mNFNsnP1EUWv+z7ZkgHX+4kSQQtzGusXesXeeaWXIdYnwrVjYqrP8zxVJz99Eh89o2ORpxK/jQmBs5V0N+bHaAjpO5Zr03XaMHHu1x6w+RfR9Lv9Cv6os5Nszr5jzNPxZ9yKI6S/be/GQQIH0brt1oaSwL42LxmvVWmsxIcyHnhVasyz0YK85NyxgpAltH2Ueamx75Rcc0lucv+CktJGhgQ844/lLPmnPWjlVRZG2zOH7rvMz/64IdoN6Wjx5mbIqSeEJGglfMARMhiMvagzQgv6ZD0B5ic+qALa8pAop6s6h8yTNknY5e5CqBzrJRL3wRFrn3T0F2Kz4CYARM5HTZZXwE5KFj2DUGYdM5lmhv7xr4870hk86GgNqPmwbqu9QckCVNAKsraCcHAbF0jAhxxoYkXFMhCHB4I9Pilc0FIdw6BDy2r6LvJAklEs8KQLHJfzYa5QKriU4YY
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,148 +149,183 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-On 11/12/26 6:46 pm, Pankaj Gupta wrote:
-> Zone watermarks are set in init_per_zone_wmark_min(), a postcore
-> initcall. Until then accept_memory_to_wmark() accepts one
-> MAX_PAGE_ORDER page (4 MiB) on every call, and it is called before
-> every page allocation. So early page allocations accept memory that is
-> not needed, which defeats lazy acceptance.
+On 29/12/26 9:50 pm, Chris Down wrote:
+> Most memory the previous kernel preserved stays reserved until its user
+> restores it through KHO, either to use it again or to free it. If
+> nothing does, it stays reserved for as long as the kernel runs. On a
+> hypervisor host that can be gigabytes, but amusingly nothing really
+> shows it reliably. The host simply has less memory than it should, which
+> is not exactly obvious.
 > 
-> Make accept_memory_to_wmark() do nothing while the watermarks are 0.
-> Add accept_memory_for_alloc(), which accepts one MAX_PAGE_ORDER page in
-> that case, and call it only where an allocation cannot be satisfied.
+> All preserved memory is reserved in kho_preserved_memory_reserve(), and
+> everything restored through KHO goes through kho_restore_page(), so KHO
+> can count both easily. Add preserved_size and restored_size, in bytes,
+> to /sys/kernel/kho/incoming/.
 > 
-> alloc_pages_bulk() no longer accepts memory and retries after a failed
-> watermark check while the watermarks are 0. Accepting memory does not
-> change NR_FREE_PAGES, so the retry could not succeed.
+> For example, after a live update preserving a 64 MiB memfd:
 > 
-> Memory accepted before the watermarks are set, SEV-SNP guest with
-> 19 GiB of memory, before and after this change:
+>                      preserved_size  restored_size
+>     before retrieval       67403776           8192
+>     after finish           67403776       67395584
 > 
->                                       4 possible CPUs    255 possible CPUs
->                                       before   after     before    after
->   CONFIG_DEFERRED_STRUCT_PAGE_INIT=n  3.0 GiB  20 MiB    13.6 GiB  48 MiB
->   CONFIG_DEFERRED_STRUCT_PAGE_INIT=y  1.0 GiB  16 MiB    2.3 GiB   44 MiB
+> The 8 KiB left are the incoming KHO FDT and LUO's FLB header.
+> reserve_mem regions are also used in place, so only count them in
+> preserved_size.
 > 
-> Fixes: 800f1059c99e ("mm/page_alloc: fix memory accept before watermarks gets initialized")
-> Signed-off-by: Pankaj Gupta <pankaj.gupta@amd.com>
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+Reviewed-by: Mukesh Pilaniya <mpilaniy@redhat.com>
+
 > ---
->  mm/page_alloc.c | 48 ++++++++++++++++++++++++++++++++++++++++--------
->  1 file changed, 40 insertions(+), 8 deletions(-)
+>  Documentation/ABI/testing/sysfs-kernel-kho | 20 ++++++++++++++++++++
+>  Documentation/admin-guide/mm/kho.rst       |  3 +++
+>  kernel/liveupdate/kho_core.c               | 17 +++++++++++++++++
+>  kernel/liveupdate/kho_internal.h           |  2 ++
+>  kernel/liveupdate/kho_sysfs.c              | 16 ++++++++++++++++
+>  5 files changed, 58 insertions(+)
 > 
-> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> index adba323ba894..524c5c27bc22 100644
-> --- a/mm/page_alloc.c
-> +++ b/mm/page_alloc.c
-> @@ -301,6 +301,8 @@ static unsigned long alloc_stall_warn_jiffies = INITIAL_JIFFIES;
->  static bool page_contains_unaccepted(struct page *page, unsigned int order);
->  static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
->  				   int alloc_flags);
-> +static bool accept_memory_for_alloc(struct zone *zone, unsigned int order,
-> +				    int alloc_flags);
->  static bool __free_unaccepted(struct page *page);
+> diff --git a/Documentation/ABI/testing/sysfs-kernel-kho b/Documentation/ABI/testing/sysfs-kernel-kho
+> index a535a394ef44..c2123859d3f8 100644
+> --- a/Documentation/ABI/testing/sysfs-kernel-kho
+> +++ b/Documentation/ABI/testing/sysfs-kernel-kho
+> @@ -9,3 +9,23 @@ Description:	read only
+>  		  the preserved memory.
+>  		- "failed": The kernel rejected the handover.
+>  Users:		system monitoring
+> +
+> +What:		/sys/kernel/kho/incoming/preserved_size
+> +What:		/sys/kernel/kho/incoming/restored_size
+> +Date:		Dec 2026
+> +Contact:	liveupdate@lists.linux.dev
+> +Description:	read only
+> +		Bytes preserved by the previous kernel and bytes restored
+> +		through KHO, respectively. restored_size includes memory
+> +		that was freed after it was restored.
+> +
+> +		Both are 0 if no handover was passed or it failed before
+> +		any memory was reserved. If the handover failed while the
+> +		preserved memory map was being walked, preserved_size
+> +		counts the memory reserved before the failure, which stays
+> +		reserved.
+> +
+> +		Memory that is used in place rather than restored, such
+> +		as a reserve_mem region, is counted in preserved_size but
+> +		never in restored_size.
+> +Users:		system monitoring
+> diff --git a/Documentation/admin-guide/mm/kho.rst b/Documentation/admin-guide/mm/kho.rst
+> index 51ecf29599b8..d278d1372ed4 100644
+> --- a/Documentation/admin-guide/mm/kho.rst
+> +++ b/Documentation/admin-guide/mm/kho.rst
+> @@ -100,6 +100,9 @@ sysfs Interfaces
+>  ``/sys/kernel/kho/incoming/state``
+>      Status of the incoming KHO handover.
 >  
->  int page_group_by_mobility_disabled __read_mostly;
-> @@ -3927,7 +3929,7 @@ check_alloc_wmark:
->  		if (!zone_watermark_fast(zone, order, mark,
->  				       ac->highest_zoneidx, alloc_flags,
->  				       gfp_mask)) {
-> -			if (accept_memory_to_wmark(zone, order, alloc_flags))
-> +			if (accept_memory_for_alloc(zone, order, alloc_flags))
->  				goto try_this_zone;
+> +``/sys/kernel/kho/incoming/preserved_size`` and ``restored_size``
+> +    Bytes preserved by the previous kernel and bytes restored through KHO.
+> +
+>  See Documentation/ABI/testing/sysfs-kernel-kho for the sysfs ABI.
 >  
->  			/*
-> @@ -3964,7 +3966,7 @@ try_this_zone:
+>  debugfs Interfaces
+> diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
+> index 4031d6fd523a..75d03302908c 100644
+> --- a/kernel/liveupdate/kho_core.c
+> +++ b/kernel/liveupdate/kho_core.c
+> @@ -10,6 +10,7 @@
 >  
->  			return page;
->  		} else {
-> -			if (accept_memory_to_wmark(zone, order, alloc_flags))
-> +			if (accept_memory_for_alloc(zone, order, alloc_flags))
->  				goto try_this_zone;
+>  #define pr_fmt(fmt) "KHO: " fmt
 >  
->  			/* Try again if zone has deferred pages */
-> @@ -5316,6 +5318,7 @@ retry_this_zone:
->  	if (unlikely(check_retry_zonelist(zonelist_iter_cookie)))
->  		goto failed;
+> +#include <linux/atomic.h>
+>  #include <linux/cleanup.h>
+>  #include <linux/cma.h>
+>  #include <linux/crash_dump.h>
+> @@ -103,6 +104,8 @@ struct kho_in {
+>  	char previous_release[__NEW_UTS_LEN + 1];
+>  	u32 kexec_count;
+>  	enum kho_incoming_state state;
+> +	unsigned long preserved_pages;
+> +	atomic_long_t restored_pages;
+>  	struct kho_debugfs dbg;
+>  	struct kho_radix_tree radix_tree;
+>  };
+> @@ -546,6 +549,7 @@ static struct page *kho_restore_page(phys_addr_t phys, bool is_folio,
+>  		kho_init_pages(page, nr_pages);
 >  
-> +retry_pcp:
->  	/* spin_trylock may fail due to a parallel drain or IRQ reentrancy. */
->  	pcp = pcp_spin_trylock(zone->per_cpu_pageset);
->  	if (!pcp)
-> @@ -5337,6 +5340,12 @@ retry_this_zone:
->  			/* Try and allocate at least one page */
->  			if (!nr_account) {
->  				pcp_spin_unlock(pcp);
-> +				/*
-> +				 * Unaccepted memory counts as free in the
-> +				 * watermark check, but cannot be allocated.
-> +				 */
-> +				if (accept_memory_for_alloc(zone, 0, alloc_flags))
-> +					goto retry_pcp;
-
-Do we really need this? In case of !nr_account, we call the single
-page zone allocator, and that accepts memory for us.
-
-
->  				goto failed;
->  			}
->  			break;
-> @@ -8052,13 +8061,8 @@ static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
->  
->  	wmark = promo_wmark_pages(zone);
->  
-> -	/*
-> -	 * Watermarks have not been initialized yet.
-> -	 *
-> -	 * Accepting one MAX_PAGE_ORDER page to ensure progress.
-> -	 */
->  	if (!wmark)
-> -		return try_to_accept_memory_one(zone);
-> +		return false;
->  
->  	/* How much to accept to get to promo watermark? */
->  	to_accept = wmark -
-> @@ -8076,6 +8080,28 @@ static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
->  	return ret;
+>  	adjust_managed_page_count(page, nr_pages);
+> +	atomic_long_add(nr_pages, &kho_in.restored_pages);
+>  	return page;
 >  }
 >  
-> +/*
-> + * Accept memory after the watermark check or the allocation itself has failed
-> + * for @zone.
-> + *
-> + * Returns true if memory was accepted and the allocation should be retried.
-> + */
-> +static bool accept_memory_for_alloc(struct zone *zone, unsigned int order,
-> +				    int alloc_flags)
-> +{
-> +	if (list_empty(&zone->unaccepted_pages))
-> +		return false;
-> +
-> +	/* Bailout, since try_to_accept_memory_one() needs to take a lock */
-> +	if (alloc_flags & ALLOC_NOLOCK)
-> +		return false;
-> +
-> +	if (!promo_wmark_pages(zone))
-> +		return try_to_accept_memory_one(zone);
-> +
-> +	return accept_memory_to_wmark(zone, order, alloc_flags);
-> +}
-> +
->  static bool __free_unaccepted(struct page *page)
->  {
->  	struct zone *zone = page_zone(page);
-> @@ -8107,6 +8133,12 @@ static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
->  	return false;
+> @@ -636,6 +640,7 @@ static int __init kho_preserved_memory_reserve(unsigned long key, void *data)
+>  	err = memblock_reserve(phys, sz);
+>  	if (err)
+>  		return err;
+> +	kho_in.preserved_pages += 1UL << order;
+>  
+>  	err = memblock_reserved_mark_noinit(phys, sz);
+>  	if (err)
+> @@ -1789,6 +1794,18 @@ enum kho_incoming_state kho_in_state(void)
+>  	return kho_in.state;
 >  }
 >  
-> +static bool accept_memory_for_alloc(struct zone *zone, unsigned int order,
-> +				    int alloc_flags)
+> +unsigned long kho_in_preserved_size(void)
 > +{
-> +	return false;
+> +	return kho_in.preserved_pages << PAGE_SHIFT;
 > +}
 > +
->  static bool __free_unaccepted(struct page *page)
+> +unsigned long kho_in_restored_size(void)
+> +{
+> +	unsigned long pages = atomic_long_read(&kho_in.restored_pages);
+> +
+> +	return pages << PAGE_SHIFT;
+> +}
+> +
+>  static void __init kho_in_kexec_metadata(void)
 >  {
->  	BUILD_BUG();
+>  	struct kho_kexec_metadata *metadata;
+> diff --git a/kernel/liveupdate/kho_internal.h b/kernel/liveupdate/kho_internal.h
+> index 7ca0338cce4a..3502b76ff8ff 100644
+> --- a/kernel/liveupdate/kho_internal.h
+> +++ b/kernel/liveupdate/kho_internal.h
+> @@ -29,6 +29,8 @@ enum kho_incoming_state {
+>  };
+>  
+>  enum kho_incoming_state kho_in_state(void);
+> +unsigned long kho_in_preserved_size(void);
+> +unsigned long kho_in_restored_size(void);
+>  
+>  #ifdef CONFIG_KEXEC_HANDOVER_DEBUGFS
+>  void kho_debugfs_init(void);
+> diff --git a/kernel/liveupdate/kho_sysfs.c b/kernel/liveupdate/kho_sysfs.c
+> index ca6d17233117..3d41f87e9ff4 100644
+> --- a/kernel/liveupdate/kho_sysfs.c
+> +++ b/kernel/liveupdate/kho_sysfs.c
+> @@ -22,8 +22,24 @@ static ssize_t state_show(struct kobject *kobj, struct kobj_attribute *attr,
+>  }
+>  static struct kobj_attribute state_attr = __ATTR_RO(state);
+>  
+> +static ssize_t preserved_size_show(struct kobject *kobj,
+> +				   struct kobj_attribute *attr, char *buf)
+> +{
+> +	return sysfs_emit(buf, "%lu\n", kho_in_preserved_size());
+> +}
+> +static struct kobj_attribute preserved_size_attr = __ATTR_RO(preserved_size);
+> +
+> +static ssize_t restored_size_show(struct kobject *kobj,
+> +				  struct kobj_attribute *attr, char *buf)
+> +{
+> +	return sysfs_emit(buf, "%lu\n", kho_in_restored_size());
+> +}
+> +static struct kobj_attribute restored_size_attr = __ATTR_RO(restored_size);
+> +
+>  static struct attribute *incoming_attrs[] = {
+>  	&state_attr.attr,
+> +	&preserved_size_attr.attr,
+> +	&restored_size_attr.attr,
+>  	NULL
+>  };
+>  
+
+-- 
+Regards,
+Mukesh Pilaniya
 
 
