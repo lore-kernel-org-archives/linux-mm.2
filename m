@@ -1,78 +1,88 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 81361606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 19:57:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CCB1B606A685
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 19:59:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HSFwocpf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6yHo1db
 Received: by kanga.kvack.org (Postfix)
-	id 666656B05B1; Wed, 30 Dec 2026 14:57:39 -0500 (EST)
+	id CB3AD6B05B0; Wed, 30 Dec 2026 14:59:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 63C5C6B05D5; Wed, 30 Dec 2026 14:57:39 -0500 (EST)
+	id C830A6B05B3; Wed, 30 Dec 2026 14:59:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5538A6B05D8; Wed, 30 Dec 2026 14:57:39 -0500 (EST)
+	id B72156B05B9; Wed, 30 Dec 2026 14:59:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 238E96B05B1
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 14:57:39 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id B6E804019C
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:57:37 +0000 (UTC)
-X-FDA: 85601709354.11.CB43B2D
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 451A66B05B0
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 14:59:44 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id C380D80187
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:59:43 +0000 (UTC)
+X-FDA: 85601714646.07.3302902
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf30.hostedemail.com (Postfix) with ESMTP id F169280004
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:57:35 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HSFwocpf;
+	by imf31.hostedemail.com (Postfix) with ESMTP id 0F72820006
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:59:41 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=A6yHo1db;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798660656;
-	b=AH3Ek8mw7BADSAE27Q/eBVPzSoSyYTQ5yoVrKr+N4W37FuuPAmQTP7yztpBPdqBFVxBbwY
-	L3JdHc6BPA3x+XCw/QVm6sN/AYyZBcf9X6M7m5ytFJa714w2hny9ee+qljKKqyaCfhRMPA
-	rAU0SIg+0pA1LGgotG5FfdCTg7wRS3g=
+	t=1798660782;
+	b=CILOiuRpfrOpEfP+Bs9NNruXtKh0/nNp9sKujzmCPkSnTIcjfoSKdjzjAqjB/ahdFQx2JW
+	EiqR2HroMQuHENO0CBCUnS0YTigbvRrSywe7fxMKoq1rgL9MsU8DG/0caiDepjuUv4jRMZ
+	Qav87Gc/wbBmfTHLR/S50Z9jImIeyew=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798660656;
+	s=arc-20220608; t=1798660782;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tHbz8+FUqIxIve03uFCHkwFRFE8TY7GTdGjWhqSML/o=;
-	b=AWAHMJtRUtCIepi5Hlupr1FNCStO9DhG9FUMTVIGDegcWWmRAsQyemDUA9XNW7BGuVDo04
-	CJ1M1skY4PGPFSL1n4owKClQ9Hts0AVpyqlmGxQKt45MxNxbXJODyl4T6CjO7h8FXoKLrI
-	WheALKZEMoJX6Los0bUI7SXeR3ivwVA=
+	bh=i4Gw8mY63dPNvcOm2z2ie2Ut4T1DRdpAoWqlRtkpyAQ=;
+	b=bFswrPDjDA91Rm3iXRlAYi3/Kcfd2+YOqhwDGY92g91Bhu3Kjt9/mZf1ucyQ0s5wvZPy9E
+	TxP0oR40geUKfnZsaaNjWj3xgzKQ+mYIbCk5E7PohsPxuXxES0EYJuND/nCVPlze2qgDsb
+	8cxdy9RSrZxY9Q9Ne55PVgQgfSPaTUo=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HSFwocpf;
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=A6yHo1db;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3C2F243C63;
-	Wed, 30 Dec 2026 19:57:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 993121F000DB;
-	Wed, 30 Dec 2026 19:57:33 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 32A31413DD;
+	Wed, 30 Dec 2026 19:59:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06B501F000DA;
+	Wed, 30 Dec 2026 19:59:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660655;
-	bh=tHbz8+FUqIxIve03uFCHkwFRFE8TY7GTdGjWhqSML/o=;
+	s=k20260515; t=1798660781;
+	bh=i4Gw8mY63dPNvcOm2z2ie2Ut4T1DRdpAoWqlRtkpyAQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=HSFwocpfZi7fUWiujBXCYXSr2xILzBA/Pd+zCRJzPxaPkCzVtHaWi1c+xz3a+xRsr
-	 zwlCRXkGK5HZPZDqH3dVdEEtPklZCN4y/5vTWDoq1ohSKqIyOlTpwkIfswWgaFabQ2
-	 rZCMDYLLuFfglweaklg5HVasFMG2fRN/hnvHYu+0pdNv5uke2INbmkZC6FJKaTnKob
-	 oktptS6lZaShtK3FoykeZ4wxKMCOgSSpvrVo0h0e4J9KnZuhsfbnx2c/8xiZPfvsPG
-	 5Xl9anickic6uWJutsw5OC196fvnpbfDDoN/Algn2VcyOVDUk5S2GVyRkzUHUvKjJq
-	 WXJR40EkSLYwg==
-Message-ID: <47097c0e-b0d6-4e35-9215-4574bc9c521c@kernel.org>
-Date: Wed, 30 Dec 2026 20:57:31 +0100
+	b=A6yHo1dbPGNYqvn8q8kHZBC2/oKf9Sm1iIHJqkzw0SrntI5WRSjVWBr/2xi9AiW3g
+	 BLDT1g/eAVzbBSROBcGopy5eruHsIu9PQNm5hMQL99RueSPHhWCFSSCxIajjN7qYCe
+	 lXef7BAPwjRya8fBobkqmhp6VwpLIU6aAeTO0t9Lu4mUH1iXbFrXnuc2ZVvKXIE86V
+	 vkoVsDOxDrbXSncOWiuDHipWZ/YqMz1STuq+KLmxSkakBEMXz3F+lOLKrySn/5g+5p
+	 pgo03lvNvbmaYFpGNQJxd2vb1T9M1yW8Hbkj6M8SqB/D/GLW4yfrYdiEw+t1jBL9ff
+	 5P28z2A7e38qg==
+Message-ID: <e72d26ce-db55-42ba-876a-b69832661485@kernel.org>
+Date: Wed, 30 Dec 2026 20:59:33 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/ksm: initialize cpu_time baseline on first scan-time
- advisor run
-To: Hui Zhu <hui.zhu@linux.dev>, Xu Xin <xu.xin@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>, Stefan Roesch <shr@devkernel.io>,
- linux-mm@kvack.org
-Cc: Hui Zhu <zhuhui@kylinos.cn>
-References: <20261230074010.93307-1-hui.zhu@linux.dev>
+Subject: Re: [External] : Re: [PATCH 0/4] ACPI: prevent memory onlining during
+ dock undock
+To: Partha Satapathy <partha.satapathy@oracle.com>,
+ "Rafael J . Wysocki" <rafael@kernel.org>, Shuah Khan <shuah@kernel.org>
+Cc: Len Brown <lenb@kernel.org>, Oscar Salvador <osalvador@suse.de>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@suse.cz>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>,
+ "linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>,
+ "linux-mm@kvack.org" <linux-mm@kvack.org>,
+ "linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261229063605.3697802-1-partha.satapathy@oracle.com>
+ <8efaa3e2-e73a-44a9-a27f-d08128aba088@kernel.org>
+ <DS7PR10MB49900CDE3540B09EF55FDE9BE020A@DS7PR10MB4990.namprd10.prod.outlook.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -119,22 +129,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261230074010.93307-1-hui.zhu@linux.dev>
+In-Reply-To: <DS7PR10MB49900CDE3540B09EF55FDE9BE020A@DS7PR10MB4990.namprd10.prod.outlook.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam02
-X-Rspam-User:
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: yd74tuwgadb8wciyt7kndxo7yddm78sn
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Stat-Signature: 7eeohpdnf5kp7m4x6i4w9y37hyo4trhk
-X-Rspamd-Queue-Id: F169280004
-X-HE-Tag: 1798660655-235439
-X-HE-Meta: U2FsdGVkX18m3kCRiX4M7gNVQOCydbOrmAVivRO2l34KgicUHqZL8o0OfKBvLm6ZElUyZTD8Z5hnOcNSjsO0rE4eq64zDExVf+Sb0qWVNxFpUq9VbPdlrAfb9Nb2JCKYLiTtU1IHTeNawOatzpzEIloyMs/nKy0qsDIwtS40xjujiEel/tsZfI91TPkc/XAQ/I/eYkWMbExDifrrSkKVoAiFfFLeM9OZO6JpgXW5CsnEScDZmPbk3OPT3wAOQDOZ8Ugn4mDgBgKZm11BQR27+lnPgj/VFOH6d+kv4zxu5qbSh0TsQGj0Y/xWfSvQFDk+TCYCej1TXYsM0biJBkVimMOsTIjlKC7y5/l6QwgT0gYSPcPCw8zchZCv5s6r+8MgIqOItwTc9hZKaa94KtfYz7Da9OWrbDPOnphZIHIU25/IXz9Hqcx+Dnxhfvak9NA0sZx8WVZ7YDSRwt32RomJU8Z1eZ5jcrGtVPQ+aB6Zk0YTcRBLwIiCG5qVohI03L58x0LCmk4FoMJ9swrdtP3c00zdW5IY797Mdajy0TOb2wHzRP90faUJtXDRNs4AW8nhoRimuxY6QHXs6rO1SfYJGcdwOysWyJ2ERSw6rujkHzf7q7zmVB4NDr9ETw9ic/OKQQPsjRayU4MrSEVxbs+5U7bF7kPNgfDP1wWHXQgs0GwWSzSjDmxq99psa4efpZQkhPTS9TBBYoycUFc6lSHAOWMY2m0LXx8mn7unKYhKMmi59AoW7CK5MG/rKDp5iIYHdAtgMaYXDaF/ZiVeCRk8otHEzOsmV7qXUPWZnYGeeAecs9oh9/56NnTzT7su6XsZvj874OnElBdQZzSTsWcYhKpGnen5QXBrqJ3CHGiAfHubAHigoJ9ODIkiRNiwAdK7c8MvBLZKfG13rBFIejaVUZQMVywalW83+uj/PLQhq6nreFBeapCCZ4y3r0tIYENGvP4CDiXIu++bTohEkCF
- ec5/PRpA
- Mdp80ZZevzchIWmKY0RncLjJK+QlrLzeamFfGgU42MnhlF9S3wCtkIQUMXIqqjY6AyarCvgRiHsXUo3aAtSnVH5+Nr1EgkpJKQaHoaDX8yCxAF8j1VXqf0ePHEDipXno/qCQGBfDJ/WGohThs27qtrNvuGrF1jKbz0XNXwmmux0jjPbZeW1ccOsnPsOeL+cVtND8JrOZL1QYz3PyD6pXIza2C2BitHNU6BW50RAl9RMZP1dUM7lxSZPuezbcglheST4KleXLglgRDlGuPeKSeRUnINvi4FWchuK31gvYxbUNJHKJi5ZU56TdTnQN2JauneINVUMQHjOQ12o4C3HrQ3I0GdzNsFouZwdAhmu4LNYvI2jgaVbA4NZvshdkBA9DCur7swcFmrq8KSEbJ+Kxm0NAnj+lXP2DVTauV5mXwbYUhcJlP7bZ0pnqI5JeU4NcBcorvR1O4z9ufv8AGieB312ccaEirxwcMghYIuT9ZrVdBpC3MWjJqK4ItHMYfqZnG4uvPYe3X94grFRO1dwJyQVeK0DvpY+vBE4on5anw6ZfPxyE=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: 0F72820006
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1798660781-269376
+X-HE-Meta: U2FsdGVkX1+5MoZ9Hnz7m0kLPBU5dz1CTlSBLseCVCTK2iz36f2JeAeqfKq6bGWMMrUki0BEVlIPS19YS5vnCFHSsLReKn9413OGDmM/UcpPROcljCUhnSs6KJFCyQOpd92K+NA2Fgq9MFLMNpvPlaXyJwpbopvDGGcfY9JD5t/iFUSvYgHfottEbAnkVSp5bulO+eJhCD0cisKDduDIz8sYEJx1BkGx0tiq9yrDG1lhl+bw/dNeQTlhajtV2HRPlm+YkYz4lWLpLDjZvzCM2ZTsFzTyfF096C0lGq50UGl2BIkN6uH/CpT3vWksxUa2n79fYmmY1wFzmhluQg3z4lCL6KJQdNtRYhHMphARUGQjR8nRRc3n8XMM8d7eH7SL2Akf9+IBfrmsEwtRD1vbzMWvTea4wopJrtR198gAxea8fwpUcbEgJh6RnMnHNIX/RCYlej5bH0L8sJjJEEgZ8kbeAy3rQZA/JatrGQKY+fOCyQvOI7m+RODm1zf/T9kdKRzbaB7+IyYjiz4g319gRjMiTxbQJbI5PMHJfPaz0YHxlvNPzsvVMgtpydkwVb3rc4F91AWEHOnAtqsORcu275leCAgViUDpJZOKWmHyJlA6hKDPOTv75hvFUARSiZqBxGpPT7yoIcWa+jF/BxQYRUs2xTnFp67kC935a/g3getJ7QffISgn+8XqhgL4E4CRMKhddsqwfLimyyx8NkMmp29BoTIMG5azE2uEeIAm5sOtdg8qQ7rEBjmBISZfsakM5VIBlcmCN69HxUt2r5Li2sw4e0Pr/0cSVVT2uhSxWNVD9A4JUCt3QtfMxfNkKjTFpXM9ivGjmc2VZ8UaSXawQIgusXk4dKeYcXcGRA3YHZBqvf8fluNxmP6YufckCwwDFzw4+NxjJ7SBbtF0UAWpbPr7S/YQXBUVjElaIUA47AvC651QJ5xll/ciyaY16HoSO5kgjLAr9urePgfufAc
+ 0qI/kVuV
+ lWTO1jcMWOH7lAdD6S3AoBCaxzZaXX+KspG/4ApN2OhMutixM+CSd+hezlZibqZaV1zEt5LVdYd23fOcRN7Lj1DkdNSHwykbG/y9BbVDiskfIee3CWuG9CLV7LieyLwzxLXC5Fy4kRYAMb3dUxeHlbNd+M/0P1cuW5ev6q/688cPlzKCfNgFEbubUoqxD3WgaWQcP6hGUxG5CqLDxc9blLrbHLWfMgWU2AwNZ87LQoipAQ6ko9CvWJ5rxDhBeeAnrFeMtvuAoBAaKeF4OulTTLmO+3jnF1A5pAiuJY5rkkFH0j+qHGBs7nc79KXGiHXfbcvcZ5uwcKO6dtE2RrdX7VNZEAsR3LjfOFVNnipJGS0O1Gqtq12R6ARLOag9HxOH6sbxLadd8ei/FC49dgEfnd53iaKPoRSo6tBcNQz0QxbpXlZKRqKveHixUdLCNxzXAEdtfVusek7thQmdxYtTbZNiWsz0yy8A9Au8N8chkMxJDl02IsZ24Mms04oSfxFjUYoq7fvUeFLibW/u1sxY9vJZavg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -143,53 +152,27 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/30/26 08:40, Hui Zhu wrote:
-> From: Hui Zhu <zhuhui@kylinos.cn>
+On 12/30/26 12:38, Partha Satapathy wrote:
+> Oracle Confidential
 > 
-> The scan-time advisor computes ksmd's per-scan CPU cost as the delta
-> between two task_sched_runtime(current) samples. set_advisor_defaults()
-> zeroes advisor_ctx when the advisor is (re)enabled, but
-> advisor_start_scan() only sets start_scan, leaving cpu_time at 0.
 > 
-> Since the advisor defaults to NONE and is usually enabled at runtime, if
-> ksmd has already run for some time the first scan_time_advisor() call
-> computes cpu_time_diff = total_runtime - 0, not the per-cycle increment.
-> The inflated delta drives cpu_percent far above 100, collapsing
-> per_page_cost to 1 and squeezing ksm_thread_pages_to_scan down to
-> KSM_ADVISOR_MIN_CPU (10) from its initial 500. The second iteration
-> recovers a correct delta, but the tiny batch size combined with the
-> EWMA smoothing of 'change' makes the scan rate oscillate for several
-> cycles before converging.
-> 
-> Initialize advisor_ctx.cpu_time to the current runtime on the first scan
-> after (re)enabling, guarded by !advisor_ctx.cpu_time to match the
-> zeroing semantics of set_advisor_defaults().
-> 
-> Fixes: 4e5fa4f5eff66 ("mm/ksm: add ksm advisor")
-> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
-> ---
->  mm/ksm.c | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
-> 
-> diff --git a/mm/ksm.c b/mm/ksm.c
-> index cfa700425418b..9e2950b835b9a 100644
-> --- a/mm/ksm.c
-> +++ b/mm/ksm.c
-> @@ -365,8 +365,11 @@ static void set_advisor_defaults(void)
->  
->  static inline void advisor_start_scan(void)
->  {
-> -	if (ksm_advisor == KSM_ADVISOR_SCAN_TIME)
-> +	if (ksm_advisor == KSM_ADVISOR_SCAN_TIME) {
->  		advisor_ctx.start_scan = ktime_get();
-> +		if (!advisor_ctx.cpu_time)
-> +			advisor_ctx.cpu_time = task_sched_runtime(current);
-> +	}
->  }
->  
->  /*
+> Hi David,
 
-https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
+Hi,
+
+> 
+> Thanks for the question.
+> 
+> This was reproduced with a synthetic QEMU/ACPI test fixture. I do not
+> currently have evidence of shipping hardware that implements a notebook
+> dock containing a DIMM, or otherwise makes an ACPI memory-hotplug device
+> a dock-dependent device.
+
+Having a DIMM be part of a dock would be horribly broken hardware we wouldn't be
+willing to entertain.
+
+If there is no sane use case, not even real hardware, why should this deserve
+any reviewer+maintainer time?
 
 -- 
 Cheers,
