@@ -1,93 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 344A1606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 10:31:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6856E606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 10:37:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Sg09yh6+
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qo577KRl
 Received: by kanga.kvack.org (Postfix)
-	id 458EA6B05B1; Wed, 30 Dec 2026 05:31:02 -0500 (EST)
+	id 68BA66B05B4; Wed, 30 Dec 2026 05:37:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 409C66B05B2; Wed, 30 Dec 2026 05:31:02 -0500 (EST)
+	id 63C326B05B5; Wed, 30 Dec 2026 05:37:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 31F316B05B3; Wed, 30 Dec 2026 05:31:02 -0500 (EST)
+	id 52B5C6B05B6; Wed, 30 Dec 2026 05:37:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 07CEC6B05B2
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 05:31:01 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id F3A5F40B33
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 10:31:00 +0000 (UTC)
-X-FDA: 85600281480.01.12A8160
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 3A74880006
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 10:30:59 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=Sg09yh6+;
-	dmarc=none;
-	spf=pass (imf30.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 2BC106B05B4
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 05:37:43 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 85E52C0B67
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 10:37:42 +0000 (UTC)
+X-FDA: 85600298364.21.FB96EE7
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	by imf17.hostedemail.com (Postfix) with ESMTP id C043440006
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 10:37:40 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=qo577KRl;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf17.hostedemail.com: domain of vernon2gm@gmail.com designates 209.85.216.41 as permitted sender) smtp.mailfrom=vernon2gm@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798626659;
-	b=P4QZzwJFO26lApGiijMnVL70D5VpgnLyTmsQoInMB7wPJUZ49UyK6ZLAsSOq7OeudQEwEM
-	rOx4fJX8/RTC7sAB6COJEmMidHI58FOYPpWmajcqB2q3BvT5P/1mMYwSafbpHb+v9R9OpF
-	wEHNQIwYkZiWcwgfmqj/lZElY6JxFmI=
+	t=1798627060;
+	b=0jKuBbYy3cul8ke9EXu1RoEO3qYUoAaDdnVYjmiUELWGLLYgGjg8F7NTtbFdfqxGC0DHMz
+	sHcswQd8nE6H+1pTDtbBN+pS+WzC+Swz5Lg/XKp/JAxJTE66M3xbE9EjNJOAdvKciDyEwU
+	PDVUdEb9Op88E00ywsbFYNElLEyIm3A=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798626659;
+	s=arc-20220608; t=1798627060;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=YMfCXeLiLa/QEhmvnVNwFw9h65/4SimjxJXRPoRqWKk=;
-	b=IQsUDfKIaOmesmPJdIanWYTJ0ubuaMMSW83ZBPzA/eD7u3Z52/44v0/9HNNeciWJRZU2aS
-	kVDJttrKY+p3mLmrjROUTuKtVQT+aUPB9w54EEC+awBfUVJlbileZoWJPA9J+VzIni56RE
-	3PRwlYWgUyiK3OKrKlXvkjrDmK6EcHg=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=84Bs0lX5La9nC6Pd/lTQqelbQu4GXERGtLr2WBCs/Yo=;
+	b=r8X4wNBxsw5eQ3mGV27YPqDvsisfROo2Ec7BETmS+4gaOU9PPCsy0Snnn8SfjwKtzKW9VT
+	kJA+VlTvGz019FEIxsxLWVABbtDUKDDDmJYJOHr7xcAMrfo+pB4j0fxPP9vrsMj2G3xlns
+	3nhsbvWv+hg+EnrMu18sWYOyJz0Qn3A=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=Sg09yh6+;
-	dmarc=none;
-	spf=pass (imf30.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 66D3E42DCF;
-	Wed, 30 Dec 2026 10:30:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04A5F1F000D9;
-	Wed, 30 Dec 2026 10:30:57 +0000 (UTC)
+	imf17.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=qo577KRl;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf17.hostedemail.com: domain of vernon2gm@gmail.com designates 209.85.216.41 as permitted sender) smtp.mailfrom=vernon2gm@gmail.com
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3bbdb234b1fso2978227a91.3
+        for <linux-mm@kvack.org>; Wed, 30 Dec 2026 02:37:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798626658;
-	bh=YMfCXeLiLa/QEhmvnVNwFw9h65/4SimjxJXRPoRqWKk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Sg09yh6+H2c2Q1zPk94BVPCEgHil1TGnLUV+TKKkq5/CZ4tAkOFS7gWMhvUC7tSK1
-	 EqCvvuSCxqSXjdetOLWtrkTJO/c2TF2O/e8/gxFvtPewM8OW629OQdUnAzxHQqx9iH
-	 KMyE1NYWwHv0HBohxQh1SDwgqF9K6ZvccymiPojU=
-Date: Wed, 30 Dec 2026 02:30:57 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Michal Hocko <mhocko@kernel.org>
-Cc: <linux-mm@kvack.org>, Robert Kolchmeyer <rkolchmeyer@google.com>,
- Johannes Weiner <hannes@cmpxchg.org>, Shakeel Butt
- <shakeel.butt@linux.dev>, Roman Gushchin <guroan@gmail.com>, Muchun Song
- <muchun.song@linux.dev>, regressions@lists.linux.dev, LKML
- <linux-kernel@vger.kernel.org>, Michal Hocko <mhocko@suse.com>
-Subject: Re: [PATCH 1/3] memcg: make MEMCG_CHARGE_BATCH page size aware
-Message-Id: <20261230023057.7c87a621dae0c664ae272de7@linux-foundation.org>
-In-Reply-To: <20261230095927.237372-1-mhocko@kernel.org>
-References: <20261228175443.1531068-1-rkolchmeyer@google.com>
-	<20261230095927.237372-1-mhocko@kernel.org>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=gmail.com; s=20260707; t=1798627059; x=1799231859; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=84Bs0lX5La9nC6Pd/lTQqelbQu4GXERGtLr2WBCs/Yo=;
+        b=qo577KRlYqLUnAb9pqz2ZlkCYkcgYKyTrf5LoN/E/+qFb7KfRWLnIkdk5OPiedA/iQ
+         19yVsmcHoR2flkEwoCi/B7khhPQV4QTKZaTcf+mObCRZ8T0tnHOz4VC2BTnYbYku3IsR
+         8XD7WHU4Cpqs1hbSZ1Tj5A0/eeNxnW27mR6EOQQllp2kheS1oD1l4fk0adJu8uMR59s+
+         qPkokIwgwK861SIX+uDP1EQKZ+WtfLENN+tY374s6e8jja7XRD95ZeRqZQyTik7XZXnF
+         iyGktjrPb/xALDatE2DJCib7ErB9uShn4v15k1vSX2QjyY9H88Hzv2EK1t24XmUpRJeg
+         /fRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798627059; x=1799231859;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=84Bs0lX5La9nC6Pd/lTQqelbQu4GXERGtLr2WBCs/Yo=;
+        b=kKN267UbcW/JzhCKuG/sZg+s18UWt1E/MgAXpkf23PwJVZSRR/zWsJny6RlOoaiPJm
+         3Fp+mGYS1Q0Db4ffmoscA7KKBcjmQFmVYE0AsGR85mmKneJXHB2RkLOf48w/9qgSd2ZZ
+         igwOZ1frel8+skf8pyFda9cWH1bzKMiJLCwZUAIhgfgG9S4Ivt5ho/t1UxYQdc4Ygzoh
+         sML7bpYArfSgcDrsM5SIJmFuJY+clWNREnmDf8yXnPL/dVcdeGy/MyTtNoSTuxZAbqjF
+         qwapEL8UMQJiQVaDbBvFz+/Z0+dWA9UKEqo6sI3MvCKxe2yF+Tr5mMvcoKhB5ZILpbyL
+         RRUQ==
+X-Forwarded-Encrypted: i=1; AL+hErEbt1RVVteQ31dhR4Zdz2xulktrDnIC+bpIE519hgHvVdeJtuCvktp+RFEyB+XmPfkgYBxxJT4BaQ==@kvack.org
+X-Gm-Message-State: AB4q+uGE6588zGUcY54VtOg9WX95DySJMvb1tElrAQ+NlZWUGG+nC3Jn
+	ppkoHFMgGI3H9FyOGRqDWoQF9f7ZHLd0Wa2pRH35ZYkh/sxRt5Po4mqV
+X-Gm-Gg: AZFdTZfxPpznpZzM9EKa6MD8cPFTbzgskYqKiekFfxGxWhZEcYkSihelix/gQ89bSfr
+	jimYz9kSZ4RkZOCk36Iq01DyoaRswY+UGdX7waHxi6M2l9xHNnuI5TTHo52cmHbYjTkRQyHPl3n
+	VhV4GJA4TKX9dhmCPhdeACh0tmjGc6rJS+NocOfBhq5y8WsLT+P14IkwOQks17k9dcEGkd8EQVE
+	FjBqApDPSghPqKg8wKMXWueZwB6QNthYdZa0weunDqJQa92hTxidwzpskx50ycwlqg8BpYdV3LU
+	a3UCezo1Omlh67KKpDQJ8FpFX1h0hERLg2o2EucsNrNcJweMauSuTLilzPtnxGSKY/J0t4qTW1T
+	SNh7FXsnyJjElKfN6R8cZ8MrhnJ9hQax5kt5kWrPESCsNvdoTwsf9jOTenYnn6JYhfFEhFyibll
+	vw6lUaSkST0ODefPQvk3D0eTGFDl+bXafqfT87nc9ez4kE6QHqKNUBppBiWSocfX8xLqviTTwmx
+	waGI8xKdvCtqX6YUdhGMcoyoJWsMNPqHtmmMyX+Sl7q2BE6xPDw3QOKWY/f6RmkeOrHi5THUHbN
+	gBsRkz3t9ow4Z7Ewhbdg2iBb9UO+K3CIfT+iXM3JvLxzc32sqgBZT5QOLkOZgE7hhA2A6AFgbd3
+	DmozWw65qGwmW
+X-Received: by 2002:a17:90b:288c:b0:3bc:453d:e2f5 with SMTP id 98e67ed59e1d1-3bc453de474mr10415448a91.30.1798627059480;
+        Wed, 30 Dec 2026 02:37:39 -0800 (PST)
+Received: from localhost.localdomain ([240e:b8f:1df9:a600:c693:b19f:ada0:748])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4a09a5358sm3608705a12.6.2026.12.30.02.37.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 02:37:39 -0800 (PST)
+From: Vernon Yang <vernon2gm@gmail.com>
+To: akpm@linux-foundation.org,
+	kasong@tencent.com,
+	baohua@kernel.org,
+	qi.zheng@linux.dev,
+	axelrasmussen@google.com,
+	baoquan.he@linux.dev
+Cc: hannes@cmpxchg.org,
+	mhocko@kernel.org,
+	roman.gushchin@linux.dev,
+	shakeel.butt@linux.dev,
+	muchun.song@linux.dev,
+	harry@kernel.org,
+	linux-mm@kvack.org,
+	cgroups@vger.kernel.org,
+	Vernon Yang <yanglincheng@kylinos.cn>
+Subject: [RFC PATCH] mm: mglru: make reset_batch_size() lockless
+Date: Wed, 30 Dec 2026 18:37:25 +0800
+Message-ID: <20261230103725.3728042-1-vernon2gm@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: rijpf8yknid94xqpjdw418ap96pfduwm
-X-Spam-Status: No, score=-6.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: ubh1a6ju9kwyh1i3dw5iirxpwsktqxpf
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 3A74880006
+X-Rspamd-Queue-Id: C043440006
 X-Rspamd-Server: rspam07
-X-HE-Tag: 1798626659-407710
-X-HE-Meta: U2FsdGVkX1+gmmOH1sHDEsfwJlJNdeq3lpaSRcam2OnFQlBH7aaMXOupb2eBsMgABXmYGNi+dkDZqwfApth24U+I1P7vpNxMixVgJzVgtTYe4hLZjv/muS5v1CJORytA46NpMI7rS2/dkySX5MIgMmkdw8R3H5jZAedCrhUh6A+dsr+UWhGGI02HmY5nvHESfVze8pZ0/PbEVKWKEPg5fj5kfqbR9X/464tSzBiknHJfU+uTdN0iIz3iBkHGZyx2By68IvhWwQjUbfakHue6FWm99ruFpqHRtHTlKGVF27BOSGxDTaTuCRx3/kRLQU0ue2somTviTeQn1nIqu+7oiuZA2vCsED6nXiBPMPAtolPyoR9DNznbqy/KieA9ASVUGeV5PCYFazaob6svT1N37gyWOZ1fdKmK0zMChlfKBQZsUQCMOoZdANpWzKzQTo/2LsIuFuW8Fq11X9TIEwKchQTFngRDEsKp2ZggkOIkdDpcuT3X/6g94BvVrA395EGbV2mGlzWDQzq5bkxqiKb61yhX1wqEB8AFOk/pcHhTrXBgQbvMYWtsqsBpvEh2JERUNnJ7lS6Ps0QhgaGMGtfqbypCC7R4iE7KJVeSiMgWBY4Y/7nosymza66lUWMUnmyes7cn8KWYzwSPbnNXyw7qj2uurbELH6KYKlJZ10u293JcWllhSdsD3sGWHSzW+rswhEiUEitbeb3XZ+id3wtnDHdLmO8GzdGv0MtJxgx/XQ18+HlgqWyKpVdxcCXivQE4YQfjKdZAvgDuAwKeOJrlqZtsFmiCDOclXYvaDjd3g9A3XszRYpngmebtHEd9L51mV273/1/fZb/TYI+HU4CW2q5iGVqP89OaQpCkBVPQffetYuw5/VVAlthwrH1jAZl0AYELWKcg/IqZYV1g+Ie4JQsjQXtueHlZoswtsctpI4whqtzM0WZISY5mlvzcDR6ZSPL7+y8AEg45ltPMKdX
- 8XE0h7Rn
- ww7J1i1vABXRTSpUPzz/LPcTv+2GHbFA97WtkDiQMj9O1uVDWqy574YH2pc4UM3cXSlAHI16q2E2ZHsmBRgeRsnz0oYd5ahxkGs5KMC2A5dHlWQemu47Myy0a9sN6nQepihbPp2c4t6Z4+zTttmfhmy4Vgs2apKZnWQzSOOjthiwoAArx4dNFgHyMRnvPj9FsKodlohP7BvA8ghWMdhWQ+xxY9ZP1SZtl6pIRSO/vLvRQabq40/tyi0oi7tu3/rZBh19AskViMcEA/r7W0tPSrC/tzHf231YVhDDQ4jHCLg6muqcqg5Eg+bMhJsLI3If/7652APthtrHFYJsZ++kNgV1nUfNB/p/vyMK5l+003f8r0cbsUtVyf+ZYtEi7ZstCGeDeT4odndKt5ksgoH8JI3G42vmECvLSLluxcNcbeJRZGTJ4am570xDgGswRodhO2FYq6VHsFtlr7r+ovX3TBCirPMzQ7fYz8LDDob+fPMm8DvnxvZ8YwbWLU1Z9DZtg3+bQxspbuZ2ThNKukpZbUJXjd0OnXHbzjMC2q/8phkxRqAA28Sl0xDIFXw==
+X-HE-Tag: 1798627060-499097
+X-HE-Meta: U2FsdGVkX1+a6q46Gc7g+yRLjm8DTLBgtLVE2HmWQDzTFabCVvfw9OCJuE0eFjZa3DZKMj8cyCkF2eG+d20mrLLwy8ZXFmi6+86EpkuEu/PbQgAV6BYrLplMY8Wwu+YXrBPuVFmhPaXZqcU6rOTrnuJfdLBhFkJYEF1ofzMs0Nok3jnhQuoQC6OLhGySe/EUvdywTdkvpdodc4PralZ1jd9Eo7+D2zw4daDPbL+zDOUtmUaZ0W8zYKK+2JQ+ghFfi1ZumpX79DTFLRgR9KeIm6CVePt0seo8DtOgyinkk0g9Rh7OToW+EefEhnFqtgHJ1GGhXk8t7H8Y5qsRKFuxlih0gVb6mMYy5bhRhHhSSHqdcheXSiaES0+X+vYVURZMUvw3Ewjr85iYXFNp3Q9cseyBJ1KAUWf+Vv6G4SeHh2HSVsw+ryqjf4d8OqFQqrBQ776NL6tD3psUTR+nUoTadaPRokeXwhPfxDi+GVERx6KxRcZzp5Uhptn15u2CXGV2ZpFR1OPuOdcqMPNDBL+uI8/VSZpKtGQDfRpsUn0Z9ieZTgZcSocs3d8r/fHJjIsS/dOqArirQByw4X6fv7FTvP7vG+1GKhJv1y8y3lFCHecMfqQYB6535acsADhOssIhL6ycA4SJMpuq+5DdJNIdCR/9auGYrcfEFXl50nvE3hogkxXDPfzgzsViEGz4YnEjCVpA/eMTJwCYSbsH4+GXg4EhMGc9/Z5XZOF3VgckVKTDATKArT7MVSlD48w/tZnY1k/8wvJqQ4gr/mZhRa7xxtTU27/b1D/xLfTJgjj+ioMa4UHtjEOxX/Vm0IH7O4HTdbhcjKVaMJnsYc33zLZBMvSisclUMTB5YeVYRl7kfYnuSuktk6u4jU1UTIIXI3moeZ5X0Dp5PUrtzLOO+Nj2Ra23OpiwUwD7O/MOQbhwSSiZPFHtUp0Q9lP8cWPCjFAWgze2qLfncOvz19SLPyG
+ tcCcYR34
+ ezcapwkozsROLTn3wJog7/2K9zPyQVLgSrGVrIjvljl4ByUA3DJblpycBd1/nGMJ1bX7lgWBgeK5DeSeEHmLuCedzRthl0Rt7/KNaESNemjU5Xt/rkrUfGi6YSYOBYYk+LZmdDMSiMqDGLu6UTzcRk3CqAY+nfx3dsqBRv+dhmotML3kQZJgYBcrfzJSlmYeM8E+TbqMQv+jrDmqfpfGTzhTNYdQM/fNcSZj0ZUQMmZEQB5MOpQwDa+zEOkz643BrdWP/PROCEz4uNVoMtMWcA/6eVRIMjAS6+SQl3nwIhlf1l+1PHEeJv64gSgGeqp/UNKgZhsqbwwjsRtO9TiqZgoW5tIQkjiQ78DOoH8ZDE7/zrUxpAbkt2GHInR8hh4bOgXCDVkg/KRUuyrOHoo7sg/mBgYeppcaL3vkt3rkstPjXt6xnDeycLasvn/uxv7RKpSrU3I7cDk/tGhc9gftf2W4ccBmOletpt7CfBw6RbPeCAJH3LBmcF7p6kAFCYkqLzsyB02AEYw33ZfiOQyEbOdw4cwbXtpETVKggJ/r/KpfQds6VpXQcrrzhUk2b3YlWEW6Bmfp6QWTepxh3ldNGLj12Z4PGY3jgKJAf+VPTFnffJjV9T3BnHDy20in8IvTF7cxkG8d6a3f3Uj1n6asaiKMgPxw07VQshHS0mUeN+8CH3rrbK5NlTCKr6zjjApWdR8kM3oSu1kbZhxM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,54 +133,100 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 30 Dec 2026 10:59:25 +0100 Michal Hocko <mhocko@kernel.org> wrote:
+From: Vernon Yang <yanglincheng@kylinos.cn>
 
-> From: Michal Hocko <mhocko@suse.com>
-> 
-> Robert has noticed that their arm64 systems with many cpus cache
-> excessively and this is especially noticeable with smaller memcgs. This
-> causes a bigger discrepancies between memory.current and memory.stat as
-> well as cause early OOMs.
-> 
-> There is no specific reason to cache 64 pages. This turned out to work
-> quite well on typical 4kB page size systems. With 64kB pages this is 4MB
-> which is a lot even for systems with moderate number of CPUs.
-> 
-> Fix this by making MEMCG_CHARGE_BATCH page size aware and keep the
-> current 256kB size so there is no difference on 4kB page size systems.
-> Long term we likely want to make this more dynamic.
+Since commit 89f1c798647f ("mm/mglru: make generation page counters
+atomic") converted lrugen->nr_pages to atomic_long_t and
+commit 2f024fd54c2c ("mm/memcontrol: allow update of LRU statistic
+without holding LRU lock") introduced __update_lru_size_lockless(),
+updating generation page counters and active/inactive LRU size counters
+no longer requires lruvec->lru_lock.
 
-Converging!
+However, reset_batch_size() still acquires lruvec->lru_lock via
+lruvec_live_lock_irq() even though every counter it updates is safe
+without the spinlock. This causes unnecessary lru_lock contention
+after each batch in walk_mm() and after lru_gen_look_around() in
+evict_folios().
 
-1/3: I'd still prefer to restrict the 256kB change to charge
-     caching, for the reasons mentioned earlier.  I also see that
-     changing MEMCG_CHARGE_BATCH will alter the behaviour of
-     bpf_proactive_reclaim().
+Convert reset_batch_size() to run locklessly under rcu_read_lock()
+using __lruvec_get_live() and __update_lru_size_lockless().
 
-2/3: lgtm
+Signed-off-by: Vernon Yang <yanglincheng@kylinos.cn>
+---
+ include/linux/memcontrol.h | 12 ------------
+ mm/vmscan.c                | 18 ++++++++++++------
+ 2 files changed, 12 insertions(+), 18 deletions(-)
 
-3/3: lgtm also.  I like that it also handles the limit writers and
-     avoids the unbounded reclaim loop which I was concerned about.
+diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+index 886ca2fe6210..29bcdb2f77cb 100644
+--- a/include/linux/memcontrol.h
++++ b/include/linux/memcontrol.h
+@@ -1568,18 +1568,6 @@ static inline struct lruvec *__lruvec_get_live(struct lruvec *lruvec)
+ 	return lruvec;
+ }
+ 
+-static inline struct lruvec *lruvec_live_lock_irq(struct lruvec *lruvec)
+-{
+-#ifdef CONFIG_MEMCG
+-	rcu_read_lock();
+-	lruvec = __lruvec_get_live(lruvec);
+-	spin_lock_irq(&lruvec->lru_lock);
+-#else
+-	lruvec_lock_irq(lruvec);
+-#endif
+-	return lruvec;
+-}
+-
+ static inline void lruvec_unlock(struct lruvec *lruvec)
+ {
+ 	spin_unlock(&lruvec->lru_lock);
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 1dfc383c559c..1deab2184ea3 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -3796,11 +3796,15 @@ static void update_batch_size(struct lru_gen_mm_walk *walk, struct folio *folio,
+ static void reset_batch_size(struct lru_gen_mm_walk *walk)
+ {
+ 	int gen, type, zone;
+-	struct lruvec *lruvec = lruvec_live_lock_irq(walk->lruvec);
+-	struct lru_gen_folio *lrugen = &lruvec->lrugen;
++	struct lruvec *lruvec;
++	struct lru_gen_folio *lrugen;
+ 
+ 	walk->batched = 0;
+ 
++	rcu_read_lock();
++	lruvec = __lruvec_get_live(walk->lruvec);
++	lrugen = &lruvec->lrugen;
++
+ 	for_each_gen_type_zone(gen, type, zone) {
+ 		int delta = walk->nr_pages[gen][type][zone];
+ 
+@@ -3818,15 +3822,17 @@ static void reset_batch_size(struct lru_gen_mm_walk *walk)
+ 			int delta = walk->nr_activated[type][zone];
+ 
+ 			if (delta) {
+-				__update_lru_size(lruvec, lru + LRU_ACTIVE,
+-						  zone, delta);
+-				__update_lru_size(lruvec, lru, zone, -delta);
++				__update_lru_size_lockless(lruvec,
++							   lru + LRU_ACTIVE,
++							   zone, delta);
++				__update_lru_size_lockless(lruvec, lru,
++							   zone, -delta);
+ 				walk->nr_activated[type][zone] = 0;
+ 			}
+ 		}
+ 	}
+ 
+-	lruvec_unlock_irq(lruvec);
++	rcu_read_unlock();
+ }
+ 
+ static int should_skip_vma(unsigned long start, unsigned long end, struct mm_walk *args)
 
-     We can still exhaust the reclaim retries without ever
-     acquiring percpu_charge_mutex, or before the queued workers have
-     run.
-
-     There's also the possibility that a charge initially fails at
-     a child's limit and subsequently fails at an ancestor's limit. 
-     We've set drained=true, so we never attempt to drain the
-     ancestor's other descendants' stocks.
-
-I'm looking at building on your 2/3 and 3/3 by unconditionally
-performing one final drain scan immediately before the last counted
-reclaim retry, bypassing percpu_charge_mutex, then waiting for the
-outstanding drains with a timeout covering all CPUs.
-
-I'll get something out shortly.
-
-> Cc: stable
-
-stable@...
-
+base-commit: 1d13ac1521613f14596217d28de93389b3cd2924
+-- 
+2.56.0
 
 
