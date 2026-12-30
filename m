@@ -1,117 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1FEBD606A684
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 15:52:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7C05A606A683
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 15:52:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5dKYnzO
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=b91MHHAs
 Received: by kanga.kvack.org (Postfix)
-	id 26DE46B05B5; Wed, 30 Dec 2026 10:52:01 -0500 (EST)
+	id 700006B05B2; Wed, 30 Dec 2026 10:52:24 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 242CB6B05B6; Wed, 30 Dec 2026 10:52:01 -0500 (EST)
+	id 6D8676B05B6; Wed, 30 Dec 2026 10:52:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 159626B05B7; Wed, 30 Dec 2026 10:52:01 -0500 (EST)
+	id 5EECE6B05B7; Wed, 30 Dec 2026 10:52:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id A7F6F6B05B5
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 10:52:00 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 1469DA89FF
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 15:52:00 +0000 (UTC)
-X-FDA: 85601090400.16.5B785BF
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 4DA974000E
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 15:51:58 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=U5dKYnzO;
-	spf=pass (imf01.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 3A7836B05B2
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 10:52:24 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id AD32140147
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 15:52:23 +0000 (UTC)
+X-FDA: 85601091366.21.E38627D
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 9BAA9180002
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 15:52:21 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=b91MHHAs;
+	spf=pass (imf16.hostedemail.com: domain of catalin.marinas@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=catalin.marinas@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798645918;
-	b=v+8PdTA7Q1Ozki1bWxCwSGOCACANc8q8DlW1bld3+5lUw88pOj+tQZUBV80BMysuI/9XLW
-	4n9vo3vGqRnAnJodpLqKzgq130BkxaQhDACSDuE943H4yOTkHiwwjyU6Kciwhga5bO4Eki
-	zONQs0C3f52exXIO/Y3bW5jv5tS5qOs=
+	t=1798645942;
+	b=0pJuNUYq/Dc3wST6/Vi0O218EGt2vl7LMw46jCHDXO+BN7iHc4x1F8zi50JVikKN9hgy4f
+	0/x3eKgL3+QiHGghPQCW512BjxUfb1V4U6Ll5LdIRx/97Vo/9vH/yjGE0t0c2CzSnjfNcv
+	GMuOWTMbnZd4Lzf+1oMgNkWVq3QajVM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798645918;
+	s=arc-20220608; t=1798645942;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=gJBa0BDmAwGkHoVU7MxDxqiKRa6bguM0KG6hXvCGbxc=;
-	b=n0MVy1Qjp+hu0a5OMWDTSVOH0EPNZ5XwhU4WmzlDCXUxFsF1kNsj977SnTyo30kZ/koEuc
-	jamwaBlrBQBd5aEodq6KF6TBxOE28RYy+qREN713VSzrY1xIeddey5/abMSJfTzPE+XNik
-	adgiziVGRIRxS6nrsUSEJR0jFMEmFfI=
+	bh=/BxAscgpkjKDwnuz5zrLQ2CdUsU/aAsR9OUN1uEVjas=;
+	b=RegvXFOoBYQkyMnefJXHm4EJj10joLWiDw3PIv0KBjbzm6CRvLwT6CrnMTaaH0lvYYBDmj
+	OiLB93hNaRYmSdZq2x+El0lo8x9emHCThQzMMGs8L8gxTkaz6oh8vIXJcdNT+PzvYKvQ/K
+	fLLpe8pJu+0L75vKV4unRPta16v4ZFQ=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=U5dKYnzO;
-	spf=pass (imf01.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 47EAE609F8;
-	Wed, 30 Dec 2026 15:51:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7450F1F000D9;
-	Wed, 30 Dec 2026 15:51:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798645917;
-	bh=gJBa0BDmAwGkHoVU7MxDxqiKRa6bguM0KG6hXvCGbxc=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=U5dKYnzOuFZj5VpWUGtUV82GlHXGq1eQdorTW+AfgiRWJIQTitGDBtrr6DKvOLEmz
-	 6dsIzMSEQSJNjs9Aga8Fm9Z8zi312Yi2xV2GVLknFmTNk8rf3Ucf32W5AZJ3j3fvFm
-	 /LE7JG/2czDMNl7l8nutRmB7idOxnd1XeNNqYUI9KnJjAtJ2YxBLrOgFB8VVRClza+
-	 iE3VPnLFln4GrhmR0LUvWo4RLaQS+hhdU81mXymeO1/8t+kX70USwUSuqOKVBrYjp0
-	 /IboYwdeG34BNcKjJttQPkHTabJHqkEmTG+qL/2X0BqaN80GyC0LBeDnc0cwizYi5X
-	 MMTbExS8uHLUQ==
+	imf16.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=b91MHHAs;
+	spf=pass (imf16.hostedemail.com: domain of catalin.marinas@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=catalin.marinas@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8EF55497;
+	Wed, 30 Dec 2026 07:52:16 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6800E3F673;
+	Wed, 30 Dec 2026 07:52:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798645939; bh=avCp38z1ypgZ/r4TQ1DrePHOXzs+KQRllaVqmbZYesE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=b91MHHAsuAGZcq/Wmmswe8Gr4jW9Q8UYod50R4YL4Ob0W6/WZjQbAe33d29cB/+sR
+	 nv1gbWy6t8uAefKqg6sNGuTFOQDZoB6lTYFRt2WyPcZsTE7N0PYyxqeFfG4toYINdK
+	 Yqo5Fi/ZCCKTz4sT9fzmr06xtHSicwosTnWCGLb4=
+Date: Wed, 30 Dec 2026 15:52:12 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Linu Cherian <linu.cherian@arm.com>
+Cc: Will Deacon <will@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	David Hildenbrand <david@kernel.org>, Dev Jain <dev.jain@arm.com>,
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+	Nick Piggin <npiggin@gmail.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org,
+	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH 1/2] mm: Clarify size/leaf level assumptions for
+ flush_tlb_page
+Message-ID: <azUorM4zp9D7Sefb@arm.com>
+References: <20261222044404.275475-1-linu.cherian@arm.com>
+ <20261222044404.275475-2-linu.cherian@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v1 3/7] x86/boot: skip huge page arguments without a
- value
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org, 
- arnd@arndb.de, bp@alien8.de, dave.hansen@linux.intel.com, david@kernel.org, 
- mingo@redhat.com, pratyush@kernel.org, tglx@kernel.org, x86@kernel.org, 
- baoquan.he@linux.dev, catalin.marinas@arm.com, graf@amazon.com, 
- hpa@zytor.com, liam@infradead.org, linux-arch@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- liveupdate@lists.linux.dev, mhocko@suse.com, msalter@redhat.com, 
- nivedita@alum.mit.edu, vbabka@kernel.org
-In-Reply-To: <179861776034.2345675.15821874751270080741.b4-review@b4>
-References: <20261224202839.438231-1-tatashin@kernel.org>
- <20261224202839.438231-4-tatashin@kernel.org>
- <179861776034.2345675.15821874751270080741.b4-review@b4>
-Date: Wed, 30 Dec 2026 10:51:54 -0500
-Message-Id: <179864591419.942462.11589336095605352372.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1062; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=4VOac0RX3jorRdbWQNZVN4Dp3hHzyzBFke39nMFDV9g=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrNSiawO3ADrW7/hJLs70NaX4eEGP9xAfk6uUeH
- 10Jr8gfcfiJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazUomgAKCRC7dyhM23N6
- 3vZ6EACDVWi9mSSeNQPoXTug0MoVSPaenMuRIWjNK2oshEF0rDY6PbzSkBkpfApu6IzvF7jccJ7
- SFunXqFI2vcUB2MkSGeLhVGOUxNZuqdQMMKRNq6K7AlZPPZZNaqRBsOss+cRAc9o3gZ86elc9Zs
- C8UB5G79YUra2q2r7CPTBKjz7DIZcxxPVIeeFqd1GtzTmt5FQVV3j9LjSc6VY0PhrnFY8q3m0OC
- ZdmtbBj17jw4m5BE7exDabeBryZGF9zHxIz2F4if4BKddS+3MQd0Qa+uPct4kxt4cEWRRNSH6jC
- V7UMtTQoHJe5DUJ0+5PhWnMRRdGb0hEVtTO93CHjmKgupPgt/X6WsgD0qgmsoTMagwSLLQRvf+L
- qFpKAP94+QEbj6uklksg0vK8/TKkisjZ/s22Bmb+XKsUgorJs2OU8xHSFLkQSoSkaDuPJKt9Oz+
- IXuQdxlEboxSzQvh68jUPORDRvoMKuklTuOBB9acLPQIsembrC+KzBVKn3rwYuIEhK4ivUV7MUT
- mdfoZbiyPvXjeLiBcqL9kbcWk30RyBU222q57wCG8GXznYja+dRDEZaSdxQ+ZkyrLBF7IA1S2pB
- xlSSDkg4fKi//p4oA0kTeJGbfeDthto9gInxzR3cportplqCSntbPXjq5yci9C1Iwa9y1SVtfUe
- t/bj+FHzY33VQ2Q==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 4DA974000E
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222044404.275475-2-linu.cherian@arm.com>
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 9BAA9180002
 X-Rspam-User:
-X-Stat-Signature: akd7knocwozoeg3bs7hemyh5yfdsn8ng
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Stat-Signature: fpctrraita5w73zu69z56hoj6w1rfsog
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798645918-324548
-X-HE-Meta: U2FsdGVkX19YPI9GwKMn4PlRn22SuQzSVu9r1Tko6Hf42QzO+HRU0QBLpYDZncoqdLb/hN/VQRlm8A0qONqoigzKiibPZ6zJDj024p5WvAprFp//izJ7k/iY9ANI1J/onv+9Ujg0p20S+D/P81aPnJWdsV4W4awUn8OyZ2qbeWyucMissXyhjeYJWz9o4GIeeMLZyr5RuvZwNcewxFU4bmK/G85d3Mh4SY+8hIpoIjsazx1O6FwRmbizqq0eHUDdw1X3SP0I/REZeYjKyDwY8k6qae/kPxFckj0/5ObyhmBuEFL0orXYHn2iu0tzz9Djnq/3tjmX/HzoHGOOSc+aCXzbNM02H4f3oK3svSPgYzvYBuG1S7D5RrmjqvknpxDaK1TjRBG35hxGdjJjsxsohyvVYYXxXLJTV0buS8p2bKM7+a/amYsYDmR1iIIAoquhOvji7Tb780JKSAGbheShX9IaGZOTy6YvkloF79/l/NzOLmkHVdXRuN1HzqEj1ZLc3ucsaGH05wGALDU0uWFlL2r1bXRnf3mkyWBBtrtU+aPD04eAa0jAG1+xE7Os6/i/2ktGxFRN0GQ088GMYRKq3DMKDqMd6MV2LD/meRmiiWUCkjIB423xuX8wL72B3cmOvhvtaZz65odmLwSPJ3wHN8gCZT6DmV05Su45DGB/BpuU5f8gqBuel3hQinKai8CmsvZ4DmLApMlRLdsVh8u6c5nd9OdHLDADyUmeY4wX3SXMXDIoplhthqxPAHQDPbDjyZvQRUvkcw7L/1dcsnqlUAc7zI1vrbAEem6CcceKZ8mOqIUTiFgKlIs0vEfQ3NZAFHCkVYJfiVtofcyfbQegl6KUzp4pkPi7+8h+Nf8K8cHkgmrJRIFBbE9snjywX8W0YqWkmSXTqBrj+Pgs0qPJEN+MBvnkzUJIPvJ9F4X73XBoFZAFmCv/DszpfxdHACUCG7byEZJiQh+S9eSNZVo
- MDnuew3w
- XStL4AEhD9DMLFtGTizy6bbvl9zS6WgwzV8/S1srbIMg4kQcRYgliKkKgF9RJnCHW0XHyYNAWbN3zEF6cAkKfgUcx3fz6tbXq/xuwOpNKK3vRwpzl/qW+C1t7hqT5dcZ6IBaNIOg/S9Huc6O8Wgyy8oMLOlz1vuK/NfNl1JqZPhwINaahw/qfkTqbwuc1FO4kl8xaN1Jopt845EzQ+9VRrz2HIDdAazSmWysDBD8+OyNJr2dKswx1fcUSnd/eKYeQ/8x+UEeMeXHem+uRXqA7B1GvinraNhZw1iIUjfFpVMddedCE1/iAWFPavIPd8st09XSMRyRNCgkNXgOdijD25nfIgO4uM/BVZXRWCz3T0J08TnCCDSmvALv74pkzIeMfwBIc+4PFDQs3yvNuUzm1L7jlydaRDF4FtYpgPDWnKN49EeAR5QUZdADMIgKWWJ66hvkfkQFsj/TEbpawqI/z7tVAPA==
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798645941-469465
+X-HE-Meta: U2FsdGVkX19IQOkRBpzQsJtxxfBc/Ldo0cuu4SAO3emTo2E0qqOEf0Uh6k3v5RVVi6sryXoXmpLqjqHwn2k4Lxn/Az9g7abaOg5QJJnp7qKK9VpRzpCbhaT/oRFJviBYti00kZgK1CxYcOjkSxwH6RyZ7OebvV2AMaYyiwqbDOBICYZFnT+BPYxPh44RlfCdMVBjOoTOowcTZq5VkLtIu3y6rRCYm+07k51VuL5Ueh1P+YXX+Dvqq1g7rAZ5wVFeuWgiYh6j0pzTI2TeBMSmBva2GMTqfI3XhmdvZUBLprCJBokYjx9H/hN2zO+78vdad2CiKDYxmJmVQgSqor3yxlhxaEVFKv78JK/Zt8qWfaVjcbujxTVdfK7JH1uap9ee1xsCT+9+Imojz12O9bSrXm8QN4Toz8rRiXipkg81/Zc0+lpcKZ9FHjKN5qjixU1DYMFJ/6QNjX4awe3WH1bP8/zvRZOhuQiIQFdRQfuwKlIFgpSfOdQog+jd/Mwa+LAuKV8MCb5Rm4g1/dtlrH6aBaj+lkOhtxsRdIakESqVuZ91qo72jsdi7lekbYlisNcxE25oRCYjWhFndGWxaVKlftNrZg4ewrlVnSJGjXsG+TlA6yDtIM1g3D82oKXwWJzVnRxJmp1hGcWF9C73lP/msnqw+cqF4DaSNAfDMaBkKN0RzfLIaegty8tZOFkjw8M6UTGyRY0xg0gHfr6d137LX3bOuAFPMp8g/U0cI7rYfyPJFVgzEtqc1UpAl7juHfWLWVuy6Ln5a2SSaWRPBxR0MyZG/Al5rioKbfjAuumpU7O70b6j2bq2N+xamVN7I/+13jNNEZhzJGpcD7fMVY2SER4YIjI4NR3BYjmXsm5WnGMqSUxHtShUQN4e2Yr+0TvPLJ8hUQKdcDI829X2rT6hPaDN8eu4VvdEKssTz/GyLcs+17ruI765sjQH2Os6Jc0FxJMM9EUjojczahck3CN
+ HKqEc908
+ lh/sHrkXDKVuRScErsTerd8neLmowprLaRWZDF6BtIuqC5TvIrgbcNLdcSMDP3YFofdL5gYgqLaAaQdzXVUjAg1XcVTTizW6DTdFC1LQf+pDw/FLHcdKQpT0aqtnbjaoTUiEO2VucPQB3m8T/Wwvvs67z6x37EM4jF9ErDQ5nZFUFKFoub52kyG2cWsgs6mR1nyR3o/HpDHnT99k94733D7RFff6CQ8AVD5LRBrHjq2tOxwAIwaoB/Kpqh9sTwd/5ZdfYKrzDYZrpSq7kPuOvk+N5YmDhVnwfLn/iJcfhoFq3MSuo3qdUqu1RghR0vSJ96LnMv59XL1FYMXmJMwJ5La7UJY2RRxOZ7F8EJWkcpUXMWxBsUclg3LLYZPMKp1DJRBYkDNf1UkIRTqubDcFzoCIORtE4uuS81YX74EiGH5GegSBspiJH+gH/jLZ2UOzNVMLQZZjjUl6+oRh6Edd+Xj6ewUjX9+m/XrlLTPbxrexwZAs=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,32 +104,60 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-30 10:02:40+02:00, Mike Rapoport wrote:
-> Hi Pasha,
+On Tue, Dec 22, 2026 at 10:14:03AM +0530, Linu Cherian wrote:
+> The existing wording describes a PAGE_SIZE-sized translation,
+> although the cached translation covering the requested page may
+> be larger.
 > 
-> > A bare hugepagesz or a bare hugepages after hugepagesz=1G causes a
-> > NULL pointer dereference in the x86-64 decompressor when KASLR is enabled.
-> > 
-> > Without an '=' sign, next_arg() sets val to NULL. parse_gb_huge_pages()
-> > passes it to memparse() or boot_kstrtoul(). Since the decompressor can
-> > identity-map address zero, the parser may read unrelated memory as the
-> > option value instead of faulting.
-> > 
-> > Skip these options as the kernel does and continue scanning for memory
-> > limits.
-> > 
-> > Fixes: 747ff6265db4 ("x86/boot/KASLR: Skip specified number of 1GB huge pages when doing physical randomization (KASLR)")
-> > Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-> > ---
-> >  arch/x86/boot/compressed/kaslr.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> Clarify that the flush_tlb_page API name does not imply
+> size or page table leaf level of the cached translation
+> on the TLB.
 > 
-> I believe this should go via the tip tree, it has nothing to do with
-> KHO/liveupdate.
+> Signed-off-by: Linu Cherian <linu.cherian@arm.com>
 
-Agreed, I will drop it from this series and send it separately
+I would add a bit more information here on which cases flush_tlb_page()
+needs to go beyond PAGE_SIZE. Otherwise I'm fine with the patch.
+
+Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
+
+(a bit more below)
+
+> diff --git a/Documentation/core-api/cachetlb.rst b/Documentation/core-api/cachetlb.rst
+> index 889fc84ccd1b..835f596e1da0 100644
+> --- a/Documentation/core-api/cachetlb.rst
+> +++ b/Documentation/core-api/cachetlb.rst
+> @@ -72,13 +72,16 @@ changes occur:
+>  
+>  4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)``
+>  
+> -	This time we need to remove the PAGE_SIZE sized translation
+> -	from the TLB.  The 'vma' is the backing structure used by
+> +	This time we need to remove the cached translation from the
+> +	TLB covering [start, start + PAGE_SIZE - 1] where start is the
+> +	page aligned 'addr'. The 'vma' is the backing structure used by
+>  	Linux to keep track of mmap'd regions for a process, the
+>  	address space is available via vma->vm_mm.  Also, one may
+>  	test (vma->vm_flags & VM_EXEC) to see if this region is
+>  	executable (and thus could be in the 'instruction TLB' in
+> -	split-tlb type setups).
+> +	split-tlb type setups). Implementations should not make assumptions
+> +	about the size or page table leaf level of the cached translation
+> +	that covers the requested range.
+
+I passed it by Claude and it spotted an SVA conflict.
+
+With 7ee96fdb091f ("iommu/arm-smmu-v3: Change how the tlbi describes the
+invalidation") in 7.5, the SMMUv3 SVA notifier infers
+PTE-only from the one-page range. arm_smmu_compute_range_ttl() then
+returns 3. A range-capable SMMU emits TTL=3/Leaf=0 which is not
+required to invalidate a stale level-2 PMD block in its IOTLB.
+
+Of course, it's not a bug introduced by your patch but given the CoW/zap
+case and the cachetlb.txt clarification, we should fix the SMMU code as
+well to invalidate all leaf levels.
+
+(adding Jason)
 
 -- 
-Pasha
-
+Catalin
 
