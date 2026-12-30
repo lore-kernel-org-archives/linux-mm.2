@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 56042606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 19:44:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 73FB5606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 19:44:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PmCZ0RD8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fPmotXZf
 Received: by kanga.kvack.org (Postfix)
-	id 44D256B05BA; Wed, 30 Dec 2026 14:44:14 -0500 (EST)
+	id 781966B05BC; Wed, 30 Dec 2026 14:44:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3D5FE6B05BB; Wed, 30 Dec 2026 14:44:14 -0500 (EST)
+	id 731CA6B05BD; Wed, 30 Dec 2026 14:44:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 29DDE6B05BC; Wed, 30 Dec 2026 14:44:14 -0500 (EST)
+	id 622DF6B05BE; Wed, 30 Dec 2026 14:44:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 036A16B05BA
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 14:44:13 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 6D999140C4E
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:44:13 +0000 (UTC)
-X-FDA: 85601675586.04.AA37FC5
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 323376B05BC
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 14:44:22 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id AAAF31C4337
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:44:21 +0000 (UTC)
+X-FDA: 85601675922.06.EF192B2
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf26.hostedemail.com (Postfix) with ESMTP id C9FEF140012
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:44:11 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PmCZ0RD8;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
+	by imf25.hostedemail.com (Postfix) with ESMTP id 046ACA0004
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 19:44:19 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fPmotXZf;
+	spf=pass (imf25.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798659851;
-	b=KKs8OUt2J26ImgAL6lpyEsQVonilJOSCnzi9HddYrqZSv93RapAU5Esdw6AxcrIND+7XeY
-	/wn7c8OtGY0KGvW8ju0rB/etyMLLlZFjJxou4iEme5qEeyCjGTnUR50U97USlPv4RWhc/h
-	kSAgbdJGgOIkKDOLOkB029Hg4qZEZEI=
+	t=1798659860;
+	b=dFExgr9wylYwLBVYFG+izuCbtfoE7/Ye1ne0ku4detL/JXbfTv5Wl9pfFG/4UKYeo2WOW3
+	Xkwu6LufP82rURexb3tmbCm3Hy3SBBXC4GGklfoWXygYH1psYQesGNl35HfyGOe/t/Z44y
+	ZI9vOmb0jfzvkN/kd/CZH7VlrmyePlo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798659851;
+	s=arc-20220608; t=1798659860;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=lJkv847jhSh2jCFhZJmY3eIT+JjoeyY4imp864TcozM=;
-	b=2zUFg3z3gL/oonBUImjnsDA808HOg5gxOqZ6Jpc5XSKMYBsN4/00QFihPt0xOPBtkKt/uT
-	69qvQbUM/zuUDKWwBvj0KKjQDLrUxfCv51KyFbh2GzXcM4YiikBMDgDw16WpJ0GyUmZZNd
-	pxR27FsMdQkiqZX4n7usxpXtsVnenSw=
+	bh=Wp5DTzfumVmMgoPC2Vxa3uZ7IRjs8uXfuKbzTH2T8Eg=;
+	b=x4pL5VIc2O5ta8S0+TmFGylFv5ukMKfVHxQKmQfoOWzHWuo2SdRcc4vxpurbsXct0ZdrCe
+	7Pjv/jEVOlZdY7G3Y3J1owP673jD5NQqw3TWJ6Ru3f+s1lSyJCZMOoCpMXyj24wqH84Pqi
+	rCVszBskj03M6noKLeR0TzdA4LLuako=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PmCZ0RD8;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fPmotXZf;
+	spf=pass (imf25.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 63D9660CEA;
+	by tor.source.kernel.org (Postfix) with ESMTP id 9C7BE612DA;
+	Wed, 30 Dec 2026 19:44:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 936901F000DB;
 	Wed, 30 Dec 2026 19:44:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A9B11F000DA;
-	Wed, 30 Dec 2026 19:44:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659851;
-	bh=lJkv847jhSh2jCFhZJmY3eIT+JjoeyY4imp864TcozM=;
+	s=k20260515; t=1798659859;
+	bh=Wp5DTzfumVmMgoPC2Vxa3uZ7IRjs8uXfuKbzTH2T8Eg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=PmCZ0RD8wW/+PeaiwFPnki6P/im02iRSIZoKpW5qqKYcfed2TgvIKBAztWHKvtpLK
-	 Nl5k7ISwGTsy+adTGMtQE2r5xxf5CiGkm10Q42kM4R82IucHFrlVRqGpx4fQ5azFyt
-	 1wIt17opdk01otgNKtpYKn+tFgMsEXhni2xF+yPN6ZwSMZMu8FwQMKXRsqZc6K5dTb
-	 pth7k3C1GX0PIszE/Mx7ZnoaNHZDUbuTzMACPxoxV70ENVGd1oQk0QolSsQg3Iz2Ak
-	 l1yV/hEurSu0PUW4lCRhGmXAYll8r/XOn4u9yPpCK9CtUkKBBKQ7631kflDSKcRGX5
-	 8EnqELpFJcLbw==
+	b=fPmotXZfMPvOGlVWaHPNn7c/AsmX+C3h5r1t8+/diLK7SzC+EqThrFZ1vucGuf94n
+	 PoH9/hlrS8bw7mgzragmmv9ZqIWfv5eDKiy26sjBPTKhRc5QxG2aMCOfn44+nTNEuP
+	 34haVP/EGNMZY7O2FV3zkGonT+Ow6PNidbCTq3XNOx0iudsGWpWGt1PcIHZMSOqXqJ
+	 aHtwoakSMPtYIYhQYRXkdktdM2W8QWim5uM5v8weN4ILk+OlugYAnQtAMf0PetPi7o
+	 Oi8dTKDqPRX5LWQ8HF2ht56eOoRZn0Lq1JIFWkVPXZWqMoL2G0kc8F7gmxj+SiVioM
+	 Pd6nr3aNQTLeQ==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:19 +0200
-Subject: [PATCH 05/39] mm/page_alloc: don't export
- alloc_contig_frozen_range_noprof() to modules
+Date: Wed, 30 Dec 2026 21:43:20 +0200
+Subject: [PATCH 06/39] mm/page_alloc: make free_contig_frozen_range()
+ private to mm
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-5-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-6-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -96,18 +96,18 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  kasan-dev@googlegroups.com, linux-cxl@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
-X-Rspamd-Server: rspam11
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 046ACA0004
 X-Rspam-User:
-X-Stat-Signature: nkwcch7epweshdb54yobf4guu8hg337c
+X-Stat-Signature: tw64zgn7rx7wajwpekdy43tgsc63oz8n
 X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: C9FEF140012
-X-HE-Tag: 1798659851-865409
-X-HE-Meta: U2FsdGVkX18DXKYOOmza0B9/QZZ0cHOpjo+8jh+fqcmh75LuVijZO/UEbj7jLSgtU3g7T8M2OvgoMLtiwbM8bwGAlJOzTpjYNoRd0bleQtp99TnpHqZGkvzi+/G3E0ybHp5bEz1thxb/hxmv3LAZhvY+Qf6USgcca/gUvFAoCdRUJWy2dKi+iyoOxZdegMVq9pnrX/qZsnRhXJ4W2kQ80NF6kvK+88xnRxyRMZSYHhbLicJOPaoAMFn2bU/SyVZUf8Kc6+sFuxL7QAhU/uRDHJD+FtOFEGfkLYfU/X60ztUFPn8FVDThV5iwU3bV0VncNIx5o6+KdZ5L2Js/oIzHgSW5Q3leFWUNdxevbUsojEwnLNtx2r8qC5fu8HVYuU0F5iaj6sOMaxqrGNtCbiSInFuPDtsPUlkzH6NhMi4DmrzSnNtDVGOrCviFx/O5RPwXMvB/1L/79OY6aXHDzmLm8/hB9q5dkIFoH2s2ll/rQPaBcppV7sdQMSTKh6HoWVBteVtfzRSRXJjS2U4eFwVmDR+EIY20K/CYmfDj4jfYWdXVRSLmxhiXzsXFRZF+bf1UCLIxOAUgQG86gY9MWIgjvT1iEtY3ncvPp76FdcpuhSLmIBZBgXGiYHrhdOSTJcPHg89QEpaM0ErigIMNCZehHN1LLqoAQVAhJP2rjqKM6GjNbqFvF9PnDE5ylPw4MF2/G3yNHzIr7b6YGouijQ4Z6KcOYQ7MCLaX3iShqkul30dLIkoIYV6ioMtKTF8ilTYD1Nbl2YhRqtgZYaTv1UvHzaNgVI3yZ88GetM+0qPh0s1XhE+xXVNyo6MhUyqEKQGFRm9TfVy3gb7rIEMBcdpJF6ZSdZUdw0MQIazCaVY41R4Zgc1CxRPiDerH/09jW+Ys/ICasHcU6PBPu0ZdaoOmPGxJBdnV/2yclW3ZnjILH6gPNDtFWMWPJZLSa7Gg76hwW8nm1YiaoD4L7CpNIOW
- JyhPnmJv
- i7puHNjfacHoW2A9lxrZwVrUdsMLm7/dLoGM67be3zucX5EKH7dVx6KxKvoJ/pqrJk8QZtzY130/xAcGQ15j5nle7ktEyQpBqTg1He6LqraVJnWQAScgUERr6FyVIh5q/uyukEOwdqy6GJkPwMVF5vCeJVF+wvuzK16/u+lKd+/VrNV2943RTOr9ddKyaMtyXY0vR0f6VEWDYs4eiUl/w/fO8vKgOPUDtemkIf+2ZPAhkFwD2/8Gc1rwE1OkI5Kool/rYSY+cz60FpHi2ws9G7Ahr7KaC2Ho5Dhdk9Wy6EFqqWGoWTjHlgZM6lLKw4LbRZTsbQzhfYVk/t3yJywDwhx2CIwKx8mQbMEJV+OsWB8PsSOnZqcugmqqhVW0EoyulfyxeLvxSbxg9zTW+VDYGURY4NeYKP0ozLk4yJNs8c4RrfDnlwkBFo5BGOWWz6lUjrVFhSLqtnmbKFJ06gqKqD4Z2C/MfUM8ucak7+KeNHvY2Jajfka4xk83ePAJ6kjSnSx8TLKVUnwZq6C2rGizcWiFeoyrJgPzqlDHwfVkxhh9m9b9JZmbzweZdUkL0iFEMCOtH9YD7ZK/sbNUuNk/LDrxqSw==
+X-HE-Tag: 1798659859-797621
+X-HE-Meta: U2FsdGVkX1/saXNvmJSndaSfJ7CLogC3wJ5FJB0F/bItzW7n5lujgzLnqx4Pb67FXr655YuChsjhY6vWb0LTmhhqaa8Cyr1SXFb6Y8jYIdEXQx+ayxQ8L3dYkHX7QUV8BhiqaFiEKuB8/mr7Roqc73jw/PpZe9Bf/MS048Be4bFXLm55OQrclFNgLsAfvujd9tDkS4RcufJcuaiS0EH4daqBF2xtWod9WLPoZXPkZnLatq9ig7myfV3V4NmugfLNwMfV9WehQ8GjFgWQU71vtKEnddUowMgYJ3+ZrgTXmV3iI2bPfOUceCQnwBHwJb8jNrQxqFgXTg5+RE7G4nbt6EAzXJmt0ELzpe+IlDxW4uErX9NkkgqF81DV5sIe4TijbbwjTYNzh9skOW36XPkhN2WqLE7FS4WZiQiLKakpeJeHufKuOB2zbJFhKnISN8qCwkAaowLyYvCQj1rzC7oKqb+AfxzbGxQgyWfowc25PmmBI1AwrRJ2vifib5frpZmVr1v+jf3rdxbpU/tEPDP9iV5cWdBQmyiVgpk5R/JwVEmusdhRoW7K7m27EOADmqLArWsBXpOuM0sEOIQ43lvpLDnMxcjJEOlEXItLT9nBxP8PQe4OIC3OQ70YEhVBjmISbbl0dalgfMthZjEoOKJE+/dkSlyeqiTtsm52qXMSzsSE/1JR+MphFZH2I8f/YWFGHco0n6FRC8iQxDTwGeQqm5rJHLUNjskQqMLttN69SdeBCxhpkswa3j8rlLVpGqxo1/UhPonU9bv6xFTUjbgkxFf8KbiBR+3wF613ubyCbUoLGD5q4VpXRmfXLCIUdg/JBlrT+q14uhtO2BX+gH5Km3gtBayD1L8nBET9hErM9D2AuE7V3vrojj69191qA43hYkrs2JNkCmU6q9HbMFxOKMYNVNhbBlMm25nIIvy5tIsl0osdeuKHGsKGEifDUTiAsZ/YHl7PCIxGpFliP5n
+ QcomOs6/
+ 0VSGctA9deSH3iGlbVjiAMfIB3kUcF1YRv4QxzEe0H93736xR6IbKt8ens36Y32ti6WXT0Zfk777fwh4DK7av584dzzAsyio6L8l5Pwluq+bIhZjptUsIi4jENhpmneDOLKSq/1HR3OnAe3l7lomH9kd1suWmjNWBBkW5F3JryvHz+c6xr2WLOQWSyIR5pXn7iE/Cu2Unjkc1u0+XNia+LJfTwZtAMPw0ZVSuemhxL52TOcAQ922A6GvAfCAZ0ABAdfqy3ZN6omQ3vy0OMq1FIWavf2QiFd9Nndbxcc1w85c6F0YV8+zv/Nbtsvr+1IW8ZRxlDxK519yiaUoXEFn453iAbcLn64AylUEeS5pnJyS+lzfZUs/D9ONA/r963QpR3t/nc82wa8k/fViMlKXVo7KkGYZc07R5HVU+7vdkz7QQCMkxjOoFoSvcsfmcVFtqxbyweEME5C/OCFgeH6ixAJ3bbHPPq9FOJ2spCFru132l/ZkeY1d8vuYcq80kozdXhdV7IuuakgsKNq1D8pX+/d5i1uqmCqv5KoogaomLHIleDx4hv3LnC9tovSMzlfIVb+pITMYOnwTyvlh8FASG8LDf5Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -116,27 +116,40 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-No in-tree module has ever used alloc_contig_frozen_range_noprof().
-
-Remove EXPORT_SYMBOL(alloc_contig_frozen_range_noprof).
+Only CMA calls free_contig_frozen_range(). Declare it in mm/page_alloc.h
+with the other frozen contiguous page helpers under CONFIG_CONTIG_ALLOC.
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/page_alloc.c | 1 -
- 1 file changed, 1 deletion(-)
+ include/linux/gfp.h | 1 -
+ mm/page_alloc.h     | 2 ++
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 4d2ba75020551..3a74f7959fca6 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -7592,7 +7592,6 @@ int alloc_contig_frozen_range_noprof(unsigned long start, unsigned long end,
- 	undo_isolate_page_range(start, end);
- 	return ret;
- }
--EXPORT_SYMBOL(alloc_contig_frozen_range_noprof);
+diff --git a/include/linux/gfp.h b/include/linux/gfp.h
+index 0863b502a692e..5c36aaec28718 100644
+--- a/include/linux/gfp.h
++++ b/include/linux/gfp.h
+@@ -398,7 +398,6 @@ struct page *alloc_contig_pages_noprof(unsigned long nr_pages, gfp_t gfp_mask,
+ #define alloc_contig_pages(...)	\
+ 	alloc_hooks(alloc_contig_pages_noprof(__VA_ARGS__))
  
- /**
-  * alloc_contig_range() -- tries to allocate given range of pages
+-void free_contig_frozen_range(unsigned long pfn, unsigned long nr_pages);
+ void free_contig_range(unsigned long pfn, unsigned long nr_pages);
+ #endif
+ 
+diff --git a/mm/page_alloc.h b/mm/page_alloc.h
+index 9cbec14c1e5b1..f5df1bebac5c8 100644
+--- a/mm/page_alloc.h
++++ b/mm/page_alloc.h
+@@ -273,6 +273,8 @@ struct page *alloc_contig_frozen_pages_noprof(unsigned long nr_pages,
+ 					      nodemask_t *nodemask);
+ #define alloc_contig_frozen_pages(...) \
+ 	alloc_hooks(alloc_contig_frozen_pages_noprof(__VA_ARGS__))
++
++void free_contig_frozen_range(unsigned long pfn, unsigned long nr_pages);
+ #endif
+ 
+ #ifdef CONFIG_NUMA
 
 -- 
 2.53.0
