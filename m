@@ -1,100 +1,123 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B0687606A682
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 08:03:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DE711606A688
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 08:08:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BEYTDi9L
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R6G1eg70
 Received: by kanga.kvack.org (Postfix)
-	id C08736B05BD; Wed, 30 Dec 2026 03:03:19 -0500 (EST)
+	id 9F1E66B05B0; Wed, 30 Dec 2026 03:08:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BB92D6B05BE; Wed, 30 Dec 2026 03:03:19 -0500 (EST)
+	id 9A3A86B05B1; Wed, 30 Dec 2026 03:08:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AA8EC6B05BF; Wed, 30 Dec 2026 03:03:19 -0500 (EST)
+	id 8B8526B05B4; Wed, 30 Dec 2026 03:08:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 821926B05BD
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 03:03:19 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id F3742A8960
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 08:03:18 +0000 (UTC)
-X-FDA: 85599909276.24.BC29B9C
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 5AF3180004
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 08:03:17 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BEYTDi9L;
-	spf=pass (imf30.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 681626B05B0
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 03:08:34 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id CB0BB40B29
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 08:08:33 +0000 (UTC)
+X-FDA: 85599922506.13.DA0CD2D
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 1BCEB80003
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 08:08:31 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=R6G1eg70;
+	spf=pass (imf02.hostedemail.com: domain of kazuruuni@gmail.com designates 209.85.128.49 as permitted sender) smtp.mailfrom=kazuruuni@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798617797;
-	b=77pUlXPxeZJn2yIh9UzqKrKKux+KSSgpJzxASIJOChnODvz4v9xr1CAyBa/IymRP+8pNll
-	WKQxuYcLQtRcezRXRuEn5AapsK5DkZfYGYAVphZbT8Sp9PRCDr0K76SwlewBRPoi6DK6D/
-	jlHPHOf357zSDyZQDZqmTL4bU+YSEgw=
+	t=1798618112;
+	b=3LtCDZ9EO4XXoxgWv9HOIGd7zYcwjVLhEh9bx1j1R0XcIu7ZmGyslXOo206pw0wXqFgarN
+	D9bikEW7K4/MYu8B9aKreg8RXALOqJ+/gpZWkUDQz9T1lHdrHdFEg45eAp5fH4tIJqmgcA
+	0dOhgOwH8ZP0nHzTt6tNEK1pzcj6koA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798617797;
+	s=arc-20220608; t=1798618112;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=vzUFuCYtYOZ4/VfWctGR0roT470WcA0ItcIbk7oepQo=;
-	b=D2IB0weNc+tKLjzRxL5md2FTWlYlYWrvXqXMzo65EPBpIbOoU2eeF9dBTavseaLKLH9XHg
-	b2emAITW94hAcPN82VUTFoAS0UXMjtrN3AiZGT9TO7NApQdlAnfYiDJzXKWf+wRXV3geBI
-	g19Ofl0/IcrSoyyid/PP+Dup96TxWs8=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=RxoMAxhqZWihsxMIpwVPaYzsfnbLSQcqOrEDJEbo9Mc=;
+	b=7JRbxvVpmLGDvtfXCv4WPMBQJF4JLXZ3YrNrgg9EAORDZgOObA6gQ+njEHHHpY43L/7TtQ
+	5uXi4hrH9zY4oe/ijTb4Hd9mjxHmF6bwFAI6gaxZ3RhUMPn4iI3yqoVoIO8yFTPHu3ad/K
+	5+vnSfNAMs4sVGmk/PFgUbJNwnIRoBw=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BEYTDi9L;
-	spf=pass (imf30.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AA42640981;
-	Wed, 30 Dec 2026 08:03:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92FAF1F008B4;
-	Wed, 30 Dec 2026 08:03:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798617796;
-	bh=vzUFuCYtYOZ4/VfWctGR0roT470WcA0ItcIbk7oepQo=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=BEYTDi9LkE/KmjyfJlhXTUCAJbgf/uQigyR4vQAA23DYvqYEgX0LgfLWQzSqPrlng
-	 +YOyK1UwPA/2n+TdlPksuu1x5UMYti7RpoxfUmZPn7n8HRHtjb3w0aM7UzTpwG7kkg
-	 308UZDXC+Y3YG/yd+wQcvZITIMp0k6LDLyhjfYQ5kjC3FsA0jM7NAVULoeHIlqX7lI
-	 0kW+rLEN3CGjDQOKvbK4H+BBI9uVS1Tu5Yf4MzLQgHcLAP8OXdfw6TBDMJKdPrYhT2
-	 joyL0lXBiVB9ChfNxfpycqRbjNn92GQp9kt4NpXQWS36v4I3HGEZToXOJA74m5wL+8
-	 ThasNMO0Xg/GA==
+	imf02.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=R6G1eg70;
+	spf=pass (imf02.hostedemail.com: domain of kazuruuni@gmail.com designates 209.85.128.49 as permitted sender) smtp.mailfrom=kazuruuni@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so59021535e9.2
+        for <linux-mm@kvack.org>; Wed, 30 Dec 2026 00:08:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798618110; x=1799222910; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RxoMAxhqZWihsxMIpwVPaYzsfnbLSQcqOrEDJEbo9Mc=;
+        b=R6G1eg709prVfxfyMylo80iZOIanXj3o/EMkYLMaeurO8T0EHGQ/EUJ6qfgDBITkoX
+         yOekHKPL1k4o0t3u69r/VlDgO003VLqoeYmHsiiU0WFFudEgRtO2wXhOoGkty/6tD4sI
+         Hq2LzDxpUG8Qx9zllgInIhv34uL/cnzu4c/qEPai+JBi4460Qu3UulCrHXxsIc1jfRNX
+         7aT3I2qRxPC3DATfB1oJIvGwlFC+nderP1XfpxQfa/TXMt9Ycb/DYX6dGzZutjTTqAPE
+         TtpZ/GnISyu+PSX1TcLNxTc//BsbPxEq6Ajp3KRd+bWp7Nw1XHuQD7a94F+CgTAdc71u
+         Ph3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798618110; x=1799222910;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RxoMAxhqZWihsxMIpwVPaYzsfnbLSQcqOrEDJEbo9Mc=;
+        b=zTNFcW26Nnqln558yJcnQEldu94oqLfl4ATU9I5UEA0wHV++YUIDezGR2wMBjzd4eK
+         kTkk2PE44ARGUHVyd9jmwnsWgFD/Yacc/kGeb7GZS9utFJE9xIX8JqVf9UF1gSMPOjiH
+         0jUDBGtISdi9r9D0/dmVxQNsrv4oNYE3NB/XtoJB58phJIR3MI07FHGnP/MMOmBAWHnn
+         dSFcxID3SFoFiVn4+c8aH2SCAbU1bK6JmoLPsYDN8A7xKI8JRk7/r2r/85OHI3a+uDIE
+         PXKzAFdozEmb8WupmEiM2pJKXU6qRVHkGbIka8gJd6suJ54knZta+0CKIF/U0G5rTXF5
+         qwXg==
+X-Forwarded-Encrypted: i=1; AL+hErFG3fx8z7PTe0jwPzDag51FIi20Mt4nNYDDzG9SEZhdI0Mfa1KBoQtZMMxiq6MIWMnshJMkdP3bjQ==@kvack.org
+X-Gm-Message-State: AB4q+uHzpjEmMi3C5UX5GzKxKLPRLpV4JVq/HxhHAG3Ip8jXwSbX6UPD
+	dlWgeHUsdr+KeexH7nhx2g8fooUEYPuezc81G4X6ljQWlaYfNJdhhvJN
+X-Gm-Gg: AZFdTZeePErvzwvaJsIkyNQAbzouTB3b8Ln6fQy2QGiEEQEJ4D8THE3o3ajMwR6/NTb
+	YehWLPFBNILktR6NszwGVg+Jx90UJyGPLSJ6wXCLiieTGxfRH9hlOFbk+NqwAGUkTkA/F8BK2UO
+	B4ySJwHfQXcxcGkqLkM+h7GAqt1UK9yYVSdQBW/dDH5kwRkFisoCQjRbU1hl0ij4l3wxpNxXFtx
+	wY3UW/yuoxkWEjSTerwh+Laj72jHhwcIwU0jYAVIru7tBzggp/t/SZcknbYjj8SKBPJaDbiXNyj
+	5jAr+mJeGx7ErMJu/GGpOsy0BeyyJR/h1toQ8CqYxFlYXC5YdbbFpNkcOddY8iImTBLkGaUAH4z
+	P9DtTwund1MAJHX0rfv2awqbu8j7/QsJCQZbZ0uWRb6tcHuIgiXK7zJ1np/z+cxKFEnfqa08kGm
+	bYkp8mOalX29IKV7/ndQPBOg92rMcH/wGfaSRq6WQ5oX53LcODX0xJB0d/onbuoLMU+W+PhoHbb
+	DQneZXlPW8LhcFLvy4oXF5gI+J6/3tpFIIbay1VR5g3VhsLbD9bgXa4fyT3WOfrKgNVzQv8pAnD
+	58kve0hnwVgpYvrWqLh2xpBHVypzwqUMtfT8tc3SkK84wregFI0yGQgnaguNix/P5GyCsWR9B6h
+	md66FEzIusTk6hCJ9ENENH3lcdsava/nsLK+3XdNe2695yR5bHCRGTl7Xb5cqVa851XhUPOhtNE
+	c=
+X-Received: by 2002:a05:600c:138b:b0:4bd:e32d:2d82 with SMTP id 5b1f17b1804b1-4bde32d2e4bmr308377315e9.32.1798618110469;
+        Wed, 30 Dec 2026 00:08:30 -0800 (PST)
+Received: from Developer ([216.234.217.26])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8187493sm52822105f8f.33.2026.12.30.00.08.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 00:08:30 -0800 (PST)
+From: Seke Kazuru <kazuruuni@gmail.com>
+To: Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <tatashin@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Chris Down <chris@chrisdown.name>,
+	liveupdate@lists.linux.dev,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: memblock: reserve_mem revives a range that KHO did not preserve
+Date: Wed, 30 Dec 2026 10:08:23 +0200
+Message-ID: <20261230080823.28115-1-kazuruuni@gmail.com>
+X-Mailer: git-send-email 2.51.0.windows.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v1 7/7] x86/boot: reject out-of-range memory regions
- before KASLR alignment
-From: Mike Rapoport <rppt@kernel.org>
-To: Pasha Tatashin <tatashin@kernel.org>
-Cc: akpm@linux-foundation.org, arnd@arndb.de, bp@alien8.de, 
- dave.hansen@linux.intel.com, david@kernel.org, mingo@redhat.com, 
- pratyush@kernel.org, rppt@kernel.org, tglx@kernel.org, x86@kernel.org, 
- baoquan.he@linux.dev, catalin.marinas@arm.com, graf@amazon.com, 
- hpa@zytor.com, liam@infradead.org, linux-arch@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- liveupdate@lists.linux.dev, mhocko@suse.com, msalter@redhat.com, 
- nivedita@alum.mit.edu, vbabka@kernel.org
-In-Reply-To: <20261224202839.438231-8-tatashin@kernel.org>
-References: <20261224202839.438231-1-tatashin@kernel.org>
- <20261224202839.438231-8-tatashin@kernel.org>
-Date: Wed, 30 Dec 2026 10:02:40 +0200
-Message-Id: <179861776034.2345675.6504557189644033265.b4-review@b4>
-X-Mailer: b4 0.16.1-dev
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 1BCEB80003
 X-Rspam-User:
-X-Rspamd-Queue-Id: 5AF3180004
-X-Rspamd-Server: rspam03
-X-Stat-Signature: sn6f5yw6qqecudk4wfko16udsstraqcn
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798617797-415578
-X-HE-Meta: U2FsdGVkX18uKj4vZ++xX8RoDIisIPN7kQq/Eu4L+PLUn2qYvkBRdSxOQ7APUNkfFuFOo91AN2bScDfi8kP8HEUeHqdbF5ag1u7UX9soZV9JuYN7WlJcli+Hh587LZARAaG2IJLSqv3Au+zYn+OtfxDM1rNOE8dtW0vgKyBND5vPLtPIKAhxtq2Q31Kjlmn3OmGM1ZMRTmN8heznJtrIGU9yCcwGGQQKGccfrsNlQQ6ig4HtQ6+mvS7Zzq89UWkU6gGcKKC+NxxQ1ySnap/uDrGp73oqSuxHAHhG6pmI2QSnxukEVvg7QWDuT/d7KTgYGuDpiRW1G2FzPr6bYHdRf9X+QMXs+5MBbFFfoJqkngGF02Zyk+lm03SkNHuSE6QB4AoyKzFCMt5aqrnxnOPfw7NE3NBKk+ZpSOLQ3CBfbDAY7AynQcp2OYflGU4+shOlrlauCW4BzesNc4zTi8HLS/zYkLdF18oJsfLzQZkx6TtQHZig0aXRTOe15jxQuyMPHKsHoI1nUCau+054z6Vsj4a5Mgn71u7i2Rjfr3BI2tKWKmqzZknER7WipjfNzw9FXF/xdaf3RTdNFupNFvmREGAx24fAwIASQgFldR4KieSR1ri9gkYS3XvaJUcbTGV/DNnGih3Ocjoezy7wSF2aJYsTD+fNQp+qUH5kg4CdyQ5RO7yIOid2o2kyAppG4VtZlxsTEq+bnQlujf0fIIW4est4sX0ncwNwvodIVs26R39iBwK+Q1hnA7dGBLBbiJ4iLlXsfuwjXWxUG8Wg/Cv7ZSxoXvxZm66aUEdpSsaMRD1rQYsiG6rxKYQyCl5tSPs9hde9syYy+TvxsGRHBhkID1MsbUXF0NZrPMQpmrezytYwXFJshg2R8abwQ31bqHkL/EWNszwLOiNjoR4VUpHMs3TYsb8t7kfCMZryGRH84mVyYLsUJH94/7sfKTkVcFuwlpe6bXKajFbMYhnLa3K
- pIlp0QTd
- nmJU8pEF6rKAT9MvuDarBzqnhTgowUjCEIMo4MnMmUrI8323bXeIUJbIMZ/vQCd2FVm7zIi8nAJnFHqaBDcBEMavJ4GWZlPyN7x/l1bfvn7CBIP7cKGvjUxjUfvywLpPYBKtQwzEu9kNTb6lq8gSS1hu+2ujm4DQ2JPgJi/S+ZNB6BM1Py9SBG6xQEoiTH+PostgchsasjsWj5JJ0KJW/i65V/Yw9FC25EbWj3wXM8qt09efjHO0Oqvtq/6n5DYKZhxbrxpLU+hCzQgPUNOdWP3Fe7MpmFABbLW1YNHyGdSSRbUIsXZoyebASkRbTCJpG/6uJwxUiSsE3e0LiY1lkUwbk13OBPfp7eHsZ1b7q2Bgwc9IY/QkV7W4FsYNXJxLxzWJmHWDyhid0jR14Vay4vV3CbqMglyJdLA+zv7MIr6UGzuhD5GntvUyUZWXD4EbRgz+3hOCplucKxgz22QWq61HJAvHQM/JUGxYq0S5G2yfyg7VBos6O3xTeyg==
+X-Stat-Signature: e8ay5nr4hewpbs55sxyw7iag17bx4zhd
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1798618111-356267
+X-HE-Meta: U2FsdGVkX1+ESeyPClDbs1lf3z1Ezbd41iXT6TiXUBfTNi5i0USfDXRbGfwiXASGyW/mPOshKS2XrFJxgIou+238XJabkYvvOKdfXUauA0kEYacogVABFA8gH6121WbFXWUq/wMYTnNQarj7J+mnFi9oDfqOPzToSfiO1yMDnFlUWxwnGaohFXmDk+rWzsm94aaM4iRl24IxCDSqFbETHyYyrlesxNvbOijfLAun89W1PR3KqCsW9cnh+Ai2gerx4fjp+hMaroeERka2D5WTGuIcMtYLjS9fMyINv4Znkg8OzENZmMVatd/bjLIcCgmT7eTBZUIF/hpeSCaU/Mec8qqm3hcAjCligc0QhDkJIBXQZ7Lez6RM3mpLCiqBAvLpqGCS9/pGDB9nBgI9O5bP45xNkERCGEBTii1ywrP9yL1QcyneLDiPeCveYwufdgQiDOCVJlnKwrCcfXyzwwJRBnu7dqMuDGW+7zxNnHOAiJN4eQfswxDI07Uc4Qwjy+R6QDJG+BcwlB6CBtE2Nw3pDPe3TGRhs59Zj1/A0wMk5UFsoEhrnWHgMYDvwlDfbyarpXO5pJYLvVkLn5nNYVRookvgyGkunjkRngi7YvJLT/nSEj2iIUoLDOqKq2OUWYLSu7Rg5vMAb1GT99DPpq44OGWPtpw/zsMWu0AkVq7kzO9Fk9Lb1xNnJXL193lko9w6aF5wOfwOtJ0e9o4SJWaqy65FvWEv6e79LSpMDanQJwfH0u2ewFYVhp95RbKe6UsBlx9WP1Rt3eY+haGz5ZeYtHaDqZTy1HTtdYvfQAyvmEXTeqX/pG50WDQhMHxVlNFtJb55+d0OHf/Owhqhksc6KUFTH4wvt+cwiupYy7bIBuYblQSjQV854wIQrHSFMHG3bXSCWoI09ygedGt6XBsJQGKRxnTXPfXn+q4WiPcscIhBf/1n5YzEi6AAByfXsLSQFK64AxQHnarWLcQ2cXS
+ 80b4yL7u
+ EXDSR9t1xAesPTvbE2VgnbR7aK07aaYjG5OCBashI9CiZnMEnppdLMDv/FhnFGfHa7aSFyU/IEXV4RBN0ZgBbF5RG9RK5/Br5xiDrvKPW44btxoneLvsnJeDjKMAY5iNlRIgkFivCk0pG+fDxkZdJpPUUqaTzEtSFf3VIOaCQURnRZydyegDQxTLuffgNcSFGnqQpWOFi3/fau/piTYsF3O37X0GU1koXVVDnfNQ8/+z292Egm8w0BVuDujITxrWMoS55tn2N5/16OvF31lJiaTvXBnK2X6mMU3RuUb1RSfJHZ8aIvYTYphjyrKFlHSDznRoaHtagRi/WB+eVMffpHX+Scb4iToJ74ckUSuAHWaYyxD3M8ZXDHYN3uC2hdz6+0lllipz9LAcn9a8e1SQuKc5zOHJX4U064I4jjm3snzk8n3U7WVRE+GXgE8DJBkIzFRkH9FK6WrM/NA7Mkyx4rDsVadMuRghEdnXtbZwJW6FpgC7Kusgi2M+nuMnzBSrBdF/XsxCNMEDvYt8ak56qaswd9fvwIqKkqskhIjbfBellHp9aqfjMAVDGZfFpLqBOJ0xNZNkE4s9ycv4u5QJ/oJMwytyhag/JEbtI2dGH7DYlIRdngKnHf6ILL7dbqad5UIFScGHpsP0MpSkQ+SWIceBXWQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,29 +126,42 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Pasha,
+Hi,
 
-> The x86 decompressor clips the end of each memory region to mem_limit
-> but aligns the start before checking whether the region is empty. If
-> the start is close to U64_MAX, ALIGN() can wrap it to zero. Physical
-> KASLR can then select a slot outside the supplied region and overwrite
-> memory that was never available for kernel placement.
-> 
-> Reject an empty range before rounding up the start. Check on every
-> iteration because skipping an overlap can also advance the start past
-> the clipped end. Keep the check after alignment as rounding up can
-> still move an otherwise valid start past the end.
-> 
-> Fixes: bf457be1548e ("x86/kaslr: Drop some redundant checks from __process_mem_region()")
-> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-> ---
->  arch/x86/boot/compressed/kaslr.c | 4 ++++
->  1 file changed, 4 insertions(+)
+reserve_mem_kho_revive() checks the compatible strings, the alignment
+and the size of a region, and then uses the recorded start. It does not
+check that the previous kernel preserved that range. A wrong start is
+therefore accepted with no warning.
 
-This is x86 material.
+I found this by fault injection, not on a running system. I changed the
+"start" property in the memblock subtree from the hypervisor, before
+the next kernel read it. The guest was x86_64 in QEMU, booted with
+reserve_mem=64K:4096:oops and ramoops on that region:
 
--- 
-Sincerely yours,
-Mike.
+- v7.4-rc7, start at memory that was never preserved: the region is
+  revived and ramoops uses 16 pages that the page allocator has free.
+- v7.4-rc7, start at a page of a memfd preserved through LUO: the
+  region is revived, and the kernel oopses in the ramoops console write.
+- next-20261214, same memfd page: the region is revived, there is no
+  oops, and ramoops overwrites the first bytes of the memfd.
 
+In each case the only message about the region is:
+
+    Revived memory reservation 'oops' from KHO
+
+next-20261214 already has e7501e73689f ("kho: drop the handover if
+preserved memory can't be reserved"), which reserves the range on
+revive but does not check that it was preserved.
+
+I know that addresses in the handover are treated as an ABI and not as
+untrusted input, so this may be intended. If a check is wanted, the
+preserved memory map is already set up when reserve_mem= is parsed, so
+the revive path could refuse a range that is not fully preserved. That
+would refuse all three starts above, the memfd ones only because the
+region runs past the one page of that file. The map does not record who
+preserved a page, so it would not catch a range that lies fully inside
+another user's memory. Is this worth a patch?
+
+Thanks,
+Seke
 
