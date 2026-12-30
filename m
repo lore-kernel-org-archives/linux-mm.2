@@ -1,130 +1,116 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6856E606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 10:37:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A60CE606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 10:53:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qo577KRl
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=zSOS8AMU
 Received: by kanga.kvack.org (Postfix)
-	id 68BA66B05B4; Wed, 30 Dec 2026 05:37:43 -0500 (EST)
+	id 6AE4F6B05B0; Wed, 30 Dec 2026 05:53:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 63C326B05B5; Wed, 30 Dec 2026 05:37:43 -0500 (EST)
+	id 63A036B05B1; Wed, 30 Dec 2026 05:53:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 52B5C6B05B6; Wed, 30 Dec 2026 05:37:43 -0500 (EST)
+	id 5020A6B05B2; Wed, 30 Dec 2026 05:53:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 2BC106B05B4
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 05:37:43 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 85E52C0B67
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 10:37:42 +0000 (UTC)
-X-FDA: 85600298364.21.FB96EE7
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
-	by imf17.hostedemail.com (Postfix) with ESMTP id C043440006
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 10:37:40 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=qo577KRl;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf17.hostedemail.com: domain of vernon2gm@gmail.com designates 209.85.216.41 as permitted sender) smtp.mailfrom=vernon2gm@gmail.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id C183A6B05B0
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 05:53:26 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 299581A0B06
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 10:53:26 +0000 (UTC)
+X-FDA: 85600338012.08.A5ADFA9
+Received: from out162-62-58-69.mail.qq.com (out162-62-58-69.mail.qq.com [162.62.58.69])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 73AA340005
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 10:53:23 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=foxmail.com header.s=s201512 header.b=zSOS8AMU;
+	dmarc=pass (policy=none) header.from=foxmail.com;
+	spf=pass (imf11.hostedemail.com: domain of captainai@foxmail.com designates 162.62.58.69 as permitted sender) smtp.mailfrom=captainai@foxmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798627060;
-	b=0jKuBbYy3cul8ke9EXu1RoEO3qYUoAaDdnVYjmiUELWGLLYgGjg8F7NTtbFdfqxGC0DHMz
-	sHcswQd8nE6H+1pTDtbBN+pS+WzC+Swz5Lg/XKp/JAxJTE66M3xbE9EjNJOAdvKciDyEwU
-	PDVUdEb9Op88E00ywsbFYNElLEyIm3A=
+	t=1798628004;
+	b=Kc2mCNpLei/Hf2jIa3BxVnfG/Vmu3jOT0xcXekON4YH+BmIhnva2kPgAbONjdyQfX/ZUDd
+	OG06gmGV5Z3kyfHktAFsRu8YqlI7okzZXswsXaHHREMoLHgcv5W7TYNqBmyn7OGRu0bcPy
+	4dgz+aVMFinkJAVQpHuRhl0gmTLnV9w=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798627060;
+	s=arc-20220608; t=1798628004;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:references:dkim-signature;
-	bh=84Bs0lX5La9nC6Pd/lTQqelbQu4GXERGtLr2WBCs/Yo=;
-	b=r8X4wNBxsw5eQ3mGV27YPqDvsisfROo2Ec7BETmS+4gaOU9PPCsy0Snnn8SfjwKtzKW9VT
-	kJA+VlTvGz019FEIxsxLWVABbtDUKDDDmJYJOHr7xcAMrfo+pB4j0fxPP9vrsMj2G3xlns
-	3nhsbvWv+hg+EnrMu18sWYOyJz0Qn3A=
+	bh=wDdupp2PpOmmNhSGNy4URxH0bLaHIR4IUjIkDhOXz0c=;
+	b=ZvtZydDTHowHDZmHOpO+quFPDKQJFOF3wawSC7tGQTrowgGXWSWOiPq73iA9g/4MOFvPs8
+	Cs0AVFo1cMyKynGDI3DBuAmtkyD3BsKX2LhX3qHkbLOMI0H+k9l5rDEBLvlSwPTM+R8Jqq
+	9b1nHgTk2nqFsl6KqGs44kHGD1bqAl8=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=qo577KRl;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf17.hostedemail.com: domain of vernon2gm@gmail.com designates 209.85.216.41 as permitted sender) smtp.mailfrom=vernon2gm@gmail.com
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3bbdb234b1fso2978227a91.3
-        for <linux-mm@kvack.org>; Wed, 30 Dec 2026 02:37:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798627059; x=1799231859; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=84Bs0lX5La9nC6Pd/lTQqelbQu4GXERGtLr2WBCs/Yo=;
-        b=qo577KRlYqLUnAb9pqz2ZlkCYkcgYKyTrf5LoN/E/+qFb7KfRWLnIkdk5OPiedA/iQ
-         19yVsmcHoR2flkEwoCi/B7khhPQV4QTKZaTcf+mObCRZ8T0tnHOz4VC2BTnYbYku3IsR
-         8XD7WHU4Cpqs1hbSZ1Tj5A0/eeNxnW27mR6EOQQllp2kheS1oD1l4fk0adJu8uMR59s+
-         qPkokIwgwK861SIX+uDP1EQKZ+WtfLENN+tY374s6e8jja7XRD95ZeRqZQyTik7XZXnF
-         iyGktjrPb/xALDatE2DJCib7ErB9uShn4v15k1vSX2QjyY9H88Hzv2EK1t24XmUpRJeg
-         /fRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798627059; x=1799231859;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=84Bs0lX5La9nC6Pd/lTQqelbQu4GXERGtLr2WBCs/Yo=;
-        b=kKN267UbcW/JzhCKuG/sZg+s18UWt1E/MgAXpkf23PwJVZSRR/zWsJny6RlOoaiPJm
-         3Fp+mGYS1Q0Db4ffmoscA7KKBcjmQFmVYE0AsGR85mmKneJXHB2RkLOf48w/9qgSd2ZZ
-         igwOZ1frel8+skf8pyFda9cWH1bzKMiJLCwZUAIhgfgG9S4Ivt5ho/t1UxYQdc4Ygzoh
-         sML7bpYArfSgcDrsM5SIJmFuJY+clWNREnmDf8yXnPL/dVcdeGy/MyTtNoSTuxZAbqjF
-         qwapEL8UMQJiQVaDbBvFz+/Z0+dWA9UKEqo6sI3MvCKxe2yF+Tr5mMvcoKhB5ZILpbyL
-         RRUQ==
-X-Forwarded-Encrypted: i=1; AL+hErEbt1RVVteQ31dhR4Zdz2xulktrDnIC+bpIE519hgHvVdeJtuCvktp+RFEyB+XmPfkgYBxxJT4BaQ==@kvack.org
-X-Gm-Message-State: AB4q+uGE6588zGUcY54VtOg9WX95DySJMvb1tElrAQ+NlZWUGG+nC3Jn
-	ppkoHFMgGI3H9FyOGRqDWoQF9f7ZHLd0Wa2pRH35ZYkh/sxRt5Po4mqV
-X-Gm-Gg: AZFdTZfxPpznpZzM9EKa6MD8cPFTbzgskYqKiekFfxGxWhZEcYkSihelix/gQ89bSfr
-	jimYz9kSZ4RkZOCk36Iq01DyoaRswY+UGdX7waHxi6M2l9xHNnuI5TTHo52cmHbYjTkRQyHPl3n
-	VhV4GJA4TKX9dhmCPhdeACh0tmjGc6rJS+NocOfBhq5y8WsLT+P14IkwOQks17k9dcEGkd8EQVE
-	FjBqApDPSghPqKg8wKMXWueZwB6QNthYdZa0weunDqJQa92hTxidwzpskx50ycwlqg8BpYdV3LU
-	a3UCezo1Omlh67KKpDQJ8FpFX1h0hERLg2o2EucsNrNcJweMauSuTLilzPtnxGSKY/J0t4qTW1T
-	SNh7FXsnyJjElKfN6R8cZ8MrhnJ9hQax5kt5kWrPESCsNvdoTwsf9jOTenYnn6JYhfFEhFyibll
-	vw6lUaSkST0ODefPQvk3D0eTGFDl+bXafqfT87nc9ez4kE6QHqKNUBppBiWSocfX8xLqviTTwmx
-	waGI8xKdvCtqX6YUdhGMcoyoJWsMNPqHtmmMyX+Sl7q2BE6xPDw3QOKWY/f6RmkeOrHi5THUHbN
-	gBsRkz3t9ow4Z7Ewhbdg2iBb9UO+K3CIfT+iXM3JvLxzc32sqgBZT5QOLkOZgE7hhA2A6AFgbd3
-	DmozWw65qGwmW
-X-Received: by 2002:a17:90b:288c:b0:3bc:453d:e2f5 with SMTP id 98e67ed59e1d1-3bc453de474mr10415448a91.30.1798627059480;
-        Wed, 30 Dec 2026 02:37:39 -0800 (PST)
-Received: from localhost.localdomain ([240e:b8f:1df9:a600:c693:b19f:ada0:748])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4a09a5358sm3608705a12.6.2026.12.30.02.37.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 02:37:39 -0800 (PST)
-From: Vernon Yang <vernon2gm@gmail.com>
-To: akpm@linux-foundation.org,
-	kasong@tencent.com,
-	baohua@kernel.org,
-	qi.zheng@linux.dev,
-	axelrasmussen@google.com,
-	baoquan.he@linux.dev
-Cc: hannes@cmpxchg.org,
-	mhocko@kernel.org,
-	roman.gushchin@linux.dev,
-	shakeel.butt@linux.dev,
-	muchun.song@linux.dev,
-	harry@kernel.org,
-	linux-mm@kvack.org,
-	cgroups@vger.kernel.org,
-	Vernon Yang <yanglincheng@kylinos.cn>
-Subject: [RFC PATCH] mm: mglru: make reset_batch_size() lockless
-Date: Wed, 30 Dec 2026 18:37:25 +0800
-Message-ID: <20261230103725.3728042-1-vernon2gm@gmail.com>
-X-Mailer: git-send-email 2.56.0
+	imf11.hostedemail.com;
+	dkim=pass header.d=foxmail.com header.s=s201512 header.b=zSOS8AMU;
+	dmarc=pass (policy=none) header.from=foxmail.com;
+	spf=pass (imf11.hostedemail.com: domain of captainai@foxmail.com designates 162.62.58.69 as permitted sender) smtp.mailfrom=captainai@foxmail.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1798627998;
+	bh=wDdupp2PpOmmNhSGNy4URxH0bLaHIR4IUjIkDhOXz0c=;
+	h=From:To:Cc:Subject:Date;
+	b=zSOS8AMULz4Q3YlwEFQ7xXJ4kIh6jdGFJWowJObwFpsO3sZDVGVZhivZo7pEGnzvr
+	 I0Gjcqc1Luo4eIXXCa2WIKNglauwuKcHlkH4FnQmhI52F10hQ3OdmHKzWn3eVBq4gk
+	 7oyuRwS3Exd90/orI5BPvebmwfZvl1g2vNeshwVc=
+Received: from fedora ([183.222.218.120])
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id D4E9AAE3; Wed, 30 Dec 2026 18:53:14 +0800
+X-QQ-mid: xmsmtpt1798627994tlajlrqcl
+Message-ID: <tencent_E69EE4DA422DCF54D489253ACCCEB3EE880A@qq.com>
+X-QQ-XMAILINFO: M1rD3f8svNznOWaRQGP6MHeeq7t3A4T3Pnjnjw3UqSTN8eAW4dXnx9Rid9h15i
+	 B3t3jCH1Bun6lvRvnXDMcbWa3/U9AVOQgCvpPD8+vyXMnkE+VwNoePfv/fO8eARmSqrDJ7VDFnBm
+	 U2/5zlDqLSDiTRMvZoG6XA+jQ8bz0w4MU1ecll7NO5g1Ya6mW5b7UskJMUemVls5aXWbjfqv/gEA
+	 HVBQjJw2ewScu7MtWcJSKIosg138t/rPNXMIP1dA22G35YnioyYj3rC3/v2jxAWoWkuRXf08fl5N
+	 ZCBH3FalCaEGKe9++w2x9simYCbdJT6FgbK2v3I5z4tM6XcjWxHQw8mUVLwZmNisq8fitdak2O0X
+	 XXW6UOE7C8gOpwTTp7zpkUSqplFo3u5OS8DVtt4rlkGSx6t8kZDvFbm5ua2JdAtkA8uFnWdOXX59
+	 52K7O7FyCWCDP52bx9xrBl30ucZacR0UJ0MbVQNiCLFeiyTm0SHBAI4QmW8zp0AhjIPp6BdhCeS6
+	 L56+lVHAU0boU7aQu67tKyVUglXSvK7MfHF0l9KjzuTBNJQnVAiIYXNT+wmxH6YQkwSSM2RBqgfI
+	 z7FkjaIvXePtPAr8X+zrsZ7i4GOsCLVeZswASOLnsXWC/w/Nxu7gKWI5Jxw46EXuKXk9oGNLZbia
+	 MuKZnrBJuyXRKqr7RHhCkXLrFqfRgcsr/qu7+pD1vybkPFNbJB8+yPbfFxg2fcMQcs/vHDDTz23D
+	 JDB6rOkRnpK/21EOQ2gXQD9qx5llhAxu+DuCJJkJG0IkXgRt+xxtXHEnOX8L/nOCVA5zSfHhYbqV
+	 AKVF/fbyuHrcwc9sVXqrfBGX1e4+OglFLyjBIwggnGVyzt9nhyqHhFhklhBnvVbgHzAekzISrgBn
+	 S/nFAEd3qS3W7IyFpB2kCg3ZQfzckrMMObBjCtSmmHoJqUZmxEmNt9wJdA0Y374fP4sKoIc1g6i2
+	 j0k4quqYXS/2by2vNK/UOw+DFjXhODflnXa2bbGxZevWOia22ub44ap55sGAMueqbt4Aqp9P43X4
+	 hGFgsm3gPiEttIJoMMWmz1xFmHC9LhJ4hSxdKbN/xxSh/rzzJFL+Av+Gvi8EFFW5ZGi5y61Q5o78
+	 dehLdU
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-USESPAMBG: true
+From: Jelasin <captainai@foxmail.com>
+To: David Hildenbrand <david@kernel.org>,
+	Zi Yan <ziy@nvidia.com>,
+	linux-mm@kvack.org
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Nico Pache <nico.pache@linux.dev>,
+	Dev Jain <dev.jain@arm.com>,
+	Barry Song <baohua@kernel.org>,
+	Lance Yang <lance.yang@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	linux-ext4@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jelasin <captainai@foxmail.com>
+Subject: [PATCH] mm/khugepaged: fix bufferless folio left behind on collapse rollback
+Date: Wed, 30 Dec 2026 02:53:06 -0800
+X-OQ-MSGID: <20261230105306.338954-1-captainai@foxmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: ubh1a6ju9kwyh1i3dw5iirxpwsktqxpf
+X-Rspamd-Server: rspam11
+X-Rspam-User:
+X-Stat-Signature: hjgaur4c4w15u8crig4kz63a6ka7wpho
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: C043440006
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1798627060-499097
-X-HE-Meta: U2FsdGVkX1+a6q46Gc7g+yRLjm8DTLBgtLVE2HmWQDzTFabCVvfw9OCJuE0eFjZa3DZKMj8cyCkF2eG+d20mrLLwy8ZXFmi6+86EpkuEu/PbQgAV6BYrLplMY8Wwu+YXrBPuVFmhPaXZqcU6rOTrnuJfdLBhFkJYEF1ofzMs0Nok3jnhQuoQC6OLhGySe/EUvdywTdkvpdodc4PralZ1jd9Eo7+D2zw4daDPbL+zDOUtmUaZ0W8zYKK+2JQ+ghFfi1ZumpX79DTFLRgR9KeIm6CVePt0seo8DtOgyinkk0g9Rh7OToW+EefEhnFqtgHJ1GGhXk8t7H8Y5qsRKFuxlih0gVb6mMYy5bhRhHhSSHqdcheXSiaES0+X+vYVURZMUvw3Ewjr85iYXFNp3Q9cseyBJ1KAUWf+Vv6G4SeHh2HSVsw+ryqjf4d8OqFQqrBQ776NL6tD3psUTR+nUoTadaPRokeXwhPfxDi+GVERx6KxRcZzp5Uhptn15u2CXGV2ZpFR1OPuOdcqMPNDBL+uI8/VSZpKtGQDfRpsUn0Z9ieZTgZcSocs3d8r/fHJjIsS/dOqArirQByw4X6fv7FTvP7vG+1GKhJv1y8y3lFCHecMfqQYB6535acsADhOssIhL6ycA4SJMpuq+5DdJNIdCR/9auGYrcfEFXl50nvE3hogkxXDPfzgzsViEGz4YnEjCVpA/eMTJwCYSbsH4+GXg4EhMGc9/Z5XZOF3VgckVKTDATKArT7MVSlD48w/tZnY1k/8wvJqQ4gr/mZhRa7xxtTU27/b1D/xLfTJgjj+ioMa4UHtjEOxX/Vm0IH7O4HTdbhcjKVaMJnsYc33zLZBMvSisclUMTB5YeVYRl7kfYnuSuktk6u4jU1UTIIXI3moeZ5X0Dp5PUrtzLOO+Nj2Ra23OpiwUwD7O/MOQbhwSSiZPFHtUp0Q9lP8cWPCjFAWgze2qLfncOvz19SLPyG
- tcCcYR34
- ezcapwkozsROLTn3wJog7/2K9zPyQVLgSrGVrIjvljl4ByUA3DJblpycBd1/nGMJ1bX7lgWBgeK5DeSeEHmLuCedzRthl0Rt7/KNaESNemjU5Xt/rkrUfGi6YSYOBYYk+LZmdDMSiMqDGLu6UTzcRk3CqAY+nfx3dsqBRv+dhmotML3kQZJgYBcrfzJSlmYeM8E+TbqMQv+jrDmqfpfGTzhTNYdQM/fNcSZj0ZUQMmZEQB5MOpQwDa+zEOkz643BrdWP/PROCEz4uNVoMtMWcA/6eVRIMjAS6+SQl3nwIhlf1l+1PHEeJv64gSgGeqp/UNKgZhsqbwwjsRtO9TiqZgoW5tIQkjiQ78DOoH8ZDE7/zrUxpAbkt2GHInR8hh4bOgXCDVkg/KRUuyrOHoo7sg/mBgYeppcaL3vkt3rkstPjXt6xnDeycLasvn/uxv7RKpSrU3I7cDk/tGhc9gftf2W4ccBmOletpt7CfBw6RbPeCAJH3LBmcF7p6kAFCYkqLzsyB02AEYw33ZfiOQyEbOdw4cwbXtpETVKggJ/r/KpfQds6VpXQcrrzhUk2b3YlWEW6Bmfp6QWTepxh3ldNGLj12Z4PGY3jgKJAf+VPTFnffJjV9T3BnHDy20in8IvTF7cxkG8d6a3f3Uj1n6asaiKMgPxw07VQshHS0mUeN+8CH3rrbK5NlTCKr6zjjApWdR8kM3oSu1kbZhxM=
+X-Rspamd-Queue-Id: 73AA340005
+X-HE-Tag: 1798628003-242353
+X-HE-Meta: U2FsdGVkX1823oAYQqinWg16TfEhXy1C6YIOBMlDbsyxd/bZ4mBYILmWEJl5gFVF1YTWyiDWJCNkFe8mWCvAksKrwz8nFDg572Rx462q08OCyw/becNBAmAhCunA4AFmgJFq9OIgxj8KnBKeVpCtbQ/Ac3V8G2RC5a8KklEYay0yIqAiezmu/Ikkp5Xd/KJYioySZnfcHgot6mh6HhzvumfGW2a6mRZEF5at5hkxnEI7IqwDnWKClTO+oj9SXriGaY1GiKGqkKcEF6m3m3Ft2N2bWuYdfBkkIZn4HIZNlKekWI/y3IWuo0xEjT/OimItW2KtJJSahv8fim4W047SYVvg+iJxhk5D9WPOTRGS2neLCNf/8rPlRE52Jz+sZm5oWgiRScK/SAZGJJH5yWqJ0xRRN5jW/ef0ci459hSN1sZqWXeO6jK/SawNzUR4Pk48LHzkF8oMS0CGIKF496gvepGK6VUBd0rcm2JmebHU/MbPWcY7I9DztcfkMETknokvgYQ+KnuR767nVH56wMAee13S41Wr5A/QxtRVbfzurvpUE0gNuBVLCMCY6MZeMge8qC87SZCZpc+P48JXSf/aJlmLugJDKCAaQjVetI0W2AKfN/VDMHD7EoDidVIYzb1brXjV6dY4lQOqq8Ktv8A91wrN9m/ENZB1qkFjd33aZE2lBxYo/U6in1Muoc0Y6kLPi5WAqGRrTVQbJoj/W8iT8H1kl5n/kJbb+EUAMbit6+90fQfC85oDKJ3UUq4HR9OvYf24u9XoC6KxCsaxO2qMBkWMzVlxzm/QR8OH+JwXYPyLO7+n8cNJq+oDamgyK0w1/rpaoD2g46McurATdiVFEGy1Pv47EdngNbykm2YQhZojJVmDqBFYsXYFkb3CS8lllM28Ia6AuZLvJnlCWdGvO7twX4wHWLtHPzin5uIWwu5AasN7/NK/taqMhfp4+1BI89IY1Qz2yll5gWu8pRI
+ TZldol+h
+ LkReyeP6tf2fCtzZoLa88VfkONqLaqVC/EUbFBcLYJ8jwvlbK57NUwkxmSYaumoY/03hFFotsHdtXVB4dklLeF7DjbdJLHEy6/ZvkyWUNobtz8w2Ko068ZlH/7IJHNepREwv5OhDJ6pC0yD9bFOGBgRL2MSo4hnmF9VVXL09Me1FXxCO0Yhzw/MCqN/bwzG+4IZJ3Kvt9+pJvsMhvFIe7aOGEOTqngFL5N9pd/uPYddu5Um8eiSUZh9m19/q4TDoIzJ1FMzUEl+mEJoTY5q4OV3n1XtKF5yCiw3HFLvJlO5zXfODI3bvagASigOpGNdUA3MWsFuK6WTXkz18gZxjjsoiL2R/dyh41y9W7T5qW4EJfZsQzIkzbkeiPNDsA4+M/WpCXnjh6yW8L3P6u2ToxmGgPS7Q9KjkCDjhWrgullTjqLpBp8fwVe3PPhRLa+mC2fCkRj3Ud2ootMgdd6KQWyidVwOElLejb16Efbi2mLraPgI4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,100 +119,94 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Vernon Yang <yanglincheng@kylinos.cn>
+collapse_file() calls filemap_release_folio() on each folio before
+try_to_unmap() and before checking folio_ref_count().  For buffer-head
+filesystems such as ext4, filemap_release_folio() detaches the
+buffer_heads via try_to_free_buffers() and clears the folio dirty bit.
 
-Since commit 89f1c798647f ("mm/mglru: make generation page counters
-atomic") converted lrugen->nr_pages to atomic_long_t and
-commit 2f024fd54c2c ("mm/memcontrol: allow update of LRU statistic
-without holding LRU lock") introduced __update_lru_size_lockless(),
-updating generation page counters and active/inactive LRU size counters
-no longer requires lruvec->lru_lock.
+If a folio has an unexpected reference, for example a GUP pin acquired
+by process_vm_writev() racing with MADV_COLLAPSE, the refcount check
+fails with SCAN_PAGE_COUNT and collapse_file() rolls back.  The folio
+is put back into the page cache, but its buffer_heads are already gone.
+When the GUP pin is released, unpin_user_pages_dirty_lock() calls
+folio_mark_dirty(), which reaches ext4_dirty_folio() and triggers
+WARN_ON_ONCE(!folio_buffers(folio)).  With panic_on_warn disabled,
+ext4 writeback later drops the dirty folio with a "page ... does not
+have buffers attached" warning, losing the data written through the
+GUP pin.
 
-However, reset_batch_size() still acquires lruvec->lru_lock via
-lruvec_live_lock_irq() even though every counter it updates is safe
-without the spinlock. This causes unnecessary lru_lock contention
-after each batch in walk_mm() and after lru_gen_look_around() in
-evict_folios().
+Fix this by unmapping the folio and verifying that it has no unexpected
+references while its private data is still attached, then releasing the
+private data.  The expected reference count includes the private data
+reference.
 
-Convert reset_batch_size() to run locklessly under rcu_read_lock()
-using __lruvec_get_live() and __update_lru_size_lockless().
-
-Signed-off-by: Vernon Yang <yanglincheng@kylinos.cn>
+Fixes: 1b6444331beb ("mm/khugepaged: enable clean pagecache folio collapse for writable files")
+Signed-off-by: Jelasin <captainai@foxmail.com>
 ---
- include/linux/memcontrol.h | 12 ------------
- mm/vmscan.c                | 18 ++++++++++++------
- 2 files changed, 12 insertions(+), 18 deletions(-)
+ mm/khugepaged.c | 29 ++++++++++++++++++++++-------
+ 1 file changed, 22 insertions(+), 7 deletions(-)
 
-diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-index 886ca2fe6210..29bcdb2f77cb 100644
---- a/include/linux/memcontrol.h
-+++ b/include/linux/memcontrol.h
-@@ -1568,18 +1568,6 @@ static inline struct lruvec *__lruvec_get_live(struct lruvec *lruvec)
- 	return lruvec;
- }
- 
--static inline struct lruvec *lruvec_live_lock_irq(struct lruvec *lruvec)
--{
--#ifdef CONFIG_MEMCG
--	rcu_read_lock();
--	lruvec = __lruvec_get_live(lruvec);
--	spin_lock_irq(&lruvec->lru_lock);
--#else
--	lruvec_lock_irq(lruvec);
--#endif
--	return lruvec;
--}
--
- static inline void lruvec_unlock(struct lruvec *lruvec)
- {
- 	spin_unlock(&lruvec->lru_lock);
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 1dfc383c559c..1deab2184ea3 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -3796,11 +3796,15 @@ static void update_batch_size(struct lru_gen_mm_walk *walk, struct folio *folio,
- static void reset_batch_size(struct lru_gen_mm_walk *walk)
- {
- 	int gen, type, zone;
--	struct lruvec *lruvec = lruvec_live_lock_irq(walk->lruvec);
--	struct lru_gen_folio *lrugen = &lruvec->lrugen;
-+	struct lruvec *lruvec;
-+	struct lru_gen_folio *lrugen;
- 
- 	walk->batched = 0;
- 
-+	rcu_read_lock();
-+	lruvec = __lruvec_get_live(walk->lruvec);
-+	lrugen = &lruvec->lrugen;
-+
- 	for_each_gen_type_zone(gen, type, zone) {
- 		int delta = walk->nr_pages[gen][type][zone];
- 
-@@ -3818,15 +3822,17 @@ static void reset_batch_size(struct lru_gen_mm_walk *walk)
- 			int delta = walk->nr_activated[type][zone];
- 
- 			if (delta) {
--				__update_lru_size(lruvec, lru + LRU_ACTIVE,
--						  zone, delta);
--				__update_lru_size(lruvec, lru, zone, -delta);
-+				__update_lru_size_lockless(lruvec,
-+							   lru + LRU_ACTIVE,
-+							   zone, delta);
-+				__update_lru_size_lockless(lruvec, lru,
-+							   zone, -delta);
- 				walk->nr_activated[type][zone] = 0;
- 			}
+diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+index d0a07f8..d4de8da 100644
+--- a/mm/khugepaged.c
++++ b/mm/khugepaged.c
+@@ -2458,12 +2458,6 @@ retry:
+ 			goto out_unlock;
  		}
- 	}
  
--	lruvec_unlock_irq(lruvec);
-+	rcu_read_unlock();
- }
+-		if (!filemap_release_folio(folio, GFP_KERNEL)) {
+-			result = SCAN_PAGE_HAS_PRIVATE;
+-			folio_putback_lru(folio);
+-			goto out_unlock;
+-		}
+-
+ 		if (folio_mapped(folio))
+ 			try_to_unmap(folio,
+ 					TTU_IGNORE_MLOCK | TTU_BATCH_FLUSH);
+@@ -2477,13 +2471,17 @@ retry:
+ 		 *  - we hold a pin on it;
+ 		 *  - nr_pages reference from page cache;
+ 		 *  - one from lru_isolate_folio;
++		 * In addition, private data attached to the folio (e.g.,
++		 * buffer_heads) holds one reference.
+ 		 * If those are the only references, then any new usage
+ 		 * of the folio will have to fetch it from the page
+ 		 * cache. That requires locking the folio to handle
+ 		 * truncate, so any new usage will be blocked until we
+ 		 * unlock folio after collapse/during rollback.
+ 		 */
+-		if (folio_ref_count(folio) != 2 + folio_nr_pages(folio)) {
++		if (folio_ref_count(folio) !=
++		    2 + folio_nr_pages(folio) +
++		    folio_has_attached_private(folio)) {
+ 			result = SCAN_PAGE_COUNT;
+ 			xas_unlock_irq(&xas);
+ 			folio_putback_lru(folio);
+@@ -2511,6 +2509,23 @@ retry:
+ 			goto out_unlock;
+ 		}
  
- static int should_skip_vma(unsigned long start, unsigned long end, struct mm_walk *args)
-
-base-commit: 1d13ac1521613f14596217d28de93389b3cd2924
++		/*
++		 * Release filesystem private data (e.g., buffer_heads) only
++		 * after verifying that the folio is unmapped and has no
++		 * unexpected references. filemap_release_folio() may drop
++		 * buffer_heads and clear the folio dirty bit, which is not
++		 * reversible; doing that before try_to_unmap() and the
++		 * refcount check can leave a bufferless folio in the page
++		 * cache if we later have to roll back.
++		 */
++		xas_unlock_irq(&xas);
++		if (!filemap_release_folio(folio, GFP_KERNEL)) {
++			result = SCAN_PAGE_HAS_PRIVATE;
++			folio_putback_lru(folio);
++			goto out_unlock;
++		}
++		xas_lock_irq(&xas);
++
+ 		/*
+ 		 * Accumulate the folios that are being collapsed.
+ 		 */
 -- 
-2.56.0
+2.98.0
 
 
