@@ -1,81 +1,82 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AFC85606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 20:00:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D89F9606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 20:00:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUvOvAxA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i88SvyHM
 Received: by kanga.kvack.org (Postfix)
-	id B9CDB6B05B9; Wed, 30 Dec 2026 15:00:23 -0500 (EST)
+	id E0CB76B05C2; Wed, 30 Dec 2026 15:00:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B731C6B05C0; Wed, 30 Dec 2026 15:00:23 -0500 (EST)
+	id DE41B6B05C5; Wed, 30 Dec 2026 15:00:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A7AE66B05C2; Wed, 30 Dec 2026 15:00:23 -0500 (EST)
+	id D01746B05C6; Wed, 30 Dec 2026 15:00:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 7FF296B05B9
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 15:00:23 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 6955B120629
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 20:00:22 +0000 (UTC)
-X-FDA: 85601716284.20.E523A97
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id A23A96B05C2
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 15:00:47 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 19A5D1A015C
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 20:00:47 +0000 (UTC)
+X-FDA: 85601717334.11.619F240
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 5F0A38000C
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 20:00:20 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cUvOvAxA;
-	spf=pass (imf02.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	by imf10.hostedemail.com (Postfix) with ESMTP id 417D5C0006
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 20:00:45 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=i88SvyHM;
+	spf=pass (imf10.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798660820;
-	b=EL+R1ai1RIRo+RNE0SZLranDf9zQJ7iA5VqpnXn7esru7c28hNrKGBQCeg+mRUzd9Sz3eH
-	hZ7/dr3AXj9DjA9q51o4JxUE5LhYuObuL0AG01s6te+FBeTpGCIXzUZWcnJV2eb/QpafPS
-	NfvYYmg4QUtvUStcG60w+eWWbPs8t+A=
+	t=1798660845;
+	b=MFhzDsnnozUr9mdorGpouB0s1NrDwqMx9mC+Il1yXIkyz2nImIAQvkhK+Zt67YD9fB08lK
+	TR46cJpC5uvPKOHQnm4Hrq1XorAhsPqX2Qs2KTZK1h4WJIZhhzKWH7GAe9mlAS2uoW7dS7
+	inQKgyUyFJ2jxsXt69eomayOPR+t0Xw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798660820;
+	s=arc-20220608; t=1798660845;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=iqWLzSh9pCebfNim+X7dIIqtrftdVlifkZk1vYbzf38=;
-	b=ktOGW+uSNTHbf0L9O+OzxdIpcWCtwBgBAYoeM1AFuzgiFucewuIikOCKhtL0knwNzsjOsH
-	MgASIcHWAJ5/zPUzZZ1YlxpJ6piNk5cn0YIHnfjSmH25avHrgkIXdBenKRoC1VSWfMUPMU
-	676Unn1yAXqLCgH7T8u+/qulVnxZkFI=
+	bh=UlJXktq9SDy4bSD5qQ6sOFYWxowXwLImlhgkpKsviao=;
+	b=tzV0+L1e8Ae0epxyXHs4AyXLpXrJjesYoJ3q6Ye0H/Updij8LmTLZavjipeca1s9+0nfOU
+	qYGdCgwFMeSwXTW85IgVag9cAwPQxrGAsTW0n+FFM4GVV+KpJkHlU3pDm8WRJ7jGhvA0Qk
+	qgNraJ3vByXmuUjzHCxQ07uGPDWewfo=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cUvOvAxA;
-	spf=pass (imf02.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=i88SvyHM;
+	spf=pass (imf10.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AC4104452A;
-	Wed, 30 Dec 2026 20:00:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5157B1F000DB;
-	Wed, 30 Dec 2026 20:00:16 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8D62D402AA;
+	Wed, 30 Dec 2026 20:00:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85EAD1F000DA;
+	Wed, 30 Dec 2026 20:00:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660819;
-	bh=iqWLzSh9pCebfNim+X7dIIqtrftdVlifkZk1vYbzf38=;
+	s=k20260515; t=1798660844;
+	bh=UlJXktq9SDy4bSD5qQ6sOFYWxowXwLImlhgkpKsviao=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cUvOvAxAdh148bmKDKI150Y8tSPUZWOuf4GdqopObHf6ax47+d3GPhFmFkqClpDZL
-	 NMC9c4rjccuNI3ZWLj1Fe9LPHZwvm2/4ixEfO8CkwxclFgEZcjB0LIKkh68q4ylX0G
-	 FrvAERnmlaESSgYtu25njmo9+YR707K7d8/rcyCd/JukpgkfOWpCUz0PIaQqtc7U78
-	 L/bXpPl/iQBmBLNg6GqUkf2qYqlLPQqWQR37toLaoxP39OkFgdTPFfhIMA0f1Pk4o6
-	 fSbhJL63MVFe13It3wckGc0Uk0MYjUz8H8TGaHY0ffd/UAswYiMIEcM7Q9DKDyS1bW
-	 5e1gaPGpQeuHQ==
-Message-ID: <d2e74404-f30d-4d09-a4b8-09696b72ed2e@kernel.org>
-Date: Wed, 30 Dec 2026 21:00:13 +0100
+	b=i88SvyHMrhqpTOZroxTnWyZUqEQGFUlm4Z0Zm4mmQidC4sa2kv5XPBj0ZyFOw96JJ
+	 3Jytd3vN+iaG9OZkVbqF0eCnhade7zruGj2XZOR3qBr1/YtnzWc7FXPyBIqZ/Dlva8
+	 m7Bvr7PZ06LBtBJZdFR3Pbtggv6zpaHdh0UR8sWUOJB/IAG8tKnd4EOUkoxKBGLrkh
+	 62/90ypwAqvup4nA0ISUe4vGNkTWxnULwSc/iQjZuMLS9dQvQwjMsl9QfHnBW0cMgp
+	 sC3CT126ivbkKZP3vSkDfiOp87rMr7pMy8TU3F8pzA/d9DpXV0vlx7j770xu6RrNA3
+	 quUDoJc76C6sg==
+Message-ID: <571b5350-2371-4514-a3c6-a280bf330964@kernel.org>
+Date: Wed, 30 Dec 2026 21:00:37 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] mm/mremap: keep soft-dirty when moving whole page
- tables
-To: i@dz.ax, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Pedro Falcato <pfalcato@suse.de>, Shuah Khan <shuah@kernel.org>
-Cc: linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261228-mremap-softdirty-v1-0-3c73d5dfbedc@dz.ax>
+Subject: Re: [PATCH v2] mm: page_reporting: report pending pages when
+ isolation fails
+To: Xavier Xia <xavier.qyxia@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>
+Cc: linux-mm@kvack.org, Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+ Mel Gorman <mgorman@techsingularity.net>,
+ "Michael S . Tsirkin" <mst@redhat.com>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>
+References: <20261230154405.3950339-1-xavier.qyxia@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -122,21 +123,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261228-mremap-softdirty-v1-0-3c73d5dfbedc@dz.ax>
+In-Reply-To: <20261230154405.3950339-1-xavier.qyxia@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 5F0A38000C
 X-Rspam-User:
-X-Stat-Signature: 4gjeog815swt5zncazte583ywrp3jjzu
-X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 417D5C0006
+X-Stat-Signature: 5f5cwq7jr89keq4s1q1o8r6zdfkqk97t
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798660820-33004
-X-HE-Meta: U2FsdGVkX183ngKWCfBsnFM1ho6GWYw9E/zD16D0haqs3+JPUdNpsNrbckbh3gxM/kfYSJnEyED9Tvue1zFc4HyLkzxQaCN4t+3tCayLELn0WpAT+VTrvKM7AnsioTH1xGHiKoBckhZp89lm5qHPjQNFBM2eXV8HhE1Xv1peStSAtaAezJAGEs0iQp8anhQQSiLNooqmbmq4EwncxuGw0+EJPmzI8URRX5zvz4J72UEOjtRPHdlcBuujoqG6y+xgZP3R8F1pkEuYupU6lc7b4XSLjWk4DC8Zw9PT+XHuPZ/YdMErvygNY0Zr94U7Hk1H2v16VQYeaXDyRpDBmh0YfjoBb2Gim4FQmNBUN0i8pnkwA9ZSxPN/ev7ibQT7X1CLp+SxyCZz1UMuK4MayNJkXHWWLvOFa80sy4EKwEaqK1rbfkh1ojHmG4bhH3hoECSqmsKAUAtgbIi5yLfxngPlQmPntPhE+/EvrgSPmJd6Uib8zVyc3J5GkWRd+tTFohDDJyVnH6vjjl31PIWUGgL8dRO6jJiqEycj2mRONLP3xB91KNVcMP+sIAjA5uiSVOynbM6YRi2OZ0Hw+p9PjvrqXzN8skZq2Uroj2vlK++guoI2xZ2DjwVZn5IBjMWz0pqVa0Q3TFwBX07JiO4c4EL4XCO2gRk2IB8D0/ogWEVwblyyNBom/3QTYzkPlQ2T4H2f6Uhqr1ZMgyhoFhBLOHFsEqfcAv9ehegSm5vE9shHqGqx9lzujXTdtNfQ53JrqeDP/XMv5CwiBhqnT3iVrew9lET0F1QyRkwLoTfVcl5b68iAj31afR32nw5lw5JE+uAgMBbGo8ZCXYeqN2VCXzEzsANbA1xpu0tQKKE96Zqm8V9akqhJdCAMXHtmynFRWuD8oM1IrGWyIvMrhDAJuUfxj2Hyfsg0eoeb6P1aBkXT2Z8uKzd2swvz3mlzSR8WUjvGu2n6DUmsw1MOM8nmXK4
- HFCGaz0F
- 7Vsyy4bHxjly2rskywTZwT7KoClrTRydi6EJHCFA9L4TfGqRiipIoVgiKj40krZq8DE1f+CjakLVT3lVOKye/rGArQ7aHFLKUBo8qIgbcVtfg6ntJGV1/CGxjR9jjSXxSWbICW+APmyEBlta2gCnyePGzMmV1c1mv4+MoEneLooygfy86aitzaY033eSUDa3k8XR8Q563F9A4ogIh4tLgfCmXI+bFfGm786HqveGHYrGAqaLsnrw4bIjWOpgZbgCNF7U8CdfZPVajQwC5D6BSN/eX6hkNj9f8H8YyAk/Ojl4y8mdjhs0E18zWFa5A3CoahPQDvJtWnFfiy8LqNoTcsmvLmqP1YcA+OCikgXopyQyHwAYDJN9arVVf2f4lyt/Vaee0+p6VXjTSzJcr64UeY5Q9QfJbML/LDysScJVgPC1XvCx2O0jEgKOeWPrBaOh4PVYnMDDkgGUwzlErzK4OoGNllkrZqbAE9hY06aUSBx9f3aog51RnM5kRPffyr370CRHJ
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798660845-247063
+X-HE-Meta: U2FsdGVkX19yvfn9VjXHhnKpOnnn2hwbmytoqCCytrx4VRyiWjccaAeh9D4l/D+jKRCaijW6R6VdB3c0yyNQmZ3h66TzjZQjCIZInT4T/AKdihxewUvrHr/y873zdgaIK821MVFRP3kYd/GSVqBJ+lCDVGH2jM3OUoCVLcd5bxKZlByCt/2muvn8d5RBBYVndVUQ5Mc4gJpsGjzS2k5aWIwTZKn9wLhel8xDpwEvPCb66rQa9htZgRpC/vErOXDGduFo7ganw+yckH9ctbaJpCCnEPJIfa66n5aayI3S/NqKjoHdOiJ/l3CCTHQLglAka4vGWARnuVuzOU6X7V3QV+sooWeRrcmqG5dFx8o9I0oXCjIKisXdGy3SpoFaR0mkuxXPG905goGUgMr2PPVkdsYAJz9lC80XZLBMG9mR6fMUVt3VwlirNjUAjtc/jdo7jXRogciuPxOuPjcmbZb/9HOyheVMD/ylttARFlFaE1RMX/WygBXRZ29WkjcJwxSPZ53zXpOlxnR31tIfjVr5vFl5kXngIJouYI664D3MLq+kyaoSagmHxoBWcOMNgxcnOddbMpJ+OgNIQIyqxVXEMQC4W40efKmXOuOOC2VZEMovkUdDtqT0jheqxcb5B/OduCVrv94smCbyXsfSw+mlZSPTTBE1U5XQIKjLblbVa1dnl8Gs7lke9ePrIxV7ssm7Gbhuz7fSPv/OU8sBtHT//rFHQ95mjL/ecTGO2VzxRPIY6EjAJt3gTqgnRmzvwvzMH709xui+5ZxtHSfD6Ly1ArZcbdTYxWAMPTBpHcBOZ+IuVB5VhEV3VXYeLs0giRNl1VBmqo9HGGcD7mRG32vxzAf27Yu6R3QT4yaxa7ouYv3TRACaspHrMczZi3+SskunhhDGmPzV4tkoWM7jJYPWmM9VJpHE0W4pHV2gjiIF9maEi6WzDtmm1d123m2vAdBrAIocB+uh2spF6n4VIiF
+ hCDh3LwD
+ HyU0fQdRPMlEdPgnzEafp1aS8RzlszrtcfL8TQQ8+eFXLXOwh/yAjVtJhIoYUB+vmHsl067iR+V8s8uoU8sukQWIBbOUN/kKmfJxNNcY4CEvoZbLQU4jgyHnRy6ZyQQ3dhzO0tHLJlru0UTiIEvfA/uOe4SCX/Vz5UzLTggriDzvr6KQhFxV6FI8FA9Iv3n2lgZvPFc/3zQgx1PdDt10RJIxkTCA/YkmhdWlbQ7TWQMIeiY4UAfn9OFENGLIEh8MG05eySRsvKVThST7pqKojZmtlh+0syeI1Q30IXSviE8cI8UmorbBLftVTA4NLs9n7GWz8LdVV6qbNrPYcXutiH4rfUTkUN6V5+1geAFANTGVTZQnXge3UqbCifpYbGabWDkhuP0Fu4IZrKeTkCmbiffCw8FfQvKCzZp/n56vTxA4s0o5CzklhY//pph8o5IImpRN8bYRC+Vwr53DNcUXYbC3Or3XY8ysWg33a1npNviTlQCLBYm1daSaSpdxEOJSyHmAP70VuwtdIta80PGBL/2TZWrhBnYtwBdRzO5MKDYAgMOgG6zrttm24hc4qHs5Dk8+o6nQxAq6aoLPy46lSVBQJ/GRfw2NH6B7ySKHvB0J3z+RES5LZfF26OB0sl72uI+6NT/5ygeDHIqWC9HzvL+G9eg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -145,65 +146,47 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/29/26 06:41, David Zhuang via B4 Relay wrote:
-> An incremental CRIU dump can restore stale data after a process moves
-> memory with mremap(). If source and destination are both PMD- or
-> PUD-aligned, mremap() relinks whole page tables and, unlike when it moves
-> individual entries, does not mark the moved pages as soft-dirty. The
-> destination then reads as clean although its contents changed.
+On 12/30/26 16:44, Xavier Xia wrote:
+> page_reporting_cycle() collects free blocks in a scatterlist before
+> handing them to the device. Before taking a block, __isolate_free_page()
+> checks the zone watermarks against NR_FREE_PAGES, and the blocks
+> already taken in this pass have been subtracted from that counter.
+> Once most of a zone's free memory is waiting in the scatterlist,
+> taking the next large block fails that check, and the cycle stops on
+> that list without asking for another pass. The remaining blocks stay
+> unreported until an unrelated free happens to trigger one.
 > 
-> Patch 1 marks the destination VMA soft-dirty when a page table was moved.
-> The page table is still moved as a whole. Patch 2 adds a selftest.
+> On arm64 with 64 KiB pages the largest free block is 512 MiB, and the
+> first pass after boot failed on one of them in every boot I observed.
+> Without the fix, a 2 GiB first-touch workload got all 8192 pages of
+> that block unreported in 4 of 6 boots.
 > 
-> A small reproducer populates the source, clears soft-dirty, calls mremap()
-> and counts the moved pages that pagemap does not report as soft-dirty:
+> When an isolation fails and pages are already waiting, report those
+> pages, which puts them back on the free lists, and resume from the
+> head of the list so that the block that failed goes through the
+> watermark check again. The partial batch takes the same path as a
+> full one and counts against the per-list budget. If nothing is
+> waiting, or free memory is still below the low watermark after
+> draining the partial batch, stop on that list rather than repeating
+> small partial reports under memory pressure.
 > 
->                                               pages   missed   missed
->                                                       before   after
->   8 MiB, PMD-aligned                           2048     2048        0
->   8 MiB, PMD-aligned, MREMAP_DONTUNMAP         2048     2048        0
->   8 MiB, not PMD-aligned (control)             2048        0        0
->   3 MiB, PMD-aligned                            768      512        0
->   1 GiB, PUD-aligned, one page per 2 MiB        512      512        0
+> This reports memory that used to stay unreported, at some cost. In
+> the test above a pass made three device calls instead of two, and
+> pages returned to the host have to be faulted back in when the guest
+> next uses them, so the first-touch workload ran slower with the fix
+> (3.9%, 95% confidence interval 0.5% to 5.2%).
 > 
-> The trade-off: VM_SOFTDIRTY covers a whole VMA. If the destination was
-> merged with an adjacent VMA, the clean pages of that neighbour are reported
-> as soft-dirty too, until soft-dirty is cleared the next time. The next
-> incremental dump can therefore be larger than necessary, but it is not
-> missing any data. Marking the moved entries one by one would be precise,
-> but it would bring back the walk that moving the page table avoids. Moves
-> that do not relink a page table are not affected.
+> Tested on arm64 KVM guests: on 4 GiB, 16 vCPUs with 64 KiB pages
+> using virtio-balloon (v1) and with a test reporting driver pushing
+> free pages below low_wmark_pages(zone) mid-pass (v2: stops after one
+> nents=1 report, matching unmodified behavior instead of repeating
+> nents=1 reports up to budget).
 > 
-> UFFDIO_MOVE had similar gaps, which were recently fixed in commit
-> 0d6153c3e4af ("userfaultfd: mark zero pages moved by UFFDIO_MOVE
-> soft-dirty") and commit c1bbd603c642 ("userfaultfd: mark THPs moved by
-> UFFDIO_MOVE soft-dirty"), with mremap() as the reference behaviour.
-> 
-> Testing, on x86-64 in a KVM guest, on the base commit with and without
-> patch 1, with PROVE_LOCKING, DEBUG_VM and PAGE_TABLE_CHECK enabled:
-> 
->  - soft-dirty: the two new PMD-aligned cases fail without patch 1 and pass
->    with it, in 3 out of 3 runs each. All other cases pass on both kernels.
->  - mremap_test: no failures on either kernel.
->  - With allocation failures injected into mremap() after it had moved a
->    page table, the move was reverted and the adjacent, merged VMA stayed
->    clean.
->  - No lockdep, DEBUG_VM or page table check reports.
->  - mm/mremap.c also builds with CONFIG_MEM_SOFT_DIRTY=n.
-> 
-> Not tested: other architectures, and soft-dirty after moving file-backed or
-> shared mappings. Performance was not measured.
-> 
-> Use of tools: AI coding assistants (Pi among them) were used to
-> find the problem, to write the reproducer, both patches, the changelogs and
-> this cover letter, and to build and test the kernels as described above.
-> 
-> Note for stable trees: trees without commit 6707915e030a ("mm: propagate
-> VM_SOFTDIRTY on merge") need that commit as well, because a later VMA merge
-> can otherwise drop the flag again.
-> 
+> Fixes: 36e66c554b5c ("mm: introduce Reported pages")
+> Signed-off-by: Xavier Xia <xavier.qyxia@gmail.com>
 
 https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
+
 
 -- 
 Cheers,
