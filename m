@@ -1,108 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2D4B2606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 09:25:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D423D606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 09:26:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DtqMn5Hj
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HAKxpP9H
 Received: by kanga.kvack.org (Postfix)
-	id 463DB6B05BD; Wed, 30 Dec 2026 04:25:28 -0500 (EST)
+	id F13136B05B3; Wed, 30 Dec 2026 04:26:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 43A426B05BE; Wed, 30 Dec 2026 04:25:28 -0500 (EST)
+	id EE9B26B05B4; Wed, 30 Dec 2026 04:26:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 34FCB6B05BF; Wed, 30 Dec 2026 04:25:28 -0500 (EST)
+	id DFFC06B05BF; Wed, 30 Dec 2026 04:26:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 1702D6B05BD
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 04:25:28 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 9D4F71C4071
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 09:25:27 +0000 (UTC)
-X-FDA: 85600116294.14.BD952F2
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 36BFB14000F
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 09:25:25 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=DtqMn5Hj;
-	spf=pass (imf23.hostedemail.com: domain of mpilaniy@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=mpilaniy@redhat.com;
-	dmarc=pass (policy=quarantine) header.from=redhat.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id B9C0B6B05B3
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 04:26:02 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 25FB380B2E
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 09:26:02 +0000 (UTC)
+X-FDA: 85600117764.25.93D8597
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	by imf07.hostedemail.com (Postfix) with ESMTP id C09D740007
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 09:25:59 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=HAKxpP9H;
+	dmarc=pass (policy=quarantine) header.from=redhat.com;
+	spf=pass (imf07.hostedemail.com: domain of mpilaniy@redhat.com designates 170.10.133.124 as permitted sender) smtp.mailfrom=mpilaniy@redhat.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798622725;
-	b=tuotAmjDqoPjiaYbZa6ht/MaggqN9OKSaxbl9yy5yfV+eiXSB8/AMvhIBzKFtO318HkBK2
-	1zQ5GwuGG3tamyijDSI4DB9HzIqfe7PvwBs7ZKS/Trsiy7NdBDICUEeI6ebFfEMeF50GHr
-	UVSLSzrqeI7NbmRiubKS8ZqyOLwZvqk=
+	t=1798622760;
+	b=KPqAq+PgRKFEky/zmJSO7cmnB07Y1hPhu2yKbMX9SyL5nKWxY3Bit0ewKw5KcqSGg+RJb/
+	u0Y8N6KkmQA2YABsYaZJwLQ2PxwR6c9D6Y2qbVVcREikb9VkaZBzg9QHFBOw6mY8AsPYsD
+	/LoCnMCczea+ybpO4hTYRLIh7O83cWI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798622725;
+	s=arc-20220608; t=1798622760;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=UTaBt9FccPouBLnjqqjnpjXbNcK7cEBSGqYGcrqIDbY=;
-	b=vk7TfjIpFubTuDPbt7KgNaeYlbTNj8eEjfv3lOyLllIOTGKOIuH1ssZtzOm4y13od1DNsR
-	RFPyuAfpe7AC3mxXUMLMKt/1yIUpGImN8PCYDI1tOfI3fvlHsGx13eRmLaa3/ZM3XHM9JT
-	R/4N1FBmWiNM7HynS5GFhNWbjeII2Fs=
+	bh=GiT6HHf1+2keULIptM2Ik/BaBfTTZZ+5/ewQiyeSOfk=;
+	b=npGq/2M49HW3WNIAJ90DYBxoBtUbLbypb5hN1aHA7rgy30DwPCrc2oCNpnkIe/mbEmSdvC
+	wjPj3PoqKDTqPx1dOPhtAKSpqBoObhYJ/xH6oK+lQArDMJUJOVKsTGn7jwaV3n7u+8OWdU
+	zxEXKzM4ZfgZiO5nQ++L5MzKLbZRchU=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=DtqMn5Hj;
-	spf=pass (imf23.hostedemail.com: domain of mpilaniy@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=mpilaniy@redhat.com;
-	dmarc=pass (policy=quarantine) header.from=redhat.com
+	imf07.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=HAKxpP9H;
+	dmarc=pass (policy=quarantine) header.from=redhat.com;
+	spf=pass (imf07.hostedemail.com: domain of mpilaniy@redhat.com designates 170.10.133.124 as permitted sender) smtp.mailfrom=mpilaniy@redhat.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798622724;
+	s=mimecast20190719; t=1798622759;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=UTaBt9FccPouBLnjqqjnpjXbNcK7cEBSGqYGcrqIDbY=;
-	b=DtqMn5HjUmc4VG3cHeKqVs5CYOwzMFQsz5jEnDBhTASOF+cEveTu/GSFhckFrkd3oTcN82
-	aZxLQEX5pW6L9UKuup7LgHzfopXhZWxuGBfJk2Hpy9h+A83/zpm/bDtQ2QUqNMtYGnAME/
-	3Y6AjAGEWjYVkuW/idIDSNMraKLY5Vg=
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com
- [209.85.214.197]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=GiT6HHf1+2keULIptM2Ik/BaBfTTZZ+5/ewQiyeSOfk=;
+	b=HAKxpP9HsTw1/OHEHRK4PECOAfWVf3UAs0mzClhlSbMhz93YkAEAFQ5cx78CtIHDiNXmcd
+	il+Koq+cpjACBxUGl/NwVBbfixznq72QC09ovm7Fu7dpxsFzh2efCiOJ8J2dXounhbyWnc
+	97xc/2s38jdmhW4wM7mPW3yeAAgqBFE=
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com
+ [209.85.210.200]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-83-UWHYarQBOIq-ieYo7NQIZA-1; Wed, 30 Dec 2026 09:25:23 +0000
-X-MC-Unique: UWHYarQBOIq-ieYo7NQIZA-1
-X-Mimecast-MFC-AGG-ID: UWHYarQBOIq-ieYo7NQIZA_1798622722
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f72c98ec39so68331575ad.1
-        for <linux-mm@kvack.org>; Wed, 30 Dec 2026 01:25:22 -0800 (PST)
+ us-mta-54-FP6g5YsoNUavD-FJ5x581Q-1; Wed, 30 Dec 2026 09:25:55 +0000
+X-MC-Unique: FP6g5YsoNUavD-FJ5x581Q-1
+X-Mimecast-MFC-AGG-ID: FP6g5YsoNUavD-FJ5x581Q_1798622754
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8ea828e2415so4132724b3a.1
+        for <linux-mm@kvack.org>; Wed, 30 Dec 2026 01:25:55 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798622722; x=1799227522;
+        d=1e100.net; s=20260707; t=1798622754; x=1799227554;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UTaBt9FccPouBLnjqqjnpjXbNcK7cEBSGqYGcrqIDbY=;
-        b=b5cvSSvJ8CChRJ/vNXu/HeyfwaC3FlCzKpDX9qtupDExTdvk4x5i7sheRusItrCxGh
-         8zgey1bpd2MGZPSGmjzxV5SNwLAQ7uaTDIOB2mAu1gpcAazfZNluWMROqP8kWL5dGuXG
-         qPmLEREmm4deYa2vQIYtCswfINmpAMlvHU0tywaiKi4TzpRnM+/rTcuayqx7b0gSII5m
-         zQAn14ifZW0EtfWcIr0L/lvA8Xlfn4pzzWdXpr7TfhBNPWiWY4yaI5ZTGbewuPaWHyOv
-         g/nbqg7PHSVmyj6KOWMrk763uaPwj9UHyhpHaXwaor2g1r4h4zB5QhyIVXgjkwZepy9S
-         opUA==
-X-Forwarded-Encrypted: i=1; AL+hErEMeCxaA+7deMwpWPSnjMMhQWpXeZyaCkQrOwWtRylWCG2YC/2mX5pWpsxAzBZdRQ677QNEC/bNhw==@kvack.org
-X-Gm-Message-State: AB4q+uFeosn105Qq+NiDn9d4BBqDMtGLgpTNxrcnLNoMwefDHG4dXyYC
-	TcpEx/1r/71HSWJJPptjyjQu5tZzteMPB88ZuvqSpHXXO3iPGdRBPVoz/opB81fc702Bcvd8y3M
-	//vIEfTt1pSloFP1jAK4ZipAq0he9SKLxG2ErNr0qUavkjm1EODns
-X-Gm-Gg: AZFdTZeHe5fG/eouq3D3O/gf9HPNi2RcGKiIM/9gRHSZ6yQBWyNn7N7YBJRaT4vnI4D
-	8+JloA084sAmKwbxJNJ92m3oBR70JNKuZzTmIOxz4qJQYdcj69jiBmn6AAE68zl5UCCUYNR+N1c
-	MQ7Ovn+pmsm1wIU/5dM0uunXG9dPb371YbFXG6KIP2Jgmb3O/VafuI+Wcc8rGZldLZ1SrVzxCFG
-	PsbhZWe/iNxCNkd/qIuuEkz5pE99vDO1Ae1mXlMdXtK9ZoK6Mt9ats/O0LoS3BKcTsbgH+OdcUB
-	3IuNt0cdpIl8Ul9G6OSKKeqXwMbVVcGPd6k7E5sMHym5uq8dcagcZn02wcSvjhs1ByU+2/Bj2Ag
-	p6W0Uo98uanrBa9Z+bUwIqDnuFSTWzs+ZHYOpMuprGjx7GistVec9ESaGUXqwY+UxGK/AtfbgPA
-	V9s8xhB9UlBxA65XP6mYgi06CKcFId75XtDAxNMId4h+04lnGrPHjd/XQ=
-X-Received: by 2002:a17:903:1905:b0:2f7:e9b2:5b4d with SMTP id d9443c01a7336-2f7e9b262a2mr119212075ad.10.1798622721877;
-        Wed, 30 Dec 2026 01:25:21 -0800 (PST)
-X-Received: by 2002:a17:903:1905:b0:2f7:e9b2:5b4d with SMTP id d9443c01a7336-2f7e9b262a2mr119211685ad.10.1798622721383;
-        Wed, 30 Dec 2026 01:25:21 -0800 (PST)
+        bh=GiT6HHf1+2keULIptM2Ik/BaBfTTZZ+5/ewQiyeSOfk=;
+        b=UEUFe7ZcmnSZteaeMXgiOLhzDULk+azRTUtyNKwQa+qbvvOGuCx0vy6mQNtbSL8bbI
+         nBPadGw42YnAZbcghj8D/2vMqeAOLI5H27tJHNl1tcHzcLY2EStsdlncO8C4zpq4DH18
+         pNLNz7kvGzqomXvXJlijKVrE3vSJRl6aHQ4BOQ9zSv3qB21IMZnUWrWNvxBICiwIuyrh
+         Ghy+O52AMV2WfUuxcSvqZtx0rLJGg2NYgVlqsQLoTUU1hkFj+Suho7bFvsxRt9EU9ir9
+         kcpHKVkXsspoTaLotigkcBs9IlcVgN5+4e7eMUA/vaMQiGYx7ezha6DcdmhN7fFFdQz2
+         Pr3g==
+X-Forwarded-Encrypted: i=1; AL+hErG44jD98Fvo20G+JyqIe1SBEz2/hn+X8+vH8t/qIRpi9mPCAxwfUV1xVFsglPRV37NiBI15c89n1Q==@kvack.org
+X-Gm-Message-State: AB4q+uGEw8sESFckvtTzIpvjeBHomDoRlG5lwLmucdTHNroX8Iw5LlkY
+	FoCjoNV7yhCXlhRxol1pYqPdMsT8Nh72Ph1DVV/FtKQIiEDVJQrSdngJLBWB5pHpn98DHlSbR42
+	NjxzZv5B9iVr+PxK/8NC8+xb3rEurxdv/CsKoadR5s5Epeyex+GRd
+X-Gm-Gg: AZFdTZdrDaW7k5J1/+nDhxro738QZYxFSnnlaiyvaGIrJws3i0Uwhw4YnuJZl44W/SJ
+	IBvxrU7FSw09QtKHmGxpiVJvtu+7xEhcoWBo1QiSaALLB1XwI7fPG0mzsdFHlXUBIKxGFEns9+M
+	XfT3/lbBUCBYC+3XZ1tLpimlesk2O2j9LNLxNUWOWEoZOBDeBFD1FG1SXbEp0j91dVqC80gOT/I
+	KqGAWCIwhpxYR4RCRYr2IPlhIXinKFXt0tGstrBDJ0xKusMKArEAEI5Rbg98uU0pBfEINvQrDdI
+	/UOOnA8Aq8evll+iZiVumtvrtg9RgtWeFqWEehzlZ+IoGF25HUwaswnX882oJmCwoD8gJH7imZ4
+	cyfO8iuOUk7sl9Oi7HlZEfl8DSY81LDdPRq7Sb+aqk836jKfs0zGtvzQl8XbgMGI/QeKG6/S7nO
+	33oAquCFaW6EhJP4l2Uq8zipctr/C12QqdL8q/PpUTEmgtFhbNjM6m0cQ=
+X-Received: by 2002:a05:6a00:801a:b0:8f2:406f:9a91 with SMTP id d2e1a72fcca58-8f274d87c41mr19572912b3a.33.1798622754274;
+        Wed, 30 Dec 2026 01:25:54 -0800 (PST)
+X-Received: by 2002:a05:6a00:801a:b0:8f2:406f:9a91 with SMTP id d2e1a72fcca58-8f274d87c41mr19572887b3a.33.1798622753770;
+        Wed, 30 Dec 2026 01:25:53 -0800 (PST)
 Received: from ?IPV6:2401:4900:1cc5:c01a:49d5:9548:e34f:8f57? ([2401:4900:1cc5:c01a:49d5:9548:e34f:8f57])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f792a6050dsm151489215ad.5.2026.12.30.01.25.12
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628fd41sm23818708b3a.50.2026.12.30.01.25.44
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 01:25:20 -0800 (PST)
-Message-ID: <12d2b189-5b10-4b5d-9c01-acbbab9f5afb@redhat.com>
-Date: Wed, 30 Dec 2026 14:55:10 +0530
+        Wed, 30 Dec 2026 01:25:53 -0800 (PST)
+Message-ID: <f4d1b9f8-cbb5-42d4-9444-4fb8f51de998@redhat.com>
+Date: Wed, 30 Dec 2026 14:55:43 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 7/8] liveupdate: expose the sequence number for
- consecutive live updates
+Subject: Re: [PATCH v4 8/8] selftests/liveupdate: check handover revival,
+ sequence and memory stats
 To: Chris Down <chris@chrisdown.name>, Pasha Tatashin <tatashin@kernel.org>,
  Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>
 Cc: Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
@@ -117,28 +117,28 @@ Cc: Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
  kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
  sashiko-bot@kernel.org
 References: <cover.1798561164.git.chris@chrisdown.name>
- <2682c6cf962dd8423b5d49d63a38130cebc72f73.1798561164.git.chris@chrisdown.name>
+ <7cbfd56fd2dc29b37778acb3338fc5a4cb944e1e.1798561164.git.chris@chrisdown.name>
 From: Mukesh Pilaniya <mpilaniy@redhat.com>
-In-Reply-To: <2682c6cf962dd8423b5d49d63a38130cebc72f73.1798561164.git.chris@chrisdown.name>
+In-Reply-To: <7cbfd56fd2dc29b37778acb3338fc5a4cb944e1e.1798561164.git.chris@chrisdown.name>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: UtS4hiU1GkDzjSx8cDcUf03rk-xa-o1iEtt69iMZXmU_1798622722
+X-Mimecast-MFC-PROC-ID: L_SbjxBSLmx_sXspMtA0Y1GZseRLUV5rPB33n2dVf8Q_1798622754
 X-Mimecast-Originator: redhat.com
 Content-Language: en-US
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 36BFB14000F
-X-Stat-Signature: 7wekr99rbdg53fiouhhd1h3meks3nkak
+X-Stat-Signature: xtfoxtdb1eg5ub7798aus3f4pjwbwzz1
 X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
-X-HE-Tag: 1798622725-490819
-X-HE-Meta: U2FsdGVkX1/fi/A2gLvXnE9LtvCU1SPxMXk01bi/ODVAcuLnhHKJFwcQiwySwSj1nmUtWrmCsab98FNeWvpzn2rk+sqA6xfxYdlj55zWvoCIucZkE66VCQ31lfOZ6mSJapZnUOYLKYjIp3VE0FXseFQ/WExnYWAL0BQDKGolQw4KKmMQuHz8x9flxqWYAkna64w60QprvCYpDRqVJNgk/aLd3Ci5X0pdqZMh4m7BhVAuZNeOlkiNBd0kJMqs9Id/1jJjhEh3atg0rVvsvJqMFXh7FX7No65u9jOdYoZuICB0L3MlERTmrh/pIsSNXDxAXnDz7pXQqsBW69YByweH30iBiZuzOeM3jnlTp1EYzddK+hXGY9A8S6IY4KlUa5x930GmLaqs+Voy8oc/4WtQpFu5x7G4YIQNPFXz8RlUydrkelQlVSXGHGRRU2OAVsBrhP3Wj8DcObCA8ykWY0TUkVC2mQb9drqgUqkB+Saig8AEJev5c0pp5DlQmsKQoWSotUMhsoypHo0asGxeSYFgjNKjs6zc8+t0UVXq+hoAiC/VNYkafNdnK6NfFmT7qCu0EQaOQfhXeOWVH5w8OifFbc++hZoGs6r4h32boRkwUx5NfuEHtt57iOYxuL64+5Yy0j0hdmRZkp7zcHk/uoyMtscPzugHRCKu88ofi7Ix2PI7yL6+oScYbEF779MJGU46Q7PPyFhGjY3gX8O/85KxsCji7LqdIEZD/1rsSYwuC6Kj88yOKUSVeJzbcrDc8mPVQLt5QEzv2SiP/TQqevA5frgwS/XuBC6+A7Ot6IkFr4Eir+mchHFIz0gSHSkz6rnDAXx3d2fM1bNPtYQyJmmHYTzJ3hCk8lD9wbmMvBkM64BtZag6diZdTIF2Uz6Ta6rVrthpU+pF7gqFAyCK8c0RCiuBo13qizncIKddqd1zv0mFZpDMevWTgqzv/D0D3Xfb0/9AFdOQVy/XncjyYz+
- QpC1aich
- CoFlEZuUBIgY5y15145idolj+2MydH4Uao/yjsEIW7VGSX+7+6YwF1T5UPbL9SdExPO63faa/UTyH67Ekws9aWt0msNBzB/S3MhTJn95aiprH4m8duwI19aUm8RoPPBHLaOOlUKnfA9Z6s8ek0tRgLadHBx2j2ylHXP7Uta13Vfy7d8Ou1IG0fgyYijlXHXu0IAu9hX0GSPDFCdoPue0RTGolR4nqSsvFdGEVCS8PTwwScjbf+kKMHP5d8a4Ygrv+3o0xO+3LbEw1MG09xgDIqe5qCI5bH0OZchPoZmEk3JP3kNVGCrR/SbklYeM14K365iGWW6sAlOrkq8DF48SC+fIXVEJcTo/KxIdxoSXjcbxvlzs2ciXUnNCTXjn6WgD9Nh0WBTbqOYnEjqa1Q5GcBXvH1/8dM/y4X7W+bsNZq9nzIw4kFZJ8UMUGEx+S4O4oyszh/6uhvp5EMuqcsJGmXSNJfUw3bXr7yr8HhqlsnLfrzmJs3IkkjlxCU+HW5rwvCvG4qvb4ECCHizka0HWLcrD4SJRFBD07712VSDd4p3cm5RClIag2420AxEFqKLkoTL8LBF3iuAa/YnuqLIiITORjMFvKSN57El49Sgn36HDpdJL/g2PWfXBCBQ==
+X-Rspam-User:
+X-Rspamd-Queue-Id: C09D740007
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1798622759-738044
+X-HE-Meta: U2FsdGVkX1+E48V7pkFwGS1Toep4VuypQWBKPyY1NI15uLzGWLptoc+U9jZ0B75jMTuxNkgKoRygtEl10Z11IESXMoVL0tissYgZf3NhGUznfIbddtawLDrtyeOklIESx3+t3ntrRcpiij+UCjXz1ordC/O3gDKmpLxZPlYhY95YMHCmpGW0g8cLfbXy8LBJ5BD/0d5bYo3yOWk6MPm+vWzjnl/juzYTO3mTx2auKOg7+FHnbWfU+d9NqJJUiap176dkp+Es1NWgRiCEsgaCHSfJHIn0uk4tQ3bhMd+CIaReQerxSSNyYvdxncn8BCNUW5FjZhN3AqZm7WN6Ht7WKmR0KCodzxGpj35mnPuZVr4ZosICo/TvTynEbqnmMzpU100Cex/sJwaIS4rs4B8J6fQ4VchKyDd6KE/OTYzlJBIHeJiJE+nWitxUa6aHadv0zA1LPPlwZ7wEBnL4NagP6RrG+Tq3PbxWIfm6e/jSn+oIcEadOHUZV1NYZTLqhfDimISIP5uCUt6PdZPhsgeYK/TCwL3rj7JOkgqVi3oqlZupI5qGd3VIxV+2XR5NBKNtB1GGIeMPle/CQwicBvGO1SzxLy2Rvo5K5Od5Q8qWjvKpvkOrB4tVHes4Tc4vhOIPpi7dJNQ9bNC3QihwLXyiMC8Lx0jAXBJQvLFcSJ9svaci9kz7j+ha1Z9vkIyM9NlwiH0TxGBa1geo91N1al7gJ5EOiks+e5wJzEJTJWNz1bIyZCx5fkZl/Hjfeb0PY9v4ogItsp2eai+oH3sa9UOXIQ8uHSQGOsDVIZus2XmN5U/WGkvqN09xJs6rzJ63HKfhx7UW4LkbvU77bDBcDI5zZgueirQgnHUfUztoet+falnNYUyfTB1aLVvjlyO6w4oNkC42qk0baVGsgFAvbYnDqmel9pRQ6fSLo0JZ8msgLBGfpZApxbdO24EaxVFZldwEpyNThV4KqoqP/0/IHTR
+ mIDiSqf1
+ oWr0aiKClKRgqu4xvo3l9ptjNrIVcV3Y/tXFnB26K3hJtr6TajPMsn9xhEnEMVwh7z08qpWH4icSrurpGPC+DbNbXm/XgkfiJYRu+KwdBXJ17twKAEXAJq/3W8j1fyrJhDx7FnVypML4F65HZtByHxlkMveiva4REkIYIbxxm1YZB/SgW3f3CKJoSSsJbtWxuIpSJ1iN5aHLhUalo+Z+kNDdRtExcFZODmdUUw79T7i3222LD9RJBIGNmkQu55g2xxi06Nkz3NDB+F+Xr8F/P2KEPDfM9TW4QEM8beGRr9k43qziANrRTWuusLcq1/7FiBtOe2U5A3BittzXOYi+714fP/Rz03ocso4/ojk1RmdeeLj+l12VCE2SJYxrM37n2MvMtXUR29raXYrzzTEGf7bi6bPDNJ0/kptyMVVXIvMw9H490wYxB/sZn+uMVL1XdMKIfpOGeRpAUN2lq7buCPTHdh3kxAwc8SGNrpq9a6PWcjqrLYxrZZ/p/r5FdJKoiiFkShj0YXB0e9cyKfWwU0fF/sqHi+5oo2EjPuY6HgbtCxh55OzWFD3uqIRE0nXYskoCFNsnJUkqVO+HphY3EVnqxcDF46LI0bvvtDHxUFrc6mJlxAYmbUsT7sA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,112 +150,214 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 On 29/12/26 9:50 pm, Chris Down wrote:
-> Export LUO's live update sequence number, so that fleet monitoring can
-> compare hosts on their first live update with hosts that have been
-> through several.
+> Extend the handover stats test to cover the new files. On the first
+> boot, kho/incoming/state should be none, liveupdate_num 0, and both KHO
+> sizes 0. After the kexec, the handover should be revived and
+> liveupdate_num should be 1.
 > 
-> We want this because some bugs, like memory corruption, may only show up
-> after several live updates in a row.
-> 
-> LUO already logs the number when it boots after a live update, but our
-> collector can't rely on kernel logs from every host. Add it as
-> incoming/liveupdate_num, next to the incoming state.
+> restored_size should grow by at least a page each time a memfd is
+> retrieved or dropped. The memfd in the unclaimed session is retrieved
+> last, once everything else is done.
 > 
 > Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 > Signed-off-by: Chris Down <chris@chrisdown.name>
 Reviewed-by: Mukesh Pilaniya <mpilaniy@redhat.com>
 
 > ---
->  Documentation/ABI/testing/sysfs-kernel-liveupdate | 9 +++++++++
->  Documentation/userspace-api/liveupdate.rst        | 2 ++
->  kernel/liveupdate/luo_core.c                      | 5 +++++
->  kernel/liveupdate/luo_internal.h                  | 2 ++
->  kernel/liveupdate/luo_sysfs.c                     | 8 ++++++++
->  5 files changed, 26 insertions(+)
+>  .../selftests/liveupdate/luo_handover_stats.c | 78 ++++++++++++++++---
+>  1 file changed, 69 insertions(+), 9 deletions(-)
 > 
-> diff --git a/Documentation/ABI/testing/sysfs-kernel-liveupdate b/Documentation/ABI/testing/sysfs-kernel-liveupdate
-> index 26f27c94990b..3d222c49d1f7 100644
-> --- a/Documentation/ABI/testing/sysfs-kernel-liveupdate
-> +++ b/Documentation/ABI/testing/sysfs-kernel-liveupdate
-> @@ -24,6 +24,15 @@ Description:	read only
->  		the underlying KHO handover.
->  Users:		system monitoring
+> diff --git a/tools/testing/selftests/liveupdate/luo_handover_stats.c b/tools/testing/selftests/liveupdate/luo_handover_stats.c
+> index 4c23ad0c140d..8e6ca20448b8 100644
+> --- a/tools/testing/selftests/liveupdate/luo_handover_stats.c
+> +++ b/tools/testing/selftests/liveupdate/luo_handover_stats.c
+> @@ -10,6 +10,7 @@
+>  #include <libliveupdate.h>
 >  
-> +What:		/sys/kernel/liveupdate/incoming/liveupdate_num
-> +Date:		Dec 2026
-> +Contact:	liveupdate@lists.linux.dev
-> +Description:	read only
-> +		LUO sequence number passed by the previous kernel. Reads 0
-> +		if no LUO state was handed over, 1 after the first live
-> +		update in a sequence, and increments with each update.
-> +Users:		system monitoring
-> +
->  What:		/sys/kernel/liveupdate/incoming/sessions/count
->  What:		/sys/kernel/liveupdate/incoming/files/count
->  Date:		Dec 2026
-> diff --git a/Documentation/userspace-api/liveupdate.rst b/Documentation/userspace-api/liveupdate.rst
-> index d9d7b5f9a39b..1093406743d5 100644
-> --- a/Documentation/userspace-api/liveupdate.rst
-> +++ b/Documentation/userspace-api/liveupdate.rst
-> @@ -50,6 +50,8 @@ Monitoring
+>  #define LUO_DIR "/sys/kernel/liveupdate/"
+> +#define KHO_INCOMING_DIR "/sys/kernel/kho/incoming/"
 >  
->  ``/sys/kernel/liveupdate/incoming`` allows monitoring of incoming session
->  and file retrievals without opening ``/dev/liveupdate``.
-> +``incoming/liveupdate_num`` gives the LUO sequence number for the current
-> +boot.
->  See Documentation/ABI/testing/sysfs-kernel-liveupdate for the sysfs ABI.
+>  #define SESSION_CLAIMED "stats-claimed"
+>  #define SESSION_UNCLAIMED "stats-unclaimed"
+> @@ -34,13 +35,13 @@ static struct {
+>  	unsigned long long files;
+>  } before_open;
 >  
->  See Also
-> diff --git a/kernel/liveupdate/luo_core.c b/kernel/liveupdate/luo_core.c
-> index 27289ad969d2..1f526b445453 100644
-> --- a/kernel/liveupdate/luo_core.c
-> +++ b/kernel/liveupdate/luo_core.c
-> @@ -212,6 +212,11 @@ static int __init luo_late_startup(void)
->  }
->  late_initcall(luo_late_startup);
->  
-> +u64 luo_liveupdate_num(void)
-> +{
-> +	return luo_global.liveupdate_num;
-> +}
-> +
->  /* Public Functions */
->  
->  /**
-> diff --git a/kernel/liveupdate/luo_internal.h b/kernel/liveupdate/luo_internal.h
-> index d25ea4be76b9..24e488d0614e 100644
-> --- a/kernel/liveupdate/luo_internal.h
-> +++ b/kernel/liveupdate/luo_internal.h
-> @@ -118,6 +118,8 @@ struct luo_incoming {
->  
->  extern struct luo_incoming luo_incoming;
->  
-> +u64 luo_liveupdate_num(void);
-> +
->  static inline struct liveupdate_session *luo_session_from_file_set(struct luo_file_set *file_set)
+> -static void read_luo(const char *name, char *buf, size_t len)
+> +static void read_sysfs(const char *dir, const char *name, char *buf, size_t len)
 >  {
->  	struct luo_session *session;
-> diff --git a/kernel/liveupdate/luo_sysfs.c b/kernel/liveupdate/luo_sysfs.c
-> index ab3f0f84b49a..a3adb3a7aa5a 100644
-> --- a/kernel/liveupdate/luo_sysfs.c
-> +++ b/kernel/liveupdate/luo_sysfs.c
-> @@ -23,8 +23,16 @@ static ssize_t state_show(struct kobject *kobj, struct kobj_attribute *attr,
+>  	char path[128];
+>  	ssize_t n;
+>  	int fd;
+>  
+> -	snprintf(path, sizeof(path), LUO_DIR "%s", name);
+> +	snprintf(path, sizeof(path), "%s%s", dir, name);
+>  	fd = open(path, O_RDONLY);
+>  	if (fd < 0)
+>  		fail_exit("open %s", path);
+> @@ -60,6 +61,11 @@ static void read_luo(const char *name, char *buf, size_t len)
+>  		buf[n - 1] = '\0';
 >  }
->  static struct kobj_attribute state_attr = __ATTR_RO(state);
 >  
-> +static ssize_t liveupdate_num_show(struct kobject *kobj,
-> +				   struct kobj_attribute *attr, char *buf)
+> +static void read_luo(const char *name, char *buf, size_t len)
 > +{
-> +	return sysfs_emit(buf, "%llu\n", luo_liveupdate_num());
+> +	read_sysfs(LUO_DIR, name, buf, len);
 > +}
-> +static struct kobj_attribute liveupdate_num_attr = __ATTR_RO(liveupdate_num);
 > +
->  static struct attribute *incoming_attrs[] = {
->  	&state_attr.attr,
-> +	&liveupdate_num_attr.attr,
->  	NULL
->  };
+>  static void expect_state(const char *state, const char *expected)
+>  {
+>  	if (strcmp(state, expected))
+> @@ -67,13 +73,13 @@ static void expect_state(const char *state, const char *expected)
+>  				   expected);
+>  }
 >  
+> -static unsigned long long read_number(const char *name)
+> +static unsigned long long read_number(const char *dir, const char *name)
+>  {
+>  	unsigned long long val = 0;
+>  	char buf[32];
+>  	char *p;
+>  
+> -	read_luo(name, buf, sizeof(buf));
+> +	read_sysfs(dir, name, buf, sizeof(buf));
+>  	for (p = buf; *p >= '0' && *p <= '9'; p++) {
+>  		if (val > (ULLONG_MAX - (*p - '0')) / 10)
+>  			break;
+> @@ -81,19 +87,45 @@ static unsigned long long read_number(const char *name)
+>  	}
+>  	if (p == buf || *p)
+>  		ksft_exit_fail_msg("%s%s reads '%s', not a 64-bit unsigned number\n",
+> -				   LUO_DIR, name, buf);
+> +				   dir, name, buf);
+>  	return val;
+>  }
+>  
+>  static void expect_count(const char *name, unsigned long long expected)
+>  {
+> -	unsigned long long val = read_number(name);
+> +	unsigned long long val = read_number(LUO_DIR, name);
+>  
+>  	if (val != expected)
+>  		ksft_exit_fail_msg("%s is %llu, expected %llu\n", name, val,
+>  				   expected);
+>  }
+>  
+> +static void expect_kho_state(const char *expected)
+> +{
+> +	char state[16];
+> +
+> +	read_sysfs(KHO_INCOMING_DIR, "state", state, sizeof(state));
+> +	if (strcmp(state, expected))
+> +		ksft_exit_fail_msg("kho/incoming/state is '%s', expected '%s'\n",
+> +				   state, expected);
+> +}
+> +
+> +static unsigned long long kho_size(const char *name)
+> +{
+> +	return read_number(KHO_INCOMING_DIR, name);
+> +}
+> +
+> +static unsigned long long expect_more_restored(unsigned long long prev)
+> +{
+> +	unsigned long long restored = kho_size("restored_size");
+> +
+> +	if (restored < prev + getpagesize() ||
+> +	    restored > kho_size("preserved_size"))
+> +		ksft_exit_fail_msg("restored_size went from %llu to %llu\n",
+> +				   prev, restored);
+> +	return restored;
+> +}
+> +
+>  static void expect_counts(unsigned long long retrieved,
+>  			  unsigned long long dropped)
+>  {
+> @@ -118,8 +150,8 @@ static void read_before_open(void)
+>  	}
+>  
+>  	read_luo("incoming/state", before_open.state, sizeof(before_open.state));
+> -	before_open.sessions = read_number("incoming/sessions/count");
+> -	before_open.files = read_number("incoming/files/count");
+> +	before_open.sessions = read_number(LUO_DIR, "incoming/sessions/count");
+> +	before_open.files = read_number(LUO_DIR, "incoming/files/count");
+>  }
+>  
+>  static void expect_before_open(const char *state, unsigned long long sessions,
+> @@ -145,6 +177,10 @@ static void run_stage_1(int luo_fd)
+>  
+>  	ksft_print_msg("[STAGE 1] Checking state on a cold boot...\n");
+>  	expect_before_open("none", 0, 0);
+> +	expect_count("incoming/liveupdate_num", 0);
+> +	expect_kho_state("none");
+> +	if (kho_size("preserved_size") || kho_size("restored_size"))
+> +		ksft_exit_fail_msg("KHO sizes aren't 0 on a cold boot\n");
+>  
+>  	create_state_file(luo_fd, STATE_SESSION_NAME, STATE_MEMFD_TOKEN, 2);
+>  
+> @@ -178,11 +214,16 @@ static void run_stage_1(int luo_fd)
+>  
+>  static void run_stage_2(int luo_fd, int state_session_fd)
+>  {
+> -	int claimed_fd, err, mfd, stage;
+> +	int claimed_fd, unclaimed_fd, err, mfd, stage;
+> +	unsigned long long restored;
+>  
+>  	ksft_print_msg("[STAGE 2] Checking state before and after the first open...\n");
+>  	expect_before_open("pending", 3, 4);
+>  	expect_counts(0, 0);
+> +	expect_count("incoming/liveupdate_num", 1);
+> +	expect_kho_state("revived");
+> +	if (!kho_size("preserved_size"))
+> +		ksft_exit_fail_msg("kho/incoming/preserved_size is 0\n");
+>  
+>  	restore_and_read_stage(state_session_fd, STATE_MEMFD_TOKEN, &stage);
+>  	if (stage != 2)
+> @@ -197,6 +238,7 @@ static void run_stage_2(int luo_fd, int state_session_fd)
+>  	if (claimed_fd < 0)
+>  		fail_exit("luo_retrieve_session for '%s'", SESSION_CLAIMED);
+>  
+> +	restored = kho_size("restored_size");
+>  	mfd = restore_and_verify_memfd(claimed_fd, MFD_RETRIEVED_TOKEN,
+>  				       MFD_RETRIEVED_DATA);
+>  	if (mfd < 0)
+> @@ -204,6 +246,7 @@ static void run_stage_2(int luo_fd, int state_session_fd)
+>  			  MFD_RETRIEVED_TOKEN);
+>  	close(mfd);
+>  	expect_counts(2, 0);
+> +	restored = expect_more_restored(restored);
+>  
+>  	mfd = restore_and_verify_memfd(claimed_fd, MFD_RETRIEVED_TOKEN,
+>  				       MFD_RETRIEVED_DATA);
+> @@ -225,6 +268,7 @@ static void run_stage_2(int luo_fd, int state_session_fd)
+>  	close(claimed_fd);
+>  
+>  	expect_counts(2, 1);
+> +	expect_more_restored(restored);
+>  
+>  	ksft_print_msg("[STAGE 2] Finishing the state session...\n");
+>  	if (luo_session_finish(state_session_fd) < 0)
+> @@ -233,6 +277,22 @@ static void run_stage_2(int luo_fd, int state_session_fd)
+>  
+>  	/* Finishing the state session must not drop anything. */
+>  	expect_counts(2, 1);
+> +	restored = kho_size("restored_size");
+> +
+> +	ksft_print_msg("[STAGE 2] Retrieving the memfd in '%s'...\n",
+> +		       SESSION_UNCLAIMED);
+> +	unclaimed_fd = luo_retrieve_session(luo_fd, SESSION_UNCLAIMED);
+> +	if (unclaimed_fd < 0)
+> +		fail_exit("luo_retrieve_session for '%s'", SESSION_UNCLAIMED);
+> +	mfd = restore_and_verify_memfd(unclaimed_fd, MFD_UNCLAIMED_TOKEN,
+> +				       MFD_UNCLAIMED_DATA);
+> +	if (mfd < 0)
+> +		fail_exit("restore_and_verify_memfd for token %#x",
+> +			  MFD_UNCLAIMED_TOKEN);
+> +	close(mfd);
+> +	close(unclaimed_fd);
+> +	expect_counts(3, 1);
+> +	expect_more_restored(restored);
+>  
+>  	ksft_print_msg("\n--- HANDOVER STATS TEST PASSED ---\n");
+>  }
 
 -- 
 Regards,
