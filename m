@@ -1,72 +1,72 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA7E8606A335
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 08:03:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4516B606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 08:03:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBhECNVn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bLQWoP1l
 Received: by kanga.kvack.org (Postfix)
-	id D40A36B05B8; Wed, 30 Dec 2026 03:03:08 -0500 (EST)
+	id 5EF2B6B05BB; Wed, 30 Dec 2026 03:03:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D18386B05B9; Wed, 30 Dec 2026 03:03:08 -0500 (EST)
+	id 59EC36B05BC; Wed, 30 Dec 2026 03:03:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C569A6B05BA; Wed, 30 Dec 2026 03:03:08 -0500 (EST)
+	id 4DAE36B05BD; Wed, 30 Dec 2026 03:03:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id A15966B05B8
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 03:03:08 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 175281C45D4
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 08:03:08 +0000 (UTC)
-X-FDA: 85599908856.13.FF167A5
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 67848180016
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 08:03:06 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lBhECNVn;
-	spf=pass (imf16.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 3047B6B05BB
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 03:03:14 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id A063280AED
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 08:03:13 +0000 (UTC)
+X-FDA: 85599909066.21.A21ABE6
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf08.hostedemail.com (Postfix) with ESMTP id D2EDE16000B
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 08:03:11 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bLQWoP1l;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf08.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798617786;
-	b=on+Ll6KEo42PSHXdkH6a1Af6dHjgTxDId0rT6hvjXfM5uAwciKRSO974oYs0KYs74eLu65
-	zwAjnnCspbPwvB82WRoaT1nu9/jdHEO4StNT+JQSgJcpTrDRkDRW5MDC4HACUD8tsmiqI8
-	nD+fbwADHvZfdP+PEWYTTyBKgQDIFjY=
+	t=1798617792;
+	b=XP4891c58p86BgBjuQt9EQxZlROhxuAVkC4xGv5nUAxBaTP91hgcvLqXE2xPK+vmqmVbmX
+	It5yYMpNTT9XFoWg6zCBtVCQWvSxo9QUGblrShUeSdSQ5yBEl1SKjyUg6RXrDIFVkSFkKC
+	dGnXMtN0RIZfiVpRIbHZzr207ajoQCQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798617786;
+	s=arc-20220608; t=1798617792;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=iEQhSe5WmbuSd6gKA2eNq/7xJiobDbh4u2GQ90c3pz0=;
-	b=gM544LXnEqEKz7WHVDM/yzl69f1dfkV1KpIO8b2PL9SV6vVM5AIT5z53ItHpkdGaKv2Wp1
-	qxQxzKEFmsPbDpggZAbHFFVcmnkXxZeBOtzo55Eh6nzG5HF5axlhIAPJ9jnHGX+gVf5h3N
-	izB46VMKsAUPGERARlwT00YUqpHalZY=
+	bh=3fCxZENAiO4nVcEi9Bc5w+FutDurtrMJW33DlXHPUVQ=;
+	b=CI/oHm1Ydv2OWzAvO+oDmuHNl+rn5f3nfrnLWdY1C1DAXY4ARBWAMmmteTpzzPpMGJcwfY
+	B1Fa0CQl1a57ZjiqiFKpzVt3WuR6eYge+LUVT4y3e6TKzZPjK0z8BbpY/1YVLxuYhqv3x9
+	Iy22pU7tQiuhYTcsj2IwuAS6HcUkom4=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lBhECNVn;
-	spf=pass (imf16.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bLQWoP1l;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf08.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BB4DC40A1E;
+	by tor.source.kernel.org (Postfix) with ESMTP id 623BB61849;
+	Wed, 30 Dec 2026 08:03:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21FAC1F000DB;
 	Wed, 30 Dec 2026 08:03:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A35491F000DB;
-	Wed, 30 Dec 2026 08:03:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798617785;
-	bh=iEQhSe5WmbuSd6gKA2eNq/7xJiobDbh4u2GQ90c3pz0=;
+	s=k20260515; t=1798617791;
+	bh=3fCxZENAiO4nVcEi9Bc5w+FutDurtrMJW33DlXHPUVQ=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=lBhECNVnyQFzaLQAw3vSahUGrppjIvuBf+Qu5W/+hLkaVLX0w1l2fFN30KGkgLRpi
-	 XpC3WJyUMiWzQbTfdTOyXfy9SLw5Adgi6a2YfO8FifmXoLO9ToDH03ERjLMCZMPjHj
-	 /zKpzmGoCd93DZZeErZeqpKLLaBc+ttM0K19oX0ZMFJeqYpAtzbkIZqoHNNIYMS+4O
-	 SBTM/czySnEJf0D2cjieHUWOnXcu9hN1GKKOWgpKluzCK0CiGnX8eQ5HqAZRamP49t
-	 f41QjoKDImjoz7cdFWSwz1ZmgZpo4ldtLvNP2rdCjLbneJYOtyb22zf1K/BDvfG+P1
-	 uJiNm+ZCKm+Ww==
+	b=bLQWoP1l6U634UXQ/OUxfRDb/Vq6pnO2IKIE4EyF6ByBiTxgQz6WUQBLnlxZIDvoj
+	 GhHAWKjMkRURpEoDa3ROgGoVr5vExisaCxBfBoPEnCjdTr94XlwsLL9Wx4QEUo283l
+	 hC7MlE/Xr2Jkzx4l56EGArcScBG9/F/yqCO4dtHK5AtweXnyK2Xfyy1pGOcNeoK2k1
+	 oitxxgZhYaR2pfkqyWTTunV9bFtJcV2hn2WjZ59UMqaIQG4FGlEEnb+eUKiszFCfmc
+	 8HvRbSAQ3hcZf+7m9TqiWJwvB0/ksCi9yEcJvq6X06qAdMRD0qCSdRv232dM1qauxo
+	 Nnoh0rttKyyhQ==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v1 4/7] mm/early_ioremap: check the mapping size before
- counting pages
+Subject: Re: [PATCH v1 5/7] kho: validate the bootmem array address and
+ length
 From: Mike Rapoport <rppt@kernel.org>
 To: Pasha Tatashin <tatashin@kernel.org>
 Cc: akpm@linux-foundation.org, arnd@arndb.de, bp@alien8.de, 
@@ -77,24 +77,24 @@ Cc: akpm@linux-foundation.org, arnd@arndb.de, bp@alien8.de,
  linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
  liveupdate@lists.linux.dev, mhocko@suse.com, msalter@redhat.com, 
  nivedita@alum.mit.edu, vbabka@kernel.org
-In-Reply-To: <20261224202839.438231-5-tatashin@kernel.org>
+In-Reply-To: <20261224202839.438231-6-tatashin@kernel.org>
 References: <20261224202839.438231-1-tatashin@kernel.org>
- <20261224202839.438231-5-tatashin@kernel.org>
+ <20261224202839.438231-6-tatashin@kernel.org>
 Date: Wed, 30 Dec 2026 10:02:40 +0200
-Message-Id: <179861776034.2345675.9769484159773129082.b4-review@b4>
+Message-Id: <179861776034.2345675.12384196765224233417.b4-review@b4>
 X-Mailer: b4 0.16.1-dev
-X-Stat-Signature: 849ygok815taipxcrto58wmym5915bgj
+X-Rspamd-Queue-Id: D2EDE16000B
+X-Stat-Signature: uscgdmtp6o7jg55b3cbrmqbt9ejwgqao
 X-Rspam-User:
-X-Rspamd-Queue-Id: 67848180016
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798617786-908381
-X-HE-Meta: U2FsdGVkX1/T/AxKwWd8eI0sHllb718doxpwfEkqs9GmG4hBko5j7/MnQbxxwiyJXjnEFUHUWIeB6RW73cpPuEVwQHVy6yGIoaWGtAPp+tZTMmLjaqL/P5pPJinTpgWAoYCj0PmUTqVQZniZiBEc6TcNRg3XRGC0FRgOh4xzDcg8L+7PI16rFHF+J6iyWB4G7G1aysnQYJDxfAolmzd24yQQivx7gh5nI/siUXkpJmi4fmWVK/3+wD+phdN7c9pwn+j3oJS9BoKBdKXRsYHEp9JbU1iz1RJeNU56SnHlLHFQ5Q640l35gLUNi0vrE6eQNhLO/z1JFJH9LYsB/W7U8AcGAZLGoaoB1d7W0TKorFXuHBE2POZ/Y5QwO7be36XGwoTF4fTltuxow5k6ZRM8cGrGtWdfN6BJG/TaE98yQMpnzdnAyFOJDFiAiohjwNYbUXWQoZT6BTqUhP4wo8tQVdLVuDVFJOxWsCCzMljxDPgynGgzEHhDW/9E9JlCie6GhnoquSfNHloNOTJFv368O0jmoz+2h1r/RfMIb/KevsBbv2QbbVn7e8r61oxAgJ9y+2B+sxtUOqL0/3ypOEOZ4W8GbxsqbRRILbK5bzoHn1uvjfEEikfwsL11NJJ9zWKt1iO3pg4of1UMSmZVHSB5xam/AfXPdMW8JPNTCVzOh3lCM01CbiM6rF+eD+kCb4eiUzgc2+lopnKysas8umclONADAbAukoha/qOouRM/UpGFyUAaAuE/Ugry2BuRSLaXWHz8UdtlTrrQNKAbboCgA6kjRDL8neZeTUWSTN5Arhtx8pqOySmQd6bjiupPOc0uaFj2M5Z/wqQbGuzt6Zj+/tbpuKf1nxUwoI4bc0xwMV9GjI+ngTB6OHQvcq6dfhQzYSzY4aip5YdHulubYfFpbQwNMZx7BWk1kOMtjkDeIqx6Y3XgfSrkNnxR8PckL8XRlRqHHwD8IN9KXdpxPeV
- nRCAo1i9
- cdRXyQYP/sUsOLjcNAaZbyzgiOxhBlWO4Yv6BMoqTF+63wvqjcyg9ClW02vR1UOmnUirA8EuG0OnfyEvtezcWIqA8Y3eRVxP2Y9ZhnyQ1/UQ7xREwxb/nLd/ek1v4bgfQEJ0S2yK2Zp+WbpqyHU7xKtMfOb3sGspGKwpZtbirV49Ah3o9a9/61AIEw+jyfB1NHwkjbwzfnA0z4uJ9BNd61D4U/+7heydJaYpYstCAC/Xd228RzyRZMIIeBl/ocSJKVu7KKZrQAFIboFcKSf+WHtOzCNcD9u+Dy4AV4VfadQwdXivx6oC0d/ffl160ysvYGj9jyjalfUcPjIjsQaXAr8Gfs9EM/qAFHw709iXnr5jXqky8dosRvRg8FBEnV9ZnG8ESywxIkj9AExZIAztWrZoXYfvJUd/NZw3rBRDZdKy0Bu77qB/mm2BP3/7YiShxn9smF64b9KH2oFNIB71IGSS6JYRt6Y98ASEJ2BS4BlJGtVXqpL1v+5FzExi0SwP+Mt/9KAejdPSKlk2UvIX9vBBN29mHdeewEcPp
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1798617791-871323
+X-HE-Meta: U2FsdGVkX1/rtsAPazjulrtYPNINftdOsEObCFmbBzewcz2cl2yZNo18HPSJZMeqBguifUyLapCwXY/6oxj/n0hdVQIxkGqMHGfY0Pb1XrETWthd5fT+faDTiJJLcfw6I0uxuTAyHCiRh3aQJcCiT0ug+g0dJBlmYVnurdbVwQiacm1U8eomaWGLvV+QOQdTf3HVgwx2f89qiPLteKBvEhnxhixPLK/dNBbyytUdD2cN/vsF+BRiH2UzDCGcAtTW1gb6FYcQYhSVjyYKIn64XX40YKnyM1NzS/dtYfmDn/AUXryCh3ORp/2Yk4iPzzqKJ0ckKPoHncvSDYeradZewofRxP1zRa0z2oAqqpU3F2sW5tK6NI8A65e4suXKIuiuYZ7gc3/5Rdnb2xuBBk/NBLxoyo1hyGng/PlMxl8da72DUqjk9snM/iqZ3Djjt74HHTSjeEfDsbaZ6uV45EMDjazVsvIkGOexIcG2mPCCDWIbP0N/XBL2vNAlx87QH0kOpIWFZM7BzUAlA+Qhos5eDOcVN1khckPJY8y8T9Ihjr1RA1hZQqXAC7jjq7FPCV/OiagPGWc0GMtyaWZ5TV6FjXNgliBG60xu4h8tsopV1wJy16mOQ9Ez7ydHhjdDHw6xi4vDN7MIl/MFm16wkI8QznPB0hFJjm/NFhUuuE7bPh/8sJW+jxoIOtd8WESznliFS1oO3Dn0qGuS/Gz0/LSAc9apbO9BvhnDg646XyojBrtZZujZKGIqkJO7Qz/aXUhFVsi5cXgGVXwbtXnu73TQ6kr+Loi1yX7lpOzqd3tAZw7q0BASsfM8AkI5QsDO3Cy1gWK11gzUu3EohNndkaE2D5TWfvyw09JGDjIm33Hw6iyLtlGzLyHBIs7uMxjhw+xDTpBuyJ078ozvYsRUwau+qjHc7FJjO3B/qamMeXp7R9ACczuuRLbMC6CSnzwLg7NBRSS8m9LyQIk51FYVBnb
+ DinRw1LJ
+ edjoCluoKgEoTAt8WdCGl60/9hxOXzGRTEnFBdiBeoVbjDmfM6F3TVbB3bItKJHEFr4jqAax/vMSXAb1hxdWpUL95agA1tzN9M+A1Q8+sVLzo/5CGJLEPReW+ALcFt35WAwSeu/8cWJsvGLVKGDBqiVpcKqMnh7UUTt77NDXqnIFpRk0qQcJZ2CAQS9SC+1w53hePBFpsKxE2Id2jIL8c6EHbUzsKooEC3BlucTiaTZvhbGE4lI7ZuuT7KIFc5lZWFbEr6Jklx4+orO6M5I5Xcx2cgYvoRq2BExgZU5TETBVqjUfoPp4LZ/0mmqyArM+IGOGVcWoKTdDIVRRw8GOZOMJwuy52zAgSy5gtFSEC2tLbzJv+Y8en4ZRuRGbo5NcqHP8Jh69p/cgBWe78XGUxDESDabUk/qUqA4hA8GvJ4hhBO5LWDL9ifMdLrqpXedZugI8qX3M/u39t9jCNjc16NMzAaw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,27 +105,25 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Pasha,
 
-> __early_ioremap() converts the rounded mapping size to an unsigned int
-> page count before checking whether it fits in a fixmap slot. On a
-> 64-bit kernel with 4 KiB pages, a page-aligned request for 16 TiB plus
-> one page truncates to one page. The caller receives a non-NULL pointer
-> but only the first page is mapped.
+> early_memremap() checks whether a range fits in a mapping slot, but it
+> cannot tell whether the address is aligned for struct kho_bootmem or
+> whether the length describes a whole number of entries. A partial last
+> entry would be silently ignored when computing the entry count.
 
-How realistic it is to get an early_ioremap() request for 16 TiB plus
-one page?
+What is a real world scenario when this can happen?
 
-> Check the original byte count against the space left in the slot after
-> accounting for the offset into the first page. This bounds both the
-> addition used to round up the mapping size and the resulting page count.
-> Reuse the same slot limit as copy_from_early_mem().
+> Reject a zero or misaligned address, an empty or partial array, and a
+> range that wraps or exceeds one early mapping slot. Account for the
+> offset into the first page when applying the 256 KiB limit. This lets
+> kho report invalid handover data and skip revival without triggering a
+> WARN_ON() in __early_ioremap().
 > 
-> Fixes: 9e5c33d7aeee ("mm: create generic early_ioremap() support")
-> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-> ---
->  mm/early_ioremap.c | 21 ++++++++-------------
->  1 file changed, 8 insertions(+), 13 deletions(-)
+> Put the checks in a shared helper so the x86 decompressor can use them
+> before choosing a physical KASLR slot. It reads the array directly,
+> before the receiving kernel calls early_memremap().
 
-MM material? :)
+Do we really need to touch the decompressor? Isn't rejecting handover in
+kho_populate() enough?
 
 -- 
 Sincerely yours,
