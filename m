@@ -1,93 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F13CF606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 10:22:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 344A1606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 10:31:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gLtREP2U
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Sg09yh6+
 Received: by kanga.kvack.org (Postfix)
-	id 028B26B05B0; Wed, 30 Dec 2026 05:22:35 -0500 (EST)
+	id 458EA6B05B1; Wed, 30 Dec 2026 05:31:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F420C6B05B1; Wed, 30 Dec 2026 05:22:34 -0500 (EST)
+	id 409C66B05B2; Wed, 30 Dec 2026 05:31:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E57F86B05B2; Wed, 30 Dec 2026 05:22:34 -0500 (EST)
+	id 31F316B05B3; Wed, 30 Dec 2026 05:31:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id C5DBD6B05B0
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 05:22:34 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 3297B120A32
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 10:22:34 +0000 (UTC)
-X-FDA: 85600260228.02.426B323
-Received: from out-109.mta1.migadu.com (out-109.mta1.migadu.com [95.215.58.109])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 12C0714000B
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 10:22:31 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=gLtREP2U;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf26.hostedemail.com: domain of hao.li@linux.dev designates 95.215.58.109 as permitted sender) smtp.mailfrom=hao.li@linux.dev
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 07CEC6B05B2
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 05:31:01 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id F3A5F40B33
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 10:31:00 +0000 (UTC)
+X-FDA: 85600281480.01.12A8160
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 3A74880006
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 10:30:59 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=Sg09yh6+;
+	dmarc=none;
+	spf=pass (imf30.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798626152;
-	b=dNbcNiCwPchcbFt4fEUT+UkOnOUGlWixygxu0vflJ5ttPuvfhKihh1JPcNKhViBKD2gTzn
-	kC0tslImxRjfZ/cszc6OMIe+g28hoCMiisoAiNNcfYD4Hyv9+y0lDOxsq6b1mXq96s+u7j
-	NubIkEMcXGFHzh7Pp6JA4TEjyrhbAHk=
+	t=1798626659;
+	b=P4QZzwJFO26lApGiijMnVL70D5VpgnLyTmsQoInMB7wPJUZ49UyK6ZLAsSOq7OeudQEwEM
+	rOx4fJX8/RTC7sAB6COJEmMidHI58FOYPpWmajcqB2q3BvT5P/1mMYwSafbpHb+v9R9OpF
+	wEHNQIwYkZiWcwgfmqj/lZElY6JxFmI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798626152;
+	s=arc-20220608; t=1798626659;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=cX0Xyh6aPCgsGJv99gK/89Phq8fm+lMVx6ccpg5jlVo=;
-	b=GBjavjfyv1vuqy/zg36UncVhMl7giXjulzWR4OawKhwsITmCCmkGXU9jY1x/Di7MUU8aIn
-	FApx8IMLl9RjRhGkfwBJevvClwXoEhBencpYyEBQiLcGMAJRwnbDTXX+qjWy9MNEfVmsVX
-	fHNpkuhm8RoP6KaLoOyHCv04GJVvkFg=
+	bh=YMfCXeLiLa/QEhmvnVNwFw9h65/4SimjxJXRPoRqWKk=;
+	b=IQsUDfKIaOmesmPJdIanWYTJ0ubuaMMSW83ZBPzA/eD7u3Z52/44v0/9HNNeciWJRZU2aS
+	kVDJttrKY+p3mLmrjROUTuKtVQT+aUPB9w54EEC+awBfUVJlbileZoWJPA9J+VzIni56RE
+	3PRwlYWgUyiK3OKrKlXvkjrDmK6EcHg=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=gLtREP2U;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf26.hostedemail.com: domain of hao.li@linux.dev designates 95.215.58.109 as permitted sender) smtp.mailfrom=hao.li@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=IszUMY/cjOrZpZ6Bn2VZk0ulEn3NSVMCI2scp0QbKCw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798626148; v=1; x=1799230948;
- b=gLtREP2U64YBoLr7tSyqK+HCA0+IRsN7y0hp77HDANcahX2qzp9Y6qyKmzUawlWPL3UIlUT+
- oCWLRF2DK6uZmZvRQrYLvUgzd9vWAH7bSTudibTi8CxqME/iUIjO6l8Pvu6M+4QnV1PZUB48EWR
- 4d+81aPZUarGAtx9bTWc3Pb4=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id e18a379305643930;
-	Wed, 30 Dec 2026 10:22:28 +0000
-X-Mizu-Trace-ID: e18a379305643930
-X-Migadu-Flow: FLOW_OUT
-From: Hao Li <hao.li@linux.dev>
-To: liushuai <770722922@qq.com>
-Cc: vbabka@kernel.org,
-	harry@kernel.org,
-	linux-mm@kvack.org,
-	akpm@linux-foundation.org,
-	cl@gentwo.org,
-	rientjes@google.com,
-	roman.gushchin@linux.dev
-Subject: Re: [PATCH] tools/mm: slabinfo: use qsort for alias reports
-Date: Wed, 30 Dec 2026 02:22:21 -0800
-Message-ID: <fa97a6ea-7d8f-4f7b-82cb-a7a41465ddc0@linux.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <tencent_E874F7A75D5041984657770DD2E8D7B27A07@qq.com>
-References: <tencent_E874F7A75D5041984657770DD2E8D7B27A07@qq.com>
+	imf30.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=Sg09yh6+;
+	dmarc=none;
+	spf=pass (imf30.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 66D3E42DCF;
+	Wed, 30 Dec 2026 10:30:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04A5F1F000D9;
+	Wed, 30 Dec 2026 10:30:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1798626658;
+	bh=YMfCXeLiLa/QEhmvnVNwFw9h65/4SimjxJXRPoRqWKk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Sg09yh6+H2c2Q1zPk94BVPCEgHil1TGnLUV+TKKkq5/CZ4tAkOFS7gWMhvUC7tSK1
+	 EqCvvuSCxqSXjdetOLWtrkTJO/c2TF2O/e8/gxFvtPewM8OW629OQdUnAzxHQqx9iH
+	 KMyE1NYWwHv0HBohxQh1SDwgqF9K6ZvccymiPojU=
+Date: Wed, 30 Dec 2026 02:30:57 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Michal Hocko <mhocko@kernel.org>
+Cc: <linux-mm@kvack.org>, Robert Kolchmeyer <rkolchmeyer@google.com>,
+ Johannes Weiner <hannes@cmpxchg.org>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Roman Gushchin <guroan@gmail.com>, Muchun Song
+ <muchun.song@linux.dev>, regressions@lists.linux.dev, LKML
+ <linux-kernel@vger.kernel.org>, Michal Hocko <mhocko@suse.com>
+Subject: Re: [PATCH 1/3] memcg: make MEMCG_CHARGE_BATCH page size aware
+Message-Id: <20261230023057.7c87a621dae0c664ae272de7@linux-foundation.org>
+In-Reply-To: <20261230095927.237372-1-mhocko@kernel.org>
+References: <20261228175443.1531068-1-rkolchmeyer@google.com>
+	<20261230095927.237372-1-mhocko@kernel.org>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 12C0714000B
-X-Stat-Signature: epquwpwzu4txu7ymn5hofyydrkx1p1gi
-X-Rspam-User:
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: rijpf8yknid94xqpjdw418ap96pfduwm
+X-Spam-Status: No, score=-6.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1798626151-108771
-X-HE-Meta: U2FsdGVkX1+H06G8N43NYWQR21EVjnSTbtZk0Fjxn2o0zsJb/k8CiFg4aLO3LNUcWTuCCWSwspto2fJkG2Z0iF3uLSPNFyVnt+f65kGLzED1NrYYht6WIS4w4HT0y0Zs6JUkfJZ+XPovSziissJ5ekK/xHymskz3vP6svvWt6qVy0b4JH6aPCmlqamMEl3WslDBvDpABpTj2llWM/uu+pG0ZqkA+rQA0xZ6RrWZCZropFjcMg0TFyrnN0BaZVX10euqgVz1joIOMGoRQTLMeGV7U3Ks9A3O6M9wBtILMxceLBx/aKyQCEHK1aDTSvrwSnB4vCfwzpKbXFXJq8LBz2+gCeS+rJCvcnU2E9ltgAJUCqTwvT04kGEssuv/wvY8LKjKZycWeV8P5WBjQjIwhKGn+20XQa0PRN1r8qL36KTqAgzJ+8iqIEroIm1lbl9/tJcaR7CB0iniSLnrHRliOJKxxbsvfF+DKYiZlWSTmvNOQsqYIU9V1/qD4VAfftQoe5QVsEJVg3Z2RIh+0lh/J/2IgyC8dl87wxVHB3sSES0kb/sRg4chVBEzCBIVWO2HtQW57kHKc4MzEOmZhVavajs/YYpnlV9kr+mVSYSw/MF57rfiV8cUYMBhPzw64r3jDQ71DiayOPyv/kY+JyncGBGYDoXB6FNeBnMOvJqvAwYxDHn2okx2qyjlDyh7zyp8PnkecbGXASYKzQcsxu1730ZGPm1x7GifhhwNKTVYVGA4gdwoCSsLPFt+72UfbeSv/SIpcbRAxHckBms+0sL+2fy4+FicV7pTdodK8Vvl7HGUGrHpyPZ0GvhZhYiJR9ZsmZnDdMKi3iEZr+OEblLZFwApQqi4mkN8WsVxUH5603w/9AaHx0Yq4wXkb7QLDv2O/QELDzwnb7vX+AMfsPP/saCWbU8AM39PYxAjrQQOyPNQUIzH7RbyL+FBi8RtsgP+Wr0Y1OmUj0uu4PQlwecB
- rh2UtOz0
- KkkcZx0WIWIUBqjs6nuRNWSg6CBkJaEdJhrPezf73SLJHjhvQyO/PYnjdV4oTMMfH5uYV6ePSiG186Rs8FQSEIadPHYDuAUsmgmY2C32Wu32rJHZ5+/FH5ZKoRHnsoPI0xD9egvWaExcSu1axoTrgOiGEDjn9Iute31WTS4Sapg8SJHxF94jDwa4wfHYQrPBknTsMQ7PJDzG3uXdOMCpPSAxgs+EoI+l50kdoOdZanHjDoFL85zk5eOxDNLjCCLxsXDR5ajpuq1HESFG9sJcszZ5bL1n7UrpXUjXJh8vxUZ8cpS3ypwFsOxUgpk76zD43NiTBf4z/65zX0Legcy9H4cmqj0Tpyd9/t51VYDx2bDPgTZgirCqSt20Ds4gsTYrmhS1fyPA1b0gtk2HNy93qW5HvSzATOHaCdrMZf467l5tMnTvzTYvOP6ZYaepWazMkoem7
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: 3A74880006
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1798626659-407710
+X-HE-Meta: U2FsdGVkX1+gmmOH1sHDEsfwJlJNdeq3lpaSRcam2OnFQlBH7aaMXOupb2eBsMgABXmYGNi+dkDZqwfApth24U+I1P7vpNxMixVgJzVgtTYe4hLZjv/muS5v1CJORytA46NpMI7rS2/dkySX5MIgMmkdw8R3H5jZAedCrhUh6A+dsr+UWhGGI02HmY5nvHESfVze8pZ0/PbEVKWKEPg5fj5kfqbR9X/464tSzBiknHJfU+uTdN0iIz3iBkHGZyx2By68IvhWwQjUbfakHue6FWm99ruFpqHRtHTlKGVF27BOSGxDTaTuCRx3/kRLQU0ue2somTviTeQn1nIqu+7oiuZA2vCsED6nXiBPMPAtolPyoR9DNznbqy/KieA9ASVUGeV5PCYFazaob6svT1N37gyWOZ1fdKmK0zMChlfKBQZsUQCMOoZdANpWzKzQTo/2LsIuFuW8Fq11X9TIEwKchQTFngRDEsKp2ZggkOIkdDpcuT3X/6g94BvVrA395EGbV2mGlzWDQzq5bkxqiKb61yhX1wqEB8AFOk/pcHhTrXBgQbvMYWtsqsBpvEh2JERUNnJ7lS6Ps0QhgaGMGtfqbypCC7R4iE7KJVeSiMgWBY4Y/7nosymza66lUWMUnmyes7cn8KWYzwSPbnNXyw7qj2uurbELH6KYKlJZ10u293JcWllhSdsD3sGWHSzW+rswhEiUEitbeb3XZ+id3wtnDHdLmO8GzdGv0MtJxgx/XQ18+HlgqWyKpVdxcCXivQE4YQfjKdZAvgDuAwKeOJrlqZtsFmiCDOclXYvaDjd3g9A3XszRYpngmebtHEd9L51mV273/1/fZb/TYI+HU4CW2q5iGVqP89OaQpCkBVPQffetYuw5/VVAlthwrH1jAZl0AYELWKcg/IqZYV1g+Ie4JQsjQXtueHlZoswtsctpI4whqtzM0WZISY5mlvzcDR6ZSPL7+y8AEg45ltPMKdX
+ 8XE0h7Rn
+ ww7J1i1vABXRTSpUPzz/LPcTv+2GHbFA97WtkDiQMj9O1uVDWqy574YH2pc4UM3cXSlAHI16q2E2ZHsmBRgeRsnz0oYd5ahxkGs5KMC2A5dHlWQemu47Myy0a9sN6nQepihbPp2c4t6Z4+zTttmfhmy4Vgs2apKZnWQzSOOjthiwoAArx4dNFgHyMRnvPj9FsKodlohP7BvA8ghWMdhWQ+xxY9ZP1SZtl6pIRSO/vLvRQabq40/tyi0oi7tu3/rZBh19AskViMcEA/r7W0tPSrC/tzHf231YVhDDQ4jHCLg6muqcqg5Eg+bMhJsLI3If/7652APthtrHFYJsZ++kNgV1nUfNB/p/vyMK5l+003f8r0cbsUtVyf+ZYtEi7ZstCGeDeT4odndKt5ksgoH8JI3G42vmECvLSLluxcNcbeJRZGTJ4am570xDgGswRodhO2FYq6VHsFtlr7r+ovX3TBCirPMzQ7fYz8LDDob+fPMm8DvnxvZ8YwbWLU1Z9DZtg3+bQxspbuZ2ThNKukpZbUJXjd0OnXHbzjMC2q/8phkxRqAA28Sl0xDIFXw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,104 +96,54 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 12, 2026 at 08:33:43PM +0800, liushuai wrote:
-> The nested loops in sort_aliases() compare every pair of aliases,
-> including when the input is already sorted. Use qsort() on the
-> alias array before linking the entries to their slabs.
-> 
-> Keep the case-insensitive primary sort. Break ties between target
-> names by exact spelling so alias() can group each distinct target
+On Wed, 30 Dec 2026 10:59:25 +0100 Michal Hocko <mhocko@kernel.org> wrote:
 
-Good, this can reduce output lines because strcmp can distinguish :a-xxx and
-:A-xxx and sort them (e.g. from :A :a :A :a to :A :A :a :a), so alias() won't
-spread :A over two different lines. Could you mention this behavior change in
-commit message?
-
-> on one line. Order aliases of the same target by name. Inverted
-> reports continue to sort by alias name alone.
+> From: Michal Hocko <mhocko@suse.com>
 > 
-> Compared alias mappings and single-reference filtering with the
-> original for 0 through 500 entries at selected sizes, including
-> targets that differ only by case. A synthetic benchmark sorting
-> 500 shuffled aliases 150 times used 9 ms of CPU time versus 49 ms
-> in the normal view, excluding sysfs reads and output.
+> Robert has noticed that their arm64 systems with many cpus cache
+> excessively and this is especially noticeable with smaller memcgs. This
+> causes a bigger discrepancies between memory.current and memory.stat as
+> well as cause early OOMs.
 > 
-> OpenAI Codex assisted with identifying the issue, preparing the patch
-> and testing it.
+> There is no specific reason to cache 64 pages. This turned out to work
+> quite well on typical 4kB page size systems. With 64kB pages this is 4MB
+> which is a lot even for systems with moderate number of CPUs.
 > 
-> Signed-off-by: liushuai <770722922@qq.com>
-> ---
->  tools/mm/slabinfo.c | 38 ++++++++++++++++----------------------
->  1 file changed, 16 insertions(+), 22 deletions(-)
-> 
-> diff --git a/tools/mm/slabinfo.c b/tools/mm/slabinfo.c
-> index 48d1ee8b0..9407601c2 100644
-> --- a/tools/mm/slabinfo.c
-> +++ b/tools/mm/slabinfo.c
-> @@ -1108,29 +1108,23 @@ static void sort_slabs(void)
->  	}
->  }
->  
-> -static void sort_aliases(void)
-> +static int compare_aliases(const void *left, const void *right)
->  {
-> -	struct aliasinfo *a1,*a2;
-> -
-> -	for (a1 = aliasinfo; a1 < aliasinfo + aliases; a1++) {
-> -		for (a2 = a1 + 1; a2 < aliasinfo + aliases; a2++) {
-> -			char *n1, *n2;
-> -
-> -			n1 = a1->name;
-> -			n2 = a2->name;
-> -			if (show_alias && !show_inverted) {
+> Fix this by making MEMCG_CHARGE_BATCH page size aware and keep the
+> current 256kB size so there is no difference on 4kB page size systems.
+> Long term we likely want to make this more dynamic.
 
-Dropping the show_alias check is fine, since it is always 1 when main() calls
-alias(). Could you mention this in the commit message too?
+Converging!
 
-Otherwise, it looks good to me.
-Reviewed-by: Hao Li <hao.li@linux.dev>
+1/3: I'd still prefer to restrict the 256kB change to charge
+     caching, for the reasons mentioned earlier.  I also see that
+     changing MEMCG_CHARGE_BATCH will alter the behaviour of
+     bpf_proactive_reclaim().
 
-> -				n1 = a1->ref;
-> -				n2 = a2->ref;
-> -			}
-> -			if (strcasecmp(n1, n2) > 0) {
-> -				struct aliasinfo t;
-> -
-> -				memcpy(&t, a1, sizeof(struct aliasinfo));
-> -				memcpy(a1, a2, sizeof(struct aliasinfo));
-> -				memcpy(a2, &t, sizeof(struct aliasinfo));
-> -			}
-> -		}
-> +	const struct aliasinfo *a = left, *b = right;
-> +	int cmp;
-> +
-> +	if (!show_inverted) {
-> +		cmp = strcasecmp(a->ref, b->ref);
-> +		if (cmp)
-> +			return cmp;
-> +
-> +		/* alias() groups targets by exact name. */
-> +		cmp = strcmp(a->ref, b->ref);
-> +		if (cmp)
-> +			return cmp;
->  	}
-> +
-> +	return strcasecmp(a->name, b->name);
->  }
->  
->  static void link_slabs(void)
-> @@ -1156,7 +1150,7 @@ static void alias(void)
->  	struct aliasinfo *a;
->  	char *active = NULL;
->  
-> -	sort_aliases();
-> +	qsort(aliasinfo, aliases, sizeof(*aliasinfo), compare_aliases);
->  	link_slabs();
->  
->  	for(a = aliasinfo; a < aliasinfo + aliases; a++) {
-> 
+2/3: lgtm
 
--- 
-Thanks,
-Hao
+3/3: lgtm also.  I like that it also handles the limit writers and
+     avoids the unbounded reclaim loop which I was concerned about.
+
+     We can still exhaust the reclaim retries without ever
+     acquiring percpu_charge_mutex, or before the queued workers have
+     run.
+
+     There's also the possibility that a charge initially fails at
+     a child's limit and subsequently fails at an ancestor's limit. 
+     We've set drained=true, so we never attempt to drain the
+     ancestor's other descendants' stocks.
+
+I'm looking at building on your 2/3 and 3/3 by unconditionally
+performing one final drain scan immediately before the last counted
+reclaim retry, bypassing percpu_charge_mutex, then waiting for the
+outstanding drains with a timeout covering all CPUs.
+
+I'll get something out shortly.
+
+> Cc: stable
+
+stable@...
+
+
 
