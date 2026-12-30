@@ -1,100 +1,88 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5AB56606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 07:23:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6B1EB606A683
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 07:28:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=UlkoKeSx
+	dkim=pass (1024-bit key) header.d=fmap.me header.i=@fmap.me header.a=rsa-sha256 header.s=mail header.b=jj6xV6xJ
 Received: by kanga.kvack.org (Postfix)
-	id 5E0B16B05B0; Wed, 30 Dec 2026 02:23:43 -0500 (EST)
+	id 7E8C26B05B2; Wed, 30 Dec 2026 02:28:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 592186B05B1; Wed, 30 Dec 2026 02:23:43 -0500 (EST)
+	id 799B16B05B3; Wed, 30 Dec 2026 02:28:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 49BF46B05B2; Wed, 30 Dec 2026 02:23:43 -0500 (EST)
+	id 6AF1E6B05B4; Wed, 30 Dec 2026 02:28:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 2346C6B05B0
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 02:23:43 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 8E0491A0AD0
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 07:23:42 +0000 (UTC)
-X-FDA: 85599809484.25.578D1CD
-Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 8DD8F1C0004
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 07:23:38 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=UlkoKeSx;
-	spf=pass (imf20.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.114 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com
+	by kanga.kvack.org (Postfix) with ESMTP id 462996B05B2
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 02:28:30 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id A24EC1A0AD8
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 07:28:29 +0000 (UTC)
+X-FDA: 85599821538.07.11CD688
+Received: from fmap.me (fmap.me [51.75.121.85])
+	by imf13.hostedemail.com (Postfix) with ESMTP id F2B4220005
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 07:28:26 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=fmap.me header.s=mail header.b=jj6xV6xJ;
+	spf=pass (imf13.hostedemail.com: domain of ab@fmap.me designates 51.75.121.85 as permitted sender) smtp.mailfrom=ab@fmap.me;
+	dmarc=pass (policy=reject) header.from=fmap.me
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798615421;
-	b=OkxO4jAmwOS8UCJE9HAFh0TSqILon+0kfRMw2zNuVsDKbIN/FdUKxkecIbioTjIV95Mhom
-	2db1GR9Dfh5BUcnFrnVKbp8MP3SAzBQOdmYKYhFgzNYCNkwPLy3qB6Vbs/uYV/lChqjBKX
-	X9/wlRo6fsNMQr9YE0z3ssslQ2p712s=
+	t=1798615707;
+	b=VYcYIJblxrNoU570THVtAhdc6Dko2WCYDiRKV7i0N9ZzWxXugmkOQXmuNV0YR2AV73EdQc
+	iRbIZTrvfoT/AhmJdOCzKgKTdQnXPBtJSYlSCkqhI59exBiDWIbQ3m65IYzWbF9+N3tZC9
+	lscnZeNFBm8mNENIPuwbotzUWlgAD7A=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798615421;
+	s=arc-20220608; t=1798615707;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=u2jA6j+jLA6dllL1NAud1CMqWWjQMtdXs+STb08H2Ag=;
-	b=m2IwaIwCMtbI7UMKXy/NBuCvyX14lA3qIadZPWdORUY4WSheY4Q7lidzt3Awr8L9c86U0d
-	QPp2X2pDKY7xJsLS1DUwwEGe2WVAAp7FAqyfMijh3Uqeg/vCUpBo1WPHRHK++zLbfXqo7K
-	TnuHBqCwAKyoX8pzbEPe4UOzla33n1s=
+	bh=rosieuXHEi/1LEo6dC5F/1miCR8hgiuOTM0mEEo3uhY=;
+	b=ltrtXSPkLGOuoIbibL348jHkM12WdiPkUNXg/46FIbYUV7luK877FSI+/6vM4SVET0LAvk
+	hU6ikP/9WRpwR5z/rqdP+6IqH7c8TRxuBHCzTIgWD7laM6TCqd7t8hlrELBRcCJgNEEJPv
+	N4K6IaIIx8clasYPbQ75LtG/RBUp1BE=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=UlkoKeSx;
-	spf=pass (imf20.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.114 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1798615413; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=u2jA6j+jLA6dllL1NAud1CMqWWjQMtdXs+STb08H2Ag=;
- b=UlkoKeSxvmAswtpaasjsSqv/VPW3RqD+hVkZDvhWqBUpFQY6yOpFPFBMbzUYHOxpTbLoz1
- rucnU2wVAozY5kRE1+0sMHY/1NhlTY0PKiklb+OMT0oiTNYzQLvjLZ1UiH1qpBgYzCuNNN
- +c1KmRwJUJvXs6+LEQC69P+ZEIyLCAgGLSTWqcO8ho3Y7V73Jia0bZPclvqRoKsQ2xbNRS
- ItFB2x+6p+muAI0AoCRZOubAv95b9F6/BpNUzZX2hBU0vv5mnbQ2CWErgCBye7A4QSU+aU
- ne+WrHGlWkuXtr7i9TPyL4txUXjv0KuNiTlkAbzPXuQ6OBk3nuOTvW2KLg+Asw==
-Date: Wed, 30 Dec 2026 15:22:51 +0800
-X-Mailer: git-send-email 2.20.1
-In-Reply-To: <20261230031607.3230862-1-matthias.goergens@gmail.com>
-X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
-Subject: Re: [PATCH] mm: vmscan: do not rotate locked folios to the LRU tail
-Message-Id: <20261230072251.1797227-1-liuxiang.277@bytedance.com>
+	imf13.hostedemail.com;
+	dkim=pass header.d=fmap.me header.s=mail header.b=jj6xV6xJ;
+	spf=pass (imf13.hostedemail.com: domain of ab@fmap.me designates 51.75.121.85 as permitted sender) smtp.mailfrom=ab@fmap.me;
+	dmarc=pass (policy=reject) header.from=fmap.me
+Message-ID: <d6f6618c-42e6-4976-8366-2ce111166cf1@fmap.me>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fmap.me; s=mail;
+	t=1798615703;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=rosieuXHEi/1LEo6dC5F/1miCR8hgiuOTM0mEEo3uhY=;
+	b=jj6xV6xJExfNvpHdz0HWMmi3DZX3AGzf+1BStT6ENq3qMQCasM+vJP0EpGZxu2+tvVYiLT
+	WhgU7SmMTbs+1pQtbntSYE65j/Askao3P20YVDqE6rnxcHDh8jzyrBp9r2CLKKaz+iEbZr
+	H4o4cwAZV4gYmg/vmkLM7Vkn3grMuag=
+Date: Wed, 30 Dec 2026 14:28:18 +0700
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Cc: "Xiang Liu" <liuxiang.277@bytedance.com>, 
-	"Andrew Morton" <akpm@linux-foundation.org>, 
-	"Ridong Chen" <ridong.chen@linux.dev>, 
-	"Johannes Weiner" <hannes@cmpxchg.org>, 
-	"Michal Hocko" <mhocko@kernel.org>, "Barry Song" <baohua@kernel.org>, 
-	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
-	"Qi Zheng" <qi.zheng@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, 
-	"David Hildenbrand" <david@kernel.org>, 
-	"Lorenzo Stoakes" <ljs@kernel.org>, "Kairui Song" <kasong@tencent.com>, 
-	"Axel Rasmussen" <axelrasmussen@google.com>, 
-	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
-	"Baoquan He" <baoquan.he@linux.dev>, "Lian Wang" <lianux.mm@gmail.com>, 
-	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>
-From: "Xiang Liu" <liuxiang.277@bytedance.com>
-X-Lms-Return-Path: <lba+26b34b173+9449e9+kvack.org+liuxiang.277@bytedance.com>
-References: <20261227101357.990838-1-liuxiang.277@bytedance.com> <20261227192558.949354bdecb16afe88423eed@linux-foundation.org> <20261229070153.2580621-1-liuxiang.277@bytedance.com> <20261229131615.559130-1-matthias.goergens@gmail.com> <20261230031607.3230862-1-matthias.goergens@gmail.com>
-To: "Matthias Goergens" <matthias.goergens@gmail.com>
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 7wyen6it46kjj6p5gs34qktrtdqosrqk
+MIME-Version: 1.0
+Subject: Re: [fuse-devel] Debugging a stale kernel cache during file growth
+To: dorian hoevelmannn <dori.hoevel@gmail.com>, miklos@szeredi.hu,
+ willy@infradead.org
+Cc: fuse-devel@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+ linux-mm@kvack.org, amir73il@gmail.com, shawnq1@163.com
+References: <CANNEG3VfEAuGDUk=pqWjLKSGfieTr-WV+G6L48F4FsZ_B7-B9g@mail.gmail.com>
+Content-Language: en-US
+From: Nikolay Amiantov <ab@fmap.me>
+In-Reply-To: <CANNEG3VfEAuGDUk=pqWjLKSGfieTr-WV+G6L48F4FsZ_B7-B9g@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Rspamd-Queue-Id: 8DD8F1C0004
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Queue-Id: F2B4220005
+X-Rspamd-Server: rspam03
+X-Stat-Signature: sfm5tg368xy4b8hirqf8zf5ujbjbt88o
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798615418-922096
-X-HE-Meta: U2FsdGVkX1+d1dXkScZq0WuuNgJWh0XjM946Ke0W9kBCFZMPCWahp+trTLOAzyfWIP3R6W/24DAo3tgIKhof+o65Dyz/F6ghiqYesYZO8xVSuSwmPsJg0r5MVGcdE8poqqqzQZlOxZNHNrQ8d18vEwpXatTeoMZ4+TliLN+gu5b8ixbo5OLR9qS7Ut4HjJMPLvR0CvTJAsEepS0MD5MImGV+BilEcpTYIQ9OVCEzBK73yfMYj4UC77GLPn9g1CSKhkhqiPs/48r2zsRZXbhB+R/EJi0wAofLTV6Ch8D8DSMZyxnj/w4crp406H/sZJphVz9pNoQiEwLntjVlSJpIHpRhzgFgXZlgL0zxyDNU0X4Cdd4vJ9nLLkbXKDQQb2DjRe5ocszuMf4jziU5dIRYLMfmqn4NjBx1EC3Z/Qcl1sXeCHdemoA+lJnR5QQ/8LzMsMdws6v4fyaFmperC6NdzA61gbB83p0HeBVYdMrpNP3x/LpelweLZj/+b+3QAQrHsFR6iXbU+Rl2gAoZj37O1oAgfp3F8YelRuuv1rwMSf4iCandOBaZwveFMuc+oN0g2ZE9ii+0rHZP6KhW1uUKsQddC1JfzhCvMvr/fn5GefWF3KFmMBivnyMZoTZGQh4v5TDgKh13Gz0RKCZqA0aYfICOJRYJsDDtIp6Tv+l/TCURsHnebHPmP5w0xfQX3/2ClJW/QtDiJK0p3ENWqUe/pzFx+gShQaqKC1SIz5TWr++dVE7hZ1ts7ic0cdFLWL0ShH+BraSTqfS8rTQMBUJAKdG+tSr9LqqJ6lvUmLTwVmK4BJoYoldbiKn5zPwemyVXmHsrLZ6hp+AIRKYTyZ6QlPnFlOxBw5VY5Iq4fUHopR2reHJa+Ozk+BCoumZcLGq1ZLhZhO3hhU1tdA4ihWe+xtkDHZH0licHAN6PIWAU1N4UCQOvCXC4L50WzrV9iIOnLj6Wx/nNC8Z1CyPBnmm
- 0VvmiF0s
- Y7FczdPa8dNUlidjW1NzHvQ4Wdw0+3J9El9DkEcm5fVPkAvmn7V8P4XZXkqdHWwieHHErxcgPCie8olGDx/E/GF2jUHMFdfUeiLICv8SEm5Wt1Vm0jBlUSOyLEOYqBO5KDxk8ByQk36nUW+4pl4fEMsXNBvttz3TgEdB5redxtYQuJgpBzzAX7K2LhPyltBQLBucLgZGz4FlTFb3xsg+mAO0nOzdQG4BY4eXEg6lsuMy6oTz+mrNGjeWWy/gue2378qwZ7baptikZuP+QYAD30ycDdlhXGApU4VP6Xs0R8WFKCjMxlDsWTtTMnwxZ5FtgXJC6NdFW159qK/OP/es0U6okr8BPtPy0QpzF3L2lVa5JnBEGtycBDU9hmGiS5T51Zs79Qo/FjP52cld4qKJWxdcOkiGUZ5SJLXkxYqIdj6cBUz7roCejrjhfrDV023JLlu35/d0yF8D4Jp7C3rSNBg7khHf1/1NPI3j07HYyxNqUQcyIunFn2xMfIl7mzZBA784n
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798615706-340472
+X-HE-Meta: U2FsdGVkX1+eKSMxll2EGqP05ke4iupcTa+6Maoh13OZ8LEFpFZK57nt0qJF+4w4iJPJUFnFqEJak5IVaXVvCnVNzPE0q1FqOc14xotH6DUCY93Em2LD8NjHUDPLfDMpgEvx4+hziTA+DOY0jEg8R86CcZTt6IoFNI3bj3UkT+HeRq3l08ZZV3kjq710OuCMi5/bJAWvAX/PD9VmeKOA1RpuYpsDSCuTskke8roX6eLU4gLsP+pqRGhrGb/esvNRIlWBlBfbguubDwtxJOw0lg5muGge2fi8/T/W0Njnx/FFPaMwPywP0e7OkMK9h8Qgb1hQ8hyrT6Dym6fsgNA4TYVDeSKOOm0ajgcOmgYHzWCasHZ60ulBCjL1eUjWEYox2BzZSr4Ji9kimvMzsnrCSKnmJHmHne6+7WhuarDK7Hui2I93Fyi1fBfQEctdx/u5NARVBsJP7FDw44jVXvhkEzwryNxAEQj7kwfXjy2QBm5aSEzijRI0oWeonZn5MY5znkwCRFX66yd0meNy8JvczdLgdGRNU72tDygFK7jwL3/kPtY8ytMtmZmqAt57dkt9nCxZHD463OtmP03npR4DQ9WAfd2fL7GIuzQBxCflEoKU0l+U3Ym/1qZ4stflauDG5ukn3arXJWOC2PB7jUxGWZUG+BDZ8+k9rgwhqaCmjCTizWvu/9CIYwZk4hVkS2GHGbAKq4LE2LdYkS+LdDr+7ROZlZmdXoGD8npNIsAUSy+dfq5LqBkCK6OzrPCXXfYMWP9dpa9uSLS7XlYD9xPpahHzxUuMgugQe8GDr6XzVs7GBpyk4pb2RweVUGbtVxpCYSDLfsg//Pf/uI/Ywc2h4ScPfgBU3bz0WF/k/cOhxS6ghisLDE1rTGZ37XSbDbOLLkZvwk5LhPIojP7Yqfh6d1C+MHHH+zzAfwBjc+RSmSxNBGGZcrW/OkVaMwfAVWptsMEMJXYe/Upcroju3fC
+ c4j8rNgP
+ 5QAx3q3um7FMIzBUMDRREM31utj+xfKWgBaLmTr/qI6mSWVcx2XtXP/Oo1j0gJG/JUHmXmcRoqxBeLPBkaiiw5IyEY6TlvzVwHmgi+QFCtd+op4PAPMZZSn/p9LIC608z3pze6POzF7sI7dueFYNXyK+Yn1cn2uNvNiWUwxnJHHdkwbE7FKGXrhw1fVjsskx04PqL7m0kW/GJS0YODnPrgXzCjRqwSe/PstOVRdtkC/x9ohAYYjWZ0pHT2cbE3E4X4djx2O969J2HipddGKuqS9SK9VQ7xtcckXYWzC3cGT5vMcbtfS0E1NnfGoWZscmQadgaRok054Qz1Ox+/7b7xUJkJIN4wShoEeprIeKMBSagRsuPTtaXAqUw2viEL5JUhytAyfrTKvSAkPclVGRvKL6SKua7qa67b/Q8MNMdcTz3vjBeTwi3F7X0rVD5X2+Cbg9j1wr2fjdR/yXmQzKgIRsQmCUdgYUPlj0EcBQI9ICgw4uhICFV8h1ShZWMmSn+S1gxRoMQCn25Ak/AWPTioiabYpLf3ffJmsflrzx8zAZQNxk/+x92FOJfiA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,51 +91,15 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 30 Dec 2026 11:16:07 +0800 Matthias Goergens <matthias.goergens@gmail.com> wrote:
+On 12/27/26 01:26, dorian hoevelmannn wrote:
+> The change in fs/fuse is close to Nikolay's patch from April.
 
-> I've now run your patch itself under KVM, on mainline 19ccdec18fd3. Two
-> variants of the slow disk reproducer, one for the whole VM and one in a cgroup,
-> ran out of memory in 40 of 40 guests without your patch, and in 0 of 40 with
-> it. I still think it's the right fix.
+For what it's worth, my quick update. We can indeed also reproduce this 
+issue with mmap→fstat (https://github.com/abbradar/fuse_growtest). I 
+have an LLM-generated fix for that, but I didn't yet wrap my head around 
+it — I need more time to build an understanding of how the kernel page 
+cache works. I'm all for pushing partial fixes that at least cover `read`s.
 
-Hi Matthias,
+Nikolay.
 
-Thanks a lot for the thorough testing across both QEMU and KVM, the
-OOM reproducer, and the Reviewed-by / Tested-by tags!
-
-Showing that leaving locked folios at the tail (even a single 2 MB
-folio or >= 32 locked pages) can stall direct reclaim for 16 rounds and
-trigger OOM with plenty of clean page cache left makes the impact much
-clearer than reclaim CPU overhead alone.  Catching the khugepaged path
-(an uptodate 2 MB folio added to the LRU before unlock) is also a very
-valuable point beyond readahead.
-
-> It doesn't stop all panics with the mapped file, though. In newer, shorter runs
-> of that load, 2 of 100 guests panicked with your patch, and 2 of 100 without.
-> The two with it came later, after 8 and 12 s, and almost all file pages were
-> still mapped. I think that's a different problem, the one that patch 1 of my
-> series is for ("mm/vmscan: wait for a contended rmap lock before giving up on
-> reclaim"): if the vCPU that holds the file's i_mmap_rwsem gets preempted,
-> reclaim can't unmap any page of that file.
-
-Thanks as well for distinguishing that unrelated i_mmap_rwsem contention
-case and for running the 300-pair large-file read check.
-
-And from your earlier reply:
-
-> 664208a30604 is in v7.4, so I think the fix should go to stable, too. Could you
-> add this to your v2? Please use any of the results above for the changelog.
->
-> Cc: stable@vger.kernel.org # 7.4
->
-> Tested-by: Matthias Goergens <matthias.goergens@gmail.com>
-> Reviewed-by: Matthias Goergens <matthias.goergens@gmail.com>
-
-Sure, I will add Cc: stable@vger.kernel.org # 7.4, fold a brief summary
-of your OOM and khugepaged results into the changelog, and include your
-Reviewed-by and Tested-by tags in v2 once Andrew is happy with the
-direction.
-
-Thanks,
-Xiang
 
