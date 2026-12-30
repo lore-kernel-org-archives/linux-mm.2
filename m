@@ -1,94 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E5619606A686
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 12:39:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6078606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 12:42:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=M2Di9Qmo
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D1YDt4b9
 Received: by kanga.kvack.org (Postfix)
-	id 0E1C56B05C3; Wed, 30 Dec 2026 07:39:41 -0500 (EST)
+	id F188A6B05C6; Wed, 30 Dec 2026 07:42:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 06B516B05C5; Wed, 30 Dec 2026 07:39:41 -0500 (EST)
+	id EC97C6B05C7; Wed, 30 Dec 2026 07:42:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E4E006B05C6; Wed, 30 Dec 2026 07:39:40 -0500 (EST)
+	id DB7826B05C8; Wed, 30 Dec 2026 07:42:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id B65006B05C3
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 07:39:40 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 2B29F120BCE
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 12:39:40 +0000 (UTC)
-X-FDA: 85600605720.22.5D7A9FE
-Received: from out28-224.mail.aliyun.com (out28-224.mail.aliyun.com [115.124.28.224])
-	by imf04.hostedemail.com (Postfix) with ESMTP id D605E40008
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 12:39:35 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=hitmux.com header.s=default header.b=M2Di9Qmo;
-	dmarc=none;
-	spf=pass (imf04.hostedemail.com: domain of ck@hitmux.com designates 115.124.28.224 as permitted sender) smtp.mailfrom=ck@hitmux.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id AE2CD6B05C6
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 07:42:06 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 3C812A89BE
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 12:42:06 +0000 (UTC)
+X-FDA: 85600611852.06.37A391B
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 857412000D
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 12:42:04 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=D1YDt4b9;
+	spf=pass (imf03.hostedemail.com: domain of xavier.qyxia@gmail.com designates 209.85.210.181 as permitted sender) smtp.mailfrom=xavier.qyxia@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798634376;
-	b=2Mze2PLFt78VA622GhMGUvCrdv3Ez+sh2K2NZ1KB95mxRbVyAo9TjMTn6Ct8ei6TjPU7W8
-	biooE8WBE43sk8yi1gIteQ1pT3zLAhucFpMST59C2eWZvMm+QF+vA6OEaZ9YJrSmKdqRgY
-	ZGH7bjBO/xcQZ7bQnMBpEjOr8gpCNZE=
+	t=1798634524;
+	b=BhlTfRJDlFmdODj8ezBDJpGrUXrzXxKKqsyY9Qb6sWLzRT+jGZuDfnWaMNBs44JqbJ/qgA
+	dQAiZ0qC/MRJkAKf1TLn9ZWIrZUXUk+ePnD8rMGQZ9LYa8v71aZzaP1UXvsf5N48QfTTBC
+	iOnWcnk62+YLCKQMJGkkhHbk9HTfDqA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798634376;
+	s=arc-20220608; t=1798634524;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0dOcIwOaNzL5miSEP7WHDBJI6H3UoXpeNZyGLH8sSg8=;
-	b=YIZaGzMaV/Ivw6boGF6HlZMTwYf84be6ZyrkNFA5zGFumVemooOQ5K7xwiWnLDy9G/AFBx
-	SOrjp8OJ4WK+dswu0iDfBe3cGM2MmoPXt1cMiNsh/ImPLXgXT+BWXXA3L+SndheLsvqXjX
-	HX5Cj4AhVKx8OAliaLy8nEGCPyzLZ34=
+	 in-reply-to:references:dkim-signature;
+	bh=D40utI/JTacYnCH+akQaqU844xkcYlVVNtMRceith4Q=;
+	b=YslhdOwBybWhEVpgjusTa/8G69zpWnX7Z4BgnVPZj6utxehpw9q7QlHvAMqyFomRj/KaV9
+	070KxTAuA46/xGvNrOUOnv+edZROOHAgKd7vEVwcTWgmTrzROuqdsDOmiNBIHDa1dNwVEg
+	3nft8Bh/LQ1QKENvcWJZ7GjJf3po2vE=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=hitmux.com header.s=default header.b=M2Di9Qmo;
-	dmarc=none;
-	spf=pass (imf04.hostedemail.com: domain of ck@hitmux.com designates 115.124.28.224 as permitted sender) smtp.mailfrom=ck@hitmux.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=hitmux.com; s=default;
-	t=1798634373; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=0dOcIwOaNzL5miSEP7WHDBJI6H3UoXpeNZyGLH8sSg8=;
-	b=M2Di9Qmo38g4XFTjmDiycdHibKMpWB0QeRbzyaY9hbkZ4NXQDPY46EIgNGcjYxvdj/YN9t71A50ye3FfE8NJbcsx/QpI0erhcoA3StQlZj3mlEBsudfQdU3zTgM9Mux2a4I6C4q/A+5O3BZkIZgr3QEXRoWUO71HqzKqnS9VrYU7faGEDoWyvFPX9vbbvdDADOKLr8ISV8ONxilNv5wqtqqhqIY/uyjzYPUkpWaoLj3ZXJz51S+cH6s6FWhCEnsjdXcDuPzdI/QglpOduTZiVgS2Qsx0nDdN4SLWfVPWxRa+fHMOGt3yEtPMaBeJGKuBhapeoL7sl99gaO7EFKUDiQ==
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07441936|-1;BR=01201311R761S27rulernew998_84748_2000303;CH=blue;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.510381-0.00773459-0.481885;FP=11383371620207036899|2|1|1|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=ck@hitmux.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kZgDou1_1798634367;
-Received: from hitmux.org(mailfrom:ck@hitmux.com fp:SMTPD_---.kZgDou1_1798634367 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Wed, 30 Dec 2026 20:39:30 +0800
-From: Cao Kai <ck@hitmux.com>
+	imf03.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=D1YDt4b9;
+	spf=pass (imf03.hostedemail.com: domain of xavier.qyxia@gmail.com designates 209.85.210.181 as permitted sender) smtp.mailfrom=xavier.qyxia@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8f29820c39fso2211336b3a.0
+        for <linux-mm@kvack.org>; Wed, 30 Dec 2026 04:42:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798634523; x=1799239323; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=D40utI/JTacYnCH+akQaqU844xkcYlVVNtMRceith4Q=;
+        b=D1YDt4b92jjuw9f22CFS9/bKqUsJuKeQO4Da6u3bltVbJNi2YCeEDkDceaoL/5G2Is
+         S3OI1hq2ffxh81MfJWdux0Sn4HT2dSvsET6NWT+wB7vsVekcrLE5G02t4ZEzWWY1fVCL
+         6QK8/kmrTKZ6Kh2NueZ2UqJAqoc4E6beuCu/nWgmCk87Z5nX7xtAmKMExK3Oi8TlEKhs
+         515gx9XqQG4y4Mg7N34bhs38meWj3krJ85zOHIrDvpgrnqLvXbTR0pNDCc933QJ685Br
+         0NNVc8syhtYyo9LXVvgyjEP8seZ9BUw8gB6vCrM5H29/eu69uDg/LBeWNhmkTKC73GSo
+         N8Uw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798634523; x=1799239323;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=D40utI/JTacYnCH+akQaqU844xkcYlVVNtMRceith4Q=;
+        b=AeyOwFaqyWYdkdc5ROZEroMLWU3OOixAheByX6Cnoam8zL3rox6G5yhFuvr7GETwsc
+         SDBiBn9t1wZt+JQnFs1x6DW1OA9dyh9GXhaU41d3gEse7W8lYG2tZHA6Rkt2a1RjRy5D
+         /QzZ10xzOPQLSHL7Uuxwl7lJ9b8vOy8NDfYyhnhNVgLmC3WnnYnI8436Zmt8KC5k53Fe
+         U5WcTroytAn9TkEpodqIdI6USUrwAGGeJRTx66Z2m0Q20GK+T8mhEGBb9fBFSKK2lhdV
+         TmJ09iuBuwJSScbf8Gc+XIeyoZKWPsbU16UX0WUQONBdulTD3wt3qD6wEQrnDNKjW0C/
+         VrYg==
+X-Gm-Message-State: AB4q+uEUGiitZOU5Cx8ENopdRLHvGGNiWbE/fVMxCaWPd6H4c4cDLeR7
+	v1aAp+9ABIkWjqEFhIvGyEBtZRhINpAxR/+JPCYWNyLHN1KWNmomUuAA
+X-Gm-Gg: AZFdTZd7gjxZArz4n2MkAPKnHPhcfO1ok51sD+DyUgwLpYQYz/V++vyU351OLSGAvJI
+	tu4QIF3tby8lKAMXg9y+A3a1jTArIZUKVNEgex8qBiq5P1ukBt173uzqMQWeA5gySAgNr5IVX/U
+	AiVxjW4nABTerWQ/MA0Wc9WqgM2LNvhDNhEkN1wt4hsMbsKOH5i2j+9iqPZjpzOlermxdg2LaKT
+	8oEMmwucbWxQ0KlWH3cRPqGvKjarBBRf7LGl98kuQ/cVCOsYrOvOlcnzfysHqPOLrRoNkGh3bTM
+	UDqZsb4vC46l/nGNN7tNSNRsa33i5sFCxP1hsbPievYkhmFH1Ugokhxb8l3zmnJSENBSU/wsdiM
+	f040vYc9xSJ7VSRA9zwqnwBpfKK0pkgf772kt2JnOXa7i0Y+z48wMdHICYxB50AQ0zKOQHTmpCw
+	gBZyfBOWtUWer4YyfF41/3GADrPxczViRdc6YZnZ0gYfoL4GHlFylbr0PayJrQnnLVYva0l2P/L
+	Ab3zBK71ZM7LApQZPV9YDVTVYEkqLmDeQnydi84aYDpOvxtsHOl8atUhSacfjAyJ0w3a5C3P5BS
+	qY6B0wyzpBCfMGejzJIZSUhblguwCIq8EwBLREHLJnCgnfWBa7PT/WI9U7Ae04AlDTIUMb0oHyb
+	WMqwCqBaFxBKDAgdDaOeOzE9EvoAETDMm2/HlI45BuTsPr1wOVN5+lkev3H0CJIfjQw==
+X-Received: by 2002:a05:6a00:331a:b0:8a0:683b:f662 with SMTP id d2e1a72fcca58-8f274b9e8d2mr19823472b3a.5.1798634523332;
+        Wed, 30 Dec 2026 04:42:03 -0800 (PST)
+Received: from szth-acg-baixin10897724.szth.baidu.com ([120.72.52.7])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628e3edsm25181343b3a.45.2026.12.30.04.41.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 04:42:03 -0800 (PST)
+From: Xavier Xia <xavier.qyxia@gmail.com>
 To: Vlastimil Babka <vbabka@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Suren Baghdasaryan <surenb@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>
+Cc: linux-mm@kvack.org,
+	Suren Baghdasaryan <surenb@google.com>,
 	Michal Hocko <mhocko@suse.com>,
 	Brendan Jackman <brendan.jackman@linux.dev>,
 	Zi Yan <ziy@nvidia.com>,
-	Harry Yoo <harry@kernel.org>,
-	Hui Zhu <zhuhui@kylinos.cn>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Cao Kai <ck@hitmux.com>
-Subject: [PATCH 2/2] mm/compaction: check MIGRATE_MOVABLE freelist before taking zone->lock
-Date: Wed, 30 Dec 2026 20:38:25 +0800
-Message-ID: <20261230123826.288731-3-ck@hitmux.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261230123826.288731-1-ck@hitmux.com>
-References: <20261230123826.288731-1-ck@hitmux.com>
+	Andrew Morton <akpm@linux-foundation.org>,
+	Ying Huang <huang.ying.caritas@gmail.com>,
+	Dev Jain <dev.jain@arm.com>,
+	Xavier Xia <xavier.qyxia@gmail.com>
+Subject: [PATCH v2] mm/page_alloc: make decay_pcp_high() always make progress
+Date: Wed, 30 Dec 2026 20:38:45 +0800
+Message-ID: <20261230123845.2439799-1-xavier.qyxia@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: D605E40008
-X-Stat-Signature: qxiithgy7df1by6z5j4jqkzz1mk8ty3c
 X-Rspam-User:
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 857412000D
+X-Stat-Signature: aotrsegnh3eponekm566cbztmyfgnztc
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1798634375-930630
-X-HE-Meta: U2FsdGVkX1/TK9B5mnXMGZ/O8w9ja+29EDv2RRVy4F+CBCH/jjPP/ZFYnanu3rcECtbwTzqJepmxfB+9Ut0dGcxOeI3TuO4paQGU8tnNWeiiIPM1cjuMrW3hML5DIsFbrdyiRTDIxUUWBWGIuplnm66MS8G6ydA3yXYbZvTW50Yw5DHtThEUFmPtYczoBW55IKnyR8sT1Z/+OX5yfpACpnffJXMHIpPZE3tTItQnAn98B8LBOAMIW8qCii46SlGssIIy2k3KGPsPEivj83gAPEdbDs4V+4GibrERuYsVyWE6uoX1JzYpCPwziHUTwRc334rE3Re6oqsTmn3qObQOIM+Rd3OTZkJVmdMdPuy2791YXWAVumI7KjiOPf4qs4/w2WlGblhj9w2TE5uryC0gtEEHdI9CrGAh06DLkTRBcIRHIFSd0eo1WbOKsyvbBqWQOm8R9lSvroHGZG32anqJIu+S2O2MTfGq+bQ1XfpkmnM15Dn62lsaVe2AAsXDK9P9LcHBRdDdxvozrFxOhQ142paMSjERy+15Ez8GjdKbRYNrsE/WWnaS/MeNqTSxjaAsTLiUKbjk/itPPYEomQrGQ1ccsxqfWTJyBaNE2w6S4cGeupC1QWqhuNxU/0EzTFzPKFWt0CVZz1hzl4WZfyMnzXfFSQOST/CdhMDVwiNYQBmTV40JNv6b6ZJSzCg/l7H4PCTa/rivxriNfnBNO+iaY6AS5VbCXlWayteBEXfxu+0CgzXaRLtUpf9arTBWkmPVMZuaVx3IXitYCCny2g61qF4I0ycZ1ztxiukOVICBLwuZEKSR2qs2fanIPQr8Apb1idD2/9F4WIJn9E5e7Yzob6qCh4F/BANCnzurmk+faufTbLo2rYI/1uLOoyyXChsS7IPCnw1bS6u1CWwstAArtu82xQWrQkB5OZTE1H8dSO9PW07v3KHJmWwl7SWkrXqMJAriKRkauI9wFnEI+kj
- qgpzxKpG
- dajpMNcse7ywVdWOrHVkfN6kN5V2S5640bFH4VCz7iU56xO79o86D52oGa6mQAH1xHJCThC6xbJ0iUA1OxtAWNzFKJquaZHjPHNXCnUKuS7CNYotj42yW29C20eCpsjDgC2Y6x6Hw7cdc2Q293bZQr08DPvhNAowHLbRaY33RZbeCB0MB+USC/Lv9NV8ZNkvMikEFLXPi90DOL4BE3Y3Kp9zSBTxVbs09Jt2a5AtE6D21ao2DHlZHZLnW/CpIuT24T4kBLDTA7TOWgSk+rBD/HLyfMt/78smVRVnOnYEhpv39bjHALIZCJVjAahljoTM1ava8uxFY8sCK50BUOROB43Bq59EAXmQakW4jSmvUBCKKYawJB0D5w0SrF3NgAZrPSWpn+mayIMyLhCbsIJ1QoWlFw/hXlrfr6Iibfi7f1utnMauddv3+09Vi7d2ettTFM8Z9XJ+FLIn/aw+cdaNWn0Gz27rSgaggxneq
+X-HE-Tag: 1798634524-140950
+X-HE-Meta: U2FsdGVkX19+KoXgDecQKsFdxiuIz2EtDLcYQMhzFoc1QIX81lz/ZYSoGOF5TzSYoMGbC4NkQgQReSqt1p5PWlJkR2O76A+rSk+VyHhD9jHQGluaX6oKHj5G2yZKNmEs7F/jyhsV3GOixOyAYj1yGEz2nHPRzOsJVBFYOUVg3v6RJjd7+8H8SRNDIhF6PbK5nvNOuKlTUILBIpYonF1A62JXABufHOXJgfUWaYu38TfgMIb+9txF4fQcpQGJ26HQn1d9eueQ1B6/eWU8xTzgNPFpSRj6maea08cI5AlNohb3rglbDBZpL7ONWoS4e2quBRcd6EWMC0MeZQNyWRS/VxM660shNhxCwlf8Xb8k0AvC1GPRi+Waax8ZX5K401fw5tPjxKw4amGhjAws7noC5z7AcclZA69fdcOXMaBLjpYn+EXg+SJfRSec6cfytEv+cN0f8l1SHhjWWF6dgNi/4kszYTEZLbsgp3TYOyniZaNUoVA9gTl1KHeghvX5dLZpqHQe6DWo6ZSaRw2uVcH1yTJdOpbOIeLd6eiIEAcP/GaAKssBksh5CzzR+rBM41rKagrY20OGhDPQWjM7gDCpP7C3Nm5JqHKIotM6W47l9OmdB/YsPUd3AwsXUkMQHUIfTUOsg70V+7G7cfULiG+/pnFbcManmG6bgPskxaXLA9qhAPrhTPrFW4hqRbUHwgYixMis9SzXBsRbGLX5FAJZbuUETBT+0fcAUEsNtnmAAGmDyVEJZrerG2UAKumMgi2I6UH69Q2pboBLVolKEJgUY8/xO3DRSzHgOway1SMoF8BlQc1CPA53bVmPy6zjtFLDvxVtJummCfOyk+yewDA8pd1aSty9+HhfJPGct8fQJfHzkB5vNujNBrfnrJpQjAG81r4X5GJRwLIJp9GRPaYprNg4Bha+l76PoeD6gqIckDDQd4uu3WmGbOC9zoZs80D3anqaV3kEZtZ6YQ+SNDM
+ EydE3ft5
+ kJD7Zn2qPwFPwzbbVFONIAh/6tmsyvNbwlB3qdO1P4Xn+VVryg78pqf/wsCgBoiuEAsCaJgG7IMqfA2J1R4oyBhbl/6qmbZ/Ld7CEpqT/WQBGKHf2qPb+mziATV2WJWygGwhuewvxuOuROkDqlKp5R8V2+wluQT1Y01PZXA/Wv7GQSxOVhbJxaK12ecw6MD3UgJZaO88Mckh/EVnVxLh5jku63CHZLs18Jm0y1wWB5wmDhkSJEpwYq12EBBYooftBUu6GgAztzmD7TEVVLwBI614FvjHpmdAGLN6YhhzVdtvLWqhaK3OrLFkCR5cntB+ZwiWB6a2vqV8oyqocLAX1+ED59t3Fo7p8YL4uoCMTWnKvAG3AMVc8zLAF7VMx5qnoUzSLUuCJADG1/e9BJBkdD8Eot+uS9w14yL/yL85r8jMbe+Q4hdDOhDhFkZJhzJQdRzCSAHh30MfWSZFu/xEEv0iMkoUlIjKjNQGlG+nfSkTx9aJYWN+JnipE+lIMkZv8X6FAomKwI5d4VepzOqNb7i1z0HYmBEHAbT7CwIhRy/pzsrdCh3I8t5AWVsY5CuZf197c8x8AfScVaXU/FbomRf3E6EDgEfDKgSqJ6zHpBzMsUtpArP3v/+cXV/WjfQYCT32K5HdVLszlgphnM6gyzYHlHJFH1IzDSc5TS2Gv1Ga/4Lt+WPanw391AXJLgiKwmV6ehJ6qvlm7BOxEkyPBzZ6wjQBzipYAtElcDp2TbgoqRbJfKFR46X5aMLIe0igH2EvJKP1eGCWDiWIkCmmllkbM/Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,89 +128,91 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-fast_isolate_freepages() and fast_find_migrateblock() currently check
-!data_race(area->nr_free) before acquiring zone->lock, even though both
-functions only scan area->free_list[MIGRATE_MOVABLE]. When free pages at
-a given order exist only in other migrate types (such as
-MIGRATE_UNMOVABLE or MIGRATE_RECLAIMABLE), area->nr_free is non-zero and
-compaction repeatedly acquires and releases zone->lock only to find the
-MIGRATE_MOVABLE freelist empty.
+decay_pcp_high() lowers pcp->high towards high_min, but the decrement
+pcp->high >> 3 is zero once pcp->high is below 8.  The limit then stays
+above high_min, for example at 7 with high_min 6, and decay_pcp_high()
+reports work left to do on every call.  The vmstat worker keeps
+re-arming itself once per stat interval instead of stopping while the
+CPU is idle.
 
-Pre-check data_race(free_area_empty(area, MIGRATE_MOVABLE)) instead so
-empty MIGRATE_MOVABLE freelists are skipped without taking zone->lock
-and without touching area->nr_free, which is updated for all
-migratetypes and typically sits in a separate cacheline on 64-bit
-systems (verified with pahole on x86_64 with MIGRATE_TYPES == 5:
-free_list[MIGRATE_MOVABLE] sits at offset 16 within struct free_area,
-while nr_free sits at offset 80, 64 bytes apart and thus in separate
-64-byte cachelines).
+Drop pcp->count - (batch << CONFIG_PCP_BATCH_SCALE_MAX) from the new
+limit calculation, clamp the per-call decrement to [1, max_drain], and
+cap to_drain at max_drain separately.  When pcp->count is more than
+max_drain above pcp->high, which free_pages_nolock() lets happen, the
+old limit went up instead of down.  With this change pcp->high always
+decreases towards high_min without outpacing the per-call drain limit,
+one call never frees more than max_drain pages, and the worker runs
+again while pcp->count is still above high_min.
 
-Keep the data_race() annotation added by commit da6d4940b75e
-("mm/compaction: annotate data race for zone->free_area[order].nr_free"):
-although free_area_empty() uses READ_ONCE(head->next) via list_empty(),
-locked freelist reorderers (list_cut_before(), __list_cut_position(),
-and list_rotate_to_front()) update freelist->next with plain stores, so
-data_race() remains necessary for KCSAN. Any transient false-empty or
-false-non-empty reading remains benign: both helpers are opportunistic
-fast paths where skipping an order simply tries other orders or falls
-back to linear scanning, while a false non-empty read merely acquires
-zone->lock and observes an empty list.
+The stall needs high_min below 7, which requires batch 1: with 4 KiB
+pages, zones with less than 48 MiB of managed pages.  In a guest with
+a 40 MiB ZONE_NORMAL and high_min 6, pcp->high settled at 7 and the
+vmstat worker kept running once a second for the rest of a 40 s idle
+window on an unmodified kernel, while with this change it reached 6
+and the worker stopped (4 boots each).
 
-Instrumenting both helpers under fragmented order-9 THP direct
-compaction with unmovable/reclaimable slab pressure (1 GB 4-vCPU KVM VM,
-linux-next next-20261221) shows substantial lock avoidance where
-area->nr_free != 0 while MIGRATE_MOVABLE is empty (skipped / checks):
+In a second guest, a test module put 600 pages on the list of one CPU
+through free_pages_nolock(): pcp->high went up from 178 to 595 on an
+unmodified kernel, while with this change it only went down and each
+call freed 32 pages (4 boots each).  With batch 63 and a full list
+under a limit of 64113, the list stayed within pcp->high, and from
+the second call on both came down by 2016 per call as on the
+unmodified kernel (4 boots).  With a nearly empty list under such a
+limit, pcp->high now comes down by max_drain per call instead of an
+eighth, so the worker stopped after 25 calls instead of 12 (4 and 2
+boots).
 
-  Deterministic direct compaction (720 MB frag, 5x 1T + 5x 4T):
-    fast_find_migrateblock():   586 /  1,033 (56.7%; 1T 62.3%, 4T 43.9%)
-    fast_isolate_freepages():   471 / 10,464 ( 4.5%; 1T  2.4%, 4T 12.7%)
-  Deterministic direct compaction (760 MB frag, 5x 1T + 5x 4T):
-    fast_find_migrateblock():   965 /  2,504 (38.5%; 1T 31.1%, 4T 47.5%)
-    fast_isolate_freepages(): 1,252 / 46,599 ( 2.7%; 1T  1.4%, 4T  4.8%)
-  Concurrent THP + slab churn (5 runs):
-    fast_find_migrateblock():   227 /    812 (28.0%)
-    fast_isolate_freepages():   153 /  8,237 ( 1.9%)
+Fixes: 51a755c56dc0 ("mm: tune PCP high automatically")
+Assisted-by: Codex:GPT-6.3 Astra
+Signed-off-by: Xavier Xia <xavier.qyxia@gmail.com>
 
-Signed-off-by: Cao Kai <ck@hitmux.com>
 ---
- mm/compaction.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Changes since v1:
+- Decouple pcp->high decay from the drain limit so decay_pcp_high()
+  never raises pcp->high when pcp->count exceeds pcp->high (suggested
+  by Dev Jain).
+- Also cap the per-call pcp->high decrement at max_drain so that large
+  pcp->high values (> 8 * max_drain) do not drop faster than the drain
+  budget and leave pcp->count above pcp->high.
 
-diff --git a/mm/compaction.c b/mm/compaction.c
-index 42e490d36..2a1bffcfd 100644
---- a/mm/compaction.c
-+++ b/mm/compaction.c
-@@ -1604,11 +1604,11 @@ static void fast_isolate_freepages(struct compact_control *cc)
- 		unsigned long high_pfn = 0;
- 
- 		/*
--		 * Opportunistic lockless check.  A false non-zero is fine, we
--		 * inspect the freelist under the lock.  A false zero is fine,
-+		 * Opportunistic lockless check.  A false non-empty is fine, we
-+		 * inspect the freelist under the lock.  A false empty is fine,
- 		 * we just miss this order.
- 		 */
--		if (!data_race(area->nr_free))
-+		if (data_race(free_area_empty(area, MIGRATE_MOVABLE)))
- 			continue;
- 
- 		spin_lock_irqsave(&cc->zone->lock, flags);
-@@ -2040,11 +2040,11 @@ static unsigned long fast_find_migrateblock(struct compact_control *cc)
- 		struct page *freepage;
- 
- 		/*
--		 * Opportunistic lockless check.  A false non-zero is fine, we
--		 * inspect the freelist under the lock.  A false zero is fine,
-+		 * Opportunistic lockless check.  A false non-empty is fine, we
-+		 * inspect the freelist under the lock.  A false empty is fine,
- 		 * we just miss this order.
- 		 */
--		if (!data_race(area->nr_free))
-+		if (data_race(free_area_empty(area, MIGRATE_MOVABLE)))
- 			continue;
- 
- 		spin_lock_irqsave(&cc->zone->lock, flags);
--- 
-2.47.3
+v1: https://lore.kernel.org/r/20261215121904.3777003-1-xavier.qyxia@gmail.com
 
+ mm/page_alloc.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 2fef4092c..68cd60242 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -2584,24 +2584,26 @@ static int rmqueue_bulk(struct zone *zone, unsigned int order,
+  */
+ bool decay_pcp_high(struct zone *zone, struct per_cpu_pages *pcp)
+ {
+-	int high_min, to_drain, to_drain_batched, batch;
++	int high_min, to_drain, to_drain_batched, batch, max_drain;
+ 	bool todo = false;
+ 
+ 	high_min = READ_ONCE(pcp->high_min);
+ 	batch = READ_ONCE(pcp->batch);
++	max_drain = batch << CONFIG_PCP_BATCH_SCALE_MAX;
+ 	/*
+ 	 * Decrease pcp->high periodically to try to free possible
+ 	 * idle PCP pages.  And, avoid to free too many pages to
+ 	 * control latency.  This caps pcp->high decrement too.
+ 	 */
+ 	if (pcp->high > high_min) {
+-		pcp->high = max3(pcp->count - (batch << CONFIG_PCP_BATCH_SCALE_MAX),
+-				 pcp->high - (pcp->high >> 3), high_min);
++		int decay = clamp(pcp->high >> 3, 1, max_drain);
++
++		pcp->high = max(pcp->high - decay, high_min);
+ 		if (pcp->high > high_min)
+ 			todo = true;
+ 	}
+ 
+-	to_drain = pcp->count - pcp->high;
++	to_drain = min(pcp->count - pcp->high, max_drain);
+ 	while (to_drain > 0) {
+ 		to_drain_batched = min(to_drain, batch);
+ 		pcp_spin_lock_nopin(pcp);
 
