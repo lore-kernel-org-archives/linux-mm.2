@@ -1,123 +1,150 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 331D1606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 11:15:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 565E9606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 11:23:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=CNHsqxhx
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hsuiLPDq
 Received: by kanga.kvack.org (Postfix)
-	id 4BC356B05B0; Wed, 30 Dec 2026 06:15:58 -0500 (EST)
+	id F06486B05B2; Wed, 30 Dec 2026 06:23:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 46DB36B05B1; Wed, 30 Dec 2026 06:15:58 -0500 (EST)
+	id EDD656B05B3; Wed, 30 Dec 2026 06:23:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 383396B05B2; Wed, 30 Dec 2026 06:15:58 -0500 (EST)
+	id DA5B36B05B4; Wed, 30 Dec 2026 06:23:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 14B436B05B0
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 06:15:58 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 823301A0B20
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 11:15:57 +0000 (UTC)
-X-FDA: 85600394754.20.B29FE6D
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 48C13140005
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 11:15:55 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=CNHsqxhx;
-	dmarc=pass (policy=quarantine) header.from=suse.com;
-	spf=pass (imf23.hostedemail.com: domain of mhocko@suse.com designates 209.85.128.45 as permitted sender) smtp.mailfrom=mhocko@suse.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798629355;
-	b=n7utTVvVkzibUzaIMRqxW4PV47bBtmtgy+ikPmnPcZpqs3nVietpE87dCh+acuMsor+3fY
-	wf0xdKb8K3rsmyT0xn727UrUN0di40BH215RE8bmW94NsIfgRUWTRl0S/BT3CnXrldsMag
-	EzmMR/nOjMZB5nrTwBBAj1Wy1+clk6s=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798629355;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id A50336B05B2
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 06:23:13 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 040761C3C96
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 11:23:12 +0000 (UTC)
+X-FDA: 85600413066.10.7A01280
+Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
+	by imf29.hostedemail.com (Postfix) with ESMTP id EE863120012
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 11:23:10 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=hsuiLPDq;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf29.hostedemail.com: domain of matthias.goergens@gmail.com designates 209.85.210.45 as permitted sender) smtp.mailfrom=matthias.goergens@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1798629791;
+	b=KlyNYnnQce71XWQ0jvIl5i3RmuqqmB77fpCFz2ZGODGQIjKBAPa7V5YLjJRNeBdrnAZNud
+	ETD2e5VBuaFC5I+KBOq0/r7LaXahdMs0REQ1elHFK2ZhBsZAC/mv6aK5TXS4RElrzUckwI
+	yvuvFP0QobHu4mOlvK7tfipHVMHWTQE=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1798629791;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=RbQj/02KVqhLbZfPIZkrhyCf3+ZeSWbPBZv7+lxbU3c=;
-	b=u/y+y5843FFogHNW3nyWpPZWUR4ifB4frq5M8nppRtUrAwI5ZSP/4hWI1T1La/AMwLWcSA
-	DbqqGBYj5B51rMhM/W//9OWDGXcMWDScJ/mp8vMa2PdUP5FbnDFgJe08wTYxX9qtORUVyT
-	ZaNHU3iiM3vXAwmU1ZNRfJVXtEuHtes=
-ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=CNHsqxhx;
-	dmarc=pass (policy=quarantine) header.from=suse.com;
-	spf=pass (imf23.hostedemail.com: domain of mhocko@suse.com designates 209.85.128.45 as permitted sender) smtp.mailfrom=mhocko@suse.com
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so50977325e9.0
-        for <linux-mm@kvack.org>; Wed, 30 Dec 2026 03:15:55 -0800 (PST)
+	bh=nBnePsvoWzSxOstbOmGY/Hhup8iEF7H2zVjPugiXvNs=;
+	b=SzEMX6I3SLMpFXK8UJKF7yfCdn254+e+bAq2lETKlD1N/M9a8vAQEqTF7i4LEFZ6zYArfX
+	Y9+ZysaSARVFsF38wuipAFvGiYZ9CnIkSp5P25C3JR3s4/WWHmkqn52SwSF8UoDN1G063R
+	oFvwdAD8q3ZrmHS//yfuHiA1HD1Tifk=
+ARC-Authentication-Results: i=2;
+	imf29.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=hsuiLPDq;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf29.hostedemail.com: domain of matthias.goergens@gmail.com designates 209.85.210.45 as permitted sender) smtp.mailfrom=matthias.goergens@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-86649c37069so4861545a34.3
+        for <linux-mm@kvack.org>; Wed, 30 Dec 2026 03:23:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798629790; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pKFgSqEmJLE0Q+QHGA7mVJCfY4h1ktWxZQChH/Vx1QzrBpS+aDfaGh+/ojH2SxP3Xx
+         rS+dWudVvEBibl4nC2O1B9RGsV+42lx+JfjKdyDwZBjmfSGjXUon96HNaOSUGJuvw3xq
+         sGYm7lG6US6XAHg6R7Fa8qS2tMUZNwECiH49fFVuoCIS3zJh2sOtcrx4hyq6OkkDLVbm
+         eDGiGNCHMaUuUgaLcjoSwit2Zf/OT/FPCOVjG0FVQUXwmNdvrudLBffyC5RxOiL3lBTL
+         5tCLZ+Ymzao2tbz0AjOGKF9hZBuPriaVrHrWnySZmTqR0IMfGRjPhp24qIOnBaPeVEHQ
+         Qjnw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+         :from:dkim-signature;
+        bh=nBnePsvoWzSxOstbOmGY/Hhup8iEF7H2zVjPugiXvNs=;
+        fh=AVGUNO/DOgbh8buog5XGOlTeTgJQ6lVhfef+NvwzvFE=;
+        b=EXJ97fdfGIHC9XVvI9nA0ooIIPUXd2Z7WBaT6xxNwFiZOJp9OZLpLTLh3tlG5bzjyJ
+         ZEgObiQF7Oua8aPIaDnWiRqFVlCbz3KXvkztZV3hpk+mkiqs26ANP1Nj9jgHRXbN4Ap+
+         UIV5/Fz6C00lmwEu2MOhQSo/5gbURL260rjSOWEswpbgD5Bo3LYxnXGPXGA6nQQ5tMK3
+         CwwFP11nyYNODpPB0Oi2lLXiiAwXUICSXwQviCHmQ1Qsg+ZginoHg0BdvTj5kJQonz1i
+         YuBOY3a9YQqdRZdRWdozMQ+U0Wn9udyKdx4Bepeua1920+atb1y2U1qyLzcA6Cdy9PiT
+         Dysg==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798629354; x=1799234154; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RbQj/02KVqhLbZfPIZkrhyCf3+ZeSWbPBZv7+lxbU3c=;
-        b=CNHsqxhxcvdxsWdooFKWl3iT6h/+5fy3ivfQi0jRUkzObN3/Caq+hxEh96U2TfnNpa
-         Abl2hXs6GsevlqwzYZymQ6Zrbu8nDrrBhICm3Gr7qBzwQqS9PanQZ6+Y+Zj4/v9ApxnM
-         orgMJXXdahfuVYcUpnMnrQDxslFlrEtFUM22sqtkB4Z45dN/GZ8nofJ8ehrfu8iEusiv
-         PeB4OVU6L8fPwaIToW7Snp8k3zmFGwVmw+luNGhnlGIoSPRrCFz2xw622Ec5+HWEaDWs
-         CMboyDp18Gj+uaJUzz4oMSCNLi7gkaDIYqPuccWGoYBS8FB/S9bB2sdsnoCy7Q3IcNla
-         0ZMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798629354; x=1799234154;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798629790; x=1799234590; darn=kvack.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RbQj/02KVqhLbZfPIZkrhyCf3+ZeSWbPBZv7+lxbU3c=;
-        b=mhLoVRRwS3UqiBhuwT6BD7xTH1ssSdtDO+UBEnEIfOWTeNCES95Slujy+ymw9VJeFs
-         zgsGzaKkzfX3VbOUufdb0bKXsw3WdBfwjfn7KJvJEU4/5dffFMai7eylWiUkXgtSZJWL
-         rETnrvLvBhTYpg7eYJSUZkQ+lAdtWU1Wy1qrUVheVIb08ZN5/yZVAZQez1K5OyDY4VsU
-         n3M2tidkH8qEKCMAd1Hj0my2Js7W5fdlQ5uSEFSkrDcWsLCrVIEGj1lIJslpR6oMrBic
-         sr1+SWEph7OI6lpWWVzmjg1T/KlTp1NU3GthzqcRuSLQdzJIb+IB2UemtC/Udws53ycn
-         SzEQ==
-X-Forwarded-Encrypted: i=1; AL+hErH0I4/DvPAhlQ8LVbfwOGyYJuDS5IhTHQvpDTdQEbSzUNG2hpjZHaBuxmUzJ0TJ3ZB9ERdVp3HIBA==@kvack.org
-X-Gm-Message-State: AB4q+uGFDdWZ+u6S9es3NLdv1v+RmQP2JnWRy0SDPRX/KMiTRciWMQJH
-	OP/h6p7+HGJMwtHnJMNBndiDMWPfjgfdWymkOvpMVKu9DgmaOD5+VLxh6XPp5ewyyWQ=
-X-Gm-Gg: AZFdTZcCNeguSFEvCivMlj+MYxrInAuCxYP4XPJR1o82u0dHiRo7iO5Rca9l5HO3RuY
-	8302XrLm6j1oFHEDyMllgZAxRKV9SHokzMyT51At5xxuW2/JBoVyJXLxXnMZo3TQP+D0lWOTVuH
-	X/zZspt/1gcT08oNLjN1j9iPK5SlW0Nen5QpymuebqVjELBJbJiDI3p94nozQuP7WHXS7Fc4bEZ
-	bSEfqPFdDbxbwakUoEFhZZwSLXFi+ujg2JGCs3auEJRNdWrCTz8EX83DwfVZZXt9ST06UGR75wU
-	7fZoIHiFKncRd5g8MKpUrPpG65crCLN15UUXef1aemXMVViwoE61DPYE38QqdF9tcj0yC6a/nTG
-	0Q/3vyQAOLOYlYFslTilzY1+6W3I+3115Lzbn3uY+qPo5TA0oRCYcSjPFNynbTdK42mOW2OcvYE
-	WnJ3IqGI7ASmuV+68t0ImJfBcjWLkPA+WWjvUZp6iRysh7YmQCrqTRM2+NdChIOH89rxJoLsy8w
-	WQOp6adtcqgZInDB9GLVyS9D/vA9zvEH1kPRtN2UuZ3jVmTM7py3D4fLgC/OTi9wsEH/jF7aWbX
-	NV9QtrD7nHV+bHDV5iGIVLrBe3s/DTFIO4RYGhP77ZKTYGeQpNXlh+8/GVKakg==
-X-Received: by 2002:a05:600c:4690:b0:4bd:bae4:b9cc with SMTP id 5b1f17b1804b1-4bdcf8ab6c0mr437467185e9.13.1798629353637;
-        Wed, 30 Dec 2026 03:15:53 -0800 (PST)
-Received: from localhost (109-81-35-19.rct.o2.cz. [109.81.35.19])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm840131785e9.14.2026.12.30.03.15.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 03:15:53 -0800 (PST)
-Date: Wed, 30 Dec 2026 12:15:52 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: Alassane Ndoye <aloutndoye.an@gmail.com>
-Cc: akpm@linux-foundation.org, rientjes@google.com, shakeel.butt@linux.dev,
-	hannes@cmpxchg.org, roman.gushchin@linux.dev, muchun.song@linux.dev,
-	vvs@virtuozzo.com, linux-mm@kvack.org, cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH] mm, oom: throttle page fault retries after a failed
- charge
-Message-ID: <azTn6LM9GN9YkXrs@tiehlicka>
-References: <20261230082309.51723-1-aloutndoye.an@gmail.com>
+        bh=nBnePsvoWzSxOstbOmGY/Hhup8iEF7H2zVjPugiXvNs=;
+        b=hsuiLPDqOA723HvxCcRGp18TavmATitlUW20EYzA4D532f6aSpGwE38KyO3Hqk1r3m
+         KeaD1nJwAafMsthJeYdKSRlpKP/CPlJiImnwOYXJb8PN8Y151RSFLMdncQl2LjTZpm0z
+         Ac8kYqwe0G3sTURCHwPm80xtLuKEYFaeEz43hlOcSzapP2SyOFIYKE/mCgLjdc/3bLyc
+         0x16O0DVhKwv1AU33/wONmxDP8/TdkpzXeBqURhQehFybJVlGaz2gYYcFzg8U/xJu+H+
+         aAzGyMwA+KrVBSQwsD7iW+ecWXmRQf1OA2t0JYN5Lty2JPa3mnj6f30CMY9YSb5Pk19P
+         u+GA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798629790; x=1799234590;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nBnePsvoWzSxOstbOmGY/Hhup8iEF7H2zVjPugiXvNs=;
+        b=ZepMWOgTkrCbP7E7nfaziei0+tF30BQGrczylxHHi6z0+NSsuCucLItlj5aLwBTC9w
+         8ras6Auz7r3LSDkxW7XIO2VjXEC3SPf7DKZtJ7UJpeFwSA3al8hpcD/qD5HGqTXCfhum
+         WpA5G4d+hIwOQB/vI9JlmkXEjYW6gJogKLxpZBpvJIdJdBoAFZzyDGq2jPMzqQ2iL5Uu
+         alfUKWG7HNFienk5GS8Eoik0reTSCoRlqnHf4dYBeyg+sT2LBQV9dCEUHbM1VHHDktP8
+         XfV/thxf7DkMuwZ6N5bicU/n8oKDvEc3BV/hw5noV+AbONLrVCrLOkGEdqpJA3GymFqS
+         gtpQ==
+X-Forwarded-Encrypted: i=1; AL+hErEQdXXEDiBegmahui6hZlOgqF1zCJ/D3AdxuoZwGhjfRGlr78QagwW+DzOJ9noUEHXPttnwPoIwGA==@kvack.org
+X-Gm-Message-State: AB4q+uEBVoCBsmgv+bfSWi8F70vS4EZnm1MR0Y/gzQZCDVlGWxMqJSFj
+	O56QNgHd4BPIuIJaLoKka1Vs+4dvf7qubpc4cH6bq1n9xJsB3tJVPi8WOcvW48OQp95JymTFMqt
+	Amo79SRH/Qpmhbn+4654ubxnV1cZS1Pk=
+X-Gm-Gg: AZFdTZd4fhx6ClD3y1BY15tMwUemyWo3P6u1rBJw0uHtK/o+TNy9JxuzoQFH09RtrT1
+	SGibC/zwD/ytK/THNQjp5ESm0yQmh7lUaVaZgVowzUQevZdJJeRd/ktIZQ1V1ZP3h1SWjt3tk1C
+	4VW/PBLJYw/6CbVrEWMdSOLWsEPB5ERJNBi5ZxV3XUFxRy4HR17mucf8BCH+tki0gZ5+pndaSfX
+	2oKJtoxBhO6uXugyRW9hX7MVXFRE6frgMmGaHbnwOIA37SKSkI5k7IXWPhdCpi4wWMGmO/27vLZ
+	7HFpmdZO9St61/idsQUwe9lcWlTMaT9edH6fmq13qoKEMK4fYIjAWscsjRXWo7dt+FWsjMSIHig
+	RpxnL65727LGCWxPg13AhssNkc2MvaefgTKJ3G8ShNsbHmJcWZPyfIjdRvQr+RaC8jfjFrrfcm1
+	gguHz9sak5j5Vz4rYxvzEcEwj0bsqPdOGyvAI1lKxZzmR4RH/f7Pj7/P54AGbNMzj1pXLVY2mzd
+	iuVI1kk8uXhx9gVsA==
+X-Received: by 2002:a05:6830:6415:b0:868:8857:7652 with SMTP id
+ 46e09a7af769-86888577679mr73470a34.29.1798629789812; Wed, 30 Dec 2026
+ 03:23:09 -0800 (PST)
+Received: from 101988054943 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 30 Dec 2026 11:23:09 +0000
+Received: from 101988054943 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 30 Dec 2026 11:23:08 +0000
+From: =?UTF-8?Q?Matthias_G=C3=B6rgens?= <matthias.goergens@gmail.com>
+In-Reply-To: <20261229234723.39064743b9881aa292e14176@linux-foundation.org>
+References: <20261229234723.39064743b9881aa292e14176@linux-foundation.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230082309.51723-1-aloutndoye.an@gmail.com>
-X-Stat-Signature: qr4uxh6ztpopp79nxtp5mpqxqj8ce6n8
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+Date: Wed, 30 Dec 2026 11:23:09 +0000
+X-Gm-Features: Aa3M54qmhMhzYK9bD7M26S0aJ03BpJ5G68TO_rZP4DFy0zigjippamreq26twTI
+Message-ID: <CA+X7ob8+hhVaKpeLejmvas-4tJrMx5sYSKua7CSEBm5RbGCCdA@mail.gmail.com>
+Subject: Re: [PATCH] mm: vmscan: do not rotate locked folios to the LRU tail
+To: akpm@linux-foundation.org
+Cc: liuxiang.277@bytedance.com, ridong.chen@linux.dev, hannes@cmpxchg.org, 
+	mhocko@kernel.org, baohua@kernel.org, baolin.wang@linux.alibaba.com, 
+	qi.zheng@linux.dev, shakeel.butt@linux.dev, david@kernel.org, ljs@kernel.org, 
+	kasong@tencent.com, axelrasmussen@google.com, yuanchu@google.com, 
+	weixugc@google.com, baoquan.he@linux.dev, lianux.mm@gmail.com, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: multipart/alternative; boundary="000000000000b44b8f0663d8217b"
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: EE863120012
 X-Rspam-User:
-X-Rspamd-Queue-Id: 48C13140005
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1798629355-557362
-X-HE-Meta: U2FsdGVkX192RCzpx7DhaA+YmGa+aG0anBLgfjXhAMPOoLrQc93DmRVPeikvb149Thf9Ywumj4Q7pcWg5lUHs5FHQ2HPrBT0iIcK9wCcnIx6twKqg/AcYFu0tjmMA6+AaTzq5iSa+WnHNo53aFX6E+bzpxTEvPDujbjIFLjXaxK2b3a1Hc6N+VIbjhWVpuYTqnO+Dc5WQnqJHIJyybUAB7dq+hqhq6Z5A2/1UkS3IFFd+PKZh6LJyX+ad5pJjtTeXYp2iA+miNlp0lq7uKUqtTGUD2TUWlM+poFrub/j/L6NoV78muvYJHge2E1/i6JPnl1OFPNe3DuirZxfJlYwp/RTEOX3FciaaSu8F2xbVfqgJGID7uQ/HQJrK9Bhi1PQQOEz+9+jicYWifQhdasiQX0GJcDwgYlNqbzjFSjUDIjggS/fnmNlHBTGMTUKUl2k07EKn6OMVCdgJ24+PDkMX3/VYkttmKYRmYu9NLDClPAAu47HY/G3UGSBZY2LtCISoobd0rvgxmYLIMk2+WbdJMiZu+5xeo57Ch2I7Kl4D3/YCvTUboczZt2vJ9+TE8FSdO4497UV0FjJZlCeH6sP9Vo06Ng2amHxQOqU3YOXTR23PSOugjXEGoWZJHgKLfoz9FCpgAr2Mh6adk0tVE5U4BTYsRRBsaS4qho5oRpQ6FgHFGNXHbzGZslHiB2oceMcJMAZxply9RDyJL4yeKgLrQY/duqY17+aS6MOgGypWKAIPJRjWYwvcXFRtLgZWsS6docgzSMnGseumrF8mylk55Tv2hrUfSL0rmclPbeFuMhqqdi3bx2+E3mEKA5s6Xb8EmK+RHliguoa0NeTRyfAhZnvRMFrMQrCbB7xzM99zFMiSw7DS7pHioW9M/WRmFB3FbABtTFQbZUbWsn65yq/gbINqCLoFsFqFv+wdi+dKE2jM3nLXB7EIZlKqgIu6wFo5LC414xLg6XSZLRBBNg
- h3b3Q7R+
- vyi98SkKf/mBJqKZDTcEHZPB1SPsEIReKfWv4BH1KQubzeB1QhMNV9gPByZsFxLQLADVpJd7Vy7t/ErWjdmfuP66V0HuvdvJm1+csGniFiWq0FIxsgshN9c+hgbWuQNcjrwrtoN9ytrgjK8cedGQqb2XChZlvw6bxG0qLr1Wo1qeTAVxY5ueItnkdDN9RwZEOcxPvro83/aT3/eWatih0Qm61nTwS4zB6daSTZCreFv6ZkpbL6X1Q7LelCFLv1YMJUDLL2r4r+6zoTmwiXBPPXWH6iABnplq7TzznKI1zPIu3rfoLr4JA0twU+6ouGVIewAsY4x77yS3ugtO6Wq/i96aDzAuZ7HEVPozkNa4OeCXdD3TXGC/Qy13yS31R9Hmwv/AHd/tTBJlMaXJ9E9nV0lJfMz0ZRjaM+dmd2rNitQkIx8WLaVDe3GsP4cWT/Mml11GCR1g54T8XlTg+qFMBeGMhT1vytVRD1uXm+aEIMhYNSle6CXjtQKMwzmkIWkqL+IRVWIf6cn1+ffzo1HOJxHqPf1EjrfLTBsvMJLf4GF7lsGHZz7sXq6gNZ41/Q6fZYlohDzsMLOvGdQMO/XxdnC53Trr5t0f3MFfeYDRORa9I5q0K1A2/LZG8gk1Zpn7QFAMBEb7lNIXlR5fenpnSVE7GIcR7Jq6LMwcENUqIDbYTDc6Bzea02oCgdoGnYaU3tZIGyQPgcXVYle5/dCv30xLTAfWGcqujCo4b
+X-Stat-Signature: 75n3hbdw7guoe8cj5fbrt6pyd5mj9jd7
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798629790-520699
+X-HE-Meta: U2FsdGVkX18HJotEP3CMiIOhDSwbxWHsSL4HvRSMMcAKIPgiZQOqZu5573bo9mzVXMQZFzCJcnC89FJg0vJiq4VAcq4ly5mYm3t5mh7KL/S3pUDO51TINEeb8+wRLPZywGxYPA+K9bhktF4v6cvHu9UndPIOSB5wCgPCOfZ9NqH7Q5hOdqe0G6K4pMjoVAbus4aEEbGT4Ie3OZG7j92M6/po/WkTFjpwgYZ9oz/ibMlI9MDMZbDmsLB3T/75+N58rhnNujtgziW9jUWCPx5tQn86U+fZKZ167raMXTih6ixYpq4Kz11VZYGOBL2Xw1we3iomhFMd3g/MK0Cb0jUTakZMTSyJSKBqf2llncgL6qOwsYhnvQpYuZnazNdVuEod9fw9x94U/2IcIviw8z6bF2V3Au+kS3bTmR/N+z/4h5El1aowacVtW+5fFhSIwkIFNK3Q1Sw7KzQvvmkT3IhBf3E0IRWLA4A0COS1vPmeSULok4ll5HdT9j7mN6tlERrRZz7HJoce4ZUP9Qu7QrOkh+uya+pWR3rdDlrZ+UIVhpw4wnCqzaE5/7MOeEFTAVFNMgntSi5W1AX+rAJDC34XLuCW9w7tkPTPpNqiQ3m8c/dEoc1Ix4hjNpEjaKsnNQZqkw82Gd+zHtd9/1GPberUFI5CZTI9gQRS4jL2KqnX10eFjDlG23h9JGmOIrAAq6FmB8Ss4Xl/1sC0zUvt1qg7+X9qf8xJ5hU1rMz9KGBfoyA4a94+mzec1Jr0I8wBsW/mTMDTtt//Pl/Akn0w/2wsSaVE0AJttlcFW1uOWdJxsHxG4AZiHQekrZRZWgpRFpfRBH/+dsT8nNA3yWqToarN29r7dNIRKqhgFrNiq2O6gvDjshOg8xYFONezQYxKyFk4EUUWWEqlXb/IT7izhpeVdWu27eXET9aDZl4lh8hEV7OGRQhnRXE5xWzdpLefl9uwLsO0eNCzvRoEMf8Mb1B
+ 7es6Wvjt
+ 7S1Tfolb19AP7ajvVnxDMpLGZZPKhoW48fB7WJpKfWG9WfXyEbIiYdWd68apkjLCGJjoeTfx++/Kesq9B4C2/I9aUlOQCPFidjDEX/ojHPWrzDNz63NBdq5NgRfv1IZEefDRxBkO/6ad3idAPy5Eyx18BCgbJJxXr0DPA73ZBbZKGbvU1feOT7EllfM4JN2M/7jURo1BqGuxtxb6lNME49GdjnOsWyZUvh9rKXM2oBcYLp+49Y3uKOhVwK0yNmF+2onN4RgcUrEp2BVp/f/d7fbv/Do6jsY3AbCcAzurtomN4gum3BHpqX64aH+POVZ3deMAfEc6b96lF/ujDx7QCPDr19oXUVBL3VSAkDCbYxJEVcPUamL3HLLEPoJdkh4/1F3i5RX7WGMXeAEqLQ3w0LROu7tETY2QW551m6CuMHLD69zxxfY8/vCQUDSUb6F4lFnTvrulOhYcaWjstKO/lH2OMVngpd9JvuHpLopqU+DtBMicbF40SjeJ6saLpGfPh9ROvDxHHodnXOH4GKL7E3DFrnhhMu5MyFZAsx3OAurELBVL4nvrKpvjbI6TBpyvizo2pbgnP1Vf6xU37Iuia0GyDPn+1brqaXM2aaMD6xElH3A9Vc3vLA9p+7XcnGnm4JhBJDLKM5/KRkmU9Fq9nqYPEu8NzTXzF+qR1AA1U4YjUIJo0gUlI1LRgN4tErcJbe7ffz6g/QKcmGlKy7YwvBJkZsQR3Ok2+IMMx+8LAFDtkEN4iGs9nZ0tl2ECisuj3L9tvdbeHsZOGHCm0cybac0K/uFLrZCWIXEBz+PHoCbCKUwvSJS4rqD/lg8CO+Zg1lsglXFfpdAy4cJgKqOhnVTXogWnEY6RJFY9PargV+gBgt2WbghXMlfIAqjqyUXZXQP+WFrHirlYfr91LVdKwORhWkgbx+p86GDECs3C73PmgGteAv+RPlYFyYDU3ChbBr5xYxWCn4kyv07Vj6ucUHsQ+uCpS
+ 6SwxJWkT
+ gRRVlXUYXQcPIrCgrdBpp8Dl9++HhqfaMhfE4vlqUKH9u65pWWrn5C4B6G1PRkses+8hQ3i+rh/4sKGk/jvxSMSPdXlQua4ypOSIgAm8eIdRQxK44Hfk5NJT+IgNeaJnC7SIY1qfIyDbBTx4EW3CtcmVQceEVpG2IuNF/u3Og/3pyDVn4B+NmwQIXGoGRarl4ZCjR/2NqXOz7XTRRewL5EWPKr2aFWzX3qJFzgHBJiofFwskzFyfQTFk296Wle7W
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -126,187 +153,251 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed 30-12-26 08:23:09, Alassane Ndoye wrote:
-> A task that the OOM killer may not kill, for example one with
-> oom_score_adj set to -1000, can spin when its memory cgroup reaches
-> memory.max. The charge finds no eligible victim and fails, the fault
-> returns VM_FAULT_OOM, and pagefault_out_of_memory() returns to
-> userspace, which takes the same fault again. The task uses a full CPU
-> and fills the log with
-> 
->   python3 invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=-1000
->   ...
->   Out of memory and no killable processes...
-> 
-> until the limit is raised or something else frees memory.
-> 
-> Before commit a4ebf1b6ca1e ("memcg: prohibit unconditional exceeding the
-> limit of dying tasks"), such a charge was forced over the limit when the
-> OOM killer found no victim. That commit made it fail instead. Failing the
-> charge respects the limit, but nothing slows down the retry.
-> 
-> A task gets to the end of pagefault_out_of_memory() when an allocation
-> failed, it is not waiting for a cgroup v1 OOM and it has no fatal signal
-> pending. No locks are held there, and an immediate retry is unlikely to
-> do better. Sleep for 100 ms first, so that other tasks can free memory or
-> raise the limit. Account the sleep as a memory stall, as
-> __mem_cgroup_handle_over_high() does, to keep the task visible in
-> memory.pressure.
-> 
-> With one such task on a 2 CPU arm64 VM (medians of 5 runs):
-> 
->                                      before      after
->   CPU usage of the task              100.0%       0.5%
->   oom events per second                8566         10
->   raised limit to task exit           11 ms     116 ms
-> 
-> and with 8 such tasks:
-> 
->   CPU usage of all tasks             102.1%       2.6%
->   oom events per second                7553         80
->   raised limit to last task exit      85 ms     157 ms
-> 
-> The cost is that a task can notice about 100 ms late that memory has
-> become available. Shorter sleeps scale poorly with the number of tasks:
-> with 8 tasks, a 10 ms sleep still used 23% of a CPU. Fatal signals end
-> the sleep early.
-> 
-> Fixes: a4ebf1b6ca1e ("memcg: prohibit unconditional exceeding the limit of dying tasks")
-> Closes: https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2086198
-> Signed-off-by: Alassane Ndoye <aloutndoye.an@gmail.com>
+--000000000000b44b8f0663d8217b
+Content-Type: text/plain; charset="UTF-8"
 
-There is https://lore.kernel.org/all/20261202095450.296675-5-mhocko@kernel.org/
-currently waiting to be merged later this release cycle. Ratelimit should
-somehow help to reduce the kernel log footprint. It will not reduce busy
-wait cpu cycles
+Hi Andrew,
 
-The fundamental problem of an unkillable task being an active memory
-consumer and hitting the limit is something that we do not deal with
-otherwise. As you are correctly pointing out there is not much we can do
-actually in this (hopefully rather unusual) situation. Throttling is
-certainly an option. The real question is whether this represents any
-sensible workload and thus whether this is really worth fixing.
+On Wed, 30 Dec 2026, Andrew Morton wrote:
+> It's ambitious but I'm thinking that what we could do here is to not
+> put readahead pages onto the LRU at all - don't add them until the
+> read-IO completion interrupt.
 
-> ---
-> 
-> Notes:
->     This is my first kernel patch, so please point out anything I got wrong
->     in the process as well as in the code.
+I had a crack at this. Adding them late works, but putting them at the tail
+makes things worse, so I don't think it's worth a patch for speed.
 
-Good work! The problem description was very useful and the proposal
-sensible even if we decide this is not really worth fixing.
+Disk reads compared to mainline with Xiang's patch, in emulated guests (QEMU
+without KVM), with a small memcg, 8 shuffled blocks each (95% confidence
+intervals):
 
->     I am sending it as an RFC because of these questions:
->     
->      - Is pagefault_out_of_memory() the right place to throttle? It needs no
->        new state and also covers cgroup v1. I first tried a flag in
->        task_struct that was set only when the OOM scan found no victim. It
->        touched six files, and that version slept outside psi_memstall, which
->        hid the stuck task from memory.pressure.
+late, head late, tail unless
+someone waits
+16 sequential readers 1.00 (1.00-1.01) 3.00 (2.93-3.08)
+1 MB files, all of it 1.00 (0.98-1.02) 1.17 (1.14-1.21)
+1 MB files, first 16 kB 1.00 (1.00-1.00) 0.67 (0.67-0.67)
 
-Yes this is not a bad choice. Most notably because this is a well
-defined place to sleep without other locks involved. So there is no risk
-of blocking other tasks through shared locks. Slight dowside is that
-this will only capture ooms triggered through #PF.
+That's the classic LRU, and MGLRU looks much the same.
 
-Normally we just assume that the memory reclaim will take some time but
-with a very small limit there might be simply no opportunity to sleep
-and this will turn into a busy loop effectivelly.
+Your rationale holds when the speculation is wrong, but I only see the gain
+when the rest just about fits. With 4 MB more memory there's no difference.
+With the 16 readers, nobody was waiting for 99% of the pages when their read
+ended. At the tail they get reclaimed before the reader gets there, and that
+happened at every memcg size I tried (48 to 160 MB).
 
-All that being said I would rather move the sleep to out_of_memory to
-catch all callers. As long as we conclude that we really need to have
-this fixed...
+I also tried the tail only for the part of a file's first readahead window
+that
+nobody asked for. That fixes the sequential readers and keeps the gain for
+the
+first 16 kB (0.66), but reading whole 64 kB files took 2 to 6% more disk
+reads.
 
->      - Is HZ / 10 acceptable? Medians of 5 runs, CPU of all tasks:
+Others have run into the same problem. Lei Liu's RFC with a separate
+readahead
+LRU [1] about doubled the file refaults. Ehab Ababneh reported that moving
+mmap
+readahead to an older MGLRU generation (6cbdd9726fb5) cost a Cassandra
+benchmark
+about 20% of its throughput [2].
 
-Quite honestly, there is no great value to use. HZ/10 is as good as any.
-Considering there is no other way other than external userspace
-intervention to resolve the situation even a longer sleep should be
-acceptable.
+The filesystems turned out not to be a problem. They all end a read with
+folio_end_read() or folio_unlock(), so I mark the folio when it's added,
+and the
+first unlock puts it on the LRU. It's about 110 lines, all in mm/.
 
->     
->          sleep       1 task    8 tasks
->          none        100.0%     102.1%
->          1 jiffy       4.5%      40.0%   (HZ=250)
->          10 ms         2.5%      23.2%
->          100 ms        0.5%       2.6%
->     
->      - The "Huh VM_FAULT_OOM leaked out" warning also fires in this case. I
->        left it alone. Should it stay for a memcg with no eligible victim?
+What late adding does change is running out of memory. Reclaim can't see the
+folios any more, so I had to make the allocator wait for reads before it
+calls
+the OOM killer. With 56 MB of a 64 MB memcg being read from a disk that
+takes 2
+seconds, OOM kills were:
 
-The warning is not particularly useful here. I think we should drop it
-or make it more targetted to exclude unkillable tasks (oom_unkillable_task
-is unfortunatelly not capturing oom disabled tasks because dump_task
-has historically shown OOM_SCORE_ADJ_MIN - not sure anybody depends on
-that)..
+classic LRU MGLRU
+mainline with Xiang's patch 16 of 20 1 of 20
+late, without waiting 20 of 20 20 of 20
+late, with waiting 0 of 20 0 of 20
 
->      - Should this go to stable? The commit in the Fixes tag was backported,
->        for example to 5.10.80 and 5.15.3.
+That MGLRU figure depends on timing. In an earlier run it was 5 of 6.
 
-I am not really sure. This is a very odd setup and I would even call it
-a configuration bug as there is nothing kernel can actual do to resolve
-the situation. As already said I would leave this alone unless this is
-a practical problem to solve.
+That's a contrived test, though. Have you seen this happen for real? If so,
+I
+can clean it up and test it on KVM. Otherwise I'd leave it at Xiang's patch.
+That one is needed either way. Without it, late adding does fix my slow disk
+reproducer (0 of 16 guests ran out of memory, instead of 16 of 16), but it
+doesn't cover khugepaged, because that isn't a read.
 
->     I checked the Fixes tag by running the reproducer with a fixed limit of
->     10M on v5.15 plus the first two patches of that series, with and without
->     a4ebf1b6ca1e. Without it, the task finished in 3 of 3 runs and peaked at
->     28-29M. With it, the task was still stuck after 5 seconds in 3 of 3 runs.
+The test patch, the loads and the raw results are in [3].
 
-        case OOM_FAILED:
-                goto force;
+Matthias
 
-removed by a4ebf1b6ca1e. This is exactly to prevent oom disabled tasks
-to runaway without any bounds.
- 
-Thanks!
+[1]
+https://www.google.com/url?q=https://lore.kernel.org/linux-mm/20250916072226.220426-1-liulei.rjpt@vivo.com/&source=gmail&ust=1798716188833000&sa=E
+[2]
+https://www.google.com/url?q=https://ratatoskr.run/linux-mm/2026/09/17493463/t&source=gmail&ust=1798716188833000&sa=E
+[3]
+https://www.google.com/url?q=https://github.com/matthiasgoergens/readahead-lru-experiments/tree/v1&source=gmail&ust=1798716188833000&sa=E
 
->  mm/oom_kill.c | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
-> 
-> diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-> index e025efb35..80630fbe6 100644
-> --- a/mm/oom_kill.c
-> +++ b/mm/oom_kill.c
-> @@ -45,6 +45,7 @@
->  #include <linux/mmu_notifier.h>
->  #include <linux/cred.h>
->  #include <linux/nmi.h>
-> +#include <linux/psi.h>
->  
->  #include <asm/tlb.h>
->  #include "internal.h"
-> @@ -1218,6 +1219,7 @@ void pagefault_out_of_memory(void)
->  {
->  	static DEFINE_RATELIMIT_STATE(pfoom_rs, DEFAULT_RATELIMIT_INTERVAL,
->  				      DEFAULT_RATELIMIT_BURST);
-> +	unsigned long pflags;
->  
->  	if (mem_cgroup_oom_synchronize(true))
->  		return;
-> @@ -1227,6 +1229,16 @@ void pagefault_out_of_memory(void)
->  
->  	if (__ratelimit(&pfoom_rs))
->  		pr_warn("Huh VM_FAULT_OOM leaked out to the #PF handler. Retrying PF\n");
-> +
-> +	/*
-> +	 * Returning retries the fault. If the OOM killer found no eligible
-> +	 * victim in a memcg at its limit, nothing has freed any memory and
-> +	 * the retry fails the same way. No locks are held here, so give other
-> +	 * tasks some time to free memory or to raise the limit.
-> +	 */
-> +	psi_memstall_enter(&pflags);
-> +	schedule_timeout_killable(HZ / 10);
-> +	psi_memstall_leave(&pflags);
->  }
->  
->  #ifdef CONFIG_MMU
-> 
-> base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-> -- 
-> 2.54.0 (Apple Git-157)
+On Wed, Dec 30, 2026 03:47 PM, Andrew Morton <akpm@linux-foundation.org>
+wrote:
 
--- 
-Michal Hocko
-SUSE Labs
+> On Wed, 30 Dec 2026 15:22:51 +0800 "Xiang Liu" <liuxiang.277@bytedance.com>
+> wrote:
+>
+> > > Tested-by: Matthias Goergens <matthias.goergens@gmail.com>
+> > > Reviewed-by: Matthias Goergens <matthias.goergens@gmail.com>
+> >
+> > Sure, I will add Cc: stable@vger.kernel.org # 7.4, fold a brief summary
+> > of your OOM and khugepaged results into the changelog, and include your
+> > Reviewed-by and Tested-by tags in v2 once Andrew is happy with the
+> > direction.
+>
+> Yes, please proceed that way.
+>
+> Funny, I wrote this stuff back in, umm, 2002.  Since then a few people
+> made a few alterations, not all of them beneficial, but really nothing
+> much has changed.  And I could swear on a stack of bibles that at one
+> point I had fresh readahead pages starting at the tail of the inactive
+> list.  Rationale:
+>
+> - if the speculation was wrong, the page gets reclaimed promptly
+>
+> - if the speculation was right, a read's mark_page_accessed moves the
+>   page to the head.
+>
+> But it seems I never upstreamed this.  I forget why, Perhaps I had a
+> local version and tossed it due to the reasons which people have
+> described in this thread (thanks).
+>
+>
+> It's ambitious but I'm thinking that what we could do here is to not
+> put readahead pages onto the LRU at all - don't add them until the
+> read-IO completion interrupt.  In there, prior to unlocking and after
+> inspecting the page state (is someone sitting in lock_page?) place the
+> page onto the appropriate end of the appropriate LRU.
+>
+> Unfortunately reads don't really have an analog of
+> folio_end_writeback() (and some reads complete synchronously!) and
+> doing this would involve poking around in the internals of many
+> filesystems.
+>
+>
+
+--000000000000b44b8f0663d8217b
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><body><div dir=3D"auto">Hi Andrew,<br><br>On Wed, 30 Dec 2026, Andrew=
+ Morton wrote:<br>&gt; It&#39;s ambitious but I&#39;m thinking that what we=
+ could do here is to not<br>&gt; put readahead pages onto the LRU at all - =
+don&#39;t add them until the<br>&gt; read-IO completion interrupt.<br><br>I=
+ had a crack at this. Adding them late works, but putting them at the tail<=
+br>makes things worse, so I don&#39;t think it&#39;s worth a patch for spee=
+d.<br><br>Disk reads compared to mainline with Xiang&#39;s patch, in emulat=
+ed guests (QEMU<br>without KVM), with a small memcg, 8 shuffled blocks each=
+ (95% confidence<br>intervals):<br><br>                               late,=
+ head         late, tail unless<br>                                        =
+          someone waits<br>  16 sequential readers        1.00 (1.00-1.01) =
+  3.00 (2.93-3.08)<br>  1 MB files, all of it        1.00 (0.98-1.02)   1.1=
+7 (1.14-1.21)<br>  1 MB files, first 16 kB      1.00 (1.00-1.00)   0.67 (0.=
+67-0.67)<br><br>That&#39;s the classic LRU, and MGLRU looks much the same.<=
+br><br>Your rationale holds when the speculation is wrong, but I only see t=
+he gain<br>when the rest just about fits. With 4 MB more memory there&#39;s=
+ no difference.<br>With the 16 readers, nobody was waiting for 99% of the p=
+ages when their read<br>ended. At the tail they get reclaimed before the re=
+ader gets there, and that<br>happened at every memcg size I tried (48 to 16=
+0 MB).<br><br>I also tried the tail only for the part of a file&#39;s first=
+ readahead window that<br>nobody asked for. That fixes the sequential reade=
+rs and keeps the gain for the<br>first 16 kB (0.66), but reading whole 64 k=
+B files took 2 to 6% more disk reads.<br><br>Others have run into the same =
+problem. Lei Liu&#39;s RFC with a separate readahead<br>LRU [1] about doubl=
+ed the file refaults. Ehab Ababneh reported that moving mmap<br>readahead t=
+o an older MGLRU generation (6cbdd9726fb5) cost a Cassandra benchmark<br>ab=
+out 20% of its throughput [2].<br><br>The filesystems turned out not to be =
+a problem. They all end a read with<br>folio_end_read() or folio_unlock(), =
+so I mark the folio when it&#39;s added, and the<br>first unlock puts it on=
+ the LRU. It&#39;s about 110 lines, all in mm/.<br><br>What late adding doe=
+s change is running out of memory. Reclaim can&#39;t see the<br>folios any =
+more, so I had to make the allocator wait for reads before it calls<br>the =
+OOM killer. With 56 MB of a 64 MB memcg being read from a disk that takes 2=
+<br>seconds, OOM kills were:<br><br>                                classic=
+ LRU   MGLRU<br>  mainline with Xiang&#39;s patch   16 of 20       1 of 20<=
+br>  late, without waiting         20 of 20      20 of 20<br>  late, with w=
+aiting             0 of 20       0 of 20<br><br>That MGLRU figure depends o=
+n timing. In an earlier run it was 5 of 6.<br><br>That&#39;s a contrived te=
+st, though. Have you seen this happen for real? If so, I<br>can clean it up=
+ and test it on KVM. Otherwise I&#39;d leave it at Xiang&#39;s patch.<br>Th=
+at one is needed either way. Without it, late adding does fix my slow disk<=
+br>reproducer (0 of 16 guests ran out of memory, instead of 16 of 16), but =
+it<br>doesn&#39;t cover khugepaged, because that isn&#39;t a read.<br><br>T=
+he test patch, the loads and the raw results are in [3].<br><br>Matthias<br=
+><br>[1] <a href=3D"https://www.google.com/url?q=3Dhttps://lore.kernel.org/=
+linux-mm/20250916072226.220426-1-liulei.rjpt@vivo.com/&amp;source=3Dgmail&a=
+mp;ust=3D1798716188833000&amp;sa=3DE">https://www.google.com/url?q=3Dhttps:=
+//lore.kernel.org/linux-mm/20250916072226.220426-1-liulei.rjpt@vivo.com/&am=
+p;source=3Dgmail&amp;ust=3D1798716188833000&amp;sa=3DE</a><br>[2] <a href=
+=3D"https://www.google.com/url?q=3Dhttps://ratatoskr.run/linux-mm/2026/09/1=
+7493463/t&amp;source=3Dgmail&amp;ust=3D1798716188833000&amp;sa=3DE">https:/=
+/www.google.com/url?q=3Dhttps://ratatoskr.run/linux-mm/2026/09/17493463/t&a=
+mp;source=3Dgmail&amp;ust=3D1798716188833000&amp;sa=3DE</a><br>[3] <a href=
+=3D"https://www.google.com/url?q=3Dhttps://github.com/matthiasgoergens/read=
+ahead-lru-experiments/tree/v1&amp;source=3Dgmail&amp;ust=3D1798716188833000=
+&amp;sa=3DE">https://www.google.com/url?q=3Dhttps://github.com/matthiasgoer=
+gens/readahead-lru-experiments/tree/v1&amp;source=3Dgmail&amp;ust=3D1798716=
+188833000&amp;sa=3DE</a></div></body></html><br><div class=3D"gmail_extra">=
+<div>On Wed, Dec 30, 2026 03:47 PM, Andrew Morton &lt;<a href=3D"mailto:akp=
+m@linux-foundation.org">akpm@linux-foundation.org</a>&gt; wrote:<br><blockq=
+uote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc =
+solid;padding-left:1ex">On Wed, 30 Dec 2026 15:22:51 +0800 &quot;Xiang Liu&=
+quot; &lt;<a href=3D"mailto:liuxiang.277@bytedance.com" target=3D"_blank">l=
+iuxiang.277@bytedance.com</a>&gt; wrote:<br>
+<br>
+&gt; &gt; Tested-by: Matthias Goergens &lt;<a href=3D"mailto:matthias.goerg=
+ens@gmail.com" target=3D"_blank">matthias.goergens@gmail.com</a>&gt;<br>
+&gt; &gt; Reviewed-by: Matthias Goergens &lt;<a href=3D"mailto:matthias.goe=
+rgens@gmail.com" target=3D"_blank">matthias.goergens@gmail.com</a>&gt;<br>
+&gt; <br>
+&gt; Sure, I will add Cc: <a href=3D"mailto:stable@vger.kernel.org" target=
+=3D"_blank">stable@vger.kernel.org</a> # 7.4, fold a brief summary<br>
+&gt; of your OOM and khugepaged results into the changelog, and include you=
+r<br>
+&gt; Reviewed-by and Tested-by tags in v2 once Andrew is happy with the<br>
+&gt; direction.<br>
+<br>
+Yes, please proceed that way.<br>
+<br>
+Funny, I wrote this stuff back in, umm, 2002.=C2=A0 Since then a few people=
+<br>
+made a few alterations, not all of them beneficial, but really nothing<br>
+much has changed.=C2=A0 And I could swear on a stack of bibles that at one<=
+br>
+point I had fresh readahead pages starting at the tail of the inactive<br>
+list.=C2=A0 Rationale:<br>
+<br>
+- if the speculation was wrong, the page gets reclaimed promptly<br>
+<br>
+- if the speculation was right, a read&#39;s mark_page_accessed moves the<b=
+r>
+=C2=A0 page to the head.<br>
+<br>
+But it seems I never upstreamed this.=C2=A0 I forget why, Perhaps I had a<b=
+r>
+local version and tossed it due to the reasons which people have<br>
+described in this thread (thanks).<br>
+<br>
+<br>
+It&#39;s ambitious but I&#39;m thinking that what we could do here is to no=
+t<br>
+put readahead pages onto the LRU at all - don&#39;t add them until the<br>
+read-IO completion interrupt.=C2=A0 In there, prior to unlocking and after<=
+br>
+inspecting the page state (is someone sitting in lock_page?) place the<br>
+page onto the appropriate end of the appropriate LRU.<br>
+<br>
+Unfortunately reads don&#39;t really have an analog of<br>
+folio_end_writeback() (and some reads complete synchronously!) and<br>
+doing this would involve poking around in the internals of many<br>
+filesystems.<br>
+<br>
+</blockquote></div></div>
+
+--000000000000b44b8f0663d8217b--
 
