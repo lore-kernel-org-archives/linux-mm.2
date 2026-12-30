@@ -1,94 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DDF9E606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 08:41:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0BEAF606A686
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 08:44:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oLb1kTyZ
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dEDwwOWK
 Received: by kanga.kvack.org (Postfix)
-	id A17F36B05B4; Wed, 30 Dec 2026 03:41:46 -0500 (EST)
+	id B36BE6B05B5; Wed, 30 Dec 2026 03:44:24 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9A1FC6B05B5; Wed, 30 Dec 2026 03:41:46 -0500 (EST)
+	id AE00A6B05B6; Wed, 30 Dec 2026 03:44:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8686E6B05B6; Wed, 30 Dec 2026 03:41:46 -0500 (EST)
+	id 9F6776B05B7; Wed, 30 Dec 2026 03:44:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 1380C6B05B4
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 03:41:46 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 6AD8180AEF
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 08:41:45 +0000 (UTC)
-X-FDA: 85600006170.04.626E4A9
-Received: from out-140.mta1.migadu.com (out-140.mta1.migadu.com [95.215.58.140])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 5ADDB40005
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 08:41:41 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=oLb1kTyZ;
-	spf=pass (imf27.hostedemail.com: domain of hao.li@linux.dev designates 95.215.58.140 as permitted sender) smtp.mailfrom=hao.li@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 790D36B05B5
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 03:44:24 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id DC1C5120A5A
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 08:44:23 +0000 (UTC)
+X-FDA: 85600012806.10.69DFC0B
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 284481C0005
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 08:44:22 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=dEDwwOWK;
+	dmarc=none;
+	spf=pass (imf18.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798620103;
-	b=amFDxy0TR1awmp4dtMFB1d4EgEBhBDV9SzEHFNKLFqqdjBOgte7Ed4IDatdFzbox7prXFQ
-	alfDgPDZDBR3Xa8dok7qF07qdUXHPYN54xTbrEVmofigSt8SRgJj4UyrUfX7lfWbgQV/Tr
-	18HD++CAwlsD+u/t11ck8zwi6SAWwSw=
+	t=1798620262;
+	b=4QjrCIZaqnqJaSKGNWvYC+LoBorvE7mZiyty0C5/XGiNzwJormYrk7Qgce6gbJx78RAjOk
+	xAWSWWm28JY4VJ0N/3wnj8g8XnA5hl1YsAU4uguRVKU6aH9NHKsvBNF2DPBbDL8kWHvnZS
+	96HjS1D/5ZjDBA24zukwoTAcDjmivY0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798620103;
+	s=arc-20220608; t=1798620262;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=F2dj9viqET/3oXokQyydocZpL944u29Alqg1LDmVHxo=;
-	b=um3Gz7NRKj/m9c3ti5v6ZbRgGew3h5TArCKuBa9JiJPfr7fspz2cYBFZI6CwVN5BBrorMw
-	+bMqWdZIqOP8XeZy1mJ5eW2khCyX3m6r8Ga7T9mRtqOvLFZhJkNdmNqOSh6PXI0VGjG4sL
-	LfVZU3XdriBZMs4P0Xgc3vrR1tq4P/M=
+	bh=dZMhc1Nc7qFSKda33GiSiGHTBcidZqX+Ez6oGqvbRaE=;
+	b=o2MotQ2h1ud1+slDeSeKAqkglEfd4+C9jZMAxIeobCVBFKRrALE+rZLchLijtBjFdF02bs
+	dOMBVwB64MqxOXAP7+MVXCtYZlvki936oGqNPnD8yUMIrMiS5Vtqkry/6yrAGBU6HD8Br7
+	aWuPO3D9rSCvy4lOZ4kT1ts/YRSjQ1o=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=oLb1kTyZ;
-	spf=pass (imf27.hostedemail.com: domain of hao.li@linux.dev designates 95.215.58.140 as permitted sender) smtp.mailfrom=hao.li@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=7rhxAQ3XsZ7jSaZg134EaOFu0oIjU5uJMFNBxVtmigE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798620098; v=1; x=1799224898;
- b=oLb1kTyZ0b8EamC9flFqNXUQ/txBz0Aeim58hV9VZcepRk05OKIx3q0K05uuHjyIvsrmWaVq
- ZWXXHMvWzbJsvZfGXs5BEHbHwgeZa6mttsnhjrtWCrFoxBak4yud6RPKYmgXli+zYaJVBQmLWDB
- LcPYWOp+v8/v6nM3Yntv1Pe0=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 2fd0956c0947de4b;
-	Wed, 30 Dec 2026 08:41:37 +0000
-X-Mizu-Trace-ID: 2fd0956c0947de4b
-X-Migadu-Flow: FLOW_OUT
-From: Hao Li <hao.li@linux.dev>
-To: Jingyi Sun <1045704958@qq.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>,
-	Harry Yoo <harry@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Christoph Lameter <cl@gentwo.org>,
-	David Rientjes <rientjes@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm/slub: use div64_ul() in slab_debugfs_show()
-Date: Wed, 30 Dec 2026 00:41:18 -0800
-Message-ID: <1b670bdb-3eb5-42be-a242-38c39a91f76d@linux.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <tencent_9CBA4F1536425BF01C68AC2D07A760EE9908@qq.com>
-References: <tencent_9CBA4F1536425BF01C68AC2D07A760EE9908@qq.com>
+	imf18.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=dEDwwOWK;
+	dmarc=none;
+	spf=pass (imf18.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 575E8446A1;
+	Wed, 30 Dec 2026 08:44:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE69F1F00936;
+	Wed, 30 Dec 2026 08:44:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1798620261;
+	bh=dZMhc1Nc7qFSKda33GiSiGHTBcidZqX+Ez6oGqvbRaE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=dEDwwOWK0DRkvzYQd4n37o5EInTJkmuWBvAthoxms1ZzIoBleLR6ZUJYGPDlQTxC9
+	 78J/LCAq9gchF/7bYONMOzgU6FVFSv44hFu/TA4f6Mr0j1TieuCXaB4DkPHVMg9/5z
+	 NndSAcqC0Dszo1d+R8fYPFBTCQE9lnYn4O3mUFgo=
+Date: Wed, 30 Dec 2026 00:44:20 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: zhaozhou <zhaozhou@loongson.cn>
+Cc: binutils@sourceware.org, xuchenghua@loongson.cn,
+ liuzhensong@loongson.cn, lkp@intel.com, hca@linux.ibm.com,
+ oe-kbuild-all@lists.linux.dev, david@kernel.org, linux-mm@kvack.org,
+ mm-commits@vger.kernel.org, rppt@kernel.org, mengqinggang@loongson.cn,
+ xry111@aosc.io
+Subject: Re: [akpm-mm:mm-unstable 174/211] WARNING: modpost: vmlinux:
+ section mismatch in reference: tc_cls_act_func_proto+0x3c (section: .text)
+ -> hung_task_init (section: .init.text)
+Message-Id: <20261230004420.d0dcc5e9030ff3a31a723f34@linux-foundation.org>
+In-Reply-To: <20261230081318.33173-1-zhaozhou@loongson.cn>
+References: <20261215194853.JJ9WajCp-lkp@intel.com>
+	<20261215175413.ae14a4603e9e36f62eae2265@linux-foundation.org>
+	<20261230081318.33173-1-zhaozhou@loongson.cn>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 284481C0005
+X-Stat-Signature: nbmjsz6u3rbye95mcusben3gamh5tjg5
 X-Rspam-User:
-X-Rspamd-Queue-Id: 5ADDB40005
-X-Rspamd-Server: rspam03
-X-Stat-Signature: ucak5cawt8733bd5qxjoqdnxpz1p7cdg
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798620101-412182
-X-HE-Meta: U2FsdGVkX1/kT/W+8D2nIa/pyASZWjiZbp3+q68zenFmklrGnaOis6+CYnfEn8k7513qcleXvMWRT9O5+AazJLsgc4YF4bVFgdu4YNXGRkHPM0s/uED1pU2WvyWzJeh6DoGt57H6HXB8ZVQlvNtUPwWG+d4FFe42y9wM+YyH+RDts5Ip43jmHoiG09rVzfgErRNKr1C+UHkmvOWKfxSbDsSi1DrlBZlH3B9PW4/Rm4TeDyap/YWq0bkqeRzewM+nq8e/75o7Xf8ZTt4bXGWk334Riy2YY+8fDwMV60swR2RCqqTFNSxBCyuQgQ7FXYR8z4CKP3W8Ila9PzQle5KIWyPZRSi2AWY4VbgYJLsAwam217gLX/jFBK4AdI8n7QUDOQgSm1ed4yghwwuNyfDucdEYWROjczZJQQVhXPoMqgSiDq4gu9TO1z4FnBb2sORgod3hEh1pgu4T+UZrjLpsq+Gx4cwdzt/46s7SlGu4sAY8F1kd0SqsxCb9T9t2JLsfeMQP3MVrkHUK5Oos0Ixe+vIAy8IaE/UiiAwKkOHRP9hJ1DI2PbccUfY/cua4ZX4N0sk45tQoZET5s5gD9ZKSxPunvuOcc80P44e32prh4kzt7N8/045wDAqOGWFwkWIIGC2NJCBEzTw09rGdzg53OPpZKuRUmbR5vtA+rOHi/HrQuPvtiWyC/W65b60WSO52ZQcJ2w53X9zw5kVFMI/VK9hm45FrxNrG7ZoS2U+1ee1sBNAIjglyHX9u2kK22iZ8b/6PjUWMFzqJnRE/DSefkyBdvUQLQkBbGP3iZqLIBPM/pTBvAhx2UdFFAWIkasC3JsDpYBsR8LhEbHsckW2aF1ftuZUN/qcELCAgTbfAAOZ2DgzY0dYnoBiTnv2gzbOxzN4s9laXU+ACQ7Ol6EzKa8zsn2ZoPIzayo7uXdJvOzyc+T3rsm46IpdysDIn338VWjxjeX9k3EKAISD6LUn
- qPKDBGgy
- 0P3QtflWqrE7Qp5NeYPLtFgeTvcEFXJTyCnjxySK+4+gWDhmd682m5/tnPOSwBrJuNBPltoRR7XYHX4AkNwYrbguE0p/lUKfmYENkMquBMmfm9TCWIuRjE2slw/+Oslhk+agoyG9ZVB9F3+c2O0PFUpceWAuNiTFo2mJraRbTBU+xs2FMqS6gXI0yGSM6fxFZan0DdocoTzC5xLjqVmjXKozcRnE7GdF/RhWeYcibfhxJNbYdjfpHt+WNlmeGNh8Ez7yHTbpz7I2zrX9jAq+b+loW2jRehpakernXYBQjzrD72oHnFiwz360XqxUcDLMpuzUOJBCRRQNUhcJUM8h42mwRn2MXd2hbxR7A5fQNQt5/iGyHdEGKnT/k+Y22/R3gp5otgU2FlFagV2HnNgfxC/aVwxoX+1PvgyIfrd/mHUaVC80L65euLZtOujbQLMfN8RE7
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1798620262-678613
+X-HE-Meta: U2FsdGVkX18VnMNUcx97eU4h0A321es9x/7FjFPDw03pP8Id41hJUQUIdrsI3lSvojmq4QmY4V3E8pD2WcAAN0JBlv2fl/kcIdIGpJTGbMfeOJMjyQ2lynAR1Ra+PiRbqdH64Qm2KjGonZo3wX2Vn2yIbuS4faF8+Mt+w129NvCojrbRnpZh8ArTiVjm2zFcyukiiYS98CFYJGEClHAVnKkOdazNNp+JcKRHVMECa2MaGFwFjwZtPFTDbIGKC8cAsL2amXi8kaWJ63gCxTzhmLJhNq0mdRhy5ac2M18c6BABlLlPKzCCiJoihiDLmxrrpYtz3eWMRGt1kLDY6Lh9/JVtcz9yqNHnU2ZlhzF99HZ7Z5sNcXAKXqPUArGaevrSb5I7e2+tPYpl2Nh9qizXO+gpFNsrHw12evM8ZRVw3tZF3aHzX17rDGIO3uR49RPnEtqdgPjaCdpZPJbxlK2shv18v0aUqr2DmikDPH4UoXLbEwwKjx8HRSYQD1ToP0NerP0uE2jlOj20GrCv/wsfONHdJ370lyNtXJCrvbLPjVgV+2iOhwyw8g0InzoaWibZGBsXkkTbkaN5PJY9camPFnSor8WfEHy33Yg0XdDYLvHBSzxC2H5PHz4yjXw7iAzDuuOsuK301zi71q+ZfU2vISHdzgzz+62GhfkNquV5Td9NvCdvhiYsz2zeeJSdxQeLhRfTyR8qcGz0haajgBK+0yhjpzNnEmhncVJc7fQRbGGtmtDUpvEv0R9KxAMS14uNgQ7ciSXT3r6Uk+i3Dgf9soW18gr8WVTDDJLKVaVJ2nbjpAWhmz2uAupXjdAVbY4fAe2aGuTTACAHN6LxpEmsbE/ItcUlcKmrXkmxWdNI8GYS66wcwCVCG+CKBGih1pcgVQls3AFMWXp4a72Z1qtFw0CtSAfzmjHJamaNGpM8+RIDuBpOCQY8gdCRi17dCRdzJ3Bg3mStcdcCTsK4RNg
+ 6qGHQW5s
+ X3TzcZNbC2j/rviwnQexTrveUhAQ4uelRoYrCT1ulhFUP+W4yY3xQG0ZGjN5SXhKZyeCeUovg8O5LsTnpnRUwaE7zrsj92MOyormpSItbOB/TATnwafVLuxaOx9oGn1sCJUrLsCda1MuckoakfLC2/Dzo5ea5dDvO/9977f5bFw79WRs6WANTmlFIQgpHYYmE34EsjJtfMObPZmMlm00zxoELRlcbhyV+ajg2YTStuyqB6LjE7eRoE7yk0bogNCgXw4MSBvAuF6E2TTwtiPonJASA93+pjdPxNhf6QqZUvXYLWkxqT+o3akCz0RRHPDjfy6FIixMmw50u6wuile8eub+U/e2beBGnTLMCbbARKKaxLj3sLw6D3fJS3zlvMHBOOYbgm2OaYCaNIq8qos5dbREtSkkQDWBT19ZiQdzVFF94/MpWC/CTu5m5KJVHLbWB21f9L7u2ssip0gL5MyuB+VNLxSewX8EDIzILTV+idY7vSQfx1PqFNn14uofn8RfP+moNE9w0Ce6ShjA2GK4KdyLAMHiqPx29HVJvOwgFgq5Tq/lwAyTeF5RONXGZc12Gz+rF
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,52 +99,28 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 29, 2026 at 12:46:29PM +0800, Jingyi Sun wrote:
-> In struct location, count is unsigned long, yet slab_debugfs_show()
-> passes l->count as the 32-bit u32 divisor argument of div_u64():
-> 
-> 	div_u64(l->sum_time, l->count)
-> 
-> On 64-bit large-memory systems with SLUB tracking enabled, if a single
-> call site accumulates >= 2^32 objects, truncating l->count to u32 prints
-> an incorrect average object age and triggers a divide-by-zero exception
-> when l->count is a multiple of 2^32.
-> 
-> Use div64_ul() instead, which performs native 64-bit division on 64-bit
-> architectures, expands directly to div_u64() on 32-bit architectures
-> with no extra cost, and returns u64 matching the existing %llu format
-> specifier.
-> 
-> Discovered by a deterministic static analysis scan for 64-bit divisors
-> passed to div_u64(), validated by code inspection, and compile-tested on
-> x86_64, arm64, and 32-bit ARM. Not dynamically triggered with >= 2^32
-> tracked slab objects.
-> 
-> Fixes: 64dd68497be7 ("mm: slub: move sysfs slab alloc/free interfaces to debugfs")
+On Wed, 30 Dec 2026 16:13:18 +0800 zhaozhou <zhaozhou@loongson.cn> wrote:
 
-It seems the real commit which introduced this problem is f8bd2258e2d5 which is
-very ancient... Back then, the function name is list_locations.
-
-> Signed-off-by: Jingyi Sun <1045704958@qq.com>
-> ---
->  mm/slub.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> On Tue, 15 Dec 2026 17:54:13 -0800, Andrew Morton wrote:
+> > LoongArch GAS keeps a local symbol for each referenced DWARF string.
 > 
-> diff --git a/mm/slub.c b/mm/slub.c
-> index b7ed6a8..daa9529 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -10100,7 +10100,7 @@ static int slab_debugfs_show(struct seq_file *seq, void *v)
->  
->  		if (l->sum_time != l->min_time) {
->  			seq_printf(seq, " age=%ld/%llu/%ld",
-> -				l->min_time, div_u64(l->sum_time, l->count),
-> +				l->min_time, div64_ul(l->sum_time, l->count),
+> Hi Andrew,
+> 
+> Thanks for the report. I posted a patch to the binutils list to reduce
+> the number of local symbols that LoongArch GAS retains:
+> 
+>   https://sourceware.org/pipermail/binutils/2026-December/153622.html
+> 
+> I reworked your original patch and extended it to cover eligible
+> relocations against local symbols in other non-code sections in
+> addition to .debug_str.
+> 
+> Do you have any feedback or suggestions on this? I look forward to
+> your reply.
+> 
 
-LGTM.
-Reviewed-by: Hao Li <hao.li@linux.dev>
+Who me, heck no ;)  I haven't worked on gas in decades and the only
+thing I know about loongarch is that it seems to contain too many "o"s.
 
--- 
-Thanks,
-Hao
+Please go ahead and do whatever you think best.
 
