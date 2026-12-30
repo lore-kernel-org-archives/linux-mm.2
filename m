@@ -1,100 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C2875606A690
-	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 16:42:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E8EE2606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 30 Dec 2026 16:59:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=mg/nyDTm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MyICKC4W
 Received: by kanga.kvack.org (Postfix)
-	id C30CA6B05B0; Wed, 30 Dec 2026 11:42:58 -0500 (EST)
+	id 7ED906B05B0; Wed, 30 Dec 2026 11:59:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BE32E6B05B1; Wed, 30 Dec 2026 11:42:58 -0500 (EST)
+	id 79C9E6B05B1; Wed, 30 Dec 2026 11:59:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AF9BF6B05B2; Wed, 30 Dec 2026 11:42:58 -0500 (EST)
+	id 68A5B6B05B2; Wed, 30 Dec 2026 11:59:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 840136B05B0
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 11:42:58 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 0D4AA160A73
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 16:42:58 +0000 (UTC)
-X-FDA: 85601218836.16.7595FC5
-Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
-	by imf16.hostedemail.com (Postfix) with ESMTP id BE7B418000D
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 16:42:55 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b="mg/nyDTm";
-	spf=pass (imf16.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.111 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 48B4D6B05B0
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 11:59:38 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id A87A9120171
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 16:59:37 +0000 (UTC)
+X-FDA: 85601260794.30.21DA3BA
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 29FB820010
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 16:59:36 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MyICKC4W;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798648976;
-	b=qlaJByauTI+FSuDCQyYk5g/LuF3R1Eluye+RFJPk9eZaeyX6ubznfaFiaL421Vvc0poH64
-	Ct7zQNSZer+E+Y9SEMHFd5q9gxr9LHfWaGgcW/76ka3AlIMCr7Hyns/i54S2PbvE8E1VP5
-	21xu2s5EAQ20tTsmdqiQ4m71RPBCZa8=
+	t=1798649976;
+	b=kaW25DGzjCH8TrM9q5Nl3Y9sJ9EDypAYexrs1ErBm4RzjNuQ4WZhC+yhTbcfbYNMu0nxKp
+	sgj60nl+VPiRWQHDRSSTFLHOU4BSIeIbCsuoTgJDgIeFdBm3drGdvNnRl1vspqgC4yW1P+
+	jLEirUrklwTHdMlYkgQLF3JNBevMlBY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798648976;
+	s=arc-20220608; t=1798649976;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=7HSmMBHpGYjfk5V8u1j3dDygyz5qLoq0QpZ5xH+98yA=;
-	b=FYNyc3YOu6AGPdRJrW4hcIkXF2XdojTYiSU8D/9m5zb8fAsRLkPmnmwIMuymSXO8U50Hzl
-	VG5l6ZajbPLo3BaS+mNgBznP4DVc6fOrsBcIFRGbqTcZPXQH3LDWeJCj8tXqX/Ig30OAtZ
-	Nr5CMiZTA1C2prbDN5xA0NGJR4pijlA=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=x4G9rWCCMy8buFxcOT/zRpm9PNn5NeYrjwScNQTq5ew=;
+	b=LyVYDvYBgtrjYfdsD4fTe4KnryIlYV9NmecElXwwkVoNkGz1d9AYyoJgAohIaYrMP/S6WS
+	JojFGuKY/2cAyaVRouXlLct7/NvUM9AlgR5VcxVe6209tCN2MD1wuwSLiJaYDDOqDV6cDN
+	DP4qWwI2TUIae4URrqkYdxisO43DEI4=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b="mg/nyDTm";
-	spf=pass (imf16.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.111 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1798648970; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=7HSmMBHpGYjfk5V8u1j3dDygyz5qLoq0QpZ5xH+98yA=;
- b=mg/nyDTm24OkWj/SP34TsgMLtn7+wu/ssgUcx5TK4RAxOFjEbff0kKsW0U+2LoG7QNDb4D
- Quw9JrE8j/zDDtspVF8nzkibppbAVB8xjXPfkZdDWZdpfGaGx21AtGPBJouIhermR4bTnn
- 3ec3PCkKLTgRoWIazhnlyAzJR5rQoQnXy/IYiTdev5YZVweBnQPkzN6Vbu6N1GXBqViJcJ
- Uyg+dAPRyKyew6aZqnd5khBbzhmffMb0s1q4MrHucXaSitIdc44jRuNm0hwMzU9NS5ZjE5
- 7I2dbOzy64zatHK9d8kYxwVw08X8dqZpfsQTe4GOdXn4eugJjIMb6aAerhPUBg==
-Date: Thu, 31 Dec 2026 00:42:23 +0800
-In-Reply-To: <CAGsJ_4zTM_c4y8y0GwFLtMbo1-gGu7DBJM5QuMLp_1DtGSeRjA@mail.gmail.com>
-Subject: Re: [PATCH] mm: vmscan: do not rotate locked folios to the LRU tail
-References: <20261227101357.990838-1-liuxiang.277@bytedance.com> <CAGsJ_4yyy+8fhnujfsHJffwSJKqTKL66Gxe1KfwgSDxzpS28OA@mail.gmail.com> <20261229165735.1336595-1-liuxiang.277@bytedance.com> <CAGsJ_4zTM_c4y8y0GwFLtMbo1-gGu7DBJM5QuMLp_1DtGSeRjA@mail.gmail.com>
-X-Mailer: git-send-email 2.20.1
-Message-Id: <20261230164223.528314-1-liuxiang.277@bytedance.com>
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MyICKC4W;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 63DE460C9F;
+	Wed, 30 Dec 2026 16:59:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91D2B1F000CE;
+	Wed, 30 Dec 2026 16:59:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798649975;
+	bh=x4G9rWCCMy8buFxcOT/zRpm9PNn5NeYrjwScNQTq5ew=;
+	h=From:To:Cc:Subject:Date;
+	b=MyICKC4WANzjGimhTh1L5NxUG5/BqOVsTPTmxDpWW581gNykUYwnTUp6FTCDK9/Ed
+	 Casi0c352tnTLKm46a9MitcIF++CCcsMz6ni4XkvKlasKcga/Rkc8RaBWQgOnFpXy7
+	 Mc7ZSM6TMuwlTgJ4Sn779n4GBhpi/lf253BBoBPUyPSM+vhcb5wmNjR5OCU/g3qvbl
+	 i50m0fcrr7eMDmVkgZgQ6FlhZh3ueMZ9ake9B45mfe3QrtU+xkUlAfr82K1tZ5IUl4
+	 9/wxhJzWpX/wpQJG3uwP+7igGHShaBYVwIarLF8LazEwBgxMrp2QoesXMKVOb5a9yP
+	 GZoQYteo+PvFQ==
+From: Pasha Tatashin <tatashin@kernel.org>
+To: akpm@linux-foundation.org,
+	david@kernel.org
+Cc: liam@infradead.org,
+	linux-mm@kvack.org,
+	mhocko@suse.com,
+	rppt@kernel.org,
+	vbabka@kernel.org
+Subject: [PATCH v2] mm/early_ioremap: check the mapping size before counting pages
+Date: Wed, 30 Dec 2026 11:59:32 -0500
+Message-ID: <20261230165932.3067508-1-tatashin@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: 7bit
-From: "Xiang Liu" <liuxiang.277@bytedance.com>
-Cc: "Xiang Liu" <liuxiang.277@bytedance.com>, 
-	"Andrew Morton" <akpm@linux-foundation.org>, 
-	"Ridong Chen" <ridong.chen@linux.dev>, 
-	"Johannes Weiner" <hannes@cmpxchg.org>, 
-	"Michal Hocko" <mhocko@kernel.org>, 
-	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
-	"Qi Zheng" <qi.zheng@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, 
-	"David Hildenbrand" <david@kernel.org>, 
-	"Lorenzo Stoakes" <ljs@kernel.org>, "Kairui Song" <kasong@tencent.com>, 
-	"Axel Rasmussen" <axelrasmussen@google.com>, 
-	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
-	"Baoquan He" <baoquan.he@linux.dev>, <linux-mm@kvack.org>, 
-	<linux-kernel@vger.kernel.org>
-X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-X-Lms-Return-Path: <lba+26b353488+e25964+kvack.org+liuxiang.277@bytedance.com>
-To: "Barry Song" <baohua@kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: BE7B418000D
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 7bw9znxxiz6hwinrdf4j91wd8pdrnjgr
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798648975-593036
-X-HE-Meta: U2FsdGVkX1+gVSyTo0w5xkrNnZXozvyKKtK7KfjPeUiucp7NxYxanN/qyg9Qpea8DPa4I7O6g0SbxVNT47xc/+Tqpmrk+BHGEdMhye+0tT/ZNa6s5/WpoSmisaNhN7Qer6nvhdw16SVoFx4ieRVpC/VlMmTjHaXzoJd3NF6pyhUarZcHtlXC84XQQZXMXMOeRXbeRTTfgdy5XPaAeXiLVOqpYuoo2FP+RA9j8AcA0Nc73hCQEm/lefnYbnAvZvSh/ZgCv+HGhPVRNp8uzJ9QCtXCfYEBEyj9ccH8dobDszF88K5Vy+yxhMlA1t+2FC9SmpNr6ZbjpwF2AxcSQx/eOasSSme4uTkPoRMvYeH1854LndCugGR1oWU2rcBEz+66gZlV4kId3+/pn/sQlTQVazrzOI75YcuHE89Kpxh5VNuwmQefkzizLnlLHSFIKiY6WK1hhbO8/s2fVoe432InBYG5kgVxfENIzNlw2PAEGAEfyYU3wyzwWNmPuwKawPdVlP8UA4OrttjBVI1jIzhtDFBD7WdUl/63hd+KRlMbsEllHuibJFNwzU46YWV5wBNizQZvdwkNZ6EEBrzP3BhmWOcLf7BFRQsN6SfrnUhLDJDC3qwXTEoA1B3re7e2LH5vFTAnBhvpzGqEy0OMIBr8toIHfb2jMg7EwPMLHE8x5hCuxoTFvcgaqOpLecKR4EcEPHtW+w4piMXuU+EC2oYzs8ExzE/KoaoGxa6es1lpQ3Zy0fLlBO7/zwWjJSVfj1oLzQ5HQTqrNvUAc1ui59j7NmooYNE2Ag7ebL5N2csbHa+njHgaY5WskLOoXSFAdCBMKjxOsDhU5dsS/yke5aK6snLMuu4YDi/FuQiS0yOQZOdlfKfmQRl9810KJp842Oc609u+TgMrD8y8YJPF8wUowDs0fngj5cRuAigvBKxnKzBi6pPHuoA4ls3m/KzkhlOuVP3Q33taI2NWcrqcqT9
- JmM7k9C4
- dVM9JEv2hSWZRMW9X4kWwnVZBJq1enjo07uYh9iVA++E7ghK/bhFh8E6cjYRRYjjefOFQ2E630AGoZ+Jur0bgUTgAXUxXJebQd8OKvc2gfmB/jOQfGz3BviTHHTNQd3onLNWVKR7qMOXNBsfi88C9HRnZP/webwsPJxWBGXrX+SdsOeHTSaXTYaM3dh8MEOkdnEz8hiiPksHA1yRAnqCQ5HKkyqhd+e8BP6y6hmgi5PO/Frh3x6UgELayGooaqNFvxmz5hca39z2ktLbYGi5nv2Pom/jQMH5X4unoE/hbIq5O0ywd9iqjd4S8K2Z3+2h5yFBr63rlobh3/hYzBEB9n6qyDHegyfnW2ZSCWyxXAlNwv5tVDbPJlgo2xXZp9U7j8SnM51cNKpRDzsEIGvwo+ShSZBvt8WgB7b+2
+X-Stat-Signature: us875xakbwsseuqc1yxtjfm7o7tonndf
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 29FB820010
+X-HE-Tag: 1798649976-686813
+X-HE-Meta: U2FsdGVkX1/K2N733a+vA3CjFuBpWlFGX3z3oIdqSmBeuY5VhyJAr+v576QOPcewvTGD0lW+juk7beNySo5DMfRT1c9Vn+Xcvv6JHuBNL6W/zViqUWpEPdXZAh+6sHZOeelHkZKQYlas06xutAahJgJ2XXznOPJxUOzuT4GBRhBusF/3UGldbdEUHX2djMsgPaCd9RISvqKo0FUNh3odTYVL1Tk4Cy1gufQlVc//gg6QOR6WEfubr6gXs3MGFn/AazLse7uxoMxws0IeAwrgud3WB4csb2sXQxLU0mST7UwHAl9XNH7qbDDVtodtfNu+g2Kk8RRWL4LIxO52Z7G3fA7w9JGpq0ZqFe83bwKqBT2XSQoVXzU8KLWmLSZvuGhSLNbmqz3JmhYEgMPI4N3YIW8HGVR/aoMgObbJzf9+OdXWPXppQF52iieTYb4hXulUl+7qCmk1h68YIDndnt01c2NJSkEq31MK7LM4hmHXzMEag39sjzBugV+pzbsNe6gNSVbgAqo40E06wVdnp+okdBB0NeXLZk2lBuk/TTLPa8VbwCA3WNUI2sWSvqKgEXcVv/TQ4f8vBYy6dMQfqmt/MqMiN4+CUW8JG/TVm6qWIIzGdQDYIrym15vJpHrlQnhtUwK6Oi1JKfNtiW4IBciOfGROJxMtshP0+FrfC45oHtJUL6DnP9fyju0Fu7v2Azl3yQbvSgTiEDtlln89K5r0WCWvRWxSdHNUBy5nHMMjFhHb1k7ZyOJe59w0TFbQSzZU0k7qhxaTH8gDRpOHQipiTuchU1USJXkObLUQaUHXUtktLpZdVzLC5Jj0NRwzN6a+qxKDB7yPoE9IozlMxbjbcmQX6oE86eRMIBWZw0SAcwsSqXUFbgl4ExVfEn5nQqQzSvc3lvTt2gcJjV07Gl6GFAatfjrNvBqCavjAHJlX9SPaEAi4vietDRatLnLz0dJG1XCHtkikRRc22q8o2Dz
+ b2DUoKSb
+ 1ftQba7ZQYY30+xht07mIC041M7JqL6Yy3LU6zqjp1XoCr0Qm4tRB5ahsUV/Txyt0D5PC9OXRn1Oc0y5Y3ONVK3ThtxoYfZkJYzhlFEQLhF79q4gjcj0uG1GdV2qc8USehYUqZ+Ht1a66C3YcXGPgqFXn9sW6Vjy+3kelSf44lrQ2Y7mhRRyh226NJmqzcNClBXAAYsU2eQIcgpXR1BokzIFFyNkDRmKvaXN768aMpJKJ4/C02sCzZFX9wENYHqGk3u2n9p2tTqr/OvJ4IXiG5UZ4d4nmq6h01Mp0zZAk/H3vhoKItfwmj6AClJnldFACdCbgIzZ9ddmuzzu22FFCGGwVoS6X4bCGQH/Iej6HYU065zUF2m++hFTMO4QL1Ee7TJ0A7q0FykaOTgj//w90k6xxscGOnR1XUMwghPIdjPgm/3cnYjZVU5eDYwtFJcvjAy6wQtgQGSvVt8FJvZHh3J4LYmuQ1eMTD0wGwSNPw1+KsF63cpVNlb9XpirOEpxbxi0K
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,95 +95,91 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 30 Dec 2026 05:52:24 +0800 Barry Song <baohua@kernel.org> wrote:
+__early_ioremap() converts the rounded mapping size to an unsigned int
+page count before checking whether it fits in a fixmap slot. On a
+64-bit kernel with 4 KiB pages, a page-aligned request for 16 TiB plus
+one page truncates to one page, and an exact 16 TiB request truncates
+to zero. The caller receives a non-NULL pointer with only the first
+page, or none at all, mapped.
 
-> I agree that it would be good to address the locked-folio case
-> first and look into the extra-reference cases separately.
->
-> There might be another related case as well. I posted an RFC
-> patch a while ago:
->
-> https://lore.kernel.org/linux-mm/20261003054216.9155-1-baohua@kernel.org/
->
-> I ran out of time and didn't get a chance to follow up on it.
-> Perhaps we could revive it together if you're interested.
+This is a defensive fix and cannot occur with valid inputs; it only
+guards against a buggy caller or corrupted early-boot metadata, such as
+a malformed 64-bit length passed from setup_data or the device tree
+into kho_populate(). Because __early_ioremap() already checks for
+wraparound and oversized mappings, checking the slot limit before
+narrowing closes the gap while making the function slightly shorter.
 
-Hi Barry,
+Check the original byte count against the space left in the slot after
+accounting for the offset into the first page, reusing MAX_MAP_CHUNK
+from copy_from_early_mem(). This bounds both the rounding addition and
+the resulting page count.
 
-I'd definitely be interested in working on this together.
+Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Tested-by: Chris Down <chris@chrisdown.name>
+---
 
-I looked at your RFC and noticed one catch on current mm-unstable: now
-that MGLRU-FG has merged, PG_referenced is bit 0 of folio_lru_refs(),
-and lru_gen_eviction() uses the full refs value for tier eviction
-accounting and refault shadow entries.  So clearing PG_referenced in
-folio_check_references() and testing !folio_test_referenced() in
-evict_folios() is no longer safe.
+Notes:
+    Changes in v2:
+    - Split out as a standalone patch for the mm tree.
+    - Drop the Fixes: tag and clarify that this is a defensive fix (Mike Rapoport).
+    - Note that an exact 16 TiB request truncates to zero.
+    - Collect Reviewed-by and Tested-by from Chris Down (code unchanged).
+    
+    v1: https://lore.kernel.org/all/20261224202839.438231-1-tatashin@kernel.org
 
-Looking more closely at the retry path in evict_folios(), it was only
-meant for folios that finished fast async writeback while isolated and
-missed folio_rotate_reclaimable().  Because the check currently only
-filters out active/mapped/dirty/writeback folios, several unrelated
-cases can slip onto the clean list -- e.g. locked readahead folios,
-extra-referenced folios (from concurrent filemap_read(), splice(), or
-do_swap_page()), the FOLIOREF_KEEP + concurrent munmap case from your
-RFC, concurrently truncated (!mapping) folios, and swap-in readahead
-folios that happen to unlock right before the retry check.
+ mm/early_ioremap.c | 21 ++++++++-------------
+ 1 file changed, 8 insertions(+), 13 deletions(-)
 
-Given all of those, my first thought was to track async writeback folios
-explicitly (e.g. via an extra output list from shrink_folio_list())
-instead of chasing them one by one.  However, adding another parameter
-and branch to shrink_folio_list() just for MGLRU retry felt too
-invasive.  So I started thinking whether we could cover most of these
-cases purely inside evict_folios() by tightening the retry check with
-existing invariants, without touching shrink_folio_list() or
-PG_referenced.  A rough sketch of what I have in mind is something like:
+diff --git a/mm/early_ioremap.c b/mm/early_ioremap.c
+index 70d63b7a0c18..1388f051b7b2 100644
+--- a/mm/early_ioremap.c
++++ b/mm/early_ioremap.c
+@@ -76,6 +76,8 @@ static inline void __init __late_clear_fixmap(enum fixed_addresses idx)
+ }
+ #endif
+ 
++#define MAX_MAP_CHUNK	(NR_FIX_BTMAPS << PAGE_SHIFT)
++
+ static void __iomem *prev_map[FIX_BTMAPS_SLOTS] __initdata;
+ static unsigned long prev_size[FIX_BTMAPS_SLOTS] __initdata;
+ static unsigned long slot_virt[FIX_BTMAPS_SLOTS] __initdata;
+@@ -136,20 +138,15 @@ __early_ioremap(resource_size_t phys_addr, unsigned long size, pgprot_t prot)
+ 	if (WARN_ON(!size || last_addr < phys_addr))
+ 		return NULL;
+ 
+-	prev_size[slot] = size;
+-	/*
+-	 * Mappings have to be page-aligned
+-	 */
++	/* Check the slot limit before rounding up or narrowing the page count. */
+ 	offset = offset_in_page(phys_addr);
+-	phys_addr &= PAGE_MASK;
+-	size = PAGE_ALIGN(last_addr + 1) - phys_addr;
++	if (WARN_ON(size > MAX_MAP_CHUNK - offset))
++		return NULL;
+ 
+-	/*
+-	 * Mappings have to fit in the FIX_BTMAP area.
+-	 */
++	prev_size[slot] = size;
++	phys_addr &= PAGE_MASK;
++	size = PAGE_ALIGN(offset + size);
+ 	nrpages = size >> PAGE_SHIFT;
+-	if (WARN_ON(nrpages > NR_FIX_BTMAPS))
+-		return NULL;
+ 
+ 	early_ioremap_dbg("%s(%pa, %08lx) [%d] => %08lx + %08lx\n",
+ 			  __func__, &phys_addr, size, slot, slot_virt[slot], offset);
+@@ -255,8 +252,6 @@ early_memremap_prot(resource_size_t phys_addr, unsigned long size,
+ }
+ #endif
+ 
+-#define MAX_MAP_CHUNK	(NR_FIX_BTMAPS << PAGE_SHIFT)
+-
+ /*
+  * If no empty slot, handle that and return -ENOMEM.
+  */
 
-	bool skip_retry = !IS_ENABLED(CONFIG_SWAP) || type != LRU_GEN_ANON;
-	...
-	if (!skip_retry && folio_test_swapcache(folio) &&
-	    !folio_test_active(folio) && !folio_test_dirty(folio) &&
-	    !folio_test_writeback(folio) && !folio_test_locked(folio) &&
-	    !folio_test_readahead(folio) && !folio_mapped(folio) &&
-	    folio_ref_count(folio) == folio_expected_ref_count(folio) + 1) {
-		list_move(&folio->lru, &clean);
-		continue;
-	}
-
-The rough rationale behind each check:
-
-  - type != LRU_GEN_ANON: reclaim only queues async pageout() for
-    swap-backed folios (anon and shmem both sit on LRU_GEN_ANON; dirty
-    or writeback file folios go through activate_locked).  This skips
-    retry completely for file batches (e.g. filemap_read()/splice()
-    extra-ref, locked file readahead, truncated !mapping, and file
-    FOLIOREF_KEEP).
-
-  - folio_test_swapcache(): excludes non-swapcache anon folios, freed
-    swapcache folios, and mapped shmem folios (shmem_swapin_folio()
-    deletes them from swapcache before mapping).  That covers the
-    meaningful FOLIOREF_KEEP + munmap cases (file and shmem) without
-    touching PG_referenced; for a swapcache anon folio unmapped by its
-    last user, reclaiming it is fine anyway.
-
-  - !folio_test_readahead(): async writeback completion clears
-    PG_reclaim (aliased with PG_readahead) before clearing PG_writeback
-    in folio_end_writeback_no_dropbehind(), whereas unconsumed swap-in
-    readahead folios keep PG_readahead even if I/O finishes and unlocks
-    before the retry check.
-
-  - folio_ref_count() == folio_expected_ref_count() + 1: skips swapcache
-    folios holding an extra reference (e.g. concurrent do_swap_page()
-    via swap_cache_get_folio()), with +1 for the isolation reference
-    still held before move_folios_to_lru().
-
-Of course, this is still just a rough idea -- tightening the check like
-this may not catch every possible path, and I still need to double-check
-the edge cases and test it properly to make sure nothing regresses.
-
-What do you think of this direction?  If it sounds reasonable, we can
-still land the minimal !folio_test_locked() fix first, and then look
-more closely at the rest together.
-
-Thanks,
-Xiang
+base-commit: 1d13ac1521613f14596217d28de93389b3cd2924
 
