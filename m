@@ -1,95 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6214606A684
-	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 14:10:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C221F606A683
+	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 14:11:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hi57F6xo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HTwF7vN2
 Received: by kanga.kvack.org (Postfix)
-	id BF0FF6B05B0; Thu, 31 Dec 2026 09:10:37 -0500 (EST)
+	id E279C6B05B1; Thu, 31 Dec 2026 09:11:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B9A5C6B05B1; Thu, 31 Dec 2026 09:10:37 -0500 (EST)
+	id DC05C6B05B2; Thu, 31 Dec 2026 09:11:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AB05F6B05B2; Thu, 31 Dec 2026 09:10:37 -0500 (EST)
+	id CFCDF6B05B3; Thu, 31 Dec 2026 09:11:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 9261D6B05B0
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 09:10:37 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 16DF3A0C7F
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 14:10:37 +0000 (UTC)
-X-FDA: 85604463714.25.A5FE5AD
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 6157B10000A
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 14:10:35 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hi57F6xo;
-	spf=pass (imf14.hostedemail.com: domain of robh@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=robh@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id B7EEE6B05B1
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 09:11:29 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 31B6B14029C
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 14:11:28 +0000 (UTC)
+X-FDA: 85604465856.08.D1C0EB3
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 97D92A0003
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 14:11:26 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HTwF7vN2;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf15.hostedemail.com: domain of robh@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=robh@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798726235;
-	b=NN5w31f7ekScsTboXe5BCiaMLTkuU9+3745v/yuVL6VGdxnoHFsxt9Ey1WQJ3IWDbwezIT
-	wRPwSN1JevBJrm8rc45FrnAShqlTQYDtezVvEewoiptsU9NRSVOoWiJRT0XFUfimFC1De7
-	Km3pajawCS862P+9THQzgMNHX/Cdkt8=
+	t=1798726286;
+	b=XuQ2dcfnpBA+tu023Rr/synWm0gWCmteSwAiOIREKTDg1KzM6wLloSdZvjSZ+0JdqDWQlN
+	wY+1vwZH7P0VtNnumzx+bTUEGAB8pEnZGeX57h2KMtXEvU0Qd7n/Nr0jXrpwlfv78izci6
+	q0PVAlLGkLPCZP+mWlxFtPy5AhhG9a8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798726235;
+	s=arc-20220608; t=1798726286;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0zEMhi3TWWfrV9Rmtsbc0SotgHNKyKzqJisle4mvUw0=;
-	b=HpQM+7ipmjrcsxyBV4X9b9j9t6FfQZ00wmB+Wr9FVCs/CtmDv32fBuswZYcsxURSg9xiX+
-	gSDyLs1G0YtNfYsNL21LeIfyMMX2w72F7Cf3lp8lSioKG+4UfAXwuPj+nxJWNT7MQd9Pc0
-	sME6Zuy2/zXqz+e2lJaeKdhiQbIPfdY=
+	bh=ZdTtHUpN9quyTgVCV/ILQip6yAswnCAn4DKQ1yjnFOY=;
+	b=Wbl/Nbt108B1YOP3pRtEEq/JgFPPH/MQk5A58u3xEMUkoYb+VrB6Y2CGpkShuaxRgrybLF
+	WWc4Cx/CdbfMaL5fvofXVrHvcCFbc9VuuqzN0auMlZXW5JUh/81SY6DaQXryKf/BxDaeRe
+	s6KN9dqRACnBd8TvY2GNJFMQIAM2jyY=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hi57F6xo;
-	spf=pass (imf14.hostedemail.com: domain of robh@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=robh@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HTwF7vN2;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf15.hostedemail.com: domain of robh@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=robh@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3B6AC43C13;
-	Thu, 31 Dec 2026 14:10:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6272A1F000DC;
-	Thu, 31 Dec 2026 14:10:33 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4CEC860D5F;
+	Thu, 31 Dec 2026 14:11:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EC8E1F000DA;
+	Thu, 31 Dec 2026 14:11:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798726234;
-	bh=0zEMhi3TWWfrV9Rmtsbc0SotgHNKyKzqJisle4mvUw0=;
+	s=k20260515; t=1798726285;
+	bh=ZdTtHUpN9quyTgVCV/ILQip6yAswnCAn4DKQ1yjnFOY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hi57F6xo6HZhbjHx/cnC5JLrDGoQNXOMtI+k1aaAB/CKyw7V3h2i+caGD/GGf8EXB
-	 2coU0130MPF6Atc736vvIV14yZODntJmWWtGdfo+in4bcyb2HZwnrBe1SzbvMgTKqr
-	 5sU8kKohOYox+GT2LXJqfarDI0zhAZMzxzhXgx/J+Ji315clbN+YZK/yNB9vKNjSp1
-	 C5nvv69LPGW2LhA0+yB0M5y5V61EK3ip4HnOsRyiMPA0w5CIaKgD/gpAARCkd5Tfhe
-	 qoyOBu9HGGOI8y+t9CDjBfECscTU50bIppPBDC3W2gXZjL9NHoiOeTywWSw1H2xEQH
-	 1Bn9eT+Qyd7Ng==
-Date: Thu, 31 Dec 2026 08:10:28 -0600
-From: Rob Herring <robh@kernel.org>
+	b=HTwF7vN2WinVZ03z9Wc3ery4QPqwW2GBF3edA1SrDxtWYO/tST1BmjZuyirCd5mHs
+	 79LRg80Zo7JoHVykyCVeUGPl3QboN8eWWHSMfwszb5z8p6dXSrESh1IGU/dopUd7Yx
+	 1qpOusjhlw7Yio3+C04LMde0YMapMX/ArTUEbVY4Y2aEWmBcFCpxxhmXp5bUvm1fCM
+	 QUqZt9qfUtdPBZyz+uZ7B5jVvHVNdHiKA9u5XFIpipeKEspr86OzaA6Wk8KdJd1lci
+	 3zJgtN9zjZ28jVfGCmODWPB8+nixSDPUpK/VY33hFPS1zKH915d+9BQBAQAWENUxuk
+	 P9obHXMPSaO9g==
+Date: Thu, 31 Dec 2026 08:11:19 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
 To: Pasha Tatashin <tatashin@kernel.org>
-Cc: akpm@linux-foundation.org, baoquan.he@linux.dev, pratyush@kernel.org,
-	rppt@kernel.org, saravanak@kernel.org, devicetree@vger.kernel.org,
-	graf@amazon.com, kexec@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	liveupdate@lists.linux.dev
-Subject: Re: [PATCH v2 1/3] kho: read 64-bit subtree properties with
- get_unaligned()
-Message-ID: <20261231141028.GA358042-robh@kernel.org>
+Cc: saravanak@kernel.org, akpm@linux-foundation.org, rppt@kernel.org,
+	devicetree@vger.kernel.org, linux-mm@kvack.org, pratyush@kernel.org,
+	liveupdate@lists.linux.dev, graf@amazon.com,
+	kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
+	baoquan.he@linux.dev
+Subject: Re: [PATCH v2 3/3] of: kexec: remove stale kho properties even
+ without kho support
+Message-ID: <179872627904.370765.14453330656405972955.robh@kernel.org>
 References: <20261230185325.3308678-1-tatashin@kernel.org>
- <20261230185325.3308678-2-tatashin@kernel.org>
+ <20261230185325.3308678-4-tatashin@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261230185325.3308678-2-tatashin@kernel.org>
-X-Rspam-User:
-X-Rspamd-Queue-Id: 6157B10000A
-X-Rspamd-Server: rspam03
-X-Stat-Signature: zh7iejsbbtetik48rndr58z7iwmfdrc6
-X-Spam-Status: No, score=-6.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+In-Reply-To: <20261230185325.3308678-4-tatashin@kernel.org>
+X-Stat-Signature: s7dsg1fumak5gcg8695z9n1ut8n1qpmr
+X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798726235-403211
-X-HE-Meta: U2FsdGVkX1+rjJKiulWZlbBLWsm6MfWjzOH0b3nOtLdjVIo+9otembmPEe3HkMD9BA8fe0JLzwAmN716X4EpX9iSdRgnpdSsSoI51OlbRetRFw/YUL++882p3h2cuZ1Uxwl5peFlqf7JSjxH3RWO5V8YU7yMdUELpwnndRAQXoSW5TZ6e4WJswcrHTUCMP2Gh0ghjxDYidin7f/O+xTIgDcT02cJDXdeICPI/q6I4kfU6aGStwasCqVtL8JI0OvuWnJmj2NxP+6RzArl4h4uCPu/wWhUJw6CuhR0h5ZDMPdoxtCFSbClIvY2lwOGGHfshgxxgiDxxaYGQni9OYAAMI4WH64+uV8OEYcQ6L1qW+VeqyZY0fZrgJLvURFLJL/gidhqB6lOdNaC7PB471O3UkTmkxYb7uRlm7uP/dhl3PZH8gEchDalNbEx/ppN8ODTq0msPv+cvlpFJJV3H2TLptBi7j8IyE5ddqI3iMxLdNK2aQALHseSVnSW2x6/3ZADH7YnRC7BDwIYOwAEgwkQaJ4LO5HKNyQAiJMKfqCRO1jZHKrkgA92HxNq4zH5DvWuF1zOB+3l3odoDvaoWsi+9jCIM6w3PFuh7MM9LCnqk20uWt03TzxpNIHPNcBd+l+9Eudx0kYryRhmPBUPJZNgyv30NinJ/0t8Fy+Q9jkWhTJ0TzChU7TbiIzrT5krgFnaR2rf6Mfkin3jZrzrLYdnh8OYNquGlxwB/WIGzesMQ/FyIyoglQfzuRekd/LtmDNmz+YHL41L/zurkEN0EqydpNxrKgkWDLeZv+EThrNn3TNfkNJbpOTqDVEwZsbZS4Nty+LPRj65zKgXKB/gOsnEdqEL5asbEHyOlIcfHy0ZA2ssX80Kik/+gMleMDPtRVXG2bZme2Vwt8ccJcXB2F3M1tLyHRrdcZv6e28s14cEuuNhiCT87oGHwoA6Ldy0oqQFmUem7oqAYk9+3Egr+1u
- M/7ppbvq
- OLIVV2Uv5RKCap6yZQe5VErn9qvas2C/t1XLn2UTxFf82FDvNP5SsDdQb/9mO0OO1qVLdz/IoIFRQD8MUk39LfjKwjRbTMr3Z3tJbaeRyT2VScVQFQlw4zRNykjba88B5RtE2w/mOcz3UX4yXUPbDoFBEGWCgFTkz3JsYKQaD1lslUZ1wWK2JY+Jl7S3dgZU14MZUqwf3+G1w52WPDWkIukh0CTbZYVM8dMBNkpPEgfu3g5ezt8Abbna0nKAuwf+hSwKy8hC1/2kA/7P/WXeCVKldU4+0eS4XHcw/LfE0/7Uz3sD6h8EX3vnM6MwxIE6cJusLHo4bnO2bCfccSOwrlISXdPduuz3JO8Nk3zrrBdqvaOT8lbVt8hf1weNXZw9sB7bZEQ5GSSgKdVBGh3olRmTss5pk5prpmxm4IOde1nkhmgrdOgdjytNH8Zy4H/aAEJnmEUPayRaelaahVKDZibcJTYeOyX2f8iQDLaiAj7S5fsXvFqSQBzzpnbI4fgTeNNCERW0Nn6SX1lkGPfAvnnsMr/T2+atOrp1jzYCkUf+4Q1I=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: 97D92A0003
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1798726286-155424
+X-HE-Meta: U2FsdGVkX19si08ACF1YDmlHeJDhxBnLKXX9O81bNa9+/MMeJXLHVtITgaySOzTNM7DmRDI0TwP/hB8tqY7wcKlIwPBR0n0ln6napVCwm0qQgDsAkZBQdjz1+vjiyJO2S8P+I+/AJA731VS1np1ElA4N80UQRxc4yXqmzcO1j5W+lzMWCz1gDRus5oJ7vd7YdJKQCUkqUhOrH+1GaP6sS4iCmXiWouaM/9dkhG2wPiOhUPf7V/BcC2e5W18zSaK9TH4nh9FgfRkOAJUvt3d/X+Wb0JDo6saKMnoWm0GXOddR8pSFgbIAA8pM7pF6v961M8zLFFBtDCQ9om1nb/yRSK5syFZ3R3PXznh/hGWCe4O+qCk2TsMdAHrDVnf2koqbGEf4EWRh1GTcHUruKGRIWXP1MCBbHQntuBA2A+RcxIBkg8RI6sFJcI4GKAAbaEeuhS+ABrD+l01j+9qCPZjY4CvT8mctswF4lQ8Cu9dJPrHE9+hwDzCGzx2QGsjqAn+cXKVJ2IIK6C045nGH5kfCJ+gHTG8ZV/VDKHxz2+huzFw3fyN3a0EyDMhIYFgBYlTG6GfK3T0n+qdf8SxRG5ob63h2NyArDdId7A/0vXLXtDliHcVzLTeNMKsIb9wC+rHL90BQPmp8SHiKDNtGaJy0rHwfqKWbCZO09JdZjnZ9BM+CvAo3K/Q6dDgJx1O+2hrX8XDRnDR/s3qrelYx4rK2eK0E972+lnW9lsGyPmnaApGN8EVd3hbInH9nYffQkPrF4Grjbg4g1G4adHuCD+skPOd3bRppg7yqxuXAvcUlqdV4a8U9+J5OW4dxXhz1LD2Qf4+6Fm2CHB7+3muJE5lS8EZalcdpIJJv4xg3e5qEKfL4obzuG+zCzaC//oedt1P4iaGB0tyE7Bppq5FIWiDSJIGJbSJ2Whg9DgoekO9T8keHZecqpHDe/ldqE/+mCGUhoIIuC0d6c7NQqwuMudu
+ mLZCnCy7
+ AzJZkbPGua15RfkgwJEfLhZ+CLle5UqfYdxlYfxHp1mIyTNezvIgcFEfi5/A67vgJ0J8vbmqnHrlNKXbJ4Cp733CV+kpS/HgWf6+SJfDurmk+JcadmhbhDaTv2lEarUHJUa2BR7rrKZi+xn1R1qbj6TiX65ExvYKjUaa1emcKFNxoKC8kAn3R2ip8NU1x+EwV/+GU929q4GQWoa3QeeEXQkrR2M7qZQR3kMef/22TzvJgmr+YnyBdAc7K4O9g9qhrt6RfYKQCDUxPRrN0Xma3d5WSZ9dEnx//hkVgLJkheTeoaj1mUl2EndC2ZKKcluw6GCl73v5pGKfuHUEV6jleuBv6Dv4LQwYzookeZfkxNcEZ6CxidMLZHgAfc9N1IHvEipWsRw4ZAaDU0S71BTmhXZTccYRHEfTACuLa1rWHZ4uloFzJUqC3CSlxP3nUoUKYOpqYnSUOxmup2v5nwwulbgpnloEvKS52FnPeuqmv2bx+Psr+8Po0pqlBBOrC3ZlxEuDW6jk3G3xFqHqkeGmyE02sIdrzSymWwnYD
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,22 +98,25 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 30, 2026 at 01:53:23PM -0500, Pasha Tatashin wrote:
-> The FDT guarantees only four-byte alignment for property values. The
-> preserved-data and blob-size properties each have a 12-byte header
-> and an eight-byte value. Their values are 20 bytes apart, so one is
-> always misaligned for a u64 load.
-> 
-> A regular kexec with CONFIG_UBSAN_ALIGNMENT=y reports a misaligned
-> load in kho_retrieve_subtree(). The same access can fault on machines
-> that require naturally aligned loads.
-> 
-> Use get_unaligned() to read both properties and to compare the saved
-> address in kho_remove_subtree().
 
-Sigh. Perhaps I should have pushed back harder on letting this be LE 
-instead of BE like standard DT. Then all the standard access functions 
-which deal with alignment and endianness would just work.
+On Wed, 30 Dec 2026 13:53:25 -0500, Pasha Tatashin wrote:
+> A kernel built without CONFIG_KEXEC_HANDOVER ignores the kho
+> properties in /chosen and can reuse the memory they describe. On the
+> next kexec it copies its boot FDT, but the code that removes those
+> properties is compiled out. A third kernel with kho enabled can then
+> try to revive state at addresses that no longer belong to the handover.
+> 
+> Always remove linux,kho-fdt and linux,kho-bootmem from the copy. Add
+> new properties only when the current kernel supplies a handover.
+> 
+> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+> Reviewed-by: Chris Down <chris@chrisdown.name>
+> Tested-by: Chris Down <chris@chrisdown.name>
+> ---
+>  drivers/of/kexec.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
+> 
 
-Rob
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
+
 
