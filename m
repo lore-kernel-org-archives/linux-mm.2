@@ -1,95 +1,85 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4363F606A695
-	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 03:22:54 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BvLI1V/t
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2FE5606A31F
+	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 03:36:21 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 57B126B05B1; Wed, 30 Dec 2026 22:22:53 -0500 (EST)
+	id 437846B05B0; Wed, 30 Dec 2026 22:36:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 551986B05B2; Wed, 30 Dec 2026 22:22:53 -0500 (EST)
+	id 3E86B6B05B1; Wed, 30 Dec 2026 22:36:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 48F3F6B05B3; Wed, 30 Dec 2026 22:22:53 -0500 (EST)
+	id 326B46B05B2; Wed, 30 Dec 2026 22:36:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 2A1F06B05B1
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 22:22:53 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 919F81603F5
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 03:22:52 +0000 (UTC)
-X-FDA: 85602831384.07.B3348A2
-Received: from out-106.mta0.migadu.com (out-106.mta0.migadu.com [91.218.175.106])
-	by imf14.hostedemail.com (Postfix) with ESMTP id A91C4100002
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 03:22:49 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="BvLI1V/t";
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf14.hostedemail.com: domain of hao.ge@linux.dev designates 91.218.175.106 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id B0C896B05B0
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 22:36:19 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 150CC40C87
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 03:36:19 +0000 (UTC)
+X-FDA: 85602865278.02.E9915FD
+Received: from out28-197.mail.aliyun.com (out28-197.mail.aliyun.com [115.124.28.197])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 36F821C0007
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 03:36:15 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=none;
+	spf=pass (imf18.hostedemail.com: domain of victor@allwinnertech.com designates 115.124.28.197 as permitted sender) smtp.mailfrom=victor@allwinnertech.com;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798687370;
-	b=zqFyrm1zzl6bP5m/YYULrz+n1W6vBmI2iVaKOrQfrrMb6JYTZpGiBhpPI0+VDiz+LxLQOr
-	C303OMDVo9KJBwXZitueYGTIvsc5SF7BqoKrTkv9ERIfYZdfcciE0WXBoVTkNW8oDOTsie
-	ggCh6nxlXac2qsRSgQlu+W+yWKyGSQY=
+	t=1798688177;
+	b=WSyfe0ibsT647zQhSyyr5txNM4b5LPqAskIYkBORbHDaTqgIE+vnduWZZUCQmyr4FYEBxi
+	Qh5+rt87T84NHZ1J9cT7ZTUJ1uu2ExSzNi8HQYOVjIhB2Qa92CTOWovVemrH/NYZUQutql
+	WrkEjwiq3U83GKxj9whDZZSZE7k9UWA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798687370;
+	s=arc-20220608; t=1798688177;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=AxSi47gVh3Jq8Kie2dLV3tuNzC4EhKA0p5ZJmAxUPOs=;
-	b=GnII6hGf1YY+phxVCgPn+VtucdeCbbnBkUYOdyBpebLgstjJhrN5r6t3tqrzLlqmrJcLwG
-	Z68plGP7ZC43OwbLzUa+N3jHcpSX/zR+43auHfLbT/Pjqj4fWeqhxj/7ao305a43SeSXP8
-	awdxaetoD+Ssb2TKTBl1d+NytuTvvpA=
+	 in-reply-to:in-reply-to:references:references;
+	bh=NwI5LO6UO+852Qc7aiXhwfkuD7uPTlKFv7/N54BYRUE=;
+	b=wJiOXRCVaIauuaRijamHWqE9bGSYaE8y2O2cG1fGcX6GYJPdF1pvDyeMAMHdTRMm/Hfkpp
+	IYkNC8Jk/Q7CLV3nvzUMMq94bwbkKyFFHy9LphHxptv06adwJKa27FzbUromLA5x4n7eE/
+	apwRwn1mnQI8+HYSnkLVQ7VxSYtP2Hs=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="BvLI1V/t";
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf14.hostedemail.com: domain of hao.ge@linux.dev designates 91.218.175.106 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=pfZdIODVbuocDcGAemotrWoIsBHIkBFzHY+t80z6yW8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798687368; v=1; x=1799292168;
- b=BvLI1V/tO/ej3uJbTaNDaZ5Dolp44mGWp4TQPRT0LDW2doQToGjIHLIgxXWcg7XGzfrh6Yq+
- CkPxbJd5EO6fENJX9XnhWc/0fe/67rxO0wZuPjTEFkXmQzydyOlHsbgc49LmNAiWUVxn6jimLWs
- 7Lo+ndMdikpNHRTmwlVcM1zQ=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 73b00636f6eec52d;
-	Thu, 31 Dec 2026 03:22:47 +0000
-X-Mizu-Trace-ID: 73b00636f6eec52d
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <fa3d4a0c-577d-4e91-a664-c1d57dba1ecc@linux.dev>
-Date: Thu, 31 Dec 2026 11:22:35 +0800
+	imf18.hostedemail.com;
+	dkim=none;
+	spf=pass (imf18.hostedemail.com: domain of victor@allwinnertech.com designates 115.124.28.197 as permitted sender) smtp.mailfrom=victor@allwinnertech.com;
+	dmarc=none
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.515245|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.105196-0.00291028-0.891894;FP=5328542659988373225|1|1|8|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=victor@allwinnertech.com;NM=1;PH=DS;RN=10;RT=10;SR=0;TI=SMTPD_---.ka1GvEz_1798688170;
+Received: from 192.168.220.176(mailfrom:victor@allwinnertech.com fp:SMTPD_---.ka1GvEz_1798688170 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Thu, 31 Dec 2026 11:36:11 +0800
+Message-ID: <7e46cd1b-242d-74c6-d9ec-435ccd677869@allwinnertech.com>
+Date: Thu, 31 Dec 2026 11:36:10 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/cma: use debugfs_create_u32() for order_per_bit
-To: Xiong Weimin <xiongweimin@kylinos.cn>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>,
- linux-kernel@vger.kernel.org, David Hildenbrand <david@kernel.org>
-References: <20261231023059.1446106-1-xiongweimin@kylinos.cn>
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:91.0) Gecko/20100101
+ Thunderbird/91.9.0
+Subject: [PATCH v2] ARM: tlb: make pmd_free_tlb() a no-op for folded PMD
 Content-Language: en-US
-From: Hao Ge <hao.ge@linux.dev>
-In-Reply-To: <20261231023059.1446106-1-xiongweimin@kylinos.cn>
+From: Victor Hassan <victor@allwinnertech.com>
+To: Russell King <linux@armlinux.org.uk>
+Cc: Will Deacon <will@kernel.org>, "Aneesh Kumar K.V"
+ <aneesh.kumar@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
+ Nick Piggin <npiggin@gmail.com>, Peter Zijlstra <peterz@infradead.org>,
+ linux-arch@vger.kernel.org, linux-mm@kvack.org,
+ linux-arm-kernel@lists.infradead.org,
+ allwinner-opensource-support <allwinner-opensource-support@allwinnertech.com>
+References: <9ce3a23c-6481-2b4b-afca-8502607ef1ea@allwinnertech.com>
+In-Reply-To: <9ce3a23c-6481-2b4b-afca-8502607ef1ea@allwinnertech.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam11
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 36F821C0007
 X-Rspam-User:
-X-Stat-Signature: 9ksbgs36srcje4dewtuuffu6eho5xxrq
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Rspamd-Queue-Id: A91C4100002
-X-HE-Tag: 1798687369-721729
-X-HE-Meta: U2FsdGVkX1/TDD2zUVsToS9Y/wspBGKZjgw3lTEVLK/6n8xhaD1iRkEPs7GiqFsojJa4bIOHyRB4B9oyhey0LqA37UQNZhq6uAPLrWwcr8JhE/RDALVrckbp+PphVvUmb0GbUKM0QdarcTM90ZlCBGLuiQsZYCmFPTggIfDBDKxLE1R9Xlhl/EgYo6SpKeDtEbdfIkR+a/fMzazEYnJ761U9HS5FFPNnBwwtaptKqEK9NGd0o95XttD4F6jxGcXk5CeBjELEDrXbMd2/wUzhhCrwkLH0S9xqN3HwP5U685wT00bwaACrSm5KmTqH/A/3xTCy4UXyZUQvV5bsZNFQeIFf2edYkPECt4JYaz/C1jelhvCo4eqe5BGXbQ9wNZ35bEAKmyo5FrCSTkDDWhaX5z8Uum2xHJe1tdFZpNfi8OJ6cF2Rk9VYu8d8jnYYGHCM5Z2uxqk9v7lfk6pWAnbfSxR1MPkZjty0JmWyounYlZcR1C1z80DP0pcuwdvjpxKVwV+0AsHIWWvVvYI+vzUKD4ZZRv8RIeVBWBtcQrRINGIs+sJEl1zC+TQ3TQ3B13yUciWBW/1HNQ5Bx272N36xR4LyUiJUxoiIKzF0eShg9za2yCfAxVtmXFxWMSnwj9MaauJ+tkj0zbKqOgddwXtTcK8MFsMUETrVOJbKwBb2xpvQXnO0qWkJ/a2wCAV8QaX/qrqV7PPeMLs2h/c1mOipVGlnRtovv0qDn3gjbz1m1Uu3JpzhTPJd8VA0jLl+644RU6OHYSNmugmtoldm43wAvB1UmOpHHhX6Ov32vobP3TfybIhqVyE944TKcmlWXfdOnfkVn0pgxaYbhGY32565PYk/ZENoB6B/zWYL+VYeDOPUoNQBGYq/LZDlABJcw7N4n7dzz+vTpqCnceeq7HjePLRVL8P0K0p/IR7fwK0psJiEHZtcM3VFYA8UyCiMjLl30ITzvSLQ+NBNKk5MMwq
- ywxr8/dg
- uksE7DBz0XSl5/Gv9kjoV4rW4sbnwvqvIRbMz50LRgZEheDUgpM/7794u/F+IXp2F5LblfcGye5FVvshWBn8Wc3Dk5d1P+f27+2awH3ZhCvArHDOxxzca5etgbl5AzkxTcMs2LAKchpnmu/2RGWoFgTWZtLjupgNVmLvMNf0xmgjyyz1AjB6KKCK9lIHbV7pRnoweGHjk3dEd/oEELfF8CnQt2ikVz5oCxd8Nxja3DZsykgp9DlFC1rm4gQ5J3jB3iRcruYCddlzQLxcegHhlXcNsdDArkx8R3J6dMCQGPILlV/zI48Hr7hhZkjkRwBGWNeEC6Njq3QpzCXQ5GqSfb6E+dlC49/UEihF1kEUBh3SCJT6BAyZbw/wwu1Sfsgpg37/Knu1BUKUgakNJxdJQ4dLDPCLSvmmxAcsK/UafSrSJ17AA1S4j6GcVYk1mBG19iRXd1c2HbD8RMhn3KEbE04mQTk6I+KCuVsNK32p48pU+ANqP2ueNwslVJFGkh5efYq99WkUONtvl3hwU4Y6n4RdH/g==
+X-Stat-Signature: 3nio51t7idfbfsms3qbpjfnrgch54u4j
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798688175-602494
+X-HE-Meta: U2FsdGVkX182LuNLosudMy7j7zrhO9svNx1WRGC6xgdKpQ5TBrk5NmmgaOWCl3uqjkavDgflR8A6GyTRko96JgI1X6tI8GJqtnJCFQjOMbIWDcub1Uazm/u4fucdn4fFJl/pNbfv/inhqIBo1WxnZPOHCFpdOC0n1mOYNr2AiPu7yq4YvKNwSKd/Gxbd9nGb8u7gm5+GsZ//by7cX7VaHw/NHikIeXVwKqIVGQWsz1Yf0KpeXIueYvWxlZKaCa1OW2LB4/408HIKl4BgI/HAvguvZodPOV2plXEKXAOFnQubLk8DZLd2rAoO1s1wut8eyADQi9Q261VWcObk9wSM/vk+cHLAzMel/OmhRZ2c6rFXVDth7I8HLGwrw7K25psXHZl5D2MrD6uw/w/Yfb32rfnchNIauMcmvWqRgW6thyUT4ADpY+dAiGc4KELmsDA+OGpTpmxpCXMcqUHuJlmMR56fqZ513bZ0TQfzmF7vLabK7P8GUwrXA8VEpCufCthP0RZ+7tiOWQomdEx62due17q1D5JPvZlVYoWa5bGuOuhxX6xVBSIHgQkukxq32CpcAgIGZlLNPJZmsFuUyPg6TOFr9fwnFxStknKPcfHbeohu5d1AFxRfpVndnDvG6+H5O1HaZe0T2xVWZr/ODeUXYEMECp/iiM/MhufCXpjpz/twsIhvCfFOuyl9peMXRthAot8g46tT6RwT9rl0zHi43O/zkMDtuUYRg++vxQgNSfm/sSrRFkD34aGjlOxa6eYxhfiT94+rGCnn+/ET2G1QUykan08CBTm8hnSm9Y1EM5PHL/P06cgJoEOQQoagpgRiY70DwXpwqnGajkwl6zUuDnfhp6uRvpAxAziGnlgBWo8DF+LIpm1b0Zq3m6mom8lQm0szgSiRkdY9L2YFJmKZb6sEQ0HY23vFqXl2DhEHbuwMCfvc4n9ZhEZdunEPSIdJi3tGCV3n3xq3xkaGdvV
+ sUsM9aZl
+ YiPyT192ChoWo7885K6jX3vgCEzobqUT+4+Y8Ki8xvx+GX39HPlz2gCI/y929/qgpAFdS1+a8wizVumjIDrOZGu1Jn5xHOWwbN7kqjAZdQyGF4KSetiA4+5sKvxWRUqQSZ4BjC4CkWI3xF3tSUXeApfw7uPNv5NclE/IT9ACqET58VvQxiq8OeNyi+3/GeNBRZVwkpa71T3A4rdBeqRaniD5wfd+oc8ntRJoPR3j6mCbHk+qDTj3yhFaNyTGQTlXFudbavVE5UM72cpLAL++PDM9OAySRPDGdyHq0FAdqGdyeSMzYsoX65aTh/YdCwU5SM9OBX4q79YuualBw5lBtVPEVbA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,46 +88,71 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+With CONFIG_ARM_LPAE=n, arch/arm uses the classic 2-level page tables:
+the PMD level is folded into the PGD (pgtable-2level.h defines
+__PAGETABLE_PMD_FOLDED), so there is no PMD page to free.
+
+free_pmd_range() still calls pmd_free_tlb() once for every fully
+covered 2 MiB range.  ARM defines its own pmd accessors and so cannot
+include asm-generic/pgtable-nopmd.h, whose pmd_free_tlb() is a no-op;
+instead the call resolves to the generic macro.  That macro marks a
+cleared PUD, sets tlb->freed_tables, and calls __pmd_free_tlb(), which
+is an empty function without LPAE.  As a result,
+tlb_flush_mmu_tlbonly() does not take its early return and tlb_flush()
+calls flush_tlb_range() across a range extended by every covered block,
+although no page table page was freed or cleared.  On ARMv7 this calls
+v7wbi_flush_user_tlb_range(), which issues one TLBIMVA per 4 KiB page.
+
+This was measured on an ARMv7 system (Cortex-A55 in 32-bit mode) running
+Linux 5.15 with CONFIG_ARM_LPAE=n, using a populate=0 mmap()/munmap()
+microbenchmark: a 16 MiB anonymous mapping takes 79.6 us before the fix
+and 3.5-4.4 us after, while a 32 MiB mapping takes 162 us before and
+5.6 us after.  A 1 MiB mapping, which covers no complete 2 MiB range,
+measures 4.8 us and is not affected.
+
+The affected code path is unchanged in v7.4-rc7, on which this patch is
+based: free_pmd_range() still calls pmd_free_tlb(), the generic macro
+still sets freed_tables and extends the invalidation range, and ARMv7
+still issues one TLBIMVA per page.
+
+Make pmd_free_tlb() a no-op when !CONFIG_ARM_LPAE, matching
+asm-generic/pgtable-nopmd.h.  The real page table freeing path still
+uses pte_free_tlb(), and the LPAE path is unchanged.
+
+Fixes: b78180b97dcf ("arm/tlb: Convert to generic mmu_gather")
+Signed-off-by: Victor Hassan <victor@allwinnertech.com>
+
+---
+Changes in v2:
+ - Add Fixes tag.
+
+diff --git a/arch/arm/include/asm/tlb.h b/arch/arm/include/asm/tlb.h
+index ea4fbe7b17f6..543952c51e5c 100644
+--- a/arch/arm/include/asm/tlb.h
++++ b/arch/arm/include/asm/tlb.h
+@@ -27,6 +27,20 @@
+ #else /* !CONFIG_MMU */
+ 
+ #include <asm/tlbflush.h>
++
++#ifndef CONFIG_ARM_LPAE
++/*
++ * With the classic 2-level page tables the PMD level is folded into the
++ * PGD (pgtable-2level.h sets __PAGETABLE_PMD_FOLDED).  We cannot include
++ * asm-generic/pgtable-nopmd.h because ARM defines its own pmd accessors,
++ * so provide the folded-level no-op here: free_pmd_range() calls
++ * pmd_free_tlb() for every fully covered range, and the generic macro
++ * would otherwise record freed_tables and widen the TLB invalidation
++ * range for a PMD page that was never allocated.
++ */
++#define pmd_free_tlb(tlb, pmdp, addr)	do { } while (0)
++#endif
++
+ #include <asm-generic/tlb.h>
+ 
+ static inline void
+-- 
+2.50.1
 
 
-On 2026/12/31 10:30, Xiong Weimin wrote:
-> The CMA debugfs getter reads an unsigned long, but order_per_bit is an
-> unsigned int. On 64-bit architectures, reading the field through the
-> generic getter can also consume adjacent bytes and report a value that
-> does not match the configured order.
-> 
-> Register order_per_bit with the u32 helper so the debugfs read uses the
-> field's actual width. Keep the existing file name, permissions and
-> decimal format.
-> 
-> Tested by building mm/cma_debug.o with CMA debugfs enabled.
-> 
-> Fixes: 28b24c1fc8c2 ("mm: cma: debugfs interface")
-> 
-> Signed-off-by: Xiong Weimin <xiongweimin@kylinos.cn>
-
-Thanks for the patch. The same patch was submitted earlier and is queued in mm-new.
-https://lore.kernel.org/all/DM5PR20MB213466DD20C3082D6CC7BC2AD25E2@DM5PR20MB2134.namprd20.prod.outlook.com/
-
-Besides, it's holiday season:
-https://lore.kernel.org/all/78c81b25-b867-4825-babe-329090390415@kernel.org/
-
-> ---
->  mm/cma_debug.c |    3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
-> 
-> diff --git a/mm/cma_debug.c b/mm/cma_debug.c
-> index 523ba4a0f9f7..c25ed495cb73 100644
-> --- a/mm/cma_debug.c
-> +++ b/mm/cma_debug.c
-> @@ -170,8 +170,7 @@ static void cma_debugfs_add_one(struct cma *cma, struct dentry *root_dentry)
->  	debugfs_create_file("alloc", 0200, tmp, cma, &cma_alloc_fops);
->  	debugfs_create_file("free", 0200, tmp, cma, &cma_free_fops);
->  	debugfs_create_file("count", 0444, tmp, &cma->count, &cma_debugfs_fops);
-> -	debugfs_create_file("order_per_bit", 0444, tmp,
-> -			    &cma->order_per_bit, &cma_debugfs_fops);
-> +	debugfs_create_u32("order_per_bit", 0444, tmp, &cma->order_per_bit);
->  	debugfs_create_file("used", 0444, tmp, cma, &cma_used_fops);
->  	debugfs_create_file("maxchunk", 0444, tmp, cma, &cma_maxchunk_fops);
->  
 
