@@ -1,95 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 84B15606A686
-	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 02:53:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B629D606A683
+	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 02:53:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kuacNLUA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m706C4jT
 Received: by kanga.kvack.org (Postfix)
-	id 735266B05B3; Wed, 30 Dec 2026 21:53:48 -0500 (EST)
+	id C3E7E6B05B0; Wed, 30 Dec 2026 21:53:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 712D16B05B4; Wed, 30 Dec 2026 21:53:48 -0500 (EST)
+	id C15566B05B4; Wed, 30 Dec 2026 21:53:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 622566B05B5; Wed, 30 Dec 2026 21:53:48 -0500 (EST)
+	id B528A6B05B5; Wed, 30 Dec 2026 21:53:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 2930D6B05B3
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 2662A6B05B0
 	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 21:53:48 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 8A4F41601F9
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 83E4A1A0211
 	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 02:53:47 +0000 (UTC)
-X-FDA: 85602758094.10.D471FD5
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf13.hostedemail.com (Postfix) with ESMTP id D448320006
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 02:53:44 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kuacNLUA;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+X-FDA: 85602758094.04.5288F26
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf15.hostedemail.com (Postfix) with ESMTP id C970BA0004
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 02:53:45 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=m706C4jT;
+	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798685625;
-	b=3WFJwqIbFrXiMKl4iG/oBm/pp5MvDv/fEh73WLQSne/C3l9cpcce2DEyaZf4dplCPzvmAH
-	0sEB+f7+X5wPf9jnv7pDlzgyw01pWeV5pqdYIVqMXl4Fj7NEcwmCsoXv7j+uhzoIBR01RW
-	oeyz1zPnSu4CixPMoYZWaaEENNtwNQk=
+	t=1798685626;
+	b=SnOFT+Wv/B0+5QB2nda5+UxYZ5DUHrIshymUt4VivJbofOgboNzL4Oh5k0zAUjrBl7Yc+n
+	i3A71Fy7Ob7qJ6oZ2FBETyEqmNmBK+cc5Nhm6Hgvsjv7yqfmKmiWNJvv5Y2Cmt0N5NR5+e
+	7m+Qn0BDPrSa7iPXJHrUDGrlyj6Zn9Q=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798685625;
+	s=arc-20220608; t=1798685626;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=LSELe560PIG7MM9l9vXQLFmUKIJ1ZRu9sCe03iQHiHQ=;
-	b=zU9oHV78g7v5JG4+6t9fDorUDmuInLpCa9HRC0mP17zjn0ZxsXhk9NY5SvvnpDgk+om+5x
-	13aK3axuJRy+Oy4EeAVlZ5UI4/kh0cOuarQv4EJ4uzNXJdjUiQwb6/LbRrveCcL5SSQFFj
-	jsfZNaTJJoqIfGJKU4tOAkrboprkP9s=
+	bh=E25OcTpvMa74b760YsIVTGILHDbGAhEq12Sms4+rr84=;
+	b=a4kD0Tzp0GztnFrUL0qc0mYT2fEwa2/uz/P9jXb6BGXwvhWqppuPwHrBNdN+d/WfwgZZgk
+	MuPPupQcJBGl4ET+xMVSrlGzW92M+cxxM5KdiqOd4zc4rJf3CSCKSrPQvAGL7KfINeAynJ
+	9mykqjz3pan9LKT4kN+9bUf9KsJo/QA=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kuacNLUA;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=m706C4jT;
+	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5AF26600DC;
+	by sea.source.kernel.org (Postfix) with ESMTP id F35E14327D;
 	Thu, 31 Dec 2026 02:53:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B09BD1F000DA;
-	Thu, 31 Dec 2026 02:53:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 812C81F000DA;
+	Thu, 31 Dec 2026 02:53:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798685624;
-	bh=LSELe560PIG7MM9l9vXQLFmUKIJ1ZRu9sCe03iQHiHQ=;
+	bh=E25OcTpvMa74b760YsIVTGILHDbGAhEq12Sms4+rr84=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kuacNLUAnSfXpBw/aODA84/cYcEKUkZIbexwL/rYay16UZNy0yqpt2CsFBL8mg8M0
-	 nHGU9/8Gem30P4GW3thPhUgU+9r3DzFjsNuDC7992qfKPgBSspJdQRth5LXVYw2V4u
-	 Gfsp2EtwajW82EnovZLqi6paMQfD7VnqpurBslNyXqoPWIdKaQSEmkKBjTP9tI/+6s
-	 LbHJL23fWJvTAbE+SGB+MLCUyb1GNnWyt7ZRLHeaF+rDE1doc7TRvx+Ex0t3B4Y/fw
-	 feisQYiL3rNNZygoPZbKiAEnnMsJ6QG5X1LeKqG+NENc3SM0BrRwwXf3O280A2CVdD
-	 5yGehubb2cSdQ==
-Message-ID: <sashiko-outbox-293509@kernel.org>
+	b=m706C4jTGqICEOe5nZ8PwbBpjMHltn5APZA6Y2Bk9p1M/qQxrcyr+3FYfyk8OzzQi
+	 vvZThoj/wLPdnorH4KJZ5bRrrN7va3a7ONJZBcSZ+h2q+5NGJMCgg6HH/SXxnfOTG7
+	 D2HUUhIpmSQoBU5zZQsNXE/rqoBBcILlTcDwlBvbmtaJsPHulHQrfIiOWp0mJaIJRh
+	 hw6B3OI45n025iLrr3/3b9QkCnEXSqLKcxJ44GfP0iF1vRpvljxS5jE6MQVJAULDAC
+	 cfqTWmOcUKuc5RBgtR3N93XrhSzLaemHHntP3kcn/HRg7hgAHfSs1NXiqkcdLRUBCX
+	 QL50czH3EWkzA==
+Message-ID: <sashiko-outbox-293510@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/2] mm/filemap: read ahead downwards on descending
- VM_HUGEPAGE faults
+Subject: Re: [PATCH v3 2/2] mm/filemap: extend VM_SEQ_READ readahead below
+ descending faults
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Qiliang Yuan" <qiliang.yuan@linux.dev>, =?utf-8?b?TWF0dGhldyBXaWxj?=
  =?utf-8?b?b3ggKE9yYWNsZSk=?= <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Andrew
  Morton" <akpm@linux-foundation.org>, "Vishal Moola" <vishal.moola@gmail.com>, fujunjie <fujunjie1@qq.com>
 Cc: "Roman Gushchin" <roman.gushchin@linux.dev>, "Usama Arif" <usama.arif@linux.dev>, linux-mm@kvack.org
-In-Reply-To: <20261022-bug-mm-mmap-readahead-descending-v3-1-30401a597474@linux.dev>
+In-Reply-To: <20261022-bug-mm-mmap-readahead-descending-v3-2-30401a597474@linux.dev>
 References: <20261022-bug-mm-mmap-readahead-descending-v3-0-30401a597474@linux.dev>
- <20261022-bug-mm-mmap-readahead-descending-v3-1-30401a597474@linux.dev>
+ <20261022-bug-mm-mmap-readahead-descending-v3-2-30401a597474@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 02:53:41 +0000
-X-Stat-Signature: 1oiy6iygtt64rui7kxsf5xpyupridjqq
+Date: Thu, 31 Dec 2026 02:53:44 +0000
+X-Stat-Signature: 3hzcn6pnywje3p9w5gareyzema3grpxw
+X-Rspam-User:
+X-Rspamd-Queue-Id: C970BA0004
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: D448320006
-X-HE-Tag: 1798685624-840532
-X-HE-Meta: U2FsdGVkX1+/KcPpyGZ6xvDxcVY19ffiNdwIixaVvExf6YufvcJbFmRfu7UcBV7rHkV6z+ybEHas7/mI+Ne/+diSu0yEl12oPB/6ThhRW/KxLv2OXtrsNtG1zvaaIc8fw56F7aolIJ7HVZ3RTrp5XpthIWBZXcUruzUDVFN1OGHgANLb1xW4L0SdmXewGB1mCt2kBWMWIS7NwT29pkMRM9Al50A1Z5rOeq+PdzZlleO8zfnX3lr4jfTYqGeNI2kBGfimCyP2ew1tP2kZHIgVS3XDdhwj68TK0p28me2uIaZ6kHTFpzRhgirb5XdjV+wIsZrVSB1XwkWN6IkaKwJLnC9YXoatNtoTY8lRRkAloWVmmjKVtMc/kl16CZJFKo3ZfMZnfnQpMgp1CV+KU0KRdnD2jgJLUJQIUJ309B+WPyMxkvXQOdK1i/HXHnnmSmb7XTKQsjUxMXd2z7Bjn4exbMa7u3wKAyMHPlwbl728wgSFQual63fZXGG13RfLzNEsGFV9GCco794ZBf/zoepjxsQ2VaNKubM5F0qIuGT+15lQK4JJYYOZoVlvMDaSCvOh78+etw7j29Ch1lxB7XHwIBTL2/w1DMn8Rb+gu1bSmsbLG5eSQS4eU6yuhP8CYjd0Pk6o1Cd7q0PKBVxcHcesf0/FzFa3IWJezfVPThdXVI7NndzANki/t++3pRMijLF2+sGlrqc+XTUiMF848+JrylSibgk8v3FdYSwlKEHA6/AbWQXcqO97cnJrpTw8CV5wjeC5yNRDxyGrEFg3r1Kq2Zgb4jYFTN/Mmi0fwYmLWvaBGEx6saTVPugl9EhXbZo8LrgM2L4/+3mn52nzqFmVAuR/KjDYd7YatKKv3CJ8LJb4QYL67zxdV2CKS8g7/3pGLDxRfm+sIhs31xhC09JhS8VY5aw2z8H13VX5YXX9n3A0BHMaOkW2Fq+zyEAFhO3TNfGk9oxSDHlIQaCAeo6
- W5OalwFu
- VG+FbnMURqryVb0qdwvppQojQCVmsGmAsSzYvVZ70iD8vUPmK+6wjhM9mHMPCTALxFxv9VbtcepVQLa15Yfu7Rw2ihXSSg3jCg69W7WOZwQopooGV9dOZgfEgZtaNeLFFeMAkSq490dqpstSrjpct5qgK2dXadzILOl8KSLWHxj6l//zlpS1YpbG2caMMuoYVzqDt9Kug7iFawP28UlwCew1eR1NE9R1hGnPHss7FTKLJXGrhdMkA5fVW2UiUqISll9uXKwFw1NE/3blEN2oWCi1Ks0G0yjtyddehsJrPe9U35ZLeZxcldLpDHM2fGxs6Nut+ESgwx7kz8J9XPAN2KxoWh83eNXMfaKlGK5wJO4l1/NnyOPdn8ZUoNCCbH5JZKYrAfOJL+HiOL1XNoTbIyfwvzeN8AiWEPLY45wG5O0ZZdY0d1QnZ8yBET9K16Fw8SqdaYdaA+DYWB46Opg5PTh5WF/Il8GlIuAHqcr33jAmksmOJ7fiyKc8bKsboxFL3m6R+rPMZtcd7m7NoltGzr4foYA8QqAJUN0q8zZbJjAIpBA0PcR8srV2GbEl19c2i+TB20JzgktY93dEFU4mWNNOKbTuQsAr/NiRYDI0DqoYC/qRwp9Wk/ngvo6Z3TdjusYo3HuK3toE1JXOrabBOtfZBaBPpgRqvwI5wpHSLcFOTwSceXU+JN8H8FzhwZkEGzNRTmiIb7+kE6zBaeoO5UJLWhpgkVvxR/YoyXWWpeo+JqPBkyJo1MxnbfX4qF9qPKfXrri7PbBWvg9jWcreLecMxEzmqgdB/fHgsc1Rs5sy10rA0zePZDNhBlAYPNipKHMs7qC6eYVtr0ow2fQwRD1+QxMydtPLB1GjnZG7wGyC+srcA0938Q3j76azcZ3oBWnCrjTs/22MERQot4QeRtiqEow==
+X-HE-Tag: 1798685625-102149
+X-HE-Meta: U2FsdGVkX1+d2eqdQayONB9lREYbpBVl1szi5aKG59mYMrRjmhTzB/rLxphujXU5TmnChJtyc4u07/DAEb8BR2BhuklYeqmgXHk35sxRmK/U876DfJzz4eEkgAce5N4AvL49q/YyhKbPA5zGKRXJ+YxT5qQRvm0QSufEiBN39j0qJLzmpb0UUyYEmRCv7Sae2pjXzekXTepcKgEtsWyv0QfW7zzciSGdBie8UFUR96vJ+Fykfzr5bX/7aRJ6WM0NMv6aNP3MyvIT7C23k06X3BnxbittDe8mvTbnH9AUO0qoaHk1ho6+ze1a2BQw0CuzP2ZLb00HpwRlG/uU2lkTfeeYa59nO8P2KbYQZzYzMpUDtEr3ym1qiacJ9e5EwcjHNOODtgSj7RSrGTQSKosln0nRNU7dqYx3vbFKJOxta6rFFaFY5Ypa1c3ZRn0aGb0emAlhYhnrsJSfgnsNvx8y5nZ8SeRVfNofPwn9cwZA9Fn8aejPsGTPttAgdGQvZ/dHQ7o2Uwvu715l51HceOzbs+SfBvKUxgyvwQl3IQRbjAsHvVq6nD/qZDkfF9t2JiLrf/OgMuHcegWnXdZ5UM9ZW4y1Y5ra2DNf3Qf7bC9APLHY6rncACfB5/Ph9kcFlBznOruIYblZgeoadaDHoCKhBarQrcRHIaeh1C2Ly8FvNNzLJCXaVX4LrlNhPZkhfZsxgFIprZ2HqEezmztKEFnUhVhPVFe9oiK6w6c9VSucGk4X1lVKXXZvvuJbi8eyyntoHzLPR2HMh5O+65TfZ/zoW8WxE1zXYrRzZ6U0QtqlxntnjdGdqDs1a+FyTl2cPLZvC63ZmMIQ1KxxQqItfmsRRV1jg88zKlwtd+EbKdsVOlPN8hw1Q+FLl70mPeHaLLPE1srqiiB33QSduUaUgMjdRsepK6SL85AJyM7wmcIfoypHIv6ERDrNNBajBkoJm/Wrd0ppe8o2DNo8ZPlni8i
+ XW8IuPao
+ RTICRurT+g3jV2vRML2We1Eagpiq3h3o6/cARH3C6XGw2+wUFYw6Ndg38TayBxQNUbqWzScmPh/A5SxKSCagG/wiq5FxKIA0eOUOzgTBZtRx1PJCJMcDxY7SuaugH6YE+XqTUKVRX6ngVia3Sc/iAgmXDRd9rWbuvaM0W3EcI/bFzBhgPkzWBdezJiH60qHFs8g/4AohkGEmJApwPyeRv80wGXJBK0/OHGChj3selQNZGTECtPZZqJGJVvUHfNNkBTH7O7ZYXYGXInLUfKlrb05C/Rba4vpa1jIPgldkA+H90y6MNR4OC/zvDfutPcUE7lVcgZHjaxb23+Qeo5hGDkizQYwfSVwfRC29351VPstBMyujiziJm+RQMsEIJcDWPxgsK/k2W9ilbxmj3EjkqZmOUazGzcIa7hjyTJOHPpacdYjwDnGLiuqA9jor6kqko1y5gZx2cBExCh6bzsdG8cs612UD4GcKguGYZ2dEVsaVHR8wqrNHBfkc6mYm5dIBHtC5YMtLl0v2NSYKFUToB0qZ8W7/UZbGeKOivdQbnos8FDhVcjMvZAxnGdRETnLk0Tg7MtYBvQ/n6l2+xg5JuVKlB7lat9UbiaZzzw8VNTZgBRYLkZ+EbGRvUr0gTxhUCZl1QCMkYdsXZzTUxvTf65aBTQnMVGnlMdekflcoyXximDQOg3c4+Ri09KHT0mzalFdgd6zhjVDqDLO5+LMqfiGUsT2YwyElDfahspaBIe1kcobD8o1j167iWNo0r4IH2Ui/H8ey0whtE45IRlbZhccCiy6yrfLsqcrt/Y+PcgqydzDXqc9joWNPk+cOEtiAX0snpZFCBFS+UgZkIjxJycxc/kkWmmDlVmvf+rCWQOUhFZoPYm4XbbEgnP5bE8AksFuFcSTy9daR7OY/IcniZSvQLSOstbjL6uuG3RhzWGqQ2zRBttqDl74UI+z6Mlrq8JjY+FMInN0Wxii4V6KhJXnU+CiF0
+ HTg6CIlE
+ wUX+JUvrRhI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,157 +100,198 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] mm: filemap_ra_below() marks folio 0 PG_readahead with stale
-  ra->start
-- [Medium] mm: do_async_mmap_readahead() falls back to forward RA on
-  descending miss
-- [Medium] mm: filemap_ra_below() re-reads unlocked file->f_ra.size
-  risking underflow
-- [Low] mm: TOCTOU race clearing PG_readahead in
-  do_async_mmap_readahead()
+- [Medium] mm: non-nr-multiple ra_pages breaks descending continuation
+  and order growth
+- [Medium] mm: rounddown_pow_of_two(0) UB in do_sync_mmap_readahead()
+  with 256K pages
+- [Medium] mm: unlocked ra_pages reloads cause rounddown_pow_of_two(0)
+  and ilog2(0) UB
+- [Medium] mm: unlocked ra->start reread in do_sync_mmap_readahead()
+  underflows size
+- [Medium] mm: unaligned descending window start defeats large-folio
+  allocation
+- [Medium] mm: do_sync_mmap_readahead() puts fault last in ra_pages
+  window with no async
+- [Medium] mm: weak 1-page probe and alignment check in
+  do_sync_mmap_readahead()
 --
 
-commit 97284bb4686ff7182d381334072febe62dc435a6
+commit e345b02e876abd16d71960167e01d25f0f1fa960
 Author: Qiliang Yuan <qiliang.yuan@linux.dev>
 
-mm/filemap: read ahead downwards on descending VM_HUGEPAGE faults
+mm/filemap: extend VM_SEQ_READ readahead below descending faults
 
-This commit detects descending access patterns on VM_HUGEPAGE file
-mappings during synchronous and asynchronous mmap readahead and
-prefetches the next lower THP-sized folio instead of reading ahead
-upwards.
+This commit adds descending readahead in do_sync_mmap_readahead() for
+VM_SEQ_READ mappings.  When a fault hits an aligned boundary with the page
+above cached and the page below absent, it reads an ra_pages window ending
+at the faulting page and raises ra->order on extending windows.
 
 > diff --git a/mm/filemap.c b/mm/filemap.c
-> index e23d36b6145ba..39f993845b7e7 100644
+> index 39f993845b7e7..016c8cf301ac2 100644
 > --- a/mm/filemap.c
 > +++ b/mm/filemap.c
-
-[ ... ]
-
-> @@ -3364,6 +3365,73 @@ static int lock_folio_maybe_drop_mmap(struct vm_fa=
-ult *vmf, struct folio *folio,
-
-[ ... ]
-
-> +static void filemap_ra_below(struct readahead_control *ractl, pgoff_t in=
-dex,
-> +			     unsigned int order)
-> +{
-> +	struct file_ra_state *ra =3D ractl->ra;
-> +
-> +	ra->size =3D 1UL << order;
-> +	ra->async_size =3D ra->size;
-
-[Severity: Medium]
-Does setting ra->async_size unconditionally here mark folio 0 with
-PG_readahead even though no folio exists below it?
-
-When a descending scan reaches folio 1 (index =3D=3D nr), filemap_ra_below()
-reads folio 0 with ra->size =3D=3D ra->async_size =3D=3D nr.  In
-page_cache_ra_order(), limit > nr - 1 holds on any multi-folio file, so
-mark evaluates to 0 and PG_readahead is set on folio 0.
-
-When the scan later faults on folio 0, filemap_map_pages() skips it due
-to PG_readahead, missing the PMD fast path.  do_async_mmap_readahead()
-then fails filemap_descending() (0 < nr), drops the lock for
-VM_FAULT_RETRY, and runs forward page_cache_async_ra() with stale
-ra->start.
-
-Setting ra->async_size to 0 when index =3D=3D ra->size would avoid marking
-folio 0.
-
-> +	ra->order =3D order;
-> +	ractl->_index =3D index - ra->size;
-> +	page_cache_ra_order(ractl, ra);
-> +}
-
-[Severity: Medium]
-Can re-reading ra->size from the unlocked file->f_ra underflow
-ractl->_index when another thread faults on the same struct file?
-
-Both callers invoke filemap_ra_below() after maybe_unlock_mmap_for_io()
-with no lock serializing file->f_ra:
-
-CPU0 (descending fault, folio 1)   CPU1 (ascending THP fault)
-filemap_ra_below()
-  ra->size =3D 1UL << order;
-                                   do_sync_mmap_readahead()
-                                     ra->size =3D folio_nr_pages;
-                                     ra->size *=3D 2;
-  ractl->_index =3D index - ra->size;  <-- reloads ra->size, underflows
-  page_cache_ra_order(ractl, ra)
-
-If a concurrent ftruncate(fd, 0) also runs, page_cache_ra_order() computes
-limit as (0 - 1) >> PAGE_SHIFT (ULONG_MAX), allowing ra_alloc_folio() to
-insert folios at a negative loff_t passed to a_ops->readahead() (such as
-iomap_readahead()) and wrap index to 0 in an allocation loop.
-
-Even without a reload at index - ra->size, page_cache_ra_order() reloads
-ra->size, ra->async_size, and ra->order from the shared file->f_ra.
-Computing size locally and passing a local struct file_ra_state to
-page_cache_ra_order() would avoid both the underflow and concurrent
-file->f_ra clobbering.
-
-[ ... ]
-
-> @@ -3527,8 +3602,16 @@ static struct file *do_async_mmap_readahead(struct=
- vm_fault *vmf,
->  	}
+> @@ -3473,8 +3473,36 @@ static struct file *do_sync_mmap_readahead(struct =
+vm_fault *vmf)
+>  			return fpin;
 > =20
->  	if (folio_test_readahead(folio)) {
-> +		bool descending =3D filemap_ra_marker_descending(vmf, folio);
+>  		if (vma_test(vma, VMA_SEQ_READ_BIT)) {
+> +			/*
+> +			 * Expect a stream that runs towards lower offsets to
+> +			 * fault on the last page of an aligned block. Random
+> +			 * reads seldom do.
+> +			 */
+> +			unsigned long nr =3D min_t(unsigned long, ra->ra_pages,
+> +						 VM_READAHEAD_PAGES);
 > +
->  		fpin =3D maybe_unlock_mmap_for_io(vmf, fpin);
-> -		page_cache_async_ra(&ractl, folio, ra->ra_pages);
-> +		if (descending) {
-> +			folio_clear_readahead(folio);
-> +			filemap_ra_below(&ractl, folio->index,
-> +					 folio_order(folio));
-
-[Severity: Low]
-Can clearing PG_readahead here clobber PG_reclaim after
-maybe_unlock_mmap_for_io()?
-
-PG_readahead shares the same bit as PG_reclaim, and folio is unlocked
-here.  filemap_ra_marker_descending() checks !folio_test_writeback(folio)
-before filemap_descending() and maybe_unlock_mmap_for_io(), so writeback
-and reclaim can race before folio_clear_readahead() runs:
-
-CPU0                               CPU1 (writeback / reclaim)
-filemap_ra_marker_descending()
-  !folio_test_writeback(folio)
-maybe_unlock_mmap_for_io()
-                                   folio_start_writeback(folio)
-                                   folio_set_reclaim(folio)
-folio_clear_readahead(folio)       <-- clears PG_reclaim
-
-Clearing PG_reclaim skips immediate inactive-LRU tail rotation on
-writeback completion.  Separately, without atomic
-folio_test_clear_readahead() after rechecking !folio_test_writeback(),
-two concurrent faults on the same folio can both call filemap_ra_below().
-
-> +		} else {
-> +			page_cache_async_ra(&ractl, folio, ra->ra_pages);
-> +		}
->  	}
+> +			nr =3D rounddown_pow_of_two(nr);
 
 [Severity: Medium]
-Should a descending-marked folio fall back to forward
-page_cache_async_ra() when filemap_ra_marker_descending() returns false?
+Can rounddown_pow_of_two(nr) be called with nr =3D=3D 0 on kernels built wi=
+th
+CONFIG_PAGE_SIZE_256KB=3Dy?
 
-On a larger-than-RAM descending scan, reclaim evicts the just-consumed
-upper folio at folio->index + nr (leaving NULL or a shadow entry), so
-filemap_descending() returns false and do_async_mmap_readahead() calls
-page_cache_async_ra() with ractl._index at folio_next_index(folio) - 1.
+VM_READAHEAD_PAGES is (SZ_128K / PAGE_SIZE), which evaluates to 0 with
+256 KiB pages, while bdi->ra_pages can still be non-zero via
+blk_apply_bdi_limits() or sysfs.
 
-In page_cache_async_ra(), index =3D=3D expected is false, so it calls
-page_cache_next_miss(mapping, index + 1, max_pages).  Since index + 1
-hits the evicted upper folio (shadow entries count as misses), it reads
-up to read_ahead_kb of already-consumed pages upwards instead of stopping.
+Passing 0 to __rounddown_pow_of_two() executes 1UL << (fls_long(0) - 1),
+causing shift-out-of-bounds undefined behavior (a UBSAN splat or panic under
+CONFIG_UBSAN_TRAP) and breaking the alignment filter.
+
+[Severity: Medium]
+Can concurrent zeroing of ra->ra_pages trigger undefined behavior in
+rounddown_pow_of_two() or page_cache_ra_order()?
+
+file->f_ra.ra_pages is shared across threads without a lock and can be
+reduced to 0 by shrink_readahead_size_eio() on read -EIO:
+
+CPU0                              CPU1
+do_sync_mmap_readahead()
+  if (!ra->ra_pages) /* non-zero */
+                                  shrink_readahead_size_eio()
+                                    ra->ra_pages /=3D 4; /* becomes 0 */
+  nr =3D min_t(..., ra->ra_pages, ...)
+  rounddown_pow_of_two(nr)        <-- shift-out-of-bounds
+
+If the zeroing happens later, after maybe_unlock_mmap_for_io(), the second
+reload sets ra->size =3D 0 and calls page_cache_ra_order(), where ilog2(0) =
+is
+undefined and leaves new_order unclamped.  Snapshotting ra->ra_pages once
+with READ_ONCE() before the zero check avoids both races.
+
+>  			fpin =3D maybe_unlock_mmap_for_io(vmf, fpin);
+> -			page_cache_sync_ra(&ractl, ra->ra_pages);
+> +			/* A congested cgroup reads only the faulting page */
+> +			if (blk_cgroup_congested() ||
+> +			    !IS_ALIGNED(vmf->pgoff + 1, nr) ||
+> +			    !filemap_descending(mapping, vmf->pgoff, 1)) {
+> +				page_cache_sync_ra(&ractl, ra->ra_pages);
+> +				return fpin;
+> +			}
+
+[Severity: Medium]
+As reported by Andrew Morton on v2 [1], is a single-page shared page-cache
+probe in filemap_descending() plus the nr alignment check too weak to
+identify a descending reader?
+
+filemap_descending(mapping, vmf->pgoff, 1) only checks whether index + 1 is
+cached and index - 1 is absent, which concurrent readers or partial eviction
+can satisfy.  On 64 KiB page kernels VM_READAHEAD_PAGES is 2, so the
+alignment check passes for half of all offsets.
+
+A misprediction turns a single-page read in page_cache_sync_ra() into a
+synchronous downward read of the full uncapped ra->ra_pages window (possibly
+past vma_start_pgoff(vma)), amplifying I/O and polluting the page cache.
+
+> +			/*
+> +			 * Read the window that ends at the faulting page, with
+> +			 * larger folios each time it extends the previous one.
+> +			 */
+> +			ra->order =3D ra->start =3D=3D vmf->pgoff + 1 ?
+> +				    ra->order + 2 : 0;
+> +			ra->start =3D vmf->pgoff + 1 -
+> +				    min_t(unsigned long, ra->ra_pages,
+> +					  vmf->pgoff + 1);
+> +			ra->size =3D vmf->pgoff + 1 - ra->start;
+> +			ra->async_size =3D 0;
+> +			ractl._index =3D ra->start;
+> +			page_cache_ra_order(&ractl, ra);
+
+[Severity: Medium]
+Does checking IS_ALIGNED(vmf->pgoff + 1, nr) before checking continuation
+break descending readahead when ra->ra_pages is not a multiple of nr?
+
+When ra->ra_pages is not a multiple of nr (such as from a non-power-of-two
+io_opt in blk_apply_bdi_limits() or sysfs read_ahead_kb), subtracting
+ra->ra_pages leaves ra->start unaligned to nr.
+
+The extending fault at vmf->pgoff =3D ra->start - 1 then fails the alignment
+check and falls back to page_cache_sync_ra() for up to nr - 1 single-page
+faults, each scanning the cached window above in page_cache_ra_unbounded().
+
+By the time an nr-aligned offset is reached, ra->start =3D=3D vmf->pgoff + =
+1 is
+false, pinning ra->order to 0 on every window.
+
+[Severity: Medium]
+Does stepping ra->start downward by ra->ra_pages without aligning to
+1UL << ra->order prevent full-order folio allocations?
+
+On a file whose size is a multiple of 2 * nr (including the 2 GiB benchmark
+file with nr =3D 32), the first descending window triggers at EOF - 32.
+Because ra->start is never aligned to 1UL << ra->order (unlike
+page_cache_async_ra()), every window stays locked to a -32 page offset.
+
+In page_cache_ra_order(), the unaligned index caps the leading folio at
+order 5 (32 pages), leaving only ra->ra_pages - 32 pages before limit.  No
+full-order folio can fit for power-of-two ra->ra_pages in 64..512 (zero
+2 MiB folios at read_ahead_kb =3D 2048), and 8 MiB windows fragment at the =
+end.
+
+[Severity: Medium]
+Can rereading the unlocked shared ra->start to compute ra->size and
+ractl._index underflow ra->size?
+
+After maybe_unlock_mmap_for_io(), another thread sharing the struct file can
+overwrite ra->start between the store and the reloads (for example under
+CONFIG_KCSAN or register spill):
+
+CPU0                              CPU1
+do_sync_mmap_readahead()
+  ra->start =3D vmf->pgoff + 1 - ...
+                                  page_cache_sync_ra()
+                                    ra->start =3D higher_pgoff
+  ra->size =3D vmf->pgoff + 1 - ra->start
+                                  <-- unsigned underflow to ~UINT_MAX
+  ractl._index =3D ra->start
+  page_cache_ra_order(&ractl, ra)
+
+An underflowed ra->size causes page_cache_ra_order() to read up to EOF under
+filemap_invalidate_lock_shared() and memalloc_nofs_save(), while a racing
+store equal to vmf->pgoff + 1 sets ra->size =3D 0 and hits ilog2(0) undefin=
+ed
+behavior.  Computing size and start in locals before storing fixes this.
+
+[Severity: Medium]
+As reported by Andrew Morton on v2 [1], does placing the faulting page at
+the end of an uncapped ra->ra_pages window with ra->async_size =3D 0 hurt
+fault latency and prevent async I/O overlap?
+
+page_cache_ra_order() submits folios in ascending offset order, so the
+faulting folio is submitted last and the fault can stall behind I/O for up
+to ra->ra_pages - 1 preceding pages (nearly 8 MiB in the benchmark).
+
+Setting ra->async_size =3D 0 also omits PG_readahead, and
+do_async_mmap_readahead() only handles descending readahead for
+VMA_HUGEPAGE_BIT, so the next window's I/O cannot overlap with processing of
+the current window.
+
+[1] https://lore.kernel.org/r/20261227224653.0c5013ef4c3e02f3748ab255@linux=
+-foundation.org
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261022-bug-mm-mma=
-p-readahead-descending-v3-0-30401a597474@linux.dev?part=3D1
+p-readahead-descending-v3-0-30401a597474@linux.dev?part=3D2
 
