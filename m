@@ -1,125 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0071A606A31F
-	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 16:07:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 700FB606A31F
+	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 17:21:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nHoPkmlL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ef01lA44
 Received: by kanga.kvack.org (Postfix)
-	id B1A596B05B2; Thu, 31 Dec 2026 11:07:24 -0500 (EST)
+	id 0C1986B05B2; Thu, 31 Dec 2026 12:21:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AF1546B05B3; Thu, 31 Dec 2026 11:07:24 -0500 (EST)
+	id 071FD6B05B3; Thu, 31 Dec 2026 12:21:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9DFE56B05B4; Thu, 31 Dec 2026 11:07:24 -0500 (EST)
+	id EA2D86B05B4; Thu, 31 Dec 2026 12:21:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 729EB6B05B2
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 11:07:24 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 54783C02F8
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 16:07:23 +0000 (UTC)
-X-FDA: 85604757966.08.77ECE92
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 9681940008
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 16:07:21 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=nHoPkmlL;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf12.hostedemail.com: domain of xavier.qyxia@gmail.com designates 209.85.215.172 as permitted sender) smtp.mailfrom=xavier.qyxia@gmail.com
+	by kanga.kvack.org (Postfix) with ESMTP id 6BD236B05B2
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 12:21:05 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id E9F79C0313
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 17:21:04 +0000 (UTC)
+X-FDA: 85604943648.20.85B8BBD
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 438EE140010
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 17:21:03 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ef01lA44;
+	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798733241;
-	b=Se2AGV3o154Hz9HODaaCuszghgjN1nNdmbI2+BcTBpm1BDyqd/olVUY3dtO0e5yLKrtdWz
-	Vn1u5ymW4cecbptwWCGfGMpucK4QmsRKF+vgvucCnvdJrcJF6NFl9fv2jPfSVUl8h+TYzb
-	W5oya9scYPB2+EjuUhy0oc+f7sHvLW4=
+	t=1798737663;
+	b=3s9qFwZdh7rk8iiUgg5BV8XEAA4du1CrT2H24F77fs+8gf8E7WKxf5Q9JmehhHnrV1x2H7
+	Ml3NcqkzfH18AEF19oZp5IQi2HMtPYWjRyirqFZUGD1Wei7djaRtZTp6PYE1VcBz1woxu/
+	pkzWw8RN70fgxDGKeB7keV2rvYqoFlw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798733241;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798737663;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=lnrIZIwhihNSmr1KAkBv1orb9uvGNju3DMcnFqvUWt8=;
-	b=SisiSWkWuwt0VEz4Gvk/8SCKuT2cU9Q2XCfK3BYo9G+/AZVE804XDsXPXg9OAcSAWXP6BR
-	J3znAEAR5zklLtK8yoNLUTyQKt6Cu7zQqd43/IFAj85IMxUb8ZFQEGFVm6qeB8H3YiRU4/
-	5o30BuoIo5OofIhbDXn+GocQczGvLwY=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=Hg2HEf02LBnxzFUSxfFIyaRvXR2D5rGGc31sQsS8aXI=;
+	b=oUtJt/pGa5Bj4xBEv6VpmgxrAFyBbNaQIwSFCo77yy7snVMBtY/qc1WI/W8qih0DZQJ0GH
+	McZ9yd+y0PrP+Wr1WKPqZf0i1+vt1qclbFstVHivpulD5F5pMi6p71A8A8z7tQnx5IM8z6
+	fvTesc/x6x5YvroEVv3fSswax/KCqK8=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=nHoPkmlL;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf12.hostedemail.com: domain of xavier.qyxia@gmail.com designates 209.85.215.172 as permitted sender) smtp.mailfrom=xavier.qyxia@gmail.com
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce41378f809so6296618a12.1
-        for <linux-mm@kvack.org>; Thu, 31 Dec 2026 08:07:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798733240; x=1799338040; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lnrIZIwhihNSmr1KAkBv1orb9uvGNju3DMcnFqvUWt8=;
-        b=nHoPkmlLdZ0S8Wx+UOx0lFjFa/1E+1X3ipGfKSaQBnT5E7PgjXqxefN2DlLaF1T9cx
-         QhUx+Ux85+9uaONFm3Db7j1g4KHhlKOVyZKBRJK1WS/pEXqqwoOnG6VGdxFR2IeN6XtI
-         j3kTTiZ8oZgM6TEBT2zMeMihP0TJIUPgiGTQ47UowRwDa7MuZa3z/mmeM9r9k9xffZFc
-         Vq906BTziZkh66oMpljTmcM3rIyf0KrpBxp6L1Q/+jBrJIAf8e4LxPiWoQxLQX4q4mdU
-         3vzmJi/qJkB8WKWkibdfc0OftOMbv5t38si0f04hWKxtqdebBUkEyW7WYmAkZeWIgyAL
-         0kjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798733240; x=1799338040;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lnrIZIwhihNSmr1KAkBv1orb9uvGNju3DMcnFqvUWt8=;
-        b=yyH0qF+5ChFKWoBbmVl7ts9/aB//Uis0euOGWExWYaEJVh3mMP0UWnkuAeKviyorRf
-         7J1CrUmg+pOkYdDbivU7bW8vzG8lCEdlqHCMVSsdsx8LzwCJp7VI+PYdaMxe+XEOfBgH
-         wmooZa8K/4ll/8LIH4Ps6TtYpX0BkqKX7ZNjc2k2BBzRngFD2DZk5gwperj4PAP9JF+Z
-         jgH30amTXcY5IFNIH/EVHqy7KVP5ou/ZHBhwhWMP69pCBUNe6nOjJCHT0RWwOAjkE+Cm
-         YVXnUyfvvxb4f+3MQZ+KKGV2TU9jG7c867YtiowQ7+nx7qyUUPV2S6cUcLAoDEP1LZqH
-         nVsQ==
-X-Gm-Message-State: AB4q+uFSi5wZVNzh2Bj6Hju3QupZ/9o+TtiNPOotYpJiaFL4J//GO0es
-	Sx/hGjAUYwmkCHSCAT2Ckm23ZsPcy5pKbMIOaLb0JxaNzAC1LxA6YtOO
-X-Gm-Gg: AZFdTZfKZl/tNnOJq3plPw+Wopfa1ZLpQf+uc0pfVbNH4p6PnJl/ZpNNQh1uaFlh7Ve
-	5vm8uG463LbRrMTMheuw3sp7mdz2l+JBy4qadxO9jORbSchc60GCFDQ1PXCzv6b3ktnOkTnSQcD
-	E44KAxCoqK5F3K80/TgYHyQTEk8XlQbnpDIy3B7ed8yMCqG4CB3I0qDATMl2zjRugMkHQmZbpfl
-	DJrtbo1C4w+l3UJkL146xHDLtAzTF1YZdZ2xNhtSIqkseKgUMsaFsUHn//W0CA2BWYAVv6AF/ow
-	qiuvaCTdyPEYqiIIJQN3RuMdqAT6LfIfMBWgOoEBlphL/4bU5kzWJ1+IhMZzVzzP++rMFyZhcfN
-	Cpd40nS6vRxAmsTyyv6ioVltv4VSFf5j+y1gvqzG2nHRKl0PTBg2/aksLx4D0hXSkYpaP57VpQ1
-	z3uzFG2PDe6rf9jlMvkw0vNtny+D4yHh3236DDINQcsRaZdT/5HWrweUqkEJuCPYbqXg4ICKxJn
-	R5vOL3CW8iOfe5vbIMsOmdCwW7f3cDW7TZ7hk0KV5Dz33J78J5oXb8XpjhKVDdbu5uXNeI2EnJP
-	drLQLxtlykc3gs7kHhRIDdVnmAh8xYhW1Ua/eHuo/+Gs/g2okCUF0bzdZP9nAQBDuiwXsl7eJQ5
-	NAaL7+zTTkMiVbGRQ+a9pA6w+cGdoQqvQDLf3+zZsrjlAF9JzUD25Mr6FS6fpVZh/heWA
-X-Received: by 2002:a05:6a20:734d:b0:41e:329b:4cce with SMTP id adf61e73a8af0-430dffc6fcfmr25447962637.47.1798733240239;
-        Thu, 31 Dec 2026 08:07:20 -0800 (PST)
-Received: from szth-acg-baixin10897724.szth.baidu.com ([120.72.52.138])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce43c12aed8sm20361598a12.27.2026.12.31.08.07.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 08:07:19 -0800 (PST)
-From: Xavier Xia <xavier.qyxia@gmail.com>
-To: Vlastimil Babka <vbabka@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>
-Cc: linux-mm@kvack.org,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Zi Yan <ziy@nvidia.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Ying Huang <huang.ying.caritas@gmail.com>,
-	Dev Jain <dev.jain@arm.com>,
-	Xavier Xia <xavier.qyxia@gmail.com>
-Subject: [PATCH v3] mm/page_alloc: make decay_pcp_high() always make progress
-Date: Fri,  1 Jan 2027 00:04:07 +0800
-Message-ID: <20261231160407.3176964-1-xavier.qyxia@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ef01lA44;
+	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 7C691613AA;
+	Thu, 31 Dec 2026 17:21:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C3691F000CA;
+	Thu, 31 Dec 2026 17:21:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798737662;
+	bh=Hg2HEf02LBnxzFUSxfFIyaRvXR2D5rGGc31sQsS8aXI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ef01lA44TuCfBdUpEWsJagcO/EGzRulORsa15qAVYa6miWf1+NIy4pcWaqaRg1vUS
+	 AcNtXsbuNYkAhtBBp6gYP6GillLW2hIRz5d+McxpTFzOZCz0LiwiUDQ2bYVZ1/eINY
+	 IvIS+JVH7LiscLbAi9O+bMTdze0iuAHv0i2SrNFdVZ5LNDEvwk7HTXI/K3vfMWYCpa
+	 wnzH8zoWlkhKAH3Hj/Z/AuiO4FUrP0/BWNtDE2M0eMlhCwlbewc+fql4zMRrsiqkbR
+	 QZa8oSteF988gsnV3X5xlJB8hWB3j/0vizo1skYwg1wxpsrKLm868ULRrbepYFMb+J
+	 E1sbr9PIYY7VA==
+Message-ID: <sashiko-outbox-294113@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/1] mm: zswap: allow large swap-in for ranges not
+ present in zswap
+Reply-To: sashiko-reviews@lists.linux.dev
+To: mohamedalibouhaouala@gmail.com, vbabka@kernel.org, liam@infradead.org, rppt@kernel.org, mhocko@suse.com, baolin.wang@linux.alibaba.com
+Cc: hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, david@kernel.org, akpm@linux-foundation.org, hughd@google.com, linux-mm@kvack.org
+In-Reply-To: <20261230172014.17106-2-mohamedalibouhaouala@gmail.com>
+References: <20261230172014.17106-1-mohamedalibouhaouala@gmail.com>
+ <20261230172014.17106-2-mohamedalibouhaouala@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: pmtni7n97tzeq33fr9zsujcadnriw5du
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+Date: Thu, 31 Dec 2026 17:21:01 +0000
+X-Stat-Signature: 9n85ewjhwzbfuan13pt5rod8sscz8kde
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 9681940008
-X-HE-Tag: 1798733241-516425
-X-HE-Meta: U2FsdGVkX187CLuawEoq6msZSkQFZCRMA9fRKpsRqr4eN1fqtEiC4N458fwI9qrz3dn9UueZgftmoMzQpCnxpvkfUQDVSOULd9QWuTx8VEnbrnyTd3z8skYRk/HNJ61T4Yh2XBEzy7eKaQ1SViuuQcF//uMeMpwPelsvCbVA/65vFdSjH8xFTKW7V/xORwj2NIgkL0Q4DRF8C+y2t+May2hNR565CQWyQqktACTDRhCOUerspwhP6jbXU+hzJt0pq/NzvBbflBo8xwHZ1QcJC//+e9rQ8HGusPJ9zd/IkA3GQvHqmcxr91VByFeTwyKyZmry7YTcVYDB2ch3UHl6p+PgnFUoko75ukblM3J8D7Y4qcvOJDaHYH5NUfTCxEf3crbsBO3K/DmTGJFofhqBsSq5SP+Q6s0bXnxBH8Fxfz1LjMH1bxks/KZWgJsgaC8omrOJ3msWAlEH9LyjJPdodTyB7qJ6NEmznUR7PGZ1B+ceFnpAesGo6S71I6/f0wO/lR9CdU5JQahJpoJlr9PF/41BUUQlrI4qF/v5EFAqnQC2+/xx32DVNeIccyEIi6UkXEfyjlF8Sr4l85o3JqJI+8WyXdbYCzXqL3rZPHrN1WCLs/Y6yCj76opn3DpnV6n2JEXnplkWM9LgY47ojDSwes1ue2MrW8a7LwL9WlD+w8vgLNAIYsMD71/M7Sv4XCAGUfG6TKB0igcsS0axX/7iae5Eoj54FTXYQ7G4pYW6Mm+Nm3y8TMTHAzmU1ck6e+wvYxB0mz0HpcoKmajiZ73IXWy+PD3uUMx3IYs+CQ90ebjnPz6+LuXMK9DWdg69EVIJxOe/D/QdjoSRP7CJOX1sNSyULoENjIVSkewdofxoUqOmqYGD11a8+fFgSG1WUv2aI+F76sNgkDaCgBgrUrsca4sNdujzz0s7EdO/Iwo88V+b9oRQUjWSGIdYBgovl+eRde6UWV3YBIjl9BsKzYX
- lGGnJzja
- 08mRQB89hhKQnuAl6NMjdv/+Pf/OlFmlnWZxZHiYfxJ4W8N99ymcmNgwALMP9qzrsdicQVCfUeL+nOGGfYAKJzX8Gj+ApbCOQMCTav/c8uLPZGXSM3xfWAMCghdu0kf1dgTmXP+OHm/HEQ/TuLlwW0b94SW/8dbMogHdso/JucX1j3BKXwTjuBo4g2dpyKzsFHHBeWa8J9qCmyHd5lTYWVL+AzDtDb2WzMyiJZKShi4qgr6Sl6ndNix37wqWjGEJr8uJnauVLGZpQfNloAOXL4TeV2XUNz3YejXam6XBSmnFbEvjSv+AvdpOBOnmOpjkcVcwxJfL0GR6y3yHhrS/c6SqTmIw4gBb0LeDBuluOJ4Rik1fwsLI9dX/F8Aln+T70zZ9OuVGxIGm3aKmDh1kxhtsHZuwHZrdxluJz1Gob8GQC/RFzZqt3D0JAPExD3NV5JZ1DB+Htz7gNidAYXoL7jf6QzRz4GBWvSYqGaTaxx2ft/+hgBiBbQaPNvXTBaptUs2UTcABoglRmSYkzgfXkzJHgytcWuAgCZEF3fJeizVSt9utMG5pxC7QH8ADUDhUYapP/onz+NehxJEvwP/bOkWnpkkEhtLeaWVxqkgJONgXV2/KmsDR97QxaklxCC4TxiNB4xJTDrXk5MmPTJAh/RkDNKw7cUbEQPHV6MrVWoT/tfBdggzzEXZ36fQO6K3rGtlFCVQOCFTrXoZF42WmVX3iF3GdpXXcFkiSa1ggCUbiUH2OSXLgfMLQo/mSJhLXrG9Tp4ZlTrwI3za4idM2a7c7xx5WX5LKoRwDGtpuEXGw9klE=
+X-Rspamd-Queue-Id: 438EE140010
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798737663-406693
+X-HE-Meta: U2FsdGVkX1+4s7oHd67HIeW/mSXdrZpoeQ7AhHnKts9IgNXK6W932ww+7z5zySeyaZnyU3zDKmORYHsZbOnXicB9HxeYvrdanRuOlTdT0f0UFdVe2+hxopCKg2XJM9hV/YgNcbd/hwSM+WZdYi0rHv6Vfu79PzB/JDhGIjJYUspvqlNw8y49oAwothuQ9KMRFhmmR7K10+06wJMRMf1AOlvu228Fx5cmzdqoGHGK+cn4hlbxWWwruBBN7dU05d0ZPggzbfYp4G7IV1TjUChgyymSi+LfDBF2D5lfB1Upp80/GM5L+uIMP1axp8g/yN3ySs5/Ux0GOv3BcGi4zW01amRsmdKyq/+Urqz58tphAnAdQYTokTiTz0HlOIWhksoLYjE2lOHzvI8R8HcLkHeQ9AMbgeWnVOMPyToSzXHOVPFfEoJikP0h5xxF5s2z/9Uq7M39XSuUOPuEVqzu+Jcj+KpXKaGRkrVNJaWk/xg1ZMvi1xpXT5AgRp3sQqD/lWLal1qtTt0hPlrpYWm+eOs1JiffICqBDe6og0yjxmRmSSWxHMBAwdgDEDOhe2owfV07qSKxAzKHlvLxCgv3H3lEqIXXnL2cubKzJiDvbOmgRbfFK9WlVv/IECA+J24LHRBAwy+p04MAeaiXPYseBOmzQ+AuATlzmIKRnnAvW6t5A++jI1n4w5eRseeiZRfvbQE8dJtyoRXhk/V9JBfieJ+cEDRWpiDCPv4F0/s/dC9DNjFTDsofzUrpf8GeZb0EACtKrB2BigGWhpVOdAAzADaswJgxU+LixOq975pk8ulhDkghf/YhKklx0PldcJyNPBVvjBZelYhFBb+YrSiA/UDHlzG+rQQVVH/49YzYdBXmSQyStDkIlJoFJBCONWE2D6p5i0Gmn/9ltlPVU45RI/dcJ065veWuf7MLLfugSNDQeOmkXABI2+vpi0BjkOChmh8F5gAGwuqKdVAlaLYfLOk
+ H8HpY9jM
+ v0+s+5Vp+VbXt4UVP1/5+wwjxzewQwrFzFIKDKW+f1vNM+5te3DLRZJd7acKxpw5AP9nBmOel+nNmR4llpQkVxQmLKRjXFlI+Sh5CUe5V/ySEvv8jIT78JBOUoI8HxkK9ydRup4ey42S8A9TAt7E/HX0nrNdkiROgM7zYQVGDs9xuIeLco6hPlR1EnPTxWx0K8X68SDG9s6zV3Ln75fit3wE/0CVThquvEGZ7Th+ggkkZpDgFWaIWRD6d36YCGOkPbv5AXcDYsjz0dllh9W9tqVMquMhYpBldC8iAH0EBahfz2/SRb4D2/a2uykdGku7GmaIcml5CSOvmpuFvTEK2cLT+ISd8+2kgACpkWGIUf1hXcdzW9zeTvysoeGtUxE4tk8qatGXZKCTYUg1ZwRl1w6JIsqUdePCnf6hCC4Mu8lYzuXkzh2p7Y0V517Ob+0kfe9fisQ5tJ837bk5Poe4cZtxP74jIPjxeI1DyP60c2EO3jQ6nE1NonR/gDEbcHh7jxiPmn4NAXSzupHkdCP9pBtl71paVVHxSI+Y83xruxABOQFYSFl0iMPKVOI90Jbjudm+WpKP8r8HR5wk5sa16eUb9V+hl1ulxlrCQ5uGlebq/erOidD2hLPFiKNN272uRBicY34fWC9/PhBrRNSBRqX4UhAIPqMUUTYyWE7nZP+1qLkOtoWKj8lABeCLldDjr+FDjHL1OIPQUzdjiHVz8u3fRrRc5l+0HA12BfX1i+vOdyw4IJSUte9RV7WjWrfZiobqzy7y4bE0sNlc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -128,97 +96,184 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] mm: zswap: unpinned zswap_large_swapin_ok() race hits
+  zswap_load() -EIO
+- [Medium] mm: zswap: PTL contention and redundant scans on zswap-backed
+  faults
+- [Low] mm: zswap: inaccurate kernel-doc and missing context on
+  zswap_large_swapin_ok()
+--
 
-decay_pcp_high() lowers pcp->high towards high_min, but the decrement
-pcp->high >> 3 is zero once pcp->high is below 8.  The limit then stays
-above high_min, for example at 7 with high_min 6, and decay_pcp_high()
-reports work left to do on every call.  The vmstat worker keeps
-re-arming itself once per stat interval instead of stopping while the
-CPU is idle.
+commit 6895833a63f143e560f1eb0ce9524eec0d6ecc7c
+Author: Mohamed Ali Bouhaouala <mohamedalibouhaouala@gmail.com>
 
-Use a minimum decay step of 1, cap the pcp->count - max_drain floor at
-pcp->high - 1, and bound to_drain by max_drain separately.  Whenever
-pcp->count <= pcp->high and pcp->high >= 8, this behaves identically to
-the existing code: pcp->high still decays by an eighth when pcp->count
-is low, while pcp->count - max_drain keeps pcp->high from dropping
-below pcp->count on full lists.  When free_pages_nolock() leaves
-pcp->count more than max_drain above pcp->high, pcp->high steps down
-instead of jumping up while each call still frees at most max_drain
-pages.
+mm: zswap: allow large swap-in for ranges not present in zswap
 
-The stall needs high_min below 7, which requires batch 1: with 4 KiB
-pages, zones with less than 48 MiB of managed pages.  In a guest with
-a 40 MiB ZONE_NORMAL and high_min 6, pcp->high settled at 7 and the
-vmstat worker kept running once a second for the rest of a 40 s idle
-window on an unmodified kernel, while with this change it reached 6
-and the worker stopped (4 boots each).
+This commit replaces the zswap_never_enabled() gate in
+thp_swapin_suitable_orders() and shmem_swap_alloc_folio() with a new
+zswap_large_swapin_ok() helper that allows large swap-in when no slot in
+the aligned range is present in zswap.
 
-In a second guest, when a test module put 600 pages on one CPU's list
-through free_pages_nolock(), pcp->high jumped from 178 to 595 on an
-unmodified kernel, while with this change it stepped down to 51 and
-each call freed at most 32 pages (4 boots each).  With batch 63 and
-pcp->high raised to 64113 (high_min 13975), both a full list (~62800
-pages, 26 calls) and a nearly empty list (~925 pages, 12 calls)
-matched the unmodified kernel's decay trajectory (4 boots each).
+> diff --git a/mm/memory.c b/mm/memory.c
+> index 440dc5370b07b..795715e0b5d06 100644
+> --- a/mm/memory.c
+> +++ b/mm/memory.c
+> @@ -4925,14 +4925,6 @@ static unsigned long thp_swapin_suitable_orders(st=
+ruct swap_info_struct *si,
+>  	if (unlikely(userfaultfd_armed(vma)))
+>  		return 0;
+> =20
+> -	/*
+> -	 * A large swapped out folio could be partially or fully in zswap. We
+> -	 * lack handling for such cases, so fallback to swapping in order-0
+> -	 * folio.
+> -	 */
+> -	if (!zswap_never_enabled())
+> -		return 0;
+> -
+>  	/*
+>  	 * Neighbouring slots of a swap file can lie in two extents, and a folio
+>  	 * is read with one bio. The flag is set in swapon() and stays, so the
+> @@ -4962,12 +4954,16 @@ static unsigned long thp_swapin_suitable_orders(s=
+truct swap_info_struct *si,
+> =20
+>  	/*
+>  	 * For do_swap_page, find the highest order where the aligned range is
+> -	 * completely swap entries with contiguous swap offsets.
+> +	 * completely swap entries with contiguous swap offsets. zswap cannot
+> +	 * serve a large folio, so skip orders whose range has a zswap slot.
+>  	 */
+>  	order =3D highest_order(orders);
+>  	while (orders) {
+>  		addr =3D ALIGN_DOWN(vmf->address, PAGE_SIZE << order);
+> -		if (can_swapin_thp(vmf, pte + pte_index(addr), 1 << order))
+> +		if (can_swapin_thp(vmf, pte + pte_index(addr), 1 << order) &&
+> +		    zswap_large_swapin_ok(
+> +			    softleaf_from_pte(ptep_get(pte + pte_index(addr))),
+> +			    order))
+>  			break;
+>  		order =3D next_order(&orders, order);
+>  	}
 
-Fixes: 51a755c56dc0 ("mm: tune PCP high automatically")
-Signed-off-by: Xavier Xia <xavier.qyxia@gmail.com>
----
-Changes since v2:
-- Bound pcp->count - max_drain by pcp->high - 1 inside max3() instead of
-  clamping decay to [1, max_drain], restoring exponential 1/8 decay when
-  pcp->count is low or empty under a large pcp->high (reported by Sashiko
-  AI review).
+[Severity: Medium]
+Does this add an extra PTE lock acquisition and multi-order PTE and XArray
+scans on every zswap-backed anonymous fault?
 
-v2: https://lore.kernel.org/r/20261230123845.2439799-1-xavier.qyxia@gmail.com
+do_swap_page() calls thp_swapin_suitable_orders() whenever
+swap_entry_synchronous() is true, which on non-SWP_SYNCHRONOUS_IO block swap
+devices happens only because zswap_is_present(entry, 1) already succeeded.
+With the early zswap_never_enabled() return removed, every zswap hit with
+mTHP enabled now takes pte_offset_map_lock() and loops through all enabled
+orders running swap_pte_batch() and xa_find() under the PTE lock, even
+though the faulting entry is already known to be in zswap and every order
+will fail.
 
-Changes since v1:
-- Prevent decay_pcp_high() from raising pcp->high when pcp->count exceeds
-  pcp->high + max_drain, while keeping per-call draining bounded by
-  max_drain (suggested by Dev Jain).
+On SWP_SYNCHRONOUS_IO devices, zswap-backed faults hit the same
+guaranteed-to-fail scans under the PTE lock, and shmem_swap_alloc_folio()
+similarly repeats the XArray range scan when !(si->flags &
+SWP_SYNCHRONOUS_IO).
 
-v1: https://lore.kernel.org/r/20261215121904.3777003-1-xavier.qyxia@gmail.com
+Gating large swap-in on data_race(si->flags & SWP_SYNCHRONOUS_IO) (or
+filtering orders with zswap_large_swapin_ok() before taking the PTE lock)
+would avoid the extra lock contention and redundant XArray walks.
 
- mm/page_alloc.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+[ ... ]
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 2fef4092c..57fc458fd 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -2584,24 +2584,27 @@ static int rmqueue_bulk(struct zone *zone, unsigned int order,
-  */
- bool decay_pcp_high(struct zone *zone, struct per_cpu_pages *pcp)
- {
--	int high_min, to_drain, to_drain_batched, batch;
-+	int high_min, to_drain, to_drain_batched, batch, max_drain;
- 	bool todo = false;
- 
- 	high_min = READ_ONCE(pcp->high_min);
- 	batch = READ_ONCE(pcp->batch);
-+	max_drain = batch << CONFIG_PCP_BATCH_SCALE_MAX;
- 	/*
- 	 * Decrease pcp->high periodically to try to free possible
- 	 * idle PCP pages.  And, avoid to free too many pages to
- 	 * control latency.  This caps pcp->high decrement too.
- 	 */
- 	if (pcp->high > high_min) {
--		pcp->high = max3(pcp->count - (batch << CONFIG_PCP_BATCH_SCALE_MAX),
--				 pcp->high - (pcp->high >> 3), high_min);
-+		int decay = max(pcp->high >> 3, 1);
-+
-+		pcp->high = max3(min(pcp->count - max_drain, pcp->high - 1),
-+				 pcp->high - decay, high_min);
- 		if (pcp->high > high_min)
- 			todo = true;
- 	}
- 
--	to_drain = pcp->count - pcp->high;
-+	to_drain = min(pcp->count - pcp->high, max_drain);
- 	while (to_drain > 0) {
- 		to_drain_batched = min(to_drain, batch);
- 		pcp_spin_lock_nopin(pcp);
--- 
-2.43.0
+> diff --git a/mm/zswap.c b/mm/zswap.c
+> index cbaf928f869af..5a247761febe8 100644
+> --- a/mm/zswap.c
+> +++ b/mm/zswap.c
+> @@ -1719,6 +1719,29 @@ bool zswap_is_present(swp_entry_t entry, unsigned =
+int nr)
+>  	return xa_find(tree, &index, offset + nr - 1, XA_PRESENT);
+>  }
+> =20
+> +/**
+> + * zswap_large_swapin_ok() - Check whether a large swap-in can bypass zs=
+wap.
+> + * @entry: Swap entry identifying the first page of the swap-in range.
+> + * @order: Allocation order of the swap-in range.
+> + *
+> + * Returns true if the swap-in can proceed without requiring pages from
+> + * zswap. Large swap-ins are allowed when zswap is disabled or when no
+> + * pages within the aligned swap-entry range are present in zswap.
+> + *
+> + * Returns false if any page in the range is present in zswap.
+> + */
 
+[Severity: Low]
+Does this kernel-doc match zswap_large_swapin_ok()'s actual contract?
+
+@entry is documented as identifying the first page of the range, but the
+function aligns it with round_down() and shmem_swapin_folio() passes a
+sub-entry that can point into the middle of a large swap entry.
+
+The description also says large swap-ins are allowed when zswap is disabled,
+whereas the code checks zswap_never_enabled() and still returns false if
+zswap was disabled at runtime with entries remaining in the pool.
+
+As a new public helper wrapping zswap_is_present(), it should also document
+its context requirements (holding a get_swap_device() pin against
+zswap_swapoff() and whether the swap range must be pinned).
+
+> +bool zswap_large_swapin_ok(swp_entry_t entry, unsigned int order)
+> +{
+> +	unsigned long nr =3D 1UL << order;
+> +
+> +	if (!order || zswap_never_enabled())
+> +		return true;
+> +
+> +	entry =3D swp_entry(swp_type(entry), round_down(swp_offset(entry), nr));
+> +
+> +	return !zswap_is_present(entry, nr);
+> +}
+
+[Severity: High]
+Can calling zswap_is_present() on an unpinned range race with zswap_store()
+and leave a non-uptodate large folio stuck in the swap cache or poison shmem
+data?
+
+zswap_is_present() requires the caller to keep the range pinned, but both
+thp_swapin_suitable_orders() and shmem_swap_alloc_folio() check it before
+swapin_sync() -> __swap_cache_alloc() sleeps in folio allocation and pins
+the range under ci->lock without re-checking zswap_is_present():
+
+CPU0 (do_swap_page / shmem)       CPU1 (reclaim / swapout)
+thp_swapin_suitable_orders()
+  zswap_large_swapin_ok(S, order)
+    zswap_is_present() -> false
+pte_unmap_unlock()
+swapin_sync()
+  __swap_cache_alloc()
+    vma_alloc_folio()  [sleeps]
+                                  swap_writeout() -> zswap_store(S+k)
+                                  evict S+k from swap cache
+    spin_lock(&ci->lock)
+    __swap_cache_do_add_folio()
+    spin_unlock(&ci->lock)
+  swap_read_folio()
+    zswap_load(large_folio)
+      zswap_is_present() -> true  <-- WARN_ON_ONCE, returns -EIO
+
+Because recoverable large-folio handling in zswap_load() is deferred to a
+follow-up patch, zswap_load() hits WARN_ON_ONCE, returns -EIO, and unlocks
+the non-uptodate large folio in the swap cache.
+
+In do_swap_page(), folio_free_swap() refuses to remove that folio while swap
+slots remain referenced, causing persistent VM_FAULT_SIGBUS on subsequent
+faults in the range.  In shmem_swapin_folio(), shmem_set_folio_swapin_error=
+()
+poisons all nr_pages in the mapping and calls swap_range_free() ->
+zswap_invalidate(), permanently destroying intact swap and zswap data.
+
+Making the large-folio zswap_load() failure path recoverable before lifting
+zswap_never_enabled(), or re-checking zswap_is_present() under ci->lock in
+__swap_cache_alloc() and returning -EBUSY to fall back to smaller orders,
+would close this window.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230172014.1710=
+6-1-mohamedalibouhaouala@gmail.com?part=3D1
 
