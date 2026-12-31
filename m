@@ -1,126 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9ADAC606A31F
-	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 10:51:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C5420606A31F
+	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 10:54:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=XZxv4SQD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCqOWtM2
 Received: by kanga.kvack.org (Postfix)
-	id 9BB606B05B2; Thu, 31 Dec 2026 05:51:35 -0500 (EST)
+	id 905C06B05B4; Thu, 31 Dec 2026 05:54:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 991966B05B3; Thu, 31 Dec 2026 05:51:35 -0500 (EST)
+	id 8AFEE6B05B5; Thu, 31 Dec 2026 05:54:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 880746B05B4; Thu, 31 Dec 2026 05:51:35 -0500 (EST)
+	id 7C5566B05B6; Thu, 31 Dec 2026 05:54:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 0580C6B05B2
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 05:51:34 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 666251A029A
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 10:51:34 +0000 (UTC)
-X-FDA: 85603962108.23.DAF9474
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 09983120010
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 10:51:31 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=XZxv4SQD;
-	dmarc=pass (policy=quarantine) header.from=suse.com;
-	spf=pass (imf29.hostedemail.com: domain of mhocko@suse.com designates 209.85.221.41 as permitted sender) smtp.mailfrom=mhocko@suse.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id DFE2C6B05B4
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 05:54:56 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 70120C0253
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 10:54:55 +0000 (UTC)
+X-FDA: 85603970550.04.F8D0023
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf14.hostedemail.com (Postfix) with ESMTP id AE314100002
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 10:54:53 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jCqOWtM2;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798714292;
-	b=V1xlJR1ZqrV7bG1PnSmAT+MS0ohFhiTQ3J/wvaxmm8g9LfJlWFYM/CkZ6P+YQtoyYpzLkU
-	Z36g9cD9F7gR6W48f/zWkcEeeqCioFeDJlwRNZLlEvEfEpBiqp9xlciJnCTWpty1E1KZGa
-	kx3OqIuVDZ5kyb6VjAqY1BIRcLFduAI=
+	t=1798714493;
+	b=GC7+HOh5C2se2S+5oAfNMjRWJT9huD9+aD7vjV5fY7WbUe5aJy5Fevaf0QfB4VaxVKTAdf
+	CQ2Dskqk7AOhrYJyKZ4Kgg9U3pyk5lpa6lsfFkGF7+A35DQfFHUnJEPn/yHoW2UWTWzitI
+	FVgHseIODPQeqvETmCNuQK42Yk90I/A=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798714292;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798714493;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Y09JbKvfMO9UPdVenUJB22n+aeeL4ge33yWMMRFJEiA=;
-	b=Zpw4h8ErkJYaAGfCSAWeGg0QFJIvrxbC4Fuq99/cLu0BiU+k+YsoU/u2DK62mn+JSE7+am
-	kSy42cPJPUnj86wSNhx+lp9Y+NdHVuWLlF84wOwFongNW6eTjeJ65ovDmqFvgG5B5kvj86
-	PO3z/Vav6KjohJ6/lyv+hSibtaw6L4o=
+	bh=KaMkHkjq9IIms+9KGnU1Y58CWxWvcHkRqDtBh2IpHa4=;
+	b=niQCyDbbVdFqk3I2Qki0iPF0j0e07pBH6q78x4kMpaEKWOOApg4y4cjZQ02of9kftx2+AN
+	YkLfoX5vmHhH/x+6KQu2lHwnY1iZJIpBO3X6l3y7A0bYirR1SU1IumH+kjR5gO4xNy5p7v
+	9OanwH/dPMDNdtR45AOFNKmGNhYI0jk=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=XZxv4SQD;
-	dmarc=pass (policy=quarantine) header.from=suse.com;
-	spf=pass (imf29.hostedemail.com: domain of mhocko@suse.com designates 209.85.221.41 as permitted sender) smtp.mailfrom=mhocko@suse.com
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f152bd44b5so4039530f8f.1
-        for <linux-mm@kvack.org>; Thu, 31 Dec 2026 02:51:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798714290; x=1799319090; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Y09JbKvfMO9UPdVenUJB22n+aeeL4ge33yWMMRFJEiA=;
-        b=XZxv4SQDCpvTdOdKKPph+efdoentwpw/7umubbCf/l4OH6Dn32Vbv5+UkKQApaqm0L
-         3Gbu6Rxx7VkrZAEmL7NdYtRXIhClxG6QJYy9M1kQU9kuu+yK/K5mld6sm//NNexT/1l3
-         8nuMf9Ir67xJjsl2Q2bOJbvEFF/sbL4ZdXwzsaZ6wPyaxD+tvnXhmghVik/IgjVQLKSM
-         MSRFoprVVKZtNhp5NF7qGS4YRbBV6aDjXQxzRi4hG8X2qjMCeUs/wW3hdbFQQv+NjLPR
-         7Fi5e54df8SW5eBvmNhZKb1TcGUbxQaJ41AlOlfrmqnXEkKNPAvnagOtZLkoqcFfPgG/
-         ZHNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798714290; x=1799319090;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Y09JbKvfMO9UPdVenUJB22n+aeeL4ge33yWMMRFJEiA=;
-        b=lkznRJSinvagu6jWwnkBl4A2xg32nq2OM7CjyQKVnn5vInZ9mizsK+IoDsBG4nqkOO
-         JbMaEET2Ix69qc8bzP6q8UvtKAjP/4SXslgsxSwuSCO97InRkYfjv1WwsnVejQXkVur0
-         ybp5xK1v96o9KoPBVkT0+BaC2Nw2BPfOvDvKRCX5GQ9dbh+MwHTn+kCywiPjaNQuTPZK
-         iKyC4TGzoqYH2ifIbBulYFuROMx0kxs1FyN0iw43vGIdkZnMOA/N99uysyPZv65SBSot
-         zxASdhg3JNR74J3/duj3PJYmnLvDobaVANh2Ylvl8Xgpu8T1IT4Vfr/OaHQo9qAr2wIz
-         EXoQ==
-X-Gm-Message-State: AB4q+uFRGwvjc8q/TMybPjbLEcza5s4QM44T39Yfy3ZZSG8VhT9iBxv5
-	6gJKUEzu6pE/+tRX5cQTFPgmYdYfcrC2bK7SlIFUMhZ3wBXn7xX5kRkCGxcSDtoYhgJWZGxtE+I
-	Gsp0Mvuc=
-X-Gm-Gg: AZFdTZeF+yBViHSNIgs00rsafMTCDcgixtTh/dqnw/Vzw6QGUL+HX4u2zNcSCkKaWR4
-	ROUEf9e1pWNBskNpJCO5ai7FZnJWyab1PuRZXTpXonybnRv12kQr7/wvGLbnofi+PzlUzvWBN4C
-	liWgvv/m3SU2GBikXkSYMXBLAdnWfjIk5RtMDbNyykGgGApAKtbd8ZKIGYD4DnvzSgLEbb/3ksi
-	+GUUvK0BLjY0A0gZVNjqfc+8w+PKZ9kfesWfydkzQR8xqrnexV0Pod+gnOMQl9h2UMEPmYsLzlP
-	065KpStZkUc1J/TkpeWVAr/LR6PL865UObWZshj+INigkywI0HtbyuBCyezYjnCFmyuxCP+HFJ1
-	IpQNRufZAL8MKwM6LmnWP7EeP71Z9pot8/nynDA/sE3YHEBfkjHavk4MYs9FBdjgc+H41Vt0Nem
-	x2e5Uc4aWUDcGEjrRLQt63nOSNLEXNQHE0Wv/7UXtqlat5vGvjNyX4mMnIC7FPbs7F8En2FWE4v
-	Yz2P/hXlf4HJjZOnH2nbuXYQbyWrn5h76g3wthVRJuzK85AgZzBeOIHPAtYX6xiQx7zgn7RQDK7
-	3XDde4Fbyx4lytrjMN/CdW7H01OmCc4Pyc4OYGmoZCJJ6Jo43RaEXE++JSvzNA==
-X-Received: by 2002:a05:6000:2011:b0:4e3:a4e:4370 with SMTP id ffacd0b85a97d-4f00deea025mr43971076f8f.34.1798714290449;
-        Thu, 31 Dec 2026 02:51:30 -0800 (PST)
-Received: from localhost (109-81-35-19.rct.o2.cz. [109.81.35.19])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cd030asm74671273f8f.50.2026.12.31.02.51.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 02:51:30 -0800 (PST)
-Date: Thu, 31 Dec 2026 11:51:28 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-mm@kvack.org, Robert Kolchmeyer <rkolchmeyer@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Roman Gushchin <guroan@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Muchun Song <muchun.song@linux.dev>
-Subject: Re: [PATCH 1/3] memcg: make MEMCG_CHARGE_BATCH page size aware
-Message-ID: <azYzsGozPa-4Mr_l@tiehlicka>
-References: <20261228175443.1531068-1-rkolchmeyer@google.com>
- <20261230095927.237372-1-mhocko@kernel.org>
- <sashiko-outbox-293833@kernel.org>
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jCqOWtM2;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 956FB40422;
+	Thu, 31 Dec 2026 10:54:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA2B71F000DA;
+	Thu, 31 Dec 2026 10:54:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798714492;
+	bh=KaMkHkjq9IIms+9KGnU1Y58CWxWvcHkRqDtBh2IpHa4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jCqOWtM2zKzCNKF8/hb9vRND8XKN/DxTu3rIekKDP/ilyoNBtHs0lk5W0Cfvw99vd
+	 nCh+m3jIgN1qSCrqd1qFSVimzuKUBk9DWVEReQVc8oliAWdx4O5/qINTAiDB9V+Jml
+	 me+PKcSarYrtGOEOD6j9CkxTZcCPSeOVHgThzZBlIfS/XBV7uIb1q0PiY+URDhk4Of
+	 t47PbYBzKzjdDs63gBpPFHVainKirtGZVjkArTAmE8AKbn/jdRz3HAV1ikOSDkQAN0
+	 4uI39iWUFkKCZh9n8RNaw3/C4p0IMs0GJtjq5j4b4c3aezTOfKsX+zUdmZwutc4url
+	 UpmRb7hWMn+RQ==
+Message-ID: <sashiko-outbox-293872@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mm/khugepaged: fix bufferless folio left behind on
+ collapse rollback
+Reply-To: sashiko-reviews@lists.linux.dev
+To: Jelasin <captainai@foxmail.com>, "David Hildenbrand" <david@kernel.org>, "Zi
+ Yan" <ziy@nvidia.com>, linux-mm@kvack.org
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Nico
+ Pache" <nico.pache@linux.dev>, "Dev Jain" <dev.jain@arm.com>, "Barry Song" <baohua@kernel.org>, "Lance
+ Yang" <lance.yang@linux.dev>, "Usama Arif" <usama.arif@linux.dev>, "Kiryl
+ Shutsemau" <kas@kernel.org>, "Jan Kara" <jack@suse.cz>, linux-ext4@vger.kernel.org, tytso@mit.edu
+In-Reply-To: <tencent_E69EE4DA422DCF54D489253ACCCEB3EE880A@qq.com>
+References: <tencent_E69EE4DA422DCF54D489253ACCCEB3EE880A@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-293833@kernel.org>
-X-Rspamd-Server: rspam02
-X-Rspam-User:
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+Date: Thu, 31 Dec 2026 10:54:51 +0000
+X-Stat-Signature: a3xc7xdwrj9cd31jidzh13wkbo64wy5c
+X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: nm9zayjbid1h1yuhrd9ueu3izahfcim9
-X-Rspamd-Queue-Id: 09983120010
-X-HE-Tag: 1798714291-671803
-X-HE-Meta: U2FsdGVkX18lsk0bNwDy8H0vpqrLSjS62fpL2M8A8MQi7ifrp5po29kkdiesh6rZwJfEf4zU3jHMGwYUedScVxb7ixaAnCzqNksUViYqP++sWIFPazODfCZCld16woe/lksc0l+IeeC51zbFsl6wsgHVv2egcq4sfv7s2vc9asQLlnB71haN9FtAzZMQfzqqOPCAZTw1djA8RUCGBJq3n11IA8MXUYybcMtJrDXqPuuFWFtbCM9lvvA042RI+NoqBWSWNkujAu1f/YC47Ff+txU419WJuTT9VW+6/WMexJRCTEbbH1VI2LwiE4MP139mVIoAyyP4JQDVc1aIB4WtnYlbR4FXjsOy6tNzC+8lZGm6Z5UYY3v1c+CqvshmW9/adNd3NZ1LwhEo9zWoUza+VSmlr5ZCVjwpoaVUXNB9LT45drkhJAEpRWwj4UwWav078opakj4dheO8TTsLd45Y+NKW4LIYnjDKI0FHBmoLWjgPdDOAu5EosMRCAkh+sK+EI8ENKTPsEdWEPZ6WALSk/mwCtU60LBzEg7YO6ChbltuVFzE3LFoVaaL1a4tePyDUbXT4Ld5epI4E5t/0NKj/MDW/AHZLc1tR7SXisA039lSZRi5hQmsGKpdBeiIero5+Z7cqxx78K9Mkj0AXVXCwBw6vUfmPgEMv1N7XlOp3LHyKEwIvmza9iAI8tzBKn9R0M7miKGtmCS9rM2ym6nc81siU3z1Vb7boizVT7Q4g6z9DkJ+zRgs5zJkJ1t2zAZvZ8ndU9t7td57R/oLDEAtVZYYFNPRDsDevxLkYfn9szBKW2fFj063WtWaymmdiyDb7L9ZkCdtZLxhWKgzLpy01f6z1JUoGnSmXwL2hFZz7GZd9kUFGrWmbIB4Nzl/xPYsY7cVq5egeqHMuws1RvB7y8VRyAqVzYrESManzX2uV9Zejb14bHTmTlqtFD4D8VwztUEq+yw/RzvDzM+F/2uv
- 5LxBCoyA
- kMQyx+zvdIvswjcd9EtLwyiZ2KLGRgkt/Szj+cGLqP0clXhJPwtdgZQR7LAaC5qccap12KB12HMR2GEaI2kc0muihrppOQ7JlswQwLYLLiGi6b3gSmqClicOLttODuQ5j0oUHubfDEgCvuSx/KGMxKC96lMttJQPvfnZmhFDRHEiScf1rCJT6oEyg6bSHId+zmxY37uzq73LOu98rz2G139uF8wXWM4Ed/IHTTh3oFSWk/KLSPYItBrPsw+S38sbfxH4BmDefpJ6fgdaygUwj+kk4597t/Mo5ycAcOL3I5FxxHTXbw7DA7vhxVKDTo6awe2agx+kQfkmN0v7IMroSnXHVZ3boTInl0vtxMn03xG3qB6zUN5GIVeZRMJOTCOHNnkQtzk1/sGHLyQYN6dLnmQXsfuUSRzHAMtBOISO781ehlBIk0n0WhcOVYeXM+MKzrKNEOvvr7gkELY84Q8YgXeoFUcBlsVhfRP6VB0yC0KTVCTZfOfw2adzUvyqpu8UqnnQB150qtB6GfkHsjUNXpXm815Ab/Hsd+GtIu2nGV9jOWQyj4/hxldJ4SP+Nkd0d8z/peZGfuKdMh/df7xOuyTAsKPezX7NfhR4URL3llLKBTQUj48NHeeuZOnTvJKM0QG2Sx3+qJrONXmdX9oq16OeO0Q==
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: AE314100002
+X-HE-Tag: 1798714493-788891
+X-HE-Meta: U2FsdGVkX1+Cn5mCafqMUCG/3afX2zhcTuwYRPJ6SheI78gQKecSaCJB5J2jScbcXzATKnjcaPk5XHQJENX5sMGLHhrmhylPey4kwSmcUML2zEaDC0mGsstOzNsjGKBOVK/ugXQURLN9K0xQx5jKVLz2RucTPPJ+46oB549dm7G1KJH4/XJQmu2HlOAvYQTAwUNQIUy+6vyrDW5mner8bNOQTSUPkLc088jZyk5TfAT7b+iMZlilQ8yHRNnB6MH1BTyc1nSOhAUYBWkPS5hrPG5Oif+DGPuS1RYe7jnVjYlM8F4A5rVofv/Qpw2BU98Tn6KX7ODW9GMe8CCFMhX1gIUBE4wK/kwmNyBAdq9wC1fwlgH1V9GsxVnK+7IGwkcqeUWHrENymri+OuA2rgVv3AwfEE8MQaI0VophUZeknevG/P2VymWyI18F+3nF+4Adp7v3FOosFioG5Ejhv5q+Ibn51HCGHlGUhGMhmPMADXkBEx7QhQ+KFAzu3zSD+UT76slz8VIKitXdN4Er9pZhZTlbF8dRlKI1RQzg+reFvLzIABBIKn/1mwHrQd6wKyY1svE0V2VnMj7XT/PS37Y3ub7tVGvoR6oejHB0aA7ukfh+Ffi2WjmSz9qqUjkx8Lh8+K7K0RwOTSSY9DSLr43MK8Yrd90OKcDUbiEbNnzK4Wmt4Hgwz+LSUFcumdzpGao+DO0Y+tM6qWcH1l4lM/xpz2qhVXbMNDaJmHzCqauJtNp90wjsiPFV4yKMX+gxoIQrvSQB4g8u+SXXp/Wcss8jBnMw94UWISdfnw49UIJe2axtUM+/yXi47mv4aTZbqmwcpBZ5x4WjDqqV+xqyFqWQClpuJjNWEgZslGesd4eVkSUru0of9MzZPQb7GD+NaTOcNDvg5h77Bi+isEV5gdIV0tKxHehkOZI/KLweRUq74jREjOFdbJ85QIDb9/ax3CBJQ+PdrzgJAHL+pYdUAHW
+ WWUZHg04
+ L98XX25di0ZE5hG1QmF/LUbXdtNE6VmWv9EU9w8WGHdspG/VlRG2abK2Vyol1oUGb3jRoo2JUOzSmgEzuug1U8RPiVFRPA4wM1DHy7S3SGfu5Nbf8guLIMDr/h4HcCn8T03bAmQy6YUjcK6FZnj3kqR+n2iGFABKFTR83m8lBAB5qSmzEMmlTXQ575N+MIZTLgpoWv0lEtdNyuDESt3qI5Hjn6T8rRrTsspKRu71BqWzji54wUjLM+yRRbmKduHw+UZ0HXRHXbzKyEJ360n3yY5i7FdHNspx604U6deoJ07As3F+WaoGjEXgV8NGOvgmIpaoJeXfMgcC7uqSQHwS2rsrDJDAZGpZG62nKnEBRMHhuh1sJQXwBX/mprALPtJlB/5NwIxQyPmy1S4ETBWleVTIo/h0cvpR9Z94e727grhwLu9c658eEnobVDpM77RRf88klLmfIpSw2H0A0f6lDDlw4bsROSWP92Jviq8i25Kulr0DnASblPkL6MKWRtf3rVcHFJtMMnNBu8gOhpjM5DreO7e6xGC3jIzcB6lJZZYy6SQGrpd+ZeqbM9z4tGZGH1pMEHIgwZRAPKK0SQqIX5x+2wO1MxskuwEovn6Lbl7byqTjfbrgUDV9Ci9Fcrm0X4ba+l+LQ3X5hlf/upix3f2pD1olHsGPf0vquEdNteyENy4D2/hr04IMcNmGGx+aGcr16+zP4ObaOHxtK6UGpJCsPoWHvKE8G8Q2UDlGcG3X9tYvunOhdQzKnhcYxdWNIiPXLlLBDXrw/bvQ/xmlk0ojTWVsG8M5CPADXbTosafsATta2cmZ6cCDeGZV95uz5FJgPSCNwmsTmD/o=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,121 +99,122 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu 31-12-26 10:00:02, sashiko-bot@kernel.org wrote:
-> [Severity: Low]
-> The "Cc: stable" trailer is missing an email address, which
-> scripts/checkpatch.pl rejects and automated stable pickup can miss.
-> Should this be "Cc: stable@vger.kernel.org"?
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] mm/khugepaged: collapse_file() refcount race orphans pinned NFS
+  folios
+- [Medium] mm/khugepaged: unconditional xa_lock bounce in
+  collapse_file()
+--
 
-Fixed
+commit c8c688db24c79d6ecdc6416c296b0dc6b8c2c109
+Author: Jelasin <captainai@foxmail.com>
 
-> > diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-> > index 886ca2fe62106..a2703af7b71e8 100644
-> > --- a/include/linux/memcontrol.h
-> > +++ b/include/linux/memcontrol.h
-> > @@ -360,7 +360,7 @@ struct mem_cgroup {
-> >   * TODO: maybe necessary to use big numbers in big irons or dynamic based of the
-> >   * workload.
-> >   */
-> > -#define MEMCG_CHARGE_BATCH 64U
-> > +#define MEMCG_CHARGE_BATCH (SZ_256K >> PAGE_SHIFT)
-> >  
-> >  extern struct mem_cgroup *root_mem_cgroup;
-> 
-> [Severity: Medium]
-> Can this leak offlined memcgs on CONFIG_PAGE_SIZE_256KB kernels?
+mm/khugepaged: fix bufferless folio left behind on collapse rollback
 
-Is this a real thing?
-Hmm
-arch/hexagon/Kconfig:   select HAVE_PAGE_SIZE_256KB
-arch/powerpc/Kconfig:   select HAVE_PAGE_SIZE_256KB
+This commit moves the filemap_release_folio() call in collapse_file()
+after try_to_unmap() and the folio refcount check, and adds
+folio_has_attached_private(folio) to the expected reference count.
 
-> With PAGE_SHIFT == 18, MEMCG_CHARGE_BATCH becomes 1 and MEMCG_STOCK_LOW
-> (MEMCG_CHARGE_BATCH / 2) truncates to 0.  On a second 1-page uncharge for
-> the same non-root memcg on the same CPU, refill_stock() sees
-> stock_pages > MEMCG_STOCK_HIGH and writes 0 to stock->nr_pages[i].
-> 
-> It then uncharges the pages without clearing stock->cached[i] or calling
-> css_put(&memcg->css).  When that memcg is offlined,
-> mem_cgroup_css_offline() -> drain_all_stock() checks
-> is_memcg_drain_needed(), which skips slots with stock->nr_pages[i] == 0.
-> 
-> The dead memcg CSS reference then stays pinned indefinitely until other
-> memcgs evict the slot or the CPU goes offline.
+> diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+> index 964f78c3856ba..a3a2ecdba0eaa 100644
+> --- a/mm/khugepaged.c
+> +++ b/mm/khugepaged.c
 
-yes, all correct. I will fold the following in
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index 56bfb621034a..e9e9bef6520c 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -2327,6 +2327,17 @@ static void refill_stock(struct mem_cgroup *memcg, unsigned int nr_pages)
- 		if (unlikely(stock_pages > MEMCG_STOCK_HIGH)) {
- 			WRITE_ONCE(stock->nr_pages[i], MEMCG_STOCK_LOW);
- 			stock_pages -= MEMCG_STOCK_LOW;
-+
-+			/*
-+			 * Odd page size configurations when MEMCG_STOCK_LOW
-+			 * is 0 need to clean up the slot to not leak the slot
-+			 * memcg ref. count. This should be compiled out by
-+			 * default
-+			 */
-+			if (MEMCG_STOCK_LOW == 0) {
-+				css_put(&cached->css);
-+				WRITE_ONCE(stock->cached[i], NULL);
-+			}
- 		} else {
- 			WRITE_ONCE(stock->nr_pages[i], stock_pages);
- 			stock_pages = 0;
- 
-> [Severity: Medium]
-> Will reducing MEMCG_CHARGE_BATCH to 4 pages on 64KB kernels cause an
-> atomic contention regression on many-CPU systems?
-> 
-> On 64KB kernels, per-page workloads such as socket accounting
-> (mem_cgroup_sk_charge() via sk_mem_pages(), which rounds small buffers to
-> 1 page) hit hierarchical page_counter_try_charge() atomics up to 16x more
-> often and trim refill_stock() down to 2 every 3 uncharges.
+[ ... ]
 
-Yes, this is a price to pay for a smaller caching. Long run we will need
-to make this more dynamic and adaptive to the workload.
- 
-> Commit 1813e51eece0 ("memcg: increase MEMCG_CHARGE_BATCH to 64") already
-> measured a 38.5% netperf throughput drop on 72 CPUs just going from 64 to
-> 32.
-> 
-> Folios larger than 256KB on 64KB pages also bypass consume_stock() and
-> refill_stock() unconditionally, and on 256KB kernels (batch of 1)
-> try_charge_memcg() never prefetches stock at all.
-> 
-> [Severity: Medium]
-> Should the rstat update-count thresholds in memcg_rstat_updated() and
-> memcg_vmstats_needs_flush() be decoupled from MEMCG_CHARGE_BATCH?
+> @@ -2431,13 +2425,17 @@ static enum scan_result collapse_file(struct mm_s=
+truct *mm, unsigned long addr,
+>  		 *  - we hold a pin on it;
+>  		 *  - nr_pages reference from page cache;
+>  		 *  - one from lru_isolate_folio;
+> +		 * In addition, private data attached to the folio (e.g.,
+> +		 * buffer_heads) holds one reference.
+>  		 * If those are the only references, then any new usage
+>  		 * of the folio will have to fetch it from the page
+>  		 * cache. That requires locking the folio to handle
+>  		 * truncate, so any new usage will be blocked until we
+>  		 * unlock folio after collapse/during rollback.
+>  		 */
+> -		if (folio_ref_count(folio) !=3D 2 + folio_nr_pages(folio)) {
+> +		if (folio_ref_count(folio) !=3D
+> +		    2 + folio_nr_pages(folio) +
+> +		    folio_has_attached_private(folio)) {
 
-Maybe yes, but that should happen outside of this simple fix IMHO and
-with some solid data to back that additional complexity.
- 
-> [Severity: Low]
-> Should the userspace MEMCG_CHARGE_BATCH mirror in
-> tools/testing/selftests/cgroup/lib/include/cgroup_util.h be updated to
-> match?
+[Severity: High]
+Can this refcount check race with asynchronous private-data detachment on
+NFS and miss a live GUP pin?
 
-Yes, it should. Is the following sufficient? I do not see a consistent
-use of PAGE_SIZE in selftests
+NFS enables PMD-order large folios via mapping_set_large_folios(), so
+regular NFS files enter collapse_file().  After an unstable NFS write
+completes, the folio is clean and not under writeback, while folio->private
+still holds an uncommitted nfs_page with a folio reference.
 
-diff --git a/tools/testing/selftests/cgroup/lib/include/cgroup_util.h b/tools/testing/selftests/cgroup/lib/include/cgroup_util.h
-index 5307f3bf32a0..5248f9dda8bb 100644
---- a/tools/testing/selftests/cgroup/lib/include/cgroup_util.h
-+++ b/tools/testing/selftests/cgroup/lib/include/cgroup_util.h
-@@ -22,7 +22,7 @@
- #define DEFAULT_WAIT_INTERVAL_US (100 * 1000) /* 100 ms */
- 
- /* from include/linux/memcontrol.h, which userspace cannot include */
--#define MEMCG_CHARGE_BATCH	64
-+#define MEMCG_CHARGE_BATCH ((256 * 1024U) >> PAGE_SHIFT)
- 
- /*
-  * Checks if two given values differ by less than err% of their sum.
--- 
-Michal Hocko
-SUSE Labs
+Unlike buffer-head filesystems, nfs_commit_release_pages() clears
+folio->private and drops its folio ref without folio_lock() or
+mapping->i_pages.xa_lock.  Since folio_ref_count() and
+folio_has_attached_private() are unordered, a commit can mask a GUP pin:
+
+CPU0                                    CPU1
+collapse_file()                         nfs_commit_release_pages()
+  folio_has_attached_private() -> 1
+                                          nfs_inode_remove_request()
+                                            folio->private =3D NULL
+                                          nfs_unlock_and_release_request()
+                                            ...
+                                            nfs_clear_request()
+                                              folio_put(folio)
+  folio_ref_count() -> 2 + nr + 1  <-- masks GUP pin
+  filemap_release_folio() -> true
+
+Because collapse_file() does not recheck folio_ref_count(folio) =3D=3D
+2 + folio_nr_pages(folio) after filemap_release_folio() succeeds, the
+pinned folio is replaced in mapping->i_pages and orphaned with
+folio->mapping =3D NULL, losing writes made through the GUP pin.
+
+Even without a GUP pin, nfs_release_folio() returns true as soon as
+folio->private is cleared, before nfs_clear_request() drops its ref.
+Re-verifying folio_ref_count(folio) =3D=3D 2 + folio_nr_pages(folio) and
+!folio_has_attached_private(folio) after release would close this race.
+
+[ ... ]
+
+> @@ -2465,6 +2463,23 @@ static enum scan_result collapse_file(struct mm_st=
+ruct *mm, unsigned long addr,
+>  			goto out_unlock;
+>  		}
+> =20
+> +		/*
+> +		 * Release filesystem private data (e.g., buffer_heads) only
+> +		 * after verifying that the folio is unmapped and has no
+> +		 * unexpected references. filemap_release_folio() may drop
+> +		 * buffer_heads and clear the folio dirty bit, which is not
+> +		 * reversible; doing that before try_to_unmap() and the
+> +		 * refcount check can leave a bufferless folio in the page
+> +		 * cache if we later have to roll back.
+> +		 */
+> +		xas_unlock_irq(&xas);
+> +		if (!filemap_release_folio(folio, GFP_KERNEL)) {
+> +			result =3D SCAN_PAGE_HAS_PRIVATE;
+> +			folio_putback_lru(folio);
+> +			goto out_unlock;
+> +		}
+> +		xas_lock_irq(&xas);
+
+[Severity: Medium]
+Does this unconditionally bounce mapping->i_pages.xa_lock on every folio
+even when filemap_release_folio() is a no-op?
+
+When !folio_needs_release(folio) (all shmem collapses and file folios
+without private data or AS_RELEASE_ALWAYS), filemap_release_folio() is a
+no-op.  This doubles the per-folio IRQ-disabling xa_lock cycles in
+collapse_file() and adds a redundant relock on the final loop iteration.
+
+Guarding the unlock, filemap_release_folio(), and relock with
+if (folio_needs_release(folio)) avoids the extra lock contention during
+madvise(MADV_COLLAPSE) and khugepaged scans.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_E69EE4DA422=
+DCF54D489253ACCCEB3EE880A@qq.com?part=3D1
 
