@@ -1,96 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0AC70606A31F
-	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 03:03:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 330AE606A31F
+	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 03:14:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iJdid8n9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qf8tDZP0
 Received: by kanga.kvack.org (Postfix)
-	id 0E2F16B05B0; Wed, 30 Dec 2026 22:03:37 -0500 (EST)
+	id 3B9B76B05B0; Wed, 30 Dec 2026 22:14:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0934C6B05B3; Wed, 30 Dec 2026 22:03:37 -0500 (EST)
+	id 342F56B05B1; Wed, 30 Dec 2026 22:14:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EEB256B05B4; Wed, 30 Dec 2026 22:03:36 -0500 (EST)
+	id 20CE66B05B2; Wed, 30 Dec 2026 22:14:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id CC41C6B05B0
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 22:03:36 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 4EFCCA89FA
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 03:03:36 +0000 (UTC)
-X-FDA: 85602782832.23.344F858
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id EA2D26B05B0
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 22:14:15 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 480F01601CE
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 03:14:15 +0000 (UTC)
+X-FDA: 85602809670.12.81FFB9A
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf13.hostedemail.com (Postfix) with ESMTP id A13522000C
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 03:03:34 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iJdid8n9;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by imf30.hostedemail.com (Postfix) with ESMTP id A423980006
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 03:14:13 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Qf8tDZP0;
+	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798686214;
-	b=yTrurW34Zjum2ZWbWBC+kiY0xVNCwfSpIV2c8cS2tpZNT2sRwA+OwZzVpNL6QcXVxNErAq
-	czm7OeeU6gnY8DrcHCl+wygv9l1ugajmJOiXRVb2xvRGQ8HV+aw4BGRSyN/JBdvpOAKD8B
-	0EV1+koEp1Tr8DFKlRaZFLPO+jKQLuc=
+	t=1798686853;
+	b=smtgnDGRXTaJZs8/Y8aCdxNNYKIZEFkEo350jgYUufPlE5SQzgOHErQrWlkNW9LYZv8e14
+	631io8g3hJ9nvU9bOUeBF/qqz1c3m7rnGIMqPhlMMjVBJvhuqpaLzLfSRpP3zWDx0aQSpA
+	zdh6l73Vvfdj1hmoylXow9svL5WCk1o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798686214;
+	s=arc-20220608; t=1798686853;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jGxarw6etebCJWl0l4H6amJ4vkyJFKzIRR4MatnPyQQ=;
-	b=0URiIZSFI9QZPDoZm5Z1NwQHMOzMmCiHREO4lG8NdPJOouyzdHgpNsk9KNRqp7gCAYCJG8
-	768JO2QoukAiWektOY5XJUW29OHnIn9pShW+IYmKAK+EfYnDAH8IpJPuGGPc3CAVpWZx0M
-	kCQoaRxeru7jkSmnwSNVw1qvZTYvZQg=
+	bh=CzdyzS3bqthdIATAt9jY+f2McUlTdV3uaVG1K0x9AaY=;
+	b=IT9PSuS9/RXt2pxbC7vKav2g6nJ5r9criFlFN9rYS3CCOsZxvJGruf/W0iEQrCMUQDBG5M
+	P55pH6pzXuQWvyosj1sBKtsODj3DpD56DQhSL9GKdAjbTV2l+k9bR3KLipCCVjMr/JnjlP
+	VVipR/5We+2QhLrd3jtILFafSyCNeWE=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iJdid8n9;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Qf8tDZP0;
+	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DDF8D4436D;
-	Thu, 31 Dec 2026 03:03:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B39D1F000DA;
-	Thu, 31 Dec 2026 03:03:33 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id C241B4039C;
+	Thu, 31 Dec 2026 03:14:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 151AE1F000DA;
+	Thu, 31 Dec 2026 03:14:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798686213;
-	bh=jGxarw6etebCJWl0l4H6amJ4vkyJFKzIRR4MatnPyQQ=;
+	s=k20260515; t=1798686852;
+	bh=CzdyzS3bqthdIATAt9jY+f2McUlTdV3uaVG1K0x9AaY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iJdid8n9W5+Tcms+j+Lci1LtQt0Bc9+SWiMCxSrgR+Gcf/a2jA7UV8XByJJg16ou0
-	 P9cIIITpf6lfIer1lYgES1clVDiFzfoSI0FzQKNkVB1OM3dPb1q98N4ezCeiH6Dy2X
-	 7VwJrRl1GzSL7Ar0FlR8RuPX9SEt+2lcEW/7JsZMY9vu66scuyZuRG76jVPZwx4U5u
-	 v5DuMEed+Uu0/XK7xvUIjnnMAZEE1elYuLVCUlkhgNgc0CKp5pbNCjyhPnOigryNSE
-	 isbyup06UYfe2diEvJXQnO+Xx7y9huqmAfXYoJO3FR/xSXLNuO+xWGEzV7jLotq94R
-	 BO2OocLqwhEaw==
-Message-ID: <sashiko-outbox-293513@kernel.org>
+	b=Qf8tDZP01FeS3wgJ1qvZi8GaK4jM3qUT2A/aTVWVNubVnhRwx5yztAt0jBTnRYlJZ
+	 mvfTk7F3HA35e+7GWdzFbYNe891/YWjqYyA66J3tyoOUnziuukpbYXXluQIktd0+Um
+	 JLhzmbum3DmF5GHK6Qzf9QYphXrav/0345pxTb5VNlNVDRISaY58oLYAe4FhSVbzxq
+	 u9D5HHU00MZa3gXWCo3C1iOFA6inAiSto3c/Z+eYT8P/3oTlrahSI2jZ/PRo4056vz
+	 IEYxAU6udZtl4vnFJoMzX07RbCXXJmXhZjDdgrXiG5pwFVEglM51xb4T2dzme/HCXg
+	 h4W/xdmzoH0oQ==
+Message-ID: <sashiko-outbox-293519@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH] mm/zsmalloc: show objs_per_zspage in class stats
+Subject: Re: [PATCH] mm/sparse-vmemmap: reject unexpected PMD mappings for
+ HVO sections
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Liew Rui Yan" <aethernet65535@gmail.com>, "Minchan Kim" <minchan@kernel.org>, "Sergey
- Senozhatsky" <senozhatsky@chromium.org>, "Andrew Morton" <akpm@linux-foundation.org>, "David
- Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
- Hocko" <mhocko@suse.com>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy
- Dunlap" <rdunlap@infradead.org>
-Cc: linux-mm@kvack.org
-In-Reply-To: <20261230030253.658145-1-aethernet65535@gmail.com>
-References: <20261230030253.658145-1-aethernet65535@gmail.com>
+To: "Muchun Song" <songmuchun@bytedance.com>, "Heiko Carstens" <hca@linux.ibm.com>, "Andrew
+ Morton" <akpm@linux-foundation.org>
+Cc: "David Hildenbrand" <david@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Lance
+ Yang" <lance.yang@linux.dev>, "Qi Zheng" <qi.zheng@linux.dev>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>, "Sven Schnelle" <svens@linux.ibm.com>, "Gerald
+ Schaefer" <gerald.schaefer@linux.ibm.com>, linux-mm@kvack.org, linux-s390@vger.kernel.org
+In-Reply-To: <20261231022320.2555944-1-songmuchun@bytedance.com>
+References: <20261210115613.2684136-1-hca@linux.ibm.com>
+ <20261231022320.2555944-1-songmuchun@bytedance.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 03:03:32 +0000
+Date: Thu, 31 Dec 2026 03:14:11 +0000
+X-Stat-Signature: 9ws38fb5xzgsdwmdbjeoagr9pemgarcb
 X-Rspam-User:
-X-Rspamd-Queue-Id: A13522000C
-X-Rspamd-Server: rspam03
-X-Stat-Signature: sdhrihfbct83sgj5yt7kj4f4qqeqwhbr
 X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798686214-126136
-X-HE-Meta: U2FsdGVkX18lyakS1IzHbPZDw9ceUtfYfKi9ytrds2+ACiIZczp79tCZ7SI33bfkaw6bxu+wsBDYoOcat3xoQvDwo+nwkV5h7YUdB6WOAJFgDdpYLmEgGsQFO2EFrt6D+oxnzPQm6/jc4fOFSWtwKf73pt14zcM3COJRXfbAHpNqPtlrhrayXlrF9YL3dAOKdmpulnVPBr1ghneCgclDq8OKNngvRMoi/HBkc5bzqjr/ijQJg0Bv5x1WmJF82c7xyg+8E7MLt8DlrtS32Jbe2kXGGNyciVcv6ACFhM8UkAilC4UeAw6MW1RvXmnEw/hcx9hu9u4OfY7W6uzNA0hiCzBZEYCMsxFM6G7ui6G8gWMSxYGD4I1/+qX8mA29v3PKl6iSjCwG/ENamtz5Mb8iYDsKt9nFICZ3obB4ydQUTn3bJEEAm+NjNqIJ4nBJtsiU993pKOqVeBik1/FueIu3e1b/kmZL5yRp3ta9/1Zmx7DPQjhxH3EkUnYrrZCaXwAUcmedZF4cGxu/86zMuv/g7V96Nluh5pjZtjEk1Nd2WVIyCg8dEPnR7YUN0iEL9oGyj5WaUJNy+o1gqcOxuOE8YWJdeNr3RTjm6PcTRX+po0cDWVnbb3YMS13Zj6ou/UqFYp2/GZ36M7bGxNMOGJB3cGxQu0/ApMMsyIZGF9vIgVcMQEYAbh9cFRdtBgrlApN9XdvmlpXOu1nRbQhEOKmXnJBuuTIUTo7N5pj7GsnjEgyN8+NB1jLfJ1XEUjBaPLNaB8JmiV+DYV7BQ3q8iblUIYhBZ2BsMdPw+GcilDmmcCB28qIcpKvWJMC9oFUwBKW7LjYz2ZqXuhRkhYMvUbuFZ5nEzvaIx5SevF9qYqyh5tPnfCNm1r4yJo7joTXwWe/tkxKJYwkZcfNfmMN0LFB8+KyFa0ha4Wpt1x9FmmUN3cHg/LtHzCcPdvajGiWdW44u5aEuC1MkbNGuRmwtpDz
- Ddr1jGDR
- XO8f+MgQGgCXWJfdDRWkUl/HdW1Qs7DNTWflKSpoS+1wZ/t28rKlO63nrZvwitWkIXtN+u3AqOAjyTnaqSjvCsGphRBPkupgWg0Fdq0VIQPt6tKpwrDauKn0Ui/5iSuK0mnT7bC7rUYiwou4fuZhcu+iA4l5u0rh31gx89GTe3Hx1CQEHRqHA0GVdO1UEh9NLwZjz3MgBSXjxx+WC7msL+u7t8neIUyXttCUAhTIqwHfzp24UDBJn25KEIvnQV0Mf+RheZG/YjaUXasQKkDnhbLHjtNuHpuXxm559wmvN2bJeNCqqvrV3aOcdV6/irLDK91JHJh3r8sj7yY3MkOtvr620rqb/x8piouRI/nsvXUKY0YKYV+tcfKslrklWlL6hHgYC1x4dswMPn4XjbFur8q5AtdJ0P35D6BT5dYZPBGRvkCLpYg5F6R9+1fjOYaoL69mD2e2npShzhGFDasrysrOVs+5CRWbhjSrPx0ywMMBahE9A9On5xw6SZ+CefaTGz6YakxPPGU4MbwtlF9hR+gR6vZ8rIVXxH5pe9uOwzqZ3t5lHzREEuPnmee9VDlv2TpFTEayuajradwWlIic64v6PokVJ0zBKUJP8ph8PaAeZhX9SI4gkaMipdZGQuuNRhnGmmG2GGOmrAIRXUm/TPKB1FO0Do4xREzThdAdTDeq2pvqcDHISZ9JjqCwvBScUnadpp5jxvYrbtmb+uoRooG7buxKpEKI1fDdoLEpJ79bhVxklG9YVYJfTSZ0yX/hGsoiHEoojVe8Sp299VJYOoodLLyoz1q7/9+ah3bTv8Lyp0t//pRjL2ADO983hpQGmwd3k
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: A423980006
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1798686853-610365
+X-HE-Meta: U2FsdGVkX1+j/uPfNHyqKf5y18KxtHcrmKPpzfJiHJYsZzBNnxVZ1/aGvGlkJv6FYdDxeZh4+UhBk7xRtiM4Zz2zpdq1SHq3dTKCZtCmIC527PyqGxbXU/LmSKyDCc6eYl0/tdzP/YA3kQV9yf+2Vzor0iHywhUg4M0gOQ8guIgC1eSUjfMVIIBo5JH0az7eH2BfbV4i25MdD4uXxWuPwnKyNxOqJWhhwjkXzuIhSOC9I/AkgoYnVIgF1RVmYbhXmye3QrqcDkx116SgK1rf8FZtVaJv3/azBu5r/5jj1qFZp4v6LejS45ml9C2wwUTzk8qyAaw2xRV8aMZnB/p86SQiY+pEBdI/kBLcDaJ3YbRpdVG3EGKJEHqqLwUuXrrgBY2mL+Y5rVfIjRe96oUwwwEq+NrKFLxzMxfH4MAw+18P43wcS1sJ3OHSzrYM4EEg3FTb6DrC+biWu7fIFWZjWOQFzj11QlAPjibowrykG4FFBN9wIEVCKbM+/5EJP2dISkcFgXy5DdKk4WMgq8UMDojrwi8HI1HEvHrpYWDwVVYLcx5syNhpagrUW6m1F7Aa5/5blQcXSOpxztciIFOBIE1BscDOWiTwUH9aTuEuua9G4/u2X/eFdl52OdHG2Wxo+tn3F61jW8ojEn2BG1VIIFiKaL8hYcwC9ch0ly8RNvmUuCXwuvItn3iHGNEAMiDV9WccGcIxkPKxTVx5sBnM3sMqc196Lvhj+EfsmYn8yFoxgYqsQXGFNnW8JfAJpvfdgbNt/s0HYoeHDiNlkvExJv3oQ5OrjVvbPPR4Ki9YQo4+4YZlX5aHI0Dp4Ar52ahoIfHjFagiWh7IM0s0VCq8VTSMhr7ueq8B1i4nvGhpwYADAkw4Oj8OXWVTNoLlSbkoD86B8KOn6eGErrJHDUjVOl2v0ihFBPlLhHUa0EytKSZZqW/oW7Mdt8nMruMorGE8OtlTA91q5XfOgvYYIXX
+ 2z8KtQb5
+ mBS0HLFKBIBJMHks3uvnyL3fTPy3xRHEypKir79enpckDS+541nNEmrpy518sZRHUozq7RJRCvW+cCbLWuex03H/2ZOFmJwZM5gU9Lv4g1iLfb+ab4y4ieS7X8D3EO4bF5PMoZmzYUy+9pccBDFM1VCKfbvBvagSiV+VskT1+yHriCO6I7bjv94w3K3slVIkQ/2C1wxgvNAgsg6g0TVGBqjOr55vmcc5KrcVPEYfL7jT0Ih7CN5MVjV4GbNnL0+6UcFbHXWCMoOKNRZ7QZakw2g3NUxZi3IOSj41IknxIJCxCF8qIpjTxgx/x4ntE5WLNIFLKJc2ordcdB+Pq+5lqmEjDNAQRT6m3+Bpv356Erfdk/DkwI0AbDoK5s5gNpfZGOSMVwLEA7fEtI+kAtNdCmarSxN5eOzcaGHZOwi7GafZIe5k/d274wgUciHS9MXXVa6cHJrP+DiqoKuam2ZFynYhGGvkDTx+XDg9gwI0x8CcWYZRB57lNCxVZQoKdC+zQpSHCacvWxdrIpNxWC2Y5JXnlbab9fu6oqEs63xW5MJcJ7mpi8JLTDU43YvqiIEwyFk8nNM1NdJNo3yf6tZeT/jF912qmtxHB7SjShwCPeSzubDrh2046vmjPZGz0W7r+3P05GYLxmFVFYUiaAQmjpN2bnsGrQomeIdG0TIjM7RHvKBZ6jZmLHMPmSxyw9jEaBb63ve22ghZzIkino7gtzpp7m2KW3brETbZlZ786Fwp5EC+oA7UVtCVbBnVyA4PmrItnJBRgxm6bpqRoDBUZhqq4lw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,124 +101,40 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mm/zsmalloc: Total row in zs_stats_size_show() missing
-  objs_per_zspage column
-- [Low] Documentation/mm/zsmalloc.rst: remaining sample tables omit
-  objs_per_zspage
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm: missing Fixes trailer for commit 65044d30c44f
 --
 
-commit f10de636917372c7a274c8246312727208bc0be3
-Author: Liew Rui Yan <aethernet65535@gmail.com>
+commit ff8109d47bd8c326899d9403e8407ec375ad8679
+Author: Muchun Song <muchun.song@linux.dev>
 
-mm/zsmalloc: show objs_per_zspage in class stats
-
-This commit adds the objs_per_zspage column to the zsmalloc debugfs
-classes output and updates the sample output and field list in
-Documentation/mm/zsmalloc.rst.
-
-> diff --git a/Documentation/mm/zsmalloc.rst b/Documentation/mm/zsmalloc.rst
-> index 8132cd70a61f2..178cd8b74c02f 100644
-> --- a/Documentation/mm/zsmalloc.rst
-> +++ b/Documentation/mm/zsmalloc.rst
-> @@ -42,12 +42,12 @@ With CONFIG_DEBUG_FS, we could see zsmalloc internal =
-information via
-> =20
->   # cat /sys/kernel/debug/zsmalloc/zram0/classes
-> =20
-> - class  size       10%       20%       30%       40%       50%       60%=
-       70%       80%       90%       99%      100% obj_allocated   obj_used=
- pages_used pages_per_zspage freeable
-> + class  size       10%       20%       30%       40%       50%       60%=
-       70%       80%       90%       99%      100% obj_allocated   obj_used=
-  objs_per_zspage pages_used pages_per_zspage freeable
->      ...
->      ...
-> -    30   512         0        12         4         1         0         1=
-         0         0         1         0       414          3464       3346=
-        433                1       14
-> -    31   528         2         7         2         2         1         0=
-         1         0         0         2       117          4154       3793=
-        536                4       44
-> -    32   544         6         3         4         1         2         1=
-         0         0         0         1       260          4170       3965=
-        556                2       26
-> +    30   512         0         0         0         0         0         0=
-         0         0         0         0         0             0          0=
-                8          0                1        0
-> +    31   528         0         0         0         0         0         0=
-         0         0         0         0         0             0          0=
-               31          0                4        0
-> +    32   544         0         0         0         0         0         0=
-         0         0         0         0         0             0          0=
-               15          0                2        0
->      ...
->      ...
+> mm/sparse-vmemmap: reject unexpected PMD mappings for HVO sections
+>
+> An optimizable section can span more than one PMD even when each of
+> its compound pages occupies less than a PMD of vmemmap. Finding an
+> existing PMD after installing shared PTEs can clear the section's
+> optimization state with read-only mappings still in place. Later
+> struct page initialization may then write through those mappings.
+>
+> Reject an existing PMD when the section or compound-page vmemmap
+> covers a full PMD. A neighboring section cannot account for that
+> mapping.
+>
+> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 
 [Severity: Low]
-Should the remaining six sample classes tables later in
-Documentation/mm/zsmalloc.rst also include the new objs_per_zspage
-column?  The Internals and A synthetic test sections still show the old
-column layout without it.
+This fixes the incomplete existing-PMD check in vmemmap_populate_hugepages()
+introduced when commit 65044d30c44f ("mm/sparse-vmemmap: support PMD mappin=
+gs
+spanning sections") replaced the section_vmemmap_optimizable() check with o=
+ne
+that only tested nr_pages.  Should this include:
 
-[ ... ]
-
-> diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
-> index a1b6161fd2378..10da186cecc13 100644
-> --- a/mm/zsmalloc.c
-> +++ b/mm/zsmalloc.c
-> @@ -581,11 +581,11 @@ static int zs_stats_size_show(struct seq_file *s, v=
-oid *v)
->  	unsigned long total_freeable =3D 0;
->  	unsigned long inuse_totals[NR_FULLNESS_GROUPS] =3D {0, };
-> =20
-> -	seq_printf(s, " %5s %5s %9s %9s %9s %9s %9s %9s %9s %9s %9s %9s %9s %13=
-s %10s %10s %16s %8s\n",
-> +	seq_printf(s, " %5s %5s %9s %9s %9s %9s %9s %9s %9s %9s %9s %9s %9s %13=
-s %10s %16s %10s %16s %8s\n",
->  			"class", "size", "10%", "20%", "30%", "40%",
->  			"50%", "60%", "70%", "80%", "90%", "99%", "100%",
-> -			"obj_allocated", "obj_used", "pages_used",
-> -			"pages_per_zspage", "freeable");
-> +			"obj_allocated", "obj_used", "objs_per_zspage",
-> +			"pages_used", "pages_per_zspage", "freeable");
-> =20
->  	for (i =3D 0; i < ZS_SIZE_CLASSES; i++) {
-> =20
-> @@ -611,9 +611,9 @@ static int zs_stats_size_show(struct seq_file *s, voi=
-d *v)
->  		pages_used =3D obj_allocated / objs_per_zspage *
->  				class->pages_per_zspage;
-> =20
-> -		seq_printf(s, "%13lu %10lu %10lu %16d %8lu\n",
-> -			   obj_allocated, obj_used, pages_used,
-> -			   class->pages_per_zspage, freeable);
-> +		seq_printf(s, "%13lu %10lu %16d %10lu %16d %8lu\n",
-> +			   obj_allocated, obj_used, class->objs_per_zspage,
-> +			   pages_used, class->pages_per_zspage, freeable);
-> =20
->  		total_objs +=3D obj_allocated;
->  		total_used_objs +=3D obj_used;
-
-[Severity: Medium]
-Does the Total summary row at the end of zs_stats_size_show() also need
-an empty %16s placeholder for the new objs_per_zspage column?
-
-Right now it still prints only five trailing fields:
-
-mm/zsmalloc.c:zs_stats_size_show() {
-	...
-	seq_printf(s, "%13lu %10lu %10lu %16s %8lu\n",
-		   total_objs, total_used_objs, total_pages, "",
-		   total_freeable);
-}
-
-Without the extra %16s blank between total_used_objs and total_pages,
-total_pages lands under objs_per_zspage and total_freeable shifts left
-under pages_per_zspage.
+  Fixes: 65044d30c44f ("mm/sparse-vmemmap: support PMD mappings spanning se=
+ctions")
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230030253.6581=
-45-1-aethernet65535@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231022320.2555=
+944-1-songmuchun@bytedance.com?part=3D1
 
